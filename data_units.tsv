@@ -17,7 +17,7 @@ src/data/data_00344800.s	00344800	00347cc0
 src/data/data_00347cf4.c	00347cf4	0034b240
 src/data/data_0034b248.c	0034b248	0034d3c0
 src/data/data_0034d848.c	0034d848	00350990
-src/data/data_003509b0.s	003509b0	00352b60
+src/data/data_003509b0.c	003509b0	00352b60
 src/data/data_00352bd0.c	00352bd0	00354bd0
 src/data/data_00354bd0.s	00354bd0	0035dfb0
 src/data/data_0035e020.c	0035e020	0035ecbc
