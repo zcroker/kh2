@@ -131,6 +131,7 @@ void func_0010ff08(Cam10ff08* c)
         }
         D_003a9618 = 1;
     }
+    s32 cnt; // one counter for both random picks (point count here, candidate count in the loop below)
     Tgt10ff08 t;
     V10ff08* dp;
     s32 score;
@@ -146,9 +147,9 @@ void func_0010ff08(Cam10ff08* c)
         }
     }
     if (c->cur && (c->cur->flags & 2) && func_0010f600(c) && func_0010f660() < func_001142b0(c->who)) {
-        s32 k = func_001137f0(c->who);
-        if (k > 0) {
-            Pt10ff08* v = func_00113808(c->who, func_0010f648(k));
+        cnt = func_001137f0(c->who);
+        if (cnt > 0) {
+            Pt10ff08* v = func_00113808(c->who, func_0010f648(cnt));
             func_0010c9f8(c, v->x, v->y, v->z, v->w, v->r);
             c->count = 0;
             func_0010eed8(c, 0, 0);
@@ -168,7 +169,7 @@ void func_0010ff08(Cam10ff08* c)
     s32 pass = 0;
     prev = func_0010fea0(c);
     do {
-        s32 cnt = 0;
+        cnt = 0;
         for (s32 i = 0; i < n; i++) {
             if (!ents[i].pick) continue;
             u8 kind;
@@ -194,7 +195,6 @@ void func_0010ff08(Cam10ff08* c)
                 cnt++;
             }
         }
-        asm("" :: "r"(cnt)); // allocation tie: one more use of cnt gives it s5 before ents
         if (cnt > 0) {
             pick = &D_003a9620[func_0010f648(cnt)];
             if (pick->e == prev) {
