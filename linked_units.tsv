@@ -47,7 +47,7 @@ src/anon/unit_001c2b58.cpp	001c2b58	001c38c0	.rodata@0036dddc	-G0
 src/anon/unit_001c38c0.cpp	001c38c0	001c4050	.rodata@0036de08	-G0
 src/anon/unit_001c4050.cpp	001c4050	001c40e0	-	-G0
 src/anon/unit_001c5168.cpp	001c5168	001c51d8	-	-G0
-src/anon/batch_w3933.s	001c51d8	001c557c	-	-
+src/anon/unit_001c51d8.cpp	001c51d8	001c557c	.rodata@0036de98	-G0 -falign-functions=4
 src/anon/unit_001c5b90.cpp	001c5b90	001c6a28	.rodata@0036dec0	-G0 -fno-strict-aliasing
 src/anon/unit_001c6c60.cpp	001c6c60	001c6e58	.rodata@0036df6c	-G0
 src/anon/unit_001c7bc8.cpp	001c7b88	001c7f10	-	-G0
