@@ -183,8 +183,9 @@ void func_00279040(void) {
         D_0035f230->e[n].b6 = -1;
         n++;
     }
-    asm("" :: "r"(n));
-    D_0035f230->count = n;
+    // count goes through k (the loop counter variable reused): one more reader of n, which keeps n in s5 and who in s6
+    k = n;
+    D_0035f230->count = k;
     func_00279620();
     func_002793b0();
     Tz__CmAbility__GetFriendAbilityAI();
