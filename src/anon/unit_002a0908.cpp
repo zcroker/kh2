@@ -55,11 +55,9 @@ extern s16 D_00374b70[] asm("D_00374b70");
 struct It8 { u16 id; s16 x; s16 y; s16 pad; };
 struct Sel5d4 { s8 n; u8 sel; s8 kind; u8 pad[77]; It8 it[1]; };
 /*TARGET 002a0908*/
-// Builds the selection menu items. Register pins: loop index i in s7, the loop-end
-// count pointer/value in t5/t7 and the 408 stride constant in a1 (gcc swaps s6/s7 otherwise).
+// Builds the selection menu items.
 void func_002a0908(s32 sel) asm("func_002a0908");
-// Builds the selection menu items. Register pins: loop index i in s7, the loop-end
-// count pointer/value in t5/t7 and the 408 stride constant in a1 (gcc swaps s6/s7 otherwise).
+// Builds the selection menu items.
 void func_002a0908(s32 sel)
 {
     u8* w = func_00276348();
@@ -76,7 +74,7 @@ void func_002a0908(s32 sel)
     }
     Tz__Jiminy__CreateCover();
     func_0028d8c0(base, zm, D_0035f14c, D_0035f148, D_0035f210, 83, -1, 0);
-    register s32 i asm("$23") = 0;
+    s32 i = 0;
     func_00139620(base);
     func_0028dcc0(base, w);
     func_0028d8c0(D_0035f5d8.p, z, D_0035f14c, D_0035f148, D_0035f210, 84, -1, 0);
@@ -94,11 +92,11 @@ void func_002a0908(s32 sel)
     s32 y = D_0035f3d4;
     zm = y + 2;
     s32 flag = ((s8*)D_0035f5d4.p)[2] == 16;
-    if (((s8*)D_0035f5d4.p)[0] > 0) {
+    if (i < ((s8*)D_0035f5d4.p)[0]) {
         s32 f6 = flag * 6;
         s32 z6 = y + 6;
         u8* q = base;
-        s8* np; register s32 nn asm("$15");
+        s8* np; s32 nn;
         do {
             u8* o1 = q + 4248;
             u8* it = func_002a1bc0(((Sel5d4*)D_0035f5d4.p)->it[i].id);
