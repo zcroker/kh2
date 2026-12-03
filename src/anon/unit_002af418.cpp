@@ -1,0 +1,95 @@
+// func_002af418: builds the ten list rows (two labels each), then counts the flagged entries.
+// Row flags: -G0 -g -fno-strict-aliasing. What the match needed: one variable `n` for both loads of
+// D_0035f3d4 (count - 1, then count), the row base as b + i * 0x198 at the loop top, the attribute
+// word in a local set before the two stores, and the last loop written counting up.
+#include "../common/types.h"
+extern "C" {
+s32 func_00276348(void);
+s32 func_002766d0(void);
+s32 func_0028f930(s32);
+void func_0028f4d8(s32, s32, s32);
+s32 func_002b3b60(s32);
+void func_002b1db8(void);
+void func_002b1850(void);
+struct E { u32 flags; u8 pad[32]; };
+extern E* D_0035f630;
+void func_00276e78(void);
+void func_0028d8c0(s32, s32, s32, s32, s32, s32, s32, s32);
+void func_00139620(s32);
+void func_0028dcc0(s32, s32);
+s32 func_0023aa78(s32);
+void func_00288d80(s32, s32, s32, s32, s32, s32, s16*, s16*);
+s32 func_002891b8(s32, s32);
+void func_00138c68(s32, s32, s32);
+void func_001395f8(s32);
+s32 func_00287bc0(void);
+s32 func_00276608(s32);
+void func_002891f0(s32, s32, s32, s32, s32);
+void func_0028af90(s32, s32);
+void func_0028afd0(s32, s32);
+void func_0028b218(s32, s32);
+void func_0028b248(s32, s32);
+void func_002b1a00(void);
+void func_002766b0(s32);
+void func_00287cc0(s32);
+extern s32 D_0035f3d4;
+extern s32 D_0035f14c;
+extern s32 D_0035f148;
+extern s32 D_0035f210;
+extern s32 D_0035f200;
+void func_002af418(void) {
+    s16 arr[2][4]; s32 sz; s32 a; u32 w; s32 n, b, i, j, off, r, c, cnt; E* e;
+    a = func_00276348();
+    b = func_002766d0();
+    func_002b1db8();
+    if (!func_0028f930(1)) {
+        func_0028f4d8(1, func_002b3b60(0), 0);
+    }
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 4; j++) arr[i][j] = 2;
+    }
+    n = D_0035f3d4 - 1;
+    func_00276e78();
+    func_0028d8c0(b, n, D_0035f14c, D_0035f148, D_0035f210, 90, -1, 0);
+    func_00139620(b);
+    func_0028dcc0(b, a);
+    sz = func_0023aa78(b + 0x18);
+    n = D_0035f3d4;
+    off = 0;
+    for (i = 0; i < 10; i++) {
+        c = b + i * 0x198;
+        func_00288d80(D_0035f200, i, D_0035f14c, D_0035f148, D_0035f210, -1, arr[0], arr[1]);
+        r = func_002891b8(D_0035f200, i);
+        func_00139620(r);
+        func_0028dcc0(r, b);
+        func_00138c68(r, 0, off);
+        off += sz;
+        w = 0x60000008;
+        *(s32*)(r + 0x1ac) = 3;
+        *(u32*)(r + 0x1a4) = w;
+        func_001395f8(r);
+        s32 d = c + 0xa998;
+        func_0028d8c0(d, n + 1, D_0035f14c, D_0035f148, D_0035f210, 2, -1, 0);
+        func_0028dcc0(d, r);
+        d = c + 0x7698;
+        func_0028d8c0(d, n + 2, D_0035f14c, D_0035f148, D_0035f210, 2, -1, 0);
+        func_0028dcc0(d, r);
+    }
+    cnt = 0;
+    e = D_0035f630;
+    for (i = 0; i < 10; i++, e++) {
+        if (e->flags & 0x01000000) cnt++;
+    }
+    func_002891f0(D_0035f200, func_00276608(func_00287bc0()), 0, -1, -1);
+    func_0028af90(D_0035f200, cnt);
+    func_0028afd0(D_0035f200, 0);
+    if (cnt >= 2) {
+        func_0028b218(D_0035f200, 1);
+        func_0028b248(D_0035f200, 10);
+    }
+    func_002b1850();
+    func_002b1a00();
+    func_002766b0(1);
+    func_00287cc0(0);
+}
+}
