@@ -445,13 +445,23 @@ s32 func_0026b200(void) {
     u32 b = (u32)func_00281f20(func_00257130());
     E26b200* e = (E26b200*)(idx * sizeof(E26b200) + b);
     s32 r;
-    register u32 id asm("$17") = e->id;
+    u32 id = e->id;
     if (!e->on) {
         r = 0;
     } else {
-        S26b200* t = *(S26b200**)(func_00281180(D_0035f010, func_00257070(1)) + 580);
-        u8 n = t->n;
+        S26b200* t;
+        u8 n;
         s32 i;
+        // Same lookup for every slot kind, as in the sibling CtrlAutoConfirm: the three arms are
+        // merged by cross-jumping after register allocation, so no branch is left in the code.
+        if (idx == 0) {
+            t = *(S26b200**)(func_00281180(D_0035f010, func_00257070(1)) + 580);
+        } else if (idx == 1) {
+            t = *(S26b200**)(func_00281180(D_0035f010, func_00257070(1)) + 580);
+        } else {
+            t = *(S26b200**)(func_00281180(D_0035f010, func_00257070(1)) + 580);
+        }
+        n = t->n;
         for (i = 0; i < n; i++) {
             if ((t->a[i] == id || t->b[i] == id) && t->a[i] != id) {
                 r = 1;
@@ -461,8 +471,6 @@ s32 func_0026b200(void) {
         r = 0;
     }
 out:
-    // no code: keeps idx live so the product gets its own register
-    asm("" :: "r"(idx));
     return r;
 }
 }  // namespace n0026b200
