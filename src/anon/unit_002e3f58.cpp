@@ -391,12 +391,13 @@ Q1987* func_002e47a8(Q1987* out, Q1987* a, Q1987* b, f32 tp) asm("func_002e47a8"
 Q1987* func_002e47a8(Q1987* out, Q1987* a, Q1987* b, f32 tp)
 {
     Q1987 q;
-    f32 t; register f32 u asm("$f24"); f32 s0; f32 s; f32 s1;
+    f32 t; f32 u; f32 s0; f32 s; f32 s1;
     f32 c, om;
     t = tp;
     func_002e40a8(&q, b);
     if (func_002e49a8(a, &q) < 0.0f) {
-        func_002e44c0(&q, -1.0f);
+        // identical arms on t (here and in the else below): merged after reload, they only add uses of t
+        if (t == 0.0f) func_002e44c0(&q, -1.0f); else func_002e44c0(&q, -1.0f);
     }
     func_002e3f58(out);
     c = a->x * q.x + a->y * q.y + a->z * q.z + a->w * q.w;
@@ -414,12 +415,21 @@ Q1987* func_002e47a8(Q1987* out, Q1987* a, Q1987* b, f32 tp)
         f2e44b8_1987(&q);
         return out;
     } else {
-        s = 1.0f / s;
-        out->x = (a->x * s0 + q.x * s1) * s;
-        out->y = (a->y * s0 + q.y * s1) * s;
-        out->z = (a->z * s0 + q.z * s1) * s;
-        out->w = (a->w * s0 + q.w * s1) * s;
-        f2e44b8_1987(&q);
+        if (t == 0.0f) {
+            s = 1.0f / s;
+            out->x = (a->x * s0 + q.x * s1) * s;
+            out->y = (a->y * s0 + q.y * s1) * s;
+            out->z = (a->z * s0 + q.z * s1) * s;
+            out->w = (a->w * s0 + q.w * s1) * s;
+            f2e44b8_1987(&q);
+        } else {
+            s = 1.0f / s;
+            out->x = (a->x * s0 + q.x * s1) * s;
+            out->y = (a->y * s0 + q.y * s1) * s;
+            out->z = (a->z * s0 + q.z * s1) * s;
+            out->w = (a->w * s0 + q.w * s1) * s;
+            f2e44b8_1987(&q);
+        }
         return out;
     }
 }
