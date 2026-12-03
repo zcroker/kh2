@@ -8,7 +8,7 @@
 #   end     end of the range (exclusive); the object's data must be exactly end - start bytes
 source	start	end
 src/data/data_00325bd0.c	00325bd0	00327400
-src/data/data_00327400.s	00327400	00329790
+src/data/data_00327400.c	00327400	00329790
 src/data/data_00329790.c	00329790	0033cc38
 src/data/data_0033cc48.c	0033cc48	00340000
 src/data/data_00340000.c	00340000	00341800
@@ -26,4 +26,4 @@ src/data/data_00361f64.s	00361f64	00363d18
 src/data/data_00363d48.c	00363d48	00366390
 src/data/data_00367418.s	00367418	003720f4
 src/data/data_00372140.s	00372140	003785b0
-src/data/data_003789b0.s	003789b0	0037a4b4
+src/data/data_003789b0.c	003789b0	0037a4b4
