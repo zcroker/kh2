@@ -457,28 +457,29 @@ void func_00266248(void) {
         for (j = 0; j < 10; j++) {
             s32 idx = i * 10 + j;
             if (*(u32*)(D_0035f0e4 + 0x18) & (1 << idx)) {
+                u32 t;   // one scratch variable: first the item's sub-object, later the stat slot
                 u32 item = func_002891b8(sel, n);
                 ((Tex*)(item + 0x198))->v = func_00192048(((Item6*)*pt)[j].id);
                 s32 k;
                 for (k = 0; k < 4; k++) cols[k] = D_00373500[((Item6*)*pt)[j].c].v;
                 func_00288f60(sel, n, cols, cols);
                 func_00138c10(item, cols[0]);
-                s32 y = func_0023aa98(item + 0x18);
-                func_00138c68(item, i * y, n * func_0023aa78(item + 0x18));
+                t = item + 0x18;
+                s32 y = func_0023aa98(t);
+                func_00138c68(item, i * y, n * func_0023aa78(t));
                 func_0028dcc0(base + idx * 0x1B4 + 0x5EF0, item);
                 u32 fade = base + idx * 0x198 + 0x87D0;
                 func_0028dcc0(fade, item);
                 func_00138c10(fade, D_0035ef6c);
                 if (i != 0 && kind == 6) {
-                    register s32 m asm("$17");   // s1 in the original
                     switch ((Slot)idx) {
-                    case 10: m = 5; break;
-                    case 11: m = 6; break;
-                    case 12: m = 7; break;
-                    default: m = 8; break;
+                    case 10: t = 5; break;
+                    case 11: t = 6; break;
+                    case 12: t = 7; break;
+                    default: t = 8; break;
                     }
-                    if (Tz__CmNewFlg__isStatNew(m)) {
-                        func_00138c10(base + idx * 0x198 + 0x87D0, func_002864f8(m) ? D_003734fc : D_003734f8);
+                    if (Tz__CmNewFlg__isStatNew(t)) {
+                        func_00138c10(base + idx * 0x198 + 0x87D0, func_002864f8(t) ? D_003734fc : D_003734f8);
                     }
                 }
                 n++;
