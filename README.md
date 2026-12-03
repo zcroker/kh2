@@ -25,13 +25,13 @@ It builds the current executable:
 > is byte-identical to the original, but the source itself is machine-written, so names,
 > types and structure may be less idiomatic than hand-written decomp code.
 
-## Status (3 December 2026)
+## Status (4 December 2026)
 
 | Measure | Progress |
 |---|---|
 | Functions that compile to the original bytes | **11,509 / 11,509 (100%)** |
-| Game code built from C/C++ source | **96.5%** |
-| Game code still kept as hand-copied assembly (`.s` files) | 3.4% (134 files) |
+| Game code built from C/C++ source | **96.6%** |
+| Game code still kept as hand-copied assembly (`.s` files) | 3.3% (133 files) |
 | Game data (tables, strings, constants) built from source | not started |
 | Functions with a real name | about 3,600 of 11,500 (about 30%) |
 
