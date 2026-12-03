@@ -356,16 +356,17 @@ void func_00111f50(void) {
     if (t->w[2] || !TgtValid(t) || !func_00112d90(t)) func_00190128(t);
     s32 i;
     for (i = 1; i < 3; i++) {
-        Chara* c = D_00341708[i];
-        if (!c) continue;
-        if (!Friend_is_party(&c->tgt)) {
-            // No code: three extra reads of the loop pointer (&D_00341708[i]) raise its allocation
-            // priority above c->tgt, so the pointer gets s2 and the target address s3 as in the original.
-            asm("" : : "r"(&D_00341708[i]), "r"(&D_00341708[i]), "r"(&D_00341708[i]));
-            if (func_00112d90(&c->tgt)) {
-                c->xbe0 = func_00190388(&c->tgt);
+        // The slot is tested as an integer handle before it is used as a pointer: the zero test then has
+        // no pointer branch prediction, so the block below weighs less and the loop pointer outranks tg.
+        u32 h = (u32)D_00341708[i];
+        if (!h) continue;
+        Chara* c = (Chara*)h;
+        Tgt* tg = &c->tgt;
+        if (!Friend_is_party(tg)) {
+            if (func_00112d90(tg)) {
+                c->xbe0 = func_00190388(tg);
             } else {
-                if (!(c->x10c & 0x10000) || !TgtValid(&c->tgt)) func_00190128(&c->tgt);
+                if (!(c->x10c & 0x10000) || !TgtValid(tg)) func_00190128(tg);
             }
         }
         if (s6) c->xce0 = 0;
