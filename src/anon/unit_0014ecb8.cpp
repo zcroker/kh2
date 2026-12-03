@@ -489,19 +489,17 @@ void func_0031a838(void*) asm("func_0031a838");
 void func_00239700(void*) asm("func_00239700");
 void func_0031bed8(void*) asm("func_0031bed8");
 void func_0031bf50(void*) asm("func_0031bf50");
-// System heap: Sys at 0x347f80 (= hi 0x340000 + 0x7f80), heap->vt->alloc(heap, size, 0).
-static inline void* halloc1(u8* b, u32 n) { register Sys* s asm("$14") = *(Sys**)(b + 0x7f80); return s->heap->vt->alloc(s->heap, n, 0); }
-static inline void* halloc(u8* b, u32 n) { Sys* s = *(Sys**)(b + 0x7f80); return s->heap->vt->alloc(s->heap, n, 0); }
+extern Sys* D_00347f80 asm("D_00347f80");
+static inline void* halloc(u32 n) { Sys* s = D_00347f80; return s->heap->vt->alloc(s->heap, n, 0); }
 /*TARGET 0014f300*/
 void func_0014f300(void* a0) asm("_Z13func_0014f300Pv");
 void func_0014f300(void* a0) {
+    void*& g0 = D_0034a428; void*& g2 = D_0034a430;
     func_0014fba0(a0);
-    u8* b = (u8*)0x340000;
-    asm("" : "+r"(b));
-    void* p = halloc1(b, 0x19b0);
+    void* p = halloc(0x19b0);
     func_0031bd98(p);
-    D_0034a428 = p;
-    u8* q = (u8*)halloc(b, 0x3e0);
+    g0 = p;
+    u8* q = (u8*)halloc(0x3e0);
     *(s32*)(q + 0xc) = 0;
     *(void**)q = D_0034a568;
     func_0031be70(q + 0x30);
@@ -511,10 +509,10 @@ void func_0014f300(void* a0) {
     func_00239700(q + 0x248);
     *(s32*)(q + 0x3cc) = 0;
     D_0034a42c = q;
-    p = halloc(b, 0xb54);
+    p = halloc(0xb54);
     func_0031bed8(p);
-    D_0034a430 = p;
-    p = halloc(b, 0xb54);
+    g2 = p;
+    p = halloc(0xb54);
     func_0031bf50(p);
     D_0034a434 = p;
 }
