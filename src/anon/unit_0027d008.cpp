@@ -1,0 +1,77 @@
+#include "../common/types.h"
+struct W1610Cl { u8 pad[24]; u8 sub[384]; s32 txt; s32 h; s32 z; u8 pad2[436 - 420]; };
+struct W1610Lb { s32 v; u8 pad2[436 - 4]; };
+struct W1610Bs { u8 pad[3784]; W1610Lb lb[9]; u8 pad2[13840 - 3784 - 9 * 436]; W1610Cl cl[36]; };
+struct W1610Rc { s16 n; s16 id; u16 ids[8]; };
+struct W1610Pr { s16 on; s16 off; };
+extern "C" {
+extern s32 D_0035f01c;
+extern s32 D_0035f04c;
+extern s32 D_0035ef6c;
+extern s8* D_0035f234;
+extern const W1610Rc D_00373f10[];
+extern const W1610Pr D_00373ef8;
+extern const W1610Pr D_00373f00;
+extern const W1610Pr D_00373f08;
+W1610Bs* func_00257770(void);
+s32 func_0028b038(s32);
+void func_0028be78(s32, s32);
+void func_00138c10(void*, s32);
+s32 func_00192048(u16);
+s32 func_0023aa78(void*);
+s32 func_0023aa98(void*);
+void func_00138c78(void*, s32*, s32*);
+void func_00138c68(void*, s32, s32);
+void* func_0027d488(s32, s32);
+void* func_002891b8(s32, s32);
+void func_0028dcc0(void*, void*);
+void func_0027d5d8(void);
+static inline s16 getN(s32 r) { return D_00373f10[r].n; }
+void func_0027d008(void) {
+    s32 j, k;
+    W1610Bs* b;
+    const W1610Pr* pr;
+    s32 idx;
+    W1610Cl* c;
+    s32 count;
+    count = 9;
+    b = func_00257770();
+    idx = func_0028b038(D_0035f01c);
+    func_0028be78(D_0035f04c, idx);
+    for (j = 0; j < count; j++) {
+        for (k = 0; k < 4; k++) {
+            c = &b->cl[j * 4 + k];
+            func_00138c10(c, D_0035ef6c);
+            c->txt = 0;
+        }
+    }
+    for (j = 0; j < count; j++) {
+        b->lb[j].v = func_00192048(D_00373f10[idx + j].id);
+    }
+    for (j = 0; j < count; j++) {
+        s32 r = idx + j;
+        if (D_00373f10[r].n == 1) pr = &D_00373ef8;
+        else if (D_00373f10[r].n == 2) pr = &D_00373f00;
+        else pr = &D_00373f08;
+        for (k = 0; k < getN(r); k++) {
+            c = &b->cl[j * 4 + k];
+            s32 x, y;
+            s32 a1; if (r == count || D_0035f234[r] == k) a1 = pr->on; else a1 = pr->off; func_00138c10(c, a1);
+            s32 w = func_0023aa78(c->sub);
+            s32 h = func_0023aa98(c->sub);
+            func_00138c78(c, &x, &y);
+            func_00138c68(c, w * k, y);
+            u16 id;
+            if (r != count) id = D_00373f10[r].ids[k]; else id = D_00373f10[r].ids[D_0035f234[r]];
+            c->txt = func_00192048(id);
+            c->h = h;
+            c->z = 0;
+        }
+    }
+    for (j = 0; j < count; j++) {
+        void* t = func_0027d488(j, idx);
+        func_0028dcc0(func_002891b8(D_0035f01c, j), t);
+    }
+    func_0027d5d8();
+}
+}

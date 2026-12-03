@@ -100,7 +100,7 @@ src/anon/unit_00241e18.cpp	00241e18	00241f20	-	-G0
 src/anon/asm_00268460.s	00268460	00268b30	-	-
 src/anon/unit_0026ee78.cpp	0026ee78	0026f0a0	-	-G0 -fmove-all-movables
 src/anon/unit_0027ccf8.cpp	0027ccf8	0027d008	-	-G0 -g -fno-strict-aliasing -fmove-all-movables
-src/anon/asm_0027d008.s	0027d008	0027d2e8	-	-
+src/anon/unit_0027d008.cpp	0027d008	0027d2e8	-	-fno-force-mem
 src/anon/batch_w3950.s	002a5590	002a5a90	-	-
 src/anon/batch_w3916.s	002af418	002af748	-	-
 src/anon/unit_002c3638.cpp	002c3638	002c3c90	.rodata@00375564	-G0 -fno-strict-aliasing
