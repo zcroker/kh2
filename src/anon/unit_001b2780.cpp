@@ -1823,9 +1823,9 @@ struct NoTail { ~NoTail() {} };
 // 0017d1d8: moved to src/anon/unit_0017c400.cpp
 
 extern s32 D_01D48CB0 asm("D_01D48CB0");
-extern u8 D_00351EB8 asm("D_00351EB8");
+extern u8 D_00351eb8 asm("D_00351eb8");
 extern u8 D_00352560 asm("D_00352560");
-extern u8 D_00350E48 asm("D_00350E48");
+extern u8 D_00350e48 asm("D_00350e48");
 s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 void func_0016cab8(void*) asm("func_0016cab8");
 void func_0016c7d8(void*) asm("func_0016c7d8");
@@ -1864,11 +1864,11 @@ void func_001b4f40(u8* p) {
     func_001d4570(*(void**)p, *(void**)(m + 56));
     void* o4 = *(void**)(p + 4); if (o4) func_00170950(o4);
     D_01D48CB0 = 0;
-    if (!func_001b5858(p) && !func_001b5cb8(p)) func_001c8d98(&D_00351EB8, 0);
+    if (!func_001b5858(p) && !func_001b5cb8(p)) func_001c8d98(&D_00351eb8, 0);
     *(void**)(p + 168) = &D_00352560;
     YS__MISSION_GAUGE__destroy(p + 168);
     func_001d2048(m);
-    *(void**)(p + 72) = &D_00350E48;
+    *(void**)(p + 72) = &D_00350e48;
     func_001b0188(p + 72);
     func_001ddd88(m24);
 }

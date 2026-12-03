@@ -36,9 +36,9 @@ f32 cosf(f32);
 // 0017d1d8: moved to src/anon/unit_0017c400.cpp
 
 extern s32 D_01D48CB0;
-extern u8 D_00351EB8;
+extern u8 D_00351eb8;
 extern u8 D_00352560;
-extern u8 D_00350E48;
+extern u8 D_00350e48;
 s32 YS__OBJ__is_exist(void*);
 void func_0016cab8(void*);
 void func_0016c7d8(void*);
@@ -69,28 +69,28 @@ void* func_0016a070(void*);
 void* YS__ITEM__WhereGet(void*, void*, s32);
 void YS__ITEM__Get(void*, void*, s32);
 void func_001bf378(u8* p, u8* t);  // 0x001bf378: definition moved into src/anon/unit_001bc568.cpp
-extern u8* D_00347F80;
+extern u8* D_00347f80;
 extern u8 D_0035e190;
-extern u8 D_00347F98;
-extern u8 D_00347E60;
-extern u8 D_0035DFB0;
-extern u8 D_0035E01C;
-extern u8 D_0035DFE8;
+extern u8 D_00347f98;
+extern u8 D_00347e60;
+extern u8 D_0035dfb0;
+extern u8 D_0035e01c;
+extern u8 D_0035dfe8;
 void func_0031a838(void*);
 void func_00239700(void*);
 void* func_00224930(void);
 void func_002294c8(void*, s32, void*, void*);
 typedef u8* (*AF)(void*, s32, s32);
 static inline u8* alloc(s32 n) {
-    void* a = *(void**)(D_00347F80 + 20);
+    void* a = *(void**)(D_00347f80 + 20);
     return (**(AF**)a)(a, n, 0);
 }
 static inline void elems(u8* e) {
     s32 i;
     for (i = 6; i != -1; i--) {
-        *(void**)e = &D_00347F98;
+        *(void**)e = &D_00347f98;
         func_0031a838(e + 12);
-        *(void**)e = &D_00347E60;
+        *(void**)e = &D_00347e60;
         func_00239700(e + 24);
         e += 408;
     }
