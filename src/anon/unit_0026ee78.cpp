@@ -1,0 +1,81 @@
+// Linked unit 0x0026ee78-0x0026f0a0.
+// Tz__CmCustom__SetupTop: creates up to four menu entry objects (one per active slot) and, for slot 0, a linked label.
+#include "../common/types.h"
+extern "C" {
+u8* func_00257770(void);
+void func_0028f4d8(s32, s32, s32);
+s32 func_00281180(s32, s32);
+s32 func_00281140(s32, s32);
+s32 func_00257100(s32);
+s32 func_00257070(s32);
+void func_00288d80(s32, s32, s32, s32, s32, s32, s32, s32);
+u8* func_002891b8(s32, s32);
+void func_00288e08(s32, s32, s32, s32);
+void func_00139620(u8*);
+void func_001395f8(u8*);
+s32 func_00286068(s32);
+s32 func_00286160(s32);
+void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32);
+void func_0028dcc0(u8*, u8*);
+s32 func_0023aa18(u8*);
+s32 func_0023aa38(u8*);
+void func_00138c68(u8*, s32, s32);
+void func_002891f0(s32, s32, s32, s32, s32);
+void func_00287cc0(s32);
+void func_00271900(void);
+void func_00271b78(void);
+extern s32 D_0035f010;
+extern s32 D_0035f01c;
+extern s32 D_0035f03c;
+extern s32 D_0035ef64;
+extern s32 D_0035ef68;
+extern s32 D_0035f3d4;
+extern s32 D_003739ec;
+extern s32 D_003739f0;
+void Tz__CmCustom__SetupTop(void) asm("Tz__CmCustom__SetupTop");
+}
+void Tz__CmCustom__SetupTop(void)
+{
+    s32 i = 0;
+    s32 n = 0;
+    u8* base = func_00257770();
+    func_0028f4d8(0, -1, 0);
+    u8* w = base;
+    s32 save = D_0035f3d4;
+    D_0035f3d4 = 30017;
+    for (; i < 4; i++) {
+        if (func_00281180(D_0035f010, i)) {
+            s32 a = func_00257100(0);
+            s32 b = func_00257100(1);
+            func_00288d80(D_0035f01c, n, D_0035ef68, D_0035ef64, D_0035f03c, -1, a, b);
+            u8* o = func_002891b8(D_0035f01c, n);
+            func_00288e08(D_0035f01c, n, 0, -1);
+            n++;
+            func_00139620(o);
+            *(s32*)(o + 0x198) = func_00281140(D_0035f010, i);
+            func_001395f8(o);
+            if (i == 0) {
+                s32 id = D_0035f3d4 + 1;
+                if (func_00286068(-1)) {
+                    s32 r = func_00286160(-1);
+                    u8* p;
+                    s32 off;
+                    off = 0x87d0;
+                    off += (s32)w;
+                    p = (u8*)off;
+                    s32 c = r ? D_003739f0 : D_003739ec;
+                    func_0028d8c0(p, id, D_0035ef68, D_0035ef64, D_0035f03c, c, -1, 0);
+                    func_0028dcc0(p, o);
+                    s32 x = func_0023aa18(o + 0x18);
+                    func_00138c68(p, x, func_0023aa38(o + 0x18));
+                }
+            }
+            w += 0x198;
+        }
+    }
+    func_002891f0(D_0035f01c, func_00257070(25), 1, 0, 2);
+    func_00287cc0(0);
+    D_0035f3d4 = save;
+    func_00271900();
+    func_00271b78();
+}

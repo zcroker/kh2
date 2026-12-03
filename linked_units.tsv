@@ -98,7 +98,7 @@ src/anon/unit_0023f5b8.cpp	0023f5b8	00241c40	-	-G0 -fno-strict-aliasing
 src/anon/batch_w3693_mam.c	00241c40	00241e18	-	-G0
 src/anon/unit_00241e18.cpp	00241e18	00241f20	-	-G0
 src/anon/asm_00268460.s	00268460	00268b30	-	-
-src/anon/asm_0026ee78.s	0026ee78	0026f0a0	-	-
+src/anon/unit_0026ee78.cpp	0026ee78	0026f0a0	-	-G0 -fmove-all-movables
 src/anon/batch_w3914.s	0027ccf8	0027d008	-	-
 src/anon/asm_0027d008.s	0027d008	0027d2e8	-	-
 src/anon/batch_w3950.s	002a5590	002a5a90	-	-
