@@ -80,12 +80,12 @@ void func_00108f98(s32, u64) asm("func_00108f98");
 void func_00109008(s32) asm("func_00109008");
 void func_00133c60(s32, s32, s32, s32, s32) asm("func_00133c60");
 /*TARGET 00123228*/
-// Needs -fno-strict-aliasing (_nsa). Register pin (w3721): in three of the four part loops the texture
-// pointer is pinned to t5 ($13); without it gcc swaps t5/t6 for the pointer and its vis byte (closest C: 8 diffs).
+// Needs -fno-strict-aliasing (_nsa). One texture-pointer variable tp shared by all four part loops: as one
+// global pseudo it is allocated after the per-loop vis byte, which gives the original t5/t6 pair.
 // Draws the visible parts of an object's model (or of its sub-model) with a per-part mask.
 s32 kn__ModelSKL__drawSilhouette(W3721bObj* o, W3721bMtx* mtx, s32* ids, W3721bDesc* d, u8* mask) asm("kn__ModelSKL__drawSilhouette");
-// Needs -fno-strict-aliasing (_nsa). Register pin (w3721): in three of the four part loops the texture
-// pointer is pinned to t5 ($13); without it gcc swaps t5/t6 for the pointer and its vis byte (closest C: 8 diffs).
+// Needs -fno-strict-aliasing (_nsa). One texture-pointer variable tp shared by all four part loops: as one
+// global pseudo it is allocated after the per-loop vis byte, which gives the original t5/t6 pair.
 // Draws the visible parts of an object's model (or of its sub-model) with a per-part mask.
 s32 kn__ModelSKL__drawSilhouette(W3721bObj* o, W3721bMtx* mtx, s32* ids, W3721bDesc* d, u8* mask)
 {
@@ -95,12 +95,13 @@ s32 kn__ModelSKL__drawSilhouette(W3721bObj* o, W3721bMtx* mtx, s32* ids, W3721bD
     W3721bMdl* m2 = func_00120800(o);
     s32 n = 0;
     s32 i;
+    W3721bTex* tp;
     for (i = 0; i < 32; i++) tex[i] = func_00108930(d, i);
     if (m2) {
         for (i = 0; i < m2->count; i++) {
             u8 f = mask[mdl->count + i] & 0xf;
             if (f && !(f & 4)) {
-                register W3721bTex* tp asm("$13") = tex[m2->parts[i].w0 & 0x1f];
+                tp = tex[m2->parts[i].w0 & 0x1f];
                 if (tp->vis) n++;
             }
         }
@@ -112,7 +113,7 @@ s32 kn__ModelSKL__drawSilhouette(W3721bObj* o, W3721bMtx* mtx, s32* ids, W3721bD
             h->mtx = *mtx;
             for (i = 0; i < m2->count; i++) {
                 u8 f = mask[mdl->count + i] & 0xf;
-                if (f && !(f & 4) && tex[m2->parts[i].w0 & 0x1f]->vis) {
+                if (f && !(f & 4) && (tp = tex[m2->parts[i].w0 & 0x1f])->vis) {
                     func_00133bb8(g, 0, 0x11000000, 0x13000000);
                     func_00108f98(pk, (u64)d->r | ((u64)d->g << 8) | ((u64)d->b << 16) | ((u64)d->a << 24) | (127ULL << 55));
                     func_00109008(pk);
@@ -124,7 +125,7 @@ s32 kn__ModelSKL__drawSilhouette(W3721bObj* o, W3721bMtx* mtx, s32* ids, W3721bD
         for (i = 0; i < mdl->count; i++) {
             u8 f = mask[i] & 0xf;
             if (f && !(f & 4)) {
-                register W3721bTex* tp asm("$13") = tex[(mdl->parts[i].w0 >> 6) & 0x1f];
+                tp = tex[(mdl->parts[i].w0 >> 6) & 0x1f];
                 if (tp->vis) n++;
             }
         }
@@ -137,7 +138,7 @@ s32 kn__ModelSKL__drawSilhouette(W3721bObj* o, W3721bMtx* mtx, s32* ids, W3721bD
             for (i = 0; i < mdl->count; i++) {
                 u8 f = mask[i] & 0xf;
                 if (f && !(f & 4)) {
-                    register W3721bTex* tp asm("$13") = tex[(mdl->parts[i].w0 >> 6) & 0x1f];
+                    tp = tex[(mdl->parts[i].w0 >> 6) & 0x1f];
                     if (tp->vis) {
                         func_00133bb8(g, 0, 0x11000000, 0x13000000);
                         func_00108f98(pk, (u64)d->r | ((u64)d->g << 8) | ((u64)d->b << 16) | ((u64)d->a << 24) | (127ULL << 55));
