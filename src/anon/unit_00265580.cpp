@@ -422,6 +422,10 @@ extern u32 D_0035f0e4 asm("D_0035f0e4");
 extern s32 D_0035ef6c asm("D_0035ef6c");
 extern s32 D_003734f8 asm("D_003734f8");
 extern s32 D_003734fc asm("D_003734fc");
+extern Col4 D_00373500[] asm("D_00373500");
+// The item's +0x198 word is written through a union: such a store may alias anything, so the
+// reload of the spilled table cursor is ordered after it (as in the original).
+union Tex { u32 v; void* p; };
 /*TARGET 00266248*/
 void func_00266248(void) asm("func_00266248");
 void func_00266248(void) {
@@ -454,17 +458,9 @@ void func_00266248(void) {
             s32 idx = i * 10 + j;
             if (*(u32*)(D_0035f0e4 + 0x18) & (1 << idx)) {
                 u32 item = func_002891b8(sel, n);
-                *(u32*)(item + 0x198) = func_00192048(((Item6*)*pt)[j].id);
-                // colour table base: lui before the store above, addiu after it, as in the original
-                u32 hi;
-                asm ("lui %0,%%hi(D_00373500)" : "=r"(hi));
-                Col4* ctab;
-                asm volatile("addiu %0,%1,%%lo(D_00373500)" : "=r"(ctab) : "r"(hi));
-                // cursor pinned to t4 and fenced so its init issues before the pt reload, as in the original
-                register s16* cp asm("$12") = cols;
-                asm volatile("" : "+r"(cp));
+                ((Tex*)(item + 0x198))->v = func_00192048(((Item6*)*pt)[j].id);
                 s32 k;
-                for (k = 3; k >= 0; k--) { *cp = ctab[((Item6*)*pt)[j].c].v; cp++; }
+                for (k = 0; k < 4; k++) cols[k] = D_00373500[((Item6*)*pt)[j].c].v;
                 func_00288f60(sel, n, cols, cols);
                 func_00138c10(item, cols[0]);
                 s32 y = func_0023aa98(item + 0x18);
