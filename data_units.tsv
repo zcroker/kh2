@@ -7,7 +7,7 @@
 #   start   first address of the range
 #   end     end of the range (exclusive); the object's data must be exactly end - start bytes
 source	start	end
-src/data/data_00325bd0.s	00325bd0	00327400
+src/data/data_00325bd0.c	00325bd0	00327400
 src/data/data_00327400.s	00327400	00329790
 src/data/data_00329790.s	00329790	0033cc38
 src/data/data_0033cc48.c	0033cc48	00340000
