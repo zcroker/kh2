@@ -30,8 +30,8 @@ same as in the retail game.
    relocations (`.word func_00113a40`, `.word D_00330000`), so the linker fills them in. That is what
    will later let us move code and data.
 
-Today `src/data/` has 20 files that cover every data byte of 0x325bd0-0x366390 and
-0x367418-0x37a4b4 that no linked unit owns.
+Today `src/data/` has 20 C files that cover every data byte of 0x325bd0-0x366390 and
+0x367418-0x37a4b4 that no linked unit owns. They were first written as `.s` by `tools/gen_data.py`.
 
 ## How a data unit is linked
 

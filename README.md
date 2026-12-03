@@ -9,7 +9,7 @@ It builds the current executable:
 * SLPM\_666.75: sha256sum: `d869ce4b8edd61cb978c4ff9ede595fe4d7d7b21cbb96a145275217120d8bc87`
 
 > [!IMPORTANT]
-> This repository does **not** contain any game data: no executable, disc image or assets.
+> This repository does **not** contain the game: no executable, disc image or asset files.
 > A legally obtained copy of the game is required to build it. This repository is not a PC
 > port or any other port. It is an unofficial fan project, not
 > affiliated with or endorsed by Square Enix, Disney or Sony Interactive Entertainment.
@@ -32,7 +32,7 @@ It builds the current executable:
 | Functions that compile to the original bytes | **11,509 / 11,509 (100%)** |
 | Game code built from C/C++ source | **96.8%** |
 | Game code still kept as hand-copied assembly (`.s` files) | 3.1% (128 files) |
-| Game data (tables, strings, constants) built from source | not started |
+| Game data (tables, strings, constants) built from source | **about 99%** (all in C; about 3 KB still copied) |
 | Functions with a real name | about 3,600 of 11,500 (about 30%) |
 
 Every commit keeps the rebuilt `kh2.elf` byte-identical to the retail executable.
@@ -54,10 +54,11 @@ Small jobs that are still open in this step:
   statements or extra `volatile` words to make the compiler produce the original order. See
   `notes/detrick.md`.
 
-**1. Data as source.** The game's tables, strings and constants are still copied from your copy
-of the original executable. This step turns them into C/C++ structs, arrays and constants in the
-source files, so that the build makes them itself. Some files already declare their data at the
-right address, but the build does not use those bytes yet.
+**1. Data as source (mostly done).** The game's tables, strings and constants are now C source
+(`src/data/*.c` and the data of the linked units). The build makes them itself, and it stops if any
+byte differs from the original. Pointers inside the data are real references that the linker fills
+in. What is left: the `.ctors`/`.dtors` tables, a few small gaps, 8 C++ runtime tables, and better
+types and names for the tables that are still plain number arrays. See `notes/data.md`.
 
 **2. A shiftable build.** Today every source file is placed at a fixed address, on top of a copy of
 the original executable. If you add one instruction, everything after it moves and the addresses
