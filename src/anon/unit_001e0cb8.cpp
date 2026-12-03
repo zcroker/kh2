@@ -2448,6 +2448,7 @@ s32* func_001e4320(s32* pData)
     u8* model;
     u8* base;
     u8* v;
+    u8* top;
     PartPrim* p;
     for (i = 0; i < nModel; i++) {
         model = (u8*)*pData++;
@@ -2456,11 +2457,12 @@ s32* func_001e4320(s32* pData)
         p = (PartPrim*)(base + ((s32*)base)[1]);
         ASSERT(0 == (int)model % 16, D_0036ed10, 1196);
         while (p->type != -1) {
+            // start of this primitive's vertex data, kept for the step to the next header (its own variable:
+            // p ends here, so p is short-lived and gets s0 before nNum)
+            top = (u8*)(p + 1);
             nType = p->type;
             nNum = p->count;
-            p++;
-            asm("" : "+r"(p));
-            v = (u8*)p;
+            v = top;
             switch (nType) {
             case 0: LOOP3(20)
             case 1: LOOP3(28)
@@ -2474,7 +2476,7 @@ s32* func_001e4320(s32* pData)
                 func_001e2ad8(D_0036ea98, D_0036e9d0, 1332, D_0036eaa0);
                 break;
             }
-            p = (PartPrim*)((u8*)p + nSize * nNum);
+            p = (PartPrim*)(top + nSize * nNum);
         }
     }
     return pData;
