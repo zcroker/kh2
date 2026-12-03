@@ -7,6 +7,9 @@
 #   text_end    end of its last function, including the alignment padding (exclusive)
 #   sections    other sections of the object and their original addresses, e.g. .data@00351eb8
 #               ("-" for none). The unit's .ctors entry goes to the game's .ctors table by itself.
+#               The build copies every listed section except .bss/.sbss into kh2.elf and stops if
+#               its bytes differ from the retail ones. ":nocopy" after the address (.rodata@003760e0:nocopy)
+#               links the section at its address but does not copy or check it (bytes still differ).
 #   flags       extra compiler flags for this file only ("-" for none)
 # How to convert another file: notes/linking.md
 source	text_start	text_end	sections	flags
@@ -112,12 +115,12 @@ src/anon/unit_002e5f70.cpp	002e5f28	002e7658	.rodata@00376040	-G0 -g -fno-strict
 src/anon/unit_002e1908.cpp	002e1908	002e2d18	.rodata@00375f08	-G0 -fno-strict-aliasing
 src/anon/unit_002e2d18.cpp	002e2d18	002e2ed0	.data@00362e70,.rodata@00375f50	-G0
 src/anon/unit_002eae08.cpp	002ead98	002eaf38	.data@003634e8,.rodata@003760d8	-G0
-src/anon/unit_002eaf38.cpp	002eaf38	002ec5f8	.rodata@003760e0	-G0 -fno-strict-aliasing
+src/anon/unit_002eaf38.cpp	002eaf38	002ec5f8	.rodata@003760e0:nocopy	-G0 -fno-strict-aliasing
 src/anon/unit_002ec5f8.cpp	002ec5f8	002ecd98	.bss@01e2c040,.rodata@00376160	-G0
 src/anon/unit_002ecdb0.cpp	002ecd98	002ee588	.rodata@00376188	-G0 -fno-strict-aliasing
 src/anon/unit_002ee8a8.cpp	002ee8a8	002ef1f8	.rodata@003761b0	-G0 -fno-strict-aliasing
 src/anon/unit_002ef1f8.cpp	002ef1f8	002ef6b0	.rodata@0037620c	-G0 -fno-strict-aliasing
-src/anon/unit_002ef6b0.cpp	002ef6b0	002ef8d0	.data@003638c0,.rodata@00376210	-G0
+src/anon/unit_002ef6b0.cpp	002ef6b0	002ef8d0	.data@003638c0,.rodata@00376210:nocopy	-G0
 src/anon/unit_002ef8d0.cpp	002ef8d0	002ef938	-	-G0 -fno-strict-aliasing
 src/anon/unit_002ef938.cpp	002ef938	002efbb8	-	-G0
 src/anon/unit_002efbb8.cpp	002efbb8	002efcc0	-	-G0
@@ -256,7 +259,7 @@ src/yasui/libys/light.cpp	00158900	001589d0	.data@0034a998	-G0
 src/harata/libdk/bookcamera.cpp	001589d0	00159070	.data@0034a9b0,.bss@004f35a0,.rodata@0036b314	-G0 -fno-strict-aliasing
 src/anon/unit_00241f20.cpp	00241f20	00241f98	.bss@01dae688	-G0
 src/anon/unit_00241fd0.cpp	00241f98	002422b8	-	-G0
-src/tozawa/crc.cpp	002422b8	00242478	.data@0035ecbc	-G0 -fno-strict-aliasing
+src/tozawa/crc.cpp	002422b8	00242478	.data@0035ecbc:nocopy	-G0 -fno-strict-aliasing
 src/anon/unit_00242478.cpp	00242478	00246f80	.rodata@0037190c	-G0 -g -fno-strict-aliasing
 src/anon/unit_00246f80.cpp	00246f80	00247198	-	-G0 -g -fno-strict-aliasing -fno-strength-reduce
 src/anon/unit_00247198.cpp	00247198	00247ff0	.rodata@00371ab4	-G0 -g -fno-strict-aliasing
@@ -343,7 +346,7 @@ src/anon/unit_002a4e38.cpp	002a4e38	002a52b0	-	-G0 -g -fno-strict-aliasing -fmov
 src/anon/unit_002a52b0.cpp	002a52b0	002a5590	-	-G0
 src/anon/unit_002a5a90.cpp	002a5a90	002a7308	.rodata@00374bac	-G0 -g
 src/anon/unit_002a7308.cpp	002a7308	002a8330	-	-G0 -g -fno-strict-aliasing -fmove-all-movables
-src/anon/unit_002a8330.cpp	002a8330	002a8748	.rodata@00374c18	-G0 -fno-strict-aliasing
+src/anon/unit_002a8330.cpp	002a8330	002a8748	.rodata@00374c18:nocopy	-G0 -fno-strict-aliasing
 src/anon/unit_002a8748.cpp	002a8748	002a8ac8	-	-G0 -fno-strength-reduce
 src/anon/unit_002a8ac8.cpp	002a8ac8	002a9100	-	-G0 -g
 src/anon/unit_002a9100.cpp	002a9100	002a92a0	-	-G0 -fno-strict-aliasing -fmove-all-movables
@@ -494,7 +497,7 @@ src/anon/unit_00194790.cpp	00194790	00195c80	.rodata@0036d020	-G0 -fno-strict-al
 src/anon/unit_00195c80.cpp	00195c80	00195d00	-	-G0 -g -fno-strict-aliasing
 src/anon/unit_00195d00.cpp	00195d00	00196bf0	.rodata@0036d048	-G0 -fno-strict-aliasing
 src/anon/unit_00196ca8.cpp	00196bf0	00197fe0	.rodata@0036d078	-G0 -fno-strict-aliasing
-src/harata/libdk/talkcamera.cpp	00159790	00159ce0	.data@0034aa10,.bss@004f3600,.rodata@0036b364	-G0 -fno-strict-aliasing
+src/harata/libdk/talkcamera.cpp	00159790	00159ce0	.data@0034aa10:nocopy,.bss@004f3600,.rodata@0036b364	-G0 -fno-strict-aliasing
 src/harata/libdk/targetcamera.cpp	00159ce0	0015a810	.data@0034aa30,.bss@004f3604,.rodata@0036b378	-G0
 src/anon/unit_00159240.cpp	00159240	00159790	.data@0034aa08,.bss@004f35b0,.rodata@0036b32c	-G0
 src/anon/unit_001a8098.cpp	001a8098	001a82b0	.data@01c6cb90	-G0 -fno-strict-aliasing
@@ -539,7 +542,7 @@ src/anon/unit_001117d8.cpp	001117d8	00113628	.rodata@0036a560	-G0 -g -fno-strict
 src/anon/unit_00113628.cpp	00113628	00113fb0	.rodata@0036a57c	-G0 -fno-strict-aliasing
 src/anon/unit_00113fb0.cpp	00113fb0	001149a0	-	-G0 -fno-strict-aliasing
 src/anon/unit_00114a90.cpp	001149a0	00117588	.rodata@0036a770	-G0 -fno-strict-aliasing
-src/anon/unit_00117778.cpp	00117588	00117808	.rodata@0036a7ec	-G0
+src/anon/unit_00117778.cpp	00117588	00117808	.rodata@0036a7ec:nocopy	-G0
 src/anon/batch_w2371_nsi.cpp	00117808	001178b8	.rodata@0036a800	-G0
 src/anon/unit_001178b8.cpp	001178b8	001182d0	.rodata@0036a808	-G0
 src/anon/unit_001182d0.cpp	001182d0	00118958	.rodata@0036a838	-G0
@@ -839,14 +842,14 @@ src/newlib/libc/errno.c	00316d08	00316d18	-	-G0
 src/newlib/libc/fputs.c	00316d18	00316d68	-	-G0
 src/anon/newlib_memcmp.s	00316d68	00316e00	-	-
 src/libgcc/ee-gthr.c	00316e00	00316e20	.data@00367928	-G0
-src/libsupc++/eh_personality.cpp	003149e8	00315418	.rodata@003785b0,.gnu.linkonce.d._ZTISt13bad_exception@00367790	-G0 -fexceptions -frtti
+src/libsupc++/eh_personality.cpp	003149e8	00315418	.rodata@003785b0,.gnu.linkonce.d._ZTISt13bad_exception@00367790:nocopy	-G0 -fexceptions -frtti
 src/libsupc++/eh_terminate.cpp	00315418	003154a8	.data@003677a8	-G0 -fexceptions
 src/libsupc++/eh_throw.cpp	003154a8	003155c0	.rodata@003785f0	-G0 -fexceptions
 src/libsupc++/pure.cpp	003155c0	003155e8	.rodata@003785f8	-G0 -fexceptions
-src/libsupc++/tinfo.cpp	003155e8	00316560	.gnu.linkonce.d._ZTVN10__cxxabiv121__vmi_class_type_infoE@003677b0,.gnu.linkonce.d._ZTVN10__cxxabiv120__si_class_type_infoE@003677e0,.gnu.linkonce.d._ZTVN10__cxxabiv117__class_type_infoE@00367810,.gnu.linkonce.d._ZTVSt10bad_typeid@00367840,.gnu.linkonce.d._ZTVSt8bad_cast@00367858,.gnu.linkonce.d._ZTVSt9type_info@00367870	-G0 -fexceptions -frtti
+src/libsupc++/tinfo.cpp	003155e8	00316560	.gnu.linkonce.d._ZTVN10__cxxabiv121__vmi_class_type_infoE@003677b0:nocopy,.gnu.linkonce.d._ZTVN10__cxxabiv120__si_class_type_infoE@003677e0:nocopy,.gnu.linkonce.d._ZTVN10__cxxabiv117__class_type_infoE@00367810:nocopy,.gnu.linkonce.d._ZTVSt10bad_typeid@00367840:nocopy,.gnu.linkonce.d._ZTVSt8bad_cast@00367858:nocopy,.gnu.linkonce.d._ZTVSt9type_info@00367870:nocopy	-G0 -fexceptions -frtti
 src/libsupc++/eh_alloc.cpp	00316560	003166f0	.data@003678e8,.bss@01e3c770	-G0 -fexceptions
 src/libsupc++/eh_catch.cpp	003166f0	003167f8	-	-G0 -fexceptions
-src/libsupc++/eh_exception.cpp	003167f8	003168d8	.gnu.linkonce.d._ZTVSt13bad_exception@003678f0,.gnu.linkonce.d._ZTVSt9exception@00367908	-G0 -fexceptions -frtti
+src/libsupc++/eh_exception.cpp	003167f8	003168d8	.gnu.linkonce.d._ZTVSt13bad_exception@003678f0,.gnu.linkonce.d._ZTVSt9exception@00367908:nocopy	-G0 -fexceptions -frtti
 src/libsupc++/eh_globals.cpp	003168d8	00316d08	.data@00367920,.bss@01e4c790	-G0 -fexceptions
 src/libgcc/unwind-dw2.c	00316e20	00319788	.data@00369d50,.rodata@00378618,.bss@01e4c7b0	-G0 -fexceptions
 src/sdk/libgraph_002f1e18.c	002f1e18	002f20c0	.rodata@003762c8	-G0 as=ee-as

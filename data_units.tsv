@@ -1,0 +1,29 @@
+# Data units: source files that hold only initialized data for one fixed address range (no functions).
+# The build links each one at its range and copies the linked bytes into kh2.elf; they must be the
+# retail bytes. Pointers in the data are relocations, resolved by the linker.
+# How to add or convert one: notes/data.md. Generator: tools/gen_data.py.
+# Columns:
+#   source  the data file (.s, or .c/.cpp holding only data)
+#   start   first address of the range
+#   end     end of the range (exclusive); the object's data must be exactly end - start bytes
+source	start	end
+src/data/data_00325bd0.s	00325bd0	00327400
+src/data/data_00327400.s	00327400	00329790
+src/data/data_00329790.s	00329790	0033cc38
+src/data/data_0033cc48.s	0033cc48	00340000
+src/data/data_00340000.s	00340000	00341800
+src/data/data_00341800.s	00341800	00344800
+src/data/data_00344800.s	00344800	00347cc0
+src/data/data_00347cf4.s	00347cf4	0034b240
+src/data/data_0034b248.s	0034b248	0034d3c0
+src/data/data_0034d848.s	0034d848	00350990
+src/data/data_003509b0.s	003509b0	00352b60
+src/data/data_00352bd0.s	00352bd0	00354bd0
+src/data/data_00354bd0.s	00354bd0	0035dfb0
+src/data/data_0035e020.s	0035e020	0035ecbc
+src/data/data_0035ecc8.s	0035ecc8	00361f60
+src/data/data_00361f64.s	00361f64	00363d18
+src/data/data_00363d48.s	00363d48	00366390
+src/data/data_00367418.s	00367418	003720f4
+src/data/data_00372140.s	00372140	003785b0
+src/data/data_003789b0.s	003789b0	0037a4b4

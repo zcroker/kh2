@@ -19,6 +19,7 @@ GENERATED_DIR = OUT_DIR / "generated"
 BOUNDARIES_TSV = ROOT / "layout.tsv"
 REGISTRY_TSV = ROOT / "functions.tsv"
 UNITS_TSV = ROOT / "linked_units.tsv"
+DATA_UNITS_TSV = ROOT / "data_units.tsv"
 TARGET_PATH = ROOT / "kh2.elf"
 PS2_DOCKER_PREPARE = ROOT / "docker" / "ps2" / "prepare.sh"
 PS2_DOCKER_IMAGE = os.environ.get(
@@ -646,6 +647,9 @@ class LinkedUnit:
     end: int
     sections: Tuple[Tuple[str, int], ...]
     flags: str
+    # Sections marked ":nocopy" in the sections column: linked at their address, but their bytes
+    # differ from the retail ones, so normalize does not copy (or check) them.
+    nocopy: frozenset = frozenset()
 
     def contains(self, addr: int) -> bool:
         return self.start <= addr < self.end
@@ -663,12 +667,50 @@ def load_units(path: Path = UNITS_TSV) -> List[LinkedUnit]:
             raise ValueError(f"{path}:{lineno}: expected source, text_start, text_end, sections, flags")
         source, start, end, sections, flags = (p.strip() for p in parts)
         secs: List[Tuple[str, int]] = []
+        nocopy: set = set()
         if sections != "-":
             for item in sections.split(","):
                 name, _, addr = item.partition("@")
+                addr, _, mark = addr.partition(":")
+                if mark and mark.strip() != "nocopy":
+                    raise ValueError(f"{path}:{lineno}: unknown section mark :{mark} (only :nocopy)")
                 secs.append((name.strip(), parse_hex_addr(addr)))
+                if mark:
+                    nocopy.add(name.strip())
         unit = LinkedUnit(source, parse_hex_addr(start), parse_hex_addr(end), tuple(secs),
-                          "" if flags == "-" else flags)
+                          "" if flags == "-" else flags, frozenset(nocopy))
+        if unit.end <= unit.start:
+            raise ValueError(f"{path}:{lineno}: empty range")
+        for other in units:
+            if unit.start < other.end and other.start < unit.end:
+                raise ValueError(f"{path}:{lineno}: overlaps {other.source}")
+        units.append(unit)
+    return units
+
+
+@dataclass(frozen=True)
+class DataUnit:
+    """A row of data_units.tsv: a source file that holds only initialized data for [start, end)."""
+    source: str
+    start: int
+    end: int
+
+    def contains(self, addr: int) -> bool:
+        return self.start <= addr < self.end
+
+
+def load_data_units(path: Path = DATA_UNITS_TSV) -> List[DataUnit]:
+    """Rows of data_units.tsv (source, start, end): data-only files linked at their original address."""
+    units: List[DataUnit] = []
+    if not path.exists():
+        return units
+    for lineno, parts in _iter_registry_parts(path):
+        if parts[0] == "source":
+            continue
+        if len(parts) != 3:
+            raise ValueError(f"{path}:{lineno}: expected source, start, end")
+        source, start, end = (p.strip() for p in parts)
+        unit = DataUnit(source, parse_hex_addr(start), parse_hex_addr(end))
         if unit.end <= unit.start:
             raise ValueError(f"{path}:{lineno}: empty range")
         for other in units:

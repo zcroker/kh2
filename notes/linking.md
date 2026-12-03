@@ -1,5 +1,7 @@
 # Linked units: how to convert a source file
 
+(Data-only files: see `notes/data.md`.)
+
 A linked unit is one source file that the build compiles as one object and links whole at its
 original address. The functions stay in source order inside one `.text`, and the linker resolves
 every address. The build then copies the unit's whole range from the link into `kh2.elf`. It does
@@ -23,8 +25,8 @@ The list of units is `linked_units.tsv` at the repo root. The first unit is
   main toolchain's assembler (`/opt/ps2/gcc/bin/ee-as`) builds the object. `objects.mk` then gets `UNIT_AS`.
   Why: ee-gcc 2.9 never puts a volatile load or store into a delay slot, and its own assembler never moves
   an instruction into one. Sony's libgraph has hardware-register accesses in `jr ra` / `jal` delay slots
-  (`sceGsResetPath`: the last `GIF_CTRL = 1`). The main toolchain's assembler does that move (it swaps the
-  instruction before a jump with the jump when the slot is empty), so plain volatile C matches.
+  (`sceGsResetPath`: the last `GIF_CTRL = 1`). The main toolchain's assembler does that move. If the
+  slot is empty, it swaps the instruction before a jump with the jump. So plain volatile C matches.
   Example: `src/sdk/libgraph_002f1e18.c`. Other Sony libraries (libcdvd, libkernl) keep `lw; jal; nop`
   for volatile loads, so do not use the token there.
 - `docker/ps2/prepare.sh` gets both old compilers from decomp.me's compiler releases into
@@ -77,9 +79,9 @@ Show the original range: `~/re/kh2/dis.sh 1c8d80 256` (address in hex, size in d
 
 ## Limits today
 
-- Only functions are copied into `kh2.elf`. The data sections are linked at their real address so
-  that the code's addresses come out right, but their bytes are not copied yet. Make sure that the
-  data the unit defines is the same as the retail bytes (zero for mutex).
+- The data sections in the `sections` column are copied into `kh2.elf` too (not `.bss`). If their bytes
+  differ from the retail bytes, the build stops. See `notes/data.md` (also for the `:nocopy` mark, and
+  for the data files in `src/data` that a new unit's data section can overlap).
 - `try.sh` copies a file to a temporary folder, so a named file with a local `#include` does not
   compile there. Use the compile command above for a unit.
 - In objdiff, a unit's functions show the names from `functions.tsv` (for mutex: `ctarget_001c8db8`,
@@ -91,28 +93,36 @@ Show the original range: `~/re/kh2/dis.sh 1c8d80 256` (address in hex, size in d
 
 ## Linking whole-asm functions (2026-11-18)
 
-Decision: linking is closed out first. A function whose only source is a `.s` file (whole-function
-assembly) is linked AS ASSEMBLY, as its own row in `linked_units.tsv`, and converted to C/C++ later.
+Decision: linking is closed out first. Some functions have only a `.s` file (whole-function assembly)
+as source. Such a function is linked AS ASSEMBLY, as its own row in `linked_units.tsv`. It is
+converted to C/C++ later.
 
 - A `.s` row works like any other row, with these differences (`build_elf.py link-sections`):
-  the unit section takes the object's `.text.*` sections in file order (every `.s` puts each function
-  in its own `.section .text.func_ADDR`; the 20 zero bytes ee-as leaves in the plain `.text` are not
-  part of the unit), and the rest of the range up to `text_end` is zero-filled (alignment nops).
+  - The unit section takes the object's `.text.*` sections in file order. Every `.s` puts each
+    function in its own `.section .text.func_ADDR`. The 20 zero bytes that ee-as leaves in the plain
+    `.text` are not part of the unit.
+  - The rest of the range up to `text_end` is filled with zeros (alignment nops).
   Code longer than the range stops the link ("cannot move location counter backwards").
   The `sections` and `flags` columns are `-`.
 - One `.s` file that holds several functions from different places is split first: each function
   that gets linked moves to its own `asm_ADDR.s` next to the old file. The asm text moves unchanged.
-  The new file keeps the old file's general header, the `.set` lines and the header entry of that
-  function (the closest C drafts and the blockers: they are the notes for the later conversion).
-- `text_end`: the next function or unit start when only alignment padding (< 8 bytes) lies between;
-  otherwise the function's own end (an unwritten gap after it stays outside the unit).
+  The new file keeps the old file's general header and the `.set` lines. It also keeps the header
+  entry of that function (the closest C drafts and the blockers). These are the notes for the later
+  conversion.
+- `text_end`: if only alignment padding (< 8 bytes) lies between the function and the next function or
+  unit, use the start of that next one. Otherwise use the function's own end. (An unwritten gap after
+  it stays outside the unit.)
 
 Steps:
-1. In a work folder copied from a built main: split the function out of its `.s` file if needed.
+1. In a work folder copied from a built main: if the `.s` file holds more functions, split the function
+   out of it.
 2. Add the row `src/.../asm_ADDR.s  START  END  -  -` to `linked_units.tsv` in address order.
 3. `make`: `MATCHED!`, and `cmp kh2.elf SLPM_666.75` is silent.
 4. Publish as usual, and log the function as linked whole asm (kind `whole asm linked in unit`, with the
    new file), so the conversion pass finds it. `.s` rows in `linked_units.tsv` list what is left.
 
-Converting one later: write the C/C++ into the neighbouring unit's file (in address order), extend
-that row's range over the function, delete the `.s` row and the `.s` file (or its block), rebuild.
+Converting one later:
+1. Write the C/C++ into the neighbouring unit's file (in address order).
+2. Extend that row's range over the function.
+3. Delete the `.s` row and the `.s` file (or its block).
+4. Rebuild.
