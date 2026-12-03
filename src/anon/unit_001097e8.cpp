@@ -22,9 +22,10 @@ void func_00133898(PkCtx97e8*, s32, u32, u32) asm("func_00133898");
 /*TARGET 001097e8*/
 // Uploads an image to GS memory, splitting it in two transfers when it crosses a page row.
 // Cases are in 32/16/8/4-bit order and the function leaves early when there is no second part
-// (the two end calls are merged by cross-jumping). The empty asm on the tag count keeps one
-// scheduling slot between the count's conversion and the call arguments: without it the
-// scheduler moves the data argument one packet store early.
+// (the two end calls are merged by cross-jumping). The tag count needs one scheduling slot
+// between its conversion and the call arguments, else the scheduler moves the data argument one
+// packet store early: the second call gets it from its last argument written as z + 1 - n (folded
+// to 0 only after CSE, so a pseudo copy sits in that slot); the first call still uses an empty asm.
 void func_001097e8(u32 buf, u32 dbp, u32 dbw, u32 dsax, u32 dsay, u32 w, u32 h, u32 psm, u8* data) asm("func_001097e8");
 void func_001097e8(u32 buf, u32 dbp, u32 dbw, u32 dsax, u32 dsay, u32 w, u32 h, u32 psm, u8* data)
 {
@@ -119,8 +120,8 @@ void func_001097e8(u32 buf, u32 dbp, u32 dbw, u32 dsax, u32 dsay, u32 w, u32 h, 
     g->img.nloop = qwc2;
     {
         s32 n = g->img.nloop;
-        asm("" : "+r"(n));
-        func_001337a0(&pk, data2, n, 0);
+        s32 z = n - 1;
+        func_001337a0(&pk, data2, n, z + 1 - n);
     }
     func_00133898(&pk, 0, 0x11000000, 0x13000000);
 }
