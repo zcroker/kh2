@@ -517,27 +517,24 @@ struct MgrW {
 union NumW { s32 n; f32 f; };
 struct Sub2W { u8 p[14]; u8 st; void set(u8 v) { st = v; } };
 // Adds node n (and recursively its children) to the manager's current group when it is flagged and enabled.
-// Register pins and one empty asm (w3729) fix the t6/t7 choice and the count-block order.
+// The group count is read through the manager-relative view (Bs) and the time through GT; idx is reused for the
+// status slot address.
 void func_00147c78(MgrW*, NodeW*) asm("func_00147c78");
 /*TARGET 00147d80*/
 void func_00147d80(MgrW* m, NodeW* n, f32 t) asm("func_00147d80");
 void func_00147d80(MgrW* m, NodeW* n, f32 t)
 {
-    u16 idx = n->idx;
+    u32 idx = n->idx;
     if ((n->flags & 4) && ((TblW*)((u32)m + (idx << 3) + 0x4364))->on) {
         if (n->beb) {
             s32 k = m->map[m->cur];
             func_00147c78(m, n);
             n->b0f = -128;
-            u32 o = k * 0x370 + (u32)m; GrpW* g = (GrpW*)(o + 0xc60); g->time = t; NumW* c = (NumW*)(o + 0xfc0); s32 i = c->n;
-            u32 a = (i << 2) + (u32)g;
-            s32 j = i + 1;
-            asm("" : "+r"(j) : "r"(a));
-            c->n = j; *(NodeW**)(a + 8) = n;
+            struct Bs { u8 pad[0xc60]; GrpW g; }; struct GT { u32 a; f32 time; }; Bs* b = (Bs*)(k * 0x370 + (u32)m); GrpW* g = &b->g; ((GT*)g)->time = t; g->list[b->g.num.n++] = n;
         }
-        register s32 cur asm("$14") = m->cur;
-        s32 two = 2;
-        ((Sub2W*)(cur + (u32)n + 0x100))->set(two);
+        idx = m->cur;
+        idx += (u32)n;
+        ((Sub2W*)(idx + 0x100))->set(2);
     }
     NodeW* c = 0;
     while ((c = !c ? n->child : c->next) != 0) func_00147d80(m, c, t);
