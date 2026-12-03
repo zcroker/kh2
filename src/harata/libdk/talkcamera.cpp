@@ -67,7 +67,7 @@ static f32 D_004f3600 = deg2rad(60.0f);   // view angle
 
 extern "C" {
 u8 D_0034aa10;            // active
-u8 D_0034aa11;            // mode
+u8 D_0034aa11 = 1;          // mode
 YS::TARGET D_0034aa18;
 }
 

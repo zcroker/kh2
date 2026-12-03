@@ -771,7 +771,7 @@ void rail_2ec248(void** c, u8* o) {
 }
 
 HV rail_2ec468(void* c, void* o) {
-    return h_0017c870(c, o, 0.9f, 0.985f);
+    return h_0017c870(c, o, 0.9f, 0.984999955f);
 }
 
 // ---- 2ec4a8 (src/anon/batch_w1783_nsa.cpp)

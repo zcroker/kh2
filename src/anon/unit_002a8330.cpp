@@ -13,7 +13,7 @@ extern u32 D_0035f200;
 extern u32 D_0035f214;
 extern u8* D_0035f604;
 extern LList* D_0035f600;
-extern s32 D_00374c2c;
+extern const s32 D_00374c2c;
 extern s32 D_00374c30;
 u8* func_002766d0(void);
 s32 func_0028b038(u32);
@@ -115,3 +115,5 @@ void Tz__JmMiniGame__UpdateList(void)
 }
 #undef it
 }
+
+extern "C" const s32 D_00374c2c = 0x39;

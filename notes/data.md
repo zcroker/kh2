@@ -15,7 +15,7 @@ same as in the retail game.
      build does not copy it. If it holds non-zero bytes, the build prints a warning.
    - `:nocopy` after the address (`.rodata@003760e0:nocopy`) links the section at its address but does
      not copy or check it. Use it only for a section whose bytes are still wrong. After you fix the
-     data, remove the mark. 14 sections have the mark today (see "What is left").
+     data, remove the mark. 8 sections have the mark today (see "What is left").
 
 2. **Data units.** A file that holds only data for one fixed address range (no functions). The list
    is `data_units.tsv` at the repo root:
@@ -129,12 +129,10 @@ Numbers are bytes of the file image 0x100000-0x37a800 (2,598,912 bytes).
 - Data from linked units' data sections: 130,829 (532 sections match. 4 more sit in the .bss area).
 - Data from data units (`src/data`): 210,791.
 - Still from SLPM: 3,136:
-  - 496 bytes in the 14 `:nocopy` unit sections:
-    - The typeinfo vtables of `src/libsupc++/tinfo.cpp`, `eh_personality.cpp` and `eh_exception.cpp`.
-      They point to typeinfo objects that are linked in `.cxx_rodata`, not at their game address.
-    - Floats that are one unit in the last place off: `unit_002eaf38.cpp`, `unit_00117778.cpp`.
-    - Wrong initial values: `src/tozawa/crc.cpp` 0x35ecbc, `src/harata/libdk/talkcamera.cpp` 0x34aa10,
-      `unit_002a8330.cpp` 0x374c18, `unit_002ef6b0.cpp` 0x376210.
+  - The 8 `:nocopy` unit sections: the typeinfo vtables of `src/libsupc++/tinfo.cpp`,
+    `eh_personality.cpp` and `eh_exception.cpp`. They point to typeinfo objects that are linked in
+    `.cxx_rodata`, not at their game address. The 6 other wrong sections (initial values and floats one
+    unit in the last place off) are fixed.
   - 844 bytes: `.ctors` 0x37a4b4-0x37a6e8, `.dtors` 0x37a6e8-0x37a800. The linker's `.ctors`/`.dtors`
     tables (built from the units' entries) are not in the game's order and are shorter, so they are not
     copied yet.

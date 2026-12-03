@@ -53,7 +53,7 @@ extern QV D_003a99e0;
 void Stitch_update_obj_pos(Stitch* self) asm("_ZN2kn6Stitch14update_obj_posEv");
 void Stitch_update_obj_pos(Stitch* self) {
     QV* p = &self->pos;
-    f32 k = 0.50364393f;
+    f32 k = 0.50364399f;
     QV r = func_0017ff68(&self->owner->sub);
     M_identity(&self->m0);
     M_rotateZ(&self->m0, FixRadian(self->pos.w - r.w));

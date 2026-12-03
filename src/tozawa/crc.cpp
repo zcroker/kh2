@@ -12,7 +12,7 @@ void func_00106450(u32*);
 
 ALLOCATOR* D_0035ecbc;
 u32* D_0035ecc0;
-u32 D_0035ecc4;
+u32 D_0035ecc4 = 0xffffffff;
 
 void func_002423a0(void);
 void func_00242408(void);

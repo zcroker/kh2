@@ -89,3 +89,5 @@ extern "C" void func_002ef7f0(s32 on) {
         if (--D_003638c8 == 0) MOVIE::functionCall(4, 0);
     }
 }
+
+extern "C" const s32 D_0037621c = 2;
