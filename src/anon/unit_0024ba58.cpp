@@ -651,10 +651,9 @@ void func_0024c950(void) {
     u32 w = func_001063f0(32, func_00103570());
     D_0035edf8 = w;
     func_002fde18(w, 0, 32);
-    register HeapHolder* hp asm("$15") = D_00347f80;
-    Alloc* h3 = hp->heap;
+    Alloc* h3 = D_00347f80->heap;
     s32 i = n - 1;
-    u8* r = h3->vt->alloc(h3, n * 408 + 4, 0);
+    u8* r = h3->vt->alloc(h3, n * 408 + 4, (void*)(i + 1 - n));  // zero folded after CSE: a2 is set late in sched1, so t7 is reused
     u8* arr = r + 4;
     *(s32*)r = n;
     u8* e = arr;
