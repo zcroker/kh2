@@ -340,6 +340,7 @@ void func_0029d318(void)
         if (t != 0) {
             s32 n = 0;
             s32 i;
+            s32 one = 1;
             for (i = 0; i < 5; i++) {
                 u16 id = t->ids[i];
                 W1650Item* it;
@@ -375,7 +376,7 @@ void func_0029d318(void)
                 func_0028dcc0(s, &D_0035f5b0.p->item[n]);
                 func_001395f8(s);
                 func_00138c68(s, a, b);
-                { register s32 one asm("$13") = 1; s->x1b0 = one; }
+                s->x1b0 = one;
                 s->x1a8 = d;
                 n++;
             }
