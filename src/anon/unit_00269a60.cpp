@@ -217,7 +217,7 @@ B:
 namespace n00269e20 {
 u32 func_00257770(void) asm("func_00257770");
 s32 func_00287bc0(void) asm("func_00287bc0");
-s32 func_002570a0(s32, s32) asm("func_002570a0");
+s32 func_002570a0(s32) asm("func_002570a0");
 s32 func_00269508(s32) asm("func_00269508");
 void func_0028dac8(u32, s32) asm("func_0028dac8");
 s32 func_0028be58(u32) asm("func_0028be58");
@@ -232,13 +232,12 @@ void Tz__CmEquip__FadeOutList(void) {
     u32 p = func_00257770();
     s32 m = func_00287bc0();
     u32 t = m - 5;
-    register s32 k asm("$5") = 0xe5;
     if (t < 5) {
-        s32 i = func_00269508(func_002570a0(2, k));
+        s32 i = func_00269508(func_002570a0(2));
         func_0028dac8(p, D_00373798[i].b);
         func_0028dac8(p + 0xb350, D_003737c8[i].b);
     } else {
-        func_0028dac8(p, k);
+        func_0028dac8(p, 0xe5);
         func_0028dac8(p + 0xb350, 0x121);
     }
     if (func_0028be58(D_0035f04c)) {
