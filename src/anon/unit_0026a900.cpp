@@ -964,7 +964,7 @@ void func_0026bc10(void)
     s32 h = func_00256b68(1);
     func_0028d8c0(h, 0x753d, D_0035ef68, D_0035ef64, D_0035f03c, 312, 313, 0);
     for (i = 0; i < func_00281100(D_0035f010); i++) {
-        for (s32 k = 0; k < 4; k++) (*(Big* volatile*)&D_0035f0f4)->arr[i][k].h = (i != 3) ? 315 : 316;
+        for (s32 k = 0; k < 4; k++) D_0035f0f4->arr[i][k].h = (i != 3) ? 315 : 316;
     }
     n = 0;
     saved = D_0035f3d4;
