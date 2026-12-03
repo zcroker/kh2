@@ -427,27 +427,27 @@ void func_0022d9b0(WinReq *req, u32 task)
   switch (req->mode)
   {
     case 0:
-      for (; __builtin_expect(i < 32, 0); i++)
+      for (; i < 32; i++)
     {
       if (D_01dad9c0[i].obj == 0)
       {
-        void *w;
-        s16 id;
         switch (req->kind)
         {
           case 0:
-            id = req->id;
-            w = W1688_area_alloc(0xb6c);
+          {
+            s16 id = req->id;
+            void* w = W1688_area_alloc(0xb6c);
             func_001ad0f8(w, id, 0);
             W1688_obj2d_ctor(W1688_area_alloc(0x1c), w);
             D_01dad9c0[i].obj = (void **) w;
             break;
+          }
 
           case 1:
             if (req->group)
           {
-            id = req->id;
-            w = W1688_area_alloc(0x1230);
+            s16 id = req->id;
+            void* w = W1688_area_alloc(0x1230);
             func_001ad330(w, id);
             W1688_obj2d_ctor(W1688_area_alloc(0x1c), w);
             D_01dad9c0[i].obj = (void **) w;
@@ -455,8 +455,8 @@ void func_0022d9b0(WinReq *req, u32 task)
           }
           else
           {
-            id = req->id;
-            w = W1688_area_alloc(0x1230);
+            s16 id = req->id;
+            void* w = W1688_area_alloc(0x1230);
             func_001ad330(w, id);
             W1688_obj2d_ctor(W1688_area_alloc(0x1c), w);
             D_01dad9c0[i].obj = (void **) w;
