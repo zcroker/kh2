@@ -28,16 +28,18 @@ struct E1 { u32 p; u8 b[3]; u8 f; };
 extern E1 D_003742c8[] asm("D_003742c8");
 extern s8 D_00374268[] asm("D_00374268");
 extern char D_00374270[] asm("D_00374270");
-s32 func_00283a58(s32, s32) asm("func_00283a58");
+u32 func_00283a58(void) asm("func_00283a58");
 void func_002fee78(char*, const char*, ...) asm("func_002fee78");
 /*TARGET 00283eb8*/
 // Formats entry a1 of the D_003742c8 table into a0.
 void func_00283eb8(char* a0, s32 a1) asm("func_00283eb8");
 // Formats entry a1 of the D_003742c8 table into a0.
 void func_00283eb8(char* a0, s32 a1) {
-    register E1* e asm("$15") = &D_003742c8[a1]; // pin: entry address in t7
+    // The callee takes no arguments: a1 is then free after the index shift, so its copy stays in a1
+    // and the entry address lands in t7 by itself.
+    E1* e = &D_003742c8[a1];
     u8 f = e->f;
-    s32 v = func_00283a58((s32)a0, a1);
+    s32 v = func_00283a58();
     if (f & 0xfb) {
         if (v != 1 || (f & 2)) goto T;
     }
