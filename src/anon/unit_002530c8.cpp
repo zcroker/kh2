@@ -582,34 +582,26 @@ extern u32 D_0035eec0[] asm("D_0035eec0");
 extern Slot D_0035eee0[] asm("D_0035eee0");
 extern s32 D_0035ef54 asm("D_0035ef54");
 u8* func_00253b30(u8*, u32) asm("func_00253b30");
-void func_002ff2e8(u8*) asm("func_002ff2e8");
+void func_002ff2e8(u8*, u32) asm("func_002ff2e8");
 s32 func_00253b00() asm("func_00253b00");
 void func_00253978(void*) asm("func_00253978");
 void func_002539d0(void*) asm("func_002539d0");
 void YS__FILE__ReadBarBack(u8*, s32, void (*)(void*), Slot*) asm("YS__FILE__ReadBarBack");
 void YS__FILE__ReadBack(u8*, s32, void (*)(void*), Slot*) asm("YS__FILE__ReadBack");
 /*TARGET 002539e8*/
-// Starts slot idx's request (idx 6 fills buf itself): records a ticket, sets state 2 and
-// queues it with a completion callback.
-// key is pinned to s2 (both buffer results share it); the empty asm keeps a label at the
-// start of the non-6 arm, so the first beq's delay slot is filled from its target as in the original.
+// Starts slot idx's request (idx 6 copies the caller's name into buf with func_002ff2e8, a
+// two-argument string copy): records a ticket, sets state 2 and queues it with a completion callback.
 s32 Tz__CMData__BackRead(s32 idx0, u32 key0) asm("Tz__CMData__BackRead");
-// Starts slot idx's request (idx 6 fills buf itself): records a ticket, sets state 2 and
-// queues it with a completion callback.
-// key is pinned to s2 (both buffer results share it); the empty asm keeps a label at the
-// start of the non-6 arm, so the first beq's delay slot is filled from its target as in the original.
-s32 Tz__CMData__BackRead(s32 idx0, u32 key0)
+s32 Tz__CMData__BackRead(s32 idx, u32 key0)
 {
     u8 buf[128];
-    s32 idx = idx0;
     if (D_0035ef58) return -1;
-    register u32 key asm("$18") = key0;
-    if (!key) key = D_0035eec0[idx];
+    u32 key;
+    if (key0) key = key0; else key = D_0035eec0[idx];
     if (idx != 6) {
-        lab: asm("" :: "X"(&&lab));
         key = (u32)func_00253b30(buf, key);
     } else {
-        func_002ff2e8(buf);
+        func_002ff2e8(buf, key0);
         key = (u32)buf;
     }
     Slot* s = &D_0035eee0[idx];

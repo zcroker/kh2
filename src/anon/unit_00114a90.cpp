@@ -2026,13 +2026,11 @@ void kn__Stitch__pre_exec(E116Obj* o)
                 q[3] = func_00194690(o->model);
             }
             if (o->slots[i].flags & 0x10) {
-                o->slots[i].flags |= 3;
                 register E116Vec* qp asm("$16");
-                s32 one = 1;
-                asm volatile("" : "+r"(one));
+                o->slots[i].flags |= 3;
                 qp = &o->slots[i].pos;
+                u8* c = func_00106a60(1);
                 asm("" : "+r"(qp));
-                u8* c = func_00106a60(one);
                 E116_xformPt(qp, (E116Mtx*)(c ? c + 16 : 0), &pos);
             }
             break;
