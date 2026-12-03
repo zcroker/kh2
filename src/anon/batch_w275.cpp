@@ -70,7 +70,7 @@ void* YS__ITEM__WhereGet(void*, void*, s32);
 void YS__ITEM__Get(void*, void*, s32);
 void func_001bf378(u8* p, u8* t);  // 0x001bf378: definition moved into src/anon/unit_001bc568.cpp
 extern u8* D_00347F80;
-extern u8 D_0035E190;
+extern u8 D_0035e190;
 extern u8 D_00347F98;
 extern u8 D_00347E60;
 extern u8 D_0035DFB0;
