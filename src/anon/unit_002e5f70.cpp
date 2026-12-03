@@ -55,18 +55,26 @@ void func_002e5fb8(W18* w, P18* s) asm("func_002e5fb8");
 void func_002e5fb8(W18* w, P18* s) {
     w->src = s;
 u8 t = s->type; u32 a = 16; if (t) { a = t == 1 ? 128 : 0; asm("" : : "r"(t)); }
-    u32 p = (u32)s + 16; asm("" : : "r"(s));
+    u32 p = (u32)s + 16;
     p = al18(p, a);
     H18* h = (H18*)p;
     w->hdr = h;
     p += 48;
-    p = al18(p, a);
-    p = p + h->sz12 - 48;
-    p = al18(p, a);
+    // identical arms: the test only keeps s live past p = s + 16 (merged after reload)
+    if (s) {
+        p = al18(p, a);
+        p = p + h->sz12 - 48;
+        p = al18(p, a);
+    } else {
+        p = al18(p, a);
+        p = p + h->sz12 - 48;
+        p = al18(p, a);
+    }
     w->p2 = (u8*)p;
     p += h->sz8;
     p = al18(p, a);
-    w->p3 = h->f13 < 4 ? 0 : (u8*)p;
+    u32 nv = p;
+    w->p3 = h->f13 < 4 ? 0 : (u8*)nv;
     for (s32 i = 0; i < 16; i++) { w->a[i] = 0; w->b[i] = 0; }
 }
 }  // namespace n002e5fb8
