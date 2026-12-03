@@ -5,17 +5,7 @@ INCLUDE out/generated/symbols.ld
 SECTIONS {
   /* @CXX_SECTIONS@ */
 
-  . = 0x0037A4B4;
-  .ctors : {
-    KEEP(*(SORT(.ctors.*)))
-    KEEP(*(.ctors))
-  }
-
-  . = 0x0037A6E8;
-  .dtors : {
-    KEEP(*(SORT(.dtors.*)))
-    KEEP(*(.dtors))
-  }
+  /* @CTORS_DTORS@ (src/data/ctors_dtors.ld: .ctors 0x37a4b4, .dtors 0x37a6e8) */
 
   . = 0x00400000;
   .cxx_text : {

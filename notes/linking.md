@@ -40,7 +40,9 @@ The list of units is `linked_units.tsv` at the repo root. The first unit is
 - `build_elf.py link-sections`: `cxx_sections.ld` gets `.kh2unit_<start>` with the object's `.text`
   at the start address, plus one section per entry in the `sections` column. No `.kh2cxx_<addr>`
   sections are made for addresses inside the unit.
-- The unit's `.ctors` entry goes into the `.ctors` output section by itself (`kh2.ld`).
+- The unit's `.ctors`/`.dtors` entry must be listed at its place in `src/data/ctors_dtors.ld` (see
+  `notes/data.md`); if the unit replaces a `LONG(ABSOLUTE(func_...))` line there, use
+  `KEEP(out/build/<unit>.o(.ctors))` instead.
 - `normalize`: makes sure that the linked `.kh2unit_<start>` is exactly `text_end - text_start`
   bytes, then copies that range. A size difference is a build error.
 - If a unit changed, the build skips the fast link and runs the full link.

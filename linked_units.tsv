@@ -842,14 +842,14 @@ src/newlib/libc/errno.c	00316d08	00316d18	-	-G0
 src/newlib/libc/fputs.c	00316d18	00316d68	-	-G0
 src/anon/newlib_memcmp.s	00316d68	00316e00	-	-
 src/libgcc/ee-gthr.c	00316e00	00316e20	.data@00367928	-G0
-src/libsupc++/eh_personality.cpp	003149e8	00315418	.rodata@003785b0,.gnu.linkonce.d._ZTISt13bad_exception@00367790:nocopy	-G0 -fexceptions -frtti
+src/libsupc++/eh_personality.cpp	003149e8	00315418	.rodata@003785b0,.gnu.linkonce.d._ZTISt13bad_exception@00367790,.gnu.linkonce.d._ZTISt9exception@003677a0,.gnu.linkonce.r._ZTSSt13bad_exception@003789b0,.gnu.linkonce.r._ZTSSt9exception@003789c8	-G0 -fexceptions -frtti
 src/libsupc++/eh_terminate.cpp	00315418	003154a8	.data@003677a8	-G0 -fexceptions
 src/libsupc++/eh_throw.cpp	003154a8	003155c0	.rodata@003785f0	-G0 -fexceptions
 src/libsupc++/pure.cpp	003155c0	003155e8	.rodata@003785f8	-G0 -fexceptions
-src/libsupc++/tinfo.cpp	003155e8	00316560	.gnu.linkonce.d._ZTVN10__cxxabiv121__vmi_class_type_infoE@003677b0:nocopy,.gnu.linkonce.d._ZTVN10__cxxabiv120__si_class_type_infoE@003677e0:nocopy,.gnu.linkonce.d._ZTVN10__cxxabiv117__class_type_infoE@00367810:nocopy,.gnu.linkonce.d._ZTVSt10bad_typeid@00367840:nocopy,.gnu.linkonce.d._ZTVSt8bad_cast@00367858:nocopy,.gnu.linkonce.d._ZTVSt9type_info@00367870:nocopy	-G0 -fexceptions -frtti
+src/libsupc++/tinfo.cpp	003155e8	00316560	.gnu.linkonce.d._ZTVN10__cxxabiv121__vmi_class_type_infoE@003677b0,.gnu.linkonce.d._ZTVN10__cxxabiv120__si_class_type_infoE@003677e0,.gnu.linkonce.d._ZTVN10__cxxabiv117__class_type_infoE@00367810,.gnu.linkonce.d._ZTVSt10bad_typeid@00367840,.gnu.linkonce.d._ZTVSt8bad_cast@00367858,.gnu.linkonce.d._ZTVSt9type_info@00367870,.gnu.linkonce.d._ZTIN10__cxxabiv121__vmi_class_type_infoE@00367890,.gnu.linkonce.d._ZTIN10__cxxabiv120__si_class_type_infoE@003678a0,.gnu.linkonce.d._ZTIN10__cxxabiv117__class_type_infoE@003678b0,.gnu.linkonce.d._ZTISt10bad_typeid@003678c0,.gnu.linkonce.d._ZTISt8bad_cast@003678d0,.gnu.linkonce.d._ZTISt9type_info@003678e0,.gnu.linkonce.r._ZTSN10__cxxabiv121__vmi_class_type_infoE@003789d8,.gnu.linkonce.r._ZTSN10__cxxabiv120__si_class_type_infoE@00378a00,.gnu.linkonce.r._ZTSN10__cxxabiv117__class_type_infoE@00378a28,.gnu.linkonce.r._ZTSSt10bad_typeid@00378a50,.gnu.linkonce.r._ZTSSt8bad_cast@00378a60,.gnu.linkonce.r._ZTSSt9type_info@00378a70	-G0 -fexceptions -frtti
 src/libsupc++/eh_alloc.cpp	00316560	003166f0	.data@003678e8,.bss@01e3c770	-G0 -fexceptions
 src/libsupc++/eh_catch.cpp	003166f0	003167f8	-	-G0 -fexceptions
-src/libsupc++/eh_exception.cpp	003167f8	003168d8	.gnu.linkonce.d._ZTVSt13bad_exception@003678f0,.gnu.linkonce.d._ZTVSt9exception@00367908:nocopy	-G0 -fexceptions -frtti
+src/libsupc++/eh_exception.cpp	003167f8	003168d8	.gnu.linkonce.d._ZTVSt13bad_exception@003678f0,.gnu.linkonce.d._ZTVSt9exception@00367908	-G0 -fexceptions -frtti
 src/libsupc++/eh_globals.cpp	003168d8	00316d08	.data@00367920,.bss@01e4c790	-G0 -fexceptions
 src/libgcc/unwind-dw2.c	00316e20	00319788	.data@00369d50,.rodata@00378618,.bss@01e4c7b0	-G0 -fexceptions
 src/sdk/libgraph_002f1e18.c	002f1e18	002f20c0	.rodata@003762c8	-G0 as=ee-as

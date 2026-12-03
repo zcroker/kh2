@@ -15,7 +15,11 @@ same as in the retail game.
      build does not copy it. If it holds non-zero bytes, the build prints a warning.
    - `:nocopy` after the address (`.rodata@003760e0:nocopy`) links the section at its address but does
      not copy or check it. Use it only for a section whose bytes are still wrong. After you fix the
-     data, remove the mark. 8 sections have the mark today (see "What is left").
+     data, remove the mark. No section has the mark today.
+   - C++ typeinfo objects and type names (`.gnu.linkonce.d._ZTI...`, `.gnu.linkonce.r._ZTS...`) are
+     listed like any other section. List each one in the row of the first unit in link order that
+     defines it: the linker keeps only that copy of a linkonce section and drops the others. If it is
+     not listed, it lands in `.cxx_data`/`.cxx_rodata` and the vtables that point at it differ.
 
 2. **Data units.** A file that holds only data for one fixed address range (no functions). The list
    is `data_units.tsv` at the repo root:
@@ -32,6 +36,27 @@ same as in the retail game.
 
 Today `src/data/` has 20 C files that cover every data byte of 0x325bd0-0x366390 and
 0x367418-0x37a4b4 that no linked unit owns. They were first written as `.s` by `tools/gen_data.py`.
+Two `.s` files (`text_pad_00100000.s`, `text_pad_00366acc.s`) hold the zero bytes between code
+sections (alignment padding before units, and the 28 bytes before `_start`).
+
+## .ctors and .dtors: src/data/ctors_dtors.ld
+
+The tables at 0x37a4b4 (`.ctors`, 141 words) and 0x37a6e8 (`.dtors`, 70 words) are written by a
+linker script fragment, `src/data/ctors_dtors.ld`. The Makefile pastes it into `kh2.ld` at the
+`@CTORS_DTORS@` line. Each table is `0xFFFFFFFF`, the entries in address order, then `0`:
+
+- `KEEP(out/build/<unit>.o(.ctors))`: the entry gcc wrote for a unit with static constructors. It
+  points at a local `_GLOBAL__I_...` function, so only the unit's own section can refer to it (98
+  entries in both tables).
+- `LONG(ABSOLUTE(func_...))`: the unit source has the init/exit function as a plain function and no
+  entry of its own (109 entries). ee-ld 2.12 writes a bare symbol in `LONG()` as its offset inside
+  its section, so `ABSOLUTE()` is needed.
+- The head and end words are crtbegin/crtend markers. No unit holds them, so they are `LONG`s.
+
+`normalize` copies both tables after every link and stops if a byte differs. A unit that gains a
+`.ctors`/`.dtors` entry must be added at its place (by address): the catch-all `KEEP(*(.ctors))`
+puts it at the end, the table gets too long and the build stops. Changing `kh2.ld` or this file
+makes the next build a full normalize.
 
 ## How a data unit is linked
 
@@ -125,18 +150,12 @@ The bytes and the relocations must stay the same. Rules:
 
 Numbers are bytes of the file image 0x100000-0x37a800 (2,598,912 bytes).
 
-- Functions (copied from the link as before): 2,254,156.
-- Data from linked units' data sections: 130,829 (532 sections match. 4 more sit in the .bss area).
-- Data from data units (`src/data`): 210,791.
-- Still from SLPM: 3,136:
-  - The 8 `:nocopy` unit sections: the typeinfo vtables of `src/libsupc++/tinfo.cpp`,
-    `eh_personality.cpp` and `eh_exception.cpp`. They point to typeinfo objects that are linked in
-    `.cxx_rodata`, not at their game address. The 6 other wrong sections (initial values and floats one
-    unit in the last place off) are fixed.
-  - 844 bytes: `.ctors` 0x37a4b4-0x37a6e8, `.dtors` 0x37a6e8-0x37a800. The linker's `.ctors`/`.dtors`
-    tables (built from the units' entries) are not in the game's order and are shorter, so they are not
-    copied yet.
-  - About 1,800 bytes of small gaps between functions: 4-byte alignment padding (zeros) and a few
-    unwritten gap functions (0x366450-0x366570, 0x366824-0x3669c8, 0x366dd0-0x366df8,
-    0x366fd8-0x3672e8). These belong to code linking, not to data.
+- Functions and other code sections (copied from the link as before): 2,254,180.
+- Data from linked units' data sections: 131,621 (all match, none `:nocopy`. 4 more sit in the
+  .bss area).
+- Data from data units (`src/data`): 210,735 (including 248 zero padding bytes between code).
+- `.ctors`/`.dtors` (`src/data/ctors_dtors.ld`): 844.
+- Still from SLPM: 1,532 bytes, all four unwritten gap functions (no row in `layout.tsv`):
+  0x366450-0x366570 (288), 0x366824-0x3669c8 (420), 0x366dd0-0x366df8 (40),
+  0x366fd8-0x3672e8 (784). They belong to code linking, not to data.
 - The ELF header, program headers and section table also still come from SLPM.

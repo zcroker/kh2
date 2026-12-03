@@ -12,6 +12,7 @@ TARGET := $(ROOT)/kh2.elf
 TMP_LINK_ELF := $(OUT)/linked.tmp.elf
 FAST_LINK_ELF := $(OUT)/linked.fast.tmp.elf
 TMP_LD := $(GEN)/kh2.temp.ld
+CTORS_LD := $(ROOT)/src/data/ctors_dtors.ld
 LINK_RSP := $(OUT)/link.rsp
 SLPM := $(ROOT)/SLPM_666.75
 
@@ -89,12 +90,14 @@ $(BUILD_INPUTS_STAMP): FORCE $(TOOLS)/build_elf.py
 
 regen-layout: $(GEN)/objects.mk
 
-$(TMP_LD): $(ROOT)/kh2.ld $(GEN)/cxx_sections.ld
+$(TMP_LD): $(ROOT)/kh2.ld $(CTORS_LD) $(GEN)/cxx_sections.ld
 	@mkdir -p $(GEN)
 	@sed -e '/\/\* @CXX_SECTIONS@ \*\//r $(GEN)/cxx_sections.ld' \
-	     -e '/\/\* @CXX_SECTIONS@ \*\//d' $(ROOT)/kh2.ld > $@
+	     -e '/\/\* @CXX_SECTIONS@ \*\//d' \
+	     -e '/\/\* @CTORS_DTORS@/r $(CTORS_LD)' \
+	     -e '/\/\* @CTORS_DTORS@/d' $(ROOT)/kh2.ld > $@
 
-$(TARGET): $(SLPM) $(BOUNDARIES) $(ROOT)/linked_units.tsv $(ROOT)/data_units.tsv $(GEN)/objects.mk $(GEN)/layout_status.tsv $(GEN)/symbols.ld $(ROOT)/functions.tsv $(ROOT)/kh2.ld \
+$(TARGET): $(SLPM) $(BOUNDARIES) $(ROOT)/linked_units.tsv $(ROOT)/data_units.tsv $(GEN)/objects.mk $(GEN)/layout_status.tsv $(GEN)/symbols.ld $(ROOT)/functions.tsv $(ROOT)/kh2.ld $(CTORS_LD) \
            $(TOOLS)/build_elf.py $(TOOLS)/common.py $(BUILD_INPUTS_STAMP)
 	@$(PS2_PREP)
 	@$(DOCKER_RUN_PS2) bash -lc '/usr/bin/make -j"$(MAKE_JOBS)" inner-all'
@@ -108,7 +111,9 @@ inner-all: $(GEN)/objects.mk $(ORDERED_OBJS)
 	$(file >$(LINK_RSP),INPUT ( $(ORDERED_OBJS) ))
 	@if ! python3 $(TOOLS)/build_elf.py fast-link --linked-elf $(FAST_LINK_ELF) --out-elf $(TARGET) --full-linked-elf $(TMP_LINK_ELF); then \
 		sed -e '/\/\* @CXX_SECTIONS@ \*\//r $(GEN)/cxx_sections.ld' \
-		    -e '/\/\* @CXX_SECTIONS@ \*\//d' $(ROOT)/kh2.ld > $(TMP_LD); \
+		    -e '/\/\* @CXX_SECTIONS@ \*\//d' \
+		    -e '/\/\* @CTORS_DTORS@/r $(CTORS_LD)' \
+		    -e '/\/\* @CTORS_DTORS@/d' $(ROOT)/kh2.ld > $(TMP_LD); \
 		/opt/ps2/gcc/bin/ee-ld --no-check-sections -T $(TMP_LD) -T $(LINK_RSP) -o $(TMP_LINK_ELF) -L/opt/ps2/gcc/lib/gcc-lib/ee/3.2-ee-040921 -lgcc; \
 		python3 $(TOOLS)/build_elf.py normalize --linked-elf $(TMP_LINK_ELF) --out-elf $(TARGET); \
 	fi

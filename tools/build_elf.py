@@ -38,6 +38,8 @@ CXX_SECTIONS_OUT = GENERATED_DIR / "cxx_sections.ld"
 OBJECTS_MK_OUT = GENERATED_DIR / "objects.mk"
 LAYOUT_STATUS_OUT = GENERATED_DIR / "layout_status.tsv"
 SYMBOLS_LD_OUT = GENERATED_DIR / "symbols.ld"
+CTORS_DTORS_LD = ROOT / "src/data/ctors_dtors.ld"
+CTORS_START, DTORS_START, DTORS_END = 0x0037A4B4, 0x0037A6E8, 0x0037A800
 FULL_LINKED_ELF = ROOT / "out" / "linked.tmp.elf"
 INPUT_STAMP_SUFFIXES = {".c", ".cc", ".cp", ".cpp", ".cxx", ".h", ".hpp", ".s", ".S"}
 SOURCE_SUFFIXES = {".c", ".cc", ".cp", ".cpp", ".cxx", ".s", ".S"}
@@ -339,6 +341,9 @@ def compute_incremental_state(
         "registry": _path_stamp(REGISTRY_TSV),
         "units": _path_stamp(ROOT / "linked_units.tsv"),
         "data_units": _path_stamp(ROOT / "data_units.tsv"),
+        # A changed linker script (or the .ctors/.dtors table) needs the full normalize.
+        "kh2_ld": _path_stamp(ROOT / "kh2.ld"),
+        "ctors_dtors": _path_stamp(CTORS_DTORS_LD),
     }
     cache = _load_cache()
     incremental = (
@@ -1239,6 +1244,11 @@ def normalize_final_elf(linked_elf: Path, out_elf: Path) -> int:
             errors.append(msg)
             return
         out_data[foff : foff + sec.size] = linked
+
+    if changed_sources:
+        # The .ctors/.dtors tables (src/data/ctors_dtors.ld), whole, after every link.
+        copy_data(CTORS_DTORS_LD.relative_to(ROOT).as_posix(), ".ctors", CTORS_START, DTORS_START - CTORS_START)
+        copy_data(CTORS_DTORS_LD.relative_to(ROOT).as_posix(), ".dtors", DTORS_START, DTORS_END - DTORS_START)
 
     for source, rows in sorted(by_source.items()):
         if source not in changed_sources:
