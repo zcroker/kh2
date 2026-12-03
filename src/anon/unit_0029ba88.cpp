@@ -583,9 +583,9 @@ void func_0029c5c8(void)
 {
     s32 r = func_00289380(D_0035f200);
     s32 mode = func_00287cd0();
-    register s32 m asm("$18") = func_00287bc0();
-    register s32 i asm("$16");
-    if (mode != 2 && !func_0029e2f8(1)) func_0029e4c8(1);
+    s32 m = func_00287bc0();
+    s32 i;
+    if (mode != 2 && !func_0029e2f8(1)) { if (r == -1) func_0029e4c8(1); else if (r == -2) func_0029e4c8(1); else func_0029e4c8(1); }
     if (__builtin_expect(mode == 2, 1)) {
         for (i = 0; i < 2; i++)
             if (func_0029e2f8(i)) goto found;
@@ -622,7 +622,6 @@ void func_0029c5c8(void)
         case -2: {
             s32 id = 16;
             if (m != 17) id = (m != 17) ? 22 : 16;
-            asm("" : : "r"(m));
             func_0029e050();
             func_0029e258(1);
             func_00287c00(id);
