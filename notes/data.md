@@ -107,8 +107,9 @@ The bytes and the relocations must stay the same. Rules:
   stops with "section type conflict"). Leave out `const`, or use two chunks.
 - Alignment: gcc pads between variables to their natural alignment. Sometimes it also gives the whole
   section a bigger alignment (for example 8). If the chunk's address is not a multiple of that, the
-  linker pads in front of it. Both show up as an "is 0x.. bytes" or "differs" error. To fix it, do one
-  of these:
+  linker pads in front of it. Both show up as an "is 0x.. bytes" or "differs" error. The usual fix: gcc
+  raises arrays to 8-byte alignment, so add `__attribute__((aligned(4)))` (or the real alignment) to
+  each array. Otherwise, do one of these:
   - Split the chunk at the right place.
   - Keep the odd bytes before the first aligned address in the `.s` file.
   - Use byte arrays.
