@@ -803,7 +803,7 @@ src/anon/unit_001f95a8.cpp	001f95a8	001f95d8	-	-G0
 src/anon/batch_w3854_nsa.c	001f95d8	001f99f0	.rodata@00370240	-G0
 src/anon/asm_001f99f0.s	001f99f0	001fa1b8	-	-
 src/anon/unit_001fe8d8.cpp	001fe8d8	001feb18	.rodata@00370284	-G0
-src/anon/asm_001feb18.s	001feb18	001ff0e0	-	-
+src/anon/unit_001feb18.cpp	001feb18	001ff0e0	.rodata@00370288	-G0 -fno-caller-saves -fno-strict-aliasing
 src/anon/unit_001ff0e0.cpp	001ff0e0	001ff110	-	-G0
 src/anon/unit_001ff110.cpp	001ff110	001ff350	.rodata@0037028c	-G0
 src/anon/unit_001ff350.cpp	001ff350	001ff928	.rodata@00370290	-G0 -fno-strict-aliasing
