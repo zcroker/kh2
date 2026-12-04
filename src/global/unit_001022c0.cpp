@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "task.h"
 
 // Task manager (0x1022c0-0x102a70): TASK set-up, run and kill, coroutine tasks with their own
 // stack (wait frames / wait time, resumed through the jmpbuf helpers at 0x105550-0x105728), the
@@ -11,48 +12,48 @@ typedef void (*Fn2)(u32, u32);
 extern "C" {
 // 0x102298: second copy of the TASK set-up below (C2/C1 constructor pair; never written before).
 void func_00102298(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
-    *(volatile u32*)((u32)r4 + (s32)(36)) = r5;
-    *(u32*)((u32)r4 + (s32)(0)) = r8;
-    *(volatile u32*)((u32)r4 + (s32)(40)) = r6;
-    *(u32*)((u32)r4 + (s32)(44)) = r7;
-    *(volatile u32*)((u32)r4 + (s32)(68)) = 0u;
-    *(u32*)((u32)r4 + (s32)(48)) = 0u;
-    *(volatile u32*)((u32)r4 + (s32)(52)) = 0u;
-    *(volatile u32*)((u32)r4 + (s32)(64)) = 0u;
+    TASK* t = (TASK*)a0;
+    *(volatile u32*)&t->manager = a1;
+    t->fn = a4;
+    *(volatile u32*)&t->flags = a2;
+    t->priority = a3;
+    *(volatile u32*)&t->field_44 = 0u;
+    t->exit_fn = 0u;
+    *(volatile u32*)&t->co = 0u;
+    *(volatile u32*)&t->field_40 = 0u;
 }
 
 // 0x1022c0: TASK set-up (manager, priority, flags, function).
 void func_001022c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
-    *(volatile u32*)((u32)r4 + (s32)(36)) = r5;
-    *(u32*)((u32)r4 + (s32)(0)) = r8;
-    *(volatile u32*)((u32)r4 + (s32)(40)) = r6;
-    *(u32*)((u32)r4 + (s32)(44)) = r7;
-    *(volatile u32*)((u32)r4 + (s32)(68)) = 0u;
-    *(u32*)((u32)r4 + (s32)(48)) = 0u;
-    *(volatile u32*)((u32)r4 + (s32)(52)) = 0u;
-    *(volatile u32*)((u32)r4 + (s32)(64)) = 0u;
+    TASK* t = (TASK*)a0;
+    *(volatile u32*)&t->manager = a1;
+    t->fn = a4;
+    *(volatile u32*)&t->flags = a2;
+    t->priority = a3;
+    *(volatile u32*)&t->field_44 = 0u;
+    t->exit_fn = 0u;
+    *(volatile u32*)&t->co = 0u;
+    *(volatile u32*)&t->field_40 = 0u;
 }
 
 // 0x1022e8: TASK end: runs the exit hook, frees the coroutine block and the task.
-void TASK__finish(u8* a0) {
-    Fn0 fn = (Fn0) * (u32*)(a0 + 48);
+void TASK__finish(TASK* a0) {
+    Fn0 fn = (Fn0)a0->exit_fn;
     if (fn != 0) {
         fn();
     }
 
-    u32 arg = *(u32*)(a0 + 52);
+    u32 arg = a0->co;
     if (arg != 0) {
-        u32 obj = *(u32*)(a0 + 36);
-        u32 vt = *(u32*)obj;
-        Fn2 m = (Fn2) * (u32*)(vt + 4);
+        u32 obj = a0->manager;
+        u32 vt = ((TASK_MANAGER*)obj)->vtable;
+        Fn2 m = (Fn2)((u32*)vt)[1];
         m(obj, arg);
     }
 
-    u32 obj = *(u32*)(a0 + 36);
-    u32 vt = *(u32*)obj;
-    Fn2 m = (Fn2) * (u32*)(vt + 4);
+    u32 obj = a0->manager;
+    u32 vt = ((TASK_MANAGER*)obj)->vtable;
+    Fn2 m = (Fn2)((u32*)vt)[1];
     m(obj, (u32)a0);
 }
 
@@ -100,16 +101,18 @@ void TASK__exec(T102350* t)
 // 0x102448: Tz::TaskYield: waits a1 frames, then yields back to the manager.
 u32 func_00105620_u(u32, u32, u32, u32) asm("func_00105620");
 u32 func_00102448(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 52u)))) + 244u) = (u32)(a1);
-    return func_00105620_u(((u32)(*(u32*)((u32)(a0) + 52u))), ((u32)(((u32)(*(u32*)((u32)(a0) + 36u)))) + 32u), a2, a3);
+    TASK* t = (TASK*)a0;
+    *(u32*)&((TASK_CO*)t->co)->wait = a1;
+    return func_00105620_u(t->co, (u32)((TASK_MANAGER*)t->manager)->jmpbuf, a2, a3);
 }
 
 // 0x102470: waits x seconds (less one frame), then yields.
 void func_00105620(u8*, u8*);
+// The u8*/f32 union pun (kept from the matched form) makes gcc reload t->co after the store.
 union U102470 { u8* p; f32 f; };
-void func_00102470(u8* p, f32 x) {
-    ((U102470*)(((U102470*)(p + 52))->p + 248))->f = x - D_00349e10;
-    func_00105620(((U102470*)(p + 52))->p, ((U102470*)(p + 36))->p + 32);
+void func_00102470(TASK* t, f32 x) {
+    ((U102470*)&((TASK_CO*)((U102470*)&t->co)->p)->timer)->f = x - D_00349e10;
+    func_00105620(((U102470*)&t->co)->p, ((TASK_MANAGER*)((U102470*)&t->manager)->p)->jmpbuf);
 }
 }
 
@@ -125,24 +128,20 @@ extern "C" {
 extern u8 D_0032b950[];
 struct Allocator { void* (**vt)(Allocator*, u32, void*); };
 u32* TASK_MANAGER__allocTask(Allocator* a) {
-    u32* p = (u32*)a->vt[0](a, 288, __builtin_return_address(0));
-    p[1] = (u32)a;
-    p[68] = 0;
-    p[3] = 0;
-    p[2] = 0;
-    p[4] = 0;
-    p[0] = (u32)D_0032b950;
-    return p;
+    TASK_MANAGER* p = (TASK_MANAGER*)a->vt[0](a, 288, __builtin_return_address(0));
+    p->allocator = (u32)a;
+    p->iter = 0;
+    p->tail = 0;
+    p->head = 0;
+    p->current = 0;
+    p->vtable = (u32)D_0032b950;
+    return (u32*)p;
 }
 }
 
 // 0x102508: TASK_MANAGER::Create(void*, unsigned int).
 extern "C" void* func_00106178(void* mem, u32 size);
 extern "C" void func_001024b0_v(void* alloc) asm("TASK_MANAGER__allocTask");
-class TASK_MANAGER {
-public:
-    static void Create(void* mem, u32 size);
-};
 void TASK_MANAGER::Create(void* mem, u32 size) {
     func_001024b0_v(func_00106178(mem, size));  // kn::MemoryAllocator::createMemoryAllocator
 }
@@ -263,14 +262,14 @@ void* create_task(void* self, int a, int b, void* fn) {
 u8* func_00102788(void*, u32, u32, u32);
 typedef u8* (*AllocFn)(void*, u32, void*);
 u8* TASK_MANAGER__create_thread(void** heap, u32 a1, u32 a2, u32 a3, u32 size) {
-    u8* blk = (*(AllocFn*)*heap)(heap, size + 256, __builtin_return_address(0));
-    u8* r = func_00102788(heap, a1, a2, a3);
-    *(u32*)(blk + 252) = size;
-    blk[240] = 0;
-    *(u32*)(blk + 244) = 0;
-    *(u32*)(blk + 248) = 0;
-    *(u32*)(r + 52) = (u32)blk;
-    return r;
+    TASK_CO* blk = (TASK_CO*)(*(AllocFn*)*heap)(heap, size + 256, __builtin_return_address(0));
+    TASK* r = (TASK*)func_00102788(heap, a1, a2, a3);
+    *(u32*)&blk->size = size;
+    blk->started = 0;
+    *(u32*)&blk->wait = 0;
+    *(u32*)&blk->timer = 0;
+    r->co = (u32)blk;
+    return (u8*)r;
 }
 
 // 0x1028b0: runs every task whose flags match (mask, value); ended tasks are unlinked.
@@ -315,15 +314,15 @@ u32 TASK_MANAGER__execAllTasks(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001028b0_u(a0, 0x00000000u, 0x00000000u, a3);
 }
 
-// 0x102a08: counts the tasks (list at p+8, linked through +56).
-static inline u8* next_node(u8* p, u8* q) {
-    if (!q) return *(u8**)(p + 8);
-    return *(u8**)(q + 56);
+// 0x102a08: counts the tasks (list head, linked through next).
+static inline TASK* next_node(TASK_MANAGER* p, TASK* q) {
+    if (!q) return (TASK*)p->head;
+    return (TASK*)q->next;
 }
 
-s32 TASK_MANAGER__countTasks(u8* p) {
+s32 TASK_MANAGER__countTasks(TASK_MANAGER* p) {
     s32 n = 0;
-    u8* q = 0;
+    TASK* q = 0;
     while ((q = next_node(p, q))) n++;
     return n;
 }

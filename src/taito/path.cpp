@@ -117,7 +117,7 @@ u8 func_00325320(void*, void*) asm("func_00325320");
 extern u8 D_01e2be18 asm("D_01e2be18");
 s32 func_002cb708(u8* p) asm("func_002cb708");
 s32 func_002cb708(u8* p) {
-    func_00105110(*(void**)(p + 128));
+    func_00105110(((Ti::Path*)p)->points);
     return func_00325320(&D_01e2be18, p);
 }
 }  // namespace n002cb708
@@ -139,7 +139,7 @@ void func_002cb748() {
     }
 
     while (1) {
-        u32 s1 = *(u32*)(s0 + 148);
+        u32 s1 = (u32)((Ti::Path*)s0)->next;
         if (s0 != 0) {
             func_002cb708(s0);
             func_00105110(s0);
@@ -154,12 +154,12 @@ void func_002cb748() {
 
 // ---- 002cb7a0 from src/anon/tiny_auto80_queue.cpp
 namespace n002cb7a0 {
-void func_002cb7a0(u32 a0, u32 a1) asm("_Z13func_002cb7a0jj");
-void func_002cb7a0(u32 a0, u32 a1) {
-    if (*(u8*)(a0 + 134) == 0) {
+void func_002cb7a0(Ti::Path* a0, u32 a1) asm("_Z13func_002cb7a0jj");
+void func_002cb7a0(Ti::Path* a0, u32 a1) {
+    if (a0->field_86 == 0) {
         u8 v = (u8)a1;
-        if (*(u8*)(a0 + 132) != v) {
-            *(u8*)(a0 + 132) = v;
+        if (a0->field_84 != v) {
+            a0->field_84 = v;
         }
     }
 }
@@ -169,7 +169,7 @@ void func_002cb7a0(u32 a0, u32 a1) {
 namespace n002cb7c0 {
 void func_002cb7c0(u8* p, u32, s32 v) asm("func_002cb7c0");
 void func_002cb7c0(u8* p, u32, s32 v) {
-    *(s32*)(p + 140) = v;
+    ((Ti::Path*)p)->field_8c = v;
 }
 }  // namespace n002cb7c0
 
@@ -187,14 +187,14 @@ Q128* func_002cb7c8(Q128* out, void* a, void* b) {
 
 // ---- 002cb800 from src/anon/tiny_auto80_queue.cpp
 namespace n002cb800 {
-u32 func_002cb800(u32 a0) asm("_Z13func_002cb800j");
-u32 func_002cb800(u32 a0) {
-    if (*(u8*)(a0 + 134) != 0) {
-        return *(u8*)(a0 + 132);
+u32 func_002cb800(Ti::Path* a0) asm("_Z13func_002cb800j");
+u32 func_002cb800(Ti::Path* a0) {
+    if (a0->field_86 != 0) {
+        return a0->field_84;
     }
 
-    u8 v = (u8)(*(u8*)(a0 + 132) ^ 1);
-    *(u8*)(a0 + 132) = v;
+    u8 v = (u8)(a0->field_84 ^ 1);
+    a0->field_84 = v;
     return v;
 }
 }  // namespace n002cb800
@@ -221,41 +221,41 @@ Ent2cb828* func_002cb828(Ring2cb828* r, Q128* src) {
 
 // ---- 002cb890 from src/anon/tiny_auto80_queue.cpp
 namespace n002cb890 {
-u32 func_002cb890(u32 a0, s32 a1) asm("_Z13func_002cb890ji");
-u32 func_002cb890(u32 a0, s32 a1) {                    
-    s32 d = *(s32*)(a0 + 12);
+u32 func_002cb890(Ti::Path* a0, s32 a1) asm("_Z13func_002cb890ji");
+u32 func_002cb890(Ti::Path* a0, s32 a1) {
+    s32 d = a0->capacity;
     s32 r = a1 % d;
-    return *(u32*)(a0 + 128) + ((u32)r << 5);
+    return (u32)a0->points + ((u32)r << 5);
 }
 }  // namespace n002cb890
 
 // ---- 002cb8b8 from src/anon/tiny_auto80_queue.cpp
 namespace n002cb8b8 {
-u32 func_002cb8b8(u32 a0) asm("_Z13func_002cb8b8j");
-u32 func_002cb8b8(u32 a0) {
-    s32 d = *(s32*)(a0 + 12);
-    s32 n = *(s32*)(a0 + 4);
+u32 func_002cb8b8(Ti::Path* a0) asm("_Z13func_002cb8b8j");
+u32 func_002cb8b8(Ti::Path* a0) {
+    s32 d = a0->capacity;
+    s32 n = a0->head;
     s32 r = n % d;
-    return *(u32*)(a0 + 128) + ((u32)r << 5);
+    return (u32)a0->points + ((u32)r << 5);
 }
 }  // namespace n002cb8b8
 
 // ---- 002cb8e0 from src/anon/tiny_auto80_queue.cpp
 namespace n002cb8e0 {
-u32 func_002cb8e0(u32 a0) asm("_Z13func_002cb8e0j");
-u32 func_002cb8e0(u32 a0) {
-    s32 extra = *(s32*)(a0 + 8);
-    s32 n = *(s32*)(a0 + 4);
-    s32 d = *(s32*)(a0 + 12);
+u32 func_002cb8e0(Ti::Path* a0) asm("_Z13func_002cb8e0j");
+u32 func_002cb8e0(Ti::Path* a0) {
+    s32 extra = a0->count;
+    s32 n = a0->head;
+    s32 d = a0->capacity;
     s32 r = (n + extra - 1) % d;
-    return *(u32*)(a0 + 128) + ((u32)r << 5);
+    return (u32)a0->points + ((u32)r << 5);
 }
 }  // namespace n002cb8e0
 
 // ---- 002cb918 from src/anon/misc_2.cpp
 namespace n002cb918 {
 s32 func_002cb918(void* self) asm("_Z13func_002cb918Pv");
-s32 func_002cb918(void* self) { return (s32)(*(s32*)((char*)self + 4)); }
+s32 func_002cb918(void* self) { return ((Ti::Path*)self)->head; }
 }  // namespace n002cb918
 
 // ---- 002cb920 from src/anon/tiny_more.cpp
@@ -382,10 +382,10 @@ W2023Q func_002cba88(void* a, const W2023Q& from, const W2023Q& other, f32 t, f3
 // ---- 002cbca0 from src/anon/batch_w50.cpp
 namespace n002cbca0 {
 f32* func_002cba88(f32*, u8*, f32, f32) asm("func_002cba88");
-f32* Ti__Path__get_next_movement(f32* out, u8* p) asm("Ti__Path__get_next_movement");
-f32* Ti__Path__get_next_movement(f32* out, u8* p) {
-    func_002cba88(out, p, *(f32*)(p + 36), 1.0f);
-    out[3] = *(f32*)(p + 20);
+f32* Ti__Path__get_next_movement(f32* out, Ti::Path* p) asm("Ti__Path__get_next_movement");
+f32* Ti__Path__get_next_movement(f32* out, Ti::Path* p) {
+    func_002cba88(out, (u8*)p, p->tension, 1.0f);
+    out[3] = p->field_14;
     return out;
 }
 }  // namespace n002cbca0
@@ -395,7 +395,7 @@ namespace n002cbcf0 {
 u32 Ti__Path__forward_pointer(u32, u32, u32, u32) asm("_Z25Ti__Path__forward_pointerjjjj");
 u32 func_002cbcf0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002cbcf0jjjj");
 u32 func_002cbcf0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return Ti__Path__forward_pointer(a0, ((u32)(a0) + 28u), a2, a3);
+    return Ti__Path__forward_pointer(a0, (u32)&((Ti::Path*)a0)->field_1c, a2, a3);
 }
 }  // namespace n002cbcf0
 
@@ -404,7 +404,7 @@ namespace n002cbd08 {
 u32 Ti__Path__forward_pointer(u32, u32, u32, u32) asm("_Z25Ti__Path__forward_pointerjjjj");
 u32 func_002cbd08(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002cbd08jjjj");
 u32 func_002cbd08(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return Ti__Path__forward_pointer(a0, ((u32)(a0) + 24u), a2, a3);
+    return Ti__Path__forward_pointer(a0, (u32)&((Ti::Path*)a0)->field_18, a2, a3);
 }
 }  // namespace n002cbd08
 
@@ -469,7 +469,7 @@ void func_002cd910(f32) asm("_Z13func_002cd910f");
 u32 func_002cbed8(...) asm("_Z13func_002cbed8jj");
 u32 func_002cbed8(u32 a0, u32 a1) asm("_Z13func_002cbed8jj");
 u32 func_002cbed8(u32 a0, u32 a1) {
-    func_002cd910(*(f32*)(a1 + 24));                     
+    func_002cd910(((Ti::Path*)a1)->field_18);                     
     return a0;
 }
 }  // namespace n002cbed8
@@ -487,7 +487,7 @@ static inline f32 Normalize_w1517(QW_w1517* v)
 void func_002cdb00(QW_w1517*, f32) asm("func_002cdb00");
 QW_w1517* Ti__Path__get_current_dir(QW_w1517* a0, u32 a1) asm("Ti__Path__get_current_dir");
 QW_w1517* Ti__Path__get_current_dir(QW_w1517* a0, u32 a1) {
-    func_002cdb00(a0, *(f32*)(a1 + 24));
+    func_002cdb00(a0, ((Ti::Path*)a1)->field_18);
     Normalize_w1517(a0);
     return a0;
 }
@@ -875,14 +875,14 @@ void func_002ccf98(u32 a0) asm("_Z13func_002ccf98j");
 void func_002ccf98(u32 a0) {
     u32 s0 = a0;
 
-    if (*(u8*)(a0 + 135) == 0) {
+    if (((Ti::Path*)a0)->field_87 == 0) {
         return;
     }
 
-    u32 t7 = *(u32*)(a0 + 136);
+    u32 t7 = ((Ti::Path*)a0)->target;
     if (t7 != 0) {
         if (YS__OBJ__is_exist(t7) != 0) {
-            func_002cd3e0(s0, *(u32*)(s0 + 136));
+            func_002cd3e0(s0, ((Ti::Path*)s0)->target);
             return;
         }
     }
@@ -894,7 +894,7 @@ void func_002ccf98(u32 a0) {
 // ---- 002cd008 from src/taito/path.cpp
 namespace Ti {
 u32 Path::check_data(const YS::UNIT_DATA_PATH* data) {
-    u32 v = *(u32*)((u32)this + 144);
+    u32 v = (u32)this->data;
     v ^= (u32)data;
     return (v < (u32)1);
 }
@@ -949,15 +949,17 @@ void func_002ce598(void*, void*) asm("func_002ce598");
 struct W290Ent { f32 a; f32 b; f32 c; };
 struct W290Dat { u16 h0; u16 n; u8 b4; u8 p5[3]; W290Ent e[1]; };
 struct W290Cd {  u8 p0[12]; u32 n; u8 b16; u8 p17[15]; f32 f32_; u8 p36[92]; u32 buf; u8 p132; u8 b133; u8 b134; u8 p135[9]; W290Dat* dat; };
-W290Cd* Ti__Path__Create(u8* act, W290Dat* d, void* a2, f32 f) asm("Ti__Path__Create");
-W290Cd* Ti__Path__Create(u8* act, W290Dat* d, void* a2, f32 f) {
+struct W290Act { u8 pad_0x0[0x588]; u32 field_588; };
+typedef char check_w290act_588[((u32)&((W290Act*)0)->field_588 == 0x588) ? 1 : -1];
+W290Cd* Ti__Path__Create(W290Act* act, W290Dat* d, void* a2, f32 f) asm("Ti__Path__Create");
+W290Cd* Ti__Path__Create(W290Act* act, W290Dat* d, void* a2, f32 f) {
     s32 s4 = 0;
     W290Cd* p = (W290Cd*)func_001050d8(160);
     func_002cb5d8(p, f);
     u16 n = d->n;
     p->n = n;
     p->buf = (u32)func_001050d8(n << 5);
-    if (*(u32*)(act + 1416) & 8) s4 = func_0018ac80(act, 3) != 0;
+    if (act->field_588 & 8) s4 = func_0018ac80(act, 3) != 0;
     for (s32 i = 0; i < d->n; i++) {
         f32 t[4];
         t[0] = d->e[i].a;
@@ -972,7 +974,7 @@ W290Cd* Ti__Path__Create(u8* act, W290Dat* d, void* a2, f32 f) {
     if (!(d->b4 & 2)) z = 0.5f;
     p->f32_ = z;
     func_002cc7d0(p);
-    if (*(u32*)(act + 1416) & 8) {
+    if (act->field_588 & 8) {
         p->b134 = func_0018ac80(act, 2);
         if (func_0018ac80(act, 1)) func_002ce598(p, a2);
         else func_002ce870(p, act);
@@ -993,14 +995,14 @@ void func_002cb5d8(u8*, f32) asm("func_002cb5d8");
 void Ti__Path__reset_active_path(u8*, u32, u32) asm("Ti__Path__reset_active_path");
 u8* Ti__Path__CreateActivePath(u32 a, u32 b) asm("Ti__Path__CreateActivePath");
 u8* Ti__Path__CreateActivePath(u32 a, u32 b) {
-    u8* o = func_001050d8(160);
-    func_002cb5d8(o, 8.0f);
-    o[134] = 0;
-    *(u32*)(o + 12) = 32;
-    *(u8**)(o + 128) = func_001050d8(1024);
-    o[135] = 1;
-    Ti__Path__reset_active_path(o, a, b);
-    return o;
+    Ti::Path* o = (Ti::Path*)func_001050d8(160);
+    func_002cb5d8((u8*)o, 8.0f);
+    o->field_86 = 0;
+    o->capacity = 32;
+    o->points = func_001050d8(1024);
+    o->field_87 = 1;
+    Ti__Path__reset_active_path((u8*)o, a, b);
+    return (u8*)o;
 }
 }  // namespace n002cd1d8
 
@@ -1028,12 +1030,13 @@ struct PoolI {
 } __attribute__((aligned(16)));
 void func_002cd260(u8* p) asm("func_002cd260");
 void func_002cd260(u8* p) {
-    if (p[135]) {
-        *(s32*)(p + 136) = 0;
-        *(s32*)(p + 4) = 0;
-        *(f32*)(p + 28) = -2.0f;
-        *(s32*)(p + 8) = 0;
-        *(s32*)(p + 24) = 0;
+    Ti::Path* q = (Ti::Path*)p;
+    if (q->field_87) {
+        q->target = 0;
+        q->head = 0;
+        q->field_1c = -2.0f;
+        q->count = 0;
+        q->field_18 = 0.0f;
     }
 }
 }  // namespace n002cd260
@@ -1375,7 +1378,7 @@ u32 func_002cd878(u32 a0, u32 a1, s32 a2, f32 a3) {
     u32 s2 = func_002cb890(s1, (u32)s0);                    
 
     s0 = s0 + 1;
-    s32 t7 = *(s32*)(s1 + 8);
+    s32 t7 = ((Ti::Path*)s1)->count;
     s32 rem = s0 % t7;
     u32 v0 = func_002cb890(s1, (u32)rem);                    
 
@@ -1441,7 +1444,7 @@ u32 Ti__Path__calc_curve_pos_2(u32 a0, u32 a1, s32 a2, f32 a3) {
     u32 s2 = func_002cb890(s1, (u32)s0);                    
 
     s0 = s0 + 1;
-    s32 t7 = *(s32*)(s1 + 8);
+    s32 t7 = ((Ti::Path*)s1)->count;
     s32 rem = s0 % t7;
     u32 v0 = func_002cb890(s1, (u32)rem);                    
 
@@ -1812,16 +1815,16 @@ f32 Ti__Path__reset_current(W1952Path* p, W1952Vec* out, f32 lim) {
 // ---- 002ce870 from src/anon/auto80_199_queue.cpp
 namespace n002ce870 {
 void func_002cd878(void*, u32, s32, f32) asm("_Z13func_002cd878Pvjif");
-void func_002ce870(u8* a0, u32 a1) asm("_Z13func_002ce870Phj");
-void func_002ce870(u8* a0, u32 a1) {
-    u8* s0 = a0;
+void func_002ce870(Ti::Path* a0, u32 a1) asm("_Z13func_002ce870Phj");
+void func_002ce870(Ti::Path* a0, u32 a1) {
+    Ti::Path* s0 = a0;
     u32 s1 = a1;
 
     f32 f12;
-    if (*(u8*)(a0 + 16) != 0) {
-        f12 = (f32)(*(s32*)(a0 + 8));
+    if (a0->loop != 0) {
+        f12 = (f32)(a0->count);
     } else {
-        s32 t7 = *(s32*)(a0 + 8);
+        s32 t7 = a0->count;
         t7 = t7 - 1;
         f12 = (f32)t7;
     }
@@ -1830,7 +1833,7 @@ void func_002ce870(u8* a0, u32 a1) {
     u32 v0 = kn__vrand(2);                        
 
     s32 t6 = (s32)f20;
-    *(u8*)(s0 + 132) = (v0 != 0);
+    s0->field_84 = (v0 != 0);
 
     f32 ftmp = (f32)t6;
     f32 frac = f20 - ftmp;
@@ -1839,7 +1842,7 @@ void func_002ce870(u8* a0, u32 a1) {
     func_002cd878(tmp, (u32)s0, t6, frac);
     func_0016ace0(s1, tmp);
 
-    *(f32*)(s0 + 24) = f20;
+    s0->field_18 = f20;
 }
 }  // namespace n002ce870
 
