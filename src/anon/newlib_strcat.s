@@ -86,7 +86,7 @@ _ZN2Tz17LayFileSetImdDataEjj:
 	nop
 	bnezl	$2,.L002fefdc
 	addiu	$4,$4,1
-	jal	0x2ff2e8
+	jal	func_002ff2e8
 	nop
 	move	$2,$16
 	lq	$31,16($29)

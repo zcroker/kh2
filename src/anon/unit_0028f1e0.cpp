@@ -221,10 +221,11 @@ extern "C" void Tz__SelHist__FadeOut(...) asm("Tz__SelHist__FadeOut");
 // 0028eb38: moved to src/anon/unit_0028c878.cpp
 
 void func_0028f7a0() asm("_ZN2Tz7SelHist10FadeOutAllEv");
+extern s32 D_0035f480_g asm("D_0035f480");
 void func_0028f7a0() {
-    s32 base = 0x360000;
     s32 s0 = 0;
-    if (*(s32*)(base - 2944) != 0) {
+    if (D_0035f480_g != 0) {
+
         do {
             Tz__SelHist__FadeOut((u32)s0);  // record884_refresh_by_index
             s0 = s0 + 1;

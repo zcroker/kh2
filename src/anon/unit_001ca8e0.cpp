@@ -7,6 +7,7 @@
 #include "auto80_199_queue_decls.hpp"
 
 // ---- 001ca8e0 from src/anon/tiny_auto80_queue.cpp
+extern u32 D_00351fe4_g asm("D_00351fe4");
 namespace n001ca8e0 {
 extern u8* D_0036e180 asm("D_0036e180");
 f32 func_001ca8e0(u32 a0) asm("_Z13func_001ca8e0j");
@@ -864,9 +865,8 @@ u32 func_001cbb18(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = func_001a4db0(r4, r5, r6, r7);
     r15 = (u32)&D_00351ff0;
-    r14 = (u32)(0x0035u << 16);
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    *(u32*)((u32)r14 + (s32)(8164)) = r16;
+    D_00351fe4_g = r16;
     return r2;
 }
 }  // namespace n001cbb18
@@ -883,9 +883,8 @@ u32 func_001cbb58(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = func_001a4db0(r4, r5, r6, r7);
     r15 = (u32)&D_00351ff0;
-    r14 = (u32)(0x0035u << 16);
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    *(u32*)((u32)r14 + (s32)(8164)) = r16;
+    D_00351fe4_g = r16;
     return r2;
 }
 }  // namespace n001cbb58
@@ -899,8 +898,7 @@ u32 func_001cbb98(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_00351ff0;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
-    r13 = (u32)(0x0035u << 16);
-    *(u32*)((u32)r13 + (s32)(8164)) = 0u;
+    D_00351fe4_g = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
     return r2;
@@ -916,8 +914,7 @@ u32 func_001cbbc8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_00351ff0;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
-    r13 = (u32)(0x0035u << 16);
-    *(u32*)((u32)r13 + (s32)(8164)) = 0u;
+    D_00351fe4_g = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
     return r2;

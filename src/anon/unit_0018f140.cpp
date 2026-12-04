@@ -21,6 +21,8 @@
 static inline bool trap_bit_test(u32 v, u32 m) { return (v & m) != 0; }
 
 // ---- 0018f140 (gap trap, written)
+extern u32 D_0034e948_g asm("D_0034e948");
+extern u32 D_0034d8a0_g asm("D_0034d8a0");
 namespace n0018f140 {
 u32 tgt_is_exist(u8*) asm("_ZNK2YS6TARGET8is_existEv");
 void tgt_set(u8*, s32, u8*) asm("func_00190920");
@@ -211,8 +213,7 @@ void func_0018f428(u32 a0) {
         *(u32*)((u32)s1 + (s32)(0)) = s0;
         return;
     }
-    u32 t7b = (u32)(0x0035u << 16);
-    s0 = *(u32*)((u32)t7b + (s32)(-5816));
+    s0 = D_0034e948_g;
     *(u32*)((u32)s1 + (s32)(0)) = s0;
 }
 }  // namespace n0018f428
@@ -743,12 +744,12 @@ u32 func_001a6118(u32, u32, u32, u32) asm("_Z13func_001a6118jjjj");
 u32 func_0018fc80(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0018fc80jjjj");
 u32 func_0018fc80(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
-    r15 = (u32)(0x0035u << 16);
     r7 = (u32)((s32)0u + (1));
     r16 = r4;
     r5 = *(u32*)((u32)r16 + (s32)(0));
     r6 = (u32)((s32)r16 + (4));
-    r4 = *(u32*)((u32)r15 + (s32)(-10080));
+    r4 = D_0034d8a0_g;
+
     r2 = func_001a6118(r4, r5, r6, r7);
     *(u32*)((u32)r16 + (s32)(0)) = r2;
     return r2;

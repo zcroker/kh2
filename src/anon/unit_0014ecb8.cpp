@@ -18,6 +18,9 @@ inline void* operator new(unsigned int, void* p) { return p; }
 inline void* operator new[](unsigned int, void* p) { return p; }
 
 // 0014ecb8 (was src/anon/tiny_auto80_queue.cpp)
+extern f32 D_00349e10_g asm("D_00349e10");
+extern u32 D_0034a430_g asm("D_0034a430");
+extern u32 D_0034a434_g asm("D_0034a434");
 namespace n0014ecb8 {
 extern u8 D_0034a400 asm("D_0034a400");
 extern u8 D_0034a408 asm("D_0034a408");
@@ -226,8 +229,7 @@ u32 func_0014f068(u32) asm("_Z13func_0014f068j");
 u32 func_0014f0e0(u32 a0) asm("_Z13func_0014f0e0j");
 u32 func_0014f0e0(u32 a0) {
     f32 f1 = *(f32*)((u32)a0 + (s32)(0));
-    u32 t7 = (u32)(0x0035u << 16);
-    f32 f2 = *(f32*)((u32)t7 + (s32)(-25072));
+    f32 f2 = D_00349e10_g;
     f32 f0 = *(f32*)((u32)a0 + (s32)(4));
     f0 = (f32)(f0 * f2);
     f1 = (f32)(f1 + f0);
@@ -624,8 +626,7 @@ u32 func_0014f648(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014f648jjjj");
 u32 func_0014f648(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r5 = r4;
-    r15 = (u32)(0x0035u << 16);
-    r4 = *(u32*)((u32)r15 + (s32)(-23504));
+    r4 = D_0034a430_g;
     return dk__NEXT_EXP__create(r4, r5, r6, r7);
 }
 }  // namespace n0014f648
@@ -638,8 +639,7 @@ u32 func_0014f668(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014f668jjjj");
 u32 func_0014f668(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r5 = r4;
-    r15 = (u32)(0x0035u << 16);
-    r4 = *(u32*)((u32)r15 + (s32)(-23500));
+    r4 = D_0034a434_g;
     return dk__GET_MUNNY__create(r4, r5, r6, r7);
 }
 }  // namespace n0014f668

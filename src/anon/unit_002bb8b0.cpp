@@ -687,8 +687,8 @@ void SE3DDisable() {
 }
 
 void SE3DEnable() {
-    u32 b = (0x0036u << 16);
-    *(u8*)((u32)b + 5872) = (u8)0u;
+    *(u8*)&D_003616f0 = (u8)0u;
+
 }
 }  // namespace SOUND
 

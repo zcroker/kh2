@@ -40,7 +40,7 @@ func_00308938:
 	bnez	$4,.L00308990
 	nop
 .L003089ac:
-	jal	0x305a10
+	jal	isceSifSetDChain
 	nop
 	lw	$3,8($29)
 	bgez	$3,.L00308a0c

@@ -105,9 +105,9 @@ namespace n002634c8 {
 void func_002634c8(s32) asm("_Z13func_002634c8jjjj");
 /*TARGET 002634c8*/
 void func_002634c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002634c8jjjj");
+extern u8 D_0035f0b5_g asm("D_0035f0b5");
 void func_002634c8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u8*)((u32)b + (-3915)) = (u8)a0;
+    D_0035f0b5_g = (u8)a0;
 }
 }  // namespace n002634c8
 
@@ -647,6 +647,7 @@ void func_00263ea0(void* self) {}
 }  // namespace n00263ea0
 
 // 00263ea8 (was src/anon/tiny.cpp)
+extern u32 D_0035f0dc_g[] asm("D_0035f0dc");
 namespace n00263ea8 {
 /*TARGET 00263ea8*/
 u32 func_00263ea8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00263ea8jjjj");
@@ -655,8 +656,8 @@ u32 func_00263ea8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36f1d0
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u32*)((u32)b + (-3872)));
+    return D_0035f0dc_g[1];
+
 }
 }  // namespace n00263ea8
 

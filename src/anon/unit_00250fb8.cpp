@@ -19,6 +19,8 @@
 #include "tiny_auto80_solver_structs.hpp"
 
 // 00250fb8 (was src/anon/batch_w256.cpp)
+extern u32 D_0035ee80_g asm("D_0035ee80");
+extern u32 D_0035ee68_g asm("D_0035ee68");
 namespace n00250fb8 {
 struct NoTail_w256 { ~NoTail_w256() {} };
 /*AMBIG-MULTI*/ // 0017f268: moved to src/yasui/libys/motion.cpp
@@ -436,9 +438,8 @@ u32 func_002519b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002519b0jjjj");
 
 u32 func_002519b0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    r15 = (u32)(0x0036u << 16);
     r5 = (u32)((s32)0u + (9));
-    r4 = *(u32*)((u32)r15 + (s32)(-4480));
+    r4 = D_0035ee80_g;
     return func_0028dac8(r4, r5, r6, r7);
 }
 }  // namespace n002519b0
@@ -672,9 +673,8 @@ u32 func_0028dac8(u32, u32, u32, u32) asm("_Z13func_0028dac8jjjj");
 u32 func_00251fe0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00251fe0jjjj");
 u32 func_00251fe0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    r15 = (u32)(0x0036u << 16);
     r5 = (u32)((s32)0u + (22));
-    r4 = *(u32*)((u32)r15 + (s32)(-4504));
+    r4 = D_0035ee68_g;
     return func_0028dac8(r4, r5, r6, r7);
 }
 }  // namespace n00251fe0
@@ -692,8 +692,7 @@ u32 func_00252000(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00252000jjjj");
 
 u32 func_00252000(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)(0x0036u << 16);
-    r4 = *(u32*)((u32)r15 + (s32)(-4504));
+    r4 = D_0035ee68_g;
     u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = func_00139d78;
     r2 = fp_call4_00139d78(r4, r5, r6, r7);
     return r2;

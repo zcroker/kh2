@@ -1436,10 +1436,11 @@ void func_00170c00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 // 00170c38 (from src/anon/tiny_auto80.cpp)
 namespace n00170c38 {
 u32 func_00170c38(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00170c38");
+extern volatile u8 D_0034dcac_g asm("D_0034dcac");
 u32 func_00170c38(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)(0x0035u << 16);
-    r2 = (u32)(*(volatile u8*)((u32)r15 + (s32)(-9044)));
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
+    r2 = (u32)D_0034dcac_g;
+
     r2 = (u32)(r2 & 0x00ffu);
     r2 = (u32)(r2 ^ 0x0001u);
     r2 = ((u32)r2 < 0x00000001u);

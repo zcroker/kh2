@@ -537,9 +537,9 @@ namespace n002ba358 {
 u32 isSeAlertPlay() asm("_ZN5SOUND13isSeAlertPlayEv");
 /*TARGET 002ba358*/
 u32 isSeAlertPlay() asm("_ZN5SOUND13isSeAlertPlayEv");
+extern u8 D_003616e4 asm("D_003616e4");
 u32 isSeAlertPlay() {
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u8*)((u32)b + 5860));
+    return (u32)D_003616e4;
 }
 }  // namespace n002ba358
 
@@ -548,11 +548,11 @@ namespace n002ba368 {
 u32 func_002ba2e8(u32, u32, u32, u32) asm("_Z13func_002ba2e8jjjj");
 /*TARGET 002ba368*/
 u32 func_002ba368(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002ba368jjjj");
+extern u8 D_003616e4_a asm("D_003616e4");
 u32 func_002ba368(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r14 = (u32)((s32)0u + (1));
-    r15 = (u32)(0x0036u << 16);
-    *(u8*)((u32)r15 + (s32)(5860)) = (u8)r14;
+    D_003616e4_a = (u8)r14;
     r4 = (u32)((s32)0u + (9));
     r5 = 0u;
     return func_002ba2e8(r4, r5, r6, r7);
@@ -564,11 +564,11 @@ namespace n002ba390 {
 u32 func_002ba330(u32, u32, u32, u32) asm("_Z13func_002ba330jjjj");
 /*TARGET 002ba390*/
 u32 func_002ba390(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002ba390jjjj");
+extern u8 D_003616e4_b asm("D_003616e4");
 u32 func_002ba390(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    r15 = (u32)(0x0036u << 16);
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     r4 = (u32)((s32)0u + (9));
-    *(u8*)((u32)r15 + (s32)(5860)) = (u8)0u;
+    D_003616e4_b = 0;
     r5 = (u32)((s32)0u + (60));
     r6 = 0u;
     return func_002ba330(r4, r5, r6, r7);
@@ -858,17 +858,18 @@ u32 func_002b6c04(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002b6c04
 extern u8 D_01e2a400 asm("D_01e2a400");
 /*TARGET 002ba978*/
 u32 func_002ba978(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002ba978jjjjjjjj");
+extern u32 D_003616e0_z asm("D_003616e0");
 u32 func_002ba978(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+
     u32 base = (u32)&D_01e2a400;
-    u32 s0 = 0x00360000u;
-    u32 idx = *(u32*)(s0 + 5856);
+    u32 idx = D_003616e0_z;
     idx <<= 2;
     u32 ptr = idx + base;
     *(u32*)ptr = a0;
     u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_002b6c04)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 count = *(u32*)(s0 + 5856);
+    u32 count = D_003616e0_z;
     count++;
-    *(u32*)(s0 + 5856) = count;
+    D_003616e0_z = count;
     return r2;
 }
 }  // namespace n002ba978

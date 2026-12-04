@@ -276,10 +276,11 @@ void func_001cebb0(void)
 namespace n001cec08 {
 u32 func_001ce930(u32, u32, u32, u32) asm("_Z13func_001ce930jjjj");
 u32 func_001cec08(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001cec08jjjj");
+extern u32 D_003521d0_g asm("D_003521d0");
 u32 func_001cec08(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    r15 = (u32)(0x0035u << 16);
-    r4 = *(u32*)((u32)r15 + (s32)(8656));
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
+    r4 = D_003521d0_g;
+
     return func_001ce930(r4, r5, r6, r7);
 }
 }  // namespace n001cec08

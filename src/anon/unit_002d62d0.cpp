@@ -17,6 +17,7 @@
 #include "../taito/debug.hpp"
 
 // 002d62d0 (was src/anon/batch_w2045.cpp)
+extern u32 D_00361f60_g asm("D_00361f60");
 namespace n002d62d0 {
 struct W2045_V4b { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct W2045_Self { u8 pad[2848]; W2045_V4b dir; };
@@ -427,8 +428,7 @@ u32 func_002d1878(...) asm("func_002d1878");
 /*TARGET 002d6cd8*/
 void func_002d6cd8(u32 a0) asm("_Z13func_002d6cd8j");
 void func_002d6cd8(u32 a0) {
-    u32* base = (u32*)0x00360000;
-    u32 p = func_002d1878(*(u32*)((u8*)base + 0x1f60));
+    u32 p = func_002d1878(D_00361f60_g);
     *(f32*)(a0 + 12) = *(f32*)(p + 172);
 }
 }  // namespace n002d6cd8
@@ -479,8 +479,7 @@ u32 func_002d1878(...) asm("func_002d1878");
 /*TARGET 002d6dd0*/
 void func_002d6dd0(u32 a0) asm("_Z13func_002d6dd0j");
 void func_002d6dd0(u32 a0) {
-    u32* base = (u32*)0x00360000;
-    u32 p = func_002d1878(*(u32*)((u8*)base + 0x1f60));
+    u32 p = func_002d1878(D_00361f60_g);
     *(f32*)(a0 + 12) = *(f32*)(p + 176);
 }
 }  // namespace n002d6dd0

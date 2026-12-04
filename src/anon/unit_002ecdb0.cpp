@@ -409,13 +409,13 @@ namespace n002ed478 {
 typedef void (*Fn_002ed478)(u32);
 /*TARGET 002ed478*/
 void func_002ed478() asm("_Z13func_002ed478v");
+extern u32 D_00363748 asm("D_00363748");
 void func_002ed478() {
-    u32* base = (u32*)0x00360000;
-    u32 s0 = *(u32*)((u8*)base + 14152);
+    u32 s0 = D_00363748;
     if (s0 != 0) {
         Fn_002ed478 fn = *(Fn_002ed478*)(*(u32*)s0 + 32);
         fn(s0);
-        *(u32*)((u8*)base + 14152) = 0;
+        D_00363748 = 0;
     }
 }
 }  // namespace n002ed478
@@ -561,12 +561,12 @@ namespace n002ed720 {
 void func_002ed720(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002ed720jjjj");
 // 0x002e0870: definition moved into src/anon/unit_002de3c8.cpp
 
+extern f32 D_00349e10 asm("D_00349e10");
 void func_002ed720(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     f32 f0 = 0.0f, f1 = 0.0f;
-    r15 = (u32)(0x0035u << 16);
     f0 = *(f32*)((u32)r4 + (s32)(88));
-    f1 = *(f32*)((u32)r15 + (s32)(-25072));
+    f1 = D_00349e10;
     f0 = f0 - f1;
     *(f32*)((u32)r4 + (s32)(88)) = f0;
 }
@@ -735,11 +735,11 @@ namespace n002eda10 {
 void func_002eda10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002eda10jjjj");
 // 0x002d8898: definition moved into src/anon/unit_002d6f70.cpp
 
+extern u32 D_003637d0_a asm("D_003637d0");
 void func_002eda10(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     *(u32*)((u32)r4 + (s32)(0)) = 0u;
-    r15 = (u32)(0x0036u << 16);
-    *(u32*)((u32)r15 + (s32)(14288)) = r4;
+    D_003637d0_a = r4;
 }
 }  // namespace n002eda10
 
@@ -761,9 +761,9 @@ namespace n002eda30 {
 void func_002eda30(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002eda30jjjj");
 // 0x002dc7f8: definition moved into src/anon/unit_002da040.cpp
 
+extern u32 D_003637d0_b asm("D_003637d0");
 void func_002eda30(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u32*)((u32)b + (14288)) = (u32)0;
+    D_003637d0_b = 0;
 }
 }  // namespace n002eda30
 
@@ -846,11 +846,11 @@ namespace n002edb90 {
 u32 func_002eda40(u32, u32, u32, u32) asm("_Z13func_002eda40jjjj");
 /*TARGET 002edb90*/
 u32 func_002edb90(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002edb90jjjj");
+extern u32 D_003637d0_c asm("D_003637d0");
 u32 func_002edb90(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r5 = r4;
-    r15 = (u32)(0x0036u << 16);
-    r4 = *(u32*)((u32)r15 + (s32)(14288));
+    r4 = D_003637d0_c;
     return func_002eda40(r4, r5, r6, r7);
 }
 }  // namespace n002edb90
@@ -861,9 +861,10 @@ void func_002eda30(...) asm("func_002eda30");
 u32 func_00106420(...) asm("func_00106420");
 /*TARGET 002edbb0*/
 void func_002edbb0() asm("_Z13func_002edbb0v");
+extern u32 D_003637d0_d asm("D_003637d0");
 void func_002edbb0() {
-    u32* base = (u32*)0x00360000;
-    u32 s0 = *(u32*)((u8*)base + 14288);
+    u32 s0 = D_003637d0_d;
+
     if (s0 != 0) {
         func_002eda30(s0);
         func_00106420(s0);

@@ -17,14 +17,14 @@ func_003064e8:
 	move	$16,$2
 	beq	$16,$4,.L00306518
 	sltiu	$2,$16,256
-	jal	0x305560
+	jal	_iWakeupThread
 	nop
 	b	.L00306570
 	ld	$31,16($29)
 .L00306518:
 	beqz	$2,.L0030652c
-	lui	$2,0x36
-	lw	$3,24784($2)
+	lui	$2,%hi(D_003660d0)
+	lw	$3,%lo(D_003660d0)($2)
 	bnez	$3,.L00306534
 	lui	$3,0x1e3
 .L0030652c:
@@ -42,7 +42,7 @@ func_003064e8:
 	sw	$2,4($3)
 	move	$3,$5
 	sb	$0,8($5)
-	jal	0x305650
+	jal	iSignalSema
 	sb	$16,9($3)
 	move	$2,$16
 .L0030656c:

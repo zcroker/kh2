@@ -25,8 +25,8 @@ func_0030fc60:
 	lw	$2,0($3)
 	andi	$2,$2,0x400
 	beqz	$2,.L0030fe10
-	lui	$21,0x36
-	addiu	$2,$21,28952
+	lui	$21,%hi(D_00367118)
+	addiu	$2,$21,%lo(D_00367118)
 	lw	$16,24($2)
 	beqz	$16,.L0030fe10
 	move	$20,$21
@@ -46,17 +46,17 @@ func_0030fc60:
 	daddu	$4,$4,$2
 	beqz	$5,.L0030fd14
 	dsubu	$19,$4,$3
-	ld	$2,28952($20)
+	ld	$2,%lo(D_00367118)($20)
 	lui	$4,0xffff
 	ori	$4,$4,0xfbff
 	daddiu	$2,$2,1
 	and	$4,$17,$4
-	jal	0x30f6a0
-	sd	$2,28952($20)
+	jal	func_0030f6a0
+	sd	$2,%lo(D_00367118)($20)
 	lui	$6,0x1000
 	lw	$6,4096($6)
 .L0030fd14:
-	ld	$4,28952($20)
+	ld	$4,%lo(D_00367118)($20)
 	dsll32	$2,$6,0x0
 	dsrl32	$2,$2,0x0
 	andi	$3,$17,0x3
@@ -66,8 +66,8 @@ func_0030fc60:
 	dsllv	$17,$4,$3
 	sltu	$2,$17,$19
 	bnez	$2,.L0030fe10
-	addiu	$18,$20,28952
-	jal	0x30fc28
+	addiu	$18,$20,%lo(D_00367118)
+	jal	func_0030fc28
 	move	$4,$16
 	move	$19,$2
 	ld	$6,24($16)
@@ -114,7 +114,7 @@ func_0030fc60:
 	move	$4,$16
 	movz	$5,$23,$2
 	daddu	$3,$3,$5
-	jal	0x30fba0
+	jal	func_0030fba0
 	sd	$3,32($16)
 .L0030fdfc:
 	move	$16,$19
@@ -122,9 +122,9 @@ func_0030fc60:
 	bnez	$16,.L0030fcc0
 	lui	$2,0x1000
 	b	.L0030fe14
-	addiu	$4,$21,28952
+	addiu	$4,$21,%lo(D_00367118)
 .L0030fe10:
-	addiu	$4,$21,28952
+	addiu	$4,$21,%lo(D_00367118)
 .L0030fe14:
 	li	$3,-1
 	sw	$3,28($4)
@@ -137,24 +137,24 @@ func_0030fc60:
 	andi	$2,$16,0x800
 	beqz	$2,.L0030fe64
 	nop
-	ld	$2,28952($21)
+	ld	$2,%lo(D_00367118)($21)
 	lui	$4,0xffff
 	ori	$4,$4,0xfbff
 	daddiu	$2,$2,1
 	and	$4,$16,$4
-	jal	0x30f6a0
-	sd	$2,28952($21)
+	jal	func_0030f6a0
+	sd	$2,%lo(D_00367118)($21)
 	lui	$4,0x1000
 	lw	$4,4096($4)
 .L0030fe64:
-	ld	$2,28952($21)
+	ld	$2,%lo(D_00367118)($21)
 	dsll32	$3,$4,0x0
 	dsrl32	$3,$3,0x0
 	andi	$4,$16,0x3
 	dsll	$2,$2,0x10
 	sll	$4,$4,0x2
 	or	$2,$2,$3
-	jal	0x30fa10
+	jal	func_0030fa10
 	dsllv	$4,$2,$4
 	lui	$2,0x1000
 	lw	$2,4096($2)
@@ -163,17 +163,17 @@ func_0030fc60:
 	andi	$2,$3,0x800
 	beqz	$2,.L0030fec8
 	nop
-	ld	$2,28952($21)
+	ld	$2,%lo(D_00367118)($21)
 	lui	$4,0xffff
 	ori	$4,$4,0xfbff
 	daddiu	$2,$2,1
 	and	$4,$3,$4
-	jal	0x30f6a0
-	sd	$2,28952($21)
+	jal	func_0030f6a0
+	sd	$2,%lo(D_00367118)($21)
 	lui	$2,0x1000
 	lw	$2,4096($2)
 .L0030fec8:
-	ld	$2,28952($21)
+	ld	$2,%lo(D_00367118)($21)
 	sync
 	ei
 	ld	$31,128($29)

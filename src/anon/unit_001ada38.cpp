@@ -670,13 +670,13 @@ void func_001ae8d8(u8* p, u32 buf, u32 size, u32 a, u32 e)
 // ---- 001ae990 from src/anon/tiny.cpp
 namespace n001ae990 {
 u32 func_001ae990(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001ae990jjjj");
+extern u32 D_00350c88 asm("D_00350c88");
 u32 func_001ae990(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0035u << 16);
-    return (u32)(*(u32*)((u32)b + (3208)));
+    return D_00350c88;
 }
 }  // namespace n001ae990
 
@@ -1107,9 +1107,9 @@ namespace n001af2e8 {
 void YS__GAMEOVER__GAMEOVER(...) asm("YS__GAMEOVER__GAMEOVER");
 u32 func_001050d8(...) asm("func_001050d8");
 void func_001af2e8() asm("_Z13func_001af2e8v");
+extern u32 D_00350df0 asm("D_00350df0");
 void func_001af2e8() {
-    u32* b = (u32*)0x00350000;
-    if (b[892] != 0) {
+    if (D_00350df0 != 0) {
         return;
     }
     u32 p = func_001050d8(80);
@@ -1154,10 +1154,10 @@ namespace n001af3e0 {
 u32 func_00105110(...) asm("func_00105110");
 u32 func_001af210(...) asm("func_001af210");
 void func_001af3e0(u32 a0) asm("_Z13func_001af3e0j");
+extern u32 D_00350df0 asm("D_00350df0");
 void func_001af3e0(u32 a0) {
-    u32 r4 = a0, r15, r16;
-    r15 = (u32)(0x0035u << 16);
-    r16 = *(u32*)((u32)r15 + (s32)(3568));
+    u32 r4 = a0, r16;
+    r16 = D_00350df0;
     r4 = r16;
     if (r16 != 0u) {
     u32 (*fp_call4_001af210)(u32) = (u32(*)(u32))func_001af210;
@@ -1421,15 +1421,15 @@ u32 func_001af9e8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001af9f8 {
 void func_00102670(...) asm("func_00102670");
 void func_001af9f8() asm("_Z13func_001af9f8v");
+extern u32 D_00350df0 asm("D_00350df0");
+extern u32 D_0032b96c asm("D_0032b96c");
 void func_001af9f8() {
-    u32* b = (u32*)0x00350000;
-    u32 p = b[892];
+    u32 p = D_00350df0;
     if (p == 0) {
         return;
     }
     u32 a1 = *(u32*)(p + 76);
-    u32* g = (u32*)0x00330000;
-    func_00102670(g[-4517], a1);
+    func_00102670(D_0032b96c, a1);
 }
 }  // namespace n001af9f8
 
@@ -1477,9 +1477,10 @@ void func_001afa88(u32 a0) {
 // ---- 001afae0 from src/anon/tiny.cpp
 namespace n001afae0 {
 void func_001afae0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001afae0jjjj");
+extern u32 D_00350df8 asm("D_00350df8");
 void func_001afae0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0035u << 16);
-    *(u32*)((u32)b + (3576)) = (u32)0;
+    D_00350df8 = 0;
+
 }
 }  // namespace n001afae0
 
