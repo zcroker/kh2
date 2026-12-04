@@ -1,0 +1,91 @@
+// Layouts of the YS::UNIT_GROUP object, its definition record and the battle object fields
+// used in unit_00199688.cpp. Names are by use where clear, otherwise by offset.
+#ifndef UNIT_00199688_STRUCTS_HPP
+#define UNIT_00199688_STRUCTS_HPP
+#include "../common/types.h"
+#include <stddef.h>
+
+#define U199688_CHECK(T, f, off) typedef char check199688_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
+
+// One 64-byte member record of a unit group definition.
+struct UgDefEntry {
+    u32 obj;            // 0x00
+    u8 pad_0x04[0x18];
+    u8 kind;            // 0x1c
+    u8 field_1d;
+    u16 id;             // 0x1e
+    u8 pad_0x20[0x10];
+    u8 lv;              // 0x30
+    u8 pad_0x31[0x0f];
+};
+
+// Definition record a unit group points to (UnitGroup::def).
+struct UgDef {
+    u8 type;            // 0x00
+    u8 field_1;
+    u16 id;             // 0x02
+    u16 count;          // 0x04 number of entries in e[]
+    u16 field_6;
+    u16 path_count;     // 0x08
+    u8 pad_0x0a[0x12];
+    u32 field_1c;       // 0x1c
+    u16 field_20;       // 0x20
+    u8 field_22;        // 0x22
+    u8 field_23;        // 0x23 level threshold for check_levelup
+    u8 field_24;        // 0x24 level passed to check_levelup
+    u8 pad_0x25[0x07];
+    UgDefEntry e[1];    // 0x2c
+};
+
+struct UnitGroup {
+    u32 field_0;
+    u32 flags;          // 0x04 bit 0: disabled
+    UgDef* def;         // 0x08
+    void* list;         // 0x0c
+    u32 field_10;
+    f32 field_14;       // 0x14
+    s32 field_18;       // 0x18
+    s32 field_1c;       // 0x1c
+    u8 level;           // 0x20
+    u8 pad_0x21[0x0b];
+    u16* paths;         // 0x2c
+    u32 rtn_param;      // 0x30
+};
+
+// Battle object fields reached from the unit group code.
+struct UgBtlObj {
+    u8 pad_0x0[0x588];
+    u32 flags_588;      // 0x588
+    u8 pad_0x58c[0x26c];
+    u32 flags_7f8;      // 0x7f8
+    u8 pad_0x7fc[0x30];
+    u8 fade[0x27c];     // 0x82c
+    u32 group_id;       // 0xaa8
+};
+
+U199688_CHECK(UgDefEntry, kind, 0x1c);
+U199688_CHECK(UgDefEntry, id, 0x1e);
+U199688_CHECK(UgDefEntry, lv, 0x30);
+typedef char check199688_UgDefEntry_size[(sizeof(UgDefEntry) == 64) ? 1 : -1];
+U199688_CHECK(UgDef, id, 0x02);
+U199688_CHECK(UgDef, count, 0x04);
+U199688_CHECK(UgDef, path_count, 0x08);
+U199688_CHECK(UgDef, field_1c, 0x1c);
+U199688_CHECK(UgDef, field_20, 0x20);
+U199688_CHECK(UgDef, field_22, 0x22);
+U199688_CHECK(UgDef, field_24, 0x24);
+U199688_CHECK(UgDef, e, 0x2c);
+U199688_CHECK(UnitGroup, flags, 0x04);
+U199688_CHECK(UnitGroup, def, 0x08);
+U199688_CHECK(UnitGroup, list, 0x0c);
+U199688_CHECK(UnitGroup, field_14, 0x14);
+U199688_CHECK(UnitGroup, field_18, 0x18);
+U199688_CHECK(UnitGroup, level, 0x20);
+U199688_CHECK(UnitGroup, paths, 0x2c);
+U199688_CHECK(UnitGroup, rtn_param, 0x30);
+U199688_CHECK(UgBtlObj, flags_588, 0x588);
+U199688_CHECK(UgBtlObj, flags_7f8, 0x7f8);
+U199688_CHECK(UgBtlObj, fade, 0x82c);
+U199688_CHECK(UgBtlObj, group_id, 0xaa8);
+
+#endif

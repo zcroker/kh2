@@ -12,6 +12,7 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_00199688_structs.hpp"
 
 // Globals reached by address (symbols for the shiftable build).
 extern u32 SR_00350440 asm("D_00350440");
@@ -300,11 +301,11 @@ void func_00199cd0(P199* p) {
 namespace n00199d38 {
 s32 YS__UNIT_GROUP__init_appear_sub(u8*) asm("YS__UNIT_GROUP__init_appear_sub");
 void YS__OBJENTRY__ReadRequest(u32, s32, s32) asm("YS__OBJENTRY__ReadRequest");
-void YS__UNIT_GROUP__read_request(u8* p) asm("YS__UNIT_GROUP__read_request");
-void YS__UNIT_GROUP__read_request(u8* p) {
-    for (s32 i = 0; i < *(u16*)(*(u8**)(p + 8) + 4); i++) {
-        if (YS__UNIT_GROUP__init_appear_sub(*(u8**)(p + 8) + i * 64 + 44))
-            YS__OBJENTRY__ReadRequest(*(u32*)(*(u8**)(p + 8) + i * 64 + 44), -1, 30);
+void YS__UNIT_GROUP__read_request(UnitGroup* p) asm("YS__UNIT_GROUP__read_request");
+void YS__UNIT_GROUP__read_request(UnitGroup* p) {
+    for (s32 i = 0; i < p->def->count; i++) {
+        if (YS__UNIT_GROUP__init_appear_sub((u8*)&p->def->e[i]))
+            YS__OBJENTRY__ReadRequest(p->def->e[i].obj, -1, 30);
     }
 }
 } // n00199d38
@@ -734,11 +735,11 @@ namespace n0019aa00 {
 struct BF { u32 f0; u32 flag : 1; };
 s32 func_0019a9e0(u8*, u8*) asm("func_0019a9e0");
 void func_0019ab80(u8*) asm("func_0019ab80");
-void YS__UNIT_GROUP__dead_enemy(BF* a0, u8* a1) asm("YS__UNIT_GROUP__dead_enemy");
-void YS__UNIT_GROUP__dead_enemy(BF* a0, u8* a1) {
+void YS__UNIT_GROUP__dead_enemy(BF* a0, UgBtlObj* a1) asm("YS__UNIT_GROUP__dead_enemy");
+void YS__UNIT_GROUP__dead_enemy(BF* a0, UgBtlObj* a1) {
     if ((u8)a0->flag) return;
-    if (!(*(u32*)(a1 + 1416) & 0x800)) return;
-    if (func_0019a9e0((u8*)a0, a1)) return;
+    if (!(a1->flags_588 & 0x800)) return;
+    if (func_0019a9e0((u8*)a0, (u8*)a1)) return;
     func_0019ab80((u8*)a0);
 }
 } // n0019aa00
@@ -751,16 +752,16 @@ u32 func_0016bff0(u8*) asm("func_0016bff0");
 void func_001956e8(u8*, u32) asm("func_001956e8");
 s32 func_0016bf20(u8*) asm("func_0016bf20");
 void func_0019ab80(u8*) asm("func_0019ab80");
-void YS__UNIT_GROUP__leave_enemy(u8* o, u8* e) asm("YS__UNIT_GROUP__leave_enemy");
-void YS__UNIT_GROUP__leave_enemy(u8* o, u8* e) {
-    if (*(u32*)(e + 2040) & 4) {
-        if (func_0019a9e0(o, e)) func_001956e8(&D_0034f250, func_0016bff0(e));
+void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) asm("YS__UNIT_GROUP__leave_enemy");
+void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) {
+    if (e->flags_7f8 & 4) {
+        if (func_0019a9e0((u8*)o, (u8*)e)) func_001956e8(&D_0034f250, func_0016bff0((u8*)e));
     } else {
-        func_001956e8(&D_0034f250, func_0016bff0(e));
-        s32 r = func_0016bf20(e);
-        if (r >= 0 && (r < 2 || r == 3) && (*(u32*)(e + 1416) & 0x800)) func_0019ab80(o);
+        func_001956e8(&D_0034f250, func_0016bff0((u8*)e));
+        s32 r = func_0016bf20((u8*)e);
+        if (r >= 0 && (r < 2 || r == 3) && (e->flags_588 & 0x800)) func_0019ab80((u8*)o);
     }
-    *(f32*)(o + 20) = *(u16*)(*(u8**)(o + 8) + 32);
+    o->field_14 = o->def->field_20;
 }
 } // n0019aa60
 
@@ -784,17 +785,17 @@ s32 func_0019ab30(s32* p) {
 namespace n0019ab80 {
 void func_0019ab80(u32 a0) asm("func_0019ab80");
 void func_0019ab80(u32 a0) {
-    u32 t7 = *(u32*)(a0 + 4);
+    u32 t7 = ((UnitGroup*)a0)->flags;
     u8 t6 = (u8)(t7 & 1);
     if (t6 != 0) {
         return;
     }
 
-    t7 = *(u32*)(a0 + 24);
+    t7 = ((UnitGroup*)a0)->field_18;
     t7 = t7 - 1;
-    *(u32*)(a0 + 24) = t7;
+    ((UnitGroup*)a0)->field_18 = t7;
     if (t7 == 0) {
-        func_001991a8(3, *(u16*)(*(u32*)(a0 + 8) + 2));
+        func_001991a8(3, ((UnitGroup*)a0)->def->id);
     }
 
     if (func_0019abe8() != 0) {
@@ -850,15 +851,15 @@ namespace n0019ac80 {
 s32 func_0019ad58(u8*) asm("func_0019ad58");
 void YS__UNIT_GROUP__levelup(u8*) asm("YS__UNIT_GROUP__levelup");
 s32 func_0019ad00(u8*, u8) asm("func_0019ad00");
-s32 func_0019ac80(u8* p) asm("func_0019ac80");
-s32 func_0019ac80(u8* p) {
-    if (p[32] >= 200) return 0;
-    s32 n = func_0019ad58(p);
-    if ((*(u8**)(p + 8))[34] < n) return 0;
+s32 func_0019ac80(UnitGroup* p) asm("func_0019ac80");
+s32 func_0019ac80(UnitGroup* p) {
+    if (p->level >= 200) return 0;
+    s32 n = func_0019ad58((u8*)p);
+    if (p->def->field_22 < n) return 0;
     while (1) {
-        YS__UNIT_GROUP__levelup(p);
-        if (func_0019ad00(p, p[32])) return 1;
-        if (p[32] >= 200) return 0;
+        YS__UNIT_GROUP__levelup((u8*)p);
+        if (func_0019ad00((u8*)p, p->level)) return 1;
+        if (p->level >= 200) return 0;
     }
 }
 } // n0019ac80
@@ -884,7 +885,7 @@ struct E19ad58 { u8 pad[12]; u32 obj; u8 pad2[24]; u8 kind; u8 pad3; u16 id; u8 
 struct T19ad58 { u8 pad[4]; u16 n; u8 pad2[26]; E19ad58 e[1]; };
 s32 func_0019ac30(u8*, u16) asm("func_0019ac30");
 u8* func_0016e920(u32) asm("func_0016e920");
-#define TAB19ad58 (*(T19ad58**)(p + 8))
+#define TAB19ad58 ((T19ad58*)((UnitGroup*)p)->def)
 s32 func_0019ad58(u8* p) asm("func_0019ad58");
 s32 func_0019ad58(u8* p) {
     s32 sum = 0;
@@ -908,12 +909,12 @@ s32 func_0019ad58(u8* p) {
 // 0019ae60 (from src/anon/batch_w26.cpp)
 namespace n0019ae60 {
 void YS__UNIT_GROUP__check_levelup(void*, u8) asm("YS__UNIT_GROUP__check_levelup");
-void YS__UNIT_GROUP__levelup(u8* p) asm("YS__UNIT_GROUP__levelup");
-void YS__UNIT_GROUP__levelup(u8* p) {
-    if (p[32] < 200) {
-        p[32]++;
-        u8* d = *(u8**)(p + 8);
-        if (d[35] && p[32] >= d[35]) YS__UNIT_GROUP__check_levelup(p, d[36]);
+void YS__UNIT_GROUP__levelup(UnitGroup* p) asm("YS__UNIT_GROUP__levelup");
+void YS__UNIT_GROUP__levelup(UnitGroup* p) {
+    if (p->level < 200) {
+        p->level++;
+        UgDef* d = p->def;
+        if (d->field_23 && p->level >= d->field_23) YS__UNIT_GROUP__check_levelup(p, d->field_24);
     }
 }
 } // n0019ae60
@@ -943,11 +944,11 @@ void YS__UNIT_GROUP__check_levelup(Own* p, s32 lv)
 // 0019af98 (from src/anon/batch_w19.cpp)
 namespace n0019af98 {
 void func_001991a8(u32, u32) asm("func_001991a8");
-void func_0019af98(u8* p) asm("func_0019af98");
-void func_0019af98(u8* p) {
-    u8* t = *(u8**)(p + 8);
-    func_001991a8(*(u32*)(t + 28), *(u16*)(t + 2));
-    *(u32*)(p + 4) |= 1;
+void func_0019af98(UnitGroup* p) asm("func_0019af98");
+void func_0019af98(UnitGroup* p) {
+    UgDef* t = p->def;
+    func_001991a8(t->field_1c, t->id);
+    p->flags |= 1;
 }
 } // n0019af98
 
@@ -1011,19 +1012,19 @@ struct VTest { virtual void f0(); virtual void f4(); virtual s32 test(QWord*); u
 u8* YS__BTLOBJ__Each(u8*) asm("YS__BTLOBJ__Each");
 QWord* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void func_001991a8(s32, u32) asm("func_001991a8");
-void YS__UNIT_GROUP__exec_battle(u8* p) asm("YS__UNIT_GROUP__exec_battle");
-void YS__UNIT_GROUP__exec_battle(u8* p) {
+void YS__UNIT_GROUP__exec_battle(UnitGroup* p) asm("YS__UNIT_GROUP__exec_battle");
+void YS__UNIT_GROUP__exec_battle(UnitGroup* p) {
     QWord v;
     u8* it = 0;
     while ((it = YS__BTLOBJ__Each(it))) {
         v = *YS__OBJ__get_pos(it);
         VTest* o = 0;
-        while ((o = !o ? *(VTest**)(p + 12) : o->next)) {
+        while ((o = !o ? (VTest*)p->list : o->next)) {
             if (o->test(&v)) {
-                if ((*(u32*)(it + 2728) & ~0x10000) != *(u16*)(*(u8**)(p + 8) + 2)) {
-                    func_001991a8(*(s32*)(*(u8**)(p + 8) + 28), func_0016bff0(it));
+                if ((((UgBtlObj*)it)->group_id & ~0x10000) != p->def->id) {
+                    func_001991a8((s32)p->def->field_1c, func_0016bff0(it));
                 }
-                *(u32*)(it + 2728) = *(u16*)(*(u8**)(p + 8) + 2);
+                ((UgBtlObj*)it)->group_id = p->def->id;
                 break;
             }
         }
@@ -1052,9 +1053,9 @@ u32 YS__UNIT_GROUP__Search(u32) asm("YS__UNIT_GROUP__Search");
 u32 UG_Disable(s32 group) asm("_ZN2YS10UNIT_GROUP7DisableEi");
 u32 UG_Disable(s32 group) {
     u32 r2 = YS__UNIT_GROUP__Search((u32)group);
-    u32 r15 = *(u32*)((u32)r2 + (s32)(4));
+    u32 r15 = ((UnitGroup*)r2)->flags;
     r15 = (u32)(r15 | 0x0001u);
-    *(u32*)((u32)r2 + (s32)(4)) = r15;
+    ((UnitGroup*)r2)->flags = r15;
     return r2;
 }
 } // n0019b2b0
@@ -1064,21 +1065,21 @@ namespace n0019b2d8 {
 u8* YS__UNIT_GROUP__Search(void*, s32) asm("YS__UNIT_GROUP__Search");
 void group_enable(void* g, s32 i) asm("_ZN2YS10UNIT_GROUP6EnableEi");
 void group_enable(void* g, s32 i) {
-    u8* u = YS__UNIT_GROUP__Search(g, i);
-    *(u32*)(u + 4) &= ~1;
+    UnitGroup* u = (UnitGroup*)YS__UNIT_GROUP__Search(g, i);
+    u->flags &= ~1;
 }
 } // n0019b2d8
 
 // 0019b308 (from src/yasui/libys/unitgroup.cpp, YS::UNIT_GROUP::get_rtn_param)
 namespace n0019b308 {
-u32 UG_get_rtn_param(u8* self) asm("_ZN2YS10UNIT_GROUP13get_rtn_paramEv");
-u32 UG_get_rtn_param(u8* self) {
-    u32 r15 = *(u32*)((u32)self + (s32)(8));
+u32 UG_get_rtn_param(UnitGroup* self) asm("_ZN2YS10UNIT_GROUP13get_rtn_paramEv");
+u32 UG_get_rtn_param(UnitGroup* self) {
+    UgDef* r15 = self->def;
     u32 r14 = 6u;
-    u32 r13 = (u32)(*(u8*)((u32)r15 + (s32)(0)));
+    u32 r13 = (u32)r15->type;
     u32 r2 = 0u;
     if (r13 == r14) {
-        r2 = *(u32*)((u32)self + (s32)(48));
+        r2 = self->rtn_param;
     }
     return r2;
 }
@@ -1086,10 +1087,10 @@ u32 UG_get_rtn_param(u8* self) {
 
 // 0019b328 (from src/anon/batch_w28.cpp)
 namespace n0019b328 {
-u8* YS__UNIT_GROUP__get_path(u8* p, s32 id) asm("YS__UNIT_GROUP__get_path");
-u8* YS__UNIT_GROUP__get_path(u8* p, s32 id) {
-    u16* e = *(u16**)(p + 0x2c);
-    for (s32 i = 0; i < *(u16*)(*(u8**)(p + 8) + 8); i++) {
+u8* YS__UNIT_GROUP__get_path(UnitGroup* p, s32 id) asm("YS__UNIT_GROUP__get_path");
+u8* YS__UNIT_GROUP__get_path(UnitGroup* p, s32 id) {
+    u16* e = p->paths;
+    for (s32 i = 0; i < p->def->path_count; i++) {
         if (id < 0 || e[0] == id) return (u8*)e;
         e = (u16*)((u8*)e + e[1] * 12 + 8);
     }
@@ -1194,7 +1195,7 @@ void YS__UNIT_GROUP__appear_npc(u8* o) {
         W78Sub* s = (W78Sub*)((u8*)(i * 64) + (u32)*(W78List**)(o + 8) + 48);
         if (s->kind == 2 && !YS__OBJ__SearchBySerial(s->id)) {
             u8* r = func_00199938(&(*(W78List**)(o + 8))->e[i], o);
-            if (!(*(u32*)(r + 2040) & 0x10)) YS__FADE__start(r + 2092, 0.0f, 1.0f, 10.0f);
+            if (!(((UgBtlObj*)r)->flags_7f8 & 0x10)) YS__FADE__start(((UgBtlObj*)r)->fade, 0.0f, 1.0f, 10.0f);
         }
     }
 }
