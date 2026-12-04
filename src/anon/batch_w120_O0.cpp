@@ -8,6 +8,6 @@ void func_003058a0(s32);
 
 // Count live entries of kind 29 (matching a/b) or kind 25 (matching c).
 extern "C" {
-s32 ctarget_002b79cc(s32 a, s32 b, s32 c) asm("_Z16ctarget_002b79ccjjjj");
+s32 ssl_voice_pending_count(s32 a, s32 b, s32 c) asm("_Z23ssl_voice_pending_countjjjj");
 }
-s32 ctarget_002b79cc(s32 a, s32 b, s32 c);  // 0x002b79cc: definition moved into src/anon/unit_002b6f28.cpp
+s32 ssl_voice_pending_count(s32 a, s32 b, s32 c);  // 0x002b79cc: definition moved into src/anon/unit_002b6f28.cpp

@@ -1586,10 +1586,10 @@ void YS__VOICE__ReadEntryId(u32 a, void* b)
 namespace n001afdd0 {
 void func_001afe18_cb(s32, s32, s32) asm("func_001afe18");
 void func_001afe18_cb1(s32) asm("func_001afe18");
-void func_002bb070(s32, s32, s32, void (*)(s32, s32, s32), s32) asm("func_002bb070");
+void sound_request_iop_voice_transfer(s32, s32, s32, void (*)(s32, s32, s32), s32) asm("sound_request_iop_voice_transfer");
 void func_001afdd0(s32 a, s32 b, s32 c) asm("func_001afdd0");
 void func_001afdd0(s32 a, s32 b, s32 c) {
-    if (b) func_002bb070(c, a, b, func_001afe18_cb, 0);
+    if (b) sound_request_iop_voice_transfer(c, a, b, func_001afe18_cb, 0);
     else func_001afe18_cb1(0);
 }
 }  // namespace n001afdd0
@@ -1783,7 +1783,7 @@ s32 YS__VOICE__is_play(Obj*) asm("YS__VOICE__is_play");
 u32 YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 s32 func_002bc420(u32) asm("func_002bc420");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
-void func_002bc398(u32, u32) asm("func_002bc398");
+void SOUND__setPosSe(u32, u32) asm("SOUND__setPosSe");
 void YS__VOICE__exec(Obj* o) asm("YS__VOICE__exec");
 void YS__VOICE__exec(Obj* o)
 {
@@ -1796,7 +1796,7 @@ void YS__VOICE__exec(Obj* o)
     if (!YS__VOICE__is_play(o)) return;
     if (func_002bc420(o->h16)) {
         if (o->h24 && YS__OBJ__is_exist(o->h24)) {
-            func_002bc398(o->h16, YS__OBJ__get_pos(o->h24));
+            SOUND__setPosSe(o->h16, YS__OBJ__get_pos(o->h24));
             return;
         }
         o->h24 = 0;
@@ -1835,10 +1835,10 @@ void u_call4_001b0330(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001b0370 from src/anon/tiny_wrappers_more.cpp
 namespace n001b0370 {
-u32 func_002bc588(u32, u32, u32, u32) asm("_Z13func_002bc588jjjj");
+u32 SOUND__createIopVoice(u32, u32, u32, u32) asm("_Z21SOUND__createIopVoicejjjj");
 u32 YS__VOICE_IOP__play(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YS__VOICE_IOP__playjjjj");
 u32 YS__VOICE_IOP__play(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002bc588(((u32)(*(u32*)((u32)(a0) + 28u))), a1, a2, ((u32)(*(u32*)((u32)(a0) + 20u))));
+    return SOUND__createIopVoice(((u32)(*(u32*)((u32)(a0) + 28u))), a1, a2, ((u32)(*(u32*)((u32)(a0) + 20u))));
 }
 }  // namespace n001b0370
 

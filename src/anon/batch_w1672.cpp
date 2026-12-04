@@ -55,7 +55,7 @@ extern u32 D_00363560;
 void func_002edb38(void);
 void set_special_command_w1672(u32, s32) asm("_ZN2YS6STDOBJ19set_special_commandEi");
 void change_action_w1672(u8*, u32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
-void func_002eb868(u8*, f32);
+void Ts__ACTION_SKATEBOARD__Ride(u8*, f32);
 // 002eb890: moved to src/anon/unit_002eaf38.cpp
 
 void motion_push_w1672(u8*, u32, f32, f32, u32) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");

@@ -223,7 +223,7 @@ void func_00239870(void*);
 void func_0031a840(void*);
 void func_002bb8b0(void*);
 void func_002b7c34(u32, u32, s16, s16);
-s32 func_002bb510(void*);
+s32 se3d_node_is_playing(void*);
 void func_002bb5f8(void*);
 void func_002b7cec(u32, u32, s16, s16);
 void func_002bc358(u32, s32);
@@ -263,7 +263,7 @@ u32 func_00155d58(u32, s32);  // table_word_indexed_by_3
 void dk__FACE__setFaceType_2(u32, s32, u32);
 s32 func_001581a8(u32);
 s32 func_002ba358(void);
-void func_002ba368(void);
+void sound_se_alert_play_on(void);
 
 static inline void vu0_scaled(Q16& r, const Q16& v, f32 s) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\t"
@@ -324,9 +324,9 @@ void func_002c5c50(void* a, u32* b);  // 0x002c5c50: definition moved into src/a
 // Interpolates between two keys by the current time.
 f32 Ti__MGOarashiPo__get_separate_speed(u8* p);  // 0x002d60e8: definition moved into src/anon/unit_002d4548.cpp
 
-void func_002daee8(u8* p);  // 0x002daee8: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGHachimitsuGopher___OVR_pre_exec(u8* p);  // 0x002daee8: definition moved into src/anon/unit_002da040.cpp
 
-Q16* func_002d38e8(Q16* out, u8* o);  // 0x002d38e8: definition moved into src/anon/unit_002d2498.cpp
+Q16* Ti__MGOarashiGimObj__get_appear_przie_pos(Q16* out, u8* o);  // 0x002d38e8: definition moved into src/anon/unit_002d2498.cpp
 
 // Flat (y = 0) unit direction from the target to the actor, or the reversed facing.
 Q16* YS__ATTACK__get_dir(Q16* out, u8* o, void* a);  // 0x0018d840: definition moved into src/anon/unit_0018d050.cpp
@@ -339,7 +339,7 @@ void sa__MUSICAL_GAUGE3__init(void);  // 00228e58: moved to src/anon/unit_002286
 
 void sa__EVENT__last_countdown(void);  // 0022c108: moved to src/sasa/event_countdown.cpp (linked unit)
 
-void func_002b6138(s32 x, s32 y, s32 a2, s32 a3, s32 key);  // 0x002b6138: definition moved into src/anon/unit_002b60e8.cpp
+void Tz__CmSLBase__DrawListMess(s32 x, s32 y, s32 a2, s32 a3, s32 key);  // 0x002b6138: definition moved into src/anon/unit_002b60e8.cpp
 
 // Deleting destructor: tears down the member arrays, then frees through the allocator.
 void func_00322608(u8* p);  // 0x00322608: definition moved into src/anon/unit_00321728.cpp

@@ -385,13 +385,13 @@ void YS__SINGLETON_SE__exec(u32* a0, u32 a1) {
     if (t6 != 0) {
         if (s16[1] != t6) {
             func_001d5730();
-            u32 v0 = func_002bc188(s16[2], s17);
+            u32 v0 = sound_create_se_at_pos(s16[2], s17);
             s16[0] = v0;
             s16[1] = s16[2];
         }
 
         if (s16[0] != 0) {
-            func_002bc398(s16[0], s17);
+            SOUND__setPosSe(s16[0], s17);
         }
         s16[2] = 0;
         return;

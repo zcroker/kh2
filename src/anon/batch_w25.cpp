@@ -146,7 +146,7 @@ void func_00293d80(u32);
 void LayFileReset(void);  // 0x00298f90: definition moved into src/anon/unit_002982f0.cpp
 
 extern u32 D_003616f8[];
-void func_002b6adc(u32, u32);
+void ssl_clear_bank(u32, u32);
 void func_002b6ab8(void);
 void func_002bd1c0(void);  // 0x002bd1c0: definition moved into src/anon/unit_002bc978.cpp
 

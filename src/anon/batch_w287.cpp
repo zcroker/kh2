@@ -149,5 +149,5 @@ static inline void o287_tick(u8* self, f32 s) {
     *(f32*)(self + 2840) += s * D_00349e10;
     *(f32*)(self + 3056) -= D_00349e10;
 }
-f32 func_002dbf50(u8* a0);  // 0x002dbf50: definition moved into src/anon/unit_002da040.cpp
+f32 Ti__MGHachimitsuPo__get_horizontal_pos(u8* a0);  // 0x002dbf50: definition moved into src/anon/unit_002da040.cpp
 }

@@ -1,6 +1,6 @@
 #include "../common/types.h"
 extern "C" {
-extern void* func_002b6708(int, int, void*);
+extern void* ssl_send_command(int, int, void*);
 void* func_002b6b84(void*) asm("_Z13func_002b6b84Pv");
 void* func_002b6b84(void* a);  // 0x002b6b84: definition moved into src/anon/unit_002b6ab8.cpp
 void* func_002b6c04(void* a);  // 0x002b6c04: definition moved into src/anon/unit_002b6ab8.cpp

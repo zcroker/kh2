@@ -1293,7 +1293,7 @@ void func_00105110(void*) asm("func_00105110");
 void* YS__UNIT_GROUP__get_path(void*, u32) asm("YS__UNIT_GROUP__get_path");
 void* YS__UNIT__GetPath(u32) asm("YS__UNIT__GetPath");
 HasF4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
-void* func_002cd018(U1_Eff*, void*, HasF4*, f32) asm("func_002cd018");
+void* Ti__Path__Create(U1_Eff*, void*, HasF4*, f32) asm("Ti__Path__Create");
 void TASK_MANAGER__create_thread(u32, u32, u32, void (*)(void), u32) asm("TASK_MANAGER__create_thread");
 U23_W80Vec* w80_pos_vec(void*) asm("YS__OBJ__get_pos");
 void func_002ed558(U24_W80Eff*, U24_W80Own*, u32, u32, void (*)(void)) asm("func_002ed558");
@@ -1313,7 +1313,7 @@ s32 YS__OBJ__set_path(U1_Eff* o, u32 id, void* t) {
     if (t) s = YS__UNIT_GROUP__get_path(t, id);
     if (!s && (o->f1416 & 0x80)) s = YS__UNIT__GetPath(id);
     if (!s) return 0;
-    o->eff = func_002cd018(o, s, YS__OBJ__get_pos(o), 8.0f);
+    o->eff = Ti__Path__Create(o, s, YS__OBJ__get_pos(o), 8.0f);
     return 1;
 }
 }  // namespace o23
@@ -1325,7 +1325,7 @@ void func_00105110(u8*) asm("func_00105110");
 u8* YS__UNIT_GROUP__get_path_by_id(u8*, u32) asm("YS__UNIT_GROUP__get_path_by_id");
 u8* YS__UNIT__GetPathByID(u32) asm("YS__UNIT__GetPathByID");
 u32 YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
-u8* func_002cd018(u8*, u8*, u32, f32) asm("func_002cd018");
+u8* Ti__Path__Create(u8*, u8*, u32, f32) asm("Ti__Path__Create");
 
 u32 YS__OBJ__set_path_by_id(u8* p, u32 a1, u32, u32) asm("_Z23YS__OBJ__set_path_by_idjjjj");
 u32 YS__OBJ__set_path_by_id(u8* p, u32 a1, u32, u32) {
@@ -1339,7 +1339,7 @@ u32 YS__OBJ__set_path_by_id(u8* p, u32 a1, u32, u32) {
     if (*(u8**)(p + 2072)) t = YS__UNIT_GROUP__get_path_by_id(*(u8**)(p + 2072), a1); else t = 0;
     if (!t && (*(u32*)(p + 1416) & 0x80)) t = YS__UNIT__GetPathByID(a1);
     if (t) {
-        *(u8**)(p + 1288) = func_002cd018(p, t, YS__OBJ__get_pos(p), 8.0f);
+        *(u8**)(p + 1288) = Ti__Path__Create(p, t, YS__OBJ__get_pos(p), 8.0f);
         return 1;
     }
     return 0;
@@ -1351,7 +1351,7 @@ namespace o25 {
 void func_00139858(s32) asm("func_00139858");
 void dk__Obj2D__resetPauseGroup(s32) asm("dk__Obj2D__resetPauseGroup");
 extern u8* D_003484a0 asm("D_003484a0");
-u32 func_002cd1d8(void*, u32) asm("func_002cd1d8");
+u32 Ti__Path__CreateActivePath(void*, u32) asm("Ti__Path__CreateActivePath");
 void Ti__Path__reset_active_path(u32, void*, u32) asm("Ti__Path__reset_active_path");
 void func_00292608(void*) asm("_ZN2Tz8LoadData9FlushTaskEP4TASK");
 void dk__COMMAND_DRAW__on(u32, u32, u32, u32) asm("_Z20dk__COMMAND_DRAW__onjjjj");
@@ -1365,7 +1365,7 @@ void dk__COMMAND_DRAW__on(u32, u32, u32, u32) asm("dk__COMMAND_DRAW__on");
 void YS__OBJ__create_active_path(u32 a, u32 b, u32, u32) {
     u8* p = (u8*)a;
     u32 o = *(u32*)(p + 0x508);
-    if (!o) *(u32*)(p + 0x508) = func_002cd1d8(p, b);
+    if (!o) *(u32*)(p + 0x508) = Ti__Path__CreateActivePath(p, b);
     else Ti__Path__reset_active_path(o, p, b);
 }
 }  // namespace o25

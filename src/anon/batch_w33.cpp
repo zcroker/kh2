@@ -140,9 +140,9 @@ void func_002cff98(void*);
 void func_002db928(u8* p);  // 0x002db928: definition moved into src/anon/unit_002da040.cpp
 
 extern void* D_00361f60;
-void func_002cf280(void*, s32, s32);
+void Ti__LFlag__set(void*, s32, s32);
 u8* func_002dc7c8(void*);
-void func_002de698(u8* p);  // 0x002de698: definition moved into src/anon/unit_002de3c8.cpp
+void Ti__MGJumpGimObj__freeze(u8* p);  // 0x002de698: definition moved into src/anon/unit_002de3c8.cpp
 
 struct Own2e8 { u8 pad[4]; void* h; };
 struct Obj2e8 { Own2e8* o; void* v; f32 a; f32 b; };

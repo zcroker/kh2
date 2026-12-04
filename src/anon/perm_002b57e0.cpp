@@ -40,6 +40,6 @@ extern s32 D_0035f648;
 extern s32 D_0035f64c;
 extern s32 D_0035f664;
 extern Obj *D_0035f690[][4];
-void func_002b57e0(void);  // 0x002b57e0: definition moved into src/anon/unit_002b3ac8.cpp
+void Tz__CmSLBase__SetupListGra(void);  // 0x002b57e0: definition moved into src/anon/unit_002b3ac8.cpp
 
 }

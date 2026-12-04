@@ -808,7 +808,7 @@ s32 Tz__JmSynthe__isEnableMaterial(void) asm("Tz__JmSynthe__isEnableMaterial");
 s32 func_00276c18(void) asm("func_00276c18");
 void func_002abdc8(void) asm("func_002abdc8");
 s32 func_002adf60(s32) asm("func_002adf60");
-s32 func_002abc60(s32) asm("func_002abc60");
+s32 Tz__JmNewInfo__isSynthesisNew(s32) asm("Tz__JmNewInfo__isSynthesisNew");
 void func_0028d980(u8*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 s32 func_0023aa78(u8*) asm("func_0023aa78");
 s32 func_0023aa18(u8*) asm("func_0023aa18");
@@ -927,7 +927,7 @@ void Tz__JmSynthe__CreateList(void)
             p = seq + row * 408 + 0xa998;
             func_0028d8c0(p, n + 2, D_0035f14c, D_0035f148, D_0035f210, 2, -1, 0);
             func_0028dcc0(p, o);
-            if (en && func_002abc60(i)) func_00138c10(p, 58);
+            if (en && Tz__JmNewInfo__isSynthesisNew(i)) func_00138c10(p, 58);
             row++;
         }
         i++;

@@ -63,9 +63,9 @@ static inline bool w291_h2(W291A17* s) { return func_0019c090() || w291_h1(s); }
 // 00176458: moved to src/yasui/libys/party.cpp
 
 extern s32 D_0034e948;
-void func_002cf248(); void func_002cfb30(); W291R2d* func_002d1260(); void func_002d7698(W291O2d*);
+void func_002cf248(); void Ti__MGObj__exec_appear(); W291R2d* func_002d1260(); void Ti__MGHachimitsu__run_command(W291O2d*);
 void func_002da8f0(W291R2d*, s32); void Ti__MGHachimitsuPlayer__start_special_motion(s32); void func_002d9218(W291O2d*);
 void func_002e7108(s32, f32); W291Mtx2d func_002e71a0(s32, u8, s32); void Ti__MGHachimitsu__calc_player_center_matrix(W291O2d*);
-void func_002d84a8_w(W291O2d* o) asm("_Z13func_002d84a8i");
+void func_002d84a8_w(W291O2d* o) asm("_Z22Ti__MGHachimitsu__execi");
 void func_002d84a8_w(W291O2d* o);  // 0x002d84a8: definition moved into src/anon/unit_002d6f70.cpp
 }

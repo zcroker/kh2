@@ -207,24 +207,24 @@ s32 func_00292630(void);
 u8* func_00294000(u32);
 void* func_00293db8(u32, void*);
 void func_0023fa08(void*, void*);
-void func_002b27c8(void);  // 0x002b27c8: definition moved into src/anon/unit_002b1db8.cpp
+void Tz__JmPuzzle__FileAlloc(void);  // 0x002b27c8: definition moved into src/anon/unit_002b1db8.cpp
 
 extern u8* D_0035f634;
 s32 func_00139d78(void*);
 s32 func_002b2d48(void);  // 0x002b2d48: definition moved into src/anon/unit_002b2a18.cpp
 
 extern u8 D_01e2a410[];
-void func_002bcfe8(void*);
-void func_002bd030(void*);
-void func_002b6adc(u32, s32);
-void func_002ba040(void);  // 0x002ba040: definition moved into src/anon/unit_002b9ab8.cpp
+void SE_BANK__backGroundClear(void*);
+void SE_BANK__backGroundDestroy(void*);
+void ssl_clear_bank(u32, s32);
+void SOUND__bgSeClear(void);  // 0x002ba040: definition moved into src/anon/unit_002b9ab8.cpp
 
 void* func_001c3748(void*, void*);
 void func_00192048(u16);
 
 u8* YS__OBJ__Each(void*);
 void Ti__MGOarashi__set_current_tornado(void*, void*);
-void func_002d25f0(void* a);  // 0x002d25f0: definition moved into src/anon/unit_002d2498.cpp
+void Ti__MGOarashi__task_pre_exec(void* a);  // 0x002d25f0: definition moved into src/anon/unit_002d2498.cpp
 
 typedef s32 (*VFnB)(void*);
 s32 func_002ee040(u8* p);  // 0x002ee040: definition moved into src/anon/unit_002ecdb0.cpp

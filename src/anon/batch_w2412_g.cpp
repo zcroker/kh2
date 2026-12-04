@@ -16,6 +16,6 @@ s32 func_00287db0(void);
 s32 func_0028acc8(s32);
 s32 func_002b55e0(void);
 void func_002b5af0(void);
-void func_002b6418(void);
+void Tz__CmSLBase__DeleteSelectorItem(void);
 s32 Tz__CmLoad__Control(void);  // 0x0025da20: definition moved into src/anon/unit_0025da20.cpp
 }

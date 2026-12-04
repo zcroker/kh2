@@ -44,7 +44,7 @@ void Tz__CmSLBase__SetupWarningConfirm(s32);
 void func_002b4ee0(void);
 s32 func_002b4fb8(void);
 void func_002b5108(s32, s32);
-void func_002b5188(void*, s32);
+void Tz__CmSLBase__SetupList(void*, s32);
 struct VObj { void (**vt)(VObj*); };
 extern void* D_0035ee58;
 extern void* D_0035ee5c;

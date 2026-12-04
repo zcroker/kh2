@@ -53,7 +53,7 @@ void func_002ce598(void*, void*);
 struct W290Ent { f32 a; f32 b; f32 c; };
 struct W290Dat { u16 h0; u16 n; u8 b4; u8 p5[3]; W290Ent e[1]; };
 struct W290Cd {  u8 p0[12]; u32 n; u8 b16; u8 p17[15]; f32 f32_; u8 p36[92]; u32 buf; u8 p132; u8 b133; u8 b134; u8 p135[9]; W290Dat* dat; };
-W290Cd* func_002cd018(u8* act, W290Dat* d, void* a2, f32 f);  // 0x002cd018: definition moved into src/taito/path.cpp
+W290Cd* Ti__Path__Create(u8* act, W290Dat* d, void* a2, f32 f);  // 0x002cd018: definition moved into src/taito/path.cpp
 
 extern void* D_00361de8[];
 extern u8 D_00347e60[];

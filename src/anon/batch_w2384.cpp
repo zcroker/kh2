@@ -34,8 +34,8 @@ s32 kn__ModelSKL__getDMATagBufferSize(void* a0);  // 0x001208f8: definition move
 
 struct PadState { s32 a; s32 b; s32 c; u32 f; };
 void func_00136b78(s32, s32);
-s32 func_002b7148(s32);
-void func_002ba2b0(s32, s32);
+s32 ssl_bgm_play_pending_count(s32);
+void SOUND__bgmFadeOut(s32, s32);
 s32 func_002bd250();
 extern PadState D_00347d30[];
 extern s32 D_00347d44;

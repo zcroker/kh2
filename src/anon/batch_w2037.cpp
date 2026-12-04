@@ -37,5 +37,5 @@ extern f32 D_00349e10;
 s32 func_001c0cd8(void*);
 s32 func_002cf270(void*, s32);
 void YS__OBJ__get_target_pos(QVW2037a*, void*);
-QVW2037a func_002d3fa8(ObjW2037a* a, ObjW2037a* b);  // 0x002d3fa8: definition moved into src/anon/unit_002d2498.cpp
+QVW2037a Ti__MGOarashiGimObj__vacuum_movement(ObjW2037a* a, ObjW2037a* b);  // 0x002d3fa8: definition moved into src/anon/unit_002d2498.cpp
 }

@@ -2,7 +2,7 @@
 
 extern "C" {
 u32 func_002b82f8(void) asm("_Z13func_002b82f8Pv");
-s32 func_002b6708(s32, s32, s32, s32, s32, s32);
+s32 ssl_send_command(s32, s32, s32, s32, s32, s32);
 s32 sceSifCallRpc(void*, s32, s32, void*, s32, void*, s32, s32, s32);
 extern u8 D_01e22040[];
 extern u32 D_01e21f40[];

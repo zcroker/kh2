@@ -5,8 +5,8 @@ struct A171 { O171* o; f32 f; };
 
 extern "C" {
 void YS__FADE__start(void* a, f32 b, f32 c, f32 d) asm("_Z15YS__FADE__startjfff");
-u32 func_002bc608(u32);
-void func_002b6f28(u32, u32, u32);
+u32 SOUND__destroyIopVoiceBank(u32);
+void ssl_iop_voice_transfer(u32, u32, u32);
 void func_002eb9d8(u32, u32, u32, f32);
 extern u32 D_00363540;
 extern u32 D_00373970[];
@@ -21,7 +21,7 @@ void func_001712b0(A171* a);  // 0x001712b0: definition moved into src/anon/unit
 
 u32 func_00271828(u32 i, u32 b);  // 0x00271828: definition moved into src/anon/unit_002713c8.cpp
 
-void func_002ba140(u32 a, u32 b, u32 c);  // 0x002ba140: definition moved into src/anon/unit_002b9ab8.cpp
+void SOUND__iopVoiceTransfer(u32 a, u32 b, u32 c);  // 0x002ba140: definition moved into src/anon/unit_002b9ab8.cpp
 
 // 002eba30: moved to src/anon/unit_002eaf38.cpp
 }

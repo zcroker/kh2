@@ -124,7 +124,7 @@ void func_002e92e8(void*) {
     }
 }
 
-void func_002e9338(void*) {
+void Ts__ExecAllFlareFinalizer(void*) {
     delete D_01e2bfa0;
     D_01e2bfa0 = 0;
     D_003633c8 = 0;
@@ -160,7 +160,7 @@ void func_002e93b0(FLARE_OBJ* self) {
     }
 }
 
-void func_002e95a0(FLARE_OBJ* p, f32 x, f32 y) {
+void Ts__FLARE__set_radius(FLARE_OBJ* p, f32 x, f32 y) {
     p->y = y;
     p->x = x;
     if (dpcmp(0.0, fptodp(y)) < 0) CollisionMake(&p->col, 0, x, y);
@@ -182,7 +182,7 @@ void FLARE::Init() {
     if (D_003633c8 == 0) {
         u8* t = CreateTask(1, 0x501e, func_002e92e8);
         D_003633c8 = t;
-        *(void (**)(void*))(t + 0x30) = func_002e9338;
+        *(void (**)(void*))(t + 0x30) = Ts__ExecAllFlareFinalizer;
         FLARE_POOL** pp = &D_01e2bfa0;
         FLARE_POOL* p = new FLARE_POOL;
         s32 i;
@@ -227,7 +227,7 @@ u32 FLARE::IsEmpty() {
 
 extern "C" {
 
-FLARE_OBJ* func_002e9850(void) {
+FLARE_OBJ* Ts__FLARE__Alloc(void) {
     D_01e2bfa4++;
     FLARE_POOL* p = D_01e2bfa0;
     p->count--;

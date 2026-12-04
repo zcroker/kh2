@@ -16,7 +16,7 @@ struct W1595List { s32 a; s8 kind; u8 n; u16 pad; s16 list[1]; };
 s32 func_002943b0(W1595Ent*);
 s32 func_00276c18();
 extern W1595List* D_0035f5ac;
-void func_002ac678(s32 idx);  // 0x002ac678: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmNewInfo__SetPuzzlePieceFlg(s32 idx);  // 0x002ac678: definition moved into src/anon/unit_002a99c8.cpp
 
 void Tz__JmDic__GetCharaIdx(void);  // 0x0029ca50: definition moved into src/anon/unit_0029ba88.cpp
 }

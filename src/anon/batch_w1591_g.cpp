@@ -18,5 +18,5 @@ void func_002aeb28();
 extern s32 D_0035f630;
 extern s32 D_0035f634;
 extern s32 D_0035f638;
-void func_002aea98(void);  // 0x002aea98: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmPuzzle__Init(void);  // 0x002aea98: definition moved into src/anon/unit_002a99c8.cpp
 }

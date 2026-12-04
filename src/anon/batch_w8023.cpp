@@ -23,8 +23,8 @@ extern "C" {
 struct JmEnt_2ae0c0 { s8 id; u8 pad[11]; };
 struct JmData_2ae0c0 { int a; int b; int n; int c; JmEnt_2ae0c0 e[1]; };
 JmData_2ae0c0* jm_getdata_2ae0c0(int) asm("_ZN2Tz6JmInfo7GetDataEi");
-u32 func_002abf40(int, int);
+u32 Tz__JmNewInfo__GetStoryWorldIdx(int, int);
 struct Flags_2ae0c0 { u8 pad[0xac]; u32 bits[1]; };
 extern Flags_2ae0c0* D_0035f620;
-int func_002ae0c0(int id);  // 0x002ae0c0: definition moved into src/anon/unit_002a99c8.cpp
+int Tz__JmComplete__isStoryComp(int id);  // 0x002ae0c0: definition moved into src/anon/unit_002a99c8.cpp
 }

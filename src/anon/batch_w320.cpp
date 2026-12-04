@@ -244,14 +244,14 @@ struct Heap2bd310Vt { void* (*alloc)(Heap2bd310*, u32, s32); void (*free)(Heap2b
 struct Heap2bd310 { Heap2bd310Vt* vt; };
 struct Ctx2bd310 { u32 f0; void* file; u32 f8; void* f12; Heap2bd310* heap; };
 extern "C" {
-void func_002ba298(void*);
+void SOUND__bgmStop(void*);
 s32 func_001688c8(void*);
 void YS__FILE__ReadBack(void*, void*, s32, s32);
 s32 YS__CACHE_BUFF__IsFlushing(void);
 void func_00102448(Ctx2bd310*, s32);
-void func_002baf48(void*, s32, void*, s32, s32, s32);
+void transfer_request(void*, s32, void*, s32, s32, s32);
 s32 func_002ba200(void);
-void* func_002bd2f0(void*, s32*);
+void* sound_get_bgm_wave_filename_from_header(void*, s32*);
 s32 func_002bd230(s32, u32);
 void SOUND__readBgmThread(Ctx2bd310* c);  // 0x002bd310: definition moved into src/anon/unit_002bc978.cpp
 

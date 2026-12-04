@@ -114,7 +114,7 @@ void func_00105110(u8*);
 u8* YS__UNIT_GROUP__get_path_by_id(u8*, u32);
 u8* YS__UNIT__GetPathByID(u32);
 u32 YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
-u8* func_002cd018(u8*, u8*, u32, f32);
+u8* Ti__Path__Create(u8*, u8*, u32, f32);
 // 00184f90: moved to src/anon/unit_00183088.cpp
 
 // --- 001a1840
@@ -319,12 +319,12 @@ u32 func_002ac800(s32 who);  // 0x002ac800: definition moved into src/anon/unit_
 extern u8 D_01e2a410[];
 void func_002bcc60(u8*, u32, u32, s32*, s32*);
 u32 func_002bccd8(u8*, u32, u32, u32, s32*, s32*);
-void func_002baf48(s32, s32, u32, u32, u32, u32);
+void transfer_request(s32, s32, u32, u32, u32, u32);
 void func_002bce10(u8*, s32);  // find_entry12_set_flag
-s32 func_002ba630(u32 a, u32 b, u32 c, u32 d);  // 0x002ba630: definition moved into src/anon/unit_002b9ab8.cpp
+s32 SOUND__setSeEventBank(u32 a, u32 b, u32 c, u32 d);  // 0x002ba630: definition moved into src/anon/unit_002b9ab8.cpp
 
 // --- 002ba6f0
-s32 func_002ba6f0(u32 a, u32 b, u32 c, u32 d, u32 e, s32* out);  // 0x002ba6f0: definition moved into src/anon/unit_002b9ab8.cpp
+s32 SOUND__setGumiSe(u32 a, u32 b, u32 c, u32 d, u32 e, s32* out);  // 0x002ba6f0: definition moved into src/anon/unit_002b9ab8.cpp
 
 // --- 002f86f0
 // ceilf (newlib, no denormals).

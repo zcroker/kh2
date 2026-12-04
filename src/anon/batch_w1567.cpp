@@ -28,7 +28,7 @@ void kn__Projection__calcMatrix(s32);
 u8* kn__getCamera(s32);
 NM1567 func_002e71a0(s32, u8, s32);
 void kn__Camera__lookAt_2(u8*, u8*, QV1567*);
-void wt1567(u8* a0, u32, u32, u32) asm("_Z16wtarget_002e27c8jjjj");
+void wt1567(u8* a0, u32, u32, u32) asm("_Z31Ti__MG_EHSidecar__update_camerajjjj");
 // 002e27c8: moved to src/anon/unit_002e1908.cpp
 }
 

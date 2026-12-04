@@ -53,12 +53,12 @@ void worldmap__CloseUpCamera__CloseUpCamera(ObjE* self, s32* a1, VecE* a2, f32 f
 struct EntI { s32 a; s32 b; u8 type; u8 arg; u8 pad[2]; };
 struct HdrI { u8 pad[10]; u8 n; u8 pad2[53]; EntI ent[1]; };
 struct ObjI { u8 pad[144]; u8 b90; u8 pad1[23]; s32 i168; f32 cur; f32 prev; u8 pad2[8]; u8 sub[4]; u8 b192; u8 b193; u8 pad3[2]; s32 i196; };
-HdrI* func_002e34d8(void*, s32);
+HdrI* Ti__MapPathOpt__get_course_info(void*, s32);
 void* func_0014abd8(void);
 void func_0014aa58(void*, s32, s32);
 void func_0014aa80(void*, s32, s32);
 void* func_002d1260(void);
-void func_002daa00(void*, u8);
+void Ti__MGHachimitsuPlayer__player_pod_se(void*, u8);
 void func_001991a8(s32, s32);
-void func_002d7698(ObjI* self);  // 0x002d7698: definition moved into src/anon/unit_002d6f70.cpp
+void Ti__MGHachimitsu__run_command(ObjI* self);  // 0x002d7698: definition moved into src/anon/unit_002d6f70.cpp
 }

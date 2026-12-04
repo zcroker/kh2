@@ -16,7 +16,7 @@ void func_00287b18(s32, s32);
 s32 Tz__Select__Alloc(s32);
 void func_002889f0(s32, s32, s32);
 void func_00288f48(s32, s32, s32, s32, s32);
-void func_002b3df8(s32);
+void Tz__SmHelpMsg__SmHelpMsg(s32);
 s32 func_00103570(void);
 s32 func_001063f0(s32, s32);
 void func_002fde18(s32, s32, s32);

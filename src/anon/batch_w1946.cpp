@@ -16,43 +16,43 @@ void dk__Aabbox__set_3(f32* out, BBSrc* s) asm("_Z17dk__Aabbox__set_3jjjj");
     if (AT(s->v[j]) < AT(mn)) AT(mn) = AT(s->v[j]); \
     else if (AT(mx) < AT(s->v[j])) AT(mx) = AT(s->v[j]);
 void dk__Aabbox__set_3(f32* out, BBSrc* s);  // 0x00144630: definition moved into src/anon/unit_00144450.cpp
-s32 func_002ad1b0(s32);
+s32 Tz__JmComplete__isCharaComp(s32);
 s32 func_002ad338(void);
 s32 Tz__JmComplete__isAlbumComp(void);
-s32 func_002ad660(void);
-s32 func_002ad7d0(s32);
-s32 func_002ad950(s32);
+s32 Tz__JmComplete__isBattleComp(void);
+s32 Tz__JmComplete__isQuestComp(s32);
+s32 Tz__JmComplete__isMiniGameComp(s32);
 s32 Tz__JmComplete__isTreasureComp(s32);
 s32 Tz__JmComplete__isNaviComp(s32);
 s32 func_002adf60(s32);
-s32 func_002ae0c0(s32);
-s32 func_002ae1b0(s32, s32);
+s32 Tz__JmComplete__isStoryComp(s32);
+s32 Tz__JmComplete__isDiagramComp(s32, s32);
 s32 Tz__JmComplete__isPuzzlePieceComp(s32);
 s32 Tz__JmComplete__isPuzzleGameComp(s32);
 s32 func_002ae890(s32);
 static inline __attribute__((always_inline)) s32 h_002ae908(s32 x) {
     if (x == 15) {
-        if (!func_002ad1b0(-1)) return 0;
+        if (!Tz__JmComplete__isCharaComp(-1)) return 0;
         if (!func_002ad338()) return 0;
-        if (!func_002ad660()) return 0;
-        if (!func_002ad7d0(-1)) return 0;
-        if (!func_002ad950(-1)) return 0;
+        if (!Tz__JmComplete__isBattleComp()) return 0;
+        if (!Tz__JmComplete__isQuestComp(-1)) return 0;
+        if (!Tz__JmComplete__isMiniGameComp(-1)) return 0;
         if (!Tz__JmComplete__isTreasureComp(-1)) return 0;
         if (!Tz__JmComplete__isNaviComp(-1)) return 0;
         if (!func_002adf60(-1)) return 0;
         if (!Tz__JmComplete__isPuzzlePieceComp(-1)) return 0;
         if (!Tz__JmComplete__isPuzzleGameComp(-1)) return 0;
         if (!func_002ae890(-1)) return 0;
-        if (!func_002ae1b0(1, x)) return 0;
+        if (!Tz__JmComplete__isDiagramComp(1, x)) return 0;
     } else {
         if (!Tz__JmComplete__isAlbumComp()) return 0;
-        if (!func_002ad7d0(x)) return 0;
-        if (!func_002ad950(x)) return 0;
+        if (!Tz__JmComplete__isQuestComp(x)) return 0;
+        if (!Tz__JmComplete__isMiniGameComp(x)) return 0;
         if (!Tz__JmComplete__isTreasureComp(x)) return 0;
         if (!Tz__JmComplete__isNaviComp(x)) return 0;
-        if (!func_002ae0c0(x)) return 0;
-        if (!func_002ae1b0(0, x)) return 0;
-        if (!func_002ae1b0(1, x)) return 0;
+        if (!Tz__JmComplete__isStoryComp(x)) return 0;
+        if (!Tz__JmComplete__isDiagramComp(0, x)) return 0;
+        if (!Tz__JmComplete__isDiagramComp(1, x)) return 0;
         if (!func_002ae890(x)) return 0;
     }
     return 1;

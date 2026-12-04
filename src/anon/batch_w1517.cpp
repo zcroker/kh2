@@ -20,6 +20,6 @@ void Tz__Layout__SetImageCache(T_0023ef50* a0);  // 0x0023ef50: definition moved
 
 void func_002cdb00(QW_w1517*, f32);
 struct T_002cbf08 { u8 pad[0x18]; f32 f18; };
-QW_w1517* func_002cbf08(QW_w1517* a0, T_002cbf08* a1);  // 0x002cbf08: definition moved into src/taito/path.cpp
+QW_w1517* Ti__Path__get_current_dir(QW_w1517* a0, T_002cbf08* a1);  // 0x002cbf08: definition moved into src/taito/path.cpp
 
 }

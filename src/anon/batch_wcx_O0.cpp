@@ -24,7 +24,7 @@ s32 func_002b85e4(s32 id);  // 0x002b85e4: definition moved into src/anon/unit_0
 namespace w71_c0 {
 extern "C" {
 s32 func_002b9404(u32, u32, u32*, u16*);
-s32 func_002b6708(s32, s32, s32, s32, u32);
+s32 ssl_send_command(s32, s32, s32, s32, u32);
 s32 func_002b9728(u32 a, u32 b, s32 c, u32 d);  // 0x002b9728: definition moved into src/anon/unit_002b95e8.cpp
 }
 

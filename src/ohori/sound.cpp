@@ -7,10 +7,10 @@ void SE3DEnable();
 void seVoicePcmStop();
 }
 
-extern "C" void func_002b72e4(s32, s32, u32);
+extern "C" void ssl_se_stop(s32, s32, u32);
 extern "C" void func_002baa60(void);
 extern "C" u32 func_002b83b4(void);
-extern "C" u32 func_002b70b8(u32, u32, u32, u32);
+extern "C" u32 ssl_bgm_fade(u32, u32, u32, u32);
 extern u8 D_003616f0;
 
 namespace SOUND {

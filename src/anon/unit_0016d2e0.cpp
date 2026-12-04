@@ -1094,11 +1094,11 @@ void SOUND_systemSePlay(s32, s32) asm("_ZN5SOUND12systemSePlayEii");
 void func_0016e758(BD_VALUE* bd) asm("func_0016e758");
 void func_0016e758(BD_VALUE* bd) { SOUND_systemSePlay(bd->i, 0); }
 void SOUND__silentBgSeOff(void) asm("SOUND__silentBgSeOff");
-void func_002bbed0(void) asm("func_002bbed0");
+void SOUND__silentBgSeOn(void) asm("SOUND__silentBgSeOn");
 void func_0016e778(BD_VALUE* bd) asm("func_0016e778");
 void func_0016e778(BD_VALUE* bd) {
     if (bd->i > 0) SOUND__silentBgSeOff();
-    else func_002bbed0();
+    else SOUND__silentBgSeOn();
 }
 void YS__MENUFLAG__Set(s32) asm("YS__MENUFLAG__Set");
 void func_0016e7a0(BD_VALUE* bd) asm("func_0016e7a0");

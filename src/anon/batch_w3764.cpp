@@ -18,7 +18,7 @@ GSav* func_002a9d68(void);
 GS3U* Tz__JmPuzzle__GetImageInfo(s32);
 s32 func_002b2380(s32, s32);
 void func_0028dcc0(u8*, u8*);
-void func_002b28b0(u32 a0, s32 idx, s32 mode, UV55* out);
+void Tz__JmPuzzle__CalcUV(u32 a0, s32 idx, s32 mode, UV55* out);
 void YI__SPRITE__SetDirextUV(u8* p, s16* a, s16* b);
 }
 
@@ -28,6 +28,6 @@ static inline GS3U* GetCur(s32 i) { return Tz__JmPuzzle__GetImageInfo(i); }
 
 extern "C" {
 
-void func_002b3050(u8 a0);  // 0x002b3050: definition moved into src/anon/unit_002b2a18.cpp
+void Tz__JmPuzzle__UpdateCursor(u8 a0);  // 0x002b3050: definition moved into src/anon/unit_002b2a18.cpp
 
 }

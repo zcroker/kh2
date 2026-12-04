@@ -14,7 +14,7 @@ void Tz__JmDic__CtrlCharaInfo(void);
 void Tz__JmDic__CtrlZoom(void);
 void Tz__JmAnsem__CtrlTop(void);
 void Tz__JmAnsem__CtrlInfo(void);
-void func_002af010(void);
+void Tz__JmPuzzle__Control(void);
 void Tz__JmTreasure__Control(void);
 void Tz__JmQuest__Control(void);
 void Tz__JmMiniGame__Control(void);

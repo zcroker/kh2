@@ -38,7 +38,7 @@ void Tz__JmPuzzle__RequestGraLoad(s32);
 s32 func_00292630(void);
 u8* func_002766d0(void);
 I2b2* Tz__JmPuzzle__GetImageInfo(s32);
-void func_002b27c8(void);
+void Tz__JmPuzzle__FileAlloc(void);
 s32 func_0023f1b0(s32);
 s32 func_0023c4b8(s32, s32);
 s32 func_0023f988(void*, s32);
@@ -47,12 +47,12 @@ void dk__Sprite__create(void*, s32, s32, void*, s32, s32);
 void func_00139620(void*);
 void func_0028dcc0(void*, void*);
 void func_00138c68(void*, s32, s32);
-void func_002b28b0(u32, s32, s32, void*);
+void Tz__JmPuzzle__CalcUV(u32, s32, s32, void*);
 void YI__SPRITE__SetDirextUV(void*, void*, void*);
 void Tz__JmPuzzle__UpdatePiece(s32);
-void func_002b2a18(void);
-void func_002b2da8(s32);
-void func_002b3050(s32);
+void Tz__JmPuzzle__CreateCursor(void);
+void Tz__JmPuzzle__ShowCursor(s32);
+void Tz__JmPuzzle__UpdateCursor(s32);
 
 }
 
@@ -62,5 +62,5 @@ extern "C" {
 void Tz__CmCustom__UpdateHelpMess(void);  // 0x00272c90: definition moved into src/anon/unit_00271e08.cpp
 
 // Builds a grid of menu entries (rows x cols from the D_00374cd0 layout table) and lays them out.
-void func_002b24c8(void);  // 0x002b24c8: definition moved into src/anon/unit_002b1db8.cpp
+void Tz__JmPuzzle__UpdateGra(void);  // 0x002b24c8: definition moved into src/anon/unit_002b1db8.cpp
 }

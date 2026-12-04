@@ -27,7 +27,7 @@ void* func_00192048(u32);
 void func_00192c90(void*, char*);
 void Tz__MenuUtil__MakeQuestionStr(u32, char*, s32);
 
-void func_002b1db8(void);  // 0x002b1db8: definition moved into src/anon/unit_002b1db8.cpp
+void Tz__JmPuzzle__ChkImageInfo(void);  // 0x002b1db8: definition moved into src/anon/unit_002b1db8.cpp
 }
 
 // 00323110: constructor of a large object (same family as 00322e58/00324510/003241a0):

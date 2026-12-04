@@ -55,28 +55,28 @@ u32 func_002b82f8(void) {
 
 // 002b8374 (was src/anon/batch_w207_O0.cpp)
 namespace n002b8374 {
-u32 func_002b6708(u32, u32, u32) asm("func_002b6708");
+u32 ssl_send_command(u32, u32, u32) asm("ssl_send_command");
 /*TARGET 002b8374*/
 u32 func_002b8374(u32 a) asm("func_002b8374");
-u32 func_002b8374(u32 a) { return func_002b6708(2, 36, a); }
+u32 func_002b8374(u32 a) { return ssl_send_command(2, 36, a); }
 }  // namespace n002b8374
 
 // 002b83b4 (was src/anon/batch_w204_O0.cpp)
 namespace n002b83b4 {
-extern void* func_002b6708(int, int) asm("func_002b6708");
+extern void* ssl_send_command(int, int) asm("ssl_send_command");
 void* func_002b83b4(void) asm("_Z13func_002b83b4Pv");
 /*TARGET 002b83b4*/
 void* func_002b83b4(void) asm("_Z13func_002b83b4Pv");
-void* func_002b83b4(void) { return func_002b6708(1, 39); }
+void* func_002b83b4(void) { return ssl_send_command(1, 39); }
 }  // namespace n002b83b4
 
 // 002b83ec (was src/anon/batch_w55_O0.cpp)
 namespace n002b83ec {
-s32 func_002b6708(s32, s32, s32, s32) asm("func_002b6708");
+s32 ssl_send_command(s32, s32, s32, s32) asm("ssl_send_command");
 /*TARGET 002b83ec*/
 s32 func_002b83ec(s32 a, s32 b) asm("func_002b83ec");
 s32 func_002b83ec(s32 a, s32 b) {
-    return func_002b6708(3, 38, a, b);
+    return ssl_send_command(3, 38, a, b);
 }
 }  // namespace n002b83ec
 
@@ -220,7 +220,7 @@ s32 func_002b8984(S2b8984* p, u32 a, u32 b) {
 
 // 002b89e4 (was src/anon/batch_w57_O0.cpp)
 namespace n002b89e4 {
-u32 func_002b6708_5(u32, u32, u32, u32, u32) asm("func_002b6708");
+u32 func_002b6708_5(u32, u32, u32, u32, u32) asm("ssl_send_command");
 struct Sub2b8 { u8 p[36]; u32 x; u32 y; };
 u32 wtarget_002b89e4(u32 a, u32 b, u32 c) asm("_Z16wtarget_002b89e4jjjj");
 /*TARGET 002b89e4*/
@@ -236,11 +236,11 @@ u32 wtarget_002b89e4(u32 a, u32 b, u32 c) {
 
 // 002b8a70 (was src/anon/batch_w55_O0.cpp)
 namespace n002b8a70 {
-void func_002b78ec(u8*) asm("func_002b78ec");
+void ssl_voice_stop(u8*) asm("ssl_voice_stop");
 /*TARGET 002b8a70*/
 void func_002b8a70(u8* p) asm("func_002b8a70");
 void func_002b8a70(u8* p) {
-    func_002b78ec(p + 0x8000);
+    ssl_voice_stop(p + 0x8000);
     *(u32*)(p + 0x48000) = 0;
 }
 }  // namespace n002b8a70
@@ -274,7 +274,7 @@ struct Obj78 { u8 pad[0x48000]; Ctl78 ctl; };
 struct Hdr78 { u8 pad0[12]; s32 f12; u8 pad1[4]; s32 f20; s32 f24; u8 pad2; u8 f29; };
 void memcpy(void*, void*, u32) asm("memcpy");
 s32 func_002b8694(s32) asm("func_002b8694");
-s32 func_002b6708(s32, s32, void*, s32, u32, u32, s32, s32) asm("func_002b6708");
+s32 ssl_send_command(s32, s32, void*, s32, u32, u32, s32, s32) asm("ssl_send_command");
 /*TARGET 002b8c78*/
 void func_002b8c78(Obj78* o) asm("func_002b8c78");
 void func_002b8c78(Obj78* o)
@@ -316,7 +316,7 @@ void func_002b8c78(Obj78* o)
             o->ctl.f24 = 0x8000 - o->ctl.f52;
         }
         if (o->ctl.on == 1 && o->ctl.f44 * 2048 > 0x1ffff) {
-            func_002b6708(7, 25, (u8*)o + 0x8000, 0x40000, o->ctl.a, o->ctl.b, 2, 2);
+            ssl_send_command(7, 25, (u8*)o + 0x8000, 0x40000, o->ctl.a, o->ctl.b, 2, 2);
             o->ctl.on = 2;
         }
     }

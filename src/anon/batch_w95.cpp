@@ -137,7 +137,7 @@ Heap* func_001050c8(void);
 u32 func_001688c8(void*);
 void YS__FILE__ReadBack(void*, u32, u32, u32);
 s32 YS__CACHE_BUFF__IsFlushing(void);
-void func_002bb070(u32, u32, u32, u32, u32);
+void sound_request_iop_voice_transfer(u32, u32, u32, u32, u32);
 s32 func_002ba200(void);
 void func_00102448(u32, u32);
 // Load a file into a temporary 64-byte aligned buffer, process it, free.
@@ -234,7 +234,7 @@ void func_00186148(ActObj*, HitEv*);
 // 001762f8: moved to src/yasui/libys/party.cpp
 
 Vq func_0016be98(u32);
-void func_002bc188(u32, Vq*);
+void sound_create_se_at_pos(u32, Vq*);
 void func_001c7700(void);
 void func_001c78e0(void);
 // 001c79a0: moved to src/anon/unit_001c7148.cpp (linked unit)
@@ -430,7 +430,7 @@ s32 func_001396c0(u8*);
 void func_00139570(u8*);
 void func_00138c10(u8*, s16);
 void func_0028dcc0(u8*, u8*);
-void func_002b2f28(s32 idx);  // 0x002b2f28: definition moved into src/anon/unit_002b2a18.cpp
+void Tz__JmPuzzle__HideCursor(s32 idx);  // 0x002b2f28: definition moved into src/anon/unit_002b2a18.cpp
 
 extern CamObj* D_00361f60;
 u32 kn__getProjection(u32);  // buffer_get_256

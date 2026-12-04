@@ -257,11 +257,11 @@ u32 func_002aa2f8(s32 n);  // 0x002aa2f8: definition moved into src/anon/unit_00
 
 extern u8 D_01e2aa80[];
 void func_00324718(void*, void*);
-u32 func_002b79cc(u32, u32, u32);
+u32 ssl_voice_pending_count(u32, u32, u32);
 u32 func_002b986c(u32, u32);
 u32 func_002b7440(u32, u32, u32);
 
-u32 func_002bb510(u8* p);  // 0x002bb510: definition moved into src/anon/unit_002bb070.cpp
+u32 se3d_node_is_playing(u8* p);  // 0x002bb510: definition moved into src/anon/unit_002bb070.cpp
 
 void func_002edfd8(void*, void*);  // list_unlink_and_clear
 s32 func_002be5b8(void*);
@@ -297,6 +297,6 @@ extern "C" {
 s32 YS__OBJ__Each(u32);
 
 // Call slot 17 on every other object with the same part number as this one.
-void func_002e8a28(u32** p);  // 0x002e8a28: definition moved into src/anon/unit_002e7b10.cpp
+void Ts__trap_larxene_dead(u32** p);  // 0x002e8a28: definition moved into src/anon/unit_002e7b10.cpp
 
 }

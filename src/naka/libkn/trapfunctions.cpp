@@ -55,7 +55,7 @@ void func_0016c568(void*, s32, f32);
 void YS__MOTION__cont_push(void*, s32, s32, f32, f32);
 s32 func_0017fdc0(void*, void*);
 s32 YS__BTLOBJ__is_reflect_motion(void*);
-void func_002e9fb8(void*, s32);
+void Ts__TARGET_SEARCHER__set_check_hide_from_friend(void*, s32);
 }
 
 void* Friend_getPersonality(void*) asm("_ZN2kn6Friend14getPersonalityEv");
@@ -367,7 +367,7 @@ static void trap_2f1168(BD_VALUE* bd) {
 }
 
 void trap_target_searcher_set_check_hide_from_friend(BD_VALUE* bd) {
-    func_002e9fb8(bd[0].p, bd[1].i != 0);
+    Ts__TARGET_SEARCHER__set_check_hide_from_friend(bd[0].p, bd[1].i != 0);
 }
 
 void trap_friend_invalidate_warp_point(BD_VALUE* bd) {

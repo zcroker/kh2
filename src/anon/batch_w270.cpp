@@ -84,9 +84,9 @@ void W270_set_pos(W270Ys*, W270V*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void W270_set_rot(W270Ys*, f32) asm("_ZN2YS3OBJ7set_rotEf");
 void W270_17f488(void*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 W270Cfg* W270_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
-void func_002e7568(W270Ys*, s32, void*, f32);
-void func_002e7340(void*, W270Ys*, s32, void*, f32, f32);
-void func_002d6600(W270Ys* o, W270V* dir);  // 0x002d6600: definition moved into src/anon/unit_002d62d0.cpp
+void Ti__play_voice_rand(W270Ys*, s32, void*, f32);
+void Ti__IntervalVoice__start(void*, W270Ys*, s32, void*, f32, f32);
+void Ti__MGOarashiPo__separate(W270Ys* o, W270V* dir);  // 0x002d6600: definition moved into src/anon/unit_002d62d0.cpp
 void func_00323978(u8* p);  // 0x00323978: definition moved into src/anon/unit_00323978.cpp
 s32 Tz__JmTreasure__Cur2WorldId(s32);
 s32 func_002a4ad8(s32);

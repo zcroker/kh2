@@ -252,7 +252,7 @@ s32 func_00233e60(void);
 void func_00287c30(void);
 void func_00287d20(s32);
 s32 func_00287bc0(void);
-void func_002b5188(u8*, s32);
+void Tz__CmSLBase__SetupList(u8*, s32);
 void func_00287cc0(s32);
 void Tz__MCard__SetFreeSize(s32);  // global_store_half2
 void Tz__MCard__SetSizeFullInfo(void);
@@ -360,7 +360,7 @@ s32 func_001c0cd8(u32);
 // Returns the target in slot a1 if it is within its own reach radius of this object.
 u32 Ti__MGOarashi__get_attach_ready_tornado(u8* a0, s32 a1);  // 0x002d2660: definition moved into src/anon/unit_002d2498.cpp
 
-void func_002da040(u8* a0);  // 0x002da040: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGHachimitsuPlayer__reset(u8* a0);  // 0x002da040: definition moved into src/anon/unit_002da040.cpp
 }
 
 static inline void VAdd82(void* d, const void* a, const void* b) { asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory"); }

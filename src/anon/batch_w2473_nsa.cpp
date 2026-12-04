@@ -68,13 +68,13 @@ void o2d2b50_init(O2d2b50*) asm("_ZN2Ti5MGObj15_OVR_initializeEv");
 void o2d2b50_change_action(O2d2b50*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 s32 YS__OBJ__start_pax(O2d2b50*, s32, s32, s32, s32);
 void o2d2b50_0016b070(O2d2b50*, V2d2b50*) asm("_Z16wtarget_0016b070jjjj");
-void o2d2b50_set(void*, u32, s32) asm("_Z16wtarget_002cf280jjjj");
+void o2d2b50_set(void*, u32, s32) asm("_Z14Ti__LFlag__setjjjj");
 Cfg2d2b50* o2d2b50_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 f32 cosf(f32);
 f32 sinf(f32);
 f32 o2d2b50_atan2f(f32, f32) asm("f_atan2f");
 // Ti::MGOarashi object init: action, dir/to vectors, turn/side/kind setup
-void func_002d2b50(O2d2b50* o);  // 0x002d2b50: definition moved into src/anon/unit_002d2498.cpp
+void Ti__MGOarashiGimObj___OVR_initialize(O2d2b50* o);  // 0x002d2b50: definition moved into src/anon/unit_002d2498.cpp
 
 
 struct V11cdf0 {

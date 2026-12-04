@@ -33,10 +33,10 @@ typedef void (*W1962TF3)(W1962Tgt*, u8, u8, u8);
 struct W1962Tgt { void** vt; s32 f4; s32 f8; };
 struct W1962Ob2 { u32 f0; u32 f4; u32 f8; W1962Cmd* cur; W1962S8 f10; W1962Tgt* tg; u32 f1c; u32 f20; W1962S24 s; u8 p3c[0x10]; f32 f4c; u8 p50[0xc]; f32 f5c; };
 extern "C" {
-// ---- func_002e5350
+// ---- Ti__Cord__step
 void func_002e4d30(W1962Sys*);
 
-void func_002e5350(W1962Sys* s, f32 t, s32 n);  // 0x002e5350: definition moved into src/anon/unit_002e3f58.cpp
+void Ti__Cord__step(W1962Sys* s, f32 t, s32 n);  // 0x002e5350: definition moved into src/anon/unit_002e3f58.cpp
 
 // ---- YS__ATTACK__hit_bg
 W1962QVb oc_get_normal(u16, bool) asm("_ZN2dk6Octree9getNormalEtb");

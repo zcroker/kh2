@@ -162,10 +162,10 @@ struct Pair_w96 { u32 a; u32 b; };
 u8* func_002a9d68(void);
 u32* Tz__JmPuzzle__GetImageInfo(s32);  // list_entry_by_index_checked
 s32 func_002b3ac8(u32);
-void func_002b2f28(u32);
+void Tz__JmPuzzle__HideCursor(u32);
 union EU_w96 { u32 u; u16 h; };
 static inline __attribute__((always_inline)) void setbit_w96(u16* bits, u32 n) { u16* p = &bits[n >> 4]; *p |= 1 << (n & 15); }
-void func_002b6adc(u32, u32);
+void ssl_clear_bank(u32, u32);
 struct QEnt_w96 { u32 id; f32 len; };
 struct SeqQ_w96 { s32 tail; s32 head; QEnt_w96 q[4]; };
 struct Seq_w96 {
@@ -233,11 +233,11 @@ void func_0028e190(u8* self, s32 n);  // 0028e190: moved to src/anon/unit_0028c8
 // Returns nonzero if any of the screen's widgets is still busy.
 s32 Tz__JmTreasure__isExistList(void);  // 0x002a40c8: definition moved into src/anon/unit_002a40c8.cpp
 
-void func_002acda8(void);  // 0x002acda8: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmComplete__Init(void);  // 0x002acda8: definition moved into src/anon/unit_002a99c8.cpp
 
-s32 func_002b3318(void);  // 0x002b3318: definition moved into src/anon/unit_002b2a18.cpp
+s32 Tz__JmPuzzle__CheckComplete(void);  // 0x002b3318: definition moved into src/anon/unit_002b2a18.cpp
 
-void func_002baa78(void);  // 0x002baa78: definition moved into src/anon/unit_002b9ab8.cpp
+void SOUND__worldClear(void);  // 0x002baa78: definition moved into src/anon/unit_002b9ab8.cpp
 
 // Advances a queued sequence by dt, pulling the next queued entry when the current one ends.
 // 002ef028: moved to src/anon/unit_002ee8a8.cpp

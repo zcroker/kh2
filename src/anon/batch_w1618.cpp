@@ -92,14 +92,14 @@ extern W1618Bgm D_00347d30[2];
 extern s32 D_00347d50;
 extern s32 D_00347d40;
 void func_00136cc8(W1618Req*, s32);
-s32 func_002bd260(s32);
+s32 SOUND__getBgmFileName(s32);
 void* W1618_GetAllocator(void) asm("_ZN4AREA12GetAllocatorEv");
 void SOUND__readBgmThread(W1618Req*);
-void func_002ba220(s32, s32, s32, s32, s32, s32);
+void SOUND__bgmPlay(s32, s32, s32, s32, s32, s32);
 void func_00136b78(s32, s32);
 s32 func_00136b90(s32);
 s32 func_00225540(void);
-s32 func_002b7148(s32);
+s32 ssl_bgm_play_pending_count(s32);
 void W1618_bgmFade(s32, s32, s32) asm("_ZN5SOUND7bgmFadeEiii");
 void func_00136cf0(void);
 

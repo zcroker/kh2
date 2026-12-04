@@ -2,7 +2,7 @@
 #include "../common/types.h"
 
 extern "C" {
-u32 func_002bbed0(u32);
+u32 SOUND__silentBgSeOn(u32);
 void func_0014a4b0(void);
 void func_0015e038(void);
 void func_002ef6b0(void);
@@ -41,7 +41,7 @@ u8 D_0035e2ec;
 struct Obj48 { u8 pad[4]; s16 id; char name[1]; };
 
 void func_0022ba08(u32 a0, u32 a1) {
-    func_002bbed0(a0);
+    SOUND__silentBgSeOn(a0);
     func_0014a4b0();
     func_0015e038();
     func_002ef6b0();

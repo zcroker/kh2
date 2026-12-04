@@ -32,14 +32,14 @@ void YS__PRIZEEFFECT_PO__set_get_param(f32 a0, f32 a1) {
 namespace n001ca910 {
 extern u8  D_00350000 asm("D_00350000");
 void func_0016be98(...) asm("func_0016be98");
-void func_002bc188(...) asm("func_002bc188");
+void sound_create_se_at_pos(...) asm("sound_create_se_at_pos");
 void func_001ca910(u8* a0) asm("_Z13func_001ca910Ph");
 void func_001ca910(u8* a0) {
     u8 tmp[16];
     u8* s0 = a0;
     func_0016be98(tmp, *(u32*)((u8*)&D_00350000 - 5816u));
     u8* t7 = *(u8**)(s0 + 76);
-    func_002bc188(*(u32*)(t7 + 12), tmp);
+    sound_create_se_at_pos(*(u32*)(t7 + 12), tmp);
 }
 }  // namespace n001ca910
 

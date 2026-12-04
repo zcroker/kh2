@@ -137,12 +137,12 @@ extern "C" {
 void func_0016aef0(u8*, QWord*);
 QWord* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 void func_0016ace0(u8*, QWord*);
-void func_002dff60(u8*, u8*);
-void func_002e0230(u8*, u8*);
+void Ti__ACTION_PO_JUMP_PLAYER__exec_land_balloon(u8*, u8*);
+void Ti__ACTION_PO_JUMP_PLAYER__check_collision(u8*, u8*);
 void func_002deda8(u8*, u8*);
-f32 func_002de6e8(u32);
+f32 Ti__MGJumpGimObj__get_top_pos(u32);
 f32 func_002dc248(u8*);
-void func_002dfcb0(u8* a, u8* b);  // 0x002dfcb0: definition moved into src/anon/unit_002de3c8.cpp
+void Ti__ACTION_PO_JUMP_PLAYER__control(u8* a, u8* b);  // 0x002dfcb0: definition moved into src/anon/unit_002de3c8.cpp
 }
 }
 
@@ -161,7 +161,7 @@ struct QWord {
 union FU { f32 f; s32 i; };
 struct P1 { s32 n0; s32 n1; f32 f8; f32 f12; f32 f16; f32 f20; };
 extern "C" {
-QWord func_002d38e8(u32);
+QWord Ti__MGOarashiGimObj__get_appear_przie_pos(u32);
 u8* YS__PRIZE_PO__AppearForPO06(QWord*, u32, s32);
 void Ti__MGOarashiGimObj__appear_rot_prize(u32 a, P1* p, u32 c);  // 0x002d3568: definition moved into src/anon/unit_002d2498.cpp
 }

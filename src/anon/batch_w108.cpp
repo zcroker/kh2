@@ -108,7 +108,7 @@ u8* func_00199938(Info2cf*, s32);
 void func_002cff50(u8*);
 u32 func_002e3260(u32, s32, u16);
 void func_0016ace0(u8*, f32*);
-void func_002d0d88(u8*);
+void Ti__MGObj__awake_from_hibernation(u8*);
 
 static inline void SetPos2cf(f32* v, f32 x, f32 y, f32 z)
 {
@@ -119,7 +119,7 @@ static inline void SetPos2cf(f32* v, f32 x, f32 y, f32 z)
 }
 
 // Finds a reusable spawned object matching p->info (or creates one) and places it.
-u8* func_002cf4a8(Params2cf* p);  // 0x002cf4a8: definition moved into src/anon/unit_002cf260.cpp
+u8* Ti__MGObj__appear(Params2cf* p);  // 0x002cf4a8: definition moved into src/anon/unit_002cf260.cpp
 }
 
 extern "C" {

@@ -23,7 +23,7 @@ extern s32 D_00361f60;
 extern u8 D_00362c00[];
 s32 YS__VOICE__is_play(s32);
 u8 *func_002dc7c8(s32);
-void func_002e7568(f32, void *, s32, void *);
+void Ti__play_voice_rand(f32, void *, s32, void *);
 typedef struct W
 {
   u8 pad[0x9b8];
@@ -34,6 +34,6 @@ inline f32 inline_fn(s32 arg0)
   return ((f32 *) func_002dc7c8(arg0))[0xcc / 4];
 }
 
-void func_002dfa40(void *a0, W *p);  // 0x002dfa40: definition moved into src/anon/unit_002de3c8.cpp
+void Ti__ACTION_PO_JUMP_ROO__on_jump(void *a0, W *p);  // 0x002dfa40: definition moved into src/anon/unit_002de3c8.cpp
 
 }

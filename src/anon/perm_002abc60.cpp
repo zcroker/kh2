@@ -30,6 +30,6 @@ inline static s32 chk2(u32 *b, u32 n)
   return (b[n >> 5] & (1 << (n & 31))) != 0;
 }
 
-s32 func_002abc60(s32 n);  // 0x002abc60: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmNewInfo__isSynthesisNew(s32 n);  // 0x002abc60: definition moved into src/anon/unit_002a99c8.cpp
 
 }

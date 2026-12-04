@@ -53,7 +53,7 @@ void dk__GAUGE_PLAYER__setFace(u8* p) {
 // 157758 .. 157880
 namespace g2 {
 u32 func_002ba358(void) asm("func_002ba358");
-void func_002ba368(void) asm("func_002ba368");
+void sound_se_alert_play_on(void) asm("sound_se_alert_play_on");
 void func_002ba390(void) asm("func_002ba390");
 u32 func_00166cc8(u32) asm("func_00166cc8");
 u32 func_00166cf0(u32) asm("func_00166cf0");
@@ -110,7 +110,7 @@ L_828:
     if (func_00166cc8(*(u32*)(s0 + 52)) == 0) {
         return;
     }
-    return func_002ba368();
+    return sound_se_alert_play_on();
 
 L_854:
     if (func_00166cc8(*(u32*)(s0 + 52)) != 0) {

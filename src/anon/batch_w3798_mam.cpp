@@ -26,6 +26,6 @@ void func_00139570(u8*);
 }
 
 extern "C" {
-void func_002b2a18(void);  // 0x002b2a18: definition moved into src/anon/unit_002b2a18.cpp
+void Tz__JmPuzzle__CreateCursor(void);  // 0x002b2a18: definition moved into src/anon/unit_002b2a18.cpp
 
 }

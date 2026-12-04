@@ -157,7 +157,7 @@ u32 func_002b4fb8(void);  // 0x002b4fb8: definition moved into src/anon/unit_002
 
 void func_002d2a58(void** p);  // 0x002d2a58: definition moved into src/anon/unit_002d2498.cpp
 
-u32 func_002d5dd0(u8* p);  // 0x002d5dd0: definition moved into src/anon/unit_002d4548.cpp
+u32 Ti__MGOarashiPo__MGOarashiPo(u8* p);  // 0x002d5dd0: definition moved into src/anon/unit_002d4548.cpp
 
 // 002e7738: moved to src/anon/unit_002e7658.cpp
 

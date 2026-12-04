@@ -39,7 +39,7 @@ u32 Tz__CmItem__isSoraOnly(u32, u32, u32, u32);
 u32 Tz__CmCustom__Exit(u32, u32, u32, u32);
 u32 func_00276368(u32, u32, u32, u32);
 u32 func_0027bba0(u32, u32, u32, u32);
-u32 func_002b79cc(u32, u32, u32, u32);
+u32 ssl_voice_pending_count(u32, u32, u32, u32);
 u32 func_002b99a0(u32, u32, u32, u32);
 u32 func_002bc1e8(u32, u32, u32, u32);
 u32 func_002cec08(u32, u32, u32, u32);
@@ -132,7 +132,7 @@ u32 func_00276398(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00276398: definition mo
 
 u32 func_002c60f8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c60f8: definition moved into src/anon/unit_002c53c8.cpp
 
-u32 func_002d0070(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d0070: definition moved into src/anon/unit_002cf260.cpp
+u32 Ti__MGObj___OVR__destroy(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d0070: definition moved into src/anon/unit_002cf260.cpp
 
 // 002e7850: moved to src/anon/unit_002e7658.cpp
 

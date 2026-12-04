@@ -133,9 +133,9 @@
     KEEP(out/build/src/anon/unit_00241f20.o(.ctors))  /* _GLOBAL__I_src_anon_unit_00241f20.cppoKey7b */
     LONG(ABSOLUTE(_Z13func_00258190jjjj))  /* src/anon/unit_00254020.cpp */
     LONG(ABSOLUTE(_Z13func_0028c838jjjj))  /* src/anon/unit_0028bfc0.cpp */
-    LONG(ABSOLUTE(_Z13func_002bac58jjjj))  /* src/anon/unit_002b9ab8.cpp */
+    LONG(ABSOLUTE(_Z21sound_cpp_global_ctorjjjj))  /* src/anon/unit_002b9ab8.cpp */
     KEEP(out/build/src/anon/unit_002bac78.o(.ctors))  /* _GLOBAL__I_func_002bac78 */
-    LONG(ABSOLUTE(func_002bc938))  /* src/anon/unit_002bb8b0.cpp */
+    LONG(ABSOLUTE(se_cpp_global_ctor))  /* src/anon/unit_002bb8b0.cpp */
     LONG(ABSOLUTE(_Z13func_002c0820jjjj))  /* src/anon/unit_002bebd0.cpp */
     KEEP(out/build/src/anon/unit_002c1e80.o(.ctors))  /* _GLOBAL__I_func_002c1e80 */
     LONG(ABSOLUTE(_Z13func_002c5388jjjj))  /* src/anon/unit_002c4ca8.cpp */

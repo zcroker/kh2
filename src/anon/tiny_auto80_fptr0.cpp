@@ -54,7 +54,7 @@ u32 func_00286298();
 u32 func_00287b30();
 u32 func_00287c20();  // clear_global_flag_return_m1
 u32 func_00287d08();
-u32 func_002b9e80();
+u32 SOUND__fieldInit();
 u32 func_002ba390();
 u32 func_002c2458();
 u32 func_002f1808();

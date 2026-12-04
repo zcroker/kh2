@@ -140,9 +140,9 @@ f32* func_002d5c20(f32* v);  // 0x002d5c20: definition moved into src/anon/unit_
 struct Args002e8070 {
     u32 a, b, c;
 };
-void func_002e8070(Args002e8070* p);  // 0x002e8070: definition moved into src/anon/unit_002e7b10.cpp
+void Ts__trap_target_searcher_get_old(Args002e8070* p);  // 0x002e8070: definition moved into src/anon/unit_002e7b10.cpp
 
-void func_002e9c98(u32 x, Pair* p);  // 002e9c98: moved to src/anon/unit_002e9a00.cpp
+void Ts__TARGET_SEARCHER__add_2(u32 x, Pair* p);  // 002e9c98: moved to src/anon/unit_002e9a00.cpp
 
 // Dot product of a.xyz and b.xyz (VU0 macro mode).
 f32 sceVu0InnerProduct(void* a, void* b);  // 0x002f3d70: definition moved into src/sdk/libvu0_002f3cd8.s

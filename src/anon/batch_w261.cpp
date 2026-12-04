@@ -52,11 +52,11 @@ void YS__ITEM__Get(u32, s32, u32);
 u32 YS__TREASURE__TABLE___get(W261Src* s) asm("_Z25YS__TREASURE__TABLE___getjjjj");
 // 001a82f0: moved to src/anon/unit_001a82f0.cpp
 
-void func_002de698(u32);
+void Ti__MGJumpGimObj__freeze(u32);
 void YS__MOTION__start_2(u8*, u32, f32, f32);
-s32 func_002ddbb8(u32);  // get_bit0_of_field2808
+s32 Ti__MGJumpGimObj__is_trigger(u32);  // get_bit0_of_field2808
 void* YS__OBJ__SearchByEntry(s32);
-void func_002e7568(void*, s32, void*, f32);
-void func_002dfe38(W261Act* o, u8* a1, u32 a2, u32 a3, f32 f);  // 0x002dfe38: definition moved into src/anon/unit_002de3c8.cpp
+void Ti__play_voice_rand(void*, s32, void*, f32);
+void Ti__ACTION_PO_JUMP_PLAYER__land_balloon(W261Act* o, u8* a1, u32 a2, u32 a3, f32 f);  // 0x002dfe38: definition moved into src/anon/unit_002de3c8.cpp
 
 }

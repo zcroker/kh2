@@ -103,7 +103,7 @@ s32 func_00181500(u32);
 u32 func_001c3748(u32, u32);
 u8 func_001c3888(u32);
 void kn__MotionPrototype0__calcLimitValue(void*, u32, f32, f32);
-void func_002cbf08(void*, u32);
+void Ti__Path__get_current_dir(void*, u32);
 extern u8 D_01e2be20[];
 void func_00190128(void*);
 void func_002e9d08(u8*, void*, void*, void*, u32, u32, u32);

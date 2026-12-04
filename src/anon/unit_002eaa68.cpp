@@ -21,8 +21,8 @@ extern "C" u32 YS_OBJ_change_action(u32, u32, u32, u32) asm("_ZN2YS3OBJ13change_
 
 // 002e9158: moved to src/anon/unit_002e8b50.cpp
 
-u32 func_002eaa70(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002eaa70");
-u32 func_002eaa70(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ts__ACTION_TT_BALL_BLOW__land(u32 a0, u32 a1, u32 a2, u32 a3) asm("Ts__ACTION_TT_BALL_BLOW__land");
+u32 Ts__ACTION_TT_BALL_BLOW__land(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r4 = r5;
     r16 = r5;
@@ -42,8 +42,8 @@ void YS__OBJ__prepare_jump(u32, void*) asm("YS__OBJ__prepare_jump");
 void func_0016bd60(u32, u32) asm("func_0016bd60");
 // 0x001d9ca0: definition moved into src/anon/unit_001d7458.cpp
 
-void wtarget_002eaab0(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_002eaab0jjjj");
-void wtarget_002eaab0(u32 a0, u32 a1, u32, u32) {
+void Ts__ACTION_DICE__jump(u32 a0, u32 a1, u32, u32) asm("_Z21Ts__ACTION_DICE__jumpjjjj");
+void Ts__ACTION_DICE__jump(u32 a0, u32 a1, u32, u32) {
     u32 tmp[4] __attribute__((aligned(16)));
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(tmp), "r"(a1) : "$8", "memory");
     YS__OBJ__prepare_jump(a0, tmp);
@@ -57,8 +57,8 @@ void func_0016bd60(u32, s32) asm("func_0016bd60");
 void YS__OBJ__prepare_jump_height(void*) asm("YS__OBJ__prepare_jump_height");
 // 002e2dd8: moved to src/anon/unit_002e2d18.cpp
 
-void func_002eaaf0(void* p) asm("func_002eaaf0");
-void func_002eaaf0(void* p) {
+void Ts__ACTION_DICE__jump_height(void* p) asm("Ts__ACTION_DICE__jump_height");
+void Ts__ACTION_DICE__jump_height(void* p) {
     YS__OBJ__prepare_jump_height(p);
     func_0016bd60((u32)p, 44);
 }
@@ -86,7 +86,7 @@ void func_002eab58(void*, u8* o) {
 
 // 002eab70 (from src/anon/tiny_wrappers_more.cpp)
 namespace n002eab70 {
-u32 func_002eaab0(u32, u32, u32, u32) asm("func_002eaab0");
+u32 Ts__ACTION_DICE__jump(u32, u32, u32, u32) asm("Ts__ACTION_DICE__jump");
 // 002e8b68: moved to src/anon/unit_002e8b50.cpp
 
 // 002e8c10: moved to src/anon/unit_002e8b50.cpp
@@ -103,14 +103,14 @@ u32 func_002eaab0(u32, u32, u32, u32) asm("func_002eaab0");
 
 u32 func_002eab70(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002eab70");
 u32 func_002eab70(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002eaab0(a1, a2, a2, a3);
+    return Ts__ACTION_DICE__jump(a1, a2, a2, a3);
 }
 }  // namespace n002eab70
 
 namespace n002eab90 {
-void func_002eaaf0(u8*) asm("func_002eaaf0");
+void Ts__ACTION_DICE__jump_height(u8*) asm("Ts__ACTION_DICE__jump_height");
 void func_002eab90(void*, u8* o) asm("func_002eab90");
-void func_002eab90(void*, u8* o) { func_002eaaf0(o); }
+void func_002eab90(void*, u8* o) { Ts__ACTION_DICE__jump_height(o); }
 }  // namespace n002eab90
 
 // 002eaba8 (from src/anon/batch_w53.cpp)
@@ -172,41 +172,41 @@ void func_002eac70(f32 a, f32 b, f32 c, f32 d) {
 
 // 002eac98 (from src/anon/tiny_wrappers_more.cpp)
 namespace n002eac98 {
-u32 func_002eaab0(u32, u32, u32, u32) asm("func_002eaab0");
+u32 Ts__ACTION_DICE__jump(u32, u32, u32, u32) asm("Ts__ACTION_DICE__jump");
 u32 func_002eac98(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002eac98");
 u32 func_002eac98(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002eaab0(a1, a2, a2, a3);
+    return Ts__ACTION_DICE__jump(a1, a2, a2, a3);
 }
 }  // namespace n002eac98
 
 namespace n002eacb8 {
-void func_002eaaf0(u8*) asm("func_002eaaf0");
+void Ts__ACTION_DICE__jump_height(u8*) asm("Ts__ACTION_DICE__jump_height");
 void func_002eacb8(void*, u8* o) asm("func_002eacb8");
-void func_002eacb8(void*, u8* o) { func_002eaaf0(o); }
+void func_002eacb8(void*, u8* o) { Ts__ACTION_DICE__jump_height(o); }
 }  // namespace n002eacb8
 
 // 002eacd0 (from src/anon/tiny_wrappers_more.cpp)
 namespace n002eacd0 {
 u32 YS__ACTION_JUMP___land(u32, u32, u32, u32) asm("YS__ACTION_JUMP___land");
-u32 func_002eacd0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002eacd0");
-u32 func_002eacd0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ts__ACTION_DICEJUMP__land(u32 a0, u32 a1, u32 a2, u32 a3) asm("Ts__ACTION_DICEJUMP__land");
+u32 Ts__ACTION_DICEJUMP__land(u32 a0, u32 a1, u32 a2, u32 a3) {
     return YS__ACTION_JUMP___land(a0, a1, 0x0000002bu, a3);
 }
 }  // namespace n002eacd0
 
 // 002eace8 (from src/anon/tiny_wrappers_more.cpp)
 namespace n002eace8 {
-u32 func_002eaab0(u32, u32, u32, u32) asm("func_002eaab0");
+u32 Ts__ACTION_DICE__jump(u32, u32, u32, u32) asm("Ts__ACTION_DICE__jump");
 u32 func_002eace8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002eace8");
 u32 func_002eace8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002eaab0(a1, a2, a2, a3);
+    return Ts__ACTION_DICE__jump(a1, a2, a2, a3);
 }
 }  // namespace n002eace8
 
 namespace n002ead08 {
-void func_002eaaf0(u8*) asm("func_002eaaf0");
+void Ts__ACTION_DICE__jump_height(u8*) asm("Ts__ACTION_DICE__jump_height");
 void func_002ead08(void*, u8* o) asm("func_002ead08");
-void func_002ead08(void*, u8* o) { func_002eaaf0(o); }
+void func_002ead08(void*, u8* o) { Ts__ACTION_DICE__jump_height(o); }
 }  // namespace n002ead08
 
 // 002ead20 (from src/anon/batch_w2.cpp)

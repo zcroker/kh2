@@ -172,14 +172,14 @@ void func_0031a840(u8*);
 void Tz__JmDic__Exit(void);  // 0x0029a8e0: definition moved into src/anon/unit_00299920.cpp
 
 void Ti__MGObj__set_matrix_2(LO269*, const LM269*);
-void func_002da520(LO269* a0, const LM269* a1);  // 0x002da520: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGHachimitsuPlayer__set_matrix(LO269* a0, const LM269* a1);  // 0x002da520: definition moved into src/anon/unit_002da040.cpp
 
 extern f32 D_00349e10;
-s32 func_002e34c8(u8*);  // obj_get_field8_by_vtable
+s32 Ti__MapPathOpt__get_course_count(u8*);  // obj_get_field8_by_vtable
 void func_001991a8(s32, s32);
-void func_002e0fa0(NO269*, s32);
+void Ti__MG_ALEscape__player_control_ok(NO269*, s32);
 NM269 func_002e71a0(s32, u8, s32);
-void wt269(NO269* a0, u32, u32, u32) asm("_Z16wtarget_002e1288jjjj");
+void wt269(NO269* a0, u32, u32, u32) asm("_Z26Ti__MG_ALEscape__post_execjjjj");
 void wt269(NO269* a0, u32, u32, u32);  // 0x002e1288: definition moved into src/anon/unit_002de3c8.cpp
 
 s32 func_003050b8(u8*, s32, SS269*);

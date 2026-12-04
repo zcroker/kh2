@@ -41,8 +41,8 @@ extern "C" {
 void YS__ENEMY__StopStartAll(void*);
 void func_002e98b0(void*);
 void Ts__FLARE__set_pos(void*, VEC);
-void func_002e95a0(u32, f32, f32);
-s32 func_002e9850(void);
+void Ts__FLARE__set_radius(u32, f32, f32);
+s32 Ts__FLARE__Alloc(void);
 void* YS__OBJ__get_pos(void*);
 void YS__COLLISION__set(HIT*, void*, void*);
 f32 func_0010f338(void*);
@@ -107,7 +107,7 @@ void trap_attack_set_reaction_offset(BD_VALUE*) {
 }  // namespace Ts
 
 extern "C" void func_002e8be8(BD_VALUE* bd) {
-    bd[0].i = func_002e9850();
+    bd[0].i = Ts__FLARE__Alloc();
 }
 
 namespace Ts {
@@ -118,12 +118,12 @@ void trap_flare_free(BD_VALUE* bd) {
 
 }  // namespace Ts
 
-extern "C" void func_002e8c28(BD_VALUE* bd) {
+extern "C" void Ts__trap_flare_set_pos(BD_VALUE* bd) {
     Ts__FLARE__set_pos(bd[0].p, *(VEC*)bd[1].p);
 }
 
-extern "C" void func_002e8c58(BD_VALUE* bd) {
-    func_002e95a0(bd[0].u, bd[1].f, bd[2].f);
+extern "C" void Ts__trap_flare_set_radius(BD_VALUE* bd) {
+    Ts__FLARE__set_radius(bd[0].u, bd[1].f, bd[2].f);
 }
 
 extern "C" void func_002e8c80(BD_VALUE* bd) {
@@ -148,7 +148,7 @@ void trap_flare_is_empty(BD_VALUE* bd) {
 
 }  // namespace Ts
 
-extern "C" void func_002e8d08(BD_VALUE* bd) {
+extern "C" void Ts__trap_limit_aladdin_exclamation_mark_pos(BD_VALUE* bd) {
     HIT h;
     void* nd;
     void* e = ((OBJ*)bd[0].p)->f4;

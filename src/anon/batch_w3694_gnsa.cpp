@@ -20,7 +20,7 @@ void func_001395f8(s32);
 s32 func_002b1aa0(void);
 s32 func_00192048(s32);
 void func_002b1af0(void);
-void func_002b24c8(void);
+void Tz__JmPuzzle__UpdateGra(void);
 void Tz__JmPuzzle__UpdateHelpMess(void);
 void func_002766b0(s32);
 void func_00287cc0(s32);
@@ -32,7 +32,7 @@ extern U638 D_0035f638;
 extern s32 D_0035f634;
 extern s8 D_00374cd0[2][4];
 extern s16 D_00374cc0[2];
-void func_002afaf0(void);  // 0x002afaf0: definition moved into src/anon/unit_002af748.cpp
+void Tz__JmPuzzle__SetupGame(void);  // 0x002afaf0: definition moved into src/anon/unit_002af748.cpp
 
 
 }

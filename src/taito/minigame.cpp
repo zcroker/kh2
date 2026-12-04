@@ -1,6 +1,6 @@
 #include "minigame.hpp"
 
-extern "C" void func_002cf280(u32, u32, u32);
+extern "C" void Ti__LFlag__set(u32, u32, u32);
 
 namespace Ti {
 

@@ -312,7 +312,7 @@ s32 func_002954e0(void*);
 void Tz__JmNewInfo__CheckTreasure(void);  // 0x002ab448: definition moved into src/anon/unit_002a99c8.cpp
 
 u8* func_002d73f0(void);
-s32 func_002cee58(void*, void*);
+s32 Ti__MiniGame__obj_is_visible(void*, void*);
 
 // d = a - b (xyzw) via VU0.
 static inline void vsub(Vec4* d, const void* a, const void* b) {
@@ -332,7 +332,7 @@ struct Pt4 {
     Pt4(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
 } __attribute__((aligned(16)));
 
-s32 func_002d89b0(u8* p, u8* a);  // 0x002d89b0: definition moved into src/anon/unit_002d6f70.cpp
+s32 Ti__MGHachimitsu__obj_appear_ok(u8* p, u8* a);  // 0x002d89b0: definition moved into src/anon/unit_002d6f70.cpp
 
 extern void* D_00361f60;
 void* func_002d9210(void*);
@@ -341,12 +341,12 @@ u8* func_0016bc20c(void*, s32, s32) asm("YS__OBJ__search_collision");
 Vec4* func_0016c028b(void*) asm("YS__OBJ__get_pos");
 
 // Is p within the target's radius?
-bool func_002da308(u8* p);  // 0x002da308: definition moved into src/anon/unit_002da040.cpp
+bool Ti__MGHachimitsuPlayer__is_gopher_ready(u8* p);  // 0x002da308: definition moved into src/anon/unit_002da040.cpp
 
 s32 func_002e0fe8(void*);
 
 // Direction (scaled xy, normalized) with its length in w; zero if a is not ready.
-Vec4 func_002e17a0(void* a, f32* b);  // 0x002e17a0: definition moved into src/anon/unit_002de3c8.cpp
+Vec4 Ti__ACTION_AL_ESCAPE__calc_movement(void* a, f32* b);  // 0x002e17a0: definition moved into src/anon/unit_002de3c8.cpp
 
 f32 func_002f8ad0(f32, f32);
 f32 func_0017ce10(f32);

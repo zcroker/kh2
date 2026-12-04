@@ -14,7 +14,7 @@ extern PzBits* D_0035f638;
 u8* Tz__JmPuzzle__GetImageInfo(s32);
 PzWork* func_002a9d68(void);
 void func_00138c10(void*, s32);
-void func_002b28b0(u32, s32, s32, PzUV*);
+void Tz__JmPuzzle__CalcUV(u32, s32, s32, PzUV*);
 void YI__SPRITE__SetDirextUV(void*, s16*, s16*);
 
 // Puzzle board refresh: for every piece set in the dirty mask (or all when

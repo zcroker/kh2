@@ -36,15 +36,15 @@ void func_00287c30(void) asm("func_00287c30");
 void func_0028af18_f748(void* s, u32 a) asm("func_0028af18");
 s32 func_00276358(void) asm("func_00276358");
 void Tz__Jiminy__SetParentSeqNum(s32 a, s32 b) asm("Tz__Jiminy__SetParentSeqNum");
-void func_002aed60(void) asm("func_002aed60");
-void func_002afaf0(void) asm("func_002afaf0");
-void func_002b01d8(void) asm("func_002b01d8");
+void Tz__JmPuzzle__SetupTop(void) asm("Tz__JmPuzzle__SetupTop");
+void Tz__JmPuzzle__SetupGame(void) asm("Tz__JmPuzzle__SetupGame");
+void Tz__JmPuzzle__SetupTutorial(void) asm("Tz__JmPuzzle__SetupTutorial");
 s32 func_00289310_f748(void* s) asm("func_00289310");
 s32 func_00276398(void) asm("func_00276398");
 // state_is_150
 void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32 a) asm("func_00287c90");
-void func_002b3b78_x5147(void) asm("func_002b3b78");
+void func_002b3b78_x5147(void) asm("Tz__JmPuzzle__SelCheck");
 s32 func_00287df0_f748(s32 a, s32 b, s32 c, void (*d)(void), s32 e) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(s32 a) asm("func_00242848");
 void Tz__SelHist__FadeOut(s32 a) asm("Tz__SelHist__FadeOut");
@@ -86,9 +86,9 @@ void Tz__JmPuzzle__CtrlSel(void) {
         func_0028af18_f748(D_0035f200, 115);
         Tz__Jiminy__SetParentSeqNum(func_00276358(), 0);
         switch (mode) {
-        case 27: func_002aed60(); break;
-        case 29: func_002afaf0(); break;
-        case 30: func_002b01d8(); break;
+        case 27: Tz__JmPuzzle__SetupTop(); break;
+        case 29: Tz__JmPuzzle__SetupGame(); break;
+        case 30: Tz__JmPuzzle__SetupTutorial(); break;
         }
         return;
     }
@@ -164,7 +164,7 @@ void func_001395f8(s32) asm("func_001395f8");
 s32 func_002b1aa0(void) asm("func_002b1aa0");
 s32 func_00192048(s32) asm("func_00192048");
 void func_002b1af0(void) asm("func_002b1af0");
-void func_002b24c8(void) asm("func_002b24c8");
+void Tz__JmPuzzle__UpdateGra(void) asm("Tz__JmPuzzle__UpdateGra");
 void Tz__JmPuzzle__UpdateHelpMess(void) asm("Tz__JmPuzzle__UpdateHelpMess");
 void func_002766b0(s32) asm("func_002766b0");
 void func_00287cc0(s32) asm("func_00287cc0");
@@ -177,8 +177,8 @@ extern s32 D_0035f634 asm("D_0035f634");
 extern s8 D_00374cd0[2][4] asm("D_00374cd0");
 extern s16 D_00374cc0[2] asm("D_00374cc0");
 /*TARGET 002afaf0*/
-void func_002afaf0(void) asm("func_002afaf0");
-void func_002afaf0(void) {
+void Tz__JmPuzzle__SetupGame(void) asm("Tz__JmPuzzle__SetupGame");
+void Tz__JmPuzzle__SetupGame(void) {
     s32 a, b, i, n, n1, q, r, attr;
     Obj* o;
     a = func_00276348();
@@ -225,7 +225,7 @@ void func_002afaf0(void) {
     func_001395f8(r);
     *(s32*)(r + 0x198) = func_00192048(func_002b1aa0());
     if (o->w & 0x4000000) func_002b1af0();
-    func_002b24c8();
+    Tz__JmPuzzle__UpdateGra();
     Tz__JmPuzzle__UpdateHelpMess();
     func_002766b0(1);
     func_00287cc0(0);
@@ -261,29 +261,29 @@ s32 func_002891e8(s32) asm("func_002891e8");
 s32 func_0028b038(s32) asm("func_0028b038");
 s32 func_002aece8() asm("func_002aece8");
 s32 func_002aecf0(s32) asm("func_002aecf0");
-void func_002af418(void) asm("func_002af418");
-s32 func_002afaf0() asm("func_002afaf0");
-s32 func_002b01d8() asm("func_002b01d8");
-s32 func_002b0950() asm("func_002b0950");
+void Tz__JmPuzzle__SetupSel(void) asm("Tz__JmPuzzle__SetupSel");
+s32 Tz__JmPuzzle__SetupGame() asm("Tz__JmPuzzle__SetupGame");
+s32 Tz__JmPuzzle__SetupTutorial() asm("Tz__JmPuzzle__SetupTutorial");
+s32 Tz__JmPuzzle__CtrlPad() asm("Tz__JmPuzzle__CtrlPad");
 s32 func_002b0de0(s32) asm("func_002b0de0");
 s32 Tz__JmPuzzle__PieceRot(s32) asm("Tz__JmPuzzle__PieceRot");
-s32 func_002b0fc8(s32) asm("func_002b0fc8");
+s32 Tz__JmPuzzle__PieceSel(s32) asm("Tz__JmPuzzle__PieceSel");
 s32 Tz__JmPuzzle__ChangeImage(s32) asm("Tz__JmPuzzle__ChangeImage");
-s32 func_002b12a0() asm("func_002b12a0");
+s32 Tz__JmPuzzle__SetupItemGet() asm("Tz__JmPuzzle__SetupItemGet");
 s32 func_002b2220() asm("func_002b2220");
 s32 func_002b2338(s32) asm("func_002b2338");
 s32 Tz__JmPuzzle__RequestGraLoad(s32) asm("Tz__JmPuzzle__RequestGraLoad");
-s32 func_002b24c8() asm("func_002b24c8");
+s32 Tz__JmPuzzle__UpdateGra() asm("Tz__JmPuzzle__UpdateGra");
 s32 Tz__JmPuzzle__LeaveAll() asm("Tz__JmPuzzle__LeaveAll");
 s32 func_002b2c80() asm("func_002b2c80");
 s32 func_002b2d48() asm("func_002b2d48");
-s32 func_002b3050(s32) asm("func_002b3050");
-s32 func_002b3318() asm("func_002b3318");
+s32 Tz__JmPuzzle__UpdateCursor(s32) asm("Tz__JmPuzzle__UpdateCursor");
+s32 Tz__JmPuzzle__CheckComplete() asm("Tz__JmPuzzle__CheckComplete");
 extern u8* D_0035f638 asm("D_0035f638");
 /*TARGET 002afe18*/
-void func_002afe18(void) asm("func_002afe18");
-void func_002afe18(void) {
-    s32 f = func_002b0950();
+void Tz__JmPuzzle__CtrlGame(void) asm("Tz__JmPuzzle__CtrlGame");
+void Tz__JmPuzzle__CtrlGame(void) {
+    s32 f = Tz__JmPuzzle__CtrlPad();
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
@@ -300,16 +300,16 @@ void func_002afe18(void) {
         Tz__JmPuzzle__LeaveAll();
         Tz__Jiminy__SetParentSeqNum(func_00276358(), 0);
         switch (m) {
-        case 28: func_002af418(); return;
-        case 30: func_002b01d8(); return;
+        case 28: Tz__JmPuzzle__SetupSel(); return;
+        case 30: Tz__JmPuzzle__SetupTutorial(); return;
         case 29:
             Tz__JmPuzzle__RequestGraLoad(func_002b2338(func_00276608(28)));
-            func_002afaf0();
+            Tz__JmPuzzle__SetupGame();
             return;
         }
         return;
     }
-    func_002b24c8();
+    Tz__JmPuzzle__UpdateGra();
     if (f && !func_00276398()) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
         Tz__Jiminy__SetLoopMainFrame();
@@ -318,7 +318,7 @@ void func_002afe18(void) {
     if (!func_002b2d48()) f = 0;
     if (!func_00242848(func_002b0de0(f))) {
         if (f & 0xf0) {
-            func_002b3050(0);
+            Tz__JmPuzzle__UpdateCursor(0);
         } else if (f & 0xc0000) {
             Tz__JmPuzzle__PieceRot(f);
         } else if (f & 0x100) {
@@ -355,13 +355,13 @@ void func_002afe18(void) {
                 func_00287cc0(2);
             } else if (f & 4) {
             l48:
-                func_002b0fc8(f);
+                Tz__JmPuzzle__PieceSel(f);
             }
         }
     l49:
-        if ((f & 0xc0004) && func_002b3318()) {
+        if ((f & 0xc0004) && Tz__JmPuzzle__CheckComplete()) {
             func_00287bd0(32, 0);
-            func_002b12a0();
+            Tz__JmPuzzle__SetupItemGet();
         }
     }
     if (func_00288040()) func_00288018();
@@ -419,8 +419,8 @@ extern s32 D_0035f634 asm("D_0035f634");
 struct Rec { u8 pad[40]; s16 a, b; };
 extern Rec* D_0035f638 asm("D_0035f638");
 /*TARGET 002b01d8*/
-void func_002b01d8(void) asm("func_002b01d8");
-void func_002b01d8(void) {
+void Tz__JmPuzzle__SetupTutorial(void) asm("Tz__JmPuzzle__SetupTutorial");
+void Tz__JmPuzzle__SetupTutorial(void) {
     s32 v; u8* par; u8* seq; s32 mode; s32 n; u8* c; u32 bf; Obj* r; Obj* q; s32 m; s32 r1; s32 r2; Sram* sr; s32 i;
     par = jm_parent();
     seq = jm_seqtbl();

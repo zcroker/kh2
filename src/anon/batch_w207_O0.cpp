@@ -1,12 +1,12 @@
 #include "../common/types.h"
 
 extern "C" {
-u32 func_002b6708(u32, u32, u32);
+u32 ssl_send_command(u32, u32, u32);
 
-u32 w_002b7078(u32 a) asm("_Z16wtarget_002b7078jjjj");
+u32 w_002b7078(u32 a) asm("_Z12ssl_bgm_stopjjjj");
 u32 w_002b7078(u32 a);  // 0x002b7078: definition moved into src/anon/unit_002b6f28.cpp
 
-u32 w_002b78ec(u32 a) asm("_Z16wtarget_002b78ecjjjj");
+u32 w_002b78ec(u32 a) asm("_Z14ssl_voice_stopjjjj");
 u32 w_002b78ec(u32 a);  // 0x002b78ec: definition moved into src/anon/unit_002b6f28.cpp
 
 u32 func_002b7e34(u32 a);  // 0x002b7e34: definition moved into src/anon/unit_002b6f28.cpp

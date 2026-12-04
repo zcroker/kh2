@@ -245,9 +245,9 @@ void func_00293350(u32 a, u32 b, u32 c);  // 0x00293350: definition moved into s
 }
 
 extern "C" {
-void func_002b691c(u32);
+void SslInit(u32);
 void func_002bbde0(void);
-void func_002bacc0(void);
+void TRANSFER__init(void);
 void func_002b9ad0(void);
 void SOUND__initCommonSe(void);
 void func_002bd538(void);
@@ -264,7 +264,7 @@ void worldmap__ActionWarp__start(u32, u8* p);  // 0x002c17d8: definition moved i
 
 struct W41S24 { u32 w[6]; };
 u32 func_002cec08(u32, W41S24*);
-bool func_002ceef8(u32, u8* p);  // 002ceef8: moved to src/taito/minigame_base.cpp (linked unit)
+bool Ti__MiniGame__obj_is_visible_2(u32, u8* p);  // 002ceef8: moved to src/taito/minigame_base.cpp (linked unit)
 
 extern void* D_00362060[];
 extern void* D_0034e8b8[];
@@ -281,7 +281,7 @@ u8* func_002dc7c8(u8*);
 f32 func_002dceb0(u8* p);  // 0x002dceb0: definition moved into src/anon/unit_002da040.cpp
 
 f32 func_002e4af0(u8*);
-void func_002dd2d8(u8* p, f32* a, f32* b);  // 0x002dd2d8: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGJump__get_move_range(u8* p, f32* a, f32* b);  // 0x002dd2d8: definition moved into src/anon/unit_002da040.cpp
 
 extern void* D_00347e80[];
 extern void* D_00347f98[];

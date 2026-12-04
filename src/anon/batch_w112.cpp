@@ -145,9 +145,9 @@ namespace n00179fd0 {
 extern "C" {
 u32 func_00167f18(u32);
 void* func_001050d8(u32);
-void func_002d49c0(void*, u32*, u32, u32, f32);
+void Ti__MGOarashiPlayer__MGOarashiPlayer(void*, u32*, u32, u32, f32);
 void func_002d9730(void*, u32*, u32, u32, f32);
-void func_002dd700(void*, u32*, u32, u32, f32);
+void Ti__MGJumpPooh__MGJumpPooh(void*, u32*, u32, u32, f32);
 void YS__LMPLAYER__LMPLAYER(void*, u32*, u32, u32, f32);
 void func_001cf698(void*, u32*, u32, u32, f32);
 void YS__TRPLAYER__TRPLAYER(void*, u32*, u32, u32, f32);
@@ -257,15 +257,15 @@ namespace n002ba3e8 {
 extern "C" {
 extern u8 D_01e2a410[];
 s32 func_002ba620(void);
-s32 func_002bcbf0(u8*, u32, u32, s32*, s32*);
+s32 SE_BANK__getBackGroundBank(u8*, u32, u32, s32*, s32*);
 s32 func_002bca78(u8*, u32, u32, s32*, s32*);
 s32 func_002bcb60(u8*, s32, u32, u32, s32*, s32*);
-void func_002baf48(s32, u32, u32, u32, void (*)(u32), u32);
+void transfer_request(s32, u32, u32, u32, void (*)(u32), u32);
 void func_002bce10(u8*, s32);  // find_entry12_set_flag
 }
 extern "C" {
 // Issues a request of the given kind, then registers the transfer(s) and callback on success.
-s32 func_002ba3e8(s32 cmd, u32 a, u32 b, u32 c, u32 d, s32* out, void (*cb)(u32), u32 arg);  // 0x002ba3e8: definition moved into src/anon/unit_002b9ab8.cpp
+s32 sound_set_se_impl(s32 cmd, u32 a, u32 b, u32 c, u32 d, s32* out, void (*cb)(u32), u32 arg);  // 0x002ba3e8: definition moved into src/anon/unit_002b9ab8.cpp
 }
 }
 
@@ -344,7 +344,7 @@ void YS__OBJ__get_bone_matrix(u32, u32, Info64*);
 u8* YS__OBJ__Each(u8*);
 s32 func_0016a060(u8*);
 s32 func_002cf270(u8*, u32);
-s32 func_002ceef8(u32, u8*);
+s32 Ti__MiniGame__obj_is_visible_2(u32, u8*);
 QV* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 }
 static inline void qcopy(QV* d, const QV* s) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory"); }

@@ -1615,15 +1615,15 @@ u32 func_002bb1c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 u32 func_002bb2b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002bb2b8: definition moved into src/anon/unit_002bb070.cpp
 
-u32 func_002bb310(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002bb310: definition moved into src/anon/unit_002bb070.cpp
+u32 SE3D__playPolygonSe(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002bb310: definition moved into src/anon/unit_002bb070.cpp
 
 u32 func_002bb378(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002bb378: definition moved into src/anon/unit_002bb070.cpp
 
 void func_002bb950(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002bb950: definition moved into src/anon/unit_002bb8b0.cpp
 
-u32 func_002bc288(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002bc288: definition moved into src/anon/unit_002bb8b0.cpp
+u32 SOUND__createBgLoopSe(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002bc288: definition moved into src/anon/unit_002bb8b0.cpp
 
-u32 func_002bc588(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002bc588: definition moved into src/anon/unit_002bb8b0.cpp
+u32 SOUND__createIopVoice(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002bc588: definition moved into src/anon/unit_002bb8b0.cpp
 
 u32 func_002bcb60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002bcb60: definition moved into src/anon/unit_002bc978.cpp
 
@@ -1708,7 +1708,7 @@ void func_002ccf98(u32 a0);  // 0x002ccf98: definition moved into src/taito/path
 
 u32 func_002cd878(u32 a0, u32 a1, s32 a2, f32 a3);  // 0x002cd878: definition moved into src/taito/path.cpp
 
-u32 func_002cda68(u32 a0, u32 a1, s32 a2, f32 a3);  // 0x002cda68: definition moved into src/taito/path.cpp
+u32 Ti__Path__calc_curve_pos_2(u32 a0, u32 a1, s32 a2, f32 a3);  // 0x002cda68: definition moved into src/taito/path.cpp
 
 u32 func_002cdb00(u32 a0, u32 a1, f32 a2);  // 0x002cdb00: definition moved into src/taito/path.cpp
 
@@ -1722,7 +1722,7 @@ void func_002d5af0(u32 a0);  // 0x002d5af0: definition moved into src/anon/unit_
 
 void Ti__MGOarashiPlayer__stop_tornado_attack(u32 a0);  // 0x002d5b48: definition moved into src/anon/unit_002d4548.cpp
 
-u32 func_002d5c40(u32 a0);  // 0x002d5c40: definition moved into src/anon/unit_002d4548.cpp
+u32 Ti__MGOarashiPlayer__get_current_attack_type(u32 a0);  // 0x002d5c40: definition moved into src/anon/unit_002d4548.cpp
 
 void func_002d7390(u32 a0);  // 0x002d7390: definition moved into src/anon/unit_002d6f70.cpp
 

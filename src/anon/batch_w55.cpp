@@ -101,7 +101,7 @@ void func_0014c9f0(s32);
 void func_001c11a8(s32);
 void func_001384a0(s32);
 void func_002bc798(void);
-void func_002ba610(void);  // zero_global_byte_1e3
+void sound_event_mode_off(void);  // zero_global_byte_1e3
 extern u32 D_0035037c;
 u8* func_0016e920(u32);
 void YS__BG__RandomPosAir(u8*, u32, s32, f32, f32, f32, f32);
@@ -163,8 +163,8 @@ s32 func_00190140(u8*);
 u8* YS__COMMAND_MENU__add(u8*, s32, s32, s32);
 void func_00178888(u8*);
 u32 func_002d1260(void);
-s32 func_002d5c40(u32);
-void func_002d3fa8(Q16*, u32, u32);
+s32 Ti__MGOarashiPlayer__get_current_attack_type(u32);
+void Ti__MGOarashiGimObj__vacuum_movement(Q16*, u32, u32);
 u32 func_002e64b0(u32);
 HeapW55* func_001050c8(void);
 void func_002edf28(u8*);  // obj_ctor_3637e0
@@ -308,7 +308,7 @@ s32 func_002ab100(s32 n);  // 0x002ab100: definition moved into src/anon/unit_00
 
 void func_002c5900(u8* p);  // 0x002c5900: definition moved into src/anon/unit_002c53c8.cpp
 
-Q16* func_002d2870(Q16* out, u8* b, u32 c);  // 0x002d2870: definition moved into src/anon/unit_002d2498.cpp
+Q16* Ti__MGOarashi__get_vacuum_movement(Q16* out, u8* b, u32 c);  // 0x002d2870: definition moved into src/anon/unit_002d2498.cpp
 
 }
 

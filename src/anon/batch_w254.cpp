@@ -59,7 +59,7 @@ u8* YS__SACRIFICE__Return(s32 a0);  // 0x001c9c78: definition moved into src/yas
 void func_002c3c90(u8* a0);  // 0x002c3c90: definition moved into src/anon/unit_002c3c90.cpp
 
 // Walk all objects; type 16 with sub-type 20/21/22/25/26/27 get virtual slot 10 called.
-void func_002d0a78(void);  // 0x002d0a78: definition moved into src/anon/unit_002cf260.cpp
+void Ti__MGObj__leave_gimobj_all(void);  // 0x002d0a78: definition moved into src/anon/unit_002cf260.cpp
 
 // newlib fflush(fp): NULL flushes all via _fwalk; otherwise write out the buffer.
 s32 fflush(W254File* fp);  // 0x00302b18: definition moved into src/newlib/libc/fflush.c

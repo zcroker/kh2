@@ -403,7 +403,7 @@ void func_00287b18(s32, s32) asm("func_00287b18");
 s32 Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
 void func_002889f0(s32, s32, s32) asm("func_002889f0");
 void func_00288f48(s32, s32, s32, s32, s32) asm("func_00288f48");
-void func_002b3df8(void*) asm("func_002b3df8");
+void Tz__SmHelpMsg__SmHelpMsg(void*) asm("Tz__SmHelpMsg__SmHelpMsg");
 void Tz__MenuCursor__SetPri(s32, s32) asm("Tz__MenuCursor__SetPri");
 Ret7cf0* func_00103eb0(void) asm("func_00103eb0");
 void func_00247ff0(void) asm("func_00247ff0");
@@ -425,7 +425,7 @@ void Tz__MUMI__Init(void) {
     D_0035ed58 = 0;
     D_0035ed5c = 0;
     p = D_0032ba14->vt->alloc(D_0032ba14, 12, __builtin_return_address(0));
-    func_002b3df8(p);
+    Tz__SmHelpMsg__SmHelpMsg(p);
     D_0035ed60 = p;
     D_0035ed68 = 0;
     D_0035ed64 = new (D_00347f80->al) Elem7cf0[3];

@@ -599,7 +599,7 @@ void func_00287b18(s32, s32) asm("func_00287b18");
 u32 Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
 void func_002889f0(u32, s32, s32) asm("func_002889f0");
 void func_00288f48(u32, s32, s32, s32, s32) asm("func_00288f48");
-void func_002b3df8(u8*) asm("func_002b3df8");
+void Tz__SmHelpMsg__SmHelpMsg(u8*) asm("Tz__SmHelpMsg__SmHelpMsg");
 void func_00239700(u8*) asm("func_00239700");
 void func_0031a838(u8*) asm("func_0031a838");
 u32 func_00103570(void) asm("func_00103570");
@@ -625,7 +625,7 @@ void Tz__TTPT__Init(void) {
     D_0035edd8 = 0;
     D_0035eddc = 0;
     u8* c = D_0032ba14->vt->alloc(D_0032ba14, 12, __builtin_return_address(0));
-    func_002b3df8(c);
+    Tz__SmHelpMsg__SmHelpMsg(c);
     u8* f7; u8* f0;
     asm("lui %0,%%hi(D_0035edec)\n\tlui %1,%%hi(D_0035edf0)" : "=r"(f7), "=r"(f0));
     asm("sw %1,%%lo(D_0035edec)(%2)" : "=m"(*(u8**)f7) : "r"(c), "r"(f7));

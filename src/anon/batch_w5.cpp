@@ -108,13 +108,13 @@ void func_0028da70(u8*, u32);
 void func_0029e148(void);  // 0x0029e148: definition moved into src/anon/unit_0029d008.cpp
 
 struct S2dd { u8 pad[0x12]; u16 flags; };
-u32 func_002ddbb8(u8* p);  // 0x002ddbb8: definition moved into src/anon/unit_002dd650.cpp
+u32 Ti__MGJumpGimObj__is_trigger(u8* p);  // 0x002ddbb8: definition moved into src/anon/unit_002dd650.cpp
 
 struct Pair { u32 a, b; };
 extern Pair D_01e2bf00;
-void func_002e7500(void);  // 0x002e7500: definition moved into src/anon/unit_002e5f70.cpp
+void Ti__IntervalVoice__clear_all(void);  // 0x002e7500: definition moved into src/anon/unit_002e5f70.cpp
 
-void func_002e95a0(u32, f32, f32);
+void Ts__FLARE__set_radius(u32, f32, f32);
 // 002e8c58: moved to src/anon/unit_002e8b50.cpp
 
 extern u32 D_00363410;

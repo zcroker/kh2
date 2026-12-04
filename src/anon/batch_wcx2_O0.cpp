@@ -20,15 +20,15 @@ s32 func_002b7440(s32 a, s32 b, s32 c);  // 0x002b7440: definition moved into sr
 struct Hdr78 { u8 pad0[12]; s32 f12; u8 pad1[4]; s32 f20; s32 f24; u8 pad2; u8 f29; };
 void memcpy(void*, void*, u32);
 s32 func_002b8694(s32);
-s32 func_002b6708(s32, s32, void*, s32, u32, u32, s32, s32);
+s32 ssl_send_command(s32, s32, void*, s32, u32, u32, s32, s32);
 void func_002b8c78(Obj78* o);  // 0x002b8c78: definition moved into src/anon/unit_002b8274.cpp
 
 // ---- 002b6f28
-s32 func_002b6708_6f28(s32, s32, u32, u32, u32) asm("func_002b6708");
-s32 func_002b6f28(u32 a0, u32 a1, u32 a2);  // 0x002b6f28: definition moved into src/anon/unit_002b6f28.cpp
+s32 func_002b6708_6f28(s32, s32, u32, u32, u32) asm("ssl_send_command");
+s32 ssl_iop_voice_transfer(u32 a0, u32 a1, u32 a2);  // 0x002b6f28: definition moved into src/anon/unit_002b6f28.cpp
 
 // ---- 002b70b8
-s32 wt_002b70b8(u32 a0, u32 a1, u32 a2) asm("_Z16wtarget_002b70b8jjjj");
+s32 wt_002b70b8(u32 a0, u32 a1, u32 a2) asm("_Z12ssl_bgm_fadejjjj");
 s32 wt_002b70b8(u32 a0, u32 a1, u32 a2);  // 0x002b70b8: definition moved into src/anon/unit_002b6f28.cpp
 
 // ---- 002b8214

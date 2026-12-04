@@ -18,7 +18,7 @@ s32 YS__OBJ__set_path(u8*, s32, void*);
 V3* YS__OBJ__get_pos(u8*);
 void func_002cbec0(void*, V3*);
 V3 func_002cbed8(void*);
-V3 func_002eaf48(u8*, s32);
+V3 Ts__ACTION_SKATEBOARDEDGE__Start(u8*, s32);
 s32 func_002eaf40(u8*);
 void func_00190128(B3*);
 void func_00190878(B3*, s32, s32);
@@ -41,6 +41,6 @@ static inline __attribute__((always_inline)) f32 vlen(const V3* v) {
 }
 
 V3* func_002cbed8r(V3*, void*) asm("func_002cbed8");
-V3* func_002eaf48r(V3*, u8*, s32) asm("func_002eaf48");
+V3* func_002eaf48r(V3*, u8*, s32) asm("Ts__ACTION_SKATEBOARDEDGE__Start");
 // 002eb1e8: moved to src/anon/unit_002eaf38.cpp
 }

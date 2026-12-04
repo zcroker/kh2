@@ -736,7 +736,7 @@ void ryj__PAX__MANAGER__set_bg_color(O1dfa38*, s32) asm("ryj__PAX__MANAGER__set_
 void ryj__PAX__MANAGER__set_obj_fade(O1dfa38*) asm("ryj__PAX__MANAGER__set_obj_fade");
 void func_001e00b0(O1dfa38*) asm("func_001e00b0");
 void* f1dfa38_pos(H1dfa38*) asm("func_001dc5f8");
-s32 f1dfa38_effect(s32, void*) asm("func_002bc188");
+s32 f1dfa38_effect(s32, void*) asm("sound_create_se_at_pos");
 s32 ryj__PAX__MANAGER__bind_effect_off(O1dfa38*) asm("ryj__PAX__MANAGER__bind_effect_off");
 void ryj__PAX__MANAGER__system_delete(O1dfa38*) asm("ryj__PAX__MANAGER__system_delete");
 /*TARGET 001dfa38*/
@@ -922,8 +922,8 @@ void ryj__PAX__watch(u8* p) {
 namespace n001e00b0 {
 s32 func_001dc790(u32) asm("func_001dc790");
 u32 func_001dc5f8(u32) asm("func_001dc5f8");
-void func_002bc398(u32, u32) asm("func_002bc398");
-void func_002bc3f0(u32) asm("func_002bc3f0");
+void SOUND__setPosSe(u32, u32) asm("SOUND__setPosSe");
+void SOUND__setVolume0(u32) asm("SOUND__setVolume0");
 s32 ryj__EFFECT__is_draw(u8* p) asm("ryj__EFFECT__is_draw");
 /*TARGET 001e00b0*/
 // 0x001dcc60: definition moved into src/anon/unit_001dbfd8.cpp
@@ -934,10 +934,10 @@ void func_001e00b0(u8* p) asm("func_001e00b0");
 void func_001e00b0(u8* p) {
     if (*(s32*)(p + 84) < 0) return;
     if (!func_001dc790(*(u32*)(p + 64)) && ryj__EFFECT__is_draw(*(u8**)(p + 64))) {
-        func_002bc398(*(u32*)(p + 84), func_001dc5f8(*(u32*)(p + 64)));
+        SOUND__setPosSe(*(u32*)(p + 84), func_001dc5f8(*(u32*)(p + 64)));
         return;
     }
-    func_002bc3f0(*(u32*)(p + 84));
+    SOUND__setVolume0(*(u32*)(p + 84));
 }
 }  // namespace n001e00b0
 

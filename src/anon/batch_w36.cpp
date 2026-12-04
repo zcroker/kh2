@@ -207,7 +207,7 @@ void func_00192e50(u32, u32, u32, u32);
 struct Ent32 { u32 w[8]; };
 struct Stack1e2a5f8 { Ent32 e[32]; s32 free[32]; s32 n; };
 extern Stack1e2a5f8 D_01e2a5f8;
-void func_002bac78(Ent32*, u32, u32, u32, u32, u32, u32);
+void transfer_enqueue(Ent32*, u32, u32, u32, u32, u32, u32);
 void YS__MOTION__start_2(u8*, u32, f32, f32);
 void func_002c5f78(u8*);
 u8* func_001c3748(u32, u8*);

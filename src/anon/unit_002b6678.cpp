@@ -10,9 +10,9 @@ struct E64 { u32 used; u8 pad[60]; };
 extern E64 D_01e22080[512] asm("D_01e22080");
 /*TARGET 002b6678*/
 // Returns the index of the first free 64-byte slot, or -1.
-s32 func_002b6678(void) asm("func_002b6678");
+s32 ssl_find_free_command_slot(void) asm("ssl_find_free_command_slot");
 // Returns the index of the first free 64-byte slot, or -1.
-s32 func_002b6678(void) {
+s32 ssl_find_free_command_slot(void) {
     func_003058a0(0);
     for (s32 i = 0; i < 512; i++) {
         if (D_01e22080[i].used == 0) return i;
@@ -26,7 +26,7 @@ s32 func_002b6678(void) {
 // two short .sdata strings are addressed from $gp. A -G0 unit reaches them through a $gp register variable.
 namespace n002b6708 {
 extern "C" {
-s32 func_002b6678(void);
+s32 ssl_find_free_command_slot(void);
 void FlushCache(s32);
 s32 sceSifDmaStat(s32);
 void func_002fdfc8(const char*, ...);
@@ -47,14 +47,14 @@ extern u8 D_01e2a080[] asm("D_01e2a080");
 extern u8 D_01e2a3c0[] asm("D_01e2a3c0");
 
 // Copies n int arguments into a free 64-byte command slot and DMAs it to the IOP; returns the slot.
-s32 func_002b6708(s32 n, ...) asm("func_002b6708");
-s32 func_002b6708(s32 n, ...) {
+s32 ssl_send_command(s32 n, ...) asm("ssl_send_command");
+s32 ssl_send_command(s32 n, ...) {
     register s32* gp asm("$28");
     va_list ap;
     s32 i;
     s32 r;
     s32 id;
-    id = func_002b6678();
+    id = ssl_find_free_command_slot();
     if (id < 0) return -1;
     va_start(ap, n);
     for (i = 0; i < n; i++) {
@@ -80,8 +80,8 @@ s32 func_002b6708(s32 n, ...) {
 }
 
 // Binds the sound RPC server and exchanges the buffer addresses with the IOP.
-s32 func_002b691c(u32 a0) asm("_Z16u_call4_002b691cjjjj");
-s32 func_002b691c(u32 a0) {
+s32 SslInit(u32 a0) asm("_Z7SslInitjjjj");
+s32 SslInit(u32 a0) {
     register s32* gp asm("$28");
     s32 cnt;
     s32 r;
@@ -119,45 +119,45 @@ u32 func_002b6ab8() { return 0; }
 
 // 002b6adc (was src/anon/batch_w210_O0.cpp)
 namespace n002b6adc {
-u32 func_002b6708(u32, u32, u32, u32) asm("func_002b6708");
+u32 ssl_send_command(u32, u32, u32, u32) asm("ssl_send_command");
 /*TARGET 002b6adc*/
-u32 func_002b6adc(u32 a, u32 b) asm("func_002b6adc");
-u32 func_002b6adc(u32 a, u32 b) { return func_002b6708(3, 6, b, a); }
+u32 ssl_clear_bank(u32 a, u32 b) asm("ssl_clear_bank");
+u32 ssl_clear_bank(u32 a, u32 b) { return ssl_send_command(3, 6, b, a); }
 }  // namespace n002b6adc
 
 // 002b6b24 (was src/anon/batch_w37_O0.cpp)
 namespace n002b6b24 {
-s32 func_002b6708(s32, s32, u32, u32, u32, u32, u32) asm("func_002b6708");
+s32 ssl_send_command(s32, s32, u32, u32, u32, u32, u32) asm("ssl_send_command");
 /*TARGET 002b6b24*/
 s32 func_002b6b24(u32 a, u32 b, u32 c, u32 d, u32 e) asm("func_002b6b24");
 s32 func_002b6b24(u32 a, u32 b, u32 c, u32 d, u32 e) {
-    return func_002b6708(6, 7, a, b, c, d, e);
+    return ssl_send_command(6, 7, a, b, c, d, e);
 }
 }  // namespace n002b6b24
 
 // 002b6b84 (was src/anon/batch_w208_O0.cpp)
 namespace n002b6b84 {
-extern void* func_002b6708(int, int, void*) asm("func_002b6708");
+extern void* ssl_send_command(int, int, void*) asm("ssl_send_command");
 void* func_002b6b84(void*) asm("_Z13func_002b6b84Pv");
 /*TARGET 002b6b84*/
 void* func_002b6b84(void* a) asm("_Z13func_002b6b84Pv");
-void* func_002b6b84(void* a) { return func_002b6708(2, 8, a); }
+void* func_002b6b84(void* a) { return ssl_send_command(2, 8, a); }
 }  // namespace n002b6b84
 
 // 002b6bc4 (was src/anon/batch_w206_O0.cpp)
 namespace n002b6bc4 {
-s32 func_002b6708(s32, s32, s32) asm("func_002b6708");
+s32 ssl_send_command(s32, s32, s32) asm("ssl_send_command");
 /*TARGET 002b6bc4*/
 s32 func_002b6bc4(s32 a) asm("func_002b6bc4");
-s32 func_002b6bc4(s32 a) { return func_002b6708(2, 9, a); }
+s32 func_002b6bc4(s32 a) { return ssl_send_command(2, 9, a); }
 }  // namespace n002b6bc4
 
 // 002b6c04 (was src/anon/batch_w208_O0.cpp)
 namespace n002b6c04 {
-extern void* func_002b6708(int, int, void*) asm("func_002b6708");
+extern void* ssl_send_command(int, int, void*) asm("ssl_send_command");
 /*TARGET 002b6c04*/
 void* func_002b6c04(void* a) asm("func_002b6c04");
-void* func_002b6c04(void* a) { return func_002b6708(2, 10, a); }
+void* func_002b6c04(void* a) { return ssl_send_command(2, 10, a); }
 }  // namespace n002b6c04
 
 // 002b6c44, 002b6d34, 002b6e24 (were whole asm: src/anon/asm_002b6c44.s, asm_002b6d34.s, asm_002b6e24.s)
@@ -168,11 +168,11 @@ void* func_002b6c04(void* a) { return func_002b6708(2, 10, a); }
 namespace n002b6c44 {
 extern "C" void func_002fdfc8(const char*, ...);
 extern s32 D_0032b920 asm("D_0032b920");
-s32 func_002b6708(s32, ...) asm("func_002b6708");
+s32 ssl_send_command(s32, ...) asm("ssl_send_command");
 void func_002b6550(char*, s32) asm("func_002b6550");
-void func_002b6adc(s32, u32) asm("func_002b6adc");
-void w_002b7078(u32) asm("_Z16wtarget_002b7078jjjj");
-void func_002b72e4(u32, s32, s32) asm("func_002b72e4");
+void ssl_clear_bank(s32, u32) asm("ssl_clear_bank");
+void w_002b7078(u32) asm("_Z12ssl_bgm_stopjjjj");
+void ssl_se_stop(u32, s32, s32) asm("ssl_se_stop");
 struct Hd { char a; char b; };
 
 #define DATA_ERROR(msg, s) \
@@ -185,21 +185,21 @@ struct Hd { char a; char b; };
         { register char* p asm("$4"); p = gp - 7472; reset: func_002fdfc8(p); } \
     }
 
-s32 func_002b6c44(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_002b6c44jjjj");
-s32 func_002b6c44(u32 a0, u32 a1, u32 a2, u32 a3) {
+s32 ssl_wave_transfer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17ssl_wave_transferjjjj");
+s32 ssl_wave_transfer(u32 a0, u32 a1, u32 a2, u32 a3) {
     char* s;
     s = (char*)a1;
     if (((Hd*)s)->a != 'W' || ((Hd*)s)->b != 'D') {
         DATA_ERROR("sound wave data error !!\n", a1)
         return 0;
     } else {
-        func_002b6adc(0, a0);
-        return func_002b6708(5, 11, a0, a1, a2, a3);
+        ssl_clear_bank(0, a0);
+        return ssl_send_command(5, 11, a0, a1, a2, a3);
     }
 }
 
-s32 func_002b6d34(u32 a0, u32 a1, u32 a2) asm("_Z13func_002b6d34Pv");
-s32 func_002b6d34(u32 a0, u32 a1, u32 a2) {
+s32 ssl_bgm_transfer(u32 a0, u32 a1, u32 a2) asm("_Z16ssl_bgm_transferPv");
+s32 ssl_bgm_transfer(u32 a0, u32 a1, u32 a2) {
     char* s;
     s = (char*)a1;
     if (((Hd*)s)->a != 'B' || ((Hd*)s)->b != 'G') {
@@ -207,22 +207,22 @@ s32 func_002b6d34(u32 a0, u32 a1, u32 a2) {
         return 0;
     } else {
         w_002b7078(a0);
-        func_002b6adc(1, a0);
-        return func_002b6708(4, 12, a0, a1, a2);
+        ssl_clear_bank(1, a0);
+        return ssl_send_command(4, 12, a0, a1, a2);
     }
 }
 
-s32 func_002b6e24(s32 a0, u32 a1, u32 a2) asm("func_002b6e24");
-s32 func_002b6e24(s32 a0, u32 a1, u32 a2) {
+s32 ssl_se_transfer(s32 a0, u32 a1, u32 a2) asm("ssl_se_transfer");
+s32 ssl_se_transfer(s32 a0, u32 a1, u32 a2) {
     char* s;
     s = (char*)a1;
     if (((Hd*)s)->a != 'S' || ((Hd*)s)->b != 'e') {
         DATA_ERROR("sound se data error !!\n", a1)
         return 0;
     } else {
-        if (a0 >= 0) func_002b72e4(a0, -1, -1);
-        func_002b6adc(2, a0);
-        return func_002b6708(4, 13, a0, a1, a2);
+        if (a0 >= 0) ssl_se_stop(a0, -1, -1);
+        ssl_clear_bank(2, a0);
+        return ssl_send_command(4, 13, a0, a1, a2);
     }
 }
 #undef DATA_ERROR

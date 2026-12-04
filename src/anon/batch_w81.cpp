@@ -269,7 +269,7 @@ void YI__MCARD__Sync(u32);
 s32 func_00233e60(void);
 void func_00287c30(void);
 void func_00287d20(u32);
-void func_002b5188(u8*, u32);
+void Tz__CmSLBase__SetupList(u8*, u32);
 void func_00287cc0(u32);
 void Tz__MCard__SetFreeSize(u32);  // global_store_half2
 void Tz__MCard__SetSizeFullInfo(void);
@@ -363,20 +363,20 @@ void func_002be190(u8* o, s32 idx, u32* list, s32 n);  // 0x002be190: definition
 
 // --- 002d0c28
 void func_001dc818(u32);
-void func_002cf280(u8*, u32, u32);
+void Ti__LFlag__set(u8*, u32, u32);
 s32 func_002cf270(u8*, u32);
 void func_002cf2b0(u8*, u32);
 void Ti__MGObj__hibernate(u8*);
-void func_002d0c28(u8* o);  // 0x002d0c28: definition moved into src/anon/unit_002cf260.cpp
+void Ti__MGObj__hibernate_req(u8* o);  // 0x002d0c28: definition moved into src/anon/unit_002cf260.cpp
 
 // --- 002d1f88: push the inverse of the node's (orthonormal) matrix
 u8* kn__getCamera(u32);  // buffer_get_by_index
-void func_002d1f88(u8* o);  // 0x002d1f88: definition moved into src/anon/unit_002cf260.cpp
+void Ti__MGOarashi__task_update_camera(u8* o);  // 0x002d1f88: definition moved into src/anon/unit_002cf260.cpp
 
 // --- 002e2570: copy the matrix, then fade value 260 up/down towards its limit
 extern f32 D_00349e10;
 s32 func_00197920(u8*);
-void wtarget_002e2570(u8* o, u32, u32, u32) asm("_Z16wtarget_002e2570jjjj");
+void Ti__MG_EHSidecar__post_exec(u8* o, u32, u32, u32) asm("_Z27Ti__MG_EHSidecar__post_execjjjj");
 // 002e2570: moved to src/anon/unit_002e1908.cpp
 
 // --- 002f1670: progress value for the current fade state

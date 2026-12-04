@@ -1,11 +1,11 @@
 #include "../common/types.h"
 extern "C" {
 struct Snd9b8 { u8 pad[0x10]; s32 f10; s32 f14; s32 f18; u8 pad1[8]; u32 f24; u8 pad2[4]; s16 f2c; u8 pad3[2]; u8 b30; u8 b31; };
-void func_002b726c(s32, s32, s32, s32, s32);
-void wt72e4(u32, u32, u32) asm("_Z16wtarget_002b72e4jjjj");
+void ssl_se_play(s32, s32, s32, s32, s32);
+void wt72e4(u32, u32, u32) asm("_Z11ssl_se_stopjjjj");
 void func_002b7334(s32, s32, s32, s32, s32);
 void func_002b73ac(s32, s32, s32, s32, s32);
-s32 func_002bb510(Snd9b8*);
+s32 se3d_node_is_playing(Snd9b8*);
 void func_002bb5f8(Snd9b8*);
 s32 func_002bb8b0(Snd9b8*);
 void func_002bb950(Snd9b8*);

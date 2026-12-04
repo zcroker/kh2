@@ -2,8 +2,8 @@
 
 extern "C" {
 
-u32 func_002b6708(u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_002b6708_5(u32, u32, u32, u32, u32) asm("func_002b6708");
+u32 ssl_send_command(u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
+u32 func_002b6708_5(u32, u32, u32, u32, u32) asm("ssl_send_command");
 
 // Forward the eight caller arguments to the dispatcher with fixed ids 9/43.
 u32 func_002b7db4(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h);  // 0x002b7db4: definition moved into src/anon/unit_002b6f28.cpp

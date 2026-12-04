@@ -13,7 +13,7 @@ void YS__HISTORY__next(Cache1832* c, s32 range);  // 0x001955a8: definition move
 u8* CreateTask1832(s32, s32, void (*)(void*)) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 Heap1832* GetAllocator1832(void) asm("_ZN4AREA12GetAllocatorEv");
 void func_002e92e8(void*);
-void func_002e9338(void*);
+void Ts__ExecAllFlareFinalizer(void*);
 void func_002e93a0(FlareItem1832*);
 extern u8* D_003633c8;
 extern FlarePool1832* D_01e2bfa0;

@@ -218,10 +218,10 @@ void func_0031a260(void*, s32);
 u8* func_002bc158_0(void) asm("SOUND__allocSe");
 u8* func_002bc158_1(u32) asm("SOUND__allocSe");
 void func_002bb1c8(void*, u32, u32);
-void func_002bb310(void*, u32, u32, u32);
-u32 func_002bc188(u32 a, u32 b);  // 0x002bc188: definition moved into src/anon/unit_002bb8b0.cpp
+void SE3D__playPolygonSe(void*, u32, u32, u32);
+u32 sound_create_se_at_pos(u32 a, u32 b);  // 0x002bc188: definition moved into src/anon/unit_002bb8b0.cpp
 
-u32 func_002bc2e8(u32 a, u32 b, u32 c);  // 0x002bc2e8: definition moved into src/anon/unit_002bb8b0.cpp
+u32 SOUND__createPolygonSe(u32 a, u32 b, u32 c);  // 0x002bc2e8: definition moved into src/anon/unit_002bb8b0.cpp
 
 void func_001dc978(void*, f32);
 void* ryj__PAX__start(u32, u32, s32, s32, s32, void*);  // scan_list_by_half

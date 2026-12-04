@@ -7,16 +7,16 @@ struct SeInfo { s16 f0, f2, f4, f6, f8, f10; s16 r[6]; };
 
 extern "C" {
 SeInfo* func_001aec40(...);
-u32 func_002ba0b0(s32);
-u32 func_002ba0f8(s32);
-void func_002ba3e8(u32, u32, u32, u32, u32, s32*, u32, u32);
-void func_002ba3b8(u32, u32, u32, u32, u32, u32, u32);
+u32 sound_get_seb_filename(s32);
+u32 sound_get_wave_filename(s32);
+void sound_set_se_impl(u32, u32, u32, u32, u32, s32*, u32, u32);
+void SOUND__setSe(u32, u32, u32, u32, u32, u32, u32);
 void func_002ba5d0(u32, u32);
-void func_002ba7c8(u32);
+void sound_wait_transfer(u32);
 void func_002b9ab8(s32);
-void func_002b9ed0(void);
-void func_002ba040(void);
-u32 func_002bc288(u32, u32);
+void SOUND__worldInit(void);
+void SOUND__bgSeClear(void);
+u32 SOUND__createBgLoopSe(u32, u32);
 void YS__FILE__ReadBack(u32, u32, u32, u32);
 s32 YS__CACHE_BUFF__IsFlushing(void);
 void* func_00170b30(u32);
@@ -61,26 +61,26 @@ void func_001363a0(u32 p) {
     if (v->f6 == D_003b8b20.f6 && v->f4 == D_003b8b20.f4) return;
     if (v->f6 == -1) return;
     if (v->f4 == -1) return;
-    u32 h0 = func_002ba0b0(v->f6);
+    u32 h0 = sound_get_seb_filename(v->f6);
     u32 d0 = dk::BGSE::alloc((char*)h0, sz[0]);
     dk__BGSE__readFileThread(p, h0, d0);
-    u32 h1 = func_002ba0f8(v->f4);
+    u32 h1 = sound_get_wave_filename(v->f4);
     u32 d1 = dk::BGSE::alloc((char*)h1, sz[1]);
     dk__BGSE__readFileThread(p, h1, d1);
-    func_002ba3e8(20, d0, sz[0], d1, sz[1], &D_003b8b38, 0, 0);
-    func_002ba7c8(p);
+    sound_set_se_impl(20, d0, sz[0], d1, sz[1], &D_003b8b38, 0, 0);
+    sound_wait_transfer(p);
     dk::BGSE::free((void*)d1);
     dk::BGSE::free((void*)d0);
 }
 
 void func_001364b8(u32 p, s32 id, u32 slot) {
     u32 size;
-    u32 h = func_002ba0b0(id);
+    u32 h = sound_get_seb_filename(id);
     u32 d = dk::BGSE::alloc((char*)h, size);
     if (size != 0) {
         dk__BGSE__readFileThread(p, h, d);
-        func_002ba3b8(slot, d, size, 0, 0, 0, 0);
-        func_002ba7c8(p);
+        SOUND__setSe(slot, d, size, 0, 0, 0, 0);
+        sound_wait_transfer(p);
     }
     dk::BGSE::free((void*)d);
 }
@@ -88,13 +88,13 @@ void func_001364b8(u32 p, s32 id, u32 slot) {
 void func_00136560(u32 self) {
     SeInfo* v = func_001aec40(self);
     if (v->r[0] != D_003b8b20.r[0]) {
-        u32 a = func_002ba0f8(v->r[0]);
+        u32 a = sound_get_wave_filename(v->r[0]);
         u32 n;
         u32 b = dk::BGSE::alloc((char*)a, n);
         if (n) {
             dk__BGSE__readFileThread(self, a, b);
             func_002ba5d0(b, n);
-            func_002ba7c8(self);
+            sound_wait_transfer(self);
         }
         dk::BGSE::free((void*)b);
     }
@@ -115,7 +115,7 @@ void dk__BGSE__areaRead(u32 a) {
         func_001369d0();
         func_001369f0();
         D_00347d20 = D_0032bae0;
-        func_002b9ed0();
+        SOUND__worldInit();
     }
     func_00136a60();
     func_001363a0(a);
@@ -152,7 +152,7 @@ void dk__BGSE__playBackGroundSe(void) {
     else if (p->f8 == D_003b8b20.f8 && p->f4 == D_003b8b20.f4 && p->f6 == D_003b8b20.f6) {}
     else {
         func_00136840();
-        D_00347d24 = func_002bc288(func_00136778(p->f6, p->f8), D_003b8b38);
+        D_00347d24 = SOUND__createBgLoopSe(func_00136778(p->f6, p->f8), D_003b8b38);
     }
     D_003b8b20 = *p;
 }
@@ -201,6 +201,6 @@ void dk::BGSE::clearOff() { D_00347d28 = 0; }
 
 extern "C" void func_00136a60(void) {
     if (D_00347d28 != 1) return;
-    func_002ba040();
+    SOUND__bgSeClear();
     dk::BGSE::clearOff();
 }

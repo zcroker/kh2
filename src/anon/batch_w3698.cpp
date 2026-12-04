@@ -40,7 +40,7 @@ void func_002b4ee0(void);
 s32 func_002b4fb8(void);
 s32 func_002b4ff8(void);
 void func_002b5108(s32, s32);
-void func_002b5188(void*, s32);
+void Tz__CmSLBase__SetupList(void*, s32);
 void func_002b5af0(void);
 extern u8 D_00373110;
 extern s8 D_0035f0b3;

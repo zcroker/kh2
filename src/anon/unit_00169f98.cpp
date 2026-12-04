@@ -1869,7 +1869,7 @@ s32 func_001849b8(u8*) asm("func_001849b8");
 T16c168* func_001aec40() asm("func_001aec40");
 s32 func_0016a070_x8187(u8*) asm("func_0016a070");
 void* func_0016c028_x8188(u8*) asm("YS__OBJ__get_pos");
-void func_002bc188(s32, void*) asm("func_002bc188");
+void sound_create_se_at_pos(s32, void*) asm("sound_create_se_at_pos");
 /*TARGET 0016c168*/
 void func_0016c168(u8* obj, s32 n) asm("func_0016c168");
 void func_0016c168(u8* obj, s32 n) {
@@ -1901,7 +1901,7 @@ void func_0016c168(u8* obj, s32 n) {
     } else if (n == 13) {
         n = (obj[2044]++ & 1) + 13;
     }
-    func_002bc188(v * 1000 + id * 16 + n, func_0016c028_x8188(obj));
+    sound_create_se_at_pos(v * 1000 + id * 16 + n, func_0016c028_x8188(obj));
 }
 }  // namespace n0016c168
 

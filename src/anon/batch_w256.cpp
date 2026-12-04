@@ -46,9 +46,9 @@ s32 isattach_w256(void*) asm("_ZN2YS3OBJ9is_attachEv");
 void addcount_w256(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
 R2d* fmat_w256(H2d*) asm("_ZN2kn7FMatrixaSERKS0_");
 void f17f488_w256(void*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
-void func_002db210(void*);
-void func_002dbd30(void*, f32);
-void func_002da120(A2d* a);  // 0x002da120: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGHachimitsuGopher__separate(void*);
+void Ti__MGHachimitsuPo__separate(void*, f32);
+void Ti__MGHachimitsuPlayer__damage(A2d* a);  // 0x002da120: definition moved into src/anon/unit_002da040.cpp
 
 
 void func_00239700(void*);

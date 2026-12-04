@@ -19,7 +19,7 @@ namespace n002e5f70 {
 // 0x002dc788: definition moved into src/anon/unit_002da040.cpp
 
 void func_00108398(void*) asm("func_00108398");
-// 0x2e5f28 (gap): twin of func_002e5f70 below (C2/C1 pair)
+// 0x2e5f28 (gap): twin of Ti__Tim2__Tim2 below (C2/C1 pair)
 extern "C" void func_002e5f28(u8* p) {
     func_00108398(p + 16);
     func_00108398(p + 288);
@@ -31,9 +31,9 @@ extern "C" void func_002e5f28(u8* p) {
 }
 /*TARGET 002e5f70*/
 // clear_quads_set_flags
-void func_002e5f70(u8* p) asm("func_002e5f70");
+void Ti__Tim2__Tim2(u8* p) asm("Ti__Tim2__Tim2");
 // clear_quads_set_flags
-void func_002e5f70(u8* p) {
+void Ti__Tim2__Tim2(u8* p) {
     func_00108398(p + 16);  // clear_quads_set_flags
     func_00108398(p + 288);  // clear_quads_set_flags
     *(u32*)(p + 544) = 0;
@@ -51,8 +51,8 @@ struct P18 { u8 pad[5]; u8 type; };
 struct W18 { u8 pad[0x90]; u64 a[16]; u8 pad2[0x1a0 - 0x110]; u64 b[16]; u8 pad3[0x220 - 0x220]; P18* src; H18* hdr; u8* p2; u8* p3; };
 static inline u32 al18(u32 x, u32 a) { u32 m = x % a; return m ? x + (a - m) : x; }
 /*TARGET 002e5fb8*/
-void func_002e5fb8(W18* w, P18* s) asm("func_002e5fb8");
-void func_002e5fb8(W18* w, P18* s) {
+void Ti__Tim2__init(W18* w, P18* s) asm("Ti__Tim2__init");
+void Ti__Tim2__init(W18* w, P18* s) {
     w->src = s;
 u8 t = s->type; u32 a = 16; if (t) { a = t == 1 ? 128 : 0; asm("" : : "r"(t)); }
     u32 p = (u32)s + 16;
@@ -221,8 +221,8 @@ s32 Afp::getCount(void* p) {
 // 002e64b8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002e64b8 {
 /*TARGET 002e64b8*/
-u32 func_002e64b8(s32 a0, u32 a1) asm("_Z13func_002e64b8ij");
-u32 func_002e64b8(s32 a0, u32 a1) {  // list_advance_count
+u32 Ti__Afp__getData(s32 a0, u32 a1) asm("_Z16Ti__Afp__getDataij");
+u32 Ti__Afp__getData(s32 a0, u32 a1) {  // list_advance_count
     u32 v0 = a1 + 16;
     if (a0 > 0) {
         do {
@@ -624,7 +624,7 @@ void func_002e70b0(u8* o) {
 // 002e7108 (was src/anon/batch_w50.cpp)
 namespace n002e7108 {
 struct List64 { u32 f0; u8* arr; s32 n; };
-u32 func_002e64b8(s32, u32) asm("func_002e64b8");
+u32 Ti__Afp__getData(s32, u32) asm("Ti__Afp__getData");
 // list_advance_count
 void Ti__Afp__Data__calc_matrix(u32, u8*, f32) asm("Ti__Afp__Data__calc_matrix");
 /*TARGET 002e7108*/
@@ -637,7 +637,7 @@ void func_002e7108(List64* l, f32 x) {
     s32 n = l->n;
     for (s32 i = 0; i < n; i++) {
         u8* e = l->arr + i * 64;
-        Ti__Afp__Data__calc_matrix(func_002e64b8(i, l->f0), e, x);
+        Ti__Afp__Data__calc_matrix(Ti__Afp__getData(i, l->f0), e, x);
     }
 }
 }  // namespace n002e7108
@@ -652,7 +652,7 @@ u8* gap_002e7190(List64* l, s32 i) { return l->arr + i * 64; }
 // 002e71a0 (was src/anon/batch_w94.cpp)
 namespace n002e71a0 {
 u32 func_002e64e8(u8, u8, u32) asm("func_002e64e8");
-u8* func_002e64b8(u32, u32) asm("func_002e64b8");
+u8* Ti__Afp__getData(u32, u32) asm("Ti__Afp__getData");
 struct Skel2e7 {
     u32 id;
     u8* mats;
@@ -680,12 +680,12 @@ f32* ctarget_002e71a0(u32 out_, u32 skel_, u32 a, u32 b) {
     f32* out = (f32*)out_;
     Skel2e7* sk = (Skel2e7*)skel_;
     u32 i = func_002e64e8(a, b, sk->id);
-    u8* bone = func_002e64b8(i, sk->id);  // list_advance_count
+    u8* bone = Ti__Afp__getData(i, sk->id);  // list_advance_count
     mcopy4(out, sk->mats + i * 64);
     u32 p;
     while ((p = bone[2]) < 255) {
         f32 tmp[16] __attribute__((aligned(16)));
-        bone = func_002e64b8(p, sk->id);  // list_advance_count
+        bone = Ti__Afp__getData(p, sk->id);  // list_advance_count
         mmul(tmp, sk->mats + p * 64, out);
         if (out != tmp) mcopy4(out, tmp);
     }
@@ -709,21 +709,21 @@ void func_002e7308(void* self) {}
 // 002e7310 (was src/anon/tiny.cpp)
 namespace n002e7310 {
 // to_16a950
-void func_002e7458(void*) asm("_Z13func_002e7458Pv");
+void Ti__IntervalVoice__stop(void*) asm("_Z23Ti__IntervalVoice__stopPv");
 /*TARGET 002e7310*/
 // 0x002dabd0: definition moved into src/anon/unit_002da040.cpp
 void func_002e7310(BD_VALUE* bd) asm("_Z13func_002e7310P8BD_VALUE");
 // 0x002dabd0: definition moved into src/anon/unit_002da040.cpp
-void func_002e7310(BD_VALUE* bd) { func_002e7458(bd); }
+void func_002e7310(BD_VALUE* bd) { Ti__IntervalVoice__stop(bd); }
 }  // namespace n002e7310
 
 // 002e7328 (was src/anon/tiny.cpp)
 namespace n002e7328 {
 // to_16a950
-void func_002e7458(void*) asm("_Z13func_002e7458Pv");
+void Ti__IntervalVoice__stop(void*) asm("_Z23Ti__IntervalVoice__stopPv");
 /*TARGET 002e7328*/
 void func_002e7328(BD_VALUE* bd) asm("_Z13func_002e7328P8BD_VALUE");
-void func_002e7328(BD_VALUE* bd) { func_002e7458(bd); }
+void func_002e7328(BD_VALUE* bd) { Ti__IntervalVoice__stop(bd); }
 }  // namespace n002e7328
 
 // 002e7340 (was src/anon/batch_w1762_nsa.cpp)
@@ -733,8 +733,8 @@ struct List1762 { Node1762* head; Node1762* tail; };
 extern List1762 D_01e2bf00 asm("D_01e2bf00");
 void func_002e73a8(Node1762*) asm("func_002e73a8");
 /*TARGET 002e7340*/
-void func_002e7340(Node1762* n, s32 a, s32 b, u8* p, f32 x, f32 y) asm("func_002e7340");
-void func_002e7340(Node1762* n, s32 a, s32 b, u8* p, f32 x, f32 y) {
+void Ti__IntervalVoice__start(Node1762* n, s32 a, s32 b, u8* p, f32 x, f32 y) asm("Ti__IntervalVoice__start");
+void Ti__IntervalVoice__start(Node1762* n, s32 a, s32 b, u8* p, f32 x, f32 y) {
     n->a = a;
     n->p = p + 1;
     n->b = b - 1;
@@ -800,9 +800,9 @@ static inline bool has23(N23* x) {
     while ((n = Next23(n))) if (n == x) return true;
     return false;
 }
-void f_002e7458(N23* n) asm("_Z13func_002e7458Pv");
+void f_002e7458(N23* n) asm("_Z23Ti__IntervalVoice__stopPv");
 /*TARGET 002e7458*/
-void f_002e7458(N23* n) asm("_Z13func_002e7458Pv");
+void f_002e7458(N23* n) asm("_Z23Ti__IntervalVoice__stopPv");
 void f_002e7458(N23* n) {
     N23* prev;
     if (!has23(n)) return;
@@ -825,8 +825,8 @@ namespace n002e7500 {
 struct Pair { u32 a, b; };
 extern Pair D_01e2bf00 asm("D_01e2bf00");
 /*TARGET 002e7500*/
-void func_002e7500(void) asm("func_002e7500");
-void func_002e7500(void) {
+void Ti__IntervalVoice__clear_all(void) asm("Ti__IntervalVoice__clear_all");
+void Ti__IntervalVoice__clear_all(void) {
     D_01e2bf00.a = 0;
     D_01e2bf00.b = 0;
 }
@@ -860,9 +860,9 @@ s32 func_001064a8(s32) asm("func_001064a8");
 typedef void (*Fn84)(u8*, s32, s32);
 /*TARGET 002e7568*/
 // 002e7568: with probability x pick a random entry of the table and apply it
-s32 func_002e7568(u8* obj, s32 n, u8* tbl, f32 x) asm("func_002e7568");
+s32 Ti__play_voice_rand(u8* obj, s32 n, u8* tbl, f32 x) asm("Ti__play_voice_rand");
 // 002e7568: with probability x pick a random entry of the table and apply it
-s32 func_002e7568(u8* obj, s32 n, u8* tbl, f32 x)
+s32 Ti__play_voice_rand(u8* obj, s32 n, u8* tbl, f32 x)
 {
     s32 m = n - 1;
     if (x < 1.0f && x < func_00106558(1.0f)) return -1;

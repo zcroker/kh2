@@ -4,7 +4,7 @@ extern "C" {
 s32 func_0016a060(void *);
 s32 func_0019c768(void *);
 void *YS__OBJ__Each(void *);
-void func_002cf280(void *, s32, s32);
+void Ti__LFlag__set(void *, s32, s32);
 
 void Ti__MGJump__start_special_mode(W1794_S0 *arg0, s32 arg1);  // 0x002dd530: definition moved into src/anon/unit_002da040.cpp
 }

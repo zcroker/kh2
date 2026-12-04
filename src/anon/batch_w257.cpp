@@ -37,14 +37,14 @@ void YS__STDOBJ___OVR_post_exec(u8*);
 s32 func_001c0cd8(u8*);
 void func_0016b070(u8*, f32*);
 void func_0016ace0(u8*, f32*);
-s32 func_002d8d68(u8*, u8*, u8*, u8*);
+s32 Ti__MGHachimitsu__check_collision(u8*, u8*, u8*, u8*);
 u8* func_002d73f0(u8*);
 void func_001d86a0(s32, s32);
 union UF { f32 f; s32 i; u8 c; };
-void func_002dbb88(u8* a0);  // 0x002dbb88: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGHachimitsuPo___OVR_post_exec(u8* a0);  // 0x002dbb88: definition moved into src/anon/unit_002da040.cpp
 extern u8* D_0035f610;
 u8* func_00294000(s32);
-s32 func_002abf40(s32, s32);
+s32 Tz__JmNewInfo__GetStoryWorldIdx(s32, s32);
 static inline s32 tst_002abff0(s32 a0, s32 b) {
     u32* p = (u32*)(D_0035f610 + a0 * 4) + 43; return (p[(u32)b >> 5] & (1 << (b & 31))) != 0;
 }

@@ -140,8 +140,8 @@ extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f210 asm("D_0035f210");
 extern s32 D_0035f200 asm("D_0035f200");
-void func_002aed60(void) asm("func_002aed60");
-void func_002aed60(void) {
+void Tz__JmPuzzle__SetupTop(void) asm("Tz__JmPuzzle__SetupTop");
+void Tz__JmPuzzle__SetupTop(void) {
     s16 arr[2][4];
     s32 a, b, i, j, n, sz, off, r, c;
     Tz__UnitLoad__Exit();
@@ -198,18 +198,18 @@ namespace n002af010 {
 s32 func_00287bc0() asm("func_00287bc0");
 void Tz__JmPuzzle__CtrlTop() asm("Tz__JmPuzzle__CtrlTop");
 void Tz__JmPuzzle__CtrlSel() asm("Tz__JmPuzzle__CtrlSel");
-void func_002afe18() asm("func_002afe18");
+void Tz__JmPuzzle__CtrlGame() asm("Tz__JmPuzzle__CtrlGame");
 void Tz__JmPuzzle__CtrlTutorial() asm("Tz__JmPuzzle__CtrlTutorial");
-void func_002b14f0() asm("func_002b14f0");
+void Tz__JmPuzzle__CtrlItemGet() asm("Tz__JmPuzzle__CtrlItemGet");
 void Tz__JmTreasure__CtrlPieceInfo() asm("Tz__JmTreasure__CtrlPieceInfo");
-void func_002af010(void) asm("func_002af010");
-void func_002af010(void) {
+void Tz__JmPuzzle__Control(void) asm("Tz__JmPuzzle__Control");
+void Tz__JmPuzzle__Control(void) {
     switch (func_00287bc0()) {
     case 27: Tz__JmPuzzle__CtrlTop(); return;
     case 28: Tz__JmPuzzle__CtrlSel(); return;
-    case 29: func_002afe18(); return;
+    case 29: Tz__JmPuzzle__CtrlGame(); return;
     case 30: case 31: Tz__JmPuzzle__CtrlTutorial(); return;
-    case 32: func_002b14f0(); return;
+    case 32: Tz__JmPuzzle__CtrlItemGet(); return;
     case 33: Tz__JmTreasure__CtrlPieceInfo(); return;
     }
 }
@@ -255,9 +255,9 @@ void Tz__JmCollection__Setup(void) asm("Tz__JmCollection__Setup");
 void Tz__JmTreasure__SetupPieceInfo(void) asm("Tz__JmTreasure__SetupPieceInfo");
 void func_002aece8(void) asm("func_002aece8");
 void func_002aecf0(s32) asm("func_002aecf0");
-void func_002af418(void) asm("func_002af418");
-void func_002b01d8(void) asm("func_002b01d8");
-void func_002b3b78(void) asm("func_002b3b78");
+void Tz__JmPuzzle__SetupSel(void) asm("Tz__JmPuzzle__SetupSel");
+void Tz__JmPuzzle__SetupTutorial(void) asm("Tz__JmPuzzle__SetupTutorial");
+void Tz__JmPuzzle__SelCheck(void) asm("Tz__JmPuzzle__SelCheck");
 extern s32 D_0035f200 asm("D_0035f200");
 struct S374cb0 { s16 a; s16 b; };
 extern S374cb0 D_00374cb0[] asm("D_00374cb0");
@@ -292,8 +292,8 @@ void Tz__JmPuzzle__CtrlTop(void)
             Tz__JmCollection__Setup();
             return;
         case 33: Tz__JmTreasure__SetupPieceInfo(); return;
-        case 31: func_002b01d8(); return;
-        case 28: func_002af418(); return;
+        case 31: Tz__JmPuzzle__SetupTutorial(); return;
+        case 28: Tz__JmPuzzle__SetupSel(); return;
         }
         return;
     }
@@ -302,7 +302,7 @@ void Tz__JmPuzzle__CtrlTop(void)
         Tz__Jiminy__SetLoopMainFrame();
     }
     if (st == 0 && func_00276398()) func_00287c90(1);
-    if (func_00242848(Tz__MenuBase__PadSE(sel, func_00289310(D_0035f200), 1, (s32)func_002b3b78, 1)) == 0) {
+    if (func_00242848(Tz__MenuBase__PadSE(sel, func_00289310(D_0035f200), 1, (s32)Tz__JmPuzzle__SelCheck, 1)) == 0) {
         switch (sel) {
         case -1: break;
         case -4: {

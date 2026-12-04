@@ -41,7 +41,7 @@ void Tz__CmConfig__UpdateList(void*);
 void func_0027d540(void);
 void Tz__CmConfig__UpdateActive(void);
 void func_0027d810(s32);
-void func_002b6adc(s32, u32);
+void ssl_clear_bank(s32, u32);
 void func_002b6ab8(void);
 u8 func_00325320(void*, void*);
 void func_002cff98(void*);
@@ -175,7 +175,7 @@ void func_002ddb80(void** p);  // 0x002ddb80: definition moved into src/anon/uni
 
 // 002e2dd8: moved to src/anon/unit_002e2d18.cpp
 
-void func_002eaaf0(void* p);  // 002eaaf0: moved to src/anon/unit_002eaa68.cpp
+void Ts__ACTION_DICE__jump_height(void* p);  // 002eaaf0: moved to src/anon/unit_002eaa68.cpp
 
 void ScisSpriteMessage_draw(u8* self);  // 0x0031c068: definition moved into src/anon/unit_0031b9e0.cpp
 

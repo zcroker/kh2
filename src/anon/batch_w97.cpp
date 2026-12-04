@@ -276,7 +276,7 @@ void func_0014aa80(u32, s32, s32);
 s32 kn__getCameraMulti(void);
 void func_001618f0(void);
 void func_001623b0(void);
-void func_002bbe80(void);
+void SOUND__muteBgSeOff(void);
 s32 func_0022bd90(void);
 void SOUND__silentBgSeOff(void);
 void func_00224b08(u32);
@@ -394,7 +394,7 @@ struct Rec2d4 { u32 a; Quad2d4 b; };
 struct Src2d4 { u32 f0; Rec2d4 r; };
 struct Obj2d4 { u8 pad[1344]; Vq pos; u8 pad1360[2548 - 1360]; Rec2d4 r; u8 pad2568[3104 - 2568]; Vq dir; };
 Vq YS__TARGET__get_pos(const void*);  // vec4_from_arg
-Vq func_002d4f60(Obj2d4* o);  // 0x002d4f60: definition moved into src/anon/unit_002d4548.cpp
+Vq Ti__MGOarashiPlayer__get_attack_dir(Obj2d4* o);  // 0x002d4f60: definition moved into src/anon/unit_002d4548.cpp
 
 // ---- 002da3d8
 struct Range2da { u8 pad[12]; f32 near; f32 far; };

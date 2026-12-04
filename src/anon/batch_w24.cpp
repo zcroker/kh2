@@ -157,11 +157,11 @@ void func_002bce10(void*, s32);  // find_entry12_set_flag
 void func_002b9b78(void);  // 0x002b9b78: definition moved into src/anon/unit_002b9ab8.cpp
 
 void func_00102448(u32, s32);
-void func_002ba7c8(u32 a);  // 0x002ba7c8: definition moved into src/anon/unit_002b9ab8.cpp
+void sound_wait_transfer(u32 a);  // 0x002ba7c8: definition moved into src/anon/unit_002b9ab8.cpp
 
 void func_002baa60(u8*);
 u32* bar_find_nth(u32, s32, u32);  // entry_array_find_nth
-void func_002baa08(u32, u32, s32, s32);
+void SOUND__voicePlay(u32, u32, s32, s32);
 void func_002be568(u8* p, u32 x);  // 0x002be568: definition moved into src/anon/unit_002be020.cpp
 
 // dk::WM_TOTAL_INFO::fadeout
@@ -176,7 +176,7 @@ f32* func_002d6e08(f32* p, u32, u8* q);  // 0x002d6e08: definition moved into sr
 void func_002cfeb0(u8*, u32, s32, u32);  // obj_init_field1416_bit800
 u8 func_002e7308(u8*);
 extern void* D_00362908[];
-s32 func_002db858(u8* p, u32 a, u32 b);  // 0x002db858: definition moved into src/anon/unit_002da040.cpp
+s32 Ti__MGHachimitsuPo__MGHachimitsuPo(u8* p, u32 a, u32 b);  // 0x002db858: definition moved into src/anon/unit_002da040.cpp
 
 void func_00195858(u8*, s32);
 void func_002ece98(u32, u8* o);  // 0x002ece98: definition moved into src/anon/unit_002ecdb0.cpp

@@ -55,8 +55,8 @@ V2cbf70 func_002cb938(Path2cbf70*, f32);
 V2cbf70 func_002cd910(Path2cbf70*, f32);
 f32 func_002ce598(Path2cbf70*, V2cbf70*);
 void func_002cb800(Path2cbf70*, V2cbf70*);
-void func_002ce6b8(Path2cbf70*, V2cbf70*, f32);
+void Ti__Path__reset_current(Path2cbf70*, V2cbf70*, f32);
 f32 fabsf(f32);
 
-s32 func_002cbf70(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist);  // 0x002cbf70: definition moved into src/taito/path.cpp
+s32 Ti__Path__get_next_pos(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist);  // 0x002cbf70: definition moved into src/taito/path.cpp
 }

@@ -14,5 +14,5 @@ static inline LNode* nextB(LNode* n) { return !n ? D_01e2aa88.head : n->next2; }
 
 
 
-void func_002bbf98(void);  // 0x002bbf98: definition moved into src/anon/unit_002bb8b0.cpp
+void SOUND__calcSe3D(void);  // 0x002bbf98: definition moved into src/anon/unit_002bb8b0.cpp
 }

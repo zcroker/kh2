@@ -33,5 +33,5 @@ extern s32 D_0035f14c;
 extern s32 D_0035f148;
 extern s32 D_0035f210;
 extern s32 D_0035f200;
-void func_002aed60(void);  // 0x002aed60: definition moved into src/anon/unit_002aeba0.cpp
+void Tz__JmPuzzle__SetupTop(void);  // 0x002aed60: definition moved into src/anon/unit_002aeba0.cpp
 }

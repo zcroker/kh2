@@ -35,7 +35,7 @@ u8* func_00167f18(u32);
 void func_00138d48(void*);
 void func_001395f8(void*);
 void func_00170950(u32);
-u32 func_002bc0f0(s32);
+u32 sound_alloc_se_node(s32);
 void* func_001050d8(u32);
 void Ti__MG_ALEscape__MG_ALEscape(void*, u32);
 void YS__MOTION__cont_push(u32, u32, u32, f32, f32);
@@ -146,10 +146,10 @@ void func_0028d708(void* p);  // 0028d708: moved to src/anon/unit_0028c878.cpp
 
 u32 SOUND__allocSe(s32 a);  // 0x002bc158: definition moved into src/anon/unit_002bb8b0.cpp
 
-void func_002e0bb0(u32 a);  // 0x002e0bb0: definition moved into src/anon/unit_002de3c8.cpp
+void Ti__MG_ALEscape__init(u32 a);  // 0x002e0bb0: definition moved into src/anon/unit_002de3c8.cpp
 
 struct Flags2e9fb8 { u32 lo : 16; u32 flag : 1; u32 hi : 15; };
-void func_002e9fb8(u8* p, u8 b);  // 002e9fb8: moved to src/anon/unit_002e9a00.cpp
+void Ts__TARGET_SEARCHER__set_check_hide_from_friend(u8* p, u8 b);  // 002e9fb8: moved to src/anon/unit_002e9a00.cpp
 
 // 002f0a38: moved to src/naka/libkn/trapfunctions.cpp
 

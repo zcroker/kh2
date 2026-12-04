@@ -20,7 +20,7 @@ union BD_VALUE
 };
 s32 func_002a9d68() asm("_ZN2Tz9JmNewInfo7GetSramEv");
 s32 func_00294000(s32) asm("_ZN2Tz6JmInfo7GetDataEi");
-u32 func_002aa5b8(s32, s32);
+u32 Tz__JmNewInfo__GetAlbumWorldIdx(s32, s32);
 extern s32 D_0035f610;
 s32 func_002aa788(s32 a, s32 id);  // 0x002aa788: definition moved into src/anon/unit_002a99c8.cpp
 

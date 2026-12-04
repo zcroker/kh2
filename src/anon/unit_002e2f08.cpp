@@ -80,12 +80,12 @@ static inline V2e2f08 Mul2e2f08(const f32* m, const V2e2f08& v)
     return r;
 }
 V2e2f08 func_00184540__2e2f08(u32, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
-f32* func_002e2930__2e2f08(u32) asm("func_002e2930");
+f32* Ti__MG_EHSidecar__camera_matrix__2e2f08(u32) asm("Ti__MG_EHSidecar__camera_matrix");
 extern u32 D_00361f60__2e2f08 asm("D_00361f60");
 extern "C" V2e2f08 func_002e2f08(u32 self, u32 a)
 {
     V2e2f08 v = func_00184540__2e2f08(a, 0.8f, 0.8f);
-    f32* m = func_002e2930__2e2f08(D_00361f60__2e2f08);
+    f32* m = Ti__MG_EHSidecar__camera_matrix__2e2f08(D_00361f60__2e2f08);
     v.w = 0.0f;
     v = Mul2e2f08(m, v);
     return v;
@@ -133,17 +133,17 @@ extern W1618MG* D_00361f60 asm("D_00361f60");
 extern f32 D_00362e78 asm("D_00362e78");
 s32 W1618_IsExec(void) asm("_ZN2YS5EVENT6IsExecEv");
 s32 W1618_be_ready(void) asm("_ZN2Ti8MiniGame8be_readyEv");
-W1618M4* func_002e2930(W1618MG*) asm("func_002e2930");
-W1618M4* func_002e2920(W1618MG*) asm("func_002e2920");
+W1618M4* Ti__MG_EHSidecar__camera_matrix(W1618MG*) asm("Ti__MG_EHSidecar__camera_matrix");
+W1618M4* Ti__MG_EHSidecar__pre_camera_matrix(W1618MG*) asm("Ti__MG_EHSidecar__pre_camera_matrix");
 W1618V4* YS__OBJ__get_pos(W1618Ob*) asm("YS__OBJ__get_pos");
 void W1618_set_pos(W1618Ob*, const W1618V4&) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void W1618_set_dir(W1618Ob*, const W1618V4&) asm("_ZN2YS3OBJ7set_dirERKN2kn7FVectorE");
-extern "C" void func_002e2f90(u32 self, W1618Ob* o) {
+extern "C" void Ti__ACTION_EH_SIDECAR__control(u32 self, W1618Ob* o) {
     if (W1618_IsExec()) return;
     W1618MG* mg = D_00361f60;
     if (!W1618_be_ready()) return;
-    W1618M4 a(*func_002e2930(mg));
-    W1618M4 b(*func_002e2920(mg));
+    W1618M4 a(*Ti__MG_EHSidecar__camera_matrix(mg));
+    W1618M4 b(*Ti__MG_EHSidecar__pre_camera_matrix(mg));
     b.invOrtho();
     W1618V4 p = b * *YS__OBJ__get_pos(o);
     p.z = D_00362e78;
@@ -166,7 +166,7 @@ s32 func_002ceb28(u32, u8*) asm("func_002ceb28");
 extern void* D_0034e948 asm("D_0034e948");
 void func_0016ace0(u8*, Vec4*) asm("func_0016ace0");
 void func_0016aeb8(u8*, f32) asm("func_0016aeb8");
-extern "C" void func_002e31f0(u32 a, u8* b) {
+extern "C" void Ti__ACTION_EH_SIDECAR_MACHINE__control(u32 a, u8* b) {
     if (!func_002ceb28(a, b)) return;
     func_0016ace0(b, YS__OBJ__get_pos(D_0034e948));
     func_0016aeb8(b, 3.1415927f);
@@ -211,7 +211,7 @@ Hd2e32c0* find_2e32c0(u8* p, u32 c0, u32 c1) {
 namespace n2e3318 {
 struct It8 { u16 key; u16 pad; u32 val; };
 struct Hd8 { u8 c0; u8 c1; u16 n:16; It8 it[1]; };
-extern "C" s32 func_002e3318(u8* p, u32* out, s32 max, u32 key, u32 c0, u32 c1) {
+extern "C" s32 Ti__MGUnitSeq__find_unit(u8* p, u32* out, s32 max, u32 key, u32 c0, u32 c1) {
     s32 n = 0;
     if (*(s32*)(p + 8) == 0) return 0;
     Hd8* h = (Hd8*)(p + 16);
@@ -230,10 +230,10 @@ extern "C" s32 func_002e3318(u8* p, u32* out, s32 max, u32 key, u32 c0, u32 c1) 
 
 // ---- 2e33d8
 s32 wtarget_002e3418(u8*, u32, u32, u32) asm("_Z16wtarget_002e3418jjjj");
-extern "C" s32 func_002e33d8(u8* p, u32 a, u32 b) {
+extern "C" s32 Ti__MGUnitSeq__find_loop_end(u8* p, u32 a, u32 b) {
     return wtarget_002e3418(p, a, 1, b);
 }
-extern "C" s32 func_002e33f8(u8* p, u32 a, u32 b) {
+extern "C" s32 Ti__MGUnitSeq__find_return_end(u8* p, u32 a, u32 b) {
     return wtarget_002e3418(p, a, 2, b);
 }
 
@@ -270,13 +270,13 @@ struct Ref2e34b0 {
 };
 Ref2e34b0::Ref2e34b0() { v = 0; }
 void Ref2e34b0::set(s32 x) { v = x; }
-extern "C" u32 func_002e34c8(u8** p) {
+extern "C" u32 Ti__MapPathOpt__get_course_count(u8** p) {
     return *(u32*)(*p + 8);
 }
 
 // ---- 2e34d8 (src/anon/batch_w14.cpp)
 namespace n2e34d8 {
-extern "C" u8* func_002e34d8(u8** p, s32 n) {  // list_walk_stride12
+extern "C" u8* Ti__MapPathOpt__get_course_info(u8** p, s32 n) {  // list_walk_stride12
     u8* q = *p;
     q += 16;
     if (n > 0) do {
@@ -326,13 +326,13 @@ FV2e3 func_002cba88(void*, FV2e3*, const FV2e3&, f32, f32);
 void func_002cbd08(void*, f32);
 void func_002cbec0(void*, FV2e3*);
 FV2e3 func_002cbed8(void*);
-FV2e3 func_002cbf08(void*);
+FV2e3 Ti__Path__get_current_dir(void*);
 void Ti__Path__reset_leave_way(void*, void*, void*);
 void func_002cd260(void*);
 void Ti__Path__reset_active_path(void*, void*, s32);
 void func_002e2d50(void);
 void Ti__MG_EHSidecar__PlayPath(s32, s32);
-s32 func_002e2dd8(void);
+s32 Ti__MG_EHSidecar__IsPointMoving(void);
 }
 s32 NPC_is_rtn_change_dir(void*) asm("_ZN2YS3NPC17is_rtn_change_dirEv");
 void MG_MoveToBeforePoint(void) asm("_ZN2Ti12MG_EHSidecar17MoveToBeforePointEv");
@@ -405,7 +405,7 @@ static void trap_2e3770(BD_VALUE* bd) {
 
 }  // namespace Ti
 
-extern "C" void func_002e37c0(BD_VALUE* bd) {
+extern "C" void Ti__trap_get_rtn_action_dir(BD_VALUE* bd) {
     s_vec = YS__NPC__get_rtn_action_dir(TOBJ(bd));
     bd[0].p = &s_vec;
 }
@@ -454,7 +454,7 @@ void trap_reset_path_current_pointer(BD_VALUE* bd) {
 
 }  // namespace Ti
 
-extern "C" void func_002e3a18(BD_VALUE* bd) {
+extern "C" void Ti__trap_get_path_current_pos(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (o && PATH(o)) {
         s_vec = func_002cbed8(PATH(o));
@@ -462,10 +462,10 @@ extern "C" void func_002e3a18(BD_VALUE* bd) {
     }
 }
 
-extern "C" void func_002e3a78(BD_VALUE* bd) {
+extern "C" void Ti__trap_get_path_current_dir(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (o && PATH(o)) {
-        s_vec = func_002cbf08(PATH(o));
+        s_vec = Ti__Path__get_current_dir(PATH(o));
         bd[0].p = &s_vec;
     }
 }
@@ -508,7 +508,7 @@ void trap_clear_active_path(BD_VALUE* bd) {
 
 }  // namespace Ti
 
-extern "C" void func_002e3c28(BD_VALUE* bd) {
+extern "C" void Ti__trap_reset_leave_way(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     void* t = *(void**)((u8*)bd[1].p + 4);
     if (o && PATH(o) && t)
@@ -531,7 +531,7 @@ void trap_set_rtn_time_param(BD_VALUE* bd) {
 
 }  // namespace Ti
 
-extern "C" void func_002e3ce8(BD_VALUE* bd) {
+extern "C" void Ti__trap_get_path_first_point_pos(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (o && PATH(o)) {
         s_vec = *func_002cb8b8(PATH(o));
@@ -539,7 +539,7 @@ extern "C" void func_002e3ce8(BD_VALUE* bd) {
     }
 }
 
-extern "C" void func_002e3d48(BD_VALUE* bd) {
+extern "C" void Ti__trap_get_path_last_point_pos(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (o && PATH(o)) {
         s_vec = *func_002cb8e0(PATH(o));
@@ -574,7 +574,7 @@ static void trap_2e3e68(BD_VALUE* bd) {
 }
 
 static void trap_2e3e80(BD_VALUE* bd) {
-    bd[0].i = func_002e2dd8();
+    bd[0].i = Ti__MG_EHSidecar__IsPointMoving();
 }
 
 void trap_eh22_path_get_point(BD_VALUE* bd) {
@@ -597,7 +597,7 @@ Ti::TRAP D_00362f48[35] = {
     { Ti::trap_2e3540, 0x40000002 },
     { Ti::trap_2e3750, 1 },
     { Ti::trap_2e3770, 0x40000001 },
-    { func_002e37c0, 0x40000001 },
+    { Ti__trap_get_rtn_action_dir, 0x40000001 },
     { Ti::trap_is_rtn_change_dir, 0x40000001 },
     { Ti::trap_create_active_path, 2 },
     { Ti::trap_2e38b8, 0x40000003 },
@@ -607,13 +607,13 @@ Ti::TRAP D_00362f48[35] = {
     { Ti::trap_set_path_target_point, 2 },
     { func_002e3b88, 0x40000002 },
     { Ti::trap_clear_active_path, 1 },
-    { func_002e3c28, 2 },
+    { Ti__trap_reset_leave_way, 2 },
     { Ti::trap_check_rtn_option_flag, 0x40000002 },
     { Ti::trap_reset_path_current_pointer, 1 },
-    { func_002e3a18, 0x40000001 },
-    { func_002e3a78, 0x40000001 },
-    { func_002e3ce8, 0x40000001 },
-    { func_002e3d48, 0x40000001 },
+    { Ti__trap_get_path_current_pos, 0x40000001 },
+    { Ti__trap_get_path_current_dir, 0x40000001 },
+    { Ti__trap_get_path_first_point_pos, 0x40000001 },
+    { Ti__trap_get_path_last_point_pos, 0x40000001 },
     { Ti::trap_set_path_by_id, 0x40000002 },
     { Ti::trap_set_path_by_group, 0x40000002 },
     { func_002e35e8, 0x40000003 },

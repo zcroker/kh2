@@ -312,7 +312,7 @@ void func_00105110(void*);
 void* YS__UNIT_GROUP__get_path(void*, u32);
 void* YS__UNIT__GetPath(u32);
 HasF4* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
-void* func_002cd018(U1_Eff*, void*, HasF4*, f32);
+void* Ti__Path__Create(U1_Eff*, void*, HasF4*, f32);
 s32 func_001d96e8(s32, s32);
 void YS__MESSAGE__Sprintf(char*, const char*, s32);
 void func_00192e50(u32, char*, u32, char*, char*, char*, char*, char*, char*);
@@ -376,7 +376,7 @@ U18_Evt* YS__TREASURE__TABLE__Each(U18_Evt*);
 U18_EvtInfo* YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 s32 func_002a43b0(U18_Evt*);
 void func_00139510(void*);
-s32 func_002bb510(U20_Fade*);
+s32 se3d_node_is_playing(U20_Fade*);
 void func_002bb5f8(U20_Fade*);
 void func_002bb8b0(U20_Fade*);
 void func_002b9728(u32, u32, s32, s32);
@@ -392,7 +392,7 @@ s32 func_00197920(U23_W80Obj*);
 void func_002e1440(U23_W80Obj*, U23_W80Vec*, U23_W80Vec*, U23_W80Vec*);
 U23_W80Vec* w80_pos_vec(void*) asm("YS__OBJ__get_pos");
 U23_AiParam* func_002d73f0(U23_Ai*);
-s32 func_002ceef8(U23_Ai*, U23_AiTgt*);
+s32 Ti__MiniGame__obj_is_visible_2(U23_Ai*, U23_AiTgt*);
 U24_W80Eff* YS__SIZEBLOCK__alloc(U24_W80Heap*, u32, void*);  // record_index_calc
 void func_002ed8a0(void);
 void func_002ed558(U24_W80Eff*, U24_W80Own*, u32, u32, void (*)(void));
@@ -486,10 +486,10 @@ s32 func_0027ed48(s32 key);  // 0x0027ed48: definition moved into src/anon/unit_
 s32 func_00283ab8(s32 type);  // 0x00283ab8: definition moved into src/anon/unit_00282c68.cpp
 
 
-void func_002ad878(void);  // 0x002ad878: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmComplete__CheckMiniGame(void);  // 0x002ad878: definition moved into src/anon/unit_002a99c8.cpp
 
 
-void func_002adbd0(void);  // 0x002adbd0: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmComplete__CheckNavi(void);  // 0x002adbd0: definition moved into src/anon/unit_002a99c8.cpp
 
 
 void func_002b2c80(void);  // 0x002b2c80: definition moved into src/anon/unit_002b2a18.cpp

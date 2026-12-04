@@ -170,7 +170,7 @@ s32 func_001c0cd8(u8*);
 void func_001dc818(u32);
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
 extern u8 D_00362d20[];
-u32 func_002e64b8(s32, u32);  // list_advance_count
+u32 Ti__Afp__getData(s32, u32);  // list_advance_count
 void Ti__Afp__Data__calc_matrix(u32, u8*, f32);
 extern u8* D_01e2bfa0;
 

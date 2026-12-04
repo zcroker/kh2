@@ -439,35 +439,35 @@ void YS__MISSION__OptionRead(s32 a) {
 
 // 001d7218 (from src/anon/batch_wcx2.cpp)
 namespace n001d7218 {
-void func_002d1270(s32, s32) asm("func_002d1270");
+void Ti__MGOarashi__init(s32, s32) asm("Ti__MGOarashi__init");
 void func_002d6f28(s32, s32) asm("func_002d6f28");
-void func_002dc278(s32, s32) asm("func_002dc278");
+void Ti__MGJump__init(s32, s32) asm("Ti__MGJump__init");
 void func_002bea88(void) asm("func_002bea88");
 void YS__LIGHTCYCLE__Init(void) asm("YS__LIGHTCYCLE__Init");
-void func_002e0bb0(s32) asm("func_002e0bb0");
-void func_002e1f40(s32) asm("func_002e1f40");
+void Ti__MG_ALEscape__init(s32) asm("Ti__MG_ALEscape__init");
+void Ti__MG_EHSidecar__init(s32) asm("Ti__MG_EHSidecar__init");
 void YS__MISSION__OptionStart(s32 k) asm("YS__MISSION__OptionStart");
 void YS__MISSION__OptionStart(s32 k)
 {
     switch (k) {
-    case 3: func_002d1270(1, 0); break;
+    case 3: Ti__MGOarashi__init(1, 0); break;
     case 4: func_002d6f28(1, 0); break;
-    case 5: func_002dc278(1, 0); break;
+    case 5: Ti__MGJump__init(1, 0); break;
     case 12: func_002bea88(); break;
     case 50:
     case 51:
     case 52: YS__LIGHTCYCLE__Init(); break;
-    case 58: func_002d1270(0, 0); break;
+    case 58: Ti__MGOarashi__init(0, 0); break;
     case 59: func_002d6f28(0, 0); break;
-    case 60: func_002dc278(0, 0); break;
-    case 226: func_002e0bb0(0); break;
-    case 255: func_002d1270(2, 0); break;
+    case 60: Ti__MGJump__init(0, 0); break;
+    case 226: Ti__MG_ALEscape__init(0); break;
+    case 255: Ti__MGOarashi__init(2, 0); break;
     case 256: func_002d6f28(2, 0); break;
-    case 257: func_002dc278(2, 0); break;
+    case 257: Ti__MGJump__init(2, 0); break;
     case 271:
-    case 310: func_002e1f40(0); break;
-    case 349: func_002dc278(2, 0); break;
-    case 367: func_002e0bb0(0); break;
+    case 310: Ti__MG_EHSidecar__init(0); break;
+    case 349: Ti__MGJump__init(2, 0); break;
+    case 367: Ti__MG_ALEscape__init(0); break;
     }
 }
 } // n001d7218

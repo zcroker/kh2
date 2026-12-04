@@ -29,7 +29,7 @@ struct P137180
 };
 extern P137180 D_00347d30[2];
 extern u8 D_00347d54;
-void func_002ba2b0(s32, s32);
+void SOUND__bgmFadeOut(s32, s32);
 void func_00136b78(s32, s32);
 // 00137180: moved to src/harata/libdk/bgm.cpp
 

@@ -61,7 +61,7 @@ void heco_pop_cursor_pos(void);
 s32 func_002891e8(void*);
 s32 func_002469a0(s32);
 s16* func_002468a0(s32);
-void func_002b4070(void*, s32, u8*, u8*, u8*, u8*, u8*, u8*, u8*, s32, Ent36*, s32, s32);
+void Tz__SmHelpMsg__Create(void*, s32, u8*, u8*, u8*, u8*, u8*, u8*, u8*, s32, Ent36*, s32, s32);
 s32 func_00246a08(void);
 void func_0028af40(void*, s32);
 void func_0028d980_b(u8*, s32, s32, s32, u8*, s32, s32, s32, s32) asm("func_0028d980");

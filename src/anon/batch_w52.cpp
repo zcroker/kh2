@@ -198,7 +198,7 @@ void func_00138c10(u8*, s16);
 void func_00290438(u8* p);  // 00290438: moved to src/anon/unit_0028f1e0.cpp
 
 u8* func_002a9d68(u32, u32);
-u32 func_002aa5b8(u32, u32);
+u32 Tz__JmNewInfo__GetAlbumWorldIdx(u32, u32);
 // Sets bit `bit` in row a of the bitmap at +68.
 void func_002aa8e0(s32 a, u32 b);  // 0x002aa8e0: definition moved into src/anon/unit_002a99c8.cpp
 
@@ -216,10 +216,10 @@ void func_002c1cb0(u8* c, s32 mode);  // 0x002c1cb0: definition moved into src/a
 // Wraps an angle into [-pi, pi].
 f32 func_002d0e10(f32 a);  // 0x002d0e10: definition moved into src/anon/unit_002cf260.cpp
 
-void func_002e7458(u8*);
-void func_002e7568(u8*, u32, u8*, f32);
+void Ti__IntervalVoice__stop(u8*);
+void Ti__play_voice_rand(u8*, u32, u8*, f32);
 extern u8 D_00362190[];
-void func_002d4868(u8* p);  // 0x002d4868: definition moved into src/anon/unit_002d4548.cpp
+void Ti__MGOarashiPiglet__game_end(u8* p);  // 0x002d4868: definition moved into src/anon/unit_002d4548.cpp
 
 void Ti__ACTION_PO_JUMP__on_land(u8*, u32);
 u8* func_002dc7c8(u32);

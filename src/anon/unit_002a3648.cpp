@@ -186,7 +186,7 @@ s32 func_002a4430(void) asm("func_002a4430");
 s32 func_002a43f0(void) asm("func_002a43f0");
 void func_002ac8e0(s32) asm("func_002ac8e0");
 void func_002ab728(s32) asm("func_002ab728");
-void func_002abac8(s32) asm("func_002abac8");
+void Tz__JmNewInfo__SetNaviFlg(s32) asm("Tz__JmNewInfo__SetNaviFlg");
 void Tz__JmTreasure__UpdateList(void) asm("Tz__JmTreasure__UpdateList");
 extern u8* D_0035f5e4 asm("D_0035f5e4");
 struct W78Slot8 { u8 a, b, on, done; u8 pad[4]; };
@@ -209,7 +209,7 @@ void Tz__JmTreasure__UpdateNewMark(void) {
     } else {
         W78Slot8* e = (W78Slot8*)(id * 8 + (u32)D_0035f5e4 + 4096);
         if (e->on && !e->done) {
-            func_002abac8(id);
+            Tz__JmNewInfo__SetNaviFlg(id);
             ((W78Slot8*)(id * 8 + (u32)D_0035f5e4 + 4096))->done = 1;
         }
     }

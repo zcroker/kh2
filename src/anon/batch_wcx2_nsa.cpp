@@ -112,7 +112,7 @@ Ent2d1550* bar_find_nth(s32, s32, s32);
 Cfg2d1550* g2d1550_config(G2d1550*) asm("_ZN2Ti9MGOarashi6configEv");
 void YS__PRIZEEFFECT_PO__set_get_param(f32, f32);
 void g2d1550_getCount(s32) asm("_ZN2Ti3Afp8getCountEPv");
-s32 func_002e64b8(s32, s32);
+s32 Ti__Afp__getData(s32, s32);
 s32 g2d1550_getFieldMode(void) asm("_Z12getFieldModev");
 void Ti__Afp__Data__calc_matrix(f32, s32, M2d1550*);
 void kn__pushCameraNumber(s32);
@@ -125,8 +125,8 @@ void Ti__MGOarashi__MGOarashi(G2d1550* g, s32 id, s32 arg);  // 0x002d1550: defi
 struct Afp2d1908 { u8 pad[4]; s32 frames; };
 extern f32 D_00349e10;
 void g2d1908_exec(void) asm("_ZN2Ti8MiniGame4execEv");
-void func_002cf998(void);
-void g2d1908_002cfb30(void) asm("func_002cfb30");
+void Ti__MGObj__exec_prepare(void);
+void g2d1908_002cfb30(void) asm("Ti__MGObj__exec_appear");
 void* g2d1908_00106a18(s32) asm("kn__getProjection");
 void g2d1908_00106de8(void*, s32, f32) asm("kn__Projection__setFOV");
 void g2d1908_00106c08(void*) asm("kn__Projection__calcMatrix");
@@ -232,7 +232,7 @@ extern void* D_00361f60;
 extern V2d3b78 D_0034eef0;
 void Ti__MGOarashiGimObj__exec_damage_self(O2d3b78*, Hit2d3b78*);
 void* o2d3b78_current(void) asm("_ZN2Ti8MGPlayer7currentEv");
-s32 func_002d5c40(void*);
+s32 Ti__MGOarashiPlayer__get_current_attack_type(void*);
 void YS__PIERROT__damage_se(O2d3b78*, Hit2d3b78*);
 void* o2d3b78_start_effect(O2d3b78*, s32, s32, s32) asm("_ZN2YS3OBJ12start_effectEiii");
 V2d3b78* o2d3b78_effect_pos(void*) asm("_ZN3ryj6EFFECT3posEv");
@@ -247,7 +247,7 @@ V2d3b78 o2d3b78_0016bda8(O2d3b78*) asm("_Z23YS__OBJ__get_target_posjjjj");
 void YS__MOTION__start_2(void*, s32, f32, f32);
 void o2d3b78_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 f32 fabsf(f32);
-void func_002d3b78(O2d3b78* o, Hit2d3b78* h);  // 0x002d3b78: definition moved into src/anon/unit_002d2498.cpp
+void Ti__MGOarashiGimObj___OVR_exec_damage(O2d3b78* o, Hit2d3b78* h);  // 0x002d3b78: definition moved into src/anon/unit_002d2498.cpp
 }
 
 // --------------------
@@ -297,14 +297,14 @@ struct W2d4b40Mtx {
 extern "C" {
 struct O2d4b40 { u8 pad0[2884]; s32 f2884; u8 pad1[3092 - 2888]; void* h3092; void* h3096; void* f3100; u8 pad2[3128 - 3104]; void* f3128; s32 f3132; };
 extern void* D_00361f60;
-void func_002d10a0(O2d4b40*);
+void Ti__MGPlayer___OVR_pre_exec(O2d4b40*);
 W2d4b40Vec* YS__OBJ__get_pos(O2d4b40*);
 W2d4b40Mtx* func_002d1f10(void*);
 W2d4b40Mtx* func_002d1f00(void*);
 void o2d4b40_set_pos(O2d4b40*, W2d4b40Vec*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void* YS__OBJ__SearchByEntry(s32);
 s32 func_002d5588(O2d4b40*);
-s32 func_002d56a0(O2d4b40*);
+s32 Ti__MGOarashiPlayer__is_contact_piglet_ready(O2d4b40*);
 s32 o2d4b40_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
 struct Tgt2d4b40;
 void func_00190128(Tgt2d4b40*);
@@ -316,7 +316,7 @@ struct Tgt2d4b40 {
 void YS__PLAYER_COMMAND__override(s32, s32, s32, Tgt2d4b40*, s32, s32);
 s32 Ti__MGOarashiPlayer__is_combine_ready(O2d4b40*);
 void* Ti__MGOarashi__get_attach_ready_tornado(void*, s32);
-void func_002d4b40(O2d4b40* o);  // 0x002d4b40: definition moved into src/anon/unit_002d4548.cpp
+void Ti__MGOarashiPlayer___OVR_pre_exec(O2d4b40* o);  // 0x002d4b40: definition moved into src/anon/unit_002d4548.cpp
 }
 
 extern "C" {
@@ -389,15 +389,15 @@ s32 func_002d51f0(O2d5200*);
 void YS__MOTION__start_2(void*, s32, f32, f32);
 void o2d5200_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 s32 o2d5200_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
-void func_002d6600(O2d5200*, V2d5200*);
+void Ti__MGOarashiPo__separate(O2d5200*, V2d5200*);
 void* o2d5200_start_effect(O2d5200*, s32, s32, s32) asm("_ZN2YS3OBJ12start_effectEiii");
 V2d5200* o2d5200_effect_pos(void*) asm("_ZN3ryj6EFFECT3posEv");
-void o2d5200_set(void*, u32, s32) asm("_Z16wtarget_002cf280jjjj");
+void o2d5200_set(void*, u32, s32) asm("_Z14Ti__LFlag__setjjjj");
 void Ti__MGOarashiGimObj__force_destroy(O2d5200*);
 Cfg2d5200* o2d5200_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 void o2d5200_00186a90(O2d5200*, V2d5200*, f32) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");
 f32 fabsf(f32);
-void func_002d5200(O2d5200* o, Hit2d5200* h);  // 0x002d5200: definition moved into src/anon/unit_002d4548.cpp
+void Ti__MGOarashiPlayer___OVR_exec_damage(O2d5200* o, Hit2d5200* h);  // 0x002d5200: definition moved into src/anon/unit_002d4548.cpp
 }
 
 extern "C" {
@@ -424,7 +424,7 @@ void o2d9220_texanm_stop(Obj2d9220*, s32) asm("_ZN2YS3OBJ11texanm_stopEi");
 struct Names2d9220 { const char* n[2]; };
 // the {"00", "10"} initialiser table the compiler placed in .rodata
 extern const Names2d9220 D_00375cb0;
-void func_002d9220(O2d9220* o, s32 mode);  // 0x002d9220: definition moved into src/anon/unit_002d6f70.cpp
+void Ti__MGHachimitsu__play_demo(O2d9220* o, s32 mode);  // 0x002d9220: definition moved into src/anon/unit_002d6f70.cpp
 }
 
 // --------------------
@@ -487,14 +487,14 @@ struct O2d9810 {
 };
 extern G2d9810* g2d9810_game asm("D_00361f60");
 extern f32 D_00349e10;
-void o2d9810_002d10a0(O2d9810*) asm("func_002d10a0");
+void o2d9810_002d10a0(O2d9810*) asm("Ti__MGPlayer___OVR_pre_exec");
 void* o2d9810_0016b740(s32) asm("YS__OBJ__SearchByEntry");
 void Ti__MGHachimitsuPo__combine(void*, bool);
 s32 o2d9810_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
 void o2d9810_001c0d38(void*, O2d9810*, s32, s32) asm("_Z15YS__OBJ__attachjjjj");
-s32 func_002da308(O2d9810*);
+s32 Ti__MGHachimitsuPlayer__is_gopher_ready(O2d9810*);
 void* o2d9810_get_gopher(G2d9810*) asm("_ZN2Ti12MGHachimitsu10get_gopherEv");
-s32 func_002da238(O2d9810*);
+s32 Ti__MGHachimitsuPlayer__is_combine_ready(O2d9810*);
 s32 func_002d8898(G2d9810*);
 s32 o2d9810_IsExec(void) asm("_ZN2YS5EVENT6IsExecEv");
 void o2d9810_001bd3e0(s32, s32, s32, Tgt2d9810*, s32, s32) asm("YS__PLAYER_COMMAND__override");
@@ -502,7 +502,7 @@ W2d9810Vec* o2d9810_0016c028(O2d9810*) asm("YS__OBJ__get_pos");
 void o2d9810_0011b6a8(W2d9810Mtx*) asm("fmatrix_set_identity");
 W2d9810Vec* o2d9810_get_xyzrot(O2d9810*) asm("_ZN2YS3OBJ10get_xyzrotEv");
 void o2d9810_rotateXYZ(W2d9810Mtx*, W2d9810Vec*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
-void func_002d9810(O2d9810* o);  // 0x002d9810: definition moved into src/anon/unit_002d96d8.cpp
+void Ti__MGHachimitsuPlayer___OVR_pre_exec(O2d9810* o);  // 0x002d9810: definition moved into src/anon/unit_002d96d8.cpp
 }
 
 // --------------------
@@ -571,7 +571,7 @@ struct O2db210 {
 extern void* g2db210_game asm("D_00361f60");
 extern void* g2db210_player asm("D_0034e948");
 void o2db210_detach(void*) asm("_ZN2YS3OBJ6detachEv");
-void o2db210_set(void*, u32, s32) asm("_Z16wtarget_002cf280jjjj");
+void o2db210_set(void*, u32, s32) asm("_Z14Ti__LFlag__setjjjj");
 s32 o2db210_alive(H2db210*) asm("_Z17YS__OBJ__is_existjjjj");
 s32 o2db210_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
 void o2db210_change(void*, s32, f32, f32) asm("_ZN2YS6MOTION6changeEiff");
@@ -583,7 +583,7 @@ Cfg2db210* o2db210_002d73f0(void*) asm("func_002d73f0");
 f32 cosf(f32);
 f32 sinf(f32);
 void o2db210_002d9208(void*, s32) asm("_Z13func_002d9208Pvi");
-void func_002db210(O2db210* o);  // 0x002db210: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGHachimitsuGopher__separate(O2db210* o);  // 0x002db210: definition moved into src/anon/unit_002da040.cpp
 
 // --------------------
 // 002e0898: jumping object update: sample ground height at three points, wait on the ground, launch, then fall back and land
@@ -618,7 +618,7 @@ extern void* g2e0898_game asm("D_00361f60");
 extern G2e0898* g2e0898_gs asm("D_0034e948");
 extern f32 g2e0898_one asm("D_00349e10");
 void* func_002df140(void);
-f32 func_002e51b0(void*, f32);
+f32 Ti__Cord__get_vertical_pos(void*, f32);
 void func_002e5010(void*, f32, f32);
 f32 fabsf(f32);
 f32 func_002dd250(void*, s32);
@@ -834,12 +834,12 @@ struct O2ebc80 {
 };
 extern s32 D_00363540;
 extern f32 D_01e2c044;
-void func_002eb1e8(O2ebc80*);
-s32 func_002eb3b8(O2ebc80*);
+void Ts__CheckEdge(O2ebc80*);
+s32 Ts__CheckCancel(O2ebc80*);
 void func_002eba30(void*, O2ebc80*);
 void func_002eba78(void*, O2ebc80*);
 void func_002ebac0(void*, O2ebc80*);
-void func_002eb778(O2ebc80*, s32, s32, f32);
+void Ts__skateboard_motion_change(O2ebc80*, s32, s32, f32);
 f32 func_002f8ad0(f32, f32);
 f32 func_0017ce10(f32);
 // 002ebc80: moved to src/anon/unit_002eaf38.cpp
@@ -1057,7 +1057,7 @@ extern s32 D_0035f64c;
 extern s32 D_0035f678;
 extern s32 D_0035f3d4;
 extern O2b5* D_0035f680[4];
-void func_002b6138();
+void Tz__CmSLBase__DrawListMess();
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32);
 s32* func_0023f1b0(s32);
 s32 func_0023c4b8(s32*, s32);
@@ -1068,7 +1068,7 @@ void* func_002891b8(s32, s32);
 void func_001395f8(void*);
 void func_00139620(void*);
 void Tz__Select__SetExOffset(s32, s32, s32, s32);
-void func_002b57e0(void);
+void Tz__CmSLBase__SetupListGra(void);
 O2b5* Tz__MenuItem__start(s32, s32, s32, s32, s32, s32);
 void func_0028dcc0(void*, void*);
 void Tz__Select__SetSelectMax(s32, s32);
@@ -1084,7 +1084,7 @@ void Tz__Select__SetPageMode(s32, s32);
 void func_0028b248(s32, s32);
 void func_00287cc0(s32);
 
-void func_002b5188(s32 arg0, s32 arg1);  // 0x002b5188: definition moved into src/anon/unit_002b3ac8.cpp
+void Tz__CmSLBase__SetupList(s32 arg0, s32 arg1);  // 0x002b5188: definition moved into src/anon/unit_002b3ac8.cpp
 }
 
 struct Obj1db808 { void** vt; };

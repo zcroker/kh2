@@ -162,7 +162,7 @@ void func_0013a8b8(u8*) asm("func_0013a8b8");
 void ryj__EFFECT_DATA__Shift(u8*) asm("ryj__EFFECT_DATA__Shift");
 void func_00127dc8(u8*) asm("func_00127dc8");
 void ryj__PAX__Shift(u8*) asm("ryj__PAX__Shift");
-void func_002bc708(u8*) asm("func_002bc708");
+void SOUND__destroyVsbVoiceBank(u8*) asm("SOUND__destroyVsbVoiceBank");
 /*TARGET 00168d08*/
 // The second argument is the entry's old pointer; the code never reads it but passes it on.
 void bar_rebase(W1831Blk* b, u8* x) asm("bar_rebase");
@@ -200,7 +200,7 @@ void bar_rebase(W1831Blk* b, u8* x) {
             ryj__PAX__Shift(p);
             break;
         case 34:
-            func_002bc708(p);
+            SOUND__destroyVsbVoiceBank(p);
             break;
         }
     }
@@ -215,7 +215,7 @@ struct Rel168eHdr { u32 pad; s32 count; u32 base; u32 pad2; Rel168eEnt e[1]; };
 void func_0011f3b8_x8152(u32) asm("kn__modelDestroy");
 void func_00131f40(u32) asm("func_00131f40");
 void func_00127da0(u32) asm("func_00127da0");
-void func_002bc708(u32) asm("func_002bc708");
+void SOUND__destroyVsbVoiceBank(u32) asm("SOUND__destroyVsbVoiceBank");
 /*TARGET 00168e30*/
 void bar_release(Rel168eHdr* h) asm("bar_release");
 void bar_release(Rel168eHdr* h) {
@@ -239,7 +239,7 @@ void bar_release(Rel168eHdr* h) {
             func_00127da0(p);
             break;
         case 34:
-            func_002bc708(p);
+            SOUND__destroyVsbVoiceBank(p);
             break;
         }
     }

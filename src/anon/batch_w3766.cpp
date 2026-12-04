@@ -20,7 +20,7 @@ void* cbh_find_00170240(u32, s32) asm("_Z16ctarget_00170240jjjj");
 void YS__CACHE_BUFF__remove_header(void*, s32);
 void func_00170188(CHdr*);
 void func_00170178(void);
-s16 func_002ba3b8(s16, s32, s32, s32, s32, void (*)(void), CObj*);
+s16 SOUND__setSe(s16, s32, s32, s32, s32, void (*)(void), CObj*);
 
 // Cache-buffer loader state step: state 1 starts the two streams, state 2 builds one header per entry, then goes to state 3.
 // Partial asm (w3766): the sz/new-header s0 sharing needs h pinned to s0; three one-instruction asms keep the

@@ -166,7 +166,7 @@ void YS__COLLISION__set(Hit*, Obj*, Rgn*);
 Obj* YS__OBJ__Each(Obj*);
 QV* YS__OBJ__get_pos(Obj*);
 s32 func_0018a550(Hit*, Hit*);
-void func_002cf280(LFlag*, u32, u32);
-s32 func_002d8d68(void* self, Obj* obj, Mtx* m2, Mtx* m3);  // 0x002d8d68: definition moved into src/anon/unit_002d6f70.cpp
+void Ti__LFlag__set(LFlag*, u32, u32);
+s32 Ti__MGHachimitsu__check_collision(void* self, Obj* obj, Mtx* m2, Mtx* m3);  // 0x002d8d68: definition moved into src/anon/unit_002d6f70.cpp
 }
 }

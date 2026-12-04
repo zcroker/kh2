@@ -3,7 +3,7 @@
 extern "C" {
 struct w243_L4 { u8 pad[8]; s32 n; };
 w243_L4* func_00294000(s32);
-s32 func_002aa5b8(s32, s32);
+s32 Tz__JmNewInfo__GetAlbumWorldIdx(s32, s32);
 extern u8* D_0035f620;
 
 s32 Tz__JmComplete__isAlbumComp(s32 a);  // 0x002ad4a8: definition moved into src/anon/unit_002a99c8.cpp

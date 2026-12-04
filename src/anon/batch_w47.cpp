@@ -170,7 +170,7 @@ extern u8* D_0035f620;
 s32 func_002adf60(s32 a);  // 0x002adf60: definition moved into src/anon/unit_002a99c8.cpp
 
 void func_002bb100(u8*, s32, s32);  // next_global_id
-void func_002bb5a8(u8*, u32);
+void se3d_node_set_pos(u8*, u32);
 void func_002bb3f0(u8* p, u32 a, u32 b, u32 c, u32 d);  // 0x002bb3f0: definition moved into src/anon/unit_002bb070.cpp
 
 void Ti__MGObj__set_matrix_2(u8*, u8*);
@@ -178,7 +178,7 @@ static inline void mcopy(void* d, void* s) {
     if (d != s) asm volatile("lq $8,0(%1)\n\tlq $9,16(%1)\n\tlq $10,32(%1)\n\tlq $11,48(%1)\n\tsq $8,0(%0)\n\tsq $9,16(%0)\n\tsq $10,32(%0)\n\tsq $11,48(%0)" : : "r"(d), "r"(s) : "$8", "$9", "$10", "$11", "memory");
 }
 // Saves the current matrix (+2848) to +2912, loads m into it, then updates.
-void func_002dc140(u8* p, u8* m);  // 0x002dc140: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGHachimitsuPo__set_matrix(u8* p, u8* m);  // 0x002dc140: definition moved into src/anon/unit_002da040.cpp
 
 s32 func_002ceb28(u32, u8*);
 extern void* D_0034e948;

@@ -167,7 +167,7 @@ extern u32 D_01d48db8[];
 s32 YS__OBJ___OVR_is_control(u8* p);  // 0x001b9c90: definition moved into src/anon/unit_001b9880.cpp
 // ---- 001bf930
 u32 YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
-void func_002bc188(s32, u32);
+void sound_create_se_at_pos(s32, u32);
 void YS__ACTION_PRIZEBOX__land(u32, u8* p);  // 0x001bf930: definition moved into src/anon/unit_001bc568.cpp
 // ---- 001c38c0
 extern f32 D_00349e10;
@@ -235,7 +235,7 @@ extern u32 D_0035ed50;
 void mumi_clear_select_items(void);  // 0x00249098: definition moved into src/anon/unit_00247ff0.cpp
 extern u32 D_0035f64c;
 extern u32 D_0035f650;
-void func_002b6418(void);  // 0x002b6418: definition moved into src/anon/unit_002b60e8.cpp
+void Tz__CmSLBase__DeleteSelectorItem(void);  // 0x002b6418: definition moved into src/anon/unit_002b60e8.cpp
 // ---- 0026e140
 extern u8* D_0035f104;
 extern u32 D_0035f3d4;
@@ -295,10 +295,10 @@ s32 Tz__JmMiniGame__isEnable(s32 a);  // 0x002a8870: definition moved into src/a
 // ---- 002d56a0
 u8* func_0016bc20p(u32, s32, s32) asm("YS__OBJ__search_collision");
 Vq* func_0016c028v(u32) asm("YS__OBJ__get_pos");
-s32 func_002d56a0(u8* p);  // 0x002d56a0: definition moved into src/anon/unit_002d4548.cpp
+s32 Ti__MGOarashiPlayer__is_contact_piglet_ready(u8* p);  // 0x002d56a0: definition moved into src/anon/unit_002d4548.cpp
 // ---- 002e7e58
 void func_0016bd60(u8*, s32);
-void func_002e7e58(u8** p);  // 0x002e7e58: definition moved into src/anon/unit_002e7b10.cpp
+void Ts__trap_obj_tt_ball_blow(u8** p);  // 0x002e7e58: definition moved into src/anon/unit_002e7b10.cpp
 
 }
 

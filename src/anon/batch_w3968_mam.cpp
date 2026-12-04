@@ -27,7 +27,7 @@ s32 func_002892f8(void*);
 void func_00138c68(u8*, s32, s32);
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32);
 s32 func_002891e8(void*);
-void func_002b4070(u8*, s32, u8*, u8*, u8*, u8*, u8*, u8*, u8*, s32, Ent36*, s32, s32);
+void Tz__SmHelpMsg__Create(u8*, s32, u8*, u8*, u8*, u8*, u8*, u8*, u8*, s32, Ent36*, s32, s32);
 s32 func_001a6d08(s32);
 void func_0028af40(void*, s32);
 void func_0028d980(u8*, s32, s32, s32, u8*, s32, s32, s32, s32);

@@ -294,21 +294,21 @@ void func_00135cc8(u32 a0, u32 a1, u32 a2);
 
 extern u32 D_00347cf0;
 
-u32 func_002ba0b0(u32 a0);
+u32 sound_get_seb_filename(u32 a0);
 
 u32 func_00136790(u32 a0, u32 a1);
 
 void dk__BGSE__readFileThread(u32 a0, u32 a1, u32 a2);
 
-void func_002ba3b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6);
+void SOUND__setSe(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6);
 
-void func_002ba7c8(u32 a0);
+void sound_wait_transfer(u32 a0);
 
 void func_001367c8(u32 a0);
 
-void func_002ba2b0(u32 a0, u32 a1);
+void SOUND__bgmFadeOut(u32 a0, u32 a1);
 
-void func_002ba220(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);
+void SOUND__bgmPlay(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);
 
 extern u32 D_00347d30;
 
@@ -650,7 +650,7 @@ u32 func_00166cf0(u32);
 
 void func_002ba390();
 
-void func_002ba368();
+void sound_se_alert_play_on();
 
 void dk__GAUGE_PLAYER__checkHPold(u32);
 
@@ -1178,7 +1178,7 @@ u32 func_00197738();
 
 extern "C" u32 func_002bc798(...) asm("_ZN5SOUND10SE3DEnableEv");
 
-u32 func_002ba600();
+u32 sound_event_mode_on();
 
 u32 func_00196e88(u32, u32, u32, f32);
 
@@ -1810,9 +1810,9 @@ u32 YS__OBJ__SearchByEntry(u32 a0);
 
 void func_001d5730();
 
-u32 func_002bc188(u32 a0, u32 a1);
+u32 sound_create_se_at_pos(u32 a0, u32 a1);
 
-void func_002bc398(u32 a0, u32 a1);
+void SOUND__setPosSe(u32 a0, u32 a1);
 
 void YS__MENUFLAG__Set(u32 a0);
 
@@ -2245,7 +2245,7 @@ u32 func_00226d88();
 
 u32 sa__EVENT__audio_free();
 
-u32 func_002bc518();
+u32 SOUND__destroyEventSe();
 
 extern "C" u32 func_00228378() asm("_ZN2sa5EVENT16isSceneEventExecEv");
 
@@ -2273,7 +2273,7 @@ extern u8 D_0035de0b;
 
 extern u8 D_0035de26;
 
-void func_002bbe38(u32);
+void SOUND__muteBgSeOn(u32);
 
 void func_00161ee8();
 
@@ -2411,7 +2411,7 @@ u32 func_0022b7f0();
 
 u32 func_0023fa70(u32, u32, s32);
 
-u32 func_002bbed0(u32);
+u32 SOUND__silentBgSeOn(u32);
 
 u32 func_0014a4b0();
 
@@ -2979,11 +2979,11 @@ void func_0023f688(u32, s32);
 
 u32 Tz__CmComm__GetItemIcon(u32, u32);
 
-u32 func_002b4ac8(...);
+u32 Tz__CmSLBase__InitLayUnit(...);
 
-u32 func_002b4ae0(...);
+u32 Tz__CmSLBase__InitDummySeq(...);
 
-u32 func_002b4af0(...);
+u32 Tz__CmSLBase__InitSeqNumTbl(...);
 
 u32 Tz__CmComm__InitConfirmMess(...);
 
@@ -3029,7 +3029,7 @@ extern "C" u32 func_00263d28(...) asm("_ZN2Tz9CMenuHelp5LeaveEv");
 
 u32 func_0028ce38(...);
 
-u32 func_002b6418(void);
+u32 Tz__CmSLBase__DeleteSelectorItem(void);
 
 extern u32 D_0035f664;
 
@@ -4296,11 +4296,11 @@ extern void* D_0035f6dc;
 
 extern void* D_0035f6d8;
 
-void func_002b7078();
+void ssl_bgm_stop();
 
-u32 func_002b7010(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);
+u32 ssl_bgm_play(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);
 
-void func_002b70b8(s32 a0, s32 a1, u32 a2);
+void ssl_bgm_fade(s32 a0, s32 a1, u32 a2);
 
 void func_002b73ac(s32 a0, s32 a1, u32 a2, u32 a3, u32 a4);
 
@@ -4310,7 +4310,7 @@ u32 func_002b83b4();
 
 void func_002bb100(u32 a0, u32 a1, u32 a2);
 
-void func_002bb5a8(u32 a0, u32 a1);
+void se3d_node_set_pos(u32 a0, u32 a1);
 
 void func_002bb180(u32 a0, u32 a1);
 
@@ -4328,7 +4328,7 @@ void func_002bb2b8(u32 a0, u32 a1, u32 a2, u32 a3);
 
 u32 func_002bbda0();
 
-u32 func_002bc0f0();
+u32 sound_alloc_se_node();
 
 void func_002bb378(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
@@ -4338,7 +4338,7 @@ s32 func_002bca10(u32 a0, u32 a1, u32 a2);
 
 void func_002bc9a8(u32 a0, u32 a1, u32 a2);
 
-void func_002bcf58(u32 a0);
+void SE_BANK__objectClear(u32 a0);
 
 void SE_BANK__objectDestroy(u32 a0);
 
@@ -4520,7 +4520,7 @@ void func_002cd950(f32, u32, u32, u32, u32);
 
 f32 floorf(u32);
 
-u32 func_002cda68(u32, u32, s32, f32);
+u32 Ti__Path__calc_curve_pos_2(u32, u32, s32, f32);
 
 f32 func_00106558(f32);
 
@@ -4532,13 +4532,13 @@ void func_0016ace0(u32, void*);
 
 void func_002cfeb0(u32);
 
-void func_002cf280(void*, u32, u32);
+void Ti__LFlag__set(void*, u32, u32);
 
 void func_002cf2b0(u32 a0, u32 a1);
 
 void Ti__MGOarashiGimObj__start_tornado_attack(u32 a0);
 
-u32 func_002d5578(u32 a0);
+u32 Ti__MGOarashiPlayer__is_attack_move(u32 a0);
 
 u32 func_002e70b0(...);
 
@@ -4550,7 +4550,7 @@ void func_00160f10(u32 a0);
 
 void dk__MapColor__setDefaultFog(u32 a0, u32 a1, u32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 
-void func_002d74c8(u32 a0, u32 a1, u32 a2);
+void Ti__MGHachimitsu__reset_course(u32 a0, u32 a1, u32 a2);
 
 void Ti__MGHachimitsuPod__set_run_effect(u32 a0);
 
@@ -4587,9 +4587,9 @@ extern u8 D_00362dc8;
 
 extern u8 D_00362eb8;
 
-u32 func_002e34c8(...);
+u32 Ti__MapPathOpt__get_course_count(...);
 
-u32 func_002e2728(u32, s32, u32);
+u32 Ti__MG_EHSidecar__play_path(u32, s32, u32);
 
 u32 func_002cb7a0(u32, u32, u32);
 
@@ -4616,11 +4616,11 @@ struct Obj73d8 {
 
 u32 func_002eaf38(u32 a0);
 
-void func_002eb778(u32 a0, u32 a1, u32 a2, f32 a3);
+void Ts__skateboard_motion_change(u32 a0, u32 a1, u32 a2, f32 a3);
 
 extern u32 D_003637d0;
 
-void func_002eb7f0(u32 a0, u32 a1, f32 a2);
+void Ts__ACTION_SKATEBOARD__TrickMotionPush(u32 a0, u32 a1, f32 a2);
 
 void func_002edaf8(u32 a0);
 

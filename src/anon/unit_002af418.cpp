@@ -1,4 +1,4 @@
-// func_002af418: builds the ten list rows (two labels each), then counts the flagged entries.
+// Tz__JmPuzzle__SetupSel: builds the ten list rows (two labels each), then counts the flagged entries.
 // Row flags: -G0 -g -fno-strict-aliasing. What the match needed: one variable `n` for both loads of
 // D_0035f3d4 (count - 1, then count), the row base as b + i * 0x198 at the loop top, the attribute
 // word in a local set before the two stores, and the last loop written counting up.
@@ -9,8 +9,8 @@ s32 func_002766d0(void);
 s32 Tz__SelHist__isExist(s32);
 void Tz__SelHist__Create(s32, s32, s32);
 s32 func_002b3b60(s32);
-void func_002b1db8(void);
-void func_002b1850(void);
+void Tz__JmPuzzle__ChkImageInfo(void);
+void Tz__JmPuzzle__UpdateSelList(void);
 struct E { u32 flags; u8 pad[32]; };
 extern E* D_0035f630;
 void func_00276e78(void);
@@ -37,11 +37,11 @@ extern s32 D_0035f14c;
 extern s32 D_0035f148;
 extern s32 D_0035f210;
 extern s32 D_0035f200;
-void func_002af418(void) {
+void Tz__JmPuzzle__SetupSel(void) {
     s16 arr[2][4]; s32 sz; s32 a; u32 w; s32 n, b, i, j, off, r, c, cnt; E* e;
     a = func_00276348();
     b = func_002766d0();
-    func_002b1db8();
+    Tz__JmPuzzle__ChkImageInfo();
     if (!Tz__SelHist__isExist(1)) {
         Tz__SelHist__Create(1, func_002b3b60(0), 0);
     }
@@ -87,7 +87,7 @@ void func_002af418(void) {
         func_0028b218(D_0035f200, 1);
         func_0028b248(D_0035f200, 10);
     }
-    func_002b1850();
+    Tz__JmPuzzle__UpdateSelList();
     func_002b1a00();
     func_002766b0(1);
     func_00287cc0(0);

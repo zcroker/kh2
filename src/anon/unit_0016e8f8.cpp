@@ -805,7 +805,7 @@ void* cbh_find_00170240(u32, s32) asm("_Z16ctarget_00170240jjjj");
 void YS__CACHE_BUFF__remove_header(void*, s32) asm("YS__CACHE_BUFF__remove_header");
 void func_00170188(CHdr*) asm("func_00170188");
 void func_00170178(void) asm("func_00170178");
-s16 func_002ba3b8(s16, s32, s32, s32, s32, void (*)(void), CObj*) asm("func_002ba3b8");
+s16 SOUND__setSe(s16, s32, s32, s32, s32, void (*)(void), CObj*) asm("SOUND__setSe");
 void func_0016fda8(CObj* o) asm("func_0016fda8");
 void func_0016fda8(CObj* o) {
     switch (o->state) {
@@ -820,7 +820,7 @@ void func_0016fda8(CObj* o) {
         CEnt* e2 = bar_find_nth(a, 31, 0);
         if (e2 == 0 || e2->x8 == 0) break;
         o->next = 2;
-        o->u.s.res = func_002ba3b8(o->u.s.id, e2->x8, e2->xc, e1->x8, e1->xc, func_00170178, o);
+        o->u.s.res = SOUND__setSe(o->u.s.id, e2->x8, e2->xc, e1->x8, e1->xc, func_00170178, o);
         return;
     }
     case 2: {

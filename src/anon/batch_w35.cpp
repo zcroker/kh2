@@ -141,7 +141,7 @@ void Tz__Config__SetCameraVRev(u8 f);  // 0x00242d80: definition moved into src/
 
 extern char D_01e2bba0[];
 extern char D_00374fa8[];
-char* func_002bd260(u32 a);  // 0x002bd260: definition moved into src/anon/unit_002bc978.cpp
+char* SOUND__getBgmFileName(u32 a);  // 0x002bd260: definition moved into src/anon/unit_002bc978.cpp
 
 extern u8 D_00361980[];
 extern u8 D_003637e0[];
@@ -159,7 +159,7 @@ void func_00105110(void*);
 void func_002dc788(u8* p);  // 0x002dc788: definition moved into src/anon/unit_002da040.cpp
 
 void func_00108398(void*);  // clear_quads_set_flags
-void func_002e5f70(u8* p);  // 0x002e5f70: definition moved into src/anon/unit_002e5f70.cpp
+void Ti__Tim2__Tim2(u8* p);  // 0x002e5f70: definition moved into src/anon/unit_002e5f70.cpp
 
 void func_001c1748(void*, u32, u32, u32);  // obj_init_from_src
 void func_00190128(void*);

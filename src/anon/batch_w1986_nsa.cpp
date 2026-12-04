@@ -66,7 +66,7 @@ struct W1986Cfg {
 };
 struct W1986Tmp { u8 d[16]; };
 extern void* D_00361f60;
-void func_002d38e8(W1986Tmp*, void*);
+void Ti__MGOarashiGimObj__get_appear_przie_pos(W1986Tmp*, void*);
 W1986Cfg* func_002d1878(void*);
 W1986Obj* YS__PRIZE_PO__AppearForPO06(W1986Tmp*, s32, s32);
 f32 sinf(f32);

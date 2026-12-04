@@ -78,7 +78,7 @@ void func_0014c9f0(s32);
 void func_001c11a8(s32);
 void func_001384a0(s32);
 void func_002bc798(void);
-void func_002ba610(void);  // zero_global_byte_1e3
+void sound_event_mode_off(void);  // zero_global_byte_1e3
 extern u32 D_0035037c;
 void YS__EVENT__dtor(O196* a);  // 0x00196e00: definition moved into src/anon/unit_00195d00.cpp
 
@@ -174,7 +174,7 @@ extern s32 D_0035db10;
 extern u8 D_0035de27;
 void func_00226d88(void);
 void sa__EVENT__audio_free(void);
-void func_002bc518(void);
+void SOUND__destroyEventSe(void);
 s32 func_00228378(void);
 void func_0023d230(s32);
 u32 sa__EVENT__getEventPriority(void);  // limit_15000_or_25000
@@ -211,7 +211,7 @@ s32 Tz__CmAbility__Cur2AbiltyType(void);  // 0x0027af58: definition moved into s
 
 // 002ac268: set bit k in a per-index bit array (only if not already set)
 u8* func_002a9d68(s32, u32);
-u32 func_002abf40(s32, u32);
+u32 Tz__JmNewInfo__GetStoryWorldIdx(s32, u32);
 void func_002ac268(s32 a, u32 b);  // 0x002ac268: definition moved into src/anon/unit_002a99c8.cpp
 
 // 002c85c8

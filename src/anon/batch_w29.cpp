@@ -30,7 +30,7 @@ u32 YS__MISSION__GetComboCounter(s32 i) asm("_Z28YS__MISSION__GetComboCounterjjj
 void ctarget_001db8f8(u8* p, u32 a, u32 b, u32 c) asm("_Z16ctarget_001db8f8jjjj");
 void ItemStat_ctor(u32* p) asm("_ZN2Tz8ItemStatC1Ev");
 s32 SelCheck(s32 i) asm("_ZN2Tz10JmWorldSel8SelCheckEi");
-void ctarget_002cf3f8(void) asm("_Z16ctarget_002cf3f8jjjj");
+void Ti__MGObj__release_work(void) asm("_Z23Ti__MGObj__release_workjjjj");
 void wtarget_002eb460(u8* o, Q16* q) asm("_Z16wtarget_002eb460jjjj");
 
 void func_0015ce90(void);  // zero_global_byte_g
@@ -75,7 +75,7 @@ void func_00102448(u32, u32);
 void func_00106450(u32);
 void func_001d86a0(u32, u32);
 void func_002cfeb0(u32*, u32, u32, u32);  // obj_init_field1416_bit800
-void func_002cf280(void*, u32, u32);
+void Ti__LFlag__set(void*, u32, u32);
 void func_002e70b0(void*);
 void func_00106420(void*);
 u8 func_002cea28(void*);
@@ -185,7 +185,7 @@ void func_002ab258(u32 n);  // 0x002ab258: definition moved into src/anon/unit_0
 
 void worldmap__Event__execLibretto(u32* p, u32 a);  // 0x002bfd48: definition moved into src/anon/unit_002bebd0.cpp
 
-void ctarget_002cf3f8(void);  // 0x002cf3f8: definition moved into src/anon/unit_002cf260.cpp
+void Ti__MGObj__release_work(void);  // 0x002cf3f8: definition moved into src/anon/unit_002cf260.cpp
 
 void func_002d28f8(u32 x, u32 m, s32 i);  // 0x002d28f8: definition moved into src/anon/unit_002d2498.cpp
 

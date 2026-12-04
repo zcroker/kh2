@@ -56,15 +56,15 @@ extern "C" {
 extern s32 D_0032b91c;
 void TASK_MANAGER__create_thread(s32, s32, s32, void (*)(s32), s32);
 void func_00102448(s32, s32);  // TaskYield
-s32 func_002b6f78(void);
-void func_002ba140(s32, s32, s32);
-void func_002ba188(s32, s32, s32);
-void func_002ba1a0(s32, s32, s32);
+s32 ssl_transfer_pending_count(void);
+void SOUND__iopVoiceTransfer(s32, s32, s32);
+void sound_wave_transfer(s32, s32, s32);
+void sound_bgm_transfer(s32, s32, s32);
 void SOUND__sebTransfer(s32, s32, s32);
 
 void TRANSFER__sendTask(s32 task);
 
-void func_002bac78(REQ* e, s32 a, s32 type, s32 b, s32 c, void (*cb)(s32), s32 arg) {
+void transfer_enqueue(REQ* e, s32 a, s32 type, s32 b, s32 c, void (*cb)(s32), s32 arg) {
     e->type = type;
     e->a = a;
     e->b = b;
@@ -82,7 +82,7 @@ void func_002bac78(REQ* e, s32 a, s32 type, s32 b, s32 c, void (*cb)(s32), s32 a
     }
 }
 
-void func_002bacc0(void) {
+void TRANSFER__init(void) {
     s_queue.clear();
     s_done.clear();
     TASK_MANAGER__create_thread(D_0032b91c, 0, 0x7a508, TRANSFER__sendTask, 0x1800);
@@ -103,11 +103,11 @@ void TRANSFER__sendTask(s32 task) {
         while ((r = !r ? s_queue.head : R(r)->next) != 0) {
             switch (R(r)->type) {
             case 0: SOUND__sebTransfer(R(r)->a, R(r)->b, R(r)->c); break;
-            case 1: func_002ba188(R(r)->a, R(r)->b, R(r)->c); break;
-            case 2: func_002ba1a0(R(r)->a, R(r)->b, R(r)->c); break;
-            case 3: func_002ba140(R(r)->a, R(r)->b, R(r)->c); break;
+            case 1: sound_wave_transfer(R(r)->a, R(r)->b, R(r)->c); break;
+            case 2: sound_bgm_transfer(R(r)->a, R(r)->b, R(r)->c); break;
+            case 3: SOUND__iopVoiceTransfer(R(r)->a, R(r)->b, R(r)->c); break;
             }
-            while (func_002b6f78()) func_00102448(task, 0);
+            while (ssl_transfer_pending_count()) func_00102448(task, 0);
             if (s_done.tail == 0) {
                 s_done.tail = r;
                 s_done.head = r;
@@ -138,12 +138,12 @@ void TRANSFER__sendTask(s32 task) {
     }
 }
 
-s32 func_002baf38(void) {
+s32 transfer_is_busy(void) {
     return s_queue.head != 0;
 }
 
-void func_002baf48(s32 a, s32 type, s32 b, s32 c, void (*cb)(s32), s32 arg) {
-    func_002bac78(&s_pool.e[s_pool.free[--s_pool.n]], a, type, b, c, cb, arg);
+void transfer_request(s32 a, s32 type, s32 b, s32 c, void (*cb)(s32), s32 arg) {
+    transfer_enqueue(&s_pool.e[s_pool.free[--s_pool.n]], a, type, b, c, cb, arg);
 }
 
 }

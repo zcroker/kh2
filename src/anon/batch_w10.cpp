@@ -52,7 +52,7 @@ void func_00276c50(s32, s32);
 u8* func_001d56c8(void);
 void func_002b8824(void*, void*, s32, void*, void*);
 void* func_001050d8(s32);
-void func_002e20d8(void*, void*);
+void Ti__MG_EHSidecar__MG_EHSidecar(void*, void*);
 void Ts__FLARE__set_pos(void*, void*);
 s32 func_002ef7b8(void);
 void func_001b8228(void);

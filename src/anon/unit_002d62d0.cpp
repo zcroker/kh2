@@ -23,7 +23,7 @@ struct W2045_V4b { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct W2045_Self { u8 pad[2848]; W2045_V4b dir; };
 W2045_V4b* YS__OBJ__get_pos(void) asm("YS__OBJ__get_pos");
 f32 func_001065a8(f32, f32) asm("func_001065a8");
-void func_002d1d30(W2045_V4b*, void*, W2045_V4b*) asm("func_002d1d30");
+void Ti__MGOarashi__to_screen_ratio_pos(W2045_V4b*, void*, W2045_V4b*) asm("Ti__MGOarashi__to_screen_ratio_pos");
 f32 fabsf(f32) asm("fabsf");
 extern void* D_00361f60 asm("D_00361f60");
 // VU0 normalize xyz in place
@@ -48,7 +48,7 @@ void Ti__Path__search_near_point_from_pre_point_nocycle(W2045_Self* self) {
     W2045_V4b* pv = &v;
     W2045_V4b* src = YS__OBJ__get_pos();
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(pv), "r"(src) : "$8", "memory");
-    func_002d1d30(&o, s, pv);
+    Ti__MGOarashi__to_screen_ratio_pos(&o, s, pv);
     if ((o.x > 0.8f && self->dir.x > 0.0f) || (o.x < -0.8f && self->dir.x < 0.0f)
         || (o.y > 0.8f && self->dir.y > 0.0f) || (o.y < -0.8f && self->dir.y < 0.0f)) {
         f32 a, b;
@@ -76,23 +76,23 @@ void func_0017f540(f32, f32, s32, s32) asm("func_0017f540");
 s32 YS__OBJ__attach(s32, s32, s32, s32) asm("YS__OBJ__attach");
 s32 func_002d1260() asm("func_002d1260");
 u8* func_002d1878(s32) asm("func_002d1878");
-void func_002e7340(f32, f32, s32, s32, s32, void*) asm("func_002e7340");
-void func_002e7568(f32, s32, s32, void*) asm("func_002e7568");
+void Ti__IntervalVoice__start(f32, f32, s32, s32, s32, void*) asm("Ti__IntervalVoice__start");
+void Ti__play_voice_rand(f32, s32, s32, void*) asm("Ti__play_voice_rand");
 extern s32 D_00361f60 asm("D_00361f60");
 extern u8 D_00362380[8] asm("D_00362380");
 extern u8 D_00362388[8] asm("D_00362388");
 /*TARGET 002d6518*/
-void func_002d6518(s32 obj) asm("func_002d6518");
-void func_002d6518(s32 obj) {
+void Ti__MGOarashiPo__combine(s32 obj) asm("Ti__MGOarashiPo__combine");
+void Ti__MGOarashiPo__combine(s32 obj) {
     s32 fx = obj + 0xb38;
     s32 owner = D_00361f60;
     if (owner != 0) {
         func_0017f540(0.0f, 0.0f, obj + 0x140, 0);
         YS__OBJ__attach(obj, func_002d1260(), 0x43, 0);
-        func_002e7568(1.0f, obj, 2, D_00362380);
+        Ti__play_voice_rand(1.0f, obj, 2, D_00362380);
         u8* p = func_002d1878(owner);
         u8* q = func_002d1878(owner);
-        func_002e7340(*(f32*)(p + 0x100), *(f32*)(q + 0x104), fx, obj, 3, D_00362388);
+        Ti__IntervalVoice__start(*(f32*)(p + 0x100), *(f32*)(q + 0x104), fx, obj, 3, D_00362388);
     }
 }
 }  // namespace n002d6518
@@ -132,11 +132,11 @@ void W270_set_pos(W270Ys*, W270V*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void W270_set_rot(W270Ys*, f32) asm("_ZN2YS3OBJ7set_rotEf");
 void W270_17f488(void*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 W270Cfg* W270_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
-void func_002e7568(W270Ys*, s32, void*, f32) asm("func_002e7568");
-void func_002e7340(void*, W270Ys*, s32, void*, f32, f32) asm("func_002e7340");
+void Ti__play_voice_rand(W270Ys*, s32, void*, f32) asm("Ti__play_voice_rand");
+void Ti__IntervalVoice__start(void*, W270Ys*, s32, void*, f32, f32) asm("Ti__IntervalVoice__start");
 /*TARGET 002d6600*/
-void func_002d6600(W270Ys* o, W270V* dir) asm("func_002d6600");
-void func_002d6600(W270Ys* o, W270V* dir) {
+void Ti__MGOarashiPo__separate(W270Ys* o, W270V* dir) asm("Ti__MGOarashiPo__separate");
+void Ti__MGOarashiPo__separate(W270Ys* o, W270V* dir) {
     void* g = D_00361f60;
     if (!W270_is_attach(o)) return;
     W270_detach(o);
@@ -152,10 +152,10 @@ void func_002d6600(W270Ys* o, W270V* dir) {
     w270_vnorm(&o->v2848);
     o->f2864 = 0.0f;
     o->f2868 = 0.0f;
-    func_002e7568(o, 5, D_00362370, 1.0f);
+    Ti__play_voice_rand(o, 5, D_00362370, 1.0f);
     W270Cfg* a = W270_config(g);
     W270Cfg* b = W270_config(g);
-    func_002e7340(o->sub2872, o, 5, D_00362378, a->f256, b->f260);
+    Ti__IntervalVoice__start(o->sub2872, o, 5, D_00362378, a->f256, b->f260);
 }
 }  // namespace n002d6600
 
@@ -190,15 +190,15 @@ Cfg2d6* config2d6(Mg2d6*) asm("_ZN2Ti9MGOarashi6configEv");
 s32 is_attach2d6(Act2d6*) asm("_ZN2YS3OBJ9is_attachEv");
 V299 getpos2d6(Act2d6*) asm("_Z23YS__OBJ__get_target_posjjjj");
 void setdir2d6(Act2d6*, V299*, f32) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");
-void wt2cf280(void*, s32, s32) asm("_Z16wtarget_002cf280jjjj");
-void func_002d6600(Act2d6*, V299*) asm("func_002d6600");
+void wt2cf280(void*, s32, s32) asm("_Z14Ti__LFlag__setjjjj");
+void Ti__MGOarashiPo__separate(Act2d6*, V299*) asm("Ti__MGOarashiPo__separate");
 void Ti__MGOarashiGimObj__force_destroy(Act2d6*) asm("Ti__MGOarashiGimObj__force_destroy");
 f32 fabsf(f32) asm("fabsf");
 // fabsf
 static inline u8 pos2d6(Act2d6* t) { return 0.0f < t->f2780; }
 /*TARGET 002d6750*/
-void func_002d6750(Act2d6* a, Ctx2d6* c) asm("func_002d6750");
-void func_002d6750(Act2d6* a, Ctx2d6* c) {
+void Ti__MGOarashiPo___OVR_exec_damage(Act2d6* a, Ctx2d6* c) asm("Ti__MGOarashiPo___OVR_exec_damage");
+void Ti__MGOarashiPo___OVR_exec_damage(Act2d6* a, Ctx2d6* c) {
     Mg2d6* g = D_00361f60;
     Cfg2d6* cf = config2d6(g);
     if (is_attach2d6(a)) return;
@@ -217,7 +217,7 @@ void func_002d6750(Act2d6* a, Ctx2d6* c) {
     }
     g->f320 = 1;
     if (is_attach2d6(a)) {
-        func_002d6600(a, &d);
+        Ti__MGOarashiPo__separate(a, &d);
     } else {
         if (config2d6(g)->f140 < 0.0f) d.Zero();
         setdir2d6(a, &d, fabsf(config2d6(g)->f140));  // fabsf
@@ -382,7 +382,7 @@ extern void* D_00361f60 asm("D_00361f60");
 extern f32 D_00349e10 asm("D_00349e10");
 s32 func_002d5cc8(void*) asm("func_002d5cc8");
 CamP* func_002d1878(void*) asm("func_002d1878");
-QV func_002d4f60(void*) asm("func_002d4f60");
+QV Ti__MGOarashiPlayer__get_attack_dir(void*) asm("Ti__MGOarashiPlayer__get_attack_dir");
 QV func_002d2740(void*, void*, f32, f32) asm("func_002d2740");
 /*TARGET 002d6b30*/
 // Camera target: clamps the follow distance, refreshes the target vector and returns it scaled.
@@ -398,7 +398,7 @@ QV Ti__ACTION_PO_OARASHI__calc_movement(CamIn* in, u8* o) {
         f32 d = a->f16 - b->f20 * in->f12;
         if (d < c->f24) d = c->f24;
         QV* v16 = (QV*)(o + 16);
-        *v16 = func_002d4f60(o);
+        *v16 = Ti__MGOarashiPlayer__get_attack_dir(o);
         *(f32*)(o + 28) = d;
         r = *v16;
         ScaleQIn(&r, r.w * D_00349e10);

@@ -34,7 +34,7 @@ void Tz__JmWorldSel__CreateGra(s32);
 s32 Tz__JmWorldSel__GetId2CurPos(s32);
 void Tz__JmWorldSel__DrawUpdate(void);
 s32 Tz__JmNewInfo__isWorldNew(s32);
-s32 func_002acb20(s32);
+s32 Tz__JmNewInfo__isWorldHist(s32);
 s32 Tz__JmComplete__isWorldComp(s32);
 extern s32 D_0035f148;
 extern s32 D_0035f14c;

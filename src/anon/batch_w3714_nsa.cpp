@@ -32,7 +32,7 @@ void func_00287b18(s32, s32);
 u32 Tz__Select__Alloc(s32);
 void func_002889f0(u32, s32, s32);
 void func_00288f48(u32, s32, s32, s32, s32);
-void func_002b3df8(u8*);
+void Tz__SmHelpMsg__SmHelpMsg(u8*);
 void func_00239700(u8*);
 void func_0031a838(u8*);
 u32 func_00103570(void);

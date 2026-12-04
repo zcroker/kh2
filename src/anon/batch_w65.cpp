@@ -240,7 +240,7 @@ void func_002765e8(s32, s32, s32);
 void Tz__JmPuzzle__ChangeImage(u32 a);  // 0x002b1208: definition moved into src/anon/unit_002b0950.cpp
 
 extern u32 D_003616f8[];
-void func_002bc470(u32);
+void SOUND__destroySeBank(u32);
 struct Ent12b { u32 a; s32 b; u32 c; };
 void SE_BANK__clearField(u8* p);  // 0x002bce50: definition moved into src/anon/unit_002bc978.cpp
 

@@ -152,11 +152,11 @@ extern u32 D_0034ecf0;
 
 extern u8 D_0034ecc0;
 
-void func_002bd260(u32);
+void SOUND__getBgmFileName(u32);
 
 void SOUND__readBgmThread(u32);
 
-void func_002ba220(u32, u32, u32, u32, u32, u32);
+void SOUND__bgmPlay(u32, u32, u32, u32, u32, u32);
 
 void func_00106048(void);
 

@@ -74,8 +74,8 @@ s32 dk__ObjCamera__objective_control(Ob13* o, In13* in, f32 dt);  // 0x0013ff08:
 QV_bfa0* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
 void func_0018bfa0(Act_bfa0* a, void* b, f32 dist);  // 0x0018bfa0: definition moved into src/yasui/libys/npc.cpp
 
-void func_002ce2a0(Ob_c620*, s32*, f32*, QV_bfa0*);
-QV_bfa0 func_002cda68(Ob_c620*, s32, f32);
+void Ti__Path__search_near_point(Ob_c620*, s32*, f32*, QV_bfa0*);
+QV_bfa0 Ti__Path__calc_curve_pos_2(Ob_c620*, s32, f32);
 void Ti__Path__reset_leave_way(Ob_c620* o, void* a, void* b);  // 0x002cc620: definition moved into src/taito/path.cpp
 
 void func_001143d8(Ob_b0a8*);

@@ -463,8 +463,8 @@ namespace n002e4a08 {
 // --------------------
 struct V2e4a08 { f32 x, y; };
 /*TARGET 002e4a08*/
-void func_002e4a08(V2e4a08* v) asm("func_002e4a08");
-void func_002e4a08(V2e4a08* v) {
+void Ti__Cord__Cord(V2e4a08* v) asm("Ti__Cord__Cord");
+void Ti__Cord__Cord(V2e4a08* v) {
     v->x = 15.0f;
     v->y = 6.0f;
 }
@@ -717,13 +717,13 @@ f32 fabsf(f32 x) asm("fabsf");
 
 // --------------------
 struct O2e50f8 { u8 pad[4]; f32 w; u8 pad8[0x1148]; f32 tbl[22]; };
-f32 func_002e51b0(O2e50f8*, f32) asm("func_002e51b0");
+f32 Ti__Cord__get_vertical_pos(O2e50f8*, f32) asm("Ti__Cord__get_vertical_pos");
 /*TARGET 002e50f8*/
 f32 Ti__Cord__init(O2e50f8* o, f32 a, f32 b) asm("Ti__Cord__init");
 f32 Ti__Cord__init(O2e50f8* o, f32 a, f32 b)
 {
     f32 h = 0.5f;
-    f32 v = func_002e51b0(o, a);
+    f32 v = Ti__Cord__get_vertical_pos(o, a);
     if (fabsf(b) > o->w * h) return v;
     b = fabsf(b * h);
     return v * o->tbl[(s32)(b * 21.0f / o->w + h)];
@@ -741,8 +741,8 @@ static inline K96* KeyAt(K96* k, s32 i) {
     return r;
 }
 /*TARGET 002e51b0*/
-f32 func_002e51b0(K96* k, f32 t) asm("func_002e51b0");
-f32 func_002e51b0(K96* k, f32 t) {
+f32 Ti__Cord__get_vertical_pos(K96* k, f32 t) asm("Ti__Cord__get_vertical_pos");
+f32 Ti__Cord__get_vertical_pos(K96* k, f32 t) {
     f32 r = 0.0f;
     f32 x = k->x;
     t += x * 0.5f;
@@ -792,11 +792,11 @@ struct W1962QV {
 } __attribute__((aligned(16)));
 struct W1962Pt { W1962QV v0, pos, vel, acc, frc, imp; };
 struct W1962Sys { W1962Pt p[41]; };
-// ---- func_002e5350
+// ---- Ti__Cord__step
 void func_002e4d30(W1962Sys*) asm("func_002e4d30");
 /*TARGET 002e5350*/
-void func_002e5350(W1962Sys* s, f32 t, s32 n) asm("func_002e5350");
-void func_002e5350(W1962Sys* s, f32 t, s32 n) {
+void Ti__Cord__step(W1962Sys* s, f32 t, s32 n) asm("Ti__Cord__step");
+void Ti__Cord__step(W1962Sys* s, f32 t, s32 n) {
     f32 h = t / (f32)n;
     f32 k = 1.0f / (f32)n;
     s32 i, j, k2, m;

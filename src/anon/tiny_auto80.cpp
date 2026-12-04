@@ -16,8 +16,8 @@ u32 func_001c2eb8(u32, u32, u32, u32);
 u32 func_00224780(u32, u32, u32, u32);
 u32 Tz__Munny__isEnough(u32, u32, u32, u32);
 u32 func_00293bd0(u32, u32, u32, u32);
-u32 func_002b691c(u32, u32, u32, u32);
-u32 func_002b72e4(u32, u32, u32, u32);
+u32 SslInit(u32, u32, u32, u32);
+u32 ssl_se_stop(u32, u32, u32, u32);
 u32 dk__SoftReset__enable();
 u32 func_0014d060();
 u32 func_0015e038();
@@ -753,18 +753,18 @@ u32 Tz__JmWorldSel__GetCur2Idx(u32, u32, u32, u32);
 u32 Tz__JmWorldSel__GetId2Info(u32, u32, u32, u32);
 u32 Tz__JmCollection__Cur2SelNum(u32, u32, u32, u32);
 u32 Tz__JmDic__CrearCharaObj(u32, u32, u32, u32);
-u32 func_002ac678(u32, u32, u32, u32);
+u32 Tz__JmNewInfo__SetPuzzlePieceFlg(u32, u32, u32, u32);
 u32 Tz__JmPuzzle__GetImageInfo(u32, u32, u32, u32);  // list_entry_by_index_checked
 u32 OvlShop__ItemShop__SetupConfirm(u32, u32, u32, u32);
 u32 func_002b6ab8(u32, u32, u32, u32);
-u32 func_002b6adc(u32, u32, u32, u32);
+u32 ssl_clear_bank(u32, u32, u32, u32);
 u32 func_002b6c04(u32, u32, u32, u32);
-u32 func_002b6e24(u32, u32, u32, u32);
-u32 func_002b6f28(u32, u32, u32, u32);
-u32 func_002b7078(u32, u32, u32, u32);
-u32 func_002b70b8(u32, u32, u32, u32);
-u32 func_002b726c(u32, u32, u32, u32);
-u32 func_002b72e4(u32, u32, u32, u32);
+u32 ssl_se_transfer(u32, u32, u32, u32);
+u32 ssl_iop_voice_transfer(u32, u32, u32, u32);
+u32 ssl_bgm_stop(u32, u32, u32, u32);
+u32 ssl_bgm_fade(u32, u32, u32, u32);
+u32 ssl_se_play(u32, u32, u32, u32);
+u32 ssl_se_stop(u32, u32, u32, u32);
 u32 func_002b73ac(u32, u32, u32, u32);
 u32 func_002b7fbc(u32, u32, u32, u32);
 u32 func_002b823c(u32, u32, u32, u32);
@@ -772,19 +772,19 @@ u32 func_002b83b4(u32, u32, u32, u32);
 u32 func_002b871c(u32, u32, u32, u32);
 u32 func_002b8824(u32, u32, u32, u32);
 u32 func_002b9b78(u32, u32, u32, u32);
-u32 func_002b9ed0(u32, u32, u32, u32);
+u32 SOUND__worldInit(u32, u32, u32, u32);
 u32 func_002ba2e8(u32, u32, u32, u32);
 u32 func_002ba390(u32, u32, u32, u32);
 u32 func_002ba848(u32, u32, u32, u32);
-u32 func_002baa08(u32, u32, u32, u32);
+u32 SOUND__voicePlay(u32, u32, u32, u32);
 u32 func_002baa60(u32, u32, u32, u32);
-u32 func_002baf48(u32, u32, u32, u32);
+u32 transfer_request(u32, u32, u32, u32);
 void func_002bb0c8(u32, u32, u32, u32);
 u32 func_002bb0e0(u32, u32, u32, u32);
 u32 func_002bb100(u32, u32, u32, u32);  // next_global_id
 u32 func_002bb180(u32, u32, u32, u32);  // obj_init_with_temp_blocks
-u32 func_002bc470(u32, u32, u32, u32);
-u32 func_002bc608(u32, u32, u32, u32);
+u32 SOUND__destroySeBank(u32, u32, u32, u32);
+u32 SOUND__destroyIopVoiceBank(u32, u32, u32, u32);
 extern "C" u32 func_002bc798(u32, u32, u32, u32) asm("_ZN5SOUND10SE3DEnableEv");
 void func_002bce40(u32, u32, u32, u32);
 u32 SE_BANK__clearField(u32, u32, u32, u32);
@@ -803,15 +803,15 @@ u32 func_002c6280(u32, u32, u32, u32);
 u32 func_002c6c60(u32, u32, u32, u32);
 u32 func_002cea28(u32, u32, u32, u32);
 u32 func_002cf268(u32, u32, u32, u32);
-u32 func_002cf280(u32, u32, u32, u32);
+u32 Ti__LFlag__set(u32, u32, u32, u32);
 u32 func_002cf2d0(u32, u32, u32, u32);
-u32 func_002cf3f8(u32, u32, u32, u32);
+u32 Ti__MGObj__release_work(u32, u32, u32, u32);
 u32 func_002cfeb0(u32, u32, u32, u32);  // obj_init_field1416_bit800
 u32 func_002cff50(u32, u32, u32, u32);
 u32 func_002cff98(u32, u32, u32, u32);
 u32 func_002d0f38(u32, u32, u32, u32);
 u32 Ti__MGOarashi__MGOarashi(u32, u32, u32, u32);
-u32 func_002d25f0(u32, u32, u32, u32);
+u32 Ti__MGOarashi__task_pre_exec(u32, u32, u32, u32);
 u32 func_002d2948(u32, u32, u32, u32);
 u32 func_002d2a08(u32, u32, u32, u32);
 u32 func_002db530(u32, u32, u32, u32);
@@ -819,7 +819,7 @@ u32 Ti__MGHachimitsuPod__set_run_effect(u32, u32, u32, u32);
 u32 Ti__MGJump__MGJump(u32, u32, u32, u32);
 u32 func_002dea80(u32, u32, u32, u32);  // set_vtbl_362d20
 u32 Ti__MG_ALEscape__MG_ALEscape(u32, u32, u32, u32);
-u32 func_002e20d8(u32, u32, u32, u32);
+u32 Ti__MG_EHSidecar__MG_EHSidecar(u32, u32, u32, u32);
 u32 func_002e4a90(u32, u32, u32, u32);  // in_even_range
 u32 func_002e7308(u32, u32, u32, u32);
 u32 func_002e7328(u32, u32, u32, u32);  // to_2e7458
@@ -1147,7 +1147,7 @@ void func_002c9ea8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x2c9ea8: moved to src/a
 
 u32 func_002d18e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d18e8: definition moved into src/anon/unit_002cf260.cpp
 
-void func_002e9fa8(u32 a0, u32 a1, u32 a2, u32 a3);  // 002e9fa8: moved to src/anon/unit_002e9a00.cpp
+void Ts__TARGET_SEARCHER__reset(u32 a0, u32 a1, u32 a2, u32 a3);  // 002e9fa8: moved to src/anon/unit_002e9a00.cpp
 
 // 002eeee8: moved to src/anon/unit_002ee8a8.cpp
 

@@ -132,7 +132,7 @@ u32 func_00294000(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00290948(r4, r5, r6, r7);
 }
 
-u32 func_002ba368(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba368: definition moved into src/anon/unit_002b9ab8.cpp
+u32 sound_se_alert_play_on(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba368: definition moved into src/anon/unit_002b9ab8.cpp
 
 u32 func_002ba390(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba390: definition moved into src/anon/unit_002b9ab8.cpp
 

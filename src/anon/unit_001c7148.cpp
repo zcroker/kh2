@@ -88,7 +88,7 @@ static inline void w1972_vzero(W1972Vq* v) {
 }
 
 void func_001c7148(W1972Ent*) asm("func_001c7148");
-void func_002bc188(s32, W1972Ent*) asm("func_002bc188");
+void sound_create_se_at_pos(s32, W1972Ent*) asm("sound_create_se_at_pos");
 f32 fabsf(f32) asm("fabsf");
 
 void func_001c71f8(W1972Ent* o, f32 k) asm("func_001c71f8");
@@ -98,7 +98,7 @@ void func_001c71f8(W1972Ent* o, f32 k) {
     if (0.0f <= vy && !(D_01d498d0.flags & (1ULL << 32))) {
         if (5.0f < vy) {
             o->vel.y = vy * k;
-            if (o->cnt < 2) func_002bc188(o->own->f8, o);
+            if (o->cnt < 2) sound_create_se_at_pos(o->own->f8, o);
             o->cnt++;
         } else {
             w1972_vzero(&o->vel);
@@ -418,7 +418,7 @@ static inline f32 Normalize(Vq& d) {
 }
 struct Homing { Vq pos; void (*step)(void); u8 pad20[28]; Vq dir; f32 speed; u32 pad68; u32 target; u32* owner; };
 Vq func_0016be98(u32) asm("func_0016be98");
-void func_002bc188(u32, Vq*) asm("func_002bc188");
+void sound_create_se_at_pos(u32, Vq*) asm("sound_create_se_at_pos");
 void func_001c7700(void) asm("func_001c7700");
 void func_001c78e0(void) asm("func_001c78e0");
 void YS__PRIZEEFFECT__get(Homing* h, u32 target, s32 mode) asm("YS__PRIZEEFFECT__get");
@@ -438,7 +438,7 @@ void YS__PRIZEEFFECT__get(Homing* h, u32 target, s32 mode) {
         h->step = func_001c78e0;
         break;
     }
-    func_002bc188(h->owner[3], &v);
+    sound_create_se_at_pos(h->owner[3], &v);
 }
 } // n001c79a0
 

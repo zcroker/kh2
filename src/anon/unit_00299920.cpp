@@ -33,7 +33,7 @@ s32 func_002aa378(s32) asm("func_002aa378");
 s32 func_002ad338(void) asm("func_002ad338");
 s32 Tz__JmNewInfo__isWorldCharaNew(s32) asm("Tz__JmNewInfo__isWorldCharaNew");
 s32 Tz__JmNewInfo__isWorldCharaHist(s32) asm("Tz__JmNewInfo__isWorldCharaHist");
-s32 func_002ad1b0(s32) asm("func_002ad1b0");
+s32 Tz__JmComplete__isCharaComp(s32) asm("Tz__JmComplete__isCharaComp");
 s32 Tz__JmNewInfo__isTreasureNew(s32) asm("Tz__JmNewInfo__isTreasureNew");
 s32 func_002ab620(s32) asm("func_002ab620");
 s32 Tz__JmComplete__isTreasureComp(s32) asm("Tz__JmComplete__isTreasureComp");
@@ -46,26 +46,26 @@ s32 Tz__JmComplete__isPuzzlePieceComp(s32) asm("Tz__JmComplete__isPuzzlePieceCom
 s32 Tz__JmComplete__isPuzzleGameComp(s32) asm("Tz__JmComplete__isPuzzleGameComp");
 s32 jmc_isPuzzleInfoComp(s32) asm("_ZN2Tz10JmComplete16isPuzzleInfoCompEi");
 s32 Tz__JmNewInfo__isNaviNew(s32) asm("Tz__JmNewInfo__isNaviNew");
-s32 func_002ab9c8(s32) asm("func_002ab9c8");
+s32 Tz__JmNewInfo__isNaviHist(s32) asm("Tz__JmNewInfo__isNaviHist");
 s32 Tz__JmComplete__isNaviComp(s32) asm("Tz__JmComplete__isNaviComp");
 s32 Tz__JmQuest__isEnable(s32) asm("Tz__JmQuest__isEnable");
 s32 func_002aacd8(s32) asm("func_002aacd8");
 s32 func_002aad58(s32) asm("func_002aad58");
-s32 func_002ad7d0(s32) asm("func_002ad7d0");
+s32 Tz__JmComplete__isQuestComp(s32) asm("Tz__JmComplete__isQuestComp");
 s32 Tz__JmMiniGame__isEnable(s32) asm("Tz__JmMiniGame__isEnable");
 s32 func_002ab100(s32) asm("func_002ab100");
 s32 func_002ab180(s32) asm("func_002ab180");
-s32 func_002ad950(s32) asm("func_002ad950");
+s32 Tz__JmComplete__isMiniGameComp(s32) asm("Tz__JmComplete__isMiniGameComp");
 s32 Tz__JmBattle__isEnableBattleReport(void) asm("Tz__JmBattle__isEnableBattleReport");
 s32 func_002aaa38(s32) asm("func_002aaa38");
 s32 func_002aaab8(s32) asm("func_002aaab8");
-s32 func_002ad660(void) asm("func_002ad660");
+s32 Tz__JmComplete__isBattleComp(void) asm("Tz__JmComplete__isBattleComp");
 s32 Tz__JmSynthe__isEnable(void) asm("Tz__JmSynthe__isEnable");
-s32 func_002abc60(s32) asm("func_002abc60");
+s32 Tz__JmNewInfo__isSynthesisNew(s32) asm("Tz__JmNewInfo__isSynthesisNew");
 s32 func_002abce8(s32) asm("func_002abce8");
 s32 func_002adf60(s32) asm("func_002adf60");
 s32 Tz__JmDiagram__GetNewInfo(s32, s32) asm("Tz__JmDiagram__GetNewInfo");
-s32 func_002ae1b0(s32, s32) asm("func_002ae1b0");
+s32 Tz__JmComplete__isDiagramComp(s32, s32) asm("Tz__JmComplete__isDiagramComp");
 extern s32 D_0035f200 asm("D_0035f200");
 extern s32 D_00374908 asm("D_00374908");
 extern s32 D_0037490c asm("D_0037490c");
@@ -111,21 +111,21 @@ void Tz__JmCollection__SetupSelMess(void) {
             }
         cpart:
             for (j = 0; j < 15; j++) {
-                c = func_002ad1b0(j);
+                c = Tz__JmComplete__isCharaComp(j);
                 if (!c) goto done;
             }
-            c = func_002ad1b0(16);
+            c = Tz__JmComplete__isCharaComp(16);
         done:
             break;
         case 2:
             a = Tz__JmNewInfo__isWorldCharaNew(17);
             b = Tz__JmNewInfo__isWorldCharaHist(17);
-            c = func_002ad1b0(17);
+            c = Tz__JmComplete__isCharaComp(17);
             break;
         case 3:
             a = Tz__JmNewInfo__isWorldCharaNew(18);
             b = Tz__JmNewInfo__isWorldCharaHist(18);
-            c = func_002ad1b0(18);
+            c = Tz__JmComplete__isCharaComp(18);
             break;
         case 4:
             a = Tz__JmNewInfo__isTreasureNew(-1);
@@ -154,7 +154,7 @@ void Tz__JmCollection__SetupSelMess(void) {
             break;
         case 6:
             a = Tz__JmNewInfo__isNaviNew(-1);
-            b = func_002ab9c8(-1);
+            b = Tz__JmNewInfo__isNaviHist(-1);
             c = Tz__JmComplete__isNaviComp(-1);
             break;
         case 7:
@@ -164,7 +164,7 @@ void Tz__JmCollection__SetupSelMess(void) {
             }
             a = func_002aacd8(-1);
             b = func_002aad58(-1);
-            c = func_002ad7d0(-1);
+            c = Tz__JmComplete__isQuestComp(-1);
             break;
         case 8:
             if (!Tz__JmMiniGame__isEnable(-1)) {
@@ -173,7 +173,7 @@ void Tz__JmCollection__SetupSelMess(void) {
             }
             a = func_002ab100(-1);
             b = func_002ab180(-1);
-            c = func_002ad950(-1);
+            c = Tz__JmComplete__isMiniGameComp(-1);
             break;
         case 9:
             if (!Tz__JmBattle__isEnableBattleReport()) {
@@ -182,7 +182,7 @@ void Tz__JmCollection__SetupSelMess(void) {
             }
             a = func_002aaa38(-1);
             b = func_002aaab8(-1);
-            c = func_002ad660();
+            c = Tz__JmComplete__isBattleComp();
             break;
         case 10:
             if (!Tz__JmSynthe__isEnable()) {
@@ -190,7 +190,7 @@ void Tz__JmCollection__SetupSelMess(void) {
                 show = 0;
             }
             {
-                s32 x = func_002abc60(-1);  // temp: original sets a0 before copying a
+                s32 x = Tz__JmNewInfo__isSynthesisNew(-1);  // temp: original sets a0 before copying a
                 b = func_002abce8(-1);
                 a = x;
             }
@@ -202,7 +202,7 @@ void Tz__JmCollection__SetupSelMess(void) {
                 a = 1;
                 b = r == 2;
             }
-            c = func_002ae1b0(1, 16);
+            c = Tz__JmComplete__isDiagramComp(1, 16);
             break;
         }
         }
@@ -244,7 +244,7 @@ void Tz__JmWorldSel__Setup(void) asm("Tz__JmWorldSel__Setup");
 void Tz__JmReport__Setup(void) asm("Tz__JmReport__Setup");
 void Tz__JmDic__Setup(void) asm("Tz__JmDic__Setup");
 void Tz__JmAnsem__SetupTop(void) asm("Tz__JmAnsem__SetupTop");
-void func_002aed60(void) asm("func_002aed60");
+void Tz__JmPuzzle__SetupTop(void) asm("Tz__JmPuzzle__SetupTop");
 void Tz__JmTreasure__Setup(void) asm("Tz__JmTreasure__Setup");
 void Tz__JmQuest__Setup(void) asm("Tz__JmQuest__Setup");
 void Tz__JmMiniGame__Setup(void) asm("Tz__JmMiniGame__Setup");
@@ -298,7 +298,7 @@ void Tz__JmCollection__Control(void)
         case 2: Tz__JmReport__Setup(); break;
         case 14: case 18: case 21: Tz__JmDic__Setup(); break;
         case 24: Tz__JmAnsem__SetupTop(); break;
-        case 27: func_002aed60(); break;
+        case 27: Tz__JmPuzzle__SetupTop(); break;
         case 26: case 34: Tz__JmTreasure__Setup(); break;
         case 35: Tz__JmQuest__Setup(); break;
         case 36: Tz__JmMiniGame__Setup(); break;

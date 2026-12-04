@@ -27,7 +27,7 @@ void func_00281e20(void);
 void func_00242618(s32, s32);
 void func_00287cc0(s32);
 // Sets up a menu screen: title/background layouts, the selected entry's name and icon.
-void func_002b12a0(void);  // 0x002b12a0: definition moved into src/anon/unit_002b0950.cpp
+void Tz__JmPuzzle__SetupItemGet(void);  // 0x002b12a0: definition moved into src/anon/unit_002b0950.cpp
 
 struct Gauge {
     u8* lay;

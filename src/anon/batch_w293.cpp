@@ -85,7 +85,7 @@ extern u8* D_0034e948;
 void Ti__ACTION_PO_JUMP__control(u8*, u8*);
 QWord* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 u8* func_002dc7c8(u8*);
-void func_002dd2d8(u8*, f32*, f32*);
+void Ti__MGJump__get_move_range(u8*, f32*, f32*);
 void Ti__ACTION_PO_JUMP_ROO__control(u8* s, u8* o);  // 0x002df868: definition moved into src/anon/unit_002de3c8.cpp
 }
 }

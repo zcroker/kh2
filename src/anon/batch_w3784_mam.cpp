@@ -24,7 +24,7 @@ void Tz__Select__SetCurrent(void*, s32, s32, s32, s32);
 void func_002449c0(void);
 s32 func_002891e8(void*);
 s32 func_00244ee8(s32);
-void func_002b4070(void*, s32, u8*, u8*, u8*, u8*, u8*, u8*, u8*, s32, Ent36*, s32, s32);
+void Tz__SmHelpMsg__Create(void*, s32, u8*, u8*, u8*, u8*, u8*, u8*, u8*, s32, Ent36*, s32, s32);
 s32 Tz__MUMI__SelCheck(s32);
 void mumi_pop_cursor_pos(void);
 void Tz__MUMI__LoopAll(void);

@@ -42,7 +42,7 @@ struct EObjVt { void* f[8]; void (*f20)(EObj*, EActor*, s32); };
 struct EObj { EObjVt* vt; };
 
 extern "C" {
-s32 func_002eb3b8(EActor*);
+s32 Ts__CheckCancel(EActor*);
 EV* YS__OBJ__get_pos(EActor*);
 EVR YS__OBJ__get_dir(EActor*);
 EVR func_002cba88(s32, const EV&, const EVR&, f32, f32);

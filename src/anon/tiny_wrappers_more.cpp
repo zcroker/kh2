@@ -281,52 +281,52 @@ u32 func_0028c7c0(u32, u32, u32, u32);
 u32 func_00290f78(u32, u32, u32, u32);
 extern "C" u32 Tz_LoadData_Clear(u32, u32, u32, u32) asm("_ZN2Tz8LoadData5ClearEi");
 u32 func_002ad018(u32, u32, u32, u32);
-u32 func_002b6c44(u32, u32, u32, u32);
-u32 func_002b7078(u32, u32, u32, u32);
-u32 func_002b70b8(u32, u32, u32, u32);
-u32 func_002b72e4(u32, u32, u32, u32);
-u32 func_002b78ec(u32, u32, u32, u32);
+u32 ssl_wave_transfer(u32, u32, u32, u32);
+u32 ssl_bgm_stop(u32, u32, u32, u32);
+u32 ssl_bgm_fade(u32, u32, u32, u32);
+u32 ssl_se_stop(u32, u32, u32, u32);
+u32 ssl_voice_stop(u32, u32, u32, u32);
 u32 func_002b9bd0(u32, u32, u32, u32);
 u32 func_002ba2e8(u32, u32, u32, u32);
 u32 func_002ba8e8(u32, u32, u32, u32);
-u32 func_002bac08(u32, u32, u32, u32);
+u32 sound_cpp_static_init(u32, u32, u32, u32);
 u32 func_002bafb0(u32, u32, u32, u32);
 u32 func_002bb0c8(u32, u32, u32, u32);
 u32 func_002bc1e8(u32, u32, u32, u32);
 u32 func_002bc358(u32, u32, u32, u32);
-u32 func_002bc588(u32, u32, u32, u32);
-u32 func_002bc7f0(u32, u32, u32, u32);
-u32 func_002bd2a8(u32, u32, u32, u32);
+u32 SOUND__createIopVoice(u32, u32, u32, u32);
+u32 se_cpp_static_init(u32, u32, u32, u32);
+u32 sound_get_bgm_wave_filename(u32, u32, u32, u32);
 u32 func_002c0738(u32, u32, u32, u32);
 u32 func_002c21e0(u32, u32, u32, u32);
 u32 func_002c5298(u32, u32, u32, u32);
 u32 func_002c63c8(u32, u32, u32, u32);
 u32 func_002c6cd8(u32, u32, u32, u32);
 u32 func_002cb188(u32, u32, u32, u32);
-u32 func_002cbd20(u32, u32, u32, u32);
+u32 Ti__Path__forward_pointer(u32, u32, u32, u32);
 u32 func_002ce598(u32, u32, u32, u32);
 u32 func_002ce910(u32, u32, u32, u32);
-u32 func_002cebc0(u32, u32, u32, u32);
+u32 Ti__MiniGame__stop(u32, u32, u32, u32);
 u32 Ti__MiniGame___prepare_zone(u32, u32, u32, u32);
-u32 func_002cf280(u32, u32, u32, u32);
+u32 Ti__LFlag__set(u32, u32, u32, u32);
 extern "C" u32 Ti_MGObj_OVR_initialize(u32, u32, u32, u32) asm("_ZN2Ti5MGObj15_OVR_initializeEv");
 u32 Ti__MGObj__check_all_leave(u32, u32, u32, u32);
 u32 func_002d1908(u32, u32, u32, u32);
 u32 func_002d1f40(u32, u32, u32, u32);
 u32 Ti__MGHachimitsu__update_camera(u32, u32, u32, u32);
-u32 func_002dce80(u32, u32, u32, u32);
+u32 Ti__MGJump__task_exec(u32, u32, u32, u32);
 u32 func_002dcea8(u32, u32, u32, u32);
 u32 func_002dd968(u32, u32, u32, u32);
 u32 Ti__MG_ALEscape__task_update_camera(u32, u32, u32, u32);
-u32 func_002e1288(u32, u32, u32, u32);
+u32 Ti__MG_ALEscape__post_exec(u32, u32, u32, u32);
 u32 func_002e1878(u32, u32, u32, u32);
 u32 Ti__MG_EHSidecar__exec(u32, u32, u32, u32);
-u32 func_002e2570(u32, u32, u32, u32);
-u32 func_002e27c8(u32, u32, u32, u32);
+u32 Ti__MG_EHSidecar__post_exec(u32, u32, u32, u32);
+u32 Ti__MG_EHSidecar__update_camera(u32, u32, u32, u32);
 u32 func_002e2e50(u32, u32, u32, u32);
 u32 func_002e3418(u32, u32, u32, u32);
 u32 func_002e3ef0(u32, u32, u32, u32);
-u32 func_002e7458(u32, u32, u32, u32);
+u32 Ti__IntervalVoice__stop(u32, u32, u32, u32);
 u32 func_002e7518(u32, u32, u32, u32);
 u32 func_002e7610(u32, u32, u32, u32);
 u32 func_002e7870(u32, u32, u32, u32);
@@ -335,8 +335,8 @@ u32 func_002e9200(u32, u32, u32, u32);
 u32 func_002e98b0(u32, u32, u32, u32);
 u32 func_002e98f0(u32, u32, u32, u32);
 u32 Ts__TARGET_SEARCHER__add(u32, u32, u32, u32);
-u32 func_002e9fa8(u32, u32, u32, u32);
-u32 func_002eaab0(u32, u32, u32, u32);
+u32 Ts__TARGET_SEARCHER__reset(u32, u32, u32, u32);
+u32 Ts__ACTION_DICE__jump(u32, u32, u32, u32);
 u32 func_002ead48(u32, u32, u32, u32);
 u32 func_002eaee8(u32, u32, u32, u32);
 u32 func_002eb460(u32, u32, u32, u32);
@@ -839,27 +839,27 @@ u32 func_002a8748(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002a8748: definition mo
 
 u32 func_002a9888(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002a9888: definition moved into src/anon/unit_002a92a0.cpp
 
-u32 func_002ba188(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba188: definition moved into src/anon/unit_002b9ab8.cpp
+u32 sound_wave_transfer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba188: definition moved into src/anon/unit_002b9ab8.cpp
 
-u32 func_002ba298(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba298: definition moved into src/anon/unit_002b9ab8.cpp
+u32 SOUND__bgmStop(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba298: definition moved into src/anon/unit_002b9ab8.cpp
 
-u32 func_002ba2b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba2b0: definition moved into src/anon/unit_002b9ab8.cpp
+u32 SOUND__bgmFadeOut(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba2b0: definition moved into src/anon/unit_002b9ab8.cpp
 
-u32 func_002ba310(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba310: definition moved into src/anon/unit_002b9ab8.cpp
+u32 sound_system_se_stop(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba310: definition moved into src/anon/unit_002b9ab8.cpp
 
 u32 func_002baa48(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002baa48: definition moved into src/anon/unit_002b9ab8.cpp
 
-u32 func_002bac58(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bac58: definition moved into src/anon/unit_002b9ab8.cpp
+u32 sound_cpp_global_ctor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bac58: definition moved into src/anon/unit_002b9ab8.cpp
 
 // 002bb050: _GLOBAL__I_ stub, now made by gcc in src/anon/unit_002bac78.cpp
 
 u32 func_002bc458(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bc458: definition moved into src/anon/unit_002bb8b0.cpp
 
-u32 func_002bc938(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bc938: definition moved into src/anon/unit_002bb8b0.cpp
+u32 se_cpp_global_ctor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bc938: definition moved into src/anon/unit_002bb8b0.cpp
 
 u32 func_002bc990(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bc990: definition moved into src/anon/unit_002bc978.cpp
 
-u32 func_002bd2f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bd2f0: definition moved into src/anon/unit_002bc978.cpp
+u32 sound_get_bgm_wave_filename_from_header(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bd2f0: definition moved into src/anon/unit_002bc978.cpp
 
 u32 func_002c0820(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c0820: definition moved into src/anon/unit_002bebd0.cpp
 
@@ -905,7 +905,7 @@ u32 func_002cedb8(u32 a0, u32 a1, u32 a2, u32 a3);  // 002cedb8: moved to src/ta
 
 u32 func_002cf248(u32 a0, u32 a1, u32 a2, u32 a3);  // 002cf248: moved to src/taito/minigame_base.cpp (linked unit)
 
-u32 func_002d1228(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d1228: definition moved into src/anon/unit_002cf260.cpp
+u32 Ti__MGPlayer___OVR_post_exec(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d1228: definition moved into src/anon/unit_002cf260.cpp
 
 u32 func_002d1880(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d1880: definition moved into src/anon/unit_002cf260.cpp
 
@@ -915,13 +915,13 @@ u32 func_002d2058(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d2058: definition mo
 
 u32 func_002d2140(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d2140: definition moved into src/anon/unit_002cf260.cpp
 
-u32 func_002d7408(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d7408: definition moved into src/anon/unit_002d6f70.cpp
+u32 Ti__MGHachimitsu__stop(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d7408: definition moved into src/anon/unit_002d6f70.cpp
 
 u32 func_002d8d08(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d8d08: definition moved into src/anon/unit_002d6f70.cpp
 
 u32 func_002dba28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002dba28: definition moved into src/anon/unit_002da040.cpp
 
-u32 func_002dc7d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002dc7d0: definition moved into src/anon/unit_002da040.cpp
+u32 Ti__MGJump__stop(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002dc7d0: definition moved into src/anon/unit_002da040.cpp
 
 u32 func_002dd1b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002dd1b0: definition moved into src/anon/unit_002da040.cpp
 
@@ -1015,7 +1015,7 @@ u32 func_002eab70(u32 a0, u32 a1, u32 a2, u32 a3);  // 002eab70: moved to src/an
 
 u32 func_002eac98(u32 a0, u32 a1, u32 a2, u32 a3);  // 002eac98: moved to src/anon/unit_002eaa68.cpp
 
-u32 func_002eacd0(u32 a0, u32 a1, u32 a2, u32 a3);  // 002eacd0: moved to src/anon/unit_002eaa68.cpp
+u32 Ts__ACTION_DICEJUMP__land(u32 a0, u32 a1, u32 a2, u32 a3);  // 002eacd0: moved to src/anon/unit_002eaa68.cpp
 
 u32 func_002eace8(u32 a0, u32 a1, u32 a2, u32 a3);  // 002eace8: moved to src/anon/unit_002eaa68.cpp
 

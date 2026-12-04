@@ -21,6 +21,6 @@ void func_00290420(s32);
 s32 func_00290580(s32);
 s32 func_002b55e0(void);
 void func_002b5af0(void);
-void func_002b6418(void);
+void Tz__CmSLBase__DeleteSelectorItem(void);
 s32 Tz__CmSave__Control(void);  // 0x00259c60: definition moved into src/anon/unit_002588e8.cpp
 }

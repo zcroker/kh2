@@ -160,8 +160,8 @@ void func_0031a260(void*, u32);
 struct T28d { u8 p[396]; u32 f396; u32 f400; u8 p2[9]; u8 b413; };
 void Tz__LightCur__setParent(T28d* t, u32 v);  // 0028d660: moved to src/anon/unit_0028c878.cpp
 
-void func_002bc470(u32);
-void func_002b6e24(u32, u32, u32);
+void SOUND__destroySeBank(u32);
+void ssl_se_transfer(u32, u32, u32);
 void SOUND__sebTransfer(u32 a, u32 b, u32 c);  // 0x002ba1b8: definition moved into src/anon/unit_002b9ab8.cpp
 
 extern u32 D_003617ec, D_003617f4;

@@ -60,7 +60,7 @@ extern u32 D_00347d24;
 Pos24* func_001aec40(void);  // get_global_1c9408c
 void func_00136840(void);
 u32 func_00136778(s32, s32);
-u32 func_002bc288(u32, u32);
+u32 SOUND__createBgLoopSe(u32, u32);
 // Tracks the current position record; reloads when the area/map changes.
 // 00136878: moved to src/harata/libdk/bgse.cpp
 }
@@ -341,7 +341,7 @@ extern Bits148* D_0035f610;
 Bits148* func_002a9d68(void);
 Tbl* func_00294000(s32);
 s32 func_002aad58(s32);
-s32 func_002aaf40(s32 id);  // 0x002aaf40: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmNewInfo__isWorldQuestHist(s32 id);  // 0x002aaf40: definition moved into src/anon/unit_002a99c8.cpp
 }
 }
 

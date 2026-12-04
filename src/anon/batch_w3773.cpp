@@ -7,7 +7,7 @@ u8* func_002a9d68(void);
 u8* Tz__JmPuzzle__GetImageInfo(s32);
 u32 func_002b2380(s32, s32);
 void Tz__JmPuzzle__UpdatePiece(s32);
-void func_002b3050(s32);
+void Tz__JmPuzzle__UpdateCursor(s32);
 extern G2b0* D_0035f638;
 
 void Tz__JmPuzzle__PieceRot(u32 a0);  // 0x002b0e78: definition moved into src/anon/unit_002b0950.cpp

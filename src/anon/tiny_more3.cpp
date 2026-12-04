@@ -21,4 +21,4 @@ void kn__Model__initModelObj(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0011ee98: defin
 
 u32 func_002537c8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002537c8: definition moved into src/anon/unit_002530c8.cpp
 
-u32 func_002b50e8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002b50e8: definition moved into src/anon/unit_002b3ac8.cpp
+u32 Tz__CmSLBase__isWarningWinWait(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002b50e8: definition moved into src/anon/unit_002b3ac8.cpp

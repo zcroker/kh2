@@ -2,7 +2,7 @@
 
 extern "C" {
 
-s32 func_002b6708(s32, s32, ...);
+s32 ssl_send_command(s32, s32, ...);
 s32 func_002b797c(s32 a, s32 b, s32 c);  // 0x002b797c: definition moved into src/anon/unit_002b6f28.cpp
 
 s32 func_002b7f3c(s32 a, s32 b);  // 0x002b7f3c: definition moved into src/anon/unit_002b6f28.cpp

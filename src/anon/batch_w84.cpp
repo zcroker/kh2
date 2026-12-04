@@ -308,7 +308,7 @@ void Tz__IShopInfo__AddItemData(Lst* p, u16* list, s32 n, u16 mask);  // 0x00264
 struct E12 { u32 a; s8 k; u8 pad[7]; };
 u8* func_00294000(s32);
 s32 Tz__JmInfo__isEnableDiagramChara(void*);  // record_lookup_success
-s32 func_002ae1b0(s32 a, s32 b);  // 0x002ae1b0: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmComplete__isDiagramComp(s32 a, s32 b);  // 0x002ae1b0: definition moved into src/anon/unit_002a99c8.cpp
 
 union GP { struct E16* p; u32 u; s16 h; };
 union GS { s16 v; u32 u; };
@@ -347,7 +347,7 @@ void wt3_2e9b58(u32, u32, u32) asm("_Z24Ts__TARGET_SEARCHER__addjjjj");
 extern u32 D_0035f620;
 extern u32 D_0035f62c;
 extern u32 D_0035f628;
-void func_002acda8(void);
+void Tz__JmComplete__Init(void);
 void Tz__JmComplete__CheckAll(void);
 void func_002ae280(u32*, u32*);
 void func_002aceb0(void);
@@ -388,7 +388,7 @@ static inline K96* KeyAt(K96* k, s32 i) {
     K96* r = k + i;
     return r;
 }
-f32 func_002e51b0(K96* k, f32 t);  // 0x002e51b0: definition moved into src/anon/unit_002e3f58.cpp
+f32 Ti__Cord__get_vertical_pos(K96* k, f32 t);  // 0x002e51b0: definition moved into src/anon/unit_002e3f58.cpp
 
 u8* func_00257770(void);
 u32 func_00257140(s32);

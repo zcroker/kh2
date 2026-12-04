@@ -211,12 +211,12 @@ void func_002b9b78(void);
 void func_002ba390(void);
 void func_002bc798(void);
 void func_002ba9c0(void);
-void func_002bc470(s32);
+void SOUND__destroySeBank(s32);
 void func_002baa60(void);
-void func_002bc608(s32);
-void func_002bbf98(void);
+void SOUND__destroyIopVoiceBank(s32);
+void SOUND__calcSe3D(void);
 extern u8 D_01e2a410[];
-void func_002b9fb0(void);  // 0x002b9fb0: definition moved into src/anon/unit_002b9ab8.cpp
+void SOUND__gumiInit(void);  // 0x002b9fb0: definition moved into src/anon/unit_002b9ab8.cpp
 
 // Init a node with a fresh nonzero id and append it to the global list.
 struct Nd28 { u8 pad[20]; s32 id; u8 pad2[4]; Nd28* next; u8 pad3[4]; s32 f36; u16 h40 : 16; u8 pad4[2]; u16 h44 : 16; u8 pad5[2]; u8 b48; u8 b49; };
@@ -236,9 +236,9 @@ void func_0016ace0(u32, Vec4*);
 extern f32 D_00375d40;
 void func_002deb18(u32 a0, u32 a1);  // 0x002deb18: definition moved into src/anon/unit_002de3c8.cpp
 
-s32 func_002eb3b8(u32);
-s32 func_002eb098(u32);
-void func_002eb1a0(u32);
+s32 Ts__CheckCancel(u32);
+s32 Ts__ACTION_SKATEBOARDRIDEEDGE__calc_movement(u32);
+void Ts__ACTION_SKATEBOARDRIDEEDGE__control(u32);
 extern f32 D_01e2c060;
 extern f32 D_00349e10;
 // 002ecb10: moved to src/anon/unit_002ec5f8.cpp

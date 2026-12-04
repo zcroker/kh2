@@ -6,7 +6,7 @@ struct V4_2386 {
 struct Box2386 {
     s32 w[6];
 };
-// Pooh honey minigame object: only the fields touched by func_002dc850.
+// Pooh honey minigame object: only the fields touched by Ti__MGJump__reset.
 struct HoneyGame2386 {
     u8 pad0[0x88];
     s32 f88;
@@ -31,5 +31,5 @@ void setHideGroup_2386(u32 g) asm("_ZN2dk3Map12setHideGroupEj");
 void func_002e4af8(void*);
 
 // 002dc850: reset the honey minigame state: rebuild the area box, hide map group 2, clear the counters.
-void func_002dc850(HoneyGame2386* p);  // 0x002dc850: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGJump__reset(HoneyGame2386* p);  // 0x002dc850: definition moved into src/anon/unit_002da040.cpp
 }

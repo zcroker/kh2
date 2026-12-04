@@ -211,7 +211,7 @@ s32 func_002a9470(void);  // 0x002a9470: definition moved into src/anon/unit_002
 
 u8* func_00294000(u32);
 extern u8* D_0035f620;
-s32 func_002ad660(void);  // 0x002ad660: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmComplete__isBattleComp(void);  // 0x002ad660: definition moved into src/anon/unit_002a99c8.cpp
 
 void func_002c1cb0(u32, u8);
 void func_002c1b60(u8* p, u8* a);  // 0x002c1b60: definition moved into src/anon/unit_002c10e0.cpp

@@ -45,7 +45,7 @@ void func_00226dc8();
 s32 func_00228378();
 u8* func_0014ac08();
 void dk__Vsync__initGameSpeed();
-s32 func_002bc7a8(s32);
+s32 SOUND__getLinkNum(s32);
 extern s32 D_0035de20;
 extern s32 D_0035de28;
 extern s32 D_0035de2c;

@@ -656,7 +656,7 @@ void Tz__JmDic__CtrlCharaInfo(void) asm("Tz__JmDic__CtrlCharaInfo");
 void Tz__JmDic__CtrlZoom(void) asm("Tz__JmDic__CtrlZoom");
 void Tz__JmAnsem__CtrlTop(void) asm("Tz__JmAnsem__CtrlTop");
 void Tz__JmAnsem__CtrlInfo(void) asm("Tz__JmAnsem__CtrlInfo");
-void func_002af010(void) asm("func_002af010");
+void Tz__JmPuzzle__Control(void) asm("Tz__JmPuzzle__Control");
 void Tz__JmTreasure__Control(void) asm("Tz__JmTreasure__Control");
 void Tz__JmQuest__Control(void) asm("Tz__JmQuest__Control");
 void Tz__JmMiniGame__Control(void) asm("Tz__JmMiniGame__Control");
@@ -767,7 +767,7 @@ other:
     case 31:
     case 32:
     case 33:
-        func_002af010();
+        Tz__JmPuzzle__Control();
         return 0;
     case 7:
     case 9:

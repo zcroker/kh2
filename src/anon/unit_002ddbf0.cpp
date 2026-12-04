@@ -75,7 +75,7 @@ extern f32 D_00349e10 asm("D_00349e10");
 void func_002d00d8(P*) asm("_Z13func_002d00d8Pv");
 s32 lflag_check(u8*, u32) asm("_ZN2Ti5LFlag5checkEj");
 void lflag_zero(u8*) asm("_ZN2Ti5LFlag4zeroEv");
-void lflag_set(u8*, s32, s32) asm("_Z16wtarget_002cf280jjjj");
+void lflag_set(u8*, s32, s32) asm("_Z14Ti__LFlag__setjjjj");
 void change_action(P*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");

@@ -313,7 +313,7 @@ extern char D_00371320[];
 u32 func_00232348(void);
 void func_002fee78(char*, const char*, ...);
 s32 strncmp(const char*, const char*, s32);
-void func_002baa08(u32, u32, s32, s32);
+void SOUND__voicePlay(u32, u32, s32, s32);
 // Plays the title voice lines when the event name matches.
 s32 func_002325f0(u8* o);  // 0x002325f0: definition moved into src/anon/unit_00231500.cpp
 
@@ -387,7 +387,7 @@ s32 func_002a4430(void);
 s32 func_002a43f0(void);
 void func_002ac8e0(s32);
 void func_002ab728(s32);
-void func_002abac8(s32);
+void Tz__JmNewInfo__SetNaviFlg(s32);
 void Tz__JmTreasure__UpdateList(void);
 extern u8* D_0035f5e4;
 struct W78Slot8 { u8 a, b, on, done; u8 pad[4]; };
@@ -404,18 +404,18 @@ void func_002ab728(s32 id);  // 0x002ab728: definition moved into src/anon/unit_
 
 extern s32 D_0035f62c;
 extern s32 D_0035f628;
-void func_002ad110(void);
+void Tz__JmComplete__CheckChara(void);
 void Tz__JmComplete__CheckAnsem(void);
 void Tz__JmComplete__CheckAlbum(void);
 void Tz__JmComplete__CheckBattle(void);
 void Tz__JmComplete__CheckQuest(void);
-void func_002ad878(void);
+void Tz__JmComplete__CheckMiniGame(void);
 void Tz__JmComplete__CheckTreasure(void);
-void func_002adbd0(void);
+void Tz__JmComplete__CheckNavi(void);
 void Tz__JmComplete__CheckSynthesis(void);
 void Tz__JmComplete__CheckPuzzle(void);
 void Tz__JmComplete__CheckStory(void);
-s32 func_002ae0c0(s32);
+s32 Tz__JmComplete__isStoryComp(s32);
 void Tz__JmComplete__CheckAll(void);  // 0x002acf48: definition moved into src/anon/unit_002a99c8.cpp
 }
 
@@ -457,7 +457,7 @@ struct W78VecC2 {
         return *this;
     }
 } __attribute__((aligned(16)));
-W78VecC2* func_002d1d30(W78VecC2* out, u8* cam, W78VecC2* pos);  // 0x002d1d30: definition moved into src/anon/unit_002cf260.cpp
+W78VecC2* Ti__MGOarashi__to_screen_ratio_pos(W78VecC2* out, u8* cam, W78VecC2* pos);  // 0x002d1d30: definition moved into src/anon/unit_002cf260.cpp
 
 extern u32 D_00361f60;
 extern u8 D_00362380;
@@ -465,12 +465,12 @@ extern u8 D_00362388;
 void func_0017f540(u8*, s32, f32, f32);
 u32 func_002d1260(void);
 void YS__OBJ__attach(u8*, u32, s32, s32);
-void func_002e7568(u8*, s32, void*, f32);
+void Ti__play_voice_rand(u8*, s32, void*, f32);
 u8* func_002d1878(u32);
-void func_002e7340(u8*, u8*, s32, void*, f32, f32);
+void Ti__IntervalVoice__start(u8*, u8*, s32, void*, f32, f32);
 
 u8* YS__OBJ__Each(u8*);
 s32 func_0019c768(u8*);
 s32 func_0016a060(u8*);
-void func_002cf280(u8*, s32, s32);
+void Ti__LFlag__set(u8*, s32, s32);
 }

@@ -40,7 +40,7 @@ s32 IsHide278(CurItem278*) asm("_ZN2dk5Obj2D6isHideEv");
 void Show278(CurItem278*) asm("_ZN2dk5Obj2D4showEv");
 void SetNum278(CurItem278*, s32) asm("_ZN2dk6Sprite6setNumEi");
 void Attach278(CurItem278*, CurItem278*) asm("_ZN2Tz10MenuCursor12AttachSpriteEz");
-void func_002b2da8(s32 idx);  // 0x002b2da8: definition moved into src/anon/unit_002b2a18.cpp
+void Tz__JmPuzzle__ShowCursor(s32 idx);  // 0x002b2da8: definition moved into src/anon/unit_002b2a18.cpp
 }
 struct Big278 { Big278* next; s32 k, maxwds, sign, wds; u32 x[1]; };
 extern "C" {

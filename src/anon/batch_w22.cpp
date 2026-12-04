@@ -206,15 +206,15 @@ void func_0028b870(void*);
 void func_0028b750(void** p);  // 0x0028b750: definition moved into src/anon/unit_00288b00.cpp
 
 // --- 002ba8a8
-void func_002b7078(u32);
-void func_002b72e4(s32, s32, u32);
+void ssl_bgm_stop(u32);
+void ssl_se_stop(s32, s32, u32);
 void func_002baa60(void);
 void func_002b83b4(void);
-void func_002ba8a8(void);  // 0x002ba8a8: definition moved into src/anon/unit_002b9ab8.cpp
+void sound_stop_all(void);  // 0x002ba8a8: definition moved into src/anon/unit_002b9ab8.cpp
 
 // --- 002bc358
 u32 func_002bbda0(u32);
-void func_002bbf68(u32, u32);
+void se3d_node_destroy(u32, u32);
 void MenuSound_StopBgSeHandle(u32, u32) asm("_ZN2Tz9MenuSound14StopBgSeHandleEz");
 // 0x002bc358: definition moved into src/anon/unit_002bb8b0.cpp
 

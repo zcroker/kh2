@@ -47,13 +47,13 @@ extern s32 D_003417a8;
 void friend_obj_list_compact(void);  // 0x001127c0: definition moved into src/anon/unit_001117d8.cpp
 
 s16* func_001aec40(u32);  // get_global_1c9408c
-u32 func_002ba0b0(s32);
-u32 func_002ba0f8(s32);
+u32 sound_get_seb_filename(s32);
+u32 sound_get_wave_filename(s32);
 u32 func_00136790(u32, u32*);
 void dk__BGSE__readFileThread(u32, u32, u32);
 void func_001367c8(u32);
-void func_002ba7c8(u32);
-void func_002ba3e8(u32, u32, u32, u32, u32, s32*, u32, u32);
+void sound_wait_transfer(u32);
+void sound_set_se_impl(u32, u32, u32, u32, u32, s32*, u32, u32);
 struct W93Pair { u32 pad; s16 b; s16 a; };
 extern W93Pair D_003b8b20;
 extern s32 D_003b8b38;

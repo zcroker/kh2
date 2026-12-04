@@ -12,7 +12,7 @@ void YS__OBJ__get_lightcycle_movement(void*, u32, u32, f32);
 extern u8 D_01c5f480[16];
 u32 kn__getCamera(s32);  // buffer_get_by_index
 void kn__Camera__getReference(u32, void*);  // vec_copy_at96_if_diff
-u32 func_002cd1d8(void*, u32);
+u32 Ti__Path__CreateActivePath(void*, u32);
 void Ti__Path__reset_active_path(u32, void*, u32);
 void func_00192f78(void*);  // obj_init_float_const
 void func_001ab750(u32, void*);
@@ -48,15 +48,15 @@ void func_002bce40(void*);
 void SE_BANK__clearField(void*);
 void func_002b9b78(void);
 void func_002ba390(void);
-void func_002b9ed0(void);
+void SOUND__worldInit(void);
 extern u8 D_01e2a410[];
-void func_002baa78(void);
-void func_002bcfe8(void*);
-void func_002bd030(void*);
-void func_002bd078(void*);
-void func_002bd0b8(void*);
-void func_002bd100(void*);
-void func_002bd140(void*);
+void SOUND__worldClear(void);
+void SE_BANK__backGroundClear(void*);
+void SE_BANK__backGroundDestroy(void*);
+void SE_BANK__footStepClear(void*);
+void SE_BANK__footStepDestroy(void*);
+void SE_BANK__weaponClear(void*);
+void SE_BANK__weaponDestroy(void*);
 extern u8 D_01e2a568[];
 extern u8 D_00374f70[];
 void func_002fee78(void*, void*, u32);
@@ -70,7 +70,7 @@ void* func_001050d8(u32);
 void* Ti__MGOarashi__MGOarashi(void*, u32, u32);
 void func_002cfeb0(void*, u32, u32, u32);  // obj_init_field1416_bit800
 extern u8 D_00362858[];
-void func_002cf280(void*, u32, u32);
+void Ti__LFlag__set(void*, u32, u32);
 extern u8 D_00362eb8[];
 void func_002e70b0(void*);
 void func_00106420(void*);
@@ -168,16 +168,16 @@ void Tz__CmComm__InitConfirmMess(u16* a);  // 0x00258ce8: definition moved into 
 // Sets bit n in the bitmap returned by func_002a9d68.
 void func_002aa048(u32 n);  // 0x002aa048: definition moved into src/anon/unit_002a99c8.cpp
 
-void func_002b9e80(void);  // 0x002b9e80: definition moved into src/anon/unit_002b9ab8.cpp
+void SOUND__fieldInit(void);  // 0x002b9e80: definition moved into src/anon/unit_002b9ab8.cpp
 
-void func_002b9ed0(void);  // 0x002b9ed0: definition moved into src/anon/unit_002b9ab8.cpp
+void SOUND__worldInit(void);  // 0x002b9ed0: definition moved into src/anon/unit_002b9ab8.cpp
 
-void* func_002ba0b0(u32 a);  // 0x002ba0b0: definition moved into src/anon/unit_002b9ab8.cpp
+void* sound_get_seb_filename(u32 a);  // 0x002ba0b0: definition moved into src/anon/unit_002b9ab8.cpp
 
 // Deleting destructor.
 void func_002d0028(u8* p);  // 0x002d0028: definition moved into src/anon/unit_002cf260.cpp
 
-void* func_002d1270(u32 a, u32 b);  // 0x002d1270: definition moved into src/anon/unit_002cf260.cpp
+void* Ti__MGOarashi__init(u32 a, u32 b);  // 0x002d1270: definition moved into src/anon/unit_002cf260.cpp
 
 void Ti__MGHachimitsuGimObj__MGHachimitsuGimObj(u8* p, u32 a, u32 b);  // 0x002daa98: definition moved into src/anon/unit_002da040.cpp
 

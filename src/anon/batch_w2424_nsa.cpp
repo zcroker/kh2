@@ -47,6 +47,6 @@ s32 func_002cf270(void*, s32);
 void* YS__OBJ__search_collision(Obj2e0230*, s32, s32);
 s32 func_0018a550(void*, void*);
 s32 func_002df198(Self2e0230*);
-void func_002dfe38(Self2e0230*, void*, Obj2e0230*, s32, f32);
-s32 func_002e0230(Self2e0230* self, void* ent);  // 0x002e0230: definition moved into src/anon/unit_002de3c8.cpp
+void Ti__ACTION_PO_JUMP_PLAYER__land_balloon(Self2e0230*, void*, Obj2e0230*, s32, f32);
+s32 Ti__ACTION_PO_JUMP_PLAYER__check_collision(Self2e0230* self, void* ent);  // 0x002e0230: definition moved into src/anon/unit_002de3c8.cpp
 }

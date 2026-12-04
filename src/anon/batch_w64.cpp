@@ -332,7 +332,7 @@ u8* func_001050d8(u32);
 void func_002cb5d8(u8*, f32);
 void Ti__Path__reset_active_path(u8*, u32, u32);
 
-u8* func_002cd1d8(u32 a, u32 b);  // 0x002cd1d8: definition moved into src/taito/path.cpp
+u8* Ti__Path__CreateActivePath(u32 a, u32 b);  // 0x002cd1d8: definition moved into src/taito/path.cpp
 
 // ---------------------------------------------------------------------------
 extern u32 D_00361f60;

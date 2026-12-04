@@ -187,7 +187,7 @@ void func_002be7b8(u8* p, u32 a, u32 b);  // 0x002be7b8: definition moved into s
 
 void func_002bfb40(void);  // 0x002bfb40: definition moved into src/anon/unit_002bebd0.cpp
 
-u32 func_002cebc8(u32 a);  // 002cebc8: moved to src/taito/minigame_base.cpp (linked unit)
+u32 Ti__MiniGame__is_enable_unit(u32 a);  // 002cebc8: moved to src/taito/minigame_base.cpp (linked unit)
 
 u8 func_002e0e70(u8* p);  // 0x002e0e70: definition moved into src/anon/unit_002de3c8.cpp
 

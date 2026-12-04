@@ -215,7 +215,7 @@ void Tz__JmPuzzle__LeaveAll(void);  // 0x002b2840: definition moved into src/ano
 
 s32 func_002bc988(s32);
 void func_002bc9a8(void*, s32, s32);  // find_entry12_set_field
-void func_002bcbf0(u8* o, s32 a1, s32 a2, s32* a3, s32* t0);  // 0x002bcbf0: definition moved into src/anon/unit_002bc978.cpp
+void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0);  // 0x002bcbf0: definition moved into src/anon/unit_002bc978.cpp
 
 struct VObj { s32 (**vt)(VObj*); };
 s32 func_002df0d8(VObj* o, u8* b);  // 0x002df0d8: definition moved into src/anon/unit_002de3c8.cpp

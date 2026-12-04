@@ -35,11 +35,11 @@ void kn__Friend__followPlayer(u8* p);  // 0x00110500: definition moved into src/
 // ---- 00136560
 extern "C" {
 s16* func_001aec40(void);  // get_global_1c9408c
-void* func_002ba0f8(s32);
+void* sound_get_wave_filename(s32);
 void* func_00136790(void*, u32*);
 void dk__BGSE__readFileThread(void*, void*, void*);
 void func_002ba5d0(void*, u32);
-void func_002ba7c8(void*);
+void sound_wait_transfer(void*);
 void func_001367c8(void*);
 void func_001364b8(void*, s32, s32);
 extern s16 D_003b8b2c[];
@@ -224,17 +224,17 @@ void pppDrawMdlLoop(u8* self, u8* ent, u8* desc);  // 0x001f04a8: definition mov
 // ---- 00225898
 extern "C" {
 s32 sa__EVENT__checkStart(s32);
-s32 func_002b7148(s32);
-void func_002ba298(s32);
-u32 func_002bd260(s16);
+s32 ssl_bgm_play_pending_count(s32);
+void SOUND__bgmStop(s32);
+u32 SOUND__getBgmFileName(s16);
 u8* func_00227a60(u32, s32);
-u32 func_002bd2f0(u32, u32*);
+u32 sound_get_bgm_wave_filename_from_header(u32, u32*);
 void func_002bd230(u32, s16);
 void func_00136b48(s32, s16);  // entry16_set_word0
 void func_00136b60(s32, s16);
 void func_00136b78(s32, s32);  // entry16_set_field8
 void func_00225738(void);
-void func_002baf48(s32, s32, u32, u32, void (*)(void), u8*);
+void transfer_request(s32, s32, u32, u32, void (*)(void), u8*);
 
 void sa__EVENT__set_bgm_send(u8* p);  // 0x00225898: definition moved into src/anon/unit_00224780.cpp
 }
@@ -400,7 +400,7 @@ void Tz__JmTreasure__CreateCursor(void);  // 0x002a4470: definition moved into s
 }
 // ---- 002eaf48
 extern "C" {
-void func_002cbf08(void*, u32);
+void Ti__Path__get_current_dir(void*, u32);
 void YS__OBJ__get_dir(void*, u8*);
 double fptodp(f32);  // float_to_double
 s32 dpcmp(double, double);  // double_compare
@@ -428,7 +428,7 @@ extern "C" {
 // ---- 002e71a0
 extern "C" {
 u32 func_002e64e8(u8, u8, u32);
-u8* func_002e64b8(u32, u32);  // list_advance_count
+u8* Ti__Afp__getData(u32, u32);  // list_advance_count
 }
 struct Skel2e7 {
     u32 id;

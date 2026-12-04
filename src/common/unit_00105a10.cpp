@@ -5,9 +5,9 @@
 // region.cpp follows.
 
 extern "C" {
-void func_002bd260(u32);
+void SOUND__getBgmFileName(u32);
 void SOUND__readBgmThread(u32);
-void func_002ba220(u32, u32, u32, u32, u32, u32);
+void SOUND__bgmPlay(u32, u32, u32, u32, u32, u32);
 void func_00106048(void);
 void WORLDMAP__gumiToWorldMap(void);
 void func_002bd788(u32);
@@ -38,12 +38,12 @@ void func_00105a18(void) {
 void func_00105a20(void) {
     u8 pad[64];
 
-    func_002bd260(0);
+    SOUND__getBgmFileName(0);
 
     f32 f20 = 0.0f;
     SOUND__readBgmThread(0);
 
-    func_002ba220(0, 12288, 12288, 0, 0, 0);
+    SOUND__bgmPlay(0, 12288, 12288, 0, 0, 0);
 
     func_00106048();
     WORLDMAP__gumiToWorldMap();

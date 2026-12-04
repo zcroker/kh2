@@ -179,8 +179,8 @@ u32 func_002bcb60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n002bcbf0 {
 s32 func_002bc988(s32) asm("func_002bc988");
 void func_002bc9a8(void*, s32, s32) asm("func_002bc9a8");
-void func_002bcbf0(u8* o, s32 a1, s32 a2, s32* a3, s32* t0) asm("func_002bcbf0");
-void func_002bcbf0(u8* o, s32 a1, s32 a2, s32* a3, s32* t0) {
+void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0) asm("SE_BANK__getBackGroundBank");
+void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0) {
     *t0 = func_002bc988(a1);
     s32 m = *(s32*)(o + 332);
     *a3 = m;
@@ -204,7 +204,7 @@ void func_002bcc60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
     u32 s19 = a3;
     u32 s18 = a4;
 
-    func_002bcf58(s16);
+    SE_BANK__objectClear(s16);
     SE_BANK__objectDestroy(s16);
     func_002bd1c0(s16);
 
@@ -343,7 +343,7 @@ void func_002bce40(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 002bce50 from src/anon/batch_w65.cpp
 namespace n002bce50 {
 extern u32 D_003616f8[] asm("D_003616f8");
-void func_002bc470(u32) asm("func_002bc470");
+void SOUND__destroySeBank(u32) asm("SOUND__destroySeBank");
 struct Ent12b { u32 a; s32 b; u32 c; };
 void SE_BANK__clearField(u8* p) asm("SE_BANK__clearField");
 void SE_BANK__clearField(u8* p) {
@@ -357,7 +357,7 @@ void SE_BANK__clearField(u8* p) {
         e->a = *s;
         e->b = -1;
         e->c = 0;
-        func_002bc470(*s);
+        SOUND__destroySeBank(*s);
         e++;
         s++;
     }
@@ -373,7 +373,7 @@ void SE_BANK::setGumiMode() {
 // ---- 002bcee8 from src/anon/batch_w49.cpp
 namespace n002bcee8 {
 extern u32 D_00361768[] asm("D_00361768");
-void func_002bc470(u32) asm("func_002bc470");
+void SOUND__destroySeBank(u32) asm("SOUND__destroySeBank");
 void SE_BANK__clearGumi(u32* p) asm("SE_BANK__clearGumi");
 void SE_BANK__clearGumi(u32* p) {
     u32* s = D_00361768;
@@ -381,7 +381,7 @@ void SE_BANK__clearGumi(u32* p) {
         p[0] = *s;
         p[1] = -1;
         p[2] = 0;
-        func_002bc470(*s);
+        SOUND__destroySeBank(*s);
         p += 3;
         s++;
     }
@@ -391,8 +391,8 @@ void SE_BANK__clearGumi(u32* p) {
 // ---- 002bcf58 from src/anon/auto200_999.cpp
 namespace n002bcf58 {
 extern u8 D_003616f8 asm("D_003616f8");
-void func_002bcf58(u32 *a0) asm("_Z13func_002bcf58Pj");
-void func_002bcf58(u32 *a0) {
+void SE_BANK__objectClear(u32 *a0) asm("_Z20SE_BANK__objectClearPj");
+void SE_BANK__objectClear(u32 *a0) {
     u32 thirty = 30;
     u32 neg1 = 0xFFFFFFFF;
     a0[82] = thirty;
@@ -415,14 +415,14 @@ void func_002bcf58(u32 *a0) {
 // ---- 002bcfa0 from src/anon/tiny_auto80_queue.cpp
 namespace n002bcfa0 {
 extern u8 D_003616f8 asm("D_003616f8");
-void func_002bc470(...) asm("func_002bc470");
+void SOUND__destroySeBank(...) asm("SOUND__destroySeBank");
 void SE_BANK__objectDestroy() asm("_Z22SE_BANK__objectDestroyv");
 void SE_BANK__objectDestroy() {
     u32* base = (u32*)&D_003616f8;
     u32* p = (u32*)((u8*)base + 44);
     s32 i = 13;
     do {
-        func_002bc470(*p);
+        SOUND__destroySeBank(*p);
         i -= 1;
         p = (u32*)((u8*)p + 4);
     } while (i >= 0);
@@ -432,8 +432,8 @@ void SE_BANK__objectDestroy() {
 // ---- 002bcfe8 from src/anon/tiny_auto80_queue.cpp
 namespace n002bcfe8 {
 extern u8 D_003616f8 asm("D_003616f8");
-void func_002bcfe8(u32* a0) asm("_Z13func_002bcfe8Pj");
-void func_002bcfe8(u32* a0) {
+void SE_BANK__backGroundClear(u32* a0) asm("_Z24SE_BANK__backGroundClearPj");
+void SE_BANK__backGroundClear(u32* a0) {
     u32 thirty = 20;
     u32 neg1 = 0xFFFFFFFF;
     a0[83] = thirty;
@@ -456,14 +456,14 @@ void func_002bcfe8(u32* a0) {
 // ---- 002bd030 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd030 {
 extern u8 D_003616f8 asm("D_003616f8");
-void func_002bc470(...) asm("func_002bc470");
-void func_002bd030() asm("_Z13func_002bd030v");
-void func_002bd030() {
+void SOUND__destroySeBank(...) asm("SOUND__destroySeBank");
+void SE_BANK__backGroundDestroy() asm("_Z26SE_BANK__backGroundDestroyv");
+void SE_BANK__backGroundDestroy() {
     u32* base = (u32*)&D_003616f8;
     u32* p = (u32*)((u8*)base + 100);
     s32 i = 1;
 loop:
-    func_002bc470(*p);
+    SOUND__destroySeBank(*p);
     i -= 1;
     if (i >= 0) {
         p = (u32*)((u8*)p + 4);
@@ -475,8 +475,8 @@ loop:
 // ---- 002bd078 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd078 {
 extern u8 D_003616f8 asm("D_003616f8");
-void func_002bd078(u32* a0) asm("_Z13func_002bd078Pj");
-void func_002bd078(u32* a0) {
+void SE_BANK__footStepClear(u32* a0) asm("_Z22SE_BANK__footStepClearPj");
+void SE_BANK__footStepClear(u32* a0) {
     a0 = (u32*)((u8*)a0 + 24);
     u32 neg1 = 0xFFFFFFFF;
     u32* base = (u32*)&D_003616f8;
@@ -497,14 +497,14 @@ void func_002bd078(u32* a0) {
 // ---- 002bd0b8 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd0b8 {
 extern u8 D_003616f8 asm("D_003616f8");
-void func_002bc470(...) asm("func_002bc470");
-void func_002bd0b8() asm("_Z13func_002bd0b8v");
-void func_002bd0b8() {
+void SOUND__destroySeBank(...) asm("SOUND__destroySeBank");
+void SE_BANK__footStepDestroy() asm("_Z24SE_BANK__footStepDestroyv");
+void SE_BANK__footStepDestroy() {
     u32* base = (u32*)&D_003616f8;
     u32* p = (u32*)((u8*)base + 8);
     s32 i = 4;
 loop:
-    func_002bc470(*p);
+    SOUND__destroySeBank(*p);
     i -= 1;
     if (i >= 0) {
         p = (u32*)((u8*)p + 4);
@@ -516,8 +516,8 @@ loop:
 // ---- 002bd100 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd100 {
 extern u8 D_003616f8 asm("D_003616f8");
-void func_002bd100(u32* a0) asm("_Z13func_002bd100Pj");
-void func_002bd100(u32* a0) {
+void SE_BANK__weaponClear(u32* a0) asm("_Z20SE_BANK__weaponClearPj");
+void SE_BANK__weaponClear(u32* a0) {
     a0 = (u32*)((u8*)a0 + 84);
     u32 neg1 = 0xFFFFFFFF;
     u32* base = (u32*)&D_003616f8;
@@ -538,14 +538,14 @@ void func_002bd100(u32* a0) {
 // ---- 002bd140 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd140 {
 extern u8 D_003616f8 asm("D_003616f8");
-void func_002bc470(...) asm("func_002bc470");
-void func_002bd140() asm("_Z13func_002bd140v");
-void func_002bd140() {
+void SOUND__destroySeBank(...) asm("SOUND__destroySeBank");
+void SE_BANK__weaponDestroy() asm("_Z22SE_BANK__weaponDestroyv");
+void SE_BANK__weaponDestroy() {
     u32* base = (u32*)&D_003616f8;
     u32* p = (u32*)((u8*)base + 28);
     s32 i = 3;
 loop:
-    func_002bc470(*p);
+    SOUND__destroySeBank(*p);
     i -= 1;
     if (i >= 0) {
         p = (u32*)((u8*)p + 4);
@@ -556,12 +556,12 @@ loop:
 
 // ---- 002bd188 from src/anon/batch_w12.cpp
 namespace n002bd188 {
-void func_002b6adc(s32, u32) asm("func_002b6adc");
+void ssl_clear_bank(s32, u32) asm("ssl_clear_bank");
 void func_002b6ab8(void) asm("func_002b6ab8");
 void func_002bd188(u32 a, u32 b) asm("func_002bd188");
 void func_002bd188(u32 a, u32 b) {
-    func_002b6adc(2, b);
-    func_002b6adc(0, b);
+    ssl_clear_bank(2, b);
+    ssl_clear_bank(0, b);
     func_002b6ab8();
 }
 }  // namespace n002bd188
@@ -569,14 +569,14 @@ void func_002bd188(u32 a, u32 b) {
 // ---- 002bd1c0 from src/anon/batch_w25.cpp
 namespace n002bd1c0 {
 extern u32 D_003616f8[] asm("D_003616f8");
-void func_002b6adc(u32, u32) asm("func_002b6adc");
+void ssl_clear_bank(u32, u32) asm("ssl_clear_bank");
 void func_002b6ab8(void) asm("func_002b6ab8");
 void func_002bd1c0(void) asm("func_002bd1c0");
 void func_002bd1c0(void) {
     s32 i;
     for (i = 11; i < 25; i++) {
-        func_002b6adc(2, D_003616f8[i]);
-        func_002b6adc(0, D_003616f8[i]);
+        ssl_clear_bank(2, D_003616f8[i]);
+        ssl_clear_bank(0, D_003616f8[i]);
     }
     func_002b6ab8();
 }
@@ -631,8 +631,8 @@ void func_002fee78(char*, const char*, ...) asm("func_002fee78");
 void strlen(char*) asm("strlen");
 extern char D_01e2bba0[] asm("D_01e2bba0");
 extern char D_00374fa8[] asm("D_00374fa8");
-char* func_002bd260(u32 a) asm("func_002bd260");
-char* func_002bd260(u32 a) {
+char* SOUND__getBgmFileName(u32 a) asm("SOUND__getBgmFileName");
+char* SOUND__getBgmFileName(u32 a) {
     func_002fee78(D_01e2bba0, D_00374fa8, a);
     strlen(D_01e2bba0);
     return D_01e2bba0;
@@ -643,13 +643,13 @@ extern "C" const char D_00374fc0[] = "bgm/wave%04d.wd";
 
 // ---- 002bd2a8 from src/anon/tiny_auto80_solver.cpp
 namespace n002bd2a8 {
-u32 func_002bd2a8(u32) asm("_Z13func_002bd2a8j");
+u32 sound_get_bgm_wave_filename(u32) asm("_Z27sound_get_bgm_wave_filenamej");
 u32 func_002fee78(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002fee78jjjjjjjj");
 u32 strlen(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z6strlenjjjjjjjj");
 extern u8 D_00374fc0 asm("D_00374fc0");
 extern u8 D_01e2bbe0 asm("D_01e2bbe0");
-u32 func_002bd2a8(u32 a0) asm("_Z13func_002bd2a8j");
-u32 func_002bd2a8(u32 a0) {
+u32 sound_get_bgm_wave_filename(u32 a0) asm("_Z27sound_get_bgm_wave_filenamej");
+u32 sound_get_bgm_wave_filename(u32 a0) {
     u32 s0 = (u32)&D_01e2bbe0;
     ((u32(*)(u32, u32, u32))func_002fee78)(s0, (u32)&D_00374fc0, a0);
     ((u32(*)(u32))strlen)(s0);
@@ -661,11 +661,11 @@ extern "C" const s32 D_00374fd0 = 0x8000;
 
 // ---- 002bd2f0 from src/anon/tiny_wrappers_more.cpp
 namespace n002bd2f0 {
-u32 func_002bd2a8(u32, u32, u32, u32) asm("_Z13func_002bd2a8jjjj");
-u32 func_002bd2f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002bd2f0jjjj");
-u32 func_002bd2f0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 sound_get_bgm_wave_filename(u32, u32, u32, u32) asm("_Z27sound_get_bgm_wave_filenamejjjj");
+u32 sound_get_bgm_wave_filename_from_header(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z39sound_get_bgm_wave_filename_from_headerjjjj");
+u32 sound_get_bgm_wave_filename_from_header(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)(a1) + 0u) = (u32)(((u32)(*(u16*)((u32)(a0) + 6u))));
-    return func_002bd2a8(((u32)(*(u16*)((u32)(a0) + 6u))), a1, a2, a3);
+    return sound_get_bgm_wave_filename(((u32)(*(u16*)((u32)(a0) + 6u))), a1, a2, a3);
 }
 }  // namespace n002bd2f0
 
@@ -675,14 +675,14 @@ struct Heap2bd310;
 struct Heap2bd310Vt { void* (*alloc)(Heap2bd310*, u32, s32); void (*free)(Heap2bd310*, void*); };
 struct Heap2bd310 { Heap2bd310Vt* vt; };
 struct Ctx2bd310 { u32 f0; void* file; u32 f8; void* f12; Heap2bd310* heap; };
-void func_002ba298(void*) asm("func_002ba298");
+void SOUND__bgmStop(void*) asm("SOUND__bgmStop");
 s32 func_001688c8(void*) asm("func_001688c8");
 void YS__FILE__ReadBack(void*, void*, s32, s32) asm("YS__FILE__ReadBack");
 s32 YS__CACHE_BUFF__IsFlushing(void) asm("YS__CACHE_BUFF__IsFlushing");
 void func_00102448(Ctx2bd310*, s32) asm("func_00102448");
-void func_002baf48(void*, s32, void*, s32, s32, s32) asm("func_002baf48");
+void transfer_request(void*, s32, void*, s32, s32, s32) asm("transfer_request");
 s32 func_002ba200(void) asm("func_002ba200");
-void* func_002bd2f0(void*, s32*) asm("func_002bd2f0");
+void* sound_get_bgm_wave_filename_from_header(void*, s32*) asm("sound_get_bgm_wave_filename_from_header");
 s32 func_002bd230(s32, u32) asm("func_002bd230");
 void SOUND__readBgmThread(Ctx2bd310* c) asm("SOUND__readBgmThread");
 void SOUND__readBgmThread(Ctx2bd310* c)
@@ -691,16 +691,16 @@ void SOUND__readBgmThread(Ctx2bd310* c)
     void* fh = c->file;
     void* x = c->f12;
     u32 y = c->f8;
-    func_002ba298(x);
+    SOUND__bgmStop(x);
     s32 sz = func_001688c8(fh);
     void* raw = h->vt->alloc(h, (sz + 2111) & ~2047, 0);
     void* buf = (void*)(((u32)raw + 63) & ~63);
     YS__FILE__ReadBack(fh, buf, 0, 0);
     while (YS__CACHE_BUFF__IsFlushing()) func_00102448(c, 0);
-    func_002baf48(x, 2, buf, sz, 0, 0);
+    transfer_request(x, 2, buf, sz, 0, 0);
     while (func_002ba200()) func_00102448(c, 0);
     s32 out = 0;
-    void* r = func_002bd2f0(buf, &out);
+    void* r = sound_get_bgm_wave_filename_from_header(buf, &out);
     h->vt->free(h, raw);
     if (func_002bd230(out, y)) return;
     s32 sz2 = func_001688c8(r);
@@ -708,7 +708,7 @@ void SOUND__readBgmThread(Ctx2bd310* c)
     void* buf2 = (void*)(((u32)raw2 + 63) & ~63);
     YS__FILE__ReadBack(r, buf2, 0, 0);
     while (YS__CACHE_BUFF__IsFlushing()) func_00102448(c, 0);
-    func_002baf48(0, 1, buf2, sz2, 0, 0);
+    transfer_request(0, 1, buf2, sz2, 0, 0);
     while (func_002ba200()) func_00102448(c, 0);
     h->vt->free(h, raw2);
 }

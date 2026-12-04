@@ -22,7 +22,7 @@ void Tz__JmWorldSel__Setup(void);
 void Tz__JmReport__Setup(void);
 void Tz__JmDic__Setup(void);
 void Tz__JmAnsem__SetupTop(void);
-void func_002aed60(void);
+void Tz__JmPuzzle__SetupTop(void);
 void Tz__JmTreasure__Setup(void);
 void Tz__JmQuest__Setup(void);
 void Tz__JmMiniGame__Setup(void);

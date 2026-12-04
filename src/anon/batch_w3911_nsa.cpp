@@ -77,4 +77,4 @@ void Ti__Cord__draw(void*, W2dc988Mtx*, s32, u64);
 
 // Minigame pot marker draw: skip when the bounding box is off screen, then
 // draw with proj * camera * (translate(0,300,0) * rotateX(pi)).
-void func_002dc988(s32 arg);  // 0x002dc988: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGJump__draw(s32 arg);  // 0x002dc988: definition moved into src/anon/unit_002da040.cpp

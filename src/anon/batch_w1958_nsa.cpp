@@ -49,7 +49,7 @@ void func_001904a8(V58a*, void*);
 extern V58a D_01e2bc70;
 extern V58a D_01e2bc80;
 extern V58a D_01e2bc90;
-void func_002dd2d8(s32, f32*, f32*);
+void Ti__MGJump__get_move_range(s32, f32*, f32*);
 f32 func_00106558(f32);
 extern s32 D_00361f60;
 extern void* D_0034e948;

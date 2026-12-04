@@ -63,12 +63,12 @@ Cfg2d6* config2d6(Mg2d6*) asm("_ZN2Ti9MGOarashi6configEv");
 s32 is_attach2d6(Act2d6*) asm("_ZN2YS3OBJ9is_attachEv");
 V299 getpos2d6(Act2d6*) asm("_Z23YS__OBJ__get_target_posjjjj");
 void setdir2d6(Act2d6*, V299*, f32) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");
-void wt2cf280(void*, s32, s32) asm("_Z16wtarget_002cf280jjjj");
-void func_002d6600(Act2d6*, V299*);
+void wt2cf280(void*, s32, s32) asm("_Z14Ti__LFlag__setjjjj");
+void Ti__MGOarashiPo__separate(Act2d6*, V299*);
 void Ti__MGOarashiGimObj__force_destroy(Act2d6*);
 f32 fabsf(f32);  // fabsf
 static inline u8 pos2d6(Act2d6* t) { return 0.0f < t->f2780; }
-void func_002d6750(Act2d6* a, Ctx2d6* c);  // 0x002d6750: definition moved into src/anon/unit_002d62d0.cpp
+void Ti__MGOarashiPo___OVR_exec_damage(Act2d6* a, Ctx2d6* c);  // 0x002d6750: definition moved into src/anon/unit_002d62d0.cpp
 struct Obj2d69 { u8 pad[56]; f32 f56; };
 void func_002d6948(Act2d6* a, Obj2d69* o) {
     if (is_attach2d6(a)) return;

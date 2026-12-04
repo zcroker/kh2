@@ -237,7 +237,7 @@ s32 YS__VOICE__is_play(Obj*);  // is_field16_set
 u32 YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 s32 func_002bc420(u32);
 s32 YS__OBJ__is_exist(u32);
-void func_002bc398(u32, u32);
+void SOUND__setPosSe(u32, u32);
 void YS__VOICE__exec(Obj* o);  // 0x001b0250: definition moved into src/anon/unit_001ada38.cpp
 }
 }

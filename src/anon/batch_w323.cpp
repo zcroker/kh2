@@ -117,7 +117,7 @@ void dk__OctDrawFile__calcCameraRelative(u32, u8* o);  // 0x00147810: definition
 extern "C" {
 extern u8* D_00361f60;
 QV323& YS__OBJ__get_pos(void);  // obj_get_attach_or_alt
-QV323 func_002d1d30(u8*, const QV323&);
+QV323 Ti__MGOarashi__to_screen_ratio_pos(u8*, const QV323&);
 f32 rnd2d4548(f32, f32) asm("_Z13func_001065a8jjjjjjjj");
 f32 fabsf(f32);  // fabsf
 void func_002d4548(u8* self);  // 0x002d4548: definition moved into src/anon/unit_002d4548.cpp

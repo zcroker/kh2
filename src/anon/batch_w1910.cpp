@@ -89,5 +89,5 @@ f32 ObjCamera_getObjBackDirection_w(Cam_w*) asm("_ZN2dk9ObjCamera19getObjBackDir
 const QV_w* OBJ_get_xyzrot_w(Cam_w*) asm("_ZN2YS3OBJ10get_xyzrotEv");
 s32 OBJ_is_xyzrot_w(Cam_w*) asm("_ZN2YS3OBJ9is_xyzrotEv");
 const QV_w* YS__OBJ__get_pos(Cam_w*);
-void func_002d10a0(Cam_w* o);  // 0x002d10a0: definition moved into src/anon/unit_002cf260.cpp
+void Ti__MGPlayer___OVR_pre_exec(Cam_w* o);  // 0x002d10a0: definition moved into src/anon/unit_002cf260.cpp
 }

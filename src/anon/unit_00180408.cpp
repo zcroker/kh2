@@ -623,8 +623,8 @@ struct Obj6 { u8 pad[8]; s32 id; u8 pad2[0x100 - 12]; Grp g; };
 extern "C" {
 Vec* YS__OBJ__get_pos(s32);
 s32 YS__OBJ__is_stop(s32);
-void func_002bc398(void*, Vec*);
-void func_002bc3f0(void*, Vec*);
+void SOUND__setPosSe(void*, Vec*);
+void SOUND__setVolume0(void*, Vec*);
 s32 func_002bc420(void*);
 void func_00180b98(Obj6* o) {
     Vec v;
@@ -637,9 +637,9 @@ void func_00180b98(Obj6* o) {
                 s32 c = YS__OBJ__is_stop(o->id);
                 register Vec* pv asm("$5") = &v;
                 if (c) {
-                    func_002bc3f0(s->p, pv);
+                    SOUND__setVolume0(s->p, pv);
                 } else {
-                    func_002bc398(s->p, pv);
+                    SOUND__setPosSe(s->p, pv);
                 }
             } else {
                 s->p = 0;

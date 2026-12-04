@@ -42,8 +42,8 @@ void* func_00192048(u32) asm("func_00192048");
 void func_00192c90(void*, char*) asm("func_00192c90");
 void Tz__MenuUtil__MakeQuestionStr(u32, char*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 /*TARGET 002b1db8*/
-void func_002b1db8(void) asm("func_002b1db8");
-void func_002b1db8(void) {
+void Tz__JmPuzzle__ChkImageInfo(void) asm("Tz__JmPuzzle__ChkImageInfo");
+void Tz__JmPuzzle__ChkImageInfo(void) {
     u32 i;
     T2b1* t = func_00294000(9);
     H2b1* e = t->e;
@@ -250,7 +250,7 @@ void Tz__JmPuzzle__RequestGraLoad(s32) asm("Tz__JmPuzzle__RequestGraLoad");
 s32 func_00292630(void) asm("func_00292630");
 u8* func_002766d0(void) asm("func_002766d0");
 I2b2* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
-void func_002b27c8(void) asm("func_002b27c8");
+void Tz__JmPuzzle__FileAlloc(void) asm("Tz__JmPuzzle__FileAlloc");
 s32 func_0023f1b0(s32) asm("func_0023f1b0");
 s32 func_0023c4b8(s32, s32) asm("func_0023c4b8");
 s32 func_0023f988(void*, s32) asm("func_0023f988");
@@ -259,21 +259,21 @@ void dk__Sprite__create(void*, s32, s32, void*, s32, s32) asm("dk__Sprite__creat
 void func_00139620(void*) asm("func_00139620");
 void func_0028dcc0(void*, void*) asm("func_0028dcc0");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
-void func_002b28b0(u32, s32, s32, void*) asm("func_002b28b0");
+void Tz__JmPuzzle__CalcUV(u32, s32, s32, void*) asm("Tz__JmPuzzle__CalcUV");
 void YI__SPRITE__SetDirextUV(void*, void*, void*) asm("YI__SPRITE__SetDirextUV");
 void Tz__JmPuzzle__UpdatePiece(s32) asm("Tz__JmPuzzle__UpdatePiece");
-void func_002b2a18(void) asm("func_002b2a18");
-void func_002b2da8(s32) asm("func_002b2da8");
-void func_002b3050(s32) asm("func_002b3050");
+void Tz__JmPuzzle__CreateCursor(void) asm("Tz__JmPuzzle__CreateCursor");
+void Tz__JmPuzzle__ShowCursor(s32) asm("Tz__JmPuzzle__ShowCursor");
+void Tz__JmPuzzle__UpdateCursor(s32) asm("Tz__JmPuzzle__UpdateCursor");
 /*TARGET 002b24c8*/
 // 0x00272c90: definition moved into src/anon/unit_00271e08.cpp
 
 // Builds a grid of menu entries (rows x cols from the D_00374cd0 layout table) and lays them out.
-void func_002b24c8(void) asm("func_002b24c8");
+void Tz__JmPuzzle__UpdateGra(void) asm("Tz__JmPuzzle__UpdateGra");
 // 0x00272c90: definition moved into src/anon/unit_00271e08.cpp
 
 // Builds a grid of menu entries (rows x cols from the D_00374cd0 layout table) and lays them out.
-void func_002b24c8(void) {
+void Tz__JmPuzzle__UpdateGra(void) {
     if (!D_0035f638->flag) {
         if (D_0035f638->idx >= 0) Tz__JmPuzzle__RequestGraLoad(D_0035f638->idx);
         return;
@@ -294,7 +294,7 @@ void func_002b24c8(void) {
         base = func_002766d0();
         row = 0;
         info = Tz__JmPuzzle__GetImageInfo(-1);
-        func_002b27c8();
+        Tz__JmPuzzle__FileAlloc();
         v = D_0035f3d4 + 2;
         name = (u8*)D_0035f634 + 0x52e0;
         font = func_0023c4b8(func_0023f1b0(D_0035f210), 6);
@@ -323,15 +323,15 @@ void func_002b24c8(void) {
                 s32 one = 1;
                 s->f.b13 = one;
                 func_00138c68(o, col * step, row * step);
-                func_002b28b0(info->b27, n, 0, b0);
+                Tz__JmPuzzle__CalcUV(info->b27, n, 0, b0);
                 YI__SPRITE__SetDirextUV(s, b0, b0 + 8);
             }
         }
         Tz__JmPuzzle__UpdatePiece(1);
-        func_002b2a18();
+        Tz__JmPuzzle__CreateCursor();
         if (!info->b26) {
-            func_002b2da8(0);
-            func_002b3050(1);
+            Tz__JmPuzzle__ShowCursor(0);
+            Tz__JmPuzzle__UpdateCursor(1);
         }
         D_0035f638->idx = -1;
         D_0035f638->flag = 0;
@@ -350,8 +350,8 @@ u8* func_00294000(u32) asm("func_00294000");
 void* func_00293db8(u32, void*) asm("func_00293db8");
 void func_0023fa08(void*, void*) asm("func_0023fa08");
 /*TARGET 002b27c8*/
-void func_002b27c8(void) asm("func_002b27c8");
-void func_002b27c8(void) {
+void Tz__JmPuzzle__FileAlloc(void) asm("Tz__JmPuzzle__FileAlloc");
+void Tz__JmPuzzle__FileAlloc(void) {
     func_0023f900(D_0035f638);
     if (func_00292630()) return;
     u8* v = func_00294000(9);
@@ -409,8 +409,8 @@ static inline void Put55(UV55* o, const UV55& t, s32 a, s32 b, s32 c, s32 d)
     o->u[3] = t.u[d]; o->v[3] = t.v[d];
 }
 /*TARGET 002b28b0*/
-void func_002b28b0(u32 a0, s32 idx, s32 mode, UV55* out) asm("func_002b28b0");
-void func_002b28b0(u32 a0, s32 idx, s32 mode, UV55* out)
+void Tz__JmPuzzle__CalcUV(u32 a0, s32 idx, s32 mode, UV55* out) asm("Tz__JmPuzzle__CalcUV");
+void Tz__JmPuzzle__CalcUV(u32 a0, s32 idx, s32 mode, UV55* out)
 {
     Grid55* g = &D_00374cd0[(*func_002b23e0__86355(-1) >> 27) & 1];
     s32 cols = g->cols;

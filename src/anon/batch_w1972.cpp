@@ -38,7 +38,7 @@ static inline void w1972_vzero(W1972Vq* v) {
 
 extern "C" {
 void func_001c7148(W1972Ent*);
-void func_002bc188(s32, W1972Ent*);
+void sound_create_se_at_pos(s32, W1972Ent*);
 f32 fabsf(f32);
 
 // 001c71f8: moved to src/anon/unit_001c7148.cpp (linked unit)

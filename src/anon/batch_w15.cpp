@@ -170,8 +170,8 @@ void func_0016a9a0(void*);  // to_16a950
 void Ti__MGHachimitsuPod__set_run_effect(void*, s32);
 void func_002db7d0(u8* p);  // 0x002db7d0: definition moved into src/anon/unit_002da040.cpp
 
-void func_002e9fe0(u32, u32, void*);
-void func_002e8038(u32* p);  // 0x002e8038: definition moved into src/anon/unit_002e7b10.cpp
+void Ts__TARGET_SEARCHER__Search(u32, u32, void*);
+void Ts__trap_target_searcher_search_obj(u32* p);  // 0x002e8038: definition moved into src/anon/unit_002e7b10.cpp
 
 u8 YS__OBJ__can_lockon(void*);
 u8 func_002e9c58(u8* a, u8* b);  // 002e9c58: moved to src/anon/unit_002e9a00.cpp

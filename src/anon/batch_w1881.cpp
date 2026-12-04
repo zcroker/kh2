@@ -18,9 +18,9 @@ V5748 getpos5748(void*) asm("_Z23YS__OBJ__get_target_posjjjj");
 void tornado5748(Act5748*) asm("_ZN2Ti15MGOarashiPlayer20start_tornado_attackEv");
 extern "C" {
 extern Mg5748* D_00361f60;
-void func_002d6518(void*);
+void Ti__MGOarashiPo__combine(void*);
 void func_001991a8(s32, s32);
-void func_002d4868(s32);
+void Ti__MGOarashiPiglet__game_end(s32);
 
-void func_002d5748(Act5748* self, u16* msg);  // 0x002d5748: definition moved into src/anon/unit_002d4548.cpp
+void Ti__MGOarashiPlayer___OVR_exec_command_player(Act5748* self, u16* msg);  // 0x002d5748: definition moved into src/anon/unit_002d4548.cpp
 }

@@ -252,7 +252,7 @@ void func_002bda38(u8* p);  // 0x002bda38: definition moved into src/anon/unit_0
 s32 func_002cf270(u8*, u32);
 void func_002cf2b0(u8*, u32);
 void YS__OBJ__start_pax(u8*, u32, u32, u32, u32);
-void func_002cf280(u8*, u32, u32);
+void Ti__LFlag__set(u8*, u32, u32);
 void Ti__MGOarashiGimObj__force_destroy(u8* p);  // 0x002d3f18: definition moved into src/anon/unit_002d2498.cpp
 
 void YS__STDOBJ___OVR_post_exec(u8*);

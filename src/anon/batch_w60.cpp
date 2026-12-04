@@ -113,7 +113,7 @@ void func_0028abe0(void*);
 s32 func_0028be58(void*);
 void func_0028be18(void*);
 void func_002b5af0(void);
-void func_002bbf68(void*, s32);
+void se3d_node_destroy(void*, s32);
 u8* func_00102788(u32, s32, u32, void (*)());
 void func_002c53c8();
 void YS__ACTION_IDLE__Jump(void*, void*, void*, u8);
@@ -218,7 +218,7 @@ static inline u8* nextNode2bc(u8* n) {
     if (!n) return D_01e2aa80;
     return *(u8**)(n + 28);
 }
-void func_002bc708(s32 id);  // 0x002bc708: definition moved into src/anon/unit_002bb8b0.cpp
+void SOUND__destroyVsbVoiceBank(s32 id);  // 0x002bc708: definition moved into src/anon/unit_002bb8b0.cpp
 
 void func_002c5418(u32 x);  // 0x002c5418: definition moved into src/anon/unit_002c53c8.cpp
 

@@ -35,7 +35,7 @@ s32 YS__OBJ___OVR__destroy(u8*);
 s32 YS__OBJ___OVR_check_leave(u8*);
 s32 YS__VOICE__is_play(u32);
 void* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
-void func_002bc188(s32, void*);
+void sound_create_se_at_pos(s32, void*);
 void YS__VOICE__request(u32, u32, u32, u8*);
 void YS__VOICE__exec(u32, u32, u32, u32);
 void YS__SINGLETON_SE__exec(u8*, Vec4*);
@@ -192,7 +192,7 @@ void YS__STDOBJ__call_se(u8* o, s32 id)
             if (k >= 0) id = id % 1000 + k * 1000;
         }
     }
-    func_002bc188(id, YS__OBJ__get_pos(o));
+    sound_create_se_at_pos(id, YS__OBJ__get_pos(o));
 }
 
 void YS__STDOBJ___OVR_voice(u8* self, u32 a1, u32 a2) {

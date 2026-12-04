@@ -91,7 +91,7 @@ void func_002e7328(void*);  // to_2e7458
 void func_002d2a08(void*);
 void func_002cfeb0(void*, u32, int, u32);  // obj_init_field1416_bit800
 extern void* D_003627c8[];
-void func_002cf280(void*, int, int);
+void Ti__LFlag__set(void*, int, int);
 u8* func_002dc7c8(void*);
 extern void* D_00362eb8[];
 void func_002e70b0(void*);
@@ -173,7 +173,7 @@ s8 func_00295228(u32 x);  // 0x00295228: definition moved into src/anon/unit_002
 
 u32 func_002b1aa0(void);  // 0x002b1aa0: definition moved into src/anon/unit_002b0950.cpp
 
-char* func_002ba0f8(u32 x);  // 0x002ba0f8: definition moved into src/anon/unit_002b9ab8.cpp
+char* sound_get_wave_filename(u32 x);  // 0x002ba0f8: definition moved into src/anon/unit_002b9ab8.cpp
 
 extern u32 D_01e2aa80;
 static inline u8* nextNode(u8* n) {
@@ -181,7 +181,7 @@ static inline u8* nextNode(u8* n) {
     return *(u8**)(n + 28);
 }
 // Clear flag 4 on every list node whose type byte is 2.
-void func_002bbe80(void);  // 0x002bbe80: definition moved into src/anon/unit_002bb8b0.cpp
+void SOUND__muteBgSeOff(void);  // 0x002bbe80: definition moved into src/anon/unit_002bb8b0.cpp
 
 void func_002d4828(void** p);  // 0x002d4828: definition moved into src/anon/unit_002d4548.cpp
 
@@ -198,7 +198,7 @@ struct Elem64 { u8 d[64]; ~Elem64() {} } __attribute__((aligned(16)));
 // delete[] of an array of 64-byte elements with an empty destructor.
 void func_002e7058(u8* p);  // 0x002e7058: definition moved into src/anon/unit_002e5f70.cpp
 
-void func_002e8578(u8* p);  // 0x002e8578: definition moved into src/anon/unit_002e7b10.cpp
+void Ts__trap_bghit_get_normal(u8* p);  // 0x002e8578: definition moved into src/anon/unit_002e7b10.cpp
 
 typedef void (*VFn2)(void*, void*);
 void func_002ece48(void** p, u8* q);  // 0x002ece48: definition moved into src/anon/unit_002ecdb0.cpp

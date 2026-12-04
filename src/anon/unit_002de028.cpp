@@ -131,7 +131,7 @@ struct P
 extern void *D_00361f60 asm("D_00361f60");
 extern f32 D_00349e10 asm("D_00349e10");
 s32 lflag_check(u8 *, u32) asm("_ZN2Ti5LFlag5checkEj");
-void lflag_set(u8 *, s32, s32) asm("_Z16wtarget_002cf280jjjj");
+void lflag_set(u8 *, s32, s32) asm("_Z14Ti__LFlag__setjjjj");
 f32 sinf(f32) asm("sinf");
 Cfg *config(void *) asm("_ZN2Ti6MGJump6configEv");
 void func_0016a9a0(P *) asm("func_0016a9a0");

@@ -55,7 +55,7 @@ W1656Res* bar_find_nth(s32 h, s32 kind, s32 idx);
 W1656Cfg* MGOarashi_config_W1656(W1656Oarashi* p) asm("_ZN2Ti9MGOarashi6configEv");
 void YS__PRIZEEFFECT_PO__set_get_param(f32 a, f32 b);
 void Afp_getCount_W1656(s32 a) asm("_ZN2Ti3Afp8getCountEPv");
-s32 func_002e64b8(s32 a, s32 b);
+s32 Ti__Afp__getData(s32 a, s32 b);
 void getFieldMode_W1656(void) asm("_Z12getFieldModev");
 void Ti__Afp__Data__calc_matrix(s32 afp, W1656Mtx* m, f32 t);
 void kn__pushCameraNumber(s32 a);

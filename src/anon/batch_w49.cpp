@@ -165,10 +165,10 @@ void func_002b4f50(void);  // 0x002b4f50: definition moved into src/anon/unit_00
 
 extern u8* D_0035f6cc;
 void func_0028ab20(u32);
-void func_002b5078(void);  // 0x002b5078: definition moved into src/anon/unit_002b3ac8.cpp
+void Tz__CmSLBase__LoopWarningWin(void);  // 0x002b5078: definition moved into src/anon/unit_002b3ac8.cpp
 
 extern u32 D_00361768[];
-void func_002bc470(u32);
+void SOUND__destroySeBank(u32);
 void SE_BANK__clearGumi(u32* p);  // 0x002bcee8: definition moved into src/anon/unit_002bc978.cpp
 
 struct B2bf5a0 { u8 b0 : 1; };
@@ -177,7 +177,7 @@ void YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
 void worldmap__Symbol___OVR_checkState(u8* p);  // 0x002bf5a0: definition moved into src/anon/unit_002bebd0.cpp
 
 
-void func_002eb778(u8*, u32, s32, f32);
+void Ts__skateboard_motion_change(u8*, u32, s32, f32);
 // 002ec170: moved to src/anon/unit_002eaf38.cpp
 
 struct F304ec8 { u8 pad[12]; u16 flags; s16 file; u8 pad2[64]; s32 offset; u32 data; };
@@ -243,7 +243,7 @@ s32 func_002636b0(void);  // 0x002636b0: definition moved into src/anon/unit_002
 u32 func_00190140(u8*);
 u32 func_00176fb0(u8*, u32);
 void YS__PARTY__partyattack(u8*, u32, u8*);
-void func_002e8770(u8** a);  // 0x002e8770: definition moved into src/anon/unit_002e7b10.cpp
+void Ts__trap_obj_party_attack(u8** a);  // 0x002e8770: definition moved into src/anon/unit_002e7b10.cpp
 
 extern s8 D_01c60cf0;
 extern Vq D_01c60d00;

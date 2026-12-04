@@ -99,7 +99,7 @@ extern u8* D_00361f60;
 s32 YS__OBJ__can_control(void);  // vtable_call_slot64_flags
 s32 func_002d5588(C5088*);
 u8* func_002d1878(u8*);
-void func_002d5088(C5088* p);  // 0x002d5088: definition moved into src/anon/unit_002d4548.cpp
+void Ti__MGOarashiPlayer___OVR_make_movement(C5088* p);  // 0x002d5088: definition moved into src/anon/unit_002d4548.cpp
 extern u32 D_0034f240;
 extern u8* D_0034e948;
 s32 YS__OBJ__is_exist(u8*);

@@ -31,21 +31,21 @@ s32 YS__OBJ__attach(s32, s32, s32, s32);
 void func_002d00a0(s32);
 s32 func_002d1260();
 
-R2e_w8024* func_002e34d8(void*);
-void func_002d0a78();
+R2e_w8024* Ti__MapPathOpt__get_course_info(void*);
+void Ti__MGObj__leave_gimobj_all();
 void YS__PRIZE__ClearAll();
 void Ti__MGHachimitsu__show_course_bg_group(O2d_w8024*);
-void func_002da040(s32);
-void func_002cf2d8();
+void Ti__MGHachimitsuPlayer__reset(s32);
+void Ti__MGObj__clear_prize_counter();
 void Ti__MGObj__reset_all_members(s32);
 s32 Ti__MGObj__get_prize_count(s32);
-void func_002d9220(O2d_w8024*, s32);
+void Ti__MGHachimitsu__play_demo(O2d_w8024*, s32);
 P2d_w8024* func_002d73f0(O2d_w8024*);
 void YS__PRIZEEFFECT_PO__set_get_param(f32, f32);
 
-void func_002cf320(s32 n);  // 0x002cf320: definition moved into src/anon/unit_002cf260.cpp
+void Ti__MGObj__alloc_work(s32 n);  // 0x002cf320: definition moved into src/anon/unit_002cf260.cpp
 
 void func_002d6a00(s32 a0);  // 0x002d6a00: definition moved into src/anon/unit_002d62d0.cpp
 
-void func_002d74c8(O2d_w8024* o, s32 a1, u8 a2);  // 0x002d74c8: definition moved into src/anon/unit_002d6f70.cpp
+void Ti__MGHachimitsu__reset_course(O2d_w8024* o, s32 a1, u8 a2);  // 0x002d74c8: definition moved into src/anon/unit_002d6f70.cpp
 }

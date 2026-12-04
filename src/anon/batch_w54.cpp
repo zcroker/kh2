@@ -263,7 +263,7 @@ struct Flags108 {
     u32 b10 : 1;
     u32 rest : 21;
 };
-void func_002d0d88(u8* p);  // 0x002d0d88: definition moved into src/anon/unit_002cf260.cpp
+void Ti__MGObj__awake_from_hibernation(u8* p);  // 0x002d0d88: definition moved into src/anon/unit_002cf260.cpp
 
 struct Vec4f {
     f32 x, y, z, w;

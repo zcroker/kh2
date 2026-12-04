@@ -45,10 +45,10 @@ void YS__MESSAGEDRAW__draw(void*, s32, s32, s32) asm("YS__MESSAGEDRAW__draw");
 /*TARGET 002b6138*/
 // 0022c108: moved to src/sasa/event_countdown.cpp (linked unit)
 
-void func_002b6138(s32 x, s32 y, s32 a2, s32 a3, s32 key) asm("func_002b6138");
+void Tz__CmSLBase__DrawListMess(s32 x, s32 y, s32 a2, s32 a3, s32 key) asm("Tz__CmSLBase__DrawListMess");
 // 0022c108: moved to src/sasa/event_countdown.cpp (linked unit)
 
-void func_002b6138(s32 x, s32 y, s32 a2, s32 a3, s32 key) {
+void Tz__CmSLBase__DrawListMess(s32 x, s32 y, s32 a2, s32 a3, s32 key) {
     u8 buf[96];
     s32 i;
     s32 n = -1;
@@ -169,8 +169,8 @@ void func_00288e88(u32) asm("func_00288e88");
 extern u32 D_0035f64c asm("D_0035f64c");
 extern u32 D_0035f650 asm("D_0035f650");
 /*TARGET 002b6418*/
-void func_002b6418(void) asm("func_002b6418");
-void func_002b6418(void) {
+void Tz__CmSLBase__DeleteSelectorItem(void) asm("Tz__CmSLBase__DeleteSelectorItem");
+void Tz__CmSLBase__DeleteSelectorItem(void) {
     if (D_0035f64c) {
         s32 s = func_002892f8(D_0035f64c);
         if (!func_0028acc8(D_0035f64c) && s) func_00288e88(D_0035f64c);

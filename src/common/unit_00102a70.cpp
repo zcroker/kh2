@@ -69,11 +69,11 @@ void func_00102b58(u32 a0, u32 a1, u32 a2, u32 a3) {
 }
 
 u32 func_00136968();
-u32 func_002b9e80();
+u32 SOUND__fieldInit();
 u32 func_00136ab8();
 extern "C" u32 func_00102b68(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call0_002b9e80)() = func_002b9e80;
+    u32 (*fp_call0_002b9e80)() = SOUND__fieldInit;
     r2 = fp_call0_002b9e80();
     u32 (*fp_call0_00136968)() = func_00136968;
     r2 = fp_call0_00136968();
@@ -85,7 +85,7 @@ extern "C" {
 void dk__BGSE__fieldExit(void);
 void func_00136b00(void);
 void func_00104e18(void);
-void func_002b9e80_v(void) asm("func_002b9e80");
+void func_002b9e80_v(void) asm("SOUND__fieldInit");
 void func_00102448(TASK*, s32);  // Tz::TaskYield
 void func_00102b90(TASK* t) {
     dk__BGSE__fieldExit();

@@ -35,7 +35,7 @@ void mc_DeleteAll(...) asm("_ZN2Tz10MenuCursor9DeleteAllEz");
 s32 slr_GetState(void) asm("_ZN2Tz8Selector8GetStateEv");
 void func_0028ffe8(s32, s32);
 void func_00290508(s32, s32);
-void func_002b6418(void);
+void Tz__CmSLBase__DeleteSelectorItem(void);
 s32 Tz__MenuCursor__isExist(s32);
 void func_0028cdb8(s32);
 void Tz__MenuCursor__Create(s32, s32, s32, W1709Layout*, s32, s32);

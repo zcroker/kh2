@@ -79,7 +79,7 @@ struct MG { MGVt* vt; u8 drawn; u8 pad5[83]; u8 active; u8 pad89[7]; u32 f60; };
 
 extern "C" {
 void func_002fee78(char*, const char*, ...);
-u32 func_002cf3f8(void*);
+u32 Ti__MGObj__release_work(void*);
 void func_00105110(void*);
 void func_00170950(u32);
 u32 func_00146730(void*, void*);
@@ -90,7 +90,7 @@ void func_00146680(u8*, M4*);
 u32 Ti__MGObj__check_all_leave(void*);
 u8* func_00102c80(void);
 u8* func_00102788(u32, u32, u32, u32);
-void func_002d0718(void*);
+void Ti__MGObj__get_bbox_for_appear_check(void*);
 void fmatrix_set_identity(void*);
 void func_0011b720(void*, f32);
 void dk__Aabbox__mulMatrix(void*, void*);
@@ -117,21 +117,21 @@ struct MiniGame {
 
 void func_002cea28(MG* p) {
     p->vt = (MGVt*)D_00361f70;
-    func_002cf3f8(p);
+    Ti__MGObj__release_work(p);
     D_00361f60 = 0;
     p->active = 0;
 }
 
 void func_002cea68(MG* p) {
     p->vt = (MGVt*)D_00361f70;
-    func_002cf3f8(p);
+    Ti__MGObj__release_work(p);
     D_00361f60 = 0;
     p->active = 0;
 }
 
 void func_002ceaa8(MG* p) {
     p->vt = (MGVt*)D_00361f70;
-    func_002cf3f8(p);
+    Ti__MGObj__release_work(p);
     D_00361f60 = 0;
     p->active = 0;
     func_00105110(p);
@@ -167,10 +167,10 @@ void func_002ceb48(void) {
 
 u32 func_002cebb0(void) { return D_00361f60 != 0; }
 
-void wt_2cebc0(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002cebc0jjjj");
+void wt_2cebc0(u32 a, u32 b, u32 c, u32 d) asm("_Z18Ti__MiniGame__stopjjjj");
 void wt_2cebc0(u32 a, u32 b, u32 c, u32 d) {}
 
-u32 func_002cebc8(u32 a) {
+u32 Ti__MiniGame__is_enable_unit(u32 a) {
     u8* o = (u8*)D_00361f60;
     if (o) return (*(u32 (**)(void*, u32))(*(u8**)o + 16))(o, a);
     return 0;
@@ -214,10 +214,10 @@ void Ti__MiniGame__create_task(s32 n, E16* e) {
     }
 }
 
-s32 func_002cee58(void* a, u8* o)
+s32 Ti__MiniGame__obj_is_visible(void* a, u8* o)
 {
     u8 buf[32] __attribute__((aligned(16)));
-    func_002d0718(buf);
+    Ti__MGObj__get_bbox_for_appear_check(buf);
     Mtx m;
     fmatrix_set_identity(&m);
     func_0011b720(&m, *(f32*)(o + 20));
@@ -231,7 +231,7 @@ s32 func_002cee58(void* a, u8* o)
     return vf_culling(a, buf) != 0;
 }
 
-bool func_002ceef8(u32, u8* p) {
+bool Ti__MiniGame__obj_is_visible_2(u32, u8* p) {
     MG* d = D_00361f60;
     W41S24* s = (W41S24*)(p + 1856);
     W41S24 t = *s;
@@ -242,7 +242,7 @@ u32 Ti::MiniGame::bbox_is_visible(const void* box) {
     return vf_culling(D_00361f60, (void*)box) != 0;
 }
 
-u8 func_002cef80(void* a0, V2c* pos) {
+u8 Ti__MiniGame__prize_is_visible(void* a0, V2c* pos) {
     V2c lo(-100.0f, -100.0f, -100.0f, 0.0f);
     V2c hi(100.0f, 100.0f, 100.0f, 0.0f);
     Box2c box;

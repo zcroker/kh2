@@ -101,7 +101,7 @@ QW2dbd30* YS__OBJ__get_pos(Ob2dbd30*);
 Cfg2dbd30* func_002d73f0(s32);
 f32 cosf(f32);
 f32 sinf(f32);
-void func_002e7568(Ob2dbd30*, s32, void*, f32);
+void Ti__play_voice_rand(Ob2dbd30*, s32, void*, f32);
 void Ti__Afp__calc_local_matrix(Ob2dbd30*, s32);
 }
 static inline void w1992_scale(QW2dbd30& d, const QW2dbd30& a, f32 s) {
@@ -116,5 +116,5 @@ static inline void w1992_setdir(QW2dbd30& out, f32 a, f32 r) {
     out = res;
 }
 extern "C" {
-void func_002dbd30(Ob2dbd30* self, f32 x);  // 0x002dbd30: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGHachimitsuPo__separate(Ob2dbd30* self, f32 x);  // 0x002dbd30: definition moved into src/anon/unit_002da040.cpp
 }

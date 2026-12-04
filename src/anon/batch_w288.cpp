@@ -5,12 +5,12 @@ extern char D_003625a8[];
 extern char D_00375b68[];
 extern char D_00362570[];
 void func_002ce958(void*, s32, u32, s32);
-void f2e34b8(void*) asm("_Z13func_002e34b8Pv");
+void f2e34b8(void*) asm("_Z26Ti__MapPathOpt__MapPathOptPv");
 void mg_make_data_path(void*, char*, char*) asm("_ZN2Ti8MiniGame14make_data_pathEPcS1_");
 void* cb_alloc(char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 Blk_d7128* bar_find_nth(void*, s32, s32);  // entry_array_find_nth
-void f2e34c0(void*, u32) asm("_Z13func_002e34c0Pvi");
-void* func_002e34c8(void*);  // obj_get_field8_by_vtable
+void f2e34c0(void*, u32) asm("Ti__MapPathOpt__set");
+void* Ti__MapPathOpt__get_course_count(void*);  // obj_get_field8_by_vtable
 void* area_get_allocator(void) asm("_ZN4AREA12GetAllocatorEv");
 void* tz_load_data_alloc(u32, void*) asm("_ZN2Tz13LoadDataAllocEjj");
 void Ti__Afp__Afp(void*, u32);

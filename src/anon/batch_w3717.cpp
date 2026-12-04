@@ -20,7 +20,7 @@ typedef struct O2d4_w3717 {
 // Constructor: base init, vtable, then clears the colour/scale fields.
 // The empty asm ties the x store to the c10 store (the original stores x after c10
 // although it is independent); v is pinned to $f1 as in the original.
-void func_002d49c0(O2d4_w3717* o);  // 0x002d49c0: definition moved into src/anon/unit_002d4548.cpp
+void Ti__MGOarashiPlayer__MGOarashiPlayer(O2d4_w3717* o);  // 0x002d49c0: definition moved into src/anon/unit_002d4548.cpp
 
 u8* func_002766d0(void);
 s32 func_0023aa18(u8*);

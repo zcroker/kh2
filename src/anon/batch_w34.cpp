@@ -154,7 +154,7 @@ void* func_001050d8(u32);
 void Ti__MGJump__MGJump(void*, u32, u32);
 void func_002ceb08(void);
 void Ti__Path__reset_leave_way(u32, u8*, u32);
-void func_002eb6f8(u8*, s32);
+void Ts__skateboard_motion_start(u8*, s32);
 void func_001c1748(void*, u32, u32, u32);  // obj_init_from_src
 void func_00190128(void*);
 void func_00103748(void);
@@ -223,7 +223,7 @@ static inline u8* nextNode(u8* p) {
     return *(u8**)(p + 28);
 }
 
-s32 func_002bc7a8(u32 k);  // 0x002bc7a8: definition moved into src/anon/unit_002bb8b0.cpp
+s32 SOUND__getLinkNum(u32 k);  // 0x002bc7a8: definition moved into src/anon/unit_002bb8b0.cpp
 
 typedef void (*VFn)(void*);
 struct EvSub {
@@ -235,7 +235,7 @@ void func_002be9b0(void);  // 0x002be9b0: definition moved into src/anon/unit_00
 
 s32 func_002c0470(u8* p);  // 0x002c0470: definition moved into src/anon/unit_002bebd0.cpp
 
-void func_002dc278(u32 a, u32 b);  // 0x002dc278: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGJump__init(u32 a, u32 b);  // 0x002dc278: definition moved into src/anon/unit_002da040.cpp
 
 // 002e3c28: moved to src/anon/unit_002e2f08.cpp
 

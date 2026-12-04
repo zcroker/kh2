@@ -2538,7 +2538,7 @@ u32 func_00155d58(u32, s32) asm("func_00155d58");
 void dk__FACE__setFaceType_2(u32, s32, u32) asm("dk__FACE__setFaceType_2");
 s32 func_001581a8(u32) asm("func_001581a8");
 s32 func_002ba358(void) asm("func_002ba358");
-void func_002ba368(void) asm("func_002ba368");
+void sound_se_alert_play_on(void) asm("sound_se_alert_play_on");
 
 }
 
@@ -2554,7 +2554,7 @@ void dk__GAUGE_PLAYER__setDamage(u32 a, u32 b, u32, u32) {
     func_00138c10(a + 7116, func_00155d58(a, 1));
     func_00138c10(a + 8352, func_00155d58(a, 2));
     dk__FACE__setFaceType_2(a + 64, 1, *(u32*)(a + 24));
-    if (func_001581a8(a) != 0 && func_002ba358() == 0) func_002ba368();
+    if (func_001581a8(a) != 0 && func_002ba358() == 0) sound_se_alert_play_on();
 }
 }
 

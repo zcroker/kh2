@@ -691,7 +691,7 @@ void command_menu_clear(void*) asm("_ZN2YS12COMMAND_MENU5clearEv");
 void mission_add_count(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
 void wtarget_00239bf8(void*, s32) asm("_Z16wtarget_00239bf8jjjj");
 void menu_help_leave(void) asm("_ZN2Tz9CMenuHelp5LeaveEv");
-void wtarget_002b7078(void) asm("_Z16wtarget_002b7078jjjj");
+void ssl_bgm_stop(void) asm("_Z12ssl_bgm_stopjjjj");
 u8* oarashi_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 f32 acos_2f8aa0(f32) asm("_ZN3Axa15InnerProductXYZERKNS_8FVECTOR4ES2_");
 void lay_file_build_data(void*, void*) asm("_ZN2Tz16LayFileBuildDataEPvj");

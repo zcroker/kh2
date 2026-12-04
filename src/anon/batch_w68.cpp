@@ -258,7 +258,7 @@ void Tz__JmQuest__AdjustPos(void);  // 0x002a9048: definition moved into src/ano
 /* ---- 002ad1b0 ---- */
 u8* func_00294000(s32);
 extern u32* D_0035f620;
-s32 func_002ad1b0(s32 id);  // 0x002ad1b0: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmComplete__isCharaComp(s32 id);  // 0x002ad1b0: definition moved into src/anon/unit_002a99c8.cpp
 
 /* ---- 002b1a00 ---- */
 struct E19 { u16 a; s16 b; };
@@ -272,7 +272,7 @@ void Tz__JmPuzzle__UpdateHelpMess(void);  // 0x002b1a00: definition moved into s
 void func_002cfeb0(void*, void*, u32, u32);  // obj_init_field1416_bit800
 extern void* D_00362b68;
 union U20 { u32 id; f32 f; };
-void func_002dda88(u8* o, U20* a1, u32 a2);  // 0x002dda88: definition moved into src/anon/unit_002dd650.cpp
+void Ti__MGJumpGimObj__MGJumpGimObj(u8* o, U20* a1, u32 a2);  // 0x002dda88: definition moved into src/anon/unit_002dd650.cpp
 
 /* ---- 002e7458 ---- */
 struct N23 { N23* next; };
@@ -284,7 +284,7 @@ static inline bool has23(N23* x) {
     while ((n = Next23(n))) if (n == x) return true;
     return false;
 }
-void f_002e7458(N23* n) asm("_Z13func_002e7458Pv");
+void f_002e7458(N23* n) asm("_Z23Ti__IntervalVoice__stopPv");
 void f_002e7458(N23* n);  // 0x002e7458: definition moved into src/anon/unit_002e5f70.cpp
 
 /* 002eae08: moved to src/anon/unit_002eae08.cpp */

@@ -181,7 +181,7 @@ extern u32 D_003626a8;
 void func_002db530(void*);
 void func_002db730(void** p);  // 0x002db730: definition moved into src/anon/unit_002da040.cpp
 
-void func_002d10a0(void*);
+void Ti__MGPlayer___OVR_pre_exec(void*);
 void func_002dd790(u8* p);  // 0x002dd790: definition moved into src/anon/unit_002dd650.cpp
 
 extern u32 D_00363c2c;

@@ -23,8 +23,8 @@ struct W1952Path {
 };
 extern "C" {
 f32 Ti__Path__search_near_point_from_pre_point(W1952Path*, s32*, f32*, W1952Vec*);
-f32 func_002ce2a0(W1952Path*, s32*, f32*, W1952Vec*);
+f32 Ti__Path__search_near_point(W1952Path*, s32*, f32*, W1952Vec*);
 W1952Seg* func_002cb890(W1952Path*, s32);
 W1952Vec func_002cd770(W1952Path*, W1952Seg*, W1952Seg*, f32);
-f32 func_002ce6b8(W1952Path* p, W1952Vec* out, f32 lim);  // 0x002ce6b8: definition moved into src/taito/path.cpp
+f32 Ti__Path__reset_current(W1952Path* p, W1952Vec* out, f32 lim);  // 0x002ce6b8: definition moved into src/taito/path.cpp
 }

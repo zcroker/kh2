@@ -41,7 +41,7 @@ void func_0015e018(void);
 void func_001e2a78(void);  // 0x001e2a78: definition moved into src/anon/unit_001e0cb8.cpp
 
 extern u32 D_00363540;
-void func_002eb778(void*, u32, u32);
+void Ts__skateboard_motion_change(void*, u32, u32);
 // 002eb868: moved to src/anon/unit_002eaf38.cpp
 
 struct S8 { u32 a, b; void (*fn)(u32, void*); };

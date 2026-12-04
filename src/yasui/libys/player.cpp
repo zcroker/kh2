@@ -1713,9 +1713,9 @@ int func_00179f80(u8* p) {
 namespace q49 {
 u32 func_00167f18(u32) asm("func_00167f18");
 void* func_001050d8(u32) asm("func_001050d8");
-void func_002d49c0(void*, u32*, u32, u32, f32) asm("func_002d49c0");
+void Ti__MGOarashiPlayer__MGOarashiPlayer(void*, u32*, u32, u32, f32) asm("Ti__MGOarashiPlayer__MGOarashiPlayer");
 void func_002d9730(void*, u32*, u32, u32, f32) asm("func_002d9730");
-void func_002dd700(void*, u32*, u32, u32, f32) asm("func_002dd700");
+void Ti__MGJumpPooh__MGJumpPooh(void*, u32*, u32, u32, f32) asm("Ti__MGJumpPooh__MGJumpPooh");
 void YS__LMPLAYER__LMPLAYER(void*, u32*, u32, u32, f32) asm("YS__LMPLAYER__LMPLAYER");
 void func_001cf698(void*, u32*, u32, u32, f32) asm("func_001cf698");
 void YS__TRPLAYER__TRPLAYER(void*, u32*, u32, u32, f32) asm("YS__TRPLAYER__TRPLAYER");
@@ -1728,7 +1728,7 @@ void* YS__PLAYER__Appear(u32* info, u32 a1, u32 a2, f32 t) {
     switch (*info) {
     case 859:
         o = func_001050d8(3136);
-        func_002d49c0(o, info, m, a2, t);
+        Ti__MGOarashiPlayer__MGOarashiPlayer(o, info, m, a2, t);
         break;
     case 860:
         o = func_001050d8(3360);
@@ -1736,7 +1736,7 @@ void* YS__PLAYER__Appear(u32* info, u32 a1, u32 a2, f32 t) {
         break;
     case 861:
         o = func_001050d8(3088);
-        func_002dd700(o, info, m, a2, t);
+        Ti__MGJumpPooh__MGJumpPooh(o, info, m, a2, t);
         break;
     case 958:
         o = func_001050d8(2928);

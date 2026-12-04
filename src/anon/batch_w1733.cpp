@@ -12,7 +12,7 @@ void YS__SHEET__sub_drive_count(S1a1b30* s, s32 n);  // 0x001a1b30: definition m
 
 extern u8* D_00361f60;
 void func_002ceb08(void);
-void func_002e26c0(void*);
+void Ti__MG_EHSidecar__MoveToNextPoint(void*);
 void MG_EHSidecar_MoveToBeforePoint(void* self) asm("_ZN2Ti12MG_EHSidecar17MoveToBeforePointEv");
 // 002e2d18: moved to src/anon/unit_002e2d18.cpp
 

@@ -65,19 +65,19 @@ struct G2dff60 { u8 pad[128]; s32 mode; u8 pad2[0x8000 + 108 - 132]; u8 alt; };
 extern G2dff60* D_00361f60;
 extern const f32 D_00375d40;
 extern f32 D_00349e10;
-s32 func_002ddbb8(void*);
+s32 Ti__MGJumpGimObj__is_trigger(void*);
 f32 func_002dd2b0(G2dff60*);
 s32 p2dff60_reset_stage(void*) asm("_ZN2Ti12MGJumpGimObj18get_reset_stage_idEv");
 void Ti__MGJump__start_special_mode(G2dff60*, s32);
-f32 func_002de6e8(void*);
+f32 Ti__MGJumpGimObj__get_top_pos(void*);
 f32 func_002dd250(G2dff60*, s32);
 f32 func_002dd280(G2dff60*, s32);
 void func_002e0870(P2dff60*, f32*, f32*, f32*);
-void func_002de3e0(void*);
+void Ti__MGJumpGimObj__burst(void*);
 void Ti__MGJump__add_combo_count(G2dff60*, s32);
 void p2dff60_AddCount(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
 void p2dff60_ready(P2dff60*, H2dff60*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
-void func_002dff60(P2dff60* p, H2dff60* h);  // 0x002dff60: definition moved into src/anon/unit_002de3c8.cpp
+void Ti__ACTION_PO_JUMP_PLAYER__exec_land_balloon(P2dff60* p, H2dff60* h);  // 0x002dff60: definition moved into src/anon/unit_002de3c8.cpp
 }
 
 extern "C" {

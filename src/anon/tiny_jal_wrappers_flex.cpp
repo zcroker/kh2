@@ -77,8 +77,8 @@ u32 func_00239c38(u32, u32, u32, u32);
 u32 func_00239c68(u32, u32, u32, u32);
 extern "C" u32 YI_SEQUENCE_GetActiveXY(u32, u32, u32, u32) asm("_ZN2YI8SEQUENCE11GetActiveXYEPiS1_");
 extern "C" u32 Tz_Layout_setNum(u32, u32, u32, u32) asm("_ZN2Tz6Layout6setNumEii");
-u32 func_002bb468(u32, u32, u32, u32);
-u32 func_002d8150(u32, u32, u32, u32);
+u32 se3d_node_stop(u32, u32, u32, u32);
+u32 Ti__MGHachimitsu__calc_player_matrix_2(u32, u32, u32, u32);
 u32 func_002e71a0(u32, u32, u32, u32);
 u32 Ts__SUMMON_ENEMY__Get(u32, u32, u32, u32);
 u32 Ts__XEMNAS__Get(u32, u32, u32, u32);
@@ -221,9 +221,9 @@ u32 func_0028e820(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028e820: moved to src/an
 
 u32 func_0028e920(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028e920: moved to src/anon/unit_0028c878.cpp
 
-u32 func_002bbf68(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bbf68: definition moved into src/anon/unit_002bb8b0.cpp
+u32 se3d_node_destroy(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bbf68: definition moved into src/anon/unit_002bb8b0.cpp
 
-u32 func_002d8120(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d8120: definition moved into src/anon/unit_002d6f70.cpp
+u32 Ti__MGHachimitsu__calc_player_matrix(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d8120: definition moved into src/anon/unit_002d6f70.cpp
 
 u32 Ti__MGJump__reset_combo_count(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002dd4f8: definition moved into src/anon/unit_002da040.cpp
 
@@ -259,7 +259,7 @@ u32 func_002e86c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e86c0: definition mo
 
 // 002e9158: moved to src/anon/unit_002e8b50.cpp
 
-u32 func_002eaa70(u32 a0, u32 a1, u32 a2, u32 a3);  // 002eaa70: moved to src/anon/unit_002eaa68.cpp
+u32 Ts__ACTION_TT_BALL_BLOW__land(u32 a0, u32 a1, u32 a2, u32 a3);  // 002eaa70: moved to src/anon/unit_002eaa68.cpp
 
 // 002ef628: moved to src/anon/unit_002ef1f8.cpp
 

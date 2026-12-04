@@ -477,7 +477,7 @@ struct N { u8 pad[96]; N* next; };
 struct O { u32 id; u32 x; u32 y; N* head; };
 s32 func_002cebb0(O*) asm("func_002cebb0");
 s32 func_002ceb08(void) asm("func_002ceb08");
-s32 func_002cebc8(u32) asm("func_002cebc8");
+s32 Ti__MiniGame__is_enable_unit(u32) asm("Ti__MiniGame__is_enable_unit");
 void func_002cec50(N*) asm("func_002cec50");
 static inline N* Next(O* o, N* p) { return !p ? o->head : p->next; }
 static inline void Each(O* o, N* p) {
@@ -488,7 +488,7 @@ void func_0019a288(O* o) {
     if (!func_002cebb0(o)) return;
     if (func_002ceb08() == 4) return;
     N* p = 0;
-    if (!func_002cebc8(o->id)) return;
+    if (!Ti__MiniGame__is_enable_unit(o->id)) return;
     Each(o, p);
 }
 } // n0019a288
@@ -514,19 +514,19 @@ struct It40 { u8 pad[16]; Ref39* r; u8 pad2[16]; s32 cnt; };
 struct Ent39 { u8 pad[32]; s32 k; };
 struct Obj39 { u32 p0; u32 pad; u32 hh; u8 pad2[28]; u8* p40; };
 s32 func_002ceb08(Obj39*) asm("func_002ceb08");
-s32 func_002cebc8(u32) asm("func_002cebc8");
+s32 Ti__MiniGame__is_enable_unit(u32) asm("Ti__MiniGame__is_enable_unit");
 u8* Ti__MGObj__find_free_member_buffer(u32) asm("Ti__MGObj__find_free_member_buffer");
-It40* func_002cf8c0(u8*, u32, Obj39*, u8*) asm("func_002cf8c0");
-void func_002cf750__39(u32, Obj39*, Ent39*, It40*, It40*) asm("func_002cf750");
+It40* Ti__MGObj__append_member_from_zone(u8*, u32, Obj39*, u8*) asm("Ti__MGObj__append_member_from_zone");
+void Ti__MGObj__append_member__39(u32, Obj39*, Ent39*, It40*, It40*) asm("Ti__MGObj__append_member");
 void YS__UNIT_GROUP__init_minigame(Obj39* o) asm("YS__UNIT_GROUP__init_minigame");
 void YS__UNIT_GROUP__init_minigame(Obj39* o)
 {
     if (func_002ceb08(o) == 4) return;
-    if (!func_002cebc8(o->p0)) return;
+    if (!Ti__MiniGame__is_enable_unit(o->p0)) return;
     It40* first = 0;
     u8* base = Ti__MGObj__find_free_member_buffer(((Hdr39*)o->hh)->na);
     for (s32 i = 0; i < ((Hdr39*)o->hh)->na; i++) {
-        It40* it = func_002cf8c0(base + i, o->p0, o, o->p40 + i * 64);
+        It40* it = Ti__MGObj__append_member_from_zone(base + i, o->p0, o, o->p40 + i * 64);
         it->cnt = 1;
         if (i == 0) first = it;
     }
@@ -538,7 +538,7 @@ void YS__UNIT_GROUP__init_minigame(Obj39* o)
             a = &first[e->k - 1];
             if (a->r->k) b = &first[a->r->k - 1];
         }
-        func_002cf750__39(o->p0, o, e, a, b);
+        Ti__MGObj__append_member__39(o->p0, o, e, a, b);
     }
     for (s32 i = 0; i < ((Hdr39*)o->hh)->na; i++) first[i].cnt--;
 }

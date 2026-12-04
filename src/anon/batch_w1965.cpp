@@ -76,6 +76,6 @@ extern u8* D_0034e948;
 W1965bV* w1965_pos(void*) asm("YS__OBJ__get_pos");
 void Ti__ACTION_PO_JUMP__control(void);
 W1965bPrm* func_002dc7c8(s32);
-void func_002dd2d8(s32, f32*, f32*);
+void Ti__MGJump__get_move_range(s32, f32*, f32*);
 void Ti__ACTION_PO_JUMP_TIGGER__control(W1965bCtl* a, W1965bBod* b);  // 0x002df500: definition moved into src/anon/unit_002de3c8.cpp
 }

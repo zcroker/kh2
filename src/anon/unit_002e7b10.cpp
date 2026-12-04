@@ -18,10 +18,10 @@ void YS__PRIZE__Appear(u32, u32) asm("YS__PRIZE__Appear");
 /*TARGET 002e7b10*/
 // 0x002ba330: definition moved into src/anon/unit_002b9ab8.cpp
 
-void func_002e7b10(u32* v) asm("func_002e7b10");
+void Ts__trap_prize_appear(u32* v) asm("Ts__trap_prize_appear");
 // 0x002ba330: definition moved into src/anon/unit_002b9ab8.cpp
 
-void func_002e7b10(u32* v) {
+void Ts__trap_prize_appear(u32* v) {
     u32 a = v[0];
     YS__PRIZE__Appear(a, v[1]);
 }
@@ -82,17 +82,17 @@ void func_002e7b88(f32* v) { func_002eac70(v[0], v[1], v[2], v[3]); }
 
 // 002e7bb0 (was an unwritten gap)
 namespace g002e7bb0 {
-void func_002eaea8(f32, f32, f32, f32, f32, f32, f32) asm("func_002eaea8");
+void Ts__ACTION_CARD__SetSpec(f32, f32, f32, f32, f32, f32, f32) asm("Ts__ACTION_CARD__SetSpec");
 void gap_002e7bb0(f32* v) asm("gap_002e7bb0");
-void gap_002e7bb0(f32* v) { func_002eaea8(v[0], v[1], v[2], v[3], v[4], v[5], v[6]); }
+void gap_002e7bb0(f32* v) { Ts__ACTION_CARD__SetSpec(v[0], v[1], v[2], v[3], v[4], v[5], v[6]); }
 }  // namespace g002e7bb0
 
 // 002e7be0 (was src/anon/batch_w3.cpp)
 namespace n002e7be0 {
 void func_002e9a00(s32, s32) asm("func_002e9a00");
 /*TARGET 002e7be0*/
-void func_002e7be0(BD_VALUE* bd) asm("func_002e7be0");
-void func_002e7be0(BD_VALUE* bd) {
+void Ts__trap_target_searcher_init(BD_VALUE* bd) asm("Ts__trap_target_searcher_init");
+void Ts__trap_target_searcher_init(BD_VALUE* bd) {
     BD_VALUE a = bd[0];
     func_002e9a00(a.i, bd[1].i);
 }
@@ -100,7 +100,7 @@ void func_002e7be0(BD_VALUE* bd) {
 
 // 002e7c00 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002e7c00 {
-u32 func_002e9fa8(u32, u32, u32, u32) asm("_Z13func_002e9fa8jjjj");
+u32 Ts__TARGET_SEARCHER__reset(u32, u32, u32, u32) asm("_Z26Ts__TARGET_SEARCHER__resetjjjj");
 /*TARGET 002e7c00*/
 // 002e7aa0: _GLOBAL__I_ stub, now made by gcc in src/anon/unit_002e7658.cpp
 
@@ -108,7 +108,7 @@ u32 func_002e7c00(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e7c00jjjj");
 // 002e7aa0: _GLOBAL__I_ stub, now made by gcc in src/anon/unit_002e7658.cpp
 
 u32 func_002e7c00(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002e9fa8(((u32)(*(u32*)((u32)(a0) + 0u))), a1, a2, a3);
+    return Ts__TARGET_SEARCHER__reset(((u32)(*(u32*)((u32)(a0) + 0u))), a1, a2, a3);
 }
 }  // namespace n002e7c00
 
@@ -145,8 +145,8 @@ namespace n002e7c78 {
 
 void func_0016c568(u32, u32, f32) asm("func_0016c568");
 /*TARGET 002e7c78*/
-void func_002e7c78(u32* p) asm("func_002e7c78");
-void func_002e7c78(u32* p) {
+void Ts__trap_obj_stop(u32* p) asm("Ts__trap_obj_stop");
+void Ts__trap_obj_stop(u32* p) {
     u32 o = ((u32*)p[0])[1];
     func_0016c568(o, p[1], *(f32*)&p[2]);
 }
@@ -319,8 +319,8 @@ struct Vq {
 // ---- 002e7e58
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 /*TARGET 002e7e58*/
-void func_002e7e58(u8** p) asm("func_002e7e58");
-void func_002e7e58(u8** p) {
+void Ts__trap_obj_tt_ball_blow(u8** p) asm("Ts__trap_obj_tt_ball_blow");
+void Ts__trap_obj_tt_ball_blow(u8** p) {
     u8* o = *(u8**)(p[0] + 4);
     Vq* v = (Vq*)(o + 32);
     *v = *(Vq*)p[1];
@@ -365,11 +365,11 @@ u32 func_002e7f38(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002e7f60 (was an unwritten gap)
 namespace g002e7f60 {
-void func_002e9c98(s32, s32) asm("func_002e9c98");
+void Ts__TARGET_SEARCHER__add_2(s32, s32) asm("Ts__TARGET_SEARCHER__add_2");
 void gap_002e7f60(BD_VALUE* bd) asm("gap_002e7f60");
 void gap_002e7f60(BD_VALUE* bd) {
     BD_VALUE a = bd[0];
-    func_002e9c98(a.i, bd[1].i);
+    Ts__TARGET_SEARCHER__add_2(a.i, bd[1].i);
 }
 }  // namespace g002e7f60
 
@@ -425,13 +425,13 @@ namespace n002e8038 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 // 0x002db7d0: definition moved into src/anon/unit_002da040.cpp
 
-void func_002e9fe0(u32, u32, void*) asm("func_002e9fe0");
+void Ts__TARGET_SEARCHER__Search(u32, u32, void*) asm("Ts__TARGET_SEARCHER__Search");
 /*TARGET 002e8038*/
-void func_002e8038(u32* p) asm("func_002e8038");
-void func_002e8038(u32* p) {
+void Ts__trap_target_searcher_search_obj(u32* p) asm("Ts__trap_target_searcher_search_obj");
+void Ts__trap_target_searcher_search_obj(u32* p) {
     Q16 tmp;
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&tmp), "r"(p[2]) : "$8", "memory");
-    func_002e9fe0(p[0], ((u32*)p[1])[1], &tmp);
+    Ts__TARGET_SEARCHER__Search(p[0], ((u32*)p[1])[1], &tmp);
 }
 }  // namespace n002e8038
 
@@ -444,8 +444,8 @@ struct Args002e8070 {
     u32 a, b, c;
 };
 /*TARGET 002e8070*/
-void func_002e8070(Args002e8070* p) asm("func_002e8070");
-void func_002e8070(Args002e8070* p) {
+void Ts__trap_target_searcher_get_old(Args002e8070* p) asm("Ts__trap_target_searcher_get_old");
+void Ts__trap_target_searcher_get_old(Args002e8070* p) {
     u32 b = p->b;
     u32 a = p->a;
     func_002e9cb8(a, b, p->c);
@@ -560,10 +560,10 @@ struct Args { u32 a; u32 b; f32 c; u32 d; };
 /*TARGET 002e8220*/
 // 0x002ba948: definition moved into src/anon/unit_002b9ab8.cpp
 
-void func_002e8220(Args* a) asm("func_002e8220");
+void Ts__trap_skateboard_trick(Args* a) asm("Ts__trap_skateboard_trick");
 // 0x002ba948: definition moved into src/anon/unit_002b9ab8.cpp
 
-void func_002e8220(Args* a) {
+void Ts__trap_skateboard_trick(Args* a) {
     u32 p = *(u32*)(a->a + 4);
     func_002eb990(p, a->b, a->c);
 }
@@ -595,8 +595,8 @@ void func_002eda90(u32, u32, f32) asm("func_002eda90");
 extern u32 D_003637d0 asm("D_003637d0");
 struct S2e8290 { u32 a; f32 f; };
 /*TARGET 002e8290*/
-void func_002e8290(S2e8290* p) asm("func_002e8290");
-void func_002e8290(S2e8290* p) {
+void Ts__trap_skateboardscore_add_count(S2e8290* p) asm("Ts__trap_skateboardscore_add_count");
+void Ts__trap_skateboardscore_add_count(S2e8290* p) {
     u32 g = D_003637d0;
     func_002eda90(g, p->a, p->f);
 }
@@ -700,8 +700,8 @@ u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 s32 YS__OBJ__is_stop(u32) asm("YS__OBJ__is_stop");
 void func_0016c568(u8*, u32, f32) asm("func_0016c568");
 /*TARGET 002e8400*/
-void func_002e8400(u8* p) asm("func_002e8400");
-void func_002e8400(u8* p)
+void Ts__trap_obj_rc_stop_all(u8* p) asm("Ts__trap_obj_rc_stop_all");
+void Ts__trap_obj_rc_stop_all(u8* p)
 {
     u8* a = *(u8**)(*(u8**)p + 4);
     u8* b = *(u8**)(*(u8**)(p + 12) + 4);
@@ -763,8 +763,8 @@ namespace n002e8578 {
 void func_001d3698(void*, u32) asm("func_001d3698");
 extern u8 D_01e2bf80[] asm("D_01e2bf80");
 /*TARGET 002e8578*/
-void func_002e8578(u8* p) asm("func_002e8578");
-void func_002e8578(u8* p) {
+void Ts__trap_bghit_get_normal(u8* p) asm("Ts__trap_bghit_get_normal");
+void Ts__trap_bghit_get_normal(u8* p) {
     u32 tmp[4] __attribute__((aligned(16)));
     func_001d3698(tmp, *(u32*)p);
     u8* d = D_01e2bf80;
@@ -901,8 +901,8 @@ u32 func_00190140(u8*) asm("func_00190140");
 u32 func_00176fb0(u8*, u32) asm("func_00176fb0");
 void YS__PARTY__partyattack(u8*, u32, u8*) asm("YS__PARTY__partyattack");
 /*TARGET 002e8770*/
-void func_002e8770(u8** a) asm("func_002e8770");
-void func_002e8770(u8** a) {
+void Ts__trap_obj_party_attack(u8** a) asm("Ts__trap_obj_party_attack");
+void Ts__trap_obj_party_attack(u8** a) {
     NoTail g;
     u8* o = a[0];
     if (*(u32*)(o + 1416) & 0x80) {
@@ -1005,9 +1005,9 @@ u32 func_0016a070(void*) asm("func_0016a070");
 s32 YS__OBJ__Each(u32) asm("YS__OBJ__Each");
 /*TARGET 002e8a28*/
 // Call slot 17 on every other object with the same part number as this one.
-void func_002e8a28(u32** p) asm("func_002e8a28");
+void Ts__trap_larxene_dead(u32** p) asm("Ts__trap_larxene_dead");
 // Call slot 17 on every other object with the same part number as this one.
-void func_002e8a28(u32** p) {
+void Ts__trap_larxene_dead(u32** p) {
     u32 me = (*p)[1];
     u32 type = func_0016a070((void*)me);
     u32 o = 0;

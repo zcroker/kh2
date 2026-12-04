@@ -580,10 +580,10 @@ struct P2d86 {
 extern "C" {
 extern f32 D_00349e10;
 f32* func_002d73f0(P2d86*);
-s32 func_002d94b8(P2d86*);
-void func_002d74c8(P2d86*, s32, s32);
+s32 Ti__MGHachimitsu__demo_is_end(P2d86*);
+void Ti__MGHachimitsu__reset_course(P2d86*, s32, s32);
 void func_001991a8_2d8670(s32, s32) asm("func_001991a8");
-void func_002d8670_(s32) asm("_Z13func_002d8670i");
+void func_002d8670_(s32) asm("_Z27Ti__MGHachimitsu__post_execi");
 
 void func_002d8670_(s32 a);  // 0x002d8670: definition moved into src/anon/unit_002d6f70.cpp
 }
@@ -620,11 +620,11 @@ extern u8 D_00375eb8[];
 extern u8 D_00362d90[];
 extern u8* D_0034e948;
 void func_002ce958(u8*, s32, u32, s32);
-void func_002e34b8(u8*);
+void Ti__MapPathOpt__MapPathOpt(u8*);
 void func_002ceae8(u8*, Buf2e0d*, void*);
 u8* func_001708f8(Buf2e0d*, s32);
 u8* bar_find_nth(u8*, s32, s32);  // entry_array_find_nth
-void func_002e34c0(u8*, u32);
+void Ti__MapPathOpt__set(u8*, u32);
 u32 func_001050c8(void);
 u8* func_001063c0(u32, u32);
 void Ti__Afp__Afp(u8*, u32);

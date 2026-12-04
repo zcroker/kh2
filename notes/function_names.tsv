@@ -4642,3 +4642,343 @@ addr	name	source	confidence	reason
 00283c50	Tz__CmTutorial__UpdateSram	opus-helper	likely	E3 symbol Tz::CmTutorial::UpdateSram() (tier sim-sib-high); inside CmTutorial block
 00283d00	Tz__CmTutorial__GetDrawList	opus-helper	likely	E3 symbol Tz::CmTutorial::GetDrawList(int) (tier sim-sib-high); inside CmTutorial block
 00283f50	Tz__CmTutorial__Setup	opus-helper	likely	E3 symbol Tz::CmTutorial::Setup(int, int) (tier sim-med); inside CmTutorial block
+002b6678	ssl_find_free_command_slot	opus-helper	likely	scans the 512 LIBSSL command slots for a free one; used only by ssl_send_command
+002b6708	ssl_send_command	opus-helper	sure	copies n int args into a 64-byte command slot and DMAs it to the IOP; "PlayList dma error" string
+002b6adc	ssl_clear_bank	opus-helper	likely	LIBSSL command 6 (kind,bank); called with kind 0/1/2 (wave/bgm/se) before each transfer into that bank and by SOUND::worldClear/bgSeClear
+002b6c44	ssl_wave_transfer	opus-helper	sure	checks "WD" header, "sound wave data error !!" string, LIBSSL command 11
+002b6d34	ssl_bgm_transfer	opus-helper	sure	checks "BG" header, "sound bgm data error !!" string, LIBSSL command 12
+002b6e24	ssl_se_transfer	opus-helper	sure	checks "Se" header, "sound se data error !!" string, LIBSSL command 13
+002b6f28	ssl_iop_voice_transfer	opus-helper	likely	LIBSSL command 14 (the fourth transfer command); called by SOUND::iopVoiceTransfer
+002b6f78	ssl_transfer_pending_count	opus-helper	sure	counts queued LIBSSL commands 11-14 (the wave/bgm/se/iop-voice transfers); TRANSFER::sendTask waits on it
+002b7010	ssl_bgm_play	opus-helper	likely	LIBSSL command 15 with 6 args; SOUND::bgmPlay stops the bank then calls it
+002b7078	ssl_bgm_stop	opus-helper	likely	LIBSSL command 16 (bank); called by SOUND::bgmStop and before every bgm transfer
+002b70b8	ssl_bgm_fade	opus-helper	likely	LIBSSL command 17 (bank, volume, time); SOUND::bgmFadeOut and the fade-both-bgm helper call it
+002b7148	ssl_bgm_play_pending_count	opus-helper	likely	counts queued LIBSSL command 15 (bgm play) slots, optionally for one bank
+002b726c	ssl_se_play	opus-helper	likely	LIBSSL command 19 (bank, no, ?, vol, pan; pan forced 64 at full volume); SOUND::systemSePlay calls it
+002b72e4	ssl_se_stop	opus-helper	likely	LIBSSL command 20 (bank, no, ?); SOUND::seVoicePcmStop calls it with -100 to stop all SE
+002b788c	ssl_voice_play	opus-helper	likely	LIBSSL command 25; SOUND::voicePlay calls it
+002b78ec	ssl_voice_stop	opus-helper	likely	LIBSSL command 26; SOUND::voiceStop calls it
+002b79cc	ssl_voice_pending_count	opus-helper	likely	counts queued voice-play commands for an address; SOUND::isVoicePlay tests it
+002b9968	ssl_all_voice_stop	opus-helper	likely	LIBSSL command 24, no args; the only callee of SslAllVoiceStop
+002b9e80	SOUND__fieldInit	opus-helper	likely	E3 SOUND::fieldInit (mapped one slot off); sets SE_BANK field mode, clears field banks then calls SOUND::worldInit; mirrors SOUND::gumiInit
+002b9ed0	SOUND__worldInit	opus-helper	likely	E3 SOUND::worldInit; calls SOUND::worldClear then every SE_BANK *Clear/*Destroy
+002b9fb0	SOUND__gumiInit	opus-helper	sure	E3 SOUND::gumiInit; calls SE_BANK::setGumiMode and SE_BANK::clearGumi
+002ba040	SOUND__bgSeClear	opus-helper	likely	E3 SOUND::bgSeClear; SE_BANK backGroundClear/Destroy and clears banks 20/21
+002ba0b0	sound_get_seb_filename	opus-helper	sure	sprintf "se/se%03d.seb" into a static buffer and returns it
+002ba0f8	sound_get_wave_filename	opus-helper	sure	sprintf "se/wave%04d.wd" into a static buffer and returns it
+002ba140	SOUND__iopVoiceTransfer	opus-helper	likely	E3 SOUND::iopVoiceTransfer(bank,adrs,size); TRANSFER request type 3 handler; destroys the iop-voice bank then ssl_iop_voice_transfer
+002ba188	sound_wave_transfer	opus-helper	sure	TRANSFER request type 1 handler (the wd part of SOUND::setSe); calls ssl_wave_transfer
+002ba1a0	sound_bgm_transfer	opus-helper	sure	TRANSFER request type 2 handler; calls ssl_bgm_transfer
+002ba220	SOUND__bgmPlay	opus-helper	likely	E3 SOUND::bgmPlay(6 ints); ssl_bgm_stop then ssl_bgm_play with the same 6 args
+002ba298	SOUND__bgmStop	opus-helper	likely	E3 SOUND::bgmStop(int); wraps ssl_bgm_stop
+002ba2b0	SOUND__bgmFadeOut	opus-helper	likely	E3 SOUND::bgmFadeOut(fadetime,mode); wraps ssl_bgm_fade
+002ba310	sound_system_se_stop	opus-helper	likely	ssl_se_stop on bank 2, the bank SOUND::systemSePlay plays from
+002ba368	sound_se_alert_play_on	opus-helper	sure	sets the flag SOUND::isSeAlertPlay reads and plays system SE 9; pair of SOUND::seAlertPlayOff
+002ba3b8	SOUND__setSe	opus-helper	likely	E3 SOUND::setSe(bank,sebAdrs,sebSize,wdAdrs,wdSize,cb,arg): 7 args, forwards to the bank-select/transfer body
+002ba3e8	sound_set_se_impl	opus-helper	likely	body of SOUND::setSe: picks an SE_BANK slot by bank type (20 background, 30 object), queues seb and wd TRANSFER requests
+002ba600	sound_event_mode_on	opus-helper	sure	sets the byte SOUND::isEventMode returns
+002ba610	sound_event_mode_off	opus-helper	sure	clears the byte SOUND::isEventMode returns
+002ba630	SOUND__setSeEventBank	opus-helper	likely	E3 SOUND::setSeEventBank; next to isEventMode; takes the event bank from SE_BANK and queues seb/wd transfers
+002ba6f0	SOUND__setGumiSe	opus-helper	likely	E3 SOUND::setGumiSe(bank,...,int&); gumi SE_BANK slot then seb/wd transfers, result through out pointer
+002ba7c8	sound_wait_transfer	opus-helper	sure	loops yielding the task while SOUND::checkTransfer is true
+002ba8a8	sound_stop_all	opus-helper	likely	stops both bgm banks, all SE (-100), all voices and the stream
+002baa08	SOUND__voicePlay	opus-helper	likely	E3 SOUND::voicePlay; wraps ssl_voice_play; between seVoicePcmStop and isVoicePlay
+002baa78	SOUND__worldClear	opus-helper	likely	E3 SOUND::worldClear; clears LIBSSL banks 4-7, 10-14, 20-21, 30-43; first call of SOUND::worldInit
+002bac08	sound_cpp_static_init	opus-helper	sure	__static_initialization_and_destruction pattern (1, 0xffff) resetting the 27-entry SE bank table
+002bac58	sound_cpp_global_ctor	opus-helper	sure	global constructor: calls sound_cpp_static_init(1, 0xffff)
+002bac78	transfer_enqueue	opus-helper	sure	fills a TRANSFER request and appends it to the queue TRANSFER::sendTask runs
+002bacc0	TRANSFER__init	opus-helper	sure	E3 TRANSFER::init; clears the queues and creates the TRANSFER::sendTask thread
+002baf38	transfer_is_busy	opus-helper	sure	returns whether the TRANSFER request queue is non-empty
+002baf48	transfer_request	opus-helper	sure	takes a free request from the pool and enqueues it (type 0 seb, 1 wave, 2 bgm, 3 iop voice)
+002bb070	sound_request_iop_voice_transfer	opus-helper	sure	queues a TRANSFER request of type 3 (iop voice)
+002bb0a0	se_number_split	opus-helper	sure	splits an SE number into number/1000 and number%1000
+002bb468	se3d_node_stop	opus-helper	likely	stops one SE3D node: voice stop for kind 5, vsb stop for kind 6, ssl SE stop otherwise
+002bb510	se3d_node_is_playing	opus-helper	likely	SOUND::isPlaySe's callee; per-kind pending check (voice, vsb, se)
+002bb5a8	se3d_node_set_pos	opus-helper	sure	copies an FVector into the node; called by SOUND::setPosSe and the positional create paths
+002bb310	SE3D__playPolygonSe	opus-helper	likely	E3 SE3D::playPolygonSe(seNum,bank,poly_id); node kind 4, stores bank and poly id; called by SOUND::createPolygonSe
+002bbe38	SOUND__muteBgSeOn	opus-helper	likely	E3 SOUND::muteBgSeOn; sets flag 4 on every kind-2 (background) SE node
+002bbe80	SOUND__muteBgSeOff	opus-helper	likely	E3 SOUND::muteBgSeOff; clears flag 4 on every kind-2 SE node
+002bbed0	SOUND__silentBgSeOn	opus-helper	likely	E3 SOUND::silentBgSeOn; sets flag 8 on kind-2 nodes; pair of SOUND::silentBgSeOff
+002bbf68	se3d_node_destroy	opus-helper	likely	stops the node (se3d_node_stop) and marks it state 4, which SOUND::calcSe3D frees
+002bbf98	SOUND__calcSe3D	opus-helper	likely	E3 SOUND::calcSe3D; updates every SE node and moves state-4 nodes to the free list; run from the sound command task
+002bc0f0	sound_alloc_se_node	opus-helper	likely	E3 SOUND::allocSe() overload; pops a node from the 64-entry pool, at most 25 live
+002bc188	sound_create_se_at_pos	opus-helper	likely	E3 SOUND::createSe(int, FVector const&); alloc node, kind-0 setup with position, returns id
+002bc288	SOUND__createBgLoopSe	opus-helper	likely	E3 SOUND::createBgLoopSe(seNum,bank); kind-2 node
+002bc2e8	SOUND__createPolygonSe	opus-helper	likely	E3 SOUND::createPolygonSe(seNum,bank,poly); calls SE3D::playPolygonSe
+002bc398	SOUND__setPosSe	opus-helper	likely	E3 SOUND::setPosSe(id, FVector); finds node by id, se3d_node_set_pos, clears flag 8
+002bc3f0	SOUND__setVolume0	opus-helper	likely	E3 SOUND::setVolume0(id); finds node by id and sets its silent flag 8
+002bc470	SOUND__destroySeBank	opus-helper	likely	E3 SOUND::destroySeBank(bank); destroys SE nodes of kinds 0-4 in that bank
+002bc518	SOUND__destroyEventSe	opus-helper	likely	destroys every kind-3 node, the kind SOUND::createEventSe makes (E3 put this name one function off)
+002bc588	SOUND__createIopVoice	opus-helper	likely	E3 SOUND::createIopVoice(int,int,FVector const&,int); kind-5 node
+002bc608	SOUND__destroyIopVoiceBank	opus-helper	likely	E3 SOUND::destroyIopVoiceBank(bank); destroys kind-5 nodes of that bank
+002bc708	SOUND__destroyVsbVoiceBank	opus-helper	likely	destroys kind-6 (vsb voice) nodes of a bank; follows SOUND::createVsbVoice
+002bc7a8	SOUND__getLinkNum	opus-helper	likely	E3 SOUND::getLinkNum(type); counts live SE nodes of that kind
+002bc7f0	se_cpp_static_init	opus-helper	sure	__static_initialization_and_destruction pattern (1, 0xffff) for the SE node lists and pool
+002bc938	se_cpp_global_ctor	opus-helper	sure	global constructor: calls se_cpp_static_init(1, 0xffff)
+002bcbf0	SE_BANK__getBackGroundBank	opus-helper	likely	E3 SE_BANK::getBackGroundBank(int,int&,int&); alternates background bank 20/21
+002bcfe8	SE_BANK__backGroundClear	opus-helper	likely	E3; resets the background bank entries and sets the cursor to 20
+002bd030	SE_BANK__backGroundDestroy	opus-helper	likely	E3; SOUND::destroySeBank on both background banks
+002bd078	SE_BANK__footStepClear	opus-helper	likely	E3; resets the 5 entries after the field ones (Clear/Destroy pair order)
+002bd0b8	SE_BANK__footStepDestroy	opus-helper	likely	E3; destroySeBank over the same 5 banks
+002bd100	SE_BANK__weaponClear	opus-helper	likely	E3; resets the next 4 entries
+002bd140	SE_BANK__weaponDestroy	opus-helper	likely	E3; destroySeBank over the same 4 banks
+002bcf58	SE_BANK__objectClear	opus-helper	likely	E3 SE_BANK::objectClear; resets the 14 object entries and sets cursor 30; before SE_BANK::objectDestroy
+002bd260	SOUND__getBgmFileName	opus-helper	sure	sprintf "bgm/music%03d.bgm" into a static buffer
+002bd2a8	sound_get_bgm_wave_filename	opus-helper	sure	sprintf "bgm/wave%04d.wd" into a static buffer
+002bd2f0	sound_get_bgm_wave_filename_from_header	opus-helper	likely	reads the wave number at +6 of a bgm header, stores it, returns sound_get_bgm_wave_filename
+002b691c	SslInit	opus-helper	sure	binds the LIBSSL SIF RPC server (id 17) and exchanges buffers; "SslInit Bind Error" string
+002aea98	Tz__JmPuzzle__Init	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::Init (med/sim tier), checked against the code: allocates the puzzle work areas then calls JmPuzzle::InitInfo
+002aed60	Tz__JmPuzzle__SetupTop	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::SetupTop (med/sim tier), checked against the code: setup for state 27, the state JmPuzzle::Control sends to CtrlTop
+002af010	Tz__JmPuzzle__Control	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::Control (med/sim tier), checked against the code: switch on menu state: 27 CtrlTop, 28 CtrlSel, 29 CtrlGame, 30/31 CtrlTutorial, 32 CtrlItemGet
+002af418	Tz__JmPuzzle__SetupSel	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::SetupSel (med/sim tier), checked against the code: setup for state 28 (CtrlSel); calls UpdateSelList and ChkImageInfo
+002afaf0	Tz__JmPuzzle__SetupGame	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::SetupGame (med/sim tier), checked against the code: setup for state 29 (CtrlGame)
+002afe18	Tz__JmPuzzle__CtrlGame	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::CtrlGame (med/sim tier), checked against the code: state 29 handler in JmPuzzle::Control
+002b01d8	Tz__JmPuzzle__SetupTutorial	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::SetupTutorial (med/sim tier), checked against the code: setup for states 30/31 (CtrlTutorial)
+002b0950	Tz__JmPuzzle__CtrlPad	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::CtrlPad (med/sim tier), checked against the code: reads the pad and moves the puzzle cursor within the nx*ny grid
+002b0fc8	Tz__JmPuzzle__PieceSel	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::PieceSel (med/sim tier), checked against the code: takes the pad flags, follows PieceRot(unsigned) in E3 order
+002b12a0	Tz__JmPuzzle__SetupItemGet	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::SetupItemGet (med/sim tier), checked against the code: setup for state 32 (CtrlItemGet)
+002b14f0	Tz__JmPuzzle__CtrlItemGet	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::CtrlItemGet (med/sim tier), checked against the code: state 32 handler in JmPuzzle::Control
+002b1850	Tz__JmPuzzle__UpdateSelList	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::UpdateSelList (med/sim tier), checked against the code: called by JmPuzzle::SetupSel; between UpdateTopList and UpdateHelpMess
+002b1db8	Tz__JmPuzzle__ChkImageInfo	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::ChkImageInfo (med/sim tier), checked against the code: called by JmPuzzle::SetupSel; uses GetImageInfo data
+002b24c8	Tz__JmPuzzle__UpdateGra	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::UpdateGra (med/sim tier), checked against the code: calls JmPuzzle::RequestGraLoad when the graphic is not loaded yet
+002b27c8	Tz__JmPuzzle__FileAlloc	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::FileAlloc (med/sim tier), checked against the code: allocates the puzzle image file buffer (puzzle table 9)
+002b28b0	Tz__JmPuzzle__CalcUV	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::CalcUV (med/sim tier), checked against the code: computes the four UV corners of a piece from its grid index
+002b2a18	Tz__JmPuzzle__CreateCursor	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::CreateCursor (med/sim tier), checked against the code: creates the cursor sprites from GetImageInfo
+002b2da8	Tz__JmPuzzle__ShowCursor	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::ShowCursor (med/sim tier), checked against the code: shows cursor item idx (+ number); pair of HideCursor
+002b2f28	Tz__JmPuzzle__HideCursor	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::HideCursor (med/sim tier), checked against the code: hides cursor item idx; pair of ShowCursor
+002b3050	Tz__JmPuzzle__UpdateCursor	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::UpdateCursor (med/sim tier), checked against the code: bool arg; repositions the cursor at the selected grid cell
+002b3318	Tz__JmPuzzle__CheckComplete	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::CheckComplete (med/sim tier), checked against the code: checks every piece slot up to JmPuzzle::CalcMaxPiece
+002b3b78	Tz__JmPuzzle__SelCheck	opus-helper	likely	E3 2014 debug symbol Tz::JmPuzzle::SelCheck (med/sim tier), checked against the code: int arg (<0 returns 1); checks the selected puzzle in state 28
+002acda8	Tz__JmComplete__Init	opus-helper	likely	E3 2014 debug symbol Tz::JmComplete::Init (med/sim tier), checked against the code: resets the JmComplete counters and work area
+002ad110	Tz__JmComplete__CheckChara	opus-helper	likely	E3 2014 debug symbol Tz::JmComplete::CheckChara (med/sim tier), checked against the code: counts table 3 (characters) total and found bits
+002ad1b0	Tz__JmComplete__isCharaComp	opus-helper	likely	E3 2014 debug symbol Tz::JmComplete::isCharaComp (med/sim tier), checked against the code: int world arg (<0 all); all table 3 bits set
+002ad660	Tz__JmComplete__isBattleComp	opus-helper	likely	E3 2014 debug symbol Tz::JmComplete::isBattleComp (med/sim tier), checked against the code: all table 6 bits set (the bits CheckBattle fills)
+002ad7d0	Tz__JmComplete__isQuestComp	opus-helper	likely	E3 2014 debug symbol Tz::JmComplete::isQuestComp (med/sim tier), checked against the code: int world arg; all table 8 bits set
+002ad878	Tz__JmComplete__CheckMiniGame	opus-helper	likely	E3 2014 debug symbol Tz::JmComplete::CheckMiniGame (med/sim tier), checked against the code: table 7, calls JmMiniGame::isPlay per entry
+002ad950	Tz__JmComplete__isMiniGameComp	opus-helper	likely	E3 2014 debug symbol Tz::JmComplete::isMiniGameComp (med/sim tier), checked against the code: int world arg; all table 7 bits set
+002adbd0	Tz__JmComplete__CheckNavi	opus-helper	likely	E3 2014 debug symbol Tz::JmComplete::CheckNavi (med/sim tier), checked against the code: counts treasure entries whose item type is 22
+002ae0c0	Tz__JmComplete__isStoryComp	opus-helper	likely	E3 2014 debug symbol Tz::JmComplete::isStoryComp (med/sim tier), checked against the code: int world arg; story table 1
+002ae1b0	Tz__JmComplete__isDiagramComp	opus-helper	likely	E3 2014 debug symbol Tz::JmComplete::isDiagramComp (med/sim tier), checked against the code: (type, world); table 5
+002aa5b8	Tz__JmNewInfo__GetAlbumWorldIdx	opus-helper	likely	E3 2014 debug symbol Tz::JmNewInfo::GetAlbumWorldIdx (med/sim tier), checked against the code: (world, nth) lookup in album table 2
+002aae88	Tz__JmNewInfo__isWorldQuestNew	opus-helper	likely	E3 2014 debug symbol Tz::JmNewInfo::isWorldQuestNew (med/sim tier), checked against the code: quest table 8
+002aaf40	Tz__JmNewInfo__isWorldQuestHist	opus-helper	likely	E3 2014 debug symbol Tz::JmNewInfo::isWorldQuestHist (med/sim tier), checked against the code: quest table 8 against the save bits; follows isWorldQuestNew
+002ab2b0	Tz__JmNewInfo__isWorldMiniGameNew	opus-helper	likely	E3 2014 debug symbol Tz::JmNewInfo::isWorldMiniGameNew (med/sim tier), checked against the code: minigame table 7
+002ab368	Tz__JmNewInfo__isWorldMiniGameHist	opus-helper	likely	E3 2014 debug symbol Tz::JmNewInfo::isWorldMiniGameHist (med/sim tier), checked against the code: minigame table 7 against the save bits
+002abf40	Tz__JmNewInfo__GetStoryWorldIdx	opus-helper	likely	E3 2014 debug symbol Tz::JmNewInfo::GetStoryWorldIdx (med/sim tier), checked against the code: (world, nth) lookup in story table 1; same shape as GetAlbumWorldIdx
+002acb20	Tz__JmNewInfo__isWorldHist	opus-helper	likely	E3 2014 debug symbol Tz::JmNewInfo::isWorldHist (med/sim tier), checked against the code: world arg; 15 means all, chains the per-category Hist checks
+002ab9c8	Tz__JmNewInfo__isNaviHist	opus-helper	likely	E3 2014 debug symbol Tz::JmNewInfo::isNaviHist (med/sim tier), checked against the code: navi entries against save bits
+002abac8	Tz__JmNewInfo__SetNaviFlg	opus-helper	likely	E3 2014 debug symbol Tz::JmNewInfo::SetNaviFlg (med/sim tier), checked against the code: sets the navi save bit
+002abc60	Tz__JmNewInfo__isSynthesisNew	opus-helper	likely	E3 2014 debug symbol Tz::JmNewInfo::isSynthesisNew (med/sim tier), checked against the code: int arg, between CheckSynthesis and the story functions
+002ac678	Tz__JmNewInfo__SetPuzzlePieceFlg	opus-helper	likely	E3 2014 debug symbol Tz::JmNewInfo::SetPuzzlePieceFlg (med/sim tier), checked against the code: puzzle table 9, uses JmPuzzle::CalcMaxPiece; called from the JmPuzzle unit
+002b4ac8	Tz__CmSLBase__InitLayUnit	opus-helper	likely	E3 2014 debug symbol Tz::CmSLBase::InitLayUnit (med/sim tier), checked against the code: stores (img, seq) globals that CmSLBase::SetupList reads
+002b4ae0	Tz__CmSLBase__InitDummySeq	opus-helper	likely	E3 2014 debug symbol Tz::CmSLBase::InitDummySeq (med/sim tier), checked against the code: stores one seq global; between InitLayUnit and InitSeqNumTbl
+002b4af0	Tz__CmSLBase__InitSeqNumTbl	opus-helper	likely	E3 2014 debug symbol Tz::CmSLBase::InitSeqNumTbl (med/sim tier), checked against the code: stores the table pointer CmSLBase::SetupList reads
+002b5078	Tz__CmSLBase__LoopWarningWin	opus-helper	likely	E3 2014 debug symbol Tz::CmSLBase::LoopWarningWin (med/sim tier), checked against the code: loops the warning window sprite; after isLoopWarningWin
+002b50e8	Tz__CmSLBase__isWarningWinWait	opus-helper	likely	E3 2014 debug symbol Tz::CmSLBase::isWarningWinWait (med/sim tier), checked against the code: returns the wait byte ResetWarningWinWait clears
+002b50f8	Tz__CmSLBase__ResetWarningWinWait	opus-helper	likely	E3 2014 debug symbol Tz::CmSLBase::ResetWarningWinWait (med/sim tier), checked against the code: clears the wait byte isWarningWinWait reads
+002b5188	Tz__CmSLBase__SetupList	opus-helper	likely	E3 2014 debug symbol Tz::CmSLBase::SetupList (med/sim tier), checked against the code: builds the list layout from the InitLayUnit/InitSeqNumTbl globals
+002b57e0	Tz__CmSLBase__SetupListGra	opus-helper	likely	E3 2014 debug symbol Tz::CmSLBase::SetupListGra (med/sim tier), checked against the code: sets up the list graphics; before SetListMess
+002b6138	Tz__CmSLBase__DrawListMess	opus-helper	likely	E3 2014 debug symbol Tz::CmSLBase::DrawListMess (med/sim tier), checked against the code: (x,y,...,key) draws a list message, same signature shape as JmPuzzle::DrawMess
+002b6418	Tz__CmSLBase__DeleteSelectorItem	opus-helper	likely	E3 2014 debug symbol Tz::CmSLBase::DeleteSelectorItem (med/sim tier), checked against the code: deletes the two selector objects if they exist
+002b3df8	Tz__SmHelpMsg__SmHelpMsg	opus-helper	likely	E3 2014 debug symbol Tz::SmHelpMsg::SmHelpMsg (med/sim tier), checked against the code: constructor: zeroes members and allocates the 76-byte message object; before SmHelpMsg::Create/SetMsg
+002b4070	Tz__SmHelpMsg__Create	opus-helper	likely	E3 2014 debug symbol Tz::SmHelpMsg::Create (med/sim tier), checked against the code: creates the help message via LayMsg::create; before SmHelpMsg::SetMsg
+002cbd20	Ti__Path__forward_pointer	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002cbf08	Ti__Path__get_current_dir	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002cbf70	Ti__Path__get_next_pos	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002cd018	Ti__Path__Create	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002cd1d8	Ti__Path__CreateActivePath	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002cda68	Ti__Path__calc_curve_pos_2	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002ce2a0	Ti__Path__search_near_point	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002ce6b8	Ti__Path__reset_current	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002cebc0	Ti__MiniGame__stop	opus-helper	likely	E3 sim-rerun2-med; neighbours same class; callees/callers fit
+002cebc8	Ti__MiniGame__is_enable_unit	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002cee58	Ti__MiniGame__obj_is_visible	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002ceef8	Ti__MiniGame__obj_is_visible_2	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002cef80	Ti__MiniGame__prize_is_visible	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002cf280	Ti__LFlag__set	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002cf2d8	Ti__MGObj__clear_prize_counter	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002cf320	Ti__MGObj__alloc_work	opus-helper	sure	E3 med; neighbours same class; callees/callers fit
+002cf3f8	Ti__MGObj__release_work	opus-helper	sure	E3 sim-med; neighbours same class; callees/callers fit
+002cf4a8	Ti__MGObj__appear	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002cf750	Ti__MGObj__append_member	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002cf8c0	Ti__MGObj__append_member_from_zone	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002cf998	Ti__MGObj__exec_prepare	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002cfb30	Ti__MGObj__exec_appear	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d0070	Ti__MGObj___OVR__destroy	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002d0718	Ti__MGObj__get_bbox_for_appear_check	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d0a78	Ti__MGObj__leave_gimobj_all	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d0c28	Ti__MGObj__hibernate_req	opus-helper	sure	E3 med; neighbours same class; callees/callers fit
+002d0d88	Ti__MGObj__awake_from_hibernation	opus-helper	sure	E3 med; neighbours same class; callees/callers fit
+002d0ef0	Ti__MGPlayer__MGPlayer	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002d10a0	Ti__MGPlayer___OVR_pre_exec	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d1228	Ti__MGPlayer___OVR_post_exec	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002d1270	Ti__MGOarashi__init	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002d1d30	Ti__MGOarashi__to_screen_ratio_pos	opus-helper	likely	E3 sim-rerun-med; neighbours same class; callees/callers fit
+002d1f20	Ti__MGOarashi__get_camera_movement	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d1f88	Ti__MGOarashi__task_update_camera	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002d25f0	Ti__MGOarashi__task_pre_exec	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002d2870	Ti__MGOarashi__get_vacuum_movement	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d2b50	Ti__MGOarashiGimObj___OVR_initialize	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d31b0	Ti__MGOarashiGimObj___OVR_exec	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d38e8	Ti__MGOarashiGimObj__get_appear_przie_pos	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d3b78	Ti__MGOarashiGimObj___OVR_exec_damage	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d3fa8	Ti__MGOarashiGimObj__vacuum_movement	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d4868	Ti__MGOarashiPiglet__game_end	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d49c0	Ti__MGOarashiPlayer__MGOarashiPlayer	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002d4aa0	Ti__MGOarashiPlayer___OVR_initialize	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d4b40	Ti__MGOarashiPlayer___OVR_pre_exec	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d4f60	Ti__MGOarashiPlayer__get_attack_dir	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002d5088	Ti__MGOarashiPlayer___OVR_make_movement	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d5200	Ti__MGOarashiPlayer___OVR_exec_damage	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d54a8	Ti__MGOarashiPlayer___OVR_attack	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d5578	Ti__MGOarashiPlayer__is_attack_move	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002d56a0	Ti__MGOarashiPlayer__is_contact_piglet_ready	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002d5748	Ti__MGOarashiPlayer___OVR_exec_command_player	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d5c40	Ti__MGOarashiPlayer__get_current_attack_type	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d5dd0	Ti__MGOarashiPo__MGOarashiPo	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002d5e50	Ti__MGOarashiPo___OVR_initialize	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d5f48	Ti__MGOarashiPo___OVR_pre_exec	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d6518	Ti__MGOarashiPo__combine	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d6600	Ti__MGOarashiPo__separate	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d6750	Ti__MGOarashiPo___OVR_exec_damage	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d7408	Ti__MGHachimitsu__stop	opus-helper	likely	E3 sim-sib-high; neighbours same class; callees/callers fit
+002d74c8	Ti__MGHachimitsu__reset_course	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d7698	Ti__MGHachimitsu__run_command	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d8120	Ti__MGHachimitsu__calc_player_matrix	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d8150	Ti__MGHachimitsu__calc_player_matrix_2	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d84a8	Ti__MGHachimitsu__exec	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d8670	Ti__MGHachimitsu__post_exec	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d89b0	Ti__MGHachimitsu__obj_appear_ok	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002d8cf0	Ti__MGHachimitsu__task_main	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d8d28	Ti__MGHachimitsu__task_post_exec	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d8d40	Ti__MGHachimitsu__get_horizontal_range	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d8d68	Ti__MGHachimitsu__check_collision	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d9220	Ti__MGHachimitsu__play_demo	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d94b8	Ti__MGHachimitsu__demo_is_end	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002d96d8	Ti__MGHachimitsuPlayer__MGHachimitsuPlayer	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002d9810	Ti__MGHachimitsuPlayer___OVR_pre_exec	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002da040	Ti__MGHachimitsuPlayer__reset	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002da120	Ti__MGHachimitsuPlayer__damage	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002da238	Ti__MGHachimitsuPlayer__is_combine_ready	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002da308	Ti__MGHachimitsuPlayer__is_gopher_ready	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002da520	Ti__MGHachimitsuPlayer__set_matrix	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002da670	Ti__MGHachimitsuPlayer__decide_pos_with_pooh	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002daa00	Ti__MGHachimitsuPlayer__player_pod_se	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002dae38	Ti__MGHachimitsuGopher__combine	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002daee8	Ti__MGHachimitsuGopher___OVR_pre_exec	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002dafd0	Ti__MGHachimitsuGopher___OVR_exec	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002db210	Ti__MGHachimitsuGopher__separate	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002db4b0	Ti__MGHachimitsuYukidama__MGHachimitsuYukidama	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002db4f0	Ti__MGHachimitsuPod__MGHachimitsuPod	opus-helper	likely	E3 sim-rerun-med; neighbours same class; callees/callers fit
+002db858	Ti__MGHachimitsuPo__MGHachimitsuPo	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002dbad8	Ti__MGHachimitsuPo___OVR_pre_exec	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002dbb88	Ti__MGHachimitsuPo___OVR_post_exec	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002dbd30	Ti__MGHachimitsuPo__separate	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002dbf50	Ti__MGHachimitsuPo__get_horizontal_pos	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002dc140	Ti__MGHachimitsuPo__set_matrix	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002dc278	Ti__MGJump__init	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002dc7d0	Ti__MGJump__stop	opus-helper	likely	E3 sim-rerun2-med; neighbours same class; callees/callers fit
+002dc850	Ti__MGJump__reset	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002dc988	Ti__MGJump__draw	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002dcc90	Ti__MGJump__pre_exec	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002dce80	Ti__MGJump__task_exec	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002dcf90	Ti__MGJump__update_camera	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002dd198	Ti__MGJump__task_pre_exec	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002dd1e8	Ti__MGJump__task_draw_cloth	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002dd200	Ti__MGJump__task_update_camera	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002dd2d8	Ti__MGJump__get_move_range	opus-helper	likely	E3 sim-rerun-high; neighbours same class; callees/callers fit
+002dd3a0	Ti__MGJump__obj_leave_ok	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002dd448	Ti__MGJump__on_get_prize	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002dd700	Ti__MGJumpPooh__MGJumpPooh	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002dda88	Ti__MGJumpGimObj__MGJumpGimObj	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002ddbb8	Ti__MGJumpGimObj__is_trigger	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002de3e0	Ti__MGJumpGimObj__burst	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002de698	Ti__MGJumpGimObj__freeze	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002de6e8	Ti__MGJumpGimObj__get_top_pos	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002df6d8	Ti__ACTION_PO_JUMP_TIGGER__on_jump	opus-helper	likely	E3 sim-sib-med; neighbours same class; callees/callers fit
+002dfa40	Ti__ACTION_PO_JUMP_ROO__on_jump	opus-helper	likely	E3 sim-sib-high; neighbours same class; callees/callers fit
+002dfcb0	Ti__ACTION_PO_JUMP_PLAYER__control	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002dfe38	Ti__ACTION_PO_JUMP_PLAYER__land_balloon	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002dff60	Ti__ACTION_PO_JUMP_PLAYER__exec_land_balloon	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e0230	Ti__ACTION_PO_JUMP_PLAYER__check_collision	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e0698	Ti__ACTION_PO_JUMP_PLAYER__on_land	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e0bb0	Ti__MG_ALEscape__init	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e0fa0	Ti__MG_ALEscape__player_control_ok	opus-helper	likely	E3 sim-rerun2-med; neighbours same class; callees/callers fit
+002e1288	Ti__MG_ALEscape__post_exec	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e17a0	Ti__ACTION_AL_ESCAPE__calc_movement	opus-helper	likely	E3 sim-rerun-med; neighbours same class; callees/callers fit
+002e1998	Ti__ACTION_AL_ESCAPE__control	opus-helper	likely	E3 sim-high; neighbours same class; callees/callers fit
+002e1d28	Ti__ACTION_AL_ESCAPE_CARPET__control	opus-helper	likely	E3 sim-high; neighbours same class; callees/callers fit
+002e1f40	Ti__MG_EHSidecar__init	opus-helper	likely	E3 sim-high; neighbours same class; callees/callers fit
+002e20d8	Ti__MG_EHSidecar__MG_EHSidecar	opus-helper	likely	E3 sim-high; neighbours same class; callees/callers fit
+002e2428	Ti__MG_EHSidecar__stop	opus-helper	likely	E3 sim-sib-high; neighbours same class; callees/callers fit
+002e2570	Ti__MG_EHSidecar__post_exec	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e26c0	Ti__MG_EHSidecar__MoveToNextPoint	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e2728	Ti__MG_EHSidecar__play_path	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e27c8	Ti__MG_EHSidecar__update_camera	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e2920	Ti__MG_EHSidecar__pre_camera_matrix	opus-helper	likely	E3 sim-rerun-med; neighbours same class; callees/callers fit
+002e2930	Ti__MG_EHSidecar__camera_matrix	opus-helper	likely	E3 sim-rerun-med; neighbours same class; callees/callers fit
+002e2940	Ti__MG_EHSidecar___check_collision	opus-helper	likely	E3 sim-high; neighbours same class; callees/callers fit
+002e2dd8	Ti__MG_EHSidecar__IsPointMoving	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e2f90	Ti__ACTION_EH_SIDECAR__control	opus-helper	likely	E3 sim-high; neighbours same class; callees/callers fit
+002e31f0	Ti__ACTION_EH_SIDECAR_MACHINE__control	opus-helper	likely	E3 sim-high; neighbours same class; callees/callers fit
+002e3318	Ti__MGUnitSeq__find_unit	opus-helper	likely	E3 sim-sib-med; neighbours same class; callees/callers fit
+002e33d8	Ti__MGUnitSeq__find_loop_end	opus-helper	likely	E3 sim-rerun2-med; neighbours same class; callees/callers fit
+002e33f8	Ti__MGUnitSeq__find_return_end	opus-helper	likely	E3 sim-rerun2-med; neighbours same class; callees/callers fit
+002e34b8	Ti__MapPathOpt__MapPathOpt	opus-helper	likely	E3 sim-rerun2-high; neighbours same class; callees/callers fit
+002e34c0	Ti__MapPathOpt__set	opus-helper	likely	E3 sim-rerun2-high; neighbours same class; callees/callers fit
+002e34c8	Ti__MapPathOpt__get_course_count	opus-helper	likely	E3 sim-sib-med; neighbours same class; callees/callers fit
+002e34d8	Ti__MapPathOpt__get_course_info	opus-helper	likely	E3 sim-rerun2-med; neighbours same class; callees/callers fit
+002e37c0	Ti__trap_get_rtn_action_dir	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e3a18	Ti__trap_get_path_current_pos	opus-helper	sure	E3 med; neighbours same class; callees/callers fit
+002e3a78	Ti__trap_get_path_current_dir	opus-helper	sure	E3 med; neighbours same class; callees/callers fit
+002e3c28	Ti__trap_reset_leave_way	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e3ce8	Ti__trap_get_path_first_point_pos	opus-helper	sure	E3 med; neighbours same class; callees/callers fit
+002e3d48	Ti__trap_get_path_last_point_pos	opus-helper	sure	E3 med; neighbours same class; callees/callers fit
+002e4a08	Ti__Cord__Cord	opus-helper	likely	E3 sim-rerun-med; neighbours same class; callees/callers fit
+002e51b0	Ti__Cord__get_vertical_pos	opus-helper	likely	E3 sim-rerun-med; neighbours same class; callees/callers fit
+002e5350	Ti__Cord__step	opus-helper	likely	E3 sim-rerun-med; neighbours same class; callees/callers fit
+002e5f70	Ti__Tim2__Tim2	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e5fb8	Ti__Tim2__init	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e64b8	Ti__Afp__getData	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e7340	Ti__IntervalVoice__start	opus-helper	likely	E3 sim-rerun-high; neighbours same class; callees/callers fit
+002e7458	Ti__IntervalVoice__stop	opus-helper	likely	E3 sim-sib-med; neighbours same class; callees/callers fit
+002e7500	Ti__IntervalVoice__clear_all	opus-helper	likely	E3 sim-rerun-med; neighbours same class; callees/callers fit
+002e7568	Ti__play_voice_rand	opus-helper	likely	E3 sim-rerun-high; neighbours same class; callees/callers fit
+002e7b10	Ts__trap_prize_appear	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e7be0	Ts__trap_target_searcher_init	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e7c78	Ts__trap_obj_stop	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e7e58	Ts__trap_obj_tt_ball_blow	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e8038	Ts__trap_target_searcher_search_obj	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e8070	Ts__trap_target_searcher_get_old	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e8220	Ts__trap_skateboard_trick	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e8290	Ts__trap_skateboardscore_add_count	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e8400	Ts__trap_obj_rc_stop_all	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e8578	Ts__trap_bghit_get_normal	opus-helper	sure	E3 med; neighbours same class; callees/callers fit
+002e8770	Ts__trap_obj_party_attack	opus-helper	sure	E3 med; neighbours same class; callees/callers fit
+002e8a28	Ts__trap_larxene_dead	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e8c28	Ts__trap_flare_set_pos	opus-helper	sure	E3 sim-med; neighbours same class; callees/callers fit
+002e8c58	Ts__trap_flare_set_radius	opus-helper	likely	E3 sim-high; neighbours same class; callees/callers fit
+002e8d08	Ts__trap_limit_aladdin_exclamation_mark_pos	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e9338	Ts__ExecAllFlareFinalizer	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e95a0	Ts__FLARE__set_radius	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e9850	Ts__FLARE__Alloc	opus-helper	likely	E3 sim-sib-med; neighbours same class; callees/callers fit
+002e9a78	Ts__TARGET_SEARCHER__is_type	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e9c98	Ts__TARGET_SEARCHER__add_2	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002e9fa8	Ts__TARGET_SEARCHER__reset	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e9fb8	Ts__TARGET_SEARCHER__set_check_hide_from_friend	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002e9fe0	Ts__TARGET_SEARCHER__Search	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002eaa70	Ts__ACTION_TT_BALL_BLOW__land	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002eaab0	Ts__ACTION_DICE__jump	opus-helper	likely	E3 sim-sib-high; neighbours same class; callees/callers fit
+002eaaf0	Ts__ACTION_DICE__jump_height	opus-helper	likely	E3 sim-sib-high; neighbours same class; callees/callers fit
+002eacd0	Ts__ACTION_DICEJUMP__land	opus-helper	likely	E3 sim-med; neighbours same class; callees/callers fit
+002eaea8	Ts__ACTION_CARD__SetSpec	opus-helper	likely	E3 sim-rerun-med; neighbours same class; callees/callers fit
+002eaf48	Ts__ACTION_SKATEBOARDEDGE__Start	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002eb098	Ts__ACTION_SKATEBOARDRIDEEDGE__calc_movement	opus-helper	likely	E3 sim-high; neighbours same class; callees/callers fit
+002eb1a0	Ts__ACTION_SKATEBOARDRIDEEDGE__control	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002eb1e8	Ts__CheckEdge	opus-helper	likely	E3 high; neighbours same class; callees/callers fit
+002eb3b8	Ts__CheckCancel	opus-helper	likely	E3 high; neighbours same class; callees/callers fit
+002eb4f0	Ts__ACTION_SKATEBOARD__calc_movement	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002eb6f8	Ts__skateboard_motion_start	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002eb778	Ts__skateboard_motion_change	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002eb7f0	Ts__ACTION_SKATEBOARD__TrickMotionPush	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+002eb868	Ts__ACTION_SKATEBOARD__Ride	opus-helper	likely	E3 med; neighbours same class; callees/callers fit

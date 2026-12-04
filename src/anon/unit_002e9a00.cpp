@@ -79,8 +79,8 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 s32 YS__OBJ__attach_parent_is_player(u8*) asm("YS__OBJ__attach_parent_is_player");
-s32 func_002e9a78(void* self, u8* o, s32 k) asm("func_002e9a78");
-s32 func_002e9a78(void* self, u8* o, s32 k) {
+s32 Ts__TARGET_SEARCHER__is_type(void* self, u8* o, s32 k) asm("Ts__TARGET_SEARCHER__is_type");
+s32 Ts__TARGET_SEARCHER__is_type(void* self, u8* o, s32 k) {
     if (func_001c0cd8(o) && YS__OBJ__attach_parent_is_player(o)) return 0;
     switch (k) {
     case 0: { u32 m = *(u32*)(o + 0x588) & 0x10; return m != 0; }
@@ -146,8 +146,8 @@ struct Pair {
     u32 a, b;
 };
 void Ts__TARGET_SEARCHER__add(u32, u32, u32) asm("Ts__TARGET_SEARCHER__add");
-void func_002e9c98(u32 x, Pair* p) asm("func_002e9c98");
-void func_002e9c98(u32 x, Pair* p) {
+void Ts__TARGET_SEARCHER__add_2(u32 x, Pair* p) asm("Ts__TARGET_SEARCHER__add_2");
+void Ts__TARGET_SEARCHER__add_2(u32 x, Pair* p) {
     u32 a = p->a;
     Ts__TARGET_SEARCHER__add(x, a, p->b);
 }
@@ -195,7 +195,7 @@ double fptodp(f32) asm("fptodp");
 s32 dpcmp(double, double) asm("dpcmp");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 s32 YS__OBJ__attach_parent_is_player(u8*) asm("YS__OBJ__attach_parent_is_player");
-s32 func_002e9a78(void* self, u8* o, s32 k) asm("func_002e9a78");
+s32 Ts__TARGET_SEARCHER__is_type(void* self, u8* o, s32 k) asm("Ts__TARGET_SEARCHER__is_type");
 // --------------------
 // VU0 macro-mode vector helpers (hand-written vu0 library idioms) and lq/sq copy
 struct V2e9d08 {
@@ -230,7 +230,7 @@ void func_00190878_2e9d08(u32*, u8*, u8) asm("func_00190878");
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 s32 func_002e9a38(S2e9d08*, u8*, u8) asm("func_002e9a38");
 s32 func_002e9c58(S2e9d08*, u8*) asm("func_002e9c58");
-void func_002e9c98(S2e9d08*, u32*) asm("func_002e9c98");
+void Ts__TARGET_SEARCHER__add_2(S2e9d08*, u32*) asm("Ts__TARGET_SEARCHER__add_2");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 f32 func_0017ce10(f32) asm("func_0017ce10");
 void func_002e9d08(S2e9d08* s, u32* res, V2e9d08* origin, V2e9d08* dir, u8 nearest, u8 flat, u8 check) asm("func_002e9d08");
@@ -244,7 +244,7 @@ void func_002e9d08(S2e9d08* s, u32* res, V2e9d08* origin, V2e9d08* dir, u8 neare
     func_00190128_2e9d08(res);
     ((u8*)s)[5] = 0;
     while ((o = YS__OBJ__Each(o)) != 0) {
-        if (!func_002e9a78(s, o, s->fc)) continue;
+        if (!Ts__TARGET_SEARCHER__is_type(s, o, s->fc)) continue;
         if ((s->flags & 0x10000) && (*(u32*)(o + 0x108) & 0x8000)) continue;
         if (!func_002e9c58(s, o)) continue;
         u8* e = 0;
@@ -272,14 +272,14 @@ void func_002e9d08(S2e9d08* s, u32* res, V2e9d08* origin, V2e9d08* dir, u8 neare
             }
         }
     }
-    if (*res != 0 && check) func_002e9c98(s, res);
+    if (*res != 0 && check) Ts__TARGET_SEARCHER__add_2(s, res);
 }
 }  // namespace n002e9d08
 
 // 002e9fa8 (from src/anon/tiny_auto80.cpp)
 namespace n002e9fa8 {
-void func_002e9fa8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002e9fa8");
-void func_002e9fa8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void Ts__TARGET_SEARCHER__reset(u32 a0, u32 a1, u32 a2, u32 a3) asm("Ts__TARGET_SEARCHER__reset");
+void Ts__TARGET_SEARCHER__reset(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     *(u32*)((u32)r4 + (s32)(8)) = 0u;
     *(u8*)((u32)r4 + (s32)(4)) = (u8)0u;
@@ -289,8 +289,8 @@ void func_002e9fa8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002e9fb8 (from src/anon/batch_w9.cpp)
 namespace n002e9fb8 {
 struct Flags2e9fb8 { u32 lo : 16; u32 flag : 1; u32 hi : 15; };
-void func_002e9fb8(u8* p, u8 b) asm("func_002e9fb8");
-void func_002e9fb8(u8* p, u8 b) {
+void Ts__TARGET_SEARCHER__set_check_hide_from_friend(u8* p, u8 b) asm("Ts__TARGET_SEARCHER__set_check_hide_from_friend");
+void Ts__TARGET_SEARCHER__set_check_hide_from_friend(u8* p, u8 b) {
     ((Flags2e9fb8*)(p + 4))->flag = b != 0;
 }
 }  // namespace n002e9fb8
@@ -333,8 +333,8 @@ struct It36 { u32 cur; u8 pad[28]; };
 void func_00190128(It36*) asm("func_00190128");
 u8* func_0016bba8(u8*, s32, u8*) asm("func_0016bba8");
 void func_00190878(It36*, u8*, u8) asm("func_00190878");
-void func_002e9fe0(It36* it, u8* obj, Vec4* pos) asm("func_002e9fe0");
-void func_002e9fe0(It36* it, u8* obj, Vec4* pos)
+void Ts__TARGET_SEARCHER__Search(It36* it, u8* obj, Vec4* pos) asm("Ts__TARGET_SEARCHER__Search");
+void Ts__TARGET_SEARCHER__Search(It36* it, u8* obj, Vec4* pos)
 {
     B36 b;
     VB36 d;

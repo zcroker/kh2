@@ -261,7 +261,7 @@ extern s32 D_0035f62c;
 extern u8* D_0035f620;
 // counts unlocked entries and marks the ones that pass in the bitmask
 void Tz__JmComplete__CheckTreasure(void);  // 0x002ad9f8: definition moved into src/anon/unit_002a99c8.cpp
-s32 func_002d5578(u8*);  // is_field340_eq151
+s32 Ti__MGOarashiPlayer__is_attack_move(u8*);  // is_field340_eq151
 void YS__PLAYER___OVR_attack(u8*);
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
@@ -269,7 +269,7 @@ void func_0017f5e0(u8*, s32, s32, f32, f32);
         if (*(u8**)(o + 3096)) { f32 z = 0.0f; \
             YS__MOTION__start_2(*(u8**)(o + 3096) + 320, 151, z, z); \
             func_0017f5e0(*(u8**)(o + 3096) + 320, 0, 0, z, z); }
-void func_002d54a8(u8* o);  // 0x002d54a8: definition moved into src/anon/unit_002d4548.cpp
+void Ti__MGOarashiPlayer___OVR_attack(u8* o);  // 0x002d54a8: definition moved into src/anon/unit_002d4548.cpp
 struct Buf302 { u8* base; s32 size; };
 struct File302 {
     u8* p; s32 r; s32 w; s16 flags; s16 file; Buf302 bf; s32 lbfsize;

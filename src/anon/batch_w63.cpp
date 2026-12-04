@@ -66,12 +66,12 @@ u32 func_00192048(s32);
 void func_002b7fbc(s32);
 void func_002bc798(void);
 void func_002ba9c0(void);
-void func_002bc470(s32);
-void func_002bcf58(void*);
+void SOUND__destroySeBank(s32);
+void SE_BANK__objectClear(void*);
 void SE_BANK__objectDestroy(void*);
 void func_002baa60(void);
-void func_002bc608(s32);
-void func_002bbf98(void);
+void SOUND__destroyIopVoiceBank(s32);
+void SOUND__calcSe3D(void);
 void func_002be148(void*);
 void func_00170950(u32);
 void YS__LIBRETTO__Free(u32);  // alloc_from_pool_magic_c
@@ -79,7 +79,7 @@ void func_00170320(s32);
 void func_0017f540(void*, s32, f32, f32);
 u32 func_002d1260(void);
 void YS__OBJ__attach(void*, u32, s32, s32);
-void func_002e7568(void*, s32, void*, f32);
+void Ti__play_voice_rand(void*, s32, void*, f32);
 void Ti__Afp__calc_local_matrix(void*, s32);
 void func_002eb9d8(u32, u8*, s32, f32);
 

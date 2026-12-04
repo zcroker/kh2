@@ -7,9 +7,9 @@ s32 func_002ba200(void);
 void sa__EVENT__waitSoundOn(void);
 void sa__EVENT__waitSoundOff(void);  // zero_global_byte_e
 void func_00102448(s32, s32);
-void func_002ba220(u8, s32, s32, s32, s32, s32);
+void SOUND__bgmPlay(u8, s32, s32, s32, s32, s32);
 void func_002ba830(u8, s32, s32);
-s32 func_002b7148(s32);
+s32 ssl_bgm_play_pending_count(s32);
 void func_00136b78(u8, s32);  // entry16_set_field8
 extern s32 D_00370d88[];
 extern s32 D_00370d78[];
@@ -265,7 +265,7 @@ void Tz__JmQuest__CreateList(void);  // 0x002a92d8: definition moved into src/an
 // ---- f21.cpp
 struct V4dcf90 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct V3dcf90 { f32 x, y, z; };
-void func_002dcf90_i(u8* self) asm("_Z13func_002dcf90i");
+void func_002dcf90_i(u8* self) asm("_Z25Ti__MGJump__update_camerai");
 void func_002dcf18(u8*);
 s32 func_002dc7f8(u8*);  // get_global_35e958
 s32 kn__getProjection(s32);  // buffer_get_256

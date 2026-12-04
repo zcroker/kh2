@@ -263,12 +263,12 @@ void LeaveListItemImpl_impl(void);  // 0x002b5768: definition moved into src/ano
 // --- 002bc518
 struct Node2bc { u8 pad[28]; Node2bc* next; u8 pad2[17]; u8 kind; };
 extern Node2bc* D_01e2aa80;
-void func_002bbf68(Node2bc*, int);
+void se3d_node_destroy(Node2bc*, int);
 static inline Node2bc* next2bc(Node2bc* n) {
     if (!n) return D_01e2aa80;
     return n->next;
 }
-void func_002bc518(void);  // 0x002bc518: definition moved into src/anon/unit_002bb8b0.cpp
+void SOUND__destroyEventSe(void);  // 0x002bc518: definition moved into src/anon/unit_002bb8b0.cpp
 
 // --- 002bd7d8
 extern u32 D_003617ec;
@@ -283,8 +283,8 @@ void func_002bd7d8(void);  // 0x002bd7d8: definition moved into src/anon/unit_00
 union U2cf { u32 w; u16 h[2]; };
 struct S2cf { u32 a; u32 b; u32 c; u32 d; U2cf* e; u32 f; u32 pad[3]; u32 g; };
 extern S2cf* D_00361fa4;
-void func_002cf280(u32*, int, int);
-S2cf* func_002cf8c0(int idx, u32 a, u32 b, U2cf* c);  // 0x002cf8c0: definition moved into src/anon/unit_002cf260.cpp
+void Ti__LFlag__set(u32*, int, int);
+S2cf* Ti__MGObj__append_member_from_zone(int idx, u32 a, u32 b, U2cf* c);  // 0x002cf8c0: definition moved into src/anon/unit_002cf260.cpp
 
 // --- 002d4a30
 void func_0016aef0(u8*, f32*);

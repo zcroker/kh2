@@ -15,7 +15,7 @@ out:
 
 extern "C" {
 P2db968* func_002d73f0(s32);
-void func_002e7340(f32, f32, s32, s32, s32, void*);
+void Ti__IntervalVoice__start(f32, f32, s32, s32, s32, void*);
 extern s32 D_00361f60;
 extern u8 D_003628e8[];
 extern u8 D_003628f8[];
@@ -26,7 +26,7 @@ extern u8 D_003628f8[];
 static inline __attribute__((always_inline)) void db968_draw(s32 b, s32 a, s32 mode, void* tex, s32 g) {
     P2db968* p = func_002d73f0(g);
     P2db968* q = func_002d73f0(g);
-    func_002e7340(p->x, q->y, b, a, mode, tex);
+    Ti__IntervalVoice__start(p->x, q->y, b, a, mode, tex);
 }
 
 /* 002db968: draw element a (style 3 or 6) at the current target's x/y. */

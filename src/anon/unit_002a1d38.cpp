@@ -505,7 +505,7 @@ s32 Tz__JmTreasure__isExistList(void) asm("Tz__JmTreasure__isExistList");
 void Tz__JmTreasure__CreateCursor(void) asm("Tz__JmTreasure__CreateCursor");
 void func_002a45a0(void) asm("func_002a45a0");
 void Tz__JmTreasure__MoveCurcor(Pad2a23a0*) asm("Tz__JmTreasure__MoveCurcor");
-void func_002aed60(void) asm("func_002aed60");
+void Tz__JmPuzzle__SetupTop(void) asm("Tz__JmPuzzle__SetupTop");
 /*TARGET 002a2818*/
 void Tz__JmTreasure__CtrlPieceInfo(void) asm("Tz__JmTreasure__CtrlPieceInfo");
 void Tz__JmTreasure__CtrlPieceInfo(void) {
@@ -526,7 +526,7 @@ void Tz__JmTreasure__CtrlPieceInfo(void) {
             Tz__Jiminy__LoadData(sub);
             func_002925c0();
             if (sub == 27) {
-                func_002aed60();
+                Tz__JmPuzzle__SetupTop();
                 return;
             }
             if (sub == st) {
@@ -651,7 +651,7 @@ s32 func_002a43b0(ItemRec*) asm("func_002a43b0");
 u8 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void Tz__JmTreasure__SortList(void) asm("Tz__JmTreasure__SortList");
 s32 Tz__JmNewInfo__isNaviNew(s32) asm("Tz__JmNewInfo__isNaviNew");
-s32 func_002ab9c8(s32) asm("func_002ab9c8");
+s32 Tz__JmNewInfo__isNaviHist(s32) asm("Tz__JmNewInfo__isNaviHist");
 /*TARGET 002a2c40*/
 // Rebuilds the item list table (entries of type 22) and refreshes the 15 slot flags.
 void Tz__JmTreasure__GetNaviList(void) asm("Tz__JmTreasure__GetNaviList");
@@ -690,7 +690,7 @@ void Tz__JmTreasure__GetNaviList(void) {
             D_0035f5e4.p->sub[i].f3 = 0;
         } else {
             e->f2 = Tz__JmNewInfo__isNaviNew(i) != 0;
-            D_0035f5e4.p->sub[i].f3 = func_002ab9c8(i) != 0;
+            D_0035f5e4.p->sub[i].f3 = Tz__JmNewInfo__isNaviHist(i) != 0;
         }
     }
 }

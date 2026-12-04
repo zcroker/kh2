@@ -230,7 +230,7 @@ static inline void* alloc76(s32 n) {
     void* a = *(void**)(D_00347f80.p + 20);
     return (*(AllocFn*)(*(u8**)a))(a, n, 0);
 }
-void func_002b3df8(GA* p);  // 0x002b3df8: definition moved into src/anon/unit_002b3ac8.cpp
+void Tz__SmHelpMsg__SmHelpMsg(GA* p);  // 0x002b3df8: definition moved into src/anon/unit_002b3ac8.cpp
 
 // ---- 0x117e98: deleting destructor ----
 struct Elem64 { u8 p8[8]; void* h; u8 d[52]; ~Elem64() {} } __attribute__((aligned(16)));

@@ -17,5 +17,5 @@ extern s32 D_0035f200;
 extern Ent2b1* D_0035f630;
 extern s32 D_00374c9c;
 extern s32 D_00374ca0;
-void func_002b1850(void);  // 0x002b1850: definition moved into src/anon/unit_002b0950.cpp
+void Tz__JmPuzzle__UpdateSelList(void);  // 0x002b1850: definition moved into src/anon/unit_002b0950.cpp
 }

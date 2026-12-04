@@ -35,7 +35,7 @@ void func_00287b18(s32, s32);
 s32 Tz__Select__Alloc(s32);
 void func_002889f0(s32, s32, s32);
 void func_00288f48(s32, s32, s32, s32, s32);
-void func_002b3df8(s32);
+void Tz__SmHelpMsg__SmHelpMsg(s32);
 s32 func_00103570(void);
 s32 func_001063c0(s32, s32);
 void Tz__JmDic__Init(s32);
@@ -79,8 +79,8 @@ void fmatrix_set_identity(QM*);
 void func_0011b7b0(QM*, u8*);
 void func_0016ace0(u8*, QV*);
 void func_0016b070(u8*, u8*);
-void func_002d8120(f32, QM*, u8*, u8*);
+void Ti__MGHachimitsu__calc_player_matrix(f32, QM*, u8*, u8*);
 void Ti__MGObj__set_matrix(u8*, QM*);
 
-void func_002dafd0(u8* o);  // 0x002dafd0: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGHachimitsuGopher___OVR_exec(u8* o);  // 0x002dafd0: definition moved into src/anon/unit_002da040.cpp
 }

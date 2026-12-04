@@ -32,15 +32,15 @@ extern s32 D_01d9ea9c;
 Q_w1983* func_002dc7c8(void*);
 s32 func_002ceb28(void);
 s32 func_00197920(void);
-s32 func_002e33d8(s32, s32, s32);
-s32 func_002e33f8(s32, s32, s32);
-s32 func_002e3318(s32, s32*, s32, s32, s32, s32);
+s32 Ti__MGUnitSeq__find_loop_end(s32, s32, s32);
+s32 Ti__MGUnitSeq__find_return_end(s32, s32, s32);
+s32 Ti__MGUnitSeq__find_unit(s32, s32*, s32, s32, s32, s32);
 void Ti__MGObj__reset_all_members(s32);
-void func_002cfb30(void);
+void Ti__MGObj__exec_appear(void);
 extern f32 D_00349e10;
 
 void pppKeHmgEff(A0_w1983* a0, A1_w1983* a1, A2_w1983* a2);  // 0x001fbd78: definition moved into src/anon/unit_001fb350.cpp
 }
 
 #define HH_w1983(o) ((H_w1983*)(o))
-void func_002dcc90(int arg);  // 0x002dcc90: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGJump__pre_exec(int arg);  // 0x002dcc90: definition moved into src/anon/unit_002da040.cpp

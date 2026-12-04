@@ -74,7 +74,7 @@ void func_002b9ab8(s32);
 void func_002bc458(s32);
 void func_001369d0(void);
 void func_001369f0(void);
-void func_002b9ed0(void);
+void SOUND__worldInit(void);
 void func_00136a60(void);
 void func_001363a0(void*);
 void func_00136560(void*);
@@ -105,7 +105,7 @@ f32 func_001ef398(u8 a);  // 0x001ef398: definition moved into src/anon/unit_001
 f32 func_001ef5a0(u8 a);  // 0x001ef5a0: definition moved into src/anon/unit_001ec098.cpp
 
 s32 YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
-void func_002bc188(s32, s32);
+void sound_create_se_at_pos(s32, s32);
 
 // 00198580: moved to src/anon/unit_00197fe0.cpp
 
@@ -253,7 +253,7 @@ extern GWord D_0035f628;
 extern GWord D_0035f62c;
 
 // 002ad110: count set bits
-void func_002ad110(void);  // 0x002ad110: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmComplete__CheckChara(void);  // 0x002ad110: definition moved into src/anon/unit_002a99c8.cpp
 
 extern u8 D_0034ab80[];
 
@@ -269,14 +269,14 @@ void func_00105110(u8*);
 // 0031f590: destructor (four 344-byte members with virtual destructors)
 void func_0031f590(u8* o);  // 0x0031f590: definition moved into src/anon/unit_0031f2f8.cpp
 
-void func_002d0718(void*);
+void Ti__MGObj__get_bbox_for_appear_check(void*);
 void fmatrix_set_identity(Mtx*);
 void func_0011b720(Mtx*, f32);
 void dk__Aabbox__mulMatrix(void*, Mtx*);
 s32 func_002cec08(void*, void*);
 
 // 002cee58
-s32 func_002cee58(void* a, u8* o);  // 002cee58: moved to src/taito/minigame_base.cpp (linked unit)
+s32 Ti__MiniGame__obj_is_visible(void* a, u8* o);  // 002cee58: moved to src/taito/minigame_base.cpp (linked unit)
 
 Vec4 YS__OBJ__get_dir(u8*);
 Vec4 func_002cba88(u32, s32, const Vec4&, f32, f32);

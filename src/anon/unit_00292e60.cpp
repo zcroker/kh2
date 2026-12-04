@@ -1300,7 +1300,7 @@ void Tz__JmWorldSel__CreateGra(s32) asm("Tz__JmWorldSel__CreateGra");
 s32 Tz__JmWorldSel__GetId2CurPos(s32) asm("Tz__JmWorldSel__GetId2CurPos");
 void Tz__JmWorldSel__DrawUpdate(void) asm("Tz__JmWorldSel__DrawUpdate");
 s32 Tz__JmNewInfo__isWorldNew(s32) asm("Tz__JmNewInfo__isWorldNew");
-s32 func_002acb20(s32) asm("func_002acb20");
+s32 Tz__JmNewInfo__isWorldHist(s32) asm("Tz__JmNewInfo__isWorldHist");
 s32 Tz__JmComplete__isWorldComp(s32) asm("Tz__JmComplete__isWorldComp");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
@@ -1376,7 +1376,7 @@ void Tz__JmWorldSel__Setup(void)
                     func_00138c10(func_002891b8(D_0035f200, cnt), 173);
                     *(s32*)(func_002891b8(D_0035f200, cnt) + 392) = -1;
                     if (r) {
-                        if (Tz__JmNewInfo__isWorldNew(c)) func_00138c10((u8*)&bb->e[cnt + 32], func_002acb20(c) ? D_003746b8 : D_003746b4);
+                        if (Tz__JmNewInfo__isWorldNew(c)) func_00138c10((u8*)&bb->e[cnt + 32], Tz__JmNewInfo__isWorldHist(c) ? D_003746b8 : D_003746b4);
                         if (Tz__JmComplete__isWorldComp(c)) func_00138c10((u8*)&bb->e[cnt], 176);
                     }
                     cnt++;

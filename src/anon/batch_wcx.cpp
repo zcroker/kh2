@@ -169,7 +169,7 @@ s32 func_001064a8(s32);  // int_to_float_scaled
 typedef void (*Fn84)(u8*, s32, s32);
 
 // 002e7568: with probability x pick a random entry of the table and apply it
-s32 func_002e7568(u8* obj, s32 n, u8* tbl, f32 x);  // 0x002e7568: definition moved into src/anon/unit_002e5f70.cpp
+s32 Ti__play_voice_rand(u8* obj, s32 n, u8* tbl, f32 x);  // 0x002e7568: definition moved into src/anon/unit_002e5f70.cpp
 
 u32 func_002eaf40(u8*);
 s32 func_001c0cd8(u32);
@@ -535,7 +535,7 @@ void wtarget_002bafb0(u32, u32, u32, u32) asm("_Z16wtarget_002bafb0jjjj");
 // 002bafb0: static initialiser, now made by gcc in src/anon/unit_002bac78.cpp
 
 s32 func_00197920(u8*);
-void func_002e2728(u8*, s32, u8);
+void Ti__MG_EHSidecar__play_path(u8*, s32, u8);
 void func_002e24e0(u8*);
 extern V4 D_00362e70;
 extern u8* D_0034e948;
@@ -546,7 +546,7 @@ void Ti__MG_EHSidecar__exec(u32, u32, u32, u32) asm("_Z22Ti__MG_EHSidecar__execj
 u8* YS__OBJ__Each(u8*);
 s32 YS__OBJ__is_stop(u32);
 void func_0016c568(u8*, u32, f32);
-void func_002e8400(u8* p);  // 0x002e8400: definition moved into src/anon/unit_002e7b10.cpp
+void Ts__trap_obj_rc_stop_all(u8* p);  // 0x002e8400: definition moved into src/anon/unit_002e7b10.cpp
 
 s32* __gthread_get_ee_key_use(void);  // get_data_369928
 s32 DIntr(void);
@@ -783,10 +783,10 @@ s32 func_002b7d5c(u32, u32, s32, u32);
 s32 func_002b97d8(u32, u32, s32, u32);
 u8 func_002b73ac(u32, u32, u32, s32, u32);
 extern u8* D_01e2aa80;
-s32 ctarget_002bb468(u32, u32, u32, u32) asm("_Z16ctarget_002bb468jjjj");
+s32 se3d_node_stop(u32, u32, u32, u32) asm("_Z14se3d_node_stopjjjj");
 void func_002b740c(u32, u32, u32, s32);
-void func_002e34c8(u8*);  // obj_get_field8_by_vtable
-s32* func_002e34d8(u8*, s32);  // list_walk_stride12
+void Ti__MapPathOpt__get_course_count(u8*);  // obj_get_field8_by_vtable
+s32* Ti__MapPathOpt__get_course_info(u8*, s32);  // list_walk_stride12
 void func_001d14b0(u8*, s32);
 u8 func_002cd008(u8*, u32);
 extern u32 D_00363560;
@@ -961,8 +961,8 @@ void YS__OBJ__attach(u8*, u8*, s32, s32);
 void func_002cf2b0(u8*, s32);
 void func_0016ace0(u8*, V4*);
 void func_0016b070(u8*, V4*);
-s32 func_002e7568(u8*, s32, u8*, f32);
-void func_002dae38(u8* p);  // 0x002dae38: definition moved into src/anon/unit_002da040.cpp
+s32 Ti__play_voice_rand(u8*, s32, u8*, f32);
+void Ti__MGHachimitsuGopher__combine(u8* p);  // 0x002dae38: definition moved into src/anon/unit_002da040.cpp
 extern V4 D_01e2be20;
 V4* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 void YS__OBJ__get_dir(V4*, u8*);
@@ -1061,8 +1061,8 @@ typedef void (*Fn20)(u8*, f32*, f32*);
 V4* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 s32 func_002bc420(u8*);
 s32 YS__OBJ__is_stop(u8*);
-void func_002bc3f0(u8*, V4*);
-void func_002bc398(u8*, V4*);
+void SOUND__setVolume0(u8*, V4*);
+void SOUND__setPosSe(u8*, V4*);
 struct E8b { u32 a; u8* p; };
 extern E8b D_01c61970[];
 u32 YS__STOP_TABLE__Get(u8*, u32);
@@ -1208,7 +1208,7 @@ extern u32 D_01e2a400[3];
 void func_002b7fbc(s32);
 void func_002b6bc4(s32);
 void func_002b9ab8(s32);
-void func_002ba298(s32);
+void SOUND__bgmStop(s32);
 void func_002ba390(void);
 void func_002bce40(u8*);
 void SE_BANK__clearField(u8*);
@@ -1457,9 +1457,9 @@ struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" {
 typedef void (*VFn)(u8*);
 extern u8* D_01e2aa80;
-void func_002bbf68(u8*, s32);
+void se3d_node_destroy(u8*, s32);
 static inline u8* NextZ(u8* n) { if (!n) return D_01e2aa80; return *(u8**)(n + 28); }
-void func_002bc470(u32 id);  // 0x002bc470: definition moved into src/anon/unit_002bb8b0.cpp
+void SOUND__destroySeBank(u32 id);  // 0x002bc470: definition moved into src/anon/unit_002bb8b0.cpp
 extern u8* D_0034e948;
 extern s8 D_01e2bc20;
 extern V4 D_01e2bc30;
@@ -1494,7 +1494,7 @@ u8* func_002d1f00(u32);  // ptr_add160
 void func_0016ace0(u8*, V4*);
 void func_0016aef0(u8*, V4*);
 void func_0016bd60(u8*, s32);
-void func_002d4aa0(u8* p);  // 0x002d4aa0: definition moved into src/anon/unit_002d4548.cpp
+void Ti__MGOarashiPlayer___OVR_initialize(u8* p);  // 0x002d4aa0: definition moved into src/anon/unit_002d4548.cpp
 struct HT { u8* head; u8* tail; };
 extern HT D_01e2c080;
 extern u8 D_00363808[];
@@ -1829,8 +1829,8 @@ namespace wcx_retry_r2 {
 extern "C" {
 u8* func_00294000(s32);
 extern u8* D_0035f620;
-s32 func_002ad7d0(s32 id);  // 0x002ad7d0: definition moved into src/anon/unit_002a99c8.cpp
-s32 func_002ad950(s32 id);  // 0x002ad950: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmComplete__isQuestComp(s32 id);  // 0x002ad7d0: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmComplete__isMiniGameComp(s32 id);  // 0x002ad950: definition moved into src/anon/unit_002a99c8.cpp
 }
 extern "C" {
 extern u8* D_0035f610;

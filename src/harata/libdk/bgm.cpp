@@ -54,14 +54,14 @@ union Half36fd0 { u16 h[2]; u32 w; };
 extern "C" {
 extern char D_0036ac80[];
 u32 func_002ba848(u32);
-void func_002ba220(s32, s32, s32, s32, s32, s32);
-void func_002ba2b0(s32, s32);
-s32 func_002b7148(s32);
+void SOUND__bgmPlay(s32, s32, s32, s32, s32, s32);
+void SOUND__bgmFadeOut(s32, s32);
+s32 ssl_bgm_play_pending_count(s32);
 s32 func_002bd250();
-s32 func_002bd260(s32);
+s32 SOUND__getBgmFileName(s32);
 void SOUND__readBgmThread(W1618Req*);
 s32 func_00225540(void);
-void func_002bb070(u32, u32, u32, u32, u32);
+void sound_request_iop_voice_transfer(u32, u32, u32, u32, u32);
 s32 func_002ba200(void);
 void YS__FILE__ReadBack(void*, u32, u32, u32);
 s32 YS__CACHE_BUFF__IsFlushing(void);
@@ -126,7 +126,7 @@ void func_00136ba8(u32 a) {
     u32 buf = ((u32)mem + 63) & ~63;
     YS__FILE__ReadBack(D_0036ac80, buf, 0, 0);
     while (YS__CACHE_BUFF__IsFlushing()) TaskYield(a, 0);
-    func_002bb070(1, buf, size, 0, 0);
+    sound_request_iop_voice_transfer(1, buf, size, 0, 0);
     while (func_002ba200()) TaskYield(a, 0);
     h->vt->free(h, mem);
 }
@@ -136,9 +136,9 @@ void func_00136cc8(W1618Req* r, s32 id) {
 }
 
 void func_00136cf0(void) {
-    if (func_002b7148(1) != 0) {
+    if (ssl_bgm_play_pending_count(1) != 0) {
         if (D_00347d40 != 0) {
-            func_002ba2b0(240, 1);
+            SOUND__bgmFadeOut(240, 1);
             func_00136b78(1, 0);
         }
     }
@@ -149,7 +149,7 @@ void dk__BGM__areaRead(W1618Req* r) {
     if (D_00347d30_bgm[0].flags & 1) {
         id = D_00347d30_bgm[0].id;
         func_00136cc8(r, id);
-        r->handle = func_002bd260(id);
+        r->handle = SOUND__getBgmFileName(id);
         r->id = id;
         r->slot = 0;
         r->alloc = W1618_GetAllocator();
@@ -158,7 +158,7 @@ void dk__BGM__areaRead(W1618Req* r) {
     W1618Bgm* b = &D_00347d30_bgm[1];
     if (D_00347d30_bgm[1].flags & 1) {
         id = b->id;
-        r->handle = func_002bd260(id);
+        r->handle = SOUND__getBgmFileName(id);
         r->id = id;
         r->slot = 1;
         r->alloc = W1618_GetAllocator();
@@ -166,7 +166,7 @@ void dk__BGM__areaRead(W1618Req* r) {
     }
     if (D_00347d30_bgm[0].flags & 2) {
         D_00347d50 = 0;
-        func_002ba220(0, 0x3000, 0x3000, 0, 0, 0);
+        SOUND__bgmPlay(0, 0x3000, 0x3000, 0, 0, 0);
         func_00136b78(0, 0x3000);
         return;
     }
@@ -174,17 +174,17 @@ void dk__BGM__areaRead(W1618Req* r) {
         if (D_00347d30_bgm[0].f0 == 0) return;
         if (func_00225540()) {
             s32 v = func_00136b90(0);
-            if (func_002b7148(0)) {
+            if (ssl_bgm_play_pending_count(0)) {
                 W1618_bgmFade(0, v, 20);
             } else {
-                func_002ba220(0, 0, 0x3000, 20, 1, 0);
+                SOUND__bgmPlay(0, 0, 0x3000, 20, 1, 0);
                 v = 0x3000;
                 D_00347d50 = 0;
             }
             func_00136b78(0, v);
         } else if (func_00136b90(0) == 0) {
             D_00347d50 = 0;
-            func_002ba220(0, 0x3000, 0x3000, 0, 0, 0);
+            SOUND__bgmPlay(0, 0x3000, 0x3000, 0, 0, 0);
             func_00136b78(0, 0x3000);
         } else {
             W1618_bgmFade(0, 0x3000, 20);
@@ -193,11 +193,11 @@ void dk__BGM__areaRead(W1618Req* r) {
         func_00136cf0();
     } else {
         if (D_00347d40 == 0) return;
-        if (func_002b7148(1)) return;
+        if (ssl_bgm_play_pending_count(1)) return;
         if (D_00347d30_bgm[0].f0 == 0) return;
-        if (func_002b7148(0)) return;
+        if (ssl_bgm_play_pending_count(0)) return;
         D_00347d50 = 0;
-        func_002ba220(0, 0, 0x3000, 20, 1, 0);
+        SOUND__bgmPlay(0, 0, 0x3000, 20, 1, 0);
         func_00136b78(0, 0x3000);
         func_00136cf0();
     }
@@ -232,8 +232,8 @@ void dk__BGM__areaInit(void) {
 // Push the two requested numbers to the slots when they changed.
 void dk__BGM__typeHold(Pair36fd0* arg) {
     s32* arg0 = (s32*)arg;
-    if (func_002b7148(1) != 0) {
-        func_002ba2b0(0xF0, 1);
+    if (ssl_bgm_play_pending_count(1) != 0) {
+        SOUND__bgmFadeOut(0xF0, 1);
     }
     D_00347d54 = 0;
     PadState* d = D_00347d30_pad;
@@ -245,7 +245,7 @@ void dk__BGM__typeHold(Pair36fd0* arg) {
         s32 ne = e->a != v;
         if (ne || (e->b != v)) {
             e->a = v;
-            func_002ba2b0(0xF0, i);
+            SOUND__bgmFadeOut(0xF0, i);
             if (i == 0) {
                 if (*arg0 != 0) {
                     d->f |= 2;
@@ -280,7 +280,7 @@ void dk__BGM__typeChange(Pair36fd0* arg) {
             continue;
         }
         p->cur = v;
-        func_002ba2b0(240, i);
+        SOUND__bgmFadeOut(240, i);
         if ((*in) != 0) {
             f = p->flags;
             p->flags = f | 2;
@@ -313,10 +313,10 @@ void func_00137250(TASK*) {
 void func_001372d8(void) {
     D_00347d50 = 1;
     if (D_00347d30_w != 0) {
-        func_002ba2b0(960, 0);
+        SOUND__bgmFadeOut(960, 0);
     }
     if (D_00347d40 != 0) {
-        func_002ba220(1, 0, 12288, 240, 0, 240);
+        SOUND__bgmPlay(1, 0, 12288, 240, 0, 240);
         return;
     }
 }
@@ -324,10 +324,10 @@ void func_001372d8(void) {
 void func_00137340(void) {
     D_00347d50 = 0;
     if (D_00347d40 != 0) {
-        func_002ba2b0(720, 1);
+        SOUND__bgmFadeOut(720, 1);
     }
     if (D_00347d30_w != 0) {
-        func_002ba220(0, 0, 12288, 480, 1, 240);
+        SOUND__bgmPlay(0, 0, 12288, 480, 1, 240);
         return;
     }
 }
@@ -345,7 +345,7 @@ void dk__BGM__Continue(void) {
     D_00347d50 = 0;
     D_00347d55 = 0;
     if (D_00347d30_w != 0) {
-        func_002ba220(0, 12288, 12288, 0, 0, 0);
+        SOUND__bgmPlay(0, 12288, 12288, 0, 0, 0);
         func_00136b78(0, 12288);
         func_00136b78(1, 0);
     }

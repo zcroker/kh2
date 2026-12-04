@@ -2115,7 +2115,7 @@ QV func_001bf890(u32, u8* o) {
 // ---- 001bf930 from src/anon/batch_w66.cpp
 namespace n001bf930 {
 u32 YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
-void func_002bc188(s32, u32) asm("func_002bc188");
+void sound_create_se_at_pos(s32, u32) asm("sound_create_se_at_pos");
 void YS__ACTION_PRIZEBOX__land(u32, u8* p) asm("YS__ACTION_PRIZEBOX__land");
 void YS__ACTION_PRIZEBOX__land(u32, u8* p) {
     f32 v = *(f32*)(p + 36);
@@ -2123,7 +2123,7 @@ void YS__ACTION_PRIZEBOX__land(u32, u8* p) {
         *(f32*)(p + 36) = v * -0.8f;
         s32 c = *(s32*)(p + 2532);
         if (c < 2) {
-            func_002bc188(14, YS__OBJ__get_pos(p));
+            sound_create_se_at_pos(14, YS__OBJ__get_pos(p));
             c = *(s32*)(p + 2532);
         }
         *(s32*)(p + 2532) = c + 1;
@@ -2138,11 +2138,11 @@ void YS__ACTION_PRIZEBOX__land(u32, u8* p) {
 // ---- 001bf9d8 gap
 namespace n001bf9d8 {
 u32 YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
-void func_002bc188(s32, u32) asm("func_002bc188");
+void sound_create_se_at_pos(s32, u32) asm("sound_create_se_at_pos");
 void func_001bf9d8(u32, u8* p) asm("func_001bf9d8");
 void func_001bf9d8(u32, u8* p) {
     *(u32*)(p + 264) |= 3;
-    func_002bc188(18, YS__OBJ__get_pos(p));
+    sound_create_se_at_pos(18, YS__OBJ__get_pos(p));
 }
 }  // namespace n001bf9d8
 

@@ -497,7 +497,7 @@ s32 func_0018a550(Sph*, HitShape*) asm("func_0018a550");
 // state_dispatch_0_1_3
 s32 YS__MOTION__is_in_loop(ActSub*) asm("YS__MOTION__is_in_loop");
 void func_001e2660(u32, QP*) asm("func_001e2660");
-void func_002bc188(u32, QP*) asm("func_002bc188");
+void sound_create_se_at_pos(u32, QP*) asm("sound_create_se_at_pos");
 void ryj__LASER__strike(HitCtx*, Actor*) asm("ryj__LASER__strike");
 void func_001e23b0(u32, QP*) asm("func_001e23b0");
 /*TARGET 001e1350*/
@@ -520,8 +520,8 @@ s32 ryj__LASER__check_obj_hit(HitCtx* c, Actor* o) {
         down:
             if (!YS__MOTION__is_in_loop(q)) {
                 func_001e2660(D_00352bd0, &pos);
-                if (o->flags & 0x80) func_002bc188(0x5b531, &pos);
-                else func_002bc188(0x5b532, &pos);
+                if (o->flags & 0x80) sound_create_se_at_pos(0x5b531, &pos);
+                else sound_create_se_at_pos(0x5b532, &pos);
                 c->mode = 6;
                 return 1;
             }
@@ -530,7 +530,7 @@ s32 ryj__LASER__check_obj_hit(HitCtx* c, Actor* o) {
         if (func_0018a550(&near, &sh)) {  // state_dispatch_0_1_3
             ryj__LASER__strike(c, o);
             func_001e23b0(D_00352bd0, &pos);
-            func_002bc188(0x5b51f, &pos);
+            sound_create_se_at_pos(0x5b51f, &pos);
             c->mode = 6;
             return 1;
         }

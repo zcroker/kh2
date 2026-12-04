@@ -597,7 +597,7 @@ extern char D_00371320[] asm("D_00371320");
 u32 func_00232348(void) asm("func_00232348");
 void func_002fee78(char*, const char*, ...) asm("func_002fee78");
 s32 strncmp(const char*, const char*, s32) asm("strncmp");
-void func_002baa08(u32, u32, s32, s32) asm("func_002baa08");
+void SOUND__voicePlay(u32, u32, s32, s32) asm("SOUND__voicePlay");
 /*TARGET 002325f0*/
 // Plays the title voice lines when the event name matches.
 s32 func_002325f0(u8* o) asm("func_002325f0");
@@ -609,12 +609,12 @@ s32 func_002325f0(u8* o) {
     func_002fee78(buf, D_00371300, func_00232348());
     if (!strncmp((char*)(o + 48), buf, 24)) {
         r = 1;
-        func_002baa08(*(u32*)(o + 20), *(u32*)(o + 28), 16383, 0);
+        SOUND__voicePlay(*(u32*)(o + 20), *(u32*)(o + 28), 16383, 0);
     }
     func_002fee78(buf, D_00371320, func_00232348());
     if (!strncmp((char*)(o + 48), buf, 24)) {
         r = 1;
-        func_002baa08(*(u32*)(o + 20), *(u32*)(o + 28), 16383, 127);
+        SOUND__voicePlay(*(u32*)(o + 20), *(u32*)(o + 28), 16383, 127);
     }
     }
     return r;
@@ -624,7 +624,7 @@ s32 func_002325f0(u8* o) {
 // 002326d0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002326d0 {
 u32 func_002325f0(...) asm("func_002325f0");
-void func_002baa08(...) asm("func_002baa08");
+void SOUND__voicePlay(...) asm("SOUND__voicePlay");
 /*TARGET 002326d0*/
 void func_002326d0(u32* a0) asm("_Z13func_002326d0Pj");
 void func_002326d0(u32* a0) {
@@ -632,7 +632,7 @@ void func_002326d0(u32* a0) {
     if (func_002325f0((u32)a0) != 0) {
         return;
     }
-    func_002baa08(*(u32*)(s0 + 20), *(u32*)(s0 + 28), 16383, 64);
+    SOUND__voicePlay(*(u32*)(s0 + 20), *(u32*)(s0 + 28), 16383, 64);
 }
 }  // namespace n002326d0
 
@@ -794,8 +794,8 @@ s32 func_001688c8(char*) asm("func_001688c8");
 s32 func_00227870(char*, void*, s32) asm("func_00227870");
 void func_002278e0(void*) asm("func_002278e0");
 void* func_00227a28(void) asm("func_00227a28");
-void func_002ba630(s32, s32, s32, s32) asm("func_002ba630");
-void func_002ba7c8(void*) asm("func_002ba7c8");
+void SOUND__setSeEventBank(s32, s32, s32, s32) asm("SOUND__setSeEventBank");
+void sound_wait_transfer(void*) asm("sound_wait_transfer");
 s32 func_002fee78(char*, const char*, ...) asm("func_002fee78");
 void strlen(char*) asm("strlen");
 extern s32 D_0035e35c asm("D_0035e35c");
@@ -838,9 +838,9 @@ void sa__EVENT__read_se_data(W2045_Arg* p, void* q) {
         while (func_001688b8()) func_00102448(q, 0);
     }
     if (p->a) {
-        if (p->b) func_002ba630(e1->h, r1, e2->h, r2);
-        else func_002ba630(e1->h, r1, 0, 0);
-        func_002ba7c8(q);
+        if (p->b) SOUND__setSeEventBank(e1->h, r1, e2->h, r2);
+        else SOUND__setSeEventBank(e1->h, r1, 0, 0);
+        sound_wait_transfer(q);
     }
     if (p->a) {
         func_002278e0(e1);
@@ -881,7 +881,7 @@ void sa__EVENT__set_se_seq(W78Snd2* o) {
 // 00232d60 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00232d60 {
 u32 sa__EVENT__checkStart(...) asm("sa__EVENT__checkStart");
-void func_002bbed0(...) asm("func_002bbed0");
+void SOUND__silentBgSeOn(...) asm("SOUND__silentBgSeOn");
 void SOUND__silentBgSeOff(...) asm("SOUND__silentBgSeOff");
 /*TARGET 00232d60*/
 void sa__EVENT__set_bin_seq_bgse(u8* a0) asm("_Z27sa__EVENT__set_bin_seq_bgsePh");
@@ -891,7 +891,7 @@ void sa__EVENT__set_bin_seq_bgse(u8* a0) {
         return;
     }
     if (*(u8*)(s0 + 6) == 0) {
-        func_002bbed0();
+        SOUND__silentBgSeOn();
     } else {
         SOUND__silentBgSeOff();
     }

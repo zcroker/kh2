@@ -218,7 +218,7 @@ u8 func_002cff98(u8* o);  // 0x002cff98: definition moved into src/anon/unit_002
 
 u8 func_002d72e0(u8* o);  // 0x002d72e0: definition moved into src/anon/unit_002d6f70.cpp
 
-void func_002d96d8(u8* o);  // 0x002d96d8: definition moved into src/anon/unit_002d96d8.cpp
+void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer(u8* o);  // 0x002d96d8: definition moved into src/anon/unit_002d96d8.cpp
 
 // Hand-written VU0 routine: transforms four vectors by a 4x4 matrix.
 void sceVu0MulMatrix(u32 d, u32 m, u32 v, u32 n);  // 0x002f3d08: definition moved into src/sdk/libvu0_002f3cd8.s

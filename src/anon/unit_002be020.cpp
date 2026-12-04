@@ -293,12 +293,12 @@ void Libretto::waitFlush() {
 namespace n002be568 {
 void func_002baa60(u8*) asm("func_002baa60");
 u32* bar_find_nth(u32, s32, u32) asm("bar_find_nth");
-void func_002baa08(u32, u32, s32, s32) asm("func_002baa08");
+void SOUND__voicePlay(u32, u32, s32, s32) asm("SOUND__voicePlay");
 void func_002be568(u8* p, u32 x) asm("func_002be568");
 void func_002be568(u8* p, u32 x) {
     func_002baa60(p);
     u32* r = bar_find_nth(*(u32*)(p + 104), -1, x);
-    func_002baa08(r[2], r[3], 16383, 64);
+    SOUND__voicePlay(r[2], r[3], 16383, 64);
 }
 }  // namespace n002be568
 

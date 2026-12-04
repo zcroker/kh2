@@ -65,15 +65,15 @@ void Tz__PartyInfo__dtor(void*);
 void func_00285f50(void*);
 void func_0028da70(void*);
 void func_002b6b84(void*);
-void func_002b6d34(void*);
+void ssl_bgm_transfer(void*);
 void func_002b7108(void*);
-void func_002b788c(void*);
-void func_002b9968(void*);
+void ssl_voice_play(void*);
+void ssl_all_voice_stop(void*);
 void func_002b99c8(void*);
 void func_002b82f8(void*);
 void func_002b83b4(void*);
 void func_0016a9a0(void*);  // to_16a950
-void func_002e7458(void*);
+void Ti__IntervalVoice__stop(void*);
 void func_002e7688(void*);
 void func_002e76c8(void*);
 void __ieee754_asinf(void*);
@@ -98,11 +98,11 @@ void func_0023f5b8(s32);
 void func_002b8274(s32);
 void YS__LIBRETTO__exec(s32);
 void func_002d18e8(s32);
-void func_002d84a8(s32);
-void func_002d8670(s32);
-void func_002dcc90(s32);
-void func_002dc988(s32);
-void func_002dcf90(s32);
+void Ti__MGHachimitsu__exec(s32);
+void Ti__MGHachimitsu__post_exec(s32);
+void Ti__MGJump__pre_exec(s32);
+void Ti__MGJump__draw(s32);
+void Ti__MGJump__update_camera(s32);
 void func_002e13d8(s32);
 void func_001058f8(s32, s32);
 void camera_static_init_destruct(s32, s32);
@@ -191,9 +191,9 @@ void Tz__CmNewFlg__SetMagicFlg(BD_VALUE* bd);  // 0x00286280: definition moved i
 void func_0028dac8(BD_VALUE* bd);  // 0028dac8: moved to src/anon/unit_0028c878.cpp
 void func_00290708(BD_VALUE* bd);  // 00290708: moved to src/anon/unit_0028f1e0.cpp
 void func_002b9ab8(BD_VALUE* bd);  // 0x002b9ab8: definition moved into src/anon/unit_002b9ab8.cpp
-void func_002ba1a0(BD_VALUE* bd);  // 0x002ba1a0: definition moved into src/anon/unit_002b9ab8.cpp
+void sound_bgm_transfer(BD_VALUE* bd);  // 0x002ba1a0: definition moved into src/anon/unit_002b9ab8.cpp
 void func_002ba2d0(BD_VALUE* bd);  // 0x002ba2d0: definition moved into src/anon/unit_002b9ab8.cpp
-void func_002baa08(BD_VALUE* bd);  // 0x002baa08: definition moved into src/anon/unit_002b9ab8.cpp
+void SOUND__voicePlay(BD_VALUE* bd);  // 0x002baa08: definition moved into src/anon/unit_002b9ab8.cpp
 void func_002baa60(BD_VALUE* bd);  // 0x002baa60: definition moved into src/anon/unit_002b9ab8.cpp
 void func_002baba8(BD_VALUE* bd);  // 0x002baba8: definition moved into src/anon/unit_002b9ab8.cpp
 void func_002bd588(BD_VALUE* bd);  // 0x002bd588: definition moved into src/anon/unit_002bc978.cpp
@@ -231,11 +231,11 @@ void func_002b4370(BD_VALUE* bd);  // 0x002b4370: definition moved into src/anon
 void func_002bd570(BD_VALUE* bd);  // 0x002bd570: definition moved into src/anon/unit_002bc978.cpp
 void func_002bdb58(BD_VALUE* bd);  // 0x002bdb58: definition moved into src/anon/unit_002bc978.cpp
 void func_002d1f50(BD_VALUE* bd);  // 0x002d1f50: definition moved into src/anon/unit_002cf260.cpp
-void func_002d8cf0(BD_VALUE* bd);  // 0x002d8cf0: definition moved into src/anon/unit_002d6f70.cpp
-void func_002d8d28(BD_VALUE* bd);  // 0x002d8d28: definition moved into src/anon/unit_002d6f70.cpp
-void func_002dd198(BD_VALUE* bd);  // 0x002dd198: definition moved into src/anon/unit_002da040.cpp
-void func_002dd1e8(BD_VALUE* bd);  // 0x002dd1e8: definition moved into src/anon/unit_002da040.cpp
-void func_002dd200(BD_VALUE* bd);  // 0x002dd200: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGHachimitsu__task_main(BD_VALUE* bd);  // 0x002d8cf0: definition moved into src/anon/unit_002d6f70.cpp
+void Ti__MGHachimitsu__task_post_exec(BD_VALUE* bd);  // 0x002d8d28: definition moved into src/anon/unit_002d6f70.cpp
+void Ti__MGJump__task_pre_exec(BD_VALUE* bd);  // 0x002dd198: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGJump__task_draw_cloth(BD_VALUE* bd);  // 0x002dd1e8: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGJump__task_update_camera(BD_VALUE* bd);  // 0x002dd200: definition moved into src/anon/unit_002da040.cpp
 void func_002e1758(BD_VALUE* bd);  // 0x002e1758: definition moved into src/anon/unit_002de3c8.cpp
 // 001059d0: _GLOBAL__I_ stub, now made by gcc in src/common/saveram.cpp
 // 001059f0: _GLOBAL__D_ stub, now made by gcc in src/common/saveram.cpp
@@ -611,17 +611,17 @@ u32 func_00296f80(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00296f80: definition mo
 
 u32 func_00296f90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00296f90: definition moved into src/anon/unit_00295d28.cpp
 
-void func_002b4ae0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002b4ae0: definition moved into src/anon/unit_002b3ac8.cpp
+void Tz__CmSLBase__InitDummySeq(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002b4ae0: definition moved into src/anon/unit_002b3ac8.cpp
 
-void func_002b4af0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002b4af0: definition moved into src/anon/unit_002b3ac8.cpp
+void Tz__CmSLBase__InitSeqNumTbl(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002b4af0: definition moved into src/anon/unit_002b3ac8.cpp
 
-void func_002b50f8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002b50f8: definition moved into src/anon/unit_002b3ac8.cpp
+void Tz__CmSLBase__ResetWarningWinWait(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002b50f8: definition moved into src/anon/unit_002b3ac8.cpp
 
 extern "C" u32 func_002b64c8(u32, u32, u32, u32) asm("_ZN2Tz10SyntheData15GetMixDataFnameEv");
 
 extern "C" u32 func_002ba358(u32, u32, u32, u32) asm("_ZN5SOUND13isSeAlertPlayEv");
 
-void func_002ba610(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba610: definition moved into src/anon/unit_002b9ab8.cpp
+void sound_event_mode_off(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba610: definition moved into src/anon/unit_002b9ab8.cpp
 
 u32 func_002ba620(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba620: definition moved into src/anon/unit_002b9ab8.cpp
 
@@ -913,13 +913,13 @@ u32 func_002d1f00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d1f00: definition mo
 
 u32 func_002d1f10(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d1f10: definition moved into src/anon/unit_002cf260.cpp
 
-u32 func_002d1f20(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d1f20: definition moved into src/anon/unit_002cf260.cpp
+u32 Ti__MGOarashi__get_camera_movement(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d1f20: definition moved into src/anon/unit_002cf260.cpp
 
 u32 func_002d1f30(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d1f30: definition moved into src/anon/unit_002cf260.cpp
 
 u32 func_002d51f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d51f0: definition moved into src/anon/unit_002d4548.cpp
 
-u32 func_002d5578(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d5578: definition moved into src/anon/unit_002d4548.cpp
+u32 Ti__MGOarashiPlayer__is_attack_move(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d5578: definition moved into src/anon/unit_002d4548.cpp
 
 u32 Ti__MGHachimitsu__get_current_center_matrix(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d8110: definition moved into src/anon/unit_002d6f70.cpp
 
@@ -1243,7 +1243,7 @@ void func_0029ae30(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0029ae30: definition m
 
 u32 func_002b3b60(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002b3b60: definition moved into src/anon/unit_002b3ac8.cpp
 
-void func_002ba600(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba600: definition moved into src/anon/unit_002b9ab8.cpp
+void sound_event_mode_on(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba600: definition moved into src/anon/unit_002b9ab8.cpp
 
 extern "C" void func_002bc788(u32, u32, u32, u32) asm("_ZN5SOUND11SE3DDisableEv");
 

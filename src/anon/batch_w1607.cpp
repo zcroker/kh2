@@ -35,7 +35,7 @@ void Tz__JmTreasure__CreateCursor(void);
 void func_002a45a0(void);
 void Tz__JmTreasure__MoveCurcor(Pad2a23a0*);
 void Tz__JmTreasure__Control(void);  // 0x002a23a0: definition moved into src/anon/unit_002a1d38.cpp
-void func_002aed60(void);
+void Tz__JmPuzzle__SetupTop(void);
 void Tz__JmTreasure__CtrlPieceInfo(void);  // 0x002a2818: definition moved into src/anon/unit_002a1d38.cpp
 extern s32 D_0035f01c;
 void Tz__CmAbility__SelCheck(void);

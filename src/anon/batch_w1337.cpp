@@ -62,7 +62,7 @@ Model1337* ObjData_get_knm(ObjData1337*) asm("_ZN2YS7OBJDATA7get_knmEv");
 void ObjData_free(ObjData1337*) asm("_ZN2YS7OBJDATA4freeEv");
 void Aabbox_ctor(Box1337*, const BoxVec1337*, const BoxVec1337*) asm("_ZN2dk6AabboxC1ERKN2kn7FVectorES4_");
 
-Box1337* func_002d0718(Box1337* out, s32* chara);  // 0x002d0718: definition moved into src/anon/unit_002cf260.cpp
+Box1337* Ti__MGObj__get_bbox_for_appear_check(Box1337* out, s32* chara);  // 0x002d0718: definition moved into src/anon/unit_002cf260.cpp
 
 
 extern u8* D_00361f60;
@@ -74,7 +74,7 @@ QM1337* func_002d1f10(u8*);
 QM1337* func_002d1f00(u8*);
 void YS__OBJ__set_wish_dir(void*, QV1337*);
 
-void func_002d5f48(u8* self);  // 0x002d5f48: definition moved into src/anon/unit_002d4548.cpp
+void Ti__MGOarashiPo___OVR_pre_exec(u8* self);  // 0x002d5f48: definition moved into src/anon/unit_002d4548.cpp
 
 
 s32 dk__Octree__intersectLine(Seg1337*, Hit1337*, u16*, s32*, s32);

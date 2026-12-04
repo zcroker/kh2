@@ -55,7 +55,7 @@ Vec128* func_002eae08(Vec128* out, u32 a1, u32 a2) {
 }
 
 /* ---- 002eaea8 ---- */
-void func_002eaea8(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g) {
+void Ts__ACTION_CARD__SetSpec(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g) {
     D_003634e8 = a; D_003634ec = b; D_003634f0 = c; D_003634f4 = d;
     D_003634f8 = e; D_003634fc = f; D_00363500 = g;
 }

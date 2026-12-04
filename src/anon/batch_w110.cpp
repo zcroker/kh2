@@ -229,7 +229,7 @@ extern void* D_00361f60;
 extern f32 D_00349e10;
 s32 func_002d5cc8(void*);
 CamP* func_002d1878(void*);
-QV func_002d4f60(void*);
+QV Ti__MGOarashiPlayer__get_attack_dir(void*);
 QV func_002d2740(void*, void*, f32, f32);
 // Camera target: clamps the follow distance, refreshes the target vector and returns it scaled.
 QV Ti__ACTION_PO_OARASHI__calc_movement(CamIn* in, u8* o);  // 0x002d6b30: definition moved into src/anon/unit_002d62d0.cpp
@@ -250,7 +250,7 @@ s32 func_002a43b0(ItemRec*);
 u8 Tz__Jiminy__AreaWorld2JmWorld(u8);
 void Tz__JmTreasure__SortList(void);
 s32 Tz__JmNewInfo__isNaviNew(s32);
-s32 func_002ab9c8(s32);
+s32 Tz__JmNewInfo__isNaviHist(s32);
 // Rebuilds the item list table (entries of type 22) and refreshes the 15 slot flags.
 void Tz__JmTreasure__GetNaviList(void);  // 0x002a2c40: definition moved into src/anon/unit_002a1d38.cpp
 }
@@ -401,7 +401,7 @@ void YS__COLLISION__set(HitShape*, Actor*, u32);
 s32 func_0018a550(Sph*, HitShape*);  // state_dispatch_0_1_3
 s32 YS__MOTION__is_in_loop(ActSub*);
 void func_001e2660(u32, QP*);
-void func_002bc188(u32, QP*);
+void sound_create_se_at_pos(u32, QP*);
 void ryj__LASER__strike(HitCtx*, Actor*);
 void func_001e23b0(u32, QP*);
 // Hit check around the context position: big sphere vs downed actor (state 254-256), else small sphere.

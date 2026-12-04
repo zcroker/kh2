@@ -62,14 +62,14 @@ s32 func_00276608(s32);
 s32 func_002b2338(s32);
 extern u8* D_0035f630;
 void* func_002bbda0(void*);
-void func_002bb5a8(void*, void*);
+void se3d_node_set_pos(void*, void*);
 extern u8 D_00362428[];
 void func_002e7328(void*);  // to_2e7458
 void func_002cff98(void*);
 void func_00105110(void*);
 void func_002cfeb0(void*, void*, s32, void*);  // obj_init_field1416_bit800
 extern u8 D_003627c8[];
-void func_002cf280(void*, s32, s32);
+void Ti__LFlag__set(void*, s32, s32);
 void func_00106420(void*);
 extern void* D_01e2bfa0;
 extern u32 D_003633c8;
@@ -141,7 +141,7 @@ s32 func_00282c68(s32 key);  // 0x00282c68: definition moved into src/anon/unit_
 
 u8* Tz__JmPuzzle__GetImageInfo(s32 i);  // 0x002b23e0: definition moved into src/anon/unit_002b1db8.cpp
 
-void func_002bc398(void* a, void* b);  // 0x002bc398: definition moved into src/anon/unit_002bb8b0.cpp
+void SOUND__setPosSe(void* a, void* b);  // 0x002bc398: definition moved into src/anon/unit_002bb8b0.cpp
 
 void func_002d5e10(void** p);  // 0x002d5e10: definition moved into src/anon/unit_002d4548.cpp
 

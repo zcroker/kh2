@@ -31,10 +31,10 @@ s32 func_00192048(u16) asm("func_00192048");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 s8* func_00276568(void) asm("func_00276568");
 s32 Tz__JmDiagram__GetNewInfo(s32, s32) asm("Tz__JmDiagram__GetNewInfo");
-s32 func_002ae1b0(s32, s32) asm("func_002ae1b0");
+s32 Tz__JmComplete__isDiagramComp(s32, s32) asm("Tz__JmComplete__isDiagramComp");
 s32 Tz__JmNewInfo__isStoryNew(s32, s32) asm("Tz__JmNewInfo__isStoryNew");
 s32 func_002ac110(s32, s32) asm("func_002ac110");
-s32 func_002ae0c0(s32) asm("func_002ae0c0");
+s32 Tz__JmComplete__isStoryComp(s32) asm("Tz__JmComplete__isStoryComp");
 s32 func_002aa668(s32, s32) asm("func_002aa668");
 s32 func_002aa788(s32, s32) asm("func_002aa788");
 s32 Tz__JmComplete__isAlbumComp(s32) asm("Tz__JmComplete__isAlbumComp");
@@ -48,16 +48,16 @@ s32 Tz__JmNewInfo__isPuzzleInfoNew(s32) asm("Tz__JmNewInfo__isPuzzleInfoNew");
 s32 func_002ac800(s32) asm("func_002ac800");
 s32 func_002ae890(s32) asm("func_002ae890");
 s32 Tz__JmNewInfo__isNaviNew(s32) asm("Tz__JmNewInfo__isNaviNew");
-s32 func_002ab9c8(s32) asm("func_002ab9c8");
+s32 Tz__JmNewInfo__isNaviHist(s32) asm("Tz__JmNewInfo__isNaviHist");
 s32 Tz__JmComplete__isNaviComp(s32) asm("Tz__JmComplete__isNaviComp");
 s32 Tz__JmQuest__isEnable(s32) asm("Tz__JmQuest__isEnable");
-s32 func_002aae88(s32) asm("func_002aae88");
-s32 func_002aaf40(s32) asm("func_002aaf40");
-s32 func_002ad7d0(s32) asm("func_002ad7d0");
+s32 Tz__JmNewInfo__isWorldQuestNew(s32) asm("Tz__JmNewInfo__isWorldQuestNew");
+s32 Tz__JmNewInfo__isWorldQuestHist(s32) asm("Tz__JmNewInfo__isWorldQuestHist");
+s32 Tz__JmComplete__isQuestComp(s32) asm("Tz__JmComplete__isQuestComp");
 s32 Tz__JmMiniGame__isEnable(s32) asm("Tz__JmMiniGame__isEnable");
-s32 func_002ab2b0(s32) asm("func_002ab2b0");
-s32 func_002ab368(s32) asm("func_002ab368");
-s32 func_002ad950(s32) asm("func_002ad950");
+s32 Tz__JmNewInfo__isWorldMiniGameNew(s32) asm("Tz__JmNewInfo__isWorldMiniGameNew");
+s32 Tz__JmNewInfo__isWorldMiniGameHist(s32) asm("Tz__JmNewInfo__isWorldMiniGameHist");
+s32 Tz__JmComplete__isMiniGameComp(s32) asm("Tz__JmComplete__isMiniGameComp");
 extern s32 D_00374750 asm("D_00374750");
 extern s32 D_00374754 asm("D_00374754");
 extern u16 D_00374758[] asm("D_00374758");
@@ -78,14 +78,14 @@ void Tz__JmReport__SetupSelMess(void)
         case 0:
             r = Tz__JmDiagram__GetNewInfo(0, -1);
             if (r) { a = 1; b = r == 2; }
-            c = func_002ae1b0(0, *func_00276568());
+            c = Tz__JmComplete__isDiagramComp(0, *func_00276568());
             break;
         default:
             break;
         case 1:
             a = Tz__JmNewInfo__isStoryNew(*func_00276568(), -1);
             b = func_002ac110(*func_00276568(), -1);
-            c = func_002ae0c0(*func_00276568());
+            c = Tz__JmComplete__isStoryComp(*func_00276568());
             break;
         case 2:
             a = func_002aa668(*func_00276568(), -1);
@@ -106,25 +106,25 @@ void Tz__JmReport__SetupSelMess(void)
             break;
         case 5:
             a = Tz__JmNewInfo__isNaviNew(*func_00276568());
-            b = func_002ab9c8(*func_00276568());
+            b = Tz__JmNewInfo__isNaviHist(*func_00276568());
             c = Tz__JmComplete__isNaviComp(*func_00276568());
             break;
         case 6:
             if (!Tz__JmQuest__isEnable(*func_00276568())) continue;
-            a = func_002aae88(*func_00276568());
-            b = func_002aaf40(*func_00276568());
-            c = func_002ad7d0(*func_00276568());
+            a = Tz__JmNewInfo__isWorldQuestNew(*func_00276568());
+            b = Tz__JmNewInfo__isWorldQuestHist(*func_00276568());
+            c = Tz__JmComplete__isQuestComp(*func_00276568());
             break;
         case 7:
             if (!Tz__JmMiniGame__isEnable(*func_00276568())) continue;
-            a = func_002ab2b0(*func_00276568());
-            b = func_002ab368(*func_00276568());
-            c = func_002ad950(*func_00276568());
+            a = Tz__JmNewInfo__isWorldMiniGameNew(*func_00276568());
+            b = Tz__JmNewInfo__isWorldMiniGameHist(*func_00276568());
+            c = Tz__JmComplete__isMiniGameComp(*func_00276568());
             break;
         case 8:
             r = Tz__JmDiagram__GetNewInfo(1, -1);
             if (r) { a = 1; b = r == 2; }
-            c = func_002ae1b0(1, 16);
+            c = Tz__JmComplete__isDiagramComp(1, 16);
             break;
         }
         u8* o = func_002891b8(D_0035f200, cnt);

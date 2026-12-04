@@ -19,15 +19,15 @@ void func_002e70b0(void*);
 void func_00106420(void*);
 void func_002cea28(void*);
 void func_00105110(void*);
-void func_002cebc0(void*);
-s32 func_002e34c8(void*);
-void func_002e2728(u8*, s32, s32);
+void Ti__MiniGame__stop(void*);
+s32 Ti__MapPathOpt__get_course_count(void*);
+void Ti__MG_EHSidecar__play_path(u8*, s32, s32);
 void func_002e2660(u8*);
-void func_002e26c0(u8*);
+void Ti__MG_EHSidecar__MoveToNextPoint(u8*);
 }
 void Ti__MG_EHSidecar__exec(void*) asm("_Z22Ti__MG_EHSidecar__execjjjj");
-void wtarget_002e2570(void*) asm("_Z16wtarget_002e2570jjjj");
-void wtarget_002e27c8(void*) asm("_Z16wtarget_002e27c8jjjj");
+void Ti__MG_EHSidecar__post_exec(void*) asm("_Z27Ti__MG_EHSidecar__post_execjjjj");
+void Ti__MG_EHSidecar__update_camera(void*) asm("_Z31Ti__MG_EHSidecar__update_camerajjjj");
 
 namespace Ti {
 struct MiniGame {
@@ -46,7 +46,7 @@ namespace Ti {
 void MG_EHSidecar::MoveToBeforePoint() {
     u8* m = D_00361f60;
     if (m) MiniGame::type();
-    func_002e26c0(m);
+    Ti__MG_EHSidecar__MoveToNextPoint(m);
 }
 }
 
@@ -65,7 +65,7 @@ void Ti__MG_EHSidecar__PlayPath(s32 a, u32 b) {
     m[280] = c;
 }
 
-extern "C" s32 func_002e2dd8(void) {
+extern "C" s32 Ti__MG_EHSidecar__IsPointMoving(void) {
     u8* m = D_00361f60;
     if (m) Ti::MiniGame::type();
     return *(s32*)(m + 272) != 0;

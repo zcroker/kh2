@@ -174,7 +174,7 @@ void func_002bfaf0(void);  // 0x002bfaf0: definition moved into src/anon/unit_00
 
 extern u32 D_00361f70;
 extern u32 D_00361f60;
-void func_002cf3f8(void*);
+void Ti__MGObj__release_work(void*);
 void func_002ceaa8(u8* p);  // 002ceaa8: moved to src/taito/minigame_base.cpp (linked unit)
 
 extern u32 D_0034ee08;

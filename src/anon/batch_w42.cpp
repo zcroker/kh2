@@ -18,7 +18,7 @@ void mission_add_count(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
 u128* effect_color(void*) asm("_ZN3ryj6EFFECT5colorEv");
 void wtarget_00239bf8(void*, s32) asm("_Z16wtarget_00239bf8jjjj");
 void menu_help_leave(void) asm("_ZN2Tz9CMenuHelp5LeaveEv");
-void wtarget_002b7078(void) asm("_Z16wtarget_002b7078jjjj");
+void ssl_bgm_stop(void) asm("_Z12ssl_bgm_stopjjjj");
 u8* oarashi_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 f32 acos_2f8aa0(f32) asm("_ZN3Axa15InnerProductXYZERKNS_8FVECTOR4ES2_");
 void lay_file_build_data(void*, void*) asm("_ZN2Tz16LayFileBuildDataEPvj");
@@ -192,8 +192,8 @@ void Tz__JmReport__CreateGra(s32);
 void func_00296b08(void);  // 0x00296b08: definition moved into src/anon/unit_00295d28.cpp
 
 // 002ba220
-s32 func_002b7010(u32, u32, u32, u32, u32, u32);
-s32 func_002ba220(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);  // 0x002ba220: definition moved into src/anon/unit_002b9ab8.cpp
+s32 ssl_bgm_play(u32, u32, u32, u32, u32, u32);
+s32 SOUND__bgmPlay(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);  // 0x002ba220: definition moved into src/anon/unit_002b9ab8.cpp
 
 // 002bf978: run the handler for every flagged object
 u8* func_002be908(void*);
@@ -213,7 +213,7 @@ void* Ti__ACTION_PO_OARASHI_TORNADO_S__calc_movement(void* ret, u32, u32 a2);  /
 // 002dd448: add score (10/5/1 per rank) to the mission counter
 struct Score3 { s32 v[3]; };
 extern Score3 D_00375dc8;
-void func_002dd448(u8* p, s32 mul, s32 idx);  // 0x002dd448: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGJump__on_get_prize(u8* p, s32 mul, s32 idx);  // 0x002dd448: definition moved into src/anon/unit_002da040.cpp
 
 // 002e95a0: set size and build the collision shape
 double fptodp(f32);  // float_to_double
@@ -223,7 +223,7 @@ struct C2e { u8 pad[16]; u8 col[36]; f32 x; f32 y; };
 
 // 002ec9d0
 void YS__OBJ__prepare_jump(void*, void*);
-void func_002eb6f8(void*, s32, f32);
+void Ts__skateboard_motion_start(void*, s32, f32);
 // 002ec9d0: moved to src/anon/unit_002ec5f8.cpp
 
 // 00321728: cache lookup; on miss reuse the entry with the lowest age

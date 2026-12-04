@@ -284,7 +284,7 @@ s32 Tz__JmNewInfo__isWorldCharaHist(s32 id);  // 0x002aa148: definition moved in
 
 s32 func_002aa378(s32 id);  // 0x002aa378: definition moved into src/anon/unit_002a99c8.cpp
 
-s32 func_002ab368(s32 id);  // 0x002ab368: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmNewInfo__isWorldMiniGameHist(s32 id);  // 0x002ab368: definition moved into src/anon/unit_002a99c8.cpp
 
 // 002d5e50
 void func_002d00a0(void*);
@@ -292,12 +292,12 @@ s32 func_00181500(s32);
 u32 func_002d1260(void);
 void YS__OBJ__attach(void*, u32, s32, s32);
 u8* func_002d1878(void*);
-void func_002e7340(void*, void*, s32, void*, f32, f32);
+void Ti__IntervalVoice__start(void*, void*, s32, void*, f32, f32);
 extern u8 D_00362380[];
 extern u8 D_00362388[];
 union PtrWord { void* p; u32 w; };
 extern PtrWord D_00361f60;
-void func_002d5e50(u8* self);  // 0x002d5e50: definition moved into src/anon/unit_002d4548.cpp
+void Ti__MGOarashiPo___OVR_initialize(u8* self);  // 0x002d5e50: definition moved into src/anon/unit_002d4548.cpp
 
 // 002ed738
 s32 func_00190140(void*);

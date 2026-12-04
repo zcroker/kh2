@@ -802,7 +802,7 @@ s32 func_0028b040(s32) asm("func_0028b040");
 s32 func_00294348(s32) asm("func_00294348");
 s32 func_002983d8(s32) asm("func_002983d8");
 s32 func_002a9d68() asm("func_002a9d68");
-u32 func_002aa5b8(s32, s32) asm("func_002aa5b8");
+u32 Tz__JmNewInfo__GetAlbumWorldIdx(s32, s32) asm("Tz__JmNewInfo__GetAlbumWorldIdx");
 void func_002aa8e0(s32, s32) asm("func_002aa8e0");
 /*TARGET 00299290*/
 void Tz__JmAlbum__UpdateNewMark(void) asm("Tz__JmAlbum__UpdateNewMark");
@@ -820,7 +820,7 @@ void Tz__JmAlbum__UpdateNewMark(void) {
     s32 id = D_0035f598[idx + 2];
     if (func_00294348(func_002983d8(id)) == 0) return;
     s32 c = *func_00276568();
-    u32 bit = func_002aa5b8(c, id);
+    u32 bit = Tz__JmNewInfo__GetAlbumWorldIdx(c, id);
     s32 q = s2 + c * 4;
     q += (bit >> 5) * 4;
     if (*(u32*)(q + 0x44) & (1 << (bit & 0x1f))) return;

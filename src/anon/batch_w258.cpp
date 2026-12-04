@@ -66,10 +66,10 @@ void YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
 void YS__OBJCLSN__calc_bounding_box(void*, Box3w258*);
 V4w258* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 void Ti__MGJumpGimObj__appear_prize(u8*, V4w258*);
-void wtarget_002cf280(u8*, s32, s32) asm("_Z16wtarget_002cf280jjjj");
-void func_002de3e0(u8* p);  // 0x002de3e0: definition moved into src/anon/unit_002de3c8.cpp
+void Ti__LFlag__set(u8*, s32, s32) asm("_Z14Ti__LFlag__setjjjj");
+void Ti__MGJumpGimObj__burst(u8* p);  // 0x002de3e0: definition moved into src/anon/unit_002de3c8.cpp
 
-f32 func_002ce2a0(Rail258*, s32*, f32*, u32);
+f32 Ti__Path__search_near_point(Rail258*, s32*, f32*, u32);
 Seg258* func_002cb890(Rail258*, s32);  // hash_bucket_get
 f32 wtarget_002ce598(Rail258* p, u32 a1) asm("_Z16wtarget_002ce598jjjj");
 f32 wtarget_002ce598(Rail258* p, u32 a1);  // 0x002ce598: definition moved into src/taito/path.cpp

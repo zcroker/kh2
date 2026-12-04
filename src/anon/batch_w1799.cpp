@@ -12,7 +12,7 @@ extern s32 D_0035f610;
 
 void func_002ab818(void);  // 0x002ab818: definition moved into src/anon/unit_002a99c8.cpp
 
-// ---- func_002d94b8 ----
+// ---- Ti__MGHachimitsu__demo_is_end ----
 s32 w1799_IsExec(void) asm("_ZN2YS5EVENT6IsExecEv");
 f32 w1799_GetRestTime(void) asm("_ZN2YS5EVENT11GetRestTimeEv");
 void w1799_texanm_start(u8* obj, s32 n) asm("_ZN2YS3OBJ12texanm_startEi");
@@ -23,6 +23,6 @@ void Ti__Afp__calc_local_matrix(u8*, u8);
 extern s32 D_0034e948;
 struct W1799Obj { u8 pad[200]; u8 flag; u8 active; };
 
-s32 func_002d94b8(W1799Obj* self);  // 0x002d94b8: definition moved into src/anon/unit_002d6f70.cpp
+s32 Ti__MGHachimitsu__demo_is_end(W1799Obj* self);  // 0x002d94b8: definition moved into src/anon/unit_002d6f70.cpp
 
 }

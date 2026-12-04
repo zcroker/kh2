@@ -347,7 +347,7 @@ void pppCreateHeap(u32 a0, u32 a1, u32 a2);  // 0x001e7650: definition moved int
 
 void Tz__CmTop__ResetCurPos();  // 0x00257000: definition moved into src/anon/unit_00254020.cpp
 
-void func_002bcf58(u32 *a0);  // 0x002bcf58: definition moved into src/anon/unit_002bc978.cpp
+void SE_BANK__objectClear(u32 *a0);  // 0x002bcf58: definition moved into src/anon/unit_002bc978.cpp
 
 void func_0031e2c8(u32 a0, u32 a1);  // 0x0031e2c8: definition moved into src/anon/unit_0031e268.cpp
 
@@ -407,7 +407,7 @@ void func_00290610(u32 self);  // 00290610: moved to src/anon/unit_0028f1e0.cpp
 
 u32 Ti__MGObj__MGObj(u32 a0);  // 0x002cff00: definition moved into src/anon/unit_002cf260.cpp
 
-u32 func_002d0ef0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d0ef0: definition moved into src/anon/unit_002cf260.cpp
+u32 Ti__MGPlayer__MGPlayer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d0ef0: definition moved into src/anon/unit_002cf260.cpp
 
 void func_0031a2f0(u32 self);  // 0x0031a2f0: definition moved into src/anon/unit_003197d0.cpp
 

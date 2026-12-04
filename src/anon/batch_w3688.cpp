@@ -43,8 +43,8 @@ struct Obj6 { u8 pad[8]; s32 id; u8 pad2[0x100 - 12]; Grp g; };
 extern "C" {
 Vec* YS__OBJ__get_pos(s32);
 s32 YS__OBJ__is_stop(s32);
-void func_002bc398(void*, Vec*);
-void func_002bc3f0(void*, Vec*);
+void SOUND__setPosSe(void*, Vec*);
+void SOUND__setVolume0(void*, Vec*);
 s32 func_002bc420(void*);
 // 00180b98: moved to src/anon/unit_00180408.cpp
 }

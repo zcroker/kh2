@@ -66,7 +66,7 @@ namespace n0014ed28 {
 // --- 0014ed28
 u32 func_0014ecf8(u32) asm("func_0014ecf8");
 u32 dk__BGSE__getBackGroundSeBank(void) asm("dk__BGSE__getBackGroundSeBank");
-u32 func_002bc2e8(u32, u32, u32) asm("func_002bc2e8");
+u32 SOUND__createPolygonSe(u32, u32, u32) asm("SOUND__createPolygonSe");
 extern s32 D_0034a400 asm("D_0034a400");
 extern u32 D_0034a408[] asm("D_0034a408");
 /*TARGET 0014ed28*/
@@ -75,7 +75,7 @@ void func_0014ed28(u32 a, u32 b) {
     u32 r = func_0014ecf8(a);
     if (r) {
         u32 x = dk__BGSE__getBackGroundSeBank();
-        D_0034a408[D_0034a400] = func_002bc2e8(r, x, b);
+        D_0034a408[D_0034a400] = SOUND__createPolygonSe(r, x, b);
         D_0034a400++;
     }
 }

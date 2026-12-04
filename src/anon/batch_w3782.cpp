@@ -17,10 +17,10 @@ extern List2bad20 D_01e2a5e8; /* pending requests */
 extern List2bad20 D_01e2a5f0; /* requests finished this pass */
 extern Pool2bad20 D_01e2a5f8; /* request pool and free-index stack */
 void func_00102448(s32, s32);
-s32 func_002b6f78(void);
-void func_002ba140(s32, s32, s32);
-void func_002ba188(s32, s32, s32);
-void func_002ba1a0(s32, s32, s32);
+s32 ssl_transfer_pending_count(void);
+void SOUND__iopVoiceTransfer(s32, s32, s32);
+void sound_wave_transfer(s32, s32, s32);
+void sound_bgm_transfer(s32, s32, s32);
 void SOUND__sebTransfer(s32, s32, s32);
 
 #define R(x) ((Req2bad20*)(x))

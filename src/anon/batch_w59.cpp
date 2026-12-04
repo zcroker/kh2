@@ -68,7 +68,7 @@ void func_00141850(u8* p, u64 mask);  // 0x00141850: definition moved into src/a
 // --- 0014ed28
 u32 func_0014ecf8(u32);
 u32 dk__BGSE__getBackGroundSeBank(void);
-u32 func_002bc2e8(u32, u32, u32);
+u32 SOUND__createPolygonSe(u32, u32, u32);
 extern s32 D_0034a400;
 extern u32 D_0034a408[];
 void func_0014ed28(u32 a, u32 b);  // 0x0014ed28: definition moved into src/anon/unit_0014ecb8.cpp
@@ -250,12 +250,12 @@ void func_002a6718(void);  // 0x002a6718: definition moved into src/anon/unit_00
 
 // --- 002bc608
 extern u8* D_01e2aa80;
-void func_002bbf68(u8*, u32);
+void se3d_node_destroy(u8*, u32);
 static inline u8* Next2bc(u8* o) {
     if (!o) return D_01e2aa80;
     return *(u8**)(o + 28);
 }
-void func_002bc608(u32 key);  // 0x002bc608: definition moved into src/anon/unit_002bb8b0.cpp
+void SOUND__destroyIopVoiceBank(u32 key);  // 0x002bc608: definition moved into src/anon/unit_002bb8b0.cpp
 
 // --- 002c1aa0
 // Constructor: base init, then vtable and flags.

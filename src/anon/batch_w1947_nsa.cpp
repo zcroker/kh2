@@ -28,7 +28,7 @@ void func_00287b18(s32, s32);
 s32 Tz__Select__Alloc(s32);
 void func_002889f0(s32, s32, s32);
 void func_00288f48(s32, s32, s32, s32, s32);
-void func_002b3df8(void*);
+void Tz__SmHelpMsg__SmHelpMsg(void*);
 void func_00239700(void*);
 void Tz__MenuCursor__SetPri(s32, s32);
 Ret7cf0* func_00103eb0(void);

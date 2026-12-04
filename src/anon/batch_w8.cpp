@@ -147,19 +147,19 @@ void func_00139d78(void*);
 void func_00139510(void*);
 void func_0028c170(void* p);  // 0x0028c170: definition moved into src/anon/unit_0028bfc0.cpp
 
-void func_002b726c(u32, s32, s32, u32, u32);
+void ssl_se_play(u32, s32, s32, u32, u32);
 void sound_system_se_play(s32 a, s32 b) asm("_ZN5SOUND12systemSePlayEii");
 void sound_system_se_play(s32 a, s32 b);  // 0x002ba2e8: definition moved into src/anon/unit_002b9ab8.cpp
 
-void func_002baf48(u32, u32, u32, u32, u32, u32);
+void transfer_request(u32, u32, u32, u32, u32, u32);
 void func_002ba5d0(u32 a, u32 b);  // 0x002ba5d0: definition moved into src/anon/unit_002b9ab8.cpp
 
-void func_002bb070(u32 a, u32 b, u32 c, u32 d, u32 e);  // 0x002bb070: definition moved into src/anon/unit_002bb070.cpp
+void sound_request_iop_voice_transfer(u32 a, u32 b, u32 c, u32 d, u32 e);  // 0x002bb070: definition moved into src/anon/unit_002bb070.cpp
 
 void func_002eda90(u32, u32, f32);
 extern u32 D_003637d0;
 struct S2e8290 { u32 a; f32 f; };
-void func_002e8290(S2e8290* p);  // 0x002e8290: definition moved into src/anon/unit_002e7b10.cpp
+void Ts__trap_skateboardscore_add_count(S2e8290* p);  // 0x002e8290: definition moved into src/anon/unit_002e7b10.cpp
 
 // Is o->field_c->field_4 one of 0x33 / 0x3d?
 // 002eb068: moved to src/anon/unit_002eaf38.cpp
