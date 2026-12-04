@@ -37,6 +37,20 @@ Opt-in relaxations (each off by default):
   --allow-unsourced      accept an address the build resolves to no source file when it lies inside
                          a linked unit (the unit owns its whole range); validation then also accepts
                          such a renamed address going from no source to a source.
+  --rename-real          also rename a function whose current name is real (not an address
+                         placeholder) to another real name, e.g. a class mix-up or a signature
+                         string such as `Tz::LoadDataFree(...)`. The current name's symbol (the
+                         plain identifier, the mangled name, or the mangled form of a signature
+                         string) is replaced as a whole word, also inside _Z<n>name... manglings
+                         (plain names), asm("...") strings and .section .text.<name> lines; other
+                         string literals (data such as "pppVertexApLc") are left alone. The new name
+                         may then also be a mangled symbol (e.g. _ZdlPv); only whole-symbol uses are
+                         replaced for it. With this flag a plain C name that functions.tsv only has as
+                         the last part of a qualified C++ name (exit vs SE3D::exit) is not a clash, for
+                         any row. The function's definition file must contain the old symbol
+                         (else the row is refused: a C++ definition by qualified name cannot be
+                         renamed by substitution), and the same checks apply: a unique new name and
+                         the same source file for every function after the rename.
 A rename never leaves a self-alias behind: asm("X = X"); lines (and `X = X;` / `.set X, X` in .ld/.s)
 that the substitution would create for a renamed name X are dropped.
 
@@ -83,6 +97,8 @@ class Row:
     base: str = ""              # placeholder identifier, e.g. func_002f20d0 / wtarget_002f3cd8
     new_reg: str = ""           # new functions.tsv name column
     tokens: list[str] = field(default_factory=list)
+    real: bool = False          # --rename-real row (current name is a real name)
+    alias_tokens: list[str] = field(default_factory=list)  # func_ADDR aliases (placeholder rules)
     source: str = ""
     error: str = ""
 
@@ -223,6 +239,19 @@ def drop_self_aliases(text: str, names: set[str]) -> str:
 def build_subs(row: Row) -> list[tuple[re.Pattern, str]]:
     subs: list[tuple[re.Pattern, str]] = []
     for tok in row.tokens:
+        if row.real and tok not in row.alias_tokens:
+            # A real name: whole-word uses, section names included.
+            if row.new.startswith("_Z") or tok.startswith("_Z"):
+                # Mangled symbols are replaced whole only (no _Z<n> / nested forms).
+                subs.append((re.compile(rf"(?<![A-Za-z0-9_]){re.escape(tok)}(?![A-Za-z0-9_])"), row.new))
+                continue
+            subs.append((re.compile(rf"(?<![A-Za-z0-9_])_Z{len(tok)}{re.escape(tok)}(?=[A-Za-z0-9_]|\b)"),
+                         f"_Z{len(row.new)}{row.new}"))
+            # Nested-name component: _ZN2kn<len>tok... (a digit before would mean a longer length).
+            subs.append((re.compile(rf"(?<=[A-Za-z_])(?<![0-9]){len(tok)}{re.escape(tok)}"),
+                         f"{len(row.new)}{row.new}"))
+            subs.append((re.compile(rf"\b{re.escape(tok)}\b"), row.new))
+            continue
         # Mangled references embedding the placeholder: _Z13func_ADDR... -> _Z<n>new...
         subs.append((re.compile(SECTION_LOOKBEHIND + rf"(?<![A-Za-z0-9_])_Z{len(tok)}{re.escape(tok)}(?=[A-Za-z0-9_]|\b)"),
                      f"_Z{len(row.new)}{row.new}"))
@@ -233,6 +262,82 @@ def build_subs(row: Row) -> list[tuple[re.Pattern, str]]:
         # Macro-pasted names: func_ADDR__suffix -> new__suffix.
         subs.append((re.compile(SECTION_LOOKBEHIND + rf"\b{re.escape(tok)}(?=__)"), row.new))
     return subs
+
+
+def is_placeholder_name(cur: str, a8: str) -> bool:
+    """func_ADDR, func_ADDR(args), wtarget_ADDR / _Z16wtarget_ADDRjjjj and the like."""
+    m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\s*\(.*\)$", cur)
+    base = m.group(1) if m else cur
+    mm = parse_mangled_simple(base) if base.startswith("_Z") else None
+    if mm:
+        base = mm[0]
+    return bool(re.match(rf"^[A-Za-z][A-Za-z0-9_]*_{a8}$", base))
+
+
+_ASM_OPEN_RE = re.compile(r"\b(?:__asm__|asm)\s*(?:volatile\s*|__volatile__\s*)?\(")
+
+
+def data_string_spans(text: str, asm_file: bool) -> list[tuple[int, int]]:
+    """Spans of string literals that are data, not assembler text: every string in a .s file
+    (.ascii/.asciz), and in C/C++ every string outside an asm(...) statement."""
+    stripped_code = strip_code(text, asm_file)
+    asm_regions: list[tuple[int, int]] = []
+    if not asm_file:
+        for m in _ASM_OPEN_RE.finditer(stripped_code):
+            depth, j = 1, m.end()
+            while j < len(stripped_code) and depth:
+                c = stripped_code[j]
+                depth += (c == "(") - (c == ")")
+                j += 1
+            asm_regions.append((m.end(), j))
+    spans: list[tuple[int, int]] = []
+    i, n = 0, len(text)
+    while i < n:
+        c = text[i]
+        if text.startswith("//", i) or (asm_file and c == "#" and not text.startswith("#include", i)):
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+        elif text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+        elif c in "\"'":
+            j = i + 1
+            while j < n and text[j] != c and text[j] != "\n":
+                j += 2 if text[j] == "\\" else 1
+            j = min(j + 1, n)
+            if c == '"' and not any(a <= i < b for a, b in asm_regions):
+                spans.append((i, j))
+            i = j
+        else:
+            i += 1
+    return spans
+
+
+def mask_data_strings(text: str, asm_file: bool) -> str:
+    out = list(text)
+    for a, b in data_string_spans(text, asm_file):
+        for k in range(a, b):
+            out[k] = " "
+    return "".join(out)
+
+
+def subn_unmasked(subs: list[tuple[re.Pattern, str]], text: str, asm_file: bool) -> tuple[str, int]:
+    """Apply subs everywhere except inside data string literals."""
+    parts: list[str] = []
+    total, last = 0, 0
+    pieces: list[tuple[str, bool]] = []
+    for a, b in data_string_spans(text, asm_file):
+        pieces.append((text[last:a], True))
+        pieces.append((text[a:b], False))
+        last = b
+    pieces.append((text[last:], True))
+    for seg, live in pieces:
+        if live:
+            for pat, rep in subs:
+                seg, n = pat.subn(rep, seg)
+                total += n
+        parts.append(seg)
+    return "".join(parts), total
 
 
 def registry_sources() -> dict[int, str]:
@@ -250,12 +355,15 @@ def main() -> int:
                     help="accept a name src/ already uses when the linked unit's built object defines it at this address")
     ap.add_argument("--allow-unsourced", action="store_true",
                     help="accept an address with no resolved source when it lies inside a linked unit")
+    ap.add_argument("--rename-real", action="store_true",
+                    help="also rename functions whose current name is real (not a placeholder)")
     args = ap.parse_args()
 
     rows = load_rows(args.names_tsv)
     reg_lines = REGISTRY.read_text().splitlines(keepends=True)
     by_addr: dict[int, tuple[int, str]] = {}
     used_names: dict[str, int] = {}
+    last_part_only: set[str] = set()   # names in used_names only as a C++ name's last component
     for i, line in enumerate(reg_lines):
         s = line.strip()
         if not s or s.startswith("#"):
@@ -270,9 +378,14 @@ def main() -> int:
         except ValueError:
             sym = parts[0].strip()
         used_names[sym] = addr
+        last_part_only.discard(sym)
         q = common._symbol_to_qualified_name(sym)
         if q:
-            used_names.setdefault(q.split("::")[-1], addr)
+            last = q.split("::")[-1]
+            if last not in used_names:
+                used_names[last] = addr
+                if "::" in q:
+                    last_part_only.add(last)
 
     files = src_files()
     texts = {p: p.read_text(errors="ignore") for p in files}
@@ -291,6 +404,28 @@ def main() -> int:
         users = [p for p, ids in idents_by_file.items() if new in ids]
         return bool(users) and all(bind.search(texts[p]) for p in users)
 
+    def local_names_only(new: str, tokens: list[str]) -> bool:
+        """(--rename-real) True when every file using `new` as an identifier either binds a
+        declaration of it to some symbol with asm("...") (a local name such as
+        `char* strcpy(char*, const char*) asm("func_00253b30");`) or aliases it to this function
+        with asm("new = <old>") (dropped by the rename), so no file makes `new` mean another
+        function at link level."""
+        alts = "|".join(re.escape(t) for t in tokens)
+        bind = re.compile(rf"\b{re.escape(new)}\s*\([^;{{}}]*\)\s*(?:__asm__|asm)\s*\(\s*\"")
+        alias = re.compile(rf"(?:__asm__|asm)\s*\(\s*\"\s*{re.escape(new)}\s*=\s*(?:{alts})\s*\"")
+        # A file that neither binds nor aliases the name may still only call it (it then links to
+        # the global symbol, which is this function after the rename); it clashes only when it
+        # defines a global function of that name itself.
+        q = re.escape(new)
+        defines = re.compile(rf"(?<![:.>\w]){q}\s*\([^;{{}}]*\)\s*(?:const\s*)?\{{"
+                             rf"|^\s*{q}\s*:|\.set\s+{q}\s*,", re.M)
+        alias_other = re.compile(rf"(?:__asm__|asm)\s*\(\s*\"\s*{q}\s*=")
+        users = [p for p, ids in idents_by_file.items() if new in ids]
+        return bool(users) and all(
+            bind.search(texts[p]) or alias.search(texts[p])
+            or not (defines.search(strip_code(texts[p], p.suffix in {".s", ".S"})) or alias_other.search(texts[p]))
+            for p in users)
+
     print("resolving current sources (common.load_registry)...", file=sys.stderr)
     before = registry_sources()
 
@@ -304,7 +439,7 @@ def main() -> int:
             r.error = "duplicate address in input"
             continue
         seen_addr.add(r.addr)
-        if not IDENT_RE.match(r.new) or r.new.startswith("_Z"):
+        if not IDENT_RE.match(r.new) or (r.new.startswith("_Z") and not args.rename_real):
             r.error = f"refused: {r.new!r} is not a plain C identifier (C++-mangled/qualified targets are not supported)"
             continue
         if r.new in KEYWORDS or re.match(r"^(func|D)_[0-9a-fA-F]{8}$", r.new):
@@ -319,12 +454,42 @@ def main() -> int:
             r.error = "address not in functions.tsv"
             continue
         r.reg_line, r.cur_text = hit
-        if r.new in used_names:
+        if r.new in used_names and not (args.rename_real and r.new in last_part_only):
             other = used_names[r.new]
             r.error = ("already named so" if other == r.addr
                        else f"refused: {r.new} already exists in functions.tsv for {other:08x}")
             continue
         cur = r.cur_text
+        if args.rename_real and not is_placeholder_name(cur, a8):
+            try:
+                sym = common.resolve_symbol_name(cur)
+            except ValueError as e:
+                r.error = f"refused: cannot resolve current name {cur!r}: {e}"
+                continue
+            if r.new.startswith("_Z") and common._symbol_to_qualified_name(r.new) is None:
+                r.error = f"refused: {r.new!r} is not a C++ symbol the build can read"
+                continue
+            r.real, r.base, r.new_reg = True, sym, r.new
+            r.tokens = [sym]
+            if not args.no_aliases and not r.new.startswith("_Z"):
+                r.alias_tokens = [f"func_{a8}"]
+                r.tokens.append(f"func_{a8}")
+            if (r.new in code_idents and not alias_only_use(r.new, r.tokens)
+                    and not local_names_only(r.new, r.tokens)
+                    and not (args.allow_existing_name and object_defines_name_at(r.addr, r.new))):
+                r.error = f"refused: {r.new} is already used as an identifier in src/"
+                continue
+            r.source = before.get(r.addr, "")
+            if not r.source:
+                r.error = "refused: the build does not resolve a source for this address"
+                continue
+            src_text = mask_data_strings(texts[ROOT / r.source], Path(r.source).suffix in {".s", ".S"})
+            if not (any(pat.search(src_text) for pat, _ in build_subs(Row(0, r.addr, r.new, "", real=True, tokens=[sym])))
+                    or re.search(rf"\bfunc_{a8}\b", src_text)):
+                r.error = (f"refused: definition file {r.source} does not name {sym} "
+                           "(a qualified C++ definition cannot be renamed by substitution)")
+                continue
+            continue
         m_sig = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\s*\((.*)\)$", cur)
         if IDENT_RE.match(cur) and not cur.startswith("_Z"):
             r.base, r.new_reg = cur, r.new
@@ -345,7 +510,9 @@ def main() -> int:
         r.tokens = [r.base]
         if not args.no_aliases and r.base != f"func_{a8}":
             r.tokens.append(f"func_{a8}")
+            r.alias_tokens = [f"func_{a8}"]
         if (r.new in code_idents and not alias_only_use(r.new, r.tokens)
+                and not (args.rename_real and local_names_only(r.new, r.tokens))
                 and not (args.allow_existing_name and object_defines_name_at(r.addr, r.new))):
             r.error = f"refused: {r.new} is already used as an identifier in src/"
             continue
@@ -363,15 +530,25 @@ def main() -> int:
     per_row_files: dict[int, dict[str, int]] = {}
     for r in ok:
         subs = build_subs(r)
+        # With --rename-real an asm file keeps its func_ADDR label next to the renamed one (it is
+        # how the build finds the address when the section is not named .text.func_ADDR).
+        asm_subs = build_subs(Row(r.lineno, r.addr, r.new, "", real=r.real,
+                                  tokens=[t for t in r.tokens if t not in r.alias_tokens])) if args.rename_real else subs
         counts: dict[str, int] = {}
         for p in files:
             t = new_texts.get(p, texts[p])
             if not any(tok in t for tok in r.tokens):
                 continue
             total = 0
-            for pat, rep in subs:
-                t, n = pat.subn(rep, t)
-                total += n
+            if r.real or (args.rename_real and p.suffix in {".s", ".S"}):
+                asm_file = p.suffix in {".s", ".S"}
+                # An asm file labels a named function twice (func_ADDR: and name:); keep func_ADDR.
+                use = asm_subs if asm_file else subs
+                t, total = subn_unmasked(use, t, asm_file)
+            else:
+                for pat, rep in subs:
+                    t, n = pat.subn(rep, t)
+                    total += n
             if total:
                 t = drop_self_aliases(t, {r.new})
                 new_texts[p] = t

@@ -21,7 +21,7 @@ extern void* D_0035ed20;
 extern s32 D_0035ed28;
 extern s32 D_0035f3d4;
 extern s16 D_00371cc8[];
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 s32 func_00246968(s32);
 void* func_002891b8(void*, s32);
 s32 func_002891e8(void*);

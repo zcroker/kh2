@@ -243,7 +243,7 @@ extern "C" {
 union TblPtr { EntTbl* p; u32 w; u16 h; u8 b; };
 extern TblPtr D_0035f5e4;
 u32 func_00276c18(void);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 ItemRec* YS__TREASURE__TABLE__Each(ItemRec*);
 ItemDef* YS__ITEM_TABLE__Get(u16);  // table24_find_by_id
 s32 func_002a43b0(ItemRec*);

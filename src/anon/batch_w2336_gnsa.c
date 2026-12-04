@@ -14,11 +14,11 @@ extern char D_0036ea40[];
 extern char D_0036ea70[];
 extern char D_0036ea98[];
 extern char D_0036eaa0[];
-void func_002fdfc8(const char*, ...);
+void printf(const char*, ...);
 static inline void ryj001e3040(const char* e, const char* f, u32 l)
 {
-    func_002fdfc8(D_0036e978, e);
-    func_002fdfc8(D_0036e998, f, l);
+    printf(D_0036e978, e);
+    printf(D_0036e998, f, l);
     asm volatile("break"); /* assert trap: hand-written break */
 }
 #define ASSERT1e3040(c, s, line) if (!(c)) ryj001e3040(s, D_0036e9d0, line)

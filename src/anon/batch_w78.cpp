@@ -90,7 +90,7 @@ void func_001623b0(void);
 void func_001619e8(void);
 void func_001620a8(void);
 u8* func_00102c18(s32, u32, void*);
-void func_001024a8(void*);
+void TASK__kill(void*);
 void func_00161d48(void);
 void func_00161c88(void);
 void func_00161de0(void);
@@ -227,7 +227,7 @@ extern u8 D_0032e020[];
 extern u32 D_0034e948;
 void func_001d6f28(s32 n);  // 0x001d6f28: definition moved into src/anon/unit_001d68e0.cpp
 
-void func_002fdfc8(const char*, ...);  // device_vprintf_va
+void printf(const char*, ...);  // device_vprintf_va
 u8* ppp_counted_list_items(void*);  // ptr_add4
 s32* ppp_counted_list_skip(u8*, s32);
 void func_001e5220(u32, s32);
@@ -238,8 +238,8 @@ extern char D_0036e9d0[];
 extern char D_0036ec40[];
 // "RyjAssertion failed: %s\n" / "   File %s, Line %u\n" (partMng.c), then break.
 static inline void w78_assert(const char* e, const char* f, s32 l) {
-    func_002fdfc8(D_0036e978, e);  // device_vprintf_va
-    func_002fdfc8(D_0036e998, f, l);  // device_vprintf_va
+    printf(D_0036e978, e);  // device_vprintf_va
+    printf(D_0036e998, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 }
@@ -321,7 +321,7 @@ s32 sa__EVENT__checkStart(s16);
 s32 func_00227ca8(void*);
 s32 sa__EVENT__isJumpMode(s16);  // flag_query_by_index
 u32 func_002bc238(s32);
-void func_002bc358(u32, s32);
+void SOUND__destroySe(u32, s32);
 extern s32 D_0035e35c;
 extern u32 D_0035db60[];
 struct W78Snd2 { s16 x0, x2, slot, kind; u8 name[4]; s16 id; };

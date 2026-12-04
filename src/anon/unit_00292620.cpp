@@ -57,7 +57,7 @@ extern void* D_0035f4e4 asm("D_0035f4e4");
 extern "C" s8 D_00374590[][2];
 u32 func_00103570(void) asm("func_00103570");
 void* func_001063f0(s32, u32) asm("func_001063f0");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 void Tz__UnitLoad__Init(s32 idx) asm("Tz__UnitLoad__Init");
 void Tz__UnitLoad__Init(s32 idx) {
     D_0035f4c4 = idx;
@@ -67,11 +67,11 @@ void Tz__UnitLoad__Init(s32 idx) {
     D_0035f4cc = 0;
     D_0035f4d0 = 0;
     D_0035f4d4 = func_001063f0(D_0035f4bc * 16, func_00103570());
-    func_002fde18(D_0035f4d4, 0, D_0035f4bc * 16);
+    memset(D_0035f4d4, 0, D_0035f4bc * 16);
     D_0035f4dc = func_001063f0(D_0035f4bc * 4, func_00103570());
-    func_002fde18(D_0035f4dc, 0, D_0035f4bc * 4);
+    memset(D_0035f4dc, 0, D_0035f4bc * 4);
     D_0035f4e4 = func_001063f0(128, func_00103570());
-    func_002fde18(D_0035f4e4, 0, 128);
+    memset(D_0035f4e4, 0, 128);
 }
 }  // namespace n002926c0
 

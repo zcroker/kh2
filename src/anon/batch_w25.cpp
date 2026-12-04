@@ -19,7 +19,7 @@ s32 dk__COMMAND_DRAW__isCommandSkip(void);  // 0x0013c7d0: definition moved into
 void dk__COMMAND_DRAW__resetSpecialCommandImage(void);
 void func_0013b128(void*);
 void dk__COMMAND_DRAW__setBGskip(void);
-void func_001024a8(u32);
+void TASK__kill(u32);
 void dk__COMMAND_DRAW__resetCommandImageTask(u32 a);  // 0x0013d750: definition moved into src/anon/unit_0013a8b8.cpp
 
 struct E20 { u8 pad[16]; u8 flag; u8 id; u8 pad2[2]; };

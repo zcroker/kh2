@@ -68,7 +68,7 @@ void Area::readData(void) {
 
 void Area::initMap(u32 a) {
     s_mapFile.init();
-    dk__ObjEntry__setup(s_mapFile.getPlxAddress());
+    dk__ObjEntry__setup(s_mapFile.getBopAddress());
     dk__Map__create(&s_mapFile, func_001050c8(), 1, a);
 }
 

@@ -428,7 +428,7 @@ extern char D_01dadbd8[];
 extern char D_00371370[];
 extern char D_00371378[];
 extern char D_00371380[];
-char* func_002feee8(char*, const char*);
+char* strcat(char*, const char*);
 void strlen(char*);  // strlen
 char* sa__EVENT__getMotionFileName(const char* path, const char* name);  // 0x002330c8: definition moved into src/anon/unit_00232f08.cpp
 }

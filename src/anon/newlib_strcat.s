@@ -5,15 +5,15 @@
 	.set noreorder
 	.set noat
 	.set nomacro
-	.section .text._ZN2Tz17LayFileSetImdDataEjj,"ax",@progbits
+	.section .text.strcat,"ax",@progbits
 	.align 2
 	.globl func_002feee8
 	.type func_002feee8, @function
-	.globl _ZN2Tz17LayFileSetImdDataEjj
-	.type _ZN2Tz17LayFileSetImdDataEjj, @function
+	.globl strcat
+	.type strcat, @function
 	.ent func_002feee8
 func_002feee8:
-_ZN2Tz17LayFileSetImdDataEjj:
+strcat:
 	addiu	$29,$29,-32
 	sq	$16,0($29)
 	move	$16,$4
@@ -95,4 +95,4 @@ _ZN2Tz17LayFileSetImdDataEjj:
 	addiu	$29,$29,32
 	.end func_002feee8
 	.size func_002feee8, 300
-	.size _ZN2Tz17LayFileSetImdDataEjj, 300
+	.size strcat, 300

@@ -153,7 +153,7 @@ void pppDeleteMng(u32);  // alloc_336_align_171
 s32 ryj__EFFECT__start(u32* p, f32 f);  // 0x001dc558: definition moved into src/anon/unit_001dbfd8.cpp
 
 void puts(const char*);
-void func_002fd348(s32) __attribute__((noreturn));
+void exit(s32) __attribute__((noreturn));
 extern char D_00370748[];
 void func_0020e2e8(u32, u8, u16, u32);
 void func_0020e548(u8* p, u32 b);  // 0x0020e548: definition moved into src/anon/unit_0020e490.cpp

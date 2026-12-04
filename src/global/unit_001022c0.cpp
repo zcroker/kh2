@@ -120,7 +120,7 @@ void func_00102470(TASK* t, f32 x) {
 struct IntSlot {
     s32 value;
 };
-void printf_1024a8(void* self) asm("_Z6printfPv");
+void printf_1024a8(void* self) asm("TASK__kill");
 void printf_1024a8(void* self) { reinterpret_cast<IntSlot*>(self)->value = 0; }
 
 extern "C" {

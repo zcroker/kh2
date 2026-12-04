@@ -79,7 +79,7 @@ void YI__IMAGE__InitLoadImage(void*);  // obj_dispatch_bitfield64
 void YS__FONT__SetImage(u32 a);  // 0x001aadb0: definition moved into src/anon/unit_001aaa08.cpp
 
 u32 YS__VOICE__is_play(u32, u32, u32, u32);  // is_field16_set
-void func_002bc358(u32, u32);
+void SOUND__destroySe(u32, u32);
 void u_call4_001b0330(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16u_call4_001b0330jjjj");
 void u_call4_001b0330(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b0330: definition moved into src/anon/unit_001ada38.cpp
 
@@ -111,7 +111,7 @@ void YS__STDOBJ__STDOBJ_base(void*, u32, u32, u32);
 void func_001d9eb0(u8* p, u32 a, u32 b);  // 0x001d9eb0: definition moved into src/anon/unit_001d9d00.cpp
 
 extern void* D_01d9e6e4;
-void func_002fde18(void*, u32, u32);
+void memset(void*, u32, u32);
 u8 pppFree(void*, void*);
 u8 pppDeleteMng(void* p);  // 0x001e6c00: definition moved into src/anon/unit_001e0cb8.cpp
 

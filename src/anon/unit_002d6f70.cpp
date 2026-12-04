@@ -142,7 +142,7 @@ void Ti__MGHachimitsu__MGHachimitsu(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002d72e0 {
 // big_obj_dtor
 void Ti__Afp__dtor(void*) asm("Ti__Afp__dtor");
-void LoadDataFree(...) asm("_ZN2Tz12LoadDataFreeEz");
+void LoadDataFree(...) asm("_ZdlPv");
 u8 Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
 extern u8 D_003625a8[] asm("D_003625a8");
 /*TARGET 002d72e0*/

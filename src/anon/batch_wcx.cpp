@@ -558,7 +558,7 @@ s32 eh_globals_gthread_key_create(s32* out, s32 flag);  // 0x00316c68: definitio
 namespace w70_z {
 extern "C" {
 s32 sa__MUSICAL__getScore(u8*);  // get_global_36dac4
-void YI__SEQUENCE__SetScaleX(u8*, f32);  // obj_set_float312_and_flags
+void YI__SEQUENCE__SetScaleY(u8*, f32);  // obj_set_float312_and_flags
 static inline f32 Clamp(f32 v, f32 lo, f32 hi) { return v < lo ? lo : (hi < v ? hi : v); }
 f32 func_0028f1e0(f32* a, f32* b, f32 x);  // 0028f1e0: moved to src/anon/unit_0028f1e0.cpp
 }
@@ -609,7 +609,7 @@ void func_001991a8(s32, s32);
 u8* func_001058e8(void);
 u8 func_00149fa8(s32);
 void AREA__MapJump(S10*, u32, s32, s32, s32);
-void YI__SEQUENCE__SetScaleX(u8*, f32);  // obj_set_float312_and_flags
+void YI__SEQUENCE__SetScaleY(u8*, f32);  // obj_set_float312_and_flags
 void func_00138c68(u8*, s32, s32);
 // 00155ab0: moved to src/anon/unit_00153ea0.cpp
 void func_00155ab0(u8* p, s32 v, s32 i);
@@ -887,7 +887,7 @@ typedef void (*Fn32)(u8*, u8*);
 extern u8* D_01d9e6e0;
 u8* pppCreatePObject(u8*, u8*);
 union HF { s16 h; f32 f; };
-void pppVertexApLc(u32 x, u8* d, HF* v);  // 0x001ea100: definition moved into src/anon/unit_001e8ac8.cpp
+void pppVertexApLcCreatePObject(u32 x, u8* d, HF* v);  // 0x001ea100: definition moved into src/anon/unit_001e8ac8.cpp
 s32 sa__EVENT__checkStart(s16);
 u8* func_00227d10(s16);
 void YS__OBJ__is_valid(u8*);  // list_contains_ptr
@@ -906,7 +906,7 @@ void func_0023f070(u8*, u32, s32);
 void Tz__Layout__update(u8*);
 void Tz__Layout__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e);  // 0x0023eea0: definition moved into src/anon/unit_0023e5d0.cpp
 extern char D_00371698[];
-void func_002ff2e8(char*, const char*);
+void strcpy(char*, const char*);
 s32 strlen(const char*);  // strlen
 void Tz__MCard__GetFname(char*, u32, u32);
 extern u8* D_0035ee34;
@@ -1059,7 +1059,7 @@ f32 func_0017ce10(f32);
 // 0017d538: moved to src/anon/unit_0017c400.cpp
 typedef void (*Fn20)(u8*, f32*, f32*);
 V4* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
-s32 func_002bc420(u8*);
+s32 SOUND__isPlaySe(u8*);
 s32 YS__OBJ__is_stop(u8*);
 void SOUND__setVolume0(u8*, V4*);
 void SOUND__setPosSe(u8*, V4*);
@@ -1437,8 +1437,8 @@ void func_0023f900(u32);
 s32 func_00292630(void);
 s8* func_002983d8(s16);
 char* func_00293de8(s8);
-void func_002ff2e8(char*, const char*);
-void func_002feee8(char*, const char*);
+void strcpy(char*, const char*);
+void strcat(char*, const char*);
 u32 func_00293db8(s32, char*);
 void func_0023fa08(u32, u32);
 void Tz__JmAlbum__FileAlloc(void);  // 0x00298ee0: definition moved into src/anon/unit_002982f0.cpp
@@ -1697,7 +1697,7 @@ extern f32 D_00349e10;
 struct Seg { V4 a, b; };
 void func_00144490(Seg*, f32, f32, f32, f32, f32, f32);
 void YS__CROWD_N_MU060__MakeBow(Seg*);
-void func_001024a8(u8*);
+void TASK__kill(u8*);
 void sa__mu060Task(u8* p);  // 0022c840: moved to src/sasa/event_layout.cpp (linked unit)
 }
 

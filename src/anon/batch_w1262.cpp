@@ -46,7 +46,7 @@ struct T446
 extern T446 D_003742c8[];
 extern u8 *D_0035f2b4;
 u8* func_00258048(void);
-void func_002fde18(void *, s32, s32);
+void memset(void *, s32, s32);
 s32 func_00181500_c(u16) asm("func_00181500");
 inline u8 *inline_fn(u8 *arg0)
 {

@@ -25,7 +25,7 @@ It builds the current executable:
 > is byte-identical to the original, but the source itself is machine-written, so names,
 > types and structure may be less idiomatic than hand-written decomp code.
 
-## Status (4 December 2026)
+## Status (5 December 2026)
 
 | Measure | Progress |
 |---|---|

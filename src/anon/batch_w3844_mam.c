@@ -9,7 +9,7 @@ Big9cd* func_002766d0(void);
 s32 func_0028b038(u32);
 void Tz__ScrollBar__SetPos(u32, s32);
 void func_00138c10(Spr9cd*, u32);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 s32 func_0028afa8(u32);
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32);
 s32 func_002954e0(s32);

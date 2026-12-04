@@ -41,7 +41,7 @@ u32 func_00276368(u32, u32, u32, u32);
 u32 func_0027bba0(u32, u32, u32, u32);
 u32 ssl_voice_pending_count(u32, u32, u32, u32);
 u32 func_002b99a0(u32, u32, u32, u32);
-u32 func_002bc1e8(u32, u32, u32, u32);
+u32 SOUND__createSe(u32, u32, u32, u32);
 u32 func_002cec08(u32, u32, u32, u32);
 u32 func_002ef7a0(u32, u32, u32, u32);
 u32 sceDmaGetChan(u32, u32, u32, u32);

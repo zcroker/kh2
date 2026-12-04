@@ -654,7 +654,7 @@ struct Ent27ff00 {
     s32 key;
 };
 extern List27ff00* D_0035f260 asm("D_0035f260");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 s32 func_002f1ab8(void) asm("func_002f1ab8");
 Ent27ff00* func_002f1ac8(s32) asm("func_002f1ac8");
 s32 func_002f1ae0(s32) asm("func_002f1ae0");
@@ -663,7 +663,7 @@ void Tz__GumiPause__GetAdviceInfo(void) asm("Tz__GumiPause__GetAdviceInfo");
 void Tz__GumiPause__GetAdviceInfo(void) {
     s32 n = 0;
     s32 i, j;
-    func_002fde18(D_0035f260, 0, 88);
+    memset(D_0035f260, 0, 88);
     D_0035f260->b6 = -1;
     D_0035f260->b7 = -1;
     D_0035f260->b5 = 0;
@@ -731,7 +731,7 @@ void func_0028d980(u8*, s32, s32, s32, u32, s32, s32, s32, s32) asm("func_0028d9
 void func_00139620(u8*) asm("func_00139620");
 void func_001395f8(u8*) asm("func_001395f8");
 u32 func_00192048(s32) asm("func_00192048");
-void wt82(u8*, u32, u32) asm("_Z16wtarget_002fde18jjjj");
+void wt82(u8*, u32, u32) asm("_Z6memsetjjjj");
 /*TARGET 00280148*/
 // 0x0026a178: definition moved into src/anon/unit_00269a60.cpp
 
@@ -1318,7 +1318,7 @@ struct W1597E20 { s16 id; s16 v; s16 w; s16 pad; s32 a; s32 b; s32 c; };
 struct W1597C20 { s32 pad0; s16 id; s16 v; s16 w; s16 pad; s32 a; s32 b; s32 c[0]; };
 union W1597KU { s32 v; s16 h; };
 struct W1597Obj { s32 n; W1597E20 e[4]; W1597KU key; };
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 s32 func_001a8c10(s32, s32) asm("func_001a8c10");
 s32 func_00281108(W1597Obj*, s32) asm("func_00281108");
 s32 func_001b77a8(s32) asm("func_001b77a8");
@@ -1334,7 +1334,7 @@ void wtarget_00280ef8(W1597Obj* o, s32 key)
     s32 w = 18;
     W1597C20* p = (W1597C20*)o;
     W1597C20* q = (W1597C20*)o;
-    func_002fde18((u8*)o + 4, 0, 80);
+    memset((u8*)o + 4, 0, 80);
     o->key.v = key;
     do {
         p->v = 0;

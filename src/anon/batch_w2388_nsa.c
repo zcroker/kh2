@@ -16,7 +16,7 @@ extern s32 D_01d9eab0; /* packet limit */
 void func_0020f118(void);
 void func_0020f150(void);
 void func_0020f188(void);
-void func_002fdfc8(const char*, ...);
+void printf(const char*, ...);
 s32 func_0021aee8(s32, Part20f1e0*);
 s32 func_00217d80(s32, Part20f1e0*);
 s32 func_00212338(s32, Part20f1e0*);

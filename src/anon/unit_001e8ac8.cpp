@@ -18,13 +18,13 @@ extern char D_0036ef58[] asm("D_0036ef58");
 extern char D_0036efb8[] asm("D_0036efb8");
 extern char D_0036ef98[] asm("D_0036ef98");
 extern char D_0036ef88[] asm("D_0036ef88");
-void func_002fdfc8(const char*, ...) asm("func_002fdfc8");
+void printf(const char*, ...) asm("printf");
 // device_vprintf_va
 u8* pppCreatePObject(u8*, u8*) asm("pppCreatePObject");
 static inline void AssertFail(const char* expr, const char* file, u32 line)
 {
-    func_002fdfc8(D_0036ef58, expr);  // device_vprintf_va
-    func_002fdfc8(D_0036ef98, file, line);  // device_vprintf_va
+    printf(D_0036ef58, expr);  // device_vprintf_va
+    printf(D_0036ef98, file, line);  // device_vprintf_va
     asm volatile("break");
 }
 /*TARGET 001e8ac8*/
@@ -50,15 +50,15 @@ namespace n001e8bb8 {
 struct NoTail { ~NoTail() {} };
 // 0x001e7810: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_002fdfc8(const char*, ...) asm("func_002fdfc8");
+void printf(const char*, ...) asm("printf");
 /*AMBIG-MULTI*/ // device_vprintf_va
 extern "C" char D_0036ef58[], D_0036efc8[], D_0036ef88[], D_0036ef98[];
 void func_001e7878(u8*) asm("func_001e7878");
 void func_001e8ac8(u8*) asm("func_001e8ac8");
 void func_001e8330(u8*) asm("func_001e8330");
 static inline void assert1e8bb8(const char* e, const char* f, s32 l) {
-    func_002fdfc8(D_0036ef58, e);  // device_vprintf_va
-    func_002fdfc8(D_0036ef98, f, l);  // device_vprintf_va
+    printf(D_0036ef58, e);  // device_vprintf_va
+    printf(D_0036ef98, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 /*TARGET 001e8bb8*/
@@ -76,12 +76,12 @@ void func_001e8bb8(u8* p) {
 namespace n001e8c28 {
 // 0x001e41e0: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_002fdfc8(const char*, ...) asm("func_002fdfc8");
+void printf(const char*, ...) asm("printf");
 /*AMBIG-MULTI*/ // device_vprintf_va
 extern "C" char D_0036ef58[], D_0036efc8[], D_0036ef88[], D_0036ef98[];
 static inline void ryjAssert(const char* e, const char* f, s32 l) {
-    func_002fdfc8(D_0036ef58, e);  // device_vprintf_va
-    func_002fdfc8(D_0036ef98, f, l);  // device_vprintf_va
+    printf(D_0036ef58, e);  // device_vprintf_va
+    printf(D_0036ef98, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 void func_001e8558(void*, s32) asm("func_001e8558");
@@ -114,11 +114,11 @@ s32 func_001e8c28(u8* p, void* b) {
 
 // 001e8d38 (gap, written for the unit)
 namespace n001e8d38 {
-extern "C" void func_002fdfc8(const char*, ...);
+extern "C" void printf(const char*, ...);
 extern "C" char D_0036ef58[], D_0036efc8[], D_0036ef88[], D_0036ef98[];
 static inline void ryjAssert(const char* e, const char* f, s32 l) {
-    func_002fdfc8(D_0036ef58, e);
-    func_002fdfc8(D_0036ef98, f, l);
+    printf(D_0036ef58, e);
+    printf(D_0036ef98, f, l);
     asm volatile("break");
 }
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
@@ -849,8 +849,8 @@ extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 u8* pppCreatePObject(u8*, u8*) asm("pppCreatePObject");
 union HF { s16 h; f32 f; };
 /*TARGET 001ea100*/
-void pppVertexApLc(u32 x, u8* d, HF* v) asm("pppVertexApLc");
-void pppVertexApLc(u32 x, u8* d, HF* v)
+void pppVertexApLcCreatePObject(u32 x, u8* d, HF* v) asm("pppVertexApLcCreatePObject");
+void pppVertexApLcCreatePObject(u32 x, u8* d, HF* v)
 {
     s32 k = *(s32*)(d + 12);
     if (k == -1) return;
@@ -880,7 +880,7 @@ extern Part1e9e48* D_01d9e6e0 asm("D_01d9e6e0");
 extern s32 D_01d9eab4 asm("D_01d9eab4");
 extern EmitRes1e9e48* D_01d9e6e4 asm("D_01d9e6e4");
 extern EmitOvr1e9e48* D_01d9e6e8 asm("D_01d9e6e8");
-void pppVertexApLc(u8*, Emit1e9e48*, EmitPt1e9e48*) asm("pppVertexApLc");
+void pppVertexApLcCreatePObject(u8*, Emit1e9e48*, EmitPt1e9e48*) asm("pppVertexApLcCreatePObject");
 /* VU0 random number in [0,1) (hand-written VU0 macro code) */
 static inline f32 rand1e9e48(void)
 {
@@ -891,9 +891,9 @@ static inline f32 rand1e9e48(void)
 }
 /*TARGET 001ea1b0*/
 /* twin of pppVertexAp with a different spawn callee */
-void func_001ea1b0(u8* base, Emit1e9e48* e, EmitCtx1e9e48* c) asm("func_001ea1b0");
+void pppVertexApLc(u8* base, Emit1e9e48* e, EmitCtx1e9e48* c) asm("pppVertexApLc");
 /* twin of pppVertexAp with a different spawn callee */
-void func_001ea1b0(u8* base, Emit1e9e48* e, EmitCtx1e9e48* c)
+void pppVertexApLc(u8* base, Emit1e9e48* e, EmitCtx1e9e48* c)
 {
     EmitSt1e9e48* st = (EmitSt1e9e48*)(base + *c->off + 160);
     EmitTbl1e9e48* t;
@@ -914,14 +914,14 @@ void func_001ea1b0(u8* base, Emit1e9e48* e, EmitCtx1e9e48* c)
             while (n--) {
                 if (st->cur >= t->count) st->cur = 0;
                 s32 k = t->idx[st->cur++]; pt = src[k];
-                pppVertexApLc(base, e, &pt);
+                pppVertexApLcCreatePObject(base, e, &pt);
             }
             break;
         case 1:
             while (n--) {
                 f32 r = rand1e9e48();
                 pt = src[t->idx[(s32)(r * (f32)t->count)]];
-                pppVertexApLc(base, e, &pt);
+                pppVertexApLcCreatePObject(base, e, &pt);
             }
             break;
         }

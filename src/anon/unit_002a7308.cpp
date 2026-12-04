@@ -584,7 +584,7 @@ struct O2a7d { s32 count; P2a7d e[64]; };
 union U2a7d { O2a7d* p; u32 w; s16 h; };
 extern U2a7d D_0035f600 asm("D_0035f600");
 T2a7d* func_00294000(s32) asm("func_00294000");
-void func_002fde18(void*, s32, u32) asm("func_002fde18");
+void memset(void*, s32, u32) asm("memset");
 u8* func_001d56c8(u16) asm("func_001d56c8");
 s32 func_00276c18(void) asm("func_00276c18");
 static inline bool Ge2a7d(u8 v) { return !(v < 2); }
@@ -598,7 +598,7 @@ void Tz__JmMiniGame__ChkMGameInfo(void)
     s32 i = 0;
     T2a7d* t = func_00294000(7);
     E2a7d* es = t->e;
-    func_002fde18(D_0035f600.p, 0, 260);
+    memset(D_0035f600.p, 0, 260);
     for (; i < t->count; i++) {
         E2a7d* e = &es[i];
         if (Ge2a7d(*func_001d56c8(e->h6)) || func_00276c18()) {
@@ -634,7 +634,7 @@ u8* func_002a7f20(s32 i) {
 // 002a7f58 (was src/anon/batch_w3844_nsamam.cpp)
 namespace n002a7f58 {
 u8* func_002766d0(void) asm("func_002766d0");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 void func_0028d980(u8*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 s32 func_0023aa78(u8*) asm("func_0023aa78");
 s32 func_0023aa18(u8*) asm("func_0023aa18");
@@ -660,7 +660,7 @@ void Tz__JmMiniGame__CreateList(void) {
     s32 off = 0;
     u8* w = func_002766d0();
     u32 flags = 0x60000000; /* top bits 29-30 = 3 */
-    func_002fde18(D_0035f604 + 8720, 0, 320);
+    memset(D_0035f604 + 8720, 0, 320);
     s32 base = D_0035f3d4;
     u8* q = w + 0xa998;
     u8* a;

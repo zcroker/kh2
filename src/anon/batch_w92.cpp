@@ -5,7 +5,7 @@ extern "C" {
 u32 DIntr(void);
 void EIntr(void);  // ee_intr_get_enable
 void abort(void) __attribute__((noreturn));
-void func_002fd408(void*);
+void free(void*);
 
 struct Obj100 {
     void* pc_begin;
@@ -392,7 +392,7 @@ void func_00136cc8(void*, s16);
 R225* sa__EVENT__get_free_read_wk(void);
 u32 SOUND__getBgmFileName(s16);
 u32 sound_get_bgm_wave_filename_from_header(u32, u32*);
-char* func_002ff2e8(char*, u32);
+char* strcpy(char*, u32);
 void sa__EVENT__read_bgm_data(R225*, u32);
 void YS__FILE__ReadBack(u32, u32, void (*)(void), R225*);
 void func_00226030(void);
@@ -400,7 +400,7 @@ s32 func_001688b8(void);
 void func_00102448(void*, s32);
 
 static inline void setup225(R225* r, u32 o) {
-    func_002ff2e8(r->name, o);
+    strcpy(r->name, o);
     sa__EVENT__read_bgm_data(r, o);
     YS__FILE__ReadBack(o, r->f20, func_00226030, r);
 }

@@ -81,7 +81,7 @@ void func_0011b720(M159790*, f32);
 void func_0013f648(C159790*);
 void dk__ObjCamera__cancelSubjective(f32);
 void func_00162058(f32);
-void func_001024a8(TASK*);
+void TASK__kill(TASK*);
 }
 
 namespace dk {
@@ -164,7 +164,7 @@ namespace dk {
 void TalkCamera::ensureTask(TASK* task) {
     ObjCamera::getInstance()->setWarp();
     ObjCamera::getInstance()->returnMode();
-    func_001024a8(task);
+    TASK__kill(task);
 }
 
 }  // namespace dk

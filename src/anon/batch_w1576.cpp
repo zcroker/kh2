@@ -39,7 +39,7 @@ void Tz__SmHelpMsg__SmHelpMsg(s32);
 s32 func_00103570(void);
 s32 func_001063c0(s32, s32);
 void Tz__JmDic__Init(s32);
-void func_002fde18(s32, s32, s32);
+void memset(s32, s32, s32);
 void func_00239700(void*);
 s32* func_00103eb0(void);
 void TASK_MANAGER__create_thread(s32, s32, s32, void*, s32);

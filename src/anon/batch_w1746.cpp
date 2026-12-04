@@ -19,7 +19,7 @@ struct W1746ElemArray { W1746Elem e[64]; };
 
 extern "C" {
 extern W1746ElemArray* D_0034c7a0;
-void LoadDataFree(...) asm("_ZN2Tz12LoadDataFreeEz");
+void LoadDataFree(...) asm("_ZdlPv");
 
 void dk__ObjOcc__exit(void);  // 0x00165968: definition moved into src/anon/unit_001656b8.cpp
 

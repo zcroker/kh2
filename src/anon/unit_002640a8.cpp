@@ -170,7 +170,7 @@ s32 func_00264328(u32 id)
 namespace n00264388 {
 void* func_00103570(void) asm("func_00103570");
 void* func_001063c0(u32, void*) asm("func_001063c0");
-void func_002fde18(void*, s32, u32) asm("func_002fde18");
+void memset(void*, s32, u32) asm("memset");
 extern void* D_0035f0e4 asm("D_0035f0e4");
 extern u8 D_0035f0e8 asm("D_0035f0e8");
 /*TARGET 00264388*/
@@ -178,7 +178,7 @@ void Tz__CmStat__Init(void) asm("Tz__CmStat__Init");
 void Tz__CmStat__Init(void) {  // alloc_global_buffer
     void* p = func_001063c0(2116, func_00103570());
     D_0035f0e4 = p;
-    func_002fde18(p, 0, 2116);
+    memset(p, 0, 2116);
     D_0035f0e8 = 0;
 }
 }  // namespace n00264388

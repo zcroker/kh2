@@ -133,9 +133,9 @@ extern char D_0036e9d0[];
 extern char D_0036ec40[];
 extern char D_0036ec58[];
 extern char D_0036ec70[];
-u32 func_002fdfc8(const char*, ...);
+u32 printf(const char*, ...);
 void func_001e3040(void*, void*, s16, s16);
-#define ASSERT_FAIL(e, f, l) do { func_002fdfc8(D_0036e978, e); func_002fdfc8(D_0036e998, f, l); asm volatile("break"); } while (0)
+#define ASSERT_FAIL(e, f, l) do { printf(D_0036e978, e); printf(D_0036e998, f, l); asm volatile("break"); } while (0)
 void func_001e2c90(void*, void*, s16, s16);
 s32* func_001e38f8(s32* a, u8* bits, s16 x, s16 y);  // 0x001e38f8: definition moved into src/anon/unit_001e0cb8.cpp
 s32* func_001e3a88(s32* a, u8* bits, s16 x, s16 y);  // 0x001e3a88: definition moved into src/anon/unit_001e0cb8.cpp

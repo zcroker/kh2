@@ -398,7 +398,7 @@ extern const u32 R_00370c80[6] asm("D_00370c80") __attribute__((aligned(4))) = {
 namespace n002233f0 {
 extern char D_00370bd8[] asm("D_00370bd8");
 extern char D_00370bf8[] asm("D_00370bf8");
-void func_002fdfc8(const char*, ...) asm("func_002fdfc8");
+void printf(const char*, ...) asm("printf");
 /*TARGET 002233f0*/
 // 0x001e2998: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -408,8 +408,8 @@ void ppp_assert_fail(u32 a, u32 b, u32 c) asm("ppp_assert_fail");
 
 // Print two messages and trap.
 void ppp_assert_fail(u32 a, u32 b, u32 c) {
-    func_002fdfc8(D_00370bd8, a);  // device_vprintf_va
-    func_002fdfc8(D_00370bf8, b, c);  // device_vprintf_va
+    printf(D_00370bd8, a);  // device_vprintf_va
+    printf(D_00370bf8, b, c);  // device_vprintf_va
     asm volatile("break");
 }
 }  // namespace n002233f0
@@ -418,7 +418,7 @@ void ppp_assert_fail(u32 a, u32 b, u32 c) {
 namespace n00223448 {
 // 0x001e3898: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_002fdfc8(const char*, ...) asm("func_002fdfc8");
+void printf(const char*, ...) asm("printf");
 // device_vprintf_va
 extern char D_00370bd8[] asm("D_00370bd8");
 extern char D_00370bf8[] asm("D_00370bf8");
@@ -426,9 +426,9 @@ extern char D_00370c10[] asm("D_00370c10");
 /*TARGET 00223448*/
 void ppp_assert_fail_msg(u32 a, u32 b, u32 c, u32 d) asm("ppp_assert_fail_msg");
 void ppp_assert_fail_msg(u32 a, u32 b, u32 c, u32 d) {
-    func_002fdfc8(D_00370bd8, a);  // device_vprintf_va
-    func_002fdfc8(D_00370bf8, b, c);  // device_vprintf_va
-    func_002fdfc8(D_00370c10, d);  // device_vprintf_va
+    printf(D_00370bd8, a);  // device_vprintf_va
+    printf(D_00370bf8, b, c);  // device_vprintf_va
+    printf(D_00370c10, d);  // device_vprintf_va
     asm volatile("break");
 }
 }  // namespace n00223448
@@ -436,13 +436,13 @@ void ppp_assert_fail_msg(u32 a, u32 b, u32 c, u32 d) {
 // 002234c0 (was src/anon/batch_w100.cpp)
 namespace n002234c0 {
 extern char D_00370c20[] asm("D_00370c20");
-s32 func_002fdfc8(const char*, ...) asm("func_002fdfc8");
+s32 printf(const char*, ...) asm("printf");
 /*TARGET 002234c0*/
 // device_vprintf_va
 void ppp_print_matrix(const char* name, f32* m) asm("ppp_print_matrix");
 // device_vprintf_va
 void ppp_print_matrix(const char* name, f32* m) {
-    func_002fdfc8(D_00370c20, name, m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], m[9], m[10], m[11], m[12], m[13], m[14], m[15]);  // device_vprintf_va
+    printf(D_00370c20, name, m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], m[9], m[10], m[11], m[12], m[13], m[14], m[15]);  // device_vprintf_va
 }
 }  // namespace n002234c0
 
@@ -450,7 +450,7 @@ void ppp_print_matrix(const char* name, f32* m) {
 namespace n00223608 {
 double fptodp(f32) asm("fptodp");
 // float_to_double
-void func_002fdfc8(const char*, u32, double, double, double, double) asm("func_002fdfc8");
+void printf(const char*, u32, double, double, double, double) asm("printf");
 // device_vprintf_va
 extern const char D_00370c68[] asm("D_00370c68");
 /*TARGET 00223608*/
@@ -458,17 +458,17 @@ extern const char D_00370c68[] asm("D_00370c68");
 void ppp_print_vector(u32 x, f32* v) asm("ppp_print_vector");
 // Debug print of a vec4 (floats promoted through the soft-double helper).
 void ppp_print_vector(u32 x, f32* v) {
-    func_002fdfc8(D_00370c68, x, fptodp(v[0]), fptodp(v[1]), fptodp(v[2]), fptodp(v[3]));  // device_vprintf_va
+    printf(D_00370c68, x, fptodp(v[0]), fptodp(v[1]), fptodp(v[2]), fptodp(v[3]));  // device_vprintf_va
 }
 }  // namespace n00223608
 
 // 00223698: gap (unwritten before): debug print of an int vec4
 namespace n00223698 {
-s32 func_002fdfc8(const char*, ...) asm("func_002fdfc8");
+s32 printf(const char*, ...) asm("printf");
 extern char D_00370c80[] asm("D_00370c80");
 void func_00223698(const char* name, s32* v) asm("func_00223698");
 void func_00223698(const char* name, s32* v) {
-    func_002fdfc8(D_00370c80, name, v[0], v[1], v[2], v[3]);
+    printf(D_00370c80, name, v[0], v[1], v[2], v[3]);
 }
 }  // namespace n00223698
 

@@ -154,7 +154,7 @@ u32 Ts__SKATEBOARDSCORE__ExecTask(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002edb9
 
 u32 malloc(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fd3e8: definition moved into src/newlib/libc/malloc.c
 
-u32 func_002fd408(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fd408: definition moved into src/newlib/libc/malloc.c
+u32 free(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fd408: definition moved into src/newlib/libc/malloc.c
 
 u32 puts(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fe0a0: definition moved into src/newlib/libc/puts.c
 

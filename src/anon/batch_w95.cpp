@@ -314,11 +314,11 @@ extern u8 D_003716f8[];
 extern u8 D_00371738[];
 extern u8 D_00371768[];
 extern u8 D_00371798[];
-void func_002fde18(void*, s32, u32);
+void memset(void*, s32, u32);
 void memcpy(void*, const void*, u32);
 void Tz__MCard__MakeTitle(u8*, s32);
 s32 Tz__MCard__GetSystemMode(void);  // get_global_36eb68
-void func_002ff2e8(char*, const char*);
+void strcpy(char*, const char*);
 void Tz__MCard__MakeIconsys(u8* p, s32 n);  // 0x00240450: definition moved into src/anon/unit_0023f5b8.cpp
 
 extern SaveSel* D_0035ec94;
@@ -328,9 +328,9 @@ extern char D_003716e0[];
 extern char D_003716e8[];
 void Tz__MCard__MakeFname(s32);
 s32 func_002349c8(s32, u32);
-void func_002fde18(void*, s32, u32);
+void memset(void*, s32, u32);
 s32 strcmp(const char*, const char*);  // strcmp
-void func_002ff2e8(char*, const char*);
+void strcpy(char*, const char*);
 // Build the list of save files from the directory listing (skipping "." and "..").
 s32 Tz__MCard__UpdateLocalInfo(void);  // 0x00241008: definition moved into src/anon/unit_0023f5b8.cpp
 

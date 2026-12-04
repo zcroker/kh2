@@ -762,7 +762,7 @@ s32 func_001a6d08(u32) asm("func_001a6d08");
 void func_0028d980(u32, u32, u32, u32, u32, u32, u32, s32, u32) asm("func_0028d980");
 void func_00139620(u32) asm("func_00139620");
 void func_001395f8(u32) asm("func_001395f8");
-void func_002fde18(u32, u32, u32) asm("func_002fde18");
+void memset(u32, u32, u32) asm("memset");
 void Tz__TTPT__UpdateScore(void) asm("Tz__TTPT__UpdateScore");
 extern u32 D_0035edd4 asm("D_0035edd4");
 extern u32 D_0035ede4 asm("D_0035ede4");
@@ -778,7 +778,7 @@ void func_0024e158(void) {
     *(u32*)(D_0035ede4 + 432) = 2;
     *(u8*)(D_0035ede4 + 405) = 1;
     Or8((u8*)(D_0035ede4 + 24));
-    func_002fde18(D_0035edf8, 0, 32);
+    memset(D_0035edf8, 0, 32);
     *(u32*)(D_0035ede4 + 408) = D_0035edf8;
     Tz__TTPT__UpdateScore();
 }
@@ -811,7 +811,7 @@ extern u8 D_003722e8[] asm("D_003722e8");
 extern char D_00372140[] asm("D_00372140");
 extern char D_00372150[] asm("D_00372150");
 s32 func_00139d78(void*) asm("func_00139d78");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 s32 func_002891e8(u32) asm("func_002891e8");
 It70* func_001d56c8(u8) asm("func_001d56c8");
 u32 func_00192048__94859(s32) asm("func_00192048");
@@ -825,7 +825,7 @@ void Tz__TTPT__UpdateScore(void) asm("Tz__TTPT__UpdateScore");
 void Tz__TTPT__UpdateScore(void)
 {
     if (!func_00139d78(D_0035ede4)) return;
-    func_002fde18(D_0035edf8, 0, 32);
+    memset(D_0035edf8, 0, 32);
     char* buf = D_0035edf8;
     s32 n;
     s32 i = func_002891e8(D_0035edcc);

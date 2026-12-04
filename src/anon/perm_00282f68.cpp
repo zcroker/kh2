@@ -23,7 +23,7 @@ u8 *func_001063c0(s32, s32) asm("_ZN2Tz13LoadDataAllocEjj");
 void func_002361a0(void *) asm("_ZN2YI5IMAGEC1Ev");
 void func_00239700(void *);
 void func_002907c0(void *, s32, s32) asm("_ZN2Tz8MenuFileC1EP9ALLOCATORi");
-void func_002fde18(void *, s32, s32) asm("_Z16wtarget_002fde18jjjj");
+void memset(void *, s32, s32) asm("_Z6memsetjjjj");
 void func_0031a838(void *) asm("_Z10ErrorRaisePv");
 extern short D_00347e40[];
 extern u8 D_00347e60[];

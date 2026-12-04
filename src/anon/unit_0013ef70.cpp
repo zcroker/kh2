@@ -56,7 +56,7 @@ u32 func_0013ef90(u32 a0) {
     } else {
         func_0014e098();
     }
-    return func_001024a8(a0);
+    return TASK__kill(a0);
 }
 }  // namespace n0013ef90
 
@@ -171,7 +171,7 @@ void jumpeffect_outclear(void) {
 
 // ---- 0013f198 from src/anon/tiny_auto80_queue.cpp
 namespace n0013f198 {
-u32 func_001024a8(...) asm("func_001024a8");
+u32 TASK__kill(...) asm("TASK__kill");
 u32 func_0013f020(...) asm("func_0013f020");
 u32 func_0014aba8(...) asm("func_0014aba8");
 void func_0013f198(u32 a0) asm("_Z13func_0013f198j");
@@ -181,7 +181,7 @@ void func_0013f198(u32 a0) {
     u32 t7 = *(u32*)((u32)r2 + (s32)(252));
     t7 = (u32)(t7 ^ 4u);
     if (t7 == 0u) {
-        func_001024a8(s0);
+        TASK__kill(s0);
         func_0013f020();
         return;
     }
@@ -190,7 +190,7 @@ void func_0013f198(u32 a0) {
 
 // ---- 0013f1e8 from src/anon/tiny_auto80_queue.cpp
 namespace n0013f1e8 {
-u32 func_001024a8(...) asm("func_001024a8");
+u32 TASK__kill(...) asm("TASK__kill");
 u32 func_0013f048(...) asm("func_0013f048");
 u32 func_0014aba8(...) asm("func_0014aba8");
 void func_0013f1e8(u32 a0) asm("_Z13func_0013f1e8j");
@@ -199,7 +199,7 @@ void func_0013f1e8(u32 a0) {
     u32 r2 = func_0014aba8();
     u32 t7 = *(u32*)((u32)r2 + (s32)(252));
     if (t7 == 0u) {
-        func_001024a8(s0);
+        TASK__kill(s0);
         func_0013f048();
         return;
     }
@@ -239,7 +239,7 @@ u32 dk__JumpEffect__in(void) {
 // ---- 0013f2e0 gap (jump effect out task)
 namespace n0013f2e0 {
 u8* getAllFade(void) asm("_ZN2dk10getAllFadeEv");
-void taskEnd(void*) asm("func_001024a8");
+void taskEnd(void*) asm("TASK__kill");
 void outFinal(void) asm("_ZN2dk10JumpEffect8outFinalEv");
 void func_0013f2e0(void* t) asm("func_0013f2e0");
 void func_0013f2e0(void* t) {
@@ -253,7 +253,7 @@ void func_0013f2e0(void* t) {
 
 // ---- 0013f330 from src/anon/tiny_auto80_queue.cpp
 namespace n0013f330 {
-u32 func_001024a8(...) asm("func_001024a8");
+u32 TASK__kill(...) asm("TASK__kill");
 u32 func_0013f048(...) asm("func_0013f048");
 u32 func_0014aba8(...) asm("func_0014aba8");
 void func_0013f330(u32 a0) asm("_Z13func_0013f330j");
@@ -262,7 +262,7 @@ void func_0013f330(u32 a0) {
     u32 r2 = func_0014aba8();
     u32 t7 = *(u32*)((u32)r2 + (s32)(252));
     if (t7 == 0u) {
-        func_001024a8(s0);
+        TASK__kill(s0);
         func_0013f048();
         return;
     }
@@ -301,7 +301,7 @@ u32 func_0013f3d0(void) {
 
 // ---- 0013f428 gap
 namespace n0013f428 {
-void taskEnd(void*) asm("func_001024a8");
+void taskEnd(void*) asm("TASK__kill");
 void outFinal(void) asm("_ZN2dk10JumpEffect8outFinalEv");
 void func_0013f428(void* t) asm("func_0013f428");
 void func_0013f428(void* t) {

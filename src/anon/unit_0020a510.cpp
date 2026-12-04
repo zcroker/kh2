@@ -18,7 +18,7 @@ namespace n0020a510 {
 extern u8 D_01d9e7b0[] asm("D_01d9e7b0");
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
 void sceVu0Normalize(void*, void*) asm("sceVu0Normalize");
-void func_002fde18(void*, s32, u32) asm("func_002fde18");
+void memset(void*, s32, u32) asm("memset");
 struct V20a510 { f32 x, y, z, w; };
 struct I20a510 { V20a510 pos; V20a510 q; };
 struct M20a510 { u8 pad[0x7c]; f32 x, y, z; u8 pad2[0x9c - 0x88]; f32 r0, r1; };
@@ -29,8 +29,8 @@ void func_0020a510(void* self, void* mv, void* itv, u8* buf) asm("func_0020a510"
 void func_0020a510(void* self, void* mv, void* itv, u8* buf) {
     M20a510* m = (M20a510*)mv;
     I20a510* it = (I20a510*)itv;
-    func_002fde18(it, 0, 0x60);
-    if (buf) func_002fde18(buf, 0, 0x20);
+    memset(it, 0, 0x60);
+    if (buf) memset(buf, 0, 0x20);
     V20a510 v;
     v.x = m->x;
     v.y = m->y;

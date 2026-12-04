@@ -543,10 +543,10 @@ u8* func_0014e108(void) { return D_00457580; }
 // --- 0014e118
 namespace n0014e118 {
 extern u8 D_00457580 asm("D_00457580");
-u32 func_002fde18(u32, u32, u32, u32) asm("func_002fde18");
+u32 memset(u32, u32, u32, u32) asm("memset");
 u32 func_0014e118(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014e118jjjj");
 u32 func_0014e118(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002fde18((u32)&D_00457580, 0x00000000u, 0x0009c000u, a3);
+    return memset((u32)&D_00457580, 0x00000000u, 0x0009c000u, a3);
 }
 }  // namespace n0014e118
 

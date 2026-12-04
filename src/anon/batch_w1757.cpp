@@ -28,7 +28,7 @@ extern "C" {
 extern W1757V4 D_00350990;
 void YS__OBJ__is_valid(void*);
 void YS__OBJ__make_matrix(void*);
-u32 func_001024a8(...);
+u32 TASK__kill(...);
 
 void W1757_set_pos(W1757Obj* self, const W1757Vec& v) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void W1757_set_pos(W1757Obj* self, const W1757Vec& v);  // 0x0016ace0: definition moved into src/anon/unit_00169f98.cpp

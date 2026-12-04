@@ -18,8 +18,7 @@ typedef struct { int on; int kind; int x8; int xc; } Btn;
 extern void *memcpy(void *, const void *, int);
 /* strcpy is newlib's at 0x2ff2e8; the plain name keeps gcc's builtin strcpy (strcpy(s, "") is inlined). */
 extern char *strcpy(char *, const char *);
-asm("strcpy = func_002ff2e8");
-extern void func_002fde18(void *, int, int);
+extern void memset(void *, int, int);
 extern void func_00305f18(void *, void *);
 extern int scePrintf(const char *, ...);
 extern int sceDbcCreateSocket(void *, unsigned int, unsigned int);
@@ -253,7 +252,7 @@ void func_002f6240(int n)
         e->d = 0;
         e->c = 0;
         e->x4 = 0;
-        func_002fde18(e->buf, 0xff, 0x20);
+        memset(e->buf, 0xff, 0x20);
         e++;
     }
 }

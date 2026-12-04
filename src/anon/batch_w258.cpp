@@ -38,7 +38,7 @@ s32 CmComm_GetIconMsgSize(void) asm("_ZN2Tz6CmComm14GetIconMsgSizeEv");
 u8* CmComm_CopyMessage(char*, u8*) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
 s32 MESSAGE_get_size(u8*) asm("_ZNK2YS7MESSAGE8get_sizeEv");
 void Tz__Jiminy__SetMainFrameLRMess(s32 a, s32 b);  // 0x00275f68: definition moved into src/anon/unit_002748a0.cpp
-void w_memset(void*, s32, u32) asm("_Z16wtarget_002fde18jjjj");
+void w_memset(void*, s32, u32) asm("_Z6memsetjjjj");
 u8* AREA_Alloc(u32) asm("_ZN4AREA5AllocEj");
 s32 ATTACK_CHECK_NewComboGroup(void) asm("_ZN2YS12ATTACK_CHECK13NewComboGroupEv");
 void func_001e0cb8(u8*, s32);

@@ -228,7 +228,7 @@ u32 func_002be408(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 002be428 from src/anon/batch_w1521.cpp
 namespace n002be428 {
-u32 func_001024a8(...) asm("func_001024a8");
+u32 TASK__kill(...) asm("TASK__kill");
 struct W1521Pos { s32 x, y; W1521Pos(s32 a, s32 b) : x(a), y(b) {} };
 struct W1521Col { u8 r, g, b, a; W1521Col(s32 a0, s32 a1, s32 a2, s32 a3) : r(a0), g(a1), b(a2), a(a3) {} };
 struct W1521Holder { s32 a, b; u8 sub[4]; };
@@ -238,7 +238,7 @@ extern W1521Holder* D_003617fc asm("D_003617fc");
 void worldmap__Libretto__widgetTask(void* a0) asm("worldmap__Libretto__widgetTask");
 void worldmap__Libretto__widgetTask(void* a0) {
     if (D_003617fc == 0) {
-        func_001024a8(a0);
+        TASK__kill(a0);
         return;
     }
     menu__Widget__updateAll(D_003617fc->sub);

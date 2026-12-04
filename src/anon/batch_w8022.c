@@ -9,7 +9,7 @@ extern char D_00373828[];
 s32 func_00293bc0(void);
 u32 func_001a8c10(s32, s32);
 s32 YS__MEMBER__is_fix(s32, s32);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 char* YS__MESSAGE__Sprintf(char*, char*);
 s32 func_002595e8(char*, char*);
 s32 func_00192b30(char*);

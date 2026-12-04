@@ -8,7 +8,7 @@ void func_00266df8(u32);
 void func_0028d8c0(u32, s32, u32, u32, u32, u32, s32, s32);
 void func_0028d980(u32, s32, u32, u32, u32, u32, s32, s32, s32);
 void Tz__Select__SetItem(u32, s32, u32, u32, u32, s32, s16*, s16*);
-void func_002fde18(u32, u32, u32);
+void memset(u32, u32, u32);
 u32 func_002891b8(u32, s32);
 void func_0028dcc0(u32, u32);
 void func_00139620(u32);

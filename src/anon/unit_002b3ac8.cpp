@@ -413,7 +413,7 @@ void* func_001063f0(s32, s32) asm("func_001063f0");
 void Tz__ScrollBar__ctor(void*) asm("Tz__ScrollBar__ctor");
 void func_0028d140(void*) asm("func_0028d140");
 void func_0031a838(void*) asm("func_0031a838");
-void* func_002fde18(void*, s32, s32) asm("func_002fde18");
+void* memset(void*, s32, s32) asm("memset");
 struct List { u8 pad[56];
     List(s32 a, s32 b) { func_002889f0(this, a, b); }
     static void* operator new(unsigned int n) { return Tz__Select__Alloc(n); } };
@@ -482,8 +482,8 @@ void Tz__CmSLBase__Init(void)
     D_0035f6c0 = (s32)new Obj460;
     D_0035f6c4 = func_001063f0(512, func_00103570());
     D_0035f6c8 = func_001063f0(512, func_00103570());
-    func_002fde18(D_0035f6c4, 0, 512);
-    func_002fde18(D_0035f6c8, 0, 512);
+    memset(D_0035f6c4, 0, 512);
+    memset(D_0035f6c8, 0, 512);
     D_0035f3d4 = 30045;
 }
 }  // namespace n002b4440

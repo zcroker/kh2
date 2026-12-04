@@ -19,6 +19,11 @@
 #include "../tozawa/sub_menu.hpp"
 #include "../tozawa/smenu_he.hpp"
 #include "../tozawa/smenu_heco.hpp"
+// SOUND functions the MenuSound methods call (once misnamed as MenuSound members).
+u32 SOUND__createSe() asm("SOUND__createSe");
+u32 SOUND__isPlaySe(...) asm("SOUND__isPlaySe");
+void SOUND__destroySe(...) asm("SOUND__destroySe");
+u32 SOUND__popState10() asm("SOUND__popState10");
 
 // 00242478 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00242478 {
@@ -90,8 +95,8 @@ namespace n00242590 {
 u8* func_001058e8(void) asm("func_001058e8");
 s32 Tz__Munny__isEnough(u32) asm("_Z19Tz__Munny__isEnoughjjjjjjjj");
 /*TARGET 00242590*/
-u32 func_00242590(u32 n) asm("_Z13func_00242590jjjjjjjj");
-u32 func_00242590(u32 n) {
+u32 Tz__Munny__Sub(u32 n) asm("_Z14Tz__Munny__Subjjjjjjjj");
+u32 Tz__Munny__Sub(u32 n) {
     Tz__Munny__isEnough(n);
     *(u32*)(func_001058e8() + 9280) -= n;
     return *(u32*)(func_001058e8() + 9280);
@@ -144,7 +149,7 @@ void MenuSound::PlaySEDirect(s32 se) { SOUND_systemSePlay(se, 0); }
 namespace Tz { // method 00242678
 extern u32 D_0035ecd4 asm("D_0035ecd4");
 /*TARGET 00242678*/
-void MenuSound::PlayBgSE(s32) { D_0035ecd4 = GetBgSeHandle(); }
+void MenuSound::PlayBgSE(s32) { D_0035ecd4 = SOUND__createSe(); }
 }  // Tz
 
 // 002426a0 (was src/tozawa/menu_sound.cpp)
@@ -160,9 +165,9 @@ void MenuSound::StopBgSE(u32 which) {
             goto clear;
         }
     }
-    v0 = isBgSePlaying(s16);
+    v0 = SOUND__isPlaySe(s16);
     if (v0 != 0) {
-        StopBgSeHandle(s16, 0);
+        SOUND__destroySe(s16, 0);
     }
 clear:
     D_0035ecd4 = 0;
@@ -184,7 +189,7 @@ u32 MenuSound::GetSeId(s32 se) {
 // 00242740 (was src/anon/batch_w1589_g.cpp)
 namespace n00242740 {
 s32 func_00197920(void) asm("func_00197920");
-void func_002ba978(s32) asm("func_002ba978");
+void SOUND__pushState10(s32) asm("SOUND__pushState10");
 s32 func_002ef7b8(void) asm("func_002ef7b8");
 void func_002bd680(void) asm("func_002bd680");
 /*TARGET 00242740*/
@@ -194,7 +199,7 @@ void Tz__MenuSound__SetPause(s32 a)
     if (a < 0) {
         a = func_00197920() ? 1 : 2;
     }
-    func_002ba978(a);
+    SOUND__pushState10(a);
     if (func_002ef7b8()) func_002bd680();
 }
 }  // namespace n00242740
@@ -207,7 +212,7 @@ u32 MenuSound::ResetPause() {
     if (r2 != 0u) {
         r2 = ResetPauseImpl();
     }
-    return ResetVoiceState();
+    return SOUND__popState10();
 }
 }  // Tz
 
@@ -274,7 +279,7 @@ u32 MenuSound::isBeep(s32 which) {
 namespace n00242880 {
 struct Flags { u16 a; u16 b; u32 f0 : 1; u32 f1 : 2; u32 f3 : 1; u32 f4 : 1; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 f8 : 1; u32 f9 : 2; };
 u8* func_001058e8(void) asm("func_001058e8");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 extern u8 D_0035ecd8[] asm("D_0035ecd8");
 /*TARGET 00242880*/
 void Tz__Config__Init(void) asm("Tz__Config__Init");
@@ -291,7 +296,7 @@ void Tz__Config__Init(void) {
     p->f7 = 0;
     p->f8 = 0;
     p->f9 = 2;
-    func_002fde18(D_0035ecd8, 0, 4);
+    memset(D_0035ecd8, 0, 4);
 }
 }  // namespace n00242880
 
@@ -913,7 +918,7 @@ void func_00288f48(s32, s32, s32, s32, s32) asm("func_00288f48");
 void Tz__SmHelpMsg__SmHelpMsg(s32) asm("Tz__SmHelpMsg__SmHelpMsg");
 s32 func_00103570(void) asm("func_00103570");
 s32 func_001063f0(s32, s32) asm("func_001063f0");
-void func_002fde18(s32, s32, s32) asm("func_002fde18");
+void memset(s32, s32, s32) asm("memset");
 void func_00239700(void*) asm("func_00239700");
 void func_0031a838(void*) asm("func_0031a838");
 void Tz__MenuCursor__SetPri(s32, s32) asm("Tz__MenuCursor__SetPri");
@@ -971,7 +976,7 @@ void Tz__HEFT__Init(void) {
     }
     v = func_001063f0(0x20, func_00103570());
     D_0035ed10 = v;
-    func_002fde18(v, 0, 0x20);
+    memset(v, 0, 0x20);
     {
         register Holder* hh asm("$15") = D_00347f80;
         Alloc* al = hh->al;
@@ -1802,7 +1807,7 @@ s32 func_001a6d08(u32) asm("func_001a6d08");
 void func_0028d980(...) asm("func_0028d980");
 void func_00139620(U10_CurObj*) asm("func_00139620");
 void func_001395f8(U10_CurObj*) asm("func_001395f8");
-void func_002fde18(void*, s32, u32) asm("func_002fde18");
+void memset(void*, s32, u32) asm("memset");
 void Tz__HEFT__UpdateScore(void) asm("Tz__HEFT__UpdateScore");
 static inline void U10_w80_cur_setflag(U10_CurSub* s, u32 f) { s->f184 |= f; }
 /*TARGET 00244a60*/
@@ -1815,7 +1820,7 @@ void func_00244a60(void) {
     U10_D_0035ed00->f432 = 2;
     U10_D_0035ed00->f405 = 1;
     U10_w80_cur_setflag(&U10_D_0035ed00->sub, 8);
-    func_002fde18(U10_D_0035ed10, 0, 32);
+    memset(U10_D_0035ed10, 0, 32);
     U10_D_0035ed00->f408 = U10_D_0035ed10;
     Tz__HEFT__UpdateScore();
 }
@@ -1827,7 +1832,7 @@ s32 func_00139d78(u32) asm("func_00139d78");
 extern u32 D_0035ed00 asm("D_0035ed00");
 extern u8* D_0035ed10 asm("D_0035ed10");
 extern u32 D_0035ece8 asm("D_0035ece8");
-void func_002fde18(void*, s32, u32) asm("func_002fde18");
+void memset(void*, s32, u32) asm("memset");
 u32 func_002891e8(u32) asm("func_002891e8");
 s32 func_00244ee8(u32) asm("func_00244ee8");
 void func_00139858(s32) asm("func_00139858");
@@ -1848,7 +1853,7 @@ void Tz__HEFT__UpdateScore(void) {
     u8* buf;
     u8* p;
     if (func_00139d78(D_0035ed00) == 0) return;
-    func_002fde18(D_0035ed10, 0, 32);
+    memset(D_0035ed10, 0, 32);
     if (func_00244ee8(func_002891e8(D_0035ece8)) == 0) func_001398d0(100);
     else func_00139858(100);
     buf = D_0035ed10;
@@ -2001,7 +2006,7 @@ void Tz__SmHelpMsg__SmHelpMsg(s32) asm("Tz__SmHelpMsg__SmHelpMsg");
 s32 func_00103570(void) asm("func_00103570");
 s32 func_001063c0(s32, s32) asm("func_001063c0");
 void Tz__JmDic__Init(s32) asm("Tz__JmDic__Init");
-void func_002fde18(s32, s32, s32) asm("func_002fde18");
+void memset(s32, s32, s32) asm("memset");
 void func_00239700(void*) asm("func_00239700");
 s32* func_00103eb0(void) asm("func_00103eb0");
 void TASK_MANAGER__create_thread(s32, s32, s32, void*, s32) asm("TASK_MANAGER__create_thread");
@@ -2032,7 +2037,7 @@ void Tz__HECO__Init(void) {
     Tz__JmDic__Init(v);
     D_0035ed40 = v;
     v += 0x3948;
-    func_002fde18(v, 0, 4);
+    memset(v, 0, 4);
     {
         Alloc* al = D_00347f80->al;
         s32* p = (s32*)(*al->vt)(al, 0x664, 0);
@@ -3015,7 +3020,7 @@ extern void* D_0035ed20 asm("D_0035ed20");
 extern s32 D_0035ed28 asm("D_0035ed28");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s16 D_00371cc8[] asm("D_00371cc8");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 s32 func_00246968(s32) asm("func_00246968");
 void* func_002891b8(void*, s32) asm("func_002891b8");
 s32 func_002891e8(void*) asm("func_002891e8");
@@ -3045,9 +3050,9 @@ void Tz__HECO__CleateSelInfo(void) {
 
     i = 0;
     j = 0;
-    func_002fde18(&D_0035ed40.p->r[0], 0, 128);
-    func_002fde18(&D_0035ed40.p->r[4], 0, 128);
-    func_002fde18(&D_0035ed40.p->r[8], 0, 32);
+    memset(&D_0035ed40.p->r[0], 0, 128);
+    memset(&D_0035ed40.p->r[4], 0, 128);
+    memset(&D_0035ed40.p->r[8], 0, 32);
     a = D_0035f3d4 + 1;
     b = D_0035f3d4 + 2;
     for (; i < 4; i++) {

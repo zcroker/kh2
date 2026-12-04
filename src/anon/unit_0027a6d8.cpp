@@ -517,7 +517,7 @@ void func_00139570(u8*) asm("func_00139570");
 void func_00139580(u8*) asm("func_00139580");
 void func_00139d78(u8*) asm("func_00139d78");
 s32 YS__MESSAGE__Sprintf(u8*, u32*, ...) asm("YS__MESSAGE__Sprintf");
-void YI__SEQUENCE__SetScaleX(f32, u8*) asm("YI__SEQUENCE__SetScaleX");
+void YI__SEQUENCE__SetScaleY(f32, u8*) asm("YI__SEQUENCE__SetScaleY");
 void func_0023aa58(u8*) asm("func_0023aa58");
 s32 func_002570a0(s32) asm("func_002570a0");
 u8* func_00257770(void) asm("func_00257770");
@@ -574,11 +574,11 @@ void Tz__CmAbility__UpdateGauge(s32 arg0) {
     f32 f = r1;
     u8* p1 = w + 0xb51c;
     if (!(r2 <= r1)) f = r2;
-    YI__SEQUENCE__SetScaleX(f, p1);
+    YI__SEQUENCE__SetScaleY(f, p1);
     f32 g = r1;
     u8* p2 = w + 0xb6d0;
     if (!(r1 < r2)) g = r2;
-    YI__SEQUENCE__SetScaleX(g, p2);
+    YI__SEQUENCE__SetScaleY(g, p2);
 }
 }  // namespace n0027b248
 
@@ -681,7 +681,7 @@ typedef signed char s8;
 typedef signed int s32;
 s32 func_00257770(void) asm("_ZN2Tz5CmTop13GetListBufferEv");
 s32 func_00287bc0(void) asm("_ZN2Tz8MenuBase7GetModeEv");
-void func_002fde18(s32, s32, s32) asm("_Z16wtarget_002fde18jjjj");
+void memset(s32, s32, s32) asm("_Z6memsetjjjj");
 s32 func_0028b040(s32) asm("_ZN2Tz8JmReport7GetDataEj");
 s32 func_002570a0(s32) asm("_ZN2Tz5CmTop12GetSelectPosEi");
 void func_0027aed8(s32, s32 *, s32 *) asm("func_0027aed8");
@@ -729,7 +729,7 @@ void Tz__CmAbility__UpdateHelpMess(void)
   s32 s5;
   s32 s1;
   s32 s0;
-  func_002fde18(buf, 0, 0xC0);
+  memset(buf, 0, 0xC0);
   if (mode == 15)
   {
     func_0027aed8(func_0028b040(D_0035f01c), &r0, &r1);

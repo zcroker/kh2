@@ -600,7 +600,7 @@ struct Obj26b { u8 p0[0x12]; u8 n; u8 p13[0x34 - 0x13]; u16 x[8]; u16 y[8]; };
 extern s32 D_0035f010 asm("D_0035f010");
 s32 func_00257070(s32) asm("func_00257070");
 u8* func_00281180(s32, s32) asm("func_00281180");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 u16* func_001a8110(u16*) asm("func_001a8110");
 /*TARGET 0026b5a0*/
 // Sorts the object's (x, y) id pairs by the order in which the ids appear in
@@ -621,7 +621,7 @@ void Tz__CmEquip__SortItem(s32 arg)
     v = func_00257070(arg < 0 ? 1 : arg);
     o = *(Obj26b**)(func_00281180(D_0035f010, v) + 0x244);
     u8 n = o->n;
-    func_002fde18(e, 0, sizeof(e));
+    memset(e, 0, sizeof(e));
     for (i = 0; i < n; i++) {
         Ent26b* p = &e[i];
         p->a = o->x[i];
@@ -782,7 +782,7 @@ namespace n0026bab8 {
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef void (*DtorFn)(void *);
-void func_00106420(void *) asm("_ZN2Tz12LoadDataFreeEz");
+void func_00106420(void *) asm("_ZdlPv");
 void func_00239870(void *) asm("_ZN2YI8SEQUENCED1Ev");
 extern u8 D_0035f0f0 asm("D_0035f0f0");
 extern u32 D_0035f0f8 asm("D_0035f0f8");

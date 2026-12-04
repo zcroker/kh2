@@ -45,7 +45,7 @@ Vec* YS__OBJ__get_pos(s32);
 s32 YS__OBJ__is_stop(s32);
 void SOUND__setPosSe(void*, Vec*);
 void SOUND__setVolume0(void*, Vec*);
-s32 func_002bc420(void*);
+s32 SOUND__isPlaySe(void*);
 // 00180b98: moved to src/anon/unit_00180408.cpp
 }
 }

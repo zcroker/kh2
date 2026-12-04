@@ -28,7 +28,7 @@ void func_00266df8(u32) asm("func_00266df8");
 void func_0028d8c0(u32, s32, u32, u32, u32, u32, s32, s32) asm("func_0028d8c0");
 void func_0028d980(u32, s32, u32, u32, u32, u32, s32, s32, s32) asm("func_0028d980");
 void Tz__Select__SetItem(u32, s32, u32, u32, u32, s32, s16*, s16*) asm("Tz__Select__SetItem");
-void func_002fde18(u32, u32, u32) asm("func_002fde18");
+void memset(u32, u32, u32) asm("memset");
 u32 func_002891b8(u32, s32) asm("func_002891b8");
 void func_0028dcc0(u32, u32) asm("func_0028dcc0");
 void func_00139620(u32) asm("func_00139620");
@@ -77,7 +77,7 @@ void Tz__CmStat__SetupHelp(void) {
     curId = top + 1;
     fadeId = top + 2;
     *(u8*)(D_0035f0e4 + 0x20) = 0;
-    func_002fde18(D_0035f0e4 + 0x524, 0, 0x280);
+    memset(D_0035f0e4 + 0x524, 0, 0x280);
     col = D_00373502;
     for (i = 0; i < 2; i++) {
         u32 sel = i ? D_0035f020 : D_0035f01c;

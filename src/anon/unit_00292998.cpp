@@ -12,11 +12,11 @@ extern s16 D_0035f4e0 asm("D_0035f4e0");
 extern GS D_0035f4d8 asm("D_0035f4d8");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
 extern GP D_0035f4d4 asm("D_0035f4d4");
-void func_002fde18(void*, s32, u32) asm("func_002fde18");
+void memset(void*, s32, u32) asm("memset");
 void func_00292998(void) asm("func_00292998");
 void func_00292998(void) {
     D_0035f4e0 = 0;
-    func_002fde18(D_0035f4dc, 0, D_0035f4bc * 4);
+    memset(D_0035f4dc, 0, D_0035f4bc * 4);
     s16 k = D_0035f4dc[D_0035f4e0 * 2 + 1];
     D_0035f4d8.v = k;
     if (D_0035f4e2) {
@@ -30,7 +30,7 @@ void func_00292998(void) {
 
 // 00292a58 (from src/anon/batch_w14.cpp)
 namespace n00292a58 {
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 void func_00292998(void) asm("func_00292998");
 extern u16 D_0035f4d8 asm("D_0035f4d8");
 extern void* D_0035f4d4 asm("D_0035f4d4");
@@ -40,7 +40,7 @@ extern s32 D_0035f4bc asm("D_0035f4bc");
 void func_00292a58(void) asm("func_00292a58");
 void func_00292a58(void) {
     D_0035f4d8 = 0;
-    func_002fde18(D_0035f4d4, 0, D_0035f4bc << 4);
+    memset(D_0035f4d4, 0, D_0035f4bc << 4);
     func_00292998();
 }
 }  // namespace n00292a58

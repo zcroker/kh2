@@ -4,7 +4,6 @@
 #include "local.h"
 asm("__swrite = func_00304e48");
 asm("__sclose = func_00304f30");
-asm("memset = func_002fde18");
 #define NDYNAMIC 4
 #define ENOMEM 12
 int __sread(void *, char *, int);

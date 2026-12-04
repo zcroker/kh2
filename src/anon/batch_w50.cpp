@@ -141,12 +141,12 @@ extern u8 D_00352878[];
 extern F8 D_003590f0;
 extern f32 D_00359a20[];
 double fptodp(f32);  // float_to_double
-void func_002fdfc8(const char*, u32, double, double, double, double);  // device_vprintf_va
+void printf(const char*, u32, double, double, double, double);  // device_vprintf_va
 extern const char D_00370c68[];
 void YS__OBJENTRY__ReadRequest(u32, s32, s32);
 u8* func_00227d10(u32);
 u8* func_001058e8(void);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 extern u8 D_0035ecd8[];
 u32 Tz__Select__Alloc(s32);
 s32 func_002954e0(s32);

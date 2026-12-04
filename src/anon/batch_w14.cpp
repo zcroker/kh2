@@ -37,7 +37,7 @@ void sa__MUSICAL_GAUGE4__update(void*);
 void sceGsExecLoadImage(void*, void*);
 void func_0023c300(void*);
 u8* func_001058e8(void);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 void Tz__Config__Init(void);
 void func_0023d410(void);
 void Tz__CmTop__ResetCurPos(void);

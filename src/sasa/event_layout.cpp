@@ -44,7 +44,7 @@ s32 ryj__PAX__each_group(W291W22*, s32, s32);
 s32 func_00227ca8(void*);
 void func_00144490(Seg*, f32, f32, f32, f32, f32, f32);
 void YS__CROWD_N_MU060__MakeBow(Seg*);
-void func_001024a8(void*);
+void TASK__kill(void*);
 void func_001991a8(s32, s32);
 void sa__MUSICAL__result(s32);
 u32 sa__EVENT__getEventPriority(void);
@@ -174,7 +174,7 @@ void sa__mu060Task(u8* p) {
     YS__CROWD_N_MU060__MakeBow(&s);
     *(f32*)&((EvTask*)p)->work -= 375.0f;
     *(f32*)&((EvTask*)p)->field_4 -= D_00349e10;
-    if (*(f32*)&((EvTask*)p)->field_4 < z) func_001024a8(p);
+    if (*(f32*)&((EvTask*)p)->field_4 < z) TASK__kill(p);
 }
 
 void sa__EVENT__callTag(s32 a) {
@@ -251,7 +251,7 @@ void sa__EVENT__vibTask(u8* a0) {
         p->vtbl[1](p);
     }
     t->work.p = 0;
-    func_001024a8(a0);
+    TASK__kill(a0);
 }
 
 void sa__EVENT__vibTaskFinalizer(u8* a0) {
@@ -352,7 +352,7 @@ void YS__OBJ__Show(s32);
 }
 
 void sa__shakeTask(u8* a) {
-    if (!dk__Shake__exec(&D_01dad990)) func_001024a8(a);
+    if (!dk__Shake__exec(&D_01dad990)) TASK__kill(a);
 }
 
 void sa__EVENT__set_bin_shake(s16* p) {
@@ -373,7 +373,7 @@ void sa__EVENT__blackFogTask(u8* a0) {
     dk__MapColor__setFogFar(*s);
     func_00106420(s);
     t->work.p = 0;
-    func_001024a8(a0);
+    TASK__kill(a0);
     return;
 done:
     dk__MapColor__setFogFar(*s);

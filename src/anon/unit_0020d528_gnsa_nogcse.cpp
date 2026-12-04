@@ -1,4 +1,4 @@
-// 0020d528 pppSnoMdlDttNormDraw: GS packet builder around two hand-written VU0 blocks.
+// 0020d528 pppSnoMdlDttNormDrawPacket: GS packet builder around two hand-written VU0 blocks.
 // Flags: -G0 -g -fno-strict-aliasing -fno-gcse (file name suffix _gnsa_nogcse).
 // less-asm: the VU0 code is inline asm and hard-codes the packet pointer in $4, so pkt is pinned to $4.
 // Notes: pkt points at 224-byte packet halves, so "pkt++" is a single in-place addiu on the pinned register
@@ -59,7 +59,7 @@ struct Scr {
 struct B8 { u8 v; };
 union U8 { u8 u; s8 s; };
 struct Pk { u64 d[28]; };
-void pppSnoMdlDttNormDraw(Pm* pm, u8 flag)
+void pppSnoMdlDttNormDrawPacket(Pm* pm, u8 flag)
 {
     register Pk* pkt asm("$4");
     PmHdr*  hdrs;

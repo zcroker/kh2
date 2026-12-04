@@ -404,7 +404,7 @@ void kn__Camera__getReference(void*, V4*) asm("kn__Camera__getReference");
 s32 YS__OBJ__is_valid(u8*) asm("YS__OBJ__is_valid");
 // list_contains_ptr
 void kn__Camera__lookAt_2(void*, V4*, V4*) asm("kn__Camera__lookAt_2");
-void func_001024a8(void*) asm("func_001024a8");
+void TASK__kill(void*) asm("TASK__kill");
 /*TARGET 00232150*/
 void sa__EVENT__playerOffsetCameraTask(void* self) asm("sa__EVENT__playerOffsetCameraTask");
 void sa__EVENT__playerOffsetCameraTask(void* self) {
@@ -424,9 +424,9 @@ void sa__EVENT__playerOffsetCameraTask(void* self) {
                 b.w = 1.0f;
                 b = o->u.p->m * b;
                 kn__Camera__lookAt_2(c, &a, &b);
-            } else func_001024a8(self);
-        } else func_001024a8(self);
-    } else func_001024a8(self);
+            } else TASK__kill(self);
+        } else TASK__kill(self);
+    } else TASK__kill(self);
 }
 }  // namespace n00232150
 
@@ -498,7 +498,7 @@ struct W1816O { s32 a; s32 b; s32 c; s32 d; s32 e; u8 pad[28]; char name[16]; };
 extern W1816M* D_0035de4c asm("D_0035de4c");
 void sa__EVENT__set_audio_data(void) asm("sa__EVENT__set_audio_data");
 W1816O* sa__EVENT__get_free_read_wk(void) asm("sa__EVENT__get_free_read_wk");
-void func_002feee8(char*, const char*) asm("func_002feee8");
+void strcat(char*, const char*) asm("strcat");
 /*TARGET 00232398*/
 void func_00232398(W1816M* m) asm("func_00232398");
 void func_00232398(W1816M* m) {
@@ -510,7 +510,7 @@ void func_00232398(W1816M* m) {
         W1816O* o = sa__EVENT__get_free_read_wk();
         o->a = 3; o->b = 1; o->d = -1; o->e = -1;
         o->name[0] = 0;
-        func_002feee8(o->name, m->e[i].name);
+        strcat(o->name, m->e[i].name);
         m->e[i].p = o;
     }
 }
@@ -524,7 +524,7 @@ extern char D_003712d8[] asm("D_003712d8");
 extern char D_003712e8[] asm("D_003712e8");
 u32 func_00232348(char*) asm("func_00232348");
 void sprintf(char*, char*, u32) asm("sprintf");
-void func_002feee8(char*, char*) asm("func_002feee8");
+void strcat(char*, char*) asm("strcat");
 void strlen(char*) asm("strlen");
 /*TARGET 00232498*/
 // strlen
@@ -534,8 +534,8 @@ char* sa__EVENT__getAudioFileName(char* name) {
     D_01dadbb0[0] = 0;
     u32 v = func_00232348(name);
     sprintf(D_01dadbb0, D_003712d8, v);
-    func_002feee8(D_01dadbb0, name);
-    func_002feee8(D_01dadbb0, D_003712e8);
+    strcat(D_01dadbb0, name);
+    strcat(D_01dadbb0, D_003712e8);
     strlen(D_01dadbb0);  // strlen
     return D_01dadbb0;
 }
@@ -553,7 +553,7 @@ struct Obj232 {
 };
 Obj232* sa__EVENT__get_read_wk_by_name(void*, s32) asm("sa__EVENT__get_read_wk_by_name");
 char* sa__EVENT__getAudioFileName(void*) asm("sa__EVENT__getAudioFileName");
-char* func_002ff2e8(char*, const char*) asm("func_002ff2e8");
+char* strcpy(char*, const char*) asm("strcpy");
 u32 func_00227870(char*, void*, void*) asm("func_00227870");
 void func_00226030(void) asm("func_00226030");
 void YS__FILE__ReadBack(char*, u32, void*, void*) asm("YS__FILE__ReadBack");
@@ -561,7 +561,7 @@ void YS__FILE__ReadBack(char*, u32, void*, void*) asm("YS__FILE__ReadBack");
 void sa__EVENT__audio_read_set(void* a0, void* a1) asm("sa__EVENT__audio_read_set");
 void sa__EVENT__audio_read_set(void* a0, void* a1) {
     Obj232* s = sa__EVENT__get_read_wk_by_name(a0, 3);
-    func_002ff2e8(s->name, sa__EVENT__getAudioFileName(a0));
+    strcpy(s->name, sa__EVENT__getAudioFileName(a0));
     s->id = func_00227870(s->name, s, a1);
     YS__FILE__ReadBack(s->name, s->id, (void*)func_00226030, s);
 }
@@ -856,7 +856,7 @@ s32 func_00227ca8(void*) asm("func_00227ca8");
 s32 sa__EVENT__isJumpMode(s16) asm("sa__EVENT__isJumpMode");
 // flag_query_by_index
 u32 func_002bc238(s32) asm("func_002bc238");
-void func_002bc358(u32, s32) asm("func_002bc358");
+void SOUND__destroySe(u32, s32) asm("SOUND__destroySe");
 extern s32 D_0035e35c asm("D_0035e35c");
 extern u32 D_0035db60[] asm("D_0035db60");
 struct W78Snd2 { s16 x0, x2, slot, kind; u8 name[4]; s16 id; };
@@ -873,7 +873,7 @@ void sa__EVENT__set_se_seq(W78Snd2* o) {
     } else {
         if (sa__EVENT__isJumpMode(o->id)) return;
         u32 h = D_0035db60[o->slot];
-        func_002bc358(h, 240);
+        SOUND__destroySe(h, 240);
     }
 }
 }  // namespace n00232c88

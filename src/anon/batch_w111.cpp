@@ -36,7 +36,7 @@ void MENU__ClearMapJump(void);  // clear_hook_ptr
 void func_00103e78(void);
 void PROC__start(void*);
 void pad_lock_all(void);
-void func_001024a8(void*);
+void TASK__kill(void*);
 extern s32 D_0032ba24;
 extern s32 D_0032b984;
 extern s32 D_0032b9bc;

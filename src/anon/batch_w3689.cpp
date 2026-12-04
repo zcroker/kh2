@@ -56,7 +56,7 @@ static inline __attribute__((always_inline)) void gsInit14d() {
 extern "C" {
 s32 func_00103570();
 void* func_001063c0(s32, s32);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 void func_00239700(void*);
 struct Heap2a4c;
 struct Heap2a4cVt { void* (*alloc)(Heap2a4c*, s32, s32); };

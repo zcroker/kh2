@@ -244,7 +244,7 @@ u32 __gthread_get_ee_key_value(void);  // get_367918
 s32* __gthread_get_ee_key_use(void);  // get_data_369928
 s32 func_003060f0(void);  // ee_intr_disabled
 s32 func_00305510(void);
-void func_002fd408(void*);
+void free(void*);
 extern s32 D_01e4c7a0;
 void get_globals_dtor(void* p);  // 0x003168d8: definition moved into src/libsupc++/eh_globals.cpp
 
@@ -319,7 +319,7 @@ extern s16 D_0035f4e0;
 extern GS D_0035f4d8;
 extern u8 D_0035f4e2;
 extern GP D_0035f4d4;
-void func_002fde18(void*, s32, u32);
+void memset(void*, s32, u32);
 void func_00292998(void);  // 00292998: moved to src/anon/unit_00292998.cpp
 
 s32 YS__OBJ__is_exist(u32);
@@ -360,7 +360,7 @@ struct G3 { void* a; s32 b, c; };
 extern G3 D_0035db50;
 extern u32 D_0035db18;
 extern char D_01dad918[];
-void func_002ff2e8(char*, const char*);
+void strcpy(char*, const char*);
 void func_00224cf0(u32);
 void func_00227130(u8* p);  // 0x00227130: definition moved into src/anon/unit_00224780.cpp
 

@@ -19,13 +19,13 @@ extern char D_0036ee80[];
 extern char D_0036ee98[];
 extern char D_0036eaa0[];
 extern char D_0036ed10[];
-void func_002fdfc8(const char*, ...);
+void printf(const char*, ...);
 void ryj_assert_fail_msg(const char*, const char*, s32, const char*);
 void func_001e5970(VCache*);
 static inline void ryj001e5a00(const char* e, const char* f, u32 l)
 {
-    func_002fdfc8(D_0036e978, e);
-    func_002fdfc8(D_0036e998, f, l);
+    printf(D_0036e978, e);
+    printf(D_0036e998, f, l);
     asm volatile("break"); /* assert trap: hand-written break */
 }
 #define ASSERT(c, s, line) if (!(c)) ryj001e5a00(s, D_0036e9d0, line)

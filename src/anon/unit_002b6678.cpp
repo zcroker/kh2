@@ -29,12 +29,12 @@ extern "C" {
 s32 ssl_find_free_command_slot(void);
 void FlushCache(s32);
 s32 sceSifDmaStat(s32);
-void func_002fdfc8(const char*, ...);
+void printf(const char*, ...);
 s32 sceSifBindRpc(void*, u32, s32);
 s32 sceSifCallRpc(void*, u32, u32, void*, s32, void*, s32, void*, void*);
 }
 u32 sceSifSetDma(void*, s32) asm("sifcmd_set_dma");
-void w_002fde18(void*, u32, u32) asm("_Z16wtarget_002fde18jjjj");
+void w_002fde18(void*, u32, u32) asm("_Z6memsetjjjj");
 struct DmaT { void* src; void* dst; s32 size; s32 attr; };
 extern DmaT D_0035f6e0[] asm("D_0035f6e0");
 extern s32 D_01e22080[] asm("D_01e22080");
@@ -69,8 +69,8 @@ s32 ssl_send_command(s32 n, ...) {
     for (;;) {
         r = sceSifSetDma(&D_0035f6e0[id], 1);
         if (r == 0) {
-            func_002fdfc8("\x1b[44m%06d:\x1b[0m", D_0032b920);
-            func_002fdfc8("PlayList dma error = %d\n", r);
+            printf("\x1b[44m%06d:\x1b[0m", D_0032b920);
+            printf("PlayList dma error = %d\n", r);
             continue;
         }
         break;
@@ -89,8 +89,8 @@ s32 SslInit(u32 a0) {
     w_002fde18(&D_01e21f40, 0, 256);
     while (1) {
         if (sceSifBindRpc(&D_01e22040, 17, 0) < 0) {
-            func_002fdfc8("\x1b[44m%06d:\x1b[0m", D_0032b920);
-            func_002fdfc8("SslInit Bind Error\n");
+            printf("\x1b[44m%06d:\x1b[0m", D_0032b920);
+            printf("SslInit Bind Error\n");
             return -1;
         }
         if (D_01e22040.serve != 0) break;
@@ -166,7 +166,7 @@ void* func_002b6c04(void* a) { return ssl_send_command(2, 10, a); }
 // cannot move into the jal delay slot: here the address goes straight into $4 and a label on the call keeps gas from
 // filling the slot.
 namespace n002b6c44 {
-extern "C" void func_002fdfc8(const char*, ...);
+extern "C" void printf(const char*, ...);
 extern s32 D_0032b920 asm("D_0032b920");
 s32 ssl_send_command(s32, ...) asm("ssl_send_command");
 void func_002b6550(char*, s32) asm("func_002b6550");
@@ -178,11 +178,11 @@ struct Hd { char a; char b; };
 #define DATA_ERROR(msg, s) \
     { \
         register char* gp asm("$28"); \
-        func_002fdfc8("\x1b[44m%06d:\x1b[0m", D_0032b920); \
-        func_002fdfc8(msg); \
-        { register char* p asm("$4"); p = gp - 7480; red: func_002fdfc8(p); } \
+        printf("\x1b[44m%06d:\x1b[0m", D_0032b920); \
+        printf(msg); \
+        { register char* p asm("$4"); p = gp - 7480; red: printf(p); } \
         func_002b6550((char*)(s), 8); \
-        { register char* p asm("$4"); p = gp - 7472; reset: func_002fdfc8(p); } \
+        { register char* p asm("$4"); p = gp - 7472; reset: printf(p); } \
     }
 
 s32 ssl_wave_transfer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17ssl_wave_transferjjjj");

@@ -185,22 +185,22 @@ void ItemInfo::SetPartyInfo(PartyInfo* v) {
 
 // 00281f48 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00281f48 {
-u32 func_002fde18(u32, u32, u32, u32) asm("_Z13func_002fde18jjjj");
+u32 memset(u32, u32, u32, u32) asm("_Z6memsetjjjj");
 /*TARGET 00281f48*/
 u32 Tz__ItemInfo__SetItemInfo(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Tz__ItemInfo__SetItemInfojjjj");
 u32 Tz__ItemInfo__SetItemInfo(u32 a0, u32 a1, u32 a2, u32 a3) {  // memset_1920
     *(u32*)((u32)(a0) + 0u) = (u32)(0x00000000u);
-    return func_002fde18(((u32)(a0) + 4u), 0x00000000u, 0x00000780u, a3);
+    return memset(((u32)(a0) + 4u), 0x00000000u, 0x00000780u, a3);
 }
 }  // namespace n00281f48
 
 // 00281f70 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00281f70 {
-u32 func_002fde18(u32, u32, u32, u32) asm("_Z13func_002fde18jjjj");
+u32 memset(u32, u32, u32, u32) asm("_Z6memsetjjjj");
 /*TARGET 00281f70*/
 u32 func_00281f70(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00281f70jjjj");
 u32 func_00281f70(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002fde18(((u32)(a0) + 1540u), 0x00000000u, 0x00000a00u, a3);
+    return memset(((u32)(a0) + 1540u), 0x00000000u, 0x00000a00u, a3);
 }
 }  // namespace n00281f70
 
@@ -208,7 +208,7 @@ u32 func_00281f70(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00281f90 {
 // 0x002594b8: definition moved into src/anon/unit_002588e8.cpp
 
-void* memset_(void*, int, u32) asm("func_002fde18");
+void* memset_(void*, int, u32) asm("memset");
 /*TARGET 00281f90*/
 void Tz__ItemInfo__ItemInfo(u8* p) asm("Tz__ItemInfo__ItemInfo");
 void Tz__ItemInfo__ItemInfo(u8* p) {

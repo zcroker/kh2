@@ -166,7 +166,7 @@ extern u32 D_01d5bb08;
 extern u8 D_00352af0;
 void func_001dced0(void);  // 0x001dced0: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_002bc358(s32, s32);
+void SOUND__destroySe(s32, s32);
 void func_001dee10(u8*);
 void func_001de978(u8*);
 void ryj__PAX__watch(u8* p);  // 0x001e0058: definition moved into src/anon/unit_001deb58.cpp
@@ -185,7 +185,7 @@ struct Ent40 { u32 flags; u32 pad; u8 name[32]; };
 struct Tbl40 { s32 n; s32 cur; Ent40 e[1]; };
 extern union { Tbl40* p; s32 i; } D_0035ec98;
 extern union { u32 v; u8 c; } D_0035ec88;
-void func_002ff2e8(u32, void*);
+void strcpy(u32, void*);
 s32 func_00241358(void);  // 0x00241358: definition moved into src/anon/unit_0023f5b8.cpp
 
 // Tz::PauseTaskIsDone
@@ -210,7 +210,7 @@ void SE_BANK__clearGumi(void*);
 void func_002b9b78(void);
 void func_002ba390(void);
 void func_002bc798(void);
-void func_002ba9c0(void);
+void SOUND__popState10(void);
 void SOUND__destroySeBank(s32);
 void func_002baa60(void);
 void SOUND__destroyIopVoiceBank(s32);

@@ -288,7 +288,7 @@ void func_0028d980(u8*, s32, s32, s32, u32, s32, s32, s32, s32);
 void func_00139620(u8*);
 void func_001395f8(u8*);
 u32 func_00192048(s32);
-void wt82(u8*, u32, u32) asm("_Z16wtarget_002fde18jjjj");
+void wt82(u8*, u32, u32) asm("_Z6memsetjjjj");
 
 // Looks up entry idx of the current table (mode 2 = active slot) and returns its item record.
 u8* Tz__CmEquip__GetItemTbl(s32 idx, s32 mode);  // 0x0026a178: definition moved into src/anon/unit_00269a60.cpp

@@ -11,12 +11,12 @@ extern char D_0036eb90[];
 extern char D_0036ebc8[];
 extern char D_0036ebf0[];
 extern char D_0036ec18[];
-u32 func_002fdfc8(const char*, ...);  // device_vprintf_va
+u32 printf(const char*, ...);  // device_vprintf_va
 s32* ppp_counted_list_items(void*);  // ptr_add4
 s32* func_001e3660_x(s32*, s32) asm("_Z21ppp_counted_list_skipji");
 static inline void assert_fail_1e3690(const char* e, const char* f, s32 l) {
-    func_002fdfc8(D_0036e978, e);  // device_vprintf_va
-    func_002fdfc8(D_0036e998, f, l);  // device_vprintf_va
+    printf(D_0036e978, e);  // device_vprintf_va
+    printf(D_0036e998, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 s32 func_001e3690(u8* o);  // 0x001e3690: definition moved into src/anon/unit_001e0cb8.cpp

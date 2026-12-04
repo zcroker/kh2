@@ -82,7 +82,7 @@ void func_00152508(u8* p, u32 a, u32 b, u32 c, u32 d);  // 0x00152508: definitio
 // --- 00157160
 u8* func_0017df58(u32);
 void dk__GAUGE_PLAYER__checkSummonFaceTask(u32);
-void func_001024a8(u8*);
+void TASK__kill(u8*);
 // 00157160: moved to src/anon/unit_00153ea0.cpp
 void func_00157160(u8* p);
 

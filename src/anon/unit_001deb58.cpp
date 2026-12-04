@@ -903,14 +903,14 @@ s32 ryj__PAX__MANAGER__bind_effect_off(u8* p) {
 namespace n001e0058 {
 // 0x001dced0: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_002bc358(s32, s32) asm("func_002bc358");
+void SOUND__destroySe(s32, s32) asm("SOUND__destroySe");
 void func_001dee10(u8*) asm("func_001dee10");
 void func_001de978(u8*) asm("func_001de978");
 /*TARGET 001e0058*/
 void ryj__PAX__watch(u8* p) asm("ryj__PAX__watch");
 void ryj__PAX__watch(u8* p) {
     s32 h = *(s32*)(p + 84);
-    if (h >= 0) func_002bc358(h, 120);
+    if (h >= 0) SOUND__destroySe(h, 120);
     if (p) {
         func_001dee10(p);
         func_001de978(p);

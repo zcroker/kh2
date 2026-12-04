@@ -6,7 +6,7 @@
 #     Closest C: ~/re/kh2/tmp.w3961/best_0021d048.c (= best/0021d048_nsa.c, 310 lines off by
 #     difflib under _nsa): gcse/PRE of hi(D_01da8cd0) and the (flags&0x80) tests, GIF-tag scheduling,
 #     movz clamps, loop counter register.
-#     No symbol, written as literal lui/addiu values: 0x00370b10 (string for func_002fdfc8),
+#     No symbol, written as literal lui/addiu values: 0x00370b10 (string for printf),
 #     0x00370b30 (u64 GIF tag constant), 0x00370b38/0x00370b3c/0x00370b40 (float constants),
 #     plus float bit patterns and GS register constants.
 	.set noreorder
@@ -38,7 +38,7 @@ func_0021d048:
 	bnez	$15,.L0021d0c4
 	lui	$15,%hi(D_00352c38)
 	lui	$4,%hi(D_00370b10)
-	jal	func_002fdfc8
+	jal	printf
 	addiu	$4,$4,%lo(D_00370b10)
 	lui	$15,%hi(D_01d9eaa4)
 	lw	$2,%lo(D_01d9eaa4)($15)

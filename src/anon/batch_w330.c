@@ -24,16 +24,16 @@ extern u8 D_01d9ea00[];
 void pppSetPartMatrix(u128* a, u128* b, u128* c, u128* d);  // 0x001e6ed8: definition moved into src/anon/unit_001e0cb8.cpp
 
 /* partMng.c asserts (file name string D_0036e9d0) */
-void func_002fdfc8(const char*, ...);  // device_vprintf_va
+void printf(const char*, ...);  // device_vprintf_va
 extern char D_0036e978[], D_0036e998[], D_0036e9d0[];
 static inline void ryjAssert(const char* e, const char* f, s32 l) {
-    func_002fdfc8(D_0036e978, e);        /* "RyjAssertion failed: %s\n" */
-    func_002fdfc8(D_0036e998, f, l);     /* "   File %s, Line %u\n" */
+    printf(D_0036e978, e);        /* "RyjAssertion failed: %s\n" */
+    printf(D_0036e998, f, l);     /* "   File %s, Line %u\n" */
     asm volatile("break");
 }
 static inline void ryjAssert5(const char* f1, const char* e, const char* f2, const char* f, s32 l) {
-    func_002fdfc8(f1, e);  // device_vprintf_va
-    func_002fdfc8(f2, f, l);  // device_vprintf_va
+    printf(f1, e);  // device_vprintf_va
+    printf(f2, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 #define ASSERT(c, e, l) if (!(c)) ryjAssert(e, D_0036e9d0, l)

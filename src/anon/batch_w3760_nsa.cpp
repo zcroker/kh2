@@ -37,7 +37,7 @@ extern "C" {
 extern Hdr* D_0035f594;
 s32 func_002766d0(void);
 SrcList* func_00294000(s32);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 s8* func_00276568(void);
 s32 func_00294268(Src*);
 u16 func_0023aa78(s32);

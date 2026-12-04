@@ -183,7 +183,7 @@ void func_00222800(void* d, void* s);  // 0x00222800: definition moved into src/
 extern char D_01dadac0[];
 extern char D_003711e8[];
 extern char D_003711f8[];
-void func_002feee8(char*, const char*);
+void strcat(char*, const char*);
 void strlen(char*);  // strlen
 char* sa__EVENT__getPaxFileName(const char* s);  // 0x0022e188: definition moved into src/anon/unit_0022d358.cpp
 
@@ -196,7 +196,7 @@ struct S239 {
     u8 pad2[308 - 188];
     f32 x, y, z;
 };
-void YI__SEQUENCE__SetScaleXAxis(S239* p, f32 v);  // 0x00239eb8: definition moved into src/anon/unit_00239988.cpp
+void YI__SEQUENCE__SetScaleX(S239* p, f32 v);  // 0x00239eb8: definition moved into src/anon/unit_00239988.cpp
 
 // --- 0023fcd0
 // Pops the top entry of a stack and makes its first word current.

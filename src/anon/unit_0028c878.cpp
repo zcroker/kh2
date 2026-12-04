@@ -94,7 +94,7 @@ extern MCSave278* D_0035f414 asm("D_0035f414");
 void func_0028cdb8(s32) asm("func_0028cdb8");
 // record408_alloc_init
 void DelArr278(void*) asm("_ZdaPv");
-void LoadDataFree278(...) asm("_ZN2Tz12LoadDataFreeEz");
+void LoadDataFree278(...) asm("_ZdlPv");
 void Exit278() asm("_ZN2Tz10MenuCursor4ExitEv");
 void Exit278() {
     s32 i;
@@ -960,7 +960,7 @@ void Tz__MultiSeq__MultiSeq(u32* p) {  // obj_ctor_36f440
 
 // 0028e000 (from src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n0028e000 {
-u32 Tz__MultiSeq__dtor(u32, u32, u32, u32) asm("Tz__MultiSeq__dtor");
+u32 Tz__MultiSeq__DeleteSeqArray(u32, u32, u32, u32) asm("Tz__MultiSeq__DeleteSeqArray");
 extern u8 D_00347f98 asm("D_00347f98");
 extern u8 D_0035f440 asm("D_0035f440");
 u32 Tz__MultiSeq__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__MultiSeq__dtor_base");
@@ -969,7 +969,7 @@ u32 Tz__MultiSeq__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     r15 = (u32)&D_0035f440;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    r2 = Tz__MultiSeq__dtor(r4, r5, r6, r7);
+    r2 = Tz__MultiSeq__DeleteSeqArray(r4, r5, r6, r7);
     r15 = (u32)&D_00347f98;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
@@ -978,7 +978,7 @@ u32 Tz__MultiSeq__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0028e040 (from src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n0028e040 {
-u32 Tz__MultiSeq__dtor(u32, u32, u32, u32) asm("Tz__MultiSeq__dtor");
+u32 Tz__MultiSeq__DeleteSeqArray(u32, u32, u32, u32) asm("Tz__MultiSeq__DeleteSeqArray");
 extern u8 D_00347f98 asm("D_00347f98");
 extern u8 D_0035f440 asm("D_0035f440");
 u32 Tz__MultiSeq__dtor_complete(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__MultiSeq__dtor_complete");
@@ -987,7 +987,7 @@ u32 Tz__MultiSeq__dtor_complete(u32 a0, u32 a1, u32 a2, u32 a3) {
     r15 = (u32)&D_0035f440;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    r2 = Tz__MultiSeq__dtor(r4, r5, r6, r7);
+    r2 = Tz__MultiSeq__DeleteSeqArray(r4, r5, r6, r7);
     r15 = (u32)&D_00347f98;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
@@ -999,7 +999,7 @@ namespace n0028e080 {
 extern u32 D_00347f80 asm("D_00347f80");
 extern u8 D_00347f98 asm("D_00347f98");
 u32 fn(...) asm("fn");
-void Tz__MultiSeq__dtor(u32) asm("Tz__MultiSeq__dtor");
+void Tz__MultiSeq__DeleteSeqArray(u32) asm("Tz__MultiSeq__DeleteSeqArray");
 extern u32 D_0035f440 asm("D_0035f440");
 typedef void (*Fn_0028e080)(u32, u32);
 static inline u32 addr_D_0035f440() {
@@ -1012,7 +1012,7 @@ static inline u32 addr_D_00347f98() {
 void Tz__MultiSeq__dtor_delete(u32 self) asm("Tz__MultiSeq__dtor_delete");
 void Tz__MultiSeq__dtor_delete(u32 self) {
     *(u32*)self = addr_D_0035f440();
-    Tz__MultiSeq__dtor(self);
+    Tz__MultiSeq__DeleteSeqArray(self);
     *(u32*)self = addr_D_00347f98();
     u32 t = D_00347f80;
     u32 obj = *(u32*)(t + 20);
@@ -1128,10 +1128,10 @@ struct Elem28e {
     ~Elem28e() { func_00239870(this); }
 };
 void operator delete[](void*) asm("func_00106450");
-void Tz__MultiSeq__dtor(u8* p, u32, u32, u32) asm("_Z18Tz__MultiSeq__dtorjjjj");
+void Tz__MultiSeq__DeleteSeqArray(u8* p, u32, u32, u32) asm("_Z28Tz__MultiSeq__DeleteSeqArrayjjjj");
 // ---- 0028e350
-void Tz__MultiSeq__dtor(u8* p, u32, u32, u32) asm("_Z18Tz__MultiSeq__dtorjjjj");
-void Tz__MultiSeq__dtor(u8* p, u32, u32, u32) {
+void Tz__MultiSeq__DeleteSeqArray(u8* p, u32, u32, u32) asm("_Z28Tz__MultiSeq__DeleteSeqArrayjjjj");
+void Tz__MultiSeq__DeleteSeqArray(u8* p, u32, u32, u32) {
     if (*(Elem28e**)(p + 56)) {
         delete[] *(Elem28e**)(p + 56);
         *(Elem28e**)(p + 56) = 0;
@@ -1595,9 +1595,9 @@ struct Obj { VFn* vt; u8 p4[8]; u32 flags; u8 p10[8]; s32 n; u8 p1c[16]; f32 f2c
 s32 func_00139d78(void*) asm("func_00139d78");
 s32 func_00239d10(s32) asm("func_00239d10");
 void func_00139570(Obj*) asm("func_00139570");
-void YI__SEQUENCE__SetScaleX(f32, Ent*) asm("YI__SEQUENCE__SetScaleX");
+void YI__SEQUENCE__SetScaleY(f32, Ent*) asm("YI__SEQUENCE__SetScaleY");
 void YI__SEQUENCE__SetScaleZ(f32, Ent*) asm("YI__SEQUENCE__SetScaleZ");
-void YI__SEQUENCE__SetScaleXAxis(f32, Ent*) asm("YI__SEQUENCE__SetScaleXAxis");
+void YI__SEQUENCE__SetScaleX(f32, Ent*) asm("YI__SEQUENCE__SetScaleX");
 void YI__SEQUENCE__Control(Ent*) asm("YI__SEQUENCE__Control");
 s32 func_00239d30(Ent*, s32) asm("func_00239d30");
 s32 func_00239d10e(Ent*) asm("func_00239d10");
@@ -1617,9 +1617,9 @@ void Tz__MultiSeq__update(Obj* o)
             else o->vt[5](o);
             return;
         }
-        { Ent* e = &o->ents[i]; YI__SEQUENCE__SetScaleX(e->f170, e); }
+        { Ent* e = &o->ents[i]; YI__SEQUENCE__SetScaleY(e->f170, e); }
         { Ent* e = &o->ents[i]; YI__SEQUENCE__SetScaleZ(e->f174, e); }
-        { Ent* e = &o->ents[i]; YI__SEQUENCE__SetScaleXAxis(e->f164 * o->f2c, e); }
+        { Ent* e = &o->ents[i]; YI__SEQUENCE__SetScaleX(e->f164 * o->f2c, e); }
         YI__SEQUENCE__Control(&o->ents[i]);
         if (o->ents[i].f160) o->ents[i].f160 = 0;
         if (!(u8)func_00239d30(&o->ents[i], o->ents[i].f114) && !func_00239d10e(&o->ents[i])) {

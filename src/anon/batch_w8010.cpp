@@ -4,7 +4,7 @@ extern "C" {
 struct Wk { s32 a; s32 b; u8 c; u8 pad[3]; s32 d; s32 e; s32 f; u8 pad2[8]; char n1[16]; char n2[16]; };
 Wk* sa__EVENT__get_free_read_wk();
 char* func_0022f4f0(s32);
-char* func_002ff2e8(char*, const char*);
+char* strcpy(char*, const char*);
 char* sa__EVENT__getMotionFileName(char*, char*);
 s32 readBuffAlloc_w8010(char*, Wk*, s32) asm("_ZN2sa5EVENT13readBuffAllocEPcPNS_7READ_WKENS_11EVENT_ALLOC10ALLOC_TYPEE");
 void func_002330b0();
@@ -55,7 +55,7 @@ struct Big { u8 pad[0x3610]; Elem e[20]; };
 struct Info { u8 pad[0x18]; u32 mask; };
 struct Tex { s16 h; s16 pad; };
 Big* func_00257770(void);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 void func_00138c10(Elem*, s32);
 void func_00138c68(Elem*, s32, s32);
 s32 func_0023aa98(void*);

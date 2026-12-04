@@ -20,7 +20,7 @@ u8* func_002766d0(void) asm("func_002766d0");
 s32 func_00276c38(s32) asm("func_00276c38");
 s32 func_00276c18(void) asm("func_00276c18");
 s32 func_002a43f0(void) asm("func_002a43f0");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 void func_0028d980(u8*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 s32 func_0023aa78(u8*) asm("func_0023aa78");
 s32 func_0023aa98(u8*) asm("func_0023aa98");
@@ -76,7 +76,7 @@ void Tz__JmTreasure__CreateList(void)
         i = 0;
         ((Obj*)o)->x198 = D_0035f5e8 + 0x982c;
         fl |= 8;
-        func_002fde18(D_0035f5e8 + 0x982c, 0, 32);
+        memset(D_0035f5e8 + 0x982c, 0, 32);
     }
     for (; i < 9; i++) {
         u8* p = D_0035f5e8 + off;
@@ -126,7 +126,7 @@ void Tz__JmTreasure__CreateList(void)
         func_001395f8(o);
         ((Obj*)o)->x1b0 = 1;
         ((Obj*)o)->x198 = D_0035f5e8 + 0x981c;
-        func_002fde18(D_0035f5e8 + 0x981c, 0, 16);
+        memset(D_0035f5e8 + 0x981c, 0, 16);
         YS__MESSAGE__Sprintf(D_0035f5e8 + 0x981c, &D_00374b90, D_0035f5e4->b, D_0035f5e4->a);
     }
     for (i = 0; i < 9; i++) {
@@ -579,7 +579,7 @@ void Tz__JmTreasure__AdjustCurPos(void)
 namespace n002a4c68 {
 s32 func_00103570() asm("func_00103570");
 void* func_001063c0(s32, s32) asm("func_001063c0");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 void func_00239700(void*) asm("func_00239700");
 struct Heap2a4c;
 struct Heap2a4cVt { void* (*alloc)(Heap2a4c*, s32, s32); };
@@ -604,7 +604,7 @@ void func_002a4c68(void) {
     Obj2a4c* q;
     void* p;
     D_0035f5ec = p = func_001063c0(192, func_00103570());
-    func_002fde18(p, 0, 192);
+    memset(p, 0, 192);
     Heap2a4c* h = D_00347f80->heap;
     s32* c = (s32*)h->vt->alloc(h, 4364, 0);
     c[0] = 10;

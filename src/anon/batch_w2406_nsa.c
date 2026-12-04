@@ -18,11 +18,11 @@ extern char D_00370aa0[];
 extern char D_00370ab8[];
 extern char D_00370ad8[];
 extern char D_00370ae8[];
-void func_002fdfc8(const char*, ...);
+void printf(const char*, ...);
 void func_001e75a8(u32);
 static inline void shpAssert(const char* e, const char* f, s32 l) {
-    func_002fdfc8(D_00370aa0, e);
-    func_002fdfc8(D_00370ae8, f, l);
+    printf(D_00370aa0, e);
+    printf(D_00370ae8, f, l);
     asm volatile("break");
 }
 void func_0021cdd0(Shape21cdd0* sh, ShpWork21cdd0* w);  // 0x0021cdd0: definition moved into src/anon/unit_0021aee8.cpp

@@ -6,7 +6,7 @@
 s32 REGION_Get(void) asm("_ZN6REGION3GetEv");
 u8* getSaveRam(void) asm("_Z10getSaveRamv");
 s32 rand_n(s32) asm("_Z9kn__vrandPv");
-void memset_w(void*, s32, u32) asm("_Z16wtarget_002fde18jjjj");
+void memset_w(void*, s32, u32) asm("_Z6memsetjjjj");
 
 struct SaveHeader2ef938 {
     u32 magic;        // 'KH2S'

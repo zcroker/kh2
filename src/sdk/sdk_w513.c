@@ -1,7 +1,7 @@
 /* Sony PS2 Runtime Library 3.0.0: libkernl (0x3050xx-0x311xxx) and libc/libdbc helpers (0x2f5c70). ee-gcc 2.9-991111 -O2 -G0. */
 extern int D_00366180;
 extern char D_01e38e68[];
-extern int func_002fde18(void *, int, int);
+extern int memset(void *, int, int);
 int sceSifLoadFileReset(void);  // 0x0030df00: definition moved into src/sdk/eeloadfile.c
 
 typedef struct Lnk { struct Lnk *next; struct Lnk *prev; } Lnk;

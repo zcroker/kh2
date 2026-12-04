@@ -62,7 +62,7 @@ void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent
 void func_002982f0(void) asm("func_002982f0");
 void func_00299260(void) asm("func_00299260");
 void Tz__JmAlbum__UpdateNewMark(void) asm("Tz__JmAlbum__UpdateNewMark");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 void* func_00192048(s32) asm("func_00192048");
 void Tz__MenuUtil__MakeQuestionStr(s32, void*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 s32 func_002983d8(s32) asm("func_002983d8");
@@ -114,7 +114,7 @@ void Tz__JmAlbum__Setup(void) {
         mc_as(c, it);
     }
     func_002982f0();
-    func_002fde18(seq->names, 0, sizeof(seq->names));
+    memset(seq->names, 0, sizeof(seq->names));
     s32 cnt = D_0035f598->count;
     if (cnt == 0) {
         pg = 1;
@@ -154,7 +154,7 @@ struct Ent12 { s8 id; s8 pad[11]; };
 struct Tbl { s32 a; s32 b; s32 count; s32 c; Ent12 e[1]; };
 struct IdList { s32 count; s16 ids[1]; };
 extern IdList* D_0035f598 asm("D_0035f598");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 Tbl* func_00294000(s32) asm("func_00294000");
 s8* func_00276568() asm("func_00276568");
 s32 func_00294348(Ent12*) asm("func_00294348");
@@ -164,7 +164,7 @@ void func_002982f0() asm("func_002982f0");
 void func_002982f0() {
     s32 i;
     s32 n = 0;
-    func_002fde18(D_0035f598, 0, 0x14);
+    memset(D_0035f598, 0, 0x14);
     Tbl* t = func_00294000(2);
     s32 id = *func_00276568();
     Ent12* b = t->e;
@@ -583,8 +583,8 @@ void func_0023f900(u32) asm("func_0023f900");
 s32 func_00292630(void) asm("func_00292630");
 s8* func_002983d8(s16) asm("func_002983d8");
 char* func_00293de8(s8) asm("func_00293de8");
-void func_002ff2e8(char*, const char*) asm("func_002ff2e8");
-void func_002feee8(char*, const char*) asm("func_002feee8");
+void strcpy(char*, const char*) asm("strcpy");
+void strcat(char*, const char*) asm("strcat");
 u32 func_00293db8(s32, char*) asm("func_00293db8");
 void func_0023fa08(u32, u32) asm("func_0023fa08");
 /*TARGET 00298ee0*/
@@ -595,8 +595,8 @@ void Tz__JmAlbum__FileAlloc(void)
     func_0023f900(D_0035f59c);
     if (func_00292630()) return;
     s8* s = func_002983d8(D_0035f598[D_0035f5a1 + 2]);
-    func_002ff2e8(buf, func_00293de8(s[0]));
-    func_002feee8(buf, (char*)s + 1);
+    strcpy(buf, func_00293de8(s[0]));
+    strcat(buf, (char*)s + 1);
     func_0023fa08(D_0035f59c, func_00293db8(3, buf));
     D_0035f5a2 = 1;
 }
@@ -629,8 +629,8 @@ extern u32 D_0035f598 asm("D_0035f598");
 extern s8 D_0035f5a1 asm("D_0035f5a1");
 extern u8 D_0035f5a3 asm("D_0035f5a3");
 u32 LoadDataIsFlushing() asm("_ZN2Tz18LoadDataIsFlushingEv");
-void LayFileBuildData(void*, u32) asm("_ZN2Tz16LayFileBuildDataEPvj");
-void LayFileSetImdData(u32, u32) asm("_ZN2Tz17LayFileSetImdDataEjj");
+void LayFileBuildData(void*, u32) asm("strcpy");
+void LayFileSetImdData(u32, u32) asm("strcat");
 void LayFileReset() asm("_ZN2Tz12LayFileResetEv");
 void LoadDataFlush() asm("_ZN2Tz13LoadDataFlushEv");
 /*TARGET 00298fe8*/

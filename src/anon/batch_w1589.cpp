@@ -4,7 +4,7 @@ extern "C" {
 
 s32 func_00103570(void);
 void* func_001063c0(s32, s32);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 void func_0029dfc0(void);
 void Tz__JmDic__CreateCharaObj(s32);
 void func_00276690(s32);

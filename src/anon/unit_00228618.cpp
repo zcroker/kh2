@@ -58,7 +58,7 @@ void dk__Sprite__create(void*, s32, s32, s32, s32, s32);
 void func_001396b0(void*);
 void func_0031a260(void*, s32);
 s32 sa__MUSICAL__getScore(void);
-void YI__SEQUENCE__SetScaleX(void* p, f32 v);
+void YI__SEQUENCE__SetScaleY(void* p, f32 v);
 void sa__MUSICAL__setScore(s32);
 QV func_0013f6e8(QV, QV, QV, f32, f32, f32, f32);
 void func_00138c68(void*, s32, s32);
@@ -150,7 +150,7 @@ void sa__MUSICAL_GAUGE4__update(u8* self) {
     v = w1781_clamp(v, 0.0f, 1.0f);
     v = 1.0f - v;
     v = w1781_clamp(v, 0.0f, 1.0f);
-    YI__SEQUENCE__SetScaleX(self + 0x1c8, v);
+    YI__SEQUENCE__SetScaleY(self + 0x1c8, v);
 }
 
 void func_002289c0(void** p) {

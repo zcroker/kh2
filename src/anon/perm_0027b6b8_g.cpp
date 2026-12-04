@@ -22,7 +22,7 @@ union BD_VALUE
 };
 s32 func_00257770(void) asm("_ZN2Tz5CmTop13GetListBufferEv");
 s32 func_00287bc0(void) asm("_ZN2Tz8MenuBase7GetModeEv");
-void func_002fde18(s32, s32, s32) asm("_Z16wtarget_002fde18jjjj");
+void memset(s32, s32, s32) asm("_Z6memsetjjjj");
 s32 func_0028b040(s32) asm("_ZN2Tz8JmReport7GetDataEj");
 s32 func_002570a0(s32) asm("_ZN2Tz5CmTop12GetSelectPosEi");
 void func_0027aed8(s32, s32 *, s32 *);

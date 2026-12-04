@@ -55,7 +55,7 @@ void kn__ModelObj__setStealth(u8* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__se
 void dk__BgObj__hideGroup(u32 id, u32, u32, u32) asm("_Z20dk__BgObj__hideGroupjjjj");
 u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) asm("_Z17YS__AREAINFO__Getjjjj");
 void shake_static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z26shake_static_init_destructjjjj");
-void Tz__MultiSeq__dtor(u8* p, u32, u32, u32) asm("_Z18Tz__MultiSeq__dtorjjjj");
+void Tz__MultiSeq__DeleteSeqArray(u8* p, u32, u32, u32) asm("_Z28Tz__MultiSeq__DeleteSeqArrayjjjj");
 void func_001397d8_i(s32 id) asm("_Z21dk__Obj2D__leaveGroupi");
 f32 FixRadian46(f32 x) asm("_ZN2YS4MATH9FixRadianEf");
 void Activate46(char*) asm("_ZN2YS4UNIT8ActivateEPc");
@@ -231,7 +231,7 @@ extern char D_003712d8[];
 extern char D_003712e8[];
 u32 func_00232348(char*);
 void sprintf(char*, char*, u32);
-void func_002feee8(char*, char*);
+void strcat(char*, char*);
 void strlen(char*);  // strlen
 char* sa__EVENT__getAudioFileName(char* name);  // 0x00232498: definition moved into src/anon/unit_00231500.cpp
 
@@ -252,7 +252,7 @@ extern u8* D_0035f0dc;
 void Tz__CMenuHelp__FadeOut(void);  // 0x00263c60: definition moved into src/anon/unit_002632d0.cpp
 
 // ---- 0028e350
-void Tz__MultiSeq__dtor(u8* p, u32, u32, u32);  // 0028e350: moved to src/anon/unit_0028c878.cpp
+void Tz__MultiSeq__DeleteSeqArray(u8* p, u32, u32, u32);  // 0028e350: moved to src/anon/unit_0028c878.cpp
 
 // ---- 00293148
 struct E293 { s32 id; u32 on : 1; u32 pad; u32 val; };

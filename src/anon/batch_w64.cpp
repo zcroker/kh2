@@ -79,7 +79,7 @@ f32 func_0017ce10(f32);
 s32 func_00155830(s32 a0, f32* a1, f32* a2, f32* a3);
 
 // ---------------------------------------------------------------------------
-void YI__SEQUENCE__SetScaleX(u8*);  // obj_set_float312_and_flags
+void YI__SEQUENCE__SetScaleY(u8*);  // obj_set_float312_and_flags
 void func_00138c68(u8*, s32, s32);
 
 // 00155b58: moved to src/anon/unit_00153ea0.cpp

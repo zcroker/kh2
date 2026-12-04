@@ -28,7 +28,7 @@ s32 func_0028b040(u32) asm("func_0028b040");
 s32 func_00257070(s32) asm("func_00257070");
 void func_002713a0(s32, s8**, s32*) asm("func_002713a0");
 s32 func_00272c20(s32) asm("func_00272c20");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 u8* func_00273140(s32) asm("func_00273140");
 void Tz__CmCustom__MakeItemMess(s32, u8*, s32, s32, s32) asm("Tz__CmCustom__MakeItemMess");
 void func_00271828(s32, u8*) asm("func_00271828");
@@ -64,9 +64,9 @@ void ttarget0_002713c8() {
         arr[i] = func_00272c20(D_01e21ed0[i]);
     }
     j = 0;
-    func_002fde18(base + 0xae10, 0, 0x300);
+    memset(base + 0xae10, 0, 0x300);
     k = 0;
-    func_002fde18(base + 0xb110, 0, 0x60);
+    memset(base + 0xb110, 0, 0x60);
     for (i = 0; i < count; i++) {
         n = arr[i];
         for (m = 0; m < n; m++, k++) {

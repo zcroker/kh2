@@ -22,7 +22,7 @@ void sceSifExitCmd(void);  // 0x00308650: definition moved into src/sdk/libkernl
 
 extern int D_00366164;
 extern char D_01e389a8[];
-extern void func_002fde18(void *, int, int);
+extern void memset(void *, int, int);
 int sceFsReset(void);  // 0x0030a690: definition moved into src/sdk/filestub.c
 
 extern int *D_00366188;

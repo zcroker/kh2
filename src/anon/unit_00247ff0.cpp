@@ -809,7 +809,7 @@ void func_00288f48(s32, s32, s32, s32, s32) asm("func_00288f48");
 void Tz__SmHelpMsg__SmHelpMsg(s32) asm("Tz__SmHelpMsg__SmHelpMsg");
 s32 func_00103570(void) asm("func_00103570");
 s32 func_001063f0(s32, s32) asm("func_001063f0");
-void func_002fde18(s32, s32, s32) asm("func_002fde18");
+void memset(s32, s32, s32) asm("memset");
 void func_00239700(void*) asm("func_00239700");
 void func_0031a838(void*) asm("func_0031a838");
 void Tz__MenuCursor__SetPri(s32, s32) asm("Tz__MenuCursor__SetPri");
@@ -871,7 +871,7 @@ void func_00249508(void) {
     }
     v = func_001063f0(0x20, func_00103570());
     D_0035ed98 = v;
-    func_002fde18(v, 0, 0x20);
+    memset(v, 0, 0x20);
     {
         register Holder* hh asm("$15") = D_00347f80;
         Alloc* al = hh->al;

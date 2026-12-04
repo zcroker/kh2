@@ -249,7 +249,7 @@ struct Obj3 {
 };
 s32 func_00139d78(void*);
 s32 func_00239d10(void*);
-void YI__SEQUENCE__SetScaleXAxis(Anm3*, f32);
+void YI__SEQUENCE__SetScaleX(Anm3*, f32);
 s32 func_00239d30(Anm3*, s32);
 void func_00138c10(Obj3*, s32);
 void func_00139570(Obj3*);
@@ -1246,7 +1246,7 @@ extern u8 D_003722e8[];
 extern char D_00372140[];
 extern char D_00372150[];
 s32 func_00139d78(void*);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 s32 func_002891e8(u32);
 It70* func_001d56c8(u8);
 u32 func_00192048__94859(s32) asm("func_00192048");
@@ -3104,7 +3104,7 @@ void Tz__SelHist__FadeOut(s32 i);  // 0028f6f0: moved to src/anon/unit_0028f1e0.
 
 // ---- 00304fb0
 void* _malloc_r(void*, u32);
-void* func_002fde18_4fb0(void*, s32, u32) asm("func_002fde18");
+void* func_002fde18_4fb0(void*, s32, u32) asm("memset");
 void* calloc_r_00304fb0(void* ptr, u32 n, u32 elem) asm("_calloc_r");
 void* calloc_r_00304fb0(void* ptr, u32 n, u32 elem);  // 0x00304fb0: definition moved into src/newlib/libc/callocr.c
 
@@ -4729,7 +4729,7 @@ void kn__FriendPersonality__linkActionParam__10b978(void*) asm("kn__FriendPerson
 void kn__Friend__disableFollowEnemy__10b978(Pl10b978*) asm("kn__Friend__disableFollowEnemy");
 #define CTL10b978(fn) void fn##__10b978(void*, Pl10b978*, void*) asm(#fn);
 CTL10b978(kn__FriendPersonality__FriendPersonality) CTL10b978(kn__Goofy__Goofy) CTL10b978(kn__Donald__Donald) CTL10b978(func_001151f8)
-CTL10b978(func_00114ff8) CTL10b978(kn__Mulan__Mulan) CTL10b978(func_00114ea0) CTL10b978(kn__Aladdin__Aladdin_2)
+CTL10b978(kn__Sparrow__Sparrow_2) CTL10b978(kn__Mulan__Mulan) CTL10b978(kn__Aladdin__Aladdin_2) CTL10b978(kn__Auron__Auron_2)
 CTL10b978(func_00115738) CTL10b978(func_001154c8) CTL10b978(func_00115620) CTL10b978(kn__Genie__Genie)
 CTL10b978(kn__Stitch__Stitch) CTL10b978(kn__ChickenLittle__ChickenLittle) CTL10b978(kn__Tink__Tink_2) CTL10b978(kn__Peterpan__Peterpan)
 CTL10b978(func_00114c30) CTL10b978(func_00115350)
@@ -4765,7 +4765,7 @@ void kn__FriendPersonality__linkActionParam__10c078(void*) asm("kn__FriendPerson
 void kn__Friend__disableFollowEnemy__10c078(Pl10c078*) asm("kn__Friend__disableFollowEnemy");
 #define CTL10c078(fn) void fn##__10c078(void*, Pl10c078*, void*) asm(#fn);
 CTL10c078(kn__FriendPersonality__FriendPersonality) CTL10c078(kn__Goofy__Goofy) CTL10c078(kn__Donald__Donald) CTL10c078(func_001151f8)
-CTL10c078(func_00114ff8) CTL10c078(kn__Mulan__Mulan) CTL10c078(func_00114ea0) CTL10c078(kn__Aladdin__Aladdin_2)
+CTL10c078(kn__Sparrow__Sparrow_2) CTL10c078(kn__Mulan__Mulan) CTL10c078(kn__Aladdin__Aladdin_2) CTL10c078(kn__Auron__Auron_2)
 CTL10c078(func_00115738) CTL10c078(func_001154c8) CTL10c078(func_00115620) CTL10c078(kn__Genie__Genie)
 CTL10c078(kn__Stitch__Stitch) CTL10c078(kn__ChickenLittle__ChickenLittle) CTL10c078(kn__Tink__Tink_2) CTL10c078(kn__Peterpan__Peterpan)
 CTL10c078(func_00114c30) CTL10c078(func_00115350)
@@ -5960,7 +5960,7 @@ struct UCtx317d80 {
 struct UExc317d80 { u64 exception_class; void (*cleanup)(int, UExc317d80*); UWord317d80 private_1; UWord317d80 private_2; };
 struct Fde317d80 { u32 length; s32 CIE_delta; unsigned char pc_begin[1]; };
 struct Cie317d80 { u32 length; s32 CIE_id; u8 version; unsigned char augmentation[1]; };
-void* func_002fde18__317d80(void* p, s32 c, u32 n) asm("func_002fde18");
+void* memset__317d80(void* p, s32 c, u32 n) asm("memset");
 Fde317d80* _Unwind_Find_FDE(void* pc, UBases317d80* bases);
 const unsigned char* extract_cie_info(Cie317d80* cie, UCtx317d80* context, FState317d80* fs);
 void execute_cfa_program__317d80(const unsigned char* insn, const unsigned char* end, UCtx317d80* context, FState317d80* fs) asm("execute_cfa_program");

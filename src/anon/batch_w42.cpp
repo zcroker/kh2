@@ -3,7 +3,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 
 extern "C" {
 
-void LoadDataFree(...) asm("_ZN2Tz12LoadDataFreeEz");
+void LoadDataFree(...) asm("_ZdlPv");
 u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 void change_action(void*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 void vm_call(u32, s32, void*, s32) asm("_ZN2YS2VM4callEiP8BD_VALUEi");
@@ -21,7 +21,7 @@ void menu_help_leave(void) asm("_ZN2Tz9CMenuHelp5LeaveEv");
 void ssl_bgm_stop(void) asm("_Z12ssl_bgm_stopjjjj");
 u8* oarashi_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 f32 acos_2f8aa0(f32) asm("_ZN3Axa15InnerProductXYZERKNS_8FVECTOR4ES2_");
-void lay_file_build_data(void*, void*) asm("_ZN2Tz16LayFileBuildDataEPvj");
+void lay_file_build_data(void*, void*) asm("strcpy");
 void select_begin_leave(void*) asm("_ZN2Tz6Select10BeginLeaveEz");
 void select_set_flag(void*, s32) asm("_ZN2Tz6Select7SetFlagEz");
 

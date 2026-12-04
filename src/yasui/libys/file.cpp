@@ -26,7 +26,7 @@ u32 func_001adf00(const char*, void*);
 u32 func_001ae0a0(const char*, void*, u32, u32);
 u32 func_001ae4b8(void);
 void bar_relocate(void*);
-void func_002fde18(void*, s32, u32);  // memset
+void memset(void*, s32, u32);  // memset
 void func_01f1801c(void);
 void func_0014d358(void*, u32, void (*)(void), u32);
 void func_0014d430(void);
@@ -35,7 +35,7 @@ void func_001adcf8(s32);
 void func_001adea8(void*);
 u32 func_001ae1b0(const char*);
 u32 func_002ff3fc(const char*);       // strlen
-void func_002ff2e8(char*, const char*);  // strcpy
+void strcpy(char*, const char*);  // strcpy
 void* func_001ae6a8(void);
 void func_001ae788(void*);
 u32 func_001ae7d0(void*, void*, u32);
@@ -148,7 +148,7 @@ void YS__FILE__ReadBarBack(const char* name, void* buf, REQ_CB cb, u32 arg) {
 }
 
 void func_00168548(const char* name, REQ_CB cb, u32 arg) {
-    func_002fde18(D_01f18000, 0, D_01fc0000 - D_01f18000);
+    memset(D_01f18000, 0, D_01fc0000 - D_01f18000);
     REQ* r = new (__builtin_return_address(0)) REQ(2, name);
     r->buf = D_01f18000;
     r->cb = cb;
@@ -242,7 +242,7 @@ REQ::REQ(u32 m, const char* s) {
     ofs = 0;
     n = 0;
     func_002ff3fc(s);
-    func_002ff2e8(name, s);
+    strcpy(name, s);
     if (!s_list.head) {
         s_list.tail = this;
         s_list.head = this;

@@ -102,7 +102,7 @@ extern char D_01dadbd8[] asm("D_01dadbd8");
 extern char D_00371370[] asm("D_00371370");
 extern char D_00371378[] asm("D_00371378");
 extern char D_00371380[] asm("D_00371380");
-char* func_002feee8(char*, const char*) asm("func_002feee8");
+char* strcat(char*, const char*) asm("strcat");
 void strlen(char*) asm("strlen");
 /*TARGET 002330c8*/
 // strlen
@@ -112,7 +112,7 @@ char* sa__EVENT__getMotionFileName(const char* path, const char* name)
 {
     char buf[48];
     D_01dadbd8[0] = 0;
-    func_002feee8(D_01dadbd8, D_00371370);
+    strcat(D_01dadbd8, D_00371370);
     s32 i = 0;
     const char* p;
     char* q;
@@ -125,11 +125,11 @@ char* sa__EVENT__getMotionFileName(const char* path, const char* name)
         *q = c;
     } while (c != '/');
     *q = 0;
-    func_002feee8(D_01dadbd8, buf + 4);
-    func_002feee8(D_01dadbd8, D_00371378);
-    func_002feee8(D_01dadbd8, name);
-    func_002feee8(D_01dadbd8, p);
-    func_002feee8(D_01dadbd8, D_00371380);
+    strcat(D_01dadbd8, buf + 4);
+    strcat(D_01dadbd8, D_00371378);
+    strcat(D_01dadbd8, name);
+    strcat(D_01dadbd8, p);
+    strcat(D_01dadbd8, D_00371380);
     strlen(D_01dadbd8);  // strlen
     strlen(buf);  // strlen
     return D_01dadbd8;
@@ -142,7 +142,7 @@ namespace n002331a0 {
 struct Wk { s32 a; s32 b; u8 c; u8 pad[3]; s32 d; s32 e; s32 f; u8 pad2[8]; char n1[16]; char n2[16]; };
 Wk* sa__EVENT__get_free_read_wk() asm("sa__EVENT__get_free_read_wk");
 char* func_0022f4f0(s32) asm("func_0022f4f0");
-char* func_002ff2e8(char*, const char*) asm("func_002ff2e8");
+char* strcpy(char*, const char*) asm("strcpy");
 char* sa__EVENT__getMotionFileName(char*, char*) asm("sa__EVENT__getMotionFileName");
 s32 readBuffAlloc_w8010(char*, Wk*, s32) asm("_ZN2sa5EVENT13readBuffAllocEPcPNS_7READ_WKENS_11EVENT_ALLOC10ALLOC_TYPEE");
 void func_002330b0() asm("func_002330b0");
@@ -157,8 +157,8 @@ void sa__EVENT__motion_read_set(char* name, s32 type, s32 id, s32 d, s32 flag) {
     w->e = id;
     char* s = func_0022f4f0(id);
     char* dst = w->n1;
-    func_002ff2e8(dst, s);
-    func_002ff2e8(w->n2, name);
+    strcpy(dst, s);
+    strcpy(w->n2, name);
     s = func_0022f4f0(id);
     char* p = sa__EVENT__getMotionFileName(name, s);
     s32 r = readBuffAlloc_w8010(p, w, type);

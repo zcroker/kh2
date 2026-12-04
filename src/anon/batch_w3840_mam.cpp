@@ -12,7 +12,7 @@ extern "C" {
 W* func_002766d0(void);
 s32 func_0028b038(s32);
 void Tz__ScrollBar__SetPos(s32, s32);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 s32 func_002892f8(s32);
 void func_00138c10(u8*, s32);
 u8* func_002a01c8(s32);

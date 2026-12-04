@@ -604,7 +604,7 @@ void func_00239700(u8*) asm("func_00239700");
 void func_0031a838(u8*) asm("func_0031a838");
 u32 func_00103570(void) asm("func_00103570");
 u32 func_001063f0(s32, u32) asm("func_001063f0");
-void func_002fde18(u32, s32, s32) asm("func_002fde18");
+void memset(u32, s32, s32) asm("memset");
 void Tz__MenuCursor__SetPri(s32, s32) asm("Tz__MenuCursor__SetPri");
 u8* func_00103eb0(void) asm("func_00103eb0");
 void TASK_MANAGER__create_thread(u32, s32, s32, u32*, s32) asm("TASK_MANAGER__create_thread");
@@ -650,7 +650,7 @@ void Tz__TTPT__Init(void) {
     D_0035ede4 = q;
     u32 w = func_001063f0(32, func_00103570());
     D_0035edf8 = w;
-    func_002fde18(w, 0, 32);
+    memset(w, 0, 32);
     Alloc* h3 = D_00347f80->heap;
     s32 i = n - 1;
     u8* r = h3->vt->alloc(h3, n * 408 + 4, (void*)(i + 1 - n));  // zero folded after CSE: a2 is set late in sched1, so t7 is reused

@@ -2,7 +2,6 @@
  * the toolchain's libc.a. Linked unit 0x304fb0-0x305068. Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. Doug Lea's malloc, public domain. */
 #include "newlib.h"
-asm("memset = func_002fde18");
 void *_malloc_r(struct _reent *, size_t);
 void *memset(void *, int, size_t);
 #define INTERNAL_SIZE_T size_t

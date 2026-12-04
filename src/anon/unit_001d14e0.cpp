@@ -223,7 +223,7 @@ void func_001d17b0(u32 a0) {
 
 // ---- 001d1820 from src/anon/batch_w1671.cpp
 namespace n001d1820 {
-void func_002bc1e8(void*) asm("func_002bc1e8");
+void SOUND__createSe(void*) asm("SOUND__createSe");
 void YS__MISSION2D__set_warning(u8* a0) asm("YS__MISSION2D__set_warning");
 void YS__MISSION2D__set_warning(u8* a0) {
     u32 f = *(u32*)(a0 + 0xc);
@@ -231,7 +231,7 @@ void YS__MISSION2D__set_warning(u8* a0) {
     if (f & 8) goto set;
     {
         void* q = *(void**)(a0 + 0x28);
-        if (q) { func_002bc1e8(q); f = *(u32*)(a0 + 0xc); }
+        if (q) { SOUND__createSe(q); f = *(u32*)(a0 + 0xc); }
     }
 set:
     *(u32*)(a0 + 0xc) = f | 8;

@@ -65,7 +65,7 @@ void worldmap__Libretto__flush(Libretto*) asm("worldmap__Libretto__flush");
 void YS__OBJENTRY__ReadRequest(u32, s32, s32) asm("YS__OBJENTRY__ReadRequest");
 void func_002be960(Libretto*) asm("func_002be960");
 void worldmap__Obj__applyStateAll(void) asm("worldmap__Obj__applyStateAll");
-void func_002bc1e8(s32) asm("func_002bc1e8");
+void SOUND__createSe(s32) asm("SOUND__createSe");
 void func_002c0130(f32, Vec4*, Vec4*) asm("func_002c0130");
 void func_002be520(Libretto*) asm("func_002be520");
 void worldmap__Libretto__playVoice(Libretto*, u32) asm("worldmap__Libretto__playVoice");
@@ -168,7 +168,7 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
         func_002be960(self);
         func_00102470(240.0f, task);
         worldmap__Obj__applyStateAll();
-        func_002bc1e8(16008);
+        SOUND__createSe(16008);
         func_00102470(90.0f, task);
         break;
     case 0x106:

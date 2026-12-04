@@ -42,13 +42,13 @@ extern char D_0036edb0[];
 extern char D_0036edc0[];
 extern char D_0036ede0[];
 extern u8 D_01d9e450[];
-u32 func_002fdfc8(const char*, ...);  // device_vprintf_va
+u32 printf(const char*, ...);  // device_vprintf_va
 void sceGsSetDefLoadImage(void*, s32, s32, s32, s32, s32, s32, s32);
 void func_003058a0(s32);
 void sceGsExecLoadImage(void*, void*);
 static inline void assert_fail_1e52b8(const char* e, const char* f, s32 l) {
-    func_002fdfc8(D_0036e978, e);  // device_vprintf_va
-    func_002fdfc8(D_0036e998, f, l);  // device_vprintf_va
+    printf(D_0036e978, e);  // device_vprintf_va
+    printf(D_0036e998, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 struct NoTail52b8 { ~NoTail52b8() {} };
@@ -141,7 +141,7 @@ struct Ent27ff00 {
     s32 key;
 };
 extern List27ff00* D_0035f260;
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 s32 func_002f1ab8(void);
 Ent27ff00* func_002f1ac8(s32);
 s32 func_002f1ae0(s32);

@@ -1,8 +1,8 @@
 #include "../common/types.h"
 extern "C" {
 extern char D_0036b600[];
-char* func_002ff2e8(char*, const char*);
-char* func_002feee8(char*, const char*);
+char* strcpy(char*, const char*);
+char* strcat(char*, const char*);
 s32 strlen(const char*);  // strlen
 s32 toupper(s32 c);
 s32 sceSifLoadModule(char*, u32, u32);

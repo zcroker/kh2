@@ -367,11 +367,11 @@ namespace n0023cf60 {
 extern s32 D_01dae680 asm("D_01dae680");
 extern s32 D_0035eb28 asm("D_0035eb28");
 void YI__VIBRATION__Management(void*) asm("YI__VIBRATION__Management");
-void func_001024a8(void*) asm("func_001024a8");
+void TASK__kill(void*) asm("TASK__kill");
 void func_0023cf60(void* p) asm("func_0023cf60");
 void func_0023cf60(void* p) {
     YI__VIBRATION__Management(p);
-    if (D_01dae680 == 2 || D_0035eb28 == 0) func_001024a8(p);
+    if (D_01dae680 == 2 || D_0035eb28 == 0) TASK__kill(p);
 }
 }  // namespace n0023cf60
 

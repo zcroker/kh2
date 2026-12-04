@@ -6,7 +6,7 @@ namespace Tz {
 
 extern "C" u32 u_call4_00139d78(u32) asm("_Z16u_call4_00139d78jjjj");
 extern "C" void dk_Sprite_setNum_raw(u32, u32) asm("_ZN2dk6Sprite6setNumEi");
-extern "C" u32 wtarget_002fde18(u32, u32, u32) asm("_Z16wtarget_002fde18jjjj");
+extern "C" u32 memset(u32, u32, u32) asm("_Z6memsetjjjj");
 
 // 00291370: moved to src/anon/unit_00290f78.cpp
 

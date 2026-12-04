@@ -2044,7 +2044,7 @@ void func_00277008(BD_VALUE* bd) { Tz__CmAbility__Exit(bd); }
 namespace n00277020 {
 s32 func_00103570(void) asm("func_00103570");
 void* func_001063c0(s32, s32) asm("func_001063c0");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 struct W1589En { u8 x[2]; s8 a; u8 y[2]; s8 b; u8 z[2]; };
 struct W1589S { u8 pad[4]; u16 h4; u8 pad6; s8 n; u8 p8[4]; W1589En e[1]; };
 /* union with a u16 member: the original reloads the pointer after each u16 store */
@@ -2057,7 +2057,7 @@ void Tz__CmAbility__Init(void)
     if (D_0035f230.v == 0) {
         D_0035f230.v = func_001063c0(668, func_00103570());
     }
-    func_002fde18(D_0035f230.v, 0, 668);
+    memset(D_0035f230.v, 0, 668);
 }
 }  // namespace n00277020
 

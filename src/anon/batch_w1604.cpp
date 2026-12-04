@@ -52,9 +52,9 @@ struct Obj { VFn* vt; u8 p4[8]; u32 flags; u8 p10[8]; s32 n; u8 p1c[16]; f32 f2c
 s32 func_00139d78(void*);
 s32 func_00239d10(s32);
 void func_00139570(Obj*);
-void YI__SEQUENCE__SetScaleX(f32, Ent*);
+void YI__SEQUENCE__SetScaleY(f32, Ent*);
 void YI__SEQUENCE__SetScaleZ(f32, Ent*);
-void YI__SEQUENCE__SetScaleXAxis(f32, Ent*);
+void YI__SEQUENCE__SetScaleX(f32, Ent*);
 void YI__SEQUENCE__Control(Ent*);
 s32 func_00239d30(Ent*, s32);
 s32 func_00239d10e(Ent*) asm("func_00239d10");

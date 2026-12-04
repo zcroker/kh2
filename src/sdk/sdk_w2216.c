@@ -3,7 +3,7 @@ extern int D_00367138;
 extern int D_0036713c;
 extern char D_01e3b308[];
 extern void SetT2(unsigned int, int);
-extern void func_002fde18(void *, int, int);
+extern void memset(void *, int, int);
 
 void SetT2_COUNT(int a);  // 0x0030f690: definition moved into src/sdk/libkernl_0030f688.c
 

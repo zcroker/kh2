@@ -82,7 +82,7 @@ void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
 u8 func_00319fb0(void*);  // big_obj_dtor
 void Ti__Afp__dtor(void*);
-void LoadDataFree(...) asm("_ZN2Tz12LoadDataFreeEz");
+void LoadDataFree(...) asm("_ZdlPv");
 u8 Ti__MiniGame__dtor_base(void*);
 void func_002d0ea8(void*);
 s32 func_003060f0(void);  // ee_intr_disabled

@@ -119,7 +119,7 @@ W1636Ent* func_00227d10(s32);
 s32 YS__OBJ__is_valid(u32);
 W1636Vec YS__OBJ__get_bone_pos(f32, u32, u32);
 void func_00105110(void*);
-void func_001024a8(void*);
+void TASK__kill(void*);
 W1636Pad* func_00167f18(s32);
 void musical_combo_pending_set(s32);
 void dk__Sprite3D__setPos(void*, ...);
@@ -229,7 +229,7 @@ void sa__MUSICAL_COMBO__printTask(W1636Task* t)
         return;
     }
 done:
-    func_001024a8(t);
+    TASK__kill(t);
 }
 
 void sa__CIRCLE_MASK_INPUT__create(W1636Group* p, s32 a1, s32 a2, s32 a3) {
@@ -756,5 +756,5 @@ void func_0022b108(W1636Task* t)
         return;
     }
 done:
-    func_001024a8(t);
+    TASK__kill(t);
 }

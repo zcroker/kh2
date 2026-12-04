@@ -132,7 +132,7 @@ extern char D_003716b8[];
 extern char* D_0035ebf8;
 extern char* D_0035ebfc;
 extern char* D_0035ec00;
-void func_002ff2e8(void*, const char*);
+void strcpy(void*, const char*);
 s32 Tz__MCard__GetSystemMode(void);  // get_global_36eb68
 void Tz__MCard__GetFname(void*, s32, s32);
 void Tz__MCard__MakeFname(s32 k);  // 0x00240360: definition moved into src/anon/unit_0023f5b8.cpp

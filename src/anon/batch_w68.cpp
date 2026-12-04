@@ -60,7 +60,7 @@ s32 dk__OcclusionFrustum__culling(f32* pl, f32* box);  // 0x00146c08: definition
 /* ---- 001519f8 ---- */
 s32 func_0023aa98(void*);
 f32 func_00151690(void*);  // scale_ratio_2888_2880
-void YI__SEQUENCE__SetScaleX(void*, f32);  // obj_set_float312_and_flags
+void YI__SEQUENCE__SetScaleY(void*, f32);  // obj_set_float312_and_flags
 void func_00138c68(void*, s32, u32);
 
 void dk__MISSION_GAUGE__updateGauge(u8* p);  // 0x001519f8: definition moved into src/anon/unit_0014ecb8.cpp
@@ -94,7 +94,7 @@ static inline Node2* Next2(Node2* n) { if (!n) return D_0034d840; return n->next
 /* ---- 00168548 ---- */
 extern u8 D_01f18000[];
 extern u8 D_01fc0000[];
-void func_002fde18(void*, u32, u32);
+void memset(void*, u32, u32);
 extern Alloc1* D_0032b91c_a asm("D_0032b91c");
 void func_00168958(void*, u32, u32);  // obj_init_name_string
 
@@ -180,7 +180,7 @@ void ryj__PAX__ensure(LNode* n);  // 0x001dde40: definition moved into src/anon/
 struct E11 { s32 kind; s32 sub; u8 off; u8 pad[3]; s32 key; u8 rest[68]; };
 extern E11* D_0035dcf0;
 void func_002278e0(E11*);
-void func_001024a8(void*);
+void TASK__kill(void*);
 
 void func_00227950(u8* p);  // 0x00227950: definition moved into src/anon/unit_00224780.cpp
 

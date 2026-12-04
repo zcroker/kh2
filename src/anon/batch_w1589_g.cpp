@@ -3,7 +3,7 @@
 extern "C" {
 
 s32 func_00197920(void);
-void func_002ba978(s32);
+void SOUND__pushState10(s32);
 s32 func_002ef7b8(void);
 void func_002bd680(void);
 s32 func_00103570(void);

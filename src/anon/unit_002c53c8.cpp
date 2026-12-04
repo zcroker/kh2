@@ -15,7 +15,7 @@ void clearDrawFrameDisable() asm("_ZN2dk21clearDrawFrameDisableEv");
 void storeImage() asm("_ZN2dk10storeImageEv");
 void setGumiBattleStageNo(u32) asm("setGumiBattleStageNo");
 M53c8* getGumiMenuMode() asm("_Z15getGumiMenuModev");
-void func_001024a8(u8*) asm("func_001024a8");
+void TASK__kill(u8*) asm("TASK__kill");
 void func_002c53c8(u8* t) asm("func_002c53c8");
 void func_002c53c8(u8* t) {
     clearDrawFrameDisable();
@@ -23,7 +23,7 @@ void func_002c53c8(u8* t) {
     setGumiBattleStageNo(*(u32*)(t + 4));
     M53c8* m = getGumiMenuMode();
     m->vt->f0(m);
-    func_001024a8(t);
+    TASK__kill(t);
 }
 }  // namespace n002c53c8
 

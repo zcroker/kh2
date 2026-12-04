@@ -234,7 +234,7 @@ namespace n00165968 {
 struct W1746Elem { u32 w[4]; ~W1746Elem() {} } __attribute__((aligned(16)));
 struct W1746ElemArray { W1746Elem e[64]; };
 extern W1746ElemArray* D_0034c7a0 asm("D_0034c7a0");
-void LoadDataFree(...) asm("_ZN2Tz12LoadDataFreeEz");
+void LoadDataFree(...) asm("_ZdlPv");
 void dk__ObjOcc__exit(void) asm("dk__ObjOcc__exit");
 void dk__ObjOcc__exit(void) {
     W1746ElemArray* p = D_0034c7a0;

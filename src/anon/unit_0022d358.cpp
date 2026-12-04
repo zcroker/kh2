@@ -523,7 +523,7 @@ extern E52* D_0035dcf4 asm("D_0035dcf4");
 extern E84* D_0035dcf0 asm("D_0035dcf0");
 u32 delChk(E52*) asm("func_0022e110");
 void func_002278e0(E84*) asm("func_002278e0");
-void func_001024a8(u8*) asm("func_001024a8");
+void TASK__kill(u8*) asm("TASK__kill");
 void func_0022dc30(u8* t) asm("func_0022dc30");
 void func_0022dc30(u8* t) {
     if (D_0035dcf4 == 0) return;
@@ -535,7 +535,7 @@ void func_0022dc30(u8* t) {
     for (s32 i = 0; i < 128; i++) {
         if (D_0035dcf0[i].id != -1 && D_0035dcf0[i].state == 2) func_002278e0(&D_0035dcf0[i]);
     }
-    func_001024a8(t);
+    TASK__kill(t);
 }
 }  // namespace n0022dc30
 
@@ -718,7 +718,7 @@ namespace n0022e188 {
 extern char D_01dadac0[] asm("D_01dadac0");
 extern char D_003711e8[] asm("D_003711e8");
 extern char D_003711f8[] asm("D_003711f8");
-void func_002feee8(char*, const char*) asm("func_002feee8");
+void strcat(char*, const char*) asm("strcat");
 void strlen(char*) asm("strlen");
 /*TARGET 0022e188*/
 // strlen
@@ -726,9 +726,9 @@ char* sa__EVENT__getPaxFileName(const char* s) asm("sa__EVENT__getPaxFileName");
 // strlen
 char* sa__EVENT__getPaxFileName(const char* s) {
     D_01dadac0[0] = 0;
-    func_002feee8(D_01dadac0, D_003711e8);
-    func_002feee8(D_01dadac0, s);
-    func_002feee8(D_01dadac0, D_003711f8);
+    strcat(D_01dadac0, D_003711e8);
+    strcat(D_01dadac0, s);
+    strcat(D_01dadac0, D_003711f8);
     strlen(D_01dadac0);  // strlen
     return D_01dadac0;
 }
@@ -737,7 +737,7 @@ char* sa__EVENT__getPaxFileName(const char* s) {
 // 0022e1f8 (was src/anon/batch_w51.cpp)
 namespace n0022e1f8 {
 u32* sa__EVENT__get_free_read_wk(u32) asm("sa__EVENT__get_free_read_wk");
-void func_002ff2e8(void*, u32) asm("func_002ff2e8");
+void strcpy(void*, u32) asm("strcpy");
 u32 sa__EVENT__getPaxFileName(u32) asm("sa__EVENT__getPaxFileName");
 u32 func_00227870(u32, void*, u32) asm("func_00227870");
 void YS__FILE__ReadBack(u32, u32, void*, void*) asm("YS__FILE__ReadBack");
@@ -749,7 +749,7 @@ void sa__EVENT__effect_read_set(u32 a0, u32 a1) {
     o[3] = a1;
     o[0] = 2;
     o[4] = (u32)-1;
-    func_002ff2e8(o + 12, a0);
+    strcpy(o + 12, a0);
     u32 s = sa__EVENT__getPaxFileName(a0);
     u32 r = func_00227870(s, o, 0);
     o[5] = r;
@@ -978,7 +978,7 @@ s32 YS__OBJ__is_valid(u32) asm("YS__OBJ__is_valid");
 s32 func_0014f0e0(f32*) asm("func_0014f0e0");
 void sa__EVENT__setScale(s32, u32, f32) asm("sa__EVENT__setScale");
 void func_00106420(f32*) asm("func_00106420");
-void func_001024a8(u8*) asm("func_001024a8");
+void TASK__kill(u8*) asm("TASK__kill");
 void func_0022e728(u8* t) asm("func_0022e728");
 void func_0022e728(u8* t) {
     u32 obj = *(u32*)(t + 4);
@@ -989,7 +989,7 @@ void func_0022e728(u8* t) {
         sa__EVENT__setScale(which, obj, v[0]);
         func_00106420(v);
         *(f32**)(t + 8) = 0;
-        func_001024a8(t);
+        TASK__kill(t);
     } else {
         sa__EVENT__setScale(which, obj, v[0]);
     }
@@ -1075,7 +1075,7 @@ void func_0022e998(u32 a0) {
     }
     func_00106420(s16v);
     *(u32*)(s17 + 8) = 0;
-    func_001024a8(s17);
+    TASK__kill(s17);
 }
 }  // namespace n0022e998
 
@@ -1228,7 +1228,7 @@ namespace n0022ed70 {
 s32 YS__OBJ__is_valid(u8*) asm("YS__OBJ__is_valid");
 s32 func_0014f0e0(f32*) asm("func_0014f0e0");
 void func_00106420(f32*) asm("func_00106420");
-void func_001024a8(u8*) asm("func_001024a8");
+void TASK__kill(u8*) asm("TASK__kill");
 void func_0022ed70(u8* t) asm("func_0022ed70");
 void func_0022ed70(u8* t) {
     u8* obj = *(u8**)(t + 4);
@@ -1238,7 +1238,7 @@ void func_0022ed70(u8* t) {
         *(f32*)(obj + 2472) = v[0];
         func_00106420(v);
         *(f32**)(t + 8) = 0;
-        func_001024a8(t);
+        TASK__kill(t);
     } else {
         *(f32*)(obj + 2472) = v[0];
     }
@@ -1530,7 +1530,7 @@ u8* func_0022f4f0(s32 id) {
 
 // 0022f528 (was src/anon/batch_w225.cpp)
 namespace n0022f528 {
-void func_002ff2e8(void*, void*) asm("func_002ff2e8");
+void strcpy(void*, void*) asm("strcpy");
 void func_00227da8(void*) asm("func_00227da8");
 // 0x001904f0: definition moved into src/anon/unit_001900d0.cpp
 
@@ -1540,7 +1540,7 @@ void sa__EVENT__set_chara(u8* o) asm("sa__EVENT__set_chara");
 void sa__EVENT__set_chara(u8* o) {
     {
         K_w225 t; t.a = -1; t.b = -1; t.c = 0; t.f2 = 0; t.f3 = 0;
-        func_002ff2e8(&t.f3, o + 8);
+        strcpy(&t.f3, o + 8);
     }
     K_w225 k; k.a = *(s16*)(o + 4); k.b = *(s16*)(o + 6); k.c = 0; k.d = -1; k.e = -1; k.f0 = 0; k.f1 = 0;
     func_00227da8(&k);

@@ -473,7 +473,7 @@ namespace n00224b88 {
 extern "C" s32 musical_result_flag_get(...) asm("musical_result_flag_get");
 // 0x0013f1e8: definition moved into src/anon/unit_0013ef70.cpp
 
-extern "C" u32 func_001024a8(...) asm("func_001024a8");
+extern "C" u32 TASK__kill(...) asm("TASK__kill");
 // 0x0019ac30: definition moved into src/anon/unit_00199688.cpp
 
 extern "C" u32 func_001991a8(...) asm("func_001991a8");
@@ -487,7 +487,7 @@ void func_00224b88(u32 a0) {
     } else {
         func_001991a8(99, 0);
     }
-    func_001024a8(s0);
+    TASK__kill(s0);
 }
 }  // namespace n00224b88
 
@@ -757,13 +757,13 @@ void sa__EVENT__set_bin_musical_target(Arg_f* p)
 // 002251c8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002251c8 {
 u32 func_00242ea8(...) asm("func_00242ea8");
-u32 func_002bc1e8(...) asm("func_002bc1e8");
+u32 SOUND__createSe(...) asm("SOUND__createSe");
 /*TARGET 002251c8*/
 void func_002251c8(u32 a0) asm("_Z13func_002251c8j");
 void func_002251c8(u32 a0) {
     u32 s0 = a0;
     if (func_00242ea8(a0) == 0u) {
-        func_002bc1e8(s0);
+        SOUND__createSe(s0);
         return;
     }
 }
@@ -1071,14 +1071,14 @@ void func_00136cc8(void*, s16) asm("func_00136cc8");
 R225* sa__EVENT__get_free_read_wk(void) asm("sa__EVENT__get_free_read_wk");
 u32 SOUND__getBgmFileName(s16) asm("SOUND__getBgmFileName");
 u32 sound_get_bgm_wave_filename_from_header(u32, u32*) asm("sound_get_bgm_wave_filename_from_header");
-char* func_002ff2e8(char*, u32) asm("func_002ff2e8");
+char* strcpy(char*, u32) asm("strcpy");
 void sa__EVENT__read_bgm_data(R225*, u32) asm("sa__EVENT__read_bgm_data");
 void YS__FILE__ReadBack(u32, u32, void (*)(void), R225*) asm("YS__FILE__ReadBack");
 void func_00226030(void) asm("func_00226030");
 s32 func_001688b8(void) asm("func_001688b8");
 void func_00102448(void*, s32) asm("func_00102448");
 static inline void setup225(R225* r, u32 o) {
-    func_002ff2e8(r->name, o);
+    strcpy(r->name, o);
     sa__EVENT__read_bgm_data(r, o);
     YS__FILE__ReadBack(o, r->f20, func_00226030, r);
 }
@@ -2465,7 +2465,7 @@ struct G3 { void* a; s32 b, c; };
 extern G3 D_0035db50 asm("D_0035db50");
 extern u32 D_0035db18 asm("D_0035db18");
 extern char D_01dad918[] asm("D_01dad918");
-void func_002ff2e8(char*, const char*) asm("func_002ff2e8");
+void strcpy(char*, const char*) asm("strcpy");
 void func_00224cf0(u32) asm("func_00224cf0");
 /*TARGET 00227130*/
 void func_00227130(u8* p) asm("func_00227130");
@@ -2473,7 +2473,7 @@ void func_00227130(u8* p) {
     if (D_0035db50.a == 0) goto init;
 cont:
     for (s32 i = 0; i < 32; i++) D_01dad918[i] = 0;
-    func_002ff2e8(D_01dad918, (char*)p + 10);
+    strcpy(D_01dad918, (char*)p + 10);
     strlen(D_01dad918);  // strlen
     {
         u32 x = *(u32*)(p + 4);
@@ -2753,7 +2753,7 @@ u32 func_00227870(u32 a0, u32 a1, u32 a2) {
     s2 = a1;
 
     s0 = func_00225eb8((u32)&D_0035db00, func_00227818(), s1);
-    func_002fde18(s0, 0, 2048);
+    memset(s0, 0, 2048);
     return func_00227858(s0, s2, s1);
 }
 }  // namespace n00227870
@@ -2795,7 +2795,7 @@ namespace n00227950 {
 struct E11 { s32 kind; s32 sub; u8 off; u8 pad[3]; s32 key; u8 rest[68]; };
 extern E11* D_0035dcf0 asm("D_0035dcf0");
 void func_002278e0(E11*) asm("func_002278e0");
-void func_001024a8(void*) asm("func_001024a8");
+void TASK__kill(void*) asm("TASK__kill");
 /*TARGET 00227950*/
 void func_00227950(u8* p) asm("func_00227950");
 void func_00227950(u8* p) {
@@ -2805,18 +2805,18 @@ void func_00227950(u8* p) {
         E11* e = (E11*)(i * sizeof(E11) + (u32)D_0035dcf0);
         if (e->key == key && e->kind == 1 && e->sub == 4 && e->off == 0) func_002278e0(e);
     }
-    func_001024a8(p);
+    TASK__kill(p);
 }
 }  // namespace n00227950
 
 // 00227a08 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00227a08 {
-u32 func_001024a8(u32, u32, u32, u32) asm("_Z13func_001024a8jjjj");
+u32 TASK__kill(u32, u32, u32, u32) asm("_Z10TASK__killjjjj");
 /*TARGET 00227a08*/
 u32 sa__EVENT__setDeleteMarkTask(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28sa__EVENT__setDeleteMarkTaskjjjj");
 u32 sa__EVENT__setDeleteMarkTask(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 4u)))) + 4u) = (u32)(0x00000004u);
-    return func_001024a8(a0, a1, a2, a3);
+    return TASK__kill(a0, a1, a2, a3);
 }
 }  // namespace n00227a08
 
@@ -3130,7 +3130,7 @@ void sa__EVENT__light_ctrl(void) asm("sa__EVENT__light_ctrl");
 void sa__EVENT__audio_ctrl(void) asm("sa__EVENT__audio_ctrl");
 void sa__EVENT__read_ctrl(void) asm("sa__EVENT__read_ctrl");
 void func_00225d30(void) asm("func_00225d30");
-void func_001024a8(void*) asm("func_001024a8");
+void TASK__kill(void*) asm("TASK__kill");
 void func_00228058(void* t) asm("func_00228058");
 void func_00228058(void* t) {
     if (D_0035db10 == 3) {
@@ -3144,7 +3144,7 @@ void func_00228058(void* t) {
         func_00225d30();
     }
     if (D_0035de27 == 1) {
-        func_001024a8(t);
+        TASK__kill(t);
         D_0035de27 = 0;
         D_0035de38 = 0;
     }

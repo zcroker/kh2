@@ -1141,11 +1141,11 @@ void func_001af360(void* a) {
 namespace n001af398 {
 extern u8* D_00350df0 asm("D_00350df0");
 s32 YS__GAMEOVER__exec(u8*) asm("YS__GAMEOVER__exec");
-void func_001024a8(void*) asm("func_001024a8");
+void TASK__kill(void*) asm("TASK__kill");
 void func_001af398(void* t) asm("func_001af398");
 void func_001af398(void* t) {
     if (YS__GAMEOVER__exec(D_00350df0)) return;
-    func_001024a8(t);
+    TASK__kill(t);
 }
 }  // namespace n001af398
 
@@ -1781,7 +1781,7 @@ struct Obj { void** vt; u32 f4; s32 id; u32 f12; u32 h16; u32 f20; u32 h24; };
 void func_001b0330(Obj*) asm("func_001b0330");
 s32 YS__VOICE__is_play(Obj*) asm("YS__VOICE__is_play");
 u32 YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
-s32 func_002bc420(u32) asm("func_002bc420");
+s32 SOUND__isPlaySe(u32) asm("SOUND__isPlaySe");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 void SOUND__setPosSe(u32, u32) asm("SOUND__setPosSe");
 void YS__VOICE__exec(Obj* o) asm("YS__VOICE__exec");
@@ -1794,7 +1794,7 @@ void YS__VOICE__exec(Obj* o)
         return;
     }
     if (!YS__VOICE__is_play(o)) return;
-    if (func_002bc420(o->h16)) {
+    if (SOUND__isPlaySe(o->h16)) {
         if (o->h24 && YS__OBJ__is_exist(o->h24)) {
             SOUND__setPosSe(o->h16, YS__OBJ__get_pos(o->h24));
             return;
@@ -1821,12 +1821,12 @@ u32 YS__VOICE__is_play(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001b0330 from src/anon/batch_w18.cpp
 namespace n001b0330 {
 u32 YS__VOICE__is_play(u32, u32, u32, u32) asm("YS__VOICE__is_play");
-void func_002bc358(u32, u32) asm("func_002bc358");
+void SOUND__destroySe(u32, u32) asm("SOUND__destroySe");
 void u_call4_001b0330(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16u_call4_001b0330jjjj");
 void u_call4_001b0330(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32* p = (u32*)a0;
     if (YS__VOICE__is_play(a0, a1, a2, a3)) {
-        func_002bc358(p[4], 0);
+        SOUND__destroySe(p[4], 0);
         p[4] = 0;
     }
     p[2] = (u32)-1;

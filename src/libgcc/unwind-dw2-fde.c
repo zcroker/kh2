@@ -15,7 +15,6 @@ extern void free (void *);
 extern void abort (void) __attribute__ ((__noreturn__));
 extern size_t strlen (const char *);
 #define NULL ((void *) 0)
-asm ("free = func_002fd408");
 
 /* EE kernel: DIntr returns whether interrupts were enabled. */
 extern int DIntr (void);

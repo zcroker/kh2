@@ -69,7 +69,7 @@ s32 func_002ef7b8(void);
 void* func_0014abd8(void);
 void func_0014aa58(void*, s32, s32);
 void func_002ef7a0(s32, void*);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 u8* func_001058e8(void);
 s32 func_00139d78(void*);
 void func_002579e0(void);

@@ -214,7 +214,7 @@ void Tz__Select__SetCurrent(void*, s32, s32, s32, s32) asm("Tz__Select__SetCurre
 void Tz__Select__SetSelectTop(void*, s32) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetPageMode(void*, s32) asm("Tz__Select__SetPageMode");
 void func_0028b248(void*, s32) asm("func_0028b248");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 W1650Def* func_0016e920(s32) asm("func_0016e920");
 W1650Tbl* func_001d23e0(s32) asm("func_001d23e0");
 W1650Item* YS__COMMAND_ELEM__Get(s32) asm("YS__COMMAND_ELEM__Get");
@@ -333,7 +333,7 @@ void Tz__JmDic__CreateCharaInfo(void)
             func_0028b248(D_0035f200, 7);
         }
     }
-    func_002fde18(w->names, 0, sizeof(w->names));
+    memset(w->names, 0, sizeof(w->names));
 
     if (mode == 19 || mode == 22) {
         W1650Tbl* t = func_001d23e0(func_0016e920(e->xc)->x4c);
@@ -514,7 +514,7 @@ namespace n0029dd00 {
 
 
 
-void func_002ff2e8(char*, const char*) asm("func_002ff2e8");
+void strcpy(char*, const char*) asm("strcpy");
 // 0x0027ae78: definition moved into src/anon/unit_0027a6d8.cpp
 
 extern s8* D_0035f5ac asm("D_0035f5ac");
@@ -530,7 +530,7 @@ void func_0029dd00(void) {
     char buf[128];
     Tz__JMData__MakeFname(buf, 4, func_00293de8(D_0035f5ac[4]));
     char* r = strstr(buf, D_0035f5c8);
-    if (r) func_002ff2e8(r, D_0035f5cc);
+    if (r) strcpy(r, D_0035f5cc);
     Tz__UnitLoad__SetFname(buf);
 }
 }  // namespace n0029dd00
@@ -1269,13 +1269,13 @@ s32 Tz__JmDic__SelCheck(s32 a) {
 namespace n0029edb8 {
 void* func_00103570(void) asm("func_00103570");
 void* func_001063c0(u32, void*) asm("func_001063c0");
-void func_002fde18(void*, s32, u32) asm("func_002fde18");
+void memset(void*, s32, u32) asm("memset");
 extern void* D_0035f5d0 asm("D_0035f5d0");
 /*TARGET 0029edb8*/
 void Tz__JmAnsem__Init(void) asm("Tz__JmAnsem__Init");
 void Tz__JmAnsem__Init(void) {  // alloc_global_obj
     D_0035f5d0 = func_001063c0(20, func_00103570());
-    func_002fde18(D_0035f5d0, 0, 20);
+    memset(D_0035f5d0, 0, 20);
 }
 }  // namespace n0029edb8
 

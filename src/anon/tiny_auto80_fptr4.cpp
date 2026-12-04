@@ -201,9 +201,9 @@ u32 kn__Goofy__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114918: defini
 
 u32 kn__Goofy__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114940: definition moved into src/anon/unit_001142a0.cpp
 
-u32 kn__Aladdin__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114b40: definition moved into src/anon/unit_00114a90.cpp
+u32 kn__Auron__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114b40: definition moved into src/anon/unit_00114a90.cpp
 
-u32 kn__Aladdin__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114b68: definition moved into src/anon/unit_00114a90.cpp
+u32 kn__Auron__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114b68: definition moved into src/anon/unit_00114a90.cpp
 
 u32 func_00114c78(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114c78: definition moved into src/anon/unit_00114a90.cpp
 
@@ -213,13 +213,13 @@ u32 kn__Mulan__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114d90: defini
 
 u32 kn__Mulan__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114db8: definition moved into src/anon/unit_00114a90.cpp
 
-u32 func_00114ee8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114ee8: definition moved into src/anon/unit_00114a90.cpp
+u32 kn__Aladdin__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114ee8: definition moved into src/anon/unit_00114a90.cpp
 
-u32 func_00114f10(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114f10: definition moved into src/anon/unit_00114a90.cpp
+u32 kn__Aladdin__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114f10: definition moved into src/anon/unit_00114a90.cpp
 
-u32 func_00115040(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00115040: definition moved into src/anon/unit_00114a90.cpp
+u32 kn__Sparrow__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00115040: definition moved into src/anon/unit_00114a90.cpp
 
-u32 func_00115068(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00115068: definition moved into src/anon/unit_00114a90.cpp
+u32 kn__Sparrow__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00115068: definition moved into src/anon/unit_00114a90.cpp
 
 u32 func_00115240(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00115240: definition moved into src/anon/unit_00114a90.cpp
 

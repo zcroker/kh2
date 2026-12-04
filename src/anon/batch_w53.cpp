@@ -194,5 +194,5 @@ void Ti__ACTION_PO_JUMP_ROO__on_land(u8* p, u32 b);  // 0x002df7d8: definition m
 Q16* func_002eaba8(Q16* ret, u32, u8* o);  // 002eaba8: moved to src/anon/unit_002eaa68.cpp
 
 // Run all registered exit handlers (newest first), then the final hook, then exit.
-void func_002fd348(s32 code);  // 0x002fd348: definition moved into src/newlib/libc/exit.c
+void exit(s32 code);  // 0x002fd348: definition moved into src/newlib/libc/exit.c
 }

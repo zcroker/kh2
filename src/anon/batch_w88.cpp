@@ -89,7 +89,7 @@ s32 func_001a6d08(u32);
 void func_0028d980(u32, u32, u32, u32, u32, u32, u32, s32, u32);
 void func_00139620(u32);
 void func_001395f8(u32);
-void func_002fde18(u32, u32, u32);
+void memset(u32, u32, u32);
 void Tz__TTPT__UpdateScore(void);
 void func_00106420(void*);
 void dk__Sprite__dtor(u8*);

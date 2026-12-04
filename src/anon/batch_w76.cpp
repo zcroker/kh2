@@ -49,7 +49,7 @@ union HalfOrFloat6 { s16 h[6]; f32 f[6]; };
 /* six s16 values to floats, optionally scaled by a table entry */
 void func_001450e8(HalfOrFloat6* src, s32 idx, HalfOrFloat6* out);  // 0x001450e8: definition moved into src/anon/unit_00144450.cpp
 
-void YI__SEQUENCE__SetScaleX(u8*, f32);  // obj_set_float312_and_flags
+void YI__SEQUENCE__SetScaleY(u8*, f32);  // obj_set_float312_and_flags
 void func_00138c68(u8*, s32, s32);
 // 001547e0: moved to src/anon/unit_00153ea0.cpp
 void dk__GAUGE_ENEMY__updateHP(u8* a, s32 b, s32 c);
@@ -341,12 +341,12 @@ extern char D_0036ef58[];
 extern char D_0036efb8[];
 extern char D_0036ef98[];
 extern char D_0036ef88[];
-void func_002fdfc8(const char*, ...);  // device_vprintf_va
+void printf(const char*, ...);  // device_vprintf_va
 u8* pppCreatePObject(u8*, u8*);
 static inline void AssertFail(const char* expr, const char* file, u32 line)
 {
-    func_002fdfc8(D_0036ef58, expr);  // device_vprintf_va
-    func_002fdfc8(D_0036ef98, file, line);  // device_vprintf_va
+    printf(D_0036ef58, expr);  // device_vprintf_va
+    printf(D_0036ef98, file, line);  // device_vprintf_va
     asm volatile("break");
 }
 void func_001e8ac8(u8* o);  // 0x001e8ac8: definition moved into src/anon/unit_001e8ac8.cpp

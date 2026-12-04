@@ -49,14 +49,14 @@ extern W268FnHolder* func_00243150(s32);
 extern void func_0023fad0(void*);
 void func_002881c0(void);  // 0x002881c0: definition moved into src/anon/unit_002880b8.cpp
 
-s32 func_002fdfc8(const char*, ...);  // device_vprintf_va
+s32 printf(const char*, ...);  // device_vprintf_va
 extern char D_0036e978[], D_0036ed60[], D_0036e998[], D_0036e9d0[], D_0036ed78[], D_0036ed98[];
 void pppMoveDpd(void*, s32);
 s32* ppp_counted_list_items(void*);  // ptr_add4
 void pppMovePdt(s32, s32);
 static inline void assert_fail_1e50a8(const char* e, const char* f, s32 l) {
-    func_002fdfc8(D_0036e978, e);  // device_vprintf_va
-    func_002fdfc8(D_0036e998, f, l);  // device_vprintf_va
+    printf(D_0036e978, e);  // device_vprintf_va
+    printf(D_0036e998, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 void func_001e50a8(s32* a0, s32 a1);  // 0x001e50a8: definition moved into src/anon/unit_001e0cb8.cpp
@@ -71,8 +71,8 @@ struct W268Mgr { u8 pad[0x74]; W268Item* head; };
 W268Item* pppAlloc(void*, s32*);  // alloc_aligned16
 void func_001e79f0(W268Item*);
 static inline void assert_fail_1e7a98(const char* e, const char* f, s32 l) {
-    func_002fdfc8(D_0036ef58, e);  // device_vprintf_va
-    func_002fdfc8(D_0036ef98, f, l);  // device_vprintf_va
+    printf(D_0036ef58, e);  // device_vprintf_va
+    printf(D_0036ef98, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 W268Item* pppCreatePObject(W268Mgr* mgr, W268Owner* own);  // 0x001e7a98: definition moved into src/anon/unit_001e0cb8.cpp

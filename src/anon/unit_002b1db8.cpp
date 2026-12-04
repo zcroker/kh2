@@ -36,7 +36,7 @@ extern U2b1 D_0035f630_u asm("D_0035f630");
 extern S2b1* D_0035f638 asm("D_0035f638");
 T2b1* func_00294000(s32) asm("func_00294000");
 W2b1* func_002a9d68(void) asm("func_002a9d68");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 s32 func_00276c18(void) asm("func_00276c18");
 void* func_00192048(u32) asm("func_00192048");
 void func_00192c90(void*, char*) asm("func_00192c90");
@@ -49,7 +49,7 @@ void Tz__JmPuzzle__ChkImageInfo(void) {
     H2b1* e = t->e;
     W2b1* w = func_002a9d68();
     D_0035f638->cnt = 0;
-    func_002fde18(D_0035f630, 0, 0x168);
+    memset(D_0035f630, 0, 0x168);
     u16* bits;
     for (i = 0; (s32)i < t->count; i++, e++) {
         bits = w->bits;

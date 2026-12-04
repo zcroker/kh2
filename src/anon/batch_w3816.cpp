@@ -41,7 +41,7 @@ extern u8 D_00371cc0[];
 s32 func_002891e8(s32);
 s32 func_002474e0(s32);
 void func_0028dcc0(void*, void*);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 s32 func_00105c30(void);
 s32 YS__MESSAGE__Sprintf(u8*, u8*, s32);
 s32 func_00192b30(s32);

@@ -60,7 +60,7 @@ void func_003058a0(u32);  // FlushCache
 void func_01f18014(u32, void*);
 void func_00170c00(Allocator*);
 void func_00170320(u32);
-void func_002fde18(void*, s32, u32);  // memset
+void memset(void*, s32, u32);  // memset
 u32 func_00102788(u32, s32, s32, void*);  // TASK_MANAGER::create_task
 u32 TASK_MANAGER__create_thread(u32, s32, s32, void*, u32);
 }
@@ -103,7 +103,7 @@ void TITLE__BootInit(void) {
     D_0032b9d8.w &= ~4;
     D_0032b9d8.w &= ~8;
     D_0032b9d8.w &= ~16;
-    func_002fde18(&D_0032b9d0, 0, sizeof(D_0032b9d0));
+    memset(&D_0032b9d0, 0, sizeof(D_0032b9d0));
 }
 
 Allocator* TITLE__GetAllocator(void) { return D_0032b9cc; }

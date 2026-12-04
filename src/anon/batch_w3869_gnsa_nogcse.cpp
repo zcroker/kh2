@@ -38,9 +38,9 @@ extern "C" {
 void sceVu0ScaleVector(f32*, f32*, f32);
 void* func_0020eaf8(s32);
 void func_0020ebd8(s32);
-void pppSnoMdlDttNormDraw(Req20d1d0*, u8);
+void pppSnoMdlDttNormDrawPacket(Req20d1d0*, u8);
 
-void func_0020d1d0(u8* base, Ent20d1d0* e, Ctx20d1d0* c)
+void pppSnoMdlDttNormDraw(u8* base, Ent20d1d0* e, Ctx20d1d0* c)
 {
     Blk20d1d0* m = (Blk20d1d0*)(base + c->off[2] + 160);
     f32* pos = (f32*)(base + c->off[0] + 160);
@@ -97,7 +97,7 @@ void func_0020d1d0(u8* base, Ent20d1d0* e, Ctx20d1d0* c)
     }
     r.q40 = D_00352c18;
     r.b72 = e->b23;
-    pppSnoMdlDttNormDraw(&r, e->b28);
+    pppSnoMdlDttNormDrawPacket(&r, e->b28);
     D_01d9e8c0.f56 = save;
     func_0020ebd8(448);
 }

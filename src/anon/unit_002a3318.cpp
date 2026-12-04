@@ -31,7 +31,7 @@ extern s32 D_00374b9c asm("D_00374b9c");
 extern s32 D_00374b98 asm("D_00374b98");
 u8* func_002766d0(void) asm("func_002766d0");
 void Tz__ScrollBar__SetPos(s32, s32) asm("Tz__ScrollBar__SetPos");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 void func_00138c10(void*, s32) asm("func_00138c10");
 u32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
 s32 func_002954e0(s32) asm("func_002954e0");
@@ -48,7 +48,7 @@ void Tz__JmTreasure__UpdateList(void) {
     u8* o;
     u8* base = func_002766d0();
     Tz__ScrollBar__SetPos(D_0035f214, D_0035f5e4->lim);
-    func_002fde18(D_0035f5e8 + 0x982c, 0, 32);
+    memset(D_0035f5e8 + 0x982c, 0, 32);
     for (i = 0; i < 9; i++) {
         o = D_0035f5e8 + i * 0x1b4 + 0x7974;
         func_00138c10(o, 2);
@@ -58,7 +58,7 @@ void Tz__JmTreasure__UpdateList(void) {
         *(s32*)(o + 0x198) = 0;
         func_00138c10(base + 0xa998 + i * 0x198, 2);
     }
-    func_002fde18(base + 0x110a0, 0, 640);
+    memset(base + 0x110a0, 0, 640);
     sum = 0;
     {
         for (i = 0; i < 15; i++) {

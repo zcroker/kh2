@@ -133,8 +133,8 @@ void func_0031ac78(u8*, s32) asm("func_0031ac78");
 void dk__Sprite__initWork(u8* p) asm("dk__Sprite__initWork");
 
 u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");f32 func_0017ce10(f32) asm("func_0017ce10");
-void YI__SEQUENCE__SetScaleX(u8*, f32) asm("YI__SEQUENCE__SetScaleX");
-void YI__SEQUENCE__SetScaleX(u8*, f32) asm("YI__SEQUENCE__SetScaleX");
+void YI__SEQUENCE__SetScaleY(u8*, f32) asm("YI__SEQUENCE__SetScaleY");
+void YI__SEQUENCE__SetScaleY(u8*, f32) asm("YI__SEQUENCE__SetScaleY");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 void dk__Sprite__create(u8*, s32, u32, u32, s32, s32) asm("dk__Sprite__create");
 void YI__IMAGE__Init(u8*, u32) asm("YI__IMAGE__Init");
@@ -499,7 +499,7 @@ void dk__GAUGE_ENEMY__create(W1632Menu* self) {
 
 // ==== from src/anon/batch_w76.cpp
 namespace src8 {
-void YI__SEQUENCE__SetScaleX(u8*, f32) asm("YI__SEQUENCE__SetScaleX");
+void YI__SEQUENCE__SetScaleY(u8*, f32) asm("YI__SEQUENCE__SetScaleY");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 
 }
@@ -510,7 +510,7 @@ void dk__GAUGE_ENEMY__updateHP(u8* a, s32 b, s32 c) asm("dk__GAUGE_ENEMY__update
 void dk__GAUGE_ENEMY__updateHP(u8* a, s32 b, s32 c)
 {
     f32 v = b;
-    YI__SEQUENCE__SetScaleX(a + c * 408 + 72, v / 100.0f);  // obj_set_float312_and_flags
+    YI__SEQUENCE__SetScaleY(a + c * 408 + 72, v / 100.0f);  // obj_set_float312_and_flags
     s32 n = (s32)-v;
     func_00138c68(a + c * 408 + 48, n, 0);
     if (c == 2) func_00138c68(a + 1272, n, 0);
@@ -1219,7 +1219,7 @@ void func_00138c40(u8*, s32, u32) asm("func_00138c40");
 void func_00139598(u8*) asm("func_00139598");
 void func_001395a8(u8*) asm("func_001395a8");
 s32 func_00155830(u32, f32*, f32*, f32*) asm("func_00155830");
-void YI__SEQUENCE__SetScaleX(u8*, f32) asm("YI__SEQUENCE__SetScaleX");
+void YI__SEQUENCE__SetScaleY(u8*, f32) asm("YI__SEQUENCE__SetScaleY");
 void func_00138d30(u8*, f32) asm("func_00138d30");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 
@@ -1346,7 +1346,7 @@ s32 func_00155758(s32 n, f32* a, s32* b, s32* c, s32* d, f32* ang) {
 namespace src28 {
 f32 func_0017ce10(f32) asm("func_0017ce10");
 s32 func_00155830(s32 a0, f32* a1, f32* a2, f32* a3) asm("func_00155830");
-void YI__SEQUENCE__SetScaleX(u8*) asm("YI__SEQUENCE__SetScaleX");
+void YI__SEQUENCE__SetScaleY(u8*) asm("YI__SEQUENCE__SetScaleY");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 
 }
@@ -1417,7 +1417,7 @@ void dk__GAUGE_PLAYER__createBar(u8* p, u32 a, s32 idx)
     f32 x, y, z;
     func_00139598(e + 6704);
     if (func_00155830(a, &x, &y, &z)) return;
-    YI__SEQUENCE__SetScaleX(e + 6728, x);  // obj_set_float312_and_flags
+    YI__SEQUENCE__SetScaleY(e + 6728, x);  // obj_set_float312_and_flags
     func_001395a8(e + 6704);
     if (idx == 4) {
         func_00138d30(p + 9588, z);
@@ -1432,7 +1432,7 @@ void func_00155ab0(u8* p, s32 v, s32 i) asm("func_00155ab0");
 void func_00155ab0(u8* p, s32 v, s32 i)
 {
     f32 f = (f32)v;
-    YI__SEQUENCE__SetScaleX(p + i * 412 + 6728, f / 100.0f);  // obj_set_float312_and_flags
+    YI__SEQUENCE__SetScaleY(p + i * 412 + 6728, f / 100.0f);  // obj_set_float312_and_flags
     if (i == 9) func_00138c68(p + 11236, (s32)-f, 0);
 }
 }
@@ -1441,7 +1441,7 @@ void func_00155ab0(u8* p, s32 v, s32 i)
 namespace src28 {
 void func_00155b58(u8* p, s32 idx, f32 f) asm("func_00155b58");
 void func_00155b58(u8* p, s32 idx, f32 f) {
-    YI__SEQUENCE__SetScaleX(p + idx * 412 + 6728);  // obj_set_float312_and_flags
+    YI__SEQUENCE__SetScaleY(p + idx * 412 + 6728);  // obj_set_float312_and_flags
     if (idx == 9) func_00138c68(p + 11236, -(s32)(f * 100.0f), 0);
 }
 }
@@ -2385,7 +2385,7 @@ u32 func_00157130(u8* a0) {
 namespace src39 {
 u8* func_0017df58(u32) asm("func_0017df58");
 void dk__GAUGE_PLAYER__checkSummonFaceTask(u32) asm("dk__GAUGE_PLAYER__checkSummonFaceTask");
-void func_001024a8(u8*) asm("func_001024a8");
+void TASK__kill(u8*) asm("TASK__kill");
 
 }
 
@@ -2396,7 +2396,7 @@ void func_00157160(u8* p) {
     u8* o = func_0017df58(0);
     if (o && (((DkGaugeOwner*)o)->flags_588 & 0x400000)) {
         dk__GAUGE_PLAYER__checkSummonFaceTask(((DkGaugeTask*)p)->gauge);
-        func_001024a8(p);
+        TASK__kill(p);
     }
 }
 }

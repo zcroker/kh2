@@ -27,7 +27,7 @@ void* func_001063f0(s32, s32);
 void Tz__ScrollBar__ctor(void*);
 void func_0028d140(void*);
 void func_0031a838(void*);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 }
 struct List { u8 pad[56];
     List(s32 a, s32 b) { func_002889f0(this, a, b); }

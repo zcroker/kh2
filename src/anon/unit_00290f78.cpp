@@ -21,7 +21,7 @@
 namespace Tz {
 u32 u_call4_00139d78_is(u32) asm("_Z16u_call4_00139d78jjjj");
 void dk_Sprite_setNum_raw_is(u32, u32) asm("_ZN2dk6Sprite6setNumEi");
-u32 wtarget_002fde18_is(u32, u32, u32) asm("_Z16wtarget_002fde18jjjj");
+u32 wtarget_002fde18_is(u32, u32, u32) asm("_Z6memsetjjjj");
 void func_00290d68_is(...) asm("Tz__ItemStat__CreateSeq");
 void func_00290f78_is(...) asm("_ZN2Tz8ItemStat8ClearSeqEv");
 u32 func_00291380_is(...) asm("Tz__ItemStat__CheckParam");
@@ -70,7 +70,7 @@ void* ItemStat::ClearSeq() {
 namespace Tz {
 u32 u_call4_00139d78_is(u32) asm("_Z16u_call4_00139d78jjjj");
 void dk_Sprite_setNum_raw_is(u32, u32) asm("_ZN2dk6Sprite6setNumEi");
-u32 wtarget_002fde18_is(u32, u32, u32) asm("_Z16wtarget_002fde18jjjj");
+u32 wtarget_002fde18_is(u32, u32, u32) asm("_Z6memsetjjjj");
 void func_00290d68_is(...) asm("Tz__ItemStat__CreateSeq");
 void func_00290f78_is(...) asm("_ZN2Tz8ItemStat8ClearSeqEv");
 u32 func_00291380_is(...) asm("Tz__ItemStat__CheckParam");

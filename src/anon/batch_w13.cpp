@@ -17,7 +17,7 @@ void func_0013f450(void);
 void func_001666a0(void*);  // zero_fields_0_4_6_8
 void func_00138c10(void*, s32);
 void func_0014e098(s32);
-void func_001024a8(void*);
+void TASK__kill(void*);
 u8 func_00176db0(void*, u32);
 u8 func_0016b558(void*, u32);
 u32 YS__BG__GetCrossPos(u32, u32, u32, u32);

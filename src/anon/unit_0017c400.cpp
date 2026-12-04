@@ -484,7 +484,7 @@ void kn__ModelObj__setStealth(u8* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__se
 void dk__BgObj__hideGroup(u32 id, u32, u32, u32) asm("_Z20dk__BgObj__hideGroupjjjj");
 u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) asm("_Z17YS__AREAINFO__Getjjjj");
 void shake_static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z26shake_static_init_destructjjjj");
-void Tz__MultiSeq__dtor(u8* p, u32, u32, u32) asm("_Z18Tz__MultiSeq__dtorjjjj");
+void Tz__MultiSeq__DeleteSeqArray(u8* p, u32, u32, u32) asm("_Z28Tz__MultiSeq__DeleteSeqArrayjjjj");
 void func_001397d8_i(s32 id) asm("_Z21dk__Obj2D__leaveGroupi");
 f32 FixRadian46(f32 x) asm("_ZN2YS4MATH9FixRadianEf");
 void Activate46(char*) asm("_ZN2YS4UNIT8ActivateEPc");
@@ -677,7 +677,7 @@ f32 YS__MATH__JumpHeightToUpTime(f32 a0) {  // sqrt_scaled_double
 
 // 0017d160 (src/anon/batch_w42.cpp)
 namespace x26 {
-void LoadDataFree(...) asm("_ZN2Tz12LoadDataFreeEz");
+void LoadDataFree(...) asm("_ZdlPv");
 u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 void change_action(void*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 void vm_call(u32, s32, void*, s32) asm("_ZN2YS2VM4callEiP8BD_VALUEi");
@@ -694,7 +694,7 @@ void menu_help_leave(void) asm("_ZN2Tz9CMenuHelp5LeaveEv");
 void ssl_bgm_stop(void) asm("_Z12ssl_bgm_stopjjjj");
 u8* oarashi_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 f32 acos_2f8aa0(f32) asm("_ZN3Axa15InnerProductXYZERKNS_8FVECTOR4ES2_");
-void lay_file_build_data(void*, void*) asm("_ZN2Tz16LayFileBuildDataEPvj");
+void lay_file_build_data(void*, void*) asm("strcpy");
 void select_begin_leave(void*) asm("_ZN2Tz6Select10BeginLeaveEz");
 void select_set_flag(void*, s32) asm("_ZN2Tz6Select7SetFlagEz");
 

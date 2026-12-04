@@ -72,7 +72,7 @@ void dk__Clock__vCountToHMSMS(u32 a0, u32* h, u32* m, u32* s, s32* cs);  // 0x00
 
 // 0015d5d0
 s32 dk__JumpEffect__outIsExist(u32);  // get_global_byte_358700
-void func_001024a8(u32);
+void TASK__kill(u32);
 void func_0013f048(void);
 void func_00236788(void*);  // to_236830
 struct G34b0 { u8 pad[276]; u32 f276; u8 pad2[48]; u32 f328; u32 f332; };

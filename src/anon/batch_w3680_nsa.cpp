@@ -28,7 +28,7 @@ extern McTable* D_0035ec94;
 extern McDirEnt* D_0035ec9c;
 extern char D_003716d8[];
 s32 YI_MCARD_GetFileTableMax(s32, s32) asm("_ZN2YI5MCARD15GetFileTableMaxEii");
-void func_002fde18(void*, s32, u32) asm("_Z16wtarget_002fde18jjjj");
+void memset(void*, s32, u32) asm("_Z6memsetjjjj");
 s32 strcmp(const char*, const char*);
 s32 strlen(const char*);
 

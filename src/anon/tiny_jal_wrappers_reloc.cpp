@@ -20,7 +20,7 @@ u32 func_001d3350(u32, u32, u32, u32);
 u32 func_001db8f8(u32, u32, u32, u32);
 u32 func_002361d0(u32, u32, u32, u32);
 u32 func_00239870(u32, u32, u32, u32);
-u32 Tz__MultiSeq__dtor(u32, u32, u32, u32);
+u32 Tz__MultiSeq__DeleteSeqArray(u32, u32, u32, u32);
 u32 Ti__MGObj__release_work(u32, u32, u32, u32);
 u32 func_002cfeb0(u32, u32, u32, u32);  // obj_init_field1416_bit800
 u32 func_002d0ea8(u32, u32, u32, u32);

@@ -123,7 +123,7 @@ void ryj__PAX__Rebind(u32 a, u32 b);  // 0x001e0230: definition moved into src/a
 extern char D_0036e978[];
 extern char D_0036e998[];
 extern char D_0036e9b0[];
-void func_002fdfc8(const char*, ...);  // device_vprintf_va
+void printf(const char*, ...);  // device_vprintf_va
 void ryj_assert_fail_msg(u32 a, u32 b, u32 c, u32 d);  // 0x001e2ad8: definition moved into src/anon/unit_001e0cb8.cpp
 
 // Zero-fill: words then bytes. The nops reproduce the R5900 short-loop padding.

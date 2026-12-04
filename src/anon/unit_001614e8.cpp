@@ -352,7 +352,7 @@ void Camera::setNoKick() {
 // 001617e8 (was src/anon/batch_w13.cpp)
 namespace n001617e8 {
 void func_0014e098(s32) asm("func_0014e098");
-void func_001024a8(void*) asm("func_001024a8");
+void TASK__kill(void*) asm("TASK__kill");
 extern void (*D_0035e380[])(void) asm("D_0035e380");
 void Camera_onceCover(void*) asm("_ZN2dk6Camera9onceCoverEP4TASK");
 /*TARGET 001617e8*/
@@ -365,7 +365,7 @@ void Camera_onceCover(void* task) asm("_ZN2dk6Camera9onceCoverEP4TASK");
 
 void Camera_onceCover(void* task) {
     func_0014e098(216);
-    func_001024a8(task);
+    TASK__kill(task);
 }
 }  // namespace n001617e8
 
@@ -623,7 +623,7 @@ extern u32 D_0034c778 asm("D_0034c778");
 void func_00161aa8(...) asm("func_00161aa8");
 // 0x0013f1e8: definition moved into src/anon/unit_0013ef70.cpp
 
-extern "C" u32 func_001024a8(...) asm("func_001024a8");
+extern "C" u32 TASK__kill(...) asm("TASK__kill");
 /*TARGET 00161c20*/
 void dk__Camera__singleAfter2CameraTask(u32 a0) asm("_Z34dk__Camera__singleAfter2CameraTaskj");
 void dk__Camera__singleAfter2CameraTask(u32 a0) {
@@ -632,7 +632,7 @@ void dk__Camera__singleAfter2CameraTask(u32 a0) {
         return;
     }
     D_0034c778 = 0;
-    func_001024a8(a0);
+    TASK__kill(a0);
 }
 }  // namespace n00161c20
 
@@ -654,7 +654,7 @@ extern u8 D_0034c771 asm("D_0034c771");
 extern f32 D_00349e10 asm("D_00349e10");
 void func_001623b0(void) asm("func_001623b0");
 void dk__Camera__createSingleCameraTask(void) asm("dk__Camera__createSingleCameraTask");
-void func_001024a8(void*) asm("func_001024a8");
+void TASK__kill(void*) asm("TASK__kill");
 void func_00161a58(s32) asm("func_00161a58");
 void func_00161a80(s32) asm("func_00161a80");
 struct Fade { u32 pad; f32 t; f32 len; f32 k; };
@@ -665,7 +665,7 @@ void f(Fade* o) {
     if (t <= 0.0f) {
         func_001623b0();
         dk__Camera__createSingleCameraTask();
-        func_001024a8(o);
+        TASK__kill(o);
         D_0034c778 = 0;
         D_0034c774 = 0;
         return;
@@ -685,7 +685,7 @@ namespace g00161d48 {
 extern u32 D_0034c774 asm("D_0034c774");
 extern u8 D_0034c770 asm("D_0034c770");
 extern f32 D_00349e10 asm("D_00349e10");
-void func_001024a8(void*) asm("func_001024a8");
+void TASK__kill(void*) asm("TASK__kill");
 void func_00161a58(s32) asm("func_00161a58");
 void func_00161a80(s32) asm("func_00161a80");
 struct Fade { u32 pad; f32 t; f32 len; f32 k; };
@@ -699,7 +699,7 @@ void f(Fade* o) {
     func_00161a80(b);
     if (o->t <= 0.0f) {
         D_0034c770 = 0;
-        func_001024a8(o);
+        TASK__kill(o);
         D_0034c774 = 0;
     }
 }
@@ -718,7 +718,7 @@ struct W1814Obj { u32 pad0; f32 f4; f32 f8; f32 fc; s32 m10; u8 pad[0x1c]; void*
 struct W1814Arg { u32 pad0; f32 f4; u32 pad8; u32 padc; s32 m10; };
 struct W1814Cur { u32 pad0; s32 id; };
 extern W1814Obj* D_0034c774 asm("D_0034c774");
-void func_001024a8(void*) asm("func_001024a8");
+void TASK__kill(void*) asm("TASK__kill");
 void func_00102670(s32, W1814Obj*) asm("func_00102670");
 W1814Obj* func_00102c18(s32, s32, void*) asm("func_00102c18");
 W1814Cur* func_00102c80(void) asm("func_00102c80");
@@ -748,7 +748,7 @@ void dk__Camera__crossFadeStartTask(W1814Arg* a) {
     o->f8 = f;
     o->fc = 128.0f / f;
     o->m10 = a->m10;
-    func_001024a8(a);
+    TASK__kill(a);
 }
 }  // namespace n00161df0
 
@@ -773,12 +773,12 @@ namespace n00161f10 {
 // 00158920: moved to src/yasui/libys/light.cpp
 
 void func_0014e0d8(void*) asm("func_0014e0d8");
-void func_001024a8(void*) asm("func_001024a8");
+void TASK__kill(void*) asm("TASK__kill");
 /*TARGET 00161f10*/
 void dk__Camera__storeImageTask(void* p) asm("dk__Camera__storeImageTask");
 void dk__Camera__storeImageTask(void* p) {
     func_0014e0d8(p);
-    func_001024a8(p);
+    TASK__kill(p);
 }
 }  // namespace n00161f10
 

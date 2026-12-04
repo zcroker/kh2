@@ -13,9 +13,10 @@ namespace dk {
         struct BgObj { s32 model; s32 tex; s32 motionSet; };
 
         char name[32];       // 0
-        u32 model;           // 32: the whole BAR (MAP model)
-        u32 tex;             // 36
-        u32 ocd, occ, och, ocl, owa, mon, bop, plx;  // 40-68
+        u32 bar;             // 32: the whole BAR
+        u32 model;           // 36: the MAP model entry (type 4)
+        u32 tex;             // 40: the MAP texture entry (type 7)
+        u32 ocd, occ, och, ocl, owa, mon, bop;  // 44-68 (ocd/occ: types 5/6, the draw/collision octrees)
         u32 telopImd;        // 72
         u32 telopSqd;        // 76
         u32 pax;             // 80
@@ -31,6 +32,7 @@ namespace dk {
         MapFile();
         ~MapFile() {}
         void clear(void);
+        u32 getMapBarAddress(void);
         u32 getMapModelAddress(void);
         u32 getMapTexAddress(void);
         u32 getOcdAddress(void);
@@ -40,7 +42,6 @@ namespace dk {
         u32 getOwaAddress(void);
         u32 getMonAddress(void);
         u32 getBopAddress(void);
-        u32 getPlxAddress(void);
         u32 getTelopImdAddress(void);
         u32 getTelopSqdAddress(void);
         u32 getPaxAddress(void);

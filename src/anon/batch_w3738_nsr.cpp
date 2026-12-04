@@ -48,7 +48,7 @@ void worldmap__Libretto__flush(Libretto*);
 void YS__OBJENTRY__ReadRequest(u32, s32, s32);
 void func_002be960(Libretto*);
 void worldmap__Obj__applyStateAll(void);
-void func_002bc1e8(s32);
+void SOUND__createSe(s32);
 void func_002c0130(f32, Vec4*, Vec4*);
 void func_002be520(Libretto*);
 void worldmap__Libretto__playVoice(Libretto*, u32);

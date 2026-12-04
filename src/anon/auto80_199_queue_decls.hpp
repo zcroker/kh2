@@ -65,7 +65,7 @@ void func_00104da0(void*);
 
 void func_001050b8();
 
-u32 func_001024a8(...);
+u32 TASK__kill(...);
 
 extern s8 D_0032bb10;
 
@@ -864,7 +864,7 @@ u32 func_00170518(...);
 
 u32 strlen(...);
 
-u32 func_002ff2e8(...);
+u32 strcpy(...);
 
 void YS__CACHE_BUFF__WaitFlush(u32);
 
@@ -2090,7 +2090,7 @@ void func_00321ce8(u32 a0, u32 a1);
 
 void ryj__PAX__watch(u32 a0);
 
-void func_002bc358(u32 a0, u32 a1);
+void SOUND__destroySe(u32 a0, u32 a1);
 
 void func_001dee10(u32 a0);
 
@@ -2293,7 +2293,7 @@ u32 func_00227818();
 
 u32 func_00225eb8(u32, u32, u32);
 
-u32 func_002fde18(...);
+u32 memset(...);
 
 u32 func_00227858(u32, u32, u32);
 
@@ -2580,7 +2580,7 @@ extern u32 D_0035ec8c;
 
 extern u32 D_0035ec94;
 
-u32 func_002feee8(...);
+u32 strcat(...);
 
 u32 YI__MCARD__EntryChangedir(s32 a0, u32 a1, u32 a2);
 
@@ -2604,7 +2604,7 @@ extern u32 D_0035ecc0;
 
 extern u32 D_0035ecd4;
 
-u32 func_002bc420(u32 a0);
+u32 SOUND__isPlaySe(u32 a0);
 
 extern s32 D_0035ece0;
 
@@ -3875,7 +3875,7 @@ u32 field400;
 
 };
 
-void Tz__MultiSeq__dtor(u32);
+void Tz__MultiSeq__DeleteSeqArray(u32);
 
 extern u32 D_0035f440;
 

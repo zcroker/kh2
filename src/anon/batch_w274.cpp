@@ -79,7 +79,7 @@ void kn__Camera__getPosition(void*, V4*);  // vec_copy_at80_if_diff
 void kn__Camera__getReference(void*, V4*);  // vec_copy_at96_if_diff
 s32 YS__OBJ__is_valid(u8*);  // list_contains_ptr
 void kn__Camera__lookAt_2(void*, V4*, V4*);
-void func_001024a8(void*);
+void TASK__kill(void*);
 void sa__EVENT__playerOffsetCameraTask(void* self);  // 0x00232150: definition moved into src/anon/unit_00231500.cpp
 extern f32 D_00349e10;
 void worldmap__Camera__initialize(C6490*);

@@ -13,7 +13,7 @@ typedef struct { int pad[9]; int serve; } ClientData;
 
 extern int CreateSema(SemaParam *);
 extern int WaitSema(int);
-extern int func_002fdfc8(const char *, ...);
+extern int printf(const char *, ...);
 extern void sceSifInitRpc(int);
 extern int func_003092d8(ClientData *, unsigned int, int);
 extern int func_003094b8(ClientData *, int, int, void *, int, void *, int, void (*)(void *), void *);
@@ -33,13 +33,13 @@ int func_002f1b48(void)
     s.maxCount = 1;
     D_00378ae0 = CreateSema(&s);
     if (D_00378ae0 == -1) {
-        func_002fdfc8("CreateSema Error\n");
+        printf("CreateSema Error\n");
         while (1) ;
     }
     sceSifInitRpc(0);
     while (1) {
         if (func_003092d8(&D_01e2d900, 0x80000210, 0) < 0) {
-            func_002fdfc8("bind errr\n");
+            printf("bind errr\n");
             while (1) ;
         }
         if (D_01e2d900.serve != 0) break;

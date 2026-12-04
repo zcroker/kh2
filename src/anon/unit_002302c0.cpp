@@ -305,7 +305,7 @@ s32 YS__OBJ__is_valid(u32) asm("YS__OBJ__is_valid");
 s32 func_0014f0e0(f32*) asm("func_0014f0e0");
 void func_0016ace0(u32, f32*) asm("func_0016ace0");
 void func_00106420(f32*) asm("func_00106420");
-void func_001024a8(Obj230*) asm("func_001024a8");
+void TASK__kill(Obj230*) asm("TASK__kill");
 /*TARGET 002309c8*/
 void sa__EVENT__objMoveTask(Obj230* o) asm("sa__EVENT__objMoveTask");
 void sa__EVENT__objMoveTask(Obj230* o) {
@@ -330,7 +330,7 @@ void sa__EVENT__objMoveTask(Obj230* o) {
         o->x.p = 0;
         o->y.p = 0;
         o->z.p = 0;
-        func_001024a8(o);
+        TASK__kill(o);
     } else {
         v[0] = *px;
         v[1] = *py;

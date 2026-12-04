@@ -13,7 +13,7 @@ extern "C" {
 s32 func_00281100(s32);
 Obj* func_00281180(s32, s32);
 void YS__MESSAGE__Sprintf(char*, const char*, ...);
-void YI__SEQUENCE__SetScaleX(f32, u8*);
+void YI__SEQUENCE__SetScaleY(f32, u8*);
 extern s32 D_0035f010;
 extern Ent* D_0035f248;
 extern u8 D_0035f24d;

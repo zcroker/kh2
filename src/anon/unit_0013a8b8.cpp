@@ -1883,14 +1883,14 @@ extern void* D_003484a0 asm("D_003484a0");
 void dk__COMMAND_DRAW__resetSpecialCommandImage(void) asm("dk__COMMAND_DRAW__resetSpecialCommandImage");
 void func_0013b128(void*) asm("func_0013b128");
 void dk__COMMAND_DRAW__setBGskip(void) asm("dk__COMMAND_DRAW__setBGskip");
-void func_001024a8(u32) asm("func_001024a8");
+void TASK__kill(u32) asm("TASK__kill");
 void dk__COMMAND_DRAW__resetCommandImageTask(u32 a) asm("dk__COMMAND_DRAW__resetCommandImageTask");
 void dk__COMMAND_DRAW__resetCommandImageTask(u32 a) {
     dk__COMMAND_DRAW__resetSpecialCommandImage();
     func_0013b128(D_003484a0);
     *(u32*)((u8*)D_003484a0 + 676) = 0;
     dk__COMMAND_DRAW__setBGskip();
-    func_001024a8(a);
+    TASK__kill(a);
 }
 } // n0013d750
 

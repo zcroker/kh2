@@ -137,14 +137,14 @@ void func_0023d368() {
 // 0023d3d0 (was src/anon/batch_w14.cpp)
 namespace n0023d3d0 {
 u8* func_001058e8(void) asm("func_001058e8");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 void Tz__Config__Init(void) asm("Tz__Config__Init");
 void func_0023d410(void) asm("func_0023d410");
 void Tz__CmTop__ResetCurPos(void) asm("Tz__CmTop__ResetCurPos");
 /*TARGET 0023d3d0*/
 void Tz__MenuCommon__NewGame(void) asm("Tz__MenuCommon__NewGame");
 void Tz__MenuCommon__NewGame(void) {
-    func_002fde18(func_001058e8() + 16796, 0, 5124);
+    memset(func_001058e8() + 16796, 0, 5124);
     Tz__Config__Init();
     func_0023d410();
     Tz__CmTop__ResetCurPos();
@@ -155,12 +155,12 @@ void Tz__MenuCommon__NewGame(void) {
 namespace n0023d410 {
 u32 func_001058e8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001058e8jjjjjjjj");
 u32 func_0023d410(void) asm("_Z13func_0023d410v");
-u32 func_002fde18(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002fde18jjjjjjjj");
+u32 memset(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z6memsetjjjjjjjj");
 /*TARGET 0023d410*/
 u32 func_0023d410(void) asm("_Z13func_0023d410v");
 u32 func_0023d410(void) {
     u32 v0 = ((u32(*)())func_001058e8)();
-    return ((u32(*)(u32, u32, u32))func_002fde18)(v0 + 20000, 255, 1920);
+    return ((u32(*)(u32, u32, u32))memset)(v0 + 20000, 255, 1920);
 }
 }  // namespace n0023d410
 

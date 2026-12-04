@@ -212,7 +212,7 @@ struct Obj232 {
 };
 Obj232* sa__EVENT__get_read_wk_by_name(void*, s32);
 char* sa__EVENT__getAudioFileName(void*);
-char* func_002ff2e8(char*, const char*);
+char* strcpy(char*, const char*);
 u32 func_00227870(char*, void*, void*);
 void func_00226030(void);
 void YS__FILE__ReadBack(char*, u32, void*, void*);

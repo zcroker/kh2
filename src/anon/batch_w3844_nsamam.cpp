@@ -1,7 +1,7 @@
 #include "../common/types.h"
 extern "C" {
 u8* func_002766d0(void);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 void func_0028d980(u8*, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_0023aa78(u8*);
 s32 func_0023aa18(u8*);

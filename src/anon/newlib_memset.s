@@ -5,15 +5,15 @@
 	.set noreorder
 	.set noat
 	.set nomacro
-	.section .text._Z16wtarget_002fde18jjjj,"ax",@progbits
+	.section .text._Z6memsetjjjj,"ax",@progbits
 	.align 2
 	.globl func_002fde18
 	.type func_002fde18, @function
-	.globl _Z16wtarget_002fde18jjjj
-	.type _Z16wtarget_002fde18jjjj, @function
+	.globl _Z6memsetjjjj
+	.type _Z6memsetjjjj, @function
 	.ent func_002fde18
 func_002fde18:
-_Z16wtarget_002fde18jjjj:
+_Z6memsetjjjj:
 	sltiu	$2,$6,8
 	bnez	$2,.L002fde98
 	move	$3,$4
@@ -70,4 +70,4 @@ _Z16wtarget_002fde18jjjj:
 	move	$2,$4
 	.end func_002fde18
 	.size func_002fde18, 192
-	.size _Z16wtarget_002fde18jjjj, 192
+	.size _Z6memsetjjjj, 192

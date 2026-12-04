@@ -7,7 +7,7 @@ struct W1597E20 { s16 id; s16 v; s16 w; s16 pad; s32 a; s32 b; s32 c; };
 struct W1597C20 { s32 pad0; s16 id; s16 v; s16 w; s16 pad; s32 a; s32 b; s32 c[0]; };
 union W1597KU { s32 v; s16 h; };
 struct W1597Obj { s32 n; W1597E20 e[4]; W1597KU key; };
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 s32 func_001a8c10(s32, s32);
 s32 func_00281108(W1597Obj*, s32);
 s32 func_001b77a8(s32);

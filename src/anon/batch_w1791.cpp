@@ -21,7 +21,7 @@ struct Ch {
 void YS__ACTION_LM__control(void* a, Ch* c);  // 0x001d22e0: definition moved into src/anon/unit_001d14e0.cpp
 
 void puts(const char*);
-void func_002fd348(s32) __attribute__((noreturn));
+void exit(s32) __attribute__((noreturn));
 extern char D_00370720[];
 void sceGsSetDefLoadImage(void*, s32, s32, s32, s32, s32, s32, s32);
 void sceGsSyncPath(s32, s32);

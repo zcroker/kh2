@@ -8,7 +8,7 @@ extern O285828* volatile D_0035f2e4;
 s32 func_00103570();
 O285828* func_001063c0(s32, s32);
 void func_00323ad0(void*);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 void Tz__CmNewFlg__Init();
 void func_00285828();  // 0x00285828: definition moved into src/anon/unit_002853b8.cpp
 

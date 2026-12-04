@@ -45,7 +45,7 @@ W1636Vec YS__OBJ__get_bone_pos(f32, u32, u32);
 void* sa__MUSICAL_INPUT__BadPrint(W1636Vec*);
 void sa__MUSICAL_INPUT__BadScore(s32);
 void func_00105110(void*);
-void func_001024a8(void*);
+void TASK__kill(void*);
 W1636Pad* func_00167f18(s32);
 void sa__MUSICAL_INPUT__GoodScore(s32);
 u32 sa__MUSICAL_INPUT__GoodPrint(W1636Vec*);

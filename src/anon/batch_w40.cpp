@@ -133,7 +133,7 @@ extern s32 D_00359810[];
 s32 func_0020eaf8(s32 size);  // 0x0020eaf8: definition moved into src/anon/unit_0020e9f8.cpp
 
 struct F239 { u32 b0 : 1; u32 b1 : 1; u32 rest : 30; };
-void YI__SEQUENCE__SetScaleX(u8* p, f32 f);  // 0x00239f18: definition moved into src/anon/unit_00239988.cpp
+void YI__SEQUENCE__SetScaleY(u8* p, f32 f);  // 0x00239f18: definition moved into src/anon/unit_00239988.cpp
 
 union U241 { u32 w; u8 b; };
 struct E241 { U241 f; u8 pad[28]; };

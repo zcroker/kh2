@@ -436,11 +436,11 @@ s32 YS__MISSION__exec(u1baa58_exit::O_w1568_bb* o)
 
 // 0x1bb220: the mission task: steps the exit sequence of the current mission, then ends the task.
 extern u8* D_01d49320_p asm("D_01d49320");
-void func_001024a8(void*);
+void TASK__kill(void*);
 void func_001bb220(void* t)
 {
     u8* m = D_01d49320_p;
     if (m && YS__MISSION__exec((u1baa58_exit::O_w1568_bb*)m)) return;
-    func_001024a8(t);
+    TASK__kill(t);
 }
 }

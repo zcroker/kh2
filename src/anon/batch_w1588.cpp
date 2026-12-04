@@ -8,7 +8,7 @@ void Tz__JmQuest__UpdateList(void);
 void func_00106420(void*);
 void* func_00103570(void);
 void* func_001063c0(u32, void*);
-void func_002fde18(void*, s32, u32);
+void memset(void*, s32, u32);
 u32 func_002b64c8(void);
 void func_00253b30(char*, u32);
 void func_00170518(char*, s32, s32);
@@ -32,6 +32,6 @@ void Tz__CmStat__Init(void);  // 0x00264388: definition moved into src/anon/unit
 
 s32 func_00285d18(s32 x);  // 0x00285d18: definition moved into src/anon/unit_002853b8.cpp
 
-u32 ResetVoiceState() asm("_ZN2Tz9MenuSound15ResetVoiceStateEv");
+u32 ResetVoiceState() asm("SOUND__popState10");
 u32 ResetVoiceState();  // 0x002ba9c0: definition moved into src/anon/unit_002b9ab8.cpp
 }

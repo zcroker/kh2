@@ -401,8 +401,8 @@ struct S239 {
     f32 x, y, z;
 };
 /*TARGET 00239eb8*/
-void YI__SEQUENCE__SetScaleXAxis(S239* p, f32 v) asm("YI__SEQUENCE__SetScaleXAxis");
-void YI__SEQUENCE__SetScaleXAxis(S239* p, f32 v) {
+void YI__SEQUENCE__SetScaleX(S239* p, f32 v) asm("YI__SEQUENCE__SetScaleX");
+void YI__SEQUENCE__SetScaleX(S239* p, f32 v) {
     p->x = v;
     p->scaled = !(v == 1.0f && p->y == 1.0f && p->z == 1.0f);
 }
@@ -412,8 +412,8 @@ void YI__SEQUENCE__SetScaleXAxis(S239* p, f32 v) {
 namespace n00239f18 {
 struct F239 { u32 b0 : 1; u32 b1 : 1; u32 rest : 30; };
 /*TARGET 00239f18*/
-void YI__SEQUENCE__SetScaleX(u8* p, f32 f) asm("YI__SEQUENCE__SetScaleX");
-void YI__SEQUENCE__SetScaleX(u8* p, f32 f) {  // obj_set_float312_and_flags
+void YI__SEQUENCE__SetScaleY(u8* p, f32 f) asm("YI__SEQUENCE__SetScaleY");
+void YI__SEQUENCE__SetScaleY(u8* p, f32 f) {  // obj_set_float312_and_flags
     *(f32*)(p + 312) = f;
     ((F239*)(p + 184))->b1 = !(*(f32*)(p + 308) == 1.0f && f == 1.0f && *(f32*)(p + 316) == 1.0f);
 }

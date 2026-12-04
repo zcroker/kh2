@@ -50,7 +50,7 @@ void YI__IMAGE__Init(void*, s32);
 /* Declared as returning s32: this gives the original a2, a0, a1 argument move order. */
 s32 YI__SEQUENCE__Init(void*, s32, void*);
 s32 dk__JumpEffect__outIsExist(u32);  // get_global_byte_358700
-void func_001024a8(u32);
+void TASK__kill(u32);
 void func_0013f048(void);
 
 // 0x15d440 (one step of the player) and 0x15d4e8 (the task that waits for it to finish) open this
@@ -67,10 +67,10 @@ void dk__KeyHoleJumpEffect__out(void) {
 }
 
 void dk__KeyHoleJumpEffect__jumpEffectIn_task(u32 a0) {
-    if (!dk__JumpEffect__outIsExist(a0)) { func_001024a8(a0); func_0013f048(); }
+    if (!dk__JumpEffect__outIsExist(a0)) { TASK__kill(a0); func_0013f048(); }
     func_00236788(&D_0034af40);
     if (!(u8)func_00239d30(&D_0034b0e0, D_0034b0e0.loop) && !func_00239d10(&D_0034b0e0)
-        && !*(s32*)(func_0014aba8() + 252)) { func_001024a8(a0); func_0013f048(); }
+        && !*(s32*)(func_0014aba8() + 252)) { TASK__kill(a0); func_0013f048(); }
     YI__SEQUENCE__Control(&D_0034b0e0);
     D_0034b0e0.f148 = 0;
     D_0034b0e0.f14c = 0;

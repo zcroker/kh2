@@ -336,7 +336,7 @@ namespace w100_a21b {
 // float->double promotion libcall is the game's own copy at 0x313b80
 extern "C" {
 extern char D_00370c20[];
-s32 func_002fdfc8(const char*, ...);  // device_vprintf_va
+s32 printf(const char*, ...);  // device_vprintf_va
 void ppp_print_matrix(const char* name, f32* m);  // 0x002234c0: definition moved into src/anon/unit_00222aa8.cpp
 }
 

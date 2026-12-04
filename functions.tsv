@@ -23,7 +23,7 @@ gamemode_global_ctors	00102278
 func_001022c0	001022c0
 TASK__finish	001022e8
 Tz::TaskYield(...)	00102448
-printf(void*)	001024a8
+TASK__kill	001024a8
 _ZN12TASK_MANAGER6CreateEPvj	00102508
 TASK_MANAGER__removeTask	001025f8
 func_00102670	00102670
@@ -140,7 +140,7 @@ _ZN2kn15MemoryAllocator21createMemoryAllocatorEPvj	00106178
 func_00106358	00106358
 Tz::LoadDataAlloc(unsigned int, unsigned int)	001063c0
 _Znaj	001063f0
-Tz::LoadDataFree(...)	00106420
+_ZdlPv	00106420
 _ZdaPv	00106450
 rand_seed	00106490
 kn__vrand	001064a8
@@ -313,11 +313,11 @@ kn__Goofy__Goofy	001148d0
 kn__Goofy__dtor_base	00114918
 kn__Goofy__dtor	00114940
 kn__Goofy__deletingDtor	00114968
-kn__Aladdin__Aladdin	00114ab0
-kn__Aladdin__Aladdin_2	00114af8
-kn__Aladdin__dtor_base	00114b40
-kn__Aladdin__dtor	00114b68
-kn__Aladdin__deletingDtor	00114b90
+kn__Auron__Auron	00114ab0
+kn__Auron__Auron_2	00114af8
+kn__Auron__dtor_base	00114b40
+kn__Auron__dtor	00114b68
+kn__Auron__deletingDtor	00114b90
 func_00114be8	00114be8
 func_00114c30	00114c30
 func_00114c78	00114c78
@@ -328,17 +328,17 @@ kn__Mulan__dtor_base	00114d90
 kn__Mulan__dtor	00114db8
 kn__Mulan__deletingDtor	00114de0
 kn__Mulan__actFlametongue	00114e38
-func_00114e58	00114e58
-func_00114ea0	00114ea0
-func_00114ee8	00114ee8
-func_00114f10	00114f10
-func_00114f38	00114f38
+kn__Aladdin__Aladdin	00114e58
+kn__Aladdin__Aladdin_2	00114ea0
+kn__Aladdin__dtor_base	00114ee8
+kn__Aladdin__dtor	00114f10
+kn__Aladdin__deletingDtor	00114f38
 func_00114f90	00114f90
-kn__Simba__Simba	00114fb0
-func_00114ff8	00114ff8
-func_00115040	00115040
-func_00115068	00115068
-func_00115090	00115090
+kn__Sparrow__Sparrow	00114fb0
+kn__Sparrow__Sparrow_2	00114ff8
+kn__Sparrow__dtor_base	00115040
+kn__Sparrow__dtor	00115068
+kn__Sparrow__deletingDtor	00115090
 func_001150e8	001150e8
 func_00115108	00115108
 _ZN2kn7Sparrow11exec_damageEPN2YS6DAMAGEE	00115128
@@ -3795,7 +3795,7 @@ _ZN2YI8SEQUENCE11GetLoopModeEi	00239d30
 YI__SEQUENCE__SetXRotate	00239d50
 YI__SEQUENCE__SetYRotate	00239da0
 YI__SEQUENCE__SetZRotate	00239df0
-YI__SEQUENCE__SetScaleX	00239f18
+YI__SEQUENCE__SetScaleY	00239f18
 _Z16wtarget_00239fd0jjjj	00239fd0
 func_0023a8e0	0023a8e0
 _ZN2YI8SEQUENCE13GetActiveRGBAEv	0023a918
@@ -3965,7 +3965,7 @@ _ZN2Tz5Munny3GetEv	002424a0
 Tz__Munny__CanAdd	002424c0
 _ZN2Tz5Munny3AddEj	00242500
 Tz__Munny__isEnough	00242560
-_ZN2Tz8DbgSMenu17GameLevelCallbackEi	00242590
+Tz__Munny__Sub	00242590
 Tz__MenuSound__SetCommonSE	002425d0
 _ZN2Tz9MenuSound6PlaySEEib	00242618
 _ZN2Tz9MenuSound12PlaySEDirectEi	00242660
@@ -4615,7 +4615,7 @@ _ZN2Tz8MenuUtil11GetFontTypeEi	0028ddd8
 Tz__MultiSeq__dtor_base	0028e000
 Tz__MultiSeq__dtor_complete	0028e040
 Tz__MultiSeq__dtor_delete	0028e080
-Tz__MultiSeq__dtor	0028e350
+Tz__MultiSeq__DeleteSeqArray	0028e350
 _ZN2Tz8MultiSeq7InitSqdEiPvPN2YI5IMAGEEi	0028e3b8
 func_0028e4c8	0028e4c8
 func_0028e510	0028e510
@@ -4921,8 +4921,8 @@ _ZN5SOUND10allFadeOutEi	002ba848
 sound_stop_all	002ba8a8
 _ZN5SOUND14seVoicePcmStopEv	002ba8e8
 func_002ba948	002ba948
-func_002ba978	002ba978
-Tz::MenuSound::ResetVoiceState()	002ba9c0
+SOUND__pushState10	002ba978
+SOUND__popState10	002ba9c0
 SOUND__voicePlay	002baa08
 _ZN5SOUND11isVoicePlayEi	002baa20
 _ZN5SOUND9voiceStopEi	002baa48
@@ -4953,13 +4953,13 @@ SOUND__muteBgSeOn	002bbe38
 SOUND__silentBgSeOn	002bbed0
 se3d_node_destroy	002bbf68
 sound_create_se_at_pos	002bc188
-Tz::MenuSound::GetBgSeHandle()	002bc1e8
+SOUND__createSe	002bc1e8
 _ZN5SOUND13createEventSeEi	002bc238
 SOUND__createBgLoopSe	002bc288
-Tz::MenuSound::StopBgSeHandle(...)	002bc358
+SOUND__destroySe	002bc358
 SOUND__setPosSe	002bc398
 SOUND__setVolume0	002bc3f0
-Tz::MenuSound::isBgSePlaying(...)	002bc420
+SOUND__isPlaySe	002bc420
 _ZN5SOUND9setReverbEi	002bc458
 SOUND__createIopVoice	002bc588
 _ZN5SOUND11SE3DDisableEv	002bc788
@@ -5685,11 +5685,11 @@ _ZN2YS3absEi	002fd178
 bzero	002fd310
 index	002fd3d0
 malloc	002fd3e8
-func_002fd408	002fd408
+free	002fd408
 _malloc_r	002fd680
-_Z16wtarget_002fde18jjjj	002fde18
+memset	002fde18
 _printf_r	002fdf88
-func_002fdfc8	002fdfc8
+printf	002fdfc8
 _puts_r	002fe018
 puts	002fe0a0
 srand	002fea00
@@ -5703,10 +5703,10 @@ signal	002fed30
 _init_signal	002fed58
 _kill_r	002fed98
 sprintf	002fee78
-Tz::LayFileSetImdData(unsigned int, unsigned int)	002feee8
+strcat	002feee8
 strchr	002ff014
 strcmp	002ff1a4
-Tz::LayFileBuildData(void*, unsigned int)	002ff2e8
+strcpy	002ff2e8
 strlen	002ff3fc
 _strtol_r	002ff970
 strtol	002ffbb0
@@ -7406,7 +7406,7 @@ YS__ENEMYPARAM__Get	001db5a8
 pppRyjDrawMatrixWorld	00200638
 func_00222800	00222800
 sa__EVENT__getPaxFileName	0022e188
-YI__SEQUENCE__SetScaleXAxis	00239eb8
+YI__SEQUENCE__SetScaleX	00239eb8
 func_0023fcd0	0023fcd0
 func_00240a08	00240a08
 Tz__CmStat__AllocPlayerSheet	00267320
@@ -7876,7 +7876,7 @@ func_002d48b8	002d48b8
 func_002db808	002db808
 Ti__ACTION_PO_JUMP_ROO__on_land	002df7d8
 func_002eaba8	002eaba8
-func_002fd348	002fd348
+exit	002fd348
 MENU__pauseExit	001039f8
 kn__ModelHRC__setHierarchy	0011ed90
 kn__ModelMulti__drawSilhouette	00124618
@@ -8290,7 +8290,7 @@ ryj__EFFECT__fade	001dcae0
 ryj__EFFECT__DestroyTask	001dda78
 ryj__PAX__start_group	001de228
 ryj__LASER__move	001e1500
-pppVertexApLc	001ea100
+pppVertexApLcCreatePObject	001ea100
 pppDrawMatrixWood	001eb460
 ppp_srand_up_fv_vrand2	001ee7a8
 ppp_srand_down_fv_vrand2	001ee988
@@ -11462,7 +11462,7 @@ func_00291ba8	00291ba8
 Tz__JmDiagram__GetCharaIdx	002a18d0
 ryj__EFFECT__SortEffect	001dd6a0
 pppVertexAp	001e9e48
-func_001ea1b0	001ea1b0
+pppVertexApLc	001ea1b0
 dk__INFORMATION__init	00323540
 dk__INFORMATION_WINDOW__setMessage	00150940
 dk__LEVELUP_INFO__openChara	001531f8
@@ -11781,7 +11781,7 @@ Ti__Path__search_near_point_from_pre_point	002cdfb0
 ryj__PAX__MANAGER__bind	001dee88
 Tz__CmSLBase__Init	002b4440
 func_00164d60	00164d60
-func_0020d1d0	0020d1d0
+pppSnoMdlDttNormDraw	0020d1d0
 func_0021aee8	0021aee8
 func_00148c50	00148c50
 func_0015b7f8	0015b7f8
@@ -11880,7 +11880,7 @@ YS__OBJ__make_matrix	00193608
 func_00268460	00268460
 dk__WM_LANDING__selectList	002c3638
 func_001f25d0	001f25d0
-pppSnoMdlDttNormDraw	0020d528
+pppSnoMdlDttNormDrawPacket	0020d528
 KeThBP_Update	00221348
 Ti__Cord__draw	002e5518
 func_001f1978	001f1978

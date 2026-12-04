@@ -175,7 +175,7 @@ struct L { s8 n; u8 pad[5]; s8 id[1]; };
 W* func_002766d0(void) asm("func_002766d0");
 s32 func_0028b038(s32) asm("func_0028b038");
 void Tz__ScrollBar__SetPos(s32, s32) asm("Tz__ScrollBar__SetPos");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 s32 func_002892f8(s32) asm("func_002892f8");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 u8* func_002a01c8(s32) asm("func_002a01c8");
@@ -199,7 +199,7 @@ void Tz__JmAnsem__UpdateTopList(void) {
     W* w = func_002766d0();
     s32 m = func_0028b038(D_0035f200);
     Tz__ScrollBar__SetPos(D_0035f214, m);
-    func_002fde18(w->e, 0, 640);
+    memset(w->e, 0, 640);
     s32 cnt = func_002892f8(D_0035f200);
     s32 i;
     for (i = 0; i < cnt; i++) {
@@ -516,7 +516,7 @@ void *func_001063c0(s32, s32) asm("_ZN2Tz13LoadDataAllocEjj");
 void func_00239700(void *) asm("func_00239700");
 void func_0031a838(void *) asm("_Z10ErrorRaisePv");
 void func_0023f800(void *) asm("_ZN2Tz7LayFileC1Ev");
-void func_002fde18(void *, s32, s32) asm("_Z16wtarget_002fde18jjjj");
+void memset(void *, s32, s32) asm("_Z6memsetjjjj");
 /*TARGET 002a0588*/
 void Tz__JmDiagram__Init(void) asm("Tz__JmDiagram__Init");
 void Tz__JmDiagram__Init(void)
@@ -550,7 +550,7 @@ void Tz__JmDiagram__Init(void)
   D_0035f5dc = q;
   D_0035f5e0 = 0;
   D_0035f5e1 = 0;
-  func_002fde18(h, 0, 0x150);
+  memset(h, 0, 0x150);
 }
 }  // namespace n002a0588
 

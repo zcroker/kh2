@@ -168,7 +168,7 @@ extern s32 D_00374c3c asm("D_00374c3c");
 W1610Base *func_002766d0(void) asm("_ZN2Tz6Jiminy9GetSeqTblEv");
 s32 func_0028b038(s32) asm("_ZN2Tz6Select12GetSelectTopEv");
 void Tz__ScrollBar__SetPos(s32, s32) asm("Tz__ScrollBar__SetPos");
-void func_002fde18(void *, s32, s32) asm("_Z16wtarget_002fde18jjjj");
+void memset(void *, s32, s32) asm("_Z6memsetjjjj");
 void func_00138c10(void *, s32) asm("_ZN2dk6Sprite6setNumEi");
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
 s32 func_002954e0(s32) asm("_ZN2Tz10JmWorldSel11isWorldOpenEi");
@@ -187,7 +187,7 @@ void Tz__JmQuest__UpdateList(void)
   s32 new_var;
   s32 idx = func_0028b038(D_0035f200);
   Tz__ScrollBar__SetPos(D_0035f214, idx);
-  func_002fde18(base->name, 0, 640);
+  memset(base->name, 0, 640);
   s32 i;
   for (i = 0; i < 10; i++)
   {

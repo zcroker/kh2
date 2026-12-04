@@ -25,7 +25,7 @@ void SOUND_setReverb(s32) asm("_ZN5SOUND9setReverbEi");
 void TaskYield(u32, u32) asm("func_00102448");
 u32 YS_FILE_GetSize(const char*) asm("_ZN2YS4FILE7GetSizeEPKc");
 void YS_CACHE_BUFF_FixFree(void*) asm("_ZN2YS10CACHE_BUFF7FixFreeEPv");
-void StopBgSeHandle(u32, u32) asm("func_002bc358");
+void StopBgSeHandle(u32, u32) asm("SOUND__destroySe");
 
 extern "C" {
 extern u8 D_0032bae0;

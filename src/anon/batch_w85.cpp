@@ -242,7 +242,7 @@ extern void* D_0035f4e4;
 extern s8 D_00374590[][2];
 u32 func_00103570(void);
 void* func_001063f0(s32, u32);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 void Tz__UnitLoad__Init(s32 idx);  // 002926c0: moved to src/anon/unit_00292620.cpp
 
 extern void* D_0035f200;

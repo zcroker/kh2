@@ -129,7 +129,7 @@ struct Big { u8 pad[0x3610]; Elem e[20]; };
 struct Info { u8 pad[0x18]; u32 mask; };
 struct Tex { s16 h; s16 pad; };
 Big* func_00257770(void) asm("func_00257770");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 void func_00138c10(Elem*, s32) asm("func_00138c10");
 void func_00138c68(Elem*, s32, s32) asm("func_00138c68");
 s32 func_0023aa98(void*) asm("func_0023aa98");
@@ -152,7 +152,7 @@ void Tz__CmStat__UpdateTopList(void) {
     Big* b = func_00257770();
     s32 i;
     Row* tbl[2] = { 0, 0 };
-    func_002fde18(D_0035f0e4 + 0x524, 0, 0x280);
+    memset(D_0035f0e4 + 0x524, 0, 0x280);
     Elem* e = b->e;
     for (i = 19; i >= 0; i--) {
         func_00138c10(e, D_0035ef6c);
@@ -552,7 +552,7 @@ extern u16 D_003736a8[] asm("D_003736a8");
 extern u16 D_003736b0[] asm("D_003736b0");
 extern u16 D_003736b8[] asm("D_003736b8");
 s32 func_00287bc0(void) asm("func_00287bc0");
-void func_002fde18(void *, s32, s32) asm("func_002fde18");
+void memset(void *, s32, s32) asm("memset");
 s32 func_0028b040(s32) asm("func_0028b040");
 u32 func_002670a0(s32) asm("func_002670a0");
 s32 func_00192048(u16) asm("func_00192048");
@@ -573,7 +573,7 @@ void Tz__CmStat__UpdateHelpMess(void)
   W1610Ent *tab = 0;
   s32 obj;
   u32 st = func_00287bc0();
-  func_002fde18(D_0035f0e4->buf, 0, 160);
+  memset(D_0035f0e4->buf, 0, 160);
   if (st == 23)
   {
     u32 v = func_002670a0(func_0028b040(D_0035f01c));

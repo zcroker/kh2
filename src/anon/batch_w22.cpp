@@ -172,7 +172,7 @@ u8* sa__EVENT__get_free_read_wk(void);  // 0x00227a28: definition moved into src
 
 // --- 0022be28
 void func_00226e60(u32);
-void func_001024a8(u32);
+void TASK__kill(u32);
 void func_0022be28(u32 a);  // 0022be28: moved to src/sasa/event_countdown.cpp (linked unit)
 
 // --- 00237508
@@ -215,7 +215,7 @@ void sound_stop_all(void);  // 0x002ba8a8: definition moved into src/anon/unit_0
 // --- 002bc358
 u32 func_002bbda0(u32);
 void se3d_node_destroy(u32, u32);
-void MenuSound_StopBgSeHandle(u32, u32) asm("_ZN2Tz9MenuSound14StopBgSeHandleEz");
+void MenuSound_StopBgSeHandle(u32, u32) asm("SOUND__destroySe");
 // 0x002bc358: definition moved into src/anon/unit_002bb8b0.cpp
 
 // --- 002bca10

@@ -48,7 +48,7 @@ extern s32 D_00371ac8 asm("D_00371ac8");
 s32 func_00246968(s32) asm("func_00246968");
 s32 func_00246840(void) asm("func_00246840");
 Inf* func_001d56c8(u8) asm("func_001d56c8");
-void YI__SEQUENCE__SetScaleX(f32, void*) asm("YI__SEQUENCE__SetScaleX");
+void YI__SEQUENCE__SetScaleY(f32, void*) asm("YI__SEQUENCE__SetScaleY");
 void* func_00192048(s32) asm("func_00192048");
 void func_00192c90(void*, void*) asm("func_00192c90");
 s32 func_00192c40(void*, void*) asm("func_00192c40");
@@ -72,14 +72,14 @@ void Tz__HECO__UpdateScore(void) {
             s32 d;
             s32 flag;
             if (inf->kind < 2) {
-                YI__SEQUENCE__SetScaleX(0.0f, (u8*)&D_0035ed40->f[k] + 24);
+                YI__SEQUENCE__SetScaleY(0.0f, (u8*)&D_0035ed40->f[k] + 24);
                 s2 = (u8*)&D_0035ed40->t[k];
                 func_00192c90(func_00192048(0xcb9b), s2);
             } else if (inf->kind == 2) {
                 e = (u8*)&D_0035ed40->f[k];
                 d = (func_00246840() ? D_00371cc0 : D_00371cb8)[i];
                 d--;
-                YI__SEQUENCE__SetScaleX((f32)inf->n / (f32)d, e + 24);
+                YI__SEQUENCE__SetScaleY((f32)inf->n / (f32)d, e + 24);
                 flag = 0;
                 Ek* ck = &D_0035ed40->c[k];
                 ck->f408 = (s32)func_00192048(0xcc0b);
@@ -94,7 +94,7 @@ void Tz__HECO__UpdateScore(void) {
                 s2 = (u8*)&D_0035ed40->t[k];
                 func_00192c90(func_00192048(0xcb9b), s2);
             } else if (inf->kind == 3) {
-                YI__SEQUENCE__SetScaleX(1.0f, (u8*)&D_0035ed40->f[k] + 24);
+                YI__SEQUENCE__SetScaleY(1.0f, (u8*)&D_0035ed40->f[k] + 24);
                 s2 = (u8*)&D_0035ed40->t[k];
                 YS__MESSAGE__Sprintf(s2, D_00371ab8, inf->n);
                 e = (u8*)&D_0035ed40->h[k];
@@ -155,7 +155,7 @@ extern u8 D_00371cc0[] asm("D_00371cc0");
 s32 func_002891e8(s32) asm("func_002891e8");
 s32 func_002474e0(s32) asm("func_002474e0");
 void func_0028dcc0(void*, void*) asm("func_0028dcc0");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 s32 func_00105c30(void) asm("func_00105c30");
 s32 YS__MESSAGE__Sprintf(u8*, u8*, s32) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(s32) asm("func_00192b30");
@@ -209,7 +209,7 @@ void Tz__HECO__UpdateMaker(u8 flag) {
         func_00138c68(e, (s32)((f32)v / (f32)(cnt - 1) * (f32)c), 0);
     } else {
         func_00138c10(cap, 96);
-        func_002fde18(D_0035ed40 + 14632, 0, 32);
+        memset(D_0035ed40 + 14632, 0, 32);
     }
     u32 f = func_0028af88(D_0035ed20);
     if (func_002474e0(sel)) f |= 0xc0000;

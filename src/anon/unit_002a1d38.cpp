@@ -582,7 +582,7 @@ struct ItemRec { u8 f0, f1; u16 id; u8 f4; u8 f5; u16 f6; u16 f8; };
 union TblPtr { EntTbl* p; u32 w; u16 h; u8 b; };
 extern TblPtr D_0035f5e4 asm("D_0035f5e4");
 u32 func_00276c18(void) asm("func_00276c18");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 ItemRec* YS__TREASURE__TABLE__Each(ItemRec*) asm("YS__TREASURE__TABLE__Each");
 s32 func_00181500(u16) asm("func_00181500");
 s32 func_002a4390(ItemRec*) asm("func_002a4390");
@@ -599,7 +599,7 @@ void Tz__JmTreasure__GetTreasureList(void) {
     s32 cnt = 0;
     s32 r;
     u32 all = func_00276c18();
-    func_002fde18(D_0035f5e4.p, 0, 4316);
+    memset(D_0035f5e4.p, 0, 4316);
     for (;;) {
         it = YS__TREASURE__TABLE__Each(it);
         if (!it) break;
@@ -643,7 +643,7 @@ struct ItemDef { u8 f0, f1, type; };
 union TblPtr { EntTbl* p; u32 w; u16 h; u8 b; };
 extern TblPtr D_0035f5e4 asm("D_0035f5e4");
 u32 func_00276c18(void) asm("func_00276c18");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 ItemRec* YS__TREASURE__TABLE__Each(ItemRec*) asm("YS__TREASURE__TABLE__Each");
 ItemDef* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
@@ -662,7 +662,7 @@ void Tz__JmTreasure__GetNaviList(void) {
     s32 n = 0;
     s32 cnt = 0;
     u32 all = func_00276c18();
-    func_002fde18(D_0035f5e4.p, 0, 4316);
+    memset(D_0035f5e4.p, 0, 4316);
     for (;;) {
         it = YS__TREASURE__TABLE__Each(it);
         if (!it) break;
@@ -709,7 +709,7 @@ struct Tbl { Rec r[512]; Rec s[15]; s32 count; s32 cnt2; u8 pad[12]; Bits bits[1
 union TU { Tbl* p; s16 h; u8 c; };
 extern TU D_0035f5e4 asm("D_0035f5e4");
 s32 func_00276c18(void) asm("func_00276c18");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 Ent* YS__JIGSAW__Each(Ent*) asm("YS__JIGSAW__Each");
 s32 func_001d9d88(Ent*) asm("func_001d9d88");
 s32 func_002a43d0(Ent*) asm("func_002a43d0");
@@ -722,7 +722,7 @@ void Tz__JmTreasure__GetPieceList(void) asm("Tz__JmTreasure__GetPieceList");
 void Tz__JmTreasure__GetPieceList(void) {
     Ent* e; s32 n; s32 cnt; s32 cnt2; s32 flag; s32 i;
     flag = func_00276c18();
-    func_002fde18(D_0035f5e4.p, 0, 4316);
+    memset(D_0035f5e4.p, 0, 4316);
     e = 0;
     n = 0;
     cnt = 0;

@@ -31,7 +31,7 @@ extern "C" {
 union TblPtr { EntTbl* p; u32 w; u16 h; u8 b; };
 extern TblPtr D_0035f5e4;
 u32 func_00276c18(void);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 ItemRec* YS__TREASURE__TABLE__Each(ItemRec*);
 s32 func_00181500(u16);
 s32 func_002a4390(ItemRec*);

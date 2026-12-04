@@ -725,7 +725,7 @@ void YS__EVENT__dtor(void*) asm("YS__EVENT__dtor");
 void func_00105110(void*) asm("func_00105110");
 extern s32 D_01c61b40 asm("D_01c61b40");
 s32 func_001991a8(s32, s32) asm("func_001991a8");
-void func_001024a8(void*) asm("func_001024a8");
+void TASK__kill(void*) asm("TASK__kill");
 struct F197a { u16 pad; u16 b0:1; u8 isB0() { return b0; } };
 void YS__EVENT__ExecTask(void* a) asm("YS__EVENT__ExecTask");
 void YS__EVENT__ExecTask(void* a) {
@@ -741,20 +741,20 @@ void YS__EVENT__ExecTask(void* a) {
         }
         if (flag && func_001991a8(76, D_01c61b40++) != 0) return;
     }
-    func_001024a8(a);
+    TASK__kill(a);
 }
 }  // namespace n00197a00
 
 // ---- 00197ac0 from src/anon/batch_w1732.cpp
 namespace n00197ac0 {
 void YS__EVENT_CAMERA__make_matrix(void*) asm("YS__EVENT_CAMERA__make_matrix");
-void func_001024a8(void*) asm("func_001024a8");
+void TASK__kill(void*) asm("TASK__kill");
 extern u8* D_0035037c asm("D_0035037c");
 void YS__EVENT__ExecCameraTask(void* a) asm("YS__EVENT__ExecCameraTask");
 void YS__EVENT__ExecCameraTask(void* a) {
     u8* p = D_0035037c;
     if (p) YS__EVENT_CAMERA__make_matrix(p + 64);
-    else func_001024a8(a);
+    else TASK__kill(a);
 }
 }  // namespace n00197ac0
 
@@ -764,7 +764,7 @@ extern u32* D_0035037c asm("D_0035037c");
 u32 YS__EVENT__CanStart() asm("_Z19YS__EVENT__CanStartv");
 void func_0014e098(s32) asm("func_0014e098");
 void func_0014e0d8() asm("func_0014e0d8");
-void func_001024a8(u8*) asm("func_001024a8");
+void TASK__kill(u8*) asm("TASK__kill");
 void func_00197af8(u8* t) asm("func_00197af8");
 void func_00197af8(u8* t) {
     if (D_0035037c != 0 && YS__EVENT__CanStart() == 0) {
@@ -776,7 +776,7 @@ void func_00197af8(u8* t) {
         *D_0035037c |= 4;
         return;
     }
-    func_001024a8(t);
+    TASK__kill(t);
 }
 }  // namespace n00197af8
 
@@ -868,11 +868,11 @@ u32 YS__EVENT__LayerOn(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00197cf0 gap: callback (address stored by 0x197d18)
 namespace n00197cf0 {
 u32 YS__EVENT__LayerOn(u8*) asm("_Z18YS__EVENT__LayerOnjjjj");
-void func_001024a8(u8*) asm("func_001024a8");
+void TASK__kill(u8*) asm("TASK__kill");
 void func_00197cf0(u8* t) asm("func_00197cf0");
 void func_00197cf0(u8* t) {
     YS__EVENT__LayerOn(t);
-    func_001024a8(t);
+    TASK__kill(t);
 }
 }  // namespace n00197cf0
 

@@ -4,7 +4,7 @@
 extern u32 D_0032b96c asm("D_0032b96c");
 void func_002ef8d0(void*, u32) asm("func_002ef8d0");
 void func_002c65f8(worldmap::ManagedCamera*) asm("func_002c65f8");
-void func_001024a8(TASK*) asm("func_001024a8");
+void TASK__kill(TASK*) asm("TASK__kill");
 
 namespace worldmap {
 
@@ -82,7 +82,7 @@ s32 CameraManager::update() {
 
 static void exec(TASK* t) {
     if (!s_instance.update()) {
-        func_001024a8(t);
+        TASK__kill(t);
     }
 }
 

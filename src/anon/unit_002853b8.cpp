@@ -232,7 +232,7 @@ extern O285828* volatile D_0035f2e4 asm("D_0035f2e4");
 s32 func_00103570() asm("func_00103570");
 O285828* func_001063c0(s32, s32) asm("func_001063c0");
 void func_00323ad0(void*) asm("func_00323ad0");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 void Tz__CmNewFlg__Init() asm("Tz__CmNewFlg__Init");
 /*TARGET 00285828*/
 void func_00285828() asm("func_00285828");
@@ -246,7 +246,7 @@ void func_00285828() {
     o->e = 0;
     func_00323ad0(o->f);
     D_0035f2e4 = o;
-    func_002fde18(D_0035f2e4, 0, 0x11c);
+    memset(D_0035f2e4, 0, 0x11c);
     Tz__CmNewFlg__Init();
 }
 }  // namespace n00285828

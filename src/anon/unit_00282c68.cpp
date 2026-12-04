@@ -152,7 +152,7 @@ u8 *func_001063c0(s32, s32) asm("_ZN2Tz13LoadDataAllocEjj");
 void func_002361a0(void *) asm("_ZN2YI5IMAGEC1Ev");
 void func_00239700(void *) asm("func_00239700");
 void func_002907c0(void *, s32, s32) asm("_ZN2Tz8MenuFileC1EP9ALLOCATORi");
-void func_002fde18(void *, s32, s32) asm("_Z16wtarget_002fde18jjjj");
+void memset(void *, s32, s32) asm("_Z6memsetjjjj");
 void func_0031a838(void *) asm("_Z10ErrorRaisePv");
 extern short D_00347e40[] asm("D_00347e40");
 extern u8 D_00347e60[] asm("D_00347e60");
@@ -171,7 +171,7 @@ void Tz__CmTutorial__Init(void)
   D_0035f2b0 = a;
   u8 *b = func_001063c0(0x20, func_00103570());
   D_0035f2b4 = b;
-  func_002fde18(b, 0, 0x20);
+  memset(b, 0, 0x20);
   u32 v60 = (u32) D_00347e60;
   u8 *p = func_001063c0(0x840, func_00103570());
   func_002361a0(p);
@@ -699,7 +699,7 @@ struct T446
 extern T446 D_003742c8[] asm("D_003742c8");
 extern u8 *D_0035f2b4 asm("D_0035f2b4");
 u8* func_00258048(void) asm("func_00258048");
-void func_002fde18(void *, s32, s32) asm("func_002fde18");
+void memset(void *, s32, s32) asm("memset");
 s32 func_00181500_c(u16) asm("func_00181500");
 inline u8 *inline_fn(u8 *arg0)
 {
@@ -712,7 +712,7 @@ void Tz__CmTutorial__GetDrawList(s32 kind)
   u32 i = 0;
   s32 n = 0;
   u8 *save = func_00258048();
-  func_002fde18(D_0035f2b4 + 4, 0, 9);
+  memset(D_0035f2b4 + 4, 0, 9);
   for (; (&D_003742c8[i])->id != 0; i++)
   {
     if ((kind != (-1)) && (D_003742c8[i].kind != kind))

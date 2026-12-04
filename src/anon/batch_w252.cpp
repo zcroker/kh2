@@ -1,13 +1,13 @@
 #include "../common/types.h"
 extern "C" {
-s32 func_002fdfc8(const char*, ...);  // device_vprintf_va
+s32 printf(const char*, ...);  // device_vprintf_va
 extern char D_0036e978[], D_0036ed60[], D_0036e998[], D_0036e9d0[], D_0036ec40[];
 void* ppp_counted_list_items(void*);  // ptr_add4
 s32* ppp_counted_list_skip(void*, s32);
 void func_001e5220(s32, s32);
 static inline void assert_fail_1e5610(const char* e, const char* f, s32 l) {
-    func_002fdfc8(D_0036e978, e);  // device_vprintf_va
-    func_002fdfc8(D_0036e998, f, l);  // device_vprintf_va
+    printf(D_0036e978, e);  // device_vprintf_va
+    printf(D_0036e998, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 void func_001e5610(s32* p);  // 0x001e5610: definition moved into src/anon/unit_001e0cb8.cpp

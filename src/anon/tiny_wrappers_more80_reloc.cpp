@@ -52,7 +52,7 @@ u32 func_002b89e4(u32, u32, u32, u32);
 u32 func_002bcd60(u32, u32, u32, u32);
 u32 sceVu0MulMatrix(u32, u32, u32, u32);
 u32 bzero(u32, u32, u32, u32);
-u32 func_002fde18(u32, u32, u32, u32);
+u32 memset(u32, u32, u32, u32);
 u32 _signal_r(u32, u32, u32, u32);
 u32 sprintf(u32, u32, u32, u32);
 u32 _strtol_r(u32, u32, u32, u32);

@@ -24,14 +24,14 @@ f32 func_0020b410() asm("func_0020b410");
 void birth_2(M20bdb0*, I20bdb0*, u8*) asm("birth_2");
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
 void sceVu0Normalize(void*, void*) asm("sceVu0Normalize");
-void func_002fde18(void*, s32, u32) asm("func_002fde18");
+void memset(void*, s32, u32) asm("memset");
 /*TARGET 0020bdb0*/
 void func_0020bdb0(void* self, void* mv, void* itv, u8* buf) asm("func_0020bdb0");
 void func_0020bdb0(void* self, void* mv, void* itv, u8* buf) {
     M20bdb0* m = (M20bdb0*)mv;
     I20bdb0* it = (I20bdb0*)itv;
-    func_002fde18(it, 0, 0xa0);
-    if (buf) func_002fde18(buf, 0, 0x20);
+    memset(it, 0, 0xa0);
+    if (buf) memset(buf, 0, 0x20);
     V20bdb0 v;
     v.x = m->x;
     v.y = m->y;

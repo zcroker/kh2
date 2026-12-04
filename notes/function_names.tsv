@@ -6086,3 +6086,49 @@ addr	name	source	confidence	reason
 002ac8e0	Tz__JmNewInfo__SetPuzzleInfoFlg	opus-helper	likely	JmNewInfo per-category run: sets the seen-bit in GetSram like SetNaviFlg/SetPuzzlePieceFlg; called by the category UpdateNewMark
 0031ae18	dk__Obj2D__dtor_delete	opus-helper	sure	dk::Obj2D vtable D_00347f98 slot 4 (after dtor slot 3): stores the Obj2D vtable and frees through the allocator
 0031a840	dk__Obj2D__dtor_base	opus-helper	likely	only stores the dk::Obj2D vtable D_00347f98; called as the last step of the Obj2D-derived dtors (TREASURE_*_INFO, MUSICAL_COMBO)
+00114ab0	kn__Auron__Auron	opus-fix	sure	was kn__Aladdin__Aladdin: stores vtable D_00346658 whose action table D_003464e8 holds "yukizakura"/"cure" (Auron's, auron.hpp); Aladdin's slashrush/quickplay table D_00346998 belongs to the 0x114e58 class
+00114af8	kn__Auron__Auron_2	opus-fix	sure	was kn__Aladdin__Aladdin_2: second ctor of the same class (vtable D_00346658, yukizakura table D_003464e8)
+00114b40	kn__Auron__dtor_base	opus-fix	sure	was kn__Aladdin__dtor_base: base dtor of the D_00346658 (Auron) class
+00114b68	kn__Auron__dtor	opus-fix	sure	was kn__Aladdin__dtor: slot 0 of Auron vtable D_00346658
+00114b90	kn__Auron__deletingDtor	opus-fix	sure	was kn__Aladdin__deletingDtor: slot 1 of Auron vtable D_00346658
+00114e58	kn__Aladdin__Aladdin	opus-fix	sure	was func_00114e58: stores vtable D_00346b08 and action table D_00346998 with "slashrush"/"quickplay" (aladdin.hpp)
+00114ea0	kn__Aladdin__Aladdin_2	opus-fix	sure	was func_00114ea0: second ctor storing D_00346998/D_00346b08 (Aladdin)
+00114ee8	kn__Aladdin__dtor_base	opus-fix	likely	was func_00114ee8: base dtor of the D_00346b08 class, same shape as the Auron/Mulan dtor_base
+00114f10	kn__Aladdin__dtor	opus-fix	sure	was func_00114f10: slot 0 of Aladdin vtable D_00346b08
+00114f38	kn__Aladdin__deletingDtor	opus-fix	sure	was func_00114f38: slot 1 of Aladdin vtable D_00346b08
+00114fb0	kn__Sparrow__Sparrow	opus-fix	sure	was kn__Simba__Simba: stores vtable D_00346cd8 (slot 3 = kn::Sparrow::exec_damage 0x115128) and action table D_00346b40 with "slash"/"shadowsnipe"/"bonecrusher"
+00114ff8	kn__Sparrow__Sparrow_2	opus-fix	sure	was func_00114ff8: second ctor storing D_00346b40/D_00346cd8 (Sparrow)
+00115040	kn__Sparrow__dtor_base	opus-fix	likely	was func_00115040: base dtor of the D_00346cd8 class, same shape as the other friend dtor_base
+00115068	kn__Sparrow__dtor	opus-fix	sure	was func_00115068: slot 0 of Sparrow vtable D_00346cd8
+00115090	kn__Sparrow__deletingDtor	opus-fix	sure	was func_00115090: slot 1 of Sparrow vtable D_00346cd8
+001ea100	pppVertexApLcCreatePObject	opus-fix	likely	was pppVertexApLc: helper called by 0x1ea1b0; creates a pObject and stores a vertex position. The "pppVertexApLc" particle table row (#177) has main handler 0x1ea1b0
+001ea1b0	pppVertexApLc	opus-fix	sure	was func_001ea1b0: main handler of the "pppVertexApLc" (#177) and "pppVert" (#236) rows of the particle table D_00354bd0
+0020d528	pppSnoMdlDttNormDrawPacket	opus-fix	likely	was pppSnoMdlDttNormDraw: GS packet builder called by 0x20d1d0; the table row "pppSnoMdlDttNorm" (#238) has draw handler 0x20d1d0
+0020d1d0	pppSnoMdlDttNormDraw	opus-fix	sure	was func_0020d1d0: draw handler of the "pppSnoMdlDttNorm" row (#238) of particle table D_00354bd0
+00242590	Tz__Munny__Sub	opus-fix	sure	was _ZN2Tz8DbgSMenu17GameLevelCallbackEi: calls Munny::isEnough(n) then subtracts n from the munny count (save+9280) and returns it; sits after Munny::Set/Get/CanAdd/Add/isEnough
+002bc1e8	SOUND__createSe	opus-fix	sure	was Tz::MenuSound::GetBgSeHandle(): E3 high SOUND::createSe(int); sits in the SOUND run between allocSe and createEventSe
+002bc358	SOUND__destroySe	opus-fix	sure	was Tz::MenuSound::StopBgSeHandle(...): E3 high SOUND::destroySe(unsigned int, int); in the SOUND run between createPolygonSe and setPosSe
+002bc420	SOUND__isPlaySe	opus-fix	likely	was Tz::MenuSound::isBgSePlaying(...): E3 med SOUND::isPlaySe(unsigned int); in the SOUND run between setVolume0 and setReverb
+002ba978	SOUND__pushState10	opus-fix	likely	was func_002ba978: pushes a0 on the stack D_01e2a400[D_003616e0++] and sends it with ssl command (2,10) via 0x2b6c04; paired with 0x2ba9c0
+002ba9c0	SOUND__popState10	opus-fix	likely	was Tz::MenuSound::ResetVoiceState(): pops the stack pushed at 0x2ba978 and resends the previous value with ssl command (2,10); in the SOUND run
+00239eb8	YI__SEQUENCE__SetScaleX	opus-fix	sure	was YI__SEQUENCE__SetScaleXAxis: stores scale x (+308) and the not-(1,1,1) flag; E3 maps the x setter here
+00239f18	YI__SEQUENCE__SetScaleY	opus-fix	sure	was YI__SEQUENCE__SetScaleX: stores scale y (+312), between the x (0x239eb8) and z (0x239f78) setters
+0028e350	Tz__MultiSeq__DeleteSeqArray	opus-fix	likely	was Tz__MultiSeq__dtor: only delete[]s the 380-byte element array at +56; the real dtors 0x28e000/e040/e080 call it between vtable stores
+001024a8	TASK__kill	opus-fix	likely	was printf(void*): stores 0 to the task's first word (clears its function); in the TASK code after TASK::sleep(int/float), not newlib printf (that is 0x2fdfc8)
+002fdfc8	printf	opus-fix	sure	was func_002fdfc8: newlib printf (linked unit src/newlib/libc/printf.c after _printf_r), variadic with format strings
+002fd348	exit	opus-fix	sure	was func_002fd348: newlib exit (linked unit src/newlib/libc/exit.c, between bzero and index); crt0 jumps to it
+002fd408	free	opus-fix	sure	was func_002fd408: newlib free (linked unit src/newlib/libc/malloc.c after malloc); libgcc aliased free to it
+002fde18	memset	opus-fix	sure	was _Z16wtarget_002fde18jjjj: newlib memset (src/anon/newlib_memset.s after memcpy), E3 memset; callers memset(p, 0, n)
+00106420	_ZdlPv	opus-fix	sure	was Tz::LoadDataFree(...): operator delete(void*) between seeds _Znaj and _ZdaPv; E3 high; libsupc++ aliases _ZdlPv to it
+002feee8	strcat	opus-fix	sure	was Tz::LayFileSetImdData(unsigned int, unsigned int): newlib strcat (newlib_strcat.s) between sprintf and strchr; E3 strcat
+002ff2e8	strcpy	opus-fix	sure	was Tz::LayFileBuildData(void*, unsigned int): newlib strcpy (newlib_strcpy.s) between strcmp and strlen; libpad2 aliased strcpy to it
+00149280	dk__MapFile__getMapBarAddress	opus-fix	likely	was dk::MapFile::getMapModelAddress (source name): returns +32, the whole map BAR handle
+00149288	dk__MapFile__getMapModelAddress	opus-fix	sure	was dk::MapFile::getMapTexAddress (source name): returns +36, the type-4 "MAP" entry (type 4 = model, as for the bg objects); E3 agrees
+00149290	dk__MapFile__getMapTexAddress	opus-fix	sure	was dk::MapFile::getOcdAddress (source name): returns +40, the type-7 "MAP" entry (texture); E3 agrees
+00149298	dk__MapFile__getOcdAddress	opus-fix	likely	was dk::MapFile::getOccAddress (source name): +44, BAR type 5 (draw octree); E3 agrees; mapfile.cpp fields shifted one slot (+32..+68)
+001492a0	dk__MapFile__getOccAddress	opus-fix	likely	was dk::MapFile::getOchAddress (source name): +48, BAR type 6 (collision octree); E3 agrees
+001492a8	dk__MapFile__getOchAddress	opus-fix	likely	was dk::MapFile::getOclAddress (source name): +52; E3 getOchAddress
+001492b0	dk__MapFile__getOclAddress	opus-fix	likely	was dk::MapFile::getOwaAddress (source name): +56; E3 getOclAddress
+001492b8	dk__MapFile__getOwaAddress	opus-fix	likely	was dk::MapFile::getMonAddress (source name): +60; E3 getOwaAddress
+001492c0	dk__MapFile__getMonAddress	opus-fix	likely	was dk::MapFile::getBopAddress (source name): +64; E3 getMonAddress
+001492c8	dk__MapFile__getBopAddress	opus-fix	likely	was dk::MapFile::getPlxAddress (source name): +68, BAR type 21 (bg object placement) fed to dk::ObjEntry::setup; E3 med getBopAddress

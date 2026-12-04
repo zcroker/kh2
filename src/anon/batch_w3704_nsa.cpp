@@ -53,7 +53,7 @@ void Tz__Select__SetCurrent(void*, s32, s32, s32, s32);
 void Tz__Select__SetSelectTop(void*, s32);
 void Tz__Select__SetPageMode(void*, s32);
 void func_0028b248(void*, s32);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 W1650Def* func_0016e920(s32);
 W1650Tbl* func_001d23e0(s32);
 W1650Item* YS__COMMAND_ELEM__Get(s32);

@@ -549,7 +549,7 @@ extern char D_00373828[] asm("D_00373828");
 s32 func_00293bc0(void) asm("func_00293bc0");
 u32 func_001a8c10(s32, s32) asm("func_001a8c10");
 s32 YS__MEMBER__is_fix(s32, s32) asm("YS__MEMBER__is_fix");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 char* YS__MESSAGE__Sprintf(char*, char*) asm("YS__MESSAGE__Sprintf");
 s32 func_002595e8(char*, char*) asm("func_002595e8");
 s32 func_00192b30(char*) asm("func_00192b30");
@@ -580,7 +580,7 @@ void Tz__CmParty__MakeInOutMemberName(void) {
         if (YS__MEMBER__is_fix(me, i)) a[0][n] |= 0x80000000;
         n++;
     }
-    func_002fde18(D_0035f0f4 + 5996, 0, 128);
+    memset(D_0035f0f4 + 5996, 0, 128);
     i = 0;
     sep = YS__MESSAGE__Sprintf(buf, D_00373828);
     d = (char*)D_0035f0f4 + 5996;
@@ -604,7 +604,7 @@ void Tz__CmParty__MakeInOutMemberName(void) {
         if (YS__MEMBER__is_fix(D_0035f0f8, i)) a[1][n] |= 0x80000000;
         n++;
     }
-    func_002fde18(D_0035f0f4 + 6124, 0, 128);
+    memset(D_0035f0f4 + 6124, 0, 128);
     i = 0;
     d = (char*)D_0035f0f4 + 6124;
     for (; i < n; i++) {
@@ -1557,7 +1557,7 @@ void Tz__CmCustom__Init() {
     u32 p = func_00103570();
     u32 obj = func_001063c0(152, p);
     D_0035f12c = obj;
-    func_002fde18(obj, 0, 152);
+    memset(obj, 0, 152);
 }
 }  // namespace n0026ed48
 

@@ -32,22 +32,22 @@ s32 entry_megaplace_lamp(W327Mgr388* m, W327Src388* s) {
 typedef struct Buf470 { s32 n0, n1, n2; u8* p0; u8* p1; u8* p2; } Buf470;
 extern u8* D_01d9e6e4_470 asm("D_01d9e6e4");
 u8* pppAlloc(u8*, s32);
-void func_002fde18(u8*, s32, s32);
+void memset(u8*, s32, s32);
 void ppp_assert_fail(char*, char*, s32);
 void func_00206470(u8* base, u8* d, u8* c)
 {
     Buf470* s = (Buf470*)(base + (*(s32**)(c + 12))[0] + 160);
     if (s->p0 == 0 && s->n0 != 0) {
         if ((s->p0 = pppAlloc(D_01d9e6e4_470, s->n0 << 5)) == 0) ppp_assert_fail("NULL != pVal->pvShape", "ryjProg/pppRyjMegaPlace.c", 184);
-        func_002fde18(s->p0, 0, s->n0 << 5);
+        memset(s->p0, 0, s->n0 << 5);
     }
     if (s->p1 == 0 && s->n1 != 0) {
         if ((s->p1 = pppAlloc(D_01d9e6e4_470, s->n1 << 5)) == 0) ppp_assert_fail("NULL != pVal->pvModel", "ryjProg/pppRyjMegaPlace.c", 190);
-        func_002fde18(s->p1, 0, s->n1 << 5);
+        memset(s->p1, 0, s->n1 << 5);
     }
     if (s->p2 == 0 && s->n2 != 0) {
         if ((s->p2 = pppAlloc(D_01d9e6e4_470, s->n2 * 48)) == 0) ppp_assert_fail("NULL != pVal->pvLamp", "ryjProg/pppRyjMegaPlace.c", 196);
-        func_002fde18(s->p2, 0, s->n2 * 48);
+        memset(s->p2, 0, s->n2 * 48);
     }
 }
 

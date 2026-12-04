@@ -114,7 +114,7 @@ void func_001e6000(u8*);  // obj_dec_timer
 
 
 
-void func_002ff2e8(char*, const char*);
+void strcpy(char*, const char*);
 
 
 extern u8* D_0035ee10;
@@ -220,14 +220,14 @@ typedef void (*Fn1e7810)(u8*);
 struct O1e7810 { u8 pad[100]; s32 n; u8 pad2[16]; u8** tbl; };
 void func_001e7810(O1e7810* p);  // 0x001e7810: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_002fdfc8(const char*, ...);  // device_vprintf_va
+void printf(const char*, ...);  // device_vprintf_va
 extern char D_0036ef58[], D_0036efc8[], D_0036ef88[], D_0036ef98[];
 void func_001e7878(u8*);
 void func_001e8ac8(u8*);
 void func_001e8330(u8*);
 static inline void assert1e8bb8(const char* e, const char* f, s32 l) {
-    func_002fdfc8(D_0036ef58, e);  // device_vprintf_va
-    func_002fdfc8(D_0036ef98, f, l);  // device_vprintf_va
+    printf(D_0036ef58, e);  // device_vprintf_va
+    printf(D_0036ef98, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 void func_001e8bb8(u8* p);  // 0x001e8bb8: definition moved into src/anon/unit_001e8ac8.cpp

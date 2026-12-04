@@ -126,7 +126,7 @@ extern u8 D_00352b00;
 s32 func_001dccc8(u32* p, u8 flag);  // 0x001dccc8: definition moved into src/anon/unit_001dbfd8.cpp
 
 s32 dk__Shake__exec(void*);
-void func_001024a8(u32);
+void TASK__kill(u32);
 extern u8 D_01dad990;
 void sa__shakeTask(u32 a);  // 0022cf18: moved to src/sasa/event_layout.cpp (linked unit)
 

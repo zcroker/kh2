@@ -489,7 +489,7 @@ void MENU__ClearMapJump__b13(void) asm("MENU__ClearMapJump");
 void func_00103e78__b13(void) asm("func_00103e78");
 void PROC__start__b13(void*) asm("PROC__start");
 void pad_lock_all__b13(void) asm("pad_lock_all");
-void func_001024a8__b13(void*) asm("func_001024a8");
+void TASK__kill__b13(void*) asm("TASK__kill");
 extern s32 D_0032ba24__b13 asm("D_0032ba24");
 extern s32 D_0032b984__b13 asm("D_0032b984");
 extern s32 D_0032b9bc__b13 asm("D_0032b9bc");
@@ -513,7 +513,7 @@ extern u8 D_0032b9e8__b13[] asm("D_0032b9e8");
 #define func_00103e78 func_00103e78__b13
 #define PROC__start PROC__start__b13
 #define pad_lock_all pad_lock_all__b13
-#define func_001024a8 func_001024a8__b13
+#define TASK__kill TASK__kill__b13
 #define D_0032ba24 D_0032ba24__b13
 #define D_0032b984 D_0032b984__b13
 #define D_0032b9bc D_0032b9bc__b13
@@ -555,7 +555,7 @@ void MENU__pauseExecTask(void* a0)
     }
     PROC__start(D_0032b9e8);
     pad_lock_all();
-    func_001024a8(a0);
+    TASK__kill(a0);
 }
 #undef IsMode156
 }
@@ -573,7 +573,7 @@ void MENU__pauseExecTask(void* a0)
 #undef func_00103e78
 #undef PROC__start
 #undef pad_lock_all
-#undef func_001024a8
+#undef TASK__kill
 #undef D_0032ba24
 #undef D_0032b984
 #undef D_0032b9bc
@@ -902,15 +902,15 @@ void func_00103e58(s32 f10, s32 c) {
 #undef func_00199718
 #undef AREA__MapJump
 
-u32 func_002fde18__b21(u32, u32, u32, u32) asm("func_002fde18");
+u32 memset__b21(u32, u32, u32, u32) asm("memset");
 extern u8 D_0032ba38__b21 asm("D_0032ba38");
-#define func_002fde18 func_002fde18__b21
+#define memset memset__b21
 #define D_0032ba38 D_0032ba38__b21
 // 0x103e78: clears the pending warp.
 u32 func_00103e78(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002fde18((u32)&D_0032ba38, 0x00000000u, 0x0000000cu, a3);
+    return memset((u32)&D_0032ba38, 0x00000000u, 0x0000000cu, a3);
 }
-#undef func_002fde18
+#undef memset
 #undef D_0032ba38
 
 extern u32 D_0032b9e8__b22 asm("D_0032b9e8");

@@ -48,7 +48,7 @@ void func_00154af0(u8* p);
 // 00158920: moved to src/yasui/libys/light.cpp
 
 void func_0014e0d8(void*);
-void func_001024a8(void*);
+void TASK__kill(void*);
 void dk__Camera__storeImageTask(void* p);  // 0x00161f10: definition moved into src/anon/unit_001614e8.cpp
 
 extern s16 D_0034c874;

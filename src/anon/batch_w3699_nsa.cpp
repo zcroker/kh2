@@ -24,7 +24,7 @@ extern s32 D_00371ac8;
 s32 func_00246968(s32);
 s32 func_00246840(void);
 Inf* func_001d56c8(u8);
-void YI__SEQUENCE__SetScaleX(f32, void*);
+void YI__SEQUENCE__SetScaleY(f32, void*);
 void* func_00192048(s32);
 void func_00192c90(void*, void*);
 s32 func_00192c40(void*, void*);

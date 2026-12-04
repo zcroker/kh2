@@ -9,7 +9,7 @@ Big9cd* func_002766d0(void);
 s32 func_0028b038(u32);
 void Tz__ScrollBar__SetPos(u32, s32);
 void func_00138c10(Spr9cd*, u32);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 s32 func_0028afa8(u32);
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32);
 s32 func_002954e0(s32);
@@ -30,7 +30,7 @@ void Tz__JmDic__UpdateWorldSel(void) {
     s32 i, k, cnt, v;
     Tz__ScrollBar__SetPos(D_0035f214, n);
     for (i = 0; i < 10; i++) func_00138c10(&b->spr[i], 2);
-    func_002fde18(D_0035f5ac->names, 0, 640);
+    memset(D_0035f5ac->names, 0, 640);
     k = 0;
     cnt = func_0028afa8(D_0035f200);
     if (cnt >= 11) cnt = 10;

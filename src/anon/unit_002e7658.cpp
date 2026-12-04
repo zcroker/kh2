@@ -3,7 +3,7 @@
 // 0x2e7658-0x2e7ae0: a work area with two parts (a flag and a state block), plus the axis
 // vectors and +-pi/2 constants that this file's static initialiser (0x2e7870) sets.
 
-extern "C" void func_002fde18(void*, s32, u32);  // memset
+extern "C" void memset(void*, s32, u32);  // memset
 extern "C" u8* func_001058e8(void);
 
 struct Flag2e7688 {
@@ -85,8 +85,8 @@ Work2e7738::~Work2e7738() {
 void Work2e7738::init() {
     flag.init();
     state.init();
-    func_002fde18(x, 0, sizeof(x));
-    func_002fde18(y, 0, sizeof(y));
+    memset(x, 0, sizeof(x));
+    memset(y, 0, sizeof(y));
 }
 
 u8* Work2e7738::getX(s32 i) {

@@ -76,7 +76,7 @@ s32 YS__ITEM__MagicToItem(s32);
 W1712Rec* YS__ITEM_TABLE__Get(s32);
 s32 kn__FriendSaveRam__item2index(s16, s32);
 u8* W1712_getSaveRam(void) asm("_Z10getSaveRamv");
-void W1712_memset(void*, s32, u32) asm("_Z16wtarget_002fde18jjjj");
+void W1712_memset(void*, s32, u32) asm("_Z6memsetjjjj");
 u8* W1712_GetSheet(void*, s32) asm("_ZN2Tz9PartyInfo8GetSheetEi");
 s32 W1712_HasAnsemEntry(u32) asm("_ZN2Tz6JmInfo13HasAnsemEntryEj");
 W1712Item* W1712_ItemEach(W1712Item*) asm("_ZN2YS10ITEM_TABLE4EachEPKS0_");

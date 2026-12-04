@@ -296,7 +296,7 @@ s32 YS__OBJ__is_valid(u32);  // list_contains_ptr
 s32 func_0014f0e0(f32*);
 void func_0016ace0(u32, f32*);
 void func_00106420(f32*);
-void func_001024a8(Obj230*);
+void TASK__kill(Obj230*);
 void sa__EVENT__objMoveTask(Obj230* o);  // 0x002309c8: definition moved into src/anon/unit_002302c0.cpp
 
 // ---- 00245a90
@@ -331,7 +331,7 @@ s32 func_001a6d08(s32);
 void func_0028d980(Win24a*, s32, s32, s32, u32, s32, s32, s32, s32);
 void func_00139620(Win24a*);
 void func_001395f8(u8*);
-void func_002fde18(u8*, s32, s32);
+void memset(u8*, s32, s32);
 u8* func_001d56c8(s32);
 u32 YS__MESSAGE__Sprintf(u8*, char*, u32);
 s32 func_00192b30(u32);

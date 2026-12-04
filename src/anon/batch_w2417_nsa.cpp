@@ -21,7 +21,7 @@ extern U2b1 D_0035f630_u asm("D_0035f630");
 extern S2b1* D_0035f638;
 T2b1* func_00294000(s32);
 W2b1* func_002a9d68(void);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 s32 func_00276c18(void);
 void* func_00192048(u32);
 void func_00192c90(void*, char*);

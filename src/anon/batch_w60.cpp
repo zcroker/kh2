@@ -56,7 +56,7 @@ s32 func_001dc5f0(s32);
 void func_0013f608(void*);
 s32 func_001466b0(void*);  // mat4_transform_vecs
 s32 func_00146cb0(void*, void*);
-void func_002bc358(s32, s32);
+void SOUND__destroySe(s32, s32);
 void* YS__MESSAGE__Sprintf(void*, const char*, u32);
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, void*, u32, s32);
 void YS__MESSAGEDRAW__draw(void*, void*, void*, void*);
@@ -121,7 +121,7 @@ void YS__OBJ__prepare_jump(void*, void*);
 u32 func_0023a918(void*);
 s32 DIntr(void);
 void EIntr(void);  // ee_intr_get_enable
-void func_002fd408(void*);
+void free(void*);
 
 // Is `id` in the -1-terminated id table?
 // 00103428: moved to src/common/unit_001031b0.cpp

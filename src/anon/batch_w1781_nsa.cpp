@@ -3,7 +3,7 @@
 extern "C" {
 
 s32 sa__MUSICAL__getScore(void);
-void YI__SEQUENCE__SetScaleX(void* p, f32 v);
+void YI__SEQUENCE__SetScaleY(void* p, f32 v);
 
 static inline f32 w1781_clamp(f32 x, f32 lo, f32 hi) {
     f32 r;

@@ -264,7 +264,7 @@ void SOUND__worldInit(void) {
 namespace n002b9f28 {
 void func_002b7fbc(s32) asm("func_002b7fbc");
 void func_002bc798(void) asm("func_002bc798");
-void func_002ba9c0(void) asm("func_002ba9c0");
+void SOUND__popState10(void) asm("SOUND__popState10");
 void SOUND__destroySeBank(s32) asm("SOUND__destroySeBank");
 void SE_BANK__objectClear(void*) asm("SE_BANK__objectClear");
 void SE_BANK__objectDestroy(void*) asm("SE_BANK__objectDestroy");
@@ -282,7 +282,7 @@ void SOUND__areaInit(u8 a) {
     if (a) func_002b7fbc(1);
     else func_002b7fbc(0);
     func_002bc798();
-    func_002ba9c0();
+    SOUND__popState10();
     SOUND__destroySeBank(2);
     SOUND__destroySeBank(3);
     SE_BANK__objectClear(&D_01e2a410);
@@ -305,7 +305,7 @@ void SE_BANK__clearGumi(void*) asm("SE_BANK__clearGumi");
 void func_002b9b78(void) asm("func_002b9b78");
 void func_002ba390(void) asm("func_002ba390");
 void func_002bc798(void) asm("func_002bc798");
-void func_002ba9c0(void) asm("func_002ba9c0");
+void SOUND__popState10(void) asm("SOUND__popState10");
 void SOUND__destroySeBank(s32) asm("SOUND__destroySeBank");
 void func_002baa60(void) asm("func_002baa60");
 void SOUND__destroyIopVoiceBank(s32) asm("SOUND__destroyIopVoiceBank");
@@ -320,7 +320,7 @@ void SOUND__gumiInit(void) {
     func_002b9b78();
     func_002ba390();
     func_002bc798();
-    func_002ba9c0();
+    SOUND__popState10();
     SOUND__destroySeBank(2);
     SOUND__destroySeBank(3);
     func_002baa60();
@@ -857,9 +857,9 @@ namespace n002ba978 {
 u32 func_002b6c04(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002b6c04jjjjjjjj");
 extern u8 D_01e2a400 asm("D_01e2a400");
 /*TARGET 002ba978*/
-u32 func_002ba978(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002ba978jjjjjjjj");
+u32 SOUND__pushState10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18SOUND__pushState10jjjjjjjj");
 extern u32 D_003616e0_z asm("D_003616e0");
-u32 func_002ba978(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 SOUND__pushState10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
 
     u32 base = (u32)&D_01e2a400;
     u32 idx = D_003616e0_z;
@@ -881,9 +881,9 @@ extern s32 D_003616e0 asm("D_003616e0");
 extern u32 D_01e2a400[] asm("D_01e2a400");
 // 0x00285d18: definition moved into src/anon/unit_002853b8.cpp
 
-u32 ResetVoiceState() asm("_ZN2Tz9MenuSound15ResetVoiceStateEv");
+u32 ResetVoiceState() asm("SOUND__popState10");
 /*TARGET 002ba9c0*/
-u32 ResetVoiceState() asm("_ZN2Tz9MenuSound15ResetVoiceStateEv");
+u32 ResetVoiceState() asm("SOUND__popState10");
 u32 ResetVoiceState() {
     s32 t = D_003616e0;
     u32 a = 0;

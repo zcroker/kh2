@@ -1,7 +1,7 @@
 /* libkernl / libpad2 / libmc misc (Sony PS2 Runtime Library 3.0.0) */
 extern int dma_spr_addr(int a);
 extern void dma_wait_channel_stop(void *p);
-extern void func_002fde18(void *, int, int);
+extern void memset(void *, int, int);
 extern int DIntr(void);
 extern void EIntr(void);
 extern void sceSifAddCmdHandler(int n, void *fn, void *arg);

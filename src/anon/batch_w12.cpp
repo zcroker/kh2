@@ -16,7 +16,7 @@ void func_00138c10(void*, s32);
 void* func_00140df0(void);
 void func_00140f10(void*);
 void func_00140dd0(void*);
-void func_001024a8(void*);
+void TASK__kill(void*);
 void* func_001050c8(void);
 void YS__OBJ__is_valid(u32);  // list_contains_ptr
 void func_0016bd60(u32, s32);
@@ -94,7 +94,7 @@ void ScisSpriteMessage_draw(u8*) asm("_ZN2dk17ScisSpriteMessage4drawEv");
 
 
 // Deleting destructor: reset vtable, run base dtor, free.
-void kn__Aladdin__deletingDtor(void** p);  // 0x00114b90: definition moved into src/anon/unit_00114a90.cpp
+void kn__Auron__deletingDtor(void** p);  // 0x00114b90: definition moved into src/anon/unit_00114a90.cpp
 
 void kn__modelShift(void* p);  // 0x0011f3e0: definition moved into src/anon/unit_0011c128.cpp
 

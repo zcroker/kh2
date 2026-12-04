@@ -415,14 +415,14 @@ namespace n0014cd98 {
 u32 dk__Vsync__setGameSpeed_2(f32) asm("_Z25dk__Vsync__setGameSpeed_2f");
 // 0x0013f1e8: definition moved into src/anon/unit_0013ef70.cpp
 
-extern "C" u32 func_001024a8(...) asm("func_001024a8");
+extern "C" u32 TASK__kill(...) asm("TASK__kill");
 extern u8 D_004574b8 asm("D_004574b8");
 u32 func_0014f0b0(...) asm("func_0014f0b0");
 /*TARGET 0014cd98*/
 u32 dk__Vsync__gameSpeedTask(u32 a0) asm("_Z24dk__Vsync__gameSpeedTaskj");
 u32 dk__Vsync__gameSpeedTask(u32 a0) {
     if (func_0014f0b0(&D_004574b8) == 0u) {
-        func_001024a8(a0);
+        TASK__kill(a0);
     }
     return dk__Vsync__setGameSpeed_2(*(f32*)&D_004574b8);
 }

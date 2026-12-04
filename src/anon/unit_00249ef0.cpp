@@ -584,7 +584,7 @@ s32 func_001a6d08(s32) asm("func_001a6d08");
 void func_0028d980(Win24a*, s32, s32, s32, u32, s32, s32, s32, s32) asm("func_0028d980");
 void func_00139620(Win24a*) asm("func_00139620");
 void func_001395f8(u8*) asm("func_001395f8");
-void func_002fde18(u8*, s32, s32) asm("func_002fde18");
+void memset(u8*, s32, s32) asm("memset");
 u8* func_001d56c8(s32) asm("func_001d56c8");
 u32 YS__MESSAGE__Sprintf(u8*, char*, u32) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(u32) asm("func_00192b30");
@@ -603,7 +603,7 @@ void Tz__TRTE__CreateScore(void) {
     D_0035ed88.p->f405 = 1;
     Sub24a* sb = &D_0035ed88.p->sub;
     sb->flags |= 8;
-    func_002fde18(D_0035ed98.p, 0, 32);
+    memset(D_0035ed98.p, 0, 32);
     D_0035ed88.p->f408 = D_0035ed98.p;
     u8* buf = D_0035ed98.p;
     u8* v = func_001d56c8(10);

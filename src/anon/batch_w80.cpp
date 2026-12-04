@@ -297,7 +297,7 @@ s32 func_0016f7a0(u32);  // get_bit28
 s32 YS__OBJENTRY__AllocFriendPriority(u32);  // in_id_special_range
 s32 func_00170978(char*);
 char* strrchr(char*, s32);
-void func_002ff2e8(char*, const char*);
+void strcpy(char*, const char*);
 void YS__CACHE_BUFF__remove_header(U0_Blk*, u32);
 s32 YS__OBJ__is_jump(U0_Act*);  // obj_is_enabled
 s32 YS__OBJ__can_control(U0_Act*);  // vtable_call_slot64_flags
@@ -345,7 +345,7 @@ s32 func_001a6d08(u32);
 void func_0028d980(...);
 void func_00139620(U10_CurObj*);
 void func_001395f8(U10_CurObj*);
-void func_002fde18(void*, s32, u32);
+void memset(void*, s32, u32);
 void Tz__HEFT__UpdateScore(void);
 U11_SprInfo* func_0023f1b0(u32);
 u32 func_0023c4b8(U11_SprInfo*, u32);
@@ -381,7 +381,7 @@ void func_002bb5f8(U20_Fade*);
 void SE3D__checkVolume(U20_Fade*);
 void func_002b9728(u32, u32, s32, s32);
 void func_002b95e8(u32, u32, s32, s32);
-void func_002bc358(u32, u32);
+void SOUND__destroySe(u32, u32);
 void func_00239870(u8*);
 void YI__WIN_SEQ__dtor(u8*);
 void YS__WINDOW__dtor_base(u8*);

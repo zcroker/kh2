@@ -501,7 +501,7 @@ struct O2a7d { s32 count; P2a7d e[64]; };
 union U2a7d { O2a7d* p; u32 w; s16 h; };
 extern U2a7d D_0035f600;
 T2a7d* func_00294000(s32);
-void func_002fde18(void*, s32, u32);
+void memset(void*, s32, u32);
 u8* func_001d56c8(u16);
 s32 func_00276c18(void);
 

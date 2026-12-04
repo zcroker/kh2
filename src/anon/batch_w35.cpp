@@ -96,10 +96,10 @@ extern char D_0036e978[];
 extern char D_0036e9c0[];
 extern char D_0036e9d0[];
 extern char D_0036e998[];
-u32 func_002fdfc8(const char*, ...);  // device_vprintf_va
+u32 printf(const char*, ...);  // device_vprintf_va
 static inline void assert_fail_1e2c00(const char* e, const char* f, s32 l) {
-    func_002fdfc8(D_0036e978, e);  // device_vprintf_va
-    func_002fdfc8(D_0036e998, f, l);  // device_vprintf_va
+    printf(D_0036e978, e);  // device_vprintf_va
+    printf(D_0036e998, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 u8 func_001e7cc0(void*);

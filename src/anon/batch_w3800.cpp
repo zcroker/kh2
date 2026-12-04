@@ -17,7 +17,7 @@ struct W3800_Item {
 };
 
 extern "C" {
-void W3800_memset(void*, s32, u32) asm("_Z16wtarget_002fde18jjjj");
+void W3800_memset(void*, s32, u32) asm("_Z6memsetjjjj");
 s32 strlen(const char*);
 void memcpy(void*, const void*, u32);
 s32 Tz__MCard__GetSystemMode(void);

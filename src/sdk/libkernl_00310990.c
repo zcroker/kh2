@@ -6,7 +6,7 @@
 extern int DIntr(void);
 extern void EIntr(void);
 extern int iAllocTimerCounter(void);
-extern void func_002fde18(void *, int, int);
+extern void memset(void *, int, int);
 
 /* ---- 0x310990 */
 typedef struct E { struct E *next; int a, b, c; } E;
@@ -173,7 +173,7 @@ int iReleaseTimerAlarm(unsigned int id)
 extern int D_00367138_i asm("D_00367138");
 extern int D_0036713c_i asm("D_0036713c");
 extern char D_01e3b308_c[] asm("D_01e3b308");
-void func_00310d80(void) { D_00367138_i = 0; D_0036713c_i = 0; func_002fde18(D_01e3b308_c, 0, 512); }
+void func_00310d80(void) { D_00367138_i = 0; D_0036713c_i = 0; memset(D_01e3b308_c, 0, 512); }
 
 /* ---- 0x310da8 (gap) */
 struct E1324 { int a; int b; int gp; int pad; };
@@ -186,7 +186,7 @@ struct E1324 *func_00310da8(struct E1324 *tbl, unsigned int n)
     struct E1324 *old = D_00367138;
     D_00367138 = tbl;
     D_0036713c = n;
-    func_002fde18(tbl, 0, n << 4);
+    memset(tbl, 0, n << 4);
     if (s)
         EIntr();
     return old;

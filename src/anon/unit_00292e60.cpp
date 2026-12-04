@@ -192,7 +192,7 @@ void Tz__UnitLoad__SetFname(u32 a0) {
     if (strcmp(D_0035f4e4, s16) != 0) {  // strcmp
         func_00292a58();
     }
-    func_002ff2e8(D_0035f4e4, s16);
+    strcpy(D_0035f4e4, s16);
 }
 }  // namespace n002931a8
 
@@ -772,24 +772,24 @@ extern const char* D_0035f508[] asm("D_0035f508");
 extern const char* D_0035f500 asm("D_0035f500");
 extern const char* D_0035f504 asm("D_0035f504");
 void func_00253b30(char*, const char*) asm("func_00253b30");
-void func_002feee8(char*, const char*) asm("func_002feee8");
+void strcat(char*, const char*) asm("strcat");
 /*TARGET 00293cb8*/
 void Tz__JMData__MakeFname(char* buf, s32 k, const char* s) asm("Tz__JMData__MakeFname");
 void Tz__JMData__MakeFname(char* buf, s32 k, const char* s)
 {
     func_00253b30(buf, D_0035f508[k]);
     if (k == 2 && s) {
-        func_002feee8(buf, s);
-        func_002feee8(buf, D_0035f500);
+        strcat(buf, s);
+        strcat(buf, D_0035f500);
     } else if (k == 3) {
-        func_002feee8(buf, s);
-        func_002feee8(buf, D_0035f504);
+        strcat(buf, s);
+        strcat(buf, D_0035f504);
     } else if (k == 4) {
-        func_002feee8(buf, s);
-        func_002feee8(buf, D_0035f500);
+        strcat(buf, s);
+        strcat(buf, D_0035f500);
     } else if (k == 5) {
-        func_002feee8(buf, s);
-        func_002feee8(buf, D_0035f504);
+        strcat(buf, s);
+        strcat(buf, D_0035f504);
     }
 }
 }  // namespace n00293cb8
@@ -863,7 +863,7 @@ namespace Tz { // method 00293eb0
 extern u32 D_0035f570 asm("D_0035f570");
 extern u32 D_0035f574 asm("D_0035f574");
 extern u32 D_0035f578 asm("D_0035f578");
-void LoadDataFree(...) asm("_ZN2Tz12LoadDataFreeEz");
+void LoadDataFree(...) asm("_ZdlPv");
 /*TARGET 00293eb0*/
 // 00290940: moved to src/anon/unit_0028f1e0.cpp
 

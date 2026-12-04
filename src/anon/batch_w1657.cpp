@@ -18,7 +18,7 @@ int func_00100a78(W1657Obj*, W1657Fde*, W1657Fde*);  // fde_unencoded_compare
 int fde_single_encoding_compare(W1657Obj*, W1657Fde*, W1657Fde*);  // fde_single_encoding_compare
 int fde_mixed_encoding_compare(W1657Obj*, W1657Fde*, W1657Fde*);  // fde_mixed_encoding_compare
 void* malloc(u32);  // malloc
-void func_002fd408(void*);  // free
+void free(void*);  // free
 u32 base_from_object(u8, W1657Obj*);  // base_from_object
 s32 get_cie_encoding(u8*);  // get_cie_encoding
 u8* fde_read_encoded_value_with_base(u8, u32, void*, u32*);  // read_encoded_value_with_base
@@ -135,7 +135,7 @@ static inline __attribute__((always_inline)) void end_fde_sort(W1657Obj* ob, W16
         if (accu->linear->count + accu->erratic->count != count) abort();  // abort
         frame_heapsort(ob, fde_compare, accu->erratic);  // frame_heapsort
         fde_merge(ob, fde_compare, accu->linear, accu->erratic);
-        func_002fd408(accu->erratic);  // free
+        free(accu->erratic);  // free
     } else {
         frame_heapsort(ob, fde_compare, accu->linear);  // frame_heapsort
     }

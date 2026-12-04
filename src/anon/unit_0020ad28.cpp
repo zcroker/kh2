@@ -22,7 +22,7 @@ extern u8* D_01d9e6e4 asm("D_01d9e6e4");
 extern VG D_01d9e7f0 asm("D_01d9e7f0");
 extern VG D_00354bc0 asm("D_00354bc0");
 u8* pppAlloc(u8*, s32) asm("pppAlloc");
-void wtarget_002fde18(u8*, s32, s32) asm("_Z16wtarget_002fde18jjjj");
+void memset(u8*, s32, s32) asm("_Z6memsetjjjj");
 void sceVu0SubVector(VG*, VG*, VG*) asm("sceVu0SubVector");
 s32 func_0020a060(EmG*, u8*) asm("_Z13func_0020a060PhS_");
 void func_0020ab48(EmG*, u8*, u8*) asm("func_0020ab48");
@@ -34,10 +34,10 @@ void func_0020ad28(u8* base, u8* d, CtxG* c) {
     if (*(u8**)(b + 160) == 0) {
         e->count = *(u16*)(d + 14);
         if ((*(u8**)(b + 160) = pppAlloc(D_01d9e6e4, e->count * 96)) != 0)
-            wtarget_002fde18(*(u8**)(b + 160), 0, e->count * 96);
+            memset(*(u8**)(b + 160), 0, e->count * 96);
         if (d[182]) {
             if ((e->work = pppAlloc(D_01d9e6e4, e->count << 5)) != 0)
-                wtarget_002fde18(e->work, 0, e->count << 5);
+                memset(e->work, 0, e->count << 5);
         }
     }
     if (!func_0020a060(e, d)) return;

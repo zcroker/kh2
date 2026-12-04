@@ -51,7 +51,7 @@ void func_0028d980(W1715_Sprite*, s32, s32, s32, u8*, s32, s32, s32, s32);
 void func_00139620(W1715_Sprite*);
 void func_001395f8(W1715_Sprite*);
 s32 func_00192048(u32);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 s32 func_0023aa78(W1715_Sub*);
 s32 func_0023aa18(W1715_Sub*);
 s32 func_0023aa38(W1715_Sub*);

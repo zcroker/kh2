@@ -374,13 +374,13 @@ struct Pos2bf3 { s32 x, y; Pos2bf3(s32 a, s32 b) { x = a; y = b; } };
 struct Col2bf3 { u8 r, g, b, a; Col2bf3(u8 r_, u8 g_, u8 b_, u8 a_) { r = r_; g = g_; b = b_; a = a_; } };
 struct Drw2bf3 { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void draw(Pos2bf3, Col2bf3); };
 extern Drw2bf3* D_00361998 asm("D_00361998");
-void func_001024a8(void) asm("func_001024a8");
+void TASK__kill(void) asm("TASK__kill");
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
 s32 menu__Widget__updateAll(Drw2bf3*) asm("menu__Widget__updateAll");
 void worldmap__RootWindow__execTask(void) asm("worldmap__RootWindow__execTask");
 void worldmap__RootWindow__execTask(void) {
     if (D_00361998 == 0) {
-        func_001024a8();
+        TASK__kill();
         return;
     }
     YI__IMAGE_CACHE__Clear();

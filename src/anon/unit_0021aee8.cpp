@@ -2035,11 +2035,11 @@ extern char D_00370aa0[] asm("D_00370aa0");
 extern char D_00370ab8[] asm("D_00370ab8");
 extern char D_00370ad8[] asm("D_00370ad8");
 extern char D_00370ae8[] asm("D_00370ae8");
-void func_002fdfc8(const char*, ...) asm("func_002fdfc8");
+void printf(const char*, ...) asm("printf");
 void func_001e75a8(u32) asm("func_001e75a8");
 static inline void shpAssert(const char* e, const char* f, s32 l) {
-    func_002fdfc8(D_00370aa0, e);
-    func_002fdfc8(D_00370ae8, f, l);
+    printf(D_00370aa0, e);
+    printf(D_00370ae8, f, l);
     asm volatile("break");
 }
 /*TARGET 0021cdd0*/

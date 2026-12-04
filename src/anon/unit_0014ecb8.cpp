@@ -86,7 +86,7 @@ void dk__POLYGONSE__createSe(u32 a, u32 b) {
 namespace n0014eda8 {
 extern s32 D_0034a400 asm("D_0034a400");
 extern s32 D_0034a408[] asm("D_0034a408");
-void func_002bc358(s32, s32) asm("func_002bc358");
+void SOUND__destroySe(s32, s32) asm("SOUND__destroySe");
 /*TARGET 0014eda8*/
 // 0x00143fc8: definition moved into src/anon/unit_00142c90.cpp
 
@@ -97,7 +97,7 @@ void dk__POLYGONSE__destroy(void) {
     s32 i;
     for (i = 0; i < D_0034a400; i++) {
         s32 v = D_0034a408[i];
-        if (v != -1) func_002bc358(v, 1);
+        if (v != -1) SOUND__destroySe(v, 1);
     }
 }
 }  // namespace n0014eda8
@@ -2195,7 +2195,7 @@ namespace n001519f8 {
 s32 func_0023aa98(void*) asm("func_0023aa98");
 f32 func_00151690(void*) asm("func_00151690");
 // scale_ratio_2888_2880
-void YI__SEQUENCE__SetScaleX(void*, f32) asm("YI__SEQUENCE__SetScaleX");
+void YI__SEQUENCE__SetScaleY(void*, f32) asm("YI__SEQUENCE__SetScaleY");
 // obj_set_float312_and_flags
 void func_00138c68(void*, s32, u32) asm("func_00138c68");
 /*TARGET 001519f8*/
@@ -2205,8 +2205,8 @@ void dk__MISSION_GAUGE__updateGauge(u8* p) {
     u8* b = p + 1680;
     u8* c = p + 2064;
     f32 n = (f32)func_0023aa98(p + 2088);
-    YI__SEQUENCE__SetScaleX(a, func_00151690(p));  // obj_set_float312_and_flags
-    YI__SEQUENCE__SetScaleX(b, 1.0f - func_00151690(p));  // obj_set_float312_and_flags
+    YI__SEQUENCE__SetScaleY(a, func_00151690(p));  // obj_set_float312_and_flags
+    YI__SEQUENCE__SetScaleY(b, 1.0f - func_00151690(p));  // obj_set_float312_and_flags
     func_00138c68(c, (s32)(func_00151690(p) * n), 0);
 }
 }  // namespace n001519f8

@@ -97,6 +97,6 @@ void Tz__MenuUtil__MakeQuestionStr(u32, u8*, s32);
 void* W270_tail4(u32) asm("_Z16u_tail4_00192048jjjj");
 void W270_dup(void*, u8*) asm("_ZNK2YS7MESSAGE3dupEPc");
 void W270_ctarget2(u8*, u32, s32) asm("_Z21YS__ITEM__MakeMessagejjjj");
-void W270_wtarget(u8*, u32, u32) asm("_Z16wtarget_002fde18jjjj");
+void W270_wtarget(u8*, u32, u32) asm("_Z6memsetjjjj");
 void Tz__JmTreasure__UpdateItemMess(void);  // 0x002a3950: definition moved into src/anon/unit_002a3648.cpp
 }

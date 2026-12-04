@@ -362,11 +362,11 @@ void YS__SINGLETON_SE__dtor(BD_VALUE* bd) { func_001d5730(bd); }
 
 // 001d5730 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d5730 {
-u32 func_002bc358(...) asm("func_002bc358");
+u32 SOUND__destroySe(...) asm("SOUND__destroySe");
 void func_001d5730(u32* bd) asm("func_001d5730");
 void func_001d5730(u32* bd) {
     if (bd[0] != 0u) {
-        func_002bc358(bd[0], 10);
+        SOUND__destroySe(bd[0], 10);
         bd[0] = 0u;
         bd[1] = 0u;
         bd[2] = 0u;

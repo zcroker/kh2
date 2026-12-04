@@ -9,7 +9,7 @@ extern u8 D_01e3c780[64][1024];
 extern u64 D_01e4c780;
 extern "C" {
 void* malloc(u32);
-void func_002fde18(void*, s32, u32);
+void memset(void*, s32, u32);
 s32 DIntr();
 void EIntr();
 void std__terminate();

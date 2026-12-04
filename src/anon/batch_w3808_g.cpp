@@ -6,7 +6,7 @@ s32 func_0028b040(u32);
 s32 func_00257070(s32);
 void func_002713a0(s32, s8**, s32*);
 s32 func_00272c20(s32);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 u8* func_00273140(s32);
 void Tz__CmCustom__MakeItemMess(s32, u8*, s32, s32, s32);
 void func_00271828(s32, u8*);

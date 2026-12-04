@@ -15,11 +15,11 @@
 // 002aeb28 (was src/tozawa/jm_puzzle.cpp)
 namespace Tz { // method 002aeb28
 extern u8* D_0035f638 asm("D_0035f638");
-void func_002fde18(void*, u32, u32) asm("func_002fde18");
+void memset(void*, u32, u32) asm("memset");
 void JmPuzzle::InitInfo() {
     u32 s0 = 0x00360000;
     (void)s0;
-    func_002fde18((void*)D_0035f638, 0, 152);
+    memset((void*)D_0035f638, 0, 152);
 
     {
         u8* p = D_0035f638;

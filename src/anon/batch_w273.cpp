@@ -40,14 +40,14 @@ struct Own273 { u8 pad[4]; Sub273* sub; };
 extern "C" {
 void func_001626e0(Src273* p, V4w273* m);  // 0x001626e0: definition moved into src/anon/unit_001614e8.cpp
 
-s32 func_002fdfc8(const char*, ...);  // device_vprintf_va
+s32 printf(const char*, ...);  // device_vprintf_va
 void pppMoveDpd(void*, void*);
 s32* ppp_counted_list_items(void*);  // ptr_add4
 void pppInitPdt(s32, void*);
 void func_001e4f00(void*);
 static inline void assert_fail_1e4f40(const char* e, const char* f, s32 l) {
-  func_002fdfc8(D_0036e978, e);  // device_vprintf_va
-  func_002fdfc8(D_0036e998, f, l);  // device_vprintf_va
+  printf(D_0036e978, e);  // device_vprintf_va
+  printf(D_0036e998, f, l);  // device_vprintf_va
   asm volatile("break");
 }
 void func_001e4f40(void* p) asm("_Z13func_001e4f40Pv");

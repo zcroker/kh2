@@ -142,7 +142,7 @@ void dk__BGSE__playBackGroundSe(void);
 void dk__BGM__areaRead(TASK*);
 s32 dk__JumpEffect__outIsExist(void);
 void func_00102c18(s32, s32, void (*)(TASK*));
-void func_001024a8(TASK*);
+void TASK__kill(TASK*);
 void TASK_MANAGER__create_thread(u32, s32, s32, void (*)(TASK*), s32);
 void pad_lock_all(void);
 void func_00169308(void);
@@ -258,7 +258,7 @@ void AREA__mainThread(TASK* task) {
 
 void func_00104cc0(TASK* task) {
     D_0032bae0.start();
-    func_001024a8(task);
+    TASK__kill(task);
 }
 
 // Copies the entries of s that are set (not 0xffff).
@@ -340,7 +340,7 @@ void AREA::MapJumpTask(TASK* t) {
     }
     func_00104da0(&D_0032baf0);
     func_001050b8();
-    func_001024a8(t);
+    TASK__kill(t);
 }
 
 extern "C" {

@@ -631,7 +631,7 @@ struct List { Obj* head; Obj* tail; };
 extern List D_004f3b40 asm("D_004f3b40");
 extern u32 D_0034f240 asm("D_0034f240");
 extern u8 D_0034c740 asm("D_0034c740");
-void func_001024a8(TASK*) asm("func_001024a8");
+void TASK__kill(TASK*) asm("TASK__kill");
 void dk__BgObj__stop(Obj*) asm("dk__BgObj__stop");
 
 // Exec task: a stopped object ends its task; otherwise move and animate it (unless paused)
@@ -640,7 +640,7 @@ void func_001609e0(TASK* t) asm("func_001609e0");
 void func_001609e0(TASK* t) {
     Obj* o = t->obj;
     if ((o->f384 & 1) == 1) {
-        func_001024a8(t);
+        TASK__kill(t);
         return;
     }
     if (!(D_0034f240 & 0x20) && !D_0034c740) {

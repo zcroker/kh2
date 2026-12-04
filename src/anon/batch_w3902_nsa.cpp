@@ -8,7 +8,7 @@ struct Obj26b { u8 p0[0x12]; u8 n; u8 p13[0x34 - 0x13]; u16 x[8]; u16 y[8]; };
 extern s32 D_0035f010;
 s32 func_00257070(s32);
 u8* func_00281180(s32, s32);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 u16* func_001a8110(u16*);
 
 

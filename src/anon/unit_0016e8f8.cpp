@@ -408,14 +408,14 @@ s32 func_0016f7a0(u32) asm("func_0016f7a0");
 s32 YS__OBJENTRY__AllocFriendPriority(u32) asm("YS__OBJENTRY__AllocFriendPriority");
 s32 func_00170978(char*) asm("func_00170978");
 char* strrchr(char*, s32) asm("strrchr");
-void func_002ff2e8(char*, const char*) asm("func_002ff2e8");
+void strcpy(char*, const char*) asm("strcpy");
 char* YS__OBJENTRY__make_mset_path(U0_Res* r, u32 key, char* buf) asm("YS__OBJENTRY__make_mset_path");
 char* YS__OBJENTRY__make_mset_path(U0_Res* r, u32 key, char* buf) {
     if (!buf) buf = D_004f6400;
     if (YS__OBJENTRY__is_exist_mset()) {
         sprintf(buf, D_0036c460, r->f40);
         if (func_0016f7a0(key) || (YS__OBJENTRY__AllocFriendPriority(key) && r->f4 && func_00170978(buf) < 2)) {              
-            func_002ff2e8(strrchr(buf, '.'), D_0036c468);
+            strcpy(strrchr(buf, '.'), D_0036c468);
         }
         return buf;
     }
@@ -700,7 +700,7 @@ void func_0016fb30(u8* a0, u32 a1, u32 a2, u32 a3) {
     strlen(s2);           
     *(u32*)(s0 + 56) = s1;
 
-    func_002ff2e8(s0 + 4, s2);
+    strcpy(s0 + 4, s2);
 }
 } // n0016fb30
 
@@ -724,7 +724,7 @@ void func_0016fba0(u8* a0, u32 a1, u32 a2, u32 a3) {
     strlen(s2);           
     *(u32*)(s0 + 56) = s1;
 
-    func_002ff2e8(s0 + 4, s2);
+    strcpy(s0 + 4, s2);
 }
 } // n0016fba0
 

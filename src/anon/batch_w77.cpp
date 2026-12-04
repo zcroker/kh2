@@ -86,7 +86,7 @@ extern "C" {
 void func_00139598(u8*);
 void func_001395a8(u8*);
 s32 func_00155830(u32, f32*, f32*, f32*);
-void YI__SEQUENCE__SetScaleX(u8*, f32);  // obj_set_float312_and_flags
+void YI__SEQUENCE__SetScaleY(u8*, f32);  // obj_set_float312_and_flags
 void func_00138d30(u8*, f32);
 void func_00138c68(u8*, s32, s32);
 // 001559e8: moved to src/anon/unit_00153ea0.cpp
@@ -235,7 +235,7 @@ struct Obj { void** vt; u32 f4; s32 id; u32 f12; u32 h16; u32 f20; u32 h24; };
 void func_001b0330(Obj*);
 s32 YS__VOICE__is_play(Obj*);  // is_field16_set
 u32 YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
-s32 func_002bc420(u32);
+s32 SOUND__isPlaySe(u32);
 s32 YS__OBJ__is_exist(u32);
 void SOUND__setPosSe(u32, u32);
 void YS__VOICE__exec(Obj* o);  // 0x001b0250: definition moved into src/anon/unit_001ada38.cpp
@@ -434,7 +434,7 @@ extern const char* D_0035f508[];
 extern const char* D_0035f500;
 extern const char* D_0035f504;
 void func_00253b30(char*, const char*);
-void func_002feee8(char*, const char*);
+void strcat(char*, const char*);
 void Tz__JMData__MakeFname(char* buf, s32 k, const char* s);  // 0x00293cb8: definition moved into src/anon/unit_00292e60.cpp
 }
 }

@@ -1124,7 +1124,7 @@ struct W1757Timer {
 };
 struct W1757V4 { f32 x, y, z, w; };
 extern W1757V4 D_00350990 asm("D_00350990");
-u32 func_001024a8(...) asm("func_001024a8");
+u32 TASK__kill(...) asm("TASK__kill");
 void YS__trap_bg_set_belt_conveyor_task(W1757Timer* o) asm("YS__trap_bg_set_belt_conveyor_task");
 void YS__trap_bg_set_belt_conveyor_task(W1757Timer* o) {
     if (o->cnt-- > 0) return;
@@ -1133,7 +1133,7 @@ void YS__trap_bg_set_belt_conveyor_task(W1757Timer* o) {
     D_00350990.y = y;
     D_00350990.z = z;
     D_00350990.w = 0.0f;
-    func_001024a8(o);
+    TASK__kill(o);
 }
 }  // namespace n001733f8
 
@@ -1190,7 +1190,7 @@ u32 func_001734b0(u32 a0) {
 
     u32 v0 = func_0015ef38();
     kn__ModelObj__setAnimationSpeedRatio(v0, 2, 0, 0, t->field_8);
-    return func_001024a8(s0);
+    return TASK__kill(s0);
 }
 }  // namespace n001734b0
 

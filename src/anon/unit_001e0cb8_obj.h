@@ -52,7 +52,7 @@ struct RyjXLaserMng {
     union { f32 field_df4; s32 field_df4_i; };  // 0xdf4
     f32 field_df8;         // 0xdf8
     union { f32 field_dfc; s32 field_dfc_i; };  // 0xdfc
-    s32 field_e00;         // 0xe00 handle, -1 = none (func_002bc1e8 / func_002bc358)
+    s32 field_e00;         // 0xe00 handle, -1 = none (SOUND__createSe / SOUND__destroySe)
     u8 pad_0xe04[0xc];
 };
 

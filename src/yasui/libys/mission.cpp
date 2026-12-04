@@ -77,7 +77,7 @@ void func_001af2e8(void);
 void func_001d4e50(u8*, u32);
 void func_001d4ef0(u8*, u32);
 void func_001d4fa8(u8*, u32);
-void func_002bc1e8(void);
+void SOUND__createSe(void);
 u32 func_001bb4a0(void);
 YsMission* func_001bbcb0(void);
 void func_001bb468(void);
@@ -450,7 +450,7 @@ s32 func_001bbdb8(u32 a0) {
 
 void func_001bbe18(void* a0) {
     if (a0 != 0) {
-        func_002bc1e8();
+        SOUND__createSe();
     }
 }
 

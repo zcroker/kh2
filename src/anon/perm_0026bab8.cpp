@@ -19,7 +19,7 @@ union BD_VALUE
   u32 u;
 };
 typedef void (*DtorFn)(void *);
-void func_00106420(void *) asm("_ZN2Tz12LoadDataFreeEz");
+void func_00106420(void *) asm("_ZdlPv");
 void func_00239870(void *) asm("_ZN2YI8SEQUENCED1Ev");
 extern u8 D_0035f0f0;
 extern u32 D_0035f0f8;

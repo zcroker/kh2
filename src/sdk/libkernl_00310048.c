@@ -10,7 +10,7 @@ extern void func_0030fc28_c(void *) asm("timer_alarm_unlink");
 extern void func_0030fba0_c(void *) asm("timer_alarm_insert");
 extern void timer_set_next_compare(long);
 extern int iAllocTimerCounter(void);
-extern void func_002fde18(void *, int, int);
+extern void memset(void *, int, int);
 extern unsigned long __udivdi3(unsigned long a, unsigned long b);
 
 /* ---- 0x310048 */

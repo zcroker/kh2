@@ -11,7 +11,7 @@ extern s32 D_00374b9c;
 extern s32 D_00374b98;
 u8* func_002766d0(void);
 void Tz__ScrollBar__SetPos(s32, s32);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 void func_00138c10(void*, s32);
 u32 Tz__JmWorldSel__GetId2WorldName(s32, s32);
 s32 func_002954e0(s32);

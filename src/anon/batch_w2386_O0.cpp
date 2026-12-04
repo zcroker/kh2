@@ -1,7 +1,7 @@
 #include "../common/types.h"
 
 extern "C" {
-u32 func_002fdfc8(const char*, ...);
+u32 printf(const char*, ...);
 s32 func_002b803c(s32 a);
 extern s32 D_01e22080[512][16];  // sound play slots, 64 bytes each
 

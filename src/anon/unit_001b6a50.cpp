@@ -20,7 +20,7 @@
 namespace n001b6a50 {
 struct X { u8 p[20]; u8* f20; };
 extern X* D_00351184 asm("D_00351184");
-void ys_printf(const char*) asm("func_001024a8");
+void ys_printf(const char*) asm("TASK__kill");
 void YS__SHEET__add_hp(u8*, s32, s32, s32) asm("YS__SHEET__add_hp");
 void YS__SHEET__add_mp(u8*, s32, s32) asm("YS__SHEET__add_mp");
 void func_001b6a50(const char* m) asm("func_001b6a50");

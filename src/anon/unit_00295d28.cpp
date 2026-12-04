@@ -888,7 +888,7 @@ struct Lim { u8 pad[0x14]; s32 v; };
 extern Hdr* D_0035f594 asm("D_0035f594");
 s32 func_002766d0(void) asm("func_002766d0");
 SrcList* func_00294000(s32) asm("func_00294000");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 s8* func_00276568(void) asm("func_00276568");
 s32 func_00294268(Src*) asm("func_00294268");
 u16 func_0023aa78(s32) asm("func_0023aa78");
@@ -904,7 +904,7 @@ void Tz__JmStory__GetStoryInfo(void) {
     Src* s = l->s;
     s32 cnt = 0;
     s32 i = 0;
-    func_002fde18(D_0035f594, 0, 0x208);
+    memset(D_0035f594, 0, 0x208);
     for (; i < l->n; i++) {
         s8 c = *func_00276568();
         if (s[i].k == c && func_00294268(&s[i])) {

@@ -625,7 +625,7 @@ Vec* YS__OBJ__get_pos(s32);
 s32 YS__OBJ__is_stop(s32);
 void SOUND__setPosSe(void*, Vec*);
 void SOUND__setVolume0(void*, Vec*);
-s32 func_002bc420(void*);
+s32 SOUND__isPlaySe(void*);
 void func_00180b98(Obj6* o) {
     Vec v;
     v = *YS__OBJ__get_pos(o->id);
@@ -633,7 +633,7 @@ void func_00180b98(Obj6* o) {
     for (s32 i = 0; i < 8; i++) {
         Slot* s = &g->slots[i];
         if (s->p != 0) {
-            if (func_002bc420(s->p)) {
+            if (SOUND__isPlaySe(s->p)) {
                 s32 c = YS__OBJ__is_stop(o->id);
                 register Vec* pv asm("$5") = &v;
                 if (c) {
@@ -663,7 +663,7 @@ typedef void (*Fn_002ece48)(u32, u32);
 typedef void (*Fn_002ed478)(u32);
 typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
-extern "C" u32 func_002bc358(...) asm("func_002bc358");
+extern "C" u32 SOUND__destroySe(...) asm("SOUND__destroySe");
 
 void func_00180c38(u32 a0) {
     u32 s0 = (u32)((s32)a0 + (256));
@@ -671,7 +671,7 @@ void func_00180c38(u32 a0) {
     do {
         u32 t7 = *(u32*)((u32)s0 + (s32)(8));
         if (t7 != 0u) {
-            func_002bc358(t7, 10u);
+            SOUND__destroySe(t7, 10u);
             *(u32*)((u32)s0 + (s32)(8)) = 0u;
         }
         s1 = (s32)(s1 - 1);

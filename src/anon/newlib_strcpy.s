@@ -5,15 +5,15 @@
 	.set noreorder
 	.set noat
 	.set nomacro
-	.section .text._ZN2Tz16LayFileBuildDataEPvj,"ax",@progbits
+	.section .text.strcpy,"ax",@progbits
 	.align 2
 	.globl func_002ff2e8
 	.type func_002ff2e8, @function
-	.globl _ZN2Tz16LayFileBuildDataEPvj
-	.type _ZN2Tz16LayFileBuildDataEPvj, @function
+	.globl strcpy
+	.type strcpy, @function
 	.ent func_002ff2e8
 func_002ff2e8:
-_ZN2Tz16LayFileBuildDataEPvj:
+strcpy:
 	move	$7,$4
 	or	$8,$5,$7
 	andi	$2,$8,0x7
@@ -90,4 +90,4 @@ _ZN2Tz16LayFileBuildDataEPvj:
 	move	$2,$7
 	.end func_002ff2e8
 	.size func_002ff2e8, 276
-	.size _ZN2Tz16LayFileBuildDataEPvj, 276
+	.size strcpy, 276

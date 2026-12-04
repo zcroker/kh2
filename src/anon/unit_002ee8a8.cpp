@@ -41,7 +41,7 @@ void kn__ModelObj__setTexanm(s32, s32);
 Ent2eef08* bar_find_nth(u32, s32, s32);
 void YS__ANMATR__each_range(u32, void (*)(u8*, u8*), u32, f32);
 void YS__ANMATR__each_trigger(u32, s32 (*)(u8*), void*, f32, f32);
-s32 func_002bc1e8(s32);
+s32 SOUND__createSe(s32);
 }
 
 struct QEnt2ee8a8 { u32 id; f32 len; };
@@ -241,7 +241,7 @@ void menu__Motion___start(Seq2ee8a8* s, f32 from, f32 to) {
 s32 seq_2ef1b8(u8* ev) {
     s32 r;
     if (ev[2] == 8)
-        r = func_002bc1e8(*(u16*)(ev + 4) * 1000 + *(u16*)(ev + 6));
+        r = SOUND__createSe(*(u16*)(ev + 4) * 1000 + *(u16*)(ev + 6));
     return r;
 }
 

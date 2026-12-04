@@ -60,7 +60,7 @@ void func_00105110(void*);
 
 extern char D_00370bd8[];
 extern char D_00370bf8[];
-void func_002fdfc8(const char*, ...);  // device_vprintf_va
+void printf(const char*, ...);  // device_vprintf_va
 
 extern u32 D_0033caf4;
 extern char D_01dad960[];
@@ -166,7 +166,7 @@ extern KV D_00372be0[];
 // Map key to value through a table terminated by a negative key; -1 if absent.
 int Tz__CmComm__GetItemIconMsgId(int k);  // 0x002594b8: definition moved into src/anon/unit_002588e8.cpp
 
-void* memset_(void*, int, u32) asm("func_002fde18");
+void* memset_(void*, int, u32) asm("memset");
 void Tz__ItemInfo__ItemInfo(u8* p);  // 0x00281f90: definition moved into src/anon/unit_00281cf0.cpp
 
 s8 Tz__JmWorldSel__GetCur2Id(u32 x);  // 0x00295228: definition moved into src/anon/unit_00292e60.cpp

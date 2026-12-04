@@ -273,7 +273,7 @@ extern char D_0036e978[];
 extern char D_0036ef28[];
 extern char D_0036e998[];
 extern char D_0036e9d0[];
-u32 func_002fdfc8(const char*, ...);  // device_vprintf_va
+u32 printf(const char*, ...);  // device_vprintf_va
 u32 func_001e3690(void*);
 void pppStartPart(void*, u32, s32);
 s32 pppStartPartMng(u8* p, u32 a, u32 b, u32 c, f32 f);  // 0x001e6c40: definition moved into src/anon/unit_001e0cb8.cpp

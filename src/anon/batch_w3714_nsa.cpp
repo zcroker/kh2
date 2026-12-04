@@ -37,7 +37,7 @@ void func_00239700(u8*);
 void func_0031a838(u8*);
 u32 func_00103570(void);
 u32 func_001063f0(s32, u32);
-void func_002fde18(u32, s32, s32);
+void memset(u32, s32, s32);
 void Tz__MenuCursor__SetPri(s32, s32);
 u8* func_00103eb0(void);
 void TASK_MANAGER__create_thread(u32, s32, s32, u32*, s32);

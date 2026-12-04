@@ -399,7 +399,7 @@ s32 func_002b803c(s32 a) { return ssl_send_command(2, 52, a); }
 
 // 002b807c (was src/anon/batch_w2386_O0.cpp)
 namespace n002b807c {
-u32 func_002fdfc8(const char*, ...) asm("func_002fdfc8");
+u32 printf(const char*, ...) asm("printf");
 s32 func_002b803c(s32 a) asm("func_002b803c");
 extern s32 D_01e22080[512][16] asm("D_01e22080");
 /*TARGET 002b807c*/
@@ -415,10 +415,10 @@ void func_002b807c(s32 a)
     if (a) {
         // nothing extra here: the original jumps straight to the final call
     } else {
-        func_002fdfc8("--- sound play list ---\n");
+        printf("--- sound play list ---\n");
         for (s32 i = 0; i < 512; i++) {
             if (D_01e22080[i][0]) {
-                func_002fdfc8("%03d com%2d bank%2d no%6d id%6d %x %x\n", i, D_01e22080[i][0], D_01e22080[i][1],
+                printf("%03d com%2d bank%2d no%6d id%6d %x %x\n", i, D_01e22080[i][0], D_01e22080[i][1],
                               D_01e22080[i][2], D_01e22080[i][3], D_01e22080[i][4], D_01e22080[i][5]);
             }
         }

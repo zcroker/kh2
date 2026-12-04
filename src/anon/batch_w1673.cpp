@@ -93,7 +93,7 @@ f32 func_0020b410();
 void birth_2(M20bdb0*, I20bdb0*, u8*);
 void sceVu0ApplyMatrix(void*, void*, void*);
 void sceVu0Normalize(void*, void*);
-void func_002fde18(void*, s32, u32);
+void memset(void*, s32, u32);
 void func_0020bdb0(void* self, void* mv, void* itv, u8* buf);  // 0x0020bdb0: definition moved into src/anon/unit_0020bdb0.cpp
 }
 struct V20a510 { f32 x, y, z, w; };

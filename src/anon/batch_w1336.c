@@ -121,7 +121,7 @@ void sceVu0RotMatrix(void*, void*, void*);
 void sceVu0OuterProduct(void*, void*, void*);
 void sceVu0Normalize(void*, void*);
 void func_002f4870(f32, void*, void*);
-void eff_memset(void*, s32, u32) asm("_Z16wtarget_002fde18jjjj");
+void eff_memset(void*, s32, u32) asm("_Z6memsetjjjj");
 void eff_mulvec(void*, void*, void*) asm("_Z17sceVu0ApplyMatrixjjjj");
 void eff_f3f98(void*, void*) asm("_Z16sceVu0CopyMatrixjjjj");
 extern EffData* D_01d9e6e4;

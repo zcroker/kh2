@@ -72,7 +72,7 @@ s32 se3d_node_is_playing(Snd9b8*) asm("se3d_node_is_playing");
 void func_002bb5f8(Snd9b8*) asm("func_002bb5f8");
 s32 SE3D__checkVolume(Snd9b8*) asm("SE3D__checkVolume");
 void func_002bb950(Snd9b8*) asm("func_002bb950");
-void StopBg9b8(s32, s32) asm("_ZN2Tz9MenuSound14StopBgSeHandleEz");
+void StopBg9b8(s32, s32) asm("SOUND__destroySe");
 void SE3D__calcSe(Snd9b8* s) asm("SE3D__calcSe");
 void SE3D__calcSe(Snd9b8* s) {
     s32 r;
@@ -127,7 +127,7 @@ void func_002b7c34(u32, u32, s16, s16) asm("func_002b7c34");
 s32 se3d_node_is_playing(void*) asm("se3d_node_is_playing");
 void func_002bb5f8(void*) asm("func_002bb5f8");
 void func_002b7cec(u32, u32, s16, s16) asm("func_002b7cec");
-void func_002bc358(u32, s32) asm("func_002bc358");
+void SOUND__destroySe(u32, s32) asm("SOUND__destroySe");
 void func_002bbbc8(struct S2bb* p) asm("func_002bbbc8");
 void func_002bbbc8(struct S2bb* p) {
     switch (p->state) {
@@ -140,7 +140,7 @@ void func_002bbbc8(struct S2bb* p) {
         break;
     case 2:
         if (se3d_node_is_playing(p) == 0) {
-            func_002bc358(p->f20, 1);
+            SOUND__destroySe(p->f20, 1);
             break;
         }
         func_002bb5f8(p);
@@ -148,7 +148,7 @@ void func_002bbbc8(struct S2bb* p) {
         func_002b7cec(p->f24, p->f16, p->h40, p->h44);
         break;
     case 3:
-        func_002bc358(p->f20, 1);
+        SOUND__destroySe(p->f20, 1);
         break;
     }
 }
@@ -162,7 +162,7 @@ void func_002bb5f8(U20_Fade*) asm("func_002bb5f8");
 void SE3D__checkVolume(U20_Fade*) asm("SE3D__checkVolume");
 void func_002b9728(u32, u32, s32, s32) asm("func_002b9728");
 void func_002b95e8(u32, u32, s32, s32) asm("func_002b95e8");
-void func_002bc358(u32, u32) asm("func_002bc358");
+void SOUND__destroySe(u32, u32) asm("SOUND__destroySe");
 void func_002bbc90(U20_Fade* f) asm("func_002bbc90");
 void func_002bbc90(U20_Fade* f) {
     switch (f->state) {
@@ -175,7 +175,7 @@ void func_002bbc90(U20_Fade* f) {
         break;
     case 2:
         if (!se3d_node_is_playing(f)) {
-            func_002bc358(f->f20, 1);
+            SOUND__destroySe(f->f20, 1);
             break;
         }
         func_002bb5f8(f);
@@ -183,7 +183,7 @@ void func_002bbc90(U20_Fade* f) {
         func_002b9728(f->f24, f->f16, f->f40, f->f44);
         break;
     case 3:
-        func_002bc358(f->f20, 1);
+        SOUND__destroySe(f->f20, 1);
         break;
     }
 }
@@ -428,8 +428,8 @@ u32 sound_create_se_at_pos(u32 a, u32 b) {
 namespace n002bc1e8 {
 u32 func_002bb228(...) asm("func_002bb228");
 u32 SOUND__allocSe(...) asm("SOUND__allocSe");
-u32 func_002bc1e8(u32 a0, u32 a1) asm("func_002bc1e8");
-u32 func_002bc1e8(u32 a0, u32 a1) {
+u32 SOUND__createSe(u32 a0, u32 a1) asm("SOUND__createSe");
+u32 SOUND__createSe(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r16, r17;
     r16 = r4;
     r2 = ((u32(*)(u32,u32))SOUND__allocSe)(r4, r5);
@@ -506,7 +506,7 @@ u32 SOUND__createPolygonSe(u32 a, u32 b, u32 c) {
 namespace n002bc358 {
 u32 func_002bbda0(u32) asm("func_002bbda0");
 void se3d_node_destroy(u32, u32) asm("se3d_node_destroy");
-void MenuSound_StopBgSeHandle(u32, u32) asm("_ZN2Tz9MenuSound14StopBgSeHandleEz");
+void MenuSound_StopBgSeHandle(u32, u32) asm("SOUND__destroySe");
 void MenuSound_StopBgSeHandle(u32 a, u32 b) {
     u32 h = func_002bbda0(a);
     if (h) se3d_node_destroy(h, b);
@@ -547,8 +547,8 @@ u32 SOUND__setVolume0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 namespace n002bc420 {
 u32 se3d_node_is_playing(...) asm("se3d_node_is_playing");
 u32 func_002bbda0(...) asm("func_002bbda0");
-u32 func_002bc420(u32 a0) asm("func_002bc420");
-u32 func_002bc420(u32 a0) {
+u32 SOUND__isPlaySe(u32 a0) asm("SOUND__isPlaySe");
+u32 SOUND__isPlaySe(u32 a0) {
     u32 r4 = a0, r2, r15;
     r2 = ((u32(*)())func_002bbda0)();
     r4 = r2;

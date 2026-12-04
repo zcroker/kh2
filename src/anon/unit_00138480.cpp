@@ -274,7 +274,7 @@ struct Obj3 {
 };
 s32 func_00139d78(void*) asm("func_00139d78");
 s32 func_00239d10(void*) asm("func_00239d10");
-void YI__SEQUENCE__SetScaleXAxis(Anm3*, f32) asm("YI__SEQUENCE__SetScaleXAxis");
+void YI__SEQUENCE__SetScaleX(Anm3*, f32) asm("YI__SEQUENCE__SetScaleX");
 s32 func_00239d30(Anm3*, s32) asm("func_00239d30");
 void func_00138c10(Obj3*, s32) asm("func_00138c10");
 void func_00139570(Obj3*) asm("func_00139570");
@@ -295,7 +295,7 @@ fin:
     return;
 update:
     Anm3* a = &p->anm;
-    YI__SEQUENCE__SetScaleXAxis(a, p->speed);
+    YI__SEQUENCE__SetScaleX(a, p->speed);
     YI__SEQUENCE__Control((u8*)a);
     if (p->dirty) p->dirty = 0;
     if ((u8)func_00239d30(a, a->cur)) return;

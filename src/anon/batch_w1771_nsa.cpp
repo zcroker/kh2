@@ -20,7 +20,7 @@ struct Drw2bf3 { virtual void f0(); virtual void f1(); virtual void f2(); virtua
 
 extern "C" {
 extern Drw2bf3* D_00361998;
-void func_001024a8(void);
+void TASK__kill(void);
 void YI__IMAGE_CACHE__Clear(void);
 s32 menu__Widget__updateAll(Drw2bf3*);
 

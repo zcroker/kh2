@@ -48,7 +48,7 @@ extern u16 D_003736a8[];
 extern u16 D_003736b0[];
 extern u16 D_003736b8[];
 s32 func_00287bc0(void);
-void func_002fde18(void *, s32, s32);
+void memset(void *, s32, s32);
 s32 func_0028b040(s32);
 u32 func_002670a0(s32);
 s32 func_00192048(u16);

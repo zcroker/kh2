@@ -8,7 +8,7 @@ struct JmSrc { u16 id; u16 val; u8 pad[12]; };
 struct JmData { u8 pad[8]; s32 count; s32 pad2; JmSrc src[1]; };
 extern JmTable* D_0035f608 asm("D_0035f608");
 JmData* JmInfo_GetData(s32) asm("_ZN2Tz6JmInfo7GetDataEi");
-void wtarget_002fde18(void*, u32, u32) asm("_Z16wtarget_002fde18jjjj");
+void memset(void*, u32, u32) asm("_Z6memsetjjjj");
 s32 Tz__JmQuest__GetQuestStat(JmSrc*) asm("Tz__JmQuest__GetQuestStat");
 /*TARGET 002a9100*/
 // Builds the table from the usable source rows: a key row (idx -1, val 0) when the id changes, a group
@@ -22,7 +22,7 @@ void Tz__JmQuest__ChkQuestInfo(void) {
     s32 i = 0;
     JmData* d = JmInfo_GetData(8);
     JmSrc* src = d->src;
-    wtarget_002fde18(D_0035f608, 0, 0x304);
+    memset(D_0035f608, 0, 0x304);
     for (; i < d->count; i++) {
         JmSrc* s = &src[i];
         if (Tz__JmQuest__GetQuestStat(s) == 0) continue;

@@ -18,7 +18,7 @@ extern s32 D_00374c30;
 u8* func_002766d0(void);
 s32 func_0028b038(u32);
 void Tz__ScrollBar__SetPos(u32, s32);
-void func_002fde18(void*, s32, s32);
+void memset(void*, s32, s32);
 void func_00138c10(u8*, s32);
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32);
 s32 func_002954e0(s32);
@@ -48,8 +48,8 @@ void Tz__JmMiniGame__UpdateList(void)
     u8* base = func_002766d0();
     s32 top = func_0028b038(D_0035f200);
     Tz__ScrollBar__SetPos(D_0035f214, top);
-    func_002fde18(D_0035f604 + 8720, 0, 320);
-    func_002fde18(base + 0x110a0, 0, 640);
+    memset(D_0035f604 + 8720, 0, 320);
+    memset(base + 0x110a0, 0, 640);
     for (i = 0; i < 10; i++) {
         u8* p = D_0035f604 + i * 872;
         func_00138c10(p, 2);

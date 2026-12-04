@@ -264,7 +264,7 @@ extern f32 D_01e2c040;
 void Ts__ACTION_SKATEBOARD__change_motion(u8*, u8*, u32, f32);
 // 002eba78: moved to src/anon/unit_002eaf38.cpp
 
-void func_002fde18(void*, s32, u32);
+void memset(void*, s32, u32);
 struct UwCtx { u8 pad[708]; void* cfa; u32 ra; u8 pad2[28]; };
 struct UwFs { u8 pad[2840]; s64 cfa_offset; u64 cfa_reg; u8 pad2[4]; s32 cfa_how; u8 pad3[32]; };
 s32 uw_frame_state_for(UwCtx*, UwFs*);

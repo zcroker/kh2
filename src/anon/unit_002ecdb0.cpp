@@ -1318,7 +1318,7 @@ namespace n002ee0b0 {
 struct List498 { Node2ee0* head; Node2ee0* tail; };
 extern List498 D_01e2c080_498 asm("D_01e2c080");
 extern u32 D_003637f8_498 asm("D_003637f8");
-void func_001024a8_498(void*) asm("func_001024a8");
+void func_001024a8_498(void*) asm("TASK__kill");
 u8* func_002ee840_498() asm("menu__Mode__get");
 s32 func_002ee040_498(Node2ee0*) asm("menu__Widget__updateAll");
 void gap_002ee498(void* task) asm("gap_002ee498");

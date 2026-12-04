@@ -339,7 +339,7 @@ extern s32 D_0035ef54 asm("D_0035ef54");
 extern u8 D_0035ef58 asm("D_0035ef58");
 extern u8 D_01dae6c0[] asm("D_01dae6c0");
 extern char* D_0035eec0[] asm("D_0035eec0");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 s32 strlen(const char*) asm("strlen");
 char* func_00253b30(char*, const char*) asm("func_00253b30");
 s32 func_00168328(char*, u8*) asm("func_00168328");
@@ -352,7 +352,7 @@ void Tz__CMData__Init(void) asm("Tz__CMData__Init");
 void Tz__CMData__Init(void) {
     char buf[128];
     s32 total = 0;
-    func_002fde18(D_0035eee0, 0, 0x70);
+    memset(D_0035eee0, 0, 0x70);
     D_0035ef50 = 0;
     D_0035ef54 = 0;
     u8* dst = D_01dae6c0;
@@ -386,10 +386,10 @@ extern u8 D_0035eee0 asm("D_0035eee0");
 extern u32 D_0035ef50 asm("D_0035ef50");
 extern u32 D_0035ef54 asm("D_0035ef54");
 u32 func_001688b8(...) asm("func_001688b8");
-void func_002fde18(...) asm("func_002fde18");
+void memset(...) asm("memset");
 /*TARGET 00253768*/
 void CMData::Exit() {
-    func_002fde18((void*)&D_0035eee0, 0, 112);
+    memset((void*)&D_0035eee0, 0, 112);
     D_0035ef50 = 0;
     D_0035ef54 = 0;
     if (D_0035ef58 != 0) {
@@ -580,14 +580,14 @@ extern u32 D_0035eec0[] asm("D_0035eec0");
 extern Slot D_0035eee0[] asm("D_0035eee0");
 extern s32 D_0035ef54 asm("D_0035ef54");
 u8* func_00253b30(u8*, u32) asm("func_00253b30");
-void func_002ff2e8(u8*, u32) asm("func_002ff2e8");
+void strcpy(u8*, u32) asm("strcpy");
 s32 func_00253b00() asm("func_00253b00");
 void Tz__CMData__ReadCallback(void*) asm("Tz__CMData__ReadCallback");
 void func_002539d0(void*) asm("func_002539d0");
 void YS__FILE__ReadBarBack(u8*, s32, void (*)(void*), Slot*) asm("YS__FILE__ReadBarBack");
 void YS__FILE__ReadBack(u8*, s32, void (*)(void*), Slot*) asm("YS__FILE__ReadBack");
 /*TARGET 002539e8*/
-// Starts slot idx's request (idx 6 copies the caller's name into buf with func_002ff2e8, a
+// Starts slot idx's request (idx 6 copies the caller's name into buf with strcpy, a
 // two-argument string copy): records a ticket, sets state 2 and queues it with a completion callback.
 s32 Tz__CMData__BackRead(s32 idx0, u32 key0) asm("Tz__CMData__BackRead");
 s32 Tz__CMData__BackRead(s32 idx, u32 key0)
@@ -599,7 +599,7 @@ s32 Tz__CMData__BackRead(s32 idx, u32 key0)
     if (idx != 6) {
         key = (u32)func_00253b30(buf, key);
     } else {
-        func_002ff2e8(buf, key0);
+        strcpy(buf, key0);
         key = (u32)buf;
     }
     Slot* s = &D_0035eee0[idx];

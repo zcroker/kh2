@@ -1545,8 +1545,8 @@ void func_00298fe8(s32 a0) {
         return;
     }
     u32 v = func_00293de8(*(s8*)s0);
-    func_002ff2e8(buf, v);
-    func_002feee8((u32)buf, s0 + 1);
+    strcpy(buf, v);
+    strcat((u32)buf, s0 + 1);
     func_00298f90();
     func_00293bd0(3, buf, 0);
     func_002925c0();

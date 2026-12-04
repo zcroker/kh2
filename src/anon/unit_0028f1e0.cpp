@@ -1156,7 +1156,7 @@ void jm_unload(u8* j) {
 
 // 00290a90 (from src/anon/auto80_199_queue.cpp)
 namespace n00290a90 {
-u32 func_002fde18(...) asm("func_002fde18");
+u32 memset(...) asm("memset");
 void func_00323e98(u32) asm("func_00323e98");
 void func_00290a90(u32 self) asm("func_00290a90");
 void func_00290a90(u32 self) {
@@ -1168,7 +1168,7 @@ void func_00290a90(u32 self) {
     *(s32*)(self + 11032) = neg1;
     u32 z = 0;
     *(s32*)(self + 11036) = neg1;
-    func_002fde18(p, z, 16);
+    memset(p, z, 16);
 
     self = self + 11076;
     u32 fill = 100;
@@ -1183,7 +1183,7 @@ void func_00290a90(u32 self) {
 
 // 00290b00 (from src/anon/auto80_199_queue.cpp)
 namespace n00290b00 {
-u32 func_002fde18(...) asm("func_002fde18");
+u32 memset(...) asm("memset");
 void func_00323e98(u32) asm("func_00323e98");
 void func_00290b00(u32 self) asm("func_00290b00");
 void func_00290b00(u32 self) {
@@ -1195,7 +1195,7 @@ void func_00290b00(u32 self) {
     *(s32*)(self + 11032) = neg1;
     u32 z = 0;
     *(s32*)(self + 11036) = neg1;
-    func_002fde18(p, z, 16);
+    memset(p, z, 16);
 
     self = self + 11076;
     u32 fill = 100;
@@ -1302,7 +1302,7 @@ void func_00290c30(u32 self) {
 
 // 00290cf0 (from src/anon/auto80_199_queue.cpp)
 namespace n00290cf0 {
-u32 func_002fde18(...) asm("func_002fde18");
+u32 memset(...) asm("memset");
 void func_00290cf0(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) asm("_ZN2Tz8ItemStat4InitEPNS_6LayoutEiiiPKsS4_");
 void func_00290cf0(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
     s32 i;
@@ -1335,7 +1335,7 @@ void func_00290cf0(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
         }
     }
 
-    func_002fde18(self + 10904, 0, 120);
+    memset(self + 10904, 0, 120);
 }
 }  // namespace n00290cf0
 

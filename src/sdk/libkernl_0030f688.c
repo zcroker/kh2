@@ -5,7 +5,7 @@
  * this project's MIT License. */
 extern int DIntr(void);
 extern void EIntr(void);
-extern void func_002fde18(void *, int, int);
+extern void memset(void *, int, int);
 extern void SetT2(unsigned int, int);
 
 /* ---- 0x30f688 (gap) */
@@ -39,7 +39,7 @@ int InitTimer(int mode)
         return 0x80008001;
     D_00367118_t.x0 = 0;
     m->count = 0;
-    func_002fde18(D_01e38f00, 0, 8192);
+    memset(D_01e38f00, 0, 8192);
     m->free = D_01e38f00;
     for (i = 127; i >= 0; i--)
         D_01e38f00[i].next = &D_01e38f00[i + 1];

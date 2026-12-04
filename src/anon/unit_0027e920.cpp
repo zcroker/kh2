@@ -98,7 +98,7 @@ struct Obj {
 s32 func_00281100(s32) asm("func_00281100");
 Obj* func_00281180(s32, s32) asm("func_00281180");
 void YS__MESSAGE__Sprintf(char*, const char*, ...) asm("YS__MESSAGE__Sprintf");
-void YI__SEQUENCE__SetScaleX(f32, u8*) asm("YI__SEQUENCE__SetScaleX");
+void YI__SEQUENCE__SetScaleY(f32, u8*) asm("YI__SEQUENCE__SetScaleY");
 extern s32 D_0035f010 asm("D_0035f010");
 extern Ent* D_0035f248 asm("D_0035f248");
 extern u8 D_0035f24d asm("D_0035f24d");
@@ -119,8 +119,8 @@ void Tz__SimpleStat__UpdateNum(void) {
             YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)D_0035f248 + 0x13e4), D_00373fd8, o->sub->lv);
             { s32 hm = o->hpmax; YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)D_0035f248 + 0x13ec), D_00373fe0, o->hp, hm); }
             YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)D_0035f248 + 0x13f4), D_00373fe0, o->mp, o->mpmax);
-            YI__SEQUENCE__SetScaleX((f32)o->hp / (f32)o->hpmax, D_0035f248[i].g0);
-            YI__SEQUENCE__SetScaleX((f32)o->mp / (f32)o->mpmax, D_0035f248[i].g1);
+            YI__SEQUENCE__SetScaleY((f32)o->hp / (f32)o->hpmax, D_0035f248[i].g0);
+            YI__SEQUENCE__SetScaleY((f32)o->mp / (f32)o->mpmax, D_0035f248[i].g1);
             break;
         case 1:
             YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)D_0035f248 + 0x13e4), D_00373fd8, o->a188);
@@ -136,7 +136,7 @@ void Tz__SimpleStat__UpdateNum(void) {
             break;
         case 5:
             YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)D_0035f248 + 0x13e4), D_00373fd8, o->b1b1);
-            YI__SEQUENCE__SetScaleX((f32)o->b1b0 / 100.0f, D_0035f248[i].g0);
+            YI__SEQUENCE__SetScaleY((f32)o->b1b0 / 100.0f, D_0035f248[i].g0);
             break;
         }
     }

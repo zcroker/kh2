@@ -143,7 +143,7 @@ func_0010001c:
 	lw	$4,0($2)
 	jal	func_00101d68
 	addiu	$5,$2,4
-	j	func_002fd348
+	j	exit
 	move	$4,$2
 	.end func_0010001c
 	.size func_0010001c, 524

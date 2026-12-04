@@ -62,7 +62,7 @@ void kn__Friend__disableFollowEnemy__10b978(Pl10b978*) asm("kn__Friend__disableF
 extern s32 D_00341800[] asm("D_00341800");
 #define CTL10b978(fn) void fn##__10b978(void*, Pl10b978*, void*) asm(#fn);
 CTL10b978(kn__FriendPersonality__FriendPersonality) CTL10b978(kn__Goofy__Goofy) CTL10b978(kn__Donald__Donald) CTL10b978(func_001151f8)
-CTL10b978(func_00114ff8) CTL10b978(kn__Mulan__Mulan) CTL10b978(func_00114ea0) CTL10b978(kn__Aladdin__Aladdin_2)
+CTL10b978(kn__Sparrow__Sparrow_2) CTL10b978(kn__Mulan__Mulan) CTL10b978(kn__Aladdin__Aladdin_2) CTL10b978(kn__Auron__Auron_2)
 CTL10b978(func_00115738) CTL10b978(func_001154c8) CTL10b978(func_00115620) CTL10b978(kn__Genie__Genie)
 CTL10b978(kn__Stitch__Stitch) CTL10b978(kn__ChickenLittle__ChickenLittle) CTL10b978(kn__Tink__Tink_2) CTL10b978(kn__Peterpan__Peterpan)
 CTL10b978(func_00114c30) CTL10b978(func_00115350)
@@ -110,10 +110,10 @@ void func_0010b978(Pl10b978* p)
         else p->kind = 1;
         NEW10b978(48, kn__Goofy__Goofy)
         break;
-    case 5: p->kind = 2; NEW10b978(20, kn__Aladdin__Aladdin_2) break;
+    case 5: p->kind = 2; NEW10b978(20, kn__Auron__Auron_2) break;
     case 6: p->kind = 4; NEW10b978(20, kn__Mulan__Mulan) break;
-    case 7: p->kind = 5; NEW10b978(20, func_00114ea0) break;
-    case 8: p->kind = 6; NEW10b978(20, func_00114ff8) break;
+    case 7: p->kind = 5; NEW10b978(20, kn__Aladdin__Aladdin_2) break;
+    case 8: p->kind = 6; NEW10b978(20, kn__Sparrow__Sparrow_2) break;
     case 9: p->kind = 7; NEW10b978(20, func_001151f8) break;
     case 10: p->kind = 8; NEW10b978(20, func_00115350) break;
     case 11: p->kind = 9; NEW10b978(20, func_001154c8) break;
@@ -197,7 +197,7 @@ void kn__Friend__disableFollowEnemy__10c078(Pl10c078*) asm("kn__Friend__disableF
 extern s32 D_00341800[] asm("D_00341800");
 #define CTL10c078(fn) void fn##__10c078(void*, Pl10c078*, void*) asm(#fn);
 CTL10c078(kn__FriendPersonality__FriendPersonality) CTL10c078(kn__Goofy__Goofy) CTL10c078(kn__Donald__Donald) CTL10c078(func_001151f8)
-CTL10c078(func_00114ff8) CTL10c078(kn__Mulan__Mulan) CTL10c078(func_00114ea0) CTL10c078(kn__Aladdin__Aladdin_2)
+CTL10c078(kn__Sparrow__Sparrow_2) CTL10c078(kn__Mulan__Mulan) CTL10c078(kn__Aladdin__Aladdin_2) CTL10c078(kn__Auron__Auron_2)
 CTL10c078(func_00115738) CTL10c078(func_001154c8) CTL10c078(func_00115620) CTL10c078(kn__Genie__Genie)
 CTL10c078(kn__Stitch__Stitch) CTL10c078(kn__ChickenLittle__ChickenLittle) CTL10c078(kn__Tink__Tink_2) CTL10c078(kn__Peterpan__Peterpan)
 CTL10c078(func_00114c30) CTL10c078(func_00115350)
@@ -244,10 +244,10 @@ void kn__Friend__Friend(Pl10c078* p)
         else p->kind = 1;
         NEW10c078(48, kn__Goofy__Goofy)
         break;
-    case 5: p->kind = 2; NEW10c078(20, kn__Aladdin__Aladdin_2) break;
+    case 5: p->kind = 2; NEW10c078(20, kn__Auron__Auron_2) break;
     case 6: p->kind = 4; NEW10c078(20, kn__Mulan__Mulan) break;
-    case 7: p->kind = 5; NEW10c078(20, func_00114ea0) break;
-    case 8: p->kind = 6; NEW10c078(20, func_00114ff8) break;
+    case 7: p->kind = 5; NEW10c078(20, kn__Aladdin__Aladdin_2) break;
+    case 8: p->kind = 6; NEW10c078(20, kn__Sparrow__Sparrow_2) break;
     case 9: p->kind = 7; NEW10c078(20, func_001151f8) break;
     case 10: p->kind = 8; NEW10c078(20, func_00115350) break;
     case 11: p->kind = 9; NEW10c078(20, func_001154c8) break;

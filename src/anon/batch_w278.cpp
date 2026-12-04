@@ -23,7 +23,7 @@ extern s32 D_0035f410;
 extern MCSave278* D_0035f414;
 void func_0028cdb8(s32);  // record408_alloc_init
 void DelArr278(void*) asm("_ZdaPv");
-void LoadDataFree278(...) asm("_ZN2Tz12LoadDataFreeEz");
+void LoadDataFree278(...) asm("_ZdlPv");
 void Exit278() asm("_ZN2Tz10MenuCursor4ExitEv");
 // 0028ca78: moved to src/anon/unit_0028c878.cpp
 }

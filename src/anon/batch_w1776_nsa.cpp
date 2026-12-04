@@ -17,7 +17,7 @@ void func_001c1748(W1776Obj*, u32, u32, u32);
 
 // 001c7048: moved to src/anon/unit_001c6e58.cpp (linked unit)
 
-void strcpy_w1776(char*, const char*) asm("_ZN2Tz16LayFileBuildDataEPvj");
+void strcpy_w1776(char*, const char*) asm("strcpy");
 s32 strlen(const char*);
 void Tz__MCard__GetFname(char*, u32, u32);
 

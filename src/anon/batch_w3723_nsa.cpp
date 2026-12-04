@@ -19,7 +19,7 @@ void func_00288f48(s32, s32, s32, s32, s32);
 void Tz__SmHelpMsg__SmHelpMsg(s32);
 s32 func_00103570(void);
 s32 func_001063f0(s32, s32);
-void func_002fde18(s32, s32, s32);
+void memset(s32, s32, s32);
 void func_00239700(void*);
 void func_0031a838(void*);
 void Tz__MenuCursor__SetPri(s32, s32);

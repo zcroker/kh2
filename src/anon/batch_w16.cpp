@@ -62,7 +62,7 @@ void* func_001e4e18(void*);
 void func_001e4320(void*);
 void func_00226030(u32, u32, u8*);
 void ryj__PAX__Setup(u32);
-void func_002fde18(void*, u32, u32);
+void memset(void*, u32, u32);
 u8* func_001058e8(void);
 void Tz__MenuUtil__GetLaySeq(u32, void*, void*);
 void OvlShop__ItemShop__SetupConfirm(void);
@@ -107,7 +107,7 @@ extern void* D_003520c0;
 // 00102c48: moved to src/common/unit_00102a70.cpp
 
 // Destructor body: set vtable, destroy members, chain to the base.
-void func_00115090(void* p);  // 0x00115090: definition moved into src/anon/unit_00114a90.cpp
+void kn__Sparrow__deletingDtor(void* p);  // 0x00115090: definition moved into src/anon/unit_00114a90.cpp
 
 u32 kn__ModelMulti__getHrc(void* a);  // 0x00123e00: definition moved into src/anon/unit_00123990.cpp
 

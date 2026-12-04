@@ -56,7 +56,7 @@ int loadfile_check_version(void)
 /* 0030df00 sceSifLoadFileReset (was src/sdk/sdk_w513.c) */
 extern int D_00366180_0df00 asm("D_00366180");
 extern char D_01e38e68_0df00[] asm("D_01e38e68");
-extern int func_002fde18_0df00(void *, int, int) asm("func_002fde18");
+extern int func_002fde18_0df00(void *, int, int) asm("memset");
 int sceSifLoadFileReset(void)
 {
     D_00366180_0df00 = -1;

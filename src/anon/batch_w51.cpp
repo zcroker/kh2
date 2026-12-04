@@ -196,7 +196,7 @@ f32 func_0020b410(void);  // 0x0020b410: definition moved into src/anon/unit_002
 u32 func_00222898(void* out, void* m, void* v);  // 0x00222898: definition moved into src/anon/unit_00222548.cpp
 
 u32* sa__EVENT__get_free_read_wk(u32);
-void func_002ff2e8(void*, u32);
+void strcpy(void*, u32);
 u32 sa__EVENT__getPaxFileName(u32);
 u32 func_00227870(u32, void*, u32);
 void YS__FILE__ReadBack(u32, u32, void*, void*);

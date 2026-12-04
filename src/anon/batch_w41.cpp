@@ -186,7 +186,7 @@ void ryj__PAX__MANAGER__dtor_delete(W41Own* p);  // 0x001ded98: definition moved
 s32* ppp_counted_list_items(u32);  // ptr_add4
 void pppMoveDpd(u32 a, s32 d);  // 0x001e3898: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_002fdfc8(const char*, ...);  // device_vprintf_va
+void printf(const char*, ...);  // device_vprintf_va
 extern char D_00370bd8[];
 extern char D_00370bf8[];
 extern char D_00370c10[];

@@ -13,7 +13,7 @@ void func_00102448(u32, s32);
 void func_0022d6d8(void);
 void ryj__EFFECT__StopTask(void);
 void dk__Octree__setSkipAll(void);
-void func_001024a8(u32, s32);
+void TASK__kill(u32, s32);
 s32 func_002ef7a0(s32, void*);
 void func_0014d910(s32);
 u64* func_00167f18(s32);
@@ -60,7 +60,7 @@ void func_0022ba08(u32 a0, u32 a1) {
 
 void func_0022ba88(u32 a0) {
     if (func_002ef7b8() == 0) {
-        func_001024a8(a0, 0);
+        TASK__kill(a0, 0);
         return;
     }
     s32 p = func_002ef7a0(6, 0);

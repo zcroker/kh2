@@ -401,7 +401,7 @@ void func_0028d980(W1715_Sprite*, s32, s32, s32, u8*, s32, s32, s32, s32) asm("f
 void func_00139620(W1715_Sprite*) asm("func_00139620");
 void func_001395f8(W1715_Sprite*) asm("func_001395f8");
 s32 func_00192048(u32) asm("func_00192048");
-void func_002fde18(void*, s32, s32) asm("func_002fde18");
+void memset(void*, s32, s32) asm("memset");
 s32 func_0023aa78(W1715_Sub*) asm("func_0023aa78");
 s32 func_0023aa18(W1715_Sub*) asm("func_0023aa18");
 s32 func_0023aa38(W1715_Sub*) asm("func_0023aa38");
@@ -457,7 +457,7 @@ void Tz__Ending__Setup(void)
     s->visible = 1;
     W1715_SetFlag(&s->sub);
 
-    func_002fde18(D_0035f2cc->buf, 0, 0x200);
+    memset(D_0035f2cc->buf, 0, 0x200);
     tbl = D_00374388;
     off = 0;
     for (i = 0; i < 8; i++) {

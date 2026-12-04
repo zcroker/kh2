@@ -42,7 +42,7 @@ typedef struct TBlk { struct TBlk *next; int pad[15]; } TBlk;
 typedef struct { unsigned long long x0; int handler; int xc; int count; TBlk *free; int x18; } TMgr;
 extern TMgr D_00367118;
 extern TBlk D_01e38f00[128];
-extern void func_002fde18(void *, int, int);
+extern void memset(void *, int, int);
 extern void timer_alarm_init(void);
 extern int func_00305310(int, void *, int, void *);
 extern int timer_intc_handler();

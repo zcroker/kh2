@@ -77,7 +77,7 @@ extern char D_0036e978[];
 extern char D_0036e998[];
 extern char D_0036e9c0[];
 extern char D_0036e9d0[];
-void func_002fdfc8(const char*, ...);
+void printf(const char*, ...);
 void func_001e6038(Part1e6280*);
 void func_001e41e0(Part1e6280*);
 void func_001e8bb8(Part1e6280*);
@@ -95,8 +95,8 @@ static inline void timeSub1e6280(PartTime1e6280* t)
 }
 static inline void ryjAssert1e6280(const char* e, const char* f, u32 l)
 {
-    func_002fdfc8(D_0036e978, e);
-    func_002fdfc8(D_0036e998, f, l);
+    printf(D_0036e978, e);
+    printf(D_0036e998, f, l);
     asm volatile("break"); /* assert trap */
 }
 s32 pppPartCalc(Part1e6280* p, s32 force);  // 0x001e6280: definition moved into src/anon/unit_001e0cb8.cpp

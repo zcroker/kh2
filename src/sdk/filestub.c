@@ -92,7 +92,7 @@ int fileio_check_version(void)
 /* 0030a690 sceFsReset (was src/sdk/sdk_w509.c) */
 extern int D_00366164_0a690 asm("D_00366164");
 extern char D_01e389a8_0a690[] asm("D_01e389a8");
-extern void func_002fde18_0a690(void *, int, int) asm("func_002fde18");
+extern void func_002fde18_0a690(void *, int, int) asm("memset");
 int sceFsReset(void)
 {
     D_00366164_0a690 = 0;

@@ -16,7 +16,7 @@ extern u32 D_0035eec0[];
 extern Slot D_0035eee0[];
 extern s32 D_0035ef54;
 u8* func_00253b30(u8*, u32);
-void func_002ff2e8(u8*);
+void strcpy(u8*);
 s32 func_00253b00();
 void Tz__CMData__ReadCallback(void*);
 void func_002539d0(void*);

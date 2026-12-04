@@ -16,7 +16,6 @@ extern void *memset (void *, int, size_t);
 extern size_t strlen (const char *);
 extern void abort (void) __attribute__ ((__noreturn__));
 #define NULL ((void *) 0)
-asm ("memset = func_002fde18");
 
 /* DW_OP_div calls libgcc's __divdi3 (0x311dd0, linked unit _divdi3.c, which keeps the name
    libgcc_divdi3); the build's global __divdi3 symbol is bound elsewhere.  */
