@@ -1,4 +1,6 @@
 #include "../../common/types.h"
+#include "motion_obj.h"
+#include "player_obj.h"
 
 // YS::PLAYER (0x177dc8-0x17a8f8): Sora as a party object: construction (C2/C1), control, commands,
 // damage and the PLAYER vtable entries (retail data at 0x34e950), incl. the never-written entries
@@ -27,34 +29,34 @@ void func_00177dc8(u8* p, u32 res, s32 kind, u32 a3, u32 t0) asm("func_00177dc8"
 void func_00177dc8(u8* p, u32 res, s32 kind, u32 a3, u32 t0)
 {
     YS__PARTY__ctor_b(p, res, 0, t0);
-    *(u32*)(p + 2872) = a3;
-    *(u32*)p = (u32)D_0034e958;
-    *(s32*)(p + 2896) = kind;
-    *(u32*)(p + 2884) = (u32)D_01c5f530;
-    *(s32*)(p + 2892) = -1;
-    *(u32*)(p + 2876) = (u32)D_01c5f530;
-    *(u32*)(p + 2880) = (u32)(D_01c5f530 + 2752);
-    *(u32*)(p + 2904) = 0xffff;
-    *(u32*)(p + 1416) |= 0x80;
-    *(u32*)(p + 2888) = 0;
-    *(u32*)(p + 2900) = 0;
-    *(u32*)(p + 2912) = 0;
-    p[2916] = 0;
+    YS_PLAYER(p)->field_b38 = (u64*)a3;
+    YS_PLAYER(p)->vt = D_0034e958;
+    YS_PLAYER(p)->kind = kind;
+    YS_PLAYER(p)->command = (YsPlayerCommand*)D_01c5f530;
+    YS_PLAYER(p)->field_b4c = -1;
+    YS_PLAYER(p)->indication = (u32)D_01c5f530;
+    YS_PLAYER(p)->field_b40 = D_01c5f530 + 2752;
+    YS_PLAYER(p)->field_b58 = 0xffff;
+    YS_PLAYER(p)->flags_588 |= 0x80;
+    YS_PLAYER(p)->field_b48 = 0;
+    YS_PLAYER(p)->barrier_effect = 0;
+    YS_PLAYER(p)->lkdash_effect = 0;
+    YS_PLAYER(p)->command_phase = 0;
     D_0034e948__48451 = (u32)p;
-    *(u32*)(p + 1896) |= 0x10;
-    u8* o = func_001a15d0(func_0016a070__48451(p), *(s32*)(p + 2896));
-    *(u32*)(p + 1164) = (u32)o;
+    YS_PLAYER(p)->flags_768 |= 0x10;
+    u8* o = func_001a15d0(func_0016a070__48451(p), YS_PLAYER(p)->kind);
+    YS_PLAYER(p)->sheet = (YsPlayerSheet*)o;
     if (o) {
-        *(u32*)(o + 604) = (u32)p;
-        ((u8*)*(u32*)(p + 1164))[431] = 0;
+        ((YsPlayerSheet*)o)->owner = p;
+        YS_PLAYER(p)->sheet->field_1af = 0;
         if (!func_001818a0()) {
-            *(u32*)(*(u32*)(p + 1164) + 592) |= 2;
-            *(u32*)(*(u32*)(p + 1164) + 592) |= 4;
+            YS_PLAYER(p)->sheet->flags_250 |= 2;
+            YS_PLAYER(p)->sheet->flags_250 |= 4;
         }
     }
     u32 x = func_0016f6a0(res, 0);
     if (x) YS__PARTY__set_weapon(p, x, 0);
-    s32 k = *(s32*)(p + 2896);
+    s32 k = YS_PLAYER(p)->kind;
     if (HasSub7(k) || k == 10) {
         x = func_0016f6a0(res, 1);
         if (x) YS__PARTY__set_weapon(p, x, 1);
@@ -83,34 +85,34 @@ void YS__PLAYER__PLAYER(u8* p, u32 res, s32 kind, u32 a3, u32 t0) asm("YS__PLAYE
 void YS__PLAYER__PLAYER(u8* p, u32 res, s32 kind, u32 a3, u32 t0)
 {
     YS__PARTY__ctor_b(p, res, 0, t0);
-    *(u32*)(p + 2872) = a3;
-    *(u32*)p = (u32)D_0034e958;
-    *(s32*)(p + 2896) = kind;
-    *(u32*)(p + 2884) = (u32)D_01c5f530;
-    *(s32*)(p + 2892) = -1;
-    *(u32*)(p + 2876) = (u32)D_01c5f530;
-    *(u32*)(p + 2880) = (u32)(D_01c5f530 + 2752);
-    *(u32*)(p + 2904) = 0xffff;
-    *(u32*)(p + 1416) |= 0x80;
-    *(u32*)(p + 2888) = 0;
-    *(u32*)(p + 2900) = 0;
-    *(u32*)(p + 2912) = 0;
-    p[2916] = 0;
+    YS_PLAYER(p)->field_b38 = (u64*)a3;
+    YS_PLAYER(p)->vt = D_0034e958;
+    YS_PLAYER(p)->kind = kind;
+    YS_PLAYER(p)->command = (YsPlayerCommand*)D_01c5f530;
+    YS_PLAYER(p)->field_b4c = -1;
+    YS_PLAYER(p)->indication = (u32)D_01c5f530;
+    YS_PLAYER(p)->field_b40 = D_01c5f530 + 2752;
+    YS_PLAYER(p)->field_b58 = 0xffff;
+    YS_PLAYER(p)->flags_588 |= 0x80;
+    YS_PLAYER(p)->field_b48 = 0;
+    YS_PLAYER(p)->barrier_effect = 0;
+    YS_PLAYER(p)->lkdash_effect = 0;
+    YS_PLAYER(p)->command_phase = 0;
     D_0034e948__48451 = (u32)p;
-    *(u32*)(p + 1896) |= 0x10;
-    u8* o = func_001a15d0(func_0016a070__48451(p), *(s32*)(p + 2896));
-    *(u32*)(p + 1164) = (u32)o;
+    YS_PLAYER(p)->flags_768 |= 0x10;
+    u8* o = func_001a15d0(func_0016a070__48451(p), YS_PLAYER(p)->kind);
+    YS_PLAYER(p)->sheet = (YsPlayerSheet*)o;
     if (o) {
-        *(u32*)(o + 604) = (u32)p;
-        ((u8*)*(u32*)(p + 1164))[431] = 0;
+        ((YsPlayerSheet*)o)->owner = p;
+        YS_PLAYER(p)->sheet->field_1af = 0;
         if (!func_001818a0()) {
-            *(u32*)(*(u32*)(p + 1164) + 592) |= 2;
-            *(u32*)(*(u32*)(p + 1164) + 592) |= 4;
+            YS_PLAYER(p)->sheet->flags_250 |= 2;
+            YS_PLAYER(p)->sheet->flags_250 |= 4;
         }
     }
     u32 x = func_0016f6a0(res, 0);
     if (x) YS__PARTY__set_weapon(p, x, 0);
-    s32 k = *(s32*)(p + 2896);
+    s32 k = YS_PLAYER(p)->kind;
     if (HasSub7(k) || k == 10) {
         x = func_0016f6a0(res, 1);
         if (x) YS__PARTY__set_weapon(p, x, 1);
@@ -163,7 +165,7 @@ u32 func_001781a8(u32 a0) {
     ((u32(*)(u32))YS__PLAYER__start_player_camera)(a0);
     ((u32(*)(u32))YS__UNIT__SetPlayer)(s0);
     u32 tex = (u32)&D_01c5f530;
-    *(u32*)(s0 + 2876) = tex;
+    YS_PLAYER(s0)->indication = tex;
     return ((u32(*)(u32, u32))YS__INDICATION__start)(tex, s0);
 }
 }  // namespace q4
@@ -179,8 +181,8 @@ void* func_00102c18(s32, s32, void (*)(void)) asm("func_00102c18");
 void func_001781e8(u8* p) {
     dk__ObjCamera__destroy(p);
     YS__UNIT__SetPlayer(0);  // store_global_35ed04
-    YS__INDICATION__end(*(void**)(p + 2876));
-    *(void**)(p + 2876) = 0;
+    YS__INDICATION__end((void*)YS_PLAYER(p)->indication);
+    YS_PLAYER(p)->indication = 0;
 }
 }  // namespace q5
 
@@ -211,10 +213,10 @@ void YS__PLAYER___OVR_leave_req(void* a0, u32, u32, u32) {
     u8* p = (u8*)a0;
     *(u32*)&D_0034e948 = 0;
     func_001781e8(p);
-    void* e = *(void**)(p + 0xb60);
+    void* e = (void*)YS_PLAYER(p)->lkdash_effect;
     if (e) {
         func_001dc920(e);
-        *(void**)(p + 0xb60) = 0;
+        YS_PLAYER(p)->lkdash_effect = 0;
     }
     YS__PARTY___OVR_leave_req(p);
 }
@@ -290,14 +292,14 @@ typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
 void func_001782c8(u32 a0) {
-    u32 t6 = *(u32*)(a0 + 12);
-    u32 t7 = *(u32*)(t6 + 8);
+    u32 t6 = (u32)YS_PLAYER(a0)->field_c;
+    u32 t7 = ((YsPlayerC*)t6)->flags_8;
 
     if ((t7 & 8) != 0) {
         return YS__PLAYER__make_movement_carpet(a0);
     }
 
-    t6 = *(u32*)(t6 + 4);
+    t6 = ((YsPlayerC*)t6)->field_4;
     if ((t6 ^ 0x2) == 0) {
         return func_00178570(a0);
     }
@@ -420,8 +422,8 @@ u32 CopyMessage(u32, u32) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
 void func_00178570(char* a) {
     // VU0: zero vector store
     asm volatile("vsub.xyzw $vf1,$vf0,$vf0\n sqc2 $vf1,0(%0)" :: "r"(a + 16) : "memory");
-    char* t = *(char**)(a + 0xb44);
-    if (0.0f < *(f32*)(t + 0xa3c) && *(f32*)(t + 0xa34) < 0.0f) *(f32*)(a + 0x14) = -1.0f;
+    YsPlayerCommand* t = YS_PLAYER(a)->command;
+    if (0.0f < t->field_a30[3] && t->field_a30[1] < 0.0f) YS_PLAYER(a)->field_10[1] = -1.0f;
 }
 }  // namespace q11
 
@@ -483,7 +485,7 @@ void func_001786e0(u8* p) {
     asm volatile(".set noreorder\n\tvsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(d) : "memory");
     if (func_002cebb0()) {  // get_global_361f60
         W41VObj2* o = D_00361f60_obj;
-        ((void (*)(Vec16*, W41VObj2*, u32))o->vt[9])(&t, o, *(u32*)(p + 0xb38) + 48);
+        ((void (*)(Vec16*, W41VObj2*, u32))o->vt[9])(&t, o, (u32)YS_PLAYER(p)->field_b38 + 48);
         if (d != (u8*)&t)
             asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(&t) : "$8", "memory");
     }
@@ -509,11 +511,11 @@ void YS__PLAYER___OVR_pre_exec(u8* p)
 {
     func_00175af8(p);
     YS__PLAYER__exec_barrier_effect(p);
-    if ((*(s32 (**)(u8*))(*(u8**)p + 64))(p) && *(u8**)(p + 1164) && !func_00197920()
-        && (u32)((*(u8**)(p + 1164))[431] - 2) < 2) {
+    if ((*(s32 (**)(u8*))(YS_PLAYER(p)->vt + 64))(p) && (u8*)YS_PLAYER(p)->sheet && !func_00197920()
+        && (u32)(YS_PLAYER(p)->sheet->field_1af - 2) < 2) {
         f32 s = D_00349e10;
         if (!func_001917c0()) s *= *(f32*)(D_00352130 + 108);
-        switch ((*(u8**)(p + 1164))[431]) {
+        switch (YS_PLAYER(p)->sheet->field_1af) {
         case 2:
             s *= *(f32*)(func_00177860(p) + 64);
             break;
@@ -521,15 +523,15 @@ void YS__PLAYER___OVR_pre_exec(u8* p)
             s *= *(f32*)(func_00177860(p) + 108);
             break;
         }
-        YS__SHEET__add_drive_time(*(u8**)(p + 1164), -s);
+        YS__SHEET__add_drive_time((u8*)YS_PLAYER(p)->sheet, -s);
     }
     YS__PLAYER__exec_lkdash_effect(p);
     if (YS__OBJ__can_control(p)) {  // vtable_call_slot64_flags
-        if (!(*(u32*)(p + 2040) & 0x20)) {
+        if (!(YS_PLAYER(p)->flags_7f8 & 0x20)) {
             func_00178220(p);
-            *(u32*)(p + 2040) |= 0x20;
+            YS_PLAYER(p)->flags_7f8 |= 0x20;
         }
-        *(u32*)(p + 2888) = 0;
+        YS_PLAYER(p)->field_b48 = 0;
     }
     func_0017a3b0(p);
 }
@@ -551,7 +553,7 @@ typedef void (*Fn_002f07c8)(u32);
 extern "C" u32 YS__INDICATION__exec(...) asm("YS__INDICATION__exec");
 
 void func_00178888(u32 a0) {
-    u32 t7 = *(u32*)((u32)a0 + (s32)(2876));
+    u32 t7 = YS_PLAYER(a0)->indication;
     if (t7 != 0u) {
         YS__INDICATION__exec(t7);
     }
@@ -617,7 +619,7 @@ typedef void (*VFn3)(void*, void*, void*);
 void YS__PLAYER___OVR_post_exec(u32, u32, u32, u32) asm("_Z26YS__PLAYER___OVR_post_execjjjj");
 void YS__PLAYER___OVR_post_exec(u32 a0, u32, u32, u32) {
     if (func_00141080(a0) && YS__OBJ__can_control(a0)) {
-        u64 fl = **(u64**)(a0 + 2872);
+        u64 fl = *YS_PLAYER(a0)->field_b38;
         if (fl & 0x100000) YS__OBJ__add_rot(a0, D_00349e10 * -0.052359879f);
         else if (fl & 0x200000) YS__OBJ__add_rot(a0, D_00349e10 * 0.052359879f);
     }
@@ -633,14 +635,14 @@ s32 func_00190140(u8*) asm("func_00190140");
 void dk__ReactionCamera__create(u8*) asm("dk__ReactionCamera__create");
 
 void YS__PLAYER__exec_command_camera(u8* p, u8* q) {
-    if (!func_00190140(*(u8**)(p + 2884) + 12)) return;
+    if (!func_00190140((u8*)&YS_PLAYER(p)->command->field_c)) return;
     switch (q[29]) {
     case 1:
-        dk__ReactionCamera__create(*(u8**)(p + 2884) + 12);
+        dk__ReactionCamera__create((u8*)&YS_PLAYER(p)->command->field_c);
         break;
     case 3:
-        if (*(u8**)(p + 2880) && func_00190140(*(u8**)(p + 2880) + 4))
-            dk__ReactionCamera__create(*(u8**)(p + 2880) + 4);
+        if (YS_PLAYER(p)->field_b40 && func_00190140(YS_PLAYER(p)->field_b40 + 4))
+            dk__ReactionCamera__create(YS_PLAYER(p)->field_b40 + 4);
         break;
     }
 }
@@ -699,32 +701,32 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 
 void YS__PLAYER__exec_reaction_command(u8* a0, u8* a1)
 {
-    u8* t;
+    YsPlayerCommand* t;
     if (*(u16*)(a1 + 38) && func_00181a70(a0))
         YS__SAVERAM_BATTLE__inc_rccount(D_0032e020, *(u16*)(a1 + 38));
-    if (!YS__OBJ__is_valid(*(u32*)(*(u8**)(a0 + 2884) + 12))) return;
+    if (!YS__OBJ__is_valid(YS_PLAYER(a0)->command->field_c)) return;
     YS__PARTY__reset_combo(a0);  // set_bytes_2820_2821
     switch (a1[37]) {
     case 0:
         break;
     case 1:
-        if (*(u32*)(*(u8**)(a0 + 12) + 4)) func_0016bd60(a0, 0);
-        VZero82(a0 + 2768);
+        if (YS_PLAYER(a0)->field_c->field_4) func_0016bd60(a0, 0);
+        VZero82(YS_PLAYER(a0)->field_ad0);
         break;
     case 2: {
         V82z tmp;
-        VZero82(a0 + 32);
+        VZero82(YS_PLAYER(a0)->field_20);
         VZero82(&tmp);
         {
-            u8* o = *(u8**)(a0 + 12);
-            (*(void (**)(u8*, u8*, V82z*))(*(u8**)o + 8))(o, a0, &tmp);
+            YsPlayerC* o = YS_PLAYER(a0)->field_c;
+            (*(void (**)(YsPlayerC*, u8*, V82z*))(o->vt + 8))(o, a0, &tmp);
         }
-        VZero82(a0 + 2768);
+        VZero82(YS_PLAYER(a0)->field_ad0);
         break;
     }
     }
-    t = *(u8**)(a0 + 2884);
-    func_0016bae8(*(u32*)(t + 12), a0, *(u16*)(t + 4), t + 12);
+    t = YS_PLAYER(a0)->command;
+    func_0016bae8(t->field_c, a0, t->field_4, (u8*)&t->field_c);
 }
 }  // namespace q20
 
@@ -740,8 +742,8 @@ void func_001afaf0(void*) asm("func_001afaf0");
 
 // Zero three VU0 vectors.
 void YS__PLAYER__move_stop(u8* p) {  // clear_vecs_three
-    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(p + 32) : "memory");
-    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(*(u8**)(p + 0xb44) + 0xa30) : "memory");
+    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(YS_PLAYER(p)->field_20) : "memory");
+    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(YS_PLAYER(p)->command->field_a30) : "memory");
     asm volatile(".set noreorder\n\tvsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(p + 16) : "memory");
 }
 }  // namespace q21
@@ -762,29 +764,29 @@ extern u8* D_00351068 asm("D_00351068");
 
 // Picks or builds the effect entry for this object, then applies it.
 void YS__PLAYER___OVR_attack(u8* p) {
-    u8* m = p + 320;
+    u8* m = YS_PLAYER(p)->motion_140;
     u8* e = 0;
-    if (*(s32*)(m + 20) == 42) {
+    if (YS_MOTION(m)->cur == 42) {
         e = func_00176fb0(p, 39);
         if (e && !YS__PARTYATTACK__is_active(e, p)) e = 0;
     }
-    u32 k = *(u32*)(*(u8**)(p + 12) + 4);
+    u32 k = YS_PLAYER(p)->field_c->field_4;
     if ((k ^ 0x16) == 0 || (k ^ 0x1a) == 0) {
         e = func_00176fb0(p, 41);
         if (e && !YS__PARTYATTACK__is_active(e, p)) e = 0;
     }
     if (!e) {
         Tmp178 t;
-        YS__CHOOSE_ATTACK__CHOOSE_ATTACK(&t, p, *(u32*)(p + 2880) + 4);
+        YS__CHOOSE_ATTACK__CHOOSE_ATTACK(&t, p, (u32)YS_PLAYER(p)->field_b40 + 4);
         e = YS__CHOOSE_ATTACK__get_attack(&t);
     }
-    YS__PARTY__partyattack(p, e, *(u32*)(p + 2880) + 4);
-    if (*(u32*)(*(u8**)(p + 12) + 8) & 0x20) {
+    YS__PARTY__partyattack(p, e, (u32)YS_PLAYER(p)->field_b40 + 4);
+    if (YS_PLAYER(p)->field_c->flags_8 & 0x20) {
         u16 id = *(u16*)(e + 8);
         if (id > 210) {
         YS__MOTION__start_2(D_00351068 + 320, id, 0.0f, 0.0f);
         func_0017f5e0(D_00351068 + 320, 0, 0, 0.0f, 0.0f);
-        *(void**)(m + 404) = (void*)func_00178e80;
+        YS_PLAYER(m - 320)->field_2d4 = (void*)func_00178e80;
         }
     }
     func_001bbd58(e);
@@ -805,7 +807,7 @@ s32 YS__PLAYER__ability_airslide(u8*) asm("YS__PLAYER__ability_airslide");
 
 static inline bool BitTest(u32 v, u32 m) { return (v & m) != 0; }
 
-static inline bool Moving(u8* o) { u32 fl = *(u32*)(o + 352); return BitTest(fl, 4) || BitTest(fl, 8) || BitTest(fl, 0x10); }
+static inline bool Moving(u8* o) { u32 fl = YS_PLAYER(o)->flags_160; return BitTest(fl, 4) || BitTest(fl, 8) || BitTest(fl, 0x10); }
 // 00178e80: reset the player's motion
 void func_00178e80(void) asm("func_00178e80");
 void func_00178e80(void) {
@@ -815,11 +817,11 @@ void func_00178e80(void) {
 // 00178eb0: the player's command decision chain
 s32 func_00178eb0(u8* o) asm("func_00178eb0");
 s32 func_00178eb0(u8* o) {
-    if (*(u32*)(*(u8**)(o + 12) + 8) & 0x800) return 0;
+    if (YS_PLAYER(o)->field_c->flags_8 & 0x800) return 0;
     if (Moving(o)) YS__PARTY__reset_combo(o);
     s32 r = 0;
     if (YS__PLAYER__ability_lkdash(o) || YS__PLAYER__ability_glide(o) || YS__PLAYER__ability_attack(o, 37) || YS__PLAYER__ability_attack(o, 12) ||
-        YS__PLAYER__ability_attack(o, 38) || (*(f32*)(o + 28) == 0.0f && YS__PLAYER___OVR_ability_2(o)) || YS__PLAYER__ability_dodgeroll(o) ||
+        YS__PLAYER__ability_attack(o, 38) || (YS_PLAYER(o)->field_10[3] == 0.0f && YS__PLAYER___OVR_ability_2(o)) || YS__PLAYER__ability_dodgeroll(o) ||
         YS__PLAYER__ability_airslide(o) || YS__PLAYER___OVR_ability_2(o))
         r = 1;
     return r;
@@ -880,7 +882,7 @@ void YS__PARTY__partyattack(u8*, u8*, u32) asm("YS__PARTY__partyattack");
 s32 YS__PLAYER___OVR_ability_2(u8* a0) {
     u8* v = func_00176fb0(a0, 11);
     if (v && YS__PARTYATTACK__is_active(v, a0) && YS__OBJ__can_control(a0)) {
-        YS__PARTY__partyattack(a0, v, *(u32*)(a0 + 2880) + 4);
+        YS__PARTY__partyattack(a0, v, (u32)YS_PLAYER(a0)->field_b40 + 4);
         asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(a0 + 16) : "memory");
         return 1;
     }
@@ -943,15 +945,15 @@ s32 YS__PLAYER__ability_airslide_sub(u8* o, V1791* v)
     s32 n = YS__ABILITY__get_level(func_00177860(o), 1);
     if (n > 0) {
     D1791* d = func_001ce300(n);  // to_1ce2a0_index_minus1
-    *(V1791*)(o + 32) = *v * d->scale;
-    *(f32*)(o + 240) = d->f20;
-    *(f32*)(o + 244) = d->f12;
-    *(f32*)(o + 248) = d->f24;
+    *(V1791*)YS_PLAYER(o)->field_20 = *v * d->scale;
+    YS_PLAYER(o)->field_f0 = d->f20;
+    YS_PLAYER(o)->field_f4 = d->f12;
+    YS_PLAYER(o)->field_f8 = d->f24;
     func_0016aef0(o, v);
     YS__MOTION__start_2(o + 320, 203, 0.0f, 0.0f);
     if (n >= 2) YS__OBJ__start_pax(o, n + 108, 1, 0, 0);
     func_0016bd60(o, 16);
-    ((W1791*)(o + 268))->u |= 4;
+    ((W1791*)&YS_PLAYER(o)->flags_10c)->u |= 4;
     func_00176a60(o, d->f28);
     return 1;
     }
@@ -972,7 +974,7 @@ u8* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 static inline u8 busy(u8* p) {
     u8 r = 0;
-    if ((*(u32*)(*(u8**)(p + 12) + 8) & 2) || (*(u32*)(p + 352) & 0x40)) r = 1;
+    if ((YS_PLAYER(p)->field_c->flags_8 & 2) || (YS_PLAYER(p)->flags_160 & 0x40)) r = 1;
     return r;
 }
 
@@ -983,10 +985,10 @@ s32 YS__PLAYER__ability_glide(u8* p) {
         f32 d = func_00184a90(p) - *(f32*)(YS__OBJ__get_pos(p) + 4) > 0.0f
                     ? func_00184a90(p) - *(f32*)(YS__OBJ__get_pos(p) + 4) : 0.0f;
         if (*(f32*)(e + 52) < d) {
-            *(u8**)(p + 240) = e;
-            if (*(f32*)(p + 28) == 0.0f) func_0016bd60(p, 17);
+            YS_PLAYER(p)->field_f0_ptr = e;
+            if (YS_PLAYER(p)->field_10[3] == 0.0f) func_0016bd60(p, 17);
             else func_0016bd60(p, 18);
-            *(u32*)(p + 268) |= 4;
+            YS_PLAYER(p)->flags_10c |= 4;
             return 1;
         }
     }
@@ -1084,7 +1086,7 @@ u8* func_001ce300(s32) asm("func_001ce300");  // to_1ce2a0_index_minus1
 void func_00176a60(u8*, f32) asm("func_00176a60");
 static inline bool IsLocked(u8* o) {
     bool r = false;
-    if ((*(u32*)(*(u8**)(o + 12) + 8) & 2) || (*(u32*)(o + 352) & 0x40)) r = true;
+    if ((YS_PLAYER(o)->field_c->flags_8 & 2) || (YS_PLAYER(o)->flags_160 & 0x40)) r = true;
     return r;
 }
 static inline bool IsBusy(u8* o) {
@@ -1137,7 +1139,7 @@ u32 YS__PLAYER__PadToMovement(u32, u32, u32, u32) asm("YS__PLAYER__PadToMovement
 u32 func_001796e8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
-    r5 = *(u32*)((u32)r5 + (s32)(2884));
+    r5 = (u32)YS_PLAYER(r5)->command;
     r5 = (u32)((s32)r5 + (2608));
     r2 = YS__PLAYER__PadToMovement(r4, r5, r6, r7);
     r2 = r16;
@@ -1175,36 +1177,36 @@ typedef void (*W279VFn1)(u8*, s32);
 
 void YS__PLAYER__exec_barrier_effect(u8* o) {
     if (!map_is_pax_exist()) return;
-    if (*(void**)(o + 2900)) {
-        if (!effect_is_alive(*(void**)(o + 2900))) {
-            effect_kill(*(void**)(o + 2900));
-            *(void**)(o + 2900) = 0;
+    if (YS_PLAYER(o)->barrier_effect) {
+        if (!effect_is_alive(YS_PLAYER(o)->barrier_effect)) {
+            effect_kill(YS_PLAYER(o)->barrier_effect);
+            YS_PLAYER(o)->barrier_effect = 0;
         }
     }
-    u32 id = *(u16*)(o + 1522);
+    u32 id = YS_PLAYER(o)->field_5f2;
     if (id != 0xffff) {
-        if (*(void**)(o + 2900) == 0 && id != *(s32*)(o + 2904)) {
+        if (YS_PLAYER(o)->barrier_effect == 0 && id != YS_PLAYER(o)->field_b58) {
             s32 k = pax_search_id(map_get_pax(), 1);
             if (k >= 0) {
                 void* h = ryj__PAX__start(map_get_pax(), k, 0, 2, 40000, 0);  // scan_list_by_half
-                *(void**)(o + 2900) = h;
+                YS_PLAYER(o)->barrier_effect = h;
                 if (h) {
                     W279Vq n = octree_get_normal(id, 0);
-                    *effect_pos(*(void**)(o + 2900)) = *(W279Vq*)(o + 1488);
-                    *effect_angle(*(void**)(o + 2900)) = YS__MATH__VectorToAngle(n);
+                    *effect_pos(YS_PLAYER(o)->barrier_effect) = *(W279Vq*)YS_PLAYER(o)->field_5d0;
+                    *effect_angle(YS_PLAYER(o)->barrier_effect) = YS__MATH__VectorToAngle(n);
                 }
             }
-            s32 v = *(u16*)(o + 1522);
-            *(s32*)(o + 2904) = v;
-            (*(W279VFn1**)o)[37](o, v);
+            s32 v = YS_PLAYER(o)->field_5f2;
+            YS_PLAYER(o)->field_b58 = v;
+            ((W279VFn1*)YS_PLAYER(o)->vt)[37](o, v);
         }
-        *(f32*)(o + 2908) = 30.0f;
+        YS_PLAYER(o)->field_b5c = 30.0f;
     } else {
-        f32 t = *(f32*)(o + 2908);
+        f32 t = YS_PLAYER(o)->field_b5c;
         if (0.0f < t) {
             f32 t2 = t - D_00349e10;
-            *(f32*)(o + 2908) = t2;
-            if (t2 <= 0.0f) *(s32*)(o + 2904) = id;
+            YS_PLAYER(o)->field_b5c = t2;
+            if (t2 <= 0.0f) YS_PLAYER(o)->field_b58 = id;
         }
     }
 }
@@ -1242,16 +1244,16 @@ void YS__PLAYER___OVR_attack_callback(u8* o, u8* t, u32 v, Arg37* a)
         u8* e = func_0017df58(i);
         if (!e) continue;
         if (!YS__OBJ__is_exist(e)) continue;
-        if (!*(u32*)(e + 1156)) continue;
+        if (!YS_PARTY(e)->field_484) continue;
         u32 m[2];
         m[0] = (u32)t;
         m[1] = v;
-        func_0016cce8__67414(*(u32*)(e + 1156), 15, m, 2, 0);
+        func_0016cce8__67414(YS_PARTY(e)->field_484, 15, m, 2, 0);
     }
     if (a->k && (*(u32*)(t + 1416) & 0x10)) {
         u32 fl = *(u32*)(t + 1416);
         f32 f = a->k;
-        Sub37* s = *(Sub37**)(o + 1164);
+        Sub37* s = (Sub37*)YS_PLAYER(o)->sheet;
         switch (s->st) {
         case 3:
             if (s->f436 == 0.0f) break;
@@ -1289,11 +1291,11 @@ Cfg* func_00177860(void*) asm("func_00177860");
 f32 func_001bbfd0(void) asm("func_001bbfd0");
 void YS__SHEET__add_drive(void*, s32) asm("YS__SHEET__add_drive");  // ring_buffer_index
 void YS__SHEET__add_drive_time(void*, f32) asm("YS__SHEET__add_drive_time");
-static inline bool Is12(u8* p) { return *(s32*)(p + 2896) == 12; }
+static inline bool Is12(u8* p) { return YS_PLAYER(p)->kind == 12; }
 
 void YS__PLAYER__add_drive(u8* p, f32 f) {
-    u8* q = *(u8**)(p + 1164);
-    switch (q[431]) {
+    YsPlayerSheet* q = YS_PLAYER(p)->sheet;
+    switch (q->field_1af) {
     case 2:
         if (Is12(p)) break;
     case 3:
@@ -1304,7 +1306,7 @@ void YS__PLAYER__add_drive(u8* p, f32 f) {
             f *= D_00352130->f120 * func_00177860(p)->f60;
         }
         f *= func_001bbfd0();
-        YS__SHEET__add_drive(*(u8**)(p + 1164), (s32)f);  // ring_buffer_index
+        YS__SHEET__add_drive(YS_PLAYER(p)->sheet, (s32)f);  // ring_buffer_index
         break;
     }
 }
@@ -1394,8 +1396,8 @@ typedef s32 (*VFn2)(void*, s32);
 
 s32 func_00179c80(u8* p) {
     s32 r = 0;
-    if (*(s32*)(p + 2896) == 7) {
-        s32 x = *(s32*)(p + 340);
+    if (YS_PLAYER(p)->kind == 7) {
+        s32 x = YS_PLAYER(p)->field_154;
         if (x == 203) goto yes;
         if (x == 204) goto yes;
         goto no;
@@ -1429,31 +1431,31 @@ void YS__MATH__VectorToAngle(Vec4*, Vec4*) asm("YS__MATH__VectorToAngle");
 void YS__PLAYER__exec_lkdash_effect(u8* p)
 {
     if (func_00179c80(p)) {
-        u32 h = *(u32*)(p + 2912);
+        u32 h = YS_PLAYER(p)->lkdash_effect;
         if (!h) {
             u32* o = func_0015ef28();
             if (*o) {
                 s32 k = func_001de2e0(o, 1LL << 50);
                 if (k >= 0) {
-                    h = *(u32*)(p + 2912) = ryj__PAX__start(o, k, 1, 2, 10001, 0);  // scan_list_by_half
+                    h = YS_PLAYER(p)->lkdash_effect = ryj__PAX__start(o, k, 1, 2, 10001, 0);  // scan_list_by_half
                     goto have;
                 }
             }
-            h = *(u32*)(p + 2912);
+            h = YS_PLAYER(p)->lkdash_effect;
         have:
             if (!h) return;
         }
         Vec4* d = func_001dc5f8(h);
         Vec4* s = YS__OBJ__get_pos(p);  // obj_get_attach_or_alt
         if (d != s) QCOPY(d, s);
-        Vec4* m = func_001dc648(*(u32*)(p + 2912));
+        Vec4* m = func_001dc648(YS_PLAYER(p)->lkdash_effect);
         Vec4 b, a;
         YS__OBJ__get_dir(&a, p);
         YS__MATH__VectorToAngle(&b, &a);
         if (m != &b) QCOPY(m, &b);
-    } else if (*(u32*)(p + 2912)) {
-        func_001dc818(*(u32*)(p + 2912));
-        *(u32*)(p + 2912) = 0;
+    } else if (YS_PLAYER(p)->lkdash_effect) {
+        func_001dc818(YS_PLAYER(p)->lkdash_effect);
+        YS_PLAYER(p)->lkdash_effect = 0;
     }
 }
 }  // namespace q40
@@ -1473,7 +1475,7 @@ u32 func_00179dd0(u32 a0, u32 a1, u32 a2, u32 a3) {
     r15 = (u32)((s32)r15 >> 9);
     r15 = (u32)(r15 & 0x0001u);
     if (r15 != 0u) r16 = 0u;
-    *(u32*)((u32)r17 + (s32)(2888)) = r16;
+    YS_PLAYER(r17)->field_b48 = r16;
     return r2;
 }
 }  // namespace q41
@@ -1484,8 +1486,8 @@ void func_001d6a80(u32) asm("func_001d6a80");
 void YS__PARTY___OVR__dead(u32) asm("YS__PARTY___OVR__dead");
 
 void YS__PLAYER___OVR__dead(u8* a0) {
-    func_001d6a80(*(u32*)(a0 + 2876));
-    *(u32*)(a0 + 2888) = 0;
+    func_001d6a80(YS_PLAYER(a0)->indication);
+    YS_PLAYER(a0)->field_b48 = 0;
     YS__PARTY___OVR__dead((u32)a0);
 }
 }  // namespace q42
@@ -1675,10 +1677,10 @@ u32 func_0016bd60(u32 a0, u32 a1) asm("func_0016bd60");
 
 u32 func_00179f10(u32 a0) {
     u32 s0 = a0;
-    *(u32*)(a0 + 2040) &= (u32)-5;
+    YS_PLAYER(a0)->flags_7f8 &= (u32)-5;
     ((u32(*)(u32))YS__OBJ__set_ground_pos)(a0);
     u32 v0 = ((u32(*)(u32, u32))func_0016bd60)(s0, 0);
-    *(u32*)(*(u32*)(s0 + 2884) + 2528) = s0;
+    YS_PLAYER(s0)->command->owner = (u8*)s0;
     return v0;
 }
 }  // namespace q46
@@ -1703,9 +1705,9 @@ typedef int (*VFn4)(void*, u32, int, int);
 
 int func_00179f80(u8* p) {
     func_00179f10(p);
-    func_001d6ab0(*(u32*)(p + 2876));
-    u32 a = *(u32*)(*(u8**)(p + 1164) + 4);
-    return (*(VFn4*)(*(u8**)p + 120))(p, a, 0, 0);
+    func_001d6ab0(YS_PLAYER(p)->indication);
+    u32 a = YS_PLAYER(p)->sheet->field_4;
+    return (*(VFn4*)(YS_PLAYER(p)->vt + 120))(p, a, 0, 0);
 }
 }  // namespace q48
 
@@ -1762,7 +1764,7 @@ void* YS__PLAYER__Appear(u32* info, u32 a1, u32 a2, f32 t) {
 // 0017a1b8 (never written before; PLAYER vtable entry)
 namespace q_a1b8 {
 u32 func_0017a1b8(u8* o) asm("func_0017a1b8");
-u32 func_0017a1b8(u8* o) { return *(u32*)(o + 2896) == 0; }
+u32 func_0017a1b8(u8* o) { return YS_PLAYER(o)->kind == 0; }
 }  // namespace q_a1b8
 
 // 0017a1c8 (src/anon/batch_w22.cpp)
@@ -1771,7 +1773,7 @@ void YS__PARTY___OVR_exec_damage(void*) asm("YS__PARTY___OVR_exec_damage");
 void func_00112ab8(u32, void*) asm("func_00112ab8");
 void BTLOBJ_exec_damage(u8*, void*) asm("_ZN2YS6BTLOBJ6VTABLEINS_6PLAYEREE11exec_damageEPS0_PNS_6DAMAGEE");
 void BTLOBJ_exec_damage(u8* o, void* dmg) {
-    *(u32*)(o + 268) &= ~2;
+    YS_PLAYER(o)->flags_10c &= ~2;
     YS__PARTY___OVR_exec_damage(o);
     func_00112ab8(0, dmg);
 }
@@ -1782,7 +1784,7 @@ namespace q_a208 {
 void func_00186160(u8*) asm("func_00186160");
 void func_0017a208(u8* o) asm("func_0017a208");
 void func_0017a208(u8* o) {
-    if (!(*(u32*)(o + 2040) & 4)) func_00186160(o);
+    if (!(YS_PLAYER(o)->flags_7f8 & 4)) func_00186160(o);
 }
 }  // namespace q_a208
 
@@ -1795,7 +1797,7 @@ void YS__PLAYER_COMMAND__close_submenu(u32) asm("YS__PLAYER_COMMAND__close_subme
 void YS__PARTY___OVR_menu_in(void*) asm("YS__PARTY___OVR_menu_in");
 
 void YS__PLAYER___OVR_menu_in(u8* p) {
-    YS__PLAYER_COMMAND__close_submenu(*(u32*)(p + 2884));
+    YS__PLAYER_COMMAND__close_submenu((u32)YS_PLAYER(p)->command);
     YS__PARTY___OVR_menu_in(p);
 }
 }  // namespace q51
@@ -1806,8 +1808,8 @@ void func_001a11b0(u8*, u32) asm("func_001a11b0");
 void YS__PARTY___OVR_menu_out(u8*) asm("YS__PARTY___OVR_menu_out");
 void func_0017a260(u8* o) asm("func_0017a260");
 void func_0017a260(u8* o) {
-    u8* p = *(u8**)(o + 1164);
-    if (p) func_001a11b0(p, *(u32*)(o + 2896));
+    u8* p = (u8*)YS_PLAYER(o)->sheet;
+    if (p) func_001a11b0(p, YS_PLAYER(o)->kind);
     YS__PARTY___OVR_menu_out(o);
 }
 }  // namespace q_a260
@@ -1871,7 +1873,7 @@ u32 func_00192048(u32) asm("func_00192048");
 void func_0015b268(u32, f32) asm("func_0015b268");
 
 void YS__PLAYER__check_message_wall(u8* o) {
-    u32 id = *(u16*)(o + 1524);
+    u32 id = YS_PLAYER(o)->field_5f4;
     if (id == 0xffff) return;
     if (!D_0034ece4) return;
     Vq81 v;
@@ -1954,11 +1956,11 @@ typedef void (*FnMgr)(u32, u32);
 void func_0017a3b0(u32 a0) {
     u32 s0 = a0;
 
-    if (*(u8*)(a0 + 2916) != 0) {
+    if (YS_PLAYER(a0)->command_phase != 0) {
         return;
     }
 
-    u32 t7 = *(u32*)(a0 + 0);
+    u32 t7 = (u32)YS_PLAYER(a0)->vt;
     u32 fn = *(u32*)(t7 + 64);
 
     if (((u32(*)(u32))fn)(a0) != 0 || func_001ad938() != 0) {
@@ -1974,10 +1976,10 @@ void YS__INDICATION__hide(u32) asm("YS__INDICATION__hide");
 
 void YS__PLAYER__set_command_phase(u8* p, s32 m) {
     switch (m) {
-    case 1: func_001d6ae0(*(u32*)(p + 2876)); break;
-    case 2: YS__INDICATION__hide(*(u32*)(p + 2876)); break;
+    case 1: func_001d6ae0(YS_PLAYER(p)->indication); break;
+    case 2: YS__INDICATION__hide(YS_PLAYER(p)->indication); break;
     }
-    p[2916] = m;
+    YS_PLAYER(p)->command_phase = m;
 }
 }  // namespace q55
 
@@ -2056,13 +2058,13 @@ void YS__PLAYER___OVR_add_hp(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s2 = a2;
     u32 s3 = a3 & 0xff;
 
-    u32 t5 = *(u32*)(a0 + 1164);
+    u32 t5 = (u32)YS_PLAYER(a0)->sheet;
     if (t5 != 0) {
-        u8 t6 = *(u8*)(t5 + 431);
+        u8 t6 = ((YsPlayerSheet*)t5)->field_1af;
         if (t6 == 1) {
             if ((s32)s1 < 0) {
                 u32 t7 = (u32)(-(s32)s1);
-                s32 i0 = *(s32*)(t5 + 4);
+                s32 i0 = ((YsPlayerSheet*)t5)->field_4;
                 f32 f0 = (f32)i0;
                 f32 f20 = (f32)(s32)t7;
                 f20 = f20 / f0;
@@ -2090,7 +2092,7 @@ static inline s32 inRange(s32 v) {
 
 s32 YS__PLAYER__is_changing(u8* p) {
     s32 r = 0;
-    if (func_0016a070(p) == 1) r = inRange(*(s32*)(p + 2896));
+    if (func_0016a070(p) == 1) r = inRange(YS_PLAYER(p)->kind);
     return r;
 }
 }  // namespace q57
@@ -2172,13 +2174,13 @@ void YS__PLAYER__cast_magic(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s1 = a1;
 
-    if (*(u32*)(a0 + 2896) != 7) {
+    if (YS_PLAYER(a0)->kind != 7) {
         v0 = func_001778c0(a0, 0);
     }
 
     v0 = YS__MAGIC__Cast(s0, s1, v0);
-    *(u32*)(s0 + 2856) = v0;
-    *(u32*)(s0 + 268) |= 0x00040000;
+    YS_PLAYER(s0)->field_b28 = v0;
+    YS_PLAYER(s0)->flags_10c |= 0x00040000;
 }
 }  // namespace q58
 
@@ -2196,12 +2198,12 @@ void func_0019ca90(u32, u32, u8*) asm("func_0019ca90");
 void func_0019d358(u32) asm("func_0019d358");
 
 void YS__PLAYER__lockon_magic(u8* p) {
-    u8* s = p + 2548;
+    u8* s = YS_PLAYER(p)->field_9f4;
     if (!func_00190140(s)) {
         YS__TARGET__search_auto_lockon(s, p, 0.0f);
         if (func_00190140(s)) {
-            func_0019ca90(*(u32*)(p + 2880), 1, s);
-            func_0019d358(*(u32*)(p + 2880));
+            func_0019ca90((u32)YS_PLAYER(p)->field_b40, 1, s);
+            func_0019d358((u32)YS_PLAYER(p)->field_b40);
         }
     }
 }
@@ -2236,7 +2238,7 @@ s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 u32 YS__PLAYER__IsMotionCapture(void) {
     u32 r = 0;
     if (YS__OBJ__is_exist(D_0034e948)) {
-        u32 m = *(u32*)((u8*)D_0034e948 + 0x160) & 0x4000;
+        u32 m = YS_PLAYER(D_0034e948)->flags_160 & 0x4000;
         r = m != 0;
     }
     return r;

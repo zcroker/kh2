@@ -1,0 +1,76 @@
+// Field layouts used by src/anon/unit_0011c128.cpp (kn::ModelObj, kn::Model, kn::IKAdjust).
+// Only the fields seen in that file are named; the rest is padding. Sizes are the known minimum.
+#ifndef UNIT_0011C128_STRUCTS_HPP
+#define UNIT_0011C128_STRUCTS_HPP
+
+#include "../common/types.h"
+#include <stddef.h>
+
+// kn::ModelObj (functions kn__ModelObj__*, 0x11c2d0 init, 0x11c438 unlink).
+struct KnModelObj {
+    u32 next;          // 0x000 next object in the live-object list D_00347930
+    u32 next_in_model; // 0x004 next object in the owning model's list (Model::obj_list)
+    u32 field_8;       // 0x008
+    u32 flags;         // 0x00c bit 0, bit 1 (stealth state)
+    void* allocator;   // 0x010 vtable slot 0 allocates, slot 1 frees
+    void* model;       // 0x014 owning kn::Model (virtual calls)
+    void* field_18;    // 0x018 last motion source given to 0x11c4e8
+    u32 field_1c;      // 0x01c
+    u32 field_20;      // 0x020
+    u32 field_24;      // 0x024
+    u32 field_28;      // 0x028 pending block, freed through allocator
+    u8* matrices;      // 0x02c table of 64-byte matrices (getGMatrix)
+    u32 field_30;      // 0x030
+    u32 field_34;      // 0x034
+    u32 anim_list;     // 0x038 first animation work (walked with getNext)
+    u32 field_3c;      // 0x03c
+    u8 field_40[0x40]; // 0x040 passed to the draw virtuals
+    u8 work_mtx[0x40]; // 0x080 work matrix
+    u8 pad_c0[0x40];   // 0x0c0
+    u32 field_100;     // 0x100
+    u32 field_104;     // 0x104 part index passed to the model's part virtuals
+    u32 field_108;     // 0x108
+    u32 field_10c;     // 0x10c
+    u8 pad_110[0x14];  // 0x110
+    u32 data_list;     // 0x124 list of keyed data nodes (0x11ec28, 0x11ecc8, 0x11ed48)
+};
+
+// Node of KnModelObj::data_list (0x11ec28 allocates it with the data copied after the header).
+struct KnDataNode {
+    u32 key;  // 0x0
+    u32 size; // 0x4 bytes of data at 0x10
+    u32 prev; // 0x8
+    u32 next; // 0xc
+};
+
+// kn::Model (ctor 0x11ee18, initModelObj, getNextModelObj).
+struct KnModel {
+    u32 vt;       // 0x0
+    u8* header;   // 0x4 model data (u16 part count at +0x10)
+    u32 obj_list; // 0x8 first KnModelObj
+    u32 flags;    // 0xc
+};
+
+// kn::IKAdjust.
+struct KnIKAdjust {
+    u8 pad_0[0x10];
+    u64 flags;   // 0x10 bit 53: terminator
+    u8 pad_18[6];
+    u16 bone;    // 0x1e
+};
+
+typedef char check_KnModelObj_flags[(offsetof(KnModelObj, flags) == 0xc) ? 1 : -1];
+typedef char check_KnModelObj_model[(offsetof(KnModelObj, model) == 0x14) ? 1 : -1];
+typedef char check_KnModelObj_field_28[(offsetof(KnModelObj, field_28) == 0x28) ? 1 : -1];
+typedef char check_KnModelObj_anim_list[(offsetof(KnModelObj, anim_list) == 0x38) ? 1 : -1];
+typedef char check_KnModelObj_field_40[(offsetof(KnModelObj, field_40) == 0x40) ? 1 : -1];
+typedef char check_KnModelObj_work_mtx[(offsetof(KnModelObj, work_mtx) == 0x80) ? 1 : -1];
+typedef char check_KnModelObj_field_100[(offsetof(KnModelObj, field_100) == 0x100) ? 1 : -1];
+typedef char check_KnModelObj_field_10c[(offsetof(KnModelObj, field_10c) == 0x10c) ? 1 : -1];
+typedef char check_KnModelObj_data_list[(offsetof(KnModelObj, data_list) == 0x124) ? 1 : -1];
+typedef char check_KnDataNode_next[(offsetof(KnDataNode, next) == 0xc) ? 1 : -1];
+typedef char check_KnModel_flags[(offsetof(KnModel, flags) == 0xc) ? 1 : -1];
+typedef char check_KnIKAdjust_flags[(offsetof(KnIKAdjust, flags) == 0x10) ? 1 : -1];
+typedef char check_KnIKAdjust_bone[(offsetof(KnIKAdjust, bone) == 0x1e) ? 1 : -1];
+
+#endif

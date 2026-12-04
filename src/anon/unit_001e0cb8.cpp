@@ -24,6 +24,7 @@ OBJ::~OBJ() {}
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "../global/misc.hpp"
+#include "./unit_001e0cb8_obj.h"
 
 // Globals reached by address (symbols for the shiftable build).
 extern u32 SR_00352bd0 asm("D_00352bd0");
@@ -52,10 +53,10 @@ u32 func_001e0cc8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e0cc8jjjj");
 
 u32 func_001e0cc8(u32 a0, u32 a1, u32 a2, u32 a3) {  // entry64_by_field32
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
-    r15 = *(u32*)((u32)r4 + (s32)(32));
+    r15 = ((RyjLaser*)r4)->slot;
     r13 = SR_00352bd0;
     r15 = (u32)(r15 << 6);
-    r2 = *(u32*)((u32)r13 + (s32)(3524));
+    r2 = (u32)((RyjXLaserMng*)r13)->slots;
     r2 = (u32)(r2 + r15);
     r2 = (u32)((s32)r2 + (48));
     return r2;
@@ -68,10 +69,10 @@ namespace n001e0ce8 {
 u32 func_001e0ce8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e0ce8jjjj");
 u32 func_001e0ce8(u32 a0, u32 a1, u32 a2, u32 a3) {  // entry64_by_field32_b
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
-    r15 = *(u32*)((u32)r4 + (s32)(32));
+    r15 = ((RyjLaser*)r4)->slot;
     r13 = SR_00352bd0;
     r15 = (u32)(r15 << 6);
-    r2 = *(u32*)((u32)r13 + (s32)(3524));
+    r2 = (u32)((RyjXLaserMng*)r13)->slots;
     r2 = (u32)(r2 + r15);
     r2 = (u32)((s32)r2 + (32));
     return r2;
@@ -194,12 +195,12 @@ void func_001e0dc8(u32 a0) asm("_Z13func_001e0dc8j");
 // 0x001c6c60: definition moved into src/anon/unit_001c6c60.cpp
 
 void func_001e0dc8(u32 a0) {
-    u32 idx = *(u32 *)(a0 + 32);
+    u32 idx = ((RyjLaser*)a0)->slot;
     u32 base = D_00352bd0;
     idx <<= 6;
-    u32 p = *(u32 *)(base + 3524);
+    u32 p = (u32)((RyjXLaserMng*)base)->slots;
     p += idx;
-    *(u32 *)(p + 60) = 0;
+    ((RyjLaserSlot*)p)->field_3c = 0;
 }
 }  // namespace n001e0dc8
 
@@ -237,7 +238,7 @@ namespace n001e0e40 {
 void func_001e0e40(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_001e0e40jjjj");
 // 0x001ca498: definition moved into src/anon/unit_001ca148.cpp
 
-void func_001e0e40(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = (u32)((s32)1); *(u32*)((u32)a0 + (36)) = v; }
+void func_001e0e40(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = (u32)((s32)1); ((RyjLaser*)a0)->state = v; }
 }  // namespace n001e0e40
 
 // 001e0e50 (was src/anon/batch_w2387.cpp)
@@ -315,8 +316,8 @@ void func_001e26b8(u32, u32) asm("func_001e26b8");
 void func_001e0f90(u8* p) asm("func_001e0f90");
 void func_001e0f90(u8* p) {
     func_001e26b8(D_00352bd0, func_001e0cc8(p));
-    *(u32*)(p + 36) = 5;
-    *(u32*)(p + 40) = 0;
+    ((RyjLaser*)p)->state = 5;
+    ((RyjLaser*)p)->timer_u = 0;
 }
 }  // namespace n001e0f90
 
@@ -324,7 +325,7 @@ void func_001e0f90(u8* p) {
 namespace n001e0fd0 {
 /*TARGET 001e0fd0*/
 u32 func_001e0fd0(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_001e0fd0jjjj");
-u32 func_001e0fd0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = (u32)((s32)(*(u32*)((u32)a0 + (36))) + (-1)); return (v < (u32)3); }
+u32 func_001e0fd0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = (u32)((s32)(((RyjLaser*)a0)->state) + (-1)); return (v < (u32)3); }
 }  // namespace n001e0fd0
 
 // 001e0fe0 (was src/anon/batch_w1665.cpp)
@@ -341,8 +342,8 @@ void* func_001e2760(s32, s32) asm("func_001e2760");
 /*TARGET 001e0fe8*/
 void func_001e0fe8(u8* p) asm("func_001e0fe8");
 void func_001e0fe8(u8* p) {
-    u8* r = (u8*)func_001e2760(D_00352bd0, *(s32*)(p + 0x20));
-    if ((s8)r[0] < 0) { *(s32*)(p + 0x24) = 2; return; }
+    u8* r = (u8*)func_001e2760(D_00352bd0, ((RyjLaser*)p)->slot);
+    if ((s8)r[0] < 0) { ((RyjLaser*)p)->state = 2; return; }
     r[0] += 10;
     r[0] = (s8)r[0] < 0 ? 0x80 : r[0];
     r[1] = 0;
@@ -382,7 +383,7 @@ void ryj__LASER__strike(u32, u8* a) asm("ryj__LASER__strike");
 void ryj__LASER__strike(u32, u8* a) {
     NT16 nt;
     u8* o = func_001050d8(208);
-    YS__ATTACK__ATTACK_2(o, *(u32*)(D_00352bd0 + 3536), 0, 1143, 0, -1, -1);
+    YS__ATTACK__ATTACK_2(o, (u32)((RyjXLaserMng*)D_00352bd0)->obj, 0, 1143, 0, -1, -1);
     UF91* m = YS__ATTACK__force_strike(o, a, *(u32*)(o + 40), 0);
     if (m) {
         m[3].f = m[2].f = m[0].f = 0.0f;
@@ -390,7 +391,7 @@ void ryj__LASER__strike(u32, u8* a) {
         (*(void (**)(u8*, UF91*))(*(u32*)a + 100))(a, m);
         YS__DAMAGE__Free(m);  // alloc_from_pool_magic
     }
-    u8* x = *(u8**)(D_00352bd0 + 3536);
+    u8* x = ((RyjXLaserMng*)D_00352bd0)->obj;
     (*(void (**)(u8*, u8*, u8*, u32))(*(u8**)x + 116))(x, a, o, m[8].u);
     func_0018f028(o);
 }
@@ -587,12 +588,13 @@ void ryj__LASER__exec(u8* p) {
     ryj__LASER__move(p);
     if (ryj__LASER__check_obj_hit(p, D_0034e948)) return;
     if (ryj__LASER__check_obj_hit(p, func_0017df58(0))) return;
-    f32 t = *(f32*)(p + 40);
+    RyjLaser* l = (RyjLaser*)p;
+    f32 t = l->timer;
     if (60.0f <= t) {
-        *(f32*)(p + 40) = 0.0f;
-        *(u32*)(p + 36) = 6;
+        l->timer = 0.0f;
+        l->state = 6;
     } else {
-        *(f32*)(p + 40) = t + D_00349e10;
+        l->timer = t + D_00349e10;
     }
 }
 }  // namespace n001e15a8
@@ -607,9 +609,10 @@ extern f32 D_00349e10 asm("D_00349e10");
 void func_001e1638(u8* a0) asm("func_001e1638");
 void func_001e1638(u8* a0) {
     ryj__LASER__move(a0);
-    f32 t = *(f32*)(a0 + 0x28);
-    if (30.0f <= t) { *(f32*)(a0 + 0x28) = 0.0f; *(s32*)(a0 + 0x24) = 6; }
-    else *(f32*)(a0 + 0x28) = t + D_00349e10;
+    RyjLaser* l = (RyjLaser*)a0;
+    f32 t = l->timer;
+    if (30.0f <= t) { l->timer = 0.0f; l->state = 6; }
+    else l->timer = t + D_00349e10;
 }
 }  // namespace n001e1638
 
@@ -620,7 +623,7 @@ namespace n001e1698 {
 void func_001e0dc8(void*) asm("func_001e0dc8");
 /*TARGET 001e1698*/
 void func_001e1698(u8* p) asm("func_001e1698");
-void func_001e1698(u8* p) { func_001e0dc8(p); *(u32*)(p + 0x24) = 0; }
+void func_001e1698(u8* p) { func_001e0dc8(p); ((RyjLaser*)p)->state = 0; }
 }  // namespace n001e1698
 
 // 001e16c0 (was src/anon/auto80_199_queue.cpp)
@@ -644,7 +647,7 @@ void func_001e16c0(u32 a0) {
         func_001e0e40(s0);
         return;
     }
-    *(u32*)(s0 + 36) = 0;
+    ((RyjLaser*)s0)->state = 0;
 }
 }  // namespace n001e16c0
 
@@ -661,7 +664,7 @@ void func_001e16c0(u8*) asm("func_001e16c0");
 /*TARGET 001e1728*/
 void func_001e1728(u8* p) asm("func_001e1728");
 void func_001e1728(u8* p) {
-    switch (*(s32*)(p + 36)) {
+    switch (((RyjLaser*)p)->state) {
     case 0: func_001e0fe0(p); break;
     case 1: func_001e0fe8(p); break;
     case 2: func_001e1068(p); break;
@@ -713,40 +716,41 @@ namespace n001e18d8 {
 void ryj__LAST_XEMNUS_LASER__ExecTaskFinalizer(u32 a0) asm("_Z41ryj__LAST_XEMNUS_LASER__ExecTaskFinalizerj");
 void ryj__LAST_XEMNUS_LASER__ExecTaskFinalizer(u32 a0) {
     u32 s0 = a0;
-    u32 v0 = *(u32*)(s0 + 3540);
+    RyjXLaserMng* M = (RyjXLaserMng*)s0;
+    u32 v0 = M->field_dd4;
     if (v0 != 0) {
         func_001dc920(v0);
-        *(u32*)(s0 + 3540) = 0;
+        M->field_dd4 = 0;
     }
 
-    v0 = *(u32*)(s0 + 3544);
+    v0 = M->field_dd8;
     if (v0 != 0) {
         func_001dc920(v0);
-        *(u32*)(s0 + 3544) = 0;
+        M->field_dd8 = 0;
     }
 
-    v0 = *(u32*)(s0 + 3548);
+    v0 = M->field_ddc;
     if (v0 != 0) {
         func_001dc920(v0);
-        *(u32*)(s0 + 3548) = 0;
+        M->field_ddc = 0;
     }
 
-    v0 = *(u32*)(s0 + 3552);
+    v0 = M->field_de0;
     if (v0 != 0) {
         func_001dc920(v0);
-        *(u32*)(s0 + 3552) = 0;
+        M->field_de0 = 0;
     }
 
-    v0 = *(u32*)(s0 + 3524);
+    v0 = (u32)M->slots;
     if (v0 != 0) {
         func_00105110(v0);
-        *(u32*)(s0 + 3524) = 0;
+        M->slots = 0;
     }
 
-    v0 = *(u32*)(s0 + 3528);
+    v0 = (u32)M->lasers;
     if (v0 != 0) {
         func_00105110(v0);
-        *(u32*)(s0 + 3528) = 0;
+        M->lasers = 0;
     }
 }
 }  // namespace n001e18d8
@@ -854,10 +858,11 @@ void ryj__LAST_XEMNUS_LASER__setup(void*) asm("ryj__LAST_XEMNUS_LASER__setup");
 void func_001e1ce0(u8* p) asm("func_001e1ce0");
 void func_001e1ce0(u8* p) {
     ryj__LAST_XEMNUS_LASER__setup(p);
-    *(u32*)(p + 3520) = 1;
-    *(u32*)(p + 3564) = *(u32*)(p + 3532);
-    *(u32*)(p + 3560) = 0;
-    *(u32*)(p + 3556) = 0;
+    RyjXLaserMng* m = (RyjXLaserMng*)p;
+    m->state = 1;
+    m->field_dec = m->nlasers;
+    m->field_de8_i = 0;
+    m->field_de4_i = 0;
 }
 }  // namespace n001e1ce0
 
@@ -870,26 +875,27 @@ void func_001e1d20(u8* a0) asm("func_001e1d20");
 // Drains queued entries in 0.25 steps of the accumulated time.
 void func_001e1d20(u8* a0)
 {
-    if (*(f32*)(a0 + 3560) < 140.0f) {
-        *(f32*)(a0 + 3556) = 25.0f;
+    RyjXLaserMng* o = (RyjXLaserMng*)a0;
+    if (o->field_de8 < 140.0f) {
+        o->field_de4 = 25.0f;
         return;
     }
-    if (0.25f <= *(f32*)(a0 + 3556)) {
+    if (0.25f <= o->field_de4) {
         do {
-            s32 n = *(s32*)(a0 + 3564);
+            s32 n = o->field_dec;
             if (n <= 0) {
-                *(f32*)(a0 + 3560) = 0;
-                *(f32*)(a0 + 3556) = 0;
-                *(s32*)(a0 + 3520) = 2;
+                o->field_de8 = 0;
+                o->field_de4 = 0;
+                o->state = 2;
                 return;
             }
             {
                 s32 m = n - 1;
-                *(s32*)(a0 + 3564) = m;
-                func_001e0e40(*(u8**)(a0 + 3528) + m * 48);
+                o->field_dec = m;
+                func_001e0e40(o->lasers + m * 48);
             }
-            *(f32*)(a0 + 3556) -= 0.25f;
-        } while (0.25f <= *(f32*)(a0 + 3556));
+            o->field_de4 -= 0.25f;
+        } while (0.25f <= o->field_de4);
     }
 }
 }  // namespace n001e1d20
@@ -914,13 +920,14 @@ void func_001e1df8(u8* p) asm("func_001e1df8");
 // 0x0011eea8: definition moved into src/anon/unit_0011c128.cpp
 
 void func_001e1df8(u8* p) {
-    if (20.0f <= *(f32*)(p + 0xde4)) {
-        *(u32*)(p + 0xde8) = 0;
-        *(u32*)(p + 0xdfc) = 0;
-        *(f32*)(p + 0xde4) = 0;
-        *(f32*)(p + 0xdf4) = 10.0f;
-        *(u32*)(p + 0xdc0) = 4;
-        *(f32*)(p + 0xdf8) = 10.0f;
+    RyjXLaserMng* m = (RyjXLaserMng*)p;
+    if (20.0f <= m->field_de4) {
+        m->field_de8_i = 0;
+        m->field_dfc_i = 0;
+        m->field_de4 = 0;
+        m->field_df4 = 10.0f;
+        m->state = 4;
+        m->field_df8 = 10.0f;
     }
 }
 }  // namespace n001e1df8
@@ -999,15 +1006,16 @@ void ryj__LASER__attack(void*) asm("ryj__LASER__attack");
 void func_001e2130(u8* self) asm("func_001e2130");
 void func_001e2130(u8* self)
 {
-    s32 n = *(s32*)(self + 3532);
+    RyjXLaserMng* m = (RyjXLaserMng*)self;
+    s32 n = m->nlasers;
     s32 all = 1;
     for (s32 i = 0; i < n; i++)
-        if (*(s32*)(*(u8**)(self + 3528) + i * 48 + 36) != 2) { all = 0; break; }
+        if (((RyjLaser*)(m->lasers + i * 48))->state != 2) { all = 0; break; }
     if (!all) return;
-    for (s32 i = 0; i < *(s32*)(self + 3532); i++) ryj__LASER__attack(*(u8**)(self + 3528) + i * 48);
-    *(s32*)(self + 3572) = 0;
-    *(s32*)(self + 3520) = 6;
-    *(s32*)(self + 3556) = 0;
+    for (s32 i = 0; i < m->nlasers; i++) ryj__LASER__attack(m->lasers + i * 48);
+    m->field_df4_i = 0;
+    m->state = 6;
+    m->field_de4_i = 0;
 }
 }  // namespace n001e2130
 
@@ -1026,13 +1034,13 @@ void func_001e21f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 void func_001e21f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
     r16 = r4;
-    r15 = *(u32*)((u32)r4 + (s32)(3584));
+    r15 = ((RyjXLaserMng*)r4)->field_e00;
     r4 = r15;
     if ((s32)r15 >= 0) {
         r5 = (u32)((s32)0u + (120));
         ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_002bc358)(r4, r5, r6, r7, r8, r9, r10, r11);
         r15 = (u32)((s32)0u + (-1));
-        *(u32*)((u32)r16 + (s32)(3584)) = r15;
+        ((RyjXLaserMng*)r16)->field_e00 = r15;
     }
 }
 }  // namespace n001e21f8
@@ -1043,7 +1051,8 @@ void func_001e1728(void*) asm("func_001e1728");
 /*TARGET 001e2238*/
 void func_001e2238(u8* p) asm("func_001e2238");
 void func_001e2238(u8* p) {
-    for (s32 i = 0; i < *(s32*)(p + 3532); i++) func_001e1728(*(u8**)(p + 3528) + i * 48);
+    RyjXLaserMng* m = (RyjXLaserMng*)p;
+    for (s32 i = 0; i < m->nlasers; i++) func_001e1728(m->lasers + i * 48);
 }
 }  // namespace n001e2238
 
@@ -1068,8 +1077,9 @@ void func_001e2640(u8*) asm("func_001e2640");
 /*TARGET 001e2298*/
 void func_001e2298(u8* p) asm("func_001e2298");
 void func_001e2298(u8* p) {
-    if (!YS__OBJ__is_exist(*(u8**)(p + 3536))) *(s32*)(p + 3520) = 7;
-    switch (*(u32*)(p + 3520)) {
+    RyjXLaserMng* m = (RyjXLaserMng*)p;
+    if (!YS__OBJ__is_exist(m->obj)) m->state = 7;
+    switch ((u32)m->state) {
     case 0: func_001e1ce0(p); break;
     case 1: func_001e1d20(p); break;
     case 2: func_001e1df0(p); break;
@@ -1082,8 +1092,8 @@ void func_001e2298(u8* p) {
     func_001e2238(p);
     func_001e2620(p);
     func_001e2640(p);
-    *(f32*)(p + 3556) += D_00349e10;
-    *(f32*)(p + 3560) += D_00349e10;
+    m->field_de4 += D_00349e10;
+    m->field_de8 += D_00349e10;
 }
 }  // namespace n001e2298
 
@@ -1245,14 +1255,15 @@ s64 __udivdi3(u64, u64) asm("__udivdi3");
 void func_001e26b8(u8* a, Vq* src) asm("func_001e26b8");
 void func_001e26b8(u8* a, Vq* src) {
     for (s32 i = 0; i < 200; i++, a += 16) {
-        if (a[332] == 0) {
-            *(Vq*)(a + 320) = *src;
-            a[333] = 0;
-            a[332] = 0x80;
+        // a walks the parts: a + 0x140 is parts[i] of the RyjXLaserMng.
+        if (((RyjXLaserMng*)a)->parts[0].field_c == 0) {
+            *(Vq*)((RyjXLaserMng*)a)->parts = *src;
+            ((RyjXLaserMng*)a)->parts[0].field_d = 0;
+            ((RyjXLaserMng*)a)->parts[0].field_c = 0x80;
             D_003638d0 = D_003638d0 * 69069;
             s32 r = __udivdi3(D_003638d0, 0x01010102);
-            a[334] = r;
-            a[335] = 60;
+            ((RyjXLaserMng*)a)->parts[0].field_e = r;
+            ((RyjXLaserMng*)a)->parts[0].field_f = 60;
             return;
         }
     }
@@ -1265,7 +1276,7 @@ namespace n001e2760 {
 u32 func_001e2760(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e2760jjjj");
 u32 func_001e2760(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = *(u32*)((u32)r4 + (s32)(3524));
+    r2 = (u32)((RyjXLaserMng*)r4)->slots;
     r5 = (u32)(r5 << 6);
     r2 = (u32)(r2 + r5);
     r2 = (u32)((s32)r2 + (60));
@@ -1277,7 +1288,7 @@ u32 func_001e2760(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001e2778 {
 /*TARGET 001e2778*/
 u32 func_001e2778(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_001e2778jjjj");
-u32 func_001e2778(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = (u32)((s32)(*(u32*)((u32)a0 + (3520))) + (-4)); return (v < (u32)2); }
+u32 func_001e2778(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = (u32)((s32)(((RyjXLaserMng*)a0)->state) + (-4)); return (v < (u32)2); }
 }  // namespace n001e2778
 
 // 001e2788 (was src/anon/batch_w12.cpp)
@@ -1290,13 +1301,14 @@ void ryj__LAST_XEMNUS_LASER__LAST_XEMNUS_LASER(u8* p) asm("ryj__LAST_XEMNUS_LASE
 // 0x001dc9f0: definition moved into src/anon/unit_001dbfd8.cpp
 
 void ryj__LAST_XEMNUS_LASER__LAST_XEMNUS_LASER(u8* p) {
-    *(s32*)(p + 3520) = 0;
-    *(s32*)(p + 3524) = 0;
-    *(s32*)(p + 3532) = 0;
-    *(s32*)(p + 3536) = 0;
-    *(s32*)(p + 3556) = 0;
-    *(s32*)(p + 3564) = 0;
-    *(s32*)(p + 3584) = -1;
+    RyjXLaserMng* m = (RyjXLaserMng*)p;
+    m->state = 0;
+    m->slots = 0;
+    m->nlasers = 0;
+    m->obj = 0;
+    m->field_de4_i = 0;
+    m->field_dec = 0;
+    m->field_e00 = -1;
     ryj__LAST_XEMNUS_LASER__init(p);
 }
 }  // namespace n001e2788
@@ -1308,13 +1320,14 @@ extern void (*D_0035e380[])(void) asm("D_0035e380");
 /*TARGET 001e27c0*/
 void func_001e27c0(u8* p) asm("func_001e27c0");
 void func_001e27c0(u8* p) {
-    *(s32*)(p + 3584) = -1;
-    *(s32*)(p + 3524) = 0;
-    *(s32*)(p + 3532) = 0;
-    *(s32*)(p + 3536) = 0;
-    *(s32*)(p + 3556) = 0;
-    *(s32*)(p + 3564) = 0;
-    *(s32*)(p + 3520) = 0;
+    RyjXLaserMng* m = (RyjXLaserMng*)p;
+    m->field_e00 = -1;
+    m->slots = 0;
+    m->nlasers = 0;
+    m->obj = 0;
+    m->field_de4_i = 0;
+    m->field_dec = 0;
+    m->state = 0;
     ryj__LAST_XEMNUS_LASER__init(p);
 }
 }  // namespace n001e27c0
@@ -1370,7 +1383,7 @@ void ryj__LAST_XEMNUS_LASER__ExecTask(u32 a0) asm("_Z32ryj__LAST_XEMNUS_LASER__E
 void ryj__LAST_XEMNUS_LASER__ExecTask(u32 a0) {
     u32 s1 = a0;
     func_001e2298(SR_00352bd0);
-    if (*(u32*)(SR_00352bd0 + 3520) == 7) {
+    if ((u32)((RyjXLaserMng*)SR_00352bd0)->state == 7) {
         func_001024a8(s1);
         return;
     }
@@ -1418,7 +1431,7 @@ void ryj__LAST_XEMNUS_LASER__Start(int a) {
     char* s = area_alloc_(3600);
     func_001e27c0(s);
     D_00352bd0 = (int)s;
-    *(int*)(s + 3536) = a;
+    ((RyjXLaserMng*)s)->obj = (u8*)a;
 }
 }  // namespace n001e29e0
 
@@ -1470,8 +1483,8 @@ void func_001e2aa0(void) asm("func_001e2aa0");
 // 0014dd80: moved to src/anon/unit_0014d680.cpp
 
 void func_001e2aa0(void) {
-    *(s32*)(D_00352bd0 + 0xdc0) = 3;
-    *(s32*)(D_00352bd0 + 0xde4) = 0;
+    ((RyjXLaserMng*)D_00352bd0)->state = 3;
+    ((RyjXLaserMng*)D_00352bd0)->field_de4_i = 0;
 }
 }  // namespace n001e2aa0
 
@@ -1484,7 +1497,7 @@ extern u32 D_00352bd0 asm("D_00352bd0");
 void func_001e2ac0(void) asm("func_001e2ac0");
 // 00198a90: moved to src/anon/unit_00197fe0.cpp
 
-void func_001e2ac0(void) { *(s32*)(D_00352bd0 + 0xdc0) = 7; }
+void func_001e2ac0(void) { ((RyjXLaserMng*)D_00352bd0)->state = 7; }
 }  // namespace n001e2ac0
 
 // 001e2ad8 (was src/anon/batch_w47.cpp)
@@ -1521,7 +1534,7 @@ void func_001e2b50(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; D_01d9eaac
 
 // 001e2b68 (was src/anon/tiny.cpp)
 namespace n001e2b68 {
-extern u8 D_01d9eab4 asm("D_01d9eab4");
+extern PppGlobal1d9eab4 D_01d9eab4 asm("D_01d9eab4");
 /*TARGET 001e2b68*/
 // 0x001ddb68: definition moved into src/anon/unit_001dd920.cpp
 
@@ -1529,7 +1542,7 @@ void func_001e2b68(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e2b68jjjj");
 // 0x001ddb68: definition moved into src/anon/unit_001dd920.cpp
 
 void func_001e2b68(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u8*)&D_01d9eab4 + 4) = (u32)0;
+    D_01d9eab4.field_4 = (u32)0;
 }
 }  // namespace n001e2b68
 
@@ -1623,7 +1636,7 @@ void func_001e2c60(u8* p) { p[169] ^= 1; }
 namespace n001e2c70 {
 /*TARGET 001e2c70*/
 void pppStopParticle(void* self, s32 v) asm("_Z15pppStopParticlePvi");
-void pppStopParticle(void* self, s32 v) { *(u8*)((char*)self + 169) = (u8)v; }
+void pppStopParticle(void* self, s32 v) { ((PppPartMng*)self)->stop = (u8)v; }
 }  // namespace n001e2c70
 
 // 001e2c78 (was src/anon/tiny.cpp)
@@ -1631,7 +1644,7 @@ namespace n001e2c78 {
 /*TARGET 001e2c78*/
 u32 func_001e2c78(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e2c78jjjj");
 u32 func_001e2c78(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return (u32)(*(u8*)((u32)a0 + (132)));
+    return (u32)(((PppPartMng*)a0)->field_84);
 }
 }  // namespace n001e2c78
 
@@ -1648,7 +1661,7 @@ void pppLoopEnd(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)((u32)a0 + (133)) = (u8)v;
+    ((PppPartMng*)a0)->loop_end = (u8)v;
 }
 }  // namespace n001e2c80
 
@@ -1695,7 +1708,7 @@ void func_001e2c90(u8* base, PartCur1e2c90* cur, s16 shTexpNew, s16 shClutpNew)
     s16 shTexpDif = 0;
     s16 shClutpDif = 0;
     s32 first = 0;
-    PartRec1e2c90* p = (PartRec1e2c90*)(base + *(s32*)(base + 4));
+    PartRec1e2c90* p = (PartRec1e2c90*)(base + ((PppPartDataHdr*)base)->field_4);
     if (cur->texp == 0) {
         first = 1;
         cur->texp = 11264;
@@ -1906,7 +1919,7 @@ void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
 /*TARGET 001e3468*/
 u8* func_001e3468(u8* o) asm("func_001e3468");
 u8* func_001e3468(u8* o) {
-    u8* b = *(u8**)(o + 140);
+    u8* b = ((PppPartMng*)o)->field_8c;
     for (s32 i = 0; i < 8; i++) sceVu0ApplyMatrix(D_01d9e370 + i * 16, D_01d9e6f0, b + i * 16);
     return D_01d9e370;
 }
@@ -2055,13 +2068,13 @@ s32 func_001e3690(u8* o) {
   s32 r = 0;
   s32* p;
   u8 idx;
-  p = (s32*)*(void**)(o + 136);
-  idx = o[147];
+  p = (s32*)((PppPartMng*)o)->field_88;
+  idx = ((PppPartMng*)o)->field_93;
   p = ppp_counted_list_items(p);  // ptr_add4
   s32 n = *p++;
   s32 i;
   for (i = 0; i < n; i++, p++) {
-    if (idx == i) { s32 v = *p; *(s32*)(o + 140) = v; r = v + 272; }
+    if (idx == i) { s32 v = *p; ((PppPartMng*)o)->field_8c_i = v; r = v + 272; }
   }
   s32* q;
   q = func_001e3660_x(p, 4);
@@ -2129,8 +2142,8 @@ s32* func_001e38f8(s32* a, u8* bits, s16 x, s16 y) {
         if (bit == 0) cur = bits[byte];
         if (cur & 1) {
             func_001e3040(e + 16, e, x, y);
-            if (x) *(s16*)(e + 2) = x;
-            if (y) *(s16*)(e + 4) = y;
+            if (x) ((PppRecHdr*)e)->field_2 = x;
+            if (y) ((PppRecHdr*)e)->field_4 = y;
         }
         cur >>= 1;
     }
@@ -2165,8 +2178,8 @@ s32* func_001e3a88(s32* a, u8* bits, s16 x, s16 y) {
         if (bit == 0) cur = bits[byte];
         if (cur & 1) {
             func_001e2c90(e + 16, e, x, y);
-            if (x) *(s16*)(e + 2) = x;
-            if (y) *(s16*)(e + 4) = y;
+            if (x) ((PppRecHdr*)e)->field_2 = x;
+            if (y) ((PppRecHdr*)e)->field_4 = y;
         }
         cur >>= 1;
     }
@@ -2237,7 +2250,7 @@ u32* func_001e3c98(s32* p, u8* bits) {
             s32 id = *(s16*)e;
             if (id >= 128) ryj_assert_fail_msg(D_0036ec80, D_0036e9d0, 1027, D_0036ec98);
             D_00353e48[id].a = (u32)(e + 16);
-            D_00353e48[id].b = *(u32*)(e + 8);
+            D_00353e48[id].b = ((PppRecHdr*)e)->field_8;
         }
         m >>= 1;
     }
@@ -2293,12 +2306,12 @@ u32* func_001e3e48(s32* p, u8* bits) {
             if (!(k < 128)) ryj_assert_fail_msg(D_0036ecb0, D_0036e9d0, 1068, D_0036ecc8);
             t = &D_00352c48[k];
             t->h.p = d;
-            t->a.a = *(s16*)(d + 18);
-            t->b.a = *(s16*)(d + 20);
-            t->c.a = *(s16*)(d + 16);
-            t->f.p = d + *(s32*)(d + 8);
-            t->g.p = d + *(s32*)(d + 12);
-            t->k.a = *(u32*)(v + 8);
+            t->a.a = ((PppRec3e48*)d)->field_12;
+            t->b.a = ((PppRec3e48*)d)->field_14;
+            t->c.a = ((PppRec3e48*)d)->field_10;
+            t->f.p = d + ((PppRec3e48*)d)->off_8;
+            t->g.p = d + ((PppRec3e48*)d)->off_c;
+            t->k.a = ((PppRecHdr*)v)->field_8;
         }
         m >>= 1;
     }
@@ -2337,8 +2350,8 @@ u32* func_001e4028(u32* p, u8* bits) {
             T331* t;
             if (id >= 128) ryj_assert_fail_msg(D_0036ece0, D_0036e9d0, 1111, D_0036ecf0);
             t = &D_00354248[id];
-            t->a = *(u16*)(v + 4);
-            t->b = *(u16*)(v + 8);
+            t->a = ((PppRec4028*)v)->field_4;
+            t->b = ((PppRec4028*)v)->field_8;
             ((U2_331*)((u8*)t + 4))->p = (void*)(v + 12);
         }
         m >>= 1;
@@ -2358,13 +2371,13 @@ u8 func_001e4028(void*, void*) asm("func_001e4028");
 /*TARGET 001e41e0*/
 s32 func_001e41e0(u8* p) asm("func_001e41e0");
 s32 func_001e41e0(u8* p) {
-    void* q = *(void**)(p + 0x88);
+    void* q = (void*)((PppPartMng*)p)->field_88;
     void* t;
     q = ppp_counted_list_items(q);  // ptr_add4
     t = ppp_counted_list_skip(q, 2);
-    t = func_001e3c98(t, *(u8**)(p + 0x8c) + 0xc0);
-    t = func_001e3e48(t, *(u8**)(p + 0x8c) + 0xd0);
-    return func_001e4028(t, *(u8**)(p + 0x8c) + 0xe0);
+    t = func_001e3c98(t, ((PppPartMng*)p)->field_8c + 0xc0);
+    t = func_001e3e48(t, ((PppPartMng*)p)->field_8c + 0xd0);
+    return func_001e4028(t, ((PppPartMng*)p)->field_8c + 0xe0);
 }
 }  // namespace n001e41e0
 
@@ -2670,14 +2683,14 @@ struct NoTail52b8 { ~NoTail52b8() {} };
 void func_001e52b8(u8* p, s16 off) asm("func_001e52b8");
 void func_001e52b8(u8* p, s16 off) {
     NoTail52b8 nt;
-    s16 v = *(s16*)(p + 2);
+    s16 v = ((PppImageHdr*)p)->field_2;
     if (!p) assert_fail_1e52b8(D_0036edb0, D_0036e9d0, 1511);
     if (v == 0) return;
     if (v >= 15872) v = v + off - 15872;
     else v = v + off - 11776;
     if (v < 15616) assert_fail_1e52b8(D_0036edc0, D_0036e9d0, 1532);
-    if (v + *(s16*)(p + 30) > 16384) assert_fail_1e52b8(D_0036ede0, D_0036e9d0, 1533);
-    switch (*(s16*)(p + 6)) {
+    if (v + ((PppImageHdr*)p)->field_1e > 16384) assert_fail_1e52b8(D_0036ede0, D_0036e9d0, 1533);
+    switch (((PppImageHdr*)p)->psm) {
     case 19:
         sceGsSetDefLoadImage(D_01d9e450, v, 1, 0, 0, 0, 16, 16);
         break;
@@ -2688,7 +2701,7 @@ void func_001e52b8(u8* p, s16 off) {
         return;
     }
     func_003058a0(0);
-    sceGsExecLoadImage(D_01d9e450, p + *(s32*)(p + 24) + 32);
+    sceGsExecLoadImage(D_01d9e450, p + ((PppImageHdr*)p)->data_off + 32);
 }
 }  // namespace n001e52b8
 
@@ -3029,15 +3042,15 @@ s32 func_001e5a00(...) asm("func_001e5a00");
 void func_001e5f40(u32 a0, u32 a1) asm("_Z13func_001e5f40jj");
 void func_001e5f40(u32 a0, u32 a1) {
     u32 s0 = a1;
-    u32 a3 = (u32)(*(u8*)((u32)a1 + (s32)(145)));
+    u32 a3 = (u32)(((PppPartMng*)a1)->field_91);
     s32 v0 = func_001e5a00(a0, 34u, s0, a3);
     if (v0 < 0) {
-        *(u16*)((u32)s0 + (s32)(156)) = (u16)0u;
+        ((PppPartMng*)s0)->field_9c = (u16)0u;
         return;
     }
     u32 t7 = (u32)(v0 << 7);
     t7 = (u32)((s32)t7 + (11264));
-    *(u16*)((u32)s0 + (s32)(156)) = (u16)t7;
+    ((PppPartMng*)s0)->field_9c = (u16)t7;
 }
 }  // namespace n001e5f40
 
@@ -3049,15 +3062,15 @@ void func_001e5f88(u32 a0, u32 a1) asm("_Z13func_001e5f88jj");
 void func_001e5f88(u32 a0, u32 a1) {
     a0 = (u32)((s32)a0 + (816));
     u32 s0 = a1;
-    u32 a3 = (u32)(*(u8*)((u32)a1 + (s32)(146)));
+    u32 a3 = (u32)(((PppPartMng*)a1)->field_92);
     s32 v0 = func_001e5a00(a0, 20u, s0, a3);
     if (v0 < 0) {
-        *(u16*)((u32)s0 + (s32)(158)) = (u16)0u;
+        ((PppPartMng*)s0)->field_9e = (u16)0u;
         return;
     }
     u32 t7 = (u32)(v0 << 5);
     t7 = (u32)((s32)t7 + (15744));
-    *(u16*)((u32)s0 + (s32)(158)) = (u16)t7;
+    ((PppPartMng*)s0)->field_9e = (u16)t7;
 }
 }  // namespace n001e5f88
 
@@ -3076,16 +3089,17 @@ namespace n001e6000 {
 /*TARGET 001e6000*/
 void func_001e6000(u32 a0) asm("_Z13func_001e6000j");
 void func_001e6000(u32 a0) {  // obj_dec_timer
-    u32 t6 = (u32)(*(u8*)((u32)a0 + (s32)(12)));
-    *(u32*)((u32)a0 + (s32)(4)) = 0u;
+    PppDecTimer* t = (PppDecTimer*)a0;
+    u32 t6 = (u32)(t->field_c);
+    t->field_4 = 0u;
     t6 = (u32)((s32)t6 + (-1));
-    *(u32*)((u32)a0 + (s32)(0)) = 0u;
-    *(u8*)((u32)a0 + (s32)(12)) = (u8)t6;
+    t->field_0 = 0u;
+    t->field_c = (u8)t6;
     t6 = (u32)(t6 & 0xffu);
-    *(u8*)((u32)a0 + (s32)(13)) = (u8)0u;
+    t->field_d = (u8)0u;
     if (t6 == 255u) {
-        *(u32*)((u32)a0 + (s32)(8)) = 0u;
-        *(u8*)((u32)a0 + (s32)(12)) = (u8)60u;
+        t->field_8 = 0u;
+        t->field_c = (u8)60u;
     }
 }
 }  // namespace n001e6000
@@ -3153,13 +3167,14 @@ char* ppp_format_performance(u8* p) asm("ppp_format_performance");
 char* ppp_format_performance(u8* p) {
     char* a = D_01d9e4b0; asm("" : "+r"(a));
     char* r = D_01d9e4b0;
-    u8* q = *(u8**)(p + 0x8c);
+    PppPartMng* m = (PppPartMng*)p;
+    u8* q = m->field_8c;
     asm("" : "+r"(r) : "r"(p));
     sprintf(a, D_0036eeb0,
-        *(s32*)(p + 0x114) + *(s32*)(p + 0x104),
-        *(s32*)(p + 0x118) + *(s32*)(p + 0x108),
-        *(s32*)(p + 0xc4), *(s32*)(p + 0xd4), *(s32*)(p + 0xe4), *(s32*)(p + 0xf4),
-        *(s32*)(p + 0x144), *(s32*)(q + 0xf0) / 1024);
+        m->field_114 + m->field_104,
+        m->field_118 + m->field_108,
+        m->field_c4, m->field_d4, m->field_e4, m->field_f4,
+        m->field_144, *(s32*)(q + 0xf0) / 1024);
     return r;
 }
 }  // namespace n001e6100
@@ -3613,7 +3628,7 @@ void func_001e6b00(u8* p) {
     w[0] = 0;
     w[1] = 0;
     w[2] = 0;
-    *(u16*)(p + 134) = 8;
+    ((PppPartMng*)p)->field_86 = 8;
     f[3] = 1.0f;
     f[8] = 1.0f;
     f[9] = 1.0f;
@@ -3686,11 +3701,12 @@ void pppStartPart(void*, u32, s32) asm("pppStartPart");
 /*TARGET 001e6c40*/
 s32 pppStartPartMng(u8* p, u32 a, u32 b, u32 c, f32 f) asm("pppStartPartMng");
 s32 pppStartPartMng(u8* p, u32 a, u32 b, u32 c, f32 f) {
-    *(u32*)(p + 136) = a;
-    p[147] = b;
-    *(u32*)(p + 148) = c;
-    *(f32*)(p + 164) = f;
-    *(u32*)(p + 160) = 0;
+    PppPartMng* m = (PppPartMng*)p;
+    m->field_88 = a;
+    m->field_93 = b;
+    m->field_94 = c;
+    m->field_a4 = f;
+    m->field_a0 = 0;
     u32 r = func_001e3690(p);
     if (!r) {
         func_002fdfc8(D_0036e978, D_0036ef28);  // device_vprintf_va
@@ -3755,7 +3771,7 @@ u32 pppPartMngIsWaiting(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19pppPartMngIsWai
 // 0x001b6038: definition moved into src/anon/unit_001b2780.cpp
 
 u32 pppPartMngIsWaiting(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return (*(f32 *)(a0 + 164u) > 0.0f) ? 1u : 0u;
+    return (((PppPartMng*)a0)->field_a4 > 0.0f) ? 1u : 0u;
 }
 }  // namespace n001e6d08
 
@@ -4182,23 +4198,24 @@ void pppCreateHeap(u32 a0, u32 a1, u32 a2) asm("_Z13pppCreateHeapjjj");
 void pppCreateHeap(u32 a0, u32 a1, u32 a2) {
     u32 t0 = a2;
     a2 = (u32)(a1 + t0);
-    *(u32 *)((u32)a0 + (s32)(4)) = a1;
+    PppHeap* h = (PppHeap*)a0;
+    h->first = a1;
     a2 = (u32)((s32)a2 + (-16));
-    *(u32 *)((u32)a0 + (s32)(0)) = 0u;
-    *(u32 *)((u32)a0 + (s32)(8)) = a2;
+    h->cur = 0u;
+    h->last = a2;
 
-    *(u32 *)((u32)a1 + (s32)(4)) = 0u;
-    u32 t7 = *(u32 *)((u32)a0 + (s32)(8));
-    *(u32 *)((u32)a1 + (s32)(8)) = 0u;
-    *(u32 *)((u32)a1 + (s32)(0)) = t7;
+    ((PppHeapBlk*)a1)->prev = 0u;
+    u32 t7 = h->last;
+    ((PppHeapBlk*)a1)->used = 0u;
+    ((PppHeapBlk*)a1)->next = t7;
 
-    u32 t6 = *(u32 *)((u32)a0 + (s32)(8));
+    u32 t6 = h->last;
     u32 t7b = 1u;
-    u32 t5 = *(u32 *)((u32)a0 + (s32)(4));
-    *(u32 *)((u32)t6 + (s32)(8)) = t7b;
-    *(u32 *)((u32)t6 + (s32)(4)) = t5;
-    *(u32 *)((u32)t6 + (s32)(0)) = 0u;
-    *(u32 *)((u32)a0 + (s32)(12)) = 0u;
+    u32 t5 = h->first;
+    ((PppHeapBlk*)t6)->used = t7b;
+    ((PppHeapBlk*)t6)->prev = t5;
+    ((PppHeapBlk*)t6)->next = 0u;
+    h->total = 0u;
 }
 }  // namespace n001e7650
 
@@ -4258,23 +4275,24 @@ namespace n001e7798 {
 /*TARGET 001e7798*/
 void pppFree(u32* h, u32 q) asm("pppFree");
 void pppFree(u32* h, u32 q) {  // heap_free
-    u32* t = (u32*)(q - 16);
-    u32* n;
-    t[2] = 0;
-    h[0] = (u32)t;
-    h[3] -= t[0] - (u32)t;
-    n = (u32*)t[1];
-    if (n && n[2] == 0) {
-        n[0] = *(u32*)(q - 16);
-        q = *(u32*)(q - 16);
-        ((u32*)q)[1] = (u32)n;
+    PppHeap* hp = (PppHeap*)h;
+    PppHeapBlk* t = (PppHeapBlk*)(q - 16);
+    PppHeapBlk* n;
+    t->used = 0;
+    hp->cur = (u32)t;
+    hp->total -= t->next - (u32)t;
+    n = (PppHeapBlk*)t->prev;
+    if (n && n->used == 0) {
+        n->next = ((PppHeapBlk*)(q - 16))->next;
+        q = ((PppHeapBlk*)(q - 16))->next;
+        ((PppHeapBlk*)q)->prev = (u32)n;
         t = n;
     }
-    q = t[0];
-    if (((u32*)q)[2] == 0) {
-        t[0] = ((u32*)q)[0];
-        q = ((u32*)q)[0];
-        ((u32*)q)[1] = (u32)t;
+    q = t->next;
+    if (((PppHeapBlk*)q)->used == 0) {
+        t->next = ((PppHeapBlk*)q)->next;
+        q = ((PppHeapBlk*)q)->next;
+        ((PppHeapBlk*)q)->prev = (u32)t;
     }
 }
 }  // namespace n001e7798
@@ -4289,7 +4307,7 @@ void func_001e7810(O1e7810* p) asm("func_001e7810");
 void func_001e7810(O1e7810* p) {
     for (s32 i = 0; i < p->n; i++) {
         u8* x = p->tbl[i];
-        if (*(Fn1e7810*)(x + 16)) (*(Fn1e7810*)(x + 16))((u8*)p);
+        if (((PppHandler*)x)->fn) ((PppHandler*)x)->fn((u8*)p);
     }
 }
 }  // namespace n001e7810
@@ -4471,16 +4489,17 @@ extern u32 D_01d9e6e4 asm("D_01d9e6e4");
 /*TARGET 001e7cc0*/
 void func_001e7cc0(u8* p) asm("func_001e7cc0");
 void func_001e7cc0(u8* p) {
-    u8* o = *(u8**)(p + 116);
+    PppPartMng* m = (PppPartMng*)p;
+    u8* o = m->first;
     while (o) {
         u8* n = *(u8**)o;
         pppAllFreePObject(o);
         o = n;
     }
-    *(u32*)(p + 116) = 0;
-    if (*(u32*)(p + 128)) {
-        pppFree(D_01d9e6e4, *(u32*)(p + 128));
-        *(u32*)(p + 128) = 0;
+    m->first = 0;
+    if (m->field_80) {
+        pppFree(D_01d9e6e4, m->field_80);
+        m->field_80 = 0;
     }
 }
 }  // namespace n001e7cc0
@@ -4682,12 +4701,12 @@ void pppInitPdt(u8* p, u8* base) {
     u8* next;
     s32 na, nb, i, j, k;
     p += 0x110;
-    A = (s32*)(p + *(s32*)(p + 8));
-    B = (s32*)(p + *(s32*)(p + 12));
+    A = (s32*)(p + ((PppPdtHdr*)p)->off_a);
+    B = (s32*)(p + ((PppPdtHdr*)p)->off_b);
     node = p + 16;
     na = *A++;
     nb = *B++;
-    if (*(s32*)(p + 16) == 0) return;
+    if (((PppPdtHdr*)p)->field_10 == 0) return;
     for (;;) { ((U331*)node)->p = p + ((U331*)node)->w; for (i = 0; i < ((U331*)(node + 36))->h[1]; i++) { U331* e = (U331*)(node + 40 + i * 16); e[0].w = (s32)(base + e[0].w * 72); e[2].w = (s32)(p + e[2].w); e[3].w = (s32)(p + e[3].w); } next = ((U331*)node)->p; if (((U331*)next)->w == 0) { ((U331*)node)->w = 0; break; } node = next; }
     for (j = 0; j < na; j++) A[j] = (s32)(base + A[j] * 72);
     for (k = 0; k < nb; k++) B[k] = B[k] + (s32)p;
@@ -4714,7 +4733,7 @@ void pppMovePdt(u8* p, s32 d) {
     p += 4;
     n = *t++;
     for (;;) {
-        for (i = 0; i < *(s16*)(p + 0x26); i++) {
+        for (i = 0; i < ((PppPdtNode*)p)->count; i++) {
             ((E*)(p + 0x28))[i].a.w = d + ((E*)(p + 0x28))[i].a.w;
             ((E*)(p + 0x28))[i].b.w = d + ((E*)(p + 0x28))[i].b.w;
         }

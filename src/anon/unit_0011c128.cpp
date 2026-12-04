@@ -14,6 +14,7 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "tiny_auto80_solver_structs.hpp"
+#include "unit_0011c128_structs.hpp"
 
 // 0011c128 (gap function, not written before)
 namespace g0011c128 {
@@ -74,9 +75,9 @@ namespace n0011c210 {
 /*TARGET 0011c210*/
 void kn__IKAdjust__terminate(u32 a0) asm("_Z23kn__IKAdjust__terminatej");
 void kn__IKAdjust__terminate(u32 a0) {
-    u64 v = *(u64 *)(a0 + 16);
+    u64 v = ((KnIKAdjust*)a0)->flags;
     u64 mask = 1ull << 53;
-    *(u64 *)(a0 + 16) = v | mask;
+    ((KnIKAdjust*)a0)->flags = v | mask;
 }
 }  // namespace n0011c210
 
@@ -84,7 +85,7 @@ void kn__IKAdjust__terminate(u32 a0) {
 namespace n0011c228 {
 /*TARGET 0011c228*/
 u16 kn__IKAdjust__getBone(void* self) asm("_Z21kn__IKAdjust__getBonePv");
-u16 kn__IKAdjust__getBone(void* self) { return (u16)(*(u16*)((char*)self + 30)); }
+u16 kn__IKAdjust__getBone(void* self) { return (u16)(((KnIKAdjust*)self)->bone); }
 }  // namespace n0011c228
 
 // 0011c230 (was src/anon/auto200_999.cpp)
@@ -96,7 +97,7 @@ u64 kn__IKAdjust__is_terminator(u32 a0) asm("_Z27kn__IKAdjust__is_terminatorj");
 // 0x0010ef28: definition moved into src/anon/unit_0010dee8.cpp
 
 u64 kn__IKAdjust__is_terminator(u32 a0) {
-    u64 v = *(u64 *)(a0 + 16);
+    u64 v = ((KnIKAdjust*)a0)->flags;
     return (v >> 53) & 1;
 }
 }  // namespace n0011c230
@@ -116,30 +117,30 @@ void func_0011c240(void) {
 namespace g0011c278 {
 extern u32 D_00347930 asm("D_00347930");
 // C2 copy of the object init at 0x11c2d0.
-void func_0011c278(u8* a0) asm("func_0011c278");
-void func_0011c278(u8* a0) {
-    *(u32*)(a0 + 0x10) = 0;
-    *(u32*)(a0 + 0x14) = 0;
-    *(u32*)(a0 + 0x18) = 0;
-    *(u32*)(a0 + 0x1c) = 0;
-    *(u32*)(a0 + 0x20) = 0;
-    *(u32*)(a0 + 0x24) = 0;
-    *(u32*)(a0 + 0x28) = 0;
-    *(u32*)(a0 + 0x2c) = 0;
-    *(u32*)(a0 + 0x30) = 0;
-    *(u32*)(a0 + 0x34) = 0;
-    *(u32*)(a0 + 0x38) = 0;
-    *(u32*)(a0 + 0x100) = 0;
-    *(u32*)(a0 + 0x104) = 0;
-    *(u32*)(a0 + 4) = 0;
-    *(u32*)(a0 + 0x124) = 0;
+void func_0011c278(KnModelObj* a0) asm("func_0011c278");
+void func_0011c278(KnModelObj* a0) {
+    a0->allocator = 0;
+    a0->model = 0;
+    a0->field_18 = 0;
+    a0->field_1c = 0;
+    a0->field_20 = 0;
+    a0->field_24 = 0;
+    a0->field_28 = 0;
+    a0->matrices = 0;
+    a0->field_30 = 0;
+    a0->field_34 = 0;
+    a0->anim_list = 0;
+    a0->field_100 = 0;
+    a0->field_104 = 0;
+    a0->next_in_model = 0;
+    a0->data_list = 0;
 
     u32 next = D_00347930;
-    *(u32*)(a0 + 0) = next;
+    a0->next = next;
     D_00347930 = (u32)a0;
 
-    *(u32*)(a0 + 0x108) = 0;
-    *(u32*)(a0 + 0x10c) = 0;
+    a0->field_108 = 0;
+    a0->field_10c = 0;
 }
 }  // namespace g0011c278
 
@@ -148,32 +149,32 @@ namespace n0011c2d0 {
 /*TARGET 0011c2d0*/
 // 0x0011bdc0: definition moved into src/anon/unit_0011b3f8.cpp
 
-void func_0011c2d0(u8* a0) asm("_Z13func_0011c2d0Ph");
+void func_0011c2d0(KnModelObj* a0) asm("_Z13func_0011c2d0Ph");
 // 0x0011bdc0: definition moved into src/anon/unit_0011b3f8.cpp
 
-void func_0011c2d0(u8* a0) {  // obj_clear_16_onwards
-    *(u32*)(a0 + 0x10) = 0;
-    *(u32*)(a0 + 0x14) = 0;
-    *(u32*)(a0 + 0x18) = 0;
-    *(u32*)(a0 + 0x1c) = 0;
-    *(u32*)(a0 + 0x20) = 0;
-    *(u32*)(a0 + 0x24) = 0;
-    *(u32*)(a0 + 0x28) = 0;
-    *(u32*)(a0 + 0x2c) = 0;
-    *(u32*)(a0 + 0x30) = 0;
-    *(u32*)(a0 + 0x34) = 0;
-    *(u32*)(a0 + 0x38) = 0;
-    *(u32*)(a0 + 0x100) = 0;
-    *(u32*)(a0 + 0x104) = 0;
-    *(u32*)(a0 + 4) = 0;
-    *(u32*)(a0 + 0x124) = 0;
+void func_0011c2d0(KnModelObj* a0) {  // obj_clear_16_onwards
+    a0->allocator = 0;
+    a0->model = 0;
+    a0->field_18 = 0;
+    a0->field_1c = 0;
+    a0->field_20 = 0;
+    a0->field_24 = 0;
+    a0->field_28 = 0;
+    a0->matrices = 0;
+    a0->field_30 = 0;
+    a0->field_34 = 0;
+    a0->anim_list = 0;
+    a0->field_100 = 0;
+    a0->field_104 = 0;
+    a0->next_in_model = 0;
+    a0->data_list = 0;
 
     u32 next = D_00347930;
-    *(u32*)(a0 + 0) = next;
+    a0->next = next;
     D_00347930 = (u32)a0;
 
-    *(u32*)(a0 + 0x108) = 0;
-    *(u32*)(a0 + 0x10c) = 0;
+    a0->field_108 = 0;
+    a0->field_10c = 0;
 }
 }  // namespace n0011c2d0
 
@@ -195,24 +196,24 @@ struct Node11c {
 };
 /*TARGET 0011c328*/
 // Releases the pending handle and every queued node, then tears down.
-void func_0011c328(u8* p) asm("func_0011c328");
+void func_0011c328(KnModelObj* p) asm("func_0011c328");
 // Releases the pending handle and every queued node, then tears down.
-void func_0011c328(u8* p) {
-    if (*(u32*)(p + 40)) {
-        Obj* o = *(Obj**)(p + 16);
-        o->vt[1](o, *(u32*)(p + 40));
-        *(u32*)(p + 40) = 0;
+void func_0011c328(KnModelObj* p) {
+    if (p->field_28) {
+        Obj* o = (Obj*)p->allocator;
+        o->vt[1](o, p->field_28);
+        p->field_28 = 0;
     }
-    Node11c* n = *(Node11c**)(p + 292);
+    Node11c* n = (Node11c*)p->data_list;
     while (n) {
-        Obj* o = *(Obj**)(p + 16);
+        Obj* o = (Obj*)p->allocator;
         Node11c* next = n->next;
         o->vt[1](o, n);
         n = next;
     }
     NoTail nt;  // keeps the last call a jal
-    func_0011e350(p, *(u32*)(p + 56));
-    func_0011c438(p);
+    func_0011e350((u8*)p, p->anim_list);
+    func_0011c438((u8*)p);
 }
 }  // namespace n0011c328
 
@@ -228,35 +229,35 @@ void func_0011c438(u8*) asm("func_0011c438");
 // 00109c30: moved to src/anon/unit_00109c30.cpp
 
 // Release the pending entry and every node of the list through the owner's vtable slot 1.
-void func_0011c3b0(u8* p) asm("func_0011c3b0");
+void func_0011c3b0(KnModelObj* p) asm("func_0011c3b0");
 // 00109c30: moved to src/anon/unit_00109c30.cpp
 
 // Release the pending entry and every node of the list through the owner's vtable slot 1.
-void func_0011c3b0(u8* p) {
+void func_0011c3b0(KnModelObj* p) {
     NoTail g;
-    if (*(void**)(p + 40)) {
-        u8* o = *(u8**)(p + 16);
-        (*(Fn1*)(*(u8**)o + 4))(o, *(void**)(p + 40));
-        *(u32*)(p + 40) = 0;
+    if (p->field_28) {
+        u8* o = (u8*)p->allocator;
+        (*(Fn1*)(*(u8**)o + 4))(o, (void*)p->field_28);
+        p->field_28 = 0;
     }
-    for (Node12* n = *(Node12**)(p + 292); n;) {
-        u8* o = *(u8**)(p + 16);
+    for (Node12* n = (Node12*)p->data_list; n;) {
+        u8* o = (u8*)p->allocator;
         Node12* next = n->next;
         (*(Fn1*)(*(u8**)o + 4))(o, n);
         n = next;
     }
-    func_0011e350(p, *(u32*)(p + 56));
-    func_0011c438(p);
+    func_0011e350((u8*)p, p->anim_list);
+    func_0011c438((u8*)p);
 }
 }  // namespace n0011c3b0
 
 // 0011c438 (was src/anon/auto80_199_queue.cpp)
 namespace n0011c438 {
 /*TARGET 0011c438*/
-void func_0011c438(u8* a0) asm("_Z13func_0011c438Ph");
-void func_0011c438(u8* a0) {
-    u8* s0 = a0;
-    slist_remove_node(*(u32*)(a0 + 0x14), (u32)s0);
+void func_0011c438(KnModelObj* a0) asm("_Z13func_0011c438Ph");
+void func_0011c438(KnModelObj* a0) {
+    u8* s0 = (u8*)a0;
+    slist_remove_node((u32)a0->model, (u32)s0);
 
     u8* t7 = (u8*)D_00347930;
     u8* t5 = 0;
@@ -285,10 +286,10 @@ namespace n0011c4b0 {
 
 void func_0011d440(void*) asm("func_0011d440");
 /*TARGET 0011c4b0*/
-void func_0011c4b0(u8* p) asm("func_0011c4b0");
-void func_0011c4b0(u8* p) {
+void func_0011c4b0(KnModelObj* p) asm("func_0011c4b0");
+void func_0011c4b0(KnModelObj* p) {
     func_0011d440(p);
-    void* o = *(void**)(p + 20);
+    void* o = p->model;
     (*(void (**)(void*, void*))((*(u8**)o) + 44))(o, p);
 }
 }  // namespace n0011c4b0
@@ -311,24 +312,24 @@ void func_0011d440(void) asm("func_0011d440");
 void fmatrix_set_identity(Mtx11*) asm("fmatrix_set_identity");
 typedef void (*Fn11a)(VObj11*, u8*, Mtx11*, u32, u32, f32);
 typedef void (*Fn11b)(VObj11*, u8*);
-#define WORK_MTX(o) ((Mtx11*)((o) + 128))
+#define WORK_MTX(o) ((Mtx11*)(o)->work_mtx)
 /*TARGET 0011c4e8*/
-void func_0011c4e8(u8* o, Mtx11* m, VObj11* src, u32 a3, u32 a4, Mtx11* m2, f32 f) asm("func_0011c4e8");
-void func_0011c4e8(u8* o, Mtx11* m, VObj11* src, u32 a3, u32 a4, Mtx11* m2, f32 f)
+void func_0011c4e8(KnModelObj* o, Mtx11* m, VObj11* src, u32 a3, u32 a4, Mtx11* m2, f32 f) asm("func_0011c4e8");
+void func_0011c4e8(KnModelObj* o, Mtx11* m, VObj11* src, u32 a3, u32 a4, Mtx11* m2, f32 f)
 {
     func_0011d440();
     if (m) {
         if (WORK_MTX(o) != m) MCOPY(WORK_MTX(o), m);
-        VScale(o + 144, -1.0f);
-        VScale(o + 160, -1.0f);
+        VScale(o->work_mtx + 16, -1.0f);
+        VScale(o->work_mtx + 32, -1.0f);
     } else fmatrix_set_identity(WORK_MTX(o));
     if (WORK_MTX(o) != &D_00347af0) MCOPY(&D_00347af0, WORK_MTX(o));
     if (m2) { if (m2 != &D_00347b30) MCOPY(&D_00347b30, m2); }
     else fmatrix_set_identity(&D_00347b30);
-    if (src) ((Fn11a)src->vt[3])(src, o, m, a3, a4, f);
-    else { VObj11* p = *(VObj11**)(o + 20); ((Fn11b)p->vt[11])(p, o); }
-    *(VObj11**)(o + 24) = src;
-    *(u32*)(o + 12) &= ~1;
+    if (src) ((Fn11a)src->vt[3])(src, (u8*)o, m, a3, a4, f);
+    else { VObj11* p = (VObj11*)o->model; ((Fn11b)p->vt[11])(p, (u8*)o); }
+    o->field_18 = src;
+    o->flags &= ~1;
 }
 }  // namespace n0011c4e8
 
@@ -342,9 +343,9 @@ void fmatrix_set_identity(Mtx*) asm("fmatrix_set_identity");
 void kn__Motion__calc(u8*, u32, u32, u32, u32, u32, f32) asm("kn__Motion__calc");
 /*TARGET 0011c6a8*/
 // Loads the given matrix (or identity when null) into the shared work matrix, then sets up the object.
-void func_0011c6a8(u8* o, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, Mtx* m, f32 f) asm("func_0011c6a8");
+void func_0011c6a8(KnModelObj* o, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, Mtx* m, f32 f) asm("func_0011c6a8");
 // Loads the given matrix (or identity when null) into the shared work matrix, then sets up the object.
-void func_0011c6a8(u8* o, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, Mtx* m, f32 f) {
+void func_0011c6a8(KnModelObj* o, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, Mtx* m, f32 f) {
     func_0011d440();
     if (m != 0) {
         if (m != &D_00347b30)
@@ -352,9 +353,9 @@ void func_0011c6a8(u8* o, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, Mtx* m, f32 f)
                          "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
                          : : "r"(&D_00347b30), "r"(m) : "$8", "$9", "$10", "$11", "memory");
     } else fmatrix_set_identity(&D_00347b30);
-    kn__Motion__calc(o, a1, a2, a3, a4, a5, f);
-    *(u32*)(o + 24) = 0;
-    *(u32*)(o + 12) |= 1;
+    kn__Motion__calc((u8*)o, a1, a2, a3, a4, a5, f);
+    o->field_18 = 0;
+    o->flags |= 1;
 }
 }  // namespace n0011c6a8
 
@@ -367,12 +368,12 @@ struct VObj { void** vt; };
 /*TARGET 0011c798*/
 // 0x00111278: definition moved into src/anon/unit_00110b00.cpp
 
-void kn__ModelObj__setDisplayFlag(u8* p, u32 a) asm("kn__ModelObj__setDisplayFlag");
+void kn__ModelObj__setDisplayFlag(KnModelObj* p, u32 a) asm("kn__ModelObj__setDisplayFlag");
 // 0x00111278: definition moved into src/anon/unit_00110b00.cpp
 
-void kn__ModelObj__setDisplayFlag(u8* p, u32 a) {
-    VObj* o = *(VObj**)(p + 20);
-    ((void (*)(VObj*, u32, u32))o->vt[13])(o, *(u32*)(p + 260), a);
+void kn__ModelObj__setDisplayFlag(KnModelObj* p, u32 a) {
+    VObj* o = (VObj*)p->model;
+    ((void (*)(VObj*, u32, u32))o->vt[13])(o, p->field_104, a);
 }
 }  // namespace n0011c798
 
@@ -383,13 +384,13 @@ struct VObj { void** vtbl; };
 // 0x00119c88: definition moved into src/anon/unit_00119bf8.cpp
 
 // Virtual call (slot 15) on the object at +20, forwarding the field at +260.
-void kn__ModelObj__showPart(u8* a0, u32 a1) asm("kn__ModelObj__showPart");
+void kn__ModelObj__showPart(KnModelObj* a0, u32 a1) asm("kn__ModelObj__showPart");
 // 0x00119c88: definition moved into src/anon/unit_00119bf8.cpp
 
 // Virtual call (slot 15) on the object at +20, forwarding the field at +260.
-void kn__ModelObj__showPart(u8* a0, u32 a1) {
-    VObj* o = *(VObj**)(a0 + 20);
-    ((void (*)(VObj*, u32, u32))o->vtbl[15])(o, *(u32*)(a0 + 260), a1);
+void kn__ModelObj__showPart(KnModelObj* a0, u32 a1) {
+    VObj* o = (VObj*)a0->model;
+    ((void (*)(VObj*, u32, u32))o->vtbl[15])(o, a0->field_104, a1);
 }
 }  // namespace n0011c7c8
 
@@ -401,34 +402,34 @@ typedef void (*VF3)(void*, u32, u32);
 // 001072d0: moved to src/naka/libkn/camera.cpp
 
 // Forward to the owned object's virtual slot 16 with this->field_104.
-void kn__ModelObj__hidePart(u8* self, u32 x) asm("kn__ModelObj__hidePart");
+void kn__ModelObj__hidePart(KnModelObj* self, u32 x) asm("kn__ModelObj__hidePart");
 // Copy quadword a -> p+0x50 and b -> p+0x60 (each unless aliasing).
 // 001072d0: moved to src/naka/libkn/camera.cpp
 
 // Forward to the owned object's virtual slot 16 with this->field_104.
-void kn__ModelObj__hidePart(u8* self, u32 x) {
-    void** o = *(void***)(self + 20);
-    ((VF3)(*(void***)o)[16])(o, *(u32*)(self + 260), x);
+void kn__ModelObj__hidePart(KnModelObj* self, u32 x) {
+    void** o = (void**)self->model;
+    ((VF3)(*(void***)o)[16])(o, self->field_104, x);
 }
 }  // namespace n0011c7f8
 
 // 0011c828 (was src/anon/batch_w46.cpp)
 namespace n0011c828 {
-void kn__ModelObj__setStealth(u8* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__setStealthjjjj");
+void kn__ModelObj__setStealth(KnModelObj* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__setStealthjjjj");
 // 00106048: moved to src/common/world.cpp
 
 // ---- 0011c828
 struct VObj11c { void (**vt)(VObj11c*, u32, u32); };
 s32 func_0011f078(VObj11c*, u32) asm("func_0011f078");
 /*TARGET 0011c828*/
-void kn__ModelObj__setStealth(u8* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__setStealthjjjj");
-void kn__ModelObj__setStealth(u8* o, u32 a1, u32, u32) {
-    VObj11c* x = *(VObj11c**)(o + 20);
-    x->vt[17](x, *(u32*)(o + 260), a1);
-    if (func_0011f078(*(VObj11c**)(o + 20), *(u32*)(o + 260)))
-        *(u32*)(o + 12) |= 2;
+void kn__ModelObj__setStealth(KnModelObj* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__setStealthjjjj");
+void kn__ModelObj__setStealth(KnModelObj* o, u32 a1, u32, u32) {
+    VObj11c* x = (VObj11c*)o->model;
+    x->vt[17](x, o->field_104, a1);
+    if (func_0011f078((VObj11c*)o->model, o->field_104))
+        o->flags |= 2;
     else
-        *(u32*)(o + 12) &= ~2;
+        o->flags &= ~2;
 }
 }  // namespace n0011c828
 
@@ -439,12 +440,12 @@ namespace n0011c890 {
 struct VObj_w1671 { void** vt; };
 s32 func_0011f078(void*, s32) asm("func_0011f078");
 /*TARGET 0011c890*/
-void kn__ModelObj__resetStealth(u8* a0, s32 a1) asm("kn__ModelObj__resetStealth");
-void kn__ModelObj__resetStealth(u8* a0, s32 a1) {
-    VObj_w1671* o = *(VObj_w1671**)(a0 + 0x14);
-    ((void (*)(VObj_w1671*, s32, s32))o->vt[0x48 / 4])(o, *(s32*)(a0 + 0x104), a1);
-    if (func_0011f078(*(void**)(a0 + 0x14), *(s32*)(a0 + 0x104))) *(u32*)(a0 + 0xc) |= 2;
-    else *(u32*)(a0 + 0xc) &= ~2;
+void kn__ModelObj__resetStealth(KnModelObj* a0, s32 a1) asm("kn__ModelObj__resetStealth");
+void kn__ModelObj__resetStealth(KnModelObj* a0, s32 a1) {
+    VObj_w1671* o = (VObj_w1671*)a0->model;
+    ((void (*)(VObj_w1671*, s32, s32))o->vt[0x48 / 4])(o, (s32)a0->field_104, a1);
+    if (func_0011f078(a0->model, (s32)a0->field_104)) a0->flags |= 2;
+    else a0->flags &= ~2;
 }
 }  // namespace n0011c890
 
@@ -457,14 +458,14 @@ s32 kn__AnimationWork__getType(u8*) asm("kn__AnimationWork__getType");
 void func_00132cb8(u8*) asm("func_00132cb8");
 u8* func_00132350(u8*) asm("func_00132350");
 /*TARGET 0011c8f8*/
-s32 kn__ModelObj__draw_(u8* p, u8* a1, u8 flag, Obj5* o, u32 a4, u32 a5) asm("kn__ModelObj__draw_");
-s32 kn__ModelObj__draw_(u8* p, u8* a1, u8 flag, Obj5* o, u32 a4, u32 a5)
+s32 kn__ModelObj__draw_(KnModelObj* p, u8* a1, u8 flag, Obj5* o, u32 a4, u32 a5) asm("kn__ModelObj__draw_");
+s32 kn__ModelObj__draw_(KnModelObj* p, u8* a1, u8 flag, Obj5* o, u32 a4, u32 a5)
 {
-    s32 r = ((Fn5)o->vt[19])(o, p + 64, a4, a1, a5, *(u32*)(p + 56), flag, *(u32*)(a1 + 52));
-    if (!flag && (*(u32*)(p + 12) & 2))
-        ((Fn5)o->vt[21])(o, p + 64, a4, a1, a5, *(u32*)(p + 56), 0, *(u32*)(a1 + 52));
+    s32 r = ((Fn5)o->vt[19])(o, p->field_40, a4, a1, a5, p->anim_list, flag, *(u32*)(a1 + 52));
+    if (!flag && (p->flags & 2))
+        ((Fn5)o->vt[21])(o, p->field_40, a4, a1, a5, p->anim_list, 0, *(u32*)(a1 + 52));
     if (r || flag) {
-        for (u8* q = *(u8**)(p + 56); q; q = func_00132350(q)) {
+        for (u8* q = (u8*)p->anim_list; q; q = func_00132350(q)) {
             if (kn__AnimationWork__getType(q) == 1) func_00132cb8(q);  // get_field8
         }
     }
@@ -831,12 +832,12 @@ namespace n0011d468 {
 // 0x00111808: definition moved into src/anon/unit_001117d8.cpp
 
 // Copy matrix i of the table into m, then negate its Y and Z columns.
-void kn__ModelObj__getGMatrix(u8* p, s32 i, f32* m) asm("kn__ModelObj__getGMatrix");
+void kn__ModelObj__getGMatrix(KnModelObj* p, s32 i, f32* m) asm("kn__ModelObj__getGMatrix");
 // 0x00111808: definition moved into src/anon/unit_001117d8.cpp
 
 // Copy matrix i of the table into m, then negate its Y and Z columns.
-void kn__ModelObj__getGMatrix(u8* p, s32 i, f32* m) {
-    u8* s = *(u8**)(p + 44) + (i << 6);
+void kn__ModelObj__getGMatrix(KnModelObj* p, s32 i, f32* m) {
+    u8* s = p->matrices + (i << 6);
     if ((u8*)m != s)
         asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\t"
                      "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
@@ -924,7 +925,7 @@ f32 kn__ModelObj__getPartMatrix(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 s1 = a0;
     kn__ModelObj__getGMatrix(a0, a1, a2, a3, a4, a5, a6, a7);
     s0 = (u32)((u32)s0 << 6);
-    u32 r4 = *(u32*)((u32)s1 + (s32)(20));
+    u32 r4 = (u32)((KnModelObj*)s1)->model;
     u32 t7 = *(u32*)((u32)r4 + (s32)(0));
     u32 v0 = ((u32(*)(u32))(*(u32*)((u32)t7 + (s32)(32))))(r4);
     v0 = (u32)(v0 + s0);
@@ -1341,7 +1342,7 @@ void ctarget_0011e350(u32 a, u32 b, u32, u32) {
     while (o) {
         u8* n = (u8*)func_00132350(o);
         (*(void (**)(void*))(*(u8**)o + 0))(o);
-        u8* q = *(u8**)(s + 16);
+        u8* q = (u8*)((KnModelObj*)s)->allocator;
         (*(void (**)(void*, void*))(*(u8**)q + 4))(q, o);
         o = n;
     }
@@ -1361,19 +1362,19 @@ u32 func_0011e3c8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u, r17 = 0u;
     r17 = r5;
     r16 = r4;
-    r5 = *(u32*)((u32)r4 + (s32)(56));
+    r5 = ((KnModelObj*)r4)->anim_list;
     r2 = func_0011e350(r4, r5, r6, r7);
-    *(u32*)((u32)r16 + (s32)(56)) = r17;
+    ((KnModelObj*)r16)->anim_list = r17;
     return r2;
 }
 }  // namespace n0011e3c8
 
 // 0011e400 (gap function, not written before)
 namespace g0011e400 {
-u32 func_0011e400(u8* p) asm("func_0011e400");
-u32 func_0011e400(u8* p) {
-    u32 r = *(u32*)(p + 56);
-    *(u32*)(p + 56) = 0;
+u32 func_0011e400(KnModelObj* p) asm("func_0011e400");
+u32 func_0011e400(KnModelObj* p) {
+    u32 r = p->anim_list;
+    p->anim_list = 0;
     return r;
 }
 }  // namespace g0011e400
@@ -1383,10 +1384,10 @@ namespace n0011e410 {
 void func_0011e350(void*, u32) asm("func_0011e350");
 void kn__ModelObj__addAnimation(void*, u32) asm("kn__ModelObj__addAnimation");
 /*TARGET 0011e410*/
-void func_0011e410(u8* p, u32 a) asm("func_0011e410");
-void func_0011e410(u8* p, u32 a) {
-    func_0011e350(p, *(u32*)(p + 56));
-    *(u32*)(p + 56) = 0;
+void func_0011e410(KnModelObj* p, u32 a) asm("func_0011e410");
+void func_0011e410(KnModelObj* p, u32 a) {
+    func_0011e350(p, p->anim_list);
+    p->anim_list = 0;
     kn__ModelObj__addAnimation(p, a);
 }
 }  // namespace n0011e410
@@ -1561,10 +1562,10 @@ typedef void (*VFnF)(void*, f32);
 void* anim_getNext(void* w) asm("_ZNK2kn13AnimationWork7getNextEv");
 /*TARGET 0011ea40*/
 // Calls a virtual method (slot 5) with t on every animation work in o's list.
-void kn__ModelObj__playAnimation(u8* o, f32 t) asm("kn__ModelObj__playAnimation");
+void kn__ModelObj__playAnimation(KnModelObj* o, f32 t) asm("kn__ModelObj__playAnimation");
 // Calls a virtual method (slot 5) with t on every animation work in o's list.
-void kn__ModelObj__playAnimation(u8* o, f32 t) {
-    void* p = *(void**)(o + 56);
+void kn__ModelObj__playAnimation(KnModelObj* o, f32 t) {
+    void* p = (void*)o->anim_list;
     while (p) {
         (*(VFnF*)((*(u8**)p) + 20))(p, t);
         p = anim_getNext(p);
@@ -1577,7 +1578,7 @@ namespace n0011ea98 {
 /*TARGET 0011ea98*/
 void kn__ModelObj__setTexanm(u32 a0, u32 a1) asm("_Z23kn__ModelObj__setTexanmjj");
 void kn__ModelObj__setTexanm(u32 a0, u32 a1) {
-    u32 s0 = *(u32*)(a0 + 0x38);
+    u32 s0 = ((KnModelObj*)a0)->anim_list;
     u32 s1 = a1;
 
     while (s0 != 0) {
@@ -1601,7 +1602,7 @@ namespace n0011eb08 {
 /*TARGET 0011eb08*/
 void kn__ModelObj__setDefaultTexanm(u32 a0, u32 a1) asm("_Z30kn__ModelObj__setDefaultTexanmjj");
 void kn__ModelObj__setDefaultTexanm(u32 a0, u32 a1) {
-    u32 s0 = *(u32*)(a0 + 0x38);
+    u32 s0 = ((KnModelObj*)a0)->anim_list;
     u32 s1 = a1;
 
     while (s0 != 0) {
@@ -1625,7 +1626,7 @@ namespace n0011eb78 {
 /*TARGET 0011eb78*/
 void kn__ModelObj__resetDefaultTexanm(u32 a0, u32 a1) asm("_Z32kn__ModelObj__resetDefaultTexanmjj");
 void kn__ModelObj__resetDefaultTexanm(u32 a0, u32 a1) {
-    u32 s0 = *(u32*)(a0 + 0x38);
+    u32 s0 = ((KnModelObj*)a0)->anim_list;
     u32 s1 = a1;
 
     while (s0 != 0) {
@@ -1646,12 +1647,12 @@ void kn__ModelObj__resetDefaultTexanm(u32 a0, u32 a1) {
 
 // 0011ebe8 (gap function, not written before)
 namespace g0011ebe8 {
-u32 func_0011ebe8(u8* p) asm("func_0011ebe8");
-u32 func_0011ebe8(u8* p) { return *(u32*)(p + 256); }
-void func_0011ebf0(u8* p, u32 v) asm("func_0011ebf0");
-void func_0011ebf0(u8* p, u32 v) { *(u32*)(p + 8) = v; }
-u32 func_0011ebf8(u8* p) asm("func_0011ebf8");
-u32 func_0011ebf8(u8* p) { return *(u32*)(p + 8); }
+u32 func_0011ebe8(KnModelObj* p) asm("func_0011ebe8");
+u32 func_0011ebe8(KnModelObj* p) { return p->field_100; }
+void func_0011ebf0(KnModelObj* p, u32 v) asm("func_0011ebf0");
+void func_0011ebf0(KnModelObj* p, u32 v) { p->field_8 = v; }
+u32 func_0011ebf8(KnModelObj* p) asm("func_0011ebf8");
+u32 func_0011ebf8(KnModelObj* p) { return p->field_8; }
 }  // namespace g0011ebe8
 
 // 0011ec00 (was src/anon/tiny_auto80_fptr4.cpp)
@@ -1664,7 +1665,7 @@ u32 func_0011ec00(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0011ec00jjjj");
 
 u32 func_0011ec00(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r4 = *(u32*)((u32)r4 + (s32)(20));
+    r4 = (u32)((KnModelObj*)r4)->model;
     r15 = *(u32*)((u32)r4 + (s32)(0));
     r2 = *(u32*)((u32)r15 + (s32)(24));
     r2 = ((u32 (*)(u32, u32, u32, u32))(u32)r2)(r4, r5, r6, r7);
@@ -1675,28 +1676,28 @@ u32 func_0011ec00(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0011ec28 (was src/anon/auto80_199_queue.cpp)
 namespace n0011ec28 {
 /*TARGET 0011ec28*/
-void func_0011ec28(u8* a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0011ec28Phjjj");
-void func_0011ec28(u8* a0, u32 a1, u32 a2, u32 a3) {
+void func_0011ec28(KnModelObj* a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0011ec28Phjjj");
+void func_0011ec28(KnModelObj* a0, u32 a1, u32 a2, u32 a3) {
     u32 s1 = a3;
-    u8* s2 = a0;
+    KnModelObj* s2 = a0;
     u32 s3 = a1;
 
     func_0011ecc8();
     u32 s4 = a2;
 
-    u32 obj = *(u32*)(s2 + 0x10);
+    u32 obj = (u32)s2->allocator;
     u32 t7 = *(u32*)obj;
     u32 v0 = ((FnAlloc)(*(u32*)(t7 + 0x0)))(obj, s1 + 0x10, 0);
 
-    *(u32*)(v0 + 0x0) = s3;
-    *(u32*)(v0 + 0x4) = s1;
-    *(u32*)(v0 + 0x8) = 0;
-    *(u32*)(v0 + 0xc) = 0;
+    ((KnDataNode*)v0)->key = s3;
+    ((KnDataNode*)v0)->size = s1;
+    ((KnDataNode*)v0)->prev = 0;
+    ((KnDataNode*)v0)->next = 0;
     memcpy(v0 + 0x10, s4, s1);
 
-    *(u32*)(v0 + 0x8) = 0;
-    *(u32*)(v0 + 0xc) = *(u32*)(s2 + 0x124);
-    *(u32*)(s2 + 0x124) = v0;
+    ((KnDataNode*)v0)->prev = 0;
+    ((KnDataNode*)v0)->next = s2->data_list;
+    s2->data_list = v0;
 }
 }  // namespace n0011ec28
 
@@ -1706,15 +1707,15 @@ namespace n0011ecc8 {
 struct Node { s32 key; u32 pad; Node* prev; Node* next; };
 struct VObj { void** vt; };
 /*TARGET 0011ecc8*/
-void func_0011ecc8(u8* p, s32 key) asm("func_0011ecc8");
-void func_0011ecc8(u8* p, s32 key) {
+void func_0011ecc8(KnModelObj* p, s32 key) asm("func_0011ecc8");
+void func_0011ecc8(KnModelObj* p, s32 key) {
     Node* n;
-    for (n = *(Node**)(p + 292); n; n = n->next) {
+    for (n = (Node*)p->data_list; n; n = n->next) {
         if (n->key == key) {
             if (n->prev) n->prev->next = n->next;
-            else *(Node**)(p + 292) = n->next;
+            else p->data_list = (u32)n->next;
             if (n->next) n->next->prev = n->prev;
-            VObj* o = *(VObj**)(p + 16);
+            VObj* o = (VObj*)p->allocator;
             ((void (*)(VObj*, Node*))o->vt[1])(o, n);
             return;
         }
@@ -1726,10 +1727,10 @@ void func_0011ecc8(u8* p, s32 key) {
 namespace g0011ed48 {
 struct Node { u32 key; u32 val; u32 f8; Node* next; u8 data[1]; };
 // Finds the node with the given key in the list at +292: data pointer and value.
-void func_0011ed48(u8* o, u32 key, u8** data, u32* val) asm("func_0011ed48");
-void func_0011ed48(u8* o, u32 key, u8** data, u32* val) {
+void func_0011ed48(KnModelObj* o, u32 key, u8** data, u32* val) asm("func_0011ed48");
+void func_0011ed48(KnModelObj* o, u32 key, u8** data, u32* val) {
     Node* n;
-    for (n = *(Node**)(o + 292); n; n = n->next) {
+    for (n = (Node*)o->data_list; n; n = n->next) {
         if (n->key == key) {
             *data = n->data;
             *val = n->val;
@@ -1783,11 +1784,11 @@ extern u8 D_00347940 asm("D_00347940");
 void kn__Model__ctor(u32 a0, u32 a1) asm("_Z15kn__Model__ctorjj");
 void kn__Model__ctor(u32 a0, u32 a1) {  // obj_ctor_347940
     u32 p = (u32)&D_00347940;
-    *(u32 *)(a0 + 4) = a1;
+    ((KnModel*)a0)->header = (u8*)a1;
     p += 0;
-    *(u32 *)(a0 + 8) = 0;
-    *(u32 *)a0 = p;
-    *(u32 *)(a0 + 12) = 0;
+    ((KnModel*)a0)->obj_list = 0;
+    ((KnModel*)a0)->vt = p;
+    ((KnModel*)a0)->flags = 0;
 }
 }  // namespace n0011ee18
 
@@ -1798,11 +1799,11 @@ extern u8 D_00347940 asm("D_00347940");
 void func_0011ee38(u32 a0, u32 a1) asm("func_0011ee38");
 void func_0011ee38(u32 a0, u32 a1) {
     u32 p = (u32)&D_00347940;
-    *(u32 *)(a0 + 4) = a1;
+    ((KnModel*)a0)->header = (u8*)a1;
     p += 0;
-    *(u32 *)(a0 + 8) = 0;
-    *(u32 *)a0 = p;
-    *(u32 *)(a0 + 12) = 0;
+    ((KnModel*)a0)->obj_list = 0;
+    ((KnModel*)a0)->vt = p;
+    ((KnModel*)a0)->flags = 0;
 }
 }  // namespace g0011ee38
 
@@ -1815,7 +1816,7 @@ void kn__Model__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_347940
     (void)a1;
     (void)a2;
     (void)a3;
-    *(u32*)((u32)a0 + (0)) = (u32)&D_00347940;
+    ((KnModel*)a0)->vt = (u32)&D_00347940;
 }
 }  // namespace n0011ee58
 
@@ -1825,7 +1826,7 @@ extern u32 D_00347940 asm("D_00347940");
 // D1 copy of the dtor at 0x11ee58.
 void func_0011ee68(u32 a0) asm("func_0011ee68");
 void func_0011ee68(u32 a0) {
-    *(u32*)((u32)a0 + (0)) = (u32)&D_00347940;
+    ((KnModel*)a0)->vt = (u32)&D_00347940;
 }
 }  // namespace g0011ee68
 
@@ -1850,7 +1851,7 @@ u32 kn__Model__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 u32 kn__Model__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_00347940;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((KnModel*)r4)->vt = r15;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n0011ee78
@@ -1863,7 +1864,7 @@ namespace n0011ee98 {
 void kn__Model__initModelObj(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z23kn__Model__initModelObjjjjj");
 // 0x001124e8: definition moved into src/anon/unit_001117d8.cpp
 
-void kn__Model__initModelObj(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 v=*(u32*)((u32)a0+(8)); *(u32*)((u32)a1+(4))=v; *(u32*)((u32)a0+(8))=a1; }
+void kn__Model__initModelObj(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 v=((KnModel*)a0)->obj_list; ((KnModelObj*)a1)->next_in_model=v; ((KnModel*)a0)->obj_list=a1; }
 }  // namespace n0011ee98
 
 // 0011eea8 (was src/anon/batch_w211.cpp)
@@ -1931,9 +1932,9 @@ namespace n0011ef70 {
 u32 kn__Model__getNextModelObj(u32 a0, u32 a1) asm("_Z26kn__Model__getNextModelObjjj");
 u32 kn__Model__getNextModelObj(u32 a0, u32 a1) {
     if (a1 != 0u) {
-        return *(u32*)((u32)a1 + (s32)(4));
+        return ((KnModelObj*)a1)->next_in_model;
     }
-    return *(u32*)((u32)a0 + (s32)(8));
+    return ((KnModel*)a0)->obj_list;
 }
 }  // namespace n0011ef70
 
@@ -2153,9 +2154,9 @@ void kn__modelSetup(void*) asm("kn__modelSetup");
 /*TARGET 0011f3e0*/
 void kn__modelShift(void* p) asm("kn__modelShift");
 void kn__modelShift(void* p) {
-    u8* c = 0;
-    while ((c = (u8*)kn__Model__getNextModelObj(p, c)) != 0)
-        *(void**)(c + 20) = p;
+    KnModelObj* c = 0;
+    while ((c = (KnModelObj*)kn__Model__getNextModelObj(p, c)) != 0)
+        c->model = p;
     kn__modelSetup(p);
 }
 }  // namespace n0011f3e0
@@ -2193,16 +2194,16 @@ void kn__Model__ctor(u8*) asm("kn__Model__ctor");
 // obj_ctor_347940
 extern u8 D_003479a8[] asm("D_003479a8");
 /*TARGET 0011f4b8*/
-void kn__ModelBG__ctor(u8* p) asm("kn__ModelBG__ctor");
-void kn__ModelBG__ctor(u8* p) {
-    kn__Model__ctor(p);  // obj_ctor_347940
-    u8* t = *(u8**)(p + 4);
-    *(u32*)p = (u32)D_003479a8;
+void kn__ModelBG__ctor(KnModel* p) asm("kn__ModelBG__ctor");
+void kn__ModelBG__ctor(KnModel* p) {
+    kn__Model__ctor((u8*)p);  // obj_ctor_347940
+    u8* t = p->header;
+    p->vt = (u32)D_003479a8;
     for (s32 i = 0; i < ((UC_0011f4b8*)(t + 16))->h; i++) {
         u8* e = t + i * 16;
-        if (*(u32*)(e + 40) > 0xffff) *(u32*)(p + 12) |= 1;
+        if (*(u32*)(e + 40) > 0xffff) p->flags |= 1;
         u16 f = *(u16*)(e + 38) & 1;
-        if (f) *(u32*)(p + 12) |= 2;
+        if (f) p->flags |= 2;
     }
 }
 }  // namespace n0011f4b8
@@ -2216,7 +2217,7 @@ u32 kn__ModelBG__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22kn__ModelBG_
 u32 kn__ModelBG__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_003479a8;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((KnModel*)r4)->vt = r15;
     u32 (*fp_call4_0011ee58)(u32, u32, u32, u32) = kn__Model__dtor_base;
     r2 = fp_call4_0011ee58(r4, r5, r6, r7);
     return r2;
@@ -2232,7 +2233,7 @@ u32 kn__ModelBG__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17kn__ModelBG__dtor
 u32 kn__ModelBG__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_003479a8;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((KnModel*)r4)->vt = r15;
     u32 (*fp_call4_0011ee58)(u32, u32, u32, u32) = kn__Model__dtor_base;
     r2 = fp_call4_0011ee58(r4, r5, r6, r7);
     return r2;
@@ -2324,8 +2325,8 @@ u32 kn__ModelBG__destroyModelObj(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0011f6d8 (gap function, not written before)
 namespace g0011f6d8 {
-u32 func_0011f6d8(u8* p) asm("func_0011f6d8");
-u32 func_0011f6d8(u8* p) { return *(u16*)(*(u8**)(p + 4) + 16); }
+u32 func_0011f6d8(KnModel* p) asm("func_0011f6d8");
+u32 func_0011f6d8(KnModel* p) { return *(u16*)(p->header + 16); }
 }  // namespace g0011f6d8
 
 // 0011f6e8 (was src/anon/batch_w1792.cpp)
