@@ -16,8 +16,8 @@
 	.type func_00311740, @function
 	.ent func_00311740
 func_00311740:
-	lui	$26,0x1e4
-	addiu	$26,$26,-15040
+	lui	$26,%hi(func_01e3bc40+0x900)
+	addiu	$26,$26,%lo(func_01e3bc40+0x900)
 	sq	$1,16($26)
 	sq	$2,32($26)
 	sq	$3,48($26)
@@ -48,28 +48,28 @@ func_00311740:
 	sq	$30,480($26)
 	sq	$31,496($26)
 	mfhi	$2
-	lui	$1,0x1e4
-	sd	$2,-14528($1)
+	lui	$1,%hi(func_01e3bc40+0xb00)
+	sd	$2,%lo(func_01e3bc40+0xb00)($1)
 	mfhi1	$2
-	lui	$1,0x1e4
-	sd	$2,-14520($1)
+	lui	$1,%hi(func_01e3bc40+0xb08)
+	sd	$2,%lo(func_01e3bc40+0xb08)($1)
 	mflo	$2
-	lui	$1,0x1e4
-	sd	$2,-14512($1)
+	lui	$1,%hi(func_01e3bc40+0xb10)
+	sd	$2,%lo(func_01e3bc40+0xb10)($1)
 	mflo1	$2
-	lui	$1,0x1e4
-	sd	$2,-14504($1)
+	lui	$1,%hi(func_01e3bc40+0xb18)
+	sd	$2,%lo(func_01e3bc40+0xb18)($1)
 	mfsa	$2
-	lui	$1,0x1e4
-	sd	$2,-14496($1)
+	lui	$1,%hi(func_01e3bc40+0xb20)
+	sd	$2,%lo(func_01e3bc40+0xb20)($1)
 	mfc0	$4,$12
 	mfc0	$5,$13
 	mfc0	$6,$14
 	mfc0	$7,$8
-	lui	$8,0x1e4
-	addiu	$8,$8,-15040
-	lui	$1,0x1e4
-	sw	$6,-14488($1)
+	lui	$8,%hi(func_01e3bc40+0x900)
+	addiu	$8,$8,%lo(func_01e3bc40+0x900)
+	lui	$1,%hi(func_01e3bc40+0xb28)
+	sw	$6,%lo(func_01e3bc40+0xb28)($1)
 	lui	$1,%hi(.L00311840)
 	addiu	$1,$1,%lo(.L00311840)
 	mtc0	$1,$14
@@ -83,9 +83,9 @@ func_00311740:
 .L00311840:
 	lui	$1,%hi(D_00367470)
 	lw	$1,%lo(D_00367470)($1)
-	lui	$29,0x1e4
+	lui	$29,%hi(func_01e3bc40+0x900)
 	jalr	$1
-	addiu	$29,$29,-15040
+	addiu	$29,$29,%lo(func_01e3bc40+0x900)
 	li	$3,-84
 	syscall
 	nop
@@ -111,28 +111,28 @@ func_00311880:
 	and	$1,$1,$26
 	mtc0	$1,$12
 	sync.p
-	lui	$2,0x1e4
-	lw	$2,-14488($2)
+	lui	$2,%hi(func_01e3bc40+0xb28)
+	lw	$2,%lo(func_01e3bc40+0xb28)($2)
 	mtc0	$2,$14
 	sync.p
-	lui	$2,0x1e4
-	ld	$2,-14528($2)
+	lui	$2,%hi(func_01e3bc40+0xb00)
+	ld	$2,%lo(func_01e3bc40+0xb00)($2)
 	mthi	$2
-	lui	$2,0x1e4
-	ld	$2,-14520($2)
+	lui	$2,%hi(func_01e3bc40+0xb08)
+	ld	$2,%lo(func_01e3bc40+0xb08)($2)
 	mthi1	$2
-	lui	$2,0x1e4
-	ld	$2,-14512($2)
+	lui	$2,%hi(func_01e3bc40+0xb10)
+	ld	$2,%lo(func_01e3bc40+0xb10)($2)
 	mtlo	$2
-	lui	$2,0x1e4
-	ld	$2,-14504($2)
+	lui	$2,%hi(func_01e3bc40+0xb18)
+	ld	$2,%lo(func_01e3bc40+0xb18)($2)
 	mtlo1	$2
-	lui	$2,0x1e4
-	ld	$2,-14496($2)
+	lui	$2,%hi(func_01e3bc40+0xb20)
+	ld	$2,%lo(func_01e3bc40+0xb20)($2)
 	mtsa	$2
 	sync.p
-	lui	$26,0x1e4
-	addiu	$26,$26,-15040
+	lui	$26,%hi(func_01e3bc40+0x900)
+	addiu	$26,$26,%lo(func_01e3bc40+0x900)
 	lq	$1,16($26)
 	lq	$2,32($26)
 	lq	$3,48($26)
@@ -179,8 +179,8 @@ func_00311880:
 	.type func_00311980, @function
 	.ent func_00311980
 func_00311980:
-	lui	$26,0x1e4
-	addiu	$26,$26,-15040
+	lui	$26,%hi(func_01e3bc40+0x900)
+	addiu	$26,$26,%lo(func_01e3bc40+0x900)
 	sq	$1,16($26)
 	sq	$2,32($26)
 	sq	$3,48($26)
@@ -211,27 +211,27 @@ func_00311980:
 	sq	$30,480($26)
 	sq	$31,496($26)
 	mfhi	$2
-	lui	$1,0x1e4
-	sd	$2,-14528($1)
+	lui	$1,%hi(func_01e3bc40+0xb00)
+	sd	$2,%lo(func_01e3bc40+0xb00)($1)
 	mfhi1	$2
-	lui	$1,0x1e4
-	sd	$2,-14520($1)
+	lui	$1,%hi(func_01e3bc40+0xb08)
+	sd	$2,%lo(func_01e3bc40+0xb08)($1)
 	mflo	$2
-	lui	$1,0x1e4
-	sd	$2,-14512($1)
+	lui	$1,%hi(func_01e3bc40+0xb10)
+	sd	$2,%lo(func_01e3bc40+0xb10)($1)
 	mflo1	$2
-	lui	$1,0x1e4
-	sd	$2,-14504($1)
+	lui	$1,%hi(func_01e3bc40+0xb18)
+	sd	$2,%lo(func_01e3bc40+0xb18)($1)
 	mfsa	$2
-	lui	$1,0x1e4
-	sd	$2,-14496($1)
+	lui	$1,%hi(func_01e3bc40+0xb20)
+	sd	$2,%lo(func_01e3bc40+0xb20)($1)
 	mfc0	$4,$12
 	mfc0	$5,$13
 	mfc0	$6,$14
 	mfc0	$7,$8
 	mfc0	$8,$23
-	lui	$9,0x1e4
-	addiu	$9,$9,-15040
+	lui	$9,%hi(func_01e3bc40+0x900)
+	addiu	$9,$9,%lo(func_01e3bc40+0x900)
 	lui	$1,%hi(.L00311a7c)
 	addiu	$1,$1,%lo(.L00311a7c)
 	mtc0	$1,$14
@@ -247,9 +247,9 @@ func_00311980:
 	lui	$1,%hi(D_00367478)
 	addu	$1,$1,$2
 	lw	$1,%lo(D_00367478)($1)
-	lui	$29,0x1e4
+	lui	$29,%hi(func_01e3bc40+0x900)
 	jalr	$1
-	addiu	$29,$29,-15040
+	addiu	$29,$29,%lo(func_01e3bc40+0x900)
 	break	0xfffff
 	nop
 	.end func_00311980

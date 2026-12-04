@@ -2329,10 +2329,10 @@ done:
 namespace n001b5970 {
 u32 func_0016cce8(...) asm("func_0016cce8");
 /*TARGET 001b5970*/
+extern u32 D_01d48cb0 asm("D_01d48cb0");
 void func_001b5970(u32 a0, u32 a1) asm("_Z13func_001b5970jj");
 void func_001b5970(u32 a0, u32 a1) {
-    u32* b = (u32*)0x01D50000;
-    u32* d = (u32*)b[-7380];
+    u32* d = (u32*)D_01d48cb0;
     if (d == 0) {
         return;
     }
@@ -2349,12 +2349,12 @@ void func_001b5970(u32 a0, u32 a1) {
 namespace n001b59c0 {
 u32 func_0016cce8(...) asm("func_0016cce8");
 /*TARGET 001b59c0*/
+extern u32 D_01d48cb0 asm("D_01d48cb0");
 void func_001b59c0(u32 a0, u32 a1, u32 a2) asm("_Z13func_001b59c0jjj");
 void func_001b59c0(u32 a0, u32 a1, u32 a2) {
     u32 t1 = a1;
     u32 t2 = a2;
-    u32* b = (u32*)0x01D50000;
-    u32* p = (u32*)b[-7380];
+    u32* p = (u32*)D_01d48cb0;
     if (p != 0) {
         u32 args[3];
         args[0] = a0;
@@ -2394,12 +2394,12 @@ void* YS__LIMIT__GetPax(void) {
 namespace n001b5a60 {
 void func_001b0210(...) asm("func_001b0210");
 /*TARGET 001b5a60*/
+extern u32 D_01d48cb0 asm("D_01d48cb0");
 void func_001b5a60(u32 a0, u32 a1, u32 a2) asm("_Z13func_001b5a60jjj");
 void func_001b5a60(u32 a0, u32 a1, u32 a2) {
     u32 t1 = a0;
     u32 t2 = a1;
-    u32* b = (u32*)0x01D50000;
-    u32* p = (u32*)b[-7380];
+    u32* p = (u32*)D_01d48cb0;
     u32 t3 = a2;
     if (p == 0) {
         return;
@@ -2420,8 +2420,7 @@ void func_001d2130(...) asm("func_001d2130");
 void func_001b5ab0() asm("_Z13func_001b5ab0v");
 void func_001b5ab0() {
     if (func_001b58a8() != 0) {
-        u32* b = (u32*)0x01D50000;
-        ((void(*)(u32, u32, f32))func_001d2130)((u32)((u8*)b[-7380] + 104), 1, 0.0f);
+        ((void(*)(u32, u32, f32))func_001d2130)((u32)((u8*)D_01d48cb0 + 104), 1, 0.0f);
     }
 }
 }  // namespace n001b5ab0

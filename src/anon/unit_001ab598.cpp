@@ -114,13 +114,13 @@ u32 func_001ab800(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001ab810 (from src/anon/tiny.cpp)
 namespace n001ab810 {
 u32 func_001ab810(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001ab810");
+extern u8 D_01c6cec0 asm("D_01c6cec0");
 u32 func_001ab810(u32 a0, u32 a1, u32 a2, u32 a3) {                       
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x01c7u << 16);
-    return (u32)(*(u32*)((u32)b + (-12608)));
+    return (u32)(*(u32*)((u32)&D_01c6cec0));
 }
 } // n001ab810
 

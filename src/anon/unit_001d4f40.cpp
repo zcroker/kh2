@@ -447,9 +447,9 @@ u8 YS__LINK_FLAG__is_ok(u16* p) {
 // 001d58e0 (from src/anon/tiny.cpp)
 namespace n001d58e0 {
 void func_001d58e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d58e0");
+extern u8 D_01d5ba6c asm("D_01d5ba6c");
 void func_001d58e0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01d6u << 16);
-    *(u32*)((u32)b + (-17812)) = (u32)a0;
+    *(u32*)((u32)&D_01d5ba6c) = (u32)a0;
 }
 } // n001d58e0
 
@@ -599,9 +599,9 @@ L_set:
 // 001d5b68 (from src/anon/tiny.cpp)
 namespace n001d5b68 {
 void func_001d5b68(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d5b68");
+extern u8 D_01d5ba70 asm("D_01d5ba70");
 void func_001d5b68(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01d6u << 16);
-    *(u32*)((u32)b + (-17808)) = (u32)a0;
+    *(u32*)((u32)&D_01d5ba70) = (u32)a0;
 }
 } // n001d5b68
 

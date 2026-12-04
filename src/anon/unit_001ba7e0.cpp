@@ -262,8 +262,7 @@ void YS_MISSION_Prepare() {
 // 0x1bae08
 void func_001d71f0(...);
 void func_001bae08() {
-    u32** g = (u32**)0x01d50000;
-    u32* p = g[-6968];
+    u32* p = (u32*)D_01d49320;
     if (p != 0) {
         func_001d71f0(p[0]);
     }

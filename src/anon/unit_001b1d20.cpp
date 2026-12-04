@@ -105,9 +105,9 @@ void func_001b1e58(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001b1e70 (was src/yasui/libys/itempic.cpp)
 namespace n001b1e70 {
 u32 ITEMPIC_GetSequenceData() asm("_ZN2YS7ITEMPIC15GetSequenceDataEv");
+extern u8 D_01d48c40 asm("D_01d48c40");
 u32 ITEMPIC_GetSequenceData() {
-    u32 b = (0x01d5u << 16);
-    return (u32)(*(u32*)((u32)b + (-29632)));
+    return (u32)(*(u32*)((u32)&D_01d48c40));
 }
 }  // namespace n001b1e70
 
@@ -188,10 +188,10 @@ u8* func_001b1ff0(s32 a) {
 namespace n001b2028 {
 void func_001b2028() asm("func_001b2028");
 extern u32 D_00350f18 asm("D_00350f18");
+extern u32 D_01d44400 asm("D_01d44400");
 void func_001b2028() {
-    u32* c = (u32*)0x01D40000;
-    u32 v = c[4352] - 1;
-    if (((c[4352] = v), v) == 0) {
+    u32 v = D_01d44400 - 1;
+    if (((D_01d44400 = v), v) == 0) {
         D_00350f18 = 0;
     }
 }

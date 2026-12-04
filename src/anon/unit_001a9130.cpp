@@ -402,9 +402,9 @@ u32 func_001a97b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 001a97e8 (from src/anon/tiny.cpp)
 namespace n001a97e8 {
 void func_001a97e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a97e8");
+extern u8 D_01c6cc50 asm("D_01c6cc50");
 void func_001a97e8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01c7u << 16);
-    *(u32*)((u32)b + (-13232)) = (u32)a0;
+    *(u32*)((u32)&D_01c6cc50) = (u32)a0;
 }
 } // n001a97e8
 

@@ -10,12 +10,12 @@
 	.ent sifcmd_dmac_handler
 sifcmd_dmac_handler:
 	addiu	$29,$29,-160
-	lui	$3,0x1e3
+	lui	$3,%hi(D_01e357d8)
 	sd	$17,128($29)
 	sd	$31,144($29)
-	addiu	$17,$3,22488
+	addiu	$17,$3,%lo(D_01e357d8)
 	sd	$16,112($29)
-	lw	$7,22488($3)
+	lw	$7,%lo(D_01e357d8)($3)
 	lbu	$2,0($7)
 	andi	$5,$2,0xff
 	beqz	$5,.L00308a6c

@@ -217,9 +217,9 @@ void func_001d6c88(void) {
 // 001d6cb8 (from src/anon/tiny.cpp)
 namespace n001d6cb8 {
 void func_001d6cb8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d6cb8");
+extern u8 D_01d5ba98 asm("D_01d5ba98");
 void func_001d6cb8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01d6u << 16);
-    *(u32*)((u32)b + (-17768)) = (u32)a0;
+    *(u32*)((u32)&D_01d5ba98) = (u32)a0;
 }
 } // n001d6cb8
 

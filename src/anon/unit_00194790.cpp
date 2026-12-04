@@ -22,22 +22,22 @@
 // ---- 00194790 from src/anon/tiny.cpp
 namespace n00194790 {
 void func_00194790(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00194790jjjj");
+extern u8 D_01c61af0 asm("D_01c61af0");
 void func_00194790(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01c6u << 16);
-    *(u32*)((u32)b + (6896)) = (u32)a0;
+    *(u32*)((u32)&D_01c61af0) = (u32)a0;
 }
 }  // namespace n00194790
 
 // ---- 001947a0 from src/anon/tiny_jal_tail_wrappers.cpp
 namespace n001947a0 {
-u32 func_00194980() asm("_Z13func_00194980v");
+u32 _Z17ctarget0_00194980v() asm("_Z13func_00194980v");
 u32 YS__AREAINFO__SetBgm() asm("_Z20YS__AREAINFO__SetBgmv");
-u32 func_001947a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001947a0jjjj");
-u32 func_001947a0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 _ZN2YS8AREAINFO4InitEv(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001947a0jjjj");
+extern u8 D_01c61af5 asm("D_01c61af5");
+u32 _ZN2YS8AREAINFO4InitEv(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
-    r15 = (u32)(0x01c6u << 16);
-    *(u8*)((u32)r15 + (s32)(6901)) = (u8)0u;
-    r2 = func_00194980();
+    *(u8*)((u32)&D_01c61af5) = (u8)0u;
+    r2 = _Z17ctarget0_00194980v();
     return YS__AREAINFO__SetBgm();
 }
 }  // namespace n001947a0
@@ -77,12 +77,12 @@ u32 u_call4_00194830(u32 a, u32 b, u32 c, u32 d) {
 
 // ---- 00194878 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00194878 {
-u32 func_00194830(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
+u32 _Z16u_call4_00194830jjjj(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
 u32 YS__AREAINFO__IsKnown(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__AREAINFO__IsKnownjjjj");
 u32 YS__AREAINFO__IsKnown(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r6 = 0u;
-    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = func_00194830;
+    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z16u_call4_00194830jjjj;
     r2 = fp_call4_00194830(r4, r5, r6, r7);
     return r2;
 }
@@ -90,14 +90,14 @@ u32 YS__AREAINFO__IsKnown(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00194898 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00194898 {
-u32 func_00194830(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
+u32 _Z16u_call4_00194830jjjj(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
 u32 YS__AREAINFO__IsIndoor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__AREAINFO__IsIndoorjjjj");
 u32 YS__AREAINFO__IsIndoor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)0u + (-1));
     r5 = (u32)((s32)0u + (-1));
     r6 = (u32)((s32)0u + (1));
-    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = func_00194830;
+    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z16u_call4_00194830jjjj;
     r2 = fp_call4_00194830(r4, r5, r6, r7);
     return r2;
 }
@@ -105,12 +105,12 @@ u32 YS__AREAINFO__IsIndoor(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001948c0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001948c0 {
-u32 func_00194830(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
+u32 _Z16u_call4_00194830jjjj(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
 u32 func_001948c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001948c0jjjj");
 u32 func_001948c0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r6 = (u32)((s32)0u + (2));
-    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = func_00194830;
+    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z16u_call4_00194830jjjj;
     r2 = fp_call4_00194830(r4, r5, r6, r7);
     return r2;
 }
@@ -118,14 +118,14 @@ u32 func_001948c0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001948e0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001948e0 {
-u32 func_00194830(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
-u32 func_001948e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001948e0jjjj");
-u32 func_001948e0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 _Z16u_call4_00194830jjjj(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
+u32 _ZN2YS8AREAINFO10IsNoShadowEv(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001948e0jjjj");
+u32 _ZN2YS8AREAINFO10IsNoShadowEv(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)0u + (-1));
     r5 = (u32)((s32)0u + (-1));
     r6 = (u32)((s32)0u + (3));
-    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = func_00194830;
+    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z16u_call4_00194830jjjj;
     r2 = fp_call4_00194830(r4, r5, r6, r7);
     return r2;
 }
@@ -133,14 +133,14 @@ u32 func_001948e0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00194908 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00194908 {
-u32 func_00194830(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
+u32 _Z16u_call4_00194830jjjj(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
 u32 YS__AREAINFO__IsGlow(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__AREAINFO__IsGlowjjjj");
 u32 YS__AREAINFO__IsGlow(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)0u + (-1));
     r5 = (u32)((s32)0u + (-1));
     r6 = (u32)((s32)0u + (4));
-    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = func_00194830;
+    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z16u_call4_00194830jjjj;
     r2 = fp_call4_00194830(r4, r5, r6, r7);
     return r2;
 }
@@ -357,13 +357,13 @@ u32 func_00195318() { return D_01c61af8; }
 // ---- 00195328 from src/anon/tiny_auto80_queue.cpp
 namespace n00195328 {
 u32 bar_find_nth(...) asm("bar_find_nth");
-u32 func_00195328(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00195328jjjjjjjj");
-u32 func_00195328(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 _ZN2YS6BATTLE13GetCameraDataEi(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00195328jjjjjjjj");
+extern u8 D_01c61afc asm("D_01c61afc");
+u32 _ZN2YS6BATTLE13GetCameraDataEi(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)(0x01c6u << 16);
     r6 = r4;
     r5 = (u32)((s32)0u + (22));
-    r4 = *(u32*)((u32)r15 + (s32)(6908));
+    r4 = *(u32*)((u32)&D_01c61afc);
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))bar_find_nth)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = 0u;
     if (r2 != 0u) {
@@ -394,8 +394,8 @@ void func_00195360(Pair_195360* out) {
 
 // ---- 00195430 from src/anon/tiny_auto80_queue.cpp
 namespace n00195430 {
-void func_00195430(u32 a0) asm("_Z13func_00195430j");
-void func_00195430(u32 a0) {
+void _Z16wtarget_00195430jjjj(u32 a0) asm("_Z13func_00195430j");
+void _Z16wtarget_00195430jjjj(u32 a0) {
     u32 t7 = (u32)-1;
     *(u32*)((u32)a0 + (s32)(4)) = 0u;
     *(u32*)((u32)a0 + (s32)(0)) = t7;
@@ -427,11 +427,11 @@ s32 ctarget_00195468(u32 a, u32 key, u32, u32) {
 namespace n001954a0 {
 void wtarget_001954a0(u32, u32, u32, u32) asm("_Z16wtarget_001954a0jjjj");
 s32 func_00195530(void*) asm("func_00195530");
-s32 func_00195468(void*, u32) asm("func_00195468");
+s32 _Z16ctarget_00195468jjjj(void*, u32) asm("_Z16ctarget_00195468jjjj");
 void wtarget_001954a0(u32 a, u32 b, u32, u32) {
     u8* p = (u8*)a;
     if (func_00195530(p) == 0) {
-        s32 i = func_00195468(p, 0);
+        s32 i = _Z16ctarget_00195468jjjj(p, 0);
         if (i >= 0) *(u16*)(p + i * 2 + 8) = b;
     }
 }
@@ -439,11 +439,11 @@ void wtarget_001954a0(u32 a, u32 b, u32, u32) {
 
 // ---- 001954f8 from src/anon/tiny_auto80_queue.cpp
 namespace n001954f8 {
-u32 func_00195468(...) asm("func_00195468");
-void func_001954f8(u32 a0, u32 a1) asm("_Z13func_001954f8jj");
-void func_001954f8(u32 a0, u32 a1) {
+u32 _Z16ctarget_00195468jjjj(...) asm("_Z16ctarget_00195468jjjj");
+void _Z16wtarget_001954f8jjjj(u32 a0, u32 a1) asm("_Z13func_001954f8jj");
+void _Z16wtarget_001954f8jjjj(u32 a0, u32 a1) {
     u32 s0 = a0;
-    s32 v0 = (s32)func_00195468(a0, a1);
+    s32 v0 = (s32)_Z16ctarget_00195468jjjj(a0, a1);
     if (v0 >= 0) {
         u32 t7 = (u32)((u32)v0 << 1);
         t7 = (u32)(t7 + s0);
@@ -454,11 +454,11 @@ void func_001954f8(u32 a0, u32 a1) {
 
 // ---- 00195530 from src/anon/tiny_jal_wrappers.cpp
 namespace n00195530 {
-u32 func_00195468(u32, u32, u32, u32) asm("_Z13func_00195468jjjj");
+u32 _Z16ctarget_00195468jjjj(u32, u32, u32, u32) asm("_Z13func_00195468jjjj");
 u32 func_00195530(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00195530jjjj");
 u32 func_00195530(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = func_00195468(r4, r5, r6, r7);
+    r2 = _Z16ctarget_00195468jjjj(r4, r5, r6, r7);
     r2 = (u32)(~(0u | r2));
     r2 = (u32)(r2 >> 31);
     return r2;
@@ -467,11 +467,11 @@ u32 func_00195530(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00195558 from src/anon/batch_w52.cpp
 namespace n00195558 {
-void func_00195430(u8*) asm("func_00195430");
+void _Z16wtarget_00195430jjjj(u8*) asm("_Z16wtarget_00195430jjjj");
 void func_00195558(u8* p) asm("func_00195558");
 void func_00195558(u8* p) {
     u8* q;
-    for (q = p; (s32)q < (s32)(p + 2080); q += 520) func_00195430(q);
+    for (q = p; (s32)q < (s32)(p + 2080); q += 520) _Z16wtarget_00195430jjjj(q);
     *(u32*)(p + 2084) = 0;
 }
 }  // namespace n00195558
@@ -481,7 +481,7 @@ namespace n001955a8 {
 struct Entry1832 { s32 id; s32 time; u8 pad[0x200]; };
 struct Cache1832 { Entry1832 e[4]; Entry1832* cur; s32 counter; };
 extern u8 D_0032bae1 asm("D_0032bae1");
-void func_00195430(Entry1832*) asm("func_00195430");
+void _Z16wtarget_00195430jjjj(Entry1832*) asm("_Z16wtarget_00195430jjjj");
 void YS__HISTORY__next(Cache1832* c, s32 range) asm("YS__HISTORY__next");
 void YS__HISTORY__next(Cache1832* c, s32 range) {
     Entry1832* e = c->e;
@@ -499,7 +499,7 @@ void YS__HISTORY__next(Cache1832* c, s32 range) {
     }
     if (found == 0) {
         c->cur = lru;
-        func_00195430(lru);
+        _Z16wtarget_00195430jjjj(lru);
         c->cur->id = id;
         found = c->cur;
     } else {
@@ -513,19 +513,19 @@ void YS__HISTORY__next(Cache1832* c, s32 range) {
 
 // ---- 001956d0 from src/anon/tiny_wrappers_more.cpp
 namespace n001956d0 {
-u32 func_001954a0(u32, u32, u32, u32) asm("_Z13func_001954a0jjjj");
+u32 _Z16wtarget_001954a0jjjj(u32, u32, u32, u32) asm("_Z13func_001954a0jjjj");
 u32 YS__HISTORY__set(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16YS__HISTORY__setjjjj");
 u32 YS__HISTORY__set(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001954a0(((u32)(*(u32*)((u32)(a0) + 2080u))), a1, a2, a3);
+    return _Z16wtarget_001954a0jjjj(((u32)(*(u32*)((u32)(a0) + 2080u))), a1, a2, a3);
 }
 }  // namespace n001956d0
 
 // ---- 001956e8 from src/anon/tiny_wrappers_more.cpp
 namespace n001956e8 {
-u32 func_001954f8(u32, u32, u32, u32) asm("_Z13func_001954f8jjjj");
+u32 _Z16wtarget_001954f8jjjj(u32, u32, u32, u32) asm("_Z13func_001954f8jjjj");
 u32 func_001956e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001956e8jjjj");
 u32 func_001956e8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001954f8(((u32)(*(u32*)((u32)(a0) + 2080u))), a1, a2, a3);
+    return _Z16wtarget_001954f8jjjj(((u32)(*(u32*)((u32)(a0) + 2080u))), a1, a2, a3);
 }
 }  // namespace n001956e8
 
@@ -544,10 +544,10 @@ u32 func_00195700(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00195720 from src/anon/tiny_wrappers_more.cpp
 namespace n00195720 {
-u32 func_00195430(u32, u32, u32, u32) asm("_Z13func_00195430jjjj");
+u32 _Z16wtarget_00195430jjjj(u32, u32, u32, u32) asm("_Z13func_00195430jjjj");
 u32 func_00195720(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00195720jjjj");
 u32 func_00195720(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00195430(((u32)(*(u32*)((u32)(a0) + 2080u))), a1, a2, a3);
+    return _Z16wtarget_00195430jjjj(((u32)(*(u32*)((u32)(a0) + 2080u))), a1, a2, a3);
 }
 }  // namespace n00195720
 

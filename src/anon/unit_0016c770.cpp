@@ -10,12 +10,12 @@ namespace v0 {
 extern u8 D_0032b91c asm("D_0032b91c");
 u32 func_0016d110(u32, u32, u32, u32) asm("func_0016d110");
 
+extern u8 D_004f6288 asm("D_004f6288");
 u32 func_0016c770(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
     r2 = func_0016d110(r4, r5, r6, r7);
     r13 = *(u32*)((u32)&D_0032b91c);
-    r14 = (u32)(0x004fu << 16);
-    *(u32*)((u32)r14 + (s32)(25224)) = r13;
+    *(u32*)((u32)&D_004f6288) = r13;
     return r2;
 }
 }  // namespace v0
@@ -34,9 +34,9 @@ u32 YS__VM__alloc(u32 a) {
 // 0016c7d8 (src/anon/tiny_auto80_solver.cpp)
 namespace v2 {
 
+extern u8 D_004f6288 asm("D_004f6288");
 u32 func_0016c7d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 base = 0x004fu << 16;
-    u32 obj = *(u32*)((u32)base + (s32)25224);
+    u32 obj = *(u32*)((u32)&D_004f6288);
     void (**vt)() = *(void (***)())obj;
     ((void (*)(u32, u32, u32, u32, u32, u32, u32, u32))vt[1])(obj, a0, a2, a3, a4, a5, a6, a7);
 }
@@ -797,6 +797,7 @@ typedef void (*Fn_002ead20)(u32, u32, u32);
 typedef void (*Fn_002ebc38)(u32, u32, f32);
 typedef void (*Fn_002ecdb0)(u32);
 typedef void (*Fn_002ecdf8)(u32, u32);
+extern u8 D_004f6288 asm("D_004f6288");
 typedef void (*Fn_002ece48)(u32, u32);
 typedef void (*Fn_002ed478)(u32);
 typedef void (*Fn_002f0798)(u32);
@@ -809,8 +810,7 @@ void vm_refcount_release(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
     r15 = (u32)((s32)r15 + (-1));
     ((u32*)(u32)r4)[0] = r15;
     if (r15 == 0u) {
-        r15 = (u32)(0x004fu << 16);
-        r4 = ((u32*)(u32)r15)[6306];
+        r4 = *(u32*)((u32)&D_004f6288);
         r14 = ((u32*)(u32)r4)[0];
         u32 f = ((u32*)(u32)r14)[1];
         ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))(u32)f)(r4, r5, r6, r7, r8, r9, r10, r11);

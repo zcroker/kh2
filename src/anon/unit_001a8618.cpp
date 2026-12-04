@@ -149,17 +149,17 @@ void func_001a8778(Ob1a8778* a, Ob1a8778* b) {
 // 001a8908 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001a8908 {
 void func_001a8908(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001a8908");
+extern u8 D_01c6cc08 asm("D_01c6cc08");
+extern u8 D_01c6cc0c asm("D_01c6cc0c");
 void func_001a8908(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
-    r14 = (u32)(0x01c7u << 16);
-    *(u32*)((u32)r14 + (s32)(-13304)) = r4;
+    *(u32*)((u32)&D_01c6cc08) = r4;
     r15 = *(u32*)((u32)r4 + (s32)(4));
     r14 = (u32)((s32)0u + (52));
     r15 = (u32)(r15 * r14);
     r4 = (u32)(r4 + r15);
     r4 = (u32)((s32)r4 + (8));
-    r15 = (u32)(0x01c7u << 16);
-    *(u32*)((u32)r15 + (s32)(-13300)) = r4;
+    *(u32*)((u32)&D_01c6cc0c) = r4;
 }
 } // n001a8908
 

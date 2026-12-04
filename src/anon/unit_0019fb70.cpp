@@ -197,9 +197,9 @@ u32 func_0019fe48(u32 a0, u32, u32 a2) {
 // ---- 0019fe80 from src/anon/tiny.cpp
 namespace n0019fe80 {
 void func_0019fe80(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0019fe80jjjj");
+extern u8 D_01c62fb0 asm("D_01c62fb0");
 void func_0019fe80(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01c6u << 16);
-    *(u32*)((u32)b + (12212)) = (u32)a0;
+    *(u32*)(((u32)&D_01c62fb0 + 4)) = (u32)a0;
 }
 }  // namespace n0019fe80
 

@@ -286,9 +286,9 @@ extern u32 SR_0032ba34 asm("D_0032ba34");
 
 // 0x103550: MENU::getType().
 namespace MENU {
+extern u8 D_003a6a50 asm("D_003a6a50");
 u32 getType() {
-    u32 b = (0x003au << 16);
-    return (u32)(*(u32*)((u32)b + 27216));
+    return (u32)(*(u32*)((u32)&D_003a6a50));
 }
 }  // namespace MENU
 
