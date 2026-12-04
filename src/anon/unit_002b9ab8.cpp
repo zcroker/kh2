@@ -663,16 +663,17 @@ void func_002ba600(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002ba610 (was src/anon/tiny.cpp)
 namespace n002ba610 {
+extern u8 D_01e2a560 asm("D_01e2a560");
 /*TARGET 002ba610*/
 void func_002ba610(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002ba610jjjj");
 void func_002ba610(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_byte_1e3
-    u32 b = (0x01e3u << 16);
-    *(u8*)((u32)b + (-23200)) = (u8)0;
+    D_01e2a560 = (u8)0;
 }
 }  // namespace n002ba610
 
 // 002ba620 (was src/anon/tiny.cpp)
 namespace n002ba620 {
+extern u8 D_01e2a560 asm("D_01e2a560");
 /*TARGET 002ba620*/
 u32 func_002ba620(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002ba620jjjj");
 u32 func_002ba620(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -680,8 +681,7 @@ u32 func_002ba620(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x01e3u << 16);
-    return (u32)(*(u8*)((u32)b + (-23200)));
+    return (u32)(D_01e2a560);
 }
 }  // namespace n002ba620
 

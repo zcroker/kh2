@@ -347,6 +347,7 @@ u32 func_001b6f88(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001b6fa0 (was src/anon/tiny.cpp)
 namespace n001b6fa0 {
+extern u32 D_01d48cb4 asm("D_01d48cb4");
 /*TARGET 001b6fa0*/
 // 0x001afae0: definition moved into src/anon/unit_001ada38.cpp
 
@@ -358,8 +359,7 @@ void func_001b6fa0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b6fa0jjjj");
 // 001b13f0: moved to src/yasui/libys/databuff.cpp
 
 void func_001b6fa0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01d5u << 16);
-    *(u32*)((u32)b + (-29516)) = (u32)a0;
+    D_01d48cb4 = (u32)a0;
 }
 }  // namespace n001b6fa0
 

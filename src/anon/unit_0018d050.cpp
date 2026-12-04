@@ -1141,11 +1141,11 @@ void YS__ATTACK_WORK_MANAGER__check(List18e* l) {
 
 // 0018ee10 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0018ee10 {
+extern u32 D_01c60cd8 asm("D_01c60cd8");
 u32 YS__ATTACK__Each(u32 a0) asm("YS__ATTACK__Each");
 u32 YS__ATTACK__Each(u32 a0) {
     if (a0 == 0u) {
-        u32 t7 = (u32)(0x01c6u << 16);
-        return *(u32*)((u32)t7 + (s32)(3288));
+        return D_01c60cd8;
     }
     return *(u32*)((u32)a0 + (s32)(192));
 }
@@ -1153,10 +1153,10 @@ u32 YS__ATTACK__Each(u32 a0) {
 
 // 0018ee28 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0018ee28 {
+extern u32 D_01c60cd8 asm("D_01c60cd8");
 u32 YS__ATTACK__EachMagic(u32 a0) asm("YS__ATTACK__EachMagic");
 u32 YS__ATTACK__EachMagic(u32 a0) {
-    u32 t7 = (u32)(0x01c6u << 16);
-    u32 t6 = *(u32*)((u32)t7 + (s32)(3288));
+    u32 t6 = D_01c60cd8;
 L0:
     u32 v0 = t6;
     if (a0 != 0u) {
@@ -1262,12 +1262,12 @@ u32 YS__ATTACK__is_guard(u32 a0) {
 
 // 0018f028 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0018f028 {
+extern u8 D_01c60ce0 asm("D_01c60ce0");
 u32 YS__ATTACK__is_exist(...) asm("YS__ATTACK__is_exist");
 void func_0018f028(u32 a0) asm("func_0018f028");
 void func_0018f028(u32 a0) {
-    u32 t7 = (u32)(0x01c6u << 16);
     u32 s0 = a0;
-    u32 t6 = *(u8*)((u32)t7 + (s32)(3296));
+    u32 t6 = D_01c60ce0;
     if (t6 == 0u) {
         return;
     }

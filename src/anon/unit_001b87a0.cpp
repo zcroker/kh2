@@ -18,10 +18,10 @@
 
 // 001b87a0 (was src/anon/tiny.cpp)
 namespace n001b87a0 {
+extern u32 D_01d48d90 asm("D_01d48d90");
 void func_001b87a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b87a0jjjj");
 void func_001b87a0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01d5u << 16);
-    *(u32*)((u32)b + (-29296)) = (u32)a0;
+    D_01d48d90 = (u32)a0;
 }
 }  // namespace n001b87a0
 
@@ -326,10 +326,10 @@ void func_001b8e00(s32 i) {
 
 // 001b8e78 (was src/anon/tiny.cpp)
 namespace n001b8e78 {
+extern u32 D_01d48d98 asm("D_01d48d98");
 void func_001b8e78(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b8e78jjjj");
 void func_001b8e78(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01d5u << 16);
-    *(u32*)((u32)b + (-29288)) = (u32)a0;
+    D_01d48d98 = (u32)a0;
 }
 }  // namespace n001b8e78
 

@@ -2,7 +2,7 @@
 # Transcribed from the retail disassembly; calls and globals with a func_/D_ symbol are referenced
 # through it. Linked as its own unit (close-out of linking); replace with C/C++ later.
 #   No C draft saved.
-#     No symbol, written as literal lui/lo values: 0x00370244, 0x00370248, 0x0037024c, 0x01d9e850, 0x01d9e860
+#     No symbol, written as literal lui/lo values: 0x00370244, 0x00370248, 0x0037024c
 	.set noreorder
 	.set noat
 	.set nomacro
@@ -515,12 +515,12 @@ func_001f99f0:
 	lw	$13,288($29)
 	lq	$14,%lo(D_01d9e840)($15)
 	sq	$14,0($13)
-	lui	$15,0x1da
-	lq	$14,-6064($15)
+	lui	$15,%hi(D_01d9e840+0x10)
+	lq	$14,%lo(D_01d9e840+0x10)($15)
 	lw	$13,288($29)
-	lui	$15,0x1da
+	lui	$15,%hi(D_01d9e840+0x20)
 	sq	$14,16($13)
-	lq	$14,-6048($15)
+	lq	$14,%lo(D_01d9e840+0x20)($15)
 	lw	$13,288($29)
 	lui	$15,%hi(D_01d9e870)
 	sq	$14,32($13)

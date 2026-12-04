@@ -285,6 +285,7 @@ void func_001fa790(u8* self, u8* t) {
 
 // 001fa7b0 (was src/anon/auto80_199_queue.cpp)
 namespace n001fa7b0 {
+extern u32 D_01d9e6e4 asm("D_01d9e6e4");
 /*TARGET 001fa7b0*/
 void func_001fa7b0(u32 a0, u32 a1, u32 a2) asm("_Z13func_001fa7b0jjj");
 void func_001fa7b0(u32 a0, u32 a1, u32 a2) {
@@ -310,10 +311,8 @@ void func_001fa7b0(u32 a0, u32 a1, u32 a2) {
     }
 
     u32 t3off = t6b << 3;
-    u32 t7c = 0x01da0000;
-    u32* gp = (u32*)t7c;
     u32 t4p = *(u32*)(t2 + 4);
-    u32 t6c = gp[-1607];
+    u32 t6c = D_01d9e6e4;
     u32 t5c = *(u32*)(t6c + 20);
     u32 t5ptr = t5c + t3off;
     if (t5ptr == t4p) {
@@ -376,6 +375,7 @@ void func_001fa928(u8* p, u8* q) {
 
 // 001fa950 (was src/anon/auto80_199_queue.cpp)
 namespace n001fa950 {
+extern u32 D_01d9e6e4 asm("D_01d9e6e4");
 /*TARGET 001fa950*/
 void func_001fa950(u32 a0, u32 a1, u32 a2) asm("_Z13func_001fa950jjj");
 void func_001fa950(u32 a0, u32 a1, u32 a2) {
@@ -397,10 +397,8 @@ void func_001fa950(u32 a0, u32 a1, u32 a2) {
             *(u32*)(s1 + 4) = 0;
         } else {
             u32 t3off = t6b << 3;
-            u32 k = 0x01da0000;
-            u32* gp = (u32*)k;
             u32 oldp = *(u32*)(s1 + 4);
-            u32 t6c = gp[-1607];
+            u32 t6c = D_01d9e6e4;
             u32 t5c = *(u32*)(t6c + 20);
             u32 t7c = t5c + t3off;
             if (t7c != oldp) {
@@ -540,6 +538,7 @@ void func_001facd0(u8* base, u8* o) {
 
 // 001facf8 (was src/anon/auto80_199_queue.cpp)
 namespace n001facf8 {
+extern u32 D_01d9e6e4 asm("D_01d9e6e4");
 /*TARGET 001facf8*/
 void func_001facf8(u32 a0, u32 a1, u32 a2) asm("_Z13func_001facf8jjj");
 void func_001facf8(u32 a0, u32 a1, u32 a2) {
@@ -565,10 +564,8 @@ void func_001facf8(u32 a0, u32 a1, u32 a2) {
     }
 
     u32 t3off = t6b << 3;
-    u32 k = 0x01da0000;
-    u32* gp = (u32*)k;
     u32 oldp = *(u32*)(t2 + 4);
-    u32 t6c = gp[-1607];
+    u32 t6c = D_01d9e6e4;
     u32 t5c = *(u32*)(t6c + 20);
     u32 t5ptr = t5c + t3off;
     if (t5ptr == oldp) {

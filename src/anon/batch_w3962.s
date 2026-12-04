@@ -6,7 +6,7 @@
 #     parent lookup / matrix + quat lerp (func_001256c0, func_00125860), world-matrix update (func_001253c0).
 #     Closest C: none; never drafted (best/00125f78.cpp holds structure notes only).
 #     No symbol, written as literal lui/addiu values: 0x0036a9d4, 0x0036a9d8 (float pool words),
-#     0x003b89f0, 0x003b8a00 (function-local static and its guard byte), 0x00127e80 (atexit destructor
+#     0x00127e80 (atexit destructor
 #     address), and one 0x003a99f0 pair whose lui sits in a branch delay slot before a label.
 	.set noreorder
 	.set noat
@@ -108,13 +108,13 @@ kn__Motion__calc:
 	blez	$6,.L00126174
 	move	$22,$0
 	lui	$14,%hi(D_0036a9d8)
-	lui	$19,0x3c
+	lui	$19,%hi(D_003b0000+0x8a00)
 	addiu	$14,$14,%lo(D_0036a9d8)
-	lui	$17,0x3c
+	lui	$17,%hi(D_003b0000+0x89f0)
 	lwc1	$f20,0($14)
-	addiu	$16,$19,-30208
+	addiu	$16,$19,%lo(D_003b0000+0x8a00)
 	move	$18,$19
-	lb	$15,-30224($17)
+	lb	$15,%lo(D_003b0000+0x89f0)($17)
 .L001260fc:
 	bnezl	$15,.L0012612c
 	lw	$15,28($20)
@@ -124,13 +124,13 @@ kn__Motion__calc:
 	lui	$15,%hi(func_00127e80)
 	sw	$0,12($16)
 	addiu	$4,$15,%lo(func_00127e80)
-	swc1	$f20,-30208($19)
+	swc1	$f20,%lo(D_003b0000+0x8a00)($19)
 	jal	func_002fd188
-	sb	$6,-30224($17)
+	sb	$6,%lo(D_003b0000+0x89f0)($17)
 	lw	$15,28($20)
 .L0012612c:
 	sll	$13,$22,0x4
-	addiu	$14,$18,-30208
+	addiu	$14,$18,%lo(D_003b0000+0x8a00)
 	addu	$15,$15,$13
 	beq	$15,$14,.L0012614c
 	lw	$7,676($29)
@@ -148,7 +148,7 @@ kn__Motion__calc:
 	addiu	$22,$22,1
 	slt	$15,$22,$8
 	bnez	$15,.L001260fc
-	lb	$15,-30224($17)
+	lb	$15,%lo(D_003b0000+0x89f0)($17)
 .L00126174:
 	lw	$13,672($29)
 .L00126178:

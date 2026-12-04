@@ -281,11 +281,11 @@ u32 func_001d5a20() asm("_Z13func_001d5a20v");
 u32 func_00168fa8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00168fa8jjjj");
 // 0x0014f2d8: definition moved into src/anon/unit_0014ecb8.cpp
 
+extern u32 D_004f6280 asm("D_004f6280");
 u32 func_00168fa8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14;
     r14 = (u32)((s32)0u + (-1));
-    r15 = (u32)(0x004fu << 16);
-    *(u32*)((u32)r15 + (s32)(25216)) = r14;
+    D_004f6280 = r14;
     u32 (*fp_call0_00179bc8)() = YS__PLAYER__FieldInit;
     r2 = fp_call0_00179bc8();
     u32 (*fp_call0_0019ef60)() = func_0019ef60;

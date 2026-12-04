@@ -2,7 +2,7 @@
 # Transcribed from the retail disassembly; calls and globals with a func_/D_ symbol are referenced
 # through it. Linked as its own unit (close-out of linking); replace with C/C++ later.
 #   No C draft saved.
-#     No symbol, written as literal lui/lo values: 0x00370188, 0x0037018c, 0x01da6ad0
+#     No symbol, written as literal lui/lo values: 0x00370188, 0x0037018c
 	.set noreorder
 	.set noat
 	.set nomacro
@@ -131,8 +131,8 @@ func_001f2f78:
 	lwc1	$f21,0($15)
 	sll	$14,$18,0xc
 	cvt.s.w	$f20,$f20
-	lui	$15,0x1da
-	addiu	$15,$15,27344
+	lui	$15,%hi(D_01da0000+0x6ad0)
+	addiu	$15,$15,%lo(D_01da0000+0x6ad0)
 	addu	$16,$14,$15
 .L001f3148:
 	lhu	$15,6($19)
@@ -179,11 +179,11 @@ func_001f2f78:
 	div.s	$f4,$f3,$f0
 	beqz	$21,.L001f3318
 	move	$12,$0
-	lui	$15,0x1da
+	lui	$15,%hi(D_01da0000+0x6ad0)
 	addiu	$5,$29,96
 	addiu	$6,$29,64
 	addiu	$7,$29,80
-	addiu	$22,$15,27344
+	addiu	$22,$15,%lo(D_01da0000+0x6ad0)
 	move	$8,$5
 	move	$9,$6
 	move	$10,$5
@@ -262,12 +262,12 @@ func_001f2f78:
 	bnez	$15,.L001f3378
 	lui	$15,0x1da
 	lw	$4,236($29)
-	lui	$8,0x1da
+	lui	$8,%hi(D_01da0000+0x6ad0)
 	lw	$7,232($29)
 	move	$5,$30
 	move	$6,$19
 	jal	func_001f1978
-	addiu	$8,$8,27344
+	addiu	$8,$8,%lo(D_01da0000+0x6ad0)
 	ld	$16,256($29)
 .L001f3344:
 	ld	$17,264($29)
@@ -286,7 +286,7 @@ func_001f2f78:
 .L001f3378:
 	lw	$14,-5476($15)
 	bnez	$14,.L001f3400
-	lui	$7,0x1da
+	lui	$7,%hi(D_01da0000+0x6ad0)
 	lui	$14,%hi(D_01d9e6e0)
 	lw	$13,%lo(D_01d9e6e0)($14)
 	li	$14,255
@@ -317,14 +317,14 @@ func_001f2f78:
 	lwc1	$f0,40($30)
 	add.s	$f0,$f3,$f0
 	swc1	$f0,32($19)
-	lui	$7,0x1da
+	lui	$7,%hi(D_01da0000+0x6ad0)
 .L001f3400:
 	lw	$6,232($29)
 .L001f3404:
 	move	$4,$30
 	move	$5,$19
 	jal	func_001f25d0
-	addiu	$7,$7,27344
+	addiu	$7,$7,%lo(D_01da0000+0x6ad0)
 	b	.L001f3344
 	ld	$16,256($29)
 .L001f341c:
@@ -462,9 +462,9 @@ func_001f2f78:
 	sll	$23,$15,0x4
 	move	$2,$10
 	addu	$14,$18,$23
-	lui	$15,0x1da
+	lui	$15,%hi(D_01da0000+0x6ad0)
 	move	$21,$14
-	addiu	$22,$15,27344
+	addiu	$22,$15,%lo(D_01da0000+0x6ad0)
 	addiu	$20,$14,-16
 	move	$4,$10
 	move	$6,$10
@@ -563,11 +563,11 @@ func_001f2f78:
 	mov.s	$f2,$f3
 	move	$22,$18
 	move	$23,$11
-	lui	$15,0x1da
+	lui	$15,%hi(D_01da0000+0x6ad0)
 	move	$10,$7
 	move	$12,$7
 	move	$11,$9
-	addiu	$20,$15,27344
+	addiu	$20,$15,%lo(D_01da0000+0x6ad0)
 	move	$18,$7
 	move	$16,$7
 	addiu	$2,$29,144

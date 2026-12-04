@@ -68,10 +68,10 @@ void func_002c2288(u32 a0) {
 
 // ---- 002c22a8 from src/anon/tiny.cpp
 namespace n002c22a8 {
+extern u32 D_01e2bd00 asm("D_01e2bd00");
 void func_002c22a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002c22a8jjjj");
 void func_002c22a8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01e3u << 16);
-    *(u32*)((u32)b + (-17152)) = (u32)a0;
+    D_01e2bd00 = (u32)a0;
 }
 }  // namespace n002c22a8
 

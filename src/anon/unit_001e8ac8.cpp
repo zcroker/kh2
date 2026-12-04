@@ -1367,14 +1367,14 @@ void func_001eaf50(u8* base, u32, H1eaf50* h)
 
 // 001eb000 (was src/anon/tiny_wrappers_imp.cpp)
 namespace n001eb000 {
+extern u32 D_01d9e6e8 asm("D_01d9e6e8");
 u32 sceVu0ApplyMatrix(u32, u32, u32, u32) asm("_Z17sceVu0ApplyMatrixjjjj");
 /*TARGET 001eb000*/
 u32 func_001eb000(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001eb000jjjj");
 u32 func_001eb000(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r14 = r4;
-    r15 = (u32)(0x01dau << 16);
-    r4 = *(u32*)((u32)r15 + (s32)(-6424));
+    r4 = D_01d9e6e8;
     r5 = *(u32*)((u32)r14 + (s32)(4));
     r4 = (u32)((s32)r4 + (64));
     r5 = (u32)((s32)r5 + (16));

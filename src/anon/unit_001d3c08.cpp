@@ -16,10 +16,10 @@
 
 // 001d3c08 (from src/anon/tiny.cpp)
 namespace n001d3c08 {
+extern u32 D_01d5ba28 asm("D_01d5ba28");
 void func_001d3c08(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d3c08");
 void func_001d3c08(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01d6u << 16);
-    *(u32*)((u32)b + (-17880)) = (u32)a0;
+    D_01d5ba28 = (u32)a0;
 }
 } // n001d3c08
 

@@ -8,7 +8,7 @@
 #     movz clamps, loop counter register.
 #     No symbol, written as literal lui/addiu values: 0x00370b10 (string for func_002fdfc8),
 #     0x00370b30 (u64 GIF tag constant), 0x00370b38/0x00370b3c/0x00370b40 (float constants),
-#     0x01da8be0/0x01da8c70 (qword constants), plus float bit patterns and GS register constants.
+#     plus float bit patterns and GS register constants.
 	.set noreorder
 	.set noat
 	.set nomacro
@@ -478,10 +478,10 @@ func_0021d048:
 	li	$15,5
 	sd	$14,48($17)
 	sd	$15,32($17)
-	lui	$14,0x1db
+	lui	$14,%hi(D_01da8be0)
 	li	$15,71
 	sd	$15,56($17)
-	lq	$15,-29728($14)
+	lq	$15,%lo(D_01da8be0)($14)
 	b	.L0021d490
 	sq	$15,64($17)
 .L0021d728:
@@ -616,15 +616,15 @@ func_0021d048:
 	lhu	$15,2($16)
 	andi	$15,$15,0x100
 	beqz	$15,.L0021d918
-	lui	$14,0x1db
-	lq	$15,-29584($14)
+	lui	$14,%hi(D_01da8c40+0x30)
+	lq	$15,%lo(D_01da8c40+0x30)($14)
 .L0021d910:
 	b	.L0021d754
 	sq	$15,48($17)
 .L0021d918:
-	lui	$14,0x1db
+	lui	$14,%hi(D_01da8be0)
 	b	.L0021d910
-	lq	$15,-29728($14)
+	lq	$15,%lo(D_01da8be0)($14)
 .L0021d924:
 	lhu	$15,2($4)
 	move	$9,$0

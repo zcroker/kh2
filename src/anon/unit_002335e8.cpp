@@ -897,10 +897,10 @@ u32 func_00234748(void) { return D_01dae438; }
 
 // 00234758 (was src/ishi/mcard.cpp)
 namespace YI { // method 00234758
+extern u32 D_01dae43c asm("D_01dae43c");
 /*TARGET 00234758*/
 u32 MCARD::GetResultInfoRoot() {
-    u32 b = (0x01dbu << 16);
-    return (u32)(*(u32*)((u32)b + (-7108)));
+    return (u32)(D_01dae43c);
 }
 }  // YI
 
@@ -913,6 +913,7 @@ u32 func_00234768(void) { return D_01dae440; }
 
 // 00234778 (was src/anon/tiny.cpp)
 namespace n00234778 {
+extern u32 D_01dae444 asm("D_01dae444");
 /*TARGET 00234778*/
 // 0x0022d7d8: definition moved into src/anon/unit_0022d358.cpp
 
@@ -924,8 +925,7 @@ u32 func_00234778(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x01dbu << 16);
-    return (u32)(*(u32*)((u32)b + (-7100)));
+    return (u32)(D_01dae444);
 }
 }  // namespace n00234778
 
@@ -938,15 +938,16 @@ u32 func_00234788(void) { return D_01dae448; }
 
 // 00234798 (was src/ishi/mcard.cpp)
 namespace YI { // method 00234798
+extern u32 D_01dae44c asm("D_01dae44c");
 /*TARGET 00234798*/
 u32 MCARD::GetResultChangeDir() {
-    u32 b = (0x01dbu << 16);
-    return (u32)(*(u32*)((u32)b + (-7092)));
+    return (u32)(D_01dae44c);
 }
 }  // YI
 
 // 002347a8 (was src/anon/tiny.cpp)
 namespace n002347a8 {
+extern u32 D_01dae450 asm("D_01dae450");
 /*TARGET 002347a8*/
 u32 func_002347a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002347a8jjjj");
 u32 func_002347a8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe468
@@ -954,13 +955,13 @@ u32 func_002347a8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe468
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x01dbu << 16);
-    return (u32)(*(u32*)((u32)b + (-7088)));
+    return (u32)(D_01dae450);
 }
 }  // namespace n002347a8
 
 // 002347b8 (was src/anon/tiny.cpp)
 namespace n002347b8 {
+extern u32 D_01dae454 asm("D_01dae454");
 /*TARGET 002347b8*/
 u32 func_002347b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002347b8jjjj");
 u32 func_002347b8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe454
@@ -968,13 +969,13 @@ u32 func_002347b8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe454
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x01dbu << 16);
-    return (u32)(*(u32*)((u32)b + (-7084)));
+    return (u32)(D_01dae454);
 }
 }  // namespace n002347b8
 
 // 002347c8 (was src/anon/tiny.cpp)
 namespace n002347c8 {
+extern u32 D_01dae458 asm("D_01dae458");
 /*TARGET 002347c8*/
 u32 func_002347c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002347c8jjjj");
 u32 func_002347c8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe470
@@ -982,13 +983,13 @@ u32 func_002347c8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe470
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x01dbu << 16);
-    return (u32)(*(u32*)((u32)b + (-7080)));
+    return (u32)(D_01dae458);
 }
 }  // namespace n002347c8
 
 // 002347d8 (was src/anon/tiny.cpp)
 namespace n002347d8 {
+extern u32 D_01dae45c asm("D_01dae45c");
 /*TARGET 002347d8*/
 u32 YI__MCARD__GetResultRead(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24YI__MCARD__GetResultReadjjjj");
 u32 YI__MCARD__GetResultRead(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe45c
@@ -996,13 +997,13 @@ u32 YI__MCARD__GetResultRead(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1d
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x01dbu << 16);
-    return (u32)(*(u32*)((u32)b + (-7076)));
+    return (u32)(D_01dae45c);
 }
 }  // namespace n002347d8
 
 // 002347e8 (was src/anon/tiny.cpp)
 namespace n002347e8 {
+extern u32 D_01dae460 asm("D_01dae460");
 /*TARGET 002347e8*/
 u32 func_002347e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002347e8jjjj");
 u32 func_002347e8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe460
@@ -1010,8 +1011,7 @@ u32 func_002347e8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe460
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x01dbu << 16);
-    return (u32)(*(u32*)((u32)b + (-7072)));
+    return (u32)(D_01dae460);
 }
 }  // namespace n002347e8
 

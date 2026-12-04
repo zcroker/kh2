@@ -306,11 +306,11 @@ W1760C3* func_00196328(W1760C3* p, s32 i) {
 
 // ---- 00196388 from src/anon/tiny_auto80_queue.cpp
 namespace n00196388 {
+extern u32 D_01c61b04 asm("D_01c61b04");
 u32 YS__WORLDPOINT__AreaToNum(u32 a0, u32 a1) asm("_Z25YS__WORLDPOINT__AreaToNumjj");
 u32 YS__WORLDPOINT__AreaToNum(u32 a0, u32 a1) {
-    u32 t7 = (u32)(0x01c6u << 16);
     u32 t5 = 0u;
-    u32 t6 = *(u32*)((u32)t7 + (s32)(6916));
+    u32 t6 = D_01c61b04;
 L0:
     u32 t7v = *(u8*)((u32)t6 + (s32)(0));
     if (t7v == a0) {
@@ -424,10 +424,10 @@ void func_00196540(s32 id) {
 
 // ---- 00196608 from src/anon/tiny.cpp
 namespace n00196608 {
+extern u32 D_01c61b08 asm("D_01c61b08");
 void func_00196608(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00196608jjjj");
 void func_00196608(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01c6u << 16);
-    *(u32*)((u32)b + (6920)) = (u32)a0;
+    D_01c61b08 = (u32)a0;
 }
 }  // namespace n00196608
 

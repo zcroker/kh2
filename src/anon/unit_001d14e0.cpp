@@ -881,10 +881,10 @@ void func_001d2248(M2D* o, s32 v)
 
 // ---- 001d2298 from src/anon/tiny.cpp
 namespace n001d2298 {
+extern u32 D_01d5ba00 asm("D_01d5ba00");
 void func_001d2298(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d2298jjjj");
 void func_001d2298(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01d6u << 16);
-    *(u32*)((u32)b + (-17920)) = (u32)a0;
+    D_01d5ba00 = (u32)a0;
 }
 }  // namespace n001d2298
 
@@ -940,10 +940,10 @@ Vq func_001d2398(u32, u8* o) { u8* p = *(u8**)(o + 300); return kn__MotionProtot
 
 // ---- 001d23d0 from src/anon/tiny.cpp
 namespace n001d23d0 {
+extern u32 D_01d5ba04 asm("D_01d5ba04");
 void func_001d23d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d23d0jjjj");
 void func_001d23d0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01d6u << 16);
-    *(u32*)((u32)b + (-17916)) = (u32)a0;
+    D_01d5ba04 = (u32)a0;
 }
 }  // namespace n001d23d0
 

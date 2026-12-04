@@ -284,10 +284,10 @@ void YS__HE_COLOSSEUM__Start(void) {
 
 // 001d7970 (from src/anon/tiny.cpp)
 namespace n001d7970 {
+extern u32 D_01d5ba9c asm("D_01d5ba9c");
 void func_001d7970(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d7970");
 void func_001d7970(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x01d6u << 16);
-    *(u32*)((u32)b + (-17764)) = (u32)a0;
+    D_01d5ba9c = (u32)a0;
 }
 } // n001d7970
 
