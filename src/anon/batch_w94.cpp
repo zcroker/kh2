@@ -37,7 +37,7 @@ extern "C" {
 s16* func_001aec40(void);  // get_global_1c9408c
 void* func_002ba0f8(s32);
 void* func_00136790(void*, u32*);
-void func_001367e0(void*, void*, void*);
+void dk__BGSE__readFileThread(void*, void*, void*);
 void func_002ba5d0(void*, u32);
 void func_002ba7c8(void*);
 void func_001367c8(void*);
@@ -66,7 +66,7 @@ void u_call0_00137fb8(void);  // 0x00137fb8: definition moved into src/anon/unit
 // ---- 00140500
 extern "C" {
 f32 func_0017ce10(f32);
-void func_0011b6a8(f32*);
+void fmatrix_set_identity(f32*);
 void func_0011b6d8(f32*, f32);
 void func_0011b720(f32*, f32);
 extern f32 D_004573f0;
@@ -108,7 +108,7 @@ void func_001396b0(u8*);
 void func_0031a260(u8*, s32);
 
 // 00156d20: moved to src/anon/unit_00153ea0.cpp
-void func_00156d20(u8* p);
+void dk__GAUGE_PLAYER__returnNormal(u8* p);
 }
 // ---- 0015bab8
 extern "C" {

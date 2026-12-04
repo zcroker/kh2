@@ -41,7 +41,7 @@ void func_002ce958(void*, s32, u32, s32);
 void func_002e34b8(void*);
 void func_002ceae8(void*, char*, char*);
 u32 func_001708f8(char*, s32);
-u8* func_00168b38(u32, s32, s32);  // entry_array_find_nth
+u8* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void func_002e34c0(void*, u32);
 u32 func_001050c8(void);
 void* func_001063c0(s32, u32);
@@ -50,7 +50,7 @@ void func_00102c80(void);
 void func_002e1020(void*);
 void Ti__MiniGame__create_task(s32, char*);
 void func_0016bd60(u8*, s32);
-u8* func_0016b740(s32);
+u8* YS__OBJ__SearchByEntry(s32);
 struct S2e0 {
   void* vt; char pad[84];
   u8 f88; char pad2[7];
@@ -79,10 +79,10 @@ static inline QV267 ScaleQ267(const QV267& a, f32 k) {
 struct V186 { QV267 v; s32 pad[2]; u32 f24; };
 s32 func_001860b0(u8*, V186*, u32, u32);
 void func_0016aef0(u8*, QV267*);
-void func_0017f488(u8*, u32, f32, f32);
+void YS__MOTION__start_2(u8*, u32, f32, f32);
 void func_00186888(u8*, QV267*);
 s32 func_0018cac0(V186*);
 void YS__PRIZEBOX__DropNmPresent(u8*, s32);
 // 00186740: moved to src/anon/unit_00185d10.cpp
-void func_00186740(u8* p, V186* v, u32 a2, u32 a3, f32 y, f32 w);
+void YS__BTLOBJ__exec_damage_blow(u8* p, V186* v, u32 a2, u32 a3, f32 y, f32 w);
 }

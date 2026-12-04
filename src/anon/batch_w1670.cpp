@@ -22,9 +22,9 @@ void YS__PRIZEEFFECT__get(u32, void*, u32);
 void func_001991a8(u32, u32);
 u8* ys_party_get_ability_w1670(u32) asm("_ZN2YS5PARTY11get_abilityEv");
 void YS__MISSION_GAUGE__set(f32, u8*);
-void func_00134408(void);
-void func_00134428(u32, u64);
-void func_00134450(u32);
+void kn__Vif1__openGsRegisterPacket(void);
+void kn__Vif1__setGsRegisterPacket(u32, u64);
+void kn__Vif1__closeGsRegisterPacket(u32);
 
 void wtarget_0022d2e0(u32 a, u32 b, u32, u32) asm("_Z16wtarget_0022d2e0jjjj");
 void wtarget_0022d2e0(u32 a, u32 b, u32, u32);  // 0022d2e0: moved to src/sasa/event_layout.cpp (linked unit)
@@ -51,7 +51,7 @@ void func_001ae788(u8* p);  // 0x001ae788: definition moved into src/anon/unit_0
 
 void func_001b53b0(u8* o, f32 x);  // 0x001b53b0: definition moved into src/anon/unit_001b2780.cpp
 
-void func_00147e80(u8* o);  // 0x00147e80: definition moved into src/anon/unit_00147140.cpp
+void dk__set_screen_offset(u8* o);  // 0x00147e80: definition moved into src/anon/unit_00147140.cpp
 
 void wtarget_0013df48(u32 a, u32 b, u32, u32) asm("_Z16wtarget_0013df48jjjj");
 void wtarget_0013df48(u32 a, u32 b, u32, u32);  // 0x0013df48: definition moved into src/anon/unit_0013a8b8.cpp

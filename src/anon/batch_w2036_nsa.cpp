@@ -32,9 +32,9 @@ struct C158dc0 { u8 pad[68]; Tgt158dc0* target; u8 pad2[8]; f32 dist; u8 pad3[12
 extern V158dc0 D_0034a9b0;
 extern u8 D_0034a9e8;
 s32 func_00167f18(s32);
-void func_00158ac8(C158dc0*);
+void dk__BookCamera__saveState(C158dc0*);
 void dk__DangleCamera__control(s32, C158dc0*);
-void func_00158b20(C158dc0*);
+void dk__BookCamera__restoreState(C158dc0*);
 void dk__DangleCamera__calcEyeTarget(C158dc0*);
 s32 dk__ObjCamera__collision_2(V158dc0*, V158dc0*, V158dc0*, s32, s32);
 V158dc0 func_0016c2b0(Tgt158dc0*);

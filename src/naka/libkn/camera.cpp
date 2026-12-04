@@ -57,8 +57,8 @@ extern W1966A D_003a7b70[2] asm("D_003a7b70");
 extern W1966B D_003a7f70[2] asm("D_003a7f70");
 extern W1966A D_003a81b0[2] asm("D_003a81b0");
 extern W1966B D_003a83b0[2] asm("D_003a83b0");
-void func_001065d8(void) asm("func_001065d8");
-void func_001065d8(void) {
+void kn__saveCameraState(void) asm("kn__saveCameraState");
+void kn__saveCameraState(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
         D_003a81b0[i] = D_003a7b70[i];
@@ -108,8 +108,8 @@ extern W1966A D_003a7b70[2] asm("D_003a7b70");
 extern W1966B D_003a7f70[2] asm("D_003a7f70");
 extern W1966A D_003a81b0[2] asm("D_003a81b0");
 extern W1966B D_003a83b0[2] asm("D_003a83b0");
-void func_001067b8(void) asm("func_001067b8");
-void func_001067b8(void) {
+void kn__restoreCameraState(void) asm("kn__restoreCameraState");
+void kn__restoreCameraState(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
         D_003a7b70[i] = D_003a81b0[i];
@@ -127,8 +127,8 @@ void setCameraMulti(bool value) { *(u8*)&D_0033cc44 = (u8)((u32)value & 0xffu); 
 
 // ---- 001069a8 (from src/anon/tiny.cpp)
 namespace n001069a8 {
-u32 func_001069a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001069a8");
-u32 func_001069a8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn__getCameraMulti(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__getCameraMulti");
+u32 kn__getCameraMulti(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -141,8 +141,8 @@ u32 func_001069a8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001069b8 {
 extern u32 D_0033cc38 asm("D_0033cc38");
 extern u32 D_0033cc3c asm("D_0033cc3c");
-void func_001069b8(u32 v) asm("func_001069b8");
-void func_001069b8(u32 v) {
+void kn__pushCameraNumber(u32 v) asm("kn__pushCameraNumber");
+void kn__pushCameraNumber(u32 v) {
     D_0033cc3c = D_0033cc38;
     D_0033cc38 = v;
 }
@@ -177,8 +177,8 @@ void setCameraNumber(s32 value) {
 
 // ---- 00106a08 (from src/anon/tiny.cpp)
 namespace n00106a08 {
-u32 func_00106a08(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00106a08");
-u32 func_00106a08(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn__getCameraIndex(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__getCameraIndex");
+u32 kn__getCameraIndex(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -208,8 +208,8 @@ extern s32 D_0033cc40 asm("D_0033cc40");
 struct E144 { u8 pad[144]; };
 extern E144 D_003a7f70[] asm("D_003a7f70");
 extern E144 D_003a8090[] asm("D_003a8090");
-E144* func_00106a60(u8 a) asm("func_00106a60");
-E144* func_00106a60(u8 a) {
+E144* kn__getCamera(u8 a) asm("kn__getCamera");
+E144* kn__getCamera(u8 a) {
     if (a || D_0033cc44) return &D_003a7f70[D_0033cc40];
     return &D_003a8090[D_0033cc40];
 }
@@ -223,8 +223,8 @@ void func_00106ab0(void) {}
 
 // ---- 00106ab8 (from src/anon/tiny.cpp)
 namespace n00106ab8 {
-void func_00106ab8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00106ab8");
-void func_00106ab8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void kn__Projection__Projection(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__Projection__Projection");
+void kn__Projection__Projection(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -249,7 +249,7 @@ u32 Projection::getViewClipGsMatrix() { return (u32)((s32)this + (192)); }
 
 // ---- 00106af0 (from src/anon/batch_w93.cpp)
 namespace n00106af0 {
-void func_0011b6a8(f32* m) asm("func_0011b6a8");
+void fmatrix_set_identity(f32* m) asm("fmatrix_set_identity");
 struct ProjCam {
     u8 pad0[64];
     f32 scale;
@@ -260,12 +260,12 @@ struct ProjCam {
     f32 nearZ;
     f32 farZ;
 };
-void func_00106af0(ProjCam* c, f32* m, f32 w, f32 h) asm("func_00106af0");
-void func_00106af0(ProjCam* c, f32* m, f32 w, f32 h)
+void kn__Projection__makePerspective(ProjCam* c, f32* m, f32 w, f32 h) asm("kn__Projection__makePerspective");
+void kn__Projection__makePerspective(ProjCam* c, f32* m, f32 w, f32 h)
 {
     f32 sx = c->nearZ * w / (c->scale * c->aspectX);
     f32 sy = c->nearZ * h / (c->scale * c->aspectY);
-    func_0011b6a8(m);
+    fmatrix_set_identity(m);
     m[0] = c->nearZ * 2.0f / (sx * 2.0f);
     m[5] = c->nearZ * 2.0f / (sy * 2.0f);
     m[10] = (c->farZ + c->nearZ) / (c->farZ - c->nearZ);
@@ -277,14 +277,14 @@ void func_00106af0(ProjCam* c, f32* m, f32 w, f32 h)
 
 // ---- 00106c08 (from src/anon/batch_w100.cpp)
 namespace n00106c08 {
-void func_0011b6a8(f32*) asm("func_0011b6a8");
-void func_00106af0(f32*, f32*, f32, f32) asm("func_00106af0");
+void fmatrix_set_identity(f32*) asm("fmatrix_set_identity");
+void kn__Projection__makePerspective(f32*, f32*, f32, f32) asm("kn__Projection__makePerspective");
 void kn__Projection__calcMatrix(f32* p) asm("kn__Projection__calcMatrix");
 void kn__Projection__calcMatrix(f32* p) {
     f32 a[16] __attribute__((aligned(16)));
     f32 b[16] __attribute__((aligned(16)));
     f32* pb;
-    func_0011b6a8(a);
+    fmatrix_set_identity(a);
     pb = b;
     a[0] = p[16];
     a[11] = 1.0f;
@@ -292,7 +292,7 @@ void kn__Projection__calcMatrix(f32* p) {
     a[14] = 1.0f;
     a[10] = 0.0f;
     a[15] = 0.0f;
-    func_0011b6a8(pb);
+    fmatrix_set_identity(pb);
     b[0] = p[19];
     b[5] = p[20];
     b[10] = p[21];
@@ -308,15 +308,15 @@ void kn__Projection__calcMatrix(f32* p) {
         "vmulax.xyzw ACC, $vf1, $vf8x\n\tvmadday.xyzw ACC, $vf2, $vf8y\n\tvmaddaz.xyzw ACC, $vf3, $vf8z\n\tvmaddw.xyzw $vf8, $vf4, $vf8w\n\t"
         "sqc2 $vf5, 0(%0)\n\tsqc2 $vf6, 16(%0)\n\tsqc2 $vf7, 32(%0)\n\tsqc2 $vf8, 48(%0)"
         : : "r"(p), "r"(pb), "r"(a) : "memory");
-    func_00106af0(p, p + 32, p[29], p[30]);
-    func_00106af0(p, p + 48, 2047.0f, 2047.0f);
+    kn__Projection__makePerspective(p, p + 32, p[29], p[30]);
+    kn__Projection__makePerspective(p, p + 48, 2047.0f, 2047.0f);
 }
 }  // namespace n00106c08
 
 // ---- 00106d40 (from src/anon/batch_w1782_nsa.cpp)
 namespace n00106d40 {
 struct P106d40 { u8 pad[0x4c]; f32 f4c, f50, f54, f58, f5c, f60, f64, f68, f6c, f70, f74, f78; };
-void func_00106fe8(P106d40*, f32) asm("func_00106fe8");
+void kn__Projection__setScreenZ(P106d40*, f32) asm("kn__Projection__setScreenZ");
 void kn__Projection__calcMatrix(P106d40*) asm("kn__Projection__calcMatrix");
 void kn__Projection__set(P106d40* o, f32 p0, f32 p1, f32 p2, f32 p3, f32 p4, f32 a, f32 b, f32 c, f32 p8, f32 p9, f32 p10) asm("kn__Projection__set");
 void kn__Projection__set(P106d40* o, f32 p0, f32 p1, f32 p2, f32 p3, f32 p4, f32 a, f32 b, f32 c, f32 p8, f32 p9, f32 p10) {
@@ -335,7 +335,7 @@ void kn__Projection__set(P106d40* o, f32 p0, f32 p1, f32 p2, f32 p3, f32 p4, f32
     *(f32*)(q + 0x70) = p8;
     *(f32*)(q + 0x74) = p9;
     *(f32*)(q + 0x78) = p10;
-    func_00106fe8(o, p0);
+    kn__Projection__setScreenZ(o, p0);
     kn__Projection__calcMatrix(o);
 }
 }  // namespace n00106d40
@@ -377,8 +377,8 @@ namespace n00106f40 {
 f32 func_002f8a18(f32) asm("func_002f8a18");
 f32 atanf(f32) asm("atanf");
 struct W235A { u8 p[76]; f32 w; f32 h; };
-f32 func_00106f40(W235A* o, f32 x) asm("func_00106f40");
-f32 func_00106f40(W235A* o, f32 x) {
+f32 kn__Projection__fovXToFovY(W235A* o, f32 x) asm("kn__Projection__fovXToFovY");
+f32 kn__Projection__fovXToFovY(W235A* o, f32 x) {
     f32 a = 512.0f / o->w;
     f32 t = func_002f8a18(x * 0.5f);
     a = a * 0.5f;
@@ -394,8 +394,8 @@ f32 func_00106f40(W235A* o, f32 x) {
 // ---- 00106fe8 (from src/anon/batch_w239.cpp)
 namespace n00106fe8 {
 f32 atanf(f32) asm("atanf");
-void func_00106fe8(u8* a, f32 x) asm("func_00106fe8");
-void func_00106fe8(u8* a, f32 x) {
+void kn__Projection__setScreenZ(u8* a, f32 x) asm("kn__Projection__setScreenZ");
+void kn__Projection__setScreenZ(u8* a, f32 x) {
     f32 k = 0.5f;
     *(f32*)(a + 64) = x;
     *(f32*)(a + 68) = atanf(512.0f / *(f32*)(a + 76) * k / x) * 2.0f;
@@ -412,8 +412,8 @@ f32 Projection::getScreenZ() const {
 
 // ---- 001070a8 (from src/anon/tiny_more.cpp)
 namespace n001070a8 {
-f32 func_001070a8(u32 a0,u32 a1,u32 a2,u32 a3) asm("func_001070a8");
-f32 func_001070a8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(f32*)((u32)a0 + (108)); }
+f32 kn__Projection__getNearZ(u32 a0,u32 a1,u32 a2,u32 a3) asm("kn__Projection__getNearZ");
+f32 kn__Projection__getNearZ(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(f32*)((u32)a0 + (108)); }
 }  // namespace n001070a8
 
 // ---- 001070b0 (gap: returns the float at +112)
@@ -432,8 +432,8 @@ void func_001070b8(u32 a0) { *(u32*)((u32)a0 + (0)) = (u32)&D_0033cc50; }
 // ---- 001070c8 (from src/anon/tiny.cpp)
 namespace n001070c8 {
 extern u32 D_0033cc50 asm("D_0033cc50");
-void func_001070c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001070c8");
-void func_001070c8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void kn__Camera__Camera(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__Camera__Camera");
+void kn__Camera__Camera(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -450,8 +450,8 @@ Camera::~Camera() { *(u32*)((u32)this + 0) = (u32)&D_0033cc50; }
 namespace n001070f8 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00106420");
 extern u8 D_0033cc50 asm("D_0033cc50");
-u32 func_001070f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001070f8");
-u32 func_001070f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 kn__Camera__deletingDtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("kn__Camera__deletingDtor");
+u32 kn__Camera__deletingDtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_0033cc50;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -475,7 +475,7 @@ static inline f32 normalize(QV* v) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, %0\n\tvnop\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)" : "=f"(len) : "r"(v) : "$8", "memory");
     return len;
 }
-void func_0011b6a8(QM*) asm("func_0011b6a8");
+void fmatrix_set_identity(QM*) asm("fmatrix_set_identity");
 static inline void vsub3(QV* d, const QV* a, const QV* b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
@@ -489,12 +489,12 @@ static inline void invortho(QM* m) {
     asm volatile("lq $8, 0(%0)\n\tlq $9, 16(%0)\n\tlq $10, 32(%0)\n\tqmfc2 $11, $vf0\n\tlqc2 $vf4, 48(%0)\n\tpextlw $12, $9, $8\n\tpextuw $13, $9, $8\n\tpextlw $14, $11, $10\n\tpextuw $15, $11, $10\n\tpcpyld $8, $14, $12\n\tpcpyud $9, $12, $14\n\tpcpyld $10, $15, $13\n\tqmtc2 $8, $vf1\n\tqmtc2 $9, $vf2\n\tqmtc2 $10, $vf3\n\tvmulax.xyz ACC, $vf1, $vf4x\n\tvmadday.xyz ACC, $vf2, $vf4y\n\tvmaddz.xyz $vf4, $vf3, $vf4z\n\tvsub.xyz $vf4, $vf0, $vf4\n\tsq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsqc2 $vf4, 48(%0)" : : "r"(m) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
 }
 struct Cam { u8 pad[16]; QM m; QV eye; QV at; QV up; f32 roll; };
-void func_0011b6a8(QM*) asm("func_0011b6a8");
+void fmatrix_set_identity(QM*) asm("fmatrix_set_identity");
 void func_0011b768(QM*, f32) asm("func_0011b768");
-void func_00107118(Cam* c) asm("func_00107118");
-void func_00107118(Cam* c) {
+void kn__Camera__calcViewMatrix(Cam* c) asm("kn__Camera__calcViewMatrix");
+void kn__Camera__calcViewMatrix(Cam* c) {
     QM* m = &c->m;
-    func_0011b6a8(m);
+    fmatrix_set_identity(m);
     vsub3(&m->r[2], &c->at, &c->eye);
     normalize(&m->r[2]);
     cross(&m->r[0], &m->r[2], &c->up);
@@ -540,8 +540,8 @@ void kn__Camera__lookAt_2(u8* p, u8* a, u8* b) {
 // ---- 00107300 (from src/anon/batch_w9.cpp)
 namespace n00107300 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-void func_00107300(u8* p, u8* a, u8* b, f32 f) asm("func_00107300");
-void func_00107300(u8* p, u8* a, u8* b, f32 f) {
+void kn__Camera__lookAtRoll(u8* p, u8* a, u8* b, f32 f) asm("kn__Camera__lookAtRoll");
+void kn__Camera__lookAtRoll(u8* p, u8* a, u8* b, f32 f) {
     u8* d = p + 80;
     if (d != a) QCOPY(d, a);
     d = p + 96;
@@ -614,8 +614,8 @@ static inline void vu_minv(f32 (*d)[4], f32 (*s)[4]) {
                  "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsqc2 $vf4, 48(%0)"
                  : : "r"(d), "r"(s) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
 }
-f32* func_00107388(f32* out, u8* o) asm("func_00107388");
-f32* func_00107388(f32* out, u8* o) {
+f32* kn__Camera__getEyeFromMatrix(f32* out, u8* o) asm("kn__Camera__getEyeFromMatrix");
+f32* kn__Camera__getEyeFromMatrix(f32* out, u8* o) {
     f32 m[4][4] __attribute__((aligned(16)));
     f32 t[4] __attribute__((aligned(16)));
     f32 r[4] __attribute__((aligned(16)));
@@ -632,8 +632,8 @@ f32* func_00107388(f32* out, u8* o) {
 
 // ---- 00107478 (from src/anon/batch_w5.cpp)
 namespace n00107478 {
-void func_00107478(u8* src, u8* dst) asm("func_00107478");
-void func_00107478(u8* src, u8* dst) {
+void kn__Camera__getReference(u8* src, u8* dst) asm("kn__Camera__getReference");
+void kn__Camera__getReference(u8* src, u8* dst) {
     src += 0x60;
     if (dst != src) {
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(dst), "r"(src) : "$8", "memory");
@@ -711,9 +711,9 @@ static inline QWord MulV(const QMat& m, const QWord& v)
 }
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
-QMat func_0011b558(const QWord*) asm("func_0011b558");
-void func_001074c0(u8* o, s32 mode, f32 ang) asm("func_001074c0");
-void func_001074c0(u8* o, s32 mode, f32 ang)
+QMat fmatrix_from_axis_angle(const QWord*) asm("fmatrix_from_axis_angle");
+void kn__Camera__rotateAroundReference(u8* o, s32 mode, f32 ang) asm("kn__Camera__rotateAroundReference");
+void kn__Camera__rotateAroundReference(u8* o, s32 mode, f32 ang)
 {
     QWord* pos = (QWord*)(o + 80);
     QWord* ctr = (QWord*)(o + 96);
@@ -735,7 +735,7 @@ void func_001074c0(u8* o, s32 mode, f32 ang)
     case 1: {
         CrossTo(pax, d, *(QWord*)(o + 112));
         ax.f[3] = ang;
-        *pm = func_0011b558(pax);
+        *pm = fmatrix_from_axis_angle(pax);
         *pos = Add(*ctr, MulV(*pm, d));
         break;
     }
@@ -829,8 +829,8 @@ static inline void AddTo86(V86& a, const V86& b)
                  : : "r"(&a), "r"(&b) : "memory");
 }
 struct Cam86 { u8 pad[80]; V86 eye; V86 at; V86 up; };
-void func_00107700(Cam86* c, f32 dx, f32 dy) asm("func_00107700");
-void func_00107700(Cam86* c, f32 dx, f32 dy)
+void kn__Camera__pan(Cam86* c, f32 dx, f32 dy) asm("kn__Camera__pan");
+void kn__Camera__pan(Cam86* c, f32 dx, f32 dy)
 {
     V86 side, up, fwd;
     fwd = Sub86(c->eye, c->at);
@@ -890,14 +890,14 @@ extern W2399A D_003a7d70[2] asm("D_003a7d70");
 extern W2399B D_003a8090[2] asm("D_003a8090");
 extern s32 D_0033cc40 asm("D_0033cc40");
 void kn__Projection__calcMatrix(W2399A*) asm("kn__Projection__calcMatrix");
-void func_00107118(W2399B*) asm("func_00107118");
+void kn__Camera__calcViewMatrix(W2399B*) asm("kn__Camera__calcViewMatrix");
 void kn__camera_task(void) asm("kn__camera_task");
 void kn__camera_task(void)
 {
     D_003a7d70[D_0033cc40] = D_003a7b70[D_0033cc40];
     D_003a8090[D_0033cc40] = D_003a7f70[D_0033cc40];
     kn__Projection__calcMatrix(&D_003a7b70[D_0033cc40]);
-    func_00107118(&D_003a7f70[D_0033cc40]);
+    kn__Camera__calcViewMatrix(&D_003a7f70[D_0033cc40]);
 }
 #undef W2399_QCOPY4
 #undef W2399_QCOPY1
@@ -908,7 +908,7 @@ namespace n00107a90 {
 extern u8 D_003a7b70[] asm("D_003a7b70");
 extern u8 D_003a7f70[] asm("D_003a7f70");
 void func_00106998(s32) asm("func_00106998");
-void func_001069b8(s32) asm("func_001069b8");
+void kn__pushCameraNumber(s32) asm("kn__pushCameraNumber");
 void func_001069f8(s32) asm("func_001069f8");
 void kn__Projection__set(void*, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32) asm("kn__Projection__set");
 void kn__Projection__setFOV(void*, s32, f32) asm("kn__Projection__setFOV");
@@ -919,7 +919,7 @@ void func_00107360(void*, f32) asm("func_00107360");
 void gb__PLAYER_CAMERA__exec(void) asm("gb__PLAYER_CAMERA__exec");
 void gb__PLAYER_CAMERA__exec(void) {
     func_00106998(0);
-    func_001069b8(0);
+    kn__pushCameraNumber(0);
     func_001069f8(0);
     kn__Projection__set(D_003a7b70, 512.0f, 0.7999999523162842f, 0.8666666150093079f, 2048.0f, 2048.0f, 1.0f, 16770000.0f, 1.0f, 4000000.0f, 256.0f, 208.0f);
     kn__Projection__set(D_003a7b70 + 256, 512.0f, 0.7999999523162842f, 0.8666666150093079f, 2048.0f, 2048.0f, 1.0f, 16770000.0f, 1.0f, 4000000.0f, 256.0f, 208.0f);
@@ -947,11 +947,11 @@ extern W1633Virt w1633_003a7f70[2] asm("D_003a7f70");
 extern W1633Virt w1633_003a8090[2] asm("D_003a8090");
 extern W1633Big w1633_003a81b0[2] asm("D_003a81b0");
 extern W1633Virt w1633_003a83b0[2] asm("D_003a83b0");
-void w1633_00106ab8(W1633Big*) asm("func_00106ab8");
+void w1633_00106ab8(W1633Big*) asm("kn__Projection__Projection");
 void w1633_00106ac8(W1633Big*) asm("func_00106ac8");
-void w1633_001070c8(W1633Virt*) asm("func_001070c8");
-void func_00107d20(int init, int prio) asm("func_00107d20");
-void func_00107d20(int init, int prio) {
+void w1633_001070c8(W1633Virt*) asm("kn__Camera__Camera");
+void camera_static_init_destruct(int init, int prio) asm("camera_static_init_destruct");
+void camera_static_init_destruct(int init, int prio) {
     if (prio == 0xffff && init == 1) {
         w1633_00106ab8(&w1633_003a7b70[0]);
         w1633_00106ab8(&w1633_003a7b70[1]);
@@ -1059,14 +1059,14 @@ void func_00107d20(int init, int prio) {
 
 // ---- 00108028 (from src/anon/tiny.cpp)
 namespace n00108028 {
-void func_00107d20(s32, s32) asm("func_00107d20");
-void func_00108028(BD_VALUE* bd) asm("func_00108028");
-void func_00108028(BD_VALUE* bd) { func_00107d20(1, 0xffff); }
+void camera_static_init_destruct(s32, s32) asm("camera_static_init_destruct");
+void camera_global_ctors(BD_VALUE* bd) asm("camera_global_ctors");
+void camera_global_ctors(BD_VALUE* bd) { camera_static_init_destruct(1, 0xffff); }
 }  // namespace n00108028
 
 // ---- 00108048 (gap: _GLOBAL__D_ stub, runs the destructors)
 namespace n00108048 {
-void func_00107d20(s32, s32) asm("func_00107d20");
+void camera_static_init_destruct(s32, s32) asm("camera_static_init_destruct");
 void func_00108048(void) asm("func_00108048");
-void func_00108048(void) { func_00107d20(0, 0xffff); }
+void func_00108048(void) { camera_static_init_destruct(0, 0xffff); }
 }  // namespace n00108048

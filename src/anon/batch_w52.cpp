@@ -99,7 +99,7 @@ struct Ref173 {
     u32 b;
     Vec4* v;
 };
-void func_00173ce8(Ref173* p);  // 0x00173ce8: definition moved into src/anon/unit_00171e58.cpp
+void trap_obj_bone_pos(Ref173* p);  // 0x00173ce8: definition moved into src/anon/unit_00171e58.cpp
 
 u32 func_00198510(u8*);
 // 001759f0: moved to src/yasui/libys/party.cpp
@@ -209,8 +209,8 @@ u32 func_002ad338(void);  // 0x002ad338: definition moved into src/anon/unit_002
 extern u8* D_0035f680[4];
 u32 func_002b56e8(void);  // 0x002b56e8: definition moved into src/anon/unit_002b3ac8.cpp
 
-void func_00161000(u8);
-void func_00160fd0(u8);
+void dk__BgObj__hideNth(u8);
+void dk__BgObj__showNth(u8);
 void func_002c1cb0(u8* c, s32 mode);  // 0x002c1cb0: definition moved into src/anon/unit_002c10e0.cpp
 
 // Wraps an angle into [-pi, pi].

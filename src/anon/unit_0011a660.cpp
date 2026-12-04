@@ -18,11 +18,11 @@
 namespace n0011a660 {
 extern u8 D_003478b0 asm("D_003478b0");
 extern u8 D_00347880 asm("D_00347880");
-void func_00113628(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00113628jjjjjjjj");
+void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0011a660");
 u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 s0 = a0;
-    u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00113628)(a0, a1, a2, a3, a4, a5, a6, a7);
+    u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     *(u32*)(s0 + 48) = 0;
     *(volatile u32*)s0 = (u32)&D_003478b0;
     *(u32*)(s0 + 32) = 0;
@@ -36,11 +36,11 @@ u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n0011a6b0 {
 extern u8 D_003478b0 asm("D_003478b0");
 extern u8 D_00347880 asm("D_00347880");
-void func_00113628(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00113628jjjjjjjj");
+void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 u32 kn__ChickenLittle__ChickenLittle(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z32kn__ChickenLittle__ChickenLittlejjjjjjjj");
 u32 kn__ChickenLittle__ChickenLittle(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32* p = (u32*)a0;
-    u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00113628)(a0, a1, a2, a3, a4, a5, a6, a7);
+    u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&D_003478b0;
     p[3] = 1;
     p[4] = (u32)&D_00347880;
@@ -52,7 +52,7 @@ u32 kn__ChickenLittle__ChickenLittle(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32
 
 // ---- 0011a700 from src/anon/tiny_auto80_queue.cpp
 namespace n0011a700 {
-u32 func_00113668(...) asm("func_00113668");
+u32 kn__FriendPersonality__dtor_base(...) asm("kn__FriendPersonality__dtor_base");
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
 extern u8 D_003478b0 asm("D_003478b0");
 u32 func_0011a700(u32 a0) asm("_Z13func_0011a700j");
@@ -69,7 +69,7 @@ u32 func_0011a700(u32 a0) {
         ((u32*)(u32)r16)[12] = 0u;
     }
     r4 = r16;
-    u32 (*fp_call4_00113668)(u32) = (u32(*)(u32))func_00113668;
+    u32 (*fp_call4_00113668)(u32) = (u32(*)(u32))kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4);
     return r2;
 }
@@ -77,7 +77,7 @@ u32 func_0011a700(u32 a0) {
 
 // ---- 0011a750 from src/anon/tiny_auto80_queue.cpp
 namespace n0011a750 {
-u32 func_00113668(...) asm("func_00113668");
+u32 kn__FriendPersonality__dtor_base(...) asm("kn__FriendPersonality__dtor_base");
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
 extern u8 D_003478b0 asm("D_003478b0");
 u32 func_0011a750(u32 a0) asm("_Z13func_0011a750j");
@@ -94,7 +94,7 @@ u32 func_0011a750(u32 a0) {
         ((u32*)(u32)r16)[12] = 0u;
     }
     r4 = r16;
-    u32 (*fp_call4_00113668)(u32) = (u32(*)(u32))func_00113668;
+    u32 (*fp_call4_00113668)(u32) = (u32(*)(u32))kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4);
     return r2;
 }
@@ -103,7 +103,7 @@ u32 func_0011a750(u32 a0) {
 // ---- 0011a7a0 from src/anon/tiny_auto80_queue.cpp
 namespace n0011a7a0 {
 u32 func_00105110(...) asm("func_00105110");
-u32 func_00113668(...) asm("func_00113668");
+u32 kn__FriendPersonality__dtor_base(...) asm("kn__FriendPersonality__dtor_base");
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
 extern u8 D_003478b0 asm("D_003478b0");
 u32 func_0011a7a0(u32 a0) asm("_Z13func_0011a7a0j");
@@ -117,7 +117,7 @@ u32 func_0011a7a0(u32 a0) {
         dk__LockOn__end(t6);
         *(u32*)((u32)s0 + (s32)(48)) = 0u;
     }
-    func_00113668(s0);
+    kn__FriendPersonality__dtor_base(s0);
     return func_00105110(s0);
 }
 }  // namespace n0011a7a0
@@ -170,12 +170,12 @@ struct Q134668 {
 
     void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); }
 } __attribute__((aligned(16)));
-u8* func_00106a60(s32) asm("func_00106a60");
-V11a858 func_00107388(u8*) asm("func_00107388");
+u8* kn__getCamera(s32) asm("kn__getCamera");
+V11a858 kn__Camera__getEyeFromMatrix(u8*) asm("kn__Camera__getEyeFromMatrix");
 V11a858 func_0011a858(void) asm("func_0011a858");
 V11a858 func_0011a858(void) {
-    u8* c = func_00106a60(1);
-    V11a858 p = func_00107388(c);
+    u8* c = kn__getCamera(1);
+    V11a858 p = kn__Camera__getEyeFromMatrix(c);
     f32 x = *(f32*)(c + 0x18);
     f32 y = *(f32*)(c + 0x28);
     f32 z = *(f32*)(c + 0x38);
@@ -257,8 +257,8 @@ f32 W1680_getScreenZ(void*) asm("_ZNK2kn10Projection10getScreenZEv");
 s32 YS__TARGET__each(W1680Tgt*, s32) asm("YS__TARGET__each");
 s32 func_00112d90(W1680Tgt*) asm("func_00112d90");
 void* kn__getProjection(s32) asm("kn__getProjection");
-W1680Cam* func_00106a60(s32) asm("func_00106a60");
-W1680QW func_00190388(W1680Tgt*) asm("func_00190388");
+W1680Cam* kn__getCamera(s32) asm("kn__getCamera");
+W1680QW YS__TARGET__get_pos(W1680Tgt*) asm("YS__TARGET__get_pos");
 f32 fabsf(f32) asm("fabsf");
 // The camera's matrix (null camera reads address 0, as retail does).
 static inline W1680Mtx& W1680_camMtx(W1680Cam* c) { return c ? c->m : *(W1680Mtx*)0; }
@@ -268,7 +268,7 @@ void func_0011a938(W1680Self2* self, W1680Tgt* out, f32 fx, f32 fy) {
     f32 sz = W1680_getScreenZ(kn__getProjection(0));
     // The call sits inside the constructor's argument: the copy constructor's `this` is live across it,
     // which is what keeps `self` out of s0.
-    W1680Mtx m(W1680_camMtx(func_00106a60(0)));
+    W1680Mtx m(W1680_camMtx(kn__getCamera(0)));
     W1680Tgt it;
     W1680Hit hit;
     W1680QW p = m * self->pos;
@@ -284,7 +284,7 @@ void func_0011a938(W1680Self2* self, W1680Tgt* out, f32 fx, f32 fy) {
         if (W1680_is_culling(it.a)) continue;
         W1680QW p2;
         W1680QW s;
-        W1680_mul(p2, *pm, func_00190388(&it));
+        W1680_mul(p2, *pm, YS__TARGET__get_pos(&it));
         s = p2 * (sz / p2.z);
         W1680QW d = s - center;
         if (!(fabsf(d.x) <= fx)) continue;
@@ -340,7 +340,7 @@ s32 func_00135d00(void*, s32) asm("func_00135d00");
 void func_00135bd0(void*, s32) asm("func_00135bd0");
 void dk__LockOn__end(W1650Lock*) asm("dk__LockOn__end");
 W1650Lock* func_0013e610(s32) asm("func_0013e610");
-W1650QW func_00190388(W1650Tgt*) asm("func_00190388");
+W1650QW YS__TARGET__get_pos(W1650Tgt*) asm("YS__TARGET__get_pos");
 W1650QW func_0011a858(W1650Fps*) asm("func_0011a858");
 static inline s32 W1650_next(void* obs, s32 prev) {
     s32 i = 0;
@@ -408,7 +408,7 @@ void func_0011ac10(W1650Fps* self) {
         kind = 3;
     }
     if (W1650_can_attack(&self->fr->target)) {
-        self->pos = func_00190388(&self->fr->target);
+        self->pos = YS__TARGET__get_pos(&self->fr->target);
     } else {
         self->pos = func_0011a858(self);
         kind = 3;
@@ -434,13 +434,13 @@ void func_0011ac10(W1650Fps* self) {
 namespace n0011b038 {
 s32 func_00111e38(s32) asm("func_00111e38");
 void func_0011ac10(s32) asm("func_0011ac10");
-u8* func_00106a60(s32) asm("func_00106a60");
+u8* kn__getCamera(s32) asm("kn__getCamera");
 void func_0016aef0(s32, f32*) asm("func_0016aef0");
 void func_0011b038(s32 a) asm("func_0011b038");
 void func_0011b038(s32 a) {
     s32 h = func_00111e38(0);
     func_0011ac10(a);
-    u8* p = func_00106a60(1);
+    u8* p = kn__getCamera(1);
     f32 v[4];
     f32 x = *(f32*)(p + 24);
     f32 z = *(f32*)(p + 56);
@@ -501,7 +501,7 @@ void func_0019ca90(void*, s32, s32) asm("func_0019ca90");
 Fx_b0a8* func_0013e610(s32) asm("func_0013e610");
 void func_0013e890(void) asm("func_0013e890");
 void func_0016bd60(Ch_b0a8*, s32) asm("func_0016bd60");
-void func_0014eb48(Ch_b0a8*, QV_b0a8*, f32) asm("func_0014eb48");
+void dk__FPSCamera__create(Ch_b0a8*, QV_b0a8*, f32) asm("dk__FPSCamera__create");
 void kn__ChickenLittle__start_limit(Ob_b0a8* o) asm("kn__ChickenLittle__start_limit");
 void kn__ChickenLittle__start_limit(Ob_b0a8* o) {
   func_001143d8(o);
@@ -525,7 +525,7 @@ void kn__ChickenLittle__start_limit(Ob_b0a8* o) {
   o->x30->vt->f7(o->x30, o->x40);
   func_0013e890();
   func_0016bd60(c, 62);
-  func_0014eb48(c, &o->x40, o->x24);
+  dk__FPSCamera__create(c, &o->x40, o->x24);
 }
 }  // namespace n0011b0a8
 

@@ -82,7 +82,7 @@ struct QM_w {
 struct Cam_w { u8 pad[0xb70]; QM_w m; QM_w inv; };
 extern "C" {
 void YS__PLAYER___OVR_pre_exec(Cam_w*);
-void func_0011b6a8(QM_w*);
+void fmatrix_set_identity(QM_w*);
 void FMatrix_rotateY_w(QM_w*, f32) asm("_ZN2kn7FMatrix7rotateYEf");
 void FMatrix_rotateXYZ_w(QM_w*, const QV_w*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
 f32 ObjCamera_getObjBackDirection_w(Cam_w*) asm("_ZN2dk9ObjCamera19getObjBackDirectionEv");

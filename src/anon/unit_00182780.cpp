@@ -11,7 +11,7 @@ struct UnitItem { u8 p0[8]; UnitDef* def; u8 p12[40]; u8* f52; };
 struct UnitHdr { u32 f0; s32 n; u8 data[1]; };
 
 extern "C" {
-UnitHdr* func_00181ba8(void*);
+UnitHdr* YS__AREADATA__GetUnitData(void*);
 UnitItem* func_00199970(s32);
 void func_00199aa0(UnitItem*, void*, u8*);
 void func_00199cd0(void*);
@@ -21,7 +21,7 @@ void YS__UNITSCRIPT__Start(void*);
 void func_00199dc0(void*);
 void func_0019a048(void*);
 void func_00102c18(s32, s32, void (*)(void));  // FIELD::CreateTask
-u8* func_00186078(u8*);
+u8* YS__BTLOBJ__Each(u8*);
 s32 YS__OBJ__is_exist(u8*);
 UnitQ* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 u32 func_0019b328(void*, u32);
@@ -108,8 +108,8 @@ void YS::UNIT::draw(UnitQ*) {
 extern "C" {
 
 // Creates the units of an object from its unit data.
-void func_001829b0(void* o, u8 f) {
-    UnitHdr* h = func_00181ba8(o);
+void YS__UNIT__Entry(void* o, u8 f) {
+    UnitHdr* h = YS__AREADATA__GetUnitData(o);
     if (!h) return;
     u8* p = h->data;
     for (s32 i = 0; i < h->n; i++) {
@@ -124,29 +124,29 @@ void func_00182a78(u32 v) {
     new YS::UNIT(0, v, 0);
 }
 
-void func_00182ab0(void) {
+void YS__UNIT__ReadRequest(void) {
     for (s32 i = 0; i < D_0034ed00; i++) D_01c60588[i].update();
 }
 
-void func_00182c60(void);
+void YS__UNIT__ExecTask(void);
 
 void YS__UNIT__ActivateAll(void) {
-    func_00102c18(1, 12000, func_00182c60);
+    func_00102c18(1, 12000, YS__UNIT__ExecTask);
     for (s32 i = 0; i < D_0034ed00; i++) {
         u32 off = i * 12;
         if (!(*(u32*)(off + (u8*)&D_01c60588[0].flags) & 2)) ((YS::UNIT*)(off + (u8*)D_01c60588))->activate();
     }
 }
 
-void func_00182bc0(s8* k) {
+void YS__UNIT__Activate(s8* k) {
     u32 key = k[0] | k[1] << 8 | k[2] << 16 | k[3] << 24;
     for (s32 i = 0; i < D_0034ed00; i++)
         if (D_01c60588[i].key == key) D_01c60588[i].activate();
 }
 
-void func_00182c60(void) {
+void YS__UNIT__ExecTask(void) {
     u8* n = 0;
-    while ((n = func_00186078(n)) != 0) {
+    while ((n = YS__BTLOBJ__Each(n)) != 0) {
         *(u32*)(n + 2728) |= 0x10000;
     }
     if (YS__OBJ__is_exist(D_0034ed04) && !(*(u32*)(D_0034ed04 + 2040) & 4)) {
@@ -162,7 +162,7 @@ void func_00182c60(void) {
         }
     }
     n = 0;
-    while ((n = func_00186078(n)) != 0) {
+    while ((n = YS__BTLOBJ__Each(n)) != 0) {
         if (*(u32*)(n + 2728) & 0x10000) {
             *(s32*)(n + 2728) = -1;
         }
@@ -195,7 +195,7 @@ u32 YS__UNIT__GetPathByID(u32 x) {
     return 0;
 }
 
-void func_00182f28(u8* p) { D_0034ed04 = p; }
+void YS__UNIT__SetPlayer(u8* p) { D_0034ed04 = p; }
 
 void YS__UNIT__InitMinigame(void) {
     for (s32 i = 0; i < D_0034ed00; i++) func_0019a308(D_01c60588[i].obj);

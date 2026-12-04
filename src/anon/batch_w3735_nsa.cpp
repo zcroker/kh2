@@ -46,7 +46,7 @@ struct FRes {
 };
 
 extern "C" {
-void func_00141988(FColl*, FTri*, FPoly*);
+void dk__OctCollFile__createPolygon(FColl*, FTri*, FPoly*);
 s32 func_00163828(FV*, FV*, FV*);
 
 // Collision triangle hit test: resolves a hit against triangle idx (or a height test when bit 0 is clear).

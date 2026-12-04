@@ -9,7 +9,7 @@ extern "C" {
 
 /* 0017cc30 */
 void func_00180c88(u8*, s32, f32);
-void cc30_17f488(u8*, s32, f32, f32) asm("_Z13func_0017f488iiff");
+void cc30_17f488(u8*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void cc30_push(u8*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 s32 cc30_is_exist(u8*, s32) asm("_ZN2YS6MOTION8is_existEi");
 void cc30_change_action(Cc30Obj*, u32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
@@ -39,7 +39,7 @@ Fe8Atk* fe8_get_partyattack(Fe8Party*, s32) asm("_ZN2YS5PARTY15get_partyattackEi
 bool fe8_is_combo_finish(Fe8Party*, s32) asm("_ZN2YS5PARTY15is_combo_finishEi");
 bool func_001a0920(Fe8Atk*, Fe8Party*);
 bool func_00177ab8(Fe8Party*, bool);
-void func_00177008(Fe8Party*, Fe8Atk*, s32);
+void YS__PARTY__partyattack(Fe8Party*, Fe8Atk*, s32);
 // 00178fe8: moved to src/yasui/libys/player.cpp
 
 }

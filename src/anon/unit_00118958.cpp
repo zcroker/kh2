@@ -111,10 +111,10 @@ s32 func_00118958(Who118998*) asm("func_00118958");
 void kn__Stitch__calc_move_target(Who118998*, s32) asm("kn__Stitch__calc_move_target");
 void func_001168c0(Who118998*) asm("func_001168c0");
 s32 func_00116d08(Who118998*) asm("func_00116d08");
-void func_0017f488(void*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, f32, f32, void*) asm("func_0017f5e0");
 void func_001a1a50(void*, s32) asm("func_001a1a50");
-void func_0016ac38(Model118998*, s32, s32, s32, Lead118998*) asm("func_0016ac38");
+void YS__OBJ__start_pax(Model118998*, s32, s32, s32, Lead118998*) asm("YS__OBJ__start_pax");
 void* kn__Stitch__startEffect(Who118998*, s32, Model118998*, s32, s32, s32, s32, s32) asm("kn__Stitch__startEffect");
 /*TARGET 00118998*/
 s32 func_00118998(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 check) asm("func_00118998");
@@ -169,10 +169,10 @@ s32 func_00118998(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 check
     case 2: {
         w->dir.zero();
         w->from = w->to;
-        func_0017f488((u8*)w->model + 320, 204, 0.0f, 0.0f);
+        YS__MOTION__start_2((u8*)w->model + 320, 204, 0.0f, 0.0f);
         func_0017f5e0((u8*)w->model + 320, 0, 0.0f, 0.0f, 0);
         func_001a1a50(lead->f1164, 0);
-        func_0016ac38(w->model, 10, 1, 0, lead);
+        YS__OBJ__start_pax(w->model, 10, 1, 0, lead);
         kn__Stitch__startEffect(w, 11, w->model, -1, 204, 0, 1, 0);
         w->state++;
         break;
@@ -320,10 +320,10 @@ s32 func_0010f8c0(Obj119000*) asm("func_0010f8c0");
 void kn__Stitch__set_target(Who119000*) asm("kn__Stitch__set_target");
 Obj119000* func_00111e38(s32) asm("_ZN2kn6Friend13getPartyCharaEi");
 void func_00117808(Who119000*, V119000*) asm("func_00117808");
-void func_0017f488(void*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 s32 YS__MOTION__capture(void*, Obj119000*, s32, f32) asm("YS__MOTION__capture");
-void func_0017f5f8(void*, s32, s32, f32, f32) asm("func_0017f5f8");
+void YS__MOTION__cont_push(void*, s32, s32, f32, f32) asm("YS__MOTION__cont_push");
 void YS__ENEMY__StopStartAll(s32) asm("YS__ENEMY__StopStartAll");
 void* kn__Stitch__startEffect(Who119000*, s32, Obj119000*, s32, s32, s32, s32, s32) asm("kn__Stitch__startEffect");
 void func_00117b20(Who119000*, void*) asm("func_00117b20");
@@ -351,10 +351,10 @@ s32 func_00119000(Who119000* w, void* e, void* t, s32* score, u8 check)
         kn__Stitch__set_target(w);
         Obj119000* pc = func_00111e38(0);
         func_00117808(w, &D_003a99d0);
-        func_0017f488((u8*)w->model + 320, 201, 0.0f, 0.0f);
+        YS__MOTION__start_2((u8*)w->model + 320, 201, 0.0f, 0.0f);
         func_0017f5e0((u8*)w->model + 320, 0, 0.0f, 0.0f, 0);
         YS__MOTION__capture((u8*)w->model + 320, pc, 257, 0.0f);
-        func_0017f5f8((u8*)pc + 320, 254, 0, 0.0f, 0.0f);
+        YS__MOTION__cont_push((u8*)pc + 320, 254, 0, 0.0f, 0.0f);
     }
     return 1;
 }
@@ -372,10 +372,10 @@ s32 func_00119108(Who119000* w, void* e, void* t, s32* score, u8 check)
     if (!func_0010f8c0(w->model)) {
         Obj119000* pc = func_00111e38(0);
         func_00117808(w, &D_003a99d0);
-        func_0017f488((u8*)w->model + 320, 205, 0.0f, 0.0f);
+        YS__MOTION__start_2((u8*)w->model + 320, 205, 0.0f, 0.0f);
         func_0017f5e0((u8*)w->model + 320, 0, 0.0f, 0.0f, 0);
         s32 r = YS__MOTION__capture((u8*)w->model + 320, pc, 255, 0.0f);
-        func_0017f5f8((u8*)pc + 320, 254, 0, 0.0f, 0.0f);
+        YS__MOTION__cont_push((u8*)pc + 320, 254, 0, 0.0f, 0.0f);
         kn__Stitch__startEffect(w, 3, 0, -1, 205, 0, 1, 0);
         func_00117b20(w, kn__Stitch__startEffect(w, 4, w->model, 19, 205, 0, 1, 0));
         func_00117b20(w, kn__Stitch__startEffect(w, 4, pc, 65, -r, 0, 1, 0));
@@ -396,7 +396,7 @@ s32 func_001192b0(Who119000* w, void* e, void* t, s32* score, u8 check)
             kn__Stitch__set_target(w);
             Obj119000* pc = func_00111e38(0);
             func_00117808(w, &D_003a99e0);
-            func_0017f488((u8*)w->model + 320, 242, 0.0f, 0.0f);
+            YS__MOTION__start_2((u8*)w->model + 320, 242, 0.0f, 0.0f);
             s32 r = YS__MOTION__capture((u8*)w->model + 320, pc, 256, 0.0f);
             kn__Stitch__startEffect(w, 12, 0, -1, 242, 0, 1, 0);
             func_00117b20(w, kn__Stitch__startEffect(w, 13, pc, 65, -r, 0, 1, 0));
@@ -413,7 +413,7 @@ void func_001193f0(Who119000* w)
     func_001143d8(w);
     Obj119000* pc = func_00111e38(0);
     func_00117808(w, &D_003a99d0);
-    func_0017f488((u8*)w->model + 320, 0, 0.0f, 0.0f);
+    YS__MOTION__start_2((u8*)w->model + 320, 0, 0.0f, 0.0f);
     YS__MOTION__capture((u8*)w->model + 320, pc, 254, 0.0f);
     func_00194648(pc, w->cam);
     u32 m = pc->f268 & 0x200;

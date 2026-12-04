@@ -5,7 +5,7 @@
 extern "C" {
 
 // 3x3 determinant of a row-major matrix.
-f32 func_0011bd70(f32* m);  // 0x0011bd70: definition moved into src/anon/unit_0011b3f8.cpp
+f32 kn__FMatrix__determinant33(f32* m);  // 0x0011bd70: definition moved into src/anon/unit_0011b3f8.cpp
 
 void func_001369d0(void);
 void func_001369f0(void);
@@ -37,7 +37,7 @@ void func_00167ad0(u8*, u32);
 extern u8 D_0034d3c0[];
 // 00167b08: moved to src/anon/unit_00167358.cpp
 
-void wtarget_0016d230(u32, u32, u32, u32) asm("_Z16wtarget_0016d230jjjj");
+void YS__VM__static_init(u32, u32, u32, u32) asm("_Z19YS__VM__static_initjjjj");
 extern u32 D_004f6288;
 extern u32 D_0032b91c;
 struct W2 { u32 a; u32 b; };
@@ -60,12 +60,12 @@ void formram_set_ability(FormRam* self, int id);  // 0x001891b8: definition move
 void func_001bff88(void);
 void func_001c2b70(void);
 void func_00102c18(s32, s32, void (*)(void));
-void func_0018d620(void);
+void YS__ATTACK__ExecTask(void);
 extern W2 D_01c60cd8;
 extern u8 D_01c60ce0;
 void YS__ATTACK__Init(void);  // 0x0018d738: definition moved into src/anon/unit_0018d050.cpp
 
-void wtarget_00191938(s32, u32, u32, u32) asm("_Z16wtarget_00191938jjjj");
+void YS__STATUS__Init(s32, u32, u32, u32) asm("_Z16YS__STATUS__Initjjjj");
 void func_001c1130(s32);  // copy_record_block_to_table
 void func_001c11a8(s32);
 extern s32 D_01c61958;
@@ -79,7 +79,7 @@ s32 func_00195700(void*);
 extern u8 D_0034f250;
 s32 func_0019ab30(s32* p);  // 0x0019ab30: definition moved into src/anon/unit_00199688.cpp
 
-s32 func_00181858(u32*);
+s32 YS__PROGRESS__CanRc(u32*);
 s32 func_0019d748(u32* p);  // 0x0019d748: definition moved into src/anon/unit_0019ba60.cpp
 
 void func_00239700(u32*);
@@ -160,7 +160,7 @@ void func_00102448(u32, s32);
 void func_002ba7c8(u32 a);  // 0x002ba7c8: definition moved into src/anon/unit_002b9ab8.cpp
 
 void func_002baa60(u8*);
-u32* func_00168b38(u32, s32, u32);  // entry_array_find_nth
+u32* bar_find_nth(u32, s32, u32);  // entry_array_find_nth
 void func_002baa08(u32, u32, s32, s32);
 void func_002be568(u8* p, u32 x);  // 0x002be568: definition moved into src/anon/unit_002be020.cpp
 

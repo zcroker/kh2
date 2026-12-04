@@ -45,7 +45,7 @@ void func_00144e50(V4n*, AabbN*, u32) asm("func_00144e50");
 void func_00141980(ObjN*, u8*) asm("func_00141980");
 void func_00141c18(ObjN*, s32, s32, s32, s32) asm("func_00141c18");
 void dk__OctCollFile__selectPolygon(ObjN*, s32, V4n*, u16*, s32) asm("dk__OctCollFile__selectPolygon");
-void func_00141988(ObjN*, u8*, TriN*) asm("func_00141988");
+void dk__OctCollFile__createPolygon(ObjN*, u8*, TriN*) asm("dk__OctCollFile__createPolygon");
 s32 func_00164d60(ObjN*, TriN*, V4n*, V4n*, V4n*, V4n*) asm("func_00164d60");
 f32 func_00164c70(ObjN*, const V4n&, const V4n&, const V4n&) asm("func_00164c70");
 
@@ -72,7 +72,7 @@ s32 dk__OctCollFile__getDanglePoint(ObjN* o, V4n& pos, AabbN* box, V4n* outA, V4
     p = o->m144 * p;
     for (s32 i = 0; i < r; i++) {
         u16 id = o->f60[i];
-        func_00141988(o, o->f12 + id * 16, &t);
+        dk__OctCollFile__createPolygon(o, o->f12 + id * 16, &t);
         if (func_00164d60(o, &t, &p, &q, &v[0], &v[1])) {
             SegN s2;
             s2.a = p;
@@ -278,7 +278,7 @@ static inline Vn81 vsub81n(const Vn81& a, const Vn81& b) {
 struct Ent165 { u32 id; u32 obj; u32 flags; };
 struct Me165 { Vn81 pos; Vn81 dir; u8 pad[16]; Vn81 tgt; u8 pad2[60]; u32 id; };
 Ent165* func_00165ef0(Ent165*) asm("func_00165ef0");
-s32 func_00142b70(u32) asm("func_00142b70");
+s32 dk__OctCollFile__isSmallMatrix(u32) asm("dk__OctCollFile__isSmallMatrix");
 s32 dk__OctCollFile__collisionSphere_2(u32, Me165*) asm("dk__OctCollFile__collisionSphere_2");
 s32 func_00165a10(Me165* m) asm("func_00165a10");
 s32 func_00165a10(Me165* m) {
@@ -288,7 +288,7 @@ s32 func_00165a10(Me165* m) {
         if (e->id == m->id) continue;
         u32 f = e->flags & 1;
         if (f) continue;
-        if (func_00142b70(e->obj)) continue;
+        if (dk__OctCollFile__isSmallMatrix(e->obj)) continue;
         if (!dk__OctCollFile__collisionSphere_2(e->obj, m)) continue;
         found = 1;
         m->dir = vsub81n(m->tgt, m->pos);
@@ -320,7 +320,7 @@ struct Hit165ad8 {
 };
 void func_0031b9e0(Hit165ad8*) asm("func_0031b9e0");
 Ent165ad8* func_00165ef0(Ent165ad8*) asm("func_00165ef0");
-s32 func_00142b70(void*) asm("func_00142b70");
+s32 dk__OctCollFile__isSmallMatrix(void*) asm("dk__OctCollFile__isSmallMatrix");
 s32 func_001424c0(void*, Hit165ad8*) asm("func_001424c0");
 s32 dk__ObjOcc__collisionDown(Hit165ad8* h, f32* minDist) asm("dk__ObjOcc__collisionDown");
 s32 dk__ObjOcc__collisionDown(Hit165ad8* h, f32* minDist)
@@ -335,7 +335,7 @@ s32 dk__ObjOcc__collisionDown(Hit165ad8* h, f32* minDist)
     u64 mask = (u64)1 << 32;
     while ((e = func_00165ef0(e)) != 0) {
         if (e->id == h->owner) continue;
-        if (func_00142b70(e->body)) continue;
+        if (dk__OctCollFile__isSmallMatrix(e->body)) continue;
         if (!func_001424c0(e->body, h)) continue;
         h->ent = e;
         if (!(*(u64*)&h->a & mask)) {

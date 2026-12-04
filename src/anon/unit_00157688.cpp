@@ -11,27 +11,27 @@ static f32 D_004f3588 __attribute__((aligned(4))) = Radians(4.5f);  // gauge tur
 
 // 157688 .. 1576d0: vtable entries that forward to the shared handlers with a message number
 namespace g0 {
-u32 func_001574f8(u32, u32, u32, u32) asm("func_001574f8");
-u32 func_001575c0(u32, u32, u32, u32) asm("func_001575c0");
+u32 dk__GAUGE_PLAYER__setDamage(u32, u32, u32, u32) asm("dk__GAUGE_PLAYER__setDamage");
+u32 dk__GAUGE_PLAYER__setCure(u32, u32, u32, u32) asm("dk__GAUGE_PLAYER__setCure");
 
 u32 func_00157688(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00157688");
 u32 func_00157688(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001574f8(a0, 0x00000087u, a2, a3);
+    return dk__GAUGE_PLAYER__setDamage(a0, 0x00000087u, a2, a3);
 }
 
-u32 func_001576a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001576a0");
-u32 func_001576a0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001574f8(a0, 0x00000086u, a2, a3);
+u32 dk__GAUGE_PLAYER__damageMiddle(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__GAUGE_PLAYER__damageMiddle");
+u32 dk__GAUGE_PLAYER__damageMiddle(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return dk__GAUGE_PLAYER__setDamage(a0, 0x00000086u, a2, a3);
 }
 
-u32 func_001576b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001576b8");
-u32 func_001576b8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001574f8(a0, 0x00000085u, a2, a3);
+u32 dk__GAUGE_PLAYER__damageLarge(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__GAUGE_PLAYER__damageLarge");
+u32 dk__GAUGE_PLAYER__damageLarge(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return dk__GAUGE_PLAYER__setDamage(a0, 0x00000085u, a2, a3);
 }
 
-u32 func_001576d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001576d0");
-u32 func_001576d0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001575c0(a0, a1, a2, a3);
+u32 dk__GAUGE_PLAYER__cure(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__GAUGE_PLAYER__cure");
+u32 dk__GAUGE_PLAYER__cure(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return dk__GAUGE_PLAYER__setCure(a0, a1, a2, a3);
 }
 }  // namespace g0
 
@@ -60,8 +60,8 @@ u32 func_00166cf0(u32) asm("func_00166cf0");
 u32 func_001396c0(u32) asm("func_001396c0");
 void dk__GAUGE_PLAYER__setFace(u32) asm("dk__GAUGE_PLAYER__setFace");
 
-void func_00157758(u32 a0) asm("func_00157758");
-void func_00157758(u32 a0) {
+void dk__GAUGE_PARTY__updateAction(u32 a0) asm("dk__GAUGE_PARTY__updateAction");
+void dk__GAUGE_PARTY__updateAction(u32 a0) {
     u32 s0 = a0;
     u32 p = *(u32*)(a0 + 52);
     if (p == 0) {
@@ -138,24 +138,24 @@ void func_00157880(u32 a0) {
 
 // 1578d8
 namespace g3 {
-s32 func_0013c7d0(void) asm("func_0013c7d0");
+s32 dk__COMMAND_DRAW__isCommandSkip(void) asm("dk__COMMAND_DRAW__isCommandSkip");
 s32 func_00155d58(u8*, s32) asm("func_00155d58");  // table_word_indexed_by_3
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8*) asm("dk__GAUGE_PLAYER__getDriveLoopSqNum");
 s32 func_00155fc0(u8*) asm("func_00155fc0");
-void func_00157aa0(u8*) asm("func_00157aa0");
+void dk__GAUGE_PLAYER__skip(u8*) asm("dk__GAUGE_PLAYER__skip");
 u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 
-void func_001578d8(u8* p) asm("func_001578d8");
-void func_001578d8(u8* p)
+void dk__GAUGE_PLAYER__skip_2(u8* p) asm("dk__GAUGE_PLAYER__skip_2");
+void dk__GAUGE_PLAYER__skip_2(u8* p)
 {
     if (p[32]) return;
-    if (func_0013c7d0()) {
+    if (dk__COMMAND_DRAW__isCommandSkip()) {
         u8* s = p + 12060;
         func_00138c10(p + 6704, func_00155d58(p, 0));
         func_00138c10(p + 11648, dk__GAUGE_PLAYER__getDriveLoopSqNum(p));
         if (u_call4_00139d78(s)) func_00138c10(s, func_00155fc0(p));
-        func_00157aa0(p);
+        dk__GAUGE_PLAYER__skip(p);
         p[32] = 1;
     } else if (p[12052]) {
         p[32] = 1;
@@ -174,8 +174,8 @@ struct P {
 };
 void func_00138c10(u8*, s32) asm("func_00138c10");
 
-void func_00157990(P* p) asm("func_00157990");
-void func_00157990(P* p)
+void dk__GAUGE_PLAYER__checkHPold(P* p) asm("dk__GAUGE_PLAYER__checkHPold");
+void dk__GAUGE_PLAYER__checkHPold(P* p)
 {
   s32 b = *p->x34[0x48c / 4];
   int new_var;
@@ -201,9 +201,9 @@ void func_00157990(P* p)
 
 // 157a00
 namespace g5 {
-void func_00157990(u32) asm("func_00157990");
-void func_001558b8(u32, u32, u32) asm("func_001558b8");  // entry592_process
-void func_001559e8(u32, u32, u32) asm("func_001559e8");
+void dk__GAUGE_PLAYER__checkHPold(u32) asm("dk__GAUGE_PLAYER__checkHPold");
+void dk__GAUGE_PLAYER__createCircle(u32, u32, u32) asm("dk__GAUGE_PLAYER__createCircle");  // entry592_process
+void dk__GAUGE_PLAYER__createBar(u32, u32, u32) asm("dk__GAUGE_PLAYER__createBar");
 
 void func_00157a00(u32 a0) asm("func_00157a00");
 void func_00157a00(u32 a0) {
@@ -212,17 +212,17 @@ void func_00157a00(u32 a0) {
     u32 s2;
     u32 p;
 
-    func_00157990(s0);
+    dk__GAUGE_PLAYER__checkHPold(s0);
     p = *(u32*)(*(u32*)(s0 + 52) + 1164);
     s1 = *(u32*)(p + 4);
     s2 = *(u32*)(p + 0);
 
-    func_001558b8(s0, s1, 1);  // entry592_process
-    func_001559e8(s0, s1, 4);
-    func_001558b8(s0, *(u32*)(s0 + 36), 2);  // entry592_process
-    func_001559e8(s0, *(u32*)(s0 + 36), 5);
-    func_001558b8(s0, s2, 3);  // entry592_process
-    return func_001559e8(s0, s2, 6);
+    dk__GAUGE_PLAYER__createCircle(s0, s1, 1);  // entry592_process
+    dk__GAUGE_PLAYER__createBar(s0, s1, 4);
+    dk__GAUGE_PLAYER__createCircle(s0, *(u32*)(s0 + 36), 2);  // entry592_process
+    dk__GAUGE_PLAYER__createBar(s0, *(u32*)(s0 + 36), 5);
+    dk__GAUGE_PLAYER__createCircle(s0, s2, 3);  // entry592_process
+    return dk__GAUGE_PLAYER__createBar(s0, s2, 6);
 }
 }  // namespace g5
 
@@ -231,8 +231,8 @@ namespace g6 {
 s32 YS__SHEET__is_mpdrive(void*) asm("_Z21YS__SHEET__is_mpdrivejjjj");
 void func_00138c10(void*, s32) asm("func_00138c10");
 
-void func_00157aa0(u8* p) asm("func_00157aa0");
-void func_00157aa0(u8* p) {
+void dk__GAUGE_PLAYER__skip(u8* p) asm("dk__GAUGE_PLAYER__skip");
+void dk__GAUGE_PLAYER__skip(u8* p) {
     if (!YS__SHEET__is_mpdrive(*(void**)(*(u8**)(p + 52) + 1164))) func_00138c10(p + 10000, 117);
     else func_00138c10(p + 10000, 111);
 }
@@ -253,8 +253,8 @@ void func_00155ab0(u8*, u32, u32) asm("func_00155ab0");
 void func_00155b58(u8*, u32, f32) asm("func_00155b58");
 void func_001395a8(u8*) asm("func_001395a8");
 
-void func_00157ae0(u8* o) asm("func_00157ae0");
-void func_00157ae0(u8* o) {
+void dk__GAUGE_PLAYER__updateMP(u8* o) asm("dk__GAUGE_PLAYER__updateMP");
+void dk__GAUGE_PLAYER__updateMP(u8* o) {
     if (YS__SHEET__is_mpdrive((*(Wk**)(o + 52))->cfg) == 0) {
         Cfg* c;
         u32 b;
@@ -319,8 +319,8 @@ void dk__Sprite__create(Sub4*, s32, u32, u32, s32, u32) asm("dk__Sprite__create"
 void func_001396b0(Sub4*) asm("func_001396b0");
 void func_0031a260(Sub4*, s32) asm("func_0031a260");
 
-void func_00157c88(u8* p) asm("func_00157c88");
-void func_00157c88(u8* p)
+void dk__GAUGE_PLAYER__updateDrive(u8* p) asm("dk__GAUGE_PLAYER__updateDrive");
+void dk__GAUGE_PLAYER__updateDrive(u8* p)
 {
     func_00156408(p);
     if (func_00156010(p)) return;
@@ -382,42 +382,42 @@ void func_00157c88(u8* p)
 // 157f08: GAUGE_PLAYER update
 namespace g9 {
 void func_00158300(void*) asm("func_00158300");
-void func_00157758(void*) asm("func_00157758");
+void dk__GAUGE_PARTY__updateAction(void*) asm("dk__GAUGE_PARTY__updateAction");
 void func_001577c8(void*) asm("func_001577c8");
-void func_001578d8(void*) asm("func_001578d8");
+void dk__GAUGE_PLAYER__skip_2(void*) asm("dk__GAUGE_PLAYER__skip_2");
 void func_00157a00(void*) asm("func_00157a00");
-void func_00157ae0(void*) asm("func_00157ae0");
+void dk__GAUGE_PLAYER__updateMP(void*) asm("dk__GAUGE_PLAYER__updateMP");
 s32 func_00157100(void*) asm("func_00157100");
-void func_001571c0(void*) asm("func_001571c0");
+void dk__GAUGE_PLAYER__summonStart(void*) asm("dk__GAUGE_PLAYER__summonStart");
 s32 func_00157130(void*) asm("func_00157130");
 void func_001574d8(void*) asm("func_001574d8");
-void func_00156d20(void*) asm("func_00156d20");
+void dk__GAUGE_PLAYER__returnNormal(void*) asm("dk__GAUGE_PLAYER__returnNormal");
 s32 func_001570a0(void*) asm("func_001570a0");
 void func_00157068(void*) asm("func_00157068");
 s32 func_001570d0(void*) asm("func_001570d0");
-void func_00157c88(void*) asm("func_00157c88");
+void dk__GAUGE_PLAYER__updateDrive(void*) asm("dk__GAUGE_PLAYER__updateDrive");
 
 void func_00157f08(u8* p) asm("func_00157f08");
 void func_00157f08(u8* p) {
     func_00158300(p);
-    func_00157758(p);
+    dk__GAUGE_PARTY__updateAction(p);
     func_001577c8(p);
     if (*(u32*)(p + 52) == 0) return;
     if (*(u32*)(p + 12) & 0x100) return;
-    func_001578d8(p);
+    dk__GAUGE_PLAYER__skip_2(p);
     func_00157a00(p);
-    func_00157ae0(p);
+    dk__GAUGE_PLAYER__updateMP(p);
     if (func_00157100(p)) {
-        func_001571c0(p);
+        dk__GAUGE_PLAYER__summonStart(p);
     } else if (func_00157130(p)) {
         func_001574d8(p);
-        func_00156d20(p);
+        dk__GAUGE_PLAYER__returnNormal(p);
     } else if (func_001570a0(p)) {
         func_00157068(p);
     } else if (func_001570d0(p)) {
-        func_00156d20(p);
+        dk__GAUGE_PLAYER__returnNormal(p);
     } else {
-        func_00157c88(p);
+        dk__GAUGE_PLAYER__updateDrive(p);
     }
     *(u32*)(p + 15600) = *(*(u8**)(*(u8**)(p + 52) + 1164) + 431);
 }

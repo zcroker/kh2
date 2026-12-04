@@ -25,7 +25,7 @@ u32 func_001ae1e0(const char*);
 u32 func_001adf00(const char*, void*);
 u32 func_001ae0a0(const char*, void*, u32, u32);
 u32 func_001ae4b8(void);
-void func_00168be8(void*);
+void bar_relocate(void*);
 void func_002fde18(void*, s32, u32);  // memset
 void func_01f1801c(void);
 void func_0014d358(void*, u32, void (*)(void), u32);
@@ -112,7 +112,7 @@ namespace YS {
 
 u32 FILE::ReadBar(const char* name, void* buf) {
     u32 r = func_001682b8(name, buf);
-    if (r) func_00168be8(buf);
+    if (r) bar_relocate(buf);
     return r;
 }
 
@@ -182,7 +182,7 @@ void func_00168678(TASK*) {
                 if (p->cb) p->cb(p->buf, p->size, p->arg);
                 break;
             case 1:
-                if (p->size) func_00168be8(p->buf);
+                if (p->size) bar_relocate(p->buf);
                 else p->buf = 0;
                 if (p->cb) p->cb(p->buf, p->size, p->arg);
                 break;

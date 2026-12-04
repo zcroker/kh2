@@ -84,11 +84,11 @@ void func_001399c0(void* owner);  // 0x001399c0: definition moved into src/anon/
 
 void func_0015a850(void);
 void dk__Layout__exit(void);
-void func_0014f148(void);
-void func_0014f220(void);
-void func_0014f1e0(void);
-void func_0014f288(void);
-void func_0015edb8(void);
+void dk__LAYER_ETC__finalizer(void);
+void dk__LAYER_MISSION__finalizer(void);
+void dk__LAYER_MAP__finalizer(void);
+void dk__LAYER_COMMON__finalizer(void);
+void dk__Map__destroy(void);
 void func_00165968(void);
 void func_00149bd0(void*);
 void func_00149de0(void*);
@@ -104,7 +104,7 @@ void func_00166808(u8* p, u8 k, u16 a, u32 b, u16 c, u16 d, s16 x, s16 y);  // 0
 void func_00153540(f32* v, u8 r, u8 g, u8 b, u8 a);  // 0x00153540: definition moved into src/anon/unit_00153158.cpp
 
 f32 func_00166d38(void*);
-f32 func_00166d10(void*, u32);
+f32 int_div_float(void*, u32);
 void func_00154cd0(void*, s32, f32);
 struct In155658 { u8 pad[4]; u32 f4; };
 struct Ob155658 { u8 pad[1164]; In155658* f1164; };
@@ -120,13 +120,13 @@ static inline void qcopy(void* d, const void* s) {
 
 // Finds the next entry, optionally with a matching id (-1 = any).
 u8* func_0016bba8(void*, void*, u8*);
-u8* func_0016bc20(void* a, void* b, s32 id);  // 0x0016bc20: definition moved into src/anon/unit_00169f98.cpp
+u8* YS__OBJ__search_collision(void* a, void* b, s32 id);  // 0x0016bc20: definition moved into src/anon/unit_00169f98.cpp
 
 void func_003058a0(s32);
-void func_001707d8(void);
+void YS__CACHE_BUFF__flush_all(void);
 void func_0014d430(void);
 extern volatile u8 D_0034dcac;
-void func_0016f9e8(void);  // 0x0016f9e8: definition moved into src/anon/unit_0016e8f8.cpp
+void YS__CACHE_BUFF__thread(void);  // 0x0016f9e8: definition moved into src/anon/unit_0016e8f8.cpp
 
 void func_00180c38(void*);
 void func_00180ef0(void*);
@@ -134,7 +134,7 @@ typedef void (*Fn1)(void*);
 // 00180ce0: moved to src/anon/unit_00180408.cpp
 
 void* func_0018c8b8(void);
-void func_0018c960(void*, u32, u32, u32, u32);
+void YS__DAMAGE__set(void*, u32, u32, u32, u32);
 // 0018c8f0: moved to src/yasui/libys/damage.cpp
 
 struct Pair192320 { u32 a; u32 b; };
@@ -143,7 +143,7 @@ extern u32 D_0033caf4;
 extern const char D_0036cda0[];
 void func_002fee78(char*, const char*, u32);
 u32 YS__DATABUFF__ReadBar(const char*);
-void func_00191f78(s32, u32);
+void YS__MESSAGE__Set(s32, u32);
 // 00192320: moved to src/yasui/libys/message.cpp
 
 struct S1964d8 { u8 a, b, c; u16 d, e, f; };
@@ -163,7 +163,7 @@ void func_001d2930(void* a, s32 n);  // 0x001d2930: definition moved into src/an
 
 extern const char D_0036e598[];
 extern u32 D_0035276c;
-u8* func_00168b88(u32, s32, u32, s32);  // find_entry16_by_half_word
+u8* bar_find_named(u32, s32, u32, s32);  // find_entry16_by_half_word
 void func_001c10b8(u32);
 void YS__MISSION_TABLE__Init(void);  // 0x001d53e8: definition moved into src/anon/unit_001d4f40.cpp
 
@@ -189,7 +189,7 @@ s32 func_00234460(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);  // 0x00234460: def
 
 s32 func_002344c0(u32 a, u32 b, u32 c, u32 d, u32 e);  // 0x002344c0: definition moved into src/anon/unit_002335e8.cpp
 
-u32 func_00168aa0(u32, s32);
+u32 bar_count_type(u32, s32);
 void LeadDataSetText(u8* p, u32 id);  // 0x0023fa08: definition moved into src/anon/unit_0023f5b8.cpp
 
 u8* func_00257770(void);

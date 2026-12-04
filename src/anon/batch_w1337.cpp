@@ -78,8 +78,8 @@ void func_002d5f48(u8* self);  // 0x002d5f48: definition moved into src/anon/uni
 
 
 s32 dk__Octree__intersectLine(Seg1337*, Hit1337*, u16*, s32*, s32);
-void func_0018ddc0(Obj1337*, u16, Hit1337*, s32*);
+void YS__ATTACK__hit_bg(Obj1337*, u16, Hit1337*, s32*);
 
-s32 func_0018dc28(Obj1337* self, const QV1337* from, const QV1337* to);  // 0x0018dc28: definition moved into src/anon/unit_0018d050.cpp
+s32 YS__ATTACK__check_bg_hit(Obj1337* self, const QV1337* from, const QV1337* to);  // 0x0018dc28: definition moved into src/anon/unit_0018d050.cpp
 
 }

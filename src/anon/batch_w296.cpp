@@ -7,7 +7,7 @@ s32 func_001bffd8(void);
 s32 func_001c0090(void);
 u8* func_0019fe90(s32, s32);
 void func_001c0150(void*, s32);  // obj_init_fields_1c0150
-void func_0018e0d8(void*, u32);
+void YS__ATTACK__set_team(void*, u32);
 s32 YS__LIMIT__GetPax(void);
 
 struct W296Obj {

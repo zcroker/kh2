@@ -3,19 +3,19 @@
 typedef void (*VFn)(void*);
 
 extern "C" {
-void func_00167ea8(void);
+void pad_lock_all(void);
 void func_00169308(void);
 void kn__GSEnv__GSEnv(void);
 void func_00149db8(void);
-void func_00102688(u32, s32, s32);
+void TASK_MANAGER__killTasks(u32, s32, s32);
 void func_00169350(void);
 void func_00149ec0(void*);
 void func_001de910(void);
-void func_0013a958(void*);
+void dk__Monochrome__exit(void*);
 void func_00181ba0(void);
 void func_001053c0(void);
 s32 func_002fea18(void);
-void func_00132270(void*);  // obj_ctor_347c00
+void kn__AnimationWork__ctor(void*);  // obj_ctor_347c00
 void func_00108398(void*);  // clear_quads_set_flags
 void dk__INFO_BASE__update(void*);
 s32 func_00139538(void*);
@@ -31,7 +31,7 @@ void func_001447e0(void*, void*, void*);
 void func_00167658(void*, s32);
 s32 func_00141080(u32);
 s32 YS__OBJ__can_control(u32);  // vtable_call_slot64_flags
-void func_001835a0(u32, f32);
+void YS__OBJ__add_rot(u32, f32);
 void YS__PARTY___OVR_post_exec(u32);
 void func_0016d110(void);
 u32 YS__VM__exec(u32, s32);
@@ -42,7 +42,7 @@ void func_001ac728(u32);
 void YS__CURSOR__exec(void*);
 void YS__OBJ__DetachAll(void);
 void func_001b5400(void);
-void func_00102750(u32);
+void TASK_MANAGER__destroy(u32);
 void func_0013b320(void*);
 s32 func_001d3c78(void*);
 void func_002fde18(void*, s32, s32);
@@ -126,9 +126,9 @@ void kn__TEXAnmWork__TEXAnmWork(u8* p);  // 0x001324b8: definition moved into sr
 
 struct WNode { u16 h0; u16 h2; u32 w4; u32 w8; u32 tag; u64 idx : 15; u64 rest : 49; };
 struct WCtx { u8 pad[24]; WNode* cur; u32 pad28; union { WNode* top; u16 h; }; };
-void wtarget_00133ae8(u32, u32, u32, u32) asm("_Z16wtarget_00133ae8jjjj");
+void kn__Vif1PacketBuffer__closeGsRegisterPacket(u32, u32, u32, u32) asm("_Z43kn__Vif1PacketBuffer__closeGsRegisterPacketjjjj");
 // Closes the current DMA packet: stores its qword count and an end tag.
-void wtarget_00133ae8(u32 a0, u32 a1, u32, u32);  // 0x00133ae8: definition moved into src/anon/unit_00131418.cpp
+void kn__Vif1PacketBuffer__closeGsRegisterPacket(u32 a0, u32 a1, u32, u32);  // 0x00133ae8: definition moved into src/anon/unit_00131418.cpp
 
 void func_0014fba0(void);  // 0x0014fba0: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -149,7 +149,7 @@ void func_00161770(u8* p);  // 0x00161770: definition moved into src/anon/unit_0
 struct E16 { u16 id; u16 pad; u32 w[3]; };
 struct H16 { u32 f0; s32 count; u32 pad[2]; E16 e[1]; };
 // Returns the n-th entry with the given id (id -1 matches any).
-E16* func_00168b38(H16* h, s32 id, s32 n);  // 0x00168b38: definition moved into src/anon/unit_00168aa0.cpp
+E16* bar_find_nth(H16* h, s32 id, s32 n);  // 0x00168b38: definition moved into src/anon/unit_00168aa0.cpp
 
 // 001789b8: moved to src/yasui/libys/player.cpp
 

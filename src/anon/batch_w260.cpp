@@ -61,9 +61,9 @@ f32 cosf(f32);
 W260V YS__OBJ__get_dir(int);
 W260V YS__MATH__VectorRotY(const W260V&, f32);
 
-int func_0018e698(W260Ctl* c, W260Tgt** t);  // 0x0018e698: definition moved into src/anon/unit_0018d050.cpp
+int YS__ATTACK_WORK__is_reflect_range(W260Ctl* c, W260Tgt** t);  // 0x0018e698: definition moved into src/anon/unit_0018d050.cpp
 
-W260Q func_00190388(W260Tg*);  // vec4_from_arg
+W260Q YS__TARGET__get_pos(W260Tg*);  // vec4_from_arg
 int func_0016bba8(u8*, int, int);
 void YS__COLLISION__set(W260Col*, u8*, int);
 

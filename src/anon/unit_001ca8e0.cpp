@@ -151,7 +151,7 @@ s32 func_001cab08(void* p) {
 
 // ---- 001cab28 from src/anon/batch_w2023_nsa.cpp
 namespace n001cab28 {
-void func_0011b6a8(void*) asm("_Z13func_0011b6a8Pv");
+void fmatrix_set_identity(void*) asm("_Z20fmatrix_set_identityPv");
 struct W2023V {
     f32 x, y, z, w;
     W2023V() {}
@@ -234,7 +234,7 @@ s32 YS__PRIZEEFFECT_PO__phase_get(W2023Ob* o)
     f32 one = 1.0f;
     v.w = one;
     W2023M m;
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     if (o->dir) W2023_rotateY(&m, func_001cbf50(D_00351fe0 * (one - t)));
     else W2023_rotateY(&m, func_001cbf50(-D_00351fe0 * (one - t)));
     m = W2023Mul(*pl->vt[40](pl), m);
@@ -338,7 +338,7 @@ extern f32 D_00351fd8 asm("D_00351fd8");
 extern f32 D_00351fe0 asm("D_00351fe0");
 Pl1567* func_002d1260(void) asm("func_002d1260");
 s32 YS__OBJ__is_exist(Pl1567*) asm("YS__OBJ__is_exist");
-void func_0011b6a8(QM1567b*) asm("func_0011b6a8");
+void fmatrix_set_identity(QM1567b*) asm("fmatrix_set_identity");
 void func_0011b768(QM1567b*, f32) asm("func_0011b768");
 f32 func_001cbf50(f32) asm("func_001cbf50");
 s32 uc1567(u8* o, u32, u32, u32) asm("_Z39YS__PRIZEEFFECT_PO__phase_get_po06_falljjjj");
@@ -351,7 +351,7 @@ s32 uc1567(u8* o, u32, u32, u32) {
     v.scale(*(f32*)(o + 0x9c) * t);
     v.w = 1.0f;
     QM1567b m;
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     func_0011b768(&m, func_001cbf50(D_00351fe0 * (1.0f - t)));
     m.r[3] = *(QV1567b*)(pl->vt->get(pl) + 0x30);
     *(QV1567b*)o = m * v;
@@ -986,7 +986,7 @@ extern s32 D_00351fe4 asm("D_00351fe4");
 extern s32 D_00361f60 asm("D_00361f60");
 extern QWord D_0036e180[] asm("D_0036e180");
 void D_001cab08(void) asm("D_001cab08");
-void func_0011b6a8(Mtx*) asm("func_0011b6a8");
+void fmatrix_set_identity(Mtx*) asm("fmatrix_set_identity");
 void func_0011b7b0(Mtx*, void*) asm("func_0011b7b0");
 f32 func_001ca8e0(s32) asm("func_001ca8e0");
 Obj* func_001cbc50(s32, QWord*, QWord*, s32) asm("func_001cbc50");
@@ -999,7 +999,7 @@ Obj* func_001cbcf0(QWord* p, void* rot, s32 i) {
                                                                        
         register s32 k asm("$17");
         asm("" : "=r"(k));
-        func_0011b6a8(&m);
+        fmatrix_set_identity(&m);
         func_0011b7b0(&m, rot);
         QWord t;
         QWord v;

@@ -44,14 +44,14 @@ struct W1621CtlVt { void* f0; void* f4; void (*set)(W1621Ctl*, u8*, W1621V4*); }
 struct W1621Ctl { W1621CtlVt* vt; };
 struct W1621Pl { u8 pad0[0xc]; W1621Ctl* ctl; u8 pad10[0x9f4 - 0x10]; W1621Rec20 rec; };
 extern u8* D_00352130;
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
 u32 func_00112ab8(s32, W1621Rec20*);
 W1621V4 YS__OBJ__get_dir(u8*);
 f32 func_0016c4e8(u8*);
 f32 func_001773b8(u8*, W1621Rec20*, W1621V4*);
-void func_00177a28(u8*);
-f32 func_0017d130(f32);
+void YS__PARTY__reset_combo(u8*);
+f32 YS__MATH__JumpHeightToUpTime(f32);
 s32 func_00190140(W1621Rec20*);
 s32 func_0019c090(u8*);
 

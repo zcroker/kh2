@@ -51,12 +51,12 @@ void operator delete[](void*) asm("func_00106450");
 
 extern "C" {
 
-void wtarget_0011c828(u8* o, u32 a1, u32, u32) asm("_Z16wtarget_0011c828jjjj");
+void kn__ModelObj__setStealth(u8* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__setStealthjjjj");
 void wtarget_00160de0(u32 id, u32, u32, u32) asm("_Z16wtarget_00160de0jjjj");
-u8* ctarget_001947c0(s32 a, s32 b, u32, u32) asm("_Z16ctarget_001947c0jjjj");
+u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) asm("_Z17YS__AREAINFO__Getjjjj");
 void wtarget_001e0750(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001e0750jjjj");
 void ctarget_0028e350(u8* p, u32, u32, u32) asm("_Z16ctarget_0028e350jjjj");
-void func_001397d8_i(s32 id) asm("_Z13func_001397d8i");
+void func_001397d8_i(s32 id) asm("_Z21dk__Obj2D__leaveGroupi");
 f32 FixRadian46(f32 x) asm("_ZN2YS4MATH9FixRadianEf");
 void Activate46(char*) asm("_ZN2YS4UNIT8ActivateEPc");
 
@@ -69,12 +69,12 @@ VObj* func_00102c80(void);
 // ---- 0011c828
 struct VObj11c { void (**vt)(VObj11c*, u32, u32); };
 s32 func_0011f078(VObj11c*, u32);
-void wtarget_0011c828(u8* o, u32 a1, u32, u32);  // 0x0011c828: definition moved into src/anon/unit_0011c128.cpp
+void kn__ModelObj__setStealth(u8* o, u32 a1, u32, u32);  // 0x0011c828: definition moved into src/anon/unit_0011c128.cpp
 
 // ---- 00132ec0
 u8* func_00132c68(u8*, u32);
-s32 func_001325c8(u8*, u32, u32);
-void func_00132ec0(u8* p, u32 id);  // 0x00132ec0: definition moved into src/anon/unit_00131418.cpp
+s32 kn__TEXAnmWork__getSequenceNo(u8*, u32, u32);
+void kn__TEXAnmWork__setDefaultSequence(u8* p, u32 id);  // 0x00132ec0: definition moved into src/anon/unit_00131418.cpp
 
 // ---- 001367e0
 void YS__FILE__ReadBack(u32, u32, u32, u32);
@@ -104,13 +104,13 @@ void dk__LockOn__change(O13e* p);  // 0x0013e5a8: definition moved into src/anon
 // ---- 00143a48
 extern u32 D_00348804;
 void func_00141c18(u32, u32, u32, u32, u32);
-void func_00141ff0(u32, u32, u32, void*, u32);
-void func_00143a48(u32 a, u32 b, u32 c);  // 0x00143a48: definition moved into src/anon/unit_00142c90.cpp
+void dk__OctCollFile__intersectLine(u32, u32, u32, void*, u32);
+void dk__Octree__intersectFootPrint(u32 a, u32 b, u32 c);  // 0x00143a48: definition moved into src/anon/unit_00142c90.cpp
 
-// ---- 00160de0: run func_00160d28 on every listed node with this id
+// ---- 00160de0: run dk__BgObj__hide on every listed node with this id
 struct Node160 { u8 pad[128]; Node160* next; u8 pad2[292]; u32 id; };
 extern Node160* D_004f3b38;
-void func_00160d28(Node160*);
+void dk__BgObj__hide(Node160*);
 static inline Node160* Next160(Node160* n) {
     if (!n) return D_004f3b38;
     return n->next;
@@ -153,7 +153,7 @@ struct E194 { u16 n; u16 off; };
 struct T194 { u32 pad; s32 n; E194 e[1]; };
 extern u8 D_0032bae0;
 extern T194* D_01c61af0;
-u8* ctarget_001947c0(s32 a, s32 b, u32, u32);  // 0x001947c0: definition moved into src/anon/unit_00194790.cpp
+u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32);  // 0x001947c0: definition moved into src/anon/unit_00194790.cpp
 
 // ---- 0019eb60: activate every unit whose bit is set
 extern u64 D_0034ecc8;
@@ -178,9 +178,9 @@ void* func_001050d8(u32);
 // 001b2380: moved to src/anon/unit_001b1d20.cpp
 
 // ---- 001b27f0
-Vc func_0017c030(u8*, u32*, u8);
+Vc YS__ACTION_IDLE__Jump(u8*, u32*, u8);
 void func_001b6dd0(u8*, Vc);
-void func_0017f488(u8*, u32, f32, f32);
+void YS__MOTION__start_2(u8*, u32, f32, f32);
 void YS__ACTION_CARPET__party_jump(u32, u8* p, u8 f);  // 0x001b27f0: definition moved into src/anon/unit_001b2780.cpp
 
 // ---- 001cd4c0
@@ -218,7 +218,7 @@ void func_002256c8(u8* p, u32 b);  // 0x002256c8: definition moved into src/anon
 // ---- 0022d1d8
 s32 sa__EVENT__checkStart(s32);
 u32 func_00227ca8(u8*);
-void func_0015c958(u32, u32, u32, u32, u32, u32);
+void dk__MapColor__setFog(u32, u32, u32, u32, u32, u32);
 void func_0022d1d8(u8* p);  // 0022d1d8: moved to src/sasa/event_layout.cpp (linked unit)
 
 // ---- 0022e0a8
@@ -270,9 +270,9 @@ s32 Tz__JmDic__GetCur2World(s32 n);  // 0x0029c9d8: definition moved into src/an
 s32 Tz__JmSynthe__isEnableMaterial(void);  // 0x002a74c0: definition moved into src/anon/unit_002a7308.cpp
 
 // ---- 002c6420
-u8* func_00106a60(u32);  // buffer_get_by_index
+u8* kn__getCamera(u32);  // buffer_get_by_index
 void kn__Camera__getPosition(u8*, u8*);  // vec_copy_at80_if_diff
-void func_00107478(u8*, u8*);  // vec_copy_at96_if_diff
+void kn__Camera__getReference(u8*, u8*);  // vec_copy_at96_if_diff
 u8* kn__getProjection(u32);  // buffer_get_256
 f32 func_00106f30(u8*, u32);
 // 002c6420: moved to src/anon/unit_002c6420.cpp (linked unit)

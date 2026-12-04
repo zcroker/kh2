@@ -63,7 +63,7 @@ extern W1636V4 D_01e2be00;
 s32 YS__OBJ__is_exist(void*);
 W1636V4* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
 W1636Flags* func_001b6d70(s32);  // table_entry_ptr_b
-void* func_0016b740(s32);
+void* YS__OBJ__SearchByEntry(s32);
 f32 sinf(f32);
 s32 worldmap__Camera__update(W1636Cam*);
 

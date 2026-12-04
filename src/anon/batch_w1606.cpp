@@ -12,7 +12,7 @@ using namespace w1606_27eb10;
 extern "C" {
 s32 func_00281100(s32);
 Obj* func_00281180(s32, s32);
-void func_00192cc0(char*, const char*, ...);
+void YS__MESSAGE__Sprintf(char*, const char*, ...);
 void YI__SEQUENCE__SetScaleX(f32, u8*);
 extern s32 D_0035f010;
 extern Ent* D_0035f248;

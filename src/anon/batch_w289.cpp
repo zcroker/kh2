@@ -63,7 +63,7 @@ void func_00259570(u32, char*, s32, s32);
 s32 func_002595e0(void);
 void func_002595e8(char*, u32);
 u32 func_00192048(u32);
-void func_00192cc0(char*, char*);
+void YS__MESSAGE__Sprintf(char*, char*);
 u32 func_00259618(u32, char*, s32);
 void func_00192b30(u32);
 void func_00282940(GObj* obj, s32 start, s32 n);  // 0x00282940: definition moved into src/anon/unit_00282620.cpp
@@ -114,7 +114,7 @@ extern "C" {
 extern f32 D_01d498c4;
 extern f32 D_00349e10;
 s32 YS__OBJ__is_exist(u32);
-void func_0011b6a8(QMat*);
+void fmatrix_set_identity(QMat*);
 QMat* func_0011b720(QMat*, f32);
 QWord func_0016be98(u32);
 // 001c7540: moved to src/anon/unit_001c7148.cpp (linked unit)

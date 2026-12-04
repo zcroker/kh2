@@ -45,14 +45,14 @@ extern u8* D_0034e948;
 
 s32 func_0019a1a0(W1809O19a1* o, s32 a1);  // 0x0019a1a0: definition moved into src/anon/unit_00199688.cpp
 
-void func_0017f488(void*, s32, f32, f32);
+void YS__MOTION__start_2(void*, s32, f32, f32);
 void func_0017f5e0(void*, s32, s32, f32, f32);
 void func_0016aef0(W1809O76*, W1809V4*);
 
 // 00176970: moved to src/yasui/libys/party.cpp
 extern W1809Heap* D_004f6288;
-void* func_0016d1a0(s32);
-void* func_0016d1d8(void*);
+void* vm_refcount_alloc(s32);
+void* vm_refcount_retain(void*);
 
 // 0016c808: moved to src/anon/unit_0016c770.cpp
 
@@ -60,7 +60,7 @@ void* func_0016d1d8(void*);
 
 extern s32 D_00361f60;
 s32 func_001c0cd8(void*);
-W1809R2d5* func_0016bc20(void*, s32, s32);
+W1809R2d5* YS__OBJ__search_collision(void*, s32, s32);
 void YS__OBJ__get_target_pos(W1809V2d5*, void*);
 
 // VU0 macro code: d = a - b, then the xyz length of d.

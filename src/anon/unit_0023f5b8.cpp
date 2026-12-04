@@ -312,7 +312,7 @@ s32 LayFile::getFileAddress() const {
 
 // 0023f908 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023f908 {
-u32 func_00168b38(...) asm("func_00168b38");
+u32 bar_find_nth(...) asm("bar_find_nth");
 /*TARGET 0023f908*/
 // entry_array_find_nth
 
@@ -329,7 +329,7 @@ u32 func_0023f908(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     r2 = 0u;
     if (r15 != 0u) {
         r4 = ((u32*)(u32)r4)[1];
-        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00168b38)(r4, r5, r6, r7, r8, r9, r10, r11);
+        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))bar_find_nth)(r4, r5, r6, r7, r8, r9, r10, r11);
         r2 = ((u32*)(u32)r2)[2];
     }
     return r2;
@@ -338,7 +338,7 @@ u32 func_0023f908(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 0023f948 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023f948 {
-u32 func_00168b38(...) asm("func_00168b38");
+u32 bar_find_nth(...) asm("bar_find_nth");
 /*TARGET 0023f948*/
 // entry_array_find_nth
 
@@ -355,7 +355,7 @@ u32 func_0023f948(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     r2 = 0u;
     if (r15 != 0u) {
         r4 = ((u32*)(u32)r4)[1];
-        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00168b38)(r4, r5, r6, r7, r8, r9, r10, r11);
+        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))bar_find_nth)(r4, r5, r6, r7, r8, r9, r10, r11);
         r2 = ((u32*)(u32)r2)[2];
     }
     return r2;
@@ -364,7 +364,7 @@ u32 func_0023f948(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 0023f988 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023f988 {
-u32 func_00168b38(...) asm("func_00168b38");
+u32 bar_find_nth(...) asm("bar_find_nth");
 /*TARGET 0023f988*/
 // entry_array_find_nth
 
@@ -381,7 +381,7 @@ u32 func_0023f988(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     r2 = 0u;
     if (r15 != 0u) {
         r4 = ((u32*)(u32)r4)[1];
-        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00168b38)(r4, r5, r6, r7, r8, r9, r10, r11);
+        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))bar_find_nth)(r4, r5, r6, r7, r8, r9, r10, r11);
         r2 = ((u32*)(u32)r2)[2];
     }
     return r2;
@@ -390,7 +390,7 @@ u32 func_0023f988(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 0023f9c8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023f9c8 {
-u32 func_00168b38(...) asm("func_00168b38");
+u32 bar_find_nth(...) asm("bar_find_nth");
 /*TARGET 0023f9c8*/
 // entry_array_find_nth
 
@@ -407,7 +407,7 @@ u32 func_0023f9c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     r2 = 0u;
     if (r15 != 0u) {
         r4 = ((u32*)(u32)r4)[1];
-        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00168b38)(r4, r5, r6, r7, r8, r9, r10, r11);
+        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))bar_find_nth)(r4, r5, r6, r7, r8, r9, r10, r11);
         r2 = ((u32*)(u32)r2)[2];
     }
     return r2;
@@ -419,15 +419,15 @@ namespace n0023fa08 {
 void LeadDataSetText(u8*, u32) asm("_ZN2Tz15LeadDataSetTextEPvj");
 // 0x002344c0: definition moved into src/anon/unit_002335e8.cpp
 
-u32 func_00168aa0(u32, s32) asm("func_00168aa0");
+u32 bar_count_type(u32, s32) asm("bar_count_type");
 /*TARGET 0023fa08*/
 void LeadDataSetText(u8* p, u32 id) asm("_ZN2Tz15LeadDataSetTextEPvj");
 void LeadDataSetText(u8* p, u32 id) {
     *(u32*)(p + 4) = id;
-    *(u32*)(p + 8) = func_00168aa0(id, 28);
-    *(u32*)(p + 16) = func_00168aa0(*(u32*)(p + 4), 29);
-    *(u32*)(p + 12) = func_00168aa0(*(u32*)(p + 4), 25);
-    *(u32*)(p + 20) = func_00168aa0(*(u32*)(p + 4), 24);
+    *(u32*)(p + 8) = bar_count_type(id, 28);
+    *(u32*)(p + 16) = bar_count_type(*(u32*)(p + 4), 29);
+    *(u32*)(p + 12) = bar_count_type(*(u32*)(p + 4), 25);
+    *(u32*)(p + 20) = bar_count_type(*(u32*)(p + 4), 24);
 }
 }  // namespace n0023fa08
 

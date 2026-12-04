@@ -28,28 +28,28 @@ void u_tail0_001917d0(void) asm("_Z16u_tail0_001917d0v");
 extern "C" {
 // --- callees
 void func_00190128(void*);
-s32 func_00168aa0(u32, u32);
-u8* func_00168b38(u32, u32, s32);  // entry_array_find_nth
+s32 bar_count_type(u32, u32);
+u8* bar_find_nth(u32, u32, s32);  // entry_array_find_nth
 void func_0031ae58(void*, void*);
 u32 func_001050c8(void);
 u8* func_001063c0(u32, u32);
 void func_00239700(u8*);
 u32 func_0013e678(void);
 void dk__Exp__create(u8*, u32, u32, u32);
-void func_001391a8(u8*, V4*);  // vec_copy_at416_if_diff
-void func_0014f648(u32);
+void dk__Sprite3D__setPos(u8*, V4*);  // vec_copy_at416_if_diff
+void dk__INFORMATION__openNextExp(u32);
 void YS__PLAYER_COMMAND__PLAYER_COMMAND(u8*);
 void func_0019c920(u8*);
 void func_0031e2b8(u8*);
 void func_0019c9a8(u8*);
 void func_001d48b0(u8*);
-s32 func_00132f98(void*, u32, u32*, u32, u32);
+s32 kn__TEXAnmWork__getActiveTEXAnmWork(void*, u32, u32*, u32, u32);
 s32 func_001d7ba8(u8*);
 s32 func_00105300(void);
 s32 func_001c8db8(u8*, u32);
 void YS__STATUS__CheckEnemy(void);
-s32 func_001918c8(void);
-void func_00191938(s32);
+s32 YS__STATUS__CheckBattleMode(void);
+void YS__STATUS__Init(s32);
 void func_001a3710(void);
 void YS__OBJ__is_exist(u32);
 s32 func_001a1c30(u8*);
@@ -60,7 +60,7 @@ void func_00239870(u8*);
 void func_0031e668(u8*);
 void func_001ac5b8(u8*);
 void YS__PLAYER_COMMAND__decide(u32);
-u32 func_0016ac38(u8*, u32, u32, u32, u32);
+u32 YS__OBJ__start_pax(u8*, u32, u32, u32, u32);
 void func_001dc840(u32);
 void func_001940f0(u8*, u32);
 void func_00194108(u8*, u32);
@@ -172,7 +172,7 @@ extern u32 D_00347f80;
 
 typedef void (*Dtor)(u8*);
 
-s32 func_00133078(void* a, u32* tab, u32, u32 n, u32 x);  // 0x00133078: definition moved into src/anon/unit_00131418.cpp
+s32 kn__TEXAnmWork__getActiveTEXAnmWork_2(void* a, u32* tab, u32, u32 n, u32 x);  // 0x00133078: definition moved into src/anon/unit_00131418.cpp
 
 // 0013a6f8: moved to src/harata/libdk/field2dd.cpp
 
@@ -183,7 +183,7 @@ void dk__Exp__print(V4* pos, u32 a, u32 b);  // 0x0015b680: definition moved int
 static inline bool Bit187920(u32 x, u32 m) { return (x & m) != 0; }
 // Nonzero when any blocking flag/condition is set.
 // 00187920: moved to src/anon/unit_00185d10.cpp
-s32 func_00187920(u8* p);
+s32 YS__BTLOBJ___OVR_is_star(u8* p);
 
 void YS__SHEET__add_drive_time(u8* p, f32 d);  // 0x001a1b68: definition moved into src/anon/unit_0019fb70.cpp
 
@@ -279,7 +279,7 @@ static inline u32 Bit1ce0a8(u32* b, u32 i) { return b[i >> 5] & (1 << (i & 31));
 E1ce0a8* func_001ce0a8(u8* p);
 
 extern char D_00374470[];
-u8* func_00192cc0(u8*, const char*);
+u8* YS__MESSAGE__Sprintf(u8*, const char*);
 s32 func_00192b30(u8*);
 s32 func_00105c30(void);
 // Fill dst with n copies of a formatted string (5 unless mode 1/8); the last copy keeps its NUL.
@@ -294,7 +294,7 @@ struct EA1213c0 { u32 lo : 6; u32 kind : 5; u32 hi : 21; u8 pad[28]; };
 struct EB1213c0 { u32 kind : 5; u32 hi : 27; u8 pad[28]; };
 struct TA1213c0 { u8 pad[28]; s32 n; EA1213c0 e[1]; };
 struct TB1213c0 { u8 pad[28]; s32 n; EB1213c0 e[1]; };
-TB1213c0* func_00120800(u8*);  // obj_get_sub_ptr_by12
+TB1213c0* kn__ModelSKL__getShadowData(u8*);  // obj_get_sub_ptr_by12
 // Mark every entry of the given kind (-1 = all) in both tables as state 1.
 void kn__ModelSKL__showPart(u8* p, F1213c0* fl, s32 kind);  // 0x001213c0: definition moved into src/anon/unit_00120520.cpp
 

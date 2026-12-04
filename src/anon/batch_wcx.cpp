@@ -9,25 +9,25 @@ void func_0031a260(u8*, s32);
 void func_0031ac78(u8*, s32);
 
 // 00138748: reset the state block and run the two settle passes
-void func_00138748(u8* p);  // 0x00138748: definition moved into src/anon/unit_00138480.cpp
+void dk__Sprite__initWork(u8* p);  // 0x00138748: definition moved into src/anon/unit_00138480.cpp
 
 void func_00138d60(u8*, s32, u32, u32, u32, u32, u32);
 void func_00139620(u8*);
 void YI__SEQUENCE__Init(u8*, u32, u32);
 void func_0013ac60(u8*, u32, u32);
 
-void func_0013aa78(u8* p, u32 x, u32 y, u32 z, u32 w, u32 v, u32 u);  // 0x0013aa78: definition moved into src/anon/unit_0013a8b8.cpp
+void dk__COMMAND_ONE__start(u8* p, u32 x, u32 y, u32 z, u32 w, u32 v, u32 u);  // 0x0013aa78: definition moved into src/anon/unit_0013a8b8.cpp
 
 s32 func_0013d390(void);
-void func_00139a38(s32);
+void dk__Obj2D__setPauseGroup(s32);
 void func_001399c0(s32);
-void func_00139ab0(s32);
+void dk__Obj2D__resetPauseGroup(s32);
 void func_00139948(s32);
 void func_0013b2d8(f32);
 f32 func_0013b2a8(u8*);  // mul_float684_692
 void func_00138d48(u8*, f32, f32, f32, f32);
 
-void func_0013d3f8(u8* p);  // 0x0013d3f8: definition moved into src/anon/unit_0013a8b8.cpp
+void dk__COMMAND_DRAW__drawBG(u8* p);  // 0x0013d3f8: definition moved into src/anon/unit_0013a8b8.cpp
 
 f32 fabsf(f32);  // fabsf
 void func_0013fda0(u8*);
@@ -68,9 +68,9 @@ void wtarget_0015d730(u32, u32, u32, u32) asm("_Z16wtarget_0015d730jjjj");
 extern u8 D_003502d8[];
 extern u8 D_0032bae0[];
 void func_001980d0(u8*, u32, s32, u32);
-u32 func_0016ac38(u8*, s32, s32, s32, s32);
+u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
 s32 func_0016a020(u8*);
-s32 func_00196388(u8, u8);
+s32 YS__WORLDPOINT__AreaToNum(u8, u8);
 void func_001963c8(s32);
 
 void func_00195e28(u8* p, u32 a, u32 b);  // 0x00195e28: definition moved into src/anon/unit_00195d00.cpp
@@ -100,7 +100,7 @@ void func_001ae678(void);  // to_306698_arg10
 void func_001ae8d8(u8* p, u32 buf, u32 size, u32 a, u32 e);  // 0x001ae8d8: definition moved into src/anon/unit_001ada38.cpp
 
 V4* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
-f32 func_001849d8(u8*);
+f32 YS__OBJ__get_shadow_height(u8*);
 
 s32 func_001b2d10(u8* p, f32* q);  // 0x001b2d10: definition moved into src/anon/unit_001b2780.cpp
 
@@ -173,7 +173,7 @@ s32 func_002e7568(u8* obj, s32 n, u8* tbl, f32 x);  // 0x002e7568: definition mo
 
 u32 func_002eaf40(u8*);
 s32 func_001c0cd8(u32);
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 s32 func_0019c090(u8*);  // obj_is_enabled
 void YS__OBJ__prepare_jump_height(u8*, s32, f32);
 void func_0016bd60(u8*, s32);
@@ -241,7 +241,7 @@ extern M4 D_003478f0;
 static inline void VCp(V4* d, V4* s) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory"); }
 
 typedef void (*Fn52)(u8*, s32, u32);
-u8* func_00124748(u8*, s32);  // list_nth_node_rel
+u8* kn__ModelMulti__getModel(u8*, s32);  // list_nth_node_rel
 
 void dk__Sprite__draw(u8*);
 void dk__SpriteMessage__drawMessage(u8*);
@@ -259,7 +259,7 @@ void func_0013b348(s32);
 void func_00138698(u32, u32);
 void func_0013d4c8(void);
 u8* func_0013cb80(void);  // get_global_358050
-void func_001387f8(u8*, u32, u8*, u32);
+void dk__Sprite__initSqd(u8*, u32, u8*, u32);
 void func_0013b2d8(f32);
 void dk__COMMAND_DRAW__setCommandImage(u32 a, u32 b);  // 0x0013d6b0: definition moved into src/anon/unit_0013a8b8.cpp
 
@@ -267,7 +267,7 @@ void sceVu0ApplyMatrix(f32*);
 
 extern u8* D_00348808;
 void func_00141c18(u8*, s32, s32, s32, s32);
-s32 func_00141ff0(u8*, u32, u32, u16*, s32);
+s32 dk__OctCollFile__intersectLine(u8*, u32, u32, u16*, s32);
 
 void func_00144860(f32* d, f32* a, f32* b) asm("_Z13func_00144860Pv");
 
@@ -286,7 +286,7 @@ void dk__NEXT_EXP__initNumber(S151* p);  // 0x00152120: definition moved into sr
 namespace w70_q {
 extern "C" {
 typedef void (*Fn52)(u8*, s32, u32);
-u8* func_00124748(u8*, s32);  // list_nth_node_rel
+u8* kn__ModelMulti__getModel(u8*, s32);  // list_nth_node_rel
 void kn__ModelMulti__setDisplayFlag(u8* p, s32 base, u32 c);  // 0x001241b8: definition moved into src/anon/unit_00123990.cpp
 void dk__Sprite__draw(u8*);
 void dk__SpriteMessage__drawMessage(u8*);
@@ -297,7 +297,7 @@ s32 func_0023aa38(u8*);
 void YI__SEQUENCE__Draw(u8*);
 union FI { f32 f; s32 i; s16 h; };
 void sceVu0ApplyMatrix(FI*);
-void func_0013ea50(u8* p, u32, FI* v, s32* ox, s32* oy);  // 0x0013ea50: definition moved into src/anon/unit_0013dfb8.cpp
+void dk__Ft4Base__calcRot(u8* p, u32, FI* v, s32* ox, s32* oy);  // 0x0013ea50: definition moved into src/anon/unit_0013dfb8.cpp
 static inline f32 Mn(f32 a, f32 b) { return a < b ? a : b; }
 static inline f32 Mx(f32 a, f32 b) { return b < a ? a : b; }
 }
@@ -323,7 +323,7 @@ u8* ctarget_00170240(u32 name, u32 id, u32, u32);  // 0x00170240: definition mov
 struct E12 { u32 a; u32 flags; u32 c; };
 extern E12 D_01c60588[];
 extern s32 D_0034ed00;
-void func_00182c60(void);
+void YS__UNIT__ExecTask(void);
 void func_00102c18(s32, s32, void (*)(void));
 void func_00182940(E12*);
 
@@ -333,16 +333,16 @@ void func_0018b008(u8*, V4*, u32, V4*);
 extern u8 D_003502d8[];
 extern u8 D_0032bae0a[] asm("D_0032bae0");
 void func_001980d0(u8*, u32, s32, u32);
-u32 func_0016ac38(u8*, s32, s32, s32, s32);
+u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
 s32 func_0016a020(u8*);
-s32 func_00196388(u8, u8);
+s32 YS__WORLDPOINT__AreaToNum(u8, u8);
 void func_001963c8(s32);
 void YS__SAVEPOINT__SAVEPOINT(u8* p, u32 a, u32 b);  // 0x00195ed8: definition moved into src/anon/unit_00195d00.cpp
 
 f32 func_0017ce10(f32);
 u8* func_0016f000(u32, u32, f32);
 s32 func_001997c0(u8*);
-void func_001956d0(u8*, u16);
+void YS__HISTORY__set(u8*, u16);
 extern u8 D_0034f250[];
 typedef void (*Fn56)(u8*, u32, u8*);
 u8* func_00199890(u8* p, u32 a, u32 b);  // 0x00199890: definition moved into src/anon/unit_00199688.cpp
@@ -356,7 +356,7 @@ struct S20 { u32 w[5]; };
 struct Job { u32 b; S20 s; };
 extern Job D_01c6cb78;
 u32 func_001b8680(u32, u32);
-u8* func_00102c48(s32, s32, u32, s32);
+u8* FIELD__CreateThread(s32, s32, u32, s32);
 // 001a6dd8: moved to src/anon/unit_001a6a10.cpp
 }
 
@@ -371,7 +371,7 @@ void func_00168958(u8*, s32, u32);  // obj_init_name_string
 struct E12 { u32 a; u32 flags; u32 c; };
 extern E12 D_01c60588[];
 extern s32 D_0034ed00;
-void func_00182c60(void);
+void YS__UNIT__ExecTask(void);
 void func_00102c18(s32, s32, void (*)(void));
 void func_00182940(E12*);
 // 00182b18: moved to src/anon/unit_00182780.cpp
@@ -413,7 +413,7 @@ s32 func_00181500(u16);
 u32 ctarget_001d52c0(u32, u32, u32, u32) asm("_Z16ctarget_001d52c0jjjj");
 u32 ctarget_001d52c0(u32 a, u32 b, u32, u32);  // 0x001d52c0: definition moved into src/anon/unit_001d4f40.cpp
 
-u8* func_00168b38(u32, s32, u8);  // entry_array_find_nth
+u8* bar_find_nth(u32, s32, u8);  // entry_array_find_nth
 void func_001d5370(u32*, u32, s32);
 union UH { u32 w; u16 h; };
 
@@ -585,10 +585,10 @@ void func_001111c8(u8* p);  // 0x001111c8: definition moved into src/anon/unit_0
 }
 namespace w71_b1 {
 extern "C" {
-void func_001025f8(u8*, u8*);
-void wtarget_00102688(u32, u32, u32, u32) asm("_Z16wtarget_00102688jjjj");
+void TASK_MANAGER__removeTask(u8*, u8*);
+void TASK_MANAGER__killTasks(u32, u32, u32, u32) asm("_Z23TASK_MANAGER__killTasksjjjj");
 typedef void (*Fn60)(u8*, s32, u32);
-u8* func_00124748(u8*, s32);  // list_nth_node_rel
+u8* kn__ModelMulti__getModel(u8*, s32);  // list_nth_node_rel
 void kn__ModelMulti__showPart(u8* p, s32 base, u32 c);  // 0x00124278: definition moved into src/anon/unit_00123990.cpp
 f32* func_001333c8(u8*);
 f32 fabsf(f32);  // fabsf
@@ -618,8 +618,8 @@ void func_00155ab0(u8* p, s32 v, s32 i);
 }
 namespace w71_b3 {
 extern "C" {
-void func_001025f8(u8*, u8*);
-void wtarget_00102688(u32, u32, u32, u32) asm("_Z16wtarget_00102688jjjj");
+void TASK_MANAGER__removeTask(u8*, u8*);
+void TASK_MANAGER__killTasks(u32, u32, u32, u32) asm("_Z23TASK_MANAGER__killTasksjjjj");
 f32* func_001333c8(u8*);
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Seg { V4 a, b; };
@@ -630,7 +630,7 @@ void func_00144e50(V4*, Seg*, u32);
 void func_00141c18(u8*, s32, s32, s32, s32);
 void dk__OctCollFile__selectPolygon(u8*, s32, V4*, u16*, s32);
 u16 dk__OctCollFile__selectDownAllPolygon(u8* o, u8* p);  // 0x00142848: definition moved into src/anon/unit_00141458.cpp
-void func_00144b38(f32* b, f32* v);  // 0x00144b38: definition moved into src/anon/unit_00144450.cpp
+void dk__Aabbox__generateVertex8(f32* b, f32* v);  // 0x00144b38: definition moved into src/anon/unit_00144450.cpp
 static inline u8* NextK(u8* n, u8* c) { if (!c) return *(u8**)(n + 240); return *(u8**)(c + 236); }
 void func_00148e40(u32 ctx, u8* n, u8** out, s32* cnt);  // 0x00148e40: definition moved into src/anon/unit_00148c50.cpp
 struct S10 { u8 a, b, c; u16 d, e, f; };
@@ -638,7 +638,7 @@ void func_001991a8(s32, s32);
 u8* func_001058e8(void);
 u8 func_00149fa8(s32);
 void AREA__MapJump(S10*, u32, s32, s32, s32);
-void func_00149fe0(s32 a, u32 b);  // 00149fe0: moved to src/anon/unit_00149fa8.cpp
+void dk__Field__WorldMapStart(s32 a, u32 b);  // 00149fe0: moved to src/anon/unit_00149fa8.cpp
 }
 
 }
@@ -651,16 +651,16 @@ u32 func_0016bba8(u8*, s32, u32);
 void YS__COLLISION__set(B32*, u8*, u32);
 extern u8* D_0034dca0;
 extern u32 D_0034dcb0;
-void func_001700e8(u8*, s32);
+void YS__CACHE_BUFF__remove_header(u8*, s32);
 void YS__CACHE_BUFF__HEADER__flush(u8*);
-void func_001707d8(void);  // 0x001707d8: definition moved into src/anon/unit_0016e8f8.cpp
+void YS__CACHE_BUFF__flush_all(void);  // 0x001707d8: definition moved into src/anon/unit_0016e8f8.cpp
 s32 strcmp(u8*, u32);  // strcmp
 static inline u8* NextA(u8* n) { if (!n) return D_0034dca0; return *(u8**)(n + 60); }
 u8* func_0018bc60(u8*, s32);
-u32 func_0018bae8(u8*, u8*);
+u32 YS__NPC__check_friendship(u8*, u8*);
 // YS::STDOBJ::hook_command_image
 extern s8 D_0036d0c8[4];
-u8* func_00168b88(u32, s32, u32, s32);  // find_entry16_by_half_word
+u8* bar_find_named(u32, s32, u32, s32);  // find_entry16_by_half_word
 void dk__COMMAND_DRAW__setCommandImage(u32, u32);
 static inline u32 Key4(s8* k) { return k[0] | k[3] << 24 | (k[2] << 16 | k[1] << 8); }
 void STDOBJ_hook_command_image(u8*) asm("_ZN2YS6STDOBJ18hook_command_imageEv");
@@ -796,7 +796,7 @@ extern f32 D_0036354c;
 void func_002eda90(u32, s32, f32);
 void func_002edaf8(u32, s32, f32);
 extern u8* D_00352130;
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0016bd60(u8*, s32);
 // 002f04e0: moved to src/anon/unit_002efd68.cpp
 extern u8 D_00347d70[];
@@ -824,21 +824,21 @@ namespace w72_d2 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" {
 typedef void (*Fn64)(u8*, s32, u32);
-u8* func_00124748(u8*, s32);  // list_nth_node_rel
+u8* kn__ModelMulti__getModel(u8*, s32);  // list_nth_node_rel
 void kn__ModelMulti__hidePart(u8* p, s32 base, u32 c);  // 0x00124338: definition moved into src/anon/unit_00123990.cpp
 u32 __fixunssfsi(f32);
 u32 func_001333f8(u8* p, u32 a, u32 b);  // 0x001333f8: definition moved into src/anon/unit_00131418.cpp
 void func_00144908(f32* b, V4* out);  // 0x00144908: definition moved into src/anon/unit_00144450.cpp
 void func_00148a68(u32, u8*);
-void func_00147f08(u32, u8*);
+void dk__OctDrawFile__drawModelBase(u32, u8*);
 static inline u8* NextK(u8* n, u8* c) { if (!c) return *(u8**)(n + 240); return *(u8**)(c + 236); }
 s32 func_001541d8(u8*, u32*, u32);
 u32 func_00154288(u8*, u32, u32);  // state_index_0_1_2
 void dk__Sprite__create(u8*, u32, u32, u8*, u32, u32);
 void func_001391c8(u8*, u32);
-void func_00138748(u8*);
+void dk__Sprite__initWork(u8*);
 // 00153fa0: moved to src/anon/unit_00153ea0.cpp
-void func_00153fa0(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e);
+void dk__FACE__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern s8 D_004f3590;
 extern f32 D_004f3598;
 f32 func_0017ce10(f32);
@@ -864,7 +864,7 @@ static inline f32 VDot(V4* a, V4* b)
 struct DotArg { V4* a; V4* b; };
 // 0016da20: moved to src/anon/unit_0016d2e0.cpp
 u32 func_0016a070(u32);
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
 }
 
@@ -876,7 +876,7 @@ void YS__STDOBJ___OVR_initialize(u8*);
 u32 func_0016c008(u8*, s32);
 u32 func_001d9dd0(u8, u8, u32);
 s32 func_001d9d48(u32);
-u32 func_0016ac38(u8*, s32, s32, s32, s32);
+u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
 typedef void (*VFn)(u8*);
 void func_001d9f30(u8* p);  // 0x001d9f30: definition moved into src/anon/unit_001d9d00.cpp
 extern u8* D_00352ae0;
@@ -947,8 +947,8 @@ void func_00239848(u8*);  // set_vtbl_36eb28_then_call
 void func_001ac5b8(u8*);
 struct NoTail { ~NoTail() {} };
 void func_0031e590(u8* p);  // 0x0031e590: definition moved into src/anon/unit_0031e268.cpp
-s32 func_00168aa0(u32, s32);
-u8* func_00168b38(u32, s32, s32);  // entry_array_find_nth
+s32 bar_count_type(u32, s32);
+u8* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void func_0031ae58(u32* p, u32 a);  // 0x0031ae58: definition moved into src/anon/unit_003197d0.cpp
 u8* YS__OBJ__Each(u8*);
 s32 func_0016a070(u8*);
@@ -998,7 +998,7 @@ void func_0014c738(Spr* p);  // 0x0014c738: definition moved into src/anon/unit_
 namespace w73_f1 {
 extern "C" {
 typedef void (*Fn68)(u8*, s32, u32);
-u8* func_00124748(u8*, s32);  // list_nth_node_rel
+u8* kn__ModelMulti__getModel(u8*, s32);  // list_nth_node_rel
 void kn__ModelMulti__setStealth(u8* p, s32 base, u32 c);  // 0x001243f8: definition moved into src/anon/unit_00123990.cpp
 u32 __fixunssfsi(f32);
 u32 func_001334a8(u8* p, u32 a, u32 b);  // 0x001334a8: definition moved into src/anon/unit_00131418.cpp
@@ -1013,7 +1013,7 @@ void func_002ba2e8(s32, s32);
 void func_001395a8(u8*);
 void YS__MESSAGEDRAW__MESSAGEDRAW(T96*, s32, u32, s32, s32);
 s32 func_0023aa18(u8*);
-void func_001508a0(u8* p, u32 a);  // 0x001508a0: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__INFORMATION_WINDOW__init(u8* p, u32 a);  // 0x001508a0: definition moved into src/anon/unit_0014ecb8.cpp
 void func_00139598(u8*);
 }
 
@@ -1051,7 +1051,7 @@ void func_00138c10(u8*, s32);
 void dk__SpriteMessage__update(u8*);
 extern f32 D_00349e14;
 void YS__OBJ__prepare_jump_height(u8*, V4*, f32);
-void func_0011b6a8(M4*);
+void fmatrix_set_identity(M4*);
 M4* func_0011b6d8(M4*, f32);
 M4* func_0011b720(M4*, f32);
 f32 func_0017ce10(f32);
@@ -1065,7 +1065,7 @@ void func_002bc3f0(u8*, V4*);
 void func_002bc398(u8*, V4*);
 struct E8b { u32 a; u8* p; };
 extern E8b D_01c61970[];
-u32 func_00191f20(u8*, u32);
+u32 YS__STOP_TABLE__Get(u8*, u32);
 void func_001920f0(u32);
 void u_tail4_00192048(u32, u32, u32, u32) asm("_Z16u_tail4_00192048jjjj");
 struct NoTail { ~NoTail() {} };
@@ -1219,7 +1219,7 @@ void u_tail0_002b9ad0(void);  // 0x002b9ad0: definition moved into src/anon/unit
 extern f32 D_00349e10;
 void func_00187750(u8*);
 f32 fabsf(f32);  // fabsf
-u8* func_00168b38(u32, s32, s32);  // entry_array_find_nth
+u8* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void func_002ef180(u32*, f32, f32);
 typedef s32 (*Fn8)(u8*);
 extern u8 D_0034a548[];
@@ -1234,7 +1234,7 @@ namespace w74_g1 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" {
 typedef void (*Fn72)(u8*, s32, u32);
-u8* func_00124748(u8*, s32);  // list_nth_node_rel
+u8* kn__ModelMulti__getModel(u8*, s32);  // list_nth_node_rel
 void kn__ModelMulti__resetStealth(u8* p, s32 base, u32 c);  // 0x001244b8: definition moved into src/anon/unit_00123990.cpp
 extern f32 D_00349e10;
 f32 func_0017ce10(f32);
@@ -1263,7 +1263,7 @@ void YI__LAYOUT__LAYOUT(u8*);  // obj_ctor_36eae8
 void func_00153cc8(u8*, u32, s32, u32, s32);
 s32 func_0013a9d0(void);
 void func_00236bb8(u8*, f32);
-u8* func_00153d70(u32 a, u32 b);  // 0x00153d70: definition moved into src/anon/unit_00153678.cpp
+u8* dk__Layout__create(u32 a, u32 b);  // 0x00153d70: definition moved into src/anon/unit_00153678.cpp
 extern u8 D_0034af40[];
 extern u8 D_0034b0e0[];
 void func_00236788(u8*);  // to_236830
@@ -1352,7 +1352,7 @@ typedef void (*Fn20)(u8*, u8*);
 void func_0017c870(V4*, f32, f32);
 s32 func_001b2d10(u8*, V4*);
 u8* YS__OBJ__Each(u8*);
-u8* func_0016b800(s32);
+u8* YS__OBJ__SearchByPart(s32);
 s32 YS__OBJ__is_exist(u8*);
 void func_00190878(u8*, u8*, s32);
 void func_001bc778(u8*);
@@ -1463,12 +1463,12 @@ void func_002bc470(u32 id);  // 0x002bc470: definition moved into src/anon/unit_
 extern u8* D_0034e948;
 extern s8 D_01e2bc20;
 extern V4 D_01e2bc30;
-u32 func_0016b740(s32);
+u32 YS__OBJ__SearchByEntry(s32);
 void YS__OBJ__attach(u8*, u32, s32, s32);
 void func_002fd188(void (*)(void));  // pool_alloc_block
 void func_002be6e8(void);
 void func_0016b070(u8*, V4*);
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 extern f32 D_00349e18;
 extern f32 D_00349e10;
 static inline void VSub(V4* d, V4* a, V4* b)
@@ -1531,15 +1531,15 @@ u32 func_0016bba8(u8*, s32, u32);
 void YS__COLLISION__set(B32*, u8*, u32);
 extern u8* D_0034dca0;
 extern u32 D_0034dcb0;
-void func_001700e8(u8*, s32);
+void YS__CACHE_BUFF__remove_header(u8*, s32);
 void YS__CACHE_BUFF__HEADER__flush(u8*);
 s32 strcmp(u8*, u32);  // strcmp
 static inline u8* NextA(u8* n) { if (!n) return D_0034dca0; return *(u8**)(n + 60); }
 u8* func_0018bc60(u8*, s32);
-u32 func_0018bae8(u8*, u8*);
+u32 YS__NPC__check_friendship(u8*, u8*);
 // YS::STDOBJ::hook_command_image
 extern s8 D_0036d0c8[4];
-u8* func_00168b88(u32, s32, u32, s32);  // find_entry16_by_half_word
+u8* bar_find_named(u32, s32, u32, s32);  // find_entry16_by_half_word
 void dk__COMMAND_DRAW__setCommandImage(u32, u32);
 static inline u32 Key4(s8* k) { return k[0] | k[1] << 8 | k[2] << 16 | k[3] << 24; }
 void STDOBJ_hook_command_image(u8*) asm("_ZN2YS6STDOBJ18hook_command_imageEv");
@@ -1566,8 +1566,8 @@ extern s32 D_0033cc68;
 extern void* D_0033cc64;
 extern void* D_0033cc6c;
 extern void* D_0033cc70;
-void func_00133cf0(void*, u32);
-void func_00109070(void);
+void kn__Vif1__setPacketBuffer(void*, u32);
+void draw_buffers_reset(void);
 struct E6 { s16 a, b, c; };
 extern E6 D_00347770[6];
 void func_00194108(u32, s16);
@@ -1586,12 +1586,12 @@ void func_002367c8(u8*);  // obj_dispatch_bitfield64
 void dk__Sprite__create(u8*, u32, u32, u8*, u32, u32);
 // 00154048: moved to src/anon/unit_00153ea0.cpp
 void dk__FACE__createSummon(u8* p, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1);
-s32 func_0013c7d0(void);
+s32 dk__COMMAND_DRAW__isCommandSkip(void);
 s32 func_00155d58(u8*, s32);  // table_word_indexed_by_3
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8*);
 s32 func_00155fc0(u8*);
 void func_00138c10(u8*, s32);
-void func_00157aa0(u8*);
+void dk__GAUGE_PLAYER__skip(u8*);
 u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 // 001578d8: moved to src/anon/unit_00157688.cpp
 extern u64 D_0034c710;
@@ -1612,19 +1612,19 @@ static inline void VCopyM(M4* d, M4* s)
 {
     if (d != s) asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\tsq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)" : : "r"(d), "r"(s) : "$8", "$9", "$10", "$11", "memory");
 }
-void func_0011b6a8(M4*);
+void fmatrix_set_identity(M4*);
 M4* func_0011b7b0(M4*, u8*);
 // 001604f8: moved to src/harata/libdk/bgobj.cpp
 s32 func_0019c5d0(u8*);
-u32 func_0016ac38(u8*, s32, s32, s32, s32);
+u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
 s32 func_001dc9e0(u32);
 void func_001dc818(u32);
 // 00185988: moved to src/anon/unit_001855e0.cpp
 V4* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 void func_0016aef0(u8*, V4*);
 s32 YS__OBJ__is_exist(u8*);
-void func_0017f488(u8*, s32, f32, f32);
-void func_0018b288(u8* p, V4* v, f32 x);  // 0x0018b288: definition moved into src/yasui/libys/npc.cpp
+void YS__MOTION__start_2(u8*, s32, f32, f32);
+void YS__NPC__before_talk(u8* p, V4* v, f32 x);  // 0x0018b288: definition moved into src/yasui/libys/npc.cpp
 s32 func_0018bd50(u32, s32);
 s32 u_call4_0018c598(u32, u32, u32, u32) asm("_Z16u_call4_0018c598jjjj");
 extern u8* D_0034e948;
@@ -1778,7 +1778,7 @@ void YS__OBJ__attach(u8*, u32, s32, s32);
 void func_0016b070(u8*, V4*);
 void func_0016ace0(u8*, V4*);
 s32 func_001c0cd8(u8*);
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void YS__MOTION__capture(u8*, u8*, s32, f32);
 void Ti__MGHachimitsuPlayer__start_special_motion(u8* p);  // 0x002da958: definition moved into src/anon/unit_002da040.cpp
 }
@@ -1806,7 +1806,7 @@ s32 func_002a81a8(void);  // 0x002a81a8: definition moved into src/anon/unit_002
 namespace wcx_retry_f1 {
 extern "C" {
 typedef void (*Fn68)(u8*, s32, u32);
-u8* func_00124748(u8*, s32);  // list_nth_node_rel
+u8* kn__ModelMulti__getModel(u8*, s32);  // list_nth_node_rel
 u32 __fixunssfsi(f32);
 void func_0014b220(u8*, s32, s32, s32, s32);
 void func_0014b620(u8*, s32);

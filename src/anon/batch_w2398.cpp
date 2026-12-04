@@ -9,8 +9,8 @@ struct W2398Own {
     u8 pad38[0xdc];
     W2398Lim* lim;
 };
-void func_0011c7c8(void*, s32);
-void func_0011c7f8(void*, s32);
+void kn__ModelObj__showPart(void*, s32);
+void kn__ModelObj__hidePart(void*, s32);
 
 /* Sets the alpha of three elements from t against three [low, high] ranges:
    0 above high, 0x80 below low, fading in between. One shared ratio variable. */

@@ -17,4 +17,4 @@ typedef struct W2433_B {
     u8 pad[24]; W2433_S s1; u8 pad2[9644 - 24 - 20]; W2433_S s2; u8 pad3[12064 - 9644 - 20]; W2433_S s3;
 } W2433_B;
 
-void func_00152b50(W2433_B* p);  // 0x00152b50: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__LEVELUP_INFO__create(W2433_B* p);  // 0x00152b50: definition moved into src/anon/unit_0014ecb8.cpp

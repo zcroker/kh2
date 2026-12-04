@@ -54,7 +54,7 @@ extern "C" {
 u8* func_002fd248(u32, void*, u32, u32, void*);  // bsearch
 extern u8 D_0031eec8;
 struct Prop4 { u32 f0, f4, val; };
-Prop4* func_00168b38(void*, u32, u32);  // entry_array_find_nth
+Prop4* bar_find_nth(void*, u32, u32);  // entry_array_find_nth
 void func_001aadb0(u32);
 s32 func_001d96e8(s32, s32);
 char* func_00105ee8(void);
@@ -71,7 +71,7 @@ u32 __fixunssfsi(f32);
 void* memcpy(void*, const void*, u32);
 s32 func_00301550(char*, const char*, va_list);
 
-u8* func_00191f20(u8* p, u32 key) {
+u8* YS__STOP_TABLE__Get(u8* p, u32 key) {
     u32* r = (u32*)func_002fd248(key & 0xffff7fff, p + 8, *(u32*)(p + 4), 8, &D_0031eec8);
     if (r == 0) return 0;
     return p + r[1];
@@ -79,12 +79,12 @@ u8* func_00191f20(u8* p, u32 key) {
 
 static inline bool has4(Prop4* p) { return p && p->val; }
 
-void func_00191f78(s32 idx, void* obj) {
+void YS__MESSAGE__Set(s32 idx, void* obj) {
     MSGFILE* s = &s_files[idx];
     s->file = obj;
-    Prop4* p = func_00168b38(obj, 2, 0);
+    Prop4* p = bar_find_nth(obj, 2, 0);
     if (has4(p)) s->data = (u8*)p->val; else s->data = 0;
-    p = func_00168b38(obj, 24, 0);
+    p = bar_find_nth(obj, 24, 0);
     if (has4(p)) func_001aadb0(p->val);
 }
 
@@ -105,14 +105,14 @@ void u_tail4_00192048(u32 id, u32, u32, u32)
     u8* r = 0;
     for (s32 i = 0; i < 3; i++) {
         u8* o = s_files[i].data;
-        if (o && (r = func_00191f20(o, id))) break;
+        if (o && (r = YS__STOP_TABLE__Get(o, id))) break;
     }
-    if (!r) r = func_00191f20(s_files[1].data, 0x8adc);
+    if (!r) r = YS__STOP_TABLE__Get(s_files[1].data, 0x8adc);
     if (id - 19136 < 3) func_001920f0(r);
 }
 
 extern "C" {
-char* func_00192cc0(char* buf, const char* fmt, ...);
+char* YS__MESSAGE__Sprintf(char* buf, const char* fmt, ...);
 char* func_00192e50(u8* s, char* out, s32 unused, ...);
 
 static char s_text[256];
@@ -122,7 +122,7 @@ void func_001920f0(u8* msg) {
     s32 i, j, k = 0;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 2; j++) {
-            func_00192cc0(s_num[k], "%d", func_001d96e8(i, j));
+            YS__MESSAGE__Sprintf(s_num[k], "%d", func_001d96e8(i, j));
             k++;
         }
     }
@@ -153,13 +153,13 @@ void MESSAGE::Read(int id, int arg) {
 }
 
 void MESSAGE::Init(int id, int slot) {
-    func_00191f78(slot, (void*)func_001708f8(YS__MESSAGE__GetFilename(id), -1));
+    YS__MESSAGE__Set(slot, (void*)func_001708f8(YS__MESSAGE__GetFilename(id), -1));
 }
 
 }  // namespace YS
 
 extern "C" {
-void func_001922c8(s32 i) {
+void YS__MESSAGE__Exit(s32 i) {
     void* p = s_files[i].file;
     if (p) {
         func_00170950(p);
@@ -171,7 +171,7 @@ void YS__MESSAGE__SysInit(void) {
     char buf[48];
     for (s32 i = 0; i < 3; i++) s_files[i].file = 0;
     func_002fee78(buf, "msg/%s/sys.bar", D_0033caf4);
-    func_00191f78(1, YS__DATABUFF__ReadBar(buf));
+    YS__MESSAGE__Set(1, YS__DATABUFF__ReadBar(buf));
 }
 
 static const u8 s_codelen[32] = {
@@ -180,7 +180,7 @@ static const u8 s_codelen[32] = {
 };
 
 // Advance past one message token (control codes < 0x20 have table lengths).
-u8* func_00192388(u8* p) {
+u8* YS__MESSAGE__each(u8* p) {
     u8 c = *p;
     if (c >= 32) {
         p++;
@@ -191,21 +191,21 @@ u8* func_00192388(u8* p) {
     return p;
 }
 
-s32 func_00192440(u8* p, s32 i);
+s32 YS__MESSAGE__is_control_code(u8* p, s32 i);
 
 u8* func_001923c8(u8* p) {
     if (p == 0) return 0;
     while (1) {
-        if (func_00192440(p, 0)) {
-            if (*p == 16) return func_00192388(p);
+        if (YS__MESSAGE__is_control_code(p, 0)) {
+            if (*p == 16) return YS__MESSAGE__each(p);
         }
-        u8* v = func_00192388(p);
+        u8* v = YS__MESSAGE__each(p);
         if (v == 0) return 0;
         p = v;
     }
 }
 
-s32 func_00192440(u8* p, s32 i) {
+s32 YS__MESSAGE__is_control_code(u8* p, s32 i) {
     return p[i] < 25;
 }
 
@@ -223,7 +223,7 @@ s32 func_00192450(u8* p, s32 i) {
     return r;
 }
 
-s32 func_00192498(u8* p, s32 i) {
+s32 YS__MESSAGE__get_short(u8* p, s32 i) {
     s32 j = i + 1;
     return (s16)(p[i] | p[j] << 8);
 }
@@ -231,16 +231,16 @@ s32 func_00192498(u8* p, s32 i) {
 s32 func_001924c0(u8* p) {
     s32 n = 1;
     while (p != 0) {
-        if (func_00192440(p, 0)) {
+        if (YS__MESSAGE__is_control_code(p, 0)) {
             if (*p == 0x10) n++;
         }
-        p = func_00192388(p);
+        p = YS__MESSAGE__each(p);
     }
     return n;
 }
 
-void func_00192f98(MsgStyle*);
-f32 func_00192fb8(MsgStyle*);
+void YS__MESSAGE__STYLE__reset(MsgStyle*);
+f32 YS__MESSAGE__STYLE__get_h_scale(MsgStyle*);
 }
 
 u8* func_00192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) asm("_Z13func_00192528Pv");
@@ -251,17 +251,17 @@ u8* func_00192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
     s32 adv;
     out->h = (s32)((f32)font->height * st->scale);
     while (p != 0 && *p != 0x10 && !stop) {
-        if (func_00192440(p, 0)) {
+        if (YS__MESSAGE__is_control_code(p, 0)) {
             switch (*p) {
             case 1:
-                adv = (s32)((f32)func_001ab820(font) * func_00192fb8(st) + 0.5f);
+                adv = (s32)((f32)func_001ab820(font) * YS__MESSAGE__STYLE__get_h_scale(st) + 0.5f);
                 out->w += adv;
                 break;
             case 2:
                 stop = 1;
                 break;
             case 3:
-                func_00192f98(st);
+                YS__MESSAGE__STYLE__reset(st);
                 break;
             case 9: {
                 out->w += func_001aae90(p[1]);
@@ -297,13 +297,13 @@ u8* func_00192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
                 prev = c;
             }
             f32 fw = (f32)w;
-            f32 sw = fw * func_00192fb8(st);
+            f32 sw = fw * YS__MESSAGE__STYLE__get_h_scale(st);
             u32 h = (s32)((f32)font->height * st->scale);
             adv = (s32)(sw + 0.5f);
             out->w += adv;
             out->h = h < out->h ? out->h : h;
         }
-        p = func_00192388(p);
+        p = YS__MESSAGE__each(p);
     }
     return p;
 }
@@ -337,10 +337,10 @@ void func_00192868(u8* n, MsgFont* a, MsgStyle* b, R192868* out)
         if (n == 0) break;
         if ((*n) == 16) {
             if (a) {
-                func_00192388(n);
+                YS__MESSAGE__each(n);
                 break;
             } else {
-                func_00192388(n);
+                YS__MESSAGE__each(n);
                 break;
             }
         }
@@ -368,10 +368,10 @@ void func_00192990(u8* a0, MsgFont* a1, MsgStyle c, P2* a3) {
     a3->y = (a3->y + 1) & ~1;
 }
 
-s32 func_00192a80(u8* p) {
+s32 YS__MESSAGE__get_line_length(u8* p) {
     s32 n = 0;
-    for (; p; p = func_00192388(p)) {
-        if (func_00192440(p, 0)) {
+    for (; p; p = YS__MESSAGE__each(p)) {
+        if (YS__MESSAGE__is_control_code(p, 0)) {
             switch (*p) {
             case 16: return n;
             case 2: return n;
@@ -391,7 +391,7 @@ int MESSAGE::get_size() const {
     if (v) {
         do {
             n = v - s;
-            v = func_00192388(v);
+            v = YS__MESSAGE__each(v);
         } while (v);
     }
     return n;
@@ -404,13 +404,13 @@ s32 func_00192b80(u8* n) {
     if (n) {
         do {
             s32 prev = depth;
-            if (func_00192440(n, 0)) {
+            if (YS__MESSAGE__is_control_code(n, 0)) {
                 if (*n == 2) depth++;
                 else if (*n == 0) return depth;
             }
-            n = func_00192388(n);
+            n = YS__MESSAGE__each(n);
             if (prev != depth) {
-                if (!n || (func_00192440(n, 0) && *n == 0)) depth--;
+                if (!n || (YS__MESSAGE__is_control_code(n, 0) && *n == 0)) depth--;
             }
         } while (n);
     }
@@ -433,7 +433,7 @@ int MESSAGE::dup(char* out) const {
 }  // namespace YS
 
 extern "C" {
-char* func_00192cc0(char* buf, const char* fmt, ...) {
+char* YS__MESSAGE__Sprintf(char* buf, const char* fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
     s32 n = func_00301550(buf, fmt, ap);
@@ -489,7 +489,7 @@ char* func_00192e50(u8* s, char* out, s32 unused, ...) {
     char* ret = out;
     if (s) {
         do {
-            if (func_00192440(s, 0)) {
+            if (YS__MESSAGE__is_control_code(s, 0)) {
                 u8 c = *s;
                 s32 n;
                 if (c != 0) {
@@ -508,7 +508,7 @@ char* func_00192e50(u8* s, char* out, s32 unused, ...) {
                     out += n;
                 }
             }
-        } while ((s = func_00192388(s)) != 0);
+        } while ((s = YS__MESSAGE__each(s)) != 0);
     }
     va_end(ap);
     return ret;
@@ -523,12 +523,12 @@ MsgStyle::MsgStyle() {
 }
 
 extern "C" {
-void func_00192f98(MsgStyle* st) {
+void YS__MESSAGE__STYLE__reset(MsgStyle* st) {
     st->scale = st->base;
     st->width = 1.0f;
 }
 
-f32 func_00192fb8(MsgStyle* st) {
+f32 YS__MESSAGE__STYLE__get_h_scale(MsgStyle* st) {
     return st->scale * st->width;
 }
 }

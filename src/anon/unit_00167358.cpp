@@ -88,7 +88,7 @@ void wtarget_00167358(u32 a0, u32 a1, u32 a2, u32) {
 // 00167448 (src/anon/tiny_wrappers_more.cpp)
 namespace p1 {
 u32 func_00167358(u32, u32, u32, u32) asm("func_00167358");
-u32 func_00167448(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 iop_load_module(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00167358(a0, 0x00000000u, 0x00000000u, a3);
 }
 }  // namespace p1
@@ -110,7 +110,7 @@ void func_00167468(const char* path, u32 a1, u32 a2) {
 
 // 001674c8 (src/anon/batch_w8015.cpp)
 namespace p3 {
-void func_00167448(const char*) asm("func_00167448");
+void iop_load_module(const char*) asm("iop_load_module");
 void sceCdInitEeCB(s32, void*, s32) asm("sceCdInitEeCB");
 void sceCdInit(s32) asm("sceCdInit");
 void func_002f7f18(s32) asm("func_002f7f18");
@@ -122,7 +122,7 @@ extern u8 D_004f4250[] asm("D_004f4250");
 
 // IRX module load list. The two pad2/ds2o.irx loads are a 2-iteration loop:
 // gcc fully unrolls it and hoists only %hi of the string into s0.
-void func_001674c8(void) {
+void iop_reboot_and_load_modules(void) {
     sceSifInitRpc(0);
     sceFsReset();
     sceCdInit(0);
@@ -133,14 +133,14 @@ void func_001674c8(void) {
     sceCdInit(0);
     sceCdInitEeCB(10, D_004f4250, 0x1000);
     func_002f7f18(2);
-    func_00167448("sio2man.irx");
-    func_00167448("sio2d.irx");
-    func_00167448("dbcman.irx");
-    for (int i = 0; i < 2; i++) func_00167448("pad2/ds2o.irx");
-    func_00167448("mcman.irx");
-    func_00167448("mcserv.irx");
-    func_00167448("libsd.irx");
-    func_00167448("libssl.irx");
+    iop_load_module("sio2man.irx");
+    iop_load_module("sio2d.irx");
+    iop_load_module("dbcman.irx");
+    for (int i = 0; i < 2; i++) iop_load_module("pad2/ds2o.irx");
+    iop_load_module("mcman.irx");
+    iop_load_module("mcserv.irx");
+    iop_load_module("libsd.irx");
+    iop_load_module("libssl.irx");
 }
 }  // namespace p3
 
@@ -149,28 +149,28 @@ extern "C" const char D_0036b600[16] = "cdrom0:\\";
 
 // 001675b0 (src/anon/batch_w39.cpp)
 namespace p4 {
-void func_00167638(f32, f32, f32) asm("func_00167638");
-void func_00167b98(void) asm("func_00167b98");
-void func_00167c30(void) asm("func_00167c30");
-void func_00167618(void) asm("func_00167618");
+void pad_set_repeat_timing(f32, f32, f32) asm("pad_set_repeat_timing");
+void pad_init_ports(void) asm("pad_init_ports");
+void pad_init_logical(void) asm("pad_init_logical");
+void pad_alarm_update(void) asm("pad_alarm_update");
 extern u32 D_0032b91c asm("D_0032b91c");
 void func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
-void func_001675b0(void) {
-    func_00167638(60.0f, 30.0f, 4.0f);
-    func_00167b98();
-    func_00167c30();
-    func_00102788(D_0032b91c, 0, 0x1adb0, func_00167618);
+void pad_system_init(void) {
+    pad_set_repeat_timing(60.0f, 30.0f, 4.0f);
+    pad_init_ports();
+    pad_init_logical();
+    func_00102788(D_0032b91c, 0, 0x1adb0, pad_alarm_update);
 }
 }  // namespace p4
 
 // 00167618 (src/anon/tiny_jal_tail_wrappers.cpp)
 namespace p5 {
-u32 func_00167b60() asm("func_00167b60");
-u32 func_00167e70() asm("func_00167e70");
-u32 func_00167618(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 pad_read_all_ports() asm("pad_read_all_ports");
+u32 pad_update_logical_all() asm("pad_update_logical_all");
+u32 pad_alarm_update(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = func_00167b60();
-    return func_00167e70();
+    r2 = pad_read_all_ports();
+    return pad_update_logical_all();
 }
 }  // namespace p5
 
@@ -179,7 +179,7 @@ namespace p6 {
 extern f32 D_004f5268 asm("D_004f5268");
 extern f32 D_004f526c asm("D_004f526c");
 extern f32 D_004f5270 asm("D_004f5270");
-void func_00167638(f32 x, f32 y, f32 z) {
+void pad_set_repeat_timing(f32 x, f32 y, f32 z) {
     D_004f5268 = x;
     D_004f526c = y;
     D_004f5270 = z;
@@ -207,7 +207,7 @@ extern f32 D_00349e10 asm("D_00349e10");
 extern f32 D_004f526c asm("D_004f526c");
 extern f32 D_004f5270 asm("D_004f5270");
 typedef struct S2 { s64 cur, trg, rel, rep; u8 pad[0x20]; f32 t; } S2;
-void func_001676b0(S2* p, s64 v) {
+void pad_update_button_state(S2* p, s64 v) {
     s64 x;
     p->rep = 0;
     x = p->cur ^ v;
@@ -226,7 +226,7 @@ void func_001676b0(S2* p, s64 v) {
 namespace p9 {
 u32 func_002f5d18(u32, u32, u32, u32) asm("func_002f5d18");
 extern u8 D_0034d7b0 asm("D_0034d7b0");
-u32 func_00167728(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 pad_port_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     *(u8*)((u32)r4 + (s32)(69)) = (u8)0u;
     r15 = (u32)&D_0034d7b0;
@@ -488,11 +488,11 @@ s32 func_00242bd0(void) asm("func_00242bd0");
 s32 func_00242a00(void) asm("func_00242a00");
 u64 func_00167778(Pad*, u8*) asm("func_00167778");
 void func_00167ad0(Pad*, u32) asm("func_00167ad0");
-void func_001676b0(Pad*, u64) asm("func_001676b0");
+void pad_update_button_state(Pad*, u64) asm("pad_update_button_state");
 void func_00167658(Pad*, u32) asm("func_00167658");
 static inline bool IsJp(s32 st) { return func_00105c30() == st || func_00105c30() == 8; }
 // Pad read: maps raw buttons (with region-dependent swaps) into the 64-bit button word.
-void func_001678f0(Pad* p) {
+void pad_read_port(Pad* p) {
     u8 buf[256];
     u8 ok = 0;
     u64 btn = 0;
@@ -523,7 +523,7 @@ void func_001678f0(Pad* p) {
 done:
     if (ok == 1) {
         if (p->connected != 1) p->btn = btn;
-        func_001676b0(p, btn);
+        pad_update_button_state(p, btn);
     } else func_00167658(p, 0);
     p->connected = ok;
     p->u.c.b69 = 0;
@@ -564,10 +564,10 @@ void u_call4_00167b08(u32 a, u32, u32, u32) {
 // 00167b60 (src/anon/batch_w18.cpp)
 namespace p14 {
 extern u8 D_0034d3c0[] asm("D_0034d3c0");
-u8 func_001678f0(void*) asm("func_001678f0");
-u8 func_00167b60(void) {
-    func_001678f0(D_0034d3c0);
-    return func_001678f0(D_0034d3c0 + 384);
+u8 pad_read_port(void*) asm("pad_read_port");
+u8 pad_read_all_ports(void) {
+    pad_read_port(D_0034d3c0);
+    return pad_read_port(D_0034d3c0 + 384);
 }
 }  // namespace p14
 
@@ -577,12 +577,12 @@ struct S384 { u8 d[384]; };
 extern S384 D_0034d3c0[] asm("D_0034d3c0");
 void sceDbcInit(void) asm("sceDbcInit");
 void func_002f5c70(u32) asm("func_002f5c70");
-void func_00167728(S384*, s32) asm("func_00167728");
-void func_00167b98(void) {
+void pad_port_init(S384*, s32) asm("pad_port_init");
+void pad_init_ports(void) {
     s32 i;
     sceDbcInit();
     func_002f5c70(0);
-    for (i = 0; i < 2; i++) func_00167728(&D_0034d3c0[i], i);
+    for (i = 0; i < 2; i++) pad_port_init(&D_0034d3c0[i], i);
 }
 }  // namespace p15
 
@@ -617,18 +617,18 @@ extern S167a D_0034d6c0[] asm("D_0034d6c0");
 extern S167b D_0034d3c0[] asm("D_0034d3c0");
 extern s32 D_004f5250 asm("D_004f5250");
 extern u32 D_0034d780 asm("D_0034d780");
-void func_00167f38(int) asm("func_00167f38");
-void func_00167c30(void) {
+void pad_set_button_map(int) asm("pad_set_button_map");
+void pad_init_logical(void) {
     for (int i = 0; i < 2; i++) D_0034d6c0[i].p = &D_0034d3c0[i];
     D_004f5250 = -1;
     D_0034d780 = 0;
-    func_00167f38(0);
+    pad_set_button_map(0);
 }
 }  // namespace p18
 
 // 00167c90 (src/anon/tiny_auto80_queue.cpp)
 namespace p19 {
-u64 func_00167c90(u32 a0, u32 a1) {  // flag_test_table
+u64 pad_map_buttons(u32 a0, u32 a1) {  // flag_test_table
     u64 t5 = *(u64*)((u32)*(u32*)((u32)a0 + (s32)(68)) + (s32)(0));
     u64 v0 = 0ull;
     u64 t6 = *(u64*)((u32)a1 + (s32)(0));
@@ -655,12 +655,12 @@ struct Vec4 {
         return *this;
     }
 } __attribute__((aligned(16)));
-u32 func_00167c90(u8*, void*) asm("func_00167c90");
+u32 pad_map_buttons(u8*, void*) asm("pad_map_buttons");
 extern u8 D_0036b628[] asm("D_0036b628");
 extern void* D_0034d7ac asm("D_0034d7ac");
-u32 func_00167cd0(u8* p) {
-    u32 r = func_00167c90(p, D_0036b628);
-    if (D_0034d7ac) r |= func_00167c90(p, D_0034d7ac);
+u32 pad_remap_port(u8* p) {
+    u32 r = pad_map_buttons(p, D_0036b628);
+    if (D_0034d7ac) r |= pad_map_buttons(p, D_0034d7ac);
     *(Vec4*)(p + 32) = *(Vec4*)(*(u8**)(p + 68) + 32);
     *(Vec4*)(p + 48) = *(Vec4*)(*(u8**)(p + 68) + 48);
     return r;
@@ -671,17 +671,17 @@ u32 func_00167cd0(u8* p) {
 // 00167d68 (src/anon/batch_w60.cpp)
 namespace p21 {
 void func_00167658(void*, s32) asm("func_00167658");
-u64 func_00167cd0(void*) asm("func_00167cd0");
-void func_001676b0(void*, u64) asm("func_001676b0");
+u64 pad_remap_port(void*) asm("pad_remap_port");
+void pad_update_button_state(void*, u64) asm("pad_update_button_state");
 struct Flags167 { u32 a : 1; u32 b : 1; };
 static inline bool flagA167(u8* p) { return ((Flags167*)(p + 72))->a; }
-void func_00167d68(u8* p) {
+void pad_update_logical(u8* p) {
     if (flagA167(p)) {
         func_00167658(p, 0);
     } else {
-        u64 v = func_00167cd0(p);
+        u64 v = pad_remap_port(p);
         if (*(u32*)(p + 72) & 2) *(u64*)p = v;
-        func_001676b0(p, v);
+        pad_update_button_state(p, v);
         if (*(s32*)(*(u8**)(p + 68) + 72) == 1) {
             *(u32*)(p + 72) &= ~2;
             return;
@@ -694,7 +694,7 @@ void func_00167d68(u8* p) {
 // 00167e00 (src/anon/tiny_wrappers_more.cpp)
 namespace p22 {
 u32 func_00167658(u32, u32, u32, u32) asm("func_00167658");
-u32 func_00167e00(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 pad_lock(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)(a0) + 72u) = (u32)(((u32)(((u32)(*(u32*)((u32)(a0) + 72u)))) | 0x1u));
     return func_00167658(a0, 0x00000000u, a2, a3);
 }
@@ -703,43 +703,43 @@ u32 func_00167e00(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00167e28 (src/anon/batch_w31.cpp)
 namespace p23 {
 void func_00167658(void*, int) asm("func_00167658");
-u64 func_00167cd0(void*) asm("func_00167cd0");
-void func_00167e28(u8* p) {
+u64 pad_remap_port(void*) asm("pad_remap_port");
+void pad_unlock(u8* p) {
     *(u32*)(p + 72) &= ~1;
     func_00167658(p, 0);
-    *(u64*)p = func_00167cd0(p);
+    *(u64*)p = pad_remap_port(p);
 }
 }  // namespace p23
 
 // 00167e70 (src/anon/batch_w19.cpp)
 namespace p24 {
-u8 func_00167d68(void*) asm("func_00167d68");
+u8 pad_update_logical(void*) asm("pad_update_logical");
 extern u8 D_0034d6c0[] asm("D_0034d6c0");
-u32 func_00167e70(void) {
-    func_00167d68(D_0034d6c0);
-    return func_00167d68(D_0034d6c0 + 96);
+u32 pad_update_logical_all(void) {
+    pad_update_logical(D_0034d6c0);
+    return pad_update_logical(D_0034d6c0 + 96);
 }
 }  // namespace p24
 
 // 00167ea8 (src/anon/batch_w20.cpp)
 namespace p25 {
-u8 func_00167e00(void*) asm("func_00167e00");
+u8 pad_lock(void*) asm("pad_lock");
 extern u8 D_0034d6c0[] asm("D_0034d6c0");
-s32 func_00167ea8(void) {
-    func_00167e00(D_0034d6c0);
-    return func_00167e00(D_0034d6c0 + 96);
+s32 pad_lock_all(void) {
+    pad_lock(D_0034d6c0);
+    return pad_lock(D_0034d6c0 + 96);
 }
 }  // namespace p25
 
 // 00167ee0 (src/anon/batch_w21.cpp)
 namespace p26 {
-void func_00167e28(void*) asm("func_00167e28");
+void pad_unlock(void*) asm("pad_unlock");
 extern u8 D_0034d6c0[] asm("D_0034d6c0");
-// Run func_00167e28 on both 96-byte entries of D_0034d6c0.
-void func_00167ee0(void) {
+// Run pad_unlock on both 96-byte entries of D_0034d6c0.
+void pad_unlock_all(void) {
     u8* p = D_0034d6c0;
     for (s32 i = 0; i < 2; i++) {
-        func_00167e28(p);
+        pad_unlock(p);
         p += 96;
     }
 }
@@ -766,7 +766,7 @@ extern u32 D_0034d788[] asm("D_0034d788");
 extern u32 D_0034d7ac asm("D_0034d7ac");
 extern u8 D_0034d6c0[] asm("D_0034d6c0");
 extern s32 D_004f5250 asm("D_004f5250");
-void func_00167f38(s32 idx) {
+void pad_set_button_map(s32 idx) {
     D_0034d7ac = D_0034d788[idx];
     u8* p = D_0034d6c0;
     u8* end = p + 192;
@@ -791,10 +791,10 @@ namespace p30 {
 extern u32 D_004f5250 asm("D_004f5250");
 extern u32 D_004f5258[] asm("D_004f5258");
 extern s32 D_0034d780 asm("D_0034d780");
-void func_00167f38(void) asm("func_00167f38");
-void func_00167fc8(void) {
+void pad_set_button_map(void) asm("pad_set_button_map");
+void pad_push_button_map(void) {
     D_004f5258[D_0034d780++] = D_004f5250;
-    func_00167f38();
+    pad_set_button_map();
 }
 }  // namespace p30
 
@@ -802,9 +802,9 @@ void func_00167fc8(void) {
 namespace p31 {
 extern s32 D_0034d780 asm("D_0034d780");
 extern u32 D_004f5258[] asm("D_004f5258");
-void func_00167f38(u32) asm("func_00167f38");
-void func_00168008(void) {
-    func_00167f38(D_004f5258[--D_0034d780]);
+void pad_set_button_map(u32) asm("pad_set_button_map");
+void pad_pop_button_map(void) {
+    pad_set_button_map(D_004f5258[--D_0034d780]);
 }
 }  // namespace p31
 

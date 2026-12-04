@@ -15,13 +15,13 @@ extern "C" {
 void func_002b9bd0(void);
 void func_00105a10(void);
 TASK_MANAGER* func_00102508(void*, u32);
-void func_0016f970(void);
+void YS__CACHE_BUFF__init_heap(void);
 void sceDmaReset(u32);
 void func_002f49c0(void);
 void func_00106490(u32);
-void func_001674c8(void);
+void iop_reboot_and_load_modules(void);
 void func_001385f8(void);
-void func_0016fa58(void);
+void YS__CACHE_BUFF__start_thread(void);
 void func_00105b58(void);
 void func_00102e40(void);
 void func_00168f18(void);
@@ -30,25 +30,25 @@ void func_001dcd50(void);
 void func_00226978(void);
 void func_00233580(void);
 void func_0011b3e0(void);
-void func_00102e18(void);
+void TITLE__Init(void);
 void func_00102bd8(void);
-void func_00103480(void);
+void MENU__initialize(void);
 void func_00105d50(void);
 void func_0023d260(void);
-void func_00104080(void);
-void func_00104560(void);
+void GUMIBATTLE__Init(void);
+void GUMIMENU__Init(void);
 void func_002cb530(void);
-void func_00105748(void*);
-void func_001029e8(TASK_MANAGER*);
+void SAVERAM__Init(void*);
+void TASK_MANAGER__execAllTasks(TASK_MANAGER*);
 void func_00102448(TASK*, u32);
-void func_00102730(TASK_MANAGER*);
-void func_00102750(TASK_MANAGER*);
-s32 func_00102a08(TASK_MANAGER*);
+void TASK_MANAGER__killAllTasks(TASK_MANAGER*);
+void TASK_MANAGER__destroy(TASK_MANAGER*);
+s32 TASK_MANAGER__countTasks(TASK_MANAGER*);
 TASK* TASK_MANAGER__create_thread(TASK_MANAGER*, u32, u32, void (*)(TASK*), u32);
-void func_00167ea8(void);
+void pad_lock_all(void);
 void func_0014a4b0(void);
-void func_00167ee0(void);
-void func_0014a4c0(void);
+void pad_unlock_all(void);
+void dk__SoftReset__enable(void);
 
 void func_00101d50(void);
 void func_00101d68(void);
@@ -127,13 +127,13 @@ void func_00101d50(void) {
 void func_00101d68(void) {
     func_00105a10();
     D_0032b91c = func_00102508(s_heap, sizeof(s_heap));
-    func_0016f970();
+    YS__CACHE_BUFF__init_heap();
     sceDmaReset(1);
     func_002f49c0();
     func_00106490(0x00875b2f);
-    func_001674c8();
+    iop_reboot_and_load_modules();
     func_001385f8();
-    func_0016fa58();
+    YS__CACHE_BUFF__start_thread();
     func_00105b58();
     func_00102e40();
     func_00168f18();
@@ -143,18 +143,18 @@ void func_00101d68(void) {
     func_00226978();
     func_00233580();
     func_0011b3e0();
-    func_00102e18();
+    TITLE__Init();
     func_00102bd8();
-    func_00103480();
+    MENU__initialize();
     func_00105d50();
     func_0023d260();
-    func_00104080();
-    func_00104560();
+    GUMIBATTLE__Init();
+    GUMIMENU__Init();
     func_002cb530();
-    func_00105748(D_0032bb30);
+    SAVERAM__Init(D_0032bb30);
     D_0032b9a0.start();
     for (;;) {
-        func_001029e8(D_0032b91c);
+        TASK_MANAGER__execAllTasks(D_0032b91c);
         D_0032b920 = (D_0032b920 + 1) % 1000;
     }
 }
@@ -173,16 +173,16 @@ void func_00101ea8(TASK* t) {
     s_procs.push_front(self);
     self->init(t);
     while (self->state != 3) {
-        if (self->state == 1) func_001029e8(self->tasks);
+        if (self->state == 1) TASK_MANAGER__execAllTasks(self->tasks);
         func_00102448(t, 0);
     }
-    func_00102730(self->tasks);
+    TASK_MANAGER__killAllTasks(self->tasks);
     self->end(t);
-    while (func_00102a08(self->tasks) > 0) {
-        func_001029e8(self->tasks);
+    while (TASK_MANAGER__countTasks(self->tasks) > 0) {
+        TASK_MANAGER__execAllTasks(self->tasks);
         func_00102448(t, 0);
     }
-    func_00102750(self->tasks);
+    TASK_MANAGER__destroy(self->tasks);
     self->tasks = 0;
     self->state = 0;
     s_procs.remove(self);
@@ -223,13 +223,13 @@ extern "C" s32 func_00102180(PROC** out) {
 }
 
 void func_001021d0(void) {
-    func_00167ea8();
+    pad_lock_all();
     func_0014a4b0();
 }
 
 void GAME_MODE__enable(void) {
-    func_00167ee0();
-    func_0014a4c0();
+    pad_unlock_all();
+    dk__SoftReset__enable();
 }
 
 // First running process, or 0.

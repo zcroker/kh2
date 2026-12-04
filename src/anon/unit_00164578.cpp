@@ -104,7 +104,7 @@ void func_00144e50(V*, Aab*, u32) asm("func_00144e50");
 void func_00141980(Obj*, u8*) asm("func_00141980");
 void func_00141c18(Obj*, s32, s32, s32, s32) asm("func_00141c18");
 void dk__OctCollFile__selectPolygon(Obj*, s32, V*, u16*, s32) asm("dk__OctCollFile__selectPolygon");
-s32 func_00141ff0(Obj*, Seg*, V*, u16*, s32) asm("func_00141ff0");
+s32 dk__OctCollFile__intersectLine(Obj*, Seg*, V*, u16*, s32) asm("dk__OctCollFile__intersectLine");
 void func_00164578(Obj*, Ent*, Sphere*, u16, s32*, V, f32) asm("func_00164578");
 s32 dk__OctCollFile__collisionSphere_2(Obj* o, Ent* e) asm("dk__OctCollFile__collisionSphere_2");
 s32 dk__OctCollFile__collisionSphere_2(Obj* o, Ent* e) {
@@ -163,7 +163,7 @@ s32 dk__OctCollFile__collisionSphere_2(Obj* o, Ent* e) {
             p0 = e->v0;
             p0.y -= e->h;
             Seg sg(p0, e->v48);
-            if (func_00141ff0(o, &sg, &out, &id, e->kind)) {
+            if (dk__OctCollFile__intersectLine(o, &sg, &out, &id, e->kind)) {
                 e->v48 = e->v0;
                 return 0;
             }

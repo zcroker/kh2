@@ -4,11 +4,11 @@ extern "C" {
 
 void func_00103ea0(s32);  // set_hook_ptr
 void func_00103500(s32);
-void func_00103c70(void);  // clear_hook_ptr
+void MENU__ClearMapJump(void);  // clear_hook_ptr
 void func_00103e78(void);
 void func_0023ed90(void);  // set_global_byte1
-u8 func_001384c0(void);  // get_global_347e08
-void func_001031d0(void);
+u8 dk__Pause__isDisable(void);  // get_global_347e08
+void MENU__exec(void);
 void func_00103100(void);
 struct S32b9e8 { u8 pad[0x20]; void* f20; void* f24; };
 extern S32b9e8 D_0032b9e8;
@@ -22,7 +22,7 @@ void dk__RectBase__createPacket(u8*);
 extern void* D_00349da8[];
 extern u64 D_0036b0e0;
 // Constructor: two GIF-tag style 4-qword blocks at +0x100.
-void func_0014ba90(u8* p);  // 0x0014ba90: definition moved into src/anon/unit_0014b838.cpp
+void dk__RectScis__RectScis(u8* p);  // 0x0014ba90: definition moved into src/anon/unit_0014b838.cpp
 
 struct S15b { u8 pad[436]; f32 f; };
 union U15b { S15b* p; f32 f; };
@@ -59,13 +59,13 @@ void YS__trap_tutorial_pause(u32* a);  // 0x00175370: definition moved into src/
 s32 func_00181a70(u32, u32);
 u32* func_00189068(u32, u32);
 // Increments a counter, saturating at 9999.
-void func_001890a8(u32 a, u32 b);  // 0x001890a8: definition moved into src/anon/unit_00188848.cpp
+void YS__SAVERAM_BATTLE__inc_kill_count(u32 a, u32 b);  // 0x001890a8: definition moved into src/anon/unit_00188848.cpp
 
 union U195 { u8* p; f32 f; };
 extern U195 D_00352130;
-void func_001957e8(f32* p);  // 0x001957e8: definition moved into src/anon/unit_00194790.cpp
+void YS__SPEC__SPEC(f32* p);  // 0x001957e8: definition moved into src/anon/unit_00194790.cpp
 
-bool func_0013ef80(void);  // get_global_byte_358700
+bool dk__JumpEffect__outIsExist(void);  // get_global_byte_358700
 u8* func_0014aba8(void);
 bool func_00197c28(u8* p);  // 0x00197c28: definition moved into src/anon/unit_00195d00.cpp
 
@@ -75,7 +75,7 @@ u8 func_0019f060(u8*);
 // 00199030: moved to src/anon/unit_00198e40.cpp
 
 s32 func_001ab820(u32);
-f32 func_00192fb8(u32*);  // mul_float4x8
+f32 YS__MESSAGE__STYLE__get_h_scale(u32*);  // mul_float4x8
 // Picks a 16-byte table entry by rounding count * ratio.
 u8* func_001aa310(u32 a0, u32* a, u8* tbl);  // 0x001aa310: definition moved into src/anon/unit_001a9130.cpp
 
@@ -88,7 +88,7 @@ struct S1bb { u32 f0; u32 flags; };
 union U1bb { S1bb* p; u32 w; };
 extern U1bb D_01d49320;
 extern u32 D_0034f240;
-void func_0014ca20(void);
+void dk__Timer__end(void);
 void func_001d6c58(void);
 void func_001c11a8(u32);
 void func_001c1130(u32);  // copy_record_block_to_table
@@ -204,7 +204,7 @@ void worldmap__Libretto__flush(u32* p);  // 0x002be4b0: definition moved into sr
 // Splits n into count decimal digits (most significant first); returns digits used (min 1).
 s32 func_002c5238(s32 n, s32 count, s32* out);  // 0x002c5238: definition moved into src/anon/unit_002c4ca8.cpp
 
-void func_00182f28(u32);  // store_global_35ed04
+void YS__UNIT__SetPlayer(u32);  // store_global_35ed04
 void func_00319f88(u8*);
 void YS__OBJ_ATTACK__clear(u8*);  // array8_free_slots
 void func_001c0248(u8*);
@@ -220,7 +220,7 @@ void u_call4_dtor(u32 a, u32, u32, u32) asm("_Z16u_call4_002d0f38jjjj");
 void u_call4_dtor(u32 a, u32, u32, u32);  // 0x002d0f38: definition moved into src/anon/unit_002cf260.cpp
 
 void func_001dc818(u32);
-u32 func_0016ac38(u8*, s32, u32, u32, u32);
+u32 YS__OBJ__start_pax(u8*, s32, u32, u32, u32);
 void Ti__MGHachimitsuPod__set_run_effect(u8* p, s32 id);  // 0x002db610: definition moved into src/anon/unit_002da040.cpp
 
 // Inverts an orthonormal 4x4 matrix (transpose 3x3, negate rotated translation).

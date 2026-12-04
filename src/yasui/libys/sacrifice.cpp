@@ -102,7 +102,7 @@ u32 func_0017df58(s32) asm("func_0017df58");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 u32 func_0016a070(u32) asm("func_0016a070");
 s32 func_001c9958(s32, u32) asm("func_001c9958");
-s32 func_0017e358(u32) asm("func_0017e358");
+s32 YS__FRIEND__can_sacrifice(u32) asm("YS__FRIEND__can_sacrifice");
 static inline bool tooFar(s32 mode) { return 1.0f < func_001bbfd0(mode); }
 s32 func_001c99b0(s32 mode) asm("func_001c99b0");
 s32 func_001c99b0(s32 mode) {
@@ -118,7 +118,7 @@ s32 func_001c99b0(s32 mode) {
         if (!func_001c9958(mode, c)) continue;
         if (!c) { res = 2; break; }
         cnt++;
-        if (!func_0017e358(m)) res = 1;
+        if (!YS__FRIEND__can_sacrifice(m)) res = 1;
     }
     return cnt ? res : 2;
 }
@@ -200,7 +200,7 @@ s32 YS__OBJ__is_exist(s32) asm("YS__OBJ__is_exist");
 void* func_001a8bd0(s32) asm("func_001a8bd0");
 s32 func_001a8bf8(void*, s32) asm("func_001a8bf8");
 u8* func_001a8b28(void) asm("func_001a8b28");
-u8* func_0017e4f8(u16, s32, f32, f32, f32) asm("func_0017e4f8");
+u8* YS__FRIEND__AppearNearPlayer(u16, s32, f32, f32, f32) asm("YS__FRIEND__AppearNearPlayer");
 void func_001ad990(u8*, f32, f32, f32) asm("func_001ad990");
 u8* func_001c9c78(s32 a0) asm("func_001c9c78");
 u8* func_001c9c78(s32 a0) {
@@ -213,7 +213,7 @@ u8* func_001c9c78(s32 a0) {
         if (func_001a8bf8(m, i) == a0) break;
     }
     if (i >= 3) return 0;
-    r = func_0017e4f8(*(u16*)(func_001a8b28() + a0 * 2 + 16), 0, 100.0f, 200.0f, 300.0f);
+    r = YS__FRIEND__AppearNearPlayer(*(u16*)(func_001a8b28() + a0 * 2 + 16), 0, 100.0f, 200.0f, 300.0f);
     if (r != 0) {
         if (!(*(u32*)(r + 2040) & 0x10)) {
             f32 c = 15.0f;
@@ -268,10 +268,10 @@ s32 func_001c9df8(void) {
 namespace n001c9e50 {
 void func_00102448(void*, u32) asm("func_00102448");
 s32 func_00197920(void) asm("func_00197920");
-s32 func_0017a6c8(void*) asm("func_0017a6c8");
+s32 YS__PLAYER__IsMotionCapture(void*) asm("YS__PLAYER__IsMotionCapture");
 void YS__SACRIFICE__WaitStable(void* a) asm("YS__SACRIFICE__WaitStable");
 void YS__SACRIFICE__WaitStable(void* a) {
-    while (func_00197920() || func_0017a6c8(a)) func_00102448(a, 0);
+    while (func_00197920() || YS__PLAYER__IsMotionCapture(a)) func_00102448(a, 0);
 }
 }  // namespace n001c9e50
 

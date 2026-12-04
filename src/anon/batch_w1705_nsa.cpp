@@ -51,12 +51,12 @@ struct W1705Owner {
 
 extern "C" {
 s32 func_001064a8(s32);
-void func_0011b6a8(W1705Mtx*);
+void fmatrix_set_identity(W1705Mtx*);
 void func_0011b7b0(W1705Mtx*, W1705Vec*);
 void func_0011c4e8(f32, s32, W1705Mtx*, W1705Motion*, s32, s32, s32);
 void kn__ModelObj__playAnimation(f32, s32);
 u8 u_call4_00139d78(s32) asm("_Z16u_call4_00139d78jjjj");
-f32 func_0014ce78(void);
+f32 dk__Vsync__getFuncFrameTime(void);
 void func_0023d820(W1705Owner*);
 f32 func_0023e700(W1705Owner*);
 

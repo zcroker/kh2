@@ -54,7 +54,7 @@ f32 __truncdfsf2(u64) __attribute__((const));
 s32 func_003142e0(u64, u64) __attribute__((const));
 
 W1831QV* YS__OBJ__get_pos(W1831Obj*);
-s32 func_00143b60(W1831Seg, W1831QV*, s32);
+s32 dk__Octree__intersectLine_2(W1831Seg, W1831QV*, s32);
 
 f32 Ts__ACTION_LIB__HeightFromFloor(W1831Obj* o);  // 0x002edd20: definition moved into src/anon/unit_002ecdb0.cpp
 

@@ -48,7 +48,7 @@ void wt_00105e68(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_00105e68jjjj");
 
 extern s32 D_003417a8;
 extern s32 D_00341788[];
-s32 func_00112a58(s32 a0);  // 0x00112a58: definition moved into src/anon/unit_001117d8.cpp
+s32 friend_obj_list_get(s32 a0);  // 0x00112a58: definition moved into src/anon/unit_001117d8.cpp
 
 extern s32 D_00351eb8;
 extern s32 D_00351ec0;
@@ -57,5 +57,5 @@ extern s32 D_00351ec8;
 
 struct VObj_w1671 { void** vt; };
 s32 func_0011f078(void*, s32);
-void func_0011c890(u8* a0, s32 a1);  // 0x0011c890: definition moved into src/anon/unit_0011c128.cpp
+void kn__ModelObj__resetStealth(u8* a0, s32 a1);  // 0x0011c890: definition moved into src/anon/unit_0011c128.cpp
 }

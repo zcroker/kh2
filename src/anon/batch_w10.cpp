@@ -5,20 +5,20 @@ typedef void (*VFn)(void*);
 extern "C" {
 u32 kn__Friend__getFlag(void*);  // get_field2940
 void func_00112730(void*, u32);
-void* func_00124748(void*, s32);  // list_nth_node_rel
+void* kn__ModelMulti__getModel(void*, s32);  // list_nth_node_rel
 void* func_0016e920(void*, void*);
 void func_0016f6a0(void*, void*);
 void func_0016adc8(void*, void*);
 void func_001ad990(void*, f32, f32, f32);
 void func_001b1bb8(void*, u32, u32, u32, s32, f32);
-void* func_00180698(void);
+void* YS__MOTION__get_motion(void);
 void func_0016cc18(void*, void*, void*, void*, s32);
 void func_001a1840(void*);
 void YS__SHEET__load(void*, s32);
 void YS__BTLOBJ__add_mp(void*, void*);
 void func_001a1990(void*, void*, u8);
 void* func_0016bff0(void*);
-void func_001956d0(void*, void*);
+void YS__HISTORY__set(void*, void*);
 void func_001b7f88(void);
 void func_001bdc18(void*);
 void func_001bd5b0(void*, u32, s32);
@@ -38,7 +38,7 @@ void func_0023fbc8(void);
 void func_00288648(void);
 s16* func_00253330(s32);
 void func_00103500(s32);
-void func_001037b8(void);
+void MENU__startPauseTask(void);
 void* func_0014aba8(void);
 void func_0014aa58(void*, s32, s32);
 void func_00287cc0(s32);

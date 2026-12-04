@@ -3,13 +3,13 @@
 struct Q128 { u32 w[4]; };
 
 extern "C" {
-void func_00113668(void*);
+void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
-void func_0011ee58(void*);  // set_vtbl_347940
+void kn__Model__dtor_base(void*);  // set_vtbl_347940
 void func_00106420(void*);
-void* func_00124748(void*, s32);  // list_nth_node_rel
+void* kn__ModelMulti__getModel(void*, s32);  // list_nth_node_rel
 void func_002ba848(s32);
-void func_00136a18(void);
+void dk__BGSE__terminate(void);
 void func_0013f030(void);
 void* func_00102c80(void);
 void TASK_MANAGER__create_thread(u32, s32, u32, void*, s32);
@@ -21,7 +21,7 @@ void func_001024a8(void*);
 u8 func_00176db0(void*, u32);
 u8 func_0016b558(void*, u32);
 u32 func_001a7588(u32, u32, u32, u32);
-void* func_00168b38(void*, s32, s32);  // entry_array_find_nth
+void* bar_find_nth(void*, s32, s32);  // entry_array_find_nth
 void YS__ACT__callback(void*, s32, void*, s32);
 void YS__LOCKON__release(void*);
 u8* func_0019f7d0(void);
@@ -104,7 +104,7 @@ void* func_002cd910_f(void*, u32, f32) asm("_Z13func_002cd910f");
 
 void func_00114cc8(void** p);  // 0x00114cc8: definition moved into src/anon/unit_00114a90.cpp
 
-void func_001207c8(void** p);  // 0x001207c8: definition moved into src/anon/unit_00120520.cpp
+void kn__ModelSKL__dtor_delete(void** p);  // 0x001207c8: definition moved into src/anon/unit_00120520.cpp
 
 typedef s32 (*VFn2)(void*, s32);
 s32 kn__ModelMulti__partName2matrixNo(void* a, s32 b);  // 0x00123d90: definition moved into src/anon/unit_00123990.cpp
@@ -131,7 +131,7 @@ void trap_bg_cross_pos(u32* v);  // 0x001732c8: definition moved into src/anon/u
 // 00180408: moved to src/anon/unit_00180408.cpp
 
 // 00188430: moved to src/anon/unit_00185d10.cpp
-void func_00188430(u8* p, u32 a1, u32 a2);
+void YS__ACT__reflect(u8* p, u32 a1, u32 a2);
 
 void func_0019c970(void* p);  // 0x0019c970: definition moved into src/anon/unit_0019ba60.cpp
 

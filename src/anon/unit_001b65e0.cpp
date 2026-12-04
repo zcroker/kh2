@@ -44,7 +44,7 @@ void func_00170320(s32);
 void func_0016ef28(s32);
 void func_00170888(void*);
 s32 YS__OBJ__is_exist(W1624Obj*);
-s32 func_00180618(void*);
+s32 YS__MOTION__is_in_loop(void*);
 s32 func_001c9df8(void);
 void func_00102448(void*, s32);
 void func_001b1c10(W1624Eff*, f32);
@@ -54,12 +54,12 @@ void* func_001050d8(u32);
 void* func_0016e920(s32);
 s32 YS__OBJ__get_pos(W1624Obj*);
 void func_001d0980(W1624Obj*, void*, s32, s32, s32, f32);
-void func_0017f488(void*, s32, f32, f32);
+void YS__MOTION__start_2(void*, s32, f32, f32);
 void func_001b6ab8(W1624Change*);
-void func_00190570(W1624Obj*, W1624Obj*);
+void YS__TARGET__Replace(W1624Obj*, W1624Obj*);
 void func_001995b8(W1624Obj*, W1624Obj*);
 void func_001e0230(W1624Obj*, W1624Obj*);
-void func_0018ef98(W1624Obj*, W1624Obj*);
+void YS__ATTACK__Replace(W1624Obj*, W1624Obj*);
 void func_00197e08(W1624Obj*, W1624Obj*);
 void func_001b1360(W1624Obj*, W1624Obj*);
 void func_002edca0(W1624Obj*, W1624Obj*);
@@ -101,7 +101,7 @@ void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y)
         func_0016ef28(c->form);
         func_00170888(task);
         
-                while (YS__OBJ__is_exist(c->obj) && !func_00180618(c->obj->motion) && func_001c9df8())
+                while (YS__OBJ__is_exist(c->obj) && !YS__MOTION__is_in_loop(c->obj->motion) && func_001c9df8())
                 func_00102448(task, 0);
 
         func_00102448(task, 2);
@@ -128,7 +128,7 @@ void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y)
     n->facc = c->obj->facc;
     c->obj->facc = 0;
     if (c->obj->f7f8 & 4) {
-        func_0017f488(c->obj->motion, 0, 0.0f, 0.0f);
+        YS__MOTION__start_2(c->obj->motion, 0, 0.0f, 0.0f);
         n->mode = 3;
     } else if (c->form < 7) {
         u32 fl = c->flags & 1;
@@ -145,10 +145,10 @@ void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y)
         }
     }
     func_001b6ab8(c);
-    func_00190570(c->obj, n);
+    YS__TARGET__Replace(c->obj, n);
     func_001995b8(c->obj, n);
     func_001e0230(c->obj, n);
-    func_0018ef98(c->obj, n);
+    YS__ATTACK__Replace(c->obj, n);
     func_00197e08(c->obj, n);
     func_001b1360(c->obj, n);
     func_002edca0(c->obj, n);

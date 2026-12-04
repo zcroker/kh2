@@ -29,7 +29,7 @@ static inline f32 Dot10ce(const V10ce& a, const V10ce& b)
 
 extern "C" {
 extern u8* D_00341708;
-V10ce func_00190388(u8*);  // vec4_from_arg
+V10ce YS__TARGET__get_pos(u8*);  // vec4_from_arg
 V10ce* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 f32 func_001142d0(u32);  // get_float_at_ptr108
 f32 func_00114380(u32);
@@ -198,8 +198,8 @@ u32 func_00177860(u8*);
 s32 func_001c3618(u32, s32);
 D1791* func_001ce300(s32);  // to_1ce2a0_index_minus1
 void func_0016aef0(u8*, V1791*);
-void func_0017f488(u8*, s32, f32, f32);
-void func_0016ac38(u8*, s32, s32, s32, s32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
 void func_0016bd60(u8*, s32);
 void func_00176a60(u8*, f32);
 
@@ -211,18 +211,18 @@ extern "C" {
 extern u8 D_0034ebc8[];
 extern u32 D_01c60528[];
 extern f32 D_01c60520;
-void func_00175670(u8*, u32, s32, u32);
+void YS__PARTY__ctor_b(u8*, u32, s32, u32);
 u32 func_0016a070(u8*);
 u8* func_001a1540(u32);
 u32 func_0016f6a0(u32, s32);
-void func_00176168(u8*, u32, s32);
+void YS__PARTY__set_weapon(u8*, u32, s32);
 
 // 0017da90: moved to src/yasui/libys/friend.cpp
 }
 
 // ---- 00180058
 extern "C" {
-u8* func_00168b88(u32, s32, s32, s32);  // find_entry16_by_half_word
+u8* bar_find_named(u32, s32, s32, s32);  // find_entry16_by_half_word
 void YS__MOTION__start_motion(u8*, u32, f32, f32);
 void func_00180800(u8*, s32);
 
@@ -235,8 +235,8 @@ struct Info1857 { s32 id; u8 pad[68]; u16 bits; };
 struct Obj1857;
 struct VT1857 { u8 pad[72]; void (*f72)(Obj1857*); };
 struct Obj1857 { VT1857* vt; u32 pad; Info1857* info; u8 pad2[256]; u32 flags; u8 pad3[2276]; u32 w2548; };
-void func_0016ac38_185770(Obj1857*, s32, s32, s32, s32) asm("func_0016ac38");
-void func_001940b8(Obj1857*, s32, s32, s32, f32, f32);  // obj_set_bytes_and_lerp
+void func_0016ac38_185770(Obj1857*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
+void YS__OBJ__set_fog(Obj1857*, s32, s32, s32, f32, f32);  // obj_set_bytes_and_lerp
 s32 func_0019c650(u32);
 void func_00177638(u32);
 
@@ -326,7 +326,7 @@ double func_00313b80(f32);  // float_to_double
 s32 func_003142e0(double, double);  // double_compare
 V1d24 YS__OBJ__get_dir(O1d24*);
 void func_0016bd60_1d2418(O1d24*, s32) asm("func_0016bd60");
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
 
 void YS__LMPLAYER__swim(O1d24* o);  // 0x001d2418: definition moved into src/anon/unit_001d14e0.cpp
@@ -623,7 +623,7 @@ void func_002ce958(u8*, s32, u32, s32);
 void func_002e34b8(u8*);
 void func_002ceae8(u8*, Buf2e0d*, void*);
 u8* func_001708f8(Buf2e0d*, s32);
-u8* func_00168b38(u8*, s32, s32);  // entry_array_find_nth
+u8* bar_find_nth(u8*, s32, s32);  // entry_array_find_nth
 void func_002e34c0(u8*, u32);
 u32 func_001050c8(void);
 u8* func_001063c0(u32, u32);
@@ -632,7 +632,7 @@ void func_00102c80(void);
 void func_002e1020(u8*);
 void Ti__MiniGame__create_task(s32, void*);
 void func_0016bd60(u8*, s32);
-u8* func_0016b740(s32);
+u8* YS__OBJ__SearchByEntry(s32);
 
 void Ti__MG_ALEscape__MG_ALEscape(u8* p, u32 a);  // 0x002e0d28: definition moved into src/anon/unit_002de3c8.cpp
 }

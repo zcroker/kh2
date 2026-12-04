@@ -36,9 +36,9 @@ void func_00105110(void*);
 u8* func_001a5420(void*, u8*, void*);
 Vn1cc0 YS__OBJ__get_target_pos(u8*);
 s32 o1cc220_get_entry_id(void*) asm("_ZN2YS3OBJ12get_entry_idEv");
-O1cc220* func_00186078(O1cc220*);
+O1cc220* YS__BTLOBJ__Each(O1cc220*);
 s32 c1cc220_00186ce8(O1cc220*) asm("_Z28YS__BTLOBJ__is_damage_motionjjjj");
-s32 func_00186d18(O1cc220*);
+s32 YS__BTLOBJ__is_reflect_motion(O1cc220*);
 s32 YS__PRIZEEFFECT__can_get(void*, O1cc220*, f32, f32);
 void YS__PRIZEEFFECT__get(void*, O1cc220*, s32);
 s32 func_001991a8(s32, s32);
@@ -130,14 +130,14 @@ s32 YS__PRIZE_CA___OVR_check_get(void* self, void* target)
 {
     bool special = o1cc220_get_entry_id(self) == 0x898;
     O1cc220* p = 0;
-    while ((p = func_00186078(p)) != 0) {
+    while ((p = YS__BTLOBJ__Each(p)) != 0) {
         if (!(p->flags & 0x80)) {
             if (!(p->flags & 0x10)) continue;
             if (!special) continue;
         }
         if (p->flags2 & 4) continue;
         if (c1cc220_00186ce8(p)) continue;
-        if (func_00186d18(p)) continue;
+        if (YS__BTLOBJ__is_reflect_motion(p)) continue;
         if (!YS__PRIZEEFFECT__can_get(target, p, D_0036d4a8, 0.0f)) continue;
         return func_001cc310(p, target);
     }

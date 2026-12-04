@@ -11,7 +11,7 @@ u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 
 // 00132e28: look up an entry, flag the owner and hand the entry's data to 00132720
 u8* func_00132c68(void*, u32);
-s32 func_001325c8(void*, s32, u32);
+s32 kn__TEXAnmWork__getSequenceNo(void*, s32, u32);
 void func_00132720(void*, u8*);
 void kn__TEXAnmWork__set(u8* a, u32 b);  // 0x00132e28: definition moved into src/anon/unit_00131418.cpp
 
@@ -23,7 +23,7 @@ PktHdr* wtarget_00133938(PktHdr** pp, PktHdr* next, u32 id, u32 a3, u32 a4);  //
 // 00143ae0
 extern void* D_00348804;
 void func_00141c18(void*, u32, u32, u32, u32);
-void func_00141ff0(void*, u32, u32, u32, u32);
+void dk__OctCollFile__intersectLine(void*, u32, u32, u32, u32);
 void dk__Octree__intersectLineMap_2(u32 a, u32 b, u32 c, u32 d);  // 0x00143ae0: definition moved into src/anon/unit_00142c90.cpp
 
 // 0014ce88: count frames then derive a scaled time step and its reciprocal
@@ -46,7 +46,7 @@ void func_0015c068(u8* p, void* a);  // 0x0015c068: definition moved into src/an
 
 // 0016be98: returns a 128-bit value by hidden pointer
 struct L16be98 { u32 a, b, c, d; u128 v; };
-void* func_0016bc20(u8*, s32, s32);
+void* YS__OBJ__search_collision(u8*, s32, s32);
 void YS__COLLISION__set(void*, u8*, void*);
 u128* func_0016be98(u128* out, u8* a);  // 0x0016be98: definition moved into src/anon/unit_00169f98.cpp
 
@@ -56,7 +56,7 @@ void func_0014aa58(void*, s32, s32);
 // 0016e000: moved to src/anon/unit_0016d2e0.cpp
 
 // 0017cb78
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_00180c88(u8*, s32, f32);
 // 0017cb78: moved to src/anon/unit_0017c400.cpp
 
@@ -66,7 +66,7 @@ extern u32 D_01c60be0[];
 u8* func_00187ab8(void*, u32);
 void func_00188398(u8*, u16, u32*, s32);
 // 001884d0: moved to src/anon/unit_00185d10.cpp
-void func_001884d0(u8* a, u32* b);
+void YS__ACT__listen(u8* a, u32* b);
 
 // 00196e00
 struct Fl196 { u16 h0; u16 b0 : 1; u16 b1 : 4; u16 b5 : 1; };
@@ -83,10 +83,10 @@ extern u32 D_0035037c;
 void func_00196e00(O196* a);  // 0x00196e00: definition moved into src/anon/unit_00195d00.cpp
 
 // 0019ecb0: start the blur effect
-void func_0014a7e8(s32);
+void dk__Blur__setBlurType(s32);
 void func_0014a768(u8);
 void func_0014a788(u16, u16);
-void func_0014a7b8(f32, u32);
+void dk__Blur__setBlurRot(f32, u32);
 void func_0014a7f8(s32);
 void func_001ad990(u8*, f32, f32, f32);
 struct BlurState { u32 started : 1; u32 rest : 31; void* on; u8 b8; u8 p9[3]; u16 x; u16 p0e; u16 y; u16 p12; f32 f20; u32 i24; u8 tail[4]; };
@@ -178,7 +178,7 @@ void func_002bc518(void);
 s32 func_00228378(void);
 void func_0023d230(s32);
 u32 sa__EVENT__getEventPriority(void);  // limit_15000_or_25000
-void func_00102c48(s32, u32, void*, s32);
+void FIELD__CreateThread(s32, u32, void*, s32);
 void func_00226ce8(s32);
 void func_00226dc8(void);  // 0x00226dc8: definition moved into src/anon/unit_00224780.cpp
 

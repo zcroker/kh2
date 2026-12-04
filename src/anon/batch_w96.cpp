@@ -16,7 +16,7 @@ void YI__SEQUENCE__Init(u32, u32, u32);
 void func_00239bf8(u32, u32);
 void dk__NEXT_EXP__initNumber(u32);
 u32 func_0023aa78(u32);
-void func_0014fc40(u32, u32, u32, u32, u32, u32);
+void dk__INFO_BASE__create(u32, u32, u32, u32, u32, u32);
 void func_00139598(u32);
 s32 func_00155758(u32, s32*, s32*, s32*, s32*, f32*);
 s32 func_00139d78(u8*);
@@ -42,7 +42,7 @@ void func_0014b220(u32, u32, u32, u32, u32);
 extern u8 D_0034c6e0[];
 extern u8 D_0034c6c8[];
 extern u8 D_004f3820[];
-u8* func_00186078(u8*);
+u8* YS__BTLOBJ__Each(u8*);
 s32 YS__OBJ__is_exist(u8*);
 Q16* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 void func_00182980(void*, Q16*);
@@ -74,7 +74,7 @@ f32 fabsf(f32);  // fabsf
 void func_002fee78(char*, const char*, ...);
 u32 func_00170b30(u32);  // alloc_align128
 void func_00168328(char*, u32);
-u8* func_00168b38(u32, u32, u32);  // entry_array_find_nth
+u8* bar_find_nth(u32, u32, u32);  // entry_array_find_nth
 void func_001aad28(u32, u32, u32, u32, u32, u32);
 void func_00170c00(u32);
 extern const char* D_00350a2c;
@@ -181,7 +181,7 @@ struct Seq_w96 {
 typedef f32 (*LenFn_w96)(u8*);
 void func_002ef180(Seq_w96*, f32, f32);
 void func_002eef08(Seq_w96*, u32, f32);
-void func_00189f20(u32, void (*)(void), u32, f32);
+void YS__ANMATR__each_range(u32, void (*)(void), u32, f32);
 void func_002ef148(void);
 struct Bigint_w96 { Bigint_w96* next; s32 k; s32 maxwds; s32 sign; s32 wds; u32 x[1]; };
 Bigint_w96* _Balloc(void*, s32);
@@ -192,7 +192,7 @@ void dk__NEXT_EXP__create(u32 a0, u32 a1, u32, u32) asm("_Z20dk__NEXT_EXP__creat
 void dk__NEXT_EXP__create(u32 self, u32 id, u32, u32);  // 0x001521c8: definition moved into src/anon/unit_0014ecb8.cpp
 
 // 001558b8: moved to src/anon/unit_00153ea0.cpp
-void func_001558b8(u32 self, u32 a1, s32 idx);
+void dk__GAUGE_PLAYER__createCircle(u32 self, u32 a1, s32 idx);
 
 // Sets up a row of up to 8 child panels and centres them horizontally.
 void dk__Exp__create(u32 self, u32 a1, u32 a2, u32 a3);  // 0x0015b368: definition moved into src/anon/unit_0015b100.cpp

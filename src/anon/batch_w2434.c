@@ -30,4 +30,4 @@ struct O_0011efe8;
 struct Ovt_0011efe8 { u8 pad[0x30]; s32 (*fn)(struct O_0011efe8*); };
 struct O_0011efe8 { struct Ovt_0011efe8* vt; };
 
-void func_0011efe8(struct O_0011efe8* o, u8* p);  // 0x0011efe8: definition moved into src/anon/unit_0011c128.cpp
+void kn__Model__clearDisplayFlag(struct O_0011efe8* o, u8* p);  // 0x0011efe8: definition moved into src/anon/unit_0011c128.cpp

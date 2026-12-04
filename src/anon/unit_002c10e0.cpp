@@ -332,7 +332,7 @@ void wm_exit() {
 
 // ---- 002c17d8 from src/anon/batch_w41.cpp
 namespace n002c17d8 {
-void func_0017f488(u8*, u32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, u32, u32, f32, f32) asm("func_0017f5e0");
 void worldmap__ActionWarp__start(u32, u8* p) asm("worldmap__ActionWarp__start");
 void worldmap__ActionWarp__start(u32, u8* p) {
@@ -340,7 +340,7 @@ void worldmap__ActionWarp__start(u32, u8* p) {
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(p + 32) : "memory");
     f32 z = 0.0f;
     u8* q = p + 320;
-    func_0017f488(q, 161, z, z);
+    YS__MOTION__start_2(q, 161, z, z);
     func_0017f5e0(q, 0, 0, z, z);
 }
 }  // namespace n002c17d8
@@ -379,7 +379,7 @@ u8* func_002c18d0(u8* r) {
 // ---- 002c18e0 from src/anon/batch_w36.cpp
 namespace n002c18e0 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
-void func_0017f488(u8*, u32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_002c5f78(u8*) asm("func_002c5f78");
 void func_002c18e0(u32, u8* p) asm("func_002c18e0");
 void func_002c18e0(u32, u8* p) {
@@ -389,18 +389,18 @@ void func_002c18e0(u32, u8* p) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
         : : "r"(&tmp), "r"(p + 16), "f"(s) : "$8", "memory");
     if (d != &tmp) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(&tmp) : "$8", "memory");
-    func_0017f488(p + 320, 154, 0.0f, 0.0f);
+    YS__MOTION__start_2(p + 320, 154, 0.0f, 0.0f);
     func_002c5f78(p);
 }
 }  // namespace n002c18e0
 
 // ---- 002c1950 from src/anon/batch_w207.cpp
 namespace n002c1950 {
-void func_0017f488(void*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 u32 func_002c5fa0(u32) asm("func_002c5fa0");
 u32 worldmap__ActionDash__end(u32 a, u32 b) asm("worldmap__ActionDash__end");
 u32 worldmap__ActionDash__end(u32 a, u32 b) {
-    func_0017f488((void*)(b + 320), 0, 8.0f, 0.0f);
+    YS__MOTION__start_2((void*)(b + 320), 0, 8.0f, 0.0f);
     return func_002c5fa0(b);
 }
 }  // namespace n002c1950
@@ -416,12 +416,12 @@ u32 func_002c1990(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 002c19b0 (gap, never written): vtable 0x361ae8 slot 6
 namespace n002c19b0 {
-s32 func_00180618(u8*) asm("_Z16ctarget_00180618jjjj");
+s32 YS__MOTION__is_in_loop(u8*) asm("_Z22YS__MOTION__is_in_loopjjjj");
 void change_action(u8*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 void func_002c19b0(u32, u8* o) asm("func_002c19b0");
 void func_002c19b0(u32, u8* o) {
     *(f32*)(o + 28) = *(f32*)(*(u8**)(o + 300) + 36);
-    if (!func_00180618(o + 320)) return;
+    if (!YS__MOTION__is_in_loop(o + 320)) return;
     u32 t = *(u32*)(*(u8**)(o + 2884) + 8) & 1;
     if (t) return;
     change_action(o, 47);
@@ -523,11 +523,11 @@ done:
 namespace n002c1be0 {
 u32 getCourse(u8*) asm("_ZN8worldmap4Gumi9getCourseEv");
 u8* courseGet(u32) asm("_ZN2YS6COURSE3GetEi");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void func_002c1be0(u8* p) asm("func_002c1be0");
 void func_002c1be0(u8* p) {
     u8* c = courseGet(getCourse(p));
-    if (p[2792] == 1 && c[0] == 2) func_0016ac38(p, 0, 1, 0, 0);
+    if (p[2792] == 1 && c[0] == 2) YS__OBJ__start_pax(p, 0, 1, 0, 0);
 }
 }  // namespace n002c1be0
 
@@ -559,25 +559,25 @@ u32 func_002c1c88(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 002c1cb0 from src/anon/batch_w52.cpp
 namespace n002c1cb0 {
-void func_00161000(u8) asm("func_00161000");
-void func_00160fd0(u8) asm("func_00160fd0");
+void dk__BgObj__hideNth(u8) asm("dk__BgObj__hideNth");
+void dk__BgObj__showNth(u8) asm("dk__BgObj__showNth");
 void func_002c1cb0(u8* c, s32 mode) asm("func_002c1cb0");
 void func_002c1cb0(u8* c, s32 mode) {
     switch (mode) {
     case 1:
-        func_00160fd0(c[0]);
-        func_00161000(c[1]);
-        func_00161000(c[2]);
+        dk__BgObj__showNth(c[0]);
+        dk__BgObj__hideNth(c[1]);
+        dk__BgObj__hideNth(c[2]);
         break;
     case 2:
-        func_00161000(c[0]);
-        func_00160fd0(c[1]);
-        func_00160fd0(c[2]);
+        dk__BgObj__hideNth(c[0]);
+        dk__BgObj__showNth(c[1]);
+        dk__BgObj__showNth(c[2]);
         break;
     default:
-        func_00161000(c[0]);
-        func_00161000(c[1]);
-        func_00161000(c[2]);
+        dk__BgObj__hideNth(c[0]);
+        dk__BgObj__hideNth(c[1]);
+        dk__BgObj__hideNth(c[2]);
         break;
     }
 }

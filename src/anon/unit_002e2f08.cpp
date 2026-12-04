@@ -301,18 +301,18 @@ struct FV2e3 {
 struct V3_2e3 { u32 a, b, c; };
 
 extern "C" {
-s32 func_0018bbf8(void*);
+s32 YS__NPC__get_start_rtn_action(void*);
 FV2e3 YS__OBJ__get_dir(void*);
 FV2e3* YS__OBJ__get_pos(void*);
 FV2e3 func_0016c2b0(void*);
-s32 func_00184eb8(void*, s32, void*);
-s32 func_00184f90(void*, s32);
-void func_00185050(void*, void*);
+s32 YS__OBJ__set_path(void*, s32, void*);
+s32 YS__OBJ__set_path_by_id(void*, s32);
+void YS__OBJ__create_active_path(void*, void*);
 s32 func_0018ac80(void*, s32);
-void func_0018aca8(void*, s32);
-void func_0018acd8(void*, s32);
+void YS__NPC__set_option_flag(void*, s32);
+void YS__NPC__set_time_param(void*, s32);
 s32 func_0018b1b8(void*);
-void func_0018c150(void*);
+void YS__NPC__end_rtn_action(void*);
 V3_2e3* func_0018c240(void*);
 FV2e3 YS__NPC__get_rtn_action_dir(void*);
 void* func_0019b260(s32);
@@ -347,7 +347,7 @@ static V3_2e3 s_v3;      // 0x1e2be30
 namespace Ti {
 
 void trap_get_start_rtn_action(BD_VALUE* bd) {
-    bd[0].i = func_0018bbf8(TOBJ(bd));
+    bd[0].i = YS__NPC__get_start_rtn_action(TOBJ(bd));
 }
 
 static void trap_2e3540(BD_VALUE* bd) {
@@ -394,7 +394,7 @@ void trap_reverse_path_way(BD_VALUE* bd) {
 }
 
 static void trap_2e3750(BD_VALUE* bd) {
-    func_0018c150(TOBJ(bd));
+    YS__NPC__end_rtn_action(TOBJ(bd));
 }
 
 static void trap_2e3770(BD_VALUE* bd) {
@@ -427,7 +427,7 @@ namespace Ti {
 
 void trap_create_active_path(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
-    func_00185050(o, *(void**)((u8*)bd[1].p + 4));
+    YS__OBJ__create_active_path(o, *(void**)((u8*)bd[1].p + 4));
 }
 
 static void trap_2e38b8(BD_VALUE* bd) {
@@ -522,11 +522,11 @@ void trap_check_rtn_option_flag(BD_VALUE* bd) {
 }
 
 void trap_set_rtn_option_flag(BD_VALUE* bd) {
-    func_0018aca8(TOBJ(bd), bd[1].i);
+    YS__NPC__set_option_flag(TOBJ(bd), bd[1].i);
 }
 
 void trap_set_rtn_time_param(BD_VALUE* bd) {
-    func_0018acd8(TOBJ(bd), bd[1].i);
+    YS__NPC__set_time_param(TOBJ(bd), bd[1].i);
 }
 
 }  // namespace Ti
@@ -550,13 +550,13 @@ extern "C" void func_002e3d48(BD_VALUE* bd) {
 namespace Ti {
 
 void trap_set_path_by_id(BD_VALUE* bd) {
-    bd[0].i = func_00184f90(TOBJ(bd), bd[1].i);
+    bd[0].i = YS__OBJ__set_path_by_id(TOBJ(bd), bd[1].i);
 }
 
 void trap_set_path_by_group(BD_VALUE* bd) {
     void* g = func_0019b260(bd[1].i & 0xfffeffff);
     if (g)
-        bd[0].i = func_00184eb8(TOBJ(bd), -1, g);
+        bd[0].i = YS__OBJ__set_path(TOBJ(bd), -1, g);
     else
         bd[0].i = 0;
 }

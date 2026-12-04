@@ -60,16 +60,16 @@ u8* YS__ENEMY__Each(u8*);
 s32 func_0019c8a8(u8*);
 s32 CanOpenCampMenu_191e40() asm("_ZN2YS8PROGRESS15CanOpenCampMenuEv");
 
-void func_00191938(s32 v);
+void YS__STATUS__Init(s32 v);
 void func_00191bf0(f32 x);
 void func_00191c30(f32 a);
-s32 func_001918c8(void);
+s32 YS__STATUS__CheckBattleMode(void);
 void YS__STATUS__CheckEnemy(void);
 void u_tail0_001917d0(void) asm("_Z16u_tail0_001917d0v");
 
 void func_00191758(void) {
     D_0034f240.bits = 0;
-    func_00191938(0);
+    YS__STATUS__Init(0);
     f32 a = 1.0f;
     D_01c61960 = 0;
     D_01c6195c = 30.0f;
@@ -92,10 +92,10 @@ extern "C" {
 void u_tail0_001917d0(void) {
     YS__STATUS__CheckEnemy();
     if (D_01c61958 == 2) return;
-    s32 n = func_001918c8();
+    s32 n = YS__STATUS__CheckBattleMode();
     if (0.0f < D_01c6195c) D_01c6195c -= D_00349e10;
     if (D_01c61958 != n) {
-        if (0.0f < D_01c6195c || (D_01c61960 -= D_00349e10) <= 0.0f) func_00191938(n);
+        if (0.0f < D_01c6195c || (D_01c61960 -= D_00349e10) <= 0.0f) YS__STATUS__Init(n);
     }
     if (D_01c61958 == n) {
         if (n == 1) D_01c61960 = 120.0f;
@@ -104,7 +104,7 @@ void u_tail0_001917d0(void) {
     if (D_01c61958 == 0) func_001a3710();
 }
 
-s32 func_001918c8(void) {
+s32 YS__STATUS__CheckBattleMode(void) {
     if (!YS__OBJ__is_exist(D_0034e948)) {
         D_01c61960 = 0;
         return 0;
@@ -114,7 +114,7 @@ s32 func_001918c8(void) {
     return func_001a6850() != 0;
 }
 
-void func_00191938(s32 v) {
+void YS__STATUS__Init(s32 v) {
     switch (v) {
     case 0: func_001c11a8(6); break;
     case 1: case 2: func_001c1130(6); break;
@@ -126,34 +126,34 @@ void func_00191938(s32 v) {
 
 namespace YS {
 
-void STATUS::CageOn() { func_00191938(2); }
+void STATUS::CageOn() { YS__STATUS__Init(2); }
 
 }  // namespace YS
 
 extern "C" {
 
 void func_001919a8(void) {
-    func_00191938(0);
+    YS__STATUS__Init(0);
     D_01c61960 = 0;
     u_tail0_001917d0();
 }
 
-u32 func_001919d0(void) {
+u32 YS__STATUS__IsPrizeDrain(void) {
     u32 v = 0;
     if (D_0034f240.bits & 0x0008) v = 0 < (u32)D_0034e948;
     return v;
 }
 
-u32 func_001919f8(void) {
+u32 YS__STATUS__IsPeterpanPrizeDrain(void) {
     u32 v = 0;
     if (D_0034f240.bits & 0x0800) v = 0 < (u32)D_0034e948;
     return v;
 }
 
-void func_00191a20(void) { D_0034f240.bits |= 0x20; }
+void YS__STATUS__StopStart(void) { D_0034f240.bits |= 0x20; }
 void func_00191a38(void) { D_0034f240.bits &= ~0x20; }
 
-s32 func_00191a50(void) {
+s32 YS__STATUS__IsDisableZone(void) {
     u32 f = D_0034f240.bits;
     s32 r = 0;
     if (f & 0x100) goto one;
@@ -224,7 +224,7 @@ f32 STATUS::GetLockOutRange() { return D_01c6196c; }
 
 extern "C" {
 
-u32 func_00191c50(void) {
+u32 YS__STATUS__IsFreeAbility(void) {
     u32 r = 0;
     if (D_0032bae0 == 5906 || (D_0034f240.bits & 0x2000)) r = 1;
     return r;

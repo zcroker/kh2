@@ -16,5 +16,5 @@ u32 func_00106520(u16, s32);
 // the original's FP registers and keep its mov.s copies; the .p2align gives
 // the original's aligned loop head (the goto loop has no loop notes, so the
 // li 2/li 3 constants stay in the loop as in the original).
-void func_00132850(Obj850* o, f32 dt);  // 0x00132850: definition moved into src/anon/unit_00131418.cpp
+void kn__TEXAnmWork__play(Obj850* o, f32 dt);  // 0x00132850: definition moved into src/anon/unit_00131418.cpp
 }

@@ -34,7 +34,7 @@ void func_0010df18(A318* p);  // 0x0010df18: definition moved into src/anon/unit
 u32 func_001064a8(int);  // int_to_float_scaled
 void func_0018c438(R318c*);
 int func_0018c528(int);
-int func_0016b740(s32);
+int YS__OBJ__SearchByEntry(s32);
 f32 func_00106558(f32);
 f32 func_001db510(O318*, Q318);
 f32 func_001065a8(f32, f32);
@@ -57,11 +57,11 @@ void func_00139570(void*);
 int func_00156058(void*);  // state_code_is_2
 int func_00156080(void*);  // state_code_is_3
 void func_00138c10(void*, s32);
-void func_00156d20(void*);
+void dk__GAUGE_PLAYER__returnNormal(void*);
 void func_00156408(void*);
 void func_001581f8(void*);
-void func_001542c8(void*, s32, s32);
-void func_001575c0(void*);
+void dk__FACE__reload(void*, s32, s32);
+void dk__GAUGE_PLAYER__setCure(void*);
 // 00156e48: moved to src/anon/unit_00153ea0.cpp
-void func_00156e48(u8* p);
+void dk__GAUGE_PLAYER__reload(u8* p);
 }

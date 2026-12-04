@@ -719,14 +719,14 @@ namespace n001aea60 {
 u32 func_001aea60(u32 a0) asm("_Z13func_001aea60j");
 u32 func_001aea60(u32 a0) {
     u32 s0 = a0;
-    func_00185d10(s0);
+    YS__ENEMY___OVR__dead(s0);
 
     *(u32*)(D_00350000 + 3272) = s0;
 
     u32 v0 = func_0016a020(s0);
     *(u32*)(D_00350000 + 3280) = v0;
 
-    v0 = func_0016ac38(s0, 0, 1, 0, 0);
+    v0 = YS__OBJ__start_pax(s0, 0, 1, 0, 0);
     *(u32*)(D_00350000 + 3276) = v0;
     if (v0 != 0) {
         *(u32*)(v0 + 4) = 3;
@@ -789,14 +789,14 @@ u32 func_001aeb40(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001aeb80 from src/anon/batch_w45.cpp
 namespace n001aeb80 {
 u32 YS__DATABUFF__ReadBar(u32) asm("YS__DATABUFF__ReadBar");
-u8* func_00168b38(u32, u32, s32) asm("func_00168b38");
+u8* bar_find_nth(u32, u32, s32) asm("bar_find_nth");
 extern u32 D_00350de8 asm("D_00350de8");
 extern u32 D_01c94040[] asm("D_01c94040");
 void func_001aeb80(void) asm("func_001aeb80");
 void func_001aeb80(void) {
     u32 v = YS__DATABUFF__ReadBar(D_00350de8);
     for (s32 i = 0; i < 19; i++) {
-        D_01c94040[i] = *(u32*)(func_00168b38(v, 2, i) + 8);
+        D_01c94040[i] = *(u32*)(bar_find_nth(v, 2, i) + 8);
     }
 }
 }  // namespace n001aeb80
@@ -848,7 +848,7 @@ s32 func_001bb9f0(void) asm("func_001bb9f0");
 void func_001aefa0(Mgr*) asm("func_001aefa0");
 void func_001c8d80(void*, s32) asm("func_001c8d80");
 void func_001af0c0(Mgr*) asm("func_001af0c0");
-void func_001373a0(void) asm("func_001373a0");
+void dk__BGM__GameOver(void) asm("dk__BGM__GameOver");
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 s32 func_00195328(s32) asm("func_00195328");
 void* func_001050d8(s32) asm("func_001050d8");
@@ -887,7 +887,7 @@ void func_001aec50(Mgr* m, s32 arg1, s32 mode) {
         func_001c8d80(D_00351ec8, 1);
         func_001af0c0(m);
     }
-    func_001373a0();
+    dk__BGM__GameOver();
     switch (m->mode) {
     case 0: case 2: case 3:
         func_002ba2e8(19, 0);
@@ -935,7 +935,7 @@ void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) {
         func_001c8d80(D_00351ec8, 1);
         func_001af0c0(m);
     }
-    func_001373a0();
+    dk__BGM__GameOver();
     switch (m->mode) {
     case 0: case 2: case 3:
         func_002ba2e8(19, 0);
@@ -1180,7 +1180,7 @@ void func_002bc788(void) asm("func_002bc788");
 s32 func_00197920(void) asm("func_00197920");
 W2024d_Pl* func_0014ac08(void) asm("func_0014ac08");
 void func_002bc798(void) asm("func_002bc798");
-void func_001852b8(s32) asm("func_001852b8");
+void YS__OBJ__set_ground_pos(s32) asm("YS__OBJ__set_ground_pos");
 void YS__GAMEOVER__Reraise(void) asm("YS__GAMEOVER__Reraise");
 void YS__PRIZE__ClearAll(void) asm("YS__PRIZE__ClearAll");
 void func_00197738(void) asm("func_00197738");
@@ -1208,7 +1208,7 @@ s32 func_001af420(W2024d_St* self) {
         if (func_00197920() != 0) break;
         if ((func_0014ac08()->fc ^ 4) != 0) break;
         func_002bc798();
-        if (self->mode != 1) func_001852b8(D_0034e948);
+        if (self->mode != 1) YS__OBJ__set_ground_pos(D_0034e948);
         if (self->mode == 2) {
             YS__GAMEOVER__Reraise();
             return 0;
@@ -1337,8 +1337,8 @@ static inline bool w8008_ok(W8008Ent* e) { return e && e->f8; }
 extern char D_0036d8b0[] asm("D_0036d8b0");
 W8008CD* w8008_GetCharaData(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 s32 w8008_sprintf(char*, const char*, u32) asm("_Z16wtarget_002fee78jjjj");
-W8008Ent* func_00168b38(void*, s32, s32) asm("func_00168b38");
-W8008Ent* func_00168b88(s32, s32, s32, s32) asm("func_00168b88");
+W8008Ent* bar_find_nth(void*, s32, s32) asm("bar_find_nth");
+W8008Ent* bar_find_named(s32, s32, s32, s32) asm("bar_find_named");
 s32 func_001af7c0(W8008Arg* a, u32 id) asm("func_001af7c0");
 s32 func_001af7c0(W8008Arg* a, u32 id)
 {
@@ -1348,16 +1348,16 @@ s32 func_001af7c0(W8008Arg* a, u32 id)
     case 0: k = 0xfc; break;
     case 1: case 3: k = 0xfd; break;
     }
-    W8008Ent* e = func_00168b38(a->f4, -1, k);
+    W8008Ent* e = bar_find_nth(a->f4, -1, k);
     if (!w8008_ok(e)) return 0;
     char buf[16];
     const char* fmt = D_0036d8b0;
     u8 num = cd->num;
     s32 h = e->f8;
     w8008_sprintf(buf, fmt, num);
-    e = func_00168b88(h, -1, buf[0] | (buf[1] << 8) | (buf[2] << 16) | (buf[3] << 24), 2);
+    e = bar_find_named(h, -1, buf[0] | (buf[1] << 8) | (buf[2] << 16) | (buf[3] << 24), 2);
     if (!w8008_ok(e)) return 0;
-    return func_00168b38((void*)e->f8, 9, 0)->f8;
+    return bar_find_nth((void*)e->f8, 9, 0)->f8;
 }
 }  // namespace n001af7c0
 
@@ -1542,7 +1542,7 @@ extern u8 D_0032bae0 asm("D_0032bae0");
 extern u32 D_00350e00[] asm("D_00350e00");
 extern u8* D_00350df8 asm("D_00350df8");
 VT* func_0016e920(u32) asm("func_0016e920");
-VO* func_001947c0(s32, s32) asm("func_001947c0");
+VO* YS__AREAINFO__Get(s32, s32) asm("YS__AREAINFO__Get");
 s32 func_00105c30(void) asm("func_00105c30");
 u32 func_00105ee8(u8) asm("func_00105ee8");
 void func_002fee78(char*, const char*, ...) asm("func_002fee78");
@@ -1559,7 +1559,7 @@ void YS__VOICE__ReadEntryId(u32 a, void* b)
     if ((v == 0)) return;
     u32 id = v->id;
     if ((id - 1 >= 15)) return;
-    u32 sub = func_001947c0(-1, -1)->sub;
+    u32 sub = YS__AREAINFO__Get(-1, -1)->sub;
     s32 i;
     for (i = 0; i < 3; i++) {
         if (same(&D_01c94090[i], id, sub)) {

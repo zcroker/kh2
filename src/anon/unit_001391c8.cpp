@@ -142,7 +142,7 @@ struct M { u32 f0, f4, f8, f12, f16; };
 struct TASK { u32 x0; M* owner; };
 extern M* D_00347f80 asm("D_00347f80");
 void func_00139c90(void) asm("func_00139c90");
-void func_001029e8(u32) asm("func_001029e8");
+void TASK_MANAGER__execAllTasks(u32) asm("TASK_MANAGER__execAllTasks");
 void func_00139390(TASK* t) asm("func_00139390");
 void func_00139390(TASK* t) {
     M* m = t->owner;
@@ -150,22 +150,22 @@ void func_00139390(TASK* t) {
     func_00139c90();
     m->f16 = 0;
     m->f12 = 0;
-    func_001029e8(m->f0);
+    TASK_MANAGER__execAllTasks(m->f0);
 }
 }  // namespace n00139390
 
 // ---- 001393c8 from src/anon/tiny.cpp
 namespace n001393c8 {
-void func_00139dc0(s32) asm("_Z13func_00139dc0i");
-void func_001393c8(BD_VALUE* bd) asm("_Z13func_001393c8P8BD_VALUE");
-void func_001393c8(BD_VALUE* bd) { func_00139dc0(0); }
+void dk__Obj2D__selectManager(s32) asm("_Z24dk__Obj2D__selectManageri");
+void dk__Obj2D__ExecAllTaskFinalizer(BD_VALUE* bd) asm("_Z31dk__Obj2D__ExecAllTaskFinalizerP8BD_VALUE");
+void dk__Obj2D__ExecAllTaskFinalizer(BD_VALUE* bd) { dk__Obj2D__selectManager(0); }
 }  // namespace n001393c8
 
 // ---- 001393e0 from src/anon/tiny.cpp
 namespace n001393e0 {
-void func_00139dc0(s32) asm("_Z13func_00139dc0i");
-void func_001393e0(BD_VALUE* bd) asm("_Z13func_001393e0P8BD_VALUE");
-void func_001393e0(BD_VALUE* bd) { func_00139dc0(1); }
+void dk__Obj2D__selectManager(s32) asm("_Z24dk__Obj2D__selectManageri");
+void dk__Obj2D__ExecMenuAllTaskFinalizer(BD_VALUE* bd) asm("_Z35dk__Obj2D__ExecMenuAllTaskFinalizerP8BD_VALUE");
+void dk__Obj2D__ExecMenuAllTaskFinalizer(BD_VALUE* bd) { dk__Obj2D__selectManager(1); }
 }  // namespace n001393e0
 
 // ---- 001393f8 from src/anon/batch_w2374.cpp
@@ -193,8 +193,8 @@ struct W2374List {
 };
 struct W2374Owner { W2374Link* h; W2374List list; };
 void func_00102670(W2374Link*, s32) asm("func_00102670");
-void func_001393f8(int a) asm("_Z13func_001393f8i");
-void func_001393f8(int a)
+void dk__Obj2D__DestroyLoop(int a) asm("_Z22dk__Obj2D__DestroyLoopi");
+void dk__Obj2D__DestroyLoop(int a)
 {
     W2374Owner* o = (W2374Owner*)a;
     W2374Obj* n = (W2374Obj*)o->list.head;
@@ -213,22 +213,22 @@ void func_001393f8(int a)
 
 // ---- 001394c0 from src/anon/tiny.cpp
 namespace n001394c0 {
-void func_001393f8(s32) asm("_Z13func_001393f8i");
-void func_001394c0(BD_VALUE* bd) asm("_Z13func_001394c0P8BD_VALUE");
-void func_001394c0(BD_VALUE* bd) { func_001393f8(bd[1].i); }
+void dk__Obj2D__DestroyLoop(s32) asm("_Z22dk__Obj2D__DestroyLoopi");
+void dk__Obj2D__DestroyTask(BD_VALUE* bd) asm("_Z22dk__Obj2D__DestroyTaskP8BD_VALUE");
+void dk__Obj2D__DestroyTask(BD_VALUE* bd) { dk__Obj2D__DestroyLoop(bd[1].i); }
 }  // namespace n001394c0
 
 // ---- 001394d8 from src/anon/batch_w15.cpp
 namespace n001394d8 {
 int obj_is_exist_00139768(void*) asm("_Z13func_00139768jjjjjjjj");
-void func_001394c0(void*) asm("func_001394c0");
-void func_00102750(u32) asm("func_00102750");
+void dk__Obj2D__DestroyTask(void*) asm("dk__Obj2D__DestroyTask");
+void TASK_MANAGER__destroy(u32) asm("TASK_MANAGER__destroy");
 extern u32* D_00347f80 asm("D_00347f80");
 void func_001394d8(void* p) asm("func_001394d8");
 void func_001394d8(void* p) {
     obj_is_exist_00139768(p);
-    func_001394c0(p);
-    func_00102750(*D_00347f80);
+    dk__Obj2D__DestroyTask(p);
+    TASK_MANAGER__destroy(*D_00347f80);
 }
 }  // namespace n001394d8
 
@@ -449,8 +449,8 @@ u32 Obj2D::isHide() { using namespace ::n001396c0;
 
 // ---- 001396d0 from src/anon/tiny.cpp
 namespace n001396d0 {
-void func_001396d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001396d0jjjj");
-void func_001396d0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__Obj2D__setPause(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__Obj2D__setPausejjjj");
+void dk__Obj2D__setPause(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t = *(u32*)((u32)a0 + (12));
     t |= 0x0020u;
     *(u32*)((u32)a0 + (12)) = t;
@@ -459,8 +459,8 @@ void func_001396d0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001396e0 from src/anon/tiny.cpp
 namespace n001396e0 {
-void func_001396e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001396e0jjjj");
-void func_001396e0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__Obj2D__resetPause(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21dk__Obj2D__resetPausejjjj");
+void dk__Obj2D__resetPause(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -478,8 +478,8 @@ u32 func_001396f8(u8* p) { u32 m = *(u32*)(p + 12) & 0x20; return m != 0; }
 
 // ---- 00139708 from src/anon/tiny.cpp
 namespace n00139708 {
-void func_00139708(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00139708jjjj");
-void func_00139708(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__Obj2D__setLocalPause(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24dk__Obj2D__setLocalPausejjjj");
+void dk__Obj2D__setLocalPause(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t = *(u32*)((u32)a0 + (12));
     t |= 0x0100u;
     *(u32*)((u32)a0 + (12)) = t;
@@ -488,8 +488,8 @@ void func_00139708(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00139718 from src/anon/tiny.cpp
 namespace n00139718 {
-void func_00139718(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00139718jjjj");
-void func_00139718(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__Obj2D__resetLocalPause(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26dk__Obj2D__resetLocalPausejjjj");
+void dk__Obj2D__resetLocalPause(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -507,8 +507,8 @@ u32 func_00139730(u8* p) { u32 m = *(u32*)(p + 12) & 0x100; return m != 0; }
 
 // ---- 00139740 from src/anon/tiny.cpp
 namespace n00139740 {
-void func_00139740(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00139740jjjj");
-void func_00139740(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__Obj2D__setLeaveHide(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23dk__Obj2D__setLeaveHidejjjj");
+void dk__Obj2D__setLeaveHide(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t = *(u32*)((u32)a0 + (12));
     t |= 0x0080u;
     *(u32*)((u32)a0 + (12)) = t;
@@ -544,7 +544,7 @@ void func_00139768(void*) {
 
 // ---- 001397d8 from src/anon/batch_w46.cpp
 namespace n001397d8 {
-void func_001397d8_i(s32 id) asm("_Z13func_001397d8i");
+void func_001397d8_i(s32 id) asm("_Z21dk__Obj2D__leaveGroupi");
 struct Node139 { void (**vt)(Node139*); Node139* next; u32 pad[2]; s32 id; };
 struct Head139 { u32 pad; Node139* first; };
 extern Head139* D_00347f80 asm("D_00347f80");
@@ -645,12 +645,12 @@ static inline Node139* nextNode(Node139* o) {
     if (!o) return l->head;
     return o->next;
 }
-void func_001396d0(Node139*) asm("func_001396d0");
-void func_00139a38(s32 id) asm("func_00139a38");
-void func_00139a38(s32 id) {
+void dk__Obj2D__setPause(Node139*) asm("dk__Obj2D__setPause");
+void dk__Obj2D__setPauseGroup(s32 id) asm("dk__Obj2D__setPauseGroup");
+void dk__Obj2D__setPauseGroup(s32 id) {
     Node139* o = 0;
     while ((o = nextNode(o)) != 0)
-        if (o->id == id) func_001396d0(o);
+        if (o->id == id) dk__Obj2D__setPause(o);
 }
 }  // namespace n00139a38
 
@@ -664,12 +664,12 @@ static inline Node139* nextNode(Node139* o) {
     if (!o) return l->head;
     return o->next;
 }
-void func_001396e0(Node139*) asm("func_001396e0");
-void func_00139ab0(s32 id) asm("func_00139ab0");
-void func_00139ab0(s32 id) {                     
+void dk__Obj2D__resetPause(Node139*) asm("dk__Obj2D__resetPause");
+void dk__Obj2D__resetPauseGroup(s32 id) asm("dk__Obj2D__resetPauseGroup");
+void dk__Obj2D__resetPauseGroup(s32 id) {                     
     Node139* o = 0;
     while ((o = nextNode(o)) != 0)
-        if (o->id == id) func_001396e0(o);
+        if (o->id == id) dk__Obj2D__resetPause(o);
 }
 }  // namespace n00139ab0
 
@@ -678,13 +678,13 @@ namespace n00139b28 {
 struct W41Node { u32 f0; W41Node* next; u32 f8, fc; u32 key; };
 struct W41List { u32 f0; W41Node* head; };
 extern W41List* D_00347f80_list asm("D_00347f80");
-void func_00139708(W41Node*) asm("func_00139708");
+void dk__Obj2D__setLocalPause(W41Node*) asm("dk__Obj2D__setLocalPause");
 static inline W41Node* w41NextNode(W41List* l, W41Node* n) { if (n == 0) return l->head; return n->next; }
-void func_00139b28(u32 key) asm("func_00139b28");
-void func_00139b28(u32 key) {
+void dk__Obj2D__setLocalPauseGroup(u32 key) asm("dk__Obj2D__setLocalPauseGroup");
+void dk__Obj2D__setLocalPauseGroup(u32 key) {
     W41Node* n = 0;
     while ((n = w41NextNode(D_00347f80_list, n)) != 0) {
-        if (n->key == key) func_00139708(n);
+        if (n->key == key) dk__Obj2D__setLocalPause(n);
     }
 }
 }  // namespace n00139b28
@@ -699,12 +699,12 @@ static inline Node139* nextNode(Node139* o) {
     if (!o) return l->head;
     return o->next;
 }
-void func_00139718(Node139*) asm("func_00139718");
-void func_00139ba0(s32 id) asm("func_00139ba0");
-void func_00139ba0(s32 id) {
+void dk__Obj2D__resetLocalPause(Node139*) asm("dk__Obj2D__resetLocalPause");
+void dk__Obj2D__resetLocalPauseGroup(s32 id) asm("dk__Obj2D__resetLocalPauseGroup");
+void dk__Obj2D__resetLocalPauseGroup(s32 id) {
     Node139* o = 0;
     while ((o = nextNode(o)) != 0)
-        if (o->id == id) func_00139718(o);
+        if (o->id == id) dk__Obj2D__resetLocalPause(o);
 }
 }  // namespace n00139ba0
 
@@ -772,13 +772,13 @@ struct Cam { u8 p0[32]; Mtx m; };
 struct Mats { u8 p0[16]; Mtx m; };
 extern Cam* D_00347f80 asm("D_00347f80");
 Mtx* kn__getProjection(s32) asm("kn__getProjection");
-Mats* func_00106a60(s32) asm("func_00106a60");
+Mats* kn__getCamera(s32) asm("kn__getCamera");
 void func_00139c90(void) asm("func_00139c90");
 void func_00139c90(void)
 {
     Mtx* d = &D_00347f80->m;
     Mtx* a = kn__getProjection(0);                   
-    Mats* b = func_00106a60(0);                        
+    Mats* b = kn__getCamera(0);                        
     *d = Mul(*a, b ? b->m : *(Mtx*)0);
 }
 }  // namespace n00139c90
@@ -805,8 +805,8 @@ u8 u_call4_00139d78(u32 a, u32, u32, u32) {
 namespace n00139dc0 {
 extern u8 D_00347ea0 asm("D_00347ea0");
 extern u32 D_00347f80_139dc0 asm("D_00347f80");
-void func_00139dc0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00139dc0jjjjjjjj");
-void func_00139dc0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {                 
+void dk__Obj2D__selectManager(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z24dk__Obj2D__selectManagerjjjjjjjj");
+void dk__Obj2D__selectManager(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {                 
     u32 stride = 112;
     u32 base = (u32)&D_00347ea0;
     a0 *= stride;
@@ -819,9 +819,9 @@ void func_00139dc0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // ---- 00139de8 from src/anon/tiny.cpp
 namespace n00139de8 {
-void func_00139dc0(s32) asm("_Z13func_00139dc0i");
+void dk__Obj2D__selectManager(s32) asm("_Z24dk__Obj2D__selectManageri");
 void func_00139de8(BD_VALUE* bd) asm("_Z13func_00139de8P8BD_VALUE");
-void func_00139de8(BD_VALUE* bd) { func_00139dc0(0); }
+void func_00139de8(BD_VALUE* bd) { dk__Obj2D__selectManager(0); }
 }  // namespace n00139de8
 
 // ---- 00139e00 from src/anon/batch_w93.cpp
@@ -841,33 +841,33 @@ static inline __attribute__((always_inline)) W93Vec operator*(const W93Vec& a, f
 struct W93Task { u32 f0; void* owner; u8 pad[40]; void* fn; };
 struct W93G { u32 f0; u32 f4; u32 f8; u8 pad[8]; u32 f20; };
 extern W93G* D_00347f80 asm("D_00347f80");
-void func_00139dc0(s32) asm("func_00139dc0");
+void dk__Obj2D__selectManager(s32) asm("dk__Obj2D__selectManager");
 W93Task* func_00105d78(u32, u32, void*) asm("func_00105d78");
-W93Task* func_00103b48(u32, u32, void*) asm("func_00103b48");
-u32 func_001024b0(u32) asm("func_001024b0");
+W93Task* MENU__CreateTask(u32, u32, void*) asm("MENU__CreateTask");
+u32 TASK_MANAGER__allocTask(u32) asm("TASK_MANAGER__allocTask");
 W93Task* func_00102788(u32, u32, u32, void*) asm("func_00102788");
 void func_00139390() asm("func_00139390");
-void func_001393e0() asm("func_001393e0");
-void func_001394c0() asm("func_001394c0");
+void dk__Obj2D__ExecMenuAllTaskFinalizer() asm("dk__Obj2D__ExecMenuAllTaskFinalizer");
+void dk__Obj2D__DestroyTask() asm("dk__Obj2D__DestroyTask");
 void func_001394d8() asm("func_001394d8");
 void func_00139308() asm("func_00139308");
-void func_00139e00(u32 a, u8 flag) asm("func_00139e00");
-void func_00139e00(u32 a, u8 flag)
+void dk__Obj2D__menuInit(u32 a, u8 flag) asm("dk__Obj2D__menuInit");
+void dk__Obj2D__menuInit(u32 a, u8 flag)
 {
     W93Task* t;
-    func_00139dc0(1);
+    dk__Obj2D__selectManager(1);
     *(W93G**)((u8*)D_00347f80 + 20) = (W93G*)a;
     D_00347f80->f8 = 0;
     D_00347f80->f4 = 0;
     if (flag) t = func_00105d78(0, 0x186a0, (void*)func_00139390);
-    else t = func_00103b48(0, 0x186a0, (void*)func_00139390);
-    t->fn = (void*)func_001393e0;
+    else t = MENU__CreateTask(0, 0x186a0, (void*)func_00139390);
+    t->fn = (void*)dk__Obj2D__ExecMenuAllTaskFinalizer;
     t->owner = D_00347f80;
-    if (flag) t = func_00105d78(0, 0x1944c, (void*)func_001394c0);
-    else t = func_00103b48(0, 0x1944c, (void*)func_001394c0);
+    if (flag) t = func_00105d78(0, 0x1944c, (void*)dk__Obj2D__DestroyTask);
+    else t = MENU__CreateTask(0, 0x1944c, (void*)dk__Obj2D__DestroyTask);
     *(W93G**)((u8*)t + 4) = D_00347f80;
     *(W93G**)((u8*)t + 48) = (W93G*)func_001394d8;
-    *(W93G**)D_00347f80 = (W93G*)func_001024b0(a);
+    *(W93G**)D_00347f80 = (W93G*)TASK_MANAGER__allocTask(a);
     t = func_00102788(D_00347f80->f0, 0, 0x19258, (void*)func_00139308);
     t->owner = D_00347f80;
 }
@@ -879,27 +879,27 @@ struct G139f38 { s32 x0; s32 x4; s32 x8; u8 pad[8]; G139f38* x20; };
 union U139f38 { G139f38* p; void* q; };
 extern U139f38 D_00347f80_u asm("D_00347f80");
 struct T139f38 { u8 pad[4]; void* x4; u8 pad2[40]; void* x48; };
-void func_00139dc0(s32) asm("func_00139dc0");
+void dk__Obj2D__selectManager(s32) asm("dk__Obj2D__selectManager");
 s32 func_00102c80(void) asm("func_00102c80");
 s32 func_00103070(void) asm("func_00103070");
 s32 func_001045f0(void) asm("func_001045f0");
 void func_00102180(s32*) asm("func_00102180");
 T139f38* func_00102c18(s32, s32, void*) asm("func_00102c18");
-T139f38* func_00102f08(s32, s32, void*) asm("func_00102f08");
-T139f38* func_00104588(s32, s32, void*) asm("func_00104588");
-s32 func_001024b0(G139f38*) asm("func_001024b0");
+T139f38* TITLE__CreateTask(s32, s32, void*) asm("TITLE__CreateTask");
+T139f38* GUMIMENU__CreateTask(s32, s32, void*) asm("GUMIMENU__CreateTask");
+s32 TASK_MANAGER__allocTask(G139f38*) asm("TASK_MANAGER__allocTask");
 T139f38* func_00102788(s32, s32, s32, void*) asm("func_00102788");
 void func_00139de8(void) asm("func_00139de8");
 void func_00139390(void) asm("func_00139390");
-void func_001393c8(void) asm("func_001393c8");
-void func_001394c0(void) asm("func_001394c0");
+void dk__Obj2D__ExecAllTaskFinalizer(void) asm("dk__Obj2D__ExecAllTaskFinalizer");
+void dk__Obj2D__DestroyTask(void) asm("dk__Obj2D__DestroyTask");
 void func_001394d8(void) asm("func_001394d8");
 void func_00139308(void) asm("func_00139308");
-void func_00139f38(G139f38* arg) asm("func_00139f38");
-void func_00139f38(G139f38* arg) {
+void dk__Obj2D__init(G139f38* arg) asm("dk__Obj2D__init");
+void dk__Obj2D__init(G139f38* arg) {
     T139f38* o;
     s32 mode;
-    func_00139dc0(0);
+    dk__Obj2D__selectManager(0);
     D_00347f80_u.p->x20 = arg;
     G139f38* g = D_00347f80_u.p;
     g->x8 = 0;
@@ -912,29 +912,29 @@ void func_00139f38(G139f38* arg) {
         func_00102c18(1, 6010, (void*)func_00139de8);
         o = func_00102c18(1, 100000, (void*)func_00139390);
         o->x4 = D_00347f80_u.p;
-        o->x48 = (void*)func_001393c8;
-        o = func_00102c18(1, 103500, (void*)func_001394c0);
+        o->x48 = (void*)dk__Obj2D__ExecAllTaskFinalizer;
+        o = func_00102c18(1, 103500, (void*)dk__Obj2D__DestroyTask);
         o->x4 = D_00347f80_u.p;
         o->x48 = (void*)func_001394d8;
-        D_00347f80_u.p->x0 = func_001024b0(arg);
+        D_00347f80_u.p->x0 = TASK_MANAGER__allocTask(arg);
         func_00102788(D_00347f80_u.p->x0, 0, 103000, (void*)func_00139308)->x4 = D_00347f80_u.p;
     } else if (mode == m1) {
-        o = func_00102f08(0, 100000, (void*)func_00139390);
+        o = TITLE__CreateTask(0, 100000, (void*)func_00139390);
         o->x4 = D_00347f80_u.p;
-        o->x48 = (void*)func_001393c8;
-        o = func_00102f08(0, 125000, (void*)func_001394c0);
+        o->x48 = (void*)dk__Obj2D__ExecAllTaskFinalizer;
+        o = TITLE__CreateTask(0, 125000, (void*)dk__Obj2D__DestroyTask);
         o->x4 = D_00347f80_u.p;
         o->x48 = (void*)func_001394d8;
-        D_00347f80_u.p->x0 = func_001024b0(arg);
+        D_00347f80_u.p->x0 = TASK_MANAGER__allocTask(arg);
         func_00102788(D_00347f80_u.p->x0, 0, 120000, (void*)func_00139308)->x4 = D_00347f80_u.p;
     } else if (mode == m2) {
-        o = func_00104588(0, 100000, (void*)func_00139390);
+        o = GUMIMENU__CreateTask(0, 100000, (void*)func_00139390);
         o->x4 = D_00347f80_u.p;
-        o->x48 = (void*)func_001393c8;
-        o = func_00104588(0, 127500, (void*)func_001394c0);
+        o->x48 = (void*)dk__Obj2D__ExecAllTaskFinalizer;
+        o = GUMIMENU__CreateTask(0, 127500, (void*)dk__Obj2D__DestroyTask);
         o->x4 = D_00347f80_u.p;
         o->x48 = (void*)func_001394d8;
-        D_00347f80_u.p->x0 = func_001024b0(arg);
+        D_00347f80_u.p->x0 = TASK_MANAGER__allocTask(arg);
         func_00102788(D_00347f80_u.p->x0, 0, 110000, (void*)func_00139308)->x4 = D_00347f80_u.p;
     }
 }
@@ -944,8 +944,8 @@ void func_00139f38(G139f38* arg) {
 namespace n0013a178 {
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern s32 D_003b8b40[4] asm("D_003b8b40");
-s32* func_0013a178(Vec4* v, Vec4* m) asm("func_0013a178");
-s32* func_0013a178(Vec4* v, Vec4* m) {             
+s32* dk__Obj2D__get2DPos(Vec4* v, Vec4* m) asm("dk__Obj2D__get2DPos");
+s32* dk__Obj2D__get2DPos(Vec4* v, Vec4* m) {             
     s32* d = D_003b8b40;
     asm volatile("lqc2 $vf4,0(%1)\n\tlqc2 $vf5,16(%1)\n\tlqc2 $vf6,32(%1)\n\tlqc2 $vf7,48(%1)\n\tlqc2 $vf8,0(%2)\n\t"
         "vmulax.wxyz ACC,$vf4,$vf8x\n\tvmadday.wxyz ACC,$vf5,$vf8y\n\tvmaddaz.wxyz ACC,$vf6,$vf8z\n\tvmaddw.wxyz $vf12,$vf7,$vf8w\n\t"
@@ -972,16 +972,16 @@ u32 Obj2D::GetAllocator() { using namespace ::n0013a1d8; using ::n0013a1d8::D_00
 namespace n0013a1e8 {
 extern u32 D_00347f80 asm("D_00347f80");
 extern u32 D_00347f84 asm("D_00347f84");
-void func_0013a1e8(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_0013a1e8jjjj");
-void func_0013a1e8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; D_00347f84 = D_00347f80; }
+void dk__Obj2D__pushManager(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z22dk__Obj2D__pushManagerjjjj");
+void dk__Obj2D__pushManager(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; D_00347f84 = D_00347f80; }
 }  // namespace n0013a1e8
 
 // ---- 0013a200 from src/anon/batch_w1.cpp
 namespace n0013a200 {
 extern s32 D_00347f80 asm("D_00347f80");
 extern s32 D_00347f84 asm("D_00347f84");
-void func_0013a200(void) asm("func_0013a200");
-void func_0013a200(void) {
+void dk__Obj2D__popManager(void) asm("dk__Obj2D__popManager");
+void dk__Obj2D__popManager(void) {
     D_00347f80 = D_00347f84;
     D_00347f84 = 0;
 }
@@ -989,13 +989,13 @@ void func_0013a200(void) {
 
 // ---- 0013a218 from src/anon/tiny_wrappers_imp.cpp
 namespace n0013a218 {
-u32 func_001393f8(u32, u32, u32, u32) asm("_Z13func_001393f8jjjj");
+u32 dk__Obj2D__DestroyLoop(u32, u32, u32, u32) asm("_Z22dk__Obj2D__DestroyLoopjjjj");
 u32 dk__Obj2D__destroyLoopExec(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26dk__Obj2D__destroyLoopExecjjjj");
 extern u32 D_00347f80 asm("D_00347f80");
 u32 dk__Obj2D__destroyLoopExec(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     r4 = D_00347f80;
-    return func_001393f8(r4, r5, r6, r7);
+    return dk__Obj2D__DestroyLoop(r4, r5, r6, r7);
 }
 }  // namespace n0013a218
 

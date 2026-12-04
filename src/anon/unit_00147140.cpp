@@ -21,18 +21,18 @@ namespace n00147140 {
 struct E30 { u8 pad[0x30]; };
 struct H147 { u32 x0; struct E30* tab; };
 struct O147 { u8 pad[0xd0]; u8 m[0x48]; u16 a; u16 b; };
-s32 func_00144d90(void*, void*) asm("func_00144d90");
-u16 func_00147050(struct H147*, u16, struct O147*, u16, s32*) asm("func_00147050");
+s32 dk__Aabbox__fitsInBox(void*, void*) asm("dk__Aabbox__fitsInBox");
+u16 dk__OctDrawFile__findDrawObject(struct H147*, u16, struct O147*, u16, s32*) asm("dk__OctDrawFile__findDrawObject");
 /*TARGET 00147140*/
-void func_00147140(struct H147* h, struct O147* o) asm("func_00147140");
-void func_00147140(struct H147* h, struct O147* o) {
+void dk__OctDrawFile__cacheFindDrawObject(struct H147* h, struct O147* o) asm("dk__OctDrawFile__cacheFindDrawObject");
+void dk__OctDrawFile__cacheFindDrawObject(struct H147* h, struct O147* o) {
     s32 n; u16 r = o->a;
-    if (!func_00144d90((u8*)&h->tab[r] + 0x10, o->m)) {
+    if (!dk__Aabbox__fitsInBox((u8*)&h->tab[r] + 0x10, o->m)) {
         n = 0;
-        r = func_00147050(h, 0, o, 0, &n);
+        r = dk__OctDrawFile__findDrawObject(h, 0, o, 0, &n);
     } else {
         n = o->b;
-        r = func_00147050(h, o->a, o, o->b, &n);
+        r = dk__OctDrawFile__findDrawObject(h, o->a, o, o->b, &n);
     }
     o->a = r;
     o->b = n;
@@ -100,11 +100,11 @@ union FI { f32 f; s32 i; };
 // 0x0013f888: definition moved into src/anon/unit_0013ef70.cpp
 
 // Quicksort of key[] (floats, ascending) carrying idx[] along.
-void func_001472b8(FI* idx, FI* key, s32 lo, s32 hi) asm("func_001472b8");
+void dk__OctDrawFile__quickSort(FI* idx, FI* key, s32 lo, s32 hi) asm("dk__OctDrawFile__quickSort");
 // 0x0013f888: definition moved into src/anon/unit_0013ef70.cpp
 
 // Quicksort of key[] (floats, ascending) carrying idx[] along.
-void func_001472b8(FI* idx, FI* key, s32 lo, s32 hi) {
+void dk__OctDrawFile__quickSort(FI* idx, FI* key, s32 lo, s32 hi) {
     s32 i = lo, j = hi;
     f32 p = key[(hi + lo) >> 1].f;
     do {
@@ -116,8 +116,8 @@ void func_001472b8(FI* idx, FI* key, s32 lo, s32 hi) {
             i++; j--;
         }
     } while (i <= j);
-    if (lo < j) func_001472b8(idx, key, lo, j);
-    if (i < hi) func_001472b8(idx, key, i, hi);
+    if (lo < j) dk__OctDrawFile__quickSort(idx, key, lo, j);
+    if (i < hi) dk__OctDrawFile__quickSort(idx, key, i, hi);
 }
 }  // namespace n001472b8
 
@@ -151,23 +151,23 @@ struct W1649Mgr {
     void* pending0;         // 21360
     void* pending1;         // 21364
 };
-s32 func_00106a08(void) asm("func_00106a08");
-void* func_00106a60(s32) asm("func_00106a60");
+s32 kn__getCameraIndex(void) asm("kn__getCameraIndex");
+void* kn__getCamera(s32) asm("kn__getCamera");
 void kn__Camera__getPosition(void*, W1649Pos*) asm("kn__Camera__getPosition");
-void func_00148598(W1649Mgr*, void*) asm("func_00148598");
+void dk__OctDrawFile__drawSkyObject(W1649Mgr*, void*) asm("dk__OctDrawFile__drawSkyObject");
 void func_001b81e8(void) asm("func_001b81e8");
 void func_001b8218(void) asm("func_001b8218");
 void func_00148a30(W1649Mgr*) asm("func_00148a30");
 void func_00148ac0(W1649Mgr*) asm("func_00148ac0");
 void dk__OctDrawFile__calcCameraRelative(W1649Mgr*, W1649Ob*) asm("dk__OctDrawFile__calcCameraRelative");
-f32 func_00148890(W1649Mgr*, W1649Ob*, W1649Pos*) asm("func_00148890");
-void func_001472b8(void*, void*, s32, s32) asm("func_001472b8");
+f32 dk__OctDrawFile__calcObjZ(W1649Mgr*, W1649Ob*, W1649Pos*) asm("dk__OctDrawFile__calcObjZ");
+void dk__OctDrawFile__quickSort(void*, void*, s32, s32) asm("dk__OctDrawFile__quickSort");
 void func_00148e40(W1649Mgr*, W1649Ob*, W1649Ob** out, s32* n) asm("func_00148e40");
 void func_00148ef0(W1649Mgr*, W1649Ob**, s32) asm("func_00148ef0");
 s32 func_00147a68(W1649Mgr*, s32*, s32*) asm("func_00147a68");
 void func_00147aa8(W1649Mgr*, W1649Ob*, f32) asm("func_00147aa8");
 void W1649_effCreate(void*) asm("_ZN3ryj6EFFECT6CreateEPN2dk10UserEffectE");
-// Scratchpad sort arrays (see func_001472b8): keys are floats, the carried values are entry pointers.
+// Scratchpad sort arrays (see dk__OctDrawFile__quickSort): keys are floats, the carried values are entry pointers.
 union W1649FI { f32 f; W1649Ent* e; };
 #define W1649_KEYS ((W1649FI*)0x70000000)
 #define W1649_DIST ((f32*)0x70000800)
@@ -192,9 +192,9 @@ void dk__OctDrawFile__drawObjectAll(W1649Mgr* m)
     W1649FI* keys;
     s32 n, cnt;
 
-    m->slot = func_00106a08();
-    if (m->pending0) func_00148598(m, m->pending0);
-    if (m->pending1) func_00148598(m, m->pending1);
+    m->slot = kn__getCameraIndex();
+    if (m->pending0) dk__OctDrawFile__drawSkyObject(m, m->pending0);
+    if (m->pending1) dk__OctDrawFile__drawSkyObject(m, m->pending1);
     dist = W1649_DIST;
     keys = W1649_KEYS;
     sorted = W1649_SORTED;
@@ -203,14 +203,14 @@ void dk__OctDrawFile__drawObjectAll(W1649Mgr* m)
     m->effCount[m->slot] = 0;
     func_001b81e8();
     func_00148a30(m);
-    kn__Camera__getPosition(func_00106a60(1), &cam);
+    kn__Camera__getPosition(kn__getCamera(1), &cam);
     n = m->entCount;
     {
         for (s32 i = 0; i < n; i++) {
             W1649Ent* e = &m->ents[i];
             W1649Ob* o = e->obj;
             dk__OctDrawFile__calcCameraRelative(m, o);
-            f32 r = func_00148890(m, o, &cam);
+            f32 r = dk__OctDrawFile__calcObjZ(m, o, &cam);
             W1649_DIST[i] = r;
             if (o->flags & 4) {
                 if (!(o->flags & 0x40)) {
@@ -221,7 +221,7 @@ void dk__OctDrawFile__drawObjectAll(W1649Mgr* m)
             }
         }
     }
-    if (cnt >= 2) func_001472b8(sorted, keys, 0, cnt - 1);
+    if (cnt >= 2) dk__OctDrawFile__quickSort(sorted, keys, 0, cnt - 1);
     last = cnt - 1;
     for (s32 i = 0; i < n; i++) {
         W1649Ent* e = &m->ents[i];
@@ -358,7 +358,7 @@ struct Cam323 {
     Cam323(const Cam323& o) : m(o.m), a((vt = (u32)&D_0033cc50, o.a)), b(o.b), c(o.c), d(o.d) {}
     ~Cam323() { func_001070e8(this); }
 } __attribute__((aligned(16)));
-Cam323* func_00106a60(s32) asm("func_00106a60");
+Cam323* kn__getCamera(s32) asm("kn__getCamera");
 /*TARGET 00147810*/
 // buffer_get_by_index
 void dk__OctDrawFile__calcCameraRelative(u32, u8* o) asm("dk__OctDrawFile__calcCameraRelative");
@@ -369,7 +369,7 @@ void dk__OctDrawFile__calcCameraRelative(u32, u8* o) {
     QM323 w;
     QV323 p;
     QV323 pad;
-    Cam323 c(*func_00106a60(1));  // buffer_get_by_index
+    Cam323 c(*kn__getCamera(1));  // buffer_get_by_index
     c.m.invOrtho();
     p = c.m * *(QV323*)(o + 192);
     w = *(QM323*)(o + 64);
@@ -543,36 +543,36 @@ void func_00147d80(MgrW* m, NodeW* n, f32 t)
 
 // 00147e80 (was src/anon/batch_w1670.cpp)
 namespace n00147e80 {
-void func_00134408(void) asm("func_00134408");
-void func_00134428(u32, u64) asm("func_00134428");
-void func_00134450(u32) asm("func_00134450");
+void kn__Vif1__openGsRegisterPacket(void) asm("kn__Vif1__openGsRegisterPacket");
+void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+void kn__Vif1__closeGsRegisterPacket(u32) asm("kn__Vif1__closeGsRegisterPacket");
 /*TARGET 00147e80*/
 // 0x001b53b0: definition moved into src/anon/unit_001b2780.cpp
 
-void func_00147e80(u8* o) asm("func_00147e80");
+void dk__set_screen_offset(u8* o) asm("dk__set_screen_offset");
 // 0x001b53b0: definition moved into src/anon/unit_001b2780.cpp
 
-void func_00147e80(u8* o) {
+void dk__set_screen_offset(u8* o) {
     u64 v = (u64)(s32)(0x7000 - *(s16*)(o + 0x14)) | ((u64)(0x7300 - *(s16*)(o + 0x16)) << 32);
-    func_00134408();
-    func_00134428(0x18, v);
-    func_00134450(1);
+    kn__Vif1__openGsRegisterPacket();
+    kn__Vif1__setGsRegisterPacket(0x18, v);
+    kn__Vif1__closeGsRegisterPacket(1);
 }
 }  // namespace n00147e80
 
 // 00147ed0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00147ed0 {
-u32 func_00134408(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00134408");
-u32 func_00134428(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00134428");
-u32 func_00134450(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00134450");
+u32 kn__Vif1__openGsRegisterPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("kn__Vif1__openGsRegisterPacket");
+u32 kn__Vif1__setGsRegisterPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("kn__Vif1__setGsRegisterPacket");
+u32 kn__Vif1__closeGsRegisterPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("kn__Vif1__closeGsRegisterPacket");
 /*TARGET 00147ed0*/
-u32 func_00147ed0(void) asm("func_00147ed0");
-u32 func_00147ed0(void) {
-    ((u32(*)())func_00134408)();
+u32 dk__set_default_screen_offset(void) asm("dk__set_default_screen_offset");
+u32 dk__set_default_screen_offset(void) {
+    ((u32(*)())kn__Vif1__openGsRegisterPacket)();
     u64 a1 = 115;
     a1 <<= 40;
-    ((u32(*)(u32, u64))func_00134428)(24, a1 | 0x7000u);
-    return ((u32(*)(u32))func_00134450)(1);
+    ((u32(*)(u32, u64))kn__Vif1__setGsRegisterPacket)(24, a1 | 0x7000u);
+    return ((u32(*)(u32))kn__Vif1__closeGsRegisterPacket)(1);
 }
 }  // namespace n00147ed0
 
@@ -734,13 +734,13 @@ struct W3701Mgr {
 struct W3701Pkt { u8 pad0[20]; u32 xy; u8 pad24[56]; void* cb0; void* cb1; };
 extern "C" {
 void func_00147c78(W3701Mgr*, W3701Ob*);
-void func_00106fe8(W3701Proj*, f32);
+void kn__Projection__setScreenZ(W3701Proj*, f32);
 void kn__Projection__calcMatrix(W3701Proj*);
-W3701Pkt* func_0011ca20(s32, void*, W3701Mtx*, void*, u8);
-void func_00147e80(void);
-void func_00147ed0(void);
+W3701Pkt* kn__ModelObj__draw(s32, void*, W3701Mtx*, void*, u8);
+void dk__set_screen_offset(void);
+void dk__set_default_screen_offset(void);
 
-void func_00147f08(W3701Mgr* m, W3701Ob* o)
+void dk__OctDrawFile__drawModelBase(W3701Mgr* m, W3701Ob* o)
 {
     func_00147c78(m, o);
     s32 slot = m->slot;
@@ -769,7 +769,7 @@ void func_00147f08(W3701Mgr* m, W3701Ob* o)
             M.r[1].w = 0.0f;
             M.r[2].w = 0.0f;
             W3701Proj cam(m->proj, m);
-            func_00106fe8(&cam, s);
+            kn__Projection__setScreenZ(&cam, s);
             kn__Projection__calcMatrix(&cam);
             *pp = *pt;
             *pp += *pw;
@@ -779,10 +779,10 @@ void func_00147f08(W3701Mgr* m, W3701Ob* o)
             ps->y -= 2048.0f;
             pt->x -= pp->x;
             pt->y -= pp->y;
-            W3701Pkt* p = func_0011ca20(o->id, &cam, &M, o->sub8, o->b269);
-            p->cb0 = (void*)func_00147e80;
+            W3701Pkt* p = kn__ModelObj__draw(o->id, &cam, &M, o->sub8, o->b269);
+            p->cb0 = (void*)dk__set_screen_offset;
             p->xy = ((s32)(ps->x * 16.0f + 0.5f) & 0xffff) | ((s32)(ps->y * 16.0f + 0.5f) << 16);
-            p->cb1 = (void*)func_00147ed0;
+            p->cb1 = (void*)dk__set_default_screen_offset;
         } else {
             M = o->mtx;
             *pv = o->pos;
@@ -797,13 +797,13 @@ void func_00147f08(W3701Mgr* m, W3701Ob* o)
             W.orthoInverse();
             W3701Vec z(0.0f, 0.0f, pp->z, 0.0f);
             W.applyPoint(*pt, z);
-            W3701Pkt* p = func_0011ca20(o->id, &m->clip, &M, o->sub8, o->b269);
-            p->cb0 = (void*)func_00147e80;
+            W3701Pkt* p = kn__ModelObj__draw(o->id, &m->clip, &M, o->sub8, o->b269);
+            p->cb0 = (void*)dk__set_screen_offset;
             p->xy = ((s32)(ps->x * 16.0f + 0.5f) & 0xffff) | ((s32)(ps->y * 16.0f + 0.5f) << 16);
-            p->cb1 = (void*)func_00147ed0;
+            p->cb1 = (void*)dk__set_default_screen_offset;
         }
     } else {
-        func_0011ca20(o->id, &m->clip, &o->mtx, o->sub8, o->b269);
+        kn__ModelObj__draw(o->id, &m->clip, &o->mtx, o->sub8, o->b269);
     }
 }
 }
@@ -818,7 +818,7 @@ struct W1790Mgr { u8 p[17252]; W1790Flag tbl[1]; };
 static inline u32 w1790_tst(u8* base, u32 off) { return ((W1790Flag*)(base + off))->f; }
 static inline W1790Node* w1790_next(W1790Node* n, W1790Node* c) { return c == 0 ? n->f0 : c->ec; }
 void func_00148a68(W1790Mgr*, W1790Node*) asm("func_00148a68");
-void func_00147f08(W1790Mgr*, W1790Node*) asm("func_00147f08");
+void dk__OctDrawFile__drawModelBase(W1790Mgr*, W1790Node*) asm("dk__OctDrawFile__drawModelBase");
 /*TARGET 00148470*/
 // 0x0013aba8: definition moved into src/anon/unit_0013a8b8.cpp
 
@@ -829,7 +829,7 @@ void dk__OctDrawFile__drawModel(W1790Mgr* g, W1790Node* n) {
     u16 i = n->h11c;
     if (n->eb && (n->f8 & 4)) {
         if (w1790_tst((u8*)g->tbl, i * 8)) {
-            if (n->b11f) func_00148a68(g, n); else func_00147f08(g, n);
+            if (n->b11f) func_00148a68(g, n); else dk__OctDrawFile__drawModelBase(g, n);
         }
     }
     W1790Node* c = 0;
@@ -884,11 +884,11 @@ namespace n00148598 {
 union FU { f32 f; void* p; u32 u; };
 void func_00147c78(u8*, u8*) asm("func_00147c78");
 // copy_bytes_232_to_12
-void func_0011cd80(u32, u8*, u8*, u8*, void*, u32) asm("func_0011cd80");
+void kn__ModelObj__drawWithDisplayFlag(u32, u8*, u8*, u8*, void*, u32) asm("kn__ModelObj__drawWithDisplayFlag");
 struct B148 { s16 a, b; u8 pad[12]; };
 /*TARGET 00148598*/
-void func_00148598(u8* a0, u8* a1) asm("func_00148598");
-void func_00148598(u8* a0, u8* a1) {
+void dk__OctDrawFile__drawSkyObject(u8* a0, u8* a1) asm("dk__OctDrawFile__drawSkyObject");
+void dk__OctDrawFile__drawSkyObject(u8* a0, u8* a1) {
     if (a1[235] && (*(u32*)(a1 + 248) & 4)) {
         func_00147c78(a0, a1);  // copy_bytes_232_to_12
         B148 buf;
@@ -897,7 +897,7 @@ void func_00148598(u8* a0, u8* a1) {
         *(u64*)(a1 + 24) = 0x800d8;
         buf.a = -32768;
         buf.b = -1;
-        func_0011cd80(((FU*)a1)->u, a0 + 432, a1 + 64, a1 + 8, &buf, 0);
+        kn__ModelObj__drawWithDisplayFlag(((FU*)a1)->u, a0 + 432, a1 + 64, a1 + 8, &buf, 0);
     }
 }
 }  // namespace n00148598
@@ -906,9 +906,9 @@ void func_00148598(u8* a0, u8* a1) {
 namespace n00148638 {
 /*TARGET 00148638*/
 // Picks a state from four thresholds; 1/2 force a value, the others keep the current one.
-void func_00148638(u32, u8* o, f32 x) asm("func_00148638");
+void dk__OctDrawFile__calcLODLevel(u32, u8* o, f32 x) asm("dk__OctDrawFile__calcLODLevel");
 // Picks a state from four thresholds; 1/2 force a value, the others keep the current one.
-void func_00148638(u32, u8* o, f32 x) {
+void dk__OctDrawFile__calcLODLevel(u32, u8* o, f32 x) {
     f32* f = *(f32**)(o + 276);
     u8 v = o[269];
     f32 a = f[14], b = f[15], c = f[16], d = f[17];
@@ -936,8 +936,8 @@ struct W2398Own {
     u8 pad38[0xdc];
     W2398Lim* lim;
 };
-void func_0011c7c8(void*, s32) asm("func_0011c7c8");
-void func_0011c7f8(void*, s32) asm("func_0011c7f8");
+void kn__ModelObj__showPart(void*, s32) asm("kn__ModelObj__showPart");
+void kn__ModelObj__hidePart(void*, s32) asm("kn__ModelObj__hidePart");
 /*TARGET 00148690*/
 /* Sets the alpha of three elements from t against three [low, high] ranges:
    0 above high, 0x80 below low, fading in between. One shared ratio variable. */
@@ -955,13 +955,13 @@ void dk__OctDrawFile__calcPartsLOD(void* self, W2398Own* p, f32 t)
     f32 h2 = r->l5c;
     f32 l1 = r->l60;
     f32 l3 = r->l50;
-    func_0011c7c8(p->h, 1);
-    func_0011c7c8(p->h, 2);
-    func_0011c7c8(p->h, 3);
+    kn__ModelObj__showPart(p->h, 1);
+    kn__ModelObj__showPart(p->h, 2);
+    kn__ModelObj__showPart(p->h, 3);
     W2398El* q = p->el;
     if (h1 < t) {
         q->a = 0;
-        func_0011c7f8(p->h, 1);
+        kn__ModelObj__hidePart(p->h, 1);
     } else if (t < l1) {
         q->a = 0x80;
     } else {
@@ -971,7 +971,7 @@ void dk__OctDrawFile__calcPartsLOD(void* self, W2398Own* p, f32 t)
     q++;
     if (h2 < t) {
         q->a = 0;
-        func_0011c7f8(p->h, 2);
+        kn__ModelObj__hidePart(p->h, 2);
     } else if (t < l2) {
         q->a = 0x80;
     } else {
@@ -981,7 +981,7 @@ void dk__OctDrawFile__calcPartsLOD(void* self, W2398Own* p, f32 t)
     q++;
     if (h3 < t) {
         q->a = 0;
-        func_0011c7f8(p->h, 3);
+        kn__ModelObj__hidePart(p->h, 3);
     } else if (t < l3) {
         q->a = 0x80;
     } else {
@@ -1012,7 +1012,7 @@ struct V34 {
     V34& operator=(const V34& o) { if (this != &o) QCOPY(this, &o); return *this; }
 } __attribute__((aligned(16)));
 struct Ent34 { u8 pad[192]; V34 pos; u8 pad2[40]; u32 fl; };
-void func_00148638(f32) asm("func_00148638");
+void dk__OctDrawFile__calcLODLevel(f32) asm("dk__OctDrawFile__calcLODLevel");
 void dk__OctDrawFile__calcPartsLOD(u8*, Ent34*, f32) asm("dk__OctDrawFile__calcPartsLOD");
 #define DIST34(r, p, q) { a = p; b = q; r = Dist34(a, b, c); }
 static inline f32 Dist34(V34& a, V34& b, V34& c)
@@ -1026,8 +1026,8 @@ static inline f32 Dist34(V34& a, V34& b, V34& c)
     return r;
 }
 /*TARGET 00148890*/
-f32 func_00148890(u8* o, Ent34* e, const V34* q) asm("func_00148890");
-f32 func_00148890(u8* o, Ent34* e, const V34* q)
+f32 dk__OctDrawFile__calcObjZ(u8* o, Ent34* e, const V34* q) asm("dk__OctDrawFile__calcObjZ");
+f32 dk__OctDrawFile__calcObjZ(u8* o, Ent34* e, const V34* q)
 {
     f32 d = 0.0f;
     V34 p;
@@ -1038,7 +1038,7 @@ f32 func_00148890(u8* o, Ent34* e, const V34* q)
                  : : "r"(&p), "r"(&e->pos), "r"(o + 304) : "memory");
     if (e->fl & 0x80) {
         DIST34(d, e->pos, *q);
-        func_00148638(d);
+        dk__OctDrawFile__calcLODLevel(d);
     }
     if (e->fl & 0x100) {
         if (d == 0.0f) DIST34(d, e->pos, *q);
@@ -1121,7 +1121,7 @@ void func_00148ac0(u8* a0) {
         u32 t7 = *s2;
         s2 += 1;
         if (t7 != 0) {
-            func_00147f08((u32)a0, t7);
+            dk__OctDrawFile__drawModelBase((u32)a0, t7);
             s1 -= 1;
         }
 
@@ -1135,7 +1135,7 @@ namespace n00148b40 {
 typedef struct G48 { u32 flags; u32 x4; s8 c[4]; } G48;
 extern G48 D_00457480 asm("D_00457480");
 extern s32 D_00457478 asm("D_00457478");
-void func_0011de88(s32, G48*, s16*, s32, s32) asm("_Z13func_0011de88iP3G48Psii");
+void kn__ModelObj__drawShadow(s32, G48*, s16*, s32, s32) asm("_Z24kn__ModelObj__drawShadowiP3G48Psii");
 /*TARGET 00148b40*/
 void func_00148b40(s32 u, s32* p) asm("_Z13func_00148b40iPi");
 void func_00148b40(s32 u, s32* p) {
@@ -1150,13 +1150,13 @@ void func_00148b40(s32 u, s32* p) {
     D_00457480.c[0] = -128;
     D_00457480.c[3] = -1;
     n = D_00457478;
-    func_0011de88(*p, &D_00457480, buf, n, 0);
+    kn__ModelObj__drawShadow(*p, &D_00457480, buf, n, 0);
 }
 }  // namespace n00148b40
 
 // 00148bc8 (was src/anon/auto80_199_queue.cpp)
 namespace n00148bc8 {
-u32 func_00144d10(f32* a0, f32* a1) asm("func_00144d10");
+u32 dk__Aabbox__intersectInBox(f32* a0, f32* a1) asm("dk__Aabbox__intersectInBox");
 /*TARGET 00148bc8*/
 void func_00148bc8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00148bc8jjjjjjjj");
 void func_00148bc8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1174,7 +1174,7 @@ void func_00148bc8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
     }
 
     while (cur != 0) {
-        if (func_00144d10(cur + 208, a3) == 1) {
+        if (dk__Aabbox__intersectInBox(cur + 208, a3) == 1) {
             if ((*(u32*)(cur + 248) & 2) != 0) {
                 func_00148b40(a0, cur);
             }

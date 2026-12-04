@@ -200,7 +200,7 @@ f32 func_0016c460(u8*, void*) asm("func_0016c460");
 void* TASK_MANAGER__create_thread(u32, u32, u32, void*, u32) asm("TASK_MANAGER__create_thread");
 Tk* func_00102818_t(u32, u32, u32, void*, u32) asm("TASK_MANAGER__create_thread");
 
-u8* func_0017c030(u8* out, u8* obj, void* a2, u8 flag) {
+u8* YS__ACTION_IDLE__Jump(u8* out, u8* obj, void* a2, u8 flag) {
     u8* src = obj + 16;
     if (out != src) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(out), "r"(src) : "$8", "memory");
     *(f32*)(out + 4) = func_0016c460(obj, a2);
@@ -216,19 +216,19 @@ typedef void (*VFn)(u8*);
 typedef void (*VFn3)(u8*, u32, u32);
 f32 func_0016c460(u8*, void*) asm("func_0016c460");
 void YS__OBJ__prepare_jump(u8*, void*) asm("YS__OBJ__prepare_jump");
-void func_0017f488(u8*, u32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void* TASK_MANAGER__create_thread(u32, u32, u32, void*, u32) asm("TASK_MANAGER__create_thread");
 Tk* func_00102818_t(u32, u32, u32, void*, u32) asm("TASK_MANAGER__create_thread");
-u8* func_0017c030(u8* out, u8* obj, void* a2, u8 flag) asm("func_0017c030");
+u8* YS__ACTION_IDLE__Jump(u8* out, u8* obj, void* a2, u8 flag) asm("YS__ACTION_IDLE__Jump");
 
-void func_0017c0a0(u32 a0, u8* obj, u8 flag) {
+void YS__ACTION_IDLE__party_jump(u32 a0, u8* obj, u8 flag) {
     u8 tmp[16] __attribute__((aligned(16)));
     u8 v[16] __attribute__((aligned(16)));
     u32 w;
-    func_0017c030(tmp, obj, &w, flag);
+    YS__ACTION_IDLE__Jump(tmp, obj, &w, flag);
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(v), "r"(tmp) : "$8", "memory");
     YS__OBJ__prepare_jump(obj, v);
-    func_0017f488(obj + 320, w, 0.0f, 0.0f);
+    YS__MOTION__start_2(obj + 320, w, 0.0f, 0.0f);
     *(u32*)(obj + 256) = 4;
     *(u32*)(obj + 260) = 5;
 }

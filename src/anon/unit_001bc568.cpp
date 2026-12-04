@@ -1788,7 +1788,7 @@ s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 void func_00190878(u8*, u32, s32) asm("func_00190878");
 u32 func_001b7800(u32) asm("func_001b7800");
 void YS__COMMAND_MENU__add(u8*, u32, u8*, s32) asm("YS__COMMAND_MENU__add");
-s32 func_0017e358(u32) asm("func_0017e358");
+s32 YS__FRIEND__can_sacrifice(u32) asm("YS__FRIEND__can_sacrifice");
 void func_001bee78(u8* p) asm("func_001bee78");
 void func_001bee78(u8* p) {
     u8* list = p + 964;
@@ -1804,7 +1804,7 @@ void func_001bee78(u8* p) {
         u8* e = p + n * 20 + 2664;
         func_00190878(e, c, 0);
         YS__COMMAND_MENU__add(list, func_001b7800(m), e, 1);
-        if (flag && func_0017e358(c)) continue;
+        if (flag && YS__FRIEND__can_sacrifice(c)) continue;
         list[n * 12 + 17] = 5;
     }
 }
@@ -1837,7 +1837,7 @@ void YS__FIELD_COMMAND__set_minigame(P1be* p, u32 a, u32 b) {
 
 // ---- 001bf010 from src/anon/batch_wcx.cpp
 namespace n001bf010 {
-u8* func_0016b800(s32) asm("func_0016b800");
+u8* YS__OBJ__SearchByPart(s32) asm("YS__OBJ__SearchByPart");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 void func_00190878(u8*, u8*, s32) asm("func_00190878");
 void func_001bc778(u8*) asm("func_001bc778");
@@ -1847,7 +1847,7 @@ void YS__COMMAND_MENU__add(u8*, u32, u8*, s32) asm("YS__COMMAND_MENU__add");
 u8* func_001bf010(u8* p) asm("func_001bf010");
 u8* func_001bf010(u8* p)
 {
-    u8* o = func_0016b800(201);
+    u8* o = YS__OBJ__SearchByPart(201);
     YS__OBJ__is_exist(o);
     func_00190878(p + 2704, o, 0);
     u8* q = p + 384;
@@ -2007,8 +2007,8 @@ u32 YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 s32 func_001a4ff8(u8*, u32, f32, f32) asm("func_001a4ff8");
 s32 func_001bfca0(u8*) asm("func_001bfca0");
 u8* YS__ENEMY__Each(u8*) asm("YS__ENEMY__Each");
-s32 func_001919d0(void) asm("func_001919d0");
-s32 func_001919f8(void) asm("func_001919f8");
+s32 YS__STATUS__IsPrizeDrain(void) asm("YS__STATUS__IsPrizeDrain");
+s32 YS__STATUS__IsPeterpanPrizeDrain(void) asm("YS__STATUS__IsPeterpanPrizeDrain");
 void func_001bf378(u8*, u8*) asm("func_001bf378");
 static inline s32 hit(u8* o, u8* p) { return func_001a4ff8(o, YS__OBJ__get_pos(p), 0.0f, 0.0f); }
 void func_001bf4e8(u8* p) asm("func_001bf4e8");
@@ -2025,7 +2025,7 @@ void func_001bf4e8(u8* p) {
             }
             return;
         }
-        if (!func_001919d0() && !func_001919f8()) return;
+        if (!YS__STATUS__IsPrizeDrain() && !YS__STATUS__IsPeterpanPrizeDrain()) return;
     }
     func_001bf378(p, o);
 }

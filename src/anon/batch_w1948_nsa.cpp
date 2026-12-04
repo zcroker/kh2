@@ -8,7 +8,7 @@ s32 func_00257140(s32);
 void func_00138c10(void*, s32);
 u8* func_0027bba0(s32);
 s32 func_00192048(u16);
-s32 func_00192cc0(void*, void*, s32);
+s32 YS__MESSAGE__Sprintf(void*, void*, s32);
 void func_0027aed8(s32, s32*, s32*);
 s32 Tz__CmAbility__Cur2AbiltyType(void);
 s32 func_0027c3b8(s32);

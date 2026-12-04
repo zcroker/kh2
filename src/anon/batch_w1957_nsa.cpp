@@ -12,7 +12,7 @@ struct W1957Vec {
     }
 } __attribute__((aligned(16)));
 
-void func_0017f488(int, int, float, float);
+void YS__MOTION__start_2(int, int, float, float);
 
 struct W1957V {
     f32 x, y, z, w;
@@ -108,7 +108,7 @@ struct W1957Map {
 };
 struct W1957Who { u8 pad[48]; W1957V pos; u8 pad40[44]; f32 height; };
 
-void func_00141988(W1957Map*, W1957Face*, W1957Hit*);
+void dk__OctCollFile__createPolygon(W1957Map*, W1957Face*, W1957Hit*);
 s32 func_00162408(W1957Hit*, W1957V*);
 f32 fabsf(f32);
 
@@ -119,6 +119,6 @@ static inline f32 w1957_dot(const W1957V& a, const W1957V& b) {
     return r;
 }
 
-s32 func_00142688(W1957Map* map, f32* out, s32 n, W1957Who* who);  // 0x00142688: definition moved into src/anon/unit_00141458.cpp
+s32 dk__OctCollFile__getOnPolygon(W1957Map* map, f32* out, s32 n, W1957Who* who);  // 0x00142688: definition moved into src/anon/unit_00141458.cpp
 
 }

@@ -229,7 +229,7 @@ static inline QWord MulV(const QMat& m, const QWord& v)
 extern f32 D_01d498c4 asm("D_01d498c4");
 extern f32 D_00349e10 asm("D_00349e10");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
-void func_0011b6a8(QMat*) asm("func_0011b6a8");
+void fmatrix_set_identity(QMat*) asm("fmatrix_set_identity");
 QMat* func_0011b720(QMat*, f32) asm("func_0011b720");
 QWord func_0016be98(u32) asm("func_0016be98");
 s32 YS__PRIZEEFFECT__phase_get(u8* o) asm("YS__PRIZEEFFECT__phase_get");
@@ -240,7 +240,7 @@ s32 YS__PRIZEEFFECT__phase_get(u8* o) {
     f32 w = *(f32*)(o + 60);
     f32 r = *(f32*)(o + 64) / 40.0f;
     QMat m;
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     f32 s = 30.0f / (w * r);
     m = *func_0011b720(&m, s < D_01d498c4 ? s : D_01d498c4);
     *(QWord*)(o + 48) = MulV(m, *(QWord*)(o + 48));
@@ -309,7 +309,7 @@ struct Obj1c7720 {
 };
 extern f32 D_00349e10 asm("D_00349e10");
 extern f32 D_01d498c0 asm("D_01d498c0");
-void func_0011b6a8(QM1577*) asm("func_0011b6a8");
+void fmatrix_set_identity(QM1577*) asm("fmatrix_set_identity");
 QM1577* func_0011b720(QM1577*, f32) asm("func_0011b720");
 QV1577 func_0016be98(u32) asm("func_0016be98");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
@@ -320,7 +320,7 @@ s32 YS__PRIZEEFFECT__phase_al_get(Obj1c7720* p) {
     f32 t = p->f40 / 80.0f;
     QM1577 m;
     QM1577* pm = &m;
-    func_0011b6a8(pm);
+    fmatrix_set_identity(pm);
     f32 x = 150.0f / (w * t);
     f32 a = (x < D_01d498c0) ? x : D_01d498c0;
     *pm = *func_0011b720(&m, a);

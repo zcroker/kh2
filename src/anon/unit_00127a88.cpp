@@ -82,8 +82,8 @@ Dst12* func_00127a88(Src12* o, Heap12* heap)
 // 00127c70 (was src/anon/auto80_199_queue.cpp)
 namespace n00127c70 {
 /*TARGET 00127c70*/
-void func_00127c70(u32 a0, Obj* a1, u32 a2) asm("_Z13func_00127c70jP3Objj");
-void func_00127c70(u32 a0, Obj* a1, u32 a2) {
+void kn__Motion__destroyMotionContext(u32 a0, Obj* a1, u32 a2) asm("_Z32kn__Motion__destroyMotionContextjP3Objj");
+void kn__Motion__destroyMotionContext(u32 a0, Obj* a1, u32 a2) {
     Obj* s0 = a1;
     u32 s1 = a2;
 
@@ -106,8 +106,8 @@ void func_00127c70(u32 a0, Obj* a1, u32 a2) {
 // 00127cf8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00127cf8 {
 /*TARGET 00127cf8*/
-void func_00127cf8(u32 a0) asm("_Z13func_00127cf8j");
-void func_00127cf8(u32 a0) {
+void kn__Motion__clearIKAdjustResult(u32 a0) asm("_Z31kn__Motion__clearIKAdjustResultj");
+void kn__Motion__clearIKAdjustResult(u32 a0) {
     if (a0 == 0) {
         return;
     }
@@ -134,16 +134,16 @@ loop:
 namespace n00127d40 {
 u32 wtarget_00127d40(u32, u32, u32, u32) asm("_Z16wtarget_00127d40jjjj");
 // set_vtbl_347940
-void func_00127f40(u32, u32) asm("func_00127f40");
-void func_001316f0(u32, u32) asm("func_001316f0");
+void kn__MotionPrototype0__ctor(u32, u32) asm("kn__MotionPrototype0__ctor");
+void kn__MotionRAW__ctor(u32, u32) asm("kn__MotionRAW__ctor");
 /*TARGET 00127d40*/
 u32 wtarget_00127d40(u32 a, u32, u32, u32) asm("_Z16wtarget_00127d40jjjj");
 u32 wtarget_00127d40(u32 a, u32, u32, u32) {
     u32 r = 0;
     u32 s = a + 144;
     switch (*(s32*)s) {
-    case 0: func_00127f40(a, s); r = a; break;
-    case 1: func_001316f0(a, s); r = a; break;
+    case 0: kn__MotionPrototype0__ctor(a, s); r = a; break;
+    case 1: kn__MotionRAW__ctor(a, s); r = a; break;
     }
     return r;
 }
@@ -187,9 +187,9 @@ void wtarget_00127de0(u32, u32, u32, u32) {}
 namespace n00127de8 {
 /*TARGET 00127de8*/
 // Wraps an angle into [-pi, pi].
-f32 func_00127de8(f32 a) asm("func_00127de8");
+f32 angle_wrap_pi_2(f32 a) asm("angle_wrap_pi_2");
 // Wraps an angle into [-pi, pi].
-f32 func_00127de8(f32 a) {  // clampf
+f32 angle_wrap_pi_2(f32 a) {  // clampf
     if (a > 0.0f) {
         while (a > 3.1415927f) a -= 6.2831855f;
     } else {

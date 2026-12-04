@@ -15,7 +15,7 @@ void dk_MapColor_getOnColorTable(u32, u32) asm(
 void dk_RectParamBase_setColor(u32, u32, u32, u32,
                                u32) asm("_ZN2dk13RectParamBase8setColorEhhhh");
 
-void func_0017c400(u32 a0, u32 a1) {
+void YS__OBJ__set_prepare_jump(u32 a0, u32 a1) {
     u32 v = *(u32 *)(a0 + 268);
     register u32 m asm("$15") = (u32)-2;
     u32 neg = (u32)-1;
@@ -33,8 +33,8 @@ void func_0017c400(u32 a0, u32 a1) {
 
 // 0017c430 (src/anon/batch_w1552.cpp)
 namespace x7 {
-f32 func_0017d130(f32) asm("func_0017d130");
-void func_0017c400(u8*, s32) asm("func_0017c400");
+f32 YS__MATH__JumpHeightToUpTime(f32) asm("YS__MATH__JumpHeightToUpTime");
+void YS__OBJ__set_prepare_jump(u8*, s32) asm("YS__OBJ__set_prepare_jump");
 struct J_17c430 { u8 pad[0xd0]; f32 d0, d4, d8, dc; };
 
 void YS__OBJ__prepare_jump_height(J_17c430* a0, f32 x) {
@@ -42,14 +42,14 @@ void YS__OBJ__prepare_jump_height(J_17c430* a0, f32 x) {
         a0->d0 = 0.0f;
         a0->d8 = 0.0f;
         a0->dc = -x;
-        a0->d4 = func_0017d130(x);
+        a0->d4 = YS__MATH__JumpHeightToUpTime(x);
     } else {
         a0->dc = 0.0f;
         a0->d0 = __builtin_sqrtf(x * -2.0f / 0.40816325f);
         a0->d8 = x;
         a0->d4 = 0.0f;
     }
-    func_0017c400((u8*)a0, 1);
+    YS__OBJ__set_prepare_jump((u8*)a0, 1);
 }
 }  // namespace x7
 
@@ -129,7 +129,7 @@ void flagupd_0017c578(void*, u8* o)
 // 0017c660 (src/anon/tiny_auto80_fptr4.cpp)
 namespace x10 {
 
-void func_0017c660(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YS__ACTION_JUMP__end(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r12, r13, r14, r15;
     r15 = *(u32*)((u32)r5 + (s32)(264));
     r13 = (u32)(0xfffeu << 16);
@@ -209,19 +209,19 @@ struct Obj17 {
 };
 typedef void (*MotorFn17)(Motor17*, Obj17*, f32);
 extern Info17* D_00352130 asm("D_00352130");
-s32 func_0017ca88(void*, Obj17*) asm("func_0017ca88");
+s32 YS__ACTION_JUMP__CanHold(void*, Obj17*) asm("YS__ACTION_JUMP__CanHold");
 s32 YS__ACTION_HANG__Check(Obj17*) asm("YS__ACTION_HANG__Check");
-s32 func_0017cb48(void*, Obj17*) asm("func_0017cb48");  // can_run_when_268_bit0
-void func_0017cb78(void*, Obj17*) asm("func_0017cb78");  // handle_field256_eq4
+s32 YS__ACTION_JUMP__is_change_fall_motion(void*, Obj17*) asm("YS__ACTION_JUMP__is_change_fall_motion");  // can_run_when_268_bit0
+void YS__ACTION_JUMP__change_fall_motion(void*, Obj17*) asm("YS__ACTION_JUMP__change_fall_motion");  // handle_field256_eq4
 
 // Animation-window step: fires the motor callbacks when the play time enters / leaves the active windows.
-void func_0017c690(void* self, Obj17* o)
+void YS__ACTION_JUMP__control(void* self, Obj17* o)
 {
     u64 unused[2]; // keeps the original's 48-byte frame
-    if ((o->mode & 4) && func_0017ca88(self, o) && YS__ACTION_HANG__Check(o)) return;
+    if ((o->mode & 4) && YS__ACTION_JUMP__CanHold(self, o) && YS__ACTION_HANG__Check(o)) return;
     if (6.0f < o->t && o->t < o->end) {
         if (o->flags & 0x400000) {
-            if (func_0017cb48(self, o)) func_0017cb78(self, o);  // can_run_when_268_bit0
+            if (YS__ACTION_JUMP__is_change_fall_motion(self, o)) YS__ACTION_JUMP__change_fall_motion(self, o);  // can_run_when_268_bit0
             ((MotorFn17)o->motor->vt[3])(o->motor, o, 0.0f);
             o->fb.b17 = 0;
             o->fb.b18 = 0;
@@ -229,11 +229,11 @@ void func_0017c690(void* self, Obj17* o)
         }
     }
     if ((o->flags & 0x40000) && 6.0f < o->t && o->t < o->end - 5.0f) {
-        if (func_0017cb48(self, o)) func_0017cb78(self, o);  // can_run_when_268_bit0
+        if (YS__ACTION_JUMP__is_change_fall_motion(self, o)) YS__ACTION_JUMP__change_fall_motion(self, o);  // can_run_when_268_bit0
         ((MotorFn17)o->motor->vt[3])(o->motor, o, 5.10204f);
         o->fb.b18 = 0;
     } else if (o->end <= o->t + 5.0f) {
-        if (func_0017cb48(self, o)) func_0017cb78(self, o);  // can_run_when_268_bit0
+        if (YS__ACTION_JUMP__is_change_fall_motion(self, o)) YS__ACTION_JUMP__change_fall_motion(self, o);  // can_run_when_268_bit0
         o->fb.b17 = 0;
     }
 }
@@ -251,13 +251,13 @@ typedef void (*Fn3)(u32, u32, u32);
 typedef u32 (*Fn8)(u8*, u32, u32, u32, u32, u32, u8, u32);
 typedef void (*VFn)(u8*);
 typedef void (*VFn0)(void);
-void wtarget_0011e9a8(u32, u32, u32, u32, f32) asm("_Z16wtarget_0011e9a8jjjj");
+void kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32, f32) asm("_Z36kn__ModelObj__setAnimationSpeedRatiojjjj");
 void func_0014e1f0(s32, s32) asm("_Z13func_0014e1f0ii");
 void ctarget0_00187b90(u8*) asm("_Z17ctarget0_00187b90v");
 extern S349 D_00349f00 asm("D_00349f00");
 extern f32 D_00349e10 asm("D_00349e10");
 void* func_0011e7e0(u32, void*, u32, u32, u32) asm("func_0011e7e0");
-void func_00132370(void*, f32) asm("func_00132370");
+void kn__AnimationWork__setRatio(void*, f32) asm("kn__AnimationWork__setRatio");
 void func_00166930(u8*) asm("func_00166930");
 void func_0014dc08(u8*) asm("func_0014dc08");
 void func_0014dd10(u8*) asm("func_0014dd10");
@@ -281,7 +281,7 @@ Q16* func_0017c870(Q16* ret, u8* a1, u8* a2) {
 namespace x13 {
 void func_0017c870(u8* p, f32 a, f32 b) asm("func_0017c870");
 
-u8* func_0017c8f0(u8* p) { func_0017c870(p, 0.9f, 0.95f); return p; }
+u8* YS__ACTION_JUMP__calc_movement(u8* p) { func_0017c870(p, 0.9f, 0.95f); return p; }
 }  // namespace x13
 
 // 0017c930 (src/anon/batch_w2388.cpp)
@@ -343,7 +343,7 @@ out:
 
 /* 0017ca88: true when p has state flag 4/8/0x10, is not blocked (1416&2 && 2040&4), and the height at +208
    exceeds 15 (or the reference at +212 plus 6 when that is set). */
-s32 func_0017ca88(void* self, u8* p)
+s32 YS__ACTION_JUMP__CanHold(void* self, u8* p)
 {
     u8 m = ca88_anyFlag(*(u32*)(p + 352));
     if (!m) return 0;
@@ -358,7 +358,7 @@ s32 func_0017ca88(void* self, u8* p)
 namespace x16 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
 
-u32 func_0017cb48(u32 a0, u32 a1) {  // can_run_when_268_bit0
+u32 YS__ACTION_JUMP__is_change_fall_motion(u32 a0, u32 a1) {  // can_run_when_268_bit0
     u32 v0 = 0u;
     u32 t7 = *(u32*)((u32)a1 + (s32)(268));
     t7 = (u32)(t7 & 1u);
@@ -376,13 +376,13 @@ u32 func_0017cb48(u32 a0, u32 a1) {  // can_run_when_268_bit0
 
 // 0017cb78 (src/anon/batch_w56.cpp)
 namespace x17 {
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_00180c88(u8*, s32, f32) asm("func_00180c88");
 
-void func_0017cb78(void* unused, u8* p)
+void YS__ACTION_JUMP__change_fall_motion(void* unused, u8* p)
 {
     s32 s = *(s32*)(p + 256);
-    if (s == 4) func_0017f488(p + 320, 4, 8.0f, 0.0f);
+    if (s == 4) YS__MOTION__start_2(p + 320, 4, 8.0f, 0.0f);
     else if (s >= 0) func_00180c88(p + 320, s, 8.0f);
     *(u32*)(p + 268) &= ~1;
 }
@@ -390,11 +390,11 @@ void func_0017cb78(void* unused, u8* p)
 
 // 0017cbf8: virtual (vtable at 0x34eb88): run 0x17cb78, then set flag 0x4000000 on the target (never written before)
 namespace x_cbf8 {
-void func_0017cb78(u8*, u8*) asm("func_0017cb78");
+void YS__ACTION_JUMP__change_fall_motion(u8*, u8*) asm("YS__ACTION_JUMP__change_fall_motion");
 
 void func_0017cbf8(u8* a, u8* b) asm("func_0017cbf8");
 void func_0017cbf8(u8* a, u8* b) {
-    func_0017cb78(a, b);
+    YS__ACTION_JUMP__change_fall_motion(a, b);
     *(u32*)(b + 264) |= 0x4000000;
 }
 }  // namespace x_cbf8
@@ -404,7 +404,7 @@ namespace x18 {
 struct Cc30Obj { u8 pad[0x104]; s32 action; u32 flags108; u8 pad2[0x140 - 0x10c]; u8 mot[0x28]; u32 flags168; };
 /* 0017cc30 */
 void func_00180c88(u8*, s32, f32) asm("func_00180c88");
-void cc30_17f488(u8*, s32, f32, f32) asm("_Z13func_0017f488iiff");
+void cc30_17f488(u8*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void cc30_push(u8*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 s32 cc30_is_exist(u8*, s32) asm("_ZN2YS6MOTION8is_existEi");
 void cc30_change_action(Cc30Obj*, u32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
@@ -450,7 +450,7 @@ struct Vec82 {
 u32 func_00177860(u8*) asm("func_00177860");
 s32 func_001c3618(u32, s32) asm("func_001c3618");
 u8* func_001ce300(s32) asm("func_001ce300");  // to_1ce2a0_index_minus1
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 
 void YS__ACTION_JUMP__party_jump(u8* a0, u8* a1)
 {
@@ -465,7 +465,7 @@ void YS__ACTION_JUMP__party_jump(u8* a0, u8* a1)
     v = *(Vec82*)(a1 + 16);
     if (0.0f < v.w) v.w = *(f32*)(r + 8);
     v.y = *(f32*)(r + 4);
-    func_0017f488(a1 + 320, 202, 0.0f, 0.0f);
+    YS__MOTION__start_2(a1 + 320, 202, 0.0f, 0.0f);
     {
         u8* o = *(u8**)(a1 + 12);
         (*(void (**)(u8*, u8*, Vec82*))(*(u8**)o + 8))(o, a1, &v);
@@ -480,12 +480,12 @@ void YS__ACTION_JUMP__party_jump(u8* a0, u8* a1)
 // 0017ce10 (src/anon/batch_w46.cpp)
 namespace x20 {
 void operator delete[](void*) asm("func_00106450");
-void wtarget_0011c828(u8* o, u32 a1, u32, u32) asm("_Z16wtarget_0011c828jjjj");
+void kn__ModelObj__setStealth(u8* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__setStealthjjjj");
 void wtarget_00160de0(u32 id, u32, u32, u32) asm("_Z16wtarget_00160de0jjjj");
-u8* ctarget_001947c0(s32 a, s32 b, u32, u32) asm("_Z16ctarget_001947c0jjjj");
+u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) asm("_Z17YS__AREAINFO__Getjjjj");
 void wtarget_001e0750(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001e0750jjjj");
 void ctarget_0028e350(u8* p, u32, u32, u32) asm("_Z16ctarget_0028e350jjjj");
-void func_001397d8_i(s32 id) asm("_Z13func_001397d8i");
+void func_001397d8_i(s32 id) asm("_Z21dk__Obj2D__leaveGroupi");
 f32 FixRadian46(f32 x) asm("_ZN2YS4MATH9FixRadianEf");
 void Activate46(char*) asm("_ZN2YS4UNIT8ActivateEPc");
 struct VObj11c { void (**vt)(VObj11c*, u32, u32); };
@@ -500,7 +500,7 @@ static inline Node139* Next139(Node139* n) {
 }
 struct Node160 { u8 pad[128]; Node160* next; u8 pad2[292]; u32 id; };
 extern Node160* D_004f3b38 asm("D_004f3b38");
-void func_00160d28(Node160*) asm("func_00160d28");
+void dk__BgObj__hide(Node160*) asm("dk__BgObj__hide");
 static inline Node160* Next160(Node160* n) {
     if (!n) return D_004f3b38;
     return n->next;
@@ -517,7 +517,7 @@ f32 FixRadian46(f32 x) {
 namespace x21 {
 f32 func_0017ce10(f32) asm("func_0017ce10");
 
-f32 func_0017ce80(f32 a, f32 b, f32 c) {
+f32 YS__MATH__TurnRadian(f32 a, f32 b, f32 c) {
     f32 d = b - a;
     f32 x;
     if (func_0017ce10(d) < -c) x = a - c;
@@ -562,7 +562,7 @@ static inline void W268Apply(W268V4* pr, const W268Mtx* m, const W268V4* v) {
         : : "r"(&r), "r"(m), "r"(v) : "memory");
 }
 W268Mtx* kn__getProjection(s32) asm("kn__getProjection");  // buffer_get_256
-u8* func_00106a60(s32) asm("func_00106a60");  // buffer_get_by_index
+u8* kn__getCamera(s32) asm("kn__getCamera");  // buffer_get_by_index
 
 W268V4 YS__MATH__GetScreenPos(const W268V4& in)
 {
@@ -570,7 +570,7 @@ W268V4 YS__MATH__GetScreenPos(const W268V4& in)
     f32 one = 1.0f;
     r.v[3] = one;
     W268Mtx* a = kn__getProjection(1);  // buffer_get_256
-    u8* c = func_00106a60(1);  // buffer_get_by_index
+    u8* c = kn__getCamera(1);  // buffer_get_by_index
     W268Mtx* b = c ? (W268Mtx*)(c + 16) : 0;
     W268V4 tmp;
     W268Mtx t;
@@ -606,7 +606,7 @@ struct Ctl1 { u16 a; u16 b; u16 c; };
 extern Ctl0 D_0032b9e8 asm("D_0032b9e8");
 extern u8 D_0032b930[] asm("D_0032b930");
 extern Ctl1 D_0032ba3c asm("D_0032ba3c");
-void wtarget_00103ec0(u32, u32, u32, u32) asm("_Z16wtarget_00103ec0jjjj");
+void menu_static_init_destruct(u32, u32, u32, u32) asm("_Z25menu_static_init_destructjjjj");
 void ctarget0_001a5a48(void) asm("_Z17ctarget0_001a5a48v");
 Vec4 YS__OBJ__get_target_pos(void*) asm("YS__OBJ__get_target_pos");
 s32 YS__BGHIT__check_line(Vec4*, Vec4*, Vec4*, s32) asm("YS__BGHIT__check_line");
@@ -664,7 +664,7 @@ void dk_RectParamBase_setColor(u32, u32, u32, u32,
                                u32) asm("_ZN2dk13RectParamBase8setColorEhhhh");
 void YS_TARGET_free(u32 a0) asm("_ZN2YS6TARGET4freeEv");
 
-f32 func_0017d130(f32 a0) {  // sqrt_scaled_double
+f32 YS__MATH__JumpHeightToUpTime(f32 a0) {  // sqrt_scaled_double
     f32 v = a0 + a0;
     asm volatile("" : "+f"(v));
     u32 p = (u32)&D_0036c554;
@@ -786,7 +786,7 @@ struct W1975M {
         return o;
     }
 } __attribute__((aligned(16)));
-void W1975_identity(W1975M*) asm("_Z13func_0011b6a8Pv");
+void W1975_identity(W1975M*) asm("_Z20fmatrix_set_identityPv");
 void W1975_rotateX(W1975M*, f32) asm("_ZN2kn7FMatrix7rotateXEf");
 void W1975_rotateY(W1975M*, f32) asm("_ZN2kn7FMatrix7rotateYEf");
 void W1975_rotateZ(W1975M*, f32) asm("_ZN2kn7FMatrix7rotateZEf");
@@ -878,7 +878,7 @@ static inline void ApplyM(V4* d, M4* m, V4* v)
 {
     asm volatile("lqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\tvmulax.wxyz ACC, $vf1, $vf5x\n\tvmadday.wxyz ACC, $vf2, $vf5y\n\tvmaddaz.wxyz ACC, $vf3, $vf5z\n\tvmaddw.wxyz $vf5, $vf4, $vf5w\n\tsqc2 $vf5, 0(%0)" : : "r"(d), "r"(m), "r"(v) : "memory");
 }
-void func_0011b6a8(M4*) asm("func_0011b6a8");
+void fmatrix_set_identity(M4*) asm("fmatrix_set_identity");
 M4* func_0011b6d8(M4*, f32) asm("func_0011b6d8");
 M4* func_0011b720(M4*, f32) asm("func_0011b720");
 f32 func_0017ce10(f32) asm("_ZN2YS4MATH9FixRadianEf");
@@ -886,16 +886,16 @@ V4* YS__MATH__VectorRotY(V4* out, V4* in, f32 ang) asm("YS__MATH__VectorRotY");
 V4* YS__MATH__VectorRotY(V4* out, V4* in, f32 ang)
 {
     M4 m;
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     CopyM(&m, func_0011b720(&m, func_0017ce10(ang)));
     ApplyM(out, &m, in);
     return out;
 }
-V4* func_0017d5e8(V4* out, V4* in, f32 ang) asm("func_0017d5e8");
-V4* func_0017d5e8(V4* out, V4* in, f32 ang)
+V4* YS__MATH__VectorRotX(V4* out, V4* in, f32 ang) asm("YS__MATH__VectorRotX");
+V4* YS__MATH__VectorRotX(V4* out, V4* in, f32 ang)
 {
     M4 m;
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     CopyM(&m, func_0011b6d8(&m, func_0017ce10(ang)));
     ApplyM(out, &m, in);
     return out;
@@ -926,7 +926,7 @@ struct W1784QM {
 f32 func_0017ce10(void) asm("func_0017ce10");
 W1784QM func_0017d1d8(f32, void*) asm("func_0017d1d8");
 
-W1784QV func_0017d698(const W1784QV& v, void* p) {
+W1784QV YS__MATH__VectorRot(const W1784QV& v, void* p) {
     W1784QM m;
     m = func_0017d1d8(func_0017ce10(), p);
     return m * v;
@@ -938,7 +938,7 @@ namespace x32 {
 struct W1937V4 { f32 v[4]; };
 f32 func_002f8b30(f32, f32) asm("func_002f8b30");
 
-f32* func_0017d748(f32* out, W1937V4* p, f32 t) {
+f32* YS__MATH__Bezier4(f32* out, W1937V4* p, f32 t) {
     s32 i = 0;
     f32* p0 = p[0].v; f32* p1 = p[1].v; f32* p2 = p[2].v; f32* p3 = p[3].v;
     f32 u = 1.0f - t;
@@ -965,11 +965,11 @@ struct W8007V4 {
     }
 } __attribute__((aligned(16)));
 struct W8007Obj { u8 pad[0x30]; W8007V4 v; };
-void func_0011b6a8(void*) asm("func_0011b6a8");
+void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
 void func_0011b7b0(void*, u32) asm("func_0011b7b0");
-W8007Obj* func_0017d8c0(W8007Obj* a0, W8007V4* v, W8007V4* a2) asm("func_0017d8c0");
-W8007Obj* func_0017d8c0(W8007Obj* a0, W8007V4* v, W8007V4* a2) {
-    func_0011b6a8(a0);
+W8007Obj* YS__MATH__MakeMatrix(W8007Obj* a0, W8007V4* v, W8007V4* a2) asm("YS__MATH__MakeMatrix");
+W8007Obj* YS__MATH__MakeMatrix(W8007Obj* a0, W8007V4* v, W8007V4* a2) {
+    fmatrix_set_identity(a0);
     u32 t = (u32)v;
     v = &a0->v;
     func_0011b7b0(a0, t);
@@ -984,7 +984,7 @@ W8007Obj* func_0017d8c0(W8007Obj* a0, W8007V4* v, W8007V4* a2) {
 namespace x34 {
 
 // Number of decimal digits of n (0 for n <= 0).
-s32 func_0017d930(s32 n) {  // digit_count
+s32 YS__MATH__GetFigure(s32 n) {  // digit_count
     s32 c = 0;
     s32 t = 1;
     while (t <= n) {

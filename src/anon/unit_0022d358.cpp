@@ -244,7 +244,7 @@ void func_0022d728(u8* a0) {
 // 0022d778 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0022d778 {
 void func_00143298(...) asm("func_00143298");
-void func_001432a8(...) asm("func_001432a8");
+void dk__Octree__wallClipOff(...) asm("dk__Octree__wallClipOff");
 u32 sa__EVENT__checkStart(...) asm("sa__EVENT__checkStart");
 /*TARGET 0022d778*/
 void sa__EVENT__set_bin_wall_clip(u8* a0) asm("_Z28sa__EVENT__set_bin_wall_clipPh");
@@ -256,7 +256,7 @@ void sa__EVENT__set_bin_wall_clip(u8* a0) {
     if (*(s16*)(s0 + 6) == 0) {
         func_00143298();
     } else {
-        func_001432a8();
+        dk__Octree__wallClipOff();
     }
 }
 }  // namespace n0022d778
@@ -1167,7 +1167,7 @@ struct W1975M {
     }
 } __attribute__((aligned(16)));
 inline void* operator new(unsigned int, void* p) { return p; }
-void W1975_identity(W1975M*) asm("_Z13func_0011b6a8Pv");
+void W1975_identity(W1975M*) asm("_Z20fmatrix_set_identityPv");
 void W1975_rotateX(W1975M*, f32) asm("_ZN2kn7FMatrix7rotateXEf");
 void W1975_rotateZ(W1975M*, f32) asm("_ZN2kn7FMatrix7rotateZEf");
 f32 W1975_FixRadian(f32) asm("_ZN2YS4MATH9FixRadianEf");
@@ -1321,7 +1321,7 @@ void sa__EVENT__set_part_seq(u32 a0) {
     s16v = func_00227d10(*(s16*)(s17 + 8));
     YS__OBJ__is_valid(*(u32*)(s16v + 8));  // list_contains_ptr
     p = *(u32*)(s16v + 8);
-    func_0011c798(*(u32*)(p + 1648), s17 + 10);
+    kn__ModelObj__setDisplayFlag(*(u32*)(p + 1648), s17 + 10);
 }
 }  // namespace n0022ef50
 

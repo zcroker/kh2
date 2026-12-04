@@ -586,7 +586,7 @@ void func_00139620(Win24a*) asm("func_00139620");
 void func_001395f8(u8*) asm("func_001395f8");
 void func_002fde18(u8*, s32, s32) asm("func_002fde18");
 u8* func_001d56c8(s32) asm("func_001d56c8");
-u32 func_00192cc0(u8*, char*, u32) asm("func_00192cc0");
+u32 YS__MESSAGE__Sprintf(u8*, char*, u32) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(u32) asm("func_00192b30");
 u32 func_00192048(u32) asm("func_00192048");
 void func_00192c90(u32, u8*) asm("func_00192c90");
@@ -610,7 +610,7 @@ void Tz__TRTE__CreateScore(void) {
     if (v[0] != 3) {
         func_00192c90(func_00192048(0xcb9b), buf);
     } else {
-        s32 n = func_00192b30(func_00192cc0(buf, D_00371e98, *(u32*)(v + 4)));
+        s32 n = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00371e98, *(u32*)(v + 4)));
         func_00192c90(func_00192048(0xcb98), buf + n);
     }
     if (func_002891e8(D_0035ed70)) return;

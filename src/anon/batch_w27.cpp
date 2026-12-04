@@ -6,7 +6,7 @@ extern "C" {
 // turning the final call into a sibling call (as in the game's destructors).
 struct NoTail { ~NoTail() {} };
 
-void wtarget_00102c90(u32, u32, u32, u32) asm("_Z16wtarget_00102c90jjjj");
+void field_static_init_destruct(u32, u32, u32, u32) asm("_Z26field_static_init_destructjjjj");
 void wtarget_0016c640(u32, u32, u32, u32) asm("_Z16wtarget_0016c640jjjj");
 void wtarget_001954a0(u32, u32, u32, u32) asm("_Z16wtarget_001954a0jjjj");
 void u_call0_001d3b68(void) asm("_Z16u_call0_001d3b68v");
@@ -39,26 +39,26 @@ void func_0013fec0(u8* p);  // 0x0013fec0: definition moved into src/anon/unit_0
 
 
 
-void func_0013a6d0(void);
+void dk__Field2DD__initField(void);
 u8* func_00102c18(u32, u32, void*);
 void func_0014a830(void);
 void func_0014ae10(void);
-void func_0013a9e8(u32);
+void dk__Monochrome__setEffectCommonRead(u32);
 void worldmap__Manager__readPackEnable(void);
-void func_0014a188(void);  // 0014a188: moved to src/anon/unit_00149fa8.cpp
+void dk__Field__init(void);  // 0014a188: moved to src/anon/unit_00149fa8.cpp
 
 s32 func_00163268(f32* a, f32* b, f32* out);  // 0x00163268: definition moved into src/anon/unit_001614e8.cpp
 
 void* YS__OBJ__Each(void*);
 s32 func_0016a070(void*);
-void* func_0016b800(s32 id);  // 0x0016b800: definition moved into src/anon/unit_00169f98.cpp
+void* YS__OBJ__SearchByPart(s32 id);  // 0x0016b800: definition moved into src/anon/unit_00169f98.cpp
 
 void func_0016c5a0(void*, u32);
 void wtarget_0016c640(u32 a, u32, u32, u32);  // 0x0016c640: definition moved into src/anon/unit_00169f98.cpp
 
 void YS__OBJ__get_dir(void*, u32);
 extern u32 D_01c5f480[4];
-void func_00171518(u32** p);  // 0x00171518: definition moved into src/anon/unit_00170f58.cpp
+void trap_obj_get_dir(u32** p);  // 0x00171518: definition moved into src/anon/unit_00170f58.cpp
 
 void YS__OBJ__set_wish_dir(void*, void*);  // obj_set_float1644_from_pair
 void func_00198690(void*);

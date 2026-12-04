@@ -8,7 +8,7 @@ extern s8 D_0036c1f0[8];
 // Four-character tag read from a byte string (little endian).
 static inline u32 W2382Tag(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
 extern "C" {
-W2382Res* func_00168b88(void*, s32, s32, s32);
+W2382Res* bar_find_named(void*, s32, s32, s32);
 
 // Reads entries 24 and 25 (tagged by the name at D_0036c1f0) from the dictionary at o+0x7a0.
 // Returns 1 when both are present and non-zero. The handle goes through a pointer local so its

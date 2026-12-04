@@ -71,8 +71,8 @@ extern u8 D_0034c7b0[] asm("D_0034c7b0");
 void sceGsSetDefLoadImage(void*, s32, s32, s32, s32, s32, s32, s32) asm("sceGsSetDefLoadImage");
 void func_003058a0(s32) asm("func_003058a0");
 void sceGsExecLoadImage(void*, u32) asm("sceGsExecLoadImage");
-void func_00166618(u32 a, s16 b, s16 c, s16 d, s16 e, s16 f, s32 i) asm("func_00166618");
-void func_00166618(u32 a, s16 b, s16 c, s16 d, s16 e, s16 f, s32 i) {
+void gs_load_image(u32 a, s16 b, s16 c, s16 d, s16 e, s16 f, s32 i) asm("gs_load_image");
+void gs_load_image(u32 a, s16 b, s16 c, s16 d, s16 e, s16 f, s32 i) {
     u8* s = D_0034c7b0 + i * 96;
     sceGsSetDefLoadImage(s, c, d >> 6, b, 0, f, d, e);
     func_003058a0(0);
@@ -151,11 +151,11 @@ void func_00166710(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // ---- 00166730 from src/anon/batch_w51.cpp
 namespace n00166730 {
-u32 func_001667d0(u16) asm("func_001667d0");
+u32 ceil_log2(u16) asm("ceil_log2");
 struct TexInfo { u32 w0; u16 h4; u16 h6; u16 h8; };
-u64 func_00166730(TexInfo* t) asm("func_00166730");
-u64 func_00166730(TexInfo* t) {
-    u32 lg = func_001667d0(t->h4);
+u64 gs_make_tex0(TexInfo* t) asm("gs_make_tex0");
+u64 gs_make_tex0(TexInfo* t) {
+    u32 lg = ceil_log2(t->h4);
     return (u64)(u32)(t->w0 << 5) | ((u64)(u16)(t->h4 >> 6) << 14) | ((u64)t->h8 << 20) |
            ((u64)lg << 26) | ((u64)9 << 30) | ((u64)1 << 34) | ((u64)1 << 51) | ((u64)1 << 61);
 }
@@ -163,8 +163,8 @@ u64 func_00166730(TexInfo* t) {
 
 // ---- 001667d0 from src/anon/tiny_auto80_queue.cpp
 namespace n001667d0 {
-u32 func_001667d0(u32 a0) asm("_Z13func_001667d0j");
-u32 func_001667d0(u32 a0) {
+u32 ceil_log2(u32 a0) asm("_Z9ceil_log2j");
+u32 ceil_log2(u32 a0) {
     u32 t6 = 1u;
     u32 v0 = 0u;
     if (t6 < a0) {
@@ -353,16 +353,16 @@ u32 func_00166cf0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00166d10 from src/anon/tiny_auto80_queue.cpp
 namespace n00166d10 {
-u32 func_00166d10(...) asm("_Z13func_00166d10ii");
-f32 func_00166d10(s32 a0, s32 a1) asm("_Z13func_00166d10ii");
-f32 func_00166d10(s32 a0, s32 a1) {
+u32 int_div_float(...) asm("_Z13int_div_floatii");
+f32 int_div_float(s32 a0, s32 a1) asm("_Z13int_div_floatii");
+f32 int_div_float(s32 a0, s32 a1) {
     return (f32)a0 / (f32)a1;
 }
 }  // namespace n00166d10
 
 // ---- 00166d38 from src/anon/tiny_auto80_queue.cpp
 namespace n00166d38 {
-f32 func_00166d10(s32, s32) asm("_Z13func_00166d10ii");
+f32 int_div_float(s32, s32) asm("_Z13int_div_floatii");
 f32 func_00166d38(u32 a0) asm("_Z13func_00166d38j");
 f32 func_00166d38(u32 a0) {
     if (a0 == 0u) {
@@ -371,13 +371,13 @@ f32 func_00166d38(u32 a0) {
     u32 t7 = *(u32*)((u32)a0 + (s32)(1164));
     u32 y = *(u32*)((u32)t7 + (s32)(4));
     u32 x = *(u32*)((u32)t7 + (s32)(0));
-    return func_00166d10(x, y);
+    return int_div_float(x, y);
 }
 }  // namespace n00166d38
 
 // ---- 00166d70 from src/anon/tiny_auto80_queue.cpp
 namespace n00166d70 {
-f32 func_00166d10(s32, s32) asm("_Z13func_00166d10ii");
+f32 int_div_float(s32, s32) asm("_Z13int_div_floatii");
 f32 func_00166d70(u32 a0) asm("_Z13func_00166d70j");
 f32 func_00166d70(u32 a0) {
     if (a0 == 0u) {
@@ -386,7 +386,7 @@ f32 func_00166d70(u32 a0) {
     u32 t7 = *(u32*)((u32)a0 + (s32)(1164));
     u32 y = *(u32*)((u32)t7 + (s32)(388));
     u32 x = *(u32*)((u32)t7 + (s32)(384));
-    return func_00166d10(x, y);
+    return int_div_float(x, y);
 }
 }  // namespace n00166d70
 

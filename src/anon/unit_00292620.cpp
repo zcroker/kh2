@@ -12,14 +12,14 @@ void func_00292620() { D_0035f4b8 = 0; }
 namespace n00292630 {
 s32 LoadDataIsFlushing(void) asm("_ZN2Tz18LoadDataIsFlushingEv");
 u8* func_00103eb0(void) asm("func_00103eb0");
-s32 func_00102a38(void*, void*) asm("func_00102a38");
+s32 TASK_MANAGER__hasTask(void*, void*) asm("TASK_MANAGER__hasTask");
 void func_00292608(void) asm("func_00292608");
 s32 YS__CACHE_BUFF__IsFlushing(void) asm("YS__CACHE_BUFF__IsFlushing");
 extern u8 D_0035f4b8 asm("D_0035f4b8");
 // Tz::LoadDataIsFlushing(): true while load data is still being flushed.
 s32 LoadDataIsFlushing(void) {
     s32 r = D_0035f4b8;
-    if (func_00102a38(*(void**)(func_00103eb0() + 4), (void*)func_00292608)) return 1;
+    if (TASK_MANAGER__hasTask(*(void**)(func_00103eb0() + 4), (void*)func_00292608)) return 1;
     if (!r) r = YS__CACHE_BUFF__IsFlushing();
     return r;
 }

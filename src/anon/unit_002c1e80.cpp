@@ -103,7 +103,7 @@ struct W1888cA { s32 a, b; };
 struct W1888cB { u8 c[4]; };
 struct W1888cO { u8 pad[0x150]; W1888cM m150; u8 pad2[0x210 - 0x190]; W1888cV v210; W1888cV v220; };
 extern W1888cM D_01e2bcc0 asm("D_01e2bcc0");
-void func_0011b6a8(W1888cM*) asm("func_0011b6a8");
+void fmatrix_set_identity(W1888cM*) asm("fmatrix_set_identity");
 W1888cM* func_0011b7b0(W1888cM*, W1888cV*) asm("func_0011b7b0");
 void func_002eee68(W1888cO*, W1888cA, W1888cB) asm("func_002eee68");
 void func_002c1f90(W1888cO* o, W1888cA a, W1888cB b) asm("func_002c1f90");
@@ -111,7 +111,7 @@ void func_002c1f90(W1888cO* o, W1888cA a, W1888cB b)
 {
     W1888cM m;
     W1888cV* t = &m.r[3];
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     m = *func_0011b7b0(&m, &o->v210);
     *t = o->v220;
     {
@@ -134,12 +134,12 @@ extern M4 D_01e2bcc0 asm("D_01e2bcc0");
 static inline void cpq(void* d, const void* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
-void func_0017d8c0(M4*, V4*, V4*) asm("func_0017d8c0");
+void YS__MATH__MakeMatrix(M4*, V4*, V4*) asm("YS__MATH__MakeMatrix");
 void func_002c20f8(V4* a) asm("func_002c20f8");
 void func_002c20f8(V4* a) {
     if (a != &D_01e2bca0) cpq(&D_01e2bca0, a);
     M4 m;
-    func_0017d8c0(&m, &D_01e2bcb0, &D_01e2bca0);
+    YS__MATH__MakeMatrix(&m, &D_01e2bcb0, &D_01e2bca0);
     if (&m != &D_01e2bcc0)
         asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\t"
                      "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
@@ -150,7 +150,7 @@ void func_002c20f8(V4* a) {
 // ---- 002c2168 from src/anon/batch_w44.cpp
 namespace n002c2168 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
-void func_0017d8c0(void*, void*, void*) asm("func_0017d8c0");
+void YS__MATH__MakeMatrix(void*, void*, void*) asm("YS__MATH__MakeMatrix");
 struct M64 { Q16 r[4]; };
 extern Q16 D_01e2bcb0 asm("D_01e2bcb0");
 extern Q16 D_01e2bca0 asm("D_01e2bca0");
@@ -160,7 +160,7 @@ void func_002c2168(Q16* q) {
     Q16* d = &D_01e2bcb0;
     if (q != d) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(q) : "$8", "memory");
     M64 m;
-    func_0017d8c0(&m, d, &D_01e2bca0);
+    YS__MATH__MakeMatrix(&m, d, &D_01e2bca0);
     M64* e = &D_01e2bcc0;
     if (&m != e)
         asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\t"

@@ -12,7 +12,7 @@ namespace src0 {
 struct S1b0 { u32 a; u32 pad[2]; u32 b; };
 
 struct R16 { u8 pad[6]; u16 h; };
-extern R16* func_0016bc20(u32, u32, s32) asm("func_0016bc20");
+extern R16* YS__OBJ__search_collision(u32, u32, s32) asm("YS__OBJ__search_collision");
 
 }
 
@@ -20,7 +20,7 @@ extern R16* func_0016bc20(u32, u32, s32) asm("func_0016bc20");
 namespace src0 {
 void func_001b0448(S1b0* a0, u32 a1) asm("func_001b0448");
 void func_001b0448(S1b0* a0, u32 a1) {
-    R16* v = func_0016bc20(a1, 12, -1);
+    R16* v = YS__OBJ__search_collision(a1, 12, -1);
     if (v) { a0->a = a1;  a0->b = v->h; }
 }
 }
@@ -212,7 +212,7 @@ struct OBv { u32 f0; s32 f4; s32 f8; s32 f12; u8 pad16[32]; s32 f48; u8 pad52[12
 
 struct VB { u16 a, b, c, d; };
 void YS__OBJ__get_dir(Q16*, void*) asm("YS__OBJ__get_dir");
-void* func_0016bc20(u32, s32, s32) asm("func_0016bc20");
+void* YS__OBJ__search_collision(u32, s32, s32) asm("YS__OBJ__search_collision");
 void func_001ad990(void*, f32, f32, f32) asm("func_001ad990");
 
 }
@@ -224,7 +224,7 @@ void func_001b0798(OBv* o, s32 a, s32 b, f32 t) {
     VB* v;
     Q16 tmp;
     if (*(s32*)((u8*)o + 12) < 0) return;
-    v = (VB*)func_0016bc20(o->f0, 20, -1);
+    v = (VB*)YS__OBJ__search_collision(o->f0, 20, -1);
     if (v == 0) return;
     {
     Q16* d = &o->v64;
@@ -372,10 +372,10 @@ struct Tgt09 { u8 pad[16]; s16 yaw; s16 pitch; };
 
 struct Obj09 { u32 actor; u8 pad[28]; V09 pos; V09 x30; V09 dir; f32 angle; };
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
-Tgt09* func_0016bc20(u32, s32, s32) asm("func_0016bc20");
+Tgt09* YS__OBJ__search_collision(u32, s32, s32) asm("YS__OBJ__search_collision");
 Pair09 YS__COLLISION__set(u32, Tgt09*) asm("YS__COLLISION__set");
 V09 YS__OBJ__get_dir(u32) asm("YS__OBJ__get_dir");
-void func_0011b6a8(M09*) asm("func_0011b6a8");
+void fmatrix_set_identity(M09*) asm("fmatrix_set_identity");
 void func_0011b6d8(M09*, f32) asm("func_0011b6d8");
 void func_0011b720(M09*, f32) asm("func_0011b720");
 void func_0011b768(M09*, f32) asm("func_0011b768");
@@ -397,7 +397,7 @@ void func_001b0940(Obj09* o, V09* target)
     f32 lim3 = 0.0523598753f;
     f32 f;
     if (!YS__OBJ__is_exist(o->actor)) return;
-    Tgt09* t = func_0016bc20(o->actor, 20, -1);
+    Tgt09* t = YS__OBJ__search_collision(o->actor, 20, -1);
     if (!t) return;
     Pair09 p = YS__COLLISION__set(o->actor, t);
     f32 maxYaw = t->yaw * a;
@@ -420,7 +420,7 @@ void func_001b0940(Obj09* o, V09* target)
     bv.normalize();
     {
         M09 m;
-        func_0011b6a8(&m);
+        fmatrix_set_identity(&m);
         func_0011b720(&m, o->angle);
         ch = m * bh;
     }
@@ -430,7 +430,7 @@ void func_001b0940(Obj09* o, V09* target)
         V09 c = ch ^ dh;
         if (c.y < 0.0f) a = -0.08726646f;
         M09 m;
-        func_0011b6a8(&m);
+        fmatrix_set_identity(&m);
         func_0011b720(&m, a);
         dh = m * ch;
     }
@@ -440,7 +440,7 @@ void func_001b0940(Obj09* o, V09* target)
         V09 c = bh ^ dh;
         if (c.y < 0.0f) a = -maxYaw;
         M09 m;
-        func_0011b6a8(&m);
+        fmatrix_set_identity(&m);
         func_0011b720(&m, a);
         dh = m * bh;
     }
@@ -450,7 +450,7 @@ void func_001b0940(Obj09* o, V09* target)
         V09 c = cv ^ dv;
         if (c.z < 0.0f) a = -0.0523598753f;
         M09 m;
-        func_0011b6a8(&m);
+        fmatrix_set_identity(&m);
         func_0011b768(&m, a);
         dv = m * cv;
     } else {
@@ -462,7 +462,7 @@ void func_001b0940(Obj09* o, V09* target)
         V09 c = bv ^ dv;
         if (c.z < 0.0f) a = -maxPitch;
         M09 m;
-        func_0011b6a8(&m);
+        fmatrix_set_identity(&m);
         func_0011b768(&m, a);
         dv = m * bv;
     }
@@ -470,7 +470,7 @@ void func_001b0940(Obj09* o, V09* target)
     f32 pitch = func_002f8ad0(dv.y, dv.x);
     {
         M09 m;
-        func_0011b6a8(&m);
+        fmatrix_set_identity(&m);
         func_0011b6d8(&m, -pitch);
         func_0011b720(&m, yaw);
         o->dir = m.r[2];
@@ -520,7 +520,7 @@ struct Pair1b1100 { V1b1100 a, b; };
 struct Obj1b1100 { u8 pad[1344]; V1b1100 pos; V1b1100 dir; };
 
 struct Tgt1b1100 { u8 pad[16]; s16 range; };
-Tgt1b1100* func_0016bc20(Obj1b1100*, s32, s32) asm("func_0016bc20");
+Tgt1b1100* YS__OBJ__search_collision(Obj1b1100*, s32, s32) asm("YS__OBJ__search_collision");
 f32 YS__MATH__VectorAngle(V1b1100, V1b1100) asm("YS__MATH__VectorAngle");
 Pair1b1100 YS__COLLISION__set(Obj1b1100*, Tgt1b1100*) asm("YS__COLLISION__set");
 f32 fabsf(f32) asm("fabsf");
@@ -533,7 +533,7 @@ namespace src10 {
 bool t1b1100(Obj1b1100* o, V1b1100* target)
 {
     V1b1100 d;
-    Tgt1b1100* t = func_0016bc20(o, 20, -1);
+    Tgt1b1100* t = YS__OBJ__search_collision(o, 20, -1);
     if (!t) {
         d = *target - o->pos;
         V1b1100 v;

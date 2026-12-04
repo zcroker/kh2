@@ -180,7 +180,7 @@ namespace n00258630 {
 // ---- 00258630
 struct MenuMode1593 { u32 a; u32 list; };
 MenuMode1593* getMenuMode1593() asm("_Z11getMenuModev");
-s32 func_00102a38(u32, u32) asm("func_00102a38");
+s32 TASK_MANAGER__hasTask(u32, u32) asm("TASK_MANAGER__hasTask");
 void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32) asm("TASK_MANAGER__create_thread");
 void func_001039f8() asm("func_001039f8");
 void func_002530c8() asm("func_002530c8");
@@ -194,7 +194,7 @@ s32 func_00258630(void) asm("func_00258630");
 s32 func_00258630(void) {
     u32 list = getMenuMode1593()->list;
     u32 key = (u32)D_002586e0;
-    if (func_00102a38(list, key)) return 0;
+    if (TASK_MANAGER__hasTask(list, key)) return 0;
     if (D_0035f06c < 0) {
         func_00258a30();
         func_001039f8();

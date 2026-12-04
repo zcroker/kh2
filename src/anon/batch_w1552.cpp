@@ -42,8 +42,8 @@ void func_00319fb0(void*);
 void AREA_Free_25158(void*) asm("_ZN4AREA4FreeEPv");
 void func_00325158(u8* p);  // 0x00325158: definition moved into src/anon/unit_00324808.cpp
 
-f32 func_0017d130(f32);
-void func_0017c400(u8*, s32);
+f32 YS__MATH__JumpHeightToUpTime(f32);
+void YS__OBJ__set_prepare_jump(u8*, s32);
 struct J_17c430 { u8 pad[0xd0]; f32 d0, d4, d8, dc; };
 // 0017c430: moved to src/anon/unit_0017c400.cpp
 

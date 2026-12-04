@@ -36,7 +36,7 @@ extern C32bb30 D_0032bb30;
 extern f32 D_0036e3bc;
 extern u8 D_00351ec0[];
 void func_00177dc8(u8*, u32, s32, u32, u32);
-void func_0017a480(u8*, u32, s32, s32);
+void YS__PLAYER___OVR_add_hp(u8*, u32, s32, s32);
 void func_001a1a50(Sub1cf*, s32);
 void func_001d2648(u8*, s32, f32);  // clear_fields_0_4_32
 void func_001c8d80(u8*, s32);
@@ -75,6 +75,6 @@ void func_0022ed70(void);
 void func_0022ee00(void);
 void sa__EVENT__set_shadow_alpha_seq(A22e* a);  // 0x0022ee30: definition moved into src/anon/unit_0022d358.cpp
 
-W259V4 func_00178330(void*);
+W259V4 YS__PLAYER__PadToMovement(void*);
 // 001785b8: moved to src/yasui/libys/player.cpp
 }

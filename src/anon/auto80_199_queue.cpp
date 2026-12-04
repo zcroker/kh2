@@ -42,19 +42,19 @@ void func_00108998(u8* a0);  // 00108998: moved to src/anon/unit_001085a8.cpp
 
 void func_00108a10(u8* a0);  // 00108a10: moved to src/anon/unit_001085a8.cpp
 
-u64 func_00108d68(u8* a0, u64 a1);  // 00108d68: moved to src/anon/unit_001085a8.cpp
+u64 kn__VU1DrawContext__setFrame(u8* a0, u64 a1);  // 00108d68: moved to src/anon/unit_001085a8.cpp
 
-u64 func_00108dd8(u8* a0, u64 a1);  // 00108dd8: moved to src/anon/unit_001085a8.cpp
+u64 kn__VU1DrawContext__setZbuf(u8* a0, u64 a1);  // 00108dd8: moved to src/anon/unit_001085a8.cpp
 
-u64 func_00108e48(u8* a0, u64 a1);  // 00108e48: moved to src/anon/unit_001085a8.cpp
+u64 kn__VU1DrawContext__setTest(u8* a0, u64 a1);  // 00108e48: moved to src/anon/unit_001085a8.cpp
 
-u64 func_00108eb8(u8* a0, u64 a1);  // 00108eb8: moved to src/anon/unit_001085a8.cpp
+u64 kn__VU1DrawContext__setAlpha(u8* a0, u64 a1);  // 00108eb8: moved to src/anon/unit_001085a8.cpp
 
-u64 func_00108f28(u8* a0, u64 a1);  // 00108f28: moved to src/anon/unit_001085a8.cpp
+u64 kn__VU1DrawContext__setFogcol(u8* a0, u64 a1);  // 00108f28: moved to src/anon/unit_001085a8.cpp
 
-u64 func_00108f98(u8* a0, u64 a1);  // 00108f98: moved to src/anon/unit_001085a8.cpp
+u64 kn__VU1DrawContext__setRgbaq(u8* a0, u64 a1);  // 00108f98: moved to src/anon/unit_001085a8.cpp
 
-void func_00109280(void* a0);  // 00109280: moved to src/anon/unit_001085a8.cpp
+void draw_buffers_free(void* a0);  // 00109280: moved to src/anon/unit_001085a8.cpp
 
 u32 func_001093c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);  // 001093c8: moved to src/anon/unit_001085a8.cpp
 
@@ -88,9 +88,9 @@ u32 func_0011a7f0(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4);  // 0x0011a7f0: def
 
 u32 func_0011b7b0(u32 a0, f32* a1);  // 0x0011b7b0: definition moved into src/anon/unit_0011b3f8.cpp
 
-u32 func_0011b868(u32 a0, f32* a1);  // 0x0011b868: definition moved into src/anon/unit_0011b3f8.cpp
+u32 fmatrix_rotate_xyz_wrapped(u32 a0, f32* a1);  // 0x0011b868: definition moved into src/anon/unit_0011b3f8.cpp
 
-f32 func_0011bdc0(f32* a0, u32 a1, u32 a2);  // 0x0011bdc0: definition moved into src/anon/unit_0011b3f8.cpp
+f32 kn__FMatrix__cofactor(f32* a0, u32 a1, u32 a2);  // 0x0011bdc0: definition moved into src/anon/unit_0011b3f8.cpp
 
 void func_0011c2d0(u8* a0);  // 0x0011c2d0: definition moved into src/anon/unit_0011c128.cpp
 
@@ -106,13 +106,13 @@ void func_0011ec28(u8* a0, u32 a1, u32 a2, u32 a3);  // 0x0011ec28: definition m
 
 u32 kn__ModelMulti__getGroupNum(u8* a0);  // 0x00124140: definition moved into src/anon/unit_00123990.cpp
 
-void func_00127c70(u32 a0, Obj* a1, u32 a2);  // 0x00127c70: definition moved into src/anon/unit_00127a88.cpp
+void kn__Motion__destroyMotionContext(u32 a0, Obj* a1, u32 a2);  // 0x00127c70: definition moved into src/anon/unit_00127a88.cpp
 
-u32 func_00129008(u32 a0, u32 a1, u8* a2, u32 a3, u32 a4, u32 a5);  // 0x00129008: definition moved into src/anon/unit_00128480.cpp
+u32 kn__MotionPrototype0__getCnsPos_2(u32 a0, u32 a1, u8* a2, u32 a3, u32 a4, u32 a5);  // 0x00129008: definition moved into src/anon/unit_00128480.cpp
 
-u32 func_00132208(u32 a0);  // 0x00132208: definition moved into src/anon/unit_00131418.cpp
+u32 kn__Chunk__isChunkData(u32 a0);  // 0x00132208: definition moved into src/anon/unit_00131418.cpp
 
-void func_00133598(u32 a0, u32 a1, u32 a2);  // 0x00133598: definition moved into src/anon/unit_00131418.cpp
+void kn__Vif1PacketBuffer__setPacketBuffer(u32 a0, u32 a1, u32 a2);  // 0x00133598: definition moved into src/anon/unit_00131418.cpp
 
 void func_00133de8(void);  // 0x00133de8: definition moved into src/anon/unit_00133cf0.cpp
 
@@ -161,7 +161,7 @@ void func_00139280(u32 a0, u32 a1) {
     *(u32*)(p + 4) = s1;
 }
 
-void func_0013a8f8(void);  // 0x0013a8f8: definition moved into src/anon/unit_0013a8b8.cpp
+void dk__Monochrome__init(void);  // 0x0013a8f8: definition moved into src/anon/unit_0013a8b8.cpp
 
 void func_0013b128(u32 a0);  // 0x0013b128: definition moved into src/anon/unit_0013a8b8.cpp
 
@@ -187,7 +187,7 @@ void func_0013dfb8(u32 a0);  // 0x0013dfb8: definition moved into src/anon/unit_
 
 void func_0013e520(u32 a0, u32 a1);  // 0x0013e520: definition moved into src/anon/unit_0013dfb8.cpp
 
-void func_0013e808(void);  // 0x0013e808: definition moved into src/anon/unit_0013dfb8.cpp
+void dk__LockOn__exit(void);  // 0x0013e808: definition moved into src/anon/unit_0013dfb8.cpp
 
 u32 func_0013ef90(u32 a0);  // 0x0013ef90: definition moved into src/anon/unit_0013ef70.cpp
 
@@ -209,9 +209,9 @@ void func_001433e8(void);  // 0x001433e8: definition moved into src/anon/unit_00
 
 u32 func_00143e50(u32 a0, u32 a1, u32 a2);  // 0x00143e50: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_00144d10(f32* a0, f32* a1);  // 0x00144d10: definition moved into src/anon/unit_00144450.cpp
+u32 dk__Aabbox__intersectInBox(f32* a0, f32* a1);  // 0x00144d10: definition moved into src/anon/unit_00144450.cpp
 
-u32 func_00144d90(f32* a0, f32* a1);  // 0x00144d90: definition moved into src/anon/unit_00144450.cpp
+u32 dk__Aabbox__fitsInBox(f32* a0, f32* a1);  // 0x00144d90: definition moved into src/anon/unit_00144450.cpp
 
 void func_001461f0(u32 a0, u8* a1);  // 0x001461f0: definition moved into src/anon/unit_00145600.cpp
 
@@ -227,7 +227,7 @@ u32 func_0014f788(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);  // 0x0014f788: defin
 
 void func_00150260(u32 a0, u32 a1, s32 a2, u32 a3);  // 0x00150260: definition moved into src/anon/unit_0014ecb8.cpp
 
-void func_001505b0(u32 a0);  // 0x001505b0: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__COUNTER__releaseAlert(u32 a0);  // 0x001505b0: definition moved into src/anon/unit_0014ecb8.cpp
 
 void dk__COUNTER__close(u32 a0);  // 0x00150678: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -256,7 +256,7 @@ void func_00153ea0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 u32 func_001541d8(u32 a0, u32 a1, u32 a2);
 
 // 001543a0: moved to src/anon/unit_00153ea0.cpp
-void func_001543a0(u32 a0, u32 a1, u32 a2);
+void dk__FACE__setFaceType_2(u32 a0, u32 a1, u32 a2);
 
 // 00154450: moved to src/anon/unit_00153ea0.cpp
 u32 func_00154450(u32 a0, u32 a1, u32 a2);
@@ -274,7 +274,7 @@ void func_00155390(u32 a0, u32 a1);
 void func_001554c0(u32 a0);
 
 // 001556f0: moved to src/anon/unit_00153ea0.cpp
-void func_001556f0(u32 a0);
+void dk__GAUGE_FRIEND__update(u32 a0);
 
 // 00155d80: moved to src/anon/unit_00153ea0.cpp
 u32 func_00155d80(u32 a0);
@@ -467,7 +467,7 @@ void func_00174388(u32 a0);  // 0x00174388: definition moved into src/anon/unit_
 // 00185be0: moved to src/anon/unit_001855e0.cpp
 
 // 00186020: moved to src/anon/unit_00185d10.cpp
-void func_00186020(u32 a0);
+void YS__BTLOBJ___OVR_leave_req(u32 a0);
 
 // 00187890: moved to src/anon/unit_00185d10.cpp
 void func_00187890(u32 a0);
@@ -479,7 +479,7 @@ void func_001881f8(u32 a0, u32 a1);
 void func_001880b0(u32 a0, u32 a1);
 
 // 00188250: moved to src/anon/unit_00185d10.cpp
-void func_00188250(u32 a0, u32 a1);
+void YS__ACT__child_push(u32 a0, u32 a1);
 
 void YS__ANMATR__Reset(u32 a0);  // 0x00189258: definition moved into src/anon/unit_00188848.cpp
 

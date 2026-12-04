@@ -3,7 +3,7 @@ struct A19 { u8 p0[0x140]; s32 f140; u8 p1[0x1c]; s32 f160; s32 p164; s32 f168; 
 struct B19 { u16 h0; u16 p2[5]; s32 f0c; u8 p10[0x12]; u16 h22; };
 extern "C" {
 struct BBSrc { union { f32* v[4]; u8 c; }; s32 n; };
-void wtarget_00144630(f32* out, BBSrc* s) asm("_Z16wtarget_00144630jjjj");
+void dk__Aabbox__set_3(f32* out, BBSrc* s) asm("_Z17dk__Aabbox__set_3jjjj");
 #define AI(p) (*(f32*)((u32)(p) + (i << 2)))
 #define AT(p) (*(f32*)((u8*)(p) + o))
 #define UPDK(j) \
@@ -15,7 +15,7 @@ void wtarget_00144630(f32* out, BBSrc* s) asm("_Z16wtarget_00144630jjjj");
 #define UPD(j) \
     if (AT(s->v[j]) < AT(mn)) AT(mn) = AT(s->v[j]); \
     else if (AT(mx) < AT(s->v[j])) AT(mx) = AT(s->v[j]);
-void wtarget_00144630(f32* out, BBSrc* s);  // 0x00144630: definition moved into src/anon/unit_00144450.cpp
+void dk__Aabbox__set_3(f32* out, BBSrc* s);  // 0x00144630: definition moved into src/anon/unit_00144450.cpp
 s32 func_002ad1b0(s32);
 s32 func_002ad338(void);
 s32 Tz__JmComplete__isAlbumComp(void);

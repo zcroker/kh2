@@ -13,7 +13,7 @@ struct Spr {
     void setSize(u16 w, u16 h) asm("func_0014b208");
     void setRgba(u64 rgba) asm("func_0014b608");
     void setUV(u64 uv0, u64 uv1) asm("_ZN2dk8RectBase7setGsUVEyy");
-    void setFlip(s32 f) asm("func_0014b518");
+    void setFlip(s32 f) asm("dk__RectBase__setMirror");
     void set630(s32 a) asm("func_0014b630");
     void set620(s32 a) asm("func_0014b620");
     void setScale(u16 w, u16 h) asm("func_0014b468");

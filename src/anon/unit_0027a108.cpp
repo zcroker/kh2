@@ -92,7 +92,7 @@ void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
 void func_00288fd8(void*, s32, s32, s32) asm("func_00288fd8");
 s32 func_0027bf20(s32) asm("func_0027bf20");
 s32 func_00259618(u16, u8*, s32) asm("func_00259618");
-s32 func_00192cc0(u8*, void*, s32) asm("func_00192cc0");
+s32 YS__MESSAGE__Sprintf(u8*, void*, s32) asm("YS__MESSAGE__Sprintf");
 u8* func_00273180(s32, s32) asm("func_00273180");
 s32 func_002595b8(s32, u8*, s32) asm("func_002595b8");
 s32 Tz__CmNewFlg__isAbilityNewMember(s32, s32) asm("Tz__CmNewFlg__isAbilityNewMember");
@@ -177,7 +177,7 @@ void func_0027a208(void) {
             if (D_0035f230->e[k + 1].b1) {
                 o = p;
                 func_00138c10(o, 251);
-                *(s32*)(o + 408) = func_00192cc0(base + i * 4 + 0xb170, D_00373de0, D_0035f230->e[k + 1].b1);
+                *(s32*)(o + 408) = YS__MESSAGE__Sprintf(base + i * 4 + 0xb170, D_00373de0, D_0035f230->e[k + 1].b1);
             }
         }
         if (D_0035f230->e[k + 1].b2 >= 0) {

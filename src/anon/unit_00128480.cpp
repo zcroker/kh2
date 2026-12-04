@@ -73,8 +73,8 @@ namespace n001285f8 {
 // ---- 0x1285f8: binary search of x in a sorted float table -> bracketing indices ----
 struct Curve { u8 pad[32]; s32 count; u8 pad2[32]; s32 off; };
 /*TARGET 001285f8*/
-void func_001285f8(u8* p, f32 x, s32* lo, s32* hi) asm("func_001285f8");
-void func_001285f8(u8* p, f32 x, s32* lo, s32* hi) {
+void kn__MotionPrototype0__getTimeIndex(u8* p, f32 x, s32* lo, s32* hi) asm("kn__MotionPrototype0__getTimeIndex");
+void kn__MotionPrototype0__getTimeIndex(u8* p, f32 x, s32* lo, s32* hi) {
     Curve* c = *(Curve**)(p + 4);
     f32* arr = (f32*)((u8*)c + c->off);
     if (arr[c->count - 1] <= x) {
@@ -127,13 +127,13 @@ struct MKey { u16 type:2; u16 time:14; u16 v; u16 tin; u16 tout; };
 struct MHdr { u8 pad[64]; s32 keyOff; s32 timeOff; s32 valOff; s32 tanOff; };
 struct MObj { u32 x; MHdr* h; };
 struct MCh { u16 idx; u16 ch:4; u16 pre:2; u16 post:2; u16 cnt:8; u16 start; };
-void func_001285f8(MObj*, f32, s32*, s32*) asm("func_001285f8");
+void kn__MotionPrototype0__getTimeIndex(MObj*, f32, s32*, s32*) asm("kn__MotionPrototype0__getTimeIndex");
 f32 func_001286d0(f32 t, f32 t0, f32 p0, f32 m0, f32 t1, f32 p1, f32 m1) asm("func_001286d0");
 /*TARGET 00128750*/
 /* Evaluate one animation curve channel at time t (lo/hi: bracketing time-table indices). */
-f32 func_00128750(MObj* o, MCh* k, s32 lo, s32 hi, f32 t) asm("func_00128750");
+f32 kn__MotionPrototype0__calcFcurveValue(MObj* o, MCh* k, s32 lo, s32 hi, f32 t) asm("kn__MotionPrototype0__calcFcurveValue");
 /* Evaluate one animation curve channel at time t (lo/hi: bracketing time-table indices). */
-f32 func_00128750(MObj* o, MCh* k, s32 lo, s32 hi, f32 t) {
+f32 kn__MotionPrototype0__calcFcurveValue(MObj* o, MCh* k, s32 lo, s32 hi, f32 t) {
     MHdr* h = o->h;
     MKey* keys = (MKey*)((u8*)h + h->keyOff);
     MKey* first = &keys[k->start];
@@ -155,7 +155,7 @@ f32 func_00128750(MObj* o, MCh* k, s32 lo, s32 hi, f32 t) {
         }
         default: return 0.0f;
         }
-        func_001285f8(o, time, &lo, &hi);
+        kn__MotionPrototype0__getTimeIndex(o, time, &lo, &hi);
     } else {
         s32 i1 = last->time;
         if (!(lo < i1)) {
@@ -171,7 +171,7 @@ f32 func_00128750(MObj* o, MCh* k, s32 lo, s32 hi, f32 t) {
             }
             default: return 0.0f;
             }
-            func_001285f8(o, time, &lo, &hi);
+            kn__MotionPrototype0__getTimeIndex(o, time, &lo, &hi);
         }
     }
     s32 a = k->start;
@@ -211,18 +211,18 @@ struct Key128b38 { u16 idx; u8 ch:4; u8 hi:4; u8 pad[3]; };
 struct Hdr128b38 { u8 pad[0x18]; s32 offM; u8 pad2[0x30 - 0x1c]; s32 off1; s32 n1; s32 off2; s32 n2; };
 struct Obj128b38 { u32 x; Hdr128b38* h; };
 struct Out128b38 { u8 pad[0x1c]; V4w1992* a; V4w1992* b; V4w1992* c; };
-void func_001285f8(Obj128b38*, s32*, s32*) asm("func_001285f8");
-f32 func_00128750(Obj128b38*, Key128b38*, s32, s32, f32) asm("func_00128750");
+void kn__MotionPrototype0__getTimeIndex(Obj128b38*, s32*, s32*) asm("kn__MotionPrototype0__getTimeIndex");
+f32 kn__MotionPrototype0__calcFcurveValue(Obj128b38*, Key128b38*, s32, s32, f32) asm("kn__MotionPrototype0__calcFcurveValue");
 /*TARGET 00128b38*/
 void kn__MotionPrototype0__setFcurveValue(Obj128b38* o, Out128b38* out, f32 t) asm("kn__MotionPrototype0__setFcurveValue");
 void kn__MotionPrototype0__setFcurveValue(Obj128b38* o, Out128b38* out, f32 t) {
     s32 s0, s1;
-    func_001285f8(o, &s0, &s1);
+    kn__MotionPrototype0__getTimeIndex(o, &s0, &s1);
     Hdr128b38* h = o->h;
     Key128b38* k = (Key128b38*)((u8*)h + h->off1);
     s32 n = h->n1;
     for (s32 i = 0; i < n; i++, k++) {
-        f32 v = func_00128750(o, k, s0, s1, t);
+        f32 v = kn__MotionPrototype0__calcFcurveValue(o, k, s0, s1, t);
         switch (k->ch) {
         case 0: case 1: case 2: { u8* q = (u8*)out->a + k->idx * 16; s32 j = k->ch * 4; *(f32*)(q + j) = v; } break;
         case 3: case 4: case 5: { u8* q = (u8*)out->b + k->idx * 16; s32 j = k->ch - 3; s32 j4 = j * 4; *(f32*)(q + j4) = v; } break;
@@ -233,7 +233,7 @@ void kn__MotionPrototype0__setFcurveValue(Obj128b38* o, Out128b38* out, f32 t) {
     k = (Key128b38*)((u8*)h + h->off2);
     n = h->n2;
     for (s32 i = 0; i < n; i++, k++) {
-        f32 v = func_00128750(o, k, s0, s1, t);
+        f32 v = kn__MotionPrototype0__calcFcurveValue(o, k, s0, s1, t);
         switch (k->ch) {
         case 0: case 1: case 2: { u8* q = (u8*)m + k->idx * 64; s32 j = (k->ch) * 4; *(f32*)(q + j + 16) = v; } break;
         case 3: case 4: case 5: { u8* q = (u8*)m + k->idx * 64; s32 j = k->ch - 3; s32 j4 = j * 4; *(f32*)(q + j4 + 32) = v; } break;
@@ -287,7 +287,7 @@ void func_00128d40(const QWord* fwd, const QWord* up, QWord* out) {  // vec4_cop
 
 // 00128e98 (was src/anon/batch_w1888_nsa.cpp)
 namespace n00128e98 {
-// func_00128e98: bone midpoint helper (MotCtx/MotPose, see func_0012d728).
+// kn__MotionPrototype0__getCnsPos: bone midpoint helper (MotCtx/MotPose, see func_0012d728).
 struct W1888eV {
     f32 x, y, z, w;
     W1888eV() {}
@@ -330,8 +330,8 @@ static inline W1888eM* w1888eWorld(W1888eC* ctx, W1888eP* pose, s32 i) {
     return &ctx->worldX[i - m->boneCount];
 }
 /*TARGET 00128e98*/
-void func_00128e98(W1888eC* ctx, W1888eP* pose, s32 i, s32 j, W1888eV* out, W1888eM* m, W1888eV* out2) asm("func_00128e98");
-void func_00128e98(W1888eC* ctx, W1888eP* pose, s32 i, s32 j, W1888eV* out, W1888eM* m, W1888eV* out2)
+void kn__MotionPrototype0__getCnsPos(W1888eC* ctx, W1888eP* pose, s32 i, s32 j, W1888eV* out, W1888eM* m, W1888eV* out2) asm("kn__MotionPrototype0__getCnsPos");
+void kn__MotionPrototype0__getCnsPos(W1888eC* ctx, W1888eP* pose, s32 i, s32 j, W1888eV* out, W1888eM* m, W1888eV* out2)
 {
     if (j >= 0) {
         W1888eV a = w1888eWorld(ctx, pose, i)->r[3];
@@ -347,8 +347,8 @@ void func_00128e98(W1888eC* ctx, W1888eP* pose, s32 i, s32 j, W1888eV* out, W188
 // 00129008 (was src/anon/auto80_199_queue.cpp)
 namespace n00129008 {
 /*TARGET 00129008*/
-u32 func_00129008(u32 a0, u32 a1, u8* a2, u32 a3, u32 a4, u32 a5) asm("_Z13func_00129008jjPhjjj");
-u32 func_00129008(u32 a0, u32 a1, u8* a2, u32 a3, u32 a4, u32 a5) {
+u32 kn__MotionPrototype0__getCnsPos_2(u32 a0, u32 a1, u8* a2, u32 a3, u32 a4, u32 a5) asm("_Z33kn__MotionPrototype0__getCnsPos_2jjPhjjj");
+u32 kn__MotionPrototype0__getCnsPos_2(u32 a0, u32 a1, u8* a2, u32 a3, u32 a4, u32 a5) {
     u32 t3 = a3;
     u32 t5 = a4;
     u32 t4 = a5;
@@ -361,11 +361,11 @@ u32 func_00129008(u32 a0, u32 a1, u8* a2, u32 a3, u32 a4, u32 a5) {
     if (*(u8*)(a2 + 0) == 5) {
         out_a3 = *(u16*)(a2 + 6);
         a2 = (u8*)(u32)(*(u16*)(a2 + 4));
-        return func_00128e98(a0, a1, (u32)a2, out_a3, out_a4, out_a5, out_a6);
+        return kn__MotionPrototype0__getCnsPos(a0, a1, (u32)a2, out_a3, out_a4, out_a5, out_a6);
     }
 
     a2 = (u8*)(u32)(*(u16*)(a2 + 4));
-    return func_00128e98(a0, a1, (u32)a2, out_a3, out_a4, out_a5, out_a6);
+    return kn__MotionPrototype0__getCnsPos(a0, a1, (u32)a2, out_a3, out_a4, out_a5, out_a6);
 }
 }  // namespace n00129008
 
@@ -477,9 +477,9 @@ f32 func_002f8ae8(f32) asm("func_002f8ae8");
 f32 fabsf(f32) asm("fabsf");
 f32 f_powf(f32, f32) asm("f_powf");
 f32 func_002f8b00(f32, f32) asm("func_002f8b00");
-void func_0011bac8(MotMtx*, MotVec*) asm("func_0011bac8");
-void func_001285f8(MotCtx*, f32, s32*, s32*) asm("func_001285f8");
-f32 func_00128750(MotCtx*, MotKey*, s32, s32, f32) asm("func_00128750");
+void fmatrix_to_euler_nearest(MotMtx*, MotVec*) asm("fmatrix_to_euler_nearest");
+void kn__MotionPrototype0__getTimeIndex(MotCtx*, f32, s32*, s32*) asm("kn__MotionPrototype0__getTimeIndex");
+f32 kn__MotionPrototype0__calcFcurveValue(MotCtx*, MotKey*, s32, s32, f32) asm("kn__MotionPrototype0__calcFcurveValue");
 /*TARGET 00129060*/
 f32 kn__MotionPrototype0__evalExpression(MotCtx* ctx, MotPose* pose, u16 idx) asm("kn__MotionPrototype0__evalExpression");
 f32 kn__MotionPrototype0__evalExpression(MotCtx* ctx, MotPose* pose, u16 idx) {
@@ -534,11 +534,11 @@ f32 kn__MotionPrototype0__evalExpression(MotCtx* ctx, MotPose* pose, u16 idx) {
         case 15: case 43: {
             s32 lo, hi;
             f32 t = kn__MotionPrototype0__evalExpression(ctx, pose, n->a) * 60.0f / hdr->frameRate;
-            func_001285f8(ctx, t, &lo, &hi);
+            kn__MotionPrototype0__getTimeIndex(ctx, t, &lo, &hi);
             MotKey* k;
             if (n->b >= hdr->keyCountA) k = (MotKey*)((u8*)hdr + hdr->keyOffB) + (n->b - hdr->keyCountA);
             else k = (MotKey*)((u8*)hdr + hdr->keyOffA) + n->b;
-            r = func_00128750(ctx, k, lo, hi, t);
+            r = kn__MotionPrototype0__calcFcurveValue(ctx, k, lo, hi, t);
             if (n->op == 43) r *= 57.295776f;
             return r;
         }
@@ -602,7 +602,7 @@ f32 kn__MotionPrototype0__evalExpression(MotCtx* ctx, MotPose* pose, u16 idx) {
         case 35: case 36: case 37:
             if (n->world) {
                 MotVec v(*motRot(ctx, pose, n->joint));
-                func_0011bac8(&ctx->work[n->joint], &v);
+                fmatrix_to_euler_nearest(&ctx->work[n->joint], &v);
                 return v[n->op - 35] * 57.295776f;
             }
             return (*motRot(ctx, pose, n->joint))[n->op - 35] * 57.295776f;
@@ -651,7 +651,7 @@ struct M129960 {
         return *this;
     }
 } __attribute__((aligned(16)));
-void func_0011b6a8(M129960*) asm("func_0011b6a8");
+void fmatrix_set_identity(M129960*) asm("fmatrix_set_identity");
 /*TARGET 00129960*/
 /* Re-orthonormalize a matrix's rotation rows, keeping each row's length;
    when the x row is nearly vertical, rebuild the basis around an up axis. */
@@ -668,7 +668,7 @@ void func_00129960(const M129960* src, M129960* dst)
     f32 lz = z.normalize();
     f32 xy = x.y;
     if (0.6499999761581421f <= xy || xy <= -0.6499999761581421f) {
-        func_0011b6a8(dst);
+        fmatrix_set_identity(dst);
         V129960 up;
         if (xy < 0.0f) { up.set(0.0f, -1.0f, 0.0f, 0.0f); dst->r[0] = up; }
         else { up.set(0.0f, 1.0f, 0.0f, 0.0f); dst->r[0] = up; }
@@ -936,18 +936,18 @@ struct MotEnt {             // 0x20: ground/contact entity list, ends with flag 
     u16 joint;              // 0x1c
     u16 pad1e;
 };
-void func_0011b6a8(MotMtx*) asm("func_0011b6a8");
+void fmatrix_set_identity(MotMtx*) asm("fmatrix_set_identity");
 u32 FMatrix_rotateX(MotMtx*, f32) asm("_ZN2kn7FMatrix7rotateXEf");
 void FMatrix_rotateXYZ(MotMtx*, MotVec*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
-void func_0011bac8(MotMtx*, MotVec*) asm("func_0011bac8");
+void fmatrix_to_euler_nearest(MotMtx*, MotVec*) asm("fmatrix_to_euler_nearest");
 void gm__GRID__draw(MotVec*, MotVec*, s32, f32, f32, MotMtx*, MotMtx*, f32, f32, MotVec*) asm("gm__GRID__draw");
 void func_00128040(MotCtx*, void*, MotVec*, MotVec*) asm("func_00128040");
 void func_00128d40(MotVec*, MotVec*, MotMtx*) asm("func_00128d40");
-void func_00128e98(MotCtx*, MotPose*, u32, u32, MotVec*, MotMtx*, MotVec*) asm("func_00128e98");
-void func_00129008(MotCtx*, MotPose*, MotConstraint*, MotVec*, MotMtx*, MotVec*) asm("func_00129008");
+void kn__MotionPrototype0__getCnsPos(MotCtx*, MotPose*, u32, u32, MotVec*, MotMtx*, MotVec*) asm("kn__MotionPrototype0__getCnsPos");
+void kn__MotionPrototype0__getCnsPos_2(MotCtx*, MotPose*, MotConstraint*, MotVec*, MotMtx*, MotVec*) asm("kn__MotionPrototype0__getCnsPos_2");
 f32 kn__MotionPrototype0__evalExpression(MotCtx*, MotPose*, u16) asm("kn__MotionPrototype0__evalExpression");
 void func_00129960(MotMtx*, MotMtx*) asm("func_00129960");
-s32 func_00143c68(MotVec*, MotVec*) asm("func_00143c68");
+s32 dk__Octree__intersectLineIk(MotVec*, MotVec*) asm("dk__Octree__intersectLineIk");
 static inline MotBone* motRest(MotHeader* m, s32 i) {
     return (MotBone*)((u8*)m + m->restOff) + (i - m->boneCount);
 }
@@ -983,7 +983,7 @@ static inline MotMtx* motWorld(MotCtx* ctx, MotPose* pose, s32 i) {
     if (i < m->boneCount) return &pose->world[i];
     return &ctx->worldX[i - m->boneCount];
 }
-static inline void motSetRot(MotMtx* m, MotVec* r) { func_0011bac8(m, r); }
+static inline void motSetRot(MotMtx* m, MotVec* r) { fmatrix_to_euler_nearest(m, r); }
 static inline void motRotXYZ(MotMtx* m, MotVec* r) { FMatrix_rotateXYZ(m, r); }
 static inline void motIK2(MotVec* a, MotVec* b, f32 l1, f32 l2, MotMtx* m1, MotMtx* m2, f32& r1, f32& r2, s32 type, MotVec* pole) {
     gm__GRID__draw(a, b, type, l1, l2, m1, m2, r1, r2, pole);
@@ -1025,7 +1025,7 @@ void func_00129c38(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
     expr = (MotExpr*)((u8*)mot + mot->exprOff);
     exprEnd = expr + mot->exprCount;
     tblA0 = (s16*)((u8*)mot + mot->tableA0Off);
-    func_0011b6a8(&m0);
+    fmatrix_set_identity(&m0);
     for (n = 0; n < mot->jointCount; n++, joints++) {
         u32 flags = *joints;
         s32 idx = flags & 0xffff;
@@ -1146,7 +1146,7 @@ void func_00129c38(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                 m40 = ctx->work[parent];
                 m40.invOrtho();
                 vA0 = m40 * v80;
-                func_00129008(ctx, pose, cT, &v110, &m40, &vB0);
+                kn__MotionPrototype0__getCnsPos_2(ctx, pose, cT, &v110, &m40, &vB0);
                 MotVec v120;
                 if (cA && cA->type == 4) {
                     motXfpt(&v120, &m40, &motWorld(ctx, pose, cA->source)->r[3]);
@@ -1175,7 +1175,7 @@ void func_00129c38(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                 vA0 = m40 * v80;
                 while (con != conEnd && con->joint == (u16)(idx + 1)) con++;
                 ctx->scl[idx + 1] = mulElem(*motWScl(ctx, idx), *motScl(ctx, pose, idx + 1));
-                func_00129008(ctx, pose, cT, &vC0, &m40, &vB0);
+                kn__MotionPrototype0__getCnsPos_2(ctx, pose, cT, &vC0, &m40, &vB0);
                 if (ents) {
                     ent = ents;
                     while (!(ent->u.flags & (1ULL << 53))) {
@@ -1204,7 +1204,7 @@ void func_00129c38(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                     v120[1] -= motScaled(&ctx->scl[idx + 1], motBone(ctx, pose, idx + 1)) + yofs;
                     if (flip) v130[1] += motScaled(&ctx->scl[idx + 1], motBone(ctx, pose, idx + 1)) + yofs;
                     MotVec v140;
-                    if (func_00143c68(&v120, &v140)) {
+                    if (dk__Octree__intersectLineIk(&v120, &v140)) {
                         ent->u.lo |= 1;
                         ent->pos = v140;
                         MotMtx inv = *base;
@@ -1254,7 +1254,7 @@ void func_00129c38(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                     v90.w = 1.0f;
                 } else {
                     if (srcA != (u32)-1 || srcB != srcA) {
-                        func_00128e98(ctx, pose, srcA, srcB, &v80, &m40, &v90);
+                        kn__MotionPrototype0__getCnsPos(ctx, pose, srcA, srcB, &v80, &m40, &v90);
                         v90.w = 1.0f;
                         if (lim0) {
                             MotVec t = m40 * motWorld(ctx, pose, srcL)->r[3];
@@ -1291,7 +1291,7 @@ void func_00129c38(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                         v130.z = 0.0f;
                         v130.y = 1.0f;
                         func_00128d40(&v120, &v130, motLocal(ctx, pose, idx));
-                        func_0011b6a8(&rx);
+                        fmatrix_set_identity(&rx);
                         FMatrix_rotateX(&rx, motRot(ctx, pose, idx)->x);
                         *motLocal(ctx, pose, idx) = *motLocal(ctx, pose, idx) * rx;
                         motLocal(ctx, pose, idx)->r[3] = v90;
@@ -1301,7 +1301,7 @@ void func_00129c38(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                     }
                     }
                 } else {
-                    func_0011b6a8(motLocal(ctx, pose, idx));
+                    fmatrix_set_identity(motLocal(ctx, pose, idx));
                     if (cB) {
                         motLimit(ctx, cB, *motRot(ctx, pose, idx), motRot(ctx, pose, idx));
                     }
@@ -1605,18 +1605,18 @@ struct MotEnt {             // 0x20: ground/contact entity list, ends with flag 
     u16 joint;              // 0x1c
     u16 pad1e;
 };
-void func_0011b6a8(MotMtx*) asm("func_0011b6a8");
+void fmatrix_set_identity(MotMtx*) asm("fmatrix_set_identity");
 u32 FMatrix_rotateX(MotMtx*, f32) asm("_ZN2kn7FMatrix7rotateXEf");
 void FMatrix_rotateXYZ(MotMtx*, MotVec*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
-void func_0011bac8(MotMtx*, MotVec*) asm("func_0011bac8");
+void fmatrix_to_euler_nearest(MotMtx*, MotVec*) asm("fmatrix_to_euler_nearest");
 void gm__GRID__draw(MotVec*, MotVec*, s32, f32, f32, MotMtx*, MotMtx*, f32, f32, MotVec*) asm("gm__GRID__draw");
 void func_00128040(MotCtx*, void*, MotVec*, MotVec*) asm("func_00128040");
 void func_00128d40(MotVec*, MotVec*, MotMtx*) asm("func_00128d40");
-void func_00128e98(MotCtx*, MotPose*, u32, u32, MotVec*, MotMtx*, MotVec*) asm("func_00128e98");
-void func_00129008(MotCtx*, MotPose*, MotConstraint*, MotVec*, MotMtx*, MotVec*) asm("func_00129008");
+void kn__MotionPrototype0__getCnsPos(MotCtx*, MotPose*, u32, u32, MotVec*, MotMtx*, MotVec*) asm("kn__MotionPrototype0__getCnsPos");
+void kn__MotionPrototype0__getCnsPos_2(MotCtx*, MotPose*, MotConstraint*, MotVec*, MotMtx*, MotVec*) asm("kn__MotionPrototype0__getCnsPos_2");
 f32 kn__MotionPrototype0__evalExpression(MotCtx*, MotPose*, u16) asm("kn__MotionPrototype0__evalExpression");
 void func_00129960(MotMtx*, MotMtx*) asm("func_00129960");
-s32 func_00143c68(MotVec*, MotVec*) asm("func_00143c68");
+s32 dk__Octree__intersectLineIk(MotVec*, MotVec*) asm("dk__Octree__intersectLineIk");
 static inline MotBone* motRest(MotHeader* m, s32 i) {
     return (MotBone*)((u8*)m + m->restOff) + (i - m->boneCount);
 }
@@ -1645,7 +1645,7 @@ static inline MotMtx* motWorld(MotCtx* ctx, MotPose* pose, s32 i) {
     if (i < m->boneCount) return &pose->world[i];
     return &ctx->worldX[i - m->boneCount];
 }
-static inline void motSetRot(MotMtx* m, MotVec* r) { func_0011bac8(m, r); }
+static inline void motSetRot(MotMtx* m, MotVec* r) { fmatrix_to_euler_nearest(m, r); }
 static inline void motRotXYZ(MotMtx* m, MotVec* r) { FMatrix_rotateXYZ(m, r); }
 static inline void motIK2(MotVec* a, MotVec* b, f32& l1, f32& l2, MotMtx* m1, MotMtx* m2, f32& r1, f32& r2, s32 type, MotVec* pole) {
     gm__GRID__draw(a, b, type, l1, l2, m1, m2, r1, r2, pole);
@@ -1687,7 +1687,7 @@ void func_0012d728(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
     expr = (MotExpr*)((u8*)mot + mot->exprOff);
     exprEnd = expr + mot->exprCount;
     tblA0 = (s16*)((u8*)mot + mot->tableA0Off);
-    func_0011b6a8(&m0);
+    fmatrix_set_identity(&m0);
     for (n = 0; n < mot->jointCount; n++, joints++) {
         u32 flags = *joints;
         s32 idx = flags & 0xffff;
@@ -1780,7 +1780,7 @@ void func_0012d728(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                 m40 = ctx->work[parent];
                 m40.invOrtho();
                 vA0 = m40 * v80;
-                func_00129008(ctx, pose, cT, &v110, &m40, &vB0);
+                kn__MotionPrototype0__getCnsPos_2(ctx, pose, cT, &v110, &m40, &vB0);
                 MotVec v120;
                 if (cA && cA->type == 4) {
                     motXfpt(&v120, &m40, &motWorld(ctx, pose, cA->source)->r[3]);
@@ -1807,7 +1807,7 @@ void func_0012d728(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                 m40.invOrtho();
                 vA0 = m40 * v80;
                 while (con != conEnd && con->joint == (u16)(idx + 1)) con++;
-                func_00129008(ctx, pose, cT, &vC0, &m40, &vB0);
+                kn__MotionPrototype0__getCnsPos_2(ctx, pose, cT, &vC0, &m40, &vB0);
                 if (ents) {
                     ent = ents;
                     while (!(ent->u.flags & (1ULL << 53))) {
@@ -1836,7 +1836,7 @@ void func_0012d728(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                     v120[1] -= motBone(ctx, pose, idx + 1)->len + yofs;
                     if (flip) v130[1] += motBone(ctx, pose, idx + 1)->len + yofs;
                     MotVec v140;
-                    if (func_00143c68(&v120, &v140)) {
+                    if (dk__Octree__intersectLineIk(&v120, &v140)) {
                         ent->u.lo |= 1;
                         ent->pos = v140;
                         MotMtx inv = *base;
@@ -1884,7 +1884,7 @@ void func_0012d728(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                     v90.w = 1.0f;
                 } else {
                     if (srcA != (u32)-1 || srcB != srcA) {
-                        func_00128e98(ctx, pose, srcA, srcB, &v80, &m40, &v90);
+                        kn__MotionPrototype0__getCnsPos(ctx, pose, srcA, srcB, &v80, &m40, &v90);
                         v90.w = 1.0f;
                         if (lim0) {
                             MotVec t = m40 * motWorld(ctx, pose, srcL)->r[3];
@@ -1921,7 +1921,7 @@ void func_0012d728(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                         v130.z = 0.0f;
                         v130.y = 1.0f;
                         func_00128d40(&v120, &v130, motLocal(ctx, pose, idx));
-                        func_0011b6a8(&rx);
+                        fmatrix_set_identity(&rx);
                         FMatrix_rotateX(&rx, motRot(ctx, pose, idx)->x);
                         *motLocal(ctx, pose, idx) = *motLocal(ctx, pose, idx) * rx;
                         motLocal(ctx, pose, idx)->r[3] = v90;
@@ -1931,7 +1931,7 @@ void func_0012d728(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                     }
                     }
                 } else {
-                    func_0011b6a8(motLocal(ctx, pose, idx));
+                    fmatrix_set_identity(motLocal(ctx, pose, idx));
                     if (cB) {
                         motLimit(ctx, cB, *motRot(ctx, pose, idx), motRot(ctx, pose, idx));
                     }

@@ -12,8 +12,8 @@ extern s8 D_0036d740[8], D_0036d748[8], D_0036d750[8];
 void func_001aabd8(void);
 void func_002fee78(char*, const char*, ...);
 void* YS__DATABUFF__ReadBar(void*);
-W1963Res* func_00168b38(void*, s32, s32);
-W1963Res* func_00168b88(void*, s32, s32, s32);
+W1963Res* bar_find_nth(void*, s32, s32);
+W1963Res* bar_find_named(void*, s32, s32, s32);
 s32 func_00105c30(void);
 static inline u32 TAG(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
 

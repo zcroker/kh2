@@ -81,7 +81,7 @@ f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
 Cfg* config(void*) asm("_ZN2Ti6MGJump6configEv");
 void func_0016a9a0(P*) asm("func_0016a9a0");
-void func_0016ac38(P*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(P*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 f32 func_002de968(f32) asm("func_002de968");
 void btlobj_pre_exec(P*) asm("_ZN2YS6BTLOBJ13_OVR_pre_execEv");
 

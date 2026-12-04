@@ -21,11 +21,11 @@ typedef void (*VFn3)(u8*, u32, u32);
 
 extern "C" {
 u8* func_00132c68(u8*);
-s32 func_001325c8(u8*, u32, u32);
+s32 kn__TEXAnmWork__getSequenceNo(u8*, u32, u32);
 void func_001391c8(u32, u32, u32);
-void func_00138748(u32);
-void func_001387f8(u32, u32, u32, u32);
-s32 func_00146c08(u8*, u32);
+void dk__Sprite__initWork(u32);
+void dk__Sprite__initSqd(u32, u32, u32, u32);
+s32 dk__OcclusionFrustum__culling(u8*, u32);
 u32 func_0016cf00(u32, u32, u32, u32*, u32);
 void func_00177460(u32, u32);
 extern u32 D_0034d8a0;
@@ -33,13 +33,13 @@ void func_001dc840(u32);
 extern f32 D_00349e10;
 f32 func_0016c460(u8*, void*);
 void YS__OBJ__prepare_jump(u8*, void*);
-void func_0017f488(u8*, u32, f32, f32);
+void YS__MOTION__start_2(u8*, u32, f32, f32);
 u32 func_001a97b8(u32, s32);
 s32 func_0019a9e0(u8*, u8*);
 void func_0019ab80(u8*);
 void func_001a1db8(u8*);
 u32 YS__DATABUFF__ReadBar(u32);
-u8* func_00168b38(u32, u32, s32);  // entry_array_find_nth
+u8* bar_find_nth(u32, u32, s32);  // entry_array_find_nth
 extern u32 D_00350de8;
 extern u32 D_01c94040[];
 void func_001b08e8(u8*, u32);
@@ -117,12 +117,12 @@ u8* func_001a93e8(u8*);
 void func_00106ac8(u8*);
 void func_001a9350(u8*);
 
-void func_00132f38(u8* a0);  // 0x00132f38: definition moved into src/anon/unit_00131418.cpp
+void kn__TEXAnmWork__resetDefaultSequence(u8* a0);  // 0x00132f38: definition moved into src/anon/unit_00131418.cpp
 
 void dk__Sprite__create(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1);  // 0x001386e0: definition moved into src/anon/unit_00138480.cpp
 
 // true if any of the a0+624 entries (stride 80) accepts a1
-s32 func_00146088(u8* a0, u32 a1);  // 0x00146088: definition moved into src/anon/unit_00145600.cpp
+s32 dk__OctDrawFile__occlusionCulling(u8* a0, u32 a1);  // 0x00146088: definition moved into src/anon/unit_00145600.cpp
 
 void func_00171fa8(u32* a0);  // 0x00171fa8: definition moved into src/anon/unit_00171e58.cpp
 

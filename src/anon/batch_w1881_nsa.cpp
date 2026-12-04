@@ -34,7 +34,7 @@ static inline __attribute__((always_inline)) void initv1881(QV1881* v, f32 a, f3
     v->y = b;
 }
 extern "C" {
-void func_0011b6a8(QM1881*);
+void fmatrix_set_identity(QM1881*);
 QM1881* func_0011b720(QM1881*, f32);
 
 void func_001daef8(Obj1881* o, Src1881* s);  // 0x001daef8: definition moved into src/anon/unit_001d9d00.cpp

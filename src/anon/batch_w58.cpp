@@ -37,10 +37,10 @@ extern E144 D_003a8090[];
 // 00106a60: moved to src/naka/libkn/camera.cpp
 
 // Walks a chunk chain until a chunk with the given tag (or the "_KN5" end tag).
-s32 func_00132208(void*);
-u32 func_001320b0(void*);  // read_u32_be
-void* func_00132130(void*);
-void* func_00132180(void* p, u32 tag);  // 0x00132180: definition moved into src/anon/unit_00131418.cpp
+s32 kn__Chunk__isChunkData(void*);
+u32 kn__Chunk__getTag(void*);  // read_u32_be
+void* kn__Chunk__getNext(void*);
+void* kn__Chunk__searchChunkData(void* p, u32 tag);  // 0x00132180: definition moved into src/anon/unit_00131418.cpp
 
 extern u8 D_00348590[];
 void func_00239700(void*);
@@ -50,7 +50,7 @@ VObj* func_0016b0d0(void);
 u8* func_00167f18(s32);
 s32 func_0013c698(u8*);
 s32 func_0013c8b0(u8*);
-s32 func_0013c738(u8* p);  // 0x0013c738: definition moved into src/anon/unit_0013a8b8.cpp
+s32 dk__COMMAND_DRAW__is_Command_Skip(u8* p);  // 0x0013c738: definition moved into src/anon/unit_0013a8b8.cpp
 
 // Axis-aligned box (min xyz, max xyz) around a sphere (center xyz, radius at +16).
 void func_00144570(f32* box, u8* s);  // 0x00144570: definition moved into src/anon/unit_00144450.cpp
@@ -62,8 +62,8 @@ s32 func_001466b0(Vec4* m, Vec4* v);  // 0x001466b0: definition moved into src/a
 void dk__ObjCamera__cancelSubjective(f32);
 u8* func_00140df0(void);
 void func_0014e658(u8*);
-void func_0014e6f8(u8*);
-void func_0014e8b8(u8*);
+void dk__FPSCamera__clamp(u8*);
+void dk__FPSCamera__update(u8*);
 extern u32 D_0034a3f4;
 extern u32 D_0034a3f0;
 extern f32 D_0034a3f8;
@@ -87,7 +87,7 @@ void func_0016e878(void);
 // 0016d340: moved to src/anon/unit_0016d2e0.cpp
 
 u32 ryj__PAX__start(u32, u32, u32, u32, u32, u32);  // scan_list_by_half
-void func_00174858(u32* p);  // 0x00174858: definition moved into src/anon/unit_00171e58.cpp
+void trap_pax_start(u32* p);  // 0x00174858: definition moved into src/anon/unit_00171e58.cpp
 
 void YS__OBJ___OVR_leave(u8*);
 // 00175a70: moved to src/yasui/libys/party.cpp
@@ -105,9 +105,9 @@ void func_00188a28(S188* p, u32 v);  // 0x00188a28: definition moved into src/an
 
 u32* YS__LEVELUP__Get(u32, u32);
 extern u32 D_0032f210;
-s32 func_00188bb0(u8* p, u32 a);  // 0x00188bb0: definition moved into src/anon/unit_00188848.cpp
+s32 YS__PARTRAM__get_next_exp(u8* p, u32 a);  // 0x00188bb0: definition moved into src/anon/unit_00188848.cpp
 
-void* func_00186078(void*);
+void* YS__BTLOBJ__Each(void*);
 u8* func_0016bba8(void*, s32, u8*);
 // 001a4388: moved to src/anon/unit_001a3e70.cpp
 
@@ -200,8 +200,8 @@ s32 PauseTaskIsDone(void* a);  // 0x0026e5b8: definition moved into src/anon/uni
 s32 func_0027ae20(void);
 void func_0027aed8(s32 a, s32* o1, s32* o2);  // 0x0027aed8: definition moved into src/anon/unit_0027a6d8.cpp
 
-s32 func_00168aa0(u32, u32);
-u8* func_00168b38(u32, u32, s32);  // entry_array_find_nth
+s32 bar_count_type(u32, u32);
+u8* bar_find_nth(u32, u32, s32);  // entry_array_find_nth
 void func_00290960(u8* p, u32 a, u32 b);  // 00290960: moved to src/anon/unit_0028f1e0.cpp
 
 void func_002b7fbc(s32);

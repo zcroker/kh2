@@ -30,12 +30,12 @@ void func_0023ed90(void);  // set_global_byte1
 s32 func_001050c8(void);
 s32 func_00104288(void);
 s32 func_00104600(void);
-s32 func_00102e90(void);
+s32 TITLE__GetAllocator(void);
 void func_0023fb00(s32);
-void func_00103c70(void);  // clear_hook_ptr
+void MENU__ClearMapJump(void);  // clear_hook_ptr
 void func_00103e78(void);
 void func_00102080(void*);
-void func_00167ea8(void);
+void pad_lock_all(void);
 void func_001024a8(void*);
 extern s32 D_0032ba24;
 extern s32 D_0032b984;
@@ -68,7 +68,7 @@ extern "C" {
 extern Mtx11 D_00347af0;
 extern Mtx11 D_00347b30;
 void func_0011d440(void);
-void func_0011b6a8(Mtx11*);
+void fmatrix_set_identity(Mtx11*);
 typedef void (*Fn11a)(VObj11*, u8*, Mtx11*, u32, u32, f32);
 typedef void (*Fn11b)(VObj11*, u8*);
 // Sets the object's work matrix (and negates its two direction vectors), publishes it, then runs the setup hook.
@@ -112,12 +112,12 @@ struct Tree14 { u8 pad[4]; Node14* nodes; Item14* items; u8 pad2[484]; u8 view[1
 extern "C" {
 s32 func_00146730(void*, void*);
 void func_00146390(Tree14*, s32, void*);
-s32 func_00146088(Tree14*, void*);
+s32 dk__OctDrawFile__occlusionCulling(Tree14*, void*);
 void func_00146100(Tree14*, void*, s16);
 void func_00146128(Tree14*, void*, s16);
-void func_00146250(Tree14*, Node14*);
+void dk__OctDrawFile__drawObject(Tree14*, Node14*);
 // Recursively visits a node tree against a view volume, handling items of partly visible nodes.
-void func_00146498(Tree14* t, s32 idx, void* arg);  // 0x00146498: definition moved into src/anon/unit_00145600.cpp
+void dk__OctDrawFile__drawTree(Tree14* t, s32 idx, void* arg);  // 0x00146498: definition moved into src/anon/unit_00145600.cpp
 }
 
 // Local whose (empty) destructor keeps the final call from becoming a tail call.
@@ -170,9 +170,9 @@ static inline f32 DistSq14(const void* a, const void* b) {
     return d;
 }
 extern "C" {
-void* func_00106a60(s32);  // buffer_get_by_index
+void* kn__getCamera(s32);  // buffer_get_by_index
 void kn__Camera__getPosition(void*, Vq14*);  // vec_copy_at80_if_diff
-Vq14* func_00143ec8(u16);
+Vq14* dk__Octree__getPlane(u16);
 Pts14* func_00143ea8(u16);
 s32 func_00162b68(Sph14*, Vq14*, f32*);
 s32 func_00162bb0(Sph14*, Pts14*, Vq14*, f32*, Vq14*);
@@ -191,10 +191,10 @@ struct Obj17 {
 typedef void (*MotorFn17)(Motor17*, Obj17*, f32);
 extern "C" {
 extern Info17* D_00352130;
-s32 func_0017ca88(void*, Obj17*);
+s32 YS__ACTION_JUMP__CanHold(void*, Obj17*);
 s32 YS__ACTION_HANG__Check(Obj17*);
-s32 func_0017cb48(void*, Obj17*);  // can_run_when_268_bit0
-void func_0017cb78(void*, Obj17*);  // handle_field256_eq4
+s32 YS__ACTION_JUMP__is_change_fall_motion(void*, Obj17*);  // can_run_when_268_bit0
+void YS__ACTION_JUMP__change_fall_motion(void*, Obj17*);  // handle_field256_eq4
 // 0017c690: moved to src/anon/unit_0017c400.cpp
 }
 

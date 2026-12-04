@@ -22,7 +22,7 @@ struct Obj1792 {
 };
 
 extern "C" {
-void func_0011efe8(void*);
+void kn__Model__clearDisplayFlag(void*);
 void kn__ModelBG__setDisplayFlag(O4_1792* o, u8* bits, s16* list);  // 0x0011f6e8: definition moved into src/anon/unit_0011c128.cpp
 
 extern s8 D_004f3590;

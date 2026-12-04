@@ -8,9 +8,9 @@ struct P10f6b8 { u8 pad[1164]; HasF4* lim; };
 s32 func_0010f6b8(P10f6b8* p, f32 scale);  // 0x0010f6b8: definition moved into src/anon/unit_0010f338.cpp
 
 extern u32 D_003464b0;
-void func_00113668(void*);
+void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
-void func_00114968(void** p);  // 0x00114968: definition moved into src/anon/unit_001142a0.cpp
+void kn__Goofy__deletingDtor(void** p);  // 0x00114968: definition moved into src/anon/unit_001142a0.cpp
 
 extern u32 D_00347848;
 void func_0011a510(void** p);  // 0x0011a510: definition moved into src/anon/unit_0011a260.cpp
@@ -28,15 +28,15 @@ extern u32 D_004574b8;
 extern u32 D_0032b91c;
 void func_0014f030(void*, f32, f32, f32);  // obj_set_lerp_params
 void func_00102788(u32, u32, u32, void (*)(void));
-void func_0014cd98(void);
+void dk__Vsync__gameSpeedTask(void);
 void Vsync_setGameSpeed(f32, f32, f32) asm("_ZN2dk5Vsync12setGameSpeedEfff");
 void Vsync_setGameSpeed(f32 a, f32 b, f32 c);  // 0x0014cde0: definition moved into src/anon/unit_0014c7f0.cpp
 
 void func_00138c10(void*, s32);
-void func_00150578(u8* p);  // 0x00150578: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__COUNTER__alert(u8* p);  // 0x00150578: definition moved into src/anon/unit_0014ecb8.cpp
 
 void func_001581f8(void*);
-s32 func_00154ee8(void*);  // field24_state_code
+s32 dk__GAUGE_FRIEND__getBaseSqNum(void*);  // field24_state_code
 void GAUGE_FRIEND_reload(u8*) asm("_ZN2dk12GAUGE_FRIEND6reloadEv");
 // 00155528: moved to src/anon/unit_00153ea0.cpp
 
@@ -164,7 +164,7 @@ extern void* D_0035f3f8;
 s32 func_0028cc08(void* a);  // 0028cc08: moved to src/anon/unit_0028c878.cpp
 
 u8* func_00103eb0(void);
-u8 func_00102a38(u32, void (*)(void));  // list_contains_id
+u8 TASK_MANAGER__hasTask(u32, void (*)(void));  // list_contains_id
 void func_00293b08(void);
 u32 ChgMember_isExec(void) asm("_ZN2Tz9ChgMember18isExecChangeMemberEv");
 u32 ChgMember_isExec(void);  // 0x00293b70: definition moved into src/anon/unit_00292e60.cpp

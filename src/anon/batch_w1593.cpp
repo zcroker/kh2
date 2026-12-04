@@ -21,7 +21,7 @@ void func_0026ebc0(void);  // 0x0026ebc0: definition moved into src/anon/unit_00
 // ---- 00258630
 struct MenuMode1593 { u32 a; u32 list; };
 MenuMode1593* getMenuMode1593() asm("_Z11getMenuModev");
-s32 func_00102a38(u32, u32);
+s32 TASK_MANAGER__hasTask(u32, u32);
 void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32);
 void func_001039f8();
 void func_002530c8();

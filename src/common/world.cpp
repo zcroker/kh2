@@ -30,8 +30,8 @@ namespace n00105f00 {
 s32 strlen(void*) asm("strlen");
 s32 strncmp(void*, u32, s32) asm("strncmp");
 extern u32 D_0033cbb8[] asm("D_0033cbb8");
-s32 func_00105f00(void* p) asm("func_00105f00");
-s32 func_00105f00(void* p) {
+s32 WORLD__GetIdFromCode(void* p) asm("WORLD__GetIdFromCode");
+s32 WORLD__GetIdFromCode(void* p) {
     if (strlen(p) == 2) {  
         for (s32 i = 0; i < 19; i++) {
             if (strncmp(p, D_0033cbb8[i], 2) == 0) return i;

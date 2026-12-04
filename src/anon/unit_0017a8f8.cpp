@@ -13,7 +13,7 @@ extern u32 D_004574b8 asm("D_004574b8");
 extern u32 D_0032b91c asm("D_0032b91c");
 void func_0014f030(void*, f32, f32, f32) asm("func_0014f030");  // obj_set_lerp_params
 void func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
-void func_0014cd98(void) asm("func_0014cd98");
+void dk__Vsync__gameSpeedTask(void) asm("dk__Vsync__gameSpeedTask");
 void Vsync_setGameSpeed(f32, f32, f32) asm("_ZN2dk5Vsync12setGameSpeedEfff");
 void GAUGE_FRIEND_reload(u8*) asm("_ZN2dk12GAUGE_FRIEND6reloadEv");
 struct RadarS { u8 pad[2928]; void* data; s32 n; };
@@ -28,7 +28,7 @@ struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 void YS__OBJ__prepare_jump(void*, Q16*) asm("YS__OBJ__prepare_jump");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
 
-void f17a8f8(void*, void*, Q16*) asm("_Z13func_0017a8f8Pv");
+void f17a8f8(void*, void*, Q16*) asm("_Z16YS__ACTION__jumpPv");
 void f17a8f8(void*, void* o, Q16* q) {
     Q16 t;
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&t), "r"(q) : "$8", "memory");
@@ -45,7 +45,7 @@ typedef u32 (*VR3)(void*, u32, u32);
 void YS__OBJ__prepare_jump_height(void*) asm("YS__OBJ__prepare_jump_height");
 void func_0016bd60(void*, u32) asm("func_0016bd60");
 
-void func_0017a938(void*, void* o) {
+void YS__ACTION__jump_height(void*, void* o) {
     YS__OBJ__prepare_jump_height(o);
     func_0016bd60(o, 1);
 }
@@ -69,21 +69,21 @@ extern s8 D_01c60500 asm("D_01c60500");
 extern V4 D_01c60510 asm("D_01c60510");
 void func_0017bef8(void) asm("func_0017bef8");
 void func_002fd188(void (*)(void)) asm("func_002fd188");  // pool_alloc_block
-void wtarget_0010f918(u32, u32, u32, u32) asm("_Z16wtarget_0010f918jjjj");
+void kn__Friend__disableInertia(u32, u32, u32, u32) asm("_Z26kn__Friend__disableInertiajjjj");
 void wtarget_0016c5b8(u32, u32, u32, u32) asm("_Z16wtarget_0016c5b8jjjj");
-Q16* ctarget_0017a968(Q16*) asm("_Z16ctarget_0017a968jjjj");
-u32 ctarget_00180618(u8*) asm("_Z16ctarget_00180618jjjj");
+Q16* YS__ACTION__calc_movement(Q16*) asm("_Z25YS__ACTION__calc_movementjjjj");
+u32 YS__MOTION__is_in_loop(u8*) asm("_Z22YS__MOTION__is_in_loopjjjj");
 void AddDeadEffect(void*) asm("_ZN2YS6EFFECT13AddDeadEffectEPN3ryj6EFFECTE");
 void MissionFailed(void) asm("_ZN2YS7MISSION6FailedEv");
 s32 Select_isCreated(u8*) asm("_ZN2Tz6Select9isCreatedEz");
 s32 wtarget_002e3418(u32, u32, u32, u32) asm("_Z16wtarget_002e3418jjjj");
 void TutorialWidgetCtor(u8*, s32) asm("_ZN4menu14TutorialWidgetC1Ei");
 const char* wtarget_00303728(u32, u32, u32, u32) asm("_Z16wtarget_00303728jjjj");
-void wtarget_0010f918(u32 a, u32, u32, u32) asm("func_0010f918");
+void kn__Friend__disableInertia(u32 a, u32, u32, u32) asm("kn__Friend__disableInertia");
 void wtarget_0016c5b8(u32 a, u32 b, u32, u32) asm("func_0016c5b8");
 
 // Function-local static zero vector, returned by value.
-Q16* ctarget_0017a968(Q16* out) {
+Q16* YS__ACTION__calc_movement(Q16* out) {
     if (!D_01c60500) {
         D_01c60510.w = D_01c60510.z = D_01c60510.y = D_01c60510.x = 0.0f;
         D_01c60500 = 1;
@@ -102,7 +102,7 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 static inline bool Reacts0017(u8* a1) { return (*(u32*)(*(u8**)(a1 + 12) + 8) & 2) || (*(u32*)(a1 + 352) & 0x40); }
 
 // Picks the reaction motion for the hit described by a0.
-void func_0017a9e8(u8* a0, u8* a1)
+void YS__ACTION__blow(u8* a0, u8* a1)
 {
     u32 f = *(u32*)(a0 + 8);
     if (f & 0x20) {

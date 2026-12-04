@@ -101,7 +101,7 @@ namespace n00109e30 {
 s32 func_00133f80(void) asm("func_00133f80");
 s32 func_00133f60(void) asm("func_00133f60");
 void func_00133ea8(void) asm("func_00133ea8");
-void func_00109330(void) asm("func_00109330");
+void draw_reset_bound_texture(void) asm("draw_reset_bound_texture");
 void func_00109340(void) asm("func_00109340");
 s32 func_00109e30(int a) asm("func_00109e30");
 s32 func_00109e30(int a) {
@@ -109,7 +109,7 @@ s32 func_00109e30(int a) {
     if ((u8)a) r = func_00133f80();
     else r = func_00133f60();
     func_00133ea8();
-    func_00109330();
+    draw_reset_bound_texture();
     func_00109340();
     return r;
 }
@@ -182,7 +182,7 @@ struct N7 { u32* w0; u32 w4; u32 w8; u32 w12; N7* next; u8 pad20[4]; u32 w24; u8
 s32 func_00109f58(u32, u32, u8) asm("func_00109f58");
 s32 func_00109ea8(u32, u32, u8) asm("func_00109ea8");
 void kn__VU1DrawContext__setPacket(u64*, u32, u64, u64, s32, s32, u64, u64) asm("kn__VU1DrawContext__setPacket");
-s32 func_0011c8f8(u32*, u32*, s32, u32, u32, u32) asm("func_0011c8f8");
+s32 kn__ModelObj__draw_(u32*, u32*, s32, u32, u32, u32) asm("kn__ModelObj__draw_");
 void func_00134490(void) asm("func_00134490");
 void func_00109fe8(N7* n) asm("func_00109fe8");
 void func_00109fe8(N7* n) {
@@ -197,7 +197,7 @@ void func_00109fe8(N7* n) {
           ((u64)n->b28 << 0) | ((u64)n->b29 << 8) | ((u64)n->b30 << 16) | ((u64)n->b31 << 24) | ((u64)0x3f800000 << 32));
         u32* s = n->w0;
         if (n->cb80) n->cb80(n, 0);
-        if (func_0011c8f8(n->w0, &n->w24, 0, n->w4, n->w8, n->w12)) s = 0;
+        if (kn__ModelObj__draw_(n->w0, &n->w24, 0, n->w4, n->w8, n->w12)) s = 0;
         if (n->cb84) n->cb84(n, 0);
         n->w0 = s;
       }
@@ -257,7 +257,7 @@ extern u8 D_00340ed8[] asm("D_00340ed8");
 u32 f10a1d0_w(s32, s32, u8) asm("func_00109f58");
 u32 f10a1d0_h(s32, s32, u8) asm("func_00109ea8");
 void kn__VU1DrawContext__setPacket(u8*, s32, u64, u64, u32, u32, u64, u64) asm("kn__VU1DrawContext__setPacket");
-s32 f10a1d0_draw(Img10a1d0*, s32*, s32, s32, s32, s32) asm("func_0011c8f8");
+s32 f10a1d0_draw(Img10a1d0*, s32*, s32, s32, s32, s32) asm("kn__ModelObj__draw_");
 void func_00134490(void) asm("func_00134490");
 void func_0010a1d0(E10a1d0* e) asm("func_0010a1d0");
 void func_0010a1d0(E10a1d0* e)
@@ -350,7 +350,7 @@ void func_0010a580(u32 a0) {
 
 // 0010a5f0 (from src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n0010a5f0 {
-u32 func_001342c8(u32, u32, u32, u32) asm("func_001342c8");
+u32 kn__Vif1__addGsDirectPacket(u32, u32, u32, u32) asm("kn__Vif1__addGsDirectPacket");
 extern u8 D_00340f30 asm("D_00340f30");
 // 00102c18: FIELD::CreateTask, moved to src/common/unit_00102a70.cpp
 
@@ -368,27 +368,27 @@ extern u8 D_00340f30 asm("D_00340f30");
 
 u32 func_0010a5f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0010a5f0");
 u32 func_0010a5f0(u32 a0, u32 a1, u32 a2, u32 a3) {  // register_static_buffer
-    return func_001342c8((u32)&D_00340f30, 0x0000000au, 0x13000000u, a3);
+    return kn__Vif1__addGsDirectPacket((u32)&D_00340f30, 0x0000000au, 0x13000000u, a3);
 }
 }  // namespace n0010a5f0
 
 // 0010a618 (from src/anon/batch_w110.cpp)
 namespace n0010a618 {
-void func_00109330(void) asm("func_00109330");
+void draw_reset_bound_texture(void) asm("draw_reset_bound_texture");
 void func_00109340(void) asm("func_00109340");
 void func_001344b8(u32) asm("func_001344b8");
 void func_00108998(void*) asm("func_00108998");
-void func_00108f28(void*, u64) asm("func_00108f28");
-void func_00109008(void*) asm("func_00109008");
+void kn__VU1DrawContext__setFogcol(void*, u64) asm("kn__VU1DrawContext__setFogcol");
+void kn__VU1DrawContext__flush(void*) asm("kn__VU1DrawContext__flush");
 void func_00109fe8(void*) asm("func_00109fe8");
 void func_0010a1d0(void*) asm("func_0010a1d0");
 void func_0010a5f0(void) asm("func_0010a5f0");
-u64 func_00109050(void*) asm("func_00109050");
+u64 kn__VU1DrawContext__getTest(void*) asm("kn__VU1DrawContext__getTest");
 void kn__VU1DrawContext__setPacketForce(void*, u32, u64, u64, u64, u64, u64, u64) asm("kn__VU1DrawContext__setPacketForce");
 void func_0010a580(void*) asm("func_0010a580");
 void func_0010a4d0(void) asm("func_0010a4d0");
 void func_00108a10(void*) asm("func_00108a10");
-void func_00109070(void) asm("func_00109070");
+void draw_buffers_reset(void) asm("draw_buffers_reset");
 extern void* D_0033cc78[5] asm("D_0033cc78");
 extern u8 D_00340ed0[3] asm("D_00340ed0");
 extern s32 D_00340ed4 asm("D_00340ed4");
@@ -396,19 +396,19 @@ extern u8 D_00340ed8[] asm("D_00340ed8");
 // Runs the scene passes over the four draw lists (pass id in D_00340ed4).
 void ctarget0_0010a618(void) asm("_Z17ctarget0_0010a618v");
 void ctarget0_0010a618(void) {
-    func_00109330();  // set_global_3756_return
+    draw_reset_bound_texture();  // set_global_3756_return
     func_00109340();  // to_109450_zero
     func_001344b8(64);
     func_00108998(D_00340ed8);
-    func_00108f28(D_00340ed8, (u64)D_00340ed0[0] | ((u64)D_00340ed0[1] << 8) | ((u64)D_00340ed0[2] << 16));
-    func_00109008(D_00340ed8);
+    kn__VU1DrawContext__setFogcol(D_00340ed8, (u64)D_00340ed0[0] | ((u64)D_00340ed0[1] << 8) | ((u64)D_00340ed0[2] << 16));
+    kn__VU1DrawContext__flush(D_00340ed8);
     if (D_0033cc78[0]) {
         D_00340ed4 = 1;
         func_00109fe8(D_0033cc78[0]);
         D_00340ed4 = 2;
         func_0010a1d0(D_0033cc78[0]);
         func_0010a5f0();
-        kn__VU1DrawContext__setPacketForce(D_00340ed8, 4, 0, 0, func_00109050(D_00340ed8), 0, 0, 0);
+        kn__VU1DrawContext__setPacketForce(D_00340ed8, 4, 0, 0, kn__VU1DrawContext__getTest(D_00340ed8), 0, 0, 0);
     }
     if (D_0033cc78[1]) {
         D_00340ed4 = 3;
@@ -416,7 +416,7 @@ void ctarget0_0010a618(void) {
         D_00340ed4 = 4;
         func_0010a1d0(D_0033cc78[1]);
         func_0010a5f0();
-        kn__VU1DrawContext__setPacketForce(D_00340ed8, 4, 0, 0, func_00109050(D_00340ed8), 0, 0, 0);
+        kn__VU1DrawContext__setPacketForce(D_00340ed8, 4, 0, 0, kn__VU1DrawContext__getTest(D_00340ed8), 0, 0, 0);
     }
     D_00340ed4 = 5;
     func_00109fe8(D_0033cc78[2]);
@@ -432,7 +432,7 @@ void ctarget0_0010a618(void) {
     func_0010a1d0(D_0033cc78[4]);
     func_00108a10(D_00340ed8);
     D_00340ed4 = 0;
-    func_00109070();
+    draw_buffers_reset();
 }
 }  // namespace n0010a618
 

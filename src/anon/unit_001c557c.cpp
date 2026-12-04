@@ -83,8 +83,8 @@ extern f32 D_01d498ac asm("D_01d498ac");
 extern s32 D_01d498b0 asm("D_01d498b0");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 V* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
-Node* func_0018ee10(Node*) asm("func_0018ee10");
-Cam* func_00106a60(s32) asm("func_00106a60");
+Node* YS__ATTACK__Each(Node*) asm("YS__ATTACK__Each");
+Cam* kn__getCamera(s32) asm("kn__getCamera");
 V YS__OBJ__get_dir(u32) asm("YS__OBJ__get_dir");
 Node* YS__ENEMY__Each(Node*) asm("YS__ENEMY__Each");
 void YS__CROWDOBJ___OVR_exec(Obj*) asm("YS__CROWDOBJ___OVR_exec");
@@ -99,11 +99,11 @@ void func_001c5580(Obj* o) {
     if (YS__OBJ__is_exist(player())) D_00352a60 = *YS__OBJ__get_pos(player());
     {
         Node* p = 0;
-        while ((p = func_0018ee10(p)) != 0) {
+        while ((p = YS__ATTACK__Each(p)) != 0) {
             if (p->kind == 0x44) flag = 1;
         }
     }
-    M* cm = func_00106a60(1);
+    M* cm = kn__getCamera(1);
     D_01d497f0 = *cm;
     D_01d49830 = D_01d497f0;
     D_01d49830.invert();

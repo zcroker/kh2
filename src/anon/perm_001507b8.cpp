@@ -40,8 +40,8 @@ u32 func_0013d7e0();
 void func_00138d60(S1507b8 *, s32, u32, u32, s32, s32, s32);
 void dk__Sprite__create(S1507b8 *, s32, u32, u32, s32, s32);
 u32 func_0023aa78(u8 *);
-void func_0014fc40(O1507b8 *, s32, u32, s32, s32, s32);
-void func_001508a0(O1507b8 *, s32);
-void func_001507b8(O1507b8 *o, s32 v);  // 0x001507b8: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__INFO_BASE__create(O1507b8 *, s32, u32, s32, s32, s32);
+void dk__INFORMATION_WINDOW__init(O1507b8 *, s32);
+void dk__INFORMATION_WINDOW__create(O1507b8 *o, s32 v);  // 0x001507b8: definition moved into src/anon/unit_0014ecb8.cpp
 
 }

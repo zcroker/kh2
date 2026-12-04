@@ -28,14 +28,14 @@ void YI__SEQUENCE__SetScaleX(f32, void*);
 void* func_00192048(s32);
 void func_00192c90(void*, void*);
 s32 func_00192c40(void*, void*);
-void* func_00192cc0(void*, char*, u32);
+void* YS__MESSAGE__Sprintf(void*, char*, u32);
 s32 func_00192b30(void*);
 s32 func_002474e0(s32);
 void func_00138c10(void*, s32);
 s32 func_00105c30(void);
-static inline void* fmt247198(void* s, char* f, u32 n) { return func_00192cc0(s, f, n); }
-static inline __attribute__((always_inline)) void* fmtA(void* s, char* f, u32 n) { return func_00192cc0(s, f, n); }
-static inline s32 put247198(u8* s, u32 n) { return func_00192b30(func_00192cc0(s, D_00371ab8, n)); }
+static inline void* fmt247198(void* s, char* f, u32 n) { return YS__MESSAGE__Sprintf(s, f, n); }
+static inline __attribute__((always_inline)) void* fmtA(void* s, char* f, u32 n) { return YS__MESSAGE__Sprintf(s, f, n); }
+static inline s32 put247198(u8* s, u32 n) { return func_00192b30(YS__MESSAGE__Sprintf(s, D_00371ab8, n)); }
 static inline bool chk247198(void) {
     bool r = false;
     if (func_00105c30() == 1 || func_00105c30() == 8) r = true;

@@ -31,7 +31,7 @@ void func_002e34c0(u8*, s32) asm("func_002e34c0");
 s32 func_002e34c8(u8*) asm("func_002e34c8");
 void make_data_path(G*, char*, const char*) asm("_ZN2Ti8MiniGame14make_data_pathEPcS1_");
 s32 Alloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
-Ent* func_00168b38(s32, s32, s32) asm("func_00168b38");
+Ent* bar_find_nth(s32, s32, s32) asm("bar_find_nth");
 s32 func_001050c8(void) asm("func_001050c8");
 u8* func_001063c0(u32, s32) asm("func_001063c0");
 void Ti__Afp__Afp(u8*, s32) asm("Ti__Afp__Afp");
@@ -59,14 +59,14 @@ void func_002d6f70(G* g, s32 id, s32 arg, s32 a3)
         bar = Alloc(path, -1);
     }
     g->bar = bar;
-    func_00168b38(bar, 42, 0);
-    g->f204 = func_00168b38(bar, 42, 0)->data + 16;
-    func_00168b38(bar, 42, 1);
-    func_002e34c0(m, func_00168b38(bar, 42, 1)->data);
-    func_00168b38(bar, 42, 2);
-    g->f156 = func_00168b38(bar, 42, 2)->data;
-    func_00168b38(bar, 42, g->id + 3);
-    g->f92 = func_00168b38(bar, 42, g->id + 3)->data;
+    bar_find_nth(bar, 42, 0);
+    g->f204 = bar_find_nth(bar, 42, 0)->data + 16;
+    bar_find_nth(bar, 42, 1);
+    func_002e34c0(m, bar_find_nth(bar, 42, 1)->data);
+    bar_find_nth(bar, 42, 2);
+    g->f156 = bar_find_nth(bar, 42, 2)->data;
+    bar_find_nth(bar, 42, g->id + 3);
+    g->f92 = bar_find_nth(bar, 42, g->id + 3)->data;
     g->f148 = func_002e34c8(m);
     u8* o = func_001063c0(12, func_001050c8());
     Ti__Afp__Afp(o, g->f156);
@@ -88,7 +88,7 @@ void func_002ce958(void*, s32, u32, s32) asm("func_002ce958");
 void f2e34b8(void*) asm("_Z13func_002e34b8Pv");
 void mg_make_data_path(void*, char*, char*) asm("_ZN2Ti8MiniGame14make_data_pathEPcS1_");
 void* cb_alloc(char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
-Blk_d7128* func_00168b38(void*, s32, s32) asm("func_00168b38");
+Blk_d7128* bar_find_nth(void*, s32, s32) asm("bar_find_nth");
 // entry_array_find_nth
 void f2e34c0(void*, u32) asm("_Z13func_002e34c0Pvi");
 void* func_002e34c8(void*) asm("func_002e34c8");
@@ -119,14 +119,14 @@ void Ti__MGHachimitsu__MGHachimitsu(u32 a0, u32 a1, u32 a2, u32 a3) {
     mg_make_data_path(p, buf, D_00375b68);
     void* cb = cb_alloc(buf, -1);
     p->f60 = cb;
-    func_00168b38(cb, 42, 0);  // entry_array_find_nth
-    p->fcc = func_00168b38(cb, 42, 0)->data + 16;
-    func_00168b38(cb, 42, 1);  // entry_array_find_nth
-    f2e34c0(&p->fbc, func_00168b38(cb, 42, 1)->data);  // entry_array_find_nth
-    func_00168b38(cb, 42, 2);  // entry_array_find_nth
-    p->f9c = func_00168b38(cb, 42, 2)->data;
-    func_00168b38(cb, 42, p->f98 + 3);  // entry_array_find_nth
-    p->f5c = func_00168b38(cb, 42, p->f98 + 3)->data;
+    bar_find_nth(cb, 42, 0);  // entry_array_find_nth
+    p->fcc = bar_find_nth(cb, 42, 0)->data + 16;
+    bar_find_nth(cb, 42, 1);  // entry_array_find_nth
+    f2e34c0(&p->fbc, bar_find_nth(cb, 42, 1)->data);  // entry_array_find_nth
+    bar_find_nth(cb, 42, 2);  // entry_array_find_nth
+    p->f9c = bar_find_nth(cb, 42, 2)->data;
+    bar_find_nth(cb, 42, p->f98 + 3);  // entry_array_find_nth
+    p->f5c = bar_find_nth(cb, 42, p->f98 + 3)->data;
     p->f94 = func_002e34c8(&p->fbc);  // obj_get_field8_by_vtable
     void* d = tz_load_data_alloc(12, area_get_allocator());
     Ti__Afp__Afp(d, p->f9c);
@@ -260,7 +260,7 @@ void Ti__MGHachimitsu__show_course_bg_group(u32 a0) {
             f32 f13 = (f32)*(s32*)(t6p + 12);
             f32 f14 = (f32)t5;
             f32 f15 = (f32)t7v;
-            func_0015ca40(
+            dk__MapColor__setDefaultFog(
                 t6p[0],
                 t6p[1],
                 t6p[2],
@@ -448,7 +448,7 @@ struct WTgt {
     u8 padCA[0x190 - 0xca];
     WM mat;
 };
-WCam* func_00106a60(s32) asm("func_00106a60");
+WCam* kn__getCamera(s32) asm("kn__getCamera");
 void* kn__getProjection(void) asm("kn__getProjection");
 void kn__Projection__setFOV(void*, s32, f32) asm("kn__Projection__setFOV");
 void kn__Projection__calcMatrix(void*) asm("kn__Projection__calcMatrix");
@@ -465,7 +465,7 @@ void Ti__MGHachimitsu__update_camera(u32 a0, u32, u32, u32) {
     WCam* c;
     if (t->bC9) {
         pm = &t->mat;
-        c = func_00106a60(1);
+        c = kn__getCamera(1);
         WM m = *c;
         *pm = m;
         pm->invOrtho();
@@ -475,7 +475,7 @@ void Ti__MGHachimitsu__update_camera(u32 a0, u32, u32, u32) {
         kn__Projection__calcMatrix(c);
         WM m = t->mat;
         m.invOrtho();
-        func_00106a60(1)->WM::operator=(m);
+        kn__getCamera(1)->WM::operator=(m);
         t->bB4 = 1;
     }
 }
@@ -1239,7 +1239,7 @@ s32 lflag_check(LFlag*, u32) asm("_ZN2Ti5LFlag5checkEj");
 void quat_from_mtx(Quat*, Mtx*) asm("func_002e42d8");
 Quat quat_slerp(const Quat&, const Quat&, f32) asm("func_002e47a8");
 Mtx quat_to_mtx(const Quat&) asm("func_002e4588");
-Rgn* func_0016bc20(Obj*, s32, s32) asm("func_0016bc20");
+Rgn* YS__OBJ__search_collision(Obj*, s32, s32) asm("YS__OBJ__search_collision");
 void YS__COLLISION__set(Hit*, Obj*, Rgn*) asm("YS__COLLISION__set");
 Obj* YS__OBJ__Each(Obj*) asm("YS__OBJ__Each");
 QV* YS__OBJ__get_pos(Obj*) asm("YS__OBJ__get_pos");
@@ -1255,7 +1255,7 @@ s32 func_002d8d68(void* self, Obj* obj, Mtx* m2, Mtx* m3)
     Quat qb;
     quat_from_mtx(&qb, m2);
     QV vb = m2->r[3];
-    Rgn* rg = func_0016bc20(obj, 2, -1);
+    Rgn* rg = YS__OBJ__search_collision(obj, 2, -1);
     if (!rg) return 0;
     Mtx mats[5];
     Hit x;
@@ -1280,7 +1280,7 @@ s32 func_002d8d68(void* self, Obj* obj, Mtx* m2, Mtx* m3)
         if (lflag_check(&e->flag, 64)) continue;
         QV d = *YS__OBJ__get_pos(e) - *YS__OBJ__get_pos(obj);
         if (d.Length() > range) continue;
-        Rgn* h = func_0016bc20(e, 6, -1);
+        Rgn* h = YS__OBJ__search_collision(e, 6, -1);
         if (!h) continue;
         Hit y;
         y.c = 0;
@@ -1331,7 +1331,7 @@ struct V2d9220 {
 struct Obj2d9220 { u8 pad[320]; u8 motion[16]; };
 struct O2d9220 { u8 pad[172]; s32 f172; u8 pad2[200 - 176]; u8 attached; u8 started; };
 extern void* g2d9220_player asm("D_0034e948");
-Obj2d9220* o2d9220_0016b740(s32) asm("func_0016b740");
+Obj2d9220* o2d9220_0016b740(s32) asm("YS__OBJ__SearchByEntry");
 Obj2d9220* func_0016f000(s32, const V2d9220&, f32) asm("func_0016f000");
 s32 o2d9220_is_attach(Obj2d9220*) asm("_ZN2YS3OBJ9is_attachEv");
 void o2d9220_stop_voice(Obj2d9220*) asm("_ZN2Ti14MGHachimitsuPo19stop_interval_voiceEv");
@@ -1340,7 +1340,7 @@ void o2d9220_0016b070(Obj2d9220*, const V2d9220&) asm("_Z16wtarget_0016b070jjjj"
 void o2d9220_set_pos(Obj2d9220*, const V2d9220&) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void o2d9220_001987a8(Obj2d9220*, const char*, s32) asm("_Z24YS__STDOBJ__start_camerajjjj");
 void YS__MOTION__capture(void*, void*, s32, f32) asm("YS__MOTION__capture");
-void func_0017f488(void*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void o2d9220_texanm_stop(Obj2d9220*, s32) asm("_ZN2YS3OBJ11texanm_stopEi");
 struct Names2d9220 { const char* n[2]; };
 /*TARGET 002d9220*/
@@ -1368,17 +1368,17 @@ void func_002d9220(O2d9220* o, s32 mode)
     case 0:
         o2d9220_001987a8(a, names.n[0], 0);
         YS__MOTION__capture(a->motion, pl, 252, 0.0f);
-        func_0017f488(a->motion, 171, 0.0f, 0.0f);
-        func_0017f488(b->motion, 171, 0.0f, 0.0f);
-        func_0017f488(c->motion, 161, 0.0f, 0.0f);
+        YS__MOTION__start_2(a->motion, 171, 0.0f, 0.0f);
+        YS__MOTION__start_2(b->motion, 171, 0.0f, 0.0f);
+        YS__MOTION__start_2(c->motion, 161, 0.0f, 0.0f);
         o2d9220_texanm_stop(a, 12);
         break;
     case 1:
         o2d9220_001987a8(a, names.n[1], 0);
         YS__MOTION__capture(a->motion, pl, 253, 0.0f);
-        func_0017f488(a->motion, 172, 0.0f, 0.0f);
-        func_0017f488(b->motion, 172, 0.0f, 0.0f);
-        func_0017f488(c->motion, 170, 0.0f, 0.0f);
+        YS__MOTION__start_2(a->motion, 172, 0.0f, 0.0f);
+        YS__MOTION__start_2(b->motion, 172, 0.0f, 0.0f);
+        YS__MOTION__start_2(c->motion, 170, 0.0f, 0.0f);
         o2d9220_texanm_stop(a, 12);
         break;
     }
@@ -1395,7 +1395,7 @@ f32 w1799_GetRestTime(void) asm("_ZN2YS5EVENT11GetRestTimeEv");
 void w1799_texanm_start(u8* obj, s32 n) asm("_ZN2YS3OBJ12texanm_startEi");
 void w1799_change(u8* mot, s32 n, f32 a, f32 b) asm("_ZN2YS6MOTION6changeEiff");
 void w1799_ut_1c0d38(u8*, s32, s32, s32) asm("_Z15YS__OBJ__attachjjjj");
-u8* func_0016b740(s32) asm("func_0016b740");
+u8* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void Ti__Afp__calc_local_matrix(u8*, u8) asm("Ti__Afp__calc_local_matrix");
 extern s32 D_0034e948 asm("D_0034e948");
 struct W1799Obj { u8 pad[200]; u8 flag; u8 active; };
@@ -1405,7 +1405,7 @@ s32 func_002d94b8(W1799Obj* self) {
     if (self->active) {
         if (!w1799_IsExec() || w1799_GetRestTime() < 1.0f) {
             self->active = 0;
-            u8* o = func_0016b740(1630);
+            u8* o = YS__OBJ__SearchByEntry(1630);
             w1799_texanm_start(o, 12);
             if (self->flag) {
                 w1799_ut_1c0d38(o, D_0034e948, 67, 0);

@@ -13,5 +13,5 @@ void func_001dc920(s32);
 static inline W2368Slot* w2368_slot(W2368Obj* o, s32 i) { return (W2368Slot*)(i * 4 + (u32)o + 0x7b0); }
 
 // v > 0: start sound i if needed and scale its volume by v; otherwise stop it.
-void func_00194218(W2368Obj* o, s32 i, f32 v);  // 0x00194218: definition moved into src/anon/unit_00193be8.cpp
+void YS__OBJ__set_tex_fade(W2368Obj* o, s32 i, f32 v);  // 0x00194218: definition moved into src/anon/unit_00193be8.cpp
 }

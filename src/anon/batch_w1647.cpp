@@ -38,7 +38,7 @@ struct W1647ObjVt { void* f[8]; void (*kill)(W1647Obj*); };
 struct W1647Obj { W1647ObjVt* vt; };
 
 extern "C" {
-W1647Obj* func_0016b7a0(u16);
+W1647Obj* YS__OBJ__SearchBySerial(u16);
 W1647V4* YS__OBJ__get_pos(void*);
 void YS__OBJ__get_dir(W1647V4*, void*);
 s32 func_00195700(void*, u16);

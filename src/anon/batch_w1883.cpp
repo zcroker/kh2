@@ -9,7 +9,7 @@ static inline __attribute__((always_inline)) QV vsub_w1883(const QV& p, const QV
 }
 extern "C" {
 void YS__COMMAND_SLOT__set(u8*, u8*, u8*, u8*, s32);
-QV func_00190388(u8*);
+QV YS__TARGET__get_pos(u8*);
 QV* YS__OBJ__get_pos(u8*);
 void YS__RC_SEARCHER__set(u8* a0, u8* a1, u8* a2, s32 a3, s32 a4);  // 0x0019da68: definition moved into src/anon/unit_0019ba60.cpp
 }

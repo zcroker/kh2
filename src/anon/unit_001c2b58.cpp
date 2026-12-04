@@ -397,13 +397,13 @@ void func_001c35a0(u32* bits)
 
 // ---- 001c3618 from src/anon/tiny_auto80_queue.cpp
 namespace n001c3618 {
-u32 func_00191c50(...) asm("func_00191c50");
+u32 YS__STATUS__IsFreeAbility(...) asm("YS__STATUS__IsFreeAbility");
 u32 func_001c3618(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001c3618jjjjjjjj");
 u32 func_001c3618(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16, r17;
     r16 = r5;
     r17 = r4;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00191c50)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__STATUS__IsFreeAbility)(r4, r5, r6, r7, r8, r9, r10, r11);
     r16 = (u32)(r16 + r17);
     r15 = (u32)((s32)0u + (5));
     if (r2 == 0u) {

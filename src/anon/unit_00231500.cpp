@@ -248,10 +248,10 @@ extern W1696Chan D_0035de90[8] asm("D_0035de90");
 extern s32 D_0035de28 asm("D_0035de28");
 void func_00140f78(W1696Vec* eye, W1696Vec* at) asm("func_00140f78");
 W1696Proj* kn__getProjection(s32) asm("kn__getProjection");
-void* func_00106a60(s32) asm("func_00106a60");
-f32 func_00106f40(W1696Proj*, f32) asm("func_00106f40");
+void* kn__getCamera(s32) asm("kn__getCamera");
+f32 kn__Projection__fovXToFovY(W1696Proj*, f32) asm("kn__Projection__fovXToFovY");
 void kn__Camera__getPosition(void* cam, W1696Vec*) asm("kn__Camera__getPosition");
-void func_00107478(void* cam, W1696Vec*) asm("func_00107478");
+void kn__Camera__getReference(void* cam, W1696Vec*) asm("kn__Camera__getReference");
 f32 W1696_getFov(void) asm("_ZN2dk9ObjCamera6getFovEv");
 W1696Player* W1696_GetPlayer(void) asm("_ZN2YS3OBJ9GetPlayerEv");
 f32 W1696_getRoll(void* cam) asm("_ZNK2kn6Camera7getRollEv");
@@ -263,7 +263,7 @@ void sa__EVENT__set_objcamera_event_in(s32 frame) {
     W1696Vec eye;
     func_00140f78(&eye, &at);
     W1696Proj* proj = kn__getProjection(1);
-    f32 fov = func_00106f40(proj, W1696_getFov()) * 57.2957763671875f;
+    f32 fov = kn__Projection__fovXToFovY(proj, W1696_getFov()) * 57.2957763671875f;
     eye.w = 1.0f;
     at.w = 1.0f;
     W1696Mtx m(W1696_GetPlayer()->mtx);
@@ -292,14 +292,14 @@ void sa__EVENT__set_objcamera_event_in(s32 frame) {
     D_0035de90[6].key[1].value = 0.0f;
     D_0035de90[7].key[1].value = fov;
 
-    void* cam = func_00106a60(1);
+    void* cam = kn__getCamera(1);
     kn__Camera__getPosition(cam, &eye);
-    func_00107478(cam, &at);
+    kn__Camera__getReference(cam, &at);
     eye.w = 1.0f;
     at.w = 1.0f;
     f32 roll = W1696_getRoll(cam);
     *proj = *kn__getProjection(1);
-    f32 fov2 = func_00106f40(proj, W1696_getFOV(proj, 0)) * 57.2957763671875f;
+    f32 fov2 = kn__Projection__fovXToFovY(proj, W1696_getFOV(proj, 0)) * 57.2957763671875f;
     eye = m * eye;
     at = m * at;
     D_0035de90[0].key[0].value = eye.x;
@@ -395,11 +395,11 @@ extern u8 D_0035de26 asm("D_0035de26");
 s32 func_002283b0(void) asm("func_002283b0");
 s32 func_002283c8(void) asm("func_002283c8");
 OO* func_00227cd8(s32) asm("func_00227cd8");
-void* func_00106a60(s32) asm("func_00106a60");
+void* kn__getCamera(s32) asm("kn__getCamera");
 // buffer_get_by_index
 void kn__Camera__getPosition(void*, V4*) asm("kn__Camera__getPosition");
 // vec_copy_at80_if_diff
-void func_00107478(void*, V4*) asm("func_00107478");
+void kn__Camera__getReference(void*, V4*) asm("kn__Camera__getReference");
 // vec_copy_at96_if_diff
 s32 YS__OBJ__is_valid(u8*) asm("YS__OBJ__is_valid");
 // list_contains_ptr
@@ -414,9 +414,9 @@ void func_00232150(void* self) {
     else o = func_00227cd8(572);
     if (D_0035de26 == 1) {
         V4 a, b;
-        void* c = func_00106a60(1);  // buffer_get_by_index
+        void* c = kn__getCamera(1);  // buffer_get_by_index
         kn__Camera__getPosition(c, &a);  // vec_copy_at80_if_diff
-        func_00107478(c, &b);  // vec_copy_at96_if_diff
+        kn__Camera__getReference(c, &b);  // vec_copy_at96_if_diff
         if (o) {
             if (YS__OBJ__is_valid((u8*)o->u.p)) {  // list_contains_ptr
                 a.w = 1.0f;

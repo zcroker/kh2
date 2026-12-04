@@ -11,18 +11,18 @@ u32 YS__MISSION__GetMaxComboCounter(u32, u32, u32, u32) asm("_Z31YS__MISSION__Ge
 u32 cache_buff_alloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 
 void func_001398d0(u32);
-void func_001397d8(u32);
+void dk__Obj2D__leaveGroup(u32);
 void func_0014b5e8(u32, u32, u64);
 void func_001666d0(void*, u16, u32, u16, u16);
 Q16* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 u8* func_001ce328(u16);
 u8* func_00170240(const char*, s32);
 void func_00170e58(void);
-void func_001850a0(Q16*, u32);
-void func_0013ddc0(s32, void*);
+void YS__OBJ__get_path_movement(Q16*, u32);
+void dk__GAUGE__create(s32, void*);
 void func_001758b0(void*);
 void func_00196698(u32);
-s32 func_00196388(u8, u8);
+s32 YS__WORLDPOINT__AreaToNum(u8, u8);
 void func_001963f8(s32);
 u32 func_0019bad8(void*);
 void func_00190128(void*);
@@ -46,7 +46,7 @@ u8* func_001bbcb0(void);
 u32 func_00321cb0(void*, void*);
 void ryj__PAX__ensure(void*);
 u32 func_0022b688(u32);
-void func_001391a8(u32, Q16*);  // vec_copy_at416_if_diff
+void dk__Sprite3D__setPos(u32, Q16*);  // vec_copy_at416_if_diff
 void func_002251c8(u32);
 u32 func_001058e8(void);
 void memcpy(u32, u32, u32);
@@ -129,7 +129,7 @@ Q16* func_0016c508(Q16* out, u8* o);  // 0x0016c508: definition moved into src/a
 static inline bool cache_header_full(u8* h) { return *(s32*)(h + 0x28) >= 10000; }
 u32 cache_buff_alloc(const char* name, s32 n);  // 0x001708f8: definition moved into src/anon/unit_0016e8f8.cpp
 
-void func_00171418(u8** p);  // 0x00171418: definition moved into src/anon/unit_00170f58.cpp
+void trap_obj_get_pos(u8** p);  // 0x00171418: definition moved into src/anon/unit_00170f58.cpp
 
 void func_00172890(u8** p);  // 0x00172890: definition moved into src/anon/unit_00171e58.cpp
 

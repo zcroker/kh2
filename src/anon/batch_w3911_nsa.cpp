@@ -66,11 +66,11 @@ inline Box2dc988::Box2dc988(const W2dc988Vec& a, const W2dc988Vec& b) { o2dc988_
 struct Cam2dc988 { u32 vt; u8 pad[12]; W2dc988Mtx m; };
 struct O2dc988 { u8 pad0[256]; u8 draw[32288 - 256]; u8 tex[0x8050 - 32288]; u64 gs; };
 s32 o2dc988_visible(O2dc988*, Box2dc988*) asm("_ZN2Ti8MiniGame15bbox_is_visibleERKN2dk6AabboxE");
-Cam2dc988* func_00106a60(s32);
+Cam2dc988* kn__getCamera(s32);
 W2dc988Mtx* kn__getProjection(s32);
-void func_0011b6a8(W2dc988Mtx*);
+void fmatrix_set_identity(W2dc988Mtx*);
 void o2dc988_rotateX(W2dc988Mtx*, f32) asm("_ZN2kn7FMatrix7rotateXEf");
-s32 func_001344f8(void);
+s32 kn__Vif1__getPacketBuffer(void);
 void func_002e6210(void*, s32, s32);
 void Ti__Cord__draw(void*, W2dc988Mtx*, s32, u64);
 }

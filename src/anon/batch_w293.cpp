@@ -7,7 +7,7 @@ extern u8 D_00363860[];
 void func_002edf28(u8*);  // obj_ctor_3637e0
 void YS__OBJDATA__clear(u8*);  // obj_init_24bytes
 void func_001a92d8(u8*, u32, s32);
-void func_00106ab8(u8*);  // noop_ret
+void kn__Projection__Projection(u8*);  // noop_ret
 void func_00108698(u8*);
 void func_002eeee8(u8*, u8*);
 struct VObj { void** vt; };
@@ -16,7 +16,7 @@ u32 func_001a9420(u8*);
 void func_0011e260(u32, u32);
 void kn__Projection__set(u8*, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void kn__Projection__calcMatrix(u8*);
-void func_0011b6a8(u8*);
+void fmatrix_set_identity(u8*);
 struct V4 { f32 x, y, z, w; V4(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
   void set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
   V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };

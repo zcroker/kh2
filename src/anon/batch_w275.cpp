@@ -40,7 +40,7 @@ extern u8 D_00351eb8;
 extern u8 D_00352560;
 extern u8 D_00350e48;
 s32 YS__OBJ__is_exist(void*);
-void func_0016cab8(void*);
+void YS__VM__dtor(void*);
 void func_0016c7d8(void*);
 void ryj__PAX__ensure(void*);
 void func_001b1c10(void*, f32);

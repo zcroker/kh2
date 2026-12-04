@@ -373,7 +373,7 @@ void getXY_283(u8*) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void resetA_283(u8*) asm("_ZN2dk5Obj2D17resetSeqAlphaOnlyEv");
 u32 u_tail4_00192048_283(u32) asm("_Z16u_tail4_00192048jjjj");
 s32 msgcopy_283(u32, s8*) asm("_ZNK2YS7MESSAGE4copyEPc");
-void func_00192cc0(s8*, const char*, s32, s32) asm("func_00192cc0");
+void YS__MESSAGE__Sprintf(s8*, const char*, s32, s32) asm("YS__MESSAGE__Sprintf");
 extern u8* D_0035f2b8 asm("D_0035f2b8");
 extern s8* D_0035f2b4 asm("D_0035f2b4");
 extern s32 D_0035ef68 asm("D_0035ef68");
@@ -394,7 +394,7 @@ void Tz__CmTutorial__CreateList(void) {
     }
     s8* s = D_0035f2b4 + 15;
     s += msgcopy_283(u_tail4_00192048_283(0xcbd8), s);
-    func_00192cc0(s, D_00374250, D_0035f2b4[14] + 1, D_0035f2b4[13]);
+    YS__MESSAGE__Sprintf(s, D_00374250, D_0035f2b4[14] + 1, D_0035f2b4[13]);
     if (!u_call4_00139d78_283(D_0035f2b8 + 416)) {
         func_0028d980(D_0035f2b8 + 416, 30022, D_0035ef68, D_0035ef64, D_0035f03c, 15, 16, -1, 0);
         getXY_283(D_0035f2b8 + 416);

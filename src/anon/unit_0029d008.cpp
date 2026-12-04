@@ -64,7 +64,7 @@ s32 func_002943b0(E29d *) asm("func_002943b0");
 u32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
 void *func_00192e50(void *, char *, s32, void *) asm("func_00192e50");
 void func_002595e8(char *, void *) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
-void *func_00192a80(void *) asm("func_00192a80");
+void *YS__MESSAGE__get_line_length(void *) asm("YS__MESSAGE__get_line_length");
 void Tz__MenuUtil__MakeQuestionStr_2(char *, void *) asm("Tz__MenuUtil__MakeQuestionStr_2");
 s32 Tz__JmNewInfo__isCharaNew(u32) asm("Tz__JmNewInfo__isCharaNew");
 s32 func_002a9f50(u32) asm("func_002a9f50");
@@ -136,7 +136,7 @@ void func_0029d008(void)
       }
       t = k << 6;
       D_0035f5ac = D_0035f5ac;
-      Tz__MenuUtil__MakeQuestionStr_2((((char *) D_0035f5ac) + t) + 0x108, func_00192a80(m));
+      Tz__MenuUtil__MakeQuestionStr_2((((char *) D_0035f5ac) + t) + 0x108, YS__MESSAGE__get_line_length(m));
     }
     func_002891b8(D_0035f200, k)->name = (((char *) D_0035f5ac) + t) + 0x108;
     if (r)
@@ -205,7 +205,7 @@ s32 func_0023aa38(void*) asm("func_0023aa38");
 s32 func_0023aa58(void*) asm("func_0023aa58");
 s32 func_0023aa78(void*) asm("func_0023aa78");
 s32 func_00276c38(s32) asm("func_00276c38");
-s32 func_00192cc0(char*, char*, s32) asm("func_00192cc0");
+s32 YS__MESSAGE__Sprintf(char*, char*, s32) asm("YS__MESSAGE__Sprintf");
 s32 func_00294368(W1650Ent*) asm("func_00294368");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
 s32 func_00192b80(s32) asm("func_00192b80");
@@ -294,7 +294,7 @@ void func_0029d318(void)
         func_001395f8(s);
         s = &D_0035f5b0.p->a[3];
         func_0028d980(s, base + 1, D_0035f14c, D_0035f148, D_0035f210, func_00276c38(2), -1, -1, 0);
-        s->x198 = func_00192cc0(D_0035f5b0.p->num, D_003749e8, func_00294368(e));
+        s->x198 = YS__MESSAGE__Sprintf(D_0035f5b0.p->num, D_003749e8, func_00294368(e));
         func_00139620(s);
         func_0028dcc0(s, &D_0035f5b0.p->a[2]);
         func_001395f8(s);
@@ -371,7 +371,7 @@ void func_0029d318(void)
                 func_001395f8(s);
                 s = &D_0035f5b0.p->cnt[n];
                 func_0028d980(s, 30053, D_0035f14c, D_0035f148, D_0035f210, func_00276c38(2), -1, -1, 0);
-                s->x198 = func_00192cc0(D_0035f5b0.p->nums[n], D_003749e8, v);
+                s->x198 = YS__MESSAGE__Sprintf(D_0035f5b0.p->nums[n], D_003749e8, v);
                 func_00139620(s);
                 func_0028dcc0(s, &D_0035f5b0.p->item[n]);
                 func_001395f8(s);
@@ -1069,7 +1069,7 @@ void func_0029e960(void) {
         return;
     }
 
-    u32 v0 = func_00103b48(0, 0x0001adb0, &D_0015de58);
+    u32 v0 = MENU__CreateTask(0, 0x0001adb0, &D_0015de58);
     D_0035f5c0 = v0;
     u32 v1 = func_00103580();
 

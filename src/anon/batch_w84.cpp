@@ -73,7 +73,7 @@ extern void* D_003476f0[];
 void func_001dc920(void*);
 void func_00117910(void*, s32);  // entry64_clear_fields
 void func_0018f028(void*);
-void func_00113668(void*);
+void kn__FriendPersonality__dtor_base(void*);
 void func_00117d18(u8* p);  // 0x00117d18: definition moved into src/anon/unit_001178b8.cpp
 
 extern s32 D_0034a7d8[];
@@ -85,20 +85,20 @@ s32 func_002364f8(u32);
 void func_00154100(u8* p, s32* a, s32* b);
 
 void func_00158300(void*);
-void func_00157758(void*);
+void dk__GAUGE_PARTY__updateAction(void*);
 void func_001577c8(void*);
-void func_001578d8(void*);
+void dk__GAUGE_PLAYER__skip_2(void*);
 void func_00157a00(void*);
-void func_00157ae0(void*);
+void dk__GAUGE_PLAYER__updateMP(void*);
 s32 func_00157100(void*);
-void func_001571c0(void*);
+void dk__GAUGE_PLAYER__summonStart(void*);
 s32 func_00157130(void*);
 void func_001574d8(void*);
-void func_00156d20(void*);
+void dk__GAUGE_PLAYER__returnNormal(void*);
 s32 func_001570a0(void*);
 void func_00157068(void*);
 s32 func_001570d0(void*);
-void func_00157c88(void*);
+void dk__GAUGE_PLAYER__updateDrive(void*);
 // 00157f08: moved to src/anon/unit_00157688.cpp
 
 // Runs every entry flagged in the 64-bit mask, then sweeps the 64 lists.
@@ -116,7 +116,7 @@ s32 func_001c0cd8(void*);
 void func_001c0e60(void*);
 void func_00177498(void*);
 void func_001a1840(void*);
-void func_00186020(void*);
+void YS__BTLOBJ___OVR_leave_req(void*);
 // 00175928: moved to src/yasui/libys/party.cpp
 
 struct Cfg {
@@ -166,7 +166,7 @@ s32 func_001dc9d0(void*);
 
 u8* YS__OBJ__Each(u8*);
 s32 func_0019bb18(u8*);  // obj_is_blocked
-s32 func_00144d10(u8*, u8*);
+s32 dk__Aabbox__intersectInBox(u8*, u8*);
 s32 func_002cf1f8(u8*, u8*);
 void func_001b7a18(u32, u32, u32);
 // 00183848: moved to src/anon/unit_00183088.cpp
@@ -334,7 +334,7 @@ extern f32 D_00349e10;
 struct Mv { Vq v; u8 _16[8]; u32 flags; };
 s32 func_001860b0(u8*, Mv*);
 void func_0016aef0(u8*, Vq*);
-void func_0017f488(void*, s32, f32, f32);
+void YS__MOTION__start_2(void*, s32, f32, f32);
 void func_0017f5e0(void*, s32, s32, f32, f32);
 void YS__BTLOBJ__set_hitback(u8*, Mv*, f32);
 // 00186988: moved to src/anon/unit_00185d10.cpp

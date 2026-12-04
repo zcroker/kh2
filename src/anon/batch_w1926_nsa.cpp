@@ -7,7 +7,7 @@ void getXY_283(u8*) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void resetA_283(u8*) asm("_ZN2dk5Obj2D17resetSeqAlphaOnlyEv");
 u32 u_tail4_00192048_283(u32) asm("_Z16u_tail4_00192048jjjj");
 s32 msgcopy_283(u32, s8*) asm("_ZNK2YS7MESSAGE4copyEPc");
-void func_00192cc0(s8*, const char*, s32, s32);
+void YS__MESSAGE__Sprintf(s8*, const char*, s32, s32);
 extern u8* D_0035f2b8;
 extern s8* D_0035f2b4;
 extern s32 D_0035ef68;

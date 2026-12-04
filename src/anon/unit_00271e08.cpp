@@ -1450,7 +1450,7 @@ void func_0031a838(u8*) asm("func_0031a838");
 void dk__INFORMATION__init(void*) asm("dk__INFORMATION__init");
 u8* NewArr(u32, void*) asm("_Znaj");
 s32 isMonochrome(void) asm("_ZN2dk10Monochrome12isMonochromeEv");
-s8 func_0013aa38(s32) asm("func_0013aa38");
+s8 dk__Monochrome__setType(s32) asm("dk__Monochrome__setType");
 s32 func_002535c0(void) asm("func_002535c0");
 s8 Tz__Jiminy__AreaWorld2JmWorld(u32) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void Tz__JmInfo__Init(void*) asm("Tz__JmInfo__Init");
@@ -1541,7 +1541,7 @@ void func_00273fa0(void) {
     D_0035f224 = new (LoadDataGetSystem()) T32[2];
     D_0035f1fc[0] = -1;
     D_0035f228 = -1;
-    if (isMonochrome()) D_0035f228 = func_0013aa38(0);
+    if (isMonochrome()) D_0035f228 = dk__Monochrome__setType(0);
     D_0035f3d4 = 30045;
     sel = func_002535c0();
     if (sel < 0) sel = 0;

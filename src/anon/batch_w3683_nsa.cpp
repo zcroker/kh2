@@ -28,24 +28,24 @@ struct W1649Mgr {
     void* pending0;         // 21360
     void* pending1;         // 21364
 };
-s32 func_00106a08(void);
-void* func_00106a60(s32);
+s32 kn__getCameraIndex(void);
+void* kn__getCamera(s32);
 void kn__Camera__getPosition(void*, W1649Pos*);
-void func_00148598(W1649Mgr*, void*);
+void dk__OctDrawFile__drawSkyObject(W1649Mgr*, void*);
 void func_001b81e8(void);
 void func_001b8218(void);
 void func_00148a30(W1649Mgr*);
 void func_00148ac0(W1649Mgr*);
 void dk__OctDrawFile__calcCameraRelative(W1649Mgr*, W1649Ob*);
-f32 func_00148890(W1649Mgr*, W1649Ob*, W1649Pos*);
-void func_001472b8(void*, void*, s32, s32);
+f32 dk__OctDrawFile__calcObjZ(W1649Mgr*, W1649Ob*, W1649Pos*);
+void dk__OctDrawFile__quickSort(void*, void*, s32, s32);
 void func_00148e40(W1649Mgr*, W1649Ob*, W1649Ob** out, s32* n);
 void func_00148ef0(W1649Mgr*, W1649Ob**, s32);
 s32 func_00147a68(W1649Mgr*, s32*, s32*);
 void func_00147aa8(W1649Mgr*, W1649Ob*, f32);
 void W1649_effCreate(void*) asm("_ZN3ryj6EFFECT6CreateEPN2dk10UserEffectE");
 
-// Scratchpad sort arrays (see func_001472b8): keys are floats, the carried values are entry pointers.
+// Scratchpad sort arrays (see dk__OctDrawFile__quickSort): keys are floats, the carried values are entry pointers.
 union W1649FI { f32 f; W1649Ent* e; };
 #define W1649_KEYS ((W1649FI*)0x70000000)
 #define W1649_DIST ((f32*)0x70000800)

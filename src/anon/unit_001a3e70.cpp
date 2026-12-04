@@ -105,8 +105,8 @@ s32 func_0019f550(u8*, u32) asm("func_0019f550");
 u8* func_0016bc98(u8*, s32, u8*) asm("func_0016bc98");
 void func_0018f028(Atk*) asm("_ZN2YS6ATTACK7destroyEv");
 void YS__COLLISION__set(Col*, u8*, u8*) asm("YS__COLLISION__set");
-s32 func_0018eaf8(void*, Work*) asm("func_0018eaf8");
-void func_0018dc28(Atk*, Vec*, Vec*) asm("func_0018dc28");
+s32 YS__ATTACK_WORK_MANAGER__add(void*, Work*) asm("YS__ATTACK_WORK_MANAGER__add");
+void YS__ATTACK__check_bg_hit(Atk*, Vec*, Vec*) asm("YS__ATTACK__check_bg_hit");
 static inline Vec Sub(const Vec& a, const Vec& b) {
     Vec r;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder"
@@ -148,17 +148,17 @@ void func_001a40d0(Atk* self, void* mgr) {
         if (e[0] != self->id) continue;
         Col* c = &work.col;
         YS__COLLISION__set(c, self->obj, e);
-        func_0018eaf8(mgr, &work);
+        YS__ATTACK_WORK_MANAGER__add(mgr, &work);
         p = work.col.pos;
         if (self->count < 32) {
             if (self->flags & 4) {
-                if (self->count == 0) func_0018dc28(self, &self->pts[0], &work.col.pos);
+                if (self->count == 0) YS__ATTACK__check_bg_hit(self, &self->pts[0], &work.col.pos);
                 d = Sub(self->pts[self->count], p);
                 f32 len = Norm(&d);
                 Scale(&d, work.col.a);
                 while (c->a * 1.5f < len) {
                     Add(&work.col.pos, &d);
-                    if (!func_0018eaf8(mgr, &work)) break;
+                    if (!YS__ATTACK_WORK_MANAGER__add(mgr, &work)) break;
                     len -= c->a;
                 }
             }
@@ -174,12 +174,12 @@ void func_001a40d0(Atk* self, void* mgr) {
 // 001a4388 (from anon/batch_w58.cpp)
 namespace n001a4388 {
 struct VObj { void** vt; };
-void* func_00186078(void*) asm("func_00186078");
+void* YS__BTLOBJ__Each(void*) asm("YS__BTLOBJ__Each");
 u8* func_0016bba8(void*, s32, u8*) asm("_ZN2YS3OBJ14each_collisionEiPKNS_14COLLISION_ELEME");
 void YS__ATTACK_OBJ__Exec(void) asm("YS__ATTACK_OBJ__Exec");
 void YS__ATTACK_OBJ__Exec(void) {
     VObj* o = 0;
-    while ((o = (VObj*)func_00186078(o)) != 0) {
+    while ((o = (VObj*)YS__BTLOBJ__Each(o)) != 0) {
         if (*(u32*)((u8*)o + 268) & 0x100000) continue;
         u8* e = 0;
         while ((e = func_0016bba8(o, 13, e)) != 0)
@@ -314,8 +314,8 @@ void func_001a48c0(W1686Magic*, W1686Vec*) asm("func_001a48c0");
 void func_0018f028(W1686Magic*) asm("_ZN2YS6ATTACK7destroyEv");
 f32 sinf(f32) asm("sinf");
 void func_0018a958(W1686Col*, s32, f32, f32) asm("_ZN2YS9COLLISION4makeEiff");
-s32 func_0018eaf8(void*, W1686Work*) asm("func_0018eaf8");
-void func_0018dc28(W1686Magic*, W1686Vec*, W1686Vec*) asm("func_0018dc28");
+s32 YS__ATTACK_WORK_MANAGER__add(void*, W1686Work*) asm("YS__ATTACK_WORK_MANAGER__add");
+void YS__ATTACK__check_bg_hit(W1686Magic*, W1686Vec*, W1686Vec*) asm("YS__ATTACK__check_bg_hit");
 extern u32 D_0034f240 asm("D_0034f240");
 extern f32 D_00349e10 asm("D_00349e10");
 static inline W1686Vec w1686_lerp(const W1686Vec& a, const W1686Vec& b, f32 t) {
@@ -383,11 +383,11 @@ void YS__ATTACK_MAGIC__make_work(W1686Magic* self, void* mgr) {
         do {
             func_0018a958(&work.col, mode, size.x, size.y);
             work.col.pos = pos;
-            if (!func_0018eaf8(mgr, &work)) break;
+            if (!YS__ATTACK_WORK_MANAGER__add(mgr, &work)) break;
             w1686_add(&pos, &dir);
             len -= step;
         } while (step * 0.5f < len);
-        if (self->is_track()) func_0018dc28(self, &self->line_end, &self->pos);
+        if (self->is_track()) YS__ATTACK__check_bg_hit(self, &self->line_end, &self->pos);
     }
 }
 }  // namespace n001a45b8
@@ -549,7 +549,7 @@ s32 YS__OBJ__is_exist(s32) asm("_Z17YS__OBJ__is_existjjjj");
 V58e YS__OBJ__get_target_pos(s32) asm("_Z23YS__OBJ__get_target_posjjjj");
 V58e YS__OBJ__get_dir(S58e*) asm("YS__OBJ__get_dir");
 s32 func_00190140(void*) asm("_ZNK2YS6TARGET8is_existEv");
-V58e func_00190388(void*) asm("func_00190388");
+V58e YS__TARGET__get_pos(void*) asm("YS__TARGET__get_pos");
 V58e* func_001a4b78(V58e* r, O58e* o) asm("func_001a4b78");
 V58e* func_001a4b78(V58e* r, O58e* o) {
     V58e d;
@@ -560,7 +560,7 @@ V58e* func_001a4b78(V58e* r, O58e* o) {
         *r = YS__OBJ__get_dir(o->x84);
     }
     if (func_00190140(o->x84->x9f4)) {
-        d = func_00190388(o->x84->x9f4) - o->xe0;
+        d = YS__TARGET__get_pos(o->x84->x9f4) - o->xe0;
         d.normalize();
         *r = *r + d;
         r->normalize();

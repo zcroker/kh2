@@ -59,7 +59,7 @@ typedef void (*VFn)(void*);
 extern "C" {
 
 void YS__OBJ__prepare_jump(void*, Vec4);
-void func_0017f488(void*, s32, f32, f32);
+void YS__MOTION__start_2(void*, s32, f32, f32);
 
 static inline bool stateIsOne(u8* c) { return *(s32*)(c + 4) == 1; }
 
@@ -86,11 +86,11 @@ extern u32 D_00347d20;
 
 s32 dk__ObjOcc__intersectLine(s32, s32, s32*, s32, s32, s32, s32*, s32, s32);
 void func_00141c18(u32, s32, s32, s32, s32);
-s32 func_00141ff0(u32, s32, s32, s32*, s32);
+s32 dk__OctCollFile__intersectLine(u32, s32, s32, s32*, s32);
 extern u32 D_00348804;
 
 // 00143c68
-s32 func_00143c68(s32 a, s32 b);  // 0x00143c68: definition moved into src/anon/unit_00142c90.cpp
+s32 dk__Octree__intersectLineIk(s32 a, s32 b);  // 0x00143c68: definition moved into src/anon/unit_00142c90.cpp
 
 struct Sphere { Vec4 c; f32 r; };
 struct PointList { Vec4* v[4]; s32 n; };
@@ -188,7 +188,7 @@ extern void* D_0034a428;
 }
 #define RELEASE_GLOBAL(g) if (g) { (*(VFn*)(*(u8**)g + 16))(g); g = 0; }
 // 0014f428: release four global objects
-void func_0014f428(void*);  // 0x0014f428: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__INFORMATION__exit(void*);  // 0x0014f428: definition moved into src/anon/unit_0014ecb8.cpp
 
 // 00281c50: Tz CmItem LeavePopup
 extern "C" {
@@ -270,7 +270,7 @@ void func_00105110(u8*);
 void func_0031f590(u8* o);  // 0x0031f590: definition moved into src/anon/unit_0031f2f8.cpp
 
 void func_002d0718(void*);
-void func_0011b6a8(Mtx*);
+void fmatrix_set_identity(Mtx*);
 void func_0011b720(Mtx*, f32);
 void dk__Aabbox__mulMatrix(void*, Mtx*);
 s32 func_002cec08(void*, void*);
@@ -323,7 +323,7 @@ void YS__COLLISION__set(u8*, void*, void*);
 // 002e9248: collect the list entries into 32-byte records
 // 002e9248: moved to src/sugi/flare.cpp
 
-Vec4 func_0017c030(u8*, s32*, u8);
+Vec4 YS__ACTION_IDLE__Jump(u8*, s32*, u8);
 
 // 001c96c8
 void YS__ACTION_LKDASH__party_jump(void* a, u8* o, u8 f);  // 0x001c96c8: definition moved into src/anon/unit_001c91c8.cpp
@@ -332,8 +332,8 @@ s32 sa__EVENT__checkStart(s16);
 void func_0014a768(u8);
 void func_0014a788(u16, u16);
 f32 func_00227c78(u8*);
-void func_0014a7b8(s16, f32);
-void func_0014a7e8(s32);
+void dk__Blur__setBlurRot(s16, f32);
+void dk__Blur__setBlurType(s32);
 void func_0014a7f8(s32);
 
 // 0022cd48

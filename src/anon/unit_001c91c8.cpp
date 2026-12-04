@@ -5,7 +5,7 @@
 
 // ---- 001c91c8 from src/anon/batch_w87.cpp
 namespace n001c91c8 {
-void func_0017f488(void*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, s32, f32, f32) asm("func_0017f5e0");
 extern u8* D_00352130 asm("D_00352130");
 struct Elem64 { u8 p8[8]; void* h; u8 d[52]; ~Elem64() {} } __attribute__((aligned(16)));
@@ -18,7 +18,7 @@ void YS__ACTION_LKDASH__start(void* unused, u8* p) {
     if (dst != tmp)
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(dst), "r"(tmp) : "$8", "memory");
     *(u32*)(p + 268) = (*(u32*)(p + 268) | 0x10) & ~0x20;
-    func_0017f488(p + 320, 202, 0.0f, 0.0f);
+    YS__MOTION__start_2(p + 320, 202, 0.0f, 0.0f);
     func_0017f5e0(p + 320, 201, 0, 0.0f, 0.0f);
     *(f32*)(p + 240) = *(f32*)(D_00352130 + 192);
 }
@@ -165,7 +165,7 @@ struct V9608 {
 } __attribute__((aligned(16)));
 void YS__OBJ__prepare_jump(u8*, V9608) asm("YS__OBJ__prepare_jump");
 void func_0016bd60(u8*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_001c9608(void* self, u8* o) asm("func_001c9608");
 void func_001c9608(void* self, u8* o) {
     V9608 v;
@@ -174,7 +174,7 @@ void func_001c9608(void* self, u8* o) {
     v.w = v.normalize();
     YS__OBJ__prepare_jump(o, v);
     func_0016bd60(o, 26);
-    func_0017f488(o + 320, 4, 8.0f, 0.0f);
+    YS__MOTION__start_2(o + 320, 4, 8.0f, 0.0f);
     *(u32*)(o + 264) |= 0x4000000;
 }
 }  // namespace n001c9608
@@ -204,13 +204,13 @@ struct Mtx {
     }
 } __attribute__((aligned(16)));
 void YS__OBJ__prepare_jump(void*, Vec4) asm("YS__OBJ__prepare_jump");
-void func_0017f488(void*, s32, f32, f32) asm("func_0017f488");
-Vec4 func_0017c030(u8*, s32*, u8) asm("func_0017c030");
+void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
+Vec4 YS__ACTION_IDLE__Jump(u8*, s32*, u8) asm("YS__ACTION_IDLE__Jump");
 void YS__ACTION_LKDASH__party_jump(void* a, u8* o, u8 f) asm("YS__ACTION_LKDASH__party_jump");
 void YS__ACTION_LKDASH__party_jump(void* a, u8* o, u8 f)
 {
     s32 x;
-    Vec4 v = func_0017c030(o, &x, f);
+    Vec4 v = YS__ACTION_IDLE__Jump(o, &x, f);
     if (*(u32*)(o + 268) & 0x10) {
         v.w = *(f32*)(*(u8**)(o + 300) + 36);
         YS__OBJ__prepare_jump(o, v);
@@ -218,7 +218,7 @@ void YS__ACTION_LKDASH__party_jump(void* a, u8* o, u8 f)
     } else {
         YS__OBJ__prepare_jump(o, v);
     }
-    func_0017f488(o + 320, x, 0.0f, 0.0f);
+    YS__MOTION__start_2(o + 320, x, 0.0f, 0.0f);
     *(s32*)(o + 256) = 4;
     *(s32*)(o + 260) = 5;
 }

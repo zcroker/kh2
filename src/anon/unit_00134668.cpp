@@ -369,7 +369,7 @@ struct AXIS : V {
 };
 
 extern "C" {
-void func_0011b6a8(M* m);
+void fmatrix_set_identity(M* m);
 static inline s32 shadowSize(s32 mode) {
     switch (mode) {
     case 0: return 64;
@@ -387,7 +387,7 @@ void gm__CONVERT__CreateModel(V* pos, V* pts, M* view, M* tex, s32 mode) {
     for (s32 i = 1; i < 8; i++) c += pts[i];
     c *= 0.125f;
     M m;
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     m.r[2] = c - *pos;
     f32 dist = m.r[2].normalize();
     f32 best = m.r[2].dot(axes[0]);
@@ -416,7 +416,7 @@ void gm__CONVERT__CreateModel(V* pos, V* pts, M* view, M* tex, s32 mode) {
         if (my < y) my = y;
     }
     M p;
-    func_0011b6a8(&p);
+    fmatrix_set_identity(&p);
     p.r[0].x = dist;
     p.r[1].y = dist;
     p.r[2].z = 0.0f;
@@ -432,7 +432,7 @@ void gm__CONVERT__CreateModel(V* pos, V* pts, M* view, M* tex, s32 mode) {
     f32 w2 = w - 2.0f;
     f32 h2 = h - 2.0f;
     M s;
-    func_0011b6a8(&s);
+    fmatrix_set_identity(&s);
     s.r[0].x = w2 / sx;
     s.r[1].y = h2 / sy;
     s.r[2].z = farz * 16769999.0f / (farz - nearz);
@@ -440,7 +440,7 @@ void gm__CONVERT__CreateModel(V* pos, V* pts, M* view, M* tex, s32 mode) {
     s.r[3].y = 2048.0f;
     s.r[3].z = (farz + -16770000.0f) / (farz - nearz);
     *view = s * p * m;
-    func_0011b6a8(&s);
+    fmatrix_set_identity(&s);
     s.r[0].x = w2 / (sx * w);
     s.r[1].y = h2 / (sy * h);
     s.r[2].z = farz * 16769999.0f / (farz - nearz);

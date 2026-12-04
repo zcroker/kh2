@@ -99,7 +99,7 @@ inline V M::operator*(const V& v) const {
 }
 extern "C" {
 
-void func_0011b6a8(M* m);
+void fmatrix_set_identity(M* m);
 void func_002fd188(void (*f)(void));
 void func_00135750(void);
 extern s8 D_003b8ae0;

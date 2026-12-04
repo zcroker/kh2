@@ -46,7 +46,7 @@ void func_0014b1e0(W1646Spr*, s16, s16);
 void func_0014b208(W1646Spr*, u16, u16);
 void func_0014b220(W1646Spr*, u8, u8, u8, u8);
 void func_0014b628(W1646Spr*, u64);
-void func_0014b698(W1646Spr*);
+void dk__Rect__drawPacket(W1646Spr*);
 void func_0014bb30(W1646Spr*);
 void func_0015bab8(W1646Map*);
 u64 func_00166148(void*, s32, s32);
@@ -54,7 +54,7 @@ W1646Vec YS__OBJ__get_dir(void*);
 void* func_0016b0d0(void);
 W1646Vec* YS__OBJ__get_pos(void*);
 s32 func_00191c88(void);
-s32 func_001949d0(void);
+s32 YS__AREAINFO__IsShowNavimap(void);
 s32 func_00242ae8(void);
 f32 func_002f8ad0(f32, f32);
 

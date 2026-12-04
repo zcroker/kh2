@@ -2,7 +2,7 @@
 
 extern "C" {
 void YS__OBJ__is_exist(u32);
-u32 func_0016bc20(u32, u32, u32);
+u32 YS__OBJ__search_collision(u32, u32, u32);
 void YS__COLLISION__set(void*, void*, u32);
 void YS__TARGET__make_collision(void*, void*);
 void func_002ff2e8(void*, void*);

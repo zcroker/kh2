@@ -1934,7 +1934,7 @@ void func_0031daf0(u32 self) {
     s32 s17 = 3;
     s32 s19 = -1;
 
-    func_0014ba90(s18);
+    dk__RectScis__RectScis(s18);
     func_0013ee88(s18 + 336);
     func_0014b668(s18 + 624);
 
@@ -2288,7 +2288,7 @@ namespace n0031e158 {
 
 void func_00108698(void*) asm("func_00108698");
 void func_00144450(void*) asm("func_00144450");
-void func_0011b6a8(void*) asm("func_0011b6a8");
+void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
 /*TARGET 0031e158*/
 void func_0031e158(u32* a) asm("func_0031e158");
 void func_0031e158(u32* a) {  // obj_init_large
@@ -2317,8 +2317,8 @@ void func_0031e158(u32* a) {  // obj_init_large
     *(u32*)(s + 288) = 0;
     s[271] = 0;
     s[270] = 0;
-    func_0011b6a8(s + 64);
-    func_0011b6a8(s + 128);
+    fmatrix_set_identity(s + 64);
+    fmatrix_set_identity(s + 128);
     *(u32*)(s + 248) = 2060;
 }
 }  // namespace n0031e158

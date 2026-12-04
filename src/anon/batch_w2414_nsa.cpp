@@ -8,12 +8,12 @@ struct W1621Ent { u16 a; u16 kind; };
 typedef s32 (*W1621Fn)(...);
 typedef void (*W1621VFn)(...);
 struct W1621Obj { W1621Fn* vt; };
-s32 func_00176868(u8*, W1621Msg*);
+s32 YS__PARTY__check_blow_recov(u8*, W1621Msg*);
 void YS__PARTY__exec_item(u8*, W1621Ent*, W1621Rec20*, s32);
 u8* p175c88_get_ability(u8*) asm("_ZN2YS5PARTY11get_abilityEv");
 s32 func_00177ab8(u8*, u8);
-void func_00178a50(u8*, W1621Ent*);
-void func_0017a590(u8*, u16);
+void YS__PLAYER__exec_command_camera(u8*, W1621Ent*);
+void YS__PLAYER__cast_magic(u8*, u16);
 W1621Ent* p175c88_lookup(u16) asm("_Z21YS__COMMAND_ELEM__Getjjjj");
 
 static inline u32 W1621A(u8* p) { return *(u32*)(p + 0x160) & 4; }
@@ -102,7 +102,7 @@ struct Hit165ad8 {
 };
 void func_0031b9e0(Hit165ad8*);
 Ent165ad8* func_00165ef0(Ent165ad8*);
-s32 func_00142b70(void*);
+s32 dk__OctCollFile__isSmallMatrix(void*);
 s32 func_001424c0(void*, Hit165ad8*);
 s32 dk__ObjOcc__collisionDown(Hit165ad8* h, f32* minDist);  // 0x00165ad8: definition moved into src/anon/unit_001656b8.cpp
 }

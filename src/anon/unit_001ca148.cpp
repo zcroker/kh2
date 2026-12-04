@@ -130,10 +130,10 @@ struct QV_w1568_ca {
 } __attribute__((aligned(16)));
 struct E_w1568_ca { u8 pad[0x1c]; s32 x1c; u8 pad2[8]; f32 x28; u8 pad3[0x2d4]; u8 x300[0x288]; u32 flags; u8 pad4[0x314]; QV_w1568_ca vel; };
 void YS__OBJ__get_dir(QV_w1568_ca*, E_w1568_ca*) asm("YS__OBJ__get_dir");
-s32 func_0018ee60(s32, s32, E_w1568_ca*, QV_w1568_ca*, s32) asm("func_0018ee60");
+s32 YS__ATTACK__Strike(s32, s32, E_w1568_ca*, QV_w1568_ca*, s32) asm("YS__ATTACK__Strike");
 void func_001880b0(void*, const char*) asm("func_001880b0");
 s32 func_001ca498(E_w1568_ca*) asm("func_001ca498");
-s32 func_00186d18(E_w1568_ca*) asm("func_00186d18");
+s32 YS__BTLOBJ__is_reflect_motion(E_w1568_ca*) asm("YS__BTLOBJ__is_reflect_motion");
 void func_00187818(E_w1568_ca*) asm("func_00187818");
 void YS__ACTION_LIGHTCYCLE__CheckCrash(E_w1568_ca* e) asm("YS__ACTION_LIGHTCYCLE__CheckCrash");
 void YS__ACTION_LIGHTCYCLE__CheckCrash(E_w1568_ca* e)
@@ -148,13 +148,13 @@ void YS__ACTION_LIGHTCYCLE__CheckCrash(E_w1568_ca* e)
         if (e->flags & 0x80) {
             QV_w1568_ca t;
             YS__OBJ__get_dir(&t, e);
-            func_0018ee60(0, 992, e, &t, 1);
+            YS__ATTACK__Strike(0, 992, e, &t, 1);
         } else {
             func_001880b0(e->x300, "dead_crash");
         }
-    } else if (func_001ca498(e) || func_00186d18(e)) {
+    } else if (func_001ca498(e) || YS__BTLOBJ__is_reflect_motion(e)) {
         if (e->flags & 0x80) {
-            if (func_0018ee60(0, 993, e, &v, 1)) e->x28 *= 0.5f;
+            if (YS__ATTACK__Strike(0, 993, e, &v, 1)) e->x28 *= 0.5f;
         } else {
             func_00187818(e);
         }

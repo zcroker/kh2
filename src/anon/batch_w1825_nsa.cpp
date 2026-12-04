@@ -82,7 +82,7 @@ struct W1825Oth { u8 pad0[16]; W1825Obj* owner; u8 pad1[37 - 20]; u8 b37; u8 b38
 extern "C" {
 s32 func_0018cae0(W1825Oth*);
 // 00186ec0: moved to src/anon/unit_00185d10.cpp
-s32 func_00186ec0(W1825Obj* o, W1825Oth* p);
+s32 YS__BTLOBJ___OVR_is_withstand(W1825Obj* o, W1825Oth* p);
 }
 
 // 001cd690
@@ -129,7 +129,7 @@ struct W1825Tgt { W1825Act* owner; };
 extern "C" {
 s32 YS__BTLOBJ___turn_to_target_range(W1825Act*, W1825Tgt*, f32);
 s32 func_00190180(W1825Tgt*);
-W1825V func_00190388(W1825Tgt*);
+W1825V YS__TARGET__get_pos(W1825Tgt*);
 W1825V* YS__OBJ__get_pos(W1825Act*);
 void YS__OBJ__set_wish_dir(W1825Act*, W1825V);
 s32 YS__BTLOBJ___turn_to_target(W1825Act* o, W1825Tgt* t, f32 r) asm("_Z27YS__BTLOBJ___turn_to_targetjjjj");

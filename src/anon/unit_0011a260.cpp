@@ -19,11 +19,11 @@ namespace n0011a260 {
 extern u8 D_00340000 asm("D_00340000");
 extern u8 D_003477d8 asm("D_003477d8");
 extern u8 D_00347808 asm("D_00347808");
-void func_00113628(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00113628jjjjjjjj");
+void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 u32 func_0011a260(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0011a260");
 u32 func_0011a260(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r16 = a0;
-    u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00113628)(a0, a1, a2, a3, a4, a5, a6, a7);
+    u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 r15 = (u32)&D_003477d8;
     u32 r14 = (u32)&D_00340000;
     *(volatile u32*)(r16 + 16) = r15;
@@ -39,11 +39,11 @@ namespace n0011a2a8 {
 extern u8 D_00340000 asm("D_00340000");
 extern u8 D_003477d8 asm("D_003477d8");
 extern u8 D_00347808 asm("D_00347808");
-void func_00113628(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00113628jjjjjjjj");
+void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 u32 func_0011a2a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0011a2a8jjjjjjjj");
 u32 func_0011a2a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r16 = a0;
-    u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00113628)(a0, a1, a2, a3, a4, a5, a6, a7);
+    u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 r15 = (u32)&D_003477d8;
     u32 r14 = (u32)&D_00340000;
     *(volatile u32*)(r16 + 16) = r15;
@@ -56,14 +56,14 @@ u32 func_0011a2a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // ---- 0011a2f0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n0011a2f0 {
-u32 func_00113668(u32, u32, u32, u32) asm("_Z13func_00113668jjjj");
+u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 D_00347808 asm("D_00347808");
 u32 func_0011a2f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0011a2f0jjjj");
 u32 func_0011a2f0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00347808;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_00113668)(u32, u32, u32, u32) = func_00113668;
+    u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
 }
@@ -71,14 +71,14 @@ u32 func_0011a2f0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0011a318 from src/anon/tiny_auto80_fptr4.cpp
 namespace n0011a318 {
-u32 func_00113668(u32, u32, u32, u32) asm("_Z13func_00113668jjjj");
+u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 D_00347808 asm("D_00347808");
 u32 func_0011a318(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0011a318jjjj");
 u32 func_0011a318(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00347808;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_00113668)(u32, u32, u32, u32) = func_00113668;
+    u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
 }
@@ -86,13 +86,13 @@ u32 func_0011a318(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0011a340 from src/anon/batch_w23.cpp
 namespace n0011a340 {
-void func_00113668(void*) asm("func_00113668");
+void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
 extern u32 D_00347808 asm("D_00347808");
 void func_0011a340(void** p) asm("func_0011a340");
 void func_0011a340(void** p) {
     *p = &D_00347808;
-    func_00113668(p);
+    kn__FriendPersonality__dtor_base(p);
     func_00105110(p);
 }
 }  // namespace n0011a340
@@ -121,10 +121,10 @@ u32 func_0011a378(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) {
 
 // ---- 0011a3e0 gap: vtable slot (0x347838)
 namespace n0011a3e0 {
-u32 func_0016ac38(u32, u32, u32, u32, u32) asm("func_0016ac38");
+u32 YS__OBJ__start_pax(u32, u32, u32, u32, u32) asm("YS__OBJ__start_pax");
 u32 func_0011a3e0(u32* a0) asm("func_0011a3e0");
 u32 func_0011a3e0(u32* a0) {
-    return func_0016ac38(a0[1], 10, 1, 0, 0);
+    return YS__OBJ__start_pax(a0[1], 10, 1, 0, 0);
 }
 }  // namespace n0011a3e0
 
@@ -156,13 +156,13 @@ void Peterpan_acceptNotifyPlayerTarget(void* s) {
 
 // ---- 0011a460 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n0011a460 {
-u32 func_00113628(u32, u32, u32, u32) asm("_Z13func_00113628jjjj");
+u32 kn__FriendPersonality__FriendPersonality_base(u32, u32, u32, u32) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjj");
 extern u8 D_00347848 asm("D_00347848");
 u32 func_0011a460(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0011a460jjjj");
 u32 func_0011a460(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_00113628(r4, r5, r6, r7);
+    r2 = kn__FriendPersonality__FriendPersonality_base(r4, r5, r6, r7);
     r15 = (u32)&D_00347848;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
@@ -171,13 +171,13 @@ u32 func_0011a460(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0011a490 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n0011a490 {
-u32 func_00113628(u32, u32, u32, u32) asm("_Z13func_00113628jjjj");
+u32 kn__FriendPersonality__FriendPersonality_base(u32, u32, u32, u32) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjj");
 extern u8 D_00347848 asm("D_00347848");
 u32 func_0011a490(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0011a490jjjj");
 u32 func_0011a490(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_00113628(r4, r5, r6, r7);
+    r2 = kn__FriendPersonality__FriendPersonality_base(r4, r5, r6, r7);
     r15 = (u32)&D_00347848;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
@@ -186,14 +186,14 @@ u32 func_0011a490(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0011a4c0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n0011a4c0 {
-u32 func_00113668(u32, u32, u32, u32) asm("_Z13func_00113668jjjj");
+u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 D_00347848 asm("D_00347848");
 u32 func_0011a4c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0011a4c0jjjj");
 u32 func_0011a4c0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00347848;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_00113668)(u32, u32, u32, u32) = func_00113668;
+    u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
 }
@@ -201,14 +201,14 @@ u32 func_0011a4c0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0011a4e8 from src/anon/tiny_auto80_fptr4.cpp
 namespace n0011a4e8 {
-u32 func_00113668(u32, u32, u32, u32) asm("_Z13func_00113668jjjj");
+u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 D_00347848 asm("D_00347848");
 u32 func_0011a4e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0011a4e8jjjj");
 u32 func_0011a4e8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00347848;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_00113668)(u32, u32, u32, u32) = func_00113668;
+    u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
 }
@@ -216,13 +216,13 @@ u32 func_0011a4e8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0011a510 from src/anon/batch_w11.cpp
 namespace n0011a510 {
-void func_00113668(void*) asm("func_00113668");
+void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
 extern u32 D_00347848 asm("D_00347848");
 void func_0011a510(void** p) asm("func_0011a510");
 void func_0011a510(void** p) {
     *p = &D_00347848;
-    func_00113668(p);
+    kn__FriendPersonality__dtor_base(p);
     func_00105110(p);
 }
 }  // namespace n0011a510
@@ -253,7 +253,7 @@ struct Self { u8 p0[2548]; Tgt tgt; u8 pa08[344]; Owner* owner; };
 void func_0011b038(Owner*) asm("func_0011b038");
 void func_001112a8(Self*) asm("func_001112a8");
 s32 func_00190140(Tgt*) asm("func_00190140");
-V func_00190388(Tgt*) asm("func_00190388");
+V YS__TARGET__get_pos(Tgt*) asm("YS__TARGET__get_pos");
 V* YS__OBJ__get_pos(Self*) asm("YS__OBJ__get_pos");
 V YS__OBJ__get_dir(Self*) asm("YS__OBJ__get_dir");
 
@@ -271,7 +271,7 @@ void func_0011a548(Self* self) {
     }
     func_001112a8(self);
     if (valid(t)) {
-        self->owner->pos = func_00190388(t);
+        self->owner->pos = YS__TARGET__get_pos(t);
     } else {
         self->owner->pos = *YS__OBJ__get_pos(self) + YS__OBJ__get_dir(self) * 200.0f;
     }

@@ -2261,3 +2261,822 @@ addr	name	source	confidence	reason
 002f65a8	sceVibSetActParam	opus-helper	sure	libvib: builds the actuator parameter packet
 002f6698	sceCdCallback	opus-helper	sure	libcdvd: installs the end-of-command callback, returns the old one
 002f7be8	sceCdRead	opus-helper	sure	libcdvd: read lsn, sectors, buffer, mode
+0011b6a8	fmatrix_set_identity	opus-helper	sure	used by every caller to initialise a matrix before filling it (callers alias it MtxUnit/identity)
+0011b558	fmatrix_from_axis_angle	opus-helper	sure	builds rotation matrix from normalized axis xyz and angle w (sin/cos Rodrigues terms)
+0011b8d0	fmatrix_rotate_axis_angle	opus-helper	sure	builds axis-angle rotation matrix and multiplies it into m, returns m
+0011b868	fmatrix_rotate_xyz_wrapped	opus-helper	likely	wraps three angles to [-pi,pi] then sceVu0RotMatrix
+0011c050	angle_wrap_pi	opus-helper	sure	adds/subtracts 2pi until angle is within [-pi,pi]
+00127de8	angle_wrap_pi_2	opus-helper	sure	second copy: adds/subtracts 2pi until angle is within [-pi,pi]
+0011bac8	fmatrix_to_euler_nearest	opus-helper	likely	matrix to euler angles (atan2/asin), picks the solution closest to prev and accumulates
+0011bd70	kn__FMatrix__determinant33	opus-helper	likely	E3 kn::FMatrix::determinant33; 3x3 determinant by cofactor expansion
+0011bdc0	kn__FMatrix__cofactor	opus-helper	likely	E3 kn::FMatrix::cofactor(int,int); 3x3 minor of 4x4 skipping row/col, calls determinant33
+0011be50	kn__FMatrix__inverse44	opus-helper	likely	E3 kn::FMatrix::inverse44; adjugate from cofactor, divides by determinant
+0011c138	kn__IKAdjust__ctor	opus-helper	likely	E3 kn::IKAdjust::IKAdjust(); zeroes the 32-byte object
+0011c148	kn__IKAdjust__set	opus-helper	likely	E3 kn::IKAdjust::set(Model*,uint,bool,bool,float); args match, called by YS::MOTION::make_ik_adjust
+0011c210	kn__IKAdjust__terminate	opus-helper	likely	E3 kn::IKAdjust::terminate; sets bit 53 tested by is_terminator
+0011c228	kn__IKAdjust__getBone	opus-helper	likely	E3 kn::IKAdjust::getBone (med), 8-byte accessor between terminate and is_terminator
+0011c230	kn__IKAdjust__is_terminator	opus-helper	sure	E3 kn::IKAdjust::is_terminator; returns bit 53 set by terminate
+0011c798	kn__ModelObj__setDisplayFlag	opus-helper	likely	E3 med; forwards to model vtable slot 13 (setDisplayFlag)
+0011c7c8	kn__ModelObj__showPart	opus-helper	likely	E3 med; sibling of hidePart, model vtable slot 15 is showPart
+0011c7f8	kn__ModelObj__hidePart	opus-helper	sure	E3 med; forwards to model vtable slot 16 (hidePart), called by Tz::MenuObj::SetHidePart
+0011c828	kn__ModelObj__setStealth	opus-helper	likely	E3; sibling before resetStealth, model vtable slot 17 is setStealth
+0011c890	kn__ModelObj__resetStealth	opus-helper	sure	E3; forwards to model vtable slot 18 (resetStealth)
+0011c8f8	kn__ModelObj__draw_	opus-helper	likely	E3 kn::ModelObj::draw_; calls model vtable slot 19 (draw)
+0011ca20	kn__ModelObj__draw	opus-helper	likely	E3 kn::ModelObj::draw(camera,matrix,param,int)
+0011cd80	kn__ModelObj__drawWithDisplayFlag	opus-helper	likely	E3 ModelObj::draw overload with short* flags; calls setDisplayFlag then draw
+0011d468	kn__ModelObj__getGMatrix	opus-helper	likely	E3; copies matrix i from the object's matrix array (+44)
+0011d6c0	kn__ModelObj__getPartMatrix	opus-helper	likely	E3; calls getGMatrix then adjusts; used by YS::OBJ::get_bone_matrix
+0011dd08	kn__mergeBoundingBox	opus-helper	likely	E3 kn::mergeBoundingBox; min/max over a list of draw objects
+0011de88	kn__ModelObj__drawShadow	opus-helper	likely	E3 kn::ModelObj::drawShadow; merges bounding boxes then builds shadow
+0011e450	kn__ModelObj__addAnimation	opus-helper	likely	E3 med kn::ModelObj::addAnimation(void*)
+0011e9a8	kn__ModelObj__setAnimationSpeedRatio	opus-helper	likely	E3 rerun-high
+0011ed90	kn__ModelHRC__setHierarchy	opus-helper	likely	E3; builds child/sibling links (0xffff) for n hierarchy entries
+0011ee18	kn__Model__ctor	opus-helper	sure	stores kn::Model vtable D_00347940 and clears fields; called by every Model subclass ctor
+0011ee58	kn__Model__dtor_base	opus-helper	sure	only resets vtable to D_00347940; called by every Model subclass dtor
+0011ee78	kn__Model__dtor_delete	opus-helper	sure	E3 high ~Model; vtable slot 1, sets vtable then operator delete
+0011ee98	kn__Model__initModelObj	opus-helper	likely	E3 Model::initModelObj; pushes obj on the model's object list
+0011ef20	kn__Model__destroyModelObj	opus-helper	sure	Model vtable slot 10, overridden by kn::ModelBG::destroyModelObj
+0011ef70	kn__Model__getNextModelObj	opus-helper	likely	returns cur->next or the list head when cur is null
+0011efe8	kn__Model__clearDisplayFlag	opus-helper	likely	E3 med; masks display-flag bytes with 0xf0
+0011f120	kn__Model__pushDisplayFlag	opus-helper	likely	E3; shifts flag nibbles up by 4
+0011f1a8	kn__Model__popDisplayFlag	opus-helper	likely	E3; shifts flag nibbles down by 4
+0011f2f0	kn__modelSetup	opus-helper	likely	E3 kn::modelSetup; switch on type constructs ModelMulti/ModelBG/ModelSKL in place
+0011f3e0	kn__modelShift	opus-helper	likely	E3 kn::modelShift; relinks model objects to the new address then modelSetup
+0011f4b8	kn__ModelBG__ctor	opus-helper	sure	Model ctor then stores ModelBG vtable D_003479a8
+0011f550	kn__ModelBG__dtor_base	opus-helper	sure	sets ModelBG vtable, calls Model dtor
+0011f578	kn__ModelBG__dtor	opus-helper	sure	E3 high ~ModelBG; vtable slot 0
+0011f5a0	kn__ModelBG__dtor_delete	opus-helper	sure	E3 high ~ModelBG; vtable slot 1, operator delete
+00120648	kn__ModelSKL__ctor_base	opus-helper	sure	Model ctor then stores ModelSKL vtable D_00347a28 (first copy)
+001206e0	kn__ModelSKL__ctor	opus-helper	sure	E3 ModelSKL::ModelSKL; Model ctor then stores ModelSKL vtable
+00120778	kn__ModelSKL__dtor_base	opus-helper	sure	sets ModelSKL vtable, calls Model dtor
+001207a0	kn__ModelSKL__dtor	opus-helper	sure	ModelSKL vtable slot 0
+001207c8	kn__ModelSKL__dtor_delete	opus-helper	sure	ModelSKL vtable slot 1, operator delete
+00120800	kn__ModelSKL__getShadowData	opus-helper	likely	E3 rerun-high; returns data + offset at +12
+001208b8	kn__ModelSKL__getHrc	opus-helper	sure	ModelSKL vtable slot 8, same slot as kn::ModelMulti::getHrc
+00120a20	kn__ModelSKL__setDMATagBuffer	opus-helper	likely	E3 rerun-med
+00121218	kn__ModelSKL__setDisplayFlag	opus-helper	sure	ModelSKL vtable slot 13 (setDisplayFlag); calls clearDisplayFlag
+001219b8	kn__ModelSKL__setTexfade	opus-helper	likely	E3 sim-med; calls setTexture then GS register packet
+001231f8	kn__ModelSKL__drawOnShadow	opus-helper	sure	ModelSKL vtable slot 22, same slot as ModelMulti/ModelBG drawOnShadow
+001239d8	kn__ModelMulti__ctor_base	opus-helper	sure	Model ctor then stores ModelMulti vtable D_00347a90 (first copy)
+00123ac0	kn__ModelMulti__ctor	opus-helper	sure	Model ctor then stores ModelMulti vtable (second copy)
+00123ba8	kn__ModelMulti__dtor_base	opus-helper	sure	sets ModelMulti vtable, destroys sub models, calls Model dtor
+00123c20	kn__ModelMulti__dtor	opus-helper	sure	E3 high ~ModelMulti; vtable slot 0
+00123c98	kn__ModelMulti__dtor_delete	opus-helper	sure	E3 high ~ModelMulti; vtable slot 1, operator delete
+00124748	kn__ModelMulti__getModel	opus-helper	likely	E3; returns the n-th sub model from the offset table
+00124788	kn__ModelMulti__getGroupNumOffset	opus-helper	likely	E3; sums group counts of the sub models before getModel(n)
+00124bb8	kn__Motion__ctor	opus-helper	sure	stores kn::Motion vtable D_00347b88; called by MotionPrototype0/MotionRAW ctors
+00124c08	kn__Motion__dtor_base	opus-helper	sure	resets Motion vtable; called by all Motion subclass dtors
+00124c28	kn__Motion__dtor_delete	opus-helper	sure	Motion vtable slot 1, operator delete
+00127c70	kn__Motion__destroyMotionContext	opus-helper	likely	E3 rerun-med; frees the context buffers through the allocator
+00127cf8	kn__Motion__clearIKAdjustResult	opus-helper	likely	E3 rerun-high; walks IKAdjust array up to the terminator bit
+00127f40	kn__MotionPrototype0__ctor	opus-helper	sure	Motion ctor then stores MotionPrototype0 vtable D_00347bb0
+00127fb8	kn__MotionPrototype0__dtor_base	opus-helper	sure	sets MotionPrototype0 vtable, calls Motion dtor
+00127fe0	kn__MotionPrototype0__dtor	opus-helper	sure	MotionPrototype0 vtable slot 0
+00128008	kn__MotionPrototype0__dtor_delete	opus-helper	sure	MotionPrototype0 vtable slot 1, operator delete
+001285f8	kn__MotionPrototype0__getTimeIndex	opus-helper	likely	E3; finds the key index pair around time x
+00128750	kn__MotionPrototype0__calcFcurveValue	opus-helper	likely	E3 sim-med; called by evalExpression/getPosition/setFcurveValue
+00128e98	kn__MotionPrototype0__getCnsPos	opus-helper	likely	E3 getCnsPos(ModelObj*,int,int,FVector*,FMatrix*,FVector*); args match
+00129008	kn__MotionPrototype0__getCnsPos_2	opus-helper	likely	E3 getCnsPos(ModelObj*,MotionPrototype0RAWConstraint*,...) overload
+00130d28	kn__MotionPrototype0__calc	opus-helper	sure	MotionPrototype0 vtable slot 3 (same slot as MotionRAW::calc); clears IK result first
+001316c0	kn__MotionRAW__ctor_base	opus-helper	sure	Motion ctor then MotionRAW vtable (first copy)
+001316f0	kn__MotionRAW__ctor	opus-helper	sure	Motion ctor then MotionRAW vtable (second copy)
+00131720	kn__MotionRAW__dtor_base	opus-helper	sure	sets MotionRAW vtable D_00347bd8, calls Motion dtor
+00131748	kn__MotionRAW__dtor	opus-helper	sure	MotionRAW vtable slot 0
+00131770	kn__MotionRAW__dtor_delete	opus-helper	sure	MotionRAW vtable slot 1, operator delete
+00131810	kn__MotionRAW__calc	opus-helper	sure	MotionRAW vtable slot 3 (same slot as MotionPrototype0::calc)
+00131918	kn__MotionRAW__getPosition	opus-helper	sure	MotionRAW vtable slot 6, same slot as kn::MotionPrototype0::getPosition
+001317a8	kn__MotionRAW__getFrameIndex	opus-helper	likely	converts time to a clamped frame index (x*rate/60+0.5)
+00132068	kn__getTextureData	opus-helper	likely	E3 sim-sib-high; returns chunk or its i-th sub chunk by offset table
+001320b0	kn__Chunk__getTag	opus-helper	likely	reads unaligned u32 at +0, compared against chunk tags by searchChunkData
+001320f0	kn__Chunk__getSize	opus-helper	likely	reads unaligned u32 at +4; getNext adds it plus 8
+00132130	kn__Chunk__getNext	opus-helper	likely	E3; p + size + 8 if still a chunk
+00132170	kn__Chunk__getData	opus-helper	likely	returns chunk + 8 (past the header)
+00132180	kn__Chunk__searchChunkData	opus-helper	likely	E3; walks chunks until tag found or end tag
+00132208	kn__Chunk__isChunkData	opus-helper	likely	tests the tag against the known chunk tags ('TEXA' etc.)
+00132270	kn__AnimationWork__ctor	opus-helper	sure	stores AnimationWork vtable D_00347c00; called by TEXAnmWork/UVScrollWork ctors
+001322f0	kn__AnimationWork__dtor_base	opus-helper	sure	resets AnimationWork vtable; called by subclass dtors
+00132310	kn__AnimationWork__dtor_delete	opus-helper	sure	AnimationWork vtable slot 1, operator delete
+00132338	kn__AnimationWork__getType	opus-helper	likely	E3; returns +8, compared with 1 for TEXAnmWork
+00132370	kn__AnimationWork__setRatio	opus-helper	likely	E3; stores float at +24 (ctor sets it to 1.0)
+00132430	kn__TEXAnmWork__ctor_base	opus-helper	sure	AnimationWork ctor then TEXAnmWork vtable D_00347c30
+00132540	kn__TEXAnmWork__dtor_base	opus-helper	sure	sets TEXAnmWork vtable, calls AnimationWork dtor
+00132568	kn__TEXAnmWork__dtor	opus-helper	sure	TEXAnmWork vtable slot 0
+00132590	kn__TEXAnmWork__dtor_delete	opus-helper	sure	TEXAnmWork vtable slot 1, operator delete
+001325c8	kn__TEXAnmWork__getSequenceNo	opus-helper	likely	E3 getSequenceNo(uint mask, uint id); args match
+00132850	kn__TEXAnmWork__play	opus-helper	likely	TEXAnmWork vtable slot 5, same slot as UVScrollWork::play (E3)
+00132a70	kn__TEXAnmWork__isBusy	opus-helper	likely	E3; TEXAnmWork vtable slot 7
+00132ab0	kn__TEXAnmWork__isSameTarget	opus-helper	likely	E3; vtable slot 8, compares type and target of another AnimationWork
+00132d90	kn__TEXAnmWork__getPixelData	opus-helper	likely	E3 sim-med
+00132ec0	kn__TEXAnmWork__setDefaultSequence	opus-helper	sure	E3; only caller is kn::ModelObj::setDefaultTexanm
+00132f38	kn__TEXAnmWork__resetDefaultSequence	opus-helper	sure	E3; only caller is kn::ModelObj::resetDefaultTexanm
+00132f98	kn__TEXAnmWork__getActiveTEXAnmWork	opus-helper	likely	E3; collects AnimationWorks of type 1
+00133078	kn__TEXAnmWork__getActiveTEXAnmWork_2	opus-helper	likely	E3 overload; loops getActiveTEXAnmWork per id
+00133158	kn__UVScrollWork__ctor_base	opus-helper	sure	AnimationWork ctor then UVScrollWork vtable (first copy)
+00133198	kn__UVScrollWork__ctor	opus-helper	sure	AnimationWork ctor then UVScrollWork vtable (second copy)
+001331d8	kn__UVScrollWork__dtor_base	opus-helper	sure	sets UVScrollWork vtable D_00347c60, calls AnimationWork dtor
+00133200	kn__UVScrollWork__dtor	opus-helper	sure	UVScrollWork vtable slot 0
+00133228	kn__UVScrollWork__dtor_delete	opus-helper	sure	UVScrollWork vtable slot 1, operator delete
+001332e8	kn__UVScrollWork__play	opus-helper	likely	E3 play(float); UVScrollWork vtable slot 5
+00133718	kn__Vif1PacketBuffer__getCurrent	opus-helper	likely	E3; returns +24
+001337a0	kn__Vif1PacketBuffer__addGsDirectPacket_2	opus-helper	likely	E3 DMA_SET_TAG** overload; writes VIF DIRECT code 0x50000000
+00133b88	kn__Vif1PacketBuffer__addGsDirectPacket	opus-helper	likely	E3 rerun2-high; calls the tag overload on this+24
+001339d0	kn__Vif1PacketBuffer__addRefPacket_2	opus-helper	likely	E3 DMA_SET_TAG** overload; called by the void* overload on this+24
+00133c78	kn__Vif1PacketBuffer__addRefPacket	opus-helper	likely	E3; calls the tag overload on this+24
+00133a18	kn__Vif1PacketBuffer__openGsRegisterPacket	opus-helper	likely	E3; called by kn::Vif1::openGsRegisterPacket on the global buffer
+00133ac8	kn__Vif1PacketBuffer__setGsRegisterPacket	opus-helper	likely	called by kn::Vif1::setGsRegisterPacket on the global buffer
+00133ae8	kn__Vif1PacketBuffer__closeGsRegisterPacket	opus-helper	likely	called by kn::Vif1::closeGsRegisterPacket on the global buffer
+00133598	kn__Vif1PacketBuffer__setPacketBuffer	opus-helper	likely	called by kn::Vif1::setPacketBuffer on the global buffer
+00133630	kn__Vif1PacketBuffer__releasePacketBuffer	opus-helper	likely	clears buffer fields; called by kn::Vif1::releasePacketBuffer
+00133cf0	kn__Vif1__setPacketBuffer	opus-helper	likely	E3; forwards to the global packet buffer D_00347c88
+00133d18	kn__Vif1__releasePacketBuffer	opus-helper	likely	E3; forwards to the global packet buffer D_00347c88
+001342c8	kn__Vif1__addGsDirectPacket	opus-helper	likely	E3 sim-sib-high; forwards to the global packet buffer
+00134408	kn__Vif1__openGsRegisterPacket	opus-helper	likely	E3; forwards to the global packet buffer
+00134428	kn__Vif1__setGsRegisterPacket	opus-helper	likely	E3; forwards (u64 reg, u64 value) to the global packet buffer
+00134450	kn__Vif1__closeGsRegisterPacket	opus-helper	likely	E3 sim-sib-high; forwards bool to the global packet buffer
+001344f8	kn__Vif1__getPacketBuffer	opus-helper	likely	E3 rerun2-high; returns &D_00347c88
+001366b8	dk__BGSE__areaRead	opus-helper	likely	E3 med; reads SE info, sets reverb
+001367e0	dk__BGSE__readFileThread	opus-helper	likely	E3 med; ReadBack then TaskYield until cache flushed
+00136878	dk__BGSE__playBackGroundSe	opus-helper	likely	E3; plays the background SE from the area SE info
+00136958	dk__BGSE__getBackGroundSeBank	opus-helper	likely	E3; returns D_003b8b38
+001369b8	dk__BGSE__fieldExit	opus-helper	likely	E3 rerun-med
+00136a18	dk__BGSE__terminate	opus-helper	likely	E3 rerun-high; called by BGM::GameOver
+00136d40	dk__BGM__areaRead	opus-helper	likely	E3 med
+00136fa8	dk__BGM__areaStart	opus-helper	likely	E3 med; creates the BGM field task
+00136fd0	dk__BGM__areaInit	opus-helper	likely	E3 med
+00137058	dk__BGM__typeHold	opus-helper	likely	E3; called by areaInit next to typeChange
+00137180	dk__BGM__typeChange	opus-helper	likely	E3 sim-med; called by areaInit
+001373a0	dk__BGM__GameOver	opus-helper	sure	E3 med; only caller is YS::GAMEOVER::GAMEOVER
+001380e8	dk__TREASURE_INFO__exit	opus-helper	likely	E3 med
+00138128	dk__TREASURE_INFO__on	opus-helper	likely	E3; shows Obj2D group 13, next to TREASURE_INFO::off
+00138190	dk__TREASURE_INFO__openBoxInfo	opus-helper	likely	E3; queues (message,int) request like openPrizeInfo
+001384c0	dk__Pause__isDisable	opus-helper	likely	E3; returns D_00347e08 != 0, next to Pause::disable/enable
+001384d0	dk__Pause__pause_thread	opus-helper	likely	E3 med; started by dk::Pause::init
+00138748	dk__Sprite__initWork	opus-helper	likely	E3 med; called by dk::Sprite::create
+001387f8	dk__Sprite__initSqd	opus-helper	likely	E3; YI::SEQUENCE::Init then setNum
+001391a8	dk__Sprite3D__setPos	opus-helper	sure	E3 med; copies vector to +416, called by dk::LockOn::setPos
+001393c8	dk__Obj2D__ExecAllTaskFinalizer	opus-helper	likely	E3 med; selects manager 0
+001393e0	dk__Obj2D__ExecMenuAllTaskFinalizer	opus-helper	likely	E3 med; selects manager 1
+001393f8	dk__Obj2D__DestroyLoop	opus-helper	likely	E3; called by DestroyTask
+001394c0	dk__Obj2D__DestroyTask	opus-helper	likely	E3 med; calls DestroyLoop
+001396d0	dk__Obj2D__setPause	opus-helper	likely	sets flag 0x20; per-object step of setPauseGroup
+001396e0	dk__Obj2D__resetPause	opus-helper	likely	clears flag 0x20; per-object step of resetPauseGroup
+00139708	dk__Obj2D__setLocalPause	opus-helper	likely	E3 med; sets flag 0x100
+00139718	dk__Obj2D__resetLocalPause	opus-helper	likely	E3 med; clears flag 0x100
+00139740	dk__Obj2D__setLeaveHide	opus-helper	likely	E3 med; sets flag 0x80
+001397d8	dk__Obj2D__leaveGroup	opus-helper	likely	E3 med
+00139a38	dk__Obj2D__setPauseGroup	opus-helper	likely	E3 med; setPause on every object with the group id
+00139ab0	dk__Obj2D__resetPauseGroup	opus-helper	likely	E3 med; resetPause on every object with the group id
+00139b28	dk__Obj2D__setLocalPauseGroup	opus-helper	likely	E3; setLocalPause on every object with the key
+00139ba0	dk__Obj2D__resetLocalPauseGroup	opus-helper	likely	resetLocalPause on every object with the id (pair of setLocalPauseGroup)
+00139dc0	dk__Obj2D__selectManager	opus-helper	likely	sets the current manager to D_00347ea0 + i*112
+00139e00	dk__Obj2D__menuInit	opus-helper	likely	E3 med
+00139f38	dk__Obj2D__init	opus-helper	likely	E3 med
+0013a178	dk__Obj2D__get2DPos	opus-helper	likely	E3 med; VU0 projection of a vector to screen coords
+0013a1e8	dk__Obj2D__pushManager	opus-helper	likely	E3; saves current manager pointer
+0013a200	dk__Obj2D__popManager	opus-helper	likely	E3; restores saved manager pointer
+0013a368	dk__Field2DD__restartCommand	opus-helper	likely	E3 med
+0013a4b8	dk__Field2DD__isReadConfigCommand	opus-helper	likely	E3 med; returns D_00347ff4
+0013a6d0	dk__Field2DD__initField	opus-helper	likely	E3 med
+0013a8f8	dk__Monochrome__init	opus-helper	likely	E3 med
+0013a958	dk__Monochrome__exit	opus-helper	likely	E3 med
+0013a9e8	dk__Monochrome__setEffectCommonRead	opus-helper	likely	E3 med; stores the bool
+0013aa38	dk__Monochrome__setType	opus-helper	likely	E3 med; stores type, returns old
+0013aa78	dk__COMMAND_ONE__start	opus-helper	likely	E3 med; 7 args match
+0013b1d0	dk__COMMAND_DRAW__create	opus-helper	likely	E3 med
+0013b508	dk__COMMAND_DRAW__off	opus-helper	likely	E3 med; hides/pauses its Obj2D groups
+0013b5d0	dk__COMMAND_DRAW__open	opus-helper	likely	E3 med; 11 args match
+0013ba60	dk__COMMAND_DRAW__getTitleSeq	opus-helper	likely	E3 getTitleSeq(int,int,bool&,int,int&,int&); 7 args incl. this match
+0013bc50	dk__COMMAND_DRAW__drawCurrentIcon	opus-helper	likely	E3 med
+0013c080	dk__COMMAND_DRAW__checkOverRide	opus-helper	likely	E3; (SLOT*,int,int,bool&,int,int&,int&) args match
+0013c190	dk__COMMAND_DRAW__drawCurrent	opus-helper	likely	E3 med
+0013c738	dk__COMMAND_DRAW__is_Command_Skip	opus-helper	likely	E3 med
+0013c7d0	dk__COMMAND_DRAW__isCommandSkip	opus-helper	likely	E3 med; calls is_Command_Skip on the instance
+0013ce08	dk__COMMAND_DRAW__recom	opus-helper	likely	E3 med
+0013d3f8	dk__COMMAND_DRAW__drawBG	opus-helper	likely	E3 sim-med
+0013d550	dk__COMMAND_DRAW__setSpecialCommandImage	opus-helper	likely	E3 med
+0013d620	dk__COMMAND_DRAW__resetSpecialCommandImage	opus-helper	likely	E3 med
+0013d750	dk__COMMAND_DRAW__resetCommandImageTask	opus-helper	likely	E3 med; task body started by resetCommandImage
+0013d798	dk__COMMAND_DRAW__resetCommandImage	opus-helper	likely	E3 med; creates the resetCommandImageTask task
+0013d7c0	dk__COMMAND_DRAW__setBGskip	opus-helper	likely	sets D_003484a4 = 1, cleared by resetBGskip
+0013d7d0	dk__COMMAND_DRAW__resetBGskip	opus-helper	likely	E3 med; clears D_003484a4
+0013db60	dk__GAUGE_DRAW__off	opus-helper	likely	E3 med; hides/pauses Obj2D groups 3 and 4
+0013dad0	dk__GAUGE_DRAW__drawEnd	opus-helper	likely	E3 rerun-med; calls off
+0013dc08	dk__GAUGE__findObjIndex	opus-helper	likely	returns the slot (0..2) holding the given object, or -1
+0013ddc0	dk__GAUGE__create	opus-helper	likely	E3 med; called by YS::FRIEND initialize
+0013def8	dk__GAUGE__cure	opus-helper	likely	E3 med; called by YS::BTLOBJ add_hp
+0013e0f8	dk__CIRCLE_MASK__create	opus-helper	likely	E3 med; Obj2D::create then mask setup
+0013e808	dk__LockOn__exit	opus-helper	likely	E3 med
+0013e8a8	dk__LockOn__hide	opus-helper	likely	E3; hides Obj2D group 17, next to LockOn::show
+0013ea50	dk__Ft4Base__calcRot	opus-helper	likely	E3; (FMatrix const&,FVector const&,int&,int&) args match, called by calcXYZ
+0013edd8	dk__Ft4Base__getRot	opus-helper	likely	E3 med; between setRot and setCenterXY
+0013ee30	dk__Ft4Base__setGsTex1	opus-helper	likely	E3 med; between setGsTex0 and setGsPrim
+0013ef80	dk__JumpEffect__outIsExist	opus-helper	likely	E3 rerun-high; returns D_00348700
+0013efe8	dk__JumpEffect__outInit	opus-helper	likely	E3 med; starts outInit_task
+0013f5f0	dk__ObjCamera__setDefaultFovRoll	opus-helper	likely	E3 med
+0013f888	dk__ObjCamera__calcEyeTarget	opus-helper	likely	E3 med
+0016d340	trap_vector_add	opus-helper	sure	BD trap: vadd of two vectors into static result
+0016d3c8	trap_vector_sub	opus-helper	sure	BD trap: vsub of two vectors into static result
+0016d450	trap_vector_mul_scalar	opus-helper	likely	BD trap: vmulx vector by float arg
+0016d4d0	trap_vector_div_scalar	opus-helper	likely	BD trap: divides vector by scalar into static
+0016d5d0	trap_vector_rot_y	opus-helper	sure	BD trap: YS::MATH::VectorRotY into static result
+0016d760	trap_vector_advance	opus-helper	likely	BD trap: pos += normalize(dir)*speed*frame step
+0016d888	trap_vector_cross	opus-helper	sure	BD trap: Cross(a,b) into static result
+0016d920	trap_vector_angle	opus-helper	sure	BD trap: YS::MATH::VectorAngle(a,b)
+0016da20	trap_vector_dot_normalized	opus-helper	likely	BD trap: dot of two normalized vectors
+0016dad8	trap_vector_to_angle	opus-helper	sure	BD trap: YS::MATH::VectorToAngle into static
+0016dd28	trap_random_int	opus-helper	likely	BD trap: LCG seed*0x10dcd, result in [0,n)
+0016a420	YS__OBJ__dtor	opus-helper	sure	stores OBJ vtable 0x34d850, frees sheet/members, no delete
+0016a4e8	YS__OBJ__deleting_dtor	opus-helper	sure	same as OBJ dtor then frees this (0x105110)
+0016a158	YS__OBJ__start_vm	opus-helper	likely	VM::Start(code,self) stored at +1156, callback+call 1
+0016ac38	YS__OBJ__start_pax	opus-helper	likely	ryj::PAX::start on obj effect set, owner defaults to self
+0016ac80	YS__OBJ__start_effect_at	opus-helper	likely	OBJ::start_effect then copies position into effect
+0016b740	YS__OBJ__SearchByEntry	opus-helper	likely	OBJ::Each loop comparing entry data from GetCharaData(id)
+0016b7a0	YS__OBJ__SearchBySerial	opus-helper	sure	OBJ::Each loop comparing get_serial
+0016b800	YS__OBJ__SearchByPart	opus-helper	sure	OBJ::Each loop comparing get_part_num
+0016bc20	YS__OBJ__search_collision	opus-helper	likely	each_collision loop until element type matches id
+0016c3a8	YS__OBJ__collect_collisions18	opus-helper	likely	all objs: COLLISION::set for each type-18 element into array
+00171ea8	trap_obj_lightcycle_movement	opus-helper	likely	BD trap: YS::OBJ::get_lightcycle_movement into static vector
+00172440	trap_obj_motion_capture	opus-helper	likely	BD trap: returns YS::MOTION::capture(obj+320,...)
+00172c38	trap_obj_search_by_unit_arg	opus-helper	sure	BD trap: OBJ::Each until get_unit_arg(idx)==value
+00173ce8	trap_obj_bone_pos	opus-helper	likely	BD trap: bone matrix of obj times vector into static
+00173dc0	trap_obj_get_target_pos	opus-helper	sure	BD trap: YS::OBJ::get_target_pos into static vector
+00174858	trap_pax_start	opus-helper	likely	BD trap: ryj::PAX::start with owner obj
+0015f9c8	dk__BgObj__ctor_a	opus-helper	likely	stores BgObj vtable 0x34c750, copies pos/rot/scale; twin of 0x15fe18
+0015fe18	dk__BgObj__ctor_b	opus-helper	likely	stores BgObj vtable 0x34c750, copies pos/rot/scale; twin of 0x15f9c8
+00160388	dk__BgObj__dtor	opus-helper	likely	resets BgObj vtable 0x34c750, releases manager handle and arrays
+00160430	dk__BgObj__updateAnimation	opus-helper	likely	steps motion at +0x110 and kn::ModelObj::playAnimation by frame step
+00160b10	dk__BgObj__drawList	opus-helper	likely	walks BgObj draw list, calls vfunc 2 unless hide flag 4, clears list
+00160bd8	dk__BgObj__reapStopped	opus-helper	likely	deletes pending list (vfunc 4), moves flagged objects to pending
+00160d18	dk__BgObj__stop	opus-helper	sure	sets stop flag 1 at +384; exec task ends object when set
+00160d28	dk__BgObj__hide	opus-helper	likely	sets flag 4 at +384; drawList skips objects with flag 4
+00160d38	dk__BgObj__show	opus-helper	likely	clears flag 4 at +384 (drawList skip flag)
+00160d70	dk__BgObj__stopGroup	opus-helper	likely	stop() on every BgObj whose group (+0x1a8) matches
+00160e50	dk__BgObj__showGroup	opus-helper	likely	show() on every BgObj whose key matches
+00160fd0	dk__BgObj__showNth	opus-helper	likely	getNth(n) then show()
+00161000	dk__BgObj__hideNth	opus-helper	likely	getNth(n) then hide()
+00161030	dk__BgObj__getNth	opus-helper	likely	returns n-th BgObj with field 0x1b0 == 0
+00160ac0	dk__BgObj__startTask	opus-helper	sure	creates task with execTask and execTaskFinalizer for object
+0016c7a0	YS__VM__alloc	opus-helper	likely	allocates from VM heap D_004f6288 with caller address; VM::Start uses it for the 64-byte VM
+0016c8f8	YS__VM__ctor	opus-helper	sure	VM::Start constructs the new VM with it; twin of 0x16c808
+0016c808	YS__VM__ctor_b	opus-helper	likely	same body as the VM constructor 0x16c8f8 (second ctor variant)
+0016cab8	YS__VM__dtor	opus-helper	sure	releases streams and child VMs; callers kill a VM with it then free
+0016c9e8	YS__VM__dtor_b	opus-helper	likely	same body as the VM destructor 0x16cab8 (second dtor variant)
+0016ced0	YS__VM__list_append	opus-helper	likely	appends VM to global VM list D_004f6290
+0016d230	YS__VM__static_init	opus-helper	likely	static init (1,0xffff): sets VM heap D_004f6288, clears VM list
+0016d1a0	vm_refcount_alloc	opus-helper	likely	allocates size+16 from VM heap, zeroes count word
+0016d1d8	vm_refcount_retain	opus-helper	likely	increments count word, returns payload (+16)
+0016d1f0	vm_refcount_release	opus-helper	likely	decrements count word and frees at zero
+0016f470	YS__OBJENTRY__make_mdlx_path	opus-helper	sure	sprintf "obj/%s.mdlx" into buffer (static default)
+0016f4b8	YS__OBJENTRY__make_apdx_path	opus-helper	sure	sprintf "obj/%s.a.%s" with region suffix into buffer
+0016f520	YS__OBJENTRY__make_mset_path	opus-helper	likely	sprintf "obj/%s", may swap extension for "_MEMO.mset"
+0016f970	YS__CACHE_BUFF__init_heap	opus-helper	likely	creates 16 KB heap D_0034dc98 used by cache buff alloc/free, sets size table
+0016f9e8	YS__CACHE_BUFF__thread	opus-helper	sure	thread loop: while flush flag set run flush_all, then sleep
+0016fa58	YS__CACHE_BUFF__start_thread	opus-helper	sure	creates 0x3000-stack thread running the cache buff thread
+0016fac8	YS__CACHE_BUFF__heap_alloc	opus-helper	sure	alloc from heap D_0034dc98 via vfunc 0 with caller address
+0016fb00	YS__CACHE_BUFF__heap_free	opus-helper	sure	free to heap D_0034dc98 via vfunc 1
+001700e8	YS__CACHE_BUFF__remove_header	opus-helper	sure	unlinks header from list D_0034dca0 and heap_free
+001707d8	YS__CACHE_BUFF__flush_all	opus-helper	likely	HEADER::flush each header or remove if over limit, then remove flagged
+00170a90	YS__CACHE_BUFF__remove_by_name	opus-helper	sure	strcmp header names, removes matching header (remove_header)
+001713f0	trap_obj_set_hitback	opus-helper	sure	BD trap: YS::BTLOBJ::set_hitback(obj, i, f)
+00171418	trap_obj_get_pos	opus-helper	sure	BD trap: YS::OBJ::get_pos into static vector
+00171518	trap_obj_get_dir	opus-helper	sure	BD trap: YS::OBJ::get_dir into static vector
+00171910	trap_obj_set_rot	opus-helper	sure	BD trap: YS::OBJ::set_rot(obj, f)
+00171930	trap_obj_set_wish_dir	opus-helper	sure	BD trap: YS::OBJ::set_wish_dir(obj, vec)
+00171a70	trap_obj_has_ability	opus-helper	sure	BD trap: tests bit n of party_get_ability(obj)
+00167448	iop_load_module	opus-helper	sure	loads IRX by path through 0x167358 with no args (sio2man.irx, mcman.irx ...)
+001674c8	iop_reboot_and_load_modules	opus-helper	sure	sceCdInit, reboots IOP with IOPRP300.IMG, loads sio2man/dbcman/ds2o/mc/libsd/libssl
+001675b0	pad_system_init	opus-helper	likely	sets repeat timing 60/30/4, inits ports and logical pads, starts pad alarm
+00167618	pad_alarm_update	opus-helper	likely	alarm callback: read both ports then update logical pads
+00167638	pad_set_repeat_timing	opus-helper	likely	stores three repeat timing floats
+001676b0	pad_update_button_state	opus-helper	sure	computes cur/trg/rel and auto-repeat from new button bits
+00167728	pad_port_init	opus-helper	likely	clears port state, opens dbc/pad port (0x2f5d18) into +76
+001678f0	pad_read_port	opus-helper	likely	reads one controller port into button/analog state
+00167b60	pad_read_all_ports	opus-helper	likely	pad_read_port on both 384-byte port entries
+00167b98	pad_init_ports	opus-helper	likely	sceDbcInit then pad_port_init on both ports
+00167c30	pad_init_logical	opus-helper	likely	links logical pads to ports, resets button map stack
+00167c90	pad_map_buttons	opus-helper	likely	ORs output bits for each mask fully pressed in a mask table
+00167cd0	pad_remap_port	opus-helper	likely	maps port buttons through default and current tables, copies sticks
+00167d68	pad_update_logical	opus-helper	likely	update one logical pad from its port unless locked
+00167e00	pad_lock	opus-helper	likely	sets lock flag 1 and clears state
+00167e28	pad_unlock	opus-helper	likely	clears lock flag 1 and reloads mapped state
+00167e70	pad_update_logical_all	opus-helper	likely	pad_update_logical on both logical pads
+00167ea8	pad_lock_all	opus-helper	likely	pad_lock on both logical pads
+00167ee0	pad_unlock_all	opus-helper	likely	pad_unlock on both logical pads
+00167f38	pad_set_button_map	opus-helper	likely	selects button map table by index and resets logical pads
+00167fc8	pad_push_button_map	opus-helper	sure	pushes current map index on stack, sets new map
+00168008	pad_pop_button_map	opus-helper	sure	pops map index from stack and sets it
+00166618	gs_load_image	opus-helper	sure	sceGsSetDefLoadImage into slot i*96, sync, sceGsExecLoadImage
+00166730	gs_make_tex0	opus-helper	likely	packs TBP/TBW/PSM/TW=ceil_log2/TCC/TFX into 64-bit TEX0 word
+001667d0	ceil_log2	opus-helper	sure	doubles from 1 until >= a0, counting steps
+00166d10	int_div_float	opus-helper	sure	returns (float)a0 / (float)a1
+00158ac8	dk__BookCamera__saveState	opus-helper	likely	copies camera vectors/fields into static save slots
+00158b20	dk__BookCamera__restoreState	opus-helper	likely	copies static save slots back into camera
+00158870	dk__ScopeCamera__start	opus-helper	likely	cancels subjective camera, sets ObjCamera mode 7, stores target obj and distance
+00159ce0	dk__TargetCamera__getTargetPos	opus-helper	likely	target obj position minus 170 on y
+0015edb8	dk__Map__destroy	opus-helper	likely	ends map PAX effect if alive, dk::Octree::destroy
+00168aa0	bar_count_type	opus-helper	sure	counts 16-byte BAR entries whose type equals id
+00168b38	bar_find_nth	opus-helper	sure	n-th 16-byte BAR entry of a type (-1 any); used to get sub-files
+00168b88	bar_find_named	opus-helper	sure	BAR entry by type and 4-char name tag (callers pass tag strings), n-th
+00168be8	bar_relocate	opus-helper	likely	once: entry offsets to pointers, recurses into nested BARs (types 1/17/20/30/46), inits models/textures
+00168d08	bar_rebase	opus-helper	likely	moves entry pointers by base delta, recurses nested BARs, fixes sub-resources
+00168e30	bar_release	opus-helper	likely	walks entries (nested BARs recurse) and releases models/textures/sub-resources
+0015c880	dk__MapColor__setFogFar	opus-helper	likely	enables fog, range 0..far, black, applies
+0015c958	dk__MapColor__setFog	opus-helper	likely	enables fog with near/min/max and rgb
+0015ca40	dk__MapColor__setDefaultFog	opus-helper	likely	writes rgb/near/far/min/max into default map color fog
+00175670	YS__PARTY__ctor_b	opus-helper	likely	same body as YS::PARTY::PARTY: base ctor 0x185ed8 then PARTY vtable 0x34e8b8
+0013fdf0	dk__ObjCamera__objectiveUpDown	opus-helper	likely	E3 PS3 symbol dk::ObjCamera::objectiveUpDown (med), code consistent
+0013ff08	dk__ObjCamera__objective_control	opus-helper	likely	E3 PS3 symbol dk::ObjCamera::objective_control (med), code consistent
+00140210	dk__ObjCamera__auto_camera	opus-helper	likely	E3 PS3 symbol dk::ObjCamera::auto_camera (sim-med), code consistent
+00140480	dk__ObjCamera__calcAtTarget	opus-helper	likely	E3 PS3 symbol dk::ObjCamera::calcAtTarget (med), code consistent
+00140618	dk__ObjCamera__subjective_control	opus-helper	likely	E3 PS3 symbol dk::ObjCamera::subjective_control (med), code consistent
+001408a0	dk__ObjCamera__setCamera	opus-helper	likely	E3 PS3 symbol dk::ObjCamera::setCamera (med), code consistent
+00140db0	dk__ObjCamera__destroy	opus-helper	likely	E3 PS3 symbol dk::ObjCamera::destroy (sim-sib-med), code consistent
+00140f20	dk__ObjCamera__setHome	opus-helper	likely	E3 PS3 symbol dk::ObjCamera::setHome (med), code consistent
+00141778	dk__OctCollFile__isExistPolygon	opus-helper	likely	E3 PS3 symbol dk::OctCollFile::isExistPolygon (sim-med), code consistent
+00141988	dk__OctCollFile__createPolygon	opus-helper	likely	E3 PS3 symbol dk::OctCollFile::createPolygon (sim-med), code consistent
+00141e78	dk__OctCollFile__getLineCrossPolygon	opus-helper	likely	E3 PS3 symbol dk::OctCollFile::getLineCrossPolygon (sim-med), code consistent
+00141ff0	dk__OctCollFile__intersectLine	opus-helper	likely	E3 PS3 symbol dk::OctCollFile::intersectLine (sim-med), code consistent
+00142208	dk__OctCollFile__getPolygon	opus-helper	likely	E3 PS3 symbol dk::OctCollFile::getPolygon (sim-med), code consistent
+001423c0	dk__OctCollFile__getVertex	opus-helper	likely	E3 PS3 symbol dk::OctCollFile::getVertex (sim-med), code consistent
+00142688	dk__OctCollFile__getOnPolygon	opus-helper	likely	E3 PS3 symbol dk::OctCollFile::getOnPolygon (sim-med), code consistent
+00142b70	dk__OctCollFile__isSmallMatrix	opus-helper	likely	E3 PS3 symbol dk::OctCollFile::isSmallMatrix (med), code consistent
+00142bf8	dk__OctCollFile__createPolygonSe	opus-helper	likely	E3 PS3 symbol dk::OctCollFile::createPolygonSe (sim-med), code consistent
+00143268	dk__Octree__setSkipAll	opus-helper	likely	E3 PS3 symbol dk::Octree::setSkipAll (sim-rerun-med), code consistent
+001432a8	dk__Octree__wallClipOff	opus-helper	likely	E3 PS3 symbol dk::Octree::wallClipOff (sim-rerun-med), code consistent
+00143398	dk__Octree__insertDrawObject	opus-helper	likely	E3 PS3 symbol dk::Octree::insertDrawObject (sim-med), code consistent
+00143520	dk__Octree__getOnPolygonInfo_2	opus-helper	likely	E3 PS3 symbol dk::Octree::getOnPolygonInfo (med), code consistent
+00143648	dk__Octree__getOnPolygonInfo	opus-helper	likely	E3 PS3 symbol dk::Octree::getOnPolygonInfo (med), code consistent
+00143860	dk__Octree__getColorInfo	opus-helper	likely	E3 PS3 symbol dk::Octree::getColorInfo (med), code consistent
+00143a48	dk__Octree__intersectFootPrint	opus-helper	likely	E3 PS3 symbol dk::Octree::intersectFootPrint (med), code consistent
+00143b60	dk__Octree__intersectLine_2	opus-helper	likely	E3 PS3 symbol dk::Octree::intersectLine (med), code consistent
+00143c68	dk__Octree__intersectLineIk	opus-helper	likely	E3 PS3 symbol dk::Octree::intersectLineIk (med), code consistent
+00143ec8	dk__Octree__getPlane	opus-helper	likely	E3 PS3 symbol dk::Octree::getPlane (sim-sib-med), code consistent
+001440e0	dk__Octree__calcSpotSize	opus-helper	likely	E3 PS3 symbol dk::Octree::calcSpotSize (sim-med), code consistent
+001445e8	dk__Aabbox__Aabbox_4	opus-helper	likely	E3 PS3 symbol dk::Aabbox::Aabbox (sim-med), code consistent
+00144630	dk__Aabbox__set_3	opus-helper	likely	E3 PS3 symbol dk::Aabbox::set (sim-med), code consistent
+00144b38	dk__Aabbox__generateVertex8	opus-helper	likely	E3 PS3 symbol dk::Aabbox::generateVertex8 (med), code consistent
+00144be0	dk__Aabbox__generateDrawVertex8	opus-helper	likely	E3 PS3 symbol dk::Aabbox::generateDrawVertex8 (med), code consistent
+00144d10	dk__Aabbox__intersectInBox	opus-helper	likely	E3 PS3 symbol dk::Aabbox::intersectInBox (med), code consistent
+00144d90	dk__Aabbox__fitsInBox	opus-helper	likely	E3 PS3 symbol dk::Aabbox::fitsInBox (sim-med), code consistent
+00146078	dk__OctDrawFile__setDrawMapModel	opus-helper	likely	E3 PS3 symbol dk::OctDrawFile::setDrawMapModel (sim-rerun-med), code consistent
+00146080	dk__OctDrawFile__sethitTableAddress	opus-helper	likely	E3 PS3 symbol dk::OctDrawFile::sethitTableAddress (sim-rerun-med), code consistent
+00146088	dk__OctDrawFile__occlusionCulling	opus-helper	likely	E3 PS3 symbol dk::OctDrawFile::occlusionCulling (sim-rerun-med), code consistent
+00146250	dk__OctDrawFile__drawObject	opus-helper	likely	E3 PS3 symbol dk::OctDrawFile::drawObject (sim-med), code consistent
+00146498	dk__OctDrawFile__drawTree	opus-helper	likely	E3 PS3 symbol dk::OctDrawFile::drawTree (sim-med), code consistent
+00146c08	dk__OcclusionFrustum__culling	opus-helper	likely	E3 PS3 symbol dk::OcclusionFrustum::culling (sim-sib-med), code consistent
+00146f28	dk__OctDrawFile__insertDrawObject	opus-helper	likely	E3 PS3 symbol dk::OctDrawFile::insertDrawObject (sim-med), code consistent
+00147050	dk__OctDrawFile__findDrawObject	opus-helper	likely	E3 PS3 symbol dk::OctDrawFile::findDrawObject (sim-med), code consistent
+00147140	dk__OctDrawFile__cacheFindDrawObject	opus-helper	likely	E3 PS3 symbol dk::OctDrawFile::cacheFindDrawObject (sim-med), code consistent
+001472b8	dk__OctDrawFile__quickSort	opus-helper	likely	E3 PS3 symbol dk::OctDrawFile::quickSort (sim-rerun-med), code consistent
+00147e80	dk__set_screen_offset	opus-helper	likely	E3 PS3 symbol dk::set_screen_offset (sim-rerun2-med), code consistent
+00147ed0	dk__set_default_screen_offset	opus-helper	likely	E3 PS3 symbol dk::set_default_screen_offset (sim-rerun2-med), code consistent
+00147f08	dk__OctDrawFile__drawModelBase	opus-helper	likely	E3 PS3 symbol dk::OctDrawFile::drawModelBase (sim-med), code consistent
+00148598	dk__OctDrawFile__drawSkyObject	opus-helper	likely	E3 PS3 symbol dk::OctDrawFile::drawSkyObject (sim-rerun-med), code consistent
+00148638	dk__OctDrawFile__calcLODLevel	opus-helper	likely	E3 PS3 symbol dk::OctDrawFile::calcLODLevel (sim-med), code consistent
+00148890	dk__OctDrawFile__calcObjZ	opus-helper	likely	E3 PS3 symbol dk::OctDrawFile::calcObjZ (sim-med), code consistent
+00149fe0	dk__Field__WorldMapStart	opus-helper	likely	E3 PS3 symbol dk::Field::WorldMapStart (med), code consistent
+0014a188	dk__Field__init	opus-helper	likely	E3 PS3 symbol dk::Field::init (med), code consistent
+0014a1e0	dk__LoopDemo__reset	opus-helper	likely	E3 PS3 symbol dk::LoopDemo::reset (med), code consistent
+0014a4c0	dk__SoftReset__enable	opus-helper	likely	E3 PS3 symbol dk::SoftReset::enable (med), code consistent
+0014a7b8	dk__Blur__setBlurRot	opus-helper	likely	E3 PS3 symbol dk::Blur::setBlurRot (med), code consistent
+0014a7e8	dk__Blur__setBlurType	opus-helper	likely	E3 PS3 symbol dk::Blur::setBlurType (med), code consistent
+0014b258	dk__RectParamBase__getXY	opus-helper	sure	E3 PS3 symbol dk::RectParamBase::getXY (med), code consistent
+0014b518	dk__RectBase__setMirror	opus-helper	likely	E3 PS3 symbol dk::RectBase::setMirror (med), code consistent
+0014b698	dk__Rect__drawPacket	opus-helper	likely	E3 PS3 symbol dk::Rect::drawPacket (sim-sib-high), code consistent
+0014ba90	dk__RectScis__RectScis	opus-helper	likely	E3 PS3 symbol dk::RectScis::RectScis (sim-med), code consistent
+0014c908	dk__Timer__init	opus-helper	likely	E3 PS3 symbol dk::Timer::init (sim-low), code consistent
+0014c970	dk__Timer__setCountUp	opus-helper	likely	E3 PS3 symbol dk::Timer::setCountUp (med), code consistent
+0014ca20	dk__Timer__end	opus-helper	likely	E3 PS3 symbol dk::Timer::end (med), code consistent
+0014ccb8	dk__Clock__iupdatePlayTime	opus-helper	sure	E3 PS3 symbol dk::Clock::iupdatePlayTime (sim-med), code consistent
+0014cd98	dk__Vsync__gameSpeedTask	opus-helper	likely	E3 PS3 symbol dk::Vsync::gameSpeedTask (med), code consistent
+0014ce50	dk__Vsync__setGameSpeed_2	opus-helper	likely	E3 PS3 symbol dk::Vsync::setGameSpeed (med), code consistent
+0014ce78	dk__Vsync__getFuncFrameTime	opus-helper	likely	E3 PS3 symbol dk::Vsync::getFuncFrameTime (med), code consistent
+0014cf18	dk__Vsync__vSyncCallback	opus-helper	sure	E3 PS3 symbol dk::Vsync::vSyncCallback (sim-low), code consistent
+0014cf88	dk__Vsync__vsync_task	opus-helper	likely	E3 PS3 symbol dk::Vsync::vsync_task (sim-rerun-med), code consistent
+0014e620	dk__Dbuf__clearDrawFrame	opus-helper	likely	E3 PS3 symbol dk::Dbuf::clearDrawFrame (sim-sib-med), code consistent
+0014e6f8	dk__FPSCamera__clamp	opus-helper	likely	E3 PS3 symbol dk::FPSCamera::clamp (med), code consistent
+0014e8b8	dk__FPSCamera__update	opus-helper	likely	E3 PS3 symbol dk::FPSCamera::update (med), code consistent
+0014eb48	dk__FPSCamera__create	opus-helper	likely	E3 PS3 symbol dk::FPSCamera::create (med), code consistent
+0014ecb8	dk__POLYGONSE__init	opus-helper	likely	E3 PS3 symbol dk::POLYGONSE::init (sim-rerun-med), code consistent
+0014eda8	dk__POLYGONSE__destroy	opus-helper	likely	E3 PS3 symbol dk::POLYGONSE::destroy (sim-med), code consistent
+0014f148	dk__LAYER_ETC__finalizer	opus-helper	likely	E3 PS3 symbol dk::LAYER_ETC::finalizer (med), code consistent
+0014f178	dk__LAYER_ETC__on	opus-helper	likely	E3 PS3 symbol dk::LAYER_ETC::on (sim-sandwich), code consistent
+0014f1a0	dk__LAYER_ETC__off	opus-helper	likely	E3 PS3 symbol dk::LAYER_ETC::off (med), code consistent
+0014f1c8	dk__LAYER_MAP__init	opus-helper	likely	E3 PS3 symbol dk::LAYER_MAP::init (med), code consistent
+0014f1e0	dk__LAYER_MAP__finalizer	opus-helper	likely	E3 PS3 symbol dk::LAYER_MAP::finalizer (med), code consistent
+0014f1f8	dk__LAYER_MAP__on	opus-helper	likely	E3 PS3 symbol dk::LAYER_MAP::on (sim-sib-med), code consistent
+0014f200	dk__LAYER_MAP__off	opus-helper	likely	E3 PS3 symbol dk::LAYER_MAP::off (med), code consistent
+0014f220	dk__LAYER_MISSION__finalizer	opus-helper	sure	E3 PS3 symbol dk::LAYER_MISSION::finalizer (med), code consistent
+0014f238	dk__LAYER_MISSION__on	opus-helper	sure	E3 PS3 symbol dk::LAYER_MISSION::on (sim-sandwich), code consistent
+0014f250	dk__LAYER_MISSION__off	opus-helper	sure	E3 PS3 symbol dk::LAYER_MISSION::off (med), code consistent
+0014f288	dk__LAYER_COMMON__finalizer	opus-helper	likely	E3 PS3 symbol dk::LAYER_COMMON::finalizer (med), code consistent
+0014f428	dk__INFORMATION__exit	opus-helper	likely	E3 PS3 symbol dk::INFORMATION::exit (sim-rerun-med), code consistent
+0014f648	dk__INFORMATION__openNextExp	opus-helper	likely	E3 PS3 symbol dk::INFORMATION::openNextExp (sim-med), code consistent
+0014f668	dk__INFORMATION__openGetMunny	opus-helper	likely	E3 PS3 symbol dk::INFORMATION::openGetMunny (sim-med), code consistent
+0014f6c8	dk__INFORMATION__closeTimer	opus-helper	likely	E3 PS3 symbol dk::INFORMATION::closeTimer (sim-sib-med), code consistent
+0014f708	dk__INFORMATION__alertTimer	opus-helper	likely	E3 PS3 symbol dk::INFORMATION::alertTimer (sim-med), code consistent
+0014f830	dk__INFORMATION__closeHiTimer	opus-helper	sure	E3 PS3 symbol dk::INFORMATION::closeHiTimer (sim-sib-med), code consistent
+0014f9a8	dk__INFORMATION__closeCounter	opus-helper	sure	E3 PS3 symbol dk::INFORMATION::closeCounter (sim-med), code consistent
+0014f9e8	dk__INFORMATION__isOpenCounter	opus-helper	likely	E3 PS3 symbol dk::INFORMATION::isOpenCounter (sim-sandwich), code consistent
+0014fb00	dk__INFORMATION__closeMissionGauge	opus-helper	sure	E3 PS3 symbol dk::INFORMATION::closeMissionGauge (sim-med), code consistent
+0014fb40	dk__INFORMATION__isOpenMissionGauge	opus-helper	likely	E3 PS3 symbol dk::INFORMATION::isOpenMissionGauge (sim-sandwich), code consistent
+0014fc40	dk__INFO_BASE__create	opus-helper	likely	E3 PS3 symbol dk::INFO_BASE::create (med), code consistent
+001502e8	dk__COUNTER__destroy	opus-helper	likely	E3 PS3 symbol dk::COUNTER::destroy (sim-med), code consistent
+00150578	dk__COUNTER__alert	opus-helper	likely	E3 PS3 symbol dk::COUNTER::alert (med), code consistent
+001505b0	dk__COUNTER__releaseAlert	opus-helper	likely	E3 PS3 symbol dk::COUNTER::releaseAlert (med), code consistent
+001506e0	dk__COUNTER__forceLeave	opus-helper	likely	E3 PS3 symbol dk::COUNTER::forceLeave (med), code consistent
+001507b8	dk__INFORMATION_WINDOW__create	opus-helper	likely	E3 PS3 symbol dk::INFORMATION_WINDOW::create (med), code consistent
+001508a0	dk__INFORMATION_WINDOW__init	opus-helper	likely	E3 PS3 symbol dk::INFORMATION_WINDOW::init (med), code consistent
+00150940	dk__INFORMATION_WINDOW__setMessage	opus-helper	likely	E3 PS3 symbol dk::INFORMATION_WINDOW::setMessage (med), code consistent
+001519f8	dk__MISSION_GAUGE__updateGauge	opus-helper	likely	E3 PS3 symbol dk::MISSION_GAUGE::updateGauge (med), code consistent
+00152b50	dk__LEVELUP_INFO__create	opus-helper	likely	E3 PS3 symbol dk::LEVELUP_INFO::create (med), code consistent
+00152bd8	dk__LEVELUP_INFO__update	opus-helper	likely	E3 PS3 symbol dk::LEVELUP_INFO::update (sim-med), code consistent
+00153100	dk__LEVELUP_INFO__exit	opus-helper	likely	E3 PS3 symbol dk::LEVELUP_INFO::exit (med), code consistent
+00153140	dk__LEVELUP_INFO__on	opus-helper	likely	E3 PS3 symbol dk::LEVELUP_INFO::on (sim-med), code consistent
+00153d70	dk__Layout__create	opus-helper	likely	E3 PS3 symbol dk::Layout::create (sim-med), code consistent
+00153fa0	dk__FACE__create	opus-helper	likely	E3 PS3 symbol dk::FACE::create (med), code consistent
+001542c8	dk__FACE__reload	opus-helper	likely	E3 PS3 symbol dk::FACE::reload (med), code consistent
+001543a0	dk__FACE__setFaceType_2	opus-helper	likely	E3 PS3 symbol dk::FACE::setFaceType (med), code consistent
+00154558	dk__GAUGE_ENEMY__create	opus-helper	likely	E3 PS3 symbol dk::GAUGE_ENEMY::create (med), code consistent
+00154b98	dk__GAUGE_ENEMY__cure	opus-helper	likely	E3 PS3 symbol dk::GAUGE_ENEMY::cure (med), code consistent
+00154c10	dk__GAUGE_ENEMY__damage	opus-helper	likely	E3 PS3 symbol dk::GAUGE_ENEMY::damage (med), code consistent
+00154ee8	dk__GAUGE_FRIEND__getBaseSqNum	opus-helper	likely	E3 PS3 symbol dk::GAUGE_FRIEND::getBaseSqNum (sim-med), code consistent
+00155410	dk__GAUGE_FRIEND__cure	opus-helper	likely	E3 PS3 symbol dk::GAUGE_FRIEND::cure (med), code consistent
+00155568	dk__GAUGE_FRIEND__upDown	opus-helper	likely	E3 PS3 symbol dk::GAUGE_FRIEND::upDown (med), code consistent
+001556f0	dk__GAUGE_FRIEND__update	opus-helper	likely	E3 PS3 symbol dk::GAUGE_FRIEND::update (med), code consistent
+001558b8	dk__GAUGE_PLAYER__createCircle	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::createCircle (med), code consistent
+001559e8	dk__GAUGE_PLAYER__createBar	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::createBar (med), code consistent
+00156130	dk__GAUGE_PLAYER__createDrive	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::createDrive (med), code consistent
+001565c0	dk__GAUGE_PLAYER__createHP	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::createHP (med), code consistent
+00156880	dk__GAUGE_PLAYER__createMP	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::createMP (med), code consistent
+001569d8	dk__GAUGE_PLAYER__create	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::create (med), code consistent
+00156d20	dk__GAUGE_PLAYER__returnNormal	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::returnNormal (med), code consistent
+00156e48	dk__GAUGE_PLAYER__reload	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::reload (med), code consistent
+001571c0	dk__GAUGE_PLAYER__summonStart	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::summonStart (med), code consistent
+001572e8	dk__GAUGE_PLAYER__setSummonFace	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::setSummonFace (med), code consistent
+001574f8	dk__GAUGE_PLAYER__setDamage	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::setDamage (med), code consistent
+001575c0	dk__GAUGE_PLAYER__setCure	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::setCure (med), code consistent
+001576a0	dk__GAUGE_PLAYER__damageMiddle	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::damageMiddle (sim-med), code consistent
+001576b8	dk__GAUGE_PLAYER__damageLarge	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::damageLarge (sim-med), code consistent
+001576d0	dk__GAUGE_PLAYER__cure	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::cure (med), code consistent
+00157758	dk__GAUGE_PARTY__updateAction	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PARTY::updateAction (sim-med), code consistent
+001578d8	dk__GAUGE_PLAYER__skip_2	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::skip (sim-rerun-med), code consistent
+00157990	dk__GAUGE_PLAYER__checkHPold	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::checkHPold (med), code consistent
+00157aa0	dk__GAUGE_PLAYER__skip	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::skip (med), code consistent
+00157ae0	dk__GAUGE_PLAYER__updateMP	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::updateMP (med), code consistent
+00157c88	dk__GAUGE_PLAYER__updateDrive	opus-helper	likely	E3 PS3 symbol dk::GAUGE_PLAYER::updateDrive (med), code consistent
+00175f68	YS__PARTY__ChangeWeapon	opus-helper	likely	E3 PS3 debug symbol YS::PARTY::ChangeWeapon(TASK*, int, int, int) (med)
+00176168	YS__PARTY__set_weapon	opus-helper	likely	E3 PS3 debug symbol YS::PARTY::set_weapon(unsigned int, int) (med)
+00176620	YS__PARTY___OVR_exec_reflect_bg	opus-helper	sure	E3 PS3 debug symbol YS::PARTY::_OVR_exec_reflect_bg(YS::ATTACK*) (med); confirmed by vtable slot/ctor vtable/trap caller
+00176868	YS__PARTY__check_blow_recov	opus-helper	likely	E3 PS3 debug symbol YS::PARTY::check_blow_recov(YS::COMMAND&) (sim-med)
+00176ec8	YS__PARTY___OVR__dead	opus-helper	sure	E3 PS3 debug symbol YS::PARTY::_OVR__dead() (med); confirmed by vtable slot/ctor vtable/trap caller
+00177008	YS__PARTY__partyattack	opus-helper	likely	E3 PS3 debug symbol YS::PARTY::partyattack(YS::PARTYATTACK const*, YS::TARGET const&) (med)
+00177678	YS__PARTY___OVR_menu_out	opus-helper	sure	E3 PS3 debug symbol YS::PARTY::_OVR_menu_out() (sim-med); confirmed by vtable slot/ctor vtable/trap caller
+001776f8	YS__PARTY___OVR_menu_in	opus-helper	sure	E3 PS3 debug symbol YS::PARTY::_OVR_menu_in() (sim-med); confirmed by vtable slot/ctor vtable/trap caller
+00177760	YS__PARTY___OVR_attack_callback	opus-helper	sure	E3 PS3 debug symbol YS::PARTY::_OVR_attack_callback(YS::BTLOBJ*, YS::ATTACK*, YS::ATTACKPARAM const*) (med); confirmed by vtable slot/ctor vtable/trap caller
+001779d0	YS__PARTY___OVR_is_control	opus-helper	sure	E3 PS3 debug symbol YS::PARTY::_OVR_is_control() (med); confirmed by vtable slot/ctor vtable/trap caller
+00177a28	YS__PARTY__reset_combo	opus-helper	likely	E3 PS3 debug symbol YS::PARTY::reset_combo() (med)
+00177c50	YS__PARTY___OVR_add_hp	opus-helper	sure	E3 PS3 debug symbol YS::PARTY::_OVR_add_hp(int, int, bool) (med); confirmed by vtable slot/ctor vtable/trap caller
+00177d30	YS__PARTY___OVR_is_withstand	opus-helper	sure	E3 PS3 debug symbol YS::PARTY::_OVR_is_withstand(YS::DAMAGE*) (sim-low); confirmed by vtable slot/ctor vtable/trap caller
+00178100	YS__PLAYER__start_player_camera	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::start_player_camera() (sim-low)
+00178330	YS__PLAYER__PadToMovement	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::PadToMovement(kn::FVector const&) (med)
+001789b8	YS__PLAYER___OVR_post_exec	opus-helper	sure	E3 PS3 debug symbol YS::PLAYER::_OVR_post_exec() (med); confirmed by vtable slot/ctor vtable/trap caller
+00178a50	YS__PLAYER__exec_command_camera	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::exec_command_camera(YS::COMMAND_ELEM const*) (med)
+00178bf0	YS__PLAYER__exec_reaction_command	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::exec_reaction_command(YS::COMMAND_ELEM const*) (med)
+00178d28	YS__PLAYER___OVR_attack	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::_OVR_attack() (med)
+00179148	YS__PLAYER__ability_airslide	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::ability_airslide() (med)
+001791e8	YS__PLAYER__ability_airslide_sub	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::ability_airslide_sub(kn::FVector const&) (med)
+00179308	YS__PLAYER__ability_glide	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::ability_glide() (med)
+00179450	YS__PLAYER__ability_lkdash	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::ability_lkdash() (med)
+00179530	YS__PLAYER__ability_dodgeroll	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::ability_dodgeroll() (med)
+00179648	YS__PLAYER__savemenu	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::savemenu(YS::OBJ*) (med)
+001798d8	YS__PLAYER___OVR_attack_callback	opus-helper	sure	E3 PS3 debug symbol YS::PLAYER::_OVR_attack_callback(YS::BTLOBJ*, YS::ATTACK*, YS::ATTACKPARAM const*) (med); confirmed by vtable slot/ctor vtable/trap caller
+00179b68	YS__PLAYER___OVR_is_star	opus-helper	sure	E3 PS3 debug symbol YS::PLAYER::_OVR_is_star() (sim-med); confirmed by vtable slot/ctor vtable/trap caller
+00179bc8	YS__PLAYER__FieldInit	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::FieldInit() (sim-low)
+00179be8	YS__PLAYER__AreaInit	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::AreaInit() (med)
+00179e18	YS__PLAYER___OVR__dead	opus-helper	sure	E3 PS3 debug symbol YS::PLAYER::_OVR__dead() (med); confirmed by vtable slot/ctor vtable/trap caller
+0017a230	YS__PLAYER___OVR_menu_in	opus-helper	sure	E3 PS3 debug symbol YS::PLAYER::_OVR_menu_in() (sim-vt-med); confirmed by vtable slot/ctor vtable/trap caller
+0017a298	YS__PLAYER___OVR_is_wish_dir	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::_OVR_is_wish_dir() (sim-med)
+0017a418	YS__PLAYER__set_command_phase	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::set_command_phase(int) (med)
+0017a480	YS__PLAYER___OVR_add_hp	opus-helper	sure	E3 PS3 debug symbol YS::PLAYER::_OVR_add_hp(int, int, bool) (med); confirmed by vtable slot/ctor vtable/trap caller
+0017a590	YS__PLAYER__cast_magic	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::cast_magic(int) (med)
+0017a600	YS__PLAYER__lockon_magic	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::lockon_magic() (med)
+0017a680	YS__PLAYER___OVR_is_control	opus-helper	sure	E3 PS3 debug symbol YS::PLAYER::_OVR_is_control() (sim-low); confirmed by vtable slot/ctor vtable/trap caller
+0017a6c8	YS__PLAYER__IsMotionCapture	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::IsMotionCapture() (med)
+0017a718	YS__PLAYER__CheckCrown	opus-helper	likely	E3 PS3 debug symbol YS::PLAYER::CheckCrown() (sim-med)
+0017a8f8	YS__ACTION__jump	opus-helper	sure	E3 PS3 debug symbol YS::ACTION::jump(YS::OBJ*, kn::FVector const&) (sim-vt-med); confirmed by vtable slot/ctor vtable/trap caller
+0017a938	YS__ACTION__jump_height	opus-helper	sure	E3 PS3 debug symbol YS::ACTION::jump_height(YS::OBJ*, float) (sim-vt-med); confirmed by vtable slot/ctor vtable/trap caller
+0017a968	YS__ACTION__calc_movement	opus-helper	sure	E3 PS3 debug symbol YS::ACTION::calc_movement(YS::OBJ*) (sim-sandwich); confirmed by vtable slot/ctor vtable/trap caller
+0017a9e8	YS__ACTION__blow	opus-helper	likely	E3 PS3 debug symbol YS::ACTION::blow(YS::OBJ*) (sim-med)
+0017c030	YS__ACTION_IDLE__Jump	opus-helper	sure	E3 PS3 debug symbol YS::ACTION_IDLE::Jump(YS::OBJ*, int&, bool) (sim-low); confirmed by vtable slot/ctor vtable/trap caller
+0017c0a0	YS__ACTION_IDLE__party_jump	opus-helper	sure	E3 PS3 debug symbol YS::ACTION_IDLE::party_jump(YS::OBJ*, bool) (sim-med); confirmed by vtable slot/ctor vtable/trap caller
+0017c400	YS__OBJ__set_prepare_jump	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::set_prepare_jump(int) (sim-med)
+0017c660	YS__ACTION_JUMP__end	opus-helper	sure	E3 PS3 debug symbol YS::ACTION_JUMP::end(YS::OBJ*) (sim-low); confirmed by vtable slot/ctor vtable/trap caller
+0017ca88	YS__ACTION_JUMP__CanHold	opus-helper	likely	E3 PS3 debug symbol YS::ACTION_JUMP::CanHold(YS::OBJ*) (sim-med)
+0017cb48	YS__ACTION_JUMP__is_change_fall_motion	opus-helper	likely	E3 PS3 debug symbol YS::ACTION_JUMP::is_change_fall_motion(YS::OBJ*) (sim-med)
+0017cb78	YS__ACTION_JUMP__change_fall_motion	opus-helper	likely	E3 PS3 debug symbol YS::ACTION_JUMP::change_fall_motion(YS::OBJ*) (sim-rerun-med)
+0017ce80	YS__MATH__TurnRadian	opus-helper	likely	E3 PS3 debug symbol YS::MATH::TurnRadian(float, float, float) (med)
+0017d130	YS__MATH__JumpHeightToUpTime	opus-helper	sure	E3 PS3 debug symbol YS::MATH::JumpHeightToUpTime(float) (med); confirmed by vtable slot/ctor vtable/trap caller
+0017d5e8	YS__MATH__VectorRotX	opus-helper	likely	E3 PS3 debug symbol YS::MATH::VectorRotX(kn::FVector const&, float) (sim-rerun2-high)
+0017d698	YS__MATH__VectorRot	opus-helper	likely	E3 PS3 debug symbol YS::MATH::VectorRot(kn::FVector const&, kn::FVector const&, float) (sim-rerun2-med)
+0017d748	YS__MATH__Bezier4	opus-helper	likely	E3 PS3 debug symbol YS::MATH::Bezier4(kn::FVector const*, float) (sim-rerun-high)
+0017d8c0	YS__MATH__MakeMatrix	opus-helper	likely	E3 PS3 debug symbol YS::MATH::MakeMatrix(kn::FVector const&, kn::FVector const&) (sim-sib-med)
+0017d930	YS__MATH__GetFigure	opus-helper	likely	E3 PS3 debug symbol YS::MATH::GetFigure(int) (sim-sib-med)
+0017dc08	YS__FRIEND___OVR__destroy	opus-helper	sure	E3 PS3 debug symbol YS::FRIEND::_OVR__destroy() (sim-med); confirmed by vtable slot/ctor vtable/trap caller
+0017dfc8	YS__FRIEND__GetMenuEntryId	opus-helper	likely	E3 PS3 debug symbol YS::FRIEND::GetMenuEntryId(int) (med)
+0017e030	YS__FRIEND___OVR_exec_damage	opus-helper	sure	E3 PS3 debug symbol YS::FRIEND::_OVR_exec_damage(YS::DAMAGE*) (med); confirmed by vtable slot/ctor vtable/trap caller
+0017e138	YS__FRIEND__stun_recov	opus-helper	likely	E3 PS3 debug symbol YS::FRIEND::stun_recov(int) (med)
+0017e210	YS__FRIEND___OVR_force_destroy	opus-helper	likely	E3 PS3 debug symbol YS::FRIEND::_OVR_force_destroy() (sim-med)
+0017e358	YS__FRIEND__can_sacrifice	opus-helper	likely	E3 PS3 debug symbol YS::FRIEND::can_sacrifice() (med)
+0017e4f8	YS__FRIEND__AppearNearPlayer	opus-helper	likely	E3 PS3 debug symbol YS::FRIEND::AppearNearPlayer(unsigned int, kn::FVector*, float, float, float) (med)
+0017e720	YS__FRIEND__AutoHeal	opus-helper	likely	E3 PS3 debug symbol YS::FRIEND::AutoHeal() (med)
+0017ebc8	YS__MOTIONSET__is_raw	opus-helper	likely	E3 PS3 debug symbol YS::MOTIONSET::is_raw() const (sim-rerun2-med)
+0017ebf0	YS__MOTION__free_mset	opus-helper	likely	E3 PS3 debug symbol YS::MOTION::free_mset() (sim-med)
+0017edf0	YS__MOTION__start_id	opus-helper	likely	E3 PS3 debug symbol YS::MOTION::start_id(int, float, float) (sim-med)
+0017eee8	YS__MOTION__start_blend	opus-helper	likely	E3 PS3 debug symbol YS::MOTION::start_blend(float, float) (med)
+0017f3d8	YS__MOTION__push_queue	opus-helper	likely	E3 PS3 debug symbol YS::MOTION::push_queue(int, float, float, void (*)(YS::OBJ*)) (sim-sib-med)
+0017f488	YS__MOTION__start_2	opus-helper	likely	E3 PS3 debug symbol YS::MOTION::start(int, float, float) (med)
+0017f4e0	YS__MOTION__is_change	opus-helper	likely	E3 PS3 debug symbol YS::MOTION::is_change(int) (sim-med)
+0017f5f8	YS__MOTION__cont_push	opus-helper	likely	E3 PS3 debug symbol YS::MOTION::cont_push(int, float, float, void (*)(YS::OBJ*)) (med)
+0017f938	YS__MOTION__exec	opus-helper	likely	E3 PS3 debug symbol YS::MOTION::exec() (med)
+0017fd60	YS__MOTION__unsync	opus-helper	likely	E3 PS3 debug symbol YS::MOTION::unsync(YS::MOTION*) (sim-low)
+0017ff68	YS__MOTION__get_trans	opus-helper	likely	E3 PS3 debug symbol YS::MOTION::get_trans() (med)
+00180510	YS__MOTION__is_loop_motion	opus-helper	likely	E3 PS3 debug symbol YS::MOTION::is_loop_motion(int) (sim-low)
+00180618	YS__MOTION__is_in_loop	opus-helper	sure	E3 PS3 debug symbol YS::MOTION::is_in_loop() (sim-sib-med); confirmed by vtable slot/ctor vtable/trap caller
+00180698	YS__MOTION__get_motion	opus-helper	likely	E3 PS3 debug symbol YS::MOTION::get_motion(int) (sim-med)
+00180770	YS__MOTION__get_loop_top	opus-helper	sure	E3 PS3 debug symbol YS::MOTION::get_loop_top(int) (sim-med); confirmed by vtable slot/ctor vtable/trap caller
+00180a10	YS__MOTION__check_ik	opus-helper	likely	E3 PS3 debug symbol YS::MOTION::check_ik(kn::IKAdjust*) (med)
+00180dc0	YS__MOTION__is_disable_effect	opus-helper	likely	E3 PS3 debug symbol YS::MOTION::is_disable_effect(int) (sim-rerun-med)
+001815d0	YS__PROGRESS__CheckPooh	opus-helper	likely	E3 PS3 debug symbol YS::PROGRESS::CheckPooh(int) (med)
+00181858	YS__PROGRESS__CanRc	opus-helper	likely	E3 PS3 debug symbol YS::PROGRESS::CanRc() (sim-med)
+00181ad0	YS__AREADATA__Init	opus-helper	likely	E3 PS3 debug symbol YS::AREADATA::Init(AREA const*) (med)
+00181ba8	YS__AREADATA__GetUnitData	opus-helper	likely	E3 PS3 debug symbol YS::AREADATA::GetUnitData(unsigned int) (sim-med)
+00182280	YS__AREADATA__SETINDEX__signal_hook	opus-helper	likely	E3 PS3 debug symbol YS::AREADATA::SETINDEX::signal_hook(YS::AREADATA::CODE const*) const (sim-med)
+001823d0	YS__AREADATA__InitSet	opus-helper	likely	E3 PS3 debug symbol YS::AREADATA::InitSet(AREA::SET const*) (sim-low)
+001826f8	YS__AREADATA__GetCostRatio	opus-helper	sure	E3 PS3 debug symbol YS::AREADATA::GetCostRatio() (med); confirmed by vtable slot/ctor vtable/trap caller
+001829b0	YS__UNIT__Entry	opus-helper	likely	E3 PS3 debug symbol YS::UNIT::Entry(unsigned int, bool) (sim-med)
+00182ab0	YS__UNIT__ReadRequest	opus-helper	likely	E3 PS3 debug symbol YS::UNIT::ReadRequest() (med)
+00182bc0	YS__UNIT__Activate	opus-helper	likely	E3 PS3 debug symbol YS::UNIT::Activate(char const*) (med)
+00182c60	YS__UNIT__ExecTask	opus-helper	likely	E3 PS3 debug symbol YS::UNIT::ExecTask(TASK*) (med)
+00182f28	YS__UNIT__SetPlayer	opus-helper	likely	E3 PS3 debug symbol YS::UNIT::SetPlayer(YS::OBJ*) (sim-low)
+001835a0	YS__OBJ__add_rot	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::add_rot(float) (med)
+001835f8	YS__OBJ__calc_motion_movement	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::calc_motion_movement() (med)
+00183918	YS__OBJ__move_at_bg	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::move_at_bg(kn::FVector const&, kn::FVector const&, kn::FVector const&) (med)
+001840c0	YS__OBJ__calc_land_movement	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::calc_land_movement(kn::FVector const&) (sim-rerun-med)
+001842c0	YS__OBJ___OVR_fall	opus-helper	sure	E3 PS3 debug symbol YS::OBJ::_OVR_fall() (sim-low); confirmed by vtable slot/ctor vtable/trap caller
+00184478	YS__OBJ__is_moved_xz	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::is_moved_xz() (sim-low)
+00184780	YS__OBJ__check_step	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::check_step(kn::FVector const&, float, float, float) (med)
+001849d8	YS__OBJ__get_shadow_height	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::get_shadow_height() (med)
+00184eb8	YS__OBJ__set_path	opus-helper	sure	E3 PS3 debug symbol YS::OBJ::set_path(int, YS::UNIT_GROUP*) (med); confirmed by vtable slot/ctor vtable/trap caller
+00184f90	YS__OBJ__set_path_by_id	opus-helper	sure	E3 PS3 debug symbol YS::OBJ::set_path_by_id(int) (med); confirmed by vtable slot/ctor vtable/trap caller
+00185050	YS__OBJ__create_active_path	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::create_active_path(YS::OBJ*) (med)
+001850a0	YS__OBJ__get_path_movement	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::get_path_movement() (sim-med)
+00185138	YS__OBJ__get_move_to_space_pos	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::get_move_to_space_pos(kn::FVector&, float, bool) (med)
+001852b8	YS__OBJ__set_ground_pos	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::set_ground_pos() (med)
+00185770	YS__WEAPON__appear	opus-helper	likely	E3 PS3 debug symbol YS::WEAPON::appear() (sim-low)
+00185880	YS__WEAPON_ENTRY__SysInit	opus-helper	likely	E3 PS3 debug symbol YS::WEAPON_ENTRY::SysInit(unsigned int*) (sim-rerun-med)
+00185910	YS__WEAPON_MSET__SysInit	opus-helper	likely	E3 PS3 debug symbol YS::WEAPON_MSET::SysInit(void*) (sim-rerun-med)
+00185920	YS__WEAPON_MSET__GetFilename	opus-helper	likely	E3 PS3 debug symbol YS::WEAPON_MSET::GetFilename(int, int, char*) (sim-rerun-med)
+00185a28	YS__WEAPON__force_destroy	opus-helper	likely	E3 PS3 debug symbol YS::WEAPON::force_destroy() (sim-low)
+00185b70	YS__ENEMY__ENEMY	opus-helper	sure	E3 PS3 debug symbol YS::ENEMY::ENEMY(YS::OBJENTRY const*, kn::FVector const&, float) (sim-med); confirmed by vtable slot/ctor vtable/trap caller
+00185c48	YS__ENEMY___OVR_pre_exec	opus-helper	sure	E3 PS3 debug symbol YS::ENEMY::_OVR_pre_exec() (med); confirmed by vtable slot/ctor vtable/trap caller
+00185d10	YS__ENEMY___OVR__dead	opus-helper	sure	E3 PS3 debug symbol YS::ENEMY::_OVR__dead() (med); confirmed by vtable slot/ctor vtable/trap caller
+00185d98	YS__ENEMY__Init	opus-helper	likely	E3 PS3 debug symbol YS::ENEMY::Init() (med)
+00185de0	YS__ENEMY__GetLastAttacker	opus-helper	likely	E3 PS3 debug symbol YS::ENEMY::GetLastAttacker() (med)
+00186008	YS__BTLOBJ___OVR__destroy	opus-helper	sure	E3 PS3 debug symbol YS::BTLOBJ::_OVR__destroy() (sim-med); confirmed by vtable slot/ctor vtable/trap caller
+00186020	YS__BTLOBJ___OVR_leave_req	opus-helper	sure	E3 PS3 debug symbol YS::BTLOBJ::_OVR_leave_req() (med); confirmed by vtable slot/ctor vtable/trap caller
+00186078	YS__BTLOBJ__Each	opus-helper	likely	E3 PS3 debug symbol YS::BTLOBJ::Each(YS::BTLOBJ*) (med)
+00186740	YS__BTLOBJ__exec_damage_blow	opus-helper	likely	E3 PS3 debug symbol YS::BTLOBJ::exec_damage_blow(YS::DAMAGE*, int, int, float, float) (med)
+00186b90	YS__BTLOBJ__exec_hitback	opus-helper	likely	E3 PS3 debug symbol YS::BTLOBJ::exec_hitback() (med)
+00186d18	YS__BTLOBJ__is_reflect_motion	opus-helper	likely	E3 PS3 debug symbol YS::BTLOBJ::is_reflect_motion() (med)
+00186d48	YS__BTLOBJ__add_damage	opus-helper	likely	E3 PS3 debug symbol YS::BTLOBJ::add_damage(YS::DAMAGE*) (med)
+00186ec0	YS__BTLOBJ___OVR_is_withstand	opus-helper	sure	E3 PS3 debug symbol YS::BTLOBJ::_OVR_is_withstand(YS::DAMAGE*) (sim-med); confirmed by vtable slot/ctor vtable/trap caller
+001872e0	YS__BTLOBJ__turn_to_target	opus-helper	likely	E3 PS3 debug symbol YS::BTLOBJ::turn_to_target(float) (sim-med)
+00187400	YS__BTLOBJ__turn_to_target_range	opus-helper	likely	E3 PS3 debug symbol YS::BTLOBJ::turn_to_target_range(float) (sim-med)
+001878e8	YS__BTLOBJ__reset_tornado	opus-helper	likely	E3 PS3 debug symbol YS::BTLOBJ::reset_tornado() (sim-med)
+00187920	YS__BTLOBJ___OVR_is_star	opus-helper	sure	E3 PS3 debug symbol YS::BTLOBJ::_OVR_is_star() (med); confirmed by vtable slot/ctor vtable/trap caller
+00187a18	YS__ACT__TABLE__add	opus-helper	likely	E3 PS3 debug symbol YS::ACT::TABLE::add(char const*, int, int, int*) (sim-med)
+00187be8	YS__ACT__check_start	opus-helper	likely	E3 PS3 debug symbol YS::ACT::check_start() (med)
+00187fd8	YS__ACT__start	opus-helper	likely	E3 PS3 debug symbol YS::ACT::start(YS::ACT::TABLE::ELEM const*) (med)
+00188250	YS__ACT__child_push	opus-helper	likely	E3 PS3 debug symbol YS::ACT::child_push(char const*) (sim-med)
+001883f8	YS__ACT__damage	opus-helper	likely	E3 PS3 debug symbol YS::ACT::damage(YS::DAMAGE*) (med)
+00188430	YS__ACT__reflect	opus-helper	likely	E3 PS3 debug symbol YS::ACT::reflect(YS::ATTACK*, YS::ATTACK*) (med)
+001884d0	YS__ACT__listen	opus-helper	likely	E3 PS3 debug symbol YS::ACT::listen(YS::ACT::SHOUT const*) (med)
+00188550	YS__ACT__ExecTask	opus-helper	likely	E3 PS3 debug symbol YS::ACT::ExecTask(TASK*) (med)
+00188670	YS__ACT__Init	opus-helper	likely	E3 PS3 debug symbol YS::ACT::Init() (med)
+00188758	YS__ACT__can_control	opus-helper	likely	E3 PS3 debug symbol YS::ACT::can_control() (med)
+00188ac8	YS__PARTRAM__recharge	opus-helper	likely	E3 PS3 debug symbol YS::PARTRAM::recharge() (med)
+00188bb0	YS__PARTRAM__get_next_exp	opus-helper	likely	E3 PS3 debug symbol YS::PARTRAM::get_next_exp(int) const (med)
+00188c10	YS__PARTRAM__pop_weapon	opus-helper	likely	E3 PS3 debug symbol YS::PARTRAM::pop_weapon(int) (sim-med)
+00188fc0	YS__SAVERAM_BATTLE__new_game	opus-helper	likely	E3 PS3 debug symbol YS::SAVERAM_BATTLE::new_game() (sim-med)
+001890a8	YS__SAVERAM_BATTLE__inc_kill_count	opus-helper	likely	E3 PS3 debug symbol YS::SAVERAM_BATTLE::inc_kill_count(int) (med)
+00189228	YS__SAVERAM_BATTLE__inc_rccount	opus-helper	likely	E3 PS3 debug symbol YS::SAVERAM_BATTLE::inc_rccount(int) (med)
+00189f20	YS__ANMATR__each_range	opus-helper	likely	E3 PS3 debug symbol YS::ANMATR::each_range(float, void (*)(YS::ANMATR::RANGE const*, void*), void*) const (sim-med)
+0018a008	YS__ANMATR__each_trigger	opus-helper	likely	E3 PS3 debug symbol YS::ANMATR::each_trigger(float, float, void (*)(YS::ANMATR::TRIGGER const*, void*), void*) const (sim-med)
+0018a100	YS__COLLISION_DATA__next_elem	opus-helper	likely	E3 PS3 debug symbol YS::COLLISION_DATA::next_elem(int, YS::COLLISION_ELEM const*) (med)
+0018a1b8	YS__COLLISION_DATA__select	opus-helper	likely	E3 PS3 debug symbol YS::COLLISION_DATA::select(unsigned int, YS::COLLISION_ELEM const*) (med)
+0018aca8	YS__NPC__set_option_flag	opus-helper	likely	E3 PS3 debug symbol YS::NPC::set_option_flag(unsigned int) (sim-low)
+0018acd8	YS__NPC__set_time_param	opus-helper	likely	E3 PS3 debug symbol YS::NPC::set_time_param(YS::NPC::TIME_PARAM*) (med)
+0018b1d8	YS__NPC__talk_eye	opus-helper	likely	E3 PS3 debug symbol YS::NPC::talk_eye() (sim-med)
+0018b288	YS__NPC__before_talk	opus-helper	likely	E3 PS3 debug symbol YS::NPC::before_talk(kn::FVector const&, float) (med)
+0018b478	YS__NPC__check_run_action	opus-helper	likely	E3 PS3 debug symbol YS::NPC::check_run_action() (med)
+0018bae8	YS__NPC__check_friendship	opus-helper	likely	E3 PS3 debug symbol YS::NPC::check_friendship(YS::UNIT_DATA_RTN_PARAM const**) (med)
+0018bbf8	YS__NPC__get_start_rtn_action	opus-helper	sure	E3 PS3 debug symbol YS::NPC::get_start_rtn_action() (med); confirmed by vtable slot/ctor vtable/trap caller
+0018c150	YS__NPC__end_rtn_action	opus-helper	likely	E3 PS3 debug symbol YS::NPC::end_rtn_action() (sim-med)
+0018c960	YS__DAMAGE__set	opus-helper	likely	E3 PS3 debug symbol YS::DAMAGE::set(YS::ATTACK*, YS::ATTACKPARAM const*, YS::BTLOBJ*, int) (med)
+0018ca10	YS__DAMAGE__Free	opus-helper	likely	E3 PS3 debug symbol YS::DAMAGE::Free(YS::DAMAGE*) (sim-low)
+0018cd28	YS__DAMAGE__get_blow	opus-helper	likely	E3 PS3 debug symbol YS::DAMAGE::get_blow(float&, float&) (med)
+0018d620	YS__ATTACK__ExecTask	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK::ExecTask(TASK*) (med)
+0018d808	YS__ATTACK__get_pos	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK::get_pos() (sim-med)
+0018d840	YS__ATTACK__get_dir	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK::get_dir(YS::OBJ*) (sim-med)
+0018d940	YS__ATTACK__is_strike	opus-helper	sure	E3 PS3 debug symbol YS::ATTACK::is_strike(YS::BTLOBJ*) (med); confirmed by vtable slot/ctor vtable/trap caller
+0018da18	YS__ATTACK__force_strike	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK::force_strike(YS::BTLOBJ*, YS::ATTACKPARAM const*, int) (med)
+0018dc28	YS__ATTACK__check_bg_hit	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK::check_bg_hit(kn::FVector const&, kn::FVector const&) (med)
+0018ddc0	YS__ATTACK__hit_bg	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK::hit_bg(unsigned short, kn::FVector const&, dk::ObjOcc*&) (med)
+0018e040	YS__ATTACK__refresh	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK::refresh() (sim-med)
+0018e0d8	YS__ATTACK__set_team	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK::set_team(int) (sim-med)
+0018e108	YS__ATTACK__SetHitmarkPos	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK::SetHitmarkPos(kn::FVector const&, kn::FVector const&) (med)
+0018e160	YS__ATTACK_WORK__get_hitmark_pos	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK_WORK::get_hitmark_pos(YS::COLLISION const&) (med)
+0018e298	YS__ATTACK_WORK__hit	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK_WORK::hit(YS::BTLOBJ*, YS::COLLISION&) (med)
+0018e420	YS__ATTACK_WORK__hitmark	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK_WORK::hitmark(YS::BTLOBJ*, YS::DAMAGE*, YS::COLLISION const&, unsigned long long) (med)
+0018e698	YS__ATTACK_WORK__is_reflect_range	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK_WORK::is_reflect_range(YS::ATTACK_WORK&) (med)
+0018e7c0	YS__ATTACK_WORK__reflect	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK_WORK::reflect(YS::ATTACK_WORK*) (med)
+0018e8f0	YS__ATTACK_WORK__draw_refmark	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK_WORK::draw_refmark(ryj::PAX*, int, YS::ATTACK_WORK*) (med)
+0018eaf8	YS__ATTACK_WORK_MANAGER__add	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK_WORK_MANAGER::add(YS::ATTACK_WORK&) (med)
+0018eb98	YS__ATTACK_WORK_MANAGER__check_reflect	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK_WORK_MANAGER::check_reflect(YS::ATTACK_WORK&) (med)
+0018ee10	YS__ATTACK__Each	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK::Each(YS::ATTACK*) (sim-rerun-med)
+0018ee28	YS__ATTACK__EachMagic	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK::EachMagic(YS::ATTACK*) (sim-rerun-med)
+0018ee60	YS__ATTACK__Strike	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK::Strike(YS::BTLOBJ*, int, YS::BTLOBJ*, kn::FVector const&, bool) (med)
+0018ef98	YS__ATTACK__Replace	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK::Replace(YS::BTLOBJ*, YS::BTLOBJ*) (med)
+0018f010	YS__ATTACK__is_guard	opus-helper	likely	E3 PS3 debug symbol YS::ATTACK::is_guard() (med)
+0018f248	YS__trap_enemy_exec_damage_blow	opus-helper	likely	E3 PS3 debug symbol YS::trap_enemy_exec_damage_blow(BD_VALUE*) (med)
+0018f2a8	YS__trap_enemy_exec_damage_small	opus-helper	likely	E3 PS3 debug symbol YS::trap_enemy_exec_damage_small(BD_VALUE*) (sim-med)
+0018f3a8	YS__trap_enemy_count_damager	opus-helper	likely	E3 PS3 debug symbol YS::trap_enemy_count_damager(BD_VALUE*) (med)
+0018f858	YS__trap_attack_dup	opus-helper	likely	E3 PS3 debug symbol YS::trap_attack_dup(BD_VALUE*) (med)
+0018f940	YS__trap_attack_get_reflect_vector	opus-helper	likely	E3 PS3 debug symbol YS::trap_attack_get_reflect_vector(BD_VALUE*) (med)
+0018f9b8	YS__trap_attack_set_rc	opus-helper	likely	E3 PS3 debug symbol YS::trap_attack_set_rc(BD_VALUE*) (sim-med)
+0018fab0	YS__trap_attack_strike	opus-helper	likely	E3 PS3 debug symbol YS::trap_attack_strike(BD_VALUE*) (med)
+0018fb70	YS__trap_attack_set_line	opus-helper	likely	E3 PS3 debug symbol YS::trap_attack_set_line(BD_VALUE*) (sim-med)
+0018fcc0	YS__trap_magic_set_cost	opus-helper	likely	E3 PS3 debug symbol YS::trap_magic_set_cost(BD_VALUE*) (sim-med)
+0018fd10	YS__trap_teamwork_alloc	opus-helper	likely	E3 PS3 debug symbol YS::trap_teamwork_alloc(BD_VALUE*) (sim-med)
+0018fd40	YS__trap_enemy_exec_reflect	opus-helper	likely	E3 PS3 debug symbol YS::trap_enemy_exec_reflect(BD_VALUE*) (med)
+0018fde0	YS__trap_limit_camera_start	opus-helper	likely	E3 PS3 debug symbol YS::trap_limit_camera_start(BD_VALUE*) (med)
+0018fe48	YS__trap_limit_effect_start	opus-helper	likely	E3 PS3 debug symbol YS::trap_limit_effect_start(BD_VALUE*) (sim-med)
+0018fe80	YS__trap_limit_effect_start_pos	opus-helper	likely	E3 PS3 debug symbol YS::trap_limit_effect_start_pos(BD_VALUE*) (sim-med)
+001900d0	YS__TARGET__Init	opus-helper	likely	E3 PS3 debug symbol YS::TARGET::Init() (med)
+00190388	YS__TARGET__get_pos	opus-helper	likely	E3 PS3 debug symbol YS::TARGET::get_pos() const (med)
+001903d0	YS__TARGET__make_camera_collision	opus-helper	likely	E3 PS3 debug symbol YS::TARGET::make_camera_collision(YS::COLLISION*) const (sim-sib-high)
+00190570	YS__TARGET__Replace	opus-helper	likely	E3 PS3 debug symbol YS::TARGET::Replace(YS::OBJ*, YS::OBJ*) (med)
+00190a28	YS__TARGET__SetBeforePlayer	opus-helper	likely	E3 PS3 debug symbol YS::TARGET::SetBeforePlayer(YS::OBJ*, int) (sim-rerun-med)
+00190b30	YS__TARGET__search_lockon	opus-helper	likely	E3 PS3 debug symbol YS::TARGET::search_lockon(YS::PLAYER*) (med)
+00190d10	YS__TARGET__change	opus-helper	likely	E3 PS3 debug symbol YS::TARGET::change(YS::PLAYER*, float) (med)
+00191218	YS__TARGET__search_btlnpc	opus-helper	likely	E3 PS3 debug symbol YS::TARGET::search_btlnpc(YS::OBJ*, float) (med)
+001913d8	YS__TARGET__change_dir	opus-helper	likely	E3 PS3 debug symbol YS::TARGET::change_dir(YS::PLAYER*, kn::FVector const&) (sim-med)
+001918c8	YS__STATUS__CheckBattleMode	opus-helper	likely	E3 PS3 debug symbol YS::STATUS::CheckBattleMode() (med)
+00191938	YS__STATUS__Init	opus-helper	likely	E3 PS3 debug symbol YS::STATUS::Init() (sim-rerun2-med)
+001919d0	YS__STATUS__IsPrizeDrain	opus-helper	likely	E3 PS3 debug symbol YS::STATUS::IsPrizeDrain() (sim-rerun-med)
+001919f8	YS__STATUS__IsPeterpanPrizeDrain	opus-helper	likely	E3 PS3 debug symbol YS::STATUS::IsPeterpanPrizeDrain() (sim-rerun-med)
+00191a20	YS__STATUS__StopStart	opus-helper	likely	E3 PS3 debug symbol YS::STATUS::StopStart() (sim-med)
+00191a50	YS__STATUS__IsDisableZone	opus-helper	likely	E3 PS3 debug symbol YS::STATUS::IsDisableZone() (med)
+00191c50	YS__STATUS__IsFreeAbility	opus-helper	likely	E3 PS3 debug symbol YS::STATUS::IsFreeAbility() (sim-rerun-med)
+00191f20	YS__STOP_TABLE__Get	opus-helper	likely	E3 PS3 debug symbol YS::STOP_TABLE::Get(int) (sim-rerun-med)
+00191f78	YS__MESSAGE__Set	opus-helper	likely	E3 PS3 debug symbol YS::MESSAGE::Set(int, void*) (sim-med)
+001922c8	YS__MESSAGE__Exit	opus-helper	likely	E3 PS3 debug symbol YS::MESSAGE::Exit(int) (med)
+00192388	YS__MESSAGE__each	opus-helper	likely	E3 PS3 debug symbol YS::MESSAGE::each() const (med)
+00192440	YS__MESSAGE__is_control_code	opus-helper	likely	E3 PS3 debug symbol YS::MESSAGE::is_control_code(int) const (med)
+00192498	YS__MESSAGE__get_short	opus-helper	likely	E3 PS3 debug symbol YS::MESSAGE::get_short(int) const (med)
+00192a80	YS__MESSAGE__get_line_length	opus-helper	likely	E3 PS3 debug symbol YS::MESSAGE::get_line_length() const (med)
+00192cc0	YS__MESSAGE__Sprintf	opus-helper	likely	E3 PS3 debug symbol YS::MESSAGE::Sprintf(char*, char const*, ...) (med)
+00192f98	YS__MESSAGE__STYLE__reset	opus-helper	likely	E3 PS3 debug symbol YS::MESSAGE::STYLE::reset() (med)
+00192fb8	YS__MESSAGE__STYLE__get_h_scale	opus-helper	likely	E3 PS3 debug symbol YS::MESSAGE::STYLE::get_h_scale() const (med)
+00193038	YS__OBJ__draw	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::draw() (med)
+00193330	YS__OBJ__calc_bounding_box	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::calc_bounding_box() (med)
+00193be8	YS__OBJ__make_matrix_sub	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::make_matrix_sub(kn::FVector const&, kn::FVector const&, kn::FMatrix&) (med)
+00193e88	YS__OBJ__make_draw_matrix	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::make_draw_matrix() (med)
+001940b8	YS__OBJ__set_fog	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::set_fog(int, int, int, float, float) (sim-med)
+00194120	YS__OBJ__exec_fade	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::exec_fade() (med)
+00194218	YS__OBJ__set_tex_fade	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::set_tex_fade(float) (med)
+00194318	YS__OBJ__exec_pirate	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::exec_pirate() (med)
+001943e8	YS__OBJ__is_mirror	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::is_mirror() (med)
+001945a0	YS__OBJ__set_parts_color	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::set_parts_color(unsigned int, unsigned int, float) (sim-med)
+00194668	YS__OBJ__detach_camera	opus-helper	likely	E3 PS3 debug symbol YS::OBJ::detach_camera() (med)
+001947c0	YS__AREAINFO__Get	opus-helper	likely	E3 PS3 debug symbol YS::AREAINFO::Get(int, int) (med)
+00194878	YS__AREAINFO__IsKnown	opus-helper	likely	E3 PS3 debug symbol YS::AREAINFO::IsKnown(int, int) (sim-med)
+00194898	YS__AREAINFO__IsIndoor	opus-helper	likely	E3 PS3 debug symbol YS::AREAINFO::IsIndoor() (sim-rerun-med)
+00194908	YS__AREAINFO__IsGlow	opus-helper	likely	E3 PS3 debug symbol YS::AREAINFO::IsGlow() (sim-med)
+00194930	YS__AREAINFO__SetBgm	opus-helper	likely	E3 PS3 debug symbol YS::AREAINFO::SetBgm() (med)
+001949d0	YS__AREAINFO__IsShowNavimap	opus-helper	likely	E3 PS3 debug symbol YS::AREAINFO::IsShowNavimap() (sim-rerun-med)
+001955a8	YS__HISTORY__next	opus-helper	likely	E3 PS3 debug symbol YS::HISTORY::next(int) (sim-rerun2-med)
+001956d0	YS__HISTORY__set	opus-helper	likely	E3 PS3 debug symbol YS::HISTORY::set(int) (sim-sib-med)
+001957e8	YS__SPEC__SPEC	opus-helper	likely	E3 PS3 debug symbol YS::SPEC::SPEC() (sim-sib-med)
+00196388	YS__WORLDPOINT__AreaToNum	opus-helper	likely	E3 PS3 debug symbol YS::WORLDPOINT::AreaToNum(int, int) (sim-rerun-med)
+0017c690	YS__ACTION_JUMP__control	opus-helper	sure	slot 6 (control) of ACTION_JUMP vtable D_0034eb90; called as base by FLYJUMP control
+0017c8f0	YS__ACTION_JUMP__calc_movement	opus-helper	sure	slot 7 (calc_movement) of ACTION_JUMP vtable D_0034eb90
+00101ce0	__do_global_ctors_aux	opus-helper	sure	crtend.c source names it (crtstuff.c CRT_END)
+00101d38	call___do_global_ctors_aux	opus-helper	sure	crtend.c source names it (crtstuff.c stub)
+001065d8	kn__saveCameraState	opus-helper	likely	copies the 2 projections+cameras into backup arrays (inverse of 001067b8)
+001067b8	kn__restoreCameraState	opus-helper	likely	copies the backup projections+cameras back (inverse of 001065d8)
+001069a8	kn__getCameraMulti	opus-helper	sure	returns D_0033cc44, the flag setCameraMulti writes
+001069b8	kn__pushCameraNumber	opus-helper	sure	saves current camera number to previous, sets new
+00106a08	kn__getCameraIndex	opus-helper	sure	returns D_0033cc40 camera index used by kn__getProjection
+00106a60	kn__getCamera	opus-helper	likely	same pattern as kn__getProjection on the camera arrays D_003a7f70/D_003a8090
+00106ab8	kn__Projection__Projection	opus-helper	sure	static init constructs each projection with it
+00106af0	kn__Projection__makePerspective	opus-helper	likely	builds a perspective matrix from near/far/scale/aspect; called by calcMatrix
+00106f40	kn__Projection__fovXToFovY	opus-helper	likely	vertical FOV from horizontal FOV via screen distance (same math as setFOV)
+00106fe8	kn__Projection__setScreenZ	opus-helper	sure	stores screenZ (+64) and recomputes both FOVs; getScreenZ reads +64
+001070a8	kn__Projection__getNearZ	opus-helper	likely	returns +108, the nearZ used by makePerspective
+001070c8	kn__Camera__Camera	opus-helper	sure	sets Camera vtable; static init constructs cameras with it
+001070f8	kn__Camera__deletingDtor	opus-helper	sure	slot 2 of Camera vtable D_0033cc50; sets vtable then frees
+00107118	kn__Camera__calcViewMatrix	opus-helper	likely	look-at matrix from eye/at/up then roll
+00107300	kn__Camera__lookAtRoll	opus-helper	likely	stores eye/at (+80/+96) and roll (+128)
+00107388	kn__Camera__getEyeFromMatrix	opus-helper	likely	inverts the view matrix to recover the eye position
+00107478	kn__Camera__getReference	opus-helper	sure	copies +0x60 (reference, set by setReference)
+001074c0	kn__Camera__rotateAroundReference	opus-helper	likely	rotates position around reference by angle on an axis mode
+00107700	kn__Camera__pan	opus-helper	likely	moves eye along the view plane side/up axes by dx,dy
+00107d20	camera_static_init_destruct	opus-helper	sure	static init: constructs projections/cameras for camera.cpp
+00108028	camera_global_ctors	opus-helper	sure	calls 00107d20(1,0xffff)
+00113628	kn__FriendPersonality__FriendPersonality_base	opus-helper	sure	sets base vtable D_00345cf8 (holds FriendPersonality::start_limit), obj +4, data +8; every friend ctor calls it
+00113648	kn__FriendPersonality__FriendPersonality	opus-helper	sure	identical twin of 00113628 (C1/C2 pair)
+00113668	kn__FriendPersonality__dtor_base	opus-helper	sure	resets base vtable D_00345cf8; every friend dtor calls it
+00113688	kn__FriendPersonality__deletingDtor	opus-helper	sure	slot 1 of base vtable D_00345cf8; resets vtable then AREA::Free
+001137e8	kn__FriendPersonality__getActionTable	opus-helper	likely	returns +16, the action table pointer the ctors store
+00114770	kn__Donald__Donald_base	opus-helper	likely	vtable D_003461e8; action table D_00345f10 = fire/blizzard/thunder/cure + lk variants
+001147b8	kn__Donald__Donald	opus-helper	likely	twin of 00114770 (C1)
+00114800	kn__Donald__dtor_base	opus-helper	sure	resets vtable D_003461e8, calls FriendPersonality dtor
+00114828	kn__Donald__dtor	opus-helper	sure	slot 0 of vtable D_003461e8
+00114850	kn__Donald__deletingDtor	opus-helper	sure	slot 1 of vtable D_003461e8; dtor then AREA::Free
+001148d0	kn__Goofy__Goofy	opus-helper	likely	vtable D_003464b0; action table D_00346220 = tornado/blade/turbo/jet/ball (Goofy Tornado/Bash/Turbo)
+00114918	kn__Goofy__dtor_base	opus-helper	sure	resets vtable D_003464b0, calls FriendPersonality dtor
+00114940	kn__Goofy__dtor	opus-helper	sure	slot 0 of vtable D_003464b0
+00114968	kn__Goofy__deletingDtor	opus-helper	sure	slot 1 of vtable D_003464b0
+00114d48	kn__Mulan__Mulan	opus-helper	likely	vtable D_00346960; action table D_003467f0 = mushufire/flametongue
+00114d90	kn__Mulan__dtor_base	opus-helper	sure	resets vtable D_00346960
+00114db8	kn__Mulan__dtor	opus-helper	sure	slot 0 of vtable D_00346960
+00114de0	kn__Mulan__deletingDtor	opus-helper	sure	slot 1 of vtable D_00346960
+00114e38	kn__Mulan__actFlametongue	opus-helper	likely	handler of the "flametongue" row in Mulan's action table
+00108d68	kn__VU1DrawContext__setFrame	opus-helper	sure	stores +0 and sends GS reg 0x4c FRAME_1 when changed (same fields as setPacket)
+00108dd8	kn__VU1DrawContext__setZbuf	opus-helper	sure	stores +8, sends GS reg 0x4e ZBUF_1
+00108e48	kn__VU1DrawContext__setTest	opus-helper	sure	stores +16, sends GS reg 0x47 TEST_1
+00108eb8	kn__VU1DrawContext__setAlpha	opus-helper	sure	stores +24, sends GS reg 0x42 ALPHA_1
+00108f28	kn__VU1DrawContext__setFogcol	opus-helper	sure	stores +32, sends GS reg 0x3d FOGCOL
+00108f98	kn__VU1DrawContext__setRgbaq	opus-helper	sure	stores +40, sends GS reg 0x01 RGBAQ
+00109008	kn__VU1DrawContext__flush	opus-helper	likely	if the dirty byte +48 is set, closes the packet (00134450) and clears it
+00109040	kn__VU1DrawContext__getFrame	opus-helper	sure	returns +0 (FRAME, see setFrame)
+00109048	kn__VU1DrawContext__getZbuf	opus-helper	sure	returns +8 (ZBUF)
+00109050	kn__VU1DrawContext__getTest	opus-helper	sure	returns +16 (TEST)
+00109058	kn__VU1DrawContext__getAlpha	opus-helper	sure	returns +24 (ALPHA)
+00109060	kn__VU1DrawContext__getFogcol	opus-helper	sure	returns +32 (FOGCOL)
+00109068	kn__VU1DrawContext__getRgbaq	opus-helper	sure	returns +40 (RGBAQ)
+001091c8	draw_buffers_alloc	opus-helper	likely	allocates the packet buffer and n*88/n*288 tables via the allocator vtable, then resets
+00109280	draw_buffers_free	opus-helper	likely	frees the three buffers allocated by draw_buffers_alloc
+00109070	draw_buffers_reset	opus-helper	likely	clears the per-entry tables allocated by draw_buffers_alloc
+00109330	draw_reset_bound_texture	opus-helper	likely	sets the current texture id D_00340eac to -1
+00109360	draw_bind_texture	opus-helper	likely	if id differs from D_00340eac, sends that entry's texture regs and stores the id
+00103c70	MENU__ClearMapJump	opus-helper	sure	clears D_0032ba2c, the value MENU::SetMapJump stores
+00103c90	MENU__IsMapJump	opus-helper	sure	returns D_0032ba2c != 0 (set by MENU::SetMapJump)
+00103ca0	MENU__ExecMapJump	opus-helper	likely	reads the D_0032ba2c map-jump mode, clears it, then performs the jump per mode
+00103b78	MENU__CreateThread	opus-helper	sure	TASK_MANAGER::create_thread on the menu task manager D_0032b9ec (like GUMIMENU::CreateThread)
+00103b48	MENU__CreateTask	opus-helper	sure	TASK_MANAGER::create_task on the menu task manager
+00103480	MENU__initialize	opus-helper	likely	installs the menu game-mode exec/end hooks in D_0032b9e8 and resets menu state; pairs with MENU::finalize
+001031d0	MENU__exec	opus-helper	likely	game-mode exec hook installed by MENU__initialize (calls MENU::finalize, opens camp menu)
+001037b8	MENU__startPauseTask	opus-helper	likely	creates the MENU::pauseExecTask task and sets the running flag read by MENU::isRunning
+00112780	kn__Friend__callFromScript	opus-helper	sure	calls FriendLayout::callFromScript (+3324) set by setCallFromScript
+001129d8	friend_obj_list_push	opus-helper	likely	appends an object to the 8-entry list D_00341788 (count D_003417a8)
+00112a58	friend_obj_list_get	opus-helper	likely	returns list D_00341788 entry by index, negative counts from the end
+001127c0	friend_obj_list_compact	opus-helper	likely	drops entries of D_00341788 whose object no longer exists (YS::OBJ::is_exist)
+00102e18	TITLE__Init	opus-helper	likely	installs TITLE::Setup/TITLE::Ensure into the title game-mode struct D_0032b9a0
+00102e90	TITLE__GetAllocator	opus-helper	sure	returns the title allocator D_0032b9cc (same shape as AREA::GetAllocator)
+00102ea0	TITLE__Alloc	opus-helper	sure	alloc through the title allocator vtable (same shape as AREA::Alloc)
+00102ed8	TITLE__Free	opus-helper	sure	free through the title allocator vtable (same shape as AREA::Free)
+00102f08	TITLE__CreateTask	opus-helper	sure	TASK_MANAGER::create_task on the title mode task manager (like FIELD::CreateTask)
+00102f38	TITLE__CreateThread	opus-helper	sure	TASK_MANAGER::create_thread on the title mode task manager
+00104560	GUMIMENU__Init	opus-helper	likely	installs setup/ensure hooks into the gumi-menu game-mode struct D_0032ba90 (same as TITLE/GUMIBATTLE)
+00104588	GUMIMENU__CreateTask	opus-helper	sure	TASK_MANAGER::create_task on the gumi-menu task manager D_0032ba90.manager
+00104080	GUMIBATTLE__Init	opus-helper	likely	installs GUMIBATTLE::Setup/Ensure into the gumi-battle game-mode struct D_0032ba48
+001051b8	AREA__getDebugString	opus-helper	sure	formats "%s(%d) " area name/entrance plus layout/event/btl ids into a static buffer
+00104d30	AREA__set	opus-helper	likely	copies world/area/entrance from another AREA and looks up its layout/event/btl ids in D_0032bb30
+001052a8	AREA__setCurrent	opus-helper	likely	AREA__set on the current area D_0032bae0 and records world/area/entrance in D_0032bb30
+00104cf0	area_ids_merge	opus-helper	likely	copies each of three u16 ids unless the source is 0xffff
+00104a48	AREA__mainThread	opus-helper	likely	thread function created with create_thread(D_0032b96c, ..., 0x2000) by the area start code; jump loop
+001060b8	kn__MemoryAllocator__MemoryAllocator_base	opus-helper	sure	sets vtable D_0033cc18 (alloc/free/.../D1/D0), base and size, then resets
+001060e0	kn__MemoryAllocator__MemoryAllocator	opus-helper	sure	twin of 001060b8 (C1)
+00106108	kn__MemoryAllocator__reset	opus-helper	likely	rebuilds the single free block covering the whole managed range
+00106158	kn__MemoryAllocator__deletingDtor	opus-helper	sure	slot 6 (D0) of vtable D_0033cc18; resets vtable then frees
+001024b0	TASK_MANAGER__allocTask	opus-helper	likely	allocates a 288-byte task record from the manager allocator and clears its links
+00102528	TASK_MANAGER__insertTask	opus-helper	likely	links a task node into the manager list, ordered by key (priority)
+001025f8	TASK_MANAGER__removeTask	opus-helper	likely	unlinks a task node (fixing the iterator) and finishes it with 001022e8
+001022e8	TASK__finish	opus-helper	likely	calls the task end callback (+48) and releases its context (+52)
+00102688	TASK_MANAGER__killTasks	opus-helper	likely	removes every task whose flags match mask/value
+00102730	TASK_MANAGER__killAllTasks	opus-helper	likely	TASK_MANAGER__killTasks with mask 0 (every task)
+00102750	TASK_MANAGER__destroy	opus-helper	likely	kills all tasks, then calls the object's deleting destructor (vtable slot 1)
+001028b0	TASK_MANAGER__execTasks	opus-helper	likely	runs each task matching mask/value with the current-task global D_0032b940 set
+001029e8	TASK_MANAGER__execAllTasks	opus-helper	likely	TASK_MANAGER__execTasks with mask 0
+00102a08	TASK_MANAGER__countTasks	opus-helper	likely	counts the nodes of the task list
+00102a38	TASK_MANAGER__hasTask	opus-helper	likely	returns 1 if a task with the given key is in the list
+00102350	TASK__exec	opus-helper	likely	runs one task: plain function, or resumes its coroutine context
+00102c48	FIELD__CreateThread	opus-helper	sure	TASK_MANAGER::create_thread on the field task manager D_0032b96c (next to FIELD::CreateTask)
+00102c90	field_static_init_destruct	opus-helper	sure	static init (1,0xffff) of the field game-mode object D_0032b968
+00103ec0	menu_static_init_destruct	opus-helper	sure	static init (1,0xffff) of unit_001031b0 (MENU)
+00105f00	WORLD__GetIdFromCode	opus-helper	likely	looks up a 2-letter world code in the 19-entry table D_0033cbb8 (the table WORLD::GetName uses)
+00105748	SAVERAM__Init	opus-helper	likely	clears the 0x10fc0-byte save block and initializes each sub-block
+0010f918	kn__Friend__disableInertia	opus-helper	sure	mirror of kn__Friend::enableInertia: clears bit 0x4000 of +0xb7c or switches motion 32->31

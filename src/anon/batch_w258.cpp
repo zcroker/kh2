@@ -62,7 +62,7 @@ typedef void (*VF12)(u8*);
 void func_002c1200(u8* p);  // 0x002c1200: definition moved into src/anon/unit_002c10e0.cpp
 
 void Aabbox_init(Box3w258*) asm("_ZN2dk6Aabbox4initEv");
-void func_0016ac38(u8*, s32, s32, s32, s32);
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
 void YS__OBJCLSN__calc_bounding_box(void*, Box3w258*);
 V4w258* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 void Ti__MGJumpGimObj__appear_prize(u8*, V4w258*);

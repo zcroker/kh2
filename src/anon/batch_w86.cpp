@@ -6,7 +6,7 @@ struct LNode { u8 p0[44]; s32 key; u8 p48[8]; LNode* link[2]; };  // link[0]=nex
 struct LHead { LNode* head; LNode* tail; };
 struct LList { u8 p0[8]; LHead ls; u8 p16[256]; LNode* cur; };
 static inline LNode* LNext(LHead* l, LNode* n) { if (!n) return l->head; return n->link[0]; }
-extern "C" void func_00102528(LList* l, LNode* n);
+extern "C" void TASK_MANAGER__insertTask(LList* l, LNode* n);
 // 00102528: moved to src/global/unit_001022c0.cpp
 }
 
@@ -83,10 +83,10 @@ struct Obj {
 extern "C" {
 extern u8 D_003476f0[];
 extern u8 D_00347588[];
-void func_00113628(Obj*);
+void kn__FriendPersonality__FriendPersonality_base(Obj*);
 void func_0031a060(void*);
 FU* func_00114490(Obj*, s32);
-void func_0011b6a8(void*);
+void fmatrix_set_identity(void*);
 void func_00117910(Obj*, s32);  // entry64_clear_fields
 void func_00117b38(Obj* o);  // 0x00117b38: definition moved into src/anon/unit_001178b8.cpp
 }
@@ -101,9 +101,9 @@ struct Elem { s32 vt; };
 struct Obj { void* vt; u32* tbl; u8 p8[8]; s32 n; s32 a[3]; s32 b[3]; };
 extern "C" {
 extern u8 D_00347a90[];
-void func_0011ee18(Obj*);  // obj_ctor_347940
-void func_0011f2f0(Elem*);
-void func_00123ac0(Obj* o);  // 0x00123ac0: definition moved into src/anon/unit_00123990.cpp
+void kn__Model__ctor(Obj*);  // obj_ctor_347940
+void kn__modelSetup(Elem*);
+void kn__ModelMulti__ctor(Obj* o);  // 0x00123ac0: definition moved into src/anon/unit_00123990.cpp
 }
 }
 
@@ -138,7 +138,7 @@ struct Mats { u8 p0[16]; Mtx m; };
 extern "C" {
 extern Cam* D_00347f80;
 Mtx* kn__getProjection(s32);  // buffer_get_256
-Mats* func_00106a60(s32);  // buffer_get_by_index
+Mats* kn__getCamera(s32);  // buffer_get_by_index
 void func_00139c90(void);  // 0x00139c90: definition moved into src/anon/unit_001393c8.cpp
 }
 }
@@ -148,8 +148,8 @@ namespace n00147050 {
 struct Node { s16 link[8]; u8 box[32]; };
 struct Graph { u32 f0; Node* nodes; };
 extern "C" {
-s32 func_00144d90(void*, void*);
-s32 func_00147050(Graph* g, s32 idx, u8* c, s32 depth, s32* best);  // 0x00147050: definition moved into src/anon/unit_00145600.cpp
+s32 dk__Aabbox__fitsInBox(void*, void*);
+s32 dk__OctDrawFile__findDrawObject(Graph* g, s32 idx, u8* c, s32 depth, s32* best);  // 0x00147050: definition moved into src/anon/unit_00145600.cpp
 }
 }
 
@@ -175,7 +175,7 @@ typedef void (*VFn)(Obj*);
 struct Obj { VFn* vt; u8 p4[152]; s32 f156; u8 p160[104]; u32 f264; u8 p268[500]; u8 sub768[388]; void* f1156; };
 extern "C" {
 void func_00187b90(void*);
-void func_0016cab8(void*);
+void YS__VM__dtor(void*);
 void func_0016c7d8(void*);
 void func_001de450(void*);
 void ryj__PAX__ensure(void*);
@@ -219,7 +219,7 @@ struct Hdr { u32 f0; s32 n; u8 data[1]; };
 struct Def { u8 p0[12]; u16 f12; };
 struct Item { u8 p0[8]; Def* def; u8 p12[40]; u8* f52; };
 extern "C" {
-Hdr* func_00181ba8(void*);
+Hdr* YS__AREADATA__GetUnitData(void*);
 Item* func_00199970(s32);
 void func_00199aa0(Item*, void*, u8*);
 void* func_00182780(s32);
@@ -250,7 +250,7 @@ struct Hdr { u8 f0; u8 n; u16 off; };
 typedef void (*KFn)(Key*, void*);
 static inline bool InRange(f32 t, f32 lo, f32 hi) { return (lo < t && t <= hi) || (hi < 0.0f && t == lo); }
 extern "C" {
-void func_0018a008(Hdr* h, KFn fn, void* arg, f32 lo, f32 hi);  // 0x0018a008: definition moved into src/anon/unit_00189d38.cpp
+void YS__ANMATR__each_trigger(Hdr* h, KFn fn, void* arg, f32 lo, f32 hi);  // 0x0018a008: definition moved into src/anon/unit_00189d38.cpp
 }
 }
 
@@ -273,11 +273,11 @@ struct Q { u8 p0[40]; s32 f40; };
 extern "C" {
 Q* func_001050d8(s32);
 void YS__ATTACK__ATTACK_2(Q*, s32, s32, s32, s32, s32, s32);
-Res* func_0018da18(Q*, Tgt*, s32, s32);
+Res* YS__ATTACK__force_strike(Q*, Tgt*, s32, s32);
 Res* YS__ATTACK__strike(Q*, Tgt*, s32, s32);
-void func_0018ca10(Res*);  // alloc_from_pool_magic
+void YS__DAMAGE__Free(Res*);  // alloc_from_pool_magic
 void func_0018f028(Q*);
-s32 func_0018ee60(s32 a, s32 b, Tgt* t, QWord* v, u8 flag);  // 0x0018ee60: definition moved into src/anon/unit_0018d050.cpp
+s32 YS__ATTACK__Strike(s32 a, s32 b, Tgt* t, QWord* v, u8 flag);  // 0x0018ee60: definition moved into src/anon/unit_0018d050.cpp
 
 }
 }
@@ -289,7 +289,7 @@ struct Obj;
 typedef void (*OFn)(Obj*, Ent*, s32);
 struct Obj { OFn* vt; };
 extern "C" {
-void func_0017f488(void*, s32, f32, f32);
+void YS__MOTION__start_2(void*, s32, f32, f32);
 void func_0017f5e0(void*, s32, f32, f32, void (*)(void));
 void func_00195c80(void);
 s32 func_00143448(u16);

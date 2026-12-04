@@ -28,7 +28,7 @@
     KEEP(out/build/src/common/area.o(.ctors))  /* _GLOBAL__I_D_0032bad8 */
     KEEP(out/build/src/common/saveram.o(.ctors))  /* _GLOBAL__I_func_00105748 */
     KEEP(out/build/src/common/shop.o(.ctors))  /* _GLOBAL__I_D_0033cb80 */
-    LONG(ABSOLUTE(func_00108028))  /* src/naka/libkn/camera.cpp */
+    LONG(ABSOLUTE(camera_global_ctors))  /* src/naka/libkn/camera.cpp */
     LONG(ABSOLUTE(func_0010b418))  /* src/anon/unit_0010aef0.cpp */
     LONG(ABSOLUTE(func_001135e8))  /* src/anon/unit_001117d8.cpp */
     LONG(ABSOLUTE(_Z13func_00119bb8jjjj))  /* src/anon/unit_001195a8.cpp */

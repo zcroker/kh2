@@ -24,7 +24,7 @@ void func_0026ff30(void);  // 0x0026ff30: definition moved into src/anon/unit_00
 /* 002d5bd8 */
 struct w1736_In { u8 p[4]; s32 kind; };
 struct w1736_Ob { u8 p[0xc]; w1736_In* in; };
-u8 func_00179b68(w1736_Ob*);
+u8 YS__PLAYER___OVR_is_star(w1736_Ob*);
 
 s32 func_002d5bd8(w1736_Ob* o);  // 0x002d5bd8: definition moved into src/anon/unit_002d4548.cpp
 

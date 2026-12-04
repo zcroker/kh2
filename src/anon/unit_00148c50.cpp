@@ -34,7 +34,7 @@ struct Sys83 { u8 d[1]; };
 struct Tree83 {
     u8 pad0[4]; Node83* nodes; Tri83* tris; u8 pad1[560 - 12]; Sys83 sys; u8 pad2[0x5364 - 561]; u16* list;
 };
-s32 func_00144d10(Box83*, void*) asm("func_00144d10");
+s32 dk__Aabbox__intersectInBox(Box83*, void*) asm("dk__Aabbox__intersectInBox");
 s32 func_00146730(Sys83*, Box83*) asm("func_00146730");
 /*TARGET 00148c50*/
 void func_00148c50(Tree83* t, s32 node, void* q, s32* cnt, s32 k, void* x) asm("func_00148c50");
@@ -51,7 +51,7 @@ void func_00148c50(Tree83* t, s32 node, void* q, s32* cnt, s32 k, void* x) {
     s32 end = n->last;
     s32 i = n->first;
     for (; i < end; i++) {
-        if (t->tris[i].on && func_00144d10(&t->tris[i].box, q)) {
+        if (t->tris[i].on && dk__Aabbox__intersectInBox(&t->tris[i].box, q)) {
             u8 g = t->tris[i].grp;
             asm("" : : "r"(kp), "r"(end));
             if (g == k || g == kp || g == km) {
@@ -72,7 +72,7 @@ void func_00148c50(Tree83* t, s32 node, void* q, s32* cnt, s32 k, void* x) {
     for (j = 0; j < 8; j++) {
         s32 c = n->child[j];
         if (c == -1) break;
-        if (func_00144d10(&t->nodes[c].box, q) == 1) func_00148c50(t, c, q, cnt, k, xx);
+        if (dk__Aabbox__intersectInBox(&t->nodes[c].box, q) == 1) func_00148c50(t, c, q, cnt, k, xx);
     }
 }
 }  // namespace n00148c50

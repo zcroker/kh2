@@ -80,7 +80,7 @@ s32 func_00103560(void) asm("func_00103560");
 void func_00103500(s32) asm("func_00103500");
 s32 func_00253380(u32) asm("func_00253380");
 void func_00253538(s32) asm("func_00253538");
-void func_001037b8(void) asm("func_001037b8");
+void MENU__startPauseTask(void) asm("MENU__startPauseTask");
 void Tz__CampMenu__Start(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19Tz__CampMenu__Startjjjj");
 /*TARGET 00253180*/
 void Tz__CampMenu__Start(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19Tz__CampMenu__Startjjjj");
@@ -112,7 +112,7 @@ void Tz__CampMenu__Start(u32 a0, u32 a1, u32 a2, u32 a3) {
     if (flag) return;
     if (!func_00253380(a0)) {
         func_00103500(e->id);
-        func_001037b8();
+        MENU__startPauseTask();
         return;
     }
     func_00253538(e->id);
@@ -242,14 +242,14 @@ namespace n00253538 {
 void func_00288648(void) asm("func_00288648");
 s16* func_00253330(s32) asm("func_00253330");
 void func_00103500(s32) asm("func_00103500");
-void func_001037b8(void) asm("func_001037b8");
+void MENU__startPauseTask(void) asm("MENU__startPauseTask");
 void CampMenu_StartBasic(s32) asm("_ZN2Tz8CampMenu10StartBasicEi");
 /*TARGET 00253538*/
 void CampMenu_StartBasic(s32) asm("_ZN2Tz8CampMenu10StartBasicEi");
 void CampMenu_StartBasic(s32) {
     func_00288648();
     func_00103500(func_00253330(10)[1]);
-    func_001037b8();
+    MENU__startPauseTask();
 }
 }  // namespace n00253538
 

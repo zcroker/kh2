@@ -41,7 +41,7 @@ s32 func_00135d00(void*, s32);
 void func_00135bd0(void*, s32);
 void dk__LockOn__end(W1650Lock*);
 W1650Lock* func_0013e610(s32);
-W1650QW func_00190388(W1650Tgt*);
+W1650QW YS__TARGET__get_pos(W1650Tgt*);
 W1650QW func_0011a858(W1650Fps*);
 static inline s32 W1650_next(void* obs, s32 prev) {
     s32 i = 0;

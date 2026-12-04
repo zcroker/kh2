@@ -9,7 +9,7 @@ extern u8 D_0034a720[];
 void func_0031a838(void*);
 void func_00239700(void*);
 void func_0031cc28(void*);
-void func_00152b50(void*);
+void dk__LEVELUP_INFO__create(void*);
 }
 inline void* operator new(unsigned int, void* p) { return p; }
 inline void* operator new[](unsigned int, void* p) { return p; }

@@ -37,11 +37,11 @@ struct W2044Obj {
 extern "C" {
 s32 func_001c0cd8(W2044Obj*);
 s32 func_0019c400(W2044Obj*);
-f32 func_0017ce80(f32, f32, f32);
+f32 YS__MATH__TurnRadian(f32, f32, f32);
 void func_0016ae58(W2044Obj*, f32);
 void func_002ccf98(void*, W2044Obj*);
 void func_001b04d8(void*);
-void func_00194318(W2044Obj*);
+void YS__OBJ__exec_pirate(W2044Obj*);
 extern f32 D_00349e10;
 
 static inline u32 t264a(W2044Obj* o) { return o->f264 & 0x800000; }

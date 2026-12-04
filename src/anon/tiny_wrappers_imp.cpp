@@ -1,7 +1,7 @@
 #include "../common/types.h"
 
-u32 func_0011c828(u32, u32, u32, u32);
-u32 func_001393f8(u32, u32, u32, u32);
+u32 kn__ModelObj__setStealth(u32, u32, u32, u32);
+u32 dk__Obj2D__DestroyLoop(u32, u32, u32, u32);
 u32 dk__COMMAND_DRAW__on(u32, u32, u32, u32);
 u32 dk__GAUGE_DRAW__on(u32, u32, u32, u32);
 u32 func_001431e8(u32, u32, u32, u32);
@@ -16,7 +16,7 @@ u32 func_0016bd60(u32, u32, u32, u32);
 u32 func_00170950(u32, u32, u32, u32);
 u32 YS__PLAYER___OVR_leave_req(u32, u32, u32, u32);
 extern "C" u32 func_0017fd30(u32, u32, u32, u32) asm("_ZN2YS6MOTION4syncEPS0_");
-u32 func_00185050(u32, u32, u32, u32);
+u32 YS__OBJ__create_active_path(u32, u32, u32, u32);
 u32 func_001afa50(u32, u32, u32, u32);
 u32 func_001b3cb0(u32, u32, u32, u32);
 u32 func_001be4e0(u32, u32, u32, u32);
@@ -71,9 +71,9 @@ u32 func_00143328(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143328: definition mo
 
 u32 func_0014ce30(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014ce30: definition moved into src/anon/unit_0014c7f0.cpp
 
-u32 func_0014f648(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f648: definition moved into src/anon/unit_0014ecb8.cpp
+u32 dk__INFORMATION__openNextExp(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f648: definition moved into src/anon/unit_0014ecb8.cpp
 
-u32 func_0014f668(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f668: definition moved into src/anon/unit_0014ecb8.cpp
+u32 dk__INFORMATION__openGetMunny(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f668: definition moved into src/anon/unit_0014ecb8.cpp
 
 u32 func_001720d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001720d0: definition moved into src/anon/unit_00171e58.cpp
 

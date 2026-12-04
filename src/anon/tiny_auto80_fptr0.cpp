@@ -4,29 +4,29 @@ u32 func_00136968();
 u32 func_00137fb8();
 u32 func_0013b458();
 u32 dk__COMMAND_DRAW__on();
-u32 func_0013b508();
+u32 dk__COMMAND_DRAW__off();
 u32 func_0013d9e0();
 u32 dk__GAUGE_DRAW__on();
-u32 func_0013db60();
+u32 dk__GAUGE_DRAW__off();
 u32 dk__LockOn__init();
 u32 func_0014a4f0();
 u32 func_0014ad20();
 u32 func_0014d680();
 u32 func_0014d8a8();
 u32 func_0014dfa8();
-u32 func_0014f1f8();
-u32 func_0014f200();
-u32 func_0014f238();
-u32 func_0014f250();
+u32 dk__LAYER_MAP__on();
+u32 dk__LAYER_MAP__off();
+u32 dk__LAYER_MISSION__on();
+u32 dk__LAYER_MISSION__off();
 u32 func_0014f2b0();
 u32 func_0014f2d8();
-u32 func_00153140();
+u32 dk__LEVELUP_INFO__on();
 u32 dk__LEVELUP_INFO__off();
 u32 func_0015b770();
 u32 dk__Exp__on();
 u32 func_0015b7a0();
 u32 func_0016c770();
-u32 func_00179bc8();
+u32 YS__PLAYER__FieldInit();
 u32 func_00182d80();
 u32 func_0018d790();
 u32 func_0019ef60();
@@ -60,12 +60,12 @@ u32 func_002c2458();
 u32 func_002f1808();
 u32 func_002f1850();
 u32 func_00136ab8();
-u32 func_00138128();
+u32 dk__TREASURE_INFO__on();
 u32 dk__TREASURE_INFO__off();
 u32 func_0014a470();
 u32 func_0014d008();
-u32 func_0014f178();
-u32 func_0014f1a0();
+u32 dk__LAYER_ETC__on();
+u32 dk__LAYER_ETC__off();
 u32 dk__LEVELUP_INFO__init();
 u32 func_0015c1b0();
 u32 func_0015c1f0();
@@ -86,11 +86,11 @@ u32 func_00138620(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00138620: definition mo
 
 u32 func_0014f118(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f118: definition moved into src/anon/unit_0014ecb8.cpp
 
-u32 func_0014f178(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f178: definition moved into src/anon/unit_0014ecb8.cpp
+u32 dk__LAYER_ETC__on(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f178: definition moved into src/anon/unit_0014ecb8.cpp
 
-u32 func_0014f1a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f1a0: definition moved into src/anon/unit_0014ecb8.cpp
+u32 dk__LAYER_ETC__off(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f1a0: definition moved into src/anon/unit_0014ecb8.cpp
 
-u32 func_0014f288(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f288: definition moved into src/anon/unit_0014ecb8.cpp
+u32 dk__LAYER_COMMON__finalizer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f288: definition moved into src/anon/unit_0014ecb8.cpp
 
 u32 func_0014f2b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f2b0: definition moved into src/anon/unit_0014ecb8.cpp
 

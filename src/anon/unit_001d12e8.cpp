@@ -53,7 +53,7 @@ s32 func_001d1190(u8* p, Msg* m) {
 
 // ---- 001d12e8 from src/anon/batch_w1672.cpp
 namespace n001d12e8 {
-void f17f488_w1672(u8*, int, float, float) asm("_Z13func_0017f488iiff");
+void f17f488_w1672(u8*, int, float, float) asm("_Z19YS__MOTION__start_2iiff");
 void motion_push_w1672(u8*, u32, f32, f32, u32) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 u32 member_Get_w1672(s32) asm("_ZN2YS6MEMBER3GetEi");
 u32 member_get_part_w1672(u32, s32) asm("_ZNK2YS6MEMBER8get_partEi");
@@ -70,7 +70,7 @@ void func_001d12e8(u8* p, u32 b) {
 
 // ---- 001d1380 from src/anon/batch_w1672.cpp
 namespace n001d1380 {
-void f17f488_w1672(u8*, int, float, float) asm("_Z13func_0017f488iiff");
+void f17f488_w1672(u8*, int, float, float) asm("_Z19YS__MOTION__start_2iiff");
 u32 GetSystemPax_w1672(void) asm("_ZN2YS6EFFECT12GetSystemPaxEv");
 u32 ryj__PAX__start(u32, u32, u32, u32, u32, u8*) asm("ryj__PAX__start");
 void func_001a1b30(u32, u32) asm("func_001a1b30");

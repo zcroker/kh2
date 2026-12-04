@@ -84,7 +84,7 @@ void* getgopher_w256(H2d*) asm("_ZN2Ti12MGHachimitsu10get_gopherEv");
 s32 isattach_w256(void*) asm("_ZN2YS3OBJ9is_attachEv");
 void addcount_w256(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
 R2d* fmat_w256(H2d*) asm("_ZN2kn7FMatrixaSERKS0_");
-void f17f488_w256(void*, s32, f32, f32) asm("_Z13func_0017f488iiff");
+void f17f488_w256(void*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void func_002db210(void*) asm("func_002db210");
 void func_002dbd30(void*, f32) asm("func_002dbd30");
 /*TARGET 002da120*/
@@ -113,7 +113,7 @@ struct Info_2da238 { u8 pad[16]; s16 radius; };
 struct Obj_2da238 { u8 pad[1344]; Vec_2da238 pos; u8 pad2[3056 - 1344 - 16]; void* target; };
 s32 is_attach_2da238(void* o) asm("_ZN2YS3OBJ9is_attachEv");
 s32 is_separate_blow_2da238(void* o) asm("_ZN2Ti14MGHachimitsuPo16is_separate_blowEv");
-Info_2da238* func_0016bc20(void*, s32, s32) asm("func_0016bc20");
+Info_2da238* YS__OBJ__search_collision(void*, s32, s32) asm("YS__OBJ__search_collision");
 Vec_2da238* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 extern s32 D_00361f60 asm("D_00361f60");
 // VU0 distance between two points.
@@ -128,7 +128,7 @@ static inline f32 dist_2da238(const Vec_2da238* a, const Vec_2da238* b) {
 }
 static inline bool in_reach_2da238(Obj_2da238* self) {
     if (is_attach_2da238(self->target) || is_separate_blow_2da238(self->target)) return false;
-    f32 r = func_0016bc20(self->target, 5, -1)->radius;
+    f32 r = YS__OBJ__search_collision(self->target, 5, -1)->radius;
     if (dist_2da238(&self->pos, YS__OBJ__get_pos(self->target)) < r) return true;
     return false;
 }
@@ -172,7 +172,7 @@ static inline f32 vlen(const Vec4* v) {
 extern void* D_00361f60 asm("D_00361f60");
 void* func_002d9210(void*) asm("func_002d9210");
 s32 func_001c0cd8(void*) asm("func_001c0cd8");
-u8* func_0016bc20c(void*, s32, s32) asm("func_0016bc20");
+u8* func_0016bc20c(void*, s32, s32) asm("YS__OBJ__search_collision");
 Vec4* func_0016c028b(void*) asm("YS__OBJ__get_pos");
 /*TARGET 002da308*/
 // Is p within the target's radius?
@@ -392,16 +392,16 @@ void func_002da8f0(u32 a0, u32 a1) {
 // 002da958 (was src/anon/batch_wcx.cpp)
 namespace n002da958 {
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void YS__MOTION__capture(u8*, u8*, s32, f32) asm("YS__MOTION__capture");
 /*TARGET 002da958*/
 void Ti__MGHachimitsuPlayer__start_special_motion(u8* p) asm("Ti__MGHachimitsuPlayer__start_special_motion");
 void Ti__MGHachimitsuPlayer__start_special_motion(u8* p)
 {
-    if (*(u8**)(p + 3060)) func_0017f488(*(u8**)(p + 3060) + 320, 173, 8.0f, 0.0f);
+    if (*(u8**)(p + 3060)) YS__MOTION__start_2(*(u8**)(p + 3060) + 320, 173, 8.0f, 0.0f);
     u8* o = *(u8**)(p + 3056);
     if (!o) return;
-    if (func_001c0cd8(o)) func_0017f488(*(u8**)(p + 3056) + 320, 173, 8.0f, 0.0f);
+    if (func_001c0cd8(o)) YS__MOTION__start_2(*(u8**)(p + 3056) + 320, 173, 8.0f, 0.0f);
     YS__MOTION__capture(*(u8**)(p + 3056) + 320, p, 254, 8.0f);
 }
 }  // namespace n002da958
@@ -474,14 +474,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
@@ -546,14 +546,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
@@ -594,14 +594,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
@@ -610,7 +610,7 @@ void func_002dabe8(u8* p) {
     u8* q = p + 2800;
     if (func_002cf270(q, 256)) {
         func_002cf2b0(q, 256);
-        func_0016ac38(p, 0, 1, 0, 0);
+        YS__OBJ__start_pax(p, 0, 1, 0, 0);
     }
     Ti__MGObj___OVR_leave_req(p);
 }
@@ -721,14 +721,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
@@ -836,7 +836,7 @@ extern u8* D_00361f60 asm("D_00361f60");
 void func_0016a9a0(void) asm("func_0016a9a0");
 QM* Ti__MGHachimitsu__get_current_center_matrix(u8*) asm("Ti__MGHachimitsu__get_current_center_matrix");
 void Ti__MGObj__set_matrix_2(u8*, QM*) asm("Ti__MGObj__set_matrix_2");
-void func_0011b6a8(QM*) asm("func_0011b6a8");
+void fmatrix_set_identity(QM*) asm("fmatrix_set_identity");
 void func_0011b7b0(QM*, u8*) asm("func_0011b7b0");
 void func_0016ace0(u8*, QV*) asm("func_0016ace0");
 void func_0016b070(u8*, u8*) asm("func_0016b070");
@@ -864,7 +864,7 @@ void func_002dafd0(u8* o) {
         Ti__MGObj__set_matrix_2(o, &m);
     } else {
         QM m;
-        func_0011b6a8(&m);
+        fmatrix_set_identity(&m);
         func_0011b7b0(&m, o + 0xb50);
         *(s32*)(o + 0xb3c) = 0;
         QV v = m * *(QV*)(o + 0xb30) + *(QV*)(o + 0xb40);
@@ -889,14 +889,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
@@ -1128,14 +1128,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
@@ -1154,7 +1154,7 @@ namespace n002db610 {
 // 0x002d0f38: definition moved into src/anon/unit_002cf260.cpp
 
 void func_001dc818(u32) asm("func_001dc818");
-u32 func_0016ac38(u8*, s32, u32, u32, u32) asm("func_0016ac38");
+u32 YS__OBJ__start_pax(u8*, s32, u32, u32, u32) asm("YS__OBJ__start_pax");
 /*TARGET 002db610*/
 void Ti__MGHachimitsuPod__set_run_effect(u8* p, s32 id) asm("Ti__MGHachimitsuPod__set_run_effect");
 void Ti__MGHachimitsuPod__set_run_effect(u8* p, s32 id) {
@@ -1163,7 +1163,7 @@ void Ti__MGHachimitsuPod__set_run_effect(u8* p, s32 id) {
         func_001dc818(*(u32*)(p + 2828));
         *(u32*)(p + 2828) = 0;
     }
-    if (id >= 0) *(u32*)(p + 2828) = func_0016ac38(p, id, 1, 0, 0);
+    if (id >= 0) *(u32*)(p + 2828) = YS__OBJ__start_pax(p, id, 1, 0, 0);
     *(s32*)(p + 2836) = id;
 }
 }  // namespace n002db610
@@ -1264,14 +1264,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
@@ -1281,7 +1281,7 @@ void func_002db768(u8* p) {
     func_0016bd60(p, 3);
     *(u32*)(p + 264) |= 3;
     u8* t = *(u8**)(p + 2076);
-    if (t) func_0017f488(p + 320, *(s32*)(t + 32) + 151, 0.0f, 0.0f);
+    if (t) YS__MOTION__start_2(p + 320, *(s32*)(t + 32) + 151, 0.0f, 0.0f);
 }
 }  // namespace n002db768
 
@@ -1586,7 +1586,7 @@ extern u32 D_0034e948 asm("D_0034e948");
 extern u8 D_003628e0[] asm("D_003628e0");
 void func_0017f540(void*, s32, f32, f32) asm("func_0017f540");
 void func_001c0e60(Ob2dbd30*) asm("func_001c0e60");
-void func_0011b6a8(MT2dbd30*) asm("func_0011b6a8");
+void fmatrix_set_identity(MT2dbd30*) asm("fmatrix_set_identity");
 u32 func_0016b0a0(u32) asm("func_0016b0a0");
 void func_0011b7b0(MT2dbd30*, u32) asm("func_0011b7b0");
 QW2dbd30* YS__OBJ__get_pos(Ob2dbd30*) asm("YS__OBJ__get_pos");
@@ -1613,7 +1613,7 @@ void func_002dbd30(Ob2dbd30* self, f32 x) {
     func_0017f540(self->s140, 153, 0.0f, 0.0f);
     func_001c0e60(self);
     self->neg = x < 0.0f;
-    func_0011b6a8(&self->m60);
+    fmatrix_set_identity(&self->m60);
     func_0011b7b0(&self->m60, func_0016b0a0(D_0034e948));
     self->m60.r[3] = *YS__OBJ__get_pos(self);
     self->m60.r[3].f[3] = 1.0f;
@@ -1643,14 +1643,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
@@ -1769,7 +1769,7 @@ u8 is_separate_blow(Ti::MGHachimitsuPo* self) {
 namespace n002dc1b8 {
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void func_001dc818(u32) asm("func_001dc818");
-u32 func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 /*TARGET 002dc1b8*/
 // 0x002cbca0: definition moved into src/taito/path.cpp
 
@@ -1784,7 +1784,7 @@ void Ti__MGHachimitsuPo__set_run_effect(u8* o, s32 id) {
         func_001dc818(h);
         *(u32*)(o + 2828) = 0;
     }
-    if (id >= 0) *(u32*)(o + 2828) = func_0016ac38(o, id, 1, 0, 0);
+    if (id >= 0) *(u32*)(o + 2828) = YS__OBJ__start_pax(o, id, 1, 0, 0);
     *(s32*)(o + 2836) = id;
 }
 }  // namespace n002dc1b8
@@ -1847,8 +1847,8 @@ struct W2040Obj {
 };
 void func_00102c80(void) asm("func_00102c80");
 void func_00144450(void*) asm("func_00144450");
-W2040Ent* func_00168b38(s32, s32, s32) asm("func_00168b38");
-s32 func_0016b740(s32) asm("func_0016b740");
+W2040Ent* bar_find_nth(s32, s32, s32) asm("bar_find_nth");
+s32 YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_0016bd60(s32, s32) asm("func_0016bd60");
 s32 func_001708f8(char*, s32) asm("func_001708f8");
 void func_002ce958(void*, s32, s32, s32) asm("func_002ce958");
@@ -1886,18 +1886,18 @@ void func_002dc2b8(W2040Obj* self, s32 x, s32 y) {
     func_002ceae8(self, buf, D_00375d48);
     h = func_001708f8(buf, -1);
     self->f60 = h;
-    func_00168b38(h, 42, 0);
-    self->f70 = func_00168b38(h, 42, 0)->v + 16;
-    func_00168b38(h, 10, 0);
-    t = func_00168b38(h, 10, 0)->v;
-    self->f5c = func_00168b38(h, 42, self->f80 * 2 + 1)->v;
-    e = func_00168b38(h, 42, self->f80 * 2 + 2);
+    bar_find_nth(h, 42, 0);
+    self->f70 = bar_find_nth(h, 42, 0)->v + 16;
+    bar_find_nth(h, 10, 0);
+    t = bar_find_nth(h, 10, 0)->v;
+    self->f5c = bar_find_nth(h, 42, self->f80 * 2 + 1)->v;
+    e = bar_find_nth(h, 42, self->f80 * 2 + 2);
     self->f8064 = e->v;
     {
         s32* p = self->f74;
         i = 0;
         do {
-            *p = func_00168b38(h, 42, i + 9)->v;
+            *p = bar_find_nth(h, 42, i + 9)->v;
             i++;
             p++;
         } while (i < 3);
@@ -1907,9 +1907,9 @@ void func_002dc2b8(W2040Obj* self, s32 x, s32 y) {
     Ti__MiniGame__create_task(5, D_00362990);
     self->f8060 = 0;
     func_0016bd60(func_002dc7f8(self), 30);
-    r = func_0016b740(0x6a2);
+    r = YS__OBJ__SearchByEntry(0x6a2);
     if (r != 0) func_0016bd60(r, 34);
-    r = func_0016b740(0x6a3);
+    r = YS__OBJ__SearchByEntry(0x6a3);
     if (r != 0) func_0016bd60(r, 35);
 }
 }  // namespace n002dc2b8
@@ -1937,8 +1937,8 @@ struct W2040Obj {
 };
 void func_00102c80(void) asm("func_00102c80");
 void func_00144450(void*) asm("func_00144450");
-W2040Ent* func_00168b38(s32, s32, s32) asm("func_00168b38");
-s32 func_0016b740(s32) asm("func_0016b740");
+W2040Ent* bar_find_nth(s32, s32, s32) asm("bar_find_nth");
+s32 YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_0016bd60(s32, s32) asm("func_0016bd60");
 s32 func_001708f8(char*, s32) asm("func_001708f8");
 void func_002ce958(void*, s32, s32, s32) asm("func_002ce958");
@@ -1976,18 +1976,18 @@ void Ti__MGJump__MGJump(W2040Obj* self, s32 x, s32 y) {
     func_002ceae8(self, buf, D_00375d48);
     h = func_001708f8(buf, -1);
     self->f60 = h;
-    func_00168b38(h, 42, 0);
-    self->f70 = func_00168b38(h, 42, 0)->v + 16;
-    func_00168b38(h, 10, 0);
-    t = func_00168b38(h, 10, 0)->v;
-    self->f5c = func_00168b38(h, 42, self->f80 * 2 + 1)->v;
-    e = func_00168b38(h, 42, self->f80 * 2 + 2);
+    bar_find_nth(h, 42, 0);
+    self->f70 = bar_find_nth(h, 42, 0)->v + 16;
+    bar_find_nth(h, 10, 0);
+    t = bar_find_nth(h, 10, 0)->v;
+    self->f5c = bar_find_nth(h, 42, self->f80 * 2 + 1)->v;
+    e = bar_find_nth(h, 42, self->f80 * 2 + 2);
     self->f8064 = e->v;
     {
         s32* p = self->f74;
         i = 0;
         do {
-            *p = func_00168b38(h, 42, i + 9)->v;
+            *p = bar_find_nth(h, 42, i + 9)->v;
             i++;
             p++;
         } while (i < 3);
@@ -1997,9 +1997,9 @@ void Ti__MGJump__MGJump(W2040Obj* self, s32 x, s32 y) {
     Ti__MiniGame__create_task(5, D_00362990);
     self->f8060 = 0;
     func_0016bd60(func_002dc7f8(self), 30);
-    r = func_0016b740(0x6a2);
+    r = YS__OBJ__SearchByEntry(0x6a2);
     if (r != 0) func_0016bd60(r, 34);
-    r = func_0016b740(0x6a3);
+    r = YS__OBJ__SearchByEntry(0x6a3);
     if (r != 0) func_0016bd60(r, 35);
 }
 }  // namespace n002dc4e0
@@ -2243,11 +2243,11 @@ inline Box2dc988::Box2dc988(const W2dc988Vec& a, const W2dc988Vec& b) { o2dc988_
 struct Cam2dc988 { u32 vt; u8 pad[12]; W2dc988Mtx m; };
 struct O2dc988 { u8 pad0[256]; u8 draw[32288 - 256]; u8 tex[0x8050 - 32288]; u64 gs; };
 s32 o2dc988_visible(O2dc988*, Box2dc988*) asm("_ZN2Ti8MiniGame15bbox_is_visibleERKN2dk6AabboxE");
-Cam2dc988* func_00106a60(s32) asm("func_00106a60");
+Cam2dc988* kn__getCamera(s32) asm("kn__getCamera");
 W2dc988Mtx* kn__getProjection(s32) asm("kn__getProjection");
-void func_0011b6a8(W2dc988Mtx*) asm("func_0011b6a8");
+void fmatrix_set_identity(W2dc988Mtx*) asm("fmatrix_set_identity");
 void o2dc988_rotateX(W2dc988Mtx*, f32) asm("_ZN2kn7FMatrix7rotateXEf");
-s32 func_001344f8(void) asm("func_001344f8");
+s32 kn__Vif1__getPacketBuffer(void) asm("kn__Vif1__getPacketBuffer");
 void func_002e6210(void*, s32, s32) asm("func_002e6210");
 void Ti__Cord__draw(void*, W2dc988Mtx*, s32, u64) asm("Ti__Cord__draw");
 /*TARGET 002dc988*/
@@ -2265,21 +2265,21 @@ void func_002dc988(s32 arg)
     Box2dc988 box(mn, mx);
     W2dc988Mtx m;
     W2dc988Vec& t = m.r3;
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     t = W2dc988Vec(0.0f, -300.0f, 0.0f, 0.0f);
     if (!o2dc988_visible(o, &box)) return;
     }
-    Cam2dc988* cam = func_00106a60(1);
+    Cam2dc988* cam = kn__getCamera(1);
     W2dc988Mtx* pr = kn__getProjection(1);
     W2dc988Mtx r;
-    func_0011b6a8(&r);
+    fmatrix_set_identity(&r);
     W2dc988Vec off(0.0f, 300.0f, 0.0f, 1.0f);
     W2dc988Vec unused; // never used; the original frame keeps a slot for it
     r.r3.AddXYZ(off);
     W2dc988Mtx p = *pr * cam->m;
     o2dc988_rotateX(&r, 3.1415927f);
     p = p * r;
-    s32 tex = func_001344f8();
+    s32 tex = kn__Vif1__getPacketBuffer();
     func_002e6210(o->tex, tex, 0x3500);
     Ti__Cord__draw(o->draw, &p, tex, o->gs);
 }
@@ -2297,14 +2297,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
@@ -2324,14 +2324,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
@@ -2485,7 +2485,7 @@ s32 kn__getProjection(s32) asm("kn__getProjection");
 // buffer_get_256
 void kn__Projection__setFOV(s32, s32, f32) asm("kn__Projection__setFOV");
 void kn__Projection__calcMatrix(s32) asm("kn__Projection__calcMatrix");
-s32 func_00106a60(s32) asm("func_00106a60");
+s32 kn__getCamera(s32) asm("kn__getCamera");
 // buffer_get_by_index
 V4dcf90* YS__OBJ__get_pos(s32) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
@@ -2510,7 +2510,7 @@ void func_002dcf90_i(u8* self) {
     s32 m = kn__getProjection(1);  // buffer_get_256
     kn__Projection__setFOV(m, 1, *(f32*)(self + 100));
     kn__Projection__calcMatrix(m);
-    s32 cam = func_00106a60(1);  // buffer_get_by_index
+    s32 cam = kn__getCamera(1);  // buffer_get_by_index
     pos.z = 0.0f;
     V4dcf90* src = YS__OBJ__get_pos(func_002dc7f8(self));  // obj_get_attach_or_alt
     // 128-bit copy of the source position (lq/sq through t0).
@@ -2580,14 +2580,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
@@ -2643,14 +2643,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
@@ -2711,14 +2711,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
@@ -2772,14 +2772,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
@@ -2795,7 +2795,7 @@ namespace n002dd3a0 {
 struct S24c { u32 a, b, c, d, e, f; };
 struct SubE { S24c v; const S24c& ref() const { return v; } };
 struct DE { u8 _0[0x740]; SubE m740; u8 _758[0xaf0 - 0x758]; u8 maf0[4]; };
-bool fpv(u32, S24c) asm("func_00144d10");
+bool fpv(u32, S24c) asm("dk__Aabbox__intersectInBox");
 s32 func_002cf270(u32, s32) asm("func_002cf270");
 void func_002cf280(u32, s32, s32) asm("func_002cf280");
 /*TARGET 002dd3a0*/
@@ -2903,14 +2903,14 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_0016b070(u8*, V*) asm("func_0016b070");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void func_0019fdc0(u8*, V*, f32) asm("func_0019fdc0");
 void func_002d9208(u8*, u8*) asm("func_002d9208");
 void func_002e7568(u8*, s32, u8*, f32) asm("func_002e7568");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
 struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 

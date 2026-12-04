@@ -61,7 +61,7 @@ s32 func_002943b0(E29d *);
 u32 Tz__JmWorldSel__GetId2WorldName(s32, s32);
 void *func_00192e50(void *, char *, s32, void *);
 void func_002595e8(char *, void *) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
-void *func_00192a80(void *);
+void *YS__MESSAGE__get_line_length(void *);
 void Tz__MenuUtil__MakeQuestionStr_2(char *, void *);
 s32 Tz__JmNewInfo__isCharaNew(u32);
 s32 func_002a9f50(u32);

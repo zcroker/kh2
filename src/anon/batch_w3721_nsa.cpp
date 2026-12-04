@@ -13,7 +13,7 @@ union W3721FlagTbl {
     u16 off[1];
     u32 w;
 };
-// 6-byte per-world entry handed to func_00104cf0 by opcode 1.
+// 6-byte per-world entry handed to area_ids_merge by opcode 1.
 struct W3721WorldEnt {
     u16 v[3];
 };
@@ -27,7 +27,7 @@ s32 W3721_CheckFlag(s32) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 void W3721_SetFlag(s32) asm("_ZN2YS8PROGRESS7SetFlagEi");
 void W3721_MenuFlagReset(s32) asm("_ZN2YS8MENUFLAG5ResetEi");
 void W3721_ColosseumCheck(void) asm("_ZN2YS12HE_COLOSSEUM5CheckEv");
-void func_00104cf0(W3721WorldEnt*, u16*);
+void area_ids_merge(W3721WorldEnt*, u16*);
 void func_00196670(u32, u32, u32);
 void func_00196698(u32);
 void func_001966b0(u32);
@@ -36,7 +36,7 @@ void func_001a9140(s32, u32);
 void func_001814b8(u32);
 void func_001a6c90(u32);
 u8* func_001b6d70(s32);
-void func_001815d0(s32);
+void YS__PROGRESS__CheckPooh(s32);
 void YS__PROGRESS__CheckLM(void);
 void func_001817f0(s32);
 void func_00181778(void);
@@ -76,14 +76,14 @@ struct W3721bHdr {
 extern "C" {
 extern W3721bu128 D_00347a10;
 s32 func_0010ae90(void);
-W3721bMdl* func_00120800(W3721bObj*);
+W3721bMdl* kn__ModelSKL__getShadowData(W3721bObj*);
 W3721bTex* func_00108930(W3721bDesc*, s32);
-s32 func_001344f8(void);
-void func_00109360(s32, s32);
+s32 kn__Vif1__getPacketBuffer(void);
+void draw_bind_texture(s32, s32);
 W3721bHdr* func_00108730(W3721bDesc*, s32);
 void func_00133bb8(s32, s32, u32, u32);
-void func_00108f98(s32, u64);
-void func_00109008(s32);
+void kn__VU1DrawContext__setRgbaq(s32, u64);
+void kn__VU1DrawContext__flush(s32);
 void func_00133c60(s32, s32, s32, s32, s32);
 
 // Needs -fno-strict-aliasing (_nsa). Register pin (w3721): in three of the four part loops the texture

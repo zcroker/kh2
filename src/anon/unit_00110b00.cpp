@@ -30,7 +30,7 @@ u64 func_00313b80(f32) asm("func_00313b80");
 s32 func_003142e0(u64, u64) asm("func_003142e0");
 f32 func_0010e7e0(P*, s32) asm("func_0010e7e0");
 void YS__FRIEND__attack_(void) asm("YS__FRIEND__attack_");
-void func_0017f488(void*, u32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(void*, u32, f32, f32) asm("YS__MOTION__start_2");
 void mo_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 void func_001109c8(P* p) asm("func_001109c8");
 void func_001109c8(P* p) {
@@ -47,10 +47,10 @@ void func_001109c8(P* p) {
             v.y = c;
             v.w = func_0010e7e0(p, 2);
             p->o12->vt->f(p->o12, p, &v);
-            func_0017f488(p->m320, p->t->f4, 0.0f, 0.0f);
+            YS__MOTION__start_2(p->m320, p->t->f4, 0.0f, 0.0f);
             mo_push(p->m320, 4, 0.0f, 0.0f, 0);
         } else {
-            func_0017f488(p->m320, t->f4, 0.0f, 0.0f);
+            YS__MOTION__start_2(p->m320, t->f4, 0.0f, 0.0f);
             mo_push(p->m320, 0, 0.0f, 0.0f, 0);
         }
     } else {

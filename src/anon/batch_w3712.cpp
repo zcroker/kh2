@@ -44,7 +44,7 @@ extern s32 D_00351fe4;
 extern s32 D_00361f60;
 extern QWord D_0036e180[];
 void D_001cab08(void);
-void func_0011b6a8(Mtx*);
+void fmatrix_set_identity(Mtx*);
 void func_0011b7b0(Mtx*, void*);
 f32 func_001ca8e0(s32);
 Obj* func_001cbc50(s32, QWord*, QWord*, s32);

@@ -29,7 +29,7 @@ extern "C" {
 const char* D_00350748 = "00effect.bar";
 void func_00170518(const char*, s32, s32);
 s32 func_001708f8(const char*, s32);
-u8* func_00168b38(s32, s32, s32);
+u8* bar_find_nth(s32, s32, s32);
 void ryj__PAX__init(ryj::PAX*, u32);
 void func_001de450(ryj::PAX*);
 void ryj__PAX__ensure(ryj::PAX*);
@@ -57,7 +57,7 @@ ryj::PAX* EFFECT::GetSystemPax(void) {
 
 void EFFECT::Init(void) {
     s_cache = func_001708f8(D_00350748, -1);
-    ryj__PAX__init(&s_pax, *(u32*)(func_00168b38(s_cache, 18, 0) + 8));
+    ryj__PAX__init(&s_pax, *(u32*)(bar_find_nth(s_cache, 18, 0) + 8));
     s_dead.Clear();
 }
 

@@ -43,7 +43,7 @@ s32 func_002474e0(s32);
 void func_0028dcc0(void*, void*);
 void func_002fde18(void*, s32, s32);
 s32 func_00105c30(void);
-s32 func_00192cc0(u8*, u8*, s32);
+s32 YS__MESSAGE__Sprintf(u8*, u8*, s32);
 s32 func_00192b30(s32);
 void func_00192c90(s32, u8*);
 s32 func_00192c40(s32, u8*);

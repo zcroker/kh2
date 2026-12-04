@@ -19,7 +19,7 @@ extern VObj* D_0032b9cc;
 // True when the state at +0xb6c is 16, 12 or 15.
 u32 func_00111278(u8* p);  // 0x00111278: definition moved into src/anon/unit_00110b00.cpp
 
-void func_0011c798(u8* p, u32 a);  // 0x0011c798: definition moved into src/anon/unit_0011c128.cpp
+void kn__ModelObj__setDisplayFlag(u8* p, u32 a);  // 0x0011c798: definition moved into src/anon/unit_0011c128.cpp
 
 // Set a timer (at least 15000) with a byte parameter and raise its flag.
 struct S4240 { u8 flag; u8 b; u8 pad[2]; s32 time; };
@@ -31,23 +31,23 @@ void func_001badd8(void);
 void func_001afaf0(void*);
 void ys_area_read(void* task);  // 0x00169148: definition moved into src/anon/unit_00168aa0.cpp
 
-void func_0017f488(u32, u32, f32, f32);
+void YS__MOTION__start_2(u32, u32, f32, f32);
 void YS__trap_sysobj_motion_start(u32* p);  // 0x00171150: definition moved into src/anon/unit_00170f58.cpp
 
 void func_001cfac0(u32, f32, f32, f32, f32);
 struct S1a40 { u32* obj; f32 a, b, c, d; };
 void func_00171a40(S1a40* p);  // 0x00171a40: definition moved into src/anon/unit_00170f58.cpp
 
-void func_00187a18(u32, u32, u32, u32, void*);
+void YS__ACT__TABLE__add(u32, u32, u32, u32, void*);
 void func_00172f00(u32* p);  // 0x00172f00: definition moved into src/anon/unit_00171e58.cpp
 
 // 00178cf8: moved to src/yasui/libys/player.cpp
 
 u32 func_001a6a20(u32, u32);
-void func_0018fd10(u32* p);  // 0x0018fd10: definition moved into src/anon/unit_0018f140.cpp
+void YS__trap_teamwork_alloc(u32* p);  // 0x0018fd10: definition moved into src/anon/unit_0018f140.cpp
 
 void YS__BTLOBJ__exec_reflect_default(u32, u32, u32, u32, f32);
-void func_0018fd40(u32* p);  // 0x0018fd40: definition moved into src/anon/unit_0018f140.cpp
+void YS__trap_enemy_exec_reflect(u32* p);  // 0x0018fd40: definition moved into src/anon/unit_0018f140.cpp
 
 void YS__OBJ__LeaveAll(u32);
 void func_00197c90(void);

@@ -84,7 +84,7 @@ namespace n002e60c0 {
 typedef unsigned long long u64;
 typedef signed int s32;
 extern u64 D_01e2be80[16] asm("D_01e2be80");
-void func_001342c8(void *, s32, s32) asm("func_001342c8");
+void kn__Vif1__addGsDirectPacket(void *, s32, s32) asm("kn__Vif1__addGsDirectPacket");
 /*TARGET 002e60c0*/
 void func_002e60c0(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7, s32 w, s32 h) asm("func_002e60c0");
 void func_002e60c0(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7, s32 w, s32 h)
@@ -147,8 +147,8 @@ void func_002e60c0(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p
   D_01e2be80[11] = 0x53;
   D_01e2be80[15] = (D_01e2be80[13] = 0);
   D_01e2be80[14] = 0;
-  func_001342c8(new_var2, 7, 0x13000000);
-  func_001342c8((void *) p2, q, 0x13000000);
+  kn__Vif1__addGsDirectPacket(new_var2, 7, 0x13000000);
+  kn__Vif1__addGsDirectPacket((void *) p2, q, 0x13000000);
 }
 }  // namespace n002e60c0
 
@@ -474,7 +474,7 @@ struct Row {
         asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(this), "r"(&v) : "memory");
     }
 } __attribute__((aligned(16)));
-void mtx_ident(void*) asm("func_0011b6a8");
+void mtx_ident(void*) asm("fmatrix_set_identity");
 void mtx_rotxyz(Mtx*, const QV&) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
 struct Mtx {
     Row r[4];

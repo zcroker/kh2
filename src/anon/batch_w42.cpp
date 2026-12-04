@@ -36,8 +36,8 @@ extern u32 D_0033cb00[];
 struct Pair109 { u32 a; u32 b; };
 extern s32 D_00340eac;
 extern Pair109 D_003a8ea0[];
-void func_00133c78(u32, u32, u32, u32, u32);
-void func_00109360(u32 a0, s32 id);  // 00109360: moved to src/anon/unit_001085a8.cpp
+void kn__Vif1PacketBuffer__addRefPacket(u32, u32, u32, u32, u32);
+void draw_bind_texture(u32 a0, s32 id);  // 00109360: moved to src/anon/unit_001085a8.cpp
 
 // 0010fea0: common value of three slots, or 0
 s32 func_00112720(void*);  // check_2924_lt14
@@ -63,7 +63,7 @@ void strlen(void*);  // strlen
 // 00168958: moved to src/yasui/libys/file.cpp
 
 // 0016a158: start a script VM for this object and run its entry
-void func_0016a158(u8* self, void* code);  // 0x0016a158: definition moved into src/anon/unit_00169f98.cpp
+void YS__OBJ__start_vm(u8* self, void* code);  // 0x0016a158: definition moved into src/anon/unit_00169f98.cpp
 
 // 00170e80: free space between the last allocated block and the next reserved one
 struct Node170 { u8 pad[40]; s32 type; s32 size; s32 addr; u8 pad2[8]; Node170* next; };
@@ -82,13 +82,13 @@ void func_001739b8(u128** out);  // 0x001739b8: definition moved into src/anon/u
 // 0017d160: moved to src/anon/unit_0017c400.cpp
 
 // 00185c48: count down a timer, then run the base pre-exec
-s32 func_00188758(void*);
+s32 YS__ACT__can_control(void*);
 extern f32 D_00349e10;
 // 00185c48: moved to src/anon/unit_001855e0.cpp
 
 // 0018a1b8: next entry after `e` whose bit is in `mask`
 struct E20 { u32 a; u8 bit; u8 pad[15]; };
-E20* func_0018a1b8(u8* p, u32 mask, E20* e);  // 0x0018a1b8: definition moved into src/anon/unit_00189d38.cpp
+E20* YS__COLLISION_DATA__select(u8* p, u32 mask, E20* e);  // 0x0018a1b8: definition moved into src/anon/unit_00189d38.cpp
 
 // 00198970
 extern u8* D_0034e948;

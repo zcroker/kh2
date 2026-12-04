@@ -23,7 +23,7 @@ struct Rng8cb { u8 pad[12]; s16 lo; s16 hi; };
 struct O8cb { u8 pad[20]; u8* p20; u8 pad2[4]; u8* p28; Rng8cb* p32; u8 pad3[2]; u8 b38; u8 b39; };
 extern u8* D_00352130;
 extern u32 D_003638d0;
-void func_0018cd28(struct O8cb*, f32*, f32*);
+void YS__DAMAGE__get_blow(struct O8cb*, f32*, f32*);
 extern "C" {
 f32 func_0017ce10(f32);
 s32 sa__MUSICAL_INPUT__createCircleSize(s32 n, f32 x, s32* a, s32* b, s32* c, s32* d, s32* e, s32* f, s32* g, s32* h, f32* out);  // 0022a3d0: moved to src/sasa/musical_input.cpp (linked unit)
@@ -35,7 +35,7 @@ void func_001afb80(void*, s32, s32, s32);
 void YS__OBJENTRY__ReadRequest(s32, s32, s32);
 void func_00170888(void*);
 void YS__SACRIFICE__WaitStable(void*);
-s32 func_0017e4f8(s32, QV298*, f32, f32, f32);
+s32 YS__FRIEND__AppearNearPlayer(s32, QV298*, f32, f32, f32);
 void func_001617d8(void);
 void func_001ad990(u8*, f32, f32, f32);
 s32 YS__OBJ__is_valid(u8*);  // list_contains_ptr

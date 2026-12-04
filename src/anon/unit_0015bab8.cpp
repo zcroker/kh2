@@ -27,13 +27,13 @@ void func_0015bab8(u8* p) {
 
 // ---- 0x0015bbc8 (src/anon/batch_w54.cpp)
 namespace n0015bbc8 {
-void func_0014fc40(u8* p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) asm("func_0014fc40");
+void dk__INFO_BASE__create(u8* p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) asm("dk__INFO_BASE__create");
 void func_0015b7c0(void*, s32) asm("func_0015b7c0");
 void func_0015c068(void*, s32) asm("func_0015c068");
 void func_001664c0(u32) asm("func_001664c0");
 void func_0015bbc8(u8* p, s32 a1) asm("func_0015bbc8");
 void func_0015bbc8(u8* p, s32 a1) {
-    func_0014fc40(p, 18, 0, 5000, 0, 1);
+    dk__INFO_BASE__create(p, 18, 0, 5000, 0, 1);
     func_0015b7c0(p + 48, a1);
     func_0015c068(p, a1);
     func_001664c0(*(u32*)(p + 2976));
@@ -106,7 +106,7 @@ void func_0014b1e0(W1646Spr*, s16, s16) asm("func_0014b1e0");
 void func_0014b208(W1646Spr*, u16, u16) asm("func_0014b208");
 void func_0014b220(W1646Spr*, u8, u8, u8, u8) asm("func_0014b220");
 void func_0014b628(W1646Spr*, u64) asm("func_0014b628");
-void func_0014b698(W1646Spr*) asm("func_0014b698");
+void dk__Rect__drawPacket(W1646Spr*) asm("dk__Rect__drawPacket");
 void func_0014bb30(W1646Spr*) asm("func_0014bb30");
 void func_0015bab8(W1646Map*) asm("func_0015bab8");
 u64 func_00166148(void*, s32, s32) asm("func_00166148");
@@ -114,7 +114,7 @@ W1646Vec YS__OBJ__get_dir(void*) asm("YS__OBJ__get_dir");
 void* func_0016b0d0(void) asm("func_0016b0d0");
 W1646Vec* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 s32 func_00191c88(void) asm("func_00191c88");
-s32 func_001949d0(void) asm("func_001949d0");
+s32 YS__AREAINFO__IsShowNavimap(void) asm("YS__AREAINFO__IsShowNavimap");
 s32 func_00242ae8(void) asm("func_00242ae8");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 void dk__Radar__draw(W1646Hud* o) asm("dk__Radar__draw");
@@ -124,12 +124,12 @@ void dk__Radar__draw(W1646Hud* o) {
     void* pl = func_0016b0d0();
     if (!pl) return;
     if (!func_00242ae8()) return;
-    if (!func_001949d0()) return;
+    if (!YS__AREAINFO__IsShowNavimap()) return;
     W1646Map* m = &o->map;
     func_0015bab8(m);
     func_0014b220(&o->map.frame, 0x80, 0x80, 0x80, o->alpha);
     u64 tex = func_00166148(&D_0034ac00, 0x3500, 0x3520);
-    func_0014b698(&o->map.frame);
+    dk__Rect__drawPacket(&o->map.frame);
     func_0014b628(&o->map.ringB[0], tex);
     for (s32 i = 0; i < 4; i++) {
         W1646Spr* a = &m->ringA[i];
@@ -322,7 +322,7 @@ extern s32 D_0034af24 asm("D_0034af24");
 union U15c { u64 v; f32 f; };
 extern U15c D_0034af30 asm("D_0034af30");
 extern Alloc15c* D_0034c738 asm("D_0034c738");
-void func_0015fe18(void*, E15c*, s32, V4w1574, V4w1574, V4w1574, s32, s32, s32, s32, s32) asm("func_0015fe18");
+void dk__BgObj__ctor_b(void*, E15c*, s32, V4w1574, V4w1574, V4w1574, s32, s32, s32, s32, s32) asm("dk__BgObj__ctor_b");
 void func_0015c2a0(s32 base, u64 mask) asm("func_0015c2a0");
 void func_0015c2a0(s32 base, u64 mask) {
     V4w1574 a, b, c;
@@ -339,7 +339,7 @@ void func_0015c2a0(s32 base, u64 mask) {
             b.x = e->m[3]; b.y = e->m[4]; b.z = e->m[5];
             c.x = e->m[6]; c.y = e->m[7]; c.z = e->m[8];
             void* p = D_0034c738->vt[0](D_0034c738, 0x2f0, __builtin_return_address(0));
-            func_0015fe18(p, e, base + e->off, a, b, c, i, e->a2c, e->a30, e->bit, e->a34);
+            dk__BgObj__ctor_b(p, e, base + e->off, a, b, c, i, e->a2c, e->a30, e->bit, e->a34);
         }
         i++; e++;
     } while (i < n);
@@ -348,13 +348,13 @@ void func_0015c2a0(s32 base, u64 mask) {
 
 // ---- 0x0015c450 (src/anon/batch_w34.cpp)
 namespace n0015c450 {
-void func_00160e50(u32) asm("func_00160e50");
+void dk__BgObj__showGroup(u32) asm("dk__BgObj__showGroup");
 void func_0015c2a0(u32, u64) asm("func_0015c2a0");
 extern u64 D_0034af30 asm("D_0034af30");
 extern u32 D_0034af28 asm("D_0034af28");
 void func_0015c450(u32 n) asm("func_0015c450");
 void func_0015c450(u32 n) {  // flag_test_global
-    if ((u8)((D_0034af30 >> n) & 1)) func_00160e50(n);
+    if ((u8)((D_0034af30 >> n) & 1)) dk__BgObj__showGroup(n);
     else func_0015c2a0(D_0034af28, 1ull << n);
 }
 }  // namespace n0015c450
@@ -477,8 +477,8 @@ void func_0015c6d0(MapColor* src) {
 // ---- 0x0015c880 (src/anon/batch_w3720.cpp)
 namespace n0015c880 {
 using namespace nfog;
-void func_0015c880(f32 far) asm("func_0015c880");
-void func_0015c880(f32 far) {
+void dk__MapColor__setFogFar(f32 far) asm("dk__MapColor__setFogFar");
+void dk__MapColor__setFogFar(f32 far) {
     D_00340eb0.on = 1;
     D_004f3650.fog.setRange(0.0f, far, 0.0f, 255.0f);
     SetRgba(&D_004f3650.fog, 0, 0, 0, 128);
@@ -489,8 +489,8 @@ void func_0015c880(f32 far) {
 // ---- 0x0015c958 (was whole asm, src/anon/asm_0015c958.s)
 namespace n0015c958 {
 using namespace nfog;
-void func_0015c958(s32 near, u8 r, u8 g, u8 b, s32 min, s32 max) asm("func_0015c958");
-void func_0015c958(s32 near, u8 r, u8 g, u8 b, s32 min, s32 max) {
+void dk__MapColor__setFog(s32 near, u8 r, u8 g, u8 b, s32 min, s32 max) asm("dk__MapColor__setFog");
+void dk__MapColor__setFog(s32 near, u8 r, u8 g, u8 b, s32 min, s32 max) {
     D_00340eb0.on = 1;
     D_004f3650.fog.min = min;
     D_004f3650.fog.max = max;
@@ -504,8 +504,8 @@ void func_0015c958(s32 near, u8 r, u8 g, u8 b, s32 min, s32 max) {
 // update() first asks func_0015cc80 whether to skip the setters.
 namespace n0015ca40 {
 using namespace nfog;
-void func_0015ca40(u8 r, u8 g, u8 b, f32 near, f32 far, f32 min, f32 max) asm("func_0015ca40");
-void func_0015ca40(u8 r, u8 g, u8 b, f32 near, f32 far, f32 min, f32 max) {
+void dk__MapColor__setDefaultFog(u8 r, u8 g, u8 b, f32 near, f32 far, f32 min, f32 max) asm("dk__MapColor__setDefaultFog");
+void dk__MapColor__setDefaultFog(u8 r, u8 g, u8 b, f32 near, f32 far, f32 min, f32 max) {
     D_004f36a8.fog.far = far;
     D_004f36a8.fog.near = near;
     D_004f36a8.fog.min = min;

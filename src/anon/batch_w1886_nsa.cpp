@@ -47,7 +47,7 @@ extern f32 D_003417cc;
 extern s32 D_003417d0;
 s32 func_00112d90(W1886Arg*);
 f32 YS__MOTION__get_length(void*, s32);
-void func_001129d8(s32);
+void friend_obj_list_push(s32);
 void func_00112ab8(s32 mode, W1886Arg* arg);  // 0x00112ab8: definition moved into src/anon/unit_001117d8.cpp
 
 void func_00236560(W1886GDst*);

@@ -370,8 +370,8 @@ union UF91 { f32 f; u32 u; };
 // --- 001e1070
 u8* func_001050d8(u32) asm("func_001050d8");
 void YS__ATTACK__ATTACK_2(u8*, u32, u32, u32, u32, s32, s32) asm("YS__ATTACK__ATTACK_2");
-UF91* func_0018da18(u8*, u8*, u32, u32) asm("func_0018da18");
-void func_0018ca10(UF91*) asm("func_0018ca10");
+UF91* YS__ATTACK__force_strike(u8*, u8*, u32, u32) asm("YS__ATTACK__force_strike");
+void YS__DAMAGE__Free(UF91*) asm("YS__DAMAGE__Free");
 // alloc_from_pool_magic
 void func_0018f028(u8*) asm("func_0018f028");
 extern u8* D_00352bd0 asm("D_00352bd0");
@@ -383,12 +383,12 @@ void ryj__LASER__strike(u32, u8* a) {
     NT16 nt;
     u8* o = func_001050d8(208);
     YS__ATTACK__ATTACK_2(o, *(u32*)(D_00352bd0 + 3536), 0, 1143, 0, -1, -1);
-    UF91* m = func_0018da18(o, a, *(u32*)(o + 40), 0);
+    UF91* m = YS__ATTACK__force_strike(o, a, *(u32*)(o + 40), 0);
     if (m) {
         m[3].f = m[2].f = m[0].f = 0.0f;
         m[1].f = 1.0f;
         (*(void (**)(u8*, UF91*))(*(u32*)a + 100))(a, m);
-        func_0018ca10(m);  // alloc_from_pool_magic
+        YS__DAMAGE__Free(m);  // alloc_from_pool_magic
     }
     u8* x = *(u8**)(D_00352bd0 + 3536);
     (*(void (**)(u8*, u8*, u8*, u32))(*(u8**)x + 116))(x, a, o, m[8].u);
@@ -431,7 +431,7 @@ struct W1975M {
         return o;
     }
 } __attribute__((aligned(16)));
-void W1975_identity(W1975M*) asm("_Z13func_0011b6a8Pv");
+void W1975_identity(W1975M*) asm("_Z20fmatrix_set_identityPv");
 void W1975_rotateY(W1975M*, f32) asm("_ZN2kn7FMatrix7rotateYEf");
 // func_001e1160 types
 struct W1975Obj { u8 pad[36]; s32 f24; s32 f28; };
@@ -491,11 +491,11 @@ extern u32 D_00352bd0 asm("D_00352bd0");
 s32 YS__OBJ__is_exist(Actor*) asm("YS__OBJ__is_exist");
 const QP& func_001e0cc8(HitCtx*) asm("func_001e0cc8");
 // entry64_by_field32
-u32 func_0016bc20(Actor*, s32, s32) asm("func_0016bc20");
+u32 YS__OBJ__search_collision(Actor*, s32, s32) asm("YS__OBJ__search_collision");
 void YS__COLLISION__set(HitShape*, Actor*, u32) asm("YS__COLLISION__set");
 s32 func_0018a550(Sph*, HitShape*) asm("func_0018a550");
 // state_dispatch_0_1_3
-s32 func_00180618(ActSub*) asm("func_00180618");
+s32 YS__MOTION__is_in_loop(ActSub*) asm("YS__MOTION__is_in_loop");
 void func_001e2660(u32, QP*) asm("func_001e2660");
 void func_002bc188(u32, QP*) asm("func_002bc188");
 void ryj__LASER__strike(HitCtx*, Actor*) asm("ryj__LASER__strike");
@@ -511,14 +511,14 @@ s32 ryj__LASER__check_obj_hit(HitCtx* c, Actor* o) {
         Sph near(pos, 50.0f);
         Sph far(pos, 200.0f);
         HitShape sh;
-        YS__COLLISION__set(&sh, o, func_0016bc20(o, 1, -1));
+        YS__COLLISION__set(&sh, o, YS__OBJ__search_collision(o, 1, -1));
         if (func_0018a550(&far, &sh)) {  // state_dispatch_0_1_3
             ActSub* q = &o->sub;
             if (q->state == 254) goto down;
             if (q->state == 255) goto down;
             if (q->state != 256) goto skip;
         down:
-            if (!func_00180618(q)) {
+            if (!YS__MOTION__is_in_loop(q)) {
                 func_001e2660(D_00352bd0, &pos);
                 if (o->flags & 0x80) func_002bc188(0x5b531, &pos);
                 else func_002bc188(0x5b532, &pos);
@@ -798,7 +798,7 @@ void* func_0016abf8(void*, s32, s32, s32) asm("func_0016abf8");
 void func_001dca50(void*, M1e1988*, s32) asm("func_001dca50");
 void func_001dca30(void*, void*, s32) asm("func_001dca30");
 f32 cosf(f32) asm("cosf");
-void func_0011b6a8(M1e1988*) asm("func_0011b6a8");
+void fmatrix_set_identity(M1e1988*) asm("fmatrix_set_identity");
 void func_0011b720(M1e1988*, f32) asm("func_0011b720");
 void func_001e0de8(void*) asm("func_001e0de8");
 /*TARGET 001e1988*/
@@ -826,7 +826,7 @@ void ryj__LAST_XEMNUS_LASER__setup(Self1e1988* s)
             p.zero();
             p.z = cosf(a) * 700.0f;
             p.y = y;
-            func_0011b6a8(&m);
+            fmatrix_set_identity(&m);
             func_0011b720(&m, 6.2831854820251465f / (f32)n * (f32)i);
             p = m * p;
             p.w = 0.0f;
@@ -835,7 +835,7 @@ void ryj__LAST_XEMNUS_LASER__setup(Self1e1988* s)
             d = c - p;
             d.normalize();
             d.w = 0.0f;
-            func_0011b6a8(&s->mats[idx]);
+            fmatrix_set_identity(&s->mats[idx]);
             s->mats[idx].r[2] = d;
             s->mats[idx].r[3] = p;
         }
@@ -1127,7 +1127,7 @@ struct E2 {
 } __attribute__((aligned(16)));
 struct M2 { f32 m[4][4]; } __attribute__((aligned(16)));
 struct C2 { u8 pad[16]; M2 mtx; };
-C2* func_00106a60(s32) asm("func_00106a60");
+C2* kn__getCamera(s32) asm("kn__getCamera");
 static inline __attribute__((always_inline)) void apply(E2* d, const M2* m, const E2* s) {
     asm volatile(".set noreorder\n\tlqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\tvmulax.xyz ACC, $vf1, $vf5x\n\tvmadday.xyz ACC, $vf2, $vf5y\n\tvmaddaz.xyz ACC, $vf3, $vf5z\n\tvmaddw.xyz $vf5, $vf4, $vf0w\n\tvmove.w $vf5, $vf0\n\tsqc2 $vf5, 0(%0)\n\t.set reorder"
         : : "r"(d), "r"(m), "r"(s) : "memory");
@@ -1139,7 +1139,7 @@ void wtarget_001e2450(u32 a0, u32 a1, u32 a2, u32 a3) {
     E2* e = (E2*)a1;
     s32 n = a2;
     f32 d[n];
-    C2* c = func_00106a60(0);
+    C2* c = kn__getCamera(0);
     s32 i, j;
     for (s32 k = 0; k < n; k++) {
         if (e[k].flag) {

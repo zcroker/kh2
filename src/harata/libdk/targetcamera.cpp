@@ -109,8 +109,8 @@ extern "C" {
 extern f32 D_00349e10;  // frame time
 TcVec* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 u8* kn__getProjection(s32);  // buffer_get_256
-u8* func_00106a60(s32);  // buffer_get_by_index
-s32* func_0013a178(void*, M159*);
+u8* kn__getCamera(s32);  // buffer_get_by_index
+s32* dk__Obj2D__get2DPos(void*, M159*);
 s32 func_00158450(TcPad*);
 s32 func_001584a0(TcPad*);
 s32 func_0013fda0(TcCam*);
@@ -123,7 +123,7 @@ void* func_0019c4d0(u32);
 void func_0013fd90(TcCam*);
 void func_001400b0(f32, TcCam*);
 void dk__ObjCamera__collision_2(void*, void*, void*, u32, u32);
-void func_0013f888(TcCam*, TcVec*, u32);
+void dk__ObjCamera__calcEyeTarget(TcCam*, TcVec*, u32);
 void func_0013fca8(TcCam*);
 void func_001904a8(void*, YS::TARGET*);
 u32 func_00167f18(s32);
@@ -133,7 +133,7 @@ s32 func_00140dc0(void);
 void func_00140dd0(u8*);
 
 // The player's position, 170 below.
-void func_00159ce0(TcCam* c, TcVec* out) {
+void dk__TargetCamera__getTargetPos(TcCam* c, TcVec* out) {
     TcVec* r = YS__OBJ__get_pos(c->target);
     *out = *r;
     out->y -= 170.0f;
@@ -142,7 +142,7 @@ void func_00159ce0(TcCam* c, TcVec* out) {
 // out = from + (to - from) * t
 void func_00159d30(TcCam* c, const TcVec* to, TcVec* out, f32 t) {
     TcVec from;
-    func_00159ce0(c, &from);
+    dk__TargetCamera__getTargetPos(c, &from);
     TcVec d;
     vu0_sub(d, *to, from);
     vu0_scale(d, t);
@@ -155,9 +155,9 @@ void func_00159d30(TcCam* c, const TcVec* to, TcVec* out, f32 t) {
 u32 dk::TargetCamera::checkVisibleObject(TcVec obj, s32* rc) {
     M159 m;
     u8* a = kn__getProjection(1);
-    u8* b = func_00106a60(1);
+    u8* b = kn__getCamera(1);
     mulmat159(&m, a, b ? b + 16 : 0);
-    s32* r = func_0013a178(&obj, &m);
+    s32* r = dk__Obj2D__get2DPos(&obj, &m);
     u32 f = (r[0] < rc[0]) << 2;
     if (rc[1] < r[0]) f |= 8;
     f |= r[1] < rc[2];
@@ -277,7 +277,7 @@ void dk::TargetCamera::updateTargetCamera(TcCam* self, TcVec* target, f32 t) {
     c.w = 1.0f;
     dir.normalize(e);
     if (e.length() > 300.0f && dir.y > 0.5f) {
-        func_00159ce0(self, &cur);
+        dk__TargetCamera__getTargetPos(self, &cur);
     } else {
         if (vis0 == 0 && vis1 == 0) func_001400b0(D_00349e10, self);
         s32 id;
@@ -303,7 +303,7 @@ namespace dk {
 
 void TargetCamera::updateCollision(ObjCamera* o) {
     TcVec p;
-    func_00159ce0((TcCam*)o, &p);
+    dk__TargetCamera__getTargetPos((TcCam*)o, &p);
     dk__ObjCamera__collision_2((u8*)o + 112, &p, (u8*)o + 16, 1, 0);
 }
 
@@ -315,8 +315,8 @@ extern "C" {
 void dk::TargetCamera::checkEyeCollision(TcCam* c) {
     TcVec saved(c->eye);
     TcVec v;
-    func_00159ce0(c, &v);
-    func_0013f888(c, &v, 0);
+    dk__TargetCamera__getTargetPos(c, &v);
+    dk__ObjCamera__calcEyeTarget(c, &v, 0);
     c->eye = v;
     func_0013fca8(c);
     c->eye = saved;

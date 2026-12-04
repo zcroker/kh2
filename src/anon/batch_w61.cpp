@@ -28,7 +28,7 @@ u32 YS__SAVERAM_BATTLE__get_partram(u32, u32, u32, u32) asm("_Z31YS__SAVERAM_BAT
 void wtarget_002eccd0(u32, u32, u32, u32) asm("_Z16wtarget_002eccd0jjjj");
 
 extern "C" {
-void func_00104d30(u8*, u32);
+void AREA__set(u8*, u32);
 extern u8 D_0032bae0[];
 extern u8 D_0032bb30[];
 
@@ -40,9 +40,9 @@ void func_00108600(u8* p);  // 00108600: moved to src/anon/unit_001085a8.cpp
 struct VObj { s32 (**vt)(...); };
 extern u64 D_0036a930;
 
-void func_0011b6a8(u8*);
-s32 func_001317a8(void*);
-s32 func_00131918(u8** a0, M64* dst);  // 0x00131918: definition moved into src/anon/unit_00131418.cpp
+void fmatrix_set_identity(u8*);
+s32 kn__MotionRAW__getFrameIndex(void*);
+s32 kn__MotionRAW__getPosition(u8** a0, M64* dst);  // 0x00131918: definition moved into src/anon/unit_00131418.cpp
 
 void func_00145c68(void*, u8);
 struct E28 { u8 b0; u8 pad[27]; };
@@ -50,9 +50,9 @@ struct S145 { u8 pad[8]; E28* arr; u8 pad2[8]; s32 n; };
 void func_00145b90(S145* a0, u64 mask);  // 0x00145b90: definition moved into src/anon/unit_00145600.cpp
 
 void func_00147c78(u8*, u8*);  // copy_bytes_232_to_12
-void func_0011cd80(u32, u8*, u8*, u8*, void*, u32);
+void kn__ModelObj__drawWithDisplayFlag(u32, u8*, u8*, u8*, void*, u32);
 struct B148 { s16 a, b; u8 pad[12]; };
-void func_00148598(u8* a0, u8* a1);  // 0x00148598: definition moved into src/anon/unit_00147140.cpp
+void dk__OctDrawFile__drawSkyObject(u8* a0, u8* a1);  // 0x00148598: definition moved into src/anon/unit_00147140.cpp
 
 void dk__ObjCamera__cancelSubjective(f32);
 u8* func_00140df0(void);
@@ -85,7 +85,7 @@ extern E16 D_0034d800[];
 u8* func_00176fb0(u8*, u32);
 s32 func_001a0920(u8*, u8*);
 s32 YS__OBJ__can_control(u8*);  // vtable_call_slot64_flags
-void func_00177008(u8*, u8*, u32);
+void YS__PARTY__partyattack(u8*, u8*, u32);
 // 001790c0: moved to src/yasui/libys/player.cpp
 
 s32 YS__OBJ__is_exist(void*);
@@ -95,14 +95,14 @@ u8* YS__OBJ__Each(u8*);
 
 u32 func_0016a070(void*);
 void func_001d6088(u32, u8*);
-void func_001890a8(void*, u32);
+void YS__SAVERAM_BATTLE__inc_kill_count(void*, u32);
 void YS__ENEMYBASE___OVR__dead(void*);
 extern u8* D_01c608b8;
 extern u8 D_0032e020[];
 // 00185d10: moved to src/anon/unit_00185d10.cpp
-void func_00185d10(u8* a0);
+void YS__ENEMY___OVR__dead(u8* a0);
 
-void func_0018eb98(void*, void*);
+void YS__ATTACK_WORK_MANAGER__check_reflect(void*, void*);
 struct S18 {
     u32 a; f32 b, c; u32 d;
     S18& operator=(const S18& o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; }
@@ -110,7 +110,7 @@ struct S18 {
 struct Ent48 { u32 id; u32 pad[3]; S18 s; Vq v; };
 struct Tbl48 { s32 n; u32 pad[3]; Ent48 e[256]; };
 
-u32 func_0016bc20(u32, u32, u32);
+u32 YS__OBJ__search_collision(u32, u32, u32);
 void YS__COLLISION__set(u8*, u32, u32);
 void YS__TARGET__make_collision(u32*, u8*);
 
@@ -246,7 +246,7 @@ static inline f32 lsq(const void* v) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tqmfc2 $8, $vf1\n\tmtc1 $8, %0" : "=f"(r) : "r"(v) : "$8");
     return r;
 }
-s32 func_00142b70(u8* p);  // 0x00142b70: definition moved into src/anon/unit_00141458.cpp
+s32 dk__OctCollFile__isSmallMatrix(u8* p);  // 0x00142b70: definition moved into src/anon/unit_00141458.cpp
 }
 
 struct Hd { u16 n; u8 b2; u8 b3; u32 a; u32 c; u32 d; };

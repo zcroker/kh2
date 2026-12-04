@@ -191,13 +191,13 @@ void func_003207c8(void** self) {
 
 // 00320800 (gap; copy of 0x00321468, was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00320800 {
-u32 func_0017a968(u32, u32, u32, u32) asm("_Z13func_0017a968jjjj");
+u32 YS__ACTION__calc_movement(u32, u32, u32, u32) asm("_Z25YS__ACTION__calc_movementjjjj");
 /*TARGET 00320800*/
 u32 func_00320800(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00320800");
 u32 func_00320800(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_0017a968(r4, r5, r6, r7);
+    r2 = YS__ACTION__calc_movement(r4, r5, r6, r7);
     r2 = r16;
     return r2;
 }
@@ -987,13 +987,13 @@ s64 func_00321460(s64 param0, s64 param1, s64 param2, s64 param3) {
 
 // 00321468 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00321468 {
-u32 func_0017a968(u32, u32, u32, u32) asm("_Z13func_0017a968jjjj");
+u32 YS__ACTION__calc_movement(u32, u32, u32, u32) asm("_Z25YS__ACTION__calc_movementjjjj");
 /*TARGET 00321468*/
 u32 func_00321468(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00321468jjjj");
 u32 func_00321468(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_0017a968(r4, r5, r6, r7);
+    r2 = YS__ACTION__calc_movement(r4, r5, r6, r7);
     r2 = r16;
     return r2;
 }

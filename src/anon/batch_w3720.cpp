@@ -42,5 +42,5 @@ static inline __attribute__((always_inline)) void init_4f3694(f32 z, f32 w, f32 
     D_004f3694.b = 0;
     func_0010a8a8(z, w);
 }
-void func_0015c880(f32 arg0);  // 0x0015c880: definition moved into src/anon/unit_0015bab8.cpp
+void dk__MapColor__setFogFar(f32 arg0);  // 0x0015c880: definition moved into src/anon/unit_0015bab8.cpp
 }

@@ -18,7 +18,7 @@ static inline Vec vsub(const Vec& a, const Vec& b) {
 struct P { f32 x, y, z; u32 k; Vec b; };
 extern "C" {
 void YS__TARGET__make_collision(u32, P*);
-s32 func_0016bc20(u32, s32, s32);
+s32 YS__OBJ__search_collision(u32, s32, s32);
 void YS__COLLISION__set(P*, u32, s32);
 
 // 001773b8: moved to src/yasui/libys/party.cpp

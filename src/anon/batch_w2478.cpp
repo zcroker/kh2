@@ -119,9 +119,9 @@ f32 func_002f8ae8(f32);
 f32 fabsf(f32);
 f32 f_powf(f32, f32);
 f32 func_002f8b00(f32, f32);
-void func_0011bac8(MotMtx*, MotVec*);
-void func_001285f8(MotCtx*, f32, s32*, s32*);
-f32 func_00128750(MotCtx*, MotKey*, s32, s32, f32);
+void fmatrix_to_euler_nearest(MotMtx*, MotVec*);
+void kn__MotionPrototype0__getTimeIndex(MotCtx*, f32, s32*, s32*);
+f32 kn__MotionPrototype0__calcFcurveValue(MotCtx*, MotKey*, s32, s32, f32);
 
 f32 kn__MotionPrototype0__evalExpression(MotCtx* ctx, MotPose* pose, u16 idx);  // 0x00129060: definition moved into src/anon/unit_00128480.cpp
 

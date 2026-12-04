@@ -144,7 +144,7 @@ extern f32 D_00349e10;
 extern W1676Vec D_00350990;
 void func_00143f50(u16, W1676Pt*);
 W1676Vec W1676_GetNormal(u16, bool) asm("_ZN2dk6Octree9getNormalEtb");
-void W1676_MtxUnit(W1676Mtx*) asm("_Z13func_0011b6a8Pv");
+void W1676_MtxUnit(W1676Mtx*) asm("_Z20fmatrix_set_identityPv");
 
 // 00184bb0: moved to src/anon/unit_00183088.cpp
 }

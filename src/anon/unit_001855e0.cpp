@@ -8,15 +8,15 @@
 namespace r_gap {
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void func_001c0e60(u8*) asm("func_001c0e60");
-void func_0017fd60(u8*, u8*) asm("func_0017fd60");
+void YS__MOTION__unsync(u8*, u8*) asm("YS__MOTION__unsync");
 void YS__OBJ___OVR_leave(u8*) asm("YS__OBJ___OVR_leave");
-void func_0017ebf0(u8*) asm("func_0017ebf0");
+void YS__MOTION__free_mset(u8*) asm("YS__MOTION__free_mset");
 void func_001984b8(u8*) asm("func_001984b8");
 u32 motion_is_no_motion(u8*) asm("_ZN2YS6MOTION12is_no_motionEv");
-void func_001940b8(u8*, s32, s32, s32, f32, f32) asm("func_001940b8");
+void YS__OBJ__set_fog(u8*, s32, s32, s32, f32, f32) asm("YS__OBJ__set_fog");
 void YS__PARTY__show_hilt(u8*) asm("YS__PARTY__show_hilt");
 s32 func_0019c5d0(u8*) asm("func_0019c5d0");
-void func_00185770(u8*) asm("func_00185770");
+void YS__WEAPON__appear(u8*) asm("YS__WEAPON__appear");
 void func_0016a9a0(u8*) asm("func_0016a9a0");
 void YS__WEAPON__locus(u8*) asm("YS__WEAPON__locus");
 struct Flags72 { u16 lo : 7; u16 b7 : 1; u16 hi : 8; };
@@ -27,7 +27,7 @@ void func_001855e0(u8* o) {
     u8* m = o + 320;
     if (*(u32*)m && func_001c0cd8(o)) {
         func_001c0e60(o);
-        func_0017fd60(*(u8**)(o + 2548) + 320, m);
+        YS__MOTION__unsync(*(u8**)(o + 2548) + 320, m);
     }
     ((u32*)(*(u8**)(o + 2548) + 2808))[*(s32*)(o + 2556)] = 0;
     YS__OBJ___OVR_leave(o);
@@ -35,20 +35,20 @@ void func_001855e0(u8* o) {
 
 void func_00185658(u8* o) asm("func_00185658");
 void func_00185658(u8* o) {
-    func_0017ebf0(o + 320);
+    YS__MOTION__free_mset(o + 320);
     func_001984b8(o);
 }
 
 void func_00185688(u8* o) asm("func_00185688");
 void func_00185688(u8* o) {
     if (motion_is_no_motion(o + 320)) {
-        func_001940b8(o, 255, 255, 255, 1.0f, 0.0f);
+        YS__OBJ__set_fog(o, 255, 255, 255, 1.0f, 0.0f);
         ((void (*)(u8*))(*(void***)o)[17])(o);
         if (B7(*(u8**)(o + 8) + 72)) YS__PARTY__show_hilt(*(u8**)(o + 2548));
     } else if (func_001c0cd8(o)) {
         s32 t = *(s32*)(*(u8**)(o + 1392) + 348);
         if (t == 0 || t == 3) {
-            if (func_0019c5d0(o)) func_00185770(o);
+            if (func_0019c5d0(o)) YS__WEAPON__appear(o);
         }
     } else {
         func_0016a9a0(o);
@@ -59,25 +59,25 @@ void func_00185688(u8* o) {
 
 // 00185770 (src/anon/batch_w99.cpp)
 namespace r0 {
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 struct Info1857 { s32 id; u8 pad[68]; u16 bits; };
 struct Obj1857;
 struct VT1857 { u8 pad[72]; void (*f72)(Obj1857*); };
 struct Obj1857 { VT1857* vt; u32 pad; Info1857* info; u8 pad2[256]; u32 flags; u8 pad3[2276]; u32 w2548; };
-void func_0016ac38_185770(Obj1857*, s32, s32, s32, s32) asm("func_0016ac38");
-void func_001940b8(Obj1857*, s32, s32, s32, f32, f32) asm("func_001940b8");  // obj_set_bytes_and_lerp
+void func_0016ac38_185770(Obj1857*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
+void YS__OBJ__set_fog(Obj1857*, s32, s32, s32, f32, f32) asm("YS__OBJ__set_fog");  // obj_set_bytes_and_lerp
 s32 func_0019c650(u32) asm("func_0019c650");
 void func_00177638(u32) asm("func_00177638");
 static inline bool Flag1857(Obj1857* o) { return (o->info->bits >> 7) & 1; }
 
-void func_00185770(Obj1857* o)
+void YS__WEAPON__appear(Obj1857* o)
 {
     func_0016ac38_185770(o, 0, 1, 0, 0);
     if (o->info->id == 114) {
-        func_001940b8(o, 255, 255, 255, 1.0f, 0.0f);  // obj_set_bytes_and_lerp
+        YS__OBJ__set_fog(o, 255, 255, 255, 1.0f, 0.0f);  // obj_set_bytes_and_lerp
     } else {
-        func_001940b8(o, 255, 255, 255, 0.0f, 0.0f);  // obj_set_bytes_and_lerp
-        func_001940b8(o, 255, 255, 255, 1.0f, 16.0f);  // obj_set_bytes_and_lerp
+        YS__OBJ__set_fog(o, 255, 255, 255, 0.0f, 0.0f);  // obj_set_bytes_and_lerp
+        YS__OBJ__set_fog(o, 255, 255, 255, 1.0f, 16.0f);  // obj_set_bytes_and_lerp
     }
     if (func_0019c650(o->w2548)) {
         o->flags &= ~0x100;
@@ -91,7 +91,7 @@ void func_00185770(Obj1857* o)
 // 00185880 (src/anon/tiny.cpp)
 namespace r1 {
 
-void func_00185880(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YS__WEAPON_ENTRY__SysInit(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 b = (0x01c6u << 16);
     *(u32*)((u32)b + (2184)) = (u32)a0;
 }
@@ -114,7 +114,7 @@ u32 func_00185890(s32 a, u32 b) {
 // 00185910 (src/anon/tiny.cpp)
 namespace r3 {
 
-void func_00185910(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YS__WEAPON_MSET__SysInit(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 b = (0x01c6u << 16);
     *(u32*)((u32)b + (2188)) = (u32)a0;
 }
@@ -129,7 +129,7 @@ extern char D_01c60890[] asm("D_01c60890");
 extern char D_0036c8f0[] asm("D_0036c8f0");
 void func_002fee78(char*, const char*, ...) asm("func_002fee78");
 
-char* func_00185920(s32 i, s32 j, char* buf) {
+char* YS__WEAPON_MSET__GetFilename(s32 i, s32 j, char* buf) {
     u8* row = D_01c6088c + i * 64;
     char* s = (char*)(j * 32 + (u32)row);
     if (!*s) return 0;
@@ -143,7 +143,7 @@ char* func_00185920(s32 i, s32 j, char* buf) {
 namespace r5 {
 typedef void (*VFn)(void*);
 #define VDEL(o) if (o) { (*(VFn*)(*(u8**)o + 16))(o); o = 0; }
-u32 func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 typedef void (*Fn84)(u8*, s32, s32);
 typedef void (*FreeFn)(u8*, u8*);
 s32 func_0019c5d0(u8*) asm("func_0019c5d0");
@@ -155,7 +155,7 @@ void YS__WEAPON__locus(u8* p)
     u32 h = *(u32*)(p + 2552);
     if (!h) {
         if (func_0019c5d0(p)) return;
-        if (*(u32*)(p + 352) & 0x800) *(u32*)(p + 2552) = func_0016ac38(p, 10, 1, 0, 0);
+        if (*(u32*)(p + 352) & 0x800) *(u32*)(p + 2552) = YS__OBJ__start_pax(p, 10, 1, 0, 0);
         return;
     }
     if (func_001dc9e0(h)) {
@@ -172,7 +172,7 @@ typedef void (*VFn)(void*);
 typedef void (*VFn1)(void*, void*);
 void func_0016a2e0(void*) asm("func_0016a2e0");
 
-void func_00185a28(void* p) {
+void YS__WEAPON__force_destroy(void* p) {
     (*(VFn*)(*(u8**)p + 68))(p);
     (*(VFn*)(*(u8**)p + 40))(p);
     func_0016a2e0(p);
@@ -218,18 +218,18 @@ L0:
 // 00185b00 (src/anon/batch_w36.cpp)
 namespace r10 {
 typedef void (*VFn)(void*);
-u32 wtarget_00142208(u32, u32, u32, u32) asm("_Z16wtarget_00142208jjjj");
+u32 dk__OctCollFile__getPolygon(u32, u32, u32, u32) asm("_Z27dk__OctCollFile__getPolygonjjjj");
 void ctarget_00185b00(u32, u32, u32, u32) asm("_Z16ctarget_00185b00jjjj");
-u32 ctarget_0018bbf8(u32, u32, u32, u32) asm("_Z16ctarget_0018bbf8jjjj");
+u32 YS__NPC__get_start_rtn_action(u32, u32, u32, u32) asm("_Z29YS__NPC__get_start_rtn_actionjjjj");
 extern s8 D_00457458 asm("D_00457458");
 extern u8 D_00457460[] asm("D_00457460");
 void func_002fd188(void*) asm("func_002fd188");  // pool_alloc_block
 void func_00142c88(void) asm("func_00142c88");
-void func_00141988(u8*, u32, u8*) asm("func_00141988");  // collect_entry_ptrs_by_halves
+void dk__OctCollFile__createPolygon(u8*, u32, u8*) asm("dk__OctCollFile__createPolygon");  // collect_entry_ptrs_by_halves
 void func_001d7cd0(u8*) asm("func_001d7cd0");
 extern u8 D_0034ed78[] asm("D_0034ed78");
 s32 func_0016a090(u8*) asm("func_0016a090");  // get_byte74
-u32 wtarget_00142208(u32 a0, u32 a1, u32, u32) asm("func_00142208");
+u32 dk__OctCollFile__getPolygon(u32 a0, u32 a1, u32, u32) asm("dk__OctCollFile__getPolygon");
 
 void ctarget_00185b00(u32 a0, u32, u32, u32) {
     u8* p = (u8*)a0;
@@ -251,7 +251,7 @@ void func_001d7cd0(void*) asm("func_001d7cd0");
 s32 func_0016a090(void*) asm("func_0016a090");  // get_byte74
 extern u8 D_0034ed78[] asm("D_0034ed78");
 
-void func_00185b70(u8* p) {
+void YS__ENEMY__ENEMY(u8* p) {
     func_001d7cd0(p);
     *(u32*)(p + 2800) = 0;
     *(void**)p = D_0034ed78;
@@ -278,7 +278,7 @@ struct Obj {
 };
 typedef void (*VCall4)(Obj*, u32);
 u32 func_001050d8(...) asm("func_001050d8");
-void func_00185b70(u32 a0, u32 a1, u32 a2, float a3) asm("func_00185b70");
+void YS__ENEMY__ENEMY(u32 a0, u32 a1, u32 a2, float a3) asm("YS__ENEMY__ENEMY");
 typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
@@ -330,7 +330,7 @@ typedef void (*FnMgr)(u32, u32);
 
 u32 func_00185be0(u32 a0, u32 a1, float a2) {
     u32 s0 = func_001050d8(2816);
-    func_00185b70(s0, a0, a1, a2);
+    YS__ENEMY__ENEMY(s0, a0, a1, a2);
     return s0;
 }
 }  // namespace r12
@@ -359,12 +359,12 @@ f32 acos_2f8aa0(f32) asm("_ZN3Axa15InnerProductXYZERKNS_8FVECTOR4ES2_");
 void lay_file_build_data(void*, void*) asm("_ZN2Tz16LayFileBuildDataEPvj");
 void select_begin_leave(void*) asm("_ZN2Tz6Select10BeginLeaveEz");
 void select_set_flag(void*, s32) asm("_ZN2Tz6Select7SetFlagEz");
-s32 func_00188758(void*) asm("func_00188758");
+s32 YS__ACT__can_control(void*) asm("YS__ACT__can_control");
 extern f32 D_00349e10 asm("D_00349e10");
 
-void func_00185c48(u8* p)
+void YS__ENEMY___OVR_pre_exec(u8* p)
 {
-    if (func_00188758(p + 768) && !(*(u32*)(p + 924) & 4)) {
+    if (YS__ACT__can_control(p + 768) && !(*(u32*)(p + 924) & 4)) {
         f32* t = (f32*)(p + 2800);
         if (0.0f < *t) {
             *t -= D_00349e10;

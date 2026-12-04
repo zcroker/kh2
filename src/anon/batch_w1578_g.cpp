@@ -67,11 +67,11 @@ void YS__ATTACK_WORK_MANAGER__check(W1578Cont*);
 void func_00161228(void);
 W1578Task* W1578_FIELD_CreateTask(s32, s32, W1578TaskFn) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 W1578Task* W1578_TM_create_task(s32, s32, s32, W1578TaskFn) asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
-s32 func_001024b0(s32);
-void func_00160b10(W1578Task*);
+s32 TASK_MANAGER__allocTask(s32);
+void dk__BgObj__drawList(W1578Task*);
 void func_00160b88(W1578Task*);
 void func_00160bb8(W1578Task*);
-void func_00160bd8(W1578Task*);
+void dk__BgObj__reapStopped(W1578Task*);
 void func_00160cf0(W1578Task*);
 extern u32 D_0034e948;
 extern u32 D_0034f240;
@@ -93,7 +93,7 @@ void ryj__PAX__TaskStart(void);  // 0x001de808: definition moved into src/anon/u
 
 void YS__GAMEOVER__Reraise(void);  // 0x001af938: definition moved into src/anon/unit_001ada38.cpp
 
-void func_0018d620(void);  // 0x0018d620: definition moved into src/anon/unit_0018d050.cpp
+void YS__ATTACK__ExecTask(void);  // 0x0018d620: definition moved into src/anon/unit_0018d050.cpp
 
 // 001612b8: moved to src/anon/unit_001611a8.cpp
 }

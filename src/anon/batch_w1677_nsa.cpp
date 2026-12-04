@@ -11,7 +11,7 @@ struct W1677Model {
     s32 handle;          // 0x00: returned by res->vt->fn[9]
     W1677Res* res;       // 0x04
     u8 pad08[8];
-    u8 work[0x40];       // 0x10: filled by func_0011b6a8
+    u8 work[0x40];       // 0x10: filled by fmatrix_set_identity
     u8 sub50[0x24];      // 0x50: initialised by func_00108698
     void* tex;           // 0x74
     u8 pad78[0x10];
@@ -31,12 +31,12 @@ extern u8 D_0034881c;
 extern u8 D_0034881d;
 void* func_001063c0(s32 size, s32 heap);
 void func_00108698(void*);
-void func_0011b6a8(void*);
+void fmatrix_set_identity(void*);
 void func_0011e260(s32, void*);
 void func_0011e880(s32, s32, s32, s32);
 void kn__ModelObj__setDefaultTexanm(s32, s32);
 void func_001415e8(void*, s32, u64);
-void func_00142bf8(void*);
+void dk__OctCollFile__createPolygonSe(void*);
 void func_00143278(void);
 void func_00143298(void);
 void dk__OctDrawFile__OctDrawFile(void*, s32, u8, u64);
@@ -50,7 +50,7 @@ s32 func_001492b8(void*);
 s32 func_001492c0(void*);
 s32 func_001492d0(void*);
 s32 func_001492d8(void*);
-void func_0014ecb8(void);
+void dk__POLYGONSE__init(void);
 void func_00153678(s32, u64, s32);
 void func_0015c500(void);
 void func_0015c6d0(s32);

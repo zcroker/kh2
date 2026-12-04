@@ -65,7 +65,7 @@ void func_0026e1e0(void);  // 0x0026e1e0: definition moved into src/anon/unit_00
 
 void func_001705a8(void);
 s32 func_00170d38(s32);
-void func_001700e8(N273*, s32);
+void YS__CACHE_BUFF__remove_header(N273*, s32);
 void func_00170670(void);  // 0x00170670: definition moved into src/anon/unit_0016e8f8.cpp
 
 u64_273 func_00312db8(u64_273, u64_273);
@@ -76,7 +76,7 @@ static inline u32 rnd273(void) {
 }
 s32 func_001affe0(Tbl273* t, s32 a1, s32 a2);  // 0x001affe0: definition moved into src/anon/unit_001ada38.cpp
 
-Sub273* func_00120800(Own273*);  // obj_get_sub_ptr_by12
-void func_0011efe8(Own273*, u8*);
-void func_00121218(Own273* o, u8* fl, u16* list);  // 0x00121218: definition moved into src/anon/unit_00120520.cpp
+Sub273* kn__ModelSKL__getShadowData(Own273*);  // obj_get_sub_ptr_by12
+void kn__Model__clearDisplayFlag(Own273*, u8*);
+void kn__ModelSKL__setDisplayFlag(Own273* o, u8* fl, u16* list);  // 0x00121218: definition moved into src/anon/unit_00120520.cpp
 }

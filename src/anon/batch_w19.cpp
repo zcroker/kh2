@@ -3,7 +3,7 @@
 extern "C" {
 void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32);
 void func_0016bd60(void*, s32);
-void func_00113668(void*);
+void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
 u32 func_001688c8(char*);
 void* func_00170b30(u32);  // alloc_align128
@@ -14,7 +14,7 @@ void func_0014aa80(void*, s32, s32);
 void func_00150dc0(u32, u32, u32, u32, u32, u32);
 u8 func_00139d78(void*);
 void dk__MISSION_GAUGE__forceLeave(void*);
-u8 func_00167d68(void*);
+u8 pad_update_logical(void*);
 void* func_0016f610(const void*, s32);
 void* func_00185890(u32, void*);
 u32 func_001a8258(u32);
@@ -22,12 +22,12 @@ u32 func_001a8418(u32);
 u32 func_001a8510(void);  // mod8_of_difference
 void func_001382b8(u32);
 void func_001940f0(void*, s32);
-void func_00186740(u32, u32, u32, u32, f32, f32);
+void YS__BTLOBJ__exec_damage_blow(u32, u32, u32, u32, f32, f32);
 void func_001991a8(u32, u32);
 u8 func_00239d10(void*);
 s32 func_001bb4a0(void);
 void* func_001bbcb0(void);
-void* func_00168b38(u32, s32, s32);  // entry_array_find_nth
+void* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void func_001980d0(void*, u32, s32, u32);
 void func_0021fa10(void*);
 void Tz__MCard__MakeFname(void);
@@ -110,14 +110,14 @@ void force_leave_mission_gauge(void* g);  // 0x0014fb60: definition moved into s
 
 void* get_weapon_entry(const void* self, s32 i);  // 0x0016f6a0: definition moved into src/anon/unit_0016e8f8.cpp
 
-u32 func_0016fac8(u32 a);  // 0x0016fac8: definition moved into src/anon/unit_0016e8f8.cpp
+u32 YS__CACHE_BUFF__heap_alloc(u32 a);  // 0x0016fac8: definition moved into src/anon/unit_0016e8f8.cpp
 
 void trap_treasure_get(u32* v);  // 0x001754d0: definition moved into src/anon/unit_00171e58.cpp
 
 // 001775f8: moved to src/yasui/libys/party.cpp
 
 struct Args18 { u32* a; u32 b, c, d; f32 e, f; };
-void func_0018f248(Args18* p);  // 0x0018f248: definition moved into src/anon/unit_0018f140.cpp
+void YS__trap_enemy_exec_damage_blow(Args18* p);  // 0x0018f248: definition moved into src/anon/unit_0018f140.cpp
 
 void func_0019af98(u8* p);  // 0x0019af98: definition moved into src/anon/unit_00199688.cpp
 

@@ -17,7 +17,7 @@ union USub17 { Sub17* p; u32 u; };
 struct Obj17 { u32 x0; USub17 sub; u8 pad[0x630 - 8]; u32 flags; u8 pad2[0x640 - 0x634]; V17 v; u8 pad3[0x65c - 0x650]; f32 x65c; u8 pad4[0x6c0 - 0x660]; u8 x6c0[16]; };
 void func_00117588(Obj17*, V17*);
 void func_00194648(Sub17*, void*);
-V17 func_0017ff68(V17*);
+V17 YS__MOTION__get_trans(V17*);
 
 // Sets the object's target position, refreshes its sub-object when needed, then
 // subtracts the sub-object's height from the target's w.
@@ -36,7 +36,7 @@ void func_00117808(Obj17* o, const V17* p)
         sb = o->sub.p;
         ps = &sb->pos;
     }
-    V17 r = func_0017ff68(ps);
+    V17 r = YS__MOTION__get_trans(ps);
     o->v.w -= r.w;
 }
 }

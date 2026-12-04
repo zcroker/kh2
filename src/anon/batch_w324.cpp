@@ -13,7 +13,7 @@ void func_002c2228(u8);  // to_15ee90_if_nonzero
 void func_002c2248(u8);  // to_15ee10_if_nonzero
 void func_0017f540(void*, s32, f32, f32);
 void* func_0016abf8(W324Obj*, s32, s32, s32);
-void* func_0016ac38(W324Obj*, s32, s32, s32, s32);
+void* YS__OBJ__start_pax(W324Obj*, s32, s32, s32, s32);
 void func_001dc920(void*);
 void func_002f1990(void*);
 s32 func_00181500(s32);

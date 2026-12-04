@@ -75,7 +75,7 @@ extern u8* D_00361f60;
 void func_0016a9a0(void);
 QM* Ti__MGHachimitsu__get_current_center_matrix(u8*);
 void Ti__MGObj__set_matrix_2(u8*, QM*);
-void func_0011b6a8(QM*);
+void fmatrix_set_identity(QM*);
 void func_0011b7b0(QM*, u8*);
 void func_0016ace0(u8*, QV*);
 void func_0016b070(u8*, u8*);

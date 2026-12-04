@@ -1005,8 +1005,8 @@ extern f32 D_00349e10 asm("D_00349e10");
 void func_00190128(W1720Rec*) asm("func_00190128");
 s32 func_00190140(W1720Rec*) asm("func_00190140");
 void func_00190920(W1720Rec*, s32, W1720Owner*) asm("func_00190920");
-W1720Rec func_00190d10(f32, W1720Rec*, W1720Owner*) asm("func_00190d10");
-W1720Rec func_001913d8(W1720Rec*, W1720Owner*, void*) asm("func_001913d8");
+W1720Rec YS__TARGET__change(f32, W1720Rec*, W1720Owner*) asm("YS__TARGET__change");
+W1720Rec YS__TARGET__change_dir(W1720Rec*, W1720Owner*, void*) asm("YS__TARGET__change_dir");
 W1720Ent* func_00167bf0(s32) asm("func_00167bf0");
 s32 func_0019bb58(s32) asm("func_0019bb58");
 s32 YS__OBJ__can_lockon(s32) asm("YS__OBJ__can_lockon");
@@ -1057,7 +1057,7 @@ void func_0019ce48(W1720Obj* self) {
             YS__LOCKON__release(self);
         } else if (func_0019d4a8(self) != 0) {
             if (ent->flags & 0xf0000) {
-                rec = func_001913d8(cur, self->owner, ent->x20);
+                rec = YS__TARGET__change_dir(cur, self->owner, ent->x20);
                 if (func_00190140(&rec) != 0) {
                     func_0019cc88(self, &rec);
                     func_002c0688(self->owner, &rec);
@@ -1065,9 +1065,9 @@ void func_0019ce48(W1720Obj* self) {
             }
         } else {
             if (f->flags & (1ull << 36)) {
-                rec = func_00190d10(-1.0f, cur, self->owner);
+                rec = YS__TARGET__change(-1.0f, cur, self->owner);
             } else if (f->flags & (1ull << 37)) {
-                rec = func_00190d10(1.0f, cur, self->owner);
+                rec = YS__TARGET__change(1.0f, cur, self->owner);
             } else {
                 break;
             }
@@ -1141,7 +1141,7 @@ struct ObjVt { void* s[7]; void (*f7)(Obj*, void*); };
 struct Obj { ObjVt* vt; };
 struct P { s32 mode; Q* q; u8 pad[0x10]; Obj* obj; u8 pad2[8]; s32 x24; u8 pad3[4]; u32 x2c; };
 Obj* func_0013e610(s32) asm("func_0013e610");
-void func_00190388(void*, Q**) asm("func_00190388");
+void YS__TARGET__get_pos(void*, Q**) asm("YS__TARGET__get_pos");
 void func_0013e520(Obj*, s32) asm("func_0013e520");
 void func_0019d228(P*) asm("func_0019d228");
 void YS__LOCKON__update_mark(P* p) asm("YS__LOCKON__update_mark");
@@ -1164,7 +1164,7 @@ void YS__LOCKON__update_mark(P* p) {
   }
   if (p->obj) {
     u8 buf[16] __attribute__((aligned(16)));
-    func_00190388(buf, &p->q);                  
+    YS__TARGET__get_pos(buf, &p->q);                  
     p->obj->vt->f7(p->obj, buf);
     s32 flag = 0;
     Q* q = p->q;
@@ -1203,7 +1203,7 @@ s32 func_0019d380(s32 a, s32 b) {
 
 // ---- 0019d3b8 from src/anon/tiny_auto80_queue.cpp
 namespace n0019d3b8 {
-u32 func_00154c10(...) asm("func_00154c10");
+u32 dk__GAUGE_ENEMY__damage(...) asm("dk__GAUGE_ENEMY__damage");
 u32 func_0019d380(...) asm("func_0019d380");
 void func_0019d3b8(u32 a0, u32 a1, u32 a2) asm("_Z13func_0019d3b8jjj");
 void func_0019d3b8(u32 a0, u32 a1, u32 a2) {
@@ -1212,7 +1212,7 @@ void func_0019d3b8(u32 a0, u32 a1, u32 a2) {
     a0 = v0;
     a1 = s0;
     if (v0 != 0u) {
-        func_00154c10(a0, a1);
+        dk__GAUGE_ENEMY__damage(a0, a1);
         return;
     }
 }
@@ -1220,7 +1220,7 @@ void func_0019d3b8(u32 a0, u32 a1, u32 a2) {
 
 // ---- 0019d3f8 from src/anon/tiny_auto80_queue.cpp
 namespace n0019d3f8 {
-u32 func_00154b98(...) asm("func_00154b98");
+u32 dk__GAUGE_ENEMY__cure(...) asm("dk__GAUGE_ENEMY__cure");
 u32 func_0019d380(...) asm("func_0019d380");
 void func_0019d3f8(u32 a0, u32 a1, u32 a2) asm("_Z13func_0019d3f8jjj");
 void func_0019d3f8(u32 a0, u32 a1, u32 a2) {
@@ -1229,7 +1229,7 @@ void func_0019d3f8(u32 a0, u32 a1, u32 a2) {
     a0 = v0;
     a1 = s0;
     if (v0 != 0u) {
-        func_00154b98(a0, a1);
+        dk__GAUGE_ENEMY__cure(a0, a1);
         return;
     }
 }
@@ -1380,11 +1380,11 @@ void func_0019d720(void* p) {
 
 // ---- 0019d748 from src/anon/batch_w24.cpp
 namespace n0019d748 {
-s32 func_00181858(u32*) asm("func_00181858");
+s32 YS__PROGRESS__CanRc(u32*) asm("YS__PROGRESS__CanRc");
 s32 func_0019d748(u32* p) asm("func_0019d748");
 s32 func_0019d748(u32* p) {
     s32 r = 0;
-    if (func_00181858(p)) {
+    if (YS__PROGRESS__CanRc(p)) {
         u32 m = p[8] & 1;
         r = m != 0;
     }
@@ -1437,9 +1437,9 @@ void YS__RC_SEARCHER__exec(Buf*) asm("YS__RC_SEARCHER__exec");
 void YS__RECOM__start(u8*, Slot*) asm("YS__RECOM__start");
 void func_0019d720(u8*) asm("func_0019d720");
 void YS__SAVEPOINT__recover(Obj*) asm("YS__SAVEPOINT__recover");
-void* func_0016b740(s32) asm("func_0016b740");
+void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_00190128(Tgt*) asm("func_00190128");
-V func_00190388(Tgt*) asm("func_00190388");
+V YS__TARGET__get_pos(Tgt*) asm("YS__TARGET__get_pos");
 static inline bool hasobj(u8* s) { bool r = false; if (tgt_exist((Tgt*)(s + 0xc))) r = ((Tgt*)(s + 0xc))->obj != 0; return r; }
 static inline bool is6(Q* q) { return q->fb50 == 6; }
 static inline bool low(u8* s) { return *(u8*)(s + 0x29) < 4; }
@@ -1473,14 +1473,14 @@ void YS__RECOM__exec(u8* self)
         switch (SELF_ID(self)) {
         case 440:
         case 464: {
-            void* o = func_0016b740(1762);
+            void* o = YS__OBJ__SearchByEntry(1762);
             if (o) {
                 Tgt t;
                 func_00190128(&t);
                 tgt_setobj(&t, o, 0);
-                pos = func_00190388(&t);
+                pos = YS__TARGET__get_pos(&t);
             } else {
-                pos = func_00190388(SELF_TGT(self));
+                pos = YS__TARGET__get_pos(SELF_TGT(self));
             }
             break;
         }
@@ -1488,7 +1488,7 @@ void YS__RECOM__exec(u8* self)
             pos = path_pos(SELF_P(self)->q->path);
             break;
         default:
-            pos = func_00190388(SELF_TGT(self));
+            pos = YS__TARGET__get_pos(SELF_TGT(self));
             break;
         }
         SELF_VO(self)->vt[7](SELF_VO(self), pos);
@@ -1538,7 +1538,7 @@ static inline __attribute__((always_inline)) QV vsub_w1883(const QV& p, const QV
     return d;
 }
 void YS__COMMAND_SLOT__set(u8*, u8*, u8*, u8*, s32) asm("YS__COMMAND_SLOT__set");
-QV func_00190388(u8*) asm("func_00190388");
+QV YS__TARGET__get_pos(u8*) asm("YS__TARGET__get_pos");
 QV* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void YS__RC_SEARCHER__set(u8* a0, u8* a1, u8* a2, s32 a3, s32 a4) asm("YS__RC_SEARCHER__set");
 void YS__RC_SEARCHER__set(u8* a0, u8* a1, u8* a2, s32 a3, s32 a4) {
@@ -1551,7 +1551,7 @@ void YS__RC_SEARCHER__set(u8* a0, u8* a1, u8* a2, s32 a3, s32 a4) {
         *(s32*)(o + 0xb48) = 0;
     }
     if (*(u16*)(a1 + 0x28) != 0 && *(s32*)(a0 + 0x24) <= 0x3fffffff) {
-        QV d = vsub_w1883(func_00190388(a2), YS__OBJ__get_pos(o));
+        QV d = vsub_w1883(YS__TARGET__get_pos(a2), YS__OBJ__get_pos(o));
         f32 len;
         d.y = 0;
                                                                       
@@ -1637,7 +1637,7 @@ s32 YS__OBJ__is_disable_rc(u8*) asm("YS__OBJ__is_disable_rc");
 s32 YS__RC_SEARCHER__check_set(u8* a0, s32 a1, void* a2, s32 a3, s32 a4) asm("YS__RC_SEARCHER__check_set");
 u8* dd_get_override(void*, s32) asm("_ZN2YS14PLAYER_COMMAND12get_overrideEi");
 s32 dd_is_exec(void) asm("_ZN2YS5LIMIT6IsExecEv");
-u8* func_0016bc20(void* a, s32 b, s32 id) asm("func_0016bc20");
+u8* YS__OBJ__search_collision(void* a, s32 b, s32 id) asm("YS__OBJ__search_collision");
 void YS__COLLISION__set(u8*, u8*, u8*) asm("YS__COLLISION__set");
 void YS__RC_SEARCHER__check_all_obj(u8*) asm("YS__RC_SEARCHER__check_all_obj");
 void YS__RC_SEARCHER__check_magic(u8*) asm("YS__RC_SEARCHER__check_magic");
@@ -1671,7 +1671,7 @@ void YS__RC_SEARCHER__exec(u8* self)
     if (dd_is_exec()) return;
     if (*(u32*)(ob + 0x588) & 0x2000000) return;
     {
-        u8* t = func_0016bc20(ob, 1, -1);
+        u8* t = YS__OBJ__search_collision(ob, 1, -1);
         if (t) {
             YS__COLLISION__set(self + 48, ob, t);
             YS__RC_SEARCHER__check_all_obj(self);
@@ -1725,7 +1725,7 @@ struct W1721Self { W1721Head* head; u8 pad4[0x3c]; W1721V4 pos; };
 struct W1721Param { u8 pad0[0xc]; s32 flags; f32 angle; f32 cone; f32 range; };
 static inline bool W1721_lt(f32 a, f32 b) { return a < b; }
 s32 func_00190680(W1721Target*, void*) asm("_ZNK2YS6TARGET7is_sameERKS0_");
-W1721V4 func_00190388(W1721Target*) asm("func_00190388");
+W1721V4 YS__TARGET__get_pos(W1721Target*) asm("YS__TARGET__get_pos");
 void YS__OBJ__get_dir(W1721V4*, W1721Obj*) asm("YS__OBJ__get_dir");
 W1721V4 YS__MATH__VectorRotY(f32, s32) asm("YS__MATH__VectorRotY");
 s32 func_0019c090(W1721Obj*) asm("func_0019c090");
@@ -1741,7 +1741,7 @@ s32 YS__RC_SEARCHER__get_dist(W1721Self* self, W1721Param* prm, W1721Target* tgt
     if (dmg > 0x3fffffff) dmg = 0x3fffffff;
     W1721V4 d;
     W1721V4 t2;
-    d = func_00190388(tgt) - self->pos;
+    d = YS__TARGET__get_pos(tgt) - self->pos;
     d.normalize();
     if (-1.0f < prm->angle) {
         W1721V4 t;
@@ -1899,12 +1899,12 @@ struct E4Head { E4Owner* owner; };
 struct E4Self { E4Head* head; u8 pad4[0x2c]; E4Hit hit; };
 struct E4Prm { u16 id; };
 void func_00190128(E4Tgt*) asm("func_00190128");
-E4Ent* func_0018ee28(E4Ent*) asm("func_0018ee28");
+E4Ent* YS__ATTACK__EachMagic(E4Ent*) asm("YS__ATTACK__EachMagic");
 E4Prm* YS__RC_SEARCHER__get_command_elem(E4Self*, u32) asm("YS__RC_SEARCHER__get_command_elem");
 void e4_make(E4Hit*, s32, f32, f32) asm("_ZN2YS9COLLISION4makeEiff");
 s32 func_0018a550(E4Hit*, E4Hit*) asm("func_0018a550");
 void func_001908c0(E4Tgt*, E4Ent*, u32) asm("func_001908c0");
-E4V func_00190388(E4Tgt*) asm("func_00190388");
+E4V YS__TARGET__get_pos(E4Tgt*) asm("YS__TARGET__get_pos");
 s32 e4_draw(E4Self*, E4Prm*) asm("_ZN2YS9COLLISION4drawEji");
 s32 YS__RC_SEARCHER__get_dist(E4Self*, E4Prm*, E4Tgt*, const E4V&, s32) asm("YS__RC_SEARCHER__get_dist");
 s32 YS__RC_SEARCHER__check_set(E4Self*, s32, E4Tgt*, s32, s32) asm("YS__RC_SEARCHER__check_set");
@@ -1920,7 +1920,7 @@ void YS__RC_SEARCHER__check_magic(E4Self* self)
     func_00190128(&tgt);
     e = 0;
     o = self->head->owner->obj;
-    while ((e = func_0018ee28(e)) != 0) {
+    while ((e = YS__ATTACK__EachMagic(e)) != 0) {
         E4Prm* p; s32 len; s32 v;
         if (!e->f118) continue;
         p = YS__RC_SEARCHER__get_command_elem(self, e->f118);
@@ -1929,7 +1929,7 @@ void YS__RC_SEARCHER__check_magic(E4Self* self)
         hit.v = e->pa + e->pb;
         if (!func_0018a550(&hit, &self->hit)) continue;
         func_001908c0(&tgt, e, e->f114);
-        d = func_00190388(&tgt) - self->hit.v;
+        d = YS__TARGET__get_pos(&tgt) - self->hit.v;
         d.y = 0.0f;
         len = (s32)d.normalize();
         v = e4_draw(self, p);

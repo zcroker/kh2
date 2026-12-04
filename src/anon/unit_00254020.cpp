@@ -1100,8 +1100,8 @@ extern void* D_0035f03c asm("D_0035f03c");
 extern void* D_0035f048 asm("D_0035f048");
 extern W1580Word4 D_0035f060 asm("D_0035f060");
 void func_001039f8(void) asm("func_001039f8");
-void func_0013a368(void) asm("func_0013a368");
-s32 func_0013a4b8(void) asm("func_0013a4b8");
+void dk__Field2DD__restartCommand(void) asm("dk__Field2DD__restartCommand");
+s32 dk__Field2DD__isReadConfigCommand(void) asm("dk__Field2DD__isReadConfigCommand");
 s32 func_001688b8(void) asm("func_001688b8");
 W1580Word4* func_001a8bd0(s32) asm("func_001a8bd0");
 void Tz__CmTop__LeaveAll(void) asm("Tz__CmTop__LeaveAll");
@@ -1165,7 +1165,7 @@ s32 func_00255588(void) {
         if (func_001688b8()) return 0;
         if (func_00293668()) return 0;
         if (func_00139d78(D_0035f03c)) return 0;
-        if (func_0013a4b8()) func_0013a368();
+        if (dk__Field2DD__isReadConfigCommand()) dk__Field2DD__restartCommand();
         func_00256aa0();
         Tz__CmTop__LeaveAll();
         D_0035f060 = *func_001a8bd0(-1);
@@ -1804,7 +1804,7 @@ extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern u32 D_0035f03c asm("D_0035f03c");
 u8* func_00257770(void) asm("func_00257770");
-u32 func_00192cc0(u8*, u8*) asm("func_00192cc0");
+u32 YS__MESSAGE__Sprintf(u8*, u8*) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(u32) asm("func_00192b30");
 u32 func_00192048(s32) asm("func_00192048");
 s32 func_00192c90(u32, u8*) asm("func_00192c90");
@@ -1818,7 +1818,7 @@ void Tz__CmTop__CreatePadHelp(s32 a, s32 b, s32 c)
     u8 sep[16];
     s32 len = 0;
     u8* base = func_00257770();
-    s32 seplen = func_00192b30(func_00192cc0(sep, D_00372940));
+    s32 seplen = func_00192b30(YS__MESSAGE__Sprintf(sep, D_00372940));
     u8* buf = base + 0xb290;
     if (c >= 0) {
         len = func_00192c90(func_00192048(c), buf) - 1;

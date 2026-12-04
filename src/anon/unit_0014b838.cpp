@@ -127,9 +127,9 @@ extern void* D_00349da8[] asm("D_00349da8");
 extern u64 D_0036b0e0 asm("D_0036b0e0");
 /*TARGET 0014ba90*/
 // Constructor: two GIF-tag style 4-qword blocks at +0x100.
-void func_0014ba90(u8* p) asm("func_0014ba90");
+void dk__RectScis__RectScis(u8* p) asm("dk__RectScis__RectScis");
 // Constructor: two GIF-tag style 4-qword blocks at +0x100.
-void func_0014ba90(u8* p) {
+void dk__RectScis__RectScis(u8* p) {
     dk__RectBase__createPacket(p);
     u64 d = D_0036b0e0;
     *(void**)p = D_00349da8;

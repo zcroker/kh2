@@ -11,7 +11,7 @@ extern u8 D_0032bae0;
 extern u32 D_00350e00[];
 extern u8* D_00350df8;
 VT* func_0016e920(u32);
-VO* func_001947c0(s32, s32);
+VO* YS__AREAINFO__Get(s32, s32);
 s32 func_00105c30(void);
 u32 func_00105ee8(u8);
 void func_002fee78(char*, const char*, ...);

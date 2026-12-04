@@ -56,7 +56,7 @@ u32 func_001bc090(u32);
 u32 func_00198bd0(s32, u32);
 s32 func_00181500(u32);
 s32 func_001bb7f8(void);
-void func_0014ca20(void);
+void dk__Timer__end(void);
 void func_001d6c58(void);
 void func_001c11a8(s32);
 void func_001c1130(s32);
@@ -278,7 +278,7 @@ void func_001bb858(s32 a) {
 void YS__MISSION__PostEnd(void) {
     D_01d49320_u.p->flags |= 4;
     D_01d49320_u.p->flags |= 0x10;
-    func_0014ca20();
+    dk__Timer__end();
     D_0034f240 |= 2;
     func_001d6c58();
     func_001c11a8(8);

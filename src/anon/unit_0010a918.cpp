@@ -18,10 +18,10 @@ extern u32 SR_00340ed4 asm("D_00340ed4");
 
 // 0010a918 (from src/anon/batch_w1980_nsa.cpp)
 namespace n0010a918 {
-void func_00134408(void) asm("func_00134408");
-void func_00134428(s32, u64) asm("func_00134428");
-void func_00134450(s32) asm("func_00134450");
-void func_001342c8(void*, s32, s32) asm("func_001342c8");
+void kn__Vif1__openGsRegisterPacket(void) asm("kn__Vif1__openGsRegisterPacket");
+void kn__Vif1__setGsRegisterPacket(s32, u64) asm("kn__Vif1__setGsRegisterPacket");
+void kn__Vif1__closeGsRegisterPacket(s32) asm("kn__Vif1__closeGsRegisterPacket");
+void kn__Vif1__addGsDirectPacket(void*, s32, s32) asm("kn__Vif1__addGsDirectPacket");
 extern u8 D_00340fd0 asm("D_00340fd0");
 extern u8 D_00341000 asm("D_00341000");
 extern u8 D_00341030 asm("D_00341030");
@@ -51,19 +51,19 @@ void func_0010a918(s32 mode) {
         p = &D_00341030;
         break;
     }
-    func_00134408();
-    func_00134428(0x4c, frame);
-    func_00134428(0x4e, zbuf);
-    func_00134428(0x47, 0x30003);
-    func_00134428(0x18, scis);
-    func_00134428(0x40, cl1);
-    func_00134450(1);
-    func_001342c8(p, 3, 0x13000000);
-    func_00134408();
-    func_00134428(0x47, 0x5000d);
-    func_00134428(0x42, (1ULL << 39) | 0x44);
-    func_00134428(0x40, cl2);
-    func_00134450(1);
+    kn__Vif1__openGsRegisterPacket();
+    kn__Vif1__setGsRegisterPacket(0x4c, frame);
+    kn__Vif1__setGsRegisterPacket(0x4e, zbuf);
+    kn__Vif1__setGsRegisterPacket(0x47, 0x30003);
+    kn__Vif1__setGsRegisterPacket(0x18, scis);
+    kn__Vif1__setGsRegisterPacket(0x40, cl1);
+    kn__Vif1__closeGsRegisterPacket(1);
+    kn__Vif1__addGsDirectPacket(p, 3, 0x13000000);
+    kn__Vif1__openGsRegisterPacket();
+    kn__Vif1__setGsRegisterPacket(0x47, 0x5000d);
+    kn__Vif1__setGsRegisterPacket(0x42, (1ULL << 39) | 0x44);
+    kn__Vif1__setGsRegisterPacket(0x40, cl2);
+    kn__Vif1__closeGsRegisterPacket(1);
     D_00340ed8[0] = frame;
     D_00340ed8[1] = zbuf;
     D_00340ed8[2] = 0x5000d;
@@ -76,24 +76,24 @@ namespace n0010ab08 {
 extern u8 D_00341060[] asm("D_00341060");
 extern u8 D_00341270[] asm("D_00341270");
 extern u8 D_00341480[] asm("D_00341480");
-void func_001342c8(void*, int, u32) asm("func_001342c8");
+void kn__Vif1__addGsDirectPacket(void*, int, u32) asm("kn__Vif1__addGsDirectPacket");
 void func_0010ab08(int n) asm("func_0010ab08");
 void func_0010ab08(int n) {
     switch (n) {
-    case 0: func_001342c8(D_00341060, 33, 0x13000000); break;
-    case 1: func_001342c8(D_00341270, 33, 0x13000000); break;
-    case 2: func_001342c8(D_00341480, 33, 0x13000000); break;
+    case 0: kn__Vif1__addGsDirectPacket(D_00341060, 33, 0x13000000); break;
+    case 1: kn__Vif1__addGsDirectPacket(D_00341270, 33, 0x13000000); break;
+    case 2: kn__Vif1__addGsDirectPacket(D_00341480, 33, 0x13000000); break;
     }
 }
 }  // namespace n0010ab08
 
 // 0010ab80 (from src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n0010ab80 {
-u32 func_001342c8(u32, u32, u32, u32) asm("func_001342c8");
+u32 kn__Vif1__addGsDirectPacket(u32, u32, u32, u32) asm("kn__Vif1__addGsDirectPacket");
 extern u8 D_003a8ed0 asm("D_003a8ed0");
 u32 func_0010ab80(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0010ab80");
 u32 func_0010ab80(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001342c8((u32)&D_003a8ed0, 0x00000017u, 0x13000000u, a3);
+    return kn__Vif1__addGsDirectPacket((u32)&D_003a8ed0, 0x00000017u, 0x13000000u, a3);
 }
 }  // namespace n0010ab80
 

@@ -1,7 +1,7 @@
 #include "../common/types.h"
 
 extern "C" {
-void func_0013d798(void);
+void dk__COMMAND_DRAW__resetCommandImage(void);
 void __ieee754_sqrt(void);
 void wtarget_00239bf8(u8*) asm("_Z16wtarget_00239bf8jjjj");
 void func_00303698(u32, void*);

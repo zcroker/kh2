@@ -53,5 +53,5 @@ void YS__OBJ__get_dir(W1646Vec*, W1646Npc*);
 void func_0018bb70(W1646Npc*, s32, W1646Npc*, u8, f32);
 void YS__NPC__check_in_zone(W1646Npc*);
 
-void func_0018b478(W1646Npc* o);  // 0x0018b478: definition moved into src/yasui/libys/npc.cpp
+void YS__NPC__check_run_action(W1646Npc* o);  // 0x0018b478: definition moved into src/yasui/libys/npc.cpp
 }

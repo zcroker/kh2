@@ -1,6 +1,6 @@
 #include "../common/types.h"
 
-// func_00128e98: bone midpoint helper (MotCtx/MotPose, see func_0012d728).
+// kn__MotionPrototype0__getCnsPos: bone midpoint helper (MotCtx/MotPose, see func_0012d728).
 struct W1888eV {
     f32 x, y, z, w;
     W1888eV() {}
@@ -43,7 +43,7 @@ static inline W1888eM* w1888eWorld(W1888eC* ctx, W1888eP* pose, s32 i) {
     return &ctx->worldX[i - m->boneCount];
 }
 extern "C" {
-void func_00128e98(W1888eC* ctx, W1888eP* pose, s32 i, s32 j, W1888eV* out, W1888eM* m, W1888eV* out2);  // 0x00128e98: definition moved into src/anon/unit_00128480.cpp
+void kn__MotionPrototype0__getCnsPos(W1888eC* ctx, W1888eP* pose, s32 i, s32 j, W1888eV* out, W1888eM* m, W1888eV* out2);  // 0x00128e98: definition moved into src/anon/unit_00128480.cpp
 }
 
 // func_002c1f90: rotation matrix with translation, premultiplied by the global view matrix.
@@ -76,7 +76,7 @@ struct W1888cB { u8 c[4]; };
 struct W1888cO { u8 pad[0x150]; W1888cM m150; u8 pad2[0x210 - 0x190]; W1888cV v210; W1888cV v220; };
 extern "C" {
 extern W1888cM D_01e2bcc0;
-void func_0011b6a8(W1888cM*);
+void fmatrix_set_identity(W1888cM*);
 W1888cM* func_0011b7b0(W1888cM*, W1888cV*);
 void func_002eee68(W1888cO*, W1888cA, W1888cB);
 void func_002c1f90(W1888cO* o, W1888cA a, W1888cB b);  // 0x002c1f90: definition moved into src/anon/unit_002c1e80.cpp

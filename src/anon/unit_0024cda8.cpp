@@ -817,7 +817,7 @@ It70* func_001d56c8(u8) asm("func_001d56c8");
 u32 func_00192048__94859(s32) asm("func_00192048");
 s32 func_00192c40(u32, char*) asm("func_00192c40");
 void dk__Clock__vCountToHMSMS(u32, s32*, s32*, s32*, s32*) asm("dk__Clock__vCountToHMSMS");
-char* func_00192cc0(char*, const char*, ...) asm("func_00192cc0");
+char* YS__MESSAGE__Sprintf(char*, const char*, ...) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(char*) asm("func_00192b30");
 void func_00192c90(u32, char*) asm("func_00192c90");
 /*TARGET 0024e228*/
@@ -834,13 +834,13 @@ void Tz__TTPT__UpdateScore(void)
         n = func_00192c40(func_00192048__94859(0xcb99), buf);
         s32 a, b, c, d;
         dk__Clock__vCountToHMSMS(it->v, &a, &b, &c, &d);
-        func_00192cc0(buf + n, D_00372140, b, c, d);
+        YS__MESSAGE__Sprintf(buf + n, D_00372140, b, c, d);
     } else if (it->type == 3) {
-        n = func_00192b30(func_00192cc0(buf, D_00372150, it->v));
+        n = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00372150, it->v));
         u32 msg = func_00192048__94859(0xcb98);
         func_00192c90(msg, buf + n);
     } else if (it->type == 6) {
-        n = func_00192b30(func_00192cc0(buf, D_00372150, it->v));
+        n = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00372150, it->v));
         u32 msg = func_00192048__94859(0xcc90);
         func_00192c90(msg, buf + n);
     } else {

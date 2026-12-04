@@ -65,10 +65,10 @@ void func_0014aa80(s32, s32, s32);
 void func_0014a768(u8);
 void func_0014a788(u16, u16);
 f32 func_00227c78(u8*);
-void func_0014a7b8(s16, f32);
-void func_0014a7e8(s32);
+void dk__Blur__setBlurRot(s16, f32);
+void dk__Blur__setBlurType(s32);
 void func_0014a7f8(s32);
-void func_00191a20(void);
+void YS__STATUS__StopStart(void);
 void func_00191a38(void);
 void func_0015e018(void);
 void func_0015e038(void);
@@ -274,8 +274,8 @@ void sa__EVENT__set_bin_seq_blur(u8* o) {
     if (!o[6]) {
         func_0014a768(o[7]);
         func_0014a788(*(s16*)(o + 12) >> 1, *(s16*)(o + 14) >> 1);
-        if (func_00227c78(o + 8) != 0.0f) func_0014a7b8(*(s16*)(o + 16), func_00227c78(o + 8));
-        func_0014a7e8(1);
+        if (func_00227c78(o + 8) != 0.0f) dk__Blur__setBlurRot(*(s16*)(o + 16), func_00227c78(o + 8));
+        dk__Blur__setBlurType(1);
         a = 1;
     } else a = 0;
     func_0014a7f8(a);
@@ -286,7 +286,7 @@ void sa__EVENT__set_bin_seq_obj_pause(u8* a0) {
         return;
     }
     if (*(u8*)(a0 + 6) == 0) {
-        func_00191a20();
+        YS__STATUS__StopStart();
     } else {
         func_00191a38();
     }
@@ -331,10 +331,10 @@ extern "C" {
 s32 func_002f1670(void*);
 void func_002f1460(void*, s32, f32, f32, f32, f32);
 s32 func_0014f0e0(void*);
-void func_0015c880(f32);
+void dk__MapColor__setFogFar(f32);
 void func_00106420(void*);
 void func_0014f030(f32*, f32, f32, f32);
-void func_0015c958(u32, u8, u8, u8, u8, u8);
+void dk__MapColor__setFog(u32, u8, u8, u8, u8, u8);
 void func_0015f700(void);
 void func_0015f6e8(void);
 void func_001b9ee8(s32);
@@ -358,13 +358,13 @@ void func_0022d000(u8* a0) {
     if (func_0014f0e0(s) != 0) {
         goto done;
     }
-    func_0015c880(*(f32*)s);
+    dk__MapColor__setFogFar(*(f32*)s);
     func_00106420(s);
     *(u32*)(a0 + 8) = 0;
     func_001024a8(a0);
     return;
 done:
-    func_0015c880(*(f32*)s);
+    dk__MapColor__setFogFar(*(f32*)s);
 }
 
 void func_0022d068(u8* a0) {
@@ -389,14 +389,14 @@ void sa__EVENT__set_bin_black_fog(P22d098* p) {
         a = a + a;
         func_0014f030(o, x, func_00227c78(p->x12), a);
     } else {
-        func_0015c880(func_00227c78(p->x12));
+        dk__MapColor__setFogFar(func_00227c78(p->x12));
     }
 }
 
 void func_0022d1d8(u8* p) {
     if (sa__EVENT__checkStart(*(s16*)(p + 4))) return;
     u32 v = func_00227ca8(p + 8);
-    func_0015c958(v, p[12], p[13], p[14], p[6], p[7]);
+    dk__MapColor__setFog(v, p[12], p[13], p[14], p[6], p[7]);
 }
 
 void func_0022d238(u8* a0) {

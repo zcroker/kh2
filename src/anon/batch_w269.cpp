@@ -112,14 +112,14 @@ struct SF269 {
 struct SS269 { s16 dev; s16 ino; u32 mode; u8 pad[104]; };
 extern "C" {
 
-void func_0011b6a8(f32*);
+void fmatrix_set_identity(f32*);
 f32 sinf(f32);
 f32 cosf(f32);
 void func_0011b408(f32* m, const QV269* a);  // 0x0011b408: definition moved into src/anon/unit_0011b3f8.cpp
-void func_0011b558(f32* m, const QV269* a);  // 0x0011b558: definition moved into src/anon/unit_0011b3f8.cpp
+void fmatrix_from_axis_angle(f32* m, const QV269* a);  // 0x0011b558: definition moved into src/anon/unit_0011b3f8.cpp
 
-f32 func_0011bdc0(M269*, s32, s32);
-f32 func_0011be50(M269* m);  // 0x0011be50: definition moved into src/anon/unit_0011b3f8.cpp
+f32 kn__FMatrix__cofactor(M269*, s32, s32);
+f32 kn__FMatrix__inverse44(M269* m);  // 0x0011be50: definition moved into src/anon/unit_0011b3f8.cpp
 
 u16* YS__COMMAND_ELEM__Get(s32);
 s32 YS__COMMAND_ELEM__can_use(u16*, s32);

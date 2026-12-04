@@ -36,7 +36,7 @@ void func_00133c60(s32, s32, s32, s32, s32);
 s32 func_00109788(s32 a, s32 b);  // 00109788: moved to src/anon/unit_00109788.cpp
 
 // Next entry after p (or the first one) whose id matches; id 22 matches any entry.
-W2367Entry* func_0018a100(W2367Table* t, s32 id, W2367Entry* p);  // 0x0018a100: definition moved into src/anon/unit_00189d38.cpp
+W2367Entry* YS__COLLISION_DATA__next_elem(W2367Table* t, s32 id, W2367Entry* p);  // 0x0018a100: definition moved into src/anon/unit_00189d38.cpp
 
 // Yaw that faces from a towards b, written as (0, yaw, 0).
 f32 f_atan2f(f32, f32);

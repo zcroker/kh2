@@ -31,12 +31,12 @@ struct QWord {
 // ---- derived object ctor (C2 0x15f7f0, C1 0x15f8d8)
 namespace n0015f8d8 {
 extern u8 D_0034c720[] asm("D_0034c720");
-void func_0015f9c8(u8*, u32, u32, QWord, QWord, QWord, u32, s32, u32, u32, u32) asm("func_0015f9c8");
+void dk__BgObj__ctor_a(u8*, u32, u32, QWord, QWord, QWord, u32, s32, u32, u32, u32) asm("dk__BgObj__ctor_a");
 void func_001433c0(u8*, u32) asm("func_001433c0");
 void func_0015f7f0(u8* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("func_0015f7f0");
 void func_0015f8d8(u8* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("func_0015f8d8");
 void func_0015f7f0(u8* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) {
-    func_0015f9c8(o, 0, a1, a, b, c, t1, -1, 0, 0, 0);
+    dk__BgObj__ctor_a(o, 0, a1, a, b, c, t1, -1, 0, 0, 0);
     *(u32*)o = (u32)D_0034c720;
     if (!t2) {
         *(u32*)(o + 456) |= 2;
@@ -52,7 +52,7 @@ void func_0015f7f0(u8* o, u32 a1, const QWord& a, const QWord& b, const QWord& c
     *(u32*)(o + 696) &= ~0x100;
 }
 void func_0015f8d8(u8* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) {
-    func_0015f9c8(o, 0, a1, a, b, c, t1, -1, 0, 0, 0);
+    dk__BgObj__ctor_a(o, 0, a1, a, b, c, t1, -1, 0, 0, 0);
     *(u32*)o = (u32)D_0034c720;
     if (!t2) {
         *(u32*)(o + 456) |= 2;
@@ -153,26 +153,26 @@ void* func_00149338(void*, u32) asm("func_00149338");
 void func_0011e260(void*, u32) asm("func_0011e260");
 void func_001604f8(Obj*) asm("func_001604f8");
 void func_001444c8(Box*, QWord*, QWord*) asm("func_001444c8");
-void func_00144be0(Box*, void*) asm("func_00144be0");
+void dk__Aabbox__generateDrawVertex8(Box*, void*) asm("dk__Aabbox__generateDrawVertex8");
 void func_001605a0(Obj*, Mtx) asm("func_001605a0");
 void func_00143348(void*) asm("func_00143348");
 void kn__ModelObj__setDefaultTexanm(void*, s32) asm("kn__ModelObj__setDefaultTexanm");
 void func_0011e880(void*, s32, s32, s32) asm("func_0011e880");
 void dk__BgObj__draw(Obj*) asm("dk__BgObj__draw");
-void func_00143520(QWord*, Light*) asm("func_00143520");
+void dk__Octree__getOnPolygonInfo_2(QWord*, Light*) asm("dk__Octree__getOnPolygonInfo_2");
 void func_00160488(Obj*, s32, s32, s32) asm("func_00160488");
 void func_00161540(void*, void*) asm("func_00161540");
 void func_001615e8(void*, s32, f32) asm("func_001615e8");
-void func_00160ac0(Obj*, u32) asm("func_00160ac0");
+void dk__BgObj__startTask(Obj*, u32) asm("dk__BgObj__startTask");
 
 static inline void SetColor(Obj::Col& c, u32 r, u32 g, u32 b, u32 a) { c.r = r; c.g = g; c.b = b; c.a = a; }
 
-void func_0015f9c8(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10) asm("func_0015f9c8");
-void func_0015fe18(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10) asm("func_0015fe18");
+void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10) asm("dk__BgObj__ctor_a");
+void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10) asm("dk__BgObj__ctor_b");
 
 // Model-object constructor (vtable D_0034c750): copies pos/rot/scale, binds the model of `kind`, sets up
 // bounds, colour, optional light and effect, then appends the object to the list at D_004f3b38.
-void func_0015f9c8(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10)
+void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10)
 {
     *(u32*)o = (u32)D_0034c750;
     QCOPY(&o->pos, &pos);
@@ -203,7 +203,7 @@ void func_0015f9c8(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, 
         ((void (*)(Model*, QWord*, QWord*))o->model->vt->f[4])(o->model, &mn, &mx);
         func_001444c8(&box, &mn, &mx);
         o->pbound = o->bound;
-        func_00144be0(&box, o->bound);
+        dk__Aabbox__generateDrawVertex8(&box, o->bound);
     }
     func_001605a0(o, o->mtx);
     func_00143348(&o->gfx);
@@ -216,7 +216,7 @@ void func_0015f9c8(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, 
     }
     if ((a10 & 2)) {
         Light l; LIGHT_INIT(l);
-        func_00143520(&o->pos, &l);
+        dk__Octree__getOnPolygonInfo_2(&o->pos, &l);
         SetColor(o->color, l.rgb[0], l.rgb[1], l.rgb[2], 128);
         func_00160488(o, 128, 128, 128);
     }
@@ -258,10 +258,10 @@ void func_0015f9c8(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, 
         o->next = 0;
         L->tail = o;
     }
-    func_00160ac0(o, t2);
+    dk__BgObj__startTask(o, t2);
 }
 
-void func_0015fe18(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10)
+void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10)
 {
     *(u32*)o = (u32)D_0034c750;
     QCOPY(&o->pos, &pos);
@@ -291,7 +291,7 @@ void func_0015fe18(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, 
         ((void (*)(Model*, QWord*, QWord*))o->model->vt->f[4])(o->model, &mn, &mx);
         func_001444c8(&box, &mn, &mx);
         o->pbound = o->bound;
-        func_00144be0(&box, o->bound);
+        dk__Aabbox__generateDrawVertex8(&box, o->bound);
     }
     func_001605a0(o, o->mtx);
     func_00143348(&o->gfx);
@@ -304,7 +304,7 @@ void func_0015fe18(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, 
     }
     if ((a10 & 2)) {
         Light l; LIGHT_INIT(l);
-        func_00143520(&o->pos, &l);
+        dk__Octree__getOnPolygonInfo_2(&o->pos, &l);
         SetColor(o->color, l.rgb[0], l.rgb[1], l.rgb[2], 128);
         func_00160488(o, 128, 128, 128);
     }
@@ -346,7 +346,7 @@ void func_0015fe18(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, 
         o->next = 0;
         L->tail = o;
     }
-    func_00160ac0(o, t2);
+    dk__BgObj__startTask(o, t2);
 }
 }
 
@@ -399,8 +399,8 @@ struct Obj {
     u32 vt; Mgr* mgr; u8 pad[0x88]; V16 arr[8]; u8 m110[0xb0]; u32 h1c0;
 };
 
-void func_00160388(Obj* o) asm("func_00160388");
-void func_00160388(Obj* o) {
+void dk__BgObj__dtor(Obj* o) asm("dk__BgObj__dtor");
+void dk__BgObj__dtor(Obj* o) {
     o->vt = (u32)D_0034c750;
     Mgr* m = o->mgr; m->vt->rel(m, D_0034c738, o->h1c0);
     func_00161530(o->m110);
@@ -419,8 +419,8 @@ void func_00161668(void*, f32) asm("func_00161668");
 void kn__ModelObj__playAnimation(f32, u32) asm("kn__ModelObj__playAnimation");
 extern f32 D_00349e10 asm("D_00349e10");
 
-void func_00160430(u8* p) asm("func_00160430");
-void func_00160430(u8* p) {
+void dk__BgObj__updateAnimation(u8* p) asm("dk__BgObj__updateAnimation");
+void dk__BgObj__updateAnimation(u8* p) {
     func_00161598(p + 0x110);
     func_00161668(p + 0x110, D_00349e10);
     kn__ModelObj__playAnimation(D_00349e10, *(u32*)(p + 0x1c0));
@@ -444,7 +444,7 @@ void func_00160488(u8* p, u8 r, u8 g, u8 b) {
 
 namespace tw {
 u32 func_00161538(u32, u32, u32, u32) asm("func_00161538");
-u32 func_0011e9a8(u32, u32, u32, u32) asm("func_0011e9a8");
+u32 kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32) asm("kn__ModelObj__setAnimationSpeedRatio");
 u32 func_001604d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001604d8");
 u32 func_001604d8(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00161538(((u32)(a0) + 272u), a1, a2, a3);
@@ -460,13 +460,13 @@ static inline void VCopyM(M4* d, M4* s)
 {
     if (d != s) asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\tsq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)" : : "r"(d), "r"(s) : "$8", "$9", "$10", "$11", "memory");
 }
-void func_0011b6a8(M4*) asm("func_0011b6a8");
+void fmatrix_set_identity(M4*) asm("fmatrix_set_identity");
 M4* func_0011b7b0(M4*, u8*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
 void func_001604f8(u8* p) asm("func_001604f8");
 void func_001604f8(u8* p)
 {
     M4* m = (M4*)(p + 16);
-    func_0011b6a8(m);
+    fmatrix_set_identity(m);
     VCopyM(m, func_0011b7b0(m, p + 96));
     asm volatile("lqc2 $vf1, 48(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 48(%0)" : : "r"(m), "r"(p + 80) : "memory");
     asm volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 16(%0)\n\tlqc2 $vf3, 32(%0)\n\tvmulx.wxyz $vf1, $vf1, $vf4x\n\tvmuly.wxyz $vf2, $vf2, $vf4y\n\tvmulz.wxyz $vf3, $vf3, $vf4z\n\tsqc2 $vf1, 0(%0)\n\tsqc2 $vf2, 16(%0)\n\tsqc2 $vf3, 32(%0)" : : "r"(m), "r"(p + 112) : "memory");
@@ -548,7 +548,7 @@ struct Src { SF* vt; };
 struct Ob { u32 w0; Src* src; u8 p8[8]; QMat m16; u8 p80[64]; QMat m144; u8 p208[64]; QMat m272; u8 p336[20]; f32 f[6]; u8 p380[260]; QWord v640; };
 void bx_init(Box*) asm("_ZN2dk6Aabbox4initEv");
 void bx_set(Box*, f32, f32, f32, f32, f32, f32) asm("_ZN2dk6Aabbox3setEffffff");
-void func_00144b38(Box*, QMat*) asm("func_00144b38");
+void dk__Aabbox__generateVertex8(Box*, QMat*) asm("dk__Aabbox__generateVertex8");
 void func_001605a0(Ob*, QMat) asm("func_001605a0");
 // Motion bounding box: the world matrix with y/z flipped times the motion matrix, padded by the radius.
 void dk__BgObj__calcMotionBoundingBox(Ob* o) asm("dk__BgObj__calcMotionBoundingBox");
@@ -566,7 +566,7 @@ void dk__BgObj__calcMotionBoundingBox(Ob* o) {
     f32* f = o->f;
     f32 d = o->src->vt[3](o->src);
     bx_set(&b, f[0] - d, f[1] - d, f[2] - d, f[3] + d, f[4] + d, f[5] + d);
-    func_00144b38(&b, &o->m144);
+    dk__Aabbox__generateVertex8(&b, &o->m144);
     func_001605a0(o, m);
 }
 }
@@ -589,17 +589,17 @@ void dk__BgObj__draw(u8* p) {
 }
 
 namespace tw2 {
-u32 func_0011e9a8(u32, u32, u32, u32) asm("func_0011e9a8");
+u32 kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32) asm("kn__ModelObj__setAnimationSpeedRatio");
 u32 func_00160940(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00160940");
 u32 func_00160940(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0011e9a8(((u32)(*(u32*)((u32)(a0) + 448u))), a1, 0x00000000u, 0x00000000u);
+    return kn__ModelObj__setAnimationSpeedRatio(((u32)(*(u32*)((u32)(a0) + 448u))), a1, 0x00000000u, 0x00000000u);
 }
 }
 
 namespace a80 {
 void dk__BgObj__calcMotionBoundingBox(void*) asm("dk__BgObj__calcMotionBoundingBox");
 void dk__BgObj__draw(void*) asm("dk__BgObj__draw");
-void func_00143398(void*) asm("func_00143398");
+void dk__Octree__insertDrawObject(void*) asm("dk__Octree__insertDrawObject");
 void func_00143328(void*) asm("func_00143328");
 void func_00160960(u8* a0) asm("func_00160960");
 void func_00160960(u8* a0) {
@@ -609,7 +609,7 @@ void func_00160960(u8* a0) {
         if (t != 0u) {
             dk__BgObj__draw(a0);
         }
-        return func_00143398(a0 + 448);
+        return dk__Octree__insertDrawObject(a0 + 448);
     }
 
     u32 t = *(u32*)(a0 + 696) & 1u;
@@ -631,7 +631,7 @@ extern List D_004f3b40 asm("D_004f3b40");
 extern u32 D_0034f240 asm("D_0034f240");
 extern u8 D_0034c740 asm("D_0034c740");
 void func_001024a8(TASK*) asm("func_001024a8");
-void func_00160d18(Obj*) asm("func_00160d18");
+void dk__BgObj__stop(Obj*) asm("dk__BgObj__stop");
 
 // Exec task: a stopped object ends its task; otherwise move and animate it (unless paused)
 // and put it on the draw list.
@@ -662,7 +662,7 @@ void func_001609e0(TASK* t) {
 void func_00160a90(TASK* t) asm("func_00160a90");
 void func_00160a90(TASK* t) {
     Obj* o = t->obj;
-    if ((o->f384 & 1) == 0) func_00160d18(o);
+    if ((o->f384 & 1) == 0) dk__BgObj__stop(o);
 }
 }
 
@@ -671,8 +671,8 @@ void* func_00102788(void*, s32, u32, void*) asm("func_00102788");
 void func_001609e0(void) asm("func_001609e0");
 void func_00160a90(void) asm("func_00160a90");
 extern void* D_004f3b30 asm("D_004f3b30");
-void func_00160ac0(u32 a, u32 b) asm("func_00160ac0");
-void func_00160ac0(u32 a, u32 b) {
+void dk__BgObj__startTask(u32 a, u32 b) asm("dk__BgObj__startTask");
+void dk__BgObj__startTask(u32 a, u32 b) {
     u8* v = (u8*)func_00102788(D_004f3b30, 0, b, (void*)func_001609e0);
     *(u32*)(v + 4) = a;
     *(void**)(v + 48) = (void*)func_00160a90;
@@ -686,8 +686,8 @@ extern L160 D_004f3b40 asm("D_004f3b40");
 typedef void (*VFn0)(void*);
 static inline Obj160* nx160b(Obj160* o) { return !o ? D_004f3b40.head : o->next; }
 // Draw task: draw every object on the draw list, then empty it.
-void func_00160b10(void) asm("func_00160b10");
-void func_00160b10(void) {
+void dk__BgObj__drawList(void) asm("dk__BgObj__drawList");
+void dk__BgObj__drawList(void) {
     Obj160* o = 0;
     while ((o = nx160b(o)) != 0) {
         if (!(o->flags & 4)) ((VFn0)o->vt[2])(o);
@@ -701,17 +701,17 @@ namespace task2 {
 struct List { void* head; void* tail; };
 extern List D_004f3b40 asm("D_004f3b40");
 extern s32 D_004f3b30 asm("D_004f3b30");
-void func_001029e8(s32) asm("func_001029e8");
-void func_00102750(s32) asm("func_00102750");
+void TASK_MANAGER__execAllTasks(s32) asm("TASK_MANAGER__execAllTasks");
+void TASK_MANAGER__destroy(s32) asm("TASK_MANAGER__destroy");
 void func_00160b88(void) asm("func_00160b88");
 void func_00160b88(void) {
     List* l = &D_004f3b40;
     l->head = 0;
     l->tail = 0;
-    func_001029e8(D_004f3b30);
+    TASK_MANAGER__execAllTasks(D_004f3b30);
 }
 void func_00160bb8(void) asm("func_00160bb8");
-void func_00160bb8(void) { func_00102750(D_004f3b30); }
+void func_00160bb8(void) { TASK_MANAGER__destroy(D_004f3b30); }
 }
 
 namespace w1673 {
@@ -720,8 +720,8 @@ struct L160bd8 { O160bd8* head; O160bd8* tail; };
 extern L160bd8 D_004f3b38 asm("D_004f3b38");
 extern L160bd8 D_004f3b48 asm("D_004f3b48");
 // Destroy task: delete the objects on the destroy list, then move the stopped ones there.
-void func_00160bd8() asm("func_00160bd8");
-void func_00160bd8() {
+void dk__BgObj__reapStopped() asm("dk__BgObj__reapStopped");
+void dk__BgObj__reapStopped() {
     O160bd8* p = D_004f3b48.head;
     while (p) {
         O160bd8* n = p->next;
@@ -760,7 +760,7 @@ void func_00160bd8() {
 }
 // Destroy task finalizer: run it twice (the second pass deletes what the first one moved).
 void func_00160cf0(void* t) asm("func_00160cf0");
-void func_00160bd8_t(void*) asm("func_00160bd8");
+void func_00160bd8_t(void*) asm("dk__BgObj__reapStopped");
 void func_00160cf0(void* t) {
     func_00160bd8_t(t);
     func_00160bd8_t(t);
@@ -768,20 +768,20 @@ void func_00160cf0(void* t) {
 }
 
 namespace tiny {
-void func_00160d18(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00160d18");
-void func_00160d18(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__BgObj__stop(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__stop");
+void dk__BgObj__stop(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t = *(u32*)((u32)a0 + (384));
     t |= 0x0001u;
     *(u32*)((u32)a0 + (384)) = t;
 }
-void func_00160d28(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00160d28");
-void func_00160d28(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__BgObj__hide(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__hide");
+void dk__BgObj__hide(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t = *(u32*)((u32)a0 + (384));
     t |= 0x0004u;
     *(u32*)((u32)a0 + (384)) = t;
 }
-void func_00160d38(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00160d38");
-void func_00160d38(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__BgObj__show(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__show");
+void dk__BgObj__show(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 v = *(u32*)((u32)a0 + (384));
     v &= (u32)((s32)-5);
     *(u32*)((u32)a0 + (384)) = v;
@@ -794,13 +794,13 @@ bool isPartsLod(u8* p) { u32 f = *(u32*)(p + 696) & 0x100; return f; }
 
 namespace w1562 {
 extern u8* D_004f3b38 asm("D_004f3b38");
-void func_00160d18(u8*) asm("func_00160d18");
+void dk__BgObj__stop(u8*) asm("dk__BgObj__stop");
 static inline u8* w1562_next(u8* p) { if (!p) return D_004f3b38; return *(u8**)(p + 0x80); }
-void func_00160d70(s32 k) asm("func_00160d70");
-void func_00160d70(s32 k) {
+void dk__BgObj__stopGroup(s32 k) asm("dk__BgObj__stopGroup");
+void dk__BgObj__stopGroup(s32 k) {
     u8* p = 0;
     while ((p = w1562_next(p)) != 0) {
-        if (*(s32*)(p + 0x1a8) == k) func_00160d18(p);
+        if (*(s32*)(p + 0x1a8) == k) dk__BgObj__stop(p);
     }
 }
 }
@@ -808,7 +808,7 @@ void func_00160d70(s32 k) {
 namespace w46 {
 struct Node160 { u8 pad[128]; Node160* next; u8 pad2[292]; u32 id; };
 extern Node160* D_004f3b38 asm("D_004f3b38");
-void func_00160d28(Node160*) asm("func_00160d28");
+void dk__BgObj__hide(Node160*) asm("dk__BgObj__hide");
 static inline Node160* Next160(Node160* n) {
     if (!n) return D_004f3b38;
     return n->next;
@@ -817,7 +817,7 @@ void wtarget_00160de0(u32 id, u32, u32, u32) asm("_Z16wtarget_00160de0jjjj");
 void wtarget_00160de0(u32 id, u32, u32, u32) {
     Node160* n = 0;
     while ((n = Next160(n))) {
-        if (n->id == id) func_00160d28(n);
+        if (n->id == id) dk__BgObj__hide(n);
     }
 }
 }
@@ -825,13 +825,13 @@ void wtarget_00160de0(u32 id, u32, u32, u32) {
 namespace w47 {
 struct N160 { u8 pad[128]; N160* next; u8 pad2[292]; s32 key; };
 extern N160* D_004f3b38 asm("D_004f3b38");
-void func_00160d38(N160*) asm("func_00160d38");
+void dk__BgObj__show(N160*) asm("dk__BgObj__show");
 static inline N160* Next160(N160* n) { if (!n) return D_004f3b38; return n->next; }
-void func_00160e50(s32 k) asm("func_00160e50");
-void func_00160e50(s32 k) {
+void dk__BgObj__showGroup(s32 k) asm("dk__BgObj__showGroup");
+void dk__BgObj__showGroup(s32 k) {
     N160* n = 0;
     while ((n = Next160(n))) {
-        if (n->key == k) func_00160d38(n);
+        if (n->key == k) dk__BgObj__show(n);
     }
 }
 }
@@ -839,13 +839,13 @@ void func_00160e50(s32 k) {
 namespace all {
 struct N { u8 pad[128]; N* next; };
 extern N* D_004f3b38 asm("D_004f3b38");
-void func_00160d28(N*) asm("func_00160d28");
-void func_00160d38(N*) asm("func_00160d38");
+void dk__BgObj__hide(N*) asm("dk__BgObj__hide");
+void dk__BgObj__show(N*) asm("dk__BgObj__show");
 static inline N* Next(N* n) { if (!n) return D_004f3b38; return n->next; }
 void func_00160ec0(void) asm("func_00160ec0");
 void func_00160ec0(void) {
     N* n = 0;
-    while ((n = Next(n))) func_00160d28(n);
+    while ((n = Next(n))) dk__BgObj__hide(n);
 }
 }
 
@@ -871,29 +871,29 @@ using all::Next;
 void func_00160f80(void) asm("func_00160f80");
 void func_00160f80(void) {
     N* n = 0;
-    while ((n = Next(n))) all::func_00160d38(n);
+    while ((n = Next(n))) all::dk__BgObj__show(n);
 }
 }
 
 namespace taq {
-u32 func_00160d38(u32) asm("func_00160d38");
-u32 func_00160d28(u32) asm("func_00160d28");
-u32 func_00161030(void) asm("func_00161030");
-void func_00160fd0() asm("func_00160fd0");
-void func_00160fd0() {
-    u32 v0 = func_00161030();
+u32 dk__BgObj__show(u32) asm("dk__BgObj__show");
+u32 dk__BgObj__hide(u32) asm("dk__BgObj__hide");
+u32 dk__BgObj__getNth(void) asm("dk__BgObj__getNth");
+void dk__BgObj__showNth() asm("dk__BgObj__showNth");
+void dk__BgObj__showNth() {
+    u32 v0 = dk__BgObj__getNth();
     if (v0 == 0u) {
         return;
     }
-    func_00160d38(v0);
+    dk__BgObj__show(v0);
 }
-void func_00161000() asm("func_00161000");
-void func_00161000() {
-    u32 v0 = func_00161030();
+void dk__BgObj__hideNth() asm("dk__BgObj__hideNth");
+void dk__BgObj__hideNth() {
+    u32 v0 = dk__BgObj__getNth();
     if (v0 == 0u) {
         return;
     }
-    func_00160d28(v0);
+    dk__BgObj__hide(v0);
 }
 }
 
@@ -909,8 +909,8 @@ static inline O161030* next_161030(O161030* p) {
     if (p == 0) return D_004f3b38;
     return p->next;
 }
-O161030* func_00161030(s32 n) asm("func_00161030");
-O161030* func_00161030(s32 n) {
+O161030* dk__BgObj__getNth(s32 n) asm("dk__BgObj__getNth");
+O161030* dk__BgObj__getNth(s32 n) {
     O161030* p = 0;
     s32 i = 0;
     while ((p = next_161030(p)) != 0) {

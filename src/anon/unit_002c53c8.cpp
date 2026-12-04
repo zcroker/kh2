@@ -315,13 +315,13 @@ void func_002c5980(u8* p) {
 
 // 002c5a08 (gap): vtable slot after 002c5980.
 namespace n002c5a08 {
-void func_001789b8(u8*) asm("_Z16wtarget_001789b8jjjj");
+void YS__PLAYER___OVR_post_exec(u8*) asm("_Z26YS__PLAYER___OVR_post_execjjjj");
 void func_002f1940(u8*) asm("func_002f1940");
 u32 func_001849b8(u8*) asm("_ZN2YS3OBJ10get_groundEv");
 void worldmap__Player__checkDark(u8*, u32) asm("worldmap__Player__checkDark");
 void func_002c5a08(u8* p) asm("func_002c5a08");
 void func_002c5a08(u8* p) {
-    func_001789b8(p);
+    YS__PLAYER___OVR_post_exec(p);
     func_002f1940(p + 3024);
     worldmap__Player__checkDark(p, func_001849b8(p));
 }
@@ -380,7 +380,7 @@ void func_002c5c50(u8*, u8*) asm("func_002c5c50");
 void func_0016bd60(u8*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 s32 func_00190140(Rec2c5*) asm("_ZNK2YS6TARGET8is_existEv");
 void func_002f1990(u8*) asm("func_002f1990");
-Vq func_00190388(const void*) asm("func_00190388");
+Vq YS__TARGET__get_pos(const void*) asm("YS__TARGET__get_pos");
 const Vq* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 void worldmap__Warp__start(u8*, u8*, Rec2c5*) asm("worldmap__Warp__start");
 void func_002c5b20(u8* o, Msg2c5* m) asm("func_002c5b20");
@@ -399,7 +399,7 @@ void func_002c5b20(u8* o, Msg2c5* m) {
         Rec2c5* r = &((Obj2c5*)o)->r;
         if (func_00190140(r)) {
             func_002f1990(o + 3024);
-            Vq d = vsub(func_00190388(r), *YS__OBJ__get_pos((u32)o));
+            Vq d = vsub(YS__TARGET__get_pos(r), *YS__OBJ__get_pos((u32)o));
             worldmap__Warp__start(o + 2928, o, r);
         }
         break;
@@ -432,7 +432,7 @@ u32 func_0016a020(u32) asm("func_0016a020");
 s32 func_002c5d38(void*, u32) asm("func_002c5d38");
 void func_002c8648(void) asm("func_002c8648");
 void func_002ca0a8(void) asm("func_002ca0a8");
-void func_00190388(Q16*, void*) asm("func_00190388");
+void YS__TARGET__get_pos(Q16*, void*) asm("YS__TARGET__get_pos");
 void func_0016aef0(void*, Q16*) asm("func_0016aef0");
 void func_002c5190(void*) asm("func_002c5190");
 void func_002c17a0(void) asm("func_002c17a0");
@@ -447,7 +447,7 @@ void func_002c5c50(void* a, u32* b) {
     {
         Q16 d;
         Q16 t;
-        func_00190388(&t, b);
+        YS__TARGET__get_pos(&t, b);
         asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"
                      : : "r"(&d), "r"(&t), "r"(YS__OBJ__get_pos(a)) : "memory");
         ((s32*)&d)[1] = 0;
@@ -527,7 +527,7 @@ struct Dir257 : QV257 {
     ~Dir257() {}
 };
 void YS__PLAYER__move_stop(u8*) asm("YS__PLAYER__move_stop");
-QV257 func_00190388(u32*) asm("func_00190388");
+QV257 YS__TARGET__get_pos(u32*) asm("YS__TARGET__get_pos");
 QV257* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void func_0016aef0(u8*, QV257*) asm("func_0016aef0");
 void func_002cb0e8(u32*, QV257*, f32) asm("func_002cb0e8");
@@ -537,7 +537,7 @@ void func_002c17a0(void) asm("func_002c17a0");
 void func_002c5dc0(u8* a0, u32* a1) asm("func_002c5dc0");
 void func_002c5dc0(u8* a0, u32* a1) {
     YS__PLAYER__move_stop(a0);
-    QV257 d = func_00190388(a1) - *YS__OBJ__get_pos(a0);
+    QV257 d = YS__TARGET__get_pos(a1) - *YS__OBJ__get_pos(a0);
     d.y = 0.0f;
     normalize257(&d);
     func_0016aef0(a0, &d);

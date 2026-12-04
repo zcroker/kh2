@@ -81,7 +81,7 @@ extern u32 D_0033caf8;
 void func_0013a6f8(void);
 void func_00103bb0(s32);
 u32 func_001050c8(void);
-void func_00139f38(u32);
+void dk__Obj2D__init(u32);
 extern u32 D_0034b278;
 void func_00153c60(void);
 void dk__Pause__init(void);
@@ -94,24 +94,24 @@ void dk__Camera__createEffectDestroyTask(void);
 void func_0015a810(void);
 extern u8 D_00348d68[];
 void func_0014f268(void*);
-void func_0014f1c8(void*);
+void dk__LAYER_MAP__init(void*);
 void func_0014f208(void);
 void func_0014f118(void);
-void func_0013d7d0(void);
+void dk__COMMAND_DRAW__resetBGskip(void);
 extern char D_0032bae0[];
 extern char D_0032bb10[];
 s32 func_001051a0(const char*, const char*);
 s32 YS__MISSION__IsActivate2d(void);
 void func_0015b2d0(void);
-void func_0013d7c0(void);
+void dk__COMMAND_DRAW__setBGskip(void);
 void func_00192290(u8, s32);
 void func_001ac778(void);
 void func_001b8348(void);
 void func_0016c750(u32);
-void func_001900d0(void);
+void YS__TARGET__Init(void);
 void func_001b9230(void);
 void func_0017dec0(void);
-void func_00185d98(void);
+void YS__ENEMY__Init(void);
 void func_001aeae0(void);
 void func_00196a40(void);
 void func_001a0bc0(void);
@@ -122,7 +122,7 @@ void func_001a6a10(void);
 void func_001b14d8(void);
 void YS__BLUR__Init(void);
 void YS__LIMIT__Init(void);
-void func_00179be8(void);
+void YS__PLAYER__AreaInit(void);
 void func_001c8a90(void);
 void func_001d3b60(void);
 void func_001d5a48(void);
@@ -149,7 +149,7 @@ void YS__PARTY__prize_recov(void*, f32);
 void YS__BTLOBJ__add_mp(void*, u8, s32);
 void YS__PLAYER__add_drive(void*, f32);
 void func_001d6110(u8, void*);
-void func_0014f668(u8);
+void dk__INFORMATION__openGetMunny(u8);
 void func_00242500(u8);
 s32 func_002f79c8(s32);
 s32 sceCdRead(u32, u32, void*, void*);
@@ -169,7 +169,7 @@ s32 func_00244ee8(u32);
 void func_00139858(s32);
 void func_001398d0(s32);
 u8* func_001d56c8(s32);
-u32 func_00192cc0(u8*, void*, u32);
+u32 YS__MESSAGE__Sprintf(u8*, void*, u32);
 s32 func_00192b30(u32);
 u32 func_00192048(u16);
 void func_00192c90(u32, u8*);
@@ -187,7 +187,7 @@ u32 func_0016a020(u32);
 s32 func_002c5d38(void*, u32);
 void func_002c8648(void);
 void func_002ca0a8(void);
-void func_00190388(Q16*, void*);  // vec4_from_arg
+void YS__TARGET__get_pos(Q16*, void*);  // vec4_from_arg
 void func_0016aef0(void*, Q16*);
 void func_002c5190(void*);
 void func_002c17a0(void);
@@ -240,7 +240,7 @@ extern u8 D_0032e020[];
 struct T294* func_00294000(s32);
 s32 func_002941a8(void*);
 s32 func_00276c18(void);
-void* func_0016bc20(u32, s32, s32);
+void* YS__OBJ__search_collision(u32, s32, s32);
 void func_001ad990(void*, f32, f32, f32);
 extern struct KG* D_01d9e6e4;
 union FH { f32 f; s16 h; };
@@ -257,10 +257,10 @@ void func_00102788(u32, s32, s32, void (*)(void));
 void func_0014df48(void);
 extern u8 D_00349f00[];
 extern u32 D_0032b91c;
-void func_00157990(u32);
+void dk__GAUGE_PLAYER__checkHPold(u32);
 void func_00138c10(u32, u32);
 u32 func_00155d58(u32, s32);  // table_word_indexed_by_3
-void func_001543a0(u32, s32, u32);
+void dk__FACE__setFaceType_2(u32, s32, u32);
 s32 func_001581a8(u32);
 s32 func_002ba358(void);
 void func_002ba368(void);
@@ -329,7 +329,7 @@ void func_002daee8(u8* p);  // 0x002daee8: definition moved into src/anon/unit_0
 Q16* func_002d38e8(Q16* out, u8* o);  // 0x002d38e8: definition moved into src/anon/unit_002d2498.cpp
 
 // Flat (y = 0) unit direction from the target to the actor, or the reversed facing.
-Q16* func_0018d840(Q16* out, u8* o, void* a);  // 0x0018d840: definition moved into src/anon/unit_0018d050.cpp
+Q16* YS__ATTACK__get_dir(Q16* out, u8* o, void* a);  // 0x0018d840: definition moved into src/anon/unit_0018d050.cpp
 
 // 0017fe10: moved to src/yasui/libys/motion.cpp
 

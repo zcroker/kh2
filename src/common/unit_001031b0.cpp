@@ -32,12 +32,12 @@ s32 func_001033d8__b1(s32) asm("func_001033d8");
 void func_002530f0__b1(s32) asm("Tz__CampMenu__Exit");
 void func_00242fc8__b1(s32) asm("func_00242fc8");
 void func_00103748__b1(void) asm("func_00103748");
-s32 func_00103c90__b1(void) asm("func_00103c90");
-void func_00103ca0__b1(void) asm("func_00103ca0");
+s32 MENU__IsMapJump__b1(void) asm("MENU__IsMapJump");
+void MENU__ExecMapJump__b1(void) asm("MENU__ExecMapJump");
 void func_00253180__b1(s32, s32) asm("Tz__CampMenu__Start");
 void func_00243020__b1(s32) asm("func_00243020");
 void func_0014c9f0__b1(s32) asm("func_0014c9f0");
-void func_00167ee0__b1(void) asm("func_00167ee0");
+void pad_unlock_all__b1(void) asm("pad_unlock_all");
 void func_001384a0__b1(s32) asm("func_001384a0");
 void func_00104108__b1(void) asm("func_00104108");
 #define D_003a6a50 D_003a6a50__b1
@@ -52,16 +52,16 @@ void func_00104108__b1(void) asm("func_00104108");
 #define Tz__CampMenu__Exit func_002530f0__b1
 #define func_00242fc8 func_00242fc8__b1
 #define func_00103748 func_00103748__b1
-#define func_00103c90 func_00103c90__b1
-#define func_00103ca0 func_00103ca0__b1
+#define MENU__IsMapJump MENU__IsMapJump__b1
+#define MENU__ExecMapJump MENU__ExecMapJump__b1
 #define Tz__CampMenu__Start func_00253180__b1
 #define func_00243020 func_00243020__b1
 #define func_0014c9f0 func_0014c9f0__b1
-#define func_00167ee0 func_00167ee0__b1
+#define pad_unlock_all pad_unlock_all__b1
 #define func_001384a0 func_001384a0__b1
 #define func_00104108 func_00104108__b1
 // 0x1031d0: menu per-frame step: dispatches the pending map/scene id and runs post-frame hooks.
-void func_001031d0(void)
+void MENU__exec(void)
 {
     s32 cur;
     s32 next;
@@ -80,8 +80,8 @@ void func_001031d0(void)
     }
     flag = 0;
     D_0032ba28 = 0;
-    if (func_00103c90()) {  // get_hook_ptr
-        func_00103ca0();
+    if (MENU__IsMapJump()) {  // get_hook_ptr
+        MENU__ExecMapJump();
         flag = 1;
     }
     mode = D_0032b984;
@@ -102,7 +102,7 @@ void func_001031d0(void)
         D_003a6a50 = next;
         func_0014c9f0(1);
         if (flag) return;
-        func_00167ee0();
+        pad_unlock_all();
         if (D_0032ba1c == 0) {
             func_001384a0(0);
         }
@@ -110,7 +110,7 @@ void func_001031d0(void)
         if (D_0032ba64 != 0) {
             D_003a6a50 = -1;
             func_0014c9f0(1);
-            func_00167ee0();
+            pad_unlock_all();
             if (D_0032ba1c == 0) {
                 func_001384a0(0);
             }
@@ -119,7 +119,7 @@ void func_001031d0(void)
         }
         D_003a6a50 = -1;
         func_0014c9f0(1);
-        func_00167ee0();
+        pad_unlock_all();
         if (D_0032ba1c == 0) {
             func_001384a0(0);
         }
@@ -138,12 +138,12 @@ void func_001031d0(void)
 #undef Tz__CampMenu__Exit
 #undef func_00242fc8
 #undef func_00103748
-#undef func_00103c90
-#undef func_00103ca0
+#undef MENU__IsMapJump
+#undef MENU__ExecMapJump
 #undef Tz__CampMenu__Start
 #undef func_00243020
 #undef func_0014c9f0
-#undef func_00167ee0
+#undef pad_unlock_all
 #undef func_001384a0
 #undef func_00104108
 
@@ -204,11 +204,11 @@ s32 func_00103428(s32 id) {
 extern "C" {
 void func_00103ea0__b6(s32) asm("func_00103ea0");
 void func_00103500__b6(s32) asm("func_00103500");
-void func_00103c70__b6(void) asm("func_00103c70");
+void MENU__ClearMapJump__b6(void) asm("MENU__ClearMapJump");
 void func_00103e78__b6(void) asm("func_00103e78");
 void func_0023ed90__b6(void) asm("func_0023ed90");
-u8 func_001384c0__b6(void) asm("func_001384c0");
-void func_001031d0__b6(void) asm("func_001031d0");
+u8 dk__Pause__isDisable__b6(void) asm("dk__Pause__isDisable");
+void MENU__exec__b6(void) asm("MENU__exec");
 void func_00103100__b6(void) asm("func_00103100");
 struct S32b9e8 { u8 pad[0x20]; void* f20; void* f24; };
 extern S32b9e8 D_0032b9e8__b6 asm("D_0032b9e8");
@@ -217,37 +217,37 @@ extern s32 D_0032ba20__b6 asm("D_0032ba20");
 extern u8 D_0032ba1c__b6 asm("D_0032ba1c");
 #define func_00103ea0 func_00103ea0__b6
 #define func_00103500 func_00103500__b6
-#define func_00103c70 func_00103c70__b6
+#define MENU__ClearMapJump MENU__ClearMapJump__b6
 #define func_00103e78 func_00103e78__b6
 #define func_0023ed90 func_0023ed90__b6
-#define func_001384c0 func_001384c0__b6
-#define func_001031d0 func_001031d0__b6
+#define dk__Pause__isDisable dk__Pause__isDisable__b6
+#define MENU__exec MENU__exec__b6
 #define func_00103100 func_00103100__b6
 #define D_0032b9e8 D_0032b9e8__b6
 #define D_0032ba28 D_0032ba28__b6
 #define D_0032ba20 D_0032ba20__b6
 #define D_0032ba1c D_0032ba1c__b6
 // 0x103480: menu mode init: installs the set-up and step hooks.
-void func_00103480(void) {
+void MENU__initialize(void) {
     D_0032ba28 = 0;
     func_00103ea0(0);  // set_hook_ptr
     D_0032b9e8.f20 = (void*)func_00103100;
-    D_0032b9e8.f24 = (void*)func_001031d0;
+    D_0032b9e8.f24 = (void*)MENU__exec;
     func_00103500(-1);
-    func_00103c70();  // clear_hook_ptr
+    MENU__ClearMapJump();  // clear_hook_ptr
     func_00103e78();
     func_0023ed90();  // set_global_byte1
     D_0032ba20 = -1;
-    D_0032ba1c = func_001384c0();  // get_global_347e08
+    D_0032ba1c = dk__Pause__isDisable();  // get_global_347e08
 }
 }
 #undef func_00103ea0
 #undef func_00103500
-#undef func_00103c70
+#undef MENU__ClearMapJump
 #undef func_00103e78
 #undef func_0023ed90
-#undef func_001384c0
-#undef func_001031d0
+#undef dk__Pause__isDisable
+#undef MENU__exec
 #undef func_00103100
 #undef D_0032b9e8
 #undef D_0032ba28
@@ -464,7 +464,7 @@ void func_001037f8__b12(void) asm("MENU__pauseExecTask");
 #define func_00102788 func_00102788__b12
 #define MENU__pauseExecTask func_001037f8__b12
 // 0x1037b8: starts the menu exit task.
-void func_001037b8(void) {
+void MENU__startPauseTask(void) {
     func_00102788(D_0032b91c, 0, 0x50910, (void*)MENU__pauseExecTask);
     D_0032ba28 = 1;
 }
@@ -483,12 +483,12 @@ void func_0023ed90__b13(void) asm("func_0023ed90");
 s32 func_001050c8__b13(void) asm("func_001050c8");
 s32 func_00104288__b13(void) asm("func_00104288");
 s32 func_00104600__b13(void) asm("func_00104600");
-s32 func_00102e90__b13(void) asm("func_00102e90");
+s32 TITLE__GetAllocator__b13(void) asm("TITLE__GetAllocator");
 void func_0023fb00__b13(s32) asm("func_0023fb00");
-void func_00103c70__b13(void) asm("func_00103c70");
+void MENU__ClearMapJump__b13(void) asm("MENU__ClearMapJump");
 void func_00103e78__b13(void) asm("func_00103e78");
 void func_00102080__b13(void*) asm("func_00102080");
-void func_00167ea8__b13(void) asm("func_00167ea8");
+void pad_lock_all__b13(void) asm("pad_lock_all");
 void func_001024a8__b13(void*) asm("func_001024a8");
 extern s32 D_0032ba24__b13 asm("D_0032ba24");
 extern s32 D_0032b984__b13 asm("D_0032b984");
@@ -507,12 +507,12 @@ extern u8 D_0032b9e8__b13[] asm("D_0032b9e8");
 #define func_001050c8 func_001050c8__b13
 #define func_00104288 func_00104288__b13
 #define func_00104600 func_00104600__b13
-#define func_00102e90 func_00102e90__b13
+#define TITLE__GetAllocator TITLE__GetAllocator__b13
 #define func_0023fb00 func_0023fb00__b13
-#define func_00103c70 func_00103c70__b13
+#define MENU__ClearMapJump MENU__ClearMapJump__b13
 #define func_00103e78 func_00103e78__b13
 #define func_00102080 func_00102080__b13
-#define func_00167ea8 func_00167ea8__b13
+#define pad_lock_all pad_lock_all__b13
 #define func_001024a8 func_001024a8__b13
 #define D_0032ba24 D_0032ba24__b13
 #define D_0032b984 D_0032b984__b13
@@ -548,13 +548,13 @@ void MENU__pauseExecTask(void* a0)
         if (IsMode156(D_0032ba24)) r = func_001050c8();
         else if (D_0032ba24 == 2) r = func_00104288();
         else if (D_0032ba24 == 3) r = func_00104600();
-        else r = func_00102e90();
+        else r = TITLE__GetAllocator();
         func_0023fb00(r);
-        func_00103c70();  // clear_hook_ptr
+        MENU__ClearMapJump();  // clear_hook_ptr
         func_00103e78();
     }
     func_00102080(D_0032b9e8);
-    func_00167ea8();
+    pad_lock_all();
     func_001024a8(a0);
 }
 #undef IsMode156
@@ -567,12 +567,12 @@ void MENU__pauseExecTask(void* a0)
 #undef func_001050c8
 #undef func_00104288
 #undef func_00104600
-#undef func_00102e90
+#undef TITLE__GetAllocator
 #undef func_0023fb00
-#undef func_00103c70
+#undef MENU__ClearMapJump
 #undef func_00103e78
 #undef func_00102080
-#undef func_00167ea8
+#undef pad_lock_all
 #undef func_001024a8
 #undef D_0032ba24
 #undef D_0032b984
@@ -605,14 +605,14 @@ void func_001039f8(void) {
 #undef func_00103ea0
 
 u32 func_00105300__b15(void) asm("func_00105300");
-u32 func_00103c90__b15(void) asm("func_00103c90");
+u32 MENU__IsMapJump__b15(void) asm("MENU__IsMapJump");
 void func_0014df98__b15(void) asm("func_0014df98");
 void func_0023fb28__b15(void) asm("func_0023fb28");
-u8 func_001384c0__b15(void) asm("func_001384c0");
+u8 dk__Pause__isDisable__b15(void) asm("dk__Pause__isDisable");
 void func_001ddc48__b15(void) asm("func_001ddc48");
 void func_001e0328__b15(void) asm("func_001e0328");
-void func_00103ca0__b15(void) asm("func_00103ca0");
-void func_00167ea8__b15(void) asm("func_00167ea8");
+void MENU__ExecMapJump__b15(void) asm("MENU__ExecMapJump");
+void pad_lock_all__b15(void) asm("pad_lock_all");
 void func_0023d368__b15(void) asm("func_0023d368");
 extern u32 D_0032ba24__b15 asm("D_0032ba24");
 extern u32 D_003a6a50__b15 asm("D_003a6a50");
@@ -620,14 +620,14 @@ extern u8 D_0032ba1c__b15 asm("D_0032ba1c");
 extern u32 D_0032b968__b15 asm("D_0032b968");
 extern u32 D_0032ba48__b15 asm("D_0032ba48");
 #define func_00105300 func_00105300__b15
-#define func_00103c90 func_00103c90__b15
+#define MENU__IsMapJump MENU__IsMapJump__b15
 #define func_0014df98 func_0014df98__b15
 #define func_0023fb28 func_0023fb28__b15
-#define func_001384c0 func_001384c0__b15
+#define dk__Pause__isDisable dk__Pause__isDisable__b15
 #define func_001ddc48 func_001ddc48__b15
 #define func_001e0328 func_001e0328__b15
-#define func_00103ca0 func_00103ca0__b15
-#define func_00167ea8 func_00167ea8__b15
+#define MENU__ExecMapJump MENU__ExecMapJump__b15
+#define pad_lock_all pad_lock_all__b15
 #define func_0023d368 func_0023d368__b15
 #define D_0032ba24 D_0032ba24__b15
 #define D_003a6a50 D_003a6a50__b15
@@ -640,7 +640,7 @@ void func_00103a40(void) {
     u8* s0;
 
     if (func_00105300() == 0) {
-        if (func_00103c90() == 0) {  // get_hook_ptr
+        if (MENU__IsMapJump() == 0) {  // get_hook_ptr
             u32 t = D_0032ba24;
             if (t == 1 || t == 5 || t == 6) {
                 if (D_003a6a50 != 10) {
@@ -651,13 +651,13 @@ void func_00103a40(void) {
     }
 
     func_0023fb28();
-    D_0032ba1c = func_001384c0();  // get_global_347e08
+    D_0032ba1c = dk__Pause__isDisable();  // get_global_347e08
     func_001ddc48();
     func_001e0328();
 
-    if (func_00103c90() != 0) {  // get_hook_ptr
-        func_00103ca0();
-        func_00167ea8();
+    if (MENU__IsMapJump() != 0) {  // get_hook_ptr
+        MENU__ExecMapJump();
+        pad_lock_all();
     }
 
     s0 = (u8*)&D_0032b968;
@@ -669,18 +669,18 @@ void func_00103a40(void) {
     }
 
     func_0023d368();
-    func_00167ea8();
+    pad_lock_all();
     *(u32*)(s0 + 28) = 1;
 }
 #undef func_00105300
-#undef func_00103c90
+#undef MENU__IsMapJump
 #undef func_0014df98
 #undef func_0023fb28
-#undef func_001384c0
+#undef dk__Pause__isDisable
 #undef func_001ddc48
 #undef func_001e0328
-#undef func_00103ca0
-#undef func_00167ea8
+#undef MENU__ExecMapJump
+#undef pad_lock_all
 #undef func_0023d368
 #undef D_0032ba24
 #undef D_003a6a50
@@ -703,7 +703,7 @@ u32 func_00103b38(u32 a0, u32 a1, u32 a2, u32 a3) {
 }
 
 // 0x103b48: creates a task on the menu's manager.
-u32 func_00103b48(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 MENU__CreateTask(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00102788(((u32)(*(u32*)((u32)((u32)&D_00330000) - 17940u))), a0, a1, a2);
 }
 #undef func_00102788
@@ -715,7 +715,7 @@ u32 func_00102818__b17(void*, u32, u32, u32, u32) asm("TASK_MANAGER__create_thre
 #define D_0032b9ec D_0032b9ec__b17
 #define TASK_MANAGER__create_thread func_00102818__b17
 // 0x103b78: creates a coroutine task on the menu's manager.
-u32 func_00103b78(u32 a, u32 b, u32 c, u32 d) {
+u32 MENU__CreateThread(u32 a, u32 b, u32 c, u32 d) {
     return TASK_MANAGER__create_thread(D_0032b9ec, a, b, c, d);
 }
 }
@@ -782,7 +782,7 @@ u32 func_00103c60(void) {
 
 extern u32 D_0032ba2c__b19 asm("D_0032ba2c");
 #define D_0032ba2c D_0032ba2c__b19
-void func_00103c70(u32 a0, u32 a1, u32 a2, u32 a3) {  // clear_hook_ptr
+void MENU__ClearMapJump(u32 a0, u32 a1, u32 a2, u32 a3) {  // clear_hook_ptr
     SR_0032ba2c = (u32)0;
 }
 
@@ -792,7 +792,7 @@ void func_00103c80(u32 a0, u32 a1, u32 a2, u32 a3) {
     SR_0032ba2c = (u32)a0;
 }
 
-u32 func_00103c90(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_hook_ptr
+u32 MENU__IsMapJump(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_hook_ptr
     (void)a0;
     (void)a1;
     (void)a2;
@@ -813,9 +813,9 @@ extern "C" {
 extern s32 D_0032ba2c__b20 asm("D_0032ba2c");
 extern s32 D_0032ba24__b20 asm("D_0032ba24");
 extern Cur103ca0 D_0032ba38__b20 asm("D_0032ba38");
-void func_00103c70__b20(void) asm("func_00103c70");
+void MENU__ClearMapJump__b20(void) asm("MENU__ClearMapJump");
 void func_00103e78__b20(void) asm("func_00103e78");
-void func_00149fe0__b20(s32, u32) asm("func_00149fe0");
+void dk__Field__WorldMapStart__b20(s32, u32) asm("dk__Field__WorldMapStart");
 s32 func_0014aba8__b20(void) asm("func_0014aba8");
 void func_0014aa58__b20(s32, s32, s32) asm("func_0014aa58");
 void func_0014a138__b20(s32) asm("func_0014a138");
@@ -825,9 +825,9 @@ void func_00104f58__b20(Loc103ca0*, s32, s32, s32, s32) asm("AREA__MapJump");
 #define D_0032ba2c D_0032ba2c__b20
 #define D_0032ba24 D_0032ba24__b20
 #define D_0032ba38 D_0032ba38__b20
-#define func_00103c70 func_00103c70__b20
+#define MENU__ClearMapJump MENU__ClearMapJump__b20
 #define func_00103e78 func_00103e78__b20
-#define func_00149fe0 func_00149fe0__b20
+#define dk__Field__WorldMapStart dk__Field__WorldMapStart__b20
 #define func_0014aba8 func_0014aba8__b20
 #define func_0014aa58 func_0014aa58__b20
 #define func_0014a138 func_0014a138__b20
@@ -835,14 +835,14 @@ void func_00104f58__b20(Loc103ca0*, s32, s32, s32, s32) asm("AREA__MapJump");
 #define func_00199718 func_00199718__b20
 #define AREA__MapJump func_00104f58__b20
 // 0x103ca0: the menu hook step: per-mode handling, then the warp to the pending location.
-void func_00103ca0(void)
+void MENU__ExecMapJump(void)
 {
     s32 mode = D_0032ba2c;
     Loc103ca0 l;
-    func_00103c70();
+    MENU__ClearMapJump();
     switch (mode) {
     case 1:
-        func_00149fe0(-1, 0x80000000);
+        dk__Field__WorldMapStart(-1, 0x80000000);
         break;
     case 3:
         func_0014aa58(func_0014aba8(), 1, 0);
@@ -892,9 +892,9 @@ void func_00103e58(s32 f10, s32 c) {
 #undef D_0032ba2c
 #undef D_0032ba24
 #undef D_0032ba38
-#undef func_00103c70
+#undef MENU__ClearMapJump
 #undef func_00103e78
-#undef func_00149fe0
+#undef dk__Field__WorldMapStart
 #undef func_0014aba8
 #undef func_0014aa58
 #undef func_0014a138
@@ -939,8 +939,8 @@ extern Ctl1 D_0032ba3c__b23 asm("D_0032ba3c");
 #define D_0032b930 D_0032b930__b23
 #define D_0032ba3c D_0032ba3c__b23
 // 0x103ec0: the static initialiser (menu mode object and the pending warp's ids).
-void wtarget_00103ec0(u32, u32, u32, u32) asm("_Z16wtarget_00103ec0jjjj");
-void wtarget_00103ec0(u32 a, u32 b, u32, u32) {
+void menu_static_init_destruct(u32, u32, u32, u32) asm("_Z25menu_static_init_destructjjjj");
+void menu_static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         D_0032b9e8.p = D_0032b930;
         D_0032b9e8.f4 = 0;
@@ -964,7 +964,7 @@ void wtarget_00103ec0(u32 a, u32 b, u32, u32) {
 
 
 // 0x103f48: its _GLOBAL__I_ stub.
-u32 func_00103ec0_u(u32, u32, u32, u32) asm("_Z16wtarget_00103ec0jjjj");
+u32 func_00103ec0_u(u32, u32, u32, u32) asm("_Z25menu_static_init_destructjjjj");
 extern "C" u32 func_00103f48(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00103ec0_u(0x00000001u, 0x0000ffffu, a2, a3);
 }

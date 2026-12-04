@@ -87,7 +87,7 @@ s32 func_0023aa18(void*);
 s32 func_0023aa38(void*);
 void func_0028dcc0(void*, void*);
 void func_00138c10(void*, s32);
-void func_00192cc0(u8*, u8*, s32);
+void YS__MESSAGE__Sprintf(u8*, u8*, s32);
 s32 func_002920c0(u8*, s32*, s32, s32, s32);
 s32 func_00292148(u8*, s32*, s32, s32, s32);
 s32 func_002921d0(u8*, s32*, s32, s32, s32);

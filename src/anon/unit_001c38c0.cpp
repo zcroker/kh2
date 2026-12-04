@@ -15,7 +15,7 @@
 // ---- 001c38c0 from src/anon/batch_w66.cpp
 namespace n001c38c0 {
 extern f32 D_00349e10 asm("D_00349e10");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
 void YS__ACTION_AIRSLIDE__control(u32, u8* p) asm("YS__ACTION_AIRSLIDE__control");
 void YS__ACTION_AIRSLIDE__control(u32, u8* p) {
@@ -24,7 +24,7 @@ void YS__ACTION_AIRSLIDE__control(u32, u8* p) {
         else *(f32*)(p + 244) = 0.0f;
         if (*(f32*)(p + 244) <= 0.0f) {
             *(f32*)(p + 240) = *(f32*)(p + 248);
-            func_0017f488(p + 320, 204, 0.0f, 0.0f);
+            YS__MOTION__start_2(p + 320, 204, 0.0f, 0.0f);
             func_0017f5e0(p + 320, 4, 0, 8.0f, 0.0f);
         }
     }
@@ -65,14 +65,14 @@ struct U4_Mover { u8 pad[12]; U4_VO* f12; u8 pad2[240 - 16]; U4_Lim* f240; u8 pa
 #define U4_W80_MAX(a, b) ((a) > (b) ? (a) : (b))
 HasF4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 f32 func_00184a90(U4_Mover*) asm("func_00184a90");
-void func_0017f488(u8*, u32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void YS__ACTION_GLIDEHOVER___control(void* self, U4_Mover* m) asm("YS__ACTION_GLIDEHOVER___control");
 void YS__ACTION_GLIDEHOVER___control(void* self, U4_Mover* m) {
     if (m->f268 & 4) {
         f32 d = U4_W80_MAX(func_00184a90(m) - YS__OBJ__get_pos(m)->f4, 0.0f);
         if (!(d < m->f240->f56)) return;
     }
-    func_0017f488(m->f320, 4, 16.0f, 0.0f);
+    YS__MOTION__start_2(m->f320, 4, 16.0f, 0.0f);
     m->f12->vt->f12(m->f12, m, 0.0f);
 }
 }  // namespace n001c39d0
@@ -156,11 +156,11 @@ void func_001c3ca8(void* a0, u8* a1) {
 
 // ---- 001c3cd8 from src/anon/batch_w5.cpp
 namespace n001c3cd8 {
-void func_0017c660(u8*, u8*) asm("func_0017c660");
+void YS__ACTION_JUMP__end(u8*, u8*) asm("YS__ACTION_JUMP__end");
 void func_001c3cd8(u8* a, u8* b) asm("func_001c3cd8");
 void func_001c3cd8(u8* a, u8* b) {
     *(f32*)(b + 0x11c) = *(f32*)(*(u8**)(b + 0x12c) + 12);
-    func_0017c660(a, b);
+    YS__ACTION_JUMP__end(a, b);
 }
 }  // namespace n001c3cd8
 

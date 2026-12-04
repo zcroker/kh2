@@ -16,8 +16,8 @@ extern u8 D_00350e48[];
 extern u8 D_0032f054;
 extern u8* D_0034e948;
 void func_00169398(void*, u32, u32*, s32, s32);
-void* func_00168b38(s32, s32, s32);
-u8* func_00168b88(void*, s32, s32, s32);  // find_entry16_by_half_word
+void* bar_find_nth(s32, s32, s32);
+u8* bar_find_named(void*, s32, s32, s32);  // find_entry16_by_half_word
 s32 func_00170d18(s32);
 void func_0017ebe8(void*, s32);
 void func_00195858(void*, u32);
@@ -26,7 +26,7 @@ void func_001d56f0(void*);
 void ryj__PAX__init(void*, s32);
 s32 func_00180cd0(u8*);
 s32 func_001805a8(u8*, u32);
-void func_0017f488(u8*, u32, f32, f32);
+void YS__MOTION__start_2(u8*, u32, f32, f32);
 void func_00169f98(u8*);
 void func_00180ce0(u8*);
 void func_001de450(u8*);
@@ -44,11 +44,11 @@ u8* func_001050d8(s32);
 void YS__EVENT__EVENT(u8*, s32, s32);
 void YS__EVENT__set_camera_target(u8*, u32);
 s32 YS__EVENT__start(u8*);
-void func_00153d70(s32, s32);
+void dk__Layout__create(s32, s32);
 void YS__PLAYER_COMMAND__set_special_command(u8*, s32, u32, u32, u8*);
 void func_0019d720(u8*);
 void dk__COMMAND_DRAW__setCommandImage(u32, u32);
-void func_0013d798(void);
+void dk__COMMAND_DRAW__resetCommandImage(void);
 s32 func_0019f528(u8*, u32);  // test_bit_by_index
 s32 func_0019f550(u8*, u32);  // test_bit_addressable
 void func_0019f490(u8*, u32);
@@ -103,11 +103,11 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
     func_001d56f0(p + 0x9E8);
     *(s32*)(p + 0x588) |= 1;
     if (*(s32*)(s2 + 0x10) != 0) {
-        u8* v = (u8*)func_00168b38(*(s32*)(s2 + 0x10), 0x12, 0);
+        u8* v = (u8*)bar_find_nth(*(s32*)(s2 + 0x10), 0x12, 0);
         if (v != 0 && *(s32*)(v + 8) != 0) {
             ryj__PAX__init(p + 0x80, *(s32*)(v + 8));
         }
-        v = (u8*)func_00168b38(*(s32*)(s2 + 0x10), 0x22, 0);
+        v = (u8*)bar_find_nth(*(s32*)(s2 + 0x10), 0x22, 0);
         if (v != 0) {
             s32 t = *(s32*)(v + 8);
             if (t != 0) {
@@ -122,7 +122,7 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
             }
         }
         *(s32*)(p + 0x9B4) = func_00170d18(*(s32*)(s2 + 0x10));
-        v = (u8*)func_00168b38(*(s32*)(s2 + 0x10), 0x26, 0);
+        v = (u8*)bar_find_nth(*(s32*)(s2 + 0x10), 0x26, 0);
         if (v != 0 && *(s32*)(v + 8) != 0) {
             u8* q = p + 0x800;
             func_001b2f38(q, *(s32*)(v + 8), (u8)((*(u16*)((u8*)a1 + 0x48) >> 6) & 1));
@@ -144,7 +144,7 @@ void func_00198660(u8* a0, u32 a1, u32 a2, u32 a3);
 void YS__STDOBJ___OVR_initialize(u8* p) {
     u8* q = p + 320;
     if (func_00180cd0(q) && func_001805a8(q, 0))
-        func_0017f488(q, 0, 0.0f, 0.0f);
+        YS__MOTION__start_2(q, 0, 0.0f, 0.0f);
     func_00169f98(p);
 }
 
@@ -233,7 +233,7 @@ Obj198* func_00198700(Obj198* p) {
 s32 func_00198738(u8* o, s8* b) {
     void* p = *(void**)(o + 1968);
     u8* r;
-    if (p && (r = func_00168b88(p, 22, b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24), 0)) != 0) return *(s32*)(r + 8);
+    if (p && (r = bar_find_named(p, 22, b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24), 0)) != 0) return *(s32*)(r + 8);
     return 0;
 }
 }
@@ -262,8 +262,8 @@ public:
 
 void YS::STDOBJ::show_picture(int a) {
     u8* p = (u8*)this;
-    u8* v = (u8*)func_00168b38(*(s32*)(p + 1968), 46, 0);
-    func_00153d70(*(s32*)(v + 8), a);
+    u8* v = (u8*)bar_find_nth(*(s32*)(p + 1968), 46, 0);
+    dk__Layout__create(*(s32*)(v + 8), a);
 }
 
 void YS__STDOBJ__reset_special_command(u8* p, u32, u32, u32) asm("_Z33YS__STDOBJ__reset_special_commandjjjj");
@@ -273,10 +273,10 @@ void YS::STDOBJ::set_special_command(int cmd)
     u8* self = (u8*)this;
     ((void (*)(u8*))YS__STDOBJ__reset_special_command)(self);
     u8* sub = self + 1952;
-    u8* r1 = func_00168b88(*(void**)(sub + 16), 24, ID4(D_0036d0c8), 0);
+    u8* r1 = bar_find_named(*(void**)(sub + 16), 24, ID4(D_0036d0c8), 0);
     void* h = *(void**)(sub + 16);
     u32 a = *(u32*)(r1 + 8);
-    u8* r2 = func_00168b88(h, 25, ID4(D_0036d0c8), 0);
+    u8* r2 = bar_find_named(h, 25, ID4(D_0036d0c8), 0);
     u8* o = *(u8**)(D_0034e948 + 2884);
     YS__PLAYER_COMMAND__set_special_command(o, cmd, a, *(u32*)(r2 + 8), self);
     func_0019d720(o + 2552);
@@ -298,16 +298,16 @@ void YS::STDOBJ::hook_command_image()
 {
     u8* p = (u8*)this;
     u8* q = p + 1952;
-    u8* r1 = func_00168b88(*(void**)(q + 16), 24, Key4(D_0036d0c8), 0);
+    u8* r1 = bar_find_named(*(void**)(q + 16), 24, Key4(D_0036d0c8), 0);
     u32 k2 = Key4(D_0036d0c8);
     void* o = *(void**)(q + 16);
     u32 a = *(u32*)(r1 + 8);
-    u32 b = *(u32*)(func_00168b88(o, 25, k2, 0) + 8);
+    u32 b = *(u32*)(bar_find_named(o, 25, k2, 0) + 8);
     dk__COMMAND_DRAW__setCommandImage(a, b);
 }
 
 extern "C" {
-void func_00198a90(void) { func_0013d798(); }
+void func_00198a90(void) { dk__COMMAND_DRAW__resetCommandImage(); }
 
 void func_00198aa8(u8* o, s32 i, s32 v, s32 id) {
     s32 val;

@@ -13,7 +13,7 @@ typedef void (*func_ptr)(void);
 /* __CTOR_END__: the zero word that ends the game's .ctors table. */
 extern func_ptr __CTOR_END__[] asm("D_0037a6e4");
 
-void __do_global_ctors_aux(void) asm("func_00101ce0");
+void __do_global_ctors_aux(void) asm("__do_global_ctors_aux");
 void __do_global_ctors_aux(void)
 {
     func_ptr *p;
@@ -21,7 +21,7 @@ void __do_global_ctors_aux(void)
         (*p)();
 }
 
-void call___do_global_ctors_aux(void) asm("func_00101d38");
+void call___do_global_ctors_aux(void) asm("call___do_global_ctors_aux");
 void call___do_global_ctors_aux(void)
 {
     asm(".section\t.init");

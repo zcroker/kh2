@@ -32,7 +32,7 @@ inline void* operator new(unsigned int, void* p) { return p; }
 extern "C" {
 void* func_0010cce0(void*);
 s32 obj_is_culling(void*) asm("_ZN2YS3OBJ10is_cullingEv");
-void* func_00124748(void*, s32);  // list_nth_node_rel
+void* kn__ModelMulti__getModel(void*, s32);  // list_nth_node_rel
 void loadImage(u32) asm("_ZN2dk9loadImageEj");
 void TaskYield(...) asm("_ZN2Tz9TaskYieldEz");
 void SignalCall(void) asm("_ZN2Tz8DbgSMenu10SignalCallEv");
@@ -149,13 +149,13 @@ struct EntList { u8 pad[8]; Ent28* ents; u8 pad2[8]; s32 count; };
 void func_00145c68(EntList* l, u8 id);  // 0x00145c68: definition moved into src/anon/unit_00145600.cpp
 
 // Finds the object with the given serial.
-void* func_0016b7a0(void* serial);  // 0x0016b7a0: definition moved into src/anon/unit_00169f98.cpp
+void* YS__OBJ__SearchBySerial(void* serial);  // 0x0016b7a0: definition moved into src/anon/unit_00169f98.cpp
 
 void func_00170ee8(s32 a, s32 b);  // 0x00170ee8: definition moved into src/anon/unit_0016e8f8.cpp
 
 void func_00171848(void** p);  // 0x00171848: definition moved into src/anon/unit_00170f58.cpp
 
-void func_00190a28(void* t, u8* o);  // 0x00190a28: definition moved into src/anon/unit_001900d0.cpp
+void YS__TARGET__SetBeforePlayer(void* t, u8* o);  // 0x00190a28: definition moved into src/anon/unit_001900d0.cpp
 
 // 001922c8: moved to src/yasui/libys/message.cpp
 

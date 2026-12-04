@@ -6,7 +6,7 @@ class FVector;
 
 
 
-extern "C" f32 func_0011c050(...);  // float_bucket_index
+extern "C" f32 angle_wrap_pi(...);  // float_bucket_index
 extern "C" u32 sceVu0RotMatrixX(...);
 
 // 0x0011b6d8: definition moved into src/anon/unit_0011b3f8.cpp

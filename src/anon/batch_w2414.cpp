@@ -19,11 +19,11 @@ struct MsgSize {
 };
 
 extern "C" {
-u8* func_00192388(u8*);                 // next character
-s32 func_00192440(u8*, s32);            // is control code
+u8* YS__MESSAGE__each(u8*);                 // next character
+s32 YS__MESSAGE__is_control_code(u8*, s32);            // is control code
 s32 func_00192450(u8*, s32);            // character code
-void func_00192f98(MsgStyle*);
-f32 func_00192fb8(MsgStyle*);           // scale * width
+void YS__MESSAGE__STYLE__reset(MsgStyle*);
+f32 YS__MESSAGE__STYLE__get_h_scale(MsgStyle*);           // scale * width
 s32 func_001aae80(MsgFont*, s32);       // glyph width
 s32 func_001aae90(u8);
 s32 func_001ab820(MsgFont*);

@@ -21,7 +21,7 @@ void func_001357d8(void);
 
 void func_00111e50(void);  // 0x00111e50: definition moved into src/anon/unit_001117d8.cpp
 
-s32 func_001384c0(void);  // get_global_347e08
+s32 dk__Pause__isDisable(void);  // get_global_347e08
 extern u8 D_0032bad8;
 s32 func_00103b38(void);
 u8* func_0014aba8(void);
@@ -35,7 +35,7 @@ void func_00102448(u32, u32);
 void* func_001050c8(void);
 typedef void (*VFn)(void*);
 
-void func_001384d0(u32 a);  // 0x001384d0: definition moved into src/anon/unit_00138480.cpp
+void dk__Pause__pause_thread(u32 a);  // 0x001384d0: definition moved into src/anon/unit_00138480.cpp
 
 extern void* D_00348050;
 extern u8* D_00348058;
@@ -73,13 +73,13 @@ V4 func_0013f6e8(V4, V4, V4, f32, f32, f32, f32);
 void func_001da458(u8*, u32, u32, u32);  // stream_init_fields
 void func_001da558(u8*, void*, u32, u32);
 extern u8 D_0034dbf8;
-void func_0016cab8(u8*);
+void YS__VM__dtor(u8*);
 void func_0016c7d8(u8*);
 typedef void (*VFn2)(void*, u32);
 extern void* D_004f6288;
-void func_0016d1f0(u32);
+void vm_refcount_release(u32);
 void func_0016ce90(u8*);
-static inline void Kill(u8* n) { if (n) { func_0016cab8(n); func_0016c7d8(n); } }
+static inline void Kill(u8* n) { if (n) { YS__VM__dtor(n); func_0016c7d8(n); } }
 // 0016c9e8: moved to src/anon/unit_0016c770.cpp
 
 s32 func_001b58a8(u8*, u32, u32, u32);
@@ -136,7 +136,7 @@ static inline void Scale(FV* d, const FV* s, f32 k)
         "sqc2 $vf1, 0(%0)"
         : : "r"(d), "r"(s), "f"(k) : "$8", "memory");
 }
-void func_0017a9e8(u32, u8*);
+void YS__ACTION__blow(u32, u8*);
 void btl_blow(u8* self, const FV& v) asm("_ZN2YS6BTLOBJ4blowERKN2kn7FVectorE");
 /* knock-back: horizontal unit direction scaled by v.w */
 // 00186888: moved to src/anon/unit_00185d10.cpp
@@ -272,10 +272,10 @@ u8* func_0023f1b0(void*);
 u32 YI__LAYOUT__SearchSequence(u8*, s32, s32);
 u32 Tz__MenuUtil__GetLaySeq(void* a, s16* keys, s16* vals);  // 0028dbf8: moved to src/anon/unit_0028c878.cpp
 
-s32 func_00192a80(u32);
+s32 YS__MESSAGE__get_line_length(u32);
 s32 func_00105c30(void);
 extern char D_00374470[];
-u32 func_00192cc0(char*, const char*);
+u32 YS__MESSAGE__Sprintf(char*, const char*);
 s32 func_00192b30(u32);
 void memcpy(u8*, char*, s32);
 u8* Tz__MenuUtil__MakeQuestionStr(u32 id, u8* buf);  // 0028de08: moved to src/anon/unit_0028c878.cpp
@@ -313,7 +313,7 @@ extern u8 D_003619a8[];
 extern u32 D_00361998;
 u8* worldmap__Manager__get2ldFile(void);
 u32 func_001708f8(u8*, s32);
-u8* func_00168b38(u32, s32, s32);  // entry_array_find_nth
+u8* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void func_002ef1f8(u8*, u32, u32);
 void worldmap__RootWindow__execTask(void);
 void func_00102c18(s32, u32, void*);

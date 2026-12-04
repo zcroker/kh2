@@ -410,7 +410,7 @@ void Tz__MenuObj__SetHidePartAll(void* a0, u32 a1, s32 a2, s32 a3) {
 
     if (a2 < a3) {
         do {
-            func_0011c7f8(*(u32*)(s1 + 0x30), s0);
+            kn__ModelObj__hidePart(*(u32*)(s1 + 0x30), s0);
             s0 += 1;
         } while (s0 < s2);
     }
@@ -437,7 +437,7 @@ void Tz__MenuObj__SetHidePart(void* a0, u32 a1, s32 a2) {
             t7 = (u32)(s1 >> s0);
             t7 &= 1u;
             if ((u8)t7 != 0) {
-                func_0011c7f8(*(u32*)(s2 + 0x30), s0);
+                kn__ModelObj__hidePart(*(u32*)(s2 + 0x30), s0);
             }
             s0 += 1;
         } while (s0 < 32);
@@ -508,13 +508,13 @@ namespace n0023ec48 {
 // 0x0022e288: definition moved into src/anon/unit_0022d358.cpp
 
 /* ---- 0023ec48: out = obj->mtx(+128) * m (VU0) ---- */
-void func_0011d6c0(u32, u32, f32*) asm("func_0011d6c0");
+void kn__ModelObj__getPartMatrix(u32, u32, f32*) asm("kn__ModelObj__getPartMatrix");
 /*TARGET 0023ec48*/
 f32* func_0023ec48(f32* out, u8* obj, u32 a2) asm("func_0023ec48");
 f32* func_0023ec48(f32* out, u8* obj, u32 a2) {
     f32 m[16] __attribute__((aligned(16)));
     u8* w = obj + 128;
-    func_0011d6c0(*(u32*)(obj + 48), a2, m);
+    kn__ModelObj__getPartMatrix(*(u32*)(obj + 48), a2, m);
     asm volatile(
         "lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\t"
         "lqc2 $vf5, 0(%2)\n\tlqc2 $vf6, 16(%2)\n\tlqc2 $vf7, 32(%2)\n\tlqc2 $vf8, 48(%2)\n\t"
@@ -532,12 +532,12 @@ f32* func_0023ec48(f32* out, u8* obj, u32 a2) {
 namespace n0023ed00 {
 extern u8  D_0035eb80 asm("D_0035eb80");
 extern u8  D_0035eb81 asm("D_0035eb81");
-void func_00167fc8(...) asm("func_00167fc8");
+void pad_push_button_map(...) asm("pad_push_button_map");
 /*TARGET 0023ed00*/
 void func_0023ed00() asm("_Z13func_0023ed00v");
 void func_0023ed00() {
     if (D_0035eb81 != 0) {
-        func_00167fc8();
+        pad_push_button_map();
         D_0035eb80 = 1;
     }
 }
@@ -547,7 +547,7 @@ void func_0023ed00() {
 namespace n0023ed38 {
 extern u8  D_0035eb80 asm("D_0035eb80");
 extern u8  D_0035eb81 asm("D_0035eb81");
-void func_00168008(...) asm("func_00168008");
+void pad_pop_button_map(...) asm("pad_pop_button_map");
 void func_0023ed90(...) asm("func_0023ed90");
 /*TARGET 0023ed38*/
 void func_0023ed38() asm("_Z13func_0023ed38v");
@@ -555,7 +555,7 @@ void func_0023ed38() {
     if (D_0035eb81 == 0) {
         func_0023ed90();  // set_global_byte1
     }
-    func_00168008();
+    pad_pop_button_map();
     D_0035eb80 = 0;
 }
 }  // namespace n0023ed38

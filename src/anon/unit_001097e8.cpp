@@ -15,7 +15,7 @@ struct PkCtx97e8 { u32 buf; } __attribute__((aligned(16)));
 
 ImgPkt97e8* func_001337f0(PkCtx97e8*, s32, u32) asm("func_001337f0");
 void func_00108398(ImgPkt97e8*) asm("func_00108398");
-void func_001337a0(PkCtx97e8*, u8*, s32, s32) asm("func_001337a0");
+void kn__Vif1PacketBuffer__addGsDirectPacket_2(PkCtx97e8*, u8*, s32, s32) asm("kn__Vif1PacketBuffer__addGsDirectPacket_2");
 void func_00133848(PkCtx97e8*, s32, u32, u32) asm("func_00133848");
 void func_00133898(PkCtx97e8*, s32, u32, u32) asm("func_00133898");
 
@@ -105,7 +105,7 @@ void func_001097e8(u32 buf, u32 dbp, u32 dbw, u32 dsax, u32 dsay, u32 w, u32 h, 
     {
         s32 n = g->img.nloop;
         asm("" : "+r"(n));
-        func_001337a0(&pk, data, n, 0);
+        kn__Vif1PacketBuffer__addGsDirectPacket_2(&pk, data, n, 0);
     }
     if (!data2) {
         func_00133898(&pk, 0, 0x11000000, 0x13000000);
@@ -121,7 +121,7 @@ void func_001097e8(u32 buf, u32 dbp, u32 dbw, u32 dsax, u32 dsay, u32 w, u32 h, 
     {
         s32 n = g->img.nloop;
         s32 z = n - 1;
-        func_001337a0(&pk, data2, n, z + 1 - n);
+        kn__Vif1PacketBuffer__addGsDirectPacket_2(&pk, data2, n, z + 1 - n);
     }
     func_00133898(&pk, 0, 0x11000000, 0x13000000);
 }

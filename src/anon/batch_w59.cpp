@@ -32,12 +32,12 @@ void wtarget_002eda40(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002eda40jjjj"
 // Allocate a 72-byte task through the manager's allocator (tagged with the
 // caller's return address), construct it and link it in.
 void func_001022c0(void*, void*, int, int, void*);
-void func_00102528(void*, void*);
+void TASK_MANAGER__insertTask(void*, void*);
 // 00102788: TASK_MANAGER::create_task, moved to src/global/unit_001022c0.cpp
 
 // --- 00109140
 void func_00133de8(void);
-void func_00109330(void);  // set_global_3756_return
+void draw_reset_bound_texture(void);  // set_global_3756_return
 void func_00109340(void);  // to_109450_zero
 void func_0010a7d8(int, int, int);  // store_triple_bytes
 void func_0010a828(f32, f32);
@@ -56,7 +56,7 @@ void* func_0010cce0(void* p);  // 0x0010cce0: definition moved into src/anon/uni
 u32 func_0013a7e8(u32);
 void dk__Sprite__create(u8*, u32, u32, u32, u32, u32);
 void func_00139598(u8*);
-void func_00139708(u8*);
+void dk__Obj2D__setLocalPause(u8*);
 void dk__LockOn__start(u8* p, u32 a, u32 b);  // 0x0013e2d8: definition moved into src/anon/unit_0013dfb8.cpp
 
 // --- 00141850
@@ -67,7 +67,7 @@ void func_00141850(u8* p, u64 mask);  // 0x00141850: definition moved into src/a
 
 // --- 0014ed28
 u32 func_0014ecf8(u32);
-u32 func_00136958(void);
+u32 dk__BGSE__getBackGroundSeBank(void);
 u32 func_002bc2e8(u32, u32, u32);
 extern s32 D_0034a400;
 extern u32 D_0034a408[];
@@ -98,7 +98,7 @@ extern u8 D_0034c6f0[];
 // 0015ee10: moved to src/harata/libdk/map.cpp
 
 // --- 00167cd0
-u32 func_00167c90(u8*, void*);
+u32 pad_map_buttons(u8*, void*);
 extern u8 D_0036b628[];
 extern void* D_0034d7ac;
 // 00167cd0: moved to src/anon/unit_00167358.cpp
@@ -131,12 +131,12 @@ struct T180 { u8 pad[332]; s32 t[16]; };
 s32 func_001a3570(u16);
 void func_001a34e0(u16, u32);
 struct S188 { u8 pad[18]; bool n; };
-void func_00188ac8(S188* p);  // 0x00188ac8: definition moved into src/anon/unit_00188848.cpp
+void YS__PARTRAM__recharge(S188* p);  // 0x00188ac8: definition moved into src/anon/unit_00188848.cpp
 
 // --- 00190388
 struct Buf190 { u32 a, b, c, d; Vec4c v; };
 void YS__TARGET__make_collision(u32, Buf190*);
-Vec4c func_00190388(u32 a);  // 0x00190388: definition moved into src/anon/unit_001900d0.cpp
+Vec4c YS__TARGET__get_pos(u32 a);  // 0x00190388: definition moved into src/anon/unit_001900d0.cpp
 
 // --- 001b55e8
 u32 YS__OBJENTRY__GetCacheBuffStatus(u32, u32);
@@ -161,7 +161,7 @@ u32 func_001bdcd0(u32 a);  // 0x001bdcd0: definition moved into src/anon/unit_00
 // --- 001cffe0
 void func_001780d8(u8*);
 void func_00198860(u8*, u32);
-void func_0017f488(u8*, u32, f32, f32);
+void YS__MOTION__start_2(u8*, u32, f32, f32);
 void func_0017f5e0(u8*, u32, u32, f32, f32);
 void YS__STDOBJ__start_camera(u8*, void*, u8*);
 extern u8 D_0036e368[];
@@ -173,7 +173,7 @@ extern u8* D_01d5ba68;
 extern u8 D_00321790[];
 extern u32 D_00352768;
 u8* func_002fd248(u32, u8*, u32, u32, void*);
-u8* func_00168b38(u32, u32, u8);  // entry_array_find_nth
+u8* bar_find_nth(u32, u32, u8);  // entry_array_find_nth
 void YI__VIBRATION__Create(u32);
 void func_001d5068(u32 key);  // 0x001d5068: definition moved into src/anon/unit_001d4f40.cpp
 

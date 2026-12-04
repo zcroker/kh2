@@ -18,7 +18,7 @@ extern "C" {
 s32 func_001c5f78(Act*, QW*);
 s32 func_001db5a8(s32);
 void func_001b4198(s32, s32, Act*);
-void func_001890a8(void*, s32);
+void YS__SAVERAM_BATTLE__inc_kill_count(void*, s32);
 void addcount_w8017(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
 void func_001c6850(Act*);
 extern u8 D_0032e020[];

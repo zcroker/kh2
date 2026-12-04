@@ -7,5 +7,5 @@ T2437Tbl* func_00132c68(s32);
 
 // The shared fail block sits in the mask == 0 arm, so that arm's compare falls into it
 // (bnez -> out, b fail), and the two failure tests of the mask arm are separate gotos.
-s32 func_001325c8(s32 a0, u32 mask, u32 id);  // 0x001325c8: definition moved into src/anon/unit_00131418.cpp
+s32 kn__TEXAnmWork__getSequenceNo(s32 a0, u32 mask, u32 id);  // 0x001325c8: definition moved into src/anon/unit_00131418.cpp
 }

@@ -35,8 +35,8 @@ extern u8 D_003b8bc0[];  // field file buffer
 extern u8 D_004193c0[];  // command file buffer
 extern char* D_0033caf4;
 extern u8 D_0032bae0;
-u32 func_00168aa0(void*, s32);
-u8* func_00168b38(void*, s32, s32);  // entry_array_find_nth
+u32 bar_count_type(void*, s32);
+u8* bar_find_nth(void*, s32, s32);  // entry_array_find_nth
 s32 func_0013d498(void);
 void func_0013b3f8(void);
 void dk__COMMAND_DRAW__leaveAll(void);
@@ -56,14 +56,14 @@ s32 dk__Field2DD__readCommand(void);
 void func_0013a6b8(void);
 
 // Builds the command demo table from the (25, 24) resource entries of the command file.
-void func_0013a368(void) {
+void dk__Field2DD__restartCommand(void) {
     s32 i;
     D_00347fd8.res = (u32)D_004193c0;
-    D_00347fd8.count = func_00168aa0(D_004193c0, 25);
+    D_00347fd8.count = bar_count_type(D_004193c0, 25);
     for (i = 0; i < D_00347fd8.count; i++) {
-        D_00347fd8.e[i].sqd = *(u32*)(func_00168b38((void*)D_00347fd8.res, 25, i) + 8);
-        if (func_00168b38((void*)D_00347fd8.res, 24, 0))
-            D_00347fd8.e[i].imd = *(u32*)(func_00168b38((void*)D_00347fd8.res, 24, i) + 8);
+        D_00347fd8.e[i].sqd = *(u32*)(bar_find_nth((void*)D_00347fd8.res, 25, i) + 8);
+        if (bar_find_nth((void*)D_00347fd8.res, 24, 0))
+            D_00347fd8.e[i].imd = *(u32*)(bar_find_nth((void*)D_00347fd8.res, 24, i) + 8);
         else
             D_00347fd8.e[i].imd = 0;
     }
@@ -90,7 +90,7 @@ void Field2DD::readConfigCommand() {
 extern "C" {
 
 void func_0013a4a8(void) { D_00347ff4 = 0; }
-u8 func_0013a4b8(void) { return D_00347ff4; }
+u8 dk__Field2DD__isReadConfigCommand(void) { return D_00347ff4; }
 
 // Loads the command demo file of the current room and chapter when it changed.
 s32 dk__Field2DD__readCommand(void) {
@@ -142,7 +142,7 @@ void func_0013a6b8(void) {
     D_00347ff0 = -1;
 }
 
-void func_0013a6d0(void) {
+void dk__Field2DD__initField(void) {
     D_00347fe8 = (u32)-1;
     func_0013a6b8();
     func_0013a4a8();
@@ -151,11 +151,11 @@ void func_0013a6d0(void) {
 // Builds the field demo table from the (25, 24) resource entries of the field file.
 void func_0013a6f8(void) {
     D_00347fb0.res = (u32)D_003b8bc0;
-    D_00347fb0.count = func_00168aa0(D_003b8bc0, 25);
+    D_00347fb0.count = bar_count_type(D_003b8bc0, 25);
     for (s32 i = 0; i < D_00347fb0.count; i++) {
-        D_00347fb0.e[i].sqd = *(u32*)(func_00168b38((void*)D_00347fb0.res, 25, i) + 8);
-        if (func_00168b38((void*)D_00347fb0.res, 24, 0))
-            D_00347fb0.e[i].imd = *(u32*)(func_00168b38((void*)D_00347fb0.res, 24, i) + 8);
+        D_00347fb0.e[i].sqd = *(u32*)(bar_find_nth((void*)D_00347fb0.res, 25, i) + 8);
+        if (bar_find_nth((void*)D_00347fb0.res, 24, 0))
+            D_00347fb0.e[i].imd = *(u32*)(bar_find_nth((void*)D_00347fb0.res, 24, i) + 8);
         else
             D_00347fb0.e[i].imd = 0;
     }

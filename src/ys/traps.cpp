@@ -107,11 +107,11 @@ extern void YS_BLUR_init(void) asm("_ZN2YS4BLUR4initEv");
 extern void dk_Camera_singleCrossFadeStart(f32) asm("_ZN2dk6Camera20singleCrossFadeStartEf");
 extern void YS_ITEM_Reduce(s32, s32) asm("_ZN2YS4ITEM6ReduceEii");
 extern void YS_BTLOBJ_blow(void*) asm("_ZN2YS6BTLOBJ4blowERKN2kn7FVectorE");
-extern "C" void func_0014ce50(f32);
+extern "C" void dk__Vsync__setGameSpeed_2(f32);
 extern "C" void func_0019ec88(u32);
 extern "C" u32 func_00198580(u32, u32);  // check_div1000_500
 extern "C" f32 YS__DAMAGE__get_hitback(s32);
-extern "C" void func_0018e040(s32);
+extern "C" void YS__ATTACK__refresh(s32);
 extern "C" u32 func_00153f08(u32, u32, u32, u32);
 extern "C" u32 func_00186888(u32, u32, u32, u32);
 extern "C" u32 func_001880b0(u32, u32, u32, u32);

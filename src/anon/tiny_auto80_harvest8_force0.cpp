@@ -24,11 +24,11 @@ extern u8 D_00367878;
 
 // 001070f8: moved to src/naka/libkn/camera.cpp
 
-u32 func_0011ee78(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0011ee78: definition moved into src/anon/unit_0011c128.cpp
+u32 kn__Model__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0011ee78: definition moved into src/anon/unit_0011c128.cpp
 
-u32 func_00124c28(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00124c28: definition moved into src/anon/unit_00123990.cpp
+u32 kn__Motion__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00124c28: definition moved into src/anon/unit_00123990.cpp
 
-u32 func_00132310(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00132310: definition moved into src/anon/unit_00131418.cpp
+u32 kn__AnimationWork__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00132310: definition moved into src/anon/unit_00131418.cpp
 
 u32 func_002361e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002361e0: definition moved into src/anon/unit_00236180.cpp
 

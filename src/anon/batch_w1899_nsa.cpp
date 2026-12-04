@@ -25,11 +25,11 @@ struct W1638Mtx {
     }
 };
 
-extern "C" void func_0011c138(void*);
-// 32-byte work node built by func_0011c138 (array of these handed to the model update).
+extern "C" void kn__IKAdjust__ctor(void*);
+// 32-byte work node built by kn__IKAdjust__ctor (array of these handed to the model update).
 struct W1638Node {
     u8 pad[32];
-    W1638Node() { func_0011c138(this); }
+    W1638Node() { kn__IKAdjust__ctor(this); }
     ~W1638Node() {}
 };
 
@@ -109,7 +109,7 @@ void YS__ANMATR__Reset(W1638Motion*);
 void func_0019be88(u8*);
 void YS__MOTION___Capture(u32, u32, u32, u8*, u32, f32);
 void func_0017f268(W1638Motion*, s32, f32, f32);
-void W1638_identity(W1638Mtx*) asm("_Z13func_0011b6a8Pv");
+void W1638_identity(W1638Mtx*) asm("_Z20fmatrix_set_identityPv");
 W1638Mtx& W1638_rotateY(W1638Mtx*, f32) asm("_ZN2kn7FMatrix7rotateYEf");
 u32 W1638_get_allocator(void) asm("_ZN4AREA12GetAllocatorEv");
 u32 W1638_copy_pose(u32, u32) asm("_Z13func_00127a88Pv");

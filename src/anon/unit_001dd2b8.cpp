@@ -18,7 +18,7 @@
 // ---- 001dd2b8 from src/anon/batch_w44.cpp
 namespace n001dd2b8 {
 void* kn__getProjection(s32) asm("kn__getProjection");
-void* func_00106a60(s32) asm("func_00106a60");
+void* kn__getCamera(s32) asm("kn__getCamera");
 void func_001dd320(void*, void*, s32) asm("func_001dd320");
 extern u8 D_00352af0 asm("D_00352af0");
 extern u8 D_00352af1 asm("D_00352af1");
@@ -27,7 +27,7 @@ void func_001dd2b8(void) {
     if (D_00352af1) return;
     if (!D_00352af0) return;
     void* a = kn__getProjection(0);                   
-    func_001dd320(a, func_00106a60(0), 1);
+    func_001dd320(a, kn__getCamera(0), 1);
 }
 }  // namespace n001dd2b8
 
@@ -47,7 +47,7 @@ struct W2045_Obj { u8 pad[8]; s32 flags; u8 pad2[16]; s32 h; u8 pad3[8]; W2045_O
 struct W2045_Arg1 { u8 pad[16]; W2045_M44 m; };
 W2045_M44* func_00106ad0(s32) asm("func_00106ad0");
 void kn__Camera__getPosition(W2045_Arg1*, W2045_V4*) asm("kn__Camera__getPosition");
-void func_00107478(W2045_Arg1*, W2045_V4*) asm("func_00107478");
+void kn__Camera__getReference(W2045_Arg1*, W2045_V4*) asm("kn__Camera__getReference");
 void func_00143f78(void*, W2045_V4*) asm("func_00143f78");
 void func_00146680(void*, W2045_M44*) asm("func_00146680");
 void func_001b81e8(void) asm("func_001b81e8");
@@ -80,7 +80,7 @@ void func_001dd320(s32 a0, W2045_Arg1* a1, u8 a2) {
     W2045_M44 m;
     W2045_M44 r;
     kn__Camera__getPosition(a1, &v0);
-    func_00107478(a1, &v1);
+    kn__Camera__getReference(a1, &v1);
     func_001e6ed8(&a1->m, a0, &v0, &v1);
     m = *func_00106ad0(a0);
     asm volatile(

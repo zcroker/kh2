@@ -103,14 +103,14 @@ kn__ModelBG__drawCommon:
 	lw	$10,80($29)
 	beqz	$10,.L001202f8
 	sltiu	$2,$15,1
-	jal	_Z13func_001344f8jjjj
+	jal	_Z25kn__Vif1__getPacketBufferjjjj
 	nop
 	sw	$2,96($29)
 	li	$5,1
 	lw	$12,52($29)
 	lw	$4,96($29)
 	lw	$12,36($12)
-	jal	func_00109360
+	jal	draw_bind_texture
 	sw	$12,100($29)
 	lw	$4,52($29)
 	jal	func_00108730
@@ -233,7 +233,7 @@ kn__ModelBG__drawCommon:
 	lhu	$7,20($12)
 	move	$8,$2
 	move	$5,$16
-	jal	func_00133078
+	jal	kn__TEXAnmWork__getActiveTEXAnmWork_2
 	li	$6,0xf000
 	lw	$13,100($29)
 	lw	$10,12($13)
@@ -281,7 +281,7 @@ kn__ModelBG__drawCommon:
 .L0011fb84:
 	lw	$22,0($23)
 	move	$5,$0
-	jal	func_00132d90
+	jal	kn__TEXAnmWork__getPixelData
 	move	$4,$22
 	move	$4,$22
 	beqz	$2,.L001204d8
@@ -306,7 +306,7 @@ kn__ModelBG__drawCommon:
 	move	$4,$22
 	move	$19,$2
 	move	$4,$22
-	jal	func_00132d90
+	jal	kn__TEXAnmWork__getPixelData
 	move	$5,$0
 	ld	$6,112($16)
 	lui	$13,0x3f0
@@ -770,9 +770,9 @@ kn__ModelBG__drawCommon:
 	dsll32	$5,$5,0x7
 	ori	$5,$5,0x48
 .L00120294:
-	jal	func_00108eb8
+	jal	kn__VU1DrawContext__setAlpha
 	nop
-	jal	func_00109008
+	jal	kn__VU1DrawContext__flush
 	lw	$4,68($29)
 .L001202a4:
 	lw	$10,72($29)

@@ -76,7 +76,7 @@ void YS__TARGET__make_talk_camera_collision(YS::TARGET*, S159790*);
 V159790* YS__OBJ__get_pos(void*);
 f32 func_002f8ad0(f32, f32);
 f32 func_0017ce10(f32);
-void func_0011b6a8(M159790*);
+void fmatrix_set_identity(M159790*);
 void func_0011b720(M159790*, f32);
 void func_0013f648(C159790*);
 void dk__ObjCamera__cancelSubjective(f32);
@@ -117,7 +117,7 @@ extern "C" void func_00159790(C159790* c)
         f32 ang = func_0017ce10(func_002f8ad0(a.x, a.z));
         V159790 r(0.0f, 0.0f, s.dist, 0.0f);
         M159790 m;
-        func_0011b6a8(&m);
+        fmatrix_set_identity(&m);
         func_0011b720(&m, ang);
         a = m * r;
         c->v96 = c->v128 + a;

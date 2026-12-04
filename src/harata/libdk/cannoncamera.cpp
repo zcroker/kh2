@@ -13,10 +13,10 @@ extern "C" {
 extern f32 D_00349e10;  // frame time
 u8* func_00167f18(u32) asm("_ZN2Tz10MenuCursor13GetInputStateEz");
 void func_0013fd78(f32, u8*, u8*) asm("_ZN2dk9ObjCamera10initRadiusEv");
-void func_0013fdf0(f32, u8*, u8*);
+void dk__ObjCamera__objectiveUpDown(f32, u8*, u8*);
 f32 func_0013fd10(u8*);
 void func_0013f828(u8*);
-void func_0013f888(u8*, u8*, u32);
+void dk__ObjCamera__calcEyeTarget(u8*, u8*, u32);
 void func_0013fca8(u8*) asm("_ZN2dk9ObjCamera9collisionEv");
 u8* func_00140df0(void) asm("_ZN2dk9ObjCamera11getInstanceEv");
 void func_00140dd0(u8*) asm("_ZN2dk9ObjCamera10returnModeEv");
@@ -31,7 +31,7 @@ void func_001585e8(u8* p) {
         r = t;
         func_0013fd78(r, p, pad);
     } else {
-        func_0013fdf0(t, p, pad);
+        dk__ObjCamera__objectiveUpDown(t, p, pad);
     }
     r = func_0013fd10(p);
     f32 v = r;
@@ -43,7 +43,7 @@ void func_00158658(u8* p) {
     CcTarget* t = *(CcTarget**)(p + 68);
     if (t->vt->IsValid(t)) func_001585e8(p);
     func_0013f828(p);
-    func_0013f888(p, p + 128, 0);
+    dk__ObjCamera__calcEyeTarget(p, p + 128, 0);
     func_0013fca8(p);
 }
 

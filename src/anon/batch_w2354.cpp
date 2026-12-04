@@ -32,7 +32,7 @@ struct M129960 {
         return *this;
     }
 } __attribute__((aligned(16)));
-void func_0011b6a8(M129960*);
+void fmatrix_set_identity(M129960*);
 /* Re-orthonormalize a matrix's rotation rows, keeping each row's length;
    when the x row is nearly vertical, rebuild the basis around an up axis. */
 void func_00129960(const M129960* src, M129960* dst);  // 0x00129960: definition moved into src/anon/unit_00128480.cpp

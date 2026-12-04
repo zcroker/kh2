@@ -6,7 +6,7 @@ struct W207P { s16 a; char pad[16]; s16 b; char pad2[4]; s16 c; };
 
 void func_0017c870(f32, f32);
 void YS__OBJ__get_target_pos(void*) asm("_Z23YS__OBJ__get_target_posjjjj");
-void func_0017f488(void*, s32, f32, f32);
+void YS__MOTION__start_2(void*, s32, f32, f32);
 u32 func_002c5fa0(u32);
 
 void func_0028b120(W207P* p, W207U* r, W207U* q, s32 x);  // 0x0028b120: definition moved into src/anon/unit_00288b00.cpp

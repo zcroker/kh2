@@ -46,7 +46,7 @@ public:
 }
 
 extern "C" {
-void func_001367e0(u32 p, u32 a, u32 b);
+void dk__BGSE__readFileThread(u32 p, u32 a, u32 b);
 void func_00136840(void);
 u32 func_00136778(s32 a, s32 b);
 void func_001369d0(void);
@@ -63,10 +63,10 @@ void func_001363a0(u32 p) {
     if (v->f4 == -1) return;
     u32 h0 = func_002ba0b0(v->f6);
     u32 d0 = dk::BGSE::alloc((char*)h0, sz[0]);
-    func_001367e0(p, h0, d0);
+    dk__BGSE__readFileThread(p, h0, d0);
     u32 h1 = func_002ba0f8(v->f4);
     u32 d1 = dk::BGSE::alloc((char*)h1, sz[1]);
-    func_001367e0(p, h1, d1);
+    dk__BGSE__readFileThread(p, h1, d1);
     func_002ba3e8(20, d0, sz[0], d1, sz[1], &D_003b8b38, 0, 0);
     func_002ba7c8(p);
     dk::BGSE::free((void*)d1);
@@ -78,7 +78,7 @@ void func_001364b8(u32 p, s32 id, u32 slot) {
     u32 h = func_002ba0b0(id);
     u32 d = dk::BGSE::alloc((char*)h, size);
     if (size != 0) {
-        func_001367e0(p, h, d);
+        dk__BGSE__readFileThread(p, h, d);
         func_002ba3b8(slot, d, size, 0, 0, 0, 0);
         func_002ba7c8(p);
     }
@@ -92,7 +92,7 @@ void func_00136560(u32 self) {
         u32 n;
         u32 b = dk::BGSE::alloc((char*)a, n);
         if (n) {
-            func_001367e0(self, a, b);
+            dk__BGSE__readFileThread(self, a, b);
             func_002ba5d0(b, n);
             func_002ba7c8(self);
         }
@@ -105,7 +105,7 @@ void func_00136560(u32 self) {
     if (v->r[5] != -1 && v->r[5] != D_003b8b20.r[5]) func_001364b8(self, v->r[5], 14);
 }
 
-void func_001366b8(u32 a) {
+void dk__BGSE__areaRead(u32 a) {
     SeInfo* r = func_001aec40(a);
     if (!r) return;
     if (r->f0 == -1) func_002b9ab8(20);
@@ -134,7 +134,7 @@ u32 dk::BGSE::alloc(char* name, u32& size) {
 void dk::BGSE::free(void* p) { YS_CACHE_BUFF_FixFree(p); }
 
 extern "C" {
-void func_001367e0(u32 p, u32 a, u32 b) {
+void dk__BGSE__readFileThread(u32 p, u32 a, u32 b) {
     YS__FILE__ReadBack(a, b, 0, 0);
     while (YS__CACHE_BUFF__IsFlushing()) TaskYield(p, 0);
 }
@@ -144,7 +144,7 @@ void func_00136840(void) {
 }
 
 // Starts the map's background sound (f6, f8) when the map changed; keeps the record.
-void func_00136878(void) {
+void dk__BGSE__playBackGroundSe(void) {
     u64 unused[2];
     SeInfo* p = func_001aec40();
     if (!p) return;
@@ -157,7 +157,7 @@ void func_00136878(void) {
     D_003b8b20 = *p;
 }
 
-s32 func_00136958(void) { return D_003b8b38; }
+s32 dk__BGSE__getBackGroundSeBank(void) { return D_003b8b38; }
 
 void func_00136968(void) {
     func_001369d0();
@@ -170,7 +170,7 @@ void func_00136968(void) {
     dk::BGSE::clearOff();
 }
 
-void func_001369b8(void) { func_00136840(); }
+void dk__BGSE__fieldExit(void) { func_00136840(); }
 
 void func_001369d0(void) {
     D_003b8b20.f10 = -1;
@@ -188,7 +188,7 @@ void func_001369f0(void) {
     D_003b8b20.r[0] = -1;
 }
 
-void func_00136a18(void) {
+void dk__BGSE__terminate(void) {
     func_00136840();
     func_001369d0();
     func_00136a40();

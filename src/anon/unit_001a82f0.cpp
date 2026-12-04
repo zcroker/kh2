@@ -62,7 +62,7 @@ u32 func_0016a070(void*);
 s32 YS__ITEM__WhereGet(u32, u32, u32);
 void YS__ITEM__Get(u32, s32, u32);
 void func_001b1e80(u32);
-void func_00138190(u32, u32);
+void dk__TREASURE_INFO__openBoxInfo(u32, u32);
 
 YS::ITEM_TABLE* func_001a80c8(u32 id);
 }
@@ -142,6 +142,6 @@ s32 func_001a8510(void) {
 
 void func_001a8548(void) {
     RING_ENT* v = func_001a84b0();
-    func_00138190(v->a, v->c);
+    dk__TREASURE_INFO__openBoxInfo(v->a, v->c);
 }
 }

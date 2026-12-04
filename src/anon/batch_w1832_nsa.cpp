@@ -8,7 +8,7 @@ typedef void* (*AllocFn1832)(Heap1832*, s32, s32);
 extern "C" {
 extern u8 D_0032bae1;
 void func_00195430(Entry1832*);
-void func_001955a8(Cache1832* c, s32 range);  // 0x001955a8: definition moved into src/anon/unit_00194790.cpp
+void YS__HISTORY__next(Cache1832* c, s32 range);  // 0x001955a8: definition moved into src/anon/unit_00194790.cpp
 
 u8* CreateTask1832(s32, s32, void (*)(void*)) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 Heap1832* GetAllocator1832(void) asm("_ZN4AREA12GetAllocatorEv");

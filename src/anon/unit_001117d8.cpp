@@ -314,16 +314,16 @@ struct Chara {
 void func_00111e50(void) asm("func_00111e50");
 void* kn__getProjection(s32) asm("kn__getProjection");
 FMat* func_00106ad0(void*) asm("func_00106ad0");
-u8* func_00106a60(s32) asm("func_00106a60");
+u8* kn__getCamera(s32) asm("kn__getCamera");
 void func_00146680(void*, FMat*) asm("func_00146680");
 void* YS__OBJ__get_pos(Chara*) asm("YS__OBJ__get_pos");
 s32 wtarget_0010b468(void*, void*) asm("_Z16wtarget_0010b468jjjj");
 s32 func_00112d90(Tgt*) asm("func_00112d90");
 void func_00190128(Tgt*) asm("func_00190128");
 s32 Friend_is_party(Tgt*) asm("_ZN2kn6Friend8is_partyEPKN2YS6TARGETE");
-QWord func_00190388(Tgt*) asm("func_00190388");
+QWord YS__TARGET__get_pos(Tgt*) asm("YS__TARGET__get_pos");
 s32 YS__OBJ__is_exist(u32) asm("_Z17YS__OBJ__is_existjjjj");
-void func_001127c0(void) asm("func_001127c0");
+void friend_obj_list_compact(void) asm("friend_obj_list_compact");
 void func_001118a8(void) asm("func_001118a8");
 extern Chara* D_00341708[3] asm("D_00341708");
 extern Tgt D_003417b0 asm("D_003417b0");
@@ -335,7 +335,7 @@ void func_00111f50(void) asm("func_00111f50");
 void func_00111f50(void) {
     func_00111e50();
     FMat* m = func_00106ad0(kn__getProjection(1));
-    u8* p = func_00106a60(1);
+    u8* p = kn__getCamera(1);
     FMat* q = p ? (FMat*)(p + 16) : 0;
     {
         FMat r;
@@ -364,7 +364,7 @@ void func_00111f50(void) {
         Tgt* tg = &c->tgt;
         if (!Friend_is_party(tg)) {
             if (func_00112d90(tg)) {
-                c->xbe0 = func_00190388(tg);
+                c->xbe0 = YS__TARGET__get_pos(tg);
             } else {
                 if (!(c->x10c & 0x10000) || !TgtValid(tg)) func_00190128(tg);
             }
@@ -374,7 +374,7 @@ void func_00111f50(void) {
             if (!YS__OBJ__is_exist(c->xcec)) c->xcec = 0;
         }
     }
-    func_001127c0();
+    friend_obj_list_compact();
     if (D_003417c4) {
         D_003417c4 = YS__OBJ__is_exist(D_003417c4) ? D_003417c4 : 0;
     }
@@ -673,14 +673,14 @@ namespace n00112780 {
 
 // 001063f0: moved to src/naka/libkn/memoryallocator.cpp
 
-u32 func_00112780(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00112780jjjj");
+u32 kn__Friend__callFromScript(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26kn__Friend__callFromScriptjjjj");
 // 00102f80: moved to src/common/title.cpp
 
 // 001063c0: moved to src/naka/libkn/memoryallocator.cpp
 
 // 001063f0: moved to src/naka/libkn/memoryallocator.cpp
 
-u32 func_00112780(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn__Friend__callFromScript(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r2 = *(u32*)((u32)r4 + (s32)(3324));
     r2 = ((u32 (*)(u32, u32, u32, u32))(u32)r2)(r4, r5, r6, r7);
@@ -717,9 +717,9 @@ extern u32 D_00341788[8] asm("D_00341788");
 extern s32 D_003417a8 asm("D_003417a8");
 /*TARGET 001127c0*/
 // Drops dead entries from the 8-slot list, compacting the survivors.
-void func_001127c0(void) asm("func_001127c0");
+void friend_obj_list_compact(void) asm("friend_obj_list_compact");
 // Drops dead entries from the 8-slot list, compacting the survivors.
-void func_001127c0(void)
+void friend_obj_list_compact(void)
 {
     u32 tmp[8];
     s32 n = 0;
@@ -765,8 +765,8 @@ void func_001128d0(u32, s32) asm("func_001128d0");
 extern s32 D_003417a8 asm("D_003417a8");
 extern u32 D_00341788[] asm("D_00341788");
 /*TARGET 001129d8*/
-void func_001129d8(u32 a) asm("func_001129d8");
-void func_001129d8(u32 a) {
+void friend_obj_list_push(u32 a) asm("friend_obj_list_push");
+void friend_obj_list_push(u32 a) {
     func_001128d0(a, 1);
     if (D_003417a8 >= 8) func_001128d0(D_00341788[0], 1);
     D_00341788[D_003417a8++] = a;
@@ -780,8 +780,8 @@ namespace n00112a58 {
 extern s32 D_003417a8 asm("D_003417a8");
 extern s32 D_00341788[] asm("D_00341788");
 /*TARGET 00112a58*/
-s32 func_00112a58(s32 a0) asm("func_00112a58");
-s32 func_00112a58(s32 a0) {
+s32 friend_obj_list_get(s32 a0) asm("friend_obj_list_get");
+s32 friend_obj_list_get(s32 a0) {
     s32 n = D_003417a8;
     if (n == 0) return 0;
     if (a0 < 0) { s32 j = n + a0; if (j < 0) return 0; return D_00341788[j]; }
@@ -807,7 +807,7 @@ extern f32 D_003417cc asm("D_003417cc");
 extern s32 D_003417d0 asm("D_003417d0");
 s32 func_00112d90(W1886Arg*) asm("func_00112d90");
 f32 YS__MOTION__get_length(void*, s32) asm("YS__MOTION__get_length");
-void func_001129d8(s32) asm("func_001129d8");
+void friend_obj_list_push(s32) asm("friend_obj_list_push");
 /*TARGET 00112ab8*/
 void func_00112ab8(s32 mode, W1886Arg* arg) asm("func_00112ab8");
 void func_00112ab8(s32 mode, W1886Arg* arg)
@@ -820,7 +820,7 @@ void func_00112ab8(s32 mode, W1886Arg* arg)
         if (p->flags & 4) break;
         if (p->vt->fn(p)) break;
         if (w1886_isk(arg->q)) break;
-        func_001129d8(arg->v10);
+        friend_obj_list_push(arg->v10);
         if (g->p1) g->p1->flags &= ~0x100;
         if (g->p2) g->p2->flags &= ~0x100;
         break;
@@ -1034,7 +1034,7 @@ int w260_is_exist(W260Tg*) asm("_ZNK2YS6TARGET8is_existEv");
 static inline __attribute__((always_inline)) bool W260Valid(W260Tg* t) { return w260_is_exist(t) && t->obj; }
 // 0x0018e698: definition moved into src/anon/unit_0018d050.cpp
 
-W260Q func_00190388(W260Tg*) asm("func_00190388");
+W260Q YS__TARGET__get_pos(W260Tg*) asm("YS__TARGET__get_pos");
 // vec4_from_arg
 int func_0016bba8(u8*, int, int) asm("func_0016bba8");
 void YS__COLLISION__set(W260Col*, u8*, int) asm("YS__COLLISION__set");
@@ -1048,7 +1048,7 @@ int func_00112f88(W260Tg* t)
         if (*(u32*)(o + 1416) & 2) {
             W260Col r;
             f32 bd = 0;
-            W260Q tp = func_00190388(t);  // vec4_from_arg
+            W260Q tp = YS__TARGET__get_pos(t);  // vec4_from_arg
             int c = 0;
             while ((c = func_0016bba8(o, 2, c)) != 0) {
                 YS__COLLISION__set(&r, o, c);
@@ -1098,13 +1098,13 @@ struct Res2040 { u8 pad[0x18]; u32 flag : 1; bool isFlag() { return flag; } };
 struct Ent2040 { void** vt; };
 struct Ctx2040 { u8 pad[8]; void* f8; };
 typedef void (*EntFn2040)(Ent2040*, Res2040*);
-s32 func_0018d940(Ctx2040*, Ent2040*) asm("func_0018d940");
+s32 YS__ATTACK__is_strike(Ctx2040*, Ent2040*) asm("YS__ATTACK__is_strike");
 Info2040* func_00112f88(Ent2040**) asm("func_00112f88");
 void YS__COLLISION__set(Q2040*, Ent2040*, Info2040*) asm("YS__COLLISION__set");
 f32 func_0018a970(Q2040*, V2040) asm("func_0018a970");
 Res2040* YS__ATTACK__strike(Ctx2040*, Ent2040*, u16, u8) asm("YS__ATTACK__strike");
-void func_0018ca10(Res2040*) asm("func_0018ca10");
-void* func_0016ac80(void*, s32, V2040*, s32, s32) asm("func_0016ac80");
+void YS__DAMAGE__Free(Res2040*) asm("YS__DAMAGE__Free");
+void* YS__OBJ__start_effect_at(void*, s32, V2040*, s32, s32) asm("YS__OBJ__start_effect_at");
 V2040* func_001dc648(void*) asm("func_001dc648");
 V2040 YS__MATH__VectorToAngle(const V2040&) asm("YS__MATH__VectorToAngle");
 void YS__HITMARK__Add(void*) asm("YS__HITMARK__Add");
@@ -1118,7 +1118,7 @@ s32 func_001130b0(V2040* pos, Ent2040** pe, Ctx2040* ctx, s32 id) {
     s32 r = 0;
     Res2040* res = 0;
     Ent2040* e = *pe;
-    if (func_0018d940(ctx, e) != 0) {
+    if (YS__ATTACK__is_strike(ctx, e) != 0) {
         Info2040* info = func_00112f88(pe);
         if (info != 0) {
             Q2040 q;
@@ -1139,7 +1139,7 @@ s32 func_001130b0(V2040* pos, Ent2040** pe, Ctx2040* ctx, s32 id) {
                 r = 1;
                 ((EntFn2040)e->vt[25])(e, res);
                 if (id >= 0 && ctx->f8 != 0) {
-                    void* v = func_0016ac80(ctx->f8, id, pp, 1, 10000);
+                    void* v = YS__OBJ__start_effect_at(ctx->f8, id, pp, 1, 10000);
                     if (v != 0) {
                         *func_001dc648(v) = YS__MATH__VectorToAngle(dir);
                         YS__HITMARK__Add(v);
@@ -1148,7 +1148,7 @@ s32 func_001130b0(V2040* pos, Ent2040** pe, Ctx2040* ctx, s32 id) {
             }
         }
     }
-    if (res) func_0018ca10(res);
+    if (res) YS__DAMAGE__Free(res);
     return r;
 }
 }  // namespace n001130b0

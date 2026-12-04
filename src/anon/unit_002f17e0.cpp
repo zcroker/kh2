@@ -6,9 +6,9 @@
 extern "C" {
 u32 func_00170518(const char*, u32, u32);
 u32 func_001708f8(const char*, s32);
-u8* func_00168b38(u32, u32, u32);
+u8* bar_find_nth(u32, u32, u32);
 void func_00170950(u32);
-u32 func_0016ac38(u32, u32, u32, u32, u32);
+u32 YS__OBJ__start_pax(u32, u32, u32, u32, u32);
 void func_001dc920(u32);
 void func_001dc840(u32);
 void func_001dc978(u32);
@@ -29,7 +29,7 @@ u32 func_002f17e0(void) {
 void func_002f1808(void) {
     u32 v = func_001708f8(D_00363c20, -1);
     D_01e2c0d0 = v;
-    D_00363c24 = *(u32*)(func_00168b38(v, 2, 0) + 8);
+    D_00363c24 = *(u32*)(bar_find_nth(v, 2, 0) + 8);
 }
 
 void func_002f1850(void) {
@@ -44,18 +44,18 @@ u32 func_002f1888(void) {
 }
 
 u32 func_002f1898(void) {
-    return *(u32*)(func_00168b38(D_01e2c0d0, 25, 0) + 8);
+    return *(u32*)(bar_find_nth(D_01e2c0d0, 25, 0) + 8);
 }
 
 u32 func_002f18c8(u8* a0) {
-    u8* e = func_00168b38(D_01e2c0d0, 24, a0[3]);
+    u8* e = bar_find_nth(D_01e2c0d0, 24, a0[3]);
     u32 r = 0;
     if (e) r = *(u32*)(e + 8);
     return r;
 }
 
 void func_002f1900(u32* slot, u32 a1, u32 a2) {
-    if (*slot == 0) *slot = func_0016ac38(a2, a1, 1, 0, 0);
+    if (*slot == 0) *slot = YS__OBJ__start_pax(a2, a1, 1, 0, 0);
 }
 
 void func_002f1990(u32* slot);

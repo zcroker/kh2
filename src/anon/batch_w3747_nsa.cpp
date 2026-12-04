@@ -60,7 +60,7 @@ void func_00107330(void*, f32, f32, f32);
 void func_00107340(void*, f32, f32, f32);
 void func_00107350(void*, f32, f32, f32);
 void func_00107360(void*, f32);
-void func_00107118(void*);
+void kn__Camera__calcViewMatrix(void*);
 s32 func_0013a1d8();
 void* func_001063c0(s32, s32);
 void YS__OBJDATA__clear(void*);

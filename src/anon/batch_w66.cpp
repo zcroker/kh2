@@ -43,7 +43,7 @@ static inline Vq vscale(const Vq& a, f32 s) {
 extern "C" {
 
 // ---- 00105c68
-void func_00167ea8(u32);
+void pad_lock_all(u32);
 void func_0014c9d8(s32);
 void func_0014df88(void);
 void func_0014e0d8(void);
@@ -83,7 +83,7 @@ struct T143 { u8 pad[12]; E143* f12; u8 pad2[4]; u32* f20; };
 extern T143* D_00348814;
 void func_00141980(T143*, u8*);
 u32 dk__OctCollFile__selectDownAllPolygon(T143*, u32);
-u32 func_00142688(T143*, u32*, u32, u32);
+u32 dk__OctCollFile__getOnPolygon(T143*, u32*, u32, u32);
 u32 dk__Octree__getSkeltonType(u32 a);  // 0x001435a0: definition moved into src/anon/unit_00142c90.cpp
 // ---- 00159b40
 void dk__ObjCamera__cancelSubjective(f32);
@@ -96,7 +96,7 @@ extern u8 D_0034aa10;
 // 00159b40: moved to src/harata/libdk/talkcamera.cpp
 // ---- 00178100
 extern s32 D_0034ece8;
-u32 func_00194898(void);
+u32 YS__AREAINFO__IsIndoor(void);
 void func_00140d38(u32, s32);
 void func_001586b8(void);
 void func_00159700(void);
@@ -107,7 +107,7 @@ u8* func_00187b30(u32);
 struct S187 { u32 f0; s16 lo; s16 hi; s16 d; u16 v[11]; };
 // Finds (or allocates) a record and fills it.
 // 00187a18: moved to src/anon/unit_00185d10.cpp
-void func_00187a18(u32 a, u32 b, s32 c, s32 d, u32* src);
+void YS__ACT__TABLE__add(u32 a, u32 b, s32 c, s32 d, u32* src);
 
 // ---- 00314930: packs an unpacked float (class/sign/exp/fraction) into an f32.
 struct Fpn { u32 cls; s32 sign; s32 exp; u32 frac; };
@@ -120,15 +120,15 @@ f32 func_00314930(Fpn* s);  // 0x00314930: definition moved into src/libgcc/_pac
 // ---- 0018bd50
 // Builds a descriptor for (a, b) and for the global object, then compares them.
 struct S18b { u8 pad[12]; u32 f12; u8 pad2[16]; S18b() { f12 = 0; } };
-u32 func_0016bc20(u32, u32, s32);
+u32 YS__OBJ__search_collision(u32, u32, s32);
 void YS__COLLISION__set(S18b*, u32, u32);
 s32 func_0018a550(S18b*, S18b*);  // state_dispatch_0_1_3
 extern u32 D_0034e948;
 s32 func_0018bd50(u32 a, u32 b);  // 0x0018bd50: definition moved into src/yasui/libys/npc.cpp
 
 // ---- 00192a80
-s32 func_00192440(u8*, s32);  // is_byte_lt25
-u8* func_00192388(u8*);  // skip_control_codes
+s32 YS__MESSAGE__is_control_code(u8*, s32);  // is_byte_lt25
+u8* YS__MESSAGE__each(u8*);  // skip_control_codes
 // 00192a80: moved to src/yasui/libys/message.cpp
 // ---- 00196908
 struct E196 { u32 f0; u8* f4; };
@@ -171,7 +171,7 @@ void func_002bc188(s32, u32);
 void func_001bf930(u32, u8* p);  // 0x001bf930: definition moved into src/anon/unit_001bc568.cpp
 // ---- 001c38c0
 extern f32 D_00349e10;
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
 void YS__ACTION_AIRSLIDE__control(u32, u8* p);  // 0x001c38c0: definition moved into src/anon/unit_001c2b58.cpp
 // ---- 001c5e88
@@ -293,7 +293,7 @@ static inline s32 ok2(u8* v) { return *v < 2; }
 static inline s32 bad2(u8* v) { return ok2(v) ^ 1; }
 s32 Tz__JmMiniGame__isEnable(s32 a);  // 0x002a8870: definition moved into src/anon/unit_002a8748.cpp
 // ---- 002d56a0
-u8* func_0016bc20p(u32, s32, s32) asm("func_0016bc20");
+u8* func_0016bc20p(u32, s32, s32) asm("YS__OBJ__search_collision");
 Vq* func_0016c028v(u32) asm("YS__OBJ__get_pos");
 s32 func_002d56a0(u8* p);  // 0x002d56a0: definition moved into src/anon/unit_002d4548.cpp
 // ---- 002e7e58

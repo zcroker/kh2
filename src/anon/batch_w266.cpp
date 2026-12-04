@@ -57,7 +57,7 @@ void func_0022d068(u32*);
 s32 sa__EVENT__checkStart(s32);
 s32 sa__EVENT__getEventPriority(void);  // limit_15000_or_25000
 s32 sa__EVENT__isJumpMode(s32);  // flag_query_by_index
-void func_0015c880(f32);
+void dk__MapColor__setFogFar(f32);
 u8* func_00102c18(s32, s32, void*);
 u32 func_001050c8(void);
 f32* func_001063c0(s32, u32);

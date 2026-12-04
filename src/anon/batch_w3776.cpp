@@ -14,13 +14,13 @@ struct Map149448 {
 };
 s32 m149448_Alloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 void func_001491d8(Map149448*);
-s32 func_00168aa0(s32, s32);
+s32 bar_count_type(s32, s32);
 void func_00168ad8(s32, s32*, s32, u32);
-Ent149448* func_00168b38(s32, s32, s32);
-Ent149448* func_00168b88(s32, s32, u32, s32);
+Ent149448* bar_find_nth(s32, s32, s32);
+Ent149448* bar_find_named(s32, s32, u32, s32);
 }
 static inline u32 Tag149448(const char* s) { return s[0] | s[1] << 8 | s[2] << 16 | s[3] << 24; }
-static inline Ent149448* GetEnt149448(s32 bar, s32 t, const char* s, s32 i) { return func_00168b88(bar, t, Tag149448(s), i); }
+static inline Ent149448* GetEnt149448(s32 bar, s32 t, const char* s, s32 i) { return bar_find_named(bar, t, Tag149448(s), i); }
 // Map resource setup: allocates the map BAR, then reads the MAP/SK0/SK1/BOB entries and the
 // remaining typed entries and texture list into the map record.
 extern "C" {

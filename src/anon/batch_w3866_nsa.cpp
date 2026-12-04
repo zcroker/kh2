@@ -65,10 +65,10 @@ extern "C" {
 struct Key1dee88 { u16 id; u16 flags; f32 pos[3]; f32 rot[3]; f32 scale[3]; };
 struct Src1dee88 { u8 pad[16]; u32 flags; u8 pad2[8]; f32 pos[3]; f32 rot[3]; f32 scale[3]; };
 struct O1dee88 { W1dee88Mtx world; void* h; Src1dee88* src; u32 pad; f32 frame; u8 pad2[8]; Key1dee88* key; u32 flags; };
-void func_0011b6a8(W1dee88Mtx*);
+void fmatrix_set_identity(W1dee88Mtx*);
 void func_0011b7b0(W1dee88Mtx*, W1dee88Vec*);
 W1dee88Vec* func_001dc5f8(void*);
-void func_0011bac8(W1dee88Mtx*, W1dee88Vec*);
+void fmatrix_to_euler_nearest(W1dee88Mtx*, W1dee88Vec*);
 W1dee88Vec* func_001dc648(void*);
 f32 func_0017ce10(f32);
 W1dee88Vec* func_001dc620(void*);

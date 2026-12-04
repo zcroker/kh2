@@ -37,7 +37,7 @@ void func_0013dfb8(u32 a0) {
 namespace n0013e028 {
 void GetActiveXY(u8*, s32*, s32*) asm("_ZN2YI8SEQUENCE11GetActiveXYEPiS1_");
 void getPos(u8*, s32*, s32*) asm("_ZN2dk6Sprite6getPosERiS1_");
-void getOfs(u8*, s16*, s16*) asm("func_0014b258");
+void getOfs(u8*, s16*, s16*) asm("dk__RectParamBase__getXY");
 void setXY(u8*, s16, s16) asm("_ZN2dk13RectParamBase5setXYEss");
 void draw(u8*) asm("func_0013eeb8");
 void func_0013e028(u8* o) asm("func_0013e028");
@@ -70,8 +70,8 @@ void func_0014b208(u8*, s32, s32) asm("func_0014b208");
 void func_0013ede0(u8*, s32, s32) asm("func_0013ede0");
 void func_0014b5e0(u8*, u32) asm("func_0014b5e0");
 void func_0014b618(u8*, u32) asm("func_0014b618");
-void func_0013e0f8(u8* o, u32 a1, u32 a2, u32 a3) asm("func_0013e0f8");
-void func_0013e0f8(u8* o, u32 a1, u32 a2, u32 a3) {
+void dk__CIRCLE_MASK__create(u8* o, u32 a1, u32 a2, u32 a3) asm("dk__CIRCLE_MASK__create");
+void dk__CIRCLE_MASK__create(u8* o, u32 a1, u32 a2, u32 a3) {
     func_001391c8(o, a1, a3);
     *(u32*)(o + 580) = a2;
     u8* s = o + 32;
@@ -91,10 +91,10 @@ void func_0013e0f8(u8* o, u32 a1, u32 a2, u32 a3) {
 namespace n0013e1c8 {
 void GetActiveXY(u8*, s32*, s32*) asm("_ZN2YI8SEQUENCE11GetActiveXYEPiS1_");
 void getPos(u8*, s32*, s32*) asm("_ZN2dk6Sprite6getPosERiS1_");
-void getOfs(u8*, u16*, u16*) asm("func_0014b258");
+void getOfs(u8*, u16*, u16*) asm("dk__RectParamBase__getXY");
 void setXY(u8*, s16, s16) asm("_ZN2dk13RectParamBase5setXYEss");
 void draw(u8*) asm("func_0013eeb8");
-void draw2(u8*) asm("func_0014b698");
+void draw2(u8*) asm("dk__Rect__drawPacket");
 void func_0013e1c8(u8* o) asm("func_0013e1c8");
 void func_0013e1c8(u8* o) {
     u16 x, y;
@@ -120,14 +120,14 @@ namespace n0013e2d8 {
 u32 func_0013a7e8(u32) asm("func_0013a7e8");
 void dk__Sprite__create(u8*, u32, u32, u32, u32, u32) asm("dk__Sprite__create");
 void func_00139598(u8*) asm("func_00139598");
-void func_00139708(u8*) asm("func_00139708");
+void dk__Obj2D__setLocalPause(u8*) asm("dk__Obj2D__setLocalPause");
 void dk__LockOn__start(u8* p, u32 a, u32 b) asm("dk__LockOn__start");
 void dk__LockOn__start(u8* p, u32 a, u32 b) {
     *(u32*)(p + 436) = a;
     dk__Sprite__create(p, 4000, func_0013a7e8(0), b, a, 17);
     dk__Sprite__create(p + 448, 4000, func_0013a7e8(0), b, 20, 17);
     func_00139598(p + 448);
-    func_00139708(p + 448);
+    dk__Obj2D__setLocalPause(p + 448);
 }
 }  // namespace n0013e2d8
 
@@ -155,12 +155,12 @@ struct Vq {
         return *this;
     }
 } __attribute__((aligned(16)));
-void func_001391a8(void*, Vq) asm("func_001391a8");
+void dk__Sprite3D__setPos(void*, Vq) asm("dk__Sprite3D__setPos");
 s32 func_00139d78(void*) asm("func_00139d78");
 void dk__LockOn__setPos(u8* o, Vq* v) asm("dk__LockOn__setPos");
 void dk__LockOn__setPos(u8* o, Vq* v) {
-    func_001391a8(o, *v);
-    if (func_00139d78(o + 448)) func_001391a8(o + 448, *v);
+    dk__Sprite3D__setPos(o, *v);
+    if (func_00139d78(o + 448)) dk__Sprite3D__setPos(o + 448, *v);
 }
 }  // namespace n0013e3b0
 
@@ -217,10 +217,10 @@ void func_0013e520(u32 a0, u32 a1) {
 
     if (s1 == 1) {
         func_001395a8(s0);
-        func_00139718(s0);
+        dk__Obj2D__resetLocalPause(s0);
     } else {
         func_00139598(s0);
-        func_00139708(s0);
+        dk__Obj2D__setLocalPause(s0);
     }
 }
 }  // namespace n0013e520
@@ -330,8 +330,8 @@ void dk__LockOn__init(void) {
 
 // ---- 0013e808 from src/anon/auto80_199_queue.cpp
 namespace n0013e808 {
-void func_0013e808(void) asm("_Z13func_0013e808v");
-void func_0013e808(void) {
+void dk__LockOn__exit(void) asm("_Z16dk__LockOn__exitv");
+void dk__LockOn__exit(void) {
     u32 p = D_003486a0;
     if (p != 0) {
         ((void (*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
@@ -363,8 +363,8 @@ void LockOn::show() { Obj2D_showGroup(0x11); }
 // ---- 0013e8a8 from src/anon/tiny.cpp
 namespace n0013e8a8 {
 void func_001398d0(s32) asm("_Z13func_001398d0i");
-void func_0013e8a8(BD_VALUE* bd) asm("_Z13func_0013e8a8P8BD_VALUE");
-void func_0013e8a8(BD_VALUE* bd) { func_001398d0(17); }
+void dk__LockOn__hide(BD_VALUE* bd) asm("_Z16dk__LockOn__hideP8BD_VALUE");
+void dk__LockOn__hide(BD_VALUE* bd) { func_001398d0(17); }
 }  // namespace n0013e8a8
 
 // ---- 0013e8c0 from src/anon/tiny_auto80_solver.cpp
@@ -448,8 +448,8 @@ void dk__Ft4Base__createPacket(W1820Gs* p)
 namespace n0013ea50 {
 union FI { f32 f; s32 i; s16 h; };
 void sceVu0ApplyMatrix(FI*) asm("sceVu0ApplyMatrix");
-void func_0013ea50(u8* p, u32, FI* v, s32* ox, s32* oy) asm("func_0013ea50");
-void func_0013ea50(u8* p, u32, FI* v, s32* ox, s32* oy)
+void dk__Ft4Base__calcRot(u8* p, u32, FI* v, s32* ox, s32* oy) asm("dk__Ft4Base__calcRot");
+void dk__Ft4Base__calcRot(u8* p, u32, FI* v, s32* ox, s32* oy)
 {
     sceVu0ApplyMatrix(v);
     *ox = (s32)(v[0].f * 16.0f);
@@ -491,9 +491,9 @@ struct W1624Ft4 {
     s32 cy;
 };
 #define W1624_GS_XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
-void func_0011b6a8(W1624Mat*) asm("func_0011b6a8");
+void fmatrix_set_identity(W1624Mat*) asm("fmatrix_set_identity");
 void sceVu0RotMatrixZ(f32, W1624Mat*, W1624Mat*) asm("sceVu0RotMatrixZ");
-void func_0013ea50(W1624Ft4*, W1624Mat*, W1624Vec, s32*, s32*) asm("func_0013ea50");
+void dk__Ft4Base__calcRot(W1624Ft4*, W1624Mat*, W1624Vec, s32*, s32*) asm("dk__Ft4Base__calcRot");
 void dk__Ft4Base__calcXYZ(W1624Ft4* p) asm("dk__Ft4Base__calcXYZ");
 void dk__Ft4Base__calcXYZ(W1624Ft4* p)
 {
@@ -505,23 +505,23 @@ void dk__Ft4Base__calcXYZ(W1624Ft4* p)
     W1624Vec v;
     W1624Mat mc;
     s32 x, y;
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     sceVu0RotMatrixZ(p->rot, &m, &m);
     v.x = left; v.y = top;
     mc = m;
-    func_0013ea50(p, &mc, v, &x, &y);
+    dk__Ft4Base__calcRot(p, &mc, v, &x, &y);
     p->xyz0 = W1624_GS_XYZ(x, y, p->z);
     v.x = right; v.y = top;
     mc = m;
-    func_0013ea50(p, &mc, v, &x, &y);
+    dk__Ft4Base__calcRot(p, &mc, v, &x, &y);
     p->xyz1 = W1624_GS_XYZ(x, y, p->z);
     v.x = left; v.y = bottom;
     mc = m;
-    func_0013ea50(p, &mc, v, &x, &y);
+    dk__Ft4Base__calcRot(p, &mc, v, &x, &y);
     p->xyz2 = W1624_GS_XYZ(x, y, p->z);
     v.x = right; v.y = bottom;
     mc = m;
-    func_0013ea50(p, &mc, v, &x, &y);
+    dk__Ft4Base__calcRot(p, &mc, v, &x, &y);
     p->xyz3 = W1624_GS_XYZ(x, y, p->z);
 }
 }  // namespace n0013eb00
@@ -544,8 +544,8 @@ void Ft4Base::setRot(f32 v) { *(f32*)((u32)this + 272) = v; }
 
 // ---- 0013edd8 from src/anon/misc_1.cpp
 namespace n0013edd8 {
-f32 func_0013edd8(void* self) asm("_Z13func_0013edd8Pv");
-f32 func_0013edd8(void* self) { return (f32)(*(f32*)((char*)self + 272)); }
+f32 dk__Ft4Base__getRot(void* self) asm("_Z19dk__Ft4Base__getRotPv");
+f32 dk__Ft4Base__getRot(void* self) { return (f32)(*(f32*)((char*)self + 272)); }
 }  // namespace n0013edd8
 
 // ---- 0013ede0 from src/harata/libdk/ft4.cpp
@@ -587,8 +587,8 @@ void Ft4Base::setGsTex0(u64 v) { reinterpret_cast<Ft4BaseLayout*>(this)->gs_tex0
 
 // ---- 0013ee30 from src/anon/misc_1.cpp
 namespace n0013ee30 {
-void func_0013ee30(void* self, s64 v) asm("_Z13func_0013ee30Pvx");
-void func_0013ee30(void* self, s64 v) { *(s64*)((char*)self + 112) = v; }
+void dk__Ft4Base__setGsTex1(void* self, s64 v) asm("_Z22dk__Ft4Base__setGsTex1Pvx");
+void dk__Ft4Base__setGsTex1(void* self, s64 v) { *(s64*)((char*)self + 112) = v; }
 }  // namespace n0013ee30
 
 // ---- 0013ee38 from src/harata/libdk/ft4.cpp

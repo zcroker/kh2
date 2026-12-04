@@ -90,7 +90,7 @@ struct Obj142 {
 };
 f32 fabsf(f32);  // fabsf
 void func_00141c18(void*, s32, s32, s32, s32);
-s32 func_00141ff0(void*, Seg142*, QV142*, s16*, s32);
+s32 dk__OctCollFile__intersectLine(void*, Seg142*, QV142*, s16*, s32);
 void func_001419f8(void*, u16, Obj142*, QV142);
 
 s32 func_001424c0(void* self, Obj142* o);  // 0x001424c0: definition moved into src/anon/unit_00141458.cpp

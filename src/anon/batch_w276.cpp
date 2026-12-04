@@ -56,9 +56,9 @@ struct O2 { u8 pad[64]; QM m64; u8 pad2[320 - 128]; QV v320; u8 pad3[496 - 336];
 extern "C" {
 s32 func_001c0cd8(O2*);
 s32 func_0019c400(O2*);
-void func_001835a0(O2*, f32);
-void func_0011b6a8(QM*);
-void func_0017ff68(QV*, QV*);
+void YS__OBJ__add_rot(O2*, f32);
+void fmatrix_set_identity(QM*);
+void YS__MOTION__get_trans(QV*, QV*);
 f32 func_0017ce10(f32);
 void func_0011b720(QM*, f32);
 // 001835f8: moved to src/anon/unit_00183088.cpp
@@ -78,7 +78,7 @@ static inline void invortho(QM* m) {
 }
 struct Cam { u8 pad[16]; QM m; QV eye; QV at; QV up; f32 roll; };
 extern "C" {
-void func_0011b6a8(QM*);
+void fmatrix_set_identity(QM*);
 void func_0011b768(QM*, f32);
 // 00107118: moved to src/naka/libkn/camera.cpp
 }

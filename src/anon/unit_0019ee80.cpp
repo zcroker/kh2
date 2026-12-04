@@ -36,12 +36,12 @@ void func_0019ee80(s32 a, u32 b) {
 
 // ---- 0019eeb8 from src/anon/batch_w36.cpp
 namespace n0019eeb8 {
-s32 func_00194878(u32, s32) asm("func_00194878");
+s32 YS__AREAINFO__IsKnown(u32, s32) asm("YS__AREAINFO__IsKnown");
 extern u32 D_0032de28[][2] asm("D_0032de28");
 static inline s32 bit_test(const u32* bits, u32 n) { return (bits[n >> 5] & (1 << (n & 31))) != 0; }
 s32 func_0019eeb8(s32 a, u32 b) asm("func_0019eeb8");
 s32 func_0019eeb8(s32 a, u32 b) {
-    if (func_00194878(b, a)) return 1;
+    if (YS__AREAINFO__IsKnown(b, a)) return 1;
     return bit_test(D_0032de28[a], b);
 }
 }  // namespace n0019eeb8
@@ -158,7 +158,7 @@ void YS__MAGIC__Reset(void) asm("YS__MAGIC__Reset");
 void func_002533e0(s32, const void*) asm("func_002533e0");
 void AREA__MapJump(Sel*, u32, s32, s32, s32) asm("AREA__MapJump");
 void YS__RECOV__Exec(s32) asm("YS__RECOV__Exec");
-void func_00149fe0(s32, u32) asm("func_00149fe0");
+void dk__Field__WorldMapStart(s32, u32) asm("dk__Field__WorldMapStart");
 void func_0014a138(s32) asm("func_0014a138");
 void Tz__CampMenu__Start(s32, s32) asm("Tz__CampMenu__Start");
 extern s8 D_01c62fa0 asm("D_01c62fa0");
@@ -193,7 +193,7 @@ void func_0019f070(Cmd* o, u32 a1) {
                 o->b4 = D_01c62f98;
                 D_01c62f98 = -1;
             }
-            func_00149fe0(o->b4, 0);
+            dk__Field__WorldMapStart(o->b4, 0);
         }
         break;
     case 6:
@@ -514,7 +514,7 @@ extern Pair32 D_0032bae0 asm("D_0032bae0");
 extern void* D_01c62fb0 asm("D_01c62fb0");
 s8* func_00105ee8(s32) asm("func_00105ee8");
 struct Res168 { u32 x0; u32 x4; u32* x8; };
-Res168* func_00168b88(void*, s32, s32, s32) asm("func_00168b88");
+Res168* bar_find_named(void*, s32, s32, s32) asm("bar_find_named");
 u32* func_0019f7d0(s32 idx, s32 id) asm("func_0019f7d0");
 u32* func_0019f7d0(s32 idx, s32 id)
 {
@@ -523,7 +523,7 @@ u32* func_0019f7d0(s32 idx, s32 id)
     void* h = D_01c62fb0;
     if (id < 0) id = a;
     s8* p = func_00105ee8(id);
-    Res168* r = func_00168b88(h, 2, p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24), 0);
+    Res168* r = bar_find_named(h, 2, p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24), 0);
     if (r) {
         u32* t = r->x8;
         if (t) return t + idx;

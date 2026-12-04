@@ -61,5 +61,5 @@ struct W1631Disp {
 };
 extern "C" {
 
-void func_00152bd8(W1631Disp* self);  // 0x00152bd8: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__LEVELUP_INFO__update(W1631Disp* self);  // 0x00152bd8: definition moved into src/anon/unit_0014ecb8.cpp
 }

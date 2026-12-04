@@ -44,7 +44,7 @@ static inline f32 normalize16b(QV16b* v) {
     return len;
 }
 extern "C" {
-u8* func_00106a60(s32);
+u8* kn__getCamera(s32);
 Obj16b* YS__OBJ__Each(Obj16b*);
 s32 func_0016a020(Obj16b*);
 QV16b* YS__OBJ__get_pos(Obj16b*);

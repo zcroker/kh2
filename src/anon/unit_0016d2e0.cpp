@@ -50,8 +50,8 @@ extern s8 D_004f62b0 asm("D_004f62b0");
 extern Vec4 D_004f62c0 asm("D_004f62c0");
 void func_002fd188(void (*)(void)) asm("atexit");
 void func_0016e878(void) asm("func_0016e878");
-void func_0016d340(Vec4** p) asm("func_0016d340");
-void func_0016d340(Vec4** p) {
+void trap_vector_add(Vec4** p) asm("trap_vector_add");
+void trap_vector_add(Vec4** p) {
     Vec4* a = p[0];
     Vec4* b = p[1];
     if (!D_004f62b0) {
@@ -80,8 +80,8 @@ extern s8 D_004f62d0 asm("D_004f62d0");
 extern Vec4 D_004f62e0 asm("D_004f62e0");
 void func_002fd188(void (*)(void)) asm("atexit");
 void func_0016e880(void) asm("func_0016e880");
-void func_0016d3c8(Vec4** p) asm("func_0016d3c8");
-void func_0016d3c8(Vec4** p) {
+void trap_vector_sub(Vec4** p) asm("trap_vector_sub");
+void trap_vector_sub(Vec4** p) {
     Vec4* a = p[0];
     Vec4* b = p[1];
     if (!D_004f62d0) {
@@ -112,8 +112,8 @@ extern s8 D_004f62f0 asm("D_004f62f0");
 extern Vec4 D_004f6300 asm("D_004f6300");
 void func_0016e888(void) asm("func_0016e888");
 void func_002fd188(void*) asm("atexit");
-void func_0016d450(Scaled* o) asm("func_0016d450");
-void func_0016d450(Scaled* o) {
+void trap_vector_mul_scalar(Scaled* o) asm("trap_vector_mul_scalar");
+void trap_vector_mul_scalar(Scaled* o) {
     Vec4* v = o->v;
     if (!D_004f62f0) {
         D_004f62f0 = 1;
@@ -149,8 +149,8 @@ static inline W1769Vec w1769_div(const W1769Vec* v, f32 s) {
         : : "r"(&r), "r"(v), "f"(s) : "$8", "memory");
     return r;
 }
-void func_0016d4d0(W1769Obj* o) asm("func_0016d4d0");
-void func_0016d4d0(W1769Obj* o) {
+void trap_vector_div_scalar(W1769Obj* o) asm("trap_vector_div_scalar");
+void trap_vector_div_scalar(W1769Obj* o) {
     W1769Vec* v = o->v;
     if (!D_004f6310) {
         D_004f6310 = 1;
@@ -202,8 +202,8 @@ extern Vq D_004f6340 asm("D_004f6340");
 void func_0016e898(void) asm("func_0016e898");
 void func_002fd188(void (*)(void)) asm("atexit");
 Vq YS__MATH__VectorRotY(u32, f32) asm("YS__MATH__VectorRotY");
-void func_0016d5d0(u32* p) asm("func_0016d5d0");
-void func_0016d5d0(u32* p) {
+void trap_vector_rot_y(u32* p) asm("trap_vector_rot_y");
+void trap_vector_rot_y(u32* p) {
     if (!D_004f6330) {
         D_004f6330 = 1;
         func_002fd188(func_0016e898);  // pool_alloc_block
@@ -217,11 +217,11 @@ void func_0016d5d0(u32* p) {
 namespace n0016d640 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 extern Q16 D_004f62a0 asm("D_004f62a0");
-void func_0017d5e8(Q16*, u32, float) asm("func_0017d5e8");
+void YS__MATH__VectorRotX(Q16*, u32, float) asm("YS__MATH__VectorRotX");
 void func_0016d640(u32* p) asm("func_0016d640");
 void func_0016d640(u32* p) {
     Q16 tmp;
-    func_0017d5e8(&tmp, p[0], *(float*)&p[1]);
+    YS__MATH__VectorRotX(&tmp, p[0], *(float*)&p[1]);
     if (&tmp != &D_004f62a0)
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&D_004f62a0), "r"(&tmp) : "$8", "memory");
     p[0] = (u32)&D_004f62a0;
@@ -295,8 +295,8 @@ static inline void VAdd(V4* d, V4* a, V4* b)
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 struct Mv { V4* pos; V4* dir; f32 speed; };
-void func_0016d760(Mv* m) asm("func_0016d760");
-void func_0016d760(Mv* m)
+void trap_vector_advance(Mv* m) asm("trap_vector_advance");
+void trap_vector_advance(Mv* m)
 {
     V4* pos = m->pos;
     V4 n;
@@ -368,8 +368,8 @@ static inline QWord Cross(const QWord& a, const QWord& b)
 }
 struct VPair { QWord* a; QWord* b; };
 extern QWord D_004f62a0 asm("D_004f62a0");
-void func_0016d888(VPair* p) asm("func_0016d888");
-void func_0016d888(VPair* p) {
+void trap_vector_cross(VPair* p) asm("trap_vector_cross");
+void trap_vector_cross(VPair* p) {
     D_004f62a0 = Cross(*p->a, *p->b);
     p->a = &D_004f62a0;
 }
@@ -382,12 +382,12 @@ struct V16 { u128 q; };
 static inline void vcopy(void* d, void* s) {
     if (d != s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
-void func_0017d698(V16*, u32, u32, f32) asm("func_0017d698");
+void YS__MATH__VectorRot(V16*, u32, u32, f32) asm("YS__MATH__VectorRot");
 extern V16 D_004f62a0 asm("D_004f62a0");
 void func_0016d8d0(u32* p) asm("func_0016d8d0");
 void func_0016d8d0(u32* p) {
     V16 tmp;
-    func_0017d698(&tmp, p[0], p[1], *(f32*)(p + 2));
+    YS__MATH__VectorRot(&tmp, p[0], p[1], *(f32*)(p + 2));
     vcopy(&D_004f62a0, &tmp);
     *(V16**)p = &D_004f62a0;
 }
@@ -397,8 +397,8 @@ void func_0016d8d0(u32* p) {
 namespace n0016d920 {
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 f32 YS__MATH__VectorAngle(Vec4*, Vec4*) asm("YS__MATH__VectorAngle");
-void func_0016d920(Vec4** p) asm("func_0016d920");
-void func_0016d920(Vec4** p) {
+void trap_vector_angle(Vec4** p) asm("trap_vector_angle");
+void trap_vector_angle(Vec4** p) {
     Vec4 b;
     Vec4 a;
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&b), "r"(p[1]) : "$8", "memory");
@@ -422,11 +422,11 @@ static inline void W2437_scaleM(W2437M4* m, W2437V4* s) {
     asm volatile(".set noreorder\n\tlqc2 $vf4, 0(%1)\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 16(%0)\n\tlqc2 $vf3, 32(%0)\n\tvmulx.wxyz $vf1, $vf1, $vf4x\n\tvmuly.wxyz $vf2, $vf2, $vf4y\n\tvmulz.wxyz $vf3, $vf3, $vf4z\n\tsqc2 $vf1, 0(%0)\n\tsqc2 $vf2, 16(%0)\n\tsqc2 $vf3, 32(%0)\n\t.set reorder" : : "r"(m), "r"(s) : "memory");
 }
 struct W2437Obj { W2437V4* pos; f32 scale; };
-void func_0011b6a8(W2437M4*) asm("func_0011b6a8");
+void fmatrix_set_identity(W2437M4*) asm("fmatrix_set_identity");
 void func_0016d968(W2437Obj* o) asm("func_0016d968");
 void func_0016d968(W2437Obj* o) {
     W2437M4 m;
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     W2437V4 s;
     s.w = 0.0f;
     s.x = o->scale;
@@ -458,8 +458,8 @@ static inline f32 VDot(V4* a, V4* b)
     return r;
 }
 struct DotArg { V4* a; V4* b; };
-void func_0016da20(DotArg* p) asm("func_0016da20");
-void func_0016da20(DotArg* p)
+void trap_vector_dot_normalized(DotArg* p) asm("trap_vector_dot_normalized");
+void trap_vector_dot_normalized(DotArg* p)
 {
     V4 n1, n2;
     VCp(&n1, p->a);
@@ -474,8 +474,8 @@ void func_0016da20(DotArg* p)
 namespace n0016dad8 {
 void YS__MATH__VectorToAngle(void*, u32) asm("YS__MATH__VectorToAngle");
 extern u8 D_004f62a0[] asm("D_004f62a0");
-void func_0016dad8(u8* p) asm("func_0016dad8");
-void func_0016dad8(u8* p) {
+void trap_vector_to_angle(u8* p) asm("trap_vector_to_angle");
+void trap_vector_to_angle(u8* p) {
     u8 tmp[16] __attribute__((aligned(16)));
     YS__MATH__VectorToAngle(tmp, *(u32*)p);
     u8* d = D_004f62a0;
@@ -585,8 +585,8 @@ void trap_progress_is_fm_secret_movie(BD_VALUE* bd) {
 // 0016dd28 (from anon/batch_w51.cpp)
 namespace n0016dd28 {
 extern u32 D_0034d8a8 asm("D_0034d8a8");
-void func_0016dd28(u32* p) asm("func_0016dd28");
-void func_0016dd28(u32* p) {
+void trap_random_int(u32* p) asm("trap_random_int");
+void trap_random_int(u32* p) {
     u32 seed = D_0034d8a8 * 0x10dcd;
     u32 n = *p;
     D_0034d8a8 = seed;
@@ -623,9 +623,9 @@ void trap_worldflag_check(BD_VALUE* bd) { bd->i = YS_WORLDFLAG_Check(bd->i); }
 
 // 0016dec0 (from ys/traps.cpp)
 namespace n0016dec0 {
-extern void func_0014ce50(f32) asm("func_0014ce50");
+extern void dk__Vsync__setGameSpeed_2(f32) asm("dk__Vsync__setGameSpeed_2");
 void func_system_set_game_speed(BD_VALUE* bd) asm("_ZN2YS26func_system_set_game_speedEP8BD_VALUE");
-void func_system_set_game_speed(BD_VALUE* bd) { func_0014ce50(bd->f); }
+void func_system_set_game_speed(BD_VALUE* bd) { dk__Vsync__setGameSpeed_2(bd->f); }
 }  // namespace n0016dec0
 
 // 0016ded8 (from ys/traps.cpp)
@@ -926,7 +926,7 @@ extern W1816Vs D_004f6390 asm("D_004f6390");
 void func_0016e8a8(void) asm("func_0016e8a8");
 void func_0016e8b0(void) asm("func_0016e8b0");
 void func_002fd188(void (*)(void)) asm("atexit");
-void func_0011b6a8(W1816Mx*) asm("func_0011b6a8");
+void fmatrix_set_identity(W1816Mx*) asm("fmatrix_set_identity");
 void* func_001dc648(W1816Vs*) asm("_ZN3ryj6EFFECT5angleEv");
 void func_0011b7b0(W1816Mx*, void*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
 void func_0016e3e0(W1816Hd* o) asm("func_0016e3e0");
@@ -941,7 +941,7 @@ void func_0016e3e0(W1816Hd* o) {
         func_002fd188(func_0016e8b0);
     }
     W1816Mx m;
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     func_0011b7b0(&m, func_001dc648(o->v));
     D_004f6390 = W1816MulV(&m, &D_004f6380);
     o->v = &D_004f6390;
@@ -1015,11 +1015,11 @@ void trap_timer_count_down(BD_VALUE* bd) {
 
 // 0016e600 .. 0016e620 (never written before: timer traps)
 namespace g0016e600 {
-void func_0014c970(s32) asm("func_0014c970");
+void dk__Timer__setCountUp(s32) asm("dk__Timer__setCountUp");
 void dk_Timer_start(void) asm("_ZN2dk5Timer5startEv");
 void func_0016e600(BD_VALUE* bd) asm("func_0016e600");
 void func_0016e600(BD_VALUE* bd) {
-    func_0014c970(bd->i);
+    dk__Timer__setCountUp(bd->i);
     dk_Timer_start();
 }
 void func_001a9160(s32) asm("func_001a9160");

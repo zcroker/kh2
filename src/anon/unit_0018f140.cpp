@@ -76,12 +76,12 @@ void func_0018f218(u8* p) {
 
 // ---- 0018f248 from src/anon/batch_w19.cpp
 namespace n0018f248 {
-void func_00186740(u32, u32, u32, u32, f32, f32) asm("func_00186740");
+void YS__BTLOBJ__exec_damage_blow(u32, u32, u32, u32, f32, f32) asm("YS__BTLOBJ__exec_damage_blow");
 struct Args18 { u32* a; u32 b, c, d; f32 e, f; };
-void func_0018f248(Args18* p) asm("func_0018f248");
-void func_0018f248(Args18* p) {
+void YS__trap_enemy_exec_damage_blow(Args18* p) asm("YS__trap_enemy_exec_damage_blow");
+void YS__trap_enemy_exec_damage_blow(Args18* p) {
     u32 b = p->b;
-    func_00186740(p->a[1], b, p->c, p->d, p->e, p->f);
+    YS__BTLOBJ__exec_damage_blow(p->a[1], b, p->c, p->d, p->e, p->f);
 }
 }  // namespace n0018f248
 
@@ -100,8 +100,8 @@ void func_0018f280(BD_VALUE* bd) {
 namespace n0018f2a8 {
 struct Obj18f { u32 pad; s32 id; };
 void func_001863a8(s32, s32, f32) asm("func_001863a8");
-void func_0018f2a8(BD_VALUE* bd) asm("func_0018f2a8");
-void func_0018f2a8(BD_VALUE* bd) {
+void YS__trap_enemy_exec_damage_small(BD_VALUE* bd) asm("YS__trap_enemy_exec_damage_small");
+void YS__trap_enemy_exec_damage_small(BD_VALUE* bd) {
     Obj18f* o = (Obj18f*)bd[0].p;
     s32 i = bd[1].i;
     s32 id = o->id;
@@ -166,12 +166,12 @@ void func_0018f378(BD_VALUE* bd) {
 
 // ---- 0018f380 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n0018f380 {
-u32 func_00185de0(u32, u32, u32, u32) asm("_Z13func_00185de0jjjj");
+u32 YS__ENEMY__GetLastAttacker(u32, u32, u32, u32) asm("_Z26YS__ENEMY__GetLastAttackerjjjj");
 u32 func_0018f380(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0018f380jjjj");
 u32 func_0018f380(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_00185de0(r4, r5, r6, r7);
+    r2 = YS__ENEMY__GetLastAttacker(r4, r5, r6, r7);
     *(u32*)((u32)r16 + (s32)(0)) = r2;
     return r2;
 }
@@ -181,8 +181,8 @@ u32 func_0018f380(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0018f3a8 {
 void* YS__ENEMY__Each(void*) asm("YS__ENEMY__Each");
 s32 YS__BTLOBJ__is_damage_motion(void*) asm("YS__BTLOBJ__is_damage_motion");
-void func_0018f3a8(s32* out) asm("func_0018f3a8");
-void func_0018f3a8(s32* out) {
+void YS__trap_enemy_count_damager(s32* out) asm("YS__trap_enemy_count_damager");
+void YS__trap_enemy_count_damager(s32* out) {
     void* v = 0;
     s32 n = 0;
     while ((v = YS__ENEMY__Each(v)) != 0) {
@@ -425,9 +425,9 @@ void trap_attack_is_hit(BD_VALUE* bd) { bd->i = ((YS::ATTACK*)bd->i)->is_hit(); 
 
 // ---- 0018f7d8 from src/ys/traps.cpp
 namespace n0018f7d8 {
-void func_0018e040(s32) asm("func_0018e040");
+void YS__ATTACK__refresh(s32) asm("YS__ATTACK__refresh");
 void trap_attack_is_hit_bg(BD_VALUE* bd) asm("_ZN2YS21trap_attack_is_hit_bgEP8BD_VALUE");
-void trap_attack_is_hit_bg(BD_VALUE* bd) { func_0018e040(bd->i); }
+void trap_attack_is_hit_bg(BD_VALUE* bd) { YS__ATTACK__refresh(bd->i); }
 }  // namespace n0018f7d8
 
 // ---- 0018f7f0 (gap trap, written)
@@ -463,8 +463,8 @@ u32 func_0018f830(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 0018f858 from src/anon/batch_w20.cpp
 namespace n0018f858 {
 u32 func_001a4550(u32, u32) asm("func_001a4550");
-void func_0018f858(u32* p) asm("func_0018f858");
-void func_0018f858(u32* p) {
+void YS__trap_attack_dup(u32* p) asm("YS__trap_attack_dup");
+void YS__trap_attack_dup(u32* p) {
     p[0] = func_001a4550(p[0], p[1]);
 }
 }  // namespace n0018f858
@@ -480,11 +480,11 @@ void func_0018f888(BD_VALUE* bd) {
 // ---- 0018f8a0 from src/anon/batch_w2.cpp
 namespace n0018f8a0 {
 struct TRAP;
-s32 func_0018e0d8(TRAP*, s32) asm("func_0018e0d8");
+s32 YS__ATTACK__set_team(TRAP*, s32) asm("YS__ATTACK__set_team");
 s32 trap_attack_get_type(BD_VALUE* v) asm("_ZN2YS20trap_attack_get_typeEP8BD_VALUE");
 s32 trap_attack_get_type(BD_VALUE* v) {
     TRAP* t = (TRAP*)v[0].p;
-    return func_0018e0d8(t, v[1].i);
+    return YS__ATTACK__set_team(t, v[1].i);
 }
 }  // namespace n0018f8a0
 
@@ -550,8 +550,8 @@ extern Vq D_01c60d00 asm("D_01c60d00");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 void func_001900c8(void) asm("func_001900c8");
 Vq func_001a4b78(u32) asm("func_001a4b78");
-void func_0018f940(u32* p) asm("func_0018f940");
-void func_0018f940(u32* p) {
+void YS__trap_attack_get_reflect_vector(u32* p) asm("YS__trap_attack_get_reflect_vector");
+void YS__trap_attack_get_reflect_vector(u32* p) {
     if (!D_01c60cf0) {
         D_01c60cf0 = 1;
         func_002fd188(func_001900c8);
@@ -573,8 +573,8 @@ void func_0018f9a8(BD_VALUE* bd) {
 namespace n0018f9b8 {
 struct Arg18f { void* a; u32 b; u32 c; f32 d; f32 e; };
 void YS__ATTACK_MAGIC__set_reaction_command(void*, u32, u32, f32, f32) asm("YS__ATTACK_MAGIC__set_reaction_command");
-void func_0018f9b8(Arg18f* p) asm("func_0018f9b8");
-void func_0018f9b8(Arg18f* p) {
+void YS__trap_attack_set_rc(Arg18f* p) asm("YS__trap_attack_set_rc");
+void YS__trap_attack_set_rc(Arg18f* p) {
     void* a = p->a;
     YS__ATTACK_MAGIC__set_reaction_command(a, p->b, p->c, p->d, p->e);
 }
@@ -617,22 +617,22 @@ namespace n0018fab0 {
 typedef void (*VFn1)(void*, u32);
 void YS__OBJ__is_valid(u32) asm("YS__OBJ__is_valid");
 u32 YS__ATTACK__strike(u32, void*, u32, u32) asm("YS__ATTACK__strike");
-void func_0018ca10(u32) asm("func_0018ca10");
-void func_0018fab0(u32* p) asm("func_0018fab0");
-void func_0018fab0(u32* p) {
+void YS__DAMAGE__Free(u32) asm("YS__DAMAGE__Free");
+void YS__trap_attack_strike(u32* p) asm("YS__trap_attack_strike");
+void YS__trap_attack_strike(u32* p) {
     YS__OBJ__is_valid(*(u32*)(p[1] + 4));
     u8* o = *(u8**)(p[1] + 4);
     u32 r = YS__ATTACK__strike(p[0], o, p[2], p[3]);
     if (r) {
         (*(VFn1*)(*(u8**)o + 100))(o, r);
-        func_0018ca10(r);
+        YS__DAMAGE__Free(r);
     }
 }
 }  // namespace n0018fab0
 
 // ---- 0018fb38 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n0018fb38 {
-u32 func_0018d940(u32, u32, u32, u32) asm("_Z13func_0018d940jjjj");
+u32 YS__ATTACK__is_strike(u32, u32, u32, u32) asm("_Z21YS__ATTACK__is_strikejjjj");
 u32 func_0018fb38(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0018fb38jjjj");
 u32 func_0018fb38(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -640,7 +640,7 @@ u32 func_0018fb38(u32 a0, u32 a1, u32 a2, u32 a3) {
     r15 = *(u32*)((u32)r4 + (s32)(4));
     r4 = *(u32*)((u32)r4 + (s32)(0));
     r5 = *(u32*)((u32)r15 + (s32)(4));
-    r2 = func_0018d940(r4, r5, r6, r7);
+    r2 = YS__ATTACK__is_strike(r4, r5, r6, r7);
     *(u32*)((u32)r16 + (s32)(0)) = r2;
     return r2;
 }
@@ -649,8 +649,8 @@ u32 func_0018fb38(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 0018fb70 from src/anon/batch_w2.cpp
 namespace n0018fb70 {
 void func_001a49a0(u32, u32, u32) asm("func_001a49a0");
-void func_0018fb70(u32* v) asm("func_0018fb70");
-void func_0018fb70(u32* v) {
+void YS__trap_attack_set_line(u32* v) asm("YS__trap_attack_set_line");
+void YS__trap_attack_set_line(u32* v) {
     u32 a = v[0];
     func_001a49a0(a, v[1], v[2]);
 }
@@ -706,11 +706,11 @@ void trap_attack_exec_reflect(BD_VALUE* bd) { bd->i = YS_ATTACK_CHECK_NewComboGr
 // ---- 0018fc20 from src/anon/batch_w3.cpp
 namespace n0018fc20 {
 void trap_attack_set_hitmark_pos(BD_VALUE* bd) asm("_ZN2YS27trap_attack_set_hitmark_posEP8BD_VALUE");
-void func_0018e108(s32, s32) asm("func_0018e108");
+void YS__ATTACK__SetHitmarkPos(s32, s32) asm("YS__ATTACK__SetHitmarkPos");
 void trap_attack_set_hitmark_pos(BD_VALUE* bd) asm("_ZN2YS27trap_attack_set_hitmark_posEP8BD_VALUE");
 void trap_attack_set_hitmark_pos(BD_VALUE* bd) {
     BD_VALUE a = bd[0];
-    func_0018e108(a.i, bd[1].i);
+    YS__ATTACK__SetHitmarkPos(a.i, bd[1].i);
 }
 }  // namespace n0018fc20
 
@@ -763,8 +763,8 @@ struct ArgsUF {
     u32 a;
     f32 f;
 };
-void func_0018fcc0(ArgsUF* p) asm("func_0018fcc0");
-void func_0018fcc0(ArgsUF* p) {
+void YS__trap_magic_set_cost(ArgsUF* p) asm("YS__trap_magic_set_cost");
+void YS__trap_magic_set_cost(ArgsUF* p) {
     u32 a = p->a;
     func_001a6490(a, p->f);
 }
@@ -780,8 +780,8 @@ void trap_magic_can_add_cost(BD_VALUE* bd) { bd->i = YS_MAGIC_CanAddCost(bd->f);
 // ---- 0018fd10 from src/anon/batch_w6.cpp
 namespace n0018fd10 {
 u32 func_001a6a20(u32, u32) asm("func_001a6a20");
-void func_0018fd10(u32* p) asm("func_0018fd10");
-void func_0018fd10(u32* p) {
+void YS__trap_teamwork_alloc(u32* p) asm("YS__trap_teamwork_alloc");
+void YS__trap_teamwork_alloc(u32* p) {
     p[0] = func_001a6a20(p[0], p[1]);
 }
 }  // namespace n0018fd10
@@ -789,8 +789,8 @@ void func_0018fd10(u32* p) {
 // ---- 0018fd40 from src/anon/batch_w6.cpp
 namespace n0018fd40 {
 void YS__BTLOBJ__exec_reflect_default(u32, u32, u32, u32, f32) asm("YS__BTLOBJ__exec_reflect_default");
-void func_0018fd40(u32* p) asm("func_0018fd40");
-void func_0018fd40(u32* p) {
+void YS__trap_enemy_exec_reflect(u32* p) asm("YS__trap_enemy_exec_reflect");
+void YS__trap_enemy_exec_reflect(u32* p) {
     u32 c = p[2];
     u32 b = p[1];
     u32 a = p[0];
@@ -827,8 +827,8 @@ void func_0018fdc0(BD_VALUE* bd) {
 namespace n0018fde0 {
 void func_001b50e0(u32, u32, f32, u32) asm("func_001b50e0");
 struct Args { u32 a; u32 b; f32 c; u32 d; };
-void func_0018fde0(Args* a) asm("func_0018fde0");
-void func_0018fde0(Args* a) {
+void YS__trap_limit_camera_start(Args* a) asm("YS__trap_limit_camera_start");
+void YS__trap_limit_camera_start(Args* a) {
     u32 p = a->a;
     func_001b50e0(p, a->b, a->c, a->d != 0);
 }
@@ -854,8 +854,8 @@ void func_0018fe38(BD_VALUE* bd) {
 // ---- 0018fe48 from src/anon/batch_w21.cpp
 namespace n0018fe48 {
 u32 func_001b58f0(u32, u32, u32, u32) asm("func_001b58f0");
-void func_0018fe48(u32* p) asm("func_0018fe48");
-void func_0018fe48(u32* p) {
+void YS__trap_limit_effect_start(u32* p) asm("YS__trap_limit_effect_start");
+void YS__trap_limit_effect_start(u32* p) {
     p[0] = func_001b58f0(p[0], p[1], p[2], 0);
 }
 }  // namespace n0018fe48
@@ -865,8 +865,8 @@ namespace n0018fe80 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 u8* func_001b58f0(u32, u32, u32, u32) asm("func_001b58f0");
 Q16* func_001dc5f8(u8*) asm("func_001dc5f8");
-void func_0018fe80(u32* p) asm("func_0018fe80");
-void func_0018fe80(u32* p) {
+void YS__trap_limit_effect_start_pos(u32* p) asm("YS__trap_limit_effect_start_pos");
+void YS__trap_limit_effect_start_pos(u32* p) {
     u8* v = func_001b58f0(p[0], p[1], p[3], 0);
     if (v) {
         Q16* d = func_001dc5f8(v);
@@ -1036,8 +1036,8 @@ void func_001900c8(void) {
 namespace ntraptable {
 struct TRAP { void (*fn)(BD_VALUE*); u32 flags; };
 void t_0018f218(BD_VALUE*) asm("func_0018f218");
-void t_0018f248(BD_VALUE*) asm("func_0018f248");
-void t_0018f2a8(BD_VALUE*) asm("func_0018f2a8");
+void t_0018f248(BD_VALUE*) asm("YS__trap_enemy_exec_damage_blow");
+void t_0018f2a8(BD_VALUE*) asm("YS__trap_enemy_exec_damage_small");
 void t_0018f2d0(BD_VALUE*) asm("func_0018f2d0");
 void t_0018f2f8(BD_VALUE*) asm("_Z13func_0018f2f8jjjj");
 void t_0018f328(BD_VALUE*) asm("func_0018f328");
@@ -1052,21 +1052,21 @@ void t_0018f790(BD_VALUE*) asm("_ZN2YS16trap_attack_freeEP8BD_VALUE");
 void t_0018f7a8(BD_VALUE*) asm("_ZN2YS18trap_attack_is_hitEP8BD_VALUE");
 void t_0018f560(BD_VALUE*) asm("func_0018f560");
 void t_0018f578(BD_VALUE*) asm("func_0018f578");
-void t_0018fab0(BD_VALUE*) asm("func_0018fab0");
+void t_0018fab0(BD_VALUE*) asm("YS__trap_attack_strike");
 void t_0018fb38(BD_VALUE*) asm("_Z13func_0018fb38jjjj");
-void t_0018fb70(BD_VALUE*) asm("func_0018fb70");
+void t_0018fb70(BD_VALUE*) asm("YS__trap_attack_set_line");
 void t_0018fc80(BD_VALUE*) asm("_Z13func_0018fc80jjjj");
-void t_0018fd10(BD_VALUE*) asm("func_0018fd10");
+void t_0018fd10(BD_VALUE*) asm("YS__trap_teamwork_alloc");
 void t_0018fb98(BD_VALUE*) asm("func_0018fb98");
 void t_0018f140(BD_VALUE*) asm("func_0018f140");
 void t_0018fbb0(BD_VALUE*) asm("func_0018fbb0");
 void t_0018fbc0(BD_VALUE*) asm("func_0018fbc0");
 void t_0018fbd0(BD_VALUE*) asm("func_0018fbd0");
-void t_0018fd40(BD_VALUE*) asm("func_0018fd40");
+void t_0018fd40(BD_VALUE*) asm("YS__trap_enemy_exec_reflect");
 void t_0018f7d8(BD_VALUE*) asm("_ZN2YS21trap_attack_is_hit_bgEP8BD_VALUE");
 void t_0018f7f0(BD_VALUE*) asm("func_0018f7f0");
 void t_0018f820(BD_VALUE*) asm("func_0018f820");
-void t_0018f858(BD_VALUE*) asm("func_0018f858");
+void t_0018f858(BD_VALUE*) asm("YS__trap_attack_dup");
 void t_0018f508(BD_VALUE*) asm("func_0018f508");
 void t_0018f528(BD_VALUE*) asm("func_0018f528");
 void t_0018f888(BD_VALUE*) asm("func_0018f888");
@@ -1078,32 +1078,32 @@ void t_0018f8e8(BD_VALUE*) asm("func_0018f8e8");
 void t_0018f900(BD_VALUE*) asm("func_0018f900");
 void t_0018f918(BD_VALUE*) asm("func_0018f918");
 void t_0018f930(BD_VALUE*) asm("func_0018f930");
-void t_0018f940(BD_VALUE*) asm("func_0018f940");
+void t_0018f940(BD_VALUE*) asm("YS__trap_attack_get_reflect_vector");
 void t_0018f9a8(BD_VALUE*) asm("func_0018f9a8");
 void t_0018f590(BD_VALUE*) asm("func_0018f590");
 void t_0018f5a8(BD_VALUE*) asm("func_0018f5a8");
 void t_0018fd70(BD_VALUE*) asm("func_0018fd70");
 void t_0018fdb0(BD_VALUE*) asm("func_0018fdb0");
 void t_0018fdc0(BD_VALUE*) asm("func_0018fdc0");
-void t_0018fde0(BD_VALUE*) asm("func_0018fde0");
-void t_0018f9b8(BD_VALUE*) asm("func_0018f9b8");
+void t_0018fde0(BD_VALUE*) asm("YS__trap_limit_camera_start");
+void t_0018f9b8(BD_VALUE*) asm("YS__trap_attack_set_rc");
 void t_0018f9e8(BD_VALUE*) asm("func_0018f9e8");
 void t_0018f380(BD_VALUE*) asm("_Z13func_0018f380jjjj");
 void t_0018fe10(BD_VALUE*) asm("func_0018fe10");
 void t_0018fe38(BD_VALUE*) asm("func_0018fe38");
 void t_0018f200(BD_VALUE*) asm("func_0018f200");
-void t_0018fe48(BD_VALUE*) asm("func_0018fe48");
-void t_0018fe80(BD_VALUE*) asm("func_0018fe80");
+void t_0018fe48(BD_VALUE*) asm("YS__trap_limit_effect_start");
+void t_0018fe80(BD_VALUE*) asm("YS__trap_limit_effect_start_pos");
 void t_0018fee8(BD_VALUE*) asm("func_0018fee8");
 void t_0018ff28(BD_VALUE*) asm("func_0018ff28");
 void t_0018f9f8(BD_VALUE*) asm("_Z13func_0018f9f8j");
 void t_0018fa50(BD_VALUE*) asm("_Z13func_0018fa50j");
 void t_0018ff38(BD_VALUE*) asm("func_0018ff38");
 void t_0018f4b0(BD_VALUE*) asm("func_0018f4b0");
-void t_0018f3a8(BD_VALUE*) asm("func_0018f3a8");
+void t_0018f3a8(BD_VALUE*) asm("YS__trap_enemy_count_damager");
 void t_0018fbe8(BD_VALUE*) asm("func_0018fbe8");
 void t_0018fbf8(BD_VALUE*) asm("_ZN2YS24trap_attack_exec_reflectEP8BD_VALUE");
-void t_0018fcc0(BD_VALUE*) asm("func_0018fcc0");
+void t_0018fcc0(BD_VALUE*) asm("YS__trap_magic_set_cost");
 void t_0018fce0(BD_VALUE*) asm("_ZN2YS23trap_magic_can_add_costEP8BD_VALUE");
 void t_0018f5b8(BD_VALUE*) asm("func_0018f5b8");
 void t_0018fc20(BD_VALUE*) asm("_ZN2YS27trap_attack_set_hitmark_posEP8BD_VALUE");

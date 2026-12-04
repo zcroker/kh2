@@ -35,8 +35,8 @@ extern s8 D_0036d750[8] asm("D_0036d750");
 void func_001aabd8(void) asm("func_001aabd8");
 void func_002fee78(char*, const char*, ...) asm("func_002fee78");
 void* YS__DATABUFF__ReadBar(void*) asm("YS__DATABUFF__ReadBar");
-W1963Res* func_00168b38(void*, s32, s32) asm("func_00168b38");
-W1963Res* func_00168b88(void*, s32, s32, s32) asm("func_00168b88");
+W1963Res* bar_find_nth(void*, s32, s32) asm("bar_find_nth");
+W1963Res* bar_find_named(void*, s32, s32, s32) asm("bar_find_named");
 s32 func_00105c30(void) asm("func_00105c30");
 static inline u32 TAG(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
 void func_001aaa08(void) asm("func_001aaa08");
@@ -48,16 +48,16 @@ void func_001aaa08(void)
     s32 f = 0;
     func_002fee78(buf, D_00350a28, D_0033caf4);
     void* h = YS__DATABUFF__ReadBar(buf);
-    u32 v = func_00168b88(h, 2, TAG(D_0036d740), 0)->data;
+    u32 v = bar_find_named(h, 2, TAG(D_0036d740), 0)->data;
     e[5].d1c = v;
     e[2].d1c = v;
     e[1].d1c = v;
     e[0].d1c = v;
-    v = func_00168b88(h, 2, TAG(D_0036d748), 0)->data;
+    v = bar_find_named(h, 2, TAG(D_0036d748), 0)->data;
     e[4].d1c = v;
     e[3].d1c = v;
-    D_01c6cec4 = func_00168b88(h, 2, TAG(D_0036d750), 0)->data;
-    D_01c6cec0 = func_00168b38(h, 25, 0)->data;
+    D_01c6cec4 = bar_find_named(h, 2, TAG(D_0036d750), 0)->data;
+    D_01c6cec0 = bar_find_nth(h, 25, 0)->data;
     if (func_00105c30() == 1 || func_00105c30() == 8) f = 1;
     if ((u8)f == 0) {
         D_01c6cc60[5].b13 = 24;
@@ -76,7 +76,7 @@ namespace n001aabd8 {
 void func_002fee78(char*, const char*, ...) asm("func_002fee78");
 u32 func_00170b30(u32) asm("func_00170b30");
 void func_00168328(char*, u32) asm("func_00168328");
-u8* func_00168b38(u32, u32, u32) asm("func_00168b38");
+u8* bar_find_nth(u32, u32, u32) asm("bar_find_nth");
 void func_001aad28(u32, u32, u32, u32, u32, u32) asm("func_001aad28");
 void func_00170c00(u32) asm("func_00170c00");
 extern const char* D_00350a2c asm("D_00350a2c");
@@ -89,13 +89,13 @@ void func_001aabd8(void) {
     func_002fee78(path, D_00350a2c, D_0033caf4);
     h = func_00170b30(0x80000);                   
     func_00168328(path, h);
-    p = *(u32*)(func_00168b38(h, 36, 0) + 8);                         
+    p = *(u32*)(bar_find_nth(h, 36, 0) + 8);                         
     func_001aad28(0, 8, 36, 512, 256, p);
     func_001aad28(0, 8, 44, 512, 256, p + 0x10000);
-    p = *(u32*)(func_00168b38(h, 36, 1) + 8);                         
+    p = *(u32*)(bar_find_nth(h, 36, 1) + 8);                         
     func_001aad28(2048, 8, 36, 512, 512, p);
     func_001aad28(2048, 8, 44, 512, 512, p + 0x20000);
-    p = *(u32*)(func_00168b38(h, 36, 2) + 8);                         
+    p = *(u32*)(bar_find_nth(h, 36, 2) + 8);                         
     func_001aad28(6144, 4, 27, 256, 160, p);
     func_001aad28(16380, 1, 0, 16, 16, p + 0xa000);
     func_00170c00(h);

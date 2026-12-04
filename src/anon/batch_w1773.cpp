@@ -12,7 +12,7 @@ struct W1773Tgt { u8 pad[0x154]; s32 kind; u8 pad2[0x588 - 0x158]; u32 flags; };
 struct W1773Link { u32 x0; W1773Tgt* t; };
 struct W1773Obj { u8 pad[0x88]; W1773Link* l; u8 pad2[0x9c - 0x8c]; u32 off : 1; u32 rest : 31; };
 s32 YS__BTLOBJ__is_damage_motion(W1773Tgt*) asm("_Z28YS__BTLOBJ__is_damage_motionjjjj");
-s32 func_00186d18(W1773Tgt*);
+s32 YS__BTLOBJ__is_reflect_motion(W1773Tgt*);
 // 00187e58: moved to src/anon/unit_00185d10.cpp
 s32 YS__ACT__is_damage_motion(W1773Obj* a);
 

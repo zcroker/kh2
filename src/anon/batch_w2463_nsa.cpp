@@ -29,7 +29,7 @@ struct Row {
     }
 } __attribute__((aligned(16)));
 struct Mtx;
-void mtx_ident(void*) asm("func_0011b6a8");
+void mtx_ident(void*) asm("fmatrix_set_identity");
 void mtx_rotxyz(Mtx*, const QV&) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
 struct Mtx {
     Row r[4];
@@ -161,7 +161,7 @@ void quat_from_mtx(Quat*, Mtx*) asm("func_002e42d8");
 Quat quat_slerp(const Quat&, const Quat&, f32) asm("func_002e47a8");
 Mtx quat_to_mtx(const Quat&) asm("func_002e4588");
 extern "C" {
-Rgn* func_0016bc20(Obj*, s32, s32);
+Rgn* YS__OBJ__search_collision(Obj*, s32, s32);
 void YS__COLLISION__set(Hit*, Obj*, Rgn*);
 Obj* YS__OBJ__Each(Obj*);
 QV* YS__OBJ__get_pos(Obj*);

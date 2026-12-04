@@ -18,7 +18,7 @@ float GetRestTime_00197b98();  // 0x00197b98: definition moved into src/anon/uni
 
 struct S1b0 { u32 a; u32 pad[2]; u32 b; };
 struct R16 { u8 pad[6]; u16 h; };
-extern R16* func_0016bc20(u32, u32, s32);
+extern R16* YS__OBJ__search_collision(u32, u32, s32);
 // 001b0448: moved to src/yasui/libys/lookat.cpp
 
 }

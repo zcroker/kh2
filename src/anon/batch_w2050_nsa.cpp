@@ -141,7 +141,7 @@ s32 func_00159f90(TCam_w2050c*, s32);
 s32 func_0013fda0(TCam_w2050c*);
 void func_0013fdc8(TCam_w2050c*);
 void func_001400b0(f32, TCam_w2050c*);
-void func_00159ce0(TCam_w2050c*, V4_w2050c*);
+void dk__TargetCamera__getTargetPos(TCam_w2050c*, V4_w2050c*);
 void func_0015a118(TCam_w2050c*);
 
 // 0015a260: moved to src/harata/libdk/targetcamera.cpp

@@ -1725,12 +1725,12 @@ namespace n0028b8e0 {
 void func_0028b8e0(Obj_0028b8e0* self) asm("_Z13func_0028b8e0P12Obj_0028b8e0");
 void func_0028b8e0(Obj_0028b8e0* self) {
     func_0023fa08((u32)self);
-    func_00168aa0(self->field4, 37);
+    bar_count_type(self->field4, 37);
 
-    u32 p0 = func_00168b38(self->field4, 37, 0);  // entry_array_find_nth
+    u32 p0 = bar_find_nth(self->field4, 37, 0);  // entry_array_find_nth
     self->field28 = *(u32*)(p0 + 8);
 
-    u32 p1 = func_00168b38(self->field4, 37, 1);  // entry_array_find_nth
+    u32 p1 = bar_find_nth(self->field4, 37, 1);  // entry_array_find_nth
     self->field32 = *(u32*)(p1 + 8);
 }
 }  // namespace n0028b8e0

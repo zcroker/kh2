@@ -32,7 +32,7 @@ struct Mtx { u128 q[4]; };
 extern "C" {
 extern Mtx D_00347b30;
 void func_0011d440(void);
-void func_0011b6a8(Mtx*);
+void fmatrix_set_identity(Mtx*);
 void kn__Motion__calc(u8*, u32, u32, u32, u32, u32, f32);
 // Loads the given matrix (or identity when null) into the shared work matrix, then sets up the object.
 void func_0011c6a8(u8* o, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, Mtx* m, f32 f);  // 0x0011c6a8: definition moved into src/anon/unit_0011c128.cpp
@@ -94,7 +94,7 @@ void func_0014b208(u8*, s32, s32);
 void func_0013ede0(u8*, s32, s32);
 void func_0014b5e0(u8*, u32);
 void func_0014b618(u8*, u32);
-void func_0013e0f8(u8* o, u32 a1, u32 a2, u32 a3);  // 0x0013e0f8: definition moved into src/anon/unit_0013dfb8.cpp
+void dk__CIRCLE_MASK__create(u8* o, u32 a1, u32 a2, u32 a3);  // 0x0013e0f8: definition moved into src/anon/unit_0013dfb8.cpp
 }
 }
 
@@ -102,7 +102,7 @@ void func_0013e0f8(u8* o, u32 a1, u32 a2, u32 a3);  // 0x0013e0f8: definition mo
 namespace n0015f8d8 {
 extern "C" {
 extern u8 D_0034c720[];
-void func_0015f9c8(u8*, u32, u32, QWord, QWord, QWord, u32, s32, u32, u32, u32);
+void dk__BgObj__ctor_a(u8*, u32, u32, QWord, QWord, QWord, u32, s32, u32, u32, u32);
 void func_001433c0(u8*, u32);
 // Constructor: base init with three vectors by value, then own vtable and defaults.
 // 0015f8d8: moved to src/harata/libdk/bgobj.cpp
@@ -122,9 +122,9 @@ void YS__PARTRAM__set_item_max(O9* o, s32 n);  // 0x00188958: definition moved i
 // ---- 00194120
 namespace n00194120 {
 extern "C" {
-void func_00194218(u8*, s32, f32);
+void YS__OBJ__set_tex_fade(u8*, s32, f32);
 // Sets a 0..1 level (stored as 0..255) and applies it to the model's parts.
-void func_00194120(u8* o, f32 v);  // 0x00194120: definition moved into src/anon/unit_00193be8.cpp
+void YS__OBJ__exec_fade(u8* o, f32 v);  // 0x00194120: definition moved into src/anon/unit_00193be8.cpp
 }
 }
 

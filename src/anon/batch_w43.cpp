@@ -23,11 +23,11 @@ void func_001128d0(u32, s32);
 extern s32 D_003417a8;
 extern u32 D_00341788[];
 void* func_00132350(void*);
-void func_00124bb8(void*);  // obj_ctor_347b88
+void kn__Motion__ctor(void*);  // obj_ctor_347b88
 extern void* D_00347bb0[];
 struct E64 { u8 b[64]; };
 extern E64 D_003a99f0[];
-void func_0011ed90(u8*, s32);
+void kn__ModelHRC__setHierarchy(u8*, s32);
 s32 func_00139d78(void*);
 void func_0014c050(void*);
 extern u8 D_004f3820[];
@@ -56,7 +56,7 @@ extern void* D_00350b30[];
 void func_001ac078(void*, s32, s32, s32);
 void YS__MESSAGEDRAW__set_page(void*, u32);
 extern f32 D_00349e10;
-void* func_00168b38(u32, s32, s32);  // entry_array_find_nth
+void* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 s32 func_001dcd38(void*);
 s32 func_001c8ab0(void);
 s32 func_001dc790(u32);
@@ -92,7 +92,7 @@ u8* func_0029da68(s32);
 s32 func_00292a90(s32);
 s32 func_00292af0(s32);
 void func_002bd998(void*, u32);
-u8* func_00102c48(s32, s32, void*, s32);
+u8* FIELD__CreateThread(s32, s32, void*, s32);
 void func_002be3a8(void);
 void task_end_002be3c8(void*) asm("_ZN8worldmap8Libretto14finalizeThreadEP4TASK");
 void func_002be428(void);
@@ -126,7 +126,7 @@ static inline void cpq(void* d, const void* s) {
 
 // Local with a destructor: keeps the final call from becoming a tail call.
 struct NoTail { ~NoTail() {} };
-void func_0017d8c0(M4*, V4*, V4*);
+void YS__MATH__MakeMatrix(M4*, V4*, V4*);
 void func_0029dd60(void);
 struct P199 { u32 f0; u32 flag : 1; u32 rest : 31; u32 f8; u8* o; u32 f16; };
 struct O408 { void** vt; u8 pad[404]; };
@@ -142,15 +142,15 @@ s32 kn__Friend__canItemAction(u8* p, u32 b);  // 0x0010f748: definition moved in
 
 void func_00112388(void);  // 0x00112388: definition moved into src/anon/unit_001117d8.cpp
 
-void func_001129d8(u32 a);  // 0x001129d8: definition moved into src/anon/unit_001117d8.cpp
+void friend_obj_list_push(u32 a);  // 0x001129d8: definition moved into src/anon/unit_001117d8.cpp
 
-void func_00127f40(P3* p);  // 0x00127f40: definition moved into src/anon/unit_00127f40.cpp
+void kn__MotionPrototype0__ctor(P3* p);  // 0x00127f40: definition moved into src/anon/unit_00127f40.cpp
 
-u32 func_0016b740(u32 id);  // 0x0016b740: definition moved into src/anon/unit_00169f98.cpp
+u32 YS__OBJ__SearchByEntry(u32 id);  // 0x0016b740: definition moved into src/anon/unit_00169f98.cpp
 
 s32 func_0016f6f8(u32 id);  // 0x0016f6f8: definition moved into src/anon/unit_0016e8f8.cpp
 
-void func_00172c38(u8* p);  // 0x00172c38: definition moved into src/anon/unit_00171e58.cpp
+void trap_obj_search_by_unit_arg(u8* p);  // 0x00172c38: definition moved into src/anon/unit_00171e58.cpp
 
 void func_00174290(u8* p);  // 0x00174290: definition moved into src/anon/unit_00171e58.cpp
 

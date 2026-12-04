@@ -912,7 +912,7 @@ static inline ONode* ONext(Mgr* g, ONode* q) { return !q ? g->head : q->next; }
 u8* func_001050d8(s32) asm("func_001050d8");
 void func_00105110(u8*) asm("func_00105110");
 QM* kn__getProjection(s32) asm("kn__getProjection");
-Cam* func_00106a60(s32) asm("func_00106a60");
+Cam* kn__getCamera(s32) asm("kn__getCamera");
 s32 func_001c18d0(ONode*) asm("func_001c18d0");
 void func_001c1938(ONode*, LList*, u8*, QM*) asm("func_001c1938");
 void func_001c1890(ONode*) asm("func_001c1890");
@@ -928,7 +928,7 @@ void func_001c14e0(Mgr* g) {
     l.n = 0;
     l.head = 0;
     QM* a = kn__getProjection(1);
-    Cam* c = func_00106a60(1);
+    Cam* c = kn__getCamera(1);
     MulMat(pm, a, c ? &c->m : 0);
     ONode* cur = g->head;
     u8* w = buf;
@@ -1203,7 +1203,7 @@ struct W1957Vec {
         return *this;
     }
 } __attribute__((aligned(16)));
-void func_0017f488(int, int, float, float) asm("_Z13func_0017f488iiff");
+void YS__MOTION__start_2(int, int, float, float) asm("_Z19YS__MOTION__start_2iiff");
 struct W1957Range { u8 pad[12]; s16 lo, hi, z; };
 struct W1957Tgt {
     virtual void v0();
@@ -1261,7 +1261,7 @@ void YS__BTLOBJ__tornado(W1957Obj* self, W1957Tgt* tgt, u8 on) {
     s32 act = on ? 20 : 21;
     self->f2740 = tgt->range->z;
     self->act = act;
-    func_0017f488((int)self->sub, act, 0.0f, 0.0f);
+    YS__MOTION__start_2((int)self->sub, act, 0.0f, 0.0f);
     func_001c1fe0(self);
     if (w1957_flag(self)) w1957_change_action(self, 15);
     else w1957_change_action(self, 14);
@@ -1291,18 +1291,18 @@ void func_001c1cc8(u32, u8* p) {
 // 001c1d90 (from src/anon/batch_w36.cpp)
 namespace n001c1d90 {
 void func_0016bd60(u8*, u32) asm("func_0016bd60");
-void func_0017f488(u8*, u32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_001c1fe0(u8*) asm("func_001c1fe0");
 void YS__ACTION_FLYTORNADO__control(u32, u8* p) asm("YS__ACTION_FLYTORNADO__control");
 void YS__ACTION_FLYTORNADO__control(u32, u8* p) {
     if (*(u32*)(p + 2732) == 0) {
         func_0016bd60(p, 5);
-        func_0017f488(p + 320, 0, 8.0f, 0.0f);
+        YS__MOTION__start_2(p + 320, 0, 8.0f, 0.0f);
         return;
     }
     func_001c1fe0(p);
 }
-void func_0017f488(u8*, u32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 } // n001c1d90
 
 // 001c1df8 (from src/anon/batch_w1972_nsa.cpp)

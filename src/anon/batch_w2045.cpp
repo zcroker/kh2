@@ -41,7 +41,7 @@ struct W2045_Arg1 { u8 pad[16]; W2045_M44 m; };
 extern "C" {
 W2045_M44* func_00106ad0(s32);
 void kn__Camera__getPosition(W2045_Arg1*, W2045_V4*);
-void func_00107478(W2045_Arg1*, W2045_V4*);
+void kn__Camera__getReference(W2045_Arg1*, W2045_V4*);
 void func_00143f78(void*, W2045_V4*);
 void func_00146680(void*, W2045_M44*);
 void func_001b81e8(void);

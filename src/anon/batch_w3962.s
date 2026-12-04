@@ -39,7 +39,7 @@ kn__Motion__calc:
 	sd	$30,896($29)
 	swc1	$f22,920($29)
 	swc1	$f20,912($29)
-	jal	func_00127cf8
+	jal	kn__Motion__clearIKAdjustResult
 	move	$16,$0
 	sw	$0,660($29)
 	lw	$6,20($20)
@@ -687,7 +687,7 @@ kn__Motion__calc:
 	sq	$7,768($29)
 	move	$5,$7
 	sq	$12,784($29)
-	jal	func_00143c68
+	jal	dk__Octree__intersectLineIk
 	move	$4,$16
 	lq	$7,768($29)
 	beqz	$2,.L00126acc
@@ -790,14 +790,14 @@ kn__Motion__calc:
 	sw	$7,708($29)
 	lwc1	$f12,28($14)
 	lwc1	$f0,28($15)
-	jal	func_00127de8
+	jal	angle_wrap_pi_2
 	sub.s	$f12,$f12,$f0
 	lw	$13,644($29)
 	mul.s	$f0,$f0,$f21
 	lw	$15,0($13)
 	addu	$15,$15,$18
 	lwc1	$f12,28($15)
-	jal	func_00127de8
+	jal	angle_wrap_pi_2
 	add.s	$f12,$f12,$f0
 	lw	$15,32($20)
 	mov.s	$f15,$f0

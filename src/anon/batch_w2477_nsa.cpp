@@ -58,10 +58,10 @@ struct Tgt09 { u8 pad[16]; s16 yaw; s16 pitch; };
 struct Obj09 { u32 actor; u8 pad[28]; V09 pos; V09 x30; V09 dir; f32 angle; };
 extern "C" {
 s32 YS__OBJ__is_exist(u32);
-Tgt09* func_0016bc20(u32, s32, s32);
+Tgt09* YS__OBJ__search_collision(u32, s32, s32);
 Pair09 YS__COLLISION__set(u32, Tgt09*);
 V09 YS__OBJ__get_dir(u32);
-void func_0011b6a8(M09*);
+void fmatrix_set_identity(M09*);
 void func_0011b6d8(M09*, f32);
 void func_0011b720(M09*, f32);
 void func_0011b768(M09*, f32);

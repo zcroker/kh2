@@ -21,8 +21,8 @@ extern s32 D_0032b984;
 extern u8 D_0032bae0;
 
 // 00187fd8: moved to src/anon/unit_00185d10.cpp
-void func_00187fd8(W1804Obj* o, W1804Desc* d);
+void YS__ACT__start(W1804Obj* o, W1804Desc* d);
 
 // Saturating counters (limit 0xCDFE5C3) kept in volatile locals.
-void func_0014ccb8(void);  // 0x0014ccb8: definition moved into src/anon/unit_0014c7f0.cpp
+void dk__Clock__iupdatePlayTime(void);  // 0x0014ccb8: definition moved into src/anon/unit_0014c7f0.cpp
 }

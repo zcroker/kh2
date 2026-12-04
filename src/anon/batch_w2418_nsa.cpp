@@ -42,8 +42,8 @@ s32 func_0023a988(W2418Seq*);
 s32 func_0023aa18(W2418Seq*);
 s32 func_0023aa38(W2418Seq*);
 s32 func_0023aa78(W2418Seq*);
-void func_0014fc40(W2418Menu3*, u32, s32, u32, u32, s32);
-void func_001519f8(W2418Menu3*);
+void dk__INFO_BASE__create(W2418Menu3*, u32, s32, u32, u32, s32);
+void dk__MISSION_GAUGE__updateGauge(W2418Menu3*);
 void func_00151bd8(W2418Menu3*);
 
 static inline void W2418_setParent(W2418Sprite* obj, W2418Sprite* parent) {

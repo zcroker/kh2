@@ -37,7 +37,7 @@ s32 D_0032ba84 = 1;
 u8 D_0032ba88 = 0;
 
 extern "C" {
-void func_00167f38(s32);
+void pad_set_button_map(s32);
 void func_00168548(const char*, s32, s32);
 void func_00170888(TASK*);
 void func_003058a0(u32);  // FlushCache
@@ -61,7 +61,7 @@ extern "C" VObj* func_001045f0(void);
 namespace GUMIBATTLE {
 
 void Setup(TASK* t) {
-    func_00167f38(2);
+    pad_set_button_map(2);
     func_00168548("ovl_gumibattle.x", 0, 0);
     func_00170888(t);
     func_003058a0(2);
@@ -93,7 +93,7 @@ void Ensure(TASK*) {
 
 extern "C" {
 
-void func_00104080(void) {
+void GUMIBATTLE__Init(void) {
     D_0032ba48.setup = (void*)GUMIBATTLE::Setup;
     D_0032ba48.ensure = (void*)GUMIBATTLE::Ensure;
 }

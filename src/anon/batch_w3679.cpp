@@ -40,7 +40,7 @@ struct Mtx {
 struct CamBase { u8 pad[16]; };
 struct Cam : CamBase, Mtx {};
 extern "C" {
-Cam* func_00106a60(s32);
+Cam* kn__getCamera(s32);
 // 00178330: moved to src/yasui/libys/player.cpp
 
 }

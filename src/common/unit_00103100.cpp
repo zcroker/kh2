@@ -10,7 +10,7 @@ extern u8 D_0032ba30 asm("D_0032ba30");
 extern void* D_0032ba14 asm("D_0032ba14");
 struct MODE { u32 f0; u32 task; };
 extern MODE D_0032b9e8 asm("D_0032b9e8");
-void func_00167ee0(void) asm("func_00167ee0");
+void pad_unlock_all(void) asm("pad_unlock_all");
 void func_00103748(void) asm("func_00103748");
 void MENU__CreateAllocator(s32, void*) asm("MENU__CreateAllocator");
 u32 func_001031b0(void) asm("_ZN4MENU17CreateTaskManagerEv");
@@ -25,7 +25,7 @@ void func_00103100(void)
 {
     s32 cur;
 
-    func_00167ee0();
+    pad_unlock_all();
     if (D_0032ba30 == 0) {
         func_00103748();
     }

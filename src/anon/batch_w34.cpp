@@ -4,7 +4,7 @@ struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Words6 { u32 w[6]; };
 
 void u_tail0_0014d008(void) asm("_Z16u_tail0_0014d008v");
-void f17f488(s32, s32, f32, f32) asm("_Z13func_0017f488iiff");
+void f17f488(s32, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void MISSION_Activate2d(void*) asm("_ZN2YS7MISSION10Activate2dEv");
 void EFFECT_kill(void*) asm("_ZN3ryj6EFFECT4killEv");
 u32 wtarget_002342f0(u32, u32, u32, u32) asm("_Z16wtarget_002342f0jjjj");
@@ -15,14 +15,14 @@ extern "C" {
 s32 func_00103b38(s32);
 s32 func_0010cc80(void*);
 void func_0014cfc8(void);
-void func_0014c908(void);
+void dk__Timer__init(void);
 void sceGsSyncVCallback(void*);
 void func_0014d308(void);
-void func_0014cf18(void);
-void func_0014cf88(void);
+void dk__Vsync__vSyncCallback(void);
+void dk__Vsync__vsync_task(void);
 void func_00102788(u32, u32, u32, void*);
 u8 func_00242ce8(void*);
-void func_00160e50(u32);
+void dk__BgObj__showGroup(u32);
 void func_0015c2a0(u32, u64);
 void func_0011c4e8(u32, void*, u32, u32, u32, u32, f32);
 void func_0011c4b0(u32, void*);
@@ -59,7 +59,7 @@ void func_00161598(u8* p);  // 0x00161598: definition moved into src/anon/unit_0
 // 0016d920: moved to src/anon/unit_0016d2e0.cpp
 
 // Formats the model path "obj/%s.mdlx" for an entry into buf (or a shared buffer).
-char* func_0016f470(u8* e, char* buf);  // 0x0016f470: definition moved into src/anon/unit_0016e8f8.cpp
+char* YS__OBJENTRY__make_mdlx_path(u8* e, char* buf);  // 0x0016f470: definition moved into src/anon/unit_0016e8f8.cpp
 
 static inline s32 inRange(s32 v) {
     if (v == 0) return 0;

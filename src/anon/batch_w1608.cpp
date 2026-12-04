@@ -25,7 +25,7 @@ void OvlShop__ItemShop__DrawSelector(s32 a0, u32 a1, s32 a2);  // 0x002756f8: de
 
 void func_00138c10(u8*, s32);
 void func_00138c68(u8*, s32, s32);
-void func_00192cc0(u8*, u32*, s32);
+void YS__MESSAGE__Sprintf(u8*, u32*, s32);
 s32 func_0023aa18(u8*);
 s32 func_0023aa38(u8*);
 void func_0028dcc0(u8*, u8*);

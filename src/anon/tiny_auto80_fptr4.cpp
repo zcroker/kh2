@@ -2,10 +2,10 @@
 
 u32 func_001050d8(u32, u32, u32, u32);
 u32 func_00106420(u32, u32, u32, u32);
-u32 func_00113668(u32, u32, u32, u32);
-u32 func_0011ee58(u32, u32, u32, u32);  // set_vtbl_347940
-u32 func_00124c08(u32, u32, u32, u32);  // set_vtbl_347b88
-u32 func_001322f0(u32, u32, u32, u32);  // set_vtbl_347c00
+u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32);
+u32 kn__Model__dtor_base(u32, u32, u32, u32);  // set_vtbl_347940
+u32 kn__Motion__dtor_base(u32, u32, u32, u32);  // set_vtbl_347b88
+u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32);  // set_vtbl_347c00
 u32 func_001336f8(u32, u32, u32, u32);
 u32 func_00139d78(u32, u32, u32, u32);
 u32 func_0016a358(u32, u32, u32, u32);
@@ -91,7 +91,7 @@ u32 func_0016b558(u32, u32, u32, u32);
 u32 YS__VM__call_pc(u32, u32, u32, u32);
 u32 YS__OBJENTRY__ReadRequestSub(u32, u32, u32, u32);
 u32 func_00182838(u32, u32, u32, u32);
-u32 func_00186008(u32, u32, u32, u32);
+u32 YS__BTLOBJ___OVR__destroy(u32, u32, u32, u32);
 u32 func_00192048(u32, u32, u32, u32);
 u32 func_00194468(u32, u32, u32, u32);
 u32 func_001b6298(u32, u32, u32, u32);
@@ -191,15 +191,15 @@ extern u8 D_01d9e6f0;
 
 // 001063f0: moved to src/naka/libkn/memoryallocator.cpp
 
-u32 func_00112780(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00112780: definition moved into src/anon/unit_001117d8.cpp
+u32 kn__Friend__callFromScript(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00112780: definition moved into src/anon/unit_001117d8.cpp
 
-u32 func_00114800(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114800: definition moved into src/anon/unit_001142a0.cpp
+u32 kn__Donald__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114800: definition moved into src/anon/unit_001142a0.cpp
 
-u32 func_00114828(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114828: definition moved into src/anon/unit_001142a0.cpp
+u32 kn__Donald__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114828: definition moved into src/anon/unit_001142a0.cpp
 
-u32 func_00114918(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114918: definition moved into src/anon/unit_001142a0.cpp
+u32 kn__Goofy__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114918: definition moved into src/anon/unit_001142a0.cpp
 
-u32 func_00114940(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114940: definition moved into src/anon/unit_001142a0.cpp
+u32 kn__Goofy__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114940: definition moved into src/anon/unit_001142a0.cpp
 
 u32 func_00114b40(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114b40: definition moved into src/anon/unit_00114a90.cpp
 
@@ -209,9 +209,9 @@ u32 func_00114c78(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114c78: definition mo
 
 u32 func_00114ca0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114ca0: definition moved into src/anon/unit_00114a90.cpp
 
-u32 func_00114d90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114d90: definition moved into src/anon/unit_00114a90.cpp
+u32 kn__Mulan__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114d90: definition moved into src/anon/unit_00114a90.cpp
 
-u32 func_00114db8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114db8: definition moved into src/anon/unit_00114a90.cpp
+u32 kn__Mulan__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114db8: definition moved into src/anon/unit_00114a90.cpp
 
 u32 func_00114ee8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114ee8: definition moved into src/anon/unit_00114a90.cpp
 
@@ -255,29 +255,29 @@ u32 func_0011a4e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011a4e8: definition mo
 
 u32 func_0011ec00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011ec00: definition moved into src/anon/unit_0011c128.cpp
 
-u32 func_0011f550(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011f550: definition moved into src/anon/unit_0011c128.cpp
+u32 kn__ModelBG__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011f550: definition moved into src/anon/unit_0011c128.cpp
 
-u32 func_0011f578(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011f578: definition moved into src/anon/unit_0011c128.cpp
+u32 kn__ModelBG__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011f578: definition moved into src/anon/unit_0011c128.cpp
 
-u32 func_00120778(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00120778: definition moved into src/anon/unit_00120520.cpp
+u32 kn__ModelSKL__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00120778: definition moved into src/anon/unit_00120520.cpp
 
-u32 func_001207a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001207a0: definition moved into src/anon/unit_00120520.cpp
+u32 kn__ModelSKL__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001207a0: definition moved into src/anon/unit_00120520.cpp
 
-u32 func_00127fb8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00127fb8: definition moved into src/anon/unit_00127f40.cpp
+u32 kn__MotionPrototype0__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00127fb8: definition moved into src/anon/unit_00127f40.cpp
 
-u32 func_00127fe0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00127fe0: definition moved into src/anon/unit_00127f40.cpp
+u32 kn__MotionPrototype0__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00127fe0: definition moved into src/anon/unit_00127f40.cpp
 
-u32 func_00131720(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00131720: definition moved into src/anon/unit_00131418.cpp
+u32 kn__MotionRAW__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00131720: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_00131748(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00131748: definition moved into src/anon/unit_00131418.cpp
+u32 kn__MotionRAW__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00131748: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_00132540(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00132540: definition moved into src/anon/unit_00131418.cpp
+u32 kn__TEXAnmWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00132540: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_00132568(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00132568: definition moved into src/anon/unit_00131418.cpp
+u32 kn__TEXAnmWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00132568: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_001331d8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001331d8: definition moved into src/anon/unit_00131418.cpp
+u32 kn__UVScrollWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001331d8: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_00133200(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133200: definition moved into src/anon/unit_00131418.cpp
+u32 kn__UVScrollWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133200: definition moved into src/anon/unit_00131418.cpp
 
 u32 func_00133658(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133658: definition moved into src/anon/unit_00131418.cpp
 
@@ -289,9 +289,9 @@ extern "C" u32 func_00142398(u32, u32, u32, u32) asm("_ZN2dk11OctCollFile7getAtt
 
 u32 func_0014f870(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f870: definition moved into src/anon/unit_0014ecb8.cpp
 
-u32 func_0014f9e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f9e8: definition moved into src/anon/unit_0014ecb8.cpp
+u32 dk__INFORMATION__isOpenCounter(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f9e8: definition moved into src/anon/unit_0014ecb8.cpp
 
-u32 func_0014fb40(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014fb40: definition moved into src/anon/unit_0014ecb8.cpp
+u32 dk__INFORMATION__isOpenMissionGauge(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014fb40: definition moved into src/anon/unit_0014ecb8.cpp
 
 
 u32 func_00151100(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00151100: definition moved into src/anon/unit_0014ecb8.cpp
@@ -334,10 +334,10 @@ u32 func_0016ef28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016ef28: definition mo
 // 00182a78: moved to src/anon/unit_00182780.cpp
 
 // 001872e0: moved to src/anon/unit_00185d10.cpp
-u32 func_001872e0(u32 a0, u32 a1, u32 a2, u32 a3);
+u32 YS__BTLOBJ__turn_to_target(u32 a0, u32 a1, u32 a2, u32 a3);
 
 // 00187400: moved to src/anon/unit_00185d10.cpp
-u32 func_00187400(u32 a0, u32 a1, u32 a2, u32 a3);
+u32 YS__BTLOBJ__turn_to_target_range(u32 a0, u32 a1, u32 a2, u32 a3);
 
 void func_00188bf8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00188bf8: definition moved into src/anon/unit_00188848.cpp
 
@@ -349,15 +349,15 @@ u32 func_0018e140(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0018e140: definition mo
 
 // 00191a38: moved to src/yasui/libys/status.cpp
 
-u32 func_00194878(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194878: definition moved into src/anon/unit_00194790.cpp
+u32 YS__AREAINFO__IsKnown(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194878: definition moved into src/anon/unit_00194790.cpp
 
-u32 func_00194898(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194898: definition moved into src/anon/unit_00194790.cpp
+u32 YS__AREAINFO__IsIndoor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194898: definition moved into src/anon/unit_00194790.cpp
 
 u32 func_001948c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001948c0: definition moved into src/anon/unit_00194790.cpp
 
 u32 func_001948e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001948e0: definition moved into src/anon/unit_00194790.cpp
 
-u32 func_00194908(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194908: definition moved into src/anon/unit_00194790.cpp
+u32 YS__AREAINFO__IsGlow(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194908: definition moved into src/anon/unit_00194790.cpp
 
 u32 func_00195700(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00195700: definition moved into src/anon/unit_00194790.cpp
 

@@ -1,6 +1,6 @@
 #include "../common/types.h"
 extern "C" {
-void func_00167448(const char*);
+void iop_load_module(const char*);
 void sceCdInitEeCB(s32, void*, s32);
 void sceCdInit(s32);
 void func_002f7f18(s32);

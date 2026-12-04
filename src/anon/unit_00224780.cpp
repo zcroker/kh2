@@ -2100,7 +2100,7 @@ u32 func_0014abb8(void) asm("func_0014abb8");
 u32 func_0014abc8(void) asm("func_0014abc8");
 // get_data_359950
 void func_0014aa80(u32, s32, s32) asm("func_0014aa80");
-s32 func_001069a8(void) asm("func_001069a8");
+s32 kn__getCameraMulti(void) asm("kn__getCameraMulti");
 void func_001618f0(void) asm("func_001618f0");
 void func_001623b0(void) asm("func_001623b0");
 void func_002bbe80(void) asm("func_002bbe80");
@@ -2124,7 +2124,7 @@ void wtarget_00226bd0(u32 a0, u32, u32, u32) {
         func_0014aa80(func_0014abb8(), 15, 0);
         func_0014aa80(func_0014abc8(), 15, 0);
     }
-    if (func_001069a8() == 1) {
+    if (kn__getCameraMulti() == 1) {
         func_001618f0();
         func_001623b0();
     }
@@ -2194,7 +2194,7 @@ void func_00226d88(void) {
 
 // 00226da8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00226da8 {
-u32 func_0014a4c0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0014a4c0jjjjjjjj");
+u32 dk__SoftReset__enable(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z21dk__SoftReset__enablejjjjjjjj");
 void func_001384a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001384a0jjjjjjjj");
 /*TARGET 00226da8*/
 u32 func_00226da8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00226da8jjjjjjjj");
@@ -2202,7 +2202,7 @@ u32 func_00226da8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2;
     r4 = 0u;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_001384a0)(r4, r5, r6, r7, r8, r9, r10, r11);
-    return ((u32(*)())func_0014a4c0)();
+    return ((u32(*)())dk__SoftReset__enable)();
 }
 }  // namespace n00226da8
 
@@ -2218,7 +2218,7 @@ s32 func_00228378(void) asm("func_00228378");
 void func_0023d230(s32) asm("func_0023d230");
 u32 sa__EVENT__getEventPriority(void) asm("sa__EVENT__getEventPriority");
 // limit_15000_or_25000
-void func_00102c48(s32, u32, void*, s32) asm("func_00102c48");
+void FIELD__CreateThread(s32, u32, void*, s32) asm("FIELD__CreateThread");
 void func_00226ce8(s32) asm("func_00226ce8");
 /*TARGET 00226dc8*/
 void func_00226dc8(void) asm("func_00226dc8");
@@ -2231,7 +2231,7 @@ void func_00226dc8(void)
     func_002bc518();
     if (func_00228378()) {
         func_0023d230(0);
-        func_00102c48(1, sa__EVENT__getEventPriority(), (void*)func_00226ce8, 4096);
+        FIELD__CreateThread(1, sa__EVENT__getEventPriority(), (void*)func_00226ce8, 4096);
     } else {
         D_0035de27 = 1;
         func_00226ce8(0);
@@ -2546,7 +2546,7 @@ extern Ent D_0035db50[] asm("D_0035db50");
 void func_00102448(void*, s32) asm("func_00102448");
 s32 func_00197800(void) asm("func_00197800");
 void func_00197828(f32) asm("func_00197828");
-void func_001397d8(s32) asm("func_001397d8");
+void dk__Obj2D__leaveGroup(s32) asm("dk__Obj2D__leaveGroup");
 s32 func_00228378(void) asm("func_00228378");
 void func_0015f278(void) asm("func_0015f278");
 void* func_0014ac08(void) asm("func_0014ac08");
@@ -2621,7 +2621,7 @@ void func_002272b8(void* th) {
         for (;;) { if (D_0035de44 == 1) break; func_00102448(th, 0); }
         for (;;) { if (D_0035db10 == 2 && D_0035de24 && func_00197800()) break; func_00102448(th, 0); }
         func_00197828((f32)(D_0035de40 * 2));
-        func_001397d8(16);
+        dk__Obj2D__leaveGroup(16);
         if (func_00228378()) {
             func_0015f278();
             func_0014aa80(func_0014ac08(), 0, 0);

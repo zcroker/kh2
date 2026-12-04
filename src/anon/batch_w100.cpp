@@ -2,8 +2,8 @@
 
 namespace w100_a1 {
 extern "C" {
-void func_0011b6a8(f32*);
-void func_00106af0(f32*, f32*, f32, f32);
+void fmatrix_set_identity(f32*);
+void kn__Projection__makePerspective(f32*, f32*, f32, f32);
 
 // Build projection (screen) matrix from camera params: out = view * proj, then two viewport setups.
 // 00106c08: moved to src/naka/libkn/camera.cpp
@@ -36,7 +36,7 @@ extern "C" {
 void* func_0010c778(u32);
 void func_00135aa0(void*);
 u8* func_00111e38(u32);
-void func_00194668(u8*);
+void YS__OBJ__detach_camera(u8*);
 void func_00194468(u8*);
 void func_001c0e60(u8*);
 u32 func_001762c0(u8*, s32);
@@ -86,15 +86,15 @@ namespace w100_a6 {
 extern "C" {
 extern f32 D_004573e0;
 extern f32 D_004573e4;
-s32 func_00184478(u32);
+s32 YS__OBJ__is_moved_xz(u32);
 f32 func_0013fd10(u8*);
 f32 fabsf(f32);  // fabsf
-f32 func_0017ce80(f32, f32, f32);
+f32 YS__MATH__TurnRadian(f32, f32, f32);
 void func_00140150(u8*, f32);
 }
 
 extern "C" {
-void func_00140210(u8* o, u8* b, f32 k);  // 0x00140210: definition moved into src/anon/unit_0013fca8.cpp
+void dk__ObjCamera__auto_camera(u8* o, u8* b, f32 k);  // 0x00140210: definition moved into src/anon/unit_0013fca8.cpp
 }
 
 }
@@ -106,7 +106,7 @@ s32 func_001c3618(u32, s32);
 s32 func_0019c090(u8*);  // obj_is_enabled
 s32 YS__OBJ__can_control(u8*);  // vtable_call_slot64_flags
 void func_0016aef0(u8*, u8*);
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
 u8* func_001ce300(s32);  // to_1ce2a0_index_minus1
 void func_00176a60(u8*, f32);
@@ -160,12 +160,12 @@ extern "C" {
 extern E11 D_01c608c0[64];
 extern u32 D_003638d0;
 u8* YS__OBJ__Each(u8*);
-void func_001884d0(u8*, E11*);
+void YS__ACT__listen(u8*, E11*);
 }
 
 extern "C" {
 // 00188550: moved to src/anon/unit_00188550.cpp
-void func_00188550(void);
+void YS__ACT__ExecTask(void);
 }
 
 }
@@ -205,7 +205,7 @@ static inline QWord Scale(const QWord& a, f32 s)
 }
 extern "C" {
 // Build a basis matrix from forward a and side b: rows cross(a,b), cross(-a,..), -a, identity w row.
-void func_00193be8(void* self, const QWord* a, const QWord* b, QWord* m);  // 0x00193be8: definition moved into src/anon/unit_00193be8.cpp
+void YS__OBJ__make_matrix_sub(void* self, const QWord* a, const QWord* b, QWord* m);  // 0x00193be8: definition moved into src/anon/unit_00193be8.cpp
 }
 
 }
@@ -255,7 +255,7 @@ static inline Sub15* Next15(Obj15* o, Sub15* p) {
 extern "C" {
 extern f32 D_00349e10;
 void func_0019b180(Obj15*, u32);
-s32 func_00191a50(Obj15*, u32);
+s32 YS__STATUS__IsDisableZone(Obj15*, u32);
 s32 func_0019a1a0(Obj15*, Sub15*);
 
 void func_0019a048(Obj15* o, u32 arg);  // 0x0019a048: definition moved into src/anon/unit_00199688.cpp

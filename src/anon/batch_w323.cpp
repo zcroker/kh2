@@ -85,7 +85,7 @@ s32 ctarget(void*) asm("_Z16YS__OBJ__is_stopjjjj");
 void func_001d7a88(void*);
 void func_00194010(void*);
 void YS__MOTION__add_time(void*, f32);
-void func_0017f938(void*);
+void YS__MOTION__exec(void*);
 void YS__OBJ__move(void*);
 void kn__ModelObj__playAnimation(u32, f32);
 void func_001b9420(u8* self);  // 0x001b9420: definition moved into src/anon/unit_001b87a0.cpp
@@ -93,7 +93,7 @@ void func_001b9420(u8* self);  // 0x001b9420: definition moved into src/anon/uni
 
 #define FLD(T, o) (*(T*)((u8*)self + (o)))
 extern u8 D_0034a4f0[]; extern u8 D_0034a518[];
-void dk__INFO_BASE__update(void*); s32 func_00139d78(void*); void func_001506e0(void*);
+void dk__INFO_BASE__update(void*); s32 func_00139d78(void*); void dk__COUNTER__forceLeave(void*);
 void func_00138c40(void*, u32, u32); void func_00150260(void*, u32, s32, s32*);
 void func_00138c10(void*, s32); void func_001395a8(void*); void func_00139598(void*);
 void dk__COUNTER__update(u8* self);  // 0x00150328: definition moved into src/anon/unit_0014ecb8.cpp
@@ -111,7 +111,7 @@ struct Cam323 {
     ~Cam323() { func_001070e8(this); }
 } __attribute__((aligned(16)));
 extern "C" {
-Cam323* func_00106a60(s32);  // buffer_get_by_index
+Cam323* kn__getCamera(s32);  // buffer_get_by_index
 void dk__OctDrawFile__calcCameraRelative(u32, u8* o);  // 0x00147810: definition moved into src/anon/unit_00147140.cpp
 }
 extern "C" {

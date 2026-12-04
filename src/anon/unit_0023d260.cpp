@@ -179,8 +179,8 @@ u32 func_0023d438(void* a0, u32 a1) {
 
     s0 = s2 + 0x20;
     for (i = 3; i != -1; --i) {
-        func_00106ab8(s0);  // noop_ret
-        func_001070c8(s0 + 0x100);  // set_vtbl_34cc50
+        kn__Projection__Projection(s0);  // noop_ret
+        kn__Camera__Camera(s0 + 0x100);  // set_vtbl_34cc50
         s0 += 0x190;
     }
 
@@ -214,8 +214,8 @@ u32 func_0023d4f8(void* a0, u32 a1) {
 
     s0 = s2 + 0x20;
     for (i = 3; i != -1; --i) {
-        func_00106ab8(s0);  // noop_ret
-        func_001070c8(s0 + 0x100);  // set_vtbl_34cc50
+        kn__Projection__Projection(s0);  // noop_ret
+        kn__Camera__Camera(s0 + 0x100);  // set_vtbl_34cc50
         s0 += 0x190;
     }
 
@@ -481,7 +481,7 @@ void func_00107330(void*, f32, f32, f32) asm("func_00107330");
 void func_00107340(void*, f32, f32, f32) asm("func_00107340");
 void func_00107350(void*, f32, f32, f32) asm("func_00107350");
 void func_00107360(void*, f32) asm("func_00107360");
-void func_00107118(void*) asm("func_00107118");
+void kn__Camera__calcViewMatrix(void*) asm("kn__Camera__calcViewMatrix");
 s32 func_0013a1d8() asm("func_0013a1d8");
 void* func_001063c0(s32, s32) asm("func_001063c0");
 void YS__OBJDATA__clear(void*) asm("YS__OBJDATA__clear");
@@ -508,7 +508,7 @@ void Tz__MenuObj__CreateObj(Mgr23da00* m, s32 idx, s32 a2, s32 a3, s32 t0, s32 t
     func_00107340(cam, 0.0f, 0.0f, 55.0f);
     func_00107350(cam, 0.0f, -1.0f, 0.0f);
     func_00107360(cam, 0.0f);
-    func_00107118(cam);
+    kn__Camera__calcViewMatrix(cam);
     o->rot.unit();
     o->pos = V23da00(0.0f, 0.0f, 0.0f, 0.0f);
     o->scl = V23da00(1.0f, 1.0f, 1.0f, 1.0f);
@@ -617,12 +617,12 @@ struct W1705Owner {
     s32 handleB[4];             // 0x14c0
 };
 s32 func_001064a8(s32) asm("func_001064a8");
-void func_0011b6a8(W1705Mtx*) asm("func_0011b6a8");
+void fmatrix_set_identity(W1705Mtx*) asm("fmatrix_set_identity");
 void func_0011b7b0(W1705Mtx*, W1705Vec*) asm("func_0011b7b0");
 void func_0011c4e8(f32, s32, W1705Mtx*, W1705Motion*, s32, s32, s32) asm("func_0011c4e8");
 void kn__ModelObj__playAnimation(f32, s32) asm("kn__ModelObj__playAnimation");
 u8 u_call4_00139d78(s32) asm("_Z16u_call4_00139d78jjjj");
-f32 func_0014ce78(void) asm("func_0014ce78");
+f32 dk__Vsync__getFuncFrameTime(void) asm("dk__Vsync__getFuncFrameTime");
 void func_0023d820(W1705Owner*) asm("func_0023d820");
 f32 func_0023e700(W1705Owner*) asm("func_0023e700");
 /*TARGET 0023de00*/
@@ -638,7 +638,7 @@ void Tz__MenuObj__update(W1705Owner* o)
             return;
         }
         if (p->active) {
-            f32 dt = func_0014ce78();
+            f32 dt = dk__Vsync__getFuncFrameTime();
             W1705Motion* m;
             switch (p->state) {
             case 0: m = p->idle; break;
@@ -670,7 +670,7 @@ void Tz__MenuObj__update(W1705Owner* o)
             default: m = p->idle; break;
             }
             W1705Mtx* mtx = &p->mtx;
-            func_0011b6a8(mtx);
+            fmatrix_set_identity(mtx);
             W1705Vec r;
             asm volatile("sqc2 $vf0, 0(%0)" : : "r"(&r) : "memory");
             r.x = p->rot.x * 0.017453292f;

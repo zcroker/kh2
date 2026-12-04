@@ -18,7 +18,7 @@ namespace src0 {
 namespace w100_a11 { u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each"); }
 namespace src0 {
 }
-namespace w100_a11 { void func_001884d0(u8*, E11*) asm("func_001884d0"); }
+namespace w100_a11 { void YS__ACT__listen(u8*, E11*) asm("YS__ACT__listen"); }
 namespace src0 {
 
 }
@@ -26,8 +26,8 @@ namespace src0 {
 // 188550
 namespace src0 {
 using namespace w100_a11;
-void func_00188550(void) asm("func_00188550");
-void func_00188550(void) {
+void YS__ACT__ExecTask(void) asm("YS__ACT__ExecTask");
+void YS__ACT__ExecTask(void) {
     E11* e = D_01c608c0;
     s32 i;
     for (i = 0; i < 64; i++, e++) {
@@ -36,7 +36,7 @@ void func_00188550(void) {
         p = 0;
         while ((p = YS__OBJ__Each(p)) != 0) {
             if (e->t <= 0.0f) {
-                func_001884d0(p + 768, e);
+                YS__ACT__listen(p + 768, e);
                 continue;
             }
             u32 a = e->a, b = e->b;
@@ -60,17 +60,17 @@ struct S188 { u32 a; u32 b; u32 c; };
 extern S188 D_01c608c0[] asm("D_01c608c0");
 extern u32 D_01c60bc0 asm("D_01c60bc0");
 extern u32 D_00351214 asm("D_00351214");
-void func_00188550(void) asm("func_00188550");
+void YS__ACT__ExecTask(void) asm("YS__ACT__ExecTask");
 
 }
 
 // 188670
 namespace src1 {
-void func_00188670(void) asm("func_00188670");
-void func_00188670(void) {
+void YS__ACT__Init(void) asm("YS__ACT__Init");
+void YS__ACT__Init(void) {
     for (int i = 0; i < 64; i++) D_01c608c0[i].a = 0;
     D_01c60bc0 = 0;
-    func_00102788(D_00351214, 0, 0, func_00188550);
+    func_00102788(D_00351214, 0, 0, YS__ACT__ExecTask);
 }
 }
 
@@ -123,8 +123,8 @@ u32 YS__ACT__is_damage_motion(void*) asm("YS__ACT__is_damage_motion");
 
 // 188758
 namespace src4 {
-u32 func_00188758(B156* t) asm("func_00188758");
-u32 func_00188758(B156* t) {
+u32 YS__ACT__can_control(B156* t) asm("YS__ACT__can_control");
+u32 YS__ACT__can_control(B156* t) {
     u32 r = 0;
     if (*(u32*)((u8*)t + 140)) {
         u8 b = t->bit;

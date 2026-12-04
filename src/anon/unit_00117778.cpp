@@ -41,11 +41,11 @@ struct Stitch {
     QM m2;
     QM m3;
 };
-void M_identity(QM*) asm("_Z13func_0011b6a8Pv");
+void M_identity(QM*) asm("_Z20fmatrix_set_identityPv");
 void M_rotateZ(QM*, f32) asm("_ZN2kn7FMatrix7rotateZEf");
 f32 FixRadian(f32) asm("_ZN2YS4MATH9FixRadianEf");
 extern "C" {
-QV func_0017ff68(u8*);
+QV YS__MOTION__get_trans(u8*);
 extern QV D_003a99e0;
 }
 // The matrix is a plain f32[4][4]: the column stores then may alias the temp vector reads, so they stay grouped.
@@ -54,7 +54,7 @@ void Stitch_update_obj_pos(Stitch* self) asm("_ZN2kn6Stitch14update_obj_posEv");
 void Stitch_update_obj_pos(Stitch* self) {
     QV* p = &self->pos;
     f32 k = 0.50364399f;
-    QV r = func_0017ff68(&self->owner->sub);
+    QV r = YS__MOTION__get_trans(&self->owner->sub);
     M_identity(&self->m0);
     M_rotateZ(&self->m0, FixRadian(self->pos.w - r.w));
     self->m0.row(3) = *p * k;

@@ -247,8 +247,8 @@ u8* func_001063c0(u32, u32) asm("func_001063c0");
 void func_00239700(u8*) asm("func_00239700");
 u32 func_0013e678(void) asm("func_0013e678");
 void dk__Exp__create(u8*, u32, u32, u32) asm("dk__Exp__create");
-void func_001391a8(u8*, V4*) asm("func_001391a8");
-void func_0014f648(u32) asm("func_0014f648");
+void dk__Sprite3D__setPos(u8*, V4*) asm("dk__Sprite3D__setPos");
+void dk__INFORMATION__openNextExp(u32) asm("dk__INFORMATION__openNextExp");
 extern u8 D_00347e60[] asm("D_00347e60");
 extern u8 D_0034ab80[] asm("D_0034ab80");
 void dk__Exp__print(V4* pos, u32 a, u32 b) asm("dk__Exp__print");
@@ -264,8 +264,8 @@ void dk__Exp__print(V4* pos, u32 a, u32 b) {
     dk__Exp__create(o, 16, func_0013e678(), a);
     V4 t;
     QCOPY(&t, pos);
-    func_001391a8(o, &t);  // vec_copy_at416_if_diff
-    func_0014f648(b);
+    dk__Sprite3D__setPos(o, &t);  // vec_copy_at416_if_diff
+    dk__INFORMATION__openNextExp(b);
 }
 }  // namespace n0015b680
 
@@ -288,22 +288,22 @@ extern "C" void func_0015b778(void) {}
 // ---- 0x0015b780 (src/anon/batch_w4.cpp)
 namespace n0015b780 {
 void func_00139858(s32) asm("func_00139858");
-void func_00139ab0(s32) asm("func_00139ab0");
+void dk__Obj2D__resetPauseGroup(s32) asm("dk__Obj2D__resetPauseGroup");
 void dk__Exp__on(void) asm("dk__Exp__on");
 void dk__Exp__on(void) {
     func_00139858(15);
-    func_00139ab0(15);
+    dk__Obj2D__resetPauseGroup(15);
 }
 }  // namespace n0015b780
 
 // ---- 0x0015b7a0 (src/anon/batch_w5.cpp)
 namespace n0015b7a0 {
 void func_001398d0(u32) asm("func_001398d0");
-void func_00139a38(u32) asm("func_00139a38");
+void dk__Obj2D__setPauseGroup(u32) asm("dk__Obj2D__setPauseGroup");
 void func_0015b7a0(void) asm("func_0015b7a0");
 void func_0015b7a0(void) {
     func_001398d0(15);
-    func_00139a38(15);
+    dk__Obj2D__setPauseGroup(15);
 }
 }  // namespace n0015b7a0
 

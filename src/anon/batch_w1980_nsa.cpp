@@ -65,10 +65,10 @@ struct W1980Bits81 {
 };
 struct W1980Self81 { u8 pad[0x30]; W1980V81 dir; void* ctx; W1980List81* list; u8 pad2[8]; W1980V81 pos; W1980Bits81 bits; };
 extern "C" {
-void func_00134408(void);
-void func_00134428(s32, u64);
-void func_00134450(s32);
-void func_001342c8(void*, s32, s32);
+void kn__Vif1__openGsRegisterPacket(void);
+void kn__Vif1__setGsRegisterPacket(s32, u64);
+void kn__Vif1__closeGsRegisterPacket(s32);
+void kn__Vif1__addGsDirectPacket(void*, s32, s32);
 extern u8 D_00340fd0;
 extern u8 D_00341000;
 extern u8 D_00341030;

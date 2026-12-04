@@ -8,14 +8,14 @@
 struct TASK;
 
 extern "C" {
-void func_00167f38(s32);
+void pad_set_button_map(s32);
 void* func_00102508_r(void*, u32) asm("_ZN12TASK_MANAGER6CreateEPvj");
 extern u8 D_0038aa50[];
 struct FieldMode { u32 vt; void* manager; u8 pad8[24]; void* setup; void* ensure; u32 f28; };
 extern FieldMode D_0032b968_m asm("D_0032b968");
 void func_001050b8(void);
 void func_00102b68_v(void) asm("func_00102b68");
-void func_0014a188(void);
+void dk__Field__init(void);
 void gb__PLAYER_CAMERA__exec(void);
 extern u8 D_0032b998_b asm("D_0032b998");
 void func_00170a50(void);
@@ -31,11 +31,11 @@ void func_0013f050(s32);
 
 // 0x102a70 (not in the layout): field set-up.
 void func_00102a70(TASK* t) {
-    func_00167f38(1);
+    pad_set_button_map(1);
     D_0032b968_m.manager = func_00102508_r(D_0038aa50, 0x14000);
     func_001050b8();
     func_00102b68_v();
-    func_0014a188();
+    dk__Field__init();
     gb__PLAYER_CAMERA__exec();
     if (D_0032b998_b) func_00170a50();
     func_00168fa8();
@@ -82,13 +82,13 @@ extern "C" u32 func_00102b68(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 extern "C" {
 // 0x102b90 (not in the layout): field clean-up.
-void func_001369b8(void);
+void dk__BGSE__fieldExit(void);
 void func_00136b00(void);
 void func_00104e18(void);
 void func_002b9e80_v(void) asm("func_002b9e80");
 void func_00102448(TASK*, s32);  // Tz::TaskYield
 void func_00102b90(TASK* t) {
-    func_001369b8();
+    dk__BGSE__fieldExit();
     func_00136b00();
     func_00104e18();
     func_002b9e80_v();
@@ -133,7 +133,7 @@ u32 func_00102c18(u32 a0, u32 a1, u32 a2, u32 a3) {
 extern "C" {
 void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32);
 extern u32 D_0032b96c;
-void func_00102c48(u32 a, u32 b, u32 c, u32 d) {
+void FIELD__CreateThread(u32 a, u32 b, u32 c, u32 d) {
     TASK_MANAGER__create_thread(D_0032b96c, a, b, c, d);
 }
 }
@@ -164,8 +164,8 @@ struct S102c90 {
 };
 extern S102c90 D_0032b968_s asm("D_0032b968");
 extern u32 D_0032b930;
-void wtarget_00102c90(u32 a, u32 b, u32, u32) asm("_Z16wtarget_00102c90jjjj");
-void wtarget_00102c90(u32 a, u32 b, u32, u32) {
+void field_static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z26field_static_init_destructjjjj");
+void field_static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         D_0032b968_s.vt = &D_0032b930;
         D_0032b968_s.f4 = 0;
@@ -180,7 +180,7 @@ void wtarget_00102c90(u32 a, u32 b, u32, u32) {
 }
 
 // 0x102cf0: its _GLOBAL__I_ stub.
-u32 func_00102c90_u(u32, u32, u32, u32) asm("_Z16wtarget_00102c90jjjj");
+u32 func_00102c90_u(u32, u32, u32, u32) asm("_Z26field_static_init_destructjjjj");
 extern "C" u32 func_00102cf0(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00102c90_u(0x00000001u, 0x0000ffffu, a2, a3);
 }

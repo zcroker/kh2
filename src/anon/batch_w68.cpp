@@ -55,7 +55,7 @@ static inline f32 dot1(f32* v, f32* pl) {
             : "=f"(d) : "r"(v), "r"(pl) : "$8", "memory");
     return d;
 }
-s32 func_00146c08(f32* pl, f32* box);  // 0x00146c08: definition moved into src/anon/unit_00145600.cpp
+s32 dk__OcclusionFrustum__culling(f32* pl, f32* box);  // 0x00146c08: definition moved into src/anon/unit_00145600.cpp
 
 /* ---- 001519f8 ---- */
 s32 func_0023aa98(void*);
@@ -63,7 +63,7 @@ f32 func_00151690(void*);  // scale_ratio_2888_2880
 void YI__SEQUENCE__SetScaleX(void*, f32);  // obj_set_float312_and_flags
 void func_00138c68(void*, s32, u32);
 
-void func_001519f8(u8* p);  // 0x001519f8: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__MISSION_GAUGE__updateGauge(u8* p);  // 0x001519f8: definition moved into src/anon/unit_0014ecb8.cpp
 
 /* ---- 0015c0f8 ---- */
 struct Alloc1;
@@ -120,7 +120,7 @@ s32 YS__WEAPON__is_equip(void*);
 struct Slot4 { void* obj; u32 val; };
 extern Slot4 D_01c61970[];
 struct Prop4 { u32 f0, f4, val; };
-Prop4* func_00168b38(void*, u32, u32);  // entry_array_find_nth
+Prop4* bar_find_nth(void*, u32, u32);  // entry_array_find_nth
 void func_001aadb0(u32);
 static inline bool has4(Prop4* p) { return p && p->val; }
 
@@ -193,7 +193,7 @@ s32 func_001de568(void*);
 void sa__EVENT__leaveAllEffect(void);  // 0x0022e288: definition moved into src/anon/unit_0022d358.cpp
 
 /* ---- 0023ec48: out = obj->mtx(+128) * m (VU0) ---- */
-void func_0011d6c0(u32, u32, f32*);
+void kn__ModelObj__getPartMatrix(u32, u32, f32*);
 f32* func_0023ec48(f32* out, u8* obj, u32 a2);  // 0x0023ec48: definition moved into src/anon/unit_0023e5d0.cpp
 
 /* ---- 0024c568 ---- */

@@ -47,8 +47,8 @@ f32 W1680_getScreenZ(void*) asm("_ZNK2kn10Projection10getScreenZEv");
 s32 YS__TARGET__each(W1680Tgt*, s32);
 s32 func_00112d90(W1680Tgt*);
 void* kn__getProjection(s32);
-W1680Cam* func_00106a60(s32);
-W1680QW func_00190388(W1680Tgt*);
+W1680Cam* kn__getCamera(s32);
+W1680QW YS__TARGET__get_pos(W1680Tgt*);
 f32 fabsf(f32);
 void func_0011a938(W1680Self2* self, W1680Tgt* out, f32 fx, f32 fy);  // 0x0011a938: definition moved into src/anon/unit_0011a660.cpp
 }

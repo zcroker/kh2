@@ -31,9 +31,9 @@ extern "C" {
 W1965aV* YS__OBJ__get_pos(u8*);
 W1965aV YS__OBJ__get_dir(u8*);
 W1965aV YS__MATH__VectorRotY(const W1965aV&, f32);
-s32 func_0018f010(W1965aTgt*);
+s32 YS__ATTACK__is_guard(W1965aTgt*);
 void YS__BTLOBJ__set_hitback(u8*, W1965aV*, f32);
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
 void YS__TRPLAYER__ExecReflect(u8* o, s32 a1, W1965aTgt* t);  // 0x001cf320: definition moved into src/anon/unit_001cf0b0.cpp
 }

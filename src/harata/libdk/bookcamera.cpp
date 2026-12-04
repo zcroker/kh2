@@ -80,12 +80,12 @@ void dk__ObjCamera__cancelSubjective(f32);
 f32 func_0013fd10(BcCam*);
 void func_0013fd78(BcCam*);
 s32 func_0019c4d0(BcTarget*);
-void func_0013fdf0(BcCam*, BcPad*, f32);
+void dk__ObjCamera__objectiveUpDown(BcCam*, BcPad*, f32);
 s32 func_001584f8(BcPad*);
 s32 func_00158548(BcPad*);
 f32 func_0017ce10(f32);
-f32 func_0017ce80(f32, f32, f32);
-void func_0011b6a8(M4*);
+f32 YS__MATH__TurnRadian(f32, f32, f32);
+void fmatrix_set_identity(M4*);
 void func_0011b720(M4*, f32);
 s32 func_00167f18(s32);
 s32 dk__ObjCamera__collision_2(V4*, V4*, V4*, s32, s32);
@@ -119,14 +119,14 @@ u8* BookCamera::create(u8* book) {
 
 extern "C" {
 
-void func_00158ac8(BcCam* c) {
+void dk__BookCamera__saveState(BcCam* c) {
     VAssign((V4*)&D_0034a9c0, &c->v144);
     VAssign((V4*)&D_0034a9d0, &c->v112);
     D_0034a9e0 = c->f72;
     D_0034a9e4 = c->out;
 }
 
-void func_00158b20(BcCam* c) {
+void dk__BookCamera__restoreState(BcCam* c) {
     c->f72 = D_0034a9e0;
     c->out = D_0034a9e4;
     *(BcVec*)&c->v144 = D_0034a9c0;
@@ -149,7 +149,7 @@ void dk__DangleCamera__control(BcPad* a, BcCam* b) {
         b->val -= D_004f35a4 * a->speed * k;
         b->out = b->val = func_0017ce10(b->val);
     }
-    if (!func_0019c4d0(b->target)) func_0013fdf0(b, a, k);
+    if (!func_0019c4d0(b->target)) dk__ObjCamera__objectiveUpDown(b, a, k);
     dk__DangleCamera__calcEyeTarget(b);
 }
 
@@ -159,12 +159,12 @@ void dk__DangleCamera__calcEyeTarget(BcCam* c) {
     f32 d = *(f32*)(p + 0x48) - *(f32*)(p + 0xd0);
     f32 dt = D_00349e10;
     f32 h = *(f32*)(p + 0xd8) * (d * d);
-    *(f32*)(p + 0x4c) = func_0017ce80(*(f32*)(p + 0x4c), *(f32*)(p + 0x50), D_004f35a8 * dt);
+    *(f32*)(p + 0x4c) = YS__MATH__TurnRadian(*(f32*)(p + 0x4c), *(f32*)(p + 0x50), D_004f35a8 * dt);
     V4 v;
     v.w = v.y = v.x = 0.0f;
     v.z = *(f32*)(p + 0x48);
     M4 m;
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     func_0011b720(&m, *(f32*)(p + 0x4c));
     ApplyTo(&v, &m, &v);
     VAddTo((V4*)(p + 0x60), (V4*)(p + 0x80), &v);
@@ -174,7 +174,7 @@ void dk__DangleCamera__calcEyeTarget(BcCam* c) {
 void dk__DangleCamera__update(BcCam* c) {
     s32 mode = func_00167f18(0);
     if (!c->target->vt->IsValid(c->target)) return;
-    func_00158ac8(c);
+    dk__BookCamera__saveState(c);
     if (D_0034a9e8 == 1) {
         BcVec pos = func_0016c2b0(c->target);
         BcSeg seg;
@@ -194,7 +194,7 @@ void dk__DangleCamera__update(BcCam* c) {
     } else {
         dk__DangleCamera__control((BcPad*)mode, c);
         if (dk__ObjCamera__collision_2(&c->v112, &c->v128, &c->v96, 1, 1)) {
-            func_00158b20(c);
+            dk__BookCamera__restoreState(c);
             dk__DangleCamera__calcEyeTarget(c);
             dk__ObjCamera__collision_2(&c->v112, &c->v128, &c->v96, 1, 1);
         }

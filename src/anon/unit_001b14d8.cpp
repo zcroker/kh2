@@ -61,7 +61,7 @@ u1b14d8_frame::Fog1b1560* f1b1560_getFogDefault(void) asm("_ZN2dk8MapColor13getF
 s32 func_001b1b58_e(u1b14d8_frame::Eff1b1560*) asm("func_001b1b58");
 void func_001b1ab8_e(u1b14d8_frame::Eff1b1560*) asm("func_001b1ab8");
 void func_0015efa0(u8, u8, u8);
-void func_0015ca40(u8, u8, u8, f32, f32, f32, f32);
+void dk__MapColor__setDefaultFog(u8, u8, u8, f32, f32, f32, f32);
 void dk__Map__noDrawAll(void);
 void func_0015f548(void);
 void YS__LIGHT__Exec(void)
@@ -94,7 +94,7 @@ void YS__LIGHT__Exec(void)
         e = next;
     }
     func_0015efa0(col.r, col.g, col.b);
-    func_0015ca40(fog.c.r, fog.c.g, fog.c.b, fog.near, fog.far, fog.min, fog.max);
+    dk__MapColor__setDefaultFog(fog.c.r, fog.c.g, fog.c.b, fog.near, fog.far, fog.min, fog.max);
     if (!(col.r | col.g | col.b)) {
         if (!D_00350e8c) {
             dk__Map__noDrawAll();

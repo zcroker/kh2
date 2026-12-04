@@ -84,7 +84,7 @@ struct W2043b_Hdl { W2043b_Tg* p; u8 pad[0x1c]; };
 struct W2043b_Res { W2043b_Vq a; W2043b_Vq b; };
 struct W2043b_Ent { W2043b_Vq v; u8 pad[8]; u32 f18; };
 struct W2043b_Obj { u8 p0[4]; u32 f4; u8 p1[0x620 - 8]; void* f620; s32 f624; };
-void* func_00106a60(s32) asm("func_00106a60");
+void* kn__getCamera(s32) asm("kn__getCamera");
 void kn__Camera__getPosition(void*, W2043b_Vq*) asm("kn__Camera__getPosition");
 void* func_001050d8(u32) asm("func_001050d8");
 void YS__ATTACK__ATTACK_2(void*, u32, u32, u32, u32, s32, s32) asm("YS__ATTACK__ATTACK_2");
@@ -92,19 +92,19 @@ void func_00190128(void*) asm("func_00190128");
 void* YS__TARGET__each(W2043b_Hdl*, void*) asm("YS__TARGET__each");
 s32 func_00112d90(W2043b_Hdl*) asm("func_00112d90");
 s32 func_001901c0(W2043b_Hdl*) asm("func_001901c0");
-s32 func_0018d940(void*, W2043b_Tg*) asm("func_0018d940");
+s32 YS__ATTACK__is_strike(void*, W2043b_Tg*) asm("YS__ATTACK__is_strike");
 s32 func_0019c410(W2043b_Tg*) asm("func_0019c410");
 void* func_00112f88(W2043b_Hdl*) asm("func_00112f88");
 void YS__COLLISION__set(W2043b_Res*, W2043b_Tg*, void*) asm("YS__COLLISION__set");
 W2043b_Ent* YS__ATTACK__strike(void*, W2043b_Tg*, u32, u32) asm("YS__ATTACK__strike");
-void func_0018ca10(W2043b_Ent*) asm("func_0018ca10");
+void YS__DAMAGE__Free(W2043b_Ent*) asm("YS__DAMAGE__Free");
 void YS__PRIZE__Appear(W2043b_Vq*, s32) asm("YS__PRIZE__Appear");
 /*TARGET 00118378*/
 void func_00118378(W2043b_Obj* o, s32 a1) asm("func_00118378");
 void func_00118378(W2043b_Obj* o, s32 a1) {
     W2043b_Vq base;
     W2043b_Vq dir;
-    kn__Camera__getPosition(func_00106a60(1), &base);
+    kn__Camera__getPosition(kn__getCamera(1), &base);
     if (o->f620 == 0) {
         void* p = func_001050d8(208);
         YS__ATTACK__ATTACK_2(p, o->f4, 0, 1210, 0, -1, -1);
@@ -121,7 +121,7 @@ void func_00118378(W2043b_Obj* o, s32 a1) {
         if (!func_00112d90(&it)) continue;
         if (!func_001901c0(&it)) continue;
         W2043b_Tg* t = it.p;
-        if (!func_0018d940(o->f620, t)) continue;
+        if (!YS__ATTACK__is_strike(o->f620, t)) continue;
         if (func_0019c410(t)) continue;
         void* v = func_00112f88(&it);
         if (!v) continue;
@@ -133,7 +133,7 @@ void func_00118378(W2043b_Obj* o, s32 a1) {
         s32 f = (e->f18 & 1) ^ 1;
         e->v = dir;
         t->vt->f64(t, e);
-        func_0018ca10(e);
+        YS__DAMAGE__Free(e);
         if (!f) continue;
         if (!t->vt->f60(t)) YS__PRIZE__Appear(&r.b, 111);
     }
@@ -207,7 +207,7 @@ u32 func_00118328(Who1185b0*) asm("_Z13func_00118328j");
 void kn__Stitch__calc_move_target(Who1185b0*, s32) asm("kn__Stitch__calc_move_target");
 void func_001168c0(Who1185b0*) asm("func_001168c0");
 s32 func_00116d08(Who1185b0*) asm("func_00116d08");
-void func_0017f488(void*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, f32, f32, void*) asm("func_0017f5e0");
 void* kn__Stitch__startEffect(Who1185b0*, s32, Model1185b0*, s32, s32, s32, s32, s32) asm("kn__Stitch__startEffect");
 void func_00117b20(Who1185b0*, void*) asm("func_00117b20");
@@ -265,7 +265,7 @@ s32 func_001185b0(Who1185b0* w, void* e, Tgt1185b0* t, s32* score, u8 check)
         w->dir.zero();
         w->from = w->to;
         if (w->state == 2) {
-            func_0017f488((u8*)w->model + 320, 203, 0.0f, 0.0f);
+            YS__MOTION__start_2((u8*)w->model + 320, 203, 0.0f, 0.0f);
             func_0017f5e0((u8*)w->model + 320, 0, 0.0f, 0.0f, 0);
             kn__Stitch__startEffect(w, 12, 0, -1, 203, 0, 1, 0);
             func_00117b20(w, kn__Stitch__startEffect(w, 13, w->model, 19, 203, 0, 1, 0));

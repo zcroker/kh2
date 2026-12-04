@@ -90,14 +90,14 @@ struct Item11d740 {
 s32 func_0010ae90();
 void func_0010a918(s32);
 void func_00108698(Pkt11d740*);
-Mdl11d740* func_00124748(Mdl11d740*, u32);
+Mdl11d740* kn__ModelMulti__getModel(Mdl11d740*, u32);
 void func_0010ab08(s32);
-void func_00134408();
-void func_00134428(s32, u64);
-void func_00134450(s32);
+void kn__Vif1__openGsRegisterPacket();
+void kn__Vif1__setGsRegisterPacket(s32, u64);
+void kn__Vif1__closeGsRegisterPacket(s32);
 void func_00108998(s32);
-void func_0011f120(Mdl11d740*, s32);
-void func_0011f1a8(Mdl11d740*, s32);
+void kn__Model__pushDisplayFlag(Mdl11d740*, s32);
+void kn__Model__popDisplayFlag(Mdl11d740*, s32);
 // draw a null-terminated list of child models under a parent matrix, then the owner's own model
 void func_0011d740(Self11d740* s, s32 a1, Desc11d740* desc, s32 a3, M11d740* own, M11d740* parent, Item11d740** list, s32 mode);  // 0x0011d740: definition moved into src/anon/unit_0011c128.cpp
 

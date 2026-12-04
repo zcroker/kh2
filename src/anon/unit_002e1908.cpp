@@ -124,7 +124,7 @@ Cam1998Mtx34 func_002e1108(s32) asm("func_002e1108");
 Cam1998Vec* YS__OBJ__get_pos(Cam1998Act*) asm("YS__OBJ__get_pos");
 void func_0016ace0(Cam1998Act*, const Cam1998Vec&) asm("func_0016ace0");
 void func_0016b070(Cam1998Act*, Cam1998Vec*) asm("func_0016b070");
-void func_0011b6a8(Cam1998Mtx*) asm("func_0011b6a8");
+void fmatrix_set_identity(Cam1998Mtx*) asm("fmatrix_set_identity");
 void func_0011b720(Cam1998Mtx*, f32) asm("func_0011b720");
 void func_002d08b8(Cam1998Vec*, const Cam1998Mtx&) asm("func_002d08b8");
 extern "C" void func_002e1998(void*, Cam1998Act* o)
@@ -145,7 +145,7 @@ extern "C" void func_002e1998(void*, Cam1998Act* o)
             q = q3;
             func_0016ace0(o, q);
         }
-        func_0011b6a8(&inv);
+        fmatrix_set_identity(&inv);
         func_0011b720(&inv, 3.1415927f);
         inv = view * inv;
         func_002d08b8(&pos, inv);
@@ -205,7 +205,7 @@ extern void* D_0034e948 asm("D_0034e948");
 W2024b_Vec* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void func_002e10d0(W2024b_Mtx*, W2024b_Cam*) asm("func_002e10d0");
 void func_002e1140(W2024b_Mtx*, W2024b_Cam*) asm("func_002e1140");
-void func_0011b6a8(void*) asm("func_0011b6a8");
+void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
 void func_002d08b8(W2024b_Vec*, const W2024b_Mtx*) asm("func_002d08b8");
 extern "C" void func_002e1d28(void* self, W2024b_Obj* o) {
     W2024b_Cam* c = D_00361f60;
@@ -218,7 +218,7 @@ extern "C" void func_002e1d28(void* self, W2024b_Obj* o) {
         W2024b_obj_set_pos_trans(o, YS__OBJ__get_pos(D_0034e948));
         func_002e10d0(&a, c);
         func_002e1140(&b, c);
-        func_0011b6a8(&m);
+        fmatrix_set_identity(&m);
         m.m[1] = a.m[1];
         W2024b_vouter(m.m[0], m.m[1], b.m[2], &q);
         W2024b_vouter(m.m[2], m.m[0], m.m[1], &q);
@@ -278,7 +278,7 @@ void func_002ce958(Obj57*, s32, u32, s32) asm("func_002ce958");
 void func_002e34b8(u8*) asm("func_002e34b8");
 void func_002ceae8(Obj57*, char*, u8*) asm("func_002ceae8");
 u32 func_001708f8(char*, s32) asm("func_001708f8");
-Rec57* func_00168b38(u32, s32, s32) asm("func_00168b38");
+Rec57* bar_find_nth(u32, s32, s32) asm("bar_find_nth");
 void func_002e34c0(u8*, u32) asm("func_002e34c0");
 void func_002e64b0(u32) asm("func_002e64b0");
 u32 func_001050c8(void) asm("func_001050c8");
@@ -286,7 +286,7 @@ void* func_001063c0(s32, u32) asm("func_001063c0");
 void Ti__Afp__Afp(void*, u32) asm("Ti__Afp__Afp");
 void Ti__MiniGame__create_task(s32, u8*) asm("Ti__MiniGame__create_task");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
-u8* func_0016b740(s32) asm("func_0016b740");
+u8* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_002e2350(Obj57*) asm("func_002e2350");
 extern "C" void func_002e1f70(Obj57* o, u32 a)
 {
@@ -297,10 +297,10 @@ extern "C" void func_002e1f70(Obj57* o, u32 a)
     func_002ceae8(o, name, (u8*)"eh_22");
     u32 h = func_001708f8(name, -1);
     o->h = h;
-    func_00168b38(h, 42, 0);  // entry_array_find_nth
-    func_002e34c0(o->sub, func_00168b38(h, 42, 0)->v);
-    func_00168b38(h, 42, 1);  // entry_array_find_nth
-    u32 x = func_00168b38(h, 42, 1)->v;
+    bar_find_nth(h, 42, 0);  // entry_array_find_nth
+    func_002e34c0(o->sub, bar_find_nth(h, 42, 0)->v);
+    bar_find_nth(h, 42, 1);  // entry_array_find_nth
+    u32 x = bar_find_nth(h, 42, 1)->v;
     func_002e64b0(x);
     void* m = func_001063c0(12, func_001050c8());
     Ti__Afp__Afp(m, x);
@@ -309,7 +309,7 @@ extern "C" void func_002e1f70(Obj57* o, u32 a)
     u8* p = D_0034e948;
     func_0016bd60(p, 53);
     *(u32*)(p + 264) |= 1;
-    p = func_0016b740(2113);
+    p = YS__OBJ__SearchByEntry(2113);
     func_0016bd60(p, 54);
     *(u32*)(p + 264) |= 1;
     func_002e2350(o);
@@ -347,7 +347,7 @@ void func_002ce958(Obj57*, s32, u32, s32) asm("func_002ce958");
 void func_002e34b8(u8*) asm("func_002e34b8");
 void func_002ceae8(Obj57*, char*, u8*) asm("func_002ceae8");
 u32 func_001708f8(char*, s32) asm("func_001708f8");
-Rec57* func_00168b38(u32, s32, s32) asm("func_00168b38");
+Rec57* bar_find_nth(u32, s32, s32) asm("bar_find_nth");
 void func_002e34c0(u8*, u32) asm("func_002e34c0");
 void func_002e64b0(u32) asm("func_002e64b0");
 u32 func_001050c8(void) asm("func_001050c8");
@@ -355,7 +355,7 @@ void* func_001063c0(s32, u32) asm("func_001063c0");
 void Ti__Afp__Afp(void*, u32) asm("Ti__Afp__Afp");
 void Ti__MiniGame__create_task(s32, u8*) asm("Ti__MiniGame__create_task");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
-u8* func_0016b740(s32) asm("func_0016b740");
+u8* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_002e2350(Obj57*) asm("func_002e2350");
 extern u8* D_0034e948 asm("D_0034e948");
 struct Rec83 { u8 pad[8]; u32 v; };
@@ -368,7 +368,7 @@ void func_002ce958_102666(Obj83*, s32, u32, s32) asm("func_002ce958");
 void func_002e34b8(u8*) asm("func_002e34b8");
 void func_002ceae8_102666(Obj83*, char*, u8*) asm("func_002ceae8");
 u32 func_001708f8(char*, s32) asm("func_001708f8");
-Rec83* func_00168b38_102666(u32, s32, s32) asm("func_00168b38");
+Rec83* func_00168b38_102666(u32, s32, s32) asm("bar_find_nth");
 void func_002e34c0(u8*, u32) asm("func_002e34c0");
 void func_002e64b0(u32) asm("func_002e64b0");
 u32 func_001050c8(void) asm("func_001050c8");
@@ -376,7 +376,7 @@ void* func_001063c0(s32, u32) asm("func_001063c0");
 void Ti__Afp__Afp(void*, u32) asm("Ti__Afp__Afp");
 void Ti__MiniGame__create_task(s32, u8*) asm("Ti__MiniGame__create_task");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
-u8* func_0016b740(s32) asm("func_0016b740");
+u8* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_002e2350_102666(Obj83*) asm("func_002e2350");
 extern "C" void func_002e20d8(Obj83* o, u32 a)
 {
@@ -399,7 +399,7 @@ extern "C" void func_002e20d8(Obj83* o, u32 a)
     u8* p = D_0034e948;
     func_0016bd60(p, 53);
     *(u32*)(p + 264) |= 1;
-    p = func_0016b740(2113);
+    p = YS__OBJ__SearchByEntry(2113);
     func_0016bd60(p, 54);
     *(u32*)(p + 264) |= 1;
     func_002e2350_102666(o);
@@ -667,7 +667,7 @@ s32 func_00197920(void) asm("func_00197920");
 s32 kn__getProjection(s32) asm("kn__getProjection");
 void kn__Projection__setFOV(f32, s32, s32) asm("kn__Projection__setFOV");
 void kn__Projection__calcMatrix(s32) asm("kn__Projection__calcMatrix");
-u8* func_00106a60(s32) asm("func_00106a60");
+u8* kn__getCamera(s32) asm("kn__getCamera");
 NM1567 func_002e71a0(s32, u8, s32) asm("func_002e71a0");
 void kn__Camera__lookAt_2(u8*, u8*, QV1567*) asm("kn__Camera__lookAt_2");
 void wt1567(u8* a0, u32, u32, u32) {
@@ -675,7 +675,7 @@ void wt1567(u8* a0, u32, u32, u32) {
         s32 b = kn__getProjection(1);
         kn__Projection__setFOV(D_00362e60 * 0.017453292f, b, 1);
         kn__Projection__calcMatrix(b);
-        u8* cam = func_00106a60(1);
+        u8* cam = kn__getCamera(1);
         NM1567 m = func_002e71a0(*(s32*)(a0 + 0x6c), (*(u8**)(a0 + 0x64))[8], 1);
         asm volatile("lqc2 $vf1, 48(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 48(%0)" : : "r"(&m), "r"(a0 + 0xf0) : "memory");
         NM1567* d = (NM1567*)(cam + 0x10);

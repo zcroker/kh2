@@ -2,7 +2,7 @@
 # Transcribed from the retail disassembly; calls and globals with a func_/D_ symbol are referenced
 # through it. Replace with C/C++ after 100%.
 #   func_002a5590: Jiminy menu init: two fade objects and cursors (D_0035f3d4-1), the list (Tz__Select__SetItem),
-#     cursor/limit objects (D_0035f5f0), limit entry text into D_0035f5ec+31 (func_00192cc0 with D_00374ba8),
+#     cursor/limit objects (D_0035f5f0), limit entry text into D_0035f5ec+31 (YS__MESSAGE__Sprintf with D_00374ba8),
 #     then list/scroll bar setup (Tz__Select__SetSelectMax ... Tz__ScrollBar__SetPos) and selector enable bits.
 #     Closest C: ~/re/kh2/tmp.w3950/best_002a5590_g.cpp (= best/002a5590_w3945_g.cpp, _g, about 257 lines off):
 #     the original reloads every global %hi with fresh t-regs (only hi(D_0035f5ec) in s3); ours keeps them in
@@ -225,7 +225,7 @@ func_002a5590:
 	lui	$5,%hi(D_00374ba8)	# 2a58c4
 	move	$6,$2	# 2a58c8
 	addiu	$5, $5, %lo(D_00374ba8)	# 2a58cc
-	jal	func_00192cc0	# 2a58d0
+	jal	YS__MESSAGE__Sprintf	# 2a58d0
 	addiu	$4,$4,31	# 2a58d4
 	jal	func_00192b30	# 2a58d8
 	move	$4,$2	# 2a58dc

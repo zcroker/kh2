@@ -18,12 +18,12 @@ extern char D_0036e378[];
 extern W8008Sys* D_00352130;
 W8008CD* w8008_GetCharaData(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 s32 w8008_sprintf(char*, const char*, u32) asm("_Z16wtarget_002fee78jjjj");
-W8008Ent* func_00168b38(void*, s32, s32);
-W8008Ent* func_00168b88(s32, s32, s32, s32);
+W8008Ent* bar_find_nth(void*, s32, s32);
+W8008Ent* bar_find_named(s32, s32, s32, s32);
 W8008Obj* w8008_StunEnd(void) asm("_ZN2YS6PLAYER7StunEndEv");
 void w8008_motion_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 void w8008_wt1987a8(W8008Obj*, char*, W8008Obj*) asm("_Z24YS__STDOBJ__start_camerajjjj");
-s32 func_00190570(W8008Obj*, W8008Obj*);
+s32 YS__TARGET__Replace(W8008Obj*, W8008Obj*);
 void YS__MOTION__capture(void*, W8008Obj*, s32, f32);
 void YS__RECOV__Exec(s32);
 

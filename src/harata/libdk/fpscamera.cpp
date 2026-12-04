@@ -97,7 +97,7 @@ static f32 s_pitchMin = Angle(-0.523598731f);
 static f32 s_pitchMax = Angle(1.22173035f);
 
 extern "C" {
-u64 func_00166730(TexInfo*);
+u64 gs_make_tex0(TexInfo*);
 void func_001669e0(u8*);
 void func_0014d8d0(u8*);
 void func_0014ddb0(u8*);
@@ -110,10 +110,10 @@ Cam14e8b8* func_00140df0(void);
 u32 func_00140dc0(void);
 void func_00140dd0(Cam14e8b8*);
 s32 c14e8b8_19ba60(void*) asm("YS__OBJ__is_exist");
-void func_0013f5f0(Cam14e8b8*);
+void dk__ObjCamera__setDefaultFovRoll(Cam14e8b8*);
 V14e8b8* c14e8b8_16c028(void*) asm("YS__OBJ__get_pos");
 Pad14e8b8* c14e8b8_167f18(s32) asm("func_00167f18");
-void c14e8b8_11b6a8(M14e8b8*) asm("func_0011b6a8");
+void c14e8b8_11b6a8(M14e8b8*) asm("fmatrix_set_identity");
 void c14e8b8_11b6d8(M14e8b8*, f32) asm("func_0011b6d8");
 void c14e8b8_11b720(M14e8b8*, f32) asm("func_0011b720");
 s32 func_001584f8(Pad14e8b8*);
@@ -135,7 +135,7 @@ void func_0014e2c0(CopyPkt* p)
     g->giftag[0] = GIF_TAG(1, 0, 0, 0, 0, 9);
     g->frame = GS_FRAME(env->fbp, (u16)(env->w >> 6), env->psm, 0);
     g->frameReg = 0x4c;
-    g->tex0 = func_00166730(tex);
+    g->tex0 = gs_make_tex0(tex);
     g->tex0Reg = 6;
     g->tex1 = 0x60;
     g->tex1Reg = 0x14;
@@ -183,7 +183,7 @@ void func_0014e5f0(u8* p) {
     func_0014d8d0(p);
 }
 
-void func_0014e620(u8* p) {
+void dk__Dbuf__clearDrawFrame(u8* p) {
     func_0014ddb0(p + 752);
 }
 
@@ -203,7 +203,7 @@ void func_0014e658(Cam14e8b8* c) {
 }
 
 // Clamps yaw and pitch to the field of view around the target.
-void func_0014e6f8(Cam14e8b8* c) {
+void dk__FPSCamera__clamp(Cam14e8b8* c) {
     W290Q* a = D_0034a3f4;
     W290Q* b = YS__OBJ__get_pos(D_0034a3f0);
     W290Q d;
@@ -223,13 +223,13 @@ void func_0014e6f8(Cam14e8b8* c) {
     else if (c->pitch < s_pitchMin) c->pitch = s_pitchMin;
 }
 
-void func_0014e8b8(Cam14e8b8* c)
+void dk__FPSCamera__update(Cam14e8b8* c)
 {
     if (!c14e8b8_19ba60((void*)D_0034a3f0)) {
         dk::FPSCamera::destroy();
         return;
     }
-    func_0013f5f0(c);
+    dk__ObjCamera__setDefaultFovRoll(c);
     c->tgt = *c14e8b8_16c028((void*)D_0034a3f0);
     c->tgt.y -= D_0034a3f8;
     Pad14e8b8* pad = c14e8b8_167f18(0);
@@ -243,7 +243,7 @@ void func_0014e8b8(Cam14e8b8* c)
         if (func_00158450(pad)) c->pitch = func_0017ce10(c->pitch + fabsf(pad->stick * pad->scale) * 0.05235987901687622f * dt);
         else if (func_001584a0(pad)) c->pitch = func_0017ce10(c->pitch - fabsf(pad->stick * pad->scale) * 0.05235987901687622f * dt);
     }
-    func_0014e6f8(c);
+    dk__FPSCamera__clamp(c);
     V14e8b8 v;
     v.w = v.y = v.x = 0.0f;
     v.z = 100.0f;
@@ -258,7 +258,7 @@ void func_0014e8b8(Cam14e8b8* c)
 }
 
 
-void func_0014eb48(u32 target, W290Q* from, f32 height) {
+void dk__FPSCamera__create(u32 target, W290Q* from, f32 height) {
     dk__ObjCamera__cancelSubjective(30.0f);
     Cam14e8b8* c = func_00140df0();
     *(s32*)((u8*)c + 64) = 9;
@@ -266,8 +266,8 @@ void func_0014eb48(u32 target, W290Q* from, f32 height) {
     D_0034a3f4 = from;
     D_0034a3f8 = height;
     func_0014e658(c);
-    func_0014e6f8(c);
-    func_0014e8b8(c);
+    dk__FPSCamera__clamp(c);
+    dk__FPSCamera__update(c);
 }
 
 }  // extern "C"

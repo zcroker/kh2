@@ -188,7 +188,7 @@ u32 GetAppearNum(void) {
 
 void func_001c6ee8(u8*);
 void* func_001c16f0v(void*, void*) asm("func_001c16f0");
-void* func_00186078v(void*) asm("func_00186078");
+void* func_00186078v(void*) asm("YS__BTLOBJ__Each");
 // Drains two iterators.
 void func_001ccda0(u8* p) {
     func_001c6ee8(p);
@@ -270,18 +270,18 @@ void func_001ccf18(void* a0, s32 a1, s32 n) {
 }
 
 s32 YS__BTLOBJ__is_damage_motion(u8*);
-s32 func_00186d18(u8*);  // check_size140to150
+s32 YS__BTLOBJ__is_reflect_motion(u8*);  // check_size140to150
 s32 func_001c7950b(void*, void*, f32, f32) asm("YS__PRIZEEFFECT__can_get");
 void func_001c79a0b(void*, void*, s32) asm("YS__PRIZEEFFECT__get");
 void func_001d86a0(s32, s32);
-u8* func_00186078b(u8*) asm("func_00186078");
+u8* func_00186078b(u8*) asm("YS__BTLOBJ__Each");
 struct Fl40 { u32 on:1; u32 rest:31; };
 void YS__PRIZE_TT___OVR_check_get(void* self, u8* a) {
     if (((Fl40*)(a + 40))->on) {
         u8* it = 0;
         while ((it = func_00186078b(it)) != 0) {
             if (YS__BTLOBJ__is_damage_motion(it)) continue;
-            if (func_00186d18(it)) continue;
+            if (YS__BTLOBJ__is_reflect_motion(it)) continue;
             if (*(u32*)(it + 360) & 0x40) continue;
             if (!func_001c7950b(a, it, 0.0f, 0.0f)) continue;
             func_001c79a0b(a, it, 0);

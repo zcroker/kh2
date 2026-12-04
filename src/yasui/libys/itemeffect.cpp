@@ -21,7 +21,7 @@ u32 func_0016a070(OBJ*);
 s32 func_001a3888(u32);
 u32 func_001a3a78(void);
 u32 ryj__PAX__start(u32, u32, u32, u32, u32, u32);
-void* func_0016bc20(OBJ*, u32, s32);
+void* YS__OBJ__search_collision(OBJ*, u32, s32);
 void YS__COLLISION__set(HIT*, OBJ*, void*);
 VEC* func_001dc5f8(u32);
 VEC* YS__OBJ__get_pos(OBJ*);
@@ -65,7 +65,7 @@ void ITEM_EFFECT::use(void) {
     HIT h;
     h.n = 0;
     u32 m = ryj__PAX__start(func_001a3a78(), 0, 1, 1, 10002, 0);
-    void* nd = func_0016bc20(obj, 8, -1);
+    void* nd = YS__OBJ__search_collision(obj, 8, -1);
     if (nd) {
         YS__COLLISION__set(&h, obj, nd);
         *func_001dc5f8(m) = h.pos;

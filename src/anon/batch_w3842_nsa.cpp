@@ -94,17 +94,17 @@ void* func_00149338(void*, u32);
 void func_0011e260(void*, u32);
 void func_001604f8(Obj*);
 void func_001444c8(Box*, QWord*, QWord*);
-void func_00144be0(Box*, void*);
+void dk__Aabbox__generateDrawVertex8(Box*, void*);
 void func_001605a0(Obj*, Mtx);
 void func_00143348(void*);
 void kn__ModelObj__setDefaultTexanm(void*, s32);
 void func_0011e880(void*, s32, s32, s32);
 void dk__BgObj__draw(Obj*);
-void func_00143520(QWord*, Light*);
+void dk__Octree__getOnPolygonInfo_2(QWord*, Light*);
 void func_00160488(Obj*, s32, s32, s32);
 void func_00161540(void*, void*);
 void func_001615e8(void*, s32, f32);
-void func_00160ac0(Obj*, u32);
+void dk__BgObj__startTask(Obj*, u32);
 
 static inline void SetColor(Obj::Col& c, u32 r, u32 g, u32 b, u32 a) { c.r = r; c.g = g; c.b = b; c.a = a; }
 

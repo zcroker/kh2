@@ -36,7 +36,7 @@ void func_00319a60(void*);  // clear_fixed_blocks
 void func_002e7768(void*);
 void func_001e0868(void*);
 u32 func_00105870(void);
-void func_00188fc0(void*);
+void YS__SAVERAM_BATTLE__new_game(void*);
 void func_002be760(void*);
 void func_001e0998(void*);
 void dk__Clock__newGame(void);
@@ -74,14 +74,14 @@ s32 func_0019c4d0(u32);
 void dk__ObjCamera__cancelSubjective(f32);
 f32 func_0013fd10(u8*);
 void func_0013f828(u8*);
-void func_0013f888(u8*, u8*, s32);
+void dk__ObjCamera__calcEyeTarget(u8*, u8*, s32);
 void func_0013fd88(u8*);
 V140 func_0016c508(u32);
 void dk__ObjCamera__calcSubjective(u8*);
 extern f32 D_004573ec;
 extern f32 D_00349e10;
 
-void func_00140618(u8* p, In140* in);  // 0x00140618: definition moved into src/anon/unit_0013fca8.cpp
+void dk__ObjCamera__subjective_control(u8* p, In140* in);  // 0x00140618: definition moved into src/anon/unit_0013fca8.cpp
 }
 
 // ---- 146ab0 ----
@@ -142,15 +142,15 @@ u32 func_00155fc0(u8*);
 void func_00138c10(void*, s32);
 
 // 001571c0: moved to src/anon/unit_00153ea0.cpp
-void func_001571c0(u8* p);
+void dk__GAUGE_PLAYER__summonStart(u8* p);
 }
 
 // ---- 159dc0 ----
 extern "C" {
 struct M159 { f32 m[4][4]; } __attribute__((aligned(16)));
 u8* kn__getProjection(s32);  // buffer_get_256
-u8* func_00106a60(s32);  // buffer_get_by_index
-s32* func_0013a178(void*, M159*);
+u8* kn__getCamera(s32);  // buffer_get_by_index
+s32* dk__Obj2D__get2DPos(void*, M159*);
 
 static inline void mulmat159(M159* d, const void* a, const void* b) {
     asm volatile(
@@ -171,9 +171,9 @@ static inline void mulmat159(M159* d, const void* a, const void* b) {
 // ---- 187520 ----
 extern "C" {
 struct E187 { u32 f0; u32 f4; u32 f8; };
-s32 func_0017e138(u8*, s32);
+s32 YS__FRIEND__stun_recov(u8*, s32);
 s32 func_001a1910(E187*, s32, s32);  // entry12_add_clamped
-void func_0013def8(u8*);
+void dk__GAUGE__cure(u8*);
 void func_0019d3f8(u8*, s32, s32);
 void func_0019d3b8(u8*, s32, s32);
 void func_00187818(u8*);
@@ -234,7 +234,7 @@ extern f32 D_00349e10;
 void func_001aa7f0(T1a9*, u32);
 void func_001a9a28(u32, u8*, s32*, s32*);
 u32 func_001aa6f0(S1a9*, u32);
-u32 func_00192a80(u8*);
+u32 YS__MESSAGE__get_line_length(u8*);
 void func_001aa850(T1a9*, u32);
 u8* YS__MESSAGEDRAW__draw_line(S1a9*, T1a9*, u8*);
 void func_001aa980(T1a9*);
@@ -325,7 +325,7 @@ static inline void init1cf(Sub1cf* p) { p->a = 0; p->b = 0; p->c = 0; }
 struct C1cf { u8 pad[431]; u8 b431; u8 b432; u8 b433; u8 b434; };
 struct G1cf { u8 pad[15792]; u16 c0; u16 c1; };
 void func_00177dc8(u8*, u32, s32, u32, u32);
-void func_0017a480(u8*, u32, s32, s32);
+void YS__PLAYER___OVR_add_hp(u8*, u32, s32, s32);
 void func_001a1a50(C1cf*, s32);
 void func_001d2648(u8*, u32, f32);  // clear_fields_0_4_32
 void func_001c8d80(void*, s32);
@@ -609,7 +609,7 @@ struct V2cf {
 struct M2cf { V2cf r[4]; };
 struct T2cf { u16 f0; u16 kind; f32 x, y, z; };
 struct Box2cf { u8 d[32]; } __attribute__((aligned(16)));
-void func_0011b6a8(M2cf*);
+void fmatrix_set_identity(M2cf*);
 void func_001444c8(Box2cf*, V2cf*, V2cf*);
 void dk__Aabbox__mulMatrix(Box2cf*, M2cf*);
 s32 func_002cec08(u8*, Box2cf*);

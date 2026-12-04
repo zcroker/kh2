@@ -79,7 +79,7 @@ static inline f32 vlen(const Vq& a) {
 }
 
 // ---- 001043e8
-void func_00167f38(s32);
+void pad_set_button_map(s32);
 extern char D_00369e30[];
 void func_00168548(char*, s32, s32);
 void func_00170888(u32);
@@ -107,14 +107,14 @@ extern Task104* volatile D_0032bb20;
 extern char D_00351ec8[];
 void func_0013f050(u32);
 void YS__RECOV__Exec(u32);
-void func_00167ea8(void);
+void pad_lock_all(void);
 void func_00104e98(void);
 Task104* func_00102788(u32, u32, u32, void (*)(void));
 void func_001c8d80(char*, s32);
 // 00104f58: moved to src/common/area.cpp
 
 // ---- 0010d038
-Vq func_00190388(const void*);  // vec4_from_arg
+Vq YS__TARGET__get_pos(const void*);  // vec4_from_arg
 const Vq* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 f32 func_001142d0(u32);  // get_float_at_ptr108
 f32 func_00114390(u32);
@@ -150,7 +150,7 @@ s32 func_001688b8(void);
 void func_00102448(u32, s32);
 void func_00168fd8(u32);
 void func_0016f7b0(void);
-void func_00181ad0(Area169*);
+void YS__AREADATA__Init(Area169*);
 void func_00170320(s32);
 void func_001c10c8(void);
 void func_00191758(void);
@@ -158,7 +158,7 @@ void func_001bb270(void);
 void func_00198b88(void);
 void func_001aebf0(Area169*);
 void func_001947a0(void);
-void func_001823d0(void*);
+void YS__AREADATA__InitSet(void*);
 void func_001a89f0(void);
 void func_00196b88(void);
 void func_001a8498(void);
@@ -172,7 +172,7 @@ void func_00169030(u32 a);  // 0x00169030: definition moved into src/anon/unit_0
 extern u8 D_0034ed18[];
 void func_001980d0(u8*, u32, s32, Vq*, f32);
 void func_001a93b0(u8*, u32);
-u32 func_00185920(u32, u32, s32);
+u32 YS__WEAPON_MSET__GetFilename(u32, u32, s32);
 u32 func_001708f8(u32, s32);
 void func_0017ebe8(u8*, u32);
 void func_0017fd30(u8*, u8*);
@@ -239,7 +239,7 @@ s32 YS__OBJ__is_exist(u32);
 void func_00190878(u8*, u32, s32);
 u32 func_001b7800(u32);
 void YS__COMMAND_MENU__add(u8*, u32, u8*, s32);
-s32 func_0017e358(u32);
+s32 YS__FRIEND__can_sacrifice(u32);
 void func_001bee78(u8* p);  // 0x001bee78: definition moved into src/anon/unit_001bc568.cpp
 
 // ---- 001c99b0
@@ -248,7 +248,7 @@ u32 func_0017df58(s32);
 s32 YS__OBJ__is_exist(u32);
 u32 func_0016a070(u32);
 s32 func_001c9958(s32, u32);  // state_pair_check
-s32 func_0017e358(u32);
+s32 YS__FRIEND__can_sacrifice(u32);
 static inline bool tooFar(s32 mode) { return 1.0f < func_001bbfd0(mode); }
 s32 func_001c99b0(s32 mode);  // 0x001c99b0: definition moved into src/yasui/libys/sacrifice.cpp
 
@@ -273,7 +273,7 @@ s32 func_0022d7d8(void);
 u32 func_0014abb8(void);  // get_data_359840
 u32 func_0014abc8(void);  // get_data_359950
 void func_0014aa80(u32, s32, s32);
-s32 func_001069a8(void);
+s32 kn__getCameraMulti(void);
 void func_001618f0(void);
 void func_001623b0(void);
 void func_002bbe80(void);
@@ -333,7 +333,7 @@ void func_00139620(Win24a*);
 void func_001395f8(u8*);
 void func_002fde18(u8*, s32, s32);
 u8* func_001d56c8(s32);
-u32 func_00192cc0(u8*, char*, u32);
+u32 YS__MESSAGE__Sprintf(u8*, char*, u32);
 s32 func_00192b30(u32);
 u32 func_00192048(u32);
 void func_00192c90(u32, u8*);
@@ -382,7 +382,7 @@ void func_002c5c50(u8*, u8*);
 void func_0016bd60(u8*, s32);
 s32 func_00190140(Rec2c5*);
 void func_002f1990(u8*);
-Vq func_00190388(const void*);  // vec4_from_arg
+Vq YS__TARGET__get_pos(const void*);  // vec4_from_arg
 const Vq* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 void worldmap__Warp__start(u8*, u8*, Rec2c5*);
 void func_002c5b20(u8* o, Msg2c5* m);  // 0x002c5b20: definition moved into src/anon/unit_002c53c8.cpp
@@ -393,7 +393,7 @@ struct Quad2d4 { W2d4 v[4]; };
 struct Rec2d4 { u32 a; Quad2d4 b; };
 struct Src2d4 { u32 f0; Rec2d4 r; };
 struct Obj2d4 { u8 pad[1344]; Vq pos; u8 pad1360[2548 - 1360]; Rec2d4 r; u8 pad2568[3104 - 2568]; Vq dir; };
-Vq func_00190388(const void*);  // vec4_from_arg
+Vq YS__TARGET__get_pos(const void*);  // vec4_from_arg
 Vq func_002d4f60(Obj2d4* o);  // 0x002d4f60: definition moved into src/anon/unit_002d4548.cpp
 
 // ---- 002da3d8

@@ -17,9 +17,9 @@ f32 func_00112c28(void);
 f32 func_00112c38(void);
 s32 func_00111e38(s32);
 void func_0011ac10(s32);
-u8* func_00106a60(s32);  // buffer_get_by_index
+u8* kn__getCamera(s32);  // buffer_get_by_index
 void func_0016aef0(s32, f32*);
-void func_001391a8(void*, Vq);  // vec_copy_at416_if_diff
+void dk__Sprite3D__setPos(void*, Vq);  // vec_copy_at416_if_diff
 s32 func_00139d78(void*);
 Vq YS__OBJ__get_dir(u32);
 void func_0013fcd8(void*, Vq);
@@ -80,14 +80,14 @@ void func_0016c750(u32);
 void* func_0016d080(u32, s32);
 void func_0016cbc8(void*, s32, s32, s32);
 void YS__VM__exec(void*, s32);
-void func_0016cab8(void*);
+void YS__VM__dtor(void*);
 void func_0016c7d8(void*);
 void func_0016c770(void);
 extern u32 D_0032b91c;
 extern u32 D_01c61b00;
 void YS__VMCOMMON__NewGame(void);  // 0x00196198: definition moved into src/anon/unit_00195d00.cpp
 
-u8* func_00168b88(void*, s32, s32, s32);  // find_entry16_by_half_word
+u8* bar_find_named(void*, s32, s32, s32);  // find_entry16_by_half_word
 // 00198738: moved to src/anon/unit_00197fe0.cpp
 
 void func_0018f028(void*);

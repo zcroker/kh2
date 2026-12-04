@@ -13,7 +13,7 @@ struct E2 {
 } __attribute__((aligned(16)));
 struct M2 { f32 m[4][4]; } __attribute__((aligned(16)));
 struct C2 { u8 pad[16]; M2 mtx; };
-C2* func_00106a60(s32);
+C2* kn__getCamera(s32);
 
 static inline __attribute__((always_inline)) void apply(E2* d, const M2* m, const E2* s) {
     asm volatile(".set noreorder\n\tlqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\tvmulax.xyz ACC, $vf1, $vf5x\n\tvmadday.xyz ACC, $vf2, $vf5y\n\tvmaddaz.xyz ACC, $vf3, $vf5z\n\tvmaddw.xyz $vf5, $vf4, $vf0w\n\tvmove.w $vf5, $vf0\n\tsqc2 $vf5, 0(%0)\n\t.set reorder"
@@ -41,7 +41,7 @@ struct O5 {
     s32 f1c;
     s32 n;      // 20
 };
-void func_00141988(O5*, T5*, X5*);
+void dk__OctCollFile__createPolygon(O5*, T5*, X5*);
 void func_001626e0(X5*, V5*);
 s32 func_001466b0(void*, V5*);
 void func_00146ab0(u8*, P5*, V5*);

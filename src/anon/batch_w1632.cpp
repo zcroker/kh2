@@ -38,9 +38,9 @@ u32 func_0013a7e8(s32);
 u32 func_0013d7e0(void);
 u32 func_00158290(W1632Party*);
 void dk__GAUGE_ONE__create(W1632Sprite2*, u32, u32, u32, u32, u32, u32);
-void func_0013e0f8(W1632Gauge*, u32, u32, u32);
+void dk__CIRCLE_MASK__create(W1632Gauge*, u32, u32, u32);
 void func_001581f8(W1632Party*);
-void func_00153fa0(W1632Sprite2*, u32, s32, s32, s32, u32);
+void dk__FACE__create(W1632Sprite2*, u32, s32, s32, s32, u32);
 u32 func_00139d78(void*);
 void func_0014b208(W1632Rect*, u32, u32);
 void func_0014b200(W1632Rect*, u32);
@@ -48,7 +48,7 @@ void func_001396b0(void*);
 void func_0031a260(void*, u32);
 void func_001395e8(void*);
 void func_00139610(void*);
-s32 func_00154ee8(W1632Party*);
+s32 dk__GAUGE_FRIEND__getBaseSqNum(W1632Party*);
 s32 func_0023aa98(W1632Seq*);
 void func_00138c40(void*, s32, s32);
 void func_001582a8(W1632Party*);
@@ -151,5 +151,5 @@ static inline void W1632_link(W1632Sprite* obj, void* parent) {
 }
 
 // 00156130: moved to src/anon/unit_00153ea0.cpp
-void func_00156130(W1632Panel* self, u32 tex, u32 img, u32 grp);
+void dk__GAUGE_PLAYER__createDrive(W1632Panel* self, u32 tex, u32 img, u32 grp);
 }

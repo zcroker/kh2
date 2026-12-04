@@ -1,7 +1,7 @@
 #include "../common/types.h"
 
 // 00107888: copy current slot of the A/B state arrays to their second copies, then update both.
-// Same types as the matched twins func_001065d8/func_001067b8 (batch_w1966.cpp).
+// Same types as the matched twins kn__saveCameraState/kn__restoreCameraState (batch_w1966.cpp).
 #define W2399_QCOPY4(d, s) asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\tsq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)" : : "r"(d), "r"(s) : "$8", "$9", "$10", "$11", "memory")
 #define W2399_QCOPY1(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 
@@ -50,7 +50,7 @@ extern W2399B D_003a8090[2];
 extern "C" {
 extern s32 D_0033cc40;
 void kn__Projection__calcMatrix(W2399A*);
-void func_00107118(W2399B*);
+void kn__Camera__calcViewMatrix(W2399B*);
 // 00107888: moved to src/naka/libkn/camera.cpp
 
 }

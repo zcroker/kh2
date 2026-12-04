@@ -7,17 +7,17 @@
 
 // ---- 002c6420: base Init (from batch_w46.cpp)
 namespace n002c6420 {
-u8* func_00106a60(u32) asm("func_00106a60");  // buffer_get_by_index
+u8* kn__getCamera(u32) asm("kn__getCamera");  // buffer_get_by_index
 void kn__Camera__getPosition(u8*, u8*) asm("kn__Camera__getPosition");  // vec_copy_at80_if_diff
-void func_00107478(u8*, u8*) asm("func_00107478");  // vec_copy_at96_if_diff
+void kn__Camera__getReference(u8*, u8*) asm("kn__Camera__getReference");  // vec_copy_at96_if_diff
 u8* kn__getProjection(u32) asm("kn__getProjection");  // buffer_get_256
 f32 func_00106f30(u8*, u32) asm("func_00106f30");
 void worldmap__Camera__initialize(u8* p) asm("worldmap__Camera__initialize");
 void worldmap__Camera__initialize(u8* p) {
     *(u32*)(p + 84) = 0;
-    u8* v = func_00106a60(1);  // buffer_get_by_index
+    u8* v = kn__getCamera(1);  // buffer_get_by_index
     kn__Camera__getPosition(v, p + 16);  // vec_copy_at80_if_diff
-    func_00107478(v, p + 32);  // vec_copy_at96_if_diff
+    kn__Camera__getReference(v, p + 32);  // vec_copy_at96_if_diff
     f32 f = func_00106f30(kn__getProjection(1), 0);
     *(f32*)(p + 80) = f;
     *(u32*)(p + 88) = 0;
@@ -48,12 +48,12 @@ struct C6490 {
     f32 t;
     f32 dur;
 };
-void* func_00106a60(s32) asm("func_00106a60");  // buffer_get_by_index
+void* kn__getCamera(s32) asm("kn__getCamera");  // buffer_get_by_index
 extern f32 D_00349e10 asm("D_00349e10");
 void worldmap__Camera__initialize(C6490*) asm("worldmap__Camera__initialize");
 f32 sinf(f32) asm("sinf");
 void* kn__getProjection(s32) asm("kn__getProjection");  // buffer_get_256
-void func_00107300(void*, V4*, V4*, f32) asm("func_00107300");  // copy_blocks_and_store_float
+void kn__Camera__lookAtRoll(void*, V4*, V4*, f32) asm("kn__Camera__lookAtRoll");  // copy_blocks_and_store_float
 void kn__Projection__setFOV(void*, s32, f32) asm("kn__Projection__setFOV");
 s32 worldmap__Camera__update(C6490* p) asm("worldmap__Camera__update");
 s32 worldmap__Camera__update(C6490* p) {
@@ -69,7 +69,7 @@ s32 worldmap__Camera__update(C6490* p) {
             b = Lerp(p->b0, p->b1, s);
         }
     }
-    func_00107300(func_00106a60(1), &a, &b, 0.0f);  // copy_blocks_and_store_float
+    kn__Camera__lookAtRoll(kn__getCamera(1), &a, &b, 0.0f);  // copy_blocks_and_store_float
     kn__Projection__setFOV(kn__getProjection(1), 0, p->f80);
     p->flags |= 1;
     return 1;
@@ -261,7 +261,7 @@ extern W1636V4 D_01e2be00 asm("D_01e2be00");
 s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 W1636V4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 W1636Flags* func_001b6d70(s32) asm("func_001b6d70");  // table_entry_ptr_b
-void* func_0016b740(s32) asm("func_0016b740");
+void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 f32 sinf(f32) asm("sinf");
 s32 worldmap__Camera__update(W1636Cam*) asm("worldmap__Camera__update");
 
@@ -280,7 +280,7 @@ s32 worldmap__ObjCamera__update(W1636Cam* pp)
     W1636V4 a;
     W1636V4 b;
     if (W1636Ready(func_001b6d70(18))) {
-        W1636V4 d = *YS__OBJ__get_pos(func_0016b740(1110)) - pos;
+        W1636V4 d = *YS__OBJ__get_pos(YS__OBJ__SearchByEntry(1110)) - pos;
         d.y = 0.0f;
         f32 len;
         asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tvsqrt Q, $vf1x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tmtc1 $8, %0" : "=f"(len) : "r"(&d) : "$8", "memory");

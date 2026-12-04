@@ -10,7 +10,7 @@ extern W1925_G1 D_0032e020;
 extern W1925_G2 D_0032bb30;
 W1925_It* func_001a80c8(s32);
 void func_001a3168(s32, s32, s32);
-void func_001815d0(s32);
+void YS__PROGRESS__CheckPooh(s32);
 void func_001a39c8(s32);
 void func_001a38b8(W1925_It*);
 void YS__PROGRESS__CheckLM(void);

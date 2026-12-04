@@ -16,7 +16,7 @@ void func_00319a60(void*) asm("func_00319a60");  // clear_fixed_blocks
 void func_002e7768(void*) asm("func_002e7768");
 void func_001e0868(void*) asm("func_001e0868");
 u32 func_00105870(void) asm("func_00105870");
-void func_00188fc0(void*) asm("func_00188fc0");
+void YS__SAVERAM_BATTLE__new_game(void*) asm("YS__SAVERAM_BATTLE__new_game");
 void func_002be760(void*) asm("func_002be760");
 void func_001e0998(void*) asm("func_001e0998");
 void dk__Clock__newGame(void) asm("dk__Clock__newGame");
@@ -24,8 +24,8 @@ void func_00105860(void*, s32) asm("func_00105860");
 void YS__VMCOMMON__NewGame(void) asm("YS__VMCOMMON__NewGame");
 void func_0023d3d0(void) asm("func_0023d3d0");
 struct Q { u32 w[4]; u8 b; };
-void func_00105748(u8* p) asm("func_00105748");
-void func_00105748(u8* p) {
+void SAVERAM__Init(u8* p) asm("SAVERAM__Init");
+void SAVERAM__Init(u8* p) {
     u8* a = p + 9456;
     func_002fd310(p, 0x10fc0);
     u8* d = p + 16796;
@@ -47,7 +47,7 @@ void func_00105748(u8* p) {
     func_001e0868(c);
     *(u32*)(p + 0) = func_00105870();
     *(u32*)(p + 4) = 58;
-    func_00188fc0(a);
+    YS__SAVERAM_BATTLE__new_game(a);
     func_002be760(b);
     func_001e0998(c);
     dk__Clock__newGame();

@@ -8,7 +8,7 @@ struct Ob1a8778 {
     s32 p;
 };
 extern char D_0036d610[];
-void func_0017f488(void*, s32, f32, f32);
+void YS__MOTION__start_2(void*, s32, f32, f32);
 void YS__MOTION__capture(void*, Ob1a8778*, s32, f32);
 void func_0017f5e0(void*, s32, s32, f32, f32);
 void wt_1c0d38(Ob1a8778*, Ob1a8778*, u32, u32) asm("_Z15YS__OBJ__attachjjjj");

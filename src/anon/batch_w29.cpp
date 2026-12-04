@@ -34,16 +34,16 @@ void ctarget_002cf3f8(void) asm("_Z16ctarget_002cf3f8jjjj");
 void wtarget_002eb460(u8* o, Q16* q) asm("_Z16wtarget_002eb460jjjj");
 
 void func_0015ce90(void);  // zero_global_byte_g
-void func_001069b8(u32);  // swap_global_word
+void kn__pushCameraNumber(u32);  // swap_global_word
 void func_0013f558(void*);
 u8* func_00102c80(void);
 void func_00102788(u32, u32, u32, void*);
 void func_00139858(u32);
-void func_00139ab0(u32);
-void func_00144b38(u32, E16*);
+void dk__Obj2D__resetPauseGroup(u32);
+void dk__Aabbox__generateVertex8(u32, E16*);
 void func_001466b0(u32, E16*);  // mat4_transform_vecs
 void YS__OBJ__get_target_pos(Q16*, u32);
-void func_0013dad0(void*);
+void dk__GAUGE_DRAW__drawEnd(void*);
 void func_00192f78(void*);  // obj_init_float_const
 void func_001ab750(u32, void*);
 u8 func_001aafe8(u32, u32*, u32, u32, u32, u32, f32, f32);
@@ -56,7 +56,7 @@ u8* func_001bbcb0(void);
 void func_001c23a8(u8*, u32, u32, u32, u32, u32, u32);
 void func_00223e98(u32, u8*, u32, u32, f32, f32, u32);
 u32 func_0022b688(u32);
-void func_001391a8(u32, Q16*);  // vec_copy_at416_if_diff
+void dk__Sprite3D__setPos(u32, Q16*);  // vec_copy_at416_if_diff
 void func_002251c8(u32);
 u32 func_00139d78(u32);
 void func_00239700(void*);
@@ -125,16 +125,16 @@ void wtarget_00146730(u32 a, u32 b);  // 0x00146730: definition moved into src/a
 void dk__INFORMATION__on(void);  // 0x0014f4d8: definition moved into src/anon/unit_0014ecb8.cpp
 
 // 00154ee8: moved to src/anon/unit_00153ea0.cpp
-u32 func_00154ee8(u8* p);
+u32 dk__GAUGE_FRIEND__getBaseSqNum(u8* p);
 
 // 001585a0: moved to src/harata/libdk/cameraconfig.cpp
 
 // Ability bit test: v[0] = party's ability bit v[1] is set.
-void func_00171a70(u32* v);  // 0x00171a70: definition moved into src/anon/unit_00170f58.cpp
+void trap_obj_has_ability(u32* v);  // 0x00171a70: definition moved into src/anon/unit_00170f58.cpp
 
 u32 trap_obj_add_hp(u32* v);  // 0x00172ae0: definition moved into src/anon/unit_00171e58.cpp
 
-void func_00173dc0(u32* v);  // 0x00173dc0: definition moved into src/anon/unit_00171e58.cpp
+void trap_obj_get_target_pos(u32* v);  // 0x00173dc0: definition moved into src/anon/unit_00171e58.cpp
 
 // Story progress flag test (0xffff = none).
 // 00181500: moved to src/yasui/libys/progress.cpp

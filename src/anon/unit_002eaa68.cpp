@@ -134,8 +134,8 @@ namespace n002eabe8 {
 // 128-bit copy through $t0.
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 extern f32 D_00363450 asm("D_00363450");
-void func_0017f488(void*, s32, f32, f32) asm("func_0017f488");
-void func_0017c030(void*, void*, void*, u8) asm("func_0017c030");
+void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
+void YS__ACTION_IDLE__Jump(void*, void*, void*, u8) asm("YS__ACTION_IDLE__Jump");
 void YS__OBJ__prepare_jump(void*, void*) asm("YS__OBJ__prepare_jump");
 // 0x002c5418: definition moved into src/anon/unit_002c53c8.cpp
 
@@ -144,12 +144,12 @@ void Ts__ACTION_DICE__party_jump(void* self, u8* o, u8 c) {
     f32 v[4] __attribute__((aligned(16)));
     f32 w[4] __attribute__((aligned(16)));
     s32 k;
-    func_0017c030(v, o, &k, c);
+    YS__ACTION_IDLE__Jump(v, o, &k, c);
     v[3] *= D_00363450;
     QCOPY(w, v);
     YS__OBJ__prepare_jump(o, w);
     o[1300] = 7;
-    func_0017f488(o + 320, k, 0.0f, 0.0f);
+    YS__MOTION__start_2(o + 320, k, 0.0f, 0.0f);
     *(s32*)(o + 256) = 4;
     *(s32*)(o + 260) = 5;
 }

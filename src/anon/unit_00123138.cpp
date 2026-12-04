@@ -34,10 +34,10 @@ namespace n001231f8 {
 /*TARGET 001231f8*/
 // 00107300: moved to src/naka/libkn/camera.cpp
 
-u32 func_001231f8(void* o, u32 a1, u32 a2, u32 a3, u32 t0, u8 t1, u32 t2) asm("func_001231f8");
+u32 kn__ModelSKL__drawOnShadow(void* o, u32 a1, u32 a2, u32 a3, u32 t0, u8 t1, u32 t2) asm("kn__ModelSKL__drawOnShadow");
 // 00107300: moved to src/naka/libkn/camera.cpp
 
-u32 func_001231f8(void* o, u32 a1, u32 a2, u32 a3, u32 t0, u8 t1, u32 t2) {
+u32 kn__ModelSKL__drawOnShadow(void* o, u32 a1, u32 a2, u32 a3, u32 t0, u8 t1, u32 t2) {
     return (*(u32 (**)(void*, u32, u32, u32, u32, u32, u32, u32))(*(u8**)o + 76))(o, a1, a2, a3, t0, 0, t1, t2);
 }
 }  // namespace n001231f8
@@ -70,14 +70,14 @@ struct W3721bHdr {
 };
 extern W3721bu128 D_00347a10 asm("D_00347a10");
 s32 func_0010ae90(void) asm("func_0010ae90");
-W3721bMdl* func_00120800(W3721bObj*) asm("func_00120800");
+W3721bMdl* kn__ModelSKL__getShadowData(W3721bObj*) asm("kn__ModelSKL__getShadowData");
 W3721bTex* func_00108930(W3721bDesc*, s32) asm("func_00108930");
-s32 func_001344f8(void) asm("func_001344f8");
-void func_00109360(s32, s32) asm("func_00109360");
+s32 kn__Vif1__getPacketBuffer(void) asm("kn__Vif1__getPacketBuffer");
+void draw_bind_texture(s32, s32) asm("draw_bind_texture");
 W3721bHdr* func_00108730(W3721bDesc*, s32) asm("func_00108730");
 void func_00133bb8(s32, s32, u32, u32) asm("func_00133bb8");
-void func_00108f98(s32, u64) asm("func_00108f98");
-void func_00109008(s32) asm("func_00109008");
+void kn__VU1DrawContext__setRgbaq(s32, u64) asm("kn__VU1DrawContext__setRgbaq");
+void kn__VU1DrawContext__flush(s32) asm("kn__VU1DrawContext__flush");
 void func_00133c60(s32, s32, s32, s32, s32) asm("func_00133c60");
 /*TARGET 00123228*/
 // Needs -fno-strict-aliasing (_nsa). One texture-pointer variable tp shared by all four part loops: as one
@@ -92,7 +92,7 @@ s32 kn__ModelSKL__drawSilhouette(W3721bObj* o, W3721bMtx* mtx, s32* ids, W3721bD
     W3721bTex* tex[32];
     s32 pk = func_0010ae90();
     W3721bMdl* mdl = o->mdl;
-    W3721bMdl* m2 = func_00120800(o);
+    W3721bMdl* m2 = kn__ModelSKL__getShadowData(o);
     s32 n = 0;
     s32 i;
     W3721bTex* tp;
@@ -106,8 +106,8 @@ s32 kn__ModelSKL__drawSilhouette(W3721bObj* o, W3721bMtx* mtx, s32* ids, W3721bD
             }
         }
         if (n) {
-            s32 g = func_001344f8();
-            func_00109360(g, 3);
+            s32 g = kn__Vif1__getPacketBuffer();
+            draw_bind_texture(g, 3);
             W3721bHdr* h = func_00108730(d, g);
             h->tag = D_00347a10;
             h->mtx = *mtx;
@@ -115,8 +115,8 @@ s32 kn__ModelSKL__drawSilhouette(W3721bObj* o, W3721bMtx* mtx, s32* ids, W3721bD
                 u8 f = mask[mdl->count + i] & 0xf;
                 if (f && !(f & 4) && (tp = tex[m2->parts[i].w0 & 0x1f])->vis) {
                     func_00133bb8(g, 0, 0x11000000, 0x13000000);
-                    func_00108f98(pk, (u64)d->r | ((u64)d->g << 8) | ((u64)d->b << 16) | ((u64)d->a << 24) | (127ULL << 55));
-                    func_00109008(pk);
+                    kn__VU1DrawContext__setRgbaq(pk, (u64)d->r | ((u64)d->g << 8) | ((u64)d->b << 16) | ((u64)d->a << 24) | (127ULL << 55));
+                    kn__VU1DrawContext__flush(pk);
                     func_00133c60(g, ids[mdl->count + i], 0, 0, 0);
                 }
             }
@@ -130,8 +130,8 @@ s32 kn__ModelSKL__drawSilhouette(W3721bObj* o, W3721bMtx* mtx, s32* ids, W3721bD
             }
         }
         if (n) {
-            s32 g = func_001344f8();
-            func_00109360(g, 2);
+            s32 g = kn__Vif1__getPacketBuffer();
+            draw_bind_texture(g, 2);
             W3721bHdr* h = func_00108730(d, g);
             h->mtx = *mtx;
             h->depth = 100000000.0f;
@@ -141,8 +141,8 @@ s32 kn__ModelSKL__drawSilhouette(W3721bObj* o, W3721bMtx* mtx, s32* ids, W3721bD
                     tp = tex[(mdl->parts[i].w0 >> 6) & 0x1f];
                     if (tp->vis) {
                         func_00133bb8(g, 0, 0x11000000, 0x13000000);
-                        func_00108f98(pk, (u64)d->r | ((u64)d->g << 8) | ((u64)d->b << 16) | ((u64)d->a << 24) | (127ULL << 55));
-                        func_00109008(pk);
+                        kn__VU1DrawContext__setRgbaq(pk, (u64)d->r | ((u64)d->g << 8) | ((u64)d->b << 16) | ((u64)d->a << 24) | (127ULL << 55));
+                        kn__VU1DrawContext__flush(pk);
                         func_00133c60(g, ids[i], 0, 0, 0);
                     }
                 }
@@ -175,20 +175,20 @@ struct Hdr { u8 pad[16]; u32 r, g, b, a; u8 pad2[48]; Mtx mtx; };
 struct Prim { f32 f0, f4; u32 f8, f12; f32 f16, f20; u32 f24, f28; };
 s32 func_0010ae90(void) asm("func_0010ae90");
 Tex* func_00108930(Desc*, s32) asm("func_00108930");
-u64 func_00109048(s32) asm("func_00109048");
-u64 func_00109068(s32) asm("func_00109068");
+u64 kn__VU1DrawContext__getZbuf(s32) asm("kn__VU1DrawContext__getZbuf");
+u64 kn__VU1DrawContext__getRgbaq(s32) asm("kn__VU1DrawContext__getRgbaq");
 void func_0010ab80(void) asm("func_0010ab80");
-void func_00108dd8(s32, u64) asm("func_00108dd8");
-void func_00109008(s32) asm("func_00109008");
-s32 func_001344f8(void) asm("func_001344f8");
-void func_00109360(s32, s32) asm("func_00109360");
+void kn__VU1DrawContext__setZbuf(s32, u64) asm("kn__VU1DrawContext__setZbuf");
+void kn__VU1DrawContext__flush(s32) asm("kn__VU1DrawContext__flush");
+s32 kn__Vif1__getPacketBuffer(void) asm("kn__Vif1__getPacketBuffer");
+void draw_bind_texture(s32, s32) asm("draw_bind_texture");
 Hdr* func_00108730(Desc*, s32) asm("func_00108730");
 Prim* func_00133bb8(s32, s32, u32, u32) asm("func_00133bb8");
 void func_00133c60(s32, s32, s32, s32, s32) asm("func_00133c60");
-u64 func_00109040(s32) asm("func_00109040");
-u64 func_00109050(s32) asm("func_00109050");
-u64 func_00109058(s32) asm("func_00109058");
-u64 func_00109060(s32) asm("func_00109060");
+u64 kn__VU1DrawContext__getFrame(s32) asm("kn__VU1DrawContext__getFrame");
+u64 kn__VU1DrawContext__getTest(s32) asm("kn__VU1DrawContext__getTest");
+u64 kn__VU1DrawContext__getAlpha(s32) asm("kn__VU1DrawContext__getAlpha");
+u64 kn__VU1DrawContext__getFogcol(s32) asm("kn__VU1DrawContext__getFogcol");
 void kn__VU1DrawContext__setPacketForce(s32, u32, u64, u64, u64, u64, u64, u64) asm("kn__VU1DrawContext__setPacketForce");
 // Draws the masked (flag 4) visible parts of an object's model as a second pass.
 s32 func_00123650(Obj* o, Mtx* mtx, s32* ids, Desc* d, u8* mask) asm("func_00123650");
@@ -207,13 +207,13 @@ s32 func_00123650(Obj* o, Mtx* mtx, s32* ids, Desc* d, u8* mask)
     }
     if (n) {
         s32 pk = func_0010ae90();
-        u32 a = func_00109048(pk);
-        u32 b = func_00109068(pk);
+        u32 a = kn__VU1DrawContext__getZbuf(pk);
+        u32 b = kn__VU1DrawContext__getRgbaq(pk);
         func_0010ab80();
-        func_00108dd8(pk, d->flags & ~(1ULL << 32));
-        func_00109008(pk);
-        s32 g = func_001344f8();
-        func_00109360(g, 4);
+        kn__VU1DrawContext__setZbuf(pk, d->flags & ~(1ULL << 32));
+        kn__VU1DrawContext__flush(pk);
+        s32 g = kn__Vif1__getPacketBuffer();
+        draw_bind_texture(g, 4);
         Hdr* h = func_00108730(d, g);
         h->r = d->r;
         h->g = d->g;
@@ -239,7 +239,7 @@ s32 func_00123650(Obj* o, Mtx* mtx, s32* ids, Desc* d, u8* mask)
                 }
             }
         }
-        kn__VU1DrawContext__setPacketForce(pk, 63, func_00109040(pk), a, func_00109050(pk), func_00109058(pk), func_00109060(pk), b);
+        kn__VU1DrawContext__setPacketForce(pk, 63, kn__VU1DrawContext__getFrame(pk), a, kn__VU1DrawContext__getTest(pk), kn__VU1DrawContext__getAlpha(pk), kn__VU1DrawContext__getFogcol(pk), b);
     }
     return 1;
 }

@@ -487,7 +487,7 @@ void YS__MISSION_WATCH__activate(u32 a0) {
 
 // 001d7c90 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d7c90 {
-u32 func_0014f830(...) asm("func_0014f830");
+u32 dk__INFORMATION__closeHiTimer(...) asm("dk__INFORMATION__closeHiTimer");
 u32 func_001d1708(...) asm("func_001d1708");
 u32 YS__MISSION_WATCH__deactivate(u32 a0) asm("YS__MISSION_WATCH__deactivate");
 u32 YS__MISSION_WATCH__deactivate(u32 a0) {
@@ -496,7 +496,7 @@ u32 YS__MISSION_WATCH__deactivate(u32 a0) {
     r15 = *(u32*)((u32)r4 + (s32)(44));
     r4 = r15;
     if (r15 != 0u) {
-        r2 = ((u32(*)(u32))func_0014f830)(r4);
+        r2 = ((u32(*)(u32))dk__INFORMATION__closeHiTimer)(r4);
         *(u32*)((u32)r16 + (s32)(44)) = 0u;
     }
     r4 = r16;

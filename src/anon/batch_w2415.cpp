@@ -14,7 +14,7 @@ void func_00239700(void*);
 void func_002361a0(void*);
 void func_0028b9b0(void*);
 void func_00190128(void*);
-void func_00167f38(s32);
+void pad_set_button_map(s32);
 void func_002c5f48(void);
 struct Id3b2c29d8 { u8 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };
 struct Id3h2c29d8 { u16 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };

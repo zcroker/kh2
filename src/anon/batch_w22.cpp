@@ -7,8 +7,8 @@ extern "C" {
 // --- 00104da0
 extern u8 D_003a7b00;
 extern u32 D_0032b96c;
-void func_001052a8(void);
-void func_00104a48(void);
+void AREA__setCurrent(void);
+void AREA__mainThread(void);
 void TASK_MANAGER__create_thread(u32, u32, u32, void (*)(void), u32);
 void GUMIMENU_CreateThread(int, int, void (*)(TASK*), int) asm("_ZN8GUMIMENU12CreateThreadEiiPFvP4TASKEi");
 // 00104da0: moved to src/common/area.cpp
@@ -24,12 +24,12 @@ void func_0010f9f0(u8* p, u8* src, u8 flag);  // 0x0010f9f0: definition moved in
 
 // --- 00119d08
 extern u32 D_003477a0;
-void func_00113668(void*);
+void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
 void func_00119d08(void** p);  // 0x00119d08: definition moved into src/anon/unit_00119bf8.cpp
 
 // --- 00124748
-u8* func_00124748(u8* a, s32 n);  // 0x00124748: definition moved into src/anon/unit_00123990.cpp
+u8* kn__ModelMulti__getModel(u8* a, s32 n);  // 0x00124748: definition moved into src/anon/unit_00123990.cpp
 
 // --- 0013f608
 f32 func_0017ce10(f32);
@@ -62,7 +62,7 @@ void GAUGE_PLAYER_update(u8*) asm("_ZN2dk12GAUGE_PLAYER6updateEv");
 // --- 00168008
 extern s32 D_0034d780;
 extern u32 D_004f5258[];
-void func_00167f38(u32);
+void pad_set_button_map(u32);
 // 00168008: moved to src/anon/unit_00167358.cpp
 
 // --- 00172368
@@ -84,7 +84,7 @@ void func_00112ab8(u32, void*);
 // --- 00192290
 u32 YS__MESSAGE__GetFilename(void);
 u32 func_001708f8(u32, s32);
-void func_00191f78(int, u32);
+void YS__MESSAGE__Set(int, u32);
 void MESSAGE_Init(int, int) asm("_ZN2YS7MESSAGE4InitEii");
 // Init: moved to src/yasui/libys/message.cpp
 

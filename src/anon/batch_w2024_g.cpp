@@ -9,7 +9,7 @@ void func_002bc788(void);
 s32 func_00197920(void);
 W2024d_Pl* func_0014ac08(void);
 void func_002bc798(void);
-void func_001852b8(s32);
+void YS__OBJ__set_ground_pos(s32);
 void YS__GAMEOVER__Reraise(void);
 void YS__PRIZE__ClearAll(void);
 void func_00197738(void);

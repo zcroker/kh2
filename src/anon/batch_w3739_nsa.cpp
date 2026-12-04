@@ -72,7 +72,7 @@ void YS__TARGET__make_talk_camera_collision(Obj159790**, S159790*);
 V159790* YS__OBJ__get_pos(void*);
 f32 func_002f8ad0(f32, f32);
 f32 func_0017ce10(f32);
-void func_0011b6a8(M159790*);
+void fmatrix_set_identity(M159790*);
 void func_0011b720(M159790*, f32);
 void func_0013f648(C159790*);
 C0031a9d8* func_0031a9d8(C0031a9d8* d, C0031a9d8* s);  // 0x0031a9d8: definition moved into src/anon/unit_003197d0.cpp

@@ -138,8 +138,8 @@ s32 YS__OBJ__is_exist(u8*) asm("_Z17YS__OBJ__is_existjjjj");
 s32 YS__OBJ__is_exist(u8*) asm("_Z17YS__OBJ__is_existjjjj");
 struct Act40 { u8 pad[20]; u8 kind; u8 pad2[19]; u32 fl; u8 pad3[24]; u8 lv; };
 extern u8* D_0034e948 asm("D_0034e948");
-s32 func_001919f8(void) asm("func_001919f8");
-s32 func_001919d0(void) asm("func_001919d0");
+s32 YS__STATUS__IsPeterpanPrizeDrain(void) asm("YS__STATUS__IsPeterpanPrizeDrain");
+s32 YS__STATUS__IsPrizeDrain(void) asm("YS__STATUS__IsPrizeDrain");
 void func_001a5380(u8*, u8*, Act40*) asm("func_001a5380");
 u8* func_00176b20(s32) asm("_ZN2YS5PARTY3GetEi");
 s32 YS__OBJ__is_exist(u8*) asm("_Z17YS__OBJ__is_existjjjj");
@@ -151,8 +151,8 @@ void YS__PRIZE___OVR_check_get(u8* o, Act40* a) asm("YS__PRIZE___OVR_check_get")
 void YS__PRIZE___OVR_check_get(u8* o, Act40* a)
 {
     NoTail40 nt;
-    if (func_001919f8()) a->fl |= 8;
-    if (func_001919d0()) {
+    if (YS__STATUS__IsPeterpanPrizeDrain()) a->fl |= 8;
+    if (YS__STATUS__IsPrizeDrain()) {
         func_001a5380(o, D_0034e948, a);
         return;
     }
@@ -183,7 +183,7 @@ void YS__PARTY__prize_recov(void*, f32) asm("YS__PARTY__prize_recov");
 void YS__BTLOBJ__add_mp(void*, u8, s32) asm("_Z18YS__BTLOBJ__add_mpjjjj");
 void YS__PLAYER__add_drive(void*, f32) asm("YS__PLAYER__add_drive");
 void func_001d6110(u8, void*) asm("_ZN2YS10FORM_LEVEL11CheckMasterEiPNS_6PLAYERE");
-void func_0014f668(u8) asm("func_0014f668");
+void dk__INFORMATION__openGetMunny(u8) asm("dk__INFORMATION__openGetMunny");
 void func_00242500(u8) asm("_ZN2Tz5Munny3AddEj");
 void func_001a52a8(void* a0, void** o, u8* c) asm("func_001a52a8");
 void func_001a52a8(void* a0, void** o, u8* c) {
@@ -196,7 +196,7 @@ void func_001a52a8(void* a0, void** o, u8* c) {
         func_001d6110(e->b6, o);
     }
     if (e->b7) {
-        func_0014f668(e->b7);
+        dk__INFORMATION__openGetMunny(e->b7);
         func_00242500(e->b7);
     }
 }

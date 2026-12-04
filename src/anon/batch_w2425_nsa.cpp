@@ -22,7 +22,7 @@ Fog1b1560* f1b1560_getFogDefault(void) asm("_ZN2dk8MapColor13getFogDefaultEv");
 s32 func_001b1b58(Eff1b1560*);
 void func_001b1ab8(Eff1b1560*);
 void func_0015efa0(u8, u8, u8);
-void func_0015ca40(u8, u8, u8, f32, f32, f32, f32);
+void dk__MapColor__setDefaultFog(u8, u8, u8, f32, f32, f32, f32);
 void dk__Map__noDrawAll(void);
 void func_0015f548(void);
 static inline void Mod1b1560(Col1b1560* d, const Col1b1560* s, f32 t)

@@ -10,7 +10,7 @@ extern u8 D_00373de8[];
 u8* func_00257770(void);
 s32 func_00139d78(u8*);
 void func_0028d980(u8*, s32, u32, u32, u32, s32, s32, s32, s32);
-s32 func_00192cc0(u8*, u8*, s32, s32);
+s32 YS__MESSAGE__Sprintf(u8*, u8*, s32, s32);
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32);
 void func_0028dcc0(u8*, u8*);
 void func_0027b248(s32);

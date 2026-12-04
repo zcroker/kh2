@@ -55,7 +55,7 @@ extern "C" void func_00107350(u32,f32,f32,f32) asm("_ZN2kn6Camera11setUpVectorEf
 
 u32 func_0010aed8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0010aed8: moved to src/anon/unit_0010a918.cpp
 
-void func_0013a1e8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0013a1e8: definition moved into src/anon/unit_001393c8.cpp
+void dk__Obj2D__pushManager(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0013a1e8: definition moved into src/anon/unit_001393c8.cpp
 
 // 0013a6b8: moved to src/harata/libdk/field2dd.cpp
 

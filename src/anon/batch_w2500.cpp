@@ -9,7 +9,7 @@ s32 func_0023aa18(u8*);
 s32 func_0023aa38(u8*);
 void func_00138c10(u8*, s32);
 void func_00138c68(u8*, s32, s32);
-void func_00192cc0(char*, const char*, ...);
+void YS__MESSAGE__Sprintf(char*, const char*, ...);
 extern char D_00374498[];
 extern char D_003744a0[];
 

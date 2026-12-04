@@ -35,8 +35,8 @@ struct V1941 { f32 x, y, z, w;
 struct Poly1941 { V1941* v[4]; s32 n; };
 
 // ---- 0017fba0 types
-extern "C" void func_0011c138(void*);
-struct E1941 { u8 d[32]; E1941() { func_0011c138(this); } ~E1941() {} };
+extern "C" void kn__IKAdjust__ctor(void*);
+struct E1941 { u8 d[32]; E1941() { kn__IKAdjust__ctor(this); } ~E1941() {} };
 struct Sub1941 { u8 pad[1184]; u8 m[464]; void* p1648; };
 struct Obj1941 {
     u8 pad0[8]; Sub1941* sub; s32 v12; u8 pad1[16]; u32 flags32; u8 pad2[12];
@@ -82,7 +82,7 @@ s32 func_00162560(Poly1941* o, V1941* p, V1941* nrm);  // 0x00162560: definition
 s32 func_00180cd0(Obj1941*);
 void func_0011c4b0(void*);
 void YS__MOTION__make_ik_adjust(Obj1941*, E1941*);
-void func_00180a10(Obj1941*, E1941*);
+void YS__MOTION__check_ik(Obj1941*, E1941*);
 s32 func_001b0580(void*);
 void func_0011c6a8(f32, void*, s32, s32, s32, s32, E1941*, s32);
 void func_0011c4e8(f32, void*, s32, s32, s32, E1941*, s32);

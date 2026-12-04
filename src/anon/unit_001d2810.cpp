@@ -280,9 +280,9 @@ f32 func_001d3000(void*, f32) asm("func_001d3000");
 void func_00183768(Obj1d2*, Res1d2*, f32) asm("func_00183768");
 void YS__OBJ__set_wish_dir(Obj1d2*, QW1d2*) asm("YS__OBJ__set_wish_dir");
 s32 Tgt1d2_is_exist(void*) asm("_ZNK2YS6TARGET8is_existEv");
-QW1d2 func_00190388(void*) asm("func_00190388");
+QW1d2 YS__TARGET__get_pos(void*) asm("YS__TARGET__get_pos");
 QW1d2 ctarget_0016bda8_1d2(Obj1d2*) asm("_Z23YS__OBJ__get_target_posjjjj");
-void f17f488_1d2(void*, s32, f32, f32) asm("_Z13func_0017f488iiff");
+void f17f488_1d2(void*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void push_1d2(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 void chg_1d2(Obj1d2*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 extern Cfg1d2* D_00352130 asm("D_00352130");
@@ -297,7 +297,7 @@ void YS__ACTION_LM_DOLPHIN__control(void* a0, Obj1d2* o) {
     o->timer -= D_00349e10;
     if (o->timer <= 0.0f) {
         if (Tgt1d2_is_exist(o->tgt)) {
-            SubL(func_00190388(o->tgt), ctarget_0016bda8_1d2(o), &v);
+            SubL(YS__TARGET__get_pos(o->tgt), ctarget_0016bda8_1d2(o), &v);
             Normalize1d2(&v);
             o->v32 = v * cfg->k;
         }

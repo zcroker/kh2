@@ -42,7 +42,7 @@ struct W1781Obj {
 };
 void w1781_set_pos(void* obj, const W1781Vec* v) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 extern f32 D_00349e10;
-void func_0017d748(W1781Vec* out, W1781Obj* self, f32 t);
+void YS__MATH__Bezier4(W1781Vec* out, W1781Obj* self, f32 t);
 
 void worldmap__Warp__exec(W1781Obj* self, void* obj);  // 0x2c7060: moved to src/anon/unit_002c6eb8.cpp
 

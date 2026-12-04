@@ -23,7 +23,7 @@ static inline __attribute__((always_inline)) void W93Normalize(W93Vec* v)
 
 extern "C" {
 
-void func_0011b6a8(f32* m);
+void fmatrix_set_identity(f32* m);
 
 struct ProjCam {
     u8 pad0[64];
@@ -44,13 +44,13 @@ extern u32 D_00341788[8];
 extern s32 D_003417a8;
 
 // Drops dead entries from the 8-slot list, compacting the survivors.
-void func_001127c0(void);  // 0x001127c0: definition moved into src/anon/unit_001117d8.cpp
+void friend_obj_list_compact(void);  // 0x001127c0: definition moved into src/anon/unit_001117d8.cpp
 
 s16* func_001aec40(u32);  // get_global_1c9408c
 u32 func_002ba0b0(s32);
 u32 func_002ba0f8(s32);
 u32 func_00136790(u32, u32*);
-void func_001367e0(u32, u32, u32);
+void dk__BGSE__readFileThread(u32, u32, u32);
 void func_001367c8(u32);
 void func_002ba7c8(u32);
 void func_002ba3e8(u32, u32, u32, u32, u32, s32*, u32, u32);
@@ -64,16 +64,16 @@ extern s32 D_003b8b38;
 struct W93Task { u32 f0; void* owner; u8 pad[40]; void* fn; };
 struct W93G { u32 f0; u32 f4; u32 f8; u8 pad[8]; u32 f20; };
 extern W93G* D_00347f80;
-void func_00139dc0(s32);
+void dk__Obj2D__selectManager(s32);
 W93Task* func_00105d78(u32, u32, void*);
-W93Task* func_00103b48(u32, u32, void*);
-u32 func_001024b0(u32);
+W93Task* MENU__CreateTask(u32, u32, void*);
+u32 TASK_MANAGER__allocTask(u32);
 W93Task* func_00102788(u32, u32, u32, void*);
-void func_00139390(); void func_001393e0(); void func_001394c0(); void func_001394d8(); void func_00139308();
+void func_00139390(); void dk__Obj2D__ExecMenuAllTaskFinalizer(); void dk__Obj2D__DestroyTask(); void func_001394d8(); void func_00139308();
 
 // Creates the scene's two worker tasks and its root object, all owned by the global context.
 // (Raw pointer-typed stores reproduce the original's reloads of the context pointer.)
-void func_00139e00(u32 a, u8 flag);  // 0x00139e00: definition moved into src/anon/unit_001393c8.cpp
+void dk__Obj2D__menuInit(u32 a, u8 flag);  // 0x00139e00: definition moved into src/anon/unit_001393c8.cpp
 
 struct W93Q16 { u8 v[16]; } __attribute__((aligned(16)));
 static inline void W93Copy(W93Q16* d, const W93Q16* s)
@@ -87,7 +87,7 @@ extern f32 D_00349e10;
 f32 func_0013fd10(W93B*);
 void func_0013fd78(W93B*);
 s32 func_0019c4d0(u32);
-void func_0013fdf0(W93B*, W93A*, f32);
+void dk__ObjCamera__objectiveUpDown(W93B*, W93A*, f32);
 s32 func_001584f8(W93A*);
 s32 func_00158548(W93A*);
 f32 func_0017ce10(f32);
@@ -100,7 +100,7 @@ struct W93Orb { u8 pad[4]; f32 dist; f32 radius; u8 p2[4]; W93V center; };
 struct W93Pos { u8 pad[32]; W93V pos; };
 f32 fabsf(f32);  // fabsf
 // Places a point on the orb around o->center at the height of p, clamped to the radius.
-W93V func_0018e160(const W93Pos* p, const W93Orb* o);  // 0x0018e160: definition moved into src/anon/unit_0018d050.cpp
+W93V YS__ATTACK_WORK__get_hitmark_pos(const W93Pos* p, const W93Orb* o);  // 0x0018e160: definition moved into src/anon/unit_0018d050.cpp
 
 struct W93Hdr { u32 p0; u32 flags; };
 struct W93Act { W93Hdr* h; u8 pad[16]; f32 f20; u8 p2[8]; W93Vec pos; };
@@ -109,13 +109,13 @@ W93Vec* func_001dc5f8(void*);
 void YS__HITMARK__Add(void*);
 void func_0018efe8(W93Hdr*);
 // Pushes b out of a's radius along the line between them.
-void func_0018e8f0(W93Act* a, u32 x, u32 y, W93Act* b);  // 0x0018e8f0: definition moved into src/anon/unit_0018d050.cpp
+void YS__ATTACK_WORK__draw_refmark(W93Act* a, u32 x, u32 y, W93Act* b);  // 0x0018e8f0: definition moved into src/anon/unit_0018d050.cpp
 
 struct W93Map { u8 pad[4]; u16 flags; };
 struct W93Res { u8 pad[8]; W93Map* map; };
 struct W93Fld { u8 pad[8]; W93Map* map; u8 p2[40 - 12]; u8 f40[32]; u32 f72; };
 u32 func_001708f8(void*, s32);
-W93Res* func_00168b38(u32, s32, s32);  // entry_array_find_nth
+W93Res* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void func_001d5458(W93Map*);
 void func_00191990(void);
 union W93UM { W93Map* p; u32 u; };
@@ -147,13 +147,13 @@ s32 func_001a8b68(s32);
 u32 YS__SAVERAM_BATTLE__get_partram(void*, s32);
 u32 YS__PARTY__GetByPart(s32);
 void YS__LEVELUP__Check(s32, u32, u32);
-void func_00188bb0(u32, s32);
+void YS__PARTRAM__get_next_exp(u32, s32);
 // Adds munny (capped at 9,999,999) and refreshes the thirteen status panels.
 void YS__LEVELUP__AddExp(s32 add);  // 0x001b70d0: definition moved into src/anon/unit_001b6a50.cpp
 
 struct W93Pl { u8 pad[2896]; s32 state; };
 s32 func_001bb7f8(void);
-void func_00179e18(W93Pl*);
+void YS__PLAYER___OVR__dead(W93Pl*);
 s32 YS__PLAYER__is_changing(W93Pl*);
 void func_001d0eb8(W93Pl*);
 void func_001991a8(s32, s32);
@@ -173,11 +173,11 @@ struct W93Spec { u32 f0; u32 f4; u32 kind; u32 f12; u32 f16; u32 f20; u32 f24; }
 struct W93Ef { u32 flags; u8 pad[4]; u32 f8; u8 p2[64 - 12]; u8 f64[148 - 64]; u32 f148; u32 f152; u32 f156; u32 f160; };
 void* func_001050d8(u32);
 void YS__EVENT__EVENT(W93Ef*, u32, u32);
-u32 func_0016b740(u32);
+u32 YS__OBJ__SearchByEntry(u32);
 void YS__EVENT__set_camera_target(W93Ef*, u32);
 void YS__EVENT__start(W93Ef*);
 void func_001d30f8(void*, s32, s32);
-u32 func_00185de0(void);
+u32 YS__ENEMY__GetLastAttacker(void);
 extern u32 D_00350438;
 // Spawns an effect object from its spec and attaches the kind-specific resource.
 void func_001d5518(W93Spec* s, u32 a, u8 flag);  // 0x001d5518: definition moved into src/anon/unit_001d4f40.cpp

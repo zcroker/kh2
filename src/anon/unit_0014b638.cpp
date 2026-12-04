@@ -74,10 +74,10 @@ void func_001b7f30(W1820Pkt*) asm("func_001b7f30");
 /*TARGET 0014b698*/
 // 0x0013e940: definition moved into src/anon/unit_0013dfb8.cpp
 
-void func_0014b698(W1820Gs* p) asm("func_0014b698");
+void dk__Rect__drawPacket(W1820Gs* p) asm("dk__Rect__drawPacket");
 // 0x0013e940: definition moved into src/anon/unit_0013dfb8.cpp
 
-void func_0014b698(W1820Gs* p)
+void dk__Rect__drawPacket(W1820Gs* p)
 {
     p->g[21] = (u64)p->b0 | ((u64)p->b1 << 8) | ((u64)p->b2 << 16) | ((u64)p->b3 << 24) | (1ULL << 32);
     ((u64*)p)[27] = (s32)((p->x << 4) + 0x7000) | ((u64)(s32)((p->y << 4) + 0x7300) << 16) | ((u64)p->z << 32);

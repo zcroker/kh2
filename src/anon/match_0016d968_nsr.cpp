@@ -20,7 +20,7 @@ static inline void W2437_scaleM(W2437M4* m, W2437V4* s) {
 struct W2437Obj { W2437V4* pos; f32 scale; };
 
 extern "C" {
-void func_0011b6a8(W2437M4*);
+void fmatrix_set_identity(W2437M4*);
 
 // 0016d968: moved to src/anon/unit_0016d2e0.cpp
 }

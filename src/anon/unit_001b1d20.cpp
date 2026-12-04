@@ -51,8 +51,8 @@ u32 func_001b1d60(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001b1da0 {
 u32 func_0016bff0(...) asm("_ZN2YS3OBJ10get_serialEv");
 u32 func_001991a8(...) asm("func_001991a8");
-u32 func_0017f488(...) asm("func_0017f488");
-void func_00185d10(u32 a0) asm("func_00185d10");
+u32 YS__MOTION__start_2(...) asm("YS__MOTION__start_2");
+void YS__ENEMY___OVR__dead(u32 a0) asm("YS__ENEMY___OVR__dead");
 void YS__ZAKO___OVR__dead(u32 a0) asm("YS__ZAKO___OVR__dead");
 void YS__ZAKO___OVR__dead(u32 a0) {
     u32 s0 = a0;
@@ -65,10 +65,10 @@ void YS__ZAKO___OVR__dead(u32 a0) {
     u32 t7 = *(u32*)(t6 + 4);
     t7 ^= 0x17;
     if (t7 == 0) {
-        ((void(*)(u32, u32, f32, f32))func_0017f488)(s0 + 320, 16, f12, f12);
+        ((void(*)(u32, u32, f32, f32))YS__MOTION__start_2)(s0 + 320, 16, f12, f12);
     }
 
-    return func_00185d10(s0);
+    return YS__ENEMY___OVR__dead(s0);
 }
 }  // namespace n001b1da0
 
@@ -77,14 +77,14 @@ namespace n001b1e00 {
 s32 func_0019baa8(u8*) asm("func_0019baa8");
 void func_001cc160(u8*, u32) asm("func_001cc160");
 void YS__PRIZEBOX__DropNmPresent(u8*, u32) asm("YS__PRIZEBOX__DropNmPresent");
-void func_00186020(u8*) asm("func_00186020");
+void YS__BTLOBJ___OVR_leave_req(u8*) asm("YS__BTLOBJ___OVR_leave_req");
 void func_001b1e00(u8* o) asm("func_001b1e00");
 void func_001b1e00(u8* o) {
     if (func_0019baa8(o) == 0 && (*(u32*)(o + 2040) & 4)) {
         func_001cc160(o, *(u32*)(o + 2760));
         YS__PRIZEBOX__DropNmPresent(o, *(u32*)(o + 2764));
     }
-    func_00186020(o);
+    YS__BTLOBJ___OVR_leave_req(o);
 }
 }  // namespace n001b1e00
 
@@ -251,14 +251,14 @@ void func_001b20f0(BD_VALUE* bd) { YS__ACTION_JUMP__start(bd); }
 
 // 001b2108 (gap, never written)
 namespace n001b2108 {
-s32 func_0017cb48(void*, u8*) asm("func_0017cb48");
-u8 func_0017cb78(void*, u8*) asm("func_0017cb78");
+s32 YS__ACTION_JUMP__is_change_fall_motion(void*, u8*) asm("YS__ACTION_JUMP__is_change_fall_motion");
+u8 YS__ACTION_JUMP__change_fall_motion(void*, u8*) asm("YS__ACTION_JUMP__change_fall_motion");
 void func_001b2108(void* s, u8* o) asm("func_001b2108");
 struct NoTail { ~NoTail() {} };
 void func_001b2108(void* s, u8* o) {
     NoTail nt;
-    if (func_0017cb48(s, o)) {
-        if (0.0f <= *(f32*)(o + 36) + *(f32*)(o + 244) * 5.0f) func_0017cb78(s, o);
+    if (YS__ACTION_JUMP__is_change_fall_motion(s, o)) {
+        if (0.0f <= *(f32*)(o + 36) + *(f32*)(o + 244) * 5.0f) YS__ACTION_JUMP__change_fall_motion(s, o);
     }
 }
 }  // namespace n001b2108
@@ -301,7 +301,7 @@ struct Vec4 {
         return *this;
     }
 } __attribute__((aligned(16)));
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
 static inline void vu_scale_to(void* d, const void* s, f32 k) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
@@ -315,7 +315,7 @@ static inline f32 vu_normalize(void* v) {
                  : "=f"(len) : "r"(v) : "$8", "memory");
     return len;
 }
-void func_0017c400(u8*, s32) asm("func_0017c400");
+void YS__OBJ__set_prepare_jump(u8*, s32) asm("YS__OBJ__set_prepare_jump");
 void func_001b2210(u8* o, Vec4* dir, f32 speed, f32 h) asm("func_001b2210");
 void func_001b2210(u8* o, Vec4* dir, f32 speed, f32 h) {
     f32 y = dir->y;
@@ -326,7 +326,7 @@ void func_001b2210(u8* o, Vec4* dir, f32 speed, f32 h) {
     g = (y + y) / (speed * speed);
     *(f32*)(o + 240) = h;
     *(f32*)(o + 244) = g;
-    func_0017c400(o, 2);
+    YS__OBJ__set_prepare_jump(o, 2);
     {
         Vec4* dst = (Vec4*)(o + 192);
         Vec4 t;

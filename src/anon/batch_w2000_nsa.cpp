@@ -28,7 +28,7 @@ extern f32 D_01e2be10;
 extern f32 D_01e2be14;
 void func_0031cc28(void*);
 void worldmap__Camera__initialize(ObjE*);
-void func_001903d0(s32*, PairE*);
+void YS__TARGET__make_camera_collision(s32*, PairE*);
 s32 kn__getProjection(s32);
 f32 func_001070a0(s32);
 s32 func_0016a020(s32);

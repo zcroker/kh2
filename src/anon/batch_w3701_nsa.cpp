@@ -155,11 +155,11 @@ struct W3701Mgr {
 struct W3701Pkt { u8 pad0[20]; u32 xy; u8 pad24[56]; void* cb0; void* cb1; };
 extern "C" {
 void func_00147c78(W3701Mgr*, W3701Ob*);
-void func_00106fe8(W3701Proj*, f32);
+void kn__Projection__setScreenZ(W3701Proj*, f32);
 void kn__Projection__calcMatrix(W3701Proj*);
-W3701Pkt* func_0011ca20(s32, void*, W3701Mtx*, void*, u8);
-void func_00147e80(void);
-void func_00147ed0(void);
+W3701Pkt* kn__ModelObj__draw(s32, void*, W3701Mtx*, void*, u8);
+void dk__set_screen_offset(void);
+void dk__set_default_screen_offset(void);
 
-void func_00147f08(W3701Mgr* m, W3701Ob* o);  // 0x00147f08: definition moved into src/anon/unit_00147140.cpp
+void dk__OctDrawFile__drawModelBase(W3701Mgr* m, W3701Ob* o);  // 0x00147f08: definition moved into src/anon/unit_00147140.cpp
 }

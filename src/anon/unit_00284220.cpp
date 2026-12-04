@@ -33,7 +33,7 @@ extern u8 D_00347e40[] asm("D_00347e40");
 void func_00287b18(s32, s32) asm("func_00287b18");
 s32 func_002887c8(void) asm("func_002887c8");
 void func_002ba848(s32) asm("func_002ba848");
-void func_00136a18(void) asm("func_00136a18");
+void dk__BGSE__terminate(void) asm("dk__BGSE__terminate");
 void set_flag(void) asm("_ZN2YS13TEST_PROGRESS8set_flagEi");
 void func_00102ff0(s32) asm("func_00102ff0");
 void func_0023f800(void*) asm("func_0023f800");
@@ -81,7 +81,7 @@ void func_00284088(void) {
     func_00287b18(4, 3);
     if (!func_002887c8()) {
         func_002ba848(960);
-        func_00136a18();
+        dk__BGSE__terminate();
         D_0035f2c0 = 0;
         set_flag();
         func_00102ff0(1);
@@ -411,7 +411,7 @@ u8* func_001058e8(void) asm("func_001058e8");
 s32 func_00105868(u8*) asm("func_00105868");
 void func_00192c90(s32, char*) asm("func_00192c90");
 s32 func_00192c40(s32, char*) asm("func_00192c40");
-char* func_00192cc0(char*, const char*, s32) asm("func_00192cc0");
+char* YS__MESSAGE__Sprintf(char*, const char*, s32) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(char*) asm("func_00192b30");
 s32 func_00276fd0(void) asm("func_00276fd0");
 f32 func_001e09d0(u8*) asm("func_001e09d0");
@@ -492,14 +492,14 @@ void Tz__Ending__Setup(void)
     n = func_00105868(func_001058e8());
     func_00192c90(func_00192048(D_00374398[n]), p);
     p = D_0035f2cc->buf[1];
-    func_00192cc0(p, D_00374330, func_00276fd0());
+    YS__MESSAGE__Sprintf(p, D_00374330, func_00276fd0());
     p = D_0035f2cc->buf[2];
-    func_00192cc0(p, D_00374330, (s32)func_001e09d0(func_001058e8() + 0x100e0));
+    YS__MESSAGE__Sprintf(p, D_00374330, (s32)func_001e09d0(func_001058e8() + 0x100e0));
     p = D_0035f2cc->buf[3];
-    n = func_00192b30(func_00192cc0(p, D_00374338, st[1]));
+    n = func_00192b30(YS__MESSAGE__Sprintf(p, D_00374338, st[1]));
     func_00192c90(func_00192048(0xcc20), p + n);
     p = D_0035f2cc->buf[4];
-    n = func_00192b30(func_00192cc0(p, D_00374338, *(u16*)(func_001058e8() + 0x3db2)));
+    n = func_00192b30(YS__MESSAGE__Sprintf(p, D_00374338, *(u16*)(func_001058e8() + 0x3db2)));
     func_00192c90(func_00192048(0xcc20), p + n);
 
     best = -1;
@@ -512,11 +512,11 @@ void Tz__Ending__Setup(void)
         }
     }
     n = func_00192c40(func_00192048(D_003743a0[bi]), p);
-    n += func_00192b30(func_00192cc0(p + n, D_00374340, best));
+    n += func_00192b30(YS__MESSAGE__Sprintf(p + n, D_00374340, best));
     func_00192c90(func_00192048(0xcc20), p + n);
 
     p = D_0035f2cc->buf[6];
-    n = func_00192b30(func_00192cc0(p, D_00374338, st[9]));
+    n = func_00192b30(YS__MESSAGE__Sprintf(p, D_00374338, st[9]));
     func_00192c90(func_00192048(0xcc20), p + n);
 
     best = -1;
@@ -531,7 +531,7 @@ void Tz__Ending__Setup(void)
         }
     } while (++i < 4);
     n = func_00192c40(func_00192048(D_003743b8[bi]), p);
-    n += func_00192b30(func_00192cc0(p + n, D_00374340, best));
+    n += func_00192b30(YS__MESSAGE__Sprintf(p + n, D_00374340, best));
     func_00192c90(func_00192048(0xcc20), p + n);
 
     if (func_002887c8()) {

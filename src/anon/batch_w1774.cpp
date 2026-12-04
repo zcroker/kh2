@@ -19,12 +19,12 @@ extern "C" {
 
 struct W1774Node { u8 pad[0x30]; u8 sub[0x90]; W1774Node* next; };
 extern W1774Node* D_01c60cd8;
-u8* func_00186078(u8*);
+u8* YS__BTLOBJ__Each(u8*);
 void func_001c0458(void*, s32);
 
 static inline W1774Node* w1774_next(W1774Node* q) { if (!q) return D_01c60cd8; return q->next; }
 
-void func_0018e040(s32 a0);  // 0x0018e040: definition moved into src/anon/unit_0018d050.cpp
+void YS__ATTACK__refresh(s32 a0);  // 0x0018e040: definition moved into src/anon/unit_0018d050.cpp
 
 W1774Vec func_0019fbe0r(void) asm("func_0019fbe0");
 s32 func_001b2d10(void*, W1774Vec*);

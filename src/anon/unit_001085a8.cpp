@@ -114,7 +114,7 @@ u32* func_00133bb8(void*, s32, u32, u32) asm("func_00133bb8");
 s32 func_0010aba8(void) asm("func_0010aba8");
 void func_0010a8e0(void*) asm("func_0010a8e0");
 s32 kn__getProjection(s32) asm("kn__getProjection");
-f32 func_001070a8(s32) asm("func_001070a8");
+f32 kn__Projection__getNearZ(s32) asm("kn__Projection__getNearZ");
 W1986Pkt* func_00108730(W1986Src* p, void* q) asm("func_00108730");
 W1986Pkt* func_00108730(W1986Src* p, void* q)
 {
@@ -161,7 +161,7 @@ W1986Pkt* func_00108730(W1986Src* p, void* q)
     k->a[3] = p->f20;
     k->b[0] = 1.0f;
     k->b[1] = 1.0f;
-    k->b[2] = func_001070a8(r);
+    k->b[2] = kn__Projection__getNearZ(r);
     k->b[3] = c;
     return k;
 }
@@ -198,14 +198,14 @@ void func_00108990(void* self) {}
 
 // 00108998 (from src/anon/auto80_199_queue.cpp)
 namespace n00108998 {
-void func_001342c8(u32, u32, u32) asm("func_001342c8");
+void kn__Vif1__addGsDirectPacket(u32, u32, u32) asm("kn__Vif1__addGsDirectPacket");
 extern u8 D_003b0000 asm("D_003b0000");
 void func_00108998(u8* a0) asm("func_00108998");
 void func_00108998(u8* a0) {
     u8* s1 = a0;
     u8* s0 = (u8*)((s32)&D_003b0000 - 29264);
 
-    func_001342c8((u32)s0, 14, 0x13000000);
+    kn__Vif1__addGsDirectPacket((u32)s0, 14, 0x13000000);
 
     *(u64*)(s1 + 0) = *(u64*)(s0 + 32);
     *(u64*)(s1 + 8) = *(u64*)(s0 + 48);
@@ -219,14 +219,14 @@ void func_00108998(u8* a0) {
 
 // 00108a10 (from src/anon/auto80_199_queue.cpp)
 namespace n00108a10 {
-void func_001342c8(u32, u32, u32) asm("func_001342c8");
+void kn__Vif1__addGsDirectPacket(u32, u32, u32) asm("kn__Vif1__addGsDirectPacket");
 extern u8 D_003b0000 asm("D_003b0000");
 void func_00108a10(u8* a0) asm("func_00108a10");
 void func_00108a10(u8* a0) {
     u8* s1 = a0;
     u8* s0 = (u8*)((s32)&D_003b0000 - 29488);
 
-    func_001342c8((u32)s0, 14, 0x13000000);
+    kn__Vif1__addGsDirectPacket((u32)s0, 14, 0x13000000);
 
     *(u64*)(s1 + 0) = *(u64*)(s0 + 32);
     *(u64*)(s1 + 8) = *(u64*)(s0 + 48);
@@ -254,10 +254,10 @@ void func_00108a88(S* o, u32 m, u64 a, u64 b, u64 c, u64 d, u64 e, u64 f) {  // 
 
 // 00108ae0 (from src/anon/auto200_999_queue.cpp)
 namespace n00108ae0 {
-void func_00109008(void) asm("func_00109008");
-void func_00134408(void) asm("func_00134408");
-void func_00134428(u32, u64) asm("func_00134428");
-void func_00134450(u32) asm("func_00134450");
+void kn__VU1DrawContext__flush(void) asm("kn__VU1DrawContext__flush");
+void kn__Vif1__openGsRegisterPacket(void) asm("kn__Vif1__openGsRegisterPacket");
+void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+void kn__Vif1__closeGsRegisterPacket(u32) asm("kn__Vif1__closeGsRegisterPacket");
 // 00103a40: MENU::finalize, moved to src/common/unit_001031b0.cpp
 
 // 00104910: moved to src/common/area.cpp
@@ -266,108 +266,108 @@ void func_00134450(u32) asm("func_00134450");
 
 void kn__VU1DrawContext__setPacketForce(u64* a0, u32 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7) asm("kn__VU1DrawContext__setPacketForce");
 void kn__VU1DrawContext__setPacketForce(u64* a0, u32 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7) {
-    func_00109008();
-    func_00134408();
+    kn__VU1DrawContext__flush();
+    kn__Vif1__openGsRegisterPacket();
 
     if (((a1 & 1u) & 0xffu) != 0) {
-        func_00134428(76, a2);
+        kn__Vif1__setGsRegisterPacket(76, a2);
         a0[0] = a2;
     }
 
     if ((a1 & 2u) != 0) {
-        func_00134428(78, a3);
+        kn__Vif1__setGsRegisterPacket(78, a3);
         a0[1] = a3;
     }
 
     if ((a1 & 4u) != 0) {
-        func_00134428(71, a4);
+        kn__Vif1__setGsRegisterPacket(71, a4);
         a0[2] = a4;
     }
 
     if ((a1 & 8u) != 0) {
-        func_00134428(66, a5);
+        kn__Vif1__setGsRegisterPacket(66, a5);
         a0[3] = a5;
     }
 
     if ((a1 & 0x10u) != 0) {
-        func_00134428(61, a6);
+        kn__Vif1__setGsRegisterPacket(61, a6);
         a0[4] = a6;
     }
 
     if ((a1 & 0x20u) != 0) {
-        func_00134428(1, a7);
+        kn__Vif1__setGsRegisterPacket(1, a7);
         a0[5] = a7;
     }
 
-    func_00134450(1);
+    kn__Vif1__closeGsRegisterPacket(1);
     *(u8*)((u8*)a0 + 48) = 0;
 }
 }  // namespace n00108ae0
 
 // 00108c00 (from src/anon/auto200_999_queue.cpp)
 namespace n00108c00 {
-void func_00109008(void) asm("func_00109008");
-void func_00134408(void) asm("func_00134408");
-void func_00134428(u32, u64) asm("func_00134428");
-void func_00134450(u32) asm("func_00134450");
+void kn__VU1DrawContext__flush(void) asm("kn__VU1DrawContext__flush");
+void kn__Vif1__openGsRegisterPacket(void) asm("kn__Vif1__openGsRegisterPacket");
+void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+void kn__Vif1__closeGsRegisterPacket(u32) asm("kn__Vif1__closeGsRegisterPacket");
 void kn__VU1DrawContext__setPacket(u64* a0, u32 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7) asm("kn__VU1DrawContext__setPacket");
 void kn__VU1DrawContext__setPacket(u64* a0, u32 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7) {
-    func_00109008();
-    func_00134408();
+    kn__VU1DrawContext__flush();
+    kn__Vif1__openGsRegisterPacket();
 
     if (((a1 & 1u) & 0xffu) != 0) {
         if (a2 != a0[0]) {
-            func_00134428(76, a2);
+            kn__Vif1__setGsRegisterPacket(76, a2);
             a0[0] = a2;
         }
     }
 
     if ((a1 & 2u) != 0) {
         if (a3 != a0[1]) {
-            func_00134428(78, a3);
+            kn__Vif1__setGsRegisterPacket(78, a3);
             a0[1] = a3;
         }
     }
 
     if ((a1 & 4u) != 0) {
         if (a4 != a0[2]) {
-            func_00134428(71, a4);
+            kn__Vif1__setGsRegisterPacket(71, a4);
             a0[2] = a4;
         }
     }
 
     if ((a1 & 8u) != 0) {
         if (a5 != a0[3]) {
-            func_00134428(66, a5);
+            kn__Vif1__setGsRegisterPacket(66, a5);
             a0[3] = a5;
         }
     }
 
     if ((a1 & 0x10u) != 0) {
         if (a6 != a0[4]) {
-            func_00134428(61, a6);
+            kn__Vif1__setGsRegisterPacket(61, a6);
             a0[4] = a6;
         }
     }
 
     if ((a1 & 0x20u) != 0) {
         if (a7 != a0[5]) {
-            func_00134428(1, a7);
+            kn__Vif1__setGsRegisterPacket(1, a7);
             a0[5] = a7;
         }
     }
 
-    func_00134450(1);
+    kn__Vif1__closeGsRegisterPacket(1);
     *(u8*)((u8*)a0 + 48) = 0;
 }
 }  // namespace n00108c00
 
 // 00108d68 (from src/anon/auto80_199_queue.cpp)
 namespace n00108d68 {
-void func_00134408(void*) asm("func_00134408");
-void func_00134428(u32, u64) asm("func_00134428");
-u64 func_00108d68(u8* a0, u64 a1) asm("func_00108d68");
-u64 func_00108d68(u8* a0, u64 a1) {
+void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket");
+void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+u64 kn__VU1DrawContext__setFrame(u8* a0, u64 a1) asm("kn__VU1DrawContext__setFrame");
+u64 kn__VU1DrawContext__setFrame(u8* a0, u64 a1) {
     u8* s0 = a0;
     u64 s2 = *(u64*)(a0 + 0);
     u64 s1 = a1;
@@ -375,10 +375,10 @@ u64 func_00108d68(u8* a0, u64 a1) {
     if (s1 != s2) {
         *(u64*)(s0 + 0) = s1;
         if (s0[48] == 0) {
-            func_00134408(s0);
+            kn__Vif1__openGsRegisterPacket(s0);
             s0[48] = 1;
         }
-        func_00134428(76, s1);
+        kn__Vif1__setGsRegisterPacket(76, s1);
     }
 
     return s2;
@@ -387,10 +387,10 @@ u64 func_00108d68(u8* a0, u64 a1) {
 
 // 00108dd8 (from src/anon/auto80_199_queue.cpp)
 namespace n00108dd8 {
-void func_00134408(void*) asm("func_00134408");
-void func_00134428(u32, u64) asm("func_00134428");
-u64 func_00108dd8(u8* a0, u64 a1) asm("func_00108dd8");
-u64 func_00108dd8(u8* a0, u64 a1) {
+void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket");
+void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+u64 kn__VU1DrawContext__setZbuf(u8* a0, u64 a1) asm("kn__VU1DrawContext__setZbuf");
+u64 kn__VU1DrawContext__setZbuf(u8* a0, u64 a1) {
     u8* s0 = a0;
     u64 s2 = *(u64*)(a0 + 8);
     u64 s1 = a1;
@@ -398,10 +398,10 @@ u64 func_00108dd8(u8* a0, u64 a1) {
     if (s1 != s2) {
         *(u64*)(s0 + 8) = s1;
         if (s0[48] == 0) {
-            func_00134408(s0);
+            kn__Vif1__openGsRegisterPacket(s0);
             s0[48] = 1;
         }
-        func_00134428(78, s1);
+        kn__Vif1__setGsRegisterPacket(78, s1);
     }
 
     return s2;
@@ -410,10 +410,10 @@ u64 func_00108dd8(u8* a0, u64 a1) {
 
 // 00108e48 (from src/anon/auto80_199_queue.cpp)
 namespace n00108e48 {
-void func_00134408(void*) asm("func_00134408");
-void func_00134428(u32, u64) asm("func_00134428");
-u64 func_00108e48(u8* a0, u64 a1) asm("func_00108e48");
-u64 func_00108e48(u8* a0, u64 a1) {
+void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket");
+void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+u64 kn__VU1DrawContext__setTest(u8* a0, u64 a1) asm("kn__VU1DrawContext__setTest");
+u64 kn__VU1DrawContext__setTest(u8* a0, u64 a1) {
     u8* s0 = a0;
     u64 s2 = *(u64*)(a0 + 16);
     u64 s1 = a1;
@@ -421,10 +421,10 @@ u64 func_00108e48(u8* a0, u64 a1) {
     if (s1 != s2) {
         *(u64*)(s0 + 16) = s1;
         if (s0[48] == 0) {
-            func_00134408(s0);
+            kn__Vif1__openGsRegisterPacket(s0);
             s0[48] = 1;
         }
-        func_00134428(71, s1);
+        kn__Vif1__setGsRegisterPacket(71, s1);
     }
 
     return s2;
@@ -433,10 +433,10 @@ u64 func_00108e48(u8* a0, u64 a1) {
 
 // 00108eb8 (from src/anon/auto80_199_queue.cpp)
 namespace n00108eb8 {
-void func_00134408(void*) asm("func_00134408");
-void func_00134428(u32, u64) asm("func_00134428");
-u64 func_00108eb8(u8* a0, u64 a1) asm("func_00108eb8");
-u64 func_00108eb8(u8* a0, u64 a1) {
+void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket");
+void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+u64 kn__VU1DrawContext__setAlpha(u8* a0, u64 a1) asm("kn__VU1DrawContext__setAlpha");
+u64 kn__VU1DrawContext__setAlpha(u8* a0, u64 a1) {
     u8* s0 = a0;
     u64 s2 = *(u64*)(a0 + 24);
     u64 s1 = a1;
@@ -444,10 +444,10 @@ u64 func_00108eb8(u8* a0, u64 a1) {
     if (s1 != s2) {
         *(u64*)(s0 + 24) = s1;
         if (s0[48] == 0) {
-            func_00134408(s0);
+            kn__Vif1__openGsRegisterPacket(s0);
             s0[48] = 1;
         }
-        func_00134428(66, s1);
+        kn__Vif1__setGsRegisterPacket(66, s1);
     }
 
     return s2;
@@ -456,10 +456,10 @@ u64 func_00108eb8(u8* a0, u64 a1) {
 
 // 00108f28 (from src/anon/auto80_199_queue.cpp)
 namespace n00108f28 {
-void func_00134408(void*) asm("func_00134408");
-void func_00134428(u32, u64) asm("func_00134428");
-u64 func_00108f28(u8* a0, u64 a1) asm("func_00108f28");
-u64 func_00108f28(u8* a0, u64 a1) {
+void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket");
+void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+u64 kn__VU1DrawContext__setFogcol(u8* a0, u64 a1) asm("kn__VU1DrawContext__setFogcol");
+u64 kn__VU1DrawContext__setFogcol(u8* a0, u64 a1) {
     u8* s0 = a0;
     u64 s2 = *(u64*)(a0 + 32);
     u64 s1 = a1;
@@ -467,10 +467,10 @@ u64 func_00108f28(u8* a0, u64 a1) {
     if (s1 != s2) {
         *(u64*)(s0 + 32) = s1;
         if (s0[48] == 0) {
-            func_00134408(s0);
+            kn__Vif1__openGsRegisterPacket(s0);
             s0[48] = 1;
         }
-        func_00134428(61, s1);
+        kn__Vif1__setGsRegisterPacket(61, s1);
     }
 
     return s2;
@@ -479,10 +479,10 @@ u64 func_00108f28(u8* a0, u64 a1) {
 
 // 00108f98 (from src/anon/auto80_199_queue.cpp)
 namespace n00108f98 {
-void func_00134408(void*) asm("func_00134408");
-void func_00134428(u32, u64) asm("func_00134428");
-u64 func_00108f98(u8* a0, u64 a1) asm("func_00108f98");
-u64 func_00108f98(u8* a0, u64 a1) {
+void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket");
+void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+u64 kn__VU1DrawContext__setRgbaq(u8* a0, u64 a1) asm("kn__VU1DrawContext__setRgbaq");
+u64 kn__VU1DrawContext__setRgbaq(u8* a0, u64 a1) {
     u8* s0 = a0;
     u64 s2 = *(u64*)(a0 + 40);
     u64 s1 = a1;
@@ -490,10 +490,10 @@ u64 func_00108f98(u8* a0, u64 a1) {
     if (s1 != s2) {
         *(u64*)(s0 + 40) = s1;
         if (s0[48] == 0) {
-            func_00134408(s0);
+            kn__Vif1__openGsRegisterPacket(s0);
             s0[48] = 1;
         }
-        func_00134428(1, s1);
+        kn__Vif1__setGsRegisterPacket(1, s1);
     }
 
     return s2;
@@ -502,15 +502,15 @@ u64 func_00108f98(u8* a0, u64 a1) {
 
 // 00109008 (from src/anon/tiny_auto80_queue.cpp)
 namespace n00109008 {
-extern "C" u32 func_00134450(...) asm("func_00134450");
-void func_00109008(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00109008");
-void func_00109008(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+extern "C" u32 kn__Vif1__closeGsRegisterPacket(...) asm("kn__Vif1__closeGsRegisterPacket");
+void kn__VU1DrawContext__flush(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("kn__VU1DrawContext__flush");
+void kn__VU1DrawContext__flush(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
     r16 = r4;
     r15 = (u32)(*(u8*)((u32)r16 + (s32)(48)));
     r4 = (u32)((s32)0u + (1));
     if (r15 != 0u) {
-        ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00134450)(r4, r5, r6, r7, r8, r9, r10, r11);
+        ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Vif1__closeGsRegisterPacket)(r4, r5, r6, r7, r8, r9, r10, r11);
         *(u8*)((u32)r16 + (s32)(48)) = (u8)0u;
     }
 }
@@ -518,8 +518,8 @@ void func_00109008(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // 00109040 (from src/anon/tiny.cpp)
 namespace n00109040 {
-u64 func_00109040(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00109040");
-u64 func_00109040(u32 a0, u32 a1, u32 a2, u32 a3) {
+u64 kn__VU1DrawContext__getFrame(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__VU1DrawContext__getFrame");
+u64 kn__VU1DrawContext__getFrame(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -529,8 +529,8 @@ u64 func_00109040(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00109048 (from src/anon/tiny.cpp)
 namespace n00109048 {
-u64 func_00109048(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00109048");
-u64 func_00109048(u32 a0, u32 a1, u32 a2, u32 a3) {
+u64 kn__VU1DrawContext__getZbuf(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__VU1DrawContext__getZbuf");
+u64 kn__VU1DrawContext__getZbuf(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -540,8 +540,8 @@ u64 func_00109048(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00109050 (from src/anon/tiny.cpp)
 namespace n00109050 {
-u64 func_00109050(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00109050");
-u64 func_00109050(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_field16_64
+u64 kn__VU1DrawContext__getTest(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__VU1DrawContext__getTest");
+u64 kn__VU1DrawContext__getTest(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_field16_64
     (void)a1;
     (void)a2;
     (void)a3;
@@ -551,8 +551,8 @@ u64 func_00109050(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_field16_64
 
 // 00109058 (from src/anon/tiny.cpp)
 namespace n00109058 {
-u64 func_00109058(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00109058");
-u64 func_00109058(u32 a0, u32 a1, u32 a2, u32 a3) {
+u64 kn__VU1DrawContext__getAlpha(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__VU1DrawContext__getAlpha");
+u64 kn__VU1DrawContext__getAlpha(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -562,8 +562,8 @@ u64 func_00109058(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00109060 (from src/anon/tiny.cpp)
 namespace n00109060 {
-u64 func_00109060(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00109060");
-u64 func_00109060(u32 a0, u32 a1, u32 a2, u32 a3) {
+u64 kn__VU1DrawContext__getFogcol(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__VU1DrawContext__getFogcol");
+u64 kn__VU1DrawContext__getFogcol(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -573,8 +573,8 @@ u64 func_00109060(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00109068 (from src/anon/tiny.cpp)
 namespace n00109068 {
-u64 func_00109068(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00109068");
-u64 func_00109068(u32 a0, u32 a1, u32 a2, u32 a3) {
+u64 kn__VU1DrawContext__getRgbaq(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__VU1DrawContext__getRgbaq");
+u64 kn__VU1DrawContext__getRgbaq(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -599,8 +599,8 @@ extern I32 D_0033cc60 asm("D_0033cc60");
 extern u8 D_0033cca8 asm("D_0033cca8");
 extern void* D_00340ea8 asm("D_00340ea8");
 extern u32 D_0033cca4 asm("D_0033cca4");
-void func_00109070(void) asm("func_00109070");
-void func_00109070(void) {
+void draw_buffers_reset(void) asm("draw_buffers_reset");
+void draw_buffers_reset(void) {
     s32 i;
     for (i = 0; i < 5; i++) D_0033cc78[i] = D_0033cc90[i] = 0;
     for (i = 0; i < D_0033cc68.v; i++) {
@@ -619,7 +619,7 @@ void func_00109070(void) {
 namespace n00109140 {
 void* create_task(void* self, int a, int b, void* fn) asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
 void func_00133de8(void) asm("func_00133de8");
-void func_00109330(void) asm("func_00109330");
+void draw_reset_bound_texture(void) asm("draw_reset_bound_texture");
 void func_00109340(void) asm("func_00109340");
 void func_0010a7d8(int, int, int) asm("func_0010a7d8");
 void func_0010a828(f32, f32) asm("func_0010a828");
@@ -629,7 +629,7 @@ extern u8 D_00340eb0 asm("D_00340eb0");
 void func_00109140(void) asm("func_00109140");
 void func_00109140(void) {
     func_00133de8();
-    func_00109330();  // set_global_3756_return
+    draw_reset_bound_texture();  // set_global_3756_return
     func_00109340();  // to_109450_zero
     D_003a8e10 = 0x4000000001300000ULL;
     D_00340eb0 = 1;
@@ -664,33 +664,33 @@ extern UG_001091c8 D_0033cc68 asm("D_0033cc68");
 extern UG_001091c8 D_0033cc64 asm("D_0033cc64");
 extern UG_001091c8 D_0033cc6c asm("D_0033cc6c");
 extern UG_001091c8 D_0033cc70 asm("D_0033cc70");
-void func_00133cf0(void*, u32) asm("func_00133cf0");
-void func_00109070() asm("func_00109070");
-void func_001091c8(Al_001091c8* o, s32 n, u32 sz) asm("func_001091c8");
-void func_001091c8(Al_001091c8* o, s32 n, u32 sz) {
+void kn__Vif1__setPacketBuffer(void*, u32) asm("kn__Vif1__setPacketBuffer");
+void draw_buffers_reset() asm("draw_buffers_reset");
+void draw_buffers_alloc(Al_001091c8* o, s32 n, u32 sz) asm("draw_buffers_alloc");
+void draw_buffers_alloc(Al_001091c8* o, s32 n, u32 sz) {
     D_0033cc68.i = n;
     void* m = o->vt->alloc(o, sz, __builtin_return_address(0));
     D_0033cc64.p = m;
-    func_00133cf0(m, sz);
+    kn__Vif1__setPacketBuffer(m, sz);
     D_0033cc6c.p = o->vt->alloc(o, D_0033cc68.i * 88, __builtin_return_address(0));
     D_0033cc70.p = o->vt->alloc(o, D_0033cc68.i * 288, __builtin_return_address(0));
-    func_00109070();
+    draw_buffers_reset();
 }
 }  // namespace n001091c8
 
 // 00109280 (from src/anon/auto80_199_queue.cpp)
 namespace n00109280 {
-u32 func_00133d18(...) asm("func_00133d18");
+u32 kn__Vif1__releasePacketBuffer(...) asm("kn__Vif1__releasePacketBuffer");
 extern u32 D_0033cc64 asm("D_0033cc64");
 extern u32 D_0033cc6c asm("D_0033cc6c");
 extern u32 D_0033cc70 asm("D_0033cc70");
 extern u32 D_0033cc68 asm("D_0033cc68");
 extern u32 D_00340ea8 asm("D_00340ea8");
 u32 fn(...) asm("fn");
-void func_00109280(void* a0) asm("func_00109280");
-void func_00109280(void* a0) {
+void draw_buffers_free(void* a0) asm("draw_buffers_free");
+void draw_buffers_free(void* a0) {
     void* s0 = a0;
-    func_00133d18(s0);
+    kn__Vif1__releasePacketBuffer(s0);
 
     u32 v = D_0033cc64;
     if (v != 0) {
@@ -724,8 +724,8 @@ void func_00109280(void* a0) {
 // 00109330 (from src/anon/tiny.cpp)
 namespace n00109330 {
 extern u32 D_00340eac asm("D_00340eac");
-void func_00109330(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00109330");
-void func_00109330(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_global_3756_return
+void draw_reset_bound_texture(u32 a0, u32 a1, u32 a2, u32 a3) asm("draw_reset_bound_texture");
+void draw_reset_bound_texture(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_global_3756_return
     (void)a0;
     (void)a1;
     (void)a2;
@@ -751,13 +751,13 @@ namespace n00109360 {
 struct Pair109 { u32 a; u32 b; };
 extern s32 D_00340eac asm("D_00340eac");
 extern Pair109 D_003a8ea0[] asm("D_003a8ea0");
-void func_00133c78(u32, u32, u32, u32, u32) asm("func_00133c78");
-void func_00109360(u32 a0, s32 id) asm("func_00109360");
-void func_00109360(u32 a0, s32 id)
+void kn__Vif1PacketBuffer__addRefPacket(u32, u32, u32, u32, u32) asm("kn__Vif1PacketBuffer__addRefPacket");
+void draw_bind_texture(u32 a0, s32 id) asm("draw_bind_texture");
+void draw_bind_texture(u32 a0, s32 id)
 {
     if (D_00340eac != id) {
         Pair109* e = &D_003a8ea0[id];
-        if (e->a && e->b) func_00133c78(a0, e->a, e->b, 0, 0);
+        if (e->a && e->b) kn__Vif1PacketBuffer__addRefPacket(a0, e->a, e->b, 0, 0);
         D_00340eac = id;
     }
 }

@@ -702,7 +702,7 @@ extern u32 D_0035f260 asm("D_0035f260");
 extern u32 D_003740c0 asm("D_003740c0");
 u32 func_00192048(u32) asm("func_00192048");
 u32 func_00192c40(u32, u32) asm("func_00192c40");
-void func_00192cc0(u32, u32, s32) asm("func_00192cc0");
+void YS__MESSAGE__Sprintf(u32, u32, s32) asm("YS__MESSAGE__Sprintf");
 void func_00280678() asm("func_00280678");
 /*TARGET 002800d0*/
 void GumiPause::UpdateAdvice() {
@@ -715,7 +715,7 @@ void GumiPause::UpdateAdvice() {
     s8 o = ((s8*)p)[5];
     u32 q = (u32)(s32)o + (u32)p;
     s32 val = (s32)*(s8*)(q + 48);
-    func_00192cc0(s0, (u32)&D_003740c0, val);
+    YS__MESSAGE__Sprintf(s0, (u32)&D_003740c0, val);
 
     p = (u8*)D_0035f260;
     p[6] = p[5];

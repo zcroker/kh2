@@ -3,9 +3,9 @@
 u32 func_001058e8(u32, u32, u32, u32);
 u32 func_00112570(u32, u32, u32, u32);
 u32 func_00114690(u32, u32, u32, u32);
-u32 func_0013b508(u32, u32, u32, u32);
+u32 dk__COMMAND_DRAW__off(u32, u32, u32, u32);
 u32 func_0013cb08(u32, u32, u32, u32);
-u32 func_0013db60(u32, u32, u32, u32);
+u32 dk__GAUGE_DRAW__off(u32, u32, u32, u32);
 u32 dk__Octree__getAttr(u32, u32, u32, u32);
 u32 func_0015dfd8(u32, u32, u32, u32);
 u32 func_0016a020(u32, u32, u32, u32);
@@ -14,13 +14,13 @@ u32 func_0016d110(u32, u32, u32, u32);
 u32 YS__OBJENTRY__GetCacheBuffStatus(u32, u32, u32, u32);
 u32 func_00170240(u32, u32, u32, u32);
 u32 func_001702e0(u32, u32, u32, u32);
-u32 func_0017f3d8(u32, u32, u32, u32);
+u32 YS__MOTION__push_queue(u32, u32, u32, u32);
 u32 func_00181500(u32, u32, u32, u32);
 extern "C" u32 func_001849b8(u32, u32, u32, u32) asm("_ZN2YS3OBJ10get_groundEv");
-u32 func_00186008(u32, u32, u32, u32);
+u32 YS__BTLOBJ___OVR__destroy(u32, u32, u32, u32);
 u32 func_00187ab8(u32, u32, u32, u32);
 u32 func_00189068(u32, u32, u32, u32);
-u32 func_001947c0(u32, u32, u32, u32);
+u32 YS__AREAINFO__Get(u32, u32, u32, u32);
 u32 func_00195468(u32, u32, u32, u32);
 u32 func_00198bd0(u32, u32, u32, u32);
 u32 func_0019b260(u32, u32, u32, u32);
@@ -54,7 +54,7 @@ u32 func_00114600(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114600: definition mo
 
 u32 func_0013b320(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013b320: definition moved into src/anon/unit_0013a8b8.cpp
 
-u32 func_0013dad0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dad0: definition moved into src/anon/unit_0013a8b8.cpp
+u32 dk__GAUGE_DRAW__drawEnd(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dad0: definition moved into src/anon/unit_0013a8b8.cpp
 
 u32 func_00143f28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143f28: definition moved into src/anon/unit_00142c90.cpp
 

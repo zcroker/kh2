@@ -34,11 +34,11 @@ struct Self {
     s32 party;               /* 0xb6c */
 };
 
-void mo488_w2046(Mot*, s32, f32, f32) asm("_Z13func_0017f488iiff");
+void mo488_w2046(Mot*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void mopush_w2046(Mot*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 void ct186a90_w2046(Self*, V*, f32) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");
 s32 ct19ba60_w2046(s32) asm("_Z17YS__OBJ__is_existjjjj");
-void f16ac38_w2046(s32, s32, s32, s32, s32) asm("_Z13func_0016ac38jjjjjjjj");
+void f16ac38_w2046(s32, s32, s32, s32, s32) asm("_Z18YS__OBJ__start_paxjjjjjjjj");
 
 extern "C" s32 D_0036e318;
 extern "C" s32 D_0036e31c;

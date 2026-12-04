@@ -54,7 +54,7 @@ struct Cam10fb10 {
 s32 func_0010f8d0(Cam10fb10*);
 void func_0010eee8(Cam10fb10*);
 s32 func_001137e0(Who10fb10*);
-Ent10fb10* func_001137e8(Who10fb10*);
+Ent10fb10* kn__FriendPersonality__getActionTable(Who10fb10*);
 s32 YS__SHEET__is_mpdrive(void*);
 s32 func_0010f648(s32);
 void func_0010ef28(Cam10fb10*, Ent10fb10*);
@@ -79,7 +79,7 @@ extern "C" s32 func_0010fb10(Cam10fb10* c)
     func_0010eee8(c);
     c->count = 0;
     s32 n = func_001137e0(c->who);
-    Ent10fb10* ents = func_001137e8(c->who);
+    Ent10fb10* ents = kn__FriendPersonality__getActionTable(c->who);
     static Cand10fb10 D_003a9298[32];
     Tgt10fb10 t;
     s32 score;

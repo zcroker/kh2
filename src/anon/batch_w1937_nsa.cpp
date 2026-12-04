@@ -34,7 +34,7 @@ extern "C" {
 s32 func_0018caf8(W1937Arg*);
 s32 func_0018cef8(W1937Arg*);
 // 00186d48: moved to src/anon/unit_00185d10.cpp
-void func_00186d48(W1937Obj* self, W1937Arg* a);
+void YS__BTLOBJ__add_damage(W1937Obj* self, W1937Arg* a);
 }
 }
 

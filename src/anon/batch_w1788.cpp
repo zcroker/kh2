@@ -36,12 +36,12 @@ struct W1788QEnt { s32* p; s32 flags; };
 struct W1788Q { s32 rd; s32 wr; W1788QEnt e[16]; u8 pad[0x98 - 0x88]; s32 busy; };
 
 extern "C" {
-void func_0011b6a8(W1788M4*);
+void fmatrix_set_identity(W1788M4*);
 W1788V4* YS__OBJ__get_pos();
 void func_0018b008(void*, W1788V4*, void*, W1788V4*);
 void* Ts__XEMNAS__Get(s32);
 void func_001880b0(void*, s32);
-void func_00187fd8(W1788Q*, s32*);
+void YS__ACT__start(W1788Q*, s32*);
 s32 YS__BGHIT__check_line(W1788Hit*, W1788V4*, W1788V4*, u32);
 
 static inline __attribute__((always_inline)) void W1788_link(W1788Node* n, W1788Node* prev) {
@@ -67,7 +67,7 @@ static inline __attribute__((always_inline)) void W1788_link(W1788Node* n, W1788
 void func_00170188(W1788Node* n);  // 0x00170188: definition moved into src/anon/unit_0016e8f8.cpp
 
 // 00187be8: moved to src/anon/unit_00185d10.cpp
-s32 func_00187be8(W1788Q* q);
+s32 YS__ACT__check_start(W1788Q* q);
 
 void func_0018b010(void* a, W1788V4* p, void* c);  // 0x0018b010: definition moved into src/yasui/libys/npc.cpp
 }

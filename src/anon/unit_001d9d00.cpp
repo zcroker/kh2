@@ -174,7 +174,7 @@ void YS__STDOBJ___OVR_initialize(u8*) asm("YS__STDOBJ___OVR_initialize");
 u32 func_0016c008(u8*, s32) asm("func_0016c008");
 u32 func_001d9dd0(u8, u8, u32) asm("func_001d9dd0");
 s32 func_001d9d48(u32) asm("func_001d9d48");
-u32 func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 typedef void (*VFn)(u8*);
 /*TARGET 001d9f30*/
 void func_001d9f30(u8* p) asm("func_001d9f30");
@@ -184,7 +184,7 @@ void func_001d9f30(u8* p)
     YS__STDOBJ___OVR_initialize(p);
     u32 r = func_001d9dd0(k[0], k[1], func_0016c008(p, 1));
     *(u32*)(p + 2552) = r;
-    if (!r || !func_001d9d48(r)) *(u32*)(p + 2548) = func_0016ac38(p, 0, 1, 0, 0);
+    if (!r || !func_001d9d48(r)) *(u32*)(p + 2548) = YS__OBJ__start_pax(p, 0, 1, 0, 0);
     else (*(VFn*)(*(u8**)p + 32))(p);
 }
 }  // namespace n001d9f30
@@ -197,7 +197,7 @@ u32 func_001d9d28_fd8(u32) asm("_Z13func_001d9d28jjjj");
 u32 u_tail4_00192048(u32) asm("_Z16u_tail4_00192048jjjj");
 void dk__TREASURE_INFO__openPrizeInfo(u32) asm("dk__TREASURE_INFO__openPrizeInfo");
 void fadeout_kill_9fd8(u32, f32) asm("_ZN3ryj6EFFECT12fadeout_killEf");
-u32 func_0016ac38(void*, s32, s32, s32, s32) asm("func_0016ac38");
+u32 YS__OBJ__start_pax(void*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void gap_001d9fd8(u8* p) asm("gap_001d9fd8");
 void gap_001d9fd8(u8* p) {
     if (!func_001da070(p)) return;
@@ -208,7 +208,7 @@ void gap_001d9fd8(u8* p) {
     }
     fadeout_kill_9fd8(*(u32*)(p + 2548), 8.0f);
     *(u32*)(p + 2548) = 0;
-    func_0016ac38(p, 1, 1, 0, 0);
+    YS__OBJ__start_pax(p, 1, 1, 0, 0);
     (*(VFn9fd8*)(*(u8**)p + 32))(p);
 }
 }  // namespace n001d9fd8
@@ -797,7 +797,7 @@ static inline __attribute__((always_inline)) void initv1881(QV1881* v, f32 a, f3
     v->z = c;
     v->y = b;
 }
-void func_0011b6a8(QM1881*) asm("func_0011b6a8");
+void fmatrix_set_identity(QM1881*) asm("fmatrix_set_identity");
 QM1881* func_0011b720(QM1881*, f32) asm("func_0011b720");
 /*TARGET 001daef8*/
 void func_001daef8(Obj1881* o, Src1881* s) asm("func_001daef8");
@@ -807,7 +807,7 @@ void func_001daef8(Obj1881* o, Src1881* s) {
     o->f68 = 0;
     o->src = s;
     QV1881 t(s->p[0], s->p[1], s->p[2], 0.0f);
-    func_0011b6a8(&o->m);
+    fmatrix_set_identity(&o->m);
     o->m = *func_0011b720(&o->m, -s->rot);
     o->m.r[3] = t;
     o->m.r[3].w = 1.0f;
@@ -825,7 +825,7 @@ void gap_001db048(Obj1881* o, Src1881* s) {
     o->f68 = 0;
     o->src = s;
     QV1881 t(s->p[0], s->p[1], s->p[2], 0.0f);
-    func_0011b6a8(&o->m);
+    fmatrix_set_identity(&o->m);
     o->m = *func_0011b720(&o->m, -s->rot);
     o->m.r[3] = t;
     o->m.r[3].w = 1.0f;

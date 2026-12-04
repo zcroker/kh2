@@ -14,22 +14,22 @@ static inline u8* FdeCie(Fde* f) { return (u8*)&f->cie - f->cie; }
 s32 func_00100b70(void* ob, Fde* x, Fde* y);  // 0x00100b70: definition moved into src/libgcc/unwind-dw2-fde.c
 
 // 0011e260: attach a chunk list, then process element 0 and every (0, i) pair.
-void* func_00132068(void*, s32);  // entry_get_by_index
+void* kn__getTextureData(void*, s32);  // entry_get_by_index
 void* func_00132018(void*);  // entry_ptr_from_header
 void func_0011e410(void*, void*);
-void func_0011e450(void*, void*);
+void kn__ModelObj__addAnimation(void*, void*);
 void kn__ModelObj__synchronizeAnimation(void*, void*, void*);
 struct ChunkList { s16 tag; s16 pad; u32 n; };
 struct ChunkUser { u8 pad[52]; ChunkList* list; };
-static inline void* ChunkAt(ChunkList* c, s32 i) { return func_00132018(func_00132068(c, i)); }
+static inline void* ChunkAt(ChunkList* c, s32 i) { return func_00132018(kn__getTextureData(c, i)); }
 void func_0011e260(ChunkUser* self, ChunkList* c);  // 0x0011e260: definition moved into src/anon/unit_0011c128.cpp
 
 // 0011f2f0: initialise by kind, then run the object's two virtual hooks.
-void func_00123ac0(void*, void*);
-void func_0011f4b8(void*, void*);
-void func_001206e0(void*, void*);
-void func_0011ed90(s32, s32);
-VObj* func_0011f2f0(u8* self);  // 0x0011f2f0: definition moved into src/anon/unit_0011c128.cpp
+void kn__ModelMulti__ctor(void*, void*);
+void kn__ModelBG__ctor(void*, void*);
+void kn__ModelSKL__ctor(void*, void*);
+void kn__ModelHRC__setHierarchy(s32, s32);
+VObj* kn__modelSetup(u8* self);  // 0x0011f2f0: definition moved into src/anon/unit_0011c128.cpp
 
 // 0013ba60: table lookups with fallbacks.
 extern u32 D_00348060[][12];
@@ -38,17 +38,17 @@ extern u32 D_00348400[];
 extern u32 D_00348410[];
 s32 func_0013b9e0(s32, s32);
 s32 func_0013ba50(s32);
-s32 func_0013ba60(s32 a0, s32 a1, s32 a2, u8* a3, s32 a4, u32* a5, u32* a6);  // 0x0013ba60: definition moved into src/anon/unit_0013a8b8.cpp
+s32 dk__COMMAND_DRAW__getTitleSeq(s32 a0, s32 a1, s32 a2, u8* a3, s32 a4, u32* a5, u32* a6);  // 0x0013ba60: definition moved into src/anon/unit_0013a8b8.cpp
 
 // 001403b0: per-frame update using the global time step.
 extern f32 D_00349e10;
-void func_0013f5f0(void*);  // copy_float_220_to_48
+void dk__ObjCamera__setDefaultFovRoll(void*);  // copy_float_220_to_48
 s32 func_00167f18(s32);
-s32 func_0013ff08(void*, s32, f32);
+s32 dk__ObjCamera__objective_control(void*, s32, f32);
 s32 func_00140370(void*, s32);
-void func_00140210(void*, s32, f32);
+void dk__ObjCamera__auto_camera(void*, s32, f32);
 void func_0013f828(void*);
-void func_0013f888(void*, void*, s32);
+void dk__ObjCamera__calcEyeTarget(void*, void*, s32);
 void func_0013fca8(void*);
 void func_001403b0(u8* self);  // 0x001403b0: definition moved into src/anon/unit_0013fca8.cpp
 
@@ -57,7 +57,7 @@ union Word { void* p; u32 w; u16 h; };
 extern Word D_00348804;
 s32 dk__ObjOcc__intersectLine(u32, u32, u16*, u32, u32, u32, u32*, u32, u32);
 void func_00141c18(void*, u32, u32, u32, u32);
-s32 func_00141ff0(void*, u32, u32, u16*, u32);
+s32 dk__OctCollFile__intersectLine(void*, u32, u32, u16*, u32);
 s32 dk__Octree__intersectLine(u32 a0, u32 a1, u16* out, Word* flag, u32 a4);  // 0x00143b88: definition moved into src/anon/unit_00142c90.cpp
 
 // 00146128
@@ -71,7 +71,7 @@ s32 __fixunssfsi(f32);
 void dk__Clock__vCountToHMSMS(u32 a0, u32* h, u32* m, u32* s, s32* cs);  // 0x0014ca80: definition moved into src/anon/unit_0014c7f0.cpp
 
 // 0015d5d0
-s32 func_0013ef80(u32);  // get_global_byte_358700
+s32 dk__JumpEffect__outIsExist(u32);  // get_global_byte_358700
 void func_001024a8(u32);
 void func_0013f048(void);
 void func_00236788(void*);  // to_236830
@@ -86,7 +86,7 @@ void YI__SEQUENCE__Draw(void*);
 // 0015d5d0: moved to src/anon/unit_0015d440.cpp
 
 // 0017e138
-void func_0017f488(void*, s32, f32, f32);
+void YS__MOTION__start_2(void*, s32, f32, f32);
 void func_0017f5e0(void*, s32, s32, f32, f32);
 u8* func_00177860(void*);
 extern u8* D_00352130;
@@ -94,7 +94,7 @@ extern u8* D_00352130;
 
 // 00194318: step a fade level by +-16 (clamped 0..128) and apply it to two colour entries.
 u8* func_001bfd60(void*, u32);
-void func_00194318(u8* self);  // 0x00194318: definition moved into src/anon/unit_00193be8.cpp
+void YS__OBJ__exec_pirate(u8* self);  // 0x00194318: definition moved into src/anon/unit_00193be8.cpp
 
 // 001a2340: apply percentage bonuses gated by ability flags.
 s32 func_00177ba0(u32);
@@ -415,7 +415,7 @@ void func_00163650(f32* out, FV* p0, FV* p1, FV* p2);  // 0x00163650: definition
 
 // 001423c0: fetch a target point list, optionally transformed by the object matrix.
 
-void func_00141988(void*, void*, PtrList*);  // collect_entry_ptrs_by_halves
-u32 wtarget_001423c0(u8* self, u32 a1, FV* out, u32) asm("_Z16wtarget_001423c0jjjj");
-u32 wtarget_001423c0(u8* self, u32 a1, FV* out, u32);  // 0x001423c0: definition moved into src/anon/unit_00141458.cpp
+void dk__OctCollFile__createPolygon(void*, void*, PtrList*);  // collect_entry_ptrs_by_halves
+u32 dk__OctCollFile__getVertex(u8* self, u32 a1, FV* out, u32) asm("_Z26dk__OctCollFile__getVertexjjjj");
+u32 dk__OctCollFile__getVertex(u8* self, u32 a1, FV* out, u32);  // 0x001423c0: definition moved into src/anon/unit_00141458.cpp
 }

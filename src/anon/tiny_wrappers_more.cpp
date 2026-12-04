@@ -4,11 +4,11 @@ u32 func_00100618(u32, u32, u32, u32);
 u32 func_00100700(u32, u32, u32, u32);
 u32 func_00102250(u32, u32, u32, u32);
 u32 func_001024a8(u32, u32, u32, u32);
-u32 func_00102688(u32, u32, u32, u32);
-u32 func_001028b0(u32, u32, u32, u32);
-u32 func_00102c90(u32, u32, u32, u32);
+u32 TASK_MANAGER__killTasks(u32, u32, u32, u32);
+u32 TASK_MANAGER__execTasks(u32, u32, u32, u32);
+u32 field_static_init_destruct(u32, u32, u32, u32);
 u32 func_00103080(u32, u32, u32, u32);
-u32 func_00103ec0(u32, u32, u32, u32);
+u32 menu_static_init_destruct(u32, u32, u32, u32);
 u32 func_00104298(u32, u32, u32, u32);
 u32 func_00104640(u32, u32, u32, u32);
 u32 func_00105620(u32, u32, u32, u32);
@@ -17,7 +17,7 @@ u32 func_00109450(u32, u32, u32, u32);
 u32 func_0010e810(u32, u32, u32, u32);
 extern "C" u32 kn_Friend_setLastAction(u32, u32, u32, u32) asm("_ZN2kn6Friend13setLastActionEPNS_12FriendActionEPv");
 u32 func_0010f8f0(u32, u32, u32, u32);
-u32 func_0010f918(u32, u32, u32, u32);
+u32 kn__Friend__disableInertia(u32, u32, u32, u32);
 u32 func_00111040(u32, u32, u32, u32);
 u32 func_00111d98(u32, u32, u32, u32);
 u32 func_001124e0(u32, u32, u32, u32);
@@ -27,24 +27,24 @@ u32 func_00112c58(u32, u32, u32, u32);
 u32 func_001133f8(u32, u32, u32, u32);
 u32 func_00117588(u32, u32, u32, u32);
 u32 func_00119b10(u32, u32, u32, u32);
-u32 func_0011c7c8(u32, u32, u32, u32);
-u32 func_0011c7f8(u32, u32, u32, u32);
-u32 func_0011e9a8(u32, u32, u32, u32);
+u32 kn__ModelObj__showPart(u32, u32, u32, u32);
+u32 kn__ModelObj__hidePart(u32, u32, u32, u32);
+u32 kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32);
 u32 kn__ModelObj__setTexanm(u32, u32, u32, u32);
 u32 kn__ModelObj__setDefaultTexanm(u32, u32, u32, u32);
 u32 kn__ModelObj__resetDefaultTexanm(u32, u32, u32, u32);
-u32 func_0011ef20(u32, u32, u32, u32);
+u32 kn__Model__destroyModelObj(u32, u32, u32, u32);
 u32 func_00127d40(u32, u32, u32, u32);
 u32 func_00127de0(u32, u32, u32, u32);
-u32 func_00133630(u32, u32, u32, u32);
-u32 func_001337a0(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__releasePacketBuffer(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__addGsDirectPacket_2(u32, u32, u32, u32);
 u32 func_001337f0(u32, u32, u32, u32);
 u32 func_00133848(u32, u32, u32, u32);  // entry16_init_flag16
 u32 func_00133898(u32, u32, u32, u32);  // entry16_init_flag96
 u32 func_001338e8(u32, u32, u32, u32);
 u32 func_00133938(u32, u32, u32, u32);
 u32 func_00133980(u32, u32, u32, u32);
-u32 func_001339d0(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__addRefPacket_2(u32, u32, u32, u32);
 u32 func_00137458(u32, u32, u32, u32);
 extern "C" u32 dk_Obj2D_create(u32, u32, u32, u32) asm("_ZN2dk5Obj2D6createEii");
 extern "C" u32 dk_Obj2D_hide(u32, u32, u32, u32) asm("_ZN2dk5Obj2D4hideEv");
@@ -56,7 +56,7 @@ u32 func_0013dd28(u32, u32, u32, u32);
 u32 func_0013df48(u32, u32, u32, u32);
 u32 func_00140e30(u32, u32, u32, u32);
 u32 func_001443c0(u32, u32, u32, u32);
-u32 func_00144630(u32, u32, u32, u32);
+u32 dk__Aabbox__set_3(u32, u32, u32, u32);
 extern "C" u32 dk_Aabbox_set_vectors(u32, u32, u32, u32) asm("_ZN2dk6Aabbox3setERKN2kn7FVectorES4_");
 u32 func_00146730(u32, u32, u32, u32);
 u32 func_0014d240(u32, u32, u32, u32);
@@ -68,9 +68,9 @@ u32 func_0014ec40(u32, u32, u32, u32);
 u32 func_00150e00(u32, u32, u32, u32);
 extern "C" u32 dk_Camera_singleCrossFadeStart(u32, u32, u32, u32) asm("_ZN2dk6Camera20singleCrossFadeStartEf");
 u32 func_00155390(u32, u32, u32, u32);
-u32 func_001572e8(u32, u32, u32, u32);
-u32 func_001574f8(u32, u32, u32, u32);
-u32 func_001575c0(u32, u32, u32, u32);
+u32 dk__GAUGE_PLAYER__setSummonFace(u32, u32, u32, u32);
+u32 dk__GAUGE_PLAYER__setDamage(u32, u32, u32, u32);
+u32 dk__GAUGE_PLAYER__setCure(u32, u32, u32, u32);
 u32 func_00158000(u32, u32, u32, u32);
 u32 func_00158988(u32, u32, u32, u32);
 u32 func_00158fd8(u32, u32, u32, u32);
@@ -99,7 +99,7 @@ u32 func_0016c5a0(u32, u32, u32, u32);
 u32 func_0016c5b8(u32, u32, u32, u32);
 u32 func_0016c640(u32, u32, u32, u32);
 u32 func_0016d0d8(u32, u32, u32, u32);
-u32 func_0016d230(u32, u32, u32, u32);
+u32 YS__VM__static_init(u32, u32, u32, u32);
 u32 func_0016e858(u32, u32, u32, u32);
 u32 YS__OBJENTRY__ReadRequest(u32, u32, u32, u32);
 u32 func_00170320(u32, u32, u32, u32);
@@ -111,9 +111,9 @@ u32 func_001708f8(u32, u32, u32, u32);
 extern "C" u32 YS_CACHE_BUFF_Free(u32, u32, u32, u32) asm("_ZN2YS10CACHE_BUFF4FreeEPv");
 u32 func_00170c00(u32, u32, u32, u32);
 u32 func_00175520(u32, u32, u32, u32);
-u32 func_00175f68(u32, u32, u32, u32);
+u32 YS__PARTY__ChangeWeapon(u32, u32, u32, u32);
 u32 func_00177460(u32, u32, u32, u32);
-u32 func_001789b8(u32, u32, u32, u32);
+u32 YS__PLAYER___OVR_post_exec(u32, u32, u32, u32);
 u32 func_00179dd0(u32, u32, u32, u32);
 u32 func_0017a7e0(u32, u32, u32, u32);
 u32 func_0017aad0(u32, u32, u32, u32);
@@ -121,31 +121,31 @@ u32 YS__ACTION_JUMP___land(u32, u32, u32, u32);
 u32 func_0017e808(u32, u32, u32, u32);
 u32 func_0017ec28(u32, u32, u32, u32);
 u32 func_0017ec30(u32, u32, u32, u32);
-u32 func_0017f3d8(u32, u32, u32, u32);
+u32 YS__MOTION__push_queue(u32, u32, u32, u32);
 u32 func_00180828(u32, u32, u32, u32);
 u32 func_00180d40(u32, u32, u32, u32);
 u32 func_00182720(u32, u32, u32, u32);
 u32 func_00182fa0(u32, u32, u32, u32);
 u32 func_00186888(u32, u32, u32, u32);
-u32 func_001878e8(u32, u32, u32, u32);
+u32 YS__BTLOBJ__reset_tornado(u32, u32, u32, u32);
 u32 func_00187f90(u32, u32, u32, u32);
 u32 func_001880b0(u32, u32, u32, u32);
 u32 func_00188170(u32, u32, u32, u32);
 u32 func_001887d8(u32, u32, u32, u32);
-u32 func_0018aca8(u32, u32, u32, u32);
-u32 func_0018acd8(u32, u32, u32, u32);
+u32 YS__NPC__set_option_flag(u32, u32, u32, u32);
+u32 YS__NPC__set_time_param(u32, u32, u32, u32);
 u32 func_0018c868(u32, u32, u32, u32);
 u32 func_0018cf18(u32, u32, u32, u32);
 extern "C" u32 YS_TARGET_set_obj(u32, u32, u32, u32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 u32 func_001908c0(u32, u32, u32, u32);
 u32 func_001913b8(u32, u32, u32, u32);
 u32 func_00191658(u32, u32, u32, u32);
-u32 func_00191938(u32, u32, u32, u32);
+u32 YS__STATUS__Init(u32, u32, u32, u32);
 u32 func_00191ee0(u32, u32, u32, u32);
 u32 func_00192fc8(u32, u32, u32, u32);
 u32 func_00194468(u32, u32, u32, u32);
 extern "C" u32 YS_OBJ_attach_camera(u32, u32, u32, u32) asm("_ZN2YS3OBJ13attach_cameraEPN2kn7FMatrixE");
-u32 func_00194668(u32, u32, u32, u32);
+u32 YS__OBJ__detach_camera(u32, u32, u32, u32);
 u32 func_00194710(u32, u32, u32, u32);
 u32 func_00195430(u32, u32, u32, u32);
 u32 func_001954a0(u32, u32, u32, u32);
@@ -414,7 +414,7 @@ u32 func_00127e88(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00127e88: definition mo
 
 u32 func_00133570(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133570: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_00133b88(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133b88: definition moved into src/anon/unit_00131418.cpp
+u32 kn__Vif1PacketBuffer__addGsDirectPacket(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133b88: definition moved into src/anon/unit_00131418.cpp
 
 u32 func_00133ba0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133ba0: definition moved into src/anon/unit_00131418.cpp
 
@@ -428,7 +428,7 @@ u32 func_00133c00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133c00: definition mo
 
 u32 func_00133c60(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133c60: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_00133c78(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133c78: definition moved into src/anon/unit_00131418.cpp
+u32 kn__Vif1PacketBuffer__addRefPacket(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133c78: definition moved into src/anon/unit_00131418.cpp
 
 // 001374a8: _GLOBAL__I_ stub, now made by gcc in src/harata/libdk/bgm.cpp
 
@@ -450,7 +450,7 @@ u32 func_00144410(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00144410: definition mo
 
 u32 func_001445d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001445d0: definition moved into src/anon/unit_00144450.cpp
 
-u32 func_001445e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001445e8: definition moved into src/anon/unit_00144450.cpp
+u32 dk__Aabbox__Aabbox_4(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001445e8: definition moved into src/anon/unit_00144450.cpp
 
 // 00149428: moved to src/harata/libdk/mapfile.cpp
 
@@ -464,7 +464,7 @@ u32 func_0014d278(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014d278: definition mo
 
 // 0014ec98: _GLOBAL__I_ stub, now made by gcc in src/harata/libdk/fpscamera.cpp
 
-u32 func_0014f1c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f1c8: definition moved into src/anon/unit_0014ecb8.cpp
+u32 dk__LAYER_MAP__init(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f1c8: definition moved into src/anon/unit_0014ecb8.cpp
 
 u32 func_00150dc0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00150dc0: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -591,7 +591,7 @@ u32 func_00194108(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194108: definition mo
 
 u32 func_00194750(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194750: definition moved into src/anon/unit_00193be8.cpp
 
-u32 func_001956d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001956d0: definition moved into src/anon/unit_00194790.cpp
+u32 YS__HISTORY__set(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001956d0: definition moved into src/anon/unit_00194790.cpp
 
 u32 func_001956e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001956e8: definition moved into src/anon/unit_00194790.cpp
 

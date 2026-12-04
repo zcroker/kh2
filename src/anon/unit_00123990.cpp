@@ -32,22 +32,22 @@ u32 func_00123990(O* o, u8* fl) {
 
 // 001239d8 (was src/anon/batch_w85.cpp)
 namespace n001239d8 {
-void func_0011ee18(void*) asm("func_0011ee18");
+void kn__Model__ctor(void*) asm("kn__Model__ctor");
 // obj_ctor_347940
-void func_0011f2f0(void*) asm("func_0011f2f0");
+void kn__modelSetup(void*) asm("kn__modelSetup");
 extern u8 D_00347a90[] asm("D_00347a90");
 typedef s32 (*PartFn)(void*);
 struct Obj123 { void* vtbl; u8* data; u8 pad[8]; s32 n; s32 a[3]; s32 b[3]; };
 /*TARGET 001239d8*/
 // constructor: walks the part offset table, accumulating running sizes
-void func_001239d8(Obj123* o) asm("func_001239d8");
+void kn__ModelMulti__ctor_base(Obj123* o) asm("kn__ModelMulti__ctor_base");
 // constructor: walks the part offset table, accumulating running sizes
-void func_001239d8(Obj123* o) {
+void kn__ModelMulti__ctor_base(Obj123* o) {
     s32 s3, s4;
     u8* d;
     s32* list;
     s4 = 0; s3 = 0;
-    func_0011ee18(o);  // obj_ctor_347940
+    kn__Model__ctor(o);  // obj_ctor_347940
     d = o->data;
     o->n = 0;
     o->vtbl = D_00347a90;
@@ -55,7 +55,7 @@ void func_001239d8(Obj123* o) {
     while (*list) {
         s32* p = (s32*)(d + *list);
         list++;
-        func_0011f2f0(p);
+        kn__modelSetup(p);
         s4 += ((PartFn*)*p)[2](p);
         o->a[o->n] = s4;
         s3 += ((PartFn*)*p)[12](p);
@@ -79,23 +79,23 @@ struct Elem { s32 vt; };
 #define VT(e) ((EFn*)(e)->vt)
 struct Obj { void* vt; u32* tbl; u8 p8[8]; s32 n; s32 a[3]; s32 b[3]; };
 extern u8 D_00347a90[] asm("D_00347a90");
-void func_0011ee18(Obj*) asm("func_0011ee18");
+void kn__Model__ctor(Obj*) asm("kn__Model__ctor");
 // obj_ctor_347940
-void func_0011f2f0(Elem*) asm("func_0011f2f0");
+void kn__modelSetup(Elem*) asm("kn__modelSetup");
 /*TARGET 00123ac0*/
-void func_00123ac0(Obj* o) asm("func_00123ac0");
-void func_00123ac0(Obj* o)
+void kn__ModelMulti__ctor(Obj* o) asm("kn__ModelMulti__ctor");
+void kn__ModelMulti__ctor(Obj* o)
 {
     s32 a = 0;
     s32 b = 0;
-    func_0011ee18(o);  // obj_ctor_347940
+    kn__Model__ctor(o);  // obj_ctor_347940
     u32* t = o->tbl;
     o->n = 0;
     o->vt = D_00347a90;
     u32* p = t + 4;
     while (*p) {
         Elem* e = (Elem*)((u8*)t + *p++);
-        func_0011f2f0(e);
+        kn__modelSetup(e);
         a += VT(e)[2](e);
         o->a[o->n] = a;
         b += VT(e)[12](e);
@@ -111,17 +111,17 @@ namespace n00123ba8 {
 // A local whose (empty) destructor keeps the final call from becoming a sibcall.
 struct NoTail { ~NoTail() {} };
 void kn__modelDestroy(void*) asm("kn__modelDestroy");
-void func_0011ee58(void*) asm("func_0011ee58");
+void kn__Model__dtor_base(void*) asm("kn__Model__dtor_base");
 // Destructor: release each offset-listed entry of the attached table.
 extern u32 D_00347a90 asm("D_00347a90");
 /*TARGET 00123ba8*/
-void func_00123ba8(u32* self) asm("func_00123ba8");
-void func_00123ba8(u32* self) {
+void kn__ModelMulti__dtor_base(u32* self) asm("kn__ModelMulti__dtor_base");
+void kn__ModelMulti__dtor_base(u32* self) {
     u8* a = (u8*)self[1];
     self[0] = (u32)&D_00347a90;
     for (u32* p = (u32*)(a + 16); *p; p++) kn__modelDestroy(a + *p);
     NoTail g;
-    func_0011ee58(self);  // set_vtbl_347940
+    kn__Model__dtor_base(self);  // set_vtbl_347940
 }
 }  // namespace n00123ba8
 
@@ -130,17 +130,17 @@ namespace n00123c20 {
 // ---- 00123c20
 extern u8 D_00347a90[] asm("D_00347a90");
 void kn__modelDestroy(u8*) asm("kn__modelDestroy");
-void func_0011ee58(u32*) asm("func_0011ee58");
+void kn__Model__dtor_base(u32*) asm("kn__Model__dtor_base");
 // set_vtbl_347940
 struct NoTail_00123c20 { ~NoTail_00123c20() {} };
 /*TARGET 00123c20*/
-void func_00123c20(u32* p) asm("func_00123c20");
-void func_00123c20(u32* p) {
+void kn__ModelMulti__dtor(u32* p) asm("kn__ModelMulti__dtor");
+void kn__ModelMulti__dtor(u32* p) {
     NoTail_00123c20 nt;
     u8* q = (u8*)p[1];
     *p = (u32)D_00347a90;
     for (s32* s = (s32*)(q + 16); *s; s++) kn__modelDestroy(q + *s);
-    func_0011ee58(p);  // set_vtbl_347940
+    kn__Model__dtor_base(p);  // set_vtbl_347940
 }
 }  // namespace n00123c20
 
@@ -149,16 +149,16 @@ namespace n00123c98 {
 // ---- 00123c20
 extern u8 D_00347a90[] asm("D_00347a90");
 void kn__modelDestroy(u8*) asm("kn__modelDestroy");
-void func_0011ee58(u32*) asm("func_0011ee58");
+void kn__Model__dtor_base(u32*) asm("kn__Model__dtor_base");
 // ---- 00123c98
 void func_00106420_3c98(u32*) asm("func_00106420");
 /*TARGET 00123c98*/
-void func_00123c98(u32* p) asm("func_00123c98");
-void func_00123c98(u32* p) {
+void kn__ModelMulti__dtor_delete(u32* p) asm("kn__ModelMulti__dtor_delete");
+void kn__ModelMulti__dtor_delete(u32* p) {
     u8* q = (u8*)p[1];
     *p = (u32)D_00347a90;
     for (s32* s = (s32*)(q + 16); *s; s++) kn__modelDestroy(q + *s);
-    func_0011ee58(p);  // set_vtbl_347940
+    kn__Model__dtor_base(p);  // set_vtbl_347940
     func_00106420_3c98(p);
 }
 }  // namespace n00123c98
@@ -168,44 +168,44 @@ namespace n00123d10 {
 // Batch w8: small leaf / wrapper functions.
 
 typedef void (*VFn)(void*);
-void** func_00124748(void*, u32) asm("func_00124748");
+void** kn__ModelMulti__getModel(void*, u32) asm("kn__ModelMulti__getModel");
 /*TARGET 00123d10*/
 // list_nth_node_rel
 void kn__ModelMulti__getDistanceFromSkeleton(void* p) asm("kn__ModelMulti__getDistanceFromSkeleton");
 // list_nth_node_rel
 void kn__ModelMulti__getDistanceFromSkeleton(void* p) {
-    void** o = func_00124748(p, 0);  // list_nth_node_rel
+    void** o = kn__ModelMulti__getModel(p, 0);  // list_nth_node_rel
     ((VFn)(*(void***)o)[3])(o);
 }
 }  // namespace n00123d10
 
 // 00123d40 (was src/anon/batch_w26.cpp)
 namespace n00123d40 {
-void* func_00124748(void*, s32) asm("func_00124748");
+void* kn__ModelMulti__getModel(void*, s32) asm("kn__ModelMulti__getModel");
 /*TARGET 00123d40*/
 void kn__ModelMulti__getBoundingBox(void* a, void* b, void* c) asm("kn__ModelMulti__getBoundingBox");
 void kn__ModelMulti__getBoundingBox(void* a, void* b, void* c) {
-    void** o = (void**)func_00124748(a, 0);  // list_nth_node_rel
+    void** o = (void**)kn__ModelMulti__getModel(a, 0);  // list_nth_node_rel
     ((void (*)(void*, void*, void*))((void**)*o)[4])(o, b, c);
 }
 }  // namespace n00123d40
 
 // 00123d90 (was src/anon/batch_w13.cpp)
 namespace n00123d90 {
-void* func_00124748(void*, s32) asm("func_00124748");
+void* kn__ModelMulti__getModel(void*, s32) asm("kn__ModelMulti__getModel");
 extern void (*D_0035e380[])(void) asm("D_0035e380");
 typedef s32 (*VFn2)(void*, s32);
 /*TARGET 00123d90*/
 s32 kn__ModelMulti__partName2matrixNo(void* a, s32 b) asm("kn__ModelMulti__partName2matrixNo");
 s32 kn__ModelMulti__partName2matrixNo(void* a, s32 b) {
-    void* o = func_00124748(a, 0);  // list_nth_node_rel
+    void* o = kn__ModelMulti__getModel(a, 0);  // list_nth_node_rel
     return (*(VFn2*)(*(u8**)o + 24))(o, b);
 }
 }  // namespace n00123d90
 
 // 00123dd0 (was src/anon/batch_w10.cpp)
 namespace n00123dd0 {
-void* func_00124748(void*, s32) asm("func_00124748");
+void* kn__ModelMulti__getModel(void*, s32) asm("kn__ModelMulti__getModel");
 /*TARGET 00123dd0*/
 // 0x0011a430: definition moved into src/anon/unit_0011a260.cpp
 
@@ -213,7 +213,7 @@ void* kn__ModelMulti__getHrcNum(void* a) asm("kn__ModelMulti__getHrcNum");
 // 0x0011a430: definition moved into src/anon/unit_0011a260.cpp
 
 void* kn__ModelMulti__getHrcNum(void* a) {
-    void* o = func_00124748(a, 0);  // list_nth_node_rel
+    void* o = kn__ModelMulti__getModel(a, 0);  // list_nth_node_rel
     return (*(void* (**)(void*))(*(u8**)o + 28))(o);
 }
 }  // namespace n00123dd0
@@ -221,11 +221,11 @@ void* kn__ModelMulti__getHrcNum(void* a) {
 // 00123e00 (was src/anon/batch_w16.cpp)
 namespace n00123e00 {
 typedef u32 (*VFnR)(void*);
-void* func_00124748(void*, u32) asm("func_00124748");
+void* kn__ModelMulti__getModel(void*, u32) asm("kn__ModelMulti__getModel");
 /*TARGET 00123e00*/
 u32 kn__ModelMulti__getHrc(void* a) asm("kn__ModelMulti__getHrc");
 u32 kn__ModelMulti__getHrc(void* a) {
-    void* o = func_00124748(a, 0);  // list_nth_node_rel
+    void* o = kn__ModelMulti__getModel(a, 0);  // list_nth_node_rel
     return (*(VFnR*)(*(u8**)o + 32))(o);
 }
 }  // namespace n00123e00
@@ -263,16 +263,16 @@ struct Obj123e30 {
     u8* p264;
     u8* p268;
 };
-Mdl123e30* func_00124748(Mdl123e30*, s32) asm("func_00124748");
+Mdl123e30* kn__ModelMulti__getModel(Mdl123e30*, s32) asm("kn__ModelMulti__getModel");
 void func_0011c2d0(Obj123e30*) asm("func_0011c2d0");
-u8* func_00120a20(Mdl123e30*, Obj123e30*, u8*, u8*, s32) asm("func_00120a20");
+u8* kn__ModelSKL__setDMATagBuffer(Mdl123e30*, Obj123e30*, u8*, u8*, s32) asm("kn__ModelSKL__setDMATagBuffer");
 void func_0011eef8(Mdl123e30*, Obj123e30*) asm("func_0011eef8");
 /*TARGET 00123e30*/
 Obj123e30* func_00123e30(Mdl123e30* mdl, Alloc123e30* al) asm("func_00123e30");
 Obj123e30* func_00123e30(Mdl123e30* mdl, Alloc123e30* al)
 {
     s32 i = 0;
-    Hdr123e30* h = func_00124748(mdl, 0)->hdr;
+    Hdr123e30* h = kn__ModelMulti__getModel(mdl, 0)->hdr;
     u32 off = (mdl->b[mdl->n - 1] + 15) & ~15;
     Obj123e30* o = (Obj123e30*)al->alloc(304 + off + h->cnt * 48 + mdl->a[mdl->n - 1] * 2, __builtin_return_address(0));
     func_0011c2d0(o);
@@ -292,15 +292,15 @@ Obj123e30* func_00123e30(Mdl123e30* mdl, Alloc123e30* al)
     o->al = al;
     o->p48 = q;
     s32 tot = 0;
-    for (i = 0; i < mdl->n; i++) tot += func_00124748(mdl, i)->parts();
+    for (i = 0; i < mdl->n; i++) tot += kn__ModelMulti__getModel(mdl, i)->parts();
     o->p264 = o->p36 + h->cnt * 16;
     o->p268 = o->p264 + tot * 4;
     u8* d = (u8*)(((u32)(o->p268 + tot * 4) + 15) & ~15);
     tot = 0;
     for (i = 0; i < mdl->n; i++) {
-        Mdl123e30* s = func_00124748(mdl, i);
-        d = func_00120a20(s, o, o->p264 + tot * 4, d, 0);
-        d = func_00120a20(s, o, o->p268 + tot * 4, d, 1);
+        Mdl123e30* s = kn__ModelMulti__getModel(mdl, i);
+        d = kn__ModelSKL__setDMATagBuffer(s, o, o->p264 + tot * 4, d, 0);
+        d = kn__ModelSKL__setDMATagBuffer(s, o, o->p268 + tot * 4, d, 1);
         tot += s->parts();
     }
     func_0011eef8(mdl, o);
@@ -313,21 +313,21 @@ namespace g001240b0 {
 struct M;
 typedef void (*Fn)(M*, u32, u32);
 struct M { Fn* vt; };
-M* func_00124748(void*, s32) asm("func_00124748");
+M* kn__ModelMulti__getModel(void*, s32) asm("kn__ModelMulti__getModel");
 void func_001240b0(void* o, u32 a, u32 b) asm("func_001240b0");
 void func_001240b0(void* o, u32 a, u32 b) {
-    M* m = func_00124748(o, 0);
+    M* m = kn__ModelMulti__getModel(o, 0);
     m->vt[10](m, a, b);
 }
 }  // namespace g001240b0
 
 // 00124100 (was src/anon/batch_w14.cpp)
 namespace n00124100 {
-void* func_00124748(void*, s32) asm("func_00124748");
+void* kn__ModelMulti__getModel(void*, s32) asm("kn__ModelMulti__getModel");
 /*TARGET 00124100*/
 void kn__ModelMulti__calc(void* a, s32 b) asm("kn__ModelMulti__calc");
 void kn__ModelMulti__calc(void* a, s32 b) {
-    void** o = (void**)func_00124748(a, 0);  // list_nth_node_rel
+    void** o = (void**)kn__ModelMulti__getModel(a, 0);  // list_nth_node_rel
     (*(void (**)(void*, s32))(*(u8**)o + 44))(o, b);
 }
 }  // namespace n00124100
@@ -343,7 +343,7 @@ u32 kn__ModelMulti__getGroupNum(u8* a0) {
     s32 t7 = *(s32*)(a0 + 0x10);
     if (t7 > 0) {
         do {
-            VObj* obj = func_00124748((u32)a0, (u32)s1);  // list_nth_node_rel
+            VObj* obj = kn__ModelMulti__getModel((u32)a0, (u32)s1);  // list_nth_node_rel
             VCall48 fn = (VCall48)obj->vtbl[12];
             u32 v = fn(obj);
             s1 = s1 + 1;
@@ -359,17 +359,17 @@ u32 kn__ModelMulti__getGroupNum(u8* a0) {
 // 001241b8 (was src/anon/batch_wcx.cpp)
 namespace n001241b8 {
 typedef void (*Fn52)(u8*, s32, u32);
-u8* func_00124748(u8*, s32) asm("func_00124748");
+u8* kn__ModelMulti__getModel(u8*, s32) asm("kn__ModelMulti__getModel");
 /*TARGET 001241b8*/
 // list_nth_node_rel
 void kn__ModelMulti__setDisplayFlag(u8* p, s32 base, u32 c) asm("kn__ModelMulti__setDisplayFlag");
 // list_nth_node_rel
 void kn__ModelMulti__setDisplayFlag(u8* p, s32 base, u32 c)
 {
-    u8* o = func_00124748(p, 0);  // list_nth_node_rel
+    u8* o = kn__ModelMulti__getModel(p, 0);  // list_nth_node_rel
     (*(Fn52*)(*(u8**)o + 52))(o, base, c);
     for (s32 i = 1; i < *(s32*)(p + 16); i++) {
-        o = func_00124748(p, i);  // list_nth_node_rel
+        o = kn__ModelMulti__getModel(p, i);  // list_nth_node_rel
         (*(Fn52*)(*(u8**)o + 52))(o, base + ((s32*)(p + 28))[i], c);
     }
 }
@@ -378,17 +378,17 @@ void kn__ModelMulti__setDisplayFlag(u8* p, s32 base, u32 c)
 // 00124278 (was src/anon/batch_wcx.cpp)
 namespace n00124278 {
 typedef void (*Fn60)(u8*, s32, u32);
-u8* func_00124748(u8*, s32) asm("func_00124748");
+u8* kn__ModelMulti__getModel(u8*, s32) asm("kn__ModelMulti__getModel");
 /*TARGET 00124278*/
 // list_nth_node_rel
 void kn__ModelMulti__showPart(u8* p, s32 base, u32 c) asm("kn__ModelMulti__showPart");
 // list_nth_node_rel
 void kn__ModelMulti__showPart(u8* p, s32 base, u32 c)
 {
-    u8* o = func_00124748(p, 0);  // list_nth_node_rel
+    u8* o = kn__ModelMulti__getModel(p, 0);  // list_nth_node_rel
     (*(Fn60*)(*(u8**)o + 60))(o, base, c);
     for (s32 i = 1; i < *(s32*)(p + 16); i++) {
-        o = func_00124748(p, i);  // list_nth_node_rel
+        o = kn__ModelMulti__getModel(p, i);  // list_nth_node_rel
         (*(Fn60*)(*(u8**)o + 60))(o, base + ((s32*)(p + 28))[i], c);
     }
 }
@@ -397,17 +397,17 @@ void kn__ModelMulti__showPart(u8* p, s32 base, u32 c)
 // 00124338 (was src/anon/batch_wcx.cpp)
 namespace n00124338 {
 typedef void (*Fn64)(u8*, s32, u32);
-u8* func_00124748(u8*, s32) asm("func_00124748");
+u8* kn__ModelMulti__getModel(u8*, s32) asm("kn__ModelMulti__getModel");
 /*TARGET 00124338*/
 // list_nth_node_rel
 void kn__ModelMulti__hidePart(u8* p, s32 base, u32 c) asm("kn__ModelMulti__hidePart");
 // list_nth_node_rel
 void kn__ModelMulti__hidePart(u8* p, s32 base, u32 c)
 {
-    u8* o = func_00124748(p, 0);  // list_nth_node_rel
+    u8* o = kn__ModelMulti__getModel(p, 0);  // list_nth_node_rel
     (*(Fn64*)(*(u8**)o + 64))(o, base, c);
     for (s32 i = 1; i < *(s32*)(p + 16); i++) {
-        o = func_00124748(p, i);  // list_nth_node_rel
+        o = kn__ModelMulti__getModel(p, i);  // list_nth_node_rel
         (*(Fn64*)(*(u8**)o + 64))(o, base + ((s32*)(p + 28))[i], c);
     }
 }
@@ -416,17 +416,17 @@ void kn__ModelMulti__hidePart(u8* p, s32 base, u32 c)
 // 001243f8 (was src/anon/batch_wcx.cpp)
 namespace n001243f8 {
 typedef void (*Fn68)(u8*, s32, u32);
-u8* func_00124748(u8*, s32) asm("func_00124748");
+u8* kn__ModelMulti__getModel(u8*, s32) asm("kn__ModelMulti__getModel");
 /*TARGET 001243f8*/
 // list_nth_node_rel
 void kn__ModelMulti__setStealth(u8* p, s32 base, u32 c) asm("kn__ModelMulti__setStealth");
 // list_nth_node_rel
 void kn__ModelMulti__setStealth(u8* p, s32 base, u32 c)
 {
-    u8* o = func_00124748(p, 0);  // list_nth_node_rel
+    u8* o = kn__ModelMulti__getModel(p, 0);  // list_nth_node_rel
     (*(Fn68*)(*(u8**)o + 68))(o, base, c);
     for (s32 i = 1; i < *(s32*)(p + 16); i++) {
-        o = func_00124748(p, i);  // list_nth_node_rel
+        o = kn__ModelMulti__getModel(p, i);  // list_nth_node_rel
         (*(Fn68*)(*(u8**)o + 68))(o, base + ((s32*)(p + 28))[i], c);
     }
 }
@@ -435,17 +435,17 @@ void kn__ModelMulti__setStealth(u8* p, s32 base, u32 c)
 // 001244b8 (was src/anon/batch_wcx.cpp)
 namespace n001244b8 {
 typedef void (*Fn72)(u8*, s32, u32);
-u8* func_00124748(u8*, s32) asm("func_00124748");
+u8* kn__ModelMulti__getModel(u8*, s32) asm("kn__ModelMulti__getModel");
 /*TARGET 001244b8*/
 // list_nth_node_rel
 void kn__ModelMulti__resetStealth(u8* p, s32 base, u32 c) asm("kn__ModelMulti__resetStealth");
 // list_nth_node_rel
 void kn__ModelMulti__resetStealth(u8* p, s32 base, u32 c)
 {
-    u8* o = func_00124748(p, 0);  // list_nth_node_rel
+    u8* o = kn__ModelMulti__getModel(p, 0);  // list_nth_node_rel
     (*(Fn72*)(*(u8**)o + 72))(o, base, c);
     for (s32 i = 1; i < *(s32*)(p + 16); i++) {
-        o = func_00124748(p, i);  // list_nth_node_rel
+        o = kn__ModelMulti__getModel(p, i);  // list_nth_node_rel
         (*(Fn72*)(*(u8**)o + 72))(o, base + ((s32*)(p + 28))[i], c);
     }
 }
@@ -454,11 +454,11 @@ void kn__ModelMulti__resetStealth(u8* p, s32 base, u32 c)
 // 00124578 (was src/anon/batch_w53.cpp)
 namespace n00124578 {
 typedef u32 (*Fn8)(u8*, u32, u32, u32, u32, u32, u8, u32);
-u8* func_00124748(u32, u32) asm("func_00124748");
+u8* kn__ModelMulti__getModel(u32, u32) asm("kn__ModelMulti__getModel");
 /*TARGET 00124578*/
 u32 kn__ModelMulti__draw(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u8 t2, u32 t3) asm("kn__ModelMulti__draw");
 u32 kn__ModelMulti__draw(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u8 t2, u32 t3) {
-    u8* o = func_00124748(a0, 0);  // list_nth_node_rel
+    u8* o = kn__ModelMulti__getModel(a0, 0);  // list_nth_node_rel
     return (*(Fn8*)(*(u8**)o + 76))(o, a1, a2, a3, t0, t1, t2, t3);
 }
 }  // namespace n00124578
@@ -466,13 +466,13 @@ u32 kn__ModelMulti__draw(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u8 t2, 
 // 00124618 (was src/anon/batch_w54.cpp)
 namespace n00124618 {
 typedef s32 (*VFn124)(void*, s32, s32, s32, s32, s32, u8, s32);
-void* func_00124748(void*, s32) asm("func_00124748");
+void* kn__ModelMulti__getModel(void*, s32) asm("kn__ModelMulti__getModel");
 /*TARGET 00124618*/
 // list_nth_node_rel
 s32 kn__ModelMulti__drawSilhouette(void* a0, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1, u8 t2, s32 t3) asm("kn__ModelMulti__drawSilhouette");
 // list_nth_node_rel
 s32 kn__ModelMulti__drawSilhouette(void* a0, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1, u8 t2, s32 t3) {
-    void* o = func_00124748(a0, 0);  // list_nth_node_rel
+    void* o = kn__ModelMulti__getModel(a0, 0);  // list_nth_node_rel
     return (*(VFn124*)((*(u8**)o) + 80))(o, a1, a2, a3, t0, t1, t2, t3);
 }
 }  // namespace n00124618
@@ -482,13 +482,13 @@ namespace n001246b8 {
 // 00108698: moved to src/anon/unit_001085a8.cpp
 
 struct VObj1246 { u32 (**vt)(...); };
-VObj1246* func_00124748(u32, u32) asm("func_00124748");
+VObj1246* kn__ModelMulti__getModel(u32, u32) asm("kn__ModelMulti__getModel");
 // list_nth_node_rel
 typedef u32 (*Fn1246)(VObj1246*, u32, u32, u32, u32, u8, u32);
 /*TARGET 001246b8*/
 u32 kn__ModelMulti__drawOnShadow(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u8 t1, u32 t2) asm("kn__ModelMulti__drawOnShadow");
 u32 kn__ModelMulti__drawOnShadow(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u8 t1, u32 t2) {
-    VObj1246* o = func_00124748(a0, 0);  // list_nth_node_rel
+    VObj1246* o = kn__ModelMulti__getModel(a0, 0);  // list_nth_node_rel
     return ((Fn1246)o->vt[22])(o, a1, a2, a3, t0, t1, t2);
 }
 }  // namespace n001246b8
@@ -499,11 +499,11 @@ namespace n00124748 {
 // 0x00119d08: definition moved into src/anon/unit_00119bf8.cpp
 
 // --- 00124748
-u8* func_00124748(u8* a, s32 n) asm("func_00124748");
+u8* kn__ModelMulti__getModel(u8* a, s32 n) asm("kn__ModelMulti__getModel");
 // 0x00119d08: definition moved into src/anon/unit_00119bf8.cpp
 
 // --- 00124748
-u8* func_00124748(u8* a, s32 n) {  // list_nth_node_rel
+u8* kn__ModelMulti__getModel(u8* a, s32 n) {  // list_nth_node_rel
     u8* base = *(u8**)(a + 4);
     u8* r = 0;
     for (u32* q = (u32*)(base + 16); *q; q++) {
@@ -518,14 +518,14 @@ u8* func_00124748(u8* a, s32 n) {  // list_nth_node_rel
 namespace n00124788 {
 extern void (**D_0032b914)() asm("D_0032b914");
 // Sum a virtual query over the objects referenced by an offset table.
-u32 func_00124748(void*) asm("func_00124748");
+u32 kn__ModelMulti__getModel(void*) asm("kn__ModelMulti__getModel");
 // list_nth_node_rel
 typedef s32 (*VFn124)(u8*);
 /*TARGET 00124788*/
-s32 func_00124788(u8* a) asm("func_00124788");
-s32 func_00124788(u8* a) {
+s32 kn__ModelMulti__getGroupNumOffset(u8* a) asm("kn__ModelMulti__getGroupNumOffset");
+s32 kn__ModelMulti__getGroupNumOffset(u8* a) {
     s32 sum = 0;
-    u8* end = (u8*)func_00124748(a);  // list_nth_node_rel
+    u8* end = (u8*)kn__ModelMulti__getModel(a);  // list_nth_node_rel
     u8* base = *(u8**)(a + 4);
     s32* p = (s32*)(base + 16);
     while (*p) {
@@ -702,12 +702,12 @@ void func_00124b10(u8* p, Mtx* m)
 // 00124bb8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00124bb8 {
 // list_nth_node_rel
-void func_00124bb8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00124bb8jjjjjjjj");
+void kn__Motion__ctor(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z16kn__Motion__ctorjjjjjjjj");
 extern u8 D_00347b88 asm("D_00347b88");
 /*TARGET 00124bb8*/
-void func_00124bb8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00124bb8jjjjjjjj");
+void kn__Motion__ctor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16kn__Motion__ctorjjjjjjjj");
 struct O124bb8 { u32 vt; u32 a; u32 b; u32 c; u32 d; u32 e; };
-void func_00124bb8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // obj_ctor_347b88
+void kn__Motion__ctor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // obj_ctor_347b88
     O124bb8* o = (O124bb8*)a0;
     o->vt = (u32)&D_00347b88;
     o->a = a1;
@@ -739,8 +739,8 @@ void func_00124be0(u32 a0, u32 a1) {
 namespace n00124c08 {
 extern u32 D_00347b88 asm("D_00347b88");
 /*TARGET 00124c08*/
-void func_00124c08(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00124c08jjjj");
-void func_00124c08(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_347b88
+void kn__Motion__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21kn__Motion__dtor_basejjjj");
+void kn__Motion__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_347b88
     (void)a1;
     (void)a2;
     (void)a3;
@@ -762,8 +762,8 @@ namespace n00124c28 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
 extern u8 D_00347b88 asm("D_00347b88");
 /*TARGET 00124c28*/
-u32 func_00124c28(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00124c28jjjjjjjj");
-u32 func_00124c28(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 kn__Motion__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23kn__Motion__dtor_deletejjjjjjjj");
+u32 kn__Motion__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_00347b88;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -855,7 +855,7 @@ struct M124 {
         return o;
     }
 } __attribute__((aligned(16)));
-void func_0011b6a8(M124*) asm("func_0011b6a8");
+void fmatrix_set_identity(M124*) asm("fmatrix_set_identity");
 M124* func_0011b6d8(M124*, f32) asm("func_0011b6d8");
 /*TARGET 00124ca8*/
 // 00124ca8: look-at view matrix (eye, target, optional up, roll); with proj, also a 2D correction from the triangle a, b, |target-eye|
@@ -886,7 +886,7 @@ void gm__GRID__draw(V124* eye, V124* tgt, s32 flip, M124* out, M124* proj, V124*
     }
     view.set(fwd, (*pu), (*ps));
     if (roll != 0.0f) {
-        func_0011b6a8(&rot);
+        fmatrix_set_identity(&rot);
         func_0011b6d8(&rot, roll);
         view = view * rot;
     }
@@ -918,7 +918,7 @@ void gm__GRID__draw(V124* eye, V124* tgt, s32 flip, M124* out, M124* proj, V124*
     proj->r[3].z = 0.0f;
     proj->r[3].w = 1.0f;
     if (roll2 != 0.0f) {
-        func_0011b6a8(&rot);
+        fmatrix_set_identity(&rot);
         func_0011b6d8(&rot, roll2);
         *proj = *proj * rot;
     }

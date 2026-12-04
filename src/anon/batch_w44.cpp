@@ -23,15 +23,15 @@ s32 LoadDataIsFlushing_at(void) asm("func_00292630");  // same function, by its 
 void func_00170c00(void*);
 s32 YS__OBJ__is_exist(void*);
 void kn__modelDestroy(void*);
-void func_0011ee58(void*);  // set_vtbl_347940
-void func_00127f40(u32, u32);
-void func_001316f0(u32, u32);
+void kn__Model__dtor_base(void*);  // set_vtbl_347940
+void kn__MotionPrototype0__ctor(u32, u32);
+void kn__MotionRAW__ctor(u32, u32);
 s32 func_001341e8(void*);
 s32 func_00134020(void);
 void func_00134030(void);  // poll_timer_status
 void* YS__OBJ__Each(void*);
 s32 func_0016f930(s32);
-void func_0016fb00(void*);
+void YS__CACHE_BUFF__heap_free(void*);
 s32 func_0019c5d0(void*);
 void func_00177638(void*);
 void func_001dc978(void*, f32);
@@ -58,7 +58,7 @@ void pppDeleteMng(void*);  // alloc_336_align_171
 void func_00321c50(void*, void*);
 void func_001dc4b8(void*);
 void* kn__getProjection(s32);  // buffer_get_256
-void* func_00106a60(s32);  // buffer_get_by_index
+void* kn__getCamera(s32);  // buffer_get_by_index
 void func_001dd320(void*, void*, s32);
 void sceVu0UnitMatrix(void*);  // vu_store_w_splat
 void sceVu0MulMatrix(void*, void*, void*);
@@ -82,7 +82,7 @@ void func_002bd788(u32);
 void func_002bd730(void*, s32, s32, s32);
 void func_00139570(void*);
 u8* func_00103eb0(void);
-s32 func_00102a38(void*, void*);  // list_contains_id
+s32 TASK_MANAGER__hasTask(void*, void*);  // list_contains_id
 void func_00292608(void);
 void func_002933b8(void);
 s32 YS__CACHE_BUFF__IsFlushing(void);
@@ -90,16 +90,16 @@ s32 func_0023f900(void*);
 void func_0023fad0(void*);
 void func_00293d80(s32);
 void func_0017f540(void*, s32, f32, f32);
-void func_0017d8c0(void*, void*, void*);
+void YS__MATH__MakeMatrix(void*, void*, void*);
 void YS__UNIT__InitMinigame(void);
-void func_00182f28(s32);  // store_global_35ed04
+void YS__UNIT__SetPlayer(s32);  // store_global_35ed04
 void func_00319f88(void*);
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
 void func_00319fb0(void*);  // big_obj_dtor
 void func_00105110(void*);
 void func_002cbed8(void*, void*);
-void func_0017f5f8(void*, s32, s32, f32, f32);
+void YS__MOTION__cont_push(void*, s32, s32, f32, f32);
 u8* func_002eaf40(void*);
 void func_0017f5e0(void*, s32, s32, f32, f32);
 void func_002ed630(void*);
@@ -122,7 +122,7 @@ s32 func_0011f078(void** o, u8* flags);  // 0x0011f078: definition moved into sr
 
 // Destructor: release each offset-listed entry of the attached table.
 extern u32 D_00347a90;
-void func_00123ba8(u32* self);  // 0x00123ba8: definition moved into src/anon/unit_00123990.cpp
+void kn__ModelMulti__dtor_base(u32* self);  // 0x00123ba8: definition moved into src/anon/unit_00123990.cpp
 
 u32 wtarget_00127d40(u32 a, u32, u32, u32);  // 0x00127d40: definition moved into src/anon/unit_00127a88.cpp
 
@@ -150,7 +150,7 @@ void func_0016f8d0(void* p);  // 0x0016f8d0: definition moved into src/anon/unit
 struct Node { u8 pad[60]; Node* next; };
 struct List { Node* head; Node* tail; };
 extern List D_0034dca0;
-void func_001700e8(Node* n);  // 0x001700e8: definition moved into src/anon/unit_0016e8f8.cpp
+void YS__CACHE_BUFF__remove_header(Node* n);  // 0x001700e8: definition moved into src/anon/unit_0016e8f8.cpp
 
 // 00176258: moved to src/yasui/libys/party.cpp
 

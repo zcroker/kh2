@@ -39,13 +39,13 @@ u32 func_001d0ce8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001d0d08 gap (never-written function)
 namespace g001d0d08 {
-void func_00186008(u8*) asm("func_00186008");
+void YS__BTLOBJ___OVR__destroy(u8*) asm("YS__BTLOBJ___OVR__destroy");
 extern u8 D_00351eb8[] asm("D_00351eb8");
 void func_001c8d98(u8*, s32) asm("func_001c8d98");
 static inline bool InRange(s32 v) { return v != 0 && v < 7; }
 void func_001d0d08(u8* p) asm("func_001d0d08");
 void func_001d0d08(u8* p) {
-    func_00186008(p);
+    YS__BTLOBJ___OVR__destroy(p);
     if (InRange(*(s32*)(p + 2896))) func_001c8d98(D_00351eb8, 0);
 }
 }  // namespace g001d0d08
@@ -70,7 +70,7 @@ union W93UM { W93Map* p; u32 u; };
 extern W93UM D_0034f240 asm("D_0034f240");
 struct W93Pl { u8 pad[2896]; s32 state; };
 s32 func_001bb7f8(void) asm("func_001bb7f8");
-void func_00179e18(W93Pl*) asm("func_00179e18");
+void YS__PLAYER___OVR__dead(W93Pl*) asm("YS__PLAYER___OVR__dead");
 s32 YS__PLAYER__is_changing(W93Pl*) asm("YS__PLAYER__is_changing");
 void func_001d0eb8(W93Pl*) asm("func_001d0eb8");
 void func_001991a8(s32, s32) asm("func_001991a8");
@@ -91,7 +91,7 @@ void func_001d0d60(W93Pl* p)
             func_001991a8(90, 0);
             return;
         }
-        func_00179e18(p);
+        YS__PLAYER___OVR__dead(p);
         if (YS__PLAYER__is_changing(p) || W93Dead(p)) {
             YS__CHANGEFORM__Dead(p);
             return;
@@ -100,7 +100,7 @@ void func_001d0d60(W93Pl* p)
         func_001991a8(90, 0);
         return;
     }
-    func_00179e18(p);
+    YS__PLAYER___OVR__dead(p);
     if (func_001c8b48()) {
         if (W93Dead(p)) { YS__CHANGEFORM__Dead(p); return; }
         func_001d0eb8(p);
@@ -124,7 +124,7 @@ void func_001d0d60(W93Pl* p)
 
 // ---- 001d0eb8 from src/anon/tiny_auto80_queue.cpp
 namespace n001d0eb8 {
-void func_0017f488(...) asm("func_0017f488");
+void YS__MOTION__start_2(...) asm("YS__MOTION__start_2");
 u32 func_001c0e60(...) asm("func_001c0e60");
 u32 func_0016bd60(...) asm("func_0016bd60");
 u32 func_001c0cd8(...) asm("func_001c0cd8");
@@ -134,7 +134,7 @@ void func_001d0eb8(u8* a0) {
     if (func_001c0cd8(s0) != 0) {
         func_001c0e60(s0);
     }
-    ((void(*)(u32, u32, f32, f32))func_0017f488)((u32)(s0 + 320), 54, 0.0f, 0.0f);
+    ((void(*)(u32, u32, f32, f32))YS__MOTION__start_2)((u32)(s0 + 320), 54, 0.0f, 0.0f);
     func_0016bd60(s0, 41);
 }
 }  // namespace n001d0eb8

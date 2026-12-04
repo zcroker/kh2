@@ -24,14 +24,14 @@ struct CallMgr { u8 pad[24]; CallSub s0; u8 pad2[9644 - 44]; CallSub s1; u8 pad3
 extern u32 D_0034a6f0 asm("D_0034a6f0");
 // CallMgr*, kept as an integer (it is reloaded after the u32 stores)
 void func_001398d0(s32) asm("func_001398d0");
-void func_001397d8(s32) asm("func_001397d8");
+void dk__Obj2D__leaveGroup(s32) asm("dk__Obj2D__leaveGroup");
 /*TARGET 00153158*/
 // Reset three sub-records of the manager and set bit 0 of each one's c word.
 void dk__LEVELUP_INFO__off(void) asm("_Z21dk__LEVELUP_INFO__offv");
 // Reset three sub-records of the manager and set bit 0 of each one's c word.
 void dk__LEVELUP_INFO__off(void) {
     func_001398d0(14);
-    func_001397d8(14);
+    dk__Obj2D__leaveGroup(14);
     {
         CallMgr* m = (CallMgr*)D_0034a6f0;
         CallSub* s = &m->s0;

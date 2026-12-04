@@ -11,7 +11,7 @@ struct Ob_784 {
     u8 p3[0x66c - 0x118]; f32 angle; u8 p4[0xb44 - 0x670]; Tgt_784* target;
 };
 extern "C" {
-V4_784 func_00178330(V4_784*) asm("_Z16ctarget_00178330jjjj");
+V4_784 YS__PLAYER__PadToMovement(V4_784*) asm("_Z25YS__PLAYER__PadToMovementjjjj");
 f32 sinf(f32);  // sinf
 f32 cosf(f32);  // cosf
 

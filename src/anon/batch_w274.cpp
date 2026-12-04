@@ -65,7 +65,7 @@ extern "C" {
 void get_st(u8* a0, f32* m);  // 0x00209178: definition moved into src/anon/unit_002090c0.cpp
 
 void YS__PLAYER___OVR_exec_command_player(u8*, u8*);
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, f32, f32, void*);
 void func_001d07e0(u8*);
 void func_001d0870(u8*);
@@ -74,9 +74,9 @@ extern u8 D_0035de26;
 s32 func_002283b0(void);
 s32 func_002283c8(void);
 OO* func_00227cd8(s32);
-void* func_00106a60(s32);  // buffer_get_by_index
+void* kn__getCamera(s32);  // buffer_get_by_index
 void kn__Camera__getPosition(void*, V4*);  // vec_copy_at80_if_diff
-void func_00107478(void*, V4*);  // vec_copy_at96_if_diff
+void kn__Camera__getReference(void*, V4*);  // vec_copy_at96_if_diff
 s32 YS__OBJ__is_valid(u8*);  // list_contains_ptr
 void kn__Camera__lookAt_2(void*, V4*, V4*);
 void func_001024a8(void*);
@@ -85,7 +85,7 @@ extern f32 D_00349e10;
 void worldmap__Camera__initialize(C6490*);
 f32 sinf(f32);
 void* kn__getProjection(s32);  // buffer_get_256
-void func_00107300(void*, V4*, V4*, f32);  // copy_blocks_and_store_float
+void kn__Camera__lookAtRoll(void*, V4*, V4*, f32);  // copy_blocks_and_store_float
 void kn__Projection__setFOV(void*, s32, f32);
 // 002c6490: moved to src/anon/unit_002c6420.cpp (linked unit)
 V4* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt

@@ -96,7 +96,7 @@ extern Cand10ff08 D_003a9620[32] asm("D_003a9620");
 s32 func_0010fb10(Cam10ff08*) asm("func_0010fb10");
 s32 func_0010f8d0(Cam10ff08*) asm("func_0010f8d0");
 s32 func_001137e0(Who10ff08*) asm("func_001137e0");
-Ent10ff08* func_001137e8(Who10ff08*) asm("func_001137e8");
+Ent10ff08* kn__FriendPersonality__getActionTable(Who10ff08*) asm("kn__FriendPersonality__getActionTable");
 s32 YS__SHEET__is_mpdrive(Other10ff08*) asm("YS__SHEET__is_mpdrive");
 s32 func_0010f648(s32) asm("func_0010f648");
 s32 func_0010f600(Cam10ff08*) asm("func_0010f600");
@@ -122,7 +122,7 @@ void func_0010ff08(Cam10ff08* c)
     if (func_0010fb10(c)) return;
     if (func_0010f8d0(c)) return;
     s32 n = func_001137e0(c->who);
-    Ent10ff08* ents = func_001137e8(c->who);
+    Ent10ff08* ents = kn__FriendPersonality__getActionTable(c->who);
     if (!D_003a9618) {
         Cand10ff08* p = D_003a9620;
         for (s32 k = 31; k != -1; k--) {
@@ -386,13 +386,13 @@ void func_001106a0(O6a0* o)
 namespace n001108f0 {
 struct C; struct CVt { void* f0; void* f4; void* f8; void (*f12)(C*); };
 struct C { CVt* vt; };
-void func_0017e030(u8*, u8*) asm("func_0017e030");
+void YS__FRIEND___OVR_exec_damage(u8*, u8*) asm("YS__FRIEND___OVR_exec_damage");
 s32 func_00112d28(u32) asm("func_00112d28");
 void func_001108f0(u8* p, u8* m) asm("func_001108f0");
 void func_001108f0(u8* p, u8* m) {
     C* c = *(C**)(p + 2912);
     c->vt->f12(c);
-    func_0017e030(p, m);
+    YS__FRIEND___OVR_exec_damage(p, m);
     if (*(u32*)(m + 16) && func_00112d28(*(u32*)(m + 16))) *(u32*)(p + 3308) = *(u32*)(m + 16);
 }
 }
@@ -412,7 +412,7 @@ void func_00110960(u8* a0, u32 a1, u32 a2, u32 a3) {
     u32 fn = *(u32*)(vtbl + 16);
     ((void (*)(u32))fn)(p);
 
-    func_00177760(s0, s3, s1, s2);
+    YS__PARTY___OVR_attack_callback(s0, s3, s1, s2);
 }
 }  // namespace n00110960
 

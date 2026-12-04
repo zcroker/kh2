@@ -14,7 +14,7 @@ void func_001ad990(void*, f32, f32, f32);
 extern "C" {
 void YS__OBJ__get_target_pos(QW2d3*, Act2d3*) asm("_Z23YS__OBJ__get_target_posjjjj");
 void YS__BTLOBJ__set_hitback(Act2d3*, QW2d3*, f32) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");
-void func_0016ac38(Act2d3*, s32, s32, s32, s32);
+void YS__OBJ__start_pax(Act2d3*, s32, s32, s32, s32);
 f32 fabsf(f32);
 void Ti__MGOarashiGimObj__exec_damage_self(Act2d3* a, Hit2d3* h);  // 0x002d39c8: definition moved into src/anon/unit_002d2498.cpp
 }
@@ -71,10 +71,10 @@ s32 func_0013cb80(void);
 s32 func_0013cb30(void);
 u8* YS__COMMAND_ELEM__Get(u32);
 u32 func_00192048(u32);
-void* func_0013b5d0(W1640Cmd*, s32, s32, void*, u32, s32, s32, u32, f32, u32, s32);
+void* dk__COMMAND_DRAW__open(W1640Cmd*, s32, s32, void*, u32, s32, s32, u32, f32, u32, s32);
 void func_00139580(void*);
 void func_00139570(void*);
-void func_00139740(void*);
+void dk__Obj2D__setLeaveHide(void*);
 s32 func_001396c0(void*);
 void func_0013cdc8(W1640Cmd*, void*);
 void dk__Sprite__create(W1640Spr*, s32, s32, s32, s32, s32);
@@ -89,6 +89,6 @@ static inline __attribute__((always_inline)) W1640Spr* W1640_Alloc(void)
     return (W1640Spr*)((u8*)o + o->freeIdx[o->nFree] * 0x198);
 }
 
-void func_0013ce08(W1640Cmd* self, s32 n);  // 0x0013ce08: definition moved into src/anon/unit_0013a8b8.cpp
+void dk__COMMAND_DRAW__recom(W1640Cmd* self, s32 n);  // 0x0013ce08: definition moved into src/anon/unit_0013a8b8.cpp
 
 }

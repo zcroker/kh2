@@ -52,33 +52,33 @@ void func_00139510(void*);
 f32 sinf(f32);
 f32 cosf(f32);
 void func_001b2210(u8*, Vc, f32, f32);
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0010c9f8(u8* p, f32 a, f32 b, f32 c, f32 d, f32 e);  // 0x0010c9f8: definition moved into src/anon/unit_0010b978.cpp
 
 // --- 001215b8
 // Flags (|= 4) every entry of both tables whose id field matches (or all when id == -1).
-u8* func_00120800(u8*);  // obj_get_sub_ptr_by12
+u8* kn__ModelSKL__getShadowData(u8*);  // obj_get_sub_ptr_by12
 void kn__ModelSKL__setStealth(u8* p, u8* flags, s32 id);  // 0x001215b8: definition moved into src/anon/unit_00120520.cpp
 
 // --- 00131810
 // Copies the current frame's matrices into the destination's matrix buffer.
-void func_00127cf8(u32);
-s32 func_001317a8(u8*, f32);
-void func_00131810(u8* p, u8* q, u32, u32, u32 x, f32 t);  // 0x00131810: definition moved into src/anon/unit_00131418.cpp
+void kn__Motion__clearIKAdjustResult(u32);
+s32 kn__MotionRAW__getFrameIndex(u8*, f32);
+void kn__MotionRAW__calc(u8* p, u8* q, u32, u32, u32 x, f32 t);  // 0x00131810: definition moved into src/anon/unit_00131418.cpp
 
 // --- 00132f98
 // Walks a list and collects (counts) the active entries with the given id/owner.
-s32 func_00132338(u8*);  // get_field8
+s32 kn__AnimationWork__getType(u8*);  // get_field8
 u8* func_00132c68(u8*);
 u8* func_00132350(u8*);
-s32 func_00132f98(u8* p, u32 id, u8** out, u32, u8* owner);  // 0x00132f98: definition moved into src/anon/unit_00131418.cpp
+s32 kn__TEXAnmWork__getActiveTEXAnmWork(u8* p, u32 id, u8** out, u32, u8* owner);  // 0x00132f98: definition moved into src/anon/unit_00131418.cpp
 
 // --- 001506e0
 void func_001396b0(void*);
 void func_0031a260(void*, s32);
 struct Ent506 { void (**vt)(Ent506*); u8 pad[392]; u32 a; u32 b; u8 pad2[4]; };
 struct Own506 { void (**vt)(Own506*); u8 pad[44]; u8 sub[792]; Ent506 e[13]; };
-void func_001506e0(Own506* p);  // 0x001506e0: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__COUNTER__forceLeave(Own506* p);  // 0x001506e0: definition moved into src/anon/unit_0014ecb8.cpp
 
 // --- 001515b0
 void func_001515b0(u8* p);  // 0x001515b0: definition moved into src/anon/unit_0014ecb8.cpp
@@ -104,7 +104,7 @@ void func_00154de8(u8* p, f32 t);
 u8* func_00177860(u8*);
 void func_00177a78(u8*);
 void func_00177a38(u8*);
-void func_00177a28(u8*);  // set_bytes_2820_2821
+void YS__PARTY__reset_combo(u8*);  // set_bytes_2820_2821
 // 00177ab8: moved to src/yasui/libys/party.cpp
 
 // --- 00184f90
@@ -127,7 +127,7 @@ void wtarget_001a1840(u8* p, u32, u32, u32);  // 0x001a1840: definition moved in
 // --- 001a76c8
 // Tests a vertical segment through the point; on no hit, copies the point out.
 struct Seg91 { Vk a, b; };
-u32 func_00143a48(Seg91*);
+u32 dk__Octree__intersectFootPrint(Seg91*);
 // 001a76c8: moved to src/yasui/libys/bg.cpp
 
 // --- 001be060
@@ -176,8 +176,8 @@ void YS__PRIZE_COLOSSEUM__AppearTable(u8* p, u8* q);  // 0x001d7538: definition 
 // --- 001e1070
 u8* func_001050d8(u32);
 void YS__ATTACK__ATTACK_2(u8*, u32, u32, u32, u32, s32, s32);
-UF91* func_0018da18(u8*, u8*, u32, u32);
-void func_0018ca10(UF91*);  // alloc_from_pool_magic
+UF91* YS__ATTACK__force_strike(u8*, u8*, u32, u32);
+void YS__DAMAGE__Free(UF91*);  // alloc_from_pool_magic
 void func_0018f028(u8*);
 extern u8* D_00352bd0;
 // Unused 16-byte local with trivial ctor/dtor: reserves the frame slot and blocks the tail call.
@@ -350,7 +350,7 @@ Vq* func_001422a0(Vq* out, u8* obj, u16 idx);  // 0x001422a0: definition moved i
 struct Ob64 { u8 b[64]; } __attribute__((aligned(16)));
 u8* kn__getProjection(s32);  // buffer_get_256
 Mc* func_00106ad0(u8*);
-u8* func_00106a60(s32);  // buffer_get_by_index
+u8* kn__getCamera(s32);  // buffer_get_by_index
 void func_00146680(Ob64*, Mc*);  // copy_quad4_if_diff
 u32 func_00146730(Ob64*, u8*);
 static inline void mmul91(Mc* r, Mc* a, Mc* b) {

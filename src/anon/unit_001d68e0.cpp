@@ -43,14 +43,14 @@ u32 func_001d68f8(u32 a0) {
 namespace n001d6938 {
 extern void* D_003527e0 asm("D_003527e0");
 void func_0019c9e0(void*) asm("func_0019c9e0");
-void func_0013ddc0(s32, void*) asm("func_0013ddc0");
+void dk__GAUGE__create(s32, void*) asm("dk__GAUGE__create");
 void YS__FIELD_COMMAND__initialize(void*, void*, u32) asm("YS__FIELD_COMMAND__initialize");
 void func_001d6ab0(void*) asm("func_001d6ab0");
 void func_001d6938(u8* o, u8* p) asm("func_001d6938");
 void func_001d6938(u8* o, u8* p) {
     D_003527e0 = o;
     func_0019c9e0(o + 2752);
-    if (*(u32*)(p + 1164)) func_0013ddc0(0, p);
+    if (*(u32*)(p + 1164)) dk__GAUGE__create(0, p);
     if (!*(u32*)(o + 2804)) YS__FIELD_COMMAND__initialize(o, p, *(u32*)(p + 2872));
     else *(u8**)(o + 2528) = p;
     *(u8**)(o + 2804) = p;
@@ -475,7 +475,7 @@ void func_001d7218(s32 k)
 // 001d7380 (from src/anon/batch_w51.cpp)
 namespace n001d7380 {
 void func_002beb28(void) asm("func_002beb28");
-void func_00188c10(u32, u32) asm("func_00188c10");
+void YS__PARTRAM__pop_weapon(u32, u32) asm("YS__PARTRAM__pop_weapon");
 u32 YS__SAVERAM_BATTLE__get_partram(void*, u32) asm("YS__SAVERAM_BATTLE__get_partram");
 extern u8 D_0032e020[] asm("D_0032e020");
 void YS__MISSION__OptionEnd(s32 a0) asm("YS__MISSION__OptionEnd");
@@ -494,7 +494,7 @@ void YS__MISSION__OptionEnd(s32 a0) {
     case 296:
     case 297:
     case 298:
-        func_00188c10(YS__SAVERAM_BATTLE__get_partram(D_0032e020, 1), 2);
+        YS__PARTRAM__pop_weapon(YS__SAVERAM_BATTLE__get_partram(D_0032e020, 1), 2);
         break;
     }
 }

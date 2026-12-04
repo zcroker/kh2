@@ -29,13 +29,13 @@ typedef u32 (*VFnR)(void*);
 void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32);
 void func_00105110(void*);
 u8 func_00106420(void*);
-void func_00113668(void*);
-void* func_00124748(void*, u32);  // list_nth_node_rel
-s32 func_001320f0(u8*);
-u32 func_00132208(u8*);
-void func_001322f0(void*);  // set_vtbl_347c00
+void kn__FriendPersonality__dtor_base(void*);
+void* kn__ModelMulti__getModel(void*, u32);  // list_nth_node_rel
+s32 kn__Chunk__getSize(u8*);
+u32 kn__Chunk__isChunkData(u8*);
+void kn__AnimationWork__dtor_base(void*);  // set_vtbl_347c00
 void func_0013b258(void*);
-void func_0013b1d0(void*);
+void dk__COMMAND_DRAW__create(void*);
 void func_0013d208(void*);
 void func_0013b1a0(void*);
 u32 func_00139d78(void*);
@@ -43,7 +43,7 @@ void dk__COUNTER__close(void*);
 void* func_001050c8(void*);
 void func_00142940(u32, void*);
 void func_001bdab0(u32);
-void func_001776f8(void*);
+void YS__PARTY___OVR_menu_in(void*);
 void func_0016a2e0(void*);
 u32 func_00196e88(void*, u32, u32, f32);
 u8 YS__COMMAND_ELEM__Get(void);
@@ -111,10 +111,10 @@ void func_00115090(void* p);  // 0x00115090: definition moved into src/anon/unit
 
 u32 kn__ModelMulti__getHrc(void* a);  // 0x00123e00: definition moved into src/anon/unit_00123990.cpp
 
-// Skips a header (size from func_001320f0 plus 8); 0 when the rest is invalid.
-u8* func_00132130(u8* p);  // 0x00132130: definition moved into src/anon/unit_00131418.cpp
+// Skips a header (size from kn__Chunk__getSize plus 8); 0 when the rest is invalid.
+u8* kn__Chunk__getNext(u8* p);  // 0x00132130: definition moved into src/anon/unit_00131418.cpp
 
-void func_00132590(void* p);  // 0x00132590: definition moved into src/anon/unit_00131418.cpp
+void kn__TEXAnmWork__dtor_delete(void* p);  // 0x00132590: definition moved into src/anon/unit_00131418.cpp
 
 void func_0013b260(void* p);  // 0x0013b260: definition moved into src/anon/unit_0013a8b8.cpp
 
@@ -126,7 +126,7 @@ struct Ent28 {
 };
 void func_00145c28(u8* p, u8 id);  // 0x00145c28: definition moved into src/anon/unit_00145600.cpp
 
-void func_0014f9a8(void* p);  // 0x0014f9a8: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__INFORMATION__closeCounter(void* p);  // 0x0014f9a8: definition moved into src/anon/unit_0014ecb8.cpp
 
 void func_0015b4c0(void* p);  // 0x0015b4c0: definition moved into src/anon/unit_0015b100.cpp
 

@@ -127,7 +127,7 @@ u32 YS__TARGET__each(Tgt*, u32) asm("YS__TARGET__each");
 s32 func_00112d90(Tgt*) asm("func_00112d90");
 s32 can_attack(Tgt*) asm("_ZNK2YS6TARGET10can_attackEv");
 s32 YS__BTLOBJ__is_damage_motion(u32) asm("_Z28YS__BTLOBJ__is_damage_motionjjjj");
-s32 func_00186d18(u32) asm("func_00186d18");
+s32 YS__BTLOBJ__is_reflect_motion(u32) asm("YS__BTLOBJ__is_reflect_motion");
 void YS__COLLISION__set(TI*, u32, u32) asm("YS__COLLISION__set");
 Q* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void func_0010dc08(u8* self, u32, Tgt* out) asm("func_0010dc08");
@@ -144,7 +144,7 @@ void func_0010dc08(u8* self, u32, Tgt* out)
         if (!func_00112d90(&t)) continue;
         if (!can_attack(&t)) continue;
         u32 o = t.obj;
-        if (!YS__BTLOBJ__is_damage_motion(o) && !func_00186d18(o)) continue;
+        if (!YS__BTLOBJ__is_damage_motion(o) && !YS__BTLOBJ__is_reflect_motion(o)) continue;
         YS__COLLISION__set(&ti, o, cur);
         f32 len;
         asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%2)" : : "r"(ti.pos), "r"(YS__OBJ__get_pos(self)), "r"(&d) : "memory");

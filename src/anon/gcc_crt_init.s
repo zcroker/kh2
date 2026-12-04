@@ -16,7 +16,7 @@ func_00319788:
 	daddu	$sp,$sp,-48		# crti.asm
 	sd	$31,40($sp)
 	jal	func_00100350		# crtbegin
-	jal	func_00101ce0		# crtend
+	jal	__do_global_ctors_aux		# crtend
 	ld	$31,40($sp)		# crtn.asm
 	daddu	$sp,$sp,48
 	j	$31

@@ -66,8 +66,8 @@ s32 func_002ba200(void);
 void YS__FILE__ReadBack(void*, u32, u32, u32);
 s32 YS__CACHE_BUFF__IsFlushing(void);
 u16* func_001a9130(void);
-void func_00136a18(void);
-void func_00136878(void);
+void dk__BGSE__terminate(void);
+void dk__BGSE__playBackGroundSe(void);
 }
 u32 Tz_Config_isEventViewer() asm("_ZN2Tz6Config13isEventViewerEv");
 void* W1618_GetAllocator(void) asm("_ZN4AREA12GetAllocatorEv");
@@ -144,7 +144,7 @@ void func_00136cf0(void) {
     }
 }
 
-void func_00136d40(W1618Req* r) {
+void dk__BGM__areaRead(W1618Req* r) {
     s32 id;
     if (D_00347d30_bgm[0].flags & 1) {
         id = D_00347d30_bgm[0].id;
@@ -204,12 +204,12 @@ void func_00136d40(W1618Req* r) {
 }
 
 void func_00137250(TASK*);
-void func_00136fa8() { FIELD_CreateTask(1, 300000, func_00137250); }
+void dk__BGM__areaStart() { FIELD_CreateTask(1, 300000, func_00137250); }
 
-void func_00137058(Pair36fd0*);
-void func_00137180(Pair36fd0*);
+void dk__BGM__typeHold(Pair36fd0*);
+void dk__BGM__typeChange(Pair36fd0*);
 
-void func_00136fd0(void) {
+void dk__BGM__areaInit(void) {
     Half36fd0* v = (Half36fd0*)func_001a9130();
     union { u32 w[2]; u16 h; } s;
     Flag36fd0* f;
@@ -225,12 +225,12 @@ void func_00136fd0(void) {
         f->f1 = 0;
         f++;
     } while (--i >= 0);
-    if ((*w)[0] == s.w[1]) func_00137058((Pair36fd0*)&s);
-    else func_00137180((Pair36fd0*)&s);
+    if ((*w)[0] == s.w[1]) dk__BGM__typeHold((Pair36fd0*)&s);
+    else dk__BGM__typeChange((Pair36fd0*)&s);
 }
 
 // Push the two requested numbers to the slots when they changed.
-void func_00137058(Pair36fd0* arg) {
+void dk__BGM__typeHold(Pair36fd0* arg) {
     s32* arg0 = (s32*)arg;
     if (func_002b7148(1) != 0) {
         func_002ba2b0(0xF0, 1);
@@ -265,7 +265,7 @@ void func_00137058(Pair36fd0* arg) {
     D_00347d44 = 0;
 }
 
-void func_00137180(Pair36fd0* arg) {
+void dk__BGM__typeChange(Pair36fd0* arg) {
     u32* in = (u32*)arg;
     P137180* p;
     s32 i;
@@ -332,12 +332,12 @@ void func_00137340(void) {
     }
 }
 
-void func_001373a0(void) {
+void dk__BGM__GameOver(void) {
     D_00347d55 = 0;
     D_00347d56 = D_00347d54;
     D_00347d54 = 0;
     func_002ba848(960);
-    func_00136a18();
+    dk__BGSE__terminate();
 }
 
 void dk__BGM__Continue(void) {
@@ -350,6 +350,6 @@ void dk__BGM__Continue(void) {
         func_00136b78(1, 0);
     }
     BGSE_clearOff();
-    func_00136878();
+    dk__BGSE__playBackGroundSe();
 }
 }

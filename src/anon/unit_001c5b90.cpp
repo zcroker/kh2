@@ -647,7 +647,7 @@ struct Act { u8 p0[0x40]; QW vel; u8 p50; u8 p51[3]; void (*fn)(Act*); };
 s32 func_001c5f78(Act*, QW*) asm("func_001c5f78");
 s32 func_001db5a8(s32) asm("func_001db5a8");
 void func_001b4198(s32, s32, Act*) asm("func_001b4198");
-void func_001890a8(void*, s32) asm("func_001890a8");
+void YS__SAVERAM_BATTLE__inc_kill_count(void*, s32) asm("YS__SAVERAM_BATTLE__inc_kill_count");
 void addcount_w8017(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
 void func_001c6850(Act*) asm("func_001c6850");
 extern u8 D_0032e020[] asm("D_0032e020");
@@ -670,7 +670,7 @@ void YS__CROWD_M_EX760___Blow(Act* a, QW* v) {
     if (r != 0) {
         func_001b4198(r, D_0034e948, a);
     }
-    func_001890a8(D_0032e020, id);
+    YS__SAVERAM_BATTLE__inc_kill_count(D_0032e020, id);
     addcount_w8017(1, 0);
     D_01d498b0++;
     a->fn = func_001c6850;

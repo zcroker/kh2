@@ -41,7 +41,7 @@ void func_00137250(void*);
 void func_00147c78(u32, u8* p);  // 0x00147c78: definition moved into src/anon/unit_00147140.cpp
 
 void func_00139948(s32);
-void func_00139ba0(s32);
+void dk__Obj2D__resetLocalPauseGroup(s32);
 // 00154af0: moved to src/anon/unit_00153ea0.cpp
 void func_00154af0(u8* p);
 
@@ -67,7 +67,7 @@ void func_001b1c10(s32, f32);
 void func_00174b28(BD_VALUE* bd);  // 0x00174b28: definition moved into src/anon/unit_00171e58.cpp
 
 void func_001d2930(s32, s32);
-void func_0018e108(s32, s32);
+void YS__ATTACK__SetHitmarkPos(s32, s32);
 void func_001a5880(s32, s32, s32);
 void func_00175328(BD_VALUE* bd);  // 0x00175328: definition moved into src/anon/unit_00171e58.cpp
 

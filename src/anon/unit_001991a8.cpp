@@ -57,7 +57,7 @@ extern "C" {
 extern s32 D_00350438;
 void func_00105de0(s32);
 void func_002430b0(s32);
-s32 func_0016b7a0(s32);
+s32 YS__OBJ__SearchBySerial(s32);
 void func_00196b28(s32, s32);
 void func_0016bb38(s32, s32);
 s32 func_00198cb8(s32, s32);
@@ -82,7 +82,7 @@ s32 func_001991a8(s32 n, s32 a) {
         func_002430b0(n);
         break;
     default:
-        if ((n == 8 || n == 130) && a != 0) D_00350438 = func_0016b7a0(a);
+        if ((n == 8 || n == 130) && a != 0) D_00350438 = YS__OBJ__SearchBySerial(a);
         func_00196b28(n, a);
         func_0016bb38(n, a);
         r = func_00198cb8(n, a);

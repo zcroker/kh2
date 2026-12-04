@@ -61,7 +61,7 @@ f32 fabsf(f32);  // fabsf
 s32 YS__OBJ__can_lockon(W1655Obj*);
 s32 func_0019bb58(W1655Obj*);
 void YS__COLLISION__set(W1655Hit*, W1655Obj*, W1655Elem*);
-W1655QW func_00190388(W1655Tgt*);
+W1655QW YS__TARGET__get_pos(W1655Tgt*);
 W1655QW* YS__OBJ__get_pos(W1655Obj*);
 W1655QW YS__OBJ__get_dir(W1655Obj*);
 }
@@ -70,11 +70,11 @@ struct W1655Best { W1655Tgt t; f32 v; };
 static inline W1655QW w1655_sub(const W1655QW& a, const W1655QW& b) { W1655QW r; w1655_vsub(&r, &a, &b); return r; }
 extern "C" {
 // Pick the collision element whose bearing from obj is most in front, within lock-on range.
-W1655Tgt func_00190d10(W1655Tgt* cur, W1655Obj* self, f32 scale);  // 0x00190d10: definition moved into src/anon/unit_001900d0.cpp
+W1655Tgt YS__TARGET__change(W1655Tgt* cur, W1655Obj* self, f32 scale);  // 0x00190d10: definition moved into src/anon/unit_001900d0.cpp
 
 // Lock onto the nearest collision element, weighted by how far it is off self's facing.
 void YS__TARGET__search_auto_lockon(W1655Tgt* t, W1655Obj* self, f32 limit);  // 0x00190f80: definition moved into src/anon/unit_001900d0.cpp
 
 // Pick the nearest collision element lying in direction dir (flattened), within lock-on range.
-W1655Tgt func_001913d8(W1655Tgt* cur, W1655Obj* self, const W1655QW* dir);  // 0x001913d8: definition moved into src/anon/unit_001900d0.cpp
+W1655Tgt YS__TARGET__change_dir(W1655Tgt* cur, W1655Obj* self, const W1655QW* dir);  // 0x001913d8: definition moved into src/anon/unit_001900d0.cpp
 }

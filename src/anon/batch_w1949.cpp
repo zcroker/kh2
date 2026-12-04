@@ -15,7 +15,7 @@ static inline void w1949_add(W1949Vec* d, W1949Vec* s) {
     asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"
         : : "r"(d), "r"(s) : "memory");
 }
-void* func_0016bc20(W1949Obj*, s32, s32);
+void* YS__OBJ__search_collision(W1949Obj*, s32, s32);
 void YS__COLLISION__set(W1949Hit*, W1949Obj*, void*);
 W1949Obj* YS__OBJ__Each(W1949Obj*);
 s32 func_0016bff0(W1949Obj*);

@@ -4,9 +4,9 @@
 extern "C" {
 void func_00135cc8(void*, u32, u32);
 void func_00135ad0(void*);
-u32 func_0016c3a8(u32, u32);
+u32 YS__OBJ__collect_collisions18(u32, u32);
 void func_00185278(u32, f32, u32);
-u32 func_0016b800(u32);
+u32 YS__OBJ__SearchByPart(u32);
 u32 func_001d14a0(void);
 void func_001b6bd8(u32, u32);
 u8* func_0019b260(void*, s32);
@@ -38,7 +38,7 @@ void func_00170950(u32);
 u32 func_002bc0f0(s32);
 void* func_001050d8(u32);
 void Ti__MG_ALEscape__MG_ALEscape(void*, u32);
-void func_0017f5f8(u32, u32, u32, f32, f32);
+void YS__MOTION__cont_push(u32, u32, u32, f32, f32);
 void func_003146c8(void*);
 void func_00106420(void*);
 
@@ -75,13 +75,13 @@ void jm_unload(u8* j) asm("_ZN2Tz6JmInfo6UnloadEz");
 
 // 00107300: moved to src/naka/libkn/camera.cpp
 
-u32 func_001231f8(void* o, u32 a1, u32 a2, u32 a3, u32 t0, u8 t1, u32 t2);  // 0x001231f8: definition moved into src/anon/unit_00123138.cpp
+u32 kn__ModelSKL__drawOnShadow(void* o, u32 a1, u32 a2, u32 a3, u32 t0, u8 t1, u32 t2);  // 0x001231f8: definition moved into src/anon/unit_00123138.cpp
 
 // 00135c50: moved to src/naka/libkn/obj_observer.cpp
 
 void bc_make(void);  // 0x0015a8a0: definition moved into src/anon/unit_0015a810.cpp
 
-void func_0016fb00(u32 a);  // 0x0016fb00: definition moved into src/anon/unit_0016e8f8.cpp
+void YS__CACHE_BUFF__heap_free(u32 a);  // 0x0016fb00: definition moved into src/anon/unit_0016e8f8.cpp
 
 struct Args171690 { u32* obj; f32 f; u32 flag; };
 void func_00171690(Args171690* p);  // 0x00171690: definition moved into src/anon/unit_00170f58.cpp

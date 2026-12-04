@@ -11,10 +11,10 @@ void func_00140e30(u32, u32);
 void func_001a9350(u32);
 void func_0016c358(u32);
 f32 func_002f8ad0(f32, f32);
-u32 func_0016b740(u32);
+u32 YS__OBJ__SearchByEntry(u32);
 void func_00188470(u32, u32, f32);
 void func_001d6a80(u32);
-void func_00176ec8(u32);
+void YS__PARTY___OVR__dead(u32);
 void func_00180ce0(u32);
 u8 func_0017ee68(u32);
 void func_001b50e0(u32, u32, f32, u32);
@@ -76,7 +76,7 @@ f32 func_001065a8(f32 a, f32 b) asm("_Z13func_001065a8jjjjjjjj");
 void func_00119c88(u32 a0);  // 0x00119c88: definition moved into src/anon/unit_00119bf8.cpp
 
 // Virtual call (slot 15) on the object at +20, forwarding the field at +260.
-void func_0011c7c8(u8* a0, u32 a1);  // 0x0011c7c8: definition moved into src/anon/unit_0011c128.cpp
+void kn__ModelObj__showPart(u8* a0, u32 a1);  // 0x0011c7c8: definition moved into src/anon/unit_0011c128.cpp
 
 void func_0013b1a0(u32 a0);  // 0x0013b1a0: definition moved into src/anon/unit_0013a8b8.cpp
 
@@ -102,9 +102,9 @@ void func_00173e38(u32* a0);  // 0x00173e38: definition moved into src/anon/unit
 
 // True when the entry at +320 is set and its id (+20) is in [140, 151).
 // 00186d18: moved to src/anon/unit_00185d10.cpp
-bool func_00186d18(u8* a0);
+bool YS__BTLOBJ__is_reflect_motion(u8* a0);
 
-void func_0018fde0(Args* a);  // 0x0018fde0: definition moved into src/anon/unit_0018f140.cpp
+void YS__trap_limit_camera_start(Args* a);  // 0x0018fde0: definition moved into src/anon/unit_0018f140.cpp
 
 // 00191bf0: moved to src/yasui/libys/status.cpp
 

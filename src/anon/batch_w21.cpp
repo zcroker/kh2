@@ -3,11 +3,11 @@
 struct u128 { u32 w[4]; } __attribute__((aligned(16)));
 extern "C" {
 void func_00135dc8(void*);
-void func_00113668(void*);
+void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
 void func_0011e350(void*, u32);
-void func_0011e450(void*, u32);
-void func_0013efe8(void);
+void kn__ModelObj__addAnimation(void*, u32);
+void dk__JumpEffect__outInit(void);
 u8* func_00102c80(void);
 void func_00102788(u32, u32, u32, void*);
 void func_0013f428(void);
@@ -15,7 +15,7 @@ void func_0014b638(void*);
 void func_0014a988(void*);  // clear_fields_244_260
 void func_0014acf8(void);
 void func_0014ac18(void);
-void func_00167e28(void*);
+void pad_unlock(void*);
 void YS__OBJ__is_exist(u32);
 void func_0016c018(u32, u32, u32);
 void func_00177a38(void*);
@@ -100,7 +100,7 @@ void func_0014a950(void** p);  // 0x0014a950: definition moved into src/harata/l
 void func_0014ad20(void);  // 0x0014ad20: definition moved into src/harata/libdk/fade.cpp
 
 // Release the object held in D_0034a6f0 (virtual slot 4) and clear the pointer.
-void func_00153100(void);  // 0x00153100: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__LEVELUP_INFO__exit(void);  // 0x00153100: definition moved into src/anon/unit_0014ecb8.cpp
 
 // 00154288: moved to src/anon/unit_00153ea0.cpp
 s32 func_00154288(u32, s32 a);
@@ -114,11 +114,11 @@ void func_00172a10(u32* p);  // 0x00172a10: definition moved into src/anon/unit_
 
 // 00177a78: moved to src/yasui/libys/party.cpp
 
-void func_0018fe48(u32* p);  // 0x0018fe48: definition moved into src/anon/unit_0018f140.cpp
+void YS__trap_limit_effect_start(u32* p);  // 0x0018fe48: definition moved into src/anon/unit_0018f140.cpp
 
 void YS__TARGET__get_dist(void* a, u128* v);  // 0x001906f0: definition moved into src/anon/unit_001900d0.cpp
 
-void func_001940b8(u8* p, u32 a, u32 b, u32 c, f32 x, f32 y);  // 0x001940b8: definition moved into src/anon/unit_00193be8.cpp
+void YS__OBJ__set_fog(u8* p, u32 a, u32 b, u32 c, f32 x, f32 y);  // 0x001940b8: definition moved into src/anon/unit_00193be8.cpp
 
 // 001a3b08: moved to src/yasui/libys/effect.cpp
 

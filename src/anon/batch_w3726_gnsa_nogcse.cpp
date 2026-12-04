@@ -10,7 +10,7 @@ struct M1882 { u8 b[16]; };
 struct S1882 { u8 pad[2912]; C1882* obj; u8 pad2[24]; u32 f2940; };
 extern "C" {
 s32 func_001137e0(C1882*);
-E1882* func_001137e8(C1882*);
+E1882* kn__FriendPersonality__getActionTable(C1882*);
 void func_00190128(L1882*);
 E1882* func_0010fea0(S1882*);
 s32 func_0010ef48(S1882* self);  // 0x0010ef48: definition moved into src/anon/unit_0010ef48.cpp

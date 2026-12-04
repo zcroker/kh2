@@ -30,8 +30,8 @@ struct W1624Ft4 {
 };
 #define W1624_GS_XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
 extern "C" {
-void func_0011b6a8(W1624Mat*);
+void fmatrix_set_identity(W1624Mat*);
 void sceVu0RotMatrixZ(f32, W1624Mat*, W1624Mat*);
-void func_0013ea50(W1624Ft4*, W1624Mat*, W1624Vec, s32*, s32*);
+void dk__Ft4Base__calcRot(W1624Ft4*, W1624Mat*, W1624Vec, s32*, s32*);
 void dk__Ft4Base__calcXYZ(W1624Ft4* p);  // 0x0013eb00: definition moved into src/anon/unit_0013dfb8.cpp
 }

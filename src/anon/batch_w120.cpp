@@ -5,8 +5,8 @@ extern void* D_0034ec68;
 extern u32 D_0034ec70[19];
 extern s8 D_0036c600[8], D_0036c608[8], D_0036c610[8], D_0036c618[8], D_0036c620[8], D_0036c628[8];
 void* YS__DATABUFF__ReadBar(void*);
-Res* func_00168b38(void*, s32, s32);  // entry_array_find_nth
-Res* func_00168b88(void*, s32, s32, s32);  // find_entry16_by_half_word
+Res* bar_find_nth(void*, s32, s32);  // entry_array_find_nth
+Res* bar_find_named(void*, s32, s32, s32);  // find_entry16_by_half_word
 void func_00196608(u32);
 void func_001b87a0(u32);
 void func_001c3660(u32);

@@ -29,7 +29,7 @@ void YS__MICKEY__MICKEY(f32, u8*, void*, u32, QWord*);
 void YS__MOTION__capture(f32, u8*, u8*, s32);
 void* YS_EFFECT_GetSystemPax(void) asm("_ZN2YS6EFFECT12GetSystemPaxEv");
 s32 ryj__PAX__start(void*, s32, s32, s32, s32, u8*);
-void func_00190570(u8*, u8*);
+void YS__TARGET__Replace(u8*, u8*);
 
 void func_001d00a8(void);  // 0x001d00a8: definition moved into src/anon/unit_001cf0b0.cpp
 }

@@ -31,7 +31,7 @@ f32 func_002f8ad0(f32, f32);
 struct W41Node { u32 f0; W41Node* next; u32 f8, fc; u32 key; };
 struct W41List { u32 f0; W41Node* head; };
 extern W41List* D_00347f80_list asm("D_00347f80");
-void func_00139708(W41Node*);
+void dk__Obj2D__setLocalPause(W41Node*);
 
 struct W41Sema { u8 pad[24]; s32 sema; u8 pad2[60]; };
 extern s32 D_00349e40;
@@ -65,7 +65,7 @@ u32 func_002cebb0(void);  // get_global_361f60
 
 s32 func_00180cd0(u8*);
 s32 func_001805a8(u8*, u32);
-void func_0017f488(u8*, u32, f32, f32);
+void YS__MOTION__start_2(u8*, u32, f32, f32);
 void func_00169f98(u8*);
 
 struct W41E12 { u8 b[12]; };
@@ -99,16 +99,16 @@ double func_00313b80(f32);  // float_to_double
 s32 func_003142e0(double, double);  // double_compare
 void func_001168c0(u8* p);  // 0x001168c0: definition moved into src/anon/unit_00114a90.cpp
 
-void func_00139b28(u32 key);  // 0x00139b28: definition moved into src/anon/unit_001393c8.cpp
+void dk__Obj2D__setLocalPauseGroup(u32 key);  // 0x00139b28: definition moved into src/anon/unit_001393c8.cpp
 
 // 0014d478: moved to src/anon/unit_0014d298.cpp
 
 // 00159130: moved to src/harata/libdk/lightcyclecamera.cpp
 
-W41Ent16* func_00168b88(W41Tbl* t, s32 id, s32 val, s32 k);  // 0x00168b88: definition moved into src/anon/unit_00168aa0.cpp
+W41Ent16* bar_find_named(W41Tbl* t, s32 id, s32 val, s32 k);  // 0x00168b88: definition moved into src/anon/unit_00168aa0.cpp
 
 struct W41SP { u8 pad[72]; u8 flag; };
-char* func_0016f4b8(W41SP* p, char* buf);  // 0x0016f4b8: definition moved into src/anon/unit_0016e8f8.cpp
+char* YS__OBJENTRY__make_apdx_path(W41SP* p, char* buf);  // 0x0016f4b8: definition moved into src/anon/unit_0016e8f8.cpp
 
 void func_00173918(u8** p);  // 0x00173918: definition moved into src/anon/unit_00171e58.cpp
 
@@ -270,7 +270,7 @@ extern void* D_00362060[];
 extern void* D_0034e8b8[];
 extern void* D_0034ee08[];
 extern void* D_00362050;
-void func_00182f28(u32);  // store_global_35ed04
+void YS__UNIT__SetPlayer(u32);  // store_global_35ed04
 void func_00319f88(u8*);
 void YS__OBJ_ATTACK__clear(u8*);  // array8_free_slots
 void func_001c0248(u8*);

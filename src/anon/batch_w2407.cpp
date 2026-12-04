@@ -18,7 +18,7 @@ struct W1632Menu {
     W1632Sprite grid[16][2];    // 2496
 };
 void func_00154b18(W1632Menu*);
-void func_0014fc40(W1632Menu*, u32, s32, u32, u32, s32);
+void dk__INFO_BASE__create(W1632Menu*, u32, s32, u32, u32, s32);
 u32 func_0013a7e8(s32);
 u32 func_0013d7e0(void);
 void dk__Sprite__create(W1632Sprite*, u32, u32, u32, u32, u32);
@@ -40,5 +40,5 @@ static inline void W1632_setParent(W1632Sprite* obj, W1632Sprite* parent) {
     }
 }
 // 00154558: moved to src/anon/unit_00153ea0.cpp
-void func_00154558(W1632Menu* self);
+void dk__GAUGE_ENEMY__create(W1632Menu* self);
 }

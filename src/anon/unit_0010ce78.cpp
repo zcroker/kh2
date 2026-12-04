@@ -44,7 +44,7 @@ static inline f32 Dot10ce(const V10ce& a, const V10ce& b)
     return r;
 }
 extern u8* D_00341708 asm("D_00341708");
-V10ce func_00190388(u8*) asm("func_00190388");
+V10ce YS__TARGET__get_pos(u8*) asm("YS__TARGET__get_pos");
 // vec4_from_arg
 V10ce* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
@@ -57,7 +57,7 @@ s32 func_0010cdd8(u8* o)
 {
     u32 t = *(u32*)(o + 3308);
     if (t && *(u32*)(o + 2548) != t) return 1;
-    V10ce d = func_00190388(o + 2548) - *YS__OBJ__get_pos(o);
+    V10ce d = YS__TARGET__get_pos(o + 2548) - *YS__OBJ__get_pos(o);
     f32 r = func_001142d0(*(u32*)(o + 2912));
     r = r * r;
     if (r < Dot10ce(d, d)) return 1;
@@ -111,7 +111,7 @@ static inline f32 Dot10ce(const V10ce& a, const V10ce& b)
     return r;
 }
 extern u8* D_00341708 asm("D_00341708");
-V10ce func_00190388(u8*) asm("func_00190388");
+V10ce YS__TARGET__get_pos(u8*) asm("YS__TARGET__get_pos");
 // vec4_from_arg
 V10ce* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
@@ -123,7 +123,7 @@ f32 func_00114390(u32) asm("func_00114390");
 s32 kn__Friend__checkLostTarget_near(u8* o) asm("kn__Friend__checkLostTarget_near");
 s32 kn__Friend__checkLostTarget_near(u8* o)
 {
-    V10ce d = func_00190388(o + 2548) - *YS__OBJ__get_pos(o);  // vec4_from_arg
+    V10ce d = YS__TARGET__get_pos(o + 2548) - *YS__OBJ__get_pos(o);  // vec4_from_arg
     f32 r = func_001142d0(*(u32*)(o + 2912));  // get_float_at_ptr108
     r = r * r;
     if (r < Dot10ce(d, d)) return 1;
@@ -131,7 +131,7 @@ s32 kn__Friend__checkLostTarget_near(u8* o)
     r += func_00114390(*(u32*)(o + 2912));
     r *= 0.5f;
     r = r * r;
-    d = func_00190388(o + 2548) - *YS__OBJ__get_pos(D_00341708);  // vec4_from_arg
+    d = YS__TARGET__get_pos(o + 2548) - *YS__OBJ__get_pos(D_00341708);  // vec4_from_arg
     if (r < Dot10ce(d, d)) return 1;
     return 0;
 }
@@ -162,7 +162,7 @@ static inline Vq vsubn(const Vq& a, const Vq& b) {
 // 00104f58: moved to src/common/area.cpp
 
 // ---- 0010d038
-Vq func_00190388(const void*) asm("func_00190388");
+Vq YS__TARGET__get_pos(const void*) asm("YS__TARGET__get_pos");
 // vec4_from_arg
 const Vq* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
@@ -176,13 +176,13 @@ s32 kn__Friend__checkLostTarget_far(u8* o) {
     struct Lk { u32 on : 1; u32 rest : 31; };
     Lk* lock = *(Lk**)(o + 3168);
     if (lock && !lock->on) return 1;
-    Vq d = vsubn(func_00190388(o + 2548), *YS__OBJ__get_pos((u32)o));  // vec4_from_arg
+    Vq d = vsubn(YS__TARGET__get_pos(o + 2548), *YS__OBJ__get_pos((u32)o));  // vec4_from_arg
     f32 r = func_001142d0(*(u32*)(o + 2912));  // get_float_at_ptr108
     r = r * r;
     if (r < vdot(d, d)) return 1;
     r = func_00114390(*(u32*)(o + 2912));
     r = r * r;
-    d = vsubn(func_00190388(o + 2548), *YS__OBJ__get_pos(D_00341708));  // vec4_from_arg
+    d = vsubn(YS__TARGET__get_pos(o + 2548), *YS__OBJ__get_pos(D_00341708));  // vec4_from_arg
     if (vdot(d, d) < r) return 1;
     return 0;
 }

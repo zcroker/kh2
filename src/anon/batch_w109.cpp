@@ -188,23 +188,23 @@ struct G139f38 { s32 x0; s32 x4; s32 x8; u8 pad[8]; G139f38* x20; };
 union U139f38 { G139f38* p; void* q; };
 extern U139f38 D_00347f80_u asm("D_00347f80");
 struct T139f38 { u8 pad[4]; void* x4; u8 pad2[40]; void* x48; };
-void func_00139dc0(s32);
+void dk__Obj2D__selectManager(s32);
 s32 func_00102c80(void);
 s32 func_00103070(void);
 s32 func_001045f0(void);
 void func_00102180(s32*);
 T139f38* func_00102c18(s32, s32, void*);
-T139f38* func_00102f08(s32, s32, void*);
-T139f38* func_00104588(s32, s32, void*);
-s32 func_001024b0(G139f38*);
+T139f38* TITLE__CreateTask(s32, s32, void*);
+T139f38* GUMIMENU__CreateTask(s32, s32, void*);
+s32 TASK_MANAGER__allocTask(G139f38*);
 T139f38* func_00102788(s32, s32, s32, void*);
 void func_00139de8(void);
 void func_00139390(void);
-void func_001393c8(void);
-void func_001394c0(void);
+void dk__Obj2D__ExecAllTaskFinalizer(void);
+void dk__Obj2D__DestroyTask(void);
 void func_001394d8(void);
 void func_00139308(void);
-void func_00139f38(G139f38* arg);  // 0x00139f38: definition moved into src/anon/unit_001393c8.cpp
+void dk__Obj2D__init(G139f38* arg);  // 0x00139f38: definition moved into src/anon/unit_001393c8.cpp
 
 // ---- f18.cpp
 struct D1ddef0 { u16 id; u8 pad[14]; u32 flags; f32 radius; u8 pad2[4]; f32 v[12]; };
@@ -271,7 +271,7 @@ s32 func_002dc7f8(u8*);  // get_global_35e958
 s32 kn__getProjection(s32);  // buffer_get_256
 void kn__Projection__setFOV(s32, s32, f32);
 void kn__Projection__calcMatrix(s32);
-s32 func_00106a60(s32);  // buffer_get_by_index
+s32 kn__getCamera(s32);  // buffer_get_by_index
 V4dcf90* YS__OBJ__get_pos(s32);  // obj_get_attach_or_alt
 u8* func_002dc7c8(u8*);
 f32 func_002dceb0(u8*);

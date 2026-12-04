@@ -12,7 +12,7 @@ namespace n001195a8 {
 void* func_0010c778(u32) asm("func_0010c778");
 void func_00135aa0(void*) asm("func_00135aa0");
 u8* func_00111e38(u32) asm("func_00111e38");
-void func_00194668(u8*) asm("func_00194668");
+void YS__OBJ__detach_camera(u8*) asm("YS__OBJ__detach_camera");
 void func_00194468(u8*) asm("func_00194468");
 void func_001c0e60(u8*) asm("func_001c0e60");
 u32 func_001762c0(u8*, s32) asm("func_001762c0");
@@ -29,12 +29,12 @@ void func_001195a8(u8* w) {
     pl = func_00111e38(0);
     *(u32*)(pl + 1688) = 0;
     *(f32*)(pl + 60) = 1.0f;
-    func_00194668(pl);
+    YS__OBJ__detach_camera(pl);
     if (w[1920]) func_00194468(pl);
     for (i = 0; i < 2; i++) {
         u8* m = ((u8**)(pl + 2808))[i];
         if (!m) continue;
-        func_00194668(m);
+        YS__OBJ__detach_camera(m);
         func_001c0e60(m);
         YS__OBJ__attach(m, pl, func_001762c0(pl, i), 0);
         *(u32*)(m + 1688) = 0;
@@ -124,7 +124,7 @@ void* func_00111e38(s32) asm("func_00111e38");
 void* kn__Stitch__startEffect(Who119830*, s32, void*, s32, s32, s32, s32, s32) asm("kn__Stitch__startEffect");
 void func_00117b20(Who119830*, void*) asm("func_00117b20");
 void kn__Stitch__set_target(Who119830*) asm("kn__Stitch__set_target");
-void* f119830_cam(s32) asm("func_00106a60");
+void* f119830_cam(s32) asm("kn__getCamera");
 void kn__Camera__getPosition(void*, V119830*) asm("kn__Camera__getPosition");
 f32 func_0010f660(void) asm("func_0010f660");
 void kn__Friend__strike_2(Model119830*, V119830*, Handle119830*, s32, s32, s32) asm("kn__Friend__strike_2");

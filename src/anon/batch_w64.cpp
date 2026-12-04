@@ -36,21 +36,21 @@ extern u32 D_0033cbb8[];
 s32 func_0010f6f8(u8* p, f32 f);  // 0x0010f6f8: definition moved into src/anon/unit_0010f338.cpp
 
 // ---------------------------------------------------------------------------
-void func_0011ee18(void*);  // obj_ctor_347940
+void kn__Model__ctor(void*);  // obj_ctor_347940
 extern char D_00347a28[];
 struct Entry20648 { u32 b0 : 1; u32 m : 28; u32 b29 : 1; u32 hi : 2; u32 pad[7]; };
 struct Hdr20648 { u8 pad[0x1c]; s32 n; Entry20648 e[1]; };
 
 // Constructor: base ctor, vtable, then collect flag bits from the entry list.
-void func_00120648(u8* self);  // 0x00120648: definition moved into src/anon/unit_00120520.cpp
+void kn__ModelSKL__ctor_base(u8* self);  // 0x00120648: definition moved into src/anon/unit_00120520.cpp
 
 // ---------------------------------------------------------------------------
 u16* func_001a9130(void);
 struct Pair36fd0 { u32 a; u32 b; };
 struct Flag36fd0 { u32 pad[3]; u32 f0 : 1; u32 f1 : 1; u32 rest : 30; };
 extern Flag36fd0 D_00347d30[];
-void func_00137058(Pair36fd0*);
-void func_00137180(Pair36fd0*);
+void dk__BGM__typeHold(Pair36fd0*);
+void dk__BGM__typeChange(Pair36fd0*);
 union Half36fd0 { u16 h[2]; u32 w; };
 
 // 00136fd0: moved to src/harata/libdk/bgm.cpp
@@ -109,7 +109,7 @@ static inline u8* next_611a8(u8* n) {
 s32 func_00163210(f32* a, f32* b);  // 0x00163210: definition moved into src/anon/unit_001614e8.cpp
 
 // ---------------------------------------------------------------------------
-void func_0017d698(V16*, u32, u32, f32);
+void YS__MATH__VectorRot(V16*, u32, u32, f32);
 extern V16 D_004f62a0;
 
 // 0016d8d0: moved to src/anon/unit_0016d2e0.cpp
@@ -224,7 +224,7 @@ void func_001cff48(u8* p);  // 0x001cff48: definition moved into src/anon/unit_0
 struct B4 { u8 b[4]; };
 extern B4 D_01d5ba58[];
 extern B4 D_0036e4d0[];
-void func_0013d550(u32, u32);
+void dk__COMMAND_DRAW__setSpecialCommandImage(u32, u32);
 
 void func_001d4818(u32* p, s32 a1, u32 a2, u32 a3, u32 a4);  // 0x001d4818: definition moved into src/anon/unit_001d3c08.cpp
 
@@ -320,7 +320,7 @@ void func_0031a838(u8*);
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*);  // obj_ctor_36eac8
 void YI__LAYOUT__LAYOUT(u8*);  // obj_ctor_36eae8
 void func_0028d140(u8*);
-void func_00167f38(s32);
+void pad_set_button_map(s32);
 void func_002c5f48(void);
 
 // Constructor; registers itself as the global instance.

@@ -38,22 +38,22 @@ static inline void VZero82(void* p) { asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n
 
 extern "C" {
 s32 func_00181a70(u8*);
-void func_00189228(u8*, u16);
+void YS__SAVERAM_BATTLE__inc_rccount(u8*, u16);
 s32 YS__OBJ__is_valid(u32);  // list_contains_ptr
-void func_00177a28(u8*);  // set_bytes_2820_2821
+void YS__PARTY__reset_combo(u8*);  // set_bytes_2820_2821
 void func_0016bae8(u32, u8*, u16, u8*);
 void func_0016bd60(u8*, s32);
 u32 func_00177860(u8*);
 s32 func_001c3618(u32, s32);
 u8* func_001ce300(s32);  // to_1ce2a0_index_minus1
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void YS__SACRIFICE__StartPart(u16, f32);
 u32 YS__SUMMON__Appear(u32, f32);
 s32 func_001c9958(u8, u16);  // state_pair_check
 void* func_001050d8(u32);
 void kn__Friend__Friend(void*, u8*, u32, f32);
-s32 func_00168aa0(void*, s32);
-u8* func_00168b38(void*, s32, s32);  // entry_array_find_nth
+s32 bar_count_type(void*, s32);
+u8* bar_find_nth(void*, s32, s32);  // entry_array_find_nth
 s32 func_0013d498(void);
 void func_0013b3f8(void);
 void func_0013a4a8(void);
@@ -74,9 +74,9 @@ void func_00187b90(void*);
 void func_0017eb98(void*);
 void func_001ddd88(void*);
 u32 func_0016e920(void);
-u32 func_0016f470(u32, u32);
-u32 func_0016f4b8(u32, u32);
-u32 func_0016f520(u32, u32, u32);
+u32 YS__OBJENTRY__make_mdlx_path(u32, u32);
+u32 YS__OBJENTRY__make_apdx_path(u32, u32);
+u32 YS__OBJENTRY__make_mset_path(u32, u32, u32);
 s32 func_00170978(u32);
 s32 func_0016f6f8(u32);  // check_flag_4000_type
 s32 func_0016f770(u32);  // in_id_special_range
@@ -86,7 +86,7 @@ void func_00170188(Node0017*);
 
 // 0013a368: moved to src/harata/libdk/field2dd.cpp
 
-void func_0013fdf0(u8* o, u8* p, f32 s);  // 0x0013fdf0: definition moved into src/anon/unit_0013fca8.cpp
+void dk__ObjCamera__objectiveUpDown(u8* o, u8* p, f32 s);  // 0x0013fdf0: definition moved into src/anon/unit_0013fca8.cpp
 
 // Allocates a 6192-byte object from the global heap and constructs it.
 void* func_0014f8d0(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h);  // 0x0014f8d0: definition moved into src/anon/unit_0014ecb8.cpp
@@ -351,7 +351,7 @@ extern PU82 D_00361db8;
 extern "C" {
 void worldmap__Camera__initialize(u8*);
 u8* func_002d1260(u8*);
-u8* func_0016bc20(u32, s32, s32);
+u8* YS__OBJ__search_collision(u32, s32, s32);
 void func_0017f540(u8*, s32, f32, f32);
 s32 func_001c0cd8(u32);
 

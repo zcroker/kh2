@@ -3,9 +3,9 @@
 typedef struct Q { u8 p0[32]; u32 f20; u8 p1[2240 - 36]; u32** cur; u8 p2[2536 - 2244]; u32* arr[4]; } Q;
 typedef struct P { u8 p0[204]; s32 fcc[4]; u8 p1[236 - 220]; u32 fec; u8 p2[248 - 240]; u32 ff8; u8 p3[668 - 252]; Q* q; } P;
 extern u32 D_004573c0[4];
-void func_0013d3f8(P*);
+void dk__COMMAND_DRAW__drawBG(P*);
 u32 w8019_GetMode(void) asm("_ZN2YS6STATUS7GetModeEv");
-void func_0013ce08(P*, s32);
+void dk__COMMAND_DRAW__recom(P*, s32);
 void func_0013b838(P*);
 s32 YS__COMMAND_MENU__is_shortcut_menu(u32*);
 void func_0013c900(P*, s32, u32*, s32);

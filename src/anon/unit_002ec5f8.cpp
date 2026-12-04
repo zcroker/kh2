@@ -19,7 +19,7 @@ namespace YS { struct OBJ; }
 
 void h_0017c4c8(void*, HV*) asm("YS__OBJ__prepare_jump");
 void h_0017c430(void*) asm("YS__OBJ__prepare_jump_height");
-void h_0017c660(void*, void*) asm("func_0017c660");
+void h_0017c660(void*, void*) asm("YS__ACTION_JUMP__end");
 HV h_0017c870(void*, void*, f32, f32) asm("func_0017c870");
 void h_change_action(void*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 void h_set_pos(void*, HV*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
@@ -28,7 +28,7 @@ void h_reset_current_pointer(void*, HV*) asm("_ZN2Ti4Path21reset_current_pointer
 HV* h_0016c028(void*) asm("YS__OBJ__get_pos");
 void h_set_skateboard_mode(void*, s32) asm("_ZN2YS4SORA19set_skateboard_modeEi");
 void h_score_stop(void*) asm("_ZN2Ts15SKATEBOARDSCORE4stopEv");
-void h_0017f5f8(void*, s32, s32, f32, f32) asm("func_0017f5f8");
+void h_0017f5f8(void*, s32, s32, f32, f32) asm("YS__MOTION__cont_push");
 void h_motion_push(void*, s32, s32, f32, f32) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 HV h_00184540(void*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 HV h_002eaf48(void*, s32) asm("func_002eaf48");
@@ -168,7 +168,7 @@ static inline f32 w1821_norm(W1821Vec* v) {
         : "=f"(len) : "r"(v) : "$8", "memory");
     return len;
 }
-W1821Vec func_0017c030(W1821Obj*, s32*, u8) asm("func_0017c030");
+W1821Vec YS__ACTION_IDLE__Jump(W1821Obj*, s32*, u8) asm("YS__ACTION_IDLE__Jump");
 void YS__OBJ__prepare_jump(W1821Obj*, W1821Vec) asm("YS__OBJ__prepare_jump");
 void func_002eb778(W1821Obj*, u32, s32, f32) asm("func_002eb778");
 extern "C" void func_002ec850(void* unused, W1821Obj* p, u8 c) {
@@ -177,7 +177,7 @@ extern "C" void func_002ec850(void* unused, W1821Obj* p, u8 c) {
     f32 len = w1821_norm(&v);
     v.w = len;
     if (p->p10.w < len) p->p10 = v;
-    v = func_0017c030(p, &k, c);
+    v = YS__ACTION_IDLE__Jump(p, &k, c);
     v.y = 385.0f;
     YS__OBJ__prepare_jump(p, v);
     p->b514 = 8;

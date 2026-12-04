@@ -69,7 +69,7 @@ u32 func_0016a070(void*);
 s32 YS__ITEM__WhereGet(u32, u32, u32);
 void YS__ITEM__Get(u32, s32, u32);
 void func_001b1e80(u32);
-void func_00138190(u32, u32);
+void dk__TREASURE_INFO__openBoxInfo(u32, u32);
 
 void func_001a8098(ITEM_FILE* f) {
     s_item = f;

@@ -4,7 +4,7 @@ extern "C" {
 struct LoadImage166148 { u8 data[96]; };
 struct Hdr166148 { u8 pad0[8]; u32 size; u16 off; u8 pad1[4]; u8 clutFmt; u8 format; u16 w; u16 h; };
 extern LoadImage166148 D_0034c7b0[2];
-s32 func_001667d0(u16);
+s32 ceil_log2(u16);
 s32 sceGsSetDefLoadImage(LoadImage166148*, s16, s16, s16, s16, s16, s16, s16);
 void func_003058a0(s32);
 s32 sceGsExecLoadImage(LoadImage166148*, void*);
@@ -19,9 +19,9 @@ u64 func_00166148(u8* img, s32 tbp, s32 cbp)
     pix = data + h->size;
     xpsm = 0;
     psm = 0;
-    tw = func_001667d0(h->w);
+    tw = ceil_log2(h->w);
     s32 xbw = tbw;
-    th = func_001667d0(h->h);
+    th = ceil_log2(h->h);
     s32 xw = h->w;
     s32 xh = h->h;
     switch (h->format) {

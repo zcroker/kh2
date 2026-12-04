@@ -10,7 +10,7 @@ W2383CacheEnt* w2383_find(u32, u32) asm("_Z16ctarget_00170240jjjj");
 s32 w2383_file_size(u32) asm("_ZN2YS4FILE7GetSizeEPKc");
 void w2383_header_ctor(W2383CacheEnt*, u32, u32, u32) asm("_ZN2YS10CACHE_BUFF6HEADERC1EPKcij");
 void func_0031e328(void*, W2383CacheEnt*);
-W2383CacheEnt* func_0016fac8(u32);
+W2383CacheEnt* YS__CACHE_BUFF__heap_alloc(u32);
 void func_00170188(W2383CacheEnt*);
 
 // Finds the cache entry for (name, id); otherwise reuses a free entry (id >= 10000) or

@@ -11,10 +11,10 @@ void wtarget_002f0598(void* o, Q16* q) asm("_Z16wtarget_002f0598jjjj");
 void trap_stitch_effect_kill(u32* v) asm("_ZN2kn23trap_stitch_effect_killEP8BD_VALUE");
 
 void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32);
-void func_00113668(void*);
+void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
-void func_00102c48(u32, u32, void*, u32);
-void func_001384d0(void);
+void FIELD__CreateThread(u32, u32, void*, u32);
+void dk__Pause__pause_thread(void);
 void dk__Field2DD__read(void);
 void dk__Field2DD__readCommand(void);
 void func_001493b8(void*);
@@ -22,7 +22,7 @@ void func_00149428(void*);
 void func_00138c10(void*, u32);
 void dk__TIMER__init(void*);
 void dk__GET_MUNNY__initNumber(void*);
-u8 func_00167e00(void*);
+u8 pad_lock(void*);
 void func_00194108(void*, u32);
 u32 func_001a4550(u32, u32);
 u32 func_00190208(const u8*, u32);
@@ -45,7 +45,7 @@ void func_0028da70(void*, s32);
 u32 func_00287bc0(void);
 void func_00276c50(u32, u32);
 u8* func_00294000(u32);
-void func_0018a008(u32, void*, void*);
+void YS__ANMATR__each_trigger(u32, void*, void*);
 void func_002ef1b8(void);
 u32 func_0010c7e8(u32);
 void func_00117aa8(u32, u32);
@@ -108,9 +108,9 @@ void trap_obj_voice(u32* v);  // 0x00171810: definition moved into src/anon/unit
 
 // 00177638: moved to src/yasui/libys/party.cpp
 
-void func_0018e108(Q16* a, Q16* b);  // 0x0018e108: definition moved into src/anon/unit_0018d050.cpp
+void YS__ATTACK__SetHitmarkPos(Q16* a, Q16* b);  // 0x0018e108: definition moved into src/anon/unit_0018d050.cpp
 
-void func_0018f858(u32* p);  // 0x0018f858: definition moved into src/anon/unit_0018f140.cpp
+void YS__trap_attack_dup(u32* p);  // 0x0018f858: definition moved into src/anon/unit_0018f140.cpp
 
 u32 target_is_exist(const u8* t);  // 0x00190140: definition moved into src/anon/unit_001900d0.cpp
 

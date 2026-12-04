@@ -88,8 +88,8 @@ void func_0014b248(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u8*)((u32)a0 + (19)) = (u8)v;
 }
 
-void func_0014b258(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0014b258");
-void func_0014b258(u32 a0, u32 a1, u32 a2, u32 a3) {  // copy_halfwords_8_10
+void dk__RectParamBase__getXY(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__RectParamBase__getXY");
+void dk__RectParamBase__getXY(u32 a0, u32 a1, u32 a2, u32 a3) {  // copy_halfwords_8_10
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r14 = (u32)(*(u16*)((u32)r4 + (s32)(8)));
     *(u16*)((u32)r5 + (s32)(0)) = (u16)r14;

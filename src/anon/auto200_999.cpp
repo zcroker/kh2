@@ -6,7 +6,7 @@ u32 func_00149350(u32, u32, u32, u32);
 void func_0014b150(u32, u32, u32, u32, u32, u32, u32, u32);  // obj_init_fields_14b150
 u32 func_00135ff0(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_00177dc8(...);
-u32 func_00182f28(...);  // store_global_35ed04
+u32 YS__UNIT__SetPlayer(...);  // store_global_35ed04
 u32 func_00185ed8(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_001b3b70(u32, u32, u32, u32, u32, u32, u32, u32);
 void func_00192f78(void *);  // obj_init_float_const
@@ -133,7 +133,7 @@ u32 func_00170e18();  // 0x00170e18: definition moved into src/anon/unit_0016e8f
 
 void func_002edf68(u32 a0);  // 0x002edf68: definition moved into src/anon/unit_002ecdb0.cpp
 
-void func_0011c210(u32 a0);  // 0x0011c210: definition moved into src/anon/unit_0011c128.cpp
+void kn__IKAdjust__terminate(u32 a0);  // 0x0011c210: definition moved into src/anon/unit_0011c128.cpp
 
 void func_0010dee8(u32 a0, u32 *a1, u32 *a2);  // 0x0010dee8: definition moved into src/anon/unit_0010dee8.cpp
 
@@ -145,11 +145,11 @@ void func_0010a800(u8 *a0, u8 *a1, u8 *a2);  // 0010a800: moved to src/anon/unit
 
 void func_0010ef28(u32 a0, u32 a1);  // 0x0010ef28: definition moved into src/anon/unit_0010dee8.cpp
 
-u64 func_0011c230(u32 a0);  // 0x0011c230: definition moved into src/anon/unit_0011c128.cpp
+u64 kn__IKAdjust__is_terminator(u32 a0);  // 0x0011c230: definition moved into src/anon/unit_0011c128.cpp
 
-void func_0011ee18(u32 a0, u32 a1);  // 0x0011ee18: definition moved into src/anon/unit_0011c128.cpp
+void kn__Model__ctor(u32 a0, u32 a1);  // 0x0011ee18: definition moved into src/anon/unit_0011c128.cpp
 
-u32 func_0014c908();  // 0x0014c908: definition moved into src/anon/unit_0014c7f0.cpp
+u32 dk__Timer__init();  // 0x0014c908: definition moved into src/anon/unit_0014c7f0.cpp
 
 void dk_RectParamBase_setColor(u32, u32, u32, u32,
                                u32) asm("_ZN2dk13RectParamBase8setColorEhhhh");
@@ -163,7 +163,7 @@ void func_0014bb00(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0);  // 0x0014bb00: defi
 
 // 0018cae0: moved to src/yasui/libys/damage.cpp
 
-u32 func_0018f010(u32 a0);  // 0x0018f010: definition moved into src/anon/unit_0018d050.cpp
+u32 YS__ATTACK__is_guard(u32 a0);  // 0x0018f010: definition moved into src/anon/unit_0018d050.cpp
 
 // 00192f78: moved to src/yasui/libys/message.cpp
 
@@ -229,12 +229,12 @@ void func_001f0868(u32 a0, u32 a1);  // 0x001f0868: definition moved into src/an
 
 // 00190128: YS::TARGET::TARGET(), moved to src/yasui/libys/target.cpp
 
-void func_00194668(u32 a0);  // 0x00194668: definition moved into src/anon/unit_00193be8.cpp
+void YS__OBJ__detach_camera(u32 a0);  // 0x00194668: definition moved into src/anon/unit_00193be8.cpp
 
 u32 YS_OBJ_get_draw_color(u32) asm("_ZN2YS3OBJ14get_draw_colorEv");
 u32 YS_OBJ_get_draw_color(u32 a0);  // 0x001946f0: definition moved into src/anon/unit_00193be8.cpp
 
-u32 func_001949d0();  // 0x001949d0: definition moved into src/anon/unit_00194790.cpp
+u32 YS__AREAINFO__IsShowNavimap();  // 0x001949d0: definition moved into src/anon/unit_00194790.cpp
 
 void func_001963c8(u32 a0);  // 0x001963c8: definition moved into src/anon/unit_00195d00.cpp
 

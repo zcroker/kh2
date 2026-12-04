@@ -60,7 +60,7 @@ namespace n001b6b10 {
 // 0015d5d0: moved to src/anon/unit_0015d440.cpp
 
 // 0017e138
-void func_0017f488(void*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 // 0x001a2340: definition moved into src/anon/unit_0019fb70.cpp
 
 // 001b6b10
@@ -81,7 +81,7 @@ void func_001b6b10(u8* self, s32 id)
     func_001b6298(o, self, id, 0);
     if (id) {
         func_0016bd60(self, 0);
-        func_0017f488(self + 320, 52, 0.0f, 0.0f);
+        YS__MOTION__start_2(self + 320, 52, 0.0f, 0.0f);
         asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(self + 32) : "memory");
         YS__SACRIFICE__StartForm(id);
     } else {
@@ -300,7 +300,7 @@ void YS__ACTION_FLYJUMP__control(u32 a0, u32 a1) {
     u32 s1 = a0;
     u32 s0 = a1;
 
-    func_0017c690(s1);
+    YS__ACTION_JUMP__control(s1);
 
     f32 f1cmp = *(f32*)(s0 + 0xd0);
     f32 f0cmp = *(f32*)(s0 + 0xd4);
@@ -423,7 +423,7 @@ s32 func_001a8b68(s32) asm("func_001a8b68");
 u32 YS__SAVERAM_BATTLE__get_partram(void*, s32) asm("YS__SAVERAM_BATTLE__get_partram");
 u32 YS__PARTY__GetByPart(s32) asm("YS__PARTY__GetByPart");
 void YS__LEVELUP__Check(s32, u32, u32) asm("YS__LEVELUP__Check");
-void func_00188bb0(u32, s32) asm("func_00188bb0");
+void YS__PARTRAM__get_next_exp(u32, s32) asm("YS__PARTRAM__get_next_exp");
 /*TARGET 001b70d0*/
 // Adds munny (capped at 9,999,999) and refreshes the thirteen status panels.
 void YS__LEVELUP__AddExp(s32 add) asm("YS__LEVELUP__AddExp");
@@ -441,7 +441,7 @@ void YS__LEVELUP__AddExp(s32 add)
         u32 x = YS__SAVERAM_BATTLE__get_partram(D_0032e020, id);
         YS__LEVELUP__Check(id, x, YS__PARTY__GetByPart(id));
     }
-    func_00188bb0(YS__SAVERAM_BATTLE__get_partram(D_0032e020, 1), 1);
+    YS__PARTRAM__get_next_exp(YS__SAVERAM_BATTLE__get_partram(D_0032e020, 1), 1);
 }
 }  // namespace n001b70d0
 

@@ -134,7 +134,7 @@ namespace n00161548 {
 struct Res { u32 a, b; s32 v; };
 struct Holder { u8 pad[0x40]; void* tbl; };
 // scan_list_by_half
-Res* func_00168b38(void*, s32, s32) asm("func_00168b38");
+Res* bar_find_nth(void*, s32, s32) asm("bar_find_nth");
 /*TARGET 00161548*/
 // 0x0016ac38: definition moved into src/anon/unit_00169f98.cpp
 
@@ -150,7 +150,7 @@ s32 func_00161548(Holder* h, s32 n) asm("func_00161548");
 s32 func_00161548(Holder* h, s32 n) {
     Res* r;
     if (n < 0 || !h->tbl) return 0;
-    r = func_00168b38(h->tbl, 9, n);
+    r = bar_find_nth(h->tbl, 9, n);
     if (!r) return 0;
     return r->v;
 }
@@ -240,7 +240,7 @@ void func_00161668(u8* a0, f32 a1) {
 
 // 001616d8 (was src/anon/tiny.cpp)
 namespace n001616d8 {
-void func_0011b6a8(void*) asm("_Z13func_0011b6a8Pv");
+void fmatrix_set_identity(void*) asm("_Z20fmatrix_set_identityPv");
 /*TARGET 001616d8*/
 // 0015ef38: moved to src/harata/libdk/map.cpp
 // 0015f6e8: moved to src/harata/libdk/map_effect.cpp
@@ -249,7 +249,7 @@ void func_001616d8(BD_VALUE* bd) asm("_Z13func_001616d8P8BD_VALUE");
 // 0015ef38: moved to src/harata/libdk/map.cpp
 // 0015f6e8: moved to src/harata/libdk/map_effect.cpp
 // 0015f700: moved to src/harata/libdk/map_effect.cpp
-void func_001616d8(BD_VALUE* bd) { func_0011b6a8(bd); }
+void func_001616d8(BD_VALUE* bd) { fmatrix_set_identity(bd); }
 }  // namespace n001616d8
 
 // 001616f0 (was src/anon/batch_w62.cpp)
@@ -474,11 +474,11 @@ namespace n001619e8 {
 // 0015ceb8: moved to src/anon/unit_0015cdb0.cpp
 
 u32* func_00102c80(void) asm("func_00102c80");
-void func_00102688(u32, u32, u32) asm("func_00102688");
+void TASK_MANAGER__killTasks(u32, u32, u32) asm("TASK_MANAGER__killTasks");
 /*TARGET 001619e8*/
 void func_001619e8(void) asm("func_001619e8");
 void func_001619e8(void) {
-    func_00102688(func_00102c80()[1], 3, 3);
+    TASK_MANAGER__killTasks(func_00102c80()[1], 3, 3);
 }
 }  // namespace n001619e8
 
@@ -936,7 +936,7 @@ void func_001620a8(void)
 // 001623b0 (was src/anon/batch_w4.cpp)
 namespace n001623b0 {
 void* func_00102c80(void) asm("func_00102c80");
-void func_00102688(u32, u32, u32) asm("func_00102688");
+void TASK_MANAGER__killTasks(u32, u32, u32) asm("TASK_MANAGER__killTasks");
 /*TARGET 001623b0*/
 // 0x0015b780: definition moved into src/anon/unit_0015b100.cpp
 
@@ -948,7 +948,7 @@ void func_001623b0(void) asm("func_001623b0");
 // 0015cea0: moved to src/anon/unit_0015cdb0.cpp
 
 void func_001623b0(void) {
-    func_00102688(*(u32*)((u8*)func_00102c80() + 4), 5, 5);
+    TASK_MANAGER__killTasks(*(u32*)((u8*)func_00102c80() + 4), 5, 5);
 }
 }  // namespace n001623b0
 

@@ -51,21 +51,21 @@ struct O193038 {
     u8 pad13[2472 - 2244];
     f32 f2472;
 };
-void func_00193330(O193038*) asm("func_00193330");
+void YS__OBJ__calc_bounding_box(O193038*) asm("YS__OBJ__calc_bounding_box");
 f32 func_00194690(O193038*) asm("func_00194690");
 void func_0016a070(O193038*) asm("func_0016a070");
 s32 func_0019bad8(O193038*) asm("func_0019bad8");
 f32 func_00184a90(O193038*) asm("func_00184a90");
 s32 func_001bfda0(void*, Rgba193038*) asm("func_001bfda0");
-s32 func_001943e8(O193038*) asm("func_001943e8");
+s32 YS__OBJ__is_mirror(O193038*) asm("YS__OBJ__is_mirror");
 s32 func_0019c5d0(O193038*) asm("func_0019c5d0");
 s32 func_0019c650(O193038*) asm("func_0019c650");
 s32 func_001c0cd8(O193038*) asm("func_001c0cd8");
-void func_00143398(void*) asm("func_00143398");
-void func_00193038(O193038* o) asm("func_00193038");
-void func_00193038(O193038* o)
+void dk__Octree__insertDrawObject(void*) asm("dk__Octree__insertDrawObject");
+void YS__OBJ__draw(O193038* o) asm("YS__OBJ__draw");
+void YS__OBJ__draw(O193038* o)
 {
-    func_00193330(o);
+    YS__OBJ__calc_bounding_box(o);
     u8 work[112] __attribute__((aligned(16)));
     Rgba193038 c __attribute__((aligned(16)));
     if ((o->def->flags & 4) || (o->f1416 & 0x20000000)) {
@@ -96,13 +96,13 @@ void func_00193038(O193038* o)
         o->f1656 &= ~2;
     }
     o->f1700 = func_001bfda0((u8*)o + 2272, (Rgba193038*)o->outColor);
-    if (func_001943e8(o)) o->f1656 |= 8;
+    if (YS__OBJ__is_mirror(o)) o->f1656 |= 8;
     else o->f1656 &= ~8;
     if (func_0019c5d0(o)) o->f1896 &= ~4;
     else o->f1896 |= 4;
     if (func_0019c650(o)) o->f1896 &= ~8;
     else o->f1896 |= 8;
-    if (!func_001c0cd8(o)) func_00143398((u8*)o + 1648);
+    if (!func_001c0cd8(o)) dk__Octree__insertDrawObject((u8*)o + 1648);
 }
 }  // namespace n00193038
 
@@ -188,9 +188,9 @@ struct O193330 {
 };
 void YS__OBJCLSN__calc_bounding_box(void*, Box193330*) asm("YS__OBJCLSN__calc_bounding_box");
 s32 func_00180cd0(void*) asm("func_00180cd0");
-void func_00144be0(Box193330*, V193330*) asm("func_00144be0");
-void func_00193330(O193330* o) asm("func_00193330");
-void func_00193330(O193330* o)
+void dk__Aabbox__generateDrawVertex8(Box193330*, V193330*) asm("dk__Aabbox__generateDrawVertex8");
+void YS__OBJ__calc_bounding_box(O193330* o) asm("YS__OBJ__calc_bounding_box");
+void YS__OBJ__calc_bounding_box(O193330* o)
 {
     Box193330 box;
     V193330 t;
@@ -217,7 +217,7 @@ void func_00193330(O193330* o)
             box.maxy += r;
             box.maxz += r;
         }
-        func_00144be0(&box, corners);
+        dk__Aabbox__generateDrawVertex8(&box, corners);
         o->world.init(o->mtx * corners[0]);
         for (s32 i = 1; i < 8; i++) {
             t = o->mtx * corners[i];

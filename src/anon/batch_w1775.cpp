@@ -10,7 +10,7 @@ extern "C" {
 void YS__OBJ__is_exist(W1775Obj*);
 s32 func_0019c090(W1775Obj*);
 s32 YS__OBJ__can_control(W1775Obj*);
-u8 func_001791e8(W1775Obj*, void*);
+u8 YS__PLAYER__ability_airslide_sub(W1775Obj*, void*);
 
 static inline bool W1775_CtlBusy(W1775Obj* o) { return (o->ctl->flags & 2) || (o->flags160 & 0x40); }
 static inline bool W1775_Busy(W1775Obj* o) { bool r = false; if (func_0019c090(o) || W1775_CtlBusy(o)) r = true; return r; }

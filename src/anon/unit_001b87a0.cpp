@@ -504,7 +504,7 @@ void func_001b9230() {
     u32 v0 = func_00102c18(1, 20000, (u32)&D_001b92d0);
     *(u32*)(v0 + 0x30) = (u32)&D_001b92f8;
     v0 = func_001050c8();
-    v0 = func_001024b0(v0);
+    v0 = TASK_MANAGER__allocTask(v0);
 
     D_00351214 = v0;
     func_00102788(v0, 0, 5, (u32)&D_001b9670);
@@ -512,7 +512,7 @@ void func_001b9230() {
 
     v0 = func_00102c18(1, 0x00016378, (u32)&D_001b9880);
     *(u32*)(v0 + 0x30) = (u32)&D_001b99b0;
-    func_00188670();
+    YS__ACT__Init();
     return func_001b2f10();
 }
 }  // namespace n001b9230
@@ -520,12 +520,12 @@ void func_001b9230() {
 // 001b92d0 (was src/anon/batch_w8.cpp)
 namespace n001b92d0 {
 void func_001a3c88(void) asm("func_001a3c88");
-u8 func_001029e8(u32) asm("func_001029e8");
+u8 TASK_MANAGER__execAllTasks(u32) asm("TASK_MANAGER__execAllTasks");
 extern u32 D_00351214 asm("D_00351214");
 u32 func_001b92d0(void) asm("func_001b92d0");
 u32 func_001b92d0(void) {
     func_001a3c88();
-    return func_001029e8(D_00351214);
+    return TASK_MANAGER__execAllTasks(D_00351214);
 }
 }  // namespace n001b92d0
 
@@ -534,7 +534,7 @@ namespace n001b92f8 {
 typedef void (*VFn)(void*);
 void YS__OBJ__DetachAll(void) asm("YS__OBJ__DetachAll");
 void func_001b5400(void) asm("func_001b5400");
-void func_00102750(u32) asm("func_00102750");
+void TASK_MANAGER__destroy(u32) asm("TASK_MANAGER__destroy");
 extern u8* D_01d48da0 asm("D_01d48da0");
 extern u32 D_00351214 asm("D_00351214");
 static inline u8* b9next(u8* n) {
@@ -549,7 +549,7 @@ void func_001b92f8(void) {
     while ((n = b9next(n))) {
         if (!(*(u32*)(n + 264) & 0x80000)) (*(VFn*)(*(u8**)n + 40))(n);
     }
-    func_00102750(D_00351214);
+    TASK_MANAGER__destroy(D_00351214);
 }
 }  // namespace n001b92f8
 
@@ -606,7 +606,7 @@ s32 ctarget(void*) asm("_Z16YS__OBJ__is_stopjjjj");
 void func_001d7a88(void*) asm("func_001d7a88");
 void func_00194010(void*) asm("func_00194010");
 void YS__MOTION__add_time(void*, f32) asm("YS__MOTION__add_time");
-void func_0017f938(void*) asm("func_0017f938");
+void YS__MOTION__exec(void*) asm("YS__MOTION__exec");
 void YS__OBJ__move(void*) asm("YS__OBJ__move");
 void kn__ModelObj__playAnimation(u32, f32) asm("kn__ModelObj__playAnimation");
 void func_001b9420(u8* self) asm("func_001b9420");
@@ -632,13 +632,13 @@ void func_001b9420(u8* self) {
                 VV(16);
                 if (VC(64)) VV(20);
                 VV(24);
-                func_0017f938(self + 320);
+                YS__MOTION__exec(self + 320);
                 YS__OBJ__move(self);
             }
             func_00194010(self);
             if ((FLD(f32, 2092) == 0.0f && (FLD(u32, 2040) & 0x10)) || FLD(f32, 2256) == 0.0f) VV(32);
         } else {
-            if (!objIsDummy(self)) func_0017f938(self + 320);
+            if (!objIsDummy(self)) YS__MOTION__exec(self + 320);
         }
         if (!objIsLeave(self)) {
             if (!D_01d48db0.tail) {
@@ -680,9 +680,9 @@ s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void func_001b9420(u8*) asm("func_001b9420");
 void func_001b99d0(void) asm("func_001b99d0");
 s32 func_0019baa8(u8*) asm("func_0019baa8");
-void func_00193038(u8*) asm("func_00193038");
-void func_0017e720(void) asm("func_0017e720");
-Cam* func_00106a60(s32) asm("func_00106a60");
+void YS__OBJ__draw(u8*) asm("YS__OBJ__draw");
+void YS__FRIEND__AutoHeal(void) asm("YS__FRIEND__AutoHeal");
+Cam* kn__getCamera(s32) asm("kn__getCamera");
 static inline u8* Next(u8* n) { if (!n) return D_01d48da0; return *(u8**)(n + 2228); }
 void func_001b9670(void) asm("func_001b9670");
 void func_001b9670(void) {
@@ -714,14 +714,14 @@ void func_001b9670(void) {
     while ((p = Next(p))) {
         D_00351210 = (u32)p;
         if (!(*(u32*)(p + 2040) & 0x800)) continue;
-        if (!func_0019baa8(p) && *(u32*)(p + 1648)) func_00193038(p);
+        if (!func_0019baa8(p) && *(u32*)(p + 1648)) YS__OBJ__draw(p);
         *(u32*)(p + 2040) &= ~0x800;
         *(u32*)(p + 2040) &= ~0x100;
     }
     D_00351210 = 0;
-    func_0017e720();
+    YS__FRIEND__AutoHeal();
     M44 tmp; QW tmp2; (void)tmp; (void)tmp2;
-    M44* m = func_00106a60(1);
+    M44* m = kn__getCamera(1);
     D_003511d0 = *m;
 }
 }

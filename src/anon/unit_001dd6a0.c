@@ -18,7 +18,7 @@ typedef struct {
 typedef struct Alloc { AllocVt* vt; } Alloc;
 extern NodeList D_00352ae0;
 extern Alloc* D_01d5bb00;
-u8* func_00106a60(s32);
+u8* kn__getCamera(s32);
 f32* func_001dc5f0(Node*);
 Vec* func_001dc5f8(Node*);
 s32 func_001dc9d0(Node*);
@@ -43,7 +43,7 @@ void ryj__EFFECT__SortEffect(void)
     i = 0;
     nodes = (Node**)D_01d5bb00->vt->alloc(D_01d5bb00, D_00352ae8 * 4, 0);
     keys = (f32*)D_01d5bb00->vt->alloc(D_01d5bb00, D_00352ae8 * 4, 0);
-    view = (Vec*)(func_00106a60(0) + 16);
+    view = (Vec*)(kn__getCamera(0) + 16);
     for (; (n = nextNode(n)) != 0; i++) {
         s32 v;
         nodes[i] = n;

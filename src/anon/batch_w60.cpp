@@ -57,7 +57,7 @@ void func_0013f608(void*);
 s32 func_001466b0(void*);  // mat4_transform_vecs
 s32 func_00146cb0(void*, void*);
 void func_002bc358(s32, s32);
-void* func_00192cc0(void*, const char*, u32);
+void* YS__MESSAGE__Sprintf(void*, const char*, u32);
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, void*, u32, s32);
 void YS__MESSAGEDRAW__draw(void*, void*, void*, void*);
 s32 func_00162098(void);
@@ -66,21 +66,21 @@ void func_00144908(void*, void*);
 void* func_0016b0d0(void);
 f32* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
 void func_00167658(void*, s32);
-u64 func_00167cd0(void*);
-void func_001676b0(void*, u64);
+u64 pad_remap_port(void*);
+void pad_update_button_state(void*, u64);
 void func_001b2210(void*, void*, f32, f32);
-void func_0017f488(void*, s32, f32, f32);
-s32 func_00187920(void*);
+void YS__MOTION__start_2(void*, s32, f32, f32);
+s32 YS__BTLOBJ___OVR_is_star(void*);
 s32 func_00197e40(void);
 void* func_001a3a78(void);
 s32 ryj__PAX__start(void*, s32, s32, s32, s32, void*);  // scan_list_by_half
 s32 YS__OBJ__is_exist(void*);
 void func_0019d358(void*);
 s32 YS__BTLOBJ___turn_to_target_range(void*, void*, f32);
-s32 func_0018d940(void*, void*, s32, void*);
+s32 YS__ATTACK__is_strike(void*, void*, s32, void*);
 void* YS__ATTACK_CHECK__hit(void*, void*, void*);
-u8* func_0018da18(void*, void*, void*, void*);
-void func_001903d0(void*, void*);
+u8* YS__ATTACK__force_strike(void*, void*, void*, void*);
+void YS__TARGET__make_camera_collision(void*, void*);
 void YS__OBJENTRY__ReadRequest(s32, s32, s32);
 void YS__OBJ__get_target_pos(void*, void*);
 void func_0016f000(s32, void*, f32);
@@ -116,7 +116,7 @@ void func_002b5af0(void);
 void func_002bbf68(void*, s32);
 u8* func_00102788(u32, s32, u32, void (*)());
 void func_002c53c8();
-void func_0017c030(void*, void*, void*, u8);
+void YS__ACTION_IDLE__Jump(void*, void*, void*, u8);
 void YS__OBJ__prepare_jump(void*, void*);
 u32 func_0023a918(void*);
 s32 DIntr(void);
@@ -144,7 +144,7 @@ void func_0013f648(QWord* p);  // 0x0013f648: definition moved into src/anon/uni
 
 s32 func_00143fc8(void* a, void* b);  // 0x00143fc8: definition moved into src/anon/unit_00142c90.cpp
 
-void func_0014eda8(void);  // 0x0014eda8: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__POLYGONSE__destroy(void);  // 0x0014eda8: definition moved into src/anon/unit_0014ecb8.cpp
 
 void dk__LEVEL_UP_SUMMON__draw(u8* a, void* b, void* c, void* d);  // 0x00152688: definition moved into src/anon/unit_0014ecb8.cpp
 

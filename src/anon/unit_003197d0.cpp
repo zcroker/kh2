@@ -1448,8 +1448,8 @@ void func_0031ae18(void** p) {
 
 // 0031ae58 (was src/anon/batch_wcx.cpp)
 namespace n0031ae58 {
-s32 func_00168aa0(u32, s32) asm("func_00168aa0");
-u8* func_00168b38(u32, s32, s32) asm("func_00168b38");
+s32 bar_count_type(u32, s32) asm("bar_count_type");
+u8* bar_find_nth(u32, s32, s32) asm("bar_find_nth");
 /*TARGET 0031ae58*/
 // entry_array_find_nth
 void func_0031ae58(u32* p, u32 a) asm("func_0031ae58");
@@ -1457,12 +1457,12 @@ void func_0031ae58(u32* p, u32 a) asm("func_0031ae58");
 void func_0031ae58(u32* p, u32 a)
 {
     p[0] = a;
-    s32 n = func_00168aa0(a, 25);
+    s32 n = bar_count_type(a, 25);
     p[1] = n;
     for (s32 i = 0; i < (s32)p[1]; i++) {
         u32* e = p + i * 2;
-        e[3] = *(u32*)(func_00168b38(p[0], 25, i) + 8);  // entry_array_find_nth
-        if (func_00168b38(p[0], 24, 0)) e[2] = *(u32*)(func_00168b38(p[0], 24, i) + 8);  // entry_array_find_nth
+        e[3] = *(u32*)(bar_find_nth(p[0], 25, i) + 8);  // entry_array_find_nth
+        if (bar_find_nth(p[0], 24, 0)) e[2] = *(u32*)(bar_find_nth(p[0], 24, i) + 8);  // entry_array_find_nth
         else e[2] = 0;
     }
 }

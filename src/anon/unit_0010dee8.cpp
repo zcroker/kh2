@@ -106,7 +106,7 @@ struct W2043a_Obj {
 W2043a_Vq* YS__OBJ__get_pos(W2043a_Obj*) asm("YS__OBJ__get_pos");
 void func_00190128(void*) asm("func_00190128");
 s32 func_00190140(W2043a_Hdl*) asm("func_00190140");
-W2043a_Vq func_00190388(W2043a_Hdl*) asm("func_00190388");
+W2043a_Vq YS__TARGET__get_pos(W2043a_Hdl*) asm("YS__TARGET__get_pos");
 f32 YS__TARGET__get_dist(W2043a_Hdl*, W2043a_Vq*) asm("YS__TARGET__get_dist");
 void func_00190878(W2043a_Hdl*, u32, s32) asm("func_00190878");
 void func_0010b620(void*, W2043a_Vq*, W2043a_Vq*) asm("func_0010b620");
@@ -126,7 +126,7 @@ s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) {
     W2043a_Hdl b;
     func_00190128(&b);
     func_00190878(&b, D_00341708, 0);
-    W2043a_Vq c = func_00190388(&b);
+    W2043a_Vq c = YS__TARGET__get_pos(&b);
     func_0010b620(o->b80, &c, &a);
     }
     f32 d = func_00114370(o->b60);
@@ -141,7 +141,7 @@ s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) {
         s32 ok = 0;
         if (func_00190140(h)) ok = h->p != 0;
         if ((u8)ok && (h->p->f588 & 0x10)) {
-            W2043a_Vq c = func_00190388(h);
+            W2043a_Vq c = YS__TARGET__get_pos(h);
             func_0010b620(o->bb0, &c, &a);
             c = a;
             o->bf0 = o->bcc - YS__TARGET__get_dist(h, &c);
@@ -287,14 +287,14 @@ namespace n0010e6e0 {
 // 00109070: moved to src/anon/unit_001085a8.cpp
 
 // ---- 0x10e6e0: probe at three heights; returns the agreeing result ----
-s32 func_00184780(void*, s32, f32, f32, f32) asm("func_00184780");
+s32 YS__OBJ__check_step(void*, s32, f32, f32, f32) asm("YS__OBJ__check_step");
 /*TARGET 0010e6e0*/
 s32 func_0010e6e0(u8* p, s32 a, f32 x, f32 y, f32 z) asm("func_0010e6e0");
 s32 func_0010e6e0(u8* p, s32 a, f32 x, f32 y, f32 z) {
     if (*(s32*)(p + 2064) != 0) return 0;
-    s32 r0 = func_00184780(p, a, *(f32*)(p + 1456) + x, y * 0.1f, z);
-    if (r0 == func_00184780(p, a, *(f32*)(p + 1456) + x, y * 0.9f, z)) return r0;
-    return func_00184780(p, a, *(f32*)(p + 1456) + x, y * 0.5f, z);
+    s32 r0 = YS__OBJ__check_step(p, a, *(f32*)(p + 1456) + x, y * 0.1f, z);
+    if (r0 == YS__OBJ__check_step(p, a, *(f32*)(p + 1456) + x, y * 0.9f, z)) return r0;
+    return YS__OBJ__check_step(p, a, *(f32*)(p + 1456) + x, y * 0.5f, z);
 }
 }  // namespace n0010e6e0
 

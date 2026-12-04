@@ -18,7 +18,7 @@ W2365_Task* W2365_CreateTask(s32, s32, W2365_TaskFn) asm("_ZN5FIELD10CreateTaskE
 struct W2365_Obj;
 
 extern "C" {
-W2365_Res* func_00168b88(u32, s32, s32, s32);  // find_entry16_by_half_word
+W2365_Res* bar_find_named(u32, s32, s32, s32);  // find_entry16_by_half_word
 void func_001ce8b8(W2365_Obj*);
 void func_001cec08(TASK*);
 void func_001cec28(TASK*);
@@ -34,7 +34,7 @@ extern W2365_Obj* D_003521d0;
 // Arguments of an inline wrapper are evaluated left to right (the global first).
 static inline __attribute__((always_inline)) W2365_Res* W2365_Find(u32 h, s32 kind, s32 tag)
 {
-    return func_00168b88(h, kind, tag, 0);
+    return bar_find_named(h, kind, tag, 0);
 }
 
 extern "C" {

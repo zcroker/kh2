@@ -42,7 +42,7 @@ void func_0017eb98(void*);
 void func_001ddd88(void*);
 
 // Destructor body: reset vtable, release owned objects and members.
-void func_0016a420(u8* p);  // 0x0016a420: definition moved into src/anon/unit_00169f98.cpp
+void YS__OBJ__dtor(u8* p);  // 0x0016a420: definition moved into src/anon/unit_00169f98.cpp
 
 struct Entry600 {
     u8 pad[452];
@@ -92,7 +92,7 @@ struct Info32 {
     u32 pad[4];
     Info32() { f12 = 0; }
 };
-void* func_0016bc20(void*, void*, s32);
+void* YS__OBJ__search_collision(void*, void*, s32);
 void YS__COLLISION__set(Info32*, void*, void*);
 void* YS__OBJ__Each(void*);
 s32 func_0016bff0(void*);
@@ -102,14 +102,14 @@ void* func_0018bc60(void* a, void* b);  // 0x0018bc60: definition moved into src
 
 void func_0018a958(void*, s32, f32, f32);
 s32 YS__OBJ__is_exist(void*);
-void* func_0016bc20b(void*, s32, void*) asm("func_0016bc20");
+void* func_0016bc20b(void*, s32, void*) asm("YS__OBJ__search_collision");
 void func_0018a818b(void*, void*, void*) asm("YS__COLLISION__set");
 void YS__TARGET__make_collision(void*, void*);
 
-void func_001903d0(void** p, u8* out);  // 0x001903d0: definition moved into src/anon/unit_001900d0.cpp
+void YS__TARGET__make_camera_collision(void** p, u8* out);  // 0x001903d0: definition moved into src/anon/unit_001900d0.cpp
 
 struct VTest { virtual void f0(); virtual void f4(); virtual s32 test(QWord*); u8 pad[92]; VTest* next; };
-u8* func_00186078(u8*);
+u8* YS__BTLOBJ__Each(u8*);
 QWord* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 void func_001991a8(s32, u32);
 
@@ -124,13 +124,13 @@ bool YS__RC_SEARCHER__CheckAutoCommand(void* a, u8* b, void* c);  // 0x0019ea10:
 extern f32 D_00349e10;
 f32 YS__ACTION_JUMP__calc_movement_y(void*, void*);
 Vec4 kn__MotionPrototype0__calcLimitValue(f32, f32);
-s32 func_00180618(void*);
+s32 YS__MOTION__is_in_loop(void*);
 
 Vec4 func_001a0a48(void* a, u8* o);  // 0x001a0a48: definition moved into src/anon/unit_0019fb70.cpp
 
 struct Rgba8 { s8 r, g, b, a; };
 extern Rgba8 D_0036da98;
-void* func_00168b88(void*, s32, u32, s32);  // find_entry16_by_half_word
+void* bar_find_named(void*, s32, u32, s32);  // find_entry16_by_half_word
 void YS__PLAYER_COMMAND__set_special_command(void*, void*, void*, void*, s32);
 static inline u32 packRgba(const Rgba8& c) { return c.r | (c.g << 8) | (c.b << 16) | (c.a << 24); }
 struct R8 { u8 pad[8]; void* p; };
@@ -151,7 +151,7 @@ void YS__MASSEFFECT__MANAGER__MANAGER(void*, void*, void*, void*, void*);
 void func_001c23a8(u8* p, void* a1, void* a2, void* a3, void* t0, void* t1, void* t2);
 
 s32 YS__BTLOBJ__is_damage_motion(u8*);
-s32 func_00186d18(u8*);  // check_size140to150
+s32 YS__BTLOBJ__is_reflect_motion(u8*);  // check_size140to150
 s32 YS__PRIZEEFFECT__can_get(void*, void*, f32, f32);  // copy_quad_if_flag
 void YS__PRIZEEFFECT__get(void*, void*, s32);
 void func_001d86a0(s32, s32);
@@ -337,7 +337,7 @@ s32 func_002d89b0(u8* p, u8* a);  // 0x002d89b0: definition moved into src/anon/
 extern void* D_00361f60;
 void* func_002d9210(void*);
 s32 func_001c0cd8(void*);
-u8* func_0016bc20c(void*, s32, s32) asm("func_0016bc20");
+u8* func_0016bc20c(void*, s32, s32) asm("YS__OBJ__search_collision");
 Vec4* func_0016c028b(void*) asm("YS__OBJ__get_pos");
 
 // Is p within the target's radius?

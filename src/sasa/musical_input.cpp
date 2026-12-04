@@ -100,7 +100,7 @@ void func_00105110(void*);
 void func_001024a8(void*);
 W1636Pad* func_00167f18(s32);
 void func_00224950(s32);
-void func_001391a8(void*, ...);
+void dk__Sprite3D__setPos(void*, ...);
 void c_create(void*, s32, s32) asm("_ZN2dk5Obj2D6createEii");
 void c_setRot(void*, f32) asm("_ZN2dk7Ft4Base6setRotEf");
 void c_setCenterXY(void*, s32, s32) asm("_ZN2dk7Ft4Base11setCenterXYEii");
@@ -112,9 +112,9 @@ void c_rcGsTest(void*, u64) asm("_ZN2dk8RectBase9setGsTestEy");
 void func_0023a9c0(void*, s32*, s32*);
 void func_00138c50(void*, s32*, s32*);
 void func_0014b1e0(void*, s16, s16);
-void func_0014b258(void*, u16*, u16*);
+void dk__RectParamBase__getXY(void*, u16*, u16*);
 void func_0013eeb8(void*);
-void func_0014b698(void*);
+void dk__Rect__drawPacket(void*);
 void func_00322790(void*);
 f32 func_0017ce10(f32);
 void func_001396b0(void*);
@@ -202,7 +202,7 @@ void sa__MUSICAL_COMBO__printTask(W1636Task* t)
             if (now <= end) spr->vt->setOn(spr);
             else spr->vt->setOff(spr);
         }
-        ((void (*)(W1636Sprite*, W1636Vec))func_001391a8)(spr, pos);
+        ((void (*)(W1636Sprite*, W1636Vec))dk__Sprite3D__setPos)(spr, pos);
         *ptime += D_00349e10;
         return;
     }
@@ -241,16 +241,16 @@ void func_0022a200(u8* g) {
         func_0014b1e0(g + 32, X, Y);
         if (*(s32*)(g + 836) == 1) {
             u16 rx, ry;
-            func_0014b258(g + 320, &rx, &ry);
+            dk__RectParamBase__getXY(g + 320, &rx, &ry);
             func_0014b1e0(g + 320, rx + X, ry + Y);
-            func_0014b258(g + 576, &rx, &ry);
+            dk__RectParamBase__getXY(g + 576, &rx, &ry);
             func_0014b1e0(g + 576, rx + X, ry + Y);
         }
     }
     func_0013eeb8(g + 32);
     if (*(s32*)(g + 836) == 1) {
-        func_0014b698(g + 320);
-        func_0014b698(g + 576);
+        dk__Rect__drawPacket(g + 320);
+        dk__Rect__drawPacket(g + 576);
     }
 }
 
@@ -545,7 +545,7 @@ u32 sa__MUSICAL_INPUT__ExcellentPrint(void* v) {
     u32 r = func_0022b688(142);
     Q16 t;
     QCOPY(&t, v);
-    func_001391a8((void*)r, &t);
+    dk__Sprite3D__setPos((void*)r, &t);
     func_002251c8(12101);
     return r;
 }
@@ -554,7 +554,7 @@ u32 sa__MUSICAL_INPUT__GoodPrint(void* q) {
     u32 v = func_0022b688(141);
     Q16 t;
     QCOPY(&t, q);
-    func_001391a8((void*)v, &t);
+    dk__Sprite3D__setPos((void*)v, &t);
     func_002251c8(12102);
     return v;
 }
@@ -563,7 +563,7 @@ void* sa__MUSICAL_INPUT__BadPrint(void* p) {
     u8 tmp[16] __attribute__((aligned(16)));
     void* v = (void*)func_0022b688(140);
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(tmp), "r"(p) : "$8", "memory");
-    func_001391a8(v, tmp);
+    dk__Sprite3D__setPos(v, tmp);
     func_002251c8(12103);
     return v;
 }
@@ -736,7 +736,7 @@ void func_0022b108(W1636Task* t)
         spr->vt->setGreat(spr, r - 3);
         spr->vt->setPos(spr, 0);
         if (!before) spr->vt->setPos(spr, now - start);
-        ((void (*)(W1636Sprite*, W1636Vec))func_001391a8)(spr, pos);
+        ((void (*)(W1636Sprite*, W1636Vec))dk__Sprite3D__setPos)(spr, pos);
         *ptime += D_00349e10;
         return;
     }

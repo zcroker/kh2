@@ -42,8 +42,8 @@ struct MHdr { u8 pad[64]; s32 keyOff; s32 timeOff; s32 valOff; s32 tanOff; };
 struct MObj { u32 x; MHdr* h; };
 struct MCh { u16 idx; u16 ch:4; u16 pre:2; u16 post:2; u16 cnt:8; u16 start; };
 extern "C" {
-void func_001285f8(MObj*, f32, s32*, s32*);
+void kn__MotionPrototype0__getTimeIndex(MObj*, f32, s32*, s32*);
 f32 func_001286d0(f32 t, f32 t0, f32 p0, f32 m0, f32 t1, f32 p1, f32 m1);
 /* Evaluate one animation curve channel at time t (lo/hi: bracketing time-table indices). */
-f32 func_00128750(MObj* o, MCh* k, s32 lo, s32 hi, f32 t);  // 0x00128750: definition moved into src/anon/unit_00128480.cpp
+f32 kn__MotionPrototype0__calcFcurveValue(MObj* o, MCh* k, s32 lo, s32 hi, f32 t);  // 0x00128750: definition moved into src/anon/unit_00128480.cpp
 }

@@ -110,7 +110,7 @@ void func_00169210(void);
 void func_00108068(void);
 void func_00149cb8(void);
 void func_00226a78(void);
-void func_00136fa8(void);
+void dk__BGM__areaStart(void);
 void func_0013f0d0(void);
 void func_001bb438(void);
 void func_0019ef70(Jumper*);
@@ -123,34 +123,34 @@ s32 func_001a84f0(void);
 s32 func_001a8510(Jumper*);
 void func_001382b8(s32);
 void func_00102448(TASK*, s32);  // Tz::TaskYield
-void func_00102688(u32, s32, s32);
+void TASK_MANAGER__killTasks(u32, s32, s32);
 void func_001de910(void);
 void func_00182d80(void);
 s32 func_002283b0(void);
 void SOUND__areaInit(s32);
 void func_00149ca0(void);
-void func_001366b8(TASK*);
-void func_00136fd0(void);
+void dk__BGSE__areaRead(TASK*);
+void dk__BGM__areaInit(void);
 void func_00169148(TASK*);
-void func_0013a8f8(void);
+void dk__Monochrome__init(void);
 void func_00149c08(void);
 s32 func_0013a9f8(void);
 void func_001de7b0(s32);
 void func_00169178(void);
 void func_00170888(TASK*);
-void func_00136878(void);
-void func_00136d40(TASK*);
-s32 func_0013ef80(void);
+void dk__BGSE__playBackGroundSe(void);
+void dk__BGM__areaRead(TASK*);
+s32 dk__JumpEffect__outIsExist(void);
 void func_00102c18(s32, s32, void (*)(TASK*));
 void func_001024a8(TASK*);
 void TASK_MANAGER__create_thread(u32, s32, s32, void (*)(TASK*), s32);
-void func_00167ea8(void);
+void pad_lock_all(void);
 void func_00169308(void);
 void kn__GSEnv__GSEnv(void);
 void func_00149db8(void);
 void func_00169350(void);
 void func_00149ec0(AREA*);
-void func_0013a958(AREA*);
+void dk__Monochrome__exit(AREA*);
 void func_00181ba0(void);
 void func_0013f050(u32);
 s32 func_00103b38(void);
@@ -166,8 +166,8 @@ s32 func_001d50b8(AREA*, Jumper*);
 s32 func_001d5a58(AREA*, Jumper*);
 void* func_00106178(void*, u32);
 u8* func_00170b30(u32);
-void func_001091c8(void*, s32, u32);
-void func_00109280(void*);
+void draw_buffers_alloc(void*, s32, u32);
+void draw_buffers_free(void*);
 void func_00170c00(void*);
 void func_00170320(s32);
 
@@ -175,7 +175,7 @@ void func_00104cc0(TASK* task);
 void func_00104da0(AREA* a);
 void func_00104e18(void);
 void func_001050b8(void);
-void func_001052a8(AREA* a);
+void AREA__setCurrent(AREA* a);
 s32 func_00105310(AREA* a, Jumper* j);
 void AREA__CreateAllocator(u32 size, u32 a1);
 }
@@ -198,7 +198,7 @@ void AREA::start() {
     func_00108068();
     func_00149cb8();
     func_00226a78();
-    func_00136fa8();
+    dk__BGM__areaStart();
     func_0013f0d0();
     func_001bb438();
 }
@@ -206,7 +206,7 @@ void AREA::start() {
 extern "C" {
 
 // The area thread: loads each area the map jumps ask for, then starts the field.
-void func_00104a48(TASK* task) {
+void AREA__mainThread(TASK* task) {
     Jumper j;
 
     j.f32 = 0;
@@ -229,28 +229,28 @@ void func_00104a48(TASK* task) {
         func_0019f070(&j, 0);
         func_00102448(task, 0);
         D_003a7b00 = 0;
-        func_00102688(D_0032b968[1], 8, 8);
+        TASK_MANAGER__killTasks(D_0032b968[1], 8, 8);
         func_001de910();
         AREA::DestroyAllocator();
         func_0016fa98(6, 0xc0000);
         func_00182d80();
-        func_001052a8(&D_003a7b08);
+        AREA__setCurrent(&D_003a7b08);
     }
     AREA__CreateAllocator(D_0034ecd0 + D_0034ecd4, D_0034ecd4);
     func_0016fa98(6, 0xc0000);
     SOUND__areaInit(func_002283b0());
     func_00149ca0();
-    func_001366b8(task);
-    func_00136fd0();
+    dk__BGSE__areaRead(task);
+    dk__BGM__areaInit();
     func_00169148(task);
-    func_0013a8f8();
+    dk__Monochrome__init();
     func_00149c08();
     func_001de7b0(func_0013a9f8());
     func_00169178();
     func_00170888(task);
-    func_00136878();
-    func_00136d40(task);
-    while (!func_0013ef80()) {
+    dk__BGSE__playBackGroundSe();
+    dk__BGM__areaRead(task);
+    while (!dk__JumpEffect__outIsExist()) {
         func_00102448(task, 0);
     }
     func_00102c18(0, 1000, func_00104cc0);
@@ -262,7 +262,7 @@ void func_00104cc0(TASK* task) {
 }
 
 // Copies the entries of s that are set (not 0xffff).
-void func_00104cf0(u16* d, u16* s) {
+void area_ids_merge(u16* d, u16* s) {
     if (s[0] != 0xffff) d[0] = s[0];
     if (s[1] != 0xffff) d[1] = s[1];
     if (s[2] != 0xffff) d[2] = s[2];
@@ -271,7 +271,7 @@ void func_00104cf0(u16* d, u16* s) {
 struct Cell104d30 { u8 pad[16]; u16 x, y, z; };
 
 // d = s, with the layout/event/battle set from the save data's table where s leaves them unset.
-void func_00104d30(AREA* d, AREA* s) {
+void AREA__set(AREA* d, AREA* s) {
     d->world = s->world;
     d->entrance = s->entrance;
     d->area = s->area;
@@ -280,13 +280,13 @@ void func_00104d30(AREA* d, AREA* s) {
     d->id.layout = x;
     d->id.event = y;
     d->id.btl = z;
-    func_00104cf0(&d->id.layout, &s->id.layout);
+    area_ids_merge(&d->id.layout, &s->id.layout);
 }
 
 void func_00104da0(AREA* a) {
     D_003a7b00 = 0;
-    func_001052a8(a);
-    TASK_MANAGER__create_thread(D_0032b96c, 1, 5000, func_00104a48, 0x2000);
+    AREA__setCurrent(a);
+    TASK_MANAGER__create_thread(D_0032b96c, 1, 5000, AREA__mainThread, 0x2000);
 }
 
 void func_00104de0(u32 world, u32 area, u32 entrance) {
@@ -306,15 +306,15 @@ void func_00104de0(u32 world, u32 area, u32 entrance) {
 
 void func_00104e18(void) {
     D_0032bad8 = 0;
-    func_00167ea8();
+    pad_lock_all();
     func_00169308();
     kn__GSEnv__GSEnv();
     func_00149db8();
-    func_00102688(D_0032b96c, 1, 1);
+    TASK_MANAGER__killTasks(D_0032b96c, 1, 1);
     func_00169350();
     func_00149ec0(&D_0032baf0);
     func_001de910();
-    func_0013a958(&D_0032baf0);
+    dk__Monochrome__exit(&D_0032baf0);
     func_00181ba0();
     AREA::DestroyAllocator();
 }
@@ -352,7 +352,7 @@ void AREA__MapJump(const AREA* pos, u32 id, u32 mode, u8 flag, u32 snd) {
         if (snd) YS__RECOV__Exec(snd);
         return;
     }
-    func_00167ea8();
+    pad_lock_all();
     MAPJUMP_TASK* t = func_00102788(D_0032b96c, 0, 0x493e0, AREA::MapJumpTask);
     D_0032bb20 = t;
     t->counter = mode;
@@ -400,7 +400,7 @@ bool AREA::is_same_area(const AREA* a) const {
 
 extern "C" {
 
-char* func_001051b8(AREA* p) {
+char* AREA__getDebugString(AREA* p) {
     static char s_str[64];
     func_002fee78(s_str, "%s(%d) ", p->get_area_name(0), p->entrance);
     if (p->id.layout < 25 && p->id.event < 25 && p->id.btl < 25) {
@@ -411,8 +411,8 @@ char* func_001051b8(AREA* p) {
     return s_str;
 }
 
-void func_001052a8(AREA* a) {
-    func_00104d30(&D_0032bae0, a);
+void AREA__setCurrent(AREA* a) {
+    AREA__set(&D_0032bae0, a);
     D_0032bb30[12] = D_0032bae0.world;
     D_0032bb30[13] = D_0032bae0.area;
     D_0032bb30[14] = D_0032bae0.entrance;
@@ -435,13 +435,13 @@ s32 func_00105310(AREA* a, Jumper* j) {
 void AREA__CreateAllocator(u32 size, u32 a1) {
     void* h = func_00106178(func_00170b30(size), size);
     D_0032bb1c = (Allocator*)h;
-    func_001091c8(h, 256, a1);
+    draw_buffers_alloc(h, 256, a1);
 }
 
 }
 
 void AREA::DestroyAllocator() {
-    func_00109280(D_0032bb1c);
+    draw_buffers_free(D_0032bb1c);
     func_00170c00(D_0032bb1c);
     func_00170320(0);
     D_0032bb1c = 0;

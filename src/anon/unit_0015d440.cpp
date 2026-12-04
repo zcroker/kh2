@@ -36,7 +36,7 @@ void func_0023acd8(void*);
 void YI__SEQUENCE__Draw(void*);
 void func_00102448(u32, s32);  // Tz::TaskYield
 void func_0014e098(s32);
-void func_0013efe8(void);
+void dk__JumpEffect__outInit(void);
 void* c8006_getFieldMode(void) asm("_Z12getFieldModev");
 void* c8006_create_task(void*, int, int, void*) asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
 void TASK_MANAGER__create_thread(s32, s32, s32, void (*)(), s32);
@@ -49,7 +49,7 @@ void func_0014aa80(s32, s32, s32);
 void YI__IMAGE__Init(void*, s32);
 /* Declared as returning s32: this gives the original a2, a0, a1 argument move order. */
 s32 YI__SEQUENCE__Init(void*, s32, void*);
-s32 func_0013ef80(u32);  // get_global_byte_358700
+s32 dk__JumpEffect__outIsExist(u32);  // get_global_byte_358700
 void func_001024a8(u32);
 void func_0013f048(void);
 
@@ -59,7 +59,7 @@ s32 dk__KeyHoleJumpEffect__jumpEffectOut_task();
 void func_0015d4e8(u32 task);
 
 void dk__KeyHoleJumpEffect__out(void) {
-    func_0013efe8();
+    dk__JumpEffect__outInit();
     TASK_MANAGER__create_thread(*(s32*)((u8*)c8006_getFieldMode() + 4), 0, 0x1d4c0, (void (*)())func_0015d4e8, 0x1000);
     YI__IMAGE__Init(&D_0034af40, c8006_getImd(2));
     YI__SEQUENCE__Init(&D_0034b0e0, c8006_getSqd(2), &D_0034af40);
@@ -67,7 +67,7 @@ void dk__KeyHoleJumpEffect__out(void) {
 }
 
 void dk__KeyHoleJumpEffect__jumpEffectIn_task(u32 a0) {
-    if (!func_0013ef80(a0)) { func_001024a8(a0); func_0013f048(); }
+    if (!dk__JumpEffect__outIsExist(a0)) { func_001024a8(a0); func_0013f048(); }
     func_00236788(&D_0034af40);
     if (!(u8)func_00239d30(&D_0034b0e0, D_0034b0e0.loop) && !func_00239d10(&D_0034b0e0)
         && !*(s32*)(func_0014aba8() + 252)) { func_001024a8(a0); func_0013f048(); }

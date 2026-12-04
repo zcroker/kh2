@@ -33,8 +33,8 @@ extern s8 D_0036c618[8] asm("D_0036c618");
 extern s8 D_0036c620[8] asm("D_0036c620");
 extern s8 D_0036c628[8] asm("D_0036c628");
 void* YS__DATABUFF__ReadBar(void*) asm("YS__DATABUFF__ReadBar");
-Res* func_00168b38(void*, s32, s32) asm("func_00168b38");  // entry_array_find_nth
-Res* func_00168b88(void*, s32, s32, s32) asm("func_00168b88");  // find_entry16_by_half_word
+Res* bar_find_nth(void*, s32, s32) asm("bar_find_nth");  // entry_array_find_nth
+Res* bar_find_named(void*, s32, s32, s32) asm("bar_find_named");  // find_entry16_by_half_word
 void func_00196608(u32) asm("func_00196608");
 void func_001b87a0(u32) asm("func_001b87a0");
 void func_001c3660(u32) asm("func_001c3660");
@@ -51,17 +51,17 @@ void YS__PROGRESS__Read(void)
     void* h = YS__DATABUFF__ReadBar(D_0034ec68);
     s32 i;
     for (i = 0; i < 19; i++) {
-        Res* r = func_00168b38(h, 2, i);  // entry_array_find_nth
+        Res* r = bar_find_nth(h, 2, i);  // entry_array_find_nth
         if (!r) D_0034ec70[i] = 0;
         else D_0034ec70[i] = r->data;
     }
-    func_00196608(func_00168b88(h, 2, TAG(D_0036c600), 0)->data);
-    func_001b87a0(func_00168b88(h, 2, TAG(D_0036c608), 0)->data);
-    func_001c3660(func_00168b88(h, 2, TAG(D_0036c610), 0)->data);
-    func_001c3f48(func_00168b88(h, 2, TAG(D_0036c618), 0)->data);
-    func_001c8e80(func_00168b38(h, 44, 0)->data);
-    func_001d58e0(func_00168b88(h, 2, TAG(D_0036c620), 0)->data);
-    func_002c22a8(func_00168b88(h, 2, TAG(D_0036c628), 0)->data);
+    func_00196608(bar_find_named(h, 2, TAG(D_0036c600), 0)->data);
+    func_001b87a0(bar_find_named(h, 2, TAG(D_0036c608), 0)->data);
+    func_001c3660(bar_find_named(h, 2, TAG(D_0036c610), 0)->data);
+    func_001c3f48(bar_find_named(h, 2, TAG(D_0036c618), 0)->data);
+    func_001c8e80(bar_find_nth(h, 44, 0)->data);
+    func_001d58e0(bar_find_named(h, 2, TAG(D_0036c620), 0)->data);
+    func_002c22a8(bar_find_named(h, 2, TAG(D_0036c628), 0)->data);
 }
 }  // namespace g0
 
@@ -78,7 +78,7 @@ union W3721FlagTbl {
     u16 off[1];
     u32 w;
 };
-// 6-byte per-world entry handed to func_00104cf0 by opcode 1.
+// 6-byte per-world entry handed to area_ids_merge by opcode 1.
 struct W3721WorldEnt {
     u16 v[3];
 };
@@ -91,7 +91,7 @@ s32 W3721_CheckFlag(s32) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 void W3721_SetFlag(s32) asm("_ZN2YS8PROGRESS7SetFlagEi");
 void W3721_MenuFlagReset(s32) asm("_ZN2YS8MENUFLAG5ResetEi");
 void W3721_ColosseumCheck(void) asm("_ZN2YS12HE_COLOSSEUM5CheckEv");
-void func_00104cf0(W3721WorldEnt*, u16*) asm("func_00104cf0");
+void area_ids_merge(W3721WorldEnt*, u16*) asm("area_ids_merge");
 void func_00196670(u32, u32, u32) asm("func_00196670");
 void func_00196698(u32) asm("func_00196698");
 void func_001966b0(u32) asm("func_001966b0");
@@ -100,7 +100,7 @@ void func_001a9140(s32, u32) asm("func_001a9140");
 void func_001814b8(u32) asm("func_001814b8");
 void func_001a6c90(u32) asm("func_001a6c90");
 u8* func_001b6d70(s32) asm("func_001b6d70");
-void func_001815d0(s32) asm("func_001815d0");
+void YS__PROGRESS__CheckPooh(s32) asm("YS__PROGRESS__CheckPooh");
 void YS__PROGRESS__CheckLM(void) asm("YS__PROGRESS__CheckLM");
 void func_001817f0(s32) asm("func_001817f0");
 void func_00181778(void) asm("func_00181778");
@@ -125,7 +125,7 @@ void W3721_SetFlag(s32 flag) {
         switch (c->op) {
         case 1:
             for (i = 0; i < (c->n >> 2); i++)
-                func_00104cf0(&D_0032bb40[world][a[i * 4]], &a[i * 4 + 1]);
+                area_ids_merge(&D_0032bb40[world][a[i * 4]], &a[i * 4 + 1]);
             break;
         case 2:
             func_00196670(a[0], a[1], a[2]);
@@ -164,7 +164,7 @@ void W3721_SetFlag(s32 flag) {
         }
         c = (W3721FlagCmd*)&c->arg[c->n];
     }
-    func_001815d0(flag);
+    YS__PROGRESS__CheckPooh(flag);
     YS__PROGRESS__CheckLM();
     func_001817f0(flag);
     func_00181778();
@@ -252,8 +252,8 @@ void func_001a3458(s32, s32) asm("func_001a3458");
 s32 func_001a3570(s32) asm("func_001a3570");
 void YS__PROGRESS__CheckAndSet(s32, s32) asm("YS__PROGRESS__CheckAndSet");
 
-void func_001815d0(s32 id) asm("func_001815d0");
-void func_001815d0(s32 id) {
+void YS__PROGRESS__CheckPooh(s32 id) asm("YS__PROGRESS__CheckPooh");
+void YS__PROGRESS__CheckPooh(s32 id) {
     switch (id) {
     case 9225: case 9233: case 9241: case 9249: case 9256:
         func_001a3458(32, 100);
@@ -349,8 +349,8 @@ void func_001817f0(s32 id) {
 namespace g10 {
 u32 func_00181500(...) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 
-u32 func_00181858(void) asm("func_00181858");
-u32 func_00181858(void) {
+u32 YS__PROGRESS__CanRc(void) asm("YS__PROGRESS__CanRc");
+u32 YS__PROGRESS__CanRc(void) {
     s32 s0 = (u32)0u;
     if (func_00181500(2071u) == 0u) goto L1;
     if (func_00181500(2076u) == 0u) goto L0;

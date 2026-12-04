@@ -85,10 +85,10 @@ struct Link64 {
     u8 pad[56];
 };
 // rebuild the link fields of a 64-byte record table
-void func_0011ed90(Link64* p, s32 n);  // 0x0011ed90: definition moved into src/anon/unit_0011c128.cpp
+void kn__ModelHRC__setHierarchy(Link64* p, s32 n);  // 0x0011ed90: definition moved into src/anon/unit_0011c128.cpp
 
 typedef s32 (*VFn124)(void*, s32, s32, s32, s32, s32, u8, s32);
-void* func_00124748(void*, s32);  // list_nth_node_rel
+void* kn__ModelMulti__getModel(void*, s32);  // list_nth_node_rel
 s32 kn__ModelMulti__drawSilhouette(void* a0, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1, u8 t2, s32 t3);  // 0x00124618: definition moved into src/anon/unit_00123990.cpp
 
 struct Snd132 {
@@ -109,14 +109,14 @@ u32 func_00106520(u32, u32);
 void func_00132720(Obj132* p, Snd132* s);  // 0x00132720: definition moved into src/anon/unit_00131418.cpp
 
 s32 dk__Octree__intersectLineCamera(Q16Pair*, Q16*, void*, s32*);
-void func_00140480(Q16* p);  // 0x00140480: definition moved into src/anon/unit_0013fca8.cpp
+void dk__ObjCamera__calcAtTarget(Q16* p);  // 0x00140480: definition moved into src/anon/unit_0013fca8.cpp
 
 void func_001391c8(void*, s32, s32);
 s32 func_0014fbf8(void*);
 extern S16c D_0034a458[][3];
-void func_0014fc40(u8* p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1);  // 0x0014fc40: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__INFO_BASE__create(u8* p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1);  // 0x0014fc40: definition moved into src/anon/unit_0014ecb8.cpp
 
-void func_00159ce0(void*, Q16*);
+void dk__TargetCamera__getTargetPos(void*, Q16*);
 // out = from + (to - from) * t
 // 00159d30: moved to src/harata/libdk/targetcamera.cpp
 
@@ -253,7 +253,7 @@ static inline s32 bit_test(u32* b, u32 i) {
 s32 func_002aacd8(s32 n);  // 0x002aacd8: definition moved into src/anon/unit_002a99c8.cpp
 
 void func_002cf2b0(void*, s32);
-void func_0017f488(void*, s32, f32, f32);
+void YS__MOTION__start_2(void*, s32, f32, f32);
 struct Flags108 {
     u32 b0 : 1;
     u32 b1 : 1;

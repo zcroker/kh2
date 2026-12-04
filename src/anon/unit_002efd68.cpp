@@ -46,14 +46,14 @@ s32 func_002eff58(W1634MotObj*);
 void YS__OBJ__get_dir(W1634Vec*, W1634MotObj*);
 f32 func_002f8aa0(f32);
 f32 func_002efe18(O2efe18*, s32, f32);
-void func_0017f488(void*, s32, f32, f32);
+void YS__MOTION__start_2(void*, s32, f32, f32);
 f32 YS__MOTION__get_length(M2efe18*, s32);
-f32 func_00180770(M2efe18*, s32);
+f32 YS__MOTION__get_loop_top(M2efe18*, s32);
 f32 func_002f8b00(f32, f32);
 void func_0016bd60(void*, s32);
 void YS__OBJ__prepare_jump_height(void*);
 void YS__OBJ__prepare_jump(void*, W1634Vec*);
-void func_0017c030(W1634Vec*, void*, s32*, u8);
+void YS__ACTION_IDLE__Jump(W1634Vec*, void*, s32*, u8);
 }
 void YS__ACTION_JUMP___land(void*, void*, s32) asm("_Z22YS__ACTION_JUMP___landjjjj");
 void wtarget_002f0598(void* o, W1634Vec* q) asm("_Z16wtarget_002f0598jjjj");
@@ -133,9 +133,9 @@ f32 func_002efe18(O2efe18* o, s32 id, f32 dt) {
     M2efe18* m = &o->mot;
     f32 t = m->time + D_00349e10 + dt;
     f32 s0 = YS__MOTION__get_length(m, -1);
-    f32 e0 = func_00180770(m, -1);
+    f32 e0 = YS__MOTION__get_loop_top(m, -1);
     f32 s1 = YS__MOTION__get_length(m, id);
-    f32 e1 = func_00180770(m, id);
+    f32 e1 = YS__MOTION__get_loop_top(m, id);
     f32 r;
     if (e0 < s0 && e1 < s1) {
         if (e0 < t) {
@@ -227,13 +227,13 @@ void func_002eff90(void* self, W1634MotObj* obj) {
         flags = obj->motFlags;
         if ((flags & 4) || ((flags & 0x10) && next != 0)) {
             if (W1634NeedBlend(cur, next, tbl[0], tbl[2]) || !(flags & 2)) {
-                func_0017f488(mot, next, 16.0f, blend);
+                YS__MOTION__start_2(mot, next, 16.0f, blend);
             } else {
-                func_0017f488(mot, next, 0.0f, 0.0f);
+                YS__MOTION__start_2(mot, next, 0.0f, 0.0f);
             }
         }
     } else if (cur == tbl[2] && (obj->motFlags & 2)) {
-        func_0017f488(mot, 0, 0.0f, 0.0f);
+        YS__MOTION__start_2(mot, 0, 0.0f, 0.0f);
     }
 }
 
@@ -268,7 +268,7 @@ void kn__ACTION_FRIEND_FLY_BLOW__control(void* self, W1634MotObj* obj) {
     W1634Scale(v, v, *(f32*)(D_00352130 + 60));
     if (W1634Length(v) < obj->stopSpeed) {
         W1634Zero(v);
-        func_0017f488(&obj->motion, 0, 0.0f, 0.0f);
+        YS__MOTION__start_2(&obj->motion, 0, 0.0f, 0.0f);
         func_0016bd60(obj, 31);
     }
 }
@@ -303,11 +303,11 @@ extern "C" void func_002f0640(void* self, u8* obj, u8 flag) {
     W1634Vec tmp;
     W1634Vec v;
     s32 w;
-    func_0017c030(&tmp, obj, &w, flag);
+    YS__ACTION_IDLE__Jump(&tmp, obj, &w, flag);
     W1634VecCopy(&v, &tmp);
     YS__OBJ__prepare_jump(obj, &v);
     obj[1300] = 9;
-    func_0017f488(obj + 320, w, 0.0f, 0.0f);
+    YS__MOTION__start_2(obj + 320, w, 0.0f, 0.0f);
     *(u32*)(obj + 256) = 4;
     *(u32*)(obj + 260) = 5;
 }

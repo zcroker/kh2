@@ -5,9 +5,9 @@ void Obj2D_showGroup(int) asm("_ZN2dk5Obj2D9showGroupEi");
 void ttarget0_001bfc28(void) asm("_Z17ttarget0_001bfc28v");
 void wtarget_001c05b0(u32, u32, u32, u32) asm("_Z16wtarget_001c05b0jjjj");
 
-void func_0011c798(u32, u32);
-void func_0011ca20(u32, u32, u32, u32, u32);
-void func_0011cd80(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);  // 0x0011cd80: definition moved into src/anon/unit_0011c128.cpp
+void kn__ModelObj__setDisplayFlag(u32, u32);
+void kn__ModelObj__draw(u32, u32, u32, u32, u32);
+void kn__ModelObj__drawWithDisplayFlag(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);  // 0x0011cd80: definition moved into src/anon/unit_0011c128.cpp
 
 struct Node139858 { u32 f0; Node139858* next; u8 pad8[8]; s32 group; };
 struct List139858 { u32 f0; Node139858* head; };
@@ -41,7 +41,7 @@ void func_00153948(u8 id);  // 0x00153948: definition moved into src/anon/unit_0
 
 void func_00138c10(u8*, s32);
 // 00154b98: moved to src/anon/unit_00153ea0.cpp
-void func_00154b98(u8* p, s32 n);
+void dk__GAUGE_ENEMY__cure(u8* p, s32 n);
 
 struct Node161248 { u8 pad[128]; Node161248* next; };
 extern Node161248* D_004f3b38;
@@ -173,7 +173,7 @@ void SE_BANK__clearGumi(u32* p);  // 0x002bcee8: definition moved into src/anon/
 
 struct B2bf5a0 { u8 b0 : 1; };
 u8* func_001b6d70(u8);  // table_entry_ptr_b
-void func_0016ac38(u8*, s32, s32, s32, s32);
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
 void worldmap__Symbol___OVR_checkState(u8* p);  // 0x002bf5a0: definition moved into src/anon/unit_002bebd0.cpp
 
 
@@ -188,7 +188,7 @@ union U141988 { u32 v; u16 h; };
 struct Idx141988 { u16 f0; u16 a, b, c, d; };
 struct Out141988 { U141988 v[4]; U141988 n; };
 // Fills three (or four, when the fourth index is set) entry pointers from a 16-byte-stride table.
-void func_00141988(u8* o, Idx141988* ix, Out141988* out);  // 0x00141988: definition moved into src/anon/unit_00141458.cpp
+void dk__OctCollFile__createPolygon(u8* o, Idx141988* ix, Out141988* out);  // 0x00141988: definition moved into src/anon/unit_00141458.cpp
 
 // Overlap test of two s16 boxes {min xyz, max xyz}.
 s32 func_00145580(s16* a, s16* b);  // 0x00145580: definition moved into src/anon/unit_001451e0.cpp
@@ -196,7 +196,7 @@ s32 func_00145580(s16* a, s16* b);  // 0x00145580: definition moved into src/ano
 u8* func_0016d080(u32, s32);
 void func_0016cbc8(u8*, s32, u32*, s32);
 void YS__VM__exec(u8*, s32);
-void func_0016cab8(u8*);
+void YS__VM__dtor(u8*);
 void func_0016c7d8(u8*);
 extern u32 D_01c61b00;
 void func_00196288(u32 a);  // 0x00196288: definition moved into src/anon/unit_00195d00.cpp
@@ -242,7 +242,7 @@ s32 func_002636b0(void);  // 0x002636b0: definition moved into src/anon/unit_002
 
 u32 func_00190140(u8*);
 u32 func_00176fb0(u8*, u32);
-void func_00177008(u8*, u32, u8*);
+void YS__PARTY__partyattack(u8*, u32, u8*);
 void func_002e8770(u8** a);  // 0x002e8770: definition moved into src/anon/unit_002e7b10.cpp
 
 extern s8 D_01c60cf0;
@@ -251,7 +251,7 @@ void func_002fd188(void (*)(void));  // pool_alloc_block
 void func_001900c8(void);
 Vq func_001a4b78(u32);
 // Function-local static (guarded, destructor registered) refreshed on every call.
-void func_0018f940(u32* p);  // 0x0018f940: definition moved into src/anon/unit_0018f140.cpp
+void YS__trap_attack_get_reflect_vector(u32* p);  // 0x0018f940: definition moved into src/anon/unit_0018f140.cpp
 
 // Destructor body of an object holding two member arrays with empty element destructors.
 struct A2e4a90 { u8 d[16]; ~A2e4a90() {} } __attribute__((aligned(16)));

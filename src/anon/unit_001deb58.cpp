@@ -310,10 +310,10 @@ struct W1dee88Mtx {
 struct Key1dee88 { u16 id; u16 flags; f32 pos[3]; f32 rot[3]; f32 scale[3]; };
 struct Src1dee88 { u8 pad[16]; u32 flags; u8 pad2[8]; f32 pos[3]; f32 rot[3]; f32 scale[3]; };
 struct O1dee88 { W1dee88Mtx world; void* h; Src1dee88* src; u32 pad; f32 frame; u8 pad2[8]; Key1dee88* key; u32 flags; };
-void func_0011b6a8(W1dee88Mtx*) asm("func_0011b6a8");
+void fmatrix_set_identity(W1dee88Mtx*) asm("fmatrix_set_identity");
 void func_0011b7b0(W1dee88Mtx*, W1dee88Vec*) asm("func_0011b7b0");
 W1dee88Vec* func_001dc5f8(void*) asm("func_001dc5f8");
-void func_0011bac8(W1dee88Mtx*, W1dee88Vec*) asm("func_0011bac8");
+void fmatrix_to_euler_nearest(W1dee88Mtx*, W1dee88Vec*) asm("fmatrix_to_euler_nearest");
 W1dee88Vec* func_001dc648(void*) asm("func_001dc648");
 f32 func_0017ce10(f32) asm("func_0017ce10");
 W1dee88Vec* func_001dc620(void*) asm("func_001dc620");
@@ -373,7 +373,7 @@ void ryj__PAX__MANAGER__bind(O1dee88* o)
         *func_001dc648(o->h) = rot;
     } else {
         mp = &m;
-        func_0011b6a8(mp);
+        fmatrix_set_identity(mp);
         func_0011b7b0(mp, &rot);
         mp->r3 = pos;
         rp = &r;
@@ -386,7 +386,7 @@ void ryj__PAX__MANAGER__bind(O1dee88* o)
         len.z = rp->r2.normalize();
         *(s32*)&len.w = 0;
         rp->r3.unit();
-        func_0011bac8(rp, func_001dc648(o->h));
+        fmatrix_to_euler_nearest(rp, func_001dc648(o->h));
         func_001dc648(o->h)->x = func_0017ce10(func_001dc648(o->h)->x);
         func_001dc648(o->h)->y = func_0017ce10(func_001dc648(o->h)->y);
         func_001dc648(o->h)->z = func_0017ce10(func_001dc648(o->h)->z);
@@ -477,11 +477,11 @@ struct Cam1df2c0 { s32 v; u8 pad[12]; };
 struct O1df2c0 { u8 pad[64]; void* h; Src1df2c0* src; };
 void func_00102180(Cam1df2c0*) asm("func_00102180");
 s32 func_00104190(void) asm("func_00104190");
-u8* func_00106a60(s32) asm("func_00106a60");
-void func_0011b6a8(W1df2c0Mtx*) asm("func_0011b6a8");
+u8* kn__getCamera(s32) asm("kn__getCamera");
+void fmatrix_set_identity(W1df2c0Mtx*) asm("fmatrix_set_identity");
 void func_0011b7b0(W1df2c0Mtx*, W1df2c0Vec*) asm("func_0011b7b0");
 W1df2c0Vec* func_001dc5f8(void*) asm("func_001dc5f8");
-void func_0011bac8(W1df2c0Mtx*, W1df2c0Vec*) asm("func_0011bac8");
+void fmatrix_to_euler_nearest(W1df2c0Mtx*, W1df2c0Vec*) asm("fmatrix_to_euler_nearest");
 W1df2c0Vec* func_001dc648(void*) asm("func_001dc648");
 f32 func_0017ce10(f32) asm("func_0017ce10");
 W1df2c0Vec* func_001dc620(void*) asm("func_001dc620");
@@ -511,12 +511,12 @@ void func_001df2c0(O1df2c0* oo)
     Cam1df2c0 cam;
     func_00102180(&cam);
     u8* p;
-    if (cam.v == func_00104190()) p = func_00106a60(0);
-    else p = func_00106a60(1);
+    if (cam.v == func_00104190()) p = kn__getCamera(0);
+    else p = kn__getCamera(1);
     *vp = *(W1df2c0Mtx*)(p ? p + 16 : 0);
     W1df2c0Vec* r0 = &r.r0; W1df2c0Vec* r1 = &r.r1; W1df2c0Vec* r2 = &r.r2; W1df2c0Vec* r3 = &r.r3; W1df2c0Mtx* mp = &m; W1df2c0Vec* m3 = &m.r3;
     vp->invOrtho();
-    func_0011b6a8(mp);
+    fmatrix_set_identity(mp);
     func_0011b7b0(mp, &rot);
     *m3 = pos;
     m3->w = 1.0f;
@@ -527,7 +527,7 @@ void func_001df2c0(O1df2c0* oo)
     r1->normalize();
     r2->normalize();
     r3->unit();
-    func_0011bac8((W1df2c0Mtx*)r0, func_001dc648(o->h));
+    fmatrix_to_euler_nearest((W1df2c0Mtx*)r0, func_001dc648(o->h));
     func_001dc648(o->h)->x = func_0017ce10(func_001dc648(o->h)->x);
     func_001dc648(o->h)->y = func_0017ce10(func_001dc648(o->h)->y);
     func_001dc648(o->h)->z = func_0017ce10(func_001dc648(o->h)->z);
@@ -626,7 +626,7 @@ void func_001dcc48(void*) asm("func_001dcc48");
 void YS__OBJ__get_bone_matrix(Model1df670*, u16, W1df670Mtx*) asm("YS__OBJ__get_bone_matrix");
 W1df670Vec func_0016b478(Model1df670*, u16, f32) asm("func_0016b478");
 W1df670Mtx func_0023ec48(Model1df670*, u16) asm("func_0023ec48");
-void func_0011d6c0(void*, u16, W1df670Mtx*) asm("func_0011d6c0");
+void kn__ModelObj__getPartMatrix(void*, u16, W1df670Mtx*) asm("kn__ModelObj__getPartMatrix");
 /*TARGET 001df670*/
 void ryj__PAX__MANAGER__get_obj_data(O1df670* o) asm("ryj__PAX__MANAGER__get_obj_data");
 void ryj__PAX__MANAGER__get_obj_data(O1df670* o)
@@ -671,7 +671,7 @@ void ryj__PAX__MANAGER__get_obj_data(O1df670* o)
         Model1df670* mdl = o->model;
         if (mdl->skel) {
             W1df670Mtx m;
-            func_0011d6c0(mdl->skel, o->def->node, &m);
+            kn__ModelObj__getPartMatrix(mdl->skel, o->def->node, &m);
             o->mtx = mdl->m * m;
         } else {
             o->mtx = mdl->m;
@@ -850,7 +850,7 @@ struct QVfe88 {
 } __attribute__((aligned(16)));
 QVfe88* func_001dc5f8(s32) asm("func_001dc5f8");
 f32* func_001dc670(s32) asm("func_001dc670");
-void func_00143860(u8*, QVfe88*) asm("func_00143860");
+void dk__Octree__getColorInfo(u8*, QVfe88*) asm("dk__Octree__getColorInfo");
 /*TARGET 001dfe88*/
 // Set an object's colour from a lookup (optionally converted to grey).
 void func_001dfe88(u8* o, u8 flag) asm("func_001dfe88");
@@ -866,7 +866,7 @@ void func_001dfe88(u8* o, u8 flag) {
     a = *src;
     *pb = v;
     u8 c[4];
-    func_00143860(c, &a);
+    dk__Octree__getColorInfo(c, &a);
     f32 r = c[0] * 0.0078125f;
     f32 g = c[1] * 0.0078125f;
     f32 bl = c[2] * 0.0078125f;

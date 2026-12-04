@@ -49,9 +49,9 @@ void YS__RC_SEARCHER__exec(Buf*);
 void YS__RECOM__start(u8*, Slot*);
 void func_0019d720(u8*);
 void YS__SAVEPOINT__recover(Obj*);
-void* func_0016b740(s32);
+void* YS__OBJ__SearchByEntry(s32);
 void func_00190128(Tgt*);
-V func_00190388(Tgt*);
+V YS__TARGET__get_pos(Tgt*);
 
 static inline bool hasobj(u8* s) { bool r = false; if (tgt_exist((Tgt*)(s + 0xc))) r = ((Tgt*)(s + 0xc))->obj != 0; return r; }
 static inline bool is6(Q* q) { return q->fb50 == 6; }

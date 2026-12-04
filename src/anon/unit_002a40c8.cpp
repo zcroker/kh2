@@ -33,7 +33,7 @@ void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 s32 func_00192048(s32) asm("func_00192048");
-s32 func_00192cc0(u8*, const void*, ...) asm("func_00192cc0");
+s32 YS__MESSAGE__Sprintf(u8*, const void*, ...) asm("YS__MESSAGE__Sprintf");
 struct Obj { u8 pad[408]; u8* x198; u8 pad2[8]; u32 x1a4; u8 pad3[4]; s32 x1ac; s32 x1b0; };
 struct Info2a3b { u8 p[0x1078]; s32 a; s32 b; };
 extern Info2a3b* D_0035f5e4 asm("D_0035f5e4");
@@ -127,7 +127,7 @@ void func_002a3ba8(void)
         ((Obj*)o)->x1b0 = 1;
         ((Obj*)o)->x198 = D_0035f5e8 + 0x981c;
         func_002fde18(D_0035f5e8 + 0x981c, 0, 16);
-        func_00192cc0(D_0035f5e8 + 0x981c, &D_00374b90, D_0035f5e4->b, D_0035f5e4->a);
+        YS__MESSAGE__Sprintf(D_0035f5e8 + 0x981c, &D_00374b90, D_0035f5e4->b, D_0035f5e4->a);
     }
     for (i = 0; i < 9; i++) {
         s32 o2 = i * 0xcc0;

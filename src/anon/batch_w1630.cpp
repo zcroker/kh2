@@ -40,7 +40,7 @@ void func_00239c38(W1630Seq*, s32);
 void func_0023acd8(W1630Seq*);
 s32 func_0023a950(W1630Seq*);
 s32 func_0023aa78(W1630Seq*);
-void func_0014fc40(W1630Menu2*, u32, s32, u32, u32, s32);
+void dk__INFO_BASE__create(W1630Menu2*, u32, s32, u32, u32, s32);
 void dk__TIMER__init(W1630Menu2*);
 
 void wtarget_00150e00(W1630Menu2* self, u32 a1, u32 a2, s32 mode, u32 a4) asm("_Z16wtarget_00150e00jjjj");

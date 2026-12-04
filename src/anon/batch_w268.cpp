@@ -99,7 +99,7 @@ extern W268Vm* D_0034d8a0;
 extern u8 D_0034dbf8[];
 s32 func_001da558(W268Vm*, void*, s32, s32);
 void func_0016ce90(W268Vm*);
-void func_0016cab8(W268Vm*);
+void YS__VM__dtor(W268Vm*);
 void func_0016c7d8(W268Vm*);
 // 0016cd48: moved to src/anon/unit_0016c770.cpp
 
@@ -137,7 +137,7 @@ static inline void W268Apply(W268V4* pr, const W268Mtx* m, const W268V4* v) {
         : : "r"(&r), "r"(m), "r"(v) : "memory");
 }
 W268Mtx* kn__getProjection(s32);  // buffer_get_256
-u8* func_00106a60(s32);  // buffer_get_by_index
+u8* kn__getCamera(s32);  // buffer_get_by_index
 // 0017cf00: moved to src/anon/unit_0017c400.cpp
 
 }

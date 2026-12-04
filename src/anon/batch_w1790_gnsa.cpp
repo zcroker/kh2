@@ -19,7 +19,7 @@ struct W1790Mgr { u8 p[17252]; W1790Flag tbl[1]; };
 static inline u32 w1790_tst(u8* base, u32 off) { return ((W1790Flag*)(base + off))->f; }
 static inline W1790Node* w1790_next(W1790Node* n, W1790Node* c) { return c == 0 ? n->f0 : c->ec; }
 
-void func_0017f488(int, int, float, float);
+void YS__MOTION__start_2(int, int, float, float);
 
 extern "C" {
 W1790Sram* jm_GetSram(void) asm("_ZN2Tz9JmNewInfo7GetSramEv");
@@ -27,7 +27,7 @@ s32 Tz__JmSynthe__isEnableRecipe(void);
 s32 Tz__JmSynthe__isEnableMaterial(void);
 extern W1790Sram* D_0035f610;
 
-s32 func_0016b740(s32);
+s32 YS__OBJ__SearchByEntry(s32);
 void YS__OBJ__attach(u32, u32, u32, u32) asm("_Z15YS__OBJ__attachjjjj");
 void wtarget_0016b070(u32, W1790V4*) asm("_Z16wtarget_0016b070jjjj");
 void func_002fd188(void (*)());
@@ -45,7 +45,7 @@ void YI__SEQUENCE__Draw(W1790Pos*);
 extern s32 D_0034805c;
 
 void func_00148a68(W1790Mgr*, W1790Node*);
-void func_00147f08(W1790Mgr*, W1790Node*);
+void dk__OctDrawFile__drawModelBase(W1790Mgr*, W1790Node*);
 
 void func_002abba8(void);  // 0x002abba8: definition moved into src/anon/unit_002a99c8.cpp
 

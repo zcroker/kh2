@@ -66,7 +66,7 @@ struct O2d2b50 {
 extern void* D_00361f60;
 void o2d2b50_init(O2d2b50*) asm("_ZN2Ti5MGObj15_OVR_initializeEv");
 void o2d2b50_change_action(O2d2b50*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
-s32 func_0016ac38(O2d2b50*, s32, s32, s32, s32);
+s32 YS__OBJ__start_pax(O2d2b50*, s32, s32, s32, s32);
 void o2d2b50_0016b070(O2d2b50*, V2d2b50*) asm("_Z16wtarget_0016b070jjjj");
 void o2d2b50_set(void*, u32, s32) asm("_Z16wtarget_002cf280jjjj");
 Cfg2d2b50* o2d2b50_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
@@ -159,13 +159,13 @@ struct Self11cdf0 {
     s32 base;
     s32* tbl;
 };
-Mdl11cdf0* func_00124748(Mdl11cdf0*, u32);
-s32 func_00124788(Mdl11cdf0*, u32);
-Xf11cdf0* func_00106a60(s32);
+Mdl11cdf0* kn__ModelMulti__getModel(Mdl11cdf0*, u32);
+s32 kn__ModelMulti__getGroupNumOffset(Mdl11cdf0*, u32);
+Xf11cdf0* kn__getCamera(s32);
 void func_001070e8(Xf11cdf0*);
 void sceGsSyncPath(s32, s32);
 s32 func_00134278();
-void func_00109330();
+void draw_reset_bound_texture();
 void func_00109340();
 void* func_0010ae90();
 void func_001344b8(s32);

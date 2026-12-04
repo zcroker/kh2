@@ -540,7 +540,7 @@ void Tz__SelHist__Exit(void) asm("Tz__SelHist__Exit");
 void func_002639f8(void) asm("func_002639f8");
 void func_0023fdc0(void) asm("func_0023fdc0");
 void func_00233e58(void) asm("func_00233e58");
-void func_0014a4c0(void) asm("func_0014a4c0");
+void dk__SoftReset__enable(void) asm("dk__SoftReset__enable");
 void ttarget_2b47a0(void) asm("_Z17ttarget0_002b47a0v");
 /*TARGET 002b47a0*/
 // Tear down everything the memory-card menu created.
@@ -634,7 +634,7 @@ void ttarget_2b47a0(void) {
     func_002639f8();
     func_0023fdc0();
     func_00233e58();
-    func_0014a4c0();
+    dk__SoftReset__enable();
 }
 }  // namespace n002b47a0
 
@@ -1549,7 +1549,7 @@ void dk__Clock__vCountToHMSMS(s32, s32*, s32*, s32*, s32*) asm("dk__Clock__vCoun
 s32 func_00192048(s32) asm("func_00192048");
 s32 func_00192b30(s32) asm("func_00192b30");
 s32 func_00192c40(s32, char*) asm("func_00192c40");
-s32 func_00192cc0(char*, const char*, ...) asm("func_00192cc0");
+s32 YS__MESSAGE__Sprintf(char*, const char*, ...) asm("YS__MESSAGE__Sprintf");
 Rec* func_00241f10(void) asm("func_00241f10");
 void func_002595e8(char*, s32) asm("func_002595e8");
 u8* func_002891b8(void*, s32) asm("func_002891b8");
@@ -1571,8 +1571,8 @@ extern const char D_00374d08[] asm("D_00374d08");
 extern const s16 D_00374da8[] asm("D_00374da8");
 extern const s32 D_00374db8[] asm("D_00374db8");
 static inline u8 IsLang(s32 a) { u8 r = 0; if (func_00105c30() == a || func_00105c30() == 8) r = 1; return r; }
-static inline s32 Print2(char* d, const char* f, s32 a, s32 b) { return func_00192cc0(d, f, a, b); }
-static inline s32 Print(char* d, const char* f, s32 v) { return func_00192cc0(d, f, v); }
+static inline s32 Print2(char* d, const char* f, s32 a, s32 b) { return YS__MESSAGE__Sprintf(d, f, a, b); }
+static inline s32 Print(char* d, const char* f, s32 v) { return YS__MESSAGE__Sprintf(d, f, v); }
 void Tz__CmSLBase__UpdateListMess(s32 arg0) asm("Tz__CmSLBase__UpdateListMess");
 void Tz__CmSLBase__UpdateListMess(s32 arg0)
 {
@@ -1602,7 +1602,7 @@ void Tz__CmSLBase__UpdateListMess(s32 arg0)
             s32 len = func_00192c40(func_00192048(0xcd96), D_0035f65c[i].f8);
             Print(D_0035f65c[i].f8 + len, D_00374cf8, r->info.f19);
             func_002b60e8(i, 0, 0, (s32)D_0035f65c[i].f8);
-            len = func_00192b30(func_00192cc0(D_0035f65c[i].f18, D_00374d00, r->info.f14));
+            len = func_00192b30(YS__MESSAGE__Sprintf(D_0035f65c[i].f18, D_00374d00, r->info.f14));
             func_002595e8(D_0035f65c[i].f18 + len, func_00192048(0xb7db));
             func_002b60e8(i, 1, 1, (s32)D_0035f65c[i].f18);
             if (IsLang(one)) {

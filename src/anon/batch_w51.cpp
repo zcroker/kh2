@@ -2,7 +2,7 @@
 
 typedef unsigned int u128 __attribute__((mode(TI)));
 
-u32 wtarget_001339d0(u32, u32, u32, u32, u32) asm("_Z16wtarget_001339d0jjjj");
+u32 kn__Vif1PacketBuffer__addRefPacket_2(u32, u32, u32, u32, u32) asm("_Z36kn__Vif1PacketBuffer__addRefPacket_2jjjj");
 u32 wtarget_00180828(u32, u32, u32, u32) asm("_Z16wtarget_00180828jjjj");
 u32 wtarget_001d9980(u32, u32, u32, u32) asm("_Z16wtarget_001d9980jjjj");
 void wtarget_002cb188(u32, u32, u32, u32) asm("_Z16wtarget_002cb188jjjj");
@@ -21,7 +21,7 @@ typedef void (*VFn1)(void*, u32);
 f32 func_00111808(u8* p);  // 0x00111808: definition moved into src/anon/unit_001117d8.cpp
 
 // Copy matrix i of the table into m, then negate its Y and Z columns.
-void func_0011d468(u8* p, s32 i, f32* m);  // 0x0011d468: definition moved into src/anon/unit_0011c128.cpp
+void kn__ModelObj__getGMatrix(u8* p, s32 i, f32* m);  // 0x0011d468: definition moved into src/anon/unit_0011c128.cpp
 
 // Cubic Hermite interpolation between (t0, p0, m0) and (t1, p1, m1).
 f32 func_001286d0(f32 t, f32 t0, f32 p0, f32 m0, f32 t1, f32 p1, f32 m1);  // 0x001286d0: definition moved into src/anon/unit_00128480.cpp
@@ -32,14 +32,14 @@ union PktCursor { Pkt* p; u32 u; u16 h; };
 }
 
 // Append one 16-byte packet at the cursor and advance it.
-u32 wtarget_001339d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0);  // 0x001339d0: definition moved into src/anon/unit_00131418.cpp
+u32 kn__Vif1PacketBuffer__addRefPacket_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0);  // 0x001339d0: definition moved into src/anon/unit_00131418.cpp
 
 extern "C" {
 
 f32 func_0013fd10(void*);
 void func_0013f828(void*);
-void func_0013f888(void*, void*, u32);
-void func_0013f5f0(void*);  // copy_float_220_to_48
+void dk__ObjCamera__calcEyeTarget(void*, void*, u32);
+void dk__ObjCamera__setDefaultFovRoll(void*);  // copy_float_220_to_48
 void func_0013f608(void*);
 void func_0013f648(void*);
 
@@ -58,12 +58,12 @@ void func_0013ee38(void*, u32);
 
 void dk__Blur__init(void);  // 0014a6e0: moved to src/anon/unit_00149fa8.cpp
 
-u8* func_00168b38(void*, u32, s32);  // entry_array_find_nth
-u32 func_001667d0(u16);  // ilog2
+u8* bar_find_nth(void*, u32, s32);  // entry_array_find_nth
+u32 ceil_log2(u16);  // ilog2
 struct TexInfo { u32 w0; u16 h4; u16 h6; u16 h8; };
 
 // Build a GS TEX0 register value.
-u64 func_00166730(TexInfo* t);  // 0x00166730: definition moved into src/anon/unit_001664c0.cpp
+u64 gs_make_tex0(TexInfo* t);  // 0x00166730: definition moved into src/anon/unit_001664c0.cpp
 
 struct Allocator;
 struct AllocVt { void* (*alloc)(Allocator*, u32, void*); };
@@ -97,7 +97,7 @@ void func_00198630(void*, s32, u32);
 
 // 00176cd0: moved to src/yasui/libys/party.cpp
 
-s32 func_0017ebc8(void*);
+s32 YS__MOTIONSET__is_raw(void*);
 u32 func_001a97b8(u32, s32);
 u32 func_00180408(void*, u32);
 extern s32 D_0036c5b8[];
@@ -119,9 +119,9 @@ void YS__ENEMY__StopStartAll(u32 a0);
 
 void YS__OBJ__is_valid(u32);  // list_contains_ptr
 u32 YS__ATTACK__strike(u32, void*, u32, u32);
-void func_0018ca10(u32);  // alloc_from_pool_magic
+void YS__DAMAGE__Free(u32);  // alloc_from_pool_magic
 
-void func_0018fab0(u32* p);  // 0x0018fab0: definition moved into src/anon/unit_0018f140.cpp
+void YS__trap_attack_strike(u32* p);  // 0x0018fab0: definition moved into src/anon/unit_0018f140.cpp
 
 struct Slot88 { s32 a; s32 b; u8 pad[80]; };
 extern Slot88 D_01c61b48[16];
@@ -173,7 +173,7 @@ void func_001db8b8(void*, LItem*);
 void func_001c1808(LItem* n);
 
 void func_002beb28(void);
-void func_00188c10(u32, u32);
+void YS__PARTRAM__pop_weapon(u32, u32);
 u32 YS__SAVERAM_BATTLE__get_partram(void*, u32);
 extern u8 D_0032e020[];
 

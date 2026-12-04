@@ -55,9 +55,9 @@ void func_0011ecc8(u8* p, s32 key);  // 0x0011ecc8: definition moved into src/an
 // Constructor: base init, vtable, then collect flag bits 0 / 29 of each 32-byte entry.
 struct FlagEnt { u32 f; u32 x[7]; };
 struct FlagHdr { u8 pad[28]; s32 n; FlagEnt e[1]; };
-void func_0011ee18(void*);  // obj_ctor_347940
+void kn__Model__ctor(void*);  // obj_ctor_347940
 extern u8 D_00347a28[];
-void func_001206e0(u32* p);  // 0x001206e0: definition moved into src/anon/unit_00120520.cpp
+void kn__ModelSKL__ctor(u32* p);  // 0x001206e0: definition moved into src/anon/unit_00120520.cpp
 
 void func_00139510(void*);
 void func_001b2028(u32);
@@ -93,7 +93,7 @@ extern u8 D_0034c7b0[];
 void sceGsSetDefLoadImage(void*, s32, s32, s32, s32, s32, s32, s32);
 void func_003058a0(s32);
 void sceGsExecLoadImage(void*, u32);
-void func_00166618(u32 a, s16 b, s16 c, s16 d, s16 e, s16 f, s32 i);  // 0x00166618: definition moved into src/anon/unit_001664c0.cpp
+void gs_load_image(u32 a, s16 b, s16 c, s16 d, s16 e, s16 f, s32 i);  // 0x00166618: definition moved into src/anon/unit_001664c0.cpp
 
 extern u32 D_0034f240;
 void func_00192260(u32, s32);
@@ -102,7 +102,7 @@ void func_001a3a50(void);
 void func_001a64c0(void);
 void YS__PRIZE__Read(void);
 void YS__PRIZEBOX__Read(void);
-void func_00182ab0(void);
+void YS__UNIT__ReadRequest(void);
 void func_001c8838(s32);
 void func_001bae08(void);
 void func_00169178(void);  // 0x00169178: definition moved into src/anon/unit_00168aa0.cpp
@@ -112,7 +112,7 @@ Vq YS__MATH__VectorToAngle(u32);
 // 0016e240: moved to src/anon/unit_0016d2e0.cpp
 
 void YS__OBJ__prepare_jump(void*, Vq*);
-void func_0017f488(void*, u32, f32, f32);
+void YS__MOTION__start_2(void*, u32, f32, f32);
 void YS__method_obj_jump(u32* p);  // 0x00172158: definition moved into src/anon/unit_00171e58.cpp
 
 // First non-zero result of func_0019b380 over the 12-byte table entries.
@@ -132,7 +132,7 @@ void func_0018b110(u8* p);  // 0x0018b110: definition moved into src/yasui/libys
 extern u8 D_0034ef18[];
 extern u8 D_01c60cd8[];
 void func_0031ee68(void*, void*);
-void func_0018e040(void*);
+void YS__ATTACK__refresh(void*);
 void func_001c0058(u32);  // clear_bit_in_array
 void func_001c0248(void*);
 void func_0018d590(u32* p);  // 0x0018d590: definition moved into src/anon/unit_0018d050.cpp
@@ -141,7 +141,7 @@ struct S16x2 { s16 a, b; };
 struct Tbl7928 { u8 pad[7928]; S16x2 arr[1]; };
 extern Tbl7928 D_0032bb30;
 extern u8* D_01c61b08;
-s32 func_00196388(u32, u32);
+s32 YS__WORLDPOINT__AreaToNum(u32, u32);
 void func_001963f8(s32);
 void func_001966b0(s32 i);  // 0x001966b0: definition moved into src/anon/unit_00195d00.cpp
 
@@ -157,7 +157,7 @@ extern u8 D_01c6cae0[];
 extern u32 D_01c6cb00[4];
 extern u32 D_01c6cb10;
 u32 func_001708f8(u32, s32);
-u8* func_00168b38(u32, s32, s32);  // entry_array_find_nth
+u8* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void ryj__PAX__init(void*, u32);
 // 001a3a88: moved to src/yasui/libys/effect.cpp
 
@@ -262,7 +262,7 @@ void func_00239700(void*);
 void func_002361a0(void*);
 void func_0031a350(u32* p);  // 0x0031a350: definition moved into src/anon/unit_003197d0.cpp
 
-u32 func_0016bc20(u32, s32, s32);
+u32 YS__OBJ__search_collision(u32, s32, s32);
 Vr YS__OBJ__get_target_pos(u32);
 struct Lookup32 { u32 a, b, c, d; Vr v; Lookup32() { d = 0; } };
 void YS__COLLISION__set(Lookup32*, u32, u32);
@@ -288,7 +288,7 @@ extern union { u32* v; u8 c; } D_00361e28;
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*);  // obj_ctor_36eac8
 void YI__LAYOUT__LAYOUT(void*);  // obj_ctor_36eae8
 void func_0028d140(void*);
-void func_00167f38(s32);
+void pad_set_button_map(s32);
 void func_002c5f48(void);
 void dk__WM_GLANDING__WM_GLANDING(u32* p);  // 0x2ca170: moved to src/anon/unit_002ca0e0.cpp
 

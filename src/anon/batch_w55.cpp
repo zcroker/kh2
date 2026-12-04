@@ -52,7 +52,7 @@ u32 func_0013a800(void);
 void func_0013d4c8(void);
 u32 func_0013a810(void);
 u32 func_0013cb80(void);  // get_global_358050
-void func_001387f8(u32, u32, u32, u32);
+void dk__Sprite__initSqd(u32, u32, u32, u32);
 void func_0013b2d8(f32);
 extern u32 D_00348050;
 extern u8* D_003484a0;
@@ -67,7 +67,7 @@ void dk__INFO_BASE__update(u8*);
 s32 func_00139d78(void*);
 void dk__MISSION_GAUGE__forceLeave(u8*);
 void func_00138c40(u8*, u32, u32);
-void func_001519f8(u8*);
+void dk__MISSION_GAUGE__updateGauge(u8*);
 void func_001904a8(void*, void*);
 extern u8 D_0034aa70[];
 void func_0015a260(u8*, void*, f32);
@@ -188,10 +188,10 @@ void func_002361d0(u8*);
 void func_00239870(u8*);
 }
 
-void wtarget_0010f918(u32, u32, u32, u32) asm("_Z16wtarget_0010f918jjjj");
+void kn__Friend__disableInertia(u32, u32, u32, u32) asm("_Z26kn__Friend__disableInertiajjjj");
 void wtarget_0016c5b8(u32, u32, u32, u32) asm("_Z16wtarget_0016c5b8jjjj");
-Q16* ctarget_0017a968(Q16*) asm("_Z16ctarget_0017a968jjjj");
-u32 ctarget_00180618(u8*) asm("_Z16ctarget_00180618jjjj");
+Q16* YS__ACTION__calc_movement(Q16*) asm("_Z25YS__ACTION__calc_movementjjjj");
+u32 YS__MOTION__is_in_loop(u8*) asm("_Z22YS__MOTION__is_in_loopjjjj");
 void AddDeadEffect(void*) asm("_ZN2YS6EFFECT13AddDeadEffectEPN3ryj6EFFECTE");
 void MissionFailed(void) asm("_ZN2YS7MISSION6FailedEv");
 s32 Select_isCreated(u8*) asm("_ZN2Tz6Select9isCreatedEz");
@@ -200,20 +200,20 @@ void TutorialWidgetCtor(u8*, s32) asm("_ZN4menu14TutorialWidgetC1Ei");
 const char* wtarget_00303728(u32, u32, u32, u32) asm("_Z16wtarget_00303728jjjj");
 
 // Clears bit 14 of the flags word unless the target kind is 32.
-void wtarget_0010f918(u32 a, u32, u32, u32);  // 0x0010f918: definition moved into src/anon/unit_0010f338.cpp
+void kn__Friend__disableInertia(u32 a, u32, u32, u32);  // 0x0010f918: definition moved into src/anon/unit_0010f338.cpp
 
 extern "C" {
 
 // Shifts packed nibbles up: whole 64-bit words, then the leftover bytes.
-void func_0011f120(void* o, u8* p);  // 0x0011f120: definition moved into src/anon/unit_0011c128.cpp
+void kn__Model__pushDisplayFlag(void* o, u8* p);  // 0x0011f120: definition moved into src/anon/unit_0011c128.cpp
 
 // Wraps an angle into [-pi, pi].
-f32 func_00127de8(f32 a);  // 0x00127de8: definition moved into src/anon/unit_00127a88.cpp
+f32 angle_wrap_pi_2(f32 a);  // 0x00127de8: definition moved into src/anon/unit_00127a88.cpp
 
 // Walks the list from a (up to b) and returns the first node whose virtual test accepts.
 void* func_00132390(void* a, void* b, u32 c, u32 d, u32 e);  // 0x00132390: definition moved into src/anon/unit_00131418.cpp
 
-void func_0013d620(void);  // 0x0013d620: definition moved into src/anon/unit_0013a8b8.cpp
+void dk__COMMAND_DRAW__resetSpecialCommandImage(void);  // 0x0013d620: definition moved into src/anon/unit_0013a8b8.cpp
 
 void func_001407d0(u8* p);  // 0x001407d0: definition moved into src/anon/unit_0013fca8.cpp
 

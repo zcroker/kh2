@@ -22,7 +22,7 @@ struct VObj { struct VObjVt* vt; };
 struct Obj180 { u8 pad[0x14]; s32 mode; u8 pad2[0x14]; f32 div; f32 base; };
 extern f32 D_00349e10;
 s32 YS__MOTION__id_to_num(struct Obj180*, s32);
-s32 func_0017edf0(struct Obj180*, s32);
+s32 YS__MOTION__start_id(struct Obj180*, s32);
 struct VObj* func_00180408(struct Obj180*, s32);
 f32 func_002f8b00(f32, f32);
 // 00180448: moved to src/anon/unit_00180408.cpp

@@ -31,7 +31,7 @@ struct REC {
 };
 void func_0019ef70(u8*) asm("func_0019ef70");
 s32 func_001d30c0(u32) asm("func_001d30c0");
-void func_0011b6a8(u8*) asm("func_0011b6a8");
+void fmatrix_set_identity(u8*) asm("fmatrix_set_identity");
 void func_00138480(s32) asm("func_00138480");
 void func_00196bf0(REC* o, u32 flags, u32 v) asm("func_00196bf0");
 void func_00196bf0(REC* o, u32 flags, u32 v) {
@@ -45,7 +45,7 @@ void func_00196bf0(REC* o, u32 flags, u32 v) {
     func_0019ef70(o->f12);
     o->f60 = func_001d30c0(flags & 0x3f);
     o->f64 = 1;
-    func_0011b6a8(o->f80);
+    fmatrix_set_identity(o->f80);
     o->f148 = 0;
     o->f152 = 0;
     o->f156 = -1;
@@ -86,7 +86,7 @@ struct O196ca8 {
 };
 void func_0019ef70(u8*) asm("func_0019ef70");
 u32 func_001d30c0(u32) asm("func_001d30c0");
-void func_0011b6a8_196ca8(u8*) asm("func_0011b6a8");
+void func_0011b6a8_196ca8(u8*) asm("fmatrix_set_identity");
 void func_00138480(u32) asm("func_00138480");
 static inline void Init196ca8(X196ca8* x, s32 v)
 {
@@ -814,14 +814,14 @@ u8 EventExit(void) {
 
 // ---- 00197c28 from src/anon/batch_w40.cpp
 namespace n00197c28 {
-bool func_0013ef80(void) asm("func_0013ef80");
+bool dk__JumpEffect__outIsExist(void) asm("dk__JumpEffect__outIsExist");
 u8* func_0014aba8(void) asm("func_0014aba8");
 bool func_00197c28(u8* p) asm("func_00197c28");
 bool func_00197c28(u8* p) {
     s32 t = (*(u8**)(p + 60))[1];
     switch (t) {
     case 1: case 2: return *(s32*)(func_0014aba8() + 252) != 4;
-    case 3: return !func_0013ef80();                           
+    case 3: return !dk__JumpEffect__outIsExist();                           
     }
     return 0;
 }
@@ -829,39 +829,39 @@ bool func_00197c28(u8* p) {
 
 // ---- 00197c90 from src/anon/tiny_auto80_fptr0.cpp
 namespace n00197c90 {
-u32 func_0014f200() asm("_Z13func_0014f200v");
-u32 func_0014f250() asm("_Z13func_0014f250v");
-u32 func_0014f1a0() asm("_Z13func_0014f1a0v");
+u32 dk__LAYER_MAP__off() asm("_Z18dk__LAYER_MAP__offv");
+u32 dk__LAYER_MISSION__off() asm("_Z22dk__LAYER_MISSION__offv");
+u32 dk__LAYER_ETC__off() asm("_Z18dk__LAYER_ETC__offv");
 u32 func_0014f2d8() asm("_Z13func_0014f2d8v");
 u32 func_00197c90(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00197c90jjjj");
 u32 func_00197c90(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call0_0014f2d8)() = func_0014f2d8;
     r2 = fp_call0_0014f2d8();
-    u32 (*fp_call0_0014f250)() = func_0014f250;
+    u32 (*fp_call0_0014f250)() = dk__LAYER_MISSION__off;
     r2 = fp_call0_0014f250();
-    u32 (*fp_call0_0014f200)() = func_0014f200;
+    u32 (*fp_call0_0014f200)() = dk__LAYER_MAP__off;
     r2 = fp_call0_0014f200();
-    return func_0014f1a0();
+    return dk__LAYER_ETC__off();
 }
 }  // namespace n00197c90
 
 // ---- 00197cc0 from src/anon/tiny_auto80_fptr0.cpp
 namespace n00197cc0 {
-u32 func_0014f1f8() asm("_Z13func_0014f1f8v");
-u32 func_0014f238() asm("_Z13func_0014f238v");
-u32 func_0014f178() asm("_Z13func_0014f178v");
+u32 dk__LAYER_MAP__on() asm("_Z17dk__LAYER_MAP__onv");
+u32 dk__LAYER_MISSION__on() asm("_Z21dk__LAYER_MISSION__onv");
+u32 dk__LAYER_ETC__on() asm("_Z17dk__LAYER_ETC__onv");
 u32 func_0014f2b0() asm("_Z13func_0014f2b0v");
 u32 func_00197cc0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00197cc0jjjj");
 u32 func_00197cc0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call0_0014f2b0)() = func_0014f2b0;
     r2 = fp_call0_0014f2b0();
-    u32 (*fp_call0_0014f238)() = func_0014f238;
+    u32 (*fp_call0_0014f238)() = dk__LAYER_MISSION__on;
     r2 = fp_call0_0014f238();
-    u32 (*fp_call0_0014f1f8)() = func_0014f1f8;
+    u32 (*fp_call0_0014f1f8)() = dk__LAYER_MAP__on;
     r2 = fp_call0_0014f1f8();
-    return func_0014f178();
+    return dk__LAYER_ETC__on();
 }
 }  // namespace n00197cc0
 

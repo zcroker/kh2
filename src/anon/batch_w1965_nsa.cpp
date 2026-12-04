@@ -13,7 +13,7 @@ struct W1965cTbl { u8 pad[4]; u16 count; u8 pad2[38]; W1965cEnt ent[1]; };
 struct W1965cObj { u8 pad[8]; W1965cTbl* tbl; u8 pad2[8]; f32 timer; u8 pad3[8]; u8 level; };
 extern "C" {
 extern u8 D_0034f250[];
-s32 func_0016b7a0(u16);
+s32 YS__OBJ__SearchBySerial(u16);
 s32 func_00195700(u8*, u16);
 s32 func_00199890(W1965cEnt*, W1965cObj*, W1965cV*);
 s32 func_00199938(W1965cEnt*, W1965cObj*);

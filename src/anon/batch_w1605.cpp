@@ -11,7 +11,7 @@ void func_00242790(void);
 s32 func_001bba88(void);
 void func_0026e840(void);
 void func_00225e28(void);
-void func_00136a18(void);
+void dk__BGSE__terminate(void);
 void func_002427c0(void);
 void func_00197e68(void);
 void func_00287da0(void);

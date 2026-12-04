@@ -37,7 +37,7 @@ u8 D_0033cbb0 = 0;
 extern "C" {
 extern S32b968 D_0032b968;
 extern u32 D_0032b984;
-void func_00167ea8(TASK*);
+void pad_lock_all(TASK*);
 void func_0014c9d8(s32);
 void func_0014df88(void);
 void func_0014e0d8(void);
@@ -48,7 +48,7 @@ void func_003058a0(s32, s32);    // FlushCache
 void func_01f18014(s32, void*);
 void func_0014df98(void);
 void func_0014c9f0(s32);
-void func_00167ee0(void);
+void pad_unlock_all(void);
 s32 func_00103b38(s32);
 void func_00102080(void*);
 u32 func_00102788(u32, u32, u32, u32);
@@ -58,7 +58,7 @@ void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32);
 namespace SHOP {
 
 void Start(TASK* task) {
-    func_00167ea8(task);
+    pad_lock_all(task);
     func_0014c9d8(1);
     func_0014df88();
     func_0014e0d8();
@@ -73,7 +73,7 @@ void Ensure(TASK* task) {
     D_0033cbac = -1;
     func_0014df98();
     func_0014c9f0(1);
-    func_00167ee0();
+    pad_unlock_all();
     D_0032b984 = 1;
     D_0033cbb0 = 0;
 }

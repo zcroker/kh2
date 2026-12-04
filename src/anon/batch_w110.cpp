@@ -1,20 +1,20 @@
 #include "../common/types.h"
 extern "C" {
-void func_00109330(void);  // set_global_3756_return
+void draw_reset_bound_texture(void);  // set_global_3756_return
 void func_00109340(void);  // to_109450_zero
 void func_001344b8(u32);
 void func_00108998(void*);
-void func_00108f28(void*, u64);
-void func_00109008(void*);
+void kn__VU1DrawContext__setFogcol(void*, u64);
+void kn__VU1DrawContext__flush(void*);
 void func_00109fe8(void*);
 void func_0010a1d0(void*);
 void func_0010a5f0(void);
-u64 func_00109050(void*);  // get_field16_64
+u64 kn__VU1DrawContext__getTest(void*);  // get_field16_64
 void kn__VU1DrawContext__setPacketForce(void*, u32, u64, u64, u64, u64, u64, u64);
 void func_0010a580(void*);
 void func_0010a4d0(void);
 void func_00108a10(void*);
-void func_00109070(void);
+void draw_buffers_reset(void);
 }
 extern void* D_0033cc78[5];
 extern u8 D_00340ed0[3];
@@ -182,7 +182,7 @@ u32 func_0017df70(s32);
 u32 func_00198040(s32);
 u32 func_0016eb18(u32, s32);
 JmSrc* func_001a8b28(void);  // get_data_1c7cc10
-u32 func_0017dfc8(s32);
+u32 YS__FRIEND__GetMenuEntryId(s32);
 void* func_001d3408(u32);
 void* GetCharaData_0016e920(u32 id) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 // Maps special chara ids (story-dependent) to their data entry.
@@ -396,10 +396,10 @@ extern "C" {
 extern u32 D_00352bd0;
 s32 YS__OBJ__is_exist(Actor*);
 const QP& func_001e0cc8(HitCtx*);  // entry64_by_field32
-u32 func_0016bc20(Actor*, s32, s32);
+u32 YS__OBJ__search_collision(Actor*, s32, s32);
 void YS__COLLISION__set(HitShape*, Actor*, u32);
 s32 func_0018a550(Sph*, HitShape*);  // state_dispatch_0_1_3
-s32 func_00180618(ActSub*);
+s32 YS__MOTION__is_in_loop(ActSub*);
 void func_001e2660(u32, QP*);
 void func_002bc188(u32, QP*);
 void ryj__LASER__strike(HitCtx*, Actor*);

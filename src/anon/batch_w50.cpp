@@ -27,7 +27,7 @@ extern Ctl0 D_0032b9e8;
 extern u8 D_0032b930[];
 extern Ctl1 D_0032ba3c;
 
-void wtarget_00103ec0(u32, u32, u32, u32) asm("_Z16wtarget_00103ec0jjjj");
+void menu_static_init_destruct(u32, u32, u32, u32) asm("_Z25menu_static_init_destructjjjj");
 void ctarget0_001a5a48(void) asm("_Z17ctarget0_001a5a48v");
 
 // 00103ec0: static init, moved to src/common/unit_001031b0.cpp
@@ -79,12 +79,12 @@ void dk__JumpEffect__in(void);
 void dk__KeyHoleJumpEffect__in(void);
 void func_0013f3d0(void);
 void func_0013f4d8(void);
-void func_001069b8(s32);  // swap_global_word
+void kn__pushCameraNumber(s32);  // swap_global_word
 void func_00140f78(void*, void*);
-void* func_00106a60(s32);  // buffer_get_by_index
+void* kn__getCamera(s32);  // buffer_get_by_index
 void* kn__getProjection(s32);  // buffer_get_256
 void kn__Camera__getPosition(void*, void*);  // vec_copy_at80_if_diff
-void func_00107478(void*, void*);  // vec_copy_at96_if_diff
+void kn__Camera__getReference(void*, void*);  // vec_copy_at96_if_diff
 f32 func_001074b8(void*);
 f32 func_00106f30(void*, s32);
 extern u8 D_0034af38;
@@ -107,7 +107,7 @@ extern Vec4 D_004f6300;
 void func_0016e888(void);
 void func_002fd188(void*);  // pool_alloc_block
 void func_001b6dd0(void*, void*);
-void func_0017f488(void*, u32, f32, f32);
+void YS__MOTION__start_2(void*, u32, f32, f32);
 f32 func_002f8ad0(f32, f32);
 s32 func_00181500(s32);
 s32 func_0019c400(void*);
@@ -117,7 +117,7 @@ s32 YS__OBJ__can_hitback(void*);
 extern u8* D_00352130;
 extern u8 D_0032bae0[];
 extern u8 D_0032bb30[];
-u8* func_001947c0(u32, u32);
+u8* YS__AREAINFO__Get(u32, u32);
 void func_001a9110(void*);
 Ent* func_001c16f0(void*, Ent*);
 void func_001a53d0(void*, u32, Ent*);
@@ -132,7 +132,7 @@ void func_001bdab0(void*);
 void func_001bd3e0(void*, s32, u32, u32, s32, s32);
 extern void* D_003527e0;
 void func_0019c9e0(void*);
-void func_0013ddc0(s32, void*);
+void dk__GAUGE__create(s32, void*);
 void YS__FIELD_COMMAND__initialize(void*, void*, u32);
 void func_001d6ab0(void*);
 void func_001b3b70(void*, void*, s32, u32);
@@ -168,7 +168,7 @@ extern u32 D_0032b96c;
 f32* func_002cba88(f32*, u8*, f32, f32);
 s32 func_001c0cd8(u8*);
 void func_001dc818(u32);
-u32 func_0016ac38(u8*, s32, s32, s32, s32);
+u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
 extern u8 D_00362d20[];
 u32 func_002e64b8(s32, u32);  // list_advance_count
 void Ti__Afp__Data__calc_matrix(u32, u8*, f32);
@@ -185,7 +185,7 @@ s32 func_0011f270(void* o, s32 n);  // 0x0011f270: definition moved into src/ano
 // Removes the entry for key (if its value is still current), then refreshes.
 // 00136200: moved to src/naka/libkn/effect_observer.cpp
 
-void func_0013b1d0(void);  // 0x0013b1d0: definition moved into src/anon/unit_0013a8b8.cpp
+void dk__COMMAND_DRAW__create(void);  // 0x0013b1d0: definition moved into src/anon/unit_0013a8b8.cpp
 
 void func_0013f0d0(void);  // 0x0013f0d0: definition moved into src/anon/unit_0013ef70.cpp
 
@@ -214,7 +214,7 @@ void YS__trap_obj_flyjump(S172* s);  // 0x001722e8: definition moved into src/an
 // 00186c58: moved to src/anon/unit_00185d10.cpp
 void func_00186c58(u8* o, Q16* v, f32 s);
 
-void func_00194930(void);  // 0x00194930: definition moved into src/anon/unit_00194790.cpp
+void YS__AREAINFO__SetBgm(void);  // 0x00194930: definition moved into src/anon/unit_00194790.cpp
 }
 
 // 001a5a48: moved to src/anon/unit_001a4db0.cpp

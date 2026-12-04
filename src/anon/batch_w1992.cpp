@@ -17,16 +17,16 @@ struct Alc228f18 { AVT228f18* vt; };
 struct Mgr228f18 { u8 pad[20]; Alc228f18* a; };
 
 extern "C" {
-void func_001285f8(Obj128b38*, s32*, s32*);
-f32 func_00128750(Obj128b38*, Key128b38*, s32, s32, f32);
+void kn__MotionPrototype0__getTimeIndex(Obj128b38*, s32*, s32*);
+f32 kn__MotionPrototype0__calcFcurveValue(Obj128b38*, Key128b38*, s32, s32, f32);
 
 P16eb48* func_0016e920(u32);
 s32 func_0016f6f8(u32);
 s32 func_0016f770(u32);
 s32 func_0016f8d0(u32);
-u32 func_0016f470(P16eb48*, s32);
-u32 func_0016f4b8(P16eb48*, s32);
-u32 func_0016f520(P16eb48*, u32, s32);
+u32 YS__OBJENTRY__make_mdlx_path(P16eb48*, s32);
+u32 YS__OBJENTRY__make_apdx_path(P16eb48*, s32);
+u32 YS__OBJENTRY__make_mset_path(P16eb48*, u32, s32);
 u32 func_0016f6a0(P16eb48*, s32);
 void func_00170518(u32, s32, s32);
 void func_00170530(u32, s32, s32, s32);
@@ -94,7 +94,7 @@ extern u32 D_0034e948;
 extern u8 D_003628e0[];
 void func_0017f540(void*, s32, f32, f32);
 void func_001c0e60(Ob2dbd30*);
-void func_0011b6a8(MT2dbd30*);
+void fmatrix_set_identity(MT2dbd30*);
 u32 func_0016b0a0(u32);
 void func_0011b7b0(MT2dbd30*, u32);
 QW2dbd30* YS__OBJ__get_pos(Ob2dbd30*);

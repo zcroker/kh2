@@ -12,8 +12,8 @@ extern "C" u32 func_001703a8(u32);
 
 extern "C" u32 func_00292630(...);
 extern "C" u32 func_0016e920(...);
-extern "C" u32 func_0016f470(...);
-extern "C" void func_00170a90(...);
+extern "C" u32 YS__OBJENTRY__make_mdlx_path(...);
+extern "C" void YS__CACHE_BUFF__remove_by_name(...);
 extern "C" void YS__OBJENTRY__ReadRequest(...);
 extern "C" void func_00293cb8(...);
 extern "C" u32 func_002926a8(...);

@@ -12,12 +12,12 @@ struct CObj {
 };
 static inline int ge10k(s32 v) { return v >= 10000; }
 extern "C" {
-CEnt* func_00168b38(CArr*, s32, s32);
-void func_00168be8(s32);
-CHdr* func_0016fac8(s32);
+CEnt* bar_find_nth(CArr*, s32, s32);
+void bar_relocate(s32);
+CHdr* YS__CACHE_BUFF__heap_alloc(s32);
 void cbh_ctor_0016fba0(CHdr*, u32, s32, s32) asm("_ZN2YS10CACHE_BUFF6HEADERC1EPKcij");
 void* cbh_find_00170240(u32, s32) asm("_Z16ctarget_00170240jjjj");
-void func_001700e8(void*, s32);
+void YS__CACHE_BUFF__remove_header(void*, s32);
 void func_00170188(CHdr*);
 void func_00170178(void);
 s16 func_002ba3b8(s16, s32, s32, s32, s32, void (*)(void), CObj*);

@@ -33,7 +33,7 @@ struct W1811Homer { W1811V pos; u8 p10[0x20]; W1811V dir; W1811V vel; u8 p50[0xc
 extern f32 D_00349e10;
 
 extern "C" {
-W1811V func_00190388(W1811Tgt*);
+W1811V YS__TARGET__get_pos(W1811Tgt*);
 W1811V func_0017d348(W1811V*, W1811V*, f32);
 
 void func_001c6760(W1811Part* o);  // 0x001c6760: definition moved into src/anon/unit_001c5b90.cpp

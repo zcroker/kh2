@@ -14,7 +14,7 @@ extern u32 D_0033cc78[];
 void func_00109cc0(s32 i, u32 v);  // 00109cc0: moved to src/anon/unit_00109c30.cpp
 
 extern u32 D_00347050;
-void func_00113668(void*);
+void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
 void func_001153e8(void** p);  // 0x001153e8: definition moved into src/anon/unit_00114a90.cpp
 
@@ -28,7 +28,7 @@ extern u8 D_00348700;
 extern void* D_0032b96c;
 void func_0013ef90(void);
 void func_00102788(void*, u32, u32, void*);
-void func_0013efe8(void);  // 0x0013efe8: definition moved into src/anon/unit_0013ef70.cpp
+void dk__JumpEffect__outInit(void);  // 0x0013efe8: definition moved into src/anon/unit_0013ef70.cpp
 
 extern void* D_00349ef8;
 void func_003058a0(u32);
@@ -38,10 +38,10 @@ void sceDmaSend(void*, void*);
 
 u32 func_00139d78(void*);
 void dk__MISSION_GAUGE__close(void*);
-void func_0014fb00(void* p);  // 0x0014fb00: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__INFORMATION__closeMissionGauge(void* p);  // 0x0014fb00: definition moved into src/anon/unit_0014ecb8.cpp
 
 extern u8 D_0034d3c0[];
-u8 func_001678f0(void*);
+u8 pad_read_port(void*);
 // 00167b60: moved to src/anon/unit_00167358.cpp
 
 void func_0016adc8(void*, Vec4*);
@@ -53,17 +53,17 @@ extern void* D_004f6288;
 // 0016c7a0: moved to src/anon/unit_0016c770.cpp
 
 void YS__OBJ__set_wish_dir(void*, Vec4*);  // obj_set_float1644_from_pair
-void func_00171930(u8** p);  // 0x00171930: definition moved into src/anon/unit_00170f58.cpp
+void trap_obj_set_wish_dir(u8** p);  // 0x00171930: definition moved into src/anon/unit_00170f58.cpp
 
 void YS__OBJ__is_exist(void*);
 void func_00172e48(u8** p);  // 0x00172e48: definition moved into src/anon/unit_00171e58.cpp
 
 Vec4* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
-Vec4 func_0018d808(u8* b);  // 0x0018d808: definition moved into src/anon/unit_0018d050.cpp
+Vec4 YS__ATTACK__get_pos(u8* b);  // 0x0018d808: definition moved into src/anon/unit_0018d050.cpp
 
 struct Arg18f { void* a; u32 b; u32 c; f32 d; f32 e; };
 void YS__ATTACK_MAGIC__set_reaction_command(void*, u32, u32, f32, f32);
-void func_0018f9b8(Arg18f* p);  // 0x0018f9b8: definition moved into src/anon/unit_0018f140.cpp
+void YS__trap_attack_set_rc(Arg18f* p);  // 0x0018f9b8: definition moved into src/anon/unit_0018f140.cpp
 
 struct Node1995 { u8 pad[12]; u32 key; u32 pad2; Node1995* next; };
 extern Node1995* D_01c62140;

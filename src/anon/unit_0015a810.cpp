@@ -42,13 +42,13 @@ void func_0015a850() {
 
 // ---- 0x0015a8a0 (src/anon/batch_w9.cpp)
 namespace n0015a8a0 {
-u32 func_0016c3a8(u32, u32) asm("func_0016c3a8");
+u32 YS__OBJ__collect_collisions18(u32, u32) asm("YS__OBJ__collect_collisions18");
 extern u32 D_0034aa90 asm("D_0034aa90");
 extern u32 D_0034aa94 asm("D_0034aa94");
 void bc_make(void) asm("_ZN2dk14BlindCollision4makeEv");
 void bc_make(void) asm("_ZN2dk14BlindCollision4makeEv");
 void bc_make(void) {
-    D_0034aa94 = func_0016c3a8(D_0034aa90, 64);
+    D_0034aa94 = YS__OBJ__collect_collisions18(D_0034aa90, 64);
 }
 }  // namespace n0015a8a0
 

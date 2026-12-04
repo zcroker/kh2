@@ -126,7 +126,7 @@ kn__ModelSKL__drawNormal:
 .L00121e54:
 	beqz	$17,.L00122258
 	li	$2,1
-	jal	func_001344f8
+	jal	kn__Vif1__getPacketBuffer
 	nop
 	sw	$2,220($29)
 	sw	$0,228($29)
@@ -148,7 +148,7 @@ kn__ModelSKL__drawNormal:
 .L00121ea8:
 	lw	$4,220($29)
 .L00121eac:
-	jal	func_00109360
+	jal	draw_bind_texture
 	li	$5,2
 	lw	$5,220($29)
 	jal	func_00108730
@@ -206,7 +206,7 @@ kn__ModelSKL__drawNormal:
 	lhu	$7,18($15)
 	lui	$15,%hi(D_003a99f0)
 	addiu	$16,$15,%lo(D_003a99f0)
-	jal	func_00133078
+	jal	kn__TEXAnmWork__getActiveTEXAnmWork_2
 	move	$5,$16
 	lw	$13,200($29)
 	lhu	$10,18($13)
@@ -251,7 +251,7 @@ kn__ModelSKL__drawNormal:
 .L00122024:
 	lw	$22,0($30)
 	move	$5,$0
-	jal	func_00132d90
+	jal	kn__TEXAnmWork__getPixelData
 	move	$4,$22
 	move	$4,$22
 	beqz	$2,.L00122118
@@ -276,7 +276,7 @@ kn__ModelSKL__drawNormal:
 	move	$4,$22
 	move	$19,$2
 	move	$4,$22
-	jal	func_00132d90
+	jal	kn__TEXAnmWork__getPixelData
 	move	$5,$0
 	lw	$13,236($29)
 	lui	$14,0x3f0
@@ -853,7 +853,7 @@ kn__ModelSKL__drawNormal:
 	lw	$8,188($29)
 	lw	$9,192($29)
 	lw	$10,228($29)
-	jal	func_001219b8
+	jal	kn__ModelSKL__setTexfade
 	lw	$11,232($29)
 .L001228cc:
 	lw	$14,192($29)
@@ -870,9 +870,9 @@ kn__ModelSKL__drawNormal:
 	dsll32	$5,$5,0x7
 	ori	$5,$5,0x48
 .L001228fc:
-	jal	func_00108eb8
+	jal	kn__VU1DrawContext__setAlpha
 	nop
-	jal	func_00109008
+	jal	kn__VU1DrawContext__flush
 	lw	$4,196($29)
 .L0012290c:
 	lw	$5,0($18)

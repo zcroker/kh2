@@ -10,15 +10,15 @@ void TitleStart(bool) asm("_ZN2dk5Field10TitleStartEb");
 
 extern void* D_0034a42c;
 int func_00150bc0(void*);
-void func_00150940(void*, u32);
-void func_001507b8(void*, u32);
+void dk__INFORMATION_WINDOW__setMessage(void*, u32);
+void dk__INFORMATION_WINDOW__create(void*, u32);
 
-u32 func_00154ee8(void*);  // field24_state_code
+u32 dk__GAUGE_FRIEND__getBaseSqNum(void*);  // field24_state_code
 void func_00138c10(void*, u32);
 void func_00154408(void*, u32);
 
 void func_00167658(void*, int);
-u64 func_00167cd0(void*);
+u64 pad_remap_port(void*);
 
 
 
@@ -119,7 +119,7 @@ void TitleStart(bool flag);  // 0014a138: moved to src/anon/unit_00149fa8.cpp
 void dk__INFORMATION__openInformationWindow(u32 a);  // 0x0014f578: definition moved into src/anon/unit_0014ecb8.cpp
 
 // 00155410: moved to src/anon/unit_00153ea0.cpp
-void func_00155410(u8* p);
+void dk__GAUGE_FRIEND__cure(u8* p);
 
 // 00167e28: moved to src/anon/unit_00167358.cpp
 

@@ -11,25 +11,25 @@ struct List8 { u32 _0; u32 _4; Node38* head; };
 // 00102a38: moved to src/global/unit_001022c0.cpp
 
 extern u8 D_00346b08;
-void func_00113668(void*);
+void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
 void func_00114f38(void** self);  // 0x00114f38: definition moved into src/anon/unit_00114a90.cpp
 
-void func_0011b6a8_impl(void* dst) asm("_Z13func_0011b6a8Pv");
+void func_0011b6a8_impl(void* dst) asm("_Z20fmatrix_set_identityPv");
 extern Q16 D_003478f0[4];
 void func_0011b6a8_impl(void* dst);  // 0x0011b6a8: definition moved into src/anon/unit_0011b3f8.cpp
 
 extern u8 D_00347bd8;
-void func_00124c08(void*);  // set_vtbl_347b88
+void kn__Motion__dtor_base(void*);  // set_vtbl_347b88
 void func_00106420(void*);
-void func_00131770(void** self);  // 0x00131770: definition moved into src/anon/unit_00131418.cpp
+void kn__MotionRAW__dtor_delete(void** self);  // 0x00131770: definition moved into src/anon/unit_00131418.cpp
 
 struct Chunk { s16 type; u16 _2; u32 _4; u32 offs[1]; };
-void* func_00132068(Chunk* c, int i);  // 0x00132068: definition moved into src/anon/unit_00131418.cpp
+void* kn__getTextureData(Chunk* c, int i);  // 0x00132068: definition moved into src/anon/unit_00131418.cpp
 
 int obj_is_exist_00139768(void*) asm("_Z13func_00139768jjjjjjjj");
-void func_001394c0(void*);
-void func_00102750(u32);
+void dk__Obj2D__DestroyTask(void*);
+void TASK_MANAGER__destroy(u32);
 extern u32* D_00347f80;
 void func_001394d8(void* p);  // 0x001394d8: definition moved into src/anon/unit_001393c8.cpp
 
@@ -39,7 +39,7 @@ void func_00142900(u8* p, u32 a, u32 b);  // 0x00142900: definition moved into s
 
 int func_00139d78(void*);
 void dk__TIMER__close(void*);
-void func_0014f830(void* p);  // 0x0014f830: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__INFORMATION__closeHiTimer(void* p);  // 0x0014f830: definition moved into src/anon/unit_0014ecb8.cpp
 
 void dk__Sprite__create(u8*, u32, u32, u32, u32, u32);
 // 00158050: moved to src/anon/unit_00158050.cpp

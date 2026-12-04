@@ -230,7 +230,7 @@ extern u8 D_003619a8[] asm("D_003619a8");
 extern u32 D_00361998 asm("D_00361998");
 u8* worldmap__Manager__get2ldFile(void) asm("worldmap__Manager__get2ldFile");
 u32 func_001708f8(u8*, s32) asm("func_001708f8");
-u8* func_00168b38(u32, s32, s32) asm("func_00168b38");
+u8* bar_find_nth(u32, s32, s32) asm("bar_find_nth");
 void func_002ef1f8(u8*, u32, u32) asm("func_002ef1f8");
 void worldmap__RootWindow__execTask(void) asm("worldmap__RootWindow__execTask");
 void func_00102c18(s32, u32, void*) asm("func_00102c18");
@@ -246,8 +246,8 @@ void func_002befc0(u8* o)
     *(u32*)o = (u32)D_003619a8;
     D_00361998 = (u32)o;
     *(u32*)(o + 156) = func_001708f8(worldmap__Manager__get2ldFile(), -1);
-    u8* x = func_00168b38(*(u32*)(o + 156), 28, 0);                         
-    u8* y = func_00168b38(*(u32*)(o + 156), 29, 0);                         
+    u8* x = bar_find_nth(*(u32*)(o + 156), 28, 0);                         
+    u8* y = bar_find_nth(*(u32*)(o + 156), 29, 0);                         
     func_002ef1f8(o, *(u32*)(x + 8), *(u32*)(y + 8));
     *(u32*)(o + 4) |= 1;
     func_00102c18(1, 0x19258, (void*)worldmap__RootWindow__execTask);
@@ -266,7 +266,7 @@ void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(u8*) asm("YI__LAYOUT__LAYOUT");
 u32 worldmap__Manager__get2ldFile(void) asm("worldmap__Manager__get2ldFile");
 u32 func_001708f8(u32, s32) asm("func_001708f8");
-u8* func_00168b38(u32, s32, s32) asm("func_00168b38");
+u8* bar_find_nth(u32, s32, s32) asm("bar_find_nth");
 void func_002ef1f8(u8*, u32, u32) asm("func_002ef1f8");
 void func_00102c18(s32, s32, void*) asm("func_00102c18");
 void worldmap__RootWindow__RootWindow(u8* p) asm("worldmap__RootWindow__RootWindow");
@@ -281,8 +281,8 @@ void worldmap__RootWindow__RootWindow(u8* p)
     *(u8**)p = D_003619a8;
     D_00361998 = p;
     *(u32*)(p + 156) = func_001708f8(worldmap__Manager__get2ldFile(), -1);
-    u8* a = func_00168b38(*(u32*)(p + 156), 28, 0);                         
-    u8* b = func_00168b38(*(u32*)(p + 156), 29, 0);                         
+    u8* a = bar_find_nth(*(u32*)(p + 156), 28, 0);                         
+    u8* b = bar_find_nth(*(u32*)(p + 156), 29, 0);                         
     func_002ef1f8(p, *(u32*)(a + 8), *(u32*)(b + 8));
     *(u32*)(p + 4) |= 1;
     func_00102c18(1, 0x19258, &D_002bf308);
@@ -513,11 +513,11 @@ void func_002bf538(u8* p) {
 namespace n002bf5a0 {
 struct B2bf5a0 { u8 b0 : 1; };
 u8* func_001b6d70(u8) asm("func_001b6d70");
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void worldmap__Symbol___OVR_checkState(u8* p) asm("worldmap__Symbol___OVR_checkState");
 void worldmap__Symbol___OVR_checkState(u8* p) {
     u8* v = func_001b6d70((*(u8**)(p + 2808))[4]);                      
-    if (!((B2bf5a0*)(p + 2791))->b0 && ((B2bf5a0*)(v + 3))->b0) func_0016ac38(p, 0, 1, 0, 0);
+    if (!((B2bf5a0*)(p + 2791))->b0 && ((B2bf5a0*)(v + 3))->b0) YS__OBJ__start_pax(p, 0, 1, 0, 0);
 }
 }  // namespace n002bf5a0
 
@@ -548,7 +548,7 @@ void func_002c2228(u8) asm("func_002c2228");
 void func_002c2248(u8) asm("func_002c2248");
 void func_0017f540(void*, s32, f32, f32) asm("func_0017f540");
 void* func_0016abf8(W324Obj*, s32, s32, s32) asm("func_0016abf8");
-void* func_0016ac38(W324Obj*, s32, s32, s32, s32) asm("func_0016ac38");
+void* YS__OBJ__start_pax(W324Obj*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void func_001dc920(void*) asm("func_001dc920");
 void func_002f1990(void*) asm("func_002f1990");
 s32 func_00181500(s32) asm("func_00181500");
@@ -582,7 +582,7 @@ void worldmap__Symbol__setState(W324Obj* o, W324C4* p) {
         o->afc = 0;
     }
     if (big(p)) {
-        if (o->b00 == 0) o->b00 = func_0016ac38(o, 5, 1, 0, 0);
+        if (o->b00 == 0) o->b00 = YS__OBJ__start_pax(o, 5, 1, 0, 0);
     } else if (o->b00) {
         func_001dc920(o->b00);
         o->b00 = 0;
@@ -600,11 +600,11 @@ void worldmap__Symbol__setState(W324Obj* o, W324C4* p) {
 
 // ---- 002bf8a8 gap
 namespace n002bf8a8 {
-void func_0016ac38(u8*, s32, s32, s32, s32) asm("func_0016ac38");
+void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void start_effect_2bf8a8(u8*, s32, s32, s32) asm("_ZN2YS3OBJ12start_effectEiii");
 void func_002bf8a8(u8* p) asm("func_002bf8a8");
 void func_002bf8a8(u8* p) {
-    func_0016ac38(p, 2, 1, 0, 0);
+    YS__OBJ__start_pax(p, 2, 1, 0, 0);
     start_effect_2bf8a8(p, 1, 1, 0);
 }
 }  // namespace n002bf8a8
@@ -669,7 +669,7 @@ void func_002bf978(void)
 
 // ---- 002bf9d8 from src/anon/batch_owner1025.cpp
 namespace n002bf9d8 {
-void* func_00102c48(s32, s32, void (*)(void), s32) asm("func_00102c48");
+void* FIELD__CreateThread(s32, s32, void (*)(void), s32) asm("FIELD__CreateThread");
 void* func_001050d8(s32) asm("func_001050d8");
 void func_002bfa98(void*, void*, void*) asm("func_002bfa98");
 void func_002bfd90(void) asm("func_002bfd90");
@@ -677,7 +677,7 @@ void func_002bfdb0(void) asm("func_002bfdb0");
 void worldmap__Event__Event(void* arg) asm("worldmap__Event__Event");
 void worldmap__Event__Event(void* arg)
 {
-    u8* t = (u8*)func_00102c48(1, 15000, func_002bfd90, 16384);
+    u8* t = (u8*)FIELD__CreateThread(1, 15000, func_002bfd90, 16384);
     *(void (**)(void))(t + 48) = func_002bfdb0;
     func_002bfa98(func_001050d8(8), t, arg);
 }
@@ -1046,7 +1046,7 @@ struct O2c01a8 {
     V vc0;
 };
 extern f32 D_00349e10 asm("D_00349e10");
-V func_0017d748(V*, f32) asm("func_0017d748");
+V YS__MATH__Bezier4(V*, f32) asm("YS__MATH__Bezier4");
 void worldmap__Camera__update(O2c01a8*) asm("worldmap__Camera__update");
 s32 func_002c01a8(O2c01a8* p) asm("func_002c01a8");
 s32 func_002c01a8(O2c01a8* p) {
@@ -1061,7 +1061,7 @@ s32 func_002c01a8(O2c01a8* p) {
     } else {
         t = 1.0f;
     }
-    p->eye = func_0017d748(&p->v70, t);
+    p->eye = YS__MATH__Bezier4(&p->v70, t);
     {
         V d = n002bff98::lerp_2bff98(p->vb0, p->vc0, t);
         p->at = n002bff98::add_2bff98(p->eye, d);

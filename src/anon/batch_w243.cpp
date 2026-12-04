@@ -17,7 +17,7 @@ s32 func_0019bb58(w243_B*);
 s32 YS__OBJ__is_exist(w243_B*);
 s32 YS__OBJ__is_stop(w243_B*);
 static inline bool w243_kind(w243_A* a) { return (u8)(a->t->kind - 5) < 2; }
-s32 w243_ctarget(w243_A* a, w243_B* b) asm("_Z16ctarget_0018d940jjjj");
+s32 w243_ctarget(w243_A* a, w243_B* b) asm("_Z21YS__ATTACK__is_strikejjjj");
 s32 w243_ctarget(w243_A* a, w243_B* b);  // 0x0018d940: definition moved into src/anon/unit_0018d050.cpp
 
 struct w243_E2c { u8 pad[0xf8]; s32 len; u8 pad2[344 - 0xfc]; };

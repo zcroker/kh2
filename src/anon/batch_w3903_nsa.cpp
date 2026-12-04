@@ -53,7 +53,7 @@ extern Cand10ff08 D_003a9620[32];
 s32 func_0010fb10(Cam10ff08*);
 s32 func_0010f8d0(Cam10ff08*);
 s32 func_001137e0(Who10ff08*);
-Ent10ff08* func_001137e8(Who10ff08*);
+Ent10ff08* kn__FriendPersonality__getActionTable(Who10ff08*);
 s32 YS__SHEET__is_mpdrive(Other10ff08*);
 s32 func_0010f648(s32);
 s32 func_0010f600(Cam10ff08*);

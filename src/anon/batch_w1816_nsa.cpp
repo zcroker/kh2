@@ -35,7 +35,7 @@ extern W1816Vs D_004f6390;
 void func_0016e8a8(void);
 void func_0016e8b0(void);
 void func_002fd188(void (*)(void));
-void func_0011b6a8(W1816Mx*);
+void fmatrix_set_identity(W1816Mx*);
 void* func_001dc648(W1816Vs*);
 void func_0011b7b0(W1816Mx*, void*);
 // o->v = (object matrix) * (0,0,1,0), through a function-local static.

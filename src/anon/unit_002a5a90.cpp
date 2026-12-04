@@ -156,7 +156,7 @@ void Tz__JmBattle__GetEnableLimit() {
 // 002a5df0 (was src/anon/batch_w2408.cpp)
 namespace n002a5df0 {
 void func_00138c10(u8*, s32) asm("func_00138c10");
-s32 func_00192cc0(u8*, u32*, ...) asm("func_00192cc0");
+s32 YS__MESSAGE__Sprintf(u8*, u32*, ...) asm("YS__MESSAGE__Sprintf");
 // 0x0027b248: definition moved into src/anon/unit_0027a6d8.cpp
 
 struct W2408Name { u8 c[16]; };
@@ -211,7 +211,7 @@ void func_002a5df0(void) {
             Tz__MenuUtil__MakeQuestionStr(id, w + k * 64 + 0x110a0, 64);
         }
         *(u8**)(func_002891b8(D_0035f200, k) + 0x198) = w + k * 64 + 0x110a0;
-        s32 len = func_00192b30(func_00192cc0(((W2408Name*)(D_0035f5ec + 0x1f))[k].c, &D_00374ba8, v));
+        s32 len = func_00192b30(YS__MESSAGE__Sprintf(((W2408Name*)(D_0035f5ec + 0x1f))[k].c, &D_00374ba8, v));
         func_00192c90(func_00192048(19206), &((W2408Name*)(D_0035f5ec + 0x1f))[k].c[len]);
         if (ok && func_002aaa38(((s8*)D_0035f5ec)[i + 6])) {
             v = func_002aaab8(((s8*)D_0035f5ec)[i + 6]) ? D_00374bdc : D_00374bd8;
@@ -820,8 +820,8 @@ void func_00138c10(u8*, s32) asm("func_00138c10");
 void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 s32 func_00192048(s32) asm("func_00192048");
 s32 func_00192c40(s32, u8*) asm("func_00192c40");
-s32 func_00192cc0(u8*, const void*, ...) asm("func_00192cc0");
-void fmtv_00192cc0(u8*, const void*, ...) asm("func_00192cc0");
+s32 YS__MESSAGE__Sprintf(u8*, const void*, ...) asm("YS__MESSAGE__Sprintf");
+void fmtv_00192cc0(u8*, const void*, ...) asm("YS__MESSAGE__Sprintf");
 extern u8* D_0035f5f4 asm("D_0035f5f4");
 extern s8 D_0035f5fc asm("D_0035f5fc");
 extern s8 D_0035f5fd asm("D_0035f5fd");
@@ -888,7 +888,7 @@ void func_002a6e50(void)
                 if (i == 0) {
                     p = D_0035f5f4 + row * 32 + 0xda0;
                     *(u8**)(o + 408) = p;
-                    func_00192cc0(p + func_00192c40(func_00192048(D_00374bf8[0]), p), D_00374be0, sv[576] + 1);
+                    YS__MESSAGE__Sprintf(p + func_00192c40(func_00192048(D_00374bf8[0]), p), D_00374be0, sv[576] + 1);
                 } else {
                     *(s32*)(o + 408) = func_00192048(D_00374bf8[i]);
                 }
@@ -919,7 +919,7 @@ void func_002a6e50(void)
                         m = D_0035f5fd;
                     }
                     if (full) fmtv_00192cc0(p, D_00374be8, v, m);
-                    else func_00192cc0(p, D_00374be0, v, m);
+                    else YS__MESSAGE__Sprintf(p, D_00374be0, v, m);
                 }
             } else if (full) {
                 *(s32*)(o + 408) = func_00192048(0x36f8);

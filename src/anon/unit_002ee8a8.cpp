@@ -22,14 +22,14 @@ extern f32 D_00349e10;
 void func_002edf28(u8*);
 void YS__OBJDATA__clear(u8*);
 void func_001a92d8(u8*, u32, s32);
-void func_00106ab8(u8*);
+void kn__Projection__Projection(u8*);
 void func_00108698(u8*);
 void** func_001a93e8(u8*);
 u32 func_001a9420(u8*);
 void func_0011e260(u32, u32);
 void kn__Projection__set(u8*, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void kn__Projection__calcMatrix(u8*);
-void func_0011b6a8(u8*);
+void fmatrix_set_identity(u8*);
 void func_00106ac8(u8*);
 void func_001a9350(u8*);
 void func_00106420(u8*);
@@ -38,9 +38,9 @@ void func_0011c4e8(s32, void*, s32, s32, s32, s32, f32);
 void func_0011cdf0(s32, void*, void*, void*, s32);
 void sceGsSyncPath(s32, s32);
 void kn__ModelObj__setTexanm(s32, s32);
-Ent2eef08* func_00168b38(u32, s32, s32);
-void func_00189f20(u32, void (*)(u8*, u8*), u32, f32);
-void func_0018a008(u32, s32 (*)(u8*), void*, f32, f32);
+Ent2eef08* bar_find_nth(u32, s32, s32);
+void YS__ANMATR__each_range(u32, void (*)(u8*, u8*), u32, f32);
+void YS__ANMATR__each_trigger(u32, s32 (*)(u8*), void*, f32, f32);
 s32 func_002bc1e8(s32);
 }
 
@@ -74,7 +74,7 @@ static inline void ViewInit(u8* p, u32 a, u32 b) {
     *(u32*)p = (u32)D_00363860;
     YS__OBJDATA__clear(p + 44);
     func_001a92d8(p + 44, b, 0);
-    func_00106ab8(p + 80);
+    kn__Projection__Projection(p + 80);
     func_00108698(p + 400);
     func_002eeee8((Seq2ee8a8*)(p + 456), p);
     void** v = func_001a93e8(p + 44);
@@ -90,7 +90,7 @@ static inline void ViewInit(u8* p, u32 a, u32 b) {
     *(u8*)(p + 411) = 0xff;
     kn__Projection__set(p + 80, 512.0f, 0.799999952f, 0.866666615f, 2048.0f, 2048.0f, 1.0f, 16770000.0f, 1.0f, 4000000.0f, 256.0f, 208.0f);
     kn__Projection__calcMatrix(p + 80);
-    func_0011b6a8(p + 336);
+    fmatrix_set_identity(p + 336);
     ((V4*)(p + 384))->set(0.0f, 0.0f, 500.0f, 1.0f);
 }
 
@@ -174,8 +174,8 @@ void func_002eeee8(Seq2ee8a8* s, u8* user) {
 }
 
 void func_002eef08(Seq2ee8a8* s, u32 id, f32 len) {
-    s->src = (VObj*)func_00168b38(id, 9, 0)->v;
-    s->target = func_00168b38(id, 16, 0)->v;
+    s->src = (VObj*)bar_find_nth(id, 9, 0)->v;
+    s->target = bar_find_nth(id, 16, 0)->v;
     VObj* o = s->src;
     s->t = len;
     s->len = (f32)o->vt->get(o);
@@ -223,7 +223,7 @@ void func_002ef028(Seq2ee8a8* s, f32 dt) {
             }
         }
     }
-    if (s->target) func_00189f20(s->target, seq_2ef148, (u32)s->user, dt);
+    if (s->target) YS__ANMATR__each_range(s->target, seq_2ef148, (u32)s->user, dt);
     s->busy = 0;
 }
 
@@ -235,7 +235,7 @@ void seq_2ef148(u8* ev, u8* user) {
 s32 seq_2ef1b8(u8* ev);
 
 void func_002ef180(Seq2ee8a8* s, f32 from, f32 to) {
-    if (s->target) func_0018a008(s->target, seq_2ef1b8, s, from, to);
+    if (s->target) YS__ANMATR__each_trigger(s->target, seq_2ef1b8, s, from, to);
 }
 
 s32 seq_2ef1b8(u8* ev) {

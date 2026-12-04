@@ -16,7 +16,7 @@ void func_001a5e38(void);
 void func_001ba740(void);
 void func_001b24c8(void);
 void func_001bb468(void);
-void func_001922c8(s32);
+void YS__MESSAGE__Exit(s32);
 void func_001b83d0(void);
 void func_00197be8(void);
 struct Info2c { s8 pad[0x2c]; s8 limit; };
@@ -26,7 +26,7 @@ void func_001dc920(void*);
 void func_00175928(void*);
 extern void* D_0034e948;
 s32 YS__OBJ__is_exist(void*);
-void* func_0018ee10(void*);
+void* YS__ATTACK__Each(void*);
 s32 func_001a15d0(s32);
 s32 func_001a1540(s32);
 void func_00239bf8(void*, s32);
@@ -38,7 +38,7 @@ extern u8 D_00350a70[];
 extern u8 D_00350a56;
 void func_001c6ee8(void*);
 void* func_001c16f0(void*, void*);
-void* func_00186078(void*);
+void* YS__BTLOBJ__Each(void*);
 extern u32 D_0034f240;
 void func_001e7798(void*, void*);
 extern void* D_01d9e6e4;
@@ -91,7 +91,7 @@ void func_00239870(void*);
 void func_002361d0(void*);
 
 // Picks a state from four thresholds; 1/2 force a value, the others keep the current one.
-void func_00148638(u32, u8* o, f32 x);  // 0x00148638: definition moved into src/anon/unit_00147140.cpp
+void dk__OctDrawFile__calcLODLevel(u32, u8* o, f32 x);  // 0x00148638: definition moved into src/anon/unit_00147140.cpp
 
 // 00158450: moved to src/harata/libdk/cameraconfig.cpp
 
@@ -105,7 +105,7 @@ void AreaExit(void);  // 0x00169308: definition moved into src/anon/unit_00168aa
 // 0017a6c8: moved to src/yasui/libys/player.cpp
 
 // Replaces every entry's key `key` with `val`.
-void func_0018ef98(s32 key, s32 val);  // 0x0018ef98: definition moved into src/anon/unit_0018d050.cpp
+void YS__ATTACK__Replace(s32 key, s32 val);  // 0x0018ef98: definition moved into src/anon/unit_0018d050.cpp
 
 s32 func_001a1658(s32 x);  // 0x001a1658: definition moved into src/anon/unit_0019fb70.cpp
 

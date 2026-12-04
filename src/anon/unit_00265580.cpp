@@ -304,8 +304,8 @@ s32 func_0028b040(u32) asm("func_0028b040");
 u32 func_002670a0(s32) asm("func_002670a0");
 u32 func_00257070(s32) asm("func_00257070");
 u8* func_00281180(u32, s32) asm("func_00281180");
-s32 func_00192cc0(u8*, const char*, ...) asm("func_00192cc0");
-s32 func_00188bb0(u32, u32) asm("func_00188bb0");
+s32 YS__MESSAGE__Sprintf(u8*, const char*, ...) asm("YS__MESSAGE__Sprintf");
+s32 YS__PARTRAM__get_next_exp(u32, u32) asm("YS__PARTRAM__get_next_exp");
 u8 func_00267150(s32) asm("func_00267150");
 u8* YS__SAVERAM_BATTLE__get_formram(u8*, u32) asm("YS__SAVERAM_BATTLE__get_formram");
 u8 func_001d5c70(u32, u8*) asm("func_001d5c70");
@@ -336,28 +336,28 @@ void func_00265c78(void) {
         u8* o;
         if (v) o = func_00281180(D_0035f010, k);
         else o = *(u8**)D_0035f0e4;
-        func_00192cc0(D_0035f0e4 + 0x524, D_00373370, *(u8*)(*(u32*)(o + 0x244) + 0xF));
-        func_00192cc0(D_0035f0e4 + 0x544, D_00373370, *(s32*)(sv + 0x11F0));
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x524, D_00373370, *(u8*)(*(u32*)(o + 0x244) + 0xF));
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x544, D_00373370, *(s32*)(sv + 0x11F0));
         u32 y = *(u32*)(o + 0x254);
-        func_00192cc0(D_0035f0e4 + 0x564, D_00373370, func_00188bb0(*(u32*)(o + 0x244), y));
-        { s32 b = *(s32*)(o + 4); func_00192cc0(D_0035f0e4 + 0x584, D_00373378, *(s32*)(o + 0), b); }
-        func_00192cc0(D_0035f0e4 + 0x5A4, D_00373378, *(s32*)(o + 0x180), *(s32*)(o + 0x184));
-        func_00192cc0(D_0035f0e4 + 0x5C4, D_00373378, func_00267150(k), *(u16*)(o + 0x18E));
-        func_00192cc0(D_0035f0e4 + 0x664, D_00373370, *(u16*)(o + 0x188));
-        func_00192cc0(D_0035f0e4 + 0x684, D_00373370, *(u16*)(o + 0x18A));
-        func_00192cc0(D_0035f0e4 + 0x6A4, D_00373370, *(u16*)(o + 0x18C));
-        func_00192cc0(D_0035f0e4 + 0x6C4, D_00373380, 100 - o[0x1A9]);
-        func_00192cc0(D_0035f0e4 + 0x6E4, D_00373380, 100 - o[0x1AA]);
-        func_00192cc0(D_0035f0e4 + 0x704, D_00373380, 100 - o[0x1AB]);
-        func_00192cc0(D_0035f0e4 + 0x724, D_00373380, 100 - o[0x1AC]);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x564, D_00373370, YS__PARTRAM__get_next_exp(*(u32*)(o + 0x244), y));
+        { s32 b = *(s32*)(o + 4); YS__MESSAGE__Sprintf(D_0035f0e4 + 0x584, D_00373378, *(s32*)(o + 0), b); }
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x5A4, D_00373378, *(s32*)(o + 0x180), *(s32*)(o + 0x184));
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x5C4, D_00373378, func_00267150(k), *(u16*)(o + 0x18E));
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x664, D_00373370, *(u16*)(o + 0x188));
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x684, D_00373370, *(u16*)(o + 0x18A));
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x6A4, D_00373370, *(u16*)(o + 0x18C));
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x6C4, D_00373380, 100 - o[0x1A9]);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x6E4, D_00373380, 100 - o[0x1AA]);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x704, D_00373380, 100 - o[0x1AB]);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x724, D_00373380, 100 - o[0x1AC]);
         if (v == 0) {
-            if (*(u32*)(D_0035f0e4 + 0x18) & 0x40) func_00192cc0(D_0035f0e4 + 0x5E4, D_00373378, o[0x1B1], o[0x1B2]);
-            if (*(u32*)(D_0035f0e4 + 0x18) & 0x80) func_00192cc0(D_0035f0e4 + 0x604, D_00373370, sv[0x1210]);
-            if (*(u32*)(D_0035f0e4 + 0x18) & 0x20000) func_00192cc0(D_0035f0e4 + 0x744, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 1)[2]);
-            if (*(u32*)(D_0035f0e4 + 0x18) & 0x100) func_00192cc0(D_0035f0e4 + 0x624, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 2)[2]);
-            if (*(u32*)(D_0035f0e4 + 0x18) & 0x40000) func_00192cc0(D_0035f0e4 + 0x764, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 3)[2]);
-            if (*(u32*)(D_0035f0e4 + 0x18) & 0x200) func_00192cc0(D_0035f0e4 + 0x644, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 4)[2]);
-            if (*(u32*)(D_0035f0e4 + 0x18) & 0x80000) func_00192cc0(D_0035f0e4 + 0x784, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 5)[2]);
+            if (*(u32*)(D_0035f0e4 + 0x18) & 0x40) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x5E4, D_00373378, o[0x1B1], o[0x1B2]);
+            if (*(u32*)(D_0035f0e4 + 0x18) & 0x80) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x604, D_00373370, sv[0x1210]);
+            if (*(u32*)(D_0035f0e4 + 0x18) & 0x20000) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x744, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 1)[2]);
+            if (*(u32*)(D_0035f0e4 + 0x18) & 0x100) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x624, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 2)[2]);
+            if (*(u32*)(D_0035f0e4 + 0x18) & 0x40000) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x764, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 3)[2]);
+            if (*(u32*)(D_0035f0e4 + 0x18) & 0x200) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x644, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 4)[2]);
+            if (*(u32*)(D_0035f0e4 + 0x18) & 0x80000) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x784, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 5)[2]);
         }
         break;
     }
@@ -365,31 +365,31 @@ void func_00265c78(void) {
         u8* o = ((u8**)D_0035f0e4)[v];
         u8* inf = YS__SAVERAM_BATTLE__get_formram(sv, v);
         d = 0;
-        func_00192cc0(D_0035f0e4 + 0x524, D_00373370, lv = inf[2]);
-        func_00192cc0(D_0035f0e4 + 0x544, D_00373370, func_001d5c70(v, inf));
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x524, D_00373370, lv = inf[2]);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x544, D_00373370, func_001d5c70(v, inf));
         nx = func_001d5c10(v, inf);
         if (nx) d = *(s32*)(nx + 4) - *(s32*)(inf + 4);
-        func_00192cc0(D_0035f0e4 + 0x564, D_00373370, d);
-        func_00192cc0(D_0035f0e4 + 0x584, D_00373370, lv + 2);
-        func_00192cc0(D_0035f0e4 + 0x664, D_00373370, *(u16*)(o + 0x188));
-        func_00192cc0(D_0035f0e4 + 0x684, D_00373370, *(u16*)(o + 0x18A));
-        func_00192cc0(D_0035f0e4 + 0x6A4, D_00373370, *(u16*)(o + 0x18C));
-        func_00192cc0(D_0035f0e4 + 0x6C4, D_00373380, 100 - o[0x1A9]);
-        func_00192cc0(D_0035f0e4 + 0x6E4, D_00373380, 100 - o[0x1AA]);
-        func_00192cc0(D_0035f0e4 + 0x704, D_00373380, 100 - o[0x1AB]);
-        func_00192cc0(D_0035f0e4 + 0x724, D_00373380, 100 - o[0x1AC]);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x564, D_00373370, d);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x584, D_00373370, lv + 2);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x664, D_00373370, *(u16*)(o + 0x188));
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x684, D_00373370, *(u16*)(o + 0x18A));
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x6A4, D_00373370, *(u16*)(o + 0x18C));
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x6C4, D_00373380, 100 - o[0x1A9]);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x6E4, D_00373380, 100 - o[0x1AA]);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x704, D_00373380, 100 - o[0x1AB]);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x724, D_00373380, 100 - o[0x1AC]);
         break;
     }
     case 6: {
         d = 0;
         func_00281180(D_0035f010, 0);
         lv = sv[0x1036];
-        func_00192cc0(D_0035f0e4 + 0x524, D_00373370, lv);
-        func_00192cc0(D_0035f0e4 + 0x544, D_00373370, func_001d5d20());
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x524, D_00373370, lv);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x544, D_00373370, func_001d5d20());
         nx = func_001d5cd0();
         if (nx) d = *(s32*)(nx + 4) - *(s32*)(sv + 0x11F4);
-        func_00192cc0(D_0035f0e4 + 0x564, D_00373370, d);
-        func_00192cc0(D_0035f0e4 + 0x584, D_00373370, lv + 2);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x564, D_00373370, d);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x584, D_00373370, lv + 2);
         break;
     }
     }

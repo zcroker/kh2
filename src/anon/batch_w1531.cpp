@@ -9,7 +9,7 @@ struct W1531_Lst { s32 n; W1531_Ob* o; s32 k; s32 pad; W1531_E32 arr[1]; };
 
 extern "C" {
 extern W1531_TL D_004f6290;
-void func_0016cab8(W1531_TT*);
+void YS__VM__dtor(W1531_TT*);
 void func_0016c7d8(W1531_TT*);
 
 // 0016d110: moved to src/anon/unit_0016c770.cpp

@@ -284,7 +284,7 @@ void func_00293350(u32 a, u32 b, u32 c) {
 
 // 002933b8 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002933b8 {
-u32 func_00175f68(u32, u32, u32, u32) asm("_Z13func_00175f68jjjj");
+u32 YS__PARTY__ChangeWeapon(u32, u32, u32, u32) asm("_Z23YS__PARTY__ChangeWeaponjjjj");
 /*TARGET 002933b8*/
 // 00292550: moved to src/anon/unit_00290f78.cpp
 
@@ -292,7 +292,7 @@ u32 func_002933b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002933b8jjjj");
 // 00292550: moved to src/anon/unit_00290f78.cpp
 
 u32 func_002933b8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00175f68(a0, ((u32)(*(u32*)((u32)(a0) + 4u))), ((u32)(*(u32*)((u32)(a0) + 8u))), ((u32)(*(u32*)((u32)(a0) + 12u))));
+    return YS__PARTY__ChangeWeapon(a0, ((u32)(*(u32*)((u32)(a0) + 4u))), ((u32)(*(u32*)((u32)(a0) + 8u))), ((u32)(*(u32*)((u32)(a0) + 12u))));
 }
 }  // namespace n002933b8
 
@@ -379,7 +379,7 @@ extern u8 D_0035f4f0 asm("D_0035f4f0");
 union SeReqRef { SeReq* p; s16 h; };
 extern SeReqRef D_0035f4e8 asm("D_0035f4e8");
 TaskInfo* func_00103eb0(void) asm("func_00103eb0");
-s32 func_00102a38(u32, void (*)(void)) asm("func_00102a38");
+s32 TASK_MANAGER__hasTask(u32, void (*)(void)) asm("TASK_MANAGER__hasTask");
 // list_contains_id
 void func_002933b8(void) asm("func_002933b8");
 u32* func_001a8bd0(s32) asm("func_001a8bd0");
@@ -389,7 +389,7 @@ void func_00293350(s16, s16, s16) asm("func_00293350");
 void Tz__ChgWeapon__Update(void) asm("Tz__ChgWeapon__Update");
 void Tz__ChgWeapon__Update(void) {
     if (D_0035f4f0) return;
-    if (func_00102a38(func_00103eb0()->name, func_002933b8)) return;
+    if (TASK_MANAGER__hasTask(func_00103eb0()->name, func_002933b8)) return;
     s32 id = func_001a8c10(func_001a8bd0(-1), 3);
     s32 found = -1;
     for (s32 pass = 0; pass < 2; pass++) {
@@ -417,7 +417,7 @@ void Tz__ChgWeapon__Update(void) {
 // 00293668 (was src/anon/batch_w44.cpp)
 namespace n00293668 {
 u8* func_00103eb0(void) asm("func_00103eb0");
-s32 func_00102a38(void*, void*) asm("func_00102a38");
+s32 TASK_MANAGER__hasTask(void*, void*) asm("TASK_MANAGER__hasTask");
 void func_002933b8(void) asm("func_002933b8");
 // Tz::LoadDataIsFlushing(): true while load data is still being flushed.
 // 00292630: moved to src/anon/unit_00292620.cpp
@@ -427,7 +427,7 @@ extern s16* D_0035f4e8 asm("D_0035f4e8");
 s32 func_00293668(void) asm("func_00293668");
 s32 func_00293668(void) {
     s32 r = 0;
-    if (!func_00102a38(*(void**)(func_00103eb0() + 4), (void*)func_002933b8)) {  // list_contains_id
+    if (!TASK_MANAGER__hasTask(*(void**)(func_00103eb0() + 4), (void*)func_002933b8)) {  // list_contains_id
         s16* p = D_0035f4e8;
         for (s32 i = 0; i < 8; i++, p += 3) {
             if (*p >= 0) { r = 1; break; }
@@ -579,7 +579,7 @@ u32 ChgMember::isLoadExec() {
 // 002938f0 (was src/tozawa/chg_member.cpp)
 namespace Tz { // method 002938f0
 extern u8 D_0035f4f9 asm("D_0035f4f9");
-u32 func_00102a38(...) asm("func_00102a38");
+u32 TASK_MANAGER__hasTask(...) asm("TASK_MANAGER__hasTask");
 // list_contains_id
 extern "C" u32 func_00103eb0(...) asm("func_00103eb0");
 u32 YS__CACHE_BUFF__IsFlushing(...) asm("YS__CACHE_BUFF__IsFlushing");
@@ -589,7 +589,7 @@ u32 ChgMember::isLoadFinish() {
     if (D_0035f4f9 == 0) {
         return 0;
     }
-    if (func_00102a38(*(u32*)(func_00103eb0() + 4), (u32)&D_00293848) != 0) {  // list_contains_id
+    if (TASK_MANAGER__hasTask(*(u32*)(func_00103eb0() + 4), (u32)&D_00293848) != 0) {  // list_contains_id
         return 0;
     }
     return (YS__CACHE_BUFF__IsFlushing() ^ 1) & 0xff;
@@ -676,14 +676,14 @@ namespace n00293b70 {
 // 0028cc08: moved to src/anon/unit_0028c878.cpp
 
 u8* func_00103eb0(void) asm("func_00103eb0");
-u8 func_00102a38(u32, void (*)(void)) asm("func_00102a38");
+u8 TASK_MANAGER__hasTask(u32, void (*)(void)) asm("TASK_MANAGER__hasTask");
 // list_contains_id
 void func_00293b08(void) asm("func_00293b08");
 u32 ChgMember_isExec(void) asm("_ZN2Tz9ChgMember18isExecChangeMemberEv");
 /*TARGET 00293b70*/
 u32 ChgMember_isExec(void) asm("_ZN2Tz9ChgMember18isExecChangeMemberEv");
 u32 ChgMember_isExec(void) {
-    return func_00102a38(*(u32*)(func_00103eb0() + 4), func_00293b08);  // list_contains_id
+    return TASK_MANAGER__hasTask(*(u32*)(func_00103eb0() + 4), func_00293b08);  // list_contains_id
 }
 }  // namespace n00293b70
 
@@ -748,8 +748,8 @@ void func_00293bd0(u32 a0, u32 a1, u32 a2) {
 namespace Tz { // method 00293c40
 u32 func_00292630(...) asm("func_00292630");
 u32 func_0016e920(...) asm("func_0016e920");
-u32 func_0016f470(...) asm("func_0016f470");
-void func_00170a90(...) asm("func_00170a90");
+u32 YS__OBJENTRY__make_mdlx_path(...) asm("YS__OBJENTRY__make_mdlx_path");
+void YS__CACHE_BUFF__remove_by_name(...) asm("YS__CACHE_BUFF__remove_by_name");
 void YS__OBJENTRY__ReadRequest(...) asm("YS__OBJENTRY__ReadRequest");
 extern u8 D_0035f4b8 asm("D_0035f4b8");
 /*TARGET 00293c40*/
@@ -758,8 +758,8 @@ void JMData::LoadObjRequest(s32 a0, bool a1) {
     func_00292630((u32)a0);
     if (flag != 0) {
         u32 v = func_0016e920((u32)a0 | 0x30000000);
-        v = func_0016f470(v, 0);
-        func_00170a90(v);
+        v = YS__OBJENTRY__make_mdlx_path(v, 0);
+        YS__CACHE_BUFF__remove_by_name(v);
     }
     YS__OBJENTRY__ReadRequest((u32)a0 | 0x30000000, 5103, 30);
     D_0035f4b8 = 1;

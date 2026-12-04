@@ -35,7 +35,7 @@ void wtarget_00168068(u32 a, u32 b, u32, u32) asm("_Z16wtarget_00168068jjjj");
 extern u8 D_00372940[];
 extern u32 D_0035f3d4; extern u32 D_0035ef68; extern u32 D_0035ef64; extern u32 D_0035f03c;
 u8* func_00257770(void);
-u32 func_00192cc0(u8*, u8*);
+u32 YS__MESSAGE__Sprintf(u8*, u8*);
 s32 func_00192b30(u32);
 u32 func_00192048(s32);
 s32 func_00192c90(u32, u8*);

@@ -273,7 +273,7 @@ struct U24_W80Own { u8 pad[2548]; u8* heap; };
 
 
 extern "C" {
-U0_Hdr* func_00120800(U0_Obj*);  // obj_get_sub_ptr_by12
+U0_Hdr* kn__ModelSKL__getShadowData(U0_Obj*);  // obj_get_sub_ptr_by12
 u32 func_001319d8(u32, f32);
 void func_0013b348(u32);
 void YI__IMAGE__Init(u8*, u32);
@@ -282,14 +282,14 @@ void YI__IMAGE__ClutGray(u8*, f32);
 void func_002367c8(u8*);  // obj_dispatch_bitfield64
 void func_0013d4c8(void);
 u8* func_0013cb80(void);  // get_global_358050
-void func_001387f8(u8*, u32, u8*, u32);
+void dk__Sprite__initSqd(u8*, u32, u8*, u32);
 void func_0013b2d8(f32);
 s32 func_00158450(U0_Inp*);
 s32 func_001584a0(U0_Inp*);
 void func_0013fda0(U0_Body*);
 void func_0013fdc8(U0_Body*);
 void func_00106420(void*);
-U0_Info* func_0018a1b8(u32, u32, U0_Info*);  // find_byte1_entry
+U0_Info* YS__COLLISION_DATA__select(u32, u32, U0_Info*);  // find_byte1_entry
 u32 func_001b7850(U0_Chr*, u32, u32);
 s32 func_0016f460(void);
 void func_002fee78(char*, const char*, ...);
@@ -298,7 +298,7 @@ s32 func_0016f770(u32);  // in_id_special_range
 s32 func_00170978(char*);
 char* func_002ff8b0(char*, s32);
 void func_002ff2e8(char*, const char*);
-void func_001700e8(U0_Blk*, u32);
+void YS__CACHE_BUFF__remove_header(U0_Blk*, u32);
 s32 func_0019c090(U0_Act*);  // obj_is_enabled
 s32 YS__OBJ__can_control(U0_Act*);  // vtable_call_slot64_flags
 U0_Mot* func_00177860(U0_Act*);
@@ -314,7 +314,7 @@ void* YS__UNIT__GetPath(u32);
 HasF4* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
 void* func_002cd018(U1_Eff*, void*, HasF4*, f32);
 s32 func_001d96e8(s32, s32);
-void func_00192cc0(char*, const char*, s32);
+void YS__MESSAGE__Sprintf(char*, const char*, s32);
 void func_00192e50(u32, char*, u32, char*, char*, char*, char*, char*, char*);
 s32 func_0019f528(u8*, s32);  // test_bit_by_index
 s32 func_0019f550(u8*, s32);  // test_bit_addressable
@@ -324,7 +324,7 @@ void YS__LEVELUP__ShowEffect(U2_GrowOwn*);
 void func_001a1460(u32);
 s32 YS__BTLOBJ__is_damage_motion(u32);
 f32 func_00184a90(U4_Mover*);
-void func_0017f488(u8*, u32, f32, f32);
+void YS__MOTION__start_2(u8*, u32, f32, f32);
 void func_001e8fe0(U5_Rot*, s32*);
 void func_0021efa8(U6_Osc*, u32);
 s32 sa__EVENT__checkStart(s32);
@@ -408,13 +408,13 @@ static inline bool func_00179450_busy(U0_Act* a) { bool b = func_0019c090(a) || 
 // clear the low two flag bits of every entry matching id (-1 = all)
 void kn__ModelSKL__hidePart(U0_Obj* p, u8* flags, s32 id);  // 0x001214c0: definition moved into src/anon/unit_00120520.cpp
 void func_00131da8(U0_Node* n);  // 0x00131da8: definition moved into src/anon/unit_00131418.cpp
-void func_0013d550(u32 a, u32 b);  // 0x0013d550: definition moved into src/anon/unit_0013a8b8.cpp
+void dk__COMMAND_DRAW__setSpecialCommandImage(u32 a, u32 b);  // 0x0013d550: definition moved into src/anon/unit_0013a8b8.cpp
 // 00159fd0: moved to src/harata/libdk/targetcamera.cpp
 // unlink n from the active list and return it to the pool
 void func_00165768(U0_Link* n);  // 0x00165768: definition moved into src/anon/unit_001656b8.cpp
 void func_0016a1b8(U0_Chr* c, u32 id);  // 0x0016a1b8: definition moved into src/anon/unit_00169f98.cpp
 // build a resource path into buf
-char* func_0016f520(U0_Res* r, u32 key, char* buf);  // 0x0016f520: definition moved into src/anon/unit_0016e8f8.cpp
+char* YS__OBJENTRY__make_mset_path(U0_Res* r, u32 key, char* buf);  // 0x0016f520: definition moved into src/anon/unit_0016e8f8.cpp
 u32 func_00170b30(u32 size);  // 0x00170b30: definition moved into src/anon/unit_0016e8f8.cpp
 // 00179450: moved to src/yasui/libys/player.cpp
 

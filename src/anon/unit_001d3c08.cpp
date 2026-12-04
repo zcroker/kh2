@@ -531,11 +531,11 @@ namespace n001d4818 {
 struct B4 { u8 b[4]; };
 extern B4 D_01d5ba58[] asm("D_01d5ba58");
 extern B4 D_0036e4d0[] asm("D_0036e4d0");
-void func_0013d550(u32, u32) asm("func_0013d550");
+void dk__COMMAND_DRAW__setSpecialCommandImage(u32, u32) asm("dk__COMMAND_DRAW__setSpecialCommandImage");
 void func_001d4818(u32* p, s32 a1, u32 a2, u32 a3, u32 a4) asm("func_001d4818");
 void func_001d4818(u32* p, s32 a1, u32 a2, u32 a3, u32 a4) {
     p[0] = a1;
-    func_0013d550(a2, a3);
+    dk__COMMAND_DRAW__setSpecialCommandImage(a2, a3);
     p[1] = a4;
     if (a1 == 3) {
         for (u32 i = 0; i < 3; i++) D_01d5ba58[i] = D_0036e4d0[i];
@@ -546,11 +546,11 @@ void func_001d4818(u32* p, s32 a1, u32 a2, u32 a3, u32 a4) {
 // 001d48b0 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d48b0 {
 struct Obj { u32 f0; u32 f4; };
-void func_0013d620(Obj*) asm("func_0013d620");
+void dk__COMMAND_DRAW__resetSpecialCommandImage(Obj*) asm("dk__COMMAND_DRAW__resetSpecialCommandImage");
 void func_001d48b0(Obj* o) asm("func_001d48b0");
 void func_001d48b0(Obj* o) {
     if (o->f0 != 0) {
-        func_0013d620(o);
+        dk__COMMAND_DRAW__resetSpecialCommandImage(o);
         o->f0 = 0;
         o->f4 = 0;
     }
@@ -664,7 +664,7 @@ u32 func_001d4bd8(u32 a0, u32 a1, u32 a2) asm("func_001d4bd8");
 u32 func_001d4bd8(u32 a0, u32 a1, u32 a2) {
     u32 s17 = a0 + 12;
     u32 s18 = a2;
-    u32 s16 = func_0016b740(2113);
+    u32 s16 = YS__OBJ__SearchByEntry(2113);
     u32 ret = 0;
 
     if (YS__OBJ__is_exist(s16) == 0) {

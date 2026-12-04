@@ -30,11 +30,11 @@ s32 YS__OBJ__is_stop(C6*);
 void func_001d7a50(void*);
 void func_00180ce0(O6*);
 void YS__ANMATR__Reset(O6*);
-R6* func_00168b38(void*, s32, s32);
+R6* bar_find_nth(void*, s32, s32);
 void func_00180800(O6*, s32);
 void func_001807d0(O6*, f32);
-void func_0017eee8(O6*, f32, f32);
-void func_0017f938(O6*);
+void YS__MOTION__start_blend(O6*, f32, f32);
+void YS__MOTION__exec(O6*);
 void func_001807a0(O6*, f32, f32);
 
 // 0017efa0: moved to src/yasui/libys/motion.cpp

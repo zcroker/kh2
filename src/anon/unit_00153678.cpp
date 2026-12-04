@@ -294,8 +294,8 @@ void func_00153cc8(u8*, u32, s32, u32, s32) asm("func_00153cc8");
 s32 func_0013a9d0(void) asm("func_0013a9d0");
 void func_00236bb8(u8*, f32) asm("func_00236bb8");
 /*TARGET 00153d70*/
-u8* func_00153d70(u32 a, u32 b) asm("func_00153d70");
-u8* func_00153d70(u32 a, u32 b)
+u8* dk__Layout__create(u32 a, u32 b) asm("dk__Layout__create");
+u8* dk__Layout__create(u32 a, u32 b)
 {
     u8* o = func_0023ee30(164);
     *(u32*)(o + 12) = 0;

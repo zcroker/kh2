@@ -31,4 +31,4 @@ void func_00102670(W2374Link*, s32);
 }
 
 // 001393f8: destroy every object in the owner's list that has flag bit 0 set.
-void func_001393f8(int a);  // 0x001393f8: definition moved into src/anon/unit_001393c8.cpp
+void dk__Obj2D__DestroyLoop(int a);  // 0x001393f8: definition moved into src/anon/unit_001393c8.cpp

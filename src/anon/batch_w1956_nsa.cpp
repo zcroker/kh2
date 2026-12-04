@@ -21,9 +21,9 @@ s32 func_0013a7d0(s32);
 void dk__SpriteImage__create(void*, s32, s32, s32);
 s32 func_0013dda0(s32);
 void dk__GAUGE_FRIEND__create(void*, s32, s32);
-void func_001569d8(void*, s32);
-void func_00154558(void*);
-void func_0013db60(void);
+void dk__GAUGE_PLAYER__create(void*, s32);
+void dk__GAUGE_ENEMY__create(void*);
+void dk__GAUGE_DRAW__off(void);
 
 void ttarget0_0013d820(void) asm("_Z17ttarget0_0013d820v");
 void ttarget0_0013d820(void);  // 0x0013d820: definition moved into src/anon/unit_0013a8b8.cpp

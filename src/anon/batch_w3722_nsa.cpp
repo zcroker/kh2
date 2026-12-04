@@ -69,7 +69,7 @@ struct QVfe88 {
 extern "C" {
 QVfe88* func_001dc5f8(s32);
 f32* func_001dc670(s32);
-void func_00143860(u8*, QVfe88*);
+void dk__Octree__getColorInfo(u8*, QVfe88*);
 // Set an object's colour from a lookup (optionally converted to grey).
 void func_001dfe88(u8* o, u8 flag);  // 0x001dfe88: definition moved into src/anon/unit_001deb58.cpp
 }

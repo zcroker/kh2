@@ -406,11 +406,11 @@ void func_0014ddb0(u32 a0) {
 // --- 0014de30
 namespace n0014de30 {
 extern "C" {
-void func_00166618(u32, u32, u32, u32, u32, u32, u32);
+void gs_load_image(u32, u32, u32, u32, u32, u32, u32);
 struct P14d { u32 pad; s16 w; u16 h; };
 void func_0014de30(P14d* p, u8* q, s32 n) {
-    func_00166618((u32)q, 1, (s16)(n << 5), p->w, (u32)p->h >> 1, 0, 0);
-    func_00166618((u32)(q + 0x4e000), 1, (s16)(n << 5), p->w, (u32)p->h >> 1, (u32)p->h >> 1, 1);
+    gs_load_image((u32)q, 1, (s16)(n << 5), p->w, (u32)p->h >> 1, 0, 0);
+    gs_load_image((u32)(q + 0x4e000), 1, (s16)(n << 5), p->w, (u32)p->h >> 1, (u32)p->h >> 1, 1);
 }
 }
 }  // namespace n0014de30
@@ -436,11 +436,11 @@ void func_0014dec0(s16* a, u32 b) {
 namespace n0014df48 {
 extern u8 D_00349f00[] asm("D_00349f00");
 extern u8 D_0034a3e0 asm("D_0034a3e0");
-void func_0014e620(void*) asm("func_0014e620");
+void dk__Dbuf__clearDrawFrame(void*) asm("dk__Dbuf__clearDrawFrame");
 void func_0014e098(u32) asm("_Z13func_0014e098j");
 void func_0014df48(void) asm("func_0014df48");
 void func_0014df48(void) {
-    func_0014e620(D_00349f00);
+    dk__Dbuf__clearDrawFrame(D_00349f00);
     if (D_0034a3e0 == 1) {
         func_0014e098(216);
     }

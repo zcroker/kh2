@@ -34,7 +34,7 @@ int func_00105550(void* jb);  // 0x00105550: definition moved into src/anon/unit
 extern u8 D_00341060[];
 extern u8 D_00341270[];
 extern u8 D_00341480[];
-void func_001342c8(void*, int, u32);
+void kn__Vif1__addGsDirectPacket(void*, int, u32);
 void func_0010ab08(int n);  // 0010ab08: moved to src/anon/unit_0010a918.cpp
 
 // --- 0014ba20
@@ -62,10 +62,10 @@ void func_001666f0(u8*, u16, u32, u16, u16);  // obj_store_masked
 void func_00166880(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16 y);  // 0x00166880: definition moved into src/anon/unit_001664c0.cpp
 
 // --- 001675b0
-void func_00167638(f32, f32, f32);
-void func_00167b98(void);
-void func_00167c30(void);
-void func_00167618(void);
+void pad_set_repeat_timing(f32, f32, f32);
+void pad_init_ports(void);
+void pad_init_logical(void);
+void pad_alarm_update(void);
 extern u32 D_0032b91c;
 void func_00102788(u32, u32, u32, void (*)(void));
 // 001675b0: moved to src/anon/unit_00167358.cpp
@@ -77,7 +77,7 @@ extern S167a D_0034d6c0[];
 extern S167b D_0034d3c0[];
 extern s32 D_004f5250;
 extern u32 D_0034d780;
-void func_00167f38(int);
+void pad_set_button_map(int);
 // 00167c30: moved to src/anon/unit_00167358.cpp
 
 // --- 0016f970
@@ -85,7 +85,7 @@ extern u32 D_0034dc98;
 extern u32 D_01c5f460[];
 u32 func_00106178(void*, int);
 extern u8 D_004f6440[];
-void func_0016f970(void);  // 0x0016f970: definition moved into src/anon/unit_0016e8f8.cpp
+void YS__CACHE_BUFF__init_heap(void);  // 0x0016f970: definition moved into src/anon/unit_0016e8f8.cpp
 
 // --- 00173348
 // Lazily registers the cleanup of a static vector, fills it and hands it out.
@@ -101,9 +101,9 @@ struct S188 { u32 a; u32 b; u32 c; };
 extern S188 D_01c608c0[];
 extern u32 D_01c60bc0;
 extern u32 D_00351214;
-void func_00188550(void);
+void YS__ACT__ExecTask(void);
 // 00188670: moved to src/anon/unit_00188550.cpp
-void func_00188670(void);
+void YS__ACT__Init(void);
 
 // --- 00196b88
 extern u8 D_00350378;

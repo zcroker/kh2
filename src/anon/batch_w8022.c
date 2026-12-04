@@ -10,7 +10,7 @@ s32 func_00293bc0(void);
 u32 func_001a8c10(s32, s32);
 s32 func_001a8c78(s32, s32);
 void func_002fde18(void*, s32, s32);
-char* func_00192cc0(char*, char*);
+char* YS__MESSAGE__Sprintf(char*, char*);
 s32 func_002595e8(char*, char*);
 s32 func_00192b30(char*);
 void func_002595b8(s32, char*, s32);

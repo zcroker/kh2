@@ -40,7 +40,7 @@ struct R192868
   s32 sum;
 };
 u8 *func_00192800(u8 *, A192868 *, B192868 *, R192868 *);
-void func_00192388(u8 *);
+void YS__MESSAGE__each(u8 *);
 // 00192868: moved to src/yasui/libys/message.cpp
 
 }

@@ -1,23 +1,23 @@
 #include "../common/types.h"
 
 extern "C" {
-void func_00102730(void*);
-void* func_00124748(void*, s32);  // list_nth_node_rel
-void func_00113668(void*);
+void TASK_MANAGER__killAllTasks(void*);
+void* kn__ModelMulti__getModel(void*, s32);  // list_nth_node_rel
+void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
-void func_00124c08(void*);  // set_vtbl_347b88
+void kn__Motion__dtor_base(void*);  // set_vtbl_347b88
 void func_00106420(void*);
 void func_001391c8(void*, s32, s32);
 void func_001666a0(void*);  // zero_fields_0_4_6_8
 void func_00138c10(void*, s32);
 void* func_001dc648(void*);
 void func_0014d358(void*, s32, void (*)(void), s32);
-void func_0016f9e8(void);
-void func_00140db0(void*);
-void func_00182f28(s32);  // store_global_35ed04
+void YS__CACHE_BUFF__thread(void);
+void dk__ObjCamera__destroy(void*);
+void YS__UNIT__SetPlayer(s32);  // store_global_35ed04
 void func_001d69d0(void*);
 s32 YS__MOTION__id_to_num(void*, s32);
-s32 func_0017edf0(void*, s32);
+s32 YS__MOTION__start_id(void*, s32);
 s32 func_00180408(void*, s32);
 void* YS__SAVERAM_BATTLE__get_partram(void*, void*);
 void func_00188948(void*, void*, void*);
@@ -99,11 +99,11 @@ static inline u8* next_node(u8* p, u8* q) {
 
 // 00102a08: moved to src/global/unit_001022c0.cpp
 
-void func_00114de0(u8* p);  // 0x00114de0: definition moved into src/anon/unit_00114a90.cpp
+void kn__Mulan__deletingDtor(u8* p);  // 0x00114de0: definition moved into src/anon/unit_00114a90.cpp
 
 void kn__ModelMulti__calc(void* a, s32 b);  // 0x00124100: definition moved into src/anon/unit_00123990.cpp
 
-void func_00128008(u8* p);  // 0x00128008: definition moved into src/anon/unit_00127f40.cpp
+void kn__MotionPrototype0__dtor_delete(u8* p);  // 0x00128008: definition moved into src/anon/unit_00127f40.cpp
 
 void dk__TREASURE_INFO__create(u8* p);  // 0x00137c50: definition moved into src/anon/unit_001374c8.cpp
 
@@ -124,7 +124,7 @@ void func_001668f8(u8* p);  // 0x001668f8: definition moved into src/anon/unit_0
 // 128-bit copy of p[1] into the quadword returned for p[0] (skipped on self-copy).
 // 0016e200: moved to src/anon/unit_0016d2e0.cpp
 
-void func_0016fa58(void);  // 0x0016fa58: definition moved into src/anon/unit_0016e8f8.cpp
+void YS__CACHE_BUFF__start_thread(void);  // 0x0016fa58: definition moved into src/anon/unit_0016e8f8.cpp
 
 // 001781e8: moved to src/yasui/libys/player.cpp
 

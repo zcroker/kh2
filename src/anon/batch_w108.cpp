@@ -12,12 +12,12 @@ s32 func_001033d8(s32);
 void Tz__CampMenu__Exit(s32);
 void func_00242fc8(s32);
 void func_00103748(void);
-s32 func_00103c90(void);  // get_hook_ptr
-void func_00103ca0(void);
+s32 MENU__IsMapJump(void);  // get_hook_ptr
+void MENU__ExecMapJump(void);
 void Tz__CampMenu__Start(s32, s32);
 void func_00243020(s32);
 void func_0014c9f0(s32);
-void func_00167ee0(void);
+void pad_unlock_all(void);
 void func_001384a0(s32);
 void func_00104108(void);
 

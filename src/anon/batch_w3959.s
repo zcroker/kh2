@@ -2,7 +2,7 @@
 # Transcribed from the retail disassembly; calls with a func_ symbol are referenced through it.
 # Replace with C/C++ after 100%.
 #   func_00163898: sphere-vs-collision-face sweep (sibling of 00162c28/001632c0/00164718): loop 1 over the
-#     face list (func_00162b18 plane test, func_00141988 poly, func_001445e8/func_00144d10 box test,
+#     face list (func_00162b18 plane test, dk__OctCollFile__createPolygon poly, dk__Aabbox__Aabbox_4/dk__Aabbox__intersectInBox box test,
 #     func_00162bb0 hit, func_0031e208 report, VU0 m80/m144 transforms when b209 is clear), deferring
 #     missed faces to a u16[1024] stack list; loop 2 retries them with func_00162c28 edge/vertex hits.
 #     Closest C: ~/re/kh2/tmp.w3959/best_00163898.cpp (_mam, = best/00163898_w3946_mam.cpp, 568 lines
@@ -152,13 +152,13 @@ func_00163898:
 	beqz	$2,.L00163c5c
 	move	$4,$17
 	addiu	$6,$29,2064
-	jal	func_00141988
+	jal	dk__OctCollFile__createPolygon
 	move	$5,$18
 	addiu	$4,$29,2176
-	jal	func_001445e8
+	jal	dk__Aabbox__Aabbox_4
 	addiu	$5,$29,2064
 	lw	$5,2228($29)
-	jal	func_00144d10
+	jal	dk__Aabbox__intersectInBox
 	addiu	$4,$29,2176
 	beqz	$2,.L00163c5c
 	lw	$6,2256($29)
@@ -293,13 +293,13 @@ func_00163898:
 	beqz	$2,.L00163d9c
 	move	$5,$18
 	addiu	$6,$29,2064
-	jal	func_00141988
+	jal	dk__OctCollFile__createPolygon
 	move	$4,$17
 	addiu	$4,$29,2128
-	jal	func_001445e8
+	jal	dk__Aabbox__Aabbox_4
 	addiu	$5,$29,2064
 	lw	$5,2228($29)
-	jal	func_00144d10
+	jal	dk__Aabbox__intersectInBox
 	addiu	$4,$29,2128
 	beqz	$2,.L00163d9c
 	addiu	$5,$29,2064
@@ -382,7 +382,7 @@ func_00163898:
 	addiu	$6,$29,2064
 	sll	$15,$18,0x4
 	addu	$16,$16,$15
-	jal	func_00141988
+	jal	dk__OctCollFile__createPolygon
 	move	$5,$16
 	lhu	$15,14($16)
 	lw	$14,20($17)
@@ -785,13 +785,13 @@ func_00163898:
 	beqz	$2,.L00163c5c
 	move	$4,$17
 	addiu	$6,$29,2064
-	jal	func_00141988
+	jal	dk__OctCollFile__createPolygon
 	move	$5,$18
 	addiu	$4,$29,2160
-	jal	func_001445e8
+	jal	dk__Aabbox__Aabbox_4
 	addiu	$5,$29,2064
 	lw	$5,2228($29)
-	jal	func_00144d10
+	jal	dk__Aabbox__intersectInBox
 	addiu	$4,$29,2160
 	beqz	$2,.L00163c5c
 	lw	$6,2280($29)

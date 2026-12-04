@@ -27,7 +27,7 @@ extern "C" {
 
 extern s32 D_00348430[];
 s32 func_0013bc40(W1639Cmd*, s32);
-W1639Sprite* func_0013b5d0(f32, W1639Cmd*, s32, s32, s32, u8, s32, s32, s32, s32, s32);
+W1639Sprite* dk__COMMAND_DRAW__open(f32, W1639Cmd*, s32, s32, s32, u8, s32, s32, s32, s32, s32);
 void func_001396b0(W1639Sprite*);
 void func_0031a260(W1639Sprite*, s32);
 void func_00139570(W1639Sprite*);
@@ -46,7 +46,7 @@ static inline __attribute__((always_inline)) void W1639_SetShow(W1639Sprite* p, 
     }
 }
 
-void func_0013bc50(W1639Cmd* self, s32* sel, s32 a2, s32 idx, u8 t0, s32 t1, u8* info, s32 show);  // 0x0013bc50: definition moved into src/anon/unit_0013a8b8.cpp
+void dk__COMMAND_DRAW__drawCurrentIcon(W1639Cmd* self, s32* sel, s32 a2, s32 idx, u8 t0, s32 t1, u8* info, s32 show);  // 0x0013bc50: definition moved into src/anon/unit_0013a8b8.cpp
 
 
 extern u64 D_0034ecc0;
@@ -75,11 +75,11 @@ extern char* D_0033caf4;
 extern u8 D_0032bae0[];
 extern u8 D_0032bae2;
 
-void func_001829b0(s32, s32);
+void YS__UNIT__Entry(s32, s32);
 u64 func_00312db8(u64, u64);
-u8* func_00168b38(s32, s32, s32);
+u8* bar_find_nth(s32, s32, s32);
 void func_00182a78(s32);
-void func_00182280(void);
+void YS__AREADATA__SETINDEX__signal_hook(void);
 s32 func_001a8bd0(s32);
 void func_001a8d40(s32, s32);
 void func_001a9110(s32*);

@@ -140,7 +140,7 @@ void func_0028f7e8(s32 a) asm("func_0028f7e8");
 void Tz__CmEquip__CheckAutoReplenishment(void) asm("Tz__CmEquip__CheckAutoReplenishment");
 s32 func_00257070(s32 a) asm("func_00257070");
 u8* func_00281180(void* p, s32 i) asm("func_00281180");
-void func_00188ac8(u32 a) asm("func_00188ac8");
+void YS__PARTRAM__recharge(u32 a) asm("YS__PARTRAM__recharge");
 void func_002678a8(void) asm("func_002678a8");
 s32 Tz__CmEquip__isBaseLoop(void) asm("Tz__CmEquip__isBaseLoop");
 void Tz__CmEquip__SetLoopList(void) asm("Tz__CmEquip__SetLoopList");
@@ -197,7 +197,7 @@ void Tz__CmEquip__CtrlEquip(void) {
         func_00287c30();
         func_0028f7e8(2);
         Tz__CmEquip__CheckAutoReplenishment();
-        func_00188ac8(*(u32*)(func_00281180(D_0035f010_8db8, func_00257070(1)) + 580));
+        YS__PARTRAM__recharge(*(u32*)(func_00281180(D_0035f010_8db8, func_00257070(1)) + 580));
         func_002678a8();
         return;
     }
@@ -218,7 +218,7 @@ void Tz__CmEquip__CtrlEquip(void) {
             func_0026b448();
             func_00291288(D_0035f018_8db8);
             Tz__CmEquip__CheckAutoReplenishment();
-            func_00188ac8(*(u32*)(func_00281180(D_0035f010_8db8, func_00257070(1)) + 580));
+            YS__PARTRAM__recharge(*(u32*)(func_00281180(D_0035f010_8db8, func_00257070(1)) + 580));
             func_00287da0();
             break;
         case -7:

@@ -68,13 +68,13 @@ u32 func_001d4ff0(u8* a0) {
 
 // 001d5030 (from src/anon/batch_w19.cpp)
 namespace n001d5030 {
-void* func_00168b38(u32, s32, s32) asm("func_00168b38");
+void* bar_find_nth(u32, s32, s32) asm("bar_find_nth");
 extern u32 D_00352768 asm("D_00352768");
 extern u32 D_01d5ba68 asm("D_01d5ba68");
 void func_001d5030(u32 a) asm("func_001d5030");
 void func_001d5030(u32 a) {
     D_00352768 = a;
-    D_01d5ba68 = *(u32*)((u8*)func_00168b38(a, 2, 0) + 8);
+    D_01d5ba68 = *(u32*)((u8*)bar_find_nth(a, 2, 0) + 8);
 }
 } // n001d5030
 
@@ -84,13 +84,13 @@ extern u8* D_01d5ba68 asm("D_01d5ba68");
 extern u8 D_00321790[] asm("D_00321790");
 extern u32 D_00352768 asm("D_00352768");
 u8* func_002fd248(u32, u8*, u32, u32, void*) asm("func_002fd248");
-u8* func_00168b38(u32, u32, u8) asm("func_00168b38");
+u8* bar_find_nth(u32, u32, u8) asm("bar_find_nth");
 void YI__VIBRATION__Create(u32) asm("YI__VIBRATION__Create");
 void func_001d5068(u32 key) asm("func_001d5068");
 void func_001d5068(u32 key) {
     u8* t = D_01d5ba68;
     u8* r = func_002fd248(key, t + 8, *(u32*)(t + 4), 2, D_00321790);
-    YI__VIBRATION__Create(*(u32*)(func_00168b38(D_00352768, 47, r[1]) + 8));
+    YI__VIBRATION__Create(*(u32*)(bar_find_nth(D_00352768, 47, r[1]) + 8));
 }
 } // n001d5068
 
@@ -184,11 +184,11 @@ u32 ctarget_001d52c0(u32 a, u32 b, u32, u32)
 
 // 001d5370 (from src/anon/batch_w43.cpp)
 namespace n001d5370 {
-void* func_00168b38(u32, s32, s32) asm("func_00168b38");
+void* bar_find_nth(u32, s32, s32) asm("bar_find_nth");
 void func_001d5370(u32* out, u32 a, s32 b) asm("func_001d5370");
 void func_001d5370(u32* out, u32 a, s32 b) {
-    u8* v = (u8*)func_00168b38(a, -1, b);
-    u8* w = (u8*)func_00168b38(a, -1, b + 1);
+    u8* v = (u8*)bar_find_nth(a, -1, b);
+    u8* w = (u8*)bar_find_nth(a, -1, b + 1);
     u32 x = *(u32*)(v + 8);
     u32 y = *(u32*)(w + 8);
     out[0] = x;
@@ -201,13 +201,13 @@ namespace n001d53e8 {
 u32 YS__DATABUFF__ReadBar(const char*) asm("YS__DATABUFF__ReadBar");
 extern const char D_0036e598[] asm("D_0036e598");
 extern u32 D_0035276c asm("D_0035276c");
-u8* func_00168b88(u32, s32, u32, s32) asm("func_00168b88");
+u8* bar_find_named(u32, s32, u32, s32) asm("bar_find_named");
 void func_001c10b8(u32) asm("func_001c10b8");
 void YS__MISSION_TABLE__Init(void) asm("YS__MISSION_TABLE__Init");
 void YS__MISSION_TABLE__Init(void) {
     u32 v = YS__DATABUFF__ReadBar((const char*)D_0035276c);
     const char* s = D_0036e598;
-    func_001c10b8(*(u32*)(func_00168b88(v, -1, s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24), 0) + 8));
+    func_001c10b8(*(u32*)(bar_find_named(v, -1, s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24), 0) + 8));
 }
 } // n001d53e8
 
@@ -237,7 +237,7 @@ u32 func_001d5460(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d5470 (from src/anon/batch_wcx2.cpp)
 namespace n001d5470 {
-u8* func_00168b38_5470(u32, s32, u32) asm("func_00168b38");
+u8* func_00168b38_5470(u32, s32, u32) asm("bar_find_nth");
 void func_001d5370(u32*, u32, s32) asm("func_001d5370");
 union UA_001d5470 { u32 i; u16 h; u8 b; };
 void func_001d5470(u32* s, u32 a1, u8* a2) asm("func_001d5470");
@@ -256,11 +256,11 @@ struct W93Spec { u32 f0; u32 f4; u32 kind; u32 f12; u32 f16; u32 f20; u32 f24; }
 struct W93Ef { u32 flags; u8 pad[4]; u32 f8; u8 p2[64 - 12]; u8 f64[148 - 64]; u32 f148; u32 f152; u32 f156; u32 f160; };
 void* func_001050d8(u32) asm("func_001050d8");
 void YS__EVENT__EVENT(W93Ef*, u32, u32) asm("YS__EVENT__EVENT");
-u32 func_0016b740(u32) asm("func_0016b740");
+u32 YS__OBJ__SearchByEntry(u32) asm("YS__OBJ__SearchByEntry");
 void YS__EVENT__set_camera_target(W93Ef*, u32) asm("YS__EVENT__set_camera_target");
 void YS__EVENT__start(W93Ef*) asm("YS__EVENT__start");
 void func_001d30f8(void*, s32, s32) asm("func_001d30f8");
-u32 func_00185de0(void) asm("func_00185de0");
+u32 YS__ENEMY__GetLastAttacker(void) asm("YS__ENEMY__GetLastAttacker");
 extern u32 D_00350438 asm("D_00350438");
 void func_001d5518(W93Spec* s, u32 a, u8 flag) asm("func_001d5518");
 void func_001d5518(W93Spec* s, u32 a, u8 flag)
@@ -280,10 +280,10 @@ void func_001d5518(W93Spec* s, u32 a, u8 flag)
     }
     switch (s->kind) {
     case 0: break;
-    case 902: YS__EVENT__set_camera_target(o, func_00185de0()); break;
+    case 902: YS__EVENT__set_camera_target(o, YS__ENEMY__GetLastAttacker()); break;
     case 1679: func_001d30f8(o->f64, 4, 0); break;
     case 1726: YS__EVENT__set_camera_target(o, D_00350438); break;
-    default: YS__EVENT__set_camera_target(o, func_0016b740(s->kind)); break;
+    default: YS__EVENT__set_camera_target(o, YS__OBJ__SearchByEntry(s->kind)); break;
     }
     YS__EVENT__start(o);
 }

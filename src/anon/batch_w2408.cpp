@@ -6,7 +6,7 @@ void func_00138c10(u8*, s32);
 void func_00139570(u8*);
 void func_00139580(u8*);
 void func_00139d78(u8*);
-s32 func_00192cc0(u8*, u32*, ...);
+s32 YS__MESSAGE__Sprintf(u8*, u32*, ...);
 void YI__SEQUENCE__SetScaleX(f32, u8*);
 void func_0023aa58(u8*);
 s32 func_002570a0(s32);

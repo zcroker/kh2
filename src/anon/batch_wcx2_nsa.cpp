@@ -33,7 +33,7 @@ struct Pair1b1100 { V1b1100 a, b; };
 struct Obj1b1100 { u8 pad[1344]; V1b1100 pos; V1b1100 dir; };
 struct Tgt1b1100 { u8 pad[16]; s16 range; };
 extern "C" {
-Tgt1b1100* func_0016bc20(Obj1b1100*, s32, s32);
+Tgt1b1100* YS__OBJ__search_collision(Obj1b1100*, s32, s32);
 f32 YS__MATH__VectorAngle(V1b1100, V1b1100);
 Pair1b1100 YS__COLLISION__set(Obj1b1100*, Tgt1b1100*);
 f32 fabsf(f32);
@@ -108,14 +108,14 @@ extern u8 D_00362110[];
 void func_002ce958(G2d1550*, s32, s32, s32);
 void g2d1550_make_data_path(G2d1550*, char*, const char*) asm("_ZN2Ti8MiniGame14make_data_pathEPcS1_");
 s32 g2d1550_Alloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
-Ent2d1550* func_00168b38(s32, s32, s32);
+Ent2d1550* bar_find_nth(s32, s32, s32);
 Cfg2d1550* g2d1550_config(G2d1550*) asm("_ZN2Ti9MGOarashi6configEv");
 void func_001ca8f8(f32, f32);
 void g2d1550_getCount(s32) asm("_ZN2Ti3Afp8getCountEPv");
 s32 func_002e64b8(s32, s32);
 s32 g2d1550_getFieldMode(void) asm("_Z12getFieldModev");
 void Ti__Afp__Data__calc_matrix(f32, s32, M2d1550*);
-void func_001069b8(s32);
+void kn__pushCameraNumber(s32);
 void Ti__MiniGame__create_task(s32, u8*);
 void Ti__MGObj__reset_all_members(s32);
 void Ti__MGOarashi__MGOarashi(G2d1550* g, s32 id, s32 arg);  // 0x002d1550: definition moved into src/anon/unit_002cf260.cpp
@@ -152,9 +152,9 @@ extern "C" {
 extern s32 D_0032ba2c;
 extern s32 D_0032ba24;
 extern Cur103ca0 D_0032ba38;
-void func_00103c70(void);
+void MENU__ClearMapJump(void);
 void func_00103e78(void);
-void func_00149fe0(s32, u32);
+void dk__Field__WorldMapStart(s32, u32);
 s32 func_0014aba8(void);
 void func_0014aa58(s32, s32, s32);
 void func_0014a138(s32);
@@ -241,10 +241,10 @@ Cfg2d3b78* o2d3b78_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 void Ti__MGOarashiGimObj__reserve_fall_prize(O2d3b78*, s32);
 void Ti__MGOarashiGimObj__appear_rot_prize(O2d3b78*, void*, s32);
 void func_001ad990(void*, f32, f32, f32);
-s32 func_0016ac38(O2d3b78*, s32, s32, s32, s32);
+s32 YS__OBJ__start_pax(O2d3b78*, s32, s32, s32, s32);
 void o2d3b78_00186a90(O2d3b78*, V2d3b78*, f32) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");
 V2d3b78 o2d3b78_0016bda8(O2d3b78*) asm("_Z23YS__OBJ__get_target_posjjjj");
-void func_0017f488(void*, s32, f32, f32);
+void YS__MOTION__start_2(void*, s32, f32, f32);
 void o2d3b78_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 f32 fabsf(f32);
 void func_002d3b78(O2d3b78* o, Hit2d3b78* h);  // 0x002d3b78: definition moved into src/anon/unit_002d2498.cpp
@@ -302,7 +302,7 @@ W2d4b40Vec* YS__OBJ__get_pos(O2d4b40*);
 W2d4b40Mtx* func_002d1f10(void*);
 W2d4b40Mtx* func_002d1f00(void*);
 void o2d4b40_set_pos(O2d4b40*, W2d4b40Vec*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
-void* func_0016b740(s32);
+void* YS__OBJ__SearchByEntry(s32);
 s32 func_002d5588(O2d4b40*);
 s32 func_002d56a0(O2d4b40*);
 s32 o2d4b40_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
@@ -386,7 +386,7 @@ extern G2d5200* g2d5200_game asm("D_00361f60");
 extern V2d5200 g2d5200_zero asm("D_0034eef0");
 V2d5200 o2d5200_0016bda8(O2d5200*) asm("_Z23YS__OBJ__get_target_posjjjj");
 s32 func_002d51f0(O2d5200*);
-void func_0017f488(void*, s32, f32, f32);
+void YS__MOTION__start_2(void*, s32, f32, f32);
 void o2d5200_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 s32 o2d5200_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
 void func_002d6600(O2d5200*, V2d5200*);
@@ -410,7 +410,7 @@ struct V2d9220 {
 struct Obj2d9220 { u8 pad[320]; u8 motion[16]; };
 struct O2d9220 { u8 pad[172]; s32 f172; u8 pad2[200 - 176]; u8 attached; u8 started; };
 extern void* g2d9220_player asm("D_0034e948");
-Obj2d9220* o2d9220_0016b740(s32) asm("func_0016b740");
+Obj2d9220* o2d9220_0016b740(s32) asm("YS__OBJ__SearchByEntry");
 Obj2d9220* func_0016f000(s32, const V2d9220&, f32);
 s32 o2d9220_is_attach(Obj2d9220*) asm("_ZN2YS3OBJ9is_attachEv");
 void o2d9220_stop_voice(Obj2d9220*) asm("_ZN2Ti14MGHachimitsuPo19stop_interval_voiceEv");
@@ -419,7 +419,7 @@ void o2d9220_0016b070(Obj2d9220*, const V2d9220&) asm("_Z16wtarget_0016b070jjjj"
 void o2d9220_set_pos(Obj2d9220*, const V2d9220&) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void o2d9220_001987a8(Obj2d9220*, const char*, s32) asm("_Z24YS__STDOBJ__start_camerajjjj");
 void YS__MOTION__capture(void*, void*, s32, f32);
-void func_0017f488(void*, s32, f32, f32);
+void YS__MOTION__start_2(void*, s32, f32, f32);
 void o2d9220_texanm_stop(Obj2d9220*, s32) asm("_ZN2YS3OBJ11texanm_stopEi");
 struct Names2d9220 { const char* n[2]; };
 // the {"00", "10"} initialiser table the compiler placed in .rodata
@@ -488,7 +488,7 @@ struct O2d9810 {
 extern G2d9810* g2d9810_game asm("D_00361f60");
 extern f32 D_00349e10;
 void o2d9810_002d10a0(O2d9810*) asm("func_002d10a0");
-void* o2d9810_0016b740(s32) asm("func_0016b740");
+void* o2d9810_0016b740(s32) asm("YS__OBJ__SearchByEntry");
 void Ti__MGHachimitsuPo__combine(void*, bool);
 s32 o2d9810_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
 void o2d9810_001c0d38(void*, O2d9810*, s32, s32) asm("_Z15YS__OBJ__attachjjjj");
@@ -499,7 +499,7 @@ s32 func_002d8898(G2d9810*);
 s32 o2d9810_IsExec(void) asm("_ZN2YS5EVENT6IsExecEv");
 void o2d9810_001bd3e0(s32, s32, s32, Tgt2d9810*, s32, s32) asm("func_001bd3e0");
 W2d9810Vec* o2d9810_0016c028(O2d9810*) asm("YS__OBJ__get_pos");
-void o2d9810_0011b6a8(W2d9810Mtx*) asm("func_0011b6a8");
+void o2d9810_0011b6a8(W2d9810Mtx*) asm("fmatrix_set_identity");
 W2d9810Vec* o2d9810_get_xyzrot(O2d9810*) asm("_ZN2YS3OBJ10get_xyzrotEv");
 void o2d9810_rotateXYZ(W2d9810Mtx*, W2d9810Vec*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
 void func_002d9810(O2d9810* o);  // 0x002d9810: definition moved into src/anon/unit_002d96d8.cpp
@@ -719,7 +719,7 @@ void func_001dcc48(void*);
 void YS__OBJ__get_bone_matrix(Model1df670*, u16, W1df670Mtx*);
 W1df670Vec func_0016b478(Model1df670*, u16, f32);
 W1df670Mtx func_0023ec48(Model1df670*, u16);
-void func_0011d6c0(void*, u16, W1df670Mtx*);
+void kn__ModelObj__getPartMatrix(void*, u16, W1df670Mtx*);
 void ryj__PAX__MANAGER__get_obj_data(O1df670* o);  // 0x001df670: definition moved into src/anon/unit_001deb58.cpp
 }
 
@@ -911,8 +911,8 @@ struct O193330 {
 };
 void YS__OBJCLSN__calc_bounding_box(void*, Box193330*);
 s32 func_00180cd0(void*);
-void func_00144be0(Box193330*, V193330*);
-void func_00193330(O193330* o);  // 0x00193330: definition moved into src/anon/unit_00193038.cpp
+void dk__Aabbox__generateDrawVertex8(Box193330*, V193330*);
+void YS__OBJ__calc_bounding_box(O193330* o);  // 0x00193330: definition moved into src/anon/unit_00193038.cpp
 
 struct Alloc123e30 {
     virtual u8* alloc(u32 size, void* ra);
@@ -943,9 +943,9 @@ struct Obj123e30 {
     u8* p264;
     u8* p268;
 };
-Mdl123e30* func_00124748(Mdl123e30*, s32);
+Mdl123e30* kn__ModelMulti__getModel(Mdl123e30*, s32);
 void func_0011c2d0(Obj123e30*);
-u8* func_00120a20(Mdl123e30*, Obj123e30*, u8*, u8*, s32);
+u8* kn__ModelSKL__setDMATagBuffer(Mdl123e30*, Obj123e30*, u8*, u8*, s32);
 void func_0011eef8(Mdl123e30*, Obj123e30*);
 Obj123e30* func_00123e30(Mdl123e30* mdl, Alloc123e30* al);  // 0x00123e30: definition moved into src/anon/unit_00123990.cpp
 
@@ -1037,7 +1037,7 @@ void* func_0016abf8(void*, s32, s32, s32);
 void func_001dca50(void*, M1e1988*, s32);
 void func_001dca30(void*, void*, s32);
 f32 cosf(f32);
-void func_0011b6a8(M1e1988*);
+void fmatrix_set_identity(M1e1988*);
 void func_0011b720(M1e1988*, f32);
 void func_001e0de8(void*);
 void ryj__LAST_XEMNUS_LASER__setup(Self1e1988* s);  // 0x001e1988: definition moved into src/anon/unit_001e0cb8.cpp

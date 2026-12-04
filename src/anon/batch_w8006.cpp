@@ -8,7 +8,7 @@ struct O161030 {
 };
 
 extern "C" {
-void func_0013efe8(void);
+void dk__JumpEffect__outInit(void);
 void* c8006_getFieldMode(void) asm("_Z12getFieldModev");
 void* c8006_create_task(void*, int, int, void*) asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
 void TASK_MANAGER__create_thread(s32, s32, s32, void (*)(), s32);

@@ -43,7 +43,7 @@ void func_00143110(u32);
 void func_00153948(u8);
 void func_0015c450(u32);
 u32 func_00143318(u32);
-void func_0011e9a8(u32, u32, u32, u32, f32) asm("_Z16wtarget_0011e9a8jjjj");
+void kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32, f32) asm("_Z36kn__ModelObj__setAnimationSpeedRatiojjjj");
 void func_00161248(u32, f32);
 
 void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
@@ -83,7 +83,7 @@ void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
     }
 }
 
-void func_0015edb8(void)
+void dk__Map__destroy(void)
 {
     if (D_0034c70c == 1) {
         if (func_001de568(&D_0034c6f0)) ryj__PAX__ensure(&D_0034c6f0);
@@ -127,7 +127,7 @@ u32 func_0015ef38(u32 type) { return func_00143318(type); }
 namespace dk {
 void Map::setAnimationSpeedRatio(kn::AnimationWork::TYPE type, f32 r)
 {
-    func_0011e9a8(func_00143318(type), type, 0, 0, r);
+    kn__ModelObj__setAnimationSpeedRatio(func_00143318(type), type, 0, 0, r);
     func_00161248(type, r);
 }
 }  // namespace dk

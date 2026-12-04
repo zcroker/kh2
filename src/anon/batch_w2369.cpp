@@ -42,7 +42,7 @@ struct CallMgr { u8 pad[24]; CallSub s0; u8 pad2[9644 - 44]; CallSub s1; u8 pad3
 extern "C" {
 extern u32 D_0034a6f0; // CallMgr*, kept as an integer (it is reloaded after the u32 stores)
 void func_001398d0(s32);
-void func_001397d8(s32);
+void dk__Obj2D__leaveGroup(s32);
 }
 
 // Reset three sub-records of the manager and set bit 0 of each one's c word.

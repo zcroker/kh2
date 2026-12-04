@@ -12,7 +12,7 @@ extern "C" {
 extern u8 D_0034d850[];
 extern u32 D_0034f240;
 void func_001ddd10(void*);
-void func_001957e8(void*);
+void YS__SPEC__SPEC(void*);
 void func_0017e9d0(void*, void*);
 void func_0019f578(void*);
 void func_0031e2c0(void*);
@@ -27,7 +27,7 @@ s32 func_001050c8(void);
 s32 func_001a9420(void*);
 void func_0011e260(s32, s32);
 void func_0011c4b0(s32);
-W1637Res* func_00168b38(s32, s32, s32);
+W1637Res* bar_find_nth(s32, s32, s32);
 void func_001826c8(f32);
 }
 
@@ -48,7 +48,7 @@ extern "C" void func_001ddd10(void*);
 struct W1637X1c { u8 d[0x1c]; W1637_AI inline W1637X1c() { func_001ddd10(this); } };
 struct W1637V3 { f32 x, y, z; };
 struct W1637M9 { W1637V3 v[3]; W1637_AI inline W1637M9() { v[0].x = 0.0f; v[2].z = 0.0f; v[0].z = 0.0f; v[1].x = 0.0f; v[1].y = 0.0f; v[1].z = 0.0f; v[2].x = 0.0f; v[2].y = 0.0f; v[0].y = 0.0f; } };
-struct W1637X110 { u8 d[0x30]; W1637_AI inline W1637X110() { func_001957e8(this); } };
+struct W1637X110 { u8 d[0x30]; W1637_AI inline W1637X110() { YS__SPEC__SPEC(this); } };
 struct W1637X140 { u8 d[0x1c0]; W1637_AI inline W1637X140(void* own) { func_0017e9d0(this, own); } };
 // One-element pointer tables. Clear() is a template member: gcc inlines it only at its first use in the file
 // (while the instantiation is still pending) and calls the out-of-line copy everywhere after that, which is
@@ -217,7 +217,7 @@ W1637Obj::W1637Obj(u32 id, W1637Param* prm, s32 a3, const W1637V& pos, f32 rot)
     f668 = 0;
     f664 = 0;
     {
-        W1637Res* r = func_00168b38(s7a0.GetFc(), 23, 0);
+        W1637Res* r = bar_find_nth(s7a0.GetFc(), 23, 0);
         if (r && r->f8) func_0016a1b8(this, r->f8);
     }
     s620.b.Set(0.0f, 1.0f, 0.0f, 1.0f);

@@ -47,11 +47,11 @@ f32 func_002f8ad0(f32, f32);
 void dk__Turn__start(W1816Turn* s, f32 deg, u32 h, f32 t, s32 flag);  // 0x002f12b0: definition moved into src/anon/unit_002f12b0.cpp
 
 s32 func_00190180(W1816Tg*);
-void func_00190388(W1816V*, W1816Tg*);
+void YS__TARGET__get_pos(W1816V*, W1816Tg*);
 W1816V* YS__OBJ__get_pos(W1816Ob*);
 void YS__OBJ__turn_to_dir(W1816Ob*, W1816V*, f32);
 }
-static inline W1816V W1816Pos(W1816Tg* t) { W1816V r; func_00190388(&r, t); return r; }
+static inline W1816V W1816Pos(W1816Tg* t) { W1816V r; YS__TARGET__get_pos(&r, t); return r; }
 extern "C" {
 s32 YS__BTLOBJ___turn_to_target_range(W1816Ob* self, W1816Tg* t, f32 r) asm("_Z33YS__BTLOBJ___turn_to_target_rangejjjj");
 // 00187300: moved to src/anon/unit_00185d10.cpp

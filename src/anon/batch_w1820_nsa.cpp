@@ -28,5 +28,5 @@ void func_001b7f30(W1820Pkt*);
 
 void dk__Ft4Base__createPacket(W1820Gs* p);  // 0x0013e940: definition moved into src/anon/unit_0013dfb8.cpp
 
-void func_0014b698(W1820Gs* p);  // 0x0014b698: definition moved into src/anon/unit_0014b638.cpp
+void dk__Rect__drawPacket(W1820Gs* p);  // 0x0014b698: definition moved into src/anon/unit_0014b638.cpp
 }

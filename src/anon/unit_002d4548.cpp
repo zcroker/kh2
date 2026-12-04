@@ -389,7 +389,7 @@ W2d4b40Vec* YS__OBJ__get_pos(O2d4b40*) asm("YS__OBJ__get_pos");
 W2d4b40Mtx* func_002d1f10(void*) asm("func_002d1f10");
 W2d4b40Mtx* func_002d1f00(void*) asm("func_002d1f00");
 void o2d4b40_set_pos(O2d4b40*, W2d4b40Vec*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
-void* func_0016b740(s32) asm("func_0016b740");
+void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 s32 func_002d5588(O2d4b40*) asm("func_002d5588");
 s32 func_002d56a0(O2d4b40*) asm("func_002d56a0");
 s32 o2d4b40_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
@@ -420,8 +420,8 @@ void func_002d4b40(O2d4b40* o)
     b.z = 0.0f;
     o2d4b40_set_pos(o, &b);
     }
-    if (!o->h3092) o->h3092 = func_0016b740(1565);
-    if (!o->h3096) o->h3096 = func_0016b740(1628);
+    if (!o->h3092) o->h3092 = YS__OBJ__SearchByEntry(1565);
+    if (!o->h3096) o->h3096 = YS__OBJ__SearchByEntry(1628);
     if (func_002d5588(o)) return;
     if (func_002d56a0(o) && o->h3092 && o2d4b40_is_attach(o->h3092)) {
         Tgt2d4b40 t(o->f3100);
@@ -462,7 +462,7 @@ struct V {
 } __attribute__((aligned(16)));
 void YS__PLAYER___OVR_exec(u8*) asm("YS__PLAYER___OVR_exec");
 u32 func_002d5578(u8*) asm("func_002d5578");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 u32 func_001dc9d0(u32) asm("func_001dc9d0");
 V* func_001dc5f8(u32) asm("func_001dc5f8");
 void func_001dc920(u32) asm("func_001dc920");
@@ -473,7 +473,7 @@ void func_002d4e30(u8* o)
     YS__PLAYER___OVR_exec(o);
     if (func_002d5578(o)) {
         u8* m = o + 320;
-        if ((*(u32*)(o + 352) & 0x10) && 0.0f < *(f32*)(o + 28)) func_0017f488(m, 0, 8.0f, 0.0f);
+        if ((*(u32*)(o + 352) & 0x10) && 0.0f < *(f32*)(o + 28)) YS__MOTION__start_2(m, 0, 8.0f, 0.0f);
     }
     if (*(u32*)(o + 3124)) {
         if (func_001dc9d0(*(u32*)(o + 3124))) {
@@ -531,7 +531,7 @@ struct Quad2d4 { W2d4 v[4]; };
 struct Rec2d4 { u32 a; Quad2d4 b; };
 struct Src2d4 { u32 f0; Rec2d4 r; };
 struct Obj2d4 { u8 pad[1344]; Vq pos; u8 pad1360[2548 - 1360]; Rec2d4 r; u8 pad2568[3104 - 2568]; Vq dir; };
-Vq func_00190388(const void*) asm("func_00190388");
+Vq YS__TARGET__get_pos(const void*) asm("YS__TARGET__get_pos");
 /*TARGET 002d4f60*/
 // vec4_from_arg
 Vq func_002d4f60(Obj2d4* o) asm("func_002d4f60");
@@ -544,7 +544,7 @@ Vq func_002d4f60(Obj2d4* o) {
     Vq d;
     d.w = d.z = d.y = d.x = 0.0f;
     if (rr->b.v[2].u == 6) {
-        d = vsubn(func_00190388(rr), o->pos);  // vec4_from_arg
+        d = vsubn(YS__TARGET__get_pos(rr), o->pos);  // vec4_from_arg
         vnormalize(&d);
         o->dir = d;
     }
@@ -695,7 +695,7 @@ extern G2d5200* g2d5200_game asm("D_00361f60");
 extern V2d5200 g2d5200_zero asm("D_0034eef0");
 V2d5200 o2d5200_0016bda8(O2d5200*) asm("_Z23YS__OBJ__get_target_posjjjj");
 s32 func_002d51f0(O2d5200*) asm("func_002d51f0");
-void func_0017f488(void*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void o2d5200_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 s32 o2d5200_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
 void func_002d6600(O2d5200*, V2d5200*) asm("func_002d6600");
@@ -722,10 +722,10 @@ void func_002d5200(O2d5200* o, Hit2d5200* h)
     if (!func_002d51f0(o)) {
         O2d5200* t = h->other;
         if (t && (t->flags & 0x08000000) && t->InAir()) return;
-        func_0017f488(o->motion, 14, 0.0f, 0.0f);
+        YS__MOTION__start_2(o->motion, 14, 0.0f, 0.0f);
         o2d5200_push(o->motion, 0, 0.0f, 0.0f, 0);
         if (o->h3096) {
-            func_0017f488(o->h3096->motion, 14, 0.0f, 0.0f);
+            YS__MOTION__start_2(o->h3096->motion, 14, 0.0f, 0.0f);
             o2d5200_push(o->h3096->motion, 0, 0.0f, 0.0f, 0);
         }
         if (o->h3092 && o2d5200_is_attach(o->h3092)) {
@@ -751,12 +751,12 @@ namespace n002d54a8 {
 // 0x002ad9f8: definition moved into src/anon/unit_002a99c8.cpp
 s32 func_002d5578(u8*) asm("func_002d5578");
 // is_field340_eq151
-void func_00178d28(u8*) asm("func_00178d28");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__PLAYER___OVR_attack(u8*) asm("YS__PLAYER___OVR_attack");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
-#define TAIL     func_00178d28(o); \
+#define TAIL     YS__PLAYER___OVR_attack(o); \
         if (*(u8**)(o + 3096)) { f32 z = 0.0f; \
-            func_0017f488(*(u8**)(o + 3096) + 320, 151, z, z); \
+            YS__MOTION__start_2(*(u8**)(o + 3096) + 320, 151, z, z); \
             func_0017f5e0(*(u8**)(o + 3096) + 320, 0, 0, z, z); }
 /*TARGET 002d54a8*/
 void func_002d54a8(u8* o) asm("func_002d54a8");
@@ -808,7 +808,7 @@ struct W1809R2d5 { u8 pad[16]; s16 h10; };
 
 extern s32 D_00361f60 asm("D_00361f60");
 s32 func_001c0cd8(void*) asm("func_001c0cd8");
-W1809R2d5* func_0016bc20(void*, s32, s32) asm("func_0016bc20");
+W1809R2d5* YS__OBJ__search_collision(void*, s32, s32) asm("YS__OBJ__search_collision");
 void YS__OBJ__get_target_pos(W1809V2d5*, void*) asm("YS__OBJ__get_target_pos");
 /*TARGET 002d55b8*/
 // VU0 macro code: d = a - b, then the xyz length of d.
@@ -824,7 +824,7 @@ s32 Ti__MGOarashiPlayer__is_combine_ready(u8* a0) {
             W1809V2d5 d, a, b;
             W1809V2d5* pd = &d;
             f32 len;
-            f32 range = func_0016bc20(*(void**)(a0 + 0xc14), 5, -1)->h10;
+            f32 range = YS__OBJ__search_collision(*(void**)(a0 + 0xc14), 5, -1)->h10;
             YS__OBJ__get_target_pos(&a, a0);
             YS__OBJ__get_target_pos(&b, *(void**)(a0 + 0xc14));
             asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(pd), "r"(&a), "r"(&b) : "memory");
@@ -864,7 +864,7 @@ static inline f32 vlen(const Vq& a) {
     return r;
 }
 // ---- 002d56a0
-u8* func_0016bc20p(u32, s32, s32) asm("func_0016bc20");
+u8* func_0016bc20p(u32, s32, s32) asm("YS__OBJ__search_collision");
 Vq* func_0016c028v(u32) asm("YS__OBJ__get_pos");
 /*TARGET 002d56a0*/
 s32 func_002d56a0(u8* p) asm("func_002d56a0");
@@ -1066,13 +1066,13 @@ void Ti__MGOarashiPlayer__stop_tornado_attack(u32 a0) {
 
 // 002d5ba8 (was never written: gap function)
 namespace n002d5ba8 {
-u32 func_0017a680(u8*) asm("func_0017a680");
+u32 YS__PLAYER___OVR_is_control(u8*) asm("YS__PLAYER___OVR_is_control");
 u32 func_002d5ba8(u8* o) asm("func_002d5ba8");
 u32 func_002d5ba8(u8* o)
 {
     u32 r = 0;
     bool is = *(u32*)(*(u8**)(o + 12) + 4) == 0x38;
-    if (!is) r = func_0017a680(o);
+    if (!is) r = YS__PLAYER___OVR_is_control(o);
     return r;
 }
 }  // namespace n002d5ba8
@@ -1084,13 +1084,13 @@ namespace n002d5bd8 {
 /* 002d5bd8 */
 struct w1736_In { u8 p[4]; s32 kind; };
 struct w1736_Ob { u8 p[0xc]; w1736_In* in; };
-u8 func_00179b68(w1736_Ob*) asm("func_00179b68");
+u8 YS__PLAYER___OVR_is_star(w1736_Ob*) asm("YS__PLAYER___OVR_is_star");
 /*TARGET 002d5bd8*/
 s32 func_002d5bd8(w1736_Ob* o) asm("func_002d5bd8");
 s32 func_002d5bd8(w1736_Ob* o) {
     u32 k = o->in->kind;
     if ((k ^ 0x38) == 0 || (k ^ 0x37) == 0) return 1;
-    return func_00179b68(o);
+    return YS__PLAYER___OVR_is_star(o);
 }
 }  // namespace n002d5bd8
 

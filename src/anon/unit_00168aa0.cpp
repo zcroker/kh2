@@ -16,8 +16,8 @@ namespace n00168aa0 {
 struct E16 { u16 id; u8 pad[14]; };
 struct T168 { u32 pad; s32 n; u32 pad2[2]; E16 e[1]; };
 /*TARGET 00168aa0*/
-s32 func_00168aa0(T168* t, u32 id) asm("func_00168aa0");
-s32 func_00168aa0(T168* t, u32 id) {
+s32 bar_count_type(T168* t, u32 id) asm("bar_count_type");
+s32 bar_count_type(T168* t, u32 id) {
     s32 c = 0;
     s32 i;
     for (i = 0; i < t->n; i++) {
@@ -53,9 +53,9 @@ struct E16 { u16 id; u16 pad; u32 w[3]; };
 struct H16 { u32 f0; s32 count; u32 pad[2]; E16 e[1]; };
 /*TARGET 00168b38*/
 // Returns the n-th entry with the given id (id -1 matches any).
-E16* func_00168b38(H16* h, s32 id, s32 n) asm("func_00168b38");
+E16* bar_find_nth(H16* h, s32 id, s32 n) asm("bar_find_nth");
 // Returns the n-th entry with the given id (id -1 matches any).
-E16* func_00168b38(H16* h, s32 id, s32 n) {  // entry_array_find_nth
+E16* bar_find_nth(H16* h, s32 id, s32 n) {  // entry_array_find_nth
     s32 i = 0;
     if (h->count > 0) {
         E16* e = h->e;
@@ -82,14 +82,14 @@ struct W41Tbl { u32 f0; s32 n; u32 f8, fc; W41Ent16 e[1]; };
 
 // 00159130: moved to src/harata/libdk/lightcyclecamera.cpp
 
-W41Ent16* func_00168b88(W41Tbl* t, s32 id, s32 val, s32 k) asm("func_00168b88");
+W41Ent16* bar_find_named(W41Tbl* t, s32 id, s32 val, s32 k) asm("bar_find_named");
 // 0x00139b28: definition moved into src/anon/unit_001393c8.cpp
 
 // 0014d478: moved to src/anon/unit_0014d298.cpp
 
 // 00159130: moved to src/harata/libdk/lightcyclecamera.cpp
 
-W41Ent16* func_00168b88(W41Tbl* t, s32 id, s32 val, s32 k) {  // find_entry16_by_half_word
+W41Ent16* bar_find_named(W41Tbl* t, s32 id, s32 val, s32 k) {  // find_entry16_by_half_word
     for (s32 i = 0; i < t->n; i++) {
         if (id == -1 || t->e[i].id == id) {
             if (t->e[i].val == val) {
@@ -106,15 +106,15 @@ namespace n00168be8 {
 // --------------------
 struct Rel168Ent { u16 type; u16 flags; u32 pad; u32 ofs; u32 size; };
 struct Rel168Hdr { u32 pad; s32 count; u32 base; u32 pad2; Rel168Ent e[1]; };
-void func_0011f2f0(u32) asm("func_0011f2f0");
+void kn__modelSetup(u32) asm("kn__modelSetup");
 void func_00131e80(u32) asm("func_00131e80");
 void func_0013a8b8(u32) asm("func_0013a8b8");
 void func_001dc098(u32) asm("func_001dc098");
 void func_00127d40(u32) asm("func_00127d40");
 void func_001de750(u32) asm("func_001de750");
 /*TARGET 00168be8*/
-void func_00168be8(Rel168Hdr* h) asm("func_00168be8");
-void func_00168be8(Rel168Hdr* h) {
+void bar_relocate(Rel168Hdr* h) asm("bar_relocate");
+void bar_relocate(Rel168Hdr* h) {
     s32 i;
     if (h->base != 0) return;
     h->base = (u32)h;
@@ -128,10 +128,10 @@ void func_00168be8(Rel168Hdr* h) {
         if (h->e[i].flags & 1) continue;
         switch (h->e[i].type) {
         case 1: case 17: case 20: case 30: case 46:
-            func_00168be8((Rel168Hdr*)p);
+            bar_relocate((Rel168Hdr*)p);
             break;
         case 4:
-            func_0011f2f0(p);
+            kn__modelSetup(p);
             break;
         case 7:
             func_00131e80(p);
@@ -156,7 +156,7 @@ namespace n00168d08 {
 // 00168d08: relocates a block's entry pointers after a move and recurses into sub-blocks.
 struct W1831Ent { u8 hdr[16]; u16 type; u16 flags; u32 pad; u8* ptr; u32 size; };
 struct W1831Blk { u32 f0; s32 count; W1831Blk* base; u32 fc; };
-void func_0011f3e0(u8*) asm("func_0011f3e0");
+void kn__modelShift(u8*) asm("kn__modelShift");
 void func_00131f48(u8*) asm("func_00131f48");
 void func_0013a8b8(u8*) asm("func_0013a8b8");
 void func_001dc140(u8*) asm("func_001dc140");
@@ -165,9 +165,9 @@ void func_001de770(u8*) asm("func_001de770");
 void func_002bc708(u8*) asm("func_002bc708");
 /*TARGET 00168d08*/
 // The second argument is the entry's old pointer; the code never reads it but passes it on.
-void func_00168d08(W1831Blk* b, u8* x) asm("func_00168d08");
+void bar_rebase(W1831Blk* b, u8* x) asm("bar_rebase");
 // The second argument is the entry's old pointer; the code never reads it but passes it on.
-void func_00168d08(W1831Blk* b, u8* x) {
+void bar_rebase(W1831Blk* b, u8* x) {
     s32 i;
     s32 d = (u8*)b - (u8*)b->base;
     b->base = b;
@@ -181,10 +181,10 @@ void func_00168d08(W1831Blk* b, u8* x) {
         if (e->flags & 1) continue;
         switch (e->type) {
         case 1: case 17: case 20: case 30: case 46:
-            func_00168d08((W1831Blk*)p, o);
+            bar_rebase((W1831Blk*)p, o);
             break;
         case 4:
-            func_0011f3e0(p);
+            kn__modelShift(p);
             break;
         case 7:
             func_00131f48(p);
@@ -217,8 +217,8 @@ void func_00131f40(u32) asm("func_00131f40");
 void func_00127da0(u32) asm("func_00127da0");
 void func_002bc708(u32) asm("func_002bc708");
 /*TARGET 00168e30*/
-void func_00168e30(Rel168eHdr* h) asm("func_00168e30");
-void func_00168e30(Rel168eHdr* h) {
+void bar_release(Rel168eHdr* h) asm("bar_release");
+void bar_release(Rel168eHdr* h) {
     s32 i;
     h->base = (u32)h;
     for (i = 0; i < h->count; i++) {
@@ -227,7 +227,7 @@ void func_00168e30(Rel168eHdr* h) {
         u32 p = h->e[i].ofs;
         switch (h->e[i].type) {
         case 1: case 17: case 20: case 30: case 46:
-            func_00168e30((Rel168eHdr*)p);
+            bar_release((Rel168eHdr*)p);
             break;
         case 4:
             func_0011f3b8_x8152(p);
@@ -252,7 +252,7 @@ namespace n00168f18 {
 u32 func_00168f18() asm("_Z13func_00168f18v");
 u32 func_00168f18() {
     func_00168808(0xFFFFFFFFu);
-    func_001675b0();
+    pad_system_init();
     func_001b13d8();
     func_0016e8f8();
     YS__PROGRESS__Read();
@@ -272,7 +272,7 @@ u32 func_00168f18() {
 
 // 00168fa8 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n00168fa8 {
-u32 func_00179bc8() asm("_Z13func_00179bc8v");
+u32 YS__PLAYER__FieldInit() asm("_Z21YS__PLAYER__FieldInitv");
 u32 func_0019ef60() asm("_Z13func_0019ef60v");
 u32 func_001d5a20() asm("_Z13func_001d5a20v");
 /*TARGET 00168fa8*/
@@ -286,7 +286,7 @@ u32 func_00168fa8(u32 a0, u32 a1, u32 a2, u32 a3) {
     r14 = (u32)((s32)0u + (-1));
     r15 = (u32)(0x004fu << 16);
     *(u32*)((u32)r15 + (s32)(25216)) = r14;
-    u32 (*fp_call0_00179bc8)() = func_00179bc8;
+    u32 (*fp_call0_00179bc8)() = YS__PLAYER__FieldInit;
     r2 = fp_call0_00179bc8();
     u32 (*fp_call0_0019ef60)() = func_0019ef60;
     r2 = fp_call0_0019ef60();
@@ -327,7 +327,7 @@ s32 func_001688b8(void) asm("func_001688b8");
 void func_00102448(u32, s32) asm("func_00102448");
 void func_00168fd8(u32) asm("func_00168fd8");
 void func_0016f7b0(void) asm("func_0016f7b0");
-void func_00181ad0(Area169*) asm("func_00181ad0");
+void YS__AREADATA__Init(Area169*) asm("YS__AREADATA__Init");
 void func_00170320(s32) asm("func_00170320");
 void func_001c10c8(void) asm("func_001c10c8");
 void func_00191758(void) asm("func_00191758");
@@ -335,7 +335,7 @@ void func_001bb270(void) asm("func_001bb270");
 void func_00198b88(void) asm("func_00198b88");
 void func_001aebf0(Area169*) asm("func_001aebf0");
 void func_001947a0(void) asm("func_001947a0");
-void func_001823d0(void*) asm("func_001823d0");
+void YS__AREADATA__InitSet(void*) asm("YS__AREADATA__InitSet");
 void func_001a89f0(void) asm("func_001a89f0");
 void func_00196b88(void) asm("func_00196b88");
 void func_001a8498(void) asm("func_001a8498");
@@ -352,7 +352,7 @@ void func_00169030(u32 a) {
         D_004f6280 = ar->id;
     }
     func_0016f7b0();
-    func_00181ad0(ar);
+    YS__AREADATA__Init(ar);
     while (func_001688b8()) func_00102448(a, 0);
     func_00170320(-200);
     func_001c10c8();
@@ -361,7 +361,7 @@ void func_00169030(u32 a) {
     func_00198b88();
     func_001aebf0(ar);
     func_001947a0();
-    func_001823d0(ar->f4);
+    YS__AREADATA__InitSet(ar->f4);
     func_001a89f0();
     func_00196b88();
     func_001a8498();
@@ -402,7 +402,7 @@ void func_001a3a50(void) asm("func_001a3a50");
 void func_001a64c0(void) asm("func_001a64c0");
 void YS__PRIZE__Read(void) asm("YS__PRIZE__Read");
 void YS__PRIZEBOX__Read(void) asm("YS__PRIZEBOX__Read");
-void func_00182ab0(void) asm("func_00182ab0");
+void YS__UNIT__ReadRequest(void) asm("YS__UNIT__ReadRequest");
 void func_001c8838(s32) asm("func_001c8838");
 void func_001bae08(void) asm("func_001bae08");
 /*TARGET 00169178*/
@@ -419,7 +419,7 @@ void func_00169178(void) {
     } else {
         YS__PRIZEBOX__Read();
     }
-    func_00182ab0();
+    YS__UNIT__ReadRequest();
     func_001c8838(1);
     func_001bae08();
 }
@@ -433,10 +433,10 @@ void func_00192290(u8, s32) asm("func_00192290");
 void func_001ac778(void) asm("func_001ac778");
 void func_001b8348(void) asm("func_001b8348");
 void func_0016c750(u32) asm("func_0016c750");
-void func_001900d0(void) asm("func_001900d0");
+void YS__TARGET__Init(void) asm("YS__TARGET__Init");
 void func_001b9230(void) asm("func_001b9230");
 void func_0017dec0(void) asm("func_0017dec0");
-void func_00185d98(void) asm("func_00185d98");
+void YS__ENEMY__Init(void) asm("YS__ENEMY__Init");
 void func_001aeae0(void) asm("func_001aeae0");
 void func_00196a40(void) asm("func_00196a40");
 void func_001a0bc0(void) asm("func_001a0bc0");
@@ -447,7 +447,7 @@ void func_001a6a10(void) asm("func_001a6a10");
 void func_001b14d8(void) asm("func_001b14d8");
 void YS__BLUR__Init(void) asm("YS__BLUR__Init");
 void YS__LIMIT__Init(void) asm("YS__LIMIT__Init");
-void func_00179be8(void) asm("func_00179be8");
+void YS__PLAYER__AreaInit(void) asm("YS__PLAYER__AreaInit");
 void func_001c8a90(void) asm("func_001c8a90");
 void func_001d3b60(void) asm("func_001d3b60");
 void func_001d5a48(void) asm("func_001d5a48");
@@ -471,10 +471,10 @@ void func_00169210(void) {
     func_001ac778();
     func_001b8348();
     func_0016c750(func_001050c8());
-    func_001900d0();
+    YS__TARGET__Init();
     func_001b9230();
     func_0017dec0();
-    func_00185d98();
+    YS__ENEMY__Init();
     func_001aeae0();
     func_00196a40();
     func_001a0bc0();
@@ -485,7 +485,7 @@ void func_00169210(void) {
     func_001b14d8();
     YS__BLUR__Init();
     YS__LIMIT__Init();
-    func_00179be8();
+    YS__PLAYER__AreaInit();
     func_001c8a90();
     func_001d3b60();
     func_001d5a48();
@@ -503,7 +503,7 @@ void func_001a5e38(void) asm("func_001a5e38");
 void func_001ba740(void) asm("func_001ba740");
 void func_001b24c8(void) asm("func_001b24c8");
 void func_001bb468(void) asm("func_001bb468");
-void func_001922c8(s32) asm("func_001922c8");
+void YS__MESSAGE__Exit(s32) asm("YS__MESSAGE__Exit");
 void func_001b83d0(void) asm("func_001b83d0");
 void func_00197be8(void) asm("func_00197be8");
 // 0x00148638: definition moved into src/anon/unit_00147140.cpp
@@ -518,7 +518,7 @@ void AreaExit(void) {
     func_001ba740();
     func_001b24c8();
     func_001bb468();
-    func_001922c8(2);
+    YS__MESSAGE__Exit(2);
     func_001b83d0();
     func_00197be8();
 }

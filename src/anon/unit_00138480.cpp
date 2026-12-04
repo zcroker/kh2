@@ -49,8 +49,8 @@ void func_001384a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 // ---- 001384c0 from src/anon/tiny.cpp
 namespace n001384c0 {
 extern u32 D_00347e08 asm("D_00347e08");
-u32 func_001384c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001384c0jjjj");
-u32 func_001384c0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__Pause__isDisable(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20dk__Pause__isDisablejjjj");
+u32 dk__Pause__isDisable(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -61,7 +61,7 @@ u32 func_001384c0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001384d0 from src/anon/batch_w76.cpp
 namespace n001384d0 {
-s32 func_001384c0(void) asm("func_001384c0");
+s32 dk__Pause__isDisable(void) asm("dk__Pause__isDisable");
 extern u8 D_0032bad8 asm("D_0032bad8");
 s32 func_00103b38(void) asm("func_00103b38");
 u8* func_0014aba8(void) asm("func_0014aba8");
@@ -74,11 +74,11 @@ void func_00253410(u32, u32) asm("func_00253410");
 void func_00102448(u32, u32) asm("func_00102448");
 void* func_001050c8(void) asm("func_001050c8");
 typedef void (*VFn)(void*);
-void func_001384d0(u32 a) asm("func_001384d0");
-void func_001384d0(u32 a)
+void dk__Pause__pause_thread(u32 a) asm("dk__Pause__pause_thread");
+void dk__Pause__pause_thread(u32 a)
 {
     for (;;) {
-        if (!func_001384c0() && D_0032bad8 && !func_00103b38()
+        if (!dk__Pause__isDisable() && D_0032bad8 && !func_00103b38()
             && *(u32*)(func_0014aba8() + 252) == 0 && !func_002ee530()
             && (*(u64*)(func_00167f18(0) + 8) & 2)) {
             u32 v = func_001c1218();
@@ -94,13 +94,13 @@ void func_001384d0(u32 a)
 
 // ---- 001385c0 from src/anon/batch_w20.cpp
 namespace n001385c0 {
-void func_00102c48(u32, u32, void*, u32) asm("func_00102c48");
-void func_001384d0(void) asm("func_001384d0");
+void FIELD__CreateThread(u32, u32, void*, u32) asm("FIELD__CreateThread");
+void dk__Pause__pause_thread(void) asm("dk__Pause__pause_thread");
 extern u32 D_00347e08 asm("D_00347e08");
 void dk__Pause__init(void) asm("dk__Pause__init");
 void dk__Pause__init(void) {
     D_00347e08 = 0;
-    func_00102c48(1, 0x4baf0, (void*)func_001384d0, 0x1000);
+    FIELD__CreateThread(1, 0x4baf0, (void*)dk__Pause__pause_thread, 0x1000);
 }
 }  // namespace n001385c0
 
@@ -174,13 +174,13 @@ void func_001386c8(u8* p) { func_00236788(p + 32); }
 // ---- 001386e0 from src/anon/batch_w45.cpp
 namespace n001386e0 {
 void func_001391c8(u32, u32, u32) asm("func_001391c8");
-void func_00138748(u32) asm("func_00138748");
-void func_001387f8(u32, u32, u32, u32) asm("func_001387f8");
+void dk__Sprite__initWork(u32) asm("dk__Sprite__initWork");
+void dk__Sprite__initSqd(u32, u32, u32, u32) asm("dk__Sprite__initSqd");
 void dk__Sprite__create(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1) asm("dk__Sprite__create");
 void dk__Sprite__create(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1) {
     func_001391c8(a0, a1, t1);
-    func_00138748(a0);
-    func_001387f8(a0, a2, a3, t0);
+    dk__Sprite__initWork(a0);
+    dk__Sprite__initSqd(a0, a2, a3, t0);
 }
 }  // namespace n001386e0
 
@@ -189,9 +189,9 @@ namespace n00138748 {
 void func_001396b0(u8*) asm("func_001396b0");
 void func_0031a260(u8*, s32) asm("func_0031a260");
 void func_0031ac78(u8*, s32) asm("func_0031ac78");
-void func_00138748(u8*) asm("func_00138748");
-void func_00138748(u8* p) asm("func_00138748");
-void func_00138748(u8* p)
+void dk__Sprite__initWork(u8*) asm("dk__Sprite__initWork");
+void dk__Sprite__initWork(u8* p) asm("dk__Sprite__initWork");
+void dk__Sprite__initWork(u8* p)
 {
     *(u32*)(p + 368) = 0;
     *(u32*)(p + 372) = 0;
@@ -220,8 +220,8 @@ void func_00138748(u8* p)
 namespace n001387f8 {
 void YI__SEQUENCE__Init(u8*) asm("YI__SEQUENCE__Init");
 void func_00138c10(u8*, u32) asm("func_00138c10");
-void func_001387f8(u8* p, u32 a1, u32 a2, u32 a3) asm("func_001387f8");
-void func_001387f8(u8* p, u32 a1, u32 a2, u32 a3) {
+void dk__Sprite__initSqd(u8* p, u32 a1, u32 a2, u32 a3) asm("dk__Sprite__initSqd");
+void dk__Sprite__initSqd(u8* p, u32 a1, u32 a2, u32 a3) {
     YI__SEQUENCE__Init(p + 24);
     func_00138c10(p, a3);
     *(s32*)(p + 392) = -1;
@@ -642,7 +642,7 @@ void dk__Sprite3D__update(u32 a0) {
         return;
     }
 
-    u32 v0 = func_0013a178(a0 + 416, D_00347f80 + 32);
+    u32 v0 = dk__Obj2D__get2DPos(a0 + 416, D_00347f80 + 32);
     *(u32*)(a0 + 368) = *(u32*)(v0 + 0);
     *(u32*)(a0 + 372) = *(u32*)(v0 + 4);
     *(u32*)(a0 + 432) = *(u32*)(v0 + 8);
@@ -668,8 +668,8 @@ void func_00139170(u32 a0) {
 
 // ---- 001391a8 from src/anon/batch_w4.cpp
 namespace n001391a8 {
-void func_001391a8(u8* p, void* src) asm("func_001391a8");
-void func_001391a8(u8* p, void* src) {
+void dk__Sprite3D__setPos(u8* p, void* src) asm("dk__Sprite3D__setPos");
+void dk__Sprite3D__setPos(u8* p, void* src) {
     void* dst = p + 416;
     if (dst != src) {
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(dst), "r"(src) : "$8", "memory");

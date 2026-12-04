@@ -15,7 +15,7 @@ extern u32 D_003740c0 asm("D_003740c0");
 extern "C" u32 func_00139d78(u32);
 extern "C" u32 func_00192048(u32);
 extern "C" u32 func_00192c40(u32, u32);
-extern "C" void func_00192cc0(u32, u32, s32);
+extern "C" void YS__MESSAGE__Sprintf(u32, u32, s32);
 extern "C" void Tz__MenuUtil__CreateLay(u32, u32, u32, u32, u32, s32, u32, u32, u32);
 extern "C" void Tz__Layout__SetImageCache(u32);
 extern "C" void func_0027ff00();

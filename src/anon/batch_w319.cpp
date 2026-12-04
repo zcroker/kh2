@@ -3,15 +3,15 @@ extern "C" {
 extern s32 D_00348060[];
 extern s32 D_00348420[];
 u32 func_0013b988(void*, void*, u8, s32, s32, s32);  // table_by_arg_flags
-void func_0013c080(void*, void*, s32, s32, u8*, s32, s32*, s32*);
+void dk__COMMAND_DRAW__checkOverRide(void*, void*, s32, s32, u8*, s32, s32*, s32*);
 u32 func_0013bc40(void*, s32);  // is_zero_arg
 u32 func_0013b9e0(void*, s32);
 u8* YS__COMMAND_ELEM__Get(u16);
 u32 func_00192048(u32);
-u8* func_0013b5d0(void*, s32, s32, void*, u8, s32, s32, u32, f32, u32, s32);
-void func_0013bc50(void*, void*, s32, s32, u8, u32, u8*, u8*);
+u8* dk__COMMAND_DRAW__open(void*, s32, s32, void*, u8, s32, s32, u32, f32, u32, s32);
+void dk__COMMAND_DRAW__drawCurrentIcon(void*, void*, s32, s32, u8, u32, u8*, u8*);
 
-void func_0013c190(u8* p, u8* a1, s32 a2, s32 a3, u8 t0, s32 t1, s32 t2, s32 t3, u8* s6);  // 0x0013c190: definition moved into src/anon/unit_0013a8b8.cpp
+void dk__COMMAND_DRAW__drawCurrent(u8* p, u8* a1, s32 a2, s32 a3, u8 t0, s32 t1, s32 t2, s32 t3, u8* s6);  // 0x0013c190: definition moved into src/anon/unit_0013a8b8.cpp
 
 s32 func_002384f8(...);
 

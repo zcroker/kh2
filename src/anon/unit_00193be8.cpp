@@ -51,8 +51,8 @@ static inline QWord Scale(const QWord& a, f32 s)
                  : : "r"(&r), "r"(&a), "f"(s) : "$8", "memory");
     return r;
 }
-void func_00193be8(void* self, const QWord* a, const QWord* b, QWord* m) asm("func_00193be8");
-void func_00193be8(void* self, const QWord* a, const QWord* b, QWord* m) {
+void YS__OBJ__make_matrix_sub(void* self, const QWord* a, const QWord* b, QWord* m) asm("YS__OBJ__make_matrix_sub");
+void YS__OBJ__make_matrix_sub(void* self, const QWord* a, const QWord* b, QWord* m) {
     m[0] = Cross(*a, *b);
     Normalize(&m[0]);
     m[0].f[3] = 0.0f;
@@ -77,7 +77,7 @@ struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 void YS__COLLISION__set(B32*, u8*, u32) asm("YS__COLLISION__set");
 s32 func_001a7610(Vec4*, VecD*, s32, f32, f32) asm("func_001a7610");
 struct VA14;
-void func_00193be8(u8*, VA14*, void*, u32) asm("func_00193be8");
+void YS__OBJ__make_matrix_sub(u8*, VA14*, void*, u32) asm("YS__OBJ__make_matrix_sub");
 extern u8 D_01c61ae0[] asm("D_01c61ae0");
 struct VA14 {
     f32 x, y, z, w;
@@ -107,7 +107,7 @@ void YS__OBJ__make_matrix_lk(u8* p, u32 a1)
                  "vsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, $f0\n\tvnop\n\t"
                  "vdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%0)"
                  : : "r"(&dir) : "$8", "$f0", "memory");
-    func_00193be8(p, &dir, D_01c61ae0, a1);
+    YS__OBJ__make_matrix_sub(p, &dir, D_01c61ae0, a1);
 }
 }  // namespace n00193d38
 
@@ -146,16 +146,16 @@ static inline QMat Mul(const QMat& a, const QMat& b)
 }
 typedef void (*VF2)(u8*, QMat*);
 QWord func_0017fe10(u8*, f32) asm("func_0017fe10");
-void func_0011b6a8(QMat*) asm("func_0011b6a8");
+void fmatrix_set_identity(QMat*) asm("fmatrix_set_identity");
 QMat* func_0011b720(QMat*, f32) asm("func_0011b720");
-void func_00193e88(u8* o) asm("func_00193e88");
-void func_00193e88(u8* o)
+void YS__OBJ__make_draw_matrix(u8* o) asm("YS__OBJ__make_draw_matrix");
+void YS__OBJ__make_draw_matrix(u8* o)
 {
     QWord v;
     QMat m;
     QMat* pm = &m;
     v = func_0017fe10(o + 320, -1.0f);
-    func_0011b6a8(pm);
+    fmatrix_set_identity(pm);
     pm->r[3].f[0] = -v.f[0];
     pm->r[3].f[1] = -v.f[1];
     pm->r[3].f[2] = -v.f[2];
@@ -175,7 +175,7 @@ u32 func_00194010(u32 a0) {
     func_001ad9c8(s0 + 2240);                             
     func_001942b8(s0);
     if (func_001ad9c8(s0 + 2248) != 0) {                             
-        func_00194120(s0, *(f32*)(s0 + 2248));
+        YS__OBJ__exec_fade(s0, *(f32*)(s0 + 2248));
     }
     func_001ad9c8(s0 + 2256);                             
     return func_001ad9c8(s0 + 2100);                             
@@ -212,8 +212,8 @@ u32 func_001940a0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001940b8 from src/anon/batch_w21.cpp
 namespace n001940b8 {
 void func_001ad990(u32, f32, f32, f32) asm("_Z13func_001ad990jfff");
-void func_001940b8(u8* p, u32 a, u32 b, u32 c, f32 x, f32 y) asm("func_001940b8");
-void func_001940b8(u8* p, u32 a, u32 b, u32 c, f32 x, f32 y) {                           
+void YS__OBJ__set_fog(u8* p, u32 a, u32 b, u32 c, f32 x, f32 y) asm("YS__OBJ__set_fog");
+void YS__OBJ__set_fog(u8* p, u32 a, u32 b, u32 c, f32 x, f32 y) {                           
     p[1664] = a;
     p[1665] = b;
     p[1666] = c;
@@ -223,37 +223,37 @@ void func_001940b8(u8* p, u32 a, u32 b, u32 c, f32 x, f32 y) {
 
 // ---- 001940f0 from src/anon/tiny_wrappers_more.cpp
 namespace n001940f0 {
-u32 func_0011c7c8(u32, u32, u32, u32) asm("_Z13func_0011c7c8jjjj");
+u32 kn__ModelObj__showPart(u32, u32, u32, u32) asm("_Z22kn__ModelObj__showPartjjjj");
 u32 func_001940f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001940f0jjjj");
 u32 func_001940f0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0011c7c8(((u32)(*(u32*)((u32)(a0) + 1648u))), a1, a2, a3);
+    return kn__ModelObj__showPart(((u32)(*(u32*)((u32)(a0) + 1648u))), a1, a2, a3);
 }
 }  // namespace n001940f0
 
 // ---- 00194108 from src/anon/tiny_wrappers_more.cpp
 namespace n00194108 {
-u32 func_0011c7f8(u32, u32, u32, u32) asm("_Z13func_0011c7f8jjjj");
+u32 kn__ModelObj__hidePart(u32, u32, u32, u32) asm("_Z22kn__ModelObj__hidePartjjjj");
 u32 func_00194108(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00194108jjjj");
 u32 func_00194108(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0011c7f8(((u32)(*(u32*)((u32)(a0) + 1648u))), a1, a2, a3);
+    return kn__ModelObj__hidePart(((u32)(*(u32*)((u32)(a0) + 1648u))), a1, a2, a3);
 }
 }  // namespace n00194108
 
 // ---- 00194120 from src/anon/batch_w89.cpp
 namespace n00194120 {
-void func_00194218(u8*, s32, f32) asm("func_00194218");
-void func_00194120(u8* o, f32 v) asm("func_00194120");
-void func_00194120(u8* o, f32 v) {
+void YS__OBJ__set_tex_fade(u8*, s32, f32) asm("YS__OBJ__set_tex_fade");
+void YS__OBJ__exec_fade(u8* o, f32 v) asm("YS__OBJ__exec_fade");
+void YS__OBJ__exec_fade(u8* o, f32 v) {
     f32 c = v < 0.0f ? 0.0f : (1.0f < v ? 1.0f : v);
     o[1696] = (s32)(c * 255.0f);
     u16 type = *(u16*)(*(u8**)(o + 8) + 76);
     if (type != 5000) {
         if (type == 5002) {
-            func_00194218(o, 0, 1.0f - c);
-            func_00194218(o, 1, c);
+            YS__OBJ__set_tex_fade(o, 0, 1.0f - c);
+            YS__OBJ__set_tex_fade(o, 1, c);
         }
     } else {
-        for (s32 i = 0; i < 10; i++) func_00194218(o, i, c);
+        for (s32 i = 0; i < 10; i++) YS__OBJ__set_tex_fade(o, i, c);
     }
 }
 }  // namespace n00194120
@@ -267,8 +267,8 @@ s32 ryj__PAX__start(void*, s32, s32, s32, s32, W2368Obj*) asm("ryj__PAX__start")
 W2368Snd* func_001dc670(s32) asm("func_001dc670");
 void func_001dc920(s32) asm("func_001dc920");
 static inline W2368Slot* w2368_slot(W2368Obj* o, s32 i) { return (W2368Slot*)(i * 4 + (u32)o + 0x7b0); }
-void func_00194218(W2368Obj* o, s32 i, f32 v) asm("func_00194218");
-void func_00194218(W2368Obj* o, s32 i, f32 v) {
+void YS__OBJ__set_tex_fade(W2368Obj* o, s32 i, f32 v) asm("YS__OBJ__set_tex_fade");
+void YS__OBJ__set_tex_fade(W2368Obj* o, s32 i, f32 v) {
     if (v > 0.0f) {
         if (w2368_slot(o, i)->h == 0) w2368_slot(o, i)->h = ryj__PAX__start(o->res, i, 0, 1, 0, o);
         func_001dc670(w2368_slot(o, i)->h)->vol *= v;
@@ -294,8 +294,8 @@ void func_001942b8(u8* p) {
 // ---- 00194318 from src/anon/batch_w90.cpp
 namespace n00194318 {
 u8* func_001bfd60(void*, u32) asm("func_001bfd60");
-void func_00194318(u8* self) asm("func_00194318");
-void func_00194318(u8* self)
+void YS__OBJ__exec_pirate(u8* self) asm("YS__OBJ__exec_pirate");
+void YS__OBJ__exec_pirate(u8* self)
 {
     s32 d = self[2268] == 1 ? -16 : 16;
     s32 v = self[2269] + d;
@@ -312,15 +312,15 @@ void func_00194318(u8* self)
 // ---- 001943e8 from src/anon/batch_w62.cpp
 namespace n001943e8 {
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-s32 func_001943e8(u8* p) asm("func_001943e8");
-s32 func_001943e8(u8* p) {
+s32 YS__OBJ__is_mirror(u8* p) asm("YS__OBJ__is_mirror");
+s32 YS__OBJ__is_mirror(u8* p) {
     s32 r = 0;
     f32* v = (f32*)(p + 48);
     for (s32 i = 2; i >= 0; i--) {
         if (*v < 0.0f) r ^= 1;
         v++;
     }
-    if (func_001c0cd8(p)) r = (r ^ func_001943e8(*(u8**)(p + 1392))) != 0;
+    if (func_001c0cd8(p)) r = (r ^ YS__OBJ__is_mirror(*(u8**)(p + 1392))) != 0;
     return r;
 }
 }  // namespace n001943e8
@@ -354,8 +354,8 @@ namespace n001945a0 {
 u8* func_001bfd60(u8*, s32) asm("func_001bfd60");
 void func_001ad990(u8*, f32, f32, f32) asm("func_001ad990");
 struct Col1945 { u8 r, g, b, a; };
-void func_001945a0(u8* a, f32 f, s32 b, u32 c) asm("func_001945a0");
-void func_001945a0(u8* a, f32 f, s32 b, u32 c) {
+void YS__OBJ__set_parts_color(u8* a, f32 f, s32 b, u32 c) asm("YS__OBJ__set_parts_color");
+void YS__OBJ__set_parts_color(u8* a, f32 f, s32 b, u32 c) {
     u8* r = func_001bfd60(a + 2272, b);
     Col1945* q = (Col1945*)(r + 4);
     q->r = c; q->g = c >> 8; q->b = c >> 16; q->a = c >> 24;
@@ -388,8 +388,8 @@ void OBJ::attach_camera(kn::FMatrix* camera) {
 
 // ---- 00194668 from src/anon/auto200_999.cpp
 namespace n00194668 {
-void func_00194668(u32 a0) asm("_Z13func_00194668j");
-void func_00194668(u32 a0) {
+void YS__OBJ__detach_camera(u32 a0) asm("_Z22YS__OBJ__detach_cameraj");
+void YS__OBJ__detach_camera(u32 a0) {
     u32 v0 = *(u32 *)(a0 + 268);
     u32 v1 = *(u32 *)(a0 + 1896);
     v0 &= 0xffffffbf;

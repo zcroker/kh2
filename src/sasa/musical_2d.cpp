@@ -19,7 +19,7 @@ u32 func_0023f948(u8*, u32);
 u32 func_001050c8(void);
 void func_00236a58(u8*, u32, u32);
 u32 func_0023c100(u8*, u32, u8*, u32) asm("func_0023c100");
-void func_001397d8(s32);
+void dk__Obj2D__leaveGroup(s32);
 u32 func_0023fad0(u8*);
 void func_002369f0(u8*);
 void func_0023c098(u8*);
@@ -57,7 +57,7 @@ void func_0022b898(void) {
     func_0023c100(D_0035e2e8 + 28, b, D_0035e2e8 + 120, c);
 }
 
-void sa__MUSICAL_2D__leave(BD_VALUE* bd) { func_001397d8(11); }
+void sa__MUSICAL_2D__leave(BD_VALUE* bd) { dk__Obj2D__leaveGroup(11); }
 
 u32 func_0022b948(void) { return func_0023fad0(D_0035e2e8); }
 

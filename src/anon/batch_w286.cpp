@@ -63,13 +63,13 @@ s32 func_0019c498(u8*);
 s32 func_0019c4d0(u8*);
 void func_0013fd88(Ob13*);
 void func_001ad990(u8*, f32, f32, f32);
-void func_0013fdf0(Ob13*, In13*, f32);
+void dk__ObjCamera__objectiveUpDown(Ob13*, In13*, f32);
 void func_0013fec0(Ob13*);
 s32 func_001585a0(In13*);
 s32 func_001584f8(In13*);
 s32 func_00158548(In13*);
 f32 func_0017ce10(f32);
-s32 func_0013ff08(Ob13* o, In13* in, f32 dt);  // 0x0013ff08: definition moved into src/anon/unit_0013fca8.cpp
+s32 dk__ObjCamera__objective_control(Ob13* o, In13* in, f32 dt);  // 0x0013ff08: definition moved into src/anon/unit_0013fca8.cpp
 
 QV_bfa0* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
 void func_0018bfa0(Act_bfa0* a, void* b, f32 dist);  // 0x0018bfa0: definition moved into src/yasui/libys/npc.cpp
@@ -91,7 +91,7 @@ void func_0019ca90(void*, s32, s32);
 Fx_b0a8* func_0013e610(s32);
 void func_0013e890(void);
 void func_0016bd60(Ch_b0a8*, s32);
-void func_0014eb48(Ch_b0a8*, QV_b0a8*, f32);
+void dk__FPSCamera__create(Ch_b0a8*, QV_b0a8*, f32);
 void kn__ChickenLittle__start_limit(Ob_b0a8* o);  // 0x0011b0a8: definition moved into src/anon/unit_0011a660.cpp
 
 struct Hd_5680 { u8 p0[0x14]; s32 x14; u32 x18; s32 x1c; u32 x20; s32 x24; u32 x28; };
@@ -102,8 +102,8 @@ struct Ob_5680 {
   u8 x790[0xc60 - 0x790]; u8 xc60[16][880]; El_5680 x4360[512]; u8 p5360[4]; s32 x5364; u8 p5368[4];
   s32 x536c, x5370, x5374, x5378, x537c;
 };
-void func_00106ab8(void*);  // noop_ret
-void func_001070c8(void*);  // set_vtbl_34cc50
+void kn__Projection__Projection(void*);  // noop_ret
+void kn__Camera__Camera(void*);  // set_vtbl_34cc50
 void gm__SPRITEFROM3D__draw_common(void*);
 void dk__ModelSprite__ModelSprite(void*);
 void func_0031a830(void*);

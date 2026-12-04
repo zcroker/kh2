@@ -12,17 +12,17 @@ const char* func_00105140(const AREA*, s32);  // AREA::GetName
 void func_002fee78(char*, const char*, ...);  // sprintf
 u32 func_002ff3fc(const char*);              // strlen
 void func_002ff2e8(char*, const char*);      // strcpy
-s32 func_00168aa0(u32, s32);
+s32 bar_count_type(u32, s32);
 void func_00168ad8(u32, s32*, s32, u32);
-BAR_ENT* func_00168b38(u32, s32, s32);
-BAR_ENT* func_00168b88(u32, s32, u32, s32);
+BAR_ENT* bar_find_nth(u32, s32, s32);
+BAR_ENT* bar_find_named(u32, s32, u32, s32);
 }
 u32 CacheBuffAlloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 void CacheBuffReadRequest(const char*, s32, s32) asm("func_00170518");
 void CacheBuffFree(u32) asm("func_00170950");
 
 static inline u32 Tag(const char* s) { return s[0] | s[1] << 8 | s[2] << 16 | s[3] << 24; }
-static inline BAR_ENT* GetEnt(u32 bar, s32 t, const char* s, s32 i) { return func_00168b88(bar, t, Tag(s), i); }
+static inline BAR_ENT* GetEnt(u32 bar, s32 t, const char* s, s32 i) { return bar_find_named(bar, t, Tag(s), i); }
 
 namespace dk {
 
@@ -110,15 +110,15 @@ void MapFile::init(void) {
     u32 bar = CacheBuffAlloc(name, -1);
     clear();
     model = bar;
-    func_00168b88(bar, 4, Tag(map), 0);
+    bar_find_named(bar, 4, Tag(map), 0);
     GetEnt(model, 4, map, 0);
     tex = GetEnt(model, 4, map, 0)->data;
     if (GetEnt(model, 7, map, 0)) ocd = GetEnt(model, 7, map, 0)->data;
-    func_00168b38(model, 5, 0);
-    func_00168b38(model, 5, 0);
-    occ = func_00168b38(model, 5, 0)->data;
-    if (func_00168b38(model, 6, 0)) och = func_00168b38(model, 6, 0)->data;
-    if (func_00168b38(model, 11, 0)) ocl = func_00168b38(model, 11, 0)->data;
+    bar_find_nth(model, 5, 0);
+    bar_find_nth(model, 5, 0);
+    occ = bar_find_nth(model, 5, 0)->data;
+    if (bar_find_nth(model, 6, 0)) och = bar_find_nth(model, 6, 0)->data;
+    if (bar_find_nth(model, 11, 0)) ocl = bar_find_nth(model, 11, 0)->data;
     func_00168ad8(model, &nBob, 4, Tag(bob));
     func_00168ad8(model, &nSk0, 4, Tag(sk0));
     func_00168ad8(model, &nSk1, 4, Tag(sk1));
@@ -138,17 +138,17 @@ void MapFile::init(void) {
         if (GetEnt(model, 7, bob, j)) bgObj[n].tex = GetEnt(model, 7, bob, j)->data;
         if (GetEnt(model, 30, bob, j)) bgObj[n].motionSet = GetEnt(model, 30, bob, j)->data;
     }
-    if (func_00168b38(model, 14, 0)) telopSqd = func_00168b38(model, 14, 0)->data;
-    if (func_00168b38(model, 15, 0)) owa = func_00168b38(model, 15, 0)->data;
-    if (func_00168b38(model, 19, 0)) mon = func_00168b38(model, 19, 0)->data;
-    if (func_00168b38(model, 39, 0)) bop = func_00168b38(model, 39, 0)->data;
-    if (func_00168b38(model, 18, 0)) pax = func_00168b38(model, 18, 0)->data;
-    if (func_00168b38(model, 21, 0)) plx = func_00168b38(model, 21, 0)->data;
-    if (func_00168b38(model, 27, 0)) telopImd = func_00168b38(model, 27, 0)->data;
-    if (func_00168b38(model, 24, 0)) mcl = func_00168b38(model, 24, 0)->data;
-    if (func_00168b38(model, 25, 0)) f104 = func_00168b38(model, 25, 0)->data;
-    nRadar = func_00168aa0(model, 10);
-    for (s32 t = 0; t < nRadar; t++) radar[t] = func_00168b38(model, 10, t)->data;
+    if (bar_find_nth(model, 14, 0)) telopSqd = bar_find_nth(model, 14, 0)->data;
+    if (bar_find_nth(model, 15, 0)) owa = bar_find_nth(model, 15, 0)->data;
+    if (bar_find_nth(model, 19, 0)) mon = bar_find_nth(model, 19, 0)->data;
+    if (bar_find_nth(model, 39, 0)) bop = bar_find_nth(model, 39, 0)->data;
+    if (bar_find_nth(model, 18, 0)) pax = bar_find_nth(model, 18, 0)->data;
+    if (bar_find_nth(model, 21, 0)) plx = bar_find_nth(model, 21, 0)->data;
+    if (bar_find_nth(model, 27, 0)) telopImd = bar_find_nth(model, 27, 0)->data;
+    if (bar_find_nth(model, 24, 0)) mcl = bar_find_nth(model, 24, 0)->data;
+    if (bar_find_nth(model, 25, 0)) f104 = bar_find_nth(model, 25, 0)->data;
+    nRadar = bar_count_type(model, 10);
+    for (s32 t = 0; t < nRadar; t++) radar[t] = bar_find_nth(model, 10, t)->data;
 }
 
 void MapFile::exit(void) {

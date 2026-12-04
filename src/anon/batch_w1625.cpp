@@ -32,12 +32,12 @@ struct W1625Cam {
 // spelled with its hidden return pointer so the four 16-byte temporaries keep fixed stack slots.
 void Spring_13f6e8(W1625V4* out, W1625V4* pos, W1625V4* goal, W1625V4* vel, f32 dt, f32 k, f32 damp, f32 rest) asm("func_0013f6e8");
 u8 dk__ObjCamera__collision_2(W1625V4*, W1625Cam*, W1625V4*, s32, s32);
-void func_00140480(W1625Cam*);
+void dk__ObjCamera__calcAtTarget(W1625Cam*);
 void func_0015a4e0(W1625Cam*);
 u8* kn__getProjection(s32);
 void kn__Projection__setFOV(u8*, s32, f32);
-u8* func_00106a60(s32);
-void func_00107300(u8*, W1625V4*, W1625Cam*, f32);
+u8* kn__getCamera(s32);
+void kn__Camera__lookAtRoll(u8*, W1625V4*, W1625Cam*, f32);
 
-void func_001408a0(W1625Cam* c, u8 noUpdate);  // 0x001408a0: definition moved into src/anon/unit_0013fca8.cpp
+void dk__ObjCamera__setCamera(W1625Cam* c, u8 noUpdate);  // 0x001408a0: definition moved into src/anon/unit_0013fca8.cpp
 }

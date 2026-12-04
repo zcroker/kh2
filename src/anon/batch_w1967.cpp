@@ -42,7 +42,7 @@ W1967Anim* w1967_getSub(void*) asm("_Z13func_00132360Pv");
 void w1967_link(void*, s32) asm("_Z13func_00132368Pvi");
 W1967Anim* w1967_getNext(void*) asm("_ZNK2kn13AnimationWork7getNextEv");
 
-void func_00190b30(s32* self, W1967Obj* obj);  // 0x00190b30: definition moved into src/anon/unit_001900d0.cpp
+void YS__TARGET__search_lockon(s32* self, W1967Obj* obj);  // 0x00190b30: definition moved into src/anon/unit_001900d0.cpp
 
 void kn__ModelObj__synchronizeAnimation(W1967Owner* self, s32 a, s32 b);  // 0x0011e600: definition moved into src/anon/unit_0011c128.cpp
 }

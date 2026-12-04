@@ -46,15 +46,15 @@ void func_0010a800(u8*, u8*, u8*);  // copy_global_3bytes
 void func_00108698(u8* p);  // 00108698: moved to src/anon/unit_001085a8.cpp
 
 struct VObj1246 { u32 (**vt)(...); };
-VObj1246* func_00124748(u32, u32);  // list_nth_node_rel
+VObj1246* kn__ModelMulti__getModel(u32, u32);  // list_nth_node_rel
 typedef u32 (*Fn1246)(VObj1246*, u32, u32, u32, u32, u8, u32);
 u32 kn__ModelMulti__drawOnShadow(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u8 t1, u32 t2);  // 0x001246b8: definition moved into src/anon/unit_00123990.cpp
 
-void func_00132270(u8*);  // obj_ctor_347c00
+void kn__AnimationWork__ctor(u8*);  // obj_ctor_347c00
 void func_00108398(u8*);  // clear_quads_set_flags
 extern u8 D_00347c30[];
 // Constructor: base, vtable, four 144-byte members at +48.
-void func_00132430(u8* p);  // 0x00132430: definition moved into src/anon/unit_00131418.cpp
+void kn__TEXAnmWork__ctor_base(u8* p);  // 0x00132430: definition moved into src/anon/unit_00131418.cpp
 
 extern u32 D_0034a3f0;
 extern f32* D_0034a3f4;
@@ -69,8 +69,8 @@ extern f32 D_004f3584;
 void wtarget_0014ec40(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_0014ec40jjjj");
 // 0014ec40: static initialiser, now made by gcc in src/harata/libdk/fpscamera.cpp
 
-void func_00159ce0(u8*, Vq*);
-void func_0013f888(u8*, Vq*, u32);
+void dk__TargetCamera__getTargetPos(u8*, Vq*);
+void dk__ObjCamera__calcEyeTarget(u8*, Vq*, u32);
 void func_0013fca8(u8*);
 // 0015a528: moved to src/harata/libdk/targetcamera.cpp
 
@@ -122,13 +122,13 @@ struct Act { u8 pad[140]; u32 f8c; u8 pad2[8]; s32 f98; u32 f9c; };
 struct Pri { u16 h0; u16 h2; u16 h4; };
 Pri* func_00187ab8(u32);
 void func_00187f90(Act*);
-void func_00187fd8(Act*, Pri*);
+void YS__ACT__start(Act*, Pri*);
 void act_pri_start(Act* a) asm("_ZN2YS3ACT9pri_startEPc");
 // 00188170: moved to src/anon/unit_00185d10.cpp
 
 s32 func_001c0cd8(u8*);
 // Parity of negative components, combined recursively with the linked object.
-s32 func_001943e8(u8* p);  // 0x001943e8: definition moved into src/anon/unit_00193be8.cpp
+s32 YS__OBJ__is_mirror(u8* p);  // 0x001943e8: definition moved into src/anon/unit_00193be8.cpp
 
 struct S19b {
     u8 pad[1344];
@@ -251,7 +251,7 @@ void func_002bda38(u8* p);  // 0x002bda38: definition moved into src/anon/unit_0
 
 s32 func_002cf270(u8*, u32);
 void func_002cf2b0(u8*, u32);
-void func_0016ac38(u8*, u32, u32, u32, u32);
+void YS__OBJ__start_pax(u8*, u32, u32, u32, u32);
 void func_002cf280(u8*, u32, u32);
 void Ti__MGOarashiGimObj__force_destroy(u8* p);  // 0x002d3f18: definition moved into src/anon/unit_002d2498.cpp
 

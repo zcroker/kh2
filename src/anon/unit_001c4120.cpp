@@ -333,7 +333,7 @@ s32 func_001c4170(void) asm("func_001c4170");
 f32 func_002f8960(f32) asm("func_002f8960");
 f32 func_002f87c0(f32) asm("func_002f87c0");
 f32 func_0017ce10(f32) asm("func_0017ce10");
-u8* func_00106a60(s32) asm("func_00106a60");
+u8* kn__getCamera(s32) asm("kn__getCamera");
 void YS__CROWDOBJ___OVR_exec(void*) asm("YS__CROWDOBJ___OVR_exec");
 s32 func_00197920(void) asm("func_00197920");
 s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
@@ -353,7 +353,7 @@ void YS__CROWD_M_EX660___OVR_exec(void* obj) asm("YS__CROWD_M_EX660___OVR_exec")
 void YS__CROWD_M_EX660___OVR_exec(void* obj) {
     if (func_001c4160()) func_001c42a0();
     for (s32 i = 0; i < 8; i++) { f32 s = func_002f8960(D_01d49590[i].ang); f32 b = func_002f8960(D_01d49590[i].ang) * 50.0f; f32 c = func_002f87c0(D_01d49590[i].ang); f32 amp = 100.0f; D_01d49590[i].a = sgnsq2(s) * amp; Wave* w = &D_01d49590[i]; w->b = b; w->c = sgnsq2(c) * amp; D_01d49590[i].ang = func_0017ce10(D_01d49590[i].ang + 0.10471976f); }
-    u8* p = func_00106a60(1);
+    u8* p = kn__getCamera(1);
     D_01d49610 = *(FMtx*)(p ? p + 16 : 0);
     YS__CROWDOBJ___OVR_exec(obj);
     if (!func_00197920() && YS__OBJ__is_exist(obj)) {

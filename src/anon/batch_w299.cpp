@@ -55,8 +55,8 @@ struct Obj1c0 { u8 pad0[4]; s32 f4; u8 pad8[388-8]; s32 f388; u8 pad392[434-392]
 void func_001c0690(u8* p, Obj1c0* o);
 f32 sinf(f32);
 f32 cosf(f32);
-void func_0011b6a8(void*) asm("_Z13func_0011b6a8Pv");
-M299* func_0011b8d0(M299* m, const V299& axis, f32 ang);  // 0x0011b8d0: definition moved into src/anon/unit_0011b3f8.cpp
+void fmatrix_set_identity(void*) asm("_Z20fmatrix_set_identityPv");
+M299* fmatrix_rotate_axis_angle(M299* m, const V299& axis, f32 ang);  // 0x0011b8d0: definition moved into src/anon/unit_0011b3f8.cpp
 
 extern Mg2d6* D_00361f60;
 Cfg2d6* config2d6(Mg2d6*) asm("_ZN2Ti9MGOarashi6configEv");

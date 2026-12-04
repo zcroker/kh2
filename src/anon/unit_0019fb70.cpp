@@ -54,10 +54,10 @@ void func_0019fb70(u32 a0, u8* a1) {
 
 // ---- 0019fbc8 from src/anon/tiny_wrappers_more.cpp
 namespace n0019fbc8 {
-u32 func_001878e8(u32, u32, u32, u32) asm("_Z13func_001878e8jjjj");
+u32 YS__BTLOBJ__reset_tornado(u32, u32, u32, u32) asm("_Z25YS__BTLOBJ__reset_tornadojjjj");
 u32 YS__ACTION_BLOW__end(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__ACTION_BLOW__endjjjj");
 u32 YS__ACTION_BLOW__end(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001878e8(a1, a1, a2, a3);
+    return YS__BTLOBJ__reset_tornado(a1, a1, a2, a3);
 }
 }  // namespace n0019fbc8
 
@@ -129,7 +129,7 @@ void YS__ACTION_BLOW___land(u32 a0, u32 a1, u32 a2) {
     s1 = s0 + 0x140;
     f20 = 0.0f;
     v0 = func_0019fdb0(s0);
-    ((void(*)(u32, u32, f32, f32))func_0017f488)(s1, v0, f20, f20);
+    ((void(*)(u32, u32, f32, f32))YS__MOTION__start_2)(s1, v0, f20, f20);
     ((u32(*)(u32, u32, u32, f32, f32))func_0017f5e0)(s1, 0, 0, f20, f20);
     t7 = *(u32 *)(s0 + 0x108);
     t7 = t7 | 0x08000000;
@@ -809,13 +809,13 @@ s32 func_001a0920(A2_w2440* a, B_w2440* b) {
 
 // ---- 001a09f0 gap function (vtable 0x350708)
 namespace n001a09f0 {
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_001a09f0(void* self, u8* o) asm("func_001a09f0");
 void func_001a09f0(void* self, u8* o) {
     struct NoTail { ~NoTail() {} } nt;
     if (*(f32*)(o + 212) <= *(f32*)(o + 208) + 5.0f) {
         u8* s = o + 320;
-        if (*(s32*)(s + 20) == 155) func_0017f488(s, 156, 0.0f, 0.0f);
+        if (*(s32*)(s + 20) == 155) YS__MOTION__start_2(s, 156, 0.0f, 0.0f);
     }
 }
 }  // namespace n001a09f0
@@ -836,7 +836,7 @@ struct Vec4 {
 extern f32 D_00349e10 asm("D_00349e10");
 f32 YS__ACTION_JUMP__calc_movement_y(void*, void*) asm("YS__ACTION_JUMP__calc_movement_y");
 Vec4 kn__MotionPrototype0__calcLimitValue(f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
-s32 func_00180618(void*) asm("func_00180618");
+s32 YS__MOTION__is_in_loop(void*) asm("YS__MOTION__is_in_loop");
 Vec4 func_001a0a48(void* a, u8* o) asm("func_001a0a48");
 Vec4 func_001a0a48(void* a, u8* o) {
     Vec4 r;
@@ -849,7 +849,7 @@ Vec4 func_001a0a48(void* a, u8* o) {
     }
     r = kn__MotionPrototype0__calcLimitValue(0.95f, 0.9f);
     u8* s = o + 320;
-    if (*(s32*)(s + 20) == 156 && !func_00180618(s)) {
+    if (*(s32*)(s + 20) == 156 && !YS__MOTION__is_in_loop(s)) {
         r.y = 0;
         return r;
     }
@@ -862,14 +862,14 @@ Vec4 func_001a0a48(void* a, u8* o) {
 // ---- 001a0b40 gap function (vtable 0x350700)
 namespace n001a0b40 {
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
 void func_001a0b40(void* self, u8* o) asm("func_001a0b40");
 void func_001a0b40(void* self, u8* o) {
     f32 z = 0.0f;
     func_0016bd60(o, 0);
     u8* s = o + 320;
-    func_0017f488(s, 157, z, z);
+    YS__MOTION__start_2(s, 157, z, z);
     func_0017f5e0(s, 0, 0, z, z);
     *(u32*)(o + 264) |= 0x8000000;
 }
@@ -2045,11 +2045,11 @@ void func_001a26b8(u32 a0) {
 // ---- 001a2710 from src/anon/batch_w29.cpp
 namespace n001a2710 {
 struct Flag250 { u8 pad[592]; u32 on:1; u32 rest:31; };
-void func_0013dad0(void*) asm("func_0013dad0");
+void dk__GAUGE_DRAW__drawEnd(void*) asm("dk__GAUGE_DRAW__drawEnd");
 void func_001a2710(Flag250* p) asm("func_001a2710");
 void func_001a2710(Flag250* p) {
     if (p->on) {
-        func_0013dad0(p);
+        dk__GAUGE_DRAW__drawEnd(p);
         p->on = 0;
     }
 }

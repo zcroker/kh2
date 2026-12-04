@@ -6,9 +6,9 @@ void func_00108990(void* self);  // 00108990: moved to src/anon/unit_001085a8.cp
 
 s32 func_001137e0(void* self);  // 0x001137e0: definition moved into src/anon/unit_00113628.cpp
 
-s32 func_001137e8(void* self);  // 0x001137e8: definition moved into src/anon/unit_00113628.cpp
+s32 kn__FriendPersonality__getActionTable(void* self);  // 0x001137e8: definition moved into src/anon/unit_00113628.cpp
 
-u16 func_0011c228(void* self);  // 0x0011c228: definition moved into src/anon/unit_0011c128.cpp
+u16 kn__IKAdjust__getBone(void* self);  // 0x0011c228: definition moved into src/anon/unit_0011c128.cpp
 
 void func_00124840(void* self);  // 0x00124840: definition moved into src/anon/unit_00123990.cpp
 
@@ -22,23 +22,23 @@ s32 func_00132360(void* self);  // 0x00132360: definition moved into src/anon/un
 
 void func_00132368(void* self, s32 v);  // 0x00132368: definition moved into src/anon/unit_00131418.cpp
 
-s32 func_00133718(void* self);  // 0x00133718: definition moved into src/anon/unit_00131418.cpp
+s32 kn__Vif1PacketBuffer__getCurrent(void* self);  // 0x00133718: definition moved into src/anon/unit_00131418.cpp
 
 // 00134d58: moved to src/anon/unit_00134668.cpp
 
 void func_0013b258(void* self, s32 v);  // 0x0013b258: definition moved into src/anon/unit_0013a8b8.cpp
 
-f32 func_0013edd8(void* self);  // 0x0013edd8: definition moved into src/anon/unit_0013dfb8.cpp
+f32 dk__Ft4Base__getRot(void* self);  // 0x0013edd8: definition moved into src/anon/unit_0013dfb8.cpp
 
-void func_0013ee30(void* self, s64 v);  // 0x0013ee30: definition moved into src/anon/unit_0013dfb8.cpp
+void dk__Ft4Base__setGsTex1(void* self, s64 v);  // 0x0013ee30: definition moved into src/anon/unit_0013dfb8.cpp
 
 void func_0013fd88(void* self);  // 0x0013fd88: definition moved into src/anon/unit_0013fca8.cpp
 
 void func_00146070(void* self, s32 v);  // 0x00146070: definition moved into src/anon/unit_00145600.cpp
 
-void func_00146078(void* self, s32 v);  // 0x00146078: definition moved into src/anon/unit_00145600.cpp
+void dk__OctDrawFile__setDrawMapModel(void* self, s32 v);  // 0x00146078: definition moved into src/anon/unit_00145600.cpp
 
-void func_00146080(void* self, s32 v);  // 0x00146080: definition moved into src/anon/unit_00145600.cpp
+void dk__OctDrawFile__sethitTableAddress(void* self, s32 v);  // 0x00146080: definition moved into src/anon/unit_00145600.cpp
 
 // 00149288: moved to src/harata/libdk/mapfile.cpp
 
@@ -76,9 +76,9 @@ void func_0014cf80(void* self);  // 0x0014cf80: definition moved into src/anon/u
 
 // 0014dd10: moved to src/anon/unit_0014d680.cpp
 
-void func_0014f1f8(void* self);  // 0x0014f1f8: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__LAYER_MAP__on(void* self);  // 0x0014f1f8: definition moved into src/anon/unit_0014ecb8.cpp
 
-void func_0014f200(void* self);  // 0x0014f200: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__LAYER_MAP__off(void* self);  // 0x0014f200: definition moved into src/anon/unit_0014ecb8.cpp
 
 void func_00161540(void* self, s32 v);  // 0x00161540: definition moved into src/anon/unit_001614e8.cpp
 

@@ -20,7 +20,7 @@ struct QM {
     }
 } __attribute__((aligned(16)));
 extern "C" {
-void func_00144b38(void*, QV*);
+void dk__Aabbox__generateVertex8(void*, QV*);
 void func_001447e0(void*, QV*);
 void dk__Aabbox__mulMatrix(void* a, QM* m);  // 0x001449a8: definition moved into src/anon/unit_00144450.cpp
 }

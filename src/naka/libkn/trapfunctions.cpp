@@ -40,7 +40,7 @@ void func_00111000(void*, f32);
 void func_00111020(void*);
 void func_001125d8(void*, s32, s32);
 kn::FVector* func_001127a0(void*);
-void* func_00112a58(s32);
+void* friend_obj_list_get(s32);
 void func_00112c58(void*);
 s32 func_00112c70(void*);
 void func_001133f8(void*);
@@ -52,9 +52,9 @@ s32 func_00114438(void*, s32);
 void func_00136158(void*, s32);
 s32 func_001362a0(void*, s32);
 void func_0016c568(void*, s32, f32);
-void func_0017f5f8(void*, s32, s32, f32, f32);
+void YS__MOTION__cont_push(void*, s32, s32, f32, f32);
 s32 func_0017fdc0(void*, void*);
-s32 func_00186d18(void*);
+s32 YS__BTLOBJ__is_reflect_motion(void*);
 void func_002e9fb8(void*, s32);
 }
 
@@ -64,7 +64,7 @@ void Friend_followEnemy(void*) asm("_ZN2kn6Friend11followEnemyEv");
 s32 Peterpan_receiveNotifyPlayerTarget(void*) asm("_ZN2kn8Peterpan25receiveNotifyPlayerTargetEv");
 void Peterpan_acceptNotifyPlayerTarget(void*) asm("_ZN2kn8Peterpan24acceptNotifyPlayerTargetEv");
 s32 Friend_isEquipedAbility(void*, s32, s32) asm("_Z26kn__Friend__equipedAbilityjjjj");
-void Friend_disableInertia(void*) asm("_Z16wtarget_0010f918jjjj");
+void Friend_disableInertia(void*) asm("_Z26kn__Friend__disableInertiajjjj");
 void Friend_removePlayerAttacker(void*, s32) asm("_Z16u_tail4_001128d0jjjj");
 s32 ATTACK_is_finish(void*) asm("_ZNK2YS6ATTACK9is_finishEv");
 void STDOBJ_set_special_command(void*, s32) asm("_ZN2YS6STDOBJ19set_special_commandEi");
@@ -165,7 +165,7 @@ static void trap_2f0a10(BD_VALUE* bd) {
 }  // namespace kn
 
 extern "C" void func_002f0a38(BD_VALUE* bd) {
-    func_0017f5f8((u8*)bd[0].p + 320, bd[1].i, 0, bd[2].f, 0.0f);
+    YS__MOTION__cont_push((u8*)bd[0].p + 320, bd[1].i, 0, bd[2].f, 0.0f);
 }
 
 namespace kn {
@@ -264,7 +264,7 @@ void trap_friend_get_player_attacker(BD_VALUE* bd) {
 
 static void trap_2f0de0(BD_VALUE* bd) {
     s32 add = bd[0].p != 0;
-    void* p = func_00112a58(-1);
+    void* p = friend_obj_list_get(-1);
     bd[0].p = p;
     if (add)
         Friend_removePlayerAttacker(p, 1);
@@ -355,7 +355,7 @@ extern "C" void func_002f10c0(BD_VALUE* bd) {
 namespace kn {
 
 static void trap_2f1100(BD_VALUE* bd) {
-    bd[0].i = func_00186d18(OBJ(bd));
+    bd[0].i = YS__BTLOBJ__is_reflect_motion(OBJ(bd));
 }
 
 void trap_btlobj_is_reflect_motion(BD_VALUE* bd) {

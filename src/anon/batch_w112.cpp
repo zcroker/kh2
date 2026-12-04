@@ -55,13 +55,13 @@ typedef Node* (*AllocFn)(Alloc*, u32, u32);
 typedef void (*LoadFn)(Node*, void*);
 extern "C" {
 void* func_00132350(Node*);
-void* func_00132180(void*, u32);
-void* func_00132130(void*);
+void* kn__Chunk__searchChunkData(void*, u32);
+void* kn__Chunk__getNext(void*);
 void kn__TEXAnmWork__TEXAnmWork(Node*, void*);
-void func_00133198(Node*, void*);
+void kn__UVScrollWork__ctor(Node*, void*);
 void func_00132358(Node*, Node*);
 // Builds TEXA (texture) and UVSC (uv scroll) nodes from a chunk list and appends them to the owner's list.
-void func_0011e450(Owner* o, void* c);  // 0x0011e450: definition moved into src/anon/unit_0011c128.cpp
+void kn__ModelObj__addAnimation(Owner* o, void* c);  // 0x0011e450: definition moved into src/anon/unit_0011c128.cpp
 }
 }
 
@@ -282,9 +282,9 @@ extern f32 D_00349e10;
 extern f32 D_0036e3bc;
 extern Cfg2* D_00352130;
 void YS__PLAYER___OVR_pre_exec(Ch*);
-s32 func_00180618(u8*);
+s32 YS__MOTION__is_in_loop(u8*);
 void YS__SHEET__add_drive(Lv*, u32);  // ring_buffer_index
-void func_0017f488(u8*, u32, f32, f32);
+void YS__MOTION__start_2(u8*, u32, f32, f32);
 void func_0017f5e0(u8*, u32, u32, f32, f32);
 void func_00190128(Iter*);
 void func_001d0558(Ch*);
@@ -325,7 +325,7 @@ s32 func_00242bd0(void);
 s32 func_00242a00(void);
 u64 func_00167778(Pad*, u8*);
 void func_00167ad0(Pad*, u32);
-void func_001676b0(Pad*, u64);
+void pad_update_button_state(Pad*, u64);
 void func_00167658(Pad*, u32);
 }
 static inline bool IsJp(s32 st) { return func_00105c30() == st || func_00105c30() == 8; }

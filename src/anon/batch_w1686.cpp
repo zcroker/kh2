@@ -51,8 +51,8 @@ void func_001a48c0(W1686Magic*, W1686Vec*);
 void func_0018f028(W1686Magic*) asm("_ZN2YS6ATTACK7destroyEv");
 f32 sinf(f32);
 void func_0018a958(W1686Col*, s32, f32, f32) asm("_ZN2YS9COLLISION4makeEiff");
-s32 func_0018eaf8(void*, W1686Work*);
-void func_0018dc28(W1686Magic*, W1686Vec*, W1686Vec*);
+s32 YS__ATTACK_WORK_MANAGER__add(void*, W1686Work*);
+void YS__ATTACK__check_bg_hit(W1686Magic*, W1686Vec*, W1686Vec*);
 
 extern u32 D_0034f240;
 extern f32 D_00349e10;

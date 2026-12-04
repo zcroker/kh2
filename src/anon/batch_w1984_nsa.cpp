@@ -28,7 +28,7 @@ extern CbPrm* D_00352130;
 extern u32 D_003638d0;
 s32 func_0018ca48(u8);
 CbV* YS__OBJ__get_pos(u32);
-void func_0018cd28(CbSelf*, f32*, f32*);
+void YS__DAMAGE__get_blow(CbSelf*, f32*, f32*);
 // 0018cb30: moved to src/yasui/libys/damage.cpp
 
 // 0019dd10
@@ -40,7 +40,7 @@ s32 YS__OBJ__is_disable_rc(u8*);
 s32 YS__RC_SEARCHER__check_set(u8* a0, s32 a1, void* a2, s32 a3, s32 a4);
 u8* dd_get_override(void*, s32) asm("_ZN2YS14PLAYER_COMMAND12get_overrideEi");
 s32 dd_is_exec(void) asm("_ZN2YS5LIMIT6IsExecEv");
-u8* func_0016bc20(void* a, s32 b, s32 id);
+u8* YS__OBJ__search_collision(void* a, s32 b, s32 id);
 void YS__COLLISION__set(u8*, u8*, u8*);
 void YS__RC_SEARCHER__check_all_obj(u8*);
 void YS__RC_SEARCHER__check_magic(u8*);

@@ -28,18 +28,18 @@ u32 func_001ce6e8(u32 a, u8* o) {
 
 // ---- 001ce718 gap (never-written function)
 namespace g001ce718 {
-u32 func_0017c660(u32, u8*) asm("func_0017c660");
+u32 YS__ACTION_JUMP__end(u32, u8*) asm("YS__ACTION_JUMP__end");
 u32 func_001ce718(u32 a, u8* o) asm("func_001ce718");
 u32 func_001ce718(u32 a, u8* o) {
     *(u32*)(o + 268) &= ~0x10;
-    return func_0017c660(a, o);
+    return YS__ACTION_JUMP__end(a, o);
 }
 }  // namespace g001ce718
 
 // ---- 001ce740 gap (never-written function)
 namespace g001ce740 {
 struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory"); return *this; } } __attribute__((aligned(16)));
-void func_0017c690(u32, u8*) asm("func_0017c690");
+void YS__ACTION_JUMP__control(u32, u8*) asm("YS__ACTION_JUMP__control");
 Vq func_0016b040() asm("func_0016b040");
 void func_001ce740(u32 a, u8* o) asm("func_001ce740");
 void func_001ce740(u32 a, u8* o) {
@@ -51,7 +51,7 @@ void func_001ce740(u32 a, u8* o) {
         if (*(f32*)(o + 28) == 0.0f) *(Vq*)(o + 16) = func_0016b040();
         *(f32*)(o + 28) = *(f32*)(*(u8**)(o + 300) + 36);
     }
-    func_0017c690(a, o);
+    YS__ACTION_JUMP__control(a, o);
 }
 }  // namespace g001ce740
 
@@ -77,9 +77,9 @@ u32 func_001ce820(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001ce838 from src/anon/tiny.cpp
 namespace n001ce838 {
-void func_0017a8f8(void*) asm("_Z13func_0017a8f8Pv");
+void YS__ACTION__jump(void*) asm("_Z16YS__ACTION__jumpPv");
 void func_001ce838(BD_VALUE* bd) asm("_Z13func_001ce838P8BD_VALUE");
-void func_001ce838(BD_VALUE* bd) { func_0017a8f8(bd); }
+void func_001ce838(BD_VALUE* bd) { YS__ACTION__jump(bd); }
 }  // namespace n001ce838
 
 // ---- 001ce850 gap (never-written function)
@@ -428,10 +428,10 @@ struct PoolI {
     ~PoolI() {}
 } __attribute__((aligned(16)));
 void func_001780d8(u8*) asm("func_001780d8");
-u8* func_0016b740_edc0(u32) asm("func_0016b740");
+u8* func_0016b740_edc0(u32) asm("YS__OBJ__SearchByEntry");
 void YS__OBJ__attach(u8*, u8*, u32, u32) asm("YS__OBJ__attach");
 void func_0017fd30(u8*, u8*) asm("func_0017fd30");
-void func_0017f488_edc0(u8*, u32, f32, f32) asm("func_0017f488");
+void func_0017f488_edc0(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, u32, u32, f32, f32) asm("func_0017f5e0");
 void func_0016bd60_edc0(u8*, u32) asm("func_0016bd60");
 void func_00198860(u8*, u32) asm("func_00198860");

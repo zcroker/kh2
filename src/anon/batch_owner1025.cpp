@@ -2,7 +2,7 @@
 extern "C" {
 extern u8* D_0034e948;
 extern void* D_00361a50;
-void* func_00102c48(s32, s32, void (*)(void), s32);
+void* FIELD__CreateThread(s32, s32, void (*)(void), s32);
 void* func_001050d8(s32);
 void func_002bfa98(void*, void*, void*);
 void func_002bfd90(void);

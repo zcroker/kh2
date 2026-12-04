@@ -16,7 +16,7 @@ void YI__SEQUENCE__Draw(O265*);
 void func_002367a0(void);
 void YI__LAYOUT__Draw(P265* p);  // 0x0023cc18: definition moved into src/anon/unit_0023c968.cpp
 extern char D_0036cbc0[];
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 s32 YS__OBJ__is_exist(u8*);
 s32 func_001b0498(u8*);  // obj_check_ready_flags
 void func_001b0700(u8*, f32);
@@ -42,7 +42,7 @@ struct N265q { u8 pad[208]; u8 d[40]; u32 fl; V265q* mp; u8 pad2[16]; N265q* nex
 struct Y265q { u8 pad[44]; N265q* head; };
 void func_001471d8(u8*, N265q*);
 void func_00147210(u8*, N265q*);
-void func_00144b38(u8*, V265q*);
+void dk__Aabbox__generateVertex8(u8*, V265q*);
 s32 func_001466b0(u8*, V265q*);  // mat4_transform_vecs
-void func_00146250(u8* a, Y265q* y);  // 0x00146250: definition moved into src/anon/unit_00145600.cpp
+void dk__OctDrawFile__drawObject(u8* a, Y265q* y);  // 0x00146250: definition moved into src/anon/unit_00145600.cpp
 }

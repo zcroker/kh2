@@ -44,7 +44,7 @@ struct Obj {
     u8 lit[4];      // 680
 };
 extern Obj* D_004f3b38 asm("D_004f3b38");
-void func_00143520(QWord*, Light*) asm("func_00143520");
+void dk__Octree__getOnPolygonInfo_2(QWord*, Light*) asm("dk__Octree__getOnPolygonInfo_2");
 static inline Obj* next_obj(Obj* n) {
     if (!n) return D_004f3b38;
     return n->next;
@@ -56,7 +56,7 @@ void func_001610c0(void) {
     while ((o = next_obj(o))) {
         if (!(o->f428 & 2)) continue;
         Light l; LIGHT_INIT(l);
-        func_00143520(&o->pos, &l);
+        dk__Octree__getOnPolygonInfo_2(&o->pos, &l);
         SetColor(&o->color, l.rgb[0], l.rgb[1], l.rgb[2], 128);
         o->lit[0] = o->color.r;
         o->lit[1] = o->color.g;
@@ -114,11 +114,11 @@ void func_00102180(W1578Mode**) asm("func_00102180");
 void func_00161228(void) asm("func_00161228");
 W1578Task* W1578_FIELD_CreateTask(s32, s32, W1578TaskFn) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 W1578Task* W1578_TM_create_task(s32, s32, s32, W1578TaskFn) asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
-s32 func_001024b0(s32) asm("func_001024b0");
-void func_00160b10(W1578Task*) asm("func_00160b10");
+s32 TASK_MANAGER__allocTask(s32) asm("TASK_MANAGER__allocTask");
+void dk__BgObj__drawList(W1578Task*) asm("dk__BgObj__drawList");
 void func_00160b88(W1578Task*) asm("func_00160b88");
 void func_00160bb8(W1578Task*) asm("func_00160bb8");
-void func_00160bd8(W1578Task*) asm("func_00160bd8");
+void dk__BgObj__reapStopped(W1578Task*) asm("dk__BgObj__reapStopped");
 void func_00160cf0(W1578Task*) asm("func_00160cf0");
 extern s32 D_0034c738 asm("D_0034c738");
 extern s32 D_0034c73c asm("D_0034c73c");
@@ -136,16 +136,16 @@ void dk__BgObj__init(s32 a0, s32 a1) {
     W1578Mode* c = cur;
     if (c == f) {
         *(s32*)((u8*)W1578_FIELD_CreateTask(1, 28000, func_00160b88) + 0x30) = (s32)func_00160bb8;
-        *(s32*)((u8*)W1578_FIELD_CreateTask(1, 0x16378, func_00160bd8) + 0x30) = (s32)func_00160cf0;
-        s32 t = func_001024b0(D_0034c738);
+        *(s32*)((u8*)W1578_FIELD_CreateTask(1, 0x16378, dk__BgObj__reapStopped) + 0x30) = (s32)func_00160cf0;
+        s32 t = TASK_MANAGER__allocTask(D_0034c738);
         D_004f3b30 = t;
-        W1578_TM_create_task(t, 0, 28000, func_00160b10);
+        W1578_TM_create_task(t, 0, 28000, dk__BgObj__drawList);
     } else if (c == g) {
         *(s32*)((u8*)W1578_TM_create_task(g->id, 0, 0xabe0, func_00160b88) + 0x30) = (s32)func_00160bb8;
-        *(s32*)((u8*)W1578_TM_create_task(g->id, 0, 0x11558, func_00160bd8) + 0x30) = (s32)func_00160cf0;
-        s32 t = func_001024b0(D_0034c738);
+        *(s32*)((u8*)W1578_TM_create_task(g->id, 0, 0x11558, dk__BgObj__reapStopped) + 0x30) = (s32)func_00160cf0;
+        s32 t = TASK_MANAGER__allocTask(D_0034c738);
         D_004f3b30 = t;
-        W1578_TM_create_task(t, 0, 0xabe0, func_00160b10);
+        W1578_TM_create_task(t, 0, 0xabe0, dk__BgObj__drawList);
     }
 }
 }

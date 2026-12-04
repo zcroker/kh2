@@ -12,9 +12,9 @@ extern "C" {
 // 001072d0: moved to src/naka/libkn/camera.cpp
 
 // Forward to the owned object's virtual slot 16 with this->field_104.
-void func_0011c7f8(u8* self, u32 x);  // 0x0011c7f8: definition moved into src/anon/unit_0011c128.cpp
+void kn__ModelObj__hidePart(u8* self, u32 x);  // 0x0011c7f8: definition moved into src/anon/unit_0011c128.cpp
 
-void** func_00124748(void*, u32);  // list_nth_node_rel
+void** kn__ModelMulti__getModel(void*, u32);  // list_nth_node_rel
 void kn__ModelMulti__getDistanceFromSkeleton(void* p);  // 0x00123d10: definition moved into src/anon/unit_00123990.cpp
 
 // 64-byte (matrix) copy src -> dst unless they are the same.
@@ -28,7 +28,7 @@ u32 func_0016f770(s32 x);  // 0x0016f770: definition moved into src/anon/unit_00
 void trap_obj_show(void** p) asm("_ZN2YS13trap_obj_showEP8BD_VALUE");
 void trap_obj_show(void** p);  // 0x00171378: definition moved into src/anon/unit_00170f58.cpp
 
-u32 func_0016b7a0(u32);
+u32 YS__OBJ__SearchBySerial(u32);
 void trap_obj_search_by_serial(u32* p) asm("_ZN2YS25trap_obj_search_by_serialEP8BD_VALUE");
 void trap_obj_search_by_serial(u32* p);  // 0x00172bd8: definition moved into src/anon/unit_00171e58.cpp
 
@@ -45,7 +45,7 @@ u8 func_0017ee68(void*);
 // 0017eb98: moved to src/yasui/libys/motion.cpp
 
 // Increment a 16-bit counter (table at +0x1458), saturating at 999.
-void func_00189228(u8* p, u32 i);  // 0x00189228: definition moved into src/anon/unit_00188848.cpp
+void YS__SAVERAM_BATTLE__inc_rccount(u8* p, u32 i);  // 0x00189228: definition moved into src/anon/unit_00188848.cpp
 
 u32 YS__MESSAGE__GetFilename(u32);
 void func_00170518(u32, u32, u32);
@@ -69,7 +69,7 @@ void func_001802d8(u32, u32, void*, u32, u32, void*);
 void func_001b50b0(u8* p, u32 a, u32 b);  // 0x001b50b0: definition moved into src/anon/unit_001b2780.cpp
 
 void func_001a3c88(void);
-u8 func_001029e8(u32);
+u8 TASK_MANAGER__execAllTasks(u32);
 extern u32 D_00351214;
 u32 func_001b92d0(void);  // 0x001b92d0: definition moved into src/anon/unit_001b87a0.cpp
 

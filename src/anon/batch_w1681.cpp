@@ -62,7 +62,7 @@ struct W1681Cam {
     W1681Mtx view;      // 128 (func_00106ad0)
     W1681Mtx clip;      // 192 (func_00106ae0)
 };
-// 144-byte record (see func_00106a60).
+// 144-byte record (see kn__getCamera).
 struct W1681Rec {
     W1681Vec4 v0;       // 0
     W1681Mtx m;         // 16
@@ -78,7 +78,7 @@ struct W1681Obj {
     W1681Mtx clipMul;   // 560
 };
 W1681Cam* kn__getProjection(s32);
-W1681Rec* func_00106a60(s32);
+W1681Rec* kn__getCamera(s32);
 W1681Mtx* W1681_camView(W1681Cam*) asm("_ZN2dk11ViewFrustum9setMatrixERKN2kn7FMatrixE");
 W1681Mtx* W1681_camClip(W1681Cam*) asm("_ZN2kn10Projection19getViewClipGsMatrixEv");
 void func_00146680(W1681Mtx*, const W1681Mtx*);

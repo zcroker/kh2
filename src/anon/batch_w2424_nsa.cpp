@@ -44,7 +44,7 @@ Obj2e0230* YS__OBJ__Each(Obj2e0230*);
 s32 func_0019c768(Obj2e0230*);
 s32 func_0019c5d0(Obj2e0230*);
 s32 func_002cf270(void*, s32);
-void* func_0016bc20(Obj2e0230*, s32, s32);
+void* YS__OBJ__search_collision(Obj2e0230*, s32, s32);
 s32 func_0018a550(void*, void*);
 s32 func_002df198(Self2e0230*);
 void func_002dfe38(Self2e0230*, void*, Obj2e0230*, s32, f32);

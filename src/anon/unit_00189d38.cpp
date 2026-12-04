@@ -20,7 +20,7 @@
 // ---- 00189d38 from src/anon/batch_w8002_nsa.cpp
 namespace n00189d38 {
 struct Msg189d38 { s32 a; s32 b; s32 c; };
-s32 func_00180dc0(void*, u16) asm("func_00180dc0");
+s32 YS__MOTION__is_disable_effect(void*, u16) asm("YS__MOTION__is_disable_effect");
 s32 ryj__PAX__start(s32*, u16, s32, s32, s32, void*) asm("ryj__PAX__start");
 s32 YS__LIMIT__AnmatrEffect(s32*, void*, u16, s32) asm("YS__LIMIT__AnmatrEffect");
 void func_0016cce8(s32, s32, Msg189d38*, s32, s32) asm("func_0016cce8");
@@ -29,7 +29,7 @@ struct Arg189d38 { s32 x; u16 id; };
 void YS__ANMATR__TriggerEffect(Obj189d38* self, Arg189d38* arg) asm("YS__ANMATR__TriggerEffect");
 void YS__ANMATR__TriggerEffect(Obj189d38* self, Arg189d38* arg) {
     u8* owner = self->owner;
-    if (func_00180dc0(self, arg->id) == 0) {
+    if (YS__MOTION__is_disable_effect(self, arg->id) == 0) {
         s32 r;
         if (*self->list != 0) r = ryj__PAX__start(self->list, arg->id, 1, 1, 0, owner);
         else r = 0;
@@ -118,8 +118,8 @@ static inline bool inRange(u8* p, f32 t) {
     return r;
 }
 typedef void (*W78Cb)(u8*, void*);
-void func_00189f20(u8* tbl, W78Cb cb, void* arg, f32 t) asm("func_00189f20");
-void func_00189f20(u8* tbl, W78Cb cb, void* arg, f32 t) {
+void YS__ANMATR__each_range(u8* tbl, W78Cb cb, void* arg, f32 t) asm("YS__ANMATR__each_range");
+void YS__ANMATR__each_range(u8* tbl, W78Cb cb, void* arg, f32 t) {
     u8* p = tbl + 4;
     for (s32 i = 0; i < tbl[0]; i++) {
         bool hit = inRange(p, t);
@@ -135,8 +135,8 @@ struct Key { u16 t; u8 f2; u8 n; u16 data[1]; };
 struct Hdr { u8 f0; u8 n; u16 off; };
 typedef void (*KFn)(Key*, void*);
 static inline bool InRange(f32 t, f32 lo, f32 hi) { return (lo < t && t <= hi) || (hi < 0.0f && t == lo); }
-void func_0018a008(Hdr* h, KFn fn, void* arg, f32 lo, f32 hi) asm("func_0018a008");
-void func_0018a008(Hdr* h, KFn fn, void* arg, f32 lo, f32 hi)
+void YS__ANMATR__each_trigger(Hdr* h, KFn fn, void* arg, f32 lo, f32 hi) asm("YS__ANMATR__each_trigger");
+void YS__ANMATR__each_trigger(Hdr* h, KFn fn, void* arg, f32 lo, f32 hi)
 {
     Key* k = (Key*)((u8*)h + h->off);
     for (s32 i = 0; i < h->n; i++) {
@@ -150,8 +150,8 @@ void func_0018a008(Hdr* h, KFn fn, void* arg, f32 lo, f32 hi)
 namespace n0018a100 {
 struct W2367Entry { u32 a; u8 id; u8 pad[15]; };
 struct W2367Table { s32 n; u8 pad[60]; W2367Entry e[1]; };
-W2367Entry* func_0018a100(W2367Table* t, s32 id, W2367Entry* p) asm("func_0018a100");
-W2367Entry* func_0018a100(W2367Table* t, s32 id, W2367Entry* p) {
+W2367Entry* YS__COLLISION_DATA__next_elem(W2367Table* t, s32 id, W2367Entry* p) asm("YS__COLLISION_DATA__next_elem");
+W2367Entry* YS__COLLISION_DATA__next_elem(W2367Table* t, s32 id, W2367Entry* p) {
     W2367Entry* end;
     p = p == 0 ? t->e : p + 1;
     end = t->e + t->n;
@@ -181,8 +181,8 @@ Entry20* func_0018a160(Table20* t, s32 id, s32 kind) {
 // ---- 0018a1b8 from src/anon/batch_w42.cpp
 namespace n0018a1b8 {
 struct E20 { u32 a; u8 bit; u8 pad[15]; };
-E20* func_0018a1b8(u8* p, u32 mask, E20* e) asm("func_0018a1b8");
-E20* func_0018a1b8(u8* p, u32 mask, E20* e)
+E20* YS__COLLISION_DATA__select(u8* p, u32 mask, E20* e) asm("YS__COLLISION_DATA__select");
+E20* YS__COLLISION_DATA__select(u8* p, u32 mask, E20* e)
 {
     E20* end = (E20*)(p + 64) + *(s32*)p;
     e = !e ? (E20*)(p + 64) : e + 1;

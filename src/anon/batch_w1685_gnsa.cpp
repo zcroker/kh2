@@ -43,7 +43,7 @@ struct W1685Mtx {
                      : : "r"(&o), "r"(this), "r"(&v) : "memory");
     }
 } __attribute__((aligned(16)));
-// Camera record from func_00106a60; the view matrix is its second base.
+// Camera record from kn__getCamera; the view matrix is its second base.
 struct W1685CamHead { u8 pad[16]; } __attribute__((aligned(16)));
 struct W1685Cam : W1685CamHead, W1685Mtx {};
 // Object with a world position and a fade/angle state.
@@ -57,14 +57,14 @@ struct W1685Fade {
 f32 W1685_fixRadian(f32) asm("_ZN2YS4MATH9FixRadianEf");
 extern "C" {
 extern s32 D_003616ec;
-W1685Cam* func_00106a60(s32);
+W1685Cam* kn__getCamera(s32);
 f32 YS__MATH__VectorAngle(W1685Vec, W1685Vec);
 
 void func_002bb5f8(W1685Fade* p)
 {
     W1685Vec fwd(0.0f, 0.0f, 1.0f, 1.0f);
     W1685Vec d;
-    W1685Mtx m(*(W1685Mtx*)func_00106a60(0));
+    W1685Mtx m(*(W1685Mtx*)kn__getCamera(0));
     W1685Mtx* pm = &m;
     pm->applyPoint(d, p->pos);
     f32 len = d.length();

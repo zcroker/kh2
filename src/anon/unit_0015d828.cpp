@@ -36,11 +36,11 @@ void rp_setWidthHeight(u8*, u16, u16) asm("_ZN2dk13RectParamBase14setWidthHeight
 void rp_setXY(u8*, s16, s16) asm("_ZN2dk13RectParamBase5setXYEss");
 void rp_setUVSize(u8*, s32, s32) asm("func_0014b468");
 void rp_setUVRect(u8*, s32, s32, s32, s32) asm("func_0014b4b0");
-u32 tbp_alloc(s32) asm("func_001667d0");
+u32 tbp_alloc(s32) asm("ceil_log2");
 void rect_draw(u8*) asm("func_0014c738");
 void rect_draw2(u8*) asm("func_0014c350");
 void Panel_ctor(Panel*) asm("func_0031dd50");
-u32 func_00194908_d(void) asm("func_00194908");
+u32 func_00194908_d(void) asm("YS__AREAINFO__IsGlow");
 
 extern "C" {
 void func_0015d828(u8* p);

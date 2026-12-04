@@ -30,7 +30,7 @@ u32* func_00133bb8(void*, s32, u32, u32);
 s32 func_0010aba8(void);
 void func_0010a8e0(void*);
 s32 kn__getProjection(s32);
-f32 func_001070a8(s32);
+f32 kn__Projection__getNearZ(s32);
 
 W1986Pkt* func_00108730(W1986Src* p, void* q);  // 00108730: moved to src/anon/unit_001085a8.cpp
 
@@ -98,14 +98,14 @@ struct W1986Tg {
 };
 W1986Tg* YS__PARTY__GetByPart(u32);
 s32 func_0019c5d0(W1986Ob*);
-void func_00185a28(W1986Ob*);
+void YS__WEAPON__force_destroy(W1986Ob*);
 void* func_001d1438(s32);
 W1986Ch* func_0016e920(void*);
 void func_001703a8(s32);
 s32 func_00185890(u32, u32);
 void func_0016ef58(u32, u32, s32, s32, s32);
 void func_00170888(u32);
-void func_00176168(W1986Tg*, s32, u32);
+void YS__PARTY__set_weapon(W1986Tg*, s32, u32);
 s32 func_00103b38(void);
 void func_001617d8(void);
 void* func_001a90f0(u32);

@@ -40,8 +40,8 @@ extern "C" {
 void func_00109788(void*, void*);
 void func_00109708(void*);
 s32 func_00132018(W2024a_Hdr*);
-s32 func_00132f98(void*, s32, s32*, s32, s32);
-s32 func_00132d90(s32, s32);
+s32 kn__TEXAnmWork__getActiveTEXAnmWork(void*, s32, s32*, s32, s32);
+s32 kn__TEXAnmWork__getPixelData(s32, s32);
 s32 func_00132c98(s32);
 s32 func_00132cd0(s32);
 s32 func_00132d00(s32);
@@ -55,7 +55,7 @@ void kn__ModelSKL__setTexture(W2024a_Obj* o, void* ctx, s32 n, void* a3, W2024a_
 W2024b_Vec* YS__OBJ__get_pos(void*);
 void func_002e10d0(W2024b_Mtx*, W2024b_Cam*);
 void func_002e1140(W2024b_Mtx*, W2024b_Cam*);
-void func_0011b6a8(void*);
+void fmatrix_set_identity(void*);
 void func_002d08b8(W2024b_Vec*, const W2024b_Mtx*);
 // 002e1d28: moved to src/anon/unit_002e1908.cpp
 }

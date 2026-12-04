@@ -27,7 +27,7 @@ u32 func_00105ee8(u8);
 void func_002fee78(char*, const char*, u32);  // sprintf
 void func_00170518(char*, s32, s32);
 u32 func_001708f8(char*, s32);
-u8* func_00168b38(u32, s32, s32);  // entry_array_find_nth
+u8* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void func_00170950(u32);
 u8* func_002fd248(u32, u8*, u32, u32, void (*)(void));  // bsearch
 u32 func_001db610(u32, s32 (*)(void*, LibrettoSlot*), LibrettoSlot*);
@@ -61,7 +61,7 @@ void Init() {
     char buf[48];
     func_001b82d8(buf);
     D_01d48cc0 = func_001708f8(buf, -1);
-    D_01d48cc4 = *(u8**)(func_00168b38(D_01d48cc0, 2, 0) + 8);
+    D_01d48cc4 = *(u8**)(bar_find_nth(D_01d48cc0, 2, 0) + 8);
     for (s32 i = 0; i < 8; i++) D_01d48cc8.free[i] = i;
     D_01d48cc8.nfree = 8;
 }

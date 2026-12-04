@@ -6,7 +6,7 @@ s32 YS__OBJ__is_exist(s32);
 void* func_001a8bd0(s32);
 s32 func_001a8bf8(void*, s32);  // get_bits5_at
 u8* func_001a8b28(void);  // get_data_1c7cc10
-u8* func_0017e4f8(u16, s32, f32, f32, f32);
+u8* YS__FRIEND__AppearNearPlayer(u16, s32, f32, f32, f32);
 void func_001ad990(u8*, f32, f32, f32);
 
 s32 func_00289380(void*);
@@ -44,11 +44,11 @@ void func_00302e10(u8*);
 s32 func_001069e8(void);
 void func_0015cff0(void);
 f32 func_0017ce10(f32);
-u8* func_00106a60(s32);  // buffer_get_by_index
+u8* kn__getCamera(s32);  // buffer_get_by_index
 void dk__ObjCamera__collision_2(u8*, u8*, u8*, u8, s32);
 void func_0015d058(u8*, u8*);
 void func_0015d208(f32*, f32*);
-void func_00107300(u8*, u8*, u8*, f32);  // copy_blocks_and_store_float
+void kn__Camera__lookAtRoll(u8*, u8*, u8*, f32);  // copy_blocks_and_store_float
 u8* kn__getProjection(s32);  // buffer_get_256
 void kn__Projection__setFOV(u8*, u8*, f32);
 
@@ -69,7 +69,7 @@ s32 fflush(W254File* fp);  // 0x00302b18: definition moved into src/newlib/libc/
 struct W254PE { s32 key; u8 pad[16]; };
 struct W254Pool { W254PE e[128]; s32 idx[128]; s32 count; };
 extern W254Pool D_01c60d50;
-u8* func_00186078(u8*);
+u8* YS__BTLOBJ__Each(u8*);
 
 static inline __attribute__((always_inline)) W254PE* w254_next(W254PE* prev) {
     W254PE* cur = D_01c60d50.e;
@@ -89,7 +89,7 @@ static inline __attribute__((always_inline)) W254PE* w254_next(W254PE* prev) {
 }
 
 // Retarget key a0 -> a1 on every live object and on every pool entry not listed as free.
-void func_00190570(s32 a0, s32 a1);  // 0x00190570: definition moved into src/anon/unit_001900d0.cpp
+void YS__TARGET__Replace(s32 a0, s32 a1);  // 0x00190570: definition moved into src/anon/unit_001900d0.cpp
 }
 
 namespace w254_mtx {
@@ -117,7 +117,7 @@ extern f32 D_00362d70;
 u8* kn__getProjection(s32);  // buffer_get_256
 void kn__Projection__setFOV(u8*, s32, f32);
 void kn__Projection__calcMatrix(u8*);
-u8* func_00106a60(s32);  // buffer_get_by_index
+u8* kn__getCamera(s32);  // buffer_get_by_index
 void func_002e71a0(Mtx*, u32, u8, s32);
 
 void Ti__MG_ALEscape__task_update_camera(u8* a0, u32, u32, u32) asm("_Z35Ti__MG_ALEscape__task_update_camerajjjj");
@@ -142,8 +142,8 @@ extern "C" {
 extern u16 D_0036c970[];
 s32 func_001860b0(void);
 void func_0016aef0(u8*, Vec*);
-s32 func_0017f4e0(u8*, u16);
-void func_0017f488(u8*, u16, f32, f32);
+s32 YS__MOTION__is_change(u8*, u16);
+void YS__MOTION__start_2(u8*, u16, f32, f32);
 void func_0017f5e0(u8*, u32, s32, f32, f32);
 
 // Optionally negate a direction, apply it, then pick motion 15/14 (flip if unavailable) and play it.

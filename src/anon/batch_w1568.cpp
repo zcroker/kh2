@@ -79,10 +79,10 @@ void func_002bc798(void);
 /* 001ca4a8 */
 
 void YS__OBJ__get_dir(QV_w1568_ca*, E_w1568_ca*);
-s32 func_0018ee60(s32, s32, E_w1568_ca*, QV_w1568_ca*, s32);
+s32 YS__ATTACK__Strike(s32, s32, E_w1568_ca*, QV_w1568_ca*, s32);
 void func_001880b0(void*, const char*);
 s32 func_001ca498(E_w1568_ca*);
-s32 func_00186d18(E_w1568_ca*);
+s32 YS__BTLOBJ__is_reflect_motion(E_w1568_ca*);
 void func_00187818(E_w1568_ca*);
 void YS__ACTION_LIGHTCYCLE__CheckCrash(E_w1568_ca* e);  // 0x001ca4a8: definition moved into src/anon/unit_001ca148.cpp
 

@@ -14,7 +14,7 @@ void func_002bbde0();  // 0x002bbde0: definition moved into src/anon/unit_002bb8
 /* 00194980: set D_01c61af4 when the current entry's id has an Ansem report entry. */
 struct Entry2363 { u8 pad[50]; u16 id; };
 extern u8 D_01c61af4;
-Entry2363* ctarget_001947c0_w2363(s32 a, s32 b) asm("_Z16ctarget_001947c0jjjj");
+Entry2363* ctarget_001947c0_w2363(s32 a, s32 b) asm("_Z17YS__AREAINFO__Getjjjj");
 s32 has_ansem_entry_w2363(u32 id) asm("_ZN2Tz6JmInfo13HasAnsemEntryEj");
 void ctarget0_00194980(void) asm("_Z17ctarget0_00194980v");
 void ctarget0_00194980(void);  // 0x00194980: definition moved into src/anon/unit_00194790.cpp

@@ -29,7 +29,7 @@ struct W1545S32 { u8 pad[0x1ef8]; W1545T32 arr[1]; };
 struct W1545OK { u8 pad[0x60]; f32 x; f32 y; f32 z; u8 p2[1360 - 0x6c]; W1545V4 v; };
 
 extern "C" {
-s32 func_0016b740(s32);
+s32 YS__OBJ__SearchByEntry(s32);
 W1545E18* func_0019b308(W1545H18*);
 s32 func_00196618();
 s32 func_001d52a0(s32, s32);
@@ -40,7 +40,7 @@ void func_0017d0e8(W1545V4*, f32);
 void func_0016bd60(u8*, s32);
 
 // Finds the first unused entry whose id resolves to key.
-W1545E18* func_0018bae8(W1545O18* self, s32 key);  // 0x0018bae8: definition moved into src/yasui/libys/npc.cpp
+W1545E18* YS__NPC__check_friendship(W1545O18* self, s32 key);  // 0x0018bae8: definition moved into src/yasui/libys/npc.cpp
 
 // 0 / -1 pass through from the table, anything else is -2; 0 is then rechecked.
 s32 func_00196768(s32 a, s32 b);  // 0x00196768: definition moved into src/anon/unit_00195d00.cpp

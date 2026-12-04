@@ -33,14 +33,14 @@ extern "C" {
 extern s32 D_00348060[];
 u8* func_0013bb58(W1639Cmd*, W1639Menu*, s32, s32, u8, s32, s32);
 u8* YS__COMMAND_ELEM__Get(u16);
-void func_0013c080(W1639Cmd*, W1639Entry*, s32, s32, u8*, s32, s32*, s32*);
+void dk__COMMAND_DRAW__checkOverRide(W1639Cmd*, W1639Entry*, s32, s32, u8*, s32, s32*, s32*);
 s32 func_00192048(s32);
 s32 func_0013b988(W1639Cmd*, W1639Menu*, s32, s32, s32, s32);
-W1639Sprite* func_0013b5d0(f32, W1639Cmd*, s32, s32, void*, u8, s32, s32, s32, s32, s32);
-void func_0013c190(W1639Cmd*, W1639Menu*, s32, s32, u8, s32, s32, s32, W1639Entry*);
+W1639Sprite* dk__COMMAND_DRAW__open(f32, W1639Cmd*, s32, s32, void*, u8, s32, s32, s32, s32, s32);
+void dk__COMMAND_DRAW__drawCurrent(W1639Cmd*, W1639Menu*, s32, s32, u8, s32, s32, s32, W1639Entry*);
 s32 func_0013bc40(W1639Cmd*, s32);
-void func_0013ce08(W1639Cmd*, s32);
+void dk__COMMAND_DRAW__recom(W1639Cmd*, s32);
 
-// Draws one column of a menu: one sprite per entry, the selected entry is passed to func_0013c190.
+// Draws one column of a menu: one sprite per entry, the selected entry is passed to dk__COMMAND_DRAW__drawCurrent.
 void dk__COMMAND_DRAW__drawCommandPage(W1639Cmd* self, W1639Menu* m, s32 slot, s32 col, u8 force);  // 0x0013c3b8: definition moved into src/anon/unit_0013a8b8.cpp
 }

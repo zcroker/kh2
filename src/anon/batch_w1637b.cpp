@@ -56,9 +56,9 @@ extern "C" {
 W1637BVec* YS__OBJ__get_pos(W1637BObj3*);
 W1637BVec func_0016be98(W1637BObj3*);
 f32 func_0016b518(W1637BObj3*, s32);
-void* func_0016bc20(W1637BObj3*, s32, s32);
+void* YS__OBJ__search_collision(W1637BObj3*, s32, s32);
 void YS__COLLISION__set(W1637BInfo*, W1637BObj3*, void*);
-f32 func_0011d6c0(W1637BModel*, u32, W1637BMtx*);
+f32 kn__ModelObj__getPartMatrix(W1637BModel*, u32, W1637BMtx*);
 
 f32 YS__OBJ__get_bone_matrix(W1637BObj3* o, u32 id, W1637BMtx* out);  // 0x0016b0e0: definition moved into src/anon/unit_00169f98.cpp
 }

@@ -19,7 +19,7 @@ namespace YS { struct OBJ; }
 
 void h_0017c4c8(void*, HV*) asm("YS__OBJ__prepare_jump");
 void h_0017c430(void*) asm("YS__OBJ__prepare_jump_height");
-void h_0017c660(void*, void*) asm("func_0017c660");
+void h_0017c660(void*, void*) asm("YS__ACTION_JUMP__end");
 HV h_0017c870(void*, void*, f32, f32) asm("func_0017c870");
 void h_change_action(void*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 void h_set_pos(void*, HV*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
@@ -28,7 +28,7 @@ void h_reset_current_pointer(void*, HV*) asm("_ZN2Ti4Path21reset_current_pointer
 HV* h_0016c028(void*) asm("YS__OBJ__get_pos");
 void h_set_skateboard_mode(void*, s32) asm("_ZN2YS4SORA19set_skateboard_modeEi");
 void h_score_stop(void*) asm("_ZN2Ts15SKATEBOARDSCORE4stopEv");
-void h_0017f5f8(void*, s32, s32, f32, f32) asm("func_0017f5f8");
+void h_0017f5f8(void*, s32, s32, f32, f32) asm("YS__MOTION__cont_push");
 void h_motion_push(void*, s32, s32, f32, f32) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 HV h_00184540(void*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 HV h_002eaf48(void*, s32) asm("func_002eaf48");
@@ -176,7 +176,7 @@ struct B3 { f32 v[8]; };
 extern u8* D_0034e948 asm("D_0034e948");
 s32 func_002eb068(u8*) asm("func_002eb068");
 void* func_0019b260(s32) asm("func_0019b260");
-s32 func_00184eb8(u8*, s32, void*) asm("func_00184eb8");
+s32 YS__OBJ__set_path(u8*, s32, void*) asm("YS__OBJ__set_path");
 V3* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void func_002cbec0(void*, V3*) asm("func_002cbec0");
 V3 func_002cbed8(void*) asm("func_002cbed8");
@@ -207,7 +207,7 @@ extern "C" void func_002eb1e8(u8* self) {
     if (func_002eb068(self)) return;
     void* t = func_0019b260(F3(self, 0xb4c, s32));
     if (!t) return;
-    if (!func_00184eb8(self, -1, t)) return;
+    if (!YS__OBJ__set_path(self, -1, t)) return;
     register void* m asm("$17") = F3(self, 0x508, void*);
     V3 d, B, A;
     register V3* ta asm("$20") = &A; asm("" : "+r"(ta));
@@ -241,7 +241,7 @@ extern "C" void func_002eb1e8(u8* self) {
 namespace n2eb3b8 {
 u32 func_002eaf40(u8*) asm("func_002eaf40");
 s32 func_001c0cd8(u32) asm("func_001c0cd8");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 s32 func_0019c090(u8*) asm("func_0019c090");
 void YS__OBJ__prepare_jump_height(u8*, s32, f32) asm("YS__OBJ__prepare_jump_height");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
@@ -250,7 +250,7 @@ extern "C" s32 func_002eb3b8(u8* p)
     u32 r = func_002eaf40(p);
     u8* q = p + 320;
     if ((*(u32*)(p + 352) & 0x4000) && func_001c0cd8(r)) return 0;
-    if (*(u32*)(p + 352) & 0x4000) func_0017f488(q, 0, 0.0f, 0.0f);
+    if (*(u32*)(p + 352) & 0x4000) YS__MOTION__start_2(q, 0, 0.0f, 0.0f);
     if (func_0019c090(p)) {  // obj_is_enabled
         YS__OBJ__prepare_jump_height(p, 0, 0.0f);
         func_0016bd60(p, 1);
@@ -367,12 +367,12 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 void func_00180c88(u8*, u32, f32) asm("func_00180c88");
 u8* func_002eaf40(u8*) asm("func_002eaf40");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 extern "C" void func_002eb6f8(u8* p, s32 id, f32 x) {
     if (id < 0) return;
     func_00180c88(p + 320, id, x);
     func_002eaf40(p);
-    func_0017f488(func_002eaf40(p) + 320, id - 101, x, 0.0f);
+    YS__MOTION__start_2(func_002eaf40(p) + 320, id - 101, x, 0.0f);
 }
 }
 
@@ -657,7 +657,7 @@ struct Obj { u8 pad[16]; Vec v16; Vec v32; u8 pad2[256 - 48]; s32 w256; s32 w260
 extern void* D_003637d0 asm("D_003637d0");
 void func_002eda90(void*, s32, f32) asm("func_002eda90");
 typedef int ti128 __attribute__((mode(TI)));
-Vec func_0017c030(Obj*, ti128*, u8) asm("func_0017c030");
+Vec YS__ACTION_IDLE__Jump(Obj*, ti128*, u8) asm("YS__ACTION_IDLE__Jump");
 void YS__OBJ__prepare_jump(Obj*, Vec) asm("YS__OBJ__prepare_jump");
 void func_002eb778(Obj*, s32, s32, f32) asm("func_002eb778");
 extern "C" void func_002ebf50(void* self, Obj* o, u8 k) {
@@ -667,7 +667,7 @@ extern "C" void func_002ebf50(void* self, Obj* o, u8 k) {
     if (o->v16.w < len) o->v16 = v;
     func_002eda90(D_003637d0, 1, 60.0f);
     ti128 t;
-    v = func_0017c030(o, &t, k);
+    v = YS__ACTION_IDLE__Jump(o, &t, k);
     v.y = 385.0f;
     YS__OBJ__prepare_jump(o, v);
     o->b1300 = 8;
@@ -736,7 +736,7 @@ void ACTION_SKATEBOARDJUMP::land(YS::OBJ* obj) {
 // ---- 2ec248
 extern "C" void func_002eb1e8(u8*);
 extern "C" s32 func_002eb3b8(u8*);
-s32 h_0017cb48(void*, void*) asm("func_0017cb48");
+s32 h_0017cb48(void*, void*) asm("YS__ACTION_JUMP__is_change_fall_motion");
 extern f32* D_00352130 asm("D_00352130");
 
 void rail_2ec248(void** c, u8* o) {

@@ -60,18 +60,18 @@ void kn__Friend__Init(void);  // 0x001123f0: definition moved into src/anon/unit
 void func_001dc920(void*);
 void func_00117910(void*, s32);  // entry64_clear_fields
 void func_0018f028(void*);
-void func_00113668(void*);
+void kn__FriendPersonality__dtor_base(void*);
 extern u8 D_003476f0[];
 // destructor body: release the 24 slots, then the base part
 void func_00117dd8(Obj117* o);  // 0x00117dd8: definition moved into src/anon/unit_001178b8.cpp
 
-void func_0011ee18(void*);  // obj_ctor_347940
-void func_0011f2f0(void*);
+void kn__Model__ctor(void*);  // obj_ctor_347940
+void kn__modelSetup(void*);
 extern u8 D_00347a90[];
 typedef s32 (*PartFn)(void*);
 struct Obj123 { void* vtbl; u8* data; u8 pad[8]; s32 n; s32 a[3]; s32 b[3]; };
 // constructor: walks the part offset table, accumulating running sizes
-void func_001239d8(Obj123* o);  // 0x001239d8: definition moved into src/anon/unit_00123990.cpp
+void kn__ModelMulti__ctor_base(Obj123* o);  // 0x001239d8: definition moved into src/anon/unit_00123990.cpp
 
 void YS__ACT__callback(void*, s32, s32, s32);
 void func_0016cce8(void*, s32, s32, s32, s32);
@@ -89,7 +89,7 @@ struct St1a2 { u8 pad[392]; u16 s[4]; u8 p400[24]; u8 r[8]; u8 p432[28]; u8 f460
 void func_001a24a0(St1a2* o, u32 id);  // 0x001a24a0: definition moved into src/anon/unit_0019fb70.cpp
 
 s32 func_00181500(u32);
-u8* func_001947c0(u32, u32);
+u8* YS__AREAINFO__Get(u32, u32);
 struct Cond1a8 { u16 id, need, without; u8 lv; };
 // checks an entry's requirements (id, required/forbidden flags, level)
 s32 func_001a8930(Cond1a8* c, u32 id, u32 a2);  // 0x001a8930: definition moved into src/anon/unit_001a8618.cpp
@@ -214,7 +214,7 @@ void func_00282620(List282* l);  // 0x00282620: definition moved into src/anon/u
 extern u8 D_003741e8[];
 u32 func_00259618(u16, u8*, s32);
 void func_00192b30(u32);
-void func_00192cc0(u8*, u8*, u8);
+void YS__MESSAGE__Sprintf(u8*, u8*, u8);
 void func_00282858(List282* l, s32 first, s32 count);  // 0x00282858: definition moved into src/anon/unit_00282620.cpp
 void func_0028af18(void*, s32);
 void func_0028b1b0(void*, s32);
@@ -262,12 +262,12 @@ extern u8* D_0035f620;
 // counts unlocked entries and marks the ones that pass in the bitmask
 void Tz__JmComplete__CheckTreasure(void);  // 0x002ad9f8: definition moved into src/anon/unit_002a99c8.cpp
 s32 func_002d5578(u8*);  // is_field340_eq151
-void func_00178d28(u8*);
-void func_0017f488(u8*, s32, f32, f32);
+void YS__PLAYER___OVR_attack(u8*);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
-#define TAIL     func_00178d28(o); \
+#define TAIL     YS__PLAYER___OVR_attack(o); \
         if (*(u8**)(o + 3096)) { f32 z = 0.0f; \
-            func_0017f488(*(u8**)(o + 3096) + 320, 151, z, z); \
+            YS__MOTION__start_2(*(u8**)(o + 3096) + 320, 151, z, z); \
             func_0017f5e0(*(u8**)(o + 3096) + 320, 0, 0, z, z); }
 void func_002d54a8(u8* o);  // 0x002d54a8: definition moved into src/anon/unit_002d4548.cpp
 struct Buf302 { u8* base; s32 size; };
@@ -359,8 +359,8 @@ extern "C" {
 struct Obj180 { u8 p0[8]; void* f8; u8 p12[396]; u16 ids[16]; s32 n; };
 struct It180 { u8 p0[16]; u32 flags; u8 p20[12]; };
 static inline u32 it180_on(It180* e) { return e->flags & 1; }
-s32 func_0011c230(It180*);
-u16 func_0011c228(It180*);
+s32 kn__IKAdjust__is_terminator(It180*);
+u16 kn__IKAdjust__getBone(It180*);
 void func_0016c698(void*, u16, It180*);
 // 00180a10: moved to src/anon/unit_00180408.cpp
 
@@ -376,9 +376,9 @@ f32 func_002f8b30(f32, f32);
 static inline u32 pos186(f32 f) { return 0.0f < f; }
 // decaying knockback velocity
 // 00186b90: moved to src/anon/unit_00185d10.cpp
-Vec4* func_00186b90(Vec4* out, u8* o);
+Vec4* YS__BTLOBJ__exec_hitback(Vec4* out, u8* o);
 
-void func_0017c400(u8*, s32);
+void YS__OBJ__set_prepare_jump(u8*, s32);
 // launches along a direction: flattened, normalised, with the given speed and height
 // 001b2210: moved to src/anon/unit_001b1d20.cpp
 

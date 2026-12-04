@@ -45,7 +45,7 @@ extern T32* D_0035f224 asm("D_0035f224");
 extern s8 D_0035f228 asm("D_0035f228");
 extern Hp* D_0032ba14 asm("D_0032ba14");
 extern u8 D_00347e60[] asm("D_00347e60");
-void func_0013aa38(s32) asm("func_0013aa38");
+void dk__Monochrome__setType(s32) asm("dk__Monochrome__setType");
 void JmInfoExit(void) asm("_ZN2Tz6JmInfo4ExitEv");
 void func_002a2010(void) asm("func_002a2010");
 void func_00294550(void) asm("func_00294550");
@@ -76,7 +76,7 @@ void Tz__SelHist__Exit(void) asm("Tz__SelHist__Exit");
 void Tz__UnitLoad__Exit(void) asm("Tz__UnitLoad__Exit");
 void func_00274460(void) asm("func_00274460");
 void func_00274460(void) {
-    if (D_0035f228 >= 0) func_0013aa38(D_0035f228);
+    if (D_0035f228 >= 0) dk__Monochrome__setType(D_0035f228);
     D_0035f228 = -1;
     if (!(D_0035f140 & 4)) JmInfoExit();
     func_002a2010();
@@ -478,7 +478,7 @@ void func_00274e08() {
 // 00274e50 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00274e50 {
 extern u32 D_0035f140 asm("D_0035f140");
-u32 func_001922c8(...) asm("func_001922c8");
+u32 YS__MESSAGE__Exit(...) asm("YS__MESSAGE__Exit");
 /*TARGET 00274e50*/
 void func_00274e50() asm("_Z13func_00274e50v");
 void func_00274e50() {
@@ -488,7 +488,7 @@ void func_00274e50() {
     }
     s32 t7 = -4;
     if ((t6 & 2u) != 0u) {
-        func_001922c8(0u);
+        YS__MESSAGE__Exit(0u);
         t6 = *(u32*)(u32)&D_0035f140;
         t7 = -4;
     }

@@ -46,22 +46,22 @@ void func_002c2248(u32 a0) {
 
 // ---- 002c2268 from src/anon/tiny_auto80_queue.cpp
 namespace n002c2268 {
-void func_00160fd0(...) asm("func_00160fd0");
+void dk__BgObj__showNth(...) asm("dk__BgObj__showNth");
 void func_002c2268(u32 a0) asm("_Z13func_002c2268j");
 void func_002c2268(u32 a0) {
     if (a0 != 0) {
-        func_00160fd0(a0);
+        dk__BgObj__showNth(a0);
     }
 }
 }  // namespace n002c2268
 
 // ---- 002c2288 from src/anon/tiny_auto80_queue.cpp
 namespace n002c2288 {
-void func_00161000(...) asm("func_00161000");
+void dk__BgObj__hideNth(...) asm("dk__BgObj__hideNth");
 void func_002c2288(u32 a0) asm("_Z13func_002c2288j");
 void func_002c2288(u32 a0) {
     if (a0 != 0) {
-        func_00161000(a0);
+        dk__BgObj__hideNth(a0);
     }
 }
 }  // namespace n002c2288
@@ -309,7 +309,7 @@ void func_00239700(void*) asm("func_00239700");
 void func_002361a0(void*) asm("func_002361a0");
 void func_0028b9b0(void*) asm("func_0028b9b0");
 void func_00190128(void*) asm("func_00190128");
-void func_00167f38(s32) asm("func_00167f38");
+void pad_set_button_map(s32) asm("pad_set_button_map");
 void func_002c5f48(void) asm("func_002c5f48");
 struct Id3b2c29d8 { u8 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };
 struct Id3h2c29d8 { u16 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };
@@ -378,7 +378,7 @@ void func_002c26f8(u8* t)
     *(u32*)m2 = (u32)D_00347f98; func_0031a838(m2 + 12);
     *(u32*)m2 = (u32)D_00347e60; func_00239700(m2 + 24);
     *(u32*)(m2 + 408) = 0; D_00361c10 = t; *(void**)m2 = D_00347e40;
-    func_00167f38(3);
+    pad_set_button_map(3);
     func_002c5f48();
 }
 }  // namespace n002c26f8
@@ -402,7 +402,7 @@ void func_00239700(void*) asm("func_00239700");
 void func_002361a0(void*) asm("func_002361a0");
 void func_0028b9b0(void*) asm("func_0028b9b0");
 void func_00190128(void*) asm("func_00190128");
-void func_00167f38(s32) asm("func_00167f38");
+void pad_set_button_map(s32) asm("pad_set_button_map");
 void func_002c5f48(void) asm("func_002c5f48");
 struct Id3b2c29d8 { u8 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };
 struct Id3h2c29d8 { u16 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };
@@ -471,7 +471,7 @@ void dk__WM_LANDING__WM_LANDING(u8* t)
     *(u32*)m2 = (u32)D_00347f98; func_0031a838(m2 + 12);
     *(u32*)m2 = (u32)D_00347e60; func_00239700(m2 + 24);
     *(u32*)(m2 + 408) = 0; D_00361c10 = t; *(void**)m2 = D_00347e40;
-    func_00167f38(3);
+    pad_set_button_map(3);
     func_002c5f48();
 }
 }  // namespace n002c29d8
@@ -632,7 +632,7 @@ void func_002c5f60(void) asm("func_002c5f60");
 u32 func_002c6218(void) asm("func_002c6218");
 void func_002c6280(u32, s32) asm("func_002c6280");
 void func_002c5460(u8*) asm("func_002c5460");
-void func_00167f38(s32) asm("func_00167f38");
+void pad_set_button_map(s32) asm("pad_set_button_map");
 s32 func_002c5120(u8*) asm("func_002c5120");
 void func_001384a0(s32) asm("func_001384a0");
 void func_0014f2b0(void) asm("func_0014f2b0");
@@ -646,7 +646,7 @@ void func_002c3280(u8* p)
     case 0: break;
     case 1: func_002c5460(p + 13608); break;
     }
-    func_00167f38(1);
+    pad_set_button_map(1);
     if (func_002c5120(p) && *(u32*)(p + 12368)) delete *(Obj**)(p + 12360);
     delete *(Obj**)(p + 872);
     if (p) ((DelFn)((Self*)p)->vt[4])((Self*)p);

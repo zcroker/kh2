@@ -130,7 +130,7 @@ void W270_change_action(W270Ys*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2
 void W270_ctarget(W270V*, u32) asm("_Z23YS__OBJ__get_target_posjjjj");
 void W270_set_pos(W270Ys*, W270V*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void W270_set_rot(W270Ys*, f32) asm("_ZN2YS3OBJ7set_rotEf");
-void W270_17f488(void*, s32, f32, f32) asm("_Z13func_0017f488iiff");
+void W270_17f488(void*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 W270Cfg* W270_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 void func_002e7568(W270Ys*, s32, void*, f32) asm("func_002e7568");
 void func_002e7340(void*, W270Ys*, s32, void*, f32, f32) asm("func_002e7340");

@@ -74,7 +74,7 @@ s32 func_0023a950(W1630Seq *) asm("_ZN2YI8SEQUENCE10GetActiveXEv");
 s32 func_0023a988(W1630Seq *) asm("_ZN2YI8SEQUENCE10GetActiveYEv");
 s32 func_0023aa78(W1630Seq *) asm("_ZN2YI8SEQUENCE10GetParamCrEv");
 s32 func_0023aa98(W1630Seq *) asm("_ZN2YI8SEQUENCE10GetParamExEv");
-void func_0014fc40(W1630Menu *, u32, s32, u32, u32, s32);
+void dk__INFO_BASE__create(W1630Menu *, u32, s32, u32, u32, s32);
 void func_00150660(W1630Menu *);
 inline static void W1630_setParent(W1630Sprite *obj, W1630Sprite *parent)
 {

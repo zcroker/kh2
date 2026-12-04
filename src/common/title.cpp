@@ -50,7 +50,7 @@ s8 D_0032b9dc = 0;
 extern "C" {
 void func_0014df98(void);
 void func_0014e140(s32, s32, s32);
-void func_00167ea8(void);
+void pad_lock_all(void);
 u32 func_00170b30(u32);
 Allocator* func_00106178(u32, u32);
 void func_00168548(const char*, s32, s32);
@@ -70,7 +70,7 @@ namespace TITLE {
 void Setup(TASK* t) {
     func_0014df98();
     func_0014e140(0, 0, 0);
-    func_00167ea8();
+    pad_lock_all();
     D_0032b9cc = func_00106178(func_00170b30(0x400000), 0x400000);
     func_00168548("ovl_title.x", 0, 0);
     while (func_001688b8()) func_00102448(t, 0);
@@ -93,7 +93,7 @@ void Ensure(TASK*) {
 
 extern "C" {
 
-void func_00102e18(void) {
+void TITLE__Init(void) {
     D_0032b9a0.setup = (void*)TITLE::Setup;
     D_0032b9a0.ensure = (void*)TITLE::Ensure;
 }
@@ -106,21 +106,21 @@ void func_00102e40(void) {
     func_002fde18(&D_0032b9d0, 0, sizeof(D_0032b9d0));
 }
 
-Allocator* func_00102e90(void) { return D_0032b9cc; }
+Allocator* TITLE__GetAllocator(void) { return D_0032b9cc; }
 
-void* func_00102ea0(u32 size) {
+void* TITLE__Alloc(u32 size) {
     return D_0032b9cc->vt->alloc(D_0032b9cc, size, __builtin_return_address(0));
 }
 
-void func_00102ed8(void* p) {
+void TITLE__Free(void* p) {
     D_0032b9cc->vt->free(D_0032b9cc, p);
 }
 
-u32 func_00102f08(s32 a, s32 b, void* fn) {
+u32 TITLE__CreateTask(s32 a, s32 b, void* fn) {
     return func_00102788(D_0032b9a0.manager, a, b, fn);
 }
 
-u32 func_00102f38(s32 a, s32 b, void* fn, u32 d) {
+u32 TITLE__CreateThread(s32 a, s32 b, void* fn, u32 d) {
     return TASK_MANAGER__create_thread(D_0032b9a0.manager, a, b, fn, d);
 }
 

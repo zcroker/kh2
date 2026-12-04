@@ -45,9 +45,9 @@ void func_002fd188(void (*)(void));  // pool_alloc_block
 Vq YS__MATH__VectorRotY(u32, f32);
 // 0016d5d0: moved to src/anon/unit_0016d2e0.cpp
 
-void func_0013f5f0(void*);  // copy_float_220_to_48
+void dk__ObjCamera__setDefaultFovRoll(void*);  // copy_float_220_to_48
 u32 func_00167f18(u32);
-void func_00140618(void*, u32);
+void dk__ObjCamera__subjective_control(void*, u32);
 typedef s32 (*VFn)(void*);
 
 void func_00140760(u8* p);  // 0x00140760: definition moved into src/anon/unit_0013fca8.cpp
@@ -65,8 +65,8 @@ static inline Obj160* nx160b(Obj160* o) { return !o ? D_004f3b40.head : o->next;
 // 00160b10: moved to src/harata/libdk/bgobj.cpp
 
 void* YS__MOTION__id_to_num(void*);
-void* func_0017edf0(void*, void*);
-u8* func_00168b38(void*, u32, u32);  // entry_array_find_nth
+void* YS__MOTION__start_id(void*, void*);
+u8* bar_find_nth(void*, u32, u32);  // entry_array_find_nth
 // 0017f4e0: moved to src/yasui/libys/motion.cpp
 
 void func_001d7cd0(void*);
@@ -76,7 +76,7 @@ extern u8 D_0034ed78[];
 
 void* YS__ENEMY__Each(void*);
 s32 YS__BTLOBJ__is_damage_motion(void*);
-void func_0018f3a8(s32* out);  // 0x0018f3a8: definition moved into src/anon/unit_0018f140.cpp
+void YS__trap_enemy_count_damager(s32* out);  // 0x0018f3a8: definition moved into src/anon/unit_0018f140.cpp
 
 extern u32 D_0034f240;
 s32 func_00197920(void);

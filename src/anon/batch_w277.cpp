@@ -100,13 +100,13 @@ struct Obj { s32 x0; Cam* cam; };
 struct Arg { u8 pad[24]; Obj* owner; };
 union UF { f32 f; u8 c; };
 extern UF D_00347b70;
-void func_00127cf8(void*);
+void kn__Motion__clearIKAdjustResult(void*);
 void func_00128480(Obj*, Arg*);
 void kn__MotionPrototype0__setFcurveValue(Obj*, Arg*, f32);
 void func_00130c18(Obj*, f32);
 void func_0012d728(Obj*, Arg*, Mtx*, void*, void*);
 void func_00129c38(Obj*, Arg*, Mtx*, void*, void*);
-void func_00130d28(Obj* o, Arg* a, const Mtx* mtx, void* p3, void* p4, f32 t);  // 0x00130d28: definition moved into src/anon/unit_00130d18.cpp
+void kn__MotionPrototype0__calc(Obj* o, Arg* a, const Mtx* mtx, void* p3, void* p4, f32 t);  // 0x00130d28: definition moved into src/anon/unit_00130d18.cpp
 }
 
 }

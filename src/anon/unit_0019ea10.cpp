@@ -124,10 +124,10 @@ void func_0019ec88(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // ---- 0019ecb0 from src/anon/batch_w56.cpp
 namespace n0019ecb0 {
-void func_0014a7e8(s32) asm("func_0014a7e8");
+void dk__Blur__setBlurType(s32) asm("dk__Blur__setBlurType");
 void func_0014a768(u8) asm("func_0014a768");
 void func_0014a788(u16, u16) asm("func_0014a788");
-void func_0014a7b8(f32, u32) asm("func_0014a7b8");
+void dk__Blur__setBlurRot(f32, u32) asm("dk__Blur__setBlurRot");
 void func_0014a7f8(s32) asm("func_0014a7f8");
 void func_001ad990(u8*, f32, f32, f32) asm("func_001ad990");
 struct BlurState { u32 started : 1; u32 rest : 31; void* on; u8 b8; u8 p9[3]; u16 x; u16 p0e; u16 y; u16 p12; f32 f20; u32 i24; u8 tail[4]; };
@@ -135,10 +135,10 @@ void blur_start(BlurState* self, f32 t) asm("_ZN2YS4BLUR5startEf");
 void blur_start(BlurState* self, f32 t)
 {
     self->started = 1;
-    func_0014a7e8(self->on != 0);
+    dk__Blur__setBlurType(self->on != 0);
     func_0014a768(self->b8);
     func_0014a788(self->x + 256, self->y + 208);
-    func_0014a7b8(self->f20, self->i24);
+    dk__Blur__setBlurRot(self->f20, self->i24);
     func_0014a7f8(1);
     func_001ad990((u8*)self + 28, 0.0f, 1.0f, t);
 }

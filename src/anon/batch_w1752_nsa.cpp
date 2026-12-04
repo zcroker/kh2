@@ -13,7 +13,7 @@ struct W1752Q { u8 pad[0x3c]; W1752Ring r; };
 
 struct W1752C0 { u8 pad[0x88]; u32 v88; u8 pad2[4]; u8* p90; u32 p94; };
 void func_00188398(W1752C0*, u32, u32*, s32);
-void func_0016ced0(u32);
+void YS__VM__list_append(u32);
 void w1752_ct0_00187b90(W1752C0* c) asm("_Z17ctarget0_00187b90v");
 // 00187b90: moved to src/anon/unit_00185d10.cpp
 }

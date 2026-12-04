@@ -7,16 +7,16 @@ struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 struct Blk64 { u32 w[16]; };
 
 extern "C" {
-u32 wtarget_00142208(u32, u32, u32, u32) asm("_Z16wtarget_00142208jjjj");
+u32 dk__OctCollFile__getPolygon(u32, u32, u32, u32) asm("_Z27dk__OctCollFile__getPolygonjjjj");
 void ctarget_00185b00(u32, u32, u32, u32) asm("_Z16ctarget_00185b00jjjj");
-u32 ctarget_0018bbf8(u32, u32, u32, u32) asm("_Z16ctarget_0018bbf8jjjj");
+u32 YS__NPC__get_start_rtn_action(u32, u32, u32, u32) asm("_Z29YS__NPC__get_start_rtn_actionjjjj");
 
 s32 func_0013ba50(u8*, s32);
 extern s8 D_00457458;
 extern u8 D_00457460[];
 void func_002fd188(void*);  // pool_alloc_block
 void func_00142c88(void);
-void func_00141988(u8*, u32, u8*);  // collect_entry_ptrs_by_halves
+void dk__OctCollFile__createPolygon(u8*, u32, u8*);  // collect_entry_ptrs_by_halves
 extern u8 D_00348d68[];
 void func_00149448(u8*);
 u32 func_001492c8(u8*);
@@ -28,7 +28,7 @@ extern f32 D_0034a784;
 extern f32 D_0034a788;
 s32 func_001541d8(u8*, u32*, u32);
 u32 func_00154288(u8*, u32);  // state_index_0_1_2
-void func_001387f8(u8*, u32, u8*, u32);
+void dk__Sprite__initSqd(u8*, u32, u8*, u32);
 s32 func_00197920(u8*);
 extern f32 D_00349e14;
 s32 func_001ad938(void);
@@ -55,7 +55,7 @@ static inline void pair_clear(Pair* p) { p->a = 0; p->b = 0; }
 extern Pair D_01c62140;
 void func_00199280(void);
 void func_00102c18(u32, u32, void*);
-s32 func_00194878(u32, s32);
+s32 YS__AREAINFO__IsKnown(u32, s32);
 extern u32 D_0032de28[][2];
 static inline s32 bit_test(const u32* bits, u32 n) { return (bits[n >> 5] & (1 << (n & 31))) != 0; }
 extern u32 D_00350790;
@@ -72,14 +72,14 @@ extern Blk64 D_01d49388[];
 s32 func_0013b9e0(u8* p, s32 b);  // 0x0013b9e0: definition moved into src/anon/unit_0013a8b8.cpp
 
 // Function-local static: guard byte, destructor registered once.
-u32 wtarget_00142208(u32 a0, u32 a1, u32, u32);  // 0x00142208: definition moved into src/anon/unit_00141458.cpp
+u32 dk__OctCollFile__getPolygon(u32 a0, u32 a1, u32, u32);  // 0x00142208: definition moved into src/anon/unit_00141458.cpp
 
 // 00149c40: moved to src/harata/libdk/area.cpp
 
 f32 func_00153610(f32 x);  // 0x00153610: definition moved into src/anon/unit_00153158.cpp
 
 // 001542c8: moved to src/anon/unit_00153ea0.cpp
-void func_001542c8(u8* p, u32 a, u32 b);
+void dk__FACE__reload(u8* p, u32 a, u32 b);
 
 void dk__BILLBOARD_BASE__update(u8* p);  // 0x0015aaf8: definition moved into src/anon/unit_0015a810.cpp
 
@@ -92,9 +92,9 @@ s32 func_00163828(const f32* a, const f32* b, const f32* n);  // 0x00163828: def
 
 // 00185b00: moved to src/anon/unit_001855e0.cpp
 
-u32 ctarget_0018bbf8(u32 a0, u32, u32, u32);  // 0x0018bbf8: definition moved into src/yasui/libys/npc.cpp
+u32 YS__NPC__get_start_rtn_action(u32 a0, u32, u32, u32);  // 0x0018bbf8: definition moved into src/yasui/libys/npc.cpp
 
-void func_0018fe80(u32* p);  // 0x0018fe80: definition moved into src/anon/unit_0018f140.cpp
+void YS__trap_limit_effect_start_pos(u32* p);  // 0x0018fe80: definition moved into src/anon/unit_0018f140.cpp
 
 // 00199548: moved to src/anon/unit_001991a8.cpp
 
@@ -112,7 +112,7 @@ Blk64* func_001c1130(void);
 
 extern "C" {
 void func_0016bd60(u8*, u32);
-void func_0017f488(u8*, u32, f32, f32);
+void YS__MOTION__start_2(u8*, u32, f32, f32);
 void func_001c1fe0(u8*);
 void func_001c9c00(void);
 void func_001c9c78(u32);
@@ -208,7 +208,7 @@ struct Ent32 { u32 w[8]; };
 struct Stack1e2a5f8 { Ent32 e[32]; s32 free[32]; s32 n; };
 extern Stack1e2a5f8 D_01e2a5f8;
 void func_002bac78(Ent32*, u32, u32, u32, u32, u32, u32);
-void func_0017f488(u8*, u32, f32, f32);
+void YS__MOTION__start_2(u8*, u32, f32, f32);
 void func_002c5f78(u8*);
 u8* func_001c3748(u32, u8*);
 extern s32 D_01e2bfa4;

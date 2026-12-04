@@ -61,7 +61,7 @@ u8* func_001058e8(void);
 s32 func_00105868(u8*);
 void func_00192c90(s32, char*);
 s32 func_00192c40(s32, char*);
-char* func_00192cc0(char*, const char*, s32);
+char* YS__MESSAGE__Sprintf(char*, const char*, s32);
 s32 func_00192b30(char*);
 s32 func_00276fd0(void);
 f32 func_001e09d0(u8*);

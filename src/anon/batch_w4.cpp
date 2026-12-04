@@ -9,12 +9,12 @@ struct Vec3u {
 
 extern "C" {
 
-void func_0011ee98(void*, void*);
+void kn__Model__initModelObj(void*, void*);
 void* func_00140df0(void);
 void func_00139858(s32);
-void func_00139ab0(s32);
+void dk__Obj2D__resetPauseGroup(s32);
 void* func_00102c80(void);
-void func_00102688(u32, u32, u32);
+void TASK_MANAGER__killTasks(u32, u32, u32);
 void func_00183768(u32, u32, f32);  // copy_quad_at16_and_len
 void func_001b1be0(u32, f32);
 void func_001cc9c8(u32, f32);
@@ -65,7 +65,7 @@ void func_0011eef8(void* a, Obj0011eef8* b);  // 0x0011eef8: definition moved in
 // 00135670: moved to src/anon/unit_00134668.cpp
 
 // Quadword copy of src into p+0x1a0.
-void func_001391a8(u8* p, void* src);  // 0x001391a8: definition moved into src/anon/unit_00138480.cpp
+void dk__Sprite3D__setPos(u8* p, void* src);  // 0x001391a8: definition moved into src/anon/unit_00138480.cpp
 
 // 00159700: moved to src/anon/unit_00159240.cpp
 
@@ -100,7 +100,7 @@ void func_00175480(u32* p);  // 0x00175480: definition moved into src/anon/unit_
 
 // 00185a98: moved to src/anon/unit_001855e0.cpp
 
-void func_0018fcc0(ArgsUF* p);  // 0x0018fcc0: definition moved into src/anon/unit_0018f140.cpp
+void YS__trap_magic_set_cost(ArgsUF* p);  // 0x0018fcc0: definition moved into src/anon/unit_0018f140.cpp
 
 void func_00196170(void);  // 0x00196170: definition moved into src/anon/unit_00195d00.cpp
 

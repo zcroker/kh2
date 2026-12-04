@@ -2,7 +2,7 @@
 
 extern "C" {
 
-s32 func_00120800(void*);
+s32 kn__ModelSKL__getShadowData(void*);
 
 // Size of one packed table: header count at +0x1c, 32-byte entries from +0x34,
 // each pointing at a list whose negative entries take two slots.

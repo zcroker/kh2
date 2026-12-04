@@ -22,7 +22,7 @@ s32 func_001bb9f0(void);
 void func_001aefa0(Mgr*);
 void func_001c8d80(void*, s32);
 void func_001af0c0(Mgr*);
-void func_001373a0(void);
+void dk__BGM__GameOver(void);
 void func_002ba2e8(s32, s32);
 s32 func_00195328(s32);
 void* func_001050d8(s32);

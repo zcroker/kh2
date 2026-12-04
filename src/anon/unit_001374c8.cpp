@@ -473,9 +473,9 @@ void u_call0_00137fb8(void) {
 
 // ---- 001380e8 from src/anon/tiny_auto80_queue.cpp
 namespace n001380e8 {
-void func_001380e8(void) asm("_Z13func_001380e8v");
+void dk__TREASURE_INFO__exit(void) asm("_Z23dk__TREASURE_INFO__exitv");
 extern u32 D_00347d64_380e8 asm("D_00347d64");
-void func_001380e8(void) {
+void dk__TREASURE_INFO__exit(void) {
     u32 t7 = D_00347d64_380e8;
     if (t7 != 0u) {
         u32 t6 = *(u32*)((u32)t7 + (s32)(0));
@@ -489,21 +489,21 @@ void func_001380e8(void) {
 // ---- 00138128 from src/anon/tiny.cpp
 namespace n00138128 {
 void func_00139858(s32) asm("_Z13func_00139858i");
-void func_00138128(BD_VALUE* bd) asm("_Z13func_00138128P8BD_VALUE");
-void func_00138128(BD_VALUE* bd) { func_00139858(13); }
+void dk__TREASURE_INFO__on(BD_VALUE* bd) asm("_Z21dk__TREASURE_INFO__onP8BD_VALUE");
+void dk__TREASURE_INFO__on(BD_VALUE* bd) { func_00139858(13); }
 }  // namespace n00138128
 
 // ---- 00138140 from src/anon/batch_w28.cpp
 namespace n00138140 {
 void func_001398d0(u32) asm("func_001398d0");
-void func_001397d8(u32) asm("func_001397d8");
+void dk__Obj2D__leaveGroup(u32) asm("dk__Obj2D__leaveGroup");
 struct G347 { u8 pad[0x20]; u32 f20; u8 p2[0xc]; u32 f30; u32 f34; u8 p3[0x29c0 - 0x38]; u32 f29c0; u32 f29c4; u32 f29c8; };
 union G347Ptr { G347* p; u32 w; };
 extern G347Ptr D_00347d64 asm("D_00347d64");
 void dk__TREASURE_INFO__off(void) asm("dk__TREASURE_INFO__off");
 void dk__TREASURE_INFO__off(void) {
     func_001398d0(13);
-    func_001397d8(13);
+    dk__Obj2D__leaveGroup(13);
     G347* p = D_00347d64.p;
     p->f20 = 1;
     p->f30 = 0;
@@ -543,8 +543,8 @@ inline int inline_fn(s32 arg0, Ring *arg1)
 {
   return ((arg0 - arg1->tail) + 8) % 8;
 }
-void func_00138190(s32 a, s32 b) asm("func_00138190");
-void func_00138190(s32 a, s32 b)
+void dk__TREASURE_INFO__openBoxInfo(s32 a, s32 b) asm("dk__TREASURE_INFO__openBoxInfo");
+void dk__TREASURE_INFO__openBoxInfo(s32 a, s32 b)
 {
   Q *q = D_00347d64;
   Ring *r = &q->r;

@@ -536,7 +536,7 @@ struct W1811V {
 struct W1811Tgt { s32 a, b, c, d, e; };
 struct W1811Homer { W1811V pos; u8 p10[0x20]; W1811V dir; W1811V vel; u8 p50[0xc]; f32 spd; f32 turn; W1811Tgt tgt; s32 flags; };
 extern f32 D_00349e10 asm("D_00349e10");
-W1811V func_00190388(W1811Tgt*) asm("func_00190388");
+W1811V YS__TARGET__get_pos(W1811Tgt*) asm("YS__TARGET__get_pos");
 W1811V func_0017d348(W1811V*, W1811V*, f32) asm("func_0017d348");
 /*TARGET 002ed630*/
 // 0x001c6760: definition moved into src/anon/unit_001c5b90.cpp
@@ -546,7 +546,7 @@ void func_002ed630(W1811Homer* o) asm("func_002ed630");
 
 void func_002ed630(W1811Homer* o) {
     if ((o->flags & 1) == 1) {
-        o->dir = func_00190388(&o->tgt) - o->pos;
+        o->dir = YS__TARGET__get_pos(&o->tgt) - o->pos;
         o->vel = func_0017d348(&o->vel, &o->dir, o->turn);
     }
     o->pos += o->vel * o->spd * D_00349e10;
@@ -934,7 +934,7 @@ u64 __subdf3(u64, u64)  asm("__subdf3")__attribute__((const));
 u64 func_00313e80(u64, u64)  asm("func_00313e80")__attribute__((const));
 f32 __truncdfsf2(u64)  asm("__truncdfsf2")__attribute__((const));
 W1831QV* YS__OBJ__get_pos(W1831Obj*) asm("YS__OBJ__get_pos");
-s32 func_00143b60(W1831Seg, W1831QV*, s32) asm("func_00143b60");
+s32 dk__Octree__intersectLine_2(W1831Seg, W1831QV*, s32) asm("dk__Octree__intersectLine_2");
 /*TARGET 002edd20*/
 f32 Ts__ACTION_LIB__HeightFromFloor(W1831Obj* o) asm("Ts__ACTION_LIB__HeightFromFloor");
 f32 Ts__ACTION_LIB__HeightFromFloor(W1831Obj* o) {
@@ -952,7 +952,7 @@ f32 Ts__ACTION_LIB__HeightFromFloor(W1831Obj* o) {
     b.y = __truncdfsf2(func_00313e80(func_00313b80(b.y), 0x40c3ec0000000000ULL));
     *pc = *pa;
     *pd = *pb;
-    if (func_00143b60(s, &hit, o->kind & 0xf)) return -(YS__OBJ__get_pos(o)->y - hit.y);
+    if (dk__Octree__intersectLine_2(s, &hit, o->kind & 0xf)) return -(YS__OBJ__get_pos(o)->y - hit.y);
     return 10000.0f;
 }
 }  // namespace n002edd20

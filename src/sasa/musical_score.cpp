@@ -31,8 +31,8 @@ void func_00139688(void*);
 s32 func_0023aa98(void*);
 void func_00138c68(void*, s32, s32);
 u8* func_0014aba8(void*);
-void func_00139b28(s32);
-void func_00139ba0(s32);
+void dk__Obj2D__setLocalPauseGroup(s32);
+void dk__Obj2D__resetLocalPauseGroup(s32);
 void dk__Obj2D__update(void*);
 void func_00150260(u8*, u32, s32, u32*);
 void func_001395a8(u8*);
@@ -151,9 +151,9 @@ void sa__MUSICAL_SCORE_BASE__create(void* a0, s32 a1) { dk_Obj2D_create(a0, a1, 
 void sa__MUSICAL_SCORE_BASE__updateInit(void* a0) {
     u8* p = func_0014aba8(a0);
     if (*(u32*)(p + 252) != 0) {
-        func_00139b28(11);
+        dk__Obj2D__setLocalPauseGroup(11);
     } else {
-        func_00139ba0(11);
+        dk__Obj2D__resetLocalPauseGroup(11);
     }
     dk__Obj2D__update(a0);
 }

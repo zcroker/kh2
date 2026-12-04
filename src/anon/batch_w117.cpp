@@ -22,6 +22,6 @@ static inline void settle(u8* m) {
     }
 }
 extern "C" {
-void wt_001572e8(u8* p, u32 a, u32 b, u32) asm("_Z16wtarget_001572e8jjjj");
+void wt_001572e8(u8* p, u32 a, u32 b, u32) asm("_Z31dk__GAUGE_PLAYER__setSummonFacejjjj");
 }
 // 001572e8: moved to src/anon/unit_00153ea0.cpp

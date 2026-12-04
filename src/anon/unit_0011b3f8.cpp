@@ -64,12 +64,12 @@ struct NM269 {
         return *this;
     }
 } __attribute__((aligned(16)));
-void func_0011b6a8(f32*) asm("func_0011b6a8");
+void fmatrix_set_identity(f32*) asm("fmatrix_set_identity");
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
 void func_0011b408(f32* m, const QV269* a) asm("func_0011b408");
 void func_0011b408(f32* m, const QV269* a) {
-    func_0011b6a8(m);
+    fmatrix_set_identity(m);
     QV269 v;
     v = *a;
     normalize269(&v);
@@ -132,12 +132,12 @@ struct NM269 {
         return *this;
     }
 } __attribute__((aligned(16)));
-void func_0011b6a8(f32*) asm("func_0011b6a8");
+void fmatrix_set_identity(f32*) asm("fmatrix_set_identity");
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
-void func_0011b558(f32* m, const QV269* a) asm("func_0011b558");
-void func_0011b558(f32* m, const QV269* a) {
-    func_0011b6a8(m);
+void fmatrix_from_axis_angle(f32* m, const QV269* a) asm("fmatrix_from_axis_angle");
+void fmatrix_from_axis_angle(f32* m, const QV269* a) {
+    fmatrix_set_identity(m);
     QV269 v;
     v = *a;
     normalize269(&v);
@@ -162,7 +162,7 @@ void func_0011b558(f32* m, const QV269* a) {
 // ---- 0011b6a8 from src/anon/batch_w15.cpp
 namespace n0011b6a8 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
-void func_0011b6a8_impl(void* dst) asm("_Z13func_0011b6a8Pv");
+void func_0011b6a8_impl(void* dst) asm("_Z20fmatrix_set_identityPv");
 extern Q16 D_003478f0[4] asm("D_003478f0");
 void func_0011b6a8_impl(void* dst) {
     asm volatile(".set noreorder\n\t"
@@ -175,13 +175,13 @@ void func_0011b6a8_impl(void* dst) {
 
 // ---- 0011b6d8 from src/kn/fmatrix.cpp (rotateX/Y/Z)
 namespace kn {
-extern "C" f32 func_0011c050(...);  // float_bucket_index
+extern "C" f32 angle_wrap_pi(...);  // float_bucket_index
 extern "C" u32 sceVu0RotMatrixX(...);
 
 u32 FMatrix::rotateX(f32 a1) {
     u32 s0 = (u32)this;
     if (a1 == 0.0f) return s0;
-    f32 f0 = func_0011c050();  // float_bucket_index
+    f32 f0 = angle_wrap_pi();  // float_bucket_index
     ((u32 (*)(f32, u32, u32))sceVu0RotMatrixX)(f0, s0, s0);
     return s0;
 }
@@ -192,7 +192,7 @@ extern "C" u32 sceVu0RotMatrixZ(...);
 u32 FMatrix::rotateY(f32 a1) {
     u32 s0 = (u32)this;
     if (a1 == 0.0f) return s0;
-    f32 f0 = func_0011c050();  // float_bucket_index
+    f32 f0 = angle_wrap_pi();  // float_bucket_index
     ((u32 (*)(f32, u32, u32))sceVu0RotMatrixY)(f0, s0, s0);
     return s0;
 }
@@ -200,7 +200,7 @@ u32 FMatrix::rotateY(f32 a1) {
 u32 FMatrix::rotateZ(f32 a1) {
     u32 s0 = (u32)this;
     if (a1 == 0.0f) return s0;
-    f32 f0 = func_0011c050();  // float_bucket_index
+    f32 f0 = angle_wrap_pi();  // float_bucket_index
     ((u32 (*)(f32, u32, u32))sceVu0RotMatrixZ)(f0, s0, s0);
     return s0;
 }
@@ -218,19 +218,19 @@ u32 func_0011b7b0(u32 a0, f32* a1) {
 
     f32 v = a1[0];
     if (v != zero) {
-        v = func_0011c050(v);                       
+        v = angle_wrap_pi(v);                       
         ((u32(*)(u32, u32, f32))sceVu0RotMatrixX)(a0, a0, v);
     }
 
     v = a1[1];
     if (v != zero) {
-        v = func_0011c050(v);                       
+        v = angle_wrap_pi(v);                       
         ((u32(*)(u32, u32, f32))sceVu0RotMatrixY)(a0, a0, v);
     }
 
     v = a1[2];
     if (v != zero) {
-        v = func_0011c050(v);                       
+        v = angle_wrap_pi(v);                       
         ((u32(*)(u32, u32, f32))sceVu0RotMatrixZ)(a0, a0, v);
     }
 
@@ -240,12 +240,12 @@ u32 func_0011b7b0(u32 a0, f32* a1) {
 
 // ---- 0011b868 from src/anon/auto80_199_queue.cpp
 namespace n0011b868 {
-u32 func_0011b868(u32 a0, f32* a1) asm("_Z13func_0011b868jPf");
-u32 func_0011b868(u32 a0, f32* a1) {
+u32 fmatrix_rotate_xyz_wrapped(u32 a0, f32* a1) asm("_Z26fmatrix_rotate_xyz_wrappedjPf");
+u32 fmatrix_rotate_xyz_wrapped(u32 a0, f32* a1) {
     f32 v[3];
-    v[0] = func_0011c050(a1[0]);                       
-    v[1] = func_0011c050(a1[1]);                       
-    v[2] = func_0011c050(a1[2]);                       
+    v[0] = angle_wrap_pi(a1[0]);                       
+    v[1] = angle_wrap_pi(a1[1]);                       
+    v[2] = angle_wrap_pi(a1[2]);                       
     sceVu0RotMatrix(a0, a0, v);
     return a0;
 }
@@ -286,9 +286,9 @@ static inline void MulM299(M299* d, const M299* a, const M299* b) {
 }
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
-void func_0011b6a8(void*) asm("_Z13func_0011b6a8Pv");
-M299* func_0011b8d0(M299* m, const V299& axis, f32 ang) asm("func_0011b8d0");
-M299* func_0011b8d0(M299* m, const V299& axis, f32 ang) {
+void fmatrix_set_identity(void*) asm("_Z20fmatrix_set_identityPv");
+M299* fmatrix_rotate_axis_angle(M299* m, const V299& axis, f32 ang) asm("fmatrix_rotate_axis_angle");
+M299* fmatrix_rotate_axis_angle(M299* m, const V299& axis, f32 ang) {
     V299 v;
     v = axis;
     v.Normalize();
@@ -296,7 +296,7 @@ M299* func_0011b8d0(M299* m, const V299& axis, f32 ang) {
     f32 s = sinf(ang);
     f32 c = cosf(ang);
     M299 r;
-    func_0011b6a8(&r);
+    fmatrix_set_identity(&r);
     f32 t = 1.0f - c;
     r.m[0][0] = x * x * t + c;
     r.m[0][1] = x * y * t + z * s;
@@ -318,7 +318,7 @@ M299* func_0011b8d0(M299* m, const V299& axis, f32 ang) {
 namespace n0011bac8 {
 struct W1649Vec { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct W1649Mtx { W1649Vec r[4]; };
-f32 func_0011c050(f32) asm("func_0011c050");
+f32 angle_wrap_pi(f32) asm("angle_wrap_pi");
 f32 W1649_asinf(f32) asm("func_002f8ab8");
 f32 W1649_atan2(f32, f32) asm("f_atan2f");
 static inline f32 W1649Dot(const W1649Vec* a, const W1649Vec* b)
@@ -327,8 +327,8 @@ static inline f32 W1649Dot(const W1649Vec* a, const W1649Vec* b)
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvmul.xyz $vf1, $vf1, $vf2\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tqmfc2 $8, $vf1\n\tmtc1 $8, %0" : "=f"(r) : "r"(a), "r"(b) : "$8");
     return r;
 }
-void func_0011bac8(W1649Mtx* m, W1649Vec* prev) asm("func_0011bac8");
-void func_0011bac8(W1649Mtx* m, W1649Vec* prev)
+void fmatrix_to_euler_nearest(W1649Mtx* m, W1649Vec* prev) asm("fmatrix_to_euler_nearest");
+void fmatrix_to_euler_nearest(W1649Mtx* m, W1649Vec* prev)
 {
     W1649Vec d0, d1, a;
     f32 s = m->r[0].z;
@@ -350,15 +350,15 @@ void func_0011bac8(W1649Mtx* m, W1649Vec* prev)
         if (s >= 0.0f) a.z = a.x; else a.z = -a.x;
     }
     W1649Vec* p1 = &d1;
-    d0.x = func_0011c050(a.x - prev->x);
-    d0.y = func_0011c050(a.y - prev->y);
-    d0.z = func_0011c050(a.z - prev->z);
+    d0.x = angle_wrap_pi(a.x - prev->x);
+    d0.y = angle_wrap_pi(a.y - prev->y);
+    d0.z = angle_wrap_pi(a.z - prev->z);
     a.x += 3.14159274f;
     a.z += 3.14159274f;
     a.y = 3.14159274f - a.y;
-    d1.x = func_0011c050(a.x - prev->x);
-    d1.y = func_0011c050(a.y - prev->y);
-    d1.z = func_0011c050(a.z - prev->z);
+    d1.x = angle_wrap_pi(a.x - prev->x);
+    d1.y = angle_wrap_pi(a.y - prev->y);
+    d1.z = angle_wrap_pi(a.z - prev->z);
     if (W1649Dot(&d0, &d0) <= W1649Dot(p1, p1)) {
         prev->x = d0.x + prev->x; prev->y = d0.y + prev->y; prev->z = d0.z + prev->z;
     } else {
@@ -369,8 +369,8 @@ void func_0011bac8(W1649Mtx* m, W1649Vec* prev)
 
 // ---- 0011bd70 from src/anon/batch_w24.cpp
 namespace n0011bd70 {
-f32 func_0011bd70(f32* m) asm("func_0011bd70");
-f32 func_0011bd70(f32* m) {             
+f32 kn__FMatrix__determinant33(f32* m) asm("kn__FMatrix__determinant33");
+f32 kn__FMatrix__determinant33(f32* m) {             
     f32 a = m[4] * m[8] - m[5] * m[7];
     f32 b = m[3] * m[8] - m[5] * m[6];
     f32 c = m[3] * m[7] - m[4] * m[6];
@@ -380,8 +380,8 @@ f32 func_0011bd70(f32* m) {
 
 // ---- 0011bdc0 from src/anon/auto80_199_queue.cpp
 namespace n0011bdc0 {
-f32 func_0011bdc0(f32* a0, u32 a1, u32 a2) asm("_Z13func_0011bdc0Pfjj");
-f32 func_0011bdc0(f32* a0, u32 a1, u32 a2) {
+f32 kn__FMatrix__cofactor(f32* a0, u32 a1, u32 a2) asm("_Z21kn__FMatrix__cofactorPfjj");
+f32 kn__FMatrix__cofactor(f32* a0, u32 a1, u32 a2) {
     f32 m[9];
     s32 t3 = 0;
     s32 t2 = 0;
@@ -406,9 +406,9 @@ f32 func_0011bdc0(f32* a0, u32 a1, u32 a2) {
     }
 
     if (((a1 + a2) & 1) != 0) {
-        return -func_0011bd70(m);
+        return -kn__FMatrix__determinant33(m);
     }
-    return func_0011bd70(m);
+    return kn__FMatrix__determinant33(m);
 }
 }  // namespace n0011bdc0
 
@@ -455,13 +455,13 @@ struct NM269 {
         return *this;
     }
 } __attribute__((aligned(16)));
-f32 func_0011bdc0(M269*, s32, s32) asm("func_0011bdc0");
-f32 func_0011be50(M269* m) asm("func_0011be50");
-f32 func_0011be50(M269* m) {
+f32 kn__FMatrix__cofactor(M269*, s32, s32) asm("kn__FMatrix__cofactor");
+f32 kn__FMatrix__inverse44(M269* m) asm("kn__FMatrix__inverse44");
+f32 kn__FMatrix__inverse44(M269* m) {
     M269 t;
     s32 i, j;
     for (i = 0; i < 4; i++) {
-        f32* p = t.r[i].v; for (j = 0; j < 4; j++) { *p++ = func_0011bdc0(m, j, i);
+        f32* p = t.r[i].v; for (j = 0; j < 4; j++) { *p++ = kn__FMatrix__cofactor(m, j, i);
         }
     }
     f32 det = 0.0f;
@@ -519,8 +519,8 @@ void wtarget_0011bfa0(s32 init, s32 prio, u32, u32)
 
 // ---- 0011c050 from src/anon/batch_w226.cpp
 namespace n0011c050 {
-float func_0011c050(float x) asm("func_0011c050");
-float func_0011c050(float x) {                       
+float angle_wrap_pi(float x) asm("angle_wrap_pi");
+float angle_wrap_pi(float x) {                       
     if (x > 0.0f) {
         if (x > 3.14159274f) { while (x > 3.14159274f) x -= 6.2831855f; }
     } else if (x < -3.14159274f) { while (x < -3.14159274f) x += 6.2831855f; }

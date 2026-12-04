@@ -61,12 +61,12 @@ struct Out11de88 { R11de88 v[4]; };
 struct Mat11de88 { M11de88 m; R11de88 e[2]; };
 void cam11de88_dtor(void*) asm("_Z13func_00134d58Pv");
 extern "C" {
-void func_0011dd08(V11de88*, void*);
+void kn__mergeBoundingBox(V11de88*, void*);
 void func_00134d10(void*);
 void func_00134d60(void*, V11de88*);
 void gm__CONVERT__CreateModel(void*, V11de88*, Out11de88*, Mat11de88*, void*);
 void* func_00135640(void);
-void func_0011be50(M11de88*);
+void kn__FMatrix__inverse44(M11de88*);
 void func_0010abf0(Self11de88*, M11de88*, Desc11de88*, void*, Mat11de88*, Out11de88*, void*, void*);
 }
 struct Cam11de88 {
@@ -76,5 +76,5 @@ struct Cam11de88 {
     ~Cam11de88() { cam11de88_dtor(this); }
 };
 extern "C" {
-void func_0011de88(Self11de88* s, Desc11de88* d, void* a2, void* a3, void* e);  // 0x0011de88: definition moved into src/anon/unit_0011c128.cpp
+void kn__ModelObj__drawShadow(Self11de88* s, Desc11de88* d, void* a2, void* a3, void* e);  // 0x0011de88: definition moved into src/anon/unit_0011c128.cpp
 }

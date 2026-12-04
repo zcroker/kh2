@@ -512,9 +512,9 @@ void trap_lockon_hide(BD_VALUE* bd) { dk_LockOn_show(bd); }
 
 // 002e8168 (was an unwritten gap)
 namespace g002e8168 {
-void func_0013e8a8() asm("func_0013e8a8");
+void dk__LockOn__hide() asm("dk__LockOn__hide");
 void gap_002e8168(u32* v) asm("gap_002e8168");
-void gap_002e8168(u32* v) { func_0013e8a8(); }
+void gap_002e8168(u32* v) { dk__LockOn__hide(); }
 extern u32 D_0034f240 asm("D_0034f240");
 void gap_002e8180(u32* v) asm("gap_002e8180");
 void gap_002e8180(u32* v) { D_0034f240 |= 0x800; }
@@ -614,11 +614,11 @@ u32 func_002e82b8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002e82d8 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002e82d8 {
-u32 func_00194668(u32, u32, u32, u32) asm("_Z13func_00194668jjjj");
+u32 YS__OBJ__detach_camera(u32, u32, u32, u32) asm("_Z22YS__OBJ__detach_camerajjjj");
 /*TARGET 002e82d8*/
 u32 func_002e82d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e82d8jjjj");
 u32 func_002e82d8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00194668(((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 0u)))) + 4u))), a1, a2, a3);
+    return YS__OBJ__detach_camera(((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 0u)))) + 4u))), a1, a2, a3);
 }
 }  // namespace n002e82d8
 
@@ -742,9 +742,9 @@ struct QV {
         return *this;
     }
 } __attribute__((aligned(16)));
-void func_00188250(u32, u32) asm("func_00188250");
+void YS__ACT__child_push(u32, u32) asm("YS__ACT__child_push");
 void gap_002e84e0(u32* v) asm("gap_002e84e0");
-void gap_002e84e0(u32* v) { func_00188250(*(u32*)(v[0] + 4) + 768, v[1]); }
+void gap_002e84e0(u32* v) { YS__ACT__child_push(*(u32*)(v[0] + 4) + 768, v[1]); }
 u32 YS__BGHIT__check_line(u32, QV*, QV*, u32) asm("YS__BGHIT__check_line");
 void gap_002e8508(u32* v) asm("gap_002e8508");
 void gap_002e8508(u32* v) {
@@ -899,7 +899,7 @@ struct NoTail { ~NoTail() {} };
 
 u32 func_00190140(u8*) asm("func_00190140");
 u32 func_00176fb0(u8*, u32) asm("func_00176fb0");
-void func_00177008(u8*, u32, u8*) asm("func_00177008");
+void YS__PARTY__partyattack(u8*, u32, u8*) asm("YS__PARTY__partyattack");
 /*TARGET 002e8770*/
 void func_002e8770(u8** a) asm("func_002e8770");
 void func_002e8770(u8** a) {
@@ -908,7 +908,7 @@ void func_002e8770(u8** a) {
     if (*(u32*)(o + 1416) & 0x80) {
         u8* q = *(u8**)(o + 2880) + 4;
         func_00190140(q);
-        func_00177008(o, func_00176fb0(o, (u32)a[1]), q);
+        YS__PARTY__partyattack(o, func_00176fb0(o, (u32)a[1]), q);
     }
 }
 }  // namespace n002e8770
@@ -962,8 +962,8 @@ static inline f32 Normalize2e87e0(V2e87e0* v)
 struct M2e87e0 { V2e87e0 r[4]; V2e87e0 t; };
 struct A2e87e0 { V2e87e0* dir; V2e87e0* up; };
 extern V2e87e0 D_01e2bf80 asm("D_01e2bf80");
-void func_0011b6a8_2e87e0(M2e87e0*) asm("func_0011b6a8");
-void func_0011bac8(M2e87e0*, V2e87e0*) asm("func_0011bac8");
+void func_0011b6a8_2e87e0(M2e87e0*) asm("fmatrix_set_identity");
+void fmatrix_to_euler_nearest(M2e87e0*, V2e87e0*) asm("fmatrix_to_euler_nearest");
 /*TARGET 002e87e0*/
 void func_002e87e0(A2e87e0* a) asm("func_002e87e0");
 void func_002e87e0(A2e87e0* a)
@@ -993,7 +993,7 @@ void func_002e87e0(A2e87e0* a)
     Normalize2e87e0(&r1);
     r1.w = 0.0f;
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(&D_01e2bf80) : "memory");
-    func_0011bac8(&m, &D_01e2bf80);
+    fmatrix_to_euler_nearest(&m, &D_01e2bf80);
     a->dir = &D_01e2bf80;
 }
 }  // namespace n002e87e0

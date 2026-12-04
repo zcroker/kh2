@@ -37,12 +37,12 @@ struct Obj
   u32 f1 : 1;
 };
 void func_00138c10(Sub *, s32) asm("_ZN2dk6Sprite6setNumEi");
-void func_001508a0(Obj *, s32);
+void dk__INFORMATION_WINDOW__init(Obj *, s32);
 inline static void setm(Sub *p, s32 x)
 {
   p->m198 = x;
 }
 
-void func_00150940(Obj *o, s32 x);  // 0x00150940: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__INFORMATION_WINDOW__setMessage(Obj *o, s32 x);  // 0x00150940: definition moved into src/anon/unit_0014ecb8.cpp
 
 }

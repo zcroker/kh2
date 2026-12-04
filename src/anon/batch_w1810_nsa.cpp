@@ -2,7 +2,7 @@
 
 /* Built with -fno-strict-aliasing (the _nsa rule in the Makefile). */
 
-void func_0017f488(int, int, float, float);
+void YS__MOTION__start_2(int, int, float, float);
 
 struct W1810Vec {
     f32 x, y, z, w;

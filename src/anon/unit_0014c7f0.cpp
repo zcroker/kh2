@@ -90,10 +90,10 @@ extern u32 D_0032b91c asm("D_0032b91c");
 /*TARGET 0014c908*/
 // 0x0011ee18: definition moved into src/anon/unit_0011c128.cpp
 
-u32 func_0014c908() asm("_Z13func_0014c908v");
+u32 dk__Timer__init() asm("_Z15dk__Timer__initv");
 // 0x0011ee18: definition moved into src/anon/unit_0011c128.cpp
 
-u32 func_0014c908() {
+u32 dk__Timer__init() {
     func_0014c8e0();
     u32 a0 = D_0032b91c;
     return func_00102788(a0, 0, 1, (u32)&D_0014c7f0);
@@ -135,10 +135,10 @@ extern u32 D_00349e00 asm("D_00349e00");
 /*TARGET 0014c970*/
 // 0x00146e88: definition moved into src/anon/unit_00145600.cpp
 
-void func_0014c970(u32 a0) asm("_Z13func_0014c970j");
+void dk__Timer__setCountUp(u32 a0) asm("_Z21dk__Timer__setCountUpj");
 // 0x00146e88: definition moved into src/anon/unit_00145600.cpp
 
-void func_0014c970(u32 a0) {
+void dk__Timer__setCountUp(u32 a0) {
     a0 = a0 * 60;
     *(u8*)&D_00349e00 = 0;
     D_00349df4 = a0;
@@ -216,10 +216,10 @@ extern u32 D_00349dfc asm("D_00349dfc");
 /*TARGET 0014ca20*/
 // 0x00143448: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_0014ca20(void) asm("func_0014ca20");
+u32 dk__Timer__end(void) asm("dk__Timer__end");
 // 0x00143448: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_0014ca20(void) {
+u32 dk__Timer__end(void) {
     u32 r = D_00349df8;
     D_00349dfc = 0;
     return r;
@@ -388,9 +388,9 @@ extern s32 D_0032b984 asm("D_0032b984");
 extern u8 D_0032bae0 asm("D_0032bae0");
 /*TARGET 0014ccb8*/
 // Saturating counters (limit 0xCDFE5C3) kept in locals.
-void func_0014ccb8(void) asm("func_0014ccb8");
+void dk__Clock__iupdatePlayTime(void) asm("dk__Clock__iupdatePlayTime");
 // Saturating counters (limit 0xCDFE5C3) kept in locals.
-void func_0014ccb8(void)
+void dk__Clock__iupdatePlayTime(void)
 {
     W1804CntP* q = func_001058e8();
     volatile u32 a = q->s.a;
@@ -412,19 +412,19 @@ void func_0014ccb8(void)
 
 // 0014cd98 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014cd98 {
-u32 func_0014ce50(f32) asm("_Z13func_0014ce50f");
+u32 dk__Vsync__setGameSpeed_2(f32) asm("_Z25dk__Vsync__setGameSpeed_2f");
 // 0x0013f1e8: definition moved into src/anon/unit_0013ef70.cpp
 
 extern "C" u32 func_001024a8(...) asm("func_001024a8");
 extern u8 D_004574b8 asm("D_004574b8");
 u32 func_0014f0b0(...) asm("func_0014f0b0");
 /*TARGET 0014cd98*/
-u32 func_0014cd98(u32 a0) asm("_Z13func_0014cd98j");
-u32 func_0014cd98(u32 a0) {
+u32 dk__Vsync__gameSpeedTask(u32 a0) asm("_Z24dk__Vsync__gameSpeedTaskj");
+u32 dk__Vsync__gameSpeedTask(u32 a0) {
     if (func_0014f0b0(&D_004574b8) == 0u) {
         func_001024a8(a0);
     }
-    return func_0014ce50(*(f32*)&D_004574b8);
+    return dk__Vsync__setGameSpeed_2(*(f32*)&D_004574b8);
 }
 }  // namespace n0014cd98
 
@@ -437,13 +437,13 @@ extern u32 D_0032b91c asm("D_0032b91c");
 void func_0014f030(void*, f32, f32, f32) asm("func_0014f030");
 // obj_set_lerp_params
 void func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
-void func_0014cd98(void) asm("func_0014cd98");
+void dk__Vsync__gameSpeedTask(void) asm("dk__Vsync__gameSpeedTask");
 void Vsync_setGameSpeed(f32, f32, f32) asm("_ZN2dk5Vsync12setGameSpeedEfff");
 /*TARGET 0014cde0*/
 void Vsync_setGameSpeed(f32 a, f32 b, f32 c) asm("_ZN2dk5Vsync12setGameSpeedEfff");
 void Vsync_setGameSpeed(f32 a, f32 b, f32 c) {
     func_0014f030(&D_004574b8, a, b, c);  // obj_set_lerp_params
-    func_00102788(D_0032b91c, 0, 800000, func_0014cd98);
+    func_00102788(D_0032b91c, 0, 800000, dk__Vsync__gameSpeedTask);
 }
 }  // namespace n0014cde0
 
@@ -486,12 +486,12 @@ extern u32 D_00349e0c asm("D_00349e0c");
 
 // 0014b248: moved to src/anon/unit_0014b150.cpp
 
-void func_0014ce50(f32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014ce50fjjj");
+void dk__Vsync__setGameSpeed_2(f32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25dk__Vsync__setGameSpeed_2fjjj");
 // 0x0014acd8: definition moved into src/harata/libdk/fade.cpp
 
 // 0014b248: moved to src/anon/unit_0014b150.cpp
 
-void func_0014ce50(f32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__Vsync__setGameSpeed_2(f32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -511,8 +511,8 @@ void dk__Vsync__initGameSpeed(void) { D_00349e0c = 1.0f; }
 namespace n0014ce78 {
 extern u32 D_00349e10 asm("D_00349e10");
 /*TARGET 0014ce78*/
-f32 func_0014ce78(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014ce78jjjj");
-f32 func_0014ce78(u32 a0, u32 a1, u32 a2, u32 a3) {
+f32 dk__Vsync__getFuncFrameTime(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27dk__Vsync__getFuncFrameTimejjjj");
+f32 dk__Vsync__getFuncFrameTime(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -548,16 +548,16 @@ void wtarget_0014ce88(void)
 // 0014cf18 (was src/anon/batch_w1762_g.cpp)
 namespace n0014cf18 {
 // C++ linkage: the build binds these to their absolute addresses.
-void func_0014ccb8(void) asm("_Z13func_0014ccb8v");
+void dk__Clock__iupdatePlayTime(void) asm("_Z26dk__Clock__iupdatePlayTimev");
 void func_003058d0(s32) asm("_Z13func_003058d0i");
 void func_0014ca48(void) asm("func_0014ca48");
 void func_0014d4e8(void) asm("func_0014d4e8");
 extern volatile s32 D_00349e04 asm("D_00349e04");
 extern volatile s32 D_00349e08 asm("D_00349e08");
 /*TARGET 0014cf18*/
-s32 func_0014cf18(void) asm("func_0014cf18");
-s32 func_0014cf18(void) {
-    func_0014ccb8();
+s32 dk__Vsync__vSyncCallback(void) asm("dk__Vsync__vSyncCallback");
+s32 dk__Vsync__vSyncCallback(void) {
+    dk__Clock__iupdatePlayTime();
     func_0014ca48();
     D_00349e04++;
     D_00349e08++;
@@ -585,8 +585,8 @@ void func_0014d060(void) asm("func_0014d060");
 u32 func_0014e088(void) asm("func_0014e088");
 void func_0014e5f0(u32) asm("func_0014e5f0");
 /*TARGET 0014cf88*/
-void func_0014cf88(void) asm("func_0014cf88");
-void func_0014cf88(void) {
+void dk__Vsync__vsync_task(void) asm("dk__Vsync__vsync_task");
+void dk__Vsync__vsync_task(void) {
     func_0014cf80();
     func_001b7f88();
     func_002ef7c8();
@@ -622,21 +622,21 @@ void func_0014cfc8(void) {
 namespace n0014d008 {
 void u_tail0_0014d008(void) asm("_Z16u_tail0_0014d008v");
 void func_0014cfc8(void) asm("func_0014cfc8");
-void func_0014c908(void) asm("func_0014c908");
+void dk__Timer__init(void) asm("dk__Timer__init");
 void sceGsSyncVCallback(void*) asm("sceGsSyncVCallback");
 void func_0014d308(void) asm("func_0014d308");
-void func_0014cf18(void) asm("func_0014cf18");
-void func_0014cf88(void) asm("func_0014cf88");
+void dk__Vsync__vSyncCallback(void) asm("dk__Vsync__vSyncCallback");
+void dk__Vsync__vsync_task(void) asm("dk__Vsync__vsync_task");
 void func_00102788(u32, u32, u32, void*) asm("func_00102788");
 extern u32 D_0032b91c asm("D_0032b91c");
 /*TARGET 0014d008*/
 void u_tail0_0014d008(void) asm("_Z16u_tail0_0014d008v");
 void u_tail0_0014d008(void) {
     func_0014cfc8();
-    func_0014c908();
-    sceGsSyncVCallback((void*)func_0014cf18);
+    dk__Timer__init();
+    sceGsSyncVCallback((void*)dk__Vsync__vSyncCallback);
     func_0014d308();
-    func_00102788(D_0032b91c, 0, 0xc3500, (void*)func_0014cf88);
+    func_00102788(D_0032b91c, 0, 0xc3500, (void*)dk__Vsync__vsync_task);
 }
 }  // namespace n0014d008
 

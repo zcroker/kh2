@@ -18,7 +18,7 @@ extern u32 SR_00350440 asm("D_00350440");
 
 // 00199688 (from src/anon/batch_w51.cpp)
 namespace n00199688 {
-u8* func_00168b38(void*, u32, s32) asm("func_00168b38");
+u8* bar_find_nth(void*, u32, s32) asm("bar_find_nth");
 u32 YS__DATABUFF__ReadBar(u32) asm("YS__DATABUFF__ReadBar");
 extern u32 D_0035043c asm("D_0035043c");
 extern u32 D_01c62148[19] asm("D_01c62148");
@@ -27,7 +27,7 @@ void func_00199688(void) asm("func_00199688");
 void func_00199688(void) {
     u32 o = YS__DATABUFF__ReadBar(D_0035043c);
     for (s32 i = 0; i < 19; i++) {
-        u8* r = func_00168b38((void*)o, 2, i);
+        u8* r = bar_find_nth((void*)o, 2, i);
         bool ok = hasValue8(r);
         u32 v = 0;
         if (ok) v = *(u32*)(r + 8);
@@ -97,7 +97,7 @@ namespace n00199890 {
 f32 func_0017ce10(f32) asm("func_0017ce10");
 u8* func_0016f000(u32, u32, f32) asm("func_0016f000");
 s32 func_001997c0(u8*) asm("func_001997c0");
-void func_001956d0(u8*, u16) asm("func_001956d0");
+void YS__HISTORY__set(u8*, u16) asm("YS__HISTORY__set");
 extern u8 D_0034f250[] asm("D_0034f250");
 typedef void (*Fn56)(u8*, u32, u8*);
 u8* func_00199890(u8* p, u32 a, u32 b) asm("func_00199890");
@@ -107,7 +107,7 @@ u8* func_00199890(u8* p, u32 a, u32 b)
     u8* o = func_0016f000(*(u32*)p, b, r);
     if (o) {
         (*(Fn56*)(*(u8**)o + 56))(o, a, p);
-        if (func_001997c0(p)) func_001956d0(D_0034f250, *(u16*)(p + 30));
+        if (func_001997c0(p)) YS__HISTORY__set(D_0034f250, *(u16*)(p + 30));
     }
     return o;
 }
@@ -410,7 +410,7 @@ static inline Sub15* Next15(Obj15* o, Sub15* p) {
 }
 extern f32 D_00349e10 asm("D_00349e10");
 void func_0019b180(Obj15*, u32) asm("func_0019b180");
-s32 func_00191a50(Obj15*, u32) asm("func_00191a50");
+s32 YS__STATUS__IsDisableZone(Obj15*, u32) asm("YS__STATUS__IsDisableZone");
 s32 func_0019a1a0(Obj15*, Sub15*) asm("func_0019a1a0");
 void func_0019a048(Obj15* o, u32 arg) asm("func_0019a048");
 void func_0019a048(Obj15* o, u32 arg) {
@@ -422,7 +422,7 @@ void func_0019a048(Obj15* o, u32 arg) {
         func_0019b180(o, arg);
         return;
     }
-    if (func_00191a50(o, arg)) return;
+    if (YS__STATUS__IsDisableZone(o, arg)) return;
     if (o->timer > 0.0f) o->timer -= D_00349e10;
     p = 0;
     while ((p = Next15(o, p)) != 0) {
@@ -664,7 +664,7 @@ struct W1965cEnt { s32 a; f32 x, y, z; u8 pad[12]; u8 type; u8 mode; u16 id; u8 
 struct W1965cTbl { u8 pad[4]; u16 count; u8 pad2[38]; W1965cEnt ent[1]; };
 struct W1965cObj { u8 pad[8]; W1965cTbl* tbl; u8 pad2[8]; f32 timer; u8 pad3[8]; u8 level; };
 extern u8 D_0034f250[] asm("D_0034f250");
-s32 func_0016b7a0(u16) asm("func_0016b7a0");
+s32 YS__OBJ__SearchBySerial(u16) asm("YS__OBJ__SearchBySerial");
 s32 func_00195700(u8*, u16) asm("func_00195700");
 s32 func_00199890(W1965cEnt*, W1965cObj*, W1965cV*) asm("func_00199890");
 s32 func_00199938(W1965cEnt*, W1965cObj*) asm("func_00199938");
@@ -684,7 +684,7 @@ void func_0019a808(W1965cObj* o)
                 u16 id = s->id;
                 if (type == 2) {
                     s32 r;
-                    if (func_0016b7a0(id)) continue;
+                    if (YS__OBJ__SearchBySerial(id)) continue;
                     if (func_00195700(D_0034f250, id)) continue;
                     if (o->level < o->tbl->ent[i].lvl) continue;
                     W1965cV v;
@@ -831,14 +831,14 @@ u32 func_0019abe8(void) {
 // 0019ac30 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0019ac30 {
 u32 func_00195700(...) asm("func_00195700");
-u32 func_0016b7a0(...) asm("func_0016b7a0");
+u32 YS__OBJ__SearchBySerial(...) asm("YS__OBJ__SearchBySerial");
 extern u8 D_0034f250 asm("D_0034f250");
 u32 func_0019ac30(u32 a0, u32 a1) asm("func_0019ac30");
 u32 func_0019ac30(u32 a0, u32 a1) {
     u32 s0 = a1;
     u32 s1 = 0u;
     if (func_00195700((u32)&D_0034f250) != 0u) {
-        u32 v0 = func_0016b7a0(s0);
+        u32 v0 = YS__OBJ__SearchBySerial(s0);
         s1 = (u32)(v0 < 1u);
     }
     return s1;
@@ -1008,14 +1008,14 @@ struct QWord {
 } __attribute__((aligned(16)));
 s32 func_0016bff0(void*) asm("func_0016bff0");
 struct VTest { virtual void f0(); virtual void f4(); virtual s32 test(QWord*); u8 pad[92]; VTest* next; };
-u8* func_00186078(u8*) asm("func_00186078");
+u8* YS__BTLOBJ__Each(u8*) asm("YS__BTLOBJ__Each");
 QWord* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void func_001991a8(s32, u32) asm("func_001991a8");
 void func_0019b180(u8* p) asm("func_0019b180");
 void func_0019b180(u8* p) {
     QWord v;
     u8* it = 0;
-    while ((it = func_00186078(it))) {
+    while ((it = YS__BTLOBJ__Each(it))) {
         v = *YS__OBJ__get_pos(it);
         VTest* o = 0;
         while ((o = !o ? *(VTest**)(p + 12) : o->next)) {
@@ -1185,14 +1185,14 @@ static inline W78Vec operator-(const W78Vec& a, const W78Vec& b) { W78Vec r; vsu
 struct W78Sub { u8 pad[24]; u8 kind; u8 p25; u16 id; u8 pad2[12]; };
 struct W78Ent64 { u32 x0; W78Sub s; u8 pad[20]; };
 struct W78List { u8 pad[4]; u16 n; u8 pad2[38]; W78Ent64 e[1]; };
-s32 func_0016b7a0(u16) asm("func_0016b7a0");
+s32 YS__OBJ__SearchBySerial(u16) asm("YS__OBJ__SearchBySerial");
 u8* func_00199938(W78Ent64*, void*) asm("func_00199938");
 void func_001ad990(u8*, f32, f32, f32) asm("func_001ad990");
 void func_0019b500(u8* o) asm("func_0019b500");
 void func_0019b500(u8* o) {
     for (s32 i = 0; i < (*(W78List**)(o + 8))->n; i++) {
         W78Sub* s = (W78Sub*)((u8*)(i * 64) + (u32)*(W78List**)(o + 8) + 48);
-        if (s->kind == 2 && !func_0016b7a0(s->id)) {
+        if (s->kind == 2 && !YS__OBJ__SearchBySerial(s->id)) {
             u8* r = func_00199938(&(*(W78List**)(o + 8))->e[i], o);
             if (!(*(u32*)(r + 2040) & 0x10)) func_001ad990(r + 2092, 0.0f, 1.0f, 10.0f);
         }
@@ -1264,7 +1264,7 @@ struct W1647Group { u8 pad0[8]; W1647UnitHdr* hdr; };
 struct W1647Obj;
 struct W1647ObjVt { void* f[8]; void (*kill)(W1647Obj*); };
 struct W1647Obj { W1647ObjVt* vt; };
-W1647Obj* func_0016b7a0(u16) asm("func_0016b7a0");
+W1647Obj* YS__OBJ__SearchBySerial(u16) asm("YS__OBJ__SearchBySerial");
 W1647V4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void YS__OBJ__get_dir(W1647V4*, void*) asm("YS__OBJ__get_dir");
 s32 func_00195700(void*, u16) asm("func_00195700");
@@ -1281,7 +1281,7 @@ void Ti__ACTION_PO_JUMP__exec_jump(W1647Group* g)
     W1647Unit* u = h->units;
     for (; i < h->count; i++, u++) {
         W1647V4 d;
-        W1647Obj* o = func_0016b7a0(u->id);
+        W1647Obj* o = YS__OBJ__SearchBySerial(u->id);
         if (o != 0) {
             d = *YS__OBJ__get_pos(o) - *YS__OBJ__get_pos(player);
             f32 dist = fabsf((fabsf(d.x) > fabsf(d.z)) ? d.x : d.z);

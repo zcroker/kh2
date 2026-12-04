@@ -100,9 +100,9 @@ extern W1626Tune* D_00352130;
 extern f32 D_0036d5c0;
 
 W1626Ability* W1626_get_ability(W1626VObj*) asm("_ZN2YS5PARTY11get_abilityEv");
-void func_0017a600(W1626VObj*);
+void YS__PLAYER__lockon_magic(W1626VObj*);
 s32 func_0019c090(W1626VObj*);
-void W1626_motion_set(void*, s32, f32, f32) asm("func_0017f488");
+void W1626_motion_set(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void W1626_motion_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 W1626Task* W1626_area_alloc(u32) asm("_ZN4AREA5AllocEj");
 u32 W1626_vm_start(void*, W1626VObj*) asm("_ZN2YS2VM5StartEPvPNS_3OBJE");
@@ -114,7 +114,7 @@ void* func_001050d8(u32);
 void func_00105110(void*);
 void func_001826c8(f32);       // YS::AREADATA::AddCost
 f32 YS__AREADATA__GetCostRest(void);
-void func_0016cab8(void*);
+void YS__VM__dtor(void*);
 void func_0016c7d8(void*);
 void func_001de450(ryj::PAX*);
 void ryj__PAX__ensure(ryj::PAX*);
@@ -131,7 +131,7 @@ Task1a5f50* t1a5f50_CreateTask(s32, s32, void (*)(TASK*)) asm("_ZN5FIELD10Create
 void func_001a5db8(TASK*);
 W261En* func_001a6658(s32 id);
 s32 t1a5f50_Alloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
-Res1a5f50* func_00168b38(s32, s32, s32);
+Res1a5f50* bar_find_nth(s32, s32, s32);
 void t1a5f50_001dddd0(void*, s32) asm("_Z14ryj__PAX__initjjjj");
 u32 func_001a6598(u32);
 u32 func_001a67b0(u32);
@@ -162,7 +162,7 @@ MAGIC::~MAGIC() {
     if (0.0f < cost) func_001826c8(-cost);
     if (vm) {
         void* v = vm;
-        func_0016cab8(v);
+        YS__VM__dtor(v);
         func_0016c7d8(v);
     }
     s_list.Remove(this);
@@ -250,10 +250,10 @@ void func_001a5f50(void)
             pc->cache = c;
             s32* e = pr->res;
             for (s32 k = 0; k < 2; k++) {
-                Res1a5f50* r = func_00168b38(c, 3, k);
+                Res1a5f50* r = bar_find_nth(c, 3, k);
                 e[k] = Has1a5f50(r) ? r->val : 0;
             }
-            t1a5f50_001dddd0(pa, func_00168b38(c, 18, 0)->val);
+            t1a5f50_001dddd0(pa, bar_find_nth(c, 18, 0)->val);
         } else {
             pe->cache = 0;
         }
@@ -294,7 +294,7 @@ W1626Task* func_001a6178(W1626VObj* obj, s32 id, u8 alt)
     if (W1626_get_ability(obj)->flags & 0x80000) {
         switch (d->type) {
         case 0: case 1: case 2: case 4:
-            func_0017a600(obj);
+            YS__PLAYER__lockon_magic(obj);
             break;
         }
     }

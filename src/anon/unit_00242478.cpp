@@ -1833,7 +1833,7 @@ s32 func_00244ee8(u32) asm("func_00244ee8");
 void func_00139858(s32) asm("func_00139858");
 void func_001398d0(s32) asm("func_001398d0");
 u8* func_001d56c8(s32) asm("func_001d56c8");
-u32 func_00192cc0(u8*, void*, u32) asm("func_00192cc0");
+u32 YS__MESSAGE__Sprintf(u8*, void*, u32) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(u32) asm("func_00192b30");
 u32 func_00192048(u16) asm("func_00192048");
 void func_00192c90(u32, u8*) asm("func_00192c90");
@@ -1856,7 +1856,7 @@ void func_00244b38(void) {
     if (*p != 3) {
         func_00192c90(func_00192048(0xcb9b), buf);
     } else {
-        s32 n = func_00192b30(func_00192cc0(buf, D_00371958, *(u32*)(p + 4)));
+        s32 n = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00371958, *(u32*)(p + 4)));
         func_00192c90(func_00192048(0xcb98), buf + n);
     }
 }

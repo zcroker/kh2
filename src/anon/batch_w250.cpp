@@ -15,7 +15,7 @@ struct ObjVt { void* s[7]; void (*f7)(Obj*, void*); };
 struct Obj { ObjVt* vt; };
 struct P { s32 mode; Q* q; u8 pad[0x10]; Obj* obj; u8 pad2[8]; s32 x24; u8 pad3[4]; u32 x2c; };
 Obj* func_0013e610(s32);
-void func_00190388(void*, Q**);  // vec4_from_arg
+void YS__TARGET__get_pos(void*, Q**);  // vec4_from_arg
 void func_0013e520(Obj*, s32);
 void func_0019d228(P*);
 void YS__LOCKON__update_mark(P* p);  // 0x0019d260: definition moved into src/anon/unit_0019ba60.cpp

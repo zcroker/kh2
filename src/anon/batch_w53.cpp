@@ -21,7 +21,7 @@ typedef void (*VFn0)(void);
 struct Blk { Blk* next; s32 n; VFn0 fns[1]; };
 
 extern "C" {
-void wtarget_0011e9a8(u32, u32, u32, u32, f32) asm("_Z16wtarget_0011e9a8jjjj");
+void kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32, f32) asm("_Z36kn__ModelObj__setAnimationSpeedRatiojjjj");
 void func_0014e1f0(s32, s32) asm("_Z13func_0014e1f0ii");
 void ctarget0_00187b90(u8*) asm("_Z17ctarget0_00187b90v");
 
@@ -57,8 +57,8 @@ extern u8* D_00365c48;
 void func_0011e350(u8*, u32);
 void func_0011c438(u8*);
 void* func_0011e7e0(u32, void*, u32, u32, u32);
-void func_00132370(void*, f32);
-u8* func_00124748(u32, u32);  // list_nth_node_rel
+void kn__AnimationWork__setRatio(void*, f32);
+u8* kn__ModelMulti__getModel(u32, u32);  // list_nth_node_rel
 void YI__SEQUENCE__Init(u8*);
 void func_00138c10(u8*, u32);
 void dk__JumpEffect__out(void);
@@ -83,7 +83,7 @@ void kn__MotionPrototype0__calcLimitValue(Q16*, u8*);
 f32 YS__ACTION_JUMP__calc_movement_y(u8*, u8*);
 u32 func_00187ab8(u32);
 void func_0031cc28(u32*);
-void func_00191938(u32);
+void YS__STATUS__Init(u32);
 void func_00191bf0(f32);
 u32 YS__OBJ__is_exist(u8*);
 void func_0016bd60(u8*, u32);
@@ -121,11 +121,11 @@ Slot88* func_00109c30(void);  // 00109c30: moved to src/anon/unit_00109c30.cpp
 // Release the pending entry and every node of the list through the owner's vtable slot 1.
 void func_0011c3b0(u8* p);  // 0x0011c3b0: definition moved into src/anon/unit_0011c128.cpp
 
-void wtarget_0011e9a8(u32 a, u32 b, u32 c, u32 d, f32 x);  // 0x0011e9a8: definition moved into src/anon/unit_0011c128.cpp
+void kn__ModelObj__setAnimationSpeedRatio(u32 a, u32 b, u32 c, u32 d, f32 x);  // 0x0011e9a8: definition moved into src/anon/unit_0011c128.cpp
 
 u32 kn__ModelMulti__draw(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u8 t2, u32 t3);  // 0x00124578: definition moved into src/anon/unit_00123990.cpp
 
-void func_001387f8(u8* p, u32 a1, u32 a2, u32 a3);  // 0x001387f8: definition moved into src/anon/unit_00138480.cpp
+void dk__Sprite__initSqd(u8* p, u32 a1, u32 a2, u32 a3);  // 0x001387f8: definition moved into src/anon/unit_00138480.cpp
 
 void func_0013f050(s32 a);  // 0x0013f050: definition moved into src/anon/unit_0013ef70.cpp
 

@@ -6,7 +6,7 @@
 typedef struct { u64 a:16; u64 b:16; u64 c:16; u64 d:16; } W3841Bf;
 typedef struct { u8 pad[0xd0]; W3841Bf x; u8 p2[8]; W3841Bf y; } W3841Pair;
 
-void func_0014b518(W3841Pair* p, u32 m) {
+void dk__RectBase__setMirror(W3841Pair* p, u32 m) {
     W3841Bf x, y; u16 a;
     switch (m) {
     case 1: x = p->x; y = p->y; a = (u64)x.a; x.a = (u16)(u64)y.a; y.a = a; p->x = x; p->y = y; break;

@@ -37,7 +37,7 @@ void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(u8*) asm("YI__LAYOUT__LAYOUT");
 // obj_ctor_36eae8
 void func_0028d140(u8*) asm("func_0028d140");
-void func_00167f38(s32) asm("func_00167f38");
+void pad_set_button_map(s32) asm("pad_set_button_map");
 void func_002c5f48(void) asm("func_002c5f48");
 
 
@@ -60,7 +60,7 @@ void func_002ca0e0(u8* p) {
     *(u32*)(p + 644) = 0;
     *(u32*)(p + 648) = 0;
     *(u32*)&D_00361e28 = (u32)p;
-    func_00167f38(3);
+    pad_set_button_map(3);
     func_002c5f48();
 }
 }  // namespace n002ca0e0
@@ -80,7 +80,7 @@ void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE")
 void YI__LAYOUT__LAYOUT(void*) asm("YI__LAYOUT__LAYOUT");
 // obj_ctor_36eae8
 void func_0028d140(void*) asm("func_0028d140");
-void func_00167f38(s32) asm("func_00167f38");
+void pad_set_button_map(s32) asm("pad_set_button_map");
 void func_002c5f48(void) asm("func_002c5f48");
 
 extern union { u32* v; u8 c; } D_00361e28 asm("D_00361e28");
@@ -101,7 +101,7 @@ void dk__WM_GLANDING__WM_GLANDING(u32* p) {
     p[161] = 0;
     p[162] = 0;
     D_00361e28.v = p;
-    func_00167f38(3);
+    pad_set_button_map(3);
     func_002c5f48();
 }
 }  // namespace n002ca170
@@ -249,7 +249,7 @@ void func_002ca410(u8* a0) {
         }
     }
 
-    func_00167f38(1);
+    pad_set_button_map(1);
 
     u32 s0 = *(u32*)(s1 + 188);
     if (s0 != 0) {

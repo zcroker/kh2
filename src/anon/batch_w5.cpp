@@ -18,9 +18,9 @@ void kn__modelDestroy(void** obj);  // 0x0011f3b8: definition moved into src/ano
 
 // 00134d78: moved to src/anon/unit_00134668.cpp
 
-void func_0013d750(void);
+void dk__COMMAND_DRAW__resetCommandImageTask(void);
 void func_00102c18(u32, u32, void (*)(void));
-void func_0013d798(void);  // 0x0013d798: definition moved into src/anon/unit_0013a8b8.cpp
+void dk__COMMAND_DRAW__resetCommandImage(void);  // 0x0013d798: definition moved into src/anon/unit_0013a8b8.cpp
 
 void func_0014ace8(void);
 extern u32 D_003493a0;
@@ -28,7 +28,7 @@ void func_0014a988(void*);  // clear_fields_244_260
 void func_0014acf8(void);  // 0x0014acf8: definition moved into src/harata/libdk/fade.cpp
 
 void func_001398d0(u32);
-void func_00139a38(u32);
+void dk__Obj2D__setPauseGroup(u32);
 void func_0015b7a0(void);  // 0x0015b7a0: definition moved into src/anon/unit_0015b100.cpp
 
 // Copy the constant quadword D_004f37f0 to dst; returns dst.
@@ -36,7 +36,7 @@ extern Q16 D_004f37f0;
 // 0015ceb8: moved to src/anon/unit_0015cdb0.cpp
 
 u32* func_00102c80(void);
-void func_00102688(u32, u32, u32);
+void TASK_MANAGER__killTasks(u32, u32, u32);
 void func_001619e8(void);  // 0x001619e8: definition moved into src/anon/unit_001614e8.cpp
 
 u32 YS__DATABUFF__Read(u32);
@@ -56,7 +56,7 @@ void func_00174e10(Q16** pp);  // 0x00174e10: definition moved into src/anon/uni
 
 struct Obj18f { u32 pad; s32 id; };
 void func_001863a8(s32, s32, f32);
-void func_0018f2a8(BD_VALUE* bd);  // 0x0018f2a8: definition moved into src/anon/unit_0018f140.cpp
+void YS__trap_enemy_exec_damage_small(BD_VALUE* bd);  // 0x0018f2a8: definition moved into src/anon/unit_0018f140.cpp
 
 extern u32 D_00350334;
 extern u32 D_01c61b04;
@@ -68,7 +68,7 @@ void YS__trap_mission_warning_gauge(BD_VALUE* bd);  // 0x001a04f8: definition mo
 // Low five bits of table byte i.
 u8 func_001a8bf8(u8* p, s32 i);  // 0x001a8bf8: definition moved into src/anon/unit_001a8618.cpp
 
-void func_0017c660(u8*, u8*);
+void YS__ACTION_JUMP__end(u8*, u8*);
 void func_001c3cd8(u8* a, u8* b);  // 0x001c3cd8: definition moved into src/anon/unit_001c2b58.cpp
 
 void func_001c6460(void);

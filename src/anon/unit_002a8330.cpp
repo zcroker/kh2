@@ -30,7 +30,7 @@ s32 Tz__JmMiniGame__isPlay(u16);
 void func_00192c90(s32, u8*);
 s32 func_00192c40(s32, u8*);
 void dk__Clock__vCountToHMSMS(u32, s32*, s32*, s32*, s32*);
-s32 func_00192cc0(u8*, const void*, ...);
+s32 YS__MESSAGE__Sprintf(u8*, const void*, ...);
 s32 func_00105c30(void);
 s32 func_00192b30(s32);
 s32 func_002ab100(s32);
@@ -88,20 +88,20 @@ void Tz__JmMiniGame__UpdateList(void)
             dk__Clock__vCountToHMSMS(d->v, &v[0], &v[1], &v[2], &v[3]);
             const char* fmt = "%02d'%02d\"%02d";
             s32 x = v[1], y = v[2], z = v[3];
-            func_00192cc0(buf + w, fmt, x, y, z);
+            YS__MESSAGE__Sprintf(buf + w, fmt, x, y, z);
         } else {
             t = 0;
             if (func_00105c30() == 1 || func_00105c30() == 8) t = 1;
             if ((u8)t) {
-                w = func_00192b30(func_00192cc0(buf, "%d", d->v));
+                w = func_00192b30(YS__MESSAGE__Sprintf(buf, "%d", d->v));
                 t = 19328;
                 if (d->kind != 2) t = it->h4;
                 func_00192c90(func_00192048(t), buf + w);
             } else if (d->kind == 2) {
                 w = func_00192c40(func_00192048(19328), buf);
-                func_00192cc0(buf + w, "%d", d->v);
+                YS__MESSAGE__Sprintf(buf + w, "%d", d->v);
             } else {
-                w = func_00192b30(func_00192cc0(buf, "%d", d->v));
+                w = func_00192b30(YS__MESSAGE__Sprintf(buf, "%d", d->v));
                 func_00192c90(func_00192048(it->h4), buf + w);
             }
         }

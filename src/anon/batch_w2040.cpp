@@ -83,8 +83,8 @@ struct W2040Unit { s32 f0; s32 f4; u8 pad[0x184 - 8]; s32 f184; };
 extern "C" {
 void func_00102c80(void);
 void func_00144450(void*);
-W2040Ent* func_00168b38(s32, s32, s32);
-s32 func_0016b740(s32);
+W2040Ent* bar_find_nth(s32, s32, s32);
+s32 YS__OBJ__SearchByEntry(s32);
 void func_0016bd60(s32, s32);
 s32 func_001708f8(char*, s32);
 void func_002ce958(void*, s32, s32, s32);

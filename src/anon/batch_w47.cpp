@@ -33,12 +33,12 @@ void func_00134508(s32 a, s32 b);  // 0x00134508: definition moved into src/anon
 // Transforms v by the 4x4 matrix m, divides by w and converts to integer
 // screen coordinates (offset by 1792/1840) in a static buffer.
 extern s32 D_003b8b40[4];
-s32* func_0013a178(Vec4* v, Vec4* m);  // 0x0013a178: definition moved into src/anon/unit_001393c8.cpp
+s32* dk__Obj2D__get2DPos(Vec4* v, Vec4* m);  // 0x0013a178: definition moved into src/anon/unit_001393c8.cpp
 
 // Takes a slot (784 bytes each) from a free-index pool and initialises it.
 struct Pool13a { u8 pad[28224]; s32 free[36]; s32 n; };
 extern u8* D_00348058;
-u8* func_0013aa78(u8*, u32, u32, u32, u32, u32, u32);
+u8* dk__COMMAND_ONE__start(u8*, u32, u32, u32, u32, u32, u32);
 u8* func_0013aca0(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);  // 0x0013aca0: definition moved into src/anon/unit_0013a8b8.cpp
 
 struct S13e { u8 pad[388]; s32 f388; u8 pad2[56]; u8 sub[16]; };
@@ -48,7 +48,7 @@ void dk__LockOn__end(S13e* p);  // 0x0013e4b8: definition moved into src/anon/un
 
 struct N160 { u8 pad[128]; N160* next; u8 pad2[292]; s32 key; };
 extern N160* D_004f3b38;
-void func_00160d38(N160*);
+void dk__BgObj__show(N160*);
 static inline N160* Next160(N160* n) { if (!n) return D_004f3b38; return n->next; }
 // 00160e50: moved to src/harata/libdk/bgobj.cpp
 

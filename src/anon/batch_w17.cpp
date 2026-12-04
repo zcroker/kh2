@@ -13,14 +13,14 @@ void MENU__pauseExecTask(void);
 // 001037b8: moved to src/common/unit_001031b0.cpp
 
 extern u32 D_00346e80;
-void func_00113668(void*);
+void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
 void func_00115290(void** p);  // 0x00115290: definition moved into src/anon/unit_00114a90.cpp
 
 extern u32 D_00347c60;
-void func_001322f0(void*);  // set_vtbl_347c00
+void kn__AnimationWork__dtor_base(void*);  // set_vtbl_347c00
 void func_00106420(void*);
-void func_00133228(void** p);  // 0x00133228: definition moved into src/anon/unit_00131418.cpp
+void kn__UVScrollWork__dtor_delete(void** p);  // 0x00133228: definition moved into src/anon/unit_00131418.cpp
 
 void func_00139598(void*);
 
@@ -31,11 +31,11 @@ void func_002ef7c8(void);
 void func_0014d060(void);
 u32 func_0014e088(void);
 void func_0014e5f0(u32);
-void func_0014cf88(void);  // 0x0014cf88: definition moved into src/anon/unit_0014c7f0.cpp
+void dk__Vsync__vsync_task(void);  // 0x0014cf88: definition moved into src/anon/unit_0014c7f0.cpp
 
 void forceLeaveCounter(void* c) asm("_ZN2dk11INFORMATION17forceLeaveCounterEPNS_7COUNTERE");
 u32 func_00139d78(void*);
-void func_001506e0(void*);
+void dk__COUNTER__forceLeave(void*);
 void forceLeaveCounter(void* c);  // 0x0014fa08: definition moved into src/anon/unit_0014ecb8.cpp
 
 void func_00152508(void*, u32, u32, u32, u32);
@@ -49,7 +49,7 @@ void dk__Camera__createEffectDestroyTask(void);  // 0x001618b8: definition moved
 extern u32 D_004f5250;
 extern u32 D_004f5258[];
 extern s32 D_0034d780;
-void func_00167f38(void);
+void pad_set_button_map(void);
 // 00167fc8: moved to src/anon/unit_00167358.cpp
 
 u32 func_001c0cd8(void*);
@@ -64,17 +64,17 @@ typedef void (*VFn4)(void*, u32, u32, void*);
 extern void* D_01c608b8;
 u32 YS__OBJ__is_exist(void*);
 void* func_0016b0d0(void);
-void* ctarget_00185de0(u32, u32, u32, u32) asm("_Z16ctarget_00185de0jjjj");
+void* YS__ENEMY__GetLastAttacker(u32, u32, u32, u32) asm("_Z26YS__ENEMY__GetLastAttackerjjjj");
 // 00185de0: moved to src/anon/unit_00185d10.cpp
 
 u8* YS__OBJ__Each(void*);
 // 00186078: moved to src/anon/unit_00185d10.cpp
-u8* func_00186078(u8* p);
+u8* YS__BTLOBJ__Each(u8* p);
 
 extern u32 D_01c60bc8[2];
 void YS__ACT__callback(void*, u32, void*, u32);
 // 001883f8: moved to src/anon/unit_00185d10.cpp
-void func_001883f8(u8* p, u32 a);
+void YS__ACT__damage(u8* p, u32 a);
 
 extern void* D_0035037c;
 void func_00196e00(void*);

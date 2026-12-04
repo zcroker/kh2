@@ -14,9 +14,9 @@ extern BD_VALUE D_00378ae8;
 void func_001002b0(void);  // 0x001002b0: definition moved into src/anon/unit_001002b0.cpp
 
 // Sum a virtual query over the objects referenced by an offset table.
-u32 func_00124748(void*);  // list_nth_node_rel
+u32 kn__ModelMulti__getModel(void*);  // list_nth_node_rel
 typedef s32 (*VFn124)(u8*);
-s32 func_00124788(u8* a);  // 0x00124788: definition moved into src/anon/unit_00123990.cpp
+s32 kn__ModelMulti__getGroupNumOffset(u8* a);  // 0x00124788: definition moved into src/anon/unit_00123990.cpp
 
 // Allocate and construct an object that points back at its owner slot.
 void* func_001050d8(u32);
@@ -38,10 +38,10 @@ void func_0013afe8(T13a* t);  // 0x0013afe8: definition moved into src/anon/unit
 
 extern u32 D_00348804;
 void func_00141c18(u32, u32, u32, u32, u32);
-u32 func_00141ff0(u32, u32, u32, u32, u32);
+u32 dk__OctCollFile__intersectLine(u32, u32, u32, u32, u32);
 void dk__Octree__intersectLineMapKind(u32 a, u32 b, u32 c, u32 d, u32 e);  // 0x00143dd0: definition moved into src/anon/unit_00142c90.cpp
 
-void func_00166618(u32, u32, u32, u32, u32, u32, u32);
+void gs_load_image(u32, u32, u32, u32, u32, u32, u32);
 struct P14d { u32 pad; s16 w; u16 h; };
 // 0014de30: moved to src/anon/unit_0014d680.cpp
 
@@ -68,14 +68,14 @@ void CacheBuffClear(s32 n) asm("_ZN2YS10CACHE_BUFF5ClearEi");
 void CacheBuffClear(s32 n);  // 0x00170320: definition moved into src/anon/unit_0016e8f8.cpp
 
 void* func_001050c8(void);
-void func_00127c70(u32, void*, u32);
+void kn__Motion__destroyMotionContext(u32, void*, u32);
 // 0017ee68: moved to src/yasui/libys/motion.cpp
 
 struct B156 { u8 p[156]; u32 bit:1; };
 u32 func_00187e20(void);
 u32 YS__ACT__is_damage_motion(void*);
 // 00188758: moved to src/anon/unit_00188550.cpp
-u32 func_00188758(B156* t);
+u32 YS__ACT__can_control(B156* t);
 
 // Fetch a 16-byte result; copy it out when the lookup succeeds.
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));

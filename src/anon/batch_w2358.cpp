@@ -12,7 +12,7 @@ extern Ent D_0035db50[];
 void func_00102448(void*, s32);
 s32 func_00197800(void);
 void func_00197828(f32);
-void func_001397d8(s32);
+void dk__Obj2D__leaveGroup(s32);
 s32 func_00228378(void);
 void func_0015f278(void);
 void* func_0014ac08(void);

@@ -46,13 +46,13 @@ void f_free(u32) asm("func_00105110");
 void f_memclr(void*, u32) asm("func_002fd310");
 void f_btlobj_ctor(u8*, u32, u32, u32) asm("func_001b3b70");
 void* f_get_serial(void*) asm("_ZN2YS3OBJ10get_serialEv");
-void f_history_set(void*, void*) asm("func_001956d0");
+void f_history_set(void*, void*) asm("YS__HISTORY__set");
 u8 f_history_test(void*, void*) asm("func_00195700");
 void f_menuflag_changed(void) asm("YS__LINK_FLAG__Check");
 void f_pool_free(u32) asm("func_001b86e0");
 u32 f_pool_alive(u32, u32, u32, u32) asm("func_001b84b8");
 u32 f_pool_alloc(u32, u32) asm("func_001b8680");
-u8* f_task_start(s32, s32, u32, s32) asm("func_00102c48");
+u8* f_task_start(s32, s32, u32, s32) asm("FIELD__CreateThread");
 u32 f_rec_copy(u32) asm("func_001c1130");
 void f_rec_restore(u32) asm("func_001c11a8");
 void f_lock(u32) asm("func_001b9c28");
@@ -192,7 +192,7 @@ void func_001a6e88(u32 a0, u32 a1, u32 a2) {
 
 // ---- job 1: hold the target while a window is open ----
 
-V4 f_tgt_pos(YS::TARGET*) asm("func_00190388");
+V4 f_tgt_pos(YS::TARGET*) asm("YS__TARGET__get_pos");
 V4* f_obj_pos(void*) asm("YS__OBJ__get_pos");
 void f_obj_look(void*, const V4&) asm("YS__OBJ__set_wish_dir");
 void f_npc_before(void*) asm("YS__NPC__before_check");
@@ -256,14 +256,14 @@ void func_001a70a0(u32 a0, u32 a1, u32 a2) {
 
 u8* f_party_get(s32) asm("_ZN2YS5PARTY3GetEi");
 void f_member_face(u8*, f32, f32, f32) asm("_Z13func_001ad990jfff");
-u32 f_npc_check(void*) asm("func_0018b1d8");
+u32 f_npc_check(void*) asm("YS__NPC__talk_eye");
 void f_tgt_lock(YS::TARGET*, u32) asm("func_00159b40");
 void f_tgt_unlock(void) asm("func_00159c20");
 V4 f_obj_dir(void*) asm("YS__OBJ__get_dir");
-void f_npc_face(void*, V4*, f32) asm("func_0018b288");
+void f_npc_face(void*, V4*, f32) asm("YS__NPC__before_talk");
 void f_npc_end(void*) asm("YS__NPC__after_talk");
 void f_obj_set_dir(void*, const V4&) asm("_ZN2YS3OBJ7set_dirERKN2kn7FVectorE");
-void f_motion_set(u8*, s32, f32, f32) asm("_Z13func_0017f488iiff");
+void f_motion_set(u8*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void f_texanm_start(void*, s32) asm("_ZN2YS3OBJ12texanm_startEi");
 void f_texanm_stop(void*, s32) asm("_ZN2YS3OBJ11texanm_stopEi");
 

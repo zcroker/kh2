@@ -35,7 +35,7 @@ struct Obj1832 {
 struct S1adb80 { s32 a; s32 b; };
 extern "C" {
 
-s32 func_00180dc0(void*, u16);
+s32 YS__MOTION__is_disable_effect(void*, u16);
 s32 ryj__PAX__start(s32*, u16, s32, s32, s32, void*);
 s32 YS__LIMIT__AnmatrEffect(s32*, void*, u16, s32);
 void func_0016cce8(s32, s32, Msg189d38*, s32, s32);

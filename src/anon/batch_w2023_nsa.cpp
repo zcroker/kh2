@@ -1,5 +1,5 @@
 #include "../common/types.h"
-void func_0011b6a8(void*);  // C++ linkage, see functions.tsv
+void fmatrix_set_identity(void*);  // C++ linkage, see functions.tsv
 extern "C" {
 struct W2023V {
     f32 x, y, z, w;

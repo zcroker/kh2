@@ -41,7 +41,7 @@ u8* func_001004c0(u8, u32, u8*, u32*);
 W78Vec* func_00133bb8(u32, s32, u32, u32);  // forward_sub24_to_133848
 void func_0015cb78(void*, u32);
 void func_00141c18(void*, u32, u32, u32, u32);
-s32 func_00141ff0(void*, void*, void*, void*, s32);
+s32 dk__OctCollFile__intersectLine(void*, void*, void*, void*, s32);
 struct W78VecC { f32 x,y,z,w; W78VecC(const W78VecC& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); } } __attribute__((aligned(16)));
 void func_001539c0(void*, W78VecC);
 void func_00147c78(u8*, u8*, f32);  // copy_bytes_232_to_12
@@ -65,7 +65,7 @@ s32 func_001009a0(u8* cie);  // 0x001009a0: definition moved into src/libgcc/unw
 
 struct W78Ent { u8 b; u8 pad[15]; };
 struct W78Hit { u8 pad[12]; u8* tbl; };
-void* func_00143860(void* self, W78VecC* v);  // 0x00143860: definition moved into src/anon/unit_00142c90.cpp
+void* dk__Octree__getColorInfo(void* self, W78VecC* v);  // 0x00143860: definition moved into src/anon/unit_00142c90.cpp
 
 static inline u8* next(u8* o, u8* c) { if (!c) return *(u8**)(o + 240); return *(u8**)(c + 236); }
 struct W78Flag { u32 f, g; };
@@ -79,7 +79,7 @@ struct W78Loc { u32 a, b; s32 i; u32 n; };
 s32 func_00155758(s32 n, f32* a, s32* b, s32* c, s32* d, f32* ang);
 }
 
-void wtarget_001575c0(u8* p) asm("_Z16wtarget_001575c0jjjj");
+void dk__GAUGE_PLAYER__setCure(u8* p) asm("_Z25dk__GAUGE_PLAYER__setCurejjjj");
 // 001575c0: moved to src/anon/unit_00153ea0.cpp
 
 // ---- c2
@@ -102,10 +102,10 @@ struct W78Task { u32 x0; f32 f4; f32 f8; f32 inv; s32 mode; u8 pad[28]; W78Any f
 
 static inline W78Vec operator-(const W78Vec& a, const W78Vec& b) { W78Vec r; vsub(&r, &a, &b); return r; }
 
-void func_0016c8f8(void*, u32, u32, u32);
+void YS__VM__ctor(void*, u32, u32, u32);
 void func_001da458(void*, s32, u32, u32);  // stream_init_fields
 void YS__VM__exec(void*, u32*);
-void func_0016cab8(void*);
+void YS__VM__dtor(void*);
 extern u32 D_0034d8a4;
 extern u32 D_0034d8a0;
 
@@ -117,7 +117,7 @@ void YS__BTLOBJ___OVR_add_hp(void*, s32, u32, u8);
 }
 
 s32 func_00190180(u32*);
-void func_00190388(W78Vec*, u32*);  // vec4_from_arg
+void YS__TARGET__get_pos(W78Vec*, u32*);  // vec4_from_arg
 W78Vec* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 void YS__OBJ__turn_to_dir(u8*, W78Vec*, f32);
 extern "C" {
@@ -134,7 +134,7 @@ static inline bool inRange(u8* p, f32 t) {
     return r;
 }
 typedef void (*W78Cb)(u8*, void*);
-void func_00189f20(u8* tbl, W78Cb cb, void* arg, f32 t);  // 0x00189f20: definition moved into src/anon/unit_00189d38.cpp
+void YS__ANMATR__each_range(u8* tbl, W78Cb cb, void* arg, f32 t);  // 0x00189f20: definition moved into src/anon/unit_00189d38.cpp
 
 struct W78Hdr { u32 a, b, c, d; };
 struct W78St {
@@ -146,19 +146,19 @@ struct W78St {
 };
 void func_0018c480(W78St*, s32);
 void func_0018c438(W78St*);
-void func_0018c150(u8* p);  // 0x0018c150: definition moved into src/yasui/libys/npc.cpp
+void YS__NPC__end_rtn_action(u8* p);  // 0x0018c150: definition moved into src/yasui/libys/npc.cpp
 }
 
 // ---- c3
 extern "C" {
-s32 func_00192440(u8*, s32);  // is_byte_lt25
-u8* func_00192388(u8*);  // skip_control_codes
+s32 YS__MESSAGE__is_control_code(u8*, s32);  // is_byte_lt25
+u8* YS__MESSAGE__each(u8*);  // skip_control_codes
 // 00192b80: moved to src/yasui/libys/message.cpp
 
 struct W78Sub { u8 pad[24]; u8 kind; u8 p25; u16 id; u8 pad2[12]; };
 struct W78Ent64 { u32 x0; W78Sub s; u8 pad[20]; };
 struct W78List { u8 pad[4]; u16 n; u8 pad2[38]; W78Ent64 e[1]; };
-s32 func_0016b7a0(u16);
+s32 YS__OBJ__SearchBySerial(u16);
 u8* func_00199938(W78Ent64*, void*);
 void func_001ad990(u8*, f32, f32, f32);
 void func_0019b500(u8* o);  // 0x0019b500: definition moved into src/anon/unit_00199688.cpp
@@ -168,16 +168,16 @@ void YS__STDOBJ___OVR_initialize(u8*);
 u32 func_0016c008(u8*, s32);
 u8* func_001a81f0(u8, u8, u32);
 s32 func_001a8450(u8*);
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_001a8678(u8*);
 void func_001a86b8(u8* o);  // 0x001a86b8: definition moved into src/anon/unit_001a8618.cpp
 
 s32 func_001a9780(u32);
 u8* func_001a97b8(u32, s32);
-u8* func_00168b38(u8*, s32, s32);  // entry_array_find_nth
+u8* bar_find_nth(u8*, s32, s32);  // entry_array_find_nth
 u32 YS__OBJDATA__get_kna(u8* o, s32 a, s32 b);  // 0x001a9458: definition moved into src/anon/unit_001a9130.cpp
 
-u8* func_00168b88(u32, s32, s32, s32);  // find_entry16_by_half_word
+u8* bar_find_named(u32, s32, s32, s32);  // find_entry16_by_half_word
 #define W78_FOURCC(c) ((c)[0] | ((c)[1] << 8) | ((c)[2] << 16) | ((c)[3] << 24))
 
 struct W78Five { u32 w[5]; };
@@ -216,7 +216,7 @@ struct W78Cam { W78V4 a; W78V4 b; f32 r0, r1, r2, r3; u32 z0, z1; };
 
 void func_001d86a0(s32, s32);
 void func_001d8820(s32, s32);
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
 
 s32 YS__MISSION__IsNoExp(void);

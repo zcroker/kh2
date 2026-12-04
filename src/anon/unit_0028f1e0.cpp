@@ -1106,15 +1106,15 @@ u32 func_00290948(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00290960 (from src/anon/batch_w58.cpp)
 namespace n00290960 {
-s32 func_00168aa0(u32, u32) asm("func_00168aa0");
-u8* func_00168b38(u32, u32, s32) asm("func_00168b38");
+s32 bar_count_type(u32, u32) asm("bar_count_type");
+u8* bar_find_nth(u32, u32, s32) asm("bar_find_nth");
 // entry_array_find_nth
 void func_00290960(u8* p, u32 a, u32 b) asm("func_00290960");
 void func_00290960(u8* p, u32 a, u32 b) {
     *(u32*)(p + 4) = a;
-    *(s32*)(p + 8) = func_00168aa0(a, b);
+    *(s32*)(p + 8) = bar_count_type(a, b);
     for (s32 i = 0; i < *(s32*)(p + 8); i++)
-        (*(u32**)(p + 20))[i] = *(u32*)(func_00168b38(*(u32*)(p + 4), b, i) + 8);  // entry_array_find_nth
+        (*(u32**)(p + 20))[i] = *(u32*)(bar_find_nth(*(u32*)(p + 4), b, i) + 8);  // entry_array_find_nth
 }
 }  // namespace n00290960
 

@@ -39,10 +39,10 @@ void func_002ea318(u32* p, u32 a) {
     p[2] = 257;
     p[0] = (u32)&D_00363410;
 }
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_002ea338(void*, u8* o) asm("func_002ea338");
 void func_002ea338(void*, u8* o) {
-    func_0017f488(o + 320, 3, 0.0f, 0.0f);
+    YS__MOTION__start_2(o + 320, 3, 0.0f, 0.0f);
 }
 }  // namespace n002ea2f8
 

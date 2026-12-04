@@ -2,8 +2,8 @@
 extern "C" {
 s32 func_001860b0(u8*, u8*);
 s32 func_00186110(u8*, u8*);
-s32 func_0017f4e0(u8*, u16);
-void func_0017f488(u8*, u16, f32, f32);
+s32 YS__MOTION__is_change(u8*, u16);
+void YS__MOTION__start_2(u8*, u16, f32, f32);
 void func_0017f5e0(u8*, u32, s32, f32, f32);
 extern u16 D_0034edf8[];
 
@@ -12,11 +12,11 @@ extern u16 D_0034edf8[];
 void YS__BTLOBJ__exec_damage_small_spot(u8* a, u8* b);
 struct Rec_195360 { u8 pad[8]; s32 v; };
 struct Pair_195360 { s32 a, b; };
-Rec_195360* func_00168b88(s32, s32, s32, s32);
+Rec_195360* bar_find_named(s32, s32, s32, s32);
 extern s32 D_01c61afc;
 extern s8 D_0036d018[];
 static inline s32 tag_195360(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
-static inline Rec_195360* find_195360(s32 g, s32 id) { return func_00168b88(g, id, tag_195360(D_0036d018), 0); }
+static inline Rec_195360* find_195360(s32 g, s32 id) { return bar_find_named(g, id, tag_195360(D_0036d018), 0); }
 
 // Read the values of entries 0x18 and 0x19 (tagged by the 4-char name at D_0036d018).
 void func_00195360(Pair_195360* out);  // 0x00195360: definition moved into src/anon/unit_00194790.cpp
@@ -25,7 +25,7 @@ struct Info_2da238 { u8 pad[16]; s16 radius; };
 struct Obj_2da238 { u8 pad[1344]; Vec_2da238 pos; u8 pad2[3056 - 1344 - 16]; void* target; };
 s32 is_attach_2da238(void* o) asm("_ZN2YS3OBJ9is_attachEv");
 s32 is_separate_blow_2da238(void* o) asm("_ZN2Ti14MGHachimitsuPo16is_separate_blowEv");
-Info_2da238* func_0016bc20(void*, s32, s32);
+Info_2da238* YS__OBJ__search_collision(void*, s32, s32);
 Vec_2da238* YS__OBJ__get_pos(void*);
 extern s32 D_00361f60;
 
@@ -41,7 +41,7 @@ static inline f32 dist_2da238(const Vec_2da238* a, const Vec_2da238* b) {
 }
 static inline bool in_reach_2da238(Obj_2da238* self) {
     if (is_attach_2da238(self->target) || is_separate_blow_2da238(self->target)) return false;
-    f32 r = func_0016bc20(self->target, 5, -1)->radius;
+    f32 r = YS__OBJ__search_collision(self->target, 5, -1)->radius;
     if (dist_2da238(&self->pos, YS__OBJ__get_pos(self->target)) < r) return true;
     return false;
 }

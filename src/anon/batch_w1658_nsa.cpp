@@ -274,18 +274,18 @@ using namespace mot1;
 
 extern "C" {
 
-void func_0011b6a8(MotMtx*);
+void fmatrix_set_identity(MotMtx*);
 u32 FMatrix_rotateX(MotMtx*, f32) asm("_ZN2kn7FMatrix7rotateXEf");
 void FMatrix_rotateXYZ(MotMtx*, MotVec*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
-void func_0011bac8(MotMtx*, MotVec*);
+void fmatrix_to_euler_nearest(MotMtx*, MotVec*);
 void gm__GRID__draw(MotVec*, MotVec*, s32, f32, f32, MotMtx*, MotMtx*, f32, f32, MotVec*);
 void func_00128040(MotCtx*, void*, MotVec*, MotVec*);
 void func_00128d40(MotVec*, MotVec*, MotMtx*);
-void func_00128e98(MotCtx*, MotPose*, u32, u32, MotVec*, MotMtx*, MotVec*);
-void func_00129008(MotCtx*, MotPose*, MotConstraint*, MotVec*, MotMtx*, MotVec*);
+void kn__MotionPrototype0__getCnsPos(MotCtx*, MotPose*, u32, u32, MotVec*, MotMtx*, MotVec*);
+void kn__MotionPrototype0__getCnsPos_2(MotCtx*, MotPose*, MotConstraint*, MotVec*, MotMtx*, MotVec*);
 f32 kn__MotionPrototype0__evalExpression(MotCtx*, MotPose*, u16);
 void func_00129960(MotMtx*, MotMtx*);
-s32 func_00143c68(MotVec*, MotVec*);
+s32 dk__Octree__intersectLineIk(MotVec*, MotVec*);
 
 static inline MotBone* motRest(MotHeader* m, s32 i) {
     return (MotBone*)((u8*)m + m->restOff) + (i - m->boneCount);
@@ -322,7 +322,7 @@ static inline MotMtx* motWorld(MotCtx* ctx, MotPose* pose, s32 i) {
     if (i < m->boneCount) return &pose->world[i];
     return &ctx->worldX[i - m->boneCount];
 }
-static inline void motSetRot(MotMtx* m, MotVec* r) { func_0011bac8(m, r); }
+static inline void motSetRot(MotMtx* m, MotVec* r) { fmatrix_to_euler_nearest(m, r); }
 static inline void motRotXYZ(MotMtx* m, MotVec* r) { FMatrix_rotateXYZ(m, r); }
 static inline void motIK2(MotVec* a, MotVec* b, f32 l1, f32 l2, MotMtx* m1, MotMtx* m2, f32& r1, f32& r2, s32 type, MotVec* pole) {
     gm__GRID__draw(a, b, type, l1, l2, m1, m2, r1, r2, pole);

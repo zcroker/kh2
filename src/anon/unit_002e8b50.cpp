@@ -50,7 +50,7 @@ void* YS__OBJ__get_pos(void*);
 void YS__COLLISION__set(HIT*, void*, void*);
 f32 func_0010f338(void*);
 s32 func_00112760(void*, s32);
-s32 func_00112780(void*, s32);
+s32 kn__Friend__callFromScript(void*, s32);
 void func_0010f8f0(void*);
 void func_0010f908(void*);
 s32 func_001b5af0(void);
@@ -260,7 +260,7 @@ extern "C" void func_002e90c8(BD_VALUE* bd) {
 }
 
 extern "C" void func_002e90e8(BD_VALUE* bd) {
-    bd[0].i = func_00112780(((OBJ*)bd[0].p)->f4, bd[1].i);
+    bd[0].i = kn__Friend__callFromScript(((OBJ*)bd[0].p)->f4, bd[1].i);
 }
 
 namespace Ts {

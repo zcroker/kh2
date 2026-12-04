@@ -4,7 +4,7 @@ extern "C" {
 void dk__Octree__intersectLine(u32, u32, u32*, u32*, u32);
 void func_00150e00(void*, u32, u32, u32, u32, s32);
 void func_001399c0(s32);
-void func_00139b28(s32);
+void dk__Obj2D__setLocalPauseGroup(s32);
 void func_00179f10(void*);
 void func_001781a8(void*);
 void YS__BTLOBJ__set_hitback(void*, s32, f32);
@@ -13,7 +13,7 @@ void func_001b0700(void*, f32);
 void YS__PARTRAM__set_item_max(s32, s32);
 void func_001a48c0(s32, s32);
 u32* func_001a84b0(void);
-void func_00138190(u32, u32);
+void dk__TREASURE_INFO__openBoxInfo(u32, u32);
 void func_00220070(void*);
 void* func_00257770(void);
 void func_0028da70(void*, s32);
@@ -23,7 +23,7 @@ void* func_00281238(void);
 void func_0016e920(void*);
 void func_00076160(u32);
 void func_0014e658(void*);
-void func_00140f20(void*);
+void dk__ObjCamera__setHome(void*);
 
 extern s32 D_00347f80;
 extern s32 D_00347f84;
@@ -56,9 +56,9 @@ void func_0011a918(u8* d, u8* s);  // 0x0011a918: definition moved into src/anon
 // Virtual call: slot 0.
 void func_00127da0(void** o);  // 0x00127da0: definition moved into src/anon/unit_00127a88.cpp
 
-void func_0013a200(void);  // 0x0013a200: definition moved into src/anon/unit_001393c8.cpp
+void dk__Obj2D__popManager(void);  // 0x0013a200: definition moved into src/anon/unit_001393c8.cpp
 
-void func_00143b60(u32 a0, u32 a1, u32 a2);  // 0x00143b60: definition moved into src/anon/unit_00142c90.cpp
+void dk__Octree__intersectLine_2(u32 a0, u32 a1, u32 a2);  // 0x00143b60: definition moved into src/anon/unit_00142c90.cpp
 
 void func_00150de0(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);  // 0x00150de0: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -68,7 +68,7 @@ void func_00154b18(u8* p);
 // Clamp to [0, 128].
 void func_00161a58(s32 v);  // 0x00161a58: definition moved into src/anon/unit_001614e8.cpp
 
-void func_001713f0(BD_VALUE* bd);  // 0x001713f0: definition moved into src/anon/unit_00170f58.cpp
+void trap_obj_set_hitback(BD_VALUE* bd);  // 0x001713f0: definition moved into src/anon/unit_00170f58.cpp
 
 void func_00172830(BD_VALUE* bd);  // 0x00172830: definition moved into src/anon/unit_00171e58.cpp
 

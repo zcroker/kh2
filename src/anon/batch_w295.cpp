@@ -47,7 +47,7 @@ struct N7 { u32* w0; u32 w4; u32 w8; u32 w12; N7* next; u8 pad20[4]; u32 w24; u8
 s32 func_00109f58(u32, u32, u8);
 s32 func_00109ea8(u32, u32, u8);
 void kn__VU1DrawContext__setPacket(u64*, u32, u64, u64, s32, s32, u64, u64);
-s32 func_0011c8f8(u32*, u32*, s32, u32, u32, u32);
+s32 kn__ModelObj__draw_(u32*, u32*, s32, u32, u32, u32);
 void func_00134490(void);
 void func_00109fe8(N7* n);  // 00109fe8: moved to src/anon/unit_00109c30.cpp
 }
@@ -90,7 +90,7 @@ struct Ob { u32 w0; Src* src; u8 p8[8]; QMat m16; u8 p80[64]; QMat m144; u8 p208
 extern "C" {
 void bx_init(Box*) asm("_ZN2dk6Aabbox4initEv");
 void bx_set(Box*, f32, f32, f32, f32, f32, f32) asm("_ZN2dk6Aabbox3setEffffff");
-void func_00144b38(Box*, QMat*);
+void dk__Aabbox__generateVertex8(Box*, QMat*);
 void func_001605a0(Ob*, QMat);
 // 001606e0: moved to src/harata/libdk/bgobj.cpp
 }

@@ -227,7 +227,7 @@ union W93UM { W93Map* p; u32 u; };
 
 extern "C" {
 u32 func_001708f8(void*, s32);
-u1baa58_prep::W93Res* func_00168b38_prep(u32, s32, s32) asm("func_00168b38");  // entry_array_find_nth
+u1baa58_prep::W93Res* func_00168b38_prep(u32, s32, s32) asm("bar_find_nth");  // entry_array_find_nth
 void func_001d5458(u1baa58_prep::W93Map*);
 void func_00191990(void);
 extern u1baa58_prep::W93UM D_01d49324;
@@ -286,7 +286,7 @@ extern u1baa58_start::Lv838 D_0032bae0;
 void func_001bb220(void*);
 void func_001bb2c8(void*);
 void func_001db610(void*, void (*)(void*), void*);
-u1baa58_start::Prm838* func_00168b38(s32, s32, s32);
+u1baa58_start::Prm838* bar_find_nth(s32, s32, s32);
 s32 YS__UNITSCRIPT__Start(s32);
 void eff_1dddd0_1971(void*, s32) asm("_Z14ryj__PAX__initjjjj");
 u1baa58_start::Unit838* func_001c1130(u8);
@@ -307,9 +307,9 @@ void func_001bae38(u1baa58_start::Obj838* o)
 {
     using namespace u1baa58_start;
     func_001db610(o->data->sub1c, func_001bb2c8, o);
-    Prm838* p = func_00168b38(o->x48, 3, 0);
+    Prm838* p = bar_find_nth(o->x48, 3, 0);
     if (has838(p)) o->x2cc = YS__UNITSCRIPT__Start(p->x8);
-    p = func_00168b38(o->x48, 18, 0);
+    p = bar_find_nth(o->x48, 18, 0);
     if (has838(p)) eff_1dddd0_1971(o->sub2, p->x8);
     if (o->data->x8) {
         Unit838* u = func_001c1130(o->data->x8);
@@ -338,7 +338,7 @@ void func_001bae38(u1baa58_start::Obj838* o)
 
 // 0x1bb020: YS::MISSION::end().
 void YS__MISSION__OptionEnd(u32 a0);
-void func_0014ca20();
+void dk__Timer__end();
 void func_001969c0(u32 a0);
 u32 ryj__PAX__ensure(...);
 u32 func_00170950(...);
@@ -348,7 +348,7 @@ void YS_MISSION_end(u32 a0) asm("_ZN2YS7MISSION3endEv");
 void YS_MISSION_end(u32 a0) {
     u32 s0 = a0;
     YS__MISSION__OptionEnd(*(u32*)a0);
-    func_0014ca20();
+    dk__Timer__end();
 
     s32 t7 = *(s32*)(s0 + 716);
     if (t7 >= 0) {

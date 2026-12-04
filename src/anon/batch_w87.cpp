@@ -19,18 +19,18 @@ extern u8 D_0033cca8;
 extern void* D_00340ea8;
 extern u32 D_0033cca4;
 
-void func_00109070(void);  // 00109070: moved to src/anon/unit_001085a8.cpp
+void draw_buffers_reset(void);  // 00109070: moved to src/anon/unit_001085a8.cpp
 
 // ---- 0x10e6e0: probe at three heights; returns the agreeing result ----
-s32 func_00184780(void*, s32, f32, f32, f32);
+s32 YS__OBJ__check_step(void*, s32, f32, f32, f32);
 s32 func_0010e6e0(u8* p, s32 a, f32 x, f32 y, f32 z);  // 0x0010e6e0: definition moved into src/anon/unit_0010dee8.cpp
 
 // ---- 0x117c28: constructor ----
 union FU { f32 f; s32 i; };
-void func_00113628(void*);
+void kn__FriendPersonality__FriendPersonality_base(void*);
 void func_0031a060(void*);
 void* func_00114490(void*, s32);
-void func_0011b6a8(void*);
+void fmatrix_set_identity(void*);
 void func_00117910(void*, s32);  // entry64_clear_fields
 extern u8 D_003476f0[];
 extern u8 D_00347588;
@@ -38,11 +38,11 @@ void func_00117c28(u8* p);  // 0x00117c28: definition moved into src/anon/unit_0
 
 // ---- 0x1285f8: binary search of x in a sorted float table -> bracketing indices ----
 struct Curve { u8 pad[32]; s32 count; u8 pad2[32]; s32 off; };
-void func_001285f8(u8* p, f32 x, s32* lo, s32* hi);  // 0x001285f8: definition moved into src/anon/unit_00128480.cpp
+void kn__MotionPrototype0__getTimeIndex(u8* p, f32 x, s32* lo, s32* hi);  // 0x001285f8: definition moved into src/anon/unit_00128480.cpp
 
 // ---- 0x13bb58 ----
-s32 func_0013ba60(void*, s32, s32, u8*, s32, s32*, s32*);
-u8* func_0013b5d0(void*, s32, s32, s32, u8, s32, s32, s32, f32, u32, s32);
+s32 dk__COMMAND_DRAW__getTitleSeq(void*, s32, s32, u8*, s32, s32*, s32*);
+u8* dk__COMMAND_DRAW__open(void*, s32, s32, s32, u8, s32, s32, s32, f32, u32, s32);
 u8* func_0013bb58(void* a0, u8* a1, s32 a2, s32 a3, u8 b, s32 c, s32 d);  // 0x0013bb58: definition moved into src/anon/unit_0013a8b8.cpp
 
 // ---- 0x152820: screen rect of a sprite ----
@@ -57,7 +57,7 @@ s32 func_00154910(void*);
 s32 func_00154930(void*);
 struct P154 { u8 pad[15552]; s32 a; s32 pad2; s32 b; s32 c; };
 // 00154c10: moved to src/anon/unit_00153ea0.cpp
-void func_00154c10(u8* p, s32 n);
+void dk__GAUGE_ENEMY__damage(u8* p, s32 n);
 
 // ---- 0x1863a8 ----
 void func_001866f0(void*, s32, f32);
@@ -74,10 +74,10 @@ static inline bool flags_2_and_40(u32 fl) {
 void func_001863a8(u8* p, s32 a, f32 x);
 
 // ---- 0x192e50: expands '\r' markers in a string with formatted varargs ----
-s32 func_00192440(char*, s32);  // is_byte_lt25
+s32 YS__MESSAGE__is_control_code(char*, s32);  // is_byte_lt25
 void memcpy(char*, char*, s32);
 s32 func_00192c40(s32, char*);
-char* func_00192388(char*);  // skip_control_codes
+char* YS__MESSAGE__each(char*);  // skip_control_codes
 // 00192e50: moved to src/yasui/libys/message.cpp
 
 // ---- 0x196540: id -> message ----
@@ -103,7 +103,7 @@ static inline bool entry_busy(void* e) {
 s32 YS__COMMAND_MENU__check_close(u8* p);  // 0x001bcd08: definition moved into src/anon/unit_001bc568.cpp
 
 // ---- 0x1c91c8 ----
-void func_0017f488(void*, s32, f32, f32);
+void YS__MOTION__start_2(void*, s32, f32, f32);
 void func_0017f5e0(void*, s32, s32, f32, f32);
 extern u8* D_00352130;
 void YS__ACTION_LKDASH__start(void* unused, u8* p);  // 0x001c91c8: definition moved into src/anon/unit_001c91c8.cpp
@@ -237,7 +237,7 @@ struct Elem64 { u8 p8[8]; void* h; u8 d[52]; ~Elem64() {} } __attribute__((align
 struct Obj117 { void* vt; u8 pad[28]; Elem64 e[24]; void* f1568; };
 void func_001dc920(void*);
 void func_0018f028(void*);
-void func_00113668(void*);
+void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
 void func_00117e98(u8* p);  // 0x00117e98: definition moved into src/anon/unit_001178b8.cpp
 

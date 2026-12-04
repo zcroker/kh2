@@ -12,14 +12,14 @@ extern "C" {
 u32 YS__OBJ__is_exist(u32);
 u32 func_0019c090(u32);  // obj_is_enabled
 u32 func_0019c5d0(Obj_w271*);
-f32 func_001849d8(u32);
+f32 YS__OBJ__get_shadow_height(u32);
 u32 c5d0f(Obj_w271*, f32) asm("func_0019c5d0");
 V4_w271* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 f32 func_0016afe0(u32);
 void func_0016aeb8(Obj_w271*, f32);
 void func_0016ace0(Obj_w271*, V4_w271*);
 void func_0016ad68(Obj_w271*, u32);
-void func_0016ac38(Obj_w271*, s32, s32, s32, s32);
+void YS__OBJ__start_pax(Obj_w271*, s32, s32, s32, s32);
 void YS__ACTION_CARPETOBJ__control(u32 self, Obj_w271* o);  // 0x001b2db8: definition moved into src/anon/unit_001b2780.cpp
 }
 struct M_w271 { f32 m[12]; f32 t[4]; } __attribute__((aligned(16)));

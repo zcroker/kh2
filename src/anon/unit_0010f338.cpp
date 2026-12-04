@@ -384,12 +384,12 @@ void func_0010f908(u8* p) { *(u32*)(p + 2940) |= 0x400; }
 // 0010f918 (was src/anon/batch_w55.cpp)
 namespace n0010f918 {
 void func_0016bd60(u32, s32) asm("func_0016bd60");
-void wtarget_0010f918(u32, u32, u32, u32) asm("_Z16wtarget_0010f918jjjj");
+void kn__Friend__disableInertia(u32, u32, u32, u32) asm("_Z26kn__Friend__disableInertiajjjj");
 /*TARGET 0010f918*/
 // Clears bit 14 of the flags word unless the target kind is 32.
-void wtarget_0010f918(u32 a, u32, u32, u32) asm("_Z16wtarget_0010f918jjjj");
+void kn__Friend__disableInertia(u32 a, u32, u32, u32) asm("_Z26kn__Friend__disableInertiajjjj");
 // Clears bit 14 of the flags word unless the target kind is 32.
-void wtarget_0010f918(u32 a, u32, u32, u32) {
+void kn__Friend__disableInertia(u32 a, u32, u32, u32) {
     u8* p = (u8*)a;
     if (*(s32*)(*(u8**)(p + 12) + 4) == 32) {
         func_0016bd60(a, 31);

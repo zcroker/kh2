@@ -26,7 +26,7 @@ s32 ctarget_002bb468(CT* self, u32 a1, u32 a2, u32 a3);  // 0x002bb468: definiti
 struct S24c { u32 a, b, c, d, e, f; };
 struct SubE { S24c v; const S24c& ref() const { return v; } };
 struct DE { u8 _0[0x740]; SubE m740; u8 _758[0xaf0 - 0x758]; u8 maf0[4]; };
-bool fpv(u32, S24c) asm("func_00144d10");
+bool fpv(u32, S24c) asm("dk__Aabbox__intersectInBox");
 s32 func_002cf270(u32, s32);
 void func_002cf280(u32, s32, s32);
 

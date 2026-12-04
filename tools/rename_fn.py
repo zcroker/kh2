@@ -47,7 +47,7 @@ import common  # noqa: E402
 ROOT = common.ROOT
 REGISTRY = common.REGISTRY_TSV
 SRC = ROOT / "src"
-SRC_SUFFIXES = {".c", ".cpp", ".h", ".hpp", ".s", ".S"}
+SRC_SUFFIXES = {".c", ".cpp", ".h", ".hpp", ".s", ".S", ".ld"}
 IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 KEYWORDS = set("""
 alignas alignof and and_eq asm auto bitand bitor bool break case catch char class compl const
@@ -149,7 +149,12 @@ def build_subs(row: Row) -> list[tuple[re.Pattern, str]]:
         # Mangled references embedding the placeholder: _Z13func_ADDR... -> _Z<n>new...
         subs.append((re.compile(SECTION_LOOKBEHIND + rf"(?<![A-Za-z0-9_])_Z{len(tok)}{re.escape(tok)}(?=[A-Za-z0-9_]|\b)"),
                      f"_Z{len(row.new)}{row.new}"))
+        # Mangled references inside a nested name: _ZN3p5513func_ADDREv -> _ZN3p55<n>newEv.
+        subs.append((re.compile(SECTION_LOOKBEHIND + rf"(?<![0-9]{{3}}){len(tok)}{re.escape(tok)}"),
+                     f"{len(row.new)}{row.new}"))
         subs.append((re.compile(SECTION_LOOKBEHIND + rf"\b{re.escape(tok)}\b"), row.new))
+        # Macro-pasted names: func_ADDR__suffix -> new__suffix.
+        subs.append((re.compile(SECTION_LOOKBEHIND + rf"\b{re.escape(tok)}(?=__)"), row.new))
     return subs
 
 

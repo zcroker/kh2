@@ -41,7 +41,7 @@ void Aabbox_C1_f6(Box* b, f32 a, f32 c, f32 d, f32 e, f32 f, f32 g) {
 
 void Aabbox_set_vv(Box* b, const f32* a, const f32* c) asm("_ZN2dk6Aabbox3setERKN2kn7FVectorES4_");
 void Aabbox_set_sphere(Box* b, const u8* s) asm("func_00144860");
-void Aabbox_set_x(Box* b, const void* a, const void* c, const void* d) asm("_Z16wtarget_00144630jjjj");
+void Aabbox_set_x(Box* b, const void* a, const void* c, const void* d) asm("_Z17dk__Aabbox__set_3jjjj");
 
 // Aabbox(FVector const&, FVector const&): C2, C1
 void Aabbox_C2_vv(Box* b, const f32* a, const f32* c) asm("func_001444b0");
@@ -79,7 +79,7 @@ void Aabbox_C1_sb(f32* box, const u8* s) { sphere_box(box, s); }
 // C2/C1 forwarding to 0x144630
 void Aabbox_C2_x(Box* b, const void* a, const void* c, const void* d) asm("func_001445d0");
 void Aabbox_C2_x(Box* b, const void* a, const void* c, const void* d) { Aabbox_set_x(b, a, c, d); }
-void Aabbox_C1_x(Box* b, const void* a, const void* c, const void* d) asm("func_001445e8");
+void Aabbox_C1_x(Box* b, const void* a, const void* c, const void* d) asm("dk__Aabbox__Aabbox_4");
 void Aabbox_C1_x(Box* b, const void* a, const void* c, const void* d) { Aabbox_set_x(b, a, c, d); }
 
 // Aabbox(Line const&): C2 (0x144600, never written), C1
@@ -92,7 +92,7 @@ void Aabbox_C1_l(Box* b, const u8* l) { Aabbox_set_vv(b, (const f32*)l, (const f
 // 00144630 (was src/anon/batch_w1946.cpp)
 namespace n00144630 {
 struct BBSrc { union { f32* v[4]; u8 c; }; s32 n; };
-void wtarget_00144630(f32* out, BBSrc* s) asm("_Z16wtarget_00144630jjjj");
+void dk__Aabbox__set_3(f32* out, BBSrc* s) asm("_Z17dk__Aabbox__set_3jjjj");
 #define AI(p) (*(f32*)((u32)(p) + (i << 2)))
 #define AT(p) (*(f32*)((u8*)(p) + o))
 #define UPDK(j) \
@@ -102,8 +102,8 @@ void wtarget_00144630(f32* out, BBSrc* s) asm("_Z16wtarget_00144630jjjj");
     if (AT(s->v[j]) < AI(mn)) AI(mn) = AT(s->v[j]); \
     else if (AI(mx) < AT(s->v[j])) AI(mx) = AT(s->v[j]);
 /*TARGET 00144630*/
-void wtarget_00144630(f32* out, BBSrc* s) asm("_Z16wtarget_00144630jjjj");
-void wtarget_00144630(f32* out, BBSrc* s) {
+void dk__Aabbox__set_3(f32* out, BBSrc* s) asm("_Z17dk__Aabbox__set_3jjjj");
+void dk__Aabbox__set_3(f32* out, BBSrc* s) {
     s32 i, k;
     if (s->n == 3) {
         f32* mn;
@@ -235,7 +235,7 @@ struct QM {
         return o;
     }
 } __attribute__((aligned(16)));
-void func_00144b38(void*, QV*) asm("func_00144b38");
+void dk__Aabbox__generateVertex8(void*, QV*) asm("dk__Aabbox__generateVertex8");
 void func_001447e0(void*, QV*, QV*) asm("func_001447e0");
 /*TARGET 001449a8*/
 void dk__Aabbox__mulMatrix(void* a, QM* m) asm("dk__Aabbox__mulMatrix");
@@ -244,7 +244,7 @@ void dk__Aabbox__mulMatrix(void* a, QM* m) {
     {
     QV c[8];
     s32 i;
-    func_00144b38(a, c);
+    dk__Aabbox__generateVertex8(a, c);
     for (i = 0; i < 8; i++) {
         c[i] = *m * c[i];
         cur = c[i];
@@ -265,9 +265,9 @@ void dk__Aabbox__mulMatrix(void* a, QM* m) {
 namespace n00144b38 {
 /*TARGET 00144b38*/
 // 0x00142848: definition moved into src/anon/unit_00141458.cpp
-void func_00144b38(f32* b, f32* v) asm("func_00144b38");
+void dk__Aabbox__generateVertex8(f32* b, f32* v) asm("dk__Aabbox__generateVertex8");
 // 0x00142848: definition moved into src/anon/unit_00141458.cpp
-void func_00144b38(f32* b, f32* v)
+void dk__Aabbox__generateVertex8(f32* b, f32* v)
 {
     f32 x0 = b[0], y0 = b[1], z0 = b[2], x1 = b[3], y1 = b[4], z1 = b[5];
     v[0] = x0; v[1] = y0; v[2] = z0; v[3] = 1.0f;
@@ -288,9 +288,9 @@ namespace n00144be0 {
 struct V4f { f32 x, y, z, w; };
 /*TARGET 00144be0*/
 // 00144be0: eight corners of the box min(0,1,2)/max(3,4,5), y and z negated
-void func_00144be0(f32* b, V4f* v) asm("func_00144be0");
+void dk__Aabbox__generateDrawVertex8(f32* b, V4f* v) asm("dk__Aabbox__generateDrawVertex8");
 // 00144be0: eight corners of the box min(0,1,2)/max(3,4,5), y and z negated
-void func_00144be0(f32* b, V4f* v)
+void dk__Aabbox__generateDrawVertex8(f32* b, V4f* v)
 {
     v[0].w = v[1].w = v[2].w = v[3].w = v[4].w = v[5].w = v[6].w = v[7].w = 1.0f;
     v[0].x = b[0]; v[0].y = -b[4]; v[0].z = -b[5];
@@ -307,10 +307,10 @@ void func_00144be0(f32* b, V4f* v)
 // 00144d10 (was src/anon/auto80_199_queue.cpp)
 namespace n00144d10 {
 /*TARGET 00144d10*/
-u32 func_00144d10(f32* a0, f32* a1) asm("func_00144d10");
+u32 dk__Aabbox__intersectInBox(f32* a0, f32* a1) asm("dk__Aabbox__intersectInBox");
 // 0x00143e50: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_00144d10(f32* a0, f32* a1) {
+u32 dk__Aabbox__intersectInBox(f32* a0, f32* a1) {
     if (a0[3] < a1[0]) {
         return 0;
     }
@@ -342,8 +342,8 @@ u32 func_00144d10(f32* a0, f32* a1) {
 // 00144d90 (was src/anon/auto80_199_queue.cpp)
 namespace n00144d90 {
 /*TARGET 00144d90*/
-u32 func_00144d90(f32* a0, f32* a1) asm("_Z13func_00144d90PfS_");
-u32 func_00144d90(f32* a0, f32* a1) {  // aabb_overlap
+u32 dk__Aabbox__fitsInBox(f32* a0, f32* a1) asm("_Z21dk__Aabbox__fitsInBoxPfS_");
+u32 dk__Aabbox__fitsInBox(f32* a0, f32* a1) {  // aabb_overlap
     f32 f1 = a0[0];
     f32 f0 = a1[0];
     if (f0 < f1) {

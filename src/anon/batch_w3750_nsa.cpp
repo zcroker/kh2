@@ -45,7 +45,7 @@ struct CopyPkt {
     u8 bright;
 };
 extern "C" {
-u64 func_00166730(TexInfo*);
+u64 gs_make_tex0(TexInfo*);
 
 // 0014e2c0: moved to src/harata/libdk/fpscamera.cpp
 }

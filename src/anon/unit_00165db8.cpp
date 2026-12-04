@@ -17,9 +17,9 @@ struct QWord {
 struct Ctx { u16 id; };
 union PU { s32* p; u16 h; };
 s32* func_00165ef0(s32*) asm("func_00165ef0");
-s32 func_00142b70(s32) asm("func_00142b70");
+s32 dk__OctCollFile__isSmallMatrix(s32) asm("dk__OctCollFile__isSmallMatrix");
 void func_00141c18(s32, s32, s32, u32, s32) asm("func_00141c18");
-s32 func_00141ff0(s32, QWord*, QWord*, Ctx*, s32) asm("func_00141ff0");
+s32 dk__OctCollFile__intersectLine(s32, QWord*, QWord*, Ctx*, s32) asm("dk__OctCollFile__intersectLine");
 s32 dk__ObjOcc__intersectLine(QWord* a0, QWord* out, u16* outId, s32 a3, s32 t0, u8 t1, s32** outP, s32 t3, s32 skip) asm("dk__ObjOcc__intersectLine");
 // a0 and found get no call-saved register (s0-s8 are all taken) and live in the frame next to c.
 // The out-pointers are written through a union (alias set 0), and skip is const (its stack load does not
@@ -35,9 +35,9 @@ s32 dk__ObjOcc__intersectLine(QWord* a0, QWord* out, u16* outId, s32 a3, s32 t0,
     found = 0;
     while ((p = func_00165ef0(p)) != 0) {
         if (p[0] == skip) continue;
-        if (func_00142b70(p[1])) continue;
+        if (dk__OctCollFile__isSmallMatrix(p[1])) continue;
         func_00141c18(p[1], a3, t0, t1, 0);
-        if (func_00141ff0(p[1], a0, &tmp, &c, t3)) {
+        if (dk__OctCollFile__intersectLine(p[1], a0, &tmp, &c, t3)) {
             found = 1;
             *out = tmp;
             a0[1] = *out;

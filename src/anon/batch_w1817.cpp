@@ -12,10 +12,10 @@ void c_rcGsTest(void*, u64) asm("_ZN2dk8RectBase9setGsTestEy");
 void func_0022a0f8(u8* p, s32 a1, s32 a2, s32 a3);  // 0022a0f8: moved to src/sasa/musical_input.cpp (linked unit)
 
 
-void func_00190a28(void*, void*);
+void YS__TARGET__SetBeforePlayer(void*, void*);
 void func_00190a80(void*, void*);
-void func_00190b30(void*, void*);
-void func_00191218(void*, void*, f32);
+void YS__TARGET__search_lockon(void*, void*);
+void YS__TARGET__search_btlnpc(void*, void*, f32);
 void YS__TARGET__search_auto_lockon(void*, void*, f32);
 void w920_set_obj(void*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 f32 w920_lockon(void*) asm("_ZN2YS6STATUS14GetLockOnRatioEv");

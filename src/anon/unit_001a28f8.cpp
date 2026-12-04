@@ -23,10 +23,10 @@ void func_001a28b8(u32, u8* o) {
 
 // 001a28f8
 namespace j0 {
-u32 func_001878e8(u32, u32, u32, u32) asm("func_001878e8");
+u32 YS__BTLOBJ__reset_tornado(u32, u32, u32, u32) asm("YS__BTLOBJ__reset_tornado");
 u32 func_001a28f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a28f8");
 u32 func_001a28f8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001878e8(a1, a1, a2, a3);
+    return YS__BTLOBJ__reset_tornado(a1, a1, a2, a3);
 }
 }  // namespace j0
 
@@ -43,7 +43,7 @@ static inline f32 vu_len(void* v) {
     return r;
 }
 extern u8* D_00352130 asm("D_00352130");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
 u32 func_0019fdb0(u8*) asm("func_0019fdb0");
 void func_001a2a18(u8*) asm("func_001a2a18");
@@ -53,7 +53,7 @@ void func_001a2910(u32, u8* o) {
     vu_scale(v, *(f32*)(D_00352130 + 60));
     if (vu_len(v) < *(f32*)(o + 244)) {
         f32 z = 0.0f;
-        func_0017f488(o + 320, func_0019fdb0(o), z, z);
+        YS__MOTION__start_2(o + 320, func_0019fdb0(o), z, z);
         func_0017f5e0(o + 320, 0, 0, z, z);
         func_001a2a18(o);
     }

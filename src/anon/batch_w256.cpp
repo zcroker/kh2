@@ -12,7 +12,7 @@ struct M256 { u8 pad[20]; s32 i20; s32 i24; u32 i28; };
 
 extern "C" {
 s32 YS__MOTION__id_to_num(M256*, s32);
-s32 func_0017ebc8(M256*);
+s32 YS__MOTIONSET__is_raw(M256*);
 s32 func_0017f178(M256*, s32, f32, f32);
 u32 mo_start_num_w256(M256*, s32) asm("_ZN2YS6MOTION9start_numEiff");
 s32 mo_is_exist_w256(M256*, s32) asm("_ZN2YS6MOTION8is_existEi");
@@ -45,7 +45,7 @@ void* getgopher_w256(H2d*) asm("_ZN2Ti12MGHachimitsu10get_gopherEv");
 s32 isattach_w256(void*) asm("_ZN2YS3OBJ9is_attachEv");
 void addcount_w256(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
 R2d* fmat_w256(H2d*) asm("_ZN2kn7FMatrixaSERKS0_");
-void f17f488_w256(void*, s32, f32, f32) asm("_Z13func_0017f488iiff");
+void f17f488_w256(void*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void func_002db210(void*);
 void func_002dbd30(void*, f32);
 void func_002da120(A2d* a);  // 0x002da120: definition moved into src/anon/unit_002da040.cpp

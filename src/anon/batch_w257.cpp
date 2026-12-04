@@ -53,7 +53,7 @@ QV257 func_002cd950(void* self, f32 t, const QV257* p, const QV257* q);  // 0x00
 extern s8 D_01e2bd80;
 extern QV257 D_01e2bd90;
 void YS__PLAYER__move_stop(u8*);  // clear_vecs_three
-QV257 func_00190388(u32*);  // vec4_from_arg
+QV257 YS__TARGET__get_pos(u32*);  // vec4_from_arg
 QV257* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 void func_0016aef0(u8*, QV257*);
 void func_002c6118(void);

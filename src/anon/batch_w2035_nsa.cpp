@@ -28,7 +28,7 @@ struct O2efe18 { u8 pad0[320]; M2efe18 mot; };
 extern "C" {
 extern f32 D_00349e10;
 f32 YS__MOTION__get_length(M2efe18*, s32);
-f32 func_00180770(M2efe18*, s32);
+f32 YS__MOTION__get_loop_top(M2efe18*, s32);
 f32 func_002f8b00(f32, f32);
 // 002efe18: moved to src/anon/unit_002efd68.cpp
 }

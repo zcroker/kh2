@@ -13,14 +13,14 @@ u8* func_00100468(u8* p, s64* val);  // 0x00100468: definition moved into src/li
 
 extern void* D_003484a0;
 extern u8 D_003484a4;
-s32 func_0013c738(void*);
-s32 func_0013c7d0(void);  // 0x0013c7d0: definition moved into src/anon/unit_0013a8b8.cpp
+s32 dk__COMMAND_DRAW__is_Command_Skip(void*);
+s32 dk__COMMAND_DRAW__isCommandSkip(void);  // 0x0013c7d0: definition moved into src/anon/unit_0013a8b8.cpp
 
-void func_0013d620(void);
+void dk__COMMAND_DRAW__resetSpecialCommandImage(void);
 void func_0013b128(void*);
-void func_0013d7c0(void);
+void dk__COMMAND_DRAW__setBGskip(void);
 void func_001024a8(u32);
-void func_0013d750(u32 a);  // 0x0013d750: definition moved into src/anon/unit_0013a8b8.cpp
+void dk__COMMAND_DRAW__resetCommandImageTask(u32 a);  // 0x0013d750: definition moved into src/anon/unit_0013a8b8.cpp
 
 struct E20 { u8 pad[16]; u8 flag; u8 id; u8 pad2[2]; };
 // Flags every 20-byte entry whose id matches.
@@ -30,16 +30,16 @@ struct S384 { u8 d[384]; };
 extern S384 D_0034d3c0[];
 void sceDbcInit(void);
 void func_002f5c70(u32);
-void func_00167728(S384*, s32);
+void pad_port_init(S384*, s32);
 // 00167b98: moved to src/anon/unit_00167358.cpp
 
 void* func_0016abf8(u32, u32, u32, u32);
 void* func_001dc5f8(void*);
-void* func_0016ac80(u32 a, u32 b, void* src, u32 c, u32 d);  // 0x0016ac80: definition moved into src/anon/unit_00169f98.cpp
+void* YS__OBJ__start_effect_at(u32 a, u32 b, void* src, u32 c, u32 d);  // 0x0016ac80: definition moved into src/anon/unit_00169f98.cpp
 
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 extern Q16 D_004f62a0;
-void func_0017d5e8(Q16*, u32, float);
+void YS__MATH__VectorRotX(Q16*, u32, float);
 // 0016d640: moved to src/anon/unit_0016d2e0.cpp
 
 s32 YS__CACHE_BUFF__IsFlushing(void);
@@ -47,7 +47,7 @@ void func_00102448(void*, u32);
 void func_00170dd0(void* a);  // 0x00170dd0: definition moved into src/anon/unit_0016e8f8.cpp
 
 extern u8 D_01c5f480;
-void func_00185138(u32, void*, s32, float);
+void YS__OBJ__get_move_to_space_pos(u32, void*, s32, float);
 void func_00171640(u32* p);  // 0x00171640: definition moved into src/anon/unit_00170f58.cpp
 
 // bsearch over 8-byte entries; returns p + entry offset.
@@ -55,7 +55,7 @@ extern u8 D_0031eec8;
 u8* func_002fd248(u32, void*, u32, u32, void*);
 // 00191f20: moved to src/yasui/libys/message.cpp
 
-u32* func_001947c0(u32, u32, u32, u32);
+u32* YS__AREAINFO__Get(u32, u32, u32, u32);
 u32 u_call4_00194830(u32 a, u32 b, u32 c, u32 d);  // 0x00194830: definition moved into src/anon/unit_00194790.cpp
 
 extern u8 D_00350388;
@@ -98,7 +98,7 @@ extern u32 D_01d49980[];
 s32 func_001c9db0(u32 x);  // 0x001c9db0: definition moved into src/yasui/libys/sacrifice.cpp
 
 s32 func_00197920(void);
-s32 func_0017a6c8(void*);
+s32 YS__PLAYER__IsMotionCapture(void*);
 void YS__SACRIFICE__WaitStable(void* a);  // 0x001c9e50: definition moved into src/yasui/libys/sacrifice.cpp
 
 extern u8 D_003524b8;

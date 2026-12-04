@@ -35,8 +35,8 @@ void func_0013ef70(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 0013ef80 from src/anon/tiny.cpp
 extern u8 D_00348700_g asm("D_00348700");
 namespace n0013ef80 {
-u32 func_0013ef80(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0013ef80jjjj");
-u32 func_0013ef80(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__JumpEffect__outIsExist(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26dk__JumpEffect__outIsExistjjjj");
+u32 dk__JumpEffect__outIsExist(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -66,8 +66,8 @@ extern u8 D_00348700 asm("D_00348700");
 extern void* D_0032b96c asm("D_0032b96c");
 void func_0013ef90(void) asm("func_0013ef90");
 void func_00102788(void*, u32, u32, void*) asm("func_00102788");
-void func_0013efe8(void) asm("func_0013efe8");
-void func_0013efe8(void) {
+void dk__JumpEffect__outInit(void) asm("dk__JumpEffect__outInit");
+void dk__JumpEffect__outInit(void) {
     D_00348700 = 0;
     func_00102788(D_0032b96c, 0, 300000, (void*)func_0013ef90);
 }
@@ -210,7 +210,7 @@ void func_0013f1e8(u32 a0) {
 namespace n0013f230 {
 u32 dk__JumpEffect__out(void) asm("_Z19dk__JumpEffect__outv");
 u32 dk__JumpEffect__out(void) {
-    func_0013efe8();
+    dk__JumpEffect__outInit();
     u32 v0 = func_00102c80();
     u32 a0 = *(u32*)(v0 + 4);
     u32 a2 = 0x00040000;
@@ -273,7 +273,7 @@ void func_0013f330(u32 a0) {
 namespace n0013f378 {
 u32 func_0013f378(void) asm("_Z13func_0013f378v");
 u32 func_0013f378(void) {
-    func_0013efe8();
+    dk__JumpEffect__outInit();
     u32 v0 = func_00102c80();
     u32 a0 = *(u32*)(v0 + 4);
     u32 a2 = 0x00040000;
@@ -328,13 +328,13 @@ void jumpEffectIn_task(void* task) {
 
 // ---- 0013f498 from src/anon/batch_w21.cpp
 namespace n0013f498 {
-void func_0013efe8(void) asm("func_0013efe8");
+void dk__JumpEffect__outInit(void) asm("dk__JumpEffect__outInit");
 u8* func_00102c80(void) asm("func_00102c80");
 void func_00102788(u32, u32, u32, void*) asm("func_00102788");
 void func_0013f428(void) asm("func_0013f428");
 void func_0013f498(void) asm("func_0013f498");
 void func_0013f498(void) {
-    func_0013efe8();
+    dk__JumpEffect__outInit();
     func_00102788(*(u32*)(func_00102c80() + 4), 0, 300000, (void*)func_0013f428);
 }
 }  // namespace n0013f498
@@ -385,8 +385,8 @@ void func_0013f538(W538* a0, u32 a1, u32 a2, u32 a3) {
 namespace n0013f558 {
 f32 func_0013fd10(void*) asm("func_0013fd10");
 void func_0013f828(void*) asm("func_0013f828");
-void func_0013f888(void*, void*, u32) asm("func_0013f888");
-void func_0013f5f0(void*) asm("func_0013f5f0");
+void dk__ObjCamera__calcEyeTarget(void*, void*, u32) asm("dk__ObjCamera__calcEyeTarget");
+void dk__ObjCamera__setDefaultFovRoll(void*) asm("dk__ObjCamera__setDefaultFovRoll");
 void func_0013f608(void*) asm("func_0013f608");
 void func_0013f648(void*) asm("func_0013f648");
 void func_0013f558(u8* p) asm("func_0013f558");
@@ -402,8 +402,8 @@ void func_0013f558(u8* p) {
         *(f32*)(p + 80) = x;
         *(f32*)(p + 76) = x;
         func_0013f828(p);
-        func_0013f888(p, p + 128, 0);
-        func_0013f5f0(p);
+        dk__ObjCamera__calcEyeTarget(p, p + 128, 0);
+        dk__ObjCamera__setDefaultFovRoll(p);
         func_0013f608(p);
         func_0013f648(p);
     }
@@ -412,8 +412,8 @@ void func_0013f558(u8* p) {
 
 // ---- 0013f5f0 from src/anon/tiny_leaf_fpu.cpp
 namespace n0013f5f0 {
-void func_0013f5f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0013f5f0jjjj");
-void func_0013f5f0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__ObjCamera__setDefaultFovRoll(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32dk__ObjCamera__setDefaultFovRolljjjj");
+void dk__ObjCamera__setDefaultFovRoll(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     f32 f0 = 0.0f, f1 = 0.0f;
     f0 = *(f32*)((u32)r4 + (s32)(220));
@@ -601,24 +601,24 @@ static inline Vq operator*(const Vq& a, f32 s) {
 }
 extern f32 D_00349e10 asm("D_00349e10");
 extern f32 D_004573dc asm("D_004573dc");
-void func_0011b6a8(M4*) asm("func_0011b6a8");
+void fmatrix_set_identity(M4*) asm("fmatrix_set_identity");
 void func_0011b720(M4*, f32) asm("func_0011b720");
-f32 func_0017ce80(f32, f32, f32) asm("func_0017ce80");
+f32 YS__MATH__TurnRadian(f32, f32, f32) asm("YS__MATH__TurnRadian");
 void func_0013f648(u8*) asm("func_0013f648");
-void func_0013f888(u8* p, V4* pos, u8 mode) asm("func_0013f888");
-void func_0013f888(u8* p, V4* pos, u8 mode) {
+void dk__ObjCamera__calcEyeTarget(u8* p, V4* pos, u8 mode) asm("dk__ObjCamera__calcEyeTarget");
+void dk__ObjCamera__calcEyeTarget(u8* p, V4* pos, u8 mode) {
     f32 d = *(f32*)(p + 0x48) - *(f32*)(p + 0xd0);
     f32 h = *(f32*)(p + 0xd8) * (d * d);
     if (mode == 1) *(f32*)(p + 0x4c) = *(f32*)(p + 0x50);
     else {
         f32 dt = D_00349e10;
-        *(f32*)(p + 0x4c) = func_0017ce80(*(f32*)(p + 0x4c), *(f32*)(p + 0x50), D_004573dc * dt);
+        *(f32*)(p + 0x4c) = YS__MATH__TurnRadian(*(f32*)(p + 0x4c), *(f32*)(p + 0x50), D_004573dc * dt);
     }
     V4 v;
     v.w = v.y = v.x = 0.0f;
     v.z = *(f32*)(p + 0x48);
     M4 m;
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     func_0011b720(&m, *(f32*)(p + 0x4c));
     ApplyTo(&v, &m, &v);
     VAddTo((V4*)(p + 0x60), pos, &v);

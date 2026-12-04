@@ -155,10 +155,10 @@ extern W1654Ob** D_00457478;
 void func_00108698(W1654Gs*);
 void func_00144860(W1654Box*, W1654Box*, W1654Box*);
 s32 func_00146730(void*, W1654Box*);
-s32 func_00146088(W1654Mgr*, W1654Box*);
-void func_00146080(W1654Mgr*, s16*);
+s32 dk__OctDrawFile__occlusionCulling(W1654Mgr*, W1654Box*);
+void dk__OctDrawFile__sethitTableAddress(W1654Mgr*, s16*);
 void func_00148c50(W1654Mgr*, s32, W1654Box*, s32*, u8, W1654Ob**);
-void func_0011de88(s32, W1654Gs*, s16*, W1654Ob**, s32);
+void kn__ModelObj__drawShadow(s32, W1654Gs*, s16*, W1654Ob**, s32);
 
 void func_00148ef0(W1654Mgr* m, W1654Ob** list, s32 n)
 {
@@ -180,7 +180,7 @@ void func_00148ef0(W1654Mgr* m, W1654Ob** list, s32 n)
     box.y1 += h + h;
     box.y1 += o->boxGrow;
     if (!func_00146730(m->frustum, &box)) return;
-    if (func_00146088(m, &box) == 1) return;
+    if (dk__OctDrawFile__occlusionCulling(m, &box) == 1) return;
     if (o->flags & 0x40) {
         g.flags |= 1;
         g.col[0] = o->color[0];
@@ -196,14 +196,14 @@ void func_00148ef0(W1654Mgr* m, W1654Ob** list, s32 n)
     D_00457480 = g;
     D_00457478 = list;
     cnt = 0;
-    func_00146080(m, idx);
+    dk__OctDrawFile__sethitTableAddress(m, idx);
     idx[0] = -1;
     func_00148c50(m, 0, &box, &cnt, b, list);
     idx[cnt] = -1;
     g.c[0] = g.c[1] = g.c[2] = -128;
     g.c[3] = -1;
     g.flags |= 2;
-    func_0011de88(m->x21352, &g, idx, list, mode);
+    kn__ModelObj__drawShadow(m->x21352, &g, idx, list, mode);
 }
 }
 }  // namespace n00148ef0

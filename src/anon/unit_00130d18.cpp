@@ -41,16 +41,16 @@ struct Obj { s32 x0; Cam* cam; };
 struct Arg { u8 pad[24]; Obj* owner; };
 union UF { f32 f; u8 c; };
 extern UF D_00347b70 asm("D_00347b70");
-void func_00127cf8(void*) asm("func_00127cf8");
+void kn__Motion__clearIKAdjustResult(void*) asm("kn__Motion__clearIKAdjustResult");
 void func_00128480(Obj*, Arg*) asm("func_00128480");
 void kn__MotionPrototype0__setFcurveValue(Obj*, Arg*, f32) asm("kn__MotionPrototype0__setFcurveValue");
 void func_00130c18(Obj*, f32) asm("func_00130c18");
 void func_0012d728(Obj*, Arg*, Mtx*, void*, void*) asm("func_0012d728");
 void func_00129c38(Obj*, Arg*, Mtx*, void*, void*) asm("func_00129c38");
 /*TARGET 00130d28*/
-void func_00130d28(Obj* o, Arg* a, const Mtx* mtx, void* p3, void* p4, f32 t) asm("func_00130d28");
-void func_00130d28(Obj* o, Arg* a, const Mtx* mtx, void* p3, void* p4, f32 t) {
-    func_00127cf8(p4);
+void kn__MotionPrototype0__calc(Obj* o, Arg* a, const Mtx* mtx, void* p3, void* p4, f32 t) asm("kn__MotionPrototype0__calc");
+void kn__MotionPrototype0__calc(Obj* o, Arg* a, const Mtx* mtx, void* p3, void* p4, f32 t) {
+    kn__Motion__clearIKAdjustResult(p4);
     t += o->cam->a * 60.0f / o->cam->c;
     D_00347b70.f = o->cam->a + t * o->cam->c / 60.0f;
     if (a->owner != o) func_00128480(o, a);

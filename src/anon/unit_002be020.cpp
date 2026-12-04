@@ -87,16 +87,16 @@ void Libretto::leaveAllObj() {
 
 // ---- 002be190 from src/anon/batch_w81.cpp
 namespace n002be190 {
-u8* func_00168b38(u32, s32, u32) asm("func_00168b38");
+u8* bar_find_nth(u32, s32, u32) asm("bar_find_nth");
 void func_002eedc0(u32, u32, f32) asm("func_002eedc0");
 void func_002eedd8(u32, u32, f32) asm("func_002eedd8");
 void func_002be190(u8* o, s32 idx, u32* list, s32 n) asm("func_002be190");
 void func_002be190(u8* o, s32 idx, u32* list, s32 n) {
     u32 t = ((u32*)(o + 44))[idx];
-    func_002eedc0(t, *(u32*)(func_00168b38(*(u32*)(o + 104), -1, list[0]) + 8), 0.0f);
+    func_002eedc0(t, *(u32*)(bar_find_nth(*(u32*)(o + 104), -1, list[0]) + 8), 0.0f);
     s32 i;
     for (i = 1; i < n; i++) {
-        func_002eedd8(t, *(u32*)(func_00168b38(*(u32*)(o + 104), -1, list[i]) + 8), 0.0f);
+        func_002eedd8(t, *(u32*)(bar_find_nth(*(u32*)(o + 104), -1, list[i]) + 8), 0.0f);
     }
 }
 }  // namespace n002be190
@@ -125,7 +125,7 @@ void func_002be258(u32 a0, u32 a1, u32 a2, s32 a3, u32 a4, u32 a5, u32 a6, u32 a
     u32 a2v = *(u32*)s17;
 
 L290:
-    u32 h = func_00168b38(*(u32*)(s19 + 104), -1, a2v);
+    u32 h = bar_find_nth(*(u32*)(s19 + 104), -1, a2v);
     s16 = s16 - 1;
     s17 = s17 + 4;
     func_002eedd8(s18, *(u32*)(h + 8), 0.0f);
@@ -165,7 +165,7 @@ void func_002be318(u32 a0, u32 a1, kn::FVector* a2) {
 namespace n002be340 {
 void* func_001050d8(u32) asm("func_001050d8");
 void func_002bd998(void*, u32) asm("func_002bd998");
-u8* func_00102c48(s32, s32, void*, s32) asm("func_00102c48");
+u8* FIELD__CreateThread(s32, s32, void*, s32) asm("FIELD__CreateThread");
 void func_002be3a8(void) asm("func_002be3a8");
 void task_end_002be3c8(void*) asm("_ZN8worldmap8Libretto14finalizeThreadEP4TASK");
 void func_002be428(void) asm("func_002be428");
@@ -174,7 +174,7 @@ void func_002be340(u32 a) asm("func_002be340");
 void func_002be340(u32 a) {
     void* o = func_001050d8(108);
     func_002bd998(o, a);
-    u8* r = func_00102c48(1, 15000, (void*)func_002be3a8, 8192);
+    u8* r = FIELD__CreateThread(1, 15000, (void*)func_002be3a8, 8192);
     *(void**)(r + 48) = (void*)task_end_002be3c8;
     func_00102c18(1, 61000, (void*)func_002be428);
 }
@@ -292,12 +292,12 @@ void Libretto::waitFlush() {
 // ---- 002be568 from src/anon/batch_w24.cpp
 namespace n002be568 {
 void func_002baa60(u8*) asm("func_002baa60");
-u32* func_00168b38(u32, s32, u32) asm("func_00168b38");
+u32* bar_find_nth(u32, s32, u32) asm("bar_find_nth");
 void func_002baa08(u32, u32, s32, s32) asm("func_002baa08");
 void func_002be568(u8* p, u32 x) asm("func_002be568");
 void func_002be568(u8* p, u32 x) {
     func_002baa60(p);
-    u32* r = func_00168b38(*(u32*)(p + 104), -1, x);
+    u32* r = bar_find_nth(*(u32*)(p + 104), -1, x);
     func_002baa08(r[2], r[3], 16383, 64);
 }
 }  // namespace n002be568
@@ -340,8 +340,8 @@ u32 func_002be5f8() {
 // ---- 002be630 from src/anon/batch_w1790_gnsa.cpp
 namespace n002be630 {
 struct W1790V4 { f32 x, y, z, w; };
-void func_0017f488(int, int, float, float) asm("_Z13func_0017f488iiff");
-s32 func_0016b740(s32) asm("func_0016b740");
+void YS__MOTION__start_2(int, int, float, float) asm("_Z19YS__MOTION__start_2iiff");
+s32 YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void YS__OBJ__attach(u32, u32, u32, u32) asm("_Z15YS__OBJ__attachjjjj");
 void wtarget_0016b070(u32, W1790V4*) asm("_Z16wtarget_0016b070jjjj");
 void func_002fd188(void (*)()) asm("func_002fd188");
@@ -351,7 +351,7 @@ extern W1790V4 D_01e2bc30 asm("D_01e2bc30");
 extern s32 D_0034e948 asm("D_0034e948");
 void func_002be630(void) asm("func_002be630");
 void func_002be630(void) {
-    s32 v = func_0016b740(931);
+    s32 v = YS__OBJ__SearchByEntry(931);
     s32 o = D_0034e948;
     YS__OBJ__attach(o, v, 0x4002, 0);
 
@@ -362,7 +362,7 @@ void func_002be630(void) {
         func_002fd188(D_002be6e8);
     }
     wtarget_0016b070(o, &D_01e2bc30);
-    func_0017f488(o + 320, 156, 0.0f, 0.0f);
+    YS__MOTION__start_2(o + 320, 156, 0.0f, 0.0f);
 }
 }  // namespace n002be630
 

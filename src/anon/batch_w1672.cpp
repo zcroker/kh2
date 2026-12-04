@@ -33,7 +33,7 @@ void wp_ctor_w1672(u8*, u32, u32, u32, u32) asm("_ZN2YS10WORLDPOINT16GetDisableR
 s32 get_part_num_w1672(u8*) asm("_ZN2YS3OBJ12get_part_numEv");
 void func_002cb3f8(u8* p, u32 a1, u32 a2);  // 0x002cb3f8: definition moved into src/anon/unit_002cb200.cpp
 
-void f17f488_w1672(u8*, int, float, float) asm("_Z13func_0017f488iiff");
+void f17f488_w1672(u8*, int, float, float) asm("_Z19YS__MOTION__start_2iiff");
 u32 GetSystemPax_w1672(void) asm("_ZN2YS6EFFECT12GetSystemPaxEv");
 u32 ryj__PAX__start(u32, u32, u32, u32, u32, u8*);
 void func_001a1b30(u32, u32);

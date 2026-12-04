@@ -9,16 +9,16 @@ u32 D_0033cc08_def asm("D_0033cc08") = 0;
 // ---- 001060b8 (from src/anon/batch_w3684.cpp)
 namespace n001060b8 {
 extern u8 D_0033cc18[] asm("D_0033cc18");
-void func_00106108(void*) asm("func_00106108");
+void kn__MemoryAllocator__reset(void*) asm("kn__MemoryAllocator__reset");
 struct S { void* vt; u32 a; u32 b; };
-void func_001060b8(S* q, u32 a1, u32 a2) asm("func_001060b8");
-void func_001060b8(S* q, u32 a1, u32 a2) {
+void kn__MemoryAllocator__MemoryAllocator_base(S* q, u32 a1, u32 a2) asm("kn__MemoryAllocator__MemoryAllocator_base");
+void kn__MemoryAllocator__MemoryAllocator_base(S* q, u32 a1, u32 a2) {
     register S* p asm("$4") = q;
     asm("" : "+r"(p));
     p->vt = D_0033cc18;
     p->b = a2;
     p->a = a1;
-    func_00106108(p);
+    kn__MemoryAllocator__reset(p);
 }
 }  // namespace n001060b8
 
@@ -26,25 +26,25 @@ void func_001060b8(S* q, u32 a1, u32 a2) {
 // ---- 001060e0 (from src/anon/batch_w3684.cpp)
 namespace n001060e0 {
 extern u8 D_0033cc18[] asm("D_0033cc18");
-void func_00106108(void*) asm("func_00106108");
+void kn__MemoryAllocator__reset(void*) asm("kn__MemoryAllocator__reset");
 struct S { void* vt; u32 a; u32 b; };
-void func_001060e0(S* q, u32 a1, u32 a2) asm("func_001060e0");
-void func_001060e0(S* q, u32 a1, u32 a2) {
+void kn__MemoryAllocator__MemoryAllocator(S* q, u32 a1, u32 a2) asm("kn__MemoryAllocator__MemoryAllocator");
+void kn__MemoryAllocator__MemoryAllocator(S* q, u32 a1, u32 a2) {
     register S* p asm("$4") = q;
     asm("" : "+r"(p));
     p->vt = D_0033cc18;
     p->b = a2;
     p->a = a1;
-    func_00106108(p);
+    kn__MemoryAllocator__reset(p);
 }
 }  // namespace n001060e0
 
 
 // ---- 00106108 (from src/anon/tiny_auto80.cpp)
 namespace n00106108 {
-void func_00106108(u32, u32, u32, u32) asm("func_00106108");
-void func_00106108(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00106108");
-void func_00106108(u32 a0, u32 a1, u32 a2, u32 a3) {
+void kn__MemoryAllocator__reset(u32, u32, u32, u32) asm("kn__MemoryAllocator__reset");
+void kn__MemoryAllocator__reset(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__MemoryAllocator__reset");
+void kn__MemoryAllocator__reset(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13, r14, r15;
     r15 = *(volatile u32*)((u32)r4 + (s32)(4));
     r14 = (u32)((s32)r4 + (20));
@@ -78,8 +78,8 @@ void func_00106148(u8** p) { *p = D_0033cc18; }
 namespace n00106158 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00106420");
 extern u8 D_0033cc18 asm("D_0033cc18");
-u32 func_00106158(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00106158");
-u32 func_00106158(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 kn__MemoryAllocator__deletingDtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("kn__MemoryAllocator__deletingDtor");
+u32 kn__MemoryAllocator__deletingDtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_0033cc18;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -90,7 +90,7 @@ u32 func_00106158(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // ---- 00106178 (from src/anon/auto80_199_queue.cpp)
 namespace n00106178 {
-void func_001060e0(u32, u32, u32) asm("func_001060e0");
+void kn__MemoryAllocator__MemoryAllocator(u32, u32, u32) asm("kn__MemoryAllocator__MemoryAllocator");
 u32 func_00106178(u32 a0, u32 a1) asm("func_00106178");
 u32 func_00106178(u32 a0, u32 a1) {
     u32 s0 = (a0 + 15u) & ~15u;
@@ -102,7 +102,7 @@ u32 func_00106178(u32 a0, u32 a1) {
     u32 arg1 = s0 + 48u;
 
     if (ok) {
-        func_001060e0(arg0, arg1, a2);
+        kn__MemoryAllocator__MemoryAllocator(arg0, arg1, a2);
         v0 = s0;
     }
 

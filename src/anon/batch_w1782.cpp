@@ -33,8 +33,8 @@ struct Q134668 {
 struct O134668 { Q134668 a, b, c, d, e, f, g; };
 
 extern "C" {
-u8* func_00106a60(s32);
-V11a858 func_00107388(u8*);
+u8* kn__getCamera(s32);
+V11a858 kn__Camera__getEyeFromMatrix(u8*);
 extern Q134668 D_00347ce0;
 
 // Merge two boxes: componentwise min of the first corner, max of the second.

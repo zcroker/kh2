@@ -269,7 +269,7 @@ typedef struct W1925_It { u8 pad[2]; u8 type; u8 flags; u8 pad2[0xc]; u16 v; u16
 extern W1925_G2 D_0032bb30 asm("D_0032bb30");
 extern W1925_G1 D_0032e020 asm("D_0032e020");
 static inline bool W1925_isf(W1925_It* it) { return it->flags & 1; }
-void func_001815d0(s32) asm("func_001815d0");
+void YS__PROGRESS__CheckPooh(s32) asm("YS__PROGRESS__CheckPooh");
 void YS__PROGRESS__CheckLM(void) asm("YS__PROGRESS__CheckLM");
 void func_001a3168(s32, s32, s32) asm("_ZN2YS4ITEM6CanGetEiii");
 void func_001a38b8(W1925_It*) asm("func_001a38b8");
@@ -290,7 +290,7 @@ void YS__ITEM__GetBackyard(s32 id, s32 n)
         had = g->cnt[it->id];
         g->cnt[it->id] += n;
     }
-    if (id == 32) func_001815d0(-1);
+    if (id == 32) YS__PROGRESS__CheckPooh(-1);
     switch (it->type) {
     case 0: func_001a39c8(id); return;
     case 21: func_001a38b8(it); return;
@@ -435,7 +435,7 @@ extern u8 D_0032e020 asm("D_0032e020");
 u32 func_001a8bd0(...) asm("func_001a8bd0");
 u32 func_001a8c10(...) asm("func_001a8c10");
 u32 YS__SAVERAM_BATTLE__get_partram(u32 a0, u32 a1) asm("YS__SAVERAM_BATTLE__get_partram");
-void func_00188ac8(u32 a0) asm("func_00188ac8");
+void YS__PARTRAM__recharge(u32 a0) asm("YS__PARTRAM__recharge");
 u8* func_001a80c8(u32) asm("func_001a80c8");
 u32 func_00192048(...) asm("func_00192048");
 u32 func_00192c90(u32 a0, u32 a1) asm("func_00192c90");
@@ -449,7 +449,7 @@ void func_001a3710() {
         s0 = s0 + 1;
         u32 p = YS__SAVERAM_BATTLE__get_partram((u32)&D_0032e020, v);
         if (p) {
-            func_00188ac8(p);
+            YS__PARTRAM__recharge(p);
         }
     } while (s0 < 4);
 }

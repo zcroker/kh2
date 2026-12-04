@@ -25,7 +25,7 @@ struct IV174 { f32 x, y, z; s32 w; };
 union PU174 { IV174* p; f32 f; };
 extern IV174 D_01c5f480;
 u8* kn__getProjection(s32);  // buffer_get_256
-u8* func_00106a60(s32);  // buffer_get_by_index
+u8* kn__getCamera(s32);  // buffer_get_by_index
 void func_002f47d8(void*, void*, void*, u32);  // mat4_transform_perspective
 static inline void mulmat174(M174* d, const void* a, const void* b) {
     asm volatile(
@@ -45,8 +45,8 @@ u8* func_00176fb0(u8*, s32);
 s32 func_001a0920(u8*, u8*);
 void YS__CHOOSE_ATTACK__CHOOSE_ATTACK(Tmp178*, u8*, u32);
 u8* func_001cde58(Tmp178*);
-void func_00177008(u8*, u8*, u32);
-void func_0017f488(u8*, u16, f32, f32);
+void YS__PARTY__partyattack(u8*, u8*, u32);
+void YS__MOTION__start_2(u8*, u16, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
 void func_001bbd58(u8*);
 void func_00178e80(void);
@@ -57,11 +57,11 @@ extern u8* D_00351068;
 extern u32 D_01c60528[2];
 extern f32 D_01c60520;
 extern u32 D_0034ebc8[];
-void func_00175670(u8*, u32, s32, u32);
+void YS__PARTY__ctor_b(u8*, u32, s32, u32);
 u8* func_0016a070(u8*);
 u8* func_001a1540(u8*);
 u8* func_0016f6a0(u32, s32);
-void func_00176168(u8*, u8*, s32);
+void YS__PARTY__set_weapon(u8*, u8*, s32);
 
 // 0017d968: moved to src/yasui/libys/friend.cpp
 
@@ -70,15 +70,15 @@ struct Slot180 { u8 pad[32]; };
 struct Obj180 { u8 pad[8]; u8* body; u8 pad2[248]; u32 active : 1; };
 s32 func_0019bad8(u8*);
 Ent180* func_0016bba8(u8*, s32, Ent180*);
-void func_0011c148(Slot180*, u32, u16, s32, s32, f32);
-void func_0011c210(Slot180*);
+void kn__IKAdjust__set(Slot180*, u32, u16, s32, s32, f32);
+void kn__IKAdjust__terminate(Slot180*);
 
 // 001808c0: moved to src/anon/unit_00180408.cpp
 
 struct V185 { f32 x, y, z, w; };
 void func_001980d0(u8*, u32, s32, V185*, f32);
 void func_001a93b0(u8*, u32);
-u8* func_00185920(u32, u32, s32);
+u8* YS__WEAPON_MSET__GetFilename(u32, u32, s32);
 u32 func_001708f8(u8*, s32);
 void func_0017ebe8(u8*, u32);
 void func_0017fd30(u8*, u8*);
@@ -100,11 +100,11 @@ s32 func_001de2e0(u32*, u64);
 void YS__BTLOBJ__bind_hitmark(u8*, u32*, s32);
 
 // Applies a hit result and sets the matching reaction bit.
-u8* func_0018da18(u8* o, u8* act, u8* info);  // 0x0018da18: definition moved into src/anon/unit_0018d050.cpp
+u8* YS__ATTACK__force_strike(u8* o, u8* act, u8* info);  // 0x0018da18: definition moved into src/anon/unit_0018d050.cpp
 
-s32 func_00192440(u8*, s32);  // is_byte_lt25
-u32 func_00192498(u8*, s32);  // read_u16_be
-u8* func_00192388(u8*);  // skip_control_codes
+s32 YS__MESSAGE__is_control_code(u8*, s32);  // is_byte_lt25
+u32 YS__MESSAGE__get_short(u8*, s32);  // read_u16_be
+u8* YS__MESSAGE__each(u8*);  // skip_control_codes
 
 // Walks the node list, forwarding type-5 nodes to the listener; stops at type 0 or 16.
 void func_001aa558(u8* o);  // 0x001aa558: definition moved into src/anon/unit_001a9130.cpp
@@ -112,7 +112,7 @@ void func_001aa558(u8* o);  // 0x001aa558: definition moved into src/anon/unit_0
 s32 func_001b5858(u8*);
 s32 func_001b5cb8(u8*);
 u8* YS__OBJ__Each(u8*);
-void func_0016cab8(u8*);
+void YS__VM__dtor(u8*);
 void func_0016c7d8(u8*);
 void func_001de450(u8*);
 void func_001c9770(void);

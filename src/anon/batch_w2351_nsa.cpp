@@ -36,13 +36,13 @@ struct Ctx2040 { u8 pad[8]; void* f8; };
 typedef void (*EntFn2040)(Ent2040*, Res2040*);
 
 extern "C" {
-s32 func_0018d940(Ctx2040*, Ent2040*);
+s32 YS__ATTACK__is_strike(Ctx2040*, Ent2040*);
 Info2040* func_00112f88(Ent2040**);
 void YS__COLLISION__set(Q2040*, Ent2040*, Info2040*);
 f32 func_0018a970(Q2040*, V2040);
 Res2040* YS__ATTACK__strike(Ctx2040*, Ent2040*, u16, u8);
-void func_0018ca10(Res2040*);
-void* func_0016ac80(void*, s32, V2040*, s32, s32);
+void YS__DAMAGE__Free(Res2040*);
+void* YS__OBJ__start_effect_at(void*, s32, V2040*, s32, s32);
 V2040* func_001dc648(void*);
 V2040 YS__MATH__VectorToAngle(const V2040&);
 void YS__HITMARK__Add(void*);
@@ -67,7 +67,7 @@ void YS__MAGIC__Reset(void);
 void func_002533e0(s32, const void*);
 void AREA__MapJump(Sel*, u32, s32, s32, s32);
 void YS__RECOV__Exec(s32);
-void func_00149fe0(s32, u32);
+void dk__Field__WorldMapStart(s32, u32);
 void func_0014a138(s32);
 void Tz__CampMenu__Start(s32, s32);
 extern s8 D_01c62fa0;
@@ -101,5 +101,5 @@ void func_00138d48(Spr*, f32, f32, f32, f32);
 
 // Takes the next sprite slot of list idx (creating the sprite on first use), positions it,
 // sets its alpha from the fade level and records the info flag for the slot.
-Spr* func_0013b5d0(u8* self, s32 idx, s32 c, SprInfo* info, u8 changed, s32 x, s32 y, s32 tag, f32 scale, u32 col, s32 mode);  // 0x0013b5d0: definition moved into src/anon/unit_0013a8b8.cpp
+Spr* dk__COMMAND_DRAW__open(u8* self, s32 idx, s32 c, SprInfo* info, u8 changed, s32 x, s32 y, s32 tag, f32 scale, u32 col, s32 mode);  // 0x0013b5d0: definition moved into src/anon/unit_0013a8b8.cpp
 }

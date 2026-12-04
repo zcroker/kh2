@@ -92,17 +92,17 @@ DamageRec* func_0018c8b8(void) {
     return d;
 }
 
-void func_0018c960(DamageRec* d, DmgSrc* src, u8* prm, u32 target, u32 attr);
+void YS__DAMAGE__set(DamageRec* d, DmgSrc* src, u8* prm, u32 target, u32 attr);
 
 DamageRec* YS__DAMAGE__Alloc(DmgSrc* src, u8* prm, u32 target, u32 attr) {
     DamageRec* d = func_0018c8b8();
-    func_0018c960(d, src, prm, target, attr);
+    YS__DAMAGE__set(d, src, prm, target, attr);
     return d;
 }
 
 void func_0018ce08(DamageRec* o);
 
-void func_0018c960(DamageRec* d, DmgSrc* src, u8* prm, u32 target, u32 attr) {
+void YS__DAMAGE__set(DamageRec* d, DmgSrc* src, u8* prm, u32 target, u32 attr) {
     d->src = src;
     d->prm = prm;
     u32 t = *(u32*)((u8*)src + 8);
@@ -127,7 +127,7 @@ void func_0018c960(DamageRec* d, DmgSrc* src, u8* prm, u32 target, u32 attr) {
     }
 }
 
-void func_0018ca10(DamageRec* d) {
+void YS__DAMAGE__Free(DamageRec* d) {
     s32 n = D_01c60bf0.list.n;
     D_01c60bf0.list.n = n + 1;
     D_01c60bf0.list.free[n] = d - D_01c60bf0.e;
@@ -184,7 +184,7 @@ s32 DAMAGE::is_normal() const {
 
 extern "C" {
 
-void func_0018cd28(DamageRec* d, f32* x, f32* y);
+void YS__DAMAGE__get_blow(DamageRec* d, f32* x, f32* y);
 
 // Knock-back distance of the hit.
 f32 YS__DAMAGE__get_hitback(DamageRec* self) {
@@ -193,7 +193,7 @@ f32 YS__DAMAGE__get_hitback(DamageRec* self) {
     f32 r = D_00352130->f30;
     switch (YS::DAMAGE::GetReactionType(self->type)) {
     case 4:
-        func_0018cd28(self, &pv->y, &pv->z);
+        YS__DAMAGE__get_blow(self, &pv->y, &pv->z);
         pv->x = 0.0f;
         r = DmgLength(pv) * D_00352130->f2c;
         break;
@@ -219,7 +219,7 @@ f32 YS__DAMAGE__get_hitback(DamageRec* self) {
     return r;
 }
 
-void func_0018cd28(DamageRec* d, f32* x, f32* y) {
+void YS__DAMAGE__get_blow(DamageRec* d, f32* x, f32* y) {
     *x = *(f32*)((u8*)D_00352130 + 36);
     *y = *(f32*)((u8*)D_00352130 + 40);
     if (YS::DAMAGE::GetReactionType(d->type) != 4) return;

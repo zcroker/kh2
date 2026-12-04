@@ -7,7 +7,7 @@ struct VObj;
 struct VObjVt { void* a; void* b; s32 (*get)(VObj*); };
 struct VObj { VObjVt* vt; };
 struct Ent { u8 pad[8]; u32 v; };
-Ent* func_00168b38(u32, s32, s32);
+Ent* bar_find_nth(u32, s32, s32);
 void func_002ef180(void*, f32, f32);
 struct E2 { u8 pad[8]; VObj* o; u32 c; f32 f; f32 g; };
 

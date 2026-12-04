@@ -56,7 +56,7 @@ struct M {
         return r;
     }
 };
-M* func_0011b6a8(M*);
+M* fmatrix_set_identity(M*);
 M* func_0011b720(M*, f32);
 M* func_0011b7b0(M*, V*);
 struct O;
@@ -67,10 +67,10 @@ s32 func_0019c090(O*);
 s32 func_0016a070(O*);
 V func_0017fe10(void*, f32);
 void func_0016b0e0(void*, u32, M*) asm("YS__OBJ__get_bone_matrix");
-void func_00193be8(O*, V*, void*, M*);
+void YS__OBJ__make_matrix_sub(O*, V*, void*, M*);
 void func_00193d38(O*, M*) asm("YS__OBJ__make_matrix_lk");
 void func_001b78d0(void*);
-void func_00193e88(O*);
+void YS__OBJ__make_draw_matrix(O*);
 extern u8 D_01c61ae0[];
 struct O12 { u8 pad[8]; u32 flags; };
 struct O {
@@ -110,10 +110,10 @@ void func_00193608(O* o)
     M m2;
     M m3;
     if (func_0019c400(o)) {
-        func_0011b6a8(&m);
+        fmatrix_set_identity(&m);
         m = *func_0011b7b0(&m, &o->rot);
     } else {
-        func_00193be8(o, &o->rot, D_01c61ae0, &m);
+        YS__OBJ__make_matrix_sub(o, &o->rot, D_01c61ae0, &m);
     }
     scale = o->v48 * o->v48.w * o->f2256;
     scale.w = 1.0f;
@@ -121,7 +121,7 @@ void func_00193608(O* o)
     if (func_001c0cd8(o)) {
         const f32 k = -1.0f;
         a = func_0017fe10(o->v320, k);
-        func_0011b6a8(&m2);
+        fmatrix_set_identity(&m2);
         m2 = *func_0011b720(&m2, a.w);
         m2.r[3] = o->pos + a;
         m2.r[3].w = 1.0f;
@@ -133,7 +133,7 @@ void func_00193608(O* o)
         m = m3 * m * m2;
         if ((u8)((o->h1398 >> 1) & 1)) {
             save = m.r[3];
-            func_00193be8(o, &o->rot, D_01c61ae0, &m);
+            YS__OBJ__make_matrix_sub(o, &o->rot, D_01c61ae0, &m);
             m.r[3] = save;
         }
     } else {
@@ -156,6 +156,6 @@ void func_00193608(O* o)
         d.w = 1.0f;
     }
     if (o->p2088) func_001b78d0(o->p2088);
-    func_00193e88(o);
+    YS__OBJ__make_draw_matrix(o);
 }
 }

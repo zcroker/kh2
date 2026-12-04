@@ -7,10 +7,10 @@ typedef void (*VV)(...);
 extern "C" {
 s32 func_001c0298(void*, void*);  // state_check5or6
 void* YS__ATTACK__strike(void*, void*, u32, u32);
-void func_0018e420(void*, void*, void*, void*, s32);
+void YS__ATTACK_WORK__hitmark(void*, void*, void*, void*, s32);
 void func_0018ef68(void*, void*, s32);
-void func_0018ca10(void*);  // alloc_from_pool_magic
-void func_0018e298(void** a0, void* a1, void* a2);  // 0x0018e298: definition moved into src/anon/unit_0018d050.cpp
+void YS__DAMAGE__Free(void*);  // alloc_from_pool_magic
+void YS__ATTACK_WORK__hit(void** a0, void* a1, void* a2);  // 0x0018e298: definition moved into src/anon/unit_0018d050.cpp
 }
 
 namespace w280_a1 {
@@ -70,7 +70,7 @@ static inline QWord MulV(const QMat& m, const QWord& v)
 extern "C" {
 f32 sinf(f32);
 f32 cosf(f32);
-QMat func_0011b558(const QWord*);
+QMat fmatrix_from_axis_angle(const QWord*);
 // 001074c0: moved to src/naka/libkn/camera.cpp
 }
 }
@@ -110,9 +110,9 @@ static inline QMat Mul(const QMat& a, const QMat& b)
 typedef void (*VF2)(u8*, QMat*);
 extern "C" {
 QWord func_0017fe10(u8*, f32);
-void func_0011b6a8(QMat*);
+void fmatrix_set_identity(QMat*);
 QMat* func_0011b720(QMat*, f32);
-void func_00193e88(u8* o);  // 0x00193e88: definition moved into src/anon/unit_00193be8.cpp
+void YS__OBJ__make_draw_matrix(u8* o);  // 0x00193e88: definition moved into src/anon/unit_00193be8.cpp
 }
 }
 

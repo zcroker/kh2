@@ -36,7 +36,7 @@ void func_001022c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 }
 
 // 0x1022e8: TASK end: runs the exit hook, frees the coroutine block and the task.
-void func_001022e8(u8* a0) {
+void TASK__finish(u8* a0) {
     Fn0 fn = (Fn0) * (u32*)(a0 + 48);
     if (fn != 0) {
         fn();
@@ -66,7 +66,7 @@ s32 func_00105550__102350(u8*) asm("func_00105550");
 void func_00105710__102350(void) asm("func_00105710");
 void func_001055b8__102350(C102350*) asm("_Z13func_001055b8Pv");
 C102350* func_00105728__102350(void) asm("func_00105728");
-void func_00102350(T102350* t)
+void TASK__exec(T102350* t)
 {
     C102350* c;
     s32 r;
@@ -124,7 +124,7 @@ extern "C" {
 // 0x1024b0: builds the task manager (288 bytes) from the allocator.
 extern u8 D_0032b950[];
 struct Allocator { void* (**vt)(Allocator*, u32, void*); };
-u32* func_001024b0(Allocator* a) {
+u32* TASK_MANAGER__allocTask(Allocator* a) {
     u32* p = (u32*)a->vt[0](a, 288, __builtin_return_address(0));
     p[1] = (u32)a;
     p[68] = 0;
@@ -138,7 +138,7 @@ u32* func_001024b0(Allocator* a) {
 
 // 0x102508: TASK_MANAGER::Create(void*, unsigned int).
 extern "C" void* func_00106178(void* mem, u32 size);
-extern "C" void func_001024b0_v(void* alloc) asm("func_001024b0");
+extern "C" void func_001024b0_v(void* alloc) asm("TASK_MANAGER__allocTask");
 class TASK_MANAGER {
 public:
     static void Create(void* mem, u32 size);
@@ -153,8 +153,8 @@ struct LNode { u8 p0[44]; s32 key; u8 p48[8]; LNode* link[2]; };  // link[0]=nex
 struct LHead { LNode* head; LNode* tail; };
 struct LList { u8 p0[8]; LHead ls; u8 p16[256]; LNode* cur; };
 static inline LNode* LNext(LHead* l, LNode* n) { if (!n) return l->head; return n->link[0]; }
-extern "C" void func_00102528(LList* l, LNode* n);
-void func_00102528(LList* l, LNode* n)
+extern "C" void TASK_MANAGER__insertTask(LList* l, LNode* n);
+void TASK_MANAGER__insertTask(LList* l, LNode* n)
 {
     LNode* pv = 0;
     LNode* c = 0;
@@ -196,10 +196,10 @@ extern "C" {
 struct Nd223 { u8 p[0x38]; Nd223* link[2]; };  // link[0]=next, link[1]=prev (as in 0x102528)
 struct Ls223 { Nd223* head; Nd223* tail; };
 struct Ow223 { u32 f0; u32 f4; Ls223 l; u8 q[0x110 - 16]; Nd223* cur; };
-extern void func_001022e8_n(Nd223*) asm("func_001022e8");
+extern void func_001022e8_n(Nd223*) asm("TASK__finish");
 
-void func_001025f8(Ow223* o, Nd223* n) asm("_Z13func_001025f8Pv");
-void func_001025f8(Ow223* o, Nd223* n) {
+void TASK_MANAGER__removeTask(Ow223* o, Nd223* n) asm("_Z24TASK_MANAGER__removeTaskPv");
+void TASK_MANAGER__removeTask(Ow223* o, Nd223* n) {
     if (n == o->cur) o->cur = n == 0 ? o->l.head : n->link[0];
     Ls223* l = &o->l;
     if (n->link[1] == 0) l->head = n->link[0]; else n->link[1]->link[0] = n->link[0];
@@ -209,13 +209,13 @@ void func_001025f8(Ow223* o, Nd223* n) {
 }
 
 // 0x102670
-void func_001025f8_bd(BD_VALUE*) asm("func_001025f8");
+void func_001025f8_bd(BD_VALUE*) asm("TASK_MANAGER__removeTask");
 void func_00102670(BD_VALUE* bd) { func_001025f8_bd(bd); }
 
 // 0x102688: kills every task whose flags match (mask, value).
 struct N102688 { u8 pad[40]; u32 fl; u8 pad2[12]; N102688* next; };
 struct M102688 { u32 f0; u32 f4; N102688* head; };
-void func_001025f8__102688(M102688*, N102688*) asm("func_001025f8");
+void TASK_MANAGER__removeTask__102688(M102688*, N102688*) asm("TASK_MANAGER__removeTask");
 static inline N102688* Next102688(M102688* m, N102688* p, u32 mask, u32 v)
 {
     do {
@@ -223,26 +223,26 @@ static inline N102688* Next102688(M102688* m, N102688* p, u32 mask, u32 v)
     } while (p && (p->fl & mask) != v);
     return p;
 }
-void wtarget_00102688(M102688* m, u32 mask, u32 v, u32) asm("_Z16wtarget_00102688jjjj");
-void wtarget_00102688(M102688* m, u32 mask, u32 v, u32)
+void TASK_MANAGER__killTasks(M102688* m, u32 mask, u32 v, u32) asm("_Z23TASK_MANAGER__killTasksjjjj");
+void TASK_MANAGER__killTasks(M102688* m, u32 mask, u32 v, u32)
 {
     N102688* p = Next102688(m, 0, mask, v);
     while (p) {
         N102688* n = Next102688(m, p, mask, v);
-        func_001025f8__102688(m, p);
+        TASK_MANAGER__removeTask__102688(m, p);
         p = n;
     }
 }
 
 // 0x102730: kills every task.
-u32 func_00102688_u(u32, u32, u32, u32) asm("func_00102688");
-u32 func_00102730(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 func_00102688_u(u32, u32, u32, u32) asm("TASK_MANAGER__killTasks");
+u32 TASK_MANAGER__killAllTasks(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00102688_u(a0, 0x00000000u, 0x00000000u, a3);
 }
 
 // 0x102750: kills every task, then frees the manager (vtable slot 1 with (this, this)).
-void func_00102730_v(void*) asm("func_00102730");
-void func_00102750(void** p) {
+void func_00102730_v(void*) asm("TASK_MANAGER__killAllTasks");
+void TASK_MANAGER__destroy(void** p) {
     func_00102730_v(p);
     (*(void (**)(void*, void*))(*(u8**)p + 4))(p, p);
 }
@@ -250,7 +250,7 @@ void func_00102750(void** p) {
 // 0x102788: TASK_MANAGER::create_task(int, int, void (*)(TASK*)).
 void* create_task(void* self, int a, int b, void* fn) asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
 void func_001022c0_t(void*, void*, int, int, void*) asm("func_001022c0");
-void func_00102528_t(void*, void*) asm("func_00102528");
+void func_00102528_t(void*, void*) asm("TASK_MANAGER__insertTask");
 void* create_task(void* self, int a, int b, void* fn) {
     typedef void* (*AllocFn)(void*, int, void*);
     void* t = (**(AllocFn**)self)(self, 72, __builtin_return_address(0));
@@ -278,8 +278,8 @@ struct Task2 { s32 state; u8 pad[36]; u32 flags; u8 pad2[12]; Task2* next; };
 struct Mgr2 { u8 pad[8]; Task2* head; u8 pad2[4]; Task2* cur; u8 pad3[252]; Task2* it; };
 union UT2 { Task2* p; u8 c; };
 extern UT2 D_0032b940;
-void func_00102350_x1325(Task2*) asm("func_00102350");
-void func_001025f8_m(Mgr2*, Task2*) asm("func_001025f8");
+void func_00102350_x1325(Task2*) asm("TASK__exec");
+void func_001025f8_m(Mgr2*, Task2*) asm("TASK_MANAGER__removeTask");
 static inline Task2* Next2(Mgr2* m, Task2* t, u32 mask, u32 val)
 {
     do {
@@ -287,8 +287,8 @@ static inline Task2* Next2(Mgr2* m, Task2* t, u32 mask, u32 val)
     } while (t && (t->flags & mask) != val);
     return t;
 }
-void wtarget_001028b0(Mgr2* m, u32 mask, u32 val) asm("_Z16wtarget_001028b0jjjj");
-void wtarget_001028b0(Mgr2* m, u32 mask, u32 val)
+void TASK_MANAGER__execTasks(Mgr2* m, u32 mask, u32 val) asm("_Z23TASK_MANAGER__execTasksjjjj");
+void TASK_MANAGER__execTasks(Mgr2* m, u32 mask, u32 val)
 {
     Task2* t = Next2(m, 0, mask, val);
     while (t) {
@@ -310,8 +310,8 @@ void wtarget_001028b0(Mgr2* m, u32 mask, u32 val)
 }
 
 // 0x1029e8: runs every task.
-u32 func_001028b0_u(u32, u32, u32, u32) asm("func_001028b0");
-u32 func_001029e8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 func_001028b0_u(u32, u32, u32, u32) asm("TASK_MANAGER__execTasks");
+u32 TASK_MANAGER__execAllTasks(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001028b0_u(a0, 0x00000000u, 0x00000000u, a3);
 }
 
@@ -321,7 +321,7 @@ static inline u8* next_node(u8* p, u8* q) {
     return *(u8**)(q + 56);
 }
 
-s32 func_00102a08(u8* p) {
+s32 TASK_MANAGER__countTasks(u8* p) {
     s32 n = 0;
     u8* q = 0;
     while ((q = next_node(p, q))) n++;
@@ -331,7 +331,7 @@ s32 func_00102a08(u8* p) {
 // 0x102a38: is a task with this function in the list?
 struct Node38 { u32 key; u8 _4[52]; Node38* next; };
 struct List8 { u32 _0; u32 _4; Node38* head; };
-int func_00102a38(List8* list, u32 key) {  // list_contains_id
+int TASK_MANAGER__hasTask(List8* list, u32 key) {  // list_contains_id
     Node38* n = 0;
     while ((n = !n ? list->head : n->next) != 0) {
         if (n->key == key) return 1;

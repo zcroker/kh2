@@ -19,7 +19,7 @@ extern Pair32 D_0032bae0;
 extern void* D_01c62fb0;
 s8* func_00105ee8(s32);
 struct Res168 { u32 x0; u32 x4; u32* x8; };
-Res168* func_00168b88(void*, s32, s32, s32);
+Res168* bar_find_named(void*, s32, s32, s32);
 
 u32* func_0019f7d0(s32 idx, s32 id);  // 0x0019f7d0: definition moved into src/anon/unit_0019ee80.cpp
 

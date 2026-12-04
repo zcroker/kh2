@@ -82,14 +82,14 @@ u32 func_0013a7e8(u32);
 u32 func_0013d7e0(void);
 u32 func_00158290(W1633Hud *);
 volatile unsigned char dk__GAUGE_ONE__create(W1633Sprite *, u32, u32, u32, u32, u32, u32);
-void func_0013e0f8(W1633Gauge *, u32, u32, u32);
+void dk__CIRCLE_MASK__create(W1633Gauge *, u32, u32, u32);
 void func_00139d78(void *);
 void func_0014b200(void *, u32);
 void func_001581f8(W1633Hud *);
-void func_001565c0(W1633Hud *, u32, u32, u32);
-void func_00153fa0(W1633Sprite *, u32, u32, W1633Owner *, u32, u32);
-void func_00156880(W1633Hud *, u32, u32, u32);
-void func_00156130(W1633Hud *, u32, u32, u32);
+void dk__GAUGE_PLAYER__createHP(W1633Hud *, u32, u32, u32);
+void dk__FACE__create(W1633Sprite *, u32, u32, W1633Owner *, u32, u32);
+void dk__GAUGE_PLAYER__createMP(W1633Hud *, u32, u32, u32);
+void dk__GAUGE_PLAYER__createDrive(W1633Hud *, u32, u32, u32);
 void func_001564b0(W1633Hud *, u32, u32, u32);
 void func_001582a8(W1633Hud *);
 s32 func_00155d58(W1633Hud *, u32);
@@ -113,6 +113,6 @@ inline static void W1633_setParent(W1633Sprite *obj, W1633Sprite *parent)
 }
 
 // 001569d8: moved to src/anon/unit_00153ea0.cpp
-void func_001569d8(W1633Hud *self, W1633Owner *owner);
+void dk__GAUGE_PLAYER__create(W1633Hud *self, W1633Owner *owner);
 
 }

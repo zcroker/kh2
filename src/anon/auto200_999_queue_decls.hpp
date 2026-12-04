@@ -8,7 +8,7 @@ void func_00105a10(void);
 
 u32 func_00102508(u32, u32);
 
-void func_0016f970(void);
+void YS__CACHE_BUFF__init_heap(void);
 
 void sceDmaReset(u32);
 
@@ -16,11 +16,11 @@ void func_002f49c0(void);
 
 void func_00106490(u32);
 
-void func_001674c8(void);
+void iop_reboot_and_load_modules(void);
 
 void func_001385f8(void);
 
-void func_0016fa58(void);
+void YS__CACHE_BUFF__start_thread(void);
 
 void func_00105b58(void);
 
@@ -40,27 +40,27 @@ void func_00233580(void);
 
 void func_0011b3e0(void);
 
-void func_00102e18(void);
+void TITLE__Init(void);
 
 void func_00102bd8(void);
 
-void func_00103480(void);
+void MENU__initialize(void);
 
 void func_00105d50(void);
 
 void func_0023d260(void);
 
-void func_00104080(void);
+void GUMIBATTLE__Init(void);
 
-void func_00104560(void);
+void GUMIMENU__Init(void);
 
 void func_002cb530(void);
 
-void func_00105748(u32);
+void SAVERAM__Init(u32);
 
 void func_00102080(u32);
 
-void func_001029e8(u32);
+void TASK_MANAGER__execAllTasks(u32);
 
 extern u32 D_0032b91c;
 
@@ -74,21 +74,21 @@ extern u32 D_0032b9a0;
 
 u32 func_00105300(void);
 
-u32 func_00103c90(void);
+u32 MENU__IsMapJump(void);
 
 void func_0014df98(void);
 
 void func_0023fb28(void);
 
-u8 func_001384c0(void);
+u8 dk__Pause__isDisable(void);
 
 void func_001ddc48(void);
 
 void func_001e0328(void);
 
-void func_00103ca0(void);
+void MENU__ExecMapJump(void);
 
-void func_00167ea8(void);
+void pad_lock_all(void);
 
 void func_0023d368(void);
 
@@ -138,7 +138,7 @@ void func_00149cb8(void);
 
 void func_00226a78(void);
 
-void func_00136fa8(void);
+void dk__BGM__areaStart(void);
 
 void func_0013f0d0(void);
 
@@ -188,12 +188,12 @@ void func_00102f70(void);
 
 void func_00102f80(void);
 
-void func_00109008(void);
+void kn__VU1DrawContext__flush(void);
 
-void func_00134408(void);
+void kn__Vif1__openGsRegisterPacket(void);
 
-void func_00134428(u32, u64);
+void kn__Vif1__setGsRegisterPacket(u32, u64);
 
-void func_00134450(u32);
+void kn__Vif1__closeGsRegisterPacket(u32);
 
 f32 fabsf(f32);

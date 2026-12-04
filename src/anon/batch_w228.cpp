@@ -21,7 +21,7 @@ extern Hold* D_00347f80;
 void func_00239870(void*);
 void func_0031a840(void*);
 s32 func_001805a8(u8*, s32);
-void func_0017f488(u8*, s32, f32, f32);
+void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
 void func_0016bd60(u8*, s32);
 void func_00290740(u8*);

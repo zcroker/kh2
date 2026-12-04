@@ -20,7 +20,7 @@ struct O5 {
     s32 f1c;
     s32 n;           
 };
-void func_00141988(O5*, T5*, X5*) asm("func_00141988");
+void dk__OctCollFile__createPolygon(O5*, T5*, X5*) asm("dk__OctCollFile__createPolygon");
 void func_001626e0(X5*, V5*) asm("func_001626e0");
 s32 func_001466b0(void*, V5*) asm("func_001466b0");
 void func_00146ab0(u8*, P5*, V5*) asm("func_00146ab0");
@@ -48,7 +48,7 @@ void func_00165f70(O5* o, P5* p, u8* out, s32* cnt, void* a4) {
                     T5* t = &o->tri[k];
                     P5* pl = &o->pl[t->idx];
                     if (dot(p, pl) + pl->d < 0.0f) continue;
-                    func_00141988(o, t, &x);
+                    dk__OctCollFile__createPolygon(o, t, &x);
                     func_001626e0(&x, poly);
                     if (func_001466b0(a4, poly)) {
                         func_00146ab0(out, p, poly);

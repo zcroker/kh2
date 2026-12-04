@@ -29,7 +29,7 @@ union W230U16 { u16 h; u8 c; };
 struct W230T { char p[0xb2c]; W230U16 h2c; u16 h2e; void* w30; };
 struct W230A { char p[4]; u16 h4; };
 void* func_0016a070(void*);
-void func_0017f488(void*, int, f32, f32);
+void YS__MOTION__start_2(void*, int, f32, f32);
 void func_0017f5e0(void*, int, int, f32, f32);
 // 00176dd8: moved to src/yasui/libys/party.cpp
 }

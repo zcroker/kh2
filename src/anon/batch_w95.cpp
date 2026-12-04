@@ -145,14 +145,14 @@ void func_00102448(u32, u32);
 
 extern f32 D_00349e10;
 extern f32 D_004573dc;
-void func_0011b6a8(M4*);
+void fmatrix_set_identity(M4*);
 void func_0011b720(M4*, f32);
-f32 func_0017ce80(f32, f32, f32);
+f32 YS__MATH__TurnRadian(f32, f32, f32);
 void func_0013f648(u8*);
-void func_0013f888(u8* p, V4* pos, u8 mode);  // 0x0013f888: definition moved into src/anon/unit_0013ef70.cpp
+void dk__ObjCamera__calcEyeTarget(u8* p, V4* pos, u8 mode);  // 0x0013f888: definition moved into src/anon/unit_0013ef70.cpp
 
 // Quicksort of key[] (floats, ascending) carrying idx[] along.
-void func_001472b8(FI* idx, FI* key, s32 lo, s32 hi);  // 0x001472b8: definition moved into src/anon/unit_00147140.cpp
+void dk__OctDrawFile__quickSort(FI* idx, FI* key, s32 lo, s32 hi);  // 0x001472b8: definition moved into src/anon/unit_00147140.cpp
 
 s32 func_00152100(u32, u32);
 void func_001520c0(u32, u32);
@@ -166,7 +166,7 @@ void YI__SEQUENCE__Init(u8*, u32, u32);
 void func_00239bf8(u8*, u32);
 void dk__GET_MUNNY__initNumber(u8*);
 u32 func_0023aa78(u8*);
-void func_0014fc40(u8*, u32, u32, u32, u32, u32);
+void dk__INFO_BASE__create(u8*, u32, u32, u32, u32, u32);
 }
 void dk__GET_MUNNY__create(u32 a, u32 b, u32, u32);  // 0x00151df0: definition moved into src/anon/unit_0014ecb8.cpp
 extern "C" {
@@ -174,9 +174,9 @@ extern "C" {
 extern f32 D_00349e10;
 extern f32 D_004f35a8;
 extern V4 D_0034a9b0;
-void func_0011b6a8(M4*);
+void fmatrix_set_identity(M4*);
 void func_0011b720(M4*, f32);
-f32 func_0017ce80(f32, f32, f32);
+f32 YS__MATH__TurnRadian(f32, f32, f32);
 // 00158c88: moved to src/harata/libdk/bookcamera.cpp
 
 // GS register setup for two draw contexts (constructor).
@@ -225,7 +225,7 @@ void func_00161f48_impl(u8 mode, f32 t);  // 0x00161f48: definition moved into s
 extern "C" {
 
 void YS__PATTERN__Convert(u32, HitEv*, ActObj*);
-void func_00186d48(ActObj*, HitEv*);
+void YS__BTLOBJ__add_damage(ActObj*, HitEv*);
 s32 func_0018ca48(u8);
 void func_0013de08(ActObj*);
 void func_0013de58(ActObj*);
@@ -378,7 +378,7 @@ extern u8 D_0035f314;
 extern u32 D_0035f2e8;
 extern u8 D_0035f320;
 u32 func_00103570(void);
-void func_00139e00(u32, u8);
+void dk__Obj2D__menuInit(u32, u8);
 void func_0023edb0(u32);
 void func_00288b18(u32);
 void YI__IMAGE_CACHE__Clear(void);  // clear_64_entries_24
@@ -395,7 +395,7 @@ extern u8 D_0035f4f0;
 union SeReqRef { SeReq* p; s16 h; };
 extern SeReqRef D_0035f4e8;
 TaskInfo* func_00103eb0(void);
-s32 func_00102a38(u32, void (*)(void));  // list_contains_id
+s32 TASK_MANAGER__hasTask(u32, void (*)(void));  // list_contains_id
 void func_002933b8(void);
 u32* func_001a8bd0(s32);
 u32 func_001a8c10(u32*, s32);
@@ -435,7 +435,7 @@ void func_002b2f28(s32 idx);  // 0x002b2f28: definition moved into src/anon/unit
 extern CamObj* D_00361f60;
 u32 kn__getProjection(u32);  // buffer_get_256
 M4* func_00106ad0(u32);
-u8* func_00106a60(u32);  // buffer_get_by_index
+u8* kn__getCamera(u32);  // buffer_get_by_index
 void func_00146680(u8*, M4*);  // copy_quad4_if_diff
 void Ti__MiniGame__task_proc_view_info(MdlRef* r);  // 002cec88: moved to src/taito/minigame_base.cpp (linked unit)
 

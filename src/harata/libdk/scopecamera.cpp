@@ -61,7 +61,7 @@ void func_00158708(C8708* o) {
     o->p0 = D_0034a9a0;
 }
 
-void func_00158870(u8* obj, f32 f) {
+void dk__ScopeCamera__start(u8* obj, f32 f) {
     dk__ObjCamera__cancelSubjective(30.0f);
     *(u32*)(func_00140df0() + 64) = 7;
     D_0034a990 = obj;

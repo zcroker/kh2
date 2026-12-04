@@ -85,13 +85,13 @@ void func_00170950(u32);
 u32 func_00146730(void*, void*);
 u32 kn__getProjection(u32);
 M4* func_00106ad0(u32);
-u8* func_00106a60(u32);
+u8* kn__getCamera(u32);
 void func_00146680(u8*, M4*);
 u32 Ti__MGObj__check_all_leave(void*);
 u8* func_00102c80(void);
 u8* func_00102788(u32, u32, u32, u32);
 void func_002d0718(void*);
-void func_0011b6a8(void*);
+void fmatrix_set_identity(void*);
 void func_0011b720(void*, f32);
 void dk__Aabbox__mulMatrix(void*, void*);
 void func_001444c8(void*, void*, void*);
@@ -197,7 +197,7 @@ void Ti__MiniGame__task_proc_view_info(MdlRef* r) {
     u8* mdl = r->mdl + 16;
     M4 m;
     MCOPY(&m, func_00106ad0(kn__getProjection(1)));
-    MMulTo(&m, &m, (M4*)(func_00106a60(1) + 16));
+    MMulTo(&m, &m, (M4*)(kn__getCamera(1) + 16));
     func_00146680(mdl, &m);
     if (D_00361f60 && D_00361f60->active) D_00361f60->drawn = 1;
 }
@@ -219,7 +219,7 @@ s32 func_002cee58(void* a, u8* o)
     u8 buf[32] __attribute__((aligned(16)));
     func_002d0718(buf);
     Mtx m;
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     func_0011b720(&m, *(f32*)(o + 20));
     Vec4 t;
     t.x = *(f32*)(o + 4);
@@ -249,7 +249,7 @@ u8 func_002cef80(void* a0, V2c* pos) {
     Mat2c m;
     V2c* r3 = &m.r[3];
     func_001444c8(&box, &lo, &hi);
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     *r3 = *pos;
     m.r[3].w = 1.0f;
     dk__Aabbox__mulMatrix(&box, &m);
@@ -267,7 +267,7 @@ void wt_002cf058(u8* self, u8* obj) {
     f32 zero = 0.0f;
     V2cf v(t->x, t->y, t->z, zero);
     M2cf m;
-    func_0011b6a8(&m);
+    fmatrix_set_identity(&m);
     trans2cf(&m, &v);
     V2cf lo, hi;
     Box2cf box;

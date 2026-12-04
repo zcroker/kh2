@@ -137,10 +137,10 @@ extern W1654Ob** D_00457478;
 void func_00108698(W1654Gs*);
 void func_00144860(W1654Box*, W1654Box*, W1654Box*);
 s32 func_00146730(void*, W1654Box*);
-s32 func_00146088(W1654Mgr*, W1654Box*);
-void func_00146080(W1654Mgr*, s16*);
+s32 dk__OctDrawFile__occlusionCulling(W1654Mgr*, W1654Box*);
+void dk__OctDrawFile__sethitTableAddress(W1654Mgr*, s16*);
 void func_00148c50(W1654Mgr*, s32, W1654Box*, s32*, u8, W1654Ob**);
-void func_0011de88(s32, W1654Gs*, s16*, W1654Ob**, s32);
+void kn__ModelObj__drawShadow(s32, W1654Gs*, s16*, W1654Ob**, s32);
 
 void func_00148ef0(W1654Mgr* m, W1654Ob** list, s32 n);  // 0x00148ef0: definition moved into src/anon/unit_00148ef0.cpp
 }

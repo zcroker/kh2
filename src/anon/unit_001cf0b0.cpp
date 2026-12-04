@@ -23,8 +23,8 @@ namespace n001cefb0 {
 struct Msg1cefb0 { u16 f0; u16 id; };
 struct Obj1cefb0 { u8 pad[320]; u8 motion[16]; };
 u32 func_001cf0b0(Obj1cefb0*) asm("_Z13func_001cf0b0Ph");
-s32 func_00178bf0(Obj1cefb0*, Msg1cefb0*) asm("func_00178bf0");
-void func_0017f488(void*, s32, f32, f32) asm("func_0017f488");
+s32 YS__PLAYER__exec_reaction_command(Obj1cefb0*, Msg1cefb0*) asm("YS__PLAYER__exec_reaction_command");
+void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 s32 func_0017f5e0(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 
 s32 func_001cefb0(Obj1cefb0* o, Msg1cefb0* m) asm("func_001cefb0");
@@ -32,11 +32,11 @@ s32 func_001cefb0(Obj1cefb0* o, Msg1cefb0* m)
 {
     s32 r = (s32)m;
     switch (m->id) {
-    case 401: if (func_001cf0b0(o)) { func_0017f488(o->motion, 181, 0.0f, 0.0f); } else { func_0017f488(o->motion, 184, 0.0f, 0.0f); } return func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0);
-    default: r = func_00178bf0(o, m); break;
-    case 402: if (func_001cf0b0(o)) { func_0017f488(o->motion, 187, 0.0f, 0.0f); } else { func_0017f488(o->motion, 188, 0.0f, 0.0f); } return func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0);
-    case 403: { f32 f = 0.0f; func_0017f488(o->motion, 189, f, 0.0f); return func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0); }
-    case 410: { f32 f = 0.0f; func_0017f488(o->motion, 190, f, 0.0f); return func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0); }
+    case 401: if (func_001cf0b0(o)) { YS__MOTION__start_2(o->motion, 181, 0.0f, 0.0f); } else { YS__MOTION__start_2(o->motion, 184, 0.0f, 0.0f); } return func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0);
+    default: r = YS__PLAYER__exec_reaction_command(o, m); break;
+    case 402: if (func_001cf0b0(o)) { YS__MOTION__start_2(o->motion, 187, 0.0f, 0.0f); } else { YS__MOTION__start_2(o->motion, 188, 0.0f, 0.0f); } return func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0);
+    case 403: { f32 f = 0.0f; YS__MOTION__start_2(o->motion, 189, f, 0.0f); return func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0); }
+    case 410: { f32 f = 0.0f; YS__MOTION__start_2(o->motion, 190, f, 0.0f); return func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0); }
     }
     return r;
 }
@@ -86,11 +86,11 @@ struct Self {
     u8 pad3[0xb6c - 0x590];
     s32 party;                          
 };
-void mo488_w2046(Mot*, s32, f32, f32) asm("_Z13func_0017f488iiff");
+void mo488_w2046(Mot*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void mopush_w2046(Mot*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 void ct186a90_w2046(Self*, V*, f32) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");
 s32 ct19ba60_w2046(s32) asm("_Z17YS__OBJ__is_existjjjj");
-void f16ac38_w2046(s32, s32, s32, s32, s32) asm("_Z13func_0016ac38jjjjjjjj");
+void f16ac38_w2046(s32, s32, s32, s32, s32) asm("_Z18YS__OBJ__start_paxjjjjjjjj");
 extern "C" s32 D_0036e318 asm("D_0036e318");
 extern "C" s32 D_0036e31c asm("D_0036e31c");
 static inline __attribute__((always_inline)) s32 motIdB(Mot* m) { if (m->id == 189) return D_0036e318; return D_0036e31c; }
@@ -175,9 +175,9 @@ struct W1965aTgt { u8 pad[12]; u8* obj; };
 W1965aV* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 W1965aV YS__OBJ__get_dir(u8*) asm("YS__OBJ__get_dir");
 W1965aV YS__MATH__VectorRotY(const W1965aV&, f32) asm("YS__MATH__VectorRotY");
-s32 func_0018f010(W1965aTgt*) asm("func_0018f010");
+s32 YS__ATTACK__is_guard(W1965aTgt*) asm("YS__ATTACK__is_guard");
 void YS__BTLOBJ__set_hitback(u8*, W1965aV*, f32) asm("YS__BTLOBJ__set_hitback");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
 void YS__TRPLAYER__ExecReflect(u8* o, s32 a1, W1965aTgt* t) asm("YS__TRPLAYER__ExecReflect");
 void YS__TRPLAYER__ExecReflect(u8* o, s32 a1, W1965aTgt* t)
@@ -193,9 +193,9 @@ void YS__TRPLAYER__ExecReflect(u8* o, s32 a1, W1965aTgt* t)
     if (c.y < 0.0f) { id = 140; ang = 1.5707964f; }
     else { id = 141; ang = -1.5707964f; }
     n = YS__MATH__VectorRotY(YS__OBJ__get_dir(o), ang);
-    if (func_0018f010(t)) spd = 2000.0f;
+    if (YS__ATTACK__is_guard(t)) spd = 2000.0f;
     YS__BTLOBJ__set_hitback(o, &n, spd);
-    func_0017f488(o + 320, id, 0.0f, 0.0f);
+    YS__MOTION__start_2(o + 320, id, 0.0f, 0.0f);
     func_0017f5e0(o + 320, 0, 0, 0.0f, 0.0f);
 }
 }  // namespace n001cf320
@@ -205,15 +205,15 @@ extern "C++" const s32 R_0036e31c asm("D_0036e31c") = 10;
 
 // ---- 001cf4f8 gap (never-written function)
 namespace g001cf4f8 {
-void func_00179e18(u8*) asm("func_00179e18");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__PLAYER___OVR__dead(u8*) asm("YS__PLAYER___OVR__dead");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 extern u32 D_0034f240 asm("D_0034f240");
 void func_001991a8(s32, s32) asm("func_001991a8");
 void func_001af290(u8*, s32) asm("func_001af290");
 void func_001cf4f8(u8* p) asm("func_001cf4f8");
 void func_001cf4f8(u8* p) {
-    func_00179e18(p);
-    func_0017f488(p + 320, 30, 0.0f, 0.0f);
+    YS__PLAYER___OVR__dead(p);
+    YS__MOTION__start_2(p + 320, 30, 0.0f, 0.0f);
     if (!(D_0034f240 & 0x20000)) func_001af290(p, 0);
     else func_001991a8(90, 0);
 }
@@ -357,7 +357,7 @@ struct PoolI {
 } __attribute__((aligned(16)));
 void func_001d86a0(s32, u32) asm("func_001d86a0");
 void func_001d8820(s32) asm("func_001d8820");
-void func_0017f488_f8d0(u8*, u32, f32, f32) asm("func_0017f488");
+void func_0017f488_f8d0(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, u32, u32, f32, f32) asm("func_0017f5e0");
 void YS__NMPLAYER___OVR_exec_command_player(u8* p, u8* a1) asm("YS__NMPLAYER___OVR_exec_command_player");
 void YS__NMPLAYER___OVR_exec_command_player(u8* p, u8* a1) {
@@ -394,7 +394,7 @@ s32 func_001cf998(void) {
 
 // ---- 001cf9e0 from src/anon/batch_w88.cpp
 namespace n001cf9e0 {
-u32 func_0016ac38(u8*, u32, u32, u32, u32) asm("func_0016ac38");
+u32 YS__OBJ__start_pax(u8*, u32, u32, u32, u32) asm("YS__OBJ__start_pax");
 void func_001dc840(u32) asm("func_001dc840");
 void func_001940f0(u8*, u32) asm("func_001940f0");
 void func_00194108(u8*, u32) asm("func_00194108");
@@ -402,13 +402,13 @@ void YS__NMPLAYER__set_lamp(u8* p, s32 mode) asm("YS__NMPLAYER__set_lamp");
 void YS__NMPLAYER__set_lamp(u8* p, s32 mode) {
     switch (mode) {
     case 0:
-        if (!*(u32*)(p + 2976)) *(u32*)(p + 2976) = func_0016ac38(p, 12, 1, 0, 0);
+        if (!*(u32*)(p + 2976)) *(u32*)(p + 2976) = YS__OBJ__start_pax(p, 12, 1, 0, 0);
         if (*(u32*)(p + 2980)) { func_001dc840(*(u32*)(p + 2980)); *(u32*)(p + 2980) = 0; }
         func_001940f0(p, 2);
         func_00194108(p, 1);
         break;
     case 1:
-        if (!*(u32*)(p + 2980)) *(u32*)(p + 2980) = func_0016ac38(p, 13, 1, 0, 0);
+        if (!*(u32*)(p + 2980)) *(u32*)(p + 2980) = YS__OBJ__start_pax(p, 13, 1, 0, 0);
         if (*(u32*)(p + 2976)) { func_001dc840(*(u32*)(p + 2976)); *(u32*)(p + 2976) = 0; }
         func_001940f0(p, 1);
         func_00194108(p, 2);
@@ -488,7 +488,7 @@ extern C32bb30 D_0032bb30 asm("D_0032bb30");
 extern f32 D_0036e3bc asm("D_0036e3bc");
 extern u8 D_00351ec0[] asm("D_00351ec0");
 void func_00177dc8(u8*, u32, s32, u32, u32) asm("func_00177dc8");
-void func_0017a480(u8*, u32, s32, s32) asm("func_0017a480");
+void YS__PLAYER___OVR_add_hp(u8*, u32, s32, s32) asm("YS__PLAYER___OVR_add_hp");
 void func_001a1a50(Sub1cf*, s32) asm("func_001a1a50");
 void func_001d2648(u8*, s32, f32) asm("func_001d2648");
 void func_001c8d80(u8*, s32) asm("func_001c8d80");
@@ -508,7 +508,7 @@ void func_001cfbd8(u8* p, u32 a1, u32 a2, u32 a3) {
     ((Sub1cf*)*(u32*)(p + 1164))->b432 = 0;
     ((Sub1cf*)*(u32*)(p + 1164))->b433 = 0;
     ((Sub1cf*)*(u32*)(p + 1164))->b434 = 3;
-    func_0017a480(p, ((Sub1cf*)*(u32*)(p + 1164))->f4, 0, 0);
+    YS__PLAYER___OVR_add_hp(p, ((Sub1cf*)*(u32*)(p + 1164))->f4, 0, 0);
     func_001a1a50((Sub1cf*)*(u32*)(p + 1164), 0);
     f32 k = D_0036e3bc;
     ((Sub1cf*)*(u32*)(p + 1164))->b431 = 1;
@@ -529,7 +529,7 @@ static inline void init1cf(Sub1cf* p) { p->a = 0; p->b = 0; p->c = 0; }
 struct C1cf { u8 pad[431]; u8 b431; u8 b432; u8 b433; u8 b434; };
 struct G1cf { u8 pad[15792]; u16 c0; u16 c1; };
 void func_00177dc8(u8*, u32, s32, u32, u32) asm("func_00177dc8");
-void func_0017a480(u8*, u32, s32, s32) asm("func_0017a480");
+void YS__PLAYER___OVR_add_hp(u8*, u32, s32, s32) asm("YS__PLAYER___OVR_add_hp");
 void func_001a1a50(C1cf*, s32) asm("func_001a1a50");
 void func_001d2648(u8*, u32, f32) asm("func_001d2648");
 void func_001c8d80(void*, s32) asm("func_001c8d80");
@@ -550,7 +550,7 @@ void YS__MICKEY__MICKEY(u8* self, u32 a, u32 b, u32 c) {
     ((C1cf*)*(u32*)(self + 1164))->b432 = 0;
     ((C1cf*)*(u32*)(self + 1164))->b433 = 0;
     ((C1cf*)*(u32*)(self + 1164))->b434 = 3;
-    func_0017a480(self, *(u32*)(*(u32*)(self + 1164) + 4), 0, 0);
+    YS__PLAYER___OVR_add_hp(self, *(u32*)(*(u32*)(self + 1164) + 4), 0, 0);
     func_001a1a50((C1cf*)*(u32*)(self + 1164), 0);
     f32 k = D_0036e3bc;
     ((C1cf*)*(u32*)(self + 1164))->b431 = 1;
@@ -663,14 +663,14 @@ void func_001cff48(u8* p) {
 namespace n001cffe0 {
 void func_001780d8(u8*) asm("func_001780d8");
 void func_00198860(u8*, u32) asm("func_00198860");
-void func_0017f488(u8*, u32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, u32, u32, f32, f32) asm("func_0017f5e0");
 void YS__STDOBJ__start_camera(u8*, void*, u8*) asm("YS__STDOBJ__start_camera");
 void func_001cffe0(u8* p) asm("func_001cffe0");
 void func_001cffe0(u8* p) {
     func_001780d8(p);
     func_00198860(p, 1);
-    func_0017f488(p + 320, 191, 0.0f, 0.0f);
+    YS__MOTION__start_2(p + 320, 191, 0.0f, 0.0f);
     func_0017f5e0(p + 320, 0, 0, 0.0f, 0.0f);
     YS__STDOBJ__start_camera(p, (u8*)"00", p);
 }
@@ -719,7 +719,7 @@ void YS__MICKEY__MICKEY(f32, u8*, void*, u32, QWord*) asm("YS__MICKEY__MICKEY");
 void YS__MOTION__capture(f32, u8*, u8*, s32) asm("YS__MOTION__capture");
 void* YS_EFFECT_GetSystemPax(void) asm("_ZN2YS6EFFECT12GetSystemPaxEv");
 s32 ryj__PAX__start(void*, s32, s32, s32, s32, u8*) asm("ryj__PAX__start");
-void func_00190570(u8*, u8*) asm("func_00190570");
+void YS__TARGET__Replace(u8*, u8*) asm("YS__TARGET__Replace");
 void func_001d00a8(void) asm("func_001d00a8");
 void func_001d00a8(void) {
     s32 id = YS_TABLE_Get();
@@ -734,7 +734,7 @@ void func_001d00a8(void) {
     YS__MICKEY__MICKEY(f_atan2f(d.f[0], d.f[2]), w, cd, *(u32*)(pl + 0xb38), &pos);
     YS__MOTION__capture(0.0f, w + 0x140, pl, 0xfc);
     ryj__PAX__start(YS_EFFECT_GetSystemPax(), 0x11, 1, 1, 0, pl);
-    func_00190570(pl, w);
+    YS__TARGET__Replace(pl, w);
 }
 }  // namespace n001d00a8
 
@@ -770,7 +770,7 @@ struct W8008Obj { W8008Vt* vt; u8 pad[0x140 - 4]; u8 mot[0x48c - 0x140]; W8008Su
 W8008Obj* w8008_StunEnd(void) asm("_ZN2YS6PLAYER7StunEndEv");
 void w8008_motion_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 void w8008_wt1987a8(W8008Obj*, char*, W8008Obj*) asm("_Z24YS__STDOBJ__start_camerajjjj");
-s32 func_00190570(W8008Obj*, W8008Obj*) asm("func_00190570");
+s32 YS__TARGET__Replace(W8008Obj*, W8008Obj*) asm("YS__TARGET__Replace");
 void YS__MOTION__capture(void*, W8008Obj*, s32, f32) asm("YS__MOTION__capture");
 void YS__RECOV__Exec(s32) asm("YS__RECOV__Exec");
 void w8008_recov_holylight(W8008Obj* m) asm("_ZN2YS6MICKEY15recov_holylightEv");
@@ -778,7 +778,7 @@ void w8008_recov_holylight(W8008Obj* m)
 {
     m->vt->f20(m);
     W8008Obj* p = w8008_StunEnd();
-    func_00190570(m, p);
+    YS__TARGET__Replace(m, p);
     YS__MOTION__capture(m->mot, p, 253, 0.0f);
     w8008_motion_push(p->mot, 0, 0.0f, 0.0f, 0);
     w8008_wt1987a8(m, (char*)"10", p);
@@ -797,14 +797,14 @@ extern W8008Sys* D_00352130 asm("D_00352130");
 W8008Obj* w8008_StunEnd(void) asm("_ZN2YS6PLAYER7StunEndEv");
 void w8008_motion_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 void w8008_wt1987a8(W8008Obj*, char*, W8008Obj*) asm("_Z24YS__STDOBJ__start_camerajjjj");
-s32 func_00190570(W8008Obj*, W8008Obj*) asm("func_00190570");
+s32 YS__TARGET__Replace(W8008Obj*, W8008Obj*) asm("YS__TARGET__Replace");
 void YS__MOTION__capture(void*, W8008Obj*, s32, f32) asm("YS__MOTION__capture");
 s32 func_001d02c8(W8008Obj* self) asm("func_001d02c8");
 s32 func_001d02c8(W8008Obj* self)
 {
     self->vt->f20(self);
     W8008Obj* p = w8008_StunEnd();
-    func_00190570(self, p);
+    YS__TARGET__Replace(self, p);
     YS__MOTION__capture(self->mot, p, 0xfe, 0.0f);
     w8008_motion_push(p->mot, 0, 0.0f, 0.0f, 0);
     w8008_wt1987a8(self, (char*)"20", p);
@@ -824,9 +824,9 @@ extern f32 D_00349e10 asm("D_00349e10");
 extern f32 D_0036e3bc asm("D_0036e3bc");
 extern Cfg2* D_00352130 asm("D_00352130");
 void YS__PLAYER___OVR_pre_exec(Ch*) asm("YS__PLAYER___OVR_pre_exec");
-s32 func_00180618(u8*) asm("func_00180618");
+s32 YS__MOTION__is_in_loop(u8*) asm("YS__MOTION__is_in_loop");
 void YS__SHEET__add_drive(Lv*, u32) asm("YS__SHEET__add_drive");
-void func_0017f488(u8*, u32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, u32, u32, f32, f32) asm("func_0017f5e0");
 void func_00190128(Iter*) asm("func_00190128");
 void func_001d0558(Ch*) asm("func_001d0558");
@@ -843,7 +843,7 @@ void func_001d03a0(Ch* o) {
     Iter it;
     YS__PLAYER___OVR_pre_exec(o);
     if (0.0f < o->timer) {
-        if (func_00180618(o->mot)) {
+        if (YS__MOTION__is_in_loop(o->mot)) {
             if ((o->tick -= D_00349e10) <= 0.0f) {
                 YS__SHEET__add_drive(o->lv, 1);                      
                 o->tick += D_00352130->interval;
@@ -851,7 +851,7 @@ void func_001d03a0(Ch* o) {
         }
         if ((o->timer -= D_00349e10) <= 0.0f) {
             o->timer = 0.0f;
-            func_0017f488(o->mot, 5, 0.0f, 0.0f);
+            YS__MOTION__start_2(o->mot, 5, 0.0f, 0.0f);
             func_0017f5e0(o->mot, 0, 0, 0.0f, 0.0f);
         }
     }
@@ -882,7 +882,7 @@ void func_001d0558(u8* a0) {
     u8* s1 = a0;
 
     while (1) {
-        func_0016ac38((u32)s1, (u32)i, 1, 0, 0);
+        YS__OBJ__start_pax((u32)s1, (u32)i, 1, 0, 0);
         i = i + 1;
         if (i < 22) {
             continue;
@@ -949,7 +949,7 @@ static inline V4 operator+(const V4& a, const V4& b) {
     return r;
 }
 void YS__PLAYER___OVR_exec_command_player(u8*, u8*) asm("YS__PLAYER___OVR_exec_command_player");
-void func_0017f488(u8*, s32, f32, f32) asm("func_0017f488");
+void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, f32, f32, void*) asm("func_0017f5e0");
 void func_001d07e0(u8*) asm("func_001d07e0");
 void func_001d0870(u8*) asm("func_001d0870");
@@ -959,20 +959,20 @@ void YS__MICKEY___OVR_exec_command_player(u8* p, u8* msg) {
     case 452: {
         u8* m = p + 320;
         p[2804] = msg[28];
-        func_0017f488(m, 194, 8.0f, 0.0f);
+        YS__MOTION__start_2(m, 194, 8.0f, 0.0f);
         func_0017f5e0(m, 4, 8.0f, 0.0f, 0);
         break;
     }
     case 455: {
         u8* m = p + 320;
-        func_0017f488(m, 193, 8.0f, 0.0f);
+        YS__MOTION__start_2(m, 193, 8.0f, 0.0f);
         *(void**)(m + 404) = (void*)func_001d0870;
         *(f32*)(p + 2920) = 120.0f;
         *(f32*)(p + 2924) = 0.0f;
         break;
     }
     case 456:
-        func_0017f488(p + 320, 192, 8.0f, 0.0f);
+        YS__MOTION__start_2(p + 320, 192, 8.0f, 0.0f);
         func_001d07e0(p);
         break;
     case 457:
@@ -1125,8 +1125,8 @@ void func_001780d8(Obj1d0a88*) asm("_ZN2YS6PLAYER15_OVR_initializeEv");
 void func_00187818(Obj1d0a88*) asm("_ZN2YS6BTLOBJ4deadEv");
 void func_0019fdc0(Obj1d0a88*, QV1d0a88, f32) asm("func_0019fdc0");
 void func_001c8d80(void*, s32) asm("_ZN2YS5MUTEX4lockEi");
-void func_0016ac38(Obj1d0a88*, s32, s32, s32, s32) asm("func_0016ac38");
-void func_0017f488(void*, s32, f32, f32) asm("func_0017f488");
+void YS__OBJ__start_pax(Obj1d0a88*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
+void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 extern u8 D_001d0cb8[] asm("func_001d0cb8");
 
@@ -1139,7 +1139,7 @@ void func_001d0a88(Obj1d0a88* o)
     switch (m) {
     case 0:
         if (chk1d0a88(o->f2896, 0, 7)) {
-            func_0017f488(o->motion, 53, 0.0f, 0.0f);
+            YS__MOTION__start_2(o->motion, 53, 0.0f, 0.0f);
             func_0017f5e0(o->motion, 6, 8.0f, 0.0f, 0);
             func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0);
             o->ctl->b431 = 2;
@@ -1151,14 +1151,14 @@ void func_001d0a88(Obj1d0a88* o)
         if (o->f2896 == 0) {
             o->f264 |= 0x100000;
             if (m == 1) {
-                func_0017f488(o->motion, 0, 0.0f, 0.0f);
-                func_0017f488(o->motion, 0, 0.0f, 0.0f);
+                YS__MOTION__start_2(o->motion, 0, 0.0f, 0.0f);
+                YS__MOTION__start_2(o->motion, 0, 0.0f, 0.0f);
             } else {
-                func_0017f488(o->motion, 4, 0.0f, 0.0f);
+                YS__MOTION__start_2(o->motion, 4, 0.0f, 0.0f);
             }
-            for (s32 i = 15; i < 28; i++) func_0016ac38(o, i, 1, 0, 0);
+            for (s32 i = 15; i < 28; i++) YS__OBJ__start_pax(o, i, 1, 0, 0);
         } else {
-            func_0017f488(o->motion, 53, 0.0f, 0.0f);
+            YS__MOTION__start_2(o->motion, 53, 0.0f, 0.0f);
             if (o->mode == 1) {
                 func_0017f5e0(o->motion, 6, 8.0f, 0.0f, 0);
                 func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0);

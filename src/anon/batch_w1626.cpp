@@ -63,9 +63,9 @@ extern W1626Tune* D_00352130;
 extern f32 D_0036d5c0;
 
 W1626Ability* W1626_get_ability(W1626VObj*) asm("_ZN2YS5PARTY11get_abilityEv");
-void func_0017a600(W1626VObj*);
+void YS__PLAYER__lockon_magic(W1626VObj*);
 s32 func_0019c090(W1626VObj*);
-void W1626_motion_set(void*, s32, f32, f32) asm("func_0017f488");
+void W1626_motion_set(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void W1626_motion_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 W1626Task* W1626_area_alloc(u32) asm("_ZN4AREA5AllocEj");
 u32 W1626_vm_start(void*, W1626VObj*) asm("_ZN2YS2VM5StartEPvPNS_3OBJE");

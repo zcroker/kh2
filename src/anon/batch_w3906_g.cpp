@@ -69,16 +69,16 @@ struct O193038 {
     u8 pad13[2472 - 2244];
     f32 f2472;
 };
-void func_00193330(O193038*);
+void YS__OBJ__calc_bounding_box(O193038*);
 f32 func_00194690(O193038*);
 void func_0016a070(O193038*);
 s32 func_0019bad8(O193038*);
 f32 func_00184a90(O193038*);
 s32 func_001bfda0(void*, Rgba193038*);
-s32 func_001943e8(O193038*);
+s32 YS__OBJ__is_mirror(O193038*);
 s32 func_0019c5d0(O193038*);
 s32 func_0019c650(O193038*);
 s32 func_001c0cd8(O193038*);
-void func_00143398(void*);
-void func_00193038(O193038* o);  // 0x00193038: definition moved into src/anon/unit_00193038.cpp
+void dk__Octree__insertDrawObject(void*);
+void YS__OBJ__draw(O193038* o);  // 0x00193038: definition moved into src/anon/unit_00193038.cpp
 }

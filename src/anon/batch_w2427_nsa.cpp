@@ -80,6 +80,6 @@ f32 func_0010f660(void);
 Ent115848* func_001144e8(Who115848*, Pick115848);
 void func_0010eed8(Fr115848*, Ent115848*, s32);
 void func_0010ff08(Fr115848*);
-f32 func_0017ce80(f32, f32, f32);
+f32 YS__MATH__TurnRadian(f32, f32, f32);
 void func_00115848(Fr115848* o);  // 0x00115848: definition moved into src/anon/unit_00114a90.cpp
 }

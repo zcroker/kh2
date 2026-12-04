@@ -46,6 +46,6 @@ inline int inline_fn(s32 arg0, Ring *arg1)
   return ((arg0 - arg1->tail) + 8) % 8;
 }
 
-void func_00138190(s32 a, s32 b);  // 0x00138190: definition moved into src/anon/unit_001374c8.cpp
+void dk__TREASURE_INFO__openBoxInfo(s32 a, s32 b);  // 0x00138190: definition moved into src/anon/unit_001374c8.cpp
 
 }

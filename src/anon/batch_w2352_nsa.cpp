@@ -27,7 +27,7 @@ extern "C" {
 extern u8 D_00350e48[];
 extern u8 D_0036da78[];
 extern u8 D_0036da80[];
-Res* func_00168b38(s32, s32, s32);
+Res* bar_find_nth(s32, s32, s32);
 void func_0016cbc8(s32, s32, void*, s32);
 s32 func_0016d080(s32, s32);
 s32 func_001708f8(s32, s32);

@@ -550,7 +550,7 @@ s32 func_00293bc0(void) asm("func_00293bc0");
 u32 func_001a8c10(s32, s32) asm("func_001a8c10");
 s32 func_001a8c78(s32, s32) asm("func_001a8c78");
 void func_002fde18(void*, s32, s32) asm("func_002fde18");
-char* func_00192cc0(char*, char*) asm("func_00192cc0");
+char* YS__MESSAGE__Sprintf(char*, char*) asm("YS__MESSAGE__Sprintf");
 s32 func_002595e8(char*, char*) asm("func_002595e8");
 s32 func_00192b30(char*) asm("func_00192b30");
 void func_002595b8(s32, char*, s32) asm("func_002595b8");
@@ -582,7 +582,7 @@ void func_0026d208(void) {
     }
     func_002fde18(D_0035f0f4 + 5996, 0, 128);
     i = 0;
-    sep = func_00192cc0(buf, D_00373828);
+    sep = YS__MESSAGE__Sprintf(buf, D_00373828);
     d = (char*)D_0035f0f4 + 5996;
     for (; i < n; i++) {
         if (i != 0) { func_002595e8(d, sep); d += func_00192b30(sep); }
@@ -1256,7 +1256,7 @@ void func_00242790(void) asm("func_00242790");
 s32 func_001bba88(void) asm("func_001bba88");
 void func_0026e840(void) asm("func_0026e840");
 void func_00225e28(void) asm("func_00225e28");
-void func_00136a18(void) asm("func_00136a18");
+void dk__BGSE__terminate(void) asm("dk__BGSE__terminate");
 void func_002427c0(void) asm("func_002427c0");
 void func_00197e68(void) asm("func_00197e68");
 void func_00287da0(void) asm("func_00287da0");
@@ -1306,7 +1306,7 @@ void func_0026e638(s32 a0) {
         case 5:
         case 19:
             func_00225e28();
-            func_00136a18();
+            dk__BGSE__terminate();
             func_00242790();
             func_002427c0();
             func_00197e68();

@@ -43,7 +43,7 @@ struct W1975M {
 } __attribute__((aligned(16)));
 inline void* operator new(unsigned int, void* p) { return p; }
 
-void W1975_identity(W1975M*) asm("_Z13func_0011b6a8Pv");
+void W1975_identity(W1975M*) asm("_Z20fmatrix_set_identityPv");
 void W1975_rotateX(W1975M*, f32) asm("_ZN2kn7FMatrix7rotateXEf");
 void W1975_rotateY(W1975M*, f32) asm("_ZN2kn7FMatrix7rotateYEf");
 void W1975_rotateZ(W1975M*, f32) asm("_ZN2kn7FMatrix7rotateZEf");

@@ -25,7 +25,7 @@ namespace v1 {
 typedef u32 (*VFn3)(void*, u32, void*);
 extern void* D_004f6288 asm("D_004f6288");
 
-u32 func_0016c7a0(u32 a) {
+u32 YS__VM__alloc(u32 a) {
     void* o = D_004f6288;
     return (**(VFn3**)o)(o, a, __builtin_return_address(0));
 }
@@ -54,10 +54,10 @@ struct W1809ObjC8 {
     s32 f1c, f20, f24; s32 f28; s32 f2c, f30; void* f34; W1809RefC8* f38;
 };
 extern W1809Heap* D_004f6288 asm("D_004f6288");
-void* func_0016d1a0(s32) asm("func_0016d1a0");
-void* func_0016d1d8(void*) asm("func_0016d1d8");
+void* vm_refcount_alloc(s32) asm("vm_refcount_alloc");
+void* vm_refcount_retain(void*) asm("vm_refcount_retain");
 
-void func_0016c808(W1809ObjC8* o, W1809InfoC8* info, void* a2, W1809RefC8* a3) {
+void YS__VM__ctor_b(W1809ObjC8* o, W1809InfoC8* info, void* a2, W1809RefC8* a3) {
     o->f34 = a2;
     o->f38 = a3;
     o->info = info;
@@ -73,10 +73,10 @@ void func_0016c808(W1809ObjC8* o, W1809InfoC8* info, void* a2, W1809RefC8* a3) {
     o->f18 = p;
     o->fc = p;
     if (o->f34 == 0) {
-        if (o->info->n10 > 0) o->f34 = func_0016d1a0(o->info->n10);
+        if (o->info->n10 > 0) o->f34 = vm_refcount_alloc(o->info->n10);
     }
     void* b = o->f34;
-    o->f10 = b ? func_0016d1d8(b) : 0;
+    o->f10 = b ? vm_refcount_retain(b) : 0;
     o->f4 = 0;
     if (o->f38) o->f38->refs++;
 }
@@ -94,10 +94,10 @@ struct W1809ObjC8 {
     s32 f1c, f20, f24; s32 f28; s32 f2c, f30; void* f34; W1809RefC8* f38;
 };
 extern W1809Heap* D_004f6288 asm("D_004f6288");
-void* func_0016d1a0(s32) asm("func_0016d1a0");
-void* func_0016d1d8(void*) asm("func_0016d1d8");
+void* vm_refcount_alloc(s32) asm("vm_refcount_alloc");
+void* vm_refcount_retain(void*) asm("vm_refcount_retain");
 
-void func_0016c8f8(W1809ObjC8* o, W1809InfoC8* info, void* a2, W1809RefC8* a3) {
+void YS__VM__ctor(W1809ObjC8* o, W1809InfoC8* info, void* a2, W1809RefC8* a3) {
     o->f34 = a2;
     o->f38 = a3;
     o->info = info;
@@ -113,10 +113,10 @@ void func_0016c8f8(W1809ObjC8* o, W1809InfoC8* info, void* a2, W1809RefC8* a3) {
     o->f18 = p;
     o->fc = p;
     if (o->f34 == 0) {
-        if (o->info->n10 > 0) o->f34 = func_0016d1a0(o->info->n10);
+        if (o->info->n10 > 0) o->f34 = vm_refcount_alloc(o->info->n10);
     }
     void* b = o->f34;
-    o->f10 = b ? func_0016d1d8(b) : 0;
+    o->f10 = b ? vm_refcount_retain(b) : 0;
     o->f4 = 0;
     if (o->f38) o->f38->refs++;
 }
@@ -128,15 +128,15 @@ typedef void (*VFn)(void*);
 void func_001da458(u8*, u32, u32, u32) asm("func_001da458");  // stream_init_fields
 void func_001da558(u8*, void*, u32, u32) asm("func_001da558");
 extern u8 D_0034dbf8 asm("D_0034dbf8");
-void func_0016cab8(u8*) asm("func_0016cab8");
+void YS__VM__dtor(u8*) asm("YS__VM__dtor");
 void func_0016c7d8(u8*) asm("func_0016c7d8");
 typedef void (*VFn2)(void*, u32);
 extern void* D_004f6288 asm("D_004f6288");
-void func_0016d1f0(u32) asm("func_0016d1f0");
+void vm_refcount_release(u32) asm("vm_refcount_release");
 void func_0016ce90(u8*) asm("func_0016ce90");
-static inline void Kill(u8* n) { if (n) { func_0016cab8(n); func_0016c7d8(n); } }
+static inline void Kill(u8* n) { if (n) { YS__VM__dtor(n); func_0016c7d8(n); } }
 
-void func_0016c9e8(u8* o)
+void YS__VM__dtor_b(u8* o)
 {
     if (*(u32*)(o + 36)) {
         func_001da458(o, *(u32*)(o + 36), 0, 0);  // stream_init_fields
@@ -150,7 +150,7 @@ void func_0016c9e8(u8* o)
     }
     (*(VFn2*)(*(u8**)D_004f6288 + 4))(D_004f6288, *(u32*)(o + 20));
     (*(VFn2*)(*(u8**)D_004f6288 + 4))(D_004f6288, *(u32*)(o + 24));
-    if (*(u32*)(o + 52)) func_0016d1f0(*(u32*)(o + 52));
+    if (*(u32*)(o + 52)) vm_refcount_release(*(u32*)(o + 52));
     func_0016ce90(o);
 }
 }  // namespace v5
@@ -165,18 +165,18 @@ extern u8 D_0034dbf8 asm("D_0034dbf8");
 void func_001da458(Node*, u32, s32, s32) asm("func_001da458");  // stream_init_fields
 void func_001da558(Node*, void*, s32, s32) asm("func_001da558");
 void func_0016c7d8(Node*) asm("func_0016c7d8");
-void func_0016d1f0(u32) asm("func_0016d1f0");
+void vm_refcount_release(u32) asm("vm_refcount_release");
 void func_0016ce90(Node*) asm("func_0016ce90");
-void func_0016cab8(Node* p) asm("func_0016cab8");
+void YS__VM__dtor(Node* p) asm("YS__VM__dtor");
 static inline void Kill(Node* c)
 {
     if (c) {
-        func_0016cab8(c);
+        YS__VM__dtor(c);
         func_0016c7d8(c);
     }
 }
 
-void func_0016cab8(Node* p)
+void YS__VM__dtor(Node* p)
 {
     if (p->f36) {
         func_001da458(p, p->f36, 0, 0);  // stream_init_fields
@@ -190,7 +190,7 @@ void func_0016cab8(Node* p)
     }
     ((RelFn)D_004f6288->vt[1])(D_004f6288, p->h20);
     ((RelFn)D_004f6288->vt[1])(D_004f6288, p->h24);
-    if (p->f52) func_0016d1f0(p->f52);
+    if (p->f52) vm_refcount_release(p->f52);
     func_0016ce90(p);
 }
 }  // namespace v6
@@ -241,14 +241,14 @@ namespace v10 {
 struct S64 { u32 w[7]; u32 f; u32 pad[8]; };
 extern s32 D_0034d8a4 asm("D_0034d8a4");
 extern s32 D_0034d8a0 asm("D_0034d8a0");
-void func_0016c8f8(S64*, u32, u32, u32) asm("func_0016c8f8");
+void YS__VM__ctor(S64*, u32, u32, u32) asm("YS__VM__ctor");
 void func_001da458(S64*, s32, s32, s32) asm("func_001da458");
 void YS__VM__exec(S64*, u32*) asm("YS__VM__exec");
-void func_0016cab8(S64*) asm("func_0016cab8");
+void YS__VM__dtor(S64*) asm("YS__VM__dtor");
 
 void func_0016cc18(u32* p, s32 n, s32 b, s32 c, u32* q) {
     S64 s;
-    func_0016c8f8(&s, p[0], p[13], p[14]);
+    YS__VM__ctor(&s, p[0], p[13], p[14]);
     s32 s0 = D_0034d8a4;
     s32 s1 = D_0034d8a0;
     s.f |= 1;
@@ -261,7 +261,7 @@ void func_0016cc18(u32* p, s32 n, s32 b, s32 c, u32* q) {
     }
     D_0034d8a4 = s0;
     D_0034d8a0 = s1;
-    func_0016cab8(&s);
+    YS__VM__dtor(&s);
 }
 }  // namespace v10
 
@@ -313,7 +313,7 @@ extern W268Vm* D_0034d8a0 asm("D_0034d8a0");
 extern u8 D_0034dbf8[] asm("D_0034dbf8");
 s32 func_001da558(W268Vm*, void*, s32, s32) asm("func_001da558");
 void func_0016ce90(W268Vm*) asm("func_0016ce90");
-void func_0016cab8(W268Vm*) asm("func_0016cab8");
+void YS__VM__dtor(W268Vm*) asm("YS__VM__dtor");
 void func_0016c7d8(W268Vm*) asm("func_0016c7d8");
 
 s32 YS__VM__exec(W268Vm* vm, W268Vm* parent)
@@ -343,7 +343,7 @@ s32 YS__VM__exec(W268Vm* vm, W268Vm* parent)
             if (c == l->tail) l->tail = prev;
             c->next = 0;
             if (c) {
-                func_0016cab8(c);
+                YS__VM__dtor(c);
                 func_0016c7d8(c);
             }
         }
@@ -395,7 +395,7 @@ namespace v14 {
 typedef void (*Fn_00322908)(u32, u32);
 extern u32 D_004f6290 asm("D_004f6290");
 
-void func_0016ced0(u32 a0) {  // list_append
+void YS__VM__list_append(u32 a0) {  // list_append
     u32 list = (u32)&D_004f6290;
     u32 tail = *(u32 *)(list + 4);
     if (tail != 0) {
@@ -429,8 +429,8 @@ struct Obj {
 
 };
 typedef void (*VCall4)(Obj*, u32);
-u32 func_0016c7a0(u32) asm("func_0016c7a0");
-void func_0016c8f8(u32, u32, u32, u32) asm("func_0016c8f8");
+u32 YS__VM__alloc(u32) asm("YS__VM__alloc");
+void YS__VM__ctor(u32, u32, u32, u32) asm("YS__VM__ctor");
 void func_001da458(u32, u32, u32, u32) asm("func_001da458");
 u32 func_0016cf00(...) asm("func_0016cf00");
 typedef void (*FnA0)(u32);
@@ -489,8 +489,8 @@ u32 func_0016cf00(u8* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 s4 = a1;
     u32 s5 = a4;
 
-    u32 s0 = func_0016c7a0(64);
-    func_0016c8f8(s0, *(u32*)(s1 + 0), *(u32*)(s1 + 52), *(u32*)(s1 + 56));
+    u32 s0 = YS__VM__alloc(64);
+    YS__VM__ctor(s0, *(u32*)(s1 + 0), *(u32*)(s1 + 52), *(u32*)(s1 + 56));
 
     u32 t7 = *(u32*)(s0 + 28);
     *(u32*)(s0 + 32) = s4;
@@ -551,7 +551,7 @@ struct Obj {
 };
 typedef void (*VCall4)(Obj*, u32);
 void func_0031e2c8(u32, u32) asm("func_0031e2c8");
-u32 func_0016cab8(...) asm("func_0016cab8");
+u32 YS__VM__dtor(...) asm("YS__VM__dtor");
 u32 func_0016c7d8(...) asm("func_0016c7d8");
 void func_0016cff0(u32, u32, u32) asm("func_0016cff0");
 typedef void (*FnA0)(u32);
@@ -614,7 +614,7 @@ void func_0016cff0(u8* a0, u32 a1, u32 a2) {
         if ((*(u32*)(s0 + 32) & s3) == s2) {
             func_0031e2c8((u32)(s4 + 44), s0);
             if (s0 != 0) {
-                func_0016cab8(s0);
+                YS__VM__dtor(s0);
                 func_0016c7d8(s0);
             }
         }
@@ -640,8 +640,8 @@ struct Obj {
 };
 typedef void (*VCall4)(Obj*, u32);
 u32 func_0016d080(u32, u32) asm("func_0016d080");
-u32 func_0016c7a0(u32) asm("func_0016c7a0");
-void func_0016c8f8(u32, u32, u32, u32) asm("func_0016c8f8");
+u32 YS__VM__alloc(u32) asm("YS__VM__alloc");
+void YS__VM__ctor(u32, u32, u32, u32) asm("YS__VM__ctor");
 typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
@@ -694,8 +694,8 @@ typedef void (*FnMgr)(u32, u32);
 u32 func_0016d080(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s2 = a1;
-    u32 s1 = func_0016c7a0(64);
-    func_0016c8f8(s1, s0, 0, s2);
+    u32 s1 = YS__VM__alloc(64);
+    YS__VM__ctor(s1, s0, 0, s2);
     return s1;
 }
 }  // namespace v18
@@ -722,7 +722,7 @@ namespace v21 {
 struct W1531_TT { u8 pad[0x28]; W1531_TT* next; };
 struct W1531_TL { W1531_TT* head; s32 count; };
 extern W1531_TL D_004f6290 asm("D_004f6290");
-void func_0016cab8(W1531_TT*) asm("func_0016cab8");
+void YS__VM__dtor(W1531_TT*) asm("YS__VM__dtor");
 void func_0016c7d8(W1531_TT*) asm("func_0016c7d8");
 
 void ttarget0_0016d110(void) asm("_Z17ttarget0_0016d110v");
@@ -734,7 +734,7 @@ void ttarget0_0016d110(void) {
         do {
             if (!it) nx = D_004f6290.head; else nx = it->next;
             it = nx;
-            if (cur) { func_0016cab8(cur); func_0016c7d8(cur); }
+            if (cur) { YS__VM__dtor(cur); func_0016c7d8(cur); }
             cur = nx;
         } while (nx);
     }
@@ -764,7 +764,7 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 extern u8 D_004f6288 asm("D_004f6288");
 
-void func_0016d1a0(u32 a0) {
+void vm_refcount_alloc(u32 a0) {
     u32 a1 = a0;
     u32 a2 = (u32)__builtin_return_address(0);
     u32 a0x = *(u32*)((u32)&D_004f6288 + (s32)(0));
@@ -778,7 +778,7 @@ void func_0016d1a0(u32 a0) {
 // 0016d1d8 (src/anon/tiny_leaf.cpp)
 namespace v23 {
 
-u32 func_0016d1d8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 vm_refcount_retain(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     r15 = *(u32*)((u32)r4 + (s32)(0));
     r2 = (u32)((s32)r4 + (16));
@@ -802,7 +802,7 @@ typedef void (*Fn_002ed478)(u32);
 typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 
-void func_0016d1f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // ref_release
+void vm_refcount_release(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // ref_release
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
     r5 = r4;
     r15 = ((u32*)(u32)r4)[0];
@@ -836,13 +836,13 @@ void u_call4_00167b08(u32, u32, u32, u32) asm("_Z16u_call4_00167b08jjjj");
 void func_00167ad0(u8*, u32) asm("func_00167ad0");
 extern u8 D_0034d3c0[] asm("D_0034d3c0");
 void u_call4_00167b08(u32 a, u32, u32, u32) asm("func_00167b08");
-void wtarget_0016d230(u32, u32, u32, u32) asm("_Z16wtarget_0016d230jjjj");
+void YS__VM__static_init(u32, u32, u32, u32) asm("_Z19YS__VM__static_initjjjj");
 extern u32 D_004f6288 asm("D_004f6288");
 extern u32 D_0032b91c asm("D_0032b91c");
 struct W2 { u32 a; u32 b; };
 extern W2 D_004f6290 asm("D_004f6290");
 
-void wtarget_0016d230(u32 a, u32 b, u32, u32) {
+void YS__VM__static_init(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) D_004f6288 = D_0032b91c;
     if (b == 0xffff && a == 1) {
         D_004f6290.b = 0;
@@ -853,10 +853,10 @@ void wtarget_0016d230(u32 a, u32 b, u32, u32) {
 
 // 0016d280 (src/anon/tiny_wrappers_more.cpp)
 namespace v26 {
-u32 func_0016d230(u32, u32, u32, u32) asm("func_0016d230");
+u32 YS__VM__static_init(u32, u32, u32, u32) asm("YS__VM__static_init");
 
 u32 func_0016d280(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0016d230(0x00000001u, 0x0000ffffu, a2, a3);
+    return YS__VM__static_init(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace v26
 

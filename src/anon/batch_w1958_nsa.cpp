@@ -57,7 +57,7 @@ s32 YS__OBJ__is_exist(s32);
 V58e YS__OBJ__get_target_pos(s32);
 V58e YS__OBJ__get_dir(S58e*);
 s32 func_00190140(void*);
-V58e func_00190388(void*);
+V58e YS__TARGET__get_pos(void*);
 
 
 void worldmap__LockOnCamera__getEyeAt(O58a* o, V58a* out1, V58a* out2);  // 0x002c04c8: definition moved into src/anon/unit_002bebd0.cpp

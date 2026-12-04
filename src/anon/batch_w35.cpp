@@ -5,7 +5,7 @@ struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 extern "C" {
 void* func_00170b30(u32);  // alloc_align128
 void* func_00106178(void*, u32);
-void func_001091c8(void*, u32, u32);
+void draw_buffers_alloc(void*, u32, u32);
 extern void* D_0032bb1c;
 
 // Allocates a heap of `size` bytes and installs it.
@@ -37,7 +37,7 @@ extern u8 D_004f62a0[];
 // 0016dad8: moved to src/anon/unit_0016d2e0.cpp
 
 u32 YS__MOTION__capture(u32, u32, u32, f32);
-void func_00172440(u8* p);  // 0x00172440: definition moved into src/anon/unit_00171e58.cpp
+void trap_obj_motion_capture(u8* p);  // 0x00172440: definition moved into src/anon/unit_00171e58.cpp
 
 s32 func_00181500(s32);
 // 001819c0: moved to src/yasui/libys/progress.cpp
@@ -176,7 +176,7 @@ extern u32 D_00363c20;
 extern u32 D_00363c24;
 extern u32 D_01e2c0d0;
 u32 func_001708f8(u32, s32);
-u8* func_00168b38(u32, u32, u32);  // entry_array_find_nth
+u8* bar_find_nth(u32, u32, u32);  // entry_array_find_nth
 void func_002f1808(void);  // 0x002f1808: definition moved into src/anon/unit_002f17e0.cpp
 
 extern u8 D_0034a800[];

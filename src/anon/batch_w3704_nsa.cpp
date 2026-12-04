@@ -44,7 +44,7 @@ s32 func_0023aa38(void*);
 s32 func_0023aa58(void*);
 s32 func_0023aa78(void*);
 s32 func_00276c38(s32);
-s32 func_00192cc0(char*, char*, s32);
+s32 YS__MESSAGE__Sprintf(char*, char*, s32);
 s32 func_00294368(W1650Ent*);
 void func_00138c68(void*, s32, s32);
 s32 func_00192b80(s32);

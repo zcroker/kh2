@@ -35,6 +35,6 @@ typedef struct T
   u8 pad2[0x18];
   s32 n;
 } T;
-s32 func_00141778(T *t, u16 v);  // 0x00141778: definition moved into src/anon/unit_00141458.cpp
+s32 dk__OctCollFile__isExistPolygon(T *t, u16 v);  // 0x00141778: definition moved into src/anon/unit_00141458.cpp
 
 }

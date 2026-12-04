@@ -41,7 +41,7 @@ s32 func_00103560(void);
 void func_00103500(s32);
 s32 func_00253380(u32);
 void func_00253538(s32);
-void func_001037b8(void);
+void MENU__startPauseTask(void);
 void Tz__CampMenu__Start(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19Tz__CampMenu__Startjjjj");
 void Tz__CampMenu__Start(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00253180: definition moved into src/anon/unit_002530c8.cpp
 }
@@ -109,7 +109,7 @@ s32 func_0019c090(u8*);  // obj_is_enabled
 s32 func_001a3a78(void);
 s32 ryj__PAX__start(s32, s32, s32, s32, s32, s32);  // scan_list_by_half
 void func_0017f540(u8*, s32, f32, f32);
-s32 func_0016bc20(u8*, s32, s32);
+s32 YS__OBJ__search_collision(u8*, s32, s32);
 V287* func_001dc5f8(s32);
 void func_001dc818(s32);
 static inline bool l287_idle(u8* o);

@@ -302,7 +302,7 @@ s32 func_00192048(s32) asm("func_00192048");
 s32 func_00291370(u8*, s32) asm("func_00291370");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 u8* func_001a80c8(s32) asm("func_001a80c8");
-void func_00192cc0(u8*, u32*, s32) asm("func_00192cc0");
+void YS__MESSAGE__Sprintf(u8*, u32*, s32) asm("YS__MESSAGE__Sprintf");
 void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask) asm("Tz__ItemStat__Update");
 void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
 {
@@ -388,8 +388,8 @@ void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
             if (mode == 1) *(s32*)(e + 432) = 2;
             *(s32*)(e + 408) = func_00192048(*(u16*)(it + 8));
         } else {
-            if (i - 4 < 4) func_00192cc0(obj + k * 8 + 10904, &D_00374498, 100 - t);
-            else func_00192cc0(obj + k * 8 + 10904, &D_003744a0, t);
+            if (i - 4 < 4) YS__MESSAGE__Sprintf(obj + k * 8 + 10904, &D_00374498, 100 - t);
+            else YS__MESSAGE__Sprintf(obj + k * 8 + 10904, &D_003744a0, t);
             *(u8**)(e + 408) = obj + k * 8 + 10904;
         }
         k++;
@@ -401,7 +401,7 @@ void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
 namespace n00291918 {
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
-void func_00192cc0(u8*, u32*, s32) asm("func_00192cc0");
+void YS__MESSAGE__Sprintf(u8*, u32*, s32) asm("YS__MESSAGE__Sprintf");
 s32 func_0023aa18(u8*) asm("func_0023aa18");
 s32 func_0023aa38(u8*) asm("func_0023aa38");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
@@ -447,12 +447,12 @@ void Tz__ItemStat__UpdateNewItem(u8* obj, s32 mode, s32 id1, s32 id2, s32 mask) 
             s32 r;
             if (a < b) r = 6; else r = (b < a) ? 3 : 0;
             func_00138c10(d, func_00291370(obj, r));
-            func_00192cc0(obj + m * 8 + 0x2a98, &D_00374498, 100 - a);
+            YS__MESSAGE__Sprintf(obj + m * 8 + 0x2a98, &D_00374498, 100 - a);
         } else {
             s32 r;
             if (b < a) r = 6; else r = (a < b) ? 3 : 0;
             func_00138c10(d, func_00291370(obj, r));
-            func_00192cc0(obj + m * 8 + 0x2a98, &D_003744a0, a);
+            YS__MESSAGE__Sprintf(obj + m * 8 + 0x2a98, &D_003744a0, a);
         }
         k++;
         *(u8**)(d + 0x198) = obj + m * 8 + 0x2a98;
@@ -471,7 +471,7 @@ s32 func_0023aa18(u8*) asm("func_0023aa18");
 s32 func_0023aa38(u8*) asm("func_0023aa38");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
-void func_00192cc0(char*, const char*, ...) asm("func_00192cc0");
+void YS__MESSAGE__Sprintf(char*, const char*, ...) asm("YS__MESSAGE__Sprintf");
 extern char D_00374498[] asm("D_00374498");
 extern char D_003744a0[] asm("D_003744a0");
 void func_00291ba8(u8* w, s32 mode, s32 a2, s32 a3, s32 a4, s32 mask) asm("func_00291ba8");
@@ -511,8 +511,8 @@ void func_00291ba8(u8* w, s32 mode, s32 a2, s32 a3, s32 a4, s32 mask) {
         case 7: val = r[428]; break;
         case 8: break;
         }
-        if ((u32)(i - 4) < 4) func_00192cc0((char*)(w + k * 8 + 10904), D_00374498, 100 - val);
-        else func_00192cc0((char*)(w + k * 8 + 10904), D_003744a0, val);
+        if ((u32)(i - 4) < 4) YS__MESSAGE__Sprintf((char*)(w + k * 8 + 10904), D_00374498, 100 - val);
+        else YS__MESSAGE__Sprintf((char*)(w + k * 8 + 10904), D_003744a0, val);
         n++;
         *(u8**)(o + 408) = w + k * 8 + 10904;
     }
@@ -533,7 +533,7 @@ s32 func_0023aa18(void*) asm("func_0023aa18");
 s32 func_0023aa38(void*) asm("func_0023aa38");
 void func_0028dcc0(void*, void*) asm("func_0028dcc0");
 void func_00138c10(void*, s32) asm("func_00138c10");
-void func_00192cc0(u8*, u8*, s32) asm("func_00192cc0");
+void YS__MESSAGE__Sprintf(u8*, u8*, s32) asm("YS__MESSAGE__Sprintf");
 s32 func_002920c0(u8*, s32*, s32, s32, s32) asm("func_002920c0");
 s32 func_00292148(u8*, s32*, s32, s32, s32) asm("func_00292148");
 s32 func_002921d0(u8*, s32*, s32, s32, s32) asm("func_002921d0");
@@ -572,8 +572,8 @@ void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p
         s32 a = 6;
         if (res != 2) a = res ? 0 : 3;
         func_00138c10(d, func_00291370(w, a));
-        if ((u32)(i - 4) < 4) func_00192cc0(w + k * 8 + 10904, D_00374498, sel);
-        else func_00192cc0(w + k * 8 + 10904, D_003744a0, sel);
+        if ((u32)(i - 4) < 4) YS__MESSAGE__Sprintf(w + k * 8 + 10904, D_00374498, sel);
+        else YS__MESSAGE__Sprintf(w + k * 8 + 10904, D_003744a0, sel);
         n++;
         d->name = w + k * 8 + 10904;
     }

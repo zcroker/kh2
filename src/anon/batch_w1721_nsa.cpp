@@ -33,7 +33,7 @@ struct W1721Param { u8 pad0[0xc]; s32 flags; f32 angle; f32 cone; f32 range; };
 static inline bool W1721_lt(f32 a, f32 b) { return a < b; }
 extern "C" {
 s32 func_00190680(W1721Target*, void*) asm("_ZNK2YS6TARGET7is_sameERKS0_");
-W1721V4 func_00190388(W1721Target*);
+W1721V4 YS__TARGET__get_pos(W1721Target*);
 void YS__OBJ__get_dir(W1721V4*, W1721Obj*);
 W1721V4 YS__MATH__VectorRotY(f32, s32);
 s32 func_0019c090(W1721Obj*);

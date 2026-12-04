@@ -27,7 +27,7 @@ namespace n00140e30 {
 extern "C" {
 void wtarget_00140e30(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_00140e30jjjj");
 extern f32 D_004573f8[];
-void func_0013f5f0(u8*);  // copy_float_220_to_48
+void dk__ObjCamera__setDefaultFovRoll(u8*);  // copy_float_220_to_48
 void func_0013f608(u8*);
 void func_0013fd78(u8*);
 static inline f32 Get(s32 i)
@@ -72,11 +72,11 @@ extern "C" {
 u8* func_0013d7f0(void);
 s32 func_0013dda0(s32);
 void func_00138c10(u8*, s32);
-u32 func_00154ee8(u8*);  // field24_state_code
+u32 dk__GAUGE_FRIEND__getBaseSqNum(u8*);  // field24_state_code
 u32 func_0023aa98(u8*);
 void func_00138c40(u8*, s32, u32);
 // 00155568: moved to src/anon/unit_00153ea0.cpp
-void func_00155568(u8* p);
+void dk__GAUGE_FRIEND__upDown(u8* p);
 }
 }
 
@@ -90,7 +90,7 @@ void YI__SEQUENCE__SetScaleX(u8*, f32);  // obj_set_float312_and_flags
 void func_00138d30(u8*, f32);
 void func_00138c68(u8*, s32, s32);
 // 001559e8: moved to src/anon/unit_00153ea0.cpp
-void func_001559e8(u8* p, u32 a, s32 idx);
+void dk__GAUGE_PLAYER__createBar(u8* p, u32 a, s32 idx);
 }
 }
 
@@ -105,13 +105,13 @@ extern u8 D_0034dbf8;
 void func_001da458(Node*, u32, s32, s32);  // stream_init_fields
 void func_001da558(Node*, void*, s32, s32);
 void func_0016c7d8(Node*);
-void func_0016d1f0(u32);
+void vm_refcount_release(u32);
 void func_0016ce90(Node*);
-void func_0016cab8(Node* p);
+void YS__VM__dtor(Node* p);
 static inline void Kill(Node* c)
 {
     if (c) {
-        func_0016cab8(c);
+        YS__VM__dtor(c);
         func_0016c7d8(c);
     }
 }
@@ -140,7 +140,7 @@ namespace n0017f178 {
 extern "C" {
 struct Nd { u32 h; u32 f4; u32 f8; u8 p12[12]; u32 f24; u8 p28[120]; Nd* child; u8 p152[4]; Nd* next; u8 p160[80]; u32 f240; u8 p244[8]; u32 f252; u32 f256; };
 s32 func_001a9798(u32);
-u32 func_0017edf0(Nd*, u32);
+u32 YS__MOTION__start_id(Nd*, u32);
 s32 YS__MOTION__start_motion(Nd*, u32, f32, f32);
 u32 func_0017eda8(Nd*, u32);
 void func_00180800(Nd*, u32);
@@ -212,9 +212,9 @@ void func_0019aec0(Own* p, s32 lv);  // 0x0019aec0: definition moved into src/an
 
 // ---- 001a5c88
 namespace n001a5c88 {
-extern "C" void func_0016cab8(void*);
+extern "C" void YS__VM__dtor(void*);
 struct Node {
-    ~Node() { func_0016cab8(this); }
+    ~Node() { YS__VM__dtor(this); }
     static void operator delete(void*) asm("func_0016c7d8");
 };
 extern "C" {
@@ -532,7 +532,7 @@ void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*);  // obj_ctor_36eac8
 void YI__LAYOUT__LAYOUT(u8*);  // obj_ctor_36eae8
 u32 worldmap__Manager__get2ldFile(void);
 u32 func_001708f8(u32, s32);
-u8* func_00168b38(u32, s32, s32);  // entry_array_find_nth
+u8* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void func_002ef1f8(u8*, u32, u32);
 void func_00102c18(s32, s32, void*);
 void worldmap__RootWindow__RootWindow(u8* p);  // 0x002bf098: definition moved into src/anon/unit_002bebd0.cpp
@@ -555,7 +555,7 @@ void func_002c5f60(void);
 u32 func_002c6218(void);
 void func_002c6280(u32, s32);
 void func_002c5460(u8*);
-void func_00167f38(s32);
+void pad_set_button_map(s32);
 s32 func_002c5120(u8*);
 void func_001384a0(s32);
 void func_0014f2b0(void);

@@ -27,7 +27,7 @@ struct WTgt {
     WM mat;
 };
 extern "C" {
-WCam* func_00106a60(s32);
+WCam* kn__getCamera(s32);
 void* kn__getProjection(void);
 void kn__Projection__setFOV(void*, s32, f32);
 void kn__Projection__calcMatrix(void*);

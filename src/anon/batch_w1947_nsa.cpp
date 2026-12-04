@@ -38,8 +38,8 @@ void Tz__MUMI__Init(void);  // 0x00247cf0: definition moved into src/anon/unit_0
 
 struct O16fc10 { u8 f0; u8 f1; u8 p2[2]; u8 sub[0x20]; u32 flags; s32 f28; s32 size; u32 start; u32 cur; u32 f38; O16fc10* next; };
 void YS__FILE__ReadBarBack(void*, u32, void*, void*);
-void func_00168d08(u32);
-void func_00168e30(u32);
+void bar_rebase(u32);
+void bar_release(u32);
 void func_0016fda8(O16fc10*);
 void func_001755a4(void*, const void*, s32) asm("_Z13func_001755a4PvPKvi"); /* absolute alias: the asm copy in batch_w81 links 4 bytes late */
 extern u8 D_00170160;

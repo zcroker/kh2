@@ -61,7 +61,7 @@ void* D_0032bac8 = 0;
 u8 D_0032bad0[3] = {0, 0, 0};
 
 extern "C" {
-void func_00167f38(s32);
+void pad_set_button_map(s32);
 void func_00168548(const char*, s32, s32);
 void func_00170888(TASK*);
 void func_003058a0(s32);  // FlushCache
@@ -102,7 +102,7 @@ u8* func_001043a0(s32 i) {
 }
 
 void D_001043e8(TASK* task) {
-    func_00167f38(4);
+    pad_set_button_map(4);
     func_00168548("ovl_gumimenu.x", 0, 0);
     func_00170888(task);
     func_003058a0(2);
@@ -131,12 +131,12 @@ void D_001044f0(void) {
     D_0032babc = 0;
 }
 
-void func_00104560(void) {
+void GUMIMENU__Init(void) {
     D_0032ba90.setup = (void*)D_001043e8;
     D_0032ba90.ensure = (void*)D_001044f0;
 }
 
-u32 func_00104588(u32 a0, u32 a1, u32 a2) {
+u32 GUMIMENU__CreateTask(u32 a0, u32 a1, u32 a2) {
     return func_00102788(D_0032ba90.manager, a0, a1, a2);
 }
 

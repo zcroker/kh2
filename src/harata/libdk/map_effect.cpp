@@ -31,7 +31,7 @@ void func_00161228(void);
 void func_00161238(void);
 void func_00143248(void);
 void func_00143228(void);
-void func_00160e50(s32);
+void dk__BgObj__showGroup(s32);
 void func_00160de0(s32) asm("_Z16wtarget_00160de0jjjj");
 void func_001dcc48(u8*) asm("_ZN3ryj6EFFECT13reset_no_drawEv");
 void func_001dcc30(u8*) asm("_ZN3ryj6EFFECT11set_no_drawEv");
@@ -97,7 +97,7 @@ void func_0015f548(void)
     u8* p;
     func_00143248();
     for (i = 0; i < 64; i++) {
-        if ((D_0034c710 & (one << i)) != 0) func_00160e50(i);
+        if ((D_0034c710 & (one << i)) != 0) dk__BgObj__showGroup(i);
     }
     p = 0;
     if (D_0034c70c == 1) {

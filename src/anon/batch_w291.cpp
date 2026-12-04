@@ -55,7 +55,7 @@ s32 YS__CACHE_BUFF__IsFlushing(); void func_00283fb0(); void Tz__CmTutorial__Cre
 void func_00242618(s32, s32); void func_00283e48();
 void Tz__CmTutorial__Ctrl();  // 0x00283230: definition moved into src/anon/unit_00282c68.cpp
 
-s32 func_001a3a78(); void func_0018e8f0(W291B17**, s32, s32, W291B17**); s32 func_0019c090();  // obj_is_enabled
+s32 func_001a3a78(); void YS__ATTACK_WORK__draw_refmark(W291B17**, s32, s32, W291B17**); s32 func_0019c090();  // obj_is_enabled
 void YS__BTLOBJ__exec_reflect_default(W291A17*, W291B17*, W291B17*, s32, f32); void func_00177a58(W291A17*);
 void func_00176680(W291A17*, W291B17*, W291B17*);
 static inline bool w291_h1(W291A17* s) { return (s->p12->f8 & 2) || (s->f352 & 0x40); }

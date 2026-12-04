@@ -6,31 +6,31 @@ u32 func_00105110(u32, u32, u32, u32);
 u32 func_00106420(u32, u32, u32, u32);
 u32 func_0010b468(u32, u32, u32, u32);
 u32 func_0010b568(u32, u32, u32, u32);
-u32 func_00133598(u32, u32, u32, u32);
-u32 func_00133630(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__setPacketBuffer(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__releasePacketBuffer(u32, u32, u32, u32);
 u32 func_001336d8(u32, u32, u32, u32);
 u32 func_001336e8(u32, u32, u32, u32);
-u32 func_00133718(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__getCurrent(u32, u32, u32, u32);
 u32 func_00133720(u32, u32, u32, u32);
-u32 func_00133a18(u32, u32, u32, u32);
-u32 func_00133ac8(u32, u32, u32, u32);
-u32 func_00133ae8(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__openGsRegisterPacket(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__setGsRegisterPacket(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__closeGsRegisterPacket(u32, u32, u32, u32);
 u32 func_00133b78(u32, u32, u32, u32);
-u32 func_00133b88(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__addGsDirectPacket(u32, u32, u32, u32);
 u32 func_00133bb8(u32, u32, u32, u32);  // forward_sub24_to_133848
-u32 func_001342c8(u32, u32, u32, u32);
+u32 kn__Vif1__addGsDirectPacket(u32, u32, u32, u32);
 u32 func_0013dbe0(u32, u32, u32, u32);
 u32 func_0013dc38(u32, u32, u32, u32);
 u32 func_0013dc58(u32, u32, u32, u32);
 u32 func_0013dcb0(u32, u32, u32, u32);
 u32 func_0013dd18(u32, u32, u32, u32);
 u32 dk__ObjCamera__update(u32, u32, u32, u32);
-u32 func_00142208(u32, u32, u32, u32);
+u32 dk__OctCollFile__getPolygon(u32, u32, u32, u32);
 u32 func_00142278(u32, u32, u32, u32);
-u32 func_001423c0(u32, u32, u32, u32);
+u32 dk__OctCollFile__getVertex(u32, u32, u32, u32);
 u32 func_00142900(u32, u32, u32, u32);
 u32 func_00146e70(u32, u32, u32, u32);
-u32 func_00146f28(u32, u32, u32, u32);
+u32 dk__OctDrawFile__insertDrawObject(u32, u32, u32, u32);
 u32 func_00149370(u32, u32, u32, u32);
 u32 func_001493e8(u32, u32, u32, u32);
 u32 func_0014aaa8(u32, u32, u32, u32);
@@ -133,11 +133,11 @@ u32 func_00111000(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00111000: definition mo
 
 u32 func_00111020(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00111020: definition moved into src/anon/unit_00110b00.cpp
 
-u32 func_00113688(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00113688: definition moved into src/anon/unit_00113628.cpp
+u32 kn__FriendPersonality__deletingDtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00113688: definition moved into src/anon/unit_00113628.cpp
 
-u32 func_00133cf0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133cf0: definition moved into src/anon/unit_00133cf0.cpp
+u32 kn__Vif1__setPacketBuffer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133cf0: definition moved into src/anon/unit_00133cf0.cpp
 
-u32 func_00133d18(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133d18: definition moved into src/anon/unit_00133cf0.cpp
+u32 kn__Vif1__releasePacketBuffer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133d18: definition moved into src/anon/unit_00133cf0.cpp
 
 u32 func_00133f20(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133f20: definition moved into src/anon/unit_00133cf0.cpp
 
@@ -147,15 +147,15 @@ u32 func_00133f60(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133f60: definition mo
 
 u32 func_00134258(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134258: definition moved into src/anon/unit_00133cf0.cpp
 
-u32 func_001342c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001342c8: definition moved into src/anon/unit_00133cf0.cpp
+u32 kn__Vif1__addGsDirectPacket(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001342c8: definition moved into src/anon/unit_00133cf0.cpp
 
 u32 func_00134320(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134320: definition moved into src/anon/unit_00133cf0.cpp
 
-u32 func_00134408(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134408: definition moved into src/anon/unit_00133cf0.cpp
+u32 kn__Vif1__openGsRegisterPacket(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134408: definition moved into src/anon/unit_00133cf0.cpp
 
-u32 func_00134428(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134428: definition moved into src/anon/unit_00133cf0.cpp
+u32 kn__Vif1__setGsRegisterPacket(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134428: definition moved into src/anon/unit_00133cf0.cpp
 
-u32 func_00134450(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134450: definition moved into src/anon/unit_00133cf0.cpp
+u32 kn__Vif1__closeGsRegisterPacket(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134450: definition moved into src/anon/unit_00133cf0.cpp
 
 u32 func_00134470(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134470: definition moved into src/anon/unit_00133cf0.cpp
 
@@ -165,13 +165,13 @@ u32 func_0013dd78(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dd78: definition mo
 
 u32 func_0013dda0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dda0: definition moved into src/anon/unit_0013a8b8.cpp
 
-u32 func_0013ddc0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013ddc0: definition moved into src/anon/unit_0013a8b8.cpp
+u32 dk__GAUGE__create(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013ddc0: definition moved into src/anon/unit_0013a8b8.cpp
 
 u32 func_0013dde8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dde8: definition moved into src/anon/unit_0013a8b8.cpp
 
 u32 func_00140cc8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00140cc8: definition moved into src/anon/unit_0013fca8.cpp
 
-u32 func_00143398(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143398: definition moved into src/anon/unit_00142c90.cpp
+u32 dk__Octree__insertDrawObject(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143398: definition moved into src/anon/unit_00142c90.cpp
 
 u32 func_001433c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001433c0: definition moved into src/anon/unit_00142c90.cpp
 
@@ -179,7 +179,7 @@ u32 func_001434d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001434d0: definition mo
 
 u32 func_00143ea8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143ea8: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_00143ec8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143ec8: definition moved into src/anon/unit_00142c90.cpp
+u32 dk__Octree__getPlane(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143ec8: definition moved into src/anon/unit_00142c90.cpp
 
 u32 func_00143f50(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143f50: definition moved into src/anon/unit_00142c90.cpp
 

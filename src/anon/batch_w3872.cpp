@@ -19,7 +19,7 @@ struct Tree83 {
 };
 
 extern "C" {
-s32 func_00144d10(Box83*, void*);
+s32 dk__Aabbox__intersectInBox(Box83*, void*);
 s32 func_00146730(Sys83*, Box83*);
 
 void func_00148c50(Tree83* t, s32 node, void* q, s32* cnt, s32 k, void* x);  // 0x00148c50: definition moved into src/anon/unit_00148c50.cpp

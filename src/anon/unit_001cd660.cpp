@@ -365,7 +365,7 @@ void YS__CHOOSE_ATTACK__check_enemy(CDE58O*) asm("YS__CHOOSE_ATTACK__check_enemy
 void func_001cdbc8(CDE58O*, void*, s32) asm("func_001cdbc8");
 s32 func_001a0920(CDE58Ent*, CDE58A*) asm("func_001a0920");
 s32 func_0019c090(CDE58A*) asm("func_0019c090");
-QV func_001840c0(CDE58A*, QV) asm("func_001840c0");
+QV YS__OBJ__calc_land_movement(CDE58A*, QV) asm("YS__OBJ__calc_land_movement");
 s32 YS__OBJ__is_fall(CDE58A*, QV*) asm("YS__OBJ__is_fall");
 u32 func_001d7f40(CDE58Tab*, s32) asm("func_001d7f40");
 s32 func_001ce0a8(CDE58O*) asm("func_001ce0a8");
@@ -403,7 +403,7 @@ void func_001cde58(CDE58O* o) {
     bool hit = func_0019c090(a) || cde58_chk(a);
     bool ok = !hit;
     if (ok && o->f40->f810 == 0) {
-        QV r = func_001840c0(o->f40, v);
+        QV r = YS__OBJ__calc_land_movement(o->f40, v);
         if (YS__OBJ__is_fall(o->f40, &r)) {
             cde58_set(o->bits, func_001d7f40(o->f44, 1));
         }
@@ -475,10 +475,10 @@ void YS__PREF__Init(u32 a) {
 namespace n001ce248 {
 struct W2365_Res { u32 f0; u32 f4; u32 data; };
 extern u32 D_00352134 asm("D_00352134");
-W2365_Res* func_00168b88(u32, s32, s32, s32) asm("func_00168b88");
+W2365_Res* bar_find_named(u32, s32, s32, s32) asm("bar_find_named");
 static inline __attribute__((always_inline)) W2365_Res* W2365_Find(u32 h, s32 kind, s32 tag)
 {
-    return func_00168b88(h, kind, tag, 0);
+    return bar_find_named(h, kind, tag, 0);
 }
 u32 func_001ce248(s32 kind, const s8* p) asm("func_001ce248");
 u32 func_001ce248(s32 kind, const s8* p) {

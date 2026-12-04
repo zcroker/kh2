@@ -85,7 +85,7 @@ extern "C" {
 struct Ent216 { u32 lo : 5; u32 : 1; u32 hi : 5; u32 : 21; u8 pad[28]; };
 struct Tbl216 { u8 pad[28]; s32 n; Ent216 e[1]; };
 struct Own216 { u32 a; Tbl216* t; };
-Tbl216* func_00120800(Own216*);  // obj_get_sub_ptr_by12
+Tbl216* kn__ModelSKL__getShadowData(Own216*);  // obj_get_sub_ptr_by12
 void kn__ModelSKL__resetStealth(Own216* o, u8* flags, s32 id);  // 0x001216a8: definition moved into src/anon/unit_00120520.cpp
 
 // --- 0013d9e0: release the five global objects (virtual slot 4) and clear them
@@ -100,7 +100,7 @@ void u_call0_0013d9e0(void);  // 0x0013d9e0: definition moved into src/anon/unit
 // --- 00146390: recursive tree walk (node test, visit items, then up to 8 children)
 struct Node146 { s16 child[8]; Vq81 v; u8 pad20[8]; s16 start, end; u8 pad[4]; };
 struct Tree146 { u32 a; Node146* nodes; u8* items; };
-s32 func_00146088(Tree146*, Vq81*);
+s32 dk__OctDrawFile__occlusionCulling(Tree146*, Vq81*);
 void func_00146100(Tree146*, u32, s16);
 void func_001461f0(Tree146*, Node146*);
 void func_00146390(Tree146* t, s32 idx, u32 arg);  // 0x00146390: definition moved into src/anon/unit_00145600.cpp
@@ -114,7 +114,7 @@ Vq81* func_00140df0(void);
 struct Ent165 { u32 id; u32 obj; u32 flags; };
 struct Me165 { Vn81 pos; Vn81 dir; u8 pad[16]; Vn81 tgt; u8 pad2[60]; u32 id; };
 Ent165* func_00165ef0(Ent165*);
-s32 func_00142b70(u32);  // len_sq_compare_at80
+s32 dk__OctCollFile__isSmallMatrix(u32);  // len_sq_compare_at80
 s32 dk__OctCollFile__collisionSphere_2(u32, Me165*);
 s32 func_00165a10(Me165* m);  // 0x00165a10: definition moved into src/anon/unit_001656b8.cpp
 
@@ -130,7 +130,7 @@ void func_001a6d68(u8*);
 void func_00187b90(u8*);
 void func_0017eb98(u8*);
 void func_001ddd88(u8*);
-void func_0016a4e8(u8* o);  // 0x0016a4e8: definition moved into src/anon/unit_00169f98.cpp
+void YS__OBJ__deleting_dtor(u8* o);  // 0x0016a4e8: definition moved into src/anon/unit_00169f98.cpp
 
 // --- 001755a4: hand-written assembly in the original (frameless lq/sq memmove
 // in 128-byte blocks, forward or backward depending on overlap).
@@ -187,12 +187,12 @@ s32 YS__BTLOBJ__add_mp(u8* o, s32 n, u32 flag, u32) asm("_Z18YS__BTLOBJ__add_mpj
 // --- 0018ed18
 struct Ent18e { u8* obj; u8 pad[12]; u8 x[32]; };
 struct List18e { s32 n; u8 pad[12]; Ent18e e[1]; };
-u8* func_00186078(u8*);
+u8* YS__BTLOBJ__Each(u8*);
 s32 func_0019bb58(u8*);
-s32 func_0018d940(u8*, u8*);
-s32 func_0018f010(u8*);  // byte4_is_2_or_3
+s32 YS__ATTACK__is_strike(u8*, u8*);
+s32 YS__ATTACK__is_guard(u8*);  // byte4_is_2_or_3
 u32 func_001b7998(u32, u8*);
-void func_0018e298(Ent18e*, u8*, u32);
+void YS__ATTACK_WORK__hit(Ent18e*, u8*, u32);
 void YS__ATTACK_WORK_MANAGER__check(List18e* l);  // 0x0018ed18: definition moved into src/anon/unit_0018d050.cpp
 
 
@@ -334,7 +334,7 @@ struct Node18d { u32 vt; u32 flags; u8* a; u32 p; u8* b; u8 pad[8]; u32 h; u8 pa
 struct List18d { Node18d* head; Node18d* tail; };
 extern List18d D_01c60cd8;
 extern u8 D_0034ef18[];
-void func_0018e040(Node18d*);
+void YS__ATTACK__refresh(Node18d*);
 void func_001c0058(u32);  // clear_bit_in_array
 void func_001c0248(u8*);
 void func_0018d420(Node18d* o);  // 0x0018d420: definition moved into src/anon/unit_0018d050.cpp
@@ -356,7 +356,7 @@ void func_0021eb50(u8*, s32*);
 void func_00200da8(u8* o, Tbl200* t);  // 0x00200da8: definition moved into src/anon/unit_00200578.cpp
 
 // --- 002be190
-u8* func_00168b38(u32, s32, u32);  // entry_array_find_nth
+u8* bar_find_nth(u32, s32, u32);  // entry_array_find_nth
 void func_002eedc0(u32, u32, f32);
 void func_002eedd8(u32, u32, f32);  // to_2eefc8_sub456
 void func_002be190(u8* o, s32 idx, u32* list, s32 n);  // 0x002be190: definition moved into src/anon/unit_002be020.cpp
@@ -370,7 +370,7 @@ void Ti__MGObj__hibernate(u8*);
 void func_002d0c28(u8* o);  // 0x002d0c28: definition moved into src/anon/unit_002cf260.cpp
 
 // --- 002d1f88: push the inverse of the node's (orthonormal) matrix
-u8* func_00106a60(u32);  // buffer_get_by_index
+u8* kn__getCamera(u32);  // buffer_get_by_index
 void func_002d1f88(u8* o);  // 0x002d1f88: definition moved into src/anon/unit_002cf260.cpp
 
 // --- 002e2570: copy the matrix, then fade value 260 up/down towards its limit

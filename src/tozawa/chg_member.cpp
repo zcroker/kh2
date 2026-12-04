@@ -9,7 +9,7 @@ extern u32 D_0035f2b0 asm("D_0035f2b0");
 // 0x002938e0: definition moved into src/anon/unit_00292e60.cpp
 
 extern u8 D_0035f4f9 asm("D_0035f4f9");
-extern "C" u32 func_00102a38(...);  // list_contains_id
+extern "C" u32 TASK_MANAGER__hasTask(...);  // list_contains_id
 extern "C" u32 func_00103eb0(...);
 extern "C" u32 func_00170320(...);
 extern "C" u32 YS__CACHE_BUFF__IsFlushing(...);
