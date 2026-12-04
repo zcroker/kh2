@@ -12,6 +12,7 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "../tozawa/menu_sound.hpp"
+#include "unit_0018d050_structs.hpp"
 
 // 0018d050 (from src/anon/batch_w296.cpp)
 namespace n0018d050 {
@@ -23,66 +24,43 @@ u8* func_0019fe90(s32, s32) asm("func_0019fe90");
 void YS__ATTACK_CHECK__ATTACK_CHECK(void*, s32) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
 void YS__ATTACK__set_team(void*, u32) asm("YS__ATTACK__set_team");
 s32 YS__LIMIT__GetPax(void) asm("YS__LIMIT__GetPax");
-struct W296Obj {
-    void* vt;
-    u32 flags;
-    u8* p8;
-    u8* pc;
-    u8* p10;
-    s32 a14;
-    s32 a18;
-    s32 a1c;
-    s32 a20;
-    u8* p24;
-    u8* p28;
-    u8 pad2c[4];
-    u8 sub30[0x54];
-    s32 a84;
-    u8* p88;
-    s32 a8c;
-    u8 pad90[8];
-    s32 a98;
-    u8 pad9c[8];
-    u8 ba4;
-    u8 pada5[0x1b];
-    W296Obj* next;
-};
+typedef YsAttack W296Obj;
 struct W296List { W296Obj* head; W296Obj* tail; };
 extern W296List D_list asm("D_01c60cd8");
 void func_0018d050(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s32 a6) asm("func_0018d050");
 void func_0018d050(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     s32 v;
     *(u32*)&o->flags = 0;
-    o->p10 = a2;
+    o->field_10 = (YsAtkBtlObj*)a2;
     o->vt = D_0034ef18;
-    o->p8 = a1;
-    o->pc = a1;
-    o->a14 = a3;
-    o->a18 = a4;
-    o->a1c = a5 >= 0 ? a5 : YS__ATTACK_CHECK__NewAttackId();
-    o->p24 = a1 ? a1 + 128 : 0;
-    o->p28 = func_0019fe90(a3, a4);
-    YS__ATTACK_CHECK__ATTACK_CHECK(o->sub30, 0);
-    o->p88 = a1;
-    o->a84 = 0;
-    o->a8c = 0;
-    o->a98 = 0;
-    o->ba4 = 0;
+    o->field_8 = (YsAtkBtlObj*)a1;
+    o->field_c = (YsAtkBtlObj*)a1;
+    o->field_14 = a3;
+    o->field_18 = a4;
+    o->attack_id = a5 >= 0 ? a5 : YS__ATTACK_CHECK__NewAttackId();
+    o->effect_list = a1 ? (u32*)(a1 + 128) : 0;
+    o->info = (YsAtkInfo*)func_0019fe90(a3, a4);
+    YS__ATTACK_CHECK__ATTACK_CHECK(o->check, 0);
+    o->field_88 = a1;
+    o->field_84 = 0;
+    o->field_8c = 0;
+    o->field_98 = 0;
+    o->field_a4 = 0;
     if (a5 >= 0) o->flags |= 0x400;
-    if (o->p28[8] == 0 && o->pc != 0) {
-        YS__ATTACK__set_team(o, *(u32*)(o->pc + 0x3b0));
+    if (o->info->team == 0 && o->field_c != 0) {
+        YS__ATTACK__set_team(o, o->field_c->team);
     } else {
-        if (o->p28[8] == 1) o->pc = D_0034e948;
-        YS__ATTACK__set_team(o, o->p28[8]);
+        if (o->info->team == 1) o->field_c = (YsAtkBtlObj*)D_0034e948;
+        YS__ATTACK__set_team(o, o->info->team);
     }
-    if (o->p28[0x12] & 2) {
-        o->p24 = (u8*)YS__LIMIT__GetPax();
-    } else if (o->p28[0x12] & 8) {
-        o->p24 = (u8*)(*(s32*)(o->pc + 0x23c) + 128);
+    if (o->info->flags_12 & 2) {
+        o->effect_list = (u32*)YS__LIMIT__GetPax();
+    } else if (o->info->flags_12 & 8) {
+        o->effect_list = (u32*)(o->field_c->field_23c + 128);
     }
-    o->a20 = o->p28[0x2c] ? o->p28[0x2c] : (a6 >= 0 ? a6 : func_001c0090());
-    if (o->p8) (*(s32*)(o->p8 + 0x488))++;
-    if (o->p10) (*(s32*)(o->p10 + 0x488))++;
+    o->field_20 = o->info->field_2c ? o->info->field_2c : (a6 >= 0 ? a6 : func_001c0090());
+    if (o->field_8) o->field_8->ref_count++;
+    if (o->field_10) o->field_10->ref_count++;
     if (D_list.tail == 0) {
         D_list.tail = o;
         D_list.head = o;
@@ -105,66 +83,43 @@ u8* func_0019fe90(s32, s32) asm("func_0019fe90");
 void YS__ATTACK_CHECK__ATTACK_CHECK(void*, s32) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
 void YS__ATTACK__set_team(void*, u32) asm("YS__ATTACK__set_team");
 s32 YS__LIMIT__GetPax(void) asm("YS__LIMIT__GetPax");
-struct W296Obj {
-    void* vt;
-    u32 flags;
-    u8* p8;
-    u8* pc;
-    u8* p10;
-    s32 a14;
-    s32 a18;
-    s32 a1c;
-    s32 a20;
-    u8* p24;
-    u8* p28;
-    u8 pad2c[4];
-    u8 sub30[0x54];
-    s32 a84;
-    u8* p88;
-    s32 a8c;
-    u8 pad90[8];
-    s32 a98;
-    u8 pad9c[8];
-    u8 ba4;
-    u8 pada5[0x1b];
-    W296Obj* next;
-};
+typedef YsAttack W296Obj;
 struct W296List { W296Obj* head; W296Obj* tail; };
 extern W296List D_list asm("D_01c60cd8");
 void YS__ATTACK__ATTACK_2(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s32 a6) asm("YS__ATTACK__ATTACK_2");
 void YS__ATTACK__ATTACK_2(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     s32 v;
     *(u32*)&o->flags = 0;
-    o->p10 = a2;
+    o->field_10 = (YsAtkBtlObj*)a2;
     o->vt = D_0034ef18;
-    o->p8 = a1;
-    o->pc = a1;
-    o->a14 = a3;
-    o->a18 = a4;
-    o->a1c = a5 >= 0 ? a5 : YS__ATTACK_CHECK__NewAttackId();
-    o->p24 = a1 ? a1 + 128 : 0;
-    o->p28 = func_0019fe90(a3, a4);
-    YS__ATTACK_CHECK__ATTACK_CHECK(o->sub30, 0);
-    o->p88 = a1;
-    o->a84 = 0;
-    o->a8c = 0;
-    o->a98 = 0;
-    o->ba4 = 0;
+    o->field_8 = (YsAtkBtlObj*)a1;
+    o->field_c = (YsAtkBtlObj*)a1;
+    o->field_14 = a3;
+    o->field_18 = a4;
+    o->attack_id = a5 >= 0 ? a5 : YS__ATTACK_CHECK__NewAttackId();
+    o->effect_list = a1 ? (u32*)(a1 + 128) : 0;
+    o->info = (YsAtkInfo*)func_0019fe90(a3, a4);
+    YS__ATTACK_CHECK__ATTACK_CHECK(o->check, 0);
+    o->field_88 = a1;
+    o->field_84 = 0;
+    o->field_8c = 0;
+    o->field_98 = 0;
+    o->field_a4 = 0;
     if (a5 >= 0) o->flags |= 0x400;
-    if (o->p28[8] == 0 && o->pc != 0) {
-        YS__ATTACK__set_team(o, *(u32*)(o->pc + 0x3b0));
+    if (o->info->team == 0 && o->field_c != 0) {
+        YS__ATTACK__set_team(o, o->field_c->team);
     } else {
-        if (o->p28[8] == 1) o->pc = D_0034e948;
-        YS__ATTACK__set_team(o, o->p28[8]);
+        if (o->info->team == 1) o->field_c = (YsAtkBtlObj*)D_0034e948;
+        YS__ATTACK__set_team(o, o->info->team);
     }
-    if (o->p28[0x12] & 2) {
-        o->p24 = (u8*)YS__LIMIT__GetPax();
-    } else if (o->p28[0x12] & 8) {
-        o->p24 = (u8*)(*(s32*)(o->pc + 0x23c) + 128);
+    if (o->info->flags_12 & 2) {
+        o->effect_list = (u32*)YS__LIMIT__GetPax();
+    } else if (o->info->flags_12 & 8) {
+        o->effect_list = (u32*)(o->field_c->field_23c + 128);
     }
-    o->a20 = o->p28[0x2c] ? o->p28[0x2c] : (a6 >= 0 ? a6 : func_001c0090());
-    if (o->p8) (*(s32*)(o->p8 + 0x488))++;
-    if (o->p10) (*(s32*)(o->p10 + 0x488))++;
+    o->field_20 = o->info->field_2c ? o->info->field_2c : (a6 >= 0 ? a6 : func_001c0090());
+    if (o->field_8) o->field_8->ref_count++;
+    if (o->field_10) o->field_10->ref_count++;
     if (D_list.tail == 0) {
         D_list.tail = o;
         D_list.head = o;
@@ -180,7 +135,7 @@ void YS__ATTACK__ATTACK_2(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s3
 // 0018d420 (from src/anon/batch_w81.cpp)
 namespace n0018d420 {
 struct NoTail81 { ~NoTail81() {} };
-struct Node18d { u32 vt; u32 flags; u8* a; u32 p; u8* b; u8 pad[8]; u32 h; u8 pad2[16]; u8 sub[144]; Node18d* next; };
+typedef YsAttack Node18d;
 struct List18d { Node18d* head; Node18d* tail; };
 extern List18d D_01c60cd8 asm("D_01c60cd8");
 extern u8 D_0034ef18[] asm("D_0034ef18");
@@ -190,9 +145,9 @@ void func_001c0248(u8*) asm("func_001c0248");
 void func_0018d420(Node18d* o) asm("func_0018d420");
 void func_0018d420(Node18d* o) {
     NoTail81 nt;
-    o->vt = (u32)D_0034ef18;
-    if (o->a) (*(s32*)(o->a + 1160))--;
-    if (o->b) (*(s32*)(o->b + 1160))--;
+    o->vt = D_0034ef18;
+    if (o->field_8) o->field_8->ref_count--;
+    if (o->field_10) o->field_10->ref_count--;
     Node18d* prev;
     if (o == D_01c60cd8.head) {
         prev = 0;
@@ -210,9 +165,9 @@ void func_0018d420(Node18d* o) {
     o->next = 0;
     if (!(o->flags & 0x400)) {
         YS__ATTACK__refresh(o);
-        YS__ATTACK_CHECK__FreeAttackId(o->h);
+        YS__ATTACK_CHECK__FreeAttackId(o->attack_id);
     }
-    func_001c0248(o->sub);
+    func_001c0248(o->check);
 }
 } // n0018d420
 
@@ -220,25 +175,25 @@ void func_0018d420(Node18d* o) {
 namespace n0018d500 {
 extern u8 D_0034ef18 asm("D_0034ef18");
 extern u8 D_01c60cd8 asm("D_01c60cd8");
-void func_0031ee68(void*, u8*) asm("func_0031ee68");
-void YS__ATTACK__refresh(u8*) asm("YS__ATTACK__refresh");
+void func_0031ee68(void*, void*) asm("func_0031ee68");
+void YS__ATTACK__refresh(void*) asm("YS__ATTACK__refresh");
 void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
 void func_001c0248(u8*) asm("func_001c0248");
-void func_0018d500(u8* p) asm("func_0018d500");
+void func_0018d500(YsAttack* p) asm("func_0018d500");
 struct NoTail { ~NoTail() {} };
-void func_0018d500(u8* p) {
+void func_0018d500(YsAttack* p) {
     NoTail nt;
-    *(void**)p = &D_0034ef18;
-    u8* o = *(u8**)(p + 8);
-    if (o) (*(s32*)(o + 1160))--;
-    o = *(u8**)(p + 16);
-    if (o) (*(s32*)(o + 1160))--;
+    p->vt = &D_0034ef18;
+    YsAtkBtlObj* o = p->field_8;
+    if (o) o->ref_count--;
+    o = p->field_10;
+    if (o) o->ref_count--;
     func_0031ee68(&D_01c60cd8, p);
-    if (!(*(u32*)(p + 4) & 0x400)) {
+    if (!(p->flags & 0x400)) {
         YS__ATTACK__refresh(p);
-        YS__ATTACK_CHECK__FreeAttackId(*(u32*)(p + 28));
+        YS__ATTACK_CHECK__FreeAttackId(p->attack_id);
     }
-    func_001c0248(p + 48);
+    func_001c0248(p->check);
 }
 } // n0018d500
 
@@ -251,17 +206,17 @@ void func_0031ee68(void*, void*) asm("func_0031ee68");
 void YS__ATTACK__refresh(void*) asm("YS__ATTACK__refresh");
 void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
 void func_001c0248(void*) asm("func_001c0248");
-void func_0018d590(u32* p) asm("func_0018d590");
-void func_0018d590(u32* p) {
-    p[0] = (u32)D_0034ef18;
-    if (p[2]) (*(s32*)(p[2] + 1160))--;
-    if (p[4]) (*(s32*)(p[4] + 1160))--;
+void func_0018d590(YsAttack* p) asm("func_0018d590");
+void func_0018d590(YsAttack* p) {
+    p->vt = D_0034ef18;
+    if (p->field_8) p->field_8->ref_count--;
+    if (p->field_10) p->field_10->ref_count--;
     func_0031ee68(D_01c60cd8, p);
-    if (!(p[1] & 0x400)) {
+    if (!(p->flags & 0x400)) {
         YS__ATTACK__refresh(p);
-        YS__ATTACK_CHECK__FreeAttackId(p[7]);
+        YS__ATTACK_CHECK__FreeAttackId(p->attack_id);
     }
-    func_001c0248(p + 12);
+    func_001c0248(p->check);
     func_00105110(p);
 }
 } // n0018d590
@@ -405,11 +360,11 @@ static inline void vu0_normalize_f1(Q16& v) {
                  "vmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%0)"
                  : : "r"(&v) : "$8", "$f1", "memory");
 }
-Q16* YS__ATTACK__get_dir(Q16* out, u8* o, void* a) asm("YS__ATTACK__get_dir");
-Q16* YS__ATTACK__get_dir(Q16* out, u8* o, void* a) {
-    if (*(u8**)(o + 12) != 0) {
+Q16* YS__ATTACK__get_dir(Q16* out, YsAttack* o, void* a) asm("YS__ATTACK__get_dir");
+Q16* YS__ATTACK__get_dir(Q16* out, YsAttack* o, void* a) {
+    if (o->field_c != 0) {
         Q16 d;
-        vu0_sub(d, *YS__OBJ__get_pos(a), *(Q16*)(*(u8**)(o + 12) + 1840));
+        vu0_sub(d, *YS__OBJ__get_pos(a), *(Q16*)o->field_c->pos);
         *out = d;
         ((s32*)out)[1] = 0;
         vu0_normalize_f1(*out);
@@ -451,30 +406,30 @@ s32 w243_ctarget(w243_A* a, w243_B* b) {
 
 // 0018da18 (from src/anon/batch_w98.cpp)
 namespace n0018da18 {
-static inline u32 ActFlags18d(u8* a) {
-    u32* f = (u32*)(a + 2748);
+static inline u32 ActFlags18d(YsAtkBtlObj* a) {
+    u32* f = a->act_flags;
     return (f[0] | f[1]) & ~f[2];
 }
-u8* YS__DAMAGE__Alloc(u8*, u8*, u8*) asm("YS__DAMAGE__Alloc");
-void YS__STDOBJ__call_se(u8*, s32) asm("YS__STDOBJ__call_se");
+YsAtkDamage* YS__DAMAGE__Alloc(void*, void*, void*) asm("YS__DAMAGE__Alloc");
+void YS__STDOBJ__call_se(void*, s32) asm("YS__STDOBJ__call_se");
 s32 func_001de2e0(u32*, u64) asm("func_001de2e0");
-void YS__BTLOBJ__bind_hitmark(u8*, u32*, s32) asm("YS__BTLOBJ__bind_hitmark");
-u8* YS__ATTACK__force_strike(u8* o, u8* act, u8* info) asm("YS__ATTACK__force_strike");
-u8* YS__ATTACK__force_strike(u8* o, u8* act, u8* info) {
-    u8* r = YS__DAMAGE__Alloc(o, info, act);
-    if (*(u8**)(o + 12)) *(u32*)(*(u8**)(o + 12) + 264) |= 0x2000000;
-    *(u32*)(o + 4) |= 2;
-    if (*(u32*)(r + 24) & 4) return r;
+void YS__BTLOBJ__bind_hitmark(void*, u32*, s32) asm("YS__BTLOBJ__bind_hitmark");
+YsAtkDamage* YS__ATTACK__force_strike(YsAttack* o, YsAtkBtlObj* act, YsAtkInfo* info) asm("YS__ATTACK__force_strike");
+YsAtkDamage* YS__ATTACK__force_strike(YsAttack* o, YsAtkBtlObj* act, YsAtkInfo* info) {
+    YsAtkDamage* r = YS__DAMAGE__Alloc(o, info, act);
+    if (o->field_c) o->field_c->flags_108 |= 0x2000000;
+    o->flags |= 2;
+    if (r->flags & 4) return r;
     if (ActFlags18d(act) & 0x2000) return r;
-    if (*(s32*)(info + 28) >= 0) YS__STDOBJ__call_se(*(u8**)(o + 16), *(s32*)(info + 28));
-    u32* e = *(u32**)(o + 36);
+    if (info->se >= 0) YS__STDOBJ__call_se(o->field_10, info->se);
+    u32* e = o->effect_list;
     if (!e) return r;
     if (!*e) return r;
-    u8 n = info[11];
+    u8 n = info->hitmark;
     if (!n) return r;
     u64 bit = (u64)1 << 32 << (n - 1);
-    s32 k = func_001de2e0(e, (*(u32*)(act + 1416) & 0x80) ? bit | 0x400 : bit | 0x800);
-    if (k >= 0) YS__BTLOBJ__bind_hitmark(act, *(u32**)(o + 36), k);
+    s32 k = func_001de2e0(e, (act->flags_588 & 0x80) ? bit | 0x400 : bit | 0x800);
+    if (k >= 0) YS__BTLOBJ__bind_hitmark(act, o->effect_list, k);
     return r;
 }
 } // n0018da18
@@ -483,14 +438,14 @@ u8* YS__ATTACK__force_strike(u8* o, u8* act, u8* info) {
 namespace n0018db38 {
 s32 YS__ATTACK__is_strike(void*, void*, s32, void*) asm("YS__ATTACK__is_strike");
 void* YS__ATTACK_CHECK__hit(void*, void*, void*) asm("YS__ATTACK_CHECK__hit");
-u8* YS__ATTACK__force_strike(void*, void*, void*, void*) asm("YS__ATTACK__force_strike");
-u8* YS__ATTACK__strike(void* a, u8* b, s32 c, void* d) asm("YS__ATTACK__strike");
-u8* YS__ATTACK__strike(void* a, u8* b, s32 c, void* d) {
+YsAtkDamage* YS__ATTACK__force_strike(void*, void*, void*, void*) asm("YS__ATTACK__force_strike");
+YsAtkDamage* YS__ATTACK__strike(void* a, YsAtkBtlObj* b, s32 c, void* d) asm("YS__ATTACK__strike");
+YsAtkDamage* YS__ATTACK__strike(void* a, YsAtkBtlObj* b, s32 c, void* d) {
     u8 flag[16];
     if (!YS__ATTACK__is_strike(a, b, c, d)) return 0;
-    u8* r = YS__ATTACK__force_strike(a, b, YS__ATTACK_CHECK__hit(b + 2640, a, flag), d);
-    r[36] = c;
-    if (!flag[0]) *(u32*)(r + 24) |= 3;
+    YsAtkDamage* r = YS__ATTACK__force_strike(a, b, YS__ATTACK_CHECK__hit(b->attack_check, a, flag), d);
+    r->field_24 = c;
+    if (!flag[0]) r->flags |= 3;
     return r;
 }
 } // n0018db38
@@ -638,11 +593,11 @@ static inline void VSub(V4* d, V4* a, V4* b)
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 typedef void (*PosFn)(V4*, u8*);
-V4* func_0018df90(V4* out, u8* p, u8* o) asm("func_0018df90");
-V4* func_0018df90(V4* out, u8* p, u8* o)
+V4* func_0018df90(V4* out, YsAttack* p, u8* o) asm("func_0018df90");
+V4* func_0018df90(V4* out, YsAttack* p, u8* o)
 {
     V4 d, a;
-    u8* q = *(u8**)(p + 12) + 1840;
+    u8* q = (u8*)p->field_c->pos;
     (*(PosFn*)(*(u8**)o + 8))(&a, o);
     VSub(&d, (V4*)q, &a);
     VCopyChk(out, &d);
@@ -656,15 +611,15 @@ V4* func_0018df90(V4* out, u8* p, u8* o)
 namespace n0018e040 {
 struct W1774Node { u8 pad[0x30]; u8 sub[0x90]; W1774Node* next; };
 extern W1774Node* D_01c60cd8 asm("D_01c60cd8");
-u8* YS__BTLOBJ__Each(u8*) asm("YS__BTLOBJ__Each");
+YsAtkBtlObj* YS__BTLOBJ__Each(YsAtkBtlObj*) asm("YS__BTLOBJ__Each");
 void YS__ATTACK_CHECK__unhit(void*, s32) asm("YS__ATTACK_CHECK__unhit");
 static inline W1774Node* w1774_next(W1774Node* q) { if (!q) return D_01c60cd8; return q->next; }
 void YS__ATTACK__refresh(s32 a0) asm("YS__ATTACK__refresh");
 void YS__ATTACK__refresh(s32 a0) {
-    u8* p = 0;
+    YsAtkBtlObj* p = 0;
     while ((p = YS__BTLOBJ__Each(p)) != 0) {
-        YS__ATTACK_CHECK__unhit(p + 0xa50, a0);
-        if (*(s32*)(p + 0xaac) == a0) *(s32*)(p + 0xaac) = 0;
+        YS__ATTACK_CHECK__unhit(p->attack_check, a0);
+        if (p->attack_id == a0) p->attack_id = 0;
     }
     W1774Node* q = 0;
     while ((q = w1774_next(q)) != 0) YS__ATTACK_CHECK__unhit(q->sub, a0);
@@ -700,8 +655,8 @@ u32 func_0018ca90(u32, u32, u32, u32) asm("func_0018ca90");
 u32 func_0018e140(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0018e140");
 u32 func_0018e140(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = *(u32*)((u32)r4 + (s32)(40));
-    r4 = (u32)(*(u8*)((u32)r15 + (s32)(10)));
+    r15 = (u32)((YsAttack*)r4)->info;
+    r4 = (u32)(((YsAtkInfo*)r15)->field_a);
     u32 (*fp_call4_0018ca90)(u32, u32, u32, u32) = func_0018ca90;
     r2 = fp_call4_0018ca90(r4, r5, r6, r7);
     return r2;
@@ -755,48 +710,47 @@ W93V YS__ATTACK_WORK__get_hitmark_pos(const W93Pos* p, const W93Orb* o)
 
 // 0018e298 (from src/anon/batch_w280.cpp)
 namespace n0018e298 {
-#define F(p,o,T) (*(T*)((u8*)(p)+(o)))
 typedef s32 (*VF)(...);
 typedef void (*VV)(...);
 #define VT(o,i) ((VF)((*(void***)(o))[i]))
 #define VTv(o,i) ((VV)((*(void***)(o))[i]))
 s32 YS__ATTACK_CHECK__is_hit(void*, void*) asm("YS__ATTACK_CHECK__is_hit");
-void* YS__ATTACK__strike(void*, void*, u32, u32) asm("YS__ATTACK__strike");
+YsAtkDamage* YS__ATTACK__strike(void*, void*, u32, u32) asm("YS__ATTACK__strike");
 void YS__ATTACK_WORK__hitmark(void*, void*, void*, void*, s32) asm("YS__ATTACK_WORK__hitmark");
 void func_0018ef68(void*, void*, s32) asm("func_0018ef68");
 void YS__DAMAGE__Free(void*) asm("YS__DAMAGE__Free");
-void YS__ATTACK_WORK__hit(void** a0, void* a1, void* a2) asm("YS__ATTACK_WORK__hit");
-void YS__ATTACK_WORK__hit(void** a0, void* a1, void* a2)
+void YS__ATTACK_WORK__hit(YsAttack** a0, YsAtkBtlObj* a1, YsAtkHit* a2) asm("YS__ATTACK_WORK__hit");
+void YS__ATTACK_WORK__hit(YsAttack** a0, YsAtkBtlObj* a1, YsAtkHit* a2)
 {
     s32 mode;
-    if (VT(a1, 24)(a1) != 0 || YS__ATTACK_CHECK__is_hit((u8*)a1 + 2640, *a0) == 0) {
+    if (VT(a1, 24)(a1) != 0 || YS__ATTACK_CHECK__is_hit(a1->attack_check, *a0) == 0) {
         mode = 4;
     } else {
         mode = 1;
-        F(*a0, 4, u32) |= 0x1000;
+        (*a0)->flags |= 0x1000;
     }
-    u8* t = F(a2, 12, u8*);
-    void* r = YS__ATTACK__strike(*a0, a1, *(u16*)(t + 2), t[1]);
-    u32* f = (u32*)((u8*)a1 + 2748);
+    YsAtkHitData* t = a2->field_c;
+    YsAtkDamage* r = YS__ATTACK__strike(*a0, a1, t->field_2, t->field_1);
+    u32* f = a1->act_flags;
     if (!((f[0] | f[1]) & ~f[2] & 0x2000))
         YS__ATTACK_WORK__hitmark(a0, a1, r, a2, mode);
     {
-        void* c = *a0;
-        void* o = F(c, 136, void*);
-        VTv(o, 29)(o, a1, c, F(r, 32, void*));
+        YsAttack* c = *a0;
+        void* o = c->field_88;
+        VTv(o, 29)(o, a1, c, r->field_20);
     }
-    if (F(*a0, 140, void*)) {
+    if ((*a0)->field_8c) {
         struct { void* a; void* b; void* c; } st;
-        st.a = F(*a0, 148, void*);
+        st.a = (*a0)->field_94;
         st.b = a1;
         st.c = *a0;
-        func_0018ef68((u8*)*a0 + 140, &st, 3);
+        func_0018ef68(&(*a0)->field_8c, &st, 3);
     }
-    F(*a0, 4, u32) &= ~0x1000;
+    (*a0)->flags &= ~0x1000;
 
-    u8 x = F(F(*a0, 40, u8*), 47, u8);
+    u8 x = (*a0)->info->field_2f;
     if (x) {
-        void* o = F(*a0, 12, void*);
+        void* o = (*a0)->field_c;
         VT(o, 30)(o, x, 0, 0);
     }
     VTv(a1, 25)(a1, r);
@@ -869,8 +823,8 @@ void YS__ATTACK_WORK__hitmark(W2049Ctx** ctx, u8* obj, W2049Hit* hit, void* src,
         }
     }
     }
-    u32* lst = (u32*)(obj + 0x80);
-    if (*lst && fx->slot && !(*(u32*)(obj + 0x108) & 0x200) && !(hit->flags & 4)) {
+    u32* lst = &((YsAtkBtlObj*)obj)->effect_list;
+    if (*lst && fx->slot && !(((YsAtkBtlObj*)obj)->flags_108 & 0x200) && !(hit->flags & 4)) {
         W2049Q v = D_0034eef0;
         v.y -= 1.0f;
         mask = (0x100000000ULL << (fx->slot - 1)) | 0x200;
@@ -1013,22 +967,22 @@ namespace n0018ea40 {
 void func_0018ea40(u32 a0, u32 a1) asm("func_0018ea40");
 void func_0018ea40(u32 a0, u32 a1) {
     u32 o0 = *(u32*)a0;
-    if ((*(u32*)(o0 + 4) & 0x80) != 0) {
+    if ((((YsAttack*)o0)->flags & 0x80) != 0) {
         return;
     }
 
     u32 o1 = *(u32*)a1;
-    if ((*(u32*)(o1 + 4) & 0x80) != 0) {
+    if ((((YsAttack*)o1)->flags & 0x80) != 0) {
         return;
     }
 
-    u32 p = *(u32*)(o0 + 36);
+    u32 p = (u32)((YsAttack*)o0)->effect_list;
     if (*(u32*)p == 0) {
         return;
     }
 
-    u32 q = *(u32*)(o0 + 40);
-    u32 idx = (u32)*(u8*)(q + 11);
+    u32 q = (u32)((YsAttack*)o0)->info;
+    u32 idx = (u32)((YsAtkInfo*)q)->hitmark;
     if (idx == 0) {
         return;
     }
@@ -1042,7 +996,7 @@ void func_0018ea40(u32 a0, u32 a1) {
         return;
     }
 
-    YS__ATTACK_WORK__draw_refmark(a0, *(u32*)(*(u32*)a0 + 36), (u32)r, a1);
+    YS__ATTACK_WORK__draw_refmark(a0, (u32)(*(YsAttack**)a0)->effect_list, (u32)r, a1);
 }
 } // n0018ea40
 
@@ -1130,9 +1084,9 @@ void YS__ATTACK_WORK_MANAGER__check(List18e* l) {
         for (i = 0; i < l->n; i++) {
             Ent18e* t = &l->e[i];
             if (!YS__ATTACK__is_strike(t->obj, e)) continue;
-            if (*(u32*)(t->obj + 4) & 0x40) continue;
+            if (((YsAttack*)t->obj)->flags & 0x40) continue;
             if (YS__ATTACK__is_guard(t->obj)) continue;
-            u32 v = YS__OBJCLSN__check_collision(*(u32*)(e + 1296), t->x);
+            u32 v = YS__OBJCLSN__check_collision(((YsAtkBtlObj*)e)->clsn, t->x);
             if (v) { YS__ATTACK_WORK__hit(t, e, v); break; }
         }
     }
@@ -1147,7 +1101,7 @@ u32 YS__ATTACK__Each(u32 a0) {
     if (a0 == 0u) {
         return D_01c60cd8;
     }
-    return *(u32*)((u32)a0 + (s32)(192));
+    return (u32)((YsAttack*)a0)->next;
 }
 } // n0018ee10
 
@@ -1160,11 +1114,11 @@ u32 YS__ATTACK__EachMagic(u32 a0) {
 L0:
     u32 v0 = t6;
     if (a0 != 0u) {
-        v0 = *(u32*)((u32)a0 + (s32)(192));
+        v0 = (u32)((YsAttack*)a0)->next;
     }
     if ((a0 = v0) == 0u) goto L2;
     {
-        u32 t7b = *(u32*)((u32)a0 + (s32)(4));
+        u32 t7b = ((YsAttack*)a0)->flags;
         t7b = (u32)(t7b & 0x100u);
         if (t7b == 0u) goto L0;
     }
@@ -1240,10 +1194,10 @@ void YS__ATTACK__Replace(s32 key, s32 val) {
 namespace n0018efe8 {
 void func_0018efe8(u32 a0) asm("func_0018efe8");
 void func_0018efe8(u32 a0) {
-    if (*(u8*)((u32)*(u32*)((u32)a0 + (s32)(40)) + (s32)(19)) == (u8)2u) return;
-    u32 t7 = *(u32*)((u32)a0 + (s32)(4));
+    if (((YsAttack*)a0)->info->field_13 == (u8)2u) return;
+    u32 t7 = ((YsAttack*)a0)->flags;
     t7 = (u32)(t7 | 0x80u);
-    *(u32*)((u32)a0 + (s32)(4)) = t7;
+    ((YsAttack*)a0)->flags = t7;
 }
 } // n0018efe8
 
@@ -1251,8 +1205,8 @@ void func_0018efe8(u32 a0) {
 namespace n0018f010 {
 u32 YS__ATTACK__is_guard(u32 a0) asm("YS__ATTACK__is_guard");
 u32 YS__ATTACK__is_guard(u32 a0) {
-    u32 p = *(u32 *)(a0 + 40);
-    u32 v = *(u8 *)(p + 4);
+    u32 p = (u32)((YsAttack*)a0)->info;
+    u32 v = ((YsAtkInfo*)p)->kind;
     v -= 2;
     v = v < 2;
     u8 ret = (u8)v;
@@ -1274,9 +1228,9 @@ void func_0018f028(u32 a0) {
     if (YS__ATTACK__is_exist() == 0u) {
         return;
     }
-    u32 t7v = *(u32*)((u32)s0 + (s32)(4));
+    u32 t7v = ((YsAttack*)s0)->flags;
     t7v = (u32)(t7v | 0x800u);
-    *(u32*)((u32)s0 + (s32)(4)) = t7v;
+    ((YsAttack*)s0)->flags = t7v;
 }
 } // n0018f028
 
