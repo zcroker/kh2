@@ -45,21 +45,28 @@ struct W1636Ent { u32 unk0, unk4; u32 obj; };
 
 struct W1636Spr {
     u8 pad0[384];
-    f32 alpha;
-    u8 pad184[8];
-    struct W1636Score* parent;
-    u32 settled;
-    u8 pad194[8];
+    f32 alpha;          // 0x180
+    u8 pad184[4];
+    u32 field_188;      // 0x188
+    struct W1636Score* parent; // 0x18c
+    u32 settled;        // 0x190
+    u32 field_194;      // 0x194
+    s32 field_198;      // 0x198 (face: gauge size, used by createCircleSize)
 };
 struct W1636Rect { u8 pad[256]; };
+// sa::CIRCLE_MASK_INPUT (0x350 bytes): dk::Obj2D base, a Ft4 and two Rects.
 struct W1636Group {
-    u8 pad0[32];
-    W1636Rect r0;
+    u8 obj[32];         // 0x0, dk::Obj2D
+    W1636Rect r0;       // 0x20, dk::Ft4 (0x120 bytes with pad120)
     u8 pad120[32];
-    W1636Rect r1;
-    W1636Rect r2;
-    struct W1636Score* owner;
-    u8 pad344[12];
+    W1636Rect r1;       // 0x140
+    W1636Rect r2;       // 0x240
+    struct W1636Score* owner; // 0x340, position source
+    s32 field_344;      // 0x344, 1 = r1/r2 are set up and drawn
+    u8 pad348[8];
+    void setZ2(u32 z);
+    void setRot(f32 a);
+    static void rect(void* o, void* r, s32 x, s32 y, s32 w, s32 h);
 };
 struct W1636Score {
     W1636Spr base;
@@ -68,11 +75,26 @@ struct W1636Score {
     u8 pad68c[4];
     W1636Group grp[4];
     W1636Spr face;
-    u8 pad156c[4];
-    s32 count;
-    u32 pad1574;
-    s32 type;
+    s32 field_156c;     // 0x156c, gauge value
+    s32 count;          // 0x1570, gauge value (field_198 of face minus input, clamped at 0)
+    s32 field_1574;     // 0x1574, gauge value
+    s32 type;           // 0x1578
+    u8 pad157c[4];
 };
+#define W1636_CHECK(T, f, o) typedef char check_##T##_##f[((unsigned int)&((T*)0)->f == (o)) ? 1 : -1]
+W1636_CHECK(W1636Spr, field_188, 0x188);
+W1636_CHECK(W1636Spr, parent, 0x18c);
+W1636_CHECK(W1636Spr, field_198, 0x198);
+W1636_CHECK(W1636Group, r1, 0x140);
+W1636_CHECK(W1636Group, owner, 0x340);
+W1636_CHECK(W1636Group, field_344, 0x344);
+W1636_CHECK(W1636Score, bar, 0x1b8);
+W1636_CHECK(W1636Score, grp, 0x690);
+W1636_CHECK(W1636Score, face, 0x13d0);
+W1636_CHECK(W1636Score, count, 0x1570);
+W1636_CHECK(W1636Score, type, 0x1578);
+typedef char check_W1636Group_size[(sizeof(W1636Group) == 0x350) ? 1 : -1];
+typedef char check_W1636Score_size[(sizeof(W1636Score) == 0x1580) ? 1 : -1];
 
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
@@ -210,55 +232,57 @@ done:
     func_001024a8(t);
 }
 
-void sa__CIRCLE_MASK_INPUT__create(u8* p, s32 a1, s32 a2, s32 a3) {
+void sa__CIRCLE_MASK_INPUT__create(W1636Group* p, s32 a1, s32 a2, s32 a3) {
     c_create(p, a1, a3);
-    *(s32*)(p + 0x344) = a2;
-    c_ftGsPrim(p + 0x20, 4);
-    c_setRot(p + 0x20, 0.0f);
-    c_ftGsTest(p + 0x20, 0x32001);
+    p->field_344 = a2;
+    c_ftGsPrim(&p->r0, 4);
+    c_setRot(&p->r0, 0.0f);
+    c_ftGsTest(&p->r0, 0x32001);
     if (a2 == 0) {
-        c_setWH(p + 0x20, 100, 100);
+        c_setWH(&p->r0, 100, 100);
         return;
     }
-    c_setWH(p + 0x20, 64, 64);
-    c_setCenterXY(p + 0x20, -32, -32);
-    c_rcGsPrim(p + 0x140, 6);
-    c_rcGsTest(p + 0x140, 0x32001);
-    c_setWH(p + 0x140, 64, 64);
-    c_rcGsPrim(p + 0x240, 6);
-    c_rcGsTest(p + 0x240, 0x32001);
-    c_setWH(p + 0x240, 64, 64);
+    c_setWH(&p->r0, 64, 64);
+    c_setCenterXY(&p->r0, -32, -32);
+    c_rcGsPrim(&p->r1, 6);
+    c_rcGsTest(&p->r1, 0x32001);
+    c_setWH(&p->r1, 64, 64);
+    c_rcGsPrim(&p->r2, 6);
+    c_rcGsTest(&p->r2, 0x32001);
+    c_setWH(&p->r2, 64, 64);
 }
 
-void func_0022a200(u8* g) {
-    u8* owner = *(u8**)(g + 832);
+// Signatures that take u8* keep the mangled names the data tables (data_0035e020) link against.
+void func_0022a200(u8* a0) {
+    W1636Group* g = (W1636Group*)a0;
+    W1636Score* owner = g->owner;
     if (owner != 0) {
         s32 x, y, ox, oy;
-        func_0023a9c0(owner + 24, &x, &y);
-        func_00138c50(*(u8**)(g + 832), &ox, &oy);
+        func_0023a9c0(&owner->base.pad0[24], &x, &y);
+        func_00138c50(g->owner, &ox, &oy);
         s32 X = ox + x;
         s32 Y = oy + y;
-        func_0014b1e0(g + 32, X, Y);
-        if (*(s32*)(g + 836) == 1) {
+        func_0014b1e0(&g->r0, X, Y);
+        if (g->field_344 == 1) {
             u16 rx, ry;
-            dk__RectParamBase__getXY(g + 320, &rx, &ry);
-            func_0014b1e0(g + 320, rx + X, ry + Y);
-            dk__RectParamBase__getXY(g + 576, &rx, &ry);
-            func_0014b1e0(g + 576, rx + X, ry + Y);
+            dk__RectParamBase__getXY(&g->r1, &rx, &ry);
+            func_0014b1e0(&g->r1, rx + X, ry + Y);
+            dk__RectParamBase__getXY(&g->r2, &rx, &ry);
+            func_0014b1e0(&g->r2, rx + X, ry + Y);
         }
     }
-    func_0013eeb8(g + 32);
-    if (*(s32*)(g + 836) == 1) {
-        dk__Rect__drawPacket(g + 320);
-        dk__Rect__drawPacket(g + 576);
+    func_0013eeb8(&g->r0);
+    if (g->field_344 == 1) {
+        dk__Rect__drawPacket(&g->r1);
+        dk__Rect__drawPacket(&g->r2);
     }
 }
 
 void* func_0022a368(s32 type) {
-    u8* h = *(u8**)(*(u8**)(D_00340000 + 32640) + 20);
-    u8* o = (**(u8* (***)(u8*, u32, u32))h)(h, 5504, 0);
+    Heap2* h = D_00347f80.p->heap;
+    W1636Score* o = (W1636Score*)h->vt->alloc(h, sizeof(W1636Score), 0);
     func_00322790(o);
-    sa__MUSICAL_INPUT__create((W1636Score*)o, type);
+    sa__MUSICAL_INPUT__create(o, type);
     return o;
 }
 
@@ -293,62 +317,50 @@ void W2023_setRot(void*, f32) asm("_ZN2dk7Ft4Base6setRotEf");
 void W2023_setXY(void*, s16, s16) asm("_ZN2dk13RectParamBase5setXYEss");
 void W2023_setZ(void*, u32) asm("_ZN2dk13RectParamBase4setZEj");
 void W2023_setWH(void*, u16, u16) asm("_ZN2dk13RectParamBase14setWidthHeightEtt");
-struct W2023Ent {
-    u8 obj[32];
-    u8 ft4[288];
-    u8 r1[256];
-    u8 r2[272];
-    void setZ(u32 z)
-    {
-        W2023_call4(obj);
-        W2023_setZ(r1, z);
-        W2023_setZ(r2, z);
-    }
-    void setRot(f32 a)
-    {
-        W2023_call4(obj);
-        W2023_setRot(ft4, a);
-    }
-    static void rect(void* o, void* r, s32 x, s32 y, s32 w, s32 h)
-    {
-        W2023_call4(o);
-        W2023_setXY(r, x, y);
-        W2023_setWH(r, w, h);
-    }
-};
-struct W2023SelfB {
-    u8 pad[1680];
-    W2023Ent e[4];
-    u8 pad2[5480 - 1680 - 4 * 848];
-    s32 b98;
-};
+inline void W1636Group::setZ2(u32 z)
+{
+    W2023_call4(obj);
+    W2023_setZ(&r1, z);
+    W2023_setZ(&r2, z);
+}
+inline void W1636Group::setRot(f32 a)
+{
+    W2023_call4(obj);
+    W2023_setRot(&r0, a);
+}
+inline void W1636Group::rect(void* o, void* r, s32 x, s32 y, s32 w, s32 h)
+{
+    W2023_call4(o);
+    W2023_setXY(r, x, y);
+    W2023_setWH(r, w, h);
+}
 
-void sa__MUSICAL_INPUT__createCircle(W2023SelfB* s, s32 i, u32 z1, u32 z2, f32 x)
+void sa__MUSICAL_INPUT__createCircle(W1636Score* s, s32 i, u32 z1, u32 z2, f32 x)
 {
     s32 h;
     f32 rot;
     s32 a, b, c, d, e, f, g;
-    W2023_hide(s->e[i].obj);
-    switch (sa__MUSICAL_INPUT__createCircleSize(s->b98, x, &a, &b, &c, &d, &e, &f, &g, &h, &rot)) {
+    W2023_hide(s->grp[i].obj);
+    switch (sa__MUSICAL_INPUT__createCircleSize(s->face.field_198, x, &a, &b, &c, &d, &e, &f, &g, &h, &rot)) {
     case 0:
         break;
     case 1:
-        s->e[i].setZ(z1);
+        s->grp[i].setZ2(z1);
         break;
     case 2:
-        s->e[i].setZ(z1);
+        s->grp[i].setZ2(z1);
         break;
     case 3:
-        s->e[i].setZ(z1);
+        s->grp[i].setZ2(z1);
         break;
     case 4:
-        s->e[i].setZ(z2);
+        s->grp[i].setZ2(z2);
         break;
     }
-    W2023Ent* p = &s->e[i];
+    W1636Group* p = &s->grp[i];
     p->setRot(rot);
-    W2023Ent::rect(p->obj, p->r1, a, b, c, d);
-    W2023Ent::rect(p->obj, p->r2, e, f, g, h);
+    W1636Group::rect(p->obj, &p->r1, a, b, c, d);
+    W1636Group::rect(p->obj, &p->r2, e, f, g, h);
     W2023_show(p->obj);
 }
 
@@ -426,12 +438,12 @@ void sa__MUSICAL_INPUT__create(W1636Score* s, s32 type)
         break;
     }
 
-    sa__CIRCLE_MASK_INPUT__create((u8*)&s->grp[0], 2500, 0, 11);
-    sa__CIRCLE_MASK_INPUT__create((u8*)&s->grp[3], 2500, 1, 11);
+    sa__CIRCLE_MASK_INPUT__create(&s->grp[0], 2500, 0, 11);
+    sa__CIRCLE_MASK_INPUT__create(&s->grp[3], 2500, 1, 11);
     dk__GAUGE_ONE__create(&s->bar[2], 2500, sqd, img, a, 100, 11);
-    sa__CIRCLE_MASK_INPUT__create((u8*)&s->grp[2], 2500, 1, 11);
+    sa__CIRCLE_MASK_INPUT__create(&s->grp[2], 2500, 1, 11);
     dk__GAUGE_ONE__create(&s->bar[1], 2500, sqd, img, 101, 500, 11);
-    sa__CIRCLE_MASK_INPUT__create((u8*)&s->grp[1], 2500, 1, 11);
+    sa__CIRCLE_MASK_INPUT__create(&s->grp[1], 2500, 1, 11);
     dk__GAUGE_ONE__create(&s->bar[0], 2500, sqd, img, 102, 700, 11);
     dk__Sprite__create(&s->face, 2500, sqd, img, c, 11);
     dk__Sprite__create(&s->base, 2499, sqd, img, b, 11);
@@ -457,44 +469,46 @@ void sa__MUSICAL_INPUT__create(W1636Score* s, s32 type)
     s->base.alpha = 1.0f;
 }
 
-s32 func_0022ab80(u8* a0) { return *(u32*)(a0 + 5496) == 4; }
+s32 func_0022ab80(W1636Score* a0) { return a0->type == 4; }
 
-void sa__MUSICAL_INPUT__initFace(u8* a0) {
+void sa__MUSICAL_INPUT__initFace(W1636Score* a0) {
     s32 v = func_0022ab80(a0);
     if (v != 0) {
-        func_00138c10(a0 + 5072, 98);
+        func_00138c10(&a0->face, 98);
     }
 }
 
-void sa__MUSICAL_INPUT__setFace(u8* a0, u32 a1) {
+void sa__MUSICAL_INPUT__setFace(u8* p, u32 a1) {
+    W1636Score* a0 = (W1636Score*)p;
     if (func_0022ab80(a0) == 0) {
         return;
     }
     if (a1 != 0) {
         return;
     }
-    u8* s = a0 + 5072;
+    W1636Spr* s = &a0->face;
     func_00138c10(s, 100);
-    *(u32*)(s + 392) = 97;
+    s->field_188 = 97;
 }
 
-void func_0022ac30(u8* a0, s32 v) { *(s32*)(a0 + 5480) = v; }
-void func_0022ac38(u8* a0, s32 v) { *(s32*)(a0 + 5484) = v; }
-void func_0022ac40(u8* a0, s32 v) { *(s32*)(a0 + 5492) = v; }
-void func_0022ac48(u8* a0, s32 v) {
-    s32 d = *(s32*)(a0 + 5480) - v;
+void func_0022ac30(u8* a0, s32 v) { ((W1636Score*)a0)->face.field_198 = v; }
+void func_0022ac38(u8* a0, s32 v) { ((W1636Score*)a0)->field_156c = v; }
+void func_0022ac40(u8* a0, s32 v) { ((W1636Score*)a0)->field_1574 = v; }
+void func_0022ac48(u8* p, s32 v) {
+    W1636Score* a0 = (W1636Score*)p;
+    s32 d = a0->face.field_198 - v;
     if (d < 0) d = 0;
-    *(s32*)(a0 + 5488) = d;
+    a0->count = d;
 }
 
-void sa__MUSICAL_INPUT__updateGauge(u8* a0) {
-    sa__MUSICAL_INPUT__createCircle((W2023SelfB*)a0, 3, 200, 0, (f32)*(s32*)(a0 + 5488));
-    sa__MUSICAL_INPUT__createCircle((W2023SelfB*)a0, 2, 600, 0, (f32)*(s32*)(a0 + 5484));
-    sa__MUSICAL_INPUT__createCircle((W2023SelfB*)a0, 1, 800, 0, (f32)*(s32*)(a0 + 5492));
+void sa__MUSICAL_INPUT__updateGauge(W1636Score* a0) {
+    sa__MUSICAL_INPUT__createCircle(a0, 3, 200, 0, (f32)a0->count);
+    sa__MUSICAL_INPUT__createCircle(a0, 2, 600, 0, (f32)a0->field_156c);
+    sa__MUSICAL_INPUT__createCircle(a0, 1, 800, 0, (f32)a0->field_1574);
 }
 
 void sa__MUSICAL_INPUT__update(void* p) {
-    sa__MUSICAL_INPUT__updateGauge((u8*)p);
+    sa__MUSICAL_INPUT__updateGauge((W1636Score*)p);
     dk__Sprite3D__update(p);
 }
 
@@ -503,22 +517,23 @@ static inline void call20(u8* a0) {
 }
 
 void func_0022acf8(u8* a0) {
+    // One pointer walks both arrays, as in the original loop shape.
     u8* s = a0;
     s32 i = 2;
     call20(a0);
     do {
-        call20(s + 440);
+        call20((u8*)((W1636Score*)s)->bar);
         i--;
-        s += 412;
+        s += sizeof(W1636Spr);
     } while (i >= 0);
     s = a0;
     i = 3;
     do {
-        call20(s + 1680);
+        call20((u8*)((W1636Score*)s)->grp);
         i--;
-        s += 848;
+        s += sizeof(W1636Group);
     } while (i >= 0);
-    func_00139510(a0 + 5072);
+    func_00139510(&((W1636Score*)a0)->face);
 }
 
 void sa__MUSICAL_INPUT__scorePrint(s32 n, u32 b) {
