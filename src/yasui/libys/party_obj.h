@@ -1,0 +1,106 @@
+#pragma once
+
+#include "../../common/types.h"
+
+// Memory layout of a YS::PARTY object (player and friends), as seen from party.cpp.
+// Only the fields party.cpp touches are named; the rest is padding.
+
+#define YS_OFFSETOF(T, f) ((u32)&((T*)0)->f)
+#define YS_PARTY(p) ((YsPartyObj*)(p))
+#define YS_CHECK_OFFSET(T, f, off) typedef char check_##T##_##f[(YS_OFFSETOF(T, f) == (off)) ? 1 : -1]
+
+// Voice handle embedded in the party object at 0xb08 (party.voice points at it once a bank exists).
+struct YsPartyVoice {
+    u32 vt;          // 0x00 (D_00350e60)
+    s32 active;      // 0x04 set to 1 when the bank is bound
+    s32 field_8;     // 0x08
+    s32 field_c;     // 0x0c
+    s32 field_10;    // 0x10
+    s32 field_14;    // 0x14
+    u8 pad_0x18[4];  // 0x18
+    s32 bank;        // 0x1c result of YS__VOICE__GetBank
+};
+YS_CHECK_OFFSET(YsPartyVoice, bank, 0x1c);
+
+struct YsPartyObj {
+    u32 vt;                     // 0x000 vtable (D_0034e8b8)
+    u8 pad_0x4[4];
+    u8* field_8;                // 0x008
+    u8* field_c;                // 0x00c
+    u8 pad_0x10[0x10];
+    f32 field_20[4];            // 0x020
+    u8 pad_0x30[0xc8];
+    f32 field_f8;               // 0x0f8
+    u8 pad_0xfc[8];
+    s32 field_104;              // 0x104
+    u32 flags_108;              // 0x108
+    u32 flags_10c;              // 0x10c
+    u8 pad_0x110[0x20];
+    u8* field_130;              // 0x130
+    u8 pad_0x134[0xc];
+    u8 motion_140[0x14];        // 0x140 start of the motion sub-object (YS__MOTION / func_00180800 calls)
+    s32 field_154;              // 0x154
+    u8 pad_0x158[8];
+    u32 flags_160;              // 0x160
+    u8 pad_0x164[4];
+    u32 flags_168;              // 0x168
+    u8 pad_0x16c[0xd0];
+    u8* field_23c;              // 0x23c another object (checked with YS__OBJ__is_exist)
+    u8 pad_0x240[0x170];
+    s32 field_3b0;              // 0x3b0
+    u8 pad_0x3b4[0xd0];
+    u32 field_484;              // 0x484
+    u8 pad_0x488[4];
+    u8* sheet;                  // 0x48c YS::SHEET (save, is_mpdrive)
+    u32 field_490;              // 0x490
+    u8 pad_0x494[0xf4];
+    u32 flags_588;              // 0x588
+    u8 pad_0x58c[0x74];
+    u32 flags_600;              // 0x600
+    u8 pad_0x604[0x1f4];
+    u32 flags_7f8;              // 0x7f8
+    u8 pad_0x7fc[0x1bc];
+    u8* voice;                  // 0x9b8 points at voice_b08 or another voice handle
+    u8 pad_0x9bc[0x38];
+    u32 field_9f4;              // 0x9f4 first word of a 20-byte record
+    u8 pad_0x9f8[0xec];
+    s32 field_ae4;              // 0xae4
+    f32 field_ae8;              // 0xae8
+    u32 field_aec;              // 0xaec
+    u32 field_af0;              // 0xaf0
+    u8 field_af4;               // 0xaf4
+    u8 pad_0xaf5[3];
+    u8* field_af8[2];           // 0xaf8 two optional child objects with vtables
+    f32 field_b00;              // 0xb00
+    u8 field_b04;               // 0xb04
+    u8 field_b05;               // 0xb05
+    u8 pad_0xb06[2];
+    YsPartyVoice voice_b08;     // 0xb08
+    s32 field_b28;              // 0xb28
+    u8 pad_0xb2c[0x14];
+    u32 field_b40;              // 0xb40
+};
+YS_CHECK_OFFSET(YsPartyObj, field_8, 0x8);
+YS_CHECK_OFFSET(YsPartyObj, field_20, 0x20);
+YS_CHECK_OFFSET(YsPartyObj, field_f8, 0xf8);
+YS_CHECK_OFFSET(YsPartyObj, field_104, 0x104);
+YS_CHECK_OFFSET(YsPartyObj, field_130, 0x130);
+YS_CHECK_OFFSET(YsPartyObj, motion_140, 0x140);
+YS_CHECK_OFFSET(YsPartyObj, field_154, 0x154);
+YS_CHECK_OFFSET(YsPartyObj, flags_160, 0x160);
+YS_CHECK_OFFSET(YsPartyObj, flags_168, 0x168);
+YS_CHECK_OFFSET(YsPartyObj, field_23c, 0x23c);
+YS_CHECK_OFFSET(YsPartyObj, field_3b0, 0x3b0);
+YS_CHECK_OFFSET(YsPartyObj, field_484, 0x484);
+YS_CHECK_OFFSET(YsPartyObj, sheet, 0x48c);
+YS_CHECK_OFFSET(YsPartyObj, flags_588, 0x588);
+YS_CHECK_OFFSET(YsPartyObj, flags_600, 0x600);
+YS_CHECK_OFFSET(YsPartyObj, flags_7f8, 0x7f8);
+YS_CHECK_OFFSET(YsPartyObj, voice, 0x9b8);
+YS_CHECK_OFFSET(YsPartyObj, field_9f4, 0x9f4);
+YS_CHECK_OFFSET(YsPartyObj, field_ae4, 0xae4);
+YS_CHECK_OFFSET(YsPartyObj, field_af8, 0xaf8);
+YS_CHECK_OFFSET(YsPartyObj, field_b00, 0xb00);
+YS_CHECK_OFFSET(YsPartyObj, voice_b08, 0xb08);
+YS_CHECK_OFFSET(YsPartyObj, field_b28, 0xb28);
+YS_CHECK_OFFSET(YsPartyObj, field_b40, 0xb40);
