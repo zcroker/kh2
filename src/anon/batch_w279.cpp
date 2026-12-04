@@ -75,7 +75,7 @@ u8* field_create_task(s32, s32, void (*)(void*)) asm("_ZN5FIELD10CreateTaskEiiPF
 void* area_get_allocator(void) asm("_ZN4AREA12GetAllocatorEv");
 f32* tz_load_data_alloc(u32, void*) asm("_ZN2Tz13LoadDataAllocEjj");
 f32 sa_get_float(void*) asm("_ZN2sa5EVENT9get_floatEPv");
-void func_0014f030(f32*, f32, f32, f32);  // obj_set_lerp_params
+void obj_set_lerp_params(f32*, f32, f32, f32);  // obj_set_lerp_params
 void sa__EVENT__setScale(s32, u32, f32);
 void sa__EVENT__objScaleTaskFinalizer(void*);
 void func_0022e728(void*);

@@ -70,7 +70,7 @@ s32 sa__EVENT__isJumpMode(s32);  // flag_query_by_index
 V22e* func_00102c18(s32, void*, void*);
 void* func_001050c8(void);
 W22e* func_001063c0(s32, void*);
-void func_0014f030(W22e*, f32, f32, f32);  // obj_set_lerp_params
+void obj_set_lerp_params(W22e*, f32, f32, f32);  // obj_set_lerp_params
 void func_0022ed70(void);
 void sa__EVENT__shadowAlphaTaskFinalizer(void);
 void sa__EVENT__set_shadow_alpha_seq(A22e* a);  // 0x0022ee30: definition moved into src/anon/unit_0022d358.cpp

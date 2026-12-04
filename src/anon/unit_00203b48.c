@@ -28,14 +28,14 @@ struct Bk203b48 { u8 pad0[16]; Md203b48* models; u8 pad20[4]; Vs203b48* sets; };
 typedef struct { s16 x, y, z; } Vx203b48;
 extern Wk203b48* D_01d9e6e8;
 extern Bk203b48* D_01d9e6e4;
-f32 func_00203a40(void);
+f32 vu_const_5f(void);
 s8 func_00203a88(u8);
-void func_001e7188(void*, s32, s32);
+void fill_words(void*, s32, s32);
 void sceVu0UnitMatrix(f32*);
 void sceVu0RotMatrix(f32*, f32*, f32*);
 void sceVu0ApplyMatrix(f32*, f32*, f32*);
 void sceVu0Normalize(f32*, f32*);
-void func_002f4870(f32, f32*, f32*);
+void vec3_scale_by_f12(f32, f32*, f32*);
 void sceVu0CopyMatrix(f32*, f32*);
 void sceVu0MulMatrix(f32*, f32*, f32*);
 double fptodp(f32);
@@ -52,16 +52,16 @@ void func_00203b48(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, f3
     f32 sz2 = sz + sz;
     f32 r, half, rad;
     s32 i;
-    func_001e7188(pt, 0, 24);
-    if (base) func_001e7188(base, 0, 16);
-    if (cf) func_001e7188(cf, 0, 8);
+    fill_words(pt, 0, 24);
+    if (base) fill_words(base, 0, 16);
+    if (cf) fill_words(cf, 0, 8);
     if (p->b38 < 8) {
         dir[0] = p->f140;
         dir[1] = p->f144;
         dir[2] = p->f148;
         dir[3] = 0.0f;
         for (i = 0; i < 3; i++) {
-            ang[i] = sz2 * func_00203a40() - sz;
+            ang[i] = sz2 * vu_const_5f() - sz;
             ang[i] = ang[i] * 3.1415927f / 180.0f;
         }
         if ((u8)(p->b38 - 2) < 2) {
@@ -84,23 +84,23 @@ void func_00203b48(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, f3
         if (rad == 0.0f) break;
         switch (p->b200) {
         case 1:
-            func_00203a40();
-            rad = p->f184 * func_00203a40();
+            vu_const_5f();
+            rad = p->f184 * vu_const_5f();
             break;
         case 2:
-            rad = p->f184 * func_00203a40() * func_00203a40();
+            rad = p->f184 * vu_const_5f() * vu_const_5f();
             break;
         case 3:
-            rad = p->f184 - p->f184 * func_00203a40() * func_00203a40() * 0.7f;
+            rad = p->f184 - p->f184 * vu_const_5f() * vu_const_5f() * 0.7f;
             break;
         case 4:
-            rad = p->f184 * func_00203a40() * func_00203a40() * func_00203a40() * func_00203a40();
+            rad = p->f184 * vu_const_5f() * vu_const_5f() * vu_const_5f() * vu_const_5f();
             break;
         case 5:
-            rad = p->f184 - p->f184 * func_00203a40() * func_00203a40() * func_00203a40() * 0.5f;
+            rad = p->f184 - p->f184 * vu_const_5f() * vu_const_5f() * vu_const_5f() * 0.5f;
             break;
         }
-        func_002f4870(rad, pt->pos, pt->vel);
+        vec3_scale_by_f12(rad, pt->pos, pt->vel);
         break;
     case 4: case 5:
         if (p->f184 == 0.0f) break;
@@ -108,36 +108,36 @@ void func_00203b48(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, f3
         switch (p->b200) {
         default:
         case 0:
-            for (i = 0; i < 3; i++) pt->pos[i] = p->f184 * func_00203a40() - half;
+            for (i = 0; i < 3; i++) pt->pos[i] = p->f184 * vu_const_5f() - half;
             break;
         case 1:
-            func_00203a40();
-            for (i = 0; i < 3; i++) pt->pos[i] = p->f184 * func_00203a40() - half;
+            vu_const_5f();
+            for (i = 0; i < 3; i++) pt->pos[i] = p->f184 * vu_const_5f() - half;
             break;
         case 2:
             for (i = 0; i < 3; i++) {
-                r = p->f184 * func_00203a40() * func_00203a40();
+                r = p->f184 * vu_const_5f() * vu_const_5f();
                 r = r - half;
                 pt->pos[i] = r;
             }
             break;
         case 3:
             for (i = 0; i < 3; i++) {
-                r = p->f184 * func_00203a40() * func_00203a40();
+                r = p->f184 * vu_const_5f() * vu_const_5f();
                 r = r * 0.7f;
                 pt->pos[i] = p->f184 - r - half;
             }
             break;
         case 4:
             for (i = 0; i < 3; i++) {
-                r = p->f184 * func_00203a40() * func_00203a40() * func_00203a40() * func_00203a40();
+                r = p->f184 * vu_const_5f() * vu_const_5f() * vu_const_5f() * vu_const_5f();
                 r = r - half;
                 pt->pos[i] = r;
             }
             break;
         case 5:
             for (i = 0; i < 3; i++) {
-                r = p->f184 * func_00203a40() * func_00203a40() * func_00203a40();
+                r = p->f184 * vu_const_5f() * vu_const_5f() * vu_const_5f();
                 r = r * 0.5f;
                 pt->pos[i] = p->f184 - r - half;
             }
@@ -160,32 +160,32 @@ void func_00203b48(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, f3
             vx = ((Vx203b48*)verts)[vs->idx[ob->h98++]];
             break;
         case 1:
-            func_00203a40();
-            r = func_00203a40();
+            vu_const_5f();
+            r = vu_const_5f();
             goto pick;
         case 2:
-            r = func_00203a40();
-            r = r * func_00203a40();
-            r = r * func_00203a40();
+            r = vu_const_5f();
+            r = r * vu_const_5f();
+            r = r * vu_const_5f();
             goto pick;
         case 3:
-            r = func_00203a40();
-            r = r * func_00203a40();
-            r = r * func_00203a40();
+            r = vu_const_5f();
+            r = r * vu_const_5f();
+            r = r * vu_const_5f();
             r = __truncdfsf2(__subdf3(1.0, fptodp(r)));
             goto pick;
         case 4:
-            r = func_00203a40();
-            r = r * func_00203a40();
-            r = r * func_00203a40();
-            r = r * func_00203a40();
+            r = vu_const_5f();
+            r = r * vu_const_5f();
+            r = r * vu_const_5f();
+            r = r * vu_const_5f();
             goto pick;
         case 5:
-            r = func_00203a40();
-            r = r * func_00203a40();
-            r = r * func_00203a40();
-            r = r * func_00203a40();
-            r = r * func_00203a40();
+            r = vu_const_5f();
+            r = r * vu_const_5f();
+            r = r * vu_const_5f();
+            r = r * vu_const_5f();
+            r = r * vu_const_5f();
             r = __truncdfsf2(__subdf3(1.0, fptodp(r)));
         pick:
             if (!(ob->h98 < vs->count)) ob->h98 = 0;
@@ -220,9 +220,9 @@ void func_00203b48(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, f3
     pt->h46 = p->f124 * 32768.0f / 180.0f;
     pt->h48 = p->f128 * 32768.0f / 180.0f;
     if (p->b203) {
-        pt->h50 = func_00203a40() * p->f136 * 32768.0f / 180.0f;
+        pt->h50 = vu_const_5f() * p->f136 * 32768.0f / 180.0f;
         if ((p->b203 & 1) && (p->b203 & 2)) {
-            if (0.5f < func_00203a40()) pt->h50 = -pt->h50;
+            if (0.5f < vu_const_5f()) pt->h50 = -pt->h50;
         } else if (p->b203 & 2) {
             pt->h50 = -pt->h50;
         }
@@ -235,9 +235,9 @@ void func_00203b48(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, f3
     pt->f64 = p->f92;
     if (p->b202) {
         if (p->b202 & 0x20) {
-            pt->f68 = pt->f72 = func_00203a40() * p->f112;
+            pt->f68 = pt->f72 = vu_const_5f() * p->f112;
             if ((p->b202 & 1) && (p->b202 & 2)) {
-                if (0.5f < func_00203a40()) {
+                if (0.5f < vu_const_5f()) {
                     pt->f68 = -pt->f68;
                     pt->f72 = -pt->f72;
                 }
@@ -246,11 +246,11 @@ void func_00203b48(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, f3
                 pt->f72 = -pt->f72;
             }
         } else {
-            pt->f68 = func_00203a40() * p->f112;
-            pt->f72 = func_00203a40() * p->f116;
+            pt->f68 = vu_const_5f() * p->f112;
+            pt->f72 = vu_const_5f() * p->f116;
             if ((p->b202 & 1) && (p->b202 & 2)) {
-                if (0.5f < func_00203a40()) pt->f68 = -pt->f68;
-                if (0.5f < func_00203a40()) pt->f72 = -pt->f72;
+                if (0.5f < vu_const_5f()) pt->f68 = -pt->f68;
+                if (0.5f < vu_const_5f()) pt->f72 = -pt->f72;
             } else if (p->b202 & 2) {
                 pt->f68 = -pt->f68;
                 pt->f72 = -pt->f72;
@@ -269,20 +269,20 @@ void func_00203b48(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, f3
     case 0:
         break;
     case 1:
-        if (0.5f < func_00203a40()) pt->f52 = -pt->f52;
+        if (0.5f < vu_const_5f()) pt->f52 = -pt->f52;
         break;
     case 2:
-        if (0.5f < func_00203a40()) pt->f56 = -pt->f56;
+        if (0.5f < vu_const_5f()) pt->f56 = -pt->f56;
         break;
     case 3:
-        if (0.5f < func_00203a40()) pt->f52 = -pt->f52;
-        if (0.5f < func_00203a40()) pt->f56 = -pt->f56;
+        if (0.5f < vu_const_5f()) pt->f52 = -pt->f52;
+        if (0.5f < vu_const_5f()) pt->f56 = -pt->f56;
         break;
     }
     pt->f76 = p->f164;
     pt->f80 = p->f176;
-    if (p->f172 != 0.0f) pt->f76 += (p->f172 + p->f172) * func_00203a40() - p->f172;
-    if (p->f216 != 0.0f) pt->f80 += (p->f216 + p->f216) * func_00203a40() - p->f216;
+    if (p->f172 != 0.0f) pt->f76 += (p->f172 + p->f172) * vu_const_5f() - p->f172;
+    if (p->f216 != 0.0f) pt->f80 += (p->f216 + p->f216) * vu_const_5f() - p->f216;
     if (!p->h34) pt->h38 = -1;
     else pt->h38 = p->h34;
     pt->b44 = 0;

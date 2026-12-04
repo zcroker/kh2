@@ -29,7 +29,7 @@ struct List29f {
 };
 s32 func_00276620(s32);
 s32 func_00276638(s32);
-s32 func_002a01c8(s32);
+s32 obj4_entry_by_index(s32);
 s32 func_002943e8(s32);
 extern List29f* D_0035f5d0;
 void func_002765e8(s32, s32, s32);

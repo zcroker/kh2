@@ -46,7 +46,7 @@ s32 func_002891e8(s32);
 void func_00257050(s32, s32, s32);
 s32 func_00257070(s32);
 s32 func_00288040(void);
-void func_00288018(void);
+void global_zero_4dwords(void);
 
 // 00277938: the common tail is written out in every switch case (cross-jumped back into one block).
 void Tz__CmAbility__CtrlSel(void);  // 0x00277938: definition moved into src/anon/unit_00277708.cpp

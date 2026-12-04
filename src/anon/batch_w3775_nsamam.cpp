@@ -13,7 +13,7 @@ struct Tree {
   u8 pad72[208-72]; u8 mode; u8 pad209; u8 b210; u8 b211;
 };
 extern "C" {
-s32 func_00145580(void*, void*);
+s32 cmp_halfword_triples(void*, void*);
 s32 func_0031b940(Tree*, s32, s32*);
 static inline bool okf(Tree* t, s32* f) {
   if (t->mode == 1) return (*f & t->mask) != t->val;

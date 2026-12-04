@@ -132,7 +132,7 @@ namespace n001b89d0 {
 struct Ent_b { u16 id; u16 pad; };
 struct Cmd_b { u16 op; u16 n; Ent_b e[1]; };
 struct Obj_b { u8 b0, b1, b2, b3; };
-Obj_b* func_001b6d70(u16) asm("func_001b6d70");
+Obj_b* table_entry_ptr_b(u16) asm("table_entry_ptr_b");
 void func_001b6d88(Obj_b*, s32) asm("func_001b6d88");
 void func_001b8bf8(Cmd_b*, s32) asm("func_001b8bf8");
 void YS__WORLDFLAG__CodeParser(Cmd_b*, s32) asm("YS__WORLDFLAG__CodeParser");
@@ -156,20 +156,20 @@ s32 func_001b89d0(Cmd_b* p)
     case 3: func_001b8bf8(p, 2); break;
     case 4:
         for (i = 0; i < p->n; i++) {
-            o = func_001b6d70(p->e[i].id);
+            o = table_entry_ptr_b(p->e[i].id);
             func_001b6d88(o, 2);
             o->b3 &= ~2;
         }
         break;
     case 5:
         for (i = 0; i < p->n; i++) {
-            o = func_001b6d70(p->e[i].id);
+            o = table_entry_ptr_b(p->e[i].id);
             o->b3 |= 2;
         }
         break;
     case 6:
         for (i = 0; i < p->n; i++) {
-            o = func_001b6d70(p->e[i].id);
+            o = table_entry_ptr_b(p->e[i].id);
             o->b3 |= 1;
         }
         break;
@@ -218,7 +218,7 @@ void func_001b8bf8(u32 a0, u32 a1) {
     if (((n001b89d0::Cmd_b*)a0)->n != 0) {
         u32 s0 = a0 + 4;
         do {
-            u32 v0 = func_001b6d70(((n001b89d0::Ent_b*)s0)->id);  // table_entry_ptr_b
+            u32 v0 = table_entry_ptr_b(((n001b89d0::Ent_b*)s0)->id);  // table_entry_ptr_b
             s1 = s1 + 1;
             s0 = s0 + 4;
             func_001b6d88(v0, s3);
@@ -423,8 +423,8 @@ s32 YS__COMMAND_ELEM__is_invalid(W1786Flags* o, s32 a1) {
 // 001b90a8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n001b90a8 {
 extern u8 D_0032bb30 asm("D_0032bb30");
-u32 func_001b90a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b90a8jjjj");
-u32 func_001b90a8(u32 a0, u32 a1, u32 a2, u32 a3) {  // halfword_table_3948
+u32 halfword_table_3948(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19halfword_table_3948jjjj");
+u32 halfword_table_3948(u32 a0, u32 a1, u32 a2, u32 a3) {  // halfword_table_3948
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
     r14 = (u32)(((U1b87a0Rec90a8*)r4)->field_26);
     r15 = (u32)&D_0032bb30;

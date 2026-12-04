@@ -41,7 +41,7 @@ extern "C" {
 Ent1d5d80* func_001d5b78(void*, u8);
 void func_001b74b8(Buf1d5d80*);
 void func_001b74c8(Buf1d5d80*, s32);
-s32 func_001d5ec0(void*, s32, void*, s32);
+s32 halfword_table_lookup(void*, s32, void*, s32);
 void func_001b7538(Buf1d5d80*, s32);
 void YS__ITEM__Get(s32, s32, s32);
 void func_001b76c8(Buf1d5d80*, void*, s32);

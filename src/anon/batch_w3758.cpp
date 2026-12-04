@@ -4,7 +4,7 @@ struct S64 { u32 w[7]; u32 f; u32 pad[8]; };
 extern s32 D_0034d8a4;
 extern s32 D_0034d8a0;
 void YS__VM__ctor(S64*, u32, u32, u32);
-void func_001da458(S64*, s32, s32, s32);
+void stream_init_fields(S64*, s32, s32, s32);
 void YS__VM__exec(S64*, u32*);
 void YS__VM__dtor(S64*);
 // 0016cc18: moved to src/anon/unit_0016c770.cpp

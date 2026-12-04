@@ -28,7 +28,7 @@ void func_00190128(void*);
 int func_00190140(void*);
 int func_00190680(void*, T318*);
 int func_001b58a8(void);
-int func_00112720(void*);  // check_2924_lt14
+int check_2924_lt14(void*);  // check_2924_lt14
 void kn__Friend__searchEnemy(A318* p);  // 0x0010df18: definition moved into src/anon/unit_0010dee8.cpp
 
 u32 kn__vrand(int);  // int_to_float_scaled
@@ -54,8 +54,8 @@ void func_001396b0(void*);
 void func_0031a260(void*, int);
 int func_001396c0(void*);
 void func_00139570(void*);
-int func_00156058(void*);  // state_code_is_2
-int func_00156080(void*);  // state_code_is_3
+int state_code_is_2(void*);  // state_code_is_2
+int state_code_is_3(void*);  // state_code_is_3
 void func_00138c10(void*, s32);
 void dk__GAUGE_PLAYER__returnNormal(void*);
 void func_00156408(void*);

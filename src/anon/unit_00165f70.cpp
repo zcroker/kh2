@@ -22,7 +22,7 @@ struct O5 {
 };
 void dk__OctCollFile__createPolygon(O5*, T5*, X5*) asm("dk__OctCollFile__createPolygon");
 void func_001626e0(X5*, V5*) asm("func_001626e0");
-s32 func_001466b0(void*, V5*) asm("func_001466b0");
+s32 mat4_transform_vecs(void*, V5*) asm("mat4_transform_vecs");
 void func_00146ab0(u8*, P5*, V5*) asm("func_00146ab0");
 static inline __attribute__((always_inline)) f32 dot(const P5* a, const P5* b) {
     f32 r;
@@ -50,7 +50,7 @@ void func_00165f70(O5* o, P5* p, u8* out, s32* cnt, void* a4) {
                     if (dot(p, pl) + pl->d < 0.0f) continue;
                     dk__OctCollFile__createPolygon(o, t, &x);
                     func_001626e0(&x, poly);
-                    if (func_001466b0(a4, poly)) {
+                    if (mat4_transform_vecs(a4, poly)) {
                         func_00146ab0(out, p, poly);
                         out += 80;
                         (*cnt)++;

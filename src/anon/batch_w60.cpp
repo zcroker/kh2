@@ -54,14 +54,14 @@ u32 kn__Friend__getFlag(void*);  // get_field2940
 void kn__Friend__setFlag(void*, u32);
 s32 func_001dc5f0(s32);
 void func_0013f608(void*);
-s32 func_001466b0(void*);  // mat4_transform_vecs
+s32 mat4_transform_vecs(void*);  // mat4_transform_vecs
 s32 func_00146cb0(void*, void*);
 void SOUND__destroySe(s32, s32);
 void* YS__MESSAGE__Sprintf(void*, const char*, u32);
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, void*, u32, s32);
 void YS__MESSAGEDRAW__draw(void*, void*, void*, void*);
 s32 func_00162098(void);
-void func_00162058(f32);  // to_161f48_arg1
+void to_161f48_arg1(f32);  // to_161f48_arg1
 void dk__Aabbox__getCenter(void*, void*);
 void* func_0016b0d0(void);
 f32* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
@@ -134,7 +134,7 @@ extern const Pmf8 D_0036a840;
 void kn__Stitch__move_request(u8* p);  // 0x00118d10: definition moved into src/anon/unit_00118958.cpp
 
 // Follows redirect nodes (type -1) and returns the entry of a type-0 node.
-u8* func_00132018(u8* p);  // 0x00132018: definition moved into src/anon/unit_00131418.cpp
+u8* entry_ptr_from_header(u8* p);  // 0x00132018: definition moved into src/anon/unit_00131418.cpp
 
 struct KeyPair { s32 key; s32 val; };
 struct KeyTable { u8 pad[12]; s32 n; KeyPair e[1]; };
@@ -192,7 +192,7 @@ void func_001d9630(u16* p, s32 n);  // 0x001d9630: definition moved into src/ano
 
 union U16Any { u16 h; s32 i; };
 struct Reader1da { u8* base; s32 idx; u32 a; u32 pad; u32 b; };
-u32 func_001da4d8(Reader1da* s, u16 k);  // 0x001da4d8: definition moved into src/anon/unit_001d9d00.cpp
+u32 stream_op_by_subtype(Reader1da* s, u16 k);  // 0x001da4d8: definition moved into src/anon/unit_001d9d00.cpp
 
 // 001e08c8: moved to src/rikeda/saveram_gumibattle.cpp
 

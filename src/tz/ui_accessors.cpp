@@ -13,12 +13,12 @@ extern "C" u32 func_00139d78(...);
 // 0x00281140: definition moved into src/anon/unit_0027f2b0.cpp
 // 0x00281180: definition moved into src/anon/unit_0027f2b0.cpp
 extern "C" u32 func_001a8bd0(...);
-extern "C" u32 func_001a8bf8(...);  // get_bits5_at
+extern "C" u32 get_bits5_at(...);  // get_bits5_at
 extern u32 D_00374190 asm("D_00374190");
 // 0x00281238: definition moved into src/anon/unit_0027f2b0.cpp
 extern "C" u32 func_00281180(...);
 extern "C" u32 func_00281198(...);
-extern "C" u32 func_00281128(...);  // get_entry20_field16
+extern "C" u32 get_entry20_field16(...);  // get_entry20_field16
 extern "C" u32 func_001a9758(...);
 // 0x00281538: definition moved into src/anon/unit_0027f2b0.cpp
 extern "C" u32 func_001058e8(...);

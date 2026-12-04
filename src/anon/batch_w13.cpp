@@ -14,7 +14,7 @@ void func_0013f030(void);
 void* func_00102c80(void);
 void TASK_MANAGER__create_thread(u32, s32, u32, void*, s32);
 void func_0013f450(void);
-void func_001666a0(void*);  // zero_fields_0_4_6_8
+void zero_fields_0_4_6_8(void*);  // zero_fields_0_4_6_8
 void func_00138c10(void*, s32);
 void func_0014e098(s32);
 void TASK__kill(void*);
@@ -58,7 +58,7 @@ f32 YS__TARGET__get_dist(void*, void*);
 void func_00239870(void*);
 u8 dk__Obj2D__dtor_base(void*);
 void YS__VOICE__dtor_base(void*);
-void func_002dea80(void*);  // set_vtbl_362d20
+void set_vtbl_362d20(void*);  // set_vtbl_362d20
 
 extern u8 D_003467b8;
 extern u8 D_00347a28;
@@ -100,7 +100,7 @@ void Camera_onceCover(void*) asm("_ZN2dk6Camera9onceCoverEP4TASK");
 void trap_bg_cross_pos(u32*) asm("_ZN2YS17trap_bg_cross_posEP8BD_VALUE");
 void MANAGER_exec_zsort(u8*) asm("_ZN2YS10MASSEFFECT7MANAGER10exec_zsortEv");
 void SEQUENCE_D0(void*) asm("_ZN2YI8SEQUENCED0Ev");
-void* func_002cd910_f(void*, u32, f32) asm("_Z13func_002cd910f");
+void* func_002cd910_f(void*, u32, f32) asm("_Z16split_float_callf");
 
 void func_00114cc8(void** p);  // 0x00114cc8: definition moved into src/anon/unit_00114a90.cpp
 
@@ -180,7 +180,7 @@ u8 Tz__SaveFile__dtor(void** p);  // 0x0028b7f8: definition moved into src/anon/
 
 void func_002bd538(void);  // 0x002bd538: definition moved into src/anon/unit_002bc978.cpp
 
-Q128* func_002cb7c8(Q128* out, void* a, void* b);  // 0x002cb7c8: definition moved into src/taito/path.cpp
+Q128* copy_vec4_result(Q128* out, void* a, void* b);  // 0x002cb7c8: definition moved into src/taito/path.cpp
 
 void* func_002cd910_f(void* r, u32 a1, f32 f);  // 0x002cd910: definition moved into src/taito/path.cpp
 

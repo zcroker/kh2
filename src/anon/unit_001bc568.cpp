@@ -409,7 +409,7 @@ struct W1573_Z12 { s32 a, b, c; W1573_Z12() { a = 0; b = 0; c = 0; } };
 void func_00190128(void*) asm("func_00190128");
 void YS__COMMAND__clear(void*) asm("YS__COMMAND__clear");
 void YS__PLAYER_COMMAND__clear_override(void*) asm("YS__PLAYER_COMMAND__clear_override");
-void func_00320730(void*) asm("func_00320730");
+void zero_halfword(void*) asm("zero_halfword");
 void YS__RECOM__init(void*) asm("YS__RECOM__init");
 void YS__PLAYER_COMMAND__clear_menu(void*) asm("YS__PLAYER_COMMAND__clear_menu");
 void func_001bd3a0(void*) asm("func_001bd3a0");
@@ -464,7 +464,7 @@ void YS__PLAYER_COMMAND__PLAYER_COMMAND(u8* p) {
     *(u8**)q = p;
     func_00190128(p + 2564);
     YS_CMDPLAYER(p)->field_a18 = 0;
-    func_00320730(p + 2588);
+    zero_halfword(p + 2588);
     slot_clear(p + 2588);
     YS__RECOM__init(q);
     YS_CMDPLAYER(p)->field_a40 = 1.0f;
@@ -490,7 +490,7 @@ struct W1573_Z12 { s32 a, b, c; W1573_Z12() { a = 0; b = 0; c = 0; } };
 void func_00190128(void*) asm("func_00190128");
 void YS__COMMAND__clear(void*) asm("YS__COMMAND__clear");
 void YS__PLAYER_COMMAND__clear_override(void*) asm("YS__PLAYER_COMMAND__clear_override");
-void func_00320730(void*) asm("func_00320730");
+void zero_halfword(void*) asm("zero_halfword");
 void YS__RECOM__init(void*) asm("YS__RECOM__init");
 void YS__PLAYER_COMMAND__clear_menu(void*) asm("YS__PLAYER_COMMAND__clear_menu");
 void func_001bd3a0(void*) asm("func_001bd3a0");
@@ -517,7 +517,7 @@ void func_001bd128(u8* p) {
         s = m + 12;
         k = 7;
         do {
-            func_00320730(s);
+            zero_halfword(s);
             slot_clear(s);
             k--;
             s += 12;
@@ -545,7 +545,7 @@ void func_001bd128(u8* p) {
     *(u8**)q = p;
     func_00190128(p + 2564);
     YS_CMDPLAYER(p)->field_a18 = 0;
-    func_00320730(p + 2588);
+    zero_halfword(p + 2588);
     slot_clear(p + 2588);
     YS__RECOM__init(q);
     YS_CMDPLAYER(p)->field_a40 = 1.0f;
@@ -1995,7 +1995,7 @@ void YS__PRIZEBOX__get(u8* p, u8* t) {
 namespace n001bf4e8 {
 extern u8* D_0034e948 asm("D_0034e948");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
-s32 func_0019bb18(u8*) asm("func_0019bb18");
+s32 obj_is_blocked(u8*) asm("obj_is_blocked");
 u32 YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 s32 YS__PRIZE__CanGet(u8*, u32, f32, f32) asm("YS__PRIZE__CanGet");
 s32 func_001bfca0(u8*) asm("func_001bfca0");
@@ -2010,7 +2010,7 @@ void func_001bf4e8(u8* p) {
     if (!YS__OBJ__is_exist(o)) return;
     if (YS_CMDOBJ(o)->flags_588 & 0x2000000) return;
     if (YS_PRIZE(p)->state & 4) return;
-    if (!func_0019bb18(p)) return;
+    if (!obj_is_blocked(p)) return;
     if (!hit(o, p)) {
         if (func_001bfca0(p)) {
             for (o = 0; (o = YS__ENEMY__Each(o)) != 0;) {

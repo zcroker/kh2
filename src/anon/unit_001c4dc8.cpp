@@ -4,17 +4,17 @@
 
 // ---- 001c4dc8 gap: message handler (75 = hit)
 namespace n001c4dc8 {
-u32 func_001c4160(void) asm("_Z13func_001c4160jjjj");
+u32 get_global_byte_35d60c(void) asm("_Z22get_global_byte_35d60cjjjj");
 void func_001c42c0(void) asm("func_001c42c0");
-s32 func_001c4170(void) asm("func_001c4170");
+s32 global_pair_diff(void) asm("global_pair_diff");
 void func_001991a8(s32, s32) asm("func_001991a8");
 extern s32 D_00351608 asm("D_00351608");
 void func_001c4dc8(void* o, s32 msg) asm("func_001c4dc8");
 void func_001c4dc8(void* o, s32 msg) {
-    if (msg == 75 && func_001c4160()) {
+    if (msg == 75 && get_global_byte_35d60c()) {
         func_001c42c0();
         D_00351608++;
-        if (func_001c4170() == 0) func_001991a8(157, 0);
+        if (global_pair_diff() == 0) func_001991a8(157, 0);
     }
 }
 }  // namespace n001c4dc8
@@ -63,14 +63,14 @@ struct W290Q { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern W290V D_01d49590[] asm("D_01d49590");
 extern W290M D_01d49610 asm("D_01d49610");
 extern W290V D_00352a60 asm("D_00352a60");
-s32 func_001c4160(W290Fx*) asm("func_001c4160");
+s32 get_global_byte_35d60c(W290Fx*) asm("get_global_byte_35d60c");
 void YS__DEADREQUEST__Add(W290Fx*, f32) asm("YS__DEADREQUEST__Add");
 void YS__CROWD_M_EX660__ActionIdle(W290Fx* o) asm("YS__CROWD_M_EX660__ActionIdle");
 void YS__CROWD_M_EX660__ActionIdle(W290Fx* o) {
     W290V l;
     o->pos = o->v48 + D_01d49590[o->idx];
     l = D_01d49610 * o->v48;
-    if (func_001c4160(o)) YS__DEADREQUEST__Add(o, (o->pos - D_00352a60).LengthSq());                           
+    if (get_global_byte_35d60c(o)) YS__DEADREQUEST__Add(o, (o->pos - D_00352a60).LengthSq());                           
     if (o->cnt) { o->cnt--; return; }
     if (l.z < 300.0f) { o->f21 = 0; return; }
     l = o->pos - D_00352a60;

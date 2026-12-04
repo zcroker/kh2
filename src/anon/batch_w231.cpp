@@ -17,8 +17,8 @@ extern u32 D_003638d0;
 struct W231Sl { u8 pad[12]; u8 st; u8 b13; s8 b14; s8 b15; };
 void func_001e23b0(W231Sl* p, W231Sl* src);  // 0x001e23b0: definition moved into src/anon/unit_001e0cb8.cpp
 
-s32 func_002538f8(s32);  // entry16_get_flag_bit
-s32 func_00253928(s32);  // entry16_get_bit1
+s32 entry16_get_flag_bit(s32);  // entry16_get_flag_bit
+s32 entry16_get_bit1(s32);  // entry16_get_bit1
 s32 func_00253918(void);
 s32 Tz__CMData__BackRead(s32, s32);
 void func_00102448(u32, s32);

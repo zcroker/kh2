@@ -617,9 +617,9 @@ void func_0023fcd0(u32 x) {
 // 0023fd30 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0023fd30 {
 /*TARGET 0023fd30*/
-u32 func_0023fd30(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023fd30jjjj");
+u32 global_flag_nonzero(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19global_flag_nonzerojjjj");
 extern s32 D_0035ebec asm("D_0035ebec");
-u32 func_0023fd30(u32 a0, u32 a1, u32 a2, u32 a3) {  // global_flag_nonzero
+u32 global_flag_nonzero(u32 a0, u32 a1, u32 a2, u32 a3) {  // global_flag_nonzero
     return 0 < D_0035ebec;
 }
 }  // namespace n0023fd30
@@ -713,7 +713,7 @@ extern void* D_0035eca4 asm("D_0035eca4");
 u8* func_001063f0(s32, s32) asm("func_001063f0");
 u8* func_001063c0(s32, s32) asm("func_001063c0");
 void* memset(void*, int, unsigned int) asm("_Z6memsetjjjj");
-s32 func_00240440(s32) asm("func_00240440");
+s32 round_up_1024(s32) asm("round_up_1024");
 void Tz__McSys__McSys(void*, s32) asm("Tz__McSys__McSys");
 typedef struct W1949_Hd { s8 a; u8 pad; s16 b; } W1949_Hd;
 /*TARGET 0023fe60*/
@@ -721,9 +721,9 @@ void Tz__MCard__CreateBuffer(void) asm("Tz__MCard__CreateBuffer");
 void Tz__MCard__CreateBuffer(void) {
     D_0035ec88 = func_001063f0(0x50, D_0035ec84); memset(D_0035ec88, 0, 0x50);
     D_0035ec8c = func_001063f0(0x1a, D_0035ec84); memset(D_0035ec8c, 0, 0x1a);
-    s32 a = func_00240440(0x8a58);
+    s32 a = round_up_1024(0x8a58);
     s32 sz;
-    if (a > func_00240440(0x10fc0)) sz = func_00240440(0x8a58); else sz = func_00240440(0x10fc0);
+    if (a > round_up_1024(0x10fc0)) sz = round_up_1024(0x8a58); else sz = round_up_1024(0x10fc0);
     sz = sz << 10;
     D_0035ec90 = func_001063f0(sz, D_0035ec84); memset(D_0035ec90, 0, sz);
     D_0035ec94 = func_001063c0(0xc68, D_0035ec84); memset(D_0035ec94, 0, 0xc68);
@@ -940,10 +940,10 @@ namespace n00240440 {
 /*TARGET 00240440*/
 // 0x002283e0: definition moved into src/anon/unit_00224780.cpp
 
-u32 func_00240440(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_00240440jjjj");
+u32 round_up_1024(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13round_up_1024jjjj");
 // 0x002283e0: definition moved into src/anon/unit_00224780.cpp
 
-u32 func_00240440(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = (u32)((s32)a0 + (1023)); v = v >> 10; return v; }
+u32 round_up_1024(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = (u32)((s32)a0 + (1023)); v = v >> 10; return v; }
 }  // namespace n00240440
 
 // 00240450 (was src/anon/batch_w95.cpp)
@@ -1086,7 +1086,7 @@ void Tz__MCard__MakeTitle(char* buf, s32 slot)
 
 // 002408d0 (was src/anon/batch_w88.cpp)
 namespace n002408d0 {
-s32 func_00240440(u32) asm("func_00240440");
+s32 round_up_1024(u32) asm("round_up_1024");
 /*TARGET 002408d0*/
 // 0x00237988: definition moved into src/anon/unit_00237068.cpp
 
@@ -1097,15 +1097,15 @@ s32 func_002408d0(u32 mode) {
     s32 b = 0;
     s32 a = 0;
     if (mode < 2) {
-        a = func_00240440(964);  // round_up_1024
-        a += func_00240440(0x8a58);  // round_up_1024
-        a += func_00240440(0x10fc0);  // round_up_1024
+        a = round_up_1024(964);  // round_up_1024
+        a += round_up_1024(0x8a58);  // round_up_1024
+        a += round_up_1024(0x10fc0);  // round_up_1024
         a = (a + 8) / 5 * 5;
     }
     if (mode == 0 || mode == 2) {
-        b = func_00240440(964);  // round_up_1024
-        b += func_00240440(0x8a58);  // round_up_1024
-        b += func_00240440(1024);  // round_up_1024
+        b = round_up_1024(964);  // round_up_1024
+        b += round_up_1024(0x8a58);  // round_up_1024
+        b += round_up_1024(1024);  // round_up_1024
         b = (b + 8) / 5 * 5;
     }
     a += b;
@@ -1118,18 +1118,18 @@ namespace n002409b8 {
 // 0x002343a8: definition moved into src/anon/unit_002335e8.cpp
 
 extern u8* D_0035ec90 asm("D_0035ec90");
-void func_00242408(void) asm("func_00242408");
+void set_global_crc_m1(void) asm("set_global_crc_m1");
 // set_global_crc_m1
-void func_00242418(void*, u32) asm("func_00242418");
+void crc_byte_update(void*, u32) asm("crc_byte_update");
 /*TARGET 002409b8*/
 // crc_byte_update
 void func_002409b8(u8* p) asm("func_002409b8");
 // crc_byte_update
 void func_002409b8(u8* p) {
     if (!p) p = D_0035ec90;
-    func_00242408();  // set_global_crc_m1
-    func_00242418(p, 8);  // crc_byte_update
-    func_00242418(p + 12, 0x10fb4);  // crc_byte_update
+    set_global_crc_m1();  // set_global_crc_m1
+    crc_byte_update(p, 8);  // crc_byte_update
+    crc_byte_update(p + 12, 0x10fb4);  // crc_byte_update
 }
 }  // namespace n002409b8
 
@@ -1695,18 +1695,18 @@ void func_00241608(u32 a, u32 b, u32 c) {
 namespace n00241670 {
 // 0x00236d10: definition moved into src/anon/unit_00236180.cpp
 
-void func_00242408(void) asm("func_00242408");
+void set_global_crc_m1(void) asm("set_global_crc_m1");
 // set_global_crc_m1
-u32 func_00242418(void*, u32) asm("func_00242418");
+u32 crc_byte_update(void*, u32) asm("crc_byte_update");
 // crc_byte_update
 extern void* D_0035ec90 asm("D_0035ec90");
 /*TARGET 00241670*/
 s32 func_00241670(void* a) asm("func_00241670");
 s32 func_00241670(void* a) {
-    func_00242408();  // set_global_crc_m1
-    u32 x = func_00242418(a, 0x8a58);  // crc_byte_update
-    func_00242408();  // set_global_crc_m1
-    return x == func_00242418(D_0035ec90, 0x8a58);  // crc_byte_update
+    set_global_crc_m1();  // set_global_crc_m1
+    u32 x = crc_byte_update(a, 0x8a58);  // crc_byte_update
+    set_global_crc_m1();  // set_global_crc_m1
+    return x == crc_byte_update(D_0035ec90, 0x8a58);  // crc_byte_update
 }
 }  // namespace n00241670
 
@@ -1889,9 +1889,9 @@ s32 func_002418b8(void)
 // 002419d0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002419d0 {
 /*TARGET 002419d0*/
-void func_002419d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002419d0jjjj");
+void store_global_bool_converted(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27store_global_bool_convertedjjjj");
 extern u8* D_0035ec94 asm("D_0035ec94");
-void func_002419d0(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_global_bool_converted
+void store_global_bool_converted(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_global_bool_converted
     D_0035ec94[4] = (0u < a0);
 }
 }  // namespace n002419d0

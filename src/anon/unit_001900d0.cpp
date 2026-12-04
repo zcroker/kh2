@@ -351,7 +351,7 @@ u32 func_001906c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n001906f0 {
 struct u128 { u32 w[4]; } __attribute__((aligned(16)));
 void YS__TARGET__make_collision(void*, void*) asm("YS__TARGET__make_collision");
-void func_0018a970(void*, void*) asm("func_0018a970");
+void obj_get_distance(void*, void*) asm("obj_get_distance");
 void YS__TARGET__get_dist(void* a, u128* v) asm("YS__TARGET__get_dist");
 void YS__TARGET__get_dist(void* a, u128* v) {
     u32 buf[8];
@@ -359,7 +359,7 @@ void YS__TARGET__get_dist(void* a, u128* v) {
     buf[3] = 0;
     YS__TARGET__make_collision(a, buf);
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&t), "r"(v) : "$8", "memory");
-    func_0018a970(buf, &t);
+    obj_get_distance(buf, &t);
 }
 }  // namespace n001906f0
 
@@ -508,7 +508,7 @@ struct W1786Tg;
 struct W1786Ob2 { u8 pad[0x7f8]; u32 f7f8; };
 struct W1786Ob { u8 pad[0x108]; u32 f108; u8 pad2[0xaec - 0x10c]; W1786Ob2* faec; };
 W1786Ob2* YS__PRIORITYTARGET__set(void*) asm("YS__PRIORITYTARGET__set");
-s32 func_0016a090(W1786Ob*) asm("func_0016a090");
+s32 get_byte74(W1786Ob*) asm("get_byte74");
 s32 W1786_ctarget(W1786Ob2*) asm("_Z17YS__OBJ__is_existjjjj");
 void W1786_set_obj(W1786Tg*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 extern u8 D_01c60d10 asm("D_01c60d10");
@@ -521,7 +521,7 @@ void func_00190a80(W1786Tg* t, W1786Ob* o) {
     u32 m1 = fl & 0x1000;
     if (!m2 && !m1) r = YS__PRIORITYTARGET__set(&D_01c60d10);
     if (!r) {
-        if (func_0016a090(o) != 1 && o->faec && W1786_ctarget(o->faec) && !(o->faec->f7f8 & 4))
+        if (get_byte74(o) != 1 && o->faec && W1786_ctarget(o->faec) && !(o->faec->f7f8 & 4))
             r = o->faec;
         else
             r = D_0034e948;

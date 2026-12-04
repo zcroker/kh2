@@ -22,10 +22,10 @@ extern f32 D_00354be0[3] asm("D_00354be0");
 extern f32 D_01d9e720[4] asm("D_01d9e720");
 extern f32 D_01d9e6f0[4][4] asm("D_01d9e6f0");
 u8* pppAlloc(u8*, s32) asm("pppAlloc");
-void func_001e7188(void*, s32, s32) asm("func_001e7188");
+void fill_words(void*, s32, s32) asm("fill_words");
 void sceVu0Normalize(f32*, f32*) asm("sceVu0Normalize");
 void sceVu0UnitMatrix(f32 (*)[4]) asm("sceVu0UnitMatrix");
-void func_002f4870(f32, f32*, f32*) asm("func_002f4870");
+void vec3_scale_by_f12(f32, f32*, f32*) asm("vec3_scale_by_f12");
 void sceVu0CopyVector(f32*, f32*) asm("sceVu0CopyVector");
 void sceVu0CopyMatrix(f32 (*)[4], f32 (*)[4]) asm("sceVu0CopyMatrix");
 s32 func_00203ae8(EmG*, u8*) asm("func_00203ae8");
@@ -37,14 +37,14 @@ void func_00204dd8(u8* base, u8* d, CtxG* c) {
     if (e->parts == 0) {
         e->count = *(u16*)(d + 28);
         if ((e->parts = pppAlloc(D_01d9e6e4, e->count * 96)) != 0)
-            func_001e7188(e->parts, 0, e->count * 24);
+            fill_words(e->parts, 0, e->count * 24);
         if ((u32)(d[204] - 1) < 3) {
             if ((e->p84 = pppAlloc(D_01d9e6e4, e->count << 6)) != 0)
-                func_001e7188(e->p84, 0, e->count << 4);
+                fill_words(e->p84, 0, e->count << 4);
         }
         if (d[201]) {
             if ((e->p88 = pppAlloc(D_01d9e6e4, e->count << 5)) != 0)
-                func_001e7188(e->p88, 0, e->count << 3);
+                fill_words(e->p88, 0, e->count << 3);
         }
         e->v[0] = *(f32*)(d + 152);
         e->v[1] = *(f32*)(d + 156);
@@ -56,9 +56,9 @@ void func_00204dd8(u8* base, u8* d, CtxG* c) {
         switch (d[38]) {
         case 1: case 3: case 5: case 7: case 9:
             sceVu0UnitMatrix(e->m);
-            func_002f4870(D_00354be0[0], e->m[0], e->m[0]);
-            func_002f4870(D_00354be0[1], e->m[1], e->m[1]);
-            func_002f4870(D_00354be0[2], e->m[2], e->m[2]);
+            vec3_scale_by_f12(D_00354be0[0], e->m[0], e->m[0]);
+            vec3_scale_by_f12(D_00354be0[1], e->m[1], e->m[1]);
+            vec3_scale_by_f12(D_00354be0[2], e->m[2], e->m[2]);
             sceVu0CopyVector(e->m[3], D_01d9e720);
             e->m[3][3] = 1.0f;
             break;

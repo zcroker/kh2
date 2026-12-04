@@ -50,7 +50,7 @@ void kn__Friend__setPartyCharaAddress(void);
 void* kn__getProjection(s32);
 FMat* func_00106ad0(void*);
 u8* kn__getCamera(s32);
-void func_00146680(void*, FMat*);
+void copy_quad4_if_diff(void*, FMat*);
 void* YS__OBJ__get_pos(Chara*);
 s32 kn__PositionBuffer__entry(void*, void*) asm("_Z25kn__PositionBuffer__entryjjjj");
 s32 kn__Friend__is_active_enemy_target(Tgt*);

@@ -4,7 +4,7 @@ void sifrpc_free_packet(Sem *s);  // 0x00308da0: definition moved into src/sdk/l
 
 typedef struct { int a; int b; int *c; int *d; int buf[1]; } Hdr;
 extern Hdr D_01e352c0;
-Hdr* func_00306900(int x);  // 0x00306900: definition moved into src/sdk/libkernl_00306698.c
+Hdr* ringbuf_init(int x);  // 0x00306900: definition moved into src/sdk/libkernl_00306698.c
 
 extern int D_003660dc;
 extern void sceSifExitCmd(void);
@@ -16,7 +16,7 @@ extern int D_00363c90[];
 int sceDmaGetChan(unsigned int a) asm("_Z13sceDmaGetChanjjjj");
 int sceDmaGetChan(unsigned int a);  // 0x002f35e8: definition moved into src/sdk/libdma.c
 
-extern void func_0030f468(int);
+extern void thread_exit(int);
 int glue_kill(int a, int b);  // 0x00305df8: definition moved into src/sdk/glue.c
 
 extern int* __errno(void);

@@ -332,7 +332,7 @@ s32 Tz__MenuCursor__isExist(s32) asm("Tz__MenuCursor__isExist");
 void Tz__MenuCursor__Create(s32, s32, s32, s32, s32, s32) asm("Tz__MenuCursor__Create");
 s32 func_002891d0(s32) asm("func_002891d0");
 void Tz__MenuCursor__SetParent(s32, s32) asm("Tz__MenuCursor__SetParent");
-void func_0028cdb8(s32) asm("func_0028cdb8");
+void record408_alloc_init(s32) asm("record408_alloc_init");
 s32 func_00287c50(void) asm("func_00287c50");
 void Tz__MenuCursor__SetType(s32, s32) asm("Tz__MenuCursor__SetType");
 void Tz__LMMU__DrawSelector(s32, s32, s32) asm("Tz__LMMU__DrawSelector");
@@ -371,7 +371,7 @@ void Tz__LMMU__Draw(void) {
                 Tz__MenuCursor__SetParent(side, func_002891d0(obj));
             }
         } else if (sub == 2 && Tz__MenuCursor__isExist(side) != 0) {
-            func_0028cdb8(side);
+            record408_alloc_init(side);
         }
         if (func_00287c50() != 0 && Tz__MenuCursor__isExist(0) != 0) {
             Tz__MenuCursor__SetType(0, side);

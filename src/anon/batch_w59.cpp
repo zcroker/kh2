@@ -38,7 +38,7 @@ void TASK_MANAGER__insertTask(void*, void*);
 // --- 00109140
 void func_00133de8(void);
 void draw_reset_bound_texture(void);  // set_global_3756_return
-void func_00109340(void);  // to_109450_zero
+void to_109450_zero(void);  // to_109450_zero
 void kn__VU1Draw__setFogColor(int, int, int);  // store_triple_bytes
 void kn__VU1Draw__setFogRange(f32, f32);
 void kn__VU1Draw__setFogLimiter(f32, f32);  // store_global_float_pair
@@ -61,7 +61,7 @@ void dk__LockOn__start(u8* p, u32 a, u32 b);  // 0x0013e2d8: definition moved in
 
 // --- 00141850
 // Clear every entry's flag, then apply each bit set in the 64-bit mask.
-void func_00141928(u8*, u8);  // mark_records_by_index
+void mark_records_by_index(u8*, u8);  // mark_records_by_index
 struct E141 { u8 pad[16]; u8 f; u8 p2[3]; };
 void func_00141850(u8* p, u64 mask);  // 0x00141850: definition moved into src/anon/unit_00141458.cpp
 
@@ -192,12 +192,12 @@ void YS__MISSION__WarningCount(s32 idx, u8 flag);  // 0x001d8ad8: definition mov
 
 // --- 001da458
 struct P1da { u32 a; u32 b; u32 cur; };
-void func_001da3d8(P1da*, u32*);  // stream_append_unaligned
-void func_001da458(P1da* p, u32 a, u32* arr, s32 n);  // 0x001da458: definition moved into src/anon/unit_001d9d00.cpp
+void stream_append_unaligned(P1da*, u32*);  // stream_append_unaligned
+void stream_init_fields(P1da* p, u32 a, u32* arr, s32 n);  // 0x001da458: definition moved into src/anon/unit_001d9d00.cpp
 
 // --- 001e0de8
-Vec4* func_001e0cc8(Vec4*);  // entry64_by_field32
-Vec4* func_001e0ce8(Vec4*);  // entry64_by_field32_b
+Vec4* entry64_by_field32(Vec4*);  // entry64_by_field32
+Vec4* entry64_by_field32_b(Vec4*);  // entry64_by_field32_b
 void func_001e0de8(Vec4* p);  // 0x001e0de8: definition moved into src/anon/unit_001e0cb8.cpp
 
 // --- 001ea458

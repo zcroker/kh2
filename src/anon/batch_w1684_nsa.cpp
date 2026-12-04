@@ -56,7 +56,7 @@ struct W1654Mtx {
                      : : "r"(this) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
     }
 } __attribute__((aligned(16)));
-extern "C" void func_0031bae0(void*, const void*);   // sceVu0CopyMatrix
+extern "C" void memcpy64(void*, const void*);   // sceVu0CopyMatrix
 struct W1654F2 { f32 v[2]; };
 struct W1654I3 { s32 v[3]; };
 struct W1654DI { u64 d; s32 i; };
@@ -65,7 +65,7 @@ struct W1654U64 { u64 v; };
 struct W1654S32 { s32 v; };
 struct W1654Mtx2 {
     f32 m[4][4];
-    W1654Mtx2(const W1654Mtx2& o) { func_0031bae0(m, o.m); }
+    W1654Mtx2(const W1654Mtx2& o) { memcpy64(m, o.m); }
 } __attribute__((aligned(16)));
 void W1654_projDtor(void*) asm("_ZN2kn10ProjectionD1Ev");
 // kn::Projection (256 bytes)

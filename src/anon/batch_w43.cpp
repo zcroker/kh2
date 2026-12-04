@@ -82,7 +82,7 @@ extern void* D_0035f04c;
 extern void* D_0035f01c;
 s32 func_0028be58(void*);
 s32 func_0028acc8(void*);
-void func_0028e510(void*, s32, s32);
+void entry_ptr_large(void*, s32, s32);
 extern u8* D_0035f480;
 struct Ent8 { s16 ids[3]; s16 pad; };
 extern Ent8 D_0035f468[];
@@ -169,7 +169,7 @@ s32 YS__FADE__exec(f32* p);  // 0x001ad9c8: definition moved into src/anon/unit_
 
 // Init a node from a 16-byte header and append it to the owner's list.
 // 001c1748: moved to src/anon/unit_001c0638.cpp
-void func_001c1748(NdB* n, LsB* l, void* src, u32 a3);
+void obj_init_from_src(NdB* n, LsB* l, void* src, u32 a3);
 
 void YS__IMAGE_DATA__set_by_bar(u32* out, u32 a, s32 b);  // 0x001d5370: definition moved into src/anon/unit_001d4f40.cpp
 
@@ -187,13 +187,13 @@ void YI__LAYOUT__LAYOUT(u32* p);  // 0x0023c008: definition moved into src/anon/
 
 void mumi_leave_new_marks(void);  // 0x00249358: definition moved into src/anon/unit_00247ff0.cpp
 
-s32 func_002671e8(s32 n);  // 0x002671e8: definition moved into src/anon/unit_00265580.cpp
+s32 find_free_bit_index(s32 n);  // 0x002671e8: definition moved into src/anon/unit_00265580.cpp
 
 s32 func_00269f58(void);  // 0x00269f58: definition moved into src/anon/unit_00269a60.cpp
 
 void Tz__MultiSeq__setMultiNextNum(void* a, s16* l, s32 n);  // 0028e5e0: moved to src/anon/unit_0028c878.cpp
 
-Ent8* func_0028f690(s32 i);  // 0028f690: moved to src/anon/unit_0028f1e0.cpp
+Ent8* record884_type_index(s32 i);  // 0028f690: moved to src/anon/unit_0028f1e0.cpp
 
 void Tz__JmDic__ChkGraLoad(void);  // 0x0029dda8: definition moved into src/anon/unit_0029d008.cpp
 

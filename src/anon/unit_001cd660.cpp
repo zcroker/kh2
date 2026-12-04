@@ -367,7 +367,7 @@ s32 YS__PARTYATTACK__is_active(CDE58Ent*, CDE58A*) asm("YS__PARTYATTACK__is_acti
 s32 YS__OBJ__is_jump(CDE58A*) asm("YS__OBJ__is_jump");
 QV YS__OBJ__calc_land_movement(CDE58A*, QV) asm("YS__OBJ__calc_land_movement");
 s32 YS__OBJ__is_fall(CDE58A*, QV*) asm("YS__OBJ__is_fall");
-u32 func_001d7f40(CDE58Tab*, s32) asm("func_001d7f40");
+u32 find_slot_by_byte(CDE58Tab*, s32) asm("find_slot_by_byte");
 s32 func_001ce0a8(CDE58O*) asm("func_001ce0a8");
 static inline __attribute__((always_inline)) bool cde58_chk(CDE58A* a) {
     bool r = false;
@@ -405,12 +405,12 @@ void YS__CHOOSE_ATTACK__get_attack(CDE58O* o) {
     if (ok && o->f40->f810 == 0) {
         QV r = YS__OBJ__calc_land_movement(o->f40, v);
         if (YS__OBJ__is_fall(o->f40, &r)) {
-            cde58_set(o->bits, func_001d7f40(o->f44, 1));
+            cde58_set(o->bits, find_slot_by_byte(o->f44, 1));
         }
     }
     if (!func_001ce0a8(o)) {
-        if (YS__OBJ__is_jump(o->f40)) cde58_set(o->bits, func_001d7f40(o->f44, 9));
-        else cde58_set(o->bits, func_001d7f40(o->f44, 5));
+        if (YS__OBJ__is_jump(o->f40)) cde58_set(o->bits, find_slot_by_byte(o->f44, 9));
+        else cde58_set(o->bits, find_slot_by_byte(o->f44, 5));
         func_001ce0a8(o);
     }
 }
@@ -421,7 +421,7 @@ void YS__CHOOSE_ATTACK__get_attack(CDE58O* o) {
 namespace n001ce0a8 {
 struct E1ce0a8 { u8 a; u8 b; s8 link; u8 c; u8 pad[4]; u16 id; u8 rest[58]; };
 struct T1ce0a8 { s32 n; E1ce0a8 e[1]; };
-s32 func_001d7f40(T1ce0a8*, s32) asm("func_001d7f40");
+s32 find_slot_by_byte(T1ce0a8*, s32) asm("find_slot_by_byte");
 static inline u32 Bit1ce0a8(u32* b, u32 i) { return b[i >> 5] & (1 << (i & 31)); }
 #define TAB1ce0a8 (*(T1ce0a8**)(p + 68))
 E1ce0a8* func_001ce0a8(u8* p) asm("func_001ce0a8");
@@ -430,7 +430,7 @@ E1ce0a8* func_001ce0a8(u8* p) {
     for (s32 i = 0; i < TAB1ce0a8->n; i++) {
         if (Bit1ce0a8((u32*)(p + 96), i)) {
             if (TAB1ce0a8->e[i].link == TAB1ce0a8->e[i].a || TAB1ce0a8->e[i].id != *(u32*)(*(u8**)(p + 64) + 340)) return &TAB1ce0a8->e[i];
-            if (!r && TAB1ce0a8->e[i].link >= 0) r = &TAB1ce0a8->e[func_001d7f40(TAB1ce0a8, TAB1ce0a8->e[i].link)];
+            if (!r && TAB1ce0a8->e[i].link >= 0) r = &TAB1ce0a8->e[find_slot_by_byte(TAB1ce0a8, TAB1ce0a8->e[i].link)];
         }
     }
     return r;
@@ -512,8 +512,8 @@ u32 YS__PREF__Player(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001ce300 {
 u32 func_001ce2a0(u32, u32, u32, u32) asm("_Z13func_001ce2a0jjjj");
 extern u8 D_01d60000 asm("D_01d60000");
-u32 func_001ce300(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001ce300jjjj");
-u32 func_001ce300(u32 a0, u32 a1, u32 a2, u32 a3) {                           
+u32 to_1ce2a0_index_minus1(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22to_1ce2a0_index_minus1jjjj");
+u32 to_1ce2a0_index_minus1(u32 a0, u32 a1, u32 a2, u32 a3) {                           
     return func_001ce2a0(((u32)(*(u32*)((u32)((u32)&D_01d60000) - 17964u))), ((u32)(a0) - 1u), 0x00000000u, a3);
 }
 }  // namespace n001ce300
@@ -615,7 +615,7 @@ struct VB18 {
 struct It18 { u8 d[80]; };
 struct Pt18 { u8 pad[64]; VB18 rel; u32 pad2; void* fn; u8* owner; };
 Vec4* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
-void func_001c2858(It18*, Vec4*, u32, u32) asm("func_001c2858");
+void copy_2quads_and_ratio(It18*, Vec4*, u32, u32) asm("copy_2quads_and_ratio");
 s32 YS__MASSOBJ__APPEAR_ITER__exec(It18*, VB18*, s32) asm("YS__MASSOBJ__APPEAR_ITER__exec");
 Pt18* YS__SIZEBLOCK__alloc(u8*, s32, void*) asm("YS__SIZEBLOCK__alloc");
 void YS__CROWDEFFECT__CROWDEFFECT(Pt18*, u8*, VB18*, u32) asm("YS__CROWDEFFECT__CROWDEFFECT");
@@ -625,7 +625,7 @@ void YS__CROWD_EVENT___OVR_appear(u8* p, u32 a1, u32 a2) {
     f32 life = 1.0f;
     It18 it;
     VB18 pos;
-    func_001c2858(&it, YS__OBJ__get_pos(p), a1, a2);                          
+    copy_2quads_and_ratio(&it, YS__OBJ__get_pos(p), a1, a2);                          
     u8* pool = *(u8**)(*(u8**)(p + 2548) + 2548);
     while (YS__MASSOBJ__APPEAR_ITER__exec(&it, &pos, 1)) {
         Pt18* o = YS__SIZEBLOCK__alloc(pool + 20, 96, __builtin_return_address(0));                      

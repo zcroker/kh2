@@ -176,8 +176,8 @@ namespace n002c83a8 {
 extern u32 D_00375540 asm("D_00375540");
 
 
-u32 func_002c83a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002c83a8");
-u32 func_002c83a8(u32 a0, u32 a1, u32 a2, u32 a3) {  // halfword_375540_b
+u32 halfword_375540_b(u32 a0, u32 a1, u32 a2, u32 a3) asm("halfword_375540_b");
+u32 halfword_375540_b(u32 a0, u32 a1, u32 a2, u32 a3) {  // halfword_375540_b
     (void)a1;
     (void)a2;
     (void)a3;
@@ -230,9 +230,9 @@ L_fail:
 
 // ---- 002c8478: forwards the object's handle at +5936 (never written before)
 namespace n002c8478 {
-void func_00236788(u32) asm("func_00236788");
+void to_236830(u32) asm("to_236830");
 void func_002c8478(u8* p) asm("func_002c8478");
-void func_002c8478(u8* p) { func_00236788(*(u32*)(p + 5936)); }
+void func_002c8478(u8* p) { to_236830(*(u32*)(p + 5936)); }
 }  // namespace n002c8478
 
 // ---- 002c8490 (from auto80_199_queue.cpp)

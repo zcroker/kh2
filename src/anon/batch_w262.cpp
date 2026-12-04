@@ -11,11 +11,11 @@ struct W262S {
 };
 struct W262Key { s32 t : 29; u32 type : 3; f32 v; f32 m1; f32 m0; };
 extern "C" {
-void func_00319d20(void*);  // zero_two_words
-void func_00321198(void*);  // zero_3_words
-void func_00319d58(void*);  // store_zero_byte
-void func_00319a60(void*);  // clear_fixed_blocks
-void func_00321068(u8* p);  // 0x00321068: definition moved into src/anon/unit_00320528.cpp
+void zero_two_words(void*);  // zero_two_words
+void zero_3_words(void*);  // zero_3_words
+void store_zero_byte(void*);  // store_zero_byte
+void clear_fixed_blocks(void*);  // clear_fixed_blocks
+void clear_19_words(u8* p);  // 0x00321068: definition moved into src/anon/unit_00320528.cpp
 
 f32 func_00230de0(s32 i, W262Key* keys, W262Key* out, f32 t);  // 0x00230de0: definition moved into src/anon/unit_002302c0.cpp
 }

@@ -10,7 +10,7 @@ extern W203Vq D_01e2bf90;
 
 extern "C" {
 void func_00152508(void*, u32, u32, u32, u32);
-void func_00162058(float);  // to_161f48_arg1
+void to_161f48_arg1(float);  // to_161f48_arg1
 void func_0023fad0(void*);
 void w203_createTask(int, int, void (*)(void*)) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 void w203_ensureTask(void*) asm("_ZN2dk10TalkCamera10ensureTaskEP4TASK");

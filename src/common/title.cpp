@@ -48,7 +48,7 @@ TitleFlags D_0032b9d8 __attribute__((aligned(4))) = {1};  // title flags
 s8 D_0032b9dc = 0;
 
 extern "C" {
-void func_0014df98(void);
+void zero_global_byte(void);
 void func_0014e140(s32, s32, s32);
 void pad_lock_all(void);
 u32 YS__CACHE_BUFF__FixAlloc(u32);
@@ -68,7 +68,7 @@ u32 TASK_MANAGER__create_thread(u32, s32, s32, void*, u32);
 namespace TITLE {
 
 void Setup(TASK* t) {
-    func_0014df98();
+    zero_global_byte();
     func_0014e140(0, 0, 0);
     pad_lock_all();
     D_0032b9cc = func_00106178(YS__CACHE_BUFF__FixAlloc(0x400000), 0x400000);

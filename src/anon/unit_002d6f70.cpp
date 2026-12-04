@@ -484,13 +484,13 @@ void Ti__MGHachimitsu__update_camera(u32 a0, u32, u32, u32) {
 // 002d7a80 (was never written: gap function)
 namespace n002d7a80 {
 struct PadE { u64 b0 : 1; u64 rest : 63; u64 w8; };
-PadE* func_00167bf0(s32) asm("func_00167bf0");
+PadE* entry384_get(s32) asm("entry384_get");
 void func_002d88a8(u8*) asm("func_002d88a8");
 static inline bool on(PadE* p) { u8 r = p->b0; return r; }
 void func_002d7a80(u8* o) asm("func_002d7a80");
 void func_002d7a80(u8* o)
 {
-    PadE* p = func_00167bf0(0);
+    PadE* p = entry384_get(0);
     if (on(p)) func_002d88a8(o);
     if (p->w8 & 4) o[465] ^= 1;
 }
@@ -1243,7 +1243,7 @@ Rgn* YS__OBJ__search_collision(Obj*, s32, s32) asm("YS__OBJ__search_collision");
 void YS__COLLISION__set(Hit*, Obj*, Rgn*) asm("YS__COLLISION__set");
 Obj* YS__OBJ__Each(Obj*) asm("YS__OBJ__Each");
 QV* YS__OBJ__get_pos(Obj*) asm("YS__OBJ__get_pos");
-s32 func_0018a550(Hit*, Hit*) asm("func_0018a550");
+s32 state_dispatch_0_1_3(Hit*, Hit*) asm("state_dispatch_0_1_3");
 void Ti__LFlag__set(LFlag*, u32, u32) asm("Ti__LFlag__set");
 /*TARGET 002d8d68*/
 s32 Ti__MGHachimitsu__check_collision(void* self, Obj* obj, Mtx* m2, Mtx* m3) asm("Ti__MGHachimitsu__check_collision");
@@ -1287,7 +1287,7 @@ s32 Ti__MGHachimitsu__check_collision(void* self, Obj* obj, Mtx* m2, Mtx* m3)
         YS__COLLISION__set(&y, e, h);
         for (s32 j = 1; j < 5; j++) {
             x.v = pts[j];
-            if (func_0018a550(&x, &y) && !(e->f7f8 & 4)) {
+            if (state_dispatch_0_1_3(&x, &y) && !(e->f7f8 & 4)) {
                 Ti__LFlag__set(&e->flag, 256, 0);
                 n++;
                 e->vt[8](e);

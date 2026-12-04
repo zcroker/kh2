@@ -18,7 +18,7 @@ int func_0030ec28(void);  // 0x0030ec28: definition moved into src/sdk/iopreset.
 
 extern void func_0030f3a8(int);
 extern void func_00305240(int);
-void func_0030f468(int a);  // 0x0030f468: definition moved into src/sdk/libkernl_0030f290.c
+void thread_exit(int a);  // 0x0030f468: definition moved into src/sdk/libkernl_0030f290.c
 
 extern void fileio_init_sema(void);
 extern void func_00305660(int);

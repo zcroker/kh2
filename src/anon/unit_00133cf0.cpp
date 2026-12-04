@@ -77,7 +77,7 @@ void func_00133de8(void) {
     D_00347cac = v0;
 
     sceDmaSend(v0, (u32)&D_0032a780);
-    func_00134030();  // poll_timer_status
+    poll_timer_status();  // poll_timer_status
 
     D_00347cb4 = 0;
     D_00347cb0 = 0xFFFFFFFF;
@@ -91,8 +91,8 @@ void func_00133e50(void) asm("_Z13func_00133e50v");
 void func_00133e50(void) {
     u32 s0 = (u32)&D_00347c88;
 
-    func_00133c60(s0, (u32)&D_0032a870, 0, 0, 0);  // forward_sub24_to_133980
-    func_00133be8(s0, 0, 0, 0);  // forward_sub24_to_1338e8
+    forward_sub24_to_133980(s0, (u32)&D_0032a870, 0, 0, 0);  // forward_sub24_to_133980
+    forward_sub24_to_1338e8(s0, 0, 0, 0);  // forward_sub24_to_1338e8
     func_00133768(s0);
 }
 }  // namespace n00133e50
@@ -104,10 +104,10 @@ void func_00133ea8(void) asm("_Z13func_00133ea8v");
 void func_00133ea8(void) {
     u32 s0 = (u32)&D_00347c88;
 
-    func_00133c60(s0, (u32)&D_0032a870, 0, 0, 0);  // forward_sub24_to_133980
-    func_00133be8(s0, 0, 0, 0);  // forward_sub24_to_1338e8
+    forward_sub24_to_133980(s0, (u32)&D_0032a870, 0, 0, 0);  // forward_sub24_to_133980
+    forward_sub24_to_1338e8(s0, 0, 0, 0);  // forward_sub24_to_1338e8
     func_00133690(s0);
-    func_00133c60(s0, (u32)&D_0032a850, 0, 0, 0);  // forward_sub24_to_133980
+    forward_sub24_to_133980(s0, (u32)&D_0032a850, 0, 0, 0);  // forward_sub24_to_133980
 }
 }  // namespace n00133ea8
 
@@ -191,9 +191,9 @@ u32 func_00134020(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00134030 {
 /*TARGET 00134030*/
 /* ---- 00134030: wait for VIF1 / GIF / VU0 / IPU idle ---- */
-s32 func_00134030(void) asm("func_00134030");
+s32 poll_timer_status(void) asm("poll_timer_status");
 /* ---- 00134030: wait for VIF1 / GIF / VU0 / IPU idle ---- */
-s32 func_00134030(void) {  // poll_timer_status
+s32 poll_timer_status(void) {  // poll_timer_status
     if (*(u32*)0x10009000 & 0x100) {
         // spin on COP0 condition (hand-written padding)
         asm volatile("1:\n\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tbc0f 1b\n\tnop");
@@ -213,15 +213,15 @@ namespace n001340e8 {
 extern "C" {
 s32 func_001341e8(void*);
 s32 func_00134020(void);
-void func_00134030(void);
+void poll_timer_status(void);
 }
 extern volatile u8 D_00347cb4 asm("D_00347cb4");
 void f1340e8(void*) asm("_Z13func_001340e8Pv");
 void f1340e8(void* p) {
     if (func_001341e8(p) >= 0) {
-        while (func_00134020()) func_00134030();
+        while (func_00134020()) poll_timer_status();
     } else {
-        func_00134030();  // poll_timer_status
+        poll_timer_status();  // poll_timer_status
         D_00347cb4 = 0;
     }
     *(u32*)0x10003010 = 0;  // GIF_MODE
@@ -338,19 +338,19 @@ u32 kn__Vif1__addGsDirectPacket(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001342f8 (was unwritten gap)
 namespace n001342f8 {
 extern u8 D_00347c88[] asm("D_00347c88");
-void func_00133ba0(void*, u32, u32) asm("func_00133ba0");
+void forward_sub24_to_1337f0(void*, u32, u32) asm("forward_sub24_to_1337f0");
 void func_001342f8(u32 a, u32 b) asm("func_001342f8");
-void func_001342f8(u32 a, u32 b) { func_00133ba0(D_00347c88, a, b); }
+void func_001342f8(u32 a, u32 b) { forward_sub24_to_1337f0(D_00347c88, a, b); }
 }  // namespace
 
 // 00134320 (was src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n00134320 {
-u32 func_00133bb8(u32, u32, u32, u32) asm("_Z13func_00133bb8jjjj");
+u32 forward_sub24_to_133848(u32, u32, u32, u32) asm("_Z23forward_sub24_to_133848jjjj");
 extern u8 D_00347c88 asm("D_00347c88");
 /*TARGET 00134320*/
 u32 func_00134320(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00134320jjjj");
 u32 func_00134320(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00133bb8((u32)&D_00347c88, a0, 0x00000000u, 0x00000000u);  // forward_sub24_to_133848
+    return forward_sub24_to_133848((u32)&D_00347c88, a0, 0x00000000u, 0x00000000u);  // forward_sub24_to_133848
 }
 }  // namespace n00134320
 
@@ -391,7 +391,7 @@ u32 func_00134378(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 001343a8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n001343a8 {
-u32 func_00133c60(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00133c60jjjjjjjj");
+u32 forward_sub24_to_133980(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23forward_sub24_to_133980jjjjjjjj");
 extern u8 D_00347c88 asm("D_00347c88");
 /*TARGET 001343a8*/
 u32 func_001343a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001343a8jjjjjjjj");
@@ -402,7 +402,7 @@ u32 func_001343a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     r4 = (u32)&D_00347c88;
     r5 = r15;    r7 = 0u;
     r8 = 0u;
-    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00133c60)(r4, r5, r6, r7, r8, r9, r10, r11);
+    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))forward_sub24_to_133980)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 }  // namespace n001343a8
 
@@ -470,12 +470,12 @@ u32 func_00134470(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00134490 (was src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n00134490 {
-u32 func_00133bb8(u32, u32, u32, u32) asm("_Z13func_00133bb8jjjj");
+u32 forward_sub24_to_133848(u32, u32, u32, u32) asm("_Z23forward_sub24_to_133848jjjj");
 extern u8 D_00347c88 asm("D_00347c88");
 /*TARGET 00134490*/
 u32 func_00134490(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00134490jjjj");
 u32 func_00134490(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00133bb8((u32)&D_00347c88, 0x00000000u, 0x11000000u, 0x13000000u);  // forward_sub24_to_133848
+    return forward_sub24_to_133848((u32)&D_00347c88, 0x00000000u, 0x11000000u, 0x13000000u);  // forward_sub24_to_133848
 }
 }  // namespace n00134490
 
@@ -484,13 +484,13 @@ namespace n001344b8 {
 // 0x001153e8: definition moved into src/anon/unit_00114a90.cpp
 
 extern u8 D_00347c88[] asm("D_00347c88");
-void func_00133bb8(void*, u32, u32, u32) asm("func_00133bb8");
+void forward_sub24_to_133848(void*, u32, u32, u32) asm("forward_sub24_to_133848");
 /*TARGET 001344b8*/
 // forward_sub24_to_133848
 void func_001344b8(u32 a) asm("func_001344b8");
 // forward_sub24_to_133848
 void func_001344b8(u32 a) {
-    func_00133bb8(D_00347c88, 0, a | 0x3000000, ((1024 - a) >> 1) | 0x2000000);  // forward_sub24_to_133848
+    forward_sub24_to_133848(D_00347c88, 0, a | 0x3000000, ((1024 - a) >> 1) | 0x2000000);  // forward_sub24_to_133848
 }
 }  // namespace n001344b8
 

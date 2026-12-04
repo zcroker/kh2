@@ -17,7 +17,7 @@ void Tz__JmPuzzle__UpdateCursor(s32);
 void Tz__JmPuzzle__UpdatePiece(s32);
 void Tz__JmPuzzle__HideCursor(s32);
 extern W322Pr D_003741b0[];
-s32 func_002811f8(u32, s32);  // find_halfword_index
+s32 find_halfword_index(u32, s32);  // find_halfword_index
 s32 func_002811b0(u32, s32);
 u32 Tz__ItemInfo__GetItemTypeMask(u8* o, s32 a1, s32 m);  // 0x00281fe0: definition moved into src/anon/unit_00281cf0.cpp
 static inline void w322_setbit(u32* p, u32 n) { p += n >> 5; *p |= 1 << (n & 31); }

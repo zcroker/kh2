@@ -329,7 +329,7 @@ struct Obj {
 
 };
 u32 func_001a8bd0(...) asm("func_001a8bd0");
-u32 func_001a8bf8(...) asm("func_001a8bf8");
+u32 get_bits5_at(...) asm("get_bits5_at");
 u32 func_001a8b38(u32) asm("func_001a8b38");
 u32 func_0017df70(u32 a0) asm("func_0017df70");
 typedef u32 (*Fn001c9110)(u32);
@@ -347,7 +347,7 @@ u32 func_0017df70(u32 a0) {
     u32 s0 = a0;
 
     u32 v0 = func_001a8bd0((u32)-1);
-    v0 = func_001a8bf8(v0, s0);  // get_bits5_at
+    v0 = get_bits5_at(v0, s0);  // get_bits5_at
 
     u32 t6 = v0;
     u32 out = 0;
@@ -381,7 +381,7 @@ s32 YS__FRIEND__GetMenuEntryId(void) {
 namespace f12 {
 typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
-u32 func_001a2478(u32) asm("func_001a2478");
+u32 count_div4_compare(u32) asm("count_div4_compare");
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
 struct VObj {
@@ -449,11 +449,11 @@ void YS__FRIEND___OVR_exec_damage(u32 a0, u32 a1) {
     u32 s2 = a0;
     u32 s1 = a1;
 
-    u32 s0 = func_001a2478((u32)YS_FRIEND(a0)->sheet);  // count_div4_compare
+    u32 s0 = count_div4_compare((u32)YS_FRIEND(a0)->sheet);  // count_div4_compare
     YS__PARTY___OVR_exec_damage(s2, s1);
 
     if (s0 == 0) {
-        u32 v0 = func_001a2478((u32)YS_FRIEND(s2)->sheet);  // count_div4_compare
+        u32 v0 = count_div4_compare((u32)YS_FRIEND(s2)->sheet);  // count_div4_compare
         if (v0 != 0) {
             u32 t7 = YS_FRIEND(s2)->vt;
             u32 fn = *(u32*)(t7 + 84);

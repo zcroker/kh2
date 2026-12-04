@@ -40,11 +40,11 @@ void func_0013b2b8(f32 a0,u32 a1,u32 a2,u32 a3);  // 0x0013b2b8: definition move
 
 void func_0013b2d8(f32 a0,u32 a1,u32 a2,u32 a3);  // 0x0013b2d8: definition moved into src/anon/unit_0013a8b8.cpp
 
-u32 func_00141970(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00141970: definition moved into src/anon/unit_00141458.cpp
+u32 vtable_get12(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00141970: definition moved into src/anon/unit_00141458.cpp
 
 u32 func_00143318(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00143318: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_0016a090(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0016a090: definition moved into src/anon/unit_00169f98.cpp
+u32 get_byte74(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0016a090: definition moved into src/anon/unit_00169f98.cpp
 
 extern "C" u32 func_00177860(u32,u32,u32,u32) asm("_ZN2YS5PARTY11get_abilityEv");
 
@@ -56,7 +56,7 @@ u32 YS__ACTION_BLOW__GetLandMotion(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0019fdb0:
 
 u32 func_001c5f78(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001c5f78: definition moved into src/anon/unit_001c5b90.cpp
 
-u32 func_001c90f0(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001c90f0: definition moved into src/anon/unit_001c8e80.cpp
+u32 id_in_201_204(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001c90f0: definition moved into src/anon/unit_001c8e80.cpp
 
 u32 func_001ca498(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001ca498: definition moved into src/anon/unit_001ca148.cpp
 
@@ -78,7 +78,7 @@ extern "C" u32 func_002283c8(u32,u32,u32,u32) asm("_ZN2sa5EVENT4isLKEv");
 
 u32 sa__EVENT__isTT(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002283e0: definition moved into src/anon/unit_00224780.cpp
 
-u32 func_00240440(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00240440: definition moved into src/anon/unit_0023f5b8.cpp
+u32 round_up_1024(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00240440: definition moved into src/anon/unit_0023f5b8.cpp
 
 u32 Tz__MCard__GetPos(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00240bd0: definition moved into src/anon/unit_0023f5b8.cpp
 
@@ -88,7 +88,7 @@ void func_00276578(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00276578: definition move
 
 void func_0029e950(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0029e950: definition moved into src/anon/unit_0029d008.cpp
 
-u32 func_002cb920(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002cb920: definition moved into src/taito/path.cpp
+u32 get_sum_fields_minus1(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002cb920: definition moved into src/taito/path.cpp
 
 // 002e34c8: moved to src/anon/unit_002e2f08.cpp
 

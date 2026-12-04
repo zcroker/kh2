@@ -4,7 +4,7 @@
 
 extern "C" {
 void* bsearch(s32, void*, s32, s32, void*);  // bsearch
-f32 func_002f86f0(f32);
+f32 float_to_int_2(f32);
 extern char D_0031f288[];   // the id comparator (an out-of-line inline function)
 }
 
@@ -25,7 +25,7 @@ void* PRIZETABLE::Get(s32 id) {
 }
 
 s32 PRIZETABLE::get_num(s32 i, f32 rate) {
-    return (s32)func_002f86f0((f32)((u8*)this)[i + 2] * rate);
+    return (s32)float_to_int_2((f32)((u8*)this)[i + 2] * rate);
 }
 
 }  // namespace YS

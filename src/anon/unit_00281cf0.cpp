@@ -98,8 +98,8 @@ namespace n00281e70 {
 extern u32 D_0035f28c asm("D_0035f28c");
 extern u8 D_0035f299 asm("D_0035f299");
 /*TARGET 00281e70*/
-void func_00281e70(u32 a) asm("func_00281e70");
-void func_00281e70(u32 a) {  // store_global_and_clear_flag
+void store_global_and_clear_flag(u32 a) asm("store_global_and_clear_flag");
+void store_global_and_clear_flag(u32 a) {  // store_global_and_clear_flag
     D_0035f28c = a;
     D_0035f299 = 0;
 }
@@ -224,7 +224,7 @@ void Tz__ItemInfo__ItemInfo(u8* p) {
 namespace n00281fe0 {
 struct W322Pr { s8 a; s8 b; };
 extern W322Pr D_003741b0[] asm("D_003741b0");
-s32 func_002811f8(u32, s32) asm("func_002811f8");
+s32 find_halfword_index(u32, s32) asm("find_halfword_index");
 // find_halfword_index
 s32 func_002811b0(u32, s32) asm("func_002811b0");
 /*TARGET 00281fe0*/
@@ -235,7 +235,7 @@ u32 Tz__ItemInfo__GetItemTypeMask(u8* o, s32 a1, s32 m) {
         if (a1 == 0) {
             for (i = 0; D_003741b0[i].a >= 0; i++) r |= 1 << D_003741b0[i].b;
         } else {
-            s32 v = func_002811f8(*(u32*)(o + 4100), a1 < 5 ? a1 - 1 : a1 - 5);  // find_halfword_index
+            s32 v = find_halfword_index(*(u32*)(o + 4100), a1 < 5 ? a1 - 1 : a1 - 5);  // find_halfword_index
             v = func_002811b0(*(u32*)(o + 4100), v);
             for (i = 0; D_003741b0[i].a >= 0; i++) {
                 if (D_003741b0[i].a == v) { r = 1 << D_003741b0[i].b; break; }
@@ -260,8 +260,8 @@ u32 Tz__ItemInfo__GetItemTypeMask(u8* o, s32 a1, s32 m) {
 // 00282228 (was src/anon/auto200_999.cpp)
 namespace n00282228 {
 /*TARGET 00282228*/
-u32 func_00282228(u32 a0, u32 a1, u32 a2) asm("_Z13func_00282228jjj");
-u32 func_00282228(u32 a0, u32 a1, u32 a2) {  // bit_test_idx
+u32 bit_test_idx(u32 a0, u32 a1, u32 a2) asm("_Z12bit_test_idxjjj");
+u32 bit_test_idx(u32 a0, u32 a1, u32 a2) {  // bit_test_idx
     u32 mask = 1;
     mask <<= a1;
     a2 &= mask;
@@ -302,9 +302,9 @@ namespace n002822c0 {
 struct E2822c0 { u16 id; u8 kind; u8 z; s16 v; };
 struct L2822c0 { union { s32 n; s16 nh; }; E2822c0 e[682]; s32 pad; s32 h; s32 m; s32 sel; };
 void Tz__ItemInfo__ItemInfo(L2822c0*) asm("Tz__ItemInfo__ItemInfo");
-s32 func_002811f8(s32, s32) asm("func_002811f8");
+s32 find_halfword_index(s32, s32) asm("find_halfword_index");
 u16* func_001a8110(u16*) asm("func_001a8110");
-s32 func_00282228(L2822c0*, u8, s32) asm("func_00282228");
+s32 bit_test_idx(L2822c0*, u8, s32) asm("bit_test_idx");
 u8 func_001a3570(u16) asm("func_001a3570");
 s32 func_00282ec0(u16) asm("func_00282ec0");
 /*TARGET 002822c0*/
@@ -314,12 +314,12 @@ void func_002822c0(L2822c0* l, s32 a1, s32 a2) {
     E2822c0* e = l->e;
     Tz__ItemInfo__ItemInfo(l);
     l->m = 0;
-    if (a1) l->sel = func_002811f8(l->h, a1 - 1);
+    if (a1) l->sel = find_halfword_index(l->h, a1 - 1);
     l->n = 0;
     for (;;) {
         it = func_001a8110(it);
         if (!it) break;
-        if (!func_00282228(l, ((u8*)it)[2], a2)) continue;
+        if (!bit_test_idx(l, ((u8*)it)[2], a2)) continue;
         u8 k = func_001a3570(it[0]);
         if (!k) continue;
         if (func_00282ec0(it[0])) continue;

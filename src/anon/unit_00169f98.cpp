@@ -111,10 +111,10 @@ namespace n0016a090 {
 /*TARGET 0016a090*/
 // 0x00143318: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_0016a090(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_0016a090jjjj");
+u32 get_byte74(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z10get_byte74jjjj");
 // 0x00143318: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_0016a090(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return ((U169Obj*)a0)->entry->field_4a; }
+u32 get_byte74(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return ((U169Obj*)a0)->entry->field_4a; }
 }  // namespace n0016a090
 
 // 0016a0a0 (was src/anon/auto200_999.cpp)
@@ -285,10 +285,10 @@ namespace n0016a2b0 {
 /*TARGET 0016a2b0*/
 // 00168a30: moved to src/yasui/libys/file.cpp
 
-void func_0016a2b0(u32 a0) asm("_Z13func_0016a2b0j");
+void clear_15_words_at1976(u32 a0) asm("_Z21clear_15_words_at1976j");
 // 00168a30: moved to src/yasui/libys/file.cpp
 
-void func_0016a2b0(u32 a0) {  // clear_15_words_at1976
+void clear_15_words_at1976(u32 a0) {  // clear_15_words_at1976
     u32 t7 = (u32)((s32)0u + (15));
     a0 = (u32)((s32)a0 + (1976));
     do {
@@ -1260,7 +1260,7 @@ void YS__VM__dtor(void*) asm("YS__VM__dtor");
 void func_0016c7d8(void*) asm("func_0016c7d8");
 void ryj__PAX__kill_all(void*) asm("ryj__PAX__kill_all");
 void ryj__PAX__ensure(void*) asm("ryj__PAX__ensure");
-void func_0016a2b0(Obj*) asm("func_0016a2b0");
+void clear_15_words_at1976(Obj*) asm("clear_15_words_at1976");
 // clear_15_words_at1976
 s32 func_001c0cd8(Obj*) asm("func_001c0cd8");
 void func_001c0e60(Obj*) asm("func_001c0e60");
@@ -1283,7 +1283,7 @@ void YS__OBJ___OVR_leave(Obj* o)
         s = &o->f156;
         ryj__PAX__kill_all(s);
         ryj__PAX__ensure(s);
-        func_0016a2b0(o);  // clear_15_words_at1976
+        clear_15_words_at1976(o);  // clear_15_words_at1976
     }
     if (func_001c0cd8(o)) func_001c0e60(o);
     o->f264 |= 0x80000;
@@ -1565,7 +1565,7 @@ loop:
 
 // 0016bd10 (was src/yasui/libys/action.cpp)
 namespace n0016bd10 { // method (was YS::ACTION::Get)
-void* func_0017aab8(int id) asm("func_0017aab8");
+void* table_word_get(int id) asm("table_word_get");
 // One singleton per action ID (table at 0x34e9f8, filled by the static
 // constructor at 0x17aad0). Vtable slot 0 is start(obj), slot 1 end(obj),
 // slot 2 jump(obj, vec), slot 3 jump_height(obj, h).
@@ -1578,7 +1578,7 @@ struct ACTION { u8 pad[0xc]; ActionState* current; };
 // Enters action `id`: runs its start() on this object and makes it current.
 void ACTION_Get(ACTION* self, s32 id) asm("_ZN2YS6ACTION3GetENS0_2IDE");
 void ACTION_Get(ACTION* self, s32 id) {
-    ActionState* a = (ActionState*)func_0017aab8(id);
+    ActionState* a = (ActionState*)table_word_get(id);
     a->start(self);
     self->current = a;
 }
@@ -1858,7 +1858,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 // --------------------
 struct T16c168 { u8 pad[14]; s16 a; s16 b; s16 c; s16 d; s16 e; };
 s32 func_001849b8(u8*) asm("func_001849b8");
-T16c168* func_001aec40() asm("func_001aec40");
+T16c168* get_global_1c9408c() asm("get_global_1c9408c");
 s32 func_0016a070_x8187(u8*) asm("func_0016a070");
 void* func_0016c028_x8188(u8*) asm("YS__OBJ__get_pos");
 void sound_create_se_at_pos(s32, void*) asm("sound_create_se_at_pos");
@@ -1867,7 +1867,7 @@ void func_0016c168(u8* obj, s32 n) asm("func_0016c168");
 void func_0016c168(u8* obj, s32 n) {
     s32 id = func_001849b8(obj);
     if (id == 0) return;
-    T16c168* t = func_001aec40();
+    T16c168* t = get_global_1c9408c();
     if (t == 0) return;
     s32 v;
     switch (func_0016a070_x8187(obj)) {
@@ -1980,7 +1980,7 @@ union S32c {
 
 s32 func_00177860(void) asm("func_00177860");
 s32 YS__ABILITY__get_level(s32, s32) asm("YS__ABILITY__get_level");
-f32* func_001ce300(s32) asm("func_001ce300");
+f32* to_1ce2a0_index_minus1(s32) asm("to_1ce2a0_index_minus1");
 /*TARGET 0016c460*/
 // to_1ce2a0_index_minus1
 f32 YS__OBJ__get_jump_height_2(u8* p, S32c* out) asm("YS__OBJ__get_jump_height_2");
@@ -1992,7 +1992,7 @@ f32 YS__OBJ__get_jump_height_2(u8* p, S32c* out) {
         if (((U169Obj*)p)->ctl->flags_8 & 0x800) return r;
         s32 k = YS__ABILITY__get_level(func_00177860(), 0);
         if (k > 0) {
-            r = *func_001ce300(k);  // to_1ce2a0_index_minus1
+            r = *to_1ce2a0_index_minus1(k);  // to_1ce2a0_index_minus1
             out->v = 201;
         }
     }

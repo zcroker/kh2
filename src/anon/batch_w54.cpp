@@ -112,7 +112,7 @@ s32 dk__Octree__intersectLineCamera(Q16Pair*, Q16*, void*, s32*);
 void dk__ObjCamera__calcAtTarget(Q16* p);  // 0x00140480: definition moved into src/anon/unit_0013fca8.cpp
 
 void func_001391c8(void*, s32, s32);
-s32 func_0014fbf8(void*);
+s32 sum_table_shorts(void*);
 extern S16c D_0034a458[][3];
 void dk__INFO_BASE__create(u8* p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1);  // 0x0014fc40: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -127,7 +127,7 @@ void dk__Radar__init(u8* p, s32 a1);  // 0x0015bbc8: definition moved into src/a
 
 s32 func_00177860(void);
 s32 YS__ABILITY__get_level(s32, s32);
-f32* func_001ce300(s32);  // to_1ce2a0_index_minus1
+f32* to_1ce2a0_index_minus1(s32);  // to_1ce2a0_index_minus1
 f32 YS__OBJ__get_jump_height_2(u8* p, S32c* out);  // 0x0016c460: definition moved into src/anon/unit_00169f98.cpp
 
 void* func_0014aba8(void);
@@ -163,8 +163,8 @@ void func_0016cbc8(void*, s32, s32, s32);
 // 001a6440: moved to src/yasui/libys/magic.cpp
 
 s32 YS__MEMBER__PartToMemberPart(void*);  // arg_map_0_1_2
-s32 func_001a8bf8(void*, s32);  // get_bits5_at
-void func_001a8c60(void*, s32, s32);  // masked_byte_store
+s32 get_bits5_at(void*, s32);  // get_bits5_at
+void masked_byte_store(void*, s32, s32);  // masked_byte_store
 // move the entry matching a1 into slot 3, swapping with whatever was there
 void func_001a8f68(void* a0, void* a1);  // 0x001a8f68: definition moved into src/anon/unit_001a8618.cpp
 
@@ -277,7 +277,7 @@ extern u8 D_003628f0[];
 void Ti__MGHachimitsuPo___OVR_initialize(u8* p);  // 0x002dba40: definition moved into src/anon/unit_002da040.cpp
 
 // wrap an angle into [-pi, pi]
-f32 func_002de968(f32 a);  // 0x002de968: definition moved into src/anon/unit_002de3c8.cpp
+f32 clamp_angle(f32 a);  // 0x002de968: definition moved into src/anon/unit_002de3c8.cpp
 
 struct Glob363 {
     u8 pad[16];
@@ -298,7 +298,7 @@ void* func_00102788(void*, void*, void*, void*);
 void func_002ef928(void);
 // 002ef8d0: moved to src/anon/unit_002ef8d0.cpp
 
-s32 func_003060f0(void);  // ee_intr_disabled
+s32 ee_intr_disabled(void);  // ee_intr_disabled
 s32 DIntr(void);
 extern s32 D_003660a8;
 extern s32 D_003660ac;

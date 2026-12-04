@@ -32,7 +32,7 @@ struct W1784O2 {
 };
 extern "C" {
 W1784V3* func_001333c8(W1784O1*);
-void func_00133ba0(W1784O2*, s32, u32);
+void forward_sub24_to_1337f0(W1784O2*, s32, u32);
 void kn__UVScrollWork__play(W1784O1* o, f32 dt);  // 0x001332e8: definition moved into src/anon/unit_00131418.cpp
 void kn__Vif1PacketBuffer__openGsRegisterPacket(W1784O2* o, u32, u32, u32) asm("_Z42kn__Vif1PacketBuffer__openGsRegisterPacketjjjj");
 void kn__Vif1PacketBuffer__openGsRegisterPacket(W1784O2* o, u32, u32, u32);  // 0x00133a18: definition moved into src/anon/unit_00131418.cpp

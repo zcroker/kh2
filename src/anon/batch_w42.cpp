@@ -40,7 +40,7 @@ void kn__Vif1PacketBuffer__addRefPacket(u32, u32, u32, u32, u32);
 void draw_bind_texture(u32 a0, s32 id);  // 00109360: moved to src/anon/unit_001085a8.cpp
 
 // 0010fea0: common value of three slots, or 0
-s32 func_00112720(void*);  // check_2924_lt14
+s32 check_2924_lt14(void*);  // check_2924_lt14
 s32 func_0010fea0(u8* p);  // 0x0010fea0: definition moved into src/anon/unit_0010fea0.cpp
 
 // 001538d8: flag every entry whose id matches
@@ -100,7 +100,7 @@ void func_001a34e0(u32, s32);
 // 001a3958: moved to src/anon/unit_001a2a50.cpp
 
 // 001a8cd0: slot (0-3) holding the given element, or -1
-s32 func_001a8bf8(u32, s32);  // get_bits5_at
+s32 get_bits5_at(u32, s32);  // get_bits5_at
 s32 func_001a8cd0(u32 a0, u32 a1);  // 0x001a8cd0: definition moved into src/anon/unit_001a8618.cpp
 
 // 001ad020: append an entry at a 4.4 fixed-point position
@@ -147,14 +147,14 @@ void func_001e65d0(void);  // 0x001e65d0: definition moved into src/anon/unit_00
 
 // 002252b0
 extern s32 D_01dad910[2];
-s32 func_00225540(void);  // get_global_byte_36de29
+s32 get_global_byte_36de29(void);  // get_global_byte_36de29
 void bgm_slot_set_volume(s32, s32);  // entry16_set_field8
 void func_002252b0(void);  // 0x002252b0: definition moved into src/anon/unit_00224780.cpp
 
 // 00242418: CRC32 update over a buffer
 extern u32* D_0035ecc0;
 extern u32 D_0035ecc4;
-u32 func_00242418(u8* p, s32 n);  // 00242418: moved to src/tozawa/crc.cpp (linked unit)
+u32 crc_byte_update(u8* p, s32 n);  // 00242418: moved to src/tozawa/crc.cpp (linked unit)
 
 // 00247bb0: update the four active entries
 extern u8* D_0035ed34;
@@ -166,7 +166,7 @@ extern u8* D_0035f0c0;
 u8 func_00263cc0(void);  // 0x00263cc0: definition moved into src/anon/unit_002632d0.cpp
 
 // 00264328: index of `id` in the 128-entry table, or -1
-u8* func_00263ea8(void);  // get_global_36f1d0
+u8* get_global_36f1d0(void);  // get_global_36f1d0
 s32 func_00264328(u32 id);  // 0x00264328: definition moved into src/anon/unit_002640a8.cpp
 
 // 0028cf28
@@ -228,6 +228,6 @@ void Ts__skateboard_motion_start(void*, s32, f32);
 
 // 00321728: cache lookup; on miss reuse the entry with the lowest age
 struct E4 { u8 a; u8 age; u16 key; };
-E4* func_00321728(E4* e, u32 a, u32 k);  // 0x00321728: definition moved into src/anon/unit_00321728.cpp
+E4* table_find_or_add(E4* e, u32 a, u32 k);  // 0x00321728: definition moved into src/anon/unit_00321728.cpp
 
 }

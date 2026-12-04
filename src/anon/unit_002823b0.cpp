@@ -28,7 +28,7 @@ struct Ent2823 { u16 id; u8 a; u8 b; s16 c; };
 struct Obj2823 { u8 pad[580]; u16* items; };
 union Tot2823 { s32 i; u8 c; };
 struct Self2823 { Tot2823 total; Ent2823 ent[682]; u8 pad[4]; s32 f1004; s32 f1008; s32 f100c; s32 cnt[5]; };
-s32 func_002811f8(s32, s32) asm("func_002811f8");
+s32 find_halfword_index(s32, s32) asm("find_halfword_index");
 Obj2823* func_00281180(s32, s32) asm("func_00281180");
 s32 Tz__ItemInfo__CalcEquipMax(Self2823*, s32, s32) asm("Tz__ItemInfo__CalcEquipMax");
 s32 func_00281480(s32, s32) asm("func_00281480");
@@ -44,7 +44,7 @@ void Tz__ItemInfo__SetEquip(Self2823* self, s32 b, s32 r) {
     s32 i, j, n;
     Ent2823* e = self->ent;
     self->f1008 = 1;
-    self->f100c = func_002811f8(self->f1004, b - 5);
+    self->f100c = find_halfword_index(self->f1004, b - 5);
     items = func_00281180(self->f1004, self->f100c)->items;
     for (i = 0; i < 5; i++) {
         self->cnt[i] = Tz__ItemInfo__CalcEquipMax(self, self->f100c, i);

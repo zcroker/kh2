@@ -39,16 +39,16 @@ extern void* D_0034e948;
 extern "C" {
 void kn__VU1Draw__entryImage(void*, void*);
 void func_00109708(void*);
-s32 func_00132018(W2024a_Hdr*);
+s32 entry_ptr_from_header(W2024a_Hdr*);
 s32 kn__TEXAnmWork__getActiveTEXAnmWork(void*, s32, s32*, s32, s32);
 s32 kn__TEXAnmWork__getPixelData(s32, s32);
-s32 func_00132c98(s32);
+s32 entry144_sub_ptr(s32);
 s32 func_00132cd0(s32);
 s32 func_00132d00(s32);
 s32 func_00132d30(s32);
 s32 func_00132d60(s32);
 void kn__VU1Draw__makeSendImagePacket(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_00133c60(void*, void*, s32, s32, s32);
+void forward_sub24_to_133980(void*, void*, s32, s32, s32);
 void kn__VU1Draw__checkVRAM(void*, s32);
 void kn__ModelSKL__setTexture(W2024a_Obj* o, void* ctx, s32 n, void* a3, W2024a_Hdr* h);  // 0x001217a0: definition moved into src/anon/unit_00120520.cpp
 

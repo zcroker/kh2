@@ -1,6 +1,6 @@
 #include "../../common/types.h"
 
-extern "C" void* func_0017aab8(int id);
+extern "C" void* table_word_get(int id);
 
 namespace YS {
 

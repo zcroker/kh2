@@ -105,7 +105,7 @@ void YS__PLAYER_COMMAND__check_alpha(W1975Self*);
 void func_001bd3a0(W1975Self*);
 s32 YS__PLAYER_COMMAND__decide_command(W1975Self*, s32, s32);
 void func_0013c720(void);
-W1975V* func_001e0ce8(W1975Obj*);
+W1975V* entry64_by_field32_b(W1975Obj*);
 void func_001e0d68(W1975Obj*, W1975V*);
 s32 sa__EVENT__checkStart(s32);
 void YS__OBJ__is_valid(u8*);

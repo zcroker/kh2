@@ -104,7 +104,7 @@ f32 f10e810_dist(Fr10e810*, s32) asm("kn__Friend__getMoveSpeed");
 s32 func_0010e6e0(Fr10e810*, V10e810*, f32, f32, f32);
 s32 func_00143f28(u16, s32);
 s32 dk__Octree__intersectLineMap_2(Seg10e810*, V10e810*, V10e810*, s32);
-void f10e810_warp(Fr10e810*, s32, f32) asm("func_0010cac8");
+void f10e810_warp(Fr10e810*, s32, f32) asm("set_bit_and_fields");
 void f10e810_followMove(Fr10e810* o, const VecSet10e810* vs) asm("_ZN2kn6Friend10followMoveEPKNS_6VecSetE");
 void f10e810_followMove(Fr10e810* o, const VecSet10e810* vs);  // 0x0010e810: definition moved into src/anon/unit_0010dee8.cpp
 }

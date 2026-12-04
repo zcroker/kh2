@@ -11,7 +11,7 @@ extern "C" {
 void YS__VOICE_IOP__dtor(void*);
 void YS__OBJ_ATTACK__clear(void*);
 void func_001c0248(void*);
-void func_00319fb0(void*);
+void big_obj_dtor(void*);
 void func_00105110(void*);
 
 // static init/destruction of a 4-element array of 32-byte objects (ctor clears +0xc, empty dtor)

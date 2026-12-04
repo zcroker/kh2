@@ -51,7 +51,7 @@ struct Cam10fb10 {
 };
 
 
-s32 func_0010f8d0(Cam10fb10*);
+s32 is_field912_set(Cam10fb10*);
 void func_0010eee8(Cam10fb10*);
 s32 kn__FriendPersonality__getActionTblSize(Who10fb10*);
 Ent10fb10* kn__FriendPersonality__getActionTable(Who10fb10*);
@@ -72,7 +72,7 @@ static inline void* elem10fb10(void* p, s32 i, s32 sz) { return (void*)(i * sz +
 extern "C" s32 kn__Friend__emergencyAction(Cam10fb10* c)
 {
     if (!c->f3300) return 0;
-    if (func_0010f8d0(c)) return 0;
+    if (is_field912_set(c)) return 0;
     s32 save0 = c->f3168;
     s32 save1 = c->f3172;
     c->flags |= 0x20;

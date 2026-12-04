@@ -4,8 +4,8 @@ extern "C" {
 extern s32 D_0034e948;
 s32 YS__OBJ__is_exist(s32);
 void* func_001a8bd0(s32);
-s32 func_001a8bf8(void*, s32);  // get_bits5_at
-u8* func_001a8b28(void);  // get_data_1c7cc10
+s32 get_bits5_at(void*, s32);  // get_bits5_at
+u8* get_data_1c7cc10(void);  // get_data_1c7cc10
 u8* YS__FRIEND__AppearNearPlayer(u16, s32, f32, f32, f32);
 void YS__FADE__start(u8*, f32, f32, f32);
 

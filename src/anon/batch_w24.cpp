@@ -31,9 +31,9 @@ static inline s32 list_has(LNode** hp, u32 a) {
 u8 u_call4_00139d78(u32, u32, u32, u32) asm("_Z16u_call4_00139d78jjjj");
 u8 u_call4_00139d78(u32 a, u32, u32, u32);  // 0x00139d78: definition moved into src/anon/unit_001393c8.cpp
 
-// Apply func_00167ad0 to both 384-byte slots.
+// Apply sif_send_tag to both 384-byte slots.
 void u_call4_00167b08(u32, u32, u32, u32) asm("_Z16u_call4_00167b08jjjj");
-void func_00167ad0(u8*, u32);
+void sif_send_tag(u8*, u32);
 extern u8 D_0034d3c0[];
 // 00167b08: moved to src/anon/unit_00167358.cpp
 
@@ -152,8 +152,8 @@ extern u8* D_0035f264;
 void func_00280240(void);  // 0x00280240: definition moved into src/anon/unit_0027f2b0.cpp
 
 extern u8 D_01e2a410;
-void func_002bc9a8(void*, s32, s32);  // find_entry12_set_field
-void func_002bce10(void*, s32);  // find_entry12_set_flag
+void find_entry12_set_field(void*, s32, s32);  // find_entry12_set_field
+void find_entry12_set_flag(void*, s32);  // find_entry12_set_flag
 void func_002b9b78(void);  // 0x002b9b78: definition moved into src/anon/unit_002b9ab8.cpp
 
 void func_00102448(u32, s32);
@@ -170,10 +170,10 @@ void func_00138c10(u8*, s32);
 void wm_total_info_fadeout(void* self);  // 0x002c14a8: definition moved into src/anon/unit_002c10e0.cpp
 
 // Clear the vector at q+32, then scale p.xyzw by p.w and zero p.z.
-void func_002d5c20(f32*, u8*);
+void vec4_clear(f32*, u8*);
 f32* func_002d6e08(f32* p, u32, u8* q);  // 0x002d6e08: definition moved into src/anon/unit_002d62d0.cpp
 
-void func_002cfeb0(u8*, u32, s32, u32);  // obj_init_field1416_bit800
+void obj_init_field1416_bit800(u8*, u32, s32, u32);  // obj_init_field1416_bit800
 u8 func_002e7308(u8*);
 extern void* D_00362908[];
 s32 Ti__MGHachimitsuPo__MGHachimitsuPo(u8* p, u32 a, u32 b);  // 0x002db858: definition moved into src/anon/unit_002da040.cpp

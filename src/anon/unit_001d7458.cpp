@@ -617,8 +617,8 @@ u32 func_001d7f10(u32 a0) {
 namespace n001d7f40 {
 struct E68 { u8 id; u8 pad[67]; };
 struct T1d7 { s32 n; E68 e[1]; };
-s32 func_001d7f40(T1d7* t, u32 id) asm("func_001d7f40");
-s32 func_001d7f40(T1d7* t, u32 id) {                      
+s32 find_slot_by_byte(T1d7* t, u32 id) asm("find_slot_by_byte");
+s32 find_slot_by_byte(T1d7* t, u32 id) {                      
     s32 i;
     for (i = 0; i < t->n; i++) {
         if (t->e[i].id == id) return i;
@@ -1697,8 +1697,8 @@ void YS__MISSION__DisableWatch(u32 a0) {
 // 001d94f8 (from src/anon/batch_w95.cpp)
 namespace n001d94f8 {
 extern u8 D_0032e020[] asm("D_0032e020");
-s32 func_001a8bf8(u32*, s32) asm("func_001a8bf8");
-void func_001a8c60(u32*, s32, s32) asm("func_001a8c60");
+s32 get_bits5_at(u32*, s32) asm("get_bits5_at");
+void masked_byte_store(u32*, s32, s32) asm("masked_byte_store");
 u32 func_001a8c10(u32*, s32) asm("func_001a8c10");
 u8* YS__SAVERAM_BATTLE__get_partram(u8*, u32) asm("YS__SAVERAM_BATTLE__get_partram");
 void func_001d9630(u8*, u32) asm("func_001d9630");
@@ -1706,16 +1706,16 @@ void func_001d94f8(u32 a, u32* other) asm("func_001d94f8");
 void func_001d94f8(u32 a, u32* other) {
     u32 p = a;
     for (s32 i = 0; i < 4; i++) {
-        func_001a8bf8(&p, i);                 
+        get_bits5_at(&p, i);                 
         for (s32 j = 0; j < 4; j++) {
-            if (func_001a8bf8(&p, i) == func_001a8bf8(other, j)) {                 
-                func_001a8c60(&p, i, 18);                      
+            if (get_bits5_at(&p, i) == get_bits5_at(other, j)) {                 
+                masked_byte_store(&p, i, 18);                      
                 break;
             }
         }
     }
     for (s32 i = 0; i < 4; i++) {
-        if (func_001a8bf8(&p, i) == 18) continue;
+        if (get_bits5_at(&p, i) == 18) continue;
         u8* e = YS__SAVERAM_BATTLE__get_partram(D_0032e020, func_001a8c10(&p, i));
         func_001d9630(e + 20, 8);
         func_001d9630(e + 36, 8);

@@ -13,7 +13,7 @@ extern W2441Rec* D_0035f610;
 struct W1595Ent { s8 kind; u8 pad[35]; };
 struct W1595Hdr { s32 a, b, count, c; W1595Ent e[1]; };
 struct W1595List { s32 a; s8 kind; u8 n; u16 pad; s16 list[1]; };
-s32 func_002943b0(W1595Ent*);
+s32 test_bit_global_array(W1595Ent*);
 s32 func_00276c18();
 extern W1595List* D_0035f5ac;
 void Tz__JmNewInfo__SetPuzzlePieceFlg(s32 idx);  // 0x002ac678: definition moved into src/anon/unit_002a99c8.cpp

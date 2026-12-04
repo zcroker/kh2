@@ -49,7 +49,7 @@ f32 kn__calc_motion_start_offset(O2efe18*, s32, f32);
 void YS__MOTION__start_2(void*, s32, f32, f32);
 f32 YS__MOTION__get_length(M2efe18*, s32);
 f32 YS__MOTION__get_loop_top(M2efe18*, s32);
-f32 func_002f8b00(f32, f32);
+f32 to_2f9a38(f32, f32);
 void func_0016bd60(void*, s32);
 void YS__OBJ__prepare_jump_height(void*);
 void YS__OBJ__prepare_jump(void*, W1634Vec*);
@@ -141,13 +141,13 @@ f32 kn__calc_motion_start_offset(O2efe18* o, s32 id, f32 dt) {
         if (e0 < t) {
             f32 d = s1 - e1;
             r = (t - e0) / (s0 - e0);
-            return e1 + func_002f8b00(d * r, d);
+            return e1 + to_2f9a38(d * r, d);
         }
         r = t / e0;
-        return func_002f8b00(e1 * r, e1);
+        return to_2f9a38(e1 * r, e1);
     }
     r = t / s0;
-    return func_002f8b00(s1 * r, s1);
+    return to_2f9a38(s1 * r, s1);
 }
 
 s32 func_002eff58(W1634MotObj* o) {

@@ -121,7 +121,7 @@ s32 func_002891e8(s32) asm("func_002891e8");
 void func_00257050(s32, s32, s32) asm("func_00257050");
 s32 func_00257070(s32) asm("func_00257070");
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 /*TARGET 00277938*/
 // 00277938: the common tail is written out in every switch case (cross-jumped back into one block).
 void Tz__CmAbility__CtrlSel(void) asm("Tz__CmAbility__CtrlSel");
@@ -212,7 +212,7 @@ void Tz__CmAbility__CtrlSel(void)
         }
     }
 end:
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n00277938
 
@@ -284,7 +284,7 @@ void Tz__ScrollBar__Create(s32, s32, s32, s32, s32, s32, s32, W1713Menu*, s32) a
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 void Tz__CmAbility__AdjustInitCurPos(void) asm("Tz__CmAbility__AdjustInitCurPos");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
-void func_0028b248(s32, s32) asm("func_0028b248");
+void set_field28_half(s32, s32) asm("set_field28_half");
 void func_00257050(s32, s32, s32) asm("func_00257050");
 s32 func_0028af88(s32) asm("func_0028af88");
 s32 Tz__CmTop__isEnableSelector(s32) asm("Tz__CmTop__isEnableSelector");
@@ -394,7 +394,7 @@ void Tz__CmAbility__SetupSel(void) {
     Tz__Select__SetSelectMax(D_0035f01c, n);
     Tz__CmAbility__AdjustInitCurPos();
     Tz__Select__SetPageMode(D_0035f01c, 1);
-    func_0028b248(D_0035f01c, 9);
+    set_field28_half(D_0035f01c, 9);
     func_00257050(16, 0, 0);
     cur = func_0028af88(D_0035f01c);
     val = 0xc000;
@@ -471,7 +471,7 @@ void func_00287da0(void) asm("func_00287da0");
 s32 func_002891e8(s32) asm("func_002891e8");
 s32 func_0028b038(s32) asm("func_0028b038");
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 void func_0027b548(s32) asm("func_0027b548");
 void Tz__CMenuHelp__FadeOut(void) asm("Tz__CMenuHelp__FadeOut");
 void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
@@ -627,7 +627,7 @@ void Tz__CmAbility__CtrlTop(void) {
             break;
         }
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n00278318
 

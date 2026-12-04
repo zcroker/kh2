@@ -71,7 +71,7 @@ static inline u64 W1699Tag(u32 nloop, u32 eop, u32 pre, u32 prim, u32 flg, u32 n
 }
 void func_001b7e68(W1699Pkt*, s32) asm("func_001b7e68");
 void func_001b7f30(W1699Pkt*) asm("func_001b7f30");
-void func_001b7ff8(W1699Pkt*, s32) asm("func_001b7ff8");
+void bump_field8_alloc(W1699Pkt*, s32) asm("bump_field8_alloc");
 void func_001b80d8(W1699Pkt*) asm("func_001b80d8");
 u32 func_00233708(u32, s32) asm("func_00233708");
 u32 func_002338a8(f32, u32) asm("func_002338a8");
@@ -218,7 +218,7 @@ void func_00237d38(W1699Obj* obj)
     }
     tag->tag = W1699Tag(obj->count, 1, 1, 0x15c, 0, 13);
     tag->regs = W1699Regs(0xE, 3, 0xE, 4, 3, 0xE, 4, 3, 0xE, 4, 3, 0xE, 4);
-    func_001b7ff8(&pk, obj->count * 13 + 1);
+    bump_field8_alloc(&pk, obj->count * 13 + 1);
     func_001b80d8(&pk);
     if (obj->B2()) sceDmaSend(sceDmaGetChan(2), D_0035e3f0);
     func_001b7f30(&pk);
@@ -299,7 +299,7 @@ static inline u64 W1699Tag(u32 nloop, u32 eop, u32 pre, u32 prim, u32 flg, u32 n
 }
 void func_001b7e68(W1699Pkt*, s32) asm("func_001b7e68");
 void func_001b7f30(W1699Pkt*) asm("func_001b7f30");
-void func_001b7ff8(W1699Pkt*, s32) asm("func_001b7ff8");
+void bump_field8_alloc(W1699Pkt*, s32) asm("bump_field8_alloc");
 void func_001b80d8(W1699Pkt*) asm("func_001b80d8");
 u32 func_00233708(u32, s32) asm("func_00233708");
 u32 func_002338a8(f32, u32) asm("func_002338a8");
@@ -434,7 +434,7 @@ void YI__SPRITE___Draw(W1699Obj* obj, s32 a1, s32 a2, s32 a3, s32 a4)
     }
     tag->tag = W1699Tag(obj->count, 1, 1, 0x15c, 0, 13);
     tag->regs = W1699Regs(0xE, 3, 0xE, 4, 3, 0xE, 4, 3, 0xE, 4, 3, 0xE, 4);
-    func_001b7ff8(&pk, obj->count * 13 + 1);
+    bump_field8_alloc(&pk, obj->count * 13 + 1);
     func_001b80d8(&pk);
     func_001b7f30(&pk);
 }
@@ -501,7 +501,7 @@ struct W1700Pkt {
     W1700Pkt() { c = 0; b = 0; base = 0; }
 };
 void func_001b7e68(W1700Pkt*, s32) asm("func_001b7e68");
-void* func_001b7ff8(W1700Pkt*, s32) asm("func_001b7ff8");
+void* bump_field8_alloc(W1700Pkt*, s32) asm("bump_field8_alloc");
 void func_001b80d8(W1700Pkt*) asm("func_001b80d8");
 void func_001b7f30(W1700Pkt*) asm("func_001b7f30");
 u32 func_00233708(u32, s32) asm("func_00233708");
@@ -607,7 +607,7 @@ void YI__SPRITE___Draw2(W1700Sprite* s, s32 x, s32 y, s32 ox, s32 oy) {
     ((u64*)tag)[1] = 0;
     tag->r0 = 3; tag->r1 = 0xe; tag->r2 = 4; tag->r3 = 3; tag->r4 = 0xe; tag->r5 = 4;
     tag->r6 = 3; tag->r7 = 0xe; tag->r8 = 4; tag->r9 = 3; tag->r10 = 0xe; tag->r11 = 4;
-    func_001b7ff8(&pkt, s->count * 12 + 1);
+    bump_field8_alloc(&pkt, s->count * 12 + 1);
     func_001b80d8(&pkt);
     func_001b7f30(&pkt);
 }
@@ -654,7 +654,7 @@ struct W3728Obj {
 struct W3728Vtx { s32 u, v, pad0, pad1; s32 x, y, z, adc; };
 struct W3728Quad { u64 tex0; u64 rgba; W3728Vtx v[2]; };
 void func_001b7e68(W3728Pkt*, s32) asm("func_001b7e68");
-void func_001b7ff8(W3728Pkt*, s32) asm("func_001b7ff8");
+void bump_field8_alloc(W3728Pkt*, s32) asm("bump_field8_alloc");
 void func_001b80d8(W3728Pkt*) asm("func_001b80d8");
 void func_001b7f30(W3728Pkt*) asm("func_001b7f30");
 u32 func_00233708(u32, s32) asm("func_00233708");
@@ -722,7 +722,7 @@ void func_00239250(W3728Obj* obj, s32 x, s32 y, s32 ox, s32 oy)
     gt |= (u64)1 << 46;
     tag[1] = 0x4343e;
     tag[0] = gt;
-    func_001b7ff8(&pk, obj->num * 5 + 1);
+    bump_field8_alloc(&pk, obj->num * 5 + 1);
     func_001b80d8(&pk);
     func_001b7f30(&pk);
 }

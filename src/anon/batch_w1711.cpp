@@ -41,7 +41,7 @@ void func_00287da0(void);
 s32 func_002891e8(s32);
 s32 func_0028b038(s32);
 s32 func_00288040(void);
-void func_00288018(void);
+void global_zero_4dwords(void);
 s8 func_00273de0(s32, s32);
 void Tz__CMenuHelp__FadeOut(void);
 void func_00256e80(void);

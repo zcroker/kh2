@@ -387,7 +387,7 @@ extern f32 D_0035eb2c asm("D_0035eb2c");
 extern s32 D_0035eb30 asm("D_0035eb30");
 extern s32 D_0035eb34 asm("D_0035eb34");
 extern f32 D_00349e14 asm("D_00349e14");
-W1985Obj* func_00167bf0(s32) asm("func_00167bf0");
+W1985Obj* entry384_get(s32) asm("entry384_get");
 /*TARGET 0023cfb8*/
 // Steps a two-track key animation and writes the interpolated values to bytes 0x44/0x45.
 void YI__VIBRATION__Management(void) asm("YI__VIBRATION__Management");
@@ -415,7 +415,7 @@ void YI__VIBRATION__Management(void) {
                 {
                     s32 a = k[-1].v;
                     s32 b = k[0].v;
-                    ((W1985Byte*)((u32)func_00167bf0(0) + (i + 0x40)))->y = a + (s32)((f32)(b - a) * r);
+                    ((W1985Byte*)((u32)entry384_get(0) + (i + 0x40)))->y = a + (s32)((f32)(b - a) * r);
                 }
                 break;
             }

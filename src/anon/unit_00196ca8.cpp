@@ -441,8 +441,8 @@ struct Def15 {
     bool Alt() { return alt; }
 };
 struct Obj15 { u8 pad[60]; Def15* def; u8 pad2[80]; f32 vol; };
-u32 func_0014abe8(void) asm("func_0014abe8");
-u32 func_0014abf8(void) asm("func_0014abf8");
+u32 get_data_3595a0(void) asm("get_data_3595a0");
+u32 get_data_3596b0(void) asm("get_data_3596b0");
 u32 func_0014aba8(void) asm("func_0014aba8");
 void func_0014aa58(u32, s32, s32) asm("func_0014aa58");
 void func_0014aa80(u32, s32, s32) asm("func_0014aa80");
@@ -452,8 +452,8 @@ void YS__EVENT__phase_fadein(Obj15* p) asm("YS__EVENT__phase_fadein");
 void YS__EVENT__phase_fadein(Obj15* p)
 {
     if (p->def->Snd()) {
-        func_0014aa58(func_0014abe8(), 0, 0);
-        func_0014aa58(func_0014abf8(), 0, 0);
+        func_0014aa58(get_data_3595a0(), 0, 0);
+        func_0014aa58(get_data_3596b0(), 0, 0);
     }
     switch (p->def->mode) {
     case 1:
@@ -495,8 +495,8 @@ void dk__Vsync__initGameSpeed(void) asm("dk__Vsync__initGameSpeed");
 void func_00194980(void) asm("func_00194980");
 s32 func_0019f060(u8*) asm("func_0019f060");
 void YS__JUMPER__exec(u8*, u32) asm("YS__JUMPER__exec");
-u32 func_0014abe8(void) asm("func_0014abe8");
-u32 func_0014abf8(void) asm("func_0014abf8");
+u32 get_data_3595a0(void) asm("get_data_3595a0");
+u32 get_data_3596b0(void) asm("get_data_3596b0");
 void func_0014aa80(u32, u32, u32) asm("func_0014aa80");
 void func_00170320(s32) asm("func_00170320");
 void func_00197780(void) asm("func_00197780");
@@ -515,8 +515,8 @@ void YS__EVENT__phase_end(Obj* o) {
     func_00194980();
     if (!func_0019f060(o->sub)) {
         if (B4(o->cfg)) {
-            func_0014aa80(func_0014abe8(), 6, 0);
-            func_0014aa80(func_0014abf8(), 6, 0);
+            func_0014aa80(get_data_3595a0(), 6, 0);
+            func_0014aa80(get_data_3596b0(), 6, 0);
         }
         if (U0(o->cfg)) func_00170320(-200);
         if (!(o->flags & 0x20)) func_00197780();

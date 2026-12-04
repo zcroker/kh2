@@ -298,7 +298,7 @@ extern W291P28* D_0035f2b4 asm("D_0035f2b4");
 extern W291T28 D_003742c8[] asm("D_003742c8");
 W291Q28* func_00167f18(s32) asm("func_00167f18");
 s32 func_00287cd0() asm("func_00287cd0");
-s32 func_002839f0(s32) asm("func_002839f0");
+s32 entry416_by_masked_index(s32) asm("entry416_by_masked_index");
 s32 func_00283618() asm("func_00283618");
 void func_00284048() asm("func_00284048");
 void Tz__CmTutorial__Setup() asm("Tz__CmTutorial__Setup");
@@ -327,7 +327,7 @@ void Tz__CmTutorial__Ctrl()
         if (i + 1 >= p->b13)
             r = func_00283618();
         else
-            r = func_002839f0(D_003742c8[p->a[i]].f6 != D_003742c8[p->a[i + 1]].f6);  // entry416_by_masked_index
+            r = entry416_by_masked_index(D_003742c8[p->a[i]].f6 != D_003742c8[p->a[i + 1]].f6);  // entry416_by_masked_index
         if (r) return;
         func_00284048();
         D_0035f2b4->b14++;
@@ -348,7 +348,7 @@ void Tz__CmTutorial__Ctrl()
         return;
     }
     if (YS__CACHE_BUFF__IsFlushing()) return;
-    if (!func_002839f0(0)) {  // entry416_by_masked_index
+    if (!entry416_by_masked_index(0)) {  // entry416_by_masked_index
         func_00283fb0();
         Tz__CmTutorial__CreateGra();
     }
@@ -440,7 +440,7 @@ void func_002835d8(void) {
 namespace n00283618 {
 // vu_store_w_splat
 s32 func_00139d78(void*) asm("func_00139d78");
-void func_002839f0(s32) asm("func_002839f0");
+void entry416_by_masked_index(s32) asm("entry416_by_masked_index");
 extern u8* D_0035f2b8 asm("D_0035f2b8");
 // Keeps the final call from becoming a sibling call.
 struct NoTail {
@@ -451,7 +451,7 @@ void func_00283618(void) asm("func_00283618");
 void func_00283618(void) {
     NoTail g;
     if (func_00139d78(D_0035f2b8 + 852)) return;
-    if (!func_00139d78(D_0035f2b8 + 416)) func_002839f0(1);
+    if (!func_00139d78(D_0035f2b8 + 416)) entry416_by_masked_index(1);
 }
 }  // namespace n00283618
 
@@ -572,8 +572,8 @@ void Tz__CmTutorial__LeaveList(u32 a0) {
 // 002839f0 (was src/anon/auto80_199_queue.cpp)
 namespace n002839f0 {
 /*TARGET 002839f0*/
-u32 func_002839f0(u32 a0) asm("_Z13func_002839f0j");
-u32 func_002839f0(u32 a0) {  // entry416_by_masked_index
+u32 entry416_by_masked_index(u32 a0) asm("_Z24entry416_by_masked_indexj");
+u32 entry416_by_masked_index(u32 a0) {  // entry416_by_masked_index
     u32 v = 0;
     if ((a0 & 0xffu) != 0) {
         v = func_00139d78(D_0035f2b8 + 416);

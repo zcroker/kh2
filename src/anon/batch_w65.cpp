@@ -210,7 +210,7 @@ u32 SysDataKH2__isGameClear(u32);
 extern volatile u32 D_0035ecb8;
 s32 Tz__McSys__isGameClearKH2(u8* p);  // 0x002421e8: definition moved into src/anon/unit_00241fd0.cpp
 
-void func_00258d40(u32, u32);
+void set_short_pair(u32, u32);
 void func_00258d58(u32, u32, u32);
 void func_00258d78(u32 a, u32 b, u32 c, u32 d);  // 0x00258d78: definition moved into src/anon/unit_002588e8.cpp
 
@@ -219,7 +219,7 @@ void func_00138c10(void*, s32);
 
 void func_00290488(VObj** p);  // 00290488: moved to src/anon/unit_0028f1e0.cpp
 
-s32 func_00253b00(void);  // get_global_ptr_1dae6c0
+s32 get_global_ptr_1dae6c0(void);  // get_global_ptr_1dae6c0
 s32 func_00253b18(void);
 void func_00292a58(void);
 extern s32 D_0035f4c8;

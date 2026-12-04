@@ -49,10 +49,10 @@ W2045_M44* func_00106ad0(s32) asm("func_00106ad0");
 void kn__Camera__getPosition(W2045_Arg1*, W2045_V4*) asm("kn__Camera__getPosition");
 void kn__Camera__getReference(W2045_Arg1*, W2045_V4*) asm("kn__Camera__getReference");
 void func_00143f78(void*, W2045_V4*) asm("func_00143f78");
-void func_00146680(void*, W2045_M44*) asm("func_00146680");
+void copy_quad4_if_diff(void*, W2045_M44*) asm("copy_quad4_if_diff");
 void func_001b81e8(void) asm("func_001b81e8");
-void func_001b8218(void) asm("func_001b8218");
-s32 func_001dc738(W2045_Obj*) asm("func_001dc738");
+void zero_global_byte_f(void) asm("zero_global_byte_f");
+s32 state_gate_flags(W2045_Obj*) asm("state_gate_flags");
 s32 func_001dc790(W2045_Obj*) asm("func_001dc790");
 s32 func_001dc9d0(W2045_Obj*) asm("func_001dc9d0");
 s32 func_001dc9e0(W2045_Obj*) asm("func_001dc9e0");
@@ -92,7 +92,7 @@ void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2) {
         "vmulax.wxyz ACC, $vf1, $vf8x\n\tvmadday.wxyz ACC, $vf2, $vf8y\n\tvmaddaz.wxyz ACC, $vf3, $vf8z\n\tvmaddw.wxyz $vf8, $vf4, $vf8w\n\t"
         "sqc2 $vf5, 0(%0)\n\tsqc2 $vf6, 16(%0)\n\tsqc2 $vf7, 32(%0)\n\tsqc2 $vf8, 48(%0)"
         : : "r"(&r), "r"(&m), "r"(&a1->m) : "memory");
-    func_00146680(D_00352b00, &r);
+    copy_quad4_if_diff(D_00352b00, &r);
     if (a2) func_00143f78(D_00352b00, &v0);
     pppSetFrameTime(D_00349e10);
     func_001b81e8();
@@ -111,11 +111,11 @@ void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2) {
                     o->flags |= 0x10000;
                 }
             }
-            if (func_001dc9e0(o) && !func_001dc738(o)) ryj__EFFECT__fade(o);
+            if (func_001dc9e0(o) && !state_gate_flags(o)) ryj__EFFECT__fade(o);
         }
     }
     func_001e65c8();
-    func_001b8218();
+    zero_global_byte_f();
 }
 }  // namespace n001dd320
 

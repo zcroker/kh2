@@ -186,7 +186,7 @@ u8 func_0018a250(Shape18a*, Shape18a*);
 u8 func_0018a318(Shape18a*, Shape18a*);
 u8 func_0018a420(Shape18a*, Shape18a*);
 u8 func_0018a4d8(Shape18a*, Shape18a*);
-s32 func_0018a550(Shape18a* a, Shape18a* b);  // 0x0018a550: definition moved into src/anon/unit_00189d38.cpp
+s32 state_dispatch_0_1_3(Shape18a* a, Shape18a* b);  // 0x0018a550: definition moved into src/anon/unit_00189d38.cpp
 
 // ---- 0019afd8
 struct Unit19b { u8 pad[72]; u16 f0 : 3; u16 big : 1; u16 rest : 12; bool isBig() { return big; } };
@@ -257,7 +257,7 @@ struct Ent1d4 { u8 id; u8 pad[63]; };
 struct Mgr1d4 { u32 f0; s32 count; Ent1d4 ent[1]; };
 extern Mgr1d4* D_01d5ba28;
 s32 YS__CACHE_BUFF__IsFlushing(void);
-s32 func_001d4808(Ent1d4*);  // is_halfword42_zero
+s32 is_halfword42_zero(Ent1d4*);  // is_halfword42_zero
 s32 YS__LIMIT_TABLE__is_enable(Ent1d4*);
 s32 func_001d3de0(Ent1d4*);
 void func_00170320(s32);
@@ -270,8 +270,8 @@ extern u8 D_0035de55;
 extern u8 D_0035de0c;
 void dk__EventCamera__end(u8);
 s32 sa__EVENT__isWide(void);
-u32 func_0014abb8(void);  // get_data_359840
-u32 func_0014abc8(void);  // get_data_359950
+u32 get_data_359840(void);  // get_data_359840
+u32 get_data_359950(void);  // get_data_359950
 void func_0014aa80(u32, s32, s32);
 s32 kn__getCameraMulti(void);
 void dk__Camera__createSingleCameraTask(void);
@@ -400,7 +400,7 @@ Vq Ti__MGOarashiPlayer__get_attack_dir(Obj2d4* o);  // 0x002d4f60: definition mo
 struct Range2da { u8 pad[12]; f32 near; f32 far; };
 struct Obj2da { u8 pad[1344]; Vq pos; u8 pad1360[3056 - 1360]; u32 tgt; u8 pad3060[17]; u8 multi; u8 pad3078[154]; Vq pts[8]; };
 extern u32 D_00361f60;
-s32 func_002da110(Obj2da*);  // is_field340_eq14
+s32 is_field340_eq14(Obj2da*);  // is_field340_eq14
 s32 func_001c0cd8(u32);
 Range2da* func_002d73f0(u32);
 s32 func_002da3d8(Obj2da* o, const Vq* p);  // 0x002da3d8: definition moved into src/anon/unit_002da040.cpp

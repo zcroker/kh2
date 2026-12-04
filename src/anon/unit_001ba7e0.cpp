@@ -11,7 +11,7 @@ extern "C" {
 void func_001ddd10(u8*);
 void func_00320400(u8*);
 void YS__MISSION2D__init(u8*, s32);
-void func_001d1fa8(u8*);
+void obj_ctor_3525c8(u8*);
 void func_001d4d28(u8*);
 void sprintf(u8*, const char*, u32, u32);
 void func_00170518(u8*, s32, s32);
@@ -143,7 +143,7 @@ extern "C" u32 func_001ba7e0(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a
     ObjBase_ctor((ObjBase*)p);
     *(u32*)self->objD = (u32)D_00352858;
     p = self->objE;
-    func_001d1fa8(p);
+    obj_ctor_3525c8(p);
     self->f2c8 = 0;
     self->f2cc = -1;
     self->f2d0 = 0;
@@ -202,7 +202,7 @@ extern "C" u32 ctarget_001baa58(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u3
     ObjBase_ctor((ObjBase*)p);
     *(u32*)self->objD = (u32)D_00352858;
     p = self->objE;
-    func_001d1fa8(p);
+    obj_ctor_3525c8(p);
     self->f2c8 = 0;
     self->f2cc = -1;
     self->f2d0 = 0;
@@ -290,7 +290,7 @@ s32 YS__UNITSCRIPT__Start(s32);
 void eff_1dddd0_1971(void*, s32) asm("_Z14ryj__PAX__initjjjj");
 u1baa58_start::Unit838* YS__SELECTOR__SetPauseMode(u8);
 s32 tail4_192048_1971(u16) asm("_Z16u_tail4_00192048jjjj");
-s32 func_001bbb50(void);
+s32 type_is_2_or_25(void);
 void YS__RECOV__Exec(s32);
 u64 iscol_1971(void) asm("_ZNK2YS13MISSION_TABLE12is_colosseumEv");
 s32 mission_flag_test(u8);
@@ -313,7 +313,7 @@ void YS__MISSION__activate(u1baa58_start::Obj838* o)
     if (o->data->x8) {
         Unit838* u = YS__SELECTOR__SetPauseMode(o->data->x8);
         if (o->data->xa) u->x18 = tail4_192048_1971(o->data->xa);
-        if (func_001bbb50() || u->x0 == 0x23) YS__RECOV__Exec(9);
+        if (type_is_2_or_25() || u->x0 == 0x23) YS__RECOV__Exec(9);
         if (iscol_1971()) {
             s32 max = D_0032bae0.x6 != 0xc4 ? 10 : 50;
             u8 lv = D_0032bae0.lv;
@@ -341,7 +341,7 @@ void dk__Timer__end();
 void YS__UNITSCRIPT__Stop(u32 a0);
 u32 ryj__PAX__ensure(...);
 u32 func_00170950(...);
-u32 func_001bbb50_v(...) asm("func_001bbb50");
+u32 func_001bbb50_v(...) asm("type_is_2_or_25");
 
 void YS_MISSION_end(u32 a0) asm("_ZN2YS7MISSION3endEv");
 void YS_MISSION_end(u32 a0) {

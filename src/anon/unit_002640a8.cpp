@@ -27,14 +27,14 @@ namespace n002640a8 {
 struct E24 { s16 id; s16 k; u8 pad4[10]; u16 f14; u16 n; u16 pad18; u32 off; };
 struct H16 { u8 pad0[6]; s16 count; u8 pad8[8]; E24 e[1]; };
 struct Sub8 { s16 a; u16 b; u32 off; };
-H16* func_00263ea8(void) asm("func_00263ea8");
+H16* get_global_36f1d0(void) asm("get_global_36f1d0");
 u32 func_001a6d08(s32) asm("func_001a6d08");
 void Tz__IShopInfo__AddItemData(u32, u8*, u32, u32) asm("Tz__IShopInfo__AddItemData");
 /*TARGET 002640a8*/
 void func_002640a8(s32 a0, u16 a1, u32 a2) asm("func_002640a8");
 void func_002640a8(s32 a0, u16 a1, u32 a2) {
     s32 i;
-    H16* h = func_00263ea8();
+    H16* h = get_global_36f1d0();
     E24* e;
     for (i = 0, e = h->e; i < h->count; i++, e++) {
         if (e->id == a0) continue;
@@ -149,14 +149,14 @@ void Tz__IShopInfo__SetDataPtr(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00264328 (was src/anon/batch_w42.cpp)
 namespace n00264328 {
 // 00264328: index of `id` in the 128-entry table, or -1
-u8* func_00263ea8(void) asm("func_00263ea8");
+u8* get_global_36f1d0(void) asm("get_global_36f1d0");
 /*TARGET 00264328*/
 // get_global_36f1d0
 s32 func_00264328(u32 id) asm("func_00264328");
 // get_global_36f1d0
 s32 func_00264328(u32 id)
 {
-    u8* h = func_00263ea8();  // get_global_36f1d0
+    u8* h = get_global_36f1d0();  // get_global_36f1d0
     u16* t = (u16*)(h + *(u32*)(h + 12));
     s32 r = -1;
     for (s32 i = 0; i < 128; i++) {
@@ -443,7 +443,7 @@ void func_00287da0(void) asm("func_00287da0");
 void Tz__SelHist__FadeOut(s32 a) asm("Tz__SelHist__FadeOut");
 // record884_refresh_by_index
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 /*TARGET 002648b8*/
 // global_zero_4dwords
 
@@ -512,7 +512,7 @@ void Tz__CmStat__CtrlTop(void) {
             break;
         }
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n002648b8
 

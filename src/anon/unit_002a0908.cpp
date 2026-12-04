@@ -178,7 +178,7 @@ void Tz__JmDic__SetupDiagramCharaInfo(Win2a0* w, s32 m) asm("Tz__JmDic__SetupDia
 void func_00138cb8(u8* p, s32* x, s32* y) asm("func_00138cb8");
 s16 func_0023aa18_0cb8(u8* p) asm("func_0023aa18");
 s16 func_0023aa38_0cb8(u8* p) asm("func_0023aa38");
-s32 func_00276398(void) asm("func_00276398");
+s32 state_is_150(void) asm("state_is_150");
 // state_is_150
 void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32 a) asm("func_00287c90");
@@ -199,7 +199,7 @@ void func_00287c00(s32 m) asm("func_00287c00");
 void func_00287cc0(s32 s) asm("func_00287cc0");
 s32 func_00242848(s32 a) asm("func_00242848");
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 /*TARGET 002a0cb8*/
 // global_zero_4dwords
 
@@ -253,12 +253,12 @@ void Tz__JmDiagram__CtrlSel(void) {
         D_0035f5d4_0cb8.p->h = func_0023aa38_0cb8(D_0035f5d8_0cb8.p + 24);
     }
     if (pad->rep & 0x1fc) {
-        if (!func_00276398()) {  // state_is_150
+        if (!state_is_150()) {  // state_is_150
             Tz__Jiminy__SetParentSeqNum(0, 2);
             Tz__Jiminy__SetLoopMainFrame();
         }
     }
-    if (st == 0 && func_00276398()) {  // state_is_150
+    if (st == 0 && state_is_150()) {  // state_is_150
         func_00287c90(1);
     } else {
         if (!func_00139d78_0cb8(D_0035f5d8_0cb8.p + 816)) Tz__JmDiagram__CreateCursor();
@@ -291,7 +291,7 @@ void Tz__JmDiagram__CtrlSel(void) {
             func_00287cc0(2);
         }
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n002a0cb8
 #undef QCOPY

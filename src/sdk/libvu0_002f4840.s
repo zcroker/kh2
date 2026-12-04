@@ -29,18 +29,18 @@ func_002f4840:
 
 	.section .text.func_002f4870,"ax",@progbits
 	.align 2
-	.globl func_002f4870
-	.type func_002f4870, @function
-	.ent func_002f4870
-func_002f4870:
+	.globl vec3_scale_by_f12
+	.type vec3_scale_by_f12, @function
+	.ent vec3_scale_by_f12
+vec3_scale_by_f12:
 	lqc2	$vf4,0($5)
 	mfc1	$8,$f12
 	qmtc2	$8,$vf5
 	vmulx.xyz	$vf4,$vf4,$vf5x
 	jr	$31
 	sqc2	$vf4,0($4)
-	.end func_002f4870
-	.size func_002f4870, 24
+	.end vec3_scale_by_f12
+	.size vec3_scale_by_f12, 24
 
 	.section .text.func_002f4888,"ax",@progbits
 	.align 2

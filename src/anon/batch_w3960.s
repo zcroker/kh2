@@ -4,7 +4,7 @@
 #   kn__ModelSKL__drawNormal: model part draw (per-part GS state, textures, optional matrix/scissor packets).
 #     Closest C: ~/re/kh2/tmp.w3960/best_00121cc8_nsa.cpp (_nsa, = best/00121cc8_w3870_nsa.cpp,
 #     opcode ratio 0.921, 1282 vs 1308 insns): frame 368 vs 384 (original caller-saves a value with sq/lq
-#     at 288(sp) around the func_00133bb8 call), part-loop latch/return block placement, TBW/PSM and-form.
+#     at 288(sp) around the forward_sub24_to_133848 call), part-loop latch/return block placement, TBW/PSM and-form.
 #     Literal-pool floats D_0036a9a8 (100000000.0f), D_0036a9ac (2048.0f),
 #     D_0036a9b0 (4096.0f); other luis are GS register constants.
 	.set noreorder
@@ -156,7 +156,7 @@ kn__ModelSKL__drawNormal:
 	lw	$14,224($29)
 	bnez	$14,.L00122fd8
 	move	$16,$2
-	jal	func_0010aba8
+	jal	get_global_34ed4
 	nop
 	li	$15,10
 	bne	$2,$15,.L00122fdc
@@ -197,7 +197,7 @@ kn__ModelSKL__drawNormal:
 	lw	$4,220($29)
 	lw	$4,224($29)
 .L00121f60:
-	jal	func_00132018
+	jal	entry_ptr_from_header
 	move	$23,$0
 	lw	$15,200($29)
 	move	$8,$2
@@ -260,7 +260,7 @@ kn__ModelSKL__drawNormal:
 	lw	$15,240($29)
 	lw	$16,24($14)
 	addu	$16,$16,$15
-	jal	func_00132c98
+	jal	entry144_sub_ptr
 	addu	$16,$14,$16
 	move	$18,$2
 	jal	func_00132cd0
@@ -337,7 +337,7 @@ kn__ModelSKL__drawNormal:
 	li	$13,-1
 	sw	$14,256($29)
 	sw	$13,272($29)
-	jal	func_0010aba8
+	jal	get_global_34ed4
 	lw	$16,4($15)
 	lbu	$6,7($20)
 	move	$4,$2
@@ -448,7 +448,7 @@ kn__ModelSKL__drawNormal:
 .L001222f0:
 	move	$5,$0
 	lui	$6,0x1100
-	jal	func_00133bb8
+	jal	forward_sub24_to_133848
 	lui	$7,0x1300
 	lw	$15,0($20)
 	li	$13,4
@@ -527,7 +527,7 @@ kn__ModelSKL__drawNormal:
 	dsll32	$15,$15,0x0
 	or	$16,$14,$15
 .L00122414:
-	jal	func_0010aba8
+	jal	get_global_34ed4
 	nop
 	lw	$14,176($29)
 	move	$4,$2
@@ -597,7 +597,7 @@ kn__ModelSKL__drawNormal:
 	dsrl	$4,$4,0x1a
 	andi	$4,$4,0xf
 	dsll32	$4,$4,0x0
-	jal	func_0010aed8
+	jal	table_entry_word_34edc
 	dsra32	$4,$4,0x0
 	ld	$5,128($16)
 	move	$6,$2
@@ -606,14 +606,14 @@ kn__ModelSKL__drawNormal:
 	andi	$5,$5,0x3ff
 	dsll32	$5,$5,0x0
 	dsra32	$5,$5,0x0
-	jal	func_001333f8
+	jal	int_to_float_pair
 	addiu	$5,$5,1
 	sw	$2,152($29)
 	ld	$4,112($16)
 	dsrl	$4,$4,0x1e
 	andi	$4,$4,0xf
 	dsll32	$4,$4,0x0
-	jal	func_0010aed8
+	jal	table_entry_word_34edc
 	dsra32	$4,$4,0x0
 	ld	$5,128($16)
 	move	$6,$2
@@ -679,14 +679,14 @@ kn__ModelSKL__drawNormal:
 	dsrl	$4,$4,0x1a
 	andi	$4,$4,0xf
 	dsll32	$4,$4,0x0
-	jal	func_0010aed8
+	jal	table_entry_word_34edc
 	dsra32	$4,$4,0x0
 	ld	$4,112($16)
 	move	$17,$2
 	dsrl	$4,$4,0x1e
 	andi	$4,$4,0xf
 	dsll32	$4,$4,0x0
-	jal	func_0010aed8
+	jal	table_entry_word_34edc
 	dsra32	$4,$4,0x0
 	ld	$13,128($16)
 	andi	$14,$13,0x3
@@ -722,7 +722,7 @@ kn__ModelSKL__drawNormal:
 	lw	$4,220($29)
 	li	$5,4
 	ori	$6,$6,0x101
-	jal	func_00133bb8
+	jal	forward_sub24_to_133848
 	ori	$7,$7,0x400a
 	bltz	$16,.L00122b90
 	lq	$11,288($29)
@@ -879,7 +879,7 @@ kn__ModelSKL__drawNormal:
 	move	$6,$0
 	lw	$4,220($29)
 	move	$7,$0
-	jal	func_00133c60
+	jal	forward_sub24_to_133980
 	move	$8,$0
 	lw	$13,200($29)
 	b	.L0012222c
@@ -935,15 +935,15 @@ kn__ModelSKL__drawNormal:
 	li	$22,1
 	lw	$4,0($16)
 .L001229e8:
-	jal	func_00132c98
+	jal	entry144_sub_ptr
 	addiu	$17,$17,-1
 	lw	$4,220($29)
 	move	$5,$2
 	move	$6,$0
 	move	$7,$0
-	jal	func_00133c60
+	jal	forward_sub24_to_133980
 	move	$8,$0
-	jal	func_00132c98
+	jal	entry144_sub_ptr
 	lw	$4,0($16)
 	addiu	$16,$16,4
 	move	$5,$2
@@ -967,7 +967,7 @@ kn__ModelSKL__drawNormal:
 	move	$7,$0
 	move	$8,$0
 	addu	$5,$5,$15
-	jal	func_00133c60
+	jal	forward_sub24_to_133980
 	addu	$5,$13,$5
 	lw	$16,36($16)
 	b	.L001228cc
@@ -1071,7 +1071,7 @@ kn__ModelSKL__drawNormal:
 	lw	$4,220($29)
 	li	$5,1
 	ori	$6,$6,0x101
-	jal	func_00133bb8
+	jal	forward_sub24_to_133848
 	ori	$7,$7,0x400a
 	bltz	$16,.L00122e00
 	lq	$11,288($29)
@@ -1283,7 +1283,7 @@ kn__ModelSKL__drawNormal:
 	b	.L00122400
 	sltiu	$15,$15,32
 .L00122eb0:
-	jal	func_0010aba8
+	jal	get_global_34ed4
 	nop
 	lw	$13,176($29)
 	move	$4,$2
@@ -1291,7 +1291,7 @@ kn__ModelSKL__drawNormal:
 	lw	$15,4($13)
 	jal	func_00109f58
 	lw	$5,4($15)
-	jal	func_0010aba8
+	jal	get_global_34ed4
 	move	$16,$2
 	lw	$14,176($29)
 	move	$4,$2
@@ -1372,7 +1372,7 @@ kn__ModelSKL__drawNormal:
 	lui	$7,0x6c04
 	li	$5,4
 	ori	$6,$6,0x101
-	jal	func_00133bb8
+	jal	forward_sub24_to_133848
 	ori	$7,$7,0x400a
 	lw	$14,208($29)
 	beql	$2,$14,.L0012302c
@@ -1413,7 +1413,7 @@ kn__ModelSKL__drawNormal:
 	lui	$7,0x6c04
 	li	$5,4
 	ori	$6,$6,0x101
-	jal	func_00133bb8
+	jal	forward_sub24_to_133848
 	ori	$7,$7,0x400a
 	lui	$15,%hi(D_0036a9ac)
 	addiu	$15,$15,%lo(D_0036a9ac)

@@ -303,7 +303,7 @@ void Tz__Select__SetSelectTop(s32, s32) asm("Tz__Select__SetSelectTop");
 void jm_hide(s32) asm("_ZN2Tz6Jiminy13SetHideCursorEb");
 void sel_dis(s32, s32) asm("_ZN2Tz6Select16SetDisableButtonEj");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
-void func_0028b248(s32, s32) asm("func_0028b248");
+void set_field28_half(s32, s32) asm("set_field28_half");
 extern s32 D_0035f200 asm("D_0035f200");
 extern s32* D_0035f600 asm("D_0035f600");
 static inline s32 GetImg77(s32 i, void* self) { return yi_img(self, i); }
@@ -344,7 +344,7 @@ void Tz__JmMiniGame__Setup(void) {
     sel_dis(D_0035f200, 16);
     if (pg >= 2) {
         Tz__Select__SetPageMode(D_0035f200, 1);
-        func_0028b248(D_0035f200, 10);
+        set_field28_half(D_0035f200, 10);
     }
     Tz__JmMiniGame__AdjustPos();
     Tz__JmMiniGame__UpdateNewMark();
@@ -374,7 +374,7 @@ void Tz__Jiminy__SetParentSeqNum(s32 a, s32 b) asm("Tz__Jiminy__SetParentSeqNum"
 void Tz__Jiminy__LoadData(s32 a) asm("Tz__Jiminy__LoadData");
 void func_002925c0(void) asm("func_002925c0");
 void Tz__JmCollection__Setup(void) asm("Tz__JmCollection__Setup");
-s32 func_00276398(void) asm("func_00276398");
+s32 state_is_150(void) asm("state_is_150");
 void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32 a) asm("func_00287c90");
 s32 func_00242848(s32 a) asm("func_00242848");
@@ -386,7 +386,7 @@ void func_00287c00(s32 m) asm("func_00287c00");
 void func_00287cc0(s32 s) asm("func_00287cc0");
 void func_00287da0(void) asm("func_00287da0");
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 extern void *D_0035f200 asm("D_0035f200");
 s32 func_0028acc8(void *s) asm("func_0028acc8");
 int func_0028af18(void *s, u32 a) asm("func_0028af18");
@@ -449,13 +449,13 @@ void Tz__JmMiniGame__Control(void)
   }
   if ((cur != (-1)) || func_00289310(D_0035f200))
   {
-    if (!func_00276398())
+    if (!state_is_150())
     {
       Tz__Jiminy__SetParentSeqNum(0, 2);
       Tz__Jiminy__SetLoopMainFrame();
     }
   }
-  if ((st == 0) && func_00276398())
+  if ((st == 0) && state_is_150())
   {
     func_00287c90(1);
   }
@@ -489,7 +489,7 @@ void Tz__JmMiniGame__Control(void)
   }
   if (func_00288040())
   {
-    func_00288018();
+    global_zero_4dwords();
   }
 }
 }  // namespace n002a7a60

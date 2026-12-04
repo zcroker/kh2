@@ -37,7 +37,7 @@ void SOUND__sebTransfer(s32, s32, s32);
    The two empty asm statements keep the code shape: the first hides the
    stack constant 2 from cse (it is reloaded with li for both calls), the
    second keeps the table base live so the last call gets base + 160. */
-void func_001aae28(void*, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void obj_init_from_6args(void*, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void image_ctor_001ab890(void*) asm("_ZN2YI5IMAGEC1Ev");
 void func_002361d0(void*);
 extern u8 D_01c6cc60[];

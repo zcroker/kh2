@@ -11,9 +11,9 @@ struct S1592 { u8 p0[4]; s16 n; u8 p6[8]; s16 e; u8 p10[6]; s16 m; u8 p18[0x10];
 void Tz__Select__Set(S1592* s, u32 x, s32 i, u16* p, u16* q);  // 0x00288ce0: definition moved into src/anon/unit_00288b00.cpp
 
 void* func_00167f18(s32);
-void func_00323af8(B1592*, void*);
+void obj_copy_48_bytes(B1592*, void*);
 s32 func_00288040(void);
-u64* func_00288008(void);
+u64* get_global_36f7d4(void);
 
 s32 Tz__Select__PressAnyKey(u32 m);  // 0x0028b258: definition moved into src/anon/unit_00288b00.cpp
 
@@ -26,8 +26,8 @@ s32 func_002a9f50(u16);
 
 s32 Tz__JmDiagram__GetNewInfo(void);  // 0x002a1b18: definition moved into src/anon/unit_002a0908.cpp
 
-s32 func_002538f8(void*);
-s32 func_00253928(void*);
+s32 entry16_get_flag_bit(void*);
+s32 entry16_get_bit1(void*);
 s32 func_00253918(void);
 s32 Tz__CMData__BackRead(void*, s32);
 void func_00102448(void*, s32);

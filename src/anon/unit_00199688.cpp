@@ -476,7 +476,7 @@ s32 func_0019a1a0(W1809O19a1* o, s32 a1) {
 namespace n0019a288 {
 struct N { u8 pad[96]; N* next; };
 struct O { u32 id; u32 x; u32 y; N* head; };
-s32 func_002cebb0(O*) asm("func_002cebb0");
+s32 get_global_361f60(O*) asm("get_global_361f60");
 s32 func_002ceb08(void) asm("func_002ceb08");
 s32 Ti__MiniGame__is_enable_unit(u32) asm("Ti__MiniGame__is_enable_unit");
 void func_002cec50(N*) asm("func_002cec50");
@@ -486,7 +486,7 @@ static inline void Each(O* o, N* p) {
 }
 void func_0019a288(O* o) asm("func_0019a288");
 void func_0019a288(O* o) {
-    if (!func_002cebb0(o)) return;
+    if (!get_global_361f60(o)) return;
     if (func_002ceb08() == 4) return;
     N* p = 0;
     if (!Ti__MiniGame__is_enable_unit(o->id)) return;

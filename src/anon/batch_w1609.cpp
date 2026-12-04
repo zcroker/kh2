@@ -105,7 +105,7 @@ void func_0028b1e8(s32, s32);
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32);
 void func_00288f48(s32, s32, s32, s32, s32);
 u8* func_00281f20(s32);
-s32 func_0027ed48(u16);
+s32 copy_static_data(u16);
 void Tz__SimpleStat__Create(s32, s32, s32);
 void Tz__CmItem__SetupItemUseParty(void);  // 0x00261000: definition moved into src/anon/unit_0025f6b8.cpp
 }

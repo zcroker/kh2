@@ -35,7 +35,7 @@ void func_00190878(W2043a_Hdl*, u32, s32);
 void kn__VecSet__set(void*, W2043a_Vq*, W2043a_Vq*);
 s32 func_001917c0(void);
 f32 func_00114370(void*);
-s32 func_0010f8d0(W2043a_Obj*);
+s32 is_field912_set(W2043a_Obj*);
 void kn__Friend__searchEnemy(W2043a_Obj*);
 s32 func_0010d188(W2043a_Obj*);
 extern u32 D_00341708;

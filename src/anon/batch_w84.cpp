@@ -71,7 +71,7 @@ struct Dt {
 // Destructor: release the 24 slot objects, then the member array and base.
 extern void* D_003476f0[];
 void func_001dc920(void*);
-void func_00117910(void*, s32);  // entry64_clear_fields
+void entry64_clear_fields(void*, s32);  // entry64_clear_fields
 void func_0018f028(void*);
 void kn__FriendPersonality__dtor_base(void*);
 void func_00117d18(u8* p);  // 0x00117d18: definition moved into src/anon/unit_001178b8.cpp
@@ -165,7 +165,7 @@ s32 func_001dc9d0(void*);
 // 00180e28: moved to src/anon/unit_00180408.cpp
 
 u8* YS__OBJ__Each(u8*);
-s32 func_0019bb18(u8*);  // obj_is_blocked
+s32 obj_is_blocked(u8*);  // obj_is_blocked
 s32 dk__Aabbox__intersectInBox(u8*, u8*);
 s32 Ti__MiniGame__check_obj_collision_ok(u8*, u8*);
 void YS__OBJCLSN__check(u32, u32, u32);
@@ -189,7 +189,7 @@ void func_001980d0x(void*, u32, s32, void*, f32) asm("YS__STDOBJ__STDOBJ_base");
 extern u8 D_01d49520[];
 extern void* D_00351408[];
 u32 ryj__PAX__start(void*, u32, s32, s32, s32, s32);  // scan_list_by_half
-void func_001dcc00(u32, u32);  // to_1e34e0_field28
+void to_1e34e0_field28(u32, u32);  // to_1e34e0_field28
 void* func_001050d8(u32);
 void YS__MASSEFFECT__MANAGER__MANAGER(void*, u32, u32, u32, u32);
 // 001c2490: moved to src/anon/unit_001c0638.cpp
@@ -242,7 +242,7 @@ void Tz__SimpleStat__Init(void);  // 0x0027dc40: definition moved into src/anon/
 
 u32 __gthread_get_ee_key_value(void);  // get_367918
 s32* __gthread_get_ee_key_use(void);  // get_data_369928
-s32 func_003060f0(void);  // ee_intr_disabled
+s32 ee_intr_disabled(void);  // ee_intr_disabled
 s32 func_00305510(void);
 void free(void*);
 extern s32 D_01e4c7a0;
@@ -275,7 +275,7 @@ struct Sel {
     u8** arr;
 };
 s32 func_0028acc8(Sel*);
-u8* func_0028ac98(Sel*, s32);  // lookup_by_index_align
+u8* lookup_by_index_align(Sel*, s32);  // lookup_by_index_align
 void func_00138c10(void*, s32);
 void sel_start(Sel* s) asm("_ZN2Tz6Select5StartEz");
 void sel_start(Sel* s);  // 0x0028aa40: definition moved into src/anon/unit_00288b00.cpp

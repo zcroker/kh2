@@ -86,11 +86,11 @@ void func_00319d30(u8*) asm("func_00319d30");
 // 0x002ed350: definition moved into src/anon/unit_002ecdb0.cpp
 
 
-void func_00319870(u8* p) asm("func_00319870");
+void init_18x4_entries(u8* p) asm("init_18x4_entries");
 // 0x002ed350: definition moved into src/anon/unit_002ecdb0.cpp
 
 
-void func_00319870(u8* p) {  // init_18x4_entries
+void init_18x4_entries(u8* p) {  // init_18x4_entries
     s32 i;
     u8* q;
     u8* s;
@@ -223,8 +223,8 @@ struct St84 {
     s32 f316, f320; Pr84 h[10]; Pr84 k[10]; s16 f484, f486;
 };
 /*TARGET 00319a60*/
-void func_00319a60(St84* s) asm("func_00319a60");
-void func_00319a60(St84* s)
+void clear_fixed_blocks(St84* s) asm("clear_fixed_blocks");
+void clear_fixed_blocks(St84* s)
 {
     s32 i;
     for (i = 0; i < 16; i++) s->a[i] = 0;
@@ -247,7 +247,7 @@ void func_00319a60(St84* s)
 
 // 00319bd0 (was src/anon/batch_w92.cpp)
 namespace n00319bd0 {
-void func_00319bd0(void*) asm("func_00319bd0");
+void clear_18x64_entries(void*) asm("clear_18x64_entries");
 struct C319 { u16 a, b, c; };
 struct G319 { C319 c[64]; };
 struct R319 { u32 w[8]; };
@@ -270,9 +270,9 @@ struct S319 {
 };
 /*TARGET 00319bd0*/
 // constructs the per-map table block (all slots cleared)
-void func_00319bd0(void* sp) asm("func_00319bd0");
+void clear_18x64_entries(void* sp) asm("clear_18x64_entries");
 // constructs the per-map table block (all slots cleared)
-void func_00319bd0(void* sp) {  // clear_18x64_entries
+void clear_18x64_entries(void* sp) {  // clear_18x64_entries
     S319* s = (S319*)sp;
     G319* g = s->grid;
     for (s32 n = 18; n != -1; n--) {
@@ -320,14 +320,14 @@ namespace n00319d20 {
 
 // 002eefa8: moved to src/anon/unit_002ee8a8.cpp
 
-void func_00319d20(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00319d20jjjj");
+void zero_two_words(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14zero_two_wordsjjjj");
 // 002e9fa8: moved to src/anon/unit_002e9a00.cpp
 
 // 002eeee8: moved to src/anon/unit_002ee8a8.cpp
 
 // 002eefa8: moved to src/anon/unit_002ee8a8.cpp
 
-void func_00319d20(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_two_words
+void zero_two_words(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_two_words
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     ((DkWordPair*)r4)->field_0 = 0u;
     ((DkWordPair*)r4)->field_4 = 0u;
@@ -353,10 +353,10 @@ namespace n00319d58 {
 /*TARGET 00319d58*/
 // 0x002f1ac8: definition moved into src/anon/unit_002f1a68.cpp
 
-void func_00319d58(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00319d58jjjj");
+void store_zero_byte(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15store_zero_bytejjjj");
 // 0x002f1ac8: definition moved into src/anon/unit_002f1a68.cpp
 
-void func_00319d58(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_zero_byte
+void store_zero_byte(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_zero_byte
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     *(u8*)((u32)r4 + (s32)(0)) = (u8)0u;
 }
@@ -380,12 +380,12 @@ void YS__VOICE_IOP__dtor(void*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void func_001c0248(void*) asm("func_001c0248");
-void func_00319fb0(void*) asm("func_00319fb0");
+void big_obj_dtor(void*) asm("big_obj_dtor");
 // big_obj_dtor
 extern u8 D_00345c08 asm("D_00345c08");
 extern u8 D_0034e8b8 asm("D_0034e8b8");
 extern u8 D_0034ee08 asm("D_0034ee08");
-struct G0 { u8* t; ~G0() { func_00319fb0(t); } };
+struct G0 { u8* t; ~G0() { big_obj_dtor(t); } };
 struct G1 { u8* t; ~G1() { *(void**)t = &D_0034ee08; YS__OBJ_ATTACK__clear(t + 2568); func_001c0248(t + 2640); } };
 struct G2 { u8* t; ~G2() { *(void**)t = &D_0034e8b8; YS__VOICE_IOP__dtor(t + 2824); } };
 struct B319 {
@@ -415,7 +415,7 @@ extern u8 D_0034ee08[] asm("D_0034ee08");
 void YS__VOICE_IOP__dtor(void*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 void func_001c0248(void*) asm("func_001c0248");
-void func_00319fb0(void*) asm("func_00319fb0");
+void big_obj_dtor(void*) asm("big_obj_dtor");
 void func_00105110(void*) asm("func_00105110");
 /*TARGET 00319df8*/
 // 002e98f0: static initialiser, now made by gcc in src/sugi/flare.cpp
@@ -436,7 +436,7 @@ void func_00319df8(u8* p) {
     *(void**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);
     func_001c0248(p + 2640);
-    func_00319fb0(p);
+    big_obj_dtor(p);
     func_00105110(p);
 }
 }  // namespace n00319df8
@@ -545,8 +545,8 @@ extern u32 D_00350e48 asm("D_00350e48");
 static inline u32 addr_D_003503e0() { return (u32)&D_003503e0; }
 static inline u32 addr_D_00350e48() { return (u32)&D_00350e48; }
 /*TARGET 00319fb0*/
-void func_00319fb0(u32 self) asm("_Z13func_00319fb0j");
-void func_00319fb0(u32 self) {  // big_obj_dtor
+void big_obj_dtor(u32 self) asm("_Z12big_obj_dtorj");
+void big_obj_dtor(u32 self) {  // big_obj_dtor
     u32 s18 = self;
     ((YsVoiceOwner*)s18)->vt = addr_D_003503e0();
 
@@ -628,13 +628,13 @@ struct W264Blk {
 // reproduce the original's non-strict-aliasing ordering.
 
 // Member-wise copy (skips the word at 0); the 16-byte rows copy as alias-set-0 block moves.
-W264Blk* func_0031a068(W264Blk* d, W264Blk* s) asm("func_0031a068");
+W264Blk* memcpy_unaligned(W264Blk* d, W264Blk* s) asm("memcpy_unaligned");
 // Colour/offset animation steps: four channel values from one curve, then per-channel deltas
 // added onto the target (or a scratch sink). The memory barriers and pre-loaded next arguments
 // reproduce the original's non-strict-aliasing ordering.
 
 // Member-wise copy (skips the word at 0); the 16-byte rows copy as alias-set-0 block moves.
-W264Blk* func_0031a068(W264Blk* d, W264Blk* s)
+W264Blk* memcpy_unaligned(W264Blk* d, W264Blk* s)
 {
     d->a = s->a;
     d->b = s->b;

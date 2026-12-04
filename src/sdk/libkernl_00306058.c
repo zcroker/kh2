@@ -27,7 +27,7 @@ void func_003060d8(unsigned int a, unsigned int b)
 }
 
 /* ---- 0x3060f0 */
-int func_003060f0(void)
+int ee_intr_disabled(void)
 {
     int r;
     asm volatile(".set noreorder\n\tmfc0 %0, $12\n\t.set reorder" : "=r"(r));

@@ -26,7 +26,7 @@ u32 YS__SIGNAL_HOOK__Search(u32, u32, u32, u32);
 u32 YS__UNIT_GROUP__Search(u32, u32, u32, u32);
 u32 YS__ITEM__WhereGet(u32, u32, u32, u32);
 u32 func_001a3570(u32, u32, u32, u32);
-u32 func_001a8b28(u32, u32, u32, u32);  // get_data_1c7cc10
+u32 get_data_1c7cc10(u32, u32, u32, u32);  // get_data_1c7cc10
 u32 func_001a9018(u32, u32, u32, u32);
 u32 YS__LIBRETTO__init(u32, u32, u32, u32);  // to_2fd248_block8
 u32 func_001bd570(u32, u32, u32, u32);
@@ -74,7 +74,7 @@ u32 func_0014cbc0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014cbc0: definition mo
 
 u32 func_00170950(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00170950: definition moved into src/anon/unit_0016e8f8.cpp
 
-u32 func_00170d18(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00170d18: definition moved into src/anon/unit_0016e8f8.cpp
+u32 obj_get_payload(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00170d18: definition moved into src/anon/unit_0016e8f8.cpp
 
 u32 YS__CACHE_BUFF__GetPriority(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00170db0: definition moved into src/anon/unit_0016e8f8.cpp
 
@@ -128,7 +128,7 @@ u32 func_00263660(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00263660: definition mo
 
 u32 func_0026ed20(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0026ed20: definition moved into src/anon/unit_0026c450.cpp
 
-u32 func_00276398(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00276398: definition moved into src/anon/unit_002748a0.cpp
+u32 state_is_150(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00276398: definition moved into src/anon/unit_002748a0.cpp
 
 u32 worldmap__Player___OVR_post_exec(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c60f8: definition moved into src/anon/unit_002c53c8.cpp
 

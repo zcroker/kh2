@@ -270,7 +270,7 @@ struct DkVtSlots {
     u32 slot_c;
 };
 
-// Two words cleared by func_00319d20.
+// Two words cleared by zero_two_words.
 struct DkWordPair {
     u32 field_0;
     u32 field_4;
@@ -283,7 +283,7 @@ struct DkWord10 {
 };
 U3197D0_CHECK(DkWord10, field_10, 0x10);
 
-// Object destroyed by func_00319fb0: the member at 0x9bc has its own vtable (YS::VOICE base).
+// Object destroyed by big_obj_dtor: the member at 0x9bc has its own vtable (YS::VOICE base).
 struct YsVoiceOwner {
     u32 vt;
     u8 pad_4[0x9bc - 4];

@@ -320,7 +320,7 @@ void Tz__Jiminy__LoadData(s32) asm("Tz__Jiminy__LoadData");
 void Tz__Jiminy__SetParentSeqNum(s32, s32) asm("Tz__Jiminy__SetParentSeqNum");
 s32 func_00276358(void) asm("func_00276358");
 s32 func_00276368(void) asm("func_00276368");
-s32 func_00276398(void) asm("func_00276398");
+s32 state_is_150(void) asm("state_is_150");
 s32 func_00276888(void) asm("func_00276888");
 void Tz__Jiminy__FadeOutHelp(void) asm("Tz__Jiminy__FadeOutHelp");
 s32 func_00287bc0(void) asm("func_00287bc0");
@@ -330,7 +330,7 @@ void func_00287cc0(s32) asm("func_00287cc0");
 s32 func_00287cd0(void) asm("func_00287cd0");
 void func_00287da0(void) asm("func_00287da0");
 void func_00287f90(s32) asm("func_00287f90");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 s32 func_00288040(void) asm("func_00288040");
 void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
 void func_002925c0(void) asm("func_002925c0");
@@ -371,10 +371,10 @@ void Tz__JmTreasure__Control(void) {
             }
         }
     } else {
-        if ((pad->b & 0xc1fc) && func_00276398() == 0) {
+        if ((pad->b & 0xc1fc) && state_is_150() == 0) {
             Tz__Jiminy__SetParentSeqNum(0, 2);
         }
-        if (st == 0 && func_00276398()) {
+        if (st == 0 && state_is_150()) {
             Tz__JmTreasure__CreateCursor();
             func_00287cc0(1);
         }
@@ -400,7 +400,7 @@ void Tz__JmTreasure__Control(void) {
             }
         }
         if (func_00288040()) {
-            func_00288018();
+            global_zero_4dwords();
         }
     }
 }
@@ -441,7 +441,7 @@ struct BigV { u8 pad[0x1080]; s32 v; };
 /* 002a2600 */
 s32 mb_mode(void) asm("_ZN2Tz8MenuBase7GetModeEv");
 void Tz__JmTreasure__GetPieceList(void) asm("Tz__JmTreasure__GetPieceList");
-s32 func_002b3b60(s32) asm("func_002b3b60");
+s32 halfword_table_374cb0(s32) asm("halfword_table_374cb0");
 /*TARGET 002a2600*/
 void Tz__JmTreasure__SetupPieceInfo(void) asm("Tz__JmTreasure__SetupPieceInfo");
 void Tz__JmTreasure__SetupPieceInfo(void) {
@@ -450,7 +450,7 @@ void Tz__JmTreasure__SetupPieceInfo(void) {
     u8* seq = jm_seqtbl();
     Tz__JmTreasure__GetPieceList();
     if (m == 8 && !Tz__SelHist__isExist(0)) Tz__SelHist__Create(0, -1, 0);
-    if (m == 33 && !Tz__SelHist__isExist(1)) Tz__SelHist__Create(1, func_002b3b60(1), 0);
+    if (m == 33 && !Tz__SelHist__isExist(1)) Tz__SelHist__Create(1, halfword_table_374cb0(1), 0);
     s16 h[4];
     for (s32 i = 0; i < 4; i++) h[i] = 2;
     s32 n = D_0035f3d4;
@@ -483,7 +483,7 @@ void Tz__Jiminy__LoadData(s32) asm("Tz__Jiminy__LoadData");
 void Tz__Jiminy__SetParentSeqNum(s32, s32) asm("Tz__Jiminy__SetParentSeqNum");
 s32 func_00276358(void) asm("func_00276358");
 s32 func_00276368(void) asm("func_00276368");
-s32 func_00276398(void) asm("func_00276398");
+s32 state_is_150(void) asm("state_is_150");
 s32 func_00276888(void) asm("func_00276888");
 void Tz__Jiminy__FadeOutHelp(void) asm("Tz__Jiminy__FadeOutHelp");
 s32 func_00287bc0(void) asm("func_00287bc0");
@@ -493,7 +493,7 @@ void func_00287cc0(s32) asm("func_00287cc0");
 s32 func_00287cd0(void) asm("func_00287cd0");
 void func_00287da0(void) asm("func_00287da0");
 void func_00287f90(s32) asm("func_00287f90");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 s32 func_00288040(void) asm("func_00288040");
 void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
 void func_002925c0(void) asm("func_002925c0");
@@ -534,10 +534,10 @@ void Tz__JmTreasure__CtrlPieceInfo(void) {
             }
         }
     } else {
-        if ((pad->b & 0xc1fc) && func_00276398() == 0) {
+        if ((pad->b & 0xc1fc) && state_is_150() == 0) {
             Tz__Jiminy__SetParentSeqNum(0, 2);
         }
-        if (st == 0 && func_00276398()) {
+        if (st == 0 && state_is_150()) {
             Tz__JmTreasure__CreateCursor();
             func_00287cc0(1);
         }
@@ -568,7 +568,7 @@ void Tz__JmTreasure__CtrlPieceInfo(void) {
             }
         }
         if (func_00288040()) {
-            func_00288018();
+            global_zero_4dwords();
         }
     }
 }

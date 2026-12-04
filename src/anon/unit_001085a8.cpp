@@ -15,7 +15,7 @@
 
 // 001085a8 (from src/anon/auto80_199_queue.cpp)
 namespace n001085a8 {
-u32 func_00133bb8(u32, u32, u32, u32) asm("func_00133bb8");
+u32 forward_sub24_to_133848(u32, u32, u32, u32) asm("forward_sub24_to_133848");
 // 00106178: moved to src/naka/libkn/memoryallocator.cpp
 
 // 00106358: moved to src/naka/libkn/memoryallocator.cpp
@@ -23,7 +23,7 @@ u32 func_00133bb8(u32, u32, u32, u32) asm("func_00133bb8");
 u32 kn__PartsColor__setPacket(u32 a0, const u8* a1) asm("kn__PartsColor__setPacket");
 u32 kn__PartsColor__setPacket(u32 a0, const u8* a1) {
     const u8* s0 = a1;
-    u32 v0 = func_00133bb8(a0, 1, 0x01000101, 0x6c010001);  // forward_sub24_to_133848
+    u32 v0 = forward_sub24_to_133848(a0, 1, 0x01000101, 0x6c010001);  // forward_sub24_to_133848
 
     *(u32*)(v0 + 0) = s0[0];
     *(u32*)(v0 + 4) = s0[1];
@@ -113,15 +113,15 @@ struct W1986Src {
 extern u128 D_00340f10 asm("D_00340f10");
 extern u128 D_00340f20 asm("D_00340f20");
 extern u8 D_00340eb0 asm("D_00340eb0");
-u32* func_00133bb8(void*, s32, u32, u32) asm("func_00133bb8");
-s32 func_0010aba8(void) asm("func_0010aba8");
+u32* forward_sub24_to_133848(void*, s32, u32, u32) asm("forward_sub24_to_133848");
+s32 get_global_34ed4(void) asm("get_global_34ed4");
 void kn__VU1Draw__getFogParam(void*) asm("kn__VU1Draw__getFogParam");
 s32 kn__getProjection(s32) asm("kn__getProjection");
 f32 kn__Projection__getNearZ(s32) asm("kn__Projection__getNearZ");
 W1986Pkt* kn__DrawParam__setPacket(W1986Src* p, void* q) asm("kn__DrawParam__setPacket");
 W1986Pkt* kn__DrawParam__setPacket(W1986Src* p, void* q)
 {
-    u32* d = func_00133bb8(q, 12, 0x11000000, 0x13000000);
+    u32* d = forward_sub24_to_133848(q, 12, 0x11000000, 0x13000000);
     d[0] = 0;
     d[1] = 0;
     d[2] = 0x01000404;
@@ -141,7 +141,7 @@ W1986Pkt* kn__DrawParam__setPacket(W1986Src* p, void* q)
     k->tag.PRIM &= ~0x20;
     if ((D_00340eb0 ^ 1) == 0) {
         k->tag.PRIM |= 0x20;
-    } else if (func_0010aba8() == 7 && (p->flags & 2)) {
+    } else if (get_global_34ed4() == 7 && (p->flags & 2)) {
         k->tag.PRIM |= 0x20;
     }
     k->rgba[0] = p->c[0];
@@ -622,7 +622,7 @@ namespace n00109140 {
 void* create_task(void* self, int a, int b, void* fn) asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
 void func_00133de8(void) asm("func_00133de8");
 void draw_reset_bound_texture(void) asm("draw_reset_bound_texture");
-void func_00109340(void) asm("func_00109340");
+void to_109450_zero(void) asm("to_109450_zero");
 void kn__VU1Draw__setFogColor(int, int, int) asm("kn__VU1Draw__setFogColor");
 void kn__VU1Draw__setFogRange(f32, f32) asm("kn__VU1Draw__setFogRange");
 void kn__VU1Draw__setFogLimiter(f32, f32) asm("kn__VU1Draw__setFogLimiter");
@@ -632,7 +632,7 @@ void func_00109140(void) asm("func_00109140");
 void func_00109140(void) {
     func_00133de8();
     draw_reset_bound_texture();  // set_global_3756_return
-    func_00109340();  // to_109450_zero
+    to_109450_zero();  // to_109450_zero
     D_003a8e10 = 0x4000000001300000ULL;
     D_00340eb0 = 1;
     kn__VU1Draw__setFogColor(128, 128, 128);  // store_triple_bytes
@@ -739,8 +739,8 @@ void draw_reset_bound_texture(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_global_3
 // 00109340 (from src/anon/tiny_wrappers_more.cpp)
 namespace n00109340 {
 u32 func_00109450(u32, u32, u32, u32) asm("func_00109450");
-u32 func_00109340(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00109340");
-u32 func_00109340(u32 a0, u32 a1, u32 a2, u32 a3) {  // to_109450_zero
+u32 to_109450_zero(u32 a0, u32 a1, u32 a2, u32 a3) asm("to_109450_zero");
+u32 to_109450_zero(u32 a0, u32 a1, u32 a2, u32 a3) {  // to_109450_zero
     return func_00109450(0x00000000u, 0x00000200u, 0x00000000u, a3);
 }
 }  // namespace n00109340
@@ -767,7 +767,7 @@ void draw_bind_texture(u32 a0, s32 id)
 
 // 001093c8 (from src/anon/auto80_199_queue.cpp)
 namespace n001093c8 {
-u32 func_00133bb8(u32, u32, u32, u32) asm("func_00133bb8");
+u32 forward_sub24_to_133848(u32, u32, u32, u32) asm("forward_sub24_to_133848");
 u32 kn__VU1Draw__setModePacket(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) asm("kn__VU1Draw__setModePacket");
 u32 kn__VU1Draw__setModePacket(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
     u32 s3 = a1;
@@ -777,7 +777,7 @@ u32 kn__VU1Draw__setModePacket(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
 
     u32 n = a2 + 1;
     u32 cmd = (n << 16) | 0x6c004009;
-    u32 v0 = func_00133bb8(a0, n, 0x01000101, cmd);  // forward_sub24_to_133848
+    u32 v0 = forward_sub24_to_133848(a0, n, 0x01000101, cmd);  // forward_sub24_to_133848
 
     *(u32*)(v0 + 0) = s3;
     *(u32*)(v0 + 4) = s0;
@@ -878,14 +878,14 @@ u32 func_00109670(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00109690 (from src/anon/batch_w41.cpp)
 namespace n00109690 {
 typedef unsigned int u128 __attribute__((mode(TI)));
-u64* func_00133ba0(u32, u32, u32) asm("func_00133ba0");
+u64* forward_sub24_to_1337f0(u32, u32, u32) asm("forward_sub24_to_1337f0");
 // 00105fc8: moved to src/common/world.cpp
 
 // GIF tag (NLOOP=1, EOP, NREG=1, REGS=A+D) followed by one A+D pair (TEXFLUSH).
 struct W41GifTag { u64 nloop:15; u64 eop:1; u64 pad:30; u64 pre:1; u64 prim:11; u64 flg:2; u64 nreg:4; u64 r0:4; u64 rr:60; u64 data; u64 addr; };
 void func_00109690(u32 a) asm("func_00109690");
 void func_00109690(u32 a) {
-    W41GifTag* t = (W41GifTag*)func_00133ba0(a, 2, 0x13000000);  // forward_sub24_to_1337f0
+    W41GifTag* t = (W41GifTag*)forward_sub24_to_1337f0(a, 2, 0x13000000);  // forward_sub24_to_1337f0
     *(u128*)t = 0;
     t->nloop = 1;
     t->eop = 1;
@@ -899,14 +899,14 @@ void func_00109690(u32 a) {
 // 00109708 (was whole asm in src/anon/batch_w3877.s)
 namespace n00109708 {
 typedef unsigned int u128 __attribute__((mode(TI)));
-u64* func_00133ba0(u32, u32, u32) asm("func_00133ba0");
+u64* forward_sub24_to_1337f0(u32, u32, u32) asm("forward_sub24_to_1337f0");
 
 // GIF tag (NLOOP=1, EOP, NREG=1, REGS=A+D) followed by one A+D pair (TEX2_1). The 64-bit register value
 // is a literal: gcc keeps it in the constant pool (.rodata 0x36a288), it was never a global.
 struct GifTagAD { u64 nloop:15; u64 eop:1; u64 pad:30; u64 pre:1; u64 prim:11; u64 flg:2; u64 nreg:4; u64 r0:4; u64 rr:60; u64 data; u64 addr; };
 void func_00109708(u32 a) asm("func_00109708");
 void func_00109708(u32 a) {
-    GifTagAD* t = (GifTagAD*)func_00133ba0(a, 2, 0x13000000);
+    GifTagAD* t = (GifTagAD*)forward_sub24_to_1337f0(a, 2, 0x13000000);
     *(u128*)t = 0;
     t->nloop = 1;
     t->eop = 1;

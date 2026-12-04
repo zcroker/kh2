@@ -46,7 +46,7 @@ PW* ppp_spr_buffer_flip(void);
 void func_00205798(u8*, PO*, void*, PEnt*, PS*, P96*, M64*);
 void ppp_assert_fail(char*, char*, s32);
 void func_0021cdd0(PT*, PW*);
-void func_001e7538(void);
+void hw_regs_setup(void);
 void func_0020e0a0(void);
 
 /* Built with -fno-strict-aliasing (_nsa file). The unused bp = &base keeps base in its stack home
@@ -161,7 +161,7 @@ void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
         r->x0 = 10;
     }
     func_0020ebd8(480);
-    func_001e7538();
+    hw_regs_setup();
     if (ent->xcd == 1) func_0020e0a0();
     if (order) pppFree(D_01d9e6e4, order);
 }

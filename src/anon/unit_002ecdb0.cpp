@@ -445,7 +445,7 @@ u8* Ts__TRINITY_SHOT_OBJ__Start(u32 a0, u32 a1, Vec4* a2, Vec4* a3) {
 
 // 002ed508 (was src/anon/batch_w34.cpp)
 namespace n002ed508 {
-void func_001c1748(void*, u32, u32, u32) asm("func_001c1748");
+void obj_init_from_src(void*, u32, u32, u32) asm("obj_init_from_src");
 // obj_init_from_src
 void func_00190128(void*) asm("func_00190128");
 /*TARGET 002ed508*/
@@ -463,7 +463,7 @@ void func_002ed508(u8* p, u8* q, u32 c, u32 d, u32 e) asm("func_002ed508");
 // 002eb9d8: moved to src/anon/unit_002eaf38.cpp
 
 void func_002ed508(u8* p, u8* q, u32 c, u32 d, u32 e) {
-    func_001c1748(p, ((EffectSrc2ed508*)q)->field_9f4, d, e);  // obj_init_from_src
+    obj_init_from_src(p, ((EffectSrc2ed508*)q)->field_9f4, d, e);  // obj_init_from_src
     ((Effect2ed508*)p)->field_50 = c;
     func_00190128(p + 100);
     ((Effect2ed508*)p)->field_78 = 0;
@@ -472,13 +472,13 @@ void func_002ed508(u8* p, u8* q, u32 c, u32 d, u32 e) {
 
 // 002ed558 (was src/anon/batch_w35.cpp)
 namespace n002ed558 {
-void func_001c1748(void*, u32, u32, u32) asm("func_001c1748");
+void obj_init_from_src(void*, u32, u32, u32) asm("obj_init_from_src");
 // obj_init_from_src
 void func_00190128(void*) asm("func_00190128");
 /*TARGET 002ed558*/
 void func_002ed558(u8* p, u8* q, u32 a2, u32 a3, u32 a4) asm("func_002ed558");
 void func_002ed558(u8* p, u8* q, u32 a2, u32 a3, u32 a4) {
-    func_001c1748(p, ((EffectSrc2ed508*)q)->field_9f4, a3, a4);  // obj_init_from_src
+    obj_init_from_src(p, ((EffectSrc2ed508*)q)->field_9f4, a3, a4);  // obj_init_from_src
     ((Effect2ed508*)p)->field_50 = a2;
     func_00190128(p + 100);
     ((Effect2ed508*)p)->field_78 = 0;

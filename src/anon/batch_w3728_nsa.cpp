@@ -42,7 +42,7 @@ struct W3728Vtx { s32 u, v, pad0, pad1; s32 x, y, z, adc; };
 struct W3728Quad { u64 tex0; u64 rgba; W3728Vtx v[2]; };
 
 void func_001b7e68(W3728Pkt*, s32);
-void func_001b7ff8(W3728Pkt*, s32);
+void bump_field8_alloc(W3728Pkt*, s32);
 void func_001b80d8(W3728Pkt*);
 void func_001b7f30(W3728Pkt*);
 u32 func_00233708(u32, s32);

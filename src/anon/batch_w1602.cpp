@@ -19,7 +19,7 @@ void Tz__CmCustom__UpdateIndiCustomList(void);  // 0x002725d8: definition moved 
 extern u32 D_0035f010;
 u32 func_00269508(s32);
 u32 func_00257130(void);
-s32 func_002827e0(u32, s32);
+s32 get_indexed_word(u32, s32);
 u8* func_00281f20(u32);
 u32 func_0026acb8(u32);
 s32 Tz__CmEquip__CurPos2FormType(s32);
@@ -45,7 +45,7 @@ void Tz__CmSLBase__SetWarningMess(s32, s32);
 void func_00287d20(s32);
 void Tz__MCard__SetFreeSize(s32);
 s32 func_00288040(void);
-void func_00288018(void);
+void global_zero_4dwords(void);
 void func_00287bd0(s32, s32);
 void func_00241450(s32);
 void Tz__CmSLBase__SetupWarningConfirm(s32);

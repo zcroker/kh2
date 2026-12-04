@@ -194,7 +194,7 @@ __get_exception_header_from_ue (_Unwind_Exception *exc)
 
 /* Outside callees the game links under other names: libc's memset, the kernel's QueryIntrContext,
    newlib's _impure_ptr and the game's own operator delete (0x106420).  */
-asm ("QueryIntrContext = func_003060f0");
+asm ("QueryIntrContext = ee_intr_disabled");
 asm ("_impure_ptr = D_00365c48");
 asm ("_ZdlPv = func_00106420");
 

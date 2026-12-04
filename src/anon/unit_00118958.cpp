@@ -326,7 +326,7 @@ s32 YS__MOTION__capture(void*, Obj119000*, s32, f32) asm("YS__MOTION__capture");
 void YS__MOTION__cont_push(void*, s32, s32, f32, f32) asm("YS__MOTION__cont_push");
 void YS__ENEMY__StopStartAll(s32) asm("YS__ENEMY__StopStartAll");
 void* kn__Stitch__startEffect(Who119000*, s32, Obj119000*, s32, s32, s32, s32, s32) asm("kn__Stitch__startEffect");
-void func_00117b20(Who119000*, void*) asm("func_00117b20");
+void entry64_set_bit10(Who119000*, void*) asm("entry64_set_bit10");
 void kn__Stitch__ukulele_strike(Who119000*, s32) asm("kn__Stitch__ukulele_strike");
 void* func_0010c778(Obj119000*) asm("_ZN2kn6Friend14getObjObserverEv");
 void func_00135aa0(void*) asm("_ZN2kn11ObjObserver5clearEv");
@@ -377,8 +377,8 @@ s32 func_00119108(Who119000* w, void* e, void* t, s32* score, u8 check)
         s32 r = YS__MOTION__capture((u8*)w->model + 320, pc, 255, 0.0f);
         YS__MOTION__cont_push((u8*)pc + 320, 254, 0, 0.0f, 0.0f);
         kn__Stitch__startEffect(w, 3, 0, -1, 205, 0, 1, 0);
-        func_00117b20(w, kn__Stitch__startEffect(w, 4, w->model, 19, 205, 0, 1, 0));
-        func_00117b20(w, kn__Stitch__startEffect(w, 4, pc, 65, -r, 0, 1, 0));
+        entry64_set_bit10(w, kn__Stitch__startEffect(w, 4, w->model, 19, 205, 0, 1, 0));
+        entry64_set_bit10(w, kn__Stitch__startEffect(w, 4, pc, 65, -r, 0, 1, 0));
     }
     kn__Stitch__ukulele_strike(w, 205);
     }
@@ -399,7 +399,7 @@ s32 func_001192b0(Who119000* w, void* e, void* t, s32* score, u8 check)
             YS__MOTION__start_2((u8*)w->model + 320, 242, 0.0f, 0.0f);
             s32 r = YS__MOTION__capture((u8*)w->model + 320, pc, 256, 0.0f);
             kn__Stitch__startEffect(w, 12, 0, -1, 242, 0, 1, 0);
-            func_00117b20(w, kn__Stitch__startEffect(w, 13, pc, 65, -r, 0, 1, 0));
+            entry64_set_bit10(w, kn__Stitch__startEffect(w, 13, pc, 65, -r, 0, 1, 0));
         }
         kn__Stitch__ukulele_strike(w, 242);
     }

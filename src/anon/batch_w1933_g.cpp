@@ -6,7 +6,7 @@ u8* func_00294000(s32);
 s32 func_00287bc0(void);
 s32 func_0028b040(s32);
 s32 func_00276638(s32);
-s32 func_002943b0(u8*);
+s32 test_bit_global_array(u8*);
 void func_002aa048(s32);
 s32 func_002891e8(s32);
 s32 func_00139d78(u8*);

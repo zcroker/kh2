@@ -502,7 +502,7 @@ PrtReq* ppp_spr_buffer_a(void) asm("ppp_spr_buffer_a");
 PrtReq* ppp_spr_buffer_b(void) asm("ppp_spr_buffer_b");
 PrtReq* ppp_spr_buffer_flip(void) asm("ppp_spr_buffer_flip");
 void func_0021cdd0(u8*, PrtReq*) asm("func_0021cdd0");
-void func_001e7538(void) asm("func_001e7538");
+void hw_regs_setup(void) asm("hw_regs_setup");
 void func_0020e0a0(void) asm("func_0020e0a0");
 /*TARGET 002236d0*/
 // Draws animation idx once per entry of the D_00354680 list: rotated about Z
@@ -594,7 +594,7 @@ void func_002236d0(u32 idx, u8* rgba, u8 mode) {
             }
         }
     }
-    func_001e7538();
+    hw_regs_setup();
     func_0020e0a0();
 }
 }  // namespace n002236d0
@@ -623,7 +623,7 @@ PrtReq* ppp_spr_buffer_a(void) asm("ppp_spr_buffer_a");
 PrtReq* ppp_spr_buffer_b(void) asm("ppp_spr_buffer_b");
 PrtReq* ppp_spr_buffer_flip(void) asm("ppp_spr_buffer_flip");
 void func_0021cdd0(u8*, PrtReq*) asm("func_0021cdd0");
-void func_001e7538(void) asm("func_001e7538");
+void hw_regs_setup(void) asm("hw_regs_setup");
 void func_0020e0a0(void) asm("func_0020e0a0");
 /*TARGET 00223af8*/
 void func_00223af8(u32 idx, u8* rgba, u8 mode) asm("func_00223af8");
@@ -695,7 +695,7 @@ void func_00223af8(u32 idx, u8* rgba, u8 mode) {
             }
         }
     }
-    func_001e7538();
+    hw_regs_setup();
     func_0020e0a0();
 }
 #undef anim
@@ -726,7 +726,7 @@ PrtReq* ppp_spr_buffer_a(void) asm("ppp_spr_buffer_a");
 PrtReq* ppp_spr_buffer_b(void) asm("ppp_spr_buffer_b");
 PrtReq* ppp_spr_buffer_flip(void) asm("ppp_spr_buffer_flip");
 void func_0021cdd0(u8*, PrtReq*) asm("func_0021cdd0");
-void func_001e7538(void) asm("func_001e7538");
+void hw_regs_setup(void) asm("hw_regs_setup");
 void func_0020e0a0(void) asm("func_0020e0a0");
 /*TARGET 00223e98*/
 // VU0 macro code below is hand-written (no memory clobber, as in the original).
@@ -798,7 +798,7 @@ u8* ctl = 0; f32 sc = 1.0f; f32 off = -(n * 0.5f * step); u32 frame = 0;
             }
         }
     }
-    func_001e7538();
+    hw_regs_setup();
     func_0020e0a0();
 }
 }  // namespace n00223e98

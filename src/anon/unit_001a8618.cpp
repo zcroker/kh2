@@ -218,8 +218,8 @@ void func_001a89f0(void) {
 // 001a8b28 (from src/anon/tiny.cpp)
 namespace n001a8b28 {
 extern u32 D_01c6cc10 asm("D_01c6cc10");
-u32 func_001a8b28(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a8b28");
-u32 func_001a8b28(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 get_data_1c7cc10(u32 a0, u32 a1, u32 a2, u32 a3) asm("get_data_1c7cc10");
+u32 get_data_1c7cc10(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -230,12 +230,12 @@ u32 func_001a8b28(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001a8b38 (from src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n001a8b38 {
-u32 func_001a8b28(u32, u32, u32, u32) asm("func_001a8b28");
+u32 get_data_1c7cc10(u32, u32, u32, u32) asm("get_data_1c7cc10");
 u32 func_001a8b38(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a8b38");
 u32 func_001a8b38(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_001a8b28(r4, r5, r6, r7);
+    r2 = get_data_1c7cc10(r4, r5, r6, r7);
     r16 = (u32)(r16 << 1);
     r16 = (u32)(r16 + r2);
     r2 = (u32)(*(u16*)((u32)r16 + (s32)(16)));
@@ -299,8 +299,8 @@ u32 MEMBER_Get(s32 index) {
 
 // 001a8bf8 (from src/anon/batch_w5.cpp)
 namespace n001a8bf8 {
-u8 func_001a8bf8(u8* p, s32 i) asm("func_001a8bf8");
-u8 func_001a8bf8(u8* p, s32 i) {
+u8 get_bits5_at(u8* p, s32 i) asm("get_bits5_at");
+u8 get_bits5_at(u8* p, s32 i) {
     return p[i] & 0x1f;
 }
 } // n001a8bf8
@@ -308,17 +308,17 @@ u8 func_001a8bf8(u8* p, s32 i) {
 // 001a8c10 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001a8c10 {
 u32 func_0016e920(...) asm("func_0016e920");
-u32 func_001a8b28(...) asm("func_001a8b28");
-u32 func_001a8bf8(...) asm("func_001a8bf8");
+u32 get_data_1c7cc10(...) asm("get_data_1c7cc10");
+u32 get_bits5_at(...) asm("get_bits5_at");
 u32 func_001a8c10(u32 a0) asm("func_001a8c10");
 u32 func_001a8c10(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
-    r2 = ((u32(*)())func_001a8bf8)();
+    r2 = ((u32(*)())get_bits5_at)();
     r16 = r2;
     r15 = (u32)((s32)0u + (18));
     r2 = 0u;
     if (r16 != r15) {
-        r2 = ((u32(*)())func_001a8b28)();
+        r2 = ((u32(*)())get_data_1c7cc10)();
         r15 = (u32)(r16 << 1);
         r15 = (u32)(r15 + r2);
         r4 = (u32)(*(u16*)((u32)r15 + (s32)(16)));
@@ -331,8 +331,8 @@ u32 func_001a8c10(u32 a0) {
 
 // 001a8c60 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001a8c60 {
-void func_001a8c60(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a8c60");
-void func_001a8c60(u32 a0, u32 a1, u32 a2, u32 a3) {
+void masked_byte_store(u32 a0, u32 a1, u32 a2, u32 a3) asm("masked_byte_store");
+void masked_byte_store(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15;
     r15 = (u32)((s32)0u + (-97));
     r4 = (u32)(r4 + r5);
@@ -355,14 +355,14 @@ s32 YS__MEMBER__is_fix(u8* p, s32 n) {
 
 // 001a8cd0 (from src/anon/batch_w42.cpp)
 namespace n001a8cd0 {
-s32 func_001a8bf8(u32, s32) asm("func_001a8bf8");
+s32 get_bits5_at(u32, s32) asm("get_bits5_at");
 s32 func_001a8cd0(u32 a0, u32 a1) asm("func_001a8cd0");
 s32 func_001a8cd0(u32 a0, u32 a1)
 {
     s32 k = a1 & 0x1f;
     if (k == 18) return -1;
     for (s32 i = 0; i < 4; i++) {
-        if (func_001a8bf8(a0, i) == k) return i;
+        if (get_bits5_at(a0, i) == k) return i;
     }
     return -1;
 }
@@ -373,8 +373,8 @@ namespace n001a8d40 {
 struct T4 { u8 b[4]; };
 extern T4* D_01c6cc0c asm("D_01c6cc0c");
 void YS__MEMBER__MEMBER(T4*) asm("YS__MEMBER__MEMBER");
-s32 func_001a8bf8(T4*, s32) asm("func_001a8bf8");
-void func_001a8c60(T4*, s32, s32) asm("func_001a8c60");
+s32 get_bits5_at(T4*, s32) asm("get_bits5_at");
+void masked_byte_store(T4*, s32, s32) asm("masked_byte_store");
 s32 func_001a8cd0(T4*, s32) asm("func_001a8cd0");
 void func_001a8d40(T4* out, s32 idx) asm("func_001a8d40");
 void func_001a8d40(T4* out, s32 idx)
@@ -384,30 +384,30 @@ void func_001a8d40(T4* out, s32 idx)
     YS__MEMBER__MEMBER(&a);
     YS__MEMBER__MEMBER(&b);
     a = D_01c6cc0c[idx];
-    func_001a8c60(&b, 0, func_001a8bf8(&a, 0));
+    masked_byte_store(&b, 0, get_bits5_at(&a, 0));
     j = 1;
     for (i = 1; i < 4; i++) {
         if (a.b[i] & 0xc0) {
-            func_001a8c60(&b, j, a.b[i]);
+            masked_byte_store(&b, j, a.b[i]);
             j++;
             a.b[i] = 18;
         }
     }
     for (i = 1; i < 4; i++) {
-        s32 k = func_001a8cd0(&a, func_001a8bf8(out, i));
+        s32 k = func_001a8cd0(&a, get_bits5_at(out, i));
         if (k >= 0) {
-            func_001a8c60(&b, j, func_001a8bf8(out, i));
+            masked_byte_store(&b, j, get_bits5_at(out, i));
             j++;
             a.b[k] = 18;
         }
     }
     for (i = 1; i < 4; i++) {
-        if (func_001a8bf8(&a, i) != 18) {
-            func_001a8c60(&b, j, a.b[i]);
+        if (get_bits5_at(&a, i) != 18) {
+            masked_byte_store(&b, j, a.b[i]);
             j++;
         }
     }
-    for (; j < 4; j++) func_001a8c60(&b, j, 18);
+    for (; j < 4; j++) masked_byte_store(&b, j, 18);
     *out = b;
 }
 } // n001a8d40
@@ -428,19 +428,19 @@ s32 YS__MEMBER__PartToMemberPart(s32 x) {
 // 001a8f68 (from src/anon/batch_w54.cpp)
 namespace n001a8f68 {
 s32 YS__MEMBER__PartToMemberPart(void*) asm("YS__MEMBER__PartToMemberPart");
-s32 func_001a8bf8(void*, s32) asm("func_001a8bf8");
-void func_001a8c60(void*, s32, s32) asm("func_001a8c60");
+s32 get_bits5_at(void*, s32) asm("get_bits5_at");
+void masked_byte_store(void*, s32, s32) asm("masked_byte_store");
 void func_001a8f68(void* a0, void* a1) asm("func_001a8f68");
 void func_001a8f68(void* a0, void* a1) {
     s32 v = YS__MEMBER__PartToMemberPart(a1);
     s32 i;
     for (i = 1; i < 3; i++) {
-        if (func_001a8bf8(a0, i) == v) {
-            func_001a8c60(a0, i, func_001a8bf8(a0, 3));
+        if (get_bits5_at(a0, i) == v) {
+            masked_byte_store(a0, i, get_bits5_at(a0, 3));
             break;
         }
     }
-    func_001a8c60(a0, 3, v);
+    masked_byte_store(a0, 3, v);
 }
 } // n001a8f68
 

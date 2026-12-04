@@ -57,7 +57,7 @@ inline W3701Mtx::W3701Mtx(const W3701Mtx& o) {
                      "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
                      : : "r"(this), "r"(&o) : "$8", "$9", "$10", "$11", "memory");
     }
-extern "C" void func_0031bae0(void*, const void*);   // sceVu0CopyMatrix
+extern "C" void memcpy64(void*, const void*);   // sceVu0CopyMatrix
 struct W3701F2 { f32 v[2]; };
 struct W3701I3 { s32 v[3]; };
 struct W3701DI { u64 d; s32 i; };
@@ -111,8 +111,8 @@ inline W3701Proj::W3701Proj(const W3701Proj& o, void* mgr) : view(o.view) {
         asm volatile("lwc1 %0, 116(%1)" : "=f"(c116) : "r"(op));
         f64 = a64; ((u32*)fov)[0] = a68; ((u32*)fov)[1] = a72; i76[0] = b76; i76[1] = b80; i76[2] = b84;
         d88 = d; i96 = i; f100 = c100; f104 = c104; f108 = c108; f112 = c112; f116 = c116; f120 = c120;
-        func_0031bae0(q0, q1);
-        func_0031bae0(m192.m, o.m192.m);
+        memcpy64(q0, q1);
+        memcpy64(m192.m, o.m192.m);
     }
 struct W3701Box { f32 x0, y0, z0, x1, y1, z1; };
 struct W3701Ob {
@@ -154,7 +154,7 @@ struct W3701Mgr {
 };
 struct W3701Pkt { u8 pad0[20]; u32 xy; u8 pad24[56]; void* cb0; void* cb1; };
 extern "C" {
-void func_00147c78(W3701Mgr*, W3701Ob*);
+void copy_bytes_232_to_12(W3701Mgr*, W3701Ob*);
 void kn__Projection__setScreenZ(W3701Proj*, f32);
 void kn__Projection__calcMatrix(W3701Proj*);
 W3701Pkt* kn__ModelObj__draw(s32, void*, W3701Mtx*, void*, u8);

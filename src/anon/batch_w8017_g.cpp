@@ -1,7 +1,7 @@
 #include "../common/types.h"
 extern "C" {
 u32 func_00287bc0(void);
-s16* func_00276fa8(void);
+s16* global_ptr_by_flag2(void);
 s32 func_00287db0(void);
 s32 func_00139d78(void*);
 s32 func_0023f0c0(void*);
@@ -15,7 +15,7 @@ void func_0028d5d0(u32);
 void Tz__Jiminy__FadeOutAll(void);
 void func_00276e28(void);
 void func_0028ce38(void);
-void func_00288018(void);
+void global_zero_4dwords(void);
 void func_00276438(void);
 s32 func_00287cd0(void);
 s32 Tz__MenuCursor__isExist(s32);
@@ -23,7 +23,7 @@ s32 func_002891d0(void*);
 void Tz__Jiminy__CreateCursor(s32, s32);
 void func_002759e8(s32);
 void func_0028d620(u32);
-void func_0028cdb8(s32);
+void record408_alloc_init(s32);
 s32 func_0028d6e8(u32);
 void OvlShop__ItemShop__DrawSelector(void*, u32, s32);
 struct VObj { void (**vt)(VObj*); };

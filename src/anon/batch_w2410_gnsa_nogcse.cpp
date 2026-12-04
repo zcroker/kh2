@@ -23,7 +23,7 @@ void Tz__Select__SetCurrent(s32, s32, s32, s32, s32);
 void Tz__Select__SetSelectMax(s32, s32);
 void Tz__Select__SetSelectTop(s32, s32);
 void Tz__Select__SetPageMode(s32, s32);
-void func_0028b248(s32, s32);
+void set_field28_half(s32, s32);
 void Tz__JmPuzzle__UpdateTopList(void);
 void Tz__JmPuzzle__UpdateHelpMess(void);
 void func_002766b0(s32);

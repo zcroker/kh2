@@ -103,7 +103,7 @@ void* kn__ModelMulti__getHrcNum(void* a);  // 0x00123dd0: definition moved into 
 
 void Timer_setCountDown(u32 n);  // 0x0014c940: definition moved into src/anon/unit_0014c7f0.cpp
 
-void func_0015cbb8(u8 a, u8 b, u8 c, u8 d);  // 0x0015cbb8: definition moved into src/anon/unit_0015cb18.cpp
+void set_global_rgba(u8 a, u8 b, u8 c, u8 d);  // 0x0015cbb8: definition moved into src/anon/unit_0015cb18.cpp
 
 void func_0016eb18(void* a, void* b);  // 0x0016eb18: definition moved into src/anon/unit_0016e8f8.cpp
 
@@ -150,7 +150,7 @@ bool EFFECT_is_loop(void* e);  // 0x001dc7e8: definition moved into src/anon/uni
 void* func_001e0128(void* a);  // 0x001e0128: definition moved into src/anon/unit_001deb58.cpp
 
 // Normalize the 2D vector at s (xy) into d.
-void func_00222868(void* d, void* s);  // 0x00222868: definition moved into src/anon/unit_00222548.cpp
+void vec2_normalize(void* d, void* s);  // 0x00222868: definition moved into src/anon/unit_00222548.cpp
 
 void wtarget_00228420(u32 a, u32 b, u32, u32);  // 0x00228420: definition moved into src/anon/unit_00224780.cpp
 
@@ -184,13 +184,13 @@ void func_002bd730(s32 a, void* b, void* c, void* d);  // 0x002bd730: definition
 
 // 002f05d8: moved to src/anon/unit_002efd68.cpp
 
-bool func_002f1ae0(u32 n);  // 0x002f1ae0: definition moved into src/anon/unit_002f1a68.cpp
+bool bitmask_test(u32 n);  // 0x002f1ae0: definition moved into src/anon/unit_002f1a68.cpp
 
 // Store a 4x4 identity matrix at m (rows written last-to-first).
 void sceVu0UnitMatrix(void* m);  // 0x002f4000: definition moved into src/sdk/libvu0_002f3cd8.s
 
 // 64-byte (4 quadword) copy.
-void func_0031bae0(void* d, void* s);  // 0x0031bae0: definition moved into src/anon/unit_0031b9e0.cpp
+void memcpy64(void* d, void* s);  // 0x0031bae0: definition moved into src/anon/unit_0031b9e0.cpp
 
 void dk__ModelSprite__dtor_delete(u8* p);  // 0x0031e0b8: definition moved into src/anon/unit_0031b9e0.cpp
 

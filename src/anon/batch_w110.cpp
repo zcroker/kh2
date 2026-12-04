@@ -1,14 +1,14 @@
 #include "../common/types.h"
 extern "C" {
 void draw_reset_bound_texture(void);  // set_global_3756_return
-void func_00109340(void);  // to_109450_zero
+void to_109450_zero(void);  // to_109450_zero
 void func_001344b8(u32);
 void kn__VU1DrawContext__setVU1DrawDefaultEnv(void*);
 void kn__VU1DrawContext__setFogcol(void*, u64);
 void kn__VU1DrawContext__flush(void*);
 void func_00109fe8(void*);
 void func_0010a1d0(void*);
-void func_0010a5f0(void);
+void register_static_buffer(void);
 u64 kn__VU1DrawContext__getTest(void*);  // get_field16_64
 void kn__VU1DrawContext__setPacketForce(void*, u32, u64, u64, u64, u64, u64, u64);
 void func_0010a580(void*);
@@ -167,7 +167,7 @@ struct ListCur {
     u8 wrap;
 };
 extern "C" {
-s32 func_0028b1c0(ListCur*, s32);  // test_bit_field32
+s32 test_bit_field32(ListCur*, s32);  // test_bit_field32
 // Moves the cursor up one entry (scrolling / wrapping), skipping entries the check accepts.
 s32 func_00289d28(ListCur* o, s16* cur, s16* top);  // 0x00289d28: definition moved into src/anon/unit_00288b00.cpp
 }
@@ -181,7 +181,7 @@ u32 func_001d1438(u32);
 u32 func_0017df70(s32);
 u32 func_00198040(s32);
 u32 func_0016eb18(u32, s32);
-JmSrc* func_001a8b28(void);  // get_data_1c7cc10
+JmSrc* get_data_1c7cc10(void);  // get_data_1c7cc10
 u32 YS__FRIEND__GetMenuEntryId(s32);
 void* func_001d3408(u32);
 void* GetCharaData_0016e920(u32 id) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
@@ -263,7 +263,7 @@ extern u8 D_0035f4f8;
 extern void* D_0035f4f4;
 void* func_001a8bd0(s32);
 void func_00170320(s32);
-s32 func_001a8bf8(void*, s32);  // get_bits5_at
+s32 get_bits5_at(void*, s32);  // get_bits5_at
 void YS__MEMBER__swap(void*, s32, s32);  // swap_bytes
 s32 func_00253598(void);
 SysA* func_00103eb0(void);
@@ -281,7 +281,7 @@ extern IdList* D_0035f5ac;
 u8* func_00294000(s32);
 s32 func_00276638(s32);
 s32 func_00276620(s32);
-s32 func_002943b0(u8*);  // test_bit_global_array
+s32 test_bit_global_array(u8*);  // test_bit_global_array
 void func_002765e8(s32, s32, s32);
 void Tz__JmDic__UpdateNewMark(void);
 // Moves the list cursor to the next/previous usable entry (wrapping) and scrolls the 10-row window.
@@ -395,10 +395,10 @@ struct HitCtx { u8 pad[36]; s32 mode; };
 extern "C" {
 extern u32 D_00352bd0;
 s32 YS__OBJ__is_exist(Actor*);
-const QP& func_001e0cc8(HitCtx*);  // entry64_by_field32
+const QP& entry64_by_field32(HitCtx*);  // entry64_by_field32
 u32 YS__OBJ__search_collision(Actor*, s32, s32);
 void YS__COLLISION__set(HitShape*, Actor*, u32);
-s32 func_0018a550(Sph*, HitShape*);  // state_dispatch_0_1_3
+s32 state_dispatch_0_1_3(Sph*, HitShape*);  // state_dispatch_0_1_3
 s32 YS__MOTION__is_in_loop(ActSub*);
 void func_001e2660(u32, QP*);
 void sound_create_se_at_pos(u32, QP*);

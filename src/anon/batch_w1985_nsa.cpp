@@ -10,7 +10,7 @@ extern f32 D_0035eb2c;
 extern s32 D_0035eb30;
 extern s32 D_0035eb34;
 extern f32 D_00349e14;
-W1985Obj* func_00167bf0(s32);
+W1985Obj* entry384_get(s32);
 
 // Steps a two-track key animation and writes the interpolated values to bytes 0x44/0x45.
 void YI__VIBRATION__Management(void);  // 0x0023cfb8: definition moved into src/anon/unit_0023c968.cpp
@@ -95,7 +95,7 @@ extern f32 D_00349e10;
 extern f32 D_00351fd8;
 extern W1985Mgr* D_00361f60;
 W1985Vec* Ti__MGOarashi__pre_camera_movement(W1985Mgr*);
-f32 func_001cbf50(f32);
+f32 float_bucket_index_c(f32);
 f32 cosf(f32);
 f32 sinf(f32);
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(W1985Self*);

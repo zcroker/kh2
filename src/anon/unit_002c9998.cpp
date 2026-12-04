@@ -186,8 +186,8 @@ namespace n002c9e90 {
 extern u32 D_00375540 asm("D_00375540");
 
 
-u32 func_002c9e90(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002c9e90");
-u32 func_002c9e90(u32 a0, u32 a1, u32 a2, u32 a3) {  // halfword_375540
+u32 halfword_375540(u32 a0, u32 a1, u32 a2, u32 a3) asm("halfword_375540");
+u32 halfword_375540(u32 a0, u32 a1, u32 a2, u32 a3) {  // halfword_375540
     (void)a1;
     (void)a2;
     (void)a3;
@@ -288,9 +288,9 @@ L_fail:
 
 // ---- 002c9ff8: forwards the object's handle at +9600 (never written before)
 namespace n002c9ff8 {
-void func_00236788(u32) asm("func_00236788");
+void to_236830(u32) asm("to_236830");
 void func_002c9ff8(u8* p) asm("func_002c9ff8");
-void func_002c9ff8(u8* p) { func_00236788(*(u32*)(p + 9600)); }
+void func_002c9ff8(u8* p) { to_236830(*(u32*)(p + 9600)); }
 }  // namespace n002c9ff8
 
 // ---- 002ca010 (from batch_w53.cpp)

@@ -72,7 +72,7 @@ void YS__STDOBJ___OVR_voice(void*);
 u32 func_001a36e0(s32);
 s32 func_001a3570(u32);
 u64 __udivdi3(u64, u64);
-void func_00102670(u32, YsSumTask*);
+void to_1025f8(u32, YsSumTask*);
 YsSumEntry* YS__SUMMON_TABLE__Get(u8);
 YsSumObj* func_001d14a0(void);
 s32 YS__CACHE_BUFF__IsFlushing(void);
@@ -469,7 +469,7 @@ void func_001c8cf8(u32 v)
 void YS__SUMMON__Stop(void)
 {
     YsSumTask* t = (YsSumTask*)D_00351e08;
-    if (t) func_00102670(D_00351214, t);
+    if (t) to_1025f8(D_00351214, t);
 }
 
 }  // extern "C"

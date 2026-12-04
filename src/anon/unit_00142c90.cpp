@@ -51,14 +51,14 @@ void dk__OctCollFile__createPolygonSe(void*) asm("dk__OctCollFile__createPolygon
 void func_00143278(void) asm("func_00143278");
 void func_00143298(void) asm("func_00143298");
 void dk__OctDrawFile__OctDrawFile(void*, s32, u8, u64) asm("dk__OctDrawFile__OctDrawFile");
-W1677Res* func_00149288(void*) asm("func_00149288");
-void* func_00149290(void*) asm("func_00149290");
-s32 func_00149298(void*) asm("func_00149298");
-s32 func_001492a0(void*) asm("func_001492a0");
-s32 func_001492a8(void*) asm("func_001492a8");
-s32 func_001492b0(void*) asm("func_001492b0");
-s32 func_001492b8(void*) asm("func_001492b8");
-s32 func_001492c0(void*) asm("func_001492c0");
+W1677Res* dk__MapFile__getMapModelAddress(void*) asm("dk__MapFile__getMapModelAddress");
+void* dk__MapFile__getMapTexAddress(void*) asm("dk__MapFile__getMapTexAddress");
+s32 dk__MapFile__getOcdAddress(void*) asm("dk__MapFile__getOcdAddress");
+s32 dk__MapFile__getOccAddress(void*) asm("dk__MapFile__getOccAddress");
+s32 dk__MapFile__getOchAddress(void*) asm("dk__MapFile__getOchAddress");
+s32 dk__MapFile__getOclAddress(void*) asm("dk__MapFile__getOclAddress");
+s32 dk__MapFile__getOwaAddress(void*) asm("dk__MapFile__getOwaAddress");
+s32 dk__MapFile__getMonAddress(void*) asm("dk__MapFile__getMonAddress");
 s32 func_001492d0(void*) asm("func_001492d0");
 s32 func_001492d8(void*) asm("func_001492d8");
 void dk__POLYGONSE__init(void) asm("dk__POLYGONSE__init");
@@ -73,13 +73,13 @@ void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) {
     func_00143278();
 
     void* p = func_001063c0(0x5380, heap);
-    dk__OctDrawFile__OctDrawFile(p, func_00149298(setup), flag, mask);
+    dk__OctDrawFile__OctDrawFile(p, dk__MapFile__getOcdAddress(setup), flag, mask);
     D_00348800 = p;
 
     W1677Model* m = (W1677Model*)func_001063c0(0x90, heap);
-    W1677Res* res = func_00149288(setup);
+    W1677Res* res = dk__MapFile__getMapModelAddress(setup);
     u8* work = m->work;
-    void* tex = func_00149290(setup);
+    void* tex = dk__MapFile__getMapTexAddress(setup);
     m->res = res;
     kn__DrawParam__DrawParam(m->sub50);
     m->heap = heap;
@@ -96,30 +96,30 @@ void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) {
 
     void* q;
     dk__POLYGONSE__init();
-    if (func_001492a0(setup)) {
+    if (dk__MapFile__getOccAddress(setup)) {
         q = func_001063c0(0xe0, heap);
-        func_001415e8(q, func_001492a0(setup), mask);
+        func_001415e8(q, dk__MapFile__getOccAddress(setup), mask);
         D_00348804 = q;
         dk__OctCollFile__createPolygonSe(q);
     }
-    if (func_001492a8(setup)) {
+    if (dk__MapFile__getOchAddress(setup)) {
         q = func_001063c0(0xe0, heap);
-        func_001415e8(q, func_001492a8(setup), mask);
+        func_001415e8(q, dk__MapFile__getOchAddress(setup), mask);
         D_00348808 = q;
     }
-    if (func_001492b0(setup)) {
+    if (dk__MapFile__getOclAddress(setup)) {
         q = func_001063c0(0xe0, heap);
-        func_001415e8(q, func_001492b0(setup), mask);
+        func_001415e8(q, dk__MapFile__getOclAddress(setup), mask);
         D_0034880c = q;
     }
-    if (func_001492b8(setup)) {
+    if (dk__MapFile__getOwaAddress(setup)) {
         q = func_001063c0(0xe0, heap);
-        func_001415e8(q, func_001492b8(setup), mask);
+        func_001415e8(q, dk__MapFile__getOwaAddress(setup), mask);
         D_00348810 = q;
     }
-    if (func_001492c0(setup)) {
+    if (dk__MapFile__getMonAddress(setup)) {
         q = func_001063c0(0xe0, heap);
-        func_001415e8(q, func_001492c0(setup), mask);
+        func_001415e8(q, dk__MapFile__getMonAddress(setup), mask);
         D_00348814 = q;
     }
     func_0015c500();
@@ -202,19 +202,19 @@ void func_00143060(u32 a0) {
     func_00145c28(D_00348800, s0);
 
     if (D_00348814 != 0) {
-        func_001418e8(D_00348814, s0);                           
+        clear_records_by_index(D_00348814, s0);                           
     }
     if (D_00348804 != 0) {
-        func_001418e8(D_00348804, s0);                           
+        clear_records_by_index(D_00348804, s0);                           
     }
     if (D_00348810 != 0) {
-        func_001418e8(D_00348810, s0);                           
+        clear_records_by_index(D_00348810, s0);                           
     }
     if (D_0034880c != 0) {
-        func_001418e8(D_0034880c, s0);                           
+        clear_records_by_index(D_0034880c, s0);                           
     }
     if (D_00348808 != 0) {
-        func_001418e8(D_00348808, s0);                           
+        clear_records_by_index(D_00348808, s0);                           
     }
 }
 }  // namespace n00143060
@@ -225,22 +225,22 @@ void func_00143110(u32 a0) asm("_Z13func_00143110j");
 void func_00143110(u32 a0) {
     u32 s0 = a0 & 0xFF;
 
-    func_00145c68(D_00348800, s0);
+    array_find_byte(D_00348800, s0);
 
     if (D_00348814 != 0) {
-        func_00141928(D_00348814, s0);                          
+        mark_records_by_index(D_00348814, s0);                          
     }
     if (D_00348804 != 0) {
-        func_00141928(D_00348804, s0);                          
+        mark_records_by_index(D_00348804, s0);                          
     }
     if (D_00348810 != 0) {
-        func_00141928(D_00348810, s0);                          
+        mark_records_by_index(D_00348810, s0);                          
     }
     if (D_0034880c != 0) {
-        func_00141928(D_0034880c, s0);                          
+        mark_records_by_index(D_0034880c, s0);                          
     }
     if (D_00348808 != 0) {
-        func_00141928(D_00348808, s0);                          
+        mark_records_by_index(D_00348808, s0);                          
     }
 }
 }  // namespace n00143110
@@ -442,8 +442,8 @@ u32 dk__Octree__insertDrawObject(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001433c0 {
 u32 func_00146e70(u32, u32, u32, u32) asm("_Z13func_00146e70jjjj");
 extern u8 D_00350000 asm("D_00350000");
-u32 func_001433c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001433c0jjjj");
-u32 func_001433c0(u32 a0, u32 a1, u32 a2, u32 a3) {                   
+u32 state_set_slot(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14state_set_slotjjjj");
+u32 state_set_slot(u32 a0, u32 a1, u32 a2, u32 a3) {                   
     return func_00146e70(((u32)(*(u32*)((u32)((u32)&D_00350000) - 30720u))), a0, a1, a3);
 }
 }  // namespace n001433c0
@@ -991,12 +991,12 @@ void func_00143f78(u32 a0, u32 a1) {
 namespace n00143fc8 {
 extern s32 D_00348820 asm("D_00348820");
 extern u8 D_00348830[][80] asm("D_00348830");
-s32 func_001466b0(void*) asm("func_001466b0");
+s32 mat4_transform_vecs(void*) asm("mat4_transform_vecs");
 s32 func_00146cb0(void*, void*) asm("func_00146cb0");
 s32 func_00143fc8(void* a, void* b) asm("func_00143fc8");
 s32 func_00143fc8(void* a, void* b) {
     s32 i;
-    if (!func_001466b0(a)) return 1;
+    if (!mat4_transform_vecs(a)) return 1;
     for (i = 0; i < D_00348820; i++) {
         if (func_00146cb0(D_00348830[i], b)) return 1;
     }
@@ -1048,7 +1048,7 @@ extern u8 D_0034881c asm("D_0034881c");
 extern W2389Cam* D_00348800 asm("D_00348800");
 void* func_0016b0d0(void) asm("func_0016b0d0");
 W2389Vec* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-void func_002f47d8(void* d, void* m, void* v, u32 f) asm("func_002f47d8");
+void mat4_transform_perspective(void* d, void* m, void* v, u32 f) asm("mat4_transform_perspective");
 void dk__Octree__calcSpotSize(void) asm("dk__Octree__calcSpotSize");
 void dk__Octree__calcSpotSize(void) {
     if (D_0034881c != 0) {
@@ -1058,9 +1058,9 @@ void dk__Octree__calcSpotSize(void) {
             W2389Vec r = D_00348800->m * v;
             s32 a[4], b[4];
             D_00348800->f774 = r.z;
-            func_002f47d8(a, D_00348800->m1b0, &v, 0);
+            mat4_transform_perspective(a, D_00348800->m1b0, &v, 0);
             v.y -= 200.0f;
-            func_002f47d8(b, D_00348800->m1b0, &v, 0);
+            mat4_transform_perspective(b, D_00348800->m1b0, &v, 0);
             s32 t = (a[1] - b[1]) >> 4;
             D_00348800->c4c = (s32)((f32)t * 1.6f);
             t = D_00348800->c4c / 2;

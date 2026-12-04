@@ -58,7 +58,7 @@ extern u8 D_0032f055;
 extern u32 D_00351214;
 void YS__SUMMON__EndThread(void);
 void func_001c8a70(void);
-void func_001c1748(u8*, u32, void*, void*);  // obj_init_from_src
+void obj_init_from_src(u8*, u32, void*, void*);  // obj_init_from_src
 void func_001dbd38(void);
 void func_001dc010(u8*, u8*);
 extern LList2 D_01d9e348;
@@ -166,7 +166,7 @@ void pppChrXSclXYZMatrix(u32 a0, f32* a1);  // 0x001eb228: definition moved into
 s8 func_002072a8(u8 n);  // 0x002072a8: definition moved into src/anon/unit_00206be8.cpp
 
 // Hand-written VU0 macro code: d = ftoi4/ftoi0 of (a + b) with an overflow-flag fix-up
-void func_00222790(void* d, const void* a, const void* b);  // 0x00222790: definition moved into src/anon/unit_00222548.cpp
+void vec2_add_round_pack(void* d, const void* a, const void* b);  // 0x00222790: definition moved into src/anon/unit_00222548.cpp
 
 s32 func_0022c758(void);  // 0022c758: moved to src/sasa/event_layout.cpp (linked unit)
 
@@ -179,7 +179,7 @@ void hbte_leave_new_marks(void);  // 0x0024c828: definition moved into src/anon/
 
 void func_00275e08(void);  // 0x00275e08: definition moved into src/anon/unit_002748a0.cpp
 
-void func_0028b078(u8* a0, s32 a1, s32 a2);  // 0x0028b078: definition moved into src/anon/unit_00288b00.cpp
+void obj_setup_from_args(u8* a0, s32 a1, s32 a2);  // 0x0028b078: definition moved into src/anon/unit_00288b00.cpp
 
 void Tz__MenuCursor__SetType(s32 i, u32 v);  // 0028ce98: moved to src/anon/unit_0028c878.cpp
 

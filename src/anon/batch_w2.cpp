@@ -62,7 +62,7 @@ void ryj__PAX__start(void*, u32, u32, u32, u32, u32);  // scan_list_by_half
 void YS__INTERVAL_INFO__push(void*);
 void KeLnsArnd_Init(u32);
 u16* Tz__CmItem__isSoraOnly();
-u8 func_001a3888(u16);  // id_in_range_5_7_131
+u8 id_in_range_5_7_131(u16);  // id_in_range_5_7_131
 u8 func_00139d78(u8*);
 u8* func_002766d0();
 void func_0028dac8(u8*, s32);
@@ -86,7 +86,7 @@ u8 dk__Octree__isExistPolygon(u16 id);  // 0x00143448: definition moved into src
 
 u32 dk__Timer__end(void);  // 0x0014ca20: definition moved into src/anon/unit_0014c7f0.cpp
 
-u32 func_00152598(u32 a0, s32 i, s32 second, Pair32* tbl);  // 0x00152598: definition moved into src/anon/unit_0014ecb8.cpp
+u32 pair_get(u32 a0, s32 i, s32 second, Pair32* tbl);  // 0x00152598: definition moved into src/anon/unit_0014ecb8.cpp
 
 // Clamp to 0..128 and store.
 void func_00161a80(s32 v);  // 0x00161a80: definition moved into src/anon/unit_001614e8.cpp
@@ -108,7 +108,7 @@ void YS__OBJDATA__clear(s32* p);  // 0x001a91f8: definition moved into src/anon/
 void YS__LIMIT__start_effect(u8* p, u32 a1, u32 a2, u32 a3);  // 0x001b58f0: definition moved into src/anon/unit_001b2780.cpp
 
 // Advance the cursor by n 16-byte entries; returns the old position.
-Vec16* func_001b7ff8(Cursor16* c, s32 n);  // 0x001b7ff8: definition moved into src/anon/unit_001b6a50.cpp
+Vec16* bump_field8_alloc(Cursor16* c, s32 n);  // 0x001b7ff8: definition moved into src/anon/unit_001b6a50.cpp
 
 void YS__MISSION2D__init(s32* p, s32 a1);  // 0x001d1678: definition moved into src/anon/unit_001d14e0.cpp
 
@@ -120,7 +120,7 @@ void pppKeLnsArndTCon(u32 base, OffsetHolder* h);  // 0x001fb698: definition mov
 void KeVu0CopyVecXYZ(void* d, void* s);  // 0x002226b8: definition moved into src/anon/unit_00222548.cpp
 
 // VU0 square root.
-f32 func_00222978(f32 x);  // 0x00222978: definition moved into src/anon/unit_00222548.cpp
+f32 vu_sqrt_f12(f32 x);  // 0x00222978: definition moved into src/anon/unit_00222548.cpp
 
 // Returns 0 (and stores 0) when the value is unset (-1).
 s32 Tz__MenuCommon__GetLastAccessSlot(s32* out);  // 0x0023d2e0: definition moved into src/anon/unit_0023d260.cpp
@@ -131,7 +131,7 @@ u8 func_00263688(void);  // 0x00263688: definition moved into src/anon/unit_0026
 
 u8 func_00276f38(void);  // 0x00276f38: definition moved into src/anon/unit_002748a0.cpp
 
-Entry8* func_0028ac98(Table8* t, s32 id);  // 0x0028ac98: definition moved into src/anon/unit_00288b00.cpp
+Entry8* lookup_by_index_align(Table8* t, s32 id);  // 0x0028ac98: definition moved into src/anon/unit_00288b00.cpp
 
 void Tz__MultiSeq__MultiSeq(u32* p);  // 0028dfe8: moved to src/anon/unit_0028c878.cpp
 

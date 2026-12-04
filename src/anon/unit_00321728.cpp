@@ -25,8 +25,8 @@ namespace n00321728 {
 // 00321728: cache lookup; on miss reuse the entry with the lowest age
 struct E4 { u8 a; u8 age; u16 key; };
 /*TARGET 00321728*/
-E4* func_00321728(E4* e, u32 a, u32 k) asm("func_00321728");
-E4* func_00321728(E4* e, u32 a, u32 k)
+E4* table_find_or_add(E4* e, u32 a, u32 k) asm("table_find_or_add");
+E4* table_find_or_add(E4* e, u32 a, u32 k)
 {
     E4* best = 0;
     for (s32 i = 0; i < 128; i++, e++) {
@@ -124,7 +124,7 @@ extern void* D_0034ee08[] asm("D_0034ee08");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void func_001c0248(void*) asm("func_001c0248");
-void func_00319fb0(void*) asm("func_00319fb0");
+void big_obj_dtor(void*) asm("big_obj_dtor");
 // 0x002dc808: definition moved into src/anon/unit_002da040.cpp
 
 // Empty-destructor local: keeps the final call from becoming a tail call.
@@ -136,7 +136,7 @@ void func_003218c8(void** p) {
     *p = D_0034ee08;
     YS__OBJ_ATTACK__clear((u8*)p + 2568);  // array8_free_slots
     func_001c0248((u8*)p + 2640);
-    func_00319fb0(p);  // big_obj_dtor
+    big_obj_dtor(p);  // big_obj_dtor
 }
 }  // namespace n003218c8
 
@@ -147,14 +147,14 @@ extern void* D_0034ee08[] asm("D_0034ee08");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void func_001c0248(void*) asm("func_001c0248");
-void func_00319fb0(void*) asm("func_00319fb0");
+void big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 00321910*/
 void func_00321910(void** p) asm("func_00321910");
 void func_00321910(void** p) {
     *p = D_0034ee08;
     YS__OBJ_ATTACK__clear((u8*)p + 2568);  // array8_free_slots
     func_001c0248((u8*)p + 2640);
-    func_00319fb0(p);  // big_obj_dtor
+    big_obj_dtor(p);  // big_obj_dtor
     func_00105110(p);
 }
 }  // namespace n00321910
@@ -496,8 +496,8 @@ namespace n00321ce8 {
     }                                                                          \
     *(u32 *)(a1 + (link_offset)) = 0;
 /*TARGET 00321ce8*/
-void func_00321ce8(u32 a0, u32 a1) asm("_Z13func_00321ce8jj");
-void func_00321ce8(u32 a0, u32 a1) { UNLINK_BODY(96) }
+void list_unlink_node(u32 a0, u32 a1) asm("_Z16list_unlink_nodejj");
+void list_unlink_node(u32 a0, u32 a1) { UNLINK_BODY(96) }
 }  // namespace n00321ce8
 
 // 00321d48 (gap; copy of 0x0031a2f0, was src/anon/auto200_999.cpp)

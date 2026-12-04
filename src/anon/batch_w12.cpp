@@ -43,7 +43,7 @@ void Tz__CmConfig__UpdateActive(void);
 void func_0027d810(s32);
 void ssl_clear_bank(s32, u32);
 void func_002b6ab8(void);
-u8 func_00325320(void*, void*);
+u8 list_remove_by_ptr(void*, void*);
 void func_002cff98(void*);
 void func_002ceb08(void);
 void YS__OBJ__prepare_jump_height(void*);
@@ -51,7 +51,7 @@ void dk__Sprite__draw(void*);
 void func_0014b9a8(void*);
 void dk__SpriteMessage__drawMessage(void*);
 void func_0031ffc0(void*);
-void func_002dea80(void*);  // set_vtbl_362d20
+void set_vtbl_362d20(void*);  // set_vtbl_362d20
 
 extern u8 D_00346658;
 extern u8 D_003479a8;

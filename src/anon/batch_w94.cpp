@@ -34,7 +34,7 @@ void kn__Friend__followPlayer(u8* p);  // 0x00110500: definition moved into src/
 }
 // ---- 00136560
 extern "C" {
-s16* func_001aec40(void);  // get_global_1c9408c
+s16* get_global_1c9408c(void);  // get_global_1c9408c
 void* sound_get_wave_filename(s32);
 void* func_00136790(void*, u32*);
 void dk__BGSE__readFileThread(void*, void*, void*);
@@ -123,7 +123,7 @@ u32 func_00177860(u8*);
 s32 YS__ABILITY__get_level(u32, s32);
 s32 YS__OBJ__is_jump(u8*);  // obj_is_enabled
 s32 YS__OBJ__can_control(u8*);  // vtable_call_slot64_flags
-u8* func_001ce300(s32);  // to_1ce2a0_index_minus1
+u8* to_1ce2a0_index_minus1(s32);  // to_1ce2a0_index_minus1
 f32 func_00184a90(u8*);
 u8* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 void func_0016bd60(u8*, s32);
@@ -214,7 +214,7 @@ u8* YS__OBJ__attach(u32 self, u32 own, u32 a, u32 b);
 // ---- 001f04a8
 extern "C" {
 void func_001f0430(u8*, f32*);
-f32 func_002f8b00(f32, f32);  // to_2f9a38
+f32 to_2f9a38(f32, f32);  // to_2f9a38
 extern s32 D_01d9ea9c;
 extern u8* D_01d9e6e0;
 extern s32 D_01d9eab4;

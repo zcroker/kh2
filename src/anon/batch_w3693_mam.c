@@ -14,7 +14,7 @@ extern Ent D2_01dae688[] asm("D_01dae688");
 void Tz__MCard__MakeFname(s32);
 s32 mcard_gftmax_w8017(s32, s32) asm("_ZN2YI5MCARD15GetFileTableMaxEii");
 s32 strcmp(const char*, const char*);
-s32 func_00240440(s32);
+s32 round_up_1024(s32);
 s32 func_002408d0(s32);
 s32 Tz__MCard__ChkFileSize(s32 mode)
 {
@@ -27,7 +27,7 @@ s32 Tz__MCard__ChkFileSize(s32 mode)
     for (i = 0; i < n; i++, r++) {
         if (strcmp(r->name, D_003716e0) && strcmp(r->name, D_003716e8)) {
             Ent* e = D_01dae688;
-            sum += func_00240440(r->val);
+            sum += round_up_1024(r->val);
             if (strcmp(r->name, D_0035ec88) == 0) {
                 if (mode == 0) {
                     { s32 rv = r->val; while (0); /* empty loop: its notes keep r->val loaded before e[2].val, as the original */ if (__builtin_expect(rv >= e[2].val, 0)) cnt++; }

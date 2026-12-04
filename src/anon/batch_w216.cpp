@@ -6,5 +6,5 @@ s32 kn__MotionRAW__getFrameIndex(W216Holder* a, float x);  // 0x001317a8: defini
 
 struct W216Pair { s16 k; s16 v; };
 extern W216Pair D_00374a08[];
-s32 func_0029e7b0(s32 k);  // 0x0029e7b0: definition moved into src/anon/unit_0029d008.cpp
+s32 short_table_lookup(s32 k);  // 0x0029e7b0: definition moved into src/anon/unit_0029d008.cpp
 }

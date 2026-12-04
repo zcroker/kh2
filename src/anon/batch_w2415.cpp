@@ -21,6 +21,6 @@ struct Id3h2c29d8 { u16 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };
 void dk__WM_LANDING__WM_LANDING(u8* t);  // 0x002c29d8: definition moved into src/anon/unit_002c2228.cpp
 // 0028a5a8: list cursor scroll up/down with wrap and grid paging.
 s32 func_0028b040(W1610Lc*);
-s32 func_0028af78(W1610Lc*, s32);
+s32 obj_test_flag_mask(W1610Lc*, s32);
 s32 func_0028a5a8(W1610Lc* l, W1610Pd* p);  // 0x0028a5a8: definition moved into src/anon/unit_00288b00.cpp
 }

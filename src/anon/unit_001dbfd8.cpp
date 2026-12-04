@@ -413,8 +413,8 @@ void func_001dc700(u8* a0, u32 a1) {
 // ---- 001dc738 from src/anon/batch_w32.cpp
 namespace n001dc738 {
 extern u32 D_0034f240 asm("D_0034f240");
-bool func_001dc738(RyjEffectObj* p) asm("func_001dc738");
-bool func_001dc738(RyjEffectObj* p) {
+bool state_gate_flags(RyjEffectObj* p) asm("state_gate_flags");
+bool state_gate_flags(RyjEffectObj* p) {
     u32 fl = p->flags;
     return (fl & 0x400000) || ((D_0034f240 & 0x20) && (u32)p->type != 3) || (bool)(((s32)fl >> 26) & 1);
 }
@@ -422,11 +422,11 @@ bool func_001dc738(RyjEffectObj* p) {
 
 // ---- 001dc790 from src/anon/batch_w33.cpp
 namespace n001dc790 {
-s32 func_001dc738(void*) asm("func_001dc738");
+s32 state_gate_flags(void*) asm("state_gate_flags");
 s32 func_001dc790(RyjEffectObj* p) asm("func_001dc790");
 s32 func_001dc790(RyjEffectObj* p) {
     s32 r = 0;
-    if (func_001dc738(p) || (p->flags & 0x200000)) r = 1;
+    if (state_gate_flags(p) || (p->flags & 0x200000)) r = 1;
     return r;
 }
 }  // namespace n001dc790
@@ -571,8 +571,8 @@ bool EFFECT_is_waiting(u8* self) {
 
 // ---- 001dca20 from src/anon/tiny_leaf.cpp
 namespace n001dca20 {
-u32 func_001dca20(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001dca20jjjj");
-u32 func_001dca20(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 get_bit20_of_field8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19get_bit20_of_field8jjjj");
+u32 get_bit20_of_field8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = ((RyjEffectObj*)r4)->flags;
     r2 = (u32)((s32)r2 >> 20);
@@ -663,8 +663,8 @@ void ryj__EFFECT__set_color(void* fx, u8* rgba)
 // ---- 001dcc00 from src/anon/tiny_wrappers_more.cpp
 namespace n001dcc00 {
 u32 pppSetDrawFirst(u32, u32, u32, u32) asm("_Z15pppSetDrawFirstjjjj");
-u32 func_001dcc00(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001dcc00jjjj");
-u32 func_001dcc00(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 to_1e34e0_field28(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17to_1e34e0_field28jjjj");
+u32 to_1e34e0_field28(u32 a0, u32 a1, u32 a2, u32 a3) {
     return pppSetDrawFirst(((RyjEffectObj*)a0)->mng, a1, a2, a3);
 }
 }  // namespace n001dcc00

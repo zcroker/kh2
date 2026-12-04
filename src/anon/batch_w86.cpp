@@ -14,9 +14,9 @@ extern "C" void TASK_MANAGER__insertTask(LList* l, LNode* n);
 namespace n001058f8 {
 extern "C" {
 extern u8 D_0032bb30[];
-void func_00319bd0(void*); void func_00188e08(void*); void func_00319870(void*); void func_00319930(void*);
-void func_00319d20(void*); void func_00319d30(void*); void func_00319d58(void*); void func_003199d0(void*);
-void func_00319a60(void*); void func_002e7768(void*); void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*); void func_002e77a0(void*);
+void clear_18x64_entries(void*); void func_00188e08(void*); void init_18x4_entries(void*); void func_00319930(void*);
+void zero_two_words(void*); void func_00319d30(void*); void store_zero_byte(void*); void func_003199d0(void*);
+void clear_fixed_blocks(void*); void func_002e7768(void*); void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*); void func_002e77a0(void*);
 }
 struct NoTail { ~NoTail() {} };
 }
@@ -87,7 +87,7 @@ void kn__FriendPersonality__FriendPersonality_base(Obj*);
 void func_0031a060(void*);
 FU* kn__FriendPersonality__getSpecialParam(Obj*, s32);
 void fmatrix_set_identity(void*);
-void func_00117910(Obj*, s32);  // entry64_clear_fields
+void entry64_clear_fields(Obj*, s32);  // entry64_clear_fields
 void func_00117b38(Obj* o);  // 0x00117b38: definition moved into src/anon/unit_001178b8.cpp
 }
 }
@@ -157,7 +157,7 @@ s32 dk__OctDrawFile__findDrawObject(Graph* g, s32 idx, u8* c, s32 depth, s32* be
 namespace n0014ae10 {
 extern "C" {
 extern u8 D_003495c0[], D_003496d0[], D_003497e0[], D_003498f0[], D_00349a00[], D_003494b0[];
-void func_0014a988(void*);  // clear_fields_244_260
+void clear_fields_244_260(void*);  // clear_fields_244_260
 void func_0014ad58(void);
 void func_00102c18(s32, s32, void (*)(void));
 void func_0014ac48(void);
@@ -179,7 +179,7 @@ void YS__VM__dtor(void*);
 void func_0016c7d8(void*);
 void ryj__PAX__kill_all(void*);
 void ryj__PAX__ensure(void*);
-void func_0016a2b0(Obj*);  // clear_15_words_at1976
+void clear_15_words_at1976(Obj*);  // clear_15_words_at1976
 s32 func_001c0cd8(Obj*);
 void func_001c0e60(Obj*);
 void YS__OBJ___OVR_leave(Obj* o);  // 0x0016b668: definition moved into src/anon/unit_00169f98.cpp
@@ -222,7 +222,7 @@ extern "C" {
 Hdr* YS__AREADATA__GetUnitData(void*);
 Item* YS__UNIT_GROUP__operator_new(s32);
 void func_00199aa0(Item*, void*, u8*);
-void* func_00182780(s32);
+void* pool_alloc(s32);
 void func_001827e8(void*, void*, Item*, u8);
 // 001829b0: moved to src/anon/unit_00182780.cpp
 }
@@ -301,7 +301,7 @@ void YS__ACTION_HANG__control(Obj* o, Ent* e);  // 0x00195d00: definition moved 
 namespace n001a2a50 {
 extern "C" {
 void* YS__ITEM_TABLE__Get(s32);  // table24_find_by_id
-s32 func_001a3888(s32);  // id_in_range_5_7_131
+s32 id_in_range_5_7_131(s32);  // id_in_range_5_7_131
 void* func_001a8bd0(s32);
 s32 func_001a8c10(void*, s32);
 void YS__ITEM__UseSub(void*, s32, s32, s32);
@@ -415,7 +415,7 @@ extern "C" {
 extern Tbl* D_0035de4c;
 s32 func_002baa20(s32);
 void func_002baa48(s32);
-void func_00232718(void);  // decrement_global_clamped
+void decrement_global_clamped(void);  // decrement_global_clamped
 void func_002278e0(Obj*);
 void sa__EVENT__audio_free(void);  // 0x00232988: definition moved into src/anon/unit_00231500.cpp
 }
@@ -494,8 +494,8 @@ extern s8* D_0035f1fc;
 void func_00293bd0(s32, s32, s32);
 s32 Tz__JmWorldSel__GetId2Info(s32);
 s32 func_002941d8(s32);
-s32 func_00296f90(void);  // get_global_36f598
-s32 func_00296f80(void);  // get_global_36f594
+s32 get_global_36f598(void);  // get_global_36f598
+s32 get_global_36f594(void);  // get_global_36f594
 void Tz__Jiminy__LoadData(s32 m);  // 0x00274cf0: definition moved into src/anon/unit_002748a0.cpp
 }
 }
@@ -540,7 +540,7 @@ struct Rec { u8 f0, f1, kind; };
 extern "C" {
 extern u32* D_0035f2e4;
 Rec* YS__ITEM_TABLE__Get(s32);  // table24_find_by_id
-s32 func_00285d18(u8);
+s32 byte_list_contains(u8);
 s32 Tz__CmNewFlg__isItemNew(s32 id);  // 0x00285d58: definition moved into src/anon/unit_002853b8.cpp
 }
 }
@@ -570,7 +570,7 @@ struct Def { s16 anim; s16 f2; s16 f4; };
 union N16 { s16 v; s32 i; };
 struct Obj { u8 p0[4]; N16 n; u8 p8[6]; s16 f14; u8 p16[24]; Spr** sprs; };
 extern "C" {
-Def* func_0028ac98(Obj*, s32);  // lookup_by_index_align
+Def* lookup_by_index_align(Obj*, s32);  // lookup_by_index_align
 void func_00138c10(Spr*, s32);
 void func_0028a980(Obj* o);  // 0x0028a980: definition moved into src/anon/unit_00288b00.cpp
 }
@@ -670,7 +670,7 @@ struct Obj { u8 p0[8]; s32 f8; };
 extern "C" {
 QWord* Ti__Path__calc_curve_speed(Obj*, QWord*);  // ring_advance_index
 Pt* func_002cb8e0(Obj*);
-s32 func_002cb920(Obj*);  // get_sum_fields_minus1
+s32 get_sum_fields_minus1(Obj*);  // get_sum_fields_minus1
 void func_002cd428(Obj* o, QWord* p);  // 0x002cd428: definition moved into src/taito/path.cpp
 }
 }

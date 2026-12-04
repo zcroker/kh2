@@ -18,7 +18,7 @@ s32 func_0028af88(s32);
 void func_0028b1e8(s32, s32);
 s32 func_0028afa8(s32);
 void Tz__Select__SetPageMode(s32, s32);
-void func_0028b248(s32, s32);
+void set_field28_half(s32, s32);
 void Tz__JmDic__UpdateHelpMess(void);
 void func_00287cc0(s32);
 void func_00287f90(s32);
@@ -33,7 +33,7 @@ void func_0029e258(s32);
 void func_00287c00(s32);
 void Tz__JmDic__ZoomYrot(s32);
 s32 func_00288040(void);
-void func_00288018(void);
+void global_zero_4dwords(void);
 void Tz__JmDic__CtrlZoom(void);  // 0x0029c5c8: definition moved into src/anon/unit_0029ba88.cpp
 }
 

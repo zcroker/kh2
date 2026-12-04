@@ -147,8 +147,8 @@ void func_001aade8(S1aae28* s, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, 
 // 001aae28 (from src/anon/batch_w22.cpp)
 namespace n001aae28 {
 struct S1aae28 { u32 a, b, c, d; u8 e, f, g, h; u32 j; u32 i; };
-void func_001aae28(S1aae28* s, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 j, u32 i) asm("func_001aae28");
-void func_001aae28(S1aae28* s, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 j, u32 i) {                        
+void obj_init_from_6args(S1aae28* s, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 j, u32 i) asm("obj_init_from_6args");
+void obj_init_from_6args(S1aae28* s, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 j, u32 i) {                        
     s->a = a;
     s->b = b;
     s->c = c;

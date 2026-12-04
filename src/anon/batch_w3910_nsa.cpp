@@ -35,7 +35,7 @@ PrtReq* ppp_spr_buffer_a(void);
 PrtReq* ppp_spr_buffer_b(void);
 PrtReq* ppp_spr_buffer_flip(void);
 void func_0021cdd0(u8*, PrtReq*);
-void func_001e7538(void);
+void hw_regs_setup(void);
 void func_0020e0a0(void);
 
 

@@ -26,7 +26,7 @@ YI::IMAGE D_0034af40;
 YI::SEQUENCE D_0034b0e0;
 
 extern "C" {
-void func_00236788(void*);  // to_236830
+void to_236830(void*);  // to_236830
 s32 func_00239d30(void*, u32);
 s32 func_00239d10(void*);
 u8* func_0014aba8(void);
@@ -68,7 +68,7 @@ void dk__KeyHoleJumpEffect__out(void) {
 
 void dk__KeyHoleJumpEffect__jumpEffectIn_task(u32 a0) {
     if (!dk__JumpEffect__outIsExist(a0)) { TASK__kill(a0); func_0013f048(); }
-    func_00236788(&D_0034af40);
+    to_236830(&D_0034af40);
     if (!(u8)func_00239d30(&D_0034b0e0, D_0034b0e0.loop) && !func_00239d10(&D_0034b0e0)
         && !*(s32*)(func_0014aba8() + 252)) { TASK__kill(a0); func_0013f048(); }
     YI__SEQUENCE__Control(&D_0034b0e0);

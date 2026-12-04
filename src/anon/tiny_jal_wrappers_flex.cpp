@@ -54,7 +54,7 @@ extern "C" u32 YS_OBJ_is_hover(u32, u32, u32, u32) asm("_ZN2YS3OBJ8is_hoverEv");
 u32 YS__SHEET__get_level(u32, u32, u32, u32);
 extern "C" u32 YS_EFFECT_GetSystemPax(u32, u32, u32, u32) asm("_ZN2YS6EFFECT12GetSystemPaxEv");
 u32 YS__MAGIC__Start(u32, u32, u32, u32);
-u32 func_001a8b28(u32, u32, u32, u32);  // get_data_1c7cc10
+u32 get_data_1c7cc10(u32, u32, u32, u32);  // get_data_1c7cc10
 u32 func_001abe48(u32, u32, u32, u32);
 u32 YS__OBJ__can_look_2(u32, u32, u32, u32);
 u32 YS__OBJ__can_look(u32, u32, u32, u32);
@@ -68,7 +68,7 @@ u32 func_001c8948(u32, u32, u32, u32);
 u32 YS__PRIZE_CA__Vacuum(u32, u32, u32, u32);
 u32 YS__MISSION2D__init(u32, u32, u32, u32);  // obj_init_28bytes
 u32 func_001d1698(u32, u32, u32, u32);
-u32 func_001d2110(u32, u32, u32, u32);
+u32 obj_set_clamped_index(u32, u32, u32, u32);
 extern "C" u32 YS_MISSION_ResetComboCounter(u32, u32, u32, u32) asm("_ZN2YS7MISSION17ResetComboCounterEi");
 u32 YS__MISSION__GetMaxComboCounter(u32, u32, u32, u32);
 u32 YS__MISSION__GetComboCounter(u32, u32, u32, u32);

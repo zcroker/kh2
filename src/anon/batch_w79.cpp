@@ -153,7 +153,7 @@ void dk__INFORMATION__openGetMunny(u8);
 void func_00242500(u8);
 s32 func_002f79c8(s32);
 s32 sceCdRead(u32, u32, void*, void*);
-void func_001ae678(void);  // to_306698_arg10
+void to_306698_arg10(void);  // to_306698_arg10
 void func_001ae620(void);
 s32 func_002f7dc8(void);
 void func_001ae650(void);
@@ -215,7 +215,7 @@ void func_0022bda0(void*, s32, s32);
 extern s32 D_0035de64;
 extern s32 D_0035f680[];
 extern struct Rec40* D_0035f660;
-u32* func_002b6118(u32);
+u32* entry_ptr_12(u32);
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, u32, s32, u32);
 void YS__MESSAGEDRAW__draw(void*, s32, s32, s32);
 extern u8 D_0035e238[];
@@ -246,11 +246,11 @@ extern struct KG* D_01d9e6e4;
 union FH { f32 f; s16 h; };
 void sceVu0ApplyMatrix(union FH*, void*, union FH*);
 void* func_0014e638(void*);
-void* func_0014e648(void*);  // ptr_add752
+void* ptr_add752(void*);  // ptr_add752
 void func_00166968(void*, s32, s32, s32, s32, s32, s32, s32);
 void func_0014db78(void*, s32, s32, s32, s32, s32, s32);
-void func_0014dd60(void*, s32, s32, s32);  // store_3bytes_470
-void func_0014dda0(void*, s32);  // store_byte_473
+void store_3bytes_470(void*, s32, s32, s32);  // store_3bytes_470
+void store_byte_473(void*, s32);  // store_byte_473
 void func_0014dd18(void*);
 void func_0014e2c0(void*);
 void func_00102788(u32, s32, s32, void (*)(void));
@@ -259,7 +259,7 @@ extern u8 D_00349f00[];
 extern u32 D_0032b91c;
 void dk__GAUGE_PLAYER__checkHPold(u32);
 void func_00138c10(u32, u32);
-u32 func_00155d58(u32, s32);  // table_word_indexed_by_3
+u32 table_word_indexed_by_3(u32, s32);  // table_word_indexed_by_3
 void dk__FACE__setFaceType_2(u32, s32, u32);
 s32 func_001581a8(u32);
 s32 func_002ba358(void);

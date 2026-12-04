@@ -35,10 +35,10 @@ u8* func_0013bb58(W1639Cmd*, W1639Menu*, s32, s32, u8, s32, s32);
 u8* YS__COMMAND_ELEM__Get(u16);
 void dk__COMMAND_DRAW__checkOverRide(W1639Cmd*, W1639Entry*, s32, s32, u8*, s32, s32*, s32*);
 s32 func_00192048(s32);
-s32 func_0013b988(W1639Cmd*, W1639Menu*, s32, s32, s32, s32);
+s32 table_by_arg_flags(W1639Cmd*, W1639Menu*, s32, s32, s32, s32);
 W1639Sprite* dk__COMMAND_DRAW__open(f32, W1639Cmd*, s32, s32, void*, u8, s32, s32, s32, s32, s32);
 void dk__COMMAND_DRAW__drawCurrent(W1639Cmd*, W1639Menu*, s32, s32, u8, s32, s32, s32, W1639Entry*);
-s32 func_0013bc40(W1639Cmd*, s32);
+s32 is_zero_arg(W1639Cmd*, s32);
 void dk__COMMAND_DRAW__recom(W1639Cmd*, s32);
 
 // Draws one column of a menu: one sprite per entry, the selected entry is passed to dk__COMMAND_DRAW__drawCurrent.

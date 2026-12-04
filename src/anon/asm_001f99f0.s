@@ -191,7 +191,7 @@ func_001f99f0:
 	move	$5,$22
 	jal	sceVu0SubVector
 	move	$6,$30
-	jal	func_002229a0
+	jal	vec3_length
 	move	$4,$21
 	lw	$14,496($20)
 	mov.s	$f20,$f0

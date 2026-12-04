@@ -166,9 +166,9 @@ void SpriteImage_change(void* self, void* data) {
 
 // ---- 001386c8 gap: slot 2 of the vtable at 0x347e78
 namespace n001386c8 {
-void func_00236788(u8*) asm("func_00236788");
+void to_236830(u8*) asm("to_236830");
 void func_001386c8(u8* p) asm("func_001386c8");
-void func_001386c8(u8* p) { func_00236788(p + 32); }
+void func_001386c8(u8* p) { to_236830(p + 32); }
 }  // namespace n001386c8
 
 // ---- 001386e0 from src/anon/batch_w45.cpp

@@ -2,8 +2,8 @@
 # Transcribed from the retail disassembly; calls with a func_ symbol are referenced through it.
 # Replace with C/C++ after 100%.
 #   dk__OctCollFile__collideWithWorld: sphere-vs-collision-face sweep (sibling of 00162c28/001632c0/00164718): loop 1 over the
-#     face list (func_00162b18 plane test, dk__OctCollFile__createPolygon poly, dk__Aabbox__Aabbox_4/dk__Aabbox__intersectInBox box test,
-#     func_00162bb0 hit, func_0031e208 report, VU0 m80/m144 transforms when b209 is clear), deferring
+#     face list (vec3_dot_plus_scale plane test, dk__OctCollFile__createPolygon poly, dk__Aabbox__Aabbox_4/dk__Aabbox__intersectInBox box test,
+#     func_00162bb0 hit, gpr_field_update report, VU0 m80/m144 transforms when b209 is clear), deferring
 #     missed faces to a u16[1024] stack list; loop 2 retries them with func_00162c28 edge/vertex hits.
 #     Closest C: ~/re/kh2/tmp.w3959/best_00163898.cpp (_mam, = best/00163898_w3946_mam.cpp, 568 lines
 #     off): loop 1 hoists a different set of matrix pointers and float constants, so registers and stack
@@ -147,7 +147,7 @@ dk__OctCollFile__collideWithWorld:
 	sll	$15,$15,0x4
 	addu	$14,$14,$15
 	sw	$14,2256($29)
-	jal	func_00162b18
+	jal	vec3_dot_plus_scale
 	lw	$5,2256($29)
 	beqz	$2,.L00163c5c
 	move	$4,$17
@@ -220,7 +220,7 @@ dk__OctCollFile__collideWithWorld:
 	lw	$5,2236($29)
 	move	$6,$20
 	move	$7,$21
-	jal	func_0031e208
+	jal	gpr_field_update
 	move	$8,$29
 	lbu	$14,209($17)
 	andi	$15,$14,0xff
@@ -288,7 +288,7 @@ dk__OctCollFile__collideWithWorld:
 	addiu	$6,$29,2224
 	sll	$15,$15,0x4
 	addu	$16,$14,$15
-	jal	func_00162b18
+	jal	vec3_dot_plus_scale
 	move	$5,$16
 	beqz	$2,.L00163d9c
 	move	$5,$18
@@ -313,7 +313,7 @@ dk__OctCollFile__collideWithWorld:
 	move	$6,$20
 	move	$7,$21
 	move	$4,$17
-	jal	func_0031e208
+	jal	gpr_field_update
 	move	$8,$29
 	lui	$14,%hi(D_0036b4bc)
 	lwc1	$f0,16($19)
@@ -541,7 +541,7 @@ dk__OctCollFile__collideWithWorld:
 	move	$4,$17
 	move	$6,$16
 	move	$7,$18
-	jal	func_0031e208
+	jal	gpr_field_update
 	move	$8,$29
 	lbu	$14,209($17)
 	andi	$15,$14,0xff
@@ -611,7 +611,7 @@ dk__OctCollFile__collideWithWorld:
 	move	$6,$16
 	move	$7,$18
 	move	$4,$17
-	jal	func_0031e208
+	jal	gpr_field_update
 	move	$8,$29
 	addiu	$14,$29,2128
 	addiu	$15,$29,2160
@@ -780,7 +780,7 @@ dk__OctCollFile__collideWithWorld:
 	sll	$15,$15,0x4
 	addu	$14,$14,$15
 	sw	$14,2280($29)
-	jal	func_00162b18
+	jal	vec3_dot_plus_scale
 	lw	$5,2280($29)
 	beqz	$2,.L00163c5c
 	move	$4,$17
@@ -853,7 +853,7 @@ dk__OctCollFile__collideWithWorld:
 	lw	$5,2236($29)
 	move	$6,$20
 	move	$7,$21
-	jal	func_0031e208
+	jal	gpr_field_update
 	move	$8,$29
 	lbu	$14,209($17)
 	andi	$15,$14,0xff

@@ -14,11 +14,11 @@ struct Tex2e6210 {
     u64 tex0 __attribute__((aligned(4)));
 };
 void kn__VU1Draw__makeSendImagePacket(void*, s32, s32, s32, s32, s32, s32, s32, void*);
-void func_00133c60(void*, void*, s32, s32, s32);
+void forward_sub24_to_133980(void*, void*, s32, s32, s32);
 
 struct Clut2e6210 { u8 b[276]; };
-static inline void ld1(void* co, void* pkt, s32 cbp, s32 h, void* data) { kn__VU1Draw__makeSendImagePacket(co, cbp, 64, 0, 0, 16, h, 0, data); func_00133c60(pkt, co, 0, 0, 0); }
+static inline void ld1(void* co, void* pkt, s32 cbp, s32 h, void* data) { kn__VU1Draw__makeSendImagePacket(co, cbp, 64, 0, 0, 16, h, 0, data); forward_sub24_to_133980(pkt, co, 0, 0, 0); }
 static inline void ld2(void* co, s32 cbp, s32 h, void* data) { kn__VU1Draw__makeSendImagePacket(co, cbp, 64, 0, 0, 16, h, 0, data); }
-static inline void ld3(void* pkt, void* co) { func_00133c60(pkt, co, 0, 0, 0); }
+static inline void ld3(void* pkt, void* co) { forward_sub24_to_133980(pkt, co, 0, 0, 0); }
 void Ti__Tim2__make_packet(Tex2e6210* t, void* pkt, s32 tbp);  // 0x002e6210: definition moved into src/anon/unit_002e5f70.cpp
 }

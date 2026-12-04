@@ -314,7 +314,7 @@ Tz__JmBattle__SetupInfo:
 	lw	$4, %lo(D_0035f200)($14)	# 2a5a28
 	lui	$15,%hi(D_0035f200)	# 2a5a2c
 	li	$5,9	# 2a5a30
-	jal	func_0028b248	# 2a5a34
+	jal	set_field28_half	# 2a5a34
 	lw	$4, %lo(D_0035f200)($15)	# 2a5a38
 	lui	$14,%hi(D_0035f200)	# 2a5a3c
 .L002a5a40:

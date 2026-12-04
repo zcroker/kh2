@@ -385,7 +385,7 @@ struct Hit2d5200 { u8 pad[16]; O2d5200* other; u8 pad2[8]; s32 f28; };
 extern G2d5200* g2d5200_game asm("D_00361f60");
 extern V2d5200 g2d5200_zero asm("D_0034eef0");
 V2d5200 o2d5200_0016bda8(O2d5200*) asm("_Z23YS__OBJ__get_target_posjjjj");
-s32 func_002d51f0(O2d5200*);
+s32 obj_state_is_14(O2d5200*);
 void YS__MOTION__start_2(void*, s32, f32, f32);
 void o2d5200_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 s32 o2d5200_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
@@ -944,9 +944,9 @@ struct Obj123e30 {
     u8* p268;
 };
 Mdl123e30* kn__ModelMulti__getModel(Mdl123e30*, s32);
-void func_0011c2d0(Obj123e30*);
+void obj_clear_16_onwards(Obj123e30*);
 u8* kn__ModelSKL__setDMATagBuffer(Mdl123e30*, Obj123e30*, u8*, u8*, s32);
-void func_0011eef8(Mdl123e30*, Obj123e30*);
+void obj_init_and_call(Mdl123e30*, Obj123e30*);
 Obj123e30* func_00123e30(Mdl123e30* mdl, Alloc123e30* al);  // 0x00123e30: definition moved into src/anon/unit_00123990.cpp
 
 struct V1253c0 {
@@ -1081,7 +1081,7 @@ void Tz__CmSLBase__UpdateListMess(s32);
 s32 func_00233e60(void);
 void func_00234570(s32, s32);
 void Tz__Select__SetPageMode(s32, s32);
-void func_0028b248(s32, s32);
+void set_field28_half(s32, s32);
 void func_00287cc0(s32);
 
 void Tz__CmSLBase__SetupList(s32 arg0, s32 arg1);  // 0x002b5188: definition moved into src/anon/unit_002b3ac8.cpp

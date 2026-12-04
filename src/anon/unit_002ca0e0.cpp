@@ -429,13 +429,13 @@ u32 func_00236ca8(...) asm("func_00236ca8");
 u8* func_0028c2c8(...) asm("func_0028c2c8");
 s32 func_0023aa98(...) asm("func_0023aa98");
 u32 func_00138c68(...) asm("func_00138c68");
-u32 func_00324bc0(...) asm("func_00324bc0");
+u32 obj_ctor_copy(...) asm("obj_ctor_copy");
 s32 func_0023aa18(...) asm("func_0023aa18");
 s32 func_0023aa38(...) asm("func_0023aa38");
 u32 Tz__Select__Set(...) asm("Tz__Select__Set");
 u32 func_00239870(...) asm("func_00239870");
 u32 Tz__Select__SetCurrent(...) asm("Tz__Select__SetCurrent");
-u32 func_0028b078(...) asm("func_0028b078");
+u32 obj_setup_from_args(...) asm("obj_setup_from_args");
 // obj_setup_from_args
 u32 Tz__Select__SetSelectMax(...) asm("Tz__Select__SetSelectMax");
 // obj_set_field22_from_arg
@@ -470,7 +470,7 @@ void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) {
         o = v->field_18;
         func_00138c68(v, 0, func_0023aa98(o) * i);
         v->field_1b0 = 2;
-        func_00324bc0(buf, o);
+        obj_ctor_copy(buf, o);
         a = -func_0023aa18(buf);
         b = -func_0023aa38(buf);
         v->field_19c = a;
@@ -479,7 +479,7 @@ void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) {
         func_00239870(buf);
     }
     Tz__Select__SetCurrent(s2, 0, 1, 0, 2);
-    func_0028b078(s2, 1, 2);  // obj_setup_from_args
+    obj_setup_from_args(s2, 1, 2);  // obj_setup_from_args
     Tz__Select__SetSelectMax(s2, 2);  // obj_set_field22_from_arg
     func_00288f48(s2, 16, 32, 64, 128);
     Tz__MenuCursor__SetPri(30040, -1);

@@ -666,7 +666,7 @@ void func_001f04a0(void) {}
 // 001f04a8 (was src/anon/batch_w94.cpp)
 namespace n001f04a8 {
 void func_001f0430(u8*, f32*) asm("func_001f0430");
-f32 func_002f8b00(f32, f32) asm("func_002f8b00");
+f32 to_2f9a38(f32, f32) asm("to_2f9a38");
 // to_2f9a38
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
 extern u8* D_01d9e6e0 asm("D_01d9e6e0");
@@ -689,8 +689,8 @@ void pppDrawMdlLoop(u8* self, u8* ent, u8* desc) {
     s[1] += s[2];
     s[5] += s[6];
     s[4] += s[5];
-    s[1] = func_002f8b00(s[1], 32768.0f);  // to_2f9a38
-    s[4] = func_002f8b00(s[4], 32768.0f);  // to_2f9a38
+    s[1] = to_2f9a38(s[1], 32768.0f);  // to_2f9a38
+    s[4] = to_2f9a38(s[4], 32768.0f);  // to_2f9a38
 }
 }  // namespace n001f04a8
 

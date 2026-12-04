@@ -68,7 +68,7 @@ void Tz__JmDic__ChkScrollMark(void);
 void func_00276690(s32 a);
 void func_0028af28(void *s, s32 a);
 u8 *func_00294000(s32 a);
-s32 func_002943b0(u8 *p);
+s32 test_bit_global_array(u8 *p);
 u32 func_0028af88(void *s);
 void func_0028af18(void *s, u32 a);
 void func_0028b1e8(void *s, s32 a);

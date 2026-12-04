@@ -10,7 +10,7 @@ struct MgrW2378 {
     u8 pad2[0x4364 - 0xc44]; TblW2378 tbl[(0x536c - 0x4364) / 8]; volatile s32 cur;
 };
 extern "C" {
-void func_00147c78(MgrW2378*, NodeW2378*, f32);  // copy_bytes_232_to_12
+void copy_bytes_232_to_12(MgrW2378*, NodeW2378*, f32);  // copy_bytes_232_to_12
 
 // Queues every enabled node of the tree (flag 4 + table bit) and counts it for the current slot.
 void func_00147ca0(MgrW2378* m, NodeW2378* n, f32 t);  // 0x00147ca0: definition moved into src/anon/unit_00147140.cpp

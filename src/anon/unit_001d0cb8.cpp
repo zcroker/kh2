@@ -76,7 +76,7 @@ void func_001d0eb8(W93Pl*) asm("func_001d0eb8");
 void func_001991a8(s32, s32) asm("func_001991a8");
 void YS__CHANGEFORM__Dead(W93Pl*) asm("YS__CHANGEFORM__Dead");
 s32 func_001c8b48(void) asm("func_001c8b48");
-s32 func_001bbb50(void) asm("func_001bbb50");
+s32 type_is_2_or_25(void) asm("type_is_2_or_25");
 s32 func_001c8ab0(void) asm("func_001c8ab0");
 void func_001d1408(W93Pl*) asm("func_001d1408");
 void func_001af328(W93Pl*) asm("func_001af328");
@@ -107,7 +107,7 @@ void func_001d0d60(W93Pl* p)
         func_001af328(p);
         return;
     }
-    if (func_001bbb50()) {                    
+    if (type_is_2_or_25()) {                    
         func_001d0eb8(p);
         func_001af360(p);
         return;
@@ -192,7 +192,7 @@ inline void* operator new(unsigned int, void* p) { return p; }
 struct T1d1 { u16 f0, f2, bit; u16 pad[5]; u16 id; };
 struct B1d1 { u32 w[8]; };
 s32 YS__PLAYER__is_changing(u8*) asm("YS__PLAYER__is_changing");
-s32 func_001a2478(u32) asm("func_001a2478");
+s32 count_div4_compare(u32) asm("count_div4_compare");
 u32* func_00177860(u8*) asm("func_00177860");
 T1d1* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 void* YS__COMMAND_ELEM__Get(u16) asm("YS__COMMAND_ELEM__Get");
@@ -202,7 +202,7 @@ void YS__PLAYER_COMMAND__override(u32, s32, u16, B1d1*, s32, s32) asm("YS__PLAYE
 extern u16 D_0036e390[] asm("D_0036e390");
 s32 func_001d1070(u8* self) asm("func_001d1070");
 s32 func_001d1070(u8* self) {
-    if (YS__PLAYER__is_changing(self) || !func_001a2478(*(u32*)(self + 1164))) return 0;
+    if (YS__PLAYER__is_changing(self) || !count_div4_compare(*(u32*)(self + 1164))) return 0;
     u32* bits = func_00177860(self);
     u16* ids = D_0036e390;
     for (u32 i = 0; i < 4; i++) {

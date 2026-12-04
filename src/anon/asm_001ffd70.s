@@ -210,7 +210,7 @@ func_001ffd70:
 	move	$5,$22
 	jal	sceVu0SubVector
 	addiu	$6,$29,144
-	jal	func_002229a0
+	jal	vec3_length
 	move	$4,$21
 	lw	$15,496($20)
 	mov.s	$f21,$f0

@@ -14,7 +14,7 @@ u32 YS__PRIZE__PRIZE(u32, u32, u32, u32);
 u32 func_001ae9a0(u32, u32, u32, u32);
 u32 YS__ZAKO__ZAKO_base(u32, u32, u32, u32);
 u32 func_001baa58(u32, u32, u32, u32);
-u32 func_001c10f8(u32, u32, u32, u32);  // request_pool_block64
+u32 request_pool_block64(u32, u32, u32, u32);  // request_pool_block64
 u32 YS__MUTEX__is_lock(u32, u32, u32, u32);
 u32 func_001d3350(u32, u32, u32, u32);
 u32 func_001db8f8(u32, u32, u32, u32);
@@ -22,7 +22,7 @@ u32 func_002361d0(u32, u32, u32, u32);
 u32 func_00239870(u32, u32, u32, u32);
 u32 Tz__MultiSeq__DeleteSeqArray(u32, u32, u32, u32);
 u32 Ti__MGObj__release_work(u32, u32, u32, u32);
-u32 func_002cfeb0(u32, u32, u32, u32);  // obj_init_field1416_bit800
+u32 obj_init_field1416_bit800(u32, u32, u32, u32);  // obj_init_field1416_bit800
 u32 func_002d0ea8(u32, u32, u32, u32);
 u32 Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(u32, u32, u32, u32);
 u32 func_002f5d18(u32, u32, u32, u32);
@@ -155,7 +155,7 @@ u32 func_002d69c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d69c8: definition mo
 
 u32 func_002db680(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002db680: definition moved into src/anon/unit_002da040.cpp
 
-u32 func_002db6b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002db6b0: definition moved into src/anon/unit_002da040.cpp
+u32 obj_ctor_basic(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002db6b0: definition moved into src/anon/unit_002da040.cpp
 
 u32 Ti__MGJumpPlayer__ctor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002dd6d0: definition moved into src/anon/unit_002dd650.cpp
 
@@ -163,7 +163,7 @@ u32 Ti__MGJumpPooh__MGJumpPooh(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002dd700: 
 
 u32 func_002de750(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002de750: definition moved into src/anon/unit_002de3c8.cpp
 
-u32 func_002de788(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002de788: definition moved into src/anon/unit_002de3c8.cpp
+u32 obj_ctor_arg(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002de788: definition moved into src/anon/unit_002de3c8.cpp
 
 u32 sceCdChgSys(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002f7fe8: definition moved into src/sdk/libcdvd_002f77b0.c
 

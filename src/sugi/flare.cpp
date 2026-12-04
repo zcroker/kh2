@@ -89,7 +89,7 @@ s32 D_01e2bfa4;
 s32 YS__OBJ__is_exist(void*);
 void* func_0016bba8(void*, s32, void*);
 void YS__COLLISION__set(COLLISION*, void*, void*);
-s32 func_0018a550(COLLISION*, COLLISION*);
+s32 state_dispatch_0_1_3(COLLISION*, COLLISION*);
 void func_0018a7d0(COLLISION*, COLLISION*, VEC*);
 double fptodp(f32);           // float_to_double
 s32 dpcmp(double, double);   // double_compare
@@ -145,7 +145,7 @@ void func_002e93b0(FLARE_OBJ* self) {
     VEC push;
     FLARE_OBJ* o = 0;
     while ((o = func_002e97b8(o)) != 0) {
-        if (o != self && func_0018a550(&self->col, &o->col)) {
+        if (o != self && state_dispatch_0_1_3(&self->col, &o->col)) {
             func_0018a7d0(&self->col, &o->col, &push);
             Ts__FLARE__set_pos(o, VEC(o->pos) + push * 0.5f);
             Ts__FLARE__set_pos(self, VEC(self->pos) + push * -0.5f);
@@ -153,7 +153,7 @@ void func_002e93b0(FLARE_OBJ* self) {
     }
     s32 i;
     for (i = 0; i < D_01e2bfb0.count; i++) {
-        if (func_0018a550(&self->col, &D_01e2bfb0.e[i])) {
+        if (state_dispatch_0_1_3(&self->col, &D_01e2bfb0.e[i])) {
             func_0018a7d0(&self->col, &D_01e2bfb0.e[i], &push);
             Ts__FLARE__set_pos(self, VEC(self->pos) - push);
         }

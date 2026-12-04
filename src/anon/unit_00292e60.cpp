@@ -549,7 +549,7 @@ void func_002937c0(void) {
 // 00293848 (gap: party member task)
 namespace g00293848 {
 u32* func_001a8bd0(s32) asm("func_001a8bd0");
-s32 func_001a8bf8(void*, s32) asm("func_001a8bf8");
+s32 get_bits5_at(void*, s32) asm("get_bits5_at");
 u32 func_002812c8(s32) asm("func_002812c8");
 void YS__OBJENTRY__ReadRequest(u32, u32, u32) asm("YS__OBJENTRY__ReadRequest");
 void func_00170888(u32) asm("func_00170888");
@@ -558,7 +558,7 @@ void task(u32 a0) {
     u32* m = func_001a8bd0(-1);
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (func_001a8bf8(m, i) != 18) {
+        if (get_bits5_at(m, i) != 18) {
             YS__OBJENTRY__ReadRequest(func_002812c8(i) | 0x20000000, 5100, 30);
         }
     }
@@ -599,7 +599,7 @@ u32 ChgMember::isLoadFinish() {
 // 00293948 (was src/anon/batch_w110.cpp)
 namespace n00293948 {
 struct JmSrc { u8 pad[18]; u16 f18; u16 f20; };
-JmSrc* func_001a8b28(void) asm("func_001a8b28");
+JmSrc* get_data_1c7cc10(void) asm("get_data_1c7cc10");
 struct ReqObj { u32 f0; u32 f4; u32 f8; u32 f12; };
 struct SysA { u32 f0; u32 f4; };
 struct Tbl16 { u8 pad[16]; u16 v[1]; };
@@ -607,7 +607,7 @@ extern u8 D_0035f4f8 asm("D_0035f4f8");
 extern void* D_0035f4f4 asm("D_0035f4f4");
 void* func_001a8bd0(s32) asm("func_001a8bd0");
 void func_00170320(s32) asm("func_00170320");
-s32 func_001a8bf8(void*, s32) asm("func_001a8bf8");
+s32 get_bits5_at(void*, s32) asm("get_bits5_at");
 // get_bits5_at
 void YS__MEMBER__swap(void*, s32, s32) asm("YS__MEMBER__swap");
 // swap_bytes
@@ -626,19 +626,19 @@ u8 Tz__ChgMember__ChkChangeMember(void) {
     if (D_0035f4f8) return D_0035f4f8;
     func_00170320(5100);
     D_0035f4f8 = 1;
-    if (func_001a8bf8(cur, 1) != func_001a8bf8(D_0035f4f4, 1) && func_001a8bf8(cur, 2) != func_001a8bf8(D_0035f4f4, 2))
+    if (get_bits5_at(cur, 1) != get_bits5_at(D_0035f4f4, 1) && get_bits5_at(cur, 2) != get_bits5_at(D_0035f4f4, 2))
         YS__MEMBER__swap(cur, 1, 2);  // swap_bytes
-    s32 k = func_001a8bf8(cur, 3);  // get_bits5_at
+    s32 k = get_bits5_at(cur, 3);  // get_bits5_at
     if (k != 18) {
         s32 i;
         for (i = 0; i < 4; i++) {
-            if (i != 0 && func_001a8bf8(D_0035f4f4, i) == k) break;
+            if (i != 0 && get_bits5_at(D_0035f4f4, i) == k) break;
         }
         if (i != 3) {
             if (func_00253598()) {
                 ReqObj* o = TASK_MANAGER__create_thread(func_00103eb0()->f4, 0, 0x222e0, (void*)func_00293b08, 6144);
-                Tbl16* t = (Tbl16*)func_001a8b28();  // get_data_1c7cc10
-                u16 v = t->v[func_001a8bf8(func_001a8bd0(-1), 3)];
+                Tbl16* t = (Tbl16*)get_data_1c7cc10();  // get_data_1c7cc10
+                u16 v = t->v[get_bits5_at(func_001a8bd0(-1), 3)];
                 o->f4 = func_0017e668(func_001a8c10(func_001a8bd0(-1), i));
                 o->f8 = v;
                 o->f12 = func_001a8c10(func_001a8bd0(-1), i);
@@ -1123,10 +1123,10 @@ extern u32* D_0035f578 asm("D_0035f578");
 /*TARGET 002943b0*/
 // 0x001aa6f0: definition moved into src/anon/unit_001a9130.cpp
 
-u32 func_002943b0(u32 a0) asm("_Z13func_002943b0j");
+u32 test_bit_global_array(u32 a0) asm("_Z21test_bit_global_arrayj");
 // 0x001aa6f0: definition moved into src/anon/unit_001a9130.cpp
 
-u32 func_002943b0(u32 a0) {  // test_bit_global_array
+u32 test_bit_global_array(u32 a0) {  // test_bit_global_array
     u32 bit = *(u16*)(a0 + 4);
     return (D_0035f578[bit >> 5] & (1 << (bit & 31))) != 0;
 }
@@ -1287,7 +1287,7 @@ void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent
 s32 func_0028af88(s32) asm("func_0028af88");
 void func_0028af18(s32, s32) asm("func_0028af18");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
-void func_0028b078(s32, s32, s32) asm("func_0028b078");
+void obj_setup_from_args(s32, s32, s32) asm("obj_setup_from_args");
 void Tz__Select__Set2DMode(s32, s32) asm("Tz__Select__Set2DMode");
 void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
@@ -1389,7 +1389,7 @@ void Tz__JmWorldSel__Setup(void)
     s32 c = *func_00276568();
     if (c < 0) c = 15;
     Tz__Select__SetCurrent(D_0035f200, Tz__JmWorldSel__GetId2CurPos(c), 0, -1, -1);
-    func_0028b078(D_0035f200, 6, 3);
+    obj_setup_from_args(D_0035f200, 6, 3);
     Tz__Select__Set2DMode(D_0035f200, 1);
     Tz__Select__SetSelectMax(D_0035f200, cnt);
     func_0028af18(D_0035f200, func_0028af88(D_0035f200) | 0x3000);
@@ -1464,7 +1464,7 @@ void Tz__JmReport__Setup() asm("Tz__JmReport__Setup");
 void Tz__JmCollection__Setup() asm("Tz__JmCollection__Setup");
 void Tz__JmWorldSel__UpdateLoad() asm("Tz__JmWorldSel__UpdateLoad");
 s32 func_00289310(s32) asm("func_00289310");
-s32 func_00276398() asm("func_00276398");
+s32 state_is_150() asm("state_is_150");
 void Tz__Jiminy__SetLoopMainFrame() asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32) asm("func_00287c90");
 void func_00295508() asm("func_00295508");
@@ -1473,7 +1473,7 @@ s32 Tz__MenuBase__PadSE(s32, s32, s32, void*, s32) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(s32) asm("func_00242848");
 void func_00287da0() asm("func_00287da0");
 s32 func_00288040() asm("func_00288040");
-void func_00288018() asm("func_00288018");
+void global_zero_4dwords() asm("global_zero_4dwords");
 void Tz__Jiminy__GetMainFrameLRMode(s32, s32*, s32*) asm("Tz__Jiminy__GetMainFrameLRMode");
 void Tz__Jiminy__FadeOutHelp() asm("Tz__Jiminy__FadeOutHelp");
 void func_00287c00(s32) asm("func_00287c00");
@@ -1513,11 +1513,11 @@ void Tz__JmWorldSel__Control(void) {
         return;
     }
     Tz__JmWorldSel__UpdateLoad();
-    if ((r != -1 || func_00289310(D_0035f200) != 0) && func_00276398() == 0) {
+    if ((r != -1 || func_00289310(D_0035f200) != 0) && state_is_150() == 0) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
         Tz__Jiminy__SetLoopMainFrame();
     }
-    if (st == 0 && func_00276398() != 0) {
+    if (st == 0 && state_is_150() != 0) {
         func_00287c90(1);
         func_00295508();
         func_002956a0();
@@ -1561,7 +1561,7 @@ void Tz__JmWorldSel__Control(void) {
         }
     }
     if (func_00288040() != 0) {
-        func_00288018();
+        global_zero_4dwords();
     }
 }
 }  // namespace n00294b80

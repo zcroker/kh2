@@ -280,7 +280,7 @@ void FMatrix_rotateXYZ(MotMtx*, MotVec*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVe
 void fmatrix_to_euler_nearest(MotMtx*, MotVec*);
 void gm__GRID__draw(MotVec*, MotVec*, s32, f32, f32, MotMtx*, MotMtx*, f32, f32, MotVec*);
 void func_00128040(MotCtx*, void*, MotVec*, MotVec*);
-void func_00128d40(MotVec*, MotVec*, MotMtx*);
+void vec4_copy_normalize(MotVec*, MotVec*, MotMtx*);
 void kn__MotionPrototype0__getCnsPos(MotCtx*, MotPose*, u32, u32, MotVec*, MotMtx*, MotVec*);
 void kn__MotionPrototype0__getCnsPos_2(MotCtx*, MotPose*, MotConstraint*, MotVec*, MotMtx*, MotVec*);
 f32 kn__MotionPrototype0__evalExpression(MotCtx*, MotPose*, u16);

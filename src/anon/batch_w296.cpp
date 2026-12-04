@@ -51,13 +51,13 @@ void func_0023f070(u8*, s32, s32);
 void func_00288e88(u8*);
 void Tz__TTMY__CloseHelpWin(void);
 void func_0024f1a0(void);
-void func_0028cdb8(s32);  // record408_alloc_init
+void record408_alloc_init(s32);  // record408_alloc_init
 void func_0024f2d0(void);
 s32 func_002891e8(u8*);
 s32 func_00287cd0(void);
 s32 Tz__MenuCursor__isExist(s32);
 void Tz__MenuCursor__Create(s32, s32, s32, u8*, s32, s32);
-s32 func_0024efc0(s32);  // to_28dbf8_entry6
+s32 to_28dbf8_entry6(s32);  // to_28dbf8_entry6
 void func_0028cf98(s32, s32);
 s32 func_00289310(u8*);
 void func_0024eff8(s32);

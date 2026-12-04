@@ -36,12 +36,12 @@ void func_0014aa58(void*, s32, s32);
 void func_002bd760(s32);
 void func_00287cc0(s32);
 void func_00287c78(void);
-void func_00287c20(void);  // clear_global_flag_return_m1
+void clear_global_flag_return_m1(void);  // clear_global_flag_return_m1
 s32 func_00276c18(void);
 u8* func_00294000(s32);
 u8 func_0028acc8(u32);
 u8 func_002cff98(void*);
-u8 func_002e7328(void*);  // to_2e7458
+u8 to_2e7458(void*);  // to_2e7458
 void func_002e7670(void*);
 void func_002e76b0(void*);
 void func_002e77a8(void*);

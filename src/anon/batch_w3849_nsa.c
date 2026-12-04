@@ -21,7 +21,7 @@ extern char D_0036eaa0[];
 extern char D_0036ed10[];
 void printf(const char*, ...);
 void ryj_assert_fail_msg(const char*, const char*, s32, const char*);
-void func_001e5970(VCache*);
+void obj_clear_header(VCache*);
 static inline void ryj001e5a00(const char* e, const char* f, u32 l)
 {
     printf(D_0036e978, e);

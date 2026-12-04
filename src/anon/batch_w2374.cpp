@@ -27,7 +27,7 @@ struct W2374List {
 struct W2374Owner { W2374Link* h; W2374List list; };
 
 extern "C" {
-void func_00102670(W2374Link*, s32);
+void to_1025f8(W2374Link*, s32);
 }
 
 // 001393f8: destroy every object in the owner's list that has flag bit 0 set.

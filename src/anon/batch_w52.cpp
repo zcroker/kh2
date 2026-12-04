@@ -214,7 +214,7 @@ void dk__BgObj__showNth(u8);
 void func_002c1cb0(u8* c, s32 mode);  // 0x002c1cb0: definition moved into src/anon/unit_002c10e0.cpp
 
 // Wraps an angle into [-pi, pi].
-f32 func_002d0e10(f32 a);  // 0x002d0e10: definition moved into src/anon/unit_002cf260.cpp
+f32 float_bucket_index_b(f32 a);  // 0x002d0e10: definition moved into src/anon/unit_002cf260.cpp
 
 void Ti__IntervalVoice__stop(u8*);
 void Ti__play_voice_rand(u8*, u32, u8*, f32);
@@ -223,7 +223,7 @@ void Ti__MGOarashiPiglet__game_end(u8* p);  // 0x002d4868: definition moved into
 
 void Ti__ACTION_PO_JUMP__on_land(u8*, u32);
 u8* func_002dc7c8(u32);
-void func_002deac0(u8*, f32, f32);  // set_float24_scaled
+void set_float24_scaled(u8*, f32, f32);  // set_float24_scaled
 void Ti__ACTION_PO_JUMP__decide_way(u8*, u32, f32, f32);
 extern u32 D_00361f60;
 void Ti__ACTION_PO_JUMP_TIGGER__on_land(u8* p, u32 b);  // 0x002df470: definition moved into src/anon/unit_002de3c8.cpp

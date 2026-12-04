@@ -22,7 +22,7 @@ extern s32 D_00349df4 asm("D_00349df4");
 extern s32 D_00349df8 asm("D_00349df8");
 extern u32 D_00349dfc asm("D_00349dfc");
 extern u8 D_00349e00 asm("D_00349e00");
-u32 func_0014ca10_7f0() asm("_Z13func_0014ca10jjjj");
+u32 func_0014ca10_7f0() asm("_Z17get_global_359e0cjjjj");
 void func_001991a8_7f0(s32, s32) asm("func_001991a8");
 void gap_0014c7f0() asm("gap_0014c7f0");
 void gap_0014c7f0() {
@@ -197,10 +197,10 @@ extern u32 D_00349dec asm("D_00349dec");
 /*TARGET 0014ca10*/
 // 0x0014ac08: definition moved into src/harata/libdk/fade.cpp
 
-u32 func_0014ca10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014ca10jjjj");
+u32 get_global_359e0c(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17get_global_359e0cjjjj");
 // 0x0014ac08: definition moved into src/harata/libdk/fade.cpp
 
-u32 func_0014ca10(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_359e0c
+u32 get_global_359e0c(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_359e0c
     (void)a0;
     (void)a1;
     (void)a2;
@@ -248,7 +248,7 @@ u32 func_0014ca38(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0014ca48 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014ca48 {
 extern u8 D_00349de8 asm("D_00349de8");
-u32 func_0014ca10(...) asm("func_0014ca10");
+u32 get_global_359e0c(...) asm("get_global_359e0c");
 /*TARGET 0014ca48*/
 // get_global_359e0c
 
@@ -257,7 +257,7 @@ u32 func_0014ca48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 u32 func_0014ca48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
-    r2 = ((u32(*)())func_0014ca10)();
+    r2 = ((u32(*)())get_global_359e0c)();
     if (r2 == 0u) {
         r15 = *(u32*)((u32)&D_00349de8);
         r15 = (u32)((s32)r15 + (1));
@@ -434,7 +434,7 @@ namespace n0014cde0 {
 
 extern u32 D_004574b8 asm("D_004574b8");
 extern u32 D_0032b91c asm("D_0032b91c");
-void func_0014f030(void*, f32, f32, f32) asm("func_0014f030");
+void obj_set_lerp_params(void*, f32, f32, f32) asm("obj_set_lerp_params");
 // obj_set_lerp_params
 void func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
 void dk__Vsync__gameSpeedTask(void) asm("dk__Vsync__gameSpeedTask");
@@ -442,7 +442,7 @@ void Vsync_setGameSpeed(f32, f32, f32) asm("_ZN2dk5Vsync12setGameSpeedEfff");
 /*TARGET 0014cde0*/
 void Vsync_setGameSpeed(f32 a, f32 b, f32 c) asm("_ZN2dk5Vsync12setGameSpeedEfff");
 void Vsync_setGameSpeed(f32 a, f32 b, f32 c) {
-    func_0014f030(&D_004574b8, a, b, c);  // obj_set_lerp_params
+    obj_set_lerp_params(&D_004574b8, a, b, c);  // obj_set_lerp_params
     func_00102788(D_0032b91c, 0, 800000, dk__Vsync__gameSpeedTask);
 }
 }  // namespace n0014cde0

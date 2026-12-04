@@ -71,7 +71,7 @@ u32 func_00227ca8(u8*);
 u32 YS__OBJENTRY__Appear(u32, V4*, f32);
 f32 sinf(f32);
 f32 cosf(f32);
-s32 func_00240440(u32);  // round_up_1024
+s32 round_up_1024(u32);  // round_up_1024
 u32 func_001058e8(void);
 void memcpy(void*, u32, u32);
 u8 func_00241e18(void);
@@ -272,7 +272,7 @@ s32 func_0019ad58(u8* p);  // 0x0019ad58: definition moved into src/anon/unit_00
 
 struct E1ce0a8 { u8 a; u8 b; s8 link; u8 c; u8 pad[4]; u16 id; u8 rest[58]; };
 struct T1ce0a8 { s32 n; E1ce0a8 e[1]; };
-s32 func_001d7f40(T1ce0a8*, s32);  // find_slot_by_byte
+s32 find_slot_by_byte(T1ce0a8*, s32);  // find_slot_by_byte
 static inline u32 Bit1ce0a8(u32* b, u32 i) { return b[i >> 5] & (1 << (i & 31)); }
 #define TAB1ce0a8 (*(T1ce0a8**)(p + 68))
 // 001ce0a8: moved to src/anon/unit_001cd660.cpp

@@ -4,7 +4,7 @@
 extern "C" {
 void func_00169398(void*, u32, void*, s32, s32, f32);
 void* bar_find_nth(s32, s32, s32);
-s32 func_00170d18(s32);
+s32 obj_get_payload(s32);
 void func_0017ebe8(void*, s32);
 void func_00195858(void*, u32);
 void YS__OBJOCC__init(void*, s32, u32);

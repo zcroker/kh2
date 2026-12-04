@@ -16,7 +16,7 @@ struct W2381Spring { u8 pad[0x24]; s32 tgt; f32 cur; f32 vel; };
 
 extern "C" {
 W2381V4 func_0013f6e8(W2381V4, W2381V4, W2381V4, f32, f32, f32, f32);
-s32 func_0014fbf8(void*);
+s32 sum_table_shorts(void*);
 
 // Zero three VU0 vectors in one block.
 static inline void w2381_zero3(W2381V4* a, W2381V4* b, W2381V4* c)

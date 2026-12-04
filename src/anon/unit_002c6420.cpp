@@ -260,7 +260,7 @@ extern W1636V4 D_01e2bdf0 asm("D_01e2bdf0");
 extern W1636V4 D_01e2be00 asm("D_01e2be00");
 s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 W1636V4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
-W1636Flags* func_001b6d70(s32) asm("func_001b6d70");  // table_entry_ptr_b
+W1636Flags* table_entry_ptr_b(s32) asm("table_entry_ptr_b");  // table_entry_ptr_b
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 f32 sinf(f32) asm("sinf");
 s32 worldmap__Camera__update(W1636Cam*) asm("worldmap__Camera__update");
@@ -279,7 +279,7 @@ s32 worldmap__ObjCamera__update(W1636Cam* pp)
     if (pos.z < -14000.0f) pos.z = -14000.0f;
     W1636V4 a;
     W1636V4 b;
-    if (W1636Ready(func_001b6d70(18))) {
+    if (W1636Ready(table_entry_ptr_b(18))) {
         W1636V4 d = *YS__OBJ__get_pos(YS__OBJ__SearchByEntry(1110)) - pos;
         d.y = 0.0f;
         f32 len;

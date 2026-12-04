@@ -253,7 +253,7 @@ void Tz__JmSynthe__Setup(void) asm("Tz__JmSynthe__Setup");
 void Tz__JmDiagram__Setup(s32) asm("Tz__JmDiagram__Setup");
 void Tz__JmCollection__UpdateLoad(void) asm("Tz__JmCollection__UpdateLoad");
 s32 func_00289310(s32) asm("func_00289310");
-s32 func_00276398(void) asm("func_00276398");
+s32 state_is_150(void) asm("state_is_150");
 void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32) asm("func_00287c90");
 void Tz__JmCollection__SelCheck(void) asm("Tz__JmCollection__SelCheck");
@@ -269,7 +269,7 @@ void func_0028fb28(s32, u16) asm("func_0028fb28");
 void func_00275dd0(void) asm("func_00275dd0");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 /*TARGET 00299e70*/
 void Tz__JmCollection__Control(void) asm("Tz__JmCollection__Control");
 void Tz__JmCollection__Control(void)
@@ -310,11 +310,11 @@ void Tz__JmCollection__Control(void)
     }
     Tz__JmCollection__UpdateLoad();
     s32 k;  // also holds the func_00289310 test below (the original reuses it; this keeps k out of mode's register)
-    if ((r != -1 || (k = func_00289310(D_0035f200))) && !func_00276398()) {
+    if ((r != -1 || (k = func_00289310(D_0035f200))) && !state_is_150()) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
         Tz__Jiminy__SetLoopMainFrame();
     }
-    if (mode == 0 && func_00276398()) func_00287c90(1);
+    if (mode == 0 && state_is_150()) func_00287c90(1);
     if (!func_00242848(Tz__MenuBase__PadSE(r, func_00289310(D_0035f200), 1, Tz__JmCollection__SelCheck, 1))) {
         switch (r) {
         case -4:
@@ -372,7 +372,7 @@ void Tz__JmCollection__Control(void)
             break;
         }
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n00299e70
 

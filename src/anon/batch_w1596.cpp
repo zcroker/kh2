@@ -16,9 +16,9 @@ void func_00285828();  // 0x00285828: definition moved into src/anon/unit_002853
 struct E2822c0 { u16 id; u8 kind; u8 z; s16 v; };
 struct L2822c0 { union { s32 n; s16 nh; }; E2822c0 e[682]; s32 pad; s32 h; s32 m; s32 sel; };
 void Tz__ItemInfo__ItemInfo(L2822c0*);
-s32 func_002811f8(s32, s32);
+s32 find_halfword_index(s32, s32);
 u16* func_001a8110(u16*);
-s32 func_00282228(L2822c0*, u8, s32);
+s32 bit_test_idx(L2822c0*, u8, s32);
 u8 func_001a3570(u16);
 s32 func_00282ec0(u16);
 void func_002822c0(L2822c0* l, s32 a1, s32 a2);  // 0x002822c0: definition moved into src/anon/unit_00281cf0.cpp

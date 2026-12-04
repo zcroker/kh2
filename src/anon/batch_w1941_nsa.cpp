@@ -93,7 +93,7 @@ extern f32 D_00349e10;
 extern f32 D_00351fd8;
 Tgt1941* func_002d1260(void);
 s32 YS__OBJ__is_exist(Tgt1941*);
-f32 func_001cbf50(f32);
+f32 float_bucket_index_c(f32);
 f32 cosf(f32);
 f32 sinf(f32);
 s32 YS__PRIZEEFFECT_PO__phase_get_po06_rot(Ob1941* self);  // 0x001cad60: definition moved into src/anon/unit_001ca8e0.cpp

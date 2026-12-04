@@ -334,8 +334,8 @@ u32 kn__Friend__isContinueAction(u32 a0, u32 a1, u32 a2, u32 a3) {  // test_fiel
 // 0010f8d0 (was src/anon/tiny.cpp)
 namespace n0010f8d0 {
 /*TARGET 0010f8d0*/
-u32 func_0010f8d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0010f8d0jjjj");
-u32 func_0010f8d0(u32 a0, u32 a1, u32 a2, u32 a3) {  // is_field912_set
+u32 is_field912_set(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15is_field912_setjjjj");
+u32 is_field912_set(u32 a0, u32 a1, u32 a2, u32 a3) {  // is_field912_set
     (void)a1;
     (void)a2;
     (void)a3;
@@ -346,8 +346,8 @@ u32 func_0010f8d0(u32 a0, u32 a1, u32 a2, u32 a3) {  // is_field912_set
 // 0010f8e0 (was src/anon/tiny_leaf.cpp)
 namespace n0010f8e0 {
 /*TARGET 0010f8e0*/
-u32 func_0010f8e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0010f8e0jjjj");
-u32 func_0010f8e0(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_bit3_of_field2940
+u32 get_bit3_of_field2940(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21get_bit3_of_field2940jjjj");
+u32 get_bit3_of_field2940(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_bit3_of_field2940
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = ((FrObj*)r4)->flags;
     r2 = (u32)((s32)r2 >> 3);
@@ -491,19 +491,19 @@ void func_0010fa68(u8* a0) {
 
     u32 g = D_00341708;
     if (g != 0) {
-        if (func_001a2478((u32)((FrObj*)g)->sheet) != 0) {  // count_div4_compare
+        if (count_div4_compare((u32)((FrObj*)g)->sheet) != 0) {  // count_div4_compare
             g = D_00341708;
             ((FrObj*)s0)->emergency_target = g;
             return;
         }
     }
 
-    if (func_00112720(s0) != 0) {  // check_2924_lt14
+    if (check_2924_lt14(s0) != 0) {  // check_2924_lt14
         ((FrObj*)s0)->emergency_target = 0;
         return;
     }
 
-    if (func_001a2478((u32)((FrObj*)s0)->sheet) != 0) {  // count_div4_compare
+    if (count_div4_compare((u32)((FrObj*)s0)->sheet) != 0) {  // count_div4_compare
         ((FrObj*)s0)->emergency_target = (u32)s0;
         return;
     }
@@ -512,7 +512,7 @@ void func_0010fa68(u8* a0) {
     if (s1 == 0) {
         goto set_zero;
     }
-    if (func_001a2478((u32)((FrObj*)s1)->sheet) == 0) {  // count_div4_compare
+    if (count_div4_compare((u32)((FrObj*)s1)->sheet) == 0) {  // count_div4_compare
         goto set_zero;
     }
     ((FrObj*)s0)->emergency_target = s1;

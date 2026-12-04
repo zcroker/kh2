@@ -68,7 +68,7 @@ struct MissionObj320 {
     Mission34_320 m_190[3];
     Mission2D320 sub_22c;       // final vtable D_00352858
     u8 pad_0x258[8];
-    u8 sub_260[0x70];           // built by func_001d1fa8
+    u8 sub_260[0x70];           // built by obj_ctor_3525c8
     u32 field_2d0;
     u32 field_2d4;
     u8 pad_0x2d8[0xc];
@@ -102,7 +102,7 @@ struct Obj34e8b8_320 {
 };
 CHECK_OFS_320(Obj34e8b8_320, sub_vt, 0xb08);
 
-// Table searched by func_00320c18: a count at +4, then 8-byte entries.
+// Table searched by table_find_short: a count at +4, then 8-byte entries.
 struct Ent8_320 { u16 id; u16 _2; u32 _4; };
 struct Table8_320 {
     u32 field_0;
@@ -119,7 +119,7 @@ template <int O> struct Link320 {
 };
 typedef char check320_Link320_80_next[(offsetof(Link320<80>, next) == 80) ? 1 : -1];
 
-// A halfword at +0 (cleared by func_00320730).
+// A halfword at +0 (cleared by zero_halfword).
 struct Half320 {
     u16 value;
 };

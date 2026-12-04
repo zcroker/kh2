@@ -18,7 +18,7 @@ struct Q_w1983 { char p[0x8c]; s32 v8c; };
 extern "C" {
 s32 KeVu0RndI(void);
 void KeVu0CopyVecXYZ(void*, void*);
-f32 func_002229a0(void*);
+f32 vec3_length(void*);
 void sceVu0Normalize(void*, void*);
 void sceVu0InterVector(void*, void*, void*, f32);
 void sceVu0AddVector(void*, void*, void*);

@@ -25,7 +25,7 @@ void Tz__Select__SetSelectTop(s32, s32);
 void func_00276690(s32);
 void func_0028af28(s32, s32);
 void Tz__Select__SetPageMode(s32, s32);
-void func_0028b248(s32, s32);
+void set_field28_half(s32, s32);
 void Tz__JmQuest__AdjustPos(void);
 void Tz__JmQuest__UpdateNewMark(void);
 void Tz__JmQuest__UpdateList(void);
@@ -42,7 +42,7 @@ void Tz__JmQuest__Setup(void);  // 0x002a8ac8: definition moved into src/anon/un
 
 s32 func_00103570(void);
 s32 func_001063c0(s32, s32);
-void func_00319a60(s32);
+void clear_fixed_blocks(s32);
 void Tz__JmNewInfo__Init(void);  // 0x002a9ce8: definition moved into src/anon/unit_002a99c8.cpp
 
 void func_002a9d88(void);
@@ -64,7 +64,7 @@ s32 Tz__Jiminy__SetLoopMainFrame();
 s32 Tz__Jiminy__SetParentSeqNum(s32, s32);
 s32 func_00276358();
 s32 func_00276368();
-s32 func_00276398();
+s32 state_is_150();
 s32 func_002765e8(s32, s32, s32);
 s32 func_00276608(s32);
 s32 func_00276888();
@@ -77,7 +77,7 @@ s32 func_00287c90(s32);
 s32 func_00287cd0();
 s32 func_00287da0();
 s32 func_00287f90(s32);
-s32 func_00288018();
+s32 global_zero_4dwords();
 s32 func_00288040();
 s32 func_002891e8(s32);
 s32 func_0028b038(s32);

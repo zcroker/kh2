@@ -426,7 +426,7 @@ struct Fr1112a8 {
 extern Fr1112a8* g1112a8_leader asm("D_00341708");
 void f1112a8_setState(Fr1112a8*, s32) asm("func_0016bd60");
 s32 func_00111278(Fr1112a8*) asm("func_00111278");
-s32 func_0010f8d0(Fr1112a8*) asm("func_0010f8d0");
+s32 is_field912_set(Fr1112a8*) asm("is_field912_set");
 void kn__Friend__updateTarget(Fr1112a8*, s32) asm("kn__Friend__updateTarget");
 f32 fabsf(f32) asm("fabsf");
 s32 func_001917c0(void) asm("func_001917c0");
@@ -445,7 +445,7 @@ void kn__Friend__normal_exec(Fr1112a8* o)
     if (!o->busy() && !(o->f352 & 0x40000000)) return;
     if (o->busy() && !(o->flags & 0x80000000)) o->flags |= 0x80000000;
     if (func_00111278(o)) {
-        if (!func_0010f8d0(o) && o->st->state == 32) f1112a8_setState(o, 31);
+        if (!is_field912_set(o) && o->st->state == 32) f1112a8_setState(o, 31);
         if (!(o->f2040 & 4) && !(o->st->state - 31 < 3)) f1112a8_setState(o, 31);
     }
     kn__Friend__updateTarget(o, 0);

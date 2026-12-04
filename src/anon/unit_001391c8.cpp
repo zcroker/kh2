@@ -193,7 +193,7 @@ struct W2374List {
     }
 };
 struct W2374Owner { W2374Link* h; W2374List list; };
-void func_00102670(W2374Link*, s32) asm("func_00102670");
+void to_1025f8(W2374Link*, s32) asm("to_1025f8");
 void dk__Obj2D__DestroyLoop(int a) asm("_Z22dk__Obj2D__DestroyLoopi");
 void dk__Obj2D__DestroyLoop(int a)
 {
@@ -204,7 +204,7 @@ void dk__Obj2D__DestroyLoop(int a)
         s32 m = n->flags & 1;
         if (m) {
             o->list.Remove((W2374Link*)n);
-            func_00102670(o->h, n->id);
+            to_1025f8(o->h, n->id);
             (*n->vt[0])(n);
         }
         n = next;

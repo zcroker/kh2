@@ -20,7 +20,7 @@ s32 YI__MCARD__queue_get_dir(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);  /
 
 extern W1761Pool30* D_01e2bfa0;
 extern s32 D_01e2bfa4;
-void func_002e93a0(W1761Ent64*);
+void clear_fields_28_48_60(W1761Ent64*);
 
 static inline W1761Ent64* w1761_pop(W1761Pool30* p) {
     p->n--;

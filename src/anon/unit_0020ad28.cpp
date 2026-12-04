@@ -260,9 +260,9 @@ void pppRyjMegaBirthFilterDes(u32 a0, u32 a1) {
 namespace n0020b410 {
 /*TARGET 0020b410*/
 // VU0 random float (hand-written VU0 asm).
-f32 func_0020b410(void) asm("func_0020b410");
+f32 vu_const_5f_b(void) asm("vu_const_5f_b");
 // VU0 random float (hand-written VU0 asm).
-f32 func_0020b410(void) {  // vu_const_5f_b
+f32 vu_const_5f_b(void) {  // vu_const_5f_b
     u32 b;
     asm volatile(
         "addi $8, $0, -1\n\t"
@@ -294,7 +294,7 @@ s32 func_0020b458(u32 a0) asm("_Z13func_0020b458j");
 s32 func_0020b458(u32 a0) {
     u32 s0 = a0 & 0xff;
     f32 f20 = (f32)(s32)(s0 << 1);
-    f32 f0 = func_0020b410(a0);  // vu_const_5f_b
+    f32 f0 = vu_const_5f_b(a0);  // vu_const_5f_b
     f20 = f20 * f0;
     f0 = (f32)(s32)(s0 >> 1);
     f20 = f20 - f0;

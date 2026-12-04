@@ -43,6 +43,6 @@ struct Y265q { u8 pad[44]; N265q* head; };
 void func_001471d8(u8*, N265q*);
 void func_00147210(u8*, N265q*);
 void dk__Aabbox__generateVertex8(u8*, V265q*);
-s32 func_001466b0(u8*, V265q*);  // mat4_transform_vecs
+s32 mat4_transform_vecs(u8*, V265q*);  // mat4_transform_vecs
 void dk__OctDrawFile__drawObject(u8* a, Y265q* y);  // 0x00146250: definition moved into src/anon/unit_00145600.cpp
 }

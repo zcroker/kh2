@@ -64,7 +64,7 @@ struct YsObj {
     u8 pad_0x58c[0x26c];
     u32 flags_7f8;         // 0x7f8
     u8 pad_0x7fc[0x2c];
-    s32* field_828;        // 0x828 (func_0019bb18)
+    s32* field_828;        // 0x828 (obj_is_blocked)
     u8 pad_0x82c[0x314];
     u32* field_b40;        // 0xb40 record, word 0 == 2 means word 1 is an object
     YsObjCommand* command; // 0xb44 YS::PLAYER_COMMAND

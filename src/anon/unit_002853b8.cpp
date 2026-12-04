@@ -326,7 +326,7 @@ void YS__SHEET__Free(u8* c) asm("YS__SHEET__Free");
 u32 func_00281420(void) asm("func_00281420");
 u32 func_002814b0(s32 i) asm("func_002814b0");
 u16* func_001a8110(u16* it) asm("func_001a8110");
-s32 func_00285d18(u8 a) asm("func_00285d18");
+s32 byte_list_contains(u8 a) asm("byte_list_contains");
 s32 func_001a3570_59f0(u16 id) asm("func_001a3570");
 void ucall_2859f0(void) asm("_Z16u_call0_002859f0v");
 static inline void MarkFresh(u32* have, u32 id) {
@@ -371,7 +371,7 @@ void ucall_2859f0(void) {
     for (;;) {
         it = func_001a8110(it);
         if (!it) break;
-        if (!func_00285d18(((u8*)it)[2])) continue;
+        if (!byte_list_contains(((u8*)it)[2])) continue;
         if (!func_001a3570_59f0(it[0])) continue;
         MarkSeen(have, it[0]);
     }
@@ -384,10 +384,10 @@ extern s8 D_003743c0[] asm("D_003743c0");
 /*TARGET 00285d18*/
 // 0x00264388: definition moved into src/anon/unit_002640a8.cpp
 
-s32 func_00285d18(s32 x) asm("func_00285d18");
+s32 byte_list_contains(s32 x) asm("byte_list_contains");
 // 0x00264388: definition moved into src/anon/unit_002640a8.cpp
 
-s32 func_00285d18(s32 x) {  // byte_list_contains
+s32 byte_list_contains(s32 x) {  // byte_list_contains
     s32 r = 0;
     s32 i;
     for (i = 0; D_003743c0[i] >= 0; i++) {
@@ -406,7 +406,7 @@ struct Rec { u8 f0, f1, kind; };
 extern u32* D_0035f2e4 asm("D_0035f2e4");
 Rec* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
-s32 func_00285d18(u8) asm("func_00285d18");
+s32 byte_list_contains(u8) asm("byte_list_contains");
 /*TARGET 00285d58*/
 s32 Tz__CmNewFlg__isItemNew(s32 id) asm("Tz__CmNewFlg__isItemNew");
 s32 Tz__CmNewFlg__isItemNew(s32 id)
@@ -417,7 +417,7 @@ s32 Tz__CmNewFlg__isItemNew(s32 id)
     } else {
         for (s32 i = 0; i < 640; i++) {
             if (!(D_0035f2e4[(u32)i >> 5] & (1 << (i & 31)))) continue;
-            if (func_00285d18(YS__ITEM_TABLE__Get(i)->kind)) { r = 1; break; }
+            if (byte_list_contains(YS__ITEM_TABLE__Get(i)->kind)) { r = 1; break; }
         }
     }
     return r;
@@ -430,7 +430,7 @@ extern u32* D_0035f2e4 asm("D_0035f2e4");
 u32* func_002859a0(void) asm("func_002859a0");
 u8* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
-s32 func_00285d18(u8) asm("func_00285d18");
+s32 byte_list_contains(u8) asm("byte_list_contains");
 static inline u32 Bit285(u32* a, s32 i) { return a[(u32)i >> 5] & (1 << (i & 31)); }
 /*TARGET 00285e30*/
 // True when the id (or, for id < 0, every enabled id that qualifies) is also set in the obtained mask.
@@ -444,7 +444,7 @@ s32 Tz__CmNewFlg__isItemHist(s32 id) {
     } else {
         for (s32 i = 0; i < 640; i++) {
             if (!Bit285(D_0035f2e4, i)) continue;
-            if (!func_00285d18(YS__ITEM_TABLE__Get(i)[2])) continue;
+            if (!byte_list_contains(YS__ITEM_TABLE__Get(i)[2])) continue;
             ok = Bit285(got, i) != 0;
             if (!ok) break;
         }

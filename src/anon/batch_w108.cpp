@@ -250,7 +250,7 @@ extern u8 D_003525c8[];
 extern u8 D_00352560[];
 extern u8 D_00351eb8;
 void func_001ddd10(u8*);
-void func_001d1fa8(u8*);  // obj_ctor_3525c8
+void obj_ctor_3525c8(u8*);  // obj_ctor_3525c8
 void func_00320400(u8*);
 void YS__MISSION2D__init(u8*, s32);  // obj_init_28bytes
 s32 func_001b5cb8(u8*);

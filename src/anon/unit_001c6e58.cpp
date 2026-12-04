@@ -64,11 +64,11 @@ struct W1776Obj {
     s32 f28; u8 pad2c[4]; W1776V4 v30; f32 f40; u8 b44; u8 b45; u8 pad46[2]; s32 f48; u8* f4c; void* f50;
 };
 struct W1776Src { u8 pad[0x9f4]; u32 f9f4; };
-void func_001c1748(W1776Obj*, u32, u32, u32) asm("func_001c1748");
+void obj_init_from_src(W1776Obj*, u32, u32, u32) asm("obj_init_from_src");
 
 void YS__PRIZEEFFECT__PRIZEEFFECT(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) asm("YS__PRIZEEFFECT__PRIZEEFFECT");
 void YS__PRIZEEFFECT__PRIZEEFFECT(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) {
-    func_001c1748(o, s->f9f4, a, b);
+    obj_init_from_src(o, s->f9f4, a, b);
     o->f28 = 0;
     W1776V4* v = &o->v30;
     v->x = v->w = v->z = v->y = 0.0f;
@@ -84,7 +84,7 @@ void YS__PRIZEEFFECT__PRIZEEFFECT(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b)
 
 void func_001c7048(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) asm("func_001c7048");
 void func_001c7048(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) {
-    func_001c1748(o, s->f9f4, a, b);
+    obj_init_from_src(o, s->f9f4, a, b);
     o->f28 = 0;
     W1776V4* v = &o->v30;
     v->x = v->w = v->z = v->y = 0.0f;

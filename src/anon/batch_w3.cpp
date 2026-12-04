@@ -38,7 +38,7 @@ void func_00137250(void*);
 // 00136fa8: moved to src/harata/libdk/bgm.cpp
 
 // Copy the RGBA bytes at +0xe8 to +0x0c.
-void func_00147c78(u32, u8* p);  // 0x00147c78: definition moved into src/anon/unit_00147140.cpp
+void copy_bytes_232_to_12(u32, u8* p);  // 0x00147c78: definition moved into src/anon/unit_00147140.cpp
 
 void func_00139948(s32);
 void dk__Obj2D__resetLocalPauseGroup(s32);
@@ -106,7 +106,7 @@ struct Writer {
     u8 pad[12];
     Bytes4* cur;
 };
-void func_001da3d8(Writer* w, Bytes4* src);  // 0x001da3d8: definition moved into src/anon/unit_001d9d00.cpp
+void stream_append_unaligned(Writer* w, Bytes4* src);  // 0x001da3d8: definition moved into src/anon/unit_001d9d00.cpp
 
 void KeLnsCrn_Init(u32);
 void pppKeLnsCrnTCon(u32 base, const u32* info);  // 0x001fba88: definition moved into src/anon/unit_001fb350.cpp
@@ -135,7 +135,7 @@ u32 func_002806a0();  // 0x002806a0: definition moved into src/anon/unit_0027f2b
 
 extern u32 D_0035f28c;
 extern u8 D_0035f299;
-void func_00281e70(u32 a);  // 0x00281e70: definition moved into src/anon/unit_00281cf0.cpp
+void store_global_and_clear_flag(u32 a);  // 0x00281e70: definition moved into src/anon/unit_00281cf0.cpp
 
 u32 func_002766d0();
 void func_0028dac8(u32, u32);
@@ -176,7 +176,7 @@ void sceVu0MulVector(void* dst, void* a, void* b);  // 0x002f3f28: definition mo
 void sceVu0CopyVector(void* dst, void* src);  // 0x002f3f88: definition moved into src/sdk/libvu0_002f3cd8.s
 
 // Returns 1 when interrupts are disabled (Status.IE clear).
-s32 func_003060f0();  // 0x003060f0: definition moved into src/sdk/libkernl_00306058.c
+s32 ee_intr_disabled();  // 0x003060f0: definition moved into src/sdk/libkernl_00306058.c
 
 void func_003053d0();
 void iDisableIntc();  // 0x003062c0: definition moved into src/sdk/libkernl_00306058.c

@@ -210,7 +210,7 @@ s32 func_00116d08(Who1185b0*) asm("func_00116d08");
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, f32, f32, void*) asm("func_0017f5e0");
 void* kn__Stitch__startEffect(Who1185b0*, s32, Model1185b0*, s32, s32, s32, s32, s32) asm("kn__Stitch__startEffect");
-void func_00117b20(Who1185b0*, void*) asm("func_00117b20");
+void entry64_set_bit10(Who1185b0*, void*) asm("entry64_set_bit10");
 void kn__Stitch__ukulele_strike(Who1185b0*, s32) asm("kn__Stitch__ukulele_strike");
 
 s32 func_001185b0(Who1185b0* w, void* e, Tgt1185b0* t, s32* score, u8 check) asm("func_001185b0");
@@ -268,7 +268,7 @@ s32 func_001185b0(Who1185b0* w, void* e, Tgt1185b0* t, s32* score, u8 check)
             YS__MOTION__start_2((u8*)w->model + 320, 203, 0.0f, 0.0f);
             func_0017f5e0((u8*)w->model + 320, 0, 0.0f, 0.0f, 0);
             kn__Stitch__startEffect(w, 12, 0, -1, 203, 0, 1, 0);
-            func_00117b20(w, kn__Stitch__startEffect(w, 13, w->model, 19, 203, 0, 1, 0));
+            entry64_set_bit10(w, kn__Stitch__startEffect(w, 13, w->model, 19, 203, 0, 1, 0));
             w->state++;
         } else if (w->model->f340 != 203 || (w->model->f352 & 2)) {
             w->state++;

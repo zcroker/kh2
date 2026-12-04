@@ -150,8 +150,8 @@ struct U15_IdMap { s16 val; s16 key; };
 struct U15_IdMapTbl { U15_IdMap e[15]; };
 extern const U15_IdMapTbl D_00374008 asm("D_00374008");
 /*TARGET 0027ed48*/
-s32 func_0027ed48(s32 key) asm("func_0027ed48");
-s32 func_0027ed48(s32 key) {  // copy_static_data
+s32 copy_static_data(s32 key) asm("copy_static_data");
+s32 copy_static_data(s32 key) {  // copy_static_data
     U15_IdMapTbl t = D_00374008;
     s32 i;
     s32 r = -1;

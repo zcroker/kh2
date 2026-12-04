@@ -42,7 +42,7 @@ void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void Tz__Select__SetSelectTop(s32, s32) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
-void func_0028b248(s32, s32) asm("func_0028b248");
+void set_field28_half(s32, s32) asm("set_field28_half");
 void Tz__JmBattle__UpdateTopList(void) asm("Tz__JmBattle__UpdateTopList");
 void Tz__JmBattle__UpdateNewMark(void) asm("Tz__JmBattle__UpdateNewMark");
 void func_002a65a0(void) asm("func_002a65a0");
@@ -111,7 +111,7 @@ void Tz__JmBattle__SetupTop(void) {
     Tz__Select__SetSelectTop(D_0035f200, jm_curtop(mb_mode()));
     if (num >= 2) {
         Tz__Select__SetPageMode(D_0035f200, 1);
-        func_0028b248(D_0035f200, 10);
+        set_field28_half(D_0035f200, 10);
     }
     n = D_0035f3d4;
     if (num > 10) cnt = num; else cnt = 10;

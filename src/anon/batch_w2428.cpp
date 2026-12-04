@@ -24,7 +24,7 @@ void func_00287cc0(s32);
 s32 func_00287cd0(void);
 void func_00287d20(s32);
 s32 func_00287d30(void);
-void func_00288018(void);
+void global_zero_4dwords(void);
 s32 func_00288040(void);
 void Tz__CmSLBase__SetupWarningConfirm(s32);
 s32 func_002b4ff8(void);

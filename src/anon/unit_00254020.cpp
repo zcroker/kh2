@@ -751,7 +751,7 @@ u8* func_00256b68_4ab8(s32 a) asm("func_00256b68");
 List254* func_00287dc0_4ab8(void) asm("func_00287dc0");
 void func_0023d808(List254* l, s32 id) asm("func_0023d808");
 s32 func_00281100_4ab8(void* p) asm("func_00281100");
-s32 func_00281128(void* p, s32 i) asm("func_00281128");
+s32 get_entry20_field16(void* p, s32 i) asm("get_entry20_field16");
 // get_entry20_field16
 s32 func_00281538(void* p, s32 i) asm("func_00281538");
 s32 Tz__MenuObj__isActive(List254* l, s32 i) asm("Tz__MenuObj__isActive");
@@ -763,7 +763,7 @@ void func_0023e8b8(List254* l, s32 i, f32 f) asm("func_0023e8b8");
 void func_0023e8d8(List254* l, s32 i, f32 f) asm("func_0023e8d8");
 s32 func_002811b0(void* p, s32 i) asm("func_002811b0");
 void Tz__MenuObj__SetHidePartAll(List254* l, s32 i, s32 a, s32 b) asm("Tz__MenuObj__SetHidePartAll");
-void func_0023eac0(List254* l, s32 i, s32 k) asm("func_0023eac0");
+void store_byte_2912(List254* l, s32 i, s32 k) asm("store_byte_2912");
 // store_byte_2912
 void Tz__MenuObj__SetColor(List254* l, s32 i, s32 a, s32 b, s32 c, s32 d) asm("Tz__MenuObj__SetColor");
 void func_0023e9c8(List254* l, s32 i, u8* p) asm("func_0023e9c8");
@@ -796,7 +796,7 @@ void Tz__CmTop__SetupPartyObj(void) {
             y = 243;
             break;
         }
-        if (!func_00281128(D_0035f010_4ab8, i)) continue;
+        if (!get_entry20_field16(D_0035f010_4ab8, i)) continue;
         if (!func_00281538(D_0035f010_4ab8, i) || Tz__MenuObj__isActive(lst, i)) {
             if (!func_00281538(D_0035f010_4ab8, i)) any = 1;
             continue;
@@ -810,7 +810,7 @@ void Tz__CmTop__SetupPartyObj(void) {
         func_0023e8b8(lst, i, 0.0f);
         func_0023e8d8(lst, i, 0.0f);
         if (func_002811b0(D_0035f010_4ab8, i) == 8) Tz__MenuObj__SetHidePartAll(lst, i, 20, 32);
-        func_0023eac0(lst, i, k);  // store_byte_2912
+        store_byte_2912(lst, i, k);  // store_byte_2912
         Tz__MenuObj__SetColor(lst, i, 96, 96, 96, -1);
         func_0023e9c8(lst, i, D_0035f02c);
         if (D_0035ef60) {
@@ -898,7 +898,7 @@ void func_00256c40(void) asm("func_00256c40");
 void func_00256ea8(void) asm("func_00256ea8");
 void func_0028ff68(u32) asm("func_0028ff68");
 void func_00290488(u32) asm("func_00290488");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 // global_zero_4dwords
 void func_0028ce38(void) asm("func_0028ce38");
 void func_00256aa0(void) asm("func_00256aa0");
@@ -929,7 +929,7 @@ void Tz__CmTop__LeaveAll(void)
     func_00256ea8();
     func_0028ff68(D_0035f044);
     func_00290488(D_0035f048);
-    func_00288018();  // global_zero_4dwords
+    global_zero_4dwords();  // global_zero_4dwords
     func_0028ce38();
     func_00256aa0();
     func_0025f750();
@@ -1243,7 +1243,7 @@ s32 func_00242848(s32) asm("func_00242848");
 void func_00258118(void) asm("func_00258118");
 u8* func_002891b8(void*, s32) asm("func_002891b8");
 void func_0028fb68(s32, s32) asm("func_0028fb68");
-s32 func_00257fa8(s32) asm("func_00257fa8");
+s32 nth_set_bit_index(s32) asm("nth_set_bit_index");
 void func_00257050(s32, s32, s32) asm("func_00257050");
 void func_002535b0(s32) asm("func_002535b0");
 void func_00288658(s32, s32) asm("func_00288658");
@@ -1257,7 +1257,7 @@ void func_00254e60(void) asm("func_00254e60");
 void func_0027e6e0(void) asm("func_0027e6e0");
 s32 func_002891e8(void*) asm("func_002891e8");
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 extern void* D_0035f01c asm("D_0035f01c");
 extern u8 D_0035f056 asm("D_0035f056");
 extern u8 D_0035f057 asm("D_0035f057");
@@ -1312,8 +1312,8 @@ void Tz__CmTop__CtrlTop(void) {
         default:
             k = -1;
             func_0028fb68(0, *(s32*)(func_002891b8(D_0035f01c, r) + 408));
-            func_00257050(0, func_00257fa8(r), 0);
-            switch (func_00257fa8(r)) {
+            func_00257050(0, nth_set_bit_index(r), 0);
+            switch (nth_set_bit_index(r)) {
             case 0:
                 k = 1;
                 break;
@@ -1332,7 +1332,7 @@ void Tz__CmTop__CtrlTop(void) {
             case 5:
             case 6:
                 k = -1;
-                func_002535b0(func_00257fa8(r) == 5 ? 1 : 2);
+                func_002535b0(nth_set_bit_index(r) == 5 ? 1 : 2);
                 func_00288658(2, 0);
                 Tz__MenuBasic__StartFade(Tz__CmTop__LeaveAll);
                 func_00287da0();
@@ -1356,12 +1356,12 @@ void Tz__CmTop__CtrlTop(void) {
         case -2:
         case -4:
             func_00287da0();
-            func_00257050(0, func_00257fa8(func_002891e8(D_0035f01c)), 0);
+            func_00257050(0, nth_set_bit_index(func_002891e8(D_0035f01c)), 0);
             if (func_002938e0() && !func_002938f0()) Tz__MenuObj__DestroyObj(obj);
             break;
         }
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n00255900
 
@@ -1413,10 +1413,10 @@ void func_00283180(void) asm("func_00283180");
 void func_0027e6e0(void) asm("func_0027e6e0");
 void func_00264408(void) asm("func_00264408");
 void func_00263d28(void) asm("func_00263d28");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 void func_0028ce38(void) asm("func_0028ce38");
 void func_00256f18(void) asm("func_00256f18");
-u32 func_00267248(void) asm("func_00267248");
+u32 global_ptr_by_flag32(void) asm("global_ptr_by_flag32");
 SelItem* func_002891d0(u32) asm("func_002891d0");
 void func_00258080(s32*, s32*) asm("func_00258080");
 s32 func_00287cd0(void) asm("func_00287cd0");
@@ -1427,8 +1427,8 @@ s32 func_0028d6e8(LightCur*) asm("func_0028d6e8");
 void Tz__LightCur__Create(LightCur*, s32, u32, u32, u32, void*, s32) asm("Tz__LightCur__Create");
 void Tz__MenuCursor__SetType(s32, s32) asm("Tz__MenuCursor__SetType");
 void Tz__LightCur__setParent(LightCur*, void*) asm("Tz__LightCur__setParent");
-s32 func_0028cf10(s32) asm("func_0028cf10");
-void func_0028cdb8(s32) asm("func_0028cdb8");
+s32 get_table_entry(s32) asm("get_table_entry");
+void record408_alloc_init(s32) asm("record408_alloc_init");
 void Tz__CmTop__DrawSelector(u32, s32, s32) asm("Tz__CmTop__DrawSelector");
 s32 func_00289310(u32) asm("func_00289310");
 void Tz__CmEquip__UpdateTopSelActive(s32, s32) asm("Tz__CmEquip__UpdateTopSelActive");
@@ -1490,7 +1490,7 @@ void Tz__CmTop__Draw(void)
         }
         if (func_00139d78(D_0035f030)) D_0035f030->vt->update(D_0035f030);
         func_00263d28();
-        func_00288018();
+        global_zero_4dwords();
         func_0028ce38();
     }
     func_00256f18();
@@ -1502,7 +1502,7 @@ void Tz__CmTop__Draw(void)
     } else if (mode == 12) {
         sel = D_0035f020;
     } else if (mode == 24) {
-        sel = func_00267248();
+        sel = global_ptr_by_flag32();
     } else {
         sel = D_0035f01c;
     }
@@ -1546,7 +1546,7 @@ void Tz__CmTop__Draw(void)
         } else if (func_00287cd0() == 2 && D_0035f055 == 0) {
             if (Tz__MenuCursor__isExist(n)) {
                 if (n == 0) {
-                    if (func_0028cf10(0) != 1) Tz__MenuCursor__SetType(0, 1);
+                    if (get_table_entry(0) != 1) Tz__MenuCursor__SetType(0, 1);
                 }
             } else {
                 Tz__MenuCursor__Create(n, D_0035ef68, D_0035ef64, D_0035f03c, px, py);
@@ -1557,7 +1557,7 @@ void Tz__CmTop__Draw(void)
             }
         } else if (func_00287cd0() == 2 && D_0035f055 != 0) {
             if (Tz__MenuCursor__isExist(n)) {
-                func_0028cdb8(n);
+                record408_alloc_init(n);
                 if (n != 0) {
                     Tz__MenuCursor__SetType(n - 1, 0);
                     if (mode == 36) target = func_002891d0(D_0035f01c)->sub;
@@ -1578,7 +1578,7 @@ void Tz__CmTop__Draw(void)
             }
             if (n != 0) {
                 if (func_0028acb8(D_0035f01c) && Tz__MenuCursor__isExist(0)) {
-                    func_0028cdb8(0);
+                    record408_alloc_init(0);
                     func_0028d5d0(D_0035f050);
                 }
             }
@@ -1672,12 +1672,12 @@ struct E256a58 { u8 pad[20]; u16 id; u8 pad2[14]; };
 extern s32 D_0035f01c_256 asm("D_0035f01c");
 extern E256a58 D_00372a28[] asm("D_00372a28");
 s32 func_0028b040_x10886(s32) asm("func_0028b040");
-s32 func_00257fa8(s32) asm("func_00257fa8");
+s32 nth_set_bit_index(s32) asm("nth_set_bit_index");
 void func_00263a58(s32, s32) asm("func_00263a58");
 /*TARGET 00256a58*/
 void Tz__CmTop__UpdateHelpMess() asm("Tz__CmTop__UpdateHelpMess");
 void Tz__CmTop__UpdateHelpMess() {
-    func_00263a58(D_00372a28[func_00257fa8(func_0028b040_x10886(D_0035f01c_256))].id, 1);
+    func_00263a58(D_00372a28[nth_set_bit_index(func_0028b040_x10886(D_0035f01c_256))].id, 1);
 }
 }  // namespace n00256a58
 
@@ -2564,7 +2564,7 @@ s32 func_00281100(u32) asm("func_00281100");
 s32 func_002813b8(void) asm("func_002813b8");
 s32 func_0027aa78(void) asm("func_0027aa78");
 u8* func_001a8bd0(s32) asm("func_001a8bd0");
-s32 func_001a8bf8(u8*, s32) asm("func_001a8bf8");
+s32 get_bits5_at(u8*, s32) asm("get_bits5_at");
 // get_bits5_at
 void Tz__CmTop__ResetCurPos(void) asm("Tz__CmTop__ResetCurPos");
 /*TARGET 00257c78*/
@@ -2583,7 +2583,7 @@ void Tz__CmTop__ChkCurPos(void)
     if (!d && cur == D_0035f058) {
         u8* a = func_001a8bd0(-1);
         for (i = 0; i < 4; i++) {
-            if (func_001a8bf8(D_0035f060, i) != func_001a8bf8(a, i)) {  // get_bits5_at
+            if (get_bits5_at(D_0035f060, i) != get_bits5_at(a, i)) {  // get_bits5_at
                 chg = 1;
                 break;
             }
@@ -2655,9 +2655,9 @@ namespace n00257fa8 {
 extern u16 D_0035ef70 asm("D_0035ef70");
 /*TARGET 00257fa8*/
 // Index of the n-th set bit (of 8) in the mask, or -1.
-s32 func_00257fa8(s32 n) asm("func_00257fa8");
+s32 nth_set_bit_index(s32 n) asm("nth_set_bit_index");
 // Index of the n-th set bit (of 8) in the mask, or -1.
-s32 func_00257fa8(s32 n) {  // nth_set_bit_index
+s32 nth_set_bit_index(s32 n) {  // nth_set_bit_index
     s32 r = -1;
     s32 m = D_0035ef70;
     s32 c = 0;

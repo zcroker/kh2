@@ -749,11 +749,11 @@ u32 OBJ::is_hover() {
 
 // ---- 001a07b0 from src/anon/batch_w31.cpp
 namespace n001a07b0 {
-void** func_0017aab8(int) asm("func_0017aab8");
+void** table_word_get(int) asm("table_word_get");
 typedef void (*VFn3)(void*, void*, u32);
 void* func_001a07b0(void* p, u32 a, u32 b) asm("func_001a07b0");
 void* func_001a07b0(void* p, u32 a, u32 b) {
-    void** o = func_0017aab8(5);
+    void** o = table_word_get(5);
     (*(VFn3*)(*(u8**)o + 28))(p, o, b);
     return p;
 }
@@ -1007,13 +1007,13 @@ struct Src { u16 h0; u16 id; u16 v[32]; u16 m44; u16 m46; u16 k[7]; };
 struct G { u8 pad[300]; f32 f; };
 extern G* D_00352130 asm("D_00352130");
 u16* func_001c0c80(u16) asm("func_001c0c80");
-u16* func_001c0cc8(void) asm("func_001c0cc8");
+u16* get_global_35c63c(void) asm("get_global_35c63c");
 void YS__SHEET__set(Dst* d, Src* s) asm("YS__SHEET__set");
 void YS__SHEET__set(Dst* d, Src* s) {
     u16* t;
     s32 i;
     if (s->id) t = func_001c0c80(s->id);
-    else t = func_001c0cc8();
+    else t = get_global_35c63c();
     for (i = 0; i < 32; i++) {
         d->e[i].b = d->e[i].a = (t[0] * s->v[i] + 99) / 100;
         d->e[i].c = 0;
@@ -1762,8 +1762,8 @@ s32 YS__SHEET__adjust_game_level(W1635Sheet*, s32, s32) asm("YS__SHEET__adjust_g
 s32 YS__SHEET__adjust_lose_count(W1635Sheet*, s32) asm("YS__SHEET__adjust_lose_count");
 s32 YS__SHEET__adjust_element_ability(W1635Sheet*, s32, W1635Sheet*, W1635AttackData*) asm("YS__SHEET__adjust_element_ability");
 s32 YS__SHEET__adjust_combo_damage(W1635Sheet*, s32, W1635Sheet*, W1635AttackData*) asm("YS__SHEET__adjust_combo_damage");
-s32 func_001a2478(W1635Sheet*) asm("func_001a2478");
-W1635Default* func_001c0cc8(void) asm("func_001c0cc8") __attribute__((pure));
+s32 count_div4_compare(W1635Sheet*) asm("count_div4_compare");
+W1635Default* get_global_35c63c(void) asm("get_global_35c63c") __attribute__((pure));
 static inline bool W1635_is6(W1635Obj* o) { return o->xb50 == 6; }
 s32 YS__SHEET__calc_damage(W1635Sheet* s, W1635Attack* a, W1635AttackData* ad, s32 idx) asm("YS__SHEET__calc_damage");
 s32 YS__SHEET__calc_damage(W1635Sheet* s, W1635Attack* a, W1635AttackData* ad, s32 idx) {
@@ -1784,7 +1784,7 @@ s32 YS__SHEET__calc_damage(W1635Sheet* s, W1635Attack* a, W1635AttackData* ad, s
         lo = sh->lo;
         hi = sh->hi;
     } else {
-        W1635Default* dft = func_001c0cc8();
+        W1635Default* dft = get_global_35c63c();
         v = dft->v;
         lo = dft->lo;
         hi = dft->hi;
@@ -1798,7 +1798,7 @@ s32 YS__SHEET__calc_damage(W1635Sheet* s, W1635Attack* a, W1635AttackData* ad, s
         break;
     default: {
         v -= s->stat[2];
-        if (func_001a2478(s)) v -= s->b1fc;
+        if (count_div4_compare(s)) v -= s->b1fc;
         s32 mx = lo < s->x1a0 ? lo : s->x1a0;
         s32 mn = s->x1a4 < hi ? hi : s->x1a4;
         v = v < mx ? v : mx;
@@ -1928,9 +1928,9 @@ void func_001a2438(u32 a0, u32 a1, s32 a2) {
 
 // ---- 001a2478 from src/anon/tiny_auto80_solver.cpp
 namespace n001a2478 {
-u32 func_001a2478(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001a2478jjjjjjjj");
-u32 func_001a2478(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001a2478jjjjjjjj");
-u32 func_001a2478(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {                       
+u32 count_div4_compare(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18count_div4_comparejjjjjjjj");
+u32 count_div4_compare(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18count_div4_comparejjjjjjjj");
+u32 count_div4_compare(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {                       
     s32 value = *(s32*)(a0 + 4);
     s32 limit = *(s32*)a0;
     s32 adjusted = value + 3;

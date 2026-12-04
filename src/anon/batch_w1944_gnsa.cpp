@@ -83,7 +83,7 @@ extern f32 D_00349e10;
 extern f32 D_00351fd8;
 W1944Cam* func_002d1260();
 s32 YS__OBJ__is_exist(W1944Cam*);
-f32 func_001cbf50(f32);
+f32 float_bucket_index_c(f32);
 f32 cosf(f32);
 f32 sinf(f32);
 

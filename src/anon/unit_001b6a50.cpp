@@ -183,14 +183,14 @@ namespace n001b6d00 {
 // --- 001b6d00
 extern u8* D_00351184 asm("D_00351184");
 extern u32 D_00351214 asm("D_00351214");
-void func_00102670(u32, u32) asm("func_00102670");
+void to_1025f8(u32, u32) asm("to_1025f8");
 /*TARGET 001b6d00*/
 // to_1025f8
 void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
 // to_1025f8
 void YS__CHANGEFORM__End(void) {
     if (D_00351184) {
-        func_00102670(D_00351214, *(u32*)(D_00351184 + 24));  // to_1025f8
+        to_1025f8(D_00351214, *(u32*)(D_00351184 + 24));  // to_1025f8
         D_00351184 = 0;
     }
 }
@@ -223,10 +223,10 @@ extern u32 D_0032fb1c asm("D_0032fb1c");
 /*TARGET 001b6d70*/
 // 0x001aae68: definition moved into src/anon/unit_001aaa08.cpp
 
-u32 func_001b6d70(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b6d70jjjj");
+u32 table_entry_ptr_b(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17table_entry_ptr_bjjjj");
 // 0x001aae68: definition moved into src/anon/unit_001aaa08.cpp
 
-u32 func_001b6d70(u32 a0, u32 a1, u32 a2, u32 a3) {  // table_entry_ptr_b
+u32 table_entry_ptr_b(u32 a0, u32 a1, u32 a2, u32 a3) {  // table_entry_ptr_b
     (void)a1;
     (void)a2;
     (void)a3;
@@ -862,7 +862,7 @@ void YS__OBJCLSN__make_space(s32* p, void* v) {  // add_vec_to_records
 
 // 001b7998 (was src/anon/batch_w51.cpp)
 namespace n001b7998 {
-s32 func_0018a550(void*, u32) asm("func_0018a550");
+s32 state_dispatch_0_1_3(void*, u32) asm("state_dispatch_0_1_3");
 /*TARGET 001b7998*/
 // state_dispatch_0_1_3
 
@@ -872,7 +872,7 @@ void* YS__OBJCLSN__check_collision(s32* p, u32 a1) asm("YS__OBJCLSN__check_colli
 void* YS__OBJCLSN__check_collision(s32* p, u32 a1) {
     for (s32 i = 0; i < p[0]; i++) {
         u8* e = (u8*)p + 16 + i * 32;
-        if (func_0018a550(e, a1)) return e;
+        if (state_dispatch_0_1_3(e, a1)) return e;
     }
     return 0;
 }
@@ -1124,9 +1124,9 @@ struct Vec16 { u32 x[4]; };
 struct Cursor16 { u32 a, b; Vec16* p; };
 /*TARGET 001b7ff8*/
 // Advance the cursor by n 16-byte entries; returns the old position.
-Vec16* func_001b7ff8(Cursor16* c, s32 n) asm("func_001b7ff8");
+Vec16* bump_field8_alloc(Cursor16* c, s32 n) asm("bump_field8_alloc");
 // Advance the cursor by n 16-byte entries; returns the old position.
-Vec16* func_001b7ff8(Cursor16* c, s32 n) {  // bump_field8_alloc
+Vec16* bump_field8_alloc(Cursor16* c, s32 n) {  // bump_field8_alloc
     Vec16* r = c->p;
     c->p = r + n;
     return r;
@@ -1229,8 +1229,8 @@ s32 func_001b81e8(void) {
 namespace n001b8218 {
 extern u8 D_003511c1 asm("D_003511c1");
 /*TARGET 001b8218*/
-void func_001b8218(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b8218jjjj");
-void func_001b8218(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_byte_f
+void zero_global_byte_f(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18zero_global_byte_fjjjj");
+void zero_global_byte_f(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_byte_f
     *(u8*)((u32)&D_003511c1) = (u8)0;
 }
 }  // namespace n001b8218

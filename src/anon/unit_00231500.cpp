@@ -642,10 +642,10 @@ extern s32 D_0035de2c asm("D_0035de2c");
 /*TARGET 00232718*/
 // 0x0027dc20: definition moved into src/anon/unit_0027d2e8.cpp
 
-void func_00232718() asm("_Z13func_00232718v");
+void decrement_global_clamped() asm("_Z24decrement_global_clampedv");
 // 0x0027dc20: definition moved into src/anon/unit_0027d2e8.cpp
 
-void func_00232718() {  // decrement_global_clamped
+void decrement_global_clamped() {  // decrement_global_clamped
     s32 v = D_0035de2c;
     v -= 1;
     if (v < 0) {
@@ -662,7 +662,7 @@ s32 func_00225b50(s16) asm("func_00225b50");
 s32 func_00225e48(void) asm("func_00225e48");
 void func_002278e0(void*) asm("func_002278e0");
 void func_002326d0(void*) asm("func_002326d0");
-void func_00232718(void) asm("func_00232718");
+void decrement_global_clamped(void) asm("decrement_global_clamped");
 s32 func_002baa20(s32) asm("func_002baa20");
 void func_002baa48(s32) asm("func_002baa48");
 typedef struct Obj_w { s32 a; s32 type; u8 pad[0xc]; s32 h; } Obj_w;
@@ -698,13 +698,13 @@ void sa__EVENT__audio_ctrl(void)
             if (func_00225e48() != 0) {
                 if (func_002baa20(o->h) == 1) {
                     func_002baa48(o->h);
-                    func_00232718();
+                    decrement_global_clamped();
                     func_002278e0(o);
                     e->state = 2;
                 }
             } else {
                 if (func_002baa20(o->h) == 0) {
-                    func_00232718();
+                    decrement_global_clamped();
                     func_002278e0(o);
                     e->state = 2;
                 }
@@ -760,7 +760,7 @@ struct Tbl { u32 f0; s16 n; s16 f6; Ent e[1]; };
 extern Tbl* D_0035de4c asm("D_0035de4c");
 s32 func_002baa20(s32) asm("func_002baa20");
 void func_002baa48(s32) asm("func_002baa48");
-void func_00232718(void) asm("func_00232718");
+void decrement_global_clamped(void) asm("decrement_global_clamped");
 // decrement_global_clamped
 void func_002278e0(Obj*) asm("func_002278e0");
 /*TARGET 00232988*/
@@ -777,7 +777,7 @@ void sa__EVENT__audio_free(void)
         if (o->type != 3) continue;
         if (func_002baa20(o->f20) == 1) {
             func_002baa48(o->f20);
-            func_00232718();  // decrement_global_clamped
+            decrement_global_clamped();  // decrement_global_clamped
         }
         func_002278e0(o);
     }

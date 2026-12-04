@@ -113,12 +113,12 @@ void func_002cb678(N2cb678* n) {
 // ---- 002cb708 from src/anon/batch_w12.cpp
 namespace n002cb708 {
 void func_00105110(void*) asm("func_00105110");
-u8 func_00325320(void*, void*) asm("func_00325320");
+u8 list_remove_by_ptr(void*, void*) asm("list_remove_by_ptr");
 extern u8 D_01e2be18 asm("D_01e2be18");
 s32 Ti__Path__dtor_delete(u8* p) asm("Ti__Path__dtor_delete");
 s32 Ti__Path__dtor_delete(u8* p) {
     func_00105110(((Ti::Path*)p)->points);
-    return func_00325320(&D_01e2be18, p);
+    return list_remove_by_ptr(&D_01e2be18, p);
 }
 }  // namespace n002cb708
 
@@ -177,8 +177,8 @@ void func_002cb7c0(u8* p, u32, s32 v) {
 namespace n002cb7c8 {
 struct Q128 { u32 w[4]; };
 Q128* Ti__Path__calc_curve_pos(void*, void*) asm("Ti__Path__calc_curve_pos");
-Q128* func_002cb7c8(Q128* out, void* a, void* b) asm("func_002cb7c8");
-Q128* func_002cb7c8(Q128* out, void* a, void* b) {                     
+Q128* copy_vec4_result(Q128* out, void* a, void* b) asm("copy_vec4_result");
+Q128* copy_vec4_result(Q128* out, void* a, void* b) {                     
     Q128* s = Ti__Path__calc_curve_pos(a, b);                    
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(out), "r"(s) : "$8", "memory");
     return out;
@@ -260,8 +260,8 @@ s32 func_002cb918(void* self) { return ((Ti::Path*)self)->head; }
 
 // ---- 002cb920 from src/anon/tiny_more.cpp
 namespace n002cb920 {
-u32 func_002cb920(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_002cb920jjjj");
-u32 func_002cb920(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = *(u32*)((u32)a0 + (4)) + *(u32*)((u32)a0 + (8)); return (u32)((s32)v + (-1)); }
+u32 get_sum_fields_minus1(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z21get_sum_fields_minus1jjjj");
+u32 get_sum_fields_minus1(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = *(u32*)((u32)a0 + (4)) + *(u32*)((u32)a0 + (8)); return (u32)((s32)v + (-1)); }
 }  // namespace n002cb920
 
 // ---- 002cb938 from src/anon/batch_w1825_nsa.cpp
@@ -423,19 +423,19 @@ static inline f32 vlen284(const QV284* v) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tvsqrt Q, $vf1x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tmtc1 $8, %0" : "=f"(r) : "r"(v) : "$8", "memory");
     return r;
 }
-void func_002cd910(QV284*, u8*, f32) asm("func_002cd910");
+void split_float_call(QV284*, u8*, f32) asm("split_float_call");
 f32 fabsf(f32) asm("fabsf");
-s32 func_002cb920(u8*) asm("func_002cb920");
+s32 get_sum_fields_minus1(u8*) asm("get_sum_fields_minus1");
 s32 Ti__Path__forward_pointer(u8*, f32*, f32) asm("_Z25Ti__Path__forward_pointerjjjj");
 s32 Ti__Path__forward_pointer(u8* obj, f32* t, f32 dist) {
     QV284 a;
     f32 acc = 0.0f;
     f32 t0 = *t;
     s32 i = 0;
-    func_002cd910(&a, obj, t0);                     
+    split_float_call(&a, obj, t0);                     
     while (acc < dist) {
         QV284 b, d;
-        func_002cd910(&b, obj, *t);                     
+        split_float_call(&b, obj, *t);                     
         vsub284(&d, &b, &a);
         f32 prev = acc;
         acc += vlen284(&d);
@@ -446,7 +446,7 @@ s32 Ti__Path__forward_pointer(u8* obj, f32* t, f32 dist) {
         a = b;
         t0 = *t;
         *t = t0 + 5e-05f;
-        if ((f32)(func_002cb920(obj) + 1) <= *t) *t = *t - (f32)(func_002cb920(obj) + 1);                          
+        if ((f32)(get_sum_fields_minus1(obj) + 1) <= *t) *t = *t - (f32)(get_sum_fields_minus1(obj) + 1);                          
         i++;
         if (i >= 1024) break;
     }
@@ -465,11 +465,11 @@ u32 func_002cbec0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 002cbed8 from src/anon/tiny_auto80_queue.cpp
 namespace n002cbed8 {
-void func_002cd910(f32) asm("_Z13func_002cd910f");
+void split_float_call(f32) asm("_Z16split_float_callf");
 u32 func_002cbed8(...) asm("_Z13func_002cbed8jj");
 u32 func_002cbed8(u32 a0, u32 a1) asm("_Z13func_002cbed8jj");
 u32 func_002cbed8(u32 a0, u32 a1) {
-    func_002cd910(((Ti::Path*)a1)->field_18);                     
+    split_float_call(((Ti::Path*)a1)->field_18);                     
     return a0;
 }
 }  // namespace n002cbed8
@@ -538,10 +538,10 @@ struct Path2cbf70 {
     s32 mark;
 };
 s32 func_002cb918(Path2cbf70*) asm("func_002cb918");
-s32 func_002cb920(Path2cbf70*) asm("func_002cb920");
+s32 get_sum_fields_minus1(Path2cbf70*) asm("get_sum_fields_minus1");
 V2cbf70* Ti__Path__calc_curve_pos(Path2cbf70*, s32) asm("Ti__Path__calc_curve_pos");
 V2cbf70 func_002cb938(Path2cbf70*, f32) asm("func_002cb938");
-V2cbf70 func_002cd910(Path2cbf70*, f32) asm("func_002cd910");
+V2cbf70 split_float_call(Path2cbf70*, f32) asm("split_float_call");
 f32 Ti__Path__calc_current_condition(Path2cbf70*, V2cbf70*) asm("Ti__Path__calc_current_condition");
 void Ti__Path__reverse_way(Path2cbf70*, V2cbf70*) asm("Ti__Path__reverse_way");
 void Ti__Path__reset_current(Path2cbf70*, V2cbf70*, f32) asm("Ti__Path__reset_current");
@@ -556,10 +556,10 @@ s32 Ti__Path__get_next_pos(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist)
     pos = a;
     if (m) {
         if (p->n < 2) return 0;
-        if ((f32)func_002cb920(p) - 1.0f < p->t) return 0;
+        if ((f32)get_sum_fields_minus1(p) - 1.0f < p->t) return 0;
     } else {
         f32 t0 = p->t0;
-        V2cbf70 a = func_002cd910(p, t0);
+        V2cbf70 a = split_float_call(p, t0);
         V2cbf70 b = *pos;
         Ti__Path__reset_current(p, pos, dist * 10.0f);
         V2cbf70 d1 = a - b;
@@ -614,7 +614,7 @@ s32 Ti__Path__get_next_pos(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist)
                 if (!(p->a1.w + 1.0f <= p->t)) continue;
                 i = (s32)(p->t + 1.0f);
                 if (p->mode) {
-                    if (i >= func_002cb920(p)) {
+                    if (i >= get_sum_fields_minus1(p)) {
                         p->t = p->b1.w;
                         p->a0 = p->b0;
                         p->a1 = p->b1;
@@ -626,9 +626,9 @@ s32 Ti__Path__get_next_pos(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist)
                         p->t = p->t0;
                         break;
                     }
-                } else if (func_002cb920(p) < i) {
+                } else if (get_sum_fields_minus1(p) < i) {
                     if (p->loop) {
-                        i = i - func_002cb920(p) - 1;
+                        i = i - get_sum_fields_minus1(p) - 1;
                         i += func_002cb918(p);
                     } else if (p->stop) {
                         Ti__Path__reverse_way(p, pos);
@@ -651,13 +651,13 @@ s32 Ti__Path__get_next_pos(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist)
                 i = (s32)(p->a1.w + 0.5f) - 1;
                 if (i < func_002cb918(p)) {
                     i -= func_002cb918(p);
-                    i = i + func_002cb920(p) + 1;
+                    i = i + get_sum_fields_minus1(p) + 1;
                 }
                 if (p->mode) {
                     if (p->t < (f32)func_002cb918(p)) return 0;
                 } else if (p->t <= (f32)func_002cb918(p)) {
                     if (p->loop) {
-                        p->t = (f32)(func_002cb920(p) + 1);
+                        p->t = (f32)(get_sum_fields_minus1(p) + 1);
                     } else if (p->stop) {
                         Ti__Path__reverse_way(p, pos);
                         done = 0;
@@ -1144,7 +1144,7 @@ struct Pt { QWord pos; QWord dir; };
 struct Obj { u8 p0[8]; s32 f8; };
 QWord* Ti__Path__calc_curve_speed(Obj*, QWord*) asm("Ti__Path__calc_curve_speed");
 Pt* func_002cb8e0(Obj*) asm("func_002cb8e0");
-s32 func_002cb920(Obj*) asm("func_002cb920");
+s32 get_sum_fields_minus1(Obj*) asm("get_sum_fields_minus1");
 void func_002cd428(Obj* o, QWord* p) asm("func_002cd428");
 void func_002cd428(Obj* o, QWord* p)
 {
@@ -1157,7 +1157,7 @@ void func_002cd428(Obj* o, QWord* p)
     Pt* t = func_002cb8e0(o);
     QWord* q = Ti__Path__calc_curve_speed(o, p);                       
     t->dir = Sub(*q, t->pos);
-    t->dir.v[3] = func_002cb920(o) - 1;
+    t->dir.v[3] = get_sum_fields_minus1(o) - 1;
 }
 }  // namespace n002cd428
 
@@ -1390,7 +1390,7 @@ u32 func_002cd878(u32 a0, u32 a1, s32 a2, f32 a3) {
 // ---- 002cd910 from src/anon/batch_w13.cpp
 namespace n002cd910 {
 void func_002cd878(void*, u32, s32, f32) asm("func_002cd878");
-void* func_002cd910_f(void*, u32, f32) asm("_Z13func_002cd910f");
+void* func_002cd910_f(void*, u32, f32) asm("_Z16split_float_callf");
 void* func_002cd910_f(void* r, u32 a1, f32 f) {
     s32 i = (s32)f;
     func_002cd878(r, a1, i, f - (f32)i);

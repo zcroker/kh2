@@ -36,12 +36,12 @@ void func_00137890(u8* p, u32 a1, u32 a2, u32 a3);  // 0x00137890: definition mo
 /* ---- 0013d2d0 ---- */
 struct Pair1 { u32 a, b; };
 extern Pair1 D_00348578[];
-u8* func_0013cb80(void);  // get_global_358050
+u8* get_global_358050(void);  // get_global_358050
 s32 func_0013cb90(void);
 u32 func_0013cb30(void);
 void dk__Sprite__create(void*, u32, u32, void*, u32, u32);
 void func_00138c40(void*, u32, u32);
-f32 func_0013b2a8(void*);  // mul_float684_692
+f32 mul_float684_692(void*);  // mul_float684_692
 void func_00138d48(void*, f32, f32, f32, f32);
 void func_0013d1d0(void*);
 
@@ -59,7 +59,7 @@ s32 dk__OcclusionFrustum__culling(f32* pl, f32* box);  // 0x00146c08: definition
 
 /* ---- 001519f8 ---- */
 s32 func_0023aa98(void*);
-f32 func_00151690(void*);  // scale_ratio_2888_2880
+f32 scale_ratio_2888_2880(void*);  // scale_ratio_2888_2880
 void YI__SEQUENCE__SetScaleY(void*, f32);  // obj_set_float312_and_flags
 void func_00138c68(void*, s32, u32);
 
@@ -96,7 +96,7 @@ extern u8 D_01f18000[];
 extern u8 D_01fc0000[];
 void memset(void*, u32, u32);
 extern Alloc1* D_0032b91c_a asm("D_0032b91c");
-void func_00168958(void*, u32, u32);  // obj_init_name_string
+void obj_init_name_string(void*, u32, u32);  // obj_init_name_string
 
 // 00168548: moved to src/yasui/libys/file.cpp
 
@@ -145,7 +145,7 @@ s32 YS__OBJ__is_heavy(u8* p);  // 0x0019bb98: definition moved into src/anon/uni
 
 /* ---- 001c2858 ---- */
 // 001c2858: moved to src/anon/unit_001c0638.cpp
-void func_001c2858(f32* o, void* a, void* b, s32 n);
+void copy_2quads_and_ratio(f32* o, void* a, void* b, s32 n);
 
 /* ---- 001c7fb8 ---- */
 extern void* D_00351e18[];
@@ -232,7 +232,7 @@ void func_0028c4f8(void);
 void Tz__Layout__End(void);
 void func_00288b78(void);
 void func_0023ed38(void);
-void func_00287c20(void);  // clear_global_flag_return_m1
+void clear_global_flag_return_m1(void);  // clear_global_flag_return_m1
 void Tz__MenuBase__SavePadExit(void);
 struct VObj { void (**vt)(VObj*); };
 extern s32 D_0035f2ec;
@@ -269,7 +269,7 @@ void func_00276c50(s32, u32);
 void Tz__JmPuzzle__UpdateHelpMess(void);  // 0x002b1a00: definition moved into src/anon/unit_002b0950.cpp
 
 /* ---- 002dda88 ---- */
-void func_002cfeb0(void*, void*, u32, u32);  // obj_init_field1416_bit800
+void obj_init_field1416_bit800(void*, void*, u32, u32);  // obj_init_field1416_bit800
 extern void* D_00362b68;
 union U20 { u32 id; f32 f; };
 void Ti__MGJumpGimObj__MGJumpGimObj(u8* o, U20* a1, u32 a2);  // 0x002dda88: definition moved into src/anon/unit_002dd650.cpp
@@ -309,7 +309,7 @@ void func_002361d0(void*);
 void dk__COUNTER__dtor_delete(u8* o);  // 0x0031c0f8: definition moved into src/anon/unit_0031b9e0.cpp
 
 /* ---- 00134030: wait for VIF1 / GIF / VU0 / IPU idle ---- */
-s32 func_00134030(void);  // 0x00134030: definition moved into src/anon/unit_00133cf0.cpp
+s32 poll_timer_status(void);  // 0x00134030: definition moved into src/anon/unit_00133cf0.cpp
 
 /* ---- 001b2578: advance along a path once the current point is reached ---- */
 static inline void vsub3(void* out, const void* a, const void* b) {

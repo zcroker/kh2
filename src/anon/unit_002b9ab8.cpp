@@ -70,19 +70,19 @@ namespace n002b9b78 {
 // 0x00280240: definition moved into src/anon/unit_0027f2b0.cpp
 
 extern u8 D_01e2a410 asm("D_01e2a410");
-void func_002bc9a8(void*, s32, s32) asm("func_002bc9a8");
+void find_entry12_set_field(void*, s32, s32) asm("find_entry12_set_field");
 // find_entry12_set_field
-void func_002bce10(void*, s32) asm("func_002bce10");
+void find_entry12_set_flag(void*, s32) asm("find_entry12_set_flag");
 /*TARGET 002b9b78*/
 // find_entry12_set_flag
 void func_002b9b78(void) asm("func_002b9b78");
 // find_entry12_set_flag
 void func_002b9b78(void) {
     void* o = &D_01e2a410;
-    func_002bc9a8(o, 2, 0);  // find_entry12_set_field
-    func_002bce10(o, 2);  // find_entry12_set_flag
-    func_002bc9a8(o, 3, 999);  // find_entry12_set_field
-    func_002bce10(o, 3);  // find_entry12_set_flag
+    find_entry12_set_field(o, 2, 0);  // find_entry12_set_field
+    find_entry12_set_flag(o, 2);  // find_entry12_set_flag
+    find_entry12_set_field(o, 3, 999);  // find_entry12_set_field
+    find_entry12_set_flag(o, 3);  // find_entry12_set_flag
 }
 }  // namespace n002b9b78
 
@@ -598,7 +598,7 @@ s32 SE_BANK__getBackGroundBank(u8*, u32, u32, s32*, s32*) asm("SE_BANK__getBackG
 s32 func_002bca78(u8*, u32, u32, s32*, s32*) asm("func_002bca78");
 s32 func_002bcb60(u8*, s32, u32, u32, s32*, s32*) asm("func_002bcb60");
 void transfer_request(s32, u32, u32, u32, void (*)(u32), u32) asm("transfer_request");
-void func_002bce10(u8*, s32) asm("func_002bce10");
+void find_entry12_set_flag(u8*, s32) asm("find_entry12_set_flag");
 /*TARGET 002ba3e8*/
 // Issues a request of the given kind, then registers the transfer(s) and callback on success.
 s32 sound_set_se_impl(s32 cmd, u32 a, u32 b, u32 c, u32 d, s32* out, void (*cb)(u32), u32 arg) asm("sound_set_se_impl");
@@ -632,7 +632,7 @@ s32 sound_set_se_impl(s32 cmd, u32 a, u32 b, u32 c, u32 d, s32* out, void (*cb)(
         transfer_request(*out, 0, a, b, 0, 0);
         transfer_request(*out, 1, c, d, cb, arg);
     } else transfer_request(*out, 0, a, b, cb, arg);
-    func_002bce10(D_01e2a410, *out);  // find_entry12_set_flag
+    find_entry12_set_flag(D_01e2a410, *out);  // find_entry12_set_flag
     return res;
 }
 }  // namespace n002ba3e8
@@ -693,7 +693,7 @@ namespace n002ba630 {
 extern u8 D_01e2a410[] asm("D_01e2a410");
 void func_002bcc60(u8*, u32, u32, s32*, s32*) asm("func_002bcc60");
 void transfer_request(s32, s32, u32, u32, u32, u32) asm("transfer_request");
-void func_002bce10(u8*, s32) asm("func_002bce10");
+void find_entry12_set_flag(u8*, s32) asm("find_entry12_set_flag");
 /*TARGET 002ba630*/
 // find_entry12_set_flag
 s32 SOUND__setSeEventBank(u32 a, u32 b, u32 c, u32 d) asm("SOUND__setSeEventBank");
@@ -705,7 +705,7 @@ s32 SOUND__setSeEventBank(u32 a, u32 b, u32 c, u32 d) {
     func_002bcc60(D_01e2a410, a, c, &h[0], &h[1]);
     transfer_request(h[0], 0, a, b, 0, 0);
     if (c) transfer_request(h[0], 1, c, d, 0, 0);
-    func_002bce10(D_01e2a410, h[0]);  // find_entry12_set_flag
+    find_entry12_set_flag(D_01e2a410, h[0]);  // find_entry12_set_flag
     return h[1];
 }
 }  // namespace n002ba630
@@ -718,7 +718,7 @@ namespace n002ba6f0 {
 extern u8 D_01e2a410[] asm("D_01e2a410");
 u32 func_002bccd8(u8*, u32, u32, u32, s32*, s32*) asm("func_002bccd8");
 void transfer_request(s32, s32, u32, u32, u32, u32) asm("transfer_request");
-void func_002bce10(u8*, s32) asm("func_002bce10");
+void find_entry12_set_flag(u8*, s32) asm("find_entry12_set_flag");
 /*TARGET 002ba6f0*/
 // --- 002ba6f0
 s32 SOUND__setGumiSe(u32 a, u32 b, u32 c, u32 d, u32 e, s32* out) asm("SOUND__setGumiSe");
@@ -729,7 +729,7 @@ s32 SOUND__setGumiSe(u32 a, u32 b, u32 c, u32 d, u32 e, s32* out) {
     if (func_002bccd8(D_01e2a410, a, b, d, out, &r)) {
         transfer_request(*out, 0, b, c, 0, 0);
         if (d) transfer_request(*out, 1, d, e, 0, 0);
-        func_002bce10(D_01e2a410, *out);  // find_entry12_set_flag
+        find_entry12_set_flag(D_01e2a410, *out);  // find_entry12_set_flag
     }
     return r;
 }

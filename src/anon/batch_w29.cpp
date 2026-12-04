@@ -41,10 +41,10 @@ void func_00102788(u32, u32, u32, void*);
 void func_00139858(u32);
 void dk__Obj2D__resetPauseGroup(u32);
 void dk__Aabbox__generateVertex8(u32, E16*);
-void func_001466b0(u32, E16*);  // mat4_transform_vecs
+void mat4_transform_vecs(u32, E16*);  // mat4_transform_vecs
 void YS__OBJ__get_target_pos(Q16*, u32);
 void dk__GAUGE_DRAW__drawEnd(void*);
-void func_00192f78(void*);  // obj_init_float_const
+void obj_init_float_const(void*);  // obj_init_float_const
 void func_001ab750(u32, void*);
 u8 YS__FONT__make_packet_italic(u32, u32*, u32, u32, u32, u32, f32, f32);
 void YS__WINDOW_BASE___draw(void*, u32, u32, u32, u32, u32);
@@ -74,7 +74,7 @@ u32 func_002be4a0(void);
 void func_00102448(u32, u32);
 void func_00106450(u32);
 void func_001d86a0(u32, u32);
-void func_002cfeb0(u32*, u32, u32, u32);  // obj_init_field1416_bit800
+void obj_init_field1416_bit800(u32*, u32, u32, u32);  // obj_init_field1416_bit800
 void Ti__LFlag__set(void*, u32, u32);
 void Ti__Afp__dtor(void*);
 void func_00106420(void*);
@@ -87,7 +87,7 @@ void* _fpdiv_parts(void*, void*);
 u64 __pack_d(void*);
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
-void func_00319fb0(void*);  // big_obj_dtor
+void big_obj_dtor(void*);  // big_obj_dtor
 void func_00105110(void*);
 
 extern u8 D_00348710[];

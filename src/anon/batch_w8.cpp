@@ -18,7 +18,7 @@ void** kn__ModelMulti__getModel(void*, u32);  // list_nth_node_rel
 void kn__ModelMulti__getDistanceFromSkeleton(void* p);  // 0x00123d10: definition moved into src/anon/unit_00123990.cpp
 
 // 64-byte (matrix) copy src -> dst unless they are the same.
-void func_00146680(u8* dst, u8* src);  // 0x00146680: definition moved into src/anon/unit_00145600.cpp
+void copy_quad4_if_diff(u8* dst, u8* src);  // 0x00146680: definition moved into src/anon/unit_00145600.cpp
 
 void func_0017d0e8(f32);
 void* YS__OBJ__get_wish_dir(void* r, u8* p);  // 0x0016b040: definition moved into src/anon/unit_00169f98.cpp
@@ -138,7 +138,7 @@ void func_0028dac8(u8*, u32);
 void func_0027b4e8(void);  // 0x0027b4e8: definition moved into src/anon/unit_0027a6d8.cpp
 
 extern s32 D_0035f2f8;
-void func_00287c20(void);  // clear_global_flag_return_m1
+void clear_global_flag_return_m1(void);  // clear_global_flag_return_m1
 void func_00287c78(s32);
 void next_mode_to_mode(s32 mode, s32 next) asm("_ZN2Tz8MenuBase14NextModeToModeEz");
 void next_mode_to_mode(s32 mode, s32 next);  // 0x00287bd0: definition moved into src/anon/unit_00286d28.cpp

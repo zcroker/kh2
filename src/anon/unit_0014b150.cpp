@@ -10,8 +10,8 @@
 namespace k0 {
 struct Obj_0014b150 { u32 p; u16 h4; u16 h6; u16 h8; u16 h10; u32 w12; s8 b16, b17, b18, b19; };
 extern u8 D_00348698 asm("D_00348698");
-void func_0014b150(u32 a0) asm("func_0014b150");
-void func_0014b150(u32 a0) {  // obj_init_fields_14b150
+void obj_init_fields_14b150(u32 a0) asm("obj_init_fields_14b150");
+void obj_init_fields_14b150(u32 a0) {  // obj_init_fields_14b150
     Obj_0014b150* s = (Obj_0014b150*)a0;
     s->h8 = 0;
     s->h10 = 0;
@@ -110,18 +110,18 @@ u8 func_0014b288(u32 a0) { return *(u8*)(a0 + 19); }
 
 // 14b290, 14b2c8: filled rectangle constructor (C1, C2)
 namespace k2 {
-void func_0014b150(void*) asm("func_0014b150");
+void obj_init_fields_14b150(void*) asm("obj_init_fields_14b150");
 void func_0014b300(void*) asm("func_0014b300");
 extern u8 D_00349b40[] asm("D_00349b40");
 void dk__RectBase__createPacket(u32* self, u32, u32, u32) asm("_Z26dk__RectBase__createPacketjjjj");
 void dk__RectBase__createPacket(u32* self, u32, u32, u32) {
-    func_0014b150(self);
+    obj_init_fields_14b150(self);
     *self = (u32)D_00349b40;
     func_0014b300(self);
 }
 void func_0014b2c8(u32* self) asm("func_0014b2c8");
 void func_0014b2c8(u32* self) {
-    func_0014b150(self);
+    obj_init_fields_14b150(self);
     *self = (u32)D_00349b40;
     func_0014b300(self);
 }

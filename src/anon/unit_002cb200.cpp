@@ -120,7 +120,7 @@ void func_002cb4a0(u32 a0) {
     while (1) {
         u32 t7 = *(u32*)p;
         if (v0 == t7) {
-            u8* obj = func_001b6d70(*(u32*)(p + 4));                      
+            u8* obj = table_entry_ptr_b(*(u32*)(p + 4));                      
             if (*(u8*)obj < 2) {
                 dk__WM_OBJ__hide_obj(s0);
                 return;

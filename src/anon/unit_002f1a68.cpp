@@ -28,11 +28,11 @@ u32 func_002f1ab8(void) {
     return *(u32*)(D_00363c2c + 4);
 }
 
-u8* func_002f1ac8(u32 n) {
+u8* entry_ptr(u32 n) {
     return D_00363c2c + (n << 6) + 8;
 }
 
-bool func_002f1ae0(u32 n) {
+bool bitmask_test(u32 n) {
     return (D_0033cae8[n >> 5] & (1 << (n & 31))) != 0;
 }
 

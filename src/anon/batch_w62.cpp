@@ -51,7 +51,7 @@ typedef u32 (*Fn1246)(VObj1246*, u32, u32, u32, u32, u8, u32);
 u32 kn__ModelMulti__drawOnShadow(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u8 t1, u32 t2);  // 0x001246b8: definition moved into src/anon/unit_00123990.cpp
 
 void kn__AnimationWork__ctor(u8*);  // obj_ctor_347c00
-void func_00108398(u8*);  // clear_quads_set_flags
+void clear_quads_set_flags(u8*);  // clear_quads_set_flags
 extern u8 D_00347c30[];
 // Constructor: base, vtable, four 144-byte members at +48.
 void kn__TEXAnmWork__ctor_base(u8* p);  // 0x00132430: definition moved into src/anon/unit_00131418.cpp
@@ -164,7 +164,7 @@ static inline bool isLow(E1bc* e) { return e->type < 4; }
 s32 func_001bc948(S1bc* s);  // 0x001bc948: definition moved into src/anon/unit_001bc568.cpp
 
 // Wraps an angle into [-pi, pi].
-f32 func_001cbf50(f32 a);  // 0x001cbf50: definition moved into src/anon/unit_001ca8e0.cpp
+f32 float_bucket_index_c(f32 a);  // 0x001cbf50: definition moved into src/anon/unit_001ca8e0.cpp
 
 void func_001c8d98(u8*, u32);
 void func_001c9b90(void);
@@ -172,7 +172,7 @@ void func_001d2710(u8*);
 void YS__VOICE_IOP__dtor(u8*);
 void YS__OBJ_ATTACK__clear(u8*);  // array8_free_slots
 void func_001c0248(u8*);
-void func_00319fb0(u8*);  // big_obj_dtor
+void big_obj_dtor(u8*);  // big_obj_dtor
 extern u8 D_00352360[];
 extern u8 D_0034e8b8[];
 extern u8 D_0034ee08[];
@@ -231,7 +231,7 @@ struct Ent267 { u16 id : 15; u16 on : 1; };
 s32 func_00267150(u32 a);  // 0x00267150: definition moved into src/anon/unit_00265580.cpp
 
 void func_00139d78(u8*);
-s16* func_0028ac98(u8*, u32);  // lookup_by_index_align
+s16* lookup_by_index_align(u8*, u32);  // lookup_by_index_align
 s32 func_0028ae98(u8* p, u32 i);  // 0x0028ae98: definition moved into src/anon/unit_00288b00.cpp
 
 void dk__Sprite__update(void);

@@ -149,7 +149,7 @@ s32 func_00293fb0(void);
 void Tz__JmInfo__Init(u32);
 void Tz__JmInfo__SetLeadData(void);
 u8* func_001063c0(u32, u32);
-void func_00319a60(u8*);  // clear_fixed_blocks
+void clear_fixed_blocks(u8*);  // clear_fixed_blocks
 u8* func_001063f0(u32, u32);
 extern u32 D_0035f628;
 extern u32 D_0035f62c;

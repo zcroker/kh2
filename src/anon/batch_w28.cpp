@@ -13,7 +13,7 @@ u32 cache_buff_alloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 void func_001398d0(u32);
 void dk__Obj2D__leaveGroup(u32);
 void func_0014b5e8(u32, u32, u64);
-void func_001666d0(void*, u16, u32, u16, u16);
+void vec3_set_shorts(void*, u16, u32, u16, u16);
 Q16* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 u8* YS__PREF__Party(u16);
 u8* YS__CACHE_BUFF__SearchByName(const char*, s32);
@@ -69,7 +69,7 @@ void YI__IMAGE_FREEZE__dtor(void*);  // set_vtbl_36eac8_then_call
 void func_0023ee68(void*);
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
-void func_00319fb0(void*);  // big_obj_dtor
+void big_obj_dtor(void*);  // big_obj_dtor
 void func_00105110(void*);
 
 struct S32b9a0 { void* vt; u32 f4; u8 f8; u8 pad[11]; u32 f14; u32 f18; u32 f1c; u32 f20; u32 f24; u32 f28; };
@@ -170,13 +170,13 @@ u32 sa__MUSICAL_INPUT__ExcellentPrint(Q16* v);  // 0022ae98: moved to src/sasa/m
 void Tz__MCard__CopyDataBuff2SaveRam(u32 a);  // 0x00240b48: definition moved into src/anon/unit_0023f5b8.cpp
 
 // Index of the n-th set bit (of 8) in the mask, or -1.
-s32 func_00257fa8(s32 n);  // 0x00257fa8: definition moved into src/anon/unit_00254020.cpp
+s32 nth_set_bit_index(s32 n);  // 0x00257fa8: definition moved into src/anon/unit_00254020.cpp
 
 void func_0028d0f8(u8* p);  // 0028d0f8: moved to src/anon/unit_0028c878.cpp
 
 void func_002908a8(u8* p);  // 002908a8: moved to src/anon/unit_0028f1e0.cpp
 
-u8* func_002924d0(u8* p, u32 a);  // 002924d0: moved to src/anon/unit_00290f78.cpp
+u8* find_or_default_offset(u8* p, u32 a);  // 002924d0: moved to src/anon/unit_00290f78.cpp
 
 void Tz__JmCollection__Exit(void);  // 0x00299550: definition moved into src/anon/unit_002982f0.cpp
 
@@ -194,7 +194,7 @@ u8 Ti__MG_ALEscape__dtor(u8* p);  // 0x002e0e70: definition moved into src/anon/
 // 002e3840: moved to src/anon/unit_002e2f08.cpp
 
 // d = ftoi4(project(m * v)); with f set, zw are converted with ftoi0 instead.
-void func_002f47d8(void* d, void* m, void* v, u32 f);  // 0x002f47d8: definition moved into src/sdk/libvu0_002f45f0.s
+void mat4_transform_perspective(void* d, void* m, void* v, u32 f);  // 0x002f47d8: definition moved into src/sdk/libvu0_002f45f0.s
 
 // vsprintf-style: format into buf through a string FILE.
 struct StrFile { u8* p; u32 r; u32 w; u16 flags; u16 file; u8* base; u32 size; u32 pad[15]; u32 data; u32 pad2[2]; };

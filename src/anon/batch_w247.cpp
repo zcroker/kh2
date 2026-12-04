@@ -40,7 +40,7 @@ void YI__SPRITE__Init(Obj237* o);  // 0x00237068: definition moved into src/anon
 
 u32 func_002bc988(void*) asm("_Z13func_002bc988Pv");
 s32 func_002bc9d8(u8*, u32);
-void func_002bc9a8(u8*, s32, u32);  // find_entry12_set_field
+void find_entry12_set_field(u8*, s32, u32);  // find_entry12_set_field
 s32 func_002bc978(void*);
 void func_002bcda8(u8*, s32);
 void func_002bd188(u8*, s32);

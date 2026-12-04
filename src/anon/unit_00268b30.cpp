@@ -160,7 +160,7 @@ void func_00287c00(s32 m) asm("func_00287c00");
 void Tz__ItemPicDraw__ChkLoadEntry(void) asm("Tz__ItemPicDraw__ChkLoadEntry");
 void func_00281e20(void) asm("func_00281e20");
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 // global_zero_4dwords
 void func_0026ab18(u32 id) asm("func_0026ab18");
 void Tz__SelHist__FadeOut(s32 a) asm("Tz__SelHist__FadeOut");
@@ -263,7 +263,7 @@ void Tz__CmEquip__CtrlEquip(void) {
         Tz__ItemPicDraw__ChkLoadEntry();
         func_00281e20();
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n00268db8
 
@@ -428,7 +428,7 @@ void Tz__CmEquip__CtrlAbilityWarning(void) {
 // 00269508 (was src/tozawa/item_info.cpp)
 namespace Tz { // method 00269508
 u32 func_00257130(...) asm("func_00257130");
-u32 func_002827e0(...) asm("func_002827e0");
+u32 get_indexed_word(...) asm("get_indexed_word");
 /*TARGET 00269508*/
 // get_indexed_word
 
@@ -437,7 +437,7 @@ u32 ItemInfo::GetEquipMax(s32 a0) {
     s32 i = 0;
     while (i < 5) {
         u32 v = func_00257130();
-        v = func_002827e0(v, i);  // get_indexed_word
+        v = get_indexed_word(v, i);  // get_indexed_word
         arr[i] = v;
         i = i + 1;
     }
@@ -465,7 +465,7 @@ namespace n002695a0 {
 
 // ---- 002695a0
 u32 func_00257130() asm("func_00257130");
-s32 func_002827e0(u32, s32) asm("func_002827e0");
+s32 get_indexed_word(u32, s32) asm("get_indexed_word");
 s32 func_002813b8() asm("func_002813b8");
 s32 func_00281420() asm("func_00281420");
 /*TARGET 002695a0*/
@@ -474,7 +474,7 @@ s32 Tz__CmEquip__CurPos2FormType(s32 a) {
     s32 v[5];
     s32 i, n;
     s32 m;
-    for (i = 0; i < 5; i++) v[i] = func_002827e0(func_00257130(), i);
+    for (i = 0; i < 5; i++) v[i] = get_indexed_word(func_00257130(), i);
     i = 0;
     m = func_002813b8() & func_00281420();
     a -= v[0];

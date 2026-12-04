@@ -57,7 +57,7 @@ extern "C" {
 extern Pos24 D_003b8b20;
 extern u32 D_003b8b38;
 extern u32 D_00347d24;
-Pos24* func_001aec40(void);  // get_global_1c9408c
+Pos24* get_global_1c9408c(void);  // get_global_1c9408c
 void func_00136840(void);
 u32 se_make_id(s32, s32);
 u32 SOUND__createBgLoopSe(u32, u32);
@@ -71,12 +71,12 @@ namespace n0013d208 {
 struct Pair8 { u32 x, y; };
 extern "C" {
 extern Pair8 D_00348578[];
-s32 func_0013cb80(void);  // get_global_358050
+s32 get_global_358050(void);  // get_global_358050
 s32 func_0013cb90(void);
 u32 func_0013cb30(void);
 void dk__Sprite__create(u8*, u32, u32, s32, u32, u32);
 void func_00138c40(u8*, u32, u32);
-f32 func_0013b2a8(u8*);  // mul_float684_692
+f32 mul_float684_692(u8*);  // mul_float684_692
 void func_00138d48(u8*, f32, f32, f32, f32);
 void func_0013d1d0(u8*);
 void func_0013d208(u8* o);  // 0x0013d208: definition moved into src/anon/unit_0013a8b8.cpp
@@ -103,7 +103,7 @@ namespace n0015f8d8 {
 extern "C" {
 extern u8 D_0034c720[];
 void dk__BgObj__ctor_a(u8*, u32, u32, QWord, QWord, QWord, u32, s32, u32, u32, u32);
-void func_001433c0(u8*, u32);
+void state_set_slot(u8*, u32);
 // Constructor: base init with three vectors by value, then own vtable and defaults.
 // 0015f8d8: moved to src/harata/libdk/bgobj.cpp
 }
@@ -399,7 +399,7 @@ extern u8 D_0034c6e0[];
 extern u8 D_00349dc0[];
 extern u8 D_00348d58[];
 void func_0031bab8(u8*);
-void func_0031baa8(u8*);  // set_vtbl_3486a8_b
+void set_vtbl_3486a8_b(u8*);  // set_vtbl_3486a8_b
 void func_001070e8(u8*);
 void func_00106ac8(u8*);
 // Destructor body: member arrays destroyed back to front, then members and bases.
@@ -449,9 +449,9 @@ extern "C" {
 extern u8 D_0034af08[];
 extern u8 D_00349b40[];
 extern u8 D_00347f98[];
-void func_0031bbc8(u8*);  // set_vtbl_348c08_b
+void set_vtbl_348c08_b(u8*);  // set_vtbl_348c08_b
 void dk__Ft4__dtor(u8*);  // set_vtbl_3486a8_d
-void func_0031bb08(u8*);  // set_vtbl_3486a8
+void set_vtbl_3486a8(u8*);  // set_vtbl_3486a8
 // Destructor body: own vtable, inlined member destructor (two arrays, members, base), base vtable.
 void func_0031dc78(u8* o);  // 0x0031dc78: definition moved into src/anon/unit_0031b9e0.cpp
 }

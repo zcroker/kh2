@@ -19,7 +19,7 @@ extern StdGlobal34e948* D_0034e948;
 void func_00169398(void*, u32, u32*, s32, s32);
 void* bar_find_nth(s32, s32, s32);
 u8* bar_find_named(void*, s32, s32, s32);  // find_entry16_by_half_word
-s32 func_00170d18(s32);
+s32 obj_get_payload(s32);
 void func_0017ebe8(void*, s32);
 void func_00195858(void*, u32);
 void YS__OBJOCC__init(void*, s32, u32);
@@ -61,9 +61,9 @@ void func_00197fe0(u8* o, u32* a, u32 b, u32 c) {
 }
 
 struct JS_198040 { u8 pad[0x26]; u16 h[7]; };
-JS_198040* func_001a8b28(void);
+JS_198040* get_data_1c7cc10(void);
 u16 func_00198040(s32 a0) {
-    JS_198040* p = func_001a8b28();
+    JS_198040* p = get_data_1c7cc10();
     u16 r;
     if (a0 == 1) {
         switch (D_0032f054) {
@@ -122,7 +122,7 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
                 ((StdObj*)p)->voice = (u32)s0;
             }
         }
-        *(s32*)&((StdObj*)p)->se_bank = func_00170d18(s2->bar);
+        *(s32*)&((StdObj*)p)->se_bank = obj_get_payload(s2->bar);
         v = (u8*)bar_find_nth(s2->bar, 0x26, 0);
         if (v != 0 && ((StdBarEntry*)v)->data != 0) {
             StdObjOcc* q = &((StdObj*)p)->occ;
@@ -140,7 +140,7 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
 }
 
 extern "C" {
-void func_00198660(u8* a0, u32 a1, u32 a2, u32 a3);
+void to_1b0250_field(u8* a0, u32 a1, u32 a2, u32 a3);
 
 void YS__STDOBJ___OVR_initialize(u8* p) {
     u8* q = ((StdObj*)p)->motion;
@@ -169,7 +169,7 @@ s32 YS__STDOBJ___OVR_check_leave(u8* s0) {
             return r;
         }
     }
-    ((void (*)(u8*))func_00198660)(s0);
+    ((void (*)(u8*))to_1b0250_field)(s0);
     u32 p = ((StdObj*)s0)->voice;
     if (p != 0) {
         if (YS__VOICE__is_play(p) != 0) {
@@ -203,7 +203,7 @@ void YS__STDOBJ___OVR_voice(u8* self, u32 a1, u32 a2) {
     }
 }
 
-void func_00198660(u8* a0, u32 a1, u32 a2, u32 a3) {
+void to_1b0250_field(u8* a0, u32 a1, u32 a2, u32 a3) {
     u32 t7 = ((StdObj*)a0)->voice;
     if (t7 != 0) {
         YS__VOICE__exec(t7, a1, a2, a3);
@@ -213,7 +213,7 @@ void func_00198660(u8* a0, u32 a1, u32 a2, u32 a3) {
 
 void YS__STDOBJ___OVR_post_exec(u8* a, u32, u32, u32) asm("_Z26YS__STDOBJ___OVR_post_execjjjj");
 void YS__STDOBJ___OVR_post_exec(u8* a, u32, u32, u32) {
-    ((void (*)(u8*))func_00198660)(a);
+    ((void (*)(u8*))to_1b0250_field)(a);
     Vec4 v;
     QCOPY(&v, YS__OBJ__get_pos(a));
     u8* p = (u8*)((StdObj*)a)->se;

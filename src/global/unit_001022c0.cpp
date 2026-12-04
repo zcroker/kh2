@@ -209,7 +209,7 @@ void TASK_MANAGER__removeTask(Ow223* o, Nd223* n) {
 
 // 0x102670
 void func_001025f8_bd(BD_VALUE*) asm("TASK_MANAGER__removeTask");
-void func_00102670(BD_VALUE* bd) { func_001025f8_bd(bd); }
+void to_1025f8(BD_VALUE* bd) { func_001025f8_bd(bd); }
 
 // 0x102688: kills every task whose flags match (mask, value).
 struct N102688 { u8 pad[40]; u32 fl; u8 pad2[12]; N102688* next; };

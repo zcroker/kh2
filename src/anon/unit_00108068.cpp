@@ -172,8 +172,8 @@ struct Pkt {
     GifTag tag2;
 };
 // Clears a 3-quadword GS packet and fills in its GIFtags and A+D register ids.
-void func_00108398(Pkt* p) asm("func_00108398");
-void func_00108398(Pkt* p) {  // clear_quads_set_flags
+void clear_quads_set_flags(Pkt* p) asm("clear_quads_set_flags");
+void clear_quads_set_flags(Pkt* p) {  // clear_quads_set_flags
     p->d3 = 0;
     *(u128*)&p->tag = 0;
     *(u128*)&p->tag2 = 0;

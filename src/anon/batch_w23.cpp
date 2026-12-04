@@ -33,7 +33,7 @@ void func_00135aa0(void*);
 
 extern u8 D_0034926a;
 extern u32 D_0032b91c;
-void func_0014a248(void);  // zero_global_byte_b
+void zero_global_byte_b(void);  // zero_global_byte_b
 void func_0014a310(void);
 void func_00102788(u32, u32, u32, void (*)(void));
 void func_0014a470(void);  // 0014a470: moved to src/anon/unit_00149fa8.cpp
@@ -105,7 +105,7 @@ void wtarget_001c4080(u32 a, u32 b, u32, u32);  // 0x001c4080: definition moved 
 
 struct E68 { u8 id; u8 pad[67]; };
 struct T1d7 { s32 n; E68 e[1]; };
-s32 func_001d7f40(T1d7* t, u32 id);  // 0x001d7f40: definition moved into src/anon/unit_001d7458.cpp
+s32 find_slot_by_byte(T1d7* t, u32 id);  // 0x001d7f40: definition moved into src/anon/unit_001d7458.cpp
 
 s32 func_001d9c68(u8* p);  // 0x001d9c68: definition moved into src/anon/unit_001d7458.cpp
 
@@ -163,7 +163,7 @@ void func_002cff98(void*);
 void func_002db580(void** p);  // 0x002db580: definition moved into src/anon/unit_002da040.cpp
 
 extern u32 D_003629e8;
-u8 func_002e4a90(void*);  // in_even_range
+u8 in_even_range(void*);  // in_even_range
 u8 Ti__MiniGame__dtor_base(void*);
 s32 func_002dc748(void** p);  // 0x002dc748: definition moved into src/anon/unit_002da040.cpp
 

@@ -35,7 +35,7 @@ int D_00363d34 = 0;
 /* 0x2f5c70 scePad2Init */
 typedef struct { int a, b, c, d; char pad[804]; } Ent_5c70;
 extern Ent_5c70 D_01e2fe48_5c70[16] asm("D_01e2fe48");
-int func_002f5c70(void)
+int slots_reset(void)
 {
     int i;
     D_00363d28 = 1;

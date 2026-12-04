@@ -28,8 +28,8 @@ struct HitN { u8 pad[12]; };
 struct ObjN { u8 pad[80]; M4n m80; M4n m144; u8 pad2[1]; u8 b209; };
 extern "C" {
 void func_00144618(BoxN*, SegN*);
-void func_00144e30(V4n*);
-u32 func_00141970(ObjN*);
+void zero_6_halfwords(V4n*);
+u32 vtable_get12(ObjN*);
 void func_00144e50(V4n*, BoxN*, u32);
 void func_00141980(ObjN*, u8*);
 void dk__OctCollFile__selectPolygon(ObjN*, s32, V4n*, u16*, s32);

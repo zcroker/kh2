@@ -41,7 +41,7 @@ void func_0031a260(u8*, s32);
 void Tz__Select__Set(void*, u8*, s32, u8*, u8*);
 void func_00139548(u8*);
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32);
-void func_0028b078(void*, s32, s32);
+void obj_setup_from_args(void*, s32, s32);
 void Tz__Select__SetSelectMax(void*, s32);
 void func_00288f48(void*, s32, s32, s32, s32);
 void Tz__MenuCursor__SetPri(s32, s32);
@@ -211,7 +211,7 @@ done:
     u8* rec = p->rec;
     u8* pg = p->pg;
     u8* pgb = p->pgb;
-    func_0028b078(g, 2, rows);
+    obj_setup_from_args(g, 2, rows);
     Tz__Select__SetSelectMax(g, p->n);
     func_00288f48(g, 16, 32, 64, 128);
     Tz__MenuCursor__SetPri(30040, -1);

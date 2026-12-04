@@ -36,7 +36,7 @@ u32 func_001d1438(u32) asm("func_001d1438");
 u32 func_0017df70(s32) asm("func_0017df70");
 u32 func_00198040(s32) asm("func_00198040");
 u32 func_0016eb18(u32, s32) asm("func_0016eb18");
-JmSrc* func_001a8b28(void) asm("func_001a8b28");
+JmSrc* get_data_1c7cc10(void) asm("get_data_1c7cc10");
 u32 YS__FRIEND__GetMenuEntryId(s32) asm("YS__FRIEND__GetMenuEntryId");
 void* func_001d3408(u32) asm("func_001d3408");
 void* GetCharaData_0016e920(u32 id) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
@@ -56,8 +56,8 @@ void* GetCharaData_0016e920(u32 id) {
     case 568: r = func_0017df70(2); break;
     case 572: r = func_00198040(1); break;
     case 573: r = func_0016eb18(566, 0); break;
-    case 575: r = func_0016eb18(func_001a8b28()->f18, 0); break;
-    case 576: r = func_0016eb18(func_001a8b28()->f20, 0); break;
+    case 575: r = func_0016eb18(get_data_1c7cc10()->f18, 0); break;
+    case 576: r = func_0016eb18(get_data_1c7cc10()->f20, 0); break;
     case 704: r = func_0016eb18(101, 0); break;
     case 793: r = YS__FRIEND__GetMenuEntryId(1); break;
     case 794: r = YS__FRIEND__GetMenuEntryId(2); break;
@@ -231,7 +231,7 @@ u32 W1634_SORA_GetEntryId(s32) asm("_ZN2YS4SORA10GetEntryIdEi");
 s32 W1634_AREADATA_CanAddCost(f32) asm("_ZN2YS8AREADATA10CanAddCostEf");
 s32 YS__OBJENTRY__IsActor(u32) asm("YS__OBJENTRY__IsActor");
 s32 YS__OBJENTRY__AllocFriendPriority(u32) asm("YS__OBJENTRY__AllocFriendPriority");
-s32 func_0016f7a0(u32) asm("func_0016f7a0");
+s32 get_bit28(u32) asm("get_bit28");
 void func_00197fe0(void*, W1634CharaData*, s32, void*, f32) asm("func_00197fe0");
 void* YS__PLAYER__Appear(W1634CharaData*, s32, void*, f32) asm("YS__PLAYER__Appear");
 void* YS__FRIEND__Appear(W1634CharaData*, void*, f32) asm("YS__FRIEND__Appear");
@@ -316,7 +316,7 @@ void* YS__OBJENTRY__Appear(u32 id, void* pos, f32 rot) {
         func_00197fe0((void*)id, cd, 6, pos, rot);
     } else if (YS__OBJENTRY__AllocFriendPriority(id)) {
         id = 0;
-    } else if (func_0016f7a0(id)) {
+    } else if (get_bit28(id)) {
         id = 0;
     } else if (id == 566) {
         cd = W1634_GetCharaData(W1634_SORA_GetEntryId(0));
@@ -401,7 +401,7 @@ extern char D_0036c468[] asm("D_0036c468");
 extern char D_0036c478[] asm("D_0036c478");
 s32 YS__OBJENTRY__is_exist_mset(void) asm("YS__OBJENTRY__is_exist_mset");
 void sprintf(char*, const char*, ...) asm("sprintf");
-s32 func_0016f7a0(u32) asm("func_0016f7a0");
+s32 get_bit28(u32) asm("get_bit28");
 s32 YS__OBJENTRY__AllocFriendPriority(u32) asm("YS__OBJENTRY__AllocFriendPriority");
 s32 func_00170978(char*) asm("func_00170978");
 char* strrchr(char*, s32) asm("strrchr");
@@ -411,12 +411,12 @@ char* YS__OBJENTRY__make_mset_path(YsObjEntry* r, u32 key, char* buf) {
     if (!buf) buf = D_004f6400;
     if (YS__OBJENTRY__is_exist_mset()) {
         sprintf(buf, D_0036c460, r->mset_name);
-        if (func_0016f7a0(key) || (YS__OBJENTRY__AllocFriendPriority(key) && r->type && func_00170978(buf) < 2)) {              
+        if (get_bit28(key) || (YS__OBJENTRY__AllocFriendPriority(key) && r->type && func_00170978(buf) < 2)) {              
             strcpy(strrchr(buf, '.'), D_0036c468);
         }
         return buf;
     }
-    if (func_0016f7a0(key)) {              
+    if (get_bit28(key)) {              
         sprintf(buf, D_0036c478, r->name);
     } else buf = 0;
     return buf;
@@ -497,8 +497,8 @@ u32 YS__OBJENTRY__AllocFriendPriority(s32 x) {
 
 // 0016f7a0 (from src/anon/tiny_leaf.cpp)
 namespace n0016f7a0 {
-u32 func_0016f7a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0016f7a0");
-u32 func_0016f7a0(u32 a0, u32 a1, u32 a2, u32 a3) {              
+u32 get_bit28(u32 a0, u32 a1, u32 a2, u32 a3) asm("get_bit28");
+u32 get_bit28(u32 a0, u32 a1, u32 a2, u32 a3) {              
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r4 = (u32)((s32)r4 >> 28);
     r4 = (u32)(r4 & 0x0001u);
@@ -629,8 +629,8 @@ u32 func_0016fa88() { return 0x01762000; }
 // 0016fa98 (from src/anon/tiny.cpp)
 namespace n0016fa98 {
 extern u32 D_01c5f460[] asm("D_01c5f460");
-void func_0016fa98(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0016fa98");
-void func_0016fa98(u32 a0, u32 a1, u32 a2, u32 a3) {                   
+void set_table_word(u32 a0, u32 a1, u32 a2, u32 a3) asm("set_table_word");
+void set_table_word(u32 a0, u32 a1, u32 a2, u32 a3) {                   
     (void)a2;
     (void)a3;
     D_01c5f460[a0] = a1;
@@ -1465,8 +1465,8 @@ u8 YS__CACHE_BUFF__IsFlushing(void) {
 // 00170d18 (from src/anon/tiny_jal_wrappers.cpp)
 namespace n00170d18 {
 u32 func_001702e0(u32, u32, u32, u32) asm("func_001702e0");
-u32 func_00170d18(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00170d18");
-u32 func_00170d18(u32 a0, u32 a1, u32 a2, u32 a3) {                    
+u32 obj_get_payload(u32 a0, u32 a1, u32 a2, u32 a3) asm("obj_get_payload");
+u32 obj_get_payload(u32 a0, u32 a1, u32 a2, u32 a3) {                    
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = func_001702e0(r4, r5, r6, r7);
     r2 = (u32)&((YsCacheHeader*)r2)->u38;

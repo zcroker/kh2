@@ -140,8 +140,8 @@ L290:
 namespace n002be2d8 {
 struct V205 { f32 x, y, z, w; };
 struct O205 { char pad[544]; V205 v; };
-void func_002be2d8(char* a0, s32 a1, V205* a2) asm("func_002be2d8");
-void func_002be2d8(char* a0, s32 a1, V205* a2) {
+void entry_set_vec3(char* a0, s32 a1, V205* a2) asm("entry_set_vec3");
+void entry_set_vec3(char* a0, s32 a1, V205* a2) {
     O205* o = *(O205**)(a0 + a1 * 4 + 44);
     o->v.x = a2->x;
     V205* q = &o->v;
@@ -153,8 +153,8 @@ void func_002be2d8(char* a0, s32 a1, V205* a2) {
 
 // ---- 002be318 from src/anon/tiny_auto80_queue.cpp
 namespace n002be318 {
-void func_002be318(u32 a0, u32 a1, kn::FVector* a2) asm("_Z13func_002be318jjPN2kn7FVectorE");
-void func_002be318(u32 a0, u32 a1, kn::FVector* a2) {
+void entry_set_vec4(u32 a0, u32 a1, kn::FVector* a2) asm("_Z14entry_set_vec4jjPN2kn7FVectorE");
+void entry_set_vec4(u32 a0, u32 a1, kn::FVector* a2) {
     u32 p = (a1 << 2) + a0;
     kn::FVector* dst = (kn::FVector*)(*(u32*)(p + 44) + 0x210);
     *dst = *a2;
@@ -606,7 +606,7 @@ void worldmap__Manager__readPack() {
 
 // ---- 002bea60 from src/anon/tiny_auto80_solver.cpp
 namespace n002bea60 {
-u32 func_0016fa98(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0016fa98jjjjjjjj");
+u32 set_table_word(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z14set_table_wordjjjjjjjj");
 u32 func_002c23d8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002c23d8jjjjjjjj");
 u32 YS__LANDING__ReadRequest(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z24YS__LANDING__ReadRequestjjjjjjjj");
 u32 worldmap__Manager__read(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23worldmap__Manager__readjjjjjjjj");
@@ -614,7 +614,7 @@ u32 worldmap__Manager__read(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2;
     r4 = (u32)((s32)0u + (6));
     r5 = 0u;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0016fa98)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))set_table_word)(r4, r5, r6, r7, r8, r9, r10, r11);
     r2 = ((u32(*)())YS__LANDING__ReadRequest)();
     return ((u32(*)())func_002c23d8)();
 }

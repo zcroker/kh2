@@ -60,7 +60,7 @@ Pl1567* func_002d1260(void);
 s32 YS__OBJ__is_exist(Pl1567*);
 void fmatrix_set_identity(QM1567b*);
 void func_0011b768(QM1567b*, f32);
-f32 func_001cbf50(f32);
+f32 float_bucket_index_c(f32);
 s32 uc1567(u8* o, u32, u32, u32) asm("_Z39YS__PRIZEEFFECT_PO__phase_get_po06_falljjjj");
 s32 uc1567(u8* o, u32, u32, u32);  // 0x001caf00: definition moved into src/anon/unit_001ca8e0.cpp
 }

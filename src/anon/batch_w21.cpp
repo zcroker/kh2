@@ -12,21 +12,21 @@ u8* func_00102c80(void);
 void func_00102788(u32, u32, u32, void*);
 void func_0013f428(void);
 void func_0014b638(void*);
-void func_0014a988(void*);  // clear_fields_244_260
+void clear_fields_244_260(void*);  // clear_fields_244_260
 void func_0014acf8(void);
 void func_0014ac18(void);
 void pad_unlock(void*);
 void YS__OBJ__is_exist(u32);
 void func_0016c018(u32, u32, u32);
-void func_00177a38(void*);
+void obj_inc_counter(void*);
 u32 YS__LIMIT__start_effect(u32, u32, u32, u32);
 void YS__TARGET__make_collision(void*, void*);
-void func_0018a970(void*, void*);
+void obj_get_distance(void*, void*);
 void ryj__PAX__kill_all(void*);
 void ryj__PAX__ensure(void*);
 void func_00170950(u32);
-s32 func_002f71b0(s32);
-void func_001ae678(void);  // to_306698_arg10
+s32 sif_wait(s32);
+void to_306698_arg10(void);  // to_306698_arg10
 void YS__COMBOCOUNTER__reset(void*);
 void func_001d20a8(void*);
 void YS__OBJ__prepare_jump(void*, void*);
@@ -46,7 +46,7 @@ void func_0028da70(void*, s32);
 s32 func_00287bc0(void);
 u8* func_00294000(s32);
 void func_002cff98(void*);
-void func_002e7328(void*);  // to_2e7458
+void to_2e7458(void*);  // to_2e7458
 void* func_0010c7e8(u32);
 void kn__Stitch__move_request(void*, u32);
 u32 kn__FriendPersonality__getActionParam(void*, u32);
@@ -103,7 +103,7 @@ void func_0014ad20(void);  // 0x0014ad20: definition moved into src/harata/libdk
 void dk__LEVELUP_INFO__exit(void);  // 0x00153100: definition moved into src/anon/unit_0014ecb8.cpp
 
 // 00154288: moved to src/anon/unit_00153ea0.cpp
-s32 func_00154288(u32, s32 a);
+s32 state_index_0_1_2(u32, s32 a);
 
 // 00167ee0: moved to src/anon/unit_00167358.cpp
 

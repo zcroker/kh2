@@ -84,11 +84,11 @@ void YS__LIMIT__Finalizer(void);  // 0x001b43e0: definition moved into src/anon/
 void u_call0_001b5400(void) asm("_Z16u_call0_001b5400v");
 void u_call0_001b5400(void);  // 0x001b5400: definition moved into src/anon/unit_001b2780.cpp
 
-s32 func_001dc738(void*);  // state_gate_flags
+s32 state_gate_flags(void*);  // state_gate_flags
 s32 func_001dc790(u32* p);  // 0x001dc790: definition moved into src/anon/unit_001dbfd8.cpp
 
 // VU0 random: five vrnext steps seeded with -1, plus 1.0 (hand-written VU0 macro code).
-f32 func_00203a40(void);  // 0x00203a40: definition moved into src/anon/unit_002039c0.cpp
+f32 vu_const_5f(void);  // 0x00203a40: definition moved into src/anon/unit_002039c0.cpp
 
 struct A207 { u8 pad[16]; s32 a; s32 b; s32 c; };
 struct B207 { u8 pad[257]; u8 x; u8 pad2[4]; u8 y; };
@@ -107,8 +107,8 @@ extern s32 D_0035ea40;
 void init_00236d10(void*) asm("_Z13func_00236d10Pv");
 void init_00236d10(void*);  // 0x00236d10: definition moved into src/anon/unit_00236180.cpp
 
-void func_00242408(void);  // set_global_crc_m1
-u32 func_00242418(void*, u32);  // crc_byte_update
+void set_global_crc_m1(void);  // set_global_crc_m1
+u32 crc_byte_update(void*, u32);  // crc_byte_update
 extern void* D_0035ec90;
 s32 func_00241670(void* a);  // 0x00241670: definition moved into src/anon/unit_0023f5b8.cpp
 
@@ -135,7 +135,7 @@ void ResetPauseImpl_002bd6d0(void) asm("_ZN2Tz9MenuSound14ResetPauseImplEv");
 void ResetPauseImpl_002bd6d0(void);  // 0x002bd6d0: definition moved into src/anon/unit_002bc978.cpp
 
 extern void* D_00362908[];
-void func_002e7328(void*);  // to_2e7458
+void to_2e7458(void*);  // to_2e7458
 void func_002cff98(void*);
 void func_002db928(u8* p);  // 0x002db928: definition moved into src/anon/unit_002da040.cpp
 
@@ -170,7 +170,7 @@ void func_0031d7c0(void** p);  // 0x0031d7c0: definition moved into src/anon/uni
 extern void* D_0034ee08[];
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
-void func_00319fb0(void*);  // big_obj_dtor
+void big_obj_dtor(void*);  // big_obj_dtor
 void func_00324980(u8* p);  // 0x00324980: definition moved into src/anon/unit_00324808.cpp
 
 

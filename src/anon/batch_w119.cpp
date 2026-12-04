@@ -22,7 +22,7 @@ s32 func_0023aa38(u8*);
 void func_0028dcc0(u8*, u8*);
 void func_00138c68(u8*, s32, s32);
 void Tz__ItemPicDraw__SetData(s32, u32, u32, u32, s32, s32, u8*);  // store_globals_quad
-void func_00281e70(u8*);  // store_global_and_clear_flag
+void store_global_and_clear_flag(u8*);  // store_global_and_clear_flag
 void func_00281e20(void);
 void func_00242618(s32, s32);
 void func_00287cc0(s32);

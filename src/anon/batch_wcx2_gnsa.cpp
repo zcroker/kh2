@@ -23,7 +23,7 @@ void Tz__Select__SetCurrent(u32, s32, s32, s32, s32);
 u32 func_0028af88(u32);
 void func_0028af18(u32, u32);
 void Tz__Select__SetPageMode(u32, s32);
-void func_0028b248(u32, s32);
+void set_field28_half(u32, s32);
 void Tz__CmStat__UpdateHelpList(void);
 void Tz__CmStat__UpdateTopListNum(void);
 void Tz__CmStat__UpdateHelpMess(void);

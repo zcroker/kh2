@@ -78,7 +78,7 @@ struct W1959Sphere { W1959V c; f32 r; };
 struct W1959Item { u32 pad0; f32 r; u32 pad8[2]; W1959V c; };
 extern W1959Item* D_0034aa90 asm("D_0034aa90");
 extern s32 D_0034aa94 asm("D_0034aa94");
-s32 func_00163268(W1959Sphere*, W1959V*, f32*) asm("func_00163268");
+s32 vec3_distance(W1959Sphere*, W1959V*, f32*) asm("vec3_distance");
 s32 func_001632c0(W1959Sphere*, W1959V*, W1959V*) asm("func_001632c0");
 s32 func_0015a8d0(W1959V* seg, W1959V* out) asm("func_0015a8d0");
 s32 func_0015a8d0(W1959V* seg, W1959V* out) {
@@ -99,7 +99,7 @@ s32 func_0015a8d0(W1959V* seg, W1959V* out) {
         f32 r = it->r;
         s.c = it->c;
         s.r = r;
-        if (func_00163268(&s, &a, &t)) continue;
+        if (vec3_distance(&s, &a, &t)) continue;
         if (func_001632c0(&s, &a, &q)) {
             x = a;
             y = q;
@@ -193,11 +193,11 @@ void dk__BILLBOARD_PLACE__update(u8* p) {
 // ---- 0x0015ace0 (gap, written here)
 namespace n0015ace0 {
 s32 func_00139538(u8*) asm("func_00139538");
-void func_00236788(u8*) asm("func_00236788");
+void to_236830(u8*) asm("to_236830");
 void dk__Sprite__draw(u8*) asm("dk__Sprite__draw");
 extern "C" void func_0015ace0(u8* o) {
     if (func_00139538(o)) return;
-    func_00236788(o + 416);
+    to_236830(o + 416);
     dk__Sprite__draw(o);
 }
 }

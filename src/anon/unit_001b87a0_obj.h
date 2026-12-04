@@ -97,7 +97,7 @@ struct U1b87a0Rec8fd8 {
 };
 U1B87A0_CHECK(U1b87a0Rec8fd8, field_6, 0x6);
 
-// Record read by func_001b90a8: field_26 indexes a halfword table at D_0032bb30 + 0x3948.
+// Record read by halfword_table_3948: field_26 indexes a halfword table at D_0032bb30 + 0x3948.
 struct U1b87a0Rec90a8 {
     u8 pad_0x0[0x26];
     u16 field_26;             // 0x26

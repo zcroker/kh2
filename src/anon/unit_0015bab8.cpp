@@ -426,9 +426,9 @@ inline void Fog::apply() {
     ryj__EFFECT__SetFogRange(near, far);
     ryj__EFFECT__SetFogColor(r, g, b);
 }
-s32 func_0015cc80(Fog*) asm("func_0015cc80");
+s32 test_float12_zero_and_bits(Fog*) asm("test_float12_zero_and_bits");
 inline void Fog::update() {
-    if (!func_0015cc80(this)) {
+    if (!test_float12_zero_and_bits(this)) {
         kn__VU1Draw__setFogLimiter(min, max);
         kn__VU1Draw__setFogRange(near, far);
         kn__VU1Draw__setFogColor(r, g, b);
@@ -442,13 +442,13 @@ inline void Fog::update() {
 // ---- 0x0015c500 (src/anon/batch_w292.cpp)
 namespace n0015c500 {
 using namespace nfog;
-void func_0015cbb8(s32, s32, s32, s32) asm("func_0015cbb8");
+void set_global_rgba(s32, s32, s32, s32) asm("set_global_rgba");
 void func_0015c4b8(void) asm("func_0015c4b8");
 void func_0015cc18(s32, s32, s32, s32, s32) asm("func_0015cc18");
 void func_0015c500(void) asm("func_0015c500");
 void func_0015c500(void) {
     s32 i;
-    func_0015cbb8(0, 0, 0, 128);
+    set_global_rgba(0, 0, 0, 128);
     func_0015c4b8();
     for (i = 0; i < 16; i++) func_0015cc18(i, 128, 128, 128, 128);
     D_004f3700.fog.setRange(1000.0f, 1000000.0f, 0.0f, 255.0f);
@@ -501,7 +501,7 @@ void dk__MapColor__setFog(s32 near, u8 r, u8 g, u8 b, s32 min, s32 max) {
 }  // namespace n0015c958
 
 // ---- 0x0015ca40 (was whole asm, src/anon/asm_0015ca40.s)
-// update() first asks func_0015cc80 whether to skip the setters.
+// update() first asks test_float12_zero_and_bits whether to skip the setters.
 namespace n0015ca40 {
 using namespace nfog;
 void dk__MapColor__setDefaultFog(u8 r, u8 g, u8 b, f32 near, f32 far, f32 min, f32 max) asm("dk__MapColor__setDefaultFog");

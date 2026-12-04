@@ -11,7 +11,7 @@ struct W1776Src { u8 pad[0x9f4]; u32 f9f4; };
 extern char D_00371698[];
 
 extern "C" {
-void func_001c1748(W1776Obj*, u32, u32, u32);
+void obj_init_from_src(W1776Obj*, u32, u32, u32);
 
 // 001c6fa8: moved to src/anon/unit_001c6e58.cpp (linked unit)
 

@@ -21,7 +21,7 @@ void Tz__Select__SetCurrent(s32, s32, s32, s32, s32);
 s32 func_0028af88(s32);
 void func_0028af18(s32, s32);
 void Tz__Select__SetSelectMax(s32, s32);
-void func_0028b078(s32, s32, s32);
+void obj_setup_from_args(s32, s32, s32);
 void Tz__Select__Set2DMode(s32, s32);
 void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32);
 void func_0028dcc0(u8*, u8*);

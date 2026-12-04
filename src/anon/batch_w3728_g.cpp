@@ -4,7 +4,7 @@ u32 func_00257770();
 u32 func_00257070(s32);
 u32 func_002891b8(u32, s32);
 s32 func_00192048(u32);
-void func_00288f60(u32, s32, s16*, s16*);
+void anim_copy4(u32, s32, s16*, s16*);
 void func_00138c10(u32, s32);
 void func_00138c68(u32, s32, s32);
 s32 func_0023aa78(u32);

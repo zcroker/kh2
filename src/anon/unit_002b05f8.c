@@ -23,7 +23,7 @@ void Tz__Jiminy__SetParentSeqNum(s32, s32);
 void Tz__JmPuzzle__SetupTop(void);
 void Tz__JmPuzzle__SetupGame(void);
 s32 func_00289310(void*);
-s32 func_00276398(void);
+s32 state_is_150(void);
 void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
 s32 Tz__MenuBase__PadSE(s32, s32, s32, void*, s32);
@@ -39,7 +39,7 @@ void Tz__JmPuzzle__RequestGraLoad(s32);
 void func_00287c00(s32);
 void func_00287cc0(s32);
 s32 func_00288040(void);
-void func_00288018(void);
+void global_zero_4dwords(void);
 s32 func_002891e8(void*);
 void func_002765e8(s32, s32, s32);
 void func_00287da0(void);
@@ -71,12 +71,12 @@ void Tz__JmPuzzle__CtrlTutorial(void) {
         return;
     }
     if (r != -1 || func_00289310(D_0035f200)) {
-        if (!func_00276398()) {
+        if (!state_is_150()) {
             Tz__Jiminy__SetParentSeqNum(0, 2);
             Tz__Jiminy__SetLoopMainFrame();
         }
     }
-    if (st == 0 && func_00276398()) func_00287c90(1);
+    if (st == 0 && state_is_150()) func_00287c90(1);
     if (!func_00242848(Tz__MenuBase__PadSE(r, func_00289310(D_0035f200), 1, (void*)Tz__JmPuzzle__SelCheck, 1))) {
         if (func_00289310(D_0035f200)) Tz__ScrollBar__SetPos(D_0035f214, func_0028b038(D_0035f200));
         switch (r) {
@@ -111,5 +111,5 @@ void Tz__JmPuzzle__CtrlTutorial(void) {
         break;
         }}
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }

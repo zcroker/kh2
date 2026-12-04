@@ -6,7 +6,7 @@ extern void scePrintf(const char *fmt, ...);
 extern void func_002f69c8(void);
 extern int func_00305670(int s);
 extern int func_00305640(int s);
-extern int func_002f71b0(int m);
+extern int sif_wait(int m);
 extern void sceSifInitRpc(int m);
 extern int sceSifWriteBackDCache(void *p, int n);
 extern int sceSifBindRpc(CdClient *cd, unsigned int rpc, int mode);

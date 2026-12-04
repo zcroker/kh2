@@ -120,7 +120,7 @@ void sceVu0UnitMatrix(void*);
 void sceVu0RotMatrix(void*, void*, void*);
 void sceVu0OuterProduct(void*, void*, void*);
 void sceVu0Normalize(void*, void*);
-void func_002f4870(f32, void*, void*);
+void vec3_scale_by_f12(f32, void*, void*);
 void eff_memset(void*, s32, u32) asm("_Z6memsetjjjj");
 void eff_mulvec(void*, void*, void*) asm("_Z17sceVu0ApplyMatrixjjjj");
 void eff_f3f98(void*, void*) asm("_Z16sceVu0CopyMatrixjjjj");
@@ -191,7 +191,7 @@ void func_00207350(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void* p40, E
                 sp = desc->speed - desc->speed * func_00207260() * func_00207260() * func_00207260() * 0.5f;
                 break;
             }
-            func_002f4870(sp, out->pos, out->m1);
+            vec3_scale_by_f12(sp, out->pos, out->m1);
             out->pos[3] = 1.0f;
         }
         break;

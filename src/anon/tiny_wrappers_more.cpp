@@ -39,8 +39,8 @@ u32 func_00127de0(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__releasePacketBuffer(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__addGsDirectPacket_2(u32, u32, u32, u32);
 u32 func_001337f0(u32, u32, u32, u32);
-u32 func_00133848(u32, u32, u32, u32);  // entry16_init_flag16
-u32 func_00133898(u32, u32, u32, u32);  // entry16_init_flag96
+u32 entry16_init_flag16(u32, u32, u32, u32);  // entry16_init_flag16
+u32 entry16_init_flag96(u32, u32, u32, u32);  // entry16_init_flag96
 u32 func_001338e8(u32, u32, u32, u32);
 u32 func_00133938(u32, u32, u32, u32);
 u32 func_00133980(u32, u32, u32, u32);
@@ -62,7 +62,7 @@ u32 func_00146730(u32, u32, u32, u32);
 u32 func_0014d240(u32, u32, u32, u32);
 u32 func_0014d530(u32, u32, u32, u32);
 u32 func_0014ddb0(u32, u32, u32, u32);
-u32 func_0014df98(u32, u32, u32, u32);  // zero_global_byte
+u32 zero_global_byte(u32, u32, u32, u32);  // zero_global_byte
 u32 func_0014e0d8(u32, u32, u32, u32);
 u32 func_0014ec40(u32, u32, u32, u32);
 u32 func_00150e00(u32, u32, u32, u32);
@@ -398,7 +398,7 @@ u32 gamemode_global_ctors(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00102278: defin
 
 u32 func_00108068(u32 a0, u32 a1, u32 a2, u32 a3);  // 00108068: moved to src/anon/unit_00108068.cpp
 
-u32 func_00109340(u32 a0, u32 a1, u32 a2, u32 a3);  // 00109340: moved to src/anon/unit_001085a8.cpp
+u32 to_109450_zero(u32 a0, u32 a1, u32 a2, u32 a3);  // 00109340: moved to src/anon/unit_001085a8.cpp
 
 u32 func_00109670(u32 a0, u32 a1, u32 a2, u32 a3);  // 00109670: moved to src/anon/unit_001085a8.cpp
 
@@ -416,17 +416,17 @@ u32 func_00133570(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133570: definition mo
 
 u32 kn__Vif1PacketBuffer__addGsDirectPacket(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133b88: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_00133ba0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133ba0: definition moved into src/anon/unit_00131418.cpp
+u32 forward_sub24_to_1337f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133ba0: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_00133bb8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133bb8: definition moved into src/anon/unit_00131418.cpp
+u32 forward_sub24_to_133848(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133bb8: definition moved into src/anon/unit_00131418.cpp
 
 u32 func_00133bd0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133bd0: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_00133be8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133be8: definition moved into src/anon/unit_00131418.cpp
+u32 forward_sub24_to_1338e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133be8: definition moved into src/anon/unit_00131418.cpp
 
 u32 func_00133c00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133c00: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_00133c60(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133c60: definition moved into src/anon/unit_00131418.cpp
+u32 forward_sub24_to_133980(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133c60: definition moved into src/anon/unit_00131418.cpp
 
 u32 kn__Vif1PacketBuffer__addRefPacket(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133c78: definition moved into src/anon/unit_00131418.cpp
 
@@ -655,7 +655,7 @@ u32 func_001b1d00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b1d00: definition mo
 
 u32 YS__ACTION_CARPETJUMP__land(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b2cf8: definition moved into src/anon/unit_001b2780.cpp
 
-u32 func_001b5c60(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b5c60: definition moved into src/anon/unit_001b2780.cpp
+u32 to_1bbf80_field28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b5c60: definition moved into src/anon/unit_001b2780.cpp
 
 u32 func_001b6ca8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b6ca8: definition moved into src/anon/unit_001b6a50.cpp
 
@@ -717,7 +717,7 @@ u32 func_001dbba0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dbba0: definition mo
 
 // 001dbf90: _GLOBAL__I_ stub, now made by gcc in src/anon/unit_001dbbe0.cpp
 
-u32 func_001dcc00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dcc00: definition moved into src/anon/unit_001dbfd8.cpp
+u32 to_1e34e0_field28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dcc00: definition moved into src/anon/unit_001dbfd8.cpp
 
 u32 ryj__EFFECT__set_draw_first(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dcc18: definition moved into src/anon/unit_001dbfd8.cpp
 
@@ -1071,9 +1071,9 @@ u32 func_002f8aa0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002f8aa0: definition mo
 
 u32 func_002f8ad0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002f8ad0: definition moved into src/newlib/libm/wf_atan2.c
 
-u32 func_002f8ae8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002f8ae8: definition moved into src/newlib/libm/wf_exp.c
+u32 to_2f97c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002f8ae8: definition moved into src/newlib/libm/wf_exp.c
 
-u32 func_002f8b00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002f8b00: definition moved into src/newlib/libm/wf_fmod.c
+u32 to_2f9a38(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002f8b00: definition moved into src/newlib/libm/wf_fmod.c
 
 u32 func_002f8b18(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002f8b18: definition moved into src/newlib/libm/wf_log.c
 

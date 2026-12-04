@@ -201,7 +201,7 @@ u32 func_00263660(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00263688 (was src/anon/batch_w2.cpp)
 namespace n00263688 {
 u16* Tz__CmItem__isSoraOnly() asm("Tz__CmItem__isSoraOnly");
-u8 func_001a3888(u16) asm("func_001a3888");
+u8 id_in_range_5_7_131(u16) asm("id_in_range_5_7_131");
 /*TARGET 00263688*/
 // 0x00258d58: definition moved into src/anon/unit_002588e8.cpp
 
@@ -209,7 +209,7 @@ u8 func_00263688(void) asm("func_00263688");
 // 0x00258d58: definition moved into src/anon/unit_002588e8.cpp
 
 u8 func_00263688(void) {
-    return func_001a3888(*Tz__CmItem__isSoraOnly());  // id_in_range_5_7_131
+    return id_in_range_5_7_131(*Tz__CmItem__isSoraOnly());  // id_in_range_5_7_131
 }
 }  // namespace n00263688
 
@@ -650,8 +650,8 @@ void func_00263ea0(void* self) {}
 extern u32 D_0035f0dc_g[] asm("D_0035f0dc");
 namespace n00263ea8 {
 /*TARGET 00263ea8*/
-u32 func_00263ea8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00263ea8jjjj");
-u32 func_00263ea8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36f1d0
+u32 get_global_36f1d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17get_global_36f1d0jjjj");
+u32 get_global_36f1d0(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36f1d0
     (void)a0;
     (void)a1;
     (void)a2;

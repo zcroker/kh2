@@ -139,7 +139,7 @@ u32 YS__FONT__get_space_width(u32 a0) {
 
 // 001ab890 (from src/anon/batch_w3782.cpp)
 namespace n001ab890 {
-void func_001aae28(void*, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_001aae28");
+void obj_init_from_6args(void*, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32) asm("obj_init_from_6args");
 void image_ctor_001ab890(void*) asm("_ZN2YI5IMAGEC1Ev");
 void func_002361d0(void*) asm("func_002361d0");
 extern u8 D_01c6cc60[] asm("D_01c6cc60");
@@ -148,14 +148,14 @@ void wtarget_001ab890(u32 init, u32 prio, u32 a2, u32 a3) asm("_Z16wtarget_001ab
 void wtarget_001ab890(u32 init, u32 prio, u32 a2, u32 a3)
 {
     if (prio == 0xffff && init == 1) {
-        func_001aae28(D_01c6cc60, 0, 0, 9, 8, 18, 18, 18, 18, 6, 6);
-        func_001aae28(D_01c6cc60 + 32, 1, 0, 9, 8, 18, 18, 18, 18, 6, 12);
-        func_001aae28(D_01c6cc60 + 64, 2, 0, 9, 8, 18, 18, 18, 18, 6, 30);
+        obj_init_from_6args(D_01c6cc60, 0, 0, 9, 8, 18, 18, 18, 18, 6, 6);
+        obj_init_from_6args(D_01c6cc60 + 32, 1, 0, 9, 8, 18, 18, 18, 18, 6, 12);
+        obj_init_from_6args(D_01c6cc60 + 64, 2, 0, 9, 8, 18, 18, 18, 18, 6, 30);
         s32 k = 2;
         asm("" : "+r"(k));
-        func_001aae28(D_01c6cc60 + 96, 3, 2048, 9, 9, 24, 24, 24, 24, k, 6);
-        func_001aae28(D_01c6cc60 + 128, 4, 2048, 9, 9, 24, 24, 24, 24, 2, 10);
-        func_001aae28(D_01c6cc60 + 160, 5, 0, 9, 8, 18, 18, 18, 18, 6, 6);
+        obj_init_from_6args(D_01c6cc60 + 96, 3, 2048, 9, 9, 24, 24, 24, 24, k, 6);
+        obj_init_from_6args(D_01c6cc60 + 128, 4, 2048, 9, 9, 24, 24, 24, 24, 2, 10);
+        obj_init_from_6args(D_01c6cc60 + 160, 5, 0, 9, 8, 18, 18, 18, 18, 6, 6);
         asm("" :: "r"(D_01c6cc60));
     }
     if (prio == 0xffff && init == 1) {

@@ -207,7 +207,7 @@ extern W261E D_00345ad0[] asm("D_00345ad0");
 typedef int (*W261Fn)(void*);
 int func_0010cc80(void*) asm("func_0010cc80");
 int func_001b58a8(void) asm("func_001b58a8");
-int func_00112720(void*) asm("func_00112720");
+int check_2924_lt14(void*) asm("check_2924_lt14");
 /*TARGET 0010d188*/
 // check_2924_lt14
 
@@ -217,7 +217,7 @@ int func_0010d188(W261A* p) asm("func_0010d188");
 int func_0010d188(W261A* p) {
     if (!func_0010cc80(p)) return 1;
     if (func_001b58a8()) return 1;
-    if (func_00112720(p)) {  // check_2924_lt14
+    if (check_2924_lt14(p)) {  // check_2924_lt14
         return (p->*D_00345ad0[*(int*)((char*)p + 0xb6c) - 8].f)();
     }
     int i = (*(int (**)(void*))(*(u32*)p + 152))(p);

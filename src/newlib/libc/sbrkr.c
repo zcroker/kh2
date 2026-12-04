@@ -3,7 +3,7 @@
  * MIT License. Reentrant system call wrapper, written by Cygnus Support for newlib. */
 #include "newlib.h"
 asm("errno = D_00378ae4");
-asm("sbrk = func_00305d20");
+asm("sbrk = intr_disable_block");
 extern int errno;
 void *sbrk(int);
 

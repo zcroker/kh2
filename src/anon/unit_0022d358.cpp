@@ -189,16 +189,16 @@ void sa__EVENT__set_bin_bg_grupe(u32 a0) {
 // 0022d688 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0022d688 {
 extern u8  D_00360000 asm("D_00360000");
-u32 func_0014abb8(...) asm("func_0014abb8");
+u32 get_data_359840(...) asm("get_data_359840");
 // get_data_359840
-extern "C" u32 func_0014abc8(...) asm("func_0014abc8");
+extern "C" u32 get_data_359950(...) asm("get_data_359950");
 u32 func_0014aa80(...) asm("func_0014aa80");
 /*TARGET 0022d688*/
 void sa__EVENT__set_bin_wide_mask() asm("_Z28sa__EVENT__set_bin_wide_maskv");
 void sa__EVENT__set_bin_wide_mask() {
-    u32 v0 = func_0014abb8();  // get_data_359840
+    u32 v0 = get_data_359840();  // get_data_359840
     func_0014aa80(v0, 1, 0);
-    v0 = func_0014abc8();  // get_data_359950
+    v0 = get_data_359950();  // get_data_359950
     func_0014aa80(v0, 1, 0);
     *(u8*)((u8*)&D_00360000 - 7336u) = 0;
 }
@@ -207,16 +207,16 @@ void sa__EVENT__set_bin_wide_mask() {
 // 0022d6d8 (was src/sasa/event.cpp)
 namespace sa { // method 0022d6d8
 extern u8 D_00360000 asm("D_00360000");
-u32 func_0014abb8(...) asm("func_0014abb8");
+u32 get_data_359840(...) asm("get_data_359840");
 // get_data_359840
-extern "C" u32 func_0014abc8(...) asm("func_0014abc8");
+extern "C" u32 get_data_359950(...) asm("get_data_359950");
 // get_data_359950
 extern "C" void func_0014aa58(...) asm("func_0014aa58");
 /*TARGET 0022d6d8*/
 void EVENT::wide_on() {
-    u32 v0 = func_0014abb8();  // get_data_359840
+    u32 v0 = get_data_359840();  // get_data_359840
     func_0014aa58(v0, 1, 0);
-    v0 = func_0014abc8();  // get_data_359950
+    v0 = get_data_359950();  // get_data_359950
     func_0014aa58(v0, 1, 0);
     *(u8*)((u8*)&D_00360000 - 7336u) = 1;
 }
@@ -1028,7 +1028,7 @@ u8* field_create_task(s32, s32, void (*)(void*)) asm("_ZN5FIELD10CreateTaskEiiPF
 void* area_get_allocator(void) asm("_ZN4AREA12GetAllocatorEv");
 f32* tz_load_data_alloc(u32, void*) asm("_ZN2Tz13LoadDataAllocEjj");
 f32 sa_get_float(void*) asm("_ZN2sa5EVENT9get_floatEPv");
-void func_0014f030(f32*, f32, f32, f32) asm("func_0014f030");
+void obj_set_lerp_params(f32*, f32, f32, f32) asm("obj_set_lerp_params");
 // obj_set_lerp_params
 void sa__EVENT__setScale(s32, u32, f32) asm("sa__EVENT__setScale");
 void sa__EVENT__objScaleTaskFinalizer(void*) asm("sa__EVENT__objScaleTaskFinalizer");
@@ -1056,7 +1056,7 @@ void sa__EVENT__set_scale_seq(u8* s) {
         f32 x = sa_get_float(s + 8);
         h = h * 2.0f;
         f32 y = sa_get_float(s + 12);
-        func_0014f030(v, x, y, h);  // obj_set_lerp_params
+        obj_set_lerp_params(v, x, y, h);  // obj_set_lerp_params
     } else {
         sa__EVENT__setScale(((EvCmdScale*)s)->which, ((EvEntryWork*)b)->obj, sa_get_float(s + 12));
     }
@@ -1280,7 +1280,7 @@ s32 sa__EVENT__isJumpMode(s32) asm("sa__EVENT__isJumpMode");
 V22e* func_00102c18(s32, void*, void*) asm("func_00102c18");
 void* func_001050c8(void) asm("func_001050c8");
 W22e* func_001063c0(s32, void*) asm("func_001063c0");
-void func_0014f030(W22e*, f32, f32, f32) asm("func_0014f030");
+void obj_set_lerp_params(W22e*, f32, f32, f32) asm("obj_set_lerp_params");
 // obj_set_lerp_params
 void func_0022ed70(void) asm("func_0022ed70");
 void sa__EVENT__shadowAlphaTaskFinalizer(void) asm("sa__EVENT__shadowAlphaTaskFinalizer");
@@ -1300,7 +1300,7 @@ void sa__EVENT__set_shadow_alpha_seq(A22e* a) {
     w->f4 = 0;
     w->f8 = 1.0f;
     v->f8.p = w;
-    func_0014f030(w, (f32)a->b8, (f32)a->b9, (f32)a->h10 * 2.0f);  // obj_set_lerp_params
+    obj_set_lerp_params(w, (f32)a->b8, (f32)a->b9, (f32)a->h10 * 2.0f);  // obj_set_lerp_params
     } else {
         c->f8->f2472 = (f32)a->b9;
     }
@@ -1674,8 +1674,8 @@ void func_0022f8e8(void) {}
 // 0022f8f0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0022f8f0 {
 /*TARGET 0022f8f0*/
-f32 func_0022f8f0(f32* a0, f32* a1) asm("_Z13func_0022f8f0PfS_");
-f32 func_0022f8f0(f32* a0, f32* a1) {  // vec4_dot
+f32 vec4_dot(f32* a0, f32* a1) asm("_Z8vec4_dotPfS_");
+f32 vec4_dot(f32* a0, f32* a1) {  // vec4_dot
     return a0[0] * a1[0] + a0[1] * a1[1] + a0[2] * a1[2] + a0[3] * a1[3];
 }
 }  // namespace n0022f8f0
@@ -1707,7 +1707,7 @@ extern s8 D_01dadb10 asm("D_01dadb10");
 extern W1690Mtx D_01dadb20 asm("D_01dadb20");
 void func_00230d68(void) asm("func_00230d68");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
-f32 func_0022f8f0(const W1690Vec*, const W1690Vec*) asm("func_0022f8f0");
+f32 vec4_dot(const W1690Vec*, const W1690Vec*) asm("vec4_dot");
 /*TARGET 0022f928*/
 // Cubic Hermite interpolation: p0, p1 are the end points, t0, t1 the tangents.
 // The basis matrix is a function-local static (guard D_01dadb10, empty atexit dtor func_00230d68).
@@ -1731,9 +1731,9 @@ void func_0022f928(W1690Pt* out, W1690Pt* p0, W1690Pt* p1, W1690Pt* t0, W1690Pt*
     W1690Vec x(p0->x, p1->x, t0->x, t1->x);
     W1690Vec y(p0->y, p1->y, t0->y, t1->y);
     W1690Vec z(p0->z, p1->z, t0->z, t1->z);
-    out->x = func_0022f8f0(&v, &x);
-    out->y = func_0022f8f0(&v, &y);
-    out->z = func_0022f8f0(&v, &z);
+    out->x = vec4_dot(&v, &x);
+    out->y = vec4_dot(&v, &y);
+    out->z = vec4_dot(&v, &z);
 }
 }  // namespace n0022f928
 
@@ -1761,7 +1761,7 @@ struct W1691Mtx {
     }
 } __attribute__((aligned(16)));
 struct W1691Point { f32 x, y, z; };
-f32 func_0022f8f0(const W1691Vec* a, const W1691Vec* b) asm("func_0022f8f0");
+f32 vec4_dot(const W1691Vec* a, const W1691Vec* b) asm("vec4_dot");
 // vec4_dot
 extern s8 D_01dadb60 asm("D_01dadb60");
 // basis-matrix init guard
@@ -1793,9 +1793,9 @@ void func_0022fb98(W1691Point* out, f32 t, const W1691Point* p0, const W1691Poin
     W1691Vec px(p0->x, p1->x, p2->x, p3->x);
     W1691Vec py(p0->y, p1->y, p2->y, p3->y);
     W1691Vec pz(p0->z, p1->z, p2->z, p3->z);
-    out->x = func_0022f8f0(&c, &px);
-    out->y = func_0022f8f0(&c, &py);
-    out->z = func_0022f8f0(&c, &pz);
+    out->x = vec4_dot(&c, &px);
+    out->y = vec4_dot(&c, &py);
+    out->z = vec4_dot(&c, &pz);
 }
 }  // namespace n0022fb98
 #undef W1691_QCOPY

@@ -309,12 +309,12 @@ u8* func_00192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
 }
 
 extern "C" {
-u8* func_00192800(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
+u8* to_192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
     return func_00192528(p, font, st, out);
 }
 
 void func_00192818(u8* p, MsgFont* font, MsgStyle st, MsgSize* out) {
-    func_00192800(p, font, &st, out);
+    to_192528(p, font, &st, out);
 }
 
 struct R192868 { u32 max; s32 sum; };
@@ -330,7 +330,7 @@ void func_00192868(u8* n, MsgFont* a, MsgStyle* b, R192868* out)
     out->max = 0;
     out->sum = 0;
     while (n != 0) {
-        n = func_00192800(n, a, b, (MsgSize*)&tmp);
+        n = to_192528(n, a, b, (MsgSize*)&tmp);
         out->max = (tmp.max < out->max) ? (out->max) : (tmp.max);
         k = b->color + a->x14;
         out->sum = (out->sum + tmp.sum) + k;

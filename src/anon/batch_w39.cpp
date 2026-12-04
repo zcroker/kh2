@@ -24,7 +24,7 @@ extern "C" {
 // --- 00100228
 // crt0 helper: zero [v0, v1) (bytes up to 16-byte alignment, then quadwords,
 // then the tail). Hand-written assembly: register inputs v0/v1, sq loop.
-void func_00100228(void);  // 0x00100228: definition moved into src/anon/unit_00100228.cpp
+void align_and_zero_fill(void);  // 0x00100228: definition moved into src/anon/unit_00100228.cpp
 
 // --- 00105550
 // setjmp: saves gp/sp/fp/ra/s0-s7 (128-bit) and f20-f31. Hand-written assembly.
@@ -45,7 +45,7 @@ void dk__RectBase__createPacket(u8*);
 void func_0014ba20(u8* p);  // 0x0014ba20: definition moved into src/anon/unit_0014b838.cpp
 
 // --- 001576e8
-u32 func_00155d58(u8*, int);  // table_word_indexed_by_3
+u32 table_word_indexed_by_3(u8*, int);  // table_word_indexed_by_3
 void func_00138c10(u8*, u32);
 void func_00154408(u8*, u32);
 // 001576e8: moved to src/anon/unit_00157688.cpp
@@ -58,7 +58,7 @@ void func_0015a768(int a, int b) asm("_Z13func_0015a768ii");
 // 0015a768: static initialiser, now made by gcc in src/harata/libdk/targetcamera.cpp
 
 // --- 00166880
-void func_001666f0(u8*, u16, u32, u16, u16);  // obj_store_masked
+void obj_store_masked(u8*, u16, u32, u16, u16);  // obj_store_masked
 void func_00166880(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16 y);  // 0x00166880: definition moved into src/anon/unit_001664c0.cpp
 
 // --- 001675b0
@@ -144,14 +144,14 @@ void func_00320400(u8*);
 void YS__MISSION2D__init(u8*, int);  // obj_init_28bytes
 void func_001d19e8(u8*, int);
 void func_001d16e8(u8*, int, int);
-void func_001d1fa8(u8* p);  // 0x001d1fa8: definition moved into src/anon/unit_001d14e0.cpp
+void obj_ctor_3525c8(u8* p);  // 0x001d1fa8: definition moved into src/anon/unit_001d14e0.cpp
 
 // --- 001d5ec0
 // Replaces the first entry of p[0..n) whose low 15 bits equal table[a-1][b-1]
 // with table[a-1][b] (keeping bit 15).
 struct Row1d5 { u16 v[5]; };
 extern Row1d5 D_0036e5a0[];
-u16 func_001d5ec0(u16* p, int n, int a, int b);  // 0x001d5ec0: definition moved into src/anon/unit_001d4f40.cpp
+u16 halfword_table_lookup(u16* p, int n, int a, int b);  // 0x001d5ec0: definition moved into src/anon/unit_001d4f40.cpp
 
 // --- 001d6e60
 struct S1d6 { u32 a; u32 n; };
@@ -176,7 +176,7 @@ void pppRyjDrawMatrixWorld(u8* a, u32 unused, u8* c);  // 0x00200638: definition
 // --- 00222800
 // VU0: d.xy = ftoi4(s.xy), d.zw = ftoi0(s.zw); if s.xy falls outside
 // [0, 4096) (clip flags), d.w is replaced by 0x8000.
-void func_00222800(void* d, void* s);  // 0x00222800: definition moved into src/anon/unit_00222548.cpp
+void vec2_ftoi_round_pack(void* d, void* s);  // 0x00222800: definition moved into src/anon/unit_00222548.cpp
 
 // --- 0022e188
 // Builds prefix + s + suffix in a static buffer.
@@ -238,12 +238,12 @@ void func_00276438(void);  // 0x00276438: definition moved into src/anon/unit_00
 // --- 00288fd8
 // Fills the 4 entries of row i of both tables (second one with w, or v if w is 0).
 struct S288 { u8 pad[44]; u16* volatile a; u16* volatile b; };
-void func_00288fd8(S288* p, int i, int v, int w);  // 0x00288fd8: definition moved into src/anon/unit_00288b00.cpp
+void anim_store4(S288* p, int i, int v, int w);  // 0x00288fd8: definition moved into src/anon/unit_00288b00.cpp
 
 // --- 0028ae28
 struct S28a { u8 pad[40]; u8** items; };
 void func_00139d78(u8*);
-s16* func_0028ac98(S28a*, int);  // lookup_by_index_align
+s16* lookup_by_index_align(S28a*, int);  // lookup_by_index_align
 int IsSeqDone_impl(S28a* p, int i) asm("_ZN2Tz6Select9IsSeqDoneEz");
 int IsSeqDone_impl(S28a* p, int i);  // 0x0028ae28: definition moved into src/anon/unit_00288b00.cpp
 
@@ -276,7 +276,7 @@ extern u32 D_003617f0;
 extern u32 D_003617f4;
 extern u8 D_003617f8;
 void func_002b8a70(u32);
-void func_00102670(u32, u32);  // to_1025f8
+void to_1025f8(u32, u32);  // to_1025f8
 void func_002bd7d8(void);  // 0x002bd7d8: definition moved into src/anon/unit_002bc978.cpp
 
 // --- 002cf8c0

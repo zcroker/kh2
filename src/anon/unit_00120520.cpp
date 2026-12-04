@@ -300,8 +300,8 @@ struct Obj120a20 { u8 pad[4]; Mdl120a20* mdl; };
 struct Tx120a20 { u8 pad[44]; u32 addr[1]; };
 Mdl120a20* kn__ModelSKL__getShadowData(Obj120a20*) asm("kn__ModelSKL__getShadowData");
 void kn__Vif1PacketBuffer__addRefPacket_2(Pk120a20*, u32, s32, s32, s32) asm("kn__Vif1PacketBuffer__addRefPacket_2");
-void func_00133848(Pk120a20*, s32, u32, s32) asm("func_00133848");
-void func_00133898(Pk120a20*, s32, u32, s32) asm("func_00133898");
+void entry16_init_flag16(Pk120a20*, s32, u32, s32) asm("entry16_init_flag16");
+void entry16_init_flag96(Pk120a20*, s32, u32, s32) asm("entry16_init_flag96");
 /*TARGET 00120a20*/
 /* Builds the DMA packet for a model and its second model group list. */
 u32 kn__ModelSKL__setDMATagBuffer(Obj120a20* o, Tx120a20* tx, u32* outs, u32 addr, s32 n) asm("kn__ModelSKL__setDMATagBuffer");
@@ -322,7 +322,7 @@ u32 kn__ModelSKL__setDMATagBuffer(Obj120a20* o, Tx120a20* tx, u32* outs, u32 add
         for (j = 0; j < l->n; j++) {
             s32 t = l->ids[j];
             if (t < 0) {
-                func_00133848(&p, 0, 0x17000000, 0);
+                entry16_init_flag16(&p, 0, 0x17000000, 0);
                 e++;
                 kn__Vif1PacketBuffer__addRefPacket_2(&p, (u32)m + e->off, e->qwc, e->a, e->b);
                 e++;
@@ -331,7 +331,7 @@ u32 kn__ModelSKL__setDMATagBuffer(Obj120a20* o, Tx120a20* tx, u32* outs, u32 add
                 e++;
             }
         }
-        func_00133898(&p, 0, 0x17000000, 0);
+        entry16_init_flag96(&p, 0, 0x17000000, 0);
     }
     if (m2) {
         for (i = 0; i < m2->count; i++) {
@@ -343,7 +343,7 @@ u32 kn__ModelSKL__setDMATagBuffer(Obj120a20* o, Tx120a20* tx, u32* outs, u32 add
             for (j = 0; j < l->n; j++) {
                 s32 t = l->ids[j];
                 if (t < 0) {
-                    func_00133848(&p, 0, 0x17000000, 0);
+                    entry16_init_flag16(&p, 0, 0x17000000, 0);
                     e++;
                     kn__Vif1PacketBuffer__addRefPacket_2(&p, (u32)m2 + e->off, e->qwc, e->a, e->b);
                     e++;
@@ -352,7 +352,7 @@ u32 kn__ModelSKL__setDMATagBuffer(Obj120a20* o, Tx120a20* tx, u32* outs, u32 add
                     e++;
                 }
             }
-            func_00133898(&p, 0, 0x17000000, 0);
+            entry16_init_flag96(&p, 0, 0x17000000, 0);
         }
     }
     return p.addr;
@@ -436,9 +436,9 @@ struct Obj {
     u8 pad2[260 - 52];
     u8* vis;
 };
-void func_0011c2d0(Obj*) asm("func_0011c2d0");
+void obj_clear_16_onwards(Obj*) asm("obj_clear_16_onwards");
 void func_00120cf0(Mdl*, Obj*, u8*) asm("func_00120cf0");
-void func_0011eef8(Mdl*, Obj*) asm("func_0011eef8");
+void obj_init_and_call(Mdl*, Obj*) asm("obj_init_and_call");
 Obj* func_00120d90(Mdl* mdl, Alloc* al) asm("func_00120d90");
 Obj* func_00120d90(Mdl* mdl, Alloc* al)
 {
@@ -448,7 +448,7 @@ Obj* func_00120d90(Mdl* mdl, Alloc* al)
     u32 sz = off + mdl->f2() * 2;
     void* ra = __builtin_return_address(0);
     Obj* o = (Obj*)al->alloc(sz + h->cnt * 48 + 304, ra);
-    func_0011c2d0(o);
+    obj_clear_16_onwards(o);
     o->vis = (u8*)o + 304;
     for (i = 0; i < mdl->size(); i++) o->vis[i] = 1;
     V* p = (V*)(o->vis + off);
@@ -471,7 +471,7 @@ Obj* func_00120d90(Mdl* mdl, Alloc* al)
     o->al = al;
     o->p48 = q;
     func_00120cf0(mdl, o, (u8*)(o->p36 + h->cnt));
-    func_0011eef8(mdl, o);
+    obj_init_and_call(mdl, o);
     return o;
 }
 #undef QCOPY
@@ -726,16 +726,16 @@ struct W2024a_Tx { u8 pad[0x70]; u64 tex0; };
 extern s32 D_003a99f0[] asm("D_003a99f0");
 void kn__VU1Draw__entryImage(void*, void*) asm("kn__VU1Draw__entryImage");
 void func_00109708(void*) asm("func_00109708");
-s32 func_00132018(W2024a_Hdr*) asm("func_00132018");
+s32 entry_ptr_from_header(W2024a_Hdr*) asm("entry_ptr_from_header");
 s32 kn__TEXAnmWork__getActiveTEXAnmWork(void*, s32, s32*, s32, s32) asm("kn__TEXAnmWork__getActiveTEXAnmWork");
 s32 kn__TEXAnmWork__getPixelData(s32, s32) asm("kn__TEXAnmWork__getPixelData");
-s32 func_00132c98(s32) asm("func_00132c98");
+s32 entry144_sub_ptr(s32) asm("entry144_sub_ptr");
 s32 func_00132cd0(s32) asm("func_00132cd0");
 s32 func_00132d00(s32) asm("func_00132d00");
 s32 func_00132d30(s32) asm("func_00132d30");
 s32 func_00132d60(s32) asm("func_00132d60");
 void kn__VU1Draw__makeSendImagePacket(s32, s32, s32, s32, s32, s32, s32, s32, s32) asm("kn__VU1Draw__makeSendImagePacket");
-void func_00133c60(void*, void*, s32, s32, s32) asm("func_00133c60");
+void forward_sub24_to_133980(void*, void*, s32, s32, s32) asm("forward_sub24_to_133980");
 void kn__VU1Draw__checkVRAM(void*, s32) asm("kn__VU1Draw__checkVRAM");
 /*TARGET 001217a0*/
 void kn__ModelSKL__setTexture(W2024a_Obj* o, void* ctx, s32 n, void* a3, W2024a_Hdr* h) asm("kn__ModelSKL__setTexture");
@@ -754,26 +754,26 @@ void kn__ModelSKL__setTexture(W2024a_Obj* o, void* ctx, s32 n, void* a3, W2024a_
     kn__VU1Draw__entryImage(ctx, base + h->off14);
     func_00109708(ctx);
     kn__VU1Draw__entryImage(ctx, bb);
-    cnt = kn__TEXAnmWork__getActiveTEXAnmWork(a3, e->idx, D_003a99f0, 0x3c00, func_00132018(h));
+    cnt = kn__TEXAnmWork__getActiveTEXAnmWork(a3, e->idx, D_003a99f0, 0x3c00, entry_ptr_from_header(h));
     if (cnt > 0) {
         p = D_003a99f0;
         s32 c = cnt;
         do {
             s32 s = *p++;
             if (kn__TEXAnmWork__getPixelData(s, 0) != 0) {
-                s32 r0 = func_00132c98(s);
+                s32 r0 = entry144_sub_ptr(s);
                 s32 r1 = func_00132cd0(s);
                 s32 r2 = func_00132d00(s);
                 s32 r3 = func_00132d30(s);
                 s32 r4 = func_00132d60(s);
                 s32 r5 = kn__TEXAnmWork__getPixelData(s, 0);
                 kn__VU1Draw__makeSendImagePacket(r0, (s32)((bb->bitblt & 0x3fffULL << 32) >> 32), (s32)((tx->tex0 & 0xfc000ULL) >> 14), r1, r2, r3, r4, (s32)((tx->tex0 & 0x3f00000ULL) >> 20), r5);
-                func_00133c60(ctx, (void*)r0, 0, 0, 0);
+                forward_sub24_to_133980(ctx, (void*)r0, 0, 0, 0);
                 kn__VU1Draw__checkVRAM(bb, r0);
             }
         } while (--c != 0);
     }
-    func_00133c60(ctx, tx, 0, 0, 0);
+    forward_sub24_to_133980(ctx, tx, 0, 0, 0);
 }
 }  // namespace n001217a0
 

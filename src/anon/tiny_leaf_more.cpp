@@ -2,7 +2,7 @@
 
 // 001051a0: moved to src/common/area.cpp
 
-u32 func_00112720(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00112720: definition moved into src/anon/unit_001117d8.cpp
+u32 check_2924_lt14(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00112720: definition moved into src/anon/unit_001117d8.cpp
 
 u32 kn__ModelSKL__getShadowData(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00120800: definition moved into src/anon/unit_00120520.cpp
 

@@ -28,7 +28,7 @@ void kn__MotionPrototype0__ctor(u32, u32);
 void kn__MotionRAW__ctor(u32, u32);
 s32 func_001341e8(void*);
 s32 func_00134020(void);
-void func_00134030(void);  // poll_timer_status
+void poll_timer_status(void);  // poll_timer_status
 void* YS__OBJ__Each(void*);
 s32 func_0016f930(s32);
 void YS__CACHE_BUFF__heap_free(void*);
@@ -96,7 +96,7 @@ void YS__UNIT__SetPlayer(s32);  // store_global_35ed04
 void YS__VOICE_IOP__dtor(void*);
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
-void func_00319fb0(void*);  // big_obj_dtor
+void big_obj_dtor(void*);  // big_obj_dtor
 void func_00105110(void*);
 void func_002cbed8(void*, void*);
 void YS__MOTION__cont_push(void*, s32, s32, f32, f32);
@@ -137,7 +137,7 @@ extern Pair D_00347fd8[2];
 
 // Default material check: no alpha offset, 255 scale, neutral 0x808080 colour.
 extern u8 D_00340eb0;
-s32 func_0015cc80(u8* p);  // 0x0015cc80: definition moved into src/anon/unit_0015cb18.cpp
+s32 test_float12_zero_and_bits(u8* p);  // 0x0015cc80: definition moved into src/anon/unit_0015cb18.cpp
 
 // Calls virtual slot 13 on every object of the iterator.
 void func_0016bb38(u32 a, u32 b);  // 0x0016bb38: definition moved into src/anon/unit_00169f98.cpp

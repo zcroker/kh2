@@ -35,7 +35,7 @@ s32 func_00258630(void);  // 0x00258630: definition moved into src/anon/unit_002
 
 // ---- 002695a0
 u32 func_00257130();
-s32 func_002827e0(u32, s32);
+s32 get_indexed_word(u32, s32);
 s32 func_002813b8();
 s32 func_00281420();
 

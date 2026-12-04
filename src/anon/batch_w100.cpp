@@ -77,7 +77,7 @@ static inline f32 Normalize(QWord* v)
 }
 
 extern "C" {
-void func_00128d40(const QWord* fwd, const QWord* up, QWord* out);  // 0x00128d40: definition moved into src/anon/unit_00128480.cpp
+void vec4_copy_normalize(const QWord* fwd, const QWord* up, QWord* out);  // 0x00128d40: definition moved into src/anon/unit_00128480.cpp
 }
 
 }
@@ -108,7 +108,7 @@ s32 YS__OBJ__can_control(u8*);  // vtable_call_slot64_flags
 void func_0016aef0(u8*, u8*);
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
-u8* func_001ce300(s32);  // to_1ce2a0_index_minus1
+u8* to_1ce2a0_index_minus1(s32);  // to_1ce2a0_index_minus1
 void func_00176a60(u8*, f32);
 }
 static inline bool IsLocked(u8* o) {
@@ -292,7 +292,7 @@ s32 func_002f79c8(s32);
 s32 sceCdRead(u32, s32, u32, u8*);
 void func_001ae620(void);
 void func_001ae650(void);
-void func_001ae678(void);  // to_306698_arg10
+void to_306698_arg10(void);  // to_306698_arg10
 u32 func_002f7dc8(void);
 void func_003058a0(s32);
 void func_002efcc0(u32, u32, s32);

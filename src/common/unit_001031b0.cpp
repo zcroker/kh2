@@ -206,7 +206,7 @@ void MENU__SetPauseExitCallBack__b6(s32) asm("MENU__SetPauseExitCallBack");
 void func_00103500__b6(s32) asm("func_00103500");
 void MENU__ClearMapJump__b6(void) asm("MENU__ClearMapJump");
 void func_00103e78__b6(void) asm("func_00103e78");
-void func_0023ed90__b6(void) asm("func_0023ed90");
+void set_global_byte1__b6(void) asm("set_global_byte1");
 u8 dk__Pause__isDisable__b6(void) asm("dk__Pause__isDisable");
 void MENU__exec__b6(void) asm("MENU__exec");
 void func_00103100__b6(void) asm("func_00103100");
@@ -219,7 +219,7 @@ extern u8 D_0032ba1c__b6 asm("D_0032ba1c");
 #define func_00103500 func_00103500__b6
 #define MENU__ClearMapJump MENU__ClearMapJump__b6
 #define func_00103e78 func_00103e78__b6
-#define func_0023ed90 func_0023ed90__b6
+#define set_global_byte1 set_global_byte1__b6
 #define dk__Pause__isDisable dk__Pause__isDisable__b6
 #define MENU__exec MENU__exec__b6
 #define func_00103100 func_00103100__b6
@@ -236,7 +236,7 @@ void MENU__initialize(void) {
     func_00103500(-1);
     MENU__ClearMapJump();  // clear_hook_ptr
     func_00103e78();
-    func_0023ed90();  // set_global_byte1
+    set_global_byte1();  // set_global_byte1
     D_0032ba20 = -1;
     D_0032ba1c = dk__Pause__isDisable();  // get_global_347e08
 }
@@ -245,7 +245,7 @@ void MENU__initialize(void) {
 #undef func_00103500
 #undef MENU__ClearMapJump
 #undef func_00103e78
-#undef func_0023ed90
+#undef set_global_byte1
 #undef dk__Pause__isDisable
 #undef MENU__exec
 #undef func_00103100
@@ -479,7 +479,7 @@ void MENU__SetPauseExitCallBack__b13(s32) asm("MENU__SetPauseExitCallBack");
 void func_0014c9d8__b13(s32) asm("func_0014c9d8");
 void func_0014df88__b13(void) asm("func_0014df88");
 void func_0014e0d8__b13(void) asm("func_0014e0d8");
-void func_0023ed90__b13(void) asm("func_0023ed90");
+void set_global_byte1__b13(void) asm("set_global_byte1");
 s32 func_001050c8__b13(void) asm("func_001050c8");
 s32 func_00104288__b13(void) asm("func_00104288");
 s32 func_00104600__b13(void) asm("func_00104600");
@@ -503,7 +503,7 @@ extern u8 D_0032b9e8__b13[] asm("D_0032b9e8");
 #define func_0014c9d8 func_0014c9d8__b13
 #define func_0014df88 func_0014df88__b13
 #define func_0014e0d8 func_0014e0d8__b13
-#define func_0023ed90 func_0023ed90__b13
+#define set_global_byte1 set_global_byte1__b13
 #define func_001050c8 func_001050c8__b13
 #define func_00104288 func_00104288__b13
 #define func_00104600 func_00104600__b13
@@ -544,7 +544,7 @@ void MENU__pauseExecTask(void* a0)
             func_0014df88(); func_0014e0d8();
             if (D_0032ba48.f28) D_0032ba48.f28 = 2;
         }
-        func_0023ed90();  // set_global_byte1
+        set_global_byte1();  // set_global_byte1
         if (IsMode156(D_0032ba24)) r = func_001050c8();
         else if (D_0032ba24 == 2) r = func_00104288();
         else if (D_0032ba24 == 3) r = func_00104600();
@@ -563,7 +563,7 @@ void MENU__pauseExecTask(void* a0)
 #undef func_0014c9d8
 #undef func_0014df88
 #undef func_0014e0d8
-#undef func_0023ed90
+#undef set_global_byte1
 #undef func_001050c8
 #undef func_00104288
 #undef func_00104600
@@ -606,7 +606,7 @@ void MENU__pauseExit(void) {
 
 u32 func_00105300__b15(void) asm("func_00105300");
 u32 MENU__IsMapJump__b15(void) asm("MENU__IsMapJump");
-void func_0014df98__b15(void) asm("func_0014df98");
+void zero_global_byte__b15(void) asm("zero_global_byte");
 void func_0023fb28__b15(void) asm("func_0023fb28");
 u8 dk__Pause__isDisable__b15(void) asm("dk__Pause__isDisable");
 void func_001ddc48__b15(void) asm("func_001ddc48");
@@ -621,7 +621,7 @@ extern u32 D_0032b968__b15 asm("D_0032b968");
 extern u32 D_0032ba48__b15 asm("D_0032ba48");
 #define func_00105300 func_00105300__b15
 #define MENU__IsMapJump MENU__IsMapJump__b15
-#define func_0014df98 func_0014df98__b15
+#define zero_global_byte zero_global_byte__b15
 #define func_0023fb28 func_0023fb28__b15
 #define dk__Pause__isDisable dk__Pause__isDisable__b15
 #define func_001ddc48 func_001ddc48__b15
@@ -644,7 +644,7 @@ void func_00103a40(void) {
             u32 t = D_0032ba24;
             if (t == 1 || t == 5 || t == 6) {
                 if (D_003a6a50 != 10) {
-                    func_0014df98();  // zero_global_byte
+                    zero_global_byte();  // zero_global_byte
                 }
             }
         }
@@ -674,7 +674,7 @@ void func_00103a40(void) {
 }
 #undef func_00105300
 #undef MENU__IsMapJump
-#undef func_0014df98
+#undef zero_global_byte
 #undef func_0023fb28
 #undef dk__Pause__isDisable
 #undef func_001ddc48

@@ -56,7 +56,7 @@ struct Limit {
 };
 
 extern "C" {
-f32 func_002f8ae8(f32);
+f32 to_2f97c8(f32);
 
 
 }
@@ -73,7 +73,7 @@ extern "C" bool func_00128040(void* ctx, Limit* lim, LVec* org, LVec* io) {
     if (lim->kind == 1) {
         f32 r = lim->lo.x;
         f32 len = d.length();
-        f32 nl = len; if (lim->soft == 0.0f) { if (r < len) { apply: d.normalize(); d.scale(nl); *io = c + d; hit = true; } } else { f32 over = len - (r - lim->margin); if (0.0f < over) { f32 e = func_002f8ae8((lim->soft - 1.0f) * (over / lim->margin)); f32 t = lim->margin * (1.0f - e); nl = (r - lim->margin) + t; goto apply; } }
+        f32 nl = len; if (lim->soft == 0.0f) { if (r < len) { apply: d.normalize(); d.scale(nl); *io = c + d; hit = true; } } else { f32 over = len - (r - lim->margin); if (0.0f < over) { f32 e = to_2f97c8((lim->soft - 1.0f) * (over / lim->margin)); f32 t = lim->margin * (1.0f - e); nl = (r - lim->margin) + t; goto apply; } }
     } else {
         u8 en[6];
         en[0] = lim->en0; en[1] = lim->en1; en[2] = lim->en2;
@@ -93,13 +93,13 @@ register f32 z1 asm("$f21") = 0.0f; f32 z2 = z1; { f32* pc; f32* pio; i = 0; pio
 for (; i < 3; pio++, pc++, i++) {
                 register f32 base asm("$f2"); f32 k, m, ov, x;
                 if (en[i * 2] && (m = lim->margin, x = d[i], z1 < (ov = lim->lo[i] + m - x))) { ov = ov / m; m = lim->soft; m = m - 1.0f; m = m * ov;
-                    f32 e = func_002f8ae8(m);
+                    f32 e = to_2f97c8(m);
                     hit = true;
                     base = lim->lo[i];
                     base += lim->margin;
                     k = 1.0f - e;
                  } else if (en[i * 2 + 1] && (m = lim->margin, z2 < (ov = d[i] - (lim->hi[i] - m)))) { ov = ov / m; m = lim->soft; m = m - 1.0f; m = m * ov;
-                    f32 e = func_002f8ae8(m);
+                    f32 e = to_2f97c8(m);
                     hit = true;
                     base = lim->hi[i];
                     base -= lim->margin;

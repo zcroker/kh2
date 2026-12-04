@@ -138,7 +138,7 @@ static inline s32 rnd_1d65f8(s32 n) {
 struct O1d65f8 { u8 p0[64]; V1d65f8 v40; u8 p50[4]; void* cb; void* owner; u8 p5c[4]; };
 struct T1d65f8 { u8 p0[2548]; T1d65f8* p9f4; };
 V1d65f8* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-void func_001c2858(void*, V1d65f8*, void*, void*) asm("func_001c2858");
+void copy_2quads_and_ratio(void*, V1d65f8*, void*, void*) asm("copy_2quads_and_ratio");
 s32 YS__MASSOBJ__APPEAR_ITER__exec(void*, V1d65f8*, s32) asm("YS__MASSOBJ__APPEAR_ITER__exec");
 O1d65f8* YS__SIZEBLOCK__alloc(void*, s32, void*) asm("YS__SIZEBLOCK__alloc");
 void YS__CROWDEFFECT__CROWDEFFECT(O1d65f8*, T1d65f8*, V1d65f8*, V1d65f8*) asm("YS__CROWDEFFECT__CROWDEFFECT");
@@ -149,7 +149,7 @@ void YS__CROWD_N_MU060___OVR_appear(T1d65f8* self, void* a, void* b) asm("YS__CR
 void YS__CROWD_N_MU060___OVR_appear(T1d65f8* self, void* a, void* b) {
     u8 obj[80];
     V1d65f8 v;
-    func_001c2858(obj, YS__OBJ__get_pos(self), a, b);
+    copy_2quads_and_ratio(obj, YS__OBJ__get_pos(self), a, b);
     T1d65f8* s = self->p9f4->p9f4;
     while (YS__MASSOBJ__APPEAR_ITER__exec(obj, &v, 1)) {
     V1d65f8* sel = rnd_1d65f8(2) == 0 ? &D_01d5ba78 : &D_01d5ba88;

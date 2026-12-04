@@ -9,7 +9,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 extern "C" {
 extern u64 D_00370708;
 extern u64 D_00370710;
-void func_001e7470(void*);
+void dma_wait_and_send(void*);
 void* func_0020eaf8(s32);
 void func_0020ebd8(s32);
 u32 sceGsSyncPath(s32, s32);
@@ -83,7 +83,7 @@ void pppSnoMdlDttNormDrawPacket(Pm* pm, u8 flag)
         pkt->d[4] = 0x71001;
         pkt->d[5] = 71;
     }
-    func_001e7470(pk2);
+    dma_wait_and_send(pk2);
     Scr* s = (Scr*)func_0020eaf8(288);
     if (!p56) p56 = (S3*)(pm->p28 + *(u32*)(pm->p28 + 8));
     if (!p60) p60 = (S3*)(pm->p28 + *(u32*)(pm->p28 + 12));
@@ -197,7 +197,7 @@ void pppSnoMdlDttNormDrawPacket(Pm* pm, u8 flag)
             if (!fail) {
                 pkt->d[1] = 0;
                 pkt->d[0] = 0x7000000d;
-                func_001e7470(pkt);
+                dma_wait_and_send(pkt);
             } else {
                 while (sceGsSyncPath(1, 0) & 0x10)
                     ;

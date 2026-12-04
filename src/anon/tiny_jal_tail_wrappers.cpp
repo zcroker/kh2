@@ -3,7 +3,7 @@
 u32 func_0010a618();
 u32 func_00133e50();
 u32 func_0013a6b8();
-u32 func_0014a248();  // zero_global_byte_b
+u32 zero_global_byte_b();  // zero_global_byte_b
 u32 func_0015c0f8();
 u32 pad_read_all_ports();
 u32 pad_lock_all();

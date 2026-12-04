@@ -324,7 +324,7 @@ void func_001837c0(u8* p, const W63Vec* target, f32 w) {
 namespace o5 {
 typedef void (*VFn)(void*);
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
-s32 func_0019bb18(u8*) asm("func_0019bb18");  // obj_is_blocked
+s32 obj_is_blocked(u8*) asm("obj_is_blocked");  // obj_is_blocked
 s32 dk__Aabbox__intersectInBox(u8*, u8*) asm("dk__Aabbox__intersectInBox");
 s32 Ti__MiniGame__check_obj_collision_ok(u8*, u8*) asm("Ti__MiniGame__check_obj_collision_ok");
 void YS__OBJCLSN__check(u32, u32, u32) asm("YS__OBJCLSN__check");
@@ -332,7 +332,7 @@ void YS__OBJCLSN__check(u32, u32, u32) asm("YS__OBJCLSN__check");
 void func_00183848(u8* a, u32 b) {
     u8* o = 0;
     while ((o = YS__OBJ__Each(o)) != 0) {
-        if (!func_0019bb18(o)) continue;
+        if (!obj_is_blocked(o)) continue;
         YsMoveObj* ma = (YsMoveObj*)a;
         YsMoveObj* mo = (YsMoveObj*)o;
         if (ma->field_570 == o) continue;
@@ -457,9 +457,9 @@ struct W1675Obj {
 extern f32 D_00349e10 asm("D_00349e10");
 extern f32 D_00349e18 asm("D_00349e18");
 extern f32 D_0034ed08 asm("D_0034ed08");
-s32 func_0019bb18(W1675Obj*) asm("func_0019bb18");
+s32 obj_is_blocked(W1675Obj*) asm("obj_is_blocked");
 void func_00183848(W1675Obj*, const W1675Vec&) asm("func_00183848");
-s32 func_002cebb0(void) asm("func_002cebb0");
+s32 get_global_361f60(void) asm("get_global_361f60");
 void func_002cf170(W1675Obj*, const W1675Vec&, const W1675Vec&) asm("func_002cf170");
 s32 YS__OBJ__is_hit_bg(W1675Obj*) asm("YS__OBJ__is_hit_bg");
 void W1675_PrepareBg(W1675Obj*) asm("_ZN2YS3OBJ20prepare_bg_collisionEv");
@@ -491,8 +491,8 @@ void YS__OBJ__move_at_bg(W1675Obj* self, W1675Vec acc, W1675Vec a, W1675Vec b)
     W1675Vec mv;
     W1675Vec d;
     f32 len;
-    if (func_0019bb18(self)) func_00183848(self, a);
-    if (func_002cebb0()) func_002cf170(self, acc, a);
+    if (obj_is_blocked(self)) func_00183848(self, a);
+    if (get_global_361f60()) func_002cf170(self, acc, a);
     if (YS__OBJ__is_hit_bg(self)) {
         W1675_PrepareBg(self);
         if (W1675_Blocked(self)) {

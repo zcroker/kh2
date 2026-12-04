@@ -705,8 +705,8 @@ void func_00320400(u8*) asm("func_00320400");
 void YS__MISSION2D__init(u8*, int) asm("YS__MISSION2D__init");
 void func_001d19e8(u8*, int) asm("func_001d19e8");
 void func_001d16e8(u8*, int, int) asm("func_001d16e8");
-void func_001d1fa8(u8* p) asm("func_001d1fa8");
-void func_001d1fa8(u8* p) {
+void obj_ctor_3525c8(u8* p) asm("obj_ctor_3525c8");
+void obj_ctor_3525c8(u8* p) {
     Mission2D* m = (Mission2D*)p;
     m->field_4 = 0;
     *(u32*)p = (u32)D_003525c8;
@@ -800,8 +800,8 @@ inline u8 *inline_fn(void *arg0)
 {
   return (u8 *) arg0;
 }
-void func_001d2110(void *p, s32 n) asm("func_001d2110");
-void func_001d2110(void *p, s32 n)
+void obj_set_clamped_index(void *p, s32 n) asm("obj_set_clamped_index");
+void obj_set_clamped_index(void *p, s32 n)
 {
   Mission2D* m = (Mission2D*)p;
   s32 new_var;
@@ -829,12 +829,12 @@ void func_001d2110(void *p, s32 n)
 
 // ---- 001d2130 from src/anon/batch_w35.cpp
 namespace n001d2130 {
-void func_001d2110(void*, s32) asm("func_001d2110");
+void obj_set_clamped_index(void*, s32) asm("obj_set_clamped_index");
 void func_001d2248(void*, s32) asm("func_001d2248");
 void func_001d2130(u8* p, s32 n, f32 f) asm("func_001d2130");
 void func_001d2130(u8* p, s32 n, f32 f) {
     Mission2D* m = (Mission2D*)p;
-    func_001d2110(p, m->count + n);
+    obj_set_clamped_index(p, m->count + n);
     func_001d2248(p, m->count);
     m->timer = f;
 }
@@ -842,13 +842,13 @@ void func_001d2130(u8* p, s32 n, f32 f) {
 
 // ---- 001d2180 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001d2180 {
-u32 func_001d2110(u32, u32, u32, u32) asm("_Z13func_001d2110jjjj");
+u32 obj_set_clamped_index(u32, u32, u32, u32) asm("_Z21obj_set_clamped_indexjjjj");
 u32 YS__COMBOCOUNTER__reset(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__COMBOCOUNTER__resetjjjj");
 u32 YS__COMBOCOUNTER__reset(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r5 = 0u;
     r16 = r4;
-    r2 = func_001d2110(r4, r5, r6, r7);
+    r2 = obj_set_clamped_index(r4, r5, r6, r7);
     r15 = *(u32*)((u32)r16 + (s32)(12));
     r14 = (u32)((s32)0u + (-9));
     *(u32*)((u32)r16 + (s32)(60)) = 0u;

@@ -26,7 +26,7 @@ u32 func_0023c4b8(void*, u32);
 void YI__SEQUENCE__Control(void*);
 s32 func_00239d10(void*);
 void YI__IMAGE__InitLoadImage(void*);
-void func_00236788(void*);
+void to_236830(void*);
 void func_00239fd0(void*, f32, f32, f32, f32);
 void YI__SEQUENCE__Draw(void*);
 void YI__SEQUENCE__SetNumber(void*, s32);
@@ -134,7 +134,7 @@ s32 seq_2ef438(SeqPlayer2ef370* s) {
 
 void seq_2ef4f8(SeqPlayer2ef370* s, Pos2ef340 pos, Rgba2ef340 c) {
     YI__IMAGE__InitLoadImage(s->cur);
-    func_00236788(s->cur);
+    to_236830(s->cur);
     u8* q = s->seq;
     func_00239fd0(q, c.r * 0.0078125f, c.g * 0.0078125f, c.b * 0.0078125f, c.a * 0.0078125f);
     *(Pos2ef340*)(q + 328) = pos;

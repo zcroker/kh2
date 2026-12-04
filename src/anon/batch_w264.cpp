@@ -30,7 +30,7 @@ extern u8 D_01d9e360;
 // reproduce the original's non-strict-aliasing ordering.
 
 // Member-wise copy (skips the word at 0); the 16-byte rows copy as alias-set-0 block moves.
-W264Blk* func_0031a068(W264Blk* d, W264Blk* s);  // 0x0031a068: definition moved into src/anon/unit_003197d0.cpp
+W264Blk* memcpy_unaligned(W264Blk* d, W264Blk* s);  // 0x0031a068: definition moved into src/anon/unit_003197d0.cpp
 
 f32 ppp_srand_cv_vrand2(u8);
 s8 ppp_srand_cv_scale(s8, f32);  // fix8_mul_sub

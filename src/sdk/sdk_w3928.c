@@ -13,7 +13,7 @@ extern unsigned long D_00367118;
 unsigned long GetTimerSystemTime(void);  // 0x0030ff58: definition moved into src/sdk/libkernl_0030ff58.c
 
 typedef struct { int status; int f4; char *stack; int stackSize; int pad[8]; } ThreadStat;
-extern int func_003060f0(void);
+extern int ee_intr_disabled(void);
 extern int func_00305520(int, ThreadStat *);
 extern int func_00305440(int, int);
 int func_00306760(int tid, int arg);  // 0x00306760: definition moved into src/sdk/libkernl_00306698.c

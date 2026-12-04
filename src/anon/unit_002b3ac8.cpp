@@ -53,10 +53,10 @@ extern u32 D_00374cb0 asm("D_00374cb0");
 /*TARGET 002b3b60*/
 // 0x0029ae30: definition moved into src/anon/unit_00299920.cpp
 
-u32 func_002b3b60(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002b3b60jjjj");
+u32 halfword_table_374cb0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21halfword_table_374cb0jjjj");
 // 0x0029ae30: definition moved into src/anon/unit_00299920.cpp
 
-u32 func_002b3b60(u32 a0, u32 a1, u32 a2, u32 a3) {  // halfword_table_374cb0
+u32 halfword_table_374cb0(u32 a0, u32 a1, u32 a2, u32 a3) {  // halfword_table_374cb0
     (void)a1;
     (void)a2;
     (void)a3;
@@ -996,7 +996,7 @@ struct S1b5108 { u8 pad[0x198]; void* x198; };
 extern S1b5108* D_0035f654 asm("D_0035f654");
 extern void* D_0035f6c8 asm("D_0035f6c8");
 char* func_00192048(s32) asm("func_00192048");
-void func_002b6338(void*, s32, s32, s32) asm("func_002b6338");
+void hash_with_seed_choice(void*, s32, s32, s32) asm("hash_with_seed_choice");
 /*TARGET 002b5108*/
 // Sets the current message: a non-negative b loads it into D_0035f6c8, otherwise a message string by id.
 void Tz__CmSLBase__SetWarningMess(s32 a, s32 b) asm("Tz__CmSLBase__SetWarningMess");
@@ -1004,7 +1004,7 @@ void Tz__CmSLBase__SetWarningMess(s32 a, s32 b) asm("Tz__CmSLBase__SetWarningMes
 void Tz__CmSLBase__SetWarningMess(s32 a, s32 b) {
     func_00139d78(D_0035f654);
     if (b >= 0) {
-        func_002b6338(D_0035f6c8, 0x200, a, b);
+        hash_with_seed_choice(D_0035f6c8, 0x200, a, b);
         D_0035f654->x198 = D_0035f6c8;
     } else {
         D_0035f654->x198 = func_00192048(a);
@@ -1055,7 +1055,7 @@ void Tz__CmSLBase__UpdateListMess(s32) asm("Tz__CmSLBase__UpdateListMess");
 s32 func_00233e60(void) asm("func_00233e60");
 void func_00234570(s32, s32) asm("func_00234570");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
-void func_0028b248(s32, s32) asm("func_0028b248");
+void set_field28_half(s32, s32) asm("set_field28_half");
 void func_00287cc0(s32) asm("func_00287cc0");
 /*TARGET 002b5188*/
 void Tz__CmSLBase__SetupList(s32 arg0, s32 arg1) asm("Tz__CmSLBase__SetupList");
@@ -1095,7 +1095,7 @@ void Tz__CmSLBase__SetupList(s32 arg0, s32 arg1) {
     Tz__CmSLBase__UpdateListMess(arg1);
     if (func_00233e60()) func_00234570(func_00240ba0(), 0);
     Tz__Select__SetPageMode(D_0035f64c, 1);
-    func_0028b248(D_0035f64c, 4);
+    set_field28_half(D_0035f64c, 4);
     func_00287cc0(0);
 }
 }  // namespace n002b5188
@@ -1492,10 +1492,10 @@ extern u8 D_00374d80 asm("D_00374d80");
 /*TARGET 002b5b10*/
 // 0x002a43d0: definition moved into src/anon/unit_002a40c8.cpp
 
-u32 func_002b5b10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002b5b10jjjj");
+u32 entry_get_short(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15entry_get_shortjjjj");
 // 0x002a43d0: definition moved into src/anon/unit_002a40c8.cpp
 
-u32 func_002b5b10(u32 a0, u32 a1, u32 a2, u32 a3) {  // entry_get_short
+u32 entry_get_short(u32 a0, u32 a1, u32 a2, u32 a3) {  // entry_get_short
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r4 = (u32)(r4 << 1);
     r2 = (u32)((s32)0u + (9));
@@ -1557,8 +1557,8 @@ s32 func_002892f8(void*) asm("func_002892f8");
 s32 func_0028afa8(void*) asm("func_0028afa8");
 s32 func_0028b038(void*) asm("func_0028b038");
 void Tz__ScrollBar__SetPos(s32, s32) asm("Tz__ScrollBar__SetPos");
-s32 func_002b5b10(s32, s32) asm("func_002b5b10");
-void func_002b60e8(s32, s32, s32, s32) asm("func_002b60e8");
+s32 entry_get_short(s32, s32) asm("entry_get_short");
+void slot8_store_pair(s32, s32, s32, s32) asm("slot8_store_pair");
 extern s32 D_0035f648 asm("D_0035f648");
 extern void* D_0035f64c asm("D_0035f64c");
 extern Line* D_0035f65c asm("D_0035f65c");
@@ -1581,7 +1581,7 @@ void Tz__CmSLBase__UpdateListMess(s32 arg0)
     recs = func_00241f10();
     for (i = 0; i < 4; i++)
         for (j = 0; j < 5; j++)
-            func_002b60e8(i, j, -1, 0);
+            slot8_store_pair(i, j, -1, 0);
     start = func_0028b038(D_0035f64c);
     cnt = func_0028afa8(D_0035f64c);
     Tz__ScrollBar__SetPos(D_0035f678, start);
@@ -1595,36 +1595,36 @@ void Tz__CmSLBase__UpdateListMess(s32 arg0)
         s32 n = r->info.flags;
         Info* info = &r->info;
         if (n == 0) {
-            func_002b60e8(i, 0, 5, func_00192048(arg0 ? 0x8a9f : 0x8a9d));
+            slot8_store_pair(i, 0, 5, func_00192048(arg0 ? 0x8a9f : 0x8a9d));
         } else if (n & 0x10) {
             s32 a, b, c, d;
             j = 2;
             s32 len = func_00192c40(func_00192048(0xcd96), D_0035f65c[i].f8);
             Print(D_0035f65c[i].f8 + len, D_00374cf8, r->info.f19);
-            func_002b60e8(i, 0, 0, (s32)D_0035f65c[i].f8);
+            slot8_store_pair(i, 0, 0, (s32)D_0035f65c[i].f8);
             len = func_00192b30(YS__MESSAGE__Sprintf(D_0035f65c[i].f18, D_00374d00, r->info.f14));
             func_002595e8(D_0035f65c[i].f18 + len, func_00192048(0xb7db));
-            func_002b60e8(i, 1, 1, (s32)D_0035f65c[i].f18);
+            slot8_store_pair(i, 1, 1, (s32)D_0035f65c[i].f18);
             if (IsLang(one)) {
                 n = D_00374db8[recs[idx].info.f18];
                 if (n > 0) {
                     j = 3;
-                    func_002b60e8(i, 2, 2, func_00192048(n));
+                    slot8_store_pair(i, 2, 2, func_00192048(n));
                 }
             }
-            if (recs[idx].info.fC) func_002b60e8(i, j++, 3, recs[idx].info.fC);
+            if (recs[idx].info.fC) slot8_store_pair(i, j++, 3, recs[idx].info.fC);
             dk__Clock__vCountToHMSMS(recs[idx].info.f10, &a, &b, &c, &d);
             s32 ty = IsLang(one) ? 4 : 2;
-            func_002b60e8(i, j++, ty, Print2(D_0035f65c[i].f10, D_00374d08, a, b));
+            slot8_store_pair(i, j++, ty, Print2(D_0035f65c[i].f10, D_00374d08, a, b));
         } else if (n & 0x40) {
-            func_002b60e8(i, 0, 5, func_00192048(arg0 ? 0x8a9f : 0x8a9e));
+            slot8_store_pair(i, 0, 5, func_00192048(arg0 ? 0x8a9f : 0x8a9e));
         } else {
-            func_002b60e8(i, 0, 5, func_00192048(0x8a9a));
+            slot8_store_pair(i, 0, 5, func_00192048(0x8a9a));
         }
         if (info->flags & 0x10) {
             s32 v;
             n = info->f1a;
-            if (n >= 0) v = func_002b5b10(n, info->f1c); else v = 0;
+            if (n >= 0) v = entry_get_short(n, info->f1c); else v = 0;
             func_00138c10(D_0035f690[0][i], v);
             n = info->f1b;
             func_00138c10(D_0035f690[1][i], D_00374da8[n]);

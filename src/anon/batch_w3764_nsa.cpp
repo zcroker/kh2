@@ -26,7 +26,7 @@ void func_001cb8a0();
 void func_001ca910(S*);
 s32 func_001ca9c0(S*);
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(S*);
-f32 func_001cbf50(f32);
+f32 float_bucket_index_c(f32);
 ObjA* func_002d1260();
 f32 cosf(f32);
 f32 sinf(f32);

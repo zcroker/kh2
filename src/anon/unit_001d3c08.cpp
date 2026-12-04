@@ -314,7 +314,7 @@ struct Ent1d4 { u8 id; u8 pad[63]; };
 struct Mgr1d4 { u32 f0; s32 count; Ent1d4 ent[1]; };
 extern Mgr1d4* D_01d5ba28 asm("D_01d5ba28");
 s32 YS__CACHE_BUFF__IsFlushing(void) asm("YS__CACHE_BUFF__IsFlushing");
-s32 func_001d4808(Ent1d4*) asm("func_001d4808");
+s32 is_halfword42_zero(Ent1d4*) asm("is_halfword42_zero");
 s32 YS__LIMIT_TABLE__is_enable(Ent1d4*) asm("YS__LIMIT_TABLE__is_enable");
 s32 func_001d3de0(Ent1d4*) asm("func_001d3de0");
 void func_00170320(s32) asm("func_00170320");
@@ -331,7 +331,7 @@ void YS__LIMIT_TABLE__CheckRead(void) {
     for (i = 0; i < D_01d5ba28->count; i++) {
         Ent1d4* e = &D_01d5ba28->ent[i];
         if (mask & (1 << e->id)) continue;
-        if (func_001d4808(e)) continue;
+        if (is_halfword42_zero(e)) continue;
         if (!YS__LIMIT_TABLE__is_enable(e)) continue;
         mask |= 1 << e->id;
         idx[n++] = i;
@@ -356,7 +356,7 @@ void YS__COMMAND_MENU__add(void*, u16, s32, s32) asm("YS__COMMAND_MENU__add");
 s32 YS__LIMIT_TABLE__CanExec(void) asm("YS__LIMIT_TABLE__CanExec");
 s32 func_001b58a8(void) asm("func_001b58a8");
 s32 func_001d3f80(E1d4*) asm("func_001d3f80");
-s32 func_001d4808(E1d4*) asm("func_001d4808");
+s32 is_halfword42_zero(E1d4*) asm("is_halfword42_zero");
 s32 YS__LIMIT_TABLE__is_enable(E1d4*) asm("YS__LIMIT_TABLE__is_enable");
 s32 YS__LIMIT_TABLE__can_exec(E1d4*) asm("YS__LIMIT_TABLE__can_exec");
 void YS__LIMIT_TABLE__MakeMenu(List1d4*, u32, u32, u32) asm("_Z25YS__LIMIT_TABLE__MakeMenujjjj");
@@ -368,7 +368,7 @@ void YS__LIMIT_TABLE__MakeMenu(List1d4* L, u32, u32, u32) {
     for (s32 i = 0; i < D_01d5ba28->n; i++) {
         E1d4* e = &D_01d5ba28->e[i];
         if (func_001d3f80(e)) continue;
-        if (func_001d4808(e)) continue;
+        if (is_halfword42_zero(e)) continue;
         if (!YS__LIMIT_TABLE__is_enable(e)) continue;
         u32 b = 1 << e->kind;
         if (mask & b) continue;
@@ -517,8 +517,8 @@ Z* YS__LIMIT_TABLE__GetAutoCommand(void* self, u32 id) {
 
 // 001d4808 (from src/anon/tiny_leaf.cpp)
 namespace n001d4808 {
-u32 func_001d4808(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d4808");
-u32 func_001d4808(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 is_halfword42_zero(u32 a0, u32 a1, u32 a2, u32 a3) asm("is_halfword42_zero");
+u32 is_halfword42_zero(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = (u32)(*(u16*)((u32)r4 + (s32)(42)));
     r2 = ((u32)r2 < 0x00000001u);
@@ -843,11 +843,11 @@ void func_001d4e50(M1d4e50 *m, K1d4e50 *k)
 
 // 001d4ef0 (from src/anon/batch_w30.cpp)
 namespace n001d4ef0 {
-u8* func_00321728(void*, s32, u32) asm("func_00321728");
+u8* table_find_or_add(void*, s32, u32) asm("table_find_or_add");
 void func_001d4f40(void*, u32, u32) asm("func_001d4f40");
 void func_001d4ef0(u8* p, u8* a) asm("func_001d4ef0");
 void func_001d4ef0(u8* p, u8* a) {
-    u8* v = func_00321728(p + 56, 1, a[0]);
+    u8* v = table_find_or_add(p + 56, 1, a[0]);
     u32 c = v[1];
     v[1] = c + 1;
     func_001d4f40(p, *(u16*)(a + 0x42), c);

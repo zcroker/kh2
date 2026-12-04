@@ -12,12 +12,12 @@ struct BdVM {
 };
 struct BdFunc { void (*fn)(BdVal*); u32 info; };
 typedef void (*BdHook)(BdVM*, s32, void*);
-void func_001da3d8(BdVM*, BdVal*);
+void stream_append_unaligned(BdVM*, BdVal*);
 void func_001da3f8(BdVM*, BdVal*);
-u32 func_001da4d8(BdVM*, BdOpF);
+u32 stream_op_by_subtype(BdVM*, BdOpF);
 void memcpy(void*, void*, u32); // memcpy
 static inline void BdCopy(void* d, void* s, u32 n) { memcpy(d, s, n); }
-f32 func_002f8b00(f32, f32); // fmodf
+f32 to_2f9a38(f32, f32); // fmodf
 f32 sinf(f32);
 f32 cosf(f32);
 // Bytecode interpreter: fetch a 16-bit opcode (code:4 type:2 arg:10) and run it on the VM

@@ -54,7 +54,7 @@ void Tz__LightCur__Create(void*, s32, s32, s32, void*, void*, s32);
 void Tz__LightCur__setParent(void*, s32);  // record_set_value_refresh
 s32 func_00287bc0(void);
 void Title__BootMcChk__SelDraw(void*, s32);
-void func_0028cdb8(s32);  // record408_alloc_init
+void record408_alloc_init(s32);  // record408_alloc_init
 void func_0028d5d0(void*);
 void PauseTaskUpdate_impl(void) asm("_ZN2Tz15PauseTaskUpdateEv");
 void PauseTaskUpdate_impl(void);  // 0x0026e940: definition moved into src/anon/unit_0026c450.cpp

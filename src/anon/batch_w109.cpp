@@ -80,7 +80,7 @@ extern void* D_003486d8[];
 extern void* D_00347f98[];
 extern void* D_00347e60[];
 extern void* D_00348608[];
-void func_0031d6b0(u8*);  // set_vtbl_3486a8_c
+void set_vtbl_3486a8_c(u8*);  // set_vtbl_3486a8_c
 void func_00239870(u8*);
 void dk__FACE__dtor(u8*);
 typedef void (*Dtor31d290)(u8*);
@@ -99,7 +99,7 @@ static inline __attribute__((always_inline)) void Body31d290(u8* p) {
     DestroyArr31d290(p + 13232, p + 15600, 592);
     *(void***)(p + 12896) = D_00348678;
     *(void***)(p + 12928) = D_003486d8;
-    func_0031d6b0(p + 12928);  // set_vtbl_3486a8_c
+    set_vtbl_3486a8_c(p + 12928);  // set_vtbl_3486a8_c
     *(void***)(p + 12896) = D_00347f98;
     DestroyArr31d290(p + 6704, p + 12884, 412);
     DestroyArr31d290(p + 5008, p + 6704, 848);
@@ -143,8 +143,8 @@ struct Ent27ff00 {
 extern List27ff00* D_0035f260;
 void memset(void*, s32, s32);
 s32 func_002f1ab8(void);
-Ent27ff00* func_002f1ac8(s32);
-s32 func_002f1ae0(s32);
+Ent27ff00* entry_ptr(s32);
+s32 bitmask_test(s32);
 void Tz__GumiPause__GetAdviceInfo(void);  // 0x0027ff00: definition moved into src/anon/unit_0027f2b0.cpp
 
 // ---- f14.cpp
@@ -168,14 +168,14 @@ s32 func_00276358(void);
 void Tz__Jiminy__SetParentSeqNum(s32, s32);
 void Tz__JmReport__Setup(void);
 s32 func_00289310(s32);
-s32 func_00276398(void);  // state_is_150
+s32 state_is_150(void);  // state_is_150
 void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
 s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 s32 func_00242848(s32);
 void func_00287da0(void);
 s32 func_00288040(void);
-void func_00288018(void);  // global_zero_4dwords
+void global_zero_4dwords(void);  // global_zero_4dwords
 void Tz__SelHist__FadeOut(s32);  // record884_refresh_by_index
 void Tz__JmStory__FadeOutAll(void);
 void Tz__Jiminy__FadeOutHelp(void);
@@ -267,7 +267,7 @@ struct V4dcf90 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct V3dcf90 { f32 x, y, z; };
 void func_002dcf90_i(u8* self) asm("_Z25Ti__MGJump__update_camerai");
 void func_002dcf18(u8*);
-s32 func_002dc7f8(u8*);  // get_global_35e958
+s32 get_global_35e958(u8*);  // get_global_35e958
 s32 kn__getProjection(s32);  // buffer_get_256
 void kn__Projection__setFOV(s32, s32, f32);
 void kn__Projection__calcMatrix(s32);

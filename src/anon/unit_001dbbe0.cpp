@@ -34,7 +34,7 @@ struct Aabbox {
 }  // namespace dk
 
 extern "C" {
-void func_001c1748(void*, u32, const kn::FVector*, s32 (*)(void*));
+void obj_init_from_src(void*, u32, const kn::FVector*, s32 (*)(void*));
 u32 YS__OBJ__is_exist(u32);
 kn::FVector* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 void YS__BG__IsCulling(dk::Aabbox*);
@@ -73,7 +73,7 @@ struct Obj1dbc58 {
 extern "C" s32 func_001dbd38(Obj1dbc58*);
 
 Obj1dbc58::Obj1dbc58(u32 a1, const kn::FVector& p, u8* d) {
-    func_001c1748(this, a1, &p, (s32 (*)(void*))func_001dbd38);
+    obj_init_from_src(this, a1, &p, (s32 (*)(void*))func_001dbd38);
     kn::CopyVector(&pos, &p);
     f80 = 0;
     f92 = d;

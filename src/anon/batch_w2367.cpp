@@ -32,7 +32,7 @@ struct W2367Vec3 { f32 x, y, z; };
 
 extern "C" {
 s32 kn__VU1Draw__checkVRAM(s32, s32);
-void func_00133c60(s32, s32, s32, s32, s32);
+void forward_sub24_to_133980(s32, s32, s32, s32, s32);
 s32 kn__VU1Draw__entryImage(s32 a, s32 b);  // 00109788: moved to src/anon/unit_00109788.cpp
 
 // Next entry after p (or the first one) whose id matches; id 22 matches any entry.

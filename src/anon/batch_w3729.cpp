@@ -11,6 +11,6 @@ struct Sub2W { u8 p[14]; u8 st; void set(u8 v) { st = v; } };
 extern "C" {
 // Adds node n (and recursively its children) to the manager's current group when it is flagged and enabled.
 // Register pins and one empty asm (w3729) fix the t6/t7 choice and the count-block order.
-void func_00147c78(MgrW*, NodeW*);
+void copy_bytes_232_to_12(MgrW*, NodeW*);
 void func_00147d80(MgrW* m, NodeW* n, f32 t);  // 0x00147d80: definition moved into src/anon/unit_00147140.cpp
 }

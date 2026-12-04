@@ -69,7 +69,7 @@ void kn__Friend__jump(u8* p, s32 n, f32 t);  // 0x0010c940: definition moved int
 // 00124b10: obj->matrix = m * obj->matrix (VU0)
 void func_00124b10(u8* p, Mtx* m);  // 0x00124b10: definition moved into src/anon/unit_00123990.cpp
 
-s16* func_001aec40(void*);  // get_global_1c9408c
+s16* get_global_1c9408c(void*);  // get_global_1c9408c
 void func_002b9ab8(s32);
 void func_002bc458(s32);
 void func_001369d0(void);
@@ -171,7 +171,7 @@ extern u8 D_00347e40[];
 void Tz__JmQuest__Init(void);  // 0x002a8948: definition moved into src/anon/unit_002a8748.cpp
 
 f32 __kernel_cosf(f32, f32);  // float_to_int_b
-f32 func_002fb460(f32, f32, s32);  // float_to_int
+f32 float_to_int(f32, f32, s32);  // float_to_int
 s32 __ieee754_rem_pio2f(f32, f32*);
 union FloatWord { f32 f; s32 i; };
 
@@ -307,7 +307,7 @@ extern u8* D_01d49960[2];
 // 001c7f10: constructor; registers itself in a two-slot table
 // 0x1c7f10: moved to src/yasui/libys/summon.cpp
 
-void func_002cfeb0(u8*, void*, s32, s32);  // obj_init_field1416_bit800
+void obj_init_field1416_bit800(u8*, void*, s32, s32);  // obj_init_field1416_bit800
 extern u8 D_00362b68[];
 
 // 002dd9e0: constructor

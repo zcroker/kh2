@@ -5,7 +5,7 @@
 #include "../common/types.h"
 #include <stddef.h>
 
-// One 8-byte entry of the two per-item tables of a Select (returned by func_0028ac98).
+// One 8-byte entry of the two per-item tables of a Select (returned by lookup_by_index_align).
 struct SelectSeqEntry {
     s16 field_0;
     s16 field_2;

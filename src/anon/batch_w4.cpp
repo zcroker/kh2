@@ -57,7 +57,7 @@ struct Obj0011eef8 {
     u32 f10;
     void* f14;
 };
-void func_0011eef8(void* a, Obj0011eef8* b);  // 0x0011eef8: definition moved into src/anon/unit_0011c128.cpp
+void obj_init_and_call(void* a, Obj0011eef8* b);  // 0x0011eef8: definition moved into src/anon/unit_0011c128.cpp
 
 // Quadword copy from p+0x50 into dst (unless they alias).
 // 00107368: moved to src/naka/libkn/camera.cpp
@@ -111,7 +111,7 @@ void func_0019fd88(void** o, u32 a);  // 0x0019fd88: definition moved into src/a
 
 // 001bbb08: moved to src/yasui/libys/mission.cpp
 
-s32 func_001c4170(void);  // 0x001c4170: definition moved into src/anon/unit_001c4120.cpp
+s32 global_pair_diff(void);  // 0x001c4170: definition moved into src/anon/unit_001c4120.cpp
 
 void YS__MISSION__OptionRead(s32 a);  // 0x001d71f0: definition moved into src/anon/unit_001d68e0.cpp
 
@@ -135,7 +135,7 @@ u32 func_002bd230(s32 a, s32 b);  // 0x002bd230: definition moved into src/anon/
 
 void dk__WM_EXIT__jumpField(u32 a);  // 0x002c5460: definition moved into src/anon/unit_002c53c8.cpp
 
-f32* func_002d5c20(f32* v);  // 0x002d5c20: definition moved into src/anon/unit_002d4548.cpp
+f32* vec4_clear(f32* v);  // 0x002d5c20: definition moved into src/anon/unit_002d4548.cpp
 
 struct Args002e8070 {
     u32 a, b, c;
@@ -158,7 +158,7 @@ void iEnableDmac(void);  // 0x003062e0: definition moved into src/sdk/libkernl_0
 void Tz__Select__SetSelectMax(u8* p, s32 a);  // 0x0028af90: definition moved into src/anon/unit_00288b00.cpp
 
 // Tests bit `bit` of the mask at +0x20.
-u32 func_0028b1c0(u8* p, s32 bit);  // 0x0028b1c0: definition moved into src/anon/unit_00288b00.cpp
+u32 test_bit_field32(u8* p, s32 bit);  // 0x0028b1c0: definition moved into src/anon/unit_00288b00.cpp
 
 }  // extern "C"
 
@@ -185,7 +185,7 @@ extern "C" void func_0014a9a0(dk::Fade*, u32);
 
 // 0x0014aa58 dk::Fade::fadeOut: definition moved into src/harata/libdk/fade.cpp
 
-extern "C" void func_001da458(void*, u32);  // stream_init_fields
+extern "C" void stream_init_fields(void*, u32);  // stream_init_fields
 extern "C" void func_0016ce90(void*, u32);
 // 0016cba0: moved to src/anon/unit_0016c770.cpp
 

@@ -828,7 +828,7 @@ void YS__WINDOW_BASE__close(BD_VALUE* bd) { YS__WINDOW__close(bd); }
 
 namespace wcx2 {
 u32 func_001ab800(void) asm("func_001ab800");
-void func_00236788(u32) asm("func_00236788");
+void to_236830(u32) asm("to_236830");
 void YI__IMAGE__ResetGS(void) asm("YI__IMAGE__ResetGS");
 void YI__WIN_SEQ__SetSize(u8*, u32, u32) asm("YI__WIN_SEQ__SetSize");
 void YI__SEQUENCE__Control(u8*) asm("YI__SEQUENCE__Control");
@@ -840,7 +840,7 @@ void YI__SEQUENCE__SetNumber(u8*, s32) asm("YI__SEQUENCE__SetNumber");
 void YS__WINDOW_BASE___draw(YsWindowBase* o, u32 a, u32 b, u32 c, u32 d, u32 e) asm("YS__WINDOW_BASE___draw");
 void YS__WINDOW_BASE___draw(YsWindowBase* o, u32 a, u32 b, u32 c, u32 d, u32 e)
 {
-    func_00236788(func_001ab800());
+    to_236830(func_001ab800());
     if (!e) e = o->win.width;
     YiSeq* s = &o->frame;
     YI__WIN_SEQ__SetSize((u8*)s, e, o->win.height);

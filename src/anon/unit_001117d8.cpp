@@ -37,9 +37,9 @@ s32 func_001917c0(void) asm("func_001917c0");
 typedef s32 (*VFnI)(void*);
 /*TARGET 00111808*/
 // Scaled value: base minus half of a field, clamped to >= 1, doubled for state 3 in battle mode.
-f32 func_00111808(u8* p) asm("func_00111808");
+f32 obj_update_sprite_floats(u8* p) asm("obj_update_sprite_floats");
 // Scaled value: base minus half of a field, clamped to >= 1, doubled for state 3 in battle mode.
-f32 func_00111808(u8* p) {  // obj_update_sprite_floats
+f32 obj_update_sprite_floats(u8* p) {  // obj_update_sprite_floats
     f32 r = kn__FriendPersonality__getMoveRangeLow(*(u32*)(p + 2912), 1, 0, 1) - *(f32*)(p + 1464) * 0.5f;
     if (r <= 1.0f) r = 1.0f;
     if (func_001917c0()) {
@@ -118,7 +118,7 @@ extern V1118a8 D_00341750[3] asm("D_00341750");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 void func_001135b0(void) asm("func_001135b0");
 V1118a8* f1118a8_attach(Fr1118a8*) asm("YS__OBJ__get_pos");
-f32 func_00111808(Fr1118a8*) asm("func_00111808");
+f32 obj_update_sprite_floats(Fr1118a8*) asm("obj_update_sprite_floats");
 /*TARGET 001118a8*/
 void kn__Friend__calc_formation(void) asm("kn__Friend__calc_formation");
 void kn__Friend__calc_formation(void)
@@ -146,7 +146,7 @@ void kn__Friend__calc_formation(void)
         Fr1118a8* f = D_00341708[k + 1];
         if (!f) continue;
         for (i = 0; i < 2; i++) {
-            t = func_00111808(f) * D_003a99b0[i];
+            t = obj_update_sprite_floats(f) * D_003a99b0[i];
             m.xfpt(&p, t);
             d = p - *f1118a8_attach(f);
             f32 dist = d.dot(d);
@@ -161,13 +161,13 @@ void kn__Friend__calc_formation(void)
     if (bestDist[1] < bestDist[0]) {
         if (best[0] != best[1]) return;
         best[0] ^= 1;
-        f32 sc = func_00111808(D_00341708[1]);
+        f32 sc = obj_update_sprite_floats(D_00341708[1]);
         t = sc * D_003a99b0[best[0]];
         m.xfpt(&D_00341720[1], t);
     } else {
         if (best[1] != best[0]) return;
         best[1] ^= 1;
-        f32 sc = func_00111808(D_00341708[2]);
+        f32 sc = obj_update_sprite_floats(D_00341708[2]);
         t = sc * D_003a99b0[best[1]];
         m.xfpt(&D_00341720[2], t);
     }
@@ -315,7 +315,7 @@ void kn__Friend__setPartyCharaAddress(void) asm("kn__Friend__setPartyCharaAddres
 void* kn__getProjection(s32) asm("kn__getProjection");
 FMat* func_00106ad0(void*) asm("func_00106ad0");
 u8* kn__getCamera(s32) asm("kn__getCamera");
-void func_00146680(void*, FMat*) asm("func_00146680");
+void copy_quad4_if_diff(void*, FMat*) asm("copy_quad4_if_diff");
 void* YS__OBJ__get_pos(Chara*) asm("YS__OBJ__get_pos");
 s32 kn__PositionBuffer__entry(void*, void*) asm("_Z25kn__PositionBuffer__entryjjjj");
 s32 kn__Friend__is_active_enemy_target(Tgt*) asm("kn__Friend__is_active_enemy_target");
@@ -340,7 +340,7 @@ void kn__Friend__pre_friend_proc(void) {
     {
         FMat r;
         MatMul(&r, m, q);
-        func_00146680(D_003a9250, &r);
+        copy_quad4_if_diff(D_003a9250, &r);
     }
     s32 s6 = 0;
     Chara* lead = D_00341708[0];
@@ -597,10 +597,10 @@ namespace n00112720 {
 /*TARGET 00112720*/
 // 001051a0: moved to src/common/area.cpp
 
-u32 func_00112720(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00112720jjjj");
+u32 check_2924_lt14(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15check_2924_lt14jjjj");
 // 001051a0: moved to src/common/area.cpp
 
-u32 func_00112720(u32 a0, u32 a1, u32 a2, u32 a3) {  // check_2924_lt14
+u32 check_2924_lt14(u32 a0, u32 a1, u32 a2, u32 a3) {  // check_2924_lt14
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = *(u32*)((u32)r4 + (s32)(2924));
     r2 = ((s32)r2 >= (14));
@@ -1101,7 +1101,7 @@ typedef void (*EntFn2040)(Ent2040*, Res2040*);
 s32 YS__ATTACK__is_strike(Ctx2040*, Ent2040*) asm("YS__ATTACK__is_strike");
 Info2040* kn__Friend__target2hitCollision(Ent2040**) asm("kn__Friend__target2hitCollision");
 void YS__COLLISION__set(Q2040*, Ent2040*, Info2040*) asm("YS__COLLISION__set");
-f32 func_0018a970(Q2040*, V2040) asm("func_0018a970");
+f32 obj_get_distance(Q2040*, V2040) asm("obj_get_distance");
 Res2040* YS__ATTACK__strike(Ctx2040*, Ent2040*, u16, u8) asm("YS__ATTACK__strike");
 void YS__DAMAGE__Free(Res2040*) asm("YS__DAMAGE__Free");
 void* YS__OBJ__start_effect_at(void*, s32, V2040*, s32, s32) asm("YS__OBJ__start_effect_at");
@@ -1129,7 +1129,7 @@ s32 kn__Friend__strike(V2040* pos, Ent2040** pe, Ctx2040* ctx, s32 id) {
             q.f12 = 0;
             YS__COLLISION__set(&q, e, info);
             dir = *qv - *pos;
-            f32 d = func_0018a970(&q, *pos);
+            f32 d = obj_get_distance(&q, *pos);
             dir.normalize();
             dir *= d;
             *pp = *pos + dir;

@@ -41,9 +41,9 @@ void wtarget_002c6cd8(u32, u32, u32, u32) asm("_Z16wtarget_002c6cd8jjjj");
 // 002c6cd8: moved to src/anon/unit_002c6420.cpp (linked unit)
 
 // ---- 002cbd20: step *t along a path until the travelled distance reaches dist
-void func_002cd910(QV284*, u8*, f32);  // split_float_call
+void split_float_call(QV284*, u8*, f32);  // split_float_call
 f32 fabsf(f32);  // fabsf
-s32 func_002cb920(u8*);  // get_sum_fields_minus1
+s32 get_sum_fields_minus1(u8*);  // get_sum_fields_minus1
 s32 Ti__Path__forward_pointer(u8*, f32*, f32) asm("_Z25Ti__Path__forward_pointerjjjj");
 s32 Ti__Path__forward_pointer(u8* obj, f32* t, f32 dist);  // 0x002cbd20: definition moved into src/taito/path.cpp
 }

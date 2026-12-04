@@ -37,7 +37,7 @@ u32 YI__IMAGE__Init(...) asm("YI__IMAGE__Init");
 void YI__IMAGE__SetTexBP(u32, u32) asm("YI__IMAGE__SetTexBP");
 void YI__IMAGE__SetClutBP(u32, u32) asm("YI__IMAGE__SetClutBP");
 void YI__IMAGE__InitLoadImage(u32) asm("YI__IMAGE__InitLoadImage");
-u32 func_00154288(u32, u32) asm("func_00154288");
+u32 state_index_0_1_2(u32, u32) asm("state_index_0_1_2");
 void func_00154af0(u32) asm("func_00154af0");
 void dk__GAUGE_ENEMY__cure(u32, u32) asm("dk__GAUGE_ENEMY__cure");
 void dk__INFO_BASE__update(u32) asm("dk__INFO_BASE__update");
@@ -52,8 +52,8 @@ void func_001554c0(u32) asm("func_001554c0");
 void dk__GAUGE_FRIEND__upDown(u32) asm("dk__GAUGE_FRIEND__upDown");
 void func_00155658(u32) asm("func_00155658");
 void func_001556c0(u32) asm("func_001556c0");
-u32 func_00156058(u32) asm("func_00156058");
-u32 func_00156080(u32) asm("func_00156080");
+u32 state_code_is_2(u32) asm("state_code_is_2");
+u32 state_code_is_3(u32) asm("state_code_is_3");
 u32 func_001560a8(u32, u32, u32) asm("func_001560a8");
 u32 func_00156010(u32) asm("func_00156010");
 u32 func_00156030(u32) asm("func_00156030");
@@ -140,7 +140,7 @@ void dk__Sprite__create(u8*, s32, u32, u32, s32, s32) asm("dk__Sprite__create");
 void YI__IMAGE__Init(u8*, u32) asm("YI__IMAGE__Init");
 void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 s32 func_001541d8(u8*, u32*, u32) asm("func_001541d8");
-u32 func_00154288(u8*, u32, u32) asm("func_00154288");
+u32 state_index_0_1_2(u8*, u32, u32) asm("state_index_0_1_2");
 void dk__Sprite__create(u8*, u32, u32, u8*, u32, u32) asm("dk__Sprite__create");
 void func_001391c8(u8*, u32) asm("func_001391c8");
 void dk__Sprite__initWork(u8*) asm("dk__Sprite__initWork");
@@ -174,7 +174,7 @@ void dk__FACE__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e)
     ((DkFace*)p)->field_340 = b;
     u32 v = 0;
     if (func_001541d8(p, &v, c) == 1) {
-        dk__Sprite__create(p, a, v, p + 416, func_00154288(p, d, e), e);
+        dk__Sprite__create(p, a, v, p + 416, state_index_0_1_2(p, d, e), e);
     } else {
         func_001391c8(p, a);
         dk__Sprite__initWork(p);
@@ -264,8 +264,8 @@ namespace src4 {
 
 // 154288
 namespace src4 {
-s32 func_00154288(u32, s32 a) asm("func_00154288");
-s32 func_00154288(u32, s32 a) {  // state_index_0_1_2
+s32 state_index_0_1_2(u32, s32 a) asm("state_index_0_1_2");
+s32 state_index_0_1_2(u32, s32 a) {  // state_index_0_1_2
     switch (a) {
     case 0: return 3;
     case 1: return 0;
@@ -278,7 +278,7 @@ s32 func_00154288(u32, s32 a) {  // state_index_0_1_2
 // ==== from src/anon/batch_w36.cpp
 namespace src5 {
 s32 func_001541d8(u8*, u32*, u32) asm("func_001541d8");
-u32 func_00154288(u8*, u32) asm("func_00154288");
+u32 state_index_0_1_2(u8*, u32) asm("state_index_0_1_2");
 void dk__Sprite__initSqd(u8*, u32, u8*, u32) asm("dk__Sprite__initSqd");
 
 }
@@ -289,7 +289,7 @@ void dk__FACE__reload(u8* p, u32 a, u32 b) asm("dk__FACE__reload");
 void dk__FACE__reload(u8* p, u32 a, u32 b) {
     u32 v = 0;
     if (func_001541d8(p, &v, a) == 1) {
-        dk__Sprite__initSqd(p, v, p + 416, func_00154288(p, b));
+        dk__Sprite__initSqd(p, v, p + 416, state_index_0_1_2(p, b));
     }
 }
 }
@@ -303,14 +303,14 @@ namespace src6 {
  u32 dk__Sprite__update(...) asm("dk__Sprite__update");
  u32 func_00138c10(...) asm("func_00138c10");
 u32 func_00156030(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00156030");
-u32 func_00156058(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00156058");
-u32 func_00156080(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00156080");
+u32 state_code_is_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("state_code_is_2");
+u32 state_code_is_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("state_code_is_3");
  u32 dk__Sprite__update(...) asm("dk__Sprite__update");
 void dk__FACE__update(u32 a0) asm("dk__FACE__update");
  u32 dk__Sprite__draw(...) asm("dk__Sprite__draw");
- u32 func_00236788(...) asm("func_00236788");
+ u32 to_236830(...) asm("to_236830");
 void dk__FACE__draw(u32 a0) asm("dk__FACE__draw");
- u32 func_00154288(...) asm("func_00154288");
+ u32 state_index_0_1_2(...) asm("state_index_0_1_2");
 void func_00154408(u32 a0, u32 a1) asm("func_00154408");
 u32 func_00154910(u32 a0) asm("func_00154910");
 u32 func_00154930(u32 a0) asm("func_00154930");
@@ -339,7 +339,7 @@ void dk__FACE__draw(u32 a0) asm("dk__FACE__draw");
 void dk__FACE__draw(u32 a0) {
     u32 s0 = a0;
     if (((DkFace*)s0)->has_image != 0u) {
-        func_00236788((u32)((s32)a0 + (416)));  // to_236830
+        to_236830((u32)((s32)a0 + (416)));  // to_236830
         dk__Sprite__draw(s0);
         return;
     }
@@ -356,7 +356,7 @@ void dk__FACE__setFaceType_2(u32 a0, u32 a1, u32 a2) {
     if (((DkFace*)a0)->has_image != 0) {
         if (a1 == 1) {
             func_00138c10(a0, a1);
-            ((DkFace*)s0)->spr.sq_num = func_00154288(s0, s1);
+            ((DkFace*)s0)->spr.sq_num = state_index_0_1_2(s0, s1);
             return;
         }
         func_00138c10(a0, a1);
@@ -370,7 +370,7 @@ void func_00154408(u32 a0, u32 a1) asm("func_00154408");
 void func_00154408(u32 a0, u32 a1) {
     u32 s0 = a0;
     if (((DkFace*)a0)->has_image != 0u) {
-        u32 v0 = func_00154288(a0, a1);  // state_index_0_1_2
+        u32 v0 = state_index_0_1_2(a0, a1);  // state_index_0_1_2
         func_00138c10(s0, v0);
         return;
     }
@@ -1314,7 +1314,7 @@ void dk__GAUGE_FRIEND__update(u32 a0) {
 // ==== from src/anon/batch_w78.cpp
 namespace src27 {
 f32 func_0017ce10(f32) asm("func_0017ce10");
-u32 func_00155d58(u32, s32) asm("func_00155d58");
+u32 table_word_indexed_by_3(u32, s32) asm("table_word_indexed_by_3");
 void func_00138c10(u32, u32) asm("func_00138c10");
 void func_00154408(u32, u32) asm("func_00154408");
 s32 func_001581d0(u32) asm("func_001581d0");
@@ -1502,8 +1502,8 @@ extern u8 D_0034a878 asm("D_0034a878");
 
 // 155d58
 namespace src31 {
-u32 func_00155d58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00155d58");
-u32 func_00155d58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // table_word_indexed_by_3
+u32 table_word_indexed_by_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("table_word_indexed_by_3");
+u32 table_word_indexed_by_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // table_word_indexed_by_3
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r14 = ((DkGaugePlayer*)r4)->field_18;
     r15 = (u32)(r5 << 1);
@@ -1527,11 +1527,11 @@ u32 func_00155d80(u32 a0) {
     u32 p;
     u32 cur;
     u32 old;
-    if (func_00156058(s0) != 0) {  // state_code_is_2
+    if (state_code_is_2(s0) != 0) {  // state_code_is_2
         sp0 = 0;
         goto L_common;
     }
-    if (func_00156080(s0) == 0) {  // state_code_is_3
+    if (state_code_is_3(s0) == 0) {  // state_code_is_3
         goto L_path2;
     }
     sp0 = 0;
@@ -1690,8 +1690,8 @@ u32 func_00156030(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 156058
 namespace src6 {
-u32 func_00156058(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00156058");
-u32 func_00156058(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // state_code_is_2
+u32 state_code_is_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("state_code_is_2");
+u32 state_code_is_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // state_code_is_2
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r14 = (u32)((DkGaugePlayer*)r4)->owner;
     r2 = 0u;
@@ -1707,8 +1707,8 @@ u32 func_00156058(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 156080
 namespace src6 {
-u32 func_00156080(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00156080");
-u32 func_00156080(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // state_code_is_3
+u32 state_code_is_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("state_code_is_3");
+u32 state_code_is_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // state_code_is_3
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r14 = (u32)((DkGaugePlayer*)r4)->owner;
     r2 = 0u;
@@ -2090,7 +2090,7 @@ void dk__GAUGE_PLAYER__createMP(W1633Hud *, u32, u32, u32) asm("dk__GAUGE_PLAYER
 void dk__GAUGE_PLAYER__createDrive(W1633Hud *, u32, u32, u32) asm("dk__GAUGE_PLAYER__createDrive");
 void func_001564b0(W1633Hud *, u32, u32, u32) asm("func_001564b0");
 void func_001582a8(W1633Hud *) asm("func_001582a8");
-s32 func_00155d58(W1633Hud *, u32) asm("func_00155d58");
+s32 table_word_indexed_by_3(W1633Hud *, u32) asm("table_word_indexed_by_3");
 void func_001396b0(W1633Sprite *) asm("func_001396b0");
 void func_0031a260(W1633Sprite *, u32) asm("func_0031a260");
 void func_001395e8(W1633Sprite *) asm("func_001395e8");
@@ -2166,7 +2166,7 @@ void dk__GAUGE_PLAYER__create(W1633Hud *self, W1633Owner *owner)
   W1633_setParent(&self->spr[10], sub);
   W1633_setParent(&self->spr[11], sub);
   W1633_setParent(top, 0);
-  top->id = func_00155d58(self, 0);
+  top->id = table_word_indexed_by_3(self, 0);
   sub->id = 117;
   dk__GAUGE_PLAYER__createDrive(self, a, b, c);
   func_001564b0(self, a, b, c);
@@ -2232,8 +2232,8 @@ void func_001396b0(void*) asm("func_001396b0");
 void func_0031a260(void*, int) asm("func_0031a260");
 int func_001396c0(void*) asm("func_001396c0");
 void func_00139570(void*) asm("func_00139570");
-int func_00156058(void*) asm("func_00156058");
-int func_00156080(void*) asm("func_00156080");
+int state_code_is_2(void*) asm("state_code_is_2");
+int state_code_is_3(void*) asm("state_code_is_3");
 void func_00138c10(void*, s32) asm("func_00138c10");
 void dk__GAUGE_PLAYER__returnNormal(void*) asm("dk__GAUGE_PLAYER__returnNormal");
 void func_00156408(void*) asm("func_00156408");
@@ -2278,7 +2278,7 @@ void dk__GAUGE_PLAYER__reload(u8* p) {
             }
             if (func_001396c0(q)) func_00139570(&((DkSprite*)(p + 3364))[i]);
         }
-        if (func_00156058(p) || func_00156080(p)) {  // state_code_is_2
+        if (state_code_is_2(p) || state_code_is_3(p)) {  // state_code_is_2
             func_00138c10(k, dk__GAUGE_PLAYER__getDriveLoopSqNum(p));
             func_00138c10(p + 12060, func_00155fc0(p));
             ((DkGaugePlayer*)p)->field_3cf7 = 1;
@@ -2526,7 +2526,7 @@ u32 func_001574d8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace src42 {
 void dk__GAUGE_PLAYER__checkHPold(u32) asm("dk__GAUGE_PLAYER__checkHPold");
 void func_00138c10(u32, u32) asm("func_00138c10");
-u32 func_00155d58(u32, s32) asm("func_00155d58");
+u32 table_word_indexed_by_3(u32, s32) asm("table_word_indexed_by_3");
 void dk__FACE__setFaceType_2(u32, s32, u32) asm("dk__FACE__setFaceType_2");
 s32 func_001581a8(u32) asm("func_001581a8");
 s32 func_002ba358(void) asm("func_002ba358");
@@ -2542,9 +2542,9 @@ void dk__GAUGE_PLAYER__setDamage(u32 a, u32 b, u32, u32) {
     dk__GAUGE_PLAYER__checkHPold(a);
     o = a + 6704;
     func_00138c10(o, b);
-    ((DkSprite*)o)->sq_num = func_00155d58(a, 0);
-    func_00138c10(a + 7116, func_00155d58(a, 1));
-    func_00138c10(a + 8352, func_00155d58(a, 2));
+    ((DkSprite*)o)->sq_num = table_word_indexed_by_3(a, 0);
+    func_00138c10(a + 7116, table_word_indexed_by_3(a, 1));
+    func_00138c10(a + 8352, table_word_indexed_by_3(a, 2));
     dk__FACE__setFaceType_2(a + 64, 1, ((DkGaugePlayer*)a)->field_18);
     if (func_001581a8(a) != 0 && func_002ba358() == 0) sound_se_alert_play_on();
 }
@@ -2559,9 +2559,9 @@ void dk__GAUGE_PLAYER__setCure(u8* p) {
     ((DkGaugeParty*)p)->field_28 = v;
     ((DkGaugeParty*)p)->field_24 = v;
     if (c == 0) ((DkGaugePlayer*)p)->field_3cfb = 1;
-    else func_00138c10((u32)(p + 6704), func_00155d58((u32)p, 0));
-    func_00138c10((u32)(p + 7116), func_00155d58((u32)p, 1));
-    func_00138c10((u32)(p + 8352), func_00155d58((u32)p, 2));
+    else func_00138c10((u32)(p + 6704), table_word_indexed_by_3((u32)p, 0));
+    func_00138c10((u32)(p + 7116), table_word_indexed_by_3((u32)p, 1));
+    func_00138c10((u32)(p + 8352), table_word_indexed_by_3((u32)p, 2));
     func_00154408((u32)(p + 64), ((DkGaugePlayer*)p)->field_18);
     if (func_001581d0((u32)p) && func_002ba358()) func_002ba390();
 }

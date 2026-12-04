@@ -43,8 +43,8 @@ void func_001bc0d0(YsMission*);
 void func_001bb630(u32, u32);
 u8 func_001bba30_u8(YsMission*) asm("YS__MISSION__ShowHelp");
 void YS__MISSION__complete(YsMission*, u32, u32);
-s32 func_001bbb50(void);
-u32 func_001c10f8(s32);
+s32 type_is_2_or_25(void);
+u32 request_pool_block64(s32);
 void Tz__CampMenu__StartSelector(u32, s32);
 s32 func_001991a8(u32, u32);
 void func_001bbc30(void);
@@ -201,14 +201,14 @@ void YS__MISSION__complete(YsMission* o, u32 id, u32 arg) {
 void func_001bb630(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s1 = a1;
-    if (func_001bbb50() == 0) {  // type_is_2_or_25
+    if (type_is_2_or_25() == 0) {  // type_is_2_or_25
         if (s0 != 156) {
             goto L001bb684;
         }
     }
 L001bb660:
     {
-        u32 v0 = func_001c10f8(26);  // request_pool_block64
+        u32 v0 = request_pool_block64(26);  // request_pool_block64
         return Tz__CampMenu__StartSelector(v0, 0);
     }
 
@@ -354,7 +354,7 @@ u32 YS__MISSION__IsNoExp(void) {
     return 0;
 }
 
-s32 func_001bbb50(void) {  // type_is_2_or_25
+s32 type_is_2_or_25(void) {  // type_is_2_or_25
     YsMission* p = D_01d49320;
     if (!p) return 0;
     switch (p->info->type) {

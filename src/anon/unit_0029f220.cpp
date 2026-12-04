@@ -10,7 +10,7 @@ void Tz__Jiminy__SetLoopMainFrame() asm("Tz__Jiminy__SetLoopMainFrame");
 void Tz__Jiminy__SetParentSeqNum(s32, s32) asm("Tz__Jiminy__SetParentSeqNum");
 s32 func_00276358() asm("func_00276358");
 s32 func_00276368() asm("func_00276368");
-s32 func_00276398() asm("func_00276398");
+s32 state_is_150() asm("state_is_150");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
 void func_002766b0(s32) asm("func_002766b0");
 s32 func_00276888() asm("func_00276888");
@@ -24,7 +24,7 @@ s32 func_00287cd0() asm("func_00287cd0");
 void func_00287da0() asm("func_00287da0");
 s32 Tz__MenuBase__PadSE(s32, s32, s32, void*, s32) asm("Tz__MenuBase__PadSE");
 void func_00287f90(s32) asm("func_00287f90");
-void func_00288018() asm("func_00288018");
+void global_zero_4dwords() asm("global_zero_4dwords");
 s32 func_00288040() asm("func_00288040");
 s32 func_002891e8(void*) asm("func_002891e8");
 s32 func_00289310(void*) asm("func_00289310");
@@ -70,11 +70,11 @@ void Tz__JmAnsem__CtrlTop(void) {
         }
         return;
     }
-    if ((sel != -1 || func_00289310(D_0035f200)) && !func_00276398()) {
+    if ((sel != -1 || func_00289310(D_0035f200)) && !state_is_150()) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
         Tz__Jiminy__SetLoopMainFrame();
     }
-    if (st == 0 && func_00276398()) {
+    if (st == 0 && state_is_150()) {
         func_00287c90(1);
     }
     if (!func_00242848(Tz__MenuBase__PadSE(sel, func_00289310(D_0035f200), 1, D_002a0518, 1))) {
@@ -116,7 +116,7 @@ void Tz__JmAnsem__CtrlTop(void) {
             break;
         }
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n0029f220
 
@@ -148,7 +148,7 @@ void reset_alpha(Obj*) asm("func_001395f8");
 void mc_create(Obj*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 void Tz__JmAnsem__DrawMess(void) asm("Tz__JmAnsem__DrawMess");
 struct Ent2 { u8 pad[2]; u16 x2; u16 x4; };
-Ent2* func_002a01c8(s32) asm("func_002a01c8");
+Ent2* obj4_entry_by_index(s32) asm("obj4_entry_by_index");
 s32 jm_selpos(s32) asm("func_00276638");
 struct RD { s8 x0; s8 x1; s8 x2; s8 x3; u16 x4; s8 items[1]; };
 extern RD* D_0035f5d0 asm("D_0035f5d0");
@@ -164,7 +164,7 @@ u32 sel_gen(s32) asm("func_0028af88");
 void sel_sen(s32, u32) asm("func_0028af18");
 s32 Tz__JmAnsem__GetEnableCnt(void) asm("Tz__JmAnsem__GetEnableCnt");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
-void func_0028b248(s32, s32) asm("func_0028b248");
+void set_field28_half(s32, s32) asm("set_field28_half");
 void sel_loop(s32, s32) asm("func_0028b1e8");
 void func_002a03a0(void) asm("func_002a03a0");
 extern s32 D_0035f200 asm("D_0035f200");
@@ -208,7 +208,7 @@ void Tz__JmAnsem__SetupInfo(void) {
     c->x1b0 = 2;
     }
     s32 sp = jm_selpos(24);
-    Ent2* e = func_002a01c8(D_0035f5d0->items[sp]);
+    Ent2* e = obj4_entry_by_index(D_0035f5d0->items[sp]);
     D_0035f5d0->x4 = e->x4;
     D_0035f5d0->x2 = yi_cr(seq + 24);
     D_0035f5d0->x1 = func_00192b80(func_00192048(e->x4));
@@ -228,7 +228,7 @@ void Tz__JmAnsem__SetupInfo(void) {
     sel_sen(D_0035f200, en & ~0x10);
     if (pg >= 2) {
         Tz__Select__SetPageMode(D_0035f200, 1);
-        func_0028b248(D_0035f200, 9);
+        set_field28_half(D_0035f200, 9);
     }
     sel_loop(D_0035f200, 0);
     func_002a03a0();

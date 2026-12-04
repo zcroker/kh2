@@ -72,6 +72,6 @@ struct W2044Node { W2044QV pos, v1, v2, v3, v4; u8 flag; u8 pad[15]; };
 struct W2044Seg { f32 a; s32 b; f32 len; };
 struct W2044Rope { f32 len; u8 pad[12]; W2044Node n[41]; W2044Seg s[40]; f32 tbl[11]; };
 extern "C" {
-f32 func_002f8ae8(f32);
+f32 to_2f97c8(f32);
 void func_002e4af8(W2044Rope* r);  // 0x002e4af8: definition moved into src/anon/unit_002e3f58.cpp
 }

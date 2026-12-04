@@ -76,7 +76,7 @@ u32 func_00105300(void);
 
 u32 MENU__IsMapJump(void);
 
-void func_0014df98(void);
+void zero_global_byte(void);
 
 void func_0023fb28(void);
 
@@ -110,13 +110,13 @@ u32 func_0014ac08(void);
 
 void func_0014aa80(u32, u32, u32);
 
-u32 func_0014abb8(void);
+u32 get_data_359840(void);
 
-u32 func_0014abc8(void);
+u32 get_data_359950(void);
 
-u32 func_0014abe8(void);
+u32 get_data_3595a0(void);
 
-u32 func_0014abf8(void);
+u32 get_data_3596b0(void);
 
 u32 func_0014abd8(void);
 

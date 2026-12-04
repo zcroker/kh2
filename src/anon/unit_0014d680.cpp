@@ -41,8 +41,8 @@ extern u64 D_0036b120[];
 extern u64 D_0036b160[];
 void func_0014d8d0(GsPkHdr14d*);
 void sceGsSyncPath(s32, s32);
-void func_0014dd60(Spr14d*, u32, u32, u32) asm("_Z13func_0014dd60jjjj");
-void func_0014dda0(Spr14d*, u32) asm("_Z13func_0014dda0jjjj");
+void store_3bytes_470(Spr14d*, u32, u32, u32) asm("_Z16store_3bytes_470jjjj");
+void store_byte_473(Spr14d*, u32) asm("_Z14store_byte_473jjjj");
 void func_0014dd18(Spr14d*) asm("_Z13func_0014dd18j");
 void func_0014ddb0(Spr14d*) asm("_Z13func_0014ddb0j");
 
@@ -81,14 +81,14 @@ static inline __attribute__((always_inline)) void gsInit14d() {
 void func_0014d6b0(void) {
     gsInit14d();
     Spr14d a(1, 0, 512, 448, 49, 112);
-    func_0014dd60(&a, 0, 0, 0);
-    func_0014dda0(&a, 1);
+    store_3bytes_470(&a, 0, 0, 0);
+    store_byte_473(&a, 1);
     func_0014dd18(&a);
     func_0014ddb0(&a);
     sceGsSyncPath(0, 0);
     Spr14d b(0, 216, 512, 416, 49, 112);
-    func_0014dd60(&b, 0, 0, 0);
-    func_0014dda0(&b, 1);
+    store_3bytes_470(&b, 0, 0, 0);
+    store_byte_473(&b, 1);
     func_0014dd18(&b);
     func_0014ddb0(&b);
     sceGsSyncPath(0, 0);
@@ -246,9 +246,9 @@ void func_0014da40(S14da40* s) {
 // --- 0014db78
 namespace n0014db78 {
 extern "C" {
-void func_001666d0(u8*, u16, u32, u16, u16);
+void vec3_set_shorts(u8*, u16, u32, u16, u16);
 void func_0014db78(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
-    func_001666d0(p, a, b, c, d);
+    vec3_set_shorts(p, a, b, c, d);
     *(u16*)(p + 0x1d4) = e;
     *(u32*)(p + 0x1d0) = f;
 }
@@ -258,9 +258,9 @@ void func_0014db78(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
 // --- 0014dbc8
 namespace n0014dbc8 {
 extern "C" {
-void func_001666a0(u8*);
+void zero_fields_0_4_6_8(u8*);
 void func_0014dbc8(u8* p) {
-    func_001666a0(p);  // zero_fields_0_4_6_8
+    zero_fields_0_4_6_8(p);  // zero_fields_0_4_6_8
     *(u32*)(p + 464) = 0;
     *(u16*)(p + 468) = 0;
     p[470] = 0;
@@ -274,9 +274,9 @@ void func_0014dbc8(u8* p) {
 // --- 0014dc08
 namespace n0014dc08 {
 extern "C" {
-void func_001666a0(u8*);
+void zero_fields_0_4_6_8(u8*);
 void func_0014dc08(u8* p) {
-    func_001666a0(p);  // zero_fields_0_4_6_8
+    zero_fields_0_4_6_8(p);  // zero_fields_0_4_6_8
     *(s32*)(p + 464) = 0;
     *(s16*)(p + 468) = 0;
     p[470] = 0;
@@ -290,9 +290,9 @@ void func_0014dc08(u8* p) {
 // --- 0014dc48
 namespace n0014dc48 {
 extern "C" {
-void func_001666f0(void*, u16, u32, u16, u16);  // obj_store_masked
+void obj_store_masked(void*, u16, u32, u16, u16);  // obj_store_masked
 void func_0014dc48(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
-    func_001666f0(p, a, b, c, d);  // obj_store_masked
+    obj_store_masked(p, a, b, c, d);  // obj_store_masked
     *(u32*)(p + 464) = f;
     *(u16*)(p + 468) = e;
     p[470] = 0;
@@ -306,9 +306,9 @@ void func_0014dc48(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
 // --- 0014dca8
 namespace n0014dca8 {
 extern "C" {
-void func_001666f0(u8*, u16, u32, u16, u16);  // obj_store_masked
+void obj_store_masked(u8*, u16, u32, u16, u16);  // obj_store_masked
 void func_0014dca8(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
-    func_001666f0(p, a, b, c, d);  // obj_store_masked
+    obj_store_masked(p, a, b, c, d);  // obj_store_masked
     *(u32*)(p + 464) = f;
     *(u16*)(p + 468) = e;
     p[470] = 0;
@@ -349,8 +349,8 @@ void func_0014dd18(u32 a0) {
 // --- 0014dd60
 namespace n0014dd60 {
 struct S { u8 pad[470]; u8 r, g, b; };
-void func_0014dd60(S* p, u8 r, u8 g, u8 b) asm("_Z13func_0014dd60jjjj");
-void func_0014dd60(S* p, u8 r, u8 g, u8 b) {
+void store_3bytes_470(S* p, u8 r, u8 g, u8 b) asm("_Z16store_3bytes_470jjjj");
+void store_3bytes_470(S* p, u8 r, u8 g, u8 b) {
     p->r = r;
     p->g = g;
     p->b = b;
@@ -370,8 +370,8 @@ void func_0014dd80(u8* p, u8* a, u8* b, u8* c) {
 
 // --- 0014dda0
 namespace n0014dda0 {
-void func_0014dda0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014dda0jjjj");
-void func_0014dda0(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_byte_473
+void store_byte_473(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14store_byte_473jjjj");
+void store_byte_473(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_byte_473
     (void)a2;
     (void)a3;
     u32 v = a1 & 0x00ffu;
@@ -463,8 +463,8 @@ void func_0014df88(u32 a0, u32 a1, u32 a2, u32 a3) {
 // --- 0014df98
 namespace n0014df98 {
 extern u8 D_0034a3e0 asm("D_0034a3e0");
-void func_0014df98(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014df98jjjj");
-void func_0014df98(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_byte
+void zero_global_byte(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16zero_global_bytejjjj");
+void zero_global_byte(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_byte
     *(u8*)((u32)&D_0034a3e0) = (u8)0;
 }
 }  // namespace n0014df98
@@ -473,11 +473,11 @@ void func_0014df98(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_byte
 namespace n0014dfa8 {
 extern "C" {
 void* func_0014e638(void*);
-void* func_0014e648(void*);  // ptr_add752
+void* ptr_add752(void*);  // ptr_add752
 void func_00166968(void*, s32, s32, s32, s32, s32, s32, s32);
 void func_0014db78(void*, s32, s32, s32, s32, s32, s32);
-void func_0014dd60(void*, s32, s32, s32) asm("_Z13func_0014dd60jjjj");  // store_3bytes_470
-void func_0014dda0(void*, s32) asm("_Z13func_0014dda0jjjj");  // store_byte_473
+void store_3bytes_470(void*, s32, s32, s32) asm("_Z16store_3bytes_470jjjj");  // store_3bytes_470
+void store_byte_473(void*, s32) asm("_Z14store_byte_473jjjj");  // store_byte_473
 void func_0014dd18(void*) asm("_Z13func_0014dd18j");
 void func_0014e2c0(void*);
 void func_00102788(u32, s32, s32, void (*)(void));
@@ -488,11 +488,11 @@ extern u32 D_0032b91c;
 void u_call0_0014dfa8() asm("_Z16u_call0_0014dfa8v");
 void u_call0_0014dfa8() {
     void* a = func_0014e638(D_00349f00);
-    void* b = func_0014e648(D_00349f00);  // ptr_add752
+    void* b = ptr_add752(D_00349f00);  // ptr_add752
     func_00166968(a, 1, 1, 0, 512, 448, 0, 0);
     func_0014db78(b, 0, 216, 512, 416, 49, 112);
-    func_0014dd60(b, 0, 0, 0);  // store_3bytes_470
-    func_0014dda0(b, 1);  // store_byte_473
+    store_3bytes_470(b, 0, 0, 0);  // store_3bytes_470
+    store_byte_473(b, 1);  // store_byte_473
     func_0014dd18(b);
     func_0014e2c0(D_00349f00);
     func_00102788(D_0032b91c, 0, 100000, func_0014df48);
@@ -518,17 +518,17 @@ extern u8 D_00457580 asm("D_00457580");
 extern u8 D_00349f00 asm("D_00349f00");
 u32 func_0014de30(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_0014de30");
 u32 func_0014dec0(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_0014dec0");
-u32 func_0014e648(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_0014e648");  // ptr_add752
+u32 ptr_add752(u32, u32, u32, u32, u32, u32, u32, u32) asm("ptr_add752");  // ptr_add752
 u32 func_0014e098(u32 a0) asm("_Z13func_0014e098j");
 u32 func_0014e098(u32 a0) {
     u32 s0 = a0;
-    u32 v0 = ((u32(*)(u32))func_0014e648)((u32)&D_00349f00);
+    u32 v0 = ((u32(*)(u32))ptr_add752)((u32)&D_00349f00);
     return ((u32(*)(u32, u32, u32))func_0014de30)(v0, (u32)&D_00457580, s0);
 }
 
 u32 func_0014e0d8(void) asm("_Z13func_0014e0d8v");
 u32 func_0014e0d8(void) {
-    u32 v0 = ((u32(*)(u32))func_0014e648)((u32)&D_00349f00);
+    u32 v0 = ((u32(*)(u32))ptr_add752)((u32)&D_00349f00);
     return ((u32(*)(u32, u32))func_0014dec0)(v0, (u32)&D_00457580);
 }
 }  // namespace n0014e098
@@ -554,10 +554,10 @@ u32 func_0014e118(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0014e140 {
 extern "C" {
 extern u8 D_00349f00[];
-void* func_0014e648(void*);  // ptr_add752
-void func_0014dd60(void*, u8, u8, u8) asm("_Z13func_0014dd60jjjj");  // store_3bytes_470
+void* ptr_add752(void*);  // ptr_add752
+void store_3bytes_470(void*, u8, u8, u8) asm("_Z16store_3bytes_470jjjj");  // store_3bytes_470
 void func_0014e140(u8 a, u8 b, u8 c) {
-    func_0014dd60(func_0014e648(D_00349f00), a, b, c);  // store_3bytes_470
+    store_3bytes_470(ptr_add752(D_00349f00), a, b, c);  // store_3bytes_470
 }
 }
 }  // namespace n0014e140
@@ -565,11 +565,11 @@ void func_0014e140(u8 a, u8 b, u8 c) {
 // --- 0014e198 (gap: read back the three colour bytes)
 namespace n0014e198 {
 extern u8 D_00349f00[] asm("D_00349f00");
-void* func_0014e648(void*) asm("func_0014e648");
+void* ptr_add752(void*) asm("ptr_add752");
 void func_0014dd80(void*, u8*, u8*, u8*) asm("func_0014dd80");
 void func_0014e198(u8* a, u8* b, u8* c) asm("func_0014e198");
 void func_0014e198(u8* a, u8* b, u8* c) {
-    func_0014dd80(func_0014e648(D_00349f00), a, b, c);
+    func_0014dd80(ptr_add752(D_00349f00), a, b, c);
 }
 }  // namespace n0014e198
 

@@ -38,7 +38,7 @@ int func_00306698(int usec)
 }
 
 typedef struct { int status; int f4; char *stack; int stackSize; int pad[8]; } ThreadStat;
-extern int func_003060f0(void);
+extern int ee_intr_disabled(void);
 extern int func_00305520(int, ThreadStat *);
 extern int func_00305440(int, int);
 int func_00306760(int tid, int arg)
@@ -46,7 +46,7 @@ int func_00306760(int tid, int arg)
     ThreadStat st;
     int r;
     char *p;
-    if (func_003060f0())
+    if (ee_intr_disabled())
         return -1;
     if (!DIntr())
         return -1;
@@ -131,7 +131,7 @@ typedef struct { int p0, p4, p8, pc; unsigned int flags; int p14; int p18; } Sem
 
 typedef struct { int a; int b; int *c; int *d; int buf[1]; } Hdr;
 extern Hdr D_01e352c0;
-Hdr* func_00306900(int x)
+Hdr* ringbuf_init(int x)
 {
     Hdr *h = &D_01e352c0;
     h->a = x;
@@ -309,7 +309,7 @@ int func_00306d88(void)
     h->d = 0x48;
     h->b = 0;
     h->e = 0;
-    d->x = (int)func_00306900(256);
+    d->x = (int)ringbuf_init(256);
     return 1;
 }
 

@@ -96,7 +96,7 @@ void* YS__OBJ__search_collision(void*, void*, s32);
 void YS__COLLISION__set(Info32*, void*, void*);
 void* YS__OBJ__Each(void*);
 s32 func_0016bff0(void*);
-s32 func_0018a550(Info32*, Info32*);  // state_dispatch_0_1_3
+s32 state_dispatch_0_1_3(Info32*, Info32*);  // state_dispatch_0_1_3
 
 void* func_0018bc60(void* a, void* b);  // 0x0018bc60: definition moved into src/yasui/libys/npc.cpp
 
@@ -142,7 +142,7 @@ extern u8 D_01d49520[];
 extern u32 D_00351408[];
 void YS__STDOBJ__STDOBJ_base(void*, void*, s32, void*, f32);
 void* func_001de168b(void*, void*, s32, s32, s32, s32) asm("ryj__PAX__start");
-void func_001dcc00(void*, void*);  // to_1e34e0_field28
+void to_1e34e0_field28(void*, void*);  // to_1e34e0_field28
 void* func_001050d8(u32);
 void YS__MASSEFFECT__MANAGER__MANAGER(void*, void*, void*, void*, void*);
 

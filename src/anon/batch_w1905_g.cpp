@@ -22,7 +22,7 @@ void Tz__JmBattle__CtrlTop(void);
 void Tz__JmBattle__CtrlInfo(void);
 void Tz__JmSynthe__Control(void);
 void Tz__JmDiagram__CtrlSel(void);
-u8* func_00276fa8(void);
+u8* global_ptr_by_flag2(void);
 void Tz__MenuBase__SaveMode(void);
 void func_00276438(void);
 s32 func_00287db0(void);

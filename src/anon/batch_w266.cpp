@@ -62,6 +62,6 @@ u8* func_00102c18(s32, s32, void*);
 u32 func_001050c8(void);
 f32* func_001063c0(s32, u32);
 f32 func_00227c78(void*);
-void func_0014f030(void*, f32, f32, f32);  // obj_set_lerp_params
+void obj_set_lerp_params(void*, f32, f32, f32);  // obj_set_lerp_params
 void sa__EVENT__set_bin_black_fog(P22d098* p);  // 0022d098: moved to src/sasa/event_layout.cpp (linked unit)
 }

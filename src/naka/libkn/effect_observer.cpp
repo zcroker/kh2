@@ -7,7 +7,7 @@ struct AREA {
     static void Free(void* p);
 };
 class EFFECT;
-extern "C" s32 func_001dca20(EFFECT*);
+extern "C" s32 get_bit20_of_field8(EFFECT*);
 u32 func_001dc5f0(void*);
 
 namespace kn {
@@ -90,7 +90,7 @@ void EffectObserver::update() {
     for (i = 0; i < entryNum; i++) {
         EFFECT* o = array[i].obj;
         u32 id = array[i].id;
-        if (o && !func_001dca20(o) && func_001dc5f0(o) == id) {
+        if (o && !get_bit20_of_field8(o) && func_001dc5f0(o) == id) {
             tmp[n] = array[i];
             n++;
         }

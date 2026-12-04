@@ -2,9 +2,9 @@
 extern "C" {
 extern s32 D_00348060[];
 extern s32 D_00348420[];
-u32 func_0013b988(void*, void*, u8, s32, s32, s32);  // table_by_arg_flags
+u32 table_by_arg_flags(void*, void*, u8, s32, s32, s32);  // table_by_arg_flags
 void dk__COMMAND_DRAW__checkOverRide(void*, void*, s32, s32, u8*, s32, s32*, s32*);
-u32 func_0013bc40(void*, s32);  // is_zero_arg
+u32 is_zero_arg(void*, s32);  // is_zero_arg
 u32 func_0013b9e0(void*, s32);
 u8* YS__COMMAND_ELEM__Get(u16);
 u32 func_00192048(u32);
@@ -31,13 +31,13 @@ u32 func_00236ca8(...);
 u8* func_0028c2c8(...);
 s32 func_0023aa98(...);
 u32 func_00138c68(...);
-u32 func_00324bc0(...);
+u32 obj_ctor_copy(...);
 s32 func_0023aa18(...);
 s32 func_0023aa38(...);
 u32 Tz__Select__Set(...);
 u32 func_00239870(...);
 u32 Tz__Select__SetCurrent(...);
-u32 func_0028b078(...);  // obj_setup_from_args
+u32 obj_setup_from_args(...);  // obj_setup_from_args
 u32 Tz__Select__SetSelectMax(...);  // obj_set_field22_from_arg
 u32 func_00288f48(...);
 u32 Tz__MenuCursor__SetPri(...);

@@ -15,12 +15,12 @@ typedef struct { f32 x, y, z, w, vx, vy, vz, vw; } Cf20a658;
 extern V20a658 D_01d9e7f0;
 extern V20a658 D_01da8b90;
 extern M20a658 D_01d9ea40;
-void func_002f4870(V20a658*, V20a658*, f32);
+void vec3_scale_by_f12(V20a658*, V20a658*, f32);
 void sceVu0AddVector(V20a658*, V20a658*, V20a658*);
 void sceVu0SubVector(V20a658*, V20a658*, V20a658*);
 void sceVu0Normalize(V20a658*, V20a658*);
 f32 sceVu0InnerProduct(V20a658*, V20a658*);
-f32 func_00209fb8(void);
+f32 vu_const_5f_c(void);
 void sceVu0RotMatrix(M20a658*, M20a658*, V20a658*);
 void sceVu0ApplyMatrix(V20a658*, M20a658*, V20a658*);
 void sceVu0ScaleVector(V20a658*, V20a658*, f32);
@@ -58,7 +58,7 @@ void init_param(void* unused, Src20a658* s, Dst20a658* d, void* unused2, Cf20a65
         d->f68 += s->f88;
     }
     d->f80 += s->f140;
-    func_002f4870(&n, &d->vel, d->f80);
+    vec3_scale_by_f12(&n, &d->vel, d->f80);
     sceVu0AddVector(&d->pos, &d->pos, &n);
     d->pos.w = 1.0f;
     sceVu0SubVector(&v, &d->pos, &D_01d9e7f0);
@@ -112,7 +112,7 @@ asm volatile("" : : "r"(d->f.cnt), "f"(one));
     {
         f32 far = s->f156 + s->f160;
         if (far < dist) {
-            for (i = 0; i < 3; i++) (&t.x)[i] = func_00209fb8() * 1.2566371f - 0.62831855f;
+            for (i = 0; i < 3; i++) (&t.x)[i] = vu_const_5f_c() * 1.2566371f - 0.62831855f;
             sceVu0RotMatrix(&m, &D_01d9ea40, &t);
             sceVu0ApplyMatrix(&t, &m, &n);
             sceVu0ScaleVector(&t, &t, -far);

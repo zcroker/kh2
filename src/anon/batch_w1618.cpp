@@ -98,7 +98,7 @@ void SOUND__readBgmThread(W1618Req*);
 void SOUND__bgmPlay(s32, s32, s32, s32, s32, s32);
 void bgm_slot_set_volume(s32, s32);
 s32 bgm_slot_get_volume(s32);
-s32 func_00225540(void);
+s32 get_global_byte_36de29(void);
 s32 ssl_bgm_play_pending_count(s32);
 void W1618_bgmFade(s32, s32, s32) asm("_ZN5SOUND7bgmFadeEiii");
 void func_00136cf0(void);

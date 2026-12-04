@@ -92,7 +92,7 @@ void dk__GAUGE_PLAYER__createMP(W1633Hud *, u32, u32, u32);
 void dk__GAUGE_PLAYER__createDrive(W1633Hud *, u32, u32, u32);
 void func_001564b0(W1633Hud *, u32, u32, u32);
 void func_001582a8(W1633Hud *);
-s32 func_00155d58(W1633Hud *, u32);
+s32 table_word_indexed_by_3(W1633Hud *, u32);
 void func_001396b0(W1633Sprite *);
 void func_0031a260(W1633Sprite *, u32);
 void func_001395e8(W1633Sprite *);

@@ -17,7 +17,7 @@ extern Slot D_0035eee0[];
 extern s32 D_0035ef54;
 u8* func_00253b30(u8*, u32);
 void strcpy(u8*);
-s32 func_00253b00();
+s32 get_global_ptr_1dae6c0();
 void Tz__CMData__ReadCallback(void*);
 void func_002539d0(void*);
 void YS__FILE__ReadBarBack(u8*, s32, void (*)(void*), Slot*);

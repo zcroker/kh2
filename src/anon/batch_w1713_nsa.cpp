@@ -71,7 +71,7 @@ void Tz__ScrollBar__Create(s32, s32, s32, s32, s32, s32, s32, W1713Menu*, s32);
 void Tz__Select__SetSelectMax(s32, s32);
 void Tz__CmAbility__AdjustInitCurPos(void);
 void Tz__Select__SetPageMode(s32, s32);
-void func_0028b248(s32, s32);
+void set_field28_half(s32, s32);
 void func_00257050(s32, s32, s32);
 s32 func_0028af88(s32);
 s32 Tz__CmTop__isEnableSelector(s32);

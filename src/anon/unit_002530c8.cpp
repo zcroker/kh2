@@ -224,12 +224,12 @@ namespace n002534e0 {
 s32 func_00103550(void) asm("func_00103550");
 s32 func_00103b38(void) asm("func_00103b38");
 void Tz__CampMenu__Start(s32, s32) asm("Tz__CampMenu__Start");
-void func_0027dc08(void) asm("func_0027dc08");
+void set_pair_globals(void) asm("set_pair_globals");
 /*TARGET 002534e0*/
 void Tz__CampMenu__StartHelpGra(void) asm("Tz__CampMenu__StartHelpGra");
 void Tz__CampMenu__StartHelpGra(void) {
     s32 s;
-    func_0027dc08();
+    set_pair_globals();
     s = func_00103550();
     if (func_00103b38() == 0 || s != 50) {
         Tz__CampMenu__Start(14, -1);
@@ -494,10 +494,10 @@ extern u8 D_0035eee0 asm("D_0035eee0");
 /*TARGET 002538f8*/
 // 0x00232718: definition moved into src/anon/unit_00231500.cpp
 
-u32 func_002538f8(u32 a0) asm("_Z13func_002538f8j");
+u32 entry16_get_flag_bit(u32 a0) asm("_Z20entry16_get_flag_bitj");
 // 0x00232718: definition moved into src/anon/unit_00231500.cpp
 
-u32 func_002538f8(u32 a0) {
+u32 entry16_get_flag_bit(u32 a0) {
     u32 base = (u32)&D_0035eee0;
     a0 <<= 4;
     a0 += base;
@@ -519,8 +519,8 @@ u32 CMData::isBackRead() {
 namespace n00253928 {
 extern u8 D_0035eee0 asm("D_0035eee0");
 /*TARGET 00253928*/
-u32 func_00253928(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00253928jjjjjjjj");
-u32 func_00253928(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry16_get_bit1
+u32 entry16_get_bit1(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16entry16_get_bit1jjjjjjjj");
+u32 entry16_get_bit1(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry16_get_bit1
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&D_0035eee0;
     r4 = (u32)(r4 << 4);    r4 = (u32)(r4 + r15);
@@ -581,7 +581,7 @@ extern Slot D_0035eee0[] asm("D_0035eee0");
 extern s32 D_0035ef54 asm("D_0035ef54");
 u8* func_00253b30(u8*, u32) asm("func_00253b30");
 void strcpy(u8*, u32) asm("strcpy");
-s32 func_00253b00() asm("func_00253b00");
+s32 get_global_ptr_1dae6c0() asm("get_global_ptr_1dae6c0");
 void Tz__CMData__ReadCallback(void*) asm("Tz__CMData__ReadCallback");
 void func_002539d0(void*) asm("func_002539d0");
 void YS__FILE__ReadBarBack(u8*, s32, void (*)(void*), Slot*) asm("YS__FILE__ReadBarBack");
@@ -605,7 +605,7 @@ s32 Tz__CMData__BackRead(s32 idx, u32 key0)
     Slot* s = &D_0035eee0[idx];
     s->id = D_0035ef54++;
     s->st = 2;
-    s->d = func_00253b00();
+    s->d = get_global_ptr_1dae6c0();
     s->c = 0;
     if (idx != 6) {
         YS__FILE__ReadBarBack((u8*)key, s->d, Tz__CMData__ReadCallback, s);
@@ -622,8 +622,8 @@ namespace n00253b00 {
 extern u32 D_0035ef50 asm("D_0035ef50");
 extern u8 D_01dae6c0 asm("D_01dae6c0");
 /*TARGET 00253b00*/
-u32 func_00253b00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00253b00jjjjjjjj");
-u32 func_00253b00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // get_global_ptr_1dae6c0
+u32 get_global_ptr_1dae6c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22get_global_ptr_1dae6c0jjjjjjjj");
+u32 get_global_ptr_1dae6c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // get_global_ptr_1dae6c0
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r14 = (u32)&D_01dae6c0;
     r2 = D_0035ef50;    r2 = (u32)(r2 + r14);

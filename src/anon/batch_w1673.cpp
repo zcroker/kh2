@@ -89,7 +89,7 @@ struct I20bdb0 { V20bdb0 pos; V20bdb0 q; };
 struct M20bdb0 { u8 pad[0xb8]; f32 x, y, z; u8 pad2[0xd8 - 0xc4]; f32 r0, r1; };
 extern u8 D_01d9e7b0[];
 extern "C" {
-f32 func_0020b410();
+f32 vu_const_5f_b();
 void birth_2(M20bdb0*, I20bdb0*, u8*);
 void sceVu0ApplyMatrix(void*, void*, void*);
 void sceVu0Normalize(void*, void*);
@@ -100,7 +100,7 @@ struct V20a510 { f32 x, y, z, w; };
 struct I20a510 { V20a510 pos; V20a510 q; };
 struct M20a510 { u8 pad[0x7c]; f32 x, y, z; u8 pad2[0x9c - 0x88]; f32 r0, r1; };
 extern "C" {
-f32 func_00209fb8();
+f32 vu_const_5f_c();
 void birth(M20a510*, I20a510*, u8*);
 void func_0020a510(void* self, void* mv, void* itv, u8* buf);  // 0x0020a510: definition moved into src/anon/unit_0020a510.cpp
 }

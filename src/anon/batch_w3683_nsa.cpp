@@ -33,7 +33,7 @@ void* kn__getCamera(s32);
 void kn__Camera__getPosition(void*, W1649Pos*);
 void dk__OctDrawFile__drawSkyObject(W1649Mgr*, void*);
 void func_001b81e8(void);
-void func_001b8218(void);
+void zero_global_byte_f(void);
 void func_00148a30(W1649Mgr*);
 void func_00148ac0(W1649Mgr*);
 void dk__OctDrawFile__calcCameraRelative(W1649Mgr*, W1649Ob*);

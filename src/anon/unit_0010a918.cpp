@@ -145,8 +145,8 @@ namespace n0010aba8 {
 
 // 00106ab8: moved to src/naka/libkn/camera.cpp
 
-u32 func_0010aba8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0010aba8");
-u32 func_0010aba8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_34ed4
+u32 get_global_34ed4(u32 a0, u32 a1, u32 a2, u32 a3) asm("get_global_34ed4");
+u32 get_global_34ed4(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_34ed4
     (void)a0;
     (void)a1;
     (void)a2;
@@ -160,8 +160,8 @@ namespace n0010abb8 {
 extern u32 D_00340ed4 asm("D_00340ed4");
 // 00102fa0: moved to src/common/title.cpp
 
-u32 func_0010abb8(u32 a0,u32 a1,u32 a2,u32 a3) asm("func_0010abb8");
-u32 func_0010abb8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 old=D_00340ed4; D_00340ed4=a0; return old; }
+u32 get_and_set_global_34ed4(u32 a0,u32 a1,u32 a2,u32 a3) asm("get_and_set_global_34ed4");
+u32 get_and_set_global_34ed4(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 old=D_00340ed4; D_00340ed4=a0; return old; }
 }  // namespace n0010abb8
 
 // 0010abc8 (from src/anon/batch_w3.cpp)
@@ -287,7 +287,7 @@ s32 func_0010aea0(u32 n) {  // never written before: number of doublings of 1 be
 // 0010aed8 (from src/anon/tiny_more2.cpp)
 namespace n0010aed8 {
 extern u32 D_00341698 asm("D_00341698");
-u32 func_0010aed8(u32 a0,u32 a1,u32 a2,u32 a3) asm("func_0010aed8");
-u32 func_0010aed8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&D_00341698 + ((u32)a0 << 2) + (0)); }
+u32 table_entry_word_34edc(u32 a0,u32 a1,u32 a2,u32 a3) asm("table_entry_word_34edc");
+u32 table_entry_word_34edc(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&D_00341698 + ((u32)a0 << 2) + (0)); }
 }  // namespace n0010aed8
 

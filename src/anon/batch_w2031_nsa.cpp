@@ -3,7 +3,7 @@
 extern "C" {
 
 s32 get_part_num_0016a070(s32) asm("_ZN2YS3OBJ12get_part_numEv");
-s32 func_001a3888(s32);
+s32 id_in_range_5_7_131(s32);
 
 struct W2031_PE { s32 a; s32 b; s32 c; s32 d; s32 e; W2031_PE* next; };
 struct W2031_Pool { W2031_PE e[4]; s32 fr[4]; s32 n; };

@@ -26,7 +26,7 @@ union PU174 { IV174* p; f32 f; };
 extern IV174 D_01c5f480;
 u8* kn__getProjection(s32);  // buffer_get_256
 u8* kn__getCamera(s32);  // buffer_get_by_index
-void func_002f47d8(void*, void*, void*, u32);  // mat4_transform_perspective
+void mat4_transform_perspective(void*, void*, void*, u32);  // mat4_transform_perspective
 static inline void mulmat174(M174* d, const void* a, const void* b) {
     asm volatile(
         "lqc2 $vf1,0(%1)\n\tlqc2 $vf2,16(%1)\n\tlqc2 $vf3,32(%1)\n\tlqc2 $vf4,48(%1)\n\t"
@@ -159,7 +159,7 @@ void YS__COMMAND_MENU__add(void*, u16, s32, s32);
 s32 YS__LIMIT_TABLE__CanExec(void);
 s32 func_001b58a8(void);
 s32 func_001d3f80(E1d4*);
-s32 func_001d4808(E1d4*);  // is_halfword42_zero
+s32 is_halfword42_zero(E1d4*);  // is_halfword42_zero
 s32 YS__LIMIT_TABLE__is_enable(E1d4*);
 s32 YS__LIMIT_TABLE__can_exec(E1d4*);
 
@@ -282,7 +282,7 @@ void Tz__MUMI__SetupSel(void);  // 0x002485c8: definition moved into src/anon/un
 extern u32* D_0035f2e4;
 u32* func_002859a0(void);
 u8* YS__ITEM_TABLE__Get(s32);  // table24_find_by_id
-s32 func_00285d18(u8);
+s32 byte_list_contains(u8);
 static inline u32 Bit285(u32* a, s32 i) { return a[(u32)i >> 5] & (1 << (i & 31)); }
 // True when the id (or, for id < 0, every enabled id that qualifies) is also set in the obtained mask.
 s32 Tz__CmNewFlg__isItemHist(s32 id);  // 0x00285e30: definition moved into src/anon/unit_002853b8.cpp

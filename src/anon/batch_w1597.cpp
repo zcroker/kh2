@@ -12,7 +12,7 @@ s32 func_001a8c10(s32, s32);
 s32 func_00281108(W1597Obj*, s32);
 s32 func_001b77a8(s32);
 s32 YS__SHEET__AllocPart(s32, s32);
-s32 func_001a8bf8(s32, s32);
+s32 get_bits5_at(s32, s32);
 void wtarget_00280ef8(W1597Obj* o, s32 key) asm("_Z16wtarget_00280ef8jjjj");
 void wtarget_00280ef8(W1597Obj* o, s32 key);  // 0x00280ef8: definition moved into src/anon/unit_0027f2b0.cpp
 

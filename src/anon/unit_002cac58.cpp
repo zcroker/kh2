@@ -45,7 +45,7 @@ void YS__TARGET__make_camera_collision(s32*, PairE*) asm("YS__TARGET__make_camer
 s32 kn__getProjection(s32) asm("kn__getProjection");
 f32 func_001070a0(s32) asm("func_001070a0");
 s32 func_0016a020(s32) asm("func_0016a020");
-void func_00162058(f32) asm("func_00162058");
+void to_161f48_arg1(f32) asm("to_161f48_arg1");
 static inline f32 normE(VecE* v) {
     f32 len;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, %0\n\tvnop\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)\n\t.set reorder"
@@ -82,7 +82,7 @@ void func_002cac58(ObjE* self, s32* a1, VecE* a2, f32 f) {
     self->p48 = r + d * s;
     self->p48.x -= a2->x * k;
     if (func_0016a020(*a1) == 1110) self->f60 = D_01e2be14; else self->f60 = D_01e2be10;
-    if (f == 0.0f) func_00162058(8.0f);
+    if (f == 0.0f) to_161f48_arg1(8.0f);
     self->f5c = f;
 }
 }  // namespace n002cac58
@@ -121,7 +121,7 @@ void YS__TARGET__make_camera_collision(s32*, PairE*) asm("YS__TARGET__make_camer
 s32 kn__getProjection(s32) asm("kn__getProjection");
 f32 func_001070a0(s32) asm("func_001070a0");
 s32 func_0016a020(s32) asm("func_0016a020");
-void func_00162058(f32) asm("func_00162058");
+void to_161f48_arg1(f32) asm("to_161f48_arg1");
 static inline f32 normE(VecE* v) {
     f32 len;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, %0\n\tvnop\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)\n\t.set reorder"
@@ -158,7 +158,7 @@ void worldmap__CloseUpCamera__CloseUpCamera(ObjE* self, s32* a1, VecE* a2, f32 f
     self->p48 = r + d * s;
     self->p48.x -= a2->x * k;
     self->f60 = func_0016a020(*a1) == 1110 ? D_01e2be14 : D_01e2be10;
-    if (f == 0.0f) func_00162058(8.0f);
+    if (f == 0.0f) to_161f48_arg1(8.0f);
     self->f5c = f;
 }
 }  // namespace n002cae60

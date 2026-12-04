@@ -110,7 +110,7 @@ u8* YS__SUMMON_TABLE__Each(u8*);
 s32 func_001a3570(u16);
 void YS__SUMMON_TABLE__MakeList(u16* out);  // 0x001d6da8: definition moved into src/anon/unit_001d68e0.cpp
 
-void func_001e6000(u8*);  // obj_dec_timer
+void obj_dec_timer(u8*);  // obj_dec_timer
 
 
 
@@ -120,7 +120,7 @@ void strcpy(char*, const char*);
 extern u8* D_0035ee10;
 extern u32 D_0035ee2c;
 s32 func_00139d78(void*);
-s32 func_0024f2b8(u32);  // word_table_372368
+s32 word_table_372368(u32);  // word_table_372368
 struct E372390 { s16 a, b, c; };
 extern E372390 D_00372390[];
 s32 func_0024f240(void);  // 0x0024f240: definition moved into src/anon/unit_0024e7e8.cpp
@@ -172,7 +172,7 @@ void SOUND__destroySeBank(u32);
 void SE_BANK__clearGumi(u32* p);  // 0x002bcee8: definition moved into src/anon/unit_002bc978.cpp
 
 struct B2bf5a0 { u8 b0 : 1; };
-u8* func_001b6d70(u8);  // table_entry_ptr_b
+u8* table_entry_ptr_b(u8);  // table_entry_ptr_b
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
 void worldmap__Symbol___OVR_checkState(u8* p);  // 0x002bf5a0: definition moved into src/anon/unit_002bebd0.cpp
 
@@ -191,7 +191,7 @@ struct Out141988 { U141988 v[4]; U141988 n; };
 void dk__OctCollFile__createPolygon(u8* o, Idx141988* ix, Out141988* out);  // 0x00141988: definition moved into src/anon/unit_00141458.cpp
 
 // Overlap test of two s16 boxes {min xyz, max xyz}.
-s32 func_00145580(s16* a, s16* b);  // 0x00145580: definition moved into src/anon/unit_001451e0.cpp
+s32 cmp_halfword_triples(s16* a, s16* b);  // 0x00145580: definition moved into src/anon/unit_001451e0.cpp
 
 u8* func_0016d080(u32, s32);
 void func_0016cbc8(u8*, s32, u32*, s32);
@@ -212,7 +212,7 @@ extern L199468 D_01c62140;
 
 struct NoTail { ~NoTail() {} };
 
-void func_001e6000(u8*);  // obj_dec_timer
+void obj_dec_timer(u8*);  // obj_dec_timer
 void func_001e6038(u8* p);  // 0x001e6038: definition moved into src/anon/unit_001e0cb8.cpp
 
 // Runs every registered handler's optional callback (slot +16).
@@ -263,10 +263,10 @@ struct C2e4a90 {
     A2e4a90 a[861];
     ~C2e4a90() {}
 };
-void func_002e4a90(C2e4a90* c);  // 0x002e4a90: definition moved into src/anon/unit_002e3f58.cpp
+void in_even_range(C2e4a90* c);  // 0x002e4a90: definition moved into src/anon/unit_002e3f58.cpp
 
 // Hand-written VU0 macro code (uses vf6 / a3 from the caller); kept as asm.
 extern u8 D_00363cd0[];
-void func_002f4028(u32, u32, u32, u32);  // 0x002f4028: definition moved into src/sdk/libvu0_002f3cd8.s
+void build_transform_matrix(u32, u32, u32, u32);  // 0x002f4028: definition moved into src/sdk/libvu0_002f3cd8.s
 
 }

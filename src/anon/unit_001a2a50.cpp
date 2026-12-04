@@ -12,7 +12,7 @@ static u8 D_01c6cac0[32];
 // 001a2a50
 namespace i0 {
 void YS__ITEM__UseSub(void*, s32, s32, s32) asm("YS__ITEM__UseSub");
-s32 func_001a3888(s32) asm("func_001a3888");
+s32 id_in_range_5_7_131(s32) asm("id_in_range_5_7_131");
 void* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 void* func_001a8bd0(s32) asm("func_001a8bd0");
 s32 func_001a8c10(void*, s32) asm("func_001a8c10");
@@ -21,7 +21,7 @@ s32 YS__ITEM__Use(s32 id, s32 a, s32 b, s32 c)
 {
     s32 r = 0;
     void* w = YS__ITEM_TABLE__Get(id);  // table24_find_by_id
-    if (!func_001a3888(id)) {  // id_in_range_5_7_131
+    if (!id_in_range_5_7_131(id)) {  // id_in_range_5_7_131
         YS__ITEM__UseSub(w, a, b, c);
         if (a != b) r = 1;
     } else {
@@ -101,7 +101,7 @@ void YS__ITEM__UseSub(W2040Req* r, s32 id, s32 other, s32 pct) {
 // 001a2d78
 namespace i2 {
 s32 YS__ITEM__CanUseSub(void*, s32) asm("YS__ITEM__CanUseSub");
-s32 func_001a3888(s32) asm("func_001a3888");
+s32 id_in_range_5_7_131(s32) asm("id_in_range_5_7_131");
 void* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 void* func_001a8bd0(s32) asm("func_001a8bd0");
 s32 func_001a8c10(void*, s32) asm("func_001a8c10");
@@ -110,7 +110,7 @@ s32 YS__ITEM__CanUse(s32 id, s32 a)
 {
     s32 r = 0;
     void* w = YS__ITEM_TABLE__Get(id);  // table24_find_by_id
-    if (!func_001a3888(id)) {  // id_in_range_5_7_131
+    if (!id_in_range_5_7_131(id)) {  // id_in_range_5_7_131
         r = YS__ITEM__CanUseSub(w, a);
     } else {
         void* g = func_001a8bd0(-1);
@@ -513,8 +513,8 @@ void GetCommandElem(s32 id) {
 
 // 001a3888
 namespace i19 {
-u32 func_001a3888(s32 a0) asm("func_001a3888");
-u32 func_001a3888(s32 a0) {  // id_in_range_5_7_131
+u32 id_in_range_5_7_131(s32 a0) asm("id_in_range_5_7_131");
+u32 id_in_range_5_7_131(s32 a0) {  // id_in_range_5_7_131
     if (a0 < 5) {
         goto L_zero;
     }

@@ -28,5 +28,5 @@ S3  = -1.9841270114e-04f,
 S4  =  2.755731202e-06f,
 S5  = -2.5050759689e-08f,
 S6  =  1.589690879e-10f;
-f32 func_002fb460(f32 x, f32 y, s32 iy);  // 0x002fb460: definition moved into src/newlib/libm/kf_sin.c
+f32 float_to_int(f32 x, f32 y, s32 iy);  // 0x002fb460: definition moved into src/newlib/libm/kf_sin.c
 }

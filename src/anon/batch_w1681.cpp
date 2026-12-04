@@ -81,7 +81,7 @@ W1681Cam* kn__getProjection(s32);
 W1681Rec* kn__getCamera(s32);
 W1681Mtx* W1681_camView(W1681Cam*) asm("_ZN2dk11ViewFrustum9setMatrixERKN2kn7FMatrixE");
 W1681Mtx* W1681_camClip(W1681Cam*) asm("_ZN2kn10Projection19getViewClipGsMatrixEv");
-void func_00146680(W1681Mtx*, const W1681Mtx*);
+void copy_quad4_if_diff(W1681Mtx*, const W1681Mtx*);
 // Takes a snapshot of the current camera and the current record, and precomputes the products.
 void dk__OctDrawFile__calcViewFrustumMatrix(W1681Obj* o);  // 0x00145cb0: definition moved into src/anon/unit_00145600.cpp
 }

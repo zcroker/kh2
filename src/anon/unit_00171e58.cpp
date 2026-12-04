@@ -1511,7 +1511,7 @@ void func_00173c70(u32 a0) {
         func_0016cff0(((YsTrapObj*)s2)->field_484, s0, s0);
     }
 
-    u32 v0 = func_0016cfa0(((YsTrapObj*)s2)->field_484, s0, *(u32*)(s1 + 8), s1 + 16, 1);
+    u32 v0 = obj_list_insert(((YsTrapObj*)s2)->field_484, s0, *(u32*)(s1 + 8), s1 + 16, 1);
     *(u32*)(v0 + 36) = *(u32*)(s1 + 12);
     *(u32*)(s1 + 0) = v0;
 }
@@ -2450,7 +2450,7 @@ union PU174 { IV174* p; f32 f; };
 extern IV174 D_01c5f480 asm("D_01c5f480");
 u8* kn__getProjection(s32) asm("kn__getProjection");
 u8* kn__getCamera(s32) asm("kn__getCamera");
-void func_002f47d8(void*, void*, void*, u32) asm("func_002f47d8");
+void mat4_transform_perspective(void*, void*, void*, u32) asm("mat4_transform_perspective");
 static inline void mulmat174(M174* d, const void* a, const void* b) {
     asm volatile(
         "lqc2 $vf1,0(%1)\n\tlqc2 $vf2,16(%1)\n\tlqc2 $vf3,32(%1)\n\tlqc2 $vf4,48(%1)\n\t"
@@ -2469,7 +2469,7 @@ void YS__trap_camera_get_projection_pos(PU174* pv) {
     u8* a = kn__getProjection(1);
     u8* b = kn__getCamera(1);
     mulmat174(&m, a, b ? b + 16 : 0);
-    func_002f47d8(o, &m, pv->p, 0);
+    mat4_transform_perspective(o, &m, pv->p, 0);
     D_01c5f480.x = (f32)((o[0] >> 4) - 2048);
     D_01c5f480.y = (f32)((o[1] >> 4) - 2048);
     D_01c5f480.z = (f32)(o[2] >> 4);

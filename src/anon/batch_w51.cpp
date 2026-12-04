@@ -18,7 +18,7 @@ typedef void (*VFn)(void*);
 typedef void (*VFn1)(void*, u32);
 
 // Scaled value: base minus half of a field, clamped to >= 1, doubled for state 3 in battle mode.
-f32 func_00111808(u8* p);  // 0x00111808: definition moved into src/anon/unit_001117d8.cpp
+f32 obj_update_sprite_floats(u8* p);  // 0x00111808: definition moved into src/anon/unit_001117d8.cpp
 
 // Copy matrix i of the table into m, then negate its Y and Z columns.
 void kn__ModelObj__getGMatrix(u8* p, s32 i, f32* m);  // 0x0011d468: definition moved into src/anon/unit_0011c128.cpp
@@ -69,7 +69,7 @@ struct Allocator;
 struct AllocVt { void* (*alloc)(Allocator*, u32, void*); };
 struct Allocator { AllocVt* vt; };
 extern Allocator* D_0032b91c;
-void func_00168958(void*, u32, u32);  // obj_init_name_string
+void obj_init_name_string(void*, u32, u32);  // obj_init_name_string
 
 // 001684c0: moved to src/yasui/libys/file.cpp
 
@@ -153,7 +153,7 @@ extern void* D_00351068;
 
 void YS__BTLNPC__BTLNPC(u8* p, u32 a1, u32 a2);  // 0x001b3a90: definition moved into src/anon/unit_001b2780.cpp
 
-s32 func_0018a550(void*, u32);  // state_dispatch_0_1_3
+s32 state_dispatch_0_1_3(void*, u32);  // state_dispatch_0_1_3
 
 void* YS__OBJCLSN__check_collision(s32* p, u32 a1);  // 0x001b7998: definition moved into src/anon/unit_001b6a50.cpp
 
@@ -190,10 +190,10 @@ u32 wtarget_001d9980(u32, u32, u32, u32);  // 0x001d9980: definition moved into 
 extern "C" {
 
 // VU0 random float (hand-written VU0 asm).
-f32 func_0020b410(void);  // 0x0020b410: definition moved into src/anon/unit_0020ad28.cpp
+f32 vu_const_5f_b(void);  // 0x0020b410: definition moved into src/anon/unit_0020ad28.cpp
 
 // Transform v by matrix m, project, store to out; returns screen clip flags (hand-written VU0 asm).
-u32 func_00222898(void* out, void* m, void* v);  // 0x00222898: definition moved into src/anon/unit_00222548.cpp
+u32 mat4_transform_vec(void* out, void* m, void* v);  // 0x00222898: definition moved into src/anon/unit_00222548.cpp
 
 u32* sa__EVENT__get_free_read_wk(u32);
 void strcpy(void*, u32);
@@ -244,7 +244,7 @@ void func_0028ff18(SprRef* p);  // 0028ff18: moved to src/anon/unit_0028f1e0.cpp
 extern u16 D_00374aa8[];
 
 // Is id in the zero-terminated list?
-s32 func_0029ec98(u32 id);  // 0x0029ec98: definition moved into src/anon/unit_0029d008.cpp
+s32 table_contains_short(u32 id);  // 0x0029ec98: definition moved into src/anon/unit_0029d008.cpp
 
 extern u8* D_0035f610;
 static inline u32 flagTest(u32 n) {

@@ -17,7 +17,7 @@ u32 func_001031b0(void);
 void func_0014c9d8(s32, void*);
 void func_0014df88(void);
 void func_0014e0d8(void);
-void func_0014df98(void);
+void zero_global_byte(void);
 }
 
 struct TutorialPos { s32 x, y; };
@@ -120,7 +120,7 @@ void Mode::initialize(TASK* t) {
 }
 
 void Mode::finalize() {
-    func_0014df98();
+    zero_global_byte();
     if (task) *(s32*)(task + 28) = 1;
 }
 

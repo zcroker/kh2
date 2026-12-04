@@ -39,14 +39,14 @@ void Tz__Jiminy__LoadData(s32);  // state_dispatch_0_1_2
 void func_002925c0(void);
 void Tz__JmCollection__Setup(void);
 s32 func_00289310(u32);
-s32 func_00276398(void);  // state_is_150
+s32 state_is_150(void);  // state_is_150
 void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
 s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 s32 func_00242848(s32);
 void func_00287da0(void);
 s32 func_00288040(void);
-void func_00288018(void);  // global_zero_4dwords
+void global_zero_4dwords(void);  // global_zero_4dwords
 void Tz__SelHist__FadeOut(s32);  // record884_refresh_by_index
 void Tz__JmSynthe__FadeOutAll(void);
 void Tz__Jiminy__FadeOutHelp(void);

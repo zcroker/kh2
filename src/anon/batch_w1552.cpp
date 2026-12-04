@@ -15,7 +15,7 @@ extern "C" {
 
 extern u8 D_0032f054;
 struct JS_198040 { u8 pad[0x26]; u16 h[7]; };
-JS_198040* func_001a8b28(void);
+JS_198040* get_data_1c7cc10(void);
 // 00198040: moved to src/anon/unit_00197fe0.cpp
 
 /* heap block free + coalesce with free neighbours */
@@ -38,7 +38,7 @@ extern u32 D_0034ee08;
 void YS__VOICE_IOP__dtor(void*);
 void YS__OBJ_ATTACK__clear(void*);
 void func_001c0248(void*);
-void func_00319fb0(void*);
+void big_obj_dtor(void*);
 void AREA_Free_25158(void*) asm("_ZN4AREA4FreeEPv");
 void func_00325158(u8* p);  // 0x00325158: definition moved into src/anon/unit_00324808.cpp
 

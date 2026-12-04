@@ -466,13 +466,13 @@ void func_001c3670(u32 id) {
 
 // ---- 001c36e8 from src/anon/auto80_199_queue.cpp
 namespace n001c36e8 {
-u32 func_00320c18(u32, u32) asm("_Z13func_00320c18jj");
+u32 table_find_short(u32, u32) asm("_Z16table_find_shortjj");
 extern u32 D_01d49560 asm("D_01d49560");
 extern u32 D_0032fcb8[] asm("D_0032fcb8");
 void func_001c36e8(u32 a0) asm("_Z13func_001c36e8j");
 void func_001c36e8(u32 a0) {
     u32 s0 = a0;
-    func_00320c18(D_01d49560, s0);
+    table_find_short(D_01d49560, s0);
 
     u32 idx = s0 >> 5;
     u32* bits = &D_0032fcb8[idx];

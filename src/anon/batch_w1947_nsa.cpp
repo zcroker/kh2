@@ -55,7 +55,7 @@ void YS__CACHE_BUFF__HEADER__flush(O16fc10* a);  // 0x0016fc10: definition moved
 
 void func_0031cc28(void*) asm("_Z13func_0031cc28Pv");
 void func_00144490(f32, f32, f32, f32, f32, f32, void*);
-void func_0017fdf8(void*);
+void clear_vec_at160(void*);
 struct E7e9d0 { u8 pad[0x10]; u8 sub[4]; };
 struct P7e9d0 { s32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24, f28; u8 p2c[0x10];
   s32 f3c[2]; E7e9d0 e44[4]; s32 f94, f98; u8 p9c[0x14]; f32 vb0[4]; u8 pc0[0x10]; s32 fd0, fd4;

@@ -433,10 +433,10 @@ extern u32 D_0035f240 asm("D_0035f240");
 /*TARGET 0027dc08*/
 // 0x00258d40: definition moved into src/anon/unit_002588e8.cpp
 
-void func_0027dc08(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_0027dc08jjjj");
+void set_pair_globals(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z16set_pair_globalsjjjj");
 // 0x00258d40: definition moved into src/anon/unit_002588e8.cpp
 
-void func_0027dc08(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; D_0035f240 = a0; D_0035f23c = a1; }
+void set_pair_globals(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; D_0035f240 = a0; D_0035f23c = a1; }
 }  // namespace n0027dc08
 
 // 0027dc20 (was src/anon/auto200_999.cpp)

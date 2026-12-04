@@ -220,7 +220,7 @@ extern f32 D_00351fe0 asm("D_00351fe0");
 W2023Pl* W2023_current(void) asm("_ZN2Ti8MGPlayer7currentEv");
 s32 W2023_ctarget(W2023Pl*) asm("_Z17YS__OBJ__is_existjjjj");
 void W2023_rotateY(W2023M*, f32) asm("_ZN2kn7FMatrix7rotateYEf");
-f32 func_001cbf50(f32) asm("func_001cbf50");
+f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
 s32 YS__PRIZEEFFECT_PO__phase_get(W2023Ob* o) asm("YS__PRIZEEFFECT_PO__phase_get");
 s32 YS__PRIZEEFFECT_PO__phase_get(W2023Ob* o)
 {
@@ -235,8 +235,8 @@ s32 YS__PRIZEEFFECT_PO__phase_get(W2023Ob* o)
     v.w = one;
     W2023M m;
     fmatrix_set_identity(&m);
-    if (o->dir) W2023_rotateY(&m, func_001cbf50(D_00351fe0 * (one - t)));
-    else W2023_rotateY(&m, func_001cbf50(-D_00351fe0 * (one - t)));
+    if (o->dir) W2023_rotateY(&m, float_bucket_index_c(D_00351fe0 * (one - t)));
+    else W2023_rotateY(&m, float_bucket_index_c(-D_00351fe0 * (one - t)));
     m = W2023Mul(*pl->vt[40](pl), m);
     o->pos = W2023MulV(m, v);
     o->b16 = t * 255.0f;
@@ -275,7 +275,7 @@ extern f32 D_00349e10 asm("D_00349e10");
 extern f32 D_00351fd8 asm("D_00351fd8");
 Tgt1941* func_002d1260(void) asm("func_002d1260");
 s32 YS__OBJ__is_exist(Tgt1941*) asm("YS__OBJ__is_exist");
-f32 func_001cbf50(f32) asm("func_001cbf50");
+f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
 s32 YS__PRIZEEFFECT_PO__phase_get_po06_rot(Ob1941* self) asm("YS__PRIZEEFFECT_PO__phase_get_po06_rot");
@@ -285,7 +285,7 @@ s32 YS__PRIZEEFFECT_PO__phase_get_po06_rot(Ob1941* self) {
     if (self->f64 <= 0.0f || !YS__OBJ__is_exist(t)) return 0;
     self->f160 += self->f168 * D_00349e10;
     f32 k = self->f64 / D_00351fd8;
-    f32 a = func_001cbf50(self->f160);
+    f32 a = float_bucket_index_c(self->f160);
     self->pos.x = cosf(a);
     self->pos.y = sinf(a);
     self->pos.z = 0.0f;
@@ -340,7 +340,7 @@ Pl1567* func_002d1260(void) asm("func_002d1260");
 s32 YS__OBJ__is_exist(Pl1567*) asm("YS__OBJ__is_exist");
 void fmatrix_set_identity(QM1567b*) asm("fmatrix_set_identity");
 void func_0011b768(QM1567b*, f32) asm("func_0011b768");
-f32 func_001cbf50(f32) asm("func_001cbf50");
+f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
 s32 uc1567(u8* o, u32, u32, u32) asm("_Z39YS__PRIZEEFFECT_PO__phase_get_po06_falljjjj");
 s32 uc1567(u8* o, u32, u32, u32) {
     Pl1567* pl = func_002d1260();
@@ -352,7 +352,7 @@ s32 uc1567(u8* o, u32, u32, u32) {
     v.w = 1.0f;
     QM1567b m;
     fmatrix_set_identity(&m);
-    func_0011b768(&m, func_001cbf50(D_00351fe0 * (1.0f - t)));
+    func_0011b768(&m, float_bucket_index_c(D_00351fe0 * (1.0f - t)));
     m.r[3] = *(QV1567b*)(pl->vt->get(pl) + 0x30);
     *(QV1567b*)o = m * v;
     *(s8*)(o + 0x16) = (s32)(t * 255.0f);
@@ -492,7 +492,7 @@ extern f32 D_00349e10 asm("D_00349e10");
 extern f32 D_00351fd8 asm("D_00351fd8");
 extern W1985Mgr* D_00361f60 asm("D_00361f60");
 W1985Vec* Ti__MGOarashi__pre_camera_movement(W1985Mgr*) asm("Ti__MGOarashi__pre_camera_movement");
-f32 func_001cbf50(f32) asm("func_001cbf50");
+f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(W1985Self*) asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
@@ -509,7 +509,7 @@ u32 YS__PRIZEEFFECT_PO__phase_move_po06_rot(W1985Self* self, u32, u32, u32)
         self->fac += self->fb4 * D_00349e10;
     }
     if (D_00361f60) w1985_vadd((W1985Vec*)self->v70, Ti__MGOarashi__pre_camera_movement(D_00361f60));
-    a = func_001cbf50(self->fa0);
+    a = float_bucket_index_c(self->fa0);
     self->pos.x = cosf(a);
     self->pos.y = sinf(a);
     self->pos.z = 0.0f;
@@ -701,7 +701,7 @@ extern f32 D_00349e10 asm("D_00349e10");
 extern f32 D_00351fd8 asm("D_00351fd8");
 W1944Cam* func_002d1260() asm("func_002d1260");
 s32 YS__OBJ__is_exist(W1944Cam*) asm("YS__OBJ__is_exist");
-f32 func_001cbf50(f32) asm("func_001cbf50");
+f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
 s32 YS__PRIZEEFFECT_PO__phase_get_po08(W1944Fx* o) asm("YS__PRIZEEFFECT_PO__phase_get_po08");
@@ -712,7 +712,7 @@ s32 YS__PRIZEEFFECT_PO__phase_get_po08(W1944Fx* o)
     if (o->time <= 0.0f || YS__OBJ__is_exist(cam) == 0) return 0;
     o->ang += o->angVel * D_00349e10;
     f32 r = o->time / D_00351fd8;
-    f32 a = func_001cbf50(o->ang);
+    f32 a = float_bucket_index_c(o->ang);
     o->v.x = cosf(a);
     o->v.y = sinf(a);
     o->v.z = 0.0f;
@@ -763,7 +763,7 @@ void func_001cb8a0() asm("func_001cb8a0");
 void func_001ca910(S*) asm("func_001ca910");
 s32 func_001ca9c0(S*) asm("func_001ca9c0");
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(S*) asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
-f32 func_001cbf50(f32) asm("func_001cbf50");
+f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
 ObjA* func_002d1260() asm("func_002d1260");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
@@ -794,7 +794,7 @@ s32 YS__PRIZEEFFECT_PO__phase_move_po08(S* o) {
         o->fa0 += o->fa8 * D_00349e10;
         o->fac += o->fb4 * D_00349e10;
     }
-    f32 a = func_001cbf50(o->fa0);
+    f32 a = float_bucket_index_c(o->fa0);
     o->v.x = cosf(a);
     o->v.y = sinf(a);
     *(s32*)&o->v.z = 0;
@@ -1079,8 +1079,8 @@ void func_001cbf20(u32 a0, u32 a1) {
 
 // ---- 001cbf50 from src/anon/batch_w62.cpp
 namespace n001cbf50 {
-f32 func_001cbf50(f32 a) asm("func_001cbf50");
-f32 func_001cbf50(f32 a) {                         
+f32 float_bucket_index_c(f32 a) asm("float_bucket_index_c");
+f32 float_bucket_index_c(f32 a) {                         
     if (0.0f < a) {
         if (3.14159274f < a) {
             do a -= 6.28318548f; while (3.14159274f < a);

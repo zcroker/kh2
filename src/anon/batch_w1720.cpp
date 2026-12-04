@@ -20,7 +20,7 @@ s32 func_00190140(W1720Rec*);
 void func_00190920(W1720Rec*, s32, W1720Owner*);
 W1720Rec YS__TARGET__change(f32, W1720Rec*, W1720Owner*);
 W1720Rec YS__TARGET__change_dir(W1720Rec*, W1720Owner*, void*);
-W1720Ent* func_00167bf0(s32);
+W1720Ent* entry384_get(s32);
 s32 YS__OBJ__is_hit_attack(s32);
 s32 YS__OBJ__can_lockon(s32);
 void func_0019ca90(W1720Obj*, s32, W1720Rec*);

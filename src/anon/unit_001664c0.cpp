@@ -82,10 +82,10 @@ void gs_load_image(u32 a, s16 b, s16 c, s16 d, s16 e, s16 f, s32 i) {
 
 // ---- 001666a0 from src/anon/tiny_auto80.cpp
 namespace n001666a0 {
-void func_001666a0(u32, u32, u32, u32) asm("_Z13func_001666a0jjjj");
-void func_001666a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001666a0jjjj");
+void zero_fields_0_4_6_8(u32, u32, u32, u32) asm("_Z19zero_fields_0_4_6_8jjjj");
+void zero_fields_0_4_6_8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19zero_fields_0_4_6_8jjjj");
 struct R { u32 w0; u16 h4; u16 h6; u16 h8; };
-void func_001666a0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void zero_fields_0_4_6_8(u32 a0, u32 a1, u32 a2, u32 a3) {
     R* p = (R*)a0;
     p->w0 = 0;
     p->h4 = 0;
@@ -108,9 +108,9 @@ void func_001666b8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001666d0 from src/anon/tiny_auto80_solver.cpp
 namespace n001666d0 {
-void func_001666d0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001666d0jjjjjjjj");
-void func_001666d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001666d0jjjjjjjj");
-void func_001666d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void vec3_set_shorts(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z15vec3_set_shortsjjjjjjjj");
+void vec3_set_shorts(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z15vec3_set_shortsjjjjjjjj");
+void vec3_set_shorts(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     a1 &= 0xffff;
     *(u32*)a0 = a2;
     a3 &= 0xffff;
@@ -123,8 +123,8 @@ void func_001666d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // ---- 001666f0 from src/anon/tiny_auto80_solver.cpp
 namespace n001666f0 {
-void func_001666f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001666f0jjjjjjjj");
-void func_001666f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void obj_store_masked(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16obj_store_maskedjjjjjjjj");
+void obj_store_masked(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     a1 &= 0xffff;
     *(u32*)a0 = a2;
     a3 &= 0xffff;
@@ -179,10 +179,10 @@ u32 ceil_log2(u32 a0) {
 
 // ---- 00166808 from src/anon/batch_w38.cpp
 namespace n00166808 {
-void func_001666f0(u8*, u16, u32, u16, u16) asm("func_001666f0");
+void obj_store_masked(u8*, u16, u32, u16, u16) asm("obj_store_masked");
 void func_00166808(u8* p, u8 k, u16 a, u32 b, u16 c, u16 d, s16 x, s16 y) asm("func_00166808");
 void func_00166808(u8* p, u8 k, u16 a, u32 b, u16 c, u16 d, s16 x, s16 y) {
-    func_001666f0(p, a, b, c, d);
+    obj_store_masked(p, a, b, c, d);
     *(s16*)(p + 10) = x;
     *(s16*)(p + 12) = y;
     p[14] = k;
@@ -191,10 +191,10 @@ void func_00166808(u8* p, u8 k, u16 a, u32 b, u16 c, u16 d, s16 x, s16 y) {
 
 // ---- 00166880 from src/anon/batch_w39.cpp
 namespace n00166880 {
-void func_001666f0(u8*, u16, u32, u16, u16) asm("func_001666f0");
+void obj_store_masked(u8*, u16, u32, u16, u16) asm("obj_store_masked");
 void func_00166880(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16 y) asm("func_00166880");
 void func_00166880(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16 y) {
-    func_001666f0(p, a, b, d, e);
+    obj_store_masked(p, a, b, d, e);
     *(s16*)(p + 10) = x;
     *(s16*)(p + 12) = y;
     p[14] = c;
@@ -203,10 +203,10 @@ void func_00166880(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16 y) {
 
 // ---- 001668f8 from src/anon/batch_w14.cpp
 namespace n001668f8 {
-void func_001666a0(void*) asm("func_001666a0");
+void zero_fields_0_4_6_8(void*) asm("zero_fields_0_4_6_8");
 void func_001668f8(u8* p) asm("func_001668f8");
 void func_001668f8(u8* p) {
-    func_001666a0(p);
+    zero_fields_0_4_6_8(p);
     *(s16*)(p + 12) = 0;
     p[14] = 1;
     *(s16*)(p + 10) = 0;
@@ -215,10 +215,10 @@ void func_001668f8(u8* p) {
 
 // ---- 00166930 from src/anon/batch_w15.cpp
 namespace n00166930 {
-void func_001666a0(void*) asm("func_001666a0");
+void zero_fields_0_4_6_8(void*) asm("zero_fields_0_4_6_8");
 void func_00166930(u8* p) asm("func_00166930");
 void func_00166930(u8* p) {
-    func_001666a0(p);
+    zero_fields_0_4_6_8(p);
     *(u16*)(p + 12) = 0;
     *(u8*)(p + 14) = 1;
     *(u16*)(p + 10) = 0;
@@ -227,10 +227,10 @@ void func_00166930(u8* p) {
 
 // ---- 00166968 from src/anon/batch_w40.cpp
 namespace n00166968 {
-void func_001666d0(u8*, u16, u32, u16, u16) asm("func_001666d0");
+void vec3_set_shorts(u8*, u16, u32, u16, u16) asm("vec3_set_shorts");
 void func_00166968(u8* p, u8 b, u16 c, u32 d, u16 e, u16 g, s16 h, s16 i) asm("func_00166968");
 void func_00166968(u8* p, u8 b, u16 c, u32 d, u16 e, u16 g, s16 h, s16 i) {
-    func_001666d0(p, c, d, e, g);
+    vec3_set_shorts(p, c, d, e, g);
     p[14] = b;
     *(s16*)(p + 10) = h;
     *(s16*)(p + 12) = i;
@@ -325,12 +325,12 @@ void func_00166ca8(u16* x, u16* y) {
 
 // ---- 00166cc8 from src/anon/tiny_auto80_solver.cpp
 namespace n00166cc8 {
-u32 func_001a2478(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001a2478jjjjjjjj");
+u32 count_div4_compare(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18count_div4_comparejjjjjjjj");
 u32 func_00166cc8(u32 a0) asm("_Z13func_00166cc8j");
 u32 func_00166cc8(u32 a0) {
     u32 v = 0;
     if (a0 != 0) {
-        v = ((u32(*)(u32))func_001a2478)(*(u32*)(a0 + 1164));
+        v = ((u32(*)(u32))count_div4_compare)(*(u32*)(a0 + 1164));
     }
     return v;
 }

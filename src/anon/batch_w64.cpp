@@ -214,7 +214,7 @@ void func_001d2710(u8*);
 void YS__VOICE_IOP__dtor(u8*);
 void YS__OBJ_ATTACK__clear(u8*);  // array8_free_slots
 void func_001c0248(u8*);
-void func_00319fb0(u8*);  // big_obj_dtor
+void big_obj_dtor(u8*);  // big_obj_dtor
 void func_00105110(u8*);
 
 // Deleting destructor.
@@ -306,7 +306,7 @@ void func_00284fd8(void);  // 0x00284fd8: definition moved into src/anon/unit_00
 extern u8* D_0035f3fc;
 extern u32 D_0035f410;
 
-void func_0028cdb8(s32 i);  // 0028cdb8: moved to src/anon/unit_0028c878.cpp
+void record408_alloc_init(s32 i);  // 0028cdb8: moved to src/anon/unit_0028c878.cpp
 
 // ---------------------------------------------------------------------------
 void func_0028ff68(u8** p);  // 0028ff68: moved to src/anon/unit_0028f1e0.cpp

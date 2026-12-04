@@ -243,7 +243,7 @@ s32 func_002f79c8(s32) asm("func_002f79c8");
 s32 sceCdRead(u32, s32, u32, u8*) asm("sceCdRead");
 void func_001ae620(void) asm("func_001ae620");
 void func_001ae650(void) asm("func_001ae650");
-void func_001ae678(void) asm("func_001ae678");
+void to_306698_arg10(void) asm("to_306698_arg10");
 u32 func_002f7dc8(void) asm("func_002f7dc8");
 void func_003058a0(s32) asm("func_003058a0");
 void func_002efcc0(u32, u32, s32) asm("func_002efcc0");
@@ -253,7 +253,7 @@ u32 func_001adf00(u32 key, u32 buf) {
     if (!e) return 0;
     for (;;) {
         if (func_002f79c8(1) != 2 || sceCdRead(e->id, (e->h6 & 0x3fff) + 1, buf, D_00350ca0) != 1) {
-            func_001ae678();
+            to_306698_arg10();
             continue;
         }
         func_001ae620();
@@ -313,7 +313,7 @@ s32 func_002f79c8(s32) asm("func_002f79c8");
 s32 sceCdRead(u32, u32, u32, u8*) asm("sceCdRead");
 void func_001ae620(void) asm("func_001ae620");
 void func_001ae650(void) asm("func_001ae650");
-void func_001ae678(void) asm("func_001ae678");
+void to_306698_arg10(void) asm("to_306698_arg10");
 s32 func_002f7dc8(void) asm("func_002f7dc8");
 u32 func_001ae0a0(u32 a0, u32 a1, u32 a2, u16 a3) asm("func_001ae0a0");
 u32 func_001ae0a0(u32 a0, u32 a1, u32 a2, u16 a3)
@@ -323,7 +323,7 @@ u32 func_001ae0a0(u32 a0, u32 a1, u32 a2, u16 a3)
     u8* tbl = func_001ae010(a0) ? D_00350ca8 : D_00350ca0;
     for (;;) {
         if (func_002f79c8(1) != 2 || sceCdRead(h->sector + a2, a3, a1, tbl) != 1) {
-            func_001ae678();
+            to_306698_arg10();
         } else {
             func_001ae620();
             if ((D_00350c88 = func_002f7dc8()) == 0) return a3 << 11;
@@ -492,7 +492,7 @@ namespace n001ae4c0 {
 void func_001ae4c0(u32, u32, void*) asm("func_001ae4c0");
 s32 func_002f79c8(s32) asm("func_002f79c8");
 s32 sceCdRead(u32, u32, void*, void*) asm("sceCdRead");
-void func_001ae678(void) asm("func_001ae678");
+void to_306698_arg10(void) asm("to_306698_arg10");
 void func_001ae620(void) asm("func_001ae620");
 s32 func_002f7dc8(void) asm("func_002f7dc8");
 void func_001ae650(void) asm("func_001ae650");
@@ -502,7 +502,7 @@ void func_001ae4c0(u32 a, u32 b, void* c) asm("func_001ae4c0");
 void func_001ae4c0(u32 a, u32 b, void* c) {
     for (;;) {
         if (func_002f79c8(1) != 2 || sceCdRead(a, b, c, D_00350ca0) != 1) {
-            func_001ae678();
+            to_306698_arg10();
             continue;
         }
         func_001ae620();
@@ -536,23 +536,23 @@ void func_001ae590(u32 a0, u32 a1) {
 
 // ---- 001ae620 from src/anon/batch_w21.cpp
 namespace n001ae620 {
-s32 func_002f71b0(s32) asm("func_002f71b0");
-void func_001ae678(void) asm("func_001ae678");
+s32 sif_wait(s32) asm("sif_wait");
+void to_306698_arg10(void) asm("to_306698_arg10");
 void func_001ae620(void) asm("func_001ae620");
 void func_001ae620(void) {
-    while (func_002f71b0(1)) func_001ae678();
+    while (sif_wait(1)) to_306698_arg10();
 }
 }  // namespace n001ae620
 
 // ---- 001ae650 from src/anon/batch_w7.cpp
 namespace n001ae650 {
 void func_002f7e60(void) asm("func_002f7e60");
-void func_002f71b0(u32) asm("func_002f71b0");
+void sif_wait(u32) asm("sif_wait");
 void func_002f79c8(u32) asm("func_002f79c8");
 void func_001ae650(void) asm("func_001ae650");
 void func_001ae650(void) {
     func_002f7e60();
-    func_002f71b0(0);
+    sif_wait(0);
     func_002f79c8(0);
 }
 }  // namespace n001ae650
@@ -560,8 +560,8 @@ void func_001ae650(void) {
 // ---- 001ae678 from src/anon/tiny.cpp
 namespace n001ae678 {
 void func_00306698(s32) asm("_Z13func_00306698i");
-void func_001ae678(BD_VALUE* bd) asm("_Z13func_001ae678P8BD_VALUE");
-void func_001ae678(BD_VALUE* bd) { func_00306698(10); }
+void to_306698_arg10(BD_VALUE* bd) asm("_Z15to_306698_arg10P8BD_VALUE");
+void to_306698_arg10(BD_VALUE* bd) { func_00306698(10); }
 }  // namespace n001ae678
 
 // ---- 001ae690 from src/anon/tiny.cpp
@@ -623,7 +623,7 @@ inline void* operator new(unsigned int, void* p) { return p; }
 typedef U1ada38CdFile S1ae;
 s32 func_002f79c8(s32) asm("func_002f79c8");
 s32 sceCdRead(u32, u32, u8*, void*) asm("sceCdRead");
-void func_001ae678(void) asm("func_001ae678");
+void to_306698_arg10(void) asm("to_306698_arg10");
 void func_001ae620(void) asm("func_001ae620");
 s32 func_002f7dc8(void) asm("func_002f7dc8");
 void func_001ae650(void) asm("func_001ae650");
@@ -635,7 +635,7 @@ u32 func_001ae7d0(S1ae* s, u8* buf, u32 size) {
     u32* sec = &s->entry->sector;
     for (;;) {
         if (func_002f79c8(1) != 2 || sceCdRead(*sec, n, buf, &D_00350ca8) != 1) {
-            func_001ae678();
+            to_306698_arg10();
             continue;
         }
         func_001ae620();
@@ -656,7 +656,7 @@ extern Rd D_00350cb0 asm("D_00350cb0");
 extern u8 D_00350ca8[] asm("D_00350ca8");
 s32 func_002f79c8(s32) asm("func_002f79c8");
 s32 sceCdRead(u32, u32, u32, u8*) asm("sceCdRead");
-void func_001ae678(void) asm("func_001ae678");
+void to_306698_arg10(void) asm("to_306698_arg10");
 void func_001ae8d8(U1ada38CdFile* p, u32 buf, u32 size, u32 a, u32 e) asm("func_001ae8d8");
 void func_001ae8d8(U1ada38CdFile* p, u32 buf, u32 size, u32 a, u32 e)
 {
@@ -669,7 +669,7 @@ void func_001ae8d8(U1ada38CdFile* p, u32 buf, u32 size, u32 a, u32 e)
     u32 n = (size + 2047) >> 11;
     for (;;) {
         if (func_002f79c8(1) == 2 && sceCdRead(*f, n, buf, D_00350ca8) == 1) break;
-        func_001ae678();
+        to_306698_arg10();
     }
 }
 }  // namespace n001ae8d8
@@ -824,8 +824,8 @@ void func_001aebf0(u8* a) {
 // ---- 001aec40 from src/anon/tiny.cpp
 namespace n001aec40 {
 extern u32 D_01c9408c asm("D_01c9408c");
-u32 func_001aec40(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001aec40jjjj");
-u32 func_001aec40(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 get_global_1c9408c(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18get_global_1c9408cjjjj");
+u32 get_global_1c9408c(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -1015,7 +1015,7 @@ extern u32 D_0034e948 asm("D_0034e948");
 void func_001af638(void) asm("func_001af638");
 void func_001af6f0(void) asm("func_001af6f0");
 void func_001bb468(YsGameOver*) asm("func_001bb468");
-u32 func_001c10f8(s32) asm("func_001c10f8");
+u32 request_pool_block64(s32) asm("request_pool_block64");
 s32 YS__PLAYER__is_changing(U1ada38Obj*) asm("YS__PLAYER__is_changing");
 u32 func_001d1438(s32) asm("func_001d1438");
 u32 func_0016a020(U1ada38Obj*) asm("func_0016a020");
@@ -1026,9 +1026,9 @@ void YS__GAMEOVER__setup(YsGameOver* o)
     if (o->field_0c == 0) func_001bb468(o);
     else o->s1.g = (void*)func_001af638;
     if (o->mode == 3) {
-        o->field_10 = func_001c10f8(33);
+        o->field_10 = request_pool_block64(33);
     } else {
-        o->field_10 = func_001c10f8(1);
+        o->field_10 = request_pool_block64(1);
         o->s2.g = (void*)func_001af6f0;
     }
     U1ada38Obj* p = (U1ada38Obj*)D_0034e948;
@@ -1197,7 +1197,7 @@ void YS__MICKEY__ReadRequest(void) asm("YS__MICKEY__ReadRequest");
 void func_001af8d8(W2024d_St*) asm("func_001af8d8");
 void func_00170888(s32) asm("func_00170888");
 s32 YS__SACRIFICE__IsExec(void) asm("YS__SACRIFICE__IsExec");
-s32 func_001c10f8(s32) asm("func_001c10f8");
+s32 request_pool_block64(s32) asm("request_pool_block64");
 void Tz__CampMenu__StartSelector(s32, void*) asm("Tz__CampMenu__StartSelector");
 void func_001af778(W2024d_St*) asm("func_001af778");
 void dk__BGM__Continue(void) asm("dk__BGM__Continue");
@@ -1246,7 +1246,7 @@ s32 YS__GAMEOVER__exec(W2024d_St* self) {
     case 5:
         if (self->flag) {
             if (YS__SACRIFICE__IsExec() != 0) break;
-            Tz__CampMenu__StartSelector(func_001c10f8(10), self->f14);
+            Tz__CampMenu__StartSelector(request_pool_block64(10), self->f14);
         } else {
             if (YS__CACHE_BUFF__IsFlushing() != 0) break;
             func_001af778(self);
@@ -1424,7 +1424,7 @@ u32 YS__GAMEOVER__IsExec(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001af9f8 from src/anon/tiny_auto80_queue.cpp
 namespace n001af9f8 {
-void func_00102670(...) asm("func_00102670");
+void to_1025f8(...) asm("to_1025f8");
 void YS__GAMEOVER__Abort() asm("_Z19YS__GAMEOVER__Abortv");
 extern u32 D_00350df0 asm("D_00350df0");
 extern u32 D_0032b96c asm("D_0032b96c");
@@ -1434,7 +1434,7 @@ void YS__GAMEOVER__Abort() {
         return;
     }
     u32 a1 = (u32)p->field_4c;
-    func_00102670(D_0032b96c, a1);
+    to_1025f8(D_0032b96c, a1);
 }
 }  // namespace n001af9f8
 

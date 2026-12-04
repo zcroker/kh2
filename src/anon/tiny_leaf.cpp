@@ -4,13 +4,13 @@
 
 u32 kn__Friend__isContinueAction(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010f8c0: definition moved into src/anon/unit_0010f338.cpp
 
-u32 func_0010f8e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010f8e0: definition moved into src/anon/unit_0010f338.cpp
+u32 get_bit3_of_field2940(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010f8e0: definition moved into src/anon/unit_0010f338.cpp
 
 void kn__Friend__forceWarp(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00111040: definition moved into src/anon/unit_00110b00.cpp
 
 void func_00117aa8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00117aa8: definition moved into src/anon/unit_001178b8.cpp
 
-void func_00117b20(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00117b20: definition moved into src/anon/unit_001178b8.cpp
+void entry64_set_bit10(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00117b20: definition moved into src/anon/unit_001178b8.cpp
 
 void func_001336d8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001336d8: definition moved into src/anon/unit_00131418.cpp
 
@@ -18,7 +18,7 @@ void func_001336e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001336e8: definition m
 
 void func_00133b78(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133b78: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_0013bc40(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013bc40: definition moved into src/anon/unit_0013a8b8.cpp
+u32 is_zero_arg(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013bc40: definition moved into src/anon/unit_0013a8b8.cpp
 
 u32 func_0013c688(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013c688: definition moved into src/anon/unit_0013a8b8.cpp
 
@@ -30,7 +30,7 @@ void func_0013dc58(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dc58: definition m
 
 u32 func_0013dd18(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dd18: definition moved into src/anon/unit_0013a8b8.cpp
 
-void func_00146100(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00146100: definition moved into src/anon/unit_00145600.cpp
+void array_push_short(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00146100: definition moved into src/anon/unit_00145600.cpp
 
 // 001492e8: moved to src/harata/libdk/mapfile.cpp
 
@@ -44,7 +44,7 @@ extern "C" void func_0016c018(u32, u32, u32, u32) asm("_ZN2YS3OBJ12set_unit_argE
 
 u32 YS__OBJENTRY__is_exist_mset(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016f460: definition moved into src/anon/unit_0016e8f8.cpp
 
-u32 func_0016f7a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016f7a0: definition moved into src/anon/unit_0016e8f8.cpp
+u32 get_bit28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016f7a0: definition moved into src/anon/unit_0016e8f8.cpp
 
 void func_00188948(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00188948: definition moved into src/anon/unit_00188848.cpp
 
@@ -60,7 +60,7 @@ u32 func_001aae90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001aae90: definition mo
 
 u32 func_001d3f80(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d3f80: definition moved into src/anon/unit_001d3c08.cpp
 
-u32 func_001d4808(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d4808: definition moved into src/anon/unit_001d3c08.cpp
+u32 is_halfword42_zero(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d4808: definition moved into src/anon/unit_001d3c08.cpp
 
 u32 func_001d5460(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d5460: definition moved into src/anon/unit_001d4f40.cpp
 
@@ -70,15 +70,15 @@ u32 func_001d96e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d96e8: definition mo
 
 void YS__CROWDOBJ__inc_child(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dba88: definition moved into src/anon/unit_001d9d00.cpp
 
-u32 func_001dca20(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dca20: definition moved into src/anon/unit_001dbfd8.cpp
+u32 get_bit20_of_field8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dca20: definition moved into src/anon/unit_001dbfd8.cpp
 
 void ryj__EFFECT__set_reference_pos(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dca30: definition moved into src/anon/unit_001dbfd8.cpp
 
 void ryj__EFFECT__set_reference_matrix(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dca50: definition moved into src/anon/unit_001dbfd8.cpp
 
-u32 func_001e0cc8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e0cc8: definition moved into src/anon/unit_001e0cb8.cpp
+u32 entry64_by_field32(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e0cc8: definition moved into src/anon/unit_001e0cb8.cpp
 
-u32 func_001e0ce8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e0ce8: definition moved into src/anon/unit_001e0cb8.cpp
+u32 entry64_by_field32_b(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e0ce8: definition moved into src/anon/unit_001e0cb8.cpp
 
 u32 func_001e2760(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e2760: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -102,9 +102,9 @@ void func_0023ebe0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023ebe0: definition m
 
 void Tz__MenuObj__SetCopyDrawBuff(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023ec38: definition moved into src/anon/unit_0023e5d0.cpp
 
-u32 func_002827e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002827e0: definition moved into src/anon/unit_00282620.cpp
+u32 get_indexed_word(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002827e0: definition moved into src/anon/unit_00282620.cpp
 
-u32 func_0028cf10(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028cf10: moved to src/anon/unit_0028c878.cpp
+u32 get_table_entry(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028cf10: moved to src/anon/unit_0028c878.cpp
 
 u32 func_00290948(u32 a0, u32 a1, u32 a2, u32 a3);  // 00290948: moved to src/anon/unit_0028f1e0.cpp
 
@@ -122,8 +122,8 @@ u32 Ti__MGHachimitsu__is_player_operation(u32 a0, u32 a1, u32 a2, u32 a3);  // 0
 
 void func_002eda10(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002eda10: definition moved into src/anon/unit_002ecdb0.cpp
 
-u32 func_002f1ac8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002f1ac8: definition moved into src/anon/unit_002f1a68.cpp
+u32 entry_ptr(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002f1ac8: definition moved into src/anon/unit_002f1a68.cpp
 
-void func_00319d58(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00319d58: definition moved into src/anon/unit_003197d0.cpp
+void store_zero_byte(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00319d58: definition moved into src/anon/unit_003197d0.cpp
 
-void func_00320730(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00320730: definition moved into src/anon/unit_00320528.cpp
+void zero_halfword(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00320730: definition moved into src/anon/unit_00320528.cpp

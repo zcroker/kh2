@@ -96,8 +96,8 @@ void ObjCamera::initLockRadius() {
 
 // ---- 0013fda0 from src/anon/tiny_auto80_queue.cpp
 namespace n0013fda0 {
-u32 func_0013fda0(u32 a0) asm("_Z13func_0013fda0j");
-u32 func_0013fda0(u32 a0) {                  
+u32 obj_clamp_min(u32 a0) asm("_Z13obj_clamp_minj");
+u32 obj_clamp_min(u32 a0) {                  
     ObjCamData* c = (ObjCamData*)a0;
     f32 f0 = c->radius;
     f32 f1 = c->min_radius;
@@ -112,8 +112,8 @@ u32 func_0013fda0(u32 a0) {
 
 // ---- 0013fdc8 from src/anon/tiny_auto80_queue.cpp
 namespace n0013fdc8 {
-u32 func_0013fdc8(u32 a0) asm("_Z13func_0013fdc8j");
-u32 func_0013fdc8(u32 a0) {                  
+u32 obj_clamp_max(u32 a0) asm("_Z13obj_clamp_maxj");
+u32 obj_clamp_max(u32 a0) {                  
     ObjCamData* c = (ObjCamData*)a0;
     f32 f0 = c->radius;
     f32 f1 = c->max_radius;
@@ -130,17 +130,17 @@ u32 func_0013fdc8(u32 a0) {
 namespace n0013fdf0 {
 s32 func_00158450(void*) asm("func_00158450");
 s32 func_001584a0(void*) asm("func_001584a0");
-void func_0013fda0(void*) asm("func_0013fda0");
-void func_0013fdc8(void*) asm("func_0013fdc8");
+void obj_clamp_min(void*) asm("obj_clamp_min");
+void obj_clamp_max(void*) asm("obj_clamp_max");
 void dk__ObjCamera__objectiveUpDown(ObjCamData* o, ObjCamInput* p, f32 s) asm("dk__ObjCamera__objectiveUpDown");
 void dk__ObjCamera__objectiveUpDown(ObjCamData* o, ObjCamInput* p, f32 s)
 {
     if (func_00158450(p)) {
         o->radius -= p->field_2c * 8.0f * s;
-        func_0013fda0(o);
+        obj_clamp_min(o);
     } else if (func_001584a0(p)) {
         o->radius += p->field_2c * 8.0f * s;
-        func_0013fdc8(o);
+        obj_clamp_max(o);
     }
 }
 }  // namespace n0013fdf0
@@ -240,18 +240,18 @@ s32 dk__ObjCamera__objective_control(Ob13* o, In13* in, f32 dt) {
 // ---- 001400b0 from src/anon/batch_wcx.cpp
 namespace n001400b0 {
 f32 fabsf(f32) asm("fabsf");
-void func_0013fda0(ObjCamData*) asm("func_0013fda0");
-void func_0013fdc8(ObjCamData*) asm("func_0013fdc8");
+void obj_clamp_min(ObjCamData*) asm("obj_clamp_min");
+void obj_clamp_max(ObjCamData*) asm("obj_clamp_max");
 void func_001400b0(ObjCamData* p, f32 x) asm("func_001400b0");
 void func_001400b0(ObjCamData* p, f32 x)
 {
     if (fabsf(p->radius - p->defaultLockRadius) >= 1.0f) {
         if (p->defaultLockRadius < p->radius) {
             p->radius = p->radius - x;
-            func_0013fda0(p);
+            obj_clamp_min(p);
         } else {
             p->radius = p->radius + x;
-            func_0013fdc8(p);
+            obj_clamp_max(p);
         }
     }
 }
@@ -260,18 +260,18 @@ void func_001400b0(ObjCamData* p, f32 x)
 // ---- 00140150 from src/anon/batch_wcx.cpp
 namespace n00140150 {
 f32 fabsf(f32) asm("fabsf");
-void func_0013fda0(ObjCamData*) asm("func_0013fda0");
-void func_0013fdc8(ObjCamData*) asm("func_0013fdc8");
+void obj_clamp_min(ObjCamData*) asm("obj_clamp_min");
+void obj_clamp_max(ObjCamData*) asm("obj_clamp_max");
 void func_00140150(ObjCamData* p, f32 x) asm("func_00140150");
 void func_00140150(ObjCamData* p, f32 x)
 {
     if (fabsf(p->radius - p->defaultRadius) >= 1.0f) {
         if (p->defaultRadius < p->radius) {
             p->radius = p->radius - x * 0.5f;
-            func_0013fda0(p);
+            obj_clamp_min(p);
         } else {
             p->radius = p->radius + x * 0.5f;
-            func_0013fdc8(p);
+            obj_clamp_max(p);
         }
     }
 }

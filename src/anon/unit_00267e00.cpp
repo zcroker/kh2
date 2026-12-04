@@ -83,7 +83,7 @@ void func_0028fb28(s32, s32) asm("func_0028fb28");
 void Tz__ItemPicDraw__ChkLoadEntry(void) asm("Tz__ItemPicDraw__ChkLoadEntry");
 void func_00281e20(void) asm("func_00281e20");
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 /*TARGET 00267e00*/
 void Tz__CmEquip__SetupEquip(void) asm("Tz__CmEquip__SetupEquip");
 void Tz__CmEquip__SetupEquip(void)
@@ -239,7 +239,7 @@ void Tz__CmEquip__SetupEquip(void)
         Tz__ItemPicDraw__ChkLoadEntry();
         func_00281e20();
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n00267e00
 

@@ -88,7 +88,7 @@ u32 dk__Octree__getSkeltonType(u32 a);  // 0x001435a0: definition moved into src
 // ---- 00159b40
 void dk__ObjCamera__cancelSubjective(f32);
 u8* func_00140df0(void);
-void func_00162058(f32);  // to_161f48_arg1
+void to_161f48_arg1(f32);  // to_161f48_arg1
 struct S20 { u32 w[5]; };
 extern S20 D_0034aa18;
 extern u8 D_0034aa11;
@@ -122,7 +122,7 @@ f32 __pack_f(Fpn* s);  // 0x00314930: definition moved into src/libgcc/_pack_sf.
 struct S18b { u8 pad[12]; u32 f12; u8 pad2[16]; S18b() { f12 = 0; } };
 u32 YS__OBJ__search_collision(u32, u32, s32);
 void YS__COLLISION__set(S18b*, u32, u32);
-s32 func_0018a550(S18b*, S18b*);  // state_dispatch_0_1_3
+s32 state_dispatch_0_1_3(S18b*, S18b*);  // state_dispatch_0_1_3
 extern u32 D_0034e948;
 s32 func_0018bd50(u32 a, u32 b);  // 0x0018bd50: definition moved into src/yasui/libys/npc.cpp
 

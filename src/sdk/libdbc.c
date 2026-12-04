@@ -47,7 +47,7 @@ extern int D_01e2fe40;
 extern char D_01e2d980[];
 extern int D_01e2da80[];
 
-int func_002f4a20(void)
+int sif_cmd_desc(void)
 {
     sceSifCallRpc(D_01e2d980, 0x80001363, 0, D_01e2da80, 144, D_01e2da80, 144, 0, 0);
     return D_01e2da80[0];
@@ -81,7 +81,7 @@ int sceDbcInit(void)
         while (i--)
             ;
     }
-    v = func_002f4a20();
+    v = sif_cmd_desc();
     if ((v >> 4) != 0x31) {
         scePrintf("libdbc: Module version mismatch ");
         scePrintf("[libdbc.a = %d.%02x, dbcman.irx = %d.%02x]\n", 3, 0x10, v >> 8, v & 0xff);

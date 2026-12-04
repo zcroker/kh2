@@ -25,7 +25,7 @@ struct G { u8 pad[300]; f32 f; };
 extern G* D_00352130;
 extern "C" {
 u16* func_001c0c80(u16);
-u16* func_001c0cc8(void);
+u16* get_global_35c63c(void);
 void wtarget_00194468(Obj* p, u32, u32, u32) asm("_Z16wtarget_00194468jjjj");
 void wtarget_00194468(Obj* p, u32, u32, u32);  // 0x00194468: definition moved into src/anon/unit_00193be8.cpp
 void YS__SHEET__set(Dst* d, Src* s);  // 0x001a0ee0: definition moved into src/anon/unit_0019fb70.cpp

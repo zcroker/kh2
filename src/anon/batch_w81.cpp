@@ -101,7 +101,7 @@ void u_call0_0013d9e0(void);  // 0x0013d9e0: definition moved into src/anon/unit
 struct Node146 { s16 child[8]; Vq81 v; u8 pad20[8]; s16 start, end; u8 pad[4]; };
 struct Tree146 { u32 a; Node146* nodes; u8* items; };
 s32 dk__OctDrawFile__occlusionCulling(Tree146*, Vq81*);
-void func_00146100(Tree146*, u32, s16);
+void array_push_short(Tree146*, u32, s16);
 void func_001461f0(Tree146*, Node146*);
 void func_00146390(Tree146* t, s32 idx, u32 arg);  // 0x00146390: definition moved into src/anon/unit_00145600.cpp
 
@@ -263,7 +263,7 @@ s32 func_0027bf20(u32);
 s32 Tz__CmAbility__SelCheck(s32 id);  // 0x0027c3e0: definition moved into src/anon/unit_0027a6d8.cpp
 
 // --- 0028ab20: release every entry's id (-1) and clear the current selection
-u8* func_0028ac98(u8*, s32);  // lookup_by_index_align
+u8* lookup_by_index_align(u8*, s32);  // lookup_by_index_align
 union Cnt81 { u16 v; u8 c; };
 void SelectLeave81(u8* o) asm("_ZN2Tz6Select5LeaveEz");
 void SelectLeave81(u8* o);  // 0x0028ab20: definition moved into src/anon/unit_00288b00.cpp
@@ -283,7 +283,7 @@ extern u8* D_00347f80;
 extern u8 D_00347e60[];
 void func_00239700(u8*);
 void Tz__MultiSeq__MultiSeq(u8*);  // obj_ctor_36f440
-void func_00258d40(u32, u32);
+void set_short_pair(u32, u32);
 void func_0028fb88(u8** o, u32 a, u32 b, u16* c);  // 0028fb88: moved to src/anon/unit_0028f1e0.cpp
 
 // --- 002adcb0: 1 unless an entry of type 22 (matching id, if id >= 0) has its flag bit clear

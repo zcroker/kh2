@@ -123,8 +123,8 @@ u8 LoopDemo_isLoopDemo(void) {
 
 void func_0014a238(void) asm("func_0014a238");
 void func_0014a238(void) { D_00349269 = 1; }
-void func_0014a248(void) asm("func_0014a248");
-void func_0014a248(void) { D_00349269 = 0; }
+void zero_global_byte_b(void) asm("zero_global_byte_b");
+void zero_global_byte_b(void) { D_00349269 = 0; }
 u8 func_0014a258(void) asm("func_0014a258");
 u8 func_0014a258(void) { return D_00349269; }
 
@@ -157,7 +157,7 @@ void func_0014a2f0(void) {
     func_0014d060();
 }
 
-s32 func_0014ca10(void) asm("func_0014ca10");
+s32 get_global_359e0c(void) asm("get_global_359e0c");
 void Tz__MenuSound__SetPause(s32) asm("Tz__MenuSound__SetPause");
 void func_0014c9d8(s32) asm("func_0014c9d8");
 void func_0014c9f0(s32) asm("func_0014c9f0");
@@ -176,7 +176,7 @@ void func_0014a310(void) {
         if (func_0014a268()) reset = 1;
         if (func_0014a290()) reset = 0;
         if (!paused && reset == 1) {
-            r = func_0014ca10();
+            r = get_global_359e0c();
             Tz__MenuSound__SetPause(1);
             if (!r) {
                 func_0014c9d8(1);
@@ -218,7 +218,7 @@ void func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
 void func_0014a470(void) asm("func_0014a470");
 void func_0014a470(void) {
     D_0034926a = 0;
-    func_0014a248();
+    zero_global_byte_b();
     func_00102788(D_0032b91c, 0, 0x1c908, func_0014a310);
 }
 

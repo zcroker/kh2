@@ -50,7 +50,7 @@ s32 func_001708f8(s32, s32);
 void func_0023fa08(LayFile2c90c8*, s32);
 s32 func_0023f948(LayFile2c90c8*, s32);
 s32 func_0023f908(LayFile2c90c8*, s32);
-s32 func_002c9e90(M2c90c8*, s32);
+s32 halfword_375540(M2c90c8*, s32);
 void Tz__Layout__create(void*, s32, s32, s32, s32, s32);
 void Tz__Layout__SetImageCache(void*);
 void Tz__Layout__setNextNum(void*, s32);

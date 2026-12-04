@@ -82,7 +82,7 @@ f32 sinf(f32) asm("sinf");
 Cfg* config(void*) asm("_ZN2Ti6MGJump6configEv");
 void YS__OBJ___OVR_exec(P*) asm("YS__OBJ___OVR_exec");
 void YS__OBJ__start_pax(P*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
-f32 func_002de968(f32) asm("func_002de968");
+f32 clamp_angle(f32) asm("clamp_angle");
 void btlobj_pre_exec(P*) asm("_ZN2YS6BTLOBJ13_OVR_pre_execEv");
 
 void func_002ddbf0(P* o) asm("func_002ddbf0");

@@ -80,9 +80,9 @@ u8 func_00113990(u32 param_1, u32 param_2, u32 param_3, u32* param_4, u8 param_5
 
 void func_00115128(u32 param_1, u32 param_2);  // 0x00115128: definition moved into src/anon/unit_00114a90.cpp
 
-void func_00116938(u32 param_1, f32* param_2, f32* param_3);  // 0x00116938: definition moved into src/anon/unit_00114a90.cpp
+void float_table_lookup_b(u32 param_1, f32* param_2, f32* param_3);  // 0x00116938: definition moved into src/anon/unit_00114a90.cpp
 
-void func_00116990(u32 param_1, f32* param_2, f32* param_3);  // 0x00116990: definition moved into src/anon/unit_00114a90.cpp
+void float_table_lookup_a(u32 param_1, f32* param_2, f32* param_3);  // 0x00116990: definition moved into src/anon/unit_00114a90.cpp
 
 u32 kn__ChickenLittle__execScriptAttack(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4);  // 0x0011a7f0: definition moved into src/anon/unit_0011a660.cpp
 
@@ -92,7 +92,7 @@ u32 fmatrix_rotate_xyz_wrapped(u32 a0, f32* a1);  // 0x0011b868: definition move
 
 f32 kn__FMatrix__cofactor(f32* a0, u32 a1, u32 a2);  // 0x0011bdc0: definition moved into src/anon/unit_0011b3f8.cpp
 
-void func_0011c2d0(u8* a0);  // 0x0011c2d0: definition moved into src/anon/unit_0011c128.cpp
+void obj_clear_16_onwards(u8* a0);  // 0x0011c2d0: definition moved into src/anon/unit_0011c128.cpp
 
 void func_0011c438(u8* a0);  // 0x0011c438: definition moved into src/anon/unit_0011c128.cpp
 
@@ -175,7 +175,7 @@ void func_0013b838(u32 a0);  // 0x0013b838: definition moved into src/anon/unit_
 
 void func_0013b8e8(u32 a0, s32 a1, s32 a2);  // 0x0013b8e8: definition moved into src/anon/unit_0013a8b8.cpp
 
-u32 func_0013b988(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);  // 0x0013b988: definition moved into src/anon/unit_0013a8b8.cpp
+u32 table_by_arg_flags(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);  // 0x0013b988: definition moved into src/anon/unit_0013a8b8.cpp
 
 u32 func_0013d390(u32 a0);  // 0x0013d390: definition moved into src/anon/unit_0013a8b8.cpp
 
@@ -895,7 +895,7 @@ void ryj__LAST_XEMNUS_LASER__ExecTaskFinalizer(u32 a0);  // 0x001e18d8: definiti
 
 void ryj__LAST_XEMNUS_LASER__ExecTask(u32 a0);  // 0x001e2938: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_001e5970(u32 a0);  // 0x001e5970: definition moved into src/anon/unit_001e0cb8.cpp
+void obj_clear_header(u32 a0);  // 0x001e5970: definition moved into src/anon/unit_001e0cb8.cpp
 
 void func_001e5990(u32 a0);  // 0x001e5990: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -1407,7 +1407,7 @@ void func_00283900(u32 a0);  // 0x00283900: definition moved into src/anon/unit_
 
 void Tz__CmTutorial__LeaveList(u32 a0);  // 0x00283960: definition moved into src/anon/unit_00282c68.cpp
 
-u32 func_002839f0(u32 a0);  // 0x002839f0: definition moved into src/anon/unit_00282c68.cpp
+u32 entry416_by_masked_index(u32 a0);  // 0x002839f0: definition moved into src/anon/unit_00282c68.cpp
 
 u32 func_00283a58(void);  // 0x00283a58: definition moved into src/anon/unit_00282c68.cpp
 
@@ -1581,7 +1581,7 @@ void func_0029e9d0(void) {
     }
 
     u32 v0 = func_00103eb0();
-    func_00102670(*(u32*)(v0 + 4), D_0035f5c0);  // to_1025f8
+    to_1025f8(*(u32*)(v0 + 4), D_0035f5c0);  // to_1025f8
     func_0015df98();
 
     D_0035f5c0 = 0;
@@ -1760,7 +1760,7 @@ void func_002e3fa0(f32* a0, f32* a1, f32 a2);  // 0x002e3fa0: definition moved i
 
 void func_002e4010(f32* a0, f32* a1, f32 a2);  // 0x002e4010: definition moved into src/anon/unit_002e3f58.cpp
 
-void func_002e73d8(u32 a0);  // 0x002e73d8: definition moved into src/anon/unit_002e5f70.cpp
+void timer_decrement(u32 a0);  // 0x002e73d8: definition moved into src/anon/unit_002e5f70.cpp
 
 // 002eb920: moved to src/anon/unit_002eaf38.cpp
 
@@ -1966,7 +1966,7 @@ void func_00325218(u32 self);  // 0x00325218: definition moved into src/anon/uni
 
 u32 func_00325298(u32 self);  // 0x00325298: definition moved into src/anon/unit_00324808.cpp
 
-void func_00325320(u32 a0, u32 a1);  // 0x00325320: definition moved into src/anon/unit_00324808.cpp
+void list_remove_by_ptr(u32 a0, u32 a1);  // 0x00325320: definition moved into src/anon/unit_00324808.cpp
 
 void func_00325700(u32 self);  // 0x00325700: definition moved into src/anon/unit_00324808.cpp
 

@@ -36,7 +36,7 @@ void pppSetUp(u32) asm("pppSetUp");
 s32 pppPartDraw(u32) asm("pppPartDraw");
 void pppDeleteMng(u32) asm("pppDeleteMng");
 void func_001e6af8(void) asm("func_001e6af8");
-void func_001b8218(void) asm("func_001b8218");
+void zero_global_byte_f(void) asm("zero_global_byte_f");
 struct W93NoTail { ~W93NoTail() {} };
 void ryj__EFFECT__DrawTask(void) asm("ryj__EFFECT__DrawTask");
 void ryj__EFFECT__DrawTask(void)
@@ -73,7 +73,7 @@ void ryj__EFFECT__DrawTask(void)
         }
     }
     func_001e6af8();
-    func_001b8218();                       
+    zero_global_byte_f();                       
 }
 }  // namespace n001dd920
 
@@ -82,7 +82,7 @@ namespace n001dda78 {
 typedef void (*VFn)(u8*);
 extern u8* D_00352ae0 asm("D_00352ae0");
 s32 func_001dc9d0(u8*) asm("func_001dc9d0");
-s32 func_001dc738(u8*) asm("func_001dc738");
+s32 state_gate_flags(u8*) asm("state_gate_flags");
 void ryj__EFFECT__DestroyTask(void) asm("ryj__EFFECT__DestroyTask");
 void ryj__EFFECT__DestroyTask(void)
 {
@@ -92,7 +92,7 @@ void ryj__EFFECT__DestroyTask(void)
         u8* nx = *(u8**)(n + 40);
         if (func_001dc9d0(n)) goto next;
         if ((u8)((*(s32*)(n + 8) >> 26) & 1)) goto next;
-        if (!func_001dc738(n)) {                     
+        if (!state_gate_flags(n)) {                     
             u32 f = *(u32*)(n + 8);
             if (f & 0x100000) {
                 if (n) (*(VFn*)(*(u8**)n + 4))(n);

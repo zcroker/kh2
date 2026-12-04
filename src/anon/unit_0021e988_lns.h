@@ -62,7 +62,7 @@ struct KeShpState {
 };
 U21E_CHECK(KeShpState, field_2, 0x2);
 
-/* Node list walked by func_00220088. */
+/* Node list walked by list_set_flag_clear. */
 struct FlagNode {
     u8 pad0[8];
     FlagNode* next;     /* 0x08 */

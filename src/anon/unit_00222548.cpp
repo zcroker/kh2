@@ -40,7 +40,7 @@ s32 KeVu0RndI(void) {  // vu_const_5f_d
 // 002225a8 (was src/anon/batch_w1797.cpp)
 namespace n002225a8 {
 struct Ray_002225a8 { f32 ox, oy, oz, pad0; f32 dx, dy, dz, pad1; f32 r; f32 t; };
-f32 func_00222978(f32) asm("func_00222978");
+f32 vu_sqrt_f12(f32) asm("vu_sqrt_f12");
 /*TARGET 002225a8*/
 s32 KeVu0ItrsBallLine(Ray_002225a8* s) asm("KeVu0ItrsBallLine");
 s32 KeVu0ItrsBallLine(Ray_002225a8* s) {
@@ -54,7 +54,7 @@ s32 KeVu0ItrsBallLine(Ray_002225a8* s) {
     b = a + a;
     if (!(disc < 0.0f)) {
         ret = 1;
-        s->t = (c - func_00222978(disc)) / b;
+        s->t = (c - vu_sqrt_f12(disc)) / b;
     }
     return ret;
 }
@@ -178,9 +178,9 @@ void func_00222770(f32* d, f32* a, f32* b) {
 namespace n00222790 {
 /*TARGET 00222790*/
 // Hand-written VU0 macro code: d = ftoi4/ftoi0 of (a + b) with an overflow-flag fix-up
-void func_00222790(void* d, const void* a, const void* b) asm("func_00222790");
+void vec2_add_round_pack(void* d, const void* a, const void* b) asm("vec2_add_round_pack");
 // Hand-written VU0 macro code: d = ftoi4/ftoi0 of (a + b) with an overflow-flag fix-up
-void func_00222790(void* d, const void* a, const void* b) {  // vec2_add_round_pack
+void vec2_add_round_pack(void* d, const void* a, const void* b) {  // vec2_add_round_pack
     asm volatile(
         ".set noreorder\n\t"
         "lqc2 $vf1, 0($5)\n\t"
@@ -221,11 +221,11 @@ namespace n00222800 {
 // --- 00222800
 // VU0: d.xy = ftoi4(s.xy), d.zw = ftoi0(s.zw); if s.xy falls outside
 // [0, 4096) (clip flags), d.w is replaced by 0x8000.
-void func_00222800(void* d, void* s) asm("func_00222800");
+void vec2_ftoi_round_pack(void* d, void* s) asm("vec2_ftoi_round_pack");
 // --- 00222800
 // VU0: d.xy = ftoi4(s.xy), d.zw = ftoi0(s.zw); if s.xy falls outside
 // [0, 4096) (clip flags), d.w is replaced by 0x8000.
-void func_00222800(void* d, void* s) {  // vec2_ftoi_round_pack
+void vec2_ftoi_round_pack(void* d, void* s) {  // vec2_ftoi_round_pack
     asm volatile(
         ".set noreorder\n\t"
         "lqc2 $vf1, 0(%1)\n\t"
@@ -262,9 +262,9 @@ void func_00222800(void* d, void* s) {  // vec2_ftoi_round_pack
 namespace n00222868 {
 /*TARGET 00222868*/
 // Normalize the 2D vector at s (xy) into d.
-void func_00222868(void* d, void* s) asm("func_00222868");
+void vec2_normalize(void* d, void* s) asm("vec2_normalize");
 // Normalize the 2D vector at s (xy) into d.
-void func_00222868(void* d, void* s) {  // vec2_normalize
+void vec2_normalize(void* d, void* s) {  // vec2_normalize
     asm volatile(
         ".set noreorder\n\t"
         "lqc2 $vf1, 0(%1)\n\t"
@@ -286,9 +286,9 @@ void func_00222868(void* d, void* s) {  // vec2_normalize
 namespace n00222898 {
 /*TARGET 00222898*/
 // Transform v by matrix m, project, store to out; returns screen clip flags (hand-written VU0 asm).
-u32 func_00222898(void* out, void* m, void* v) asm("func_00222898");
+u32 mat4_transform_vec(void* out, void* m, void* v) asm("mat4_transform_vec");
 // Transform v by matrix m, project, store to out; returns screen clip flags (hand-written VU0 asm).
-u32 func_00222898(void* out, void* m, void* v) {  // mat4_transform_vec
+u32 mat4_transform_vec(void* out, void* m, void* v) {  // mat4_transform_vec
     register u32 r asm("$2");
     asm volatile(
         ".set noreorder\n\t"
@@ -343,9 +343,9 @@ f32 func_00222940(s32 n, f32 x) { f32 r = 1.0f; if (n > 0) { do { r *= x; } whil
 namespace n00222978 {
 /*TARGET 00222978*/
 // VU0 square root.
-f32 func_00222978(f32 x) asm("func_00222978");
+f32 vu_sqrt_f12(f32 x) asm("vu_sqrt_f12");
 // VU0 square root.
-f32 func_00222978(f32 x) {  // vu_sqrt_f12
+f32 vu_sqrt_f12(f32 x) {  // vu_sqrt_f12
     f32 v[4] __attribute__((aligned(16)));
     f32 r;
     v[1] = x;
@@ -361,11 +361,11 @@ namespace n002229a0 {
 // 0x001e4f00: definition moved into src/anon/unit_001e0cb8.cpp
 
 // 3D vector length (VU0).
-f32 func_002229a0(void* v) asm("func_002229a0");
+f32 vec3_length(void* v) asm("vec3_length");
 // 0x001e4f00: definition moved into src/anon/unit_001e0cb8.cpp
 
 // 3D vector length (VU0).
-f32 func_002229a0(void* v) {  // vec3_length
+f32 vec3_length(void* v) {  // vec3_length
     f32 r[4] __attribute__((aligned(16)));
     asm volatile("lqc2 $vf10, 0(%1)\n\tvmul.xyz $vf10, $vf10, $vf10\n\tvmove.xyz $vf9, $vf10\n\t"
                  "vaddx.y $vf9, $vf9, $vf9x\n\tvaddy.z $vf9, $vf9, $vf9y\n\tvsqrt Q, $vf9z\n\tvwaitq\n\t"
@@ -393,14 +393,14 @@ f32 func_002229d8(void* v) {
 
 // 00222a00 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00222a00 {
-void func_002229a0(...) asm("func_002229a0");
+void vec3_length(...) asm("vec3_length");
 void sceVu0SubVector(...) asm("sceVu0SubVector");
 /*TARGET 00222a00*/
 void func_00222a00(u32 a0, u32 a1) asm("_Z13func_00222a00jj");
 void func_00222a00(u32 a0, u32 a1) {
     V4_222a00 tmp;
     sceVu0SubVector((u32)&tmp, a0, a1);  // vec4_sub
-    (void)func_002229a0((u32)&tmp);  // vec3_length
+    (void)vec3_length((u32)&tmp);  // vec3_length
 }
 }  // namespace n00222a00
 

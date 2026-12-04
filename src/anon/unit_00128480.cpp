@@ -270,8 +270,8 @@ static inline f32 Normalize(QWord* v)
     return r;
 }
 /*TARGET 00128d40*/
-void func_00128d40(const QWord* fwd, const QWord* up, QWord* out) asm("func_00128d40");
-void func_00128d40(const QWord* fwd, const QWord* up, QWord* out) {  // vec4_copy_normalize
+void vec4_copy_normalize(const QWord* fwd, const QWord* up, QWord* out) asm("vec4_copy_normalize");
+void vec4_copy_normalize(const QWord* fwd, const QWord* up, QWord* out) {  // vec4_copy_normalize
     asm volatile(".set noreorder\n\t.set reorder"); // keeps gas from moving the prologue into the first branch delay slot
     out[0] = *fwd;
     Normalize(&out[0]);
@@ -469,14 +469,14 @@ extern f32 D_00347b70 asm("D_00347b70");
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
 f32 func_002f8a18(f32) asm("func_002f8a18");
-f32 func_002f8ab8(f32) asm("func_002f8ab8");
+f32 to_2f9268(f32) asm("to_2f9268");
 f32 acos_2f8aa0(f32) asm("_ZN3Axa15InnerProductXYZERKNS_8FVECTOR4ES2_");
 f32 atanf(f32) asm("atanf");
 f32 func_002f8b18(f32) asm("func_002f8b18");
-f32 func_002f8ae8(f32) asm("func_002f8ae8");
+f32 to_2f97c8(f32) asm("to_2f97c8");
 f32 fabsf(f32) asm("fabsf");
 f32 f_powf(f32, f32) asm("f_powf");
-f32 func_002f8b00(f32, f32) asm("func_002f8b00");
+f32 to_2f9a38(f32, f32) asm("to_2f9a38");
 void fmatrix_to_euler_nearest(MotMtx*, MotVec*) asm("fmatrix_to_euler_nearest");
 void kn__MotionPrototype0__getTimeIndex(MotCtx*, f32, s32*, s32*) asm("kn__MotionPrototype0__getTimeIndex");
 f32 kn__MotionPrototype0__calcFcurveValue(MotCtx*, MotKey*, s32, s32, f32) asm("kn__MotionPrototype0__calcFcurveValue");
@@ -493,11 +493,11 @@ f32 kn__MotionPrototype0__evalExpression(MotCtx* ctx, MotPose* pose, u16 idx) {
         case 0: return sinf(kn__MotionPrototype0__evalExpression(ctx, pose, n->a) * 0.017453292f);
         case 1: return cosf(kn__MotionPrototype0__evalExpression(ctx, pose, n->a) * 0.017453292f);
         case 2: return func_002f8a18(kn__MotionPrototype0__evalExpression(ctx, pose, n->a) * 0.017453292f);
-        case 3: return func_002f8ab8(kn__MotionPrototype0__evalExpression(ctx, pose, n->a)) * 57.295776f;
+        case 3: return to_2f9268(kn__MotionPrototype0__evalExpression(ctx, pose, n->a)) * 57.295776f;
         case 4: return acos_2f8aa0(kn__MotionPrototype0__evalExpression(ctx, pose, n->a)) * 57.295776f;
         case 5: return atanf(kn__MotionPrototype0__evalExpression(ctx, pose, n->a)) * 57.295776f;
         case 6: return func_002f8b18(kn__MotionPrototype0__evalExpression(ctx, pose, n->a));
-        case 7: return func_002f8ae8(kn__MotionPrototype0__evalExpression(ctx, pose, n->a));
+        case 7: return to_2f97c8(kn__MotionPrototype0__evalExpression(ctx, pose, n->a));
         case 8: return fabsf(kn__MotionPrototype0__evalExpression(ctx, pose, n->a));
         case 9: {
             f32 a = kn__MotionPrototype0__evalExpression(ctx, pose, n->a);
@@ -546,7 +546,7 @@ f32 kn__MotionPrototype0__evalExpression(MotCtx* ctx, MotPose* pose, u16 idx) {
             return (motWorld(ctx, pose, n->a)->r[3] - motWorld(ctx, pose, n->b)->r[3]).length();
         case 17: {
             f32 a = kn__MotionPrototype0__evalExpression(ctx, pose, n->a);
-            return func_002f8b00(a, kn__MotionPrototype0__evalExpression(ctx, pose, n->b));
+            return to_2f9a38(a, kn__MotionPrototype0__evalExpression(ctx, pose, n->b));
         }
         case 18: {
             f32 a = kn__MotionPrototype0__evalExpression(ctx, pose, n->a);
@@ -942,7 +942,7 @@ void FMatrix_rotateXYZ(MotMtx*, MotVec*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVe
 void fmatrix_to_euler_nearest(MotMtx*, MotVec*) asm("fmatrix_to_euler_nearest");
 void gm__GRID__draw(MotVec*, MotVec*, s32, f32, f32, MotMtx*, MotMtx*, f32, f32, MotVec*) asm("gm__GRID__draw");
 void func_00128040(MotCtx*, void*, MotVec*, MotVec*) asm("func_00128040");
-void func_00128d40(MotVec*, MotVec*, MotMtx*) asm("func_00128d40");
+void vec4_copy_normalize(MotVec*, MotVec*, MotMtx*) asm("vec4_copy_normalize");
 void kn__MotionPrototype0__getCnsPos(MotCtx*, MotPose*, u32, u32, MotVec*, MotMtx*, MotVec*) asm("kn__MotionPrototype0__getCnsPos");
 void kn__MotionPrototype0__getCnsPos_2(MotCtx*, MotPose*, MotConstraint*, MotVec*, MotMtx*, MotVec*) asm("kn__MotionPrototype0__getCnsPos_2");
 f32 kn__MotionPrototype0__evalExpression(MotCtx*, MotPose*, u16) asm("kn__MotionPrototype0__evalExpression");
@@ -1290,7 +1290,7 @@ void func_00129c38(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                         v130.x = 0.0f;
                         v130.z = 0.0f;
                         v130.y = 1.0f;
-                        func_00128d40(&v120, &v130, motLocal(ctx, pose, idx));
+                        vec4_copy_normalize(&v120, &v130, motLocal(ctx, pose, idx));
                         fmatrix_set_identity(&rx);
                         FMatrix_rotateX(&rx, motRot(ctx, pose, idx)->x);
                         *motLocal(ctx, pose, idx) = *motLocal(ctx, pose, idx) * rx;
@@ -1611,7 +1611,7 @@ void FMatrix_rotateXYZ(MotMtx*, MotVec*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVe
 void fmatrix_to_euler_nearest(MotMtx*, MotVec*) asm("fmatrix_to_euler_nearest");
 void gm__GRID__draw(MotVec*, MotVec*, s32, f32, f32, MotMtx*, MotMtx*, f32, f32, MotVec*) asm("gm__GRID__draw");
 void func_00128040(MotCtx*, void*, MotVec*, MotVec*) asm("func_00128040");
-void func_00128d40(MotVec*, MotVec*, MotMtx*) asm("func_00128d40");
+void vec4_copy_normalize(MotVec*, MotVec*, MotMtx*) asm("vec4_copy_normalize");
 void kn__MotionPrototype0__getCnsPos(MotCtx*, MotPose*, u32, u32, MotVec*, MotMtx*, MotVec*) asm("kn__MotionPrototype0__getCnsPos");
 void kn__MotionPrototype0__getCnsPos_2(MotCtx*, MotPose*, MotConstraint*, MotVec*, MotMtx*, MotVec*) asm("kn__MotionPrototype0__getCnsPos_2");
 f32 kn__MotionPrototype0__evalExpression(MotCtx*, MotPose*, u16) asm("kn__MotionPrototype0__evalExpression");
@@ -1920,7 +1920,7 @@ void func_0012d728(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                         v130.x = 0.0f;
                         v130.z = 0.0f;
                         v130.y = 1.0f;
-                        func_00128d40(&v120, &v130, motLocal(ctx, pose, idx));
+                        vec4_copy_normalize(&v120, &v130, motLocal(ctx, pose, idx));
                         fmatrix_set_identity(&rx);
                         FMatrix_rotateX(&rx, motRot(ctx, pose, idx)->x);
                         *motLocal(ctx, pose, idx) = *motLocal(ctx, pose, idx) * rx;

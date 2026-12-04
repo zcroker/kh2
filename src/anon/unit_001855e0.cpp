@@ -228,7 +228,7 @@ void func_00142c88(void) asm("func_00142c88");
 void dk__OctCollFile__createPolygon(u8*, u32, u8*) asm("dk__OctCollFile__createPolygon");  // collect_entry_ptrs_by_halves
 void func_001d7cd0(u8*) asm("func_001d7cd0");
 extern u8 D_0034ed78[] asm("D_0034ed78");
-s32 func_0016a090(u8*) asm("func_0016a090");  // get_byte74
+s32 get_byte74(u8*) asm("get_byte74");  // get_byte74
 u32 dk__OctCollFile__getPolygon(u32 a0, u32 a1, u32, u32) asm("dk__OctCollFile__getPolygon");
 
 void ctarget_00185b00(u32 a0, u32, u32, u32) {
@@ -238,7 +238,7 @@ void ctarget_00185b00(u32 a0, u32, u32, u32) {
     *(void**)p = D_0034ed78;
     *(u32*)(p + 1416) |= 0x10;
     *(f32*)(p + 2804) = 100.0f;
-    if (func_0016a090(p) == 2) *(u32*)(p + 2748) |= 0x8000;
+    if (get_byte74(p) == 2) *(u32*)(p + 2748) |= 0x8000;
 }
 }  // namespace r10
 
@@ -248,7 +248,7 @@ void atexit(void (*)(void)) asm("atexit");  // pool_alloc_block
 typedef s32 (*VFn)(void*);
 typedef void (*VFn0)(void*);
 void func_001d7cd0(void*) asm("func_001d7cd0");
-s32 func_0016a090(void*) asm("func_0016a090");  // get_byte74
+s32 get_byte74(void*) asm("get_byte74");  // get_byte74
 extern u8 D_0034ed78[] asm("D_0034ed78");
 
 void YS__ENEMY__ENEMY(u8* p) {
@@ -257,7 +257,7 @@ void YS__ENEMY__ENEMY(u8* p) {
     *(void**)p = D_0034ed78;
     *(u32*)(p + 1416) |= 0x10;
     *(f32*)(p + 2804) = 100.0f;
-    if (func_0016a090(p) == 2) *(u32*)(p + 2748) |= 0x8000;
+    if (get_byte74(p) == 2) *(u32*)(p + 2748) |= 0x8000;
 }
 }  // namespace r11
 

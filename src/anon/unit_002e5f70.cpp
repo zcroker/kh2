@@ -18,11 +18,11 @@
 namespace n002e5f70 {
 // 0x002dc788: definition moved into src/anon/unit_002da040.cpp
 
-void func_00108398(void*) asm("func_00108398");
+void clear_quads_set_flags(void*) asm("clear_quads_set_flags");
 // 0x2e5f28 (gap): twin of Ti__Tim2__Tim2 below (C2/C1 pair)
 extern "C" void func_002e5f28(u8* p) {
-    func_00108398(p + 16);
-    func_00108398(p + 288);
+    clear_quads_set_flags(p + 16);
+    clear_quads_set_flags(p + 288);
     *(u32*)(p + 544) = 0;
     *(u32*)(p + 548) = 0;
     *(u32*)(p + 552) = 0;
@@ -34,8 +34,8 @@ extern "C" void func_002e5f28(u8* p) {
 void Ti__Tim2__Tim2(u8* p) asm("Ti__Tim2__Tim2");
 // clear_quads_set_flags
 void Ti__Tim2__Tim2(u8* p) {
-    func_00108398(p + 16);  // clear_quads_set_flags
-    func_00108398(p + 288);  // clear_quads_set_flags
+    clear_quads_set_flags(p + 16);  // clear_quads_set_flags
+    clear_quads_set_flags(p + 288);  // clear_quads_set_flags
     *(u32*)(p + 544) = 0;
     *(u32*)(p + 548) = 0;
     *(u32*)(p + 552) = 0;
@@ -168,8 +168,8 @@ struct Tex2e6210 {
     u64 tex0 __attribute__((aligned(4)));
 };
 void kn__VU1Draw__makeSendImagePacket(void*, s32, s32, s32, s32, s32, s32, s32, void*) asm("kn__VU1Draw__makeSendImagePacket");
-void func_00133c60(void*, void*, s32, s32, s32) asm("func_00133c60");
-static inline void ld1(void* co, void* pkt, s32 cbp, s32 h, void* data) { kn__VU1Draw__makeSendImagePacket(co, cbp, 64, 0, 0, 16, h, 0, data); func_00133c60(pkt, co, 0, 0, 0); }
+void forward_sub24_to_133980(void*, void*, s32, s32, s32) asm("forward_sub24_to_133980");
+static inline void ld1(void* co, void* pkt, s32 cbp, s32 h, void* data) { kn__VU1Draw__makeSendImagePacket(co, cbp, 64, 0, 0, 16, h, 0, data); forward_sub24_to_133980(pkt, co, 0, 0, 0); }
 /*TARGET 002e6210*/
 void Ti__Tim2__make_packet(Tex2e6210* t, void* pkt, s32 tbp) asm("Ti__Tim2__make_packet");
 void Ti__Tim2__make_packet(Tex2e6210* t, void* pkt, s32 tbp)
@@ -195,7 +195,7 @@ void Ti__Tim2__make_packet(Tex2e6210* t, void* pkt, s32 tbp)
         break;
     }
     kn__VU1Draw__makeSendImagePacket(t, tbp, t->img->w >> 6, 0, 0, t->img->w, t->img->h, psm, t->pixels);
-    func_00133c60(pkt, t, 0, 0, 0);
+    forward_sub24_to_133980(pkt, t, 0, 0, 0);
     s32 cbp = tbp + t->img->size / 256;
     s32 tw = 0;
     while ((1 << tw) < t->img->w) tw++;
@@ -722,8 +722,8 @@ namespace n002e7328 {
 // to_16a950
 void Ti__IntervalVoice__stop(void*) asm("_Z23Ti__IntervalVoice__stopPv");
 /*TARGET 002e7328*/
-void func_002e7328(BD_VALUE* bd) asm("_Z13func_002e7328P8BD_VALUE");
-void func_002e7328(BD_VALUE* bd) { Ti__IntervalVoice__stop(bd); }
+void to_2e7458(BD_VALUE* bd) asm("_Z9to_2e7458P8BD_VALUE");
+void to_2e7458(BD_VALUE* bd) { Ti__IntervalVoice__stop(bd); }
 }  // namespace n002e7328
 
 // 002e7340 (was src/anon/batch_w1762_nsa.cpp)
@@ -769,8 +769,8 @@ void func_002e73a8(u8* p) {
 // 002e73d8 (was src/anon/auto80_199_queue.cpp)
 namespace n002e73d8 {
 /*TARGET 002e73d8*/
-void func_002e73d8(u32 a0) asm("_Z13func_002e73d8j");
-void func_002e73d8(u32 a0) {  // timer_decrement
+void timer_decrement(u32 a0) asm("_Z15timer_decrementj");
+void timer_decrement(u32 a0) {  // timer_decrement
     f32 t = *(f32*)(a0 + 28) - D_00349e10;
     *(f32*)(a0 + 28) = t;
     if (t <= 0.0f) {
@@ -839,14 +839,14 @@ namespace n002e7518 {
 // ---- 002e7518
 struct Nd_002e7518 { Nd_002e7518* next; };
 extern Nd_002e7518* D_01e2bf00 asm("D_01e2bf00");
-void func_002e73d8(Nd_002e7518*) asm("func_002e73d8");
+void timer_decrement(Nd_002e7518*) asm("timer_decrement");
 static inline Nd_002e7518* Next_002e7518(Nd_002e7518* n) { if (!n) return D_01e2bf00; return n->next; }
 void wt_002e7518() asm("_Z16wtarget_002e7518jjjj");
 /*TARGET 002e7518*/
 void wt_002e7518() asm("_Z16wtarget_002e7518jjjj");
 void wt_002e7518() {
     Nd_002e7518* n = 0;
-    while ((n = Next_002e7518(n))) func_002e73d8(n);
+    while ((n = Next_002e7518(n))) timer_decrement(n);
 }
 }  // namespace n002e7518
 

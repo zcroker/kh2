@@ -75,10 +75,10 @@ W3721bTex* kn__DrawParam__getPartsColor(W3721bDesc*, s32) asm("kn__DrawParam__ge
 s32 kn__Vif1__getPacketBuffer(void) asm("kn__Vif1__getPacketBuffer");
 void draw_bind_texture(s32, s32) asm("draw_bind_texture");
 W3721bHdr* kn__DrawParam__setPacket(W3721bDesc*, s32) asm("kn__DrawParam__setPacket");
-void func_00133bb8(s32, s32, u32, u32) asm("func_00133bb8");
+void forward_sub24_to_133848(s32, s32, u32, u32) asm("forward_sub24_to_133848");
 void kn__VU1DrawContext__setRgbaq(s32, u64) asm("kn__VU1DrawContext__setRgbaq");
 void kn__VU1DrawContext__flush(s32) asm("kn__VU1DrawContext__flush");
-void func_00133c60(s32, s32, s32, s32, s32) asm("func_00133c60");
+void forward_sub24_to_133980(s32, s32, s32, s32, s32) asm("forward_sub24_to_133980");
 /*TARGET 00123228*/
 // Needs -fno-strict-aliasing (_nsa). One texture-pointer variable tp shared by all four part loops: as one
 // global pseudo it is allocated after the per-loop vis byte, which gives the original t5/t6 pair.
@@ -114,10 +114,10 @@ s32 kn__ModelSKL__drawSilhouette(W3721bObj* o, W3721bMtx* mtx, s32* ids, W3721bD
             for (i = 0; i < m2->count; i++) {
                 u8 f = mask[mdl->count + i] & 0xf;
                 if (f && !(f & 4) && (tp = tex[m2->parts[i].w0 & 0x1f])->vis) {
-                    func_00133bb8(g, 0, 0x11000000, 0x13000000);
+                    forward_sub24_to_133848(g, 0, 0x11000000, 0x13000000);
                     kn__VU1DrawContext__setRgbaq(pk, (u64)d->r | ((u64)d->g << 8) | ((u64)d->b << 16) | ((u64)d->a << 24) | (127ULL << 55));
                     kn__VU1DrawContext__flush(pk);
-                    func_00133c60(g, ids[mdl->count + i], 0, 0, 0);
+                    forward_sub24_to_133980(g, ids[mdl->count + i], 0, 0, 0);
                 }
             }
         }
@@ -140,10 +140,10 @@ s32 kn__ModelSKL__drawSilhouette(W3721bObj* o, W3721bMtx* mtx, s32* ids, W3721bD
                 if (f && !(f & 4)) {
                     tp = tex[(mdl->parts[i].w0 >> 6) & 0x1f];
                     if (tp->vis) {
-                        func_00133bb8(g, 0, 0x11000000, 0x13000000);
+                        forward_sub24_to_133848(g, 0, 0x11000000, 0x13000000);
                         kn__VU1DrawContext__setRgbaq(pk, (u64)d->r | ((u64)d->g << 8) | ((u64)d->b << 16) | ((u64)d->a << 24) | (127ULL << 55));
                         kn__VU1DrawContext__flush(pk);
-                        func_00133c60(g, ids[i], 0, 0, 0);
+                        forward_sub24_to_133980(g, ids[i], 0, 0, 0);
                     }
                 }
             }
@@ -183,8 +183,8 @@ void kn__VU1DrawContext__flush(s32) asm("kn__VU1DrawContext__flush");
 s32 kn__Vif1__getPacketBuffer(void) asm("kn__Vif1__getPacketBuffer");
 void draw_bind_texture(s32, s32) asm("draw_bind_texture");
 Hdr* kn__DrawParam__setPacket(Desc*, s32) asm("kn__DrawParam__setPacket");
-Prim* func_00133bb8(s32, s32, u32, u32) asm("func_00133bb8");
-void func_00133c60(s32, s32, s32, s32, s32) asm("func_00133c60");
+Prim* forward_sub24_to_133848(s32, s32, u32, u32) asm("forward_sub24_to_133848");
+void forward_sub24_to_133980(s32, s32, s32, s32, s32) asm("forward_sub24_to_133980");
 u64 kn__VU1DrawContext__getFrame(s32) asm("kn__VU1DrawContext__getFrame");
 u64 kn__VU1DrawContext__getTest(s32) asm("kn__VU1DrawContext__getTest");
 u64 kn__VU1DrawContext__getAlpha(s32) asm("kn__VU1DrawContext__getAlpha");
@@ -220,7 +220,7 @@ s32 func_00123650(Obj* o, Mtx* mtx, s32* ids, Desc* d, u8* mask)
         h->b = d->b;
         h->a = 128;
         h->mtx = *mtx;
-        Prim* p = func_00133bb8(g, 2, 0x01000101, 0x6c02400a);
+        Prim* p = forward_sub24_to_133848(g, 2, 0x01000101, 0x6c02400a);
         p->f28 = 0;
         p->f8 = 0;
         p->f12 = 0;
@@ -234,8 +234,8 @@ s32 func_00123650(Obj* o, Mtx* mtx, s32* ids, Desc* d, u8* mask)
             if (f && (f & 4)) {
                 Tex* p = (Tex*)(((mdl->parts[i].w0 >> 6) & 0x1f) * 4 + (u32)tex); p = *(Tex**)p;
                 if (p->vis) {
-                    func_00133bb8(g, 0, 0x11000000, 0x13000000);
-                    func_00133c60(g, ids[i], 0, 0, 0);
+                    forward_sub24_to_133848(g, 0, 0x11000000, 0x13000000);
+                    forward_sub24_to_133980(g, ids[i], 0, 0, 0);
                 }
             }
         }

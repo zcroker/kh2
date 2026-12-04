@@ -126,8 +126,8 @@ void YS__ACTION_CARPETBLOW__jump_height(u32 a0, u32 a1) {
 
 // ---- 001c90f0 from src/anon/tiny_more.cpp
 namespace n001c90f0 {
-u32 func_001c90f0(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_001c90f0jjjj");
-u32 func_001c90f0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = (u32)((s32)(*(u32*)((u32)a1 + (340))) + (-201)); return (v < (u32)4); }
+u32 id_in_201_204(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13id_in_201_204jjjj");
+u32 id_in_201_204(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = (u32)((s32)(*(u32*)((u32)a1 + (340))) + (-201)); return (v < (u32)4); }
 }  // namespace n001c90f0
 
 // ---- 001c9100 from src/anon/tiny.cpp
@@ -148,7 +148,7 @@ u32 YS__ACTION_LKDASH__check_cancel(u32 a0, u32 a1) {
     u32 s16 = a1;
     u32 s17 = a0;
 
-    if (func_001c90f0(s17, s16) == 0 && func_001c9100(s17, s16) == 0 && func_0017fd20(s16 + 320) == 0) {                  
+    if (id_in_201_204(s17, s16) == 0 && func_001c9100(s17, s16) == 0 && func_0017fd20(s16 + 320) == 0) {                  
         return func_0016bd60(s16, 0);
     }
 

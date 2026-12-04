@@ -11,12 +11,12 @@ struct W1717Obj {
 
 s16 func_0028b040(W1717Obj*);
 void* func_00167f18(s32);
-void func_00323af8(W1717Pad*, void*);
+void obj_copy_48_bytes(W1717Pad*, void*);
 s32 func_00288040(void);
-W1717Pad* func_00288008(void);
+W1717Pad* get_global_36f7d4(void);
 s32 func_002899e0(W1717Obj*, W1717Pad*);
 s32 func_00289ef8(W1717Obj*, W1717Pad*);
-s32 func_0028af78(W1717Obj*, s32);
+s32 obj_test_flag_mask(W1717Obj*, s32);
 
 s16 func_00289380(W1717Obj* o);  // 0x00289380: definition moved into src/anon/unit_00288b00.cpp
 }

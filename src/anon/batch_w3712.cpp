@@ -52,10 +52,10 @@ s32 func_002ceb08(void);
 
 Obj* YS__PRIZE_PO__Appear(QWord* p, void* rot, s32 i);  // 0x001cbcf0: definition moved into src/anon/unit_001ca8e0.cpp
 
-void func_00319bd0(void*);
+void clear_18x64_entries(void*);
 void func_00188e08(void*);
-void func_00319870(void*);
-void func_00321068(void*);
+void init_18x4_entries(void*);
+void clear_19_words(void*);
 void func_002e7768(void*);
 void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*);
 void f_002e77a0(void*) asm("_Z13func_002e77a0Pv");

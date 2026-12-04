@@ -8,7 +8,7 @@ struct Obj2823 { u8 pad[580]; u16* items; };
 union Tot2823 { s32 i; u8 c; };
 struct Self2823 { Tot2823 total; Ent2823 ent[682]; u8 pad[4]; s32 f1004; s32 f1008; s32 f100c; s32 cnt[5]; };
 extern "C" {
-s32 func_002811f8(s32, s32);
+s32 find_halfword_index(s32, s32);
 Obj2823* func_00281180(s32, s32);
 s32 Tz__ItemInfo__CalcEquipMax(Self2823*, s32, s32);
 s32 func_00281480(s32, s32);

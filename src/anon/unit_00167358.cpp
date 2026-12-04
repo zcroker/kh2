@@ -487,7 +487,7 @@ s32 func_00105c30(void) asm("func_00105c30");
 s32 func_00242bd0(void) asm("func_00242bd0");
 s32 func_00242a00(void) asm("func_00242a00");
 u64 YS__HARDPAD__get_stick_value(Pad*, u8*) asm("YS__HARDPAD__get_stick_value");
-void func_00167ad0(Pad*, u32) asm("func_00167ad0");
+void sif_send_tag(Pad*, u32) asm("sif_send_tag");
 void pad_update_button_state(Pad*, u64) asm("pad_update_button_state");
 void func_00167658(Pad*, u32) asm("func_00167658");
 static inline bool IsJp(s32 st) { return func_00105c30() == st || func_00105c30() == 8; }
@@ -516,7 +516,7 @@ void pad_read_port(Pad* p) {
             if ((p->mode & 0xf) == 15 && p->connected == 1) btn |= YS__HARDPAD__get_stick_value(p, buf);
             a = 0;
             if (func_00242a00()) { /* 2-bit field straddling bytes 68/69 */ u32 hi = p->u.c.b69; u32 lo = (u32)(s32)(s8)p->u.c.b68 >> 31; a = lo | (hi << 1); }
-            func_00167ad0(p, a);
+            sif_send_tag(p, a);
             ok = 1;
         }
     }
@@ -535,7 +535,7 @@ done:
 namespace p12 {
 u32 sceVibSetActParam(...) asm("sceVibSetActParam");
 extern u8 D_0034d7f0 asm("D_0034d7f0");
-u32 func_00167ad0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // sif_send_tag
+u32 sif_send_tag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // sif_send_tag
     u32 p0 = a1;
     return sceVibSetActParam(
         *(u32*)((u32)a0 + (s32)(76)),
@@ -552,12 +552,12 @@ u32 func_00167ad0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 00167b08 (src/anon/batch_w24.cpp)
 namespace p13 {
-void func_00167ad0(u8*, u32) asm("func_00167ad0");
+void sif_send_tag(u8*, u32) asm("sif_send_tag");
 extern u8 D_0034d3c0[] asm("D_0034d3c0");
 void u_call4_00167b08(u32, u32, u32, u32) asm("_Z16u_call4_00167b08jjjj");
 void u_call4_00167b08(u32 a, u32, u32, u32) {
     for (u8* p = D_0034d3c0; (s32)p < (s32)(D_0034d3c0 + 768); p += 384)
-        func_00167ad0(p, a);
+        sif_send_tag(p, a);
 }
 }  // namespace p13
 
@@ -576,12 +576,12 @@ namespace p15 {
 struct S384 { u8 d[384]; };
 extern S384 D_0034d3c0[] asm("D_0034d3c0");
 void sceDbcInit(void) asm("sceDbcInit");
-void func_002f5c70(u32) asm("func_002f5c70");
+void slots_reset(u32) asm("slots_reset");
 void pad_port_init(S384*, s32) asm("pad_port_init");
 void pad_init_ports(void) {
     s32 i;
     sceDbcInit();
-    func_002f5c70(0);
+    slots_reset(0);
     for (i = 0; i < 2; i++) pad_port_init(&D_0034d3c0[i], i);
 }
 }  // namespace p15
@@ -589,7 +589,7 @@ void pad_init_ports(void) {
 // 00167bf0 (src/anon/tiny_auto80_solver.cpp)
 namespace p16 {
 extern u8 D_0034d3c0 asm("D_0034d3c0");
-u32 func_00167bf0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry384_get
+u32 entry384_get(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry384_get
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r14 = (u32)((s32)0u + (384));
     r4 = (u32)(r4 * r14);

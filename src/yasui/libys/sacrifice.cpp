@@ -198,8 +198,8 @@ namespace n001c9c78 {
 extern s32 D_0034e948 asm("D_0034e948");
 s32 YS__OBJ__is_exist(s32) asm("YS__OBJ__is_exist");
 void* func_001a8bd0(s32) asm("func_001a8bd0");
-s32 func_001a8bf8(void*, s32) asm("func_001a8bf8");
-u8* func_001a8b28(void) asm("func_001a8b28");
+s32 get_bits5_at(void*, s32) asm("get_bits5_at");
+u8* get_data_1c7cc10(void) asm("get_data_1c7cc10");
 u8* YS__FRIEND__AppearNearPlayer(u16, s32, f32, f32, f32) asm("YS__FRIEND__AppearNearPlayer");
 void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 u8* YS__SACRIFICE__Return(s32 a0) asm("YS__SACRIFICE__Return");
@@ -210,10 +210,10 @@ u8* YS__SACRIFICE__Return(s32 a0) {
     if (YS__OBJ__is_exist(D_0034e948) == 0) return 0;
     m = func_001a8bd0(-1);
     for (i = 1; i < 3; i++) {
-        if (func_001a8bf8(m, i) == a0) break;
+        if (get_bits5_at(m, i) == a0) break;
     }
     if (i >= 3) return 0;
-    r = YS__FRIEND__AppearNearPlayer(*(u16*)(func_001a8b28() + a0 * 2 + 16), 0, 100.0f, 200.0f, 300.0f);
+    r = YS__FRIEND__AppearNearPlayer(*(u16*)(get_data_1c7cc10() + a0 * 2 + 16), 0, 100.0f, 200.0f, 300.0f);
     if (r != 0) {
         if (!(*(u32*)(r + 2040) & 0x10)) {
             f32 c = 15.0f;

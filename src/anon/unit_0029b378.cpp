@@ -37,7 +37,7 @@ void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 void Tz__Select__SetSelectTop(s32, s32) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
-void func_0028b248(s32, s32) asm("func_0028b248");
+void set_field28_half(s32, s32) asm("set_field28_half");
 void Tz__ScrollBar__Create(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void pz_cfo(void*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 void mc_as(void*, void*) asm("func_0028dcc0");
@@ -124,7 +124,7 @@ void Tz__JmDic__SetupWorldSel(void) {
     Tz__Select__SetCurrent(D_0035f200, n, 0, -1, -1);
     Tz__Select__SetSelectTop(D_0035f200, top);
     Tz__Select__SetPageMode(D_0035f200, 1);
-    func_0028b248(D_0035f200, 10);
+    set_field28_half(D_0035f200, 10);
     id = D_0035f3d4;
     if (cnt > 10) n = cnt; else n = 10;
     s32 a = yi_unit(lay_get(D_0035f210), D_0035f14c);
@@ -161,7 +161,7 @@ void Tz__Jiminy__LoadData(s32) asm("Tz__Jiminy__LoadData");
 void func_002925c0(void) asm("func_002925c0");
 void Tz__JmCollection__Setup(void) asm("Tz__JmCollection__Setup");
 s32 func_00289310(u32) asm("func_00289310");
-s32 func_00276398(void) asm("func_00276398");
+s32 state_is_150(void) asm("state_is_150");
 // state_is_150
 void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32) asm("func_00287c90");
@@ -169,7 +169,7 @@ s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(s32) asm("func_00242848");
 void func_00287da0(void) asm("func_00287da0");
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 // global_zero_4dwords
 void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
 void Tz__Jiminy__FadeOutHelp(void) asm("Tz__Jiminy__FadeOutHelp");
@@ -220,11 +220,11 @@ void Tz__JmDic__CtrlWorldSel(void)
         if (k == 15) Tz__JmDic__SetupCharaSel();
         return;
     }
-    if ((sel != -1 || func_00289310(D_0035f200)) && !func_00276398()) {
+    if ((sel != -1 || func_00289310(D_0035f200)) && !state_is_150()) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
         Tz__Jiminy__SetLoopMainFrame();
     }
-    if (st == 0 && func_00276398()) func_00287c90(1);  // state_is_150
+    if (st == 0 && state_is_150()) func_00287c90(1);  // state_is_150
     if (func_00242848(Tz__MenuBase__PadSE(sel, func_00289310(D_0035f200), 1, (s32)Tz__JmDic__SelCheck, 1)) == 0) {
         switch (sel) {
         case -1: break;
@@ -255,7 +255,7 @@ void Tz__JmDic__CtrlWorldSel(void)
         }
         }
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n0029b378
 
@@ -299,7 +299,7 @@ void func_0028af28(s32, s32) asm("func_0028af28");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 void Tz__Select__SetSelectTop(s32, s32) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
-void func_0028b248(s32, s32) asm("func_0028b248");
+void set_field28_half(s32, s32) asm("set_field28_half");
 void Tz__ScrollBar__Create(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void Tz__ScrollBar__SetPos(s32, s32) asm("Tz__ScrollBar__SetPos");
 void pz_cfo(void*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
@@ -363,7 +363,7 @@ void Tz__JmDic__SetupCharaSel(void) {
     Tz__Select__SetCurrent(D_0035f200, a0, 0, -1, -1);
     Tz__Select__SetSelectTop(D_0035f200, a1);
     Tz__Select__SetPageMode(D_0035f200, 1);
-    func_0028b248(D_0035f200, 10);
+    set_field28_half(D_0035f200, 10);
     if (cnt == 0) {
         jm_x(1);
         func_0028af28(D_0035f200, 16);

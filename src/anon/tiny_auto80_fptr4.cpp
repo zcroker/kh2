@@ -11,7 +11,7 @@ u32 func_00139d78(u32, u32, u32, u32);
 u32 func_0016a358(u32, u32, u32, u32);
 u32 func_0016cb88(u32, u32, u32, u32);
 u32 func_00181500(u32, u32, u32, u32);
-u32 func_00182780(u32, u32, u32, u32);
+u32 pool_alloc(u32, u32, u32, u32);
 u32 YS__BTLOBJ___turn_to_target(u32, u32, u32, u32);
 u32 YS__BTLOBJ___turn_to_target_range(u32, u32, u32, u32);
 u32 func_0018c598(u32, u32, u32, u32);
@@ -39,7 +39,7 @@ u32 func_001d1438(u32, u32, u32, u32);
 u32 YS__MISSION_GAUGE__destroy(u32, u32, u32, u32);
 u32 func_001d2210(u32, u32, u32, u32);
 u32 func_001d3f80(u32, u32, u32, u32);
-u32 func_001d4808(u32, u32, u32, u32);  // is_halfword42_zero
+u32 is_halfword42_zero(u32, u32, u32, u32);  // is_halfword42_zero
 u32 func_001d48b0(u32, u32, u32, u32);
 u32 YS__JIGSAW__is_get(u32, u32, u32, u32);
 extern "C" u32 func_00228378(u32, u32, u32, u32) asm("_ZN2sa5EVENT16isSceneEventExecEv");
@@ -63,7 +63,7 @@ u32 func_002cf1b8(u32, u32, u32, u32);
 u32 func_002cff98(u32, u32, u32, u32);
 u32 func_002d0f38(u32, u32, u32, u32);
 u32 func_002db530(u32, u32, u32, u32);
-u32 func_002dea80(u32, u32, u32, u32);  // set_vtbl_362d20
+u32 set_vtbl_362d20(u32, u32, u32, u32);  // set_vtbl_362d20
 u32 Ts__TRINITY_SHOT_EFFECT__main(u32, u32, u32, u32);
 u32 func_002ed830(u32, u32, u32, u32);
 u32 func_002eec58(u32, u32, u32, u32);
@@ -79,7 +79,7 @@ u32 func_0030e7b0(u32, u32, u32, u32);
 u32 std__type_info__base_dtor(u32, u32, u32, u32);  // set_vtbl_367878
 u32 __class_type_info__base_dtor(u32, u32, u32, u32);
 u32 std__exception__base_dtor(u32, u32, u32, u32);  // set_vtbl_367910
-u32 func_0031baa8(u32, u32, u32, u32);  // set_vtbl_3486a8_b
+u32 set_vtbl_3486a8_b(u32, u32, u32, u32);  // set_vtbl_3486a8_b
 u32 func_0031cd50(u32, u32, u32, u32);
 u32 func_0031fec0(u32, u32, u32, u32);
 u32 func_0031ffc0(u32, u32, u32, u32);
@@ -241,7 +241,7 @@ u32 func_00115780(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00115780: definition mo
 
 u32 func_001157a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001157a8: definition moved into src/anon/unit_00114a90.cpp
 
-void func_00117910(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00117910: definition moved into src/anon/unit_001178b8.cpp
+void entry64_clear_fields(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00117910: definition moved into src/anon/unit_001178b8.cpp
 
 u32 kn__Genie__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00119ce0: definition moved into src/anon/unit_00119bf8.cpp
 
@@ -371,7 +371,7 @@ u32 YS__BLUR__stop(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0019ed48: definition m
 
 // 001a4df0: moved to src/anon/unit_001a4db0.cpp
 
-void func_001a8c60(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a8c60: definition moved into src/anon/unit_001a8618.cpp
+void masked_byte_store(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a8c60: definition moved into src/anon/unit_001a8618.cpp
 
 u32 func_001a9780(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a9780: definition moved into src/anon/unit_001a9130.cpp
 
@@ -391,7 +391,7 @@ u32 YS__CHANGEFORM__CaptureEnd(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b6c20: 
 
 u32 func_001b77a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b77a8: definition moved into src/anon/unit_001b6a50.cpp
 
-u32 func_001b90a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b90a8: definition moved into src/anon/unit_001b87a0.cpp
+u32 halfword_table_3948(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b90a8: definition moved into src/anon/unit_001b87a0.cpp
 
 u32 func_001bc710(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001bc710: definition moved into src/anon/unit_001bc568.cpp
 
@@ -498,11 +498,11 @@ u32 Tz__LayFile__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f820: defi
 
 u32 func_0023f848(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f848: definition moved into src/anon/unit_0023f5b8.cpp
 
-u32 func_0023fd30(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023fd30: definition moved into src/anon/unit_0023f5b8.cpp
+u32 global_flag_nonzero(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023fd30: definition moved into src/anon/unit_0023f5b8.cpp
 
 void Tz__MCard__SetFreeSize(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00240bb0: definition moved into src/anon/unit_0023f5b8.cpp
 
-void func_002419d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002419d0: definition moved into src/anon/unit_0023f5b8.cpp
+void store_global_bool_converted(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002419d0: definition moved into src/anon/unit_0023f5b8.cpp
 
 u32 Tz__MCard__isBrokenData(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00241c20: definition moved into src/anon/unit_0023f5b8.cpp
 
@@ -554,7 +554,7 @@ u32 func_002a4390(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002a4390: definition mo
 
 u32 func_002a43d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002a43d0: definition moved into src/anon/unit_002a40c8.cpp
 
-u32 func_002b5b10(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002b5b10: definition moved into src/anon/unit_002b3ac8.cpp
+u32 entry_get_short(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002b5b10: definition moved into src/anon/unit_002b3ac8.cpp
 
 
 u32 func_002ba200(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba200: definition moved into src/anon/unit_002b9ab8.cpp
@@ -701,12 +701,12 @@ u32 func_003253e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003253e0: definition mo
 u32 func_00325528(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00325528: definition moved into src/anon/unit_00324808.cpp
 
 u32 func_001058e8(u32, u32, u32, u32);
-u32 func_0016fa98(u32, u32, u32, u32);  // set_table_word
-u32 func_001a2478(u32, u32, u32, u32);  // count_div4_compare
-u32 func_00242408(u32, u32, u32, u32);  // set_global_crc_m1
-u32 func_00242418(u32, u32, u32, u32);  // crc_byte_update
+u32 set_table_word(u32, u32, u32, u32);  // set_table_word
+u32 count_div4_compare(u32, u32, u32, u32);  // count_div4_compare
+u32 set_global_crc_m1(u32, u32, u32, u32);  // set_global_crc_m1
+u32 crc_byte_update(u32, u32, u32, u32);  // crc_byte_update
 u32 func_002c23d8(u32, u32, u32, u32);
-u32 func_002dea80(u32, u32, u32, u32);  // set_vtbl_362d20
+u32 set_vtbl_362d20(u32, u32, u32, u32);  // set_vtbl_362d20
 u32 YS__LANDING__ReadRequest(u32, u32, u32, u32);
 u32 sceMcOpen(u32, u32, u32, u32);
 u32 memcpy(u32, u32, u32, u32);

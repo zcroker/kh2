@@ -53,7 +53,7 @@ extern u32 D_01d9eab0;
 
 extern "C" void func_00107350(u32,f32,f32,f32) asm("_ZN2kn6Camera11setUpVectorEfff");
 
-u32 func_0010aed8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0010aed8: moved to src/anon/unit_0010a918.cpp
+u32 table_entry_word_34edc(u32 a0,u32 a1,u32 a2,u32 a3);  // 0010aed8: moved to src/anon/unit_0010a918.cpp
 
 void dk__Obj2D__pushManager(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0013a1e8: definition moved into src/anon/unit_001393c8.cpp
 
@@ -107,7 +107,7 @@ void func_0023d2b0(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0023d2b0: definition move
 
 void func_0023d2c8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0023d2c8: definition moved into src/anon/unit_0023d260.cpp
 
-void func_0023eac0(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0023eac0: definition moved into src/anon/unit_0023e5d0.cpp
+void store_byte_2912(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0023eac0: definition moved into src/anon/unit_0023e5d0.cpp
 
 u32 func_002419e8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002419e8: definition moved into src/anon/unit_0023f5b8.cpp
 
@@ -115,19 +115,19 @@ void Tz__MCard__SetFindSystem(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00241a70: defi
 
 extern "C" u32 func_00242ee8(u32,u32,u32,u32) asm("_ZN2Tz6Config12isChapterAllEv");
 
-u32 func_0024f2b8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0024f2b8: definition moved into src/anon/unit_0024e7e8.cpp
+u32 word_table_372368(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0024f2b8: definition moved into src/anon/unit_0024e7e8.cpp
 
 u32 func_00253598(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00253598: definition moved into src/anon/unit_002530c8.cpp
 
-void func_00258d40(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00258d40: definition moved into src/anon/unit_002588e8.cpp
+void set_short_pair(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00258d40: definition moved into src/anon/unit_002588e8.cpp
 
-void func_0027dc08(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0027dc08: definition moved into src/anon/unit_0027d2e8.cpp
+void set_pair_globals(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0027dc08: definition moved into src/anon/unit_0027d2e8.cpp
 
 u32 func_002811e0(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002811e0: definition moved into src/anon/unit_0027f2b0.cpp
 
 u32 func_002812c8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002812c8: definition moved into src/anon/unit_0027f2b0.cpp
 
-u32 func_0028af78(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0028af78: definition moved into src/anon/unit_00288b00.cpp
+u32 obj_test_flag_mask(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0028af78: definition moved into src/anon/unit_00288b00.cpp
 
 void Tz__CmSLBase__InitLayUnit(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002b4ac8: definition moved into src/anon/unit_002b3ac8.cpp
 

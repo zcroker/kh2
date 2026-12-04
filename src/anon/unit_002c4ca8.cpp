@@ -31,13 +31,13 @@ void func_002889f0(void*, s32, s32) asm("func_002889f0");
 u8* func_0028c2c8(s32, s32, s32, s32, s32) asm("func_0028c2c8");
 s32 func_0023aa98(void*) asm("func_0023aa98");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
-void func_00324bc0(void*, void*) asm("func_00324bc0");
+void obj_ctor_copy(void*, void*) asm("obj_ctor_copy");
 s32 func_0023aa18(void*) asm("func_0023aa18");
 s32 func_0023aa38(void*) asm("func_0023aa38");
 void Tz__Select__Set(void*, void*, s32, void*, void*) asm("Tz__Select__Set");
 void func_00239870(void*) asm("func_00239870");
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
-void func_0028b078(void*, s32, s32) asm("func_0028b078");
+void obj_setup_from_args(void*, s32, s32) asm("obj_setup_from_args");
 void Tz__Select__SetSelectMax(void*, s32) asm("Tz__Select__SetSelectMax");
 void func_00288f48(void*, s32, s32, s32, s32) asm("func_00288f48");
 void Tz__MenuCursor__SetPri(s32, s32) asm("Tz__MenuCursor__SetPri");
@@ -59,7 +59,7 @@ void dk__WM_LANDING__createSelectDeparture(u8* p) {
         func_00138c68(o, 0, func_0023aa98(o + 24) * i);
         *(s32*)(o + 432) = 2;
         u8 buf[352] __attribute__((aligned(16)));
-        func_00324bc0(buf, o + 24);
+        obj_ctor_copy(buf, o + 24);
         s32 w = -func_0023aa18(buf);
         s32 h = -func_0023aa38(buf);
         *(s32*)(o + 412) = w;
@@ -68,7 +68,7 @@ void dk__WM_LANDING__createSelectDeparture(u8* p) {
         func_00239870(buf);
     }
     Tz__Select__SetCurrent(g, 0, 1, 0, 2);
-    { s32 b = 2; func_0028b078(g, 1, b); }
+    { s32 b = 2; obj_setup_from_args(g, 1, b); }
     Tz__Select__SetSelectMax(g, 2);                             
     func_00288f48(g, 16, 32, 64, 128);
     Tz__MenuCursor__SetPri(30040, -1);

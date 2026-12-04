@@ -33,7 +33,7 @@ void sceVu0CopyVector(f32*, f32*) asm("sceVu0CopyVector");
 void sceVu0CopyMatrix(f32 (*)[4], f32 (*)[4]) asm("sceVu0CopyMatrix");
 void sceVu0UnitMatrix(f32 (*)[4]) asm("sceVu0UnitMatrix");
 u8* func_0021d048(u8* data, DrawParam* p, s32 x) asm("func_0021d048");
-f32 func_002229a0(void* v) asm("func_002229a0");
+f32 vec3_length(void* v) asm("vec3_length");
 
 static inline void packCol(u8* dst, f32* src)
 {
@@ -136,7 +136,7 @@ void func_001feb18(u8* a, Info* b, Offs* c)
     sceVu0CopyVector(&S.x, arr + nx * 4);
     sceVu0SubVector(&R.x, &S.x, &Q.x);
     u = step;
-    seg = func_002229a0(&R.x);
+    seg = vec3_length(&R.x);
     t = seg;
     for (;;) {
         packCol(p.rgba, &colA.x);

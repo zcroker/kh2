@@ -22,7 +22,7 @@ struct W1691Mtx {
 } __attribute__((aligned(16)));
 struct W1691Point { f32 x, y, z; };
 extern "C" {
-f32 func_0022f8f0(const W1691Vec* a, const W1691Vec* b); // vec4_dot
+f32 vec4_dot(const W1691Vec* a, const W1691Vec* b); // vec4_dot
 extern s8 D_01dadb60;         // basis-matrix init guard
 extern W1691Mtx D_01dadb70;   // B-spline basis matrix
 void func_00230d70(void);     // basis-matrix destructor (empty)

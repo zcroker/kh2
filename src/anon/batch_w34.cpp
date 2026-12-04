@@ -78,7 +78,7 @@ s32 YS__UNIT_GROUP__get_level_cost(u32* p);  // 0x001997c0: definition moved int
 
 void YS__SHEET__add_defence(u8* p, s32 n);  // 0x001a2618: definition moved into src/anon/unit_0019fb70.cpp
 
-void func_00192800(u32, u32, Words6*);  // to_192528
+void to_192528(u32, u32, Words6*);  // to_192528
 s32 YS__SACRIFICE__IsSacrifice(u32);
 void func_001ac378(void*, u32, u32, u32, u32, u32, u32);
 void YS__MESSAGEDRAW__set_window(void*, void*);
@@ -95,7 +95,7 @@ void func_0014f688(u32, u32, u32, u32, u32);
 void YS__MISSION_TIMER__start(void*, u32);
 void func_001e2c00(u32);
 void pppDeleteMng(u32);  // alloc_336_align_171
-void func_001e6000(void*);  // obj_dec_timer
+void obj_dec_timer(void*);  // obj_dec_timer
 
 extern void* D_00350bf0[];
 extern u8* D_01d48cb0;
@@ -144,7 +144,7 @@ s32 func_00139d78(void*);
 void Tz__Layout__setNextNum(void*, s32);
 u8* func_001058e8(void);
 s32 Tz__TRTE__GetSeqInfo(void);
-void func_002839f0(s32);  // entry416_by_masked_index
+void entry416_by_masked_index(s32);  // entry416_by_masked_index
 void* func_002be908(void*);
 void func_002c1dc0(void);
 s32 func_00190140(void*);
@@ -155,7 +155,7 @@ void Ti__MGJump__MGJump(void*, u32, u32);
 void func_002ceb08(void);
 void Ti__Path__reset_leave_way(u32, u8*, u32);
 void Ts__skateboard_motion_start(u8*, s32);
-void func_001c1748(void*, u32, u32, u32);  // obj_init_from_src
+void obj_init_from_src(void*, u32, u32, u32);  // obj_init_from_src
 void func_00190128(void*);
 void func_00103748(void);
 void func_00170c00(u32);
@@ -164,7 +164,7 @@ s32 func_00105c30(void);
 void func_00239870(void*);
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
-void func_00319fb0(void*);  // big_obj_dtor
+void big_obj_dtor(void*);  // big_obj_dtor
 void func_00105110(void*);
 
 extern u8* D_01d9e6e0;

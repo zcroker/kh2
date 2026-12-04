@@ -210,7 +210,7 @@ func_001f1978:
 	addu	$15,$15,$19
 	li	$14,8
 	sd	$14,8($15)
-	jal	func_001e7470
+	jal	dma_wait_and_send
 	sd	$0,0($15)
 	jal	func_001e7440
 	nop
@@ -665,7 +665,7 @@ func_001f1978:
 	lw	$13,164($29)
 	beqz	$13,.L001f2314
 	lw	$14,156($29)
-	jal	func_001e7470
+	jal	dma_wait_and_send
 	move	$4,$19
 	lw	$14,156($29)
 .L001f2314:

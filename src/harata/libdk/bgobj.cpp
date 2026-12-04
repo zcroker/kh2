@@ -33,7 +33,7 @@ struct QWord {
 namespace n0015f8d8 {
 extern u8 D_0034c720[] asm("D_0034c720");
 void dk__BgObj__ctor_a(BgObjData*, u32, u32, QWord, QWord, QWord, u32, s32, u32, u32, u32) asm("dk__BgObj__ctor_a");
-void func_001433c0(void*, u32) asm("func_001433c0");
+void state_set_slot(void*, u32) asm("state_set_slot");
 void func_0015f7f0(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("func_0015f7f0");
 void func_0015f8d8(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("func_0015f8d8");
 void func_0015f7f0(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) {
@@ -46,7 +46,7 @@ void func_0015f7f0(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const Q
         o->field_1d0[0] = 0x80;
         o->field_1d0[3] = 0xff;
     }
-    func_001433c0(&o->gfx, t2);
+    state_set_slot(&o->gfx, t2);
     o->ents = 0;
     o->field_1b0 = 1;
     o->flags &= ~0x80;
@@ -62,7 +62,7 @@ void func_0015f8d8(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const Q
         o->field_1d0[0] = 0x80;
         o->field_1d0[3] = 0xff;
     }
-    func_001433c0(&o->gfx, t2);
+    state_set_slot(&o->gfx, t2);
     o->ents = 0;
     o->field_1b0 = 1;
     o->flags &= ~0x80;
@@ -147,10 +147,10 @@ extern void* D_0034c73c asm("D_0034c73c");
 extern void* D_0034c738 asm("D_0034c738");
 extern ObjList D_004f3b38 asm("D_004f3b38");
 void dk__Motion__Motion(void*, Obj*) asm("dk__Motion__Motion");
-void func_0031e158(void*) asm("func_0031e158");
-Model* func_00149308(void*, u32) asm("func_00149308");
-u32 func_00149320(void*, u32) asm("func_00149320");
-void* func_00149338(void*, u32) asm("func_00149338");
+void obj_init_large(void*) asm("obj_init_large");
+Model* entry_get_78(void*, u32) asm("entry_get_78");
+u32 get_entry12_field124(void*, u32) asm("get_entry12_field124");
+void* entry_get_80(void*, u32) asm("entry_get_80");
 void func_0011e260(void*, u32) asm("func_0011e260");
 void func_001604f8(Obj*) asm("func_001604f8");
 void func_001444c8(Box*, QWord*, QWord*) asm("func_001444c8");
@@ -190,11 +190,11 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     o->group = a9;
     o->field_1ac = a10;
     o->field_1b0 = 0;
-    func_0031e158(&o->gfx);
-    o->model = func_00149308(D_0034c73c, kind);
+    obj_init_large(&o->gfx);
+    o->model = entry_get_78(D_0034c73c, kind);
     o->gfx = ((void* (*)(Model*, void*))o->model->vt->f[9])(o->model, D_0034c738);
-    func_0011e260(o->gfx, func_00149320(D_0034c73c, kind));
-    o->field_1ec = func_00149320(D_0034c73c, kind);
+    func_0011e260(o->gfx, get_entry12_field124(D_0034c73c, kind));
+    o->field_1ec = get_entry12_field124(D_0034c73c, kind);
     func_001604f8(o);
     o->mtx2 = o->mtx;
     o->pos2 = o->pos;
@@ -223,7 +223,7 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     }
     if (o->scale.f[0] * o->scale.f[1] * o->scale.f[2] < 0.0f) o->field_1c8 |= 8;
     if (t3 != -1) {
-        void* e = func_00149338(D_0034c73c, kind);
+        void* e = entry_get_80(D_0034c73c, kind);
         if (e) {
             o->state |= 2;
             func_00161540(o->sub, e);
@@ -278,11 +278,11 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     o->group = a9;
     o->field_1ac = a10;
     o->field_1b0 = 0;
-    func_0031e158(&o->gfx);
-    o->model = func_00149308(D_0034c73c, kind);
+    obj_init_large(&o->gfx);
+    o->model = entry_get_78(D_0034c73c, kind);
     o->gfx = ((void* (*)(Model*, void*))o->model->vt->f[9])(o->model, D_0034c738);
-    func_0011e260(o->gfx, func_00149320(D_0034c73c, kind));
-    o->field_1ec = func_00149320(D_0034c73c, kind);
+    func_0011e260(o->gfx, get_entry12_field124(D_0034c73c, kind));
+    o->field_1ec = get_entry12_field124(D_0034c73c, kind);
     func_001604f8(o);
     o->mtx2 = o->mtx;
     o->pos2 = o->pos;
@@ -311,7 +311,7 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     }
     if (o->scale.f[0] * o->scale.f[1] * o->scale.f[2] < 0.0f) o->field_1c8 |= 8;
     if (t3 != -1) {
-        void* e = func_00149338(D_0034c73c, kind);
+        void* e = entry_get_80(D_0034c73c, kind);
         if (e) {
             o->state |= 2;
             func_00161540(o->sub, e);

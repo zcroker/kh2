@@ -90,7 +90,7 @@ s32 func_001708f8(char*, s32);
 void func_002ce958(void*, s32, s32, s32);
 void func_002ceae8(void*, char*, const char*);
 void Ti__MiniGame__create_task(s32, void*);
-s32 func_002dc7f8(void*);
+s32 get_global_35e958(void*);
 void Ti__MGJump__reset(void*);
 void Ti__Cord__Cord(void*);
 void Ti__Tim2__Tim2(void*);

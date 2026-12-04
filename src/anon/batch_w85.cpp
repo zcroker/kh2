@@ -58,7 +58,7 @@ extern u8 D_003417b0[];
 void kn__Friend__Init(void);  // 0x001123f0: definition moved into src/anon/unit_001117d8.cpp
 
 void func_001dc920(void*);
-void func_00117910(void*, s32);  // entry64_clear_fields
+void entry64_clear_fields(void*, s32);  // entry64_clear_fields
 void func_0018f028(void*);
 void kn__FriendPersonality__dtor_base(void*);
 extern u8 D_003476f0[];
@@ -219,7 +219,7 @@ void Tz__ItemInfo__MakeStockMsg(List282* l, s32 first, s32 count);  // 0x0028285
 void func_0028af18(void*, s32);
 void func_0028b1b0(void*, s32);
 void Tz__Select__SetPageMode(void*, s32);  // obj_set_flag39_bits3000
-void func_0028b248(void*, s32);  // set_field28_half
+void set_field28_half(void*, s32);  // set_field28_half
 union S16U { s16 s; u8 c; };
 union U32U { u32 w; u8 c; };
 struct Obj288 { u8 p0[4]; s16 n; u8 p6[8]; s16 h14; u8 p16[2]; s16 h18; u8 p20[2]; s16 h22; u8 p24[16]; U32U* a; S16U* b; S16U* c; };

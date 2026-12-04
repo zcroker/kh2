@@ -122,7 +122,7 @@ struct Model119830 { u8 pad0[268]; u32 f268; u8 pad1[2548 - 272]; Handle119830 h
 struct Who119830 { u8 pad0[4]; Model119830* model; u8 pad1[1928 - 8]; s32 count; };
 void* func_00111e38(s32) asm("func_00111e38");
 void* kn__Stitch__startEffect(Who119830*, s32, void*, s32, s32, s32, s32, s32) asm("kn__Stitch__startEffect");
-void func_00117b20(Who119830*, void*) asm("func_00117b20");
+void entry64_set_bit10(Who119830*, void*) asm("entry64_set_bit10");
 void kn__Stitch__set_target(Who119830*) asm("kn__Stitch__set_target");
 void* f119830_cam(s32) asm("kn__getCamera");
 void kn__Camera__getPosition(void*, V119830*) asm("kn__Camera__getPosition");
@@ -137,19 +137,19 @@ void kn__Stitch__shotEffect(Who119830* w, s32 kind)
     switch (kind) {
     case 0:
     case 2:
-        func_00117b20(w, kn__Stitch__startEffect(w, 1, w->model, 108, -1, 0, 1, 0));
+        entry64_set_bit10(w, kn__Stitch__startEffect(w, 1, w->model, 108, -1, 0, 1, 0));
         n = 1;
         if ((w->model->f268 & 0x10000) && kind != 2) {
-            func_00117b20(w, kn__Stitch__startEffect(w, 1, leader, 0x4003, -1, 0, 1, 0));
+            entry64_set_bit10(w, kn__Stitch__startEffect(w, 1, leader, 0x4003, -1, 0, 1, 0));
             n = 2;
         }
         break;
     case 1:
     case 3:
-        func_00117b20(w, kn__Stitch__startEffect(w, 1, w->model, 54, -1, 0, 1, 0));
+        entry64_set_bit10(w, kn__Stitch__startEffect(w, 1, w->model, 54, -1, 0, 1, 0));
         n = 1;
         if ((w->model->f268 & 0x10000) && kind != 3) {
-            func_00117b20(w, kn__Stitch__startEffect(w, 1, leader, 0x4003, -1, 0, 1, 0));
+            entry64_set_bit10(w, kn__Stitch__startEffect(w, 1, leader, 0x4003, -1, 0, 1, 0));
             n = 2;
         }
         break;

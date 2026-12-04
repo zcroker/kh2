@@ -11,7 +11,7 @@ struct F116 { u32 c0 : 1; u32 c1 : 1; u32 c2 : 1; u32 rest : 29; };
 }  // namespace n0031b9e0
 
 // Six quadword vectors followed by three s16 indices and state words
-// (reset by func_0031b9e0, written by func_0031e208).
+// (reset by func_0031b9e0, written by gpr_field_update).
 struct Obj0031b9e0 {
     u8 vec[6][16];              // 0x00: cleared to (0,0,0,1)
     s16 field_60;               // 0x60
@@ -35,7 +35,7 @@ typedef char check_Obj0031b9e0_flags_70[(offsetof(Obj0031b9e0, flags_70) == 0x70
 typedef char check_Obj0031b9e0_flags_74[(offsetof(Obj0031b9e0, flags_74) == 0x74) ? 1 : -1];
 typedef char check_Obj0031b9e0_field_80[(offsetof(Obj0031b9e0, field_80) == 0x80) ? 1 : -1];
 
-// Object built by func_0031e158: a DrawParam at 0x8, two matrices, colour bytes.
+// Object built by obj_init_large: a DrawParam at 0x8, two matrices, colour bytes.
 struct Obj0031e158 {
     u32 field_0;                // 0x000
     u8 pad_4[4];                // 0x004
@@ -213,7 +213,7 @@ struct DkObj0034a920 {
     u8 pad_3254[0xc];
     u32 vt_3260;                    // 0x3260
     u8 pad_3264[0x1c];
-    u32 vt_3280;                    // 0x3280: start of a member set up by func_0031d6b0
+    u32 vt_3280;                    // 0x3280: start of a member set up by set_vtbl_3486a8_c
     u8 pad_3284[0x12c];
     DkElem250 elems_33b0[4];        // 0x33b0
 };

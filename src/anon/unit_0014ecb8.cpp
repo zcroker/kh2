@@ -41,7 +41,7 @@ void dk__POLYGONSE__init() {
 
 // 0014ecf8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014ecf8 {
-u32 func_001aec40(...) asm("func_001aec40");
+u32 get_global_1c9408c(...) asm("get_global_1c9408c");
 /*TARGET 0014ecf8*/
 // get_global_1c9408c
 
@@ -50,7 +50,7 @@ u32 func_0014ecf8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 u32 func_0014ecf8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r2 = ((u32(*)())func_001aec40)();
+    r2 = ((u32(*)())get_global_1c9408c)();
     r15 = 0u;
     if (r2 != 0u) {
         r15 = (u32)(s32)(*(s16*)((u32)r2 + (s32)(10)));
@@ -170,8 +170,8 @@ s32 dk__POLYGONSE__calc(s32 id, Vq14* out, u8* direct)
 // 0014f030 (was src/anon/batch_w204.cpp)
 namespace n0014f030 {
 /*TARGET 0014f030*/
-void func_0014f030(float* p, float a, float b, float c) asm("func_0014f030");
-void func_0014f030(float* p, float a, float b, float c) {  // obj_set_lerp_params
+void obj_set_lerp_params(float* p, float a, float b, float c) asm("obj_set_lerp_params");
+void obj_set_lerp_params(float* p, float a, float b, float c) {  // obj_set_lerp_params
     if (c == 0.0f) c = 1.0f;
     float d = (b - a) / c;
     p[0] = a; p[2] = b; p[1] = d;
@@ -913,8 +913,8 @@ void func_0014fba0(void) {
 namespace n0014fbf8 {
 extern u8 D_0034a458 asm("D_0034a458");
 /*TARGET 0014fbf8*/
-u32 func_0014fbf8(u32 a0) asm("_Z13func_0014fbf8j");
-u32 func_0014fbf8(u32 a0) {  // sum_table_shorts
+u32 sum_table_shorts(u32 a0) asm("_Z16sum_table_shortsj");
+u32 sum_table_shorts(u32 a0) {  // sum_table_shorts
     s32 t7 = ((DkInfoBaseLayout*)a0)->table_row;
     if (t7 <= 0) {
         return 0u;
@@ -943,7 +943,7 @@ union S16c {
 // 0x00140480: definition moved into src/anon/unit_0013fca8.cpp
 
 void func_001391c8(void*, s32, s32) asm("func_001391c8");
-s32 func_0014fbf8(void*) asm("func_0014fbf8");
+s32 sum_table_shorts(void*) asm("sum_table_shorts");
 extern S16c D_0034a458[][3] asm("D_0034a458");
 /*TARGET 0014fc40*/
 void dk__INFO_BASE__create(u8* p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) asm("dk__INFO_BASE__create");
@@ -953,7 +953,7 @@ void dk__INFO_BASE__create(u8* p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) {
     DkInfoBaseLayout* o = (DkInfoBaseLayout*)p;
     o->table_row = a1;
     o->table_col = t1;
-    s32 r = func_0014fbf8(p);
+    s32 r = sum_table_shorts(p);
     o->pos_y = r;
     o->field_28 = o->field_2c = (f32)r;
 }
@@ -974,7 +974,7 @@ struct W2381V4 {
 } __attribute__((aligned(16)));
 struct W2381Spring { u8 pad[0x24]; s32 tgt; f32 cur; f32 vel; };
 W2381V4 func_0013f6e8(W2381V4, W2381V4, W2381V4, f32, f32, f32, f32) asm("func_0013f6e8");
-s32 func_0014fbf8(void*) asm("func_0014fbf8");
+s32 sum_table_shorts(void*) asm("sum_table_shorts");
 // Zero three VU0 vectors in one block.
 static inline void w2381_zero3(W2381V4* a, W2381V4* b, W2381V4* c)
 {
@@ -998,7 +998,7 @@ void w2381_ctarget(u32 a0, u32, u32, u32)
     pos.x = c;
     o->vel = c;
     vel.x = c;
-    s32 t = func_0014fbf8(o);
+    s32 t = sum_table_shorts(o);
     if (t != o->tgt) {
         goal.x = (f32)t;
         w2381_spring(pos, goal, vel, 0.4f, 1.2f, 0.5f, 0.1f);
@@ -2061,8 +2061,8 @@ void func_001515b0(u8* p) {
 // 00151690 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00151690 {
 /*TARGET 00151690*/
-f32 func_00151690(u32 a0) asm("_Z13func_00151690j");
-f32 func_00151690(u32 a0) {  // scale_ratio_2888_2880
+f32 scale_ratio_2888_2880(u32 a0) asm("_Z21scale_ratio_2888_2880j");
+f32 scale_ratio_2888_2880(u32 a0) {  // scale_ratio_2888_2880
     f32 f1 = *(volatile f32*)&((DkMissionGaugeLayout*)a0)->max_value;
     f32 f0 = *(volatile f32*)&((DkMissionGaugeLayout*)a0)->cur;
     return (f32)(f0 / f1);
@@ -2193,7 +2193,7 @@ void func_001519b8(u8* p) {
 namespace n001519f8 {
 /* ---- 001519f8 ---- */
 s32 func_0023aa98(void*) asm("func_0023aa98");
-f32 func_00151690(void*) asm("func_00151690");
+f32 scale_ratio_2888_2880(void*) asm("scale_ratio_2888_2880");
 // scale_ratio_2888_2880
 void YI__SEQUENCE__SetScaleY(void*, f32) asm("YI__SEQUENCE__SetScaleY");
 // obj_set_float312_and_flags
@@ -2205,9 +2205,9 @@ void dk__MISSION_GAUGE__updateGauge(u8* p) {
     u8* b = p + 1680;
     u8* c = p + 2064;
     f32 n = (f32)func_0023aa98(p + 2088);
-    YI__SEQUENCE__SetScaleY(a, func_00151690(p));  // obj_set_float312_and_flags
-    YI__SEQUENCE__SetScaleY(b, 1.0f - func_00151690(p));  // obj_set_float312_and_flags
-    func_00138c68(c, (s32)(func_00151690(p) * n), 0);
+    YI__SEQUENCE__SetScaleY(a, scale_ratio_2888_2880(p));  // obj_set_float312_and_flags
+    YI__SEQUENCE__SetScaleY(b, 1.0f - scale_ratio_2888_2880(p));  // obj_set_float312_and_flags
+    func_00138c68(c, (s32)(scale_ratio_2888_2880(p) * n), 0);
 }
 }  // namespace n001519f8
 
@@ -2690,8 +2690,8 @@ void func_00152508(u8* p, u32 a, u32 b, u32 c, u32 d) {
 namespace n00152598 {
 struct Pair32 { u32 a, b; };
 /*TARGET 00152598*/
-u32 func_00152598(u32 a0, s32 i, s32 second, Pair32* tbl) asm("func_00152598");
-u32 func_00152598(u32 a0, s32 i, s32 second, Pair32* tbl) {  // pair_get
+u32 pair_get(u32 a0, s32 i, s32 second, Pair32* tbl) asm("pair_get");
+u32 pair_get(u32 a0, s32 i, s32 second, Pair32* tbl) {  // pair_get
     if (!second) return tbl[i].a;
     return tbl[i].b;
 }
@@ -2702,15 +2702,15 @@ namespace n001525b8 {
 // --- 001525b8
 extern char D_0034a678[] asm("D_0034a678");
 extern char D_0034a698[] asm("D_0034a698");
-u32 func_00152598(u8*, u32, u32, char*) asm("func_00152598");
+u32 pair_get(u8*, u32, u32, char*) asm("pair_get");
 void func_00152508(u8*, u32, u32, u32, u32) asm("func_00152508");
 /*TARGET 001525b8*/
 void func_001525b8(u8* p, s32 mode, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("func_001525b8");
 void func_001525b8(u8* p, s32 mode, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
     u32 r = 0;
     switch (mode) {
-    case 0: r = func_00152598(p, e, c, D_0034a678); break;
-    case 1: r = func_00152598(p, e, c, D_0034a698); break;
+    case 0: r = pair_get(p, e, c, D_0034a678); break;
+    case 1: r = pair_get(p, e, c, D_0034a698); break;
     }
     ((DkSpriteExLayout*)p)->field_1c0 = e;
     ((DkSpriteExLayout*)p)->field_1bc = d;
@@ -2832,13 +2832,13 @@ void func_00152910(u32 a0) {
 namespace n00152990 {
 // 0x0014ad58: definition moved into src/harata/libdk/fade.cpp
 extern u8 D_0034a6b8[] asm("D_0034a6b8");
-u32 func_00152598(u8*, u32, u32, u8*) asm("func_00152598");
+u32 pair_get(u8*, u32, u32, u8*) asm("pair_get");
 void func_00152508(u8*, u32, u32, u32, u32) asm("func_00152508");
 /*TARGET 00152990*/
 void func_00152990(u8* p, u32 a1, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) asm("func_00152990");
 void func_00152990(u8* p, u32 a1, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g)
 {
-    u32 r = func_00152598(p, f, d, D_0034a6b8);
+    u32 r = pair_get(p, f, d, D_0034a6b8);
     ((DkSpriteExLayout*)p)->field_1c0 = f;
     ((DkSpriteExLayout*)p)->field_1bc = e;
     ((DkSpriteExLayout*)p)->field_1b8 = d;

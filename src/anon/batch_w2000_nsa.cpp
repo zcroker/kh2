@@ -32,7 +32,7 @@ void YS__TARGET__make_camera_collision(s32*, PairE*);
 s32 kn__getProjection(s32);
 f32 func_001070a0(s32);
 s32 func_0016a020(s32);
-void func_00162058(f32);
+void to_161f48_arg1(f32);
 static inline f32 normE(VecE* v) {
     f32 len;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, %0\n\tvnop\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)\n\t.set reorder"

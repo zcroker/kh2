@@ -18,7 +18,7 @@ void YS__SACRIFICE__StartPart(void* a, f32 f);  // 0x001c97b0: definition moved 
 void kn__DrawParam__DrawParam(void*);
 void func_00144450(void*);
 void fmatrix_set_identity(void*);
-void func_0031e158(u32* a);  // 0x0031e158: definition moved into src/anon/unit_0031b9e0.cpp
+void obj_init_large(u32* a);  // 0x0031e158: definition moved into src/anon/unit_0031b9e0.cpp
 
 void* func_001063c0(s32, s32);
 void func_002907c0(void*, s32, s32);

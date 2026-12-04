@@ -49,4 +49,4 @@ void kprintf_deci2_putc(int c);  // 0x00306e80: definition moved into src/sdk/kp
 extern char *D_003660cc;
 extern unsigned int func_00305600(void);
 extern int* __errno(void);
-void* func_00305d20(int incr);  // 0x00305d20: definition moved into src/sdk/glue.c
+void* intr_disable_block(int incr);  // 0x00305d20: definition moved into src/sdk/glue.c

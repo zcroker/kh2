@@ -1228,7 +1228,7 @@ struct Obj {
     u32* vtbl;
 
 };
-s32 func_001d7f40(u32) asm("func_001d7f40");
+s32 find_slot_by_byte(u32) asm("find_slot_by_byte");
 typedef u32 (*Fn001c9110)(u32);
 struct Arg {
     u8 pad[40];
@@ -1251,7 +1251,7 @@ u32 func_00176fb0(u32 a0) {
     }
 
     a0 = t7;
-    s32 v0 = func_001d7f40(a0);  // find_slot_by_byte
+    s32 v0 = find_slot_by_byte(a0);  // find_slot_by_byte
     if (v0 < 0) {
         return t6;
     }
@@ -1916,7 +1916,7 @@ typedef void (*VFn)(void*);
 void func_00102c18(u32, u32, void (*)(void)) asm("func_00102c18");
 
 // Increment a saturating (max 100) byte counter.
-void func_00177a38(u8* p) {  // obj_inc_counter
+void obj_inc_counter(u8* p) {  // obj_inc_counter
     if (p[0xb04] < 100) p[0xb04]++;
 }
 }  // namespace p57
@@ -1932,11 +1932,11 @@ void func_00177a58(u8* p) {
 
 // 00177a78 (src/anon/batch_w21.cpp)
 namespace p59 {
-void func_00177a38(void*) asm("func_00177a38");
+void obj_inc_counter(void*) asm("obj_inc_counter");
 typedef void (*JumpFn)(void*, void*, s32);
 
 void func_00177a78(u8* p) {
-    func_00177a38(p);
+    obj_inc_counter(p);
     if (p[2821] < 100) p[2821]++;
 }
 }  // namespace p59
@@ -1945,7 +1945,7 @@ void func_00177a78(u8* p) {
 namespace p60 {
 u8* func_00177860(u8*) asm("func_00177860");
 void func_00177a78(u8*) asm("func_00177a78");
-void func_00177a38(u8*) asm("func_00177a38");
+void obj_inc_counter(u8*) asm("obj_inc_counter");
 void YS__PARTY__reset_combo(u8*) asm("YS__PARTY__reset_combo");  // set_bytes_2820_2821
 
 u8 func_00177ab8(u8* p, u8 force) {
@@ -1959,7 +1959,7 @@ u8 func_00177ab8(u8* p, u8 force) {
     }
     f = YS_PARTY(p)->flags_160;
     if ((f & 0x400) && force) {
-        func_00177a38(p);
+        obj_inc_counter(p);
         goto done;
     }
     {

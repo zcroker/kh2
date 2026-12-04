@@ -6,7 +6,7 @@ s32 func_00225b50(s16);
 s32 func_00225e48(void);
 void func_002278e0(void*);
 void func_002326d0(void*);
-void func_00232718(void);
+void decrement_global_clamped(void);
 s32 func_002baa20(s32);
 void func_002baa48(s32);
 typedef struct Obj_w { s32 a; s32 type; u8 pad[0xc]; s32 h; } Obj_w;

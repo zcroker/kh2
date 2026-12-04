@@ -5,7 +5,7 @@
 namespace g0017e858 {
 void func_0031cc28(void*) asm("_Z13func_0031cc28Pv");
 void func_00144490(f32, f32, f32, f32, f32, f32, void*) asm("func_00144490");
-void func_0017fdf8(void*) asm("func_0017fdf8");
+void clear_vec_at160(void*) asm("clear_vec_at160");
 struct E7e9d0 { u8 pad[0x10]; u8 sub[4]; };
 struct P7e9d0 { s32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24, f28; u8 p2c[0x10];
   s32 f3c[2]; E7e9d0 e44[4]; s32 f94, f98; u8 p9c[0x14]; f32 vb0[4]; u8 pc0[0x10]; s32 fd0, fd4;
@@ -41,7 +41,7 @@ void func_0017e858(P7e9d0* p, s32 a1) {
         } while (--i != -1);
     }
     p->f148 = 0; p->f190 = 0; p->f18c = 0; p->f194 = 0; p->f1b8 = 0;
-    func_0017fdf8(p);
+    clear_vec_at160(p);
     {
         s32 i;
         for (i = 0; i < 16; i++) p->a14c[i] = -1;
@@ -53,7 +53,7 @@ void func_0017e858(P7e9d0* p, s32 a1) {
 namespace n0017e9d0 {
 void func_0031cc28(void*) asm("_Z13func_0031cc28Pv");
 void func_00144490(f32, f32, f32, f32, f32, f32, void*) asm("func_00144490");
-void func_0017fdf8(void*) asm("func_0017fdf8");
+void clear_vec_at160(void*) asm("clear_vec_at160");
 struct E7e9d0 { u8 pad[0x10]; u8 sub[4]; };
 struct P7e9d0 { s32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24, f28; u8 p2c[0x10];
   s32 f3c[2]; E7e9d0 e44[4]; s32 f94, f98; u8 p9c[0x14]; f32 vb0[4]; u8 pc0[0x10]; s32 fd0, fd4;
@@ -89,7 +89,7 @@ void func_0017e9d0(P7e9d0* p, s32 a1) {
         } while (--i != -1);
     }
     p->f148 = 0; p->f190 = 0; p->f18c = 0; p->f194 = 0; p->f1b8 = 0;
-    func_0017fdf8(p);
+    clear_vec_at160(p);
     {
         s32 i;
         for (i = 0; i < 16; i++) p->a14c[i] = -1;

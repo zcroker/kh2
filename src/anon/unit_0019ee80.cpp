@@ -392,8 +392,8 @@ u32 func_0019f5a8(u32 a0) {
 // ---- 0019f5d8 from src/anon/batch_w15.cpp
 namespace n0019f5d8 {
 struct Pair12 { u32 a; u32 b; u32 c; };
-Pair12* func_0019f5d8(Pair12* e, u32 a, u32 b) asm("func_0019f5d8");
-Pair12* func_0019f5d8(Pair12* e, u32 a, u32 b) {
+Pair12* find_entry12_pair(Pair12* e, u32 a, u32 b) asm("find_entry12_pair");
+Pair12* find_entry12_pair(Pair12* e, u32 a, u32 b) {
     for (int i = 0; i < 8; i++) {
         if (e[i].a == a && e[i].b == b) return &e[i];
     }
@@ -410,7 +410,7 @@ void func_0019f610(u32 a0, u32 a1, u32 a2) {
     u32 s2 = a2;
     u32 v0;
 
-    v0 = func_0019f5d8(s0);
+    v0 = find_entry12_pair(s0);
     if (v0 == 0) {
         v0 = func_0019f5a8(s0);
     }
@@ -429,7 +429,7 @@ void func_0019f670(u32 a0, u32 a1, u32 a2) {
     u32 s2 = a2;
     u32 v0;
 
-    v0 = func_0019f5d8(s0);
+    v0 = find_entry12_pair(s0);
     if (v0 == 0) {
         v0 = func_0019f5a8(s0);
     }
@@ -441,10 +441,10 @@ void func_0019f670(u32 a0, u32 a1, u32 a2) {
 
 // ---- 0019f6c8 from src/anon/tiny_auto80_queue.cpp
 namespace n0019f6c8 {
-u32 func_0019f5d8(...) asm("func_0019f5d8");
+u32 find_entry12_pair(...) asm("find_entry12_pair");
 void func_0019f6c8(void) asm("_Z13func_0019f6c8v");
 void func_0019f6c8(void) {
-    u32 v0 = func_0019f5d8();
+    u32 v0 = find_entry12_pair();
     if (v0 != 0u) {
         *(u32*)((u32)v0 + (s32)0) = 0u;
     }

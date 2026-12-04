@@ -31,7 +31,7 @@ static inline f32 w1959_dist(const W1959V& a, const W1959V& b) {
 extern "C" {
 extern W1959Item* D_0034aa90;
 extern s32 D_0034aa94;
-s32 func_00163268(W1959Sphere*, W1959V*, f32*);
+s32 vec3_distance(W1959Sphere*, W1959V*, f32*);
 s32 func_001632c0(W1959Sphere*, W1959V*, W1959V*);
 s32 func_0015a8d0(W1959V* seg, W1959V* out);  // 0x0015a8d0: definition moved into src/anon/unit_0015a810.cpp
 }

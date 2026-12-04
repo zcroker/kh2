@@ -181,7 +181,7 @@ extern u8 D_0034c6e0[] asm("D_0034c6e0");
 extern u8 D_00349dc0[] asm("D_00349dc0");
 extern u8 D_00348d58[] asm("D_00348d58");
 void func_0031bab8(u8*) asm("func_0031bab8");
-void func_0031baa8(u8*) asm("func_0031baa8");
+void set_vtbl_3486a8_b(u8*) asm("set_vtbl_3486a8_b");
 void func_001070e8(u8*) asm("func_001070e8");
 void func_00106ac8(u8*) asm("func_00106ac8");
 void func_001459e0(u8* t) asm("func_001459e0");
@@ -211,7 +211,7 @@ void func_001459e0(u8* t) {
     ((OctDrawFile*)t)->vtbl_790 = D_0034c6e0;
     func_0031bab8(t + 2352);
     ((OctDrawFile*)t)->vtbl_820 = D_00349dc0;
-    func_0031baa8(t + 2080);
+    set_vtbl_3486a8_b(t + 2080);
     ((OctDrawFile*)t)->vtbl_790 = D_00348d58;
     if (t + 624 != 0) {
         u8* p = t + 1904;
@@ -239,7 +239,7 @@ extern u8 D_0034c6e0[] asm("D_0034c6e0");
 extern u8 D_00349dc0[] asm("D_00349dc0");
 extern u8 D_00348d58[] asm("D_00348d58");
 void func_0031bab8(u8*) asm("func_0031bab8");
-void func_0031baa8(u8*) asm("func_0031baa8");
+void set_vtbl_3486a8_b(u8*) asm("set_vtbl_3486a8_b");
 // set_vtbl_3486a8_b
 void func_001070e8(u8*) asm("func_001070e8");
 void func_00106ac8(u8*) asm("func_00106ac8");
@@ -258,7 +258,7 @@ void dk__OctDrawFile__dtor(u8* o) {
     ((OctDrawFile*)o)->vtbl_790 = D_0034c6e0;
     func_0031bab8(o + 2352);
     ((OctDrawFile*)o)->vtbl_820 = D_00349dc0;
-    func_0031baa8(o + 2080);  // set_vtbl_3486a8_b
+    set_vtbl_3486a8_b(o + 2080);  // set_vtbl_3486a8_b
     ((OctDrawFile*)o)->vtbl_790 = D_00348d58;
     if (o + 624 != 0) {
         E80* p = (E80*)(o + 624) + 16;
@@ -282,7 +282,7 @@ void dk__OctDrawFile__dtor(u8* o) {
 
 // 00145b90 (was src/anon/batch_w61.cpp)
 namespace n00145b90 {
-void func_00145c68(void*, u8) asm("func_00145c68");
+void array_find_byte(void*, u8) asm("array_find_byte");
 struct E28 { u8 b0; u8 pad[27]; };
 struct S145 { u8 pad[8]; E28* arr; u8 pad2[8]; s32 n; };
 /*TARGET 00145b90*/
@@ -292,7 +292,7 @@ void func_00145b90(S145* a0, u64 mask) {
     for (s32 i = 0; i < n; i++) a0->arr[i].b0 = 0;
     for (s32 i = 0; i < 64; i++) {
         u64 bit = (u64)1 << i;
-        if (mask & bit) func_00145c68(a0, i);
+        if (mask & bit) array_find_byte(a0, i);
     }
 }
 }  // namespace n00145b90
@@ -326,9 +326,9 @@ struct Ent28 { u8 flag; u8 id; u8 pad[26]; };
 struct EntList { u8 pad[8]; Ent28* ents; u8 pad2[8]; s32 count; };
 /*TARGET 00145c68*/
 // Sets the flag of every entry with the given id.
-void func_00145c68(EntList* l, u8 id) asm("func_00145c68");
+void array_find_byte(EntList* l, u8 id) asm("array_find_byte");
 // Sets the flag of every entry with the given id.
-void func_00145c68(EntList* l, u8 id) {  // array_find_byte
+void array_find_byte(EntList* l, u8 id) {  // array_find_byte
     s32 n = l->count;
     s32 i;
     for (i = 0; i < n; i++) {
@@ -420,7 +420,7 @@ W1681Cam* kn__getProjection(s32) asm("kn__getProjection");
 W1681Rec* kn__getCamera(s32) asm("kn__getCamera");
 W1681Mtx* W1681_camView(W1681Cam*) asm("_ZN2dk11ViewFrustum9setMatrixERKN2kn7FMatrixE");
 W1681Mtx* W1681_camClip(W1681Cam*) asm("_ZN2kn10Projection19getViewClipGsMatrixEv");
-void func_00146680(W1681Mtx*, const W1681Mtx*) asm("func_00146680");
+void copy_quad4_if_diff(W1681Mtx*, const W1681Mtx*) asm("copy_quad4_if_diff");
 /*TARGET 00145cb0*/
 // Takes a snapshot of the current camera and the current record, and precomputes the products.
 void dk__OctDrawFile__calcViewFrustumMatrix(W1681Obj* o) asm("dk__OctDrawFile__calcViewFrustumMatrix");
@@ -438,8 +438,8 @@ void dk__OctDrawFile__calcViewFrustumMatrix(W1681Obj* o)
     d->v70 = r->v70;
     d->f80 = r->f80;
     o->worldMul = W1681Mul(o->cam.world, d->m);
-    func_00146680(&o->viewMul, &W1681Mul(view, d->m));
-    func_00146680(&o->clipMul, &W1681Mul(clip, d->m));
+    copy_quad4_if_diff(&o->viewMul, &W1681Mul(view, d->m));
+    copy_quad4_if_diff(&o->clipMul, &W1681Mul(clip, d->m));
 }
 }  // namespace n00145cb0
 
@@ -493,10 +493,10 @@ namespace n00146100 {
 /*TARGET 00146100*/
 // 0x0013dd18: definition moved into src/anon/unit_0013a8b8.cpp
 
-void func_00146100(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00146100jjjj");
+void array_push_short(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16array_push_shortjjjj");
 // 0x0013dd18: definition moved into src/anon/unit_0013a8b8.cpp
 
-void func_00146100(u32 a0, u32 a1, u32 a2, u32 a3) {  // array_push_short
+void array_push_short(u32 a0, u32 a1, u32 a2, u32 a3) {  // array_push_short
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13 = 0u, r14 = 0u, r15 = 0u;
     r14 = *(u32*)((u32)r5 + (s32)(0));
     r6 = (u32)(r6 << 16);
@@ -516,14 +516,14 @@ namespace n00146128 {
 
 // 00146128
 s32 func_00146730(void*, void*) asm("func_00146730");
-void func_00146100(void*, s32*, s16) asm("func_00146100");
+void array_push_short(void*, s32*, s16) asm("array_push_short");
 /*TARGET 00146128*/
 void func_00146128(u8* self, s32* cnt, s16 idx) asm("func_00146128");
 void func_00146128(u8* self, s32* cnt, s16 idx)
 {
     switch (func_00146730(self + 560, ((OctDrawFile*)self)->ents28 + idx * 28 + 4)) {
     case 0: break;
-    case 1: func_00146100(self, cnt, idx); break;
+    case 1: array_push_short(self, cnt, idx); break;
     case 2: ((OctDrawFile*)self)->idx_list[*cnt] = idx | 0x8000; (*cnt)++; break;
     }
 }
@@ -561,7 +561,7 @@ struct Y265q { u8 pad[44]; N265q* head; };
 void func_001471d8(u8*, N265q*) asm("func_001471d8");
 void func_00147210(u8*, N265q*) asm("func_00147210");
 void dk__Aabbox__generateVertex8(u8*, V265q*) asm("dk__Aabbox__generateVertex8");
-s32 func_001466b0(u8*, V265q*) asm("func_001466b0");
+s32 mat4_transform_vecs(u8*, V265q*) asm("mat4_transform_vecs");
 /*TARGET 00146250*/
 // mat4_transform_vecs
 void dk__OctDrawFile__drawObject(u8* a, Y265q* y) asm("dk__OctDrawFile__drawObject");
@@ -584,12 +584,12 @@ void dk__OctDrawFile__drawObject(u8* a, Y265q* y) {
                 mp = m;
                 dk__Aabbox__generateVertex8(n->d, m);
             }
-            r = func_001466b0(a + 496, mp);  // mat4_transform_vecs
+            r = mat4_transform_vecs(a + 496, mp);  // mat4_transform_vecs
             if (r == 1) goto A;
             if (r < 2) continue;
             if (r != 2) continue;
             if (!(n->fl & 0x20)) goto A;
-            r2 = func_001466b0(a + 560, mp);  // mat4_transform_vecs
+            r2 = mat4_transform_vecs(a + 560, mp);  // mat4_transform_vecs
             if (r2 == 1) goto A;
             if (r2 < 2) continue;
             if (r2 != r) continue;
@@ -620,7 +620,7 @@ struct Vq81 {
 struct Node146 { s16 child[8]; Vq81 v; u8 pad20[8]; s16 start, end; u8 pad[4]; };
 struct Tree146 { u32 a; Node146* nodes; u8* items; };
 s32 dk__OctDrawFile__occlusionCulling(Tree146*, Vq81*) asm("dk__OctDrawFile__occlusionCulling");
-void func_00146100(Tree146*, u32, s16) asm("func_00146100");
+void array_push_short(Tree146*, u32, s16) asm("array_push_short");
 void func_001461f0(Tree146*, Node146*) asm("func_001461f0");
 /*TARGET 00146390*/
 void func_00146390(Tree146* t, s32 idx, u32 arg) asm("func_00146390");
@@ -631,7 +631,7 @@ void func_00146390(Tree146* t, s32 idx, u32 arg) {
     s32 end = n->end;
     s32 i;
     for (i = n->start; i < end; i++) {
-        if (t->items[i * 28]) func_00146100(t, arg, i);
+        if (t->items[i * 28]) array_push_short(t, arg, i);
     }
     func_001461f0(t, n);
     for (j = 0; j < 8; j++) {
@@ -649,7 +649,7 @@ struct Tree14 { u8 pad[4]; Node14* nodes; Item14* items; u8 pad2[484]; u8 view[1
 s32 func_00146730(void*, void*) asm("func_00146730");
 void func_00146390(Tree14*, s32, void*) asm("func_00146390");
 s32 dk__OctDrawFile__occlusionCulling(Tree14*, void*) asm("dk__OctDrawFile__occlusionCulling");
-void func_00146100(Tree14*, void*, s16) asm("func_00146100");
+void array_push_short(Tree14*, void*, s16) asm("array_push_short");
 void func_00146128(Tree14*, void*, s16) asm("func_00146128");
 void dk__OctDrawFile__drawObject(Tree14*, Node14*) asm("dk__OctDrawFile__drawObject");
 /*TARGET 00146498*/
@@ -673,7 +673,7 @@ void dk__OctDrawFile__drawTree(Tree14* t, s32 idx, void* arg)
             if (it->on) {
                 switch (func_00146730(t->view, it->box)) {
                 case 0: break;
-                case 1: func_00146100(t, arg, i); break;
+                case 1: array_push_short(t, arg, i); break;
                 case 2: func_00146128(t, arg, i); break;
                 }
             }
@@ -695,11 +695,11 @@ namespace n00146680 {
 // 0x00123d10: definition moved into src/anon/unit_00123990.cpp
 
 // 64-byte (matrix) copy src -> dst unless they are the same.
-void func_00146680(u8* dst, u8* src) asm("func_00146680");
+void copy_quad4_if_diff(u8* dst, u8* src) asm("copy_quad4_if_diff");
 // 0x00123d10: definition moved into src/anon/unit_00123990.cpp
 
 // 64-byte (matrix) copy src -> dst unless they are the same.
-void func_00146680(u8* dst, u8* src) {  // copy_quad4_if_diff
+void copy_quad4_if_diff(u8* dst, u8* src) {  // copy_quad4_if_diff
     if (dst != src) {
         asm volatile(
             "lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\t"
@@ -715,10 +715,10 @@ struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 /*TARGET 001466b0*/
 // Clip-tests 8 points against the matrix m: 0 = all outside one plane,
 // 2 = partially clipped, 1 = all inside.
-s32 func_001466b0(Vec4* m, Vec4* v) asm("func_001466b0");
+s32 mat4_transform_vecs(Vec4* m, Vec4* v) asm("mat4_transform_vecs");
 // Clip-tests 8 points against the matrix m: 0 = all outside one plane,
 // 2 = partially clipped, 1 = all inside.
-s32 func_001466b0(Vec4* m, Vec4* v) {  // mat4_transform_vecs
+s32 mat4_transform_vecs(Vec4* m, Vec4* v) {  // mat4_transform_vecs
     u32 orr = 0, andd = 63;
     for (s32 i = 0; i < 8; i++, v++) {
         u32 c;
@@ -740,7 +740,7 @@ namespace n00146730 {
 struct E16 { u32 w[4]; ~E16() {} } __attribute__((aligned(16)));
 void wtarget_00146730(u32 a, u32 b) asm("_Z16wtarget_00146730jjjj");
 void dk__Aabbox__generateVertex8(u32, E16*) asm("dk__Aabbox__generateVertex8");
-void func_001466b0(u32, E16*) asm("func_001466b0");
+void mat4_transform_vecs(u32, E16*) asm("mat4_transform_vecs");
 /*TARGET 00146730*/
 // 0x00140ce8: definition moved into src/anon/unit_0013fca8.cpp
 
@@ -750,7 +750,7 @@ void wtarget_00146730(u32 a, u32 b) asm("_Z16wtarget_00146730jjjj");
 void wtarget_00146730(u32 a, u32 b) {
     E16 buf[8];
     dk__Aabbox__generateVertex8(b, buf);
-    func_001466b0(a, buf);  // mat4_transform_vecs
+    mat4_transform_vecs(a, buf);  // mat4_transform_vecs
 }
 }  // namespace n00146730
 

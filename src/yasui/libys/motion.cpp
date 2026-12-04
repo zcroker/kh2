@@ -963,7 +963,7 @@ u32 W1638_copy_pose(u32, u32) asm("_Z13func_00127a88Pv");
 void W1638_matrix_swap(u32) asm("_ZN2kn8ModelObj10matrixSwapEv");
 void YS__MOTION__dtor(W1638Motion*) asm("YS__MOTION__dtor");
 void func_0017fff8(W1638Motion*) asm("func_0017fff8");
-void func_0017fdf8(W1638Motion*) asm("func_0017fdf8");
+void clear_vec_at160(W1638Motion*) asm("clear_vec_at160");
 void YS__MOTION__make_ik_adjust(W1638Motion*, W1638Node*) asm("YS__MOTION__make_ik_adjust");
 void func_00124b10(u32, W1638Mtx*) asm("func_00124b10");
 u32 YS__LOOKAT__make_to_face(u8*) asm("YS__LOOKAT__make_to_face");
@@ -995,7 +995,7 @@ void YS__MOTION__exec(W1638Motion* m) {
         } else {
             func_0017fff8(m);
         }
-        func_0017fdf8(m);
+        clear_vec_at160(m);
         m->fstop = 0;
     }
     func_0017fef0(m, m->time);
@@ -1208,7 +1208,7 @@ namespace g32 {
 void func_00102c18(s32, s32, void (*)(void*)) asm("func_00102c18");
 
 // Zero the 16-byte vector at +0xa0 (VU0).
-void func_0017fdf8(u8* p) {  // clear_vec_at160
+void clear_vec_at160(u8* p) {  // clear_vec_at160
     asm volatile(".set noreorder\n\tvsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)\n\t.set reorder"
                  : : "r"(YS_MOTION(p)->field_a0) : "memory");
 }
@@ -1290,7 +1290,7 @@ static inline Node160* Next160(Node160* n) {
     if (!n) return D_004f3b38;
     return n->next;
 }
-f32 func_002f8b00(f32, f32) asm("func_002f8b00");  // to_2f9a38
+f32 to_2f9a38(f32, f32) asm("to_2f9a38");  // to_2f9a38
 struct Obj17f { u8 pad[160]; Vq pos; Vq rot; };
 Vq func_0017fe10(Obj17f*) asm("func_0017fe10");
 

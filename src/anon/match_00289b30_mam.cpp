@@ -13,6 +13,6 @@ struct ListCur {
     u8 wrap;
 };
 extern "C" {
-s32 func_0028b1c0(ListCur*, s32);
+s32 test_bit_field32(ListCur*, s32);
 s32 func_00289b30(ListCur* o, s16* cur, s16* top);  // 0x00289b30: definition moved into src/anon/unit_00288b00.cpp
 }

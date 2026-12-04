@@ -49,10 +49,10 @@ struct Path2cbf70 {
 };
 
 s32 func_002cb918(Path2cbf70*);
-s32 func_002cb920(Path2cbf70*);
+s32 get_sum_fields_minus1(Path2cbf70*);
 V2cbf70* Ti__Path__calc_curve_pos(Path2cbf70*, s32);
 V2cbf70 func_002cb938(Path2cbf70*, f32);
-V2cbf70 func_002cd910(Path2cbf70*, f32);
+V2cbf70 split_float_call(Path2cbf70*, f32);
 f32 Ti__Path__calc_current_condition(Path2cbf70*, V2cbf70*);
 void Ti__Path__reverse_way(Path2cbf70*, V2cbf70*);
 void Ti__Path__reset_current(Path2cbf70*, V2cbf70*, f32);

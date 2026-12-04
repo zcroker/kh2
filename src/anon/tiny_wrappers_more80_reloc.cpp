@@ -17,7 +17,7 @@ u32 kn__Vif1PacketBuffer__setGsRegisterPacket(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__closeGsRegisterPacket(u32, u32, u32, u32);
 u32 func_00133b78(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__addGsDirectPacket(u32, u32, u32, u32);
-u32 func_00133bb8(u32, u32, u32, u32);  // forward_sub24_to_133848
+u32 forward_sub24_to_133848(u32, u32, u32, u32);  // forward_sub24_to_133848
 u32 kn__Vif1__addGsDirectPacket(u32, u32, u32, u32);
 u32 func_0013dbe0(u32, u32, u32, u32);
 u32 func_0013dc38(u32, u32, u32, u32);
@@ -125,7 +125,7 @@ extern u8 D_01e2a410;
 
 // 00105d78: moved to src/common/shop.cpp
 
-u32 func_0010a5f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0010a5f0: moved to src/anon/unit_00109c30.cpp
+u32 register_static_buffer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0010a5f0: moved to src/anon/unit_00109c30.cpp
 
 u32 func_0010ab80(u32 a0, u32 a1, u32 a2, u32 a3);  // 0010ab80: moved to src/anon/unit_0010a918.cpp
 
@@ -173,7 +173,7 @@ u32 func_00140cc8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00140cc8: definition mo
 
 u32 dk__Octree__insertDrawObject(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143398: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_001433c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001433c0: definition moved into src/anon/unit_00142c90.cpp
+u32 state_set_slot(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001433c0: definition moved into src/anon/unit_00142c90.cpp
 
 u32 func_001434d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001434d0: definition moved into src/anon/unit_00142c90.cpp
 
@@ -215,7 +215,7 @@ u32 func_001c0248(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c0248: definition mo
 u32 YS__PREF__Player(u32 a0, u32 a1, u32 a2, u32 a3);
 
 // 001ce300: moved to src/anon/unit_001cd660.cpp
-u32 func_001ce300(u32 a0, u32 a1, u32 a2, u32 a3);
+u32 to_1ce2a0_index_minus1(u32 a0, u32 a1, u32 a2, u32 a3);
 
 // 001ce328: moved to src/anon/unit_001cd660.cpp
 u32 YS__PREF__Party(u32 a0, u32 a1, u32 a2, u32 a3);

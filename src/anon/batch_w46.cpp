@@ -128,8 +128,8 @@ void func_001d6ae0(u32);
 void YS__INDICATION__hide(u32);
 // 0017a418: moved to src/yasui/libys/player.cpp
 
-// ---- 0017ce10: wrap an angle into [-pi, pi] (func_002f8b00 = fmodf)
-f32 func_002f8b00(f32, f32);  // to_2f9a38
+// ---- 0017ce10: wrap an angle into [-pi, pi] (to_2f9a38 = fmodf)
+f32 to_2f9a38(f32, f32);  // to_2f9a38
 // 0017ce10: moved to src/anon/unit_0017c400.cpp
 
 // ---- 0017fef0: move to the new position, accumulating the delta into rot and wrapping rot.w

@@ -62,8 +62,8 @@ namespace n00145580 {
 // 0x00141988: definition moved into src/anon/unit_00141458.cpp
 
 // Overlap test of two s16 boxes {min xyz, max xyz}.
-s32 func_00145580(s16* a, s16* b) asm("func_00145580");
-s32 func_00145580(s16* a, s16* b) {  // cmp_halfword_triples
+s32 cmp_halfword_triples(s16* a, s16* b) asm("cmp_halfword_triples");
+s32 cmp_halfword_triples(s16* a, s16* b) {  // cmp_halfword_triples
     if (a[3] < b[0]) return 0;
     if (a[0] > b[3]) return 0;
     if (a[4] < b[1]) return 0;

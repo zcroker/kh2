@@ -97,7 +97,7 @@ void func_001609e0(void);
 void func_00160a90(void);
 extern void* D_004f3b30;
 extern void* D_0032b91c;
-void func_00168958(void*, s32, u32);  // obj_init_name_string
+void obj_init_name_string(void*, s32, u32);  // obj_init_name_string
 Vec4 YS__OBJ__get_target_pos(void*);
 s32 YS__BGHIT__check_line(Vec4*, Vec4*, Vec4*, s32);
 void YS__PRIZE__Appear(Vec4*, s32);
@@ -175,7 +175,7 @@ void Ti__Afp__Data__calc_matrix(u32, u8*, f32);
 extern u8* D_01e2bfa0;
 
 // Clears a 3-quadword GS packet and fills in its GIFtags and A+D register ids.
-void func_00108398(Pkt* p);  // 00108398: moved to src/anon/unit_00108068.cpp
+void clear_quads_set_flags(Pkt* p);  // 00108398: moved to src/anon/unit_00108068.cpp
 
 f32 kn__FriendPersonality__getMoveRangeHi(Tbl* t, s32 i, u8 a, u8 b);  // 0x00114328: definition moved into src/anon/unit_001142a0.cpp
 
@@ -235,7 +235,7 @@ void func_00202ba0(Vec4* out, Vec4* a, Vec4* b, f32 t);  // 0x00202ba0: definiti
 
 union FU { u32 u; f32 f; };
 // VU0 random float: reseed/step R five times. Hand-written VU0 assembly.
-f32 func_00209fb8(void);  // 0x00209fb8: definition moved into src/anon/unit_00209d68.cpp
+f32 vu_const_5f_c(void);  // 0x00209fb8: definition moved into src/anon/unit_00209d68.cpp
 
 // Rotation about Z from a 16-bit angle (4096-entry sine table).
 void ppp_rot_matrix_z(f32* m, u32 ang);  // 0x0021ead0: definition moved into src/anon/unit_0021e988.cpp
@@ -264,7 +264,7 @@ f32* Ti__Path__get_next_movement(f32* out, u8* p);  // 0x002cbca0: definition mo
 
 void Ti__MGHachimitsuPo__set_run_effect(u8* o, s32 id);  // 0x002dc1b8: definition moved into src/anon/unit_002da040.cpp
 
-void func_002dea00(u8* o, f32 a, f32 b);  // 0x002dea00: definition moved into src/anon/unit_002de3c8.cpp
+void obj_init_with_floats(u8* o, f32 a, f32 b);  // 0x002dea00: definition moved into src/anon/unit_002de3c8.cpp
 
 void Ti__Afp__calc_all_matrix(List64* l, f32 x);  // 0x002e7108: definition moved into src/anon/unit_002e5f70.cpp
 

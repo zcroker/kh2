@@ -26,7 +26,7 @@ void MENU__SetPauseExitCallBack(s32);  // set_hook_ptr
 void func_0014c9d8(s32);
 void func_0014df88(void);
 void func_0014e0d8(void);
-void func_0023ed90(void);  // set_global_byte1
+void set_global_byte1(void);  // set_global_byte1
 s32 func_001050c8(void);
 s32 func_00104288(void);
 s32 func_00104600(void);
@@ -113,7 +113,7 @@ extern "C" {
 s32 func_00146730(void*, void*);
 void func_00146390(Tree14*, s32, void*);
 s32 dk__OctDrawFile__occlusionCulling(Tree14*, void*);
-void func_00146100(Tree14*, void*, s16);
+void array_push_short(Tree14*, void*, s16);
 void func_00146128(Tree14*, void*, s16);
 void dk__OctDrawFile__drawObject(Tree14*, Node14*);
 // Recursively visits a node tree against a view volume, handling items of partly visible nodes.
@@ -133,7 +133,7 @@ extern SObj14 D_003498f0;
 extern SObj14 D_00349a00;
 extern void* D_00349b40[];
 void func_0014a950(SObj14*);
-void func_0031bb08(SObj14*);  // set_vtbl_3486a8
+void set_vtbl_3486a8(SObj14*);  // set_vtbl_3486a8
 void func_0014aed0(int init, int prio) asm("_Z13func_0014aed0ii");
 }
 // Static construction / destruction of this unit's seven global objects.
@@ -279,7 +279,7 @@ void func_00287b08(s32);
 void func_00252618(void);
 void func_00287da0(void);
 s32 func_00288040(void);
-void func_00288018(void);  // global_zero_4dwords
+void global_zero_4dwords(void);  // global_zero_4dwords
 // Menu update: handles the confirm/close states and dispatches the chosen entry.
 void Tz__CANA__ControlSel(void);  // 0x00251780: definition moved into src/anon/unit_00250fb8.cpp
 }
@@ -305,7 +305,7 @@ void func_00287da0(void);
 s32 func_00287dc0(void);
 void Tz__MenuObj__DestroyObj(s32);
 s32 func_00288040(void);
-void func_00288018(void);  // global_zero_4dwords
+void global_zero_4dwords(void);  // global_zero_4dwords
 void func_0026d960(void);
 // Menu update for this list: close handling, cursor feedback and entry dispatch.
 void Tz__CmParty__Ctrl2ndSel(void);  // 0x0026c818: definition moved into src/anon/unit_0026c450.cpp
@@ -327,7 +327,7 @@ extern void* D_0035f14c;
 extern u8 D_00373d78[];
 extern u8 D_00373d80[];
 extern Sys27* D_00347f80;
-Pt27* func_00276fa8(void);  // global_ptr_by_flag2
+Pt27* global_ptr_by_flag2(void);  // global_ptr_by_flag2
 void* func_0023ee30(s32);
 void func_0031a838(void*);
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*);  // obj_ctor_36eac8

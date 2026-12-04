@@ -32,14 +32,14 @@ struct MgJumpConfig {
     f32 voice_param;        // 0xcc, f32 argument of Ti::play_voice_rand
     u8 pad_0xd0[0x8];
     f32 tigger_step;        // 0xd8, x step per direction in ACTION_PO_JUMP_TIGGER::control
-    f32 tigger_start_a;     // 0xdc, first float of func_002deac0 in Tigger start/on_land
-    f32 tigger_start_b;     // 0xe0, second float of func_002deac0 in Tigger start/on_land
+    f32 tigger_start_a;     // 0xdc, first float of set_float24_scaled in Tigger start/on_land
+    f32 tigger_start_b;     // 0xe0, second float of set_float24_scaled in Tigger start/on_land
     f32 tigger_way_a;       // 0xe4, first float of ACTION_PO_JUMP::decide_way (Tigger)
     f32 tigger_way_b;       // 0xe8, second float of ACTION_PO_JUMP::decide_way (Tigger)
     f32 tigger_near_dist;   // 0xec, distance check against the player (Tigger)
     f32 roo_step;           // 0xf0, x step per direction in ACTION_PO_JUMP_ROO::control
-    f32 roo_start_a;        // 0xf4, first float of func_002deac0 in Roo start/on_land
-    f32 roo_start_b;        // 0xf8, second float of func_002deac0 in Roo start/on_land
+    f32 roo_start_a;        // 0xf4, first float of set_float24_scaled in Roo start/on_land
+    f32 roo_start_b;        // 0xf8, second float of set_float24_scaled in Roo start/on_land
     f32 roo_way_a;          // 0xfc, first float of ACTION_PO_JUMP::decide_way (Roo)
     f32 roo_way_b;          // 0x100, second float of ACTION_PO_JUMP::decide_way (Roo)
     f32 roo_near_dist;      // 0x104, distance check against the player (Roo)

@@ -99,7 +99,7 @@ s32 ctarget_00195468(u32 a, u32 key, u32, u32);  // 0x00195468: definition moved
 
 // --- 001aae28
 struct S1aae28 { u32 a, b, c, d; u8 e, f, g, h; u32 j; u32 i; };
-void func_001aae28(S1aae28* s, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 j, u32 i);  // 0x001aae28: definition moved into src/anon/unit_001aaa08.cpp
+void obj_init_from_6args(S1aae28* s, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 j, u32 i);  // 0x001aae28: definition moved into src/anon/unit_001aaa08.cpp
 
 // --- 001af328
 void* func_001050d8(u32);
@@ -109,7 +109,7 @@ void func_001af328(u32 a);  // 0x001af328: definition moved into src/anon/unit_0
 // --- 001b6d00
 extern u8* D_00351184;
 extern u32 D_00351214;
-void func_00102670(u32, u32);  // to_1025f8
+void to_1025f8(u32, u32);  // to_1025f8
 void YS__CHANGEFORM__End(void);  // 0x001b6d00: definition moved into src/anon/unit_001b6a50.cpp
 
 // --- 001b8228
@@ -156,7 +156,7 @@ u8 wtarget_001d9688(R3* a, u32 b, u32 c, u32);  // 0x001d9688: definition moved 
 
 // --- 001e0f90
 extern u32 D_00352bd0;
-u32 func_001e0cc8(void*);  // entry64_by_field32
+u32 entry64_by_field32(void*);  // entry64_by_field32
 void func_001e26b8(u32, u32);
 void func_001e0f90(u8* p);  // 0x001e0f90: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -197,7 +197,7 @@ u32 JmReport_DrawMessage(s32 a, u8 b);  // 0x00276c50: definition moved into src
 // Index of the entry with the given id, or -1.
 struct E281 { s16 id; s16 pad; u32 x[4]; };
 struct T281 { s32 n; E281 e[1]; };
-s32 func_002811f8(T281* t, s32 key);  // 0x002811f8: definition moved into src/anon/unit_0027f2b0.cpp
+s32 find_halfword_index(T281* t, s32 key);  // 0x002811f8: definition moved into src/anon/unit_0027f2b0.cpp
 
 // --- 0028b750
 extern u32 D_0035f3a0;
@@ -220,7 +220,7 @@ void MenuSound_StopBgSeHandle(u32, u32) asm("SOUND__destroySe");
 
 // --- 002bca10
 struct E2bc { s32 b; s32 a; s32 c; };
-s32 func_002bca10(E2bc* t, s32 a, s32 b);  // 0x002bca10: definition moved into src/anon/unit_002bc978.cpp
+s32 table_find_two_words(E2bc* t, s32 a, s32 b);  // 0x002bca10: definition moved into src/anon/unit_002bc978.cpp
 
 // --- 002dad40
 extern u32 D_003627c8;
@@ -229,7 +229,7 @@ void func_002dad40(void** p);  // 0x002dad40: definition moved into src/anon/uni
 
 // --- 002dc708
 extern u32 D_003629e8;
-void func_002e4a90(void*);  // in_even_range
+void in_even_range(void*);  // in_even_range
 u8 Ti__MiniGame__dtor_base(void*);
 u32 Ti__MGJump__dtor(void** p);  // 0x002dc708: definition moved into src/anon/unit_002da040.cpp
 

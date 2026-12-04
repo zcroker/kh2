@@ -11,7 +11,7 @@ struct W1622A : W1622Base {
     W1622A& operator=(const W1622A&) asm("func_0031a1a0");
 };
 struct W1622Sub : W1622Base0 { u32 x, y; } __attribute__((aligned(8)));
-struct W1622Blk { u32 vt; u8 body[412]; W1622Blk& operator=(const W1622Blk&) asm("func_0031a068"); } __attribute__((aligned(16)));
+struct W1622Blk { u32 vt; u8 body[412]; W1622Blk& operator=(const W1622Blk&) asm("memcpy_unaligned"); } __attribute__((aligned(16)));
 struct W1622Req0 : W1622A {
     u32 f198, f19c, f1a0, f1a4, f1a8, f1ac, f1b0;
 };

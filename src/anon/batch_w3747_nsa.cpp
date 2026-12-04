@@ -54,7 +54,7 @@ struct Mgr23da00 {
     u8 slot[4];
     s32 count;
 };
-void func_0023eac0(Mgr23da00*, s32, s32);
+void store_byte_2912(Mgr23da00*, s32, s32);
 void Tz__MenuObj__SetProjectionPos(Mgr23da00*, s32, s32, s32);
 void func_00107330(void*, f32, f32, f32);
 void func_00107340(void*, f32, f32, f32);

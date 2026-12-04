@@ -14,12 +14,12 @@ u32 kn__getCamera(s32);  // buffer_get_by_index
 void kn__Camera__getReference(u32, void*);  // vec_copy_at96_if_diff
 u32 Ti__Path__CreateActivePath(void*, u32);
 void Ti__Path__reset_active_path(u32, void*, u32);
-void func_00192f78(void*);  // obj_init_float_const
+void obj_init_float_const(void*);  // obj_init_float_const
 void func_001ab750(u32, void*);
 extern s32* D_01c94040[];
 extern void* D_01c9408c;
 s32 YS__PRIZE__CanGet(void*, void*);
-u8* func_00321728(void*, s32, u32);
+u8* table_find_or_add(void*, s32, u32);
 void func_001d4f40(void*, u32, u32);
 void YS__STOP__update_flags(u32, u32);
 void func_001c23a8(void*, u32, u32, u32, u32, u32, u32);
@@ -64,11 +64,11 @@ void strlen(void*);  // strlen
 extern u8 D_0034ee08[];
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
-u8 func_00319fb0(void*);  // big_obj_dtor
+u8 big_obj_dtor(void*);  // big_obj_dtor
 void func_00105110(void*);
 void* func_001050d8(u32);
 void* Ti__MGOarashi__MGOarashi(void*, u32, u32);
-void func_002cfeb0(void*, u32, u32, u32);  // obj_init_field1416_bit800
+void obj_init_field1416_bit800(void*, u32, u32, u32);  // obj_init_field1416_bit800
 extern u8 D_00362858[];
 void Ti__LFlag__set(void*, u32, u32);
 extern u8 D_00362eb8[];

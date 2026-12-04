@@ -19,7 +19,7 @@ void func_00105110(void*);
 void func_001153e8(void** p);  // 0x001153e8: definition moved into src/anon/unit_00114a90.cpp
 
 extern u8 D_00347c88[];
-void func_00133bb8(void*, u32, u32, u32);  // forward_sub24_to_133848
+void forward_sub24_to_133848(void*, u32, u32, u32);  // forward_sub24_to_133848
 void func_001344b8(u32 a);  // 0x001344b8: definition moved into src/anon/unit_00133cf0.cpp
 
 // 00135cc8: moved to src/naka/libkn/obj_observer.cpp
@@ -154,7 +154,7 @@ void func_0028da70(void*, u32);
 void func_0029e3a0(s32 i);  // 0x0029e3a0: definition moved into src/anon/unit_0029d008.cpp
 
 u8* func_00294000(u32);
-u8* func_002a01c8(s32 i);  // 0x002a01c8: definition moved into src/anon/unit_0029f938.cpp
+u8* obj4_entry_by_index(s32 i);  // 0x002a01c8: definition moved into src/anon/unit_0029f938.cpp
 
 
 extern u32 D_00362158;
@@ -162,7 +162,7 @@ void Ti__MiniGame__dtor_base(void*);
 void func_002d1840(void** p);  // 0x002d1840: definition moved into src/anon/unit_002cf260.cpp
 
 extern u32 D_00362428;
-void func_002cfeb0(void*, u32, u32, u32);  // obj_init_field1416_bit800
+void obj_init_field1416_bit800(void*, u32, u32, u32);  // obj_init_field1416_bit800
 void func_002e7308(void*);
 void func_002d5d50(u8* p, u32 a, u32 b);  // 0x002d5d50: definition moved into src/anon/unit_002d4548.cpp
 

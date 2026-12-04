@@ -31,7 +31,7 @@ void Tz__JmSynthe__Setup(void);
 void Tz__JmDiagram__Setup(s32);
 void Tz__JmCollection__UpdateLoad(void);
 s32 func_00289310(s32);
-s32 func_00276398(void);
+s32 state_is_150(void);
 void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
 void Tz__JmCollection__SelCheck(void);
@@ -47,6 +47,6 @@ void func_0028fb28(s32, u16);
 void func_00275dd0(void);
 void func_002765e8(s32, s32, s32);
 s32 func_00288040(void);
-void func_00288018(void);
+void global_zero_4dwords(void);
 void Tz__JmCollection__Control(void);  // 0x00299e70: definition moved into src/anon/unit_00299920.cpp
 }

@@ -86,7 +86,7 @@ u32 func_00146730(void*, void*);
 u32 kn__getProjection(u32);
 M4* func_00106ad0(u32);
 u8* kn__getCamera(u32);
-void func_00146680(u8*, M4*);
+void copy_quad4_if_diff(u8*, M4*);
 u32 Ti__MGObj__check_all_leave(void*);
 u8* func_00102c80(void);
 u8* func_00102788(u32, u32, u32, u32);
@@ -165,7 +165,7 @@ void Ti__MiniGame___finalizer(void) {
     D_00361f60 = 0;
 }
 
-u32 func_002cebb0(void) { return D_00361f60 != 0; }
+u32 get_global_361f60(void) { return D_00361f60 != 0; }
 
 void wt_2cebc0(u32 a, u32 b, u32 c, u32 d) asm("_Z18Ti__MiniGame__stopjjjj");
 void wt_2cebc0(u32 a, u32 b, u32 c, u32 d) {}
@@ -198,7 +198,7 @@ void Ti__MiniGame__task_proc_view_info(MdlRef* r) {
     M4 m;
     MCOPY(&m, func_00106ad0(kn__getProjection(1)));
     MMulTo(&m, &m, (M4*)(kn__getCamera(1) + 16));
-    func_00146680(mdl, &m);
+    copy_quad4_if_diff(mdl, &m);
     if (D_00361f60 && D_00361f60->active) D_00361f60->drawn = 1;
 }
 

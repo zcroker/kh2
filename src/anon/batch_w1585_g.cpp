@@ -53,6 +53,6 @@ void Tz__JmTreasure__Setup(void);  // 0x002a21b0: definition moved into src/anon
 /* 002a2600 */
 s32 mb_mode(void) asm("_ZN2Tz8MenuBase7GetModeEv");
 void Tz__JmTreasure__GetPieceList(void);
-s32 func_002b3b60(s32);
+s32 halfword_table_374cb0(s32);
 void Tz__JmTreasure__SetupPieceInfo(void);  // 0x002a2600: definition moved into src/anon/unit_002a1d38.cpp
 }

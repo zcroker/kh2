@@ -51,7 +51,7 @@ void func_00138698(u32, u32);
 u32 func_0013a800(void);
 void func_0013d4c8(void);
 u32 func_0013a810(void);
-u32 func_0013cb80(void);  // get_global_358050
+u32 get_global_358050(void);  // get_global_358050
 void dk__Sprite__initSqd(u32, u32, u32, u32);
 void func_0013b2d8(f32);
 extern u32 D_00348050;

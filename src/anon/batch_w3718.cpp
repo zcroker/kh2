@@ -3,7 +3,7 @@ extern "C" {
 void func_001ddd10(void*);
 void func_00320400(void*);
 void YS__MISSION2D__init(void*, s32);
-void func_001d1fa8(void*);
+void obj_ctor_3525c8(void*);
 void func_001d4d28(void*);
 extern u8 D_003525c8[];
 extern u8 D_003525a8[];

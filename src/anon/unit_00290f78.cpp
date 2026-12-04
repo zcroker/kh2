@@ -198,7 +198,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
-u8 *func_002924d0() asm("func_002924d0");
+u8 *find_or_default_offset() asm("find_or_default_offset");
 u8 *YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 s32 func_002914a8(u32, u32) asm("func_002914a8");
 inline int inline_fn(u8 *arg0, int arg1)
@@ -216,7 +216,7 @@ u32 Tz__ItemStat__CheckParam(u32 a, u32 id)
     return 0;
   }
   r = 6;
-  p = func_002924d0();
+  p = find_or_default_offset();
   q = YS__ITEM_TABLE__Get(id);
   if (!func_002914a8(a, id))
   {
@@ -292,7 +292,7 @@ extern u16 D_00374548[] asm("D_00374548");
 extern u16 D_00374560[] asm("D_00374560");
 extern u32 D_00374498 asm("D_00374498");
 extern u32 D_003744a0 asm("D_003744a0");
-u8* func_002924d0(u8*, s32) asm("func_002924d0");
+u8* find_or_default_offset(u8*, s32) asm("find_or_default_offset");
 s32 func_0023aa18(u8*) asm("func_0023aa18");
 s32 func_0023aa38(u8*) asm("func_0023aa38");
 s32 func_0023aa78(u8*) asm("func_0023aa78");
@@ -306,7 +306,7 @@ void YS__MESSAGE__Sprintf(u8*, u32*, s32) asm("YS__MESSAGE__Sprintf");
 void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask) asm("Tz__ItemStat__Update");
 void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
 {
-    u8* p = func_002924d0(obj, id);
+    u8* p = find_or_default_offset(obj, id);
     s32 c;
     switch (mode) {
     case 0:
@@ -406,15 +406,15 @@ s32 func_0023aa18(u8*) asm("func_0023aa18");
 s32 func_0023aa38(u8*) asm("func_0023aa38");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 s32 func_00291370(u8*, s32) asm("func_00291370");
-u8* func_002924d0(u8*, s32) asm("func_002924d0");
+u8* find_or_default_offset(u8*, s32) asm("find_or_default_offset");
 extern u32 D_00374498 asm("D_00374498");
 extern u32 D_003744a0 asm("D_003744a0");
 void Tz__ItemStat__UpdateNewItem(u8* obj, s32 mode, s32 id1, s32 id2, s32 mask) asm("Tz__ItemStat__UpdateNewItem");
 void Tz__ItemStat__UpdateNewItem(u8* obj, s32 mode, s32 id1, s32 id2, s32 mask) {
     u32 i;
     s32 k = 0;
-    u8* p1 = func_002924d0(obj, id1);
-    u8* p2 = func_002924d0(obj, id2);
+    u8* p1 = find_or_default_offset(obj, id1);
+    u8* p2 = find_or_default_offset(obj, id2);
     for (i = 0; (s32)i < 9; i++) {
         if (((mask >> i) ^ 1) & 1) continue;
         u8* e = obj + k * 436 + 0x888;
@@ -583,12 +583,12 @@ void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p
 
 // 002920c0 (from src/anon/sweep_002920c0_nsa.cpp)
 namespace n002920c0 {
-u8* func_002924d0(s32, s32) asm("func_002924d0");
+u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 void func_00292520(s32, u32, u32) asm("func_00292520");
 void func_002920c0(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("func_002920c0");
 void func_002920c0(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
-    u8* x = func_002924d0(a0, a2);
-    u8* y = func_002924d0(a0, a3);
+    u8* x = find_or_default_offset(a0, a2);
+    u8* y = find_or_default_offset(a0, a3);
     s32 v = *(u16*)(t0 + 0x18e);
     *a1 = v - x[7] + y[7];
     func_00292520(a0, x[7], y[7]);
@@ -597,12 +597,12 @@ void func_002920c0(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
 
 // 00292148 (from src/anon/sweep_00292148_nsa.cpp)
 namespace n00292148 {
-u8* func_002924d0(s32, s32) asm("func_002924d0");
+u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 void func_00292520(s32, u32, u32) asm("func_00292520");
 void func_00292148(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("func_00292148");
 void func_00292148(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
-    u8* x = func_002924d0(a0, a2);
-    u8* y = func_002924d0(a0, a3);
+    u8* x = find_or_default_offset(a0, a2);
+    u8* y = find_or_default_offset(a0, a3);
     s32 v = *(u16*)(t0 + 0x188);
     *a1 = v - x[4] + y[4];
     func_00292520(a0, x[4], y[4]);
@@ -611,12 +611,12 @@ void func_00292148(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
 
 // 002921d0 (from src/anon/sweep_002921d0_nsa.cpp)
 namespace n002921d0 {
-u8* func_002924d0(s32, s32) asm("func_002924d0");
+u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 void func_00292520(s32, u32, u32) asm("func_00292520");
 void func_002921d0(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("func_002921d0");
 void func_002921d0(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
-    u8* x = func_002924d0(a0, a2);
-    u8* y = func_002924d0(a0, a3);
+    u8* x = find_or_default_offset(a0, a2);
+    u8* y = find_or_default_offset(a0, a3);
     s32 v = *(u16*)(t0 + 0x18a);
     *a1 = v - x[5] + y[5];
     func_00292520(a0, x[5], y[5]);
@@ -627,12 +627,12 @@ void func_002921d0(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
 namespace n00292258 {
 typedef struct E6 { u8 pad[6]; u8 b; } E6;
 typedef struct S18c { u8 pad[0x18c]; u16 h; } S18c;
-E6* func_002924d0(s32, s32) asm("func_002924d0");
+E6* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 s32 func_00292520(s32, u32, u32) asm("func_00292520");
 void func_00292258(s32 a0, s32* out, s32 a2, s32 a3, S18c* s) asm("func_00292258");
 void func_00292258(s32 a0, s32* out, s32 a2, s32 a3, S18c* s) {
-    E6* p = func_002924d0(a0, a2);
-    E6* q = func_002924d0(a0, a3);
+    E6* p = find_or_default_offset(a0, a2);
+    E6* q = find_or_default_offset(a0, a3);
     *out = s->h - p->b + q->b;
     func_00292520(a0, p->b, q->b);
 }
@@ -643,15 +643,15 @@ namespace n002922e0 {
 struct Tbl { u8 p0[16]; u8 n0; u8 n1; u8 p12[2]; u16 a[8]; u16 b[8]; };
 struct Obj { u8 p0[424]; u8 r[156]; Tbl* t; };
 struct Rec { u8 p0[2]; u8 kind; };
-u8* func_002924d0(u8*, u32) asm("func_002924d0");
+u8* find_or_default_offset(u8*, u32) asm("find_or_default_offset");
 Rec* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 void func_00292520(u8*, s32, s32) asm("func_00292520");
 void func_002922e0(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o) asm("func_002922e0");
 void func_002922e0(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o)
 {
     s32 found = 0;
-    func_002924d0(p, id);
-    func_002924d0(p, alt);
+    find_or_default_offset(p, id);
+    find_or_default_offset(p, alt);
     s32 base = 100 - o->r[k];
     u32 q = id ? id : alt;
     s32 kind;
@@ -662,12 +662,12 @@ void func_002922e0(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o)
     for (i = 0; i < o->t->n0; i++) {
         u32 a = o->t->a[i];
         if (!found && kind == 14 && a == id) { a = alt; found = 1; }
-        if (a) v = (v * func_002924d0(p, a)[k + 8] + 99) / 100;
+        if (a) v = (v * find_or_default_offset(p, a)[k + 8] + 99) / 100;
     }
     for (i = 0; i < o->t->n1; i++) {
         u32 a = o->t->b[i];
         if (!found && kind == 15 && a == id) { a = alt; found = 1; }
-        if (a) v = (v * func_002924d0(p, a)[k + 8] + 99) / 100;
+        if (a) v = (v * find_or_default_offset(p, a)[k + 8] + 99) / 100;
     }
     *out = 100 - v;
     func_00292520(p, base, 100 - v);
@@ -678,8 +678,8 @@ void func_002922e0(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o)
 namespace n002924d0 {
 u32 YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 u8* YS__ITEM_TABLE__get_param(u32) asm("YS__ITEM_TABLE__get_param");
-u8* func_002924d0(u8* p, u32 a) asm("func_002924d0");
-u8* func_002924d0(u8* p, u32 a) {  // find_or_default_offset
+u8* find_or_default_offset(u8* p, u32 a) asm("find_or_default_offset");
+u8* find_or_default_offset(u8* p, u32 a) {  // find_or_default_offset
     u8* r = a ? YS__ITEM_TABLE__get_param(YS__ITEM_TABLE__Get(a)) : p + 0x2b3c;
     return r ? r : p + 0x2b3c;
 }

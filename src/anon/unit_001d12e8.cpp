@@ -102,18 +102,18 @@ u32 func_001d1408(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001d1438 from src/yasui/libys/sora.cpp (YS::SORA, plain functions bound by asm label so the build
 // registry does not mix up the short method names)
 namespace n001d1438 {
-extern "C" u32 func_001a8b28();  // get_data_1c7cc10
+extern "C" u32 get_data_1c7cc10();  // get_data_1c7cc10
 extern "C" u32 func_001a8bd0(s32);
-extern "C" u32 func_001a8bf8(u32, u32);  // get_bits5_at
+extern "C" u32 get_bits5_at(u32, u32);  // get_bits5_at
 
 u32 SORA_GetEntryId(s32 a0) asm("_ZN2YS4SORA10GetEntryIdEi");
 u32 SORA_GetEntryId(s32 a0) {
-    u32 s1 = func_001a8b28();  // get_data_1c7cc10
+    u32 s1 = get_data_1c7cc10();  // get_data_1c7cc10
     u32 t = (u32)a0 << 1;
     u32 p = t + s1;
     if (a0 == 0) {
         u32 v = func_001a8bd0(-1);
-        u32 idx = func_001a8bf8(v, 0);  // get_bits5_at
+        u32 idx = get_bits5_at(v, 0);  // get_bits5_at
         u32 q = (idx << 1) + s1;
         return *(u16*)(q + 16);
     }

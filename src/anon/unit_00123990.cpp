@@ -264,9 +264,9 @@ struct Obj123e30 {
     u8* p268;
 };
 Mdl123e30* kn__ModelMulti__getModel(Mdl123e30*, s32) asm("kn__ModelMulti__getModel");
-void func_0011c2d0(Obj123e30*) asm("func_0011c2d0");
+void obj_clear_16_onwards(Obj123e30*) asm("obj_clear_16_onwards");
 u8* kn__ModelSKL__setDMATagBuffer(Mdl123e30*, Obj123e30*, u8*, u8*, s32) asm("kn__ModelSKL__setDMATagBuffer");
-void func_0011eef8(Mdl123e30*, Obj123e30*) asm("func_0011eef8");
+void obj_init_and_call(Mdl123e30*, Obj123e30*) asm("obj_init_and_call");
 /*TARGET 00123e30*/
 Obj123e30* func_00123e30(Mdl123e30* mdl, Alloc123e30* al) asm("func_00123e30");
 Obj123e30* func_00123e30(Mdl123e30* mdl, Alloc123e30* al)
@@ -275,7 +275,7 @@ Obj123e30* func_00123e30(Mdl123e30* mdl, Alloc123e30* al)
     Hdr123e30* h = kn__ModelMulti__getModel(mdl, 0)->hdr;
     u32 off = (mdl->b[mdl->n - 1] + 15) & ~15;
     Obj123e30* o = (Obj123e30*)al->alloc(304 + off + h->cnt * 48 + mdl->a[mdl->n - 1] * 2, __builtin_return_address(0));
-    func_0011c2d0(o);
+    obj_clear_16_onwards(o);
     o->vis = (u8*)o + 304;
     for (i = 0; i < mdl->parts(); i++) o->vis[i] = 1;
     u8* p = o->vis + off;
@@ -303,7 +303,7 @@ Obj123e30* func_00123e30(Mdl123e30* mdl, Alloc123e30* al)
         d = kn__ModelSKL__setDMATagBuffer(s, o, o->p268 + tot * 4, d, 1);
         tot += s->parts();
     }
-    func_0011eef8(mdl, o);
+    obj_init_and_call(mdl, o);
     return o;
 }
 }  // namespace n00123e30

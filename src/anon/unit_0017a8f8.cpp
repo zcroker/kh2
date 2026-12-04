@@ -11,7 +11,7 @@
 namespace b0 {
 extern u32 D_004574b8 asm("D_004574b8");
 extern u32 D_0032b91c asm("D_0032b91c");
-void func_0014f030(void*, f32, f32, f32) asm("func_0014f030");  // obj_set_lerp_params
+void obj_set_lerp_params(void*, f32, f32, f32) asm("obj_set_lerp_params");  // obj_set_lerp_params
 void func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
 void dk__Vsync__gameSpeedTask(void) asm("dk__Vsync__gameSpeedTask");
 void Vsync_setGameSpeed(f32, f32, f32) asm("_ZN2dk5Vsync12setGameSpeedEfff");
@@ -127,7 +127,7 @@ void YS__ACTION__blow(u8* a0, u8* a1)
 namespace b4 {
 extern u32 D_0034e9f8 asm("D_0034e9f8");
 
-u32 func_0017aab8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&D_0034e9f8 + ((u32)a0 << 2) + (0)); }
+u32 table_word_get(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&D_0034e9f8 + ((u32)a0 << 2) + (0)); }
 }  // namespace b4
 
 // 0017aad0 (src/anon/batch_w3737.cpp): static init/destruct of the battle command objects. Partial asm: register
@@ -141,11 +141,11 @@ struct Big { void* vt; };
 struct NoTail { ~NoTail() {} };
 
 extern "C" {
-void func_0031e938(Flags*);
+void store_zero_u32(Flags*);
 void func_002dfb10(Big*);
 void func_002ea2d8(Big*);
-void func_002dea00(Big*, f32, f32);
-void func_002dea80(Big*);
+void obj_init_with_floats(Big*, f32, f32);
+void set_vtbl_362d20(Big*);
 extern void* D_0034eb00[];
 extern void* D_0034eb30[];
 extern void* D_0034eb60[];
@@ -279,7 +279,7 @@ extern Cmd D_01c604f0;
 static inline void cmd_set(Cmd* o, void** vt, u32 id, u32 fl) { *(u32*)&o->vt = (u32)vt; o->id = id; o->f.v = fl; }
 #define cmd_def(O, VT, ID) do { register Cmd* o asm("$12") = (O); register u32 v asm("$15") = (u32)(VT); register u32 r asm("$14") = 0x100; o->f.v = r; r = (ID); asm volatile(""); *(u32*)&o->vt = v; o->id = r; } while (0)
 static inline void cmd_set_t(Cmd* o, void** vt, u32 id, u32 fl) { *(u32*)&o->vt = (u32)vt; o->f.v = fl; o->id = id; asm("" : : "r"(fl)); }
-static inline void cmd_base(Cmd* o, u32 id) { o->vt = D_0034eb00; o->id = id; func_0031e938(&o->f); }
+static inline void cmd_base(Cmd* o, u32 id) { o->vt = D_0034eb00; o->id = id; store_zero_u32(&o->f); }
 
 void wt17aad0(u32 init, u32 prio, u32, u32) asm("_Z16wtarget_0017aad0jjjj");
 void wt17aad0(u32 init, u32 prio, u32, u32)
@@ -429,11 +429,11 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         D_01c602b0.f.v |= 0x542;
     }
     if (prio == 0xffff && init == 1) {
-        func_002dea00(&D_01c602c0, 100.0f, 0.0f);
+        obj_init_with_floats(&D_01c602c0, 100.0f, 0.0f);
         D_01c602c0.vt = D_00362cc8;
     }
     if (prio == 0xffff && init == 1) {
-        func_002dea00(&D_01c60300, -100.0f, 0.0f);
+        obj_init_with_floats(&D_01c60300, -100.0f, 0.0f);
         D_01c60300.vt = D_00362c70;
     }
     if (prio == 0xffff && init == 1) func_002ea2d8(&D_01c60340);
@@ -541,15 +541,15 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
     if (prio == 0xffff && init == 0) D_01c60340.vt = D_00363410;
     if (prio == 0xffff && init == 0) {
         D_01c60300.vt = D_00362c70;
-        func_002dea80(&D_01c60300);
+        set_vtbl_362d20(&D_01c60300);
     }
     if (prio == 0xffff && init == 0) {
         D_01c602c0.vt = D_00362cc8;
-        func_002dea80(&D_01c602c0);
+        set_vtbl_362d20(&D_01c602c0);
     }
     if (prio == 0xffff && init == 0) {
         D_01c60220.vt = D_00362c18;
-        func_002dea80(&D_01c60220);
+        set_vtbl_362d20(&D_01c60220);
     }
 }
 

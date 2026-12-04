@@ -490,7 +490,7 @@ struct Ent_w1983 { s32 a; char* p; s32 c, d; };
 struct G_w1983 { char pad[0x80]; Ent_w1983* e; char pad2[0xa8 - 0x84]; u64 fl; };
 s32 KeVu0RndI(void) asm("KeVu0RndI");
 void KeVu0CopyVecXYZ(void*, void*) asm("KeVu0CopyVecXYZ");
-f32 func_002229a0(void*) asm("func_002229a0");
+f32 vec3_length(void*) asm("vec3_length");
 void sceVu0Normalize(void*, void*) asm("sceVu0Normalize");
 void sceVu0InterVector(void*, void*, void*, f32) asm("sceVu0InterVector");
 void sceVu0AddVector(void*, void*, void*) asm("sceVu0AddVector");
@@ -529,7 +529,7 @@ void pppKeHmgEff(A0_w1983* a0, A1_w1983* a1, A2_w1983* a2) {
         sceVu0SubVector(&v, s->p4, (char*)a0 + t->o0 + 0xa0);
         sceVu0Normalize(&v, &v);
         sceVu0CopyVector(&u, p2);
-        f32 len = func_002229a0(&u);
+        f32 len = vec3_length(&u);
         sceVu0Normalize(&u, &u);
         sceVu0AddVector(&r, &u, &v);
         if (r.a == 0 && r.b == 0) {
@@ -583,7 +583,7 @@ extern PppState* D_01d9e6e0 asm("D_01d9e6e0");
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
 void sceVu0SubVector(void*, void*, void*) asm("sceVu0SubVector");
 // vec4_sub
-f32 func_002229a0(void*) asm("func_002229a0");
+f32 vec3_length(void*) asm("vec3_length");
 // vec3_length
 void sceVu0Normalize(void*, void*) asm("sceVu0Normalize");
 // vec4_normalize
@@ -610,7 +610,7 @@ void pppKeGrvEff(u8* a, K* k, X* x) {
     XC* c = (XC*)x->c;
     u8* d = a + c->o4 + 160;
     sceVu0SubVector(buf, s->p8, a + c->o0 + 160);  // vec4_sub
-    f32 len = func_002229a0(buf);  // vec3_length
+    f32 len = vec3_length(buf);  // vec3_length
     sceVu0Normalize(buf, buf);  // vec4_normalize
     if (len < s->f0) {
         sceVu0ScaleVector(buf, buf, (1.0f - len / s->f0) * s->f4);  // vec_scale_by_f12

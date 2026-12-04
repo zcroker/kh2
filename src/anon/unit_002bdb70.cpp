@@ -74,8 +74,8 @@ void worldmap__Libretto__pushMotion(Libretto*, u32, u32*, s32) asm("worldmap__Li
 void worldmap__Libretto__leaveObj(Libretto*, u32) asm("worldmap__Libretto__leaveObj");
 void func_002c2168(Vec4*) asm("func_002c2168");
 void func_002c20f8(Vec4*) asm("func_002c20f8");
-void func_002be318(Libretto*, u32, Vec4*) asm("func_002be318");
-void func_002be2d8(Libretto*, u32, Vec4*) asm("func_002be2d8");
+void entry_set_vec4(Libretto*, u32, Vec4*) asm("entry_set_vec4");
+void entry_set_vec3(Libretto*, u32, Vec4*) asm("entry_set_vec3");
 void worldmap__Libretto__gotoHb(Libretto*) asm("worldmap__Libretto__gotoHb");
 void func_00199718(Area*, u32, u32) asm("func_00199718");
 void AREA__MapJump(Area*, u32, s32, s32, s32) asm("AREA__MapJump");
@@ -187,7 +187,7 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
         u.v[0].z = cmd->f[3];
         id = cmd->args[0];
         *(u32*)&u.v[0].w = 0;
-        func_002be2d8(self, id, &u.v[0]);
+        entry_set_vec3(self, id, &u.v[0]);
         break;
     }
     case 0x10a: {
@@ -197,7 +197,7 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
         u.v[0].z = cmd->f[3];
         id = cmd->args[0];
         *(u32*)&u.v[0].w = 0;
-        func_002be318(self, id, &u.v[0]);
+        entry_set_vec4(self, id, &u.v[0]);
         break;
     }
     case 0x10b: {

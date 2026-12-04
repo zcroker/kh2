@@ -156,7 +156,7 @@ KeThBP_Update:
 	lw	$21,236($29)
 	move	$4,$19
 .L00221548:
-	jal	func_00220088
+	jal	list_set_flag_clear
 	move	$5,$17
 	addiu	$30,$30,1
 	bne	$30,$18,.L00221564
@@ -218,7 +218,7 @@ KeThBP_Update:
 	addiu	$6,$29,96
 	jal	sceVu0SubVector
 	addiu	$4,$29,64
-	jal	func_002229a0
+	jal	vec3_length
 	addiu	$4,$29,64
 	lwc1	$f3,144($29)
 	lwc1	$f4,140($29)
@@ -309,7 +309,7 @@ KeThBP_Update:
 	addiu	$6,$29,96
 	jal	sceVu0SubVector
 	addiu	$4,$29,64
-	jal	func_002229a0
+	jal	vec3_length
 	addiu	$4,$29,64
 	lwc1	$f2,156($29)
 	mov.s	$f1,$f0
@@ -358,7 +358,7 @@ KeThBP_Update:
 .L00221838:
 	move	$4,$19
 	move	$5,$16
-	jal	func_00220088
+	jal	list_set_flag_clear
 	addiu	$23,$23,1
 	slt	$15,$17,$23
 	beqz	$15,.L00221824

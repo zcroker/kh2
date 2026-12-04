@@ -9,7 +9,7 @@ extern M* D_01d9e6e0;
 extern s32 D_01d9ea9c;
 extern "C" {
 void sceVu0SubVector(void*, void*, void*);  // vec4_sub
-f32 func_002229a0(void*);  // vec3_length
+f32 vec3_length(void*);  // vec3_length
 void sceVu0Normalize(void*, void*);  // vec4_normalize
 void sceVu0ScaleVector(void*, void*, f32);  // vec_scale_by_f12
 void func_00222750(void*, void*, void*);

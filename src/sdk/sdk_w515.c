@@ -39,7 +39,7 @@ int iGetTimerUsedUnusedCounters(int *p, int *q);  // 0x00310180: definition move
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, int, int);
 extern char D_01e2d980[];
 extern int D_01e2da80[];
-int func_002f4a20(void);  // 0x002f4a20: definition moved into src/sdk/libdbc.c
+int sif_cmd_desc(void);  // 0x002f4a20: definition moved into src/sdk/libdbc.c
 
 typedef struct { int a; int b; int c; int d; char pad[820 - 16]; } Ent;
 extern Ent D_01e2fe48[];

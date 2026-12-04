@@ -47,7 +47,7 @@ s32 YS__PARTYATTACK__is_active(CDE58Ent*, CDE58A*);
 s32 YS__OBJ__is_jump(CDE58A*);
 QV YS__OBJ__calc_land_movement(CDE58A*, QV);
 s32 YS__OBJ__is_fall(CDE58A*, QV*);
-u32 func_001d7f40(CDE58Tab*, s32);
+u32 find_slot_by_byte(CDE58Tab*, s32);
 s32 func_001ce0a8(CDE58O*);
 }
 static inline __attribute__((always_inline)) bool cde58_chk(CDE58A* a) {

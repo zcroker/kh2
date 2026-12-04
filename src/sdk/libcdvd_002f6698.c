@@ -7,7 +7,7 @@
 extern int DIntr(void);
 extern int EIntr(void);
 extern int func_00305650(int s);
-extern int func_002f71b0(int);
+extern int sif_wait(int);
 extern int D_01e331c0;
 extern int D_01e331c4;
 extern int D_00363de0;
@@ -27,7 +27,7 @@ extern void scePrintf(const char *, ...);
 int sceCdCallback(int a)
 {
     int old, s;
-    if (func_002f71b0(1) != 0)
+    if (sif_wait(1) != 0)
         return 0;
     s = DIntr();
     old = D_01e331c0;

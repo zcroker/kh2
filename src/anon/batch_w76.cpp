@@ -70,7 +70,7 @@ extern V4 D_004f37e0;
 V4 func_0013f6e8(V4, V4, V4, f32, f32, f32, f32);
 // 0015d208: moved to src/anon/unit_0015cdb0.cpp
 
-void func_001da458(u8*, u32, u32, u32);  // stream_init_fields
+void stream_init_fields(u8*, u32, u32, u32);  // stream_init_fields
 void func_001da558(u8*, void*, u32, u32);
 extern u8 D_0034dbf8;
 void YS__VM__dtor(u8*);
@@ -331,7 +331,7 @@ s32 exponent(char* buf, s32 v, s32 c);  // 0x00301480: definition moved into src
 void func_001af638(void);
 void func_001af6f0(void);
 void func_001bb468(u8*);
-u32 func_001c10f8(s32);  // request_pool_block64
+u32 request_pool_block64(s32);  // request_pool_block64
 s32 YS__PLAYER__is_changing(u8*);
 u32 func_001d1438(s32);
 u32 func_0016a020(u8*);

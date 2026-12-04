@@ -31,7 +31,7 @@ void func_00287c90(s32);
 s32 func_00287cd0(void);
 void func_00287d20(s32);
 s32 func_00287d30(void);
-void func_00288018(void);
+void global_zero_4dwords(void);
 s32 func_00288040(void);
 void func_0028f7e8(s32);
 void func_0025dba8(void);

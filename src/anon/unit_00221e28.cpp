@@ -76,17 +76,17 @@ struct Node_w1796 {
     u16 start2; u16 pad36; u16 cnt2; u16 pad3a; u16 cnt; u16 flags;
     Item_w1796 items[1];
 };
-void func_00220088(Item_w1796*, u16) asm("func_00220088");
+void list_set_flag_clear(Item_w1796*, u16) asm("list_set_flag_clear");
 /*TARGET 00221ed0*/
 void KeThBP_Quit(Node_w1796* n) asm("KeThBP_Quit");
 void KeThBP_Quit(Node_w1796* n) {
     u16 f = n->flags & 0x20;
     Item_w1796* it = n->items;
     s32 i = n->cnt;
-    while (i > 0) { func_00220088(it, f); it++; i--; }
+    while (i > 0) { list_set_flag_clear(it, f); it++; i--; }
     it = &n->items[n->start2];
     i = n->cnt2;
-    while (i > 0) { func_00220088(it, f); it++; i--; }
+    while (i > 0) { list_set_flag_clear(it, f); it++; i--; }
     if (n->prev) {
         if (n->next) n->next->prev = n->prev;
         n->prev->head = n->next;

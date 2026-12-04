@@ -399,10 +399,10 @@ namespace n00144e30 {
 // 0x0013f538: definition moved into src/anon/unit_0013ef70.cpp
 
 struct SAabbox { s16 h[6]; };
-void func_00144e30(SAabbox* s) asm("_Z13func_00144e30jjjj");
+void zero_6_halfwords(SAabbox* s) asm("_Z16zero_6_halfwordsjjjj");
 // 0x0013f538: definition moved into src/anon/unit_0013ef70.cpp
 
-void func_00144e30(SAabbox* s) {  // dk::SAabbox::SAabbox(): zero_6_halfwords
+void zero_6_halfwords(SAabbox* s) {  // dk::SAabbox::SAabbox(): zero_6_halfwords
     s->h[5] = 0;
     s->h[4] = 0;
     s->h[3] = 0;

@@ -29,7 +29,7 @@ extern int D_01e2fe48[];
 extern int func_002f5e20(int);
 int func_002f5cb0(void);  // 0x002f5cb0: definition moved into src/sdk/libpad2.c
 
-extern int func_002f71b0(int);
+extern int sif_wait(int);
 extern int D_01e331c0;
 extern int D_01e331c4;
 int sceCdCallback(int a);  // 0x002f6698: definition moved into src/sdk/libcdvd_002f6698.c

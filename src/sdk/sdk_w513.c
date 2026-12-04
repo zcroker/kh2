@@ -22,7 +22,7 @@ int sceSifCheckStatRpc(Ref *r);  // 0x003096b8: definition moved into src/sdk/li
 typedef struct { int a, b, c, d; char pad[804]; } Ent;
 extern int D_00363d28;
 extern Ent D_01e2fe48[16];
-int func_002f5c70(void);  // 0x002f5c70: definition moved into src/sdk/libpad2.c
+int slots_reset(void);  // 0x002f5c70: definition moved into src/sdk/libpad2.c
 
 typedef struct { char pad[0x1c]; char *tab; int n; } Tbl;
 extern void* sifrpc_get_fpacket(Tbl *, int);

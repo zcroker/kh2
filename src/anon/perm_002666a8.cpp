@@ -57,9 +57,9 @@ s32 func_00192e50(s32, void *, s32, s32);
 void func_00192b30(s32);
 void func_00192c90(s32, void *);
 void Tz__CMenuHelp__Create_2(void *, s32);
-s32 func_00267248(void);
+s32 global_ptr_by_flag32(void);
 u32 func_00257070(s32);
-s32 func_002671e8(s32);
+s32 find_free_bit_index(s32);
 void func_00263a58(u16, s32);
 void Tz__CmStat__UpdateHelpMess(void);  // 0x002666a8: definition moved into src/anon/unit_00265580.cpp
 

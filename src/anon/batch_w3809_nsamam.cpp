@@ -42,7 +42,7 @@ s32 func_002892f8(void*);
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32);
 void Tz__Select__SetSelectTop(void*, s32);
 void Tz__Select__SetPageMode(void*, s32);
-void func_0028b248(void*, s32);
+void set_field28_half(void*, s32);
 s32 func_0028b040(void*);
 s32 Tz__CmCustom__CurPos2CustomType(s32);
 void func_0028af40(void*, s32);

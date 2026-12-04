@@ -399,7 +399,7 @@ void ryj__PAX__kill_group(u32 a0, u32 a1) {
         u32 t7 = *(u8*)(t6 + 4);
         u32 s1 = *(u32*)(s0 + 96);
         if (t7 == s2) {
-            func_00321ce8(s3 + 12, s0);  // list_unlink_node
+            list_unlink_node(s3 + 12, s0);  // list_unlink_node
             func_001dc920(*(u32*)(s0 + 64));
             ryj__PAX__watch(s0);
         }
@@ -414,7 +414,7 @@ void ryj__PAX__kill_group(u32 a0, u32 a1) {
 
 // 001de450 (was src/anon/batch_w37.cpp)
 namespace n001de450 {
-void func_00321ce8(void*, void*) asm("func_00321ce8");
+void list_unlink_node(void*, void*) asm("list_unlink_node");
 // list_unlink_node
 void func_001dc920(void*) asm("func_001dc920");
 void ryj__PAX__watch(void*) asm("ryj__PAX__watch");
@@ -424,7 +424,7 @@ void ryj__PAX__kill_all(u8* p) {
     u8* n = *(u8**)(p + 12);
     while (n) {
         u8* next = *(u8**)(n + 96);
-        func_00321ce8(p + 12, n);  // list_unlink_node
+        list_unlink_node(p + 12, n);  // list_unlink_node
         func_001dc920(*(void**)(n + 64));
         ryj__PAX__watch(n);
         n = next;
@@ -535,9 +535,9 @@ extern void (**D_0032b914)() asm("D_0032b914");
 // 0x001d8070: definition moved into src/anon/unit_001d7458.cpp
 
 // Drop every list entry whose owner is still valid.
-u32 func_001dca20(void*) asm("func_001dca20");
+u32 get_bit20_of_field8(void*) asm("get_bit20_of_field8");
 // get_bit20_of_field8
-void func_00321ce8(void*, void*) asm("func_00321ce8");
+void list_unlink_node(void*, void*) asm("list_unlink_node");
 // list_unlink_node
 void ryj__PAX__watch(void*) asm("ryj__PAX__watch");
 /*TARGET 001de610*/
@@ -549,8 +549,8 @@ void func_001de610(u8* t) {
         u8 bit = (*(s32*)(a + 8) >> 26) & 1;
         u8* nx = *(u8**)(n + 96);
         if (!bit) {
-            if (func_001dca20(a)) {  // get_bit20_of_field8
-                func_00321ce8(t + 12, n);  // list_unlink_node
+            if (get_bit20_of_field8(a)) {  // get_bit20_of_field8
+                list_unlink_node(t + 12, n);  // list_unlink_node
                 ryj__PAX__watch(n);
             }
         }

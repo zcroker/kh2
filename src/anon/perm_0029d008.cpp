@@ -57,7 +57,7 @@ void Tz__ScrollBar__SetPos(s32, s32);
 I29d *func_002891b8(s32, s32) asm("_ZN2Tz6Select10GetItemPtrEi");
 void *func_00192048(u32) asm("_Z16u_tail4_00192048jjjj");
 s32 func_0028afa8(s32) asm("_ZN2Tz6Select12GetSelectMaxEv");
-s32 func_002943b0(E29d *);
+s32 test_bit_global_array(E29d *);
 u32 Tz__JmWorldSel__GetId2WorldName(s32, s32);
 void *func_00192e50(void *, char *, s32, void *);
 void func_002595e8(char *, void *) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");

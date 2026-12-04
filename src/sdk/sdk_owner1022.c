@@ -8,6 +8,6 @@ extern char D_01e35400[];
 extern char D_01e35540[];
 extern void func_003058a0(int);
 extern int sceDeci2Open(int, void *, void *);
-extern int func_00306900(int);
+extern int ringbuf_init(int);
 extern void func_003069a8(void);
 int func_00306d88(void);  // 0x00306d88: definition moved into src/sdk/libkernl_00306698.c

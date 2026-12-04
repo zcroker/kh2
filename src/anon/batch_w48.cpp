@@ -130,7 +130,7 @@ u8* func_001e3468(u8* o);  // 0x001e3468: definition moved into src/anon/unit_00
 
 
 /* wait until VIF0/VIF1/GIF are idle and VU0 has stopped */
-void func_001e7538(void);  // 0x001e7538: definition moved into src/anon/unit_001e0cb8.cpp
+void hw_regs_setup(void);  // 0x001e7538: definition moved into src/anon/unit_001e0cb8.cpp
 
 s32 sa__EVENT__checkStart(s32);
 void* func_00227ca8(void*);
@@ -214,13 +214,13 @@ void func_00293d80(s32);
 void Tz__JmPuzzle__LeaveAll(void);  // 0x002b2840: definition moved into src/anon/unit_002b1db8.cpp
 
 s32 func_002bc988(s32);
-void func_002bc9a8(void*, s32, s32);  // find_entry12_set_field
+void find_entry12_set_field(void*, s32, s32);  // find_entry12_set_field
 void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0);  // 0x002bcbf0: definition moved into src/anon/unit_002bc978.cpp
 
 struct VObj { s32 (**vt)(VObj*); };
 s32 func_002df0d8(VObj* o, u8* b);  // 0x002df0d8: definition moved into src/anon/unit_002de3c8.cpp
 
-Vq func_002cb7c8(u32, u32);
+Vq copy_vec4_result(u32, u32);
 extern Vq D_01e2be20;
 // 002e3b88: moved to src/anon/unit_002e2f08.cpp
 

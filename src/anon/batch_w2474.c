@@ -17,12 +17,12 @@ typedef struct { f32 x, y, z, w, vx, vy, vz, vw; } Cf20bef8;
 extern V20bef8 D_01d9e7f0;
 extern V20bef8 D_01da8ba0;
 extern M20bef8 D_01d9ea40;
-void func_002f4870(V20bef8*, V20bef8*, f32);
+void vec3_scale_by_f12(V20bef8*, V20bef8*, f32);
 void sceVu0AddVector(V20bef8*, V20bef8*, V20bef8*);
 void sceVu0SubVector(V20bef8*, V20bef8*, V20bef8*);
 void sceVu0Normalize(V20bef8*, V20bef8*);
 f32 sceVu0InnerProduct(V20bef8*, V20bef8*);
-f32 func_0020b410(void);
+f32 vu_const_5f_b(void);
 void sceVu0RotMatrix(M20bef8*, M20bef8*, V20bef8*);
 void sceVu0ApplyMatrix(V20bef8*, M20bef8*, V20bef8*);
 void sceVu0ScaleVector(V20bef8*, V20bef8*, f32);
@@ -74,7 +74,7 @@ void func_0020bef8(void* unused, Src20bef8* s, Dst20bef8* d, void* unused2, Cf20
         d->rotv[2] += s->rota[2];
     }
     d->speed += s->f200;
-    func_002f4870(&n, &d->vel, d->speed);
+    vec3_scale_by_f12(&n, &d->vel, d->speed);
     sceVu0AddVector(&d->pos, &d->pos, &n);
     d->pos.w = 1.0f;
     sceVu0SubVector(&v, &d->pos, &D_01d9e7f0);
@@ -124,7 +124,7 @@ void func_0020bef8(void* unused, Src20bef8* s, Dst20bef8* d, void* unused2, Cf20
     {
         f32 far = s->f216 + s->f220;
         if (far < dist) {
-            for (i = 0; i < 3; i++) (&t.x)[i] = func_0020b410() * 1.2566371f - 0.62831855f;
+            for (i = 0; i < 3; i++) (&t.x)[i] = vu_const_5f_b() * 1.2566371f - 0.62831855f;
             sceVu0RotMatrix(&m, &D_01d9ea40, &t);
             sceVu0ApplyMatrix(&t, &m, &n);
             sceVu0ScaleVector(&t, &t, -far);

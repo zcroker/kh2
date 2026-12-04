@@ -43,6 +43,6 @@ int timer_alarm_callback(unsigned int a, int b, int c, Node* n);  // 0x003109e0:
 
 int func_002f4d60(void);  // 0x002f4d60: definition moved into src/sdk/libdbc.c
 
-void func_0030ee18(void);  // 0x0030ee18: definition moved into src/sdk/libkernl_0030ee00.c
+void build_thread_param(void);  // 0x0030ee18: definition moved into src/sdk/libkernl_0030ee00.c
 
 int func_00311218(int a);  // 0x00311218: definition moved into src/sdk/libkernl_00310fe0.c

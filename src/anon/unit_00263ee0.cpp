@@ -24,7 +24,7 @@ struct E24 { s16 id; s16 k; u16 v[5]; u16 f14; u16 n; u16 pad18; u32 off; };
 struct H16 { u8 pad0[6]; s16 count; u8 pad8[8]; E24 e[1]; };
 struct Sub8 { s16 a; u16 b; u32 off; };
 struct Out14 { u16 v[5]; s16 z; u8 fl; u8 en; };
-H16* func_00263ea8(void) asm("func_00263ea8");
+H16* get_global_36f1d0(void) asm("get_global_36f1d0");
 void Tz__IShopInfo__ChkData(H16*) asm("Tz__IShopInfo__ChkData");
 u32 func_001a6d08(s32) asm("func_001a6d08");
 void YS__MENUFLAG__Set(s32) asm("YS__MENUFLAG__Set");
@@ -34,7 +34,7 @@ void func_002640a8(s32 a0, u16 a1, Out14* a2) asm("func_002640a8");
 void Tz__IShopInfo__GetShopTbl(s32 a0, Out14* o) asm("Tz__IShopInfo__GetShopTbl");
 void Tz__IShopInfo__GetShopTbl(s32 a0, Out14* o) {
     s32 i;
-    H16* h = func_00263ea8();
+    H16* h = get_global_36f1d0();
     Tz__IShopInfo__ChkData(h);
     E24* e = h->e;
     for (i = 0; i < h->count; i++, e++) {

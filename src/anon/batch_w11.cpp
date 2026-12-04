@@ -26,7 +26,7 @@ void func_00135aa0(void*);
 
 extern u32 D_004574b8;
 extern u32 D_0032b91c;
-void func_0014f030(void*, f32, f32, f32);  // obj_set_lerp_params
+void obj_set_lerp_params(void*, f32, f32, f32);  // obj_set_lerp_params
 void func_00102788(u32, u32, u32, void (*)(void));
 void dk__Vsync__gameSpeedTask(void);
 void Vsync_setGameSpeed(f32, f32, f32) asm("_ZN2dk5Vsync12setGameSpeedEfff");
@@ -107,7 +107,7 @@ extern u8* D_01d49508;
 extern u32 D_00320898;
 u8 bsearch(void*, void*, u32, s32, void*);
 // 001c10f8: moved to src/anon/unit_001c0638.cpp
-s32 func_001c10f8(void* a);
+s32 request_pool_block64(void* a);
 
 struct E1c5 { u8 pad[20]; s32 n; u8 pad2[8]; };
 extern E1c5 D_00351680[];
@@ -203,7 +203,7 @@ void func_0031fec0(void*);
 void func_0031fe88(void** p);  // 0x0031fe88: definition moved into src/anon/unit_0031f2f8.cpp
 
 extern u32 D_00362cc8;
-void func_002dea80(void*);  // set_vtbl_362d20
+void set_vtbl_362d20(void*);  // set_vtbl_362d20
 void func_003255b8(void** p);  // 0x003255b8: definition moved into src/anon/unit_00324808.cpp
 
 }

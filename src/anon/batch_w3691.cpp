@@ -39,7 +39,7 @@ void dk__Vsync__initGameSpeed(void);
 void func_00109140(void);
 void YS__AreaInit(void*);
 s32 func_00105310(Area*, Jumper*);
-void func_0016fa98(s32, u32);
+void set_table_word(s32, u32);
 void AREA__CreateAllocator(s32, s32);
 void ryj__PAX__Init(u32, u32, u32);
 s32 YS__TREASURE__IsInfoEmpty(void);

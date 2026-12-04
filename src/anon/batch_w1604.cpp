@@ -30,7 +30,7 @@ void func_00287cc0(s32);
 s32 func_00240ba0(void);
 u32 func_00287d30(void);
 s32 YI__MCARD__Sync(s32);
-void func_002419d0(s32);
+void store_global_bool_converted(s32);
 s32 YI__MCARD__GetFreeCluster(s32, s32);
 s32 func_002348a8(s32, s32);
 s32 YI__MCARD__GetCardType(s32, s32);
@@ -43,7 +43,7 @@ void func_00241450(s32);
 void Tz__CmSLBase__SetupWarningConfirm(s32);
 void func_00234570(s32, s32);
 s32 func_00288040(void);
-void func_00288018(void);
+void global_zero_4dwords(void);
 void func_0025a468(void);  // 0x0025a468: definition moved into src/anon/unit_002588e8.cpp
 struct Ent { u8 p0[276]; s32 f114; u8 p118[68]; s32 f15c; u8 f160; u8 p161[3]; f32 f164; u8 p168[8]; f32 f170; f32 f174; s32 f178; };
 struct Obj;

@@ -51,7 +51,7 @@ struct Cam10ff08 {
 extern s8 D_003a9618;
 extern Cand10ff08 D_003a9620[32];
 s32 kn__Friend__emergencyAction(Cam10ff08*);
-s32 func_0010f8d0(Cam10ff08*);
+s32 is_field912_set(Cam10ff08*);
 s32 kn__FriendPersonality__getActionTblSize(Who10ff08*);
 Ent10ff08* kn__FriendPersonality__getActionTable(Who10ff08*);
 s32 YS__SHEET__is_mpdrive(Other10ff08*);

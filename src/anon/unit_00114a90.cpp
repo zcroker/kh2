@@ -25,7 +25,7 @@ struct Obj { u8 pad[112]; f32 a, b; };
 struct In;
 struct O { void* vt; In* in; Obj* obj; u8 pad[20]; V4 v; };
 u32 kn__Friend__isContinueAction(In*) asm("kn__Friend__isContinueAction");
-u32 func_0010f8e0(In*) asm("func_0010f8e0");
+u32 get_bit3_of_field2940(In*) asm("get_bit3_of_field2940");
 f32 kn__Friend__getActionTimer(In*) asm("kn__Friend__getActionTimer");
 u32 func_0010cc80(In*) asm("func_0010cc80");
 void kn__Friend__setActionTimer(f32, f32, In*) asm("kn__Friend__setActionTimer");
@@ -37,7 +37,7 @@ u8 func_001149a0(O* o, u32 a1, u32 a2, u32 a3, u8 mode) asm("func_001149a0");
 u8 func_001149a0(O* o, u32 a1, u32 a2, u32 a3, u8 mode) {
     if (mode) {
         if (kn__Friend__isContinueAction(o->in)) {
-            if (func_0010f8e0(o->in)) return 0;
+            if (get_bit3_of_field2940(o->in)) return 0;
             if (kn__Friend__getActionTimer(o->in) <= 0.0f) return 0;
         }
         if (!func_0010cc80(o->in)) return 0;
@@ -1685,8 +1685,8 @@ void func_001168c0(u8* p) {
 // 00116938 (was src/anon/auto80_199_queue.cpp)
 namespace n00116938 {
 /*TARGET 00116938*/
-void func_00116938(u32 param_1, f32* param_2, f32* param_3) asm("_Z13func_00116938jPfS_");
-void func_00116938(u32 param_1, f32* param_2, f32* param_3) {  // float_table_lookup_b
+void float_table_lookup_b(u32 param_1, f32* param_2, f32* param_3) asm("_Z20float_table_lookup_bjPfS_");
+void float_table_lookup_b(u32 param_1, f32* param_2, f32* param_3) {  // float_table_lookup_b
     (void)param_1;
     s32 iVar1 = (s32)func_0010f648(6);
     Pair00116938* p = &D_00347688[iVar1];
@@ -1698,8 +1698,8 @@ void func_00116938(u32 param_1, f32* param_2, f32* param_3) {  // float_table_lo
 // 00116990 (was src/anon/auto80_199_queue.cpp)
 namespace n00116990 {
 /*TARGET 00116990*/
-void func_00116990(u32 param_1, f32* param_2, f32* param_3) asm("_Z13func_00116990jPfS_");
-void func_00116990(u32 param_1, f32* param_2, f32* param_3) {  // float_table_lookup_a
+void float_table_lookup_a(u32 param_1, f32* param_2, f32* param_3) asm("_Z20float_table_lookup_ajPfS_");
+void float_table_lookup_a(u32 param_1, f32* param_2, f32* param_3) {  // float_table_lookup_a
     (void)param_1;
     s32 iVar1 = (s32)func_0010f648(6);
     Pair00116990* p = &D_003476b8[iVar1];
@@ -1715,8 +1715,8 @@ namespace n001169e8 {
 // --------------------
 // Pick the offset position for the given mode (random for unknown modes).
 struct Obj1169e8 { u8 pad[1600]; f32 dir; u8 pad2[12]; f32 x; f32 y; f32 z; };
-void func_00116938(Obj1169e8* p, f32* px, f32* py) asm("func_00116938");
-void func_00116990(Obj1169e8* p, f32* px, f32* py) asm("func_00116990");
+void float_table_lookup_b(Obj1169e8* p, f32* px, f32* py) asm("float_table_lookup_b");
+void float_table_lookup_a(Obj1169e8* p, f32* px, f32* py) asm("float_table_lookup_a");
 f32 kn__Friend__getFRand(void) asm("kn__Friend__getFRand");
 u32 func_0010f648(s32 n) asm("func_0010f648");
 /*TARGET 001169e8*/
@@ -1760,38 +1760,38 @@ void kn__Stitch__calc_move_target(Obj1169e8* p, s32 mode)
         break;
     default:
         if (kn__Friend__getFRand() < 0.5f) {
-            if (p->dir < 0.0f) func_00116938(p, px, &p->y);
-            else func_00116990(p, px, &p->y);
+            if (p->dir < 0.0f) float_table_lookup_b(p, px, &p->y);
+            else float_table_lookup_a(p, px, &p->y);
             break;
         }
         r = (kn__Friend__getFRand() * 0.5f + 0.5f) * 60.0f;
         switch (func_0010f648(4)) {
         case 0:
             if (p->dir < 0.0f) {
-                func_00116990(p, px, &p->y);
+                float_table_lookup_a(p, px, &p->y);
                 p->x -= r;
             } else {
-                func_00116938(p, px, &p->y);
+                float_table_lookup_b(p, px, &p->y);
                 p->x += r;
             }
             break;
         case 1:
             if (p->dir < 0.0f) {
-                func_00116990(p, px, &p->y);
+                float_table_lookup_a(p, px, &p->y);
                 p->x -= 800.0f;
             } else {
-                func_00116938(p, px, &p->y);
+                float_table_lookup_b(p, px, &p->y);
                 p->x += 800.0f;
             }
             break;
         case 3:
-            if (p->dir < 0.0f) func_00116938(p, px, &p->y);
-            else func_00116990(p, px, &p->y);
+            if (p->dir < 0.0f) float_table_lookup_b(p, px, &p->y);
+            else float_table_lookup_a(p, px, &p->y);
             p->y -= 640.0f;
             break;
         case 2:
-            if (p->dir < 0.0f) func_00116938(p, px, &p->y);
-            else func_00116990(p, px, &p->y);
+            if (p->dir < 0.0f) float_table_lookup_b(p, px, &p->y);
+            else float_table_lookup_a(p, px, &p->y);
             p->y += 640.0f - r;
             break;
         }
@@ -1945,7 +1945,7 @@ struct E116Obj {
 E116Cam* func_00111e38(s32) asm("func_00111e38");
 s32 YS__OBJ__is_exist(E116Model*) asm("YS__OBJ__is_exist");
 void func_001dc920(s32) asm("func_001dc920");
-void func_00117910(E116Obj*, s32) asm("func_00117910");
+void entry64_clear_fields(E116Obj*, s32) asm("entry64_clear_fields");
 void func_00117aa8(E116Obj*, s32) asm("func_00117aa8");
 s32 func_001dc9d0(s32) asm("func_001dc9d0");
 s32 func_001dc9e0(s32) asm("func_001dc9e0");
@@ -1975,7 +1975,7 @@ void kn__Stitch__pre_exec(E116Obj* o)
         if (o->slots[i].handle) {
             if (!YS__OBJ__is_exist(o->model) || (o->slots[i].flags & 0x40000000)) {
                 func_001dc920(o->slots[i].handle);
-                func_00117910(o, i);
+                entry64_clear_fields(o, i);
                 continue;
             }
             if (func_001dc9d0(o->slots[i].handle)) {

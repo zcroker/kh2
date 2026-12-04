@@ -6,7 +6,7 @@ void MENU__SetPauseExitCallBack(s32);  // set_hook_ptr
 void func_00103500(s32);
 void MENU__ClearMapJump(void);  // clear_hook_ptr
 void func_00103e78(void);
-void func_0023ed90(void);  // set_global_byte1
+void set_global_byte1(void);  // set_global_byte1
 u8 dk__Pause__isDisable(void);  // get_global_347e08
 void MENU__exec(void);
 void func_00103100(void);
@@ -32,7 +32,7 @@ void dk__BILLBOARD__DrawDisableReason(S15b*, u32);
 void func_0015aea8(S15b*, u32);
 void func_0015b268(u32 a, f32 f);  // 0x0015b268: definition moved into src/anon/unit_0015b100.cpp
 
-void func_001666d0(u8*, u16, u32, u16, u16);
+void vec3_set_shorts(u8*, u16, u32, u16, u16);
 void func_00166968(u8* p, u8 b, u16 c, u32 d, u16 e, u16 g, s16 h, s16 i);  // 0x00166968: definition moved into src/anon/unit_001664c0.cpp
 
 struct E168 { u16 id; u16 pad; s32 val; u32 x, y; };
@@ -208,7 +208,7 @@ void YS__UNIT__SetPlayer(u32);  // store_global_35ed04
 void YS__VOICE_IOP__dtor(u8*);
 void YS__OBJ_ATTACK__clear(u8*);  // array8_free_slots
 void func_001c0248(u8*);
-void func_00319fb0(u8*);  // big_obj_dtor
+void big_obj_dtor(u8*);  // big_obj_dtor
 extern void* D_00362060[];
 union U362 { u32 v; void* p; };
 extern U362 D_00362050;

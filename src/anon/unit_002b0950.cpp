@@ -34,9 +34,9 @@ struct G1615 {
 union GU1615 { G1615* p; s16 h; };
 extern GU1615 D_0035f638 asm("D_0035f638");
 void* func_00167f18(s32) asm("func_00167f18");
-void func_00323af8(B1615*, void*) asm("func_00323af8");
+void obj_copy_48_bytes(B1615*, void*) asm("obj_copy_48_bytes");
 s32 func_00288040(void) asm("func_00288040");
-P1615* func_00288008(void) asm("func_00288008");
+P1615* get_global_36f7d4(void) asm("get_global_36f7d4");
 u32* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 /*TARGET 002b0950*/
 s32 Tz__JmPuzzle__CtrlPad(void) asm("Tz__JmPuzzle__CtrlPad");
@@ -44,13 +44,13 @@ s32 Tz__JmPuzzle__CtrlPad(void)
 {
     B1615 b;
     s32 r = 0;
-    func_00323af8(&b, func_00167f18(0));
+    obj_copy_48_bytes(&b, func_00167f18(0));
     u32* fp = Tz__JmPuzzle__GetImageInfo(-1);
     if (func_00288040()) {
-        b.a |= func_00288008()->a;
-        b.b |= func_00288008()->b;
-        b.c |= func_00288008()->c;
-        b.d |= func_00288008()->d;
+        b.a |= get_global_36f7d4()->a;
+        b.b |= get_global_36f7d4()->b;
+        b.c |= get_global_36f7d4()->c;
+        b.d |= get_global_36f7d4()->d;
     }
     u32 f = *fp;
     s16 y = D_0035f638.p->y[D_0035f638.p->sel];
@@ -290,7 +290,7 @@ void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 void Tz__ItemPicDraw__SetData(s32, u32, u32, u32, s32, s32, u8*) asm("Tz__ItemPicDraw__SetData");
 // store_globals_quad
-void func_00281e70(u8*) asm("func_00281e70");
+void store_global_and_clear_flag(u8*) asm("store_global_and_clear_flag");
 // store_global_and_clear_flag
 void func_00281e20(void) asm("func_00281e20");
 void func_00242618(s32, s32) asm("func_00242618");
@@ -329,7 +329,7 @@ void Tz__JmPuzzle__SetupItemGet(void)
     func_00139688(o);
     *(u32*)(o + 408) = func_00192048(*(u16*)(info + 10));
     Tz__ItemPicDraw__SetData(30062, D_0035f14c, D_0035f148, D_0035f210, 0, 0, D_00374ce8);  // store_globals_quad
-    func_00281e70((u8*)D_0035f634 + 21624);  // store_global_and_clear_flag
+    store_global_and_clear_flag((u8*)D_0035f634 + 21624);  // store_global_and_clear_flag
     func_00281e20();
     func_00242618(19, 1);
     func_00287cc0(0);

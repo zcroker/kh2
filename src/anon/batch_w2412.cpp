@@ -23,7 +23,7 @@ void func_002766b0(s32);
 void Tz__JmReport__Setup(void);
 void Tz__JmAlbum__PhotoSetup(void);
 s32 func_00289310(s32);
-s32 func_00276398(void);
+s32 state_is_150(void);
 void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
 void func_00299408(void);
@@ -37,6 +37,6 @@ void func_00287cc0(s32);
 void func_00287da0(void);
 void Tz__SelHist__FadeOut(s32);
 s32 func_00288040(void);
-void func_00288018(void);
+void global_zero_4dwords(void);
 void Tz__JmAlbum__Control(void);  // 0x00298410: definition moved into src/anon/unit_002982f0.cpp
 }

@@ -44,12 +44,12 @@ void fmatrix_set_identity(u8*);
 s32 kn__MotionRAW__getFrameIndex(void*);
 s32 kn__MotionRAW__getPosition(u8** a0, M64* dst);  // 0x00131918: definition moved into src/anon/unit_00131418.cpp
 
-void func_00145c68(void*, u8);
+void array_find_byte(void*, u8);
 struct E28 { u8 b0; u8 pad[27]; };
 struct S145 { u8 pad[8]; E28* arr; u8 pad2[8]; s32 n; };
 void func_00145b90(S145* a0, u64 mask);  // 0x00145b90: definition moved into src/anon/unit_00145600.cpp
 
-void func_00147c78(u8*, u8*);  // copy_bytes_232_to_12
+void copy_bytes_232_to_12(u8*, u8*);  // copy_bytes_232_to_12
 void kn__ModelObj__drawWithDisplayFlag(u32, u8*, u8*, u8*, void*, u32);
 struct B148 { s16 a, b; u8 pad[12]; };
 void dk__OctDrawFile__drawSkyObject(u8* a0, u8* a1);  // 0x00148598: definition moved into src/anon/unit_00147140.cpp
@@ -136,7 +136,7 @@ void func_001d2710(void*);
 void YS__VOICE_IOP__dtor(void*);
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
-void func_00319fb0(void*);  // big_obj_dtor
+void big_obj_dtor(void*);  // big_obj_dtor
 extern u8 D_00352360[];
 extern u8 D_00351eb8[];
 extern u8 D_00351ec0[];

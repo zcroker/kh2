@@ -40,7 +40,7 @@ W2397Elem* W2397Obj_select(W2397Obj*, u32, W2397Elem*) asm("_ZN2YS3OBJ16select_c
 s32 func_0019bdc8(W2397Obj*, u32, u32);
 u16* YS__RC_SEARCHER__get_command_elem(W2397Coll*, u32);
 void YS__COLLISION__set(W2397Col*, W2397Obj*, W2397Elem*);
-s32 func_0018a550(W2397Col*, W2397Col*);
+s32 state_dispatch_0_1_3(W2397Col*, W2397Col*);
 void func_00190128(W2397Tgt*);
 void W2397Tgt_set_obj(W2397Tgt*, W2397Obj*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 s32 W2397Coll_draw(W2397Coll*, u16*) asm("_ZN2YS9COLLISION4drawEji");

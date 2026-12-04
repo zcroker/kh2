@@ -375,7 +375,7 @@ void sa__EVENT__set_rot(s32, W2024c_V4*) asm("sa__EVENT__set_rot");
 s32 sa__EVENT__getEventPriority(void) asm("sa__EVENT__getEventPriority");
 void sa__EVENT__objMoveTask(void*) asm("sa__EVENT__objMoveTask");
 void func_00230ae8(void*) asm("func_00230ae8");
-void func_0014f030(W2024c_P3*, f32, f32, f32) asm("func_0014f030");
+void obj_set_lerp_params(W2024c_P3*, f32, f32, f32) asm("obj_set_lerp_params");
 /*TARGET 00230b50*/
 void sa__EVENT__set_bin_seq_pos_move(W2024c_Ev* e) asm("sa__EVENT__set_bin_seq_pos_move");
 void sa__EVENT__set_bin_seq_pos_move(W2024c_Ev* e) {
@@ -419,9 +419,9 @@ void sa__EVENT__set_bin_seq_pos_move(W2024c_Ev* e) {
     t->p0 = p0;
     t->p1 = p1;
     t->p2 = p2;
-    func_0014f030(p0, a.x, c.x, (f32)e->n * 2.0f);
-    func_0014f030(p1, a.y, c.y, (f32)e->n * 2.0f);
-    func_0014f030(p2, a.z, c.z, (f32)e->n * 2.0f);
+    obj_set_lerp_params(p0, a.x, c.x, (f32)e->n * 2.0f);
+    obj_set_lerp_params(p1, a.y, c.y, (f32)e->n * 2.0f);
+    obj_set_lerp_params(p2, a.z, c.z, (f32)e->n * 2.0f);
 }
 }  // namespace n00230b50
 

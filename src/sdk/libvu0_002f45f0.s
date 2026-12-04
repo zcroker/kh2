@@ -155,10 +155,10 @@ func_002f4780:
 
 	.section .text.func_002f47d8,"ax",@progbits
 	.align 2
-	.globl func_002f47d8
-	.type func_002f47d8, @function
-	.ent func_002f47d8
-func_002f47d8:
+	.globl mat4_transform_perspective
+	.type mat4_transform_perspective, @function
+	.ent mat4_transform_perspective
+mat4_transform_perspective:
 	lqc2	$vf4,0($5)
 	lqc2	$vf5,16($5)
 	lqc2	$vf6,32($5)
@@ -178,5 +178,5 @@ func_002f47d8:
 	jr	$31
 	sqc2	$vf10,0($4)
 	nop
-	.end func_002f47d8
-	.size func_002f47d8, 68
+	.end mat4_transform_perspective
+	.size mat4_transform_perspective, 68

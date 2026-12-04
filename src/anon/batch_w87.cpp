@@ -31,7 +31,7 @@ void kn__FriendPersonality__FriendPersonality_base(void*);
 void func_0031a060(void*);
 void* kn__FriendPersonality__getSpecialParam(void*, s32);
 void fmatrix_set_identity(void*);
-void func_00117910(void*, s32);  // entry64_clear_fields
+void entry64_clear_fields(void*, s32);  // entry64_clear_fields
 extern u8 D_003476f0[];
 extern u8 D_00347588;
 void kn__Stitch__Stitch(u8* p);  // 0x00117c28: definition moved into src/anon/unit_001178b8.cpp
@@ -169,7 +169,7 @@ extern s32 D_00372308[];
 extern UP D_0035ee18[];
 extern s32 D_0035ee08;
 u8* Tz__MenuItem__start(s32, s32, s32, s32, s32, s32);
-s32 func_0024efc0(s32);  // to_28dbf8_entry6
+s32 to_28dbf8_entry6(s32);  // to_28dbf8_entry6
 void func_001396b0(void*);
 void func_0031ac78(void*, s32);
 void Tz__TTMY__SetupCMark(void);  // 0x0024e9c0: definition moved into src/anon/unit_0024e7e8.cpp

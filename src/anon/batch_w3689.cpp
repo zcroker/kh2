@@ -14,8 +14,8 @@ extern u64 D_0036b120[];
 extern u64 D_0036b160[];
 void func_0014d8d0(GsPkHdr14d*);
 void sceGsSyncPath(s32, s32);
-void func_0014dd60(Spr14d*, u32, u32, u32);
-void func_0014dda0(Spr14d*, u32);
+void store_3bytes_470(Spr14d*, u32, u32, u32);
+void store_byte_473(Spr14d*, u32);
 void func_0014dd18(Spr14d*);
 void func_0014ddb0(Spr14d*);
 

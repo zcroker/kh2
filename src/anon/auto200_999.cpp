@@ -3,20 +3,20 @@
 
 u32 dk__Ft4Base__createPacket(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_00149350(u32, u32, u32, u32);
-void func_0014b150(u32, u32, u32, u32, u32, u32, u32, u32);  // obj_init_fields_14b150
+void obj_init_fields_14b150(u32, u32, u32, u32, u32, u32, u32, u32);  // obj_init_fields_14b150
 u32 kn__EffectObserver__clear(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_00177dc8(...);
 u32 YS__UNIT__SetPlayer(...);  // store_global_35ed04
 u32 func_00185ed8(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_001b3b70(u32, u32, u32, u32, u32, u32, u32, u32);
-void func_00192f78(void *);  // obj_init_float_const
+void obj_init_float_const(void *);  // obj_init_float_const
 void YS__MESSAGEDRAW__set_font_size(void *, u32);
 u32 func_001aae68(u32);
 void YS__VOICE__dtor_base(u32);
 void YS__VOICE__request(u32, u32, u32, u32);
 void YS__MISSION__prepare(u32);
 void YS__STOP__start(u32);
-void func_00102670(u32, u32);  // to_1025f8
+void to_1025f8(u32, u32);  // to_1025f8
 u32 func_00102788(u32, u32, u32, u32);
 void func_001c0248(u32);
 void YS__ATTACK_CHECK__unhit(u32, u32);
@@ -213,7 +213,7 @@ u32 YS__OBJ__can_subjective(u32 a0);  // 0x0019c498: definition moved into src/a
 
 u32 YS__MESSAGEDRAW__AlignDrawPos(u32 a0, u32 a1);  // 0x001aa6f0: definition moved into src/anon/unit_001a9130.cpp
 
-u32 func_002943b0(u32 a0);  // 0x002943b0: definition moved into src/anon/unit_00292e60.cpp
+u32 test_bit_global_array(u32 a0);  // 0x002943b0: definition moved into src/anon/unit_00292e60.cpp
 
 u32 YS__OBJ__is_pirate_shade(u32 a0, u32, u32, u32);  // 0x0019c440: definition moved into src/anon/unit_0019ba60.cpp
 
@@ -260,13 +260,13 @@ u32 Tz__CmTop__isEnableSelector(u32 a0);  // 0x00258068: definition moved into s
 
 void Tz__CmGra__GetData(u32 *a0, u32 *a1);  // 0x0027dc20: definition moved into src/anon/unit_0027d2e8.cpp
 
-void func_00232718();  // 0x00232718: definition moved into src/anon/unit_00231500.cpp
+void decrement_global_clamped();  // 0x00232718: definition moved into src/anon/unit_00231500.cpp
 
-u32 func_002538f8(u32 a0);  // 0x002538f8: definition moved into src/anon/unit_002530c8.cpp
+u32 entry16_get_flag_bit(u32 a0);  // 0x002538f8: definition moved into src/anon/unit_002530c8.cpp
 
 void func_002f5c48(u32, ...);  // 0x002f5c48: definition moved into src/sdk/libdbc.c
 
-u32 func_00282228(u32 a0, u32 a1, u32 a2);  // 0x00282228: definition moved into src/anon/unit_00281cf0.cpp
+u32 bit_test_idx(u32 a0, u32 a1, u32 a2);  // 0x00282228: definition moved into src/anon/unit_00281cf0.cpp
 
 void func_00287d08();  // 0x00287d08: definition moved into src/anon/unit_00286d28.cpp
 
@@ -393,7 +393,7 @@ void wtarget_00320828(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00320828: definitio
 void func_003208a8(u32 a0, u32 a1);  // 0x003208a8: definition moved into src/anon/unit_00320528.cpp
 // 003216c8: LIST<ATTRACT>::Remove, now made by gcc in src/anon/attractlist.cpp
 void func_00321c50(u32 a0, u32 a1);  // 0x00321c50: definition moved into src/anon/unit_00321728.cpp
-void func_00321ce8(u32 a0, u32 a1);  // 0x00321ce8: definition moved into src/anon/unit_00321728.cpp
+void list_unlink_node(u32 a0, u32 a1);  // 0x00321ce8: definition moved into src/anon/unit_00321728.cpp
 
 #undef UNLINK_BODY
 
@@ -423,7 +423,7 @@ void dk__GAUGE_ONE__dtor_delete(u32 self);  // 0x0031d700: definition moved into
 
 void dk__BILLBOARD_DISABLE_REASON__dtor_delete(u32 self);  // 0x0031d840: definition moved into src/anon/unit_0031b9e0.cpp
 
-void func_00319fb0(u32 self);  // 0x00319fb0: definition moved into src/anon/unit_003197d0.cpp
+void big_obj_dtor(u32 self);  // 0x00319fb0: definition moved into src/anon/unit_003197d0.cpp
 
 void func_0031e690(u32 self);  // 0x0031e690: definition moved into src/anon/unit_0031e268.cpp
 

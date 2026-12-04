@@ -30,7 +30,7 @@ void sceVu0DivVector(V*, V*, f32) asm("sceVu0DivVector");
 void sceVu0CopyMatrix(M*, M*) asm("sceVu0CopyMatrix");
 void sceVu0UnitMatrix(M*) asm("sceVu0UnitMatrix");
 void sceVu0CopyVector(V*, V*) asm("sceVu0CopyVector");
-f32 func_002229a0(V*) asm("func_002229a0");
+f32 vec3_length(V*) asm("vec3_length");
 s32 func_0021d048(u8*, Draw*, s32) asm("func_0021d048");
 
 static inline void vftoi_rgba(u8* d, V* s) {
@@ -145,7 +145,7 @@ void func_001f9010(u8* o, Prm* p, Ctx* c)
     sceVu0CopyVector(&b, &arr[i]);
     sceVu0SubVector(&d, &b, &a);
     at = len;
-    seg = func_002229a0(&d);
+    seg = vec3_length(&d);
     sum = seg;
     if (!p->draw) goto next;
     for (;;) {

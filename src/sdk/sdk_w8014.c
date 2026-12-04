@@ -26,7 +26,7 @@ extern int func_00305670(int);
 extern void func_00305640(int);
 extern int func_002f5c48(const char *, ...);
 extern int scePrintf(const char *, ...);
-extern int func_002f71b0(int);
+extern int sif_wait(int);
 extern void sceSifInitRpc(int);
 extern int sceSifBindRpc(CdRpc *, unsigned int, int);
 

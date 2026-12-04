@@ -80,7 +80,7 @@ void fmatrix_set_identity(M159790*);
 void func_0011b720(M159790*, f32);
 void func_0013f648(C159790*);
 void dk__ObjCamera__cancelSubjective(f32);
-void func_00162058(f32);
+void to_161f48_arg1(f32);
 void TASK__kill(TASK*);
 }
 
@@ -154,7 +154,7 @@ extern "C" void func_00159b40(YS::TARGET* t, u8 mode) {
     dk__ObjCamera__cancelSubjective(30.0f);
     *(u32*)((u8*)dk::ObjCamera::getInstance() + 64) = 4;
     D_0034aa18 = *t;
-    func_00162058(8.0f);
+    to_161f48_arg1(8.0f);
     D_0034aa10 = 1;
     D_0034aa11 = mode;
 }
@@ -171,5 +171,5 @@ void TalkCamera::ensureTask(TASK* task) {
 
 extern "C" void func_00159c20(void) {
     FIELD_CreateTask(1, 25990, dk::TalkCamera::ensureTask);
-    func_00162058(8.0f);
+    to_161f48_arg1(8.0f);
 }

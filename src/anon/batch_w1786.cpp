@@ -17,7 +17,7 @@ extern s32 D_0034f240;
 s32 YS__COMMAND_ELEM__is_invalid(W1786Flags* o, s32 a1);  // 0x001b8ff8: definition moved into src/anon/unit_001b87a0.cpp
 
 W1786Ob2* YS__PRIORITYTARGET__set(void*);
-s32 func_0016a090(W1786Ob*);
+s32 get_byte74(W1786Ob*);
 s32 W1786_ctarget(W1786Ob2*) asm("_Z17YS__OBJ__is_existjjjj");
 void W1786_set_obj(W1786Tg*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 extern u8 D_01c60d10;

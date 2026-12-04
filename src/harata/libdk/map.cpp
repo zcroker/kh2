@@ -145,11 +145,11 @@ struct Fog : Rgba {
 };
 s32 func_0015f268(void) asm("func_0015f268");
 void func_0015cb18(u8*, u8*, u8*, u8*) asm("func_0015cb18");
-void func_0015cbb8(u8, u8, u8, u8) asm("func_0015cbb8");
+void set_global_rgba(u8, u8, u8, u8) asm("set_global_rgba");
 void func_0015c4b8(void) asm("func_0015c4b8");
 Fog* func_0015cc60(void) asm("func_0015cc60");
 Fog* func_0015cc50(void) asm("func_0015cc50");
-s32 func_0015cc80(Fog*) asm("func_0015cc80");
+s32 test_float12_zero_and_bits(Fog*) asm("test_float12_zero_and_bits");
 void kn__VU1Draw__setFogLimiter(f32, f32) asm("kn__VU1Draw__setFogLimiter");
 void kn__VU1Draw__setFogRange(f32, f32) asm("kn__VU1Draw__setFogRange");
 void kn__VU1Draw__setFogColor(u8, u8, u8) asm("kn__VU1Draw__setFogColor");
@@ -168,7 +168,7 @@ static inline void SetRgba(Rgba* c, s32 r, s32 g, s32 b, s32 a) {
     c->a = a;
 }
 inline void Fog::update() {
-    if (!func_0015cc80(this)) {
+    if (!test_float12_zero_and_bits(this)) {
         kn__VU1Draw__setFogLimiter(min, max);
         kn__VU1Draw__setFogRange(near, far);
         kn__VU1Draw__setFogColor(r, g, b);
@@ -197,7 +197,7 @@ void dk__Map__setColor(u8 r, u8 g, u8 b)
     c.g = (c.g * m.g) >> 7;
     c.b = (c.b * m.b) >> 7;
     c.a = (c.a * m.a) >> 7;
-    func_0015cbb8(c.r, c.g, c.b, c.a);
+    set_global_rgba(c.r, c.g, c.b, c.a);
     func_0015c4b8();
     Fog* src = func_0015cc60();
     Fog* t = func_0015cc50();

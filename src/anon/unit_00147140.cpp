@@ -14,6 +14,7 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/help_gra.hpp"
 #include "tiny_auto80_solver_structs.hpp"
+#include "unit_00147140_structs.hpp"
 
 // 00147140 (was src/anon/batch_w8026_nsa.c)
 namespace n00147140 {
@@ -52,10 +53,10 @@ u32 func_001471d8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r5;
     r2 = func_00148a08(r4, r5, r6, r7);
-    r15 = *(u32*)((u32)r16 + (s32)(8));
+    r15 = ((OctDrawObj*)r16)->field_8;
     r14 = (u32)((s32)0u + (-5));
     r15 = (u32)(r15 & r14);
-    *(u32*)((u32)r16 + (s32)(8)) = r15;
+    ((OctDrawObj*)r16)->field_8 = r15;
     return r2;
 }
 }  // namespace n001471d8
@@ -69,9 +70,9 @@ u32 func_00147210(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r5;
     r2 = func_00148a08(r4, r5, r6, r7);
-    r15 = *(u32*)((u32)r16 + (s32)(8));
+    r15 = ((OctDrawObj*)r16)->field_8;
     r15 = (u32)(r15 | 0x0004u);
-    *(u32*)((u32)r16 + (s32)(8)) = r15;
+    ((OctDrawObj*)r16)->field_8 = r15;
     return r2;
 }
 }  // namespace n00147210
@@ -86,8 +87,8 @@ s32 func_00147240(u8* p, u8* q, f32 f) asm("func_00147240");
 s32 func_00147240(u8* p, u8* q, f32 f) {
     s32 r;
     if (func_00228378(p, q)) r = 0;
-    else if (!p[1912]) r = 0;
-    else if ((*(u32*)(q + 248) & 1) == 1) r = f < *(f32*)(p + 1908);
+    else if (!((OctDrawFile*)p)->field_778) r = 0;
+    else if ((((OctDrawObj*)q)->flags & 1) == 1) r = f < ((OctDrawFile*)p)->field_774;
     else r = 0;
     return r;
 }
@@ -156,7 +157,7 @@ void* kn__getCamera(s32) asm("kn__getCamera");
 void kn__Camera__getPosition(void*, W1649Pos*) asm("kn__Camera__getPosition");
 void dk__OctDrawFile__drawSkyObject(W1649Mgr*, void*) asm("dk__OctDrawFile__drawSkyObject");
 void func_001b81e8(void) asm("func_001b81e8");
-void func_001b8218(void) asm("func_001b8218");
+void zero_global_byte_f(void) asm("zero_global_byte_f");
 void func_00148a30(W1649Mgr*) asm("func_00148a30");
 void func_00148ac0(W1649Mgr*) asm("func_00148ac0");
 void dk__OctDrawFile__calcCameraRelative(W1649Mgr*, W1649Ob*) asm("dk__OctDrawFile__calcCameraRelative");
@@ -266,7 +267,7 @@ void dk__OctDrawFile__drawObjectAll(W1649Mgr* m)
         }
     }
     func_00148ac0(m);
-    func_001b8218();
+    zero_global_byte_f();
     s32 ec = m->effCount[m->slot];
     for (s32 i = 0; i < ec; i++) {
         W1649Eff* f = &m->effs[i];
@@ -361,21 +362,21 @@ struct Cam323 {
 Cam323* kn__getCamera(s32) asm("kn__getCamera");
 /*TARGET 00147810*/
 // buffer_get_by_index
-void dk__OctDrawFile__calcCameraRelative(u32, u8* o) asm("dk__OctDrawFile__calcCameraRelative");
+void dk__OctDrawFile__calcCameraRelative(u32, OctDrawObj* o) asm("dk__OctDrawFile__calcCameraRelative");
 // buffer_get_by_index
-void dk__OctDrawFile__calcCameraRelative(u32, u8* o) {
-    if (!(*(u32*)(o + 248) & 0x1000)) return;
-    if (*(u32*)(o + 288)) return;
+void dk__OctDrawFile__calcCameraRelative(u32, OctDrawObj* o) {
+    if (!(o->flags & 0x1000)) return;
+    if (o->field_120) return;
     QM323 w;
     QV323 p;
     QV323 pad;
     Cam323 c(*kn__getCamera(1));  // buffer_get_by_index
     c.m.invOrtho();
-    p = c.m * *(QV323*)(o + 192);
-    w = *(QM323*)(o + 64);
+    p = c.m * *(QV323*)o->field_c0;
+    w = *(QM323*)o->field_40;
     w = c.m * w;
-    *(QM323*)(o + 64) = w;
-    *(QV323*)(o + 192) = p;
+    *(QM323*)o->field_40 = w;
+    *(QV323*)o->field_c0 = p;
 }
 }  // namespace n00147810
 
@@ -384,7 +385,7 @@ namespace n00147a68 {
 /*TARGET 00147a68*/
 u32 func_00147a68(u32 a0, u32 a1, u32 a2) asm("_Z13func_00147a68jjj");
 u32 func_00147a68(u32 a0, u32 a1, u32 a2) {
-    s32 t6 = *(s32*)((u32)a1 + (s32)(0));
+    s32 t6 = *(s32*)a1;
     u32 t7;
     u32 t5;
     u32 v0;
@@ -393,10 +394,10 @@ u32 func_00147a68(u32 a0, u32 a1, u32 a2) {
     t5 = 1u;
     v0 = (u32)(t7 + a2);
 LOOP:
-    t7 = *(u32*)((u32)v0 + (s32)(0));
+    t7 = *(u32*)v0;
     if (t7 != t5) {
-        *(s32*)((u32)a1 + (s32)(0)) = t6;
-        return *(u32*)((u32)v0 + (s32)(0));
+        *(s32*)a1 = t6;
+        return *(u32*)v0;
     }
     t6 = (s32)(t6 - 1);
     if (t6 >= 0) {
@@ -434,7 +435,7 @@ void func_00147aa8(Mgr* m, Ob* o, f32 t) {
         return;
     }
     if (o->state[m->idx] == 1) func_00147ca0(m, o, t);
-    if (*(u8*)((u8*)o + 235) != 0 && *(s8*)((u8*)o + 235) >= 0 && m->cnt[m->idx] < 16 && (o->flags & 0x10)) {
+    if (((OctDrawObj*)o)->field_eb != 0 && *(s8*)&((OctDrawObj*)o)->field_eb >= 0 && m->cnt[m->idx] < 16 && (o->flags & 0x10)) {
         if (had == 1) return;
         func_00147d80(m, o, t);
         m->cnt[m->idx]++;
@@ -454,11 +455,11 @@ namespace n00147c78 {
 // 00136fa8: moved to src/harata/libdk/bgm.cpp
 
 // Copy the RGBA bytes at +0xe8 to +0x0c.
-void func_00147c78(u32, u8* p) asm("func_00147c78");
+void copy_bytes_232_to_12(u32, u8* p) asm("copy_bytes_232_to_12");
 // 00136fa8: moved to src/harata/libdk/bgm.cpp
 
 // Copy the RGBA bytes at +0xe8 to +0x0c.
-void func_00147c78(u32, u8* p) {  // copy_bytes_232_to_12
+void copy_bytes_232_to_12(u32, u8* p) {  // copy_bytes_232_to_12
     u8 r = p[232], g = p[233], b = p[234], a = p[235];
     p[12] = r;
     p[13] = g;
@@ -478,7 +479,7 @@ struct MgrW2378 {
     NodeW2378* list[(0xc40 - 0x798) / 4]; volatile s32 num;
     u8 pad2[0x4364 - 0xc44]; TblW2378 tbl[(0x536c - 0x4364) / 8]; volatile s32 cur;
 };
-void func_00147c78(MgrW2378*, NodeW2378*, f32) asm("func_00147c78");
+void copy_bytes_232_to_12(MgrW2378*, NodeW2378*, f32) asm("copy_bytes_232_to_12");
 /*TARGET 00147ca0*/
 // copy_bytes_232_to_12
 
@@ -491,7 +492,7 @@ void func_00147ca0(MgrW2378* m, NodeW2378* n, f32 t)
 {
     u16 idx = n->idx;
     if ((n->flags & 4) && ((TblW2378*)((u32)m + (idx << 3) + 0x4364))->on) {
-        func_00147c78(m, n, t);
+        copy_bytes_232_to_12(m, n, t);
         m->time = t;
         s32 i = m->num;
         s32 k = i * 4;
@@ -519,7 +520,7 @@ struct Sub2W { u8 p[14]; u8 st; void set(u8 v) { st = v; } };
 // Adds node n (and recursively its children) to the manager's current group when it is flagged and enabled.
 // The group count is read through the manager-relative view (Bs) and the time through GT; idx is reused for the
 // status slot address.
-void func_00147c78(MgrW*, NodeW*) asm("func_00147c78");
+void copy_bytes_232_to_12(MgrW*, NodeW*) asm("copy_bytes_232_to_12");
 /*TARGET 00147d80*/
 void func_00147d80(MgrW* m, NodeW* n, f32 t) asm("func_00147d80");
 void func_00147d80(MgrW* m, NodeW* n, f32 t)
@@ -528,7 +529,7 @@ void func_00147d80(MgrW* m, NodeW* n, f32 t)
     if ((n->flags & 4) && ((TblW*)((u32)m + (idx << 3) + 0x4364))->on) {
         if (n->beb) {
             s32 k = m->map[m->cur];
-            func_00147c78(m, n);
+            copy_bytes_232_to_12(m, n);
             n->b0f = -128;
             struct Bs { u8 pad[0xc60]; GrpW g; }; struct GT { u32 a; f32 time; }; Bs* b = (Bs*)(k * 0x370 + (u32)m); GrpW* g = &b->g; ((GT*)g)->time = t; g->list[b->g.num.n++] = n;
         }
@@ -553,7 +554,7 @@ void dk__set_screen_offset(u8* o) asm("dk__set_screen_offset");
 // 0x001b53b0: definition moved into src/anon/unit_001b2780.cpp
 
 void dk__set_screen_offset(u8* o) {
-    u64 v = (u64)(s32)(0x7000 - *(s16*)(o + 0x14)) | ((u64)(0x7300 - *(s16*)(o + 0x16)) << 32);
+    u64 v = (u64)(s32)(0x7000 - ((DkScreenOffset*)o)->x) | ((u64)(0x7300 - ((DkScreenOffset*)o)->y) << 32);
     kn__Vif1__openGsRegisterPacket();
     kn__Vif1__setGsRegisterPacket(0x18, v);
     kn__Vif1__closeGsRegisterPacket(1);
@@ -636,7 +637,7 @@ inline W3701Mtx::W3701Mtx(const W3701Mtx& o) {
                      "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
                      : : "r"(this), "r"(&o) : "$8", "$9", "$10", "$11", "memory");
     }
-extern "C" void func_0031bae0(void*, const void*);   // sceVu0CopyMatrix
+extern "C" void memcpy64(void*, const void*);   // sceVu0CopyMatrix
 struct W3701F2 { f32 v[2]; };
 struct W3701I3 { s32 v[3]; };
 struct W3701DI { u64 d; s32 i; };
@@ -690,8 +691,8 @@ inline W3701Proj::W3701Proj(const W3701Proj& o, void* mgr) : view(o.view) {
         asm volatile("lwc1 %0, 116(%1)" : "=f"(c116) : "r"(op));
         f64 = a64; ((u32*)fov)[0] = a68; ((u32*)fov)[1] = a72; i76[0] = b76; i76[1] = b80; i76[2] = b84;
         d88 = d; i96 = i; f100 = c100; f104 = c104; f108 = c108; f112 = c112; f116 = c116; f120 = c120;
-        func_0031bae0(q0, q1);
-        func_0031bae0(m192.m, o.m192.m);
+        memcpy64(q0, q1);
+        memcpy64(m192.m, o.m192.m);
     }
 struct W3701Box { f32 x0, y0, z0, x1, y1, z1; };
 struct W3701Ob {
@@ -733,7 +734,7 @@ struct W3701Mgr {
 };
 struct W3701Pkt { u8 pad0[20]; u32 xy; u8 pad24[56]; void* cb0; void* cb1; };
 extern "C" {
-void func_00147c78(W3701Mgr*, W3701Ob*);
+void copy_bytes_232_to_12(W3701Mgr*, W3701Ob*);
 void kn__Projection__setScreenZ(W3701Proj*, f32);
 void kn__Projection__calcMatrix(W3701Proj*);
 W3701Pkt* kn__ModelObj__draw(s32, void*, W3701Mtx*, void*, u8);
@@ -742,7 +743,7 @@ void dk__set_default_screen_offset(void);
 
 void dk__OctDrawFile__drawModelBase(W3701Mgr* m, W3701Ob* o)
 {
-    func_00147c78(m, o);
+    copy_bytes_232_to_12(m, o);
     s32 slot = m->slot;
     o->gs32 = 0x31000070;
     o->vis[slot] = 0;
@@ -842,17 +843,17 @@ namespace n00148528 {
 /*TARGET 00148528*/
 void func_00148528(u32 a0) asm("_Z13func_00148528j");
 void func_00148528(u32 a0) {
-    u32 t6 = *(u32*)((u32)a0 + (s32)(21360));
+    u32 t6 = (u32)((OctDrawFile*)a0)->field_5370;
     if (t6 != 0u) {
-        u32 t7 = *(u32*)((u32)t6 + (s32)(248));
+        u32 t7 = ((OctDrawObj*)t6)->flags;
         t7 = (u32)(t7 | 0x0004u);
-        *(u32*)((u32)t6 + (s32)(248)) = t7;
+        ((OctDrawObj*)t6)->flags = t7;
     }
-    a0 = *(u32*)((u32)a0 + (s32)(21364));
+    a0 = (u32)((OctDrawFile*)a0)->field_5374;
     if (a0 != 0u) {
-        u32 t7 = *(u32*)((u32)a0 + (s32)(248));
+        u32 t7 = ((OctDrawObj*)a0)->flags;
         t7 = (u32)(t7 | 0x0004u);
-        *(u32*)((u32)a0 + (s32)(248)) = t7;
+        ((OctDrawObj*)a0)->flags = t7;
     }
 }
 }  // namespace n00148528
@@ -862,42 +863,41 @@ namespace n00148560 {
 /*TARGET 00148560*/
 void func_00148560(u32 a0) asm("_Z13func_00148560j");
 void func_00148560(u32 a0) {
-    u32 t5 = *(u32*)((u32)a0 + (s32)(21360));
+    u32 t5 = (u32)((OctDrawFile*)a0)->field_5370;
     if (t5 != 0u) {
         u32 t6 = 0xfffffffbu;
-        u32 t7 = *(u32*)((u32)t5 + (s32)(248));
+        u32 t7 = ((OctDrawObj*)t5)->flags;
         t7 = (u32)(t7 & t6);
-        *(u32*)((u32)t5 + (s32)(248)) = t7;
+        ((OctDrawObj*)t5)->flags = t7;
     }
-    a0 = *(u32*)((u32)a0 + (s32)(21364));
+    a0 = (u32)((OctDrawFile*)a0)->field_5374;
     if (a0 != 0u) {
         u32 t6 = 0xfffffffbu;
-        u32 t7 = *(u32*)((u32)a0 + (s32)(248));
+        u32 t7 = ((OctDrawObj*)a0)->flags;
         t7 = (u32)(t7 & t6);
-        *(u32*)((u32)a0 + (s32)(248)) = t7;
+        ((OctDrawObj*)a0)->flags = t7;
     }
 }
 }  // namespace n00148560
 
 // 00148598 (was src/anon/batch_w61.cpp)
 namespace n00148598 {
-union FU { f32 f; void* p; u32 u; };
-void func_00147c78(u8*, u8*) asm("func_00147c78");
+void copy_bytes_232_to_12(u8*, u8*) asm("copy_bytes_232_to_12");
 // copy_bytes_232_to_12
 void kn__ModelObj__drawWithDisplayFlag(u32, u8*, u8*, u8*, void*, u32) asm("kn__ModelObj__drawWithDisplayFlag");
 struct B148 { s16 a, b; u8 pad[12]; };
 /*TARGET 00148598*/
-void dk__OctDrawFile__drawSkyObject(u8* a0, u8* a1) asm("dk__OctDrawFile__drawSkyObject");
-void dk__OctDrawFile__drawSkyObject(u8* a0, u8* a1) {
-    if (a1[235] && (*(u32*)(a1 + 248) & 4)) {
-        func_00147c78(a0, a1);  // copy_bytes_232_to_12
+void dk__OctDrawFile__drawSkyObject(OctDrawFile* a0, OctDrawObj* a1) asm("dk__OctDrawFile__drawSkyObject");
+void dk__OctDrawFile__drawSkyObject(OctDrawFile* a0, OctDrawObj* a1) {
+    if (a1->field_eb && (a1->flags & 4)) {
+        copy_bytes_232_to_12((u8*)a0, (u8*)a1);  // copy_bytes_232_to_12
         B148 buf;
-        (*(u8**)(a0 + 21356) + (u32)a1)[270] = 0;
-        *(u64*)(a1 + 32) = 0x31000070;
-        *(u64*)(a1 + 24) = 0x800d8;
+        a1->state[a0->idx] = 0;
+        a1->field_20 = 0x31000070;
+        a1->field_18 = 0x800d8;
         buf.a = -32768;
         buf.b = -1;
-        kn__ModelObj__drawWithDisplayFlag(((FU*)a1)->u, a0 + 432, a1 + 64, a1 + 8, &buf, 0);
+        kn__ModelObj__drawWithDisplayFlag(a1->field_0, a0->field_1b0, (u8*)a1->field_40, (u8*)&a1->field_8, &buf, 0);
     }
 }
 }  // namespace n00148598
@@ -906,11 +906,11 @@ void dk__OctDrawFile__drawSkyObject(u8* a0, u8* a1) {
 namespace n00148638 {
 /*TARGET 00148638*/
 // Picks a state from four thresholds; 1/2 force a value, the others keep the current one.
-void dk__OctDrawFile__calcLODLevel(u32, u8* o, f32 x) asm("dk__OctDrawFile__calcLODLevel");
+void dk__OctDrawFile__calcLODLevel(u32, OctDrawObj* o, f32 x) asm("dk__OctDrawFile__calcLODLevel");
 // Picks a state from four thresholds; 1/2 force a value, the others keep the current one.
-void dk__OctDrawFile__calcLODLevel(u32, u8* o, f32 x) {
-    f32* f = *(f32**)(o + 276);
-    u8 v = o[269];
+void dk__OctDrawFile__calcLODLevel(u32, OctDrawObj* o, f32 x) {
+    f32* f = o->lod_ranges;
+    u8 v = o->lod_level;
     f32 a = f[14], b = f[15], c = f[16], d = f[17];
     u8 r;
     if (d < x) r = 2;
@@ -918,7 +918,7 @@ void dk__OctDrawFile__calcLODLevel(u32, u8* o, f32 x) {
     else if (b < x) r = 1;
     else if (a < x) r = v;
     else r = 0;
-    o[269] = r;
+    o->lod_level = r;
 }
 }  // namespace n00148638
 
@@ -1054,15 +1054,15 @@ void func_00148a08(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00148a08");
 /*TARGET 00148a08*/
 void func_00148a08(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00148a08");
 void func_00148a08(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 idx = *(u16*)(a1 + 284);
+    u32 idx = ((OctDrawObj*)a1)->group;
     idx <<= 3;
-    a0 += idx;
-    u32 v = *(u32*)(a0 + 17252);
+    a0 += idx;  // a0 now points idx groups further: groups[0] below is groups[group] (groups[idx] does not match)
+    u32 v = ((OctDrawFile*)a0)->groups[0].flags;
     v |= 1;
-    *(u32*)(a0 + 17252) = v;
-    u32 w = *(u32*)(a1 + 248);
+    ((OctDrawFile*)a0)->groups[0].flags = v;
+    u32 w = ((OctDrawObj*)a1)->flags;
     w |= 2;
-    *(u32*)(a1 + 248) = w;
+    ((OctDrawObj*)a1)->flags = w;
 }
 }  // namespace n00148a08
 
@@ -1072,11 +1072,11 @@ extern u8 D_003a99f0 asm("D_003a99f0");
 /*TARGET 00148a30*/
 void func_00148a30(u32 a0) asm("_Z13func_00148a30j");
 void func_00148a30(u32 a0) {
-    *(u32*)((u32)a0 + (s32)(21372)) = 0u;
+    ((OctDrawFile*)a0)->table_count = 0u;
     u32 t7 = (u32)&D_003a99f0;
     s32 t6 = 255;
 L0:
-    *(u32*)((u32)t7 + (s32)(0)) = 0u;
+    *(u32*)t7 = 0u;
     t6 = (s32)(t6 - 1);
     if (t6 >= 0) {
         t7 = (u32)((u32)t7 + 4);
@@ -1093,14 +1093,14 @@ extern u32 D_003a99f0[] asm("D_003a99f0");
 struct Obj148 { u8 pad[287]; u8 slot; };
 /*TARGET 00148a68*/
 // Put o into the first free slot at or after its preferred index; bump the owner's count.
-void func_00148a68(s32* owner, Obj148* o) asm("func_00148a68");
+void func_00148a68(OctDrawFile* owner, Obj148* o) asm("func_00148a68");
 // Put o into the first free slot at or after its preferred index; bump the owner's count.
-void func_00148a68(s32* owner, Obj148* o) {
+void func_00148a68(OctDrawFile* owner, Obj148* o) {
     u32* t = D_003a99f0;
     u32 i = o->slot;
     while (t[i]) i++;
     t[i] = (u32)o;
-    owner[21372 / 4]++;
+    owner->table_count++;
 }
 }  // namespace n00148a68
 
@@ -1111,7 +1111,7 @@ void func_00148ac0(u8* a0) asm("_Z13func_00148ac0Ph");
 void func_00148ac0(u8* a0) {
     s32 s0 = 0;
     u32* s2 = D_003a99f0;
-    s32 s1 = *(s32*)(a0 + 21372);
+    s32 s1 = ((OctDrawFile*)a0)->table_count;
 
     while (s0 < 256) {
         if (s1 <= 0) {
@@ -1174,12 +1174,12 @@ void func_00148bc8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
     }
 
     while (cur != 0) {
-        if (dk__Aabbox__intersectInBox(cur + 208, a3) == 1) {
-            if ((*(u32*)(cur + 248) & 2) != 0) {
+        if (dk__Aabbox__intersectInBox((f32*)((OctDrawObj*)cur)->aabb, a3) == 1) {
+            if ((((OctDrawObj*)cur)->flags & 2) != 0) {
                 func_00148b40(a0, cur);
             }
         }
-        cur = *(u32*)(cur + 272);
+        cur = (u32)((OctDrawObj*)cur)->next;
     }
 }
 }  // namespace n00148bc8

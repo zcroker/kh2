@@ -70,7 +70,7 @@ extern S15 D_004f3650;
 extern S15 D_004f3700;
 extern T15 D_004f3744;
 void func_0015c4b8(void);
-s32 func_0015cc80(T15*);  // test_float12_zero_and_bits
+s32 test_float12_zero_and_bits(T15*);  // test_float12_zero_and_bits
 void kn__VU1Draw__setFogLimiter(f32, f32);  // store_global_float_pair
 void kn__VU1Draw__setFogRange(f32, f32);
 void kn__VU1Draw__setFogColor(u8, u8, u8);  // store_triple_bytes

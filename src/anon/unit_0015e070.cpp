@@ -40,7 +40,7 @@ static inline M15e608 Mul15e608(const M15e608& l, const M15e608& r)
 }
 // kn::Projection members at 128/192 (out-of-line copy ctor).
 struct PM15e608;
-void b15e_0031bae0(PM15e608*, const PM15e608*) asm("func_0031bae0");
+void b15e_0031bae0(PM15e608*, const PM15e608*) asm("memcpy64");
 struct PM15e608 {
     M15e608 m;
     PM15e608(const PM15e608& o) { b15e_0031bae0(this, &o); }

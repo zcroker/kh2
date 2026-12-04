@@ -7,11 +7,11 @@ namespace n00100228 {
 // --- 00100228
 // crt0 helper: zero [v0, v1) (bytes up to 16-byte alignment, then quadwords,
 // then the tail). Hand-written assembly: register inputs v0/v1, sq loop.
-void func_00100228(void) asm("func_00100228");
+void align_and_zero_fill(void) asm("align_and_zero_fill");
 // --- 00100228
 // crt0 helper: zero [v0, v1) (bytes up to 16-byte alignment, then quadwords,
 // then the tail). Hand-written assembly: register inputs v0/v1, sq loop.
-void func_00100228(void) {  // align_and_zero_fill
+void align_and_zero_fill(void) {  // align_and_zero_fill
     asm volatile(
         ".set noreorder\n"
         "1:\n\t"

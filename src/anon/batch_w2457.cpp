@@ -4,7 +4,7 @@ extern u16 D_00374548[];
 extern u16 D_00374560[];
 extern u32 D_00374498;
 extern u32 D_003744a0;
-u8* func_002924d0(u8*, s32);
+u8* find_or_default_offset(u8*, s32);
 s32 func_0023aa18(u8*);
 s32 func_0023aa38(u8*);
 s32 func_0023aa78(u8*);

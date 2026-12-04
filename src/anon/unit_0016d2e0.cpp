@@ -493,7 +493,7 @@ void func_0016db20(u8* a0) {
         func_0016cff0(D_0034d8a0, s0, s0);
     }
 
-    u32 v0 = func_0016cfa0(
+    u32 v0 = obj_list_insert(
         D_0034d8a0,
         *(u32*)(a0 + 0),
         *(u32*)(a0 + 4),
@@ -682,9 +682,9 @@ u32 trap_screen_cross_fade(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0016dfd8 (never written before)
 namespace g0016dfd8 {
-void func_00162058(f32) asm("func_00162058");
+void to_161f48_arg1(f32) asm("to_161f48_arg1");
 void func_0016dfd8(f32* p) asm("func_0016dfd8");
-void func_0016dfd8(f32* p) { func_00162058(*p * 0.5f); }
+void func_0016dfd8(f32* p) { to_161f48_arg1(*p * 0.5f); }
 }  // namespace g0016dfd8
 
 // 0016e000 (from anon/batch_w56.cpp)

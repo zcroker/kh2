@@ -8,7 +8,7 @@
 // Live effects form a singly linked list D_00352ae0 (head, tail), linked through `next`.
 struct RyjEffectObj {
     u32 vt;                // 0x00 vtable (D_00352b48)
-    s32 type;              // 0x04 ctor arg 2; 4 = no part manager, 3 checked in func_001dc738
+    s32 type;              // 0x04 ctor arg 2; 4 = no part manager, 3 checked in state_gate_flags
     union {
         u32 flags;         // 0x08 ctor arg 1; bit flags (0x10000 freed, 0x20000 fade-free,
                            //      0x40000 ref pos, 0x80000 ref matrix, 0x800000 no draw)

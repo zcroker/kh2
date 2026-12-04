@@ -18,8 +18,8 @@ u8 dk__OctCollFile__getDanglePoint(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 dk__Octree__getDanglePoint(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);  // 0x00143470: definition moved into src/anon/unit_00142c90.cpp
 
 extern u8 D_00349f00[];
-void* func_0014e648(void*);  // ptr_add752
-void func_0014dd60(void*, u8, u8, u8);  // store_3bytes_470
+void* ptr_add752(void*);  // ptr_add752
+void store_3bytes_470(void*, u8, u8, u8);  // store_3bytes_470
 // 0014e140: moved to src/anon/unit_0014d680.cpp
 
 extern Q16 D_0034aa50[2];
@@ -30,7 +30,7 @@ Q16* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 // 00160488: moved to src/harata/libdk/bgobj.cpp
 
 // Plane test: d = dot(a.xyz, b.xyz) + b.w -> *out; 1 when 0 <= d <= a[4].
-s32 func_00162b18(f32* a, f32* b, f32* out);  // 0x00162b18: definition moved into src/anon/unit_001614e8.cpp
+s32 vec3_dot_plus_scale(f32* a, f32* b, f32* out);  // 0x00162b18: definition moved into src/anon/unit_001614e8.cpp
 
 void YS__MATH__VectorToAngle(void*, u32);
 extern u8 D_004f62a0[];
@@ -87,7 +87,7 @@ void YS__SINGLETON_SE__SINGLETON_SE(void*);  // zero_three_words
 extern u8 D_003521e0[];
 void YS__TRPLAYER__TRPLAYER(u8* p, u32 a1, u32 a2, u32 a3);  // 0x001ced68: definition moved into src/anon/unit_001ce6e8.cpp
 
-void func_001d2110(void*, s32);
+void obj_set_clamped_index(void*, s32);
 void func_001d2248(void*, s32);
 void func_001d2130(u8* p, s32 n, f32 f);  // 0x001d2130: definition moved into src/anon/unit_001d14e0.cpp
 
@@ -130,8 +130,8 @@ u32 YI__MCARD__queue_delete(u32 a, u32 b, u32 c, u32 d) asm("_Z23YI__MCARD__queu
 u32 YI__MCARD__queue_delete(u32 a, u32 b, u32 c, u32 d);  // 0x002343a8: definition moved into src/anon/unit_002335e8.cpp
 
 extern u8* D_0035ec90;
-void func_00242408(void);  // set_global_crc_m1
-void func_00242418(void*, u32);  // crc_byte_update
+void set_global_crc_m1(void);  // set_global_crc_m1
+void crc_byte_update(void*, u32);  // crc_byte_update
 void func_002409b8(u8* p);  // 0x002409b8: definition moved into src/anon/unit_0023f5b8.cpp
 
 struct BF242 { u32 lo : 8; u32 f : 1; u32 hi : 23; };
@@ -153,15 +153,15 @@ void YS__BTLOBJ__set_hitback(void*, void*, f32);
 void worldmap__Player___OVR_touch_barrier(u8* p, u32 a);  // 0x002c5ff8: definition moved into src/anon/unit_002c53c8.cpp
 
 extern u8 D_003629e8[];
-void func_002e4a90(void*);  // in_even_range
+void in_even_range(void*);  // in_even_range
 void Ti__MiniGame__dtor_base(void*);
 void func_00105110(void*);
 void Ti__MGJump__dtor_delete(u8* p);  // 0x002dc788: definition moved into src/anon/unit_002da040.cpp
 
-void func_00108398(void*);  // clear_quads_set_flags
+void clear_quads_set_flags(void*);  // clear_quads_set_flags
 void Ti__Tim2__Tim2(u8* p);  // 0x002e5f70: definition moved into src/anon/unit_002e5f70.cpp
 
-void func_001c1748(void*, u32, u32, u32);  // obj_init_from_src
+void obj_init_from_src(void*, u32, u32, u32);  // obj_init_from_src
 void func_00190128(void*);
 void func_002ed558(u8* p, u8* q, u32 a2, u32 a3, u32 a4);  // 0x002ed558: definition moved into src/anon/unit_002ecdb0.cpp
 

@@ -12,7 +12,7 @@ struct Node_w1796 {
 extern "C" {
 s32 func_001a6d08(s32);
 extern S24_w1796 D_00371f30;
-void func_00220088(Item_w1796*, u16);
+void list_set_flag_clear(Item_w1796*, u16);
 
 s32 Tz__TRTE__GetSeqInfo(void);  // 0x0024ac88: definition moved into src/anon/unit_00249ef0.cpp
 

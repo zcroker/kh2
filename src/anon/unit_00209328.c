@@ -37,7 +37,7 @@ float sqrtf(float);
 void func_002f3d08(Mq*, Mq*, Mq*);
 void func_002f3cd8(Vq*, Mq*, Vq*);
 void func_002f3f88(Vq*, Vq*);
-void func_002f4870(Vq*, Vq*, f32);
+void vec3_scale_by_f12(Vq*, Vq*, f32);
 void func_002f3f10(Vq*, Vq*, Vq*);
 void func_002f3ef8(Vq*, Vq*, Vq*);
 void func_002f3f40(Vq*, Vq*, f32);
@@ -93,9 +93,9 @@ void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
         func_002f3cd8(&b, &D_01d9e8c0, &b);
         if (a.w > 0.0f && b.w > 0.0f) {
             a.w = 1.0f / a.w;
-            func_002f4870(&a, &a, a.w);
+            vec3_scale_by_f12(&a, &a, a.w);
             b.w = 1.0f / b.w;
-            func_002f4870(&b, &b, b.w);
+            vec3_scale_by_f12(&b, &b, b.w);
             func_002f3f10(&a, &a, &b);
             l0 = sqrtf(a.x * a.x + a.y * a.y);
         } else {
@@ -108,9 +108,9 @@ void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
         func_002f3cd8(&b, &D_01d9e8c0, &b);
         if (a.w > 0.0f && b.w > 0.0f) {
             a.w = 1.0f / a.w;
-            func_002f4870(&a, &a, a.w);
+            vec3_scale_by_f12(&a, &a, a.w);
             b.w = 1.0f / b.w;
-            func_002f4870(&b, &b, b.w);
+            vec3_scale_by_f12(&b, &b, b.w);
             func_002f3f10(&a, &a, &b);
             l1 = sqrtf(a.x * a.x + a.y * a.y);
         } else {
@@ -130,9 +130,9 @@ void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
         func_002f3cd8(&b, &D_01d9e8c0, &b);
         if (a.w > 0.0f && b.w > 0.0f) {
             a.w = 1.0f / a.w;
-            func_002f4870(&a, &a, a.w);
+            vec3_scale_by_f12(&a, &a, a.w);
             b.w = 1.0f / b.w;
-            func_002f4870(&b, &b, b.w);
+            vec3_scale_by_f12(&b, &b, b.w);
             func_002f3f10(&a, &a, &b);
             l0 = l1 = sqrtf(a.x * a.x + a.y * a.y);
         } else {
@@ -144,11 +144,11 @@ void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
     if (c[2].w <= 0.0f && c[4].w <= 0.0f) return;
     if (c[2].w > 0.0f) {
         iw[0] = c[2].w = 1.0f / c[2].w;
-        func_002f4870(&c[2], &c[2], c[2].w);
+        vec3_scale_by_f12(&c[2], &c[2], c[2].w);
     }
     if (c[4].w > 0.0f) {
         iw[1] = c[4].w = 1.0f / c[4].w;
-        func_002f4870(&c[4], &c[4], c[4].w);
+        vec3_scale_by_f12(&c[4], &c[4], c[4].w);
     }
     d.x = c[4].x - c[2].x;
     d.y = c[4].y - c[2].y;

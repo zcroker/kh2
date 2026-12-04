@@ -438,7 +438,7 @@ struct Obj_2bf398 {
 extern u8 D_003619c8[] asm("D_003619c8");
 extern Ent_2bf398 D_00375420[] asm("D_00375420");
 void func_002be770(Obj_2bf398*) asm("func_002be770");
-s32 func_001b6d70(u8) asm("func_001b6d70");
+s32 table_entry_ptr_b(u8) asm("table_entry_ptr_b");
 void worldmap__Symbol__setState(Obj_2bf398*, s32) asm("worldmap__Symbol__setState");
 void func_002bf398(Obj_2bf398* p, s32* key) asm("func_002bf398");
 void func_002bf398(Obj_2bf398* p, s32* key) {
@@ -458,7 +458,7 @@ void func_002bf398(Obj_2bf398* p, s32* key) {
     for (u32 i = 0; i < 12; i++) {
         if (D_00375420[i].id == *key) { p->ent = &D_00375420[i]; break; }
     }
-    worldmap__Symbol__setState(p, func_001b6d70(p->ent->b4));
+    worldmap__Symbol__setState(p, table_entry_ptr_b(p->ent->b4));
 }
 }  // namespace n002bf398
 
@@ -482,7 +482,7 @@ struct Obj_2bf468 {
 extern u8 D_003619c8[] asm("D_003619c8");
 extern Ent_2bf468 D_00375420[] asm("D_00375420");
 void func_002be770(Obj_2bf468*) asm("func_002be770");
-s32 func_001b6d70(u8) asm("func_001b6d70");
+s32 table_entry_ptr_b(u8) asm("table_entry_ptr_b");
 void worldmap__Symbol__setState(Obj_2bf468*, s32) asm("worldmap__Symbol__setState");
 void func_002bf468(Obj_2bf468* p, s32* key) asm("func_002bf468");
 void func_002bf468(Obj_2bf468* p, s32* key) {
@@ -502,7 +502,7 @@ void func_002bf468(Obj_2bf468* p, s32* key) {
     for (u32 i = 0; i < 12; i++) {
         if (D_00375420[i].id == *key) { p->ent = &D_00375420[i]; break; }
     }
-    worldmap__Symbol__setState(p, func_001b6d70(p->ent->b4));
+    worldmap__Symbol__setState(p, table_entry_ptr_b(p->ent->b4));
 }
 }  // namespace n002bf468
 
@@ -524,22 +524,22 @@ void func_002bf538(u8* p) {
 // ---- 002bf5a0 from src/anon/batch_w49.cpp
 namespace n002bf5a0 {
 struct B2bf5a0 { u8 b0 : 1; };
-u8* func_001b6d70(u8) asm("func_001b6d70");
+u8* table_entry_ptr_b(u8) asm("table_entry_ptr_b");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void worldmap__Symbol___OVR_checkState(u8* p) asm("worldmap__Symbol___OVR_checkState");
 void worldmap__Symbol___OVR_checkState(u8* p) {
-    u8* v = func_001b6d70(((WmSymbol*)p)->field_af8[4]);
+    u8* v = table_entry_ptr_b(((WmSymbol*)p)->field_af8[4]);
     if (!((B2bf5a0*)&((WmSymbol*)p)->field_ae7)->b0 && ((B2bf5a0*)(v + 3))->b0) YS__OBJ__start_pax(p, 0, 1, 0, 0);
 }
 }  // namespace n002bf5a0
 
 // ---- 002bf618 from src/anon/batch_w14.cpp
 namespace n002bf618 {
-s32 func_001b6d70(u8) asm("func_001b6d70");
+s32 table_entry_ptr_b(u8) asm("table_entry_ptr_b");
 void worldmap__Symbol__setState(void*, s32) asm("worldmap__Symbol__setState");
 void func_002bf618(u8* p) asm("func_002bf618");
 void func_002bf618(u8* p) {
-    worldmap__Symbol__setState(p, func_001b6d70(((WmSymbol*)p)->field_af8[4]));
+    worldmap__Symbol__setState(p, table_entry_ptr_b(((WmSymbol*)p)->field_af8[4]));
 }
 }  // namespace n002bf618
 

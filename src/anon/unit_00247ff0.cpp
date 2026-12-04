@@ -490,7 +490,7 @@ s32 Tz__MenuCursor__isExist(s32) asm("Tz__MenuCursor__isExist");
 void Tz__MenuCursor__Create(s32, s32, s32, s32, s32, s32) asm("Tz__MenuCursor__Create");
 s32 func_002891d0(s32) asm("func_002891d0");
 void Tz__MenuCursor__SetParent(s32, s32) asm("Tz__MenuCursor__SetParent");
-void func_0028cdb8(s32) asm("func_0028cdb8");
+void record408_alloc_init(s32) asm("record408_alloc_init");
 s32 func_00287c50(void) asm("func_00287c50");
 void Tz__MenuCursor__SetType(s32, s32) asm("Tz__MenuCursor__SetType");
 void Tz__MUMI__DrawSelector(s32, s32, s32) asm("Tz__MUMI__DrawSelector");
@@ -529,7 +529,7 @@ void Tz__MUMI__Draw(void) {
                 Tz__MenuCursor__SetParent(side, func_002891d0(obj));
             }
         } else if (sub == 2 && Tz__MenuCursor__isExist(side) != 0) {
-            func_0028cdb8(side);
+            record408_alloc_init(side);
         }
         if (func_00287c50() != 0 && Tz__MenuCursor__isExist(0) != 0) {
             Tz__MenuCursor__SetType(0, side);
@@ -634,7 +634,7 @@ void mumi_clear_select_items(void) {
 namespace n00249148 {
 extern u32 D_0035ed4c asm("D_0035ed4c");
 void func_0023fc40(...) asm("func_0023fc40");
-u32 func_0023fd30(...) asm("func_0023fd30");
+u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 u32 func_002891e8(...) asm("func_002891e8");
 /*TARGET 00249148*/
 // 0x002468a0: definition moved into src/anon/unit_00242478.cpp
@@ -643,7 +643,7 @@ void mumi_push_cursor_pos() asm("_Z20mumi_push_cursor_posv");
 // 0x002468a0: definition moved into src/anon/unit_00242478.cpp
 
 void mumi_push_cursor_pos() {
-    func_0023fd30();  // global_flag_nonzero
+    global_flag_nonzero();  // global_flag_nonzero
     u32 v0 = func_002891e8(D_0035ed4c);
     func_0023fc40(&v0, 4);
 }
@@ -653,16 +653,16 @@ void mumi_push_cursor_pos() {
 namespace n00249180 {
 extern u32 D_0035ed4c asm("D_0035ed4c");
 void func_0023fcd0(...) asm("func_0023fcd0");
-u32 func_0023fd30(...) asm("func_0023fd30");
+u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 void Tz__Select__SetCurrent(...) asm("Tz__Select__SetCurrent");
 /*TARGET 00249180*/
 void mumi_pop_cursor_pos() asm("_Z19mumi_pop_cursor_posv");
 void mumi_pop_cursor_pos() {
     u32 sp0;
-    if (func_0023fd30() != 0) {  // global_flag_nonzero
+    if (global_flag_nonzero() != 0) {  // global_flag_nonzero
         func_0023fcd0(&sp0);
         Tz__Select__SetCurrent(D_0035ed4c, sp0, 0, (u32)-1, (u32)-1);
-        func_0023fd30();  // global_flag_nonzero
+        global_flag_nonzero();  // global_flag_nonzero
     }
 }
 }  // namespace n00249180

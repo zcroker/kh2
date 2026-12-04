@@ -96,11 +96,11 @@ extern char D_00351ec8[];
 void GAME_MODE__enable(void);
 void func_001cd168(void);
 u32 func_0014ac08(void);
-u32 func_0014abb8(void);
-u32 func_0014abc8(void);
+u32 get_data_359840(void);
+u32 get_data_359950(void);
 u32 func_0014abd8(void);
-u32 func_0014abe8(void);
-u32 func_0014abf8(void);
+u32 get_data_3595a0(void);
+u32 get_data_3596b0(void);
 u32 func_0014aba8(void);
 void func_0014aa80(u32, s32, s32);
 void ryj__PAX__Init(void*, u32, u32);
@@ -118,7 +118,7 @@ void YS__JUMPER__exec(Jumper*, s32);
 void dk__Vsync__initGameSpeed(void);
 void func_00109140(void);
 void YS__AreaInit(TASK*);
-void func_0016fa98(s32, u32);
+void set_table_word(s32, u32);
 s32 YS__TREASURE__IsInfoEmpty(void);
 s32 YS__TREASURE__GetInfoNum(Jumper*);
 void func_001382b8(s32);
@@ -185,10 +185,10 @@ void AREA::start() {
     GAME_MODE__enable();
     func_001cd168();
     func_0014aa80(func_0014ac08(), 0, 0);
-    func_0014aa80(func_0014abb8(), 0, 0);
-    func_0014aa80(func_0014abc8(), 0, 0);
-    func_0014aa80(func_0014abe8(), 0, 0);
-    func_0014aa80(func_0014abf8(), 0, 0);
+    func_0014aa80(get_data_359840(), 0, 0);
+    func_0014aa80(get_data_359950(), 0, 0);
+    func_0014aa80(get_data_3595a0(), 0, 0);
+    func_0014aa80(get_data_3596b0(), 0, 0);
     func_0014aa80(func_0014abd8(), 0, 0);
     func_0014aa80(func_0014aba8(), 0, 0);
     ryj__PAX__Init(GetAllocator(), D_0034ecec, D_0034ecf0);
@@ -216,7 +216,7 @@ void AREA__mainThread(TASK* task) {
     for (;;) {
         YS__AreaInit(task);
         if (!func_00105310(&D_0032bae0, &j)) break;
-        func_0016fa98(6, 0x8c0000);
+        set_table_word(6, 0x8c0000);
         AREA__CreateAllocator(0x380000, 0x100000);
         ryj__PAX__Init(D_0032bb1c, 0x80000, 0x20000);
         while (!YS__TREASURE__IsInfoEmpty()) {
@@ -232,12 +232,12 @@ void AREA__mainThread(TASK* task) {
         TASK_MANAGER__killTasks(D_0032b968[1], 8, 8);
         ryj__PAX__Ensure();
         AREA::DestroyAllocator();
-        func_0016fa98(6, 0xc0000);
+        set_table_word(6, 0xc0000);
         func_00182d80();
         AREA__setCurrent(&D_003a7b08);
     }
     AREA__CreateAllocator(D_0034ecd0 + D_0034ecd4, D_0034ecd4);
-    func_0016fa98(6, 0xc0000);
+    set_table_word(6, 0xc0000);
     SOUND__areaInit(func_002283b0());
     func_00149ca0();
     dk__BGSE__areaRead(task);

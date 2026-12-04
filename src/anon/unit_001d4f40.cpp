@@ -726,7 +726,7 @@ struct NoTail1d5d80 { ~NoTail1d5d80() {} };
 Ent1d5d80* func_001d5b78(void*, u8) asm("func_001d5b78");
 void func_001b74b8(Buf1d5d80*) asm("func_001b74b8");
 void func_001b74c8(Buf1d5d80*, s32) asm("func_001b74c8");
-s32 func_001d5ec0(void*, s32, void*, s32) asm("func_001d5ec0");
+s32 halfword_table_lookup(void*, s32, void*, s32) asm("halfword_table_lookup");
 void func_001b7538(Buf1d5d80*, s32) asm("func_001b7538");
 void YS__ITEM__Get(s32, s32, s32) asm("YS__ITEM__Get");
 void func_001b76c8(Buf1d5d80*, void*, s32) asm("func_001b76c8");
@@ -744,8 +744,8 @@ void YS__FORM_LEVEL__LevelUp(Obj1d5d80* o, void* a) {
     func_001b74b8(&b1);
     func_001b74c8(&b0, 0xc3f2);
     if (((u8*)e)[-7] < e->n) {
-        r = func_001d5ec0(c->tbl, 24, a, e->n); func_001b7538(&b0, r);
-        r = func_001d5ec0(t + 84, 80, a, e->n - 1); func_001b7538(&b1, r);
+        r = halfword_table_lookup(c->tbl, 24, a, e->n); func_001b7538(&b0, r);
+        r = halfword_table_lookup(t + 84, 80, a, e->n - 1); func_001b7538(&b1, r);
     }
     if (e->snd) {
         YS__ITEM__Get(e->snd, 1, 0);
@@ -762,8 +762,8 @@ void YS__FORM_LEVEL__LevelUp(Obj1d5d80* o, void* a) {
 namespace n001d5ec0 {
 struct Row1d5 { u16 v[5]; };
 extern Row1d5 D_0036e5a0[] asm("D_0036e5a0");
-u16 func_001d5ec0(u16* p, int n, int a, int b) asm("func_001d5ec0");
-u16 func_001d5ec0(u16* p, int n, int a, int b) {
+u16 halfword_table_lookup(u16* p, int n, int a, int b) asm("halfword_table_lookup");
+u16 halfword_table_lookup(u16* p, int n, int a, int b) {
     Row1d5* r = &D_0036e5a0[a - 1];
     u16* e = &r->v[b];
     u16 from = e[-1];

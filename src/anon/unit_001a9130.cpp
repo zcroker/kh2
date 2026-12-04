@@ -444,7 +444,7 @@ void func_001a9860(u32* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     a0[4] = 0;
     a0[5] = 0;
     a0[6] = 0;
-    func_00192f78(a0 + 9);
+    obj_init_float_const(a0 + 9);
 
     a0[22] = a4;
     a0[19] = 0;
@@ -457,7 +457,7 @@ void func_001a9860(u32* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
 
 // 001a98e8 (from src/anon/auto200_999.cpp)
 namespace n001a98e8 {
-void func_00192f78(void *) asm("func_00192f78");
+void obj_init_float_const(void *) asm("obj_init_float_const");
 void YS__MESSAGEDRAW__set_font_size(void *, u32) asm("YS__MESSAGEDRAW__set_font_size");
 u32 func_001aae68(u32) asm("func_001aae68");
 void YS__MESSAGEDRAW__MESSAGEDRAW(u32 *a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
@@ -468,7 +468,7 @@ void YS__MESSAGEDRAW__MESSAGEDRAW(u32 *a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     a0[4] = 0;
     a0[5] = 0;
     a0[6] = 0;
-    func_00192f78(a0 + 9);
+    obj_init_float_const(a0 + 9);
 
     a0[22] = a4;
     a0[19] = 0;
@@ -988,14 +988,14 @@ void YS__MESSAGEDRAW__Draw(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) {
 // 001aa790 (from src/anon/batch_w29.cpp)
 namespace n001aa790 {
 struct Tri { u32 a, b, c; };
-void func_00192f78(void*) asm("func_00192f78");
+void obj_init_float_const(void*) asm("obj_init_float_const");
 void func_001ab750(u32, void*) asm("func_001ab750");
 void func_001aa790(u32* p, u32 a) asm("func_001aa790");
 void func_001aa790(u32* p, u32 a) {
     p[0] = a;
     p[5] = 0x60000000;
     p[1] = 0;
-    func_00192f78(p + 8);
+    obj_init_float_const(p + 8);
     p[14] = 0;
     p[15] = 0;
     Tri* q = (Tri*)(p + 16);
@@ -1009,7 +1009,7 @@ void func_001aa790(u32* p, u32 a) {
 
 // 001aa7f0 (from src/anon/batch_w30.cpp)
 namespace n001aa7f0 {
-void func_00192f78(void*) asm("func_00192f78");
+void obj_init_float_const(void*) asm("obj_init_float_const");
 void func_001ab750(u32, void*) asm("func_001ab750");
 struct Q3 {
     u32 a, b, c;
@@ -1019,7 +1019,7 @@ void YS__MESSAGEDRAW__ENV__ENV(u32* p, u32 a) {
     p[0] = a;
     p[5] = 0x60000000;
     p[1] = 0;
-    func_00192f78(p + 8);
+    obj_init_float_const(p + 8);
     p[14] = 0;
     p[15] = 0;
     Q3* q = (Q3*)(p + 16);

@@ -58,10 +58,10 @@ namespace n00117910 {
 /*TARGET 00117910*/
 // 0x001157a8: definition moved into src/anon/unit_00114a90.cpp
 
-void func_00117910(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00117910jjjj");
+void entry64_clear_fields(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20entry64_clear_fieldsjjjj");
 // 0x001157a8: definition moved into src/anon/unit_00114a90.cpp
 
-void func_00117910(u32 a0, u32 a1, u32 a2, u32 a3) {  // entry64_clear_fields
+void entry64_clear_fields(u32 a0, u32 a1, u32 a2, u32 a3) {  // entry64_clear_fields
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15;
     r5 = (u32)(r5 << 6);
     r15 = (u32)((s32)0u + (-1));
@@ -200,8 +200,8 @@ void f(u8* o, s32 i, const Q* v) {
 // 00117b20 (was src/anon/tiny_leaf.cpp)
 namespace n00117b20 {
 /*TARGET 00117b20*/
-void func_00117b20(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00117b20jjjj");
-void func_00117b20(u32 a0, u32 a1, u32 a2, u32 a3) {  // entry64_set_bit10
+void entry64_set_bit10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17entry64_set_bit10jjjj");
+void entry64_set_bit10(u32 a0, u32 a1, u32 a2, u32 a3) {  // entry64_set_bit10
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r5 = (u32)(r5 << 6);
     r5 = (u32)(r5 + r4);
@@ -227,7 +227,7 @@ void kn__FriendPersonality__FriendPersonality_base(Obj*) asm("kn__FriendPersonal
 void func_0031a060(void*) asm("func_0031a060");
 FU* kn__FriendPersonality__getSpecialParam(Obj*, s32) asm("kn__FriendPersonality__getSpecialParam");
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
-void func_00117910(Obj*, s32) asm("func_00117910");
+void entry64_clear_fields(Obj*, s32) asm("entry64_clear_fields");
 /*TARGET 00117b38*/
 // entry64_clear_fields
 void func_00117b38(Obj* o) asm("func_00117b38");
@@ -250,7 +250,7 @@ void func_00117b38(Obj* o)
     o->f1576 = 15.0f;
     o->f1580 = 0.19634955f;
     fmatrix_set_identity(o->sub1728);
-    for (s32 i = 0; i < 24; i++) func_00117910(o, i);  // entry64_clear_fields
+    for (s32 i = 0; i < 24; i++) entry64_clear_fields(o, i);  // entry64_clear_fields
     o->f1568 = 0;
     o->f1928 = 0;
 }
@@ -266,7 +266,7 @@ void kn__FriendPersonality__FriendPersonality_base(void*) asm("kn__FriendPersona
 void func_0031a060(void*) asm("func_0031a060");
 void* kn__FriendPersonality__getSpecialParam(void*, s32) asm("kn__FriendPersonality__getSpecialParam");
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
-void func_00117910(void*, s32) asm("func_00117910");
+void entry64_clear_fields(void*, s32) asm("entry64_clear_fields");
 // entry64_clear_fields
 extern u8 D_003476f0[] asm("D_003476f0");
 extern u8 D_00347588 asm("D_00347588");
@@ -289,7 +289,7 @@ void kn__Stitch__Stitch(u8* p) {
     *(f32*)(p + 1576) = 15.0f;
     *(f32*)(p + 1580) = 0.19634954631328583f;
     fmatrix_set_identity(p + 1728);
-    for (s32 i = 0; i < 24; i++) func_00117910(p, i);  // entry64_clear_fields
+    for (s32 i = 0; i < 24; i++) entry64_clear_fields(p, i);  // entry64_clear_fields
     *(s32*)(p + 1568) = 0;
     *(s32*)(p + 1928) = 0;
 }
@@ -305,7 +305,7 @@ struct Arr24 { E64 e[24]; };
 // Destructor: release the 24 slot objects, then the member array and base.
 extern void* D_003476f0[] asm("D_003476f0");
 void func_001dc920(void*) asm("func_001dc920");
-void func_00117910(void*, s32) asm("func_00117910");
+void entry64_clear_fields(void*, s32) asm("entry64_clear_fields");
 // entry64_clear_fields
 void func_0018f028(void*) asm("func_0018f028");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
@@ -320,7 +320,7 @@ void func_00117d18(u8* p) {
         void* o = *e;
         e += 16;
         if (o) func_001dc920(o);
-        func_00117910(p, i);  // entry64_clear_fields
+        entry64_clear_fields(p, i);  // entry64_clear_fields
         i++;
     } while (i < 24);
     void* x = *(void**)(p + 1568);
@@ -347,7 +347,7 @@ struct Obj117 {
 // 0x001123f0: definition moved into src/anon/unit_001117d8.cpp
 
 void func_001dc920(void*) asm("func_001dc920");
-void func_00117910(void*, s32) asm("func_00117910");
+void entry64_clear_fields(void*, s32) asm("entry64_clear_fields");
 // entry64_clear_fields
 void func_0018f028(void*) asm("func_0018f028");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
@@ -362,7 +362,7 @@ void kn__Stitch__dtor(Obj117* o) {
     o->vtbl = D_003476f0;
     for (i = 0; i < 24; i++) {
         if (o->slots.s[i].p) func_001dc920(o->slots.s[i].p);
-        func_00117910(o, i);  // entry64_clear_fields
+        entry64_clear_fields(o, i);  // entry64_clear_fields
     }
     if (o->f1568) { func_0018f028(o->f1568); o->f1568 = 0; }
     o->slots.~SlotArr117();
@@ -372,7 +372,7 @@ void kn__Stitch__dtor(Obj117* o) {
 
 // 00117e98 (was src/anon/batch_w87.cpp)
 namespace n00117e98 {
-void func_00117910(void*, s32) asm("func_00117910");
+void entry64_clear_fields(void*, s32) asm("entry64_clear_fields");
 // entry64_clear_fields
 extern u8 D_003476f0[] asm("D_003476f0");
 // 0x002b3df8: definition moved into src/anon/unit_002b3ac8.cpp
@@ -392,7 +392,7 @@ void kn__Stitch__dtor_2(u8* p) {
     do {
         void* o = ((Obj117*)p)->e[i].h;
         if (o) func_001dc920(o);
-        func_00117910(p, i);  // entry64_clear_fields
+        entry64_clear_fields(p, i);  // entry64_clear_fields
     } while (++i < 24);
     if (*(void**)(p + 1568)) {
         func_0018f028(*(void**)(p + 1568));

@@ -22,7 +22,7 @@ void YS__MICKEY__ReadRequest(void);
 void func_001af8d8(W2024d_St*);
 void func_00170888(s32);
 s32 YS__SACRIFICE__IsExec(void);
-s32 func_001c10f8(s32);
+s32 request_pool_block64(s32);
 void Tz__CampMenu__StartSelector(s32, void*);
 void func_001af778(W2024d_St*);
 void dk__BGM__Continue(void);

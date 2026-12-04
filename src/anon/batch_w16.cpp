@@ -71,7 +71,7 @@ void Tz__SelHist__Create(u32, u32, u32);
 void func_002908f0(void*);
 u8* func_002766d0(s32);
 void func_0028dac8(void*, u32);
-u8 func_002e7328(void*);  // to_2e7458
+u8 to_2e7458(void*);  // to_2e7458
 u8 func_002d2a08(void*);
 u8 std__exception__base_dtor(void*);  // set_vtbl_367910
 void std__type_info__base_dtor(void*);  // set_vtbl_367878
@@ -161,7 +161,7 @@ u8 func_001d23e0(u32 a);  // 0x001d23e0: definition moved into src/anon/unit_001
 void func_001e4f00(void);  // 0x001e4f00: definition moved into src/anon/unit_001e0cb8.cpp
 
 // 3D vector length (VU0).
-f32 func_002229a0(void* v);  // 0x002229a0: definition moved into src/anon/unit_00222548.cpp
+f32 vec3_length(void* v);  // 0x002229a0: definition moved into src/anon/unit_00222548.cpp
 
 void func_0022e160(u32 a, u32 b, u8* c);  // 0x0022e160: definition moved into src/anon/unit_0022d358.cpp
 
@@ -185,7 +185,7 @@ void Tz__MCard__ClrLocalInfo(void);  // 0x00241320: definition moved into src/an
 // Whether adding a to the counter stays within 999999.
 u32 Tz__Munny__CanAdd(u32 a);  // 0x002424c0: definition moved into src/anon/unit_00242478.cpp
 
-void func_00251e90(s32 i);  // 0x00251e90: definition moved into src/anon/unit_00250fb8.cpp
+void to_28dbf8_entry8_b(s32 i);  // 0x00251e90: definition moved into src/anon/unit_00250fb8.cpp
 
 void func_0025dba8(void);  // 0x0025dba8: definition moved into src/anon/unit_0025da20.cpp
 

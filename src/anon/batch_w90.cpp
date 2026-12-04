@@ -15,13 +15,13 @@ s32 fde_mixed_encoding_compare(void* ob, Fde* x, Fde* y);  // 0x00100b70: defini
 
 // 0011e260: attach a chunk list, then process element 0 and every (0, i) pair.
 void* kn__getTextureData(void*, s32);  // entry_get_by_index
-void* func_00132018(void*);  // entry_ptr_from_header
+void* entry_ptr_from_header(void*);  // entry_ptr_from_header
 void func_0011e410(void*, void*);
 void kn__ModelObj__addAnimation(void*, void*);
 void kn__ModelObj__synchronizeAnimation(void*, void*, void*);
 struct ChunkList { s16 tag; s16 pad; u32 n; };
 struct ChunkUser { u8 pad[52]; ChunkList* list; };
-static inline void* ChunkAt(ChunkList* c, s32 i) { return func_00132018(kn__getTextureData(c, i)); }
+static inline void* ChunkAt(ChunkList* c, s32 i) { return entry_ptr_from_header(kn__getTextureData(c, i)); }
 void func_0011e260(ChunkUser* self, ChunkList* c);  // 0x0011e260: definition moved into src/anon/unit_0011c128.cpp
 
 // 0011f2f0: initialise by kind, then run the object's two virtual hooks.
@@ -37,7 +37,7 @@ extern u32 D_003483f0[];
 extern u32 D_00348400[];
 extern u32 D_00348410[];
 s32 func_0013b9e0(s32, s32);
-s32 func_0013ba50(s32);
+s32 obj_state_is_5(s32);
 s32 dk__COMMAND_DRAW__getTitleSeq(s32 a0, s32 a1, s32 a2, u8* a3, s32 a4, u32* a5, u32* a6);  // 0x0013ba60: definition moved into src/anon/unit_0013a8b8.cpp
 
 // 001403b0: per-frame update using the global time step.
@@ -62,7 +62,7 @@ s32 dk__Octree__intersectLine(u32 a0, u32 a1, u16* out, Word* flag, u32 a4);  //
 
 // 00146128
 s32 func_00146730(void*, void*);
-void func_00146100(void*, s32*, s16);
+void array_push_short(void*, s32*, s16);
 void func_00146128(u8* self, s32* cnt, s16 idx);  // 0x00146128: definition moved into src/anon/unit_00145600.cpp
 
 // 0014ca80: split a 60 Hz frame counter into hours/minutes/seconds/hundredths.
@@ -74,7 +74,7 @@ void dk__Clock__vCountToHMSMS(u32 a0, u32* h, u32* m, u32* s, s32* cs);  // 0x00
 s32 dk__JumpEffect__outIsExist(u32);  // get_global_byte_358700
 void TASK__kill(u32);
 void func_0013f048(void);
-void func_00236788(void*);  // to_236830
+void to_236830(void*);  // to_236830
 struct G34b0 { u8 pad[276]; u32 f276; u8 pad2[48]; u32 f328; u32 f332; };
 extern G34b0 D_0034b0e0;
 extern u8 D_0034af40[];

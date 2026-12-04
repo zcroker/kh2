@@ -26,8 +26,8 @@ struct W1986Src {
 extern u128 D_00340f10;
 extern u128 D_00340f20;
 extern u8 D_00340eb0;
-u32* func_00133bb8(void*, s32, u32, u32);
-s32 func_0010aba8(void);
+u32* forward_sub24_to_133848(void*, s32, u32, u32);
+s32 get_global_34ed4(void);
 void kn__VU1Draw__getFogParam(void*);
 s32 kn__getProjection(s32);
 f32 kn__Projection__getNearZ(s32);

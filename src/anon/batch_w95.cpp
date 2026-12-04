@@ -211,7 +211,7 @@ void func_0014b628(u8*, u64);
 TaskB* func_00102c18(s32, s32, void (*)(void));
 struct TaskMgr { u32 pad; void* q; };
 TaskMgr* func_00102c80(void);
-void func_00102670(void*, TaskB*);  // to_1025f8
+void to_1025f8(void*, TaskB*);  // to_1025f8
 void dk__Camera__crossFadeStartTask(void);
 void dk__Camera__storeImageTask(void);
 void dk__Camera__singleAfter2CameraTask(void);
@@ -260,8 +260,8 @@ Vq YS__OBJ__get_dir(u32);
 void YS__CHOOSE_ATTACK__CHOOSE_ATTACK(Lockon* l, u32 obj, u32 tgt);
 
 extern u8 D_0032e020[];
-s32 func_001a8bf8(u32*, s32);  // get_bits5_at
-void func_001a8c60(u32*, s32, s32);  // masked_byte_store
+s32 get_bits5_at(u32*, s32);  // get_bits5_at
+void masked_byte_store(u32*, s32, s32);  // masked_byte_store
 u32 func_001a8c10(u32*, s32);
 u8* YS__SAVERAM_BATTLE__get_partram(u8*, u32);
 void func_001d9630(u8*, u32);
@@ -288,7 +288,7 @@ extern u32 D_01d9ea9c;
 extern u32 D_01d9eab4;
 extern u8* D_01d9e6e0;
 void func_001f0868(OscIn*, Osc*);
-f32 func_002f8b00(f32, f32);  // to_2f9a38
+f32 to_2f9a38(f32, f32);  // to_2f9a38
 void pppDrawMdlLoopZ(u8* base, OscIn* in, XfCtx2* c);  // 0x001f08e0: definition moved into src/anon/unit_001f0868.cpp
 
 union HeapOwnerRef { HeapOwner* p; s32 i; };
@@ -386,7 +386,7 @@ void func_00287b30(void);
 void func_00287d08(void);
 void func_0023ed00(u32);
 void func_0023d4f8(void*, u32);
-void func_00287c20(void);  // clear_global_flag_return_m1
+void clear_global_flag_return_m1(void);  // clear_global_flag_return_m1
 void Tz__MenuItem__init(u32);
 void Tz__MenuBase__SavePadInit(u32);
 void Tz__MenuBase__Init(u32 a, u32 b, u8 c);  // 0x00287910: definition moved into src/anon/unit_00286d28.cpp
@@ -407,7 +407,7 @@ s32 func_00289380(u32);
 s32 func_00287cd0(void);
 void Tz__JmReport__UpdateLoad(void);
 s32 func_00289310(u32);
-s32 func_00276398(void);  // state_is_150
+s32 state_is_150(void);  // state_is_150
 void Tz__Jiminy__SetParentSeqNum(u32, u32);
 void func_00287c90(u32);
 u32 Tz__MenuBase__PadSE(s32, s32, u32, u32, u32);
@@ -436,7 +436,7 @@ extern CamObj* D_00361f60;
 u32 kn__getProjection(u32);  // buffer_get_256
 M4* func_00106ad0(u32);
 u8* kn__getCamera(u32);  // buffer_get_by_index
-void func_00146680(u8*, M4*);  // copy_quad4_if_diff
+void copy_quad4_if_diff(u8*, M4*);  // copy_quad4_if_diff
 void Ti__MiniGame__task_proc_view_info(MdlRef* r);  // 002cec88: moved to src/taito/minigame_base.cpp (linked unit)
 
 extern u32 D_003637b0[8];

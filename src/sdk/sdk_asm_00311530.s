@@ -38,7 +38,7 @@ InitTLB32MB:
 	lui	$4,%hi(D_00378450)
 	jal	sio_printf
 	addiu	$4,$4,%lo(D_00378450)
-	jal	func_0030f468
+	jal	thread_exit
 	li	$4,1
 .L003115ac:
 	slt	$2,$25,$17
@@ -67,7 +67,7 @@ InitTLB32MB:
 	lui	$4,%hi(D_00378468)
 	jal	sio_printf
 	addiu	$4,$4,%lo(D_00378468)
-	jal	func_0030f468
+	jal	thread_exit
 	li	$4,1
 	slt	$2,$25,$17
 .L00311618:
@@ -101,7 +101,7 @@ InitTLB32MB:
 	lui	$4,%hi(D_00378480)
 	jal	sio_printf
 	addiu	$4,$4,%lo(D_00378480)
-	jal	func_0030f468
+	jal	thread_exit
 	li	$4,1
 	slt	$2,$25,$17
 .L00311694:

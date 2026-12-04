@@ -9,11 +9,11 @@ struct Big { void* vt; };
 struct NoTail { ~NoTail() {} };
 
 extern "C" {
-void func_0031e938(Flags*);
+void store_zero_u32(Flags*);
 void func_002dfb10(Big*);
 void func_002ea2d8(Big*);
-void func_002dea00(Big*, f32, f32);
-void func_002dea80(Big*);
+void obj_init_with_floats(Big*, f32, f32);
+void set_vtbl_362d20(Big*);
 extern void* D_0034eb00[];
 extern void* D_0034eb30[];
 extern void* D_0034eb60[];
@@ -147,7 +147,7 @@ extern Cmd D_01c604f0;
 static inline void cmd_set(Cmd* o, void** vt, u32 id, u32 fl) { *(u32*)&o->vt = (u32)vt; o->id = id; o->f.v = fl; }
 #define cmd_def(O, VT, ID) do { register Cmd* o asm("$12") = (O); register u32 v asm("$15") = (u32)(VT); register u32 r asm("$14") = 0x100; o->f.v = r; r = (ID); asm volatile(""); *(u32*)&o->vt = v; o->id = r; } while (0)
 static inline void cmd_set_t(Cmd* o, void** vt, u32 id, u32 fl) { *(u32*)&o->vt = (u32)vt; o->f.v = fl; o->id = id; asm("" : : "r"(fl)); }
-static inline void cmd_base(Cmd* o, u32 id) { o->vt = D_0034eb00; o->id = id; func_0031e938(&o->f); }
+static inline void cmd_base(Cmd* o, u32 id) { o->vt = D_0034eb00; o->id = id; store_zero_u32(&o->f); }
 
 void wt17aad0(u32 init, u32 prio, u32, u32) asm("_Z16wtarget_0017aad0jjjj");
 void wt17aad0(u32 init, u32 prio, u32, u32);  // 0x0017aad0: definition moved into src/anon/unit_0017a8f8.cpp

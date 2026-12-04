@@ -69,7 +69,7 @@ extern f32 D_00351fe0;
 W2023Pl* W2023_current(void) asm("_ZN2Ti8MGPlayer7currentEv");
 s32 W2023_ctarget(W2023Pl*) asm("_Z17YS__OBJ__is_existjjjj");
 void W2023_rotateY(W2023M*, f32) asm("_ZN2kn7FMatrix7rotateYEf");
-f32 func_001cbf50(f32);
+f32 float_bucket_index_c(f32);
 
 s32 YS__PRIZEEFFECT_PO__phase_get(W2023Ob* o);  // 0x001cab28: definition moved into src/anon/unit_001ca8e0.cpp
 

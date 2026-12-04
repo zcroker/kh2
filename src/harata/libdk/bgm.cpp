@@ -60,7 +60,7 @@ s32 ssl_bgm_play_pending_count(s32);
 s32 func_002bd250();
 s32 SOUND__getBgmFileName(s32);
 void SOUND__readBgmThread(W1618Req*);
-s32 func_00225540(void);
+s32 get_global_byte_36de29(void);
 void sound_request_iop_voice_transfer(u32, u32, u32, u32, u32);
 s32 func_002ba200(void);
 void YS__FILE__ReadBack(void*, u32, u32, u32);
@@ -172,7 +172,7 @@ void dk__BGM__areaRead(W1618Req* r) {
     }
     if (bgm_slot_get_volume(0) != 0x3000) {
         if (D_00347d30_bgm[0].f0 == 0) return;
-        if (func_00225540()) {
+        if (get_global_byte_36de29()) {
             s32 v = bgm_slot_get_volume(0);
             if (ssl_bgm_play_pending_count(0)) {
                 W1618_bgmFade(0, v, 20);

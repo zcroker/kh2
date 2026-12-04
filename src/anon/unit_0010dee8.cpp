@@ -46,7 +46,7 @@ void func_00190128(void*) asm("func_00190128");
 int func_00190140(void*) asm("func_00190140");
 int func_00190680(void*, T318*) asm("func_00190680");
 int func_001b58a8(void) asm("func_001b58a8");
-int func_00112720(void*) asm("func_00112720");
+int check_2924_lt14(void*) asm("check_2924_lt14");
 /*TARGET 0010df18*/
 // check_2924_lt14
 void kn__Friend__searchEnemy(A318* p) asm("kn__Friend__searchEnemy");
@@ -57,7 +57,7 @@ void kn__Friend__searchEnemy(A318* p) {
     func_00190128(s);
     if (func_001b58a8()) {
         (p->*D_00345b28[11].f)(&t, s);
-    } else if (func_00112720(p)) {  // check_2924_lt14
+    } else if (check_2924_lt14(p)) {  // check_2924_lt14
         (p->*D_00345b28[p->idx - 8].f)(&t, s);
     } else {
         int i = (*(int (**)(void*))(*(u32*)p + 152))(p);
@@ -112,7 +112,7 @@ void func_00190878(W2043a_Hdl*, u32, s32) asm("func_00190878");
 void kn__VecSet__set(void*, W2043a_Vq*, W2043a_Vq*) asm("kn__VecSet__set");
 s32 func_001917c0(void) asm("func_001917c0");
 f32 func_00114370(void*) asm("func_00114370");
-s32 func_0010f8d0(W2043a_Obj*) asm("func_0010f8d0");
+s32 is_field912_set(W2043a_Obj*) asm("is_field912_set");
 void kn__Friend__searchEnemy(W2043a_Obj*) asm("kn__Friend__searchEnemy");
 s32 func_0010d188(W2043a_Obj*) asm("func_0010d188");
 extern u32 D_00341708 asm("D_00341708");
@@ -136,7 +136,7 @@ s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) {
     }
     if (!(o->flags & 0x20000) && d < *(f32*)((u8*)o + 0xbac)) o->flags |= 0x40;
     if (func_001917c0()) {
-        if (a1 || (!func_0010f8d0(o) && !(o->flags & 0x10000) && func_0010d188(o))) kn__Friend__searchEnemy(o);
+        if (a1 || (!is_field912_set(o) && !(o->flags & 0x10000) && func_0010d188(o))) kn__Friend__searchEnemy(o);
         W2043a_Hdl* h = &o->h;
         s32 ok = 0;
         if (func_00190140(h)) ok = h->p != 0;
@@ -147,7 +147,7 @@ s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) {
             o->bf0 = o->bcc - YS__TARGET__get_dist(h, &c);
         }
     } else {
-        if (a1 || (!func_0010f8d0(o) && !(o->flags & 0x10000))) func_00190128(&o->h);
+        if (a1 || (!is_field912_set(o) && !(o->flags & 0x10000))) func_00190128(&o->h);
     }
     return (o->flags >> 3) & 1;
 }
@@ -220,7 +220,7 @@ struct O10e368 {
     V10e368 dir;
 };
 extern V10e368 D_00341720[] asm("D_00341720");
-void func_0010cac8(O10e368*, s32, f32) asm("func_0010cac8");
+void set_bit_and_fields(O10e368*, s32, f32) asm("set_bit_and_fields");
 V10e368* f10e368_attach(O10e368*) asm("YS__OBJ__get_pos");
 f32 kn__FriendPersonality__getMoveRangeHi(s32, s32, s32, s32) asm("kn__FriendPersonality__getMoveRangeHi");
 f32 kn__FriendPersonality__getMoveRangeLow(s32, s32, s32, s32) asm("kn__FriendPersonality__getMoveRangeLow");
@@ -241,7 +241,7 @@ s32 kn__Friend__restrictedMove(O10e368* o, Msg10e368* m)
             o->dir.w = 0.0f;
             o->dir.y = -1.0f;
         } else {
-            func_0010cac8(o, 3, 0.0f);
+            set_bit_and_fields(o, 3, 0.0f);
         }
         break;
     case 31:
@@ -421,7 +421,7 @@ f32 f10e810_dist(Fr10e810*, s32) asm("kn__Friend__getMoveSpeed");
 s32 func_0010e6e0(Fr10e810*, V10e810*, f32, f32, f32) asm("func_0010e6e0");
 s32 func_00143f28(u16, s32) asm("func_00143f28");
 s32 dk__Octree__intersectLineMap_2(Seg10e810*, V10e810*, V10e810*, s32) asm("dk__Octree__intersectLineMap_2");
-void f10e810_warp(Fr10e810*, s32, f32) asm("func_0010cac8");
+void f10e810_warp(Fr10e810*, s32, f32) asm("set_bit_and_fields");
 void f10e810_followMove(Fr10e810* o, const VecSet10e810* vs) asm("_ZN2kn6Friend10followMoveEPKNS_6VecSetE");
 /*TARGET 0010e810*/
 void f10e810_followMove(Fr10e810* o, const VecSet10e810* vs) asm("_ZN2kn6Friend10followMoveEPKNS_6VecSetE");

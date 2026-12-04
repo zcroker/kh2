@@ -400,7 +400,7 @@ func_00268460:
 	move	$10,$0
 	jal	Tz__ItemPicDraw__SetData
 	li	$4,30015
-	jal	func_00281e70
+	jal	store_global_and_clear_flag
 	move	$4,$16
 	jal	func_002677d8
 	nop
@@ -417,7 +417,7 @@ func_00268460:
 	jal	Tz__Select__SetPageMode
 	li	$5,1
 	lw	$4,%lo(D_0035f01c)($16)
-	jal	func_0028b248
+	jal	set_field28_half
 	li	$5,8
 	lw	$14,48($29)
 	li	$15,9

@@ -3,7 +3,7 @@ extern "C" {
 struct W1649Vec { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct W1649Mtx { W1649Vec r[4]; };
 f32 angle_wrap_pi(f32);  // wraps an angle into (-pi, pi]
-f32 W1649_asinf(f32) asm("func_002f8ab8");
+f32 W1649_asinf(f32) asm("to_2f9268");
 f32 W1649_atan2(f32, f32) asm("f_atan2f");
 // VU0 macro-mode dot product (hand-written vu0 library idiom; no memory clobber, like the original).
 static inline f32 W1649Dot(const W1649Vec* a, const W1649Vec* b)

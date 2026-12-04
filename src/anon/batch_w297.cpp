@@ -30,13 +30,13 @@ void func_002889f0(void*, s32, s32);
 u8* func_0028c2c8(s32, s32, s32, s32, s32);
 s32 func_0023aa98(void*);
 void func_00138c68(void*, s32, s32);
-void func_00324bc0(void*, void*);
+void obj_ctor_copy(void*, void*);
 s32 func_0023aa18(void*);
 s32 func_0023aa38(void*);
 void Tz__Select__Set(void*, void*, s32, void*, void*);
 void func_00239870(void*);
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32);
-void func_0028b078(void*, s32, s32);  // obj_setup_from_args
+void obj_setup_from_args(void*, s32, s32);  // obj_setup_from_args
 void Tz__Select__SetSelectMax(void*, s32);  // obj_set_field22_from_arg
 void func_00288f48(void*, s32, s32, s32, s32);
 void Tz__MenuCursor__SetPri(s32, s32);

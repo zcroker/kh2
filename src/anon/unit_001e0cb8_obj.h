@@ -7,8 +7,8 @@
 // One 64-byte slot of RyjXLaserMng::slots (indexed by RyjLaser::slot).
 struct RyjLaserSlot {
     u8 pad_0x0[0x20];
-    u8 field_20[0x10];     // 0x20 address returned by func_001e0ce8
-    u8 field_30[0xc];      // 0x30 address returned by func_001e0cc8
+    u8 field_20[0x10];     // 0x20 address returned by entry64_by_field32_b
+    u8 field_30[0xc];      // 0x30 address returned by entry64_by_field32
     u32 field_3c;          // 0x3c cleared by func_001e0dc8; byte 0 read by func_001e0fe8
 };
 
@@ -144,7 +144,7 @@ struct PppHeap {
 RYJ_CHECK(PppHeapBlk, used, 0x8);
 RYJ_CHECK(PppHeap, total, 0xc);
 
-// 16-byte record reset by func_001e6000 (obj_dec_timer; seven of them per object from +224).
+// 16-byte record reset by obj_dec_timer (obj_dec_timer; seven of them per object from +224).
 struct PppDecTimer {
     u32 field_0;
     u32 field_4;

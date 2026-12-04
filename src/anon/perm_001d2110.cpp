@@ -23,6 +23,6 @@ inline u8 *inline_fn(void *arg0)
   return (u8 *) arg0;
 }
 
-void func_001d2110(void *p, s32 n);  // 0x001d2110: definition moved into src/anon/unit_001d14e0.cpp
+void obj_set_clamped_index(void *p, s32 n);  // 0x001d2110: definition moved into src/anon/unit_001d14e0.cpp
 
 }

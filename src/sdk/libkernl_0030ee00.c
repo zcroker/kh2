@@ -19,7 +19,7 @@ typedef struct { int count; int max_count; int init_count; int wait_threads; uns
 extern int func_00305620(SemaParam *p);
 extern int D_003661a0;
 extern int D_003661a4;
-void func_0030ee18(void)
+void build_thread_param(void)
 {
     SemaParam s1, s2;
     s1.max_count = 1;

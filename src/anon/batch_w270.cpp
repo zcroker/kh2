@@ -70,7 +70,7 @@ struct W270It { u8 pad[8]; u16 h8; };
 extern W270Lt* D_0035f5e4;
 extern u8* D_0035f5e8;
 extern "C" {
-f32 func_0018a970(W270Sh* s, const W270V* q);  // 0x0018a970: definition moved into src/anon/unit_00189d38.cpp
+f32 obj_get_distance(W270Sh* s, const W270V* q);  // 0x0018a970: definition moved into src/anon/unit_00189d38.cpp
 void W270_SelDtor(W270Sel*) asm("_ZN2Tz6SelectD1Ev");
 void Tz__Select__Free(W270Sel*);
 void W270_dela(void*) asm("_ZdaPv");

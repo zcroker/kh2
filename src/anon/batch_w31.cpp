@@ -37,7 +37,7 @@ void func_00179f10(void*);
 void func_001d6ab0(u32);
 
 
-void** func_0017aab8(int);
+void** table_word_get(int);
 
 extern u8* D_01c6cb90;
 
@@ -87,9 +87,9 @@ extern u32 D_00374ca8;
 extern char D_01e2a5a8[];
 extern char D_00374f80[];
 extern void* D_003621a0[];
-void func_002e7328(void*);  // to_2e7458
+void to_2e7458(void*);  // to_2e7458
 void func_002d2a08(void*);
-void func_002cfeb0(void*, u32, int, u32);  // obj_init_field1416_bit800
+void obj_init_field1416_bit800(void*, u32, int, u32);  // obj_init_field1416_bit800
 extern void* D_003627c8[];
 void Ti__LFlag__set(void*, int, int);
 u8* func_002dc7c8(void*);
@@ -106,7 +106,7 @@ extern u8* D_00347f80;
 extern void* D_0034ee08[];
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
-void func_00319fb0(void*);  // big_obj_dtor
+void big_obj_dtor(void*);  // big_obj_dtor
 extern void* D_00363880[];
 extern void* D_003637e0[];
 void YI__LAYOUT__dtor(void*);  // set_vtbl_36eae8_then_call

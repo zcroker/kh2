@@ -15,7 +15,7 @@ void Tz__ScrollBar__SetPos(s32, s32);
 void memset(void*, s32, s32);
 s32 func_002892f8(s32);
 void func_00138c10(u8*, s32);
-u8* func_002a01c8(s32);
+u8* obj4_entry_by_index(s32);
 s32 func_002943e8(u8*);
 s32 func_00192048(s32);
 void func_00192c90(s32, E*);

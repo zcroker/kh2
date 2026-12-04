@@ -17,7 +17,7 @@ extern "C" {
 void func_00190128(void*);
 void YS__COMMAND__clear(void*);
 void YS__PLAYER_COMMAND__clear_override(void*);
-void func_00320730(void*);
+void zero_halfword(void*);
 void YS__RECOM__init(void*);
 void YS__PLAYER_COMMAND__clear_menu(void*);
 void func_001bd3a0(void*);

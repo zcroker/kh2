@@ -41,8 +41,8 @@ u32 YS__LARGEZAKO__LARGEZAKO(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001c4160 from src/anon/tiny.cpp
 namespace n001c4160 {
 extern u8 D_0035160c[] asm("D_0035160c");
-u32 func_001c4160(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c4160jjjj");
-u32 func_001c4160(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 get_global_byte_35d60c(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22get_global_byte_35d60cjjjj");
+u32 get_global_byte_35d60c(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -55,8 +55,8 @@ u32 func_001c4160(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c4170 {
 extern s32 D_00351604 asm("D_00351604");
 extern s32 D_00351608 asm("D_00351608");
-s32 func_001c4170(void) asm("func_001c4170");
-s32 func_001c4170(void) {
+s32 global_pair_diff(void) asm("global_pair_diff");
+s32 global_pair_diff(void) {
     return D_00351604 - D_00351608;
 }
 }  // namespace n001c4170
@@ -120,7 +120,7 @@ struct Q1882Ent { Q1882Obj* p; u32 flags; u32 pad; };
 extern s32 D_00351600 asm("D_00351600");
 extern Q1882V4 D_00352a60 asm("D_00352a60");
 extern Q1882Ent D_01d49658[] asm("D_01d49658");
-s32 func_001c4170(void) asm("func_001c4170");
+s32 global_pair_diff(void) asm("global_pair_diff");
 void func_001c4ff0(void) asm("func_001c4ff0");
 void func_001c42c0(void) asm("func_001c42c0");
 void func_001c42c0(void) {
@@ -133,7 +133,7 @@ void func_001c42c0(void) {
         if ((f & 1) == 1) continue;
         *fp = f | 1;
         Q1882Obj* o = *(Q1882Obj**)(fp - 1);
-        if (func_001c4170() > 100) {
+        if (global_pair_diff() > 100) {
             o->b80 = 0;
             asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(&o->vel) : "memory");
         } else {
@@ -268,7 +268,7 @@ void func_001c48a8(void* p) {
 
 // ---- 001c4918: ambient wave update and random ground-effect spawn (was whole asm in batch_w3883.s)
 // Notes: frange(lo, hi) is the same inline as in 0x1c4520; YS__BG__GetGroundPos takes two floats (the v.w zero stays in $f13
-// as its 5th argument). The height step is an if/else on func_001c4170() with the same statement in both arms:
+// as its 5th argument). The height step is an if/else on global_pair_diff() with the same statement in both arms:
 // cross-jumping merges the arms and removes the branch (leaving the unused call), but in cse the join is a new
 // block, so YS__OBJENTRY__Appear's 0.0f is a fresh constant.
 namespace n001c4918 {
@@ -327,9 +327,9 @@ extern FMtx D_01d49610 asm("D_01d49610");
 extern s32 D_01d49650 asm("D_01d49650");
 extern FVec D_00352a60 asm("D_00352a60");
 extern u32 D_003638d0 asm("D_003638d0");
-s32 func_001c4160(void) asm("func_001c4160");
+s32 get_global_byte_35d60c(void) asm("get_global_byte_35d60c");
 void func_001c42a0(void) asm("func_001c42a0");
-s32 func_001c4170(void) asm("func_001c4170");
+s32 global_pair_diff(void) asm("global_pair_diff");
 f32 func_002f8960(f32) asm("func_002f8960");
 f32 func_002f87c0(f32) asm("func_002f87c0");
 f32 func_0017ce10(f32) asm("func_0017ce10");
@@ -351,13 +351,13 @@ static inline f32 frange(f32 lo, f32 hi) {
 
 void YS__CROWD_M_EX660___OVR_exec(void* obj) asm("YS__CROWD_M_EX660___OVR_exec");
 void YS__CROWD_M_EX660___OVR_exec(void* obj) {
-    if (func_001c4160()) func_001c42a0();
+    if (get_global_byte_35d60c()) func_001c42a0();
     for (s32 i = 0; i < 8; i++) { f32 s = func_002f8960(D_01d49590[i].ang); f32 b = func_002f8960(D_01d49590[i].ang) * 50.0f; f32 c = func_002f87c0(D_01d49590[i].ang); f32 amp = 100.0f; D_01d49590[i].a = sgnsq2(s) * amp; Wave* w = &D_01d49590[i]; w->b = b; w->c = sgnsq2(c) * amp; D_01d49590[i].ang = func_0017ce10(D_01d49590[i].ang + 0.10471976f); }
     u8* p = kn__getCamera(1);
     D_01d49610 = *(FMtx*)(p ? p + 16 : 0);
     YS__CROWDOBJ___OVR_exec(obj);
     if (!func_00197920() && YS__OBJ__is_exist(obj)) {
-        s32 n = func_001c4170();
+        s32 n = global_pair_diff();
         if (func_0016c6e8(1368) < n) {
             FVec v(frange(-500.0f, 500.0f), -1000.0f, frange(300.0f, 500.0f), 0.0f);
             FVec base, hit;
@@ -369,13 +369,13 @@ void YS__CROWD_M_EX660___OVR_exec(void* obj) {
                 base = D_00352a60;
                 base.y -= 100.0f;
                 if (YS__BG__GetCrossPos(&base, &v, &hit, 2) < 0) {
-                    if (func_001c4170() < 50) v.y += -1000.0f;
+                    if (global_pair_diff() < 50) v.y += -1000.0f;
                     else v.y += -1000.0f;
                     void* o = YS__OBJENTRY__Appear(1368, &v, 0.0f);
                     if (o) {
                         func_0016c018(o, 1, D_01d49650);
-                        if (func_001c4170() < 50) func_0016c018(o, 2, 500);
-                        else if (func_001c4170() < 100) func_0016c018(o, 2, 1000);
+                        if (global_pair_diff() < 50) func_0016c018(o, 2, 500);
+                        else if (global_pair_diff() < 100) func_0016c018(o, 2, 1000);
                     }
                 }
             }

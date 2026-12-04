@@ -428,8 +428,8 @@ struct Writer {
     Bytes4* cur;
 };
 /*TARGET 001da3d8*/
-void func_001da3d8(Writer* w, Bytes4* src) asm("func_001da3d8");
-void func_001da3d8(Writer* w, Bytes4* src) { *w->cur++ = *src; }
+void stream_append_unaligned(Writer* w, Bytes4* src) asm("stream_append_unaligned");
+void stream_append_unaligned(Writer* w, Bytes4* src) { *w->cur++ = *src; }
 }  // namespace n001da3d8
 
 // 001da3f8 (was src/anon/batch_w1726_g.cpp)
@@ -465,12 +465,12 @@ namespace n001da458 {
 
 // --- 001da458
 struct P1da { u32 a; u32 b; u32 cur; };
-void func_001da3d8(P1da*, u32*) asm("func_001da3d8");
+void stream_append_unaligned(P1da*, u32*) asm("stream_append_unaligned");
 /*TARGET 001da458*/
 // stream_append_unaligned
-void func_001da458(P1da* p, u32 a, u32* arr, s32 n) asm("func_001da458");
+void stream_init_fields(P1da* p, u32 a, u32* arr, s32 n) asm("stream_init_fields");
 // stream_append_unaligned
-void func_001da458(P1da* p, u32 a, u32* arr, s32 n) {  // stream_init_fields
+void stream_init_fields(P1da* p, u32 a, u32* arr, s32 n) {  // stream_init_fields
     u32 i;
     p->b = a;
     for (i = 0; i < 4; i++) {
@@ -478,7 +478,7 @@ void func_001da458(P1da* p, u32 a, u32* arr, s32 n) {  // stream_init_fields
         *c = 0;
         p->cur = (u32)(c + 1);
     }
-    for (i = 0; (s32)i < n; i++) func_001da3d8(p, &arr[i]);  // stream_append_unaligned
+    for (i = 0; (s32)i < n; i++) stream_append_unaligned(p, &arr[i]);  // stream_append_unaligned
 }
 }  // namespace n001da458
 
@@ -489,8 +489,8 @@ namespace n001da4d8 {
 union U16Any { u16 h; s32 i; };
 struct Reader1da { u8* base; s32 idx; u32 a; u32 pad; u32 b; };
 /*TARGET 001da4d8*/
-u32 func_001da4d8(Reader1da* s, u16 k) asm("func_001da4d8");
-u32 func_001da4d8(Reader1da* s, u16 k) {  // stream_op_by_subtype
+u32 stream_op_by_subtype(Reader1da* s, u16 k) asm("stream_op_by_subtype");
+u32 stream_op_by_subtype(Reader1da* s, u16 k) {  // stream_op_by_subtype
     u32 v = ((U16Any*)(s->base + 16 + s->idx * 2))->h;
     s->idx++;
     u32 r;
@@ -519,13 +519,13 @@ struct BdVM {
 };
 struct BdFunc { void (*fn)(BdVal*); u32 info; };
 typedef void (*BdHook)(BdVM*, s32, void*);
-void func_001da3d8(BdVM*, BdVal*) asm("func_001da3d8");
+void stream_append_unaligned(BdVM*, BdVal*) asm("stream_append_unaligned");
 void func_001da3f8(BdVM*, BdVal*) asm("func_001da3f8");
-u32 func_001da4d8(BdVM*, BdOpF) asm("func_001da4d8");
+u32 stream_op_by_subtype(BdVM*, BdOpF) asm("stream_op_by_subtype");
 void memcpy(void*, void*, u32) asm("memcpy");
 // memcpy
 static inline void BdCopy(void* d, void* s, u32 n) { memcpy(d, s, n); }
-f32 func_002f8b00(f32, f32) asm("func_002f8b00");
+f32 to_2f9a38(f32, f32) asm("to_2f9a38");
 // fmodf
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
@@ -550,16 +550,16 @@ s32 BdExecVM(BdVM* vm, BdFunc** fns, BdHook hook, void* arg)
             switch (op.f.type) {
             case 0:
             case 1:
-                func_001da3d8(vm, (BdVal*)&vm->prog->code[vm->pc]);
+                stream_append_unaligned(vm, (BdVal*)&vm->prog->code[vm->pc]);
                 vm->pc += 2;
                 break;
             case 3:
-                tmp.u = func_001da4d8(vm, op.f);
-                func_001da3d8(vm, (BdVal*)tmp.u);
+                tmp.u = stream_op_by_subtype(vm, op.f);
+                stream_append_unaligned(vm, (BdVal*)tmp.u);
                 break;
             case 2:
-                tmp.u = func_001da4d8(vm, op.f);
-                func_001da3d8(vm, &tmp);
+                tmp.u = stream_op_by_subtype(vm, op.f);
+                stream_append_unaligned(vm, &tmp);
                 break;
             default:
                 st = 5;
@@ -567,19 +567,19 @@ s32 BdExecVM(BdVM* vm, BdFunc** fns, BdHook hook, void* arg)
             }
             break;
         case 1:
-            tmp.u = func_001da4d8(vm, op.f);
+            tmp.u = stream_op_by_subtype(vm, op.f);
             func_001da3f8(vm, (BdVal*)tmp.u);
             break;
         case 2: {
             func_001da3f8(vm, &tmp);
             n = vm->prog->code[vm->pc++];
-            memcpy((void*)func_001da4d8(vm, op.f), (void*)tmp.u, n);
+            memcpy((void*)stream_op_by_subtype(vm, op.f), (void*)tmp.u, n);
             break;
         }
         case 3:
             func_001da3f8(vm, &tmp);
             tmp.u += vm->prog->code[vm->pc++];
-            func_001da3d8(vm, (BdVal*)tmp.u);
+            stream_append_unaligned(vm, (BdVal*)tmp.u);
             break;
         case 4:
             func_001da3f8(vm, &v[0]);
@@ -624,7 +624,7 @@ s32 BdExecVM(BdVM* vm, BdFunc** fns, BdHook hook, void* arg)
                 st = 5;
                 break;
             }
-            func_001da3d8(vm, &v[0]);
+            stream_append_unaligned(vm, &v[0]);
             break;
         case 6:
             func_001da3f8(vm, &v[1]);
@@ -652,7 +652,7 @@ s32 BdExecVM(BdVM* vm, BdFunc** fns, BdHook hook, void* arg)
                 case 1: v[0].f = v[0].f - v[1].f; break;
                 case 2: v[0].f = v[0].f * v[1].f; break;
                 case 3: v[0].f = v[0].f / v[1].f; break;
-                case 4: v[0].f = func_002f8b00(v[0].f, v[1].f); break;
+                case 4: v[0].f = to_2f9a38(v[0].f, v[1].f); break;
                 default: st = 5; break;
                 }
                 break;
@@ -660,7 +660,7 @@ s32 BdExecVM(BdVM* vm, BdFunc** fns, BdHook hook, void* arg)
                 st = 5;
                 break;
             }
-            func_001da3d8(vm, &v[0]);
+            stream_append_unaligned(vm, &v[0]);
             break;
         case 7:
             off = (s16)vm->prog->code[vm->pc++];
@@ -716,28 +716,28 @@ s32 BdExecVM(BdVM* vm, BdFunc** fns, BdHook hook, void* arg)
                 break;
             case 5:
                 func_001da3f8(vm, &v[0]);
-                func_001da3d8(vm, &v[0]);
-                func_001da3d8(vm, &v[0]);
+                stream_append_unaligned(vm, &v[0]);
+                stream_append_unaligned(vm, &v[0]);
                 break;
             case 6:
                 func_001da3f8(vm, &v[0]);
-                v[0].f = sinf(func_002f8b00(v[0].f + 3.1415925f, 6.283185f) - 3.1415925f);
-                func_001da3d8(vm, &v[0]);
+                v[0].f = sinf(to_2f9a38(v[0].f + 3.1415925f, 6.283185f) - 3.1415925f);
+                stream_append_unaligned(vm, &v[0]);
                 break;
             case 7:
                 func_001da3f8(vm, &v[0]);
-                v[0].f = cosf(func_002f8b00(v[0].f + 3.1415925f, 6.283185f) - 3.1415925f);
-                func_001da3d8(vm, &v[0]);
+                v[0].f = cosf(to_2f9a38(v[0].f + 3.1415925f, 6.283185f) - 3.1415925f);
+                stream_append_unaligned(vm, &v[0]);
                 break;
             case 8:
                 func_001da3f8(vm, &v[0]);
-                v[0].f = func_002f8b00(v[0].f * 3.1415925f / 180.0f + 3.1415925f, 6.283185f) - 3.1415925f;
-                func_001da3d8(vm, &v[0]);
+                v[0].f = to_2f9a38(v[0].f * 3.1415925f / 180.0f + 3.1415925f, 6.283185f) - 3.1415925f;
+                stream_append_unaligned(vm, &v[0]);
                 break;
             case 9:
                 func_001da3f8(vm, &v[0]);
                 v[0].f = v[0].f * 180.0f / 3.1415925f;
-                func_001da3d8(vm, &v[0]);
+                stream_append_unaligned(vm, &v[0]);
                 break;
             default:
                 st = 5;
@@ -748,7 +748,7 @@ s32 BdExecVM(BdVM* vm, BdFunc** fns, BdHook hook, void* arg)
             BdFunc* f = fns[op.f.arg]; f += vm->prog->code[vm->pc++];
             s32 i = (u16)f->info; for (i--; i >= 0; i--) func_001da3f8(vm, &args[i]);
             f->fn(args);
-            if (f->info & 0x40000000) func_001da3d8(vm, args);
+            if (f->info & 0x40000000) stream_append_unaligned(vm, args);
             break;
         }
         default:

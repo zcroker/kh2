@@ -1083,7 +1083,7 @@ struct Ent9 { Obj9* obj; u8 pad[12]; u8 sub[32]; };
 struct List9 { s32 n; u8 pad[12]; Ent9 e[1]; };
 extern u8 D_0036cce0[][7] asm("D_0036cce0");
 s32 YS__ATTACK_CHECK__is_hit(u8*, Obj9*) asm("YS__ATTACK_CHECK__is_hit");
-s32 func_0018a550(u8*, u8*) asm("func_0018a550");
+s32 state_dispatch_0_1_3(u8*, u8*) asm("state_dispatch_0_1_3");
 s32 YS__ATTACK_WORK__is_reflect_range(Ent9*, Ent9*) asm("YS__ATTACK_WORK__is_reflect_range");
 void func_0018ea40(Ent9*, Ent9*) asm("func_0018ea40");
 void YS__ATTACK_WORK__reflect(Ent9*, Ent9*) asm("YS__ATTACK_WORK__reflect");
@@ -1100,7 +1100,7 @@ void YS__ATTACK_WORK_MANAGER__check_reflect(List9* l, Ent9* q)
         if (!YS__ATTACK_CHECK__is_hit((u8*)q->obj + 48, e->obj)) continue;
         if (!YS__ATTACK_CHECK__is_hit(e->obj->owner + 2640, q->obj)) continue;
         if (!YS__ATTACK_CHECK__is_hit(q->obj->owner + 2640, e->obj)) continue;
-        if (!func_0018a550(e->sub, q->sub)) continue;
+        if (!state_dispatch_0_1_3(e->sub, q->sub)) continue;
         if (!YS__ATTACK_WORK__is_reflect_range(e, q)) continue;
         if (!YS__ATTACK_WORK__is_reflect_range(q, e)) continue;
         func_0018ea40(e, q);

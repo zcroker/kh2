@@ -47,7 +47,7 @@ void dk__Monochrome__setEffectCommonRead(u32);
 void worldmap__Manager__readPackEnable(void);
 void dk__Field__init(void);  // 0014a188: moved to src/anon/unit_00149fa8.cpp
 
-s32 func_00163268(f32* a, f32* b, f32* out);  // 0x00163268: definition moved into src/anon/unit_001614e8.cpp
+s32 vec3_distance(f32* a, f32* b, f32* out);  // 0x00163268: definition moved into src/anon/unit_001614e8.cpp
 
 void* YS__OBJ__Each(void*);
 s32 func_0016a070(void*);
@@ -180,7 +180,7 @@ void Ti__MiniGame__dtor_delete(u8* p);  // 002ceaa8: moved to src/taito/minigame
 extern u32 D_0034ee08;
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
-void func_00319fb0(void*);  // big_obj_dtor
+void big_obj_dtor(void*);  // big_obj_dtor
 void Ti__MGObj__dtor(u8* p);  // 0x002cffe0: definition moved into src/anon/unit_002cf260.cpp
 
 extern u32 D_003625a8;

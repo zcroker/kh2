@@ -21,7 +21,7 @@ void YS__LIMIT__camera_start(u32, u32, f32, u32);
 void func_00191c30(f32);
 u8 YS__JUMPER__get_jump_area(u32, u32);
 void func_002f7e60(void);
-void func_002f71b0(u32);
+void sif_wait(u32);
 void func_002f79c8(u32);
 void YS__OBJ__prepare_jump_height(u32);
 void func_0016bd60(u32, u32);

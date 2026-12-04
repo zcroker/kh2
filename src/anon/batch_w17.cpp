@@ -176,7 +176,7 @@ void worldmap__CameraManager__initialize(void*);
 void worldmap__CameraManager__ctor(u32* p);  // 0x002c6158: definition moved into src/worldmap/cameramanager.cpp
 
 extern u32 D_00362428;
-void func_002cfeb0(void*, u32, u32, u32);  // obj_init_field1416_bit800
+void obj_init_field1416_bit800(void*, u32, u32, u32);  // obj_init_field1416_bit800
 void func_002e7308(void*);
 void func_002d5d10(u8* p, u32 a, u32 b);  // 0x002d5d10: definition moved into src/anon/unit_002d4548.cpp
 

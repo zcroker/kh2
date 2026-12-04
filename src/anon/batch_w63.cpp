@@ -16,7 +16,7 @@ void func_00181ba0(void);
 void func_001053c0(void);
 s32 func_002fea18(void);
 void kn__AnimationWork__ctor(void*);  // obj_ctor_347c00
-void func_00108398(void*);  // clear_quads_set_flags
+void clear_quads_set_flags(void*);  // clear_quads_set_flags
 void dk__INFO_BASE__update(void*);
 s32 func_00139538(void*);
 void func_00138c40(void*, s32, u32);

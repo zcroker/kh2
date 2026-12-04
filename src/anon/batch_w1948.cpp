@@ -24,7 +24,7 @@ struct O1d65f8 { u8 p0[64]; V1d65f8 v40; u8 p50[4]; void* cb; void* owner; u8 p5
 struct S1d65f8 { u8 p0[20]; u8 heap[4]; };
 struct T1d65f8 { u8 p0[2548]; T1d65f8* p9f4; };
 V1d65f8* YS__OBJ__get_pos(void*);
-void func_001c2858(void*, V1d65f8*, void*, void*);
+void copy_2quads_and_ratio(void*, V1d65f8*, void*, void*);
 s32 YS__MASSOBJ__APPEAR_ITER__exec(void*, V1d65f8*, s32);
 O1d65f8* YS__SIZEBLOCK__alloc(void*, s32, void*);
 void YS__CROWDEFFECT__CROWDEFFECT(O1d65f8*, T1d65f8*, V1d65f8*, V1d65f8*);

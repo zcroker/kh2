@@ -172,8 +172,8 @@ u32 func_00181c80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace g4 {
 void func_00181d30(s16*, s16*, s16*) asm("_ZNK2YS8AREADATA8SETINDEX5parseEPKNS0_4CODEES4_");
 
-void func_00181cc0(s16* base, s32 id) asm("func_00181cc0");
-void func_00181cc0(s16* base, s32 id) {  // chunk_find
+void chunk_find(s16* base, s32 id) asm("chunk_find");
+void chunk_find(s16* base, s32 id) {  // chunk_find
     AreaChunk* p = (AreaChunk*)base;
     while (p->id != -1) {
         AreaChunk* n = (AreaChunk*)((u8*)p + p->size);
@@ -478,7 +478,7 @@ extern u8 D_0034f250[] asm("D_0034f250");
 extern u8 D_0034fa78[] asm("D_0034fa78");
 void func_00182df0(void) asm("func_00182df0");
 BarEntry* bar_find_named(u32, s32, u32, s32) asm("bar_find_named");  // find_entry16_by_half_word
-void func_00181cc0(u32, u16) asm("func_00181cc0");
+void chunk_find(u32, u16) asm("chunk_find");
 void YS__HISTORY__next(void*, s32) asm("YS__HISTORY__next");
 void func_001c0a00(s32) asm("func_001c0a00");
 #define FCC_3d0(s) ((s)[0] | ((s)[1] << 8) | ((s)[2] << 16) | ((s)[3] << 24))
@@ -503,9 +503,9 @@ void YS__AREADATA__InitSet(u16* p)
     D_01c60550 = 0;
     D_01c60558 = 0;
     func_00182df0();
-    if ((e = bar_find_named(D_0034ecf4, 13, FCC_3d0(D_0036c878), 0)) != 0) { u32 v = e->data; func_00181cc0(v, p[0]); }
-    if ((e = bar_find_named(D_0034ecf4, 13, FCC_3d0(D_0036c880), 0)) != 0) { u32 v = e->data; func_00181cc0(v, p[1]); }
-    if ((e = bar_find_named(D_0034ecf4, 13, FCC_3d0(D_0036c888), 0)) != 0) { u32 v = e->data; func_00181cc0(v, p[2]); }
+    if ((e = bar_find_named(D_0034ecf4, 13, FCC_3d0(D_0036c878), 0)) != 0) { u32 v = e->data; chunk_find(v, p[0]); }
+    if ((e = bar_find_named(D_0034ecf4, 13, FCC_3d0(D_0036c880), 0)) != 0) { u32 v = e->data; chunk_find(v, p[1]); }
+    if ((e = bar_find_named(D_0034ecf4, 13, FCC_3d0(D_0036c888), 0)) != 0) { u32 v = e->data; chunk_find(v, p[2]); }
     if (!D_0034ecd0) D_0034ecd0 = 0x280000;
     if (!D_0034ecd4) D_0034ecd4 = 0x100000;
     if (!D_0034ecec) D_0034ecec = 0x80000;

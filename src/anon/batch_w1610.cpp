@@ -50,7 +50,7 @@ s32 func_00257070(s32);
 s32 func_002891e8(s32);
 void func_00257050(s32, s32, s32);
 s32 func_00288040(void);
-void func_00288018(void);
+void global_zero_4dwords(void);
 void func_00287da0(void);
 void Tz__SelHist__FadeOut(s32);
 void Tz__CmCustom__CtrlTop(void);  // 0x0026f0a0: definition moved into src/anon/unit_0026f0a0.cpp
@@ -107,14 +107,14 @@ void func_0029e3e0(u16);
 void Tz__JmDic__CreateCharaBase(s32);
 W1610Mdl* func_00287dc0(void);
 void func_0023d808(W1610Mdl*, s32);
-s32 func_0029ec98(u16);
+s32 table_contains_short(u16);
 void func_0023e858(W1610Mdl*, s32, f32);
 void func_0023e8d8(W1610Mdl*, s32, f32);
 void Tz__MenuObj__SetScale(W1610Mdl*, s32, f32, f32, f32);
 void func_0023e9c8(W1610Mdl*, s32, u8*);
 void Tz__MenuObj__SetCopyDrawBuff(W1610Mdl*, s32);
 void Tz__MenuObj__SetHidePart(W1610Mdl*, s32, s32);
-s32 func_0029e7b0(u16);
+s32 short_table_lookup(u16);
 void func_0023e660(W1610Mdl*, s32, s32);
 void Tz__JmDic__CreateCharaObj(s32 n);  // 0x0029e4c8: definition moved into src/anon/unit_0029d008.cpp
 }

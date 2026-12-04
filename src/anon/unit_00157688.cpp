@@ -37,15 +37,15 @@ u32 dk__GAUGE_PLAYER__cure(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 1576e8
 namespace g1 {
-u32 func_00155d58(u8*, int) asm("func_00155d58");  // table_word_indexed_by_3
+u32 table_word_indexed_by_3(u8*, int) asm("table_word_indexed_by_3");  // table_word_indexed_by_3
 void func_00138c10(u8*, u32) asm("func_00138c10");
 void func_00154408(u8*, u32) asm("func_00154408");
 
 void dk__GAUGE_PLAYER__setFace(u8* p) asm("dk__GAUGE_PLAYER__setFace");
 void dk__GAUGE_PLAYER__setFace(u8* p) {
-    func_00138c10(p + 6704, func_00155d58(p, 0));
-    func_00138c10(p + 7116, func_00155d58(p, 1));
-    func_00138c10(p + 8352, func_00155d58(p, 2));
+    func_00138c10(p + 6704, table_word_indexed_by_3(p, 0));
+    func_00138c10(p + 7116, table_word_indexed_by_3(p, 1));
+    func_00138c10(p + 8352, table_word_indexed_by_3(p, 2));
     func_00154408(p + 64, *(u32*)(p + 24));
 }
 }  // namespace g1
@@ -139,7 +139,7 @@ void func_00157880(u32 a0) {
 // 1578d8
 namespace g3 {
 s32 dk__COMMAND_DRAW__isCommandSkip(void) asm("dk__COMMAND_DRAW__isCommandSkip");
-s32 func_00155d58(u8*, s32) asm("func_00155d58");  // table_word_indexed_by_3
+s32 table_word_indexed_by_3(u8*, s32) asm("table_word_indexed_by_3");  // table_word_indexed_by_3
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8*) asm("dk__GAUGE_PLAYER__getDriveLoopSqNum");
 s32 func_00155fc0(u8*) asm("func_00155fc0");
 void dk__GAUGE_PLAYER__skip(u8*) asm("dk__GAUGE_PLAYER__skip");
@@ -152,7 +152,7 @@ void dk__GAUGE_PLAYER__skip_2(u8* p)
     if (p[32]) return;
     if (dk__COMMAND_DRAW__isCommandSkip()) {
         u8* s = p + 12060;
-        func_00138c10(p + 6704, func_00155d58(p, 0));
+        func_00138c10(p + 6704, table_word_indexed_by_3(p, 0));
         func_00138c10(p + 11648, dk__GAUGE_PLAYER__getDriveLoopSqNum(p));
         if (u_call4_00139d78(s)) func_00138c10(s, func_00155fc0(p));
         dk__GAUGE_PLAYER__skip(p);
@@ -298,8 +298,8 @@ struct Sub4 { u8 pad[396]; void* owner; s32 f400; };
 void func_00156408(u8*) asm("func_00156408");
 s32 func_00156010(u8*) asm("func_00156010");
 s32 func_00156030(u8*) asm("func_00156030");
-s32 func_00156058(u8*) asm("func_00156058");  // state_code_is_2
-s32 func_00156080(u8*) asm("func_00156080");  // state_code_is_3
+s32 state_code_is_2(u8*) asm("state_code_is_2");  // state_code_is_2
+s32 state_code_is_3(u8*) asm("state_code_is_3");  // state_code_is_3
 void func_00155d80(u8*) asm("func_00155d80");
 void func_001560a8(u8*, s32*, s32*) asm("func_001560a8");
 void dk__GAUGE_PLAYER__createDriveTimeCircle(u8*, s32, s32) asm("dk__GAUGE_PLAYER__createDriveTimeCircle");
@@ -325,7 +325,7 @@ void dk__GAUGE_PLAYER__updateDrive(u8* p)
     func_00156408(p);
     if (func_00156010(p)) return;
     if (!func_00156030(p)) {
-        if (func_00156058(p) || func_00156080(p)) {  // state_code_is_2
+        if (state_code_is_2(p) || state_code_is_3(p)) {  // state_code_is_2
             s32 a = 0;
             s32 b = 0;
             func_00155d80(p);

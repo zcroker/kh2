@@ -341,7 +341,7 @@ Ti__Cord__draw:
 	lwc1	$f23,0($15)
 	lui	$6,0x1300
 	move	$22,$0
-	jal	func_00133ba0
+	jal	forward_sub24_to_1337f0
 	move	$17,$0
 	por	$12,$0,$0
 	sq	$12,0($2)

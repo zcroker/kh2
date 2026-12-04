@@ -171,8 +171,8 @@ void dk__Vsync__initGameSpeed(void);
 void func_00194980(void);
 s32 func_0019f060(u8*);
 void YS__JUMPER__exec(u8*, u32);
-u32 func_0014abe8(void);  // get_data_3595a0
-u32 func_0014abf8(void);  // get_data_3596b0
+u32 get_data_3595a0(void);  // get_data_3595a0
+u32 get_data_3596b0(void);  // get_data_3596b0
 void func_0014aa80(u32, u32, u32);
 void func_00170320(s32);
 void func_00197780(void);
@@ -261,7 +261,7 @@ s32 SE_BANK__getBackGroundBank(u8*, u32, u32, s32*, s32*);
 s32 func_002bca78(u8*, u32, u32, s32*, s32*);
 s32 func_002bcb60(u8*, s32, u32, u32, s32*, s32*);
 void transfer_request(s32, u32, u32, u32, void (*)(u32), u32);
-void func_002bce10(u8*, s32);  // find_entry12_set_flag
+void find_entry12_set_flag(u8*, s32);  // find_entry12_set_flag
 }
 extern "C" {
 // Issues a request of the given kind, then registers the transfer(s) and callback on success.
@@ -324,7 +324,7 @@ s32 func_00105c30(void);
 s32 func_00242bd0(void);
 s32 func_00242a00(void);
 u64 YS__HARDPAD__get_stick_value(Pad*, u8*);
-void func_00167ad0(Pad*, u32);
+void sif_send_tag(Pad*, u32);
 void pad_update_button_state(Pad*, u64);
 void func_00167658(Pad*, u32);
 }

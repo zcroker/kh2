@@ -104,7 +104,7 @@ u32 func_00106178(u32, u32);
 
 extern u32 D_0033cc08;
 
-u32 func_00133bb8(u32, u32, u32, u32);
+u32 forward_sub24_to_133848(u32, u32, u32, u32);
 
 void kn__Vif1__addGsDirectPacket(u32, u32, u32);
 
@@ -138,9 +138,9 @@ u32 kn__Friend__is_active_enemy_target(void*);
 
 u32 func_001901c0(void*);
 
-u32 func_001a2478(u32);
+u32 count_div4_compare(u32);
 
-u32 func_00112720(void*);
+u32 check_2924_lt14(void*);
 
 u32 func_00111e20(void*);
 
@@ -168,7 +168,7 @@ void kn__Friend__setActionTimer(f32 a0, f32 a1, u32 a2);
 
 void func_00110630(u32 a0);
 
-u32 func_0010f8e0(u32 a0);
+u32 get_bit3_of_field2940(u32 a0);
 
 f32 kn__Friend__getActionTimer(u32 a0);
 
@@ -260,7 +260,7 @@ s32 kn__TEXAnmWork__getSequenceNo(u32 a0, u32 a1, u32 a2);
 
 u32 func_001336f8(u32 a0);
 
-void func_00133be8(u32 a0, u32 a1, u32 a2, u32 a3);
+void forward_sub24_to_1338e8(u32 a0, u32 a1, u32 a2, u32 a3);
 
 void func_00133690(u32 a0);
 
@@ -270,7 +270,7 @@ u32 func_00133d38(void);
 
 void sceDmaSend(u32 a0, u32 a1);
 
-void func_00134030(void);
+void poll_timer_status(void);
 
 extern u32 D_0032a780;
 
@@ -280,7 +280,7 @@ extern u8 D_00347cb4;
 
 extern u32 D_00347cb0;
 
-void func_00133c60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
+void forward_sub24_to_133980(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
 void func_00133768(u32 a0);
 
@@ -502,11 +502,11 @@ extern u32 D_00348814;
 
 u32 func_00145c28(u32, u32);
 
-u32 func_001418e8(u32, u32);
+u32 clear_records_by_index(u32, u32);
 
-u32 func_00145c68(u32, u32);
+u32 array_find_byte(u32, u32);
 
-u32 func_00141928(u32, u32);
+u32 mark_records_by_index(u32, u32);
 
 extern u32 D_00348818;
 
@@ -588,7 +588,7 @@ void YI__IMAGE__SetClutBP(u32, u32);
 
 void YI__IMAGE__InitLoadImage(u32);
 
-u32 func_00154288(u32, u32);
+u32 state_index_0_1_2(u32, u32);
 
 void func_00154af0(u32);
 
@@ -620,9 +620,9 @@ void func_00155658(u32);
 
 void func_001556c0(u32);
 
-u32 func_00156058(u32);
+u32 state_code_is_2(u32);
 
-u32 func_00156080(u32);
+u32 state_code_is_3(u32);
 
 u32 func_001560a8(u32, u32, u32);
 
@@ -838,7 +838,7 @@ u32 YS__VM__alloc(u32);
 
 void YS__VM__ctor(u32, u32, u32, u32);
 
-void func_001da458(u32, u32, u32, u32);
+void stream_init_fields(u32, u32, u32, u32);
 
 void func_0031e2c8(u32, u32);
 
@@ -850,7 +850,7 @@ f32 func_0017ce10(f32);
 
 void func_0016cff0(u32, u32, u32);
 
-u32 func_0016cfa0(u32, u32, u32, u32, u32);
+u32 obj_list_insert(u32, u32, u32, u32, u32);
 
 extern u32 D_0034d8a0;
 
@@ -934,7 +934,7 @@ u32 YS__MOTION__start_2(...);
 
 u32 func_0017f5e0(...);
 
-s32 func_001d7f40(u32);
+s32 find_slot_by_byte(u32);
 
 u32 YS__VM__exec(u32, u32);
 
@@ -992,7 +992,7 @@ u32 YS__COMMAND_ELEM__Get(...);
 
 u32 func_001a8bd0(...);
 
-u32 func_001a8bf8(...);
+u32 get_bits5_at(...);
 
 u32 func_001a8b38(u32);
 
@@ -1194,7 +1194,7 @@ u32 YS__OBJ___OVR__destroy(u32);
 
 u32 YS__OBJ___OVR_check_leave(u32);
 
-u32 func_00198660(u32);
+u32 to_1b0250_field(u32);
 
 u32 YS__VOICE__is_play(u32);
 
@@ -1264,7 +1264,7 @@ u32 YS__BLUR__stop(...);
 
 void func_0014a768(u32);
 
-u32 func_0019f5d8(u32);
+u32 find_entry12_pair(u32);
 
 u32 func_0019f5a8(u32);
 
@@ -1392,7 +1392,7 @@ u32 func_001a97f8();
 
 u32 func_001aae68(u32 a0);
 
-void func_00192f78(void* a0);
+void obj_init_float_const(void* a0);
 
 void YS__MESSAGEDRAW__set_font_size(void* a0, u32 a1);
 
@@ -1558,7 +1558,7 @@ u32 YS__LIBRETTO__init(u32 a0);
 
 void func_00320418(u32 a0);
 
-u32 func_001b6d70(...);
+u32 table_entry_ptr_b(...);
 
 void func_001b6d88(u32 a0, u32 a1);
 
@@ -1629,9 +1629,9 @@ void dk__Timer__end();
 
 void YS__UNITSCRIPT__Stop(u32 a0);
 
-u32 func_001bbb50(...);
+u32 type_is_2_or_25(...);
 
-u32 func_001c10f8(u32 a0);
+u32 request_pool_block64(u32 a0);
 
 void Tz__CampMenu__StartSelector(u32 a0, u32 a1);
 
@@ -1681,7 +1681,7 @@ void YS__PLAYER_COMMAND__close(u32 a0, u32 a1);
 
 void YS__PLAYER_COMMAND__open(u32 a0, u32 a1, u32 a2);
 
-u32 func_00320c18(u32, u32);
+u32 table_find_short(u32, u32);
 
 extern u32 D_01d49560;
 
@@ -1716,7 +1716,7 @@ extern u32 D_01d49960;
 
 u32 func_001a3570(...);
 
-u32 func_001c90f0(u32, u32);
+u32 id_in_201_204(u32, u32);
 
 u32 func_001c9100(u32, u32);
 
@@ -1772,7 +1772,7 @@ void func_001d07e0(u32);
 
 void YS__PLAYER___OVR_exec(u32);
 
-u32 func_001a8b28();
+u32 get_data_1c7cc10();
 
 u32 func_001d1760();
 
@@ -2066,7 +2066,7 @@ union U32U8_001d9488 {
 };
 
 
-void func_001da3d8(u32 a0, u32 a1);
+void stream_append_unaligned(u32 a0, u32 a1);
 
 typedef u32 (*Func_001db610_cb)(u32, u32);
 
@@ -2086,7 +2086,7 @@ u32 ryj__EFFECT__start(u32 a0, f32 a1);
 
 u32 func_001dc540(u32 a0, u32 a1, u32 a2, u32 a3);
 
-void func_00321ce8(u32 a0, u32 a1);
+void list_unlink_node(u32 a0, u32 a1);
 
 void ryj__PAX__watch(u32 a0);
 
@@ -2114,7 +2114,7 @@ void func_001e0e40(u32 a0);
 
 void func_001e2298(u32 a0);
 
-void func_001e5970(u32 a0);
+void obj_clear_header(u32 a0);
 
 void sceDmaSync(u32 a0, u32 a1, u32 a2);
 
@@ -2141,7 +2141,7 @@ void sceVu0ApplyMatrix(u32 a0, u32 a1, u32 a2);
 
 void sceVu0CopyVector(u32 a0, u32 a1);
 
-f32 func_00203a40();
+f32 vu_const_5f();
 
 u32 func_002061f8(u32 a0, u32 a1);
 
@@ -2153,9 +2153,9 @@ extern u8 D_01da0000;
 
 void pppFree(u32 a0, u32 a1);
 
-f32 func_00209fb8(u32 a0);
+f32 vu_const_5f_c(u32 a0);
 
-f32 func_0020b410(u32 a0);
+f32 vu_const_5f_b(u32 a0);
 
 void func_00224358(u32 a0, u32 a1, u32 a2, u32 a3);
 
@@ -2317,7 +2317,7 @@ extern u32 D_0035de34;
 
 extern u32 D_0035de38;
 
-u32 func_00102670(...);
+u32 to_1025f8(...);
 
 extern s32 D_0035de20;
 
@@ -3105,7 +3105,7 @@ u32 func_00287bc0(...);
 
 u32 func_0028b040(...);
 
-u32 func_002b6338(void* a0, u32 a1, u32 a2, u32 a3);
+u32 hash_with_seed_choice(void* a0, u32 a1, u32 a2, u32 a3);
 
 u32 Tz__CMenuHelp__Create_2(void* a0, u32 a1);
 
@@ -3346,7 +3346,7 @@ u32 func_0028fb68(...);
 
 u32 Tz__CmEquip__SetupTop();
 
-u32 func_002827e0(u32 a0, u32 a1);
+u32 get_indexed_word(u32 a0, u32 a1);
 
 
 u32 func_002579e0(...);
@@ -3605,7 +3605,7 @@ u32 func_00281198(u32, u32);
 
 u32 func_00281238(u32, u32) asm("_ZN2Tz9PartyInfo10GetEntryIdEi");
 
-u32 func_00281128(u32, u32);
+u32 get_entry20_field16(u32, u32);
 
 u32 func_001a9758(u32, u32);
 
@@ -3710,7 +3710,7 @@ void func_00288b78(void);
 
 void func_0023ed38(void);
 
-void func_00287c20(void);
+void clear_global_flag_return_m1(void);
 
 void Tz__MenuBase__SavePadExit(void);
 
@@ -3812,7 +3812,7 @@ extern s32 D_0035f404;
 
 extern u32 D_0035f410;
 
-u32 func_0028cdb8(...);
+u32 record408_alloc_init(...);
 
 extern u32 D_0035f3fc;
 
@@ -3952,7 +3952,7 @@ u32 field56;
 
 extern u32 D_0035f480;
 
-u32 func_0028f690(u32);
+u32 record884_type_index(u32);
 
 struct Obj_0028fd68 {
     u32 p0;
@@ -4308,11 +4308,11 @@ void func_002baa60();
 
 u32 func_002b83b4();
 
-void func_002bb100(u32 a0, u32 a1, u32 a2);
+void next_global_id(u32 a0, u32 a1, u32 a2);
 
 void se3d_node_set_pos(u32 a0, u32 a1);
 
-void func_002bb180(u32 a0, u32 a1);
+void obj_init_with_temp_blocks(u32 a0, u32 a1);
 
 u32 func_002bb0e0(u32 a0);
 
@@ -4334,9 +4334,9 @@ void func_002bb378(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
 u32 func_002bc988(u32 a0);
 
-s32 func_002bca10(u32 a0, u32 a1, u32 a2);
+s32 table_find_two_words(u32 a0, u32 a1, u32 a2);
 
-void func_002bc9a8(u32 a0, u32 a1, u32 a2);
+void find_entry12_set_field(u32 a0, u32 a1, u32 a2);
 
 void SE_BANK__objectClear(u32 a0);
 
@@ -4344,7 +4344,7 @@ void SE_BANK__objectDestroy(u32 a0);
 
 void func_002bd1c0(u32 a0);
 
-s32 func_002bca48(u32 a0, u32 a1);
+s32 table_find_word(u32 a0, u32 a1);
 
 void worldmap__Libretto__leaveObj(u32 a0);
 
@@ -4530,7 +4530,7 @@ void func_002cd878(void*, u32, s32, f32);
 
 void func_0016ace0(u32, void*);
 
-void func_002cfeb0(u32);
+void obj_init_field1416_bit800(u32);
 
 void Ti__LFlag__set(void*, u32, u32);
 
@@ -4577,7 +4577,7 @@ static inline u32 call_vt_40(u32 obj) {
 
 u32 func_002dc7c8(u32);
 
-u32 func_002deac0(u32, f32, f32);
+u32 set_float24_scaled(u32, f32, f32);
 
 u32 Ti__ACTION_PO_JUMP__start(u32, u32);
 
@@ -4656,7 +4656,7 @@ s32 glue_fstat(u32 a0, u32 a1);
 
 s32 glue_lseek(u32 a0, u32 a1, u32 a2);
 
-void func_0030ee18();
+void build_thread_param();
 
 void func_0030ef58();
 
@@ -4734,7 +4734,7 @@ extern u32 D_003503e0;
 
 void YS__VOICE_IOP__dtor(u32);
 
-void func_00319fb0(u32);
+void big_obj_dtor(u32);
 
 extern u32 D_00350e48;
 

@@ -318,7 +318,7 @@ FV2e3 YS__NPC__get_rtn_action_dir(void*);
 void* YS__UNIT_GROUP__Search(s32);
 void func_002cb7a0(void*, s32, FV2e3*);
 void func_002cb7c0(void*, void*, s32);
-FV2e3 func_002cb7c8(void*, s32);
+FV2e3 copy_vec4_result(void*, s32);
 s32 Ti__Path__reverse_way(void*, FV2e3*);
 FV2e3* func_002cb8b8(void*);
 FV2e3* func_002cb8e0(void*);
@@ -493,7 +493,7 @@ void trap_set_path_target_point(BD_VALUE* bd) {
 extern "C" void Ti__trap_get_path_point_pos(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (o && PATH(o)) {
-        s_vec = func_002cb7c8(PATH(o), bd[1].i);
+        s_vec = copy_vec4_result(PATH(o), bd[1].i);
         bd[0].p = &s_vec;
     }
 }

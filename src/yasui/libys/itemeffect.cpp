@@ -18,7 +18,7 @@ struct B16 { f32 a, y, c; UD16 d; f32 pos[4]; };
 extern "C" {
 extern f32 D_00349e10;
 u32 func_0016a070(OBJ*);
-s32 func_001a3888(u32);
+s32 id_in_range_5_7_131(u32);
 u32 func_001a3a78(void);
 u32 ryj__PAX__start(u32, u32, u32, u32, u32, u32);
 void* YS__OBJ__search_collision(OBJ*, u32, s32);
@@ -52,7 +52,7 @@ ITEM_EFFECT::ITEM_EFFECT(OBJ* o, u32 item, u32 tgt) {
     obj = o;
     time = 30.0f;
     kind = func_0016a070(o);
-    target = func_001a3888(id) ? 0 : tgt;
+    target = id_in_range_5_7_131(id) ? 0 : tgt;
     s_list.Append(this);
 }
 

@@ -51,7 +51,7 @@ u32 func_0010c7e8(u32);
 void func_00117aa8(u32, u32);
 void func_0016a358(void*);
 u8 func_002cff98(void*);
-void func_002e7328(void*);  // to_2e7458
+void to_2e7458(void*);  // to_2e7458
 
 extern u32 D_0033cb84;
 extern void* D_003473c8[];

@@ -102,7 +102,7 @@ typedef void (*RelFn)(VObj*, u32);
 struct Node { u8 pad[20]; u32 h20; u32 h24; u8 pad28[8]; u32 f36; Node* next; Node* child; u8 pad48[4]; u32 f52; };
 extern VObj* D_004f6288;
 extern u8 D_0034dbf8;
-void func_001da458(Node*, u32, s32, s32);  // stream_init_fields
+void stream_init_fields(Node*, u32, s32, s32);  // stream_init_fields
 void func_001da558(Node*, void*, s32, s32);
 void func_0016c7d8(Node*);
 void vm_refcount_release(u32);
@@ -450,8 +450,8 @@ s8* func_00276568(void);
 s32 func_00287bc0(void);
 u32 Tz__JmWorldSel__GetId2Info(s32);
 s32 func_002941d8(u32);
-u32 func_00296f90(void);  // get_global_36f598
-u32 func_00296f80(void);  // get_global_36f594
+u32 get_global_36f598(void);  // get_global_36f598
+u32 get_global_36f594(void);  // get_global_36f594
 u32 func_00293db8(s32, u32);
 void func_0023fa08(u32, u32);
 void Tz__JmReport__FileAlloc(void);  // 0x002969e0: definition moved into src/anon/unit_00295d28.cpp

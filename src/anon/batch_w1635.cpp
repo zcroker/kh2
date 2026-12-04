@@ -123,9 +123,9 @@ s32 YS__SHEET__adjust_game_level(W1635Sheet*, s32, s32);
 s32 YS__SHEET__adjust_lose_count(W1635Sheet*, s32);
 s32 YS__SHEET__adjust_element_ability(W1635Sheet*, s32, W1635Sheet*, W1635AttackData*);
 s32 YS__SHEET__adjust_combo_damage(W1635Sheet*, s32, W1635Sheet*, W1635AttackData*);
-s32 func_001a2478(W1635Sheet*);
+s32 count_div4_compare(W1635Sheet*);
 // pure: keeps the call heuristic from marking the fallback path as unlikely
-W1635Default* func_001c0cc8(void) __attribute__((pure));
+W1635Default* get_global_35c63c(void) __attribute__((pure));
 
 // Set the sheet up from its data record (null = keep the current one).
 void YS__SHEET__load(W1635Sheet* s, W1635SheetData* d);  // 0x001a11e0: definition moved into src/anon/unit_0019fb70.cpp

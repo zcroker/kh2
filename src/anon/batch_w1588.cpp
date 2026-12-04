@@ -30,7 +30,7 @@ void Tz__JmAnsem__Init(void);  // 0x0029edb8: definition moved into src/anon/uni
 
 void Tz__CmStat__Init(void);  // 0x00264388: definition moved into src/anon/unit_002640a8.cpp
 
-s32 func_00285d18(s32 x);  // 0x00285d18: definition moved into src/anon/unit_002853b8.cpp
+s32 byte_list_contains(s32 x);  // 0x00285d18: definition moved into src/anon/unit_002853b8.cpp
 
 u32 ResetVoiceState() asm("SOUND__popState10");
 u32 ResetVoiceState();  // 0x002ba9c0: definition moved into src/anon/unit_002b9ab8.cpp

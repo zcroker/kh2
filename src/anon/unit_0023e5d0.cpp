@@ -348,8 +348,8 @@ void Tz__MenuObj__SyncAlpha(Obj* o)
 // 0023eac0 (was src/anon/tiny_more2.cpp)
 namespace n0023eac0 {
 /*TARGET 0023eac0*/
-void func_0023eac0(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_0023eac0jjjj");
-void func_0023eac0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; ((Tz::MenuObjLayout*)a0)->field_b60[a1]=(u8)a2; }
+void store_byte_2912(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z15store_byte_2912jjjj");
+void store_byte_2912(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; ((Tz::MenuObjLayout*)a0)->field_b60[a1]=(u8)a2; }
 }  // namespace n0023eac0
 
 // 0023ead0 (was gap)
@@ -498,12 +498,12 @@ namespace n0023ed38 {
 extern u8  D_0035eb80 asm("D_0035eb80");
 extern u8  D_0035eb81 asm("D_0035eb81");
 void pad_pop_button_map(...) asm("pad_pop_button_map");
-void func_0023ed90(...) asm("func_0023ed90");
+void set_global_byte1(...) asm("set_global_byte1");
 /*TARGET 0023ed38*/
 void func_0023ed38() asm("_Z13func_0023ed38v");
 void func_0023ed38() {
     if (D_0035eb81 == 0) {
-        func_0023ed90();  // set_global_byte1
+        set_global_byte1();  // set_global_byte1
     }
     pad_pop_button_map();
     D_0035eb80 = 0;
@@ -522,8 +522,8 @@ void func_0023ed78(void) { D_0035eb80 = 0; D_0035eb81 = 1; }
 namespace n0023ed90 {
 extern u32 D_0035eb81 asm("D_0035eb81");
 /*TARGET 0023ed90*/
-void func_0023ed90(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023ed90jjjj");
-void func_0023ed90(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_global_byte1
+void set_global_byte1(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16set_global_byte1jjjj");
+void set_global_byte1(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_global_byte1
     (void)a1;
     (void)a2;
     (void)a3;

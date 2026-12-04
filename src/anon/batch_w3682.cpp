@@ -29,7 +29,7 @@ s32 func_00287cd0(void);
 void func_00287da0(void);
 s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 void func_00287f90(s32);
-void func_00288018(void);
+void global_zero_4dwords(void);
 s32 func_00288040(void);
 s32 func_00289310(s32);
 s32 func_00289380(s32);

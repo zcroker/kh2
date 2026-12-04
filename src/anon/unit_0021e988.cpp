@@ -323,7 +323,7 @@ void sceVu0CopyVector(f32*, f32*) asm("sceVu0CopyVector");
 void sceVu0Normalize(f32*, f32*) asm("sceVu0Normalize");
 f32 sceVu0InnerProduct(f32*, f32*) asm("sceVu0InnerProduct");
 void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]) asm("sceVu0MulMatrix");
-f32 func_002229a0(f32*) asm("func_002229a0");
+f32 vec3_length(f32*) asm("vec3_length");
 f32 func_002229d8(f32*) asm("func_002229d8");
 /*TARGET 0021f0d8*/
 void KeLnsLp_Update(ArgF0d8* a) asm("KeLnsLp_Update");
@@ -405,7 +405,7 @@ void KeLnsLp_Update(ArgF0d8* a)
     o->v[0] = vc[0] * o->v[2];
     o->v[1] = vc[1] * o->v[2];
     sceVu0SubVector(vb, vb, va);
-    d = func_002229a0(vb);
+    d = vec3_length(vb);
     o->len = func_002229d8(vb);
     sceVu0Normalize(va, vb);
     if (o->mode) {
@@ -878,8 +878,8 @@ void KeLnsFls_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 // 00220088 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00220088 {
 /*TARGET 00220088*/
-void func_00220088(u8* a0, u32 a1) asm("_Z13func_00220088Phj");
-void func_00220088(u8* a0, u32 a1) {  // list_set_flag_clear
+void list_set_flag_clear(u8* a0, u32 a1) asm("_Z19list_set_flag_clearPhj");
+void list_set_flag_clear(u8* a0, u32 a1) {  // list_set_flag_clear
     FlagNode* n = ((FlagNodeOwner*)a0)->head;
     a1 |= 8;
     while (n != 0) {

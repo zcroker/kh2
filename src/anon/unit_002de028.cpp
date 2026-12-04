@@ -1,4 +1,4 @@
-// 002de028 S67 2026-11-27: MATCH (0 words). From S62 draft; fix = arg var x reused for func_002de968 result, branch-3 split subtraction.
+// 002de028 S67 2026-11-27: MATCH (0 words). From S62 draft; fix = arg var x reused for clamp_angle result, branch-3 split subtraction.
 namespace n002de028 {
 
 typedef unsigned char bool__;
@@ -136,7 +136,7 @@ f32 sinf(f32) asm("sinf");
 Cfg *config(void *) asm("_ZN2Ti6MGJump6configEv");
 void YS__OBJ___OVR_exec(P *) asm("YS__OBJ___OVR_exec");
 void YS__OBJ__start_pax(P *, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
-f32 func_002de968(f32) asm("func_002de968");
+f32 clamp_angle(f32) asm("clamp_angle");
 void func_002de028(P *o) asm("func_002de028");
 void func_002de028(P *o)
 {
@@ -171,7 +171,7 @@ void func_002de028(P *o)
       f = t - t1;
       vset(&o->v2960, &o->v2912);
       x = f / o->f2928 * 2.0f * 3.1415927f * o->f2900;
-      x = func_002de968(x);
+      x = clamp_angle(x);
       f = sinf(x) * o->spd * 0.5f;
       t = o->v2960.x;
       o->v2960.x = o->b2932 ? t + f : t - f;

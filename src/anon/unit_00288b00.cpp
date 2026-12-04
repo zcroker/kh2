@@ -186,7 +186,7 @@ void func_0028af18(void*, s32) asm("func_0028af18");
 void func_0028b1b0(void*, s32) asm("func_0028b1b0");
 void Tz__Select__SetPageMode(void*, s32) asm("Tz__Select__SetPageMode");
 // obj_set_flag39_bits3000
-void func_0028b248(void*, s32) asm("func_0028b248");
+void set_field28_half(void*, s32) asm("set_field28_half");
 // set_field28_half
 union S16U { s16 s; u8 c; };
 union U32U { u32 w; u8 c; };
@@ -209,7 +209,7 @@ void func_00288e88(Obj288* o) {
     func_0028af18(o, 115);
     func_0028b1b0(o, 0);
     Tz__Select__SetPageMode(o, 0);  // obj_set_flag39_bits3000
-    func_0028b248(o, 1);  // set_field28_half
+    set_field28_half(o, 1);  // set_field28_half
 }
 }  // namespace n00288e88
 
@@ -230,8 +230,8 @@ void func_00288f48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 namespace n00288f60 {
 struct W1528_S5 { u8 pad[0x2c]; u16* a; u16* b; };
 /*TARGET 00288f60*/
-void func_00288f60(W1528_S5* p, s32 n, u16* s, u16* t) asm("func_00288f60");
-void func_00288f60(W1528_S5* p, s32 n, u16* s, u16* t) {  // anim_copy4
+void anim_copy4(W1528_S5* p, s32 n, u16* s, u16* t) asm("anim_copy4");
+void anim_copy4(W1528_S5* p, s32 n, u16* s, u16* t) {  // anim_copy4
     s32 i;
     for (i = 0; i < 4; i++) p->a[n * 4 + i] = s[i];
     for (i = 0; i < 4; i++) p->b[n * 4 + i] = t ? t[i] : s[i];
@@ -244,8 +244,8 @@ namespace n00288fd8 {
 // Fills the 4 entries of row i of both tables (second one with w, or v if w is 0).
 struct S288 { u8 pad[44]; u16* a; u16* b; };
 /*TARGET 00288fd8*/
-void func_00288fd8(S288* p, int i, int v, int w) asm("func_00288fd8");
-void func_00288fd8(S288* p, int i, int v, int w) {  // anim_store4
+void anim_store4(S288* p, int i, int v, int w) asm("anim_store4");
+void anim_store4(S288* p, int i, int v, int w) {  // anim_store4
     for (int j = 0; j < 4; j++) p->a[i * 4 + j] = v;
     for (int j = 0; j < 4; j++) p->b[i * 4 + j] = w ? w : v;
 }
@@ -328,7 +328,7 @@ namespace n002891f0 {
 // --------------------
 struct W2891f0 { u8 pad[392]; s32 f392; };
 struct O2891f0 { s16 cur; u8 p2[2]; s16 n; u8 p6[12]; s16 off; u8 p20[2]; s16 max; u8 p24[13]; u8 b37; u8 p38[2]; W2891f0** w; u8 p44[4]; s16 (*tab)[4]; };
-s32 func_0028b1c0(O2891f0*) asm("func_0028b1c0");
+s32 test_bit_field32(O2891f0*) asm("test_bit_field32");
 void func_00289b30(O2891f0*, O2891f0*, s16*) asm("func_00289b30");
 void func_00138c10_2891f0(W2891f0*, s32) asm("func_00138c10");
 void func_002891f0_def(O2891f0* o, s32 v, u8 flag, s32 a, s32 b) asm("Tz__Select__SetCurrent");
@@ -345,7 +345,7 @@ void func_002891f0_def(O2891f0* o, s32 v, u8 flag, s32 a, s32 b)
             o->off = v - o->n + 1;
         }
     }
-    if (o->b37 == 0 && func_0028b1c0(o)) func_00289b30(o, o, &o->off);
+    if (o->b37 == 0 && test_bit_field32(o)) func_00289b30(o, o, &o->off);
     if (!flag) return;
     W2891f0* w = o->w[o->cur];
     if (!w) return;
@@ -415,12 +415,12 @@ struct W1717Obj {
 };
 s16 func_0028b040(W1717Obj*) asm("func_0028b040");
 void* func_00167f18(s32) asm("func_00167f18");
-void func_00323af8(W1717Pad*, void*) asm("func_00323af8");
+void obj_copy_48_bytes(W1717Pad*, void*) asm("obj_copy_48_bytes");
 s32 func_00288040(void) asm("func_00288040");
-W1717Pad* func_00288008(void) asm("func_00288008");
+W1717Pad* get_global_36f7d4(void) asm("get_global_36f7d4");
 s32 func_002899e0(W1717Obj*, W1717Pad*) asm("func_002899e0");
 s32 func_00289ef8(W1717Obj*, W1717Pad*) asm("func_00289ef8");
-s32 func_0028af78(W1717Obj*, s32) asm("func_0028af78");
+s32 obj_test_flag_mask(W1717Obj*, s32) asm("obj_test_flag_mask");
 /*TARGET 00289380*/
 s16 func_00289380(W1717Obj* o) asm("func_00289380");
 s16 func_00289380(W1717Obj* o) {
@@ -428,12 +428,12 @@ s16 func_00289380(W1717Obj* o) {
     s32 r;
     o->m2 = func_0028b040(o);
     o->m14 = o->m12;
-    func_00323af8(&pad, func_00167f18(0));
+    obj_copy_48_bytes(&pad, func_00167f18(0));
     if (func_00288040()) {
-        pad.a |= func_00288008()->a;
-        pad.b |= func_00288008()->b;
-        pad.c |= func_00288008()->c;
-        pad.d |= func_00288008()->d;
+        pad.a |= get_global_36f7d4()->a;
+        pad.b |= get_global_36f7d4()->b;
+        pad.c |= get_global_36f7d4()->c;
+        pad.d |= get_global_36f7d4()->d;
     }
     r = 0;
     if (o->m16 != 0 && o->m4 != 0) {
@@ -441,22 +441,22 @@ s16 func_00289380(W1717Obj* o) {
         else r = func_002899e0(o, &pad);
     }
     if (r) return -1;
-    if (o->f25 == 0 && (pad.b & 0x40) && func_0028af78(o, 4)) return -12;
-    if (o->f25 == 0 && (pad.b & 0x80) && func_0028af78(o, 8)) return -13;
-    if (o->f25 == 0 && (pad.d & 0x40) && func_0028af78(o, 0x40000)) return -12;
-    if (o->f25 == 0 && (pad.d & 0x80) && func_0028af78(o, 0x80000)) return -13;
-    if (o->f25 == 0 && (pad.a & 0x40) && func_0028af78(o, 0x10000)) return -12;
-    if (o->f25 == 0 && (pad.a & 0x80) && func_0028af78(o, 0x20000)) return -13;
-    if ((pad.b & 4) && func_0028af78(o, 0x10)) return func_0028b040(o);
-    if ((pad.b & 8) && func_0028af78(o, 0x20)) return -2;
-    if ((pad.b & 0x100) && func_0028af78(o, 0x40)) return -4;
-    if ((pad.b & 0x800) && func_0028af78(o, 0x100)) return -5;
-    if ((pad.b & 0x1000) && func_0028af78(o, 0x200)) return -6;
-    if ((pad.b & 0x2000) && func_0028af78(o, 0x400)) return -7;
-    if ((pad.b & 0x4000) && func_0028af78(o, 0x1000) && o->f27 == 0) return -8;
-    if ((pad.b & 0x8000) && func_0028af78(o, 0x2000) && o->f27 == 0) return -9;
-    if ((pad.b & 0x10000) && func_0028af78(o, 0x4000)) return -10;
-    if ((pad.b & 0x20000) && func_0028af78(o, 0x8000)) return -11;
+    if (o->f25 == 0 && (pad.b & 0x40) && obj_test_flag_mask(o, 4)) return -12;
+    if (o->f25 == 0 && (pad.b & 0x80) && obj_test_flag_mask(o, 8)) return -13;
+    if (o->f25 == 0 && (pad.d & 0x40) && obj_test_flag_mask(o, 0x40000)) return -12;
+    if (o->f25 == 0 && (pad.d & 0x80) && obj_test_flag_mask(o, 0x80000)) return -13;
+    if (o->f25 == 0 && (pad.a & 0x40) && obj_test_flag_mask(o, 0x10000)) return -12;
+    if (o->f25 == 0 && (pad.a & 0x80) && obj_test_flag_mask(o, 0x20000)) return -13;
+    if ((pad.b & 4) && obj_test_flag_mask(o, 0x10)) return func_0028b040(o);
+    if ((pad.b & 8) && obj_test_flag_mask(o, 0x20)) return -2;
+    if ((pad.b & 0x100) && obj_test_flag_mask(o, 0x40)) return -4;
+    if ((pad.b & 0x800) && obj_test_flag_mask(o, 0x100)) return -5;
+    if ((pad.b & 0x1000) && obj_test_flag_mask(o, 0x200)) return -6;
+    if ((pad.b & 0x2000) && obj_test_flag_mask(o, 0x400)) return -7;
+    if ((pad.b & 0x4000) && obj_test_flag_mask(o, 0x1000) && o->f27 == 0) return -8;
+    if ((pad.b & 0x8000) && obj_test_flag_mask(o, 0x2000) && o->f27 == 0) return -9;
+    if ((pad.b & 0x10000) && obj_test_flag_mask(o, 0x4000)) return -10;
+    if ((pad.b & 0x20000) && obj_test_flag_mask(o, 0x8000)) return -11;
     return -1;
 }
 }  // namespace n00289380
@@ -465,7 +465,7 @@ s16 func_00289380(W1717Obj* o) {
 namespace n002899e0 {
 struct S2899 { u16 x; s16 pad2; s16 pad4; s16 m6; s16 m8; s16 pad[4]; u16 y; s16 p20; s16 h22; };
 struct M2899 { u64 a; u64 b; u64 c; u64 d; };
-s32 func_0028af78(S2899*, s32) asm("func_0028af78");
+s32 obj_test_flag_mask(S2899*, s32) asm("obj_test_flag_mask");
 s32 func_00289d28(S2899*, u16*, u16*) asm("func_00289d28");
 s32 func_00289b30(S2899*, u16*, u16*) asm("func_00289b30");
 s32 func_0028a5a8(S2899*, M2899*) asm("func_0028a5a8");
@@ -481,13 +481,13 @@ s32 func_002899e0(S2899* a0, M2899* a1)
     l[0] = x;
     l[1] = y;
     if (a1->d & a0->m6) {
-        if (func_0028af78(a0, 1)) {
+        if (obj_test_flag_mask(a0, 1)) {
             if (v != 0 || (a1->b & a0->m6)) v = func_00289d28(a0, &l[0], &l[1]);
             goto done;
         }
     }
     if (a1->d & a0->m8) {
-        if (func_0028af78(a0, 2)) {
+        if (obj_test_flag_mask(a0, 2)) {
             if (v < a0->h22 - 1 || (a1->b & a0->m8)) v = func_00289b30(a0, &l[0], &l[1]);
             goto done;
         }
@@ -518,7 +518,7 @@ struct ListCur {
     u8 pad24[12];
     u8 wrap;
 };
-s32 func_0028b1c0(ListCur*, s32) asm("func_0028b1c0");
+s32 test_bit_field32(ListCur*, s32) asm("test_bit_field32");
 /*TARGET 00289b30*/
 s32 func_00289b30(ListCur* o, s16* cur, s16* top) asm("func_00289b30");
 s32 func_00289b30(ListCur* o, s16* cur, s16* top) {
@@ -541,7 +541,7 @@ s32 func_00289b30(ListCur* o, s16* cur, s16* top) {
             } else if (*top < o->count - o->rows) (*top)++;
         }
         idx = *top + *cur;
-        if (!func_0028b1c0(o, idx)) break;
+        if (!test_bit_field32(o, idx)) break;
         seen |= 1 << idx;
     }
     if (seen == all) {
@@ -566,7 +566,7 @@ struct ListCur {
     u8 pad24[12];
     u8 wrap;
 };
-s32 func_0028b1c0(ListCur*, s32) asm("func_0028b1c0");
+s32 test_bit_field32(ListCur*, s32) asm("test_bit_field32");
 /*TARGET 00289d28*/
 // test_bit_field32
 // Moves the cursor up one entry (scrolling / wrapping), skipping entries the check accepts.
@@ -594,7 +594,7 @@ s32 func_00289d28(ListCur* o, s16* cur, s16* top) {
             }
         }
         idx = *top + *cur;
-        if (!func_0028b1c0(o, idx)) break;
+        if (!test_bit_field32(o, idx)) break;
         seen |= 1 << idx;
     }
     if (seen == all) {
@@ -631,7 +631,7 @@ struct W1718Pad {
     u64 pad10;
     u64 rep;        // 0x18
 };
-s32 func_0028af78(W1718Select*, s32) asm("func_0028af78");
+s32 obj_test_flag_mask(W1718Select*, s32) asm("obj_test_flag_mask");
 void func_0028b120(W1718Select*, s32*, s32*, s32) asm("func_0028b120");
 u8 W1718_IsCenter(void*) asm("_Z13func_0028b210Pv");
 s32 func_0028a5a8(W1718Select*, W1718Pad*) asm("func_0028a5a8");
@@ -662,24 +662,24 @@ s32 func_00289ef8(W1718Select* sel, W1718Pad* pad)
     nrows = sel->count / sel->cols;
     if ((w = sel->count % sel->cols) != 0) nrows++;
 
-    if ((rep & sel->keyUp) && func_0028af78(sel, 1)) {
+    if ((rep & sel->keyUp) && obj_test_flag_mask(sel, 1)) {
         if (row == 0 && !(pad->trig & sel->keyUp)) return 0;
         if (nrows == 1 && (pad->trig & sel->keyUp)) return 0;
-    } else if ((pad->rep & sel->keyDown) && func_0028af78(sel, 2)) {
+    } else if ((pad->rep & sel->keyDown) && obj_test_flag_mask(sel, 2)) {
         if (row >= nrows - 1 && !(pad->trig & sel->keyDown)) return 0;
         if (nrows == 1 && (pad->trig & sel->keyDown)) return 0;
     }
     if (W1718_IsCenter(sel)) {
-        if ((pad->rep & sel->keyLeft) && func_0028af78(sel, 4)) {
+        if ((pad->rep & sel->keyLeft) && obj_test_flag_mask(sel, 4)) {
             if (col == 0 && !(pad->trig & sel->keyLeft)) return 0;
             if (span == 1 && (pad->trig & sel->keyLeft)) return 0;
-        } else if ((pad->rep & sel->keyRight) && func_0028af78(sel, 8)) {
+        } else if ((pad->rep & sel->keyRight) && obj_test_flag_mask(sel, 8)) {
             if (col >= span - 1 && !(pad->trig & sel->keyRight)) return 0;
             if (span == 1 && (pad->trig & sel->keyRight)) return 0;
         }
     }
 
-    if ((pad->rep & sel->keyUp) && func_0028af78(sel, 1)) {
+    if ((pad->rep & sel->keyUp) && obj_test_flag_mask(sel, 1)) {
         ret = 1;
         span = 0;
         if ((row >= nrows - 1 || row == 0) && W1718_IsCenter(sel)) {
@@ -708,7 +708,7 @@ s32 func_00289ef8(W1718Select* sel, W1718Pad* pad)
             goto end;
         }
     }
-    if ((pad->rep & sel->keyDown) && func_0028af78(sel, 2)) {
+    if ((pad->rep & sel->keyDown) && obj_test_flag_mask(sel, 2)) {
         s32 vrows;
         ret = 1;
         span = 0;
@@ -737,13 +737,13 @@ s32 func_00289ef8(W1718Select* sel, W1718Pad* pad)
         }
         goto end;
     }
-    if ((pad->rep & sel->keyLeft) && func_0028af78(sel, 4)) {
+    if ((pad->rep & sel->keyLeft) && obj_test_flag_mask(sel, 4)) {
         ret = 1;
         if (col > 0) sel->cur = sel->cur - 1;
         else sel->cur = sel->cur + span - 1;
         goto end;
     }
-    if ((pad->rep & sel->keyRight) && func_0028af78(sel, 8)) {
+    if ((pad->rep & sel->keyRight) && obj_test_flag_mask(sel, 8)) {
         ret = 1;
         if (col < span - 1) sel->cur = sel->cur + 1;
         else sel->cur = sel->cur - span + 1;
@@ -763,7 +763,7 @@ struct W1610Pd { u8 p0[8]; u64 rep; u8 p16[8]; u64 trg; };
 // 0x002c29d8: definition moved into src/anon/unit_002c2228.cpp
 // 0028a5a8: list cursor scroll up/down with wrap and grid paging.
 s32 func_0028b040(W1610Lc*) asm("func_0028b040");
-s32 func_0028af78(W1610Lc*, s32) asm("func_0028af78");
+s32 obj_test_flag_mask(W1610Lc*, s32) asm("obj_test_flag_mask");
 /*TARGET 0028a5a8*/
 s32 func_0028a5a8(W1610Lc* l, W1610Pd* p) asm("func_0028a5a8");
 s32 func_0028a5a8(W1610Lc* l, W1610Pd* p) {
@@ -774,7 +774,7 @@ s32 func_0028a5a8(W1610Lc* l, W1610Pd* p) {
     s32 cur = l->cur;
     s32 top = l->top;
     s32 sel = func_0028b040(l);
-    if ((p->trg & 0x8000) && func_0028af78(l, 0x2000)) {
+    if ((p->trg & 0x8000) && obj_test_flag_mask(l, 0x2000)) {
         if (sel == 0 && !(p->rep & 0x8000)) return 0;
         if (top - l->step >= 0) {
             top -= l->step;
@@ -799,7 +799,7 @@ s32 func_0028a5a8(W1610Lc* l, W1610Pd* p) {
             }
             cur = l->n - top - 1;
         }
-    } else if ((p->trg & 0x4000) && func_0028af78(l, 0x1000)) {
+    } else if ((p->trg & 0x4000) && obj_test_flag_mask(l, 0x1000)) {
         if (sel >= l->n - 1 && !(p->rep & 0x4000)) return 0;
         if (sel >= l->n - 1) {
             if (l->wrap) {
@@ -877,7 +877,7 @@ struct Spr { u8 p0[392]; s32 f392; };
 struct Def { s16 anim; s16 f2; s16 f4; };
 union N16 { s16 v; s32 i; };
 struct Obj { u8 p0[4]; N16 n; u8 p8[6]; s16 f14; u8 p16[24]; Spr** sprs; };
-Def* func_0028ac98(Obj*, s32) asm("func_0028ac98");
+Def* lookup_by_index_align(Obj*, s32) asm("lookup_by_index_align");
 // lookup_by_index_align
 void func_00138c10(Spr*, s32) asm("func_00138c10");
 /*TARGET 0028a980*/
@@ -886,7 +886,7 @@ void func_0028a980(Obj* o)
 {
     for (s32 i = 0; i < o->n.v; i++) {
         if (!o->sprs[i]) continue;
-        Def* d = func_0028ac98(o, i);  // lookup_by_index_align
+        Def* d = lookup_by_index_align(o, i);  // lookup_by_index_align
         if (d) {
             func_00138c10(o->sprs[i], d->anim);
             o->sprs[i]->f392 = d->f4;
@@ -909,7 +909,7 @@ struct Sel {
     u8** arr;
 };
 s32 func_0028acc8(Sel*) asm("func_0028acc8");
-u8* func_0028ac98(Sel*, s32) asm("func_0028ac98");
+u8* lookup_by_index_align(Sel*, s32) asm("lookup_by_index_align");
 // lookup_by_index_align
 void func_00138c10(void*, s32) asm("func_00138c10");
 void sel_start(Sel* s) asm("_ZN2Tz6Select5StartEz");
@@ -919,7 +919,7 @@ void sel_start(Sel* s) {
     if (func_0028acc8(s)) {
         for (s32 i = 0; i < s->n.v; i++) {
             if (s->arr[i] == 0) continue;
-            u8* r = func_0028ac98(s, i);  // lookup_by_index_align
+            u8* r = lookup_by_index_align(s, i);  // lookup_by_index_align
             if (!r) continue;
             s16 v = ((SelectSeqEntry*)r)->field_2;
             if (((SelectItemSprite*)s->arr[i])->field_184 == v) continue;
@@ -936,7 +936,7 @@ namespace n0028ab20 {
 void func_00138c10(u8*, u32) asm("func_00138c10");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 // --- 0028ab20: release every entry's id (-1) and clear the current selection
-u8* func_0028ac98(u8*, s32) asm("func_0028ac98");
+u8* lookup_by_index_align(u8*, s32) asm("lookup_by_index_align");
 // lookup_by_index_align
 union Cnt81 { u16 v; u8 c; };
 void SelectLeave81(u8* o) asm("_ZN2Tz6Select5LeaveEz");
@@ -947,7 +947,7 @@ void SelectLeave81(u8* o) {
     s32 i;
     for (i = 0; i < (s16)((Cnt81*)&((SelectData*)o)->itemMax)->v; i++) {
         if (((SelectData*)o)->items[i] == 0) continue;
-        u8* v = func_0028ac98(o, i);  // lookup_by_index_align
+        u8* v = lookup_by_index_align(o, i);  // lookup_by_index_align
         if (!v) continue;
         func_00138c10(((SelectData*)o)->items[i], ((SelectSeqEntry*)v)->field_4);
         ((SelectItemSprite*)((SelectData*)o)->items[i])->field_188 = -1;
@@ -991,8 +991,8 @@ struct Table8 {
     Entry8* self;   // 0x30
 };
 /*TARGET 0028ac98*/
-Entry8* func_0028ac98(Table8* t, s32 id) asm("func_0028ac98");
-Entry8* func_0028ac98(Table8* t, s32 id) {  // lookup_by_index_align
+Entry8* lookup_by_index_align(Table8* t, s32 id) asm("lookup_by_index_align");
+Entry8* lookup_by_index_align(Table8* t, s32 id) {  // lookup_by_index_align
     if (id == t->id) return &t->self[id];
     return &t->other[id];
 }
@@ -1049,14 +1049,14 @@ namespace n0028ae28 {
 // --- 0028ae28
 struct S28a { u8 pad[40]; u8** items; };
 void func_00139d78(u8*) asm("func_00139d78");
-s16* func_0028ac98(S28a*, int) asm("func_0028ac98");
+s16* lookup_by_index_align(S28a*, int) asm("lookup_by_index_align");
 // lookup_by_index_align
 int IsSeqDone_impl(S28a* p, int i) asm("_ZN2Tz6Select9IsSeqDoneEz");
 /*TARGET 0028ae28*/
 int IsSeqDone_impl(S28a* p, int i) asm("_ZN2Tz6Select9IsSeqDoneEz");
 int IsSeqDone_impl(S28a* p, int i) {
     func_00139d78(p->items[i]);
-    s16* r = func_0028ac98(p, i);  // lookup_by_index_align
+    s16* r = lookup_by_index_align(p, i);  // lookup_by_index_align
     return ((SelectItemSprite*)p->items[i])->field_184 == ((SelectSeqEntry*)r)->field_4;
 }
 }  // namespace n0028ae28
@@ -1064,7 +1064,7 @@ int IsSeqDone_impl(S28a* p, int i) {
 // 0028ae98 (was src/anon/batch_w62.cpp)
 namespace n0028ae98 {
 void func_00139d78(u8*) asm("func_00139d78");
-s16* func_0028ac98(u8*, u32) asm("func_0028ac98");
+s16* lookup_by_index_align(u8*, u32) asm("lookup_by_index_align");
 /*TARGET 0028ae98*/
 // lookup_by_index_align
 s32 func_0028ae98(u8* p, u32 i) asm("func_0028ae98");
@@ -1072,7 +1072,7 @@ s32 func_0028ae98(u8* p, u32 i) asm("func_0028ae98");
 s32 func_0028ae98(u8* p, u32 i) {
     u8* o = ((SelectData*)p)->items[i];
     if (o) func_00139d78(o);
-    s16* r = func_0028ac98(p, i);  // lookup_by_index_align
+    s16* r = lookup_by_index_align(p, i);  // lookup_by_index_align
     return ((SelectItemSprite*)((SelectData*)p)->items[i])->field_184 == ((SelectSeqEntry*)r)->field_6;
 }
 }  // namespace n0028ae98
@@ -1125,8 +1125,8 @@ u32 func_0028af60(G1* o, u32 m) {
 // 0028af78 (was src/anon/tiny_more2.cpp)
 namespace n0028af78 {
 /*TARGET 0028af78*/
-u32 func_0028af78(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_0028af78jjjj");
-u32 func_0028af78(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 v=((SelectData*)a0)->enableButton; v &= a1; return (v != 0); }
+u32 obj_test_flag_mask(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z18obj_test_flag_maskjjjj");
+u32 obj_test_flag_mask(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 v=((SelectData*)a0)->enableButton; v &= a1; return (v != 0); }
 }  // namespace n0028af78
 
 // 0028af88 (was src/tozawa/select.cpp)
@@ -1163,7 +1163,7 @@ s32 func_0028afb0(G1* o, s32 v) {
 
 // 0028afd0 (was src/anon/batch_w37.cpp)
 namespace n0028afd0 {
-s32 func_0028b1c0(void*, s32) asm("func_0028b1c0");
+s32 test_bit_field32(void*, s32) asm("test_bit_field32");
 // test_bit_field32
 void func_00289b30(void*, void*, void*) asm("func_00289b30");
 /*TARGET 0028afd0*/
@@ -1172,7 +1172,7 @@ void Tz__Select__SetSelectTop(s16* p, s32 a) {  // obj_set_signed18
     p[9] = a;
     s32 v = (s16)a + p[0];
     if (((u8*)p)[37] == 0) {
-        if (func_0028b1c0(p, v)) func_00289b30(p, p, p + 9);  // test_bit_field32
+        if (test_bit_field32(p, v)) func_00289b30(p, p, p + 9);  // test_bit_field32
     }
 }
 }  // namespace n0028afd0
@@ -1200,8 +1200,8 @@ void func_00288f48(u8*, u32, u32, u32, u32) asm("func_00288f48");
 void func_0028af18(u8*, u32) asm("func_0028af18");
 void func_0028b1b0(u8*, u32) asm("func_0028b1b0");
 /*TARGET 0028b078*/
-void func_0028b078(u8* a0, s32 a1, s32 a2) asm("func_0028b078");
-void func_0028b078(u8* a0, s32 a1, s32 a2) {  // obj_setup_from_args
+void obj_setup_from_args(u8* a0, s32 a1, s32 a2) asm("obj_setup_from_args");
+void obj_setup_from_args(u8* a0, s32 a1, s32 a2) {  // obj_setup_from_args
     ((SelectData*)a0)->mode2D = 0;
     ((SelectData*)a0)->field_25 = 1;
     ((SelectData*)a0)->field_18 = a1;
@@ -1286,9 +1286,9 @@ s32 Tz__Select__GetSelectDisable(void* self) { return (s32)((SelectData*)self)->
 namespace n0028b1c0 {
 /*TARGET 0028b1c0*/
 // Tests bit `bit` of the mask at +0x20.
-u32 func_0028b1c0(u8* p, s32 bit) asm("func_0028b1c0");
+u32 test_bit_field32(u8* p, s32 bit) asm("test_bit_field32");
 // Tests bit `bit` of the mask at +0x20.
-u32 func_0028b1c0(u8* p, s32 bit) {  // test_bit_field32
+u32 test_bit_field32(u8* p, s32 bit) {  // test_bit_field32
     u32 m = ((SelectData*)p)->selectDisable;
     if (m == 0) return 0;
     return (m & (1 << bit)) != 0;
@@ -1346,8 +1346,8 @@ void Tz__Select__SetPageMode(u8* p, u8 on) {  // obj_set_flag39_bits3000
 // 0028b248 (was src/anon/tiny.cpp)
 namespace n0028b248 {
 /*TARGET 0028b248*/
-void func_0028b248(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0028b248jjjj");
-void func_0028b248(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_field28_half
+void set_field28_half(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16set_field28_halfjjjj");
+void set_field28_half(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_field28_half
     ((SelectData*)a0)->field_1c = (u16)a1;
 }
 }  // namespace n0028b248
@@ -1366,15 +1366,15 @@ namespace n0028b258 {
 struct Q1592 { u8 v[16] __attribute__((aligned(16))); Q1592() {} ~Q1592() {} };
 struct B1592 { u64 a, b, c, d; Q1592 q[2]; f32 f; B1592() {} };
 void* func_00167f18(s32) asm("func_00167f18");
-void func_00323af8(B1592*, void*) asm("func_00323af8");
+void obj_copy_48_bytes(B1592*, void*) asm("obj_copy_48_bytes");
 s32 func_00288040(void) asm("func_00288040");
-u64* func_00288008(void) asm("func_00288008");
+u64* get_global_36f7d4(void) asm("get_global_36f7d4");
 /*TARGET 0028b258*/
 s32 Tz__Select__PressAnyKey(u32 m) asm("Tz__Select__PressAnyKey");
 s32 Tz__Select__PressAnyKey(u32 m) {
     B1592 b;
-    func_00323af8(&b, func_00167f18(0));
-    if (func_00288040()) b.a |= *func_00288008();
+    obj_copy_48_bytes(&b, func_00167f18(0));
+    if (func_00288040()) b.a |= *get_global_36f7d4();
     return (b.a & m) != 0;
 }
 }  // namespace n0028b258

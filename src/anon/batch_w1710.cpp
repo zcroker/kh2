@@ -65,7 +65,7 @@ void func_0028fb28(s32, s32);
 void Tz__ItemPicDraw__ChkLoadEntry(void);
 void func_00281e20(void);
 s32 func_00288040(void);
-void func_00288018(void);
+void global_zero_4dwords(void);
 
 void Tz__CmEquip__SetupEquip(void);  // 0x00267e00: definition moved into src/anon/unit_00267e00.cpp
 }

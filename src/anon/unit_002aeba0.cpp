@@ -130,7 +130,7 @@ void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 void Tz__Select__SetSelectTop(s32, s32) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
-void func_0028b248(s32, s32) asm("func_0028b248");
+void set_field28_half(s32, s32) asm("set_field28_half");
 void Tz__JmPuzzle__UpdateTopList(void) asm("Tz__JmPuzzle__UpdateTopList");
 void Tz__JmPuzzle__UpdateHelpMess(void) asm("Tz__JmPuzzle__UpdateHelpMess");
 void func_002766b0(s32) asm("func_002766b0");
@@ -185,7 +185,7 @@ void Tz__JmPuzzle__SetupTop(void) {
     Tz__Select__SetSelectMax(D_0035f200, 3);
     Tz__Select__SetSelectTop(D_0035f200, 0);
     Tz__Select__SetPageMode(D_0035f200, 1);
-    func_0028b248(D_0035f200, 10);
+    set_field28_half(D_0035f200, 10);
     Tz__JmPuzzle__UpdateTopList();
     Tz__JmPuzzle__UpdateHelpMess();
     func_002766b0(1);
@@ -226,7 +226,7 @@ void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void Tz__Jiminy__SetParentSeqNum(s32, s32) asm("Tz__Jiminy__SetParentSeqNum");
 s32 func_00276358(void) asm("func_00276358");
 s32 func_00276368(void) asm("func_00276368");
-s32 func_00276398(void) asm("func_00276398");
+s32 state_is_150(void) asm("state_is_150");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
 void func_002766b0(s32) asm("func_002766b0");
 s32 func_00276888(void) asm("func_00276888");
@@ -239,7 +239,7 @@ void func_00287cc0(s32) asm("func_00287cc0");
 void func_00287da0(void) asm("func_00287da0");
 s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 void func_00287f90(s32) asm("func_00287f90");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 s32 func_00288040(void) asm("func_00288040");
 s32 func_00289380(s32) asm("func_00289380");
 s32 func_0028acc8(s32) asm("func_0028acc8");
@@ -297,11 +297,11 @@ void Tz__JmPuzzle__CtrlTop(void)
         }
         return;
     }
-    if ((sel != -1 || func_00289310(D_0035f200)) && !func_00276398()) {
+    if ((sel != -1 || func_00289310(D_0035f200)) && !state_is_150()) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
         Tz__Jiminy__SetLoopMainFrame();
     }
-    if (st == 0 && func_00276398()) func_00287c90(1);
+    if (st == 0 && state_is_150()) func_00287c90(1);
     if (func_00242848(Tz__MenuBase__PadSE(sel, func_00289310(D_0035f200), 1, (s32)Tz__JmPuzzle__SelCheck, 1)) == 0) {
         switch (sel) {
         case -1: break;
@@ -337,7 +337,7 @@ void Tz__JmPuzzle__CtrlTop(void)
         }
         }
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n002af0a0
 

@@ -701,7 +701,7 @@ void* YS__OBJ__search_collision(void*, void*, s32) asm("YS__OBJ__search_collisio
 void YS__COLLISION__set(Info32*, void*, void*) asm("YS__COLLISION__set");
 void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 s32 func_0016bff0(void*) asm("func_0016bff0");
-s32 func_0018a550(Info32*, Info32*) asm("func_0018a550");
+s32 state_dispatch_0_1_3(Info32*, Info32*) asm("state_dispatch_0_1_3");
 void* func_0018bc60(void* a, void* b) asm("func_0018bc60");
 void* func_0018bc60(void* a, void* b) {
     void* v = YS__OBJ__search_collision(a, b, -1);
@@ -715,7 +715,7 @@ void* func_0018bc60(void* a, void* b) {
         void* w = YS__OBJ__search_collision(it, b, -1);
         if (!w) continue;
         YS__COLLISION__set(&i1, it, w);
-        if (func_0018a550(&i0, &i1)) return it;
+        if (state_dispatch_0_1_3(&i0, &i1)) return it;
     }
     return 0;
 }
@@ -726,7 +726,7 @@ namespace n0018bd50 {
 struct S18b { u8 pad[12]; u32 f12; u8 pad2[16]; S18b() { f12 = 0; } };
 u32 YS__OBJ__search_collision(u32, u32, s32) asm("YS__OBJ__search_collision");
 void YS__COLLISION__set(S18b*, u32, u32) asm("YS__COLLISION__set");
-s32 func_0018a550(S18b*, S18b*) asm("func_0018a550");
+s32 state_dispatch_0_1_3(S18b*, S18b*) asm("state_dispatch_0_1_3");
 extern u32 D_0034e948 asm("D_0034e948");
 s32 func_0018bd50(u32 a, u32 b) asm("func_0018bd50");
 s32 func_0018bd50(u32 a, u32 b) {
@@ -740,7 +740,7 @@ s32 func_0018bd50(u32 a, u32 b) {
         u32 w = YS__OBJ__search_collision(s, 1, -1);
         if (!w) return 0;
         YS__COLLISION__set(&t2, s, w);
-        if (func_0018a550(&t1, &t2)) return 1;
+        if (state_dispatch_0_1_3(&t1, &t2)) return 1;
     }
     return 0;
 }
@@ -767,7 +767,7 @@ void* YS__OBJ__search_collision(W1949Obj*, s32, s32) asm("YS__OBJ__search_collis
 void YS__COLLISION__set(W1949Hit*, W1949Obj*, void*) asm("YS__COLLISION__set");
 W1949Obj* YS__OBJ__Each(W1949Obj*) asm("YS__OBJ__Each");
 s32 func_0016bff0(W1949Obj*) asm("func_0016bff0");
-s32 func_0018a550(W1949Hit*, W1949Hit*) asm("func_0018a550");
+s32 state_dispatch_0_1_3(W1949Hit*, W1949Hit*) asm("state_dispatch_0_1_3");
 void func_0018bfa0(W1949Obj*, W1949Obj*, f32) asm("func_0018bfa0");
 W1949Obj* func_0018be00(W1949Obj* o, s32 k) asm("func_0018be00");
 W1949Obj* func_0018be00(W1949Obj* o, s32 k) {
@@ -786,7 +786,7 @@ W1949Obj* func_0018be00(W1949Obj* o, s32 k) {
         YS__COLLISION__set(&b, e, h);
         b.b = b.b + b.b;
         W1949Vec t2 = e->p; w1949_scalew(&t2); w1949_add(&b.v, &t2);
-        if (func_0018a550(&a, &b)) { func_0018bfa0(o, e, b.b); return e; }
+        if (state_dispatch_0_1_3(&a, &b)) { func_0018bfa0(o, e, b.b); return e; }
     }
     return 0;
 }

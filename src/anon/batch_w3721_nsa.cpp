@@ -35,7 +35,7 @@ void func_00196710(u32);
 void func_001a9140(s32, u32);
 void func_001814b8(u32);
 void YS__MENUFLAG__Set(u32);
-u8* func_001b6d70(s32);
+u8* table_entry_ptr_b(s32);
 void YS__PROGRESS__CheckPooh(s32);
 void YS__PROGRESS__CheckLM(void);
 void func_001817f0(s32);
@@ -81,10 +81,10 @@ W3721bTex* kn__DrawParam__getPartsColor(W3721bDesc*, s32);
 s32 kn__Vif1__getPacketBuffer(void);
 void draw_bind_texture(s32, s32);
 W3721bHdr* kn__DrawParam__setPacket(W3721bDesc*, s32);
-void func_00133bb8(s32, s32, u32, u32);
+void forward_sub24_to_133848(s32, s32, u32, u32);
 void kn__VU1DrawContext__setRgbaq(s32, u64);
 void kn__VU1DrawContext__flush(s32);
-void func_00133c60(s32, s32, s32, s32, s32);
+void forward_sub24_to_133980(s32, s32, s32, s32, s32);
 
 // Needs -fno-strict-aliasing (_nsa). Register pin (w3721): in three of the four part loops the texture
 // pointer is pinned to t5 ($13); without it gcc swaps t5/t6 for the pointer and its vis byte (closest C: 8 diffs).

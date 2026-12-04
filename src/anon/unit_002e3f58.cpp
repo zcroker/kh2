@@ -291,8 +291,8 @@ void func_002e44b8(void* self) {}
 // 002e44c0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002e44c0 {
 /*TARGET 002e44c0*/
-u32 func_002e44c0(u32 a0, f32 a1) asm("_Z13func_002e44c0jf");
-u32 func_002e44c0(u32 a0, f32 a1) {  // vec4_scale
+u32 vec4_scale(u32 a0, f32 a1) asm("_Z10vec4_scalejf");
+u32 vec4_scale(u32 a0, f32 a1) {  // vec4_scale
     *(f32*)(a0 + 0) *= a1;
     *(f32*)(a0 + 4) *= a1;
     *(f32*)(a0 + 8) *= a1;
@@ -379,8 +379,8 @@ Qt* func_002e46d0(Qt* o, Qt* a, Qt* b) {
 namespace n002e47a8 {
 struct Q1987 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void func_002e40a8(Q1987*, Q1987*) asm("func_002e40a8");
-f32 func_002e49a8(Q1987*, Q1987*) asm("func_002e49a8");
-void func_002e44c0(Q1987*, f32) asm("func_002e44c0");
+f32 vec4_dot_2(Q1987*, Q1987*) asm("vec4_dot_2");
+void vec4_scale(Q1987*, f32) asm("vec4_scale");
 void func_002e3f58(Q1987*) asm("func_002e3f58");
 void f2e44b8_1987(Q1987*) asm("_Z13func_002e44b8Pv");
 f32 acos1987(f32) asm("_ZN3Axa15InnerProductXYZERKNS_8FVECTOR4ES2_");
@@ -395,9 +395,9 @@ Q1987* func_002e47a8(Q1987* out, Q1987* a, Q1987* b, f32 tp)
     f32 c, om;
     t = tp;
     func_002e40a8(&q, b);
-    if (func_002e49a8(a, &q) < 0.0f) {
+    if (vec4_dot_2(a, &q) < 0.0f) {
         // identical arms on t (here and in the else below): merged after reload, they only add uses of t
-        if (t == 0.0f) func_002e44c0(&q, -1.0f); else func_002e44c0(&q, -1.0f);
+        if (t == 0.0f) vec4_scale(&q, -1.0f); else vec4_scale(&q, -1.0f);
     }
     func_002e3f58(out);
     c = a->x * q.x + a->y * q.y + a->z * q.z + a->w * q.w;
@@ -438,8 +438,8 @@ Q1987* func_002e47a8(Q1987* out, Q1987* a, Q1987* b, f32 tp)
 // 002e49a8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002e49a8 {
 /*TARGET 002e49a8*/
-f32 func_002e49a8(u32 a0, u32 a1) asm("_Z13func_002e49a8jj");
-f32 func_002e49a8(u32 a0, u32 a1) {  // vec4_dot_2
+f32 vec4_dot_2(u32 a0, u32 a1) asm("_Z10vec4_dot_2jj");
+f32 vec4_dot_2(u32 a0, u32 a1) {  // vec4_dot_2
     f32* p = (f32*)a0;
     f32* q = (f32*)a1;
     return p[0] * q[0] + p[1] * q[1] + p[2] * q[2] + p[3] * q[3];
@@ -494,8 +494,8 @@ void gap_002e4a30(C2e4a90* c) {
     c->~C2e4a90();
 }
 /*TARGET 002e4a90*/
-void func_002e4a90(C2e4a90* c) asm("func_002e4a90");
-void func_002e4a90(C2e4a90* c) {  // in_even_range
+void in_even_range(C2e4a90* c) asm("in_even_range");
+void in_even_range(C2e4a90* c) {  // in_even_range
     c->~C2e4a90();
 }
 }  // namespace n002e4a90
@@ -520,7 +520,7 @@ static inline f32 vlen(const W2044QV& v) { f32 l; asm volatile("lqc2 $vf1,0(%1)\
 struct W2044Node { W2044QV pos, v1, v2, v3, v4; u8 flag; u8 pad[15]; };
 struct W2044Seg { f32 a; s32 b; f32 len; };
 struct W2044Rope { f32 len; u8 pad[12]; W2044Node n[41]; W2044Seg s[40]; f32 tbl[11]; };
-f32 func_002f8ae8(f32) asm("func_002f8ae8");
+f32 to_2f97c8(f32) asm("to_2f97c8");
 /*TARGET 002e4af8*/
 void func_002e4af8(W2044Rope* r) asm("func_002e4af8");
 void func_002e4af8(W2044Rope* r) {
@@ -550,7 +550,7 @@ void func_002e4af8(W2044Rope* r) {
   s32 n = 10;
   for (m = 0; m <= n; m++) {
     f32 x = m * 1.3f / n;
-    r->tbl[m] = func_002f8ae8(-x * x);
+    r->tbl[m] = to_2f97c8(-x * x);
   }
 }
 }  // namespace n002e4af8

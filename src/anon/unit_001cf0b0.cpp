@@ -570,7 +570,7 @@ void func_001d2710(void*) asm("func_001d2710");
 void YS__VOICE_IOP__dtor(void*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 void func_001c0248(void*) asm("func_001c0248");
-void func_00319fb0(void*) asm("func_00319fb0");
+void big_obj_dtor(void*) asm("big_obj_dtor");
 extern u8 D_00352360[] asm("D_00352360");
 extern u8 D_00351eb8[] asm("D_00351eb8");
 extern u8 D_00351ec0[] asm("D_00351ec0");
@@ -590,7 +590,7 @@ void func_001cfe18(u8* p) {
     *(u8**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(U1CF_PL(p)->attack_a08);                      
     func_001c0248(U1CF_PL(p)->field_a50);
-    func_00319fb0(p);                 
+    big_obj_dtor(p);                 
 }
 }  // namespace n001cfe18
 
@@ -603,7 +603,7 @@ void func_001d2710(u8*) asm("func_001d2710");
 void YS__VOICE_IOP__dtor(u8*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(u8*) asm("YS__OBJ_ATTACK__clear");
 void func_001c0248(u8*) asm("func_001c0248");
-void func_00319fb0(u8*) asm("func_00319fb0");
+void big_obj_dtor(u8*) asm("big_obj_dtor");
 extern u8 D_00352360[] asm("D_00352360");
 extern u8 D_0034e8b8[] asm("D_0034e8b8");
 extern u8 D_0034ee08[] asm("D_0034ee08");
@@ -622,7 +622,7 @@ void func_001cfeb0(u8* p) {
     *(u32*)p = (u32)D_0034ee08;
     YS__OBJ_ATTACK__clear(U1CF_PL(p)->attack_a08);                      
     func_001c0248(U1CF_PL(p)->field_a50);
-    func_00319fb0(p);                 
+    big_obj_dtor(p);                 
 }
 }  // namespace n001cfeb0
 
@@ -639,7 +639,7 @@ void func_001d2710(u8*) asm("func_001d2710");
 void YS__VOICE_IOP__dtor(u8*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(u8*) asm("YS__OBJ_ATTACK__clear");
 void func_001c0248(u8*) asm("func_001c0248");
-void func_00319fb0(u8*) asm("func_00319fb0");
+void big_obj_dtor(u8*) asm("big_obj_dtor");
 void func_00105110(u8*) asm("func_00105110");
 void YS__OBJ__VTABLE_MICKEY___delete(u8* p) asm("YS__OBJ__VTABLE_MICKEY___delete");
 void YS__OBJ__VTABLE_MICKEY___delete(u8* p) {
@@ -653,7 +653,7 @@ void YS__OBJ__VTABLE_MICKEY___delete(u8* p) {
     *(void**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(U1CF_PL(p)->attack_a08);                      
     func_001c0248(U1CF_PL(p)->field_a50);
-    func_00319fb0(p);                 
+    big_obj_dtor(p);                 
     func_00105110(p);
 }
 }  // namespace n001cff48
@@ -739,11 +739,11 @@ void YS__MICKEY__Start(void) {
 
 // ---- 001d01e0 from src/anon/tiny_jal_wrappers.cpp
 namespace n001d01e0 {
-u32 func_001a8b28(u32, u32, u32, u32) asm("_Z13func_001a8b28jjjj");
+u32 get_data_1c7cc10(u32, u32, u32, u32) asm("_Z16get_data_1c7cc10jjjj");
 u32 func_001d01e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d01e0jjjj");
 u32 func_001d01e0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = func_001a8b28(r4, r5, r6, r7);                     
+    r2 = get_data_1c7cc10(r4, r5, r6, r7);                     
     r2 = (u32)(*(u16*)((u32)r2 + (s32)(36)));
     return r2;
 }

@@ -281,19 +281,19 @@ s32 func_0013a9d0(void);
 void YI__IMAGE__ClutGray(u8*, f32);
 void YI__IMAGE__InitLoadImage(u8*);  // obj_dispatch_bitfield64
 void func_0013d4c8(void);
-u8* func_0013cb80(void);  // get_global_358050
+u8* get_global_358050(void);  // get_global_358050
 void dk__Sprite__initSqd(u8*, u32, u8*, u32);
 void func_0013b2d8(f32);
 s32 func_00158450(U0_Inp*);
 s32 func_001584a0(U0_Inp*);
-void func_0013fda0(U0_Body*);
-void func_0013fdc8(U0_Body*);
+void obj_clamp_min(U0_Body*);
+void obj_clamp_max(U0_Body*);
 void func_00106420(void*);
 U0_Info* YS__COLLISION_DATA__select(u32, u32, U0_Info*);  // find_byte1_entry
 u32 func_001b7850(U0_Chr*, u32, u32);
 s32 YS__OBJENTRY__is_exist_mset(void);
 void sprintf(char*, const char*, ...);
-s32 func_0016f7a0(u32);  // get_bit28
+s32 get_bit28(u32);  // get_bit28
 s32 YS__OBJENTRY__AllocFriendPriority(u32);  // in_id_special_range
 s32 func_00170978(char*);
 char* strrchr(char*, s32);
@@ -480,7 +480,7 @@ static inline void U14_w80_cur_setflag(U14_CurSub* s, u32 f) { s->f184 |= f; }
 void Tz__CANA__UpdateGra(void);  // 0x00252540: definition moved into src/anon/unit_00250fb8.cpp
 
 
-s32 func_0027ed48(s32 key);  // 0x0027ed48: definition moved into src/anon/unit_0027e920.cpp
+s32 copy_static_data(s32 key);  // 0x0027ed48: definition moved into src/anon/unit_0027e920.cpp
 
 
 s32 func_00283ab8(s32 type);  // 0x00283ab8: definition moved into src/anon/unit_00282c68.cpp
@@ -512,5 +512,5 @@ void Ti__MG_ALEscape___check_collision(U23_W80Obj* o, void* p, const U23_W80Vec*
 U24_W80Eff* Ts__TRINITY_SHOT_OBJ__start(U24_W80Own* own, u32 a1, const U24_W80Param* prm, u32 a3, const U24_W80Vec* pos);  // 0x002ed350: definition moved into src/anon/unit_002ecdb0.cpp
 
 
-void func_00319870(u8* p);  // 0x00319870: definition moved into src/anon/unit_003197d0.cpp
+void init_18x4_entries(u8* p);  // 0x00319870: definition moved into src/anon/unit_003197d0.cpp
 }

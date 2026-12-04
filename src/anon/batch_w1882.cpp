@@ -11,7 +11,7 @@ extern "C" {
 extern s32 D_00351600;
 extern Q1882V4 D_00352a60;
 extern Q1882Ent D_01d49658[];
-s32 func_001c4170(void);
+s32 global_pair_diff(void);
 void func_001c4ff0(void);
 void func_001c42c0(void);  // 0x001c42c0: definition moved into src/anon/unit_001c4120.cpp
 

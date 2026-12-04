@@ -3,7 +3,7 @@
 #include <stdarg.h>
 
 // 00269658 (was whole asm src/anon/asm_00269658.s)
-// Fills the 9 list rows of a menu page, then walks 5 categories (counts from func_002827e0, ability mask from
+// Fills the 9 list rows of a menu page, then walks 5 categories (counts from get_indexed_word, ability mask from
 // func_002813b8 & func_00281420) and sets each visible row's icon/text from the s16/u16 tables at 0x00373738...
 // cat is the counter of loops 1 and 2 (the live-range pass copies it: retail `move s5,zero ... move s2,s5`);
 // D_00373738 is read through a reference accessor (gives the retail order/regs of the three hoisted table chains).
@@ -28,7 +28,7 @@ void Tz__ScrollBar__SetPos(u32, s32) asm("Tz__ScrollBar__SetPos");
 s32 func_00257140(s32) asm("func_00257140");
 u8* func_002891b8(u32, s32) asm("func_002891b8");
 void func_00138c10(void*, s32) asm("func_00138c10");
-s32 func_002827e0(u32, s32) asm("func_002827e0");
+s32 get_indexed_word(u32, s32) asm("get_indexed_word");
 s32 func_002813b8(void) asm("func_002813b8");
 s32 func_00281420(void) asm("func_00281420");
 u8* func_00281f30(u32) asm("func_00281f30");
@@ -68,7 +68,7 @@ void Tz__CmEquip__UpdateTopList(void)
         func_00138c10(base + cat * 436 + 3376, D_0035ef6c);
         *(s32*)(base + cat * 436 + 3784) = 0;
     }
-    for (cat = 0; cat < 5; cat++) n[cat] = func_002827e0(func_00257130(), cat);
+    for (cat = 0; cat < 5; cat++) n[cat] = get_indexed_word(func_00257130(), cat);
 
     mask = 0;
     if (n[1]) {

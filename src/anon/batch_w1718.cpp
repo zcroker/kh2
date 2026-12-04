@@ -23,7 +23,7 @@ struct W1718Pad {
     u64 pad10;
     u64 rep;        // 0x18
 };
-s32 func_0028af78(W1718Select*, s32);
+s32 obj_test_flag_mask(W1718Select*, s32);
 void func_0028b120(W1718Select*, s32*, s32*, s32);
 u8 W1718_IsCenter(void*) asm("_Z13func_0028b210Pv");
 s32 func_0028a5a8(W1718Select*, W1718Pad*);

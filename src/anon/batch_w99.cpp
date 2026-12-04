@@ -196,7 +196,7 @@ union W1791 { f32 f; u32 u; };
 struct D1791 { u8 pad[12]; f32 f12; f32 scale; f32 f20; f32 f24; f32 f28; };
 u32 func_00177860(u8*);
 s32 YS__ABILITY__get_level(u32, s32);
-D1791* func_001ce300(s32);  // to_1ce2a0_index_minus1
+D1791* to_1ce2a0_index_minus1(s32);  // to_1ce2a0_index_minus1
 void func_0016aef0(u8*, V1791*);
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32);

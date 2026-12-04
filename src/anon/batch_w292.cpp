@@ -22,10 +22,10 @@ struct Cfg15c { u8 pad[0x44]; Fog15c fog; };
 extern Cfg15c D_004f3700;
 extern Cfg15c D_004f36a8;
 extern Cfg15c D_004f3650;
-void func_0015cbb8(s32, s32, s32, s32);
+void set_global_rgba(s32, s32, s32, s32);
 void func_0015c4b8(void);
 void func_0015cc18(s32, s32, s32, s32, s32);
-s32 func_0015cc80(Fog15c*);  // test_float12_zero_and_bits
+s32 test_float12_zero_and_bits(Fog15c*);  // test_float12_zero_and_bits
 void kn__VU1Draw__setFogLimiter(f32, f32);  // store_global_float_pair
 void kn__VU1Draw__setFogRange(f32, f32);
 void kn__VU1Draw__setFogColor(u8, u8, u8);  // store_triple_bytes

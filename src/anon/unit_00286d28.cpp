@@ -458,7 +458,7 @@ void func_00287b30(void) asm("func_00287b30");
 void func_00287d08(void) asm("func_00287d08");
 void func_0023ed00(u32) asm("func_0023ed00");
 void func_0023d4f8(void*, u32) asm("func_0023d4f8");
-void func_00287c20(void) asm("func_00287c20");
+void clear_global_flag_return_m1(void) asm("clear_global_flag_return_m1");
 // clear_global_flag_return_m1
 void Tz__MenuItem__init(u32) asm("Tz__MenuItem__init");
 void Tz__MenuBase__SavePadInit(u32) asm("Tz__MenuBase__SavePadInit");
@@ -481,7 +481,7 @@ void Tz__MenuBase__Init(u32 a, u32 b, u8 c) {
         D_0035f31c = m;
     }
     D_0035f314 = 0;
-    func_00287c20();  // clear_global_flag_return_m1
+    clear_global_flag_return_m1();  // clear_global_flag_return_m1
     Tz__MenuItem__init(func_00103570());
     D_0035f2e8 = 0;
     D_0035f320 = 0;
@@ -497,7 +497,7 @@ void func_0028c4f8(void) asm("func_0028c4f8");
 void Tz__Layout__End(void) asm("Tz__Layout__End");
 void func_00288b78(void) asm("func_00288b78");
 void func_0023ed38(void) asm("func_0023ed38");
-void func_00287c20(void) asm("func_00287c20");
+void clear_global_flag_return_m1(void) asm("clear_global_flag_return_m1");
 // clear_global_flag_return_m1
 void Tz__MenuBase__SavePadExit(void) asm("Tz__MenuBase__SavePadExit");
 struct VObj { void (**vt)(VObj*); };
@@ -518,7 +518,7 @@ void Tz__MenuBase__Exit(void) {
     D_0035f318 = 0;
     D_0035f2f0 = 0;
     D_0035f2f4 = 0;
-    func_00287c20();  // clear_global_flag_return_m1
+    clear_global_flag_return_m1();  // clear_global_flag_return_m1
     if (D_0035f31c) {
         D_0035f31c->vt[4](D_0035f31c);
         D_0035f31c = 0;
@@ -532,7 +532,7 @@ void Tz__MenuBase__Exit(void) {
 // 00287ad0 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n00287ad0 {
 u32 func_00287b30() asm("_Z13func_00287b30v");
-u32 func_00287c20() asm("_Z13func_00287c20v");
+u32 clear_global_flag_return_m1() asm("_Z27clear_global_flag_return_m1v");
 // clear_global_flag_return_m1
 u32 func_00287d08() asm("_Z13func_00287d08v");
 /*TARGET 00287ad0*/
@@ -544,7 +544,7 @@ u32 func_00287ad0(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call0_00287b30();
     u32 (*fp_call0_00287d08)() = func_00287d08;
     r2 = fp_call0_00287d08();
-    u32 (*fp_call0_00287c20)() = func_00287c20;
+    u32 (*fp_call0_00287c20)() = clear_global_flag_return_m1;
     r2 = fp_call0_00287c20();
     D_0035f314 = (u8)0u;
     return r2;
@@ -592,19 +592,19 @@ void func_00287b30(void) {
 namespace n00287b70 {
 extern s32 D_0035f2f8 asm("D_0035f2f8");
 void func_00287c78(void) asm("func_00287c78");
-void func_00287c20(void) asm("func_00287c20");
+void clear_global_flag_return_m1(void) asm("clear_global_flag_return_m1");
 void func_00287b70(void) asm("func_00287b70");
 void func_00287b70(void) {
     D_0035f2f8++;
     func_00287c78();
-    func_00287c20();
+    clear_global_flag_return_m1();
 }
 }  // namespace n00287b70
 
 // 00287b98 (was src/anon/batch_w19.cpp)
 namespace n00287b98 {
 void func_00287c78(void) asm("func_00287c78");
-void func_00287c20(void) asm("func_00287c20");
+void clear_global_flag_return_m1(void) asm("clear_global_flag_return_m1");
 extern s32 D_0035f2f8 asm("D_0035f2f8");
 /*TARGET 00287b98*/
 // 0x0025cd40: definition moved into src/anon/unit_002588e8.cpp
@@ -615,7 +615,7 @@ void func_00287b98(void) asm("func_00287b98");
 void func_00287b98(void) {
     D_0035f2f8--;
     func_00287c78();
-    func_00287c20();  // clear_global_flag_return_m1
+    clear_global_flag_return_m1();  // clear_global_flag_return_m1
 }
 }  // namespace n00287b98
 
@@ -629,7 +629,7 @@ s32 MenuBase::GetMode() { return (s32)D_0035f2f8; }
 // 00287bd0 (was src/anon/batch_w8.cpp)
 namespace n00287bd0 {
 extern s32 D_0035f2f8 asm("D_0035f2f8");
-void func_00287c20(void) asm("func_00287c20");
+void clear_global_flag_return_m1(void) asm("clear_global_flag_return_m1");
 // clear_global_flag_return_m1
 void func_00287c78(s32) asm("func_00287c78");
 void next_mode_to_mode(s32 mode, s32 next) asm("_ZN2Tz8MenuBase14NextModeToModeEz");
@@ -637,7 +637,7 @@ void next_mode_to_mode(s32 mode, s32 next) asm("_ZN2Tz8MenuBase14NextModeToModeE
 void next_mode_to_mode(s32 mode, s32 next) asm("_ZN2Tz8MenuBase14NextModeToModeEz");
 void next_mode_to_mode(s32 mode, s32 next) {
     D_0035f2f8 = mode;
-    func_00287c20();  // clear_global_flag_return_m1
+    clear_global_flag_return_m1();  // clear_global_flag_return_m1
     func_00287c78(next);
 }
 }  // namespace n00287bd0
@@ -660,8 +660,8 @@ s32 MenuBase::GetNextMode() { return (s32)D_0035f300; }
 namespace n00287c20 {
 extern u32 D_0035f300 asm("D_0035f300");
 /*TARGET 00287c20*/
-void func_00287c20(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00287c20jjjj");
-void func_00287c20(u32 a0, u32 a1, u32 a2, u32 a3) {  // clear_global_flag_return_m1
+void clear_global_flag_return_m1(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27clear_global_flag_return_m1jjjj");
+void clear_global_flag_return_m1(u32 a0, u32 a1, u32 a2, u32 a3) {  // clear_global_flag_return_m1
     (void)a0;
     (void)a1;
     (void)a2;
@@ -916,7 +916,7 @@ namespace n00287ed8 {
 // --------------------
 extern void* D_0035f324 asm("D_0035f324");
 void func_00167658(void*, s32) asm("func_00167658");
-void func_00288018() asm("func_00288018");
+void global_zero_4dwords() asm("global_zero_4dwords");
 void* func_001063c0_x10951(s32, s32) asm("func_001063c0");
 /*TARGET 00287ed8*/
 void Tz__MenuBase__SavePadInit(s32 a) asm("Tz__MenuBase__SavePadInit");
@@ -926,7 +926,7 @@ void Tz__MenuBase__SavePadInit(s32 a) {
         func_00167658(p, 0);
         D_0035f324 = p;
     }
-    func_00288018();
+    global_zero_4dwords();
 }
 }  // namespace n00287ed8
 
@@ -983,9 +983,9 @@ void func_00287f90(u64 *s)
 // 00288008 (was src/anon/tiny.cpp)
 namespace n00288008 {
 /*TARGET 00288008*/
-u32 func_00288008(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00288008jjjj");
+u32 get_global_36f7d4(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17get_global_36f7d4jjjj");
 extern u32 D_0035f324 asm("D_0035f324");
-u32 func_00288008(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36f7d4
+u32 get_global_36f7d4(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36f7d4
     (void)a0;
     (void)a1;
     (void)a2;
@@ -999,8 +999,8 @@ namespace n00288018 {
 // Clear four doublewords of the buffer.
 extern volatile u64* volatile D_0035f324 asm("D_0035f324");
 /*TARGET 00288018*/
-void func_00288018(void) asm("func_00288018");
-void func_00288018(void) {  // global_zero_4dwords
+void global_zero_4dwords(void) asm("global_zero_4dwords");
+void global_zero_4dwords(void) {  // global_zero_4dwords
     D_0035f324[0] = 0;
     D_0035f324[1] = 0;
     D_0035f324[2] = 0;

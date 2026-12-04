@@ -33,7 +33,7 @@ Pk205d60* ppp_spr_buffer_flip(void);
 void func_0021cdd0(u8*, Pk205d60*);
 void func_002f4000(M205d60*);
 void func_002f3f40(V205d60*, V205d60*, f32);
-void func_001e7538(void);
+void hw_regs_setup(void);
 void func_0020e0a0(void);
 void pppRyjMegaBirthPrizeDraw(void* unused, Emit205d60* e)
 {
@@ -136,6 +136,6 @@ void pppRyjMegaBirthPrizeDraw(void* unused, Emit205d60* e)
             }
         }
     }
-    func_001e7538();
+    hw_regs_setup();
     func_0020e0a0();
 }

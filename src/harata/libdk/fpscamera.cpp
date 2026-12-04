@@ -188,7 +188,7 @@ void dk__Dbuf__clearDrawFrame(u8* p) {
 }
 
 u8* func_0014e638(u8* p) { return p + 736; }
-u8* func_0014e648(u8* p) { return p + 752; }
+u8* ptr_add752(u8* p) { return p + 752; }
 
 // Yaw/pitch (atan2) of the offset from the target to the eye point.
 void func_0014e658(Cam14e8b8* c) {

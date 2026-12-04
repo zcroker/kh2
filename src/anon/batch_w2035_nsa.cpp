@@ -29,6 +29,6 @@ extern "C" {
 extern f32 D_00349e10;
 f32 YS__MOTION__get_length(M2efe18*, s32);
 f32 YS__MOTION__get_loop_top(M2efe18*, s32);
-f32 func_002f8b00(f32, f32);
+f32 to_2f9a38(f32, f32);
 // 002efe18: moved to src/anon/unit_002efd68.cpp
 }

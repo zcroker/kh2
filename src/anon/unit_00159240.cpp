@@ -80,7 +80,7 @@ u32 D_0034aa08;  // 1: fixed view
 
 s32 dk__Octree__intersectLineCamera(Q16Pair*, Q16*, Q16*, s32*);
 s32 func_00162098(void);
-void func_00162058(f32);
+void to_161f48_arg1(f32);
 void* func_00140df0(void);
 u8* func_00167f18(s32);
 V159368* YS__OBJ__get_pos(Obj159368*);
@@ -105,7 +105,7 @@ void func_00159308(u8* p) {
     if (*(u64*)(p + 8) & 0x400000) {
         if (!func_00162098()) {
             D_0034aa08 ^= 1;
-            func_00162058(12.0f);
+            to_161f48_arg1(12.0f);
         }
     }
 }

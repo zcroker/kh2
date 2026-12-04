@@ -60,7 +60,7 @@ void Tz__ScrollBar__SetPos(s32, s32) asm("Tz__ScrollBar__SetPos");
 I29d *func_002891b8(s32, s32) asm("_ZN2Tz6Select10GetItemPtrEi");
 void *func_00192048(u32) asm("_Z16u_tail4_00192048jjjj");
 s32 func_0028afa8(s32) asm("_ZN2Tz6Select12GetSelectMaxEv");
-s32 func_002943b0(E29d *) asm("func_002943b0");
+s32 test_bit_global_array(E29d *) asm("test_bit_global_array");
 u32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
 void *func_00192e50(void *, char *, s32, void *) asm("func_00192e50");
 void func_002595e8(char *, void *) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
@@ -106,7 +106,7 @@ void Tz__JmDic__UpdateCharaSel(void)
     s32 idx = D_0035f5ac->ids[i];
     E29d *e = (E29d *) ((idx * 0x24) + tbl);
     t = e->msg;
-    s32 r = func_002943b0(e);
+    s32 r = test_bit_global_array(e);
     if (r)
     {
       if (e->flags & 0x400)
@@ -213,12 +213,12 @@ void Tz__Select__SetSelectMax(void*, s32) asm("Tz__Select__SetSelectMax");
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void Tz__Select__SetSelectTop(void*, s32) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetPageMode(void*, s32) asm("Tz__Select__SetPageMode");
-void func_0028b248(void*, s32) asm("func_0028b248");
+void set_field28_half(void*, s32) asm("set_field28_half");
 void memset(void*, s32, s32) asm("memset");
 W1650Def* func_0016e920(s32) asm("func_0016e920");
 W1650Tbl* func_001d23e0(s32) asm("func_001d23e0");
 W1650Item* YS__COMMAND_ELEM__Get(s32) asm("YS__COMMAND_ELEM__Get");
-s32 func_001b90a8(W1650Item*) asm("func_001b90a8");
+s32 halfword_table_3948(W1650Item*) asm("halfword_table_3948");
 s32 func_00276c18(void) asm("func_00276c18");
 s32 Tz__MenuUtil__MakeQuestionStr(s32, char*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 extern W1650List* D_0035f5ac asm("D_0035f5ac");
@@ -330,7 +330,7 @@ void Tz__JmDic__CreateCharaInfo(void)
         Tz__Select__SetSelectTop(D_0035f200, 0);
         if (n >= 2) {
             Tz__Select__SetPageMode(D_0035f200, 1);
-            func_0028b248(D_0035f200, 7);
+            set_field28_half(D_0035f200, 7);
         }
     }
     memset(w->names, 0, sizeof(w->names));
@@ -346,10 +346,10 @@ void Tz__JmDic__CreateCharaInfo(void)
                 W1650Item* it;
                 if (id == 0) continue;
                 it = YS__COMMAND_ELEM__Get(id);
-                if (func_001b90a8(it) == 0 && func_00276c18() == 0) continue;
+                if (halfword_table_3948(it) == 0 && func_00276c18() == 0) continue;
                 v = 0;
                 if (it != 0) {
-                    v = func_001b90a8(it);
+                    v = halfword_table_3948(it);
                     if (v >= 1000) { v = 999; asm(""); }
                 }
                 s = &D_0035f5b0.p->item[n];
@@ -923,14 +923,14 @@ void func_0029e3e0(u16) asm("func_0029e3e0");
 void Tz__JmDic__CreateCharaBase(s32) asm("Tz__JmDic__CreateCharaBase");
 W1610Mdl* func_00287dc0(void) asm("func_00287dc0");
 void func_0023d808(W1610Mdl*, s32) asm("func_0023d808");
-s32 func_0029ec98(u16) asm("func_0029ec98");
+s32 table_contains_short(u16) asm("table_contains_short");
 void func_0023e858(W1610Mdl*, s32, f32) asm("func_0023e858");
 void func_0023e8d8(W1610Mdl*, s32, f32) asm("func_0023e8d8");
 void Tz__MenuObj__SetScale(W1610Mdl*, s32, f32, f32, f32) asm("Tz__MenuObj__SetScale");
 void func_0023e9c8(W1610Mdl*, s32, u8*) asm("func_0023e9c8");
 void Tz__MenuObj__SetCopyDrawBuff(W1610Mdl*, s32) asm("Tz__MenuObj__SetCopyDrawBuff");
 void Tz__MenuObj__SetHidePart(W1610Mdl*, s32, s32) asm("Tz__MenuObj__SetHidePart");
-s32 func_0029e7b0(u16) asm("func_0029e7b0");
+s32 short_table_lookup(u16) asm("short_table_lookup");
 void func_0023e660(W1610Mdl*, s32, s32) asm("func_0023e660");
 /*TARGET 0029e4c8*/
 void Tz__JmDic__CreateCharaObj(s32 n) asm("Tz__JmDic__CreateCharaObj");
@@ -970,7 +970,7 @@ void Tz__JmDic__CreateCharaObj(s32 n) {
         z = 0.0f;
     }
     u16 id = fx->id;
-    if (func_0029ec98(id)) {
+    if (table_contains_short(id)) {
         y = (n == 0 ? fx->s0 : fx->s1) + -100.0f;
         s = 1.0f;
     }
@@ -988,7 +988,7 @@ void Tz__JmDic__CreateCharaObj(s32 n) {
         else v = v << 20;
     }
     Tz__MenuObj__SetHidePart(m, 0, v);
-    s32 r = func_0029e7b0(id);
+    s32 r = short_table_lookup(id);
     if (r >= 0) func_0023e660(m, 0, r);
 }
 }  // namespace n0029e4c8
@@ -1004,8 +1004,8 @@ namespace n0029e7b0 {
 struct W216Pair { s16 k; s16 v; };
 extern W216Pair D_00374a08[] asm("D_00374a08");
 /*TARGET 0029e7b0*/
-s32 func_0029e7b0(s32 k) asm("func_0029e7b0");
-s32 func_0029e7b0(s32 k) {  // short_table_lookup
+s32 short_table_lookup(s32 k) asm("short_table_lookup");
+s32 short_table_lookup(s32 k) {  // short_table_lookup
     s32 r = -1;
     for (s32 i = 0; D_00374a08[i].k > 0; i++) {
         if (D_00374a08[i].k == k) { r = D_00374a08[i].v; break; }
@@ -1087,7 +1087,7 @@ extern u32 D_0035f5c0 asm("D_0035f5c0");
 extern u32 D_0034b278 asm("D_0034b278");
 extern u32 D_0034b27c asm("D_0034b27c");
 u32 func_00103eb0() asm("func_00103eb0");
-void func_00102670(u32, u32) asm("func_00102670");
+void to_1025f8(u32, u32) asm("to_1025f8");
 // to_1025f8
 extern "C" void func_0015df98() asm("func_0015df98");
 /*TARGET 0029e9d0*/
@@ -1097,7 +1097,7 @@ void Glow::menuDestroy() {
     }
 
     u32 v0 = func_00103eb0();
-    func_00102670(*(u32*)(v0 + 4), D_0035f5c0);  // to_1025f8
+    to_1025f8(*(u32*)(v0 + 4), D_0035f5c0);  // to_1025f8
     func_0015df98();
 
     D_0035f5c0 = 0;
@@ -1135,7 +1135,7 @@ u8* func_00294000(s32) asm("func_00294000");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_0028b040(s32) asm("func_0028b040");
 s32 func_00276638(s32) asm("func_00276638");
-s32 func_002943b0(u8*) asm("func_002943b0");
+s32 test_bit_global_array(u8*) asm("test_bit_global_array");
 void func_002aa048(s32) asm("func_002aa048");
 s32 func_002891e8(s32) asm("func_002891e8");
 s32 func_00139d78(u8*) asm("func_00139d78");
@@ -1163,7 +1163,7 @@ void Tz__JmDic__UpdateNewMark(void) {
         return;
     }
     s16 id = D_0035f5ac->ids[idx];
-    if (func_002943b0(tbl + id * 36) == 0) return;
+    if (test_bit_global_array(tbl + id * 36) == 0) return;
     u32 uid = id;
     if (bits[uid >> 5] & (1 << (uid & 31))) return;
     func_002aa048(id);
@@ -1208,9 +1208,9 @@ namespace n0029ec98 {
 extern u16 D_00374aa8[] asm("D_00374aa8");
 /*TARGET 0029ec98*/
 // Is id in the zero-terminated list?
-s32 func_0029ec98(u32 id) asm("func_0029ec98");
+s32 table_contains_short(u32 id) asm("table_contains_short");
 // Is id in the zero-terminated list?
-s32 func_0029ec98(u32 id) {  // table_contains_short
+s32 table_contains_short(u32 id) {  // table_contains_short
     s32 r = 0;
     for (s32 i = 0; D_00374aa8[i] != 0; i++) {
         if (D_00374aa8[i] == id) {
@@ -1244,7 +1244,7 @@ s32 func_00287bc0() asm("func_00287bc0");
 u8* func_00294000_x9122(s32) asm("func_00294000");
 s32 Tz__JmDic__GetCur2World(s32) asm("Tz__JmDic__GetCur2World");
 s32 func_002954e0(s32) asm("func_002954e0");
-s32 func_002943b0(u8*) asm("func_002943b0");
+s32 test_bit_global_array(u8*) asm("test_bit_global_array");
 /*TARGET 0029ecf0*/
 s32 Tz__JmDic__SelCheck(s32 a) asm("Tz__JmDic__SelCheck");
 s32 Tz__JmDic__SelCheck(s32 a) {
@@ -1256,7 +1256,7 @@ s32 Tz__JmDic__SelCheck(s32 a) {
         return func_002954e0(Tz__JmDic__GetCur2World(a)) != 0;
     case 15: case 18: case 21:
         if (a < 0) return 1;
-        return func_002943b0(base + D_0035f5ac->idx[a] * 36) != 0;
+        return test_bit_global_array(base + D_0035f5ac->idx[a] * 36) != 0;
     case 16: case 19: case 22:
         return 1;
     }
@@ -1355,7 +1355,7 @@ void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 void Tz__Select__SetSelectTop(s32, s32) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
-void func_0028b248(s32, s32) asm("func_0028b248");
+void set_field28_half(s32, s32) asm("set_field28_half");
 void Tz__ScrollBar__Create(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void pz_cfo(void*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 void mc_as(void*, void*) asm("func_0028dcc0");
@@ -1421,7 +1421,7 @@ void Tz__JmAnsem__SetupTop(void) {
     Tz__Select__SetSelectTop(D_0035f200, jm_curtop(mb_mode()));
     if (cnt >= 2) {
         Tz__Select__SetPageMode(D_0035f200, 1);
-        func_0028b248(D_0035f200, 10);
+        set_field28_half(D_0035f200, 10);
     }
     id = D_0035f3d4;
     if (cnt > 10) n = cnt; else n = 10;

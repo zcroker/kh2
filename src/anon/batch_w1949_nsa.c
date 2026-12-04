@@ -11,7 +11,7 @@ extern void* D_0035eca4;
 u8* func_001063f0(s32, s32);
 u8* func_001063c0(s32, s32);
 void* memset(void*, int, unsigned int) asm("_Z6memsetjjjj");
-s32 func_00240440(s32);
+s32 round_up_1024(s32);
 void Tz__McSys__McSys(void*, s32);
 typedef struct W1949_Hd { s8 a; u8 pad; s16 b; } W1949_Hd;
 void Tz__MCard__CreateBuffer(void);  // 0x0023fe60: definition moved into src/anon/unit_0023f5b8.cpp

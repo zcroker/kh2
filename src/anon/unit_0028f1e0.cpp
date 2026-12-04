@@ -181,8 +181,8 @@ struct Ent8 { s16 ids[3]; s16 pad; };
 extern Ent8 D_0035f468[] asm("D_0035f468");
 // 0028e5e0: moved to src/anon/unit_0028c878.cpp
 
-Ent8* func_0028f690(s32 i) asm("func_0028f690");
-Ent8* func_0028f690(s32 i) {  // record884_type_index
+Ent8* record884_type_index(s32 i) asm("record884_type_index");
+Ent8* record884_type_index(s32 i) {  // record884_type_index
     u8* q = D_0035f480;
     q += i * 884;
     s32 v = ((SelHistEntry*)q)->spr.obj.field_184;
@@ -199,7 +199,7 @@ namespace n0028f6f0 {
 union UG_0028f6f0 { u8* p; u32 i; };
 extern UG_0028f6f0 D_0035f480 asm("D_0035f480");
 s32 func_00139d78_f6f0(u8*) asm("func_00139d78");
-s16* func_0028f690(s32) asm("func_0028f690");
+s16* record884_type_index(s32) asm("record884_type_index");
 void func_00138c10_f6f0(u8*, s32) asm("func_00138c10");
 void func_0028d5d0(u8*) asm("func_0028d5d0");
 void Tz__SelHist__FadeOut(s32 i) asm("Tz__SelHist__FadeOut");
@@ -207,7 +207,7 @@ void Tz__SelHist__FadeOut(s32 i) {  // record884_refresh_by_index
     if (!D_0035f480.p) return;
     s32 off = i * 884;
     if (!func_00139d78_f6f0(D_0035f480.p + off)) return;
-    s16* v = func_0028f690(i);  // record884_type_index
+    s16* v = record884_type_index(i);  // record884_type_index
     if (((SelHistEntry*)(D_0035f480.p + off))->spr.obj.field_184 == v[1]) return;
     func_00138c10_f6f0(D_0035f480.p + off, v[1]);
     ((SelHistEntry*)(D_0035f480.p + off))->spr.obj.field_188 = -1;
@@ -302,7 +302,7 @@ s32 Tz__SelHist__isExist(s32 k)
 namespace n0028f9d8 {
 extern u8* D_0035f480 asm("D_0035f480");
 s32 f_139d78(u8*) asm("func_00139d78");
-u8* f_28f690(s32) asm("func_0028f690");
+u8* f_28f690(s32) asm("record884_type_index");
 u32 f_28d6e8(u8*) asm("_ZN2Tz8LightCur7isExistEv");
 s32 func_0028f9d8(s32 idx) {
     s32 r = 1;
@@ -324,7 +324,7 @@ namespace n0028fa98 {
 u32 func_00139d78(...) asm("func_00139d78");
 u32 func_0028da70(...) asm("func_0028da70");
 extern u32 D_0035f480 asm("D_0035f480");
-u32 func_0028f690(u32) asm("func_0028f690");
+u32 record884_type_index(u32) asm("record884_type_index");
 // 0028ea30: moved to src/anon/unit_0028c878.cpp
 
 void func_0028fa98(s32 which) asm("_ZN2Tz5CmTop12LeaveListAllEv");
@@ -334,7 +334,7 @@ void func_0028fa98(s32 which) {
     do {
         if (which < 0 || which == (s32)i) {
             if (func_00139d78(D_0035f480 + off) != 0) {
-                u32 p = func_0028f690(i);  // record884_type_index
+                u32 p = record884_type_index(i);  // record884_type_index
                 func_0028da70(D_0035f480 + off, (u32)*(s16*)(p + 4));
             }
         }
@@ -379,7 +379,7 @@ extern u8* D_00347f80 asm("D_00347f80");
 extern u8 D_00347e60[] asm("D_00347e60");
 void func_00239700(u8*) asm("func_00239700");
 void Tz__MultiSeq__MultiSeq(u8*) asm("Tz__MultiSeq__MultiSeq");
-void func_00258d40(u32, u32) asm("func_00258d40");
+void set_short_pair(u32, u32) asm("set_short_pair");
 void func_0028fb88(u8** o, u32 a, u32 b, u16* c) asm("func_0028fb88");
 void func_0028fb88(u8** o, u32 a, u32 b, u16* c) {
     VObjP81* al = *(VObjP81**)(D_00347f80 + 20);
@@ -395,7 +395,7 @@ void func_0028fb88(u8** o, u32 a, u32 b, u16* c) {
     s32 i;
     for (i = 0; i < 3; i++) ((u16*)(o + 2))[i] = c[i];
     o[4] = (u8*)a;
-    func_00258d40(a, b);
+    set_short_pair(a, b);
 }
 }  // namespace n0028fb88
 
@@ -407,7 +407,7 @@ extern Mgr0014* D_00347f80 asm("D_00347f80");
 extern u8 D_00347e60[] asm("D_00347e60");
 void func_00239700(u8*) asm("func_00239700");
 void Tz__MultiSeq__MultiSeq(void*) asm("Tz__MultiSeq__MultiSeq");
-void func_00258d40(u32, u32) asm("func_00258d40");
+void set_short_pair(u32, u32) asm("set_short_pair");
 static inline void* Alloc82(u32 n) { Alloc0014* h = D_00347f80->heap; return h->vt->alloc(h, n, 0); }
 void Tz__MunnyDraw__MunnyDraw(Mgr0014** a0, u32 a1, u32 a2, u16* a3) asm("Tz__MunnyDraw__MunnyDraw");
 void Tz__MunnyDraw__MunnyDraw(Mgr0014** a0, u32 a1, u32 a2, u16* a3)
@@ -423,7 +423,7 @@ void Tz__MunnyDraw__MunnyDraw(Mgr0014** a0, u32 a1, u32 a2, u16* a3)
     a0[1] = (Mgr0014*)o;
     for (i = 0; i < 3; i++) ((u16*)(a0 + 2))[i] = a3[i];
     *(u32*)(a0 + 4) = a1;
-    func_00258d40(a1, a2);
+    set_short_pair(a1, a2);
 }
 }  // namespace n0028fc78
 

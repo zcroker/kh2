@@ -37,7 +37,7 @@ extern s32 D_0034a77c;          // light count
 extern W1631Light* D_0034a790;  // light array
 void func_00153540(W1631Vec*, u8, u8, u8, u8);
 f32 func_00153610(f32);
-s32 func_00163268(W1631Light*, W1631Vec*, f32*);
+s32 vec3_distance(W1631Light*, W1631Vec*, f32*);
 
 // Tints an RGBA colour (in place) by the first enabled light that reaches pos:
 // col = clamp(col * (1 - k) + light.color * k), k from the distance ratio.

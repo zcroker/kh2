@@ -284,14 +284,14 @@ void dk__WM_TOTAL_INFO__update(u8* self) {
 
 // ---- 002c16e8 (gap, never written): dk::WM_TOTAL_INFO vtable 0x361a98 slot 2
 namespace n002c16e8 {
-void func_00236788(u32) asm("func_00236788");
+void to_236830(u32) asm("to_236830");
 s32 isLeave(u8*) asm("_ZN2dk5Obj2D7isLeaveEv");
 void getNum(u8*) asm("_ZN2Tz6Layout6getNumEv");
 void getBaseNum(u8*, s32) asm("_ZN2dk13WM_TOTAL_INFO10getBaseNumEi");
 void func_002c16e8(u8* self) asm("func_002c16e8");
 void func_002c16e8(u8* self) {
     u8* s = self + 28;
-    func_00236788(*(u32*)(self + 3048));
+    to_236830(*(u32*)(self + 3048));
     if (isLeave(s)) return;
     getNum(s);
     getBaseNum(self, 2);

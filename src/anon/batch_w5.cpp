@@ -24,7 +24,7 @@ void dk__COMMAND_DRAW__resetCommandImage(void);  // 0x0013d798: definition moved
 
 void func_0014ace8(void);
 extern u32 D_003493a0;
-void func_0014a988(void*);  // clear_fields_244_260
+void clear_fields_244_260(void*);  // clear_fields_244_260
 void func_0014acf8(void);  // 0x0014acf8: definition moved into src/harata/libdk/fade.cpp
 
 void func_001398d0(u32);
@@ -66,7 +66,7 @@ void YS__MISSION__WarningGauge(u32, u32);
 void YS__trap_mission_warning_gauge(BD_VALUE* bd);  // 0x001a04f8: definition moved into src/anon/unit_0019fb70.cpp
 
 // Low five bits of table byte i.
-u8 func_001a8bf8(u8* p, s32 i);  // 0x001a8bf8: definition moved into src/anon/unit_001a8618.cpp
+u8 get_bits5_at(u8* p, s32 i);  // 0x001a8bf8: definition moved into src/anon/unit_001a8618.cpp
 
 void YS__ACTION_JUMP__end(u8*, u8*);
 void YS__ACTION_GLIDE__end(u8* a, u8* b);  // 0x001c3cd8: definition moved into src/anon/unit_001c2b58.cpp
@@ -124,7 +124,7 @@ void func_002ea2d8(u32* p);  // 002ea2d8: moved to src/anon/unit_002ea2b8.cpp
 void sceVu0OuterProduct(void* dst, void* a, void* b);  // 0x002f3d50: definition moved into src/sdk/libvu0_002f3cd8.s
 
 // VU0 macro code: dst.xyz = v.xyz * s.
-void func_002f4870(void* dst, void* v, f32 s);  // 0x002f4870: definition moved into src/sdk/libvu0_002f4840.s
+void vec3_scale_by_f12(void* dst, void* v, f32 s);  // 0x002f4870: definition moved into src/sdk/libvu0_002f4840.s
 
 void func_003053f0(void);
 void iDisableDmac(void);  // 0x00306300: definition moved into src/sdk/libkernl_00306058.c

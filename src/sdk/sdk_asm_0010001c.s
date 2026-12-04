@@ -85,19 +85,19 @@ func_0010001c:
 	lui	$3,%hi(_stack_end)
 	addiu	$2,$2,%lo(_stack)
 	addiu	$3,$3,%lo(_stack_end)
-	jal	func_00100228
+	jal	align_and_zero_fill
 	nop
 	lui	$2,%hi(_heap)
 	lui	$3,%hi(_heap_end)
 	addiu	$2,$2,%lo(_heap)
 	addiu	$3,$3,%lo(_heap_end)
-	jal	func_00100228
+	jal	align_and_zero_fill
 	nop
 	lui	$2,%hi(_fbss)
 	lui	$3,%hi(_end)
 	addiu	$2,$2,%lo(_fbss)
 	addiu	$3,$3,%lo(_end)
-	jal	func_00100228
+	jal	align_and_zero_fill
 	nop
 	lui	$4,%hi(_gp)
 	lui	$5,%hi(_stack)

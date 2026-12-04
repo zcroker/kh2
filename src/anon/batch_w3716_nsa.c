@@ -30,7 +30,7 @@ void pppGetRotMatrixXYZ(M1e7da8*, void*);
 void sceVu0MulMatrix(M1e7da8*, M1e7da8*, M1e7da8*);
 void func_001e7d20(V1e7da8*, V1e7da8*);
 f32 func_002f8ad0(f32, f32);
-f32 func_002f8ab8(f32);
+f32 to_2f9268(f32);
 void sceVu0CopyVector(void*, void*);
 /* libvu0 sceVu0ScaleVectorXYZ (VU0 macro code) */
 static inline void scale1e7da8(V1e7da8* d, V1e7da8* v, f32 s)

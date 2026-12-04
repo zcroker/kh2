@@ -70,7 +70,7 @@ struct W1700Pkt {
 };
 
 void func_001b7e68(W1700Pkt*, s32);
-void* func_001b7ff8(W1700Pkt*, s32);
+void* bump_field8_alloc(W1700Pkt*, s32);
 void func_001b80d8(W1700Pkt*);
 void func_001b7f30(W1700Pkt*);
 u32 func_00233708(u32, s32);

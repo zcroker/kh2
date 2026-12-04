@@ -43,12 +43,12 @@ s32 func_00241a48(); void func_00287bd0(s32, s32); s32 func_00287d30();
 s32 Tz__MCard__GetFnameBuffer(); void Tz__MCard__GetFname(s32, s32, s32); void func_00241450(s32); void func_00287d20(s32);
 s32 YI__MCARD__Sync(s32); s32 func_00234798(); s32 func_00234758(); void Tz__MCard__GetDirInfo(s32);
 void Tz__CmSLBase__SetWarningMess(s32, s32); void Tz__CmSLBase__SetupWarningConfirm(s32); s32 Tz__MCard__CheckSystem(s32); void Tz__MCard__ResetFindSystem();
-s32 func_00288040(); void func_00288018();  // global_zero_4dwords
+s32 func_00288040(); void global_zero_4dwords();  // global_zero_4dwords
 void Tz__CmSave__CtrlCheckSys();  // 0x0025b050: definition moved into src/anon/unit_002588e8.cpp
 
 extern W291P28* D_0035f2b4;
 extern W291T28 D_003742c8[];
-W291Q28* func_00167f18(s32); s32 func_00287cd0(); s32 func_002839f0(s32); s32 func_00283618();
+W291Q28* func_00167f18(s32); s32 func_00287cd0(); s32 entry416_by_masked_index(s32); s32 func_00283618();
 void func_00284048(); void Tz__CmTutorial__Setup(); void Tz__CmTutorial__CreateList(); void func_00287cc0(s32);
 void func_00257708(s32); void Tz__CmTutorial__UpdateSram(); void func_00287bd0(s32, s32); void func_002937c0(s32);
 s32 YS__CACHE_BUFF__IsFlushing(); void func_00283fb0(); void Tz__CmTutorial__CreateGra(); s32 func_00283668();

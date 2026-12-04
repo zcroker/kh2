@@ -7,8 +7,8 @@
 namespace n002b60e8 {
 extern u32 D_0035f660 asm("D_0035f660");
 /*TARGET 002b60e8*/
-void func_002b60e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002b60e8jjjjjjjj");
-void func_002b60e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // slot8_store_pair
+void slot8_store_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16slot8_store_pairjjjjjjjj");
+void slot8_store_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // slot8_store_pair
     u32 off = ((a0 << 2) + a0 + a1) << 3;
     u32 base = *(u32*)&D_0035f660;
     *(u32*)(off + base) = a2;
@@ -21,8 +21,8 @@ void func_002b60e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 namespace n002b6118 {
 extern u8 D_00374d30 asm("D_00374d30");
 /*TARGET 002b6118*/
-u32 func_002b6118(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002b6118jjjjjjjj");
-u32 func_002b6118(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry_ptr_12
+u32 entry_ptr_12(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z12entry_ptr_12jjjjjjjj");
+u32 entry_ptr_12(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry_ptr_12
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r14 = (u32)((s32)0u + (12));
     r4 = (u32)(r4 * r14);
@@ -39,7 +39,7 @@ struct Ent8 { u32 id; u32 v; };
 struct Rec40 { struct Ent8 e[5]; };
 extern s32 D_0035f680[] asm("D_0035f680");
 extern struct Rec40* D_0035f660 asm("D_0035f660");
-u32* func_002b6118(u32) asm("func_002b6118");
+u32* entry_ptr_12(u32) asm("entry_ptr_12");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, u32, s32, u32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__draw(void*, s32, s32, s32) asm("YS__MESSAGEDRAW__draw");
 /*TARGET 002b6138*/
@@ -63,7 +63,7 @@ void Tz__CmSLBase__DrawListMess(s32 x, s32 y, s32 a2, s32 a3, s32 key) {
     for (i = 0; i < 5; i++, e++) {
         u32* s;
         if (e->v == 0) break;
-        s = func_002b6118(e->id);
+        s = entry_ptr_12(e->id);
         YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, e->v, 14, s[2]);
         YS__MESSAGEDRAW__draw(buf, s[0] + x, s[1] + y, a3);
     }
@@ -72,16 +72,16 @@ void Tz__CmSLBase__DrawListMess(s32 x, s32 y, s32 a2, s32 a3, s32 key) {
 
 // 002b6238 (gap function, never written before)
 namespace n002b6238 {
-s32 func_002538f8(s32) asm("func_002538f8");
-s32 func_00253928(s32) asm("func_00253928");
+s32 entry16_get_flag_bit(s32) asm("entry16_get_flag_bit");
+s32 entry16_get_bit1(s32) asm("entry16_get_bit1");
 s32 func_00253918(void) asm("_ZN2Tz6CMData10isBackReadEv");
 s32 Tz__CMData__BackRead(s32, s32) asm("Tz__CMData__BackRead");
 s32 func_002b6238(void) asm("func_002b6238");
 s32 func_002b6238(void)
 {
     s32 r;
-    if (func_002538f8(1)) r = 1;
-    else if (func_00253928(1)) r = 1;
+    if (entry16_get_flag_bit(1)) r = 1;
+    else if (entry16_get_bit1(1)) r = 1;
     else if (func_00253918()) r = 0;
     else r = Tz__CMData__BackRead(1, 0) == 0;
     return r;
@@ -92,9 +92,9 @@ s32 func_002b6238(void)
 namespace n002b6298 {
 // 0x001e23b0: definition moved into src/anon/unit_001e0cb8.cpp
 
-s32 func_002538f8(s32) asm("func_002538f8");
+s32 entry16_get_flag_bit(s32) asm("entry16_get_flag_bit");
 // entry16_get_flag_bit
-s32 func_00253928(s32) asm("func_00253928");
+s32 entry16_get_bit1(s32) asm("entry16_get_bit1");
 // entry16_get_bit1
 s32 func_00253918(void) asm("func_00253918");
 s32 Tz__CMData__BackRead(s32, s32) asm("Tz__CMData__BackRead");
@@ -102,15 +102,15 @@ void func_00102448(u32, s32) asm("func_00102448");
 /*TARGET 002b6298*/
 s32 func_002b6298(u32 a) asm("func_002b6298");
 s32 func_002b6298(u32 a) {
-    if (func_002538f8(1)) return 1;
-    if (!func_00253928(1)) {  // entry16_get_bit1
+    if (entry16_get_flag_bit(1)) return 1;
+    if (!entry16_get_bit1(1)) {  // entry16_get_bit1
         for (;;) {
             if (!func_00253918() && !Tz__CMData__BackRead(1, 0)) break;
             func_00102448(a, 0);
         }
     }
     for (;;) {
-        if (func_002538f8(1)) break;
+        if (entry16_get_flag_bit(1)) break;
         func_00102448(a, 0);
     }
     return 1;
@@ -124,10 +124,10 @@ void func_00192e50(u32, u32, u32, u32) asm("func_00192e50");
 /*TARGET 002b6338*/
 // 0x002b1660: definition moved into src/anon/unit_002b0950.cpp
 
-void func_002b6338(u32 a, u32 b, u32 c, u32 d) asm("func_002b6338");
+void hash_with_seed_choice(u32 a, u32 b, u32 c, u32 d) asm("hash_with_seed_choice");
 // 0x002b1660: definition moved into src/anon/unit_002b0950.cpp
 
-void func_002b6338(u32 a, u32 b, u32 c, u32 d) {  // hash_with_seed_choice
+void hash_with_seed_choice(u32 a, u32 b, u32 c, u32 d) {  // hash_with_seed_choice
     u32 id = !d ? 0xb7d4 : 0xb7d5;
     u32 x = func_00192048(c);
     func_00192e50(x, a, b, func_00192048(id));

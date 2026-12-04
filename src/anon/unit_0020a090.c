@@ -21,7 +21,7 @@ typedef struct { Shape20a090* sh; s32 pad; } ShapeEnt20a090;
 typedef struct { u8 pad0[20]; ShapeEnt20a090* shapes; } Res20a090;
 extern Res20a090* D_01d9e6e4_20a090 asm("D_01d9e6e4"); /* same global as D_01d9e6e4, typed for this function */
 s8 func_0020a000(u8);
-f32 func_00209fb8(void);
+f32 vu_const_5f_c(void);
 void birth(Src20a090* s, Dst20a090* d, f32* pos)
 {
     d->col[0] = func_0020a000(s->col[0]);
@@ -30,7 +30,7 @@ void birth(Src20a090* s, Dst20a090* d, f32* pos)
     d->col[3] = func_0020a000(s->col[3]);
     {
         s32 k = s->kind * 8; /* byte offset into the 8-byte shape entries */
-        d->h34 = (*(Shape20a090**)((u8*)D_01d9e6e4_20a090->shapes + k))->h6 * func_00209fb8();
+        d->h34 = (*(Shape20a090**)((u8*)D_01d9e6e4_20a090->shapes + k))->h6 * vu_const_5f_c();
     }
     if (s->tex) {
         d->tex = s->tex;
@@ -39,9 +39,9 @@ void birth(Src20a090* s, Dst20a090* d, f32* pos)
     d->f44 = s->f108;
     d->f48 = s->f112;
     if (s->r) {
-        d->f52 = func_00209fb8() * s->f120;
+        d->f52 = vu_const_5f_c() * s->f120;
         if ((s->r & 1) && (s->r & 2)) {
-            if (func_00209fb8() > 0.5) d->f52 = -d->f52;
+            if (vu_const_5f_c() > 0.5) d->f52 = -d->f52;
         } else if (s->r & 2) {
             d->f52 = -d->f52;
         }
@@ -56,9 +56,9 @@ void birth(Src20a090* s, Dst20a090* d, f32* pos)
     d->f68 = s->f76;
     if (s->s) {
         if ((s->s & 0x20)) {
-            d->f72 = d->f76 = func_00209fb8() * s->f96;
+            d->f72 = d->f76 = vu_const_5f_c() * s->f96;
             if ((s->s & 1) && (s->s & 2)) {
-                if (func_00209fb8() > 0.5) {
+                if (vu_const_5f_c() > 0.5) {
                     d->f72 = -d->f72;
                     d->f76 = -d->f76;
                 }
@@ -67,11 +67,11 @@ void birth(Src20a090* s, Dst20a090* d, f32* pos)
                 d->f76 = -d->f76;
             }
         } else {
-            d->f72 = func_00209fb8() * s->f96;
-            d->f76 = func_00209fb8() * s->f100;
+            d->f72 = vu_const_5f_c() * s->f96;
+            d->f76 = vu_const_5f_c() * s->f100;
             if ((s->s & 1) && (s->s & 2)) {
-                if (func_00209fb8() > 0.5) d->f72 = -d->f72;
-                if (func_00209fb8() > 0.5) d->f76 = -d->f76;
+                if (vu_const_5f_c() > 0.5) d->f72 = -d->f72;
+                if (vu_const_5f_c() > 0.5) d->f76 = -d->f76;
             } else if (s->s & 2) {
                 d->f72 = -d->f72;
                 d->f76 = -d->f76;
@@ -87,7 +87,7 @@ void birth(Src20a090* s, Dst20a090* d, f32* pos)
         d->f68 += d->f76;
     }
     d->f80 = s->f136;
-    if (s->f144 != 0.0f) d->f80 += s->f144 * 2.0f * func_00209fb8() - s->f144;
+    if (s->f144 != 0.0f) d->f80 += s->f144 * 2.0f * vu_const_5f_c() - s->f144;
     if (!s->life) d->h38 = -1;
     else d->h38 = s->life;
     if (pos) {

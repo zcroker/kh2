@@ -256,7 +256,7 @@ void func_00141808(u32 a0) {
 
 // ---- 00141850 from src/anon/batch_w59.cpp
 namespace n00141850 {
-void func_00141928(u8*, u8) asm("func_00141928");
+void mark_records_by_index(u8*, u8) asm("mark_records_by_index");
 struct E141 { u8 pad[16]; u8 f; u8 p2[3]; };
 void func_00141850(u8* p, u64 mask) asm("func_00141850");
 void func_00141850(u8* p, u64 mask) {
@@ -266,7 +266,7 @@ void func_00141850(u8* p, u64 mask) {
     s32 i;
     for (i = 0; i < 64; i++) {
         u64 one = 1;
-        if (mask & (one << i)) func_00141928(p, i);
+        if (mask & (one << i)) mark_records_by_index(p, i);
     }
 }
 }  // namespace n00141850
@@ -274,8 +274,8 @@ void func_00141850(u8* p, u64 mask) {
 // ---- 001418e8 from src/anon/batch_w14.cpp
 namespace n001418e8 {
 struct Entry20 { u8 pad[16]; u8 on; u8 id; u8 pad2[2]; };
-void func_001418e8(u8* p, u8 id) asm("func_001418e8");
-void func_001418e8(u8* p, u8 id) {
+void clear_records_by_index(u8* p, u8 id) asm("clear_records_by_index");
+void clear_records_by_index(u8* p, u8 id) {
     s32 n = *(s32*)(p + 36);
     s32 i;
     for (i = 0; i < n; i++) {
@@ -287,8 +287,8 @@ void func_001418e8(u8* p, u8 id) {
 // ---- 00141928 from src/anon/batch_w25.cpp
 namespace n00141928 {
 struct E20 { u8 pad[16]; u8 flag; u8 id; u8 pad2[2]; };
-void func_00141928(u8* o, u8 id) asm("func_00141928");
-void func_00141928(u8* o, u8 id) {
+void mark_records_by_index(u8* o, u8 id) asm("mark_records_by_index");
+void mark_records_by_index(u8* o, u8 id) {
     s32 n = *(s32*)(o + 36);
     s32 i;
     for (i = 0; i < n; i++) {
@@ -300,8 +300,8 @@ void func_00141928(u8* o, u8 id) {
 
 // ---- 00141970 from src/anon/tiny_more.cpp
 namespace n00141970 {
-u32 func_00141970(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_00141970jjjj");
-u32 func_00141970(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 p = *(u32*)((u32)a0 + (0)); return *(u32*)((u32)p + (12)); }
+u32 vtable_get12(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z12vtable_get12jjjj");
+u32 vtable_get12(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 p = *(u32*)((u32)a0 + (0)); return *(u32*)((u32)p + (12)); }
 }  // namespace n00141970
 
 // ---- 00141980 from src/harata/libdk/octfile.cpp
@@ -446,7 +446,7 @@ struct Tree {
   u8 pad32[60-32]; u16* out; s32 mask; s32 val;
   u8 pad72[208-72]; u8 mode; u8 pad209; u8 b210; u8 b211;
 };
-s32 func_00145580(void*, void*) asm("func_00145580");
+s32 cmp_halfword_triples(void*, void*) asm("cmp_halfword_triples");
 s32 func_0031b940(Tree*, s32, s32*) asm("func_0031b940");
 static inline bool okf(Tree* t, s32* f) {
   if (t->mode == 1) return (*f & t->mask) != t->val;
@@ -460,19 +460,19 @@ static inline bool skf(Tree* t, s32* f) {
 void dk__OctCollFile__selectPolygon(Tree* t, s32 n, void* box, u16* cnt, s32 arg) asm("dk__OctCollFile__selectPolygon");
 void dk__OctCollFile__selectPolygon(Tree* t, s32 n, void* box, u16* cnt, s32 arg) {
   TNode* nd = &t->nodes[n];
-  if (!func_00145580(nd->box, box)) return;
+  if (!cmp_halfword_triples(nd->box, box)) return;
 
   s32 ne = nd->end;
   for (s32 i = nd->first; i < ne; i++) {
     TItem* it = &t->items[i];
-    if (it->on && func_00145580(it, box)) {
+    if (it->on && cmp_halfword_triples(it, box)) {
       s32 end = it->hi;
       for (s32 j = it->lo; j < end; j++) {
         TLeaf* lf = &t->leafs[j];
         s32* f = &t->flags[lf->idx];
         if (okf(t, f)) {
           if (skf(t, f) || func_0031b940(t, arg, f)) {
-            if (lf->c == 0xffff || func_00145580(&t->boxes[lf->c], box)) {
+            if (lf->c == 0xffff || cmp_halfword_triples(&t->boxes[lf->c], box)) {
               if (*cnt >= 1023) return;
               t->out[*cnt] = j;
               (*cnt)++;
@@ -586,8 +586,8 @@ struct SegN { V4n a, b; };
 struct BoxN { V4n a, b; };
 struct ObjN { u8 pad[80]; M4n m80; M4n m144; u8 pad2[1]; u8 b209; };
 void func_00144618(BoxN*, SegN*) asm("func_00144618");
-void func_00144e30(V4n*) asm("func_00144e30");
-u32 func_00141970(ObjN*) asm("func_00141970");
+void zero_6_halfwords(V4n*) asm("zero_6_halfwords");
+u32 vtable_get12(ObjN*) asm("vtable_get12");
 void func_00144e50(V4n*, BoxN*, u32) asm("func_00144e50");
 void func_00141980(ObjN*, u8*) asm("func_00141980");
 void dk__OctCollFile__selectPolygon(ObjN*, s32, V4n*, u16*, s32) asm("dk__OctCollFile__selectPolygon");
@@ -607,8 +607,8 @@ s32 dk__OctCollFile__intersectLine(ObjN* o, SegN* ray, V4n* out, u16* id, s32 ma
     BoxN box;
     func_00144618(&box, &s);
     V4n b;
-    func_00144e30(&b);
-    func_00144e50(&b, &box, func_00141970(o));
+    zero_6_halfwords(&b);
+    func_00144e50(&b, &box, vtable_get12(o));
     u16 r = 0;
     u8 buf[2048];
     func_00141980(o, buf);
@@ -867,8 +867,8 @@ namespace n00142848 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Seg { V4 a, b; };
 void func_00144490(Seg*, f32, f32, f32, f32, f32, f32) asm("func_00144490");
-void func_00144e30(V4*) asm("func_00144e30");
-u32 func_00141970(u8*) asm("func_00141970");
+void zero_6_halfwords(V4*) asm("zero_6_halfwords");
+u32 vtable_get12(u8*) asm("vtable_get12");
 void func_00144e50(V4*, Seg*, u32) asm("func_00144e50");
 void func_00141c18(u8*, s32, s32, s32, s32) asm("func_00141c18");
 void dk__OctCollFile__selectPolygon(u8*, s32, V4*, u16*, s32) asm("dk__OctCollFile__selectPolygon");
@@ -878,8 +878,8 @@ u16 dk__OctCollFile__selectDownAllPolygon(u8* o, u8* p)
     Seg a;
     V4 b;
     func_00144490(&a, *(f32*)(p + 48), *(f32*)(p + 52) - *(f32*)(p + 108), *(f32*)(p + 56), *(f32*)(p + 48), *(f32*)(p + 52) + 320000.0f, *(f32*)(p + 56));
-    func_00144e30(&b);
-    func_00144e50(&b, &a, func_00141970(o));
+    zero_6_halfwords(&b);
+    func_00144e50(&b, &a, vtable_get12(o));
     u16 r = 0;
     func_00141c18(o, 0, 0, 0, 0);
     dk__OctCollFile__selectPolygon(o, 0, &b, &r, 15);
@@ -889,12 +889,12 @@ u16 dk__OctCollFile__selectDownAllPolygon(u8* o, u8* p)
 
 // ---- 00142900 from src/anon/batch_w15.cpp
 namespace n00142900 {
-int func_00141970(void*, u32) asm("func_00141970");
+int vtable_get12(void*, u32) asm("vtable_get12");
 void func_001450e8(void*, int, u32) asm("func_001450e8");
 void func_00142900(u8* p, u32 a, u32 b) asm("func_00142900");
 void func_00142900(u8* p, u32 a, u32 b) {
     u8* q = *(u8**)(p + 4);
-    int r = func_00141970(p, a);
+    int r = vtable_get12(p, a);
     func_001450e8(q + 16, r, b);
 }
 }  // namespace n00142900

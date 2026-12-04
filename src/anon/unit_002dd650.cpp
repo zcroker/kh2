@@ -264,7 +264,7 @@ union Word { f32 f; u32 u; };
 // 001c7f10: constructor; registers itself in a two-slot table
 // 0x1c7f10: moved to src/yasui/libys/summon.cpp
 
-void func_002cfeb0(u8*, void*, s32, s32) asm("func_002cfeb0");
+void obj_init_field1416_bit800(u8*, void*, s32, s32) asm("obj_init_field1416_bit800");
 // obj_init_field1416_bit800
 extern u8 D_00362b68[] asm("D_00362b68");
 /*TARGET 002dd9e0*/
@@ -273,7 +273,7 @@ void func_002dd9e0(u8* o, Word* p, s32 c) asm("func_002dd9e0");
 // 002dd9e0: constructor
 void func_002dd9e0(u8* o, Word* p, s32 c)
 {
-    func_002cfeb0(o, p, 3, c);  // obj_init_field1416_bit800
+    obj_init_field1416_bit800(o, p, 3, c);  // obj_init_field1416_bit800
     *(u8**)o = D_00362b68;
     *(f32*)(o + 2840) = 300.0f;
     switch (p->u) {
@@ -288,14 +288,14 @@ void func_002dd9e0(u8* o, Word* p, s32 c)
 // 002dda88 (was src/anon/batch_w68.cpp)
 namespace n002dda88 {
 /* ---- 002dda88 ---- */
-void func_002cfeb0(void*, void*, u32, u32) asm("func_002cfeb0");
+void obj_init_field1416_bit800(void*, void*, u32, u32) asm("obj_init_field1416_bit800");
 // obj_init_field1416_bit800
 extern void* D_00362b68 asm("D_00362b68");
 union U20 { u32 id; f32 f; };
 /*TARGET 002dda88*/
 void Ti__MGJumpGimObj__MGJumpGimObj(u8* o, U20* a1, u32 a2) asm("Ti__MGJumpGimObj__MGJumpGimObj");
 void Ti__MGJumpGimObj__MGJumpGimObj(u8* o, U20* a1, u32 a2) {
-    func_002cfeb0(o, a1, 3, a2);  // obj_init_field1416_bit800
+    obj_init_field1416_bit800(o, a1, 3, a2);  // obj_init_field1416_bit800
     *(u32*)o = (u32)&D_00362b68;
     *(f32*)(o + 2840) = 300.0f;
     switch (a1->id) {

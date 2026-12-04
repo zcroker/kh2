@@ -152,7 +152,7 @@ void func_0023f848(W1722LayFile*) asm("func_0023f848");
 void func_0023fa08(W1722LayFile*, s32) asm("func_0023fa08");
 s32 func_0023f948(W1722LayFile*, s32) asm("func_0023f948");
 s32 func_0023f908(W1722LayFile*, s32) asm("func_0023f908");
-s32 func_002c83a8(W1722Menu*, s32) asm("func_002c83a8");
+s32 halfword_375540_b(W1722Menu*, s32) asm("halfword_375540_b");
 void Tz__Layout__create(W1722Lay*, s32, s32, s32, s32, s32) asm("Tz__Layout__create");
 void Tz__Layout__SetImageCache(W1722Lay*) asm("Tz__Layout__SetImageCache");
 void Tz__Layout__setNextNum(W1722Lay*, s32) asm("Tz__Layout__setNextNum");
@@ -168,7 +168,7 @@ void func_00139620(W1722Sprite*) asm("func_00139620");
 s32 worldmap__Key__get(s32) asm("worldmap__Key__get");
 void dk__WM_LANDING_INFO__setupKey(W1722Menu*, s32) asm("dk__WM_LANDING_INFO__setupKey");
 void dk__Sprite__create(W1722Sprite*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
-u8* func_001c0c18(void) asm("func_001c0c18");
+u8* get_global_35c638(void) asm("get_global_35c638");
 s32 dk__WM_LANDING__makeNumber(s32, s32, s32*) asm("dk__WM_LANDING__makeNumber");
 void func_001396b0(W1722Sprite*) asm("func_001396b0");
 void func_0031a260(W1722Sprite*, s32) asm("func_0031a260");
@@ -255,9 +255,9 @@ void func_002c7108(W1722Menu* self, s32 kind) {
     func_0023fa08(&lf, self->cache);
     gra = func_0023f948(&lf, 0);
     mes = func_0023f908(&lf, 0);
-    Tz__Layout__create(&self->lay, 0x7581, gra, mes, func_002c83a8(self, 0), 0);
+    Tz__Layout__create(&self->lay, 0x7581, gra, mes, halfword_375540_b(self, 0), 0);
     Tz__Layout__SetImageCache(&self->lay);
-    Tz__Layout__setNextNum(&self->lay, func_002c83a8(self, 2));
+    Tz__Layout__setNextNum(&self->lay, halfword_375540_b(self, 2));
     func_00139570(&self->lay);
     self->unit = func_0023c4b8(func_0023f1b0(&self->lay), 1);
     self->image = func_00236ca8(*(s32*)((u8*)func_0023f1b0(&self->lay) + 0x28), 1);
@@ -280,7 +280,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
     dk__Sprite__create(base, 0x7585, self->unit, self->image, 0x41, 0xc9);
     base->m188 = 0x42;
 
-    dk__WM_LANDING__makeNumber(func_001c0c18()[kind], 2, digA);
+    dk__WM_LANDING__makeNumber(get_global_35c638()[kind], 2, digA);
     {
         s32 x = 0;
         s32 j;
@@ -397,7 +397,7 @@ void func_0023f848(W1722LayFile*) asm("func_0023f848");
 void func_0023fa08(W1722LayFile*, s32) asm("func_0023fa08");
 s32 func_0023f948(W1722LayFile*, s32) asm("func_0023f948");
 s32 func_0023f908(W1722LayFile*, s32) asm("func_0023f908");
-s32 func_002c83a8(W1722Menu*, s32) asm("func_002c83a8");
+s32 halfword_375540_b(W1722Menu*, s32) asm("halfword_375540_b");
 void Tz__Layout__create(W1722Lay*, s32, s32, s32, s32, s32) asm("Tz__Layout__create");
 void Tz__Layout__SetImageCache(W1722Lay*) asm("Tz__Layout__SetImageCache");
 void Tz__Layout__setNextNum(W1722Lay*, s32) asm("Tz__Layout__setNextNum");
@@ -413,7 +413,7 @@ void func_00139620(W1722Sprite*) asm("func_00139620");
 s32 worldmap__Key__get(s32) asm("worldmap__Key__get");
 void dk__WM_LANDING_INFO__setupKey(W1722Menu*, s32) asm("dk__WM_LANDING_INFO__setupKey");
 void dk__Sprite__create(W1722Sprite*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
-u8* func_001c0c18(void) asm("func_001c0c18");
+u8* get_global_35c638(void) asm("get_global_35c638");
 s32 dk__WM_LANDING__makeNumber(s32, s32, s32*) asm("dk__WM_LANDING__makeNumber");
 void func_001396b0(W1722Sprite*) asm("func_001396b0");
 void func_0031a260(W1722Sprite*, s32) asm("func_0031a260");
@@ -500,9 +500,9 @@ void func_002c77b8(W1722Menu* self, s32 kind) {
     func_0023fa08(&lf, self->cache);
     gra = func_0023f948(&lf, 0);
     mes = func_0023f908(&lf, 0);
-    Tz__Layout__create(&self->lay, 0x7581, gra, mes, func_002c83a8(self, 0), 0);
+    Tz__Layout__create(&self->lay, 0x7581, gra, mes, halfword_375540_b(self, 0), 0);
     Tz__Layout__SetImageCache(&self->lay);
-    Tz__Layout__setNextNum(&self->lay, func_002c83a8(self, 2));
+    Tz__Layout__setNextNum(&self->lay, halfword_375540_b(self, 2));
     func_00139570(&self->lay);
     self->unit = func_0023c4b8(func_0023f1b0(&self->lay), 1);
     self->image = func_00236ca8(*(s32*)((u8*)func_0023f1b0(&self->lay) + 0x28), 1);
@@ -525,7 +525,7 @@ void func_002c77b8(W1722Menu* self, s32 kind) {
     dk__Sprite__create(base, 0x7585, self->unit, self->image, 0x41, 0xc9);
     base->m188 = 0x42;
 
-    dk__WM_LANDING__makeNumber(func_001c0c18()[kind], 2, digA);
+    dk__WM_LANDING__makeNumber(get_global_35c638()[kind], 2, digA);
     {
         s32 x = 0;
         s32 j;

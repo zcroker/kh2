@@ -29,7 +29,7 @@ void sceVu0CopyVector(f32*, f32*);
 void sceVu0Normalize(f32*, f32*);
 f32 sceVu0InnerProduct(f32*, f32*);
 void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
-f32 func_002229a0(f32*);
+f32 vec3_length(f32*);
 f32 func_002229d8(f32*);
 
 void KeLnsLp_Update(ArgF0d8* a);  // 0x0021f0d8: definition moved into src/anon/unit_0021e988.cpp

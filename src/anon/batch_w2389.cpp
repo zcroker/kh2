@@ -33,14 +33,14 @@ extern s32 D_01e4c7a0;                 // globals_key
 void get_globals_init_once(void);              // get_globals_init_once
 void** __gthread_get_ee_key_value(void);            // __gthread_get_ee_key_value
 s32* __gthread_get_ee_key_use(void);              // __gthread_get_ee_key_use
-s32 func_003060f0(void);               // QueryIntrContext
+s32 ee_intr_disabled(void);               // QueryIntrContext
 s32 func_00305510(void);               // GetThreadId
 void* malloc(u32);              // malloc
 void std__terminate(void) __attribute__((noreturn)); // std::terminate
 
 static inline s32 w2389_tid(void)
 {
-    if (func_003060f0() == 1) return 0;
+    if (ee_intr_disabled() == 1) return 0;
     return func_00305510();
 }
 

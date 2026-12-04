@@ -73,8 +73,8 @@ s32 YS__OBJ__is_hit_bg(Obj* o) {
 
 // ---- 0019bb18 from src/anon/tiny_auto80_queue.cpp
 namespace n0019bb18 {
-u32 func_0019bb18(u32 a0) asm("_Z13func_0019bb18j");
-u32 func_0019bb18(u32 a0) {                   
+u32 obj_is_blocked(u32 a0) asm("_Z14obj_is_blockedj");
+u32 obj_is_blocked(u32 a0) {                   
     u32 v0 = 0u;
     u32 t7 = YS_OBJ(a0)->flags_108;
     t7 = (u32)(t7 & 0x0002u);
@@ -1007,7 +1007,7 @@ s32 func_00190140(W1720Rec*) asm("func_00190140");
 void func_00190920(W1720Rec*, s32, W1720Owner*) asm("func_00190920");
 W1720Rec YS__TARGET__change(f32, W1720Rec*, W1720Owner*) asm("YS__TARGET__change");
 W1720Rec YS__TARGET__change_dir(W1720Rec*, W1720Owner*, void*) asm("YS__TARGET__change_dir");
-W1720Ent* func_00167bf0(s32) asm("func_00167bf0");
+W1720Ent* entry384_get(s32) asm("entry384_get");
 s32 YS__OBJ__is_hit_attack(s32) asm("YS__OBJ__is_hit_attack");
 s32 YS__OBJ__can_lockon(s32) asm("YS__OBJ__can_lockon");
 void func_0019ca90(W1720Obj*, s32, W1720Rec*) asm("func_0019ca90");
@@ -1023,7 +1023,7 @@ void YS__LOCKON__check_lockon(W1720Obj* self) {
     s32 next = -1;
     W1720Rec rec;
     func_00190128(&rec);
-    W1720Ent* ent = func_00167bf0(0);
+    W1720Ent* ent = entry384_get(0);
     s32 state = self->state;
     switch (state) {
     case 0:
@@ -1818,7 +1818,7 @@ W2397Elem* W2397Obj_select(W2397Obj*, u32, W2397Elem*) asm("_ZN2YS3OBJ16select_c
 s32 func_0019bdc8(W2397Obj*, u32, u32) asm("func_0019bdc8");
 u16* YS__RC_SEARCHER__get_command_elem(W2397Coll*, u32) asm("YS__RC_SEARCHER__get_command_elem");
 void YS__COLLISION__set(W2397Col*, W2397Obj*, W2397Elem*) asm("YS__COLLISION__set");
-s32 func_0018a550(W2397Col*, W2397Col*) asm("func_0018a550");
+s32 state_dispatch_0_1_3(W2397Col*, W2397Col*) asm("state_dispatch_0_1_3");
 void func_00190128(W2397Tgt*) asm("func_00190128");
 void W2397Tgt_set_obj(W2397Tgt*, W2397Obj*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 s32 W2397Coll_draw(W2397Coll*, u16*) asm("_ZN2YS9COLLISION4drawEji");
@@ -1844,7 +1844,7 @@ void YS__RC_SEARCHER__check_obj(W2397Coll* self, W2397Obj* obj) {
         if (!e) continue;
         W2397Col c;
         YS__COLLISION__set(&c, obj, el);
-        if (!func_0018a550(&c, &self->col)) continue;
+        if (!state_dispatch_0_1_3(&c, &self->col)) continue;
         W2397V d = c.b - *cb;
         d.y = 0;
         s32 dist = (s32)d.normalize();
@@ -1902,7 +1902,7 @@ void func_00190128(E4Tgt*) asm("func_00190128");
 E4Ent* YS__ATTACK__EachMagic(E4Ent*) asm("YS__ATTACK__EachMagic");
 E4Prm* YS__RC_SEARCHER__get_command_elem(E4Self*, u32) asm("YS__RC_SEARCHER__get_command_elem");
 void e4_make(E4Hit*, s32, f32, f32) asm("_ZN2YS9COLLISION4makeEiff");
-s32 func_0018a550(E4Hit*, E4Hit*) asm("func_0018a550");
+s32 state_dispatch_0_1_3(E4Hit*, E4Hit*) asm("state_dispatch_0_1_3");
 void func_001908c0(E4Tgt*, E4Ent*, u32) asm("func_001908c0");
 E4V YS__TARGET__get_pos(E4Tgt*) asm("YS__TARGET__get_pos");
 s32 e4_draw(E4Self*, E4Prm*) asm("_ZN2YS9COLLISION4drawEji");
@@ -1927,7 +1927,7 @@ void YS__RC_SEARCHER__check_magic(E4Self* self)
         if (!p) continue;
         e4_make(&hit, 0, e->f11c, e->f120);
         hit.v = e->pa + e->pb;
-        if (!func_0018a550(&hit, &self->hit)) continue;
+        if (!state_dispatch_0_1_3(&hit, &self->hit)) continue;
         func_001908c0(&tgt, e, e->f114);
         d = YS__TARGET__get_pos(&tgt) - self->hit.v;
         d.y = 0.0f;
@@ -1997,13 +1997,13 @@ extern "C" const u16 D_0036d400[4] = { 0x19, 0x9f, 0xa0, 0x17f };
 
 // ---- 0019e6e8 from src/anon/batch_w37.cpp
 namespace n0019e6e8 {
-s32 func_001a2478(void*) asm("func_001a2478");
+s32 count_div4_compare(void*) asm("count_div4_compare");
 u8 func_0019e848(void*, void*, void*, u32) asm("func_0019e848");
 extern u8 D_0036d3f0[] asm("D_0036d3f0");
 u8 func_0019e6e8(void* a, u8* b) asm("func_0019e6e8");
 u8 func_0019e6e8(void* a, u8* b) {
     void* t = YS_OBJ(b)->sheet;
-    if (!t || !func_001a2478(t)) return 0;
+    if (!t || !count_div4_compare(t)) return 0;
     return func_0019e848(a, b, D_0036d3f0, 5);
 }
 }  // namespace n0019e6e8

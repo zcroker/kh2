@@ -5,7 +5,7 @@ s32 func_00139d78(void*);
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32);
 void func_0028d980(void*, s32, s32, s32, s32, s32, s32, s32, s32);
 void Tz__ItemPicDraw__SetData(s32, s32, s32, s32, s32, s32, s32);
-void func_00281e70(void*);
+void store_global_and_clear_flag(void*);
 void func_0025f7d8(void);
 s32 func_00257070(s32);
 s32 func_00257130(void);

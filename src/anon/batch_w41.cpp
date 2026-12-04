@@ -25,7 +25,7 @@ u8 WORLDMAP__getGumiStageEntrance(void);
 struct W41VObj { void (**vt)(W41VObj*); };
 W41VObj* func_00102c80(void);
 
-u64* func_00133ba0(u32, u32, u32);  // forward_sub24_to_1337f0
+u64* forward_sub24_to_1337f0(u32, u32, u32);  // forward_sub24_to_1337f0
 f32 func_002f8ad0(f32, f32);
 
 struct W41Node { u32 f0; W41Node* next; u32 f8, fc; u32 key; };
@@ -61,7 +61,7 @@ void func_002fd188(void (*)(void));  // pool_alloc_block
 struct W41VObj2 { void** vt; };
 extern W41VObj2* D_00361f60_obj asm("D_00361f60");
 extern u32 D_00361f60;
-u32 func_002cebb0(void);  // get_global_361f60
+u32 get_global_361f60(void);  // get_global_361f60
 
 s32 func_00180cd0(u8*);
 s32 func_001805a8(u8*, u32);
@@ -234,7 +234,7 @@ extern "C" {
 void DeleteAll(...) asm("_ZN2Tz10MenuCursor9DeleteAllEz");
 extern s32 D_0035f404;
 extern u32 D_0035f410;
-void func_0028cdb8(s32);  // record408_alloc_init
+void record408_alloc_init(s32);  // record408_alloc_init
 // 0028ce38: moved to src/anon/unit_0028c878.cpp
 
 u8* func_00103eb0(void);
@@ -274,7 +274,7 @@ void YS__UNIT__SetPlayer(u32);  // store_global_35ed04
 void YS__VOICE_IOP__dtor(u8*);
 void YS__OBJ_ATTACK__clear(u8*);  // array8_free_slots
 void func_001c0248(u8*);
-void func_00319fb0(u8*);  // big_obj_dtor
+void big_obj_dtor(u8*);  // big_obj_dtor
 void Ti__MGPlayer__dtor(u8* p);  // 0x002d0fb0: definition moved into src/anon/unit_002cf260.cpp
 
 u8* func_002dc7c8(u8*);
@@ -298,6 +298,6 @@ void func_00239700(u8*);
 void func_0014b920(u8*);
 void func_0031be70(u8* p);  // 0x0031be70: definition moved into src/anon/unit_0031b9e0.cpp
 
-void func_0031e208(u32, u8* p, u32* flags, u32 v, u8* src);  // 0x0031e208: definition moved into src/anon/unit_0031b9e0.cpp
+void gpr_field_update(u32, u8* p, u32* flags, u32 v, u8* src);  // 0x0031e208: definition moved into src/anon/unit_0031b9e0.cpp
 
 }

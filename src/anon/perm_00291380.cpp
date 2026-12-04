@@ -18,7 +18,7 @@ union BD_VALUE
   void *p;
   u32 u;
 };
-u8 *func_002924d0();
+u8 *find_or_default_offset();
 u8 *YS__ITEM_TABLE__Get(u32);
 s32 func_002914a8(u32, u32);
 inline int inline_fn(u8 *arg0, int arg1)

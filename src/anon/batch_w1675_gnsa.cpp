@@ -119,9 +119,9 @@ extern "C" {
 extern f32 D_00349e10;
 extern f32 D_00349e18;
 extern f32 D_0034ed08;
-s32 func_0019bb18(W1675Obj*);
+s32 obj_is_blocked(W1675Obj*);
 void func_00183848(W1675Obj*, const W1675Vec&);
-s32 func_002cebb0(void);
+s32 get_global_361f60(void);
 void func_002cf170(W1675Obj*, const W1675Vec&, const W1675Vec&);
 s32 YS__OBJ__is_hit_bg(W1675Obj*);
 void W1675_PrepareBg(W1675Obj*) asm("_ZN2YS3OBJ20prepare_bg_collisionEv");

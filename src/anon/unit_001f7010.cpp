@@ -11,7 +11,7 @@ struct Ctx { u8 pad[12]; s32* off; };
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
 extern Mgr* D_01d9e6e0 asm("D_01d9e6e0");
 s32 func_001f6eb8(V4*, f32*) asm("func_001f6eb8");
-f32 func_00222978(f32) asm("func_00222978");
+f32 vu_sqrt_f12(f32) asm("vu_sqrt_f12");
 void func_001f7010(u8* o, u8* in, Ctx* c) asm("func_001f7010");
 void func_001f7010(u8* o, u8* in, Ctx* c) {
     if (D_01d9ea9c != 0) return;
@@ -28,7 +28,7 @@ void func_001f7010(u8* o, u8* in, Ctx* c) {
     p.y = x;
     if (func_001f6eb8(&p, &ang)) r[2] = (s32)((double)(ang * 32768.0f) / 3.141592654);
     y = y * y + x * x;
-    p.x = func_00222978(y);
+    p.x = vu_sqrt_f12(y);
     p.y = -v[2];
     if (func_001f6eb8(&p, &ang)) r[0] = (s32)((double)(ang * 32768.0f) / 3.141592654);
 }

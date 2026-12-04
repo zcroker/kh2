@@ -360,8 +360,8 @@ u8 func_0018a250(Shape18a*, Shape18a*) asm("func_0018a250");
 u8 func_0018a318(Shape18a*, Shape18a*) asm("func_0018a318");
 u8 func_0018a420(Shape18a*, Shape18a*) asm("func_0018a420");
 u8 func_0018a4d8(Shape18a*, Shape18a*) asm("func_0018a4d8");
-s32 func_0018a550(Shape18a* a, Shape18a* b) asm("func_0018a550");
-s32 func_0018a550(Shape18a* a, Shape18a* b) {
+s32 state_dispatch_0_1_3(Shape18a* a, Shape18a* b) asm("state_dispatch_0_1_3");
+s32 state_dispatch_0_1_3(Shape18a* a, Shape18a* b) {
     switch (a->type) {
     case 0:
         switch (b->type) {
@@ -536,8 +536,8 @@ static inline void w270_vscale(W270V* d, const W270V* a, f32 s) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "f"(s) : "$8", "memory");
 }
 struct W270Sh { s32 type; f32 a; f32 b; u32 pad; W270V pos; };
-f32 func_0018a970(W270Sh* s, const W270V* q) asm("func_0018a970");
-f32 func_0018a970(W270Sh* s, const W270V* q) {
+f32 obj_get_distance(W270Sh* s, const W270V* q) asm("obj_get_distance");
+f32 obj_get_distance(W270Sh* s, const W270V* q) {
     f32 r = 0.0f;
     W270V d;
     W270V u;

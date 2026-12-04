@@ -92,14 +92,14 @@ extern void* D_0035f408 asm("D_0035f408");
 extern void* D_0035f40c asm("D_0035f40c");
 extern s32 D_0035f410 asm("D_0035f410");
 extern MCSave278* D_0035f414 asm("D_0035f414");
-void func_0028cdb8(s32) asm("func_0028cdb8");
+void record408_alloc_init(s32) asm("record408_alloc_init");
 // record408_alloc_init
 void DelArr278(void*) asm("_ZdaPv");
 void LoadDataFree278(...) asm("_ZdlPv");
 void Exit278() asm("_ZN2Tz10MenuCursor4ExitEv");
 void Exit278() {
     s32 i;
-    for (i = 0; i < D_0035f404; i++) func_0028cdb8(i);  // record408_alloc_init
+    for (i = 0; i < D_0035f404; i++) record408_alloc_init(i);  // record408_alloc_init
     if (D_0035f3fc) {
         delete[] D_0035f3fc;
         D_0035f3fc = 0;
@@ -195,8 +195,8 @@ typedef void (*VFn)(void*);
 s32 func_00139d78(void*) asm("func_00139d78");
 extern u8* D_0035f3fc asm("D_0035f3fc");
 extern u32 D_0035f410 asm("D_0035f410");
-void func_0028cdb8(s32 i) asm("func_0028cdb8");
-void func_0028cdb8(s32 i) {  // record408_alloc_init
+void record408_alloc_init(s32 i) asm("record408_alloc_init");
+void record408_alloc_init(s32 i) {  // record408_alloc_init
     if (func_00139d78(D_0035f3fc + i * 408)) {
         u8* o = (u8*)(i * 408 + (u32)D_0035f3fc);
         (*(VFn*)(*(u8**)o + 20))(o);
@@ -210,10 +210,10 @@ namespace n0028ce38 {
 void DeleteAll(...) asm("_ZN2Tz10MenuCursor9DeleteAllEz");
 extern s32 D_0035f404 asm("D_0035f404");
 extern u32 D_0035f410 asm("D_0035f410");
-void func_0028cdb8(s32) asm("func_0028cdb8");
+void record408_alloc_init(s32) asm("record408_alloc_init");
 // record408_alloc_init
 void DeleteAll(...) {
-    for (s32 i = 0; i < D_0035f404; i++) func_0028cdb8(i);  // record408_alloc_init
+    for (s32 i = 0; i < D_0035f404; i++) record408_alloc_init(i);  // record408_alloc_init
     D_0035f410 = 0;
 }
 }  // namespace n0028ce38
@@ -240,8 +240,8 @@ void Tz__MenuCursor__SetType(s32 i, u32 v) {  // slot_set_and_refresh
 // 0028cf10 (from src/anon/tiny_leaf.cpp)
 namespace n0028cf10 {
 extern u8 D_0035f408 asm("D_0035f408");
-u32 func_0028cf10(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0028cf10");
-u32 func_0028cf10(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_table_entry
+u32 get_table_entry(u32 a0, u32 a1, u32 a2, u32 a3) asm("get_table_entry");
+u32 get_table_entry(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_table_entry
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
     r4 = (u32)(r4 << 2);
     r14 = *(u32*)((u32)&D_0035f408);
@@ -1202,8 +1202,8 @@ u32 func_0028e4c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 0028e510 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e510 {
 u32 func_00139d78(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00139d78");
-u32 func_0028e510(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0028e510");
-u32 func_0028e510(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry_ptr_large
+u32 entry_ptr_large(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("entry_ptr_large");
+u32 entry_ptr_large(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry_ptr_large
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16, r17, r18;
     r16 = r5;
     r17 = r4;
@@ -1232,11 +1232,11 @@ void Tz__MultiSeq__setMultiNum(void* p, s16* a, s32 n, u32 a3) {
 // 0028e5e0 (from src/anon/batch_w43.cpp)
 namespace n0028e5e0 {
 s32 func_00139d78(void*) asm("func_00139d78");
-void func_0028e510(void*, s32, s32) asm("func_0028e510");
+void entry_ptr_large(void*, s32, s32) asm("entry_ptr_large");
 void Tz__MultiSeq__setMultiNextNum(void* a, s16* l, s32 n) asm("Tz__MultiSeq__setMultiNextNum");
 void Tz__MultiSeq__setMultiNextNum(void* a, s16* l, s32 n) {
     func_00139d78(a);
-    for (s32 i = 0; i < n; i++) func_0028e510(a, i, l[i]);
+    for (s32 i = 0; i < n; i++) entry_ptr_large(a, i, l[i]);
 }
 }  // namespace n0028e5e0
 

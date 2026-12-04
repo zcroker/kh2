@@ -43,7 +43,7 @@ void Tz__Select__SetCurrent(u32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent
 u32 func_0028af88(u32) asm("func_0028af88");
 void func_0028af18(u32, u32) asm("func_0028af18");
 void Tz__Select__SetPageMode(u32, s32) asm("Tz__Select__SetPageMode");
-void func_0028b248(u32, s32) asm("func_0028b248");
+void set_field28_half(u32, s32) asm("set_field28_half");
 void Tz__CmStat__UpdateHelpList(void) asm("Tz__CmStat__UpdateHelpList");
 void Tz__CmStat__UpdateTopListNum(void) asm("Tz__CmStat__UpdateTopListNum");
 void Tz__CmStat__UpdateHelpMess(void) asm("Tz__CmStat__UpdateHelpMess");
@@ -121,9 +121,9 @@ void Tz__CmStat__SetupHelp(void) {
     func_0028af18(D_0035f01c, en);
     func_0028af18(D_0035f020, en);
     Tz__Select__SetPageMode(D_0035f01c, 1);
-    func_0028b248(D_0035f01c, 10);
+    set_field28_half(D_0035f01c, 10);
     Tz__Select__SetPageMode(D_0035f020, 1);
-    func_0028b248(D_0035f020, 10);
+    set_field28_half(D_0035f020, 10);
     Tz__CmStat__UpdateHelpList();
     Tz__CmStat__UpdateTopListNum();
     Tz__CmStat__UpdateHelpMess();
@@ -147,10 +147,10 @@ s32 Tz__MenuBase__PadSE(s32, s32, s32, void*, s32) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(s32) asm("func_00242848");
 void func_00287da0() asm("func_00287da0");
 s32 func_00288040() asm("func_00288040");
-void func_00288018() asm("func_00288018");
+void global_zero_4dwords() asm("global_zero_4dwords");
 void func_00287c00(s32) asm("func_00287c00");
 void func_00287cc0(s32) asm("func_00287cc0");
-u32 func_00267248() asm("func_00267248");
+u32 global_ptr_by_flag32() asm("global_ptr_by_flag32");
 s32 func_00287c10() asm("func_00287c10");
 s32 func_00265b88() asm("func_00265b88");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
@@ -181,7 +181,7 @@ extern u8 D_0035f0e8 asm("D_0035f0e8");
 /*TARGET 00265018*/
 void Tz__CmStat__CtrlHelp(void) asm("Tz__CmStat__CtrlHelp");
 void Tz__CmStat__CtrlHelp(void) {
-    u32 sel = func_00267248();
+    u32 sel = global_ptr_by_flag32();
     D_0035f0e8 = 0;
     s32 st = func_00289380(sel);
     s32 mode = func_00287cd0();
@@ -258,7 +258,7 @@ void Tz__CmStat__CtrlHelp(void) {
                 break;
             }
         }
-        if (func_00288040()) func_00288018();
+        if (func_00288040()) global_zero_4dwords();
     }
 }
 }  // namespace n00265018

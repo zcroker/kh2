@@ -57,7 +57,7 @@ extern f32 D_00349e10 asm("D_00349e10");
 s32 YS__MOTION__id_to_num(struct Obj180*, s32) asm("YS__MOTION__id_to_num");
 s32 YS__MOTION__start_id(struct Obj180*, s32) asm("YS__MOTION__start_id");
 struct VObj* func_00180408(struct Obj180*, s32) asm("func_00180408");
-f32 func_002f8b00(f32, f32) asm("func_002f8b00");
+f32 to_2f9a38(f32, f32) asm("to_2f9a38");
 
 f32 YS__MOTION__walk_to_run(struct Obj180* o, s32 n, f32 x, f32 y) {
     s32 ok = (u32)(n - 1) < 2;
@@ -65,7 +65,7 @@ f32 YS__MOTION__walk_to_run(struct Obj180* o, s32 n, f32 x, f32 y) {
         f32 t = (o->base + D_00349e10 + x) / o->div;
         struct VObj* v = func_00180408(o, YS__MOTION__start_id(o, YS__MOTION__id_to_num(o, n)));
         f32 c = v->vt->get(v);
-        return func_002f8b00(c * t, c);
+        return to_2f9a38(c * t, c);
     }
     return y;
 }

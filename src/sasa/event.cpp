@@ -4,8 +4,8 @@ namespace sa {
 
 extern u32 D_0032bae0 asm("D_0032bae0");
 extern u8 D_00360000 asm("D_00360000");
-extern "C" u32 func_0014abb8(...);  // get_data_359840
-extern "C" u32 func_0014abc8(...);  // get_data_359950
+extern "C" u32 get_data_359840(...);  // get_data_359840
+extern "C" u32 get_data_359950(...);  // get_data_359950
 extern "C" void func_0014aa58(...);
 
 extern "C" u32 func_00197920(...) asm("_ZN2YS5EVENT6IsExecEv");

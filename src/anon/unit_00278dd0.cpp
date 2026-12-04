@@ -15,7 +15,7 @@ void func_00287c30(void) asm("func_00287c30");
 s32 func_00287cd0(void) asm("func_00287cd0");
 void func_00287da0(void) asm("func_00287da0");
 void func_00287f90(s32) asm("func_00287f90");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 s32 func_00288040(void) asm("func_00288040");
 void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
 extern s32 D_0035f01c asm("D_0035f01c");
@@ -102,7 +102,7 @@ void Tz__CmAbility__CtrlAbility(void) {
         }
     }
     if (func_00288040()) {
-        func_00288018();
+        global_zero_4dwords();
     }
 }
 }  // namespace n00278dd0

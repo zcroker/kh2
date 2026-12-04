@@ -64,8 +64,8 @@ struct Sphere { V c; f32 r; };
 struct Seg { V a, b; Seg() {} Seg(const V& x, const V& y) { a = x; b = y; } };
 struct BB { u16 h[6]; } __attribute__((aligned(16)));
 extern "C" {
-void func_00144e30(V*);
-u32 func_00141970(Obj*);
+void zero_6_halfwords(V*);
+u32 vtable_get12(Obj*);
 void func_00144e50(V*, Aab*, u32);
 void func_00141980(Obj*, u8*);
 void func_00141c18(Obj*, s32, s32, s32, s32);

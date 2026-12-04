@@ -35,7 +35,7 @@ void Tz__Select__SetSelectTop(s32, s32);
 void jm_hide(s32) asm("_ZN2Tz6Jiminy13SetHideCursorEb");
 void sel_dis(s32, s32) asm("_ZN2Tz6Select16SetDisableButtonEj");
 void Tz__Select__SetPageMode(s32, s32);
-void func_0028b248(s32, s32);
+void set_field28_half(s32, s32);
 extern s32 D_0035f200;
 extern s32* D_0035f600;
 static inline s32 GetImg77(s32 i, void* self) { return yi_img(self, i); }

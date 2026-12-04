@@ -360,9 +360,9 @@ namespace n00236788 {
 void func_00236830(void*) asm("_Z13func_00236830Pv");
 /*TARGET 00236788*/
 // 0x002330b0: definition moved into src/anon/unit_00232f08.cpp
-void func_00236788(BD_VALUE* bd) asm("_Z13func_00236788P8BD_VALUE");
+void to_236830(BD_VALUE* bd) asm("_Z9to_236830P8BD_VALUE");
 // 0x002330b0: definition moved into src/anon/unit_00232f08.cpp
-void func_00236788(BD_VALUE* bd) { func_00236830(bd); }
+void to_236830(BD_VALUE* bd) { func_00236830(bd); }
 }  // namespace n00236788
 
 // 002367a0 (was src/anon/batch_w7.cpp)

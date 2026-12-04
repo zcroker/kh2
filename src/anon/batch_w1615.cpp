@@ -21,9 +21,9 @@ struct G1615 {
 union GU1615 { G1615* p; s16 h; };
 extern GU1615 D_0035f638;
 void* func_00167f18(s32);
-void func_00323af8(B1615*, void*);
+void obj_copy_48_bytes(B1615*, void*);
 s32 func_00288040(void);
-P1615* func_00288008(void);
+P1615* get_global_36f7d4(void);
 u32* Tz__JmPuzzle__GetImageInfo(s32);
 
 s32 Tz__JmPuzzle__CtrlPad(void);  // 0x002b0950: definition moved into src/anon/unit_002b0950.cpp

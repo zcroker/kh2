@@ -45,7 +45,7 @@ void func_0016bae8(u32, u8*, u16, u8*);
 void func_0016bd60(u8*, s32);
 u32 func_00177860(u8*);
 s32 YS__ABILITY__get_level(u32, s32);
-u8* func_001ce300(s32);  // to_1ce2a0_index_minus1
+u8* to_1ce2a0_index_minus1(s32);  // to_1ce2a0_index_minus1
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 void YS__SACRIFICE__StartPart(u16, f32);
 u32 YS__SUMMON__Appear(u32, f32);
@@ -59,8 +59,8 @@ void func_0013b3f8(void);
 void func_0013a4a8(void);
 s32 func_00158450(void*);
 s32 func_001584a0(void*);
-void func_0013fda0(void*);
-void func_0013fdc8(void*);
+void obj_clamp_min(void*);
+void obj_clamp_max(void*);
 void func_0031bc58(void*);
 void dk__COUNTER__create(void*, u32, u32, u32, u32, u32, u32, u32, u32);
 void YS__SHEET__Free(u32);
@@ -325,7 +325,7 @@ extern u8 D_00347e60[];
 extern "C" {
 void func_00239700(u8*);
 void Tz__MultiSeq__MultiSeq(void*);  // obj_ctor_36f440
-void func_00258d40(u32, u32);
+void set_short_pair(u32, u32);
 
 static inline void* Alloc82(u32 n) { Alloc0014* h = D_00347f80->heap; return h->vt->alloc(h, n, 0); }
 

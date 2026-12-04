@@ -8,7 +8,7 @@ s32 func_00276348(void);
 s32 func_002766d0(void);
 s32 Tz__SelHist__isExist(s32);
 void Tz__SelHist__Create(s32, s32, s32);
-s32 func_002b3b60(s32);
+s32 halfword_table_374cb0(s32);
 void Tz__JmPuzzle__ChkImageInfo(void);
 void Tz__JmPuzzle__UpdateSelList(void);
 struct E { u32 flags; u8 pad[32]; };
@@ -28,7 +28,7 @@ void func_002891f0(s32, s32, s32, s32, s32);
 void func_0028af90(s32, s32);
 void Tz__Select__SetSelectTop(s32, s32);
 void func_0028b218(s32, s32);
-void func_0028b248(s32, s32);
+void set_field28_half(s32, s32);
 void func_002b1a00(void);
 void func_002766b0(s32);
 void func_00287cc0(s32);
@@ -43,7 +43,7 @@ void Tz__JmPuzzle__SetupSel(void) {
     b = func_002766d0();
     Tz__JmPuzzle__ChkImageInfo();
     if (!Tz__SelHist__isExist(1)) {
-        Tz__SelHist__Create(1, func_002b3b60(0), 0);
+        Tz__SelHist__Create(1, halfword_table_374cb0(0), 0);
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) arr[i][j] = 2;
@@ -85,7 +85,7 @@ void Tz__JmPuzzle__SetupSel(void) {
     Tz__Select__SetSelectTop(D_0035f200, 0);
     if (cnt >= 2) {
         func_0028b218(D_0035f200, 1);
-        func_0028b248(D_0035f200, 10);
+        set_field28_half(D_0035f200, 10);
     }
     Tz__JmPuzzle__UpdateSelList();
     func_002b1a00();

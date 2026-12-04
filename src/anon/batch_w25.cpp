@@ -24,12 +24,12 @@ void dk__COMMAND_DRAW__resetCommandImageTask(u32 a);  // 0x0013d750: definition 
 
 struct E20 { u8 pad[16]; u8 flag; u8 id; u8 pad2[2]; };
 // Flags every 20-byte entry whose id matches.
-void func_00141928(u8* o, u8 id);  // 0x00141928: definition moved into src/anon/unit_00141458.cpp
+void mark_records_by_index(u8* o, u8 id);  // 0x00141928: definition moved into src/anon/unit_00141458.cpp
 
 struct S384 { u8 d[384]; };
 extern S384 D_0034d3c0[];
 void sceDbcInit(void);
-void func_002f5c70(u32);
+void slots_reset(u32);
 void pad_port_init(S384*, s32);
 // 00167b98: moved to src/anon/unit_00167358.cpp
 

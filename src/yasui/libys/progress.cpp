@@ -99,7 +99,7 @@ void func_00196710(u32) asm("func_00196710");
 void func_001a9140(s32, u32) asm("func_001a9140");
 void func_001814b8(u32) asm("func_001814b8");
 void YS__MENUFLAG__Set(u32) asm("YS__MENUFLAG__Set");
-u8* func_001b6d70(s32) asm("func_001b6d70");
+u8* table_entry_ptr_b(s32) asm("table_entry_ptr_b");
 void YS__PROGRESS__CheckPooh(s32) asm("YS__PROGRESS__CheckPooh");
 void YS__PROGRESS__CheckLM(void) asm("YS__PROGRESS__CheckLM");
 void func_001817f0(s32) asm("func_001817f0");
@@ -156,7 +156,7 @@ void W3721_SetFlag(s32 flag) {
                 if (!W3721_CheckFlag(a[i])) W3721_SetFlag(a[i]);
             break;
         case 13: {
-            u8* p = func_001b6d70(world);
+            u8* p = table_entry_ptr_b(world);
             p[1] = a[0] >> 8;
             p[2] = a[0];
             break;

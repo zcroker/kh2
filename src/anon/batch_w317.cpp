@@ -29,7 +29,7 @@ void pppKeHitChkPxB(u8* self, W317P* p, W317Q* q);  // 0x001fc320: definition mo
 
 s32 func_0013cb90(void);
 u32 YS__COMMAND_ELEM__Get(u32);
-s32 func_0013b988(u8*, W317H*, u32, s32, s32, s32);  // table_by_arg_flags
+s32 table_by_arg_flags(u8*, W317H*, u32, s32, s32, s32);  // table_by_arg_flags
 u32 func_00192048(u32);
 void dk__COMMAND_DRAW__open(u8*, s32, s32, void*, u32, s32, s32, u32, f32, u32, s32);
 void func_0013c820(u8*, s32);

@@ -149,10 +149,10 @@ namespace n0011c2d0 {
 /*TARGET 0011c2d0*/
 // 0x0011bdc0: definition moved into src/anon/unit_0011b3f8.cpp
 
-void func_0011c2d0(KnModelObj* a0) asm("_Z13func_0011c2d0Ph");
+void obj_clear_16_onwards(KnModelObj* a0) asm("_Z20obj_clear_16_onwardsPh");
 // 0x0011bdc0: definition moved into src/anon/unit_0011b3f8.cpp
 
-void func_0011c2d0(KnModelObj* a0) {  // obj_clear_16_onwards
+void obj_clear_16_onwards(KnModelObj* a0) {  // obj_clear_16_onwards
     a0->allocator = 0;
     a0->model = 0;
     a0->field_18 = 0;
@@ -714,12 +714,12 @@ void func_001070e8(Xf11cdf0*) asm("func_001070e8");
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 s32 func_00134278() asm("func_00134278");
 void draw_reset_bound_texture() asm("draw_reset_bound_texture");
-void func_00109340() asm("func_00109340");
+void to_109450_zero() asm("to_109450_zero");
 void* kn__VU1Draw__getContext() asm("kn__VU1Draw__getContext");
 void func_001344b8(s32) asm("func_001344b8");
 void kn__VU1Draw__getFogColor(u8*, u8*, u8*) asm("kn__VU1Draw__getFogColor");
 void kn__VU1DrawContext__setVU1DrawDefaultEnv(void*) asm("kn__VU1DrawContext__setVU1DrawDefaultEnv");
-s32 func_0010abb8(s32) asm("func_0010abb8");
+s32 get_and_set_global_34ed4(s32) asm("get_and_set_global_34ed4");
 s32 func_00109f58(s32, s32, u8) asm("func_00109f58");
 s32 func_00109ea8(s32, s32, u8) asm("func_00109ea8");
 void kn__VU1DrawContext__setPacket(void*, s32, u64, u64, s32, s32, u64, u64) asm("kn__VU1DrawContext__setPacket");
@@ -753,7 +753,7 @@ void func_0011cdf0(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0
     sceGsSyncPath(0, 0);
     s32 saved = func_00134278();
     draw_reset_bound_texture();
-    func_00109340();
+    to_109450_zero();
     void* pk = kn__VU1Draw__getContext();
     func_001344b8(64);
     u8 rgb[3];
@@ -767,7 +767,7 @@ void func_0011cdf0(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0
     kn__VU1DrawContext__setVU1DrawDefaultEnv(pk);
     s32 mode = 5;
     if (m->seq->id != 2) mode = 7;
-    s32 old = func_0010abb8(mode);
+    s32 old = get_and_set_global_34ed4(mode);
     {
     s32 a = func_00109f58(mode, m->seq->p4, desc->b7);
     s32 b = func_00109ea8(mode, m->seq->p4, desc->b7);
@@ -785,7 +785,7 @@ void func_0011cdf0(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0
     if (!m->draw(&s->world, tbl, &d, s->base, s->p56, 0, xf)) {
         mode = 8;
         if (m->seq->id != 2) mode = 11;
-        func_0010abb8(mode);
+        get_and_set_global_34ed4(mode);
         s32 a2 = func_00109f58(mode, m->seq->p4, desc->b7);
         s32 b2 = func_00109ea8(mode, m->seq->p4, desc->b7);
         kn__VU1DrawContext__setPacket(pk, 63, desc->a16 | ((u64)-1 << 56), desc->a24 | ((u64)1 << 32), b2, a2,
@@ -795,7 +795,7 @@ void func_0011cdf0(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0
     }
     kn__VU1DrawContext__setSystemDefaultEnv(pk);
     func_001342a8();
-    func_0010abb8(old);
+    get_and_set_global_34ed4(old);
     sceDmaSend(func_00133d38(), saved);
     sceGsSyncPath(0, 0);
 }
@@ -1307,14 +1307,14 @@ namespace n0011e260 {
 // 0011e260: attach a chunk list, then process element 0 and every (0, i) pair.
 void* kn__getTextureData(void*, s32) asm("kn__getTextureData");
 // entry_get_by_index
-void* func_00132018(void*) asm("func_00132018");
+void* entry_ptr_from_header(void*) asm("entry_ptr_from_header");
 // entry_ptr_from_header
 void func_0011e410(void*, void*) asm("func_0011e410");
 void kn__ModelObj__addAnimation(void*, void*) asm("kn__ModelObj__addAnimation");
 void kn__ModelObj__synchronizeAnimation(void*, void*, void*) asm("kn__ModelObj__synchronizeAnimation");
 struct ChunkList { s16 tag; s16 pad; u32 n; };
 struct ChunkUser { u8 pad[52]; ChunkList* list; };
-static inline void* ChunkAt(ChunkList* c, s32 i) { return func_00132018(kn__getTextureData(c, i)); }
+static inline void* ChunkAt(ChunkList* c, s32 i) { return entry_ptr_from_header(kn__getTextureData(c, i)); }
 /*TARGET 0011e260*/
 void func_0011e260(ChunkUser* self, ChunkList* c) asm("func_0011e260");
 void func_0011e260(ChunkUser* self, ChunkList* c)
@@ -1896,8 +1896,8 @@ struct Obj0011eef8 {
     void* f14;
 };
 /*TARGET 0011eef8*/
-void func_0011eef8(void* a, Obj0011eef8* b) asm("func_0011eef8");
-void func_0011eef8(void* a, Obj0011eef8* b) {  // obj_init_and_call
+void obj_init_and_call(void* a, Obj0011eef8* b) asm("obj_init_and_call");
+void obj_init_and_call(void* a, Obj0011eef8* b) {  // obj_init_and_call
     b->fc = 0;
     b->f14 = a;
     b->f8 = 0;
@@ -2284,15 +2284,15 @@ struct Obj {
     u8* p264;
     u8* p268;
 };
-void func_0011c2d0(Obj*) asm("func_0011c2d0");
-void func_0011eef8(Mdl*, Obj*) asm("func_0011eef8");
+void obj_clear_16_onwards(Obj*) asm("obj_clear_16_onwards");
+void obj_init_and_call(Mdl*, Obj*) asm("obj_init_and_call");
 Obj* func_0011f5d8(Mdl* mdl, Alloc* al) asm("func_0011f5d8");
 Obj* func_0011f5d8(Mdl* mdl, Alloc* al)
 {
     Hdr* h = mdl->hdr;
     u32 n = (mdl->size() + 15) & ~15;
     Obj* o = (Obj*)al->alloc(n + 304, __builtin_return_address(0));
-    func_0011c2d0(o);
+    obj_clear_16_onwards(o);
     o->p40 = 0;
     o->vis = (u8*)o + 304;
     o->p44 = 0;
@@ -2304,7 +2304,7 @@ Obj* func_0011f5d8(Mdl* mdl, Alloc* al)
     o->al = al;
     o->p264 = 0;
     o->p268 = 0;
-    func_0011eef8(mdl, o);
+    obj_init_and_call(mdl, o);
     return o;
 }
 }  // namespace g0011f5d8

@@ -113,8 +113,8 @@ u8* kn__getCamera(s32);  // buffer_get_by_index
 s32* dk__Obj2D__get2DPos(void*, M159*);
 s32 func_00158450(TcPad*);
 s32 func_001584a0(TcPad*);
-s32 func_0013fda0(TcCam*);
-void func_0013fdc8(TcCam*);
+s32 obj_clamp_min(TcCam*);
+void obj_clamp_max(TcCam*);
 f32 func_002f8ad0(f32, f32);  // atan2
 f32 func_0017ce10(f32);
 void* func_001584f8(TcPad*);
@@ -197,10 +197,10 @@ s32 func_00159f90(TcCam*, u32 clip) {
 void func_00159fd0(TcCam* b, TcPad* in, f32 dt) {
     if (func_00158450(in)) {
         D_0034aa84 = b->f72 -= in->speed * 8.0f * dt;
-        func_0013fda0(b);
+        obj_clamp_min(b);
     } else if (func_001584a0(in)) {
         D_0034aa84 = b->f72 += in->speed * 8.0f * dt;
-        func_0013fdc8(b);
+        obj_clamp_max(b);
     } else return;
     D_0034aa40.changed = 0;
 }
@@ -266,8 +266,8 @@ void dk::TargetCamera::updateTargetCamera(TcCam* self, TcVec* target, f32 t) {
     s32 id1 = checkVisibleObject(pos, D_0034aa30);
     s32 vis0 = func_00159f50(self, id0);
     s32 vis1 = func_00159f50(self, id1);
-    func_0013fda0(self);
-    func_0013fdc8(self);
+    obj_clamp_min(self);
+    obj_clamp_max(self);
     TcVec dir;
     TcVec a; a = cur;
     TcVec b; b = pos;

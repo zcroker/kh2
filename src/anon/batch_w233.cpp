@@ -14,7 +14,7 @@ extern "C" {
 extern u8 D_0034af40[];
 struct G { u8 p0[276]; u32 f114; u8 p1[48]; u32 f148; u32 f14c; };
 extern G D_0034b0e0;
-void func_00236788(void*);  // to_236830
+void to_236830(void*);  // to_236830
 u32 func_00239d30(void*, u32);
 s32 func_00239d10(void*);
 u32 func_0014aba8();
@@ -59,7 +59,7 @@ extern u8 D_01e4c798[];
 extern s32 D_01e4c7a0;
 u32* __gthread_get_ee_key_value();  // get_367918
 u32* __gthread_get_ee_key_use();  // get_data_369928
-s32 func_003060f0();  // ee_intr_disabled
+s32 ee_intr_disabled();  // ee_intr_disabled
 s32 func_00305510();
 u32 __cxa_get_globals_fast();  // 0x00316a50: definition moved into src/libsupc++/eh_globals.cpp
 }

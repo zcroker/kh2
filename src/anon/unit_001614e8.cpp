@@ -719,7 +719,7 @@ struct W1814Arg { u32 pad0; f32 f4; u32 pad8; u32 padc; s32 m10; };
 struct W1814Cur { u32 pad0; s32 id; };
 extern W1814Obj* D_0034c774 asm("D_0034c774");
 void TASK__kill(void*) asm("TASK__kill");
-void func_00102670(s32, W1814Obj*) asm("func_00102670");
+void to_1025f8(s32, W1814Obj*) asm("to_1025f8");
 W1814Obj* func_00102c18(s32, s32, void*) asm("func_00102c18");
 W1814Cur* func_00102c80(void) asm("func_00102c80");
 void func_001619e8(void) asm("func_001619e8");
@@ -732,7 +732,7 @@ void func_00161de0(void) asm("func_00161de0");
 void dk__Camera__crossFadeStartTask(W1814Arg* a) asm("dk__Camera__crossFadeStartTask");
 void dk__Camera__crossFadeStartTask(W1814Arg* a) {
     if (D_0034c774 != 0) {
-        func_00102670(func_00102c80()->id, D_0034c774);
+        to_1025f8(func_00102c80()->id, D_0034c774);
         func_001623b0();
     }
     if (a->m10 == 0) {
@@ -798,7 +798,7 @@ void func_00161f48_impl(u8 mode, f32 t) asm("_Z26dk__Camera__crossFadeStarti");
 TaskB* func_00102c18(s32, s32, void (*)(void)) asm("func_00102c18");
 struct TaskMgr { u32 pad; void* q; };
 TaskMgr* func_00102c80(void) asm("func_00102c80");
-void func_00102670(void*, TaskB*) asm("func_00102670");
+void to_1025f8(void*, TaskB*) asm("to_1025f8");
 // to_1025f8
 void dk__Camera__crossFadeStartTask(void) asm("dk__Camera__crossFadeStartTask");
 void dk__Camera__storeImageTask(void) asm("dk__Camera__storeImageTask");
@@ -817,7 +817,7 @@ void func_00161f48_impl(u8 mode, f32 t) {
         k->t = t + t;
         D_0034c770.v = 1;
         func_00102c18(1, 0x15f90, dk__Camera__storeImageTask);
-        if (D_0034c778) func_00102670(func_00102c80()->q, (TaskB*)D_0034c778);  // to_1025f8
+        if (D_0034c778) to_1025f8(func_00102c80()->q, (TaskB*)D_0034c778);  // to_1025f8
         D_0034c778 = func_00102c18(1, 0x16008, dk__Camera__singleAfter2CameraTask);
         ((TaskB*)D_0034c778)->fn = (void*)func_00161f38;
     } else {
@@ -834,8 +834,8 @@ void func_00161f48_impl(u8 mode, f32 t) {
 namespace n00162058 {
 void dk__Camera__crossFadeStart(s32) asm("_Z26dk__Camera__crossFadeStarti");
 /*TARGET 00162058*/
-void func_00162058(BD_VALUE* bd) asm("_Z13func_00162058P8BD_VALUE");
-void func_00162058(BD_VALUE* bd) { dk__Camera__crossFadeStart(1); }
+void to_161f48_arg1(BD_VALUE* bd) asm("_Z14to_161f48_arg1P8BD_VALUE");
+void to_161f48_arg1(BD_VALUE* bd) { dk__Camera__crossFadeStart(1); }
 }  // namespace n00162058
 
 // 00162070 (was src/anon/tiny.cpp)
@@ -1264,7 +1264,7 @@ namespace n00162b18 {
 // 00160488: moved to src/harata/libdk/bgobj.cpp
 
 // Plane test: d = dot(a.xyz, b.xyz) + b.w -> *out; 1 when 0 <= d <= a[4].
-s32 func_00162b18(f32* a, f32* b, f32* out) asm("func_00162b18");
+s32 vec3_dot_plus_scale(f32* a, f32* b, f32* out) asm("vec3_dot_plus_scale");
 // obj_get_attach_or_alt
 // 00159ef8: moved to src/harata/libdk/targetcamera.cpp
 
@@ -1272,7 +1272,7 @@ s32 func_00162b18(f32* a, f32* b, f32* out) asm("func_00162b18");
 // 00160488: moved to src/harata/libdk/bgobj.cpp
 
 // Plane test: d = dot(a.xyz, b.xyz) + b.w -> *out; 1 when 0 <= d <= a[4].
-s32 func_00162b18(f32* a, f32* b, f32* out) {  // vec3_dot_plus_scale
+s32 vec3_dot_plus_scale(f32* a, f32* b, f32* out) {  // vec3_dot_plus_scale
     f32 d;
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvmul.xyz $vf1, $vf1, $vf2\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tqmfc2 $8, $vf1\n\tmtc1 $8, %0"
         : "=f"(d) : "r"(a), "r"(b) : "$8", "memory");
@@ -1526,10 +1526,10 @@ namespace n00163268 {
 /*TARGET 00163268*/
 // 0014a188: moved to src/anon/unit_00149fa8.cpp
 
-s32 func_00163268(f32* a, f32* b, f32* out) asm("func_00163268");
+s32 vec3_distance(f32* a, f32* b, f32* out) asm("vec3_distance");
 // 0014a188: moved to src/anon/unit_00149fa8.cpp
 
-s32 func_00163268(f32* a, f32* b, f32* out) {  // vec3_distance
+s32 vec3_distance(f32* a, f32* b, f32* out) {  // vec3_distance
     u32 t[4] __attribute__((aligned(16)));
     f32 d;
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(t), "r"(a), "r"(b) : "memory");

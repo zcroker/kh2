@@ -229,7 +229,7 @@ func_001f25d0:
 	li	$15,63
 	sd	$15,8($14)
 	sd	$0,0($14)
-	jal	func_001e7470
+	jal	dma_wait_and_send
 	sw	$0,288($29)
 	jal	func_001e7440
 	nop
@@ -590,7 +590,7 @@ func_001f25d0:
 	lw	$11,296($29)
 	beqz	$11,.L001f2e70
 	lq	$10,304($29)
-	jal	func_001e7470
+	jal	dma_wait_and_send
 	move	$4,$10
 .L001f2e70:
 	lw	$12,284($29)

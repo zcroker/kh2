@@ -26,7 +26,7 @@ extern "C" {
 
 
 extern s32 D_00348430[];
-s32 func_0013bc40(W1639Cmd*, s32);
+s32 is_zero_arg(W1639Cmd*, s32);
 W1639Sprite* dk__COMMAND_DRAW__open(f32, W1639Cmd*, s32, s32, s32, u8, s32, s32, s32, s32, s32);
 void func_001396b0(W1639Sprite*);
 void func_0031a260(W1639Sprite*, s32);

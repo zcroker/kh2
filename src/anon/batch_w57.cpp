@@ -176,9 +176,9 @@ void func_002bd788(u32 a);  // 0x002bd788: definition moved into src/anon/unit_0
 void YS__VOICE_IOP__dtor(void*);
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
-void func_00319fb0(void*);  // big_obj_dtor
+void big_obj_dtor(void*);  // big_obj_dtor
 extern u8 D_00345c08, D_0034e8b8, D_0034ee08;
-struct G0 { u8* t; ~G0() { func_00319fb0(t); } };
+struct G0 { u8* t; ~G0() { big_obj_dtor(t); } };
 struct G1 { u8* t; ~G1() { *(void**)t = &D_0034ee08; YS__OBJ_ATTACK__clear(t + 2568); func_001c0248(t + 2640); } };
 struct G2 { u8* t; ~G2() { *(void**)t = &D_0034e8b8; YS__VOICE_IOP__dtor(t + 2824); } };
 struct B319 {
@@ -207,8 +207,8 @@ void dk__TREASURE_EVENT_INFO__dtor(u8* t);  // 0x0031a5a0: definition moved into
 void func_001d8070(u8* t);  // 0x001d8070: definition moved into src/anon/unit_001d7458.cpp
 
 // Drop every list entry whose owner is still valid.
-u32 func_001dca20(void*);  // get_bit20_of_field8
-void func_00321ce8(void*, void*);  // list_unlink_node
+u32 get_bit20_of_field8(void*);  // get_bit20_of_field8
+void list_unlink_node(void*, void*);  // list_unlink_node
 void ryj__PAX__watch(void*);
 void func_001de610(u8* t);  // 0x001de610: definition moved into src/anon/unit_001ddcf0.cpp
 

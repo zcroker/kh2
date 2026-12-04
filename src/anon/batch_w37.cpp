@@ -52,7 +52,7 @@ typedef s32 (*VFn)(void*);
 
 void func_00140760(u8* p);  // 0x00140760: definition moved into src/anon/unit_0013fca8.cpp
 
-void func_001666f0(void*, u16, u32, u16, u16);  // obj_store_masked
+void obj_store_masked(void*, u16, u32, u16, u16);  // obj_store_masked
 // 0014dc48: moved to src/anon/unit_0014d680.cpp
 
 // 001548a8: moved to src/anon/unit_00153ea0.cpp
@@ -70,7 +70,7 @@ u8* bar_find_nth(void*, u32, u32);  // entry_array_find_nth
 // 0017f4e0: moved to src/yasui/libys/motion.cpp
 
 void func_001d7cd0(void*);
-s32 func_0016a090(void*);  // get_byte74
+s32 get_byte74(void*);  // get_byte74
 extern u8 D_0034ed78[];
 // 00185b70: moved to src/anon/unit_001855e0.cpp
 
@@ -84,7 +84,7 @@ s32 YS__MUTEX__is_lock(void*, u32);
 extern u8 D_00351ec8[];
 // 00191a50: moved to src/yasui/libys/status.cpp
 
-s32 func_001a2478(void*);  // count_div4_compare
+s32 count_div4_compare(void*);  // count_div4_compare
 u8 func_0019e848(void*, void*, void*, u32);
 extern u8 D_0036d3f0[];
 u8 func_0019e6e8(void* a, u8* b);  // 0x0019e6e8: definition moved into src/anon/unit_0019ba60.cpp
@@ -129,7 +129,7 @@ void YS__COMBOCOUNTER__COMBOCOUNTER(u32* p);  // 0x001d1f38: definition moved in
 f32 func_002f8b30(f32, f32);
 void YS__MISSION_COUNT__set(void*, s32);
 
-void func_00321ce8(void*, void*);  // list_unlink_node
+void list_unlink_node(void*, void*);  // list_unlink_node
 void func_001dc920(void*);
 void ryj__PAX__watch(void*);
 void ryj__PAX__kill_all(u8* p);  // 0x001de450: definition moved into src/anon/unit_001ddcf0.cpp
@@ -197,7 +197,7 @@ extern u32 D_0035f2bc;
 extern u32 D_0035f2c4;
 void func_002853b8(void);  // 0x002853b8: definition moved into src/anon/unit_002853b8.cpp
 
-s32 func_0028b1c0(void*, s32);  // test_bit_field32
+s32 test_bit_field32(void*, s32);  // test_bit_field32
 void func_00289b30(void*, void*, void*);
 void Tz__Select__SetSelectTop(s16* p, s32 a);  // 0x0028afd0: definition moved into src/anon/unit_00288b00.cpp
 

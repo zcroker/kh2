@@ -46,7 +46,7 @@ extern s32 D_003417a8;
 // Drops dead entries from the 8-slot list, compacting the survivors.
 void friend_obj_list_compact(void);  // 0x001127c0: definition moved into src/anon/unit_001117d8.cpp
 
-s16* func_001aec40(u32);  // get_global_1c9408c
+s16* get_global_1c9408c(u32);  // get_global_1c9408c
 u32 sound_get_seb_filename(s32);
 u32 sound_get_wave_filename(s32);
 u32 func_00136790(u32, u32*);
@@ -159,7 +159,7 @@ void func_001d0eb8(W93Pl*);
 void func_001991a8(s32, s32);
 void YS__CHANGEFORM__Dead(W93Pl*);
 s32 func_001c8b48(void);
-s32 func_001bbb50(void);  // type_is_2_or_25
+s32 type_is_2_or_25(void);  // type_is_2_or_25
 s32 func_001c8ab0(void);
 void func_001d1408(W93Pl*);
 void func_001af328(W93Pl*);
@@ -192,7 +192,7 @@ extern W93Sp* D_00352ae0;
 void ryj__EFFECT__SortEffect(void); void func_001b81e8(void); void pppPartDrawReady(void);
 s32 func_001dc9d0(W93Sp*); void func_001dc878(W93Sp*); s32 ryj__EFFECT__is_draw(W93Sp*);
 void pppInitDraw(void); void func_001dca70(W93Sp*); void pppSetUp(u32); s32 pppPartDraw(u32); void pppDeleteMng(u32);  // alloc_336_align_171
-void func_001e6af8(void); void func_001b8218(void);  // zero_global_byte_f
+void func_001e6af8(void); void zero_global_byte_f(void);  // zero_global_byte_f
 struct W93NoTail { ~W93NoTail() {} };
 // Draws every visible sprite: direct draws batch together, textured ones flush the batch first.
 // (The empty-destructor local keeps the final call a jal, as in the original.)
@@ -221,7 +221,7 @@ union W93MdlP { W93Mdl* p; s32 i; };
 extern W93MdlP D_0035ee10;
 extern W93Six D_00372390[];
 extern u32 D_0035ee08;
-s32 func_0024f2b8(void);  // word_table_372368
+s32 word_table_372368(void);  // word_table_372368
 s32 func_00139d78(W93Mdl*);
 W93Mdl* Tz__MenuItem__start(s32, s32, s32, u32, u32, u32);
 void func_00138c10(W93Mdl*, s32);

@@ -57,7 +57,7 @@ typedef char check_WMGlanding_size[(sizeof(WMGlanding) == 0x28c) ? 1 : -1];
 // Menu item returned by func_0028c2c8 in createSelectDeparture (only the fields used here).
 struct GLandingItem {
     u8 pad_0x0[0x18];
-    u8 field_18[0x188 - 0x18];  // 0x018 (passed to func_0023aa98 / func_00324bc0)
+    u8 field_18[0x188 - 0x18];  // 0x018 (passed to func_0023aa98 / obj_ctor_copy)
     s32 field_188;              // 0x188
     u8 pad_0x18c[0x19c - 0x18c];
     s32 field_19c;              // 0x19c

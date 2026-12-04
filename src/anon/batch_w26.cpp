@@ -80,12 +80,12 @@ s32 func_002bbbc8(void*);
 void area_free(void*) asm("_ZN4AREA4FreeEPv");
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
-u8 func_00319fb0(void*);  // big_obj_dtor
+u8 big_obj_dtor(void*);  // big_obj_dtor
 void Ti__Afp__dtor(void*);
 void LoadDataFree(...) asm("_ZdlPv");
 u8 Ti__MiniGame__dtor_base(void*);
 void func_002d0ea8(void*);
-s32 func_003060f0(void);  // ee_intr_disabled
+s32 ee_intr_disabled(void);  // ee_intr_disabled
 void EIntr(void);  // ee_intr_get_enable
 void func_0031cd50(void*);
 void ctrl_sel(void) asm("_ZN2Tz4LMMU7CtrlSelEv");
@@ -146,7 +146,7 @@ struct Ent28 { u8 flag; u8 id; u8 pad[26]; };
 struct EntList { u8 pad[8]; Ent28* ents; u8 pad2[8]; s32 count; };
 
 // Sets the flag of every entry with the given id.
-void func_00145c68(EntList* l, u8 id);  // 0x00145c68: definition moved into src/anon/unit_00145600.cpp
+void array_find_byte(EntList* l, u8 id);  // 0x00145c68: definition moved into src/anon/unit_00145600.cpp
 
 // Finds the object with the given serial.
 void* YS__OBJ__SearchBySerial(void* serial);  // 0x0016b7a0: definition moved into src/anon/unit_00169f98.cpp
@@ -229,5 +229,5 @@ void func_0031ca20(u8* o);  // 0x0031ca20: definition moved into src/anon/unit_0
 
 void func_0031ebb0(u8* o);  // 0x0031ebb0: definition moved into src/anon/unit_0031e268.cpp
 // Copy-constructs a block in place.
-void func_00323af8(W26Blk* d, const W26Blk* s);  // 0x00323af8: definition moved into src/anon/unit_00323978.cpp
+void obj_copy_48_bytes(W26Blk* d, const W26Blk* s);  // 0x00323af8: definition moved into src/anon/unit_00323978.cpp
 }

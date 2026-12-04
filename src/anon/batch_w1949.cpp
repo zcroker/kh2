@@ -19,7 +19,7 @@ void* YS__OBJ__search_collision(W1949Obj*, s32, s32);
 void YS__COLLISION__set(W1949Hit*, W1949Obj*, void*);
 W1949Obj* YS__OBJ__Each(W1949Obj*);
 s32 func_0016bff0(W1949Obj*);
-s32 func_0018a550(W1949Hit*, W1949Hit*);
+s32 state_dispatch_0_1_3(W1949Hit*, W1949Hit*);
 void func_0018bfa0(W1949Obj*, W1949Obj*, f32);
 W1949Obj* func_0018be00(W1949Obj* o, s32 k);  // 0x0018be00: definition moved into src/yasui/libys/npc.cpp
 }

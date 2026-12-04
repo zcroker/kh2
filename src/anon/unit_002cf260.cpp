@@ -516,14 +516,14 @@ void Ti__MGObj__exec_appear(void)
 // 002cfeb0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n002cfeb0 {
 u32 func_002cf268(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002cf268jjjjjjjj");
-u32 func_002cfeb0(u32) asm("_Z13func_002cfeb0j");
+u32 obj_init_field1416_bit800(u32) asm("_Z25obj_init_field1416_bit800j");
 // obj_init_field1416_bit800
 u32 func_002cff50(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002cff50jjjjjjjj");
 extern u8 D_00361fc8 asm("D_00361fc8");
 u32 func_001b3b70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b3b70jjjjjjjj");
 /*TARGET 002cfeb0*/
-u32 func_002cfeb0(u32 a0) asm("_Z13func_002cfeb0j");
-u32 func_002cfeb0(u32 a0) {  // obj_init_field1416_bit800
+u32 obj_init_field1416_bit800(u32 a0) asm("_Z25obj_init_field1416_bit800j");
+u32 obj_init_field1416_bit800(u32 a0) {  // obj_init_field1416_bit800
     u32 s0 = a0;
     ((u32(*)(u32))func_001b3b70)(a0);
     *(u32*)s0 = (u32)&D_00361fc8;
@@ -579,7 +579,7 @@ namespace n002cff98 {
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void func_001c0248(void*) asm("func_001c0248");
-u8 func_00319fb0(void*) asm("func_00319fb0");
+u8 big_obj_dtor(void*) asm("big_obj_dtor");
 extern u8 D_0034ee08[] asm("D_0034ee08");
 /*TARGET 002cff98*/
 // 0x002beea8: definition moved into src/anon/unit_002bebd0.cpp
@@ -591,7 +591,7 @@ u8 func_002cff98(u8* o) {
     *(u8**)o = D_0034ee08;
     YS__OBJ_ATTACK__clear(o + 2568);  // array8_free_slots
     func_001c0248(o + 2640);
-    return func_00319fb0(o);  // big_obj_dtor
+    return big_obj_dtor(o);  // big_obj_dtor
 }
 }  // namespace n002cff98
 
@@ -606,7 +606,7 @@ extern u32 D_0034ee08 asm("D_0034ee08");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void func_001c0248(void*) asm("func_001c0248");
-void func_00319fb0(void*) asm("func_00319fb0");
+void big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 002cffe0*/
 // big_obj_dtor
 void Ti__MGObj__dtor(u8* p) asm("Ti__MGObj__dtor");
@@ -616,7 +616,7 @@ void Ti__MGObj__dtor(u8* p) {
     *(void**)p = &D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
     func_001c0248(p + 2640);
-    func_00319fb0(p);  // big_obj_dtor
+    big_obj_dtor(p);  // big_obj_dtor
 }
 }  // namespace n002cffe0
 
@@ -627,7 +627,7 @@ extern u8 D_0034ee08[] asm("D_0034ee08");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void func_001c0248(void*) asm("func_001c0248");
-u8 func_00319fb0(void*) asm("func_00319fb0");
+u8 big_obj_dtor(void*) asm("big_obj_dtor");
 // big_obj_dtor
 void func_00105110(void*) asm("func_00105110");
 /*TARGET 002d0028*/
@@ -638,7 +638,7 @@ void func_002d0028(u8* p) {
     *(void**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
     func_001c0248(p + 2640);
-    func_00319fb0(p);  // big_obj_dtor
+    big_obj_dtor(p);  // big_obj_dtor
     func_00105110(p);
 }
 }  // namespace n002d0028
@@ -778,8 +778,8 @@ void func_002d29a8(u8* p, Src2d0* s, s32 k, u32 a, f32 f) asm("func_002d29a8");
 void Ti__MGJumpGimObj__MGJumpGimObj(u8* p, Src2d0* s, u32 a, f32 f) asm("Ti__MGJumpGimObj__MGJumpGimObj");
 void Ti__MGHachimitsuGopher__MGHachimitsuGopher(u8* p, Src2d0* s, u32 a, f32 f) asm("Ti__MGHachimitsuGopher__MGHachimitsuGopher");
 void Ti__MGHachimitsuGimObj__MGHachimitsuGimObj(u8* p, Src2d0* s, u32 a, f32 f) asm("Ti__MGHachimitsuGimObj__MGHachimitsuGimObj");
-void func_002db6b0(u8* p, Src2d0* s, u32 a, f32 f) asm("func_002db6b0");
-void func_002de788(u8* p, Src2d0* s, Vec2d0* v, f32 f) asm("func_002de788");
+void obj_ctor_basic(u8* p, Src2d0* s, u32 a, f32 f) asm("obj_ctor_basic");
+void obj_ctor_arg(u8* p, Src2d0* s, Vec2d0* v, f32 f) asm("obj_ctor_arg");
 /*TARGET 002d0290*/
 // Create the effect object for a source entry according to its type.
 u8* Ti__MGObj__create(Src2d0* s, u32 a, f32 f) asm("Ti__MGObj__create");
@@ -853,7 +853,7 @@ u8* Ti__MGObj__create(Src2d0* s, u32 a, f32 f) {
             v.y = -300.0f;
             v.z = z;
             v.w = z;
-            func_002de788(p, s, &v, z);
+            obj_ctor_arg(p, s, &v, z);
         } else {
             p = AllocR(2848);
             Ti__MGObj__MGObj(p, s, 1, a, f);
@@ -883,7 +883,7 @@ u8* Ti__MGObj__create(Src2d0* s, u32 a, f32 f) {
         break;
     case 26:
         p = AllocR(2848);
-        func_002db6b0(p, s, a, f);
+        obj_ctor_basic(p, s, a, f);
         r = p;
         break;
     }
@@ -952,11 +952,11 @@ struct V3_1577 {
 } __attribute__((aligned(16)));
 struct Vec3_1577 { f32 x, y, z; };
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
-f32 func_002d0e10(f32) asm("func_002d0e10");
+f32 float_bucket_index_b(f32) asm("float_bucket_index_b");
 static inline void wrap3(V3_1577& o, const V3_1577& i) {
-    o.x = func_002d0e10(i.x);
-    o.y = func_002d0e10(i.y);
-    o.z = func_002d0e10(i.z);
+    o.x = float_bucket_index_b(i.x);
+    o.y = float_bucket_index_b(i.y);
+    o.z = float_bucket_index_b(i.z);
 }
 /*TARGET 002d08b8*/
 void func_002d08b8(Vec3_1577* out, f32* m) asm("func_002d08b8");
@@ -976,9 +976,9 @@ void func_002d08b8(Vec3_1577* out, f32* m) {
         r.y = func_002f8ad0(sy, cy);
         r.x = func_002f8ad0(-m[9], m[5]);
     }
-    a.x = func_002d0e10(r.x);
-    a.y = func_002d0e10(r.y);
-    a.z = func_002d0e10(r.z);
+    a.x = float_bucket_index_b(r.x);
+    a.y = float_bucket_index_b(r.y);
+    a.z = float_bucket_index_b(r.z);
     r.x += 3.1415927f;
     r.z += 3.1415927f;
     r.y = 3.1415927f - r.y;
@@ -1154,11 +1154,11 @@ namespace n002d0e10 {
 // 0x002c1cb0: definition moved into src/anon/unit_002c10e0.cpp
 
 // Wraps an angle into [-pi, pi].
-f32 func_002d0e10(f32 a) asm("func_002d0e10");
+f32 float_bucket_index_b(f32 a) asm("float_bucket_index_b");
 // 0x002c1cb0: definition moved into src/anon/unit_002c10e0.cpp
 
 // Wraps an angle into [-pi, pi].
-f32 func_002d0e10(f32 a) {  // float_bucket_index_b
+f32 float_bucket_index_b(f32 a) {  // float_bucket_index_b
     if (0.0f < a) {
         while (3.1415927f < a) a -= 6.2831855f;
     } else {
@@ -1213,7 +1213,7 @@ void YS__VOICE_IOP__dtor(u8*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(u8*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void func_001c0248(u8*) asm("func_001c0248");
-void func_00319fb0(u8*) asm("func_00319fb0");
+void big_obj_dtor(u8*) asm("big_obj_dtor");
 // big_obj_dtor
 extern void* D_00362060[] asm("D_00362060");
 union U362 { u32 v; void* p; };
@@ -1237,7 +1237,7 @@ void u_call4_dtor(u32 a, u32, u32, u32) {
     *(void**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
     func_001c0248(p + 2640);
-    func_00319fb0(p);  // big_obj_dtor
+    big_obj_dtor(p);  // big_obj_dtor
 }
 }  // namespace n002d0f38
 
@@ -1256,7 +1256,7 @@ void YS__VOICE_IOP__dtor(u8*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(u8*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void func_001c0248(u8*) asm("func_001c0248");
-void func_00319fb0(u8*) asm("func_00319fb0");
+void big_obj_dtor(u8*) asm("big_obj_dtor");
 /*TARGET 002d0fb0*/
 // big_obj_dtor
 void Ti__MGPlayer__dtor(u8* p) asm("Ti__MGPlayer__dtor");
@@ -1271,7 +1271,7 @@ void Ti__MGPlayer__dtor(u8* p) {
     *(void**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
     func_001c0248(p + 2640);
-    func_00319fb0(p);  // big_obj_dtor
+    big_obj_dtor(p);  // big_obj_dtor
 }
 }  // namespace n002d0fb0
 
@@ -1283,7 +1283,7 @@ void YS__VOICE_IOP__dtor(void*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void func_001c0248(void*) asm("func_001c0248");
-void func_00319fb0(void*) asm("func_00319fb0");
+void big_obj_dtor(void*) asm("big_obj_dtor");
 // big_obj_dtor
 void func_00105110(void*) asm("func_00105110");
 // Destructor chain: vtables reset as each base is torn down.
@@ -1302,7 +1302,7 @@ void func_002d1028(u8* o) {
     *(void**)o = D_0034ee08;
     YS__OBJ_ATTACK__clear(o + 2568);  // array8_free_slots
     func_001c0248(o + 2640);
-    func_00319fb0(o);  // big_obj_dtor
+    big_obj_dtor(o);  // big_obj_dtor
     func_00105110(o);
 }
 }  // namespace n002d1028
@@ -1745,9 +1745,9 @@ u32 func_002d1880(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002d1898 (gap function, never written before)
 namespace n002d1898 {
 struct PadE { u64 b0 : 1; u64 rest : 63; };
-PadE* func_00167bf0(s32) asm("func_00167bf0");
+PadE* entry384_get(s32) asm("entry384_get");
 void func_002d2070(u8*) asm("func_002d2070");
-static inline bool on() { u8 r = func_00167bf0(0)->b0; return r; }
+static inline bool on() { u8 r = entry384_get(0)->b0; return r; }
 void func_002d1898(u8* p) asm("func_002d1898");
 void func_002d1898(u8* p) { if (on()) func_002d2070(p); }
 }  // namespace n002d1898

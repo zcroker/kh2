@@ -1,12 +1,12 @@
 // dk::BGSE (0x1363a0-0x136a98): the map's sound-effect banks and its background sound.
-// The map's sound record (func_001aec40) names the banks; the last loaded record is kept so that
+// The map's sound record (get_global_1c9408c) names the banks; the last loaded record is kept so that
 // a bank is only reloaded when it changed.
 #include "../../common/types.h"
 
 struct SeInfo { s16 f0, f2, f4, f6, f8, f10; s16 r[6]; };
 
 extern "C" {
-SeInfo* func_001aec40(...);
+SeInfo* get_global_1c9408c(...);
 u32 sound_get_seb_filename(s32);
 u32 sound_get_wave_filename(s32);
 void sound_set_se_impl(u32, u32, u32, u32, u32, s32*, u32, u32);
@@ -57,7 +57,7 @@ void func_00136a60(void);
 // Loads the two banks of the record (f6, f4) unless they are the current ones.
 void func_001363a0(u32 p) {
     u32 sz[2];
-    SeInfo* v = func_001aec40(p);
+    SeInfo* v = get_global_1c9408c(p);
     if (v->f6 == D_003b8b20.f6 && v->f4 == D_003b8b20.f4) return;
     if (v->f6 == -1) return;
     if (v->f4 == -1) return;
@@ -86,7 +86,7 @@ void func_001364b8(u32 p, s32 id, u32 slot) {
 }
 
 void func_00136560(u32 self) {
-    SeInfo* v = func_001aec40(self);
+    SeInfo* v = get_global_1c9408c(self);
     if (v->r[0] != D_003b8b20.r[0]) {
         u32 a = sound_get_wave_filename(v->r[0]);
         u32 n;
@@ -106,7 +106,7 @@ void func_00136560(u32 self) {
 }
 
 void dk__BGSE__areaRead(u32 a) {
-    SeInfo* r = func_001aec40(a);
+    SeInfo* r = get_global_1c9408c(a);
     if (!r) return;
     if (r->f0 == -1) func_002b9ab8(20);
     else func_002b9ab8(r->f0);
@@ -146,7 +146,7 @@ void func_00136840(void) {
 // Starts the map's background sound (f6, f8) when the map changed; keeps the record.
 void dk__BGSE__playBackGroundSe(void) {
     u64 unused[2];
-    SeInfo* p = func_001aec40();
+    SeInfo* p = get_global_1c9408c();
     if (!p) return;
     if (p->f8 == -1) func_00136840();
     else if (p->f8 == D_003b8b20.f8 && p->f4 == D_003b8b20.f4 && p->f6 == D_003b8b20.f6) {}

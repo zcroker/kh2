@@ -376,7 +376,7 @@ void func_002a45a0(void) {
     }
 
     if (Tz__MenuCursor__isExist(0) != 0) {
-        func_0028cdb8(0);  // record408_alloc_init
+        record408_alloc_init(0);  // record408_alloc_init
     }
 
     s0 = &D_0035f218;

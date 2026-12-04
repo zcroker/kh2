@@ -23,14 +23,14 @@ namespace n0010fea0 {
 // 00109360: moved to src/anon/unit_001085a8.cpp
 
 // 0010fea0: common value of three slots, or 0
-s32 func_00112720(void*) asm("func_00112720");
+s32 check_2924_lt14(void*) asm("check_2924_lt14");
 /*TARGET 0010fea0*/
 // check_2924_lt14
 s32 func_0010fea0(u8* p) asm("func_0010fea0");
 // check_2924_lt14
 s32 func_0010fea0(u8* p)
 {
-    if (func_00112720(p)) return 0;
+    if (check_2924_lt14(p)) return 0;
     s32* a = (s32*)(p + 3156);
     for (s32 i = 1; i < 3; i++) {
         if (a[0] != a[i]) return 0;
@@ -94,7 +94,7 @@ struct Cam10ff08 {
 extern s8 D_003a9618 asm("D_003a9618");
 extern Cand10ff08 D_003a9620[32] asm("D_003a9620");
 s32 kn__Friend__emergencyAction(Cam10ff08*) asm("kn__Friend__emergencyAction");
-s32 func_0010f8d0(Cam10ff08*) asm("func_0010f8d0");
+s32 is_field912_set(Cam10ff08*) asm("is_field912_set");
 s32 kn__FriendPersonality__getActionTblSize(Who10ff08*) asm("kn__FriendPersonality__getActionTblSize");
 Ent10ff08* kn__FriendPersonality__getActionTable(Who10ff08*) asm("kn__FriendPersonality__getActionTable");
 s32 YS__SHEET__is_mpdrive(Other10ff08*) asm("YS__SHEET__is_mpdrive");
@@ -120,7 +120,7 @@ void kn__Friend__battleAction(Cam10ff08* c) asm("kn__Friend__battleAction");
 void kn__Friend__battleAction(Cam10ff08* c)
 {
     if (kn__Friend__emergencyAction(c)) return;
-    if (func_0010f8d0(c)) return;
+    if (is_field912_set(c)) return;
     s32 n = kn__FriendPersonality__getActionTblSize(c->who);
     Ent10ff08* ents = kn__FriendPersonality__getActionTable(c->who);
     if (!D_003a9618) {

@@ -239,7 +239,7 @@ void func_002d6948(u8* p, u8* o)
 
 // 002d6990 (was src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n002d6990 {
-u32 func_002cfeb0(u32, u32, u32, u32) asm("_Z13func_002cfeb0jjjj");
+u32 obj_init_field1416_bit800(u32, u32, u32, u32) asm("_Z25obj_init_field1416_bit800jjjj");
 extern u8 D_00362398 asm("D_00362398");
 /*TARGET 002d6990*/
 // 002cea68: moved to src/taito/minigame_base.cpp (linked unit)
@@ -252,7 +252,7 @@ u32 func_002d6990(u32 a0, u32 a1, u32 a2, u32 a3) {
     r7 = r6;
     r6 = (u32)((s32)0u + (1));
     r16 = r4;
-    r2 = func_002cfeb0(r4, r5, r6, r7);  // obj_init_field1416_bit800
+    r2 = obj_init_field1416_bit800(r4, r5, r6, r7);  // obj_init_field1416_bit800
     r15 = (u32)&D_00362398;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
@@ -261,7 +261,7 @@ u32 func_002d6990(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002d69c8 (was src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n002d69c8 {
-u32 func_002cfeb0(u32, u32, u32, u32) asm("_Z13func_002cfeb0jjjj");
+u32 obj_init_field1416_bit800(u32, u32, u32, u32) asm("_Z25obj_init_field1416_bit800jjjj");
 extern u8 D_00362398 asm("D_00362398");
 /*TARGET 002d69c8*/
 u32 func_002d69c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d69c8jjjj");
@@ -270,7 +270,7 @@ u32 func_002d69c8(u32 a0, u32 a1, u32 a2, u32 a3) {
     r7 = r6;
     r6 = (u32)((s32)0u + (1));
     r16 = r4;
-    r2 = func_002cfeb0(r4, r5, r6, r7);  // obj_init_field1416_bit800
+    r2 = obj_init_field1416_bit800(r4, r5, r6, r7);  // obj_init_field1416_bit800
     r15 = (u32)&D_00362398;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
@@ -489,12 +489,12 @@ namespace n002d6e08 {
 // 0x002c14a8: definition moved into src/anon/unit_002c10e0.cpp
 
 // Clear the vector at q+32, then scale p.xyzw by p.w and zero p.z.
-void func_002d5c20(f32*, u8*) asm("func_002d5c20");
+void vec4_clear(f32*, u8*) asm("vec4_clear");
 /*TARGET 002d6e08*/
 f32* func_002d6e08(f32* p, u32, u8* q) asm("func_002d6e08");
 f32* func_002d6e08(f32* p, u32, u8* q) {
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(q + 32) : "memory");
-    func_002d5c20(p, q);
+    vec4_clear(p, q);
     asm volatile("lqc2 $vf1, 0(%0)\n\tmfc1 $8, %1\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
                  : : "r"(p), "f"(p[3]) : "$8", "memory");
     p[2] = 0;

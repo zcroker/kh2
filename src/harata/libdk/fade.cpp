@@ -18,7 +18,7 @@ extern f32 D_00349e14;   // frame step (1.0f)
 extern u32 D_0032b91c;
 
 void func_0014b638(void*);  // RectBase C2 ctor
-void func_0014a988(void*);
+void clear_fields_244_260(void*);
 void Fade_setColor(void*, u32, u32, u32, u32) asm("_ZN2dk13RectParamBase8setColorEhhhh");
 void Fade_setGsAlpha(void*, u64) asm("_ZN2dk8RectBase10setGsAlphaEy");
 void func_0014b1e0(u8*, s32, s32);
@@ -31,18 +31,18 @@ void func_00102c18(s32, s32, void (*)(void));
 extern "C" void func_0014a918(void** p) {
     func_0014b638(p);
     *p = D_00349b28;
-    func_0014a988(p);
+    clear_fields_244_260(p);
 }
 
 // 0x14a950: dk::Fade C1 ctor
 extern "C" void func_0014a950(void** p) {
     func_0014b638(p);
     *p = D_00349b28;
-    func_0014a988(p);
+    clear_fields_244_260(p);
 }
 
 // 0x14a988: reset the fade state
-extern "C" void func_0014a988(void* v) {
+extern "C" void clear_fields_244_260(void* v) {
     u8* p = (u8*)v;
     *(u32*)(p + 248) = 0;
     *(u8*)(p + 244) = 0;
@@ -146,12 +146,12 @@ extern "C" void Fade_update(u8*) asm("_Z16wtarget_0014aaa8jjjj");
 // 0x14aba8-0x14ac08: the fade objects
 extern "C" u32 getAllFade(void) asm("_ZN2dk10getAllFadeEv");
 extern "C" u32 getAllFade(void) { return (u32)D_003493a0; }
-extern "C" u32 func_0014abb8(void) { return (u32)D_003497e0; }
-extern "C" u32 func_0014abc8(void) { return (u32)D_003498f0; }
+extern "C" u32 get_data_359840(void) { return (u32)D_003497e0; }
+extern "C" u32 get_data_359950(void) { return (u32)D_003498f0; }
 extern "C" u32 get3DFade(void) asm("_ZN2dk9get3DFadeEv");
 extern "C" u32 get3DFade(void) { return (u32)D_003494b0; }
-extern "C" u32 func_0014abe8(void) { return (u32)D_003495c0; }
-extern "C" u32 func_0014abf8(void) { return (u32)D_003496d0; }
+extern "C" u32 get_data_3595a0(void) { return (u32)D_003495c0; }
+extern "C" u32 get_data_3596b0(void) { return (u32)D_003496d0; }
 extern "C" u32 getWideMaskBeforeFade(void) asm("_ZN2dk21getWideMaskBeforeFadeEv");
 extern "C" u32 getWideMaskBeforeFade(void) { return (u32)D_00349a00; }
 
@@ -182,7 +182,7 @@ extern "C" void func_0014ace8(void) { D_00349b10 = 0; }
 // 0x14acf8
 extern "C" void func_0014acf8(void) {
     func_0014ace8();
-    func_0014a988(D_003493a0);
+    clear_fields_244_260(D_003493a0);
 }
 
 // 0x14ad20: reset and start the all-screen fade task
@@ -205,12 +205,12 @@ extern "C" void func_0014ad58(void) {
 
 // 0x14ae10: reset the fades and start their tasks
 extern "C" void func_0014ae10(void) {
-    func_0014a988(D_003495c0);
-    func_0014a988(D_003496d0);
-    func_0014a988(D_003497e0);
-    func_0014a988(D_003498f0);
-    func_0014a988(D_00349a00);
-    func_0014a988(D_003494b0);
+    clear_fields_244_260(D_003495c0);
+    clear_fields_244_260(D_003496d0);
+    clear_fields_244_260(D_003497e0);
+    clear_fields_244_260(D_003498f0);
+    clear_fields_244_260(D_00349a00);
+    clear_fields_244_260(D_003494b0);
     func_0014ad58();
     func_00102c18(0, 80000, func_0014ac48);
     func_00102c18(0, 80000, func_0014ac68);
@@ -223,7 +223,7 @@ extern "C" void func_0014ae10(void) {
 // RectBase vtable and calls the out-of-line base dtor 0x31bb08.
 namespace fade_objs {
 extern u8 D_00349b40[] asm("D_00349b40");  // RectBase vtable
-void RectBase_dtor(void*) asm("func_0031bb08");
+void RectBase_dtor(void*) asm("set_vtbl_3486a8");
 struct FadeObj {
     u8 b[0x110];
     FadeObj() { func_0014a950((void**)this); }

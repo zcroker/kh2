@@ -10,7 +10,7 @@ s32 func_00133f80(void);
 s32 func_00133f60(void);
 void func_00133ea8(void);
 void draw_reset_bound_texture(void);
-void func_00109340(void);
+void to_109450_zero(void);
 
 // 001bb958: moved to src/yasui/libys/mission.cpp
 }

@@ -64,10 +64,10 @@ extern u8* D_0035f630;
 void* func_002bbda0(void*);
 void se3d_node_set_pos(void*, void*);
 extern u8 D_00362428[];
-void func_002e7328(void*);  // to_2e7458
+void to_2e7458(void*);  // to_2e7458
 void func_002cff98(void*);
 void func_00105110(void*);
-void func_002cfeb0(void*, void*, s32, void*);  // obj_init_field1416_bit800
+void obj_init_field1416_bit800(void*, void*, s32, void*);  // obj_init_field1416_bit800
 extern u8 D_003627c8[];
 void Ti__LFlag__set(void*, s32, s32);
 void func_00106420(void*);
@@ -84,7 +84,7 @@ void YI__IMAGE_FREEZE__dtor(void*);  // set_vtbl_36eac8_then_call
 extern u8 D_0034ee08[];
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
-u8 func_00319fb0(void*);  // big_obj_dtor
+u8 big_obj_dtor(void*);  // big_obj_dtor
 extern u8 D_003638a8[];
 extern u8 D_003637e0[];
 void func_00239870(void*);
@@ -119,7 +119,7 @@ void YS__SHEET__add_attack(u8* p, s32 n);  // 0x001a2578: definition moved into 
 // Drains two iterators.
 // 001ccda0: moved to src/anon/unit_001cc868.cpp
 
-bool func_001dc738(u32* p);  // 0x001dc738: definition moved into src/anon/unit_001dbfd8.cpp
+bool state_gate_flags(u32* p);  // 0x001dc738: definition moved into src/anon/unit_001dbfd8.cpp
 
 void pppVtMimeDes(u8* a, u8* b);  // 0x001ea928: definition moved into src/anon/unit_001e8ac8.cpp
 

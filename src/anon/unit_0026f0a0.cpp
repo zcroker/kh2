@@ -50,7 +50,7 @@ s32 func_00257070(s32) asm("func_00257070");
 s32 func_002891e8(s32) asm("func_002891e8");
 void func_00257050(s32, s32, s32) asm("func_00257050");
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 void func_00287da0(void) asm("func_00287da0");
 void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
 /*TARGET 0026f0a0*/
@@ -127,7 +127,7 @@ void Tz__CmCustom__CtrlTop(void) {
         }
     }
     if (func_00288040()) {
-        func_00288018();
+        global_zero_4dwords();
     }
 }
 }  // namespace n0026f0a0
@@ -174,7 +174,7 @@ s32 func_002892f8(void*) asm("func_002892f8");
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void Tz__Select__SetSelectTop(void*, s32) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetPageMode(void*, s32) asm("Tz__Select__SetPageMode");
-void func_0028b248(void*, s32) asm("func_0028b248");
+void set_field28_half(void*, s32) asm("set_field28_half");
 s32 func_0028b040(void*) asm("func_0028b040");
 s32 Tz__CmCustom__CurPos2CustomType(s32) asm("Tz__CmCustom__CurPos2CustomType");
 void func_0028af40(void*, s32) asm("func_0028af40");
@@ -278,7 +278,7 @@ u8* ra0; asm volatile("move %0,%1" : "=r"(ra0) : "r"(box));
     Tz__Select__SetCurrent(D_0035f01c, cur, 0, -1, -1);
     Tz__Select__SetSelectTop(D_0035f01c, top);
     Tz__Select__SetPageMode(D_0035f01c, 1);
-    func_0028b248(D_0035f01c, 9);
+    set_field28_half(D_0035f01c, 9);
     s32 k = Tz__CmCustom__CurPos2CustomType(func_0028b040(D_0035f01c));
     if (k) func_0028af40(D_0035f01c, 512);
     h = -1;
@@ -337,7 +337,7 @@ void func_00287da0(void) asm("func_00287da0");
 s32 func_002891e8(s32) asm("func_002891e8");
 s32 func_0028b038(s32) asm("func_0028b038");
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 s8 func_00273de0(s32, s32) asm("func_00273de0");
 void Tz__CMenuHelp__FadeOut(void) asm("Tz__CMenuHelp__FadeOut");
 void func_00256e80(void) asm("func_00256e80");
@@ -495,7 +495,7 @@ void Tz__CmCustom__CtrlCustomList(void)
             break;
         }
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n0026f920
 
@@ -616,7 +616,7 @@ s32 func_00236ca8(s32, s32) asm("func_00236ca8");
 s32 func_002570f0(void) asm("func_002570f0");
 void Tz__ScrollBar__Create(s32, s32, s32, s32, s32, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
-void func_0028b248(s32, s32) asm("func_0028b248");
+void set_field28_half(s32, s32) asm("set_field28_half");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 void Tz__CmCustom__SetIndiCustomDefaultPos(void) asm("Tz__CmCustom__SetIndiCustomDefaultPos");
 s32 func_00283ab8(s32) asm("func_00283ab8");
@@ -718,7 +718,7 @@ void Tz__CmCustom__SetupCustom(void) {
                   func_00236ca8(*(s32*)(func_0023f1b0(D_0035f03c) + 40), D_0035ef64),
                   func_002570f0(), cnt, n, m, 0);
     Tz__Select__SetPageMode(D_0035f01c, 1);
-    func_0028b248(D_0035f01c, n);
+    set_field28_half(D_0035f01c, n);
     if (!big) Tz__Select__SetSelectMax(D_0035f01c, cnt);
     Tz__CmCustom__SetIndiCustomDefaultPos();
     if ((t == 2 && func_00283ab8(0)) || (t == 1 && func_00283ab8(1))) {
@@ -852,7 +852,7 @@ s32 func_00287cd0(void) asm("func_00287cd0");
 void func_00287da0(void) asm("func_00287da0");
 s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 void func_00287f90(s32) asm("func_00287f90");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 s32 func_00288040(void) asm("func_00288040");
 s32 func_00289310(s32) asm("func_00289310");
 s32 func_00289380(s32) asm("func_00289380");
@@ -955,7 +955,7 @@ void Tz__CmCustom__CtrlCustom(void)
             break;
         }
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n002708c0
 

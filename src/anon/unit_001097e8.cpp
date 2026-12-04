@@ -14,10 +14,10 @@ struct ImgPkt97e8 {
 struct PkCtx97e8 { u32 buf; } __attribute__((aligned(16)));
 
 ImgPkt97e8* func_001337f0(PkCtx97e8*, s32, u32) asm("func_001337f0");
-void func_00108398(ImgPkt97e8*) asm("func_00108398");
+void clear_quads_set_flags(ImgPkt97e8*) asm("clear_quads_set_flags");
 void kn__Vif1PacketBuffer__addGsDirectPacket_2(PkCtx97e8*, u8*, s32, s32) asm("kn__Vif1PacketBuffer__addGsDirectPacket_2");
-void func_00133848(PkCtx97e8*, s32, u32, u32) asm("func_00133848");
-void func_00133898(PkCtx97e8*, s32, u32, u32) asm("func_00133898");
+void entry16_init_flag16(PkCtx97e8*, s32, u32, u32) asm("entry16_init_flag16");
+void entry16_init_flag96(PkCtx97e8*, s32, u32, u32) asm("entry16_init_flag96");
 
 /*TARGET 001097e8*/
 // Uploads an image to GS memory, splitting it in two transfers when it crosses a page row.
@@ -97,7 +97,7 @@ void kn__VU1Draw__makeSendImagePacket(u32 buf, u32 dbp, u32 dbw, u32 dsax, u32 d
     }
     pk.buf = buf;
     g = func_001337f0(&pk, 6, 0x13000000);
-    func_00108398(g);
+    clear_quads_set_flags(g);
     g->bitbltbuf = ((u64)dbp << 32) | ((u64)dbw << 48) | ((u64)psm << 56);
     g->trxpos = ((u64)dsax << 32) | ((u64)dsay << 48);
     g->trxreg = (u64)w | ((u64)h << 32);
@@ -108,12 +108,12 @@ void kn__VU1Draw__makeSendImagePacket(u32 buf, u32 dbp, u32 dbw, u32 dsax, u32 d
         kn__Vif1PacketBuffer__addGsDirectPacket_2(&pk, data, n, 0);
     }
     if (!data2) {
-        func_00133898(&pk, 0, 0x11000000, 0x13000000);
+        entry16_init_flag96(&pk, 0, 0x11000000, 0x13000000);
         return;
     }
-    func_00133848(&pk, 0, 0x11000000, 0x13000000);
+    entry16_init_flag16(&pk, 0, 0x11000000, 0x13000000);
     g = func_001337f0(&pk, 6, 0x13000000);
-    func_00108398(g);
+    clear_quads_set_flags(g);
     g->bitbltbuf = ((u64)dbp2 << 32) | ((u64)dbw << 48) | ((u64)psm << 56);
     g->trxpos = (u64)dsax << 32;
     g->trxreg = (u64)w | ((u64)h2 << 32);
@@ -123,6 +123,6 @@ void kn__VU1Draw__makeSendImagePacket(u32 buf, u32 dbp, u32 dbw, u32 dsax, u32 d
         s32 z = n - 1;
         kn__Vif1PacketBuffer__addGsDirectPacket_2(&pk, data2, n, z + 1 - n);
     }
-    func_00133898(&pk, 0, 0x11000000, 0x13000000);
+    entry16_init_flag96(&pk, 0, 0x11000000, 0x13000000);
 }
 }  // namespace n001097e8

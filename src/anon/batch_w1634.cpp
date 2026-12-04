@@ -17,7 +17,7 @@ u32 W1634_SORA_GetEntryId(s32) asm("_ZN2YS4SORA10GetEntryIdEi");
 s32 W1634_AREADATA_CanAddCost(f32) asm("_ZN2YS8AREADATA10CanAddCostEf");
 s32 YS__OBJENTRY__IsActor(u32);
 s32 YS__OBJENTRY__AllocFriendPriority(u32);
-s32 func_0016f7a0(u32);
+s32 get_bit28(u32);
 void func_00197fe0(void*, W1634CharaData*, s32, void*, f32);
 void* YS__PLAYER__Appear(W1634CharaData*, s32, void*, f32);
 void* YS__FRIEND__Appear(W1634CharaData*, void*, f32);

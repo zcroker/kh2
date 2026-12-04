@@ -8,7 +8,7 @@ void func_00105110(void*);
 void kn__Motion__dtor_base(void*);  // set_vtbl_347b88
 void func_00106420(void*);
 void func_001391c8(void*, s32, s32);
-void func_001666a0(void*);  // zero_fields_0_4_6_8
+void zero_fields_0_4_6_8(void*);  // zero_fields_0_4_6_8
 void func_00138c10(void*, s32);
 void* func_001dc648(void*);
 void func_0014d358(void*, s32, void (*)(void), s32);
@@ -26,7 +26,7 @@ void* YS__SCORE__update(void*, void*, void*);
 void* func_00102c18(s32, s32, void (*)(void));
 void YS__LIMIT__ExecTask(void);
 void YS__LIMIT__Finalizer(void);
-void func_0016cfa0(void*, s32, void*, void*, void*);
+void obj_list_insert(void*, s32, void*, void*, void*);
 s32 func_001bb4a0(void);
 void YS__PRIZEEFFECT__PRIZEEFFECT(void*, void*, void*, void*, void*);
 void func_001a4e30(void*);
@@ -46,7 +46,7 @@ u8 func_0023f848(void*);
 void func_0028b8a0(void*);
 void Tz__LayFile__dtor_base(void*);
 void func_00292998(void);
-s32 func_001b6d70(u8);  // table_entry_ptr_b
+s32 table_entry_ptr_b(u8);  // table_entry_ptr_b
 void worldmap__Symbol__setState(void*, s32);
 void func_002d2948(void*, void*, s32, void*);
 void func_002e7308(void*);
@@ -110,7 +110,7 @@ void dk__TREASURE_INFO__create(u8* p);  // 0x00137c50: definition moved into src
 struct Entry20 { u8 pad[16]; u8 on; u8 id; u8 pad2[2]; };
 
 // Clears the 'on' flag of every entry whose id matches.
-void func_001418e8(u8* p, u8 id);  // 0x001418e8: definition moved into src/anon/unit_00141458.cpp
+void clear_records_by_index(u8* p, u8 id);  // 0x001418e8: definition moved into src/anon/unit_00141458.cpp
 
 // 0014dc08: moved to src/anon/unit_0014d680.cpp
 

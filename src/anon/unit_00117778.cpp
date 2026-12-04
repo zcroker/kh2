@@ -93,8 +93,8 @@ void Stitch::post_exec() { Stitch_update_obj_pos(this); }
 
 // 00117790 (was gap)
 namespace g00117790 {
-s32 func_001dca20(void*) asm("func_001dca20");
-void func_00117910(void*, s32) asm("func_00117910");
+s32 get_bit20_of_field8(void*) asm("get_bit20_of_field8");
+void entry64_clear_fields(void*, s32) asm("entry64_clear_fields");
 // For each of the 24 slots whose object is still alive, call the slot handler 0x117910.
 void f(u8* o) asm("func_00117790");
 void f(u8* o) {
@@ -102,7 +102,7 @@ void f(u8* o) {
     for (s32 i = 0; i < 24; i++) {
         void* e = *(void**)p;
         p += 64;
-        if (e && func_001dca20(e)) func_00117910(o, i);
+        if (e && get_bit20_of_field8(e)) entry64_clear_fields(o, i);
     }
 }
 }  // namespace g00117790

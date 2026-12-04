@@ -3,8 +3,8 @@
 extern "C" {
 struct Q1987 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void func_002e40a8(Q1987*, Q1987*);
-f32 func_002e49a8(Q1987*, Q1987*);
-void func_002e44c0(Q1987*, f32);
+f32 vec4_dot_2(Q1987*, Q1987*);
+void vec4_scale(Q1987*, f32);
 void func_002e3f58(Q1987*);
 void f2e44b8_1987(Q1987*) asm("_Z13func_002e44b8Pv");
 f32 acos1987(f32) asm("_ZN3Axa15InnerProductXYZERKNS_8FVECTOR4ES2_");

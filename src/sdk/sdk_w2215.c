@@ -1,7 +1,7 @@
 /* libkernl small stubs and tail-call wrappers (Sony PS2 Runtime Library 3.0.0), built with ee-gcc 2.9 */
 extern int D_003660c8;
 extern int D_0036616c;
-extern void func_0030f468(void);
+extern void thread_exit(void);
 extern void InitTLB(void);
 extern int SignalSema(int sid);
 

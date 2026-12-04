@@ -49,7 +49,7 @@ void func_00287f90(s32);
 void func_0029e298(s32);
 void Tz__JmDic__UpdateGra(void);
 s32 func_00289310(void *);
-s32 func_00276398(void);
+s32 state_is_150(void);
 void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
 s32 Tz__MenuBase__PadSE(s32, s32, s32, void (*)(void), s32);
@@ -63,7 +63,7 @@ void func_00287cc0(s32);
 void func_0029e258(s32);
 void Tz__Jiminy__FadeOutHelp(void);
 s32 func_00288040(void);
-void func_00288018(void);
+void global_zero_4dwords(void);
 extern void *D_0035f200;
 extern s8 D_0035f5c4;
 void Tz__JmDic__CtrlCharaInfo(void);  // 0x0029c098: definition moved into src/anon/unit_0029ba88.cpp

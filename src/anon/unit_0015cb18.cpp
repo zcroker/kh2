@@ -53,8 +53,8 @@ void dk_MapColor_getOnColorTable(u32 a0, u32 a1) {
 // ---- 0x0015cbb8 (src/anon/batch_w10.cpp)
 namespace n0015cbb8 {
 extern struct { u8 a, b, c, d; } D_004f3700 asm("D_004f3700");
-void func_0015cbb8(u8 a, u8 b, u8 c, u8 d) asm("func_0015cbb8");
-void func_0015cbb8(u8 a, u8 b, u8 c, u8 d) {  // set_global_rgba
+void set_global_rgba(u8 a, u8 b, u8 c, u8 d) asm("set_global_rgba");
+void set_global_rgba(u8 a, u8 b, u8 c, u8 d) {  // set_global_rgba
     D_004f3700.a = a;
     D_004f3700.b = b;
     D_004f3700.c = c;
@@ -121,8 +121,8 @@ void* getFogDefault() { return &D_004f3694; }
 // ---- 0x0015cc80 (src/anon/batch_w44.cpp)
 namespace n0015cc80 {
 extern u8 D_00340eb0 asm("D_00340eb0");
-s32 func_0015cc80(u8* p) asm("func_0015cc80");
-s32 func_0015cc80(u8* p) {  // test_float12_zero_and_bits
+s32 test_float12_zero_and_bits(u8* p) asm("test_float12_zero_and_bits");
+s32 test_float12_zero_and_bits(u8* p) {  // test_float12_zero_and_bits
     if (*(f32*)(p + 12) == 0.0f && *(f32*)(p + 16) == 255.0f && (*(u32*)p & 0xffffff) == 0x808080) {
         D_00340eb0 = 0;
         return 1;

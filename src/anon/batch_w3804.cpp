@@ -121,7 +121,7 @@ struct E116Obj {
 extern "C" E116Cam* func_00111e38(s32);
 extern "C" s32 YS__OBJ__is_exist(E116Model*);
 extern "C" void func_001dc920(s32);
-extern "C" void func_00117910(E116Obj*, s32);
+extern "C" void entry64_clear_fields(E116Obj*, s32);
 extern "C" void func_00117aa8(E116Obj*, s32);
 extern "C" s32 func_001dc9d0(s32);
 extern "C" s32 func_001dc9e0(s32);

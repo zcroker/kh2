@@ -477,13 +477,13 @@ void func_002fd188(void (*)(void)) asm("func_002fd188");  // pool_alloc_block
 struct W41VObj2 { void** vt; };
 extern W41VObj2* D_00361f60_obj asm("D_00361f60");
 extern u32 D_00361f60 asm("D_00361f60");
-u32 func_002cebb0(void) asm("func_002cebb0");  // get_global_361f60
+u32 get_global_361f60(void) asm("get_global_361f60");  // get_global_361f60
 
 void func_001786e0(u8* p) {
     Vec16 t;
     u8* d = p + 16;
     asm volatile(".set noreorder\n\tvsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(d) : "memory");
-    if (func_002cebb0()) {  // get_global_361f60
+    if (get_global_361f60()) {  // get_global_361f60
         W41VObj2* o = D_00361f60_obj;
         ((void (*)(Vec16*, W41VObj2*, u32))o->vt[9])(&t, o, (u32)YS_PLAYER(p)->field_b38 + 48);
         if (d != (u8*)&t)
@@ -932,7 +932,7 @@ union W1791 { f32 f; u32 u; };
 struct D1791 { u8 pad[12]; f32 f12; f32 scale; f32 f20; f32 f24; f32 f28; };
 u32 func_00177860(u8*) asm("func_00177860");
 s32 YS__ABILITY__get_level(u32, s32) asm("YS__ABILITY__get_level");
-D1791* func_001ce300(s32) asm("func_001ce300");  // to_1ce2a0_index_minus1
+D1791* to_1ce2a0_index_minus1(s32) asm("to_1ce2a0_index_minus1");  // to_1ce2a0_index_minus1
 void func_0016aef0(u8*, V1791*) asm("func_0016aef0");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
@@ -944,7 +944,7 @@ s32 YS__PLAYER__ability_airslide_sub(u8* o, V1791* v)
 {
     s32 n = YS__ABILITY__get_level(func_00177860(o), 1);
     if (n > 0) {
-    D1791* d = func_001ce300(n);  // to_1ce2a0_index_minus1
+    D1791* d = to_1ce2a0_index_minus1(n);  // to_1ce2a0_index_minus1
     *(V1791*)YS_PLAYER(o)->field_20 = *v * d->scale;
     YS_PLAYER(o)->field_f0 = d->f20;
     YS_PLAYER(o)->field_f4 = d->f12;
@@ -968,7 +968,7 @@ u32 func_00177860(u8*) asm("func_00177860");
 s32 YS__ABILITY__get_level(u32, s32) asm("YS__ABILITY__get_level");
 s32 YS__OBJ__is_jump(u8*) asm("YS__OBJ__is_jump");  // obj_is_enabled
 s32 YS__OBJ__can_control(u8*) asm("YS__OBJ__can_control");  // vtable_call_slot64_flags
-u8* func_001ce300(s32) asm("func_001ce300");  // to_1ce2a0_index_minus1
+u8* to_1ce2a0_index_minus1(s32) asm("to_1ce2a0_index_minus1");  // to_1ce2a0_index_minus1
 f32 func_00184a90(u8*) asm("func_00184a90");
 u8* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
@@ -981,7 +981,7 @@ static inline u8 busy(u8* p) {
 s32 YS__PLAYER__ability_glide(u8* p) {
     s32 r = YS__ABILITY__get_level(func_00177860(p), 3);
     if (r > 0 && !busy(p) && YS__OBJ__is_jump(p) && YS__OBJ__can_control(p)) {  // obj_is_enabled
-        u8* e = func_001ce300(r);  // to_1ce2a0_index_minus1
+        u8* e = to_1ce2a0_index_minus1(r);  // to_1ce2a0_index_minus1
         f32 d = func_00184a90(p) - *(f32*)(YS__OBJ__get_pos(p) + 4) > 0.0f
                     ? func_00184a90(p) - *(f32*)(YS__OBJ__get_pos(p) + 4) : 0.0f;
         if (*(f32*)(e + 52) < d) {
@@ -1082,7 +1082,7 @@ s32 YS__OBJ__can_control(u8*) asm("YS__OBJ__can_control");  // vtable_call_slot6
 void func_0016aef0(u8*, u8*) asm("func_0016aef0");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
-u8* func_001ce300(s32) asm("func_001ce300");  // to_1ce2a0_index_minus1
+u8* to_1ce2a0_index_minus1(s32) asm("to_1ce2a0_index_minus1");  // to_1ce2a0_index_minus1
 void func_00176a60(u8*, f32) asm("func_00176a60");
 static inline bool IsLocked(u8* o) {
     bool r = false;
@@ -1102,7 +1102,7 @@ s32 YS__PLAYER__ability_dodgeroll(u8* o) {
         func_0016aef0(o, o + 16);
         YS__MOTION__start_2(o + 320, 209, 0.0f, 0.0f);
         func_0017f5e0(o + 320, 0, 0, 0.0f, 0.0f);
-        func_00176a60(o, *(f32*)(func_001ce300(n) + 64));
+        func_00176a60(o, *(f32*)(to_1ce2a0_index_minus1(n) + 64));
         return 1;
     }
     return 0;

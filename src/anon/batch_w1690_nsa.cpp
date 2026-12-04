@@ -25,7 +25,7 @@ extern s8 D_01dadb10;
 extern W1690Mtx D_01dadb20;
 void func_00230d68(void);
 void func_002fd188(void (*)(void));
-f32 func_0022f8f0(const W1690Vec*, const W1690Vec*);
+f32 vec4_dot(const W1690Vec*, const W1690Vec*);
 // Cubic Hermite interpolation: p0, p1 are the end points, t0, t1 the tangents.
 // The basis matrix is a function-local static (guard D_01dadb10, empty atexit dtor func_00230d68).
 void func_0022f928(W1690Pt* out, W1690Pt* p0, W1690Pt* p1, W1690Pt* t0, W1690Pt* t1, f32 t);  // 0x0022f928: definition moved into src/anon/unit_0022d358.cpp

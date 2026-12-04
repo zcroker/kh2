@@ -32,7 +32,7 @@ struct Ob {
 using namespace w320_b;
 extern Cfg* D_00352130;
 extern "C" {
-s32 func_001c90f0(void);  // id_in_201_204
+s32 id_in_201_204(void);  // id_in_201_204
 void YS__ACTION_LKDASH__check_cancel(void*, Ob*);
 void func_0017f540(void*, s32, f32, f32);
 void func_0017f5e0(void*, s32, s32, f32, f32);

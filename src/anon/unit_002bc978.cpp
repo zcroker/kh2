@@ -50,8 +50,8 @@ u32 func_002bc990(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 002bc9a8 from src/anon/tiny_auto80_queue.cpp
 namespace n002bc9a8 {
-void func_002bc9a8(s32 a0, u32 a1, u32 a2) asm("_Z13func_002bc9a8ijj");
-void func_002bc9a8(s32 a0, u32 a1, u32 a2) {
+void find_entry12_set_field(s32 a0, u32 a1, u32 a2) asm("_Z22find_entry12_set_fieldijj");
+void find_entry12_set_field(s32 a0, u32 a1, u32 a2) {
     s32 end = a0 + 324;
     while (1) {
         if (*(u32*)(a0 + 0) == a1) {
@@ -84,8 +84,8 @@ s32 func_002bc9d8(u8* p, s32 key) {
 // ---- 002bca10 from src/anon/batch_w22.cpp
 namespace n002bca10 {
 struct E2bc { s32 b; s32 a; s32 c; };
-s32 func_002bca10(E2bc* t, s32 a, s32 b) asm("func_002bca10");
-s32 func_002bca10(E2bc* t, s32 a, s32 b) {
+s32 table_find_two_words(E2bc* t, s32 a, s32 b) asm("table_find_two_words");
+s32 table_find_two_words(E2bc* t, s32 a, s32 b) {
     E2bc* e = t;
     do {
         if (e->a == a && e->b == b) return b;
@@ -97,8 +97,8 @@ s32 func_002bca10(E2bc* t, s32 a, s32 b) {
 
 // ---- 002bca48 from src/anon/tiny_auto80_queue.cpp
 namespace n002bca48 {
-s32 func_002bca48(s32 a0, u32 a1) asm("_Z13func_002bca48ij");
-s32 func_002bca48(s32 a0, u32 a1) {
+s32 table_find_word(s32 a0, u32 a1) asm("_Z15table_find_wordij");
+s32 table_find_word(s32 a0, u32 a1) {
     s32 end = a0 + 324;
 
     while (1) {
@@ -118,7 +118,7 @@ s32 func_002bca48(s32 a0, u32 a1) {
 namespace n002bca78 {
 u32 func_002bc988(void*) asm("_Z13func_002bc988Pv");
 s32 func_002bc9d8(u8*, u32) asm("func_002bc9d8");
-void func_002bc9a8(u8*, s32, u32) asm("func_002bc9a8");
+void find_entry12_set_field(u8*, s32, u32) asm("find_entry12_set_field");
 s32 func_002bc978(void*) asm("func_002bc978");
 void func_002bcda8(u8*, s32) asm("func_002bcda8");
 void func_002bd188(u8*, s32) asm("func_002bd188");
@@ -131,7 +131,7 @@ s32 func_002bca78(u8* o, void* a, void* b, s32* out, u32* out2)
     if (r == -1) {
         s32 v = *(s32*)(o + 328);
         *out = v;
-        func_002bc9a8(o, v, *out2);
+        find_entry12_set_field(o, v, *out2);
         s32 n = func_002bc978(b);
         for (s32 i = 0; i < n - 1; i++) {
             s32 x = *(s32*)(o + 328) + i + 1;
@@ -161,13 +161,13 @@ u32 func_002bcb60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 v = func_002bc988(a2);
     *(u32*)s19 = v;
 
-    s32 r = func_002bca10(s16, v, s17);
+    s32 r = table_find_two_words(s16, v, s17);
     *(u32*)s18 = (u32)r;
 
     u32 ok = 0;
     if (r == -1) {
         *(u32*)s18 = s17;
-        func_002bc9a8(s16, s17, *(u32*)s19);
+        find_entry12_set_field(s16, s17, *(u32*)s19);
         ok = 1;
     }
 
@@ -178,13 +178,13 @@ u32 func_002bcb60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // ---- 002bcbf0 from src/anon/batch_w48.cpp
 namespace n002bcbf0 {
 s32 func_002bc988(s32) asm("func_002bc988");
-void func_002bc9a8(void*, s32, s32) asm("func_002bc9a8");
+void find_entry12_set_field(void*, s32, s32) asm("find_entry12_set_field");
 void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0) asm("SE_BANK__getBackGroundBank");
 void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0) {
     *t0 = func_002bc988(a1);
     s32 m = *(s32*)(o + 332);
     *a3 = m;
-    func_002bc9a8(o, m, *t0);
+    find_entry12_set_field(o, m, *t0);
     *(s32*)(o + 332) = *(s32*)(o + 332) == 20 ? 21 : 20;
 }
 }  // namespace n002bcbf0
@@ -211,7 +211,7 @@ void func_002bcc60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
     *(u32*)s18 = func_002bc988(s17);
     *(u32*)s19 = 30;
 
-    func_002bc9a8(s16, 30, *(u32*)s18);
+    find_entry12_set_field(s16, 30, *(u32*)s18);
 }
 }  // namespace n002bcc60
 
@@ -232,13 +232,13 @@ u32 func_002bccd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 v = func_002bc988(a2);
     *(u32*)s19 = v;
 
-    s32 r = func_002bca48(s16, v);
+    s32 r = table_find_word(s16, v);
     *(u32*)s18 = (u32)r;
 
     u32 ok = 0;
     if (r == -1) {
         *(u32*)s18 = s17;
-        func_002bc9a8(s16, s17, *(u32*)s19);
+        find_entry12_set_field(s16, s17, *(u32*)s19);
         ok = 1;
     }
 
@@ -313,8 +313,8 @@ loop:
 
 // ---- 002bce10 from src/anon/tiny_auto80_queue.cpp
 namespace n002bce10 {
-void func_002bce10(u32* a0, u32 a1) asm("_Z13func_002bce10Pjj");
-void func_002bce10(u32* a0, u32 a1) {
+void find_entry12_set_flag(u32* a0, u32 a1) asm("_Z21find_entry12_set_flagPjj");
+void find_entry12_set_flag(u32* a0, u32 a1) {
     u32* end = (u32*)((u8*)a0 + 324);
 loop:
     if (__builtin_expect(*a0 == a1, 0)) {
@@ -888,13 +888,13 @@ extern u32 D_003617f0 asm("D_003617f0");
 extern u32 D_003617f4 asm("D_003617f4");
 extern u8 D_003617f8 asm("D_003617f8");
 void func_002b8a70(u32) asm("func_002b8a70");
-void func_00102670(u32, u32) asm("func_00102670");
+void to_1025f8(u32, u32) asm("to_1025f8");
 void func_002bd7d8(void) asm("func_002bd7d8");
 void func_002bd7d8(void) {
     func_002b8a70(D_003617ec);
     D_003617ec = 0;
     D_003617f0 = 0;
-    func_00102670(D_0032b91c, D_003617f4);
+    to_1025f8(D_0032b91c, D_003617f4);
     D_003617f4 = 0;
     D_003617f8 = 0;
 }

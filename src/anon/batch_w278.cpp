@@ -21,7 +21,7 @@ extern void* D_0035f408;
 extern void* D_0035f40c;
 extern s32 D_0035f410;
 extern MCSave278* D_0035f414;
-void func_0028cdb8(s32);  // record408_alloc_init
+void record408_alloc_init(s32);  // record408_alloc_init
 void DelArr278(void*) asm("_ZdaPv");
 void LoadDataFree278(...) asm("_ZdlPv");
 void Exit278() asm("_ZN2Tz10MenuCursor4ExitEv");

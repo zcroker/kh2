@@ -497,10 +497,10 @@ sceVu0UnitMatrix:
 
 	.section .text.func_002f4028,"ax",@progbits
 	.align 2
-	.globl func_002f4028
-	.type func_002f4028, @function
-	.ent func_002f4028
-func_002f4028:
+	.globl build_transform_matrix
+	.type build_transform_matrix, @function
+	.ent build_transform_matrix
+build_transform_matrix:
 	lui	$8,%hi(D_00363cd0)
 	addiu	$8,$8,%lo(D_00363cd0)
 	lqc2	$vf5,0($8)
@@ -533,8 +533,8 @@ func_002f4028:
 	jr	$31
 	nop
 	nop
-	.end func_002f4028
-	.size func_002f4028, 116
+	.end build_transform_matrix
+	.size build_transform_matrix, 116
 
 	.section .text.sceVu0RotMatrixZ,"ax",@progbits
 	.align 2
@@ -562,7 +562,7 @@ sceVu0RotMatrixZ:
 	mfc1	$8,$f12
 	qmtc2	$8,$vf6
 	move	$6,$31
-	jal	func_002f4028
+	jal	build_transform_matrix
 	nop
 	move	$31,$6
 	vmove.wxyz	$vf6,$vf5
@@ -620,7 +620,7 @@ sceVu0RotMatrixX:
 	mfc1	$8,$f12
 	qmtc2	$8,$vf6
 	move	$6,$31
-	jal	func_002f4028
+	jal	build_transform_matrix
 	nop
 	move	$31,$6
 	vmove.wxyz	$vf6,$vf5
@@ -678,7 +678,7 @@ sceVu0RotMatrixY:
 	mfc1	$8,$f12
 	qmtc2	$8,$vf6
 	move	$6,$31
-	jal	func_002f4028
+	jal	build_transform_matrix
 	nop
 	move	$31,$6
 	vmove.wxyz	$vf6,$vf5

@@ -79,7 +79,7 @@ extern u8 D_01c60ce0;
 static inline O18d* Next18d(O18d* n) { if (!n) return D_01c60cd8; return n->next; }
 void u_call0_0018d790(void);  // 0x0018d790: definition moved into src/anon/unit_0018d050.cpp
 
-void func_00198660(u32);  // to_1b0250_field
+void to_1b0250_field(u32);  // to_1b0250_field
 void YS__SINGLETON_SE__exec(u8*, Vec4*);
 void YS__OBJ___OVR_post_exec(u32);
 // 00198690: moved to src/anon/unit_00197fe0.cpp
@@ -95,7 +95,7 @@ void YS__MESSAGEDRAW__Draw(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);  //
 
 s32 func_001b58a8(void);
 u32 func_001a8bd0(s32);
-s32 func_001a8bf8(u32, s32);  // get_bits5_at
+s32 get_bits5_at(u32, s32);  // get_bits5_at
 s32 YS__MUTEX__is_lock(void*, s32);
 extern u8 D_00351ec0[];
 s32 YS__CHANGEIN__CanExec(void);  // 0x001b6070: definition moved into src/anon/unit_001b2780.cpp
@@ -138,8 +138,8 @@ void sa__EVENT__set_player_offset_camera(u8* p);  // 0x002322b8: definition move
 extern u8* D_0035ee48;
 void lmmu_leave_new_marks(void);  // 0x00250928: definition moved into src/anon/unit_0024fbd0.cpp
 
-s32 func_002538f8(u32);  // entry16_get_flag_bit
-s32 func_00253928(u32);  // entry16_get_bit1
+s32 entry16_get_flag_bit(u32);  // entry16_get_flag_bit
+s32 entry16_get_bit1(u32);  // entry16_get_bit1
 s32 func_00253918(void);
 s32 Tz__CMData__BackRead(u32, s32);
 s32 Tz__CmComm__DataLoad(u32 a);  // 0x00259350: definition moved into src/anon/unit_002588e8.cpp
@@ -161,7 +161,7 @@ u8 Tz__UnitLoad__BackReadFace(void);
 s32 Tz__UnitLoad__ReadCallback(void);  // 0x00292eb0: definition moved into src/anon/unit_00292e60.cpp
 
 extern s8* D_0035f5d0;
-s32 func_002a01c8(s32);  // obj4_entry_by_index
+s32 obj4_entry_by_index(s32);  // obj4_entry_by_index
 s32 func_002943e8(s32);
 s32 Tz__JmAnsem__GetEnableCnt(void);  // 0x002a00f0: definition moved into src/anon/unit_0029f938.cpp
 
@@ -169,7 +169,7 @@ s32 Tz__JmAnsem__GetEnableCnt(void);  // 0x002a00f0: definition moved into src/a
 extern u8* D_0035f620;
 s32 Tz__JmComplete__isSynthesisComp(s32 a);  // 0x002adf60: definition moved into src/anon/unit_002a99c8.cpp
 
-void func_002bb100(u8*, s32, s32);  // next_global_id
+void next_global_id(u8*, s32, s32);  // next_global_id
 void se3d_node_set_pos(u8*, u32);
 void func_002bb3f0(u8* p, u32 a, u32 b, u32 c, u32 d);  // 0x002bb3f0: definition moved into src/anon/unit_002bb070.cpp
 

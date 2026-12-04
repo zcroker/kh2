@@ -46,7 +46,7 @@ s32 func_001688b8(void);
 void func_00102448(TASK*, s32);  // Tz::TaskYield
 void func_003058a0(s32, s32);    // FlushCache
 void func_01f18014(s32, void*);
-void func_0014df98(void);
+void zero_global_byte(void);
 void func_0014c9f0(s32);
 void pad_unlock_all(void);
 s32 func_00103b38(s32);
@@ -71,7 +71,7 @@ void Start(TASK* task) {
 
 void Ensure(TASK* task) {
     D_0033cbac = -1;
-    func_0014df98();
+    zero_global_byte();
     func_0014c9f0(1);
     pad_unlock_all();
     D_0032b984 = 1;

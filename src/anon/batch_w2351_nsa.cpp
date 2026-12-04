@@ -39,7 +39,7 @@ extern "C" {
 s32 YS__ATTACK__is_strike(Ctx2040*, Ent2040*);
 Info2040* kn__Friend__target2hitCollision(Ent2040**);
 void YS__COLLISION__set(Q2040*, Ent2040*, Info2040*);
-f32 func_0018a970(Q2040*, V2040);
+f32 obj_get_distance(Q2040*, V2040);
 Res2040* YS__ATTACK__strike(Ctx2040*, Ent2040*, u16, u8);
 void YS__DAMAGE__Free(Res2040*);
 void* YS__OBJ__start_effect_at(void*, s32, V2040*, s32, s32);
@@ -87,7 +87,7 @@ using namespace w2351;
 extern "C" {
 extern s32 D_004573c0[];
 s32 func_0013cb30(void);
-s32 func_0013cb80(void);
+s32 get_global_358050(void);
 s32 func_0013cb90(void);
 Spr* func_0013aca0(s32, s32, s32, s32, s32, u8);
 void func_0013ac60(Spr*, u8, s32);

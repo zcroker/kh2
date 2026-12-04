@@ -8,7 +8,7 @@ extern int func_00306b40(int a, int b);
 extern int func_00306cb8(int a, int b);
 extern int *__errno(void);
 extern unsigned int func_00305600(void);
-extern void func_0030f468(int);
+extern void thread_exit(int);
 extern int D_003660c8;
 extern char *D_003660cc;
 
@@ -48,7 +48,7 @@ int func_00305d10(void) { return -1; }
 
 int glue_lseek(int fd, int off, int whence) { return -1; }
 
-void *func_00305d20(int incr)
+void *intr_disable_block(int incr)
 {
     int st, x;
     char *old, *nw;
@@ -90,7 +90,7 @@ int glue_getpid(void) { return 1; }
 int glue_kill(int a, int b)
 {
     if (a == 1)
-        func_0030f468(b);
+        thread_exit(b);
     return 0;
 }
 

@@ -86,8 +86,8 @@ s32 Tz__ItemInfo__CalcEquipMax(u8* p, s32 a, s32 k) {
 // 002827e0 (was src/anon/tiny_leaf.cpp)
 namespace n002827e0 {
 /*TARGET 002827e0*/
-u32 func_002827e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002827e0jjjj");
-u32 func_002827e0(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_indexed_word
+u32 get_indexed_word(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16get_indexed_wordjjjj");
+u32 get_indexed_word(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_indexed_word
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r5 = (u32)(r5 << 2);
     r5 = (u32)(r5 + r4);

@@ -50,7 +50,7 @@ struct YsMotion {
     u8 queue_3c[0x58];          // 0x03c request queue (4 YsMotionReq + head/tail)
     YsMotionList sync;          // 0x094 list of synced motions (sync / unsync)
     YsMotion* sync_next;        // 0x09c next in the owner's sync list
-    f32 field_a0[4];            // 0x0a0 vector cleared by func_0017fdf8
+    f32 field_a0[4];            // 0x0a0 vector cleared by clear_vec_at160
     u8 pad_0xb0[0x20];
     u32 context_d0;             // 0x0d0 kn::Motion context (destroyMotionContext)
     u32 context_d4;             // 0x0d4 kn::Motion context (destroyMotionContext)

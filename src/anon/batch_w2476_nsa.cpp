@@ -56,7 +56,7 @@ static inline u64 W1699Tag(u32 nloop, u32 eop, u32 pre, u32 prim, u32 flg, u32 n
 extern "C" {
 void func_001b7e68(W1699Pkt*, s32);
 void func_001b7f30(W1699Pkt*);
-void func_001b7ff8(W1699Pkt*, s32);
+void bump_field8_alloc(W1699Pkt*, s32);
 void func_001b80d8(W1699Pkt*);
 u32 func_00233708(u32, s32);
 u32 func_002338a8(f32, u32);

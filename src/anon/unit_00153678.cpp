@@ -184,7 +184,7 @@ extern W1631Light* D_0034a790 asm("D_0034a790");
 // light array
 void func_00153540(W1631Vec*, u8, u8, u8, u8) asm("func_00153540");
 f32 func_00153610(f32) asm("func_00153610");
-s32 func_00163268(W1631Light*, W1631Vec*, f32*) asm("func_00163268");
+s32 vec3_distance(W1631Light*, W1631Vec*, f32*) asm("vec3_distance");
 /*TARGET 001539c0*/
 // Tints an RGBA colour (in place) by the first enabled light that reaches pos:
 // col = clamp(col * (1 - k) + light.color * k), k from the distance ratio.
@@ -206,7 +206,7 @@ void func_001539c0(u8* rgba, W1631Vec* pos) {
     func_00153540(&col, rgba[0], rgba[1], rgba[2], rgba[3]);
     for (i = 0; i < n; i++) {
         if (D_0034a790[i].off != 0) continue;
-        if (!func_00163268(&D_0034a790[i], pos, &t)) continue;
+        if (!vec3_distance(&D_0034a790[i], pos, &t)) continue;
         add = D_0034a790[i].color;
         t = t / D_0034a790[i].range;
         f = func_00153610(t);

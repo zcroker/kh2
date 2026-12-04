@@ -73,7 +73,7 @@ extern u32 D_01d9ea9c asm("D_01d9ea9c");
 extern u32 D_01d9eab4 asm("D_01d9eab4");
 extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 void func_001f0868(OscIn*, Osc*) asm("func_001f0868");
-f32 func_002f8b00(f32, f32) asm("func_002f8b00");
+f32 to_2f9a38(f32, f32) asm("to_2f9a38");
 /*TARGET 001f08e0*/
 // to_2f9a38
 void pppDrawMdlLoopZ(u8* base, OscIn* in, XfCtx2* c) asm("pppDrawMdlLoopZ");
@@ -94,8 +94,8 @@ void pppDrawMdlLoopZ(u8* base, OscIn* in, XfCtx2* c) {
     o->pos += o->vel;
     o->vel2 += o->acc2;
     o->pos2 += o->vel2;
-    o->pos = func_002f8b00(o->pos, 32768.0f);  // to_2f9a38
-    o->pos2 = func_002f8b00(o->pos2, 32768.0f);  // to_2f9a38
+    o->pos = to_2f9a38(o->pos, 32768.0f);  // to_2f9a38
+    o->pos2 = to_2f9a38(o->pos2, 32768.0f);  // to_2f9a38
 }
 }  // namespace n001f08e0
 

@@ -83,9 +83,9 @@ struct W26Blk {
 inline void* operator new(unsigned int, void* p) { return p; }
 /*TARGET 00323af8*/
 // Copy-constructs a block in place.
-void func_00323af8(W26Blk* d, const W26Blk* s) asm("func_00323af8");
+void obj_copy_48_bytes(W26Blk* d, const W26Blk* s) asm("obj_copy_48_bytes");
 // Copy-constructs a block in place.
-void func_00323af8(W26Blk* d, const W26Blk* s) {  // obj_copy_48_bytes
+void obj_copy_48_bytes(W26Blk* d, const W26Blk* s) {  // obj_copy_48_bytes
     new (d) W26Blk(*s);
 }
 }  // namespace n00323af8

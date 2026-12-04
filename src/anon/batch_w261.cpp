@@ -29,7 +29,7 @@ extern u8 D_00362bf8[];
 extern "C" {
 int func_0010cc80(void*);
 int func_001b58a8(void);
-int func_00112720(void*);  // check_2924_lt14
+int check_2924_lt14(void*);  // check_2924_lt14
 
 int func_0010d188(W261A* p);  // 0x0010d188: definition moved into src/anon/unit_0010ce78.cpp
 

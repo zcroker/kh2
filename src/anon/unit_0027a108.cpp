@@ -89,7 +89,7 @@ s32 func_0028b038(void*) asm("func_0028b038");
 void Tz__ScrollBar__SetPos(void*, s32) asm("Tz__ScrollBar__SetPos");
 s32 func_002570a0(s32) asm("func_002570a0");
 void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
-void func_00288fd8(void*, s32, s32, s32) asm("func_00288fd8");
+void anim_store4(void*, s32, s32, s32) asm("anim_store4");
 s32 func_0027bf20(s32) asm("func_0027bf20");
 s32 func_00259618(u16, u8*, s32) asm("func_00259618");
 s32 YS__MESSAGE__Sprintf(u8*, void*, s32) asm("YS__MESSAGE__Sprintf");
@@ -167,7 +167,7 @@ void Tz__CmAbility__UpdateSelList(void) {
         }
         cur = D_0035f230->e[k + 1].b0;
         func_00138c10(func_002891b8(D_0035f01c, i), v = D_00373e18[cur]);
-        func_00288fd8(D_0035f01c, i, v, v);
+        anim_store4(D_0035f01c, i, v, v);
         o2 = base + i * 436;
         h = D_0035f230->e[k].h;
         func_00138c10(p = o2 + 24304, func_00257140(func_0027bf20(k) == 0));

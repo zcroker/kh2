@@ -55,7 +55,7 @@ void func_0028b1e8(s32, s32) asm("func_0028b1e8");
 void Tz__JmAnsem__SetupTop() asm("Tz__JmAnsem__SetupTop");
 void Tz__JmAnsem__SetupInfo() asm("Tz__JmAnsem__SetupInfo");
 s32 func_00289310_x9812(s32) asm("func_00289310");
-s32 func_00276398() asm("func_00276398");
+s32 state_is_150() asm("state_is_150");
 void Tz__Jiminy__SetLoopMainFrame() asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32) asm("func_00287c90");
 void func_002a0518() asm("func_002a0518");
@@ -71,7 +71,7 @@ void func_002765e8(s32, s32, s32) asm("func_002765e8");
 void func_00287da0() asm("func_00287da0");
 void Tz__Jiminy__FadeOutHelp() asm("Tz__Jiminy__FadeOutHelp");
 s32 func_00288040() asm("func_00288040");
-void func_00288018() asm("func_00288018");
+void global_zero_4dwords() asm("global_zero_4dwords");
 /*TARGET 0029f938*/
 void Tz__JmAnsem__CtrlInfo() asm("Tz__JmAnsem__CtrlInfo");
 void Tz__JmAnsem__CtrlInfo() {
@@ -102,12 +102,12 @@ void Tz__JmAnsem__CtrlInfo() {
         return;
     }
     if (r != -1 || func_00289310_x9812(D_0035f200_29f)) {
-        if (!func_00276398()) {
+        if (!state_is_150()) {
             Tz__Jiminy__SetParentSeqNum(0, 2);
             Tz__Jiminy__SetLoopMainFrame();
         }
     }
-    if (!a && func_00276398()) func_00287c90(1);
+    if (!a && state_is_150()) func_00287c90(1);
     if (!func_00242848(func_00287df0_29f(r, func_00289310_x9812(D_0035f200_29f), 1, func_002a0518, 1))) {
         switch (r) {
         case -4: {
@@ -135,7 +135,7 @@ void Tz__JmAnsem__CtrlInfo() {
             break;
         }
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n0029f938
 #undef QCOPY
@@ -178,7 +178,7 @@ void Tz__ScrollBar__SetPos(s32, s32) asm("Tz__ScrollBar__SetPos");
 void memset(void*, s32, s32) asm("memset");
 s32 func_002892f8(s32) asm("func_002892f8");
 void func_00138c10(u8*, s32) asm("func_00138c10");
-u8* func_002a01c8(s32) asm("func_002a01c8");
+u8* obj4_entry_by_index(s32) asm("obj4_entry_by_index");
 s32 func_002943e8(u8*) asm("func_002943e8");
 s32 func_00192048(s32) asm("func_00192048");
 void func_00192c90(s32, E*) asm("func_00192c90");
@@ -211,8 +211,8 @@ void Tz__JmAnsem__UpdateTopList(void) {
     i = 0;
     for (; i < cnt && n < 10; i++) {
         if (i < m) continue;
-        u16 id = *(u16*)(func_002a01c8(D_0035f5d0->id[i]) + 2);
-        s32 f = func_002943e8(func_002a01c8(D_0035f5d0->id[i]));
+        u16 id = *(u16*)(obj4_entry_by_index(D_0035f5d0->id[i]) + 2);
+        s32 f = func_002943e8(obj4_entry_by_index(D_0035f5d0->id[i]));
         if (f) {
             func_00192c90(func_00192048(id), &w->e[n]);
         } else {
@@ -238,7 +238,7 @@ struct List29f {
 };
 s32 func_00276620(s32) asm("func_00276620");
 s32 func_00276638(s32) asm("func_00276638");
-s32 func_002a01c8(s32) asm("func_002a01c8");
+s32 obj4_entry_by_index(s32) asm("obj4_entry_by_index");
 s32 func_002943e8(s32) asm("func_002943e8");
 extern List29f* D_0035f5d0 asm("D_0035f5d0");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
@@ -253,11 +253,11 @@ void Tz__JmAnsem__MovePage(s32 dir)
 
     if (dir == -10) {
         for (i = cur + 1; i < D_0035f5d0->count; i++) {
-            if (func_002943e8(func_002a01c8(D_0035f5d0->items[i]))) break;
+            if (func_002943e8(obj4_entry_by_index(D_0035f5d0->items[i]))) break;
         }
         if (i >= D_0035f5d0->count) {
             for (i = 0; i < cur; i++) {
-                if (func_002943e8(func_002a01c8(D_0035f5d0->items[i]))) break;
+                if (func_002943e8(obj4_entry_by_index(D_0035f5d0->items[i]))) break;
             }
         }
         if (i < D_0035f5d0->count) {
@@ -268,11 +268,11 @@ void Tz__JmAnsem__MovePage(s32 dir)
         }
     } else {
         for (i = cur - 1; i >= 0; i++)  /* sic: original counts up here */ {
-            if (func_002943e8(func_002a01c8(D_0035f5d0->items[i]))) break;
+            if (func_002943e8(obj4_entry_by_index(D_0035f5d0->items[i]))) break;
         }
         if (i < 0) {
             for (i = D_0035f5d0->count - 1; i > cur; i--) {
-                if (func_002943e8(func_002a01c8(D_0035f5d0->items[i]))) break;
+                if (func_002943e8(obj4_entry_by_index(D_0035f5d0->items[i]))) break;
             }
         }
         cur = i;
@@ -296,7 +296,7 @@ namespace n002a00f0 {
 // 0x00292eb0: definition moved into src/anon/unit_00292e60.cpp
 
 extern s8* D_0035f5d0 asm("D_0035f5d0");
-s32 func_002a01c8(s32) asm("func_002a01c8");
+s32 obj4_entry_by_index(s32) asm("obj4_entry_by_index");
 // obj4_entry_by_index
 s32 func_002943e8(s32) asm("func_002943e8");
 /*TARGET 002a00f0*/
@@ -304,7 +304,7 @@ s32 Tz__JmAnsem__GetEnableCnt(void) asm("Tz__JmAnsem__GetEnableCnt");
 s32 Tz__JmAnsem__GetEnableCnt(void) {
     s32 n = 0;
     for (s32 i = 0; i < D_0035f5d0[0]; i++) {
-        if (func_002943e8(func_002a01c8(D_0035f5d0[i + 6]))) n++;
+        if (func_002943e8(obj4_entry_by_index(D_0035f5d0[i + 6]))) n++;
     }
     return n;
 }
@@ -341,8 +341,8 @@ namespace n002a01c8 {
 
 u8* func_00294000(u32) asm("func_00294000");
 /*TARGET 002a01c8*/
-u8* func_002a01c8(s32 i) asm("func_002a01c8");
-u8* func_002a01c8(s32 i) {  // obj4_entry_by_index
+u8* obj4_entry_by_index(s32 i) asm("obj4_entry_by_index");
+u8* obj4_entry_by_index(s32 i) {  // obj4_entry_by_index
     u8* b = func_00294000(4) + 16;
     return b + i * 8;
 }
@@ -443,7 +443,7 @@ Seq *func_002766d0(void) asm("func_002766d0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_0028b040(s32) asm("func_0028b040");
 s32 func_00276638(s32) asm("func_00276638");
-s32 func_002a01c8(s32) asm("func_002a01c8");
+s32 obj4_entry_by_index(s32) asm("obj4_entry_by_index");
 s32 func_002943e8(s32) asm("func_002943e8");
 void Tz__JmNewInfo__SetAnsemFlg(s32) asm("Tz__JmNewInfo__SetAnsemFlg");
 s32 func_002891e8(s32) asm("func_002891e8");
@@ -461,7 +461,7 @@ void Tz__JmAnsem__UpdateNewMark(void)
   s32 c = func_00287bc0();
   if (c == 24) idx = func_0028b040(D_0035f200);
   else idx = func_00276638(24);
-  if (!func_002943e8(func_002a01c8(D_0035f5d0[idx + 6]))) return;
+  if (!func_002943e8(obj4_entry_by_index(D_0035f5d0[idx + 6]))) return;
   s32 k = D_0035f5d0[idx + 6];
   u32* q = &a->bits[(u32)k >> 5]; if (*q & (1 << (k & 31))) return;
   Tz__JmNewInfo__SetAnsemFlg(k);
@@ -477,7 +477,7 @@ void Tz__JmAnsem__UpdateNewMark(void)
 namespace g002a0518 {
 extern u8* D_0035f5d0 asm("D_0035f5d0");
 u32 func_00287bc0(void) asm("func_00287bc0");
-void* func_002a01c8(s32) asm("func_002a01c8");
+void* obj4_entry_by_index(s32) asm("obj4_entry_by_index");
 s32 func_002943e8(void*) asm("func_002943e8");
 s32 cb(s32 a0) asm("D_002a0518");
 s32 cb(s32 a0) {
@@ -491,7 +491,7 @@ s32 cb(s32 a0) {
 done:
     return r;
 c24:
-    r = func_002943e8(func_002a01c8(((s8*)D_0035f5d0)[a0 + 6])) != 0;
+    r = func_002943e8(obj4_entry_by_index(((s8*)D_0035f5d0)[a0 + 6])) != 0;
     goto done;
 zero:
     r = 0;

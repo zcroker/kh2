@@ -32,7 +32,7 @@ void func_002f6700(int *p);  // 0x002f6700: definition moved into src/sdk/libcdv
 
 void func_002f6ab0(void);  // 0x002f6ab0: definition moved into src/sdk/libcdvd_002f6870.c
 
-int func_002f71b0(int mode);  // 0x002f71b0: definition moved into src/sdk/libcdvd_002f6870.c
+int sif_wait(int mode);  // 0x002f71b0: definition moved into src/sdk/libcdvd_002f6870.c
 
 typedef struct { int ret; int pad; char name[252]; } Buf_w1260;
 extern Buf_w1260 D_01e38c40;

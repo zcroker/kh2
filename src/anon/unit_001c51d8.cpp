@@ -43,7 +43,7 @@ extern u32 D_003638d0;
 extern u8 D_01d497c0[];
 extern u8 D_01d497d0[];
 extern u8 D_01d497e0[];
-void func_001c2858(Iter1c51d8*, V1c51d8*, u8*, s32);
+void copy_2quads_and_ratio(Iter1c51d8*, V1c51d8*, u8*, s32);
 Grp1c51d8* YS__CROWDOBJ__Search(void*);
 s32 YS__MASSOBJ__APPEAR_ITER__exec(Iter1c51d8*, V1c51d8*, s32);
 void YS__BG__GetGroundPos(V1c51d8*, V1c51d8*, s32, f32, f32);
@@ -54,7 +54,7 @@ void func_001c6310(Node1c51d8*);
 Grp1c51d8* YS__CROWD_M_EX760__Create(void* area, V1c51d8* pos)
 {
     Iter1c51d8 it;
-    func_001c2858(&it, pos, D_01d497c0, 30);
+    copy_2quads_and_ratio(&it, pos, D_01d497c0, 30);
     Bits1c51d8 used;
     Bits1c51d8* ub = &used;
     Grp1c51d8* g;

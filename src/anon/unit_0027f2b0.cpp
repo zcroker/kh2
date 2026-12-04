@@ -657,8 +657,8 @@ struct Ent27ff00 {
 extern List27ff00* D_0035f260 asm("D_0035f260");
 void memset(void*, s32, s32) asm("memset");
 s32 func_002f1ab8(void) asm("func_002f1ab8");
-Ent27ff00* func_002f1ac8(s32) asm("func_002f1ac8");
-s32 func_002f1ae0(s32) asm("func_002f1ae0");
+Ent27ff00* entry_ptr(s32) asm("entry_ptr");
+s32 bitmask_test(s32) asm("bitmask_test");
 /*TARGET 0027ff00*/
 void Tz__GumiPause__GetAdviceInfo(void) asm("Tz__GumiPause__GetAdviceInfo");
 void Tz__GumiPause__GetAdviceInfo(void) {
@@ -670,8 +670,8 @@ void Tz__GumiPause__GetAdviceInfo(void) {
     D_0035f260->b5 = 0;
     s32 cnt = func_002f1ab8();
     for (i = 0; i < cnt; i++) {
-        Ent27ff00* e = func_002f1ac8(i);
-        if (e->flag != 0 && !func_002f1ae0(e->id)) continue;
+        Ent27ff00* e = entry_ptr(i);
+        if (e->flag != 0 && !bitmask_test(e->id)) continue;
         for (j = 0; j < n; j++) {
             if (D_0035f260->keys[j] == e->key) break;
         }
@@ -1324,7 +1324,7 @@ s32 func_001a8c10(s32, s32) asm("func_001a8c10");
 s32 func_00281108(W1597Obj*, s32) asm("func_00281108");
 s32 func_001b77a8(s32) asm("func_001b77a8");
 s32 YS__SHEET__AllocPart(s32, s32) asm("YS__SHEET__AllocPart");
-s32 func_001a8bf8(s32, s32) asm("func_001a8bf8");
+s32 get_bits5_at(s32, s32) asm("get_bits5_at");
 void wtarget_00280ef8(W1597Obj* o, s32 key) asm("_Z16wtarget_00280ef8jjjj");
 /*TARGET 00280ef8*/
 void wtarget_00280ef8(W1597Obj* o, s32 key) asm("_Z16wtarget_00280ef8jjjj");
@@ -1351,7 +1351,7 @@ void wtarget_00280ef8(W1597Obj* o, s32 key)
                 n++;
                 q->a = func_001b77a8(v);
                 q->c[0] = YS__SHEET__AllocPart(v, 0);
-                q->w = func_001a8bf8(key, i);
+                q->w = get_bits5_at(key, i);
                 q++;
             }
         }
@@ -1434,10 +1434,10 @@ namespace n00281128 {
 /*TARGET 00281128*/
 // 00242408: moved to src/tozawa/crc.cpp (linked unit)
 
-u32 func_00281128(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00281128jjjj");
+u32 get_entry20_field16(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19get_entry20_field16jjjj");
 // 00242408: moved to src/tozawa/crc.cpp (linked unit)
 
-u32 func_00281128(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_entry20_field16
+u32 get_entry20_field16(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_entry20_field16
     (void)a2;
     (void)a3;
     return ((PartyInfoData*)a0)->e[a1].obj;
@@ -1511,8 +1511,8 @@ namespace n002811f8 {
 struct E281 { s16 id; s16 pad; u32 x[4]; };
 struct T281 { s32 n; E281 e[1]; };
 /*TARGET 002811f8*/
-s32 func_002811f8(T281* t, s32 key) asm("func_002811f8");
-s32 func_002811f8(T281* t, s32 key) {  // find_halfword_index
+s32 find_halfword_index(T281* t, s32 key) asm("find_halfword_index");
+s32 find_halfword_index(T281* t, s32 key) {  // find_halfword_index
     s32 i;
     for (i = 0; i < t->n; i++) {
         if (t->e[i].id == key) break;
@@ -1525,7 +1525,7 @@ s32 func_002811f8(T281* t, s32 key) {  // find_halfword_index
 // 00281238 (was src/tz/ui_accessors.cpp)
 namespace Tz { // method 00281238
 u32 func_001a8bd0(...) asm("func_001a8bd0");
-u32 func_001a8bf8(...) asm("func_001a8bf8");
+u32 get_bits5_at(...) asm("get_bits5_at");
 // get_bits5_at
 extern u32 D_00374190 asm("D_00374190");
 /*TARGET 00281238*/
@@ -1533,8 +1533,8 @@ u32 PartyInfo::GetEntryId(s32 index) {
     u32 i = 0;
     while (true) {
         u32 t = func_001a8bd0(-1);
-        u32 l = func_001a8bf8(t, i);  // get_bits5_at
-        u32 r = func_001a8bf8(((PartyInfoData*)this)->key, (u32)index);  // get_bits5_at
+        u32 l = get_bits5_at(t, i);  // get_bits5_at
+        u32 r = get_bits5_at(((PartyInfoData*)this)->key, (u32)index);  // get_bits5_at
         if (l == r) {
             break;
         }
@@ -1705,7 +1705,7 @@ namespace Tz { // method 00281538
 u32 PartyInfo::GetEntryId(s32 index) asm("_ZN2Tz9PartyInfo10GetEntryIdEi");
 u32 func_00281180(...) asm("func_00281180");
 u32 func_00281198(...) asm("func_00281198");
-u32 func_00281128(...) asm("func_00281128");
+u32 get_entry20_field16(...) asm("get_entry20_field16");
 // get_entry20_field16
 extern "C" u32 func_001a9758(...) asm("func_001a9758");
 /*TARGET 00281538*/
@@ -1715,7 +1715,7 @@ u32 PartyInfo::isLoadObj(s32 index) {
     if (ok != 0) {
         u32 t = func_00281198((u32)this, (u32)index);
         u32 obj = GetEntryId((s32)t);
-        u32 tmp = func_00281128((u32)this, (u32)index);  // get_entry20_field16
+        u32 tmp = get_entry20_field16((u32)this, (u32)index);  // get_entry20_field16
         (void)tmp;
         out = func_001a9758(obj, 0);
     }

@@ -102,7 +102,7 @@ s32 func_00133f80(void) asm("func_00133f80");
 s32 func_00133f60(void) asm("func_00133f60");
 void func_00133ea8(void) asm("func_00133ea8");
 void draw_reset_bound_texture(void) asm("draw_reset_bound_texture");
-void func_00109340(void) asm("func_00109340");
+void to_109450_zero(void) asm("to_109450_zero");
 s32 kn__VU1Draw__kick(int a) asm("kn__VU1Draw__kick");
 s32 kn__VU1Draw__kick(int a) {
     s32 r;
@@ -110,7 +110,7 @@ s32 kn__VU1Draw__kick(int a) {
     else r = func_00133f60();
     func_00133ea8();
     draw_reset_bound_texture();
-    func_00109340();
+    to_109450_zero();
     return r;
 }
 }  // namespace n00109e30
@@ -366,8 +366,8 @@ extern u8 D_00340f30 asm("D_00340f30");
 
 // 00105d78: moved to src/common/shop.cpp
 
-u32 func_0010a5f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0010a5f0");
-u32 func_0010a5f0(u32 a0, u32 a1, u32 a2, u32 a3) {  // register_static_buffer
+u32 register_static_buffer(u32 a0, u32 a1, u32 a2, u32 a3) asm("register_static_buffer");
+u32 register_static_buffer(u32 a0, u32 a1, u32 a2, u32 a3) {  // register_static_buffer
     return kn__Vif1__addGsDirectPacket((u32)&D_00340f30, 0x0000000au, 0x13000000u, a3);
 }
 }  // namespace n0010a5f0
@@ -375,14 +375,14 @@ u32 func_0010a5f0(u32 a0, u32 a1, u32 a2, u32 a3) {  // register_static_buffer
 // 0010a618 (from src/anon/batch_w110.cpp)
 namespace n0010a618 {
 void draw_reset_bound_texture(void) asm("draw_reset_bound_texture");
-void func_00109340(void) asm("func_00109340");
+void to_109450_zero(void) asm("to_109450_zero");
 void func_001344b8(u32) asm("func_001344b8");
 void kn__VU1DrawContext__setVU1DrawDefaultEnv(void*) asm("kn__VU1DrawContext__setVU1DrawDefaultEnv");
 void kn__VU1DrawContext__setFogcol(void*, u64) asm("kn__VU1DrawContext__setFogcol");
 void kn__VU1DrawContext__flush(void*) asm("kn__VU1DrawContext__flush");
 void func_00109fe8(void*) asm("func_00109fe8");
 void func_0010a1d0(void*) asm("func_0010a1d0");
-void func_0010a5f0(void) asm("func_0010a5f0");
+void register_static_buffer(void) asm("register_static_buffer");
 u64 kn__VU1DrawContext__getTest(void*) asm("kn__VU1DrawContext__getTest");
 void kn__VU1DrawContext__setPacketForce(void*, u32, u64, u64, u64, u64, u64, u64) asm("kn__VU1DrawContext__setPacketForce");
 void func_0010a580(void*) asm("func_0010a580");
@@ -397,7 +397,7 @@ extern u8 D_00340ed8[] asm("D_00340ed8");
 void ctarget0_0010a618(void) asm("_Z17ctarget0_0010a618v");
 void ctarget0_0010a618(void) {
     draw_reset_bound_texture();  // set_global_3756_return
-    func_00109340();  // to_109450_zero
+    to_109450_zero();  // to_109450_zero
     func_001344b8(64);
     kn__VU1DrawContext__setVU1DrawDefaultEnv(D_00340ed8);
     kn__VU1DrawContext__setFogcol(D_00340ed8, (u64)D_00340ed0[0] | ((u64)D_00340ed0[1] << 8) | ((u64)D_00340ed0[2] << 16));
@@ -407,7 +407,7 @@ void ctarget0_0010a618(void) {
         func_00109fe8(D_0033cc78[0]);
         D_00340ed4 = 2;
         func_0010a1d0(D_0033cc78[0]);
-        func_0010a5f0();
+        register_static_buffer();
         kn__VU1DrawContext__setPacketForce(D_00340ed8, 4, 0, 0, kn__VU1DrawContext__getTest(D_00340ed8), 0, 0, 0);
     }
     if (D_0033cc78[1]) {
@@ -415,7 +415,7 @@ void ctarget0_0010a618(void) {
         func_00109fe8(D_0033cc78[1]);
         D_00340ed4 = 4;
         func_0010a1d0(D_0033cc78[1]);
-        func_0010a5f0();
+        register_static_buffer();
         kn__VU1DrawContext__setPacketForce(D_00340ed8, 4, 0, 0, kn__VU1DrawContext__getTest(D_00340ed8), 0, 0, 0);
     }
     D_00340ed4 = 5;

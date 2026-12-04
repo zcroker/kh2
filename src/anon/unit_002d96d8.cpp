@@ -239,7 +239,7 @@ V* func_001dc5f8(u32) asm("func_001dc5f8");
 V YS__OBJ__get_target_pos(u8*) asm("YS__OBJ__get_target_pos");
 u32 func_001dc9d0(u32) asm("func_001dc9d0");
 void YS__PLAYER___OVR_exec(u8*) asm("YS__PLAYER___OVR_exec");
-s32 func_002da110(u8*) asm("func_002da110");
+s32 is_field340_eq14(u8*) asm("is_field340_eq14");
 void func_0017f540(u8*, s32, f32, f32) asm("func_0017f540");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void Ti__MGPlayer___OVR_post_exec(u8*) asm("Ti__MGPlayer___OVR_post_exec");
@@ -311,7 +311,7 @@ V* func_001dc5f8(u32) asm("func_001dc5f8");
 V YS__OBJ__get_target_pos(u8*) asm("YS__OBJ__get_target_pos");
 u32 func_001dc9d0(u32) asm("func_001dc9d0");
 void YS__PLAYER___OVR_exec(u8*) asm("YS__PLAYER___OVR_exec");
-s32 func_002da110(u8*) asm("func_002da110");
+s32 is_field340_eq14(u8*) asm("is_field340_eq14");
 void func_0017f540(u8*, s32, f32, f32) asm("func_0017f540");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void Ti__MGPlayer___OVR_post_exec(u8*) asm("Ti__MGPlayer___OVR_post_exec");
@@ -331,7 +331,7 @@ void func_002d9c10(u8* o)
     YS__PLAYER___OVR_exec(o);
     u8* g = D_00361f60;
     if (g[201] || g[480]) return;
-    if (!func_002da110(o) || (func_002da110(o) && (*(u32*)(o + 352) & 0x10) && *(f32*)(o + 16) != 0.0f)) {
+    if (!is_field340_eq14(o) || (is_field340_eq14(o) && (*(u32*)(o + 352) & 0x10) && *(f32*)(o + 16) != 0.0f)) {
         s32 a = 0, b = 0;
         if (*(f32*)(o + 16) < 0.0f) { a = 152; b = 154; }
         else if (0.0f < *(f32*)(o + 16)) { a = 153; b = 155; }
@@ -389,7 +389,7 @@ V* func_001dc5f8(u32) asm("func_001dc5f8");
 V YS__OBJ__get_target_pos(u8*) asm("YS__OBJ__get_target_pos");
 u32 func_001dc9d0(u32) asm("func_001dc9d0");
 void YS__PLAYER___OVR_exec(u8*) asm("YS__PLAYER___OVR_exec");
-s32 func_002da110(u8*) asm("func_002da110");
+s32 is_field340_eq14(u8*) asm("is_field340_eq14");
 void func_0017f540(u8*, s32, f32, f32) asm("func_0017f540");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void Ti__MGPlayer___OVR_post_exec(u8*) asm("Ti__MGPlayer___OVR_post_exec");
@@ -419,7 +419,7 @@ void func_002d9e00(u8* o)
     *(f32*)(o + 3064) += *(f32*)(o + 16);
     Ti__MGHachimitsuPlayer__decide_pos_with_pooh(o);
     if (!o[3068]) {
-        if (Ti__MGHachimitsu__check_collision(g, o, o + 3152, o + 3088) > 0 && !func_002da110(o) &&
+        if (Ti__MGHachimitsu__check_collision(g, o, o + 3152, o + 3088) > 0 && !is_field340_eq14(o) &&
             !((s32 (*)(u8*))(*(void***)o)[24])(o))
             Ti__MGHachimitsuPlayer__damage(o);
     }

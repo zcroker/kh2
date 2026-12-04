@@ -60,7 +60,7 @@ void func_0030f420(const char *name, int argc, char **argv)
 
 /* ---- 0x30f468 */
 extern void func_00305240(int);
-void func_0030f468(int a) { func_0030f3a8(); func_00305240(a); }
+void thread_exit(int a) { func_0030f3a8(); func_00305240(a); }
 
 /* ---- 0x30f490 */
 extern void func_00305a40(int, char **);

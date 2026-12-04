@@ -114,7 +114,7 @@ struct W290Cam { u8 p[192]; f32 yaw; f32 pitch; };
 extern W290V D_01d49590[];
 extern W290M D_01d49610;
 extern W290V D_00352a60;
-s32 func_001c4160(W290Fx*);  // get_global_byte_35d60c
+s32 get_global_byte_35d60c(W290Fx*);  // get_global_byte_35d60c
 void YS__DEADREQUEST__Add(W290Fx*, f32);
 void YS__CROWD_M_EX660__ActionIdle(W290Fx* o);  // 0x001c4e30: definition moved into src/anon/unit_001c4dc8.cpp
 }

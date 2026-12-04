@@ -11,12 +11,12 @@ struct V3_1577 {
 struct Vec3_1577 { f32 x, y, z; };
 extern "C" {
 f32 func_002f8ad0(f32, f32);
-f32 func_002d0e10(f32);
+f32 float_bucket_index_b(f32);
 
 static inline void wrap3(V3_1577& o, const V3_1577& i) {
-    o.x = func_002d0e10(i.x);
-    o.y = func_002d0e10(i.y);
-    o.z = func_002d0e10(i.z);
+    o.x = float_bucket_index_b(i.x);
+    o.y = float_bucket_index_b(i.y);
+    o.z = float_bucket_index_b(i.z);
 }
 void func_002d08b8(Vec3_1577* out, f32* m);  // 0x002d08b8: definition moved into src/anon/unit_002cf260.cpp
 }

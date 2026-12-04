@@ -36,7 +36,7 @@ O26c* func_00287dc0(void) asm("func_00287dc0");
 s32 func_00139d78(O26c*) asm("func_00139d78");
 void func_0023d808(O26c*, s32) asm("func_0023d808");
 void Tz__MenuObj__SetSyncPos(O26c*, s32) asm("Tz__MenuObj__SetSyncPos");
-s32 func_00281128(s32, s32) asm("func_00281128");
+s32 get_entry20_field16(s32, s32) asm("get_entry20_field16");
 void func_00138c78(void*, s32*, s32*) asm("func_00138c78");
 void Tz__MenuObj__SetProjectionPos(O26c*, s32, s32, s32) asm("Tz__MenuObj__SetProjectionPos");
 void Tz__MenuObj__SetAdjustPos(O26c*, s32, s32, s32) asm("Tz__MenuObj__SetAdjustPos");
@@ -51,7 +51,7 @@ void func_0023e8b8(f32, O26c*, s32) asm("func_0023e8b8");
 void func_0023e8d8(f32, O26c*, s32) asm("func_0023e8d8");
 s32 func_002811b0(s32, s32) asm("func_002811b0");
 void Tz__MenuObj__SetHidePartAll(O26c*, s32, s32, s32) asm("Tz__MenuObj__SetHidePartAll");
-void func_0023eac0(O26c*, s32, s32) asm("func_0023eac0");
+void store_byte_2912(O26c*, s32, s32) asm("store_byte_2912");
 void Tz__MenuObj__SetColor(O26c*, s32, s32, s32, s32, s32) asm("Tz__MenuObj__SetColor");
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 void Tz__MenuObj__SetDelaySprite(O26c*, s32, void*) asm("Tz__MenuObj__SetDelaySprite");
@@ -68,7 +68,7 @@ void Tz__CmParty__SetupPartyObj(void) {
         y = 0;
         x = 0;
         for (i = 0; i < 4; i++) {
-            if (func_00281128(D_0035f010, i)) {
+            if (get_entry20_field16(D_0035f010, i)) {
                 func_00138c78(D_0035f0f4 + i * 0x1b4 + 0x7f8, &x, &y);
                 Tz__MenuObj__SetProjectionPos(o, i, 0, 0x8a);
                 Tz__MenuObj__SetAdjustPos(o, i, (s16)x, (s16)(y - 0x8a));
@@ -81,7 +81,7 @@ void Tz__CmParty__SetupPartyObj(void) {
     for (i = 0; i < 4; i++) {
         s32 c = 16;
         s32 id = func_0026d8c0(i);
-        if (!func_00281128(D_0035f010, id)) continue;
+        if (!get_entry20_field16(D_0035f010, id)) continue;
         if (!func_00281538(D_0035f010, id) || Tz__MenuObj__isActive(o, id)) {
             if (!func_00281538(D_0035f010, id)) flag = 1;
             continue;
@@ -92,7 +92,7 @@ void Tz__CmParty__SetupPartyObj(void) {
         func_0023e8b8(0.0f, o, id);
         func_0023e8d8(0.0f, o, id);
         if (func_002811b0(D_0035f010, id) == 8) Tz__MenuObj__SetHidePartAll(o, id, 20, 32);
-        func_0023eac0(o, id, c);
+        store_byte_2912(o, id, c);
         Tz__MenuObj__SetColor(o, id, 96, 96, 96, -1);
         if (D_0035f0f0) {
             func_0028d8c0(D_0035f0f4 + id * 0x198 + 0x198, c, D_0035ef68, D_0035ef64, D_0035f03c, 125, -1, 0);

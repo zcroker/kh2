@@ -14,7 +14,7 @@ void* Alloc_f(u32) asm("_ZN4AREA5AllocEj");
 Obj_f* ComboStart_f(s32) asm("_ZN2sa13MUSICAL_COMBO5startEi");
 s32 sa__EVENT__checkStart(s32);
 s32 sa__EVENT__getEventPriority(void);
-s32 func_002247d8(void);
+s32 get_global_36dad0(void);
 void func_00224f38(s32, Task_f**, Obj_f**, s32);
 void sa__printTaskFinalizer(Task_f*);
 void sa__MUSICAL_COMBO__printTask(Task_f*);

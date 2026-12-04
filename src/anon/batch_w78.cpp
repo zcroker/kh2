@@ -38,16 +38,16 @@ u32 strlen(const u8*);  // strlen
 u8* fde_read_uleb128(u8*, u64*);  // varint64_decode_c
 u8* fde_read_sleb128(u8*, s64*);
 u8* fde_read_encoded_value_with_base(u8, u32, u8*, u32*);
-W78Vec* func_00133bb8(u32, s32, u32, u32);  // forward_sub24_to_133848
+W78Vec* forward_sub24_to_133848(u32, s32, u32, u32);  // forward_sub24_to_133848
 void func_0015cb78(void*, u32);
 void func_00141c18(void*, u32, u32, u32, u32);
 s32 dk__OctCollFile__intersectLine(void*, void*, void*, void*, s32);
 struct W78VecC { f32 x,y,z,w; W78VecC(const W78VecC& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); } } __attribute__((aligned(16)));
 void func_001539c0(void*, W78VecC);
-void func_00147c78(u8*, u8*, f32);  // copy_bytes_232_to_12
+void copy_bytes_232_to_12(u8*, u8*, f32);  // copy_bytes_232_to_12
 u8* func_001058e8(void);
 f32 func_0017ce10(f32);
-u32 func_00155d58(u32, s32);  // table_word_indexed_by_3
+u32 table_word_indexed_by_3(u32, s32);  // table_word_indexed_by_3
 void func_00138c10(u32, u32);
 void func_00154408(u32, u32);
 s32 func_001581d0(u32);
@@ -85,7 +85,7 @@ void dk__GAUGE_PLAYER__setCure(u8* p) asm("_Z25dk__GAUGE_PLAYER__setCurejjjj");
 // ---- c2
 extern "C" {
 u8* func_00102c80(void);
-void func_00102670(u32, void*);  // to_1025f8
+void to_1025f8(u32, void*);  // to_1025f8
 void func_001623b0(void);
 void func_001619e8(void);
 void func_001620a8(void);
@@ -103,7 +103,7 @@ struct W78Task { u32 x0; f32 f4; f32 f8; f32 inv; s32 mode; u8 pad[28]; W78Any f
 static inline W78Vec operator-(const W78Vec& a, const W78Vec& b) { W78Vec r; vsub(&r, &a, &b); return r; }
 
 void YS__VM__ctor(void*, u32, u32, u32);
-void func_001da458(void*, s32, u32, u32);  // stream_init_fields
+void stream_init_fields(void*, s32, u32, u32);  // stream_init_fields
 void YS__VM__exec(void*, u32*);
 void YS__VM__dtor(void*);
 extern u32 D_0034d8a4;
@@ -435,7 +435,7 @@ s32 Tz__JmPuzzle__GameSelCheck(u32 mask);  // 0x002b3c38: definition moved into 
 
 u32 func_002bc988(u32);
 s32 func_002bc9d8(u8*, u32);
-void func_002bc9a8(u8*, s32, u32);  // find_entry12_set_field
+void find_entry12_set_field(u8*, s32, u32);  // find_entry12_set_field
 s32 func_002bc978(u32);
 void func_002bcda8(u8*, s32);
 void func_002bd188(u8*, s32);

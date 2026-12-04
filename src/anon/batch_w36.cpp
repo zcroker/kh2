@@ -11,7 +11,7 @@ u32 dk__OctCollFile__getPolygon(u32, u32, u32, u32) asm("_Z27dk__OctCollFile__ge
 void ctarget_00185b00(u32, u32, u32, u32) asm("_Z16ctarget_00185b00jjjj");
 u32 YS__NPC__get_start_rtn_action(u32, u32, u32, u32) asm("_Z29YS__NPC__get_start_rtn_actionjjjj");
 
-s32 func_0013ba50(u8*, s32);
+s32 obj_state_is_5(u8*, s32);
 extern s8 D_00457458;
 extern u8 D_00457460[];
 void func_002fd188(void*);  // pool_alloc_block
@@ -19,7 +19,7 @@ void func_00142c88(void);
 void dk__OctCollFile__createPolygon(u8*, u32, u8*);  // collect_entry_ptrs_by_halves
 extern u8 D_00348d68[];
 void func_00149448(u8*);
-u32 func_001492c8(u8*);
+u32 dk__MapFile__getBopAddress(u8*);
 void dk__ObjEntry__setup(u32);
 u32 func_001050c8(void);
 void dk__Map__create(u8*, u32, u32, u32);
@@ -27,7 +27,7 @@ extern f32 D_0034a780;
 extern f32 D_0034a784;
 extern f32 D_0034a788;
 s32 func_001541d8(u8*, u32*, u32);
-u32 func_00154288(u8*, u32);  // state_index_0_1_2
+u32 state_index_0_1_2(u8*, u32);  // state_index_0_1_2
 void dk__Sprite__initSqd(u8*, u32, u8*, u32);
 s32 func_00197920(u8*);
 extern f32 D_00349e14;
@@ -41,7 +41,7 @@ u32 func_0016a070(u32);
 s32 func_001a90a8(u32, u32);
 void func_001d7cd0(u8*);
 extern u8 D_0034ed78[];
-s32 func_0016a090(u8*);  // get_byte74
+s32 get_byte74(u8*);  // get_byte74
 u32 YS__OBJ__get_pos(void);  // obj_get_attach_or_alt
 u32 func_0018c490(u8*, u32);
 void func_0018c480(u8*, u32);
@@ -66,7 +66,7 @@ void func_001abb28(u8*);
 u32 YS__FONT__GetSequence(void);  // get_global_1c7cec0
 u32 func_001ab800(void);
 void YI__SEQUENCE__Init(u8*, u32, u32);
-u8* func_001c10f8(void);  // request_pool_block64
+u8* request_pool_block64(void);  // request_pool_block64
 extern Blk64 D_01d49388[];
 
 s32 func_0013b9e0(u8* p, s32 b);  // 0x0013b9e0: definition moved into src/anon/unit_0013a8b8.cpp
@@ -213,7 +213,7 @@ void func_002c5f78(u8*);
 u8* func_001c3748(u32, u8*);
 extern s32 D_01e2bfa4;
 extern u8* D_01e2bfa0;
-void func_002e93a0(u8*);  // clear_fields_28_48_60
+void clear_fields_28_48_60(u8*);  // clear_fields_28_48_60
 extern f32 D_01e2c048;
 void func_001d14b0(u8*, u32);
 void YS__ACTION_JUMP__start(u32, u8*);
@@ -250,7 +250,7 @@ struct NoTail { ~NoTail() {} };
 
 void func_002b1660(void);  // 0x002b1660: definition moved into src/anon/unit_002b0950.cpp
 
-void func_002b6338(u32 a, u32 b, u32 c, u32 d);  // 0x002b6338: definition moved into src/anon/unit_002b60e8.cpp
+void hash_with_seed_choice(u32 a, u32 b, u32 c, u32 d);  // 0x002b6338: definition moved into src/anon/unit_002b60e8.cpp
 
 // 002baf48: moved to src/anon/unit_002bac78.cpp
 

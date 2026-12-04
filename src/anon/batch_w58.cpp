@@ -48,7 +48,7 @@ void dk__COMMAND_DRAW__COMMAND_DRAW(u8* p);  // 0x0013b088: definition moved int
 
 VObj* func_0016b0d0(void);
 u8* func_00167f18(s32);
-s32 func_0013c698(u8*);
+s32 obj_has_sub(u8*);
 s32 func_0013c8b0(u8*);
 s32 dk__COMMAND_DRAW__is_Command_Skip(u8* p);  // 0x0013c738: definition moved into src/anon/unit_0013a8b8.cpp
 
@@ -57,7 +57,7 @@ void func_00144570(f32* box, u8* s);  // 0x00144570: definition moved into src/a
 
 // Clip-tests 8 points against the matrix m: 0 = all outside one plane,
 // 2 = partially clipped, 1 = all inside.
-s32 func_001466b0(Vec4* m, Vec4* v);  // 0x001466b0: definition moved into src/anon/unit_00145600.cpp
+s32 mat4_transform_vecs(Vec4* m, Vec4* v);  // 0x001466b0: definition moved into src/anon/unit_00145600.cpp
 
 void dk__ObjCamera__cancelSubjective(f32);
 u8* func_00140df0(void);
@@ -119,7 +119,7 @@ struct Nd20 { f32 f0; u32 f4; u32 f8; u32 f12; u32 f16; Nd20* next; };
 struct L20 { Nd20* head; Nd20* tail; };
 extern L20 D_01d48de0;
 u32 func_0016a070(u32);
-s32 func_001a3888(u32);  // id_in_range_5_7_131
+s32 id_in_range_5_7_131(u32);  // id_in_range_5_7_131
 // 001ba1f8: moved to src/yasui/libys/itemeffect.cpp
 
 u32 YS__COMMAND_ELEM__Get(u16);
@@ -172,7 +172,7 @@ void func_001de978(u8*);
 void ryj__PAX__watch(u8* p);  // 0x001e0058: definition moved into src/anon/unit_001deb58.cpp
 
 // Frees up to three buffers from the current heap, then clears the heap.
-void func_00102670(u32, u32);  // to_1025f8
+void to_1025f8(u32, u32);  // to_1025f8
 extern u32 D_0035de3c;
 extern u32 D_0035de30;
 extern u32 D_0035de34;
@@ -223,7 +223,7 @@ struct Nd28 { u8 pad[20]; s32 id; u8 pad2[4]; Nd28* next; u8 pad3[4]; s32 f36; u
 struct L28 { Nd28* head; Nd28* tail; };
 extern L28 D_01e2aa80;
 extern s32 D_003616e8;
-void func_002bb100(Nd28* n, s32 a1, s32 a2);  // 0x002bb100: definition moved into src/anon/unit_002bb070.cpp
+void next_global_id(Nd28* n, s32 a1, s32 a2);  // 0x002bb100: definition moved into src/anon/unit_002bb070.cpp
 
 void func_002be770(u8*);
 extern u8 D_00361b20[];

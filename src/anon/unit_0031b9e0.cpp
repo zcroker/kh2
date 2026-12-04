@@ -82,8 +82,8 @@ u32 func_0031ba88(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n0031baa8 {
 extern u32 D_00348698 asm("D_00348698");
 /*TARGET 0031baa8*/
-void func_0031baa8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031baa8jjjj");
-void func_0031baa8(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_b
+void set_vtbl_3486a8_b(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17set_vtbl_3486a8_bjjjj");
+void set_vtbl_3486a8_b(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_b
     (void)a1;
     (void)a2;
     (void)a3;
@@ -94,7 +94,7 @@ void func_0031baa8(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_b
 // 0031bab8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0031bab8 {
 // set_vtbl_367910
-u32 func_0031baa8(u32, u32, u32, u32) asm("_Z13func_0031baa8jjjj");
+u32 set_vtbl_3486a8_b(u32, u32, u32, u32) asm("_Z17set_vtbl_3486a8_bjjjj");
 extern u8 D_00349d90 asm("D_00349d90");
 /*TARGET 0031bab8*/
 u32 func_0031bab8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031bab8jjjj");
@@ -102,7 +102,7 @@ u32 func_0031bab8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00349d90;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_0031baa8)(u32, u32, u32, u32) = func_0031baa8;
+    u32 (*fp_call4_0031baa8)(u32, u32, u32, u32) = set_vtbl_3486a8_b;
     r2 = fp_call4_0031baa8(r4, r5, r6, r7);
     return r2;
 }
@@ -112,9 +112,9 @@ u32 func_0031bab8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0031bae0 {
 /*TARGET 0031bae0*/
 // 64-byte (4 quadword) copy.
-void func_0031bae0(void* d, void* s) asm("func_0031bae0");
+void memcpy64(void* d, void* s) asm("memcpy64");
 // 64-byte (4 quadword) copy.
-void func_0031bae0(void* d, void* s) {  // memcpy64
+void memcpy64(void* d, void* s) {  // memcpy64
     asm volatile(
         ".set noreorder\n\t"
         "lq $8, 0(%1)\n\t"
@@ -134,8 +134,8 @@ void func_0031bae0(void* d, void* s) {  // memcpy64
 namespace n0031bb08 {
 extern u32 D_00348698 asm("D_00348698");
 /*TARGET 0031bb08*/
-void func_0031bb08(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031bb08jjjj");
-void func_0031bb08(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8
+void set_vtbl_3486a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15set_vtbl_3486a8jjjj");
+void set_vtbl_3486a8(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8
     (void)a1;
     (void)a2;
     (void)a3;
@@ -242,8 +242,8 @@ u32 func_0031bba8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n0031bbc8 {
 extern u32 D_00348698 asm("D_00348698");
 /*TARGET 0031bbc8*/
-void func_0031bbc8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031bbc8jjjj");
-void func_0031bbc8(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_348c08_b
+void set_vtbl_348c08_b(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17set_vtbl_348c08_bjjjj");
+void set_vtbl_348c08_b(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_348c08_b
     (void)a1;
     (void)a2;
     (void)a3;
@@ -1512,7 +1512,7 @@ extern void* D_003486d8[] asm("D_003486d8");
 extern void* D_00347f98[] asm("D_00347f98");
 extern void* D_00347e60[] asm("D_00347e60");
 extern void* D_00348608[] asm("D_00348608");
-void func_0031d6b0(u8*) asm("func_0031d6b0");
+void set_vtbl_3486a8_c(u8*) asm("set_vtbl_3486a8_c");
 // set_vtbl_3486a8_c
 void func_00239870(u8*) asm("func_00239870");
 void dk__FACE__dtor(u8*) asm("dk__FACE__dtor");
@@ -1532,7 +1532,7 @@ static inline __attribute__((always_inline)) void Body31d290(DkObj0034a920* p) {
     DestroyArr31d290(p->elems_33b0, 4);
     p->vt_3260 = (u32)D_00348678;
     p->vt_3280 = (u32)D_003486d8;
-    func_0031d6b0((u8*)&p->vt_3280);  // set_vtbl_3486a8_c
+    set_vtbl_3486a8_c((u8*)&p->vt_3280);  // set_vtbl_3486a8_c
     p->vt_3260 = (u32)D_00347f98;
     DestroyArr31d290(p->elems_1a30, 15);
     DestroyArr31d290(p->elems_1390, 2);
@@ -1570,7 +1570,7 @@ extern void* D_003486d8[] asm("D_003486d8");
 extern void* D_00347f98[] asm("D_00347f98");
 extern void* D_00347e60[] asm("D_00347e60");
 extern void* D_00348608[] asm("D_00348608");
-void func_0031d6b0(u8*) asm("func_0031d6b0");
+void set_vtbl_3486a8_c(u8*) asm("set_vtbl_3486a8_c");
 // set_vtbl_3486a8_c
 void func_00239870(u8*) asm("func_00239870");
 void dk__FACE__dtor(u8*) asm("dk__FACE__dtor");
@@ -1590,7 +1590,7 @@ static inline __attribute__((always_inline)) void Body31d290(DkObj0034a920* p) {
     DestroyArr31d290(p->elems_33b0, 4);
     p->vt_3260 = (u32)D_00348678;
     p->vt_3280 = (u32)D_003486d8;
-    func_0031d6b0((u8*)&p->vt_3280);  // set_vtbl_3486a8_c
+    set_vtbl_3486a8_c((u8*)&p->vt_3280);  // set_vtbl_3486a8_c
     p->vt_3260 = (u32)D_00347f98;
     DestroyArr31d290(p->elems_1a30, 15);
     DestroyArr31d290(p->elems_1390, 2);
@@ -1625,8 +1625,8 @@ void func_0031d490(DkObj0034a920* p) {
 namespace n0031d6b0 {
 extern u32 D_00348698 asm("D_00348698");
 /*TARGET 0031d6b0*/
-void func_0031d6b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031d6b0jjjj");
-void func_0031d6b0(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_c
+void set_vtbl_3486a8_c(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17set_vtbl_3486a8_cjjjj");
+void set_vtbl_3486a8_c(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_c
     (void)a1;
     (void)a2;
     (void)a3;
@@ -1974,9 +1974,9 @@ struct E31db80 { EVt31db80* vt; u8 pad[252]; };
 struct M31db80 { u32 vt; u8 pad[332]; u8 m336[288]; u8 m624[256]; E31db80 a[4]; E31db80 b[4]; };
 struct O31db80 { u32 vt; u8 pad[44]; M31db80 m; };
 /*TARGET 0031db80*/
-void func_0031bbc8(u8*) asm("func_0031bbc8");
+void set_vtbl_348c08_b(u8*) asm("set_vtbl_348c08_b");
 void dk__Ft4__dtor(u8*) asm("dk__Ft4__dtor");
-void func_0031bb08(M31db80*) asm("func_0031bb08");
+void set_vtbl_3486a8(M31db80*) asm("set_vtbl_3486a8");
 #define DELARR31db80(name, fld) \
 static inline __attribute__((always_inline)) void name(M31db80* m) \
 { \
@@ -1988,10 +1988,10 @@ static inline __attribute__((always_inline)) void DelM31db80(M31db80* m)
 {
     DelB31db80(m);
     DelA31db80(m);
-    func_0031bbc8(m->m624);
+    set_vtbl_348c08_b(m->m624);
     dk__Ft4__dtor(m->m336);
     m->vt = (u32)D_00349b40_31db80;
-    func_0031bb08(m);
+    set_vtbl_3486a8(m);
 }
 
 void func_0031db80(O31db80* o) asm("func_0031db80");
@@ -2011,11 +2011,11 @@ struct E256 { void (**vt)(E256*); u8 pad[252]; };
 extern u8 D_0034af08[] asm("D_0034af08");
 extern u8 D_00349b40[] asm("D_00349b40");
 extern u8 D_00347f98[] asm("D_00347f98");
-void func_0031bbc8(u8*) asm("func_0031bbc8");
+void set_vtbl_348c08_b(u8*) asm("set_vtbl_348c08_b");
 // set_vtbl_348c08_b
 void dk__Ft4__dtor(u8*) asm("dk__Ft4__dtor");
 // set_vtbl_3486a8_d
-void func_0031bb08(u8*) asm("func_0031bb08");
+void set_vtbl_3486a8(u8*) asm("set_vtbl_3486a8");
 /*TARGET 0031dc78*/
 // set_vtbl_3486a8
 // Destructor body: own vtable, inlined member destructor (two arrays, members, base), base vtable.
@@ -2037,10 +2037,10 @@ void func_0031dc78(u8* o) {
     top2:
         if (b != p) { p--; p->vt[0](p); goto top2; }
     }
-    func_0031bbc8(m + 624);  // set_vtbl_348c08_b
+    set_vtbl_348c08_b(m + 624);  // set_vtbl_348c08_b
     dk__Ft4__dtor(m + 336);  // set_vtbl_3486a8_d
     *(u32*)m = (u32)D_00349b40;
-    func_0031bb08(m);  // set_vtbl_3486a8
+    set_vtbl_3486a8(m);  // set_vtbl_3486a8
     *(u32*)o = (u32)D_00347f98;
 }
 }  // namespace n0031dc78
@@ -2277,8 +2277,8 @@ void kn__DrawParam__DrawParam(void*) asm("kn__DrawParam__DrawParam");
 void func_00144450(void*) asm("func_00144450");
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
 /*TARGET 0031e158*/
-void func_0031e158(Obj0031e158* s) asm("func_0031e158");
-void func_0031e158(Obj0031e158* s) {  // obj_init_large
+void obj_init_large(Obj0031e158* s) asm("obj_init_large");
+void obj_init_large(Obj0031e158* s) {  // obj_init_large
     s->field_0 = 0;
     kn__DrawParam__DrawParam(s->draw_param);
     func_00144450(s->field_d0);
@@ -2312,8 +2312,8 @@ void func_0031e158(Obj0031e158* s) {  // obj_init_large
 // 0031e208 (was src/anon/batch_w41.cpp)
 namespace n0031e208 {
 /*TARGET 0031e208*/
-void func_0031e208(u32, Obj0031b9e0* p, u32* flags, u32 v, u8* src) asm("func_0031e208");
-void func_0031e208(u32, Obj0031b9e0* p, u32* flags, u32 v, u8* src) {  // gpr_field_update
+void gpr_field_update(u32, Obj0031b9e0* p, u32* flags, u32 v, u8* src) asm("gpr_field_update");
+void gpr_field_update(u32, Obj0031b9e0* p, u32* flags, u32 v, u8* src) {  // gpr_field_update
     if (*(u64*)&p->flags_70 & 0x78) return;
     if (*flags & 0x800) {
         u8* d = p->vec[4];

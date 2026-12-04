@@ -116,7 +116,7 @@ u32 W1638_copy_pose(u32, u32) asm("_Z13func_00127a88Pv");
 void W1638_matrix_swap(u32) asm("_ZN2kn8ModelObj10matrixSwapEv");
 void YS__MOTION__dtor(W1638Motion*);
 void func_0017fff8(W1638Motion*);
-void func_0017fdf8(W1638Motion*);
+void clear_vec_at160(W1638Motion*);
 void YS__MOTION__make_ik_adjust(W1638Motion*, W1638Node*);
 void func_00124b10(u32, W1638Mtx*);
 u32 YS__LOOKAT__make_to_face(u8*);

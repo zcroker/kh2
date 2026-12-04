@@ -13,7 +13,7 @@
 	.type func_001002a0, @function
 	.ent func_001002a0
 func_001002a0:
-	j	func_0030f468
+	j	thread_exit
 	nop
 	.end func_001002a0
 	.size func_001002a0, 8

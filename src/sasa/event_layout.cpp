@@ -343,7 +343,7 @@ void func_002f1460(void*, s32, f32, f32, f32, f32);
 s32 func_0014f0e0(void*);
 void dk__MapColor__setFogFar(f32);
 void func_00106420(void*);
-void func_0014f030(f32*, f32, f32, f32);
+void obj_set_lerp_params(f32*, f32, f32, f32);
 void dk__MapColor__setFog(u32, u8, u8, u8, u8, u8);
 void dk__Map__hideSky(void);
 void dk__Map__showSky(void);
@@ -399,7 +399,7 @@ void sa__EVENT__set_bin_black_fog(P22d098* p) {
         f32 a = ((UUd098*)&p->h6)->h;
         f32 x = func_00227c78(p->x8);
         a = a + a;
-        func_0014f030(o, x, func_00227c78(p->x12), a);
+        obj_set_lerp_params(o, x, func_00227c78(p->x12), a);
     } else {
         dk__MapColor__setFogFar(func_00227c78(p->x12));
     }

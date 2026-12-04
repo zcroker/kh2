@@ -13,7 +13,7 @@ extern Mgr* D_01d9e6e0 asm("D_01d9e6e0");
 Obj* pppCreatePObject(Mgr*, El*) asm("pppCreatePObject");
 void KeVu0CopyVecXYZ(void*, V4*) asm("KeVu0CopyVecXYZ");
 s32 func_001f6868(V4*, f32*) asm("func_001f6868");
-f32 func_00222978(f32) asm("func_00222978");
+f32 vu_sqrt_f12(f32) asm("vu_sqrt_f12");
 void func_001f69c0(s32 a, X* x, s16* v) asm("func_001f69c0");
 void func_001f69c0(s32 a, X* x, s16* v) {
     Mgr* m = D_01d9e6e0;
@@ -35,7 +35,7 @@ void func_001f69c0(s32 a, X* x, s16* v) {
     p.x = -y;
     if (func_001f6868(&p, &ang)) r[2] = (s32)((double)(ang * 32768.0f) / 3.141592654);
     y = y * y + px * px;
-    p.x = func_00222978(y);
+    p.x = vu_sqrt_f12(y);
     p.y = -p.z;
     if (func_001f6868(&p, &ang)) r[0] = (s32)((double)(ang * 32768.0f) / 3.141592654);
     r[1] = 0;

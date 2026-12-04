@@ -27,12 +27,12 @@ void* f_001007c0(void* begin);  // 0x001007c0: definition moved into src/libgcc/
 // ---- 105748 ----
 extern "C" {
 void bzero(void*, u32);
-void func_00319bd0(void*);  // clear_18x64_entries
+void clear_18x64_entries(void*);  // clear_18x64_entries
 void func_00188e08(void*);
-void func_00319870(void*);  // init_18x4_entries
+void init_18x4_entries(void*);  // init_18x4_entries
 void func_00319930(void*);
 void func_003199d0(void*);
-void func_00319a60(void*);  // clear_fixed_blocks
+void clear_fixed_blocks(void*);  // clear_fixed_blocks
 void func_002e7768(void*);
 void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*);
 u32 func_00105870(void);
@@ -52,7 +52,7 @@ struct Q { u32 w[4]; u8 b; };
 extern "C" {
 struct Ent { void* obj; u32 id; };
 struct List { u32 pad[3]; s32 count; Ent e[32]; };
-s32 func_001dca20(void*);  // get_bit20_of_field8
+s32 get_bit20_of_field8(void*);  // get_bit20_of_field8
 u32 func_001dc5f0(void*);
 
 // drops dead/stale entries from a 32-slot handle list
@@ -249,7 +249,7 @@ extern "C" {
 struct S1ae { u32 pos; u32 f4; u8* f8; };
 s32 func_002f79c8(s32);
 s32 sceCdRead(u32, u32, u8*, void*);
-void func_001ae678(void);  // to_306698_arg10
+void to_306698_arg10(void);  // to_306698_arg10
 void func_001ae620(void);
 s32 func_002f7dc8(void);
 void func_001ae650(void);
@@ -266,7 +266,7 @@ void* YS__LIMIT_TABLE__Get(u16);
 s32 func_001b58a8(void);
 s32 YS__MUTEX__is_lock(void*, s32);
 s32 func_001d3f80(void*);
-s32 func_001b5c60(u16*);  // to_1bbf80_field28
+s32 to_1bbf80_field28(u16*);  // to_1bbf80_field28
 s32 YS__SHEET__is_mpdrive(C1b5*);
 void* func_0017df58(s32);
 s32 YS__OBJ__is_exist(void*);
@@ -345,7 +345,7 @@ extern "C" {
 struct T1d1 { u16 f0, f2, bit; u16 pad[5]; u16 id; };
 struct B1d1 { u32 w[8]; };
 s32 YS__PLAYER__is_changing(u8*);
-s32 func_001a2478(u32);  // count_div4_compare
+s32 count_div4_compare(u32);  // count_div4_compare
 u32* func_00177860(u8*);
 T1d1* YS__ITEM_TABLE__Get(u16);  // table24_find_by_id
 void* YS__COMMAND_ELEM__Get(u16);
@@ -517,7 +517,7 @@ void Tz__Select__SetCurrent(u32, s32, s32, s32, s32);
 void Tz__Select__SetSelectTop(u32, s32);  // obj_set_signed18
 void Tz__Select__SetSelectMax(u32, s32);  // obj_set_field22_from_arg
 void Tz__Select__SetPageMode(u32, s32);  // obj_set_flag39_bits3000
-void func_0028b248(u32, s32);  // set_field28_half
+void set_field28_half(u32, s32);  // set_field28_half
 u8* func_0023f1b0(u32);
 u32 func_0023c4b8(u8*, u32);
 u32 func_00236ca8(u32, u32);
@@ -660,7 +660,7 @@ struct S319 {
 };
 
 // constructs the per-map table block (all slots cleared)
-void func_00319bd0(void* sp);  // 0x00319bd0: definition moved into src/anon/unit_003197d0.cpp
+void clear_18x64_entries(void* sp);  // 0x00319bd0: definition moved into src/anon/unit_003197d0.cpp
 }
 
 // ---- 31b3b8 ----

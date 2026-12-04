@@ -291,7 +291,7 @@ void func_002d2948(u8* a0) asm("_Z13func_002d2948Ph");
 void func_002d2948(u8* a0) {
     u8* s0 = a0;
 
-    func_002cfeb0((u32)a0);  // obj_init_field1416_bit800
+    obj_init_field1416_bit800((u32)a0);  // obj_init_field1416_bit800
 
     *(u32*)(s0 + 0) = (u32)(&D_00360000 + 0x2230);
     Ti__LFlag__set(s0 + 2800, 1, 0);
@@ -313,7 +313,7 @@ void func_002d29a8(u8* a0) asm("_Z13func_002d29a8Ph");
 void func_002d29a8(u8* a0) {
     u8* s0 = a0;
 
-    func_002cfeb0((u32)a0);  // obj_init_field1416_bit800
+    obj_init_field1416_bit800((u32)a0);  // obj_init_field1416_bit800
 
     *(u32*)(s0 + 0) = (u32)(&D_00360000 + 0x2230);
     Ti__LFlag__set(s0 + 2800, 1, 0);

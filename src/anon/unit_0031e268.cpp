@@ -441,7 +441,7 @@ void func_0031e820(u32 self) {
     ((SeOwner*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + offsetof(SeOwner, attack_slots));  // array8_free_slots
     func_001c0248(s16 + offsetof(SeOwner, field_a50));
-    func_00319fb0(s16);  // big_obj_dtor
+    big_obj_dtor(s16);  // big_obj_dtor
     u32 t = s16;
     (void)t;
 }
@@ -458,7 +458,7 @@ void func_0031e878(u32 self) {
     ((SeOwner*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + offsetof(SeOwner, attack_slots));  // array8_free_slots
     func_001c0248(s16 + offsetof(SeOwner, field_a50));
-    func_00319fb0(s16);  // big_obj_dtor
+    big_obj_dtor(s16);  // big_obj_dtor
     u32 t = s16;
     (void)t;
     func_00105110(s16);
@@ -574,12 +574,12 @@ namespace n0031e938 {
 
 // 002e7688: moved to src/anon/unit_002e7658.cpp
 
-void func_0031e938(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031e938jjjj");
+void store_zero_u32(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14store_zero_u32jjjj");
 // 0x002d1f40: definition moved into src/anon/unit_002cf260.cpp
 
 // 002e7688: moved to src/anon/unit_002e7658.cpp
 
-void func_0031e938(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_zero_u32
+void store_zero_u32(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_zero_u32
     (void)a1;
     (void)a2;
     (void)a3;
@@ -610,7 +610,7 @@ void func_0031e948(u32 self) {
     ((SeOwner*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + offsetof(SeOwner, attack_slots));  // array8_free_slots
     func_001c0248(s16 + offsetof(SeOwner, field_a50));
-    func_00319fb0(s16);  // big_obj_dtor
+    big_obj_dtor(s16);  // big_obj_dtor
     u32 t = s16;
     (void)t;
 }
@@ -627,7 +627,7 @@ void func_0031e9a0(u32 self) {
     ((SeOwner*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + offsetof(SeOwner, attack_slots));  // array8_free_slots
     func_001c0248(s16 + offsetof(SeOwner, field_a50));
-    func_00319fb0(s16);  // big_obj_dtor
+    big_obj_dtor(s16);  // big_obj_dtor
     u32 t = s16;
     (void)t;
     func_00105110(s16);
@@ -745,14 +745,14 @@ extern u8 D_0034ee08[] asm("D_0034ee08");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void func_001c0248(void*) asm("func_001c0248");
-u8 func_00319fb0(void*) asm("func_00319fb0");
+u8 big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 0031eb68*/
 s32 func_0031eb68(u8* p) asm("func_0031eb68");
 s32 func_0031eb68(u8* p) {
     *(void**)&((SeOwner*)p)->vt = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + offsetof(SeOwner, attack_slots));  // array8_free_slots
     func_001c0248(p + offsetof(SeOwner, field_a50));
-    return func_00319fb0(p);  // big_obj_dtor
+    return big_obj_dtor(p);  // big_obj_dtor
 }
 }  // namespace n0031eb68
 
@@ -762,7 +762,7 @@ void area_free(void*) asm("_ZN4AREA4FreeEPv");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void func_001c0248(void*) asm("func_001c0248");
-u8 func_00319fb0(void*) asm("func_00319fb0");
+u8 big_obj_dtor(void*) asm("big_obj_dtor");
 extern u8 D_0034ee08[] asm("D_0034ee08");
 /*TARGET 0031ebb0*/
 void func_0031ebb0(u8* o) asm("func_0031ebb0");
@@ -770,7 +770,7 @@ void func_0031ebb0(u8* o) {
     *(u8**)&((SeOwner*)o)->vt = D_0034ee08;
     YS__OBJ_ATTACK__clear(o + offsetof(SeOwner, attack_slots));  // array8_free_slots
     func_001c0248(o + offsetof(SeOwner, field_a50));
-    func_00319fb0(o);  // big_obj_dtor
+    big_obj_dtor(o);  // big_obj_dtor
     area_free(o);
 }
 }  // namespace n0031ebb0

@@ -24,14 +24,14 @@ void func_001399c0(s32);
 void dk__Obj2D__resetPauseGroup(s32);
 void func_00139948(s32);
 void func_0013b2d8(f32);
-f32 func_0013b2a8(u8*);  // mul_float684_692
+f32 mul_float684_692(u8*);  // mul_float684_692
 void func_00138d48(u8*, f32, f32, f32, f32);
 
 void dk__COMMAND_DRAW__drawBG(u8* p);  // 0x0013d3f8: definition moved into src/anon/unit_0013a8b8.cpp
 
 f32 fabsf(f32);  // fabsf
-void func_0013fda0(u8*);
-void func_0013fdc8(u8*);
+void obj_clamp_min(u8*);
+void obj_clamp_max(u8*);
 
 // 00140150: step the value at +72 towards the target at +200
 void func_00140150(u8* p, f32 x);  // 0x00140150: definition moved into src/anon/unit_0013fca8.cpp
@@ -94,7 +94,7 @@ extern Rd D_00350cb0;
 extern u8 D_00350ca8[];
 s32 func_002f79c8(s32);
 s32 sceCdRead(u32, u32, u32, u8*);
-void func_001ae678(void);  // to_306698_arg10
+void to_306698_arg10(void);  // to_306698_arg10
 
 // 001ae8d8: record a read request and retry until the drive accepts it
 void func_001ae8d8(u8* p, u32 buf, u32 size, u32 a, u32 e);  // 0x001ae8d8: definition moved into src/anon/unit_001ada38.cpp
@@ -258,7 +258,7 @@ extern P2 D_00348578;
 void func_0013b348(s32);
 void func_00138698(u32, u32);
 void func_0013d4c8(void);
-u8* func_0013cb80(void);  // get_global_358050
+u8* get_global_358050(void);  // get_global_358050
 void dk__Sprite__initSqd(u8*, u32, u8*, u32);
 void func_0013b2d8(f32);
 void dk__COMMAND_DRAW__setCommandImage(u32 a, u32 b);  // 0x0013d6b0: definition moved into src/anon/unit_0013a8b8.cpp
@@ -308,7 +308,7 @@ struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" {
 typedef u8* (*AllocFn)(u8*, s32, void*);
 extern u8* D_0032b91c;
-void func_00168958(u8*, s32, u32);  // obj_init_name_string
+void obj_init_name_string(u8*, s32, u32);  // obj_init_name_string
 
 extern u8 D_0032bae0;
 u8* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
@@ -366,7 +366,7 @@ struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" {
 typedef u8* (*AllocFn)(u8*, s32, void*);
 extern u8* D_0032b91c;
-void func_00168958(u8*, s32, u32);  // obj_init_name_string
+void obj_init_name_string(u8*, s32, u32);  // obj_init_name_string
 // 00168410: moved to src/yasui/libys/file.cpp
 struct E12 { u32 a; u32 flags; u32 c; };
 extern E12 D_01c60588[];
@@ -483,7 +483,7 @@ extern u8* D_0035f01c;
 extern u8* D_0035f024;
 u32 Tz__Select__GetSelectDisable(u8*);
 void func_0028b1b0(u8*, u32);
-s32 func_0028b1c0(u8*, s32);  // test_bit_field32
+s32 test_bit_field32(u8*, s32);  // test_bit_field32
 void Tz__Select__SetCurrent(u8*, s32, s32, s32, s32);
 void func_00287cc0(s32);
 void func_0026cb38(void);
@@ -592,14 +592,14 @@ u8* kn__ModelMulti__getModel(u8*, s32);  // list_nth_node_rel
 void kn__ModelMulti__showPart(u8* p, s32 base, u32 c);  // 0x00124278: definition moved into src/anon/unit_00123990.cpp
 f32* func_001333c8(u8*);
 f32 fabsf(f32);  // fabsf
-void func_0013fda0(u8*);
-void func_0013fdc8(u8*);
+void obj_clamp_min(u8*);
+void obj_clamp_max(u8*);
 void func_001400b0(u8* p, f32 x);  // 0x001400b0: definition moved into src/anon/unit_0013fca8.cpp
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Seg { V4 a, b; };
 void func_00144490(Seg*, f32, f32, f32, f32, f32, f32);
-void func_00144e30(Seg*);  // zero_6_halfwords
-u32 func_00141970(u8*);  // vtable_get12
+void zero_6_halfwords(Seg*);  // zero_6_halfwords
+u32 vtable_get12(u8*);  // vtable_get12
 void func_00144e50(Seg*, Seg*, u32);
 void func_00141c18(u8*, s32, s32, s32, s32);
 void dk__OctCollFile__selectPolygon(u8*, s32, Seg*, u16*, s32);
@@ -624,8 +624,8 @@ f32* func_001333c8(u8*);
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Seg { V4 a, b; };
 void func_00144490(Seg*, f32, f32, f32, f32, f32, f32);
-void func_00144e30(V4*);  // zero_6_halfwords
-u32 func_00141970(u8*);  // vtable_get12
+void zero_6_halfwords(V4*);  // zero_6_halfwords
+u32 vtable_get12(u8*);  // vtable_get12
 void func_00144e50(V4*, Seg*, u32);
 void func_00141c18(u8*, s32, s32, s32, s32);
 void dk__OctCollFile__selectPolygon(u8*, s32, V4*, u16*, s32);
@@ -827,13 +827,13 @@ typedef void (*Fn64)(u8*, s32, u32);
 u8* kn__ModelMulti__getModel(u8*, s32);  // list_nth_node_rel
 void kn__ModelMulti__hidePart(u8* p, s32 base, u32 c);  // 0x00124338: definition moved into src/anon/unit_00123990.cpp
 u32 __fixunssfsi(f32);
-u32 func_001333f8(u8* p, u32 a, u32 b);  // 0x001333f8: definition moved into src/anon/unit_00131418.cpp
+u32 int_to_float_pair(u8* p, u32 a, u32 b);  // 0x001333f8: definition moved into src/anon/unit_00131418.cpp
 void dk__Aabbox__getCenter(f32* b, V4* out);  // 0x00144908: definition moved into src/anon/unit_00144450.cpp
 void func_00148a68(u32, u8*);
 void dk__OctDrawFile__drawModelBase(u32, u8*);
 static inline u8* NextK(u8* n, u8* c) { if (!c) return *(u8**)(n + 240); return *(u8**)(c + 236); }
 s32 func_001541d8(u8*, u32*, u32);
-u32 func_00154288(u8*, u32, u32);  // state_index_0_1_2
+u32 state_index_0_1_2(u8*, u32, u32);  // state_index_0_1_2
 void dk__Sprite__create(u8*, u32, u32, u8*, u32, u32);
 void func_001391c8(u8*, u32);
 void dk__Sprite__initWork(u8*);
@@ -881,7 +881,7 @@ typedef void (*VFn)(u8*);
 void YS__JIGSAWPIECE___OVR_initialize(u8* p);  // 0x001d9f30: definition moved into src/anon/unit_001d9d00.cpp
 extern u8* D_00352ae0;
 s32 func_001dc9d0(u8*);
-s32 func_001dc738(u8*);  // state_gate_flags
+s32 state_gate_flags(u8*);  // state_gate_flags
 void ryj__EFFECT__DestroyTask(void);  // 0x001dda78: definition moved into src/anon/unit_001dd920.cpp
 typedef void (*Fn32)(u8*, u8*);
 extern u8* D_01d9e6e0;
@@ -1110,7 +1110,7 @@ struct Rd { CbFn volatile cb; u8* obj; u32 buf; u32 size; s32 e; };
 extern Rd D_00350cb0;
 void func_003058a0(s32);
 s32 func_002f7dc8(void);
-void func_001c1748(u8*, u32, u32, u32);  // obj_init_from_src
+void obj_init_from_src(u8*, u32, u32, u32);  // obj_init_from_src
 struct Hit { u8 pad[16]; u32 a; s32 id; };
 s32 dk__Octree__intersectLine(V4*, Hit*, u16*, u32*, u32);
 s32 dk__Octree__intersectLineMap_2(V4*, Hit*, u16*);
@@ -1119,8 +1119,8 @@ u8* func_001bbcb0(void);
 void YS__MISSION_COUNT__set(u8*, s32);
 void YS__MISSION__AddCountForce(s32 base, s32 i);  // 0x001d8718: definition moved into src/anon/unit_001d7458.cpp
 extern f32 D_00349e10;
-V4* func_001e0cc8(u8*);  // entry64_by_field32
-V4* func_001e0ce8(u8*);  // entry64_by_field32_b
+V4* entry64_by_field32(u8*);  // entry64_by_field32
+V4* entry64_by_field32_b(u8*);  // entry64_by_field32_b
 void func_001e0d08(u8*, V4*);
 static inline void VCp(V4* d, V4* s) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory"); }
 void ryj__LASER__move(u8* p);  // 0x001e1500: definition moved into src/anon/unit_001e0cb8.cpp
@@ -1168,7 +1168,7 @@ void func_0028e190(u8*, s32);
 void func_0028e3b8(u8*, s32, u32, u32, s16);
 void func_0028e0d8(u8* p, u32 a1, u32 a2, u32 a3, s16* list, s32 n, u32 t2);  // 0028e0d8: moved to src/anon/unit_0028c878.cpp
 extern u8* D_0035f480;
-s16* func_0028f690(s32);  // record884_type_index
+s16* record884_type_index(s32);  // record884_type_index
 void func_00138c10(u8*, s32);
 void func_0028d5d0(u8*);
 s32 func_0028d6e8(u8*);
@@ -1252,7 +1252,7 @@ void func_0014b1e0(u8*, s32, s32);
 void func_0014b208(u8*, s32, s32);
 void func_0014ad58(void);  // 0x0014ad58: definition moved into src/harata/libdk/fade.cpp
 extern u8 D_0034a6b8[];
-u32 func_00152598(u8*, u32, u32, u8*);
+u32 pair_get(u8*, u32, u32, u8*);
 void func_00152508(u8*, u32, u32, u32, u32);
 void func_00152990(u8* p, u32 a1, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);  // 0x00152990: definition moved into src/anon/unit_0014ecb8.cpp
 extern u8 D_0035eb98[];
@@ -1266,7 +1266,7 @@ void func_00236bb8(u8*, f32);
 u8* dk__Layout__create(u32 a, u32 b);  // 0x00153d70: definition moved into src/anon/unit_00153678.cpp
 extern u8 D_0034af40[];
 extern u8 D_0034b0e0[];
-void func_00236788(u8*);  // to_236830
+void to_236830(u8*);  // to_236830
 u8 func_00239d30(u8*, u32);
 s32 func_00239d10(u8*);
 u32 func_0014aba8(void);
@@ -1395,7 +1395,7 @@ extern s32 D_0035ee2c;
 extern u8* D_0035ee10;
 extern E6 D_00372390[];
 u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
-s32 func_0024f2b8(s32);  // word_table_372368
+s32 word_table_372368(s32);  // word_table_372368
 void func_00138c10(u8*, s32);
 void func_0024f1a0(void);  // 0x0024f1a0: definition moved into src/anon/unit_0024e7e8.cpp
 extern u8* D_0035f02c;
@@ -1587,7 +1587,7 @@ void dk__Sprite__create(u8*, u32, u32, u8*, u32, u32);
 // 00154048: moved to src/anon/unit_00153ea0.cpp
 void dk__FACE__createSummon(u8* p, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1);
 s32 dk__COMMAND_DRAW__isCommandSkip(void);
-s32 func_00155d58(u8*, s32);  // table_word_indexed_by_3
+s32 table_word_indexed_by_3(u8*, s32);  // table_word_indexed_by_3
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8*);
 s32 func_00155fc0(u8*);
 void func_00138c10(u8*, s32);
@@ -1630,7 +1630,7 @@ s32 u_call4_0018c598(u32, u32, u32, u32) asm("_Z16u_call4_0018c598jjjj");
 extern u8* D_0034e948;
 extern u8 D_01c60d10[];
 u8* YS__PRIORITYTARGET__set(u8*);
-s32 func_0016a090(u8*);  // get_byte74
+s32 get_byte74(u8*);  // get_byte74
 void func_00190878(u8*, u8*, s32);
 s32 bitset_test(u8*, u32);  // test_bit_by_index
 s32 bitset_test_after_count(u8*, u32);  // test_bit_addressable
@@ -1712,17 +1712,17 @@ void func_00288e88(u8*);
 void func_00246708(void);  // 0x00246708: definition moved into src/anon/unit_00242478.cpp
 extern u8 D_0035f0e8;
 extern u8* D_0035f0e4;
-u32 func_00267248(void);  // global_ptr_by_flag32
+u32 global_ptr_by_flag32(void);  // global_ptr_by_flag32
 s32 func_0028b040(u32);
 s32 func_0028afa8(u32);
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32);
 u32 func_00257130(void);
-s32 func_002827e0(u32, s32);  // get_indexed_word
+s32 get_indexed_word(u32, s32);  // get_indexed_word
 s32 func_002813b8(void);
 s32 func_00281420(void);
 extern u32 D_0035f0fc;
 u32 func_00293bc0(void);
-s32 func_001a8bf8(u32, s32);  // get_bits5_at
+s32 get_bits5_at(u32, s32);  // get_bits5_at
 s32 func_0026d8c0(s32 x);  // 0x0026d8c0: definition moved into src/anon/unit_0026c450.cpp
 extern u8 D_00373ab0[];
 extern u8 D_00373af8[];

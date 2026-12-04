@@ -32,7 +32,7 @@ extern "C" {
 extern Act_w2387* D_0034e948;
 extern u32 D_003638d0;
 Act_w2387* friend_get_w2387(s32) asm("_ZN2YS6FRIEND3GetEi");
-QWord_w2387* func_001e0cc8(Self_w2387*);
+QWord_w2387* entry64_by_field32(Self_w2387*);
 void func_001e0d68(Self_w2387*, QWord_w2387*);
 
 /* Pick D_0034e948 or party actor 0 (by state 270/271, else a random bit), then store the

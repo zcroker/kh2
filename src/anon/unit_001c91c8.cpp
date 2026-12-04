@@ -63,7 +63,7 @@ struct Ob {
     u8 sub[32]; u32 f352; u8 p356[380 - 356]; s32 f380; s32 f384; u8 p388[2884 - 388]; Sub2884* p2884;
 };
 extern Cfg* D_00352130 asm("D_00352130");
-s32 func_001c90f0(void) asm("func_001c90f0");
+s32 id_in_201_204(void) asm("id_in_201_204");
 void YS__ACTION_LKDASH__check_cancel(void*, Ob*) asm("YS__ACTION_LKDASH__check_cancel");
 void func_0017f540(void*, s32, f32, f32) asm("func_0017f540");
 void func_0017f5e0(void*, s32, s32, f32, f32) asm("func_0017f5e0");
@@ -79,7 +79,7 @@ void YS__ACTION_LKDASH__control(void* x, Ob* o)
     u32 fl = o->flags;
     if (fl & 0x10) {
         f32 d = Dot(v, o->q16);
-        if (func_001c90f0() && !(o->p2884->f8 & 4)) {                  
+        if (id_in_201_204() && !(o->p2884->f8 & 4)) {                  
             o->flags &= ~0x10;
             func_0017f540(o->sub, 202, 0.0f, 0.0f);
             if (c.f[1] <= 0.0f) func_0017f5e0(o->sub, 203, 0, 0.0f, 0.0f);
@@ -116,7 +116,7 @@ struct V94c8 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8* D_00352130 asm("D_00352130");
 extern f32 D_00349e10 asm("D_00349e10");
 V94c8 kn__MotionPrototype0__calcLimitValue(u8*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
-u32 func_001c90f0(void*, u8*) asm("_Z13func_001c90f0jjjj");
+u32 id_in_201_204(void*, u8*) asm("_Z13id_in_201_204jjjj");
 void func_0017f540(u8*, s32, f32, f32) asm("_ZN2YS6MOTION6changeEiff");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 V94c8 func_001c94c8(void* self, u8* o) asm("func_001c94c8");
@@ -136,7 +136,7 @@ V94c8 func_001c94c8(void* self, u8* o) {
         f32 t = *(f32*)(o + 240) - D_00349e10;
         *(f32*)(o + 240) = t;
         if (t <= 0.0f) {
-            if (func_001c90f0(self, o)) func_0017f540(o + 320, 202, 0.0f, 0.0f);
+            if (id_in_201_204(self, o)) func_0017f540(o + 320, 202, 0.0f, 0.0f);
             func_0017f5e0(o + 320, 5, 0, 0.0f, 0.0f);
             func_0017f5e0(o + 320, 0, 0, 0.0f, 0.0f);
             *(u32*)(o + 268) |= 0x20;

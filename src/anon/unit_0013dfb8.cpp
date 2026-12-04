@@ -16,6 +16,7 @@
 #include "../tozawa/menu_sound.hpp"
 #include "../tozawa/dbg_smenu.hpp"
 #include "../harata/libdk/objcamera.hpp"
+#include "unit_0013dfb8_structs.hpp"
 
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 
@@ -73,7 +74,7 @@ void func_0014b618(u8*, u32) asm("func_0014b618");
 void dk__CIRCLE_MASK__create(u8* o, u32 a1, u32 a2, u32 a3) asm("dk__CIRCLE_MASK__create");
 void dk__CIRCLE_MASK__create(u8* o, u32 a1, u32 a2, u32 a3) {
     func_001391c8(o, a1, a3);
-    *(u32*)(o + 580) = a2;
+    ((CircleMaskFields*)o)->mode = a2;
     u8* s = o + 32;
     func_0013ee38(s, 4);
     func_0013edd0(s, 0.0f);
@@ -99,19 +100,20 @@ void func_0013e1c8(u8* o) asm("func_0013e1c8");
 void func_0013e1c8(u8* o) {
     u16 x, y;
     s32 a, b, c, d;
-    if (*(u8**)(o + 576)) {
-        GetActiveXY(*(u8**)(o + 576) + 24, &a, &b);
-        getPos(*(u8**)(o + 576), &c, &d);
+    CircleMaskFields* m = (CircleMaskFields*)o;
+    if (m->target) {
+        GetActiveXY(m->target + 24, &a, &b);
+        getPos(m->target, &c, &d);
         s32 px = c + a;
         s32 py = d + b;
         setXY(o + 32, px, py);
-        if (*(s32*)(o + 580) == 1) {
+        if (m->mode == 1) {
             getOfs(o + 320, &x, &y);
             setXY(o + 320, x + px, y + py);
         }
     }
     draw(o + 32);
-    if (*(s32*)(o + 580) == 1) draw2(o + 320);
+    if (m->mode == 1) draw2(o + 320);
 }
 }  // namespace n0013e1c8
 
@@ -123,7 +125,7 @@ void func_00139598(u8*) asm("func_00139598");
 void dk__Obj2D__setLocalPause(u8*) asm("dk__Obj2D__setLocalPause");
 void dk__LockOn__start(u8* p, u32 a, u32 b) asm("dk__LockOn__start");
 void dk__LockOn__start(u8* p, u32 a, u32 b) {
-    *(u32*)(p + 436) = a;
+    ((LockOnFields*)p)->field_1b4 = a;
     dk__Sprite__create(p, 4000, func_0013a7e8(0), b, a, 17);
     dk__Sprite__create(p + 448, 4000, func_0013a7e8(0), b, 20, 17);
     func_00139598(p + 448);
@@ -168,10 +170,10 @@ void dk__LockOn__setPos(u8* o, Vq* v) {
 namespace n0013e410 {
 void func_0013e410(u8* o) asm("func_0013e410");
 void func_0013e410(u8* o) {
-    f32 v = (f32)*(s32*)(o + 432) * 1e-05f + 0.4f;
+    f32 v = (f32)((LockOnFields*)o)->field_1b0 * 1e-05f + 0.4f;
     if (v > 1.0f) v = 1.0f;
     if (v < 0.5f) v = 0.5f;
-    *(f32*)(o + 384) = v;
+    ((LockOnFields*)o)->scale = v;
 }
 }  // namespace n0013e410
 
@@ -185,7 +187,7 @@ void dk__LockOn__update(u32 a0) {
     dk__Sprite3D__update(a0);
     u32 dst = (u32)((s32)base + (448));
     if (func_00139d78(dst) != 0u) {
-        *(f32*)((u32)dst + (s32)(384)) = *(f32*)((u32)base + (s32)(384));
+        ((LockOnFields*)dst)->scale = ((LockOnFields*)base)->scale;
     }
 }
 }  // namespace n0013e470
@@ -315,11 +317,11 @@ void dk__LockOn__init(void) {
     }
     Sys** ap = &D_00347f80;
     for (s32 j = 0; j < 9; j++) ((s32*)(p + 8064))[j] = j;
-    *(u32*)(p + 8100) = 9;
+    ((LockOnPoolFields*)p)->free_count = 9;
     D_003486a4 = p;
     Heap* hp = (*ap)->heap;
     u8* o = (u8*)hp->vt->alloc(hp, 448, 0);
-    *(u32*)(o + 12) = 0;
+    ((LockOnImageFields*)o)->field_c = 0;
     *(u32**)o = D_00347e80;
     func_002361a0(o + 32);
     D_003486a0 = o;
@@ -371,16 +373,16 @@ void dk__LockOn__hide(BD_VALUE* bd) { func_001398d0(17); }
 namespace n0013e8c0 {
 u32 func_0013e8c0(u32) asm("_Z13func_0013e8c0j");
 u32 dk__Ft4Base__createPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z25dk__Ft4Base__createPacketjjjjjjjj");
-void func_0014b150(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0014b150jjjjjjjj");
+void obj_init_fields_14b150(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22obj_init_fields_14b150jjjjjjjj");
 extern u8 D_003486f0 asm("D_003486f0");
 u32 func_0013e8c0(u32 a0) asm("_Z13func_0013e8c0j");
 u32 func_0013e8c0(u32 a0) {
     u32 s0 = a0;
-    ((u32(*)(u32))func_0014b150)(a0);
-    *(u32*)(s0 + 272) = 0;
-    *(u32*)(s0 + 276) = 0;
-    *(u32*)s0 = (u32)&D_003486f0;
-    *(u32*)(s0 + 280) = 0;
+    ((u32(*)(u32))obj_init_fields_14b150)(a0);
+    ((Ft4Fields*)s0)->rot = 0;
+    ((Ft4Fields*)s0)->center_x = 0;
+    ((Ft4Fields*)s0)->vtbl = &D_003486f0;
+    ((Ft4Fields*)s0)->center_y = 0;
     return ((u32(*)(u32))dk__Ft4Base__createPacket)(s0);
 }
 }  // namespace n0013e8c0
@@ -388,16 +390,16 @@ u32 func_0013e8c0(u32 a0) {
 // ---- 0013e900 from src/anon/auto200_999.cpp
 namespace n0013e900 {
 u32 dk__Ft4Base__createPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z25dk__Ft4Base__createPacketjjjjjjjj");
-void func_0014b150(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0014b150jjjjjjjj");
+void obj_init_fields_14b150(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22obj_init_fields_14b150jjjjjjjj");
 extern u8 D_003486f0 asm("D_003486f0");
 u32 func_0013e900(u32 a0) asm("_Z13func_0013e900j");
 u32 func_0013e900(u32 a0) {
     u32 s0 = a0;
-    ((u32 (*)(u32))func_0014b150)(a0);
-    *(u32 *)(s0 + 272) = 0;
-    *(u32 *)(s0 + 276) = 0;
-    *(u32 *)s0 = (u32)&D_003486f0;
-    *(u32 *)(s0 + 280) = 0;
+    ((u32 (*)(u32))obj_init_fields_14b150)(a0);
+    ((Ft4Fields*)s0)->rot = 0;
+    ((Ft4Fields*)s0)->center_x = 0;
+    ((Ft4Fields*)s0)->vtbl = &D_003486f0;
+    ((Ft4Fields*)s0)->center_y = 0;
     return ((u32 (*)(u32))dk__Ft4Base__createPacket)(s0);
 }
 }  // namespace n0013e900
@@ -539,20 +541,20 @@ void func_0013ed78(dk::Ft4Base* p, u16 w, u16 h) {
 
 // ---- 0013edd0 from src/harata/libdk/ft4.cpp
 namespace dk {
-void Ft4Base::setRot(f32 v) { *(f32*)((u32)this + 272) = v; }
+void Ft4Base::setRot(f32 v) { ((Ft4Fields*)this)->rot = v; }
 }  // namespace dk
 
 // ---- 0013edd8 from src/anon/misc_1.cpp
 namespace n0013edd8 {
 f32 dk__Ft4Base__getRot(void* self) asm("_Z19dk__Ft4Base__getRotPv");
-f32 dk__Ft4Base__getRot(void* self) { return (f32)(*(f32*)((char*)self + 272)); }
+f32 dk__Ft4Base__getRot(void* self) { return ((Ft4Fields*)self)->rot; }
 }  // namespace n0013edd8
 
 // ---- 0013ede0 from src/harata/libdk/ft4.cpp
 namespace dk {
 void Ft4Base::setCenterXY(s32 x, s32 y) {
-    *(s32*)((u32)this + 276) = x;
-    *(s32*)((u32)this + 280) = y;
+    ((Ft4Fields*)this)->center_x = x;
+    ((Ft4Fields*)this)->center_y = y;
 }
 }  // namespace dk
 
@@ -560,13 +562,13 @@ void Ft4Base::setCenterXY(s32 x, s32 y) {
 namespace n0013edf0 {
 void func_0013edf0(u8* p, s32* x, s32* y) asm("func_0013edf0");
 void func_0013edf0(u8* p, s32* x, s32* y) {
-    *x = *(s32*)(p + 276);
-    *y = *(s32*)(p + 280);
+    *x = ((Ft4Fields*)p)->center_x;
+    *y = ((Ft4Fields*)p)->center_y;
 }
 void func_0013ee08(u8* p, u64 v) asm("func_0013ee08");
-void func_0013ee08(u8* p, u64 v) { *(u64*)(p + 64) = v; }
+void func_0013ee08(u8* p, u64 v) { ((Ft4Fields*)p)->gs_40 = v; }
 void func_0013ee10(u8* p, u64 v) asm("func_0013ee10");
-void func_0013ee10(u8* p, u64 v) { *(u64*)(p + 80) = v; }
+void func_0013ee10(u8* p, u64 v) { ((Ft4Fields*)p)->gs_50 = v; }
 }  // namespace n0013edf0
 
 // ---- 0013ee18 from src/harata/libdk/ft4.cpp
@@ -577,7 +579,7 @@ void Ft4Base::setGsTest(u64 v) { reinterpret_cast<Ft4BaseLayout*>(this)->gs_test
 // ---- 0013ee20 gap
 namespace n0013ee20 {
 void func_0013ee20(u8* p, u64 v) asm("func_0013ee20");
-void func_0013ee20(u8* p, u64 v) { *(u64*)(p + 144) = v; }
+void func_0013ee20(u8* p, u64 v) { ((Ft4Fields*)p)->gs_90 = v; }
 }  // namespace n0013ee20
 
 // ---- 0013ee28 from src/harata/libdk/ft4.cpp
@@ -588,7 +590,7 @@ void Ft4Base::setGsTex0(u64 v) { reinterpret_cast<Ft4BaseLayout*>(this)->gs_tex0
 // ---- 0013ee30 from src/anon/misc_1.cpp
 namespace n0013ee30 {
 void dk__Ft4Base__setGsTex1(void* self, s64 v) asm("_Z22dk__Ft4Base__setGsTex1Pvx");
-void dk__Ft4Base__setGsTex1(void* self, s64 v) { *(s64*)((char*)self + 112) = v; }
+void dk__Ft4Base__setGsTex1(void* self, s64 v) { ((Ft4Fields*)self)->gs_tex1 = v; }
 }  // namespace n0013ee30
 
 // ---- 0013ee38 from src/harata/libdk/ft4.cpp
@@ -599,10 +601,11 @@ void Ft4Base::setGsPrim(u64 v) { reinterpret_cast<Ft4BaseLayout*>(this)->gs_prim
 // ---- 0013ee40 from src/anon/auto200_999.cpp
 namespace dk {
 void Ft4Base::setGsUV(u64 a0, u64 a1, u64 a2, u64 a3) {
-    *(u64 *)((u8 *)this + 208) = a0;
-    *(u64 *)((u8 *)this + 224) = a1;
-    *(u64 *)((u8 *)this + 240) = a2;
-    *(u64 *)((u8 *)this + 256) = a3;
+    Ft4Fields* f = (Ft4Fields*)this;
+    f->gs_uv0 = a0;
+    f->gs_uv1 = a1;
+    f->gs_uv2 = a2;
+    f->gs_uv3 = a3;
 }
 }  // namespace dk
 
@@ -616,7 +619,7 @@ u32 func_0013ee58(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = func_0013e8c0(r4, r5, r6, r7);
     r15 = (u32)&D_003486d8;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    ((Ft4Fields*)r16)->vtbl = (void*)r15;
     return r2;
 }
 }  // namespace n0013ee58
@@ -631,7 +634,7 @@ u32 func_0013ee88(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = func_0013e8c0(r4, r5, r6, r7);
     r15 = (u32)&D_003486d8;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    ((Ft4Fields*)r16)->vtbl = (void*)r15;
     return r2;
 }
 }  // namespace n0013ee88

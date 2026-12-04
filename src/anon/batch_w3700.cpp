@@ -67,7 +67,7 @@ extern s32 D_003484f8[];
 extern f32 D_0036ad70[];
 extern W1640Pool* D_00348054;
 s32 func_0013cb90(void);
-s32 func_0013cb80(void);
+s32 get_global_358050(void);
 s32 func_0013cb30(void);
 u8* YS__COMMAND_ELEM__Get(u32);
 u32 func_00192048(u32);

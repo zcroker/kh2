@@ -86,7 +86,7 @@ void func_001515b0(u8* p);  // 0x001515b0: definition moved into src/anon/unit_0
 // --- 001525b8
 extern char D_0034a678[];
 extern char D_0034a698[];
-u32 func_00152598(u8*, u32, u32, char*);
+u32 pair_get(u8*, u32, u32, char*);
 void func_00152508(u8*, u32, u32, u32, u32);
 void func_001525b8(u8* p, s32 mode, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);  // 0x001525b8: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -103,7 +103,7 @@ void func_00154de8(u8* p, f32 t);
 // Picks the matching special-state handler for the party member; clears a flag on success.
 u8* func_00177860(u8*);
 void func_00177a78(u8*);
-void func_00177a38(u8*);
+void obj_inc_counter(u8*);
 void YS__PARTY__reset_combo(u8*);  // set_bytes_2820_2821
 // 00177ab8: moved to src/yasui/libys/party.cpp
 
@@ -320,7 +320,7 @@ extern u8 D_01e2a410[];
 void func_002bcc60(u8*, u32, u32, s32*, s32*);
 u32 func_002bccd8(u8*, u32, u32, u32, s32*, s32*);
 void transfer_request(s32, s32, u32, u32, u32, u32);
-void func_002bce10(u8*, s32);  // find_entry12_set_flag
+void find_entry12_set_flag(u8*, s32);  // find_entry12_set_flag
 s32 SOUND__setSeEventBank(u32 a, u32 b, u32 c, u32 d);  // 0x002ba630: definition moved into src/anon/unit_002b9ab8.cpp
 
 // --- 002ba6f0
@@ -329,7 +329,7 @@ s32 SOUND__setGumiSe(u32 a, u32 b, u32 c, u32 d, u32 e, s32* out);  // 0x002ba6f
 // --- 002f86f0
 // ceilf (newlib, no denormals).
 typedef union { f32 value; u32 word; } ieee_float_shape_type91;
-f32 ceil91(f32 x) asm("_Z13func_002f86f0f");
+f32 ceil91(f32 x) asm("_Z14float_to_int_2f");
 f32 ceil91(f32 x);  // 0x002f86f0: definition moved into src/newlib/libm/sf_ceil.c
 
 // --- 003141e8
@@ -351,7 +351,7 @@ struct Ob64 { u8 b[64]; } __attribute__((aligned(16)));
 u8* kn__getProjection(s32);  // buffer_get_256
 Mc* func_00106ad0(u8*);
 u8* kn__getCamera(s32);  // buffer_get_by_index
-void func_00146680(Ob64*, Mc*);  // copy_quad4_if_diff
+void copy_quad4_if_diff(Ob64*, Mc*);  // copy_quad4_if_diff
 u32 func_00146730(Ob64*, u8*);
 static inline void mmul91(Mc* r, Mc* a, Mc* b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\t"

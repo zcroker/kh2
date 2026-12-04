@@ -107,11 +107,11 @@ void func_002c9f20(u8*);
 void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(void*, u32);
 u8* func_00102c80(void);
 u8* func_00102788(u32, u32, u32, u32);
-void func_002cfeb0(u8*, u32, u32, u32);  // obj_init_field1416_bit800
+void obj_init_field1416_bit800(u8*, u32, u32, u32);  // obj_init_field1416_bit800
 void func_002e7308(u8*);
 void Ti__ACTION_PO_JUMP__on_land(u8*);
 u8* func_002dc7c8(u32);
-void func_002deac0(u8*, f32, f32);  // set_float24_scaled
+void set_float24_scaled(u8*, f32, f32);  // set_float24_scaled
 void Ti__ACTION_PO_JUMP__decide_way(u8*, u32, f32, f32);
 void func_001002a0(s32) __attribute__((noreturn));
 

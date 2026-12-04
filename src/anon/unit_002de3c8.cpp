@@ -217,7 +217,7 @@ u32 func_002de738(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 002de750 (was src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n002de750 {
-u32 func_002cfeb0(u32, u32, u32, u32) asm("_Z13func_002cfeb0jjjj");
+u32 obj_init_field1416_bit800(u32, u32, u32, u32) asm("_Z25obj_init_field1416_bit800jjjj");
 extern u8 D_00362ad8 asm("D_00362ad8");
 /*TARGET 002de750*/
 u32 func_002de750(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002de750jjjj");
@@ -226,7 +226,7 @@ u32 func_002de750(u32 a0, u32 a1, u32 a2, u32 a3) {
     r7 = r6;
     r6 = 0u;
     r16 = r4;
-    r2 = func_002cfeb0(r4, r5, r6, r7);  // obj_init_field1416_bit800
+    r2 = obj_init_field1416_bit800(r4, r5, r6, r7);  // obj_init_field1416_bit800
     r15 = (u32)&D_00362ad8;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
@@ -235,16 +235,16 @@ u32 func_002de750(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002de788 (was src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n002de788 {
-u32 func_002cfeb0(u32, u32, u32, u32) asm("_Z13func_002cfeb0jjjj");
+u32 obj_init_field1416_bit800(u32, u32, u32, u32) asm("_Z25obj_init_field1416_bit800jjjj");
 extern u8 D_00362ad8 asm("D_00362ad8");
 /*TARGET 002de788*/
-u32 func_002de788(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002de788jjjj");
-u32 func_002de788(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_ctor_arg
+u32 obj_ctor_arg(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z12obj_ctor_argjjjj");
+u32 obj_ctor_arg(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_ctor_arg
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r7 = r6;
     r6 = 0u;
     r16 = r4;
-    r2 = func_002cfeb0(r4, r5, r6, r7);  // obj_init_field1416_bit800
+    r2 = obj_init_field1416_bit800(r4, r5, r6, r7);  // obj_init_field1416_bit800
     r15 = (u32)&D_00362ad8;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
@@ -396,11 +396,11 @@ namespace n002de968 {
 // 0x002dba40: definition moved into src/anon/unit_002da040.cpp
 
 // wrap an angle into [-pi, pi]
-f32 func_002de968(f32 a) asm("func_002de968");
+f32 clamp_angle(f32 a) asm("clamp_angle");
 // 0x002dba40: definition moved into src/anon/unit_002da040.cpp
 
 // wrap an angle into [-pi, pi]
-f32 func_002de968(f32 a) {  // clamp_angle
+f32 clamp_angle(f32 a) {  // clamp_angle
     if (a > 0.0f) {
         if (a > 3.1415927f) {
             do a -= 6.2831855f;
@@ -419,10 +419,10 @@ extern u8 D_00362d20[] asm("D_00362d20");
 /*TARGET 002dea00*/
 // 0x002dc1b8: definition moved into src/anon/unit_002da040.cpp
 
-void func_002dea00(u8* o, f32 a, f32 b) asm("func_002dea00");
+void obj_init_with_floats(u8* o, f32 a, f32 b) asm("obj_init_with_floats");
 // 0x002dc1b8: definition moved into src/anon/unit_002da040.cpp
 
-void func_002dea00(u8* o, f32 a, f32 b) {  // obj_init_with_floats
+void obj_init_with_floats(u8* o, f32 a, f32 b) {  // obj_init_with_floats
     ((ActPoJump*)o)->field_4 = 30;
     ((ActPoJump*)o)->field_8 = 256;
     *(u8**)o = D_00362d20;
@@ -483,10 +483,10 @@ extern u32 D_00362d20 asm("D_00362d20");
 /*TARGET 002dea80*/
 // 0x002dc7e8: definition moved into src/anon/unit_002da040.cpp
 
-void func_002dea80(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002dea80jjjj");
+void set_vtbl_362d20(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15set_vtbl_362d20jjjj");
 // 0x002dc7e8: definition moved into src/anon/unit_002da040.cpp
 
-void func_002dea80(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_362d20
+void set_vtbl_362d20(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_362d20
     (void)a1;
     (void)a2;
     (void)a3;
@@ -561,8 +561,8 @@ namespace n002deac0 {
 f32 kn__vrandf_range(f32, f32) asm("kn__vrandf_range");
 struct W214O { u8 pad[24]; f32 f; };
 /*TARGET 002deac0*/
-void func_002deac0(W214O* o, f32 a, f32 b) asm("func_002deac0");
-void func_002deac0(W214O* o, f32 a, f32 b) {  // set_float24_scaled
+void set_float24_scaled(W214O* o, f32 a, f32 b) asm("set_float24_scaled");
+void set_float24_scaled(W214O* o, f32 a, f32 b) {  // set_float24_scaled
     if (a == b) o->f = a;
     else o->f = kn__vrandf_range(a, b);
     o->f = o->f * 0.01f;
@@ -1240,7 +1240,7 @@ extern u8* D_00361f60 asm("D_00361f60");
 void* func_002df140(O*) asm("func_002df140");
 f32 Ti__Cord__get_vertical_pos(void*, f32) asm("Ti__Cord__get_vertical_pos");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
-void func_002deac0(O*, f32, f32) asm("func_002deac0");
+void set_float24_scaled(O*, f32, f32) asm("set_float24_scaled");
 void Ti__ACTION_PO_JUMP__start(O*, P*) asm("Ti__ACTION_PO_JUMP__start");
 
 struct Q { u8 pad[52]; s32 f52; };
@@ -1314,7 +1314,7 @@ extern u8* D_00361f60 asm("D_00361f60");
 void* func_002df140(O*) asm("func_002df140");
 f32 Ti__Cord__get_vertical_pos(void*, f32) asm("Ti__Cord__get_vertical_pos");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
-void func_002deac0(O*, f32, f32) asm("func_002deac0");
+void set_float24_scaled(O*, f32, f32) asm("set_float24_scaled");
 void Ti__ACTION_PO_JUMP__start(O*, P*) asm("Ti__ACTION_PO_JUMP__start");
 
 struct Q { u8 pad[52]; s32 f52; };
@@ -1323,7 +1323,7 @@ void func_002df3f0(O* o, P* p)
 {
     u8* g = D_00361f60;
     u8* c = config(g);
-    func_002deac0(o, ((MgJumpConfig*)c)->tigger_start_a, ((MgJumpConfig*)config(g))->tigger_start_b);
+    set_float24_scaled(o, ((MgJumpConfig*)c)->tigger_start_a, ((MgJumpConfig*)config(g))->tigger_start_b);
     Ti__ACTION_PO_JUMP__start(o, p);
     ((Q*)o)->f52 = 1;
 }
@@ -1335,7 +1335,7 @@ namespace n002df470 {
 
 void Ti__ACTION_PO_JUMP__on_land(u8*, u32) asm("Ti__ACTION_PO_JUMP__on_land");
 u8* func_002dc7c8(u32) asm("func_002dc7c8");
-void func_002deac0(u8*, f32, f32) asm("func_002deac0");
+void set_float24_scaled(u8*, f32, f32) asm("set_float24_scaled");
 // set_float24_scaled
 void Ti__ACTION_PO_JUMP__decide_way(u8*, u32, f32, f32) asm("Ti__ACTION_PO_JUMP__decide_way");
 extern u32 D_00361f60 asm("D_00361f60");
@@ -1346,7 +1346,7 @@ void Ti__ACTION_PO_JUMP_TIGGER__on_land(u8* p, u32 b) {
     u32 g = D_00361f60;
     u8* a1 = func_002dc7c8(g);
     u8* a2 = func_002dc7c8(g);
-    func_002deac0(p, ((MgJumpConfig*)a1)->tigger_start_a, ((MgJumpConfig*)a2)->tigger_start_b);  // set_float24_scaled
+    set_float24_scaled(p, ((MgJumpConfig*)a1)->tigger_start_a, ((MgJumpConfig*)a2)->tigger_start_b);  // set_float24_scaled
     u8* a3 = func_002dc7c8(g);
     u8* a4 = func_002dc7c8(g);
     Ti__ACTION_PO_JUMP__decide_way(p, b, ((MgJumpConfig*)a3)->tigger_way_a, ((MgJumpConfig*)a4)->tigger_way_b);
@@ -1468,7 +1468,7 @@ void Ti__ACTION_PO_JUMP_ROO__start(u32 a0, u32 a1) {
     u32 s = func_002dc7c8(p);
     u32 t = func_002dc7c8(p);
 
-    func_002deac0(a0, ((MgJumpConfig*)s)->roo_start_a, ((MgJumpConfig*)t)->roo_start_b);  // set_float24_scaled
+    set_float24_scaled(a0, ((MgJumpConfig*)s)->roo_start_a, ((MgJumpConfig*)t)->roo_start_b);  // set_float24_scaled
     Ti__ACTION_PO_JUMP__start(a0, a1);
     ((ActPoJump*)a0)->dir = 0xffffffffu;
 }
@@ -1479,7 +1479,7 @@ namespace n002df7d8 {
 extern u32 D_00361f60 asm("D_00361f60");
 void Ti__ACTION_PO_JUMP__on_land(u8*) asm("Ti__ACTION_PO_JUMP__on_land");
 u8* func_002dc7c8(u32) asm("func_002dc7c8");
-void func_002deac0(u8*, f32, f32) asm("func_002deac0");
+void set_float24_scaled(u8*, f32, f32) asm("set_float24_scaled");
 // set_float24_scaled
 void Ti__ACTION_PO_JUMP__decide_way(u8*, u32, f32, f32) asm("Ti__ACTION_PO_JUMP__decide_way");
 /*TARGET 002df7d8*/
@@ -1493,7 +1493,7 @@ void Ti__ACTION_PO_JUMP_ROO__on_land(u8* p, u32 b) {
     u32 s = D_00361f60;
     u8* x1 = func_002dc7c8(s);
     u8* y1 = func_002dc7c8(s);
-    func_002deac0(p, ((MgJumpConfig*)x1)->roo_start_a, ((MgJumpConfig*)y1)->roo_start_b);  // set_float24_scaled
+    set_float24_scaled(p, ((MgJumpConfig*)x1)->roo_start_a, ((MgJumpConfig*)y1)->roo_start_b);  // set_float24_scaled
     u8* x2 = func_002dc7c8(s);
     u8* y2 = func_002dc7c8(s);
     Ti__ACTION_PO_JUMP__decide_way(p, b, ((MgJumpConfig*)x2)->roo_way_a, ((MgJumpConfig*)y2)->roo_way_b);
@@ -1606,12 +1606,12 @@ void Ti__ACTION_PO_JUMP_ROO__on_jump(void *a0, W *p)
 
 // 002dfac0 (was src/anon/batch_w212.cpp)
 namespace n002dfac0 {
-extern void func_002dea00(f32, f32) asm("func_002dea00");
+extern void obj_init_with_floats(f32, f32) asm("obj_init_with_floats");
 extern u32 D_00362c18 asm("D_00362c18");
 /*TARGET 002dfac0*/
 void func_002dfac0(u32* t) asm("func_002dfac0");
 void func_002dfac0(u32* t) {
-    func_002dea00(0.0f, 50.0f);  // obj_init_with_floats
+    obj_init_with_floats(0.0f, 50.0f);  // obj_init_with_floats
     t[2] |= 0x800;
     t[0] = (u32)&D_00362c18;
 }
@@ -1619,12 +1619,12 @@ void func_002dfac0(u32* t) {
 
 // 002dfb10 (was src/anon/batch_w212.cpp)
 namespace n002dfb10 {
-extern void func_002dea00(f32, f32) asm("func_002dea00");
+extern void obj_init_with_floats(f32, f32) asm("obj_init_with_floats");
 extern u32 D_00362c18 asm("D_00362c18");
 /*TARGET 002dfb10*/
 void func_002dfb10(u32* t) asm("func_002dfb10");
 void func_002dfb10(u32* t) {
-    func_002dea00(0.0f, 50.0f);  // obj_init_with_floats
+    obj_init_with_floats(0.0f, 50.0f);  // obj_init_with_floats
     t[2] |= 0x800;
     t[0] = (u32)&D_00362c18;
 }
@@ -2032,7 +2032,7 @@ s32 func_0019c768(Obj2e0230*) asm("func_0019c768");
 s32 func_0019c5d0(Obj2e0230*) asm("func_0019c5d0");
 s32 func_002cf270(void*, s32) asm("func_002cf270");
 void* YS__OBJ__search_collision(Obj2e0230*, s32, s32) asm("YS__OBJ__search_collision");
-s32 func_0018a550(void*, void*) asm("func_0018a550");
+s32 state_dispatch_0_1_3(void*, void*) asm("state_dispatch_0_1_3");
 s32 func_002df198(Self2e0230*) asm("func_002df198");
 void Ti__ACTION_PO_JUMP_PLAYER__land_balloon(Self2e0230*, void*, Obj2e0230*, s32, f32) asm("Ti__ACTION_PO_JUMP_PLAYER__land_balloon");
 /*TARGET 002e0230*/
@@ -2069,7 +2069,7 @@ s32 Ti__ACTION_PO_JUMP_PLAYER__check_collision(Self2e0230* self, void* ent)
         YS__COLLISION__set(&box, o, t);
         for (s32 j = 1; j < 5; j++) {
             me.pos = b[j];
-            if (func_0018a550(&me, &box)) {
+            if (state_dispatch_0_1_3(&me, &box)) {
                 hit++;
                 h = box.pos.y - box.z;
                 break;

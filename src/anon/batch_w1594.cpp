@@ -8,7 +8,7 @@ struct V2a { u8 pad[4]; void (*f)(void*); };
 extern "C" {
 u32 func_00287bc0(void);
 u32 func_0028b040(u32);
-void func_002b6338(u32, u32, u32, u32);
+void hash_with_seed_choice(u32, u32, u32, u32);
 u32 Tz__CMenuHelp__Create_2(u32, u32);
 u32 func_00263a58(u32, u32);
 u32 func_00263d28(void);

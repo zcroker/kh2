@@ -119,7 +119,7 @@ s32 func_002570a0(s32) asm("func_002570a0");
 extern u32 D_0035f010 asm("D_0035f010");
 u32 func_00269508(s32) asm("func_00269508");
 u32 func_00257130(void) asm("func_00257130");
-s32 func_002827e0(u32, s32) asm("func_002827e0");
+s32 get_indexed_word(u32, s32) asm("get_indexed_word");
 u8* func_00281f20(u32) asm("func_00281f20");
 u32 func_0026acb8(u32) asm("func_0026acb8");
 s32 Tz__CmEquip__CurPos2FormType(s32) asm("Tz__CmEquip__CurPos2FormType");
@@ -137,7 +137,7 @@ void func_0026ab18(u32 a0) {
     s32 s;
     s32 c = func_002570a0(2);
     u32 m = func_00269508(c);
-    for (s32 i = 0; i < 5; i++) { s32 v = func_002827e0(func_00257130(), i); n[i] = v; }
+    for (s32 i = 0; i < 5; i++) { s32 v = get_indexed_word(func_00257130(), i); n[i] = v; }
     if (*(u16*)(func_00281f20(func_00257130()) + c * 6) == a0) return;
     switch (m) {
     case 0: r = func_0026acb8(a0); break;

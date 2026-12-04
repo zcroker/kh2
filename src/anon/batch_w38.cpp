@@ -95,7 +95,7 @@ void func_00149de0(void*);
 extern u8 D_00348d68[];
 // 00149ec0: moved to src/harata/libdk/area.cpp
 
-void func_001666f0(u8*, u16, u32, u16, u16);  // obj_store_masked
+void obj_store_masked(u8*, u16, u32, u16, u16);  // obj_store_masked
 // 0014dca8: moved to src/anon/unit_0014d680.cpp
 
 void func_00166808(u8* p, u8 k, u16 a, u32 b, u16 c, u16 d, s16 x, s16 y);  // 0x00166808: definition moved into src/anon/unit_001664c0.cpp

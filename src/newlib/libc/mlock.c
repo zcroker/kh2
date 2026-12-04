@@ -3,7 +3,7 @@
  * off while the heap is in use, unless the caller is an interrupt handler. Third-party code notice: rebuilt to
  * match; not covered by this project's MIT License. */
 #include "newlib.h"
-asm("QueryIntrContext = func_003060f0");
+asm("QueryIntrContext = ee_intr_disabled");
 int QueryIntrContext(void);
 int DIntr(void);
 int EIntr(void);

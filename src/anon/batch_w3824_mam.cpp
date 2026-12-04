@@ -31,7 +31,7 @@ s32 func_00236ca8(s32, s32);
 s32 func_002570f0(void);
 void Tz__ScrollBar__Create(s32, s32, s32, s32, s32, s32, s32, u8*, s32);
 void Tz__Select__SetPageMode(s32, s32);
-void func_0028b248(s32, s32);
+void set_field28_half(s32, s32);
 void Tz__Select__SetSelectMax(s32, s32);
 void Tz__CmCustom__SetIndiCustomDefaultPos(void);
 s32 func_00283ab8(s32);

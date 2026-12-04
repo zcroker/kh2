@@ -475,7 +475,7 @@ struct Mgr23da00 {
     u8 slot[4];
     s32 count;
 };
-void func_0023eac0(Mgr23da00*, s32, s32) asm("func_0023eac0");
+void store_byte_2912(Mgr23da00*, s32, s32) asm("store_byte_2912");
 void Tz__MenuObj__SetProjectionPos(Mgr23da00*, s32, s32, s32) asm("Tz__MenuObj__SetProjectionPos");
 void func_00107330(void*, f32, f32, f32) asm("func_00107330");
 void func_00107340(void*, f32, f32, f32) asm("func_00107340");
@@ -502,7 +502,7 @@ void Tz__MenuObj__CreateObj(Mgr23da00* m, s32 idx, s32 a2, s32 a3, s32 t0, s32 t
     u8* cam = (u8*)m + idx * 400 + 288;
     s32 sl = m->slot[idx] * 320; asm("" : "+r"(sl) : "r"(a3));
     Obj23da00* o = (Obj23da00*)((u8*)m + sl + 1632);
-    func_0023eac0(m, idx, 16);
+    store_byte_2912(m, idx, 16);
     Tz__MenuObj__SetProjectionPos(m, idx, t1, t2);
     func_00107330(cam, 0.0f, -50.0f, -800.0f);
     func_00107340(cam, 0.0f, 0.0f, 55.0f);

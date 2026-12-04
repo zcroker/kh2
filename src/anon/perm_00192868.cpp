@@ -39,7 +39,7 @@ struct R192868
   u32 max;
   s32 sum;
 };
-u8 *func_00192800(u8 *, A192868 *, B192868 *, R192868 *);
+u8 *to_192528(u8 *, A192868 *, B192868 *, R192868 *);
 void YS__MESSAGE__each(u8 *);
 // 00192868: moved to src/yasui/libys/message.cpp
 

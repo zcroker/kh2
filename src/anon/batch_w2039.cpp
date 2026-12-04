@@ -34,7 +34,7 @@ extern "C" {
 extern f32 D_00362e60;
 f32 func_002f8a18(f32);
 f32 fabsf(f32);
-Obj_b* func_001b6d70(u16);
+Obj_b* table_entry_ptr_b(u16);
 void func_001b6d88(Obj_b*, s32);
 void func_001b8bf8(Cmd_b*, s32);
 void YS__WORLDFLAG__CodeParser(Cmd_b*, s32);

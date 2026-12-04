@@ -630,8 +630,8 @@ void func_0022b0a0(s32 a0, void* a1) {
 
 // 0022b108: the note task (gap function, never written before). Same data block as sa__MUSICAL_COMBO__printTask.
 extern "C" {
-s32 func_002247d8(void);
-W1636Pad* func_00167bf0(s32);
+s32 get_global_36dad0(void);
+W1636Pad* entry384_get(s32);
 s32 isMusicalInputAllOk(void) asm("_ZN2sa6VIEWER19isMusicalInputAllOkEv");
 void func_002248d0(void);
 void func_002248c0_v(void) asm("sa__MUSICAL__clearCombo");
@@ -665,7 +665,7 @@ void func_0022b108(W1636Task* t)
         n = t->note;
         hit = 0;
         rank = 0;
-        w = func_002247d8();
+        w = get_global_36dad0();
         pcount = (s32*)&n->unk20;
         ptime = &n->time;
         now = (s32)(n->time * 0.5f);
@@ -693,7 +693,7 @@ void func_0022b108(W1636Task* t)
             t->note = 0;
             goto done;
         }
-        W1636Pad* pad = func_00167bf0(0);
+        W1636Pad* pad = entry384_get(0);
         W1636Pad* in = func_00167f18(0);
         if (!n->hit) {
             if (now >= a) {

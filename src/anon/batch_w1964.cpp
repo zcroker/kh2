@@ -43,7 +43,7 @@ struct O5 {
 };
 void dk__OctCollFile__createPolygon(O5*, T5*, X5*);
 void func_001626e0(X5*, V5*);
-s32 func_001466b0(void*, V5*);
+s32 mat4_transform_vecs(void*, V5*);
 void func_00146ab0(u8*, P5*, V5*);
 
 static inline __attribute__((always_inline)) f32 dot(const P5* a, const P5* b) {

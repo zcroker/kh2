@@ -58,7 +58,7 @@ void Tz__JmCollection__Setup(void) asm("Tz__JmCollection__Setup");
 void Tz__JmDic__SetupWorldSel(void) asm("Tz__JmDic__SetupWorldSel");
 void func_0029be08(void) asm("func_0029be08");
 s32 func_00289310_ba88(void* s) asm("func_00289310");
-s32 func_00276398(void) asm("func_00276398");
+s32 state_is_150(void) asm("state_is_150");
 // state_is_150
 void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32 a) asm("func_00287c90");
@@ -76,7 +76,7 @@ void func_00287c00(s32 m) asm("func_00287c00");
 void func_00287cc0(s32 s) asm("func_00287cc0");
 void func_00287da0(void) asm("func_00287da0");
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 /*TARGET 0029ba88*/
 // global_zero_4dwords
 
@@ -117,12 +117,12 @@ void Tz__JmDic__CtrlCharaSel(void) {
         return;
     }
     if (cur != -1 || func_00289310_ba88(D_0035f200)) {
-        if (!func_00276398()) {  // state_is_150
+        if (!state_is_150()) {  // state_is_150
             Tz__Jiminy__SetParentSeqNum(0, 2);
             Tz__Jiminy__SetLoopMainFrame();
         }
     }
-    if (st == 0 && func_00276398()) func_00287c90(1);  // state_is_150
+    if (st == 0 && state_is_150()) func_00287c90(1);  // state_is_150
     if (!func_00242848(func_00287df0_ba88(cur, func_00289310_ba88(D_0035f200), 1, func_0029ecf0_x5029, 1))) {
         s32 next;
         switch (cur) {
@@ -159,7 +159,7 @@ void Tz__JmDic__CtrlCharaSel(void) {
         }
         }
     }
-    if (func_00288040()) func_00288018();
+    if (func_00288040()) global_zero_4dwords();
 }
 }  // namespace n0029ba88
 #undef QCOPY
@@ -215,7 +215,7 @@ void Tz__JmDic__ChkScrollMark(void) asm("Tz__JmDic__ChkScrollMark");
 void func_00276690(s32 a) asm("func_00276690");
 void func_0028af28(void *s, s32 a) asm("func_0028af28");
 u8 *func_00294000(s32 a) asm("func_00294000");
-s32 func_002943b0(u8 *p) asm("func_002943b0");
+s32 test_bit_global_array(u8 *p) asm("test_bit_global_array");
 u32 func_0028af88(void *s) asm("func_0028af88");
 void func_0028af18(void *s, u32 a) asm("func_0028af18");
 void func_0028b1e8(void *s, s32 a) asm("func_0028b1e8");
@@ -268,7 +268,7 @@ void func_0029be08(void)
   t = func_00294000(3) + 16;
   for (i = 0; i < D_0035f5ac->count; i++)
   {
-    if (func_002943b0(t + (D_0035f5ac->ids[i] * 36)))
+    if (test_bit_global_array(t + (D_0035f5ac->ids[i] * 36)))
     {
       n++;
     }
@@ -322,7 +322,7 @@ void func_00287f90(s32) asm("func_00287f90");
 void func_0029e298(s32) asm("func_0029e298");
 void Tz__JmDic__UpdateGra(void) asm("Tz__JmDic__UpdateGra");
 s32 func_00289310(void *) asm("func_00289310");
-s32 func_00276398(void) asm("func_00276398");
+s32 state_is_150(void) asm("state_is_150");
 void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32) asm("func_00287c90");
 s32 Tz__MenuBase__PadSE(s32, s32, s32, void (*)(void), s32) asm("Tz__MenuBase__PadSE");
@@ -336,7 +336,7 @@ void func_00287cc0(s32) asm("func_00287cc0");
 void func_0029e258(s32) asm("func_0029e258");
 void Tz__Jiminy__FadeOutHelp(void) asm("Tz__Jiminy__FadeOutHelp");
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 extern void *D_0035f200 asm("D_0035f200");
 extern s8 D_0035f5c4 asm("D_0035f5c4");
 /*TARGET 0029c098*/
@@ -452,12 +452,12 @@ void Tz__JmDic__CtrlCharaInfo(void)
     return;
   }
   Tz__JmDic__UpdateGra();
-  if (((r != (-1)) || func_00289310(D_0035f200)) && (!func_00276398()))
+  if (((r != (-1)) || func_00289310(D_0035f200)) && (!state_is_150()))
   {
     Tz__Jiminy__SetParentSeqNum(0, 2);
     Tz__Jiminy__SetLoopMainFrame();
   }
-  if ((mode == 0) && func_00276398())
+  if ((mode == 0) && state_is_150())
   {
     func_00287c90(1);
   }
@@ -512,7 +512,7 @@ void Tz__JmDic__CtrlCharaInfo(void)
   }
   if (func_00288040())
   {
-    func_00288018();
+    global_zero_4dwords();
   }
 }
 }  // namespace n0029c098
@@ -561,7 +561,7 @@ s32 func_0028af88(s32) asm("func_0028af88");
 void func_0028b1e8(s32, s32) asm("func_0028b1e8");
 s32 func_0028afa8(s32) asm("func_0028afa8");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
-void func_0028b248(s32, s32) asm("func_0028b248");
+void set_field28_half(s32, s32) asm("set_field28_half");
 void Tz__JmDic__UpdateHelpMess(void) asm("Tz__JmDic__UpdateHelpMess");
 void func_00287cc0(s32) asm("func_00287cc0");
 void func_00287f90(s32) asm("func_00287f90");
@@ -576,7 +576,7 @@ void func_0029e258(s32) asm("func_0029e258");
 void func_00287c00(s32) asm("func_00287c00");
 void Tz__JmDic__ZoomYrot(s32) asm("Tz__JmDic__ZoomYrot");
 s32 func_00288040(void) asm("func_00288040");
-void func_00288018(void) asm("func_00288018");
+void global_zero_4dwords(void) asm("global_zero_4dwords");
 /*TARGET 0029c5c8*/
 void Tz__JmDic__CtrlZoom(void) asm("Tz__JmDic__CtrlZoom");
 void Tz__JmDic__CtrlZoom(void)
@@ -603,7 +603,7 @@ void Tz__JmDic__CtrlZoom(void)
             func_0028b1e8(D_0035f200, 0);
             if (func_0028afa8(D_0035f200) >= 2) {
                 Tz__Select__SetPageMode(D_0035f200, 1);
-                func_0028b248(D_0035f200, 7);
+                set_field28_half(D_0035f200, 7);
             }
             Tz__JmDic__UpdateHelpMess();
             func_00287cc0(0);
@@ -635,7 +635,7 @@ void Tz__JmDic__CtrlZoom(void)
             Tz__JmDic__ZoomYrot(r);
             break;
         }
-        if (func_00288040()) func_00288018();
+        if (func_00288040()) global_zero_4dwords();
     }
 }
 }  // namespace n0029c5c8
@@ -725,7 +725,7 @@ W2441Hdr* func_00294000(s32) asm("func_00294000");
 struct W1595Ent { s8 kind; u8 pad[35]; };
 struct W1595Hdr { s32 a, b, count, c; W1595Ent e[1]; };
 struct W1595List { s32 a; s8 kind; u8 n; u16 pad; s16 list[1]; };
-s32 func_002943b0(W1595Ent*) asm("func_002943b0");
+s32 test_bit_global_array(W1595Ent*) asm("test_bit_global_array");
 s32 func_00276c18() asm("func_00276c18");
 extern W1595List* D_0035f5ac asm("D_0035f5ac");
 /*TARGET 0029ca50*/
@@ -735,7 +735,7 @@ void Tz__JmDic__GetCharaIdx(void) asm("Tz__JmDic__GetCharaIdx");
 // 0x002ac678: definition moved into src/anon/unit_002a99c8.cpp
 
 void Tz__JmDic__GetCharaIdx(void) { s32 i = 0; s32 n = 0; W1595Hdr* h = (W1595Hdr*)func_00294000(3); s8 k = D_0035f5ac->kind; W1595Ent* base = h->e;
- for (; i < h->count; i++) { W1595Ent* e = &base[i]; if (e->kind != k) continue; if (!func_002943b0(e) && !func_00276c18()) continue; D_0035f5ac->list[n++] = i; }
+ for (; i < h->count; i++) { W1595Ent* e = &base[i]; if (e->kind != k) continue; if (!test_bit_global_array(e) && !func_00276c18()) continue; D_0035f5ac->list[n++] = i; }
  D_0035f5ac->n = n; }
 }  // namespace n0029ca50
 
@@ -746,7 +746,7 @@ extern IdList* D_0035f5ac asm("D_0035f5ac");
 u8* func_00294000(s32) asm("func_00294000");
 s32 func_00276638(s32) asm("func_00276638");
 s32 func_00276620(s32) asm("func_00276620");
-s32 func_002943b0(u8*) asm("func_002943b0");
+s32 test_bit_global_array(u8*) asm("test_bit_global_array");
 // test_bit_global_array
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
 void Tz__JmDic__UpdateNewMark(void) asm("Tz__JmDic__UpdateNewMark");
@@ -761,10 +761,10 @@ void Tz__JmDic__MovePage(s32 dir) {
     s32 i;
     if (dir == -10) {
         for (i = cur + 1; i < D_0035f5ac->count; i++)
-            if (func_002943b0(base + D_0035f5ac->ids[i] * 36)) break;
+            if (test_bit_global_array(base + D_0035f5ac->ids[i] * 36)) break;
         if (i >= D_0035f5ac->count) {
             for (i = 0; i < cur; i++)
-                if (func_002943b0(base + D_0035f5ac->ids[i] * 36)) break;
+                if (test_bit_global_array(base + D_0035f5ac->ids[i] * 36)) break;
         }
         if (i < D_0035f5ac->count) {
             cur = i;
@@ -774,10 +774,10 @@ void Tz__JmDic__MovePage(s32 dir) {
         }
     } else {
         for (i = cur - 1; i >= 0; i--)
-            if (func_002943b0(base + D_0035f5ac->ids[i] * 36)) break;
+            if (test_bit_global_array(base + D_0035f5ac->ids[i] * 36)) break;
         if (i < 0) {
             for (i = D_0035f5ac->count - 1; cur < i; i--)
-                if (func_002943b0(base + D_0035f5ac->ids[i] * 36)) break;
+                if (test_bit_global_array(base + D_0035f5ac->ids[i] * 36)) break;
         }
         cur = i;
         if (i < 0) {

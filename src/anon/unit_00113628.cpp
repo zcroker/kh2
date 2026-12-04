@@ -225,7 +225,7 @@ struct Rec20 { u32 w[5]; };
 u32 kn__Friend__isContinueAction(u32 a0) asm("kn__Friend__isContinueAction");
 // test_field2940_bit2
 void kn__Friend__setActionTimer(f32 a0, f32 a1, u32 a2) asm("kn__Friend__setActionTimer");
-u32 func_0010f8e0(u32 a0) asm("func_0010f8e0");
+u32 get_bit3_of_field2940(u32 a0) asm("get_bit3_of_field2940");
 // get_bit3_of_field2940
 f32 kn__Friend__getActionTimer(u32 a0) asm("kn__Friend__getActionTimer");
 // get_float_3284
@@ -249,7 +249,7 @@ u8 kn__FriendPersonality__idle(u32 param_1, u32 param_2, Rec20* param_3, u32* pa
         param_3->w[3] = ((FpFriend*)o)->field_9f4[3];
         param_3->w[4] = ((FpFriend*)o)->field_9f4[4];
         if (kn__Friend__isContinueAction(((FpData*)param_1)->obj) != 0) {  // test_field2940_bit2
-            if (func_0010f8e0(((FpData*)param_1)->obj) != 0) {  // get_bit3_of_field2940
+            if (get_bit3_of_field2940(((FpData*)param_1)->obj) != 0) {  // get_bit3_of_field2940
                 return 0;
             }
             if (kn__Friend__getActionTimer(((FpData*)param_1)->obj) <= 0.0f) {  // get_float_3284
@@ -299,7 +299,7 @@ u8 func_00113990(u32 param_1, u32 param_2, u32 param_3, u32* param_4, u8 param_5
     if (param_5 != 0) {
         *param_4 = 0;
         if (kn__Friend__isContinueAction(((FpData*)param_1)->obj) != 0) {  // test_field2940_bit2
-            if (func_0010f8e0(((FpData*)param_1)->obj) != 0) {  // get_bit3_of_field2940
+            if (get_bit3_of_field2940(((FpData*)param_1)->obj) != 0) {  // get_bit3_of_field2940
                 return 0;
             }
             if (kn__Friend__getActionTimer(((FpData*)param_1)->obj) <= 0.0f) {  // get_float_3284

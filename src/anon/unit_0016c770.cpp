@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_0016c770_vm.hpp"
 
 // YS::VM (0x16c770-0x16d2e0): the script VM objects (start/stop/call/callback/dup/end), the BD function
 // table lookup and a few traps; incl. the never-written empty functions 0x16d198 and 0x16d2a0-0x16d2c8 and
@@ -125,7 +126,7 @@ void YS__VM__ctor(W1809ObjC8* o, W1809InfoC8* info, void* a2, W1809RefC8* a3) {
 // 0016c9e8 (src/anon/batch_w76.cpp)
 namespace v5 {
 typedef void (*VFn)(void*);
-void func_001da458(u8*, u32, u32, u32) asm("func_001da458");  // stream_init_fields
+void stream_init_fields(u8*, u32, u32, u32) asm("stream_init_fields");  // stream_init_fields
 void func_001da558(u8*, void*, u32, u32) asm("func_001da558");
 extern u8 D_0034dbf8 asm("D_0034dbf8");
 void YS__VM__dtor(u8*) asm("YS__VM__dtor");
@@ -138,19 +139,20 @@ static inline void Kill(u8* n) { if (n) { YS__VM__dtor(n); func_0016c7d8(n); } }
 
 void YS__VM__dtor_b(u8* o)
 {
-    if (*(u32*)(o + 36)) {
-        func_001da458(o, *(u32*)(o + 36), 0, 0);  // stream_init_fields
+    YsVm* vm = (YsVm*)o;
+    if (vm->field_24) {
+        stream_init_fields(o, vm->field_24, 0, 0);  // stream_init_fields
         func_001da558(o, &D_0034dbf8, 0, 0);
     }
-    u8* n = *(u8**)(o + 44);
+    u8* n = (u8*)vm->kids_head;
     while (n) {
-        u8* next = *(u8**)(n + 40);
+        u8* next = (u8*)((YsVm*)n)->next;
         Kill(n);
         n = next;
     }
-    (*(VFn2*)(*(u8**)D_004f6288 + 4))(D_004f6288, *(u32*)(o + 20));
-    (*(VFn2*)(*(u8**)D_004f6288 + 4))(D_004f6288, *(u32*)(o + 24));
-    if (*(u32*)(o + 52)) vm_refcount_release(*(u32*)(o + 52));
+    ((VFn2)((YsHeap*)D_004f6288)->vt->free)(D_004f6288, vm->buf_14);
+    ((VFn2)((YsHeap*)D_004f6288)->vt->free)(D_004f6288, vm->buf_18);
+    if (vm->ref_34) vm_refcount_release(vm->ref_34);
     func_0016ce90(o);
 }
 }  // namespace v5
@@ -162,7 +164,7 @@ typedef void (*RelFn)(VObj*, u32);
 struct Node { u8 pad[20]; u32 h20; u32 h24; u8 pad28[8]; u32 f36; Node* next; Node* child; u8 pad48[4]; u32 f52; };
 extern VObj* D_004f6288 asm("D_004f6288");
 extern u8 D_0034dbf8 asm("D_0034dbf8");
-void func_001da458(Node*, u32, s32, s32) asm("func_001da458");  // stream_init_fields
+void stream_init_fields(Node*, u32, s32, s32) asm("stream_init_fields");  // stream_init_fields
 void func_001da558(Node*, void*, s32, s32) asm("func_001da558");
 void func_0016c7d8(Node*) asm("func_0016c7d8");
 void vm_refcount_release(u32) asm("vm_refcount_release");
@@ -179,7 +181,7 @@ static inline void Kill(Node* c)
 void YS__VM__dtor(Node* p)
 {
     if (p->f36) {
-        func_001da458(p, p->f36, 0, 0);  // stream_init_fields
+        stream_init_fields(p, p->f36, 0, 0);  // stream_init_fields
         func_001da558(p, &D_0034dbf8, 0, 0);
     }
     Node* c = p->child;
@@ -206,12 +208,12 @@ u32 func_0016cb88(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0016cba0 (src/anon/batch_w4.cpp)
 namespace v8 {
-extern "C" void func_001da458(void*, u32) asm("func_001da458");  // stream_init_fields
+extern "C" void stream_init_fields(void*, u32) asm("stream_init_fields");  // stream_init_fields
 extern "C" void func_0016ce90(void*, u32) asm("func_0016ce90");
 
 void YS__VM__call_pc(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)(a0 + 28) = 0;
-    if ((s32)a1 > 0) func_001da458((void*)a0, a1);  // stream_init_fields
+    ((YsVm*)a0)->flags = 0;
+    if ((s32)a1 > 0) stream_init_fields((void*)a0, a1);  // stream_init_fields
     else func_0016ce90((void*)a0, a1);
 }
 }  // namespace v8
@@ -242,7 +244,7 @@ struct S64 { u32 w[7]; u32 f; u32 pad[8]; };
 extern s32 D_0034d8a4 asm("D_0034d8a4");
 extern s32 D_0034d8a0 asm("D_0034d8a0");
 void YS__VM__ctor(S64*, u32, u32, u32) asm("YS__VM__ctor");
-void func_001da458(S64*, s32, s32, s32) asm("func_001da458");
+void stream_init_fields(S64*, s32, s32, s32) asm("stream_init_fields");
 void YS__VM__exec(S64*, u32*) asm("YS__VM__exec");
 void YS__VM__dtor(S64*) asm("YS__VM__dtor");
 
@@ -253,7 +255,7 @@ void func_0016cc18(u32* p, s32 n, s32 b, s32 c, u32* q) {
     s32 s1 = D_0034d8a0;
     s.f |= 1;
     if (n > 0) {
-        func_001da458(&s, n, b, c);
+        stream_init_fields(&s, n, b, c);
         // Pin: original selects directly into a1 after the call; an unpinned pseudo gets hoisted by sched1.
         register u32* r asm("$5");
         if (!q) r = p; else r = q;
@@ -371,22 +373,23 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 
 void func_0016ce90(u32 a0) {
-    u32 t6 = *(u32*)((u32)a0 + (s32)(28));
+    YsVm* vm = (YsVm*)a0;
+    u32 t6 = vm->flags;
     u32 t7 = (u32)(t6 & 2u);
     if (t7 != 0u) {
         return;
     }
-    u32 t5 = *(u32*)((u32)a0 + (s32)(56));
+    u32 t5 = vm->owner;
     if (t5 == 0u) {
         t7 = (u32)(t6 | 2u);
     } else {
-        t7 = *(u32*)((u32)t5 + (s32)(1160));
+        t7 = ((YsVmOwner*)t5)->refs;
         t7 = (u32)((s32)t7 + (-1));
-        *(u32*)((u32)t5 + (s32)(1160)) = t7;
-        t6 = *(u32*)((u32)a0 + (s32)(28));
+        ((YsVmOwner*)t5)->refs = t7;
+        t6 = vm->flags;
         t7 = (u32)(t6 | 2u);
     }
-    *(u32*)((u32)a0 + (s32)(28)) = t7;
+    vm->flags = t7;
 }
 }  // namespace v13
 
@@ -396,20 +399,20 @@ typedef void (*Fn_00322908)(u32, u32);
 extern u32 D_004f6290 asm("D_004f6290");
 
 void YS__VM__list_append(u32 a0) {  // list_append
-    u32 list = (u32)&D_004f6290;
-    u32 tail = *(u32 *)(list + 4);
+    YsVmList* list = (YsVmList*)&D_004f6290;
+    u32 tail = list->tail;
     if (tail != 0) {
         goto nonempty;
     }
-    *(u32 *)(list + 4) = a0;
-    *(u32 *)list = a0;
-    *(u32 *)(a0 + 40) = 0;
+    list->tail = a0;
+    list->head = a0;
+    ((YsVm*)a0)->next = 0;
     return;
 
 nonempty:
-    *(u32 *)(tail + 40) = a0;
-    *(u32 *)(a0 + 40) = 0;
-    *(u32 *)(list + 4) = a0;
+    ((YsVm*)tail)->next = a0;
+    ((YsVm*)a0)->next = 0;
+    list->tail = a0;
 }
 }  // namespace v14
 
@@ -431,7 +434,7 @@ struct Obj {
 typedef void (*VCall4)(Obj*, u32);
 u32 YS__VM__alloc(u32) asm("YS__VM__alloc");
 void YS__VM__ctor(u32, u32, u32, u32) asm("YS__VM__ctor");
-void func_001da458(u32, u32, u32, u32) asm("func_001da458");
+void stream_init_fields(u32, u32, u32, u32) asm("stream_init_fields");
 u32 func_0016cf00(...) asm("func_0016cf00");
 typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
@@ -490,13 +493,13 @@ u32 func_0016cf00(u8* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 s5 = a4;
 
     u32 s0 = YS__VM__alloc(64);
-    YS__VM__ctor(s0, *(u32*)(s1 + 0), *(u32*)(s1 + 52), *(u32*)(s1 + 56));
+    YS__VM__ctor(s0, ((YsVm*)s1)->info, ((YsVm*)s1)->ref_34, ((YsVm*)s1)->owner);
 
-    u32 t7 = *(u32*)(s0 + 28);
-    *(u32*)(s0 + 32) = s4;
-    *(u32*)(s0 + 28) = t7 | 1;
+    u32 t7 = ((YsVm*)s0)->flags;
+    ((YsVm*)s0)->field_20 = s4;
+    ((YsVm*)s0)->flags = t7 | 1;
 
-    func_001da458(s0, s2, s3, s5);  // stream_init_fields
+    stream_init_fields(s0, s2, s3, s5);  // stream_init_fields
     return s0;
 }
 }  // namespace v15
@@ -516,21 +519,21 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 extern "C" u32 func_0016cf00(...) asm("func_0016cf00");
 
-void func_0016cfa0(u32 a0) {  // obj_list_insert
+void obj_list_insert(u32 a0) {  // obj_list_insert
     u32 s0 = a0;
     u32 v0 = func_0016cf00(a0);
-    u32 t7 = (u32)((s32)s0 + (44));
-    u32 t6 = *(u32*)((u32)t7 + (s32)(4));
+    YsVmList* t7 = (YsVmList*)&((YsVm*)s0)->kids_head;
+    u32 t6 = t7->tail;
     if (t6 != 0u) {
-        *(u32*)((u32)t6 + (s32)(40)) = v0;
+        ((YsVm*)t6)->next = v0;
     } else {
-        *(u32*)((u32)t7 + (s32)(4)) = v0;
-        *(u32*)((u32)s0 + (s32)(44)) = v0;
-        *(u32*)((u32)v0 + (s32)(40)) = 0u;
+        t7->tail = v0;
+        ((YsVm*)s0)->kids_head = v0;
+        ((YsVm*)v0)->next = 0u;
         return;
     }
-    *(u32*)((u32)v0 + (s32)(40)) = 0u;
-    *(u32*)((u32)t7 + (s32)(4)) = v0;
+    ((YsVm*)v0)->next = 0u;
+    t7->tail = v0;
 }
 }  // namespace v16
 
@@ -607,12 +610,12 @@ void func_0016cff0(u8* a0, u32 a1, u32 a2) {
     u32 s2 = a2;
     u32 s3 = a1;
     u8* s4 = a0;
-    u32 s0 = *(u32*)(a0 + 44);
+    u32 s0 = ((YsVm*)a0)->kids_head;
 
     while (s0 != 0) {
-        u32 s1 = *(u32*)(s0 + 40);
-        if ((*(u32*)(s0 + 32) & s3) == s2) {
-            func_0031e2c8((u32)(s4 + 44), s0);
+        u32 s1 = ((YsVm*)s0)->next;
+        if ((((YsVm*)s0)->field_20 & s3) == s2) {
+            func_0031e2c8((u32)&((YsVm*)s4)->kids_head, s0);
             if (s0 != 0) {
                 YS__VM__dtor(s0);
                 func_0016c7d8(s0);
@@ -767,11 +770,11 @@ extern u8 D_004f6288 asm("D_004f6288");
 void vm_refcount_alloc(u32 a0) {
     u32 a1 = a0;
     u32 a2 = (u32)__builtin_return_address(0);
-    u32 a0x = *(u32*)((u32)&D_004f6288 + (s32)(0));
-    u32 t7 = *(u32*)((u32)a0x + (s32)(0));
-    u32 v0 = *(u32*)((u32)t7 + (s32)(0));
+    u32 a0x = *(u32*)&D_004f6288;
+    u32 t7 = (u32)((YsHeap*)a0x)->vt;
+    u32 v0 = ((YsHeapVt*)t7)->alloc;
     u32 r = ((u32(*)(u32,u32,u32))v0)(a0x, (u32)((s32)a1 + (16)), a2);
-    *(u32*)((u32)r + (s32)(0)) = 0u;
+    ((YsRefBlock*)r)->refs = 0u;
 }
 }  // namespace v22
 
@@ -780,10 +783,10 @@ namespace v23 {
 
 u32 vm_refcount_retain(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
-    r15 = *(u32*)((u32)r4 + (s32)(0));
-    r2 = (u32)((s32)r4 + (16));
+    r15 = ((YsRefBlock*)r4)->refs;
+    r2 = (u32)((YsRefBlock*)r4)->data;
     r15 = (u32)((s32)r15 + (1));
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((YsRefBlock*)r4)->refs = r15;
     return r2;
 }
 }  // namespace v23
@@ -806,13 +809,13 @@ typedef void (*Fn_002f07c8)(u32);
 void vm_refcount_release(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // ref_release
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
     r5 = r4;
-    r15 = ((u32*)(u32)r4)[0];
+    r15 = ((YsRefBlock*)r4)->refs;
     r15 = (u32)((s32)r15 + (-1));
-    ((u32*)(u32)r4)[0] = r15;
+    ((YsRefBlock*)r4)->refs = r15;
     if (r15 == 0u) {
-        r4 = *(u32*)((u32)&D_004f6288);
-        r14 = ((u32*)(u32)r4)[0];
-        u32 f = ((u32*)(u32)r14)[1];
+        r4 = *(u32*)&D_004f6288;
+        r14 = (u32)((YsHeap*)r4)->vt;
+        u32 f = ((YsHeapVt*)r14)->free;
         ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))(u32)f)(r4, r5, r6, r7, r8, r9, r10, r11);
     }
 }
@@ -833,7 +836,7 @@ static inline s32 list_has(LNode** hp, u32 a) {
 u8 u_call4_00139d78(u32, u32, u32, u32) asm("_Z16u_call4_00139d78jjjj");
 u8 u_call4_00139d78(u32 a, u32, u32, u32) asm("func_00139d78");
 void u_call4_00167b08(u32, u32, u32, u32) asm("_Z16u_call4_00167b08jjjj");
-void func_00167ad0(u8*, u32) asm("func_00167ad0");
+void sif_send_tag(u8*, u32) asm("sif_send_tag");
 extern u8 D_0034d3c0[] asm("D_0034d3c0");
 void u_call4_00167b08(u32 a, u32, u32, u32) asm("func_00167b08");
 void YS__VM__static_init(u32, u32, u32, u32) asm("_Z19YS__VM__static_initjjjj");
