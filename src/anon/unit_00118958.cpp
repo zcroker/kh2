@@ -184,7 +184,8 @@ s32 func_00118998(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 check
 
 // 0036a840: the member-function pointer constant {0x118108, 0} (an unlisted method) that 0x118d10 passes on; it
 // sits between 0x118998's literal and 0x118d10's in .rodata.
-extern const u32 R_0036a840[2] asm("D_0036a840") __attribute__((aligned(4))) = { 0x118108, 0 };
+void func_00118108_mfp(void) asm("func_00118108");
+extern void* const R_0036a840[2] asm("D_0036a840") __attribute__((aligned(4))) = { (void*)&func_00118108_mfp, 0 };
 
 // 00118d10 (was src/anon/batch_w60.cpp)
 namespace n00118d10 {

@@ -501,8 +501,8 @@ sceVu0UnitMatrix:
 	.type func_002f4028, @function
 	.ent func_002f4028
 func_002f4028:
-	lui	$8,0x36
-	addiu	$8,$8,15568
+	lui	$8,%hi(D_00363cd0)
+	addiu	$8,$8,%lo(D_00363cd0)
 	lqc2	$vf5,0($8)
 	vmr32.w	$vf6,$vf6
 	vaddx.x	$vf4,$vf0,$vf6x
@@ -553,15 +553,16 @@ sceVu0RotMatrixZ:
 	bc1f	.L002f40c8
 	nop
 	add.s	$f12,$f0,$f12
-	j	0x2f40d0
+	j	.L002f40d0
 	li	$7,1
 .L002f40c8:
 	sub.s	$f12,$f0,$f12
 	move	$7,$0
+.L002f40d0:
 	mfc1	$8,$f12
 	qmtc2	$8,$vf6
 	move	$6,$31
-	jal	0x2f4028
+	jal	func_002f4028
 	nop
 	move	$31,$6
 	vmove.wxyz	$vf6,$vf5
@@ -610,15 +611,16 @@ sceVu0RotMatrixX:
 	bc1f	.L002f4170
 	nop
 	add.s	$f12,$f0,$f12
-	j	0x2f4178
+	j	.L002f4178
 	li	$7,1
 .L002f4170:
 	sub.s	$f12,$f0,$f12
 	move	$7,$0
+.L002f4178:
 	mfc1	$8,$f12
 	qmtc2	$8,$vf6
 	move	$6,$31
-	jal	0x2f4028
+	jal	func_002f4028
 	nop
 	move	$31,$6
 	vmove.wxyz	$vf6,$vf5
@@ -667,15 +669,16 @@ sceVu0RotMatrixY:
 	bc1f	.L002f4218
 	nop
 	add.s	$f12,$f0,$f12
-	j	0x2f4220
+	j	.L002f4220
 	li	$7,1
 .L002f4218:
 	sub.s	$f12,$f0,$f12
 	move	$7,$0
+.L002f4220:
 	mfc1	$8,$f12
 	qmtc2	$8,$vf6
 	move	$6,$31
-	jal	0x2f4028
+	jal	func_002f4028
 	nop
 	move	$31,$6
 	vmove.wxyz	$vf6,$vf5

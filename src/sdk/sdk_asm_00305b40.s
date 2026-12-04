@@ -13,9 +13,9 @@ func_00305b40:
 	sd	$31,16($29)
 	move	$4,$29
 	sw	$0,0($29)
-	jal	0x305990
+	jal	SetVSyncFlag
 	ori	$5,$29,0x8
-	jal	0x30edb0
+	jal	DIntr
 	nop
 	lui	$3,0x1000
 	li	$4,4
@@ -24,7 +24,7 @@ func_00305b40:
 	sync
 	beqz	$2,.L00305b88
 	lui	$3,0x1000
-	jal	0x30ee00
+	jal	EIntr
 	nop
 	lui	$3,0x1000
 .L00305b88:
@@ -39,7 +39,7 @@ func_00305b40:
 	beqz	$2,.L00305b90
 	nop
 .L00305bac:
-	jal	0x30edb0
+	jal	DIntr
 	nop
 	li	$3,4
 	lui	$1,0x1001
@@ -47,7 +47,7 @@ func_00305b40:
 	sync
 	beqz	$2,.L00305bd4
 	nop
-	jal	0x30ee00
+	jal	EIntr
 	nop
 .L00305bd4:
 	ld	$2,8($29)

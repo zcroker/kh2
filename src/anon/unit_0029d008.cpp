@@ -540,13 +540,13 @@ namespace Tz { // method 0029dd60
 u32 func_00276638(u32) asm("func_00276638");
 u32 func_0029da68(u32) asm("func_0029da68");
 void func_00292b40(void*, u32) asm("func_00292b40");
+extern u32 D_0035f5ac asm("D_0035f5ac");
 /*TARGET 0029dd60*/
 void JmDic::RequestGraLoad() {
     s16 tmp;
     u32 v0 = func_00276638(15);
-    u32 base = 0x00360000u;
     v0 = v0 << 1;
-    v0 = v0 + *(u32*)(base + (s32)-2644);
+    v0 = v0 + D_0035f5ac;
     v0 = func_0029da68((u32)(s16)*(u16*)(v0 + 8));
     tmp = *(s8*)(v0 + 1);
     func_00292b40(&tmp, 1);

@@ -362,9 +362,9 @@ u32 func_002bf270(u8* self) {
 
 // ---- 002bf2f8 from src/worldmap/root_window.cpp
 namespace worldmap {
+extern u32 D_00361998 asm("D_00361998");
 void* RootWindow::get() {
-    u32 b = (0x0036u << 16);
-    return reinterpret_cast<void*>(*(u32*)((u32)b + (6552)));
+    return reinterpret_cast<void*>(D_00361998);
 }
 }  // namespace worldmap
 

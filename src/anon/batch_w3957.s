@@ -6,8 +6,8 @@
 #     func_00313b80/003144b0/00313f40/00313e80, func_002fd178 x3.
 #     Closest C: ~/re/kh2/tmp.w3957/best_002e5518.cpp (_gnsa_nogcse, = best/002e5518_w3946_gnsa_nogcse.cpp,
 #     ~346 lines off by difflib): frame 240 vs 272 (original spills more), s-register map differs (a0 in s8).
-#     No symbol, written as literal lui/offset values: 0x00376020, 0x00376028, 0x0037602c, 0x00376030,
-#     0x00376034, 0x00376038 (literal pool), 0x13000000 (GIF/VIF constant).
+#     Literal pool D_00376020..D_00376038 (data_00372140.c) referenced through %hi/%lo;
+#     0x13000000 is a GIF/VIF constant.
 	.set noreorder
 	.set noat
 	.set nomacro
@@ -59,9 +59,9 @@ Ti__Cord__draw:
 	slt	$15,$12,$11
 	bnez	$15,.L002e5578
 	addiu	$15,$12,4480
-	lui	$12,0x37
+	lui	$12,%hi(D_00376028)
 	sw	$0,112($29)
-	addiu	$12,$12,24616
+	addiu	$12,$12,%lo(D_00376028)
 	sw	$30,160($29)
 	addiu	$23,$29,16
 	lwc1	$f23,0($12)
@@ -186,9 +186,9 @@ Ti__Cord__draw:
 	nop
 	bne	$23,$15,.L002e5784
 	addiu	$15,$15,-16
-	lui	$13,0x37
+	lui	$13,%hi(D_0037602c)
 	mtc1	$0,$f1
-	addiu	$13,$13,24620
+	addiu	$13,$13,%lo(D_0037602c)
 	lwc1	$f0,0($13)
 	swc1	$f1,12($29)
 	swc1	$f0,4($29)
@@ -217,10 +217,10 @@ Ti__Cord__draw:
 	sq	$9,16($23)
 	sq	$10,32($23)
 	sq	$11,48($23)
-	lui	$15,0x37
-	lui	$12,0x37
-	addiu	$15,$15,24624
-	addiu	$12,$12,24628
+	lui	$15,%hi(D_00376030)
+	lui	$12,%hi(D_00376034)
+	addiu	$15,$15,%lo(D_00376030)
+	addiu	$12,$12,%lo(D_00376034)
 	lwc1	$f0,0($15)
 	lwc1	$f20,0($12)
 	swc1	$f0,88($29)
@@ -241,15 +241,15 @@ Ti__Cord__draw:
 	jal	kn__getProjection
 	mov.s	$f23,$f20
 	move	$20,$0
-	lui	$13,0x37
+	lui	$13,%hi(D_00376038)
 	move	$4,$2
-	addiu	$13,$13,24632
+	addiu	$13,$13,%lo(D_00376038)
 	move	$22,$0
 	jal	func_001070a0
 	lwc1	$f21,0($13)
 	mov.s	$f12,$f0
-	lui	$14,0x37
-	addiu	$14,$14,24616
+	lui	$14,%hi(D_00376028)
+	addiu	$14,$14,%lo(D_00376028)
 	jal	fabsf
 	lwc1	$f22,0($14)
 	nop
@@ -334,9 +334,9 @@ Ti__Cord__draw:
 	slti	$15,$20,21
 	bnez	$15,.L002e58b4
 	addiu	$22,$22,656
-	lui	$15,0x37
+	lui	$15,%hi(D_00376028)
 	lw	$4,100($29)
-	addiu	$15,$15,24616
+	addiu	$15,$15,%lo(D_00376028)
 	li	$5,5082
 	lwc1	$f23,0($15)
 	lui	$6,0x1300
@@ -425,13 +425,13 @@ Ti__Cord__draw:
 	lw	$15,128($29)
 	beqz	$15,.L002e5ef0
 	lw	$12,132($29)
-	lui	$13,0x37
-	addiu	$13,$13,24616
-	lui	$14,0x37
+	lui	$13,%hi(D_00376028)
+	addiu	$13,$13,%lo(D_00376028)
+	lui	$14,%hi(D_00376034)
 	subu	$15,$18,$12
 	lwc1	$f1,0($13)
 	mtc1	$15,$f0
-	addiu	$14,$14,24628
+	addiu	$14,$14,%lo(D_00376034)
 	lwc1	$f12,0($14)
 	cvt.s.w	$f0,$f0
 	nop
@@ -439,9 +439,9 @@ Ti__Cord__draw:
 	div.s	$f0,$f0,$f1
 	jal	func_00313b80
 	sub.s	$f12,$f12,$f0
-	lui	$15,0x37
+	lui	$15,%hi(D_00376020)
 	move	$4,$2
-	addiu	$15,$15,24608
+	addiu	$15,$15,%lo(D_00376020)
 	ld	$5,0($15)
 .L002e5b88:
 	jal	func_00313f40
@@ -677,8 +677,8 @@ Ti__Cord__draw:
 	movz	$20,$15,$12
 .L002e5ef0:
 	mtc1	$18,$f12
-	lui	$12,0x37
-	addiu	$12,$12,24616
+	lui	$12,%hi(D_00376028)
+	addiu	$12,$12,%lo(D_00376028)
 	cvt.s.w	$f12,$f12
 	lwc1	$f0,0($12)
 	nop
@@ -686,9 +686,9 @@ Ti__Cord__draw:
 	div.s	$f12,$f12,$f0
 	jal	func_00313b80
 	nop
-	lui	$15,0x37
+	lui	$15,%hi(D_00376020)
 	move	$4,$2
 	b	.L002e5b88
-	ld	$5,24608($15)
+	ld	$5,%lo(D_00376020)($15)
 	.end Ti__Cord__draw
 	.size Ti__Cord__draw, 2576

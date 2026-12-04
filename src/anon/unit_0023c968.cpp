@@ -457,9 +457,9 @@ namespace n0023d1e0 {
 void func_0023d1e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023d1e0jjjj");
 // 0x00237ad8: definition moved into src/anon/unit_00237068.cpp
 
+extern u32 D_0035eb34 asm("D_0035eb34");
 void func_0023d1e0(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_d
-    u32 b = (0x0036u << 16);
-    *(u32*)((u32)b + (-5324)) = (u32)0;
+    D_0035eb34 = 0;
 }
 }  // namespace n0023d1e0
 
@@ -476,9 +476,9 @@ void func_0023d210(void) { if (D_0035eb28 != 0) D_0035eb28 = 2; }
 namespace n0023d230 {
 /*TARGET 0023d230*/
 void func_0023d230(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023d230jjjj");
+extern u32 D_0035eb28 asm("D_0035eb28");
 void func_0023d230(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u32*)((u32)b + (-5336)) = (u32)0;
+    D_0035eb28 = 0;
 }
 }  // namespace n0023d230
 

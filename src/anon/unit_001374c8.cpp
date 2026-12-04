@@ -474,14 +474,14 @@ void u_call0_00137fb8(void) {
 // ---- 001380e8 from src/anon/tiny_auto80_queue.cpp
 namespace n001380e8 {
 void func_001380e8(void) asm("_Z13func_001380e8v");
+extern u32 D_00347d64_380e8 asm("D_00347d64");
 void func_001380e8(void) {
-    u32 s0 = (u32)(0x0034u << 16);
-    u32 t7 = *(u32*)((u32)s0 + (s32)(32100));
+    u32 t7 = D_00347d64_380e8;
     if (t7 != 0u) {
         u32 t6 = *(u32*)((u32)t7 + (s32)(0));
         u32 fp = *(u32*)((u32)t6 + (s32)(16));
         ((void(*)(u32))fp)(t7);
-        *(u32*)((u32)s0 + (s32)(32100)) = 0u;
+        D_00347d64_380e8 = 0u;
     }
 }
 }  // namespace n001380e8

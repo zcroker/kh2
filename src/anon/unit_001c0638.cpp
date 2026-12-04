@@ -419,13 +419,13 @@ void func_001c0ba0(s32 key)
 // 001c0c18 (from src/anon/tiny.cpp)
 namespace n001c0c18 {
 u32 func_001c0c18(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c0c18jjjj");
+extern u32 D_00351338 asm("D_00351338");
 u32 func_001c0c18(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_35c638
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0035u << 16);
-    return (u32)(*(u32*)((u32)b + (4920)));
+    return D_00351338;
 }
 } // n001c0c18
 
@@ -478,11 +478,11 @@ u32 func_001c0c80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n001c0ca0 {
 u32 func_001c0c80(u32, u32, u32, u32) asm("_Z13func_001c0c80jjjj");
 u32 func_001c0ca0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c0ca0jjjj");
+extern u32 D_0035133c asm("D_0035133c");
 u32 func_001c0ca0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = func_001c0c80(r4, r5, r6, r7);
-    r15 = (u32)(0x0035u << 16);
-    *(u32*)((u32)r15 + (s32)(4924)) = r2;
+    D_0035133c = r2;
     return r2;
 }
 } // n001c0ca0
@@ -490,13 +490,13 @@ u32 func_001c0ca0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001c0cc8 (from src/anon/tiny.cpp)
 namespace n001c0cc8 {
 u32 func_001c0cc8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c0cc8jjjj");
+extern u32 D_0035133c asm("D_0035133c");
 u32 func_001c0cc8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_35c63c
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0035u << 16);
-    return (u32)(*(u32*)((u32)b + (4924)));
+    return D_0035133c;
 }
 } // n001c0cc8
 

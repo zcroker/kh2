@@ -17,6 +17,7 @@
 
 // 001d7418 (gap: C2 twin of 001d7458)
 namespace n001d7418 {
+extern u32 D_003527e4 asm("D_003527e4");
 u32 func_001a4db0(u32, u32, u32, u32) asm("func_001a4db0");
 extern u8 D_003527f0 asm("D_003527f0");
 u32 func_001d7418(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d7418");
@@ -27,15 +28,16 @@ u32 func_001d7418(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = func_001a4db0(r4, r5, r6, r7);
     r15 = (u32)&D_003527f0;
-    r14 = (u32)(0x0035u << 16);
+    r14 = (u32)&D_003527e4;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    *(u32*)((u32)r14 + (s32)(10212)) = r16;
+    *(u32*)r14 = r16;
     return r2;
 }
 } // n001d7418
 
 // 001d7458 (from src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n001d7458 {
+extern u32 D_003527e4 asm("D_003527e4");
 u32 func_001a4db0(u32, u32, u32, u32) asm("func_001a4db0");
 extern u8 D_003527f0 asm("D_003527f0");
 u32 func_001d7458(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d7458");
@@ -46,15 +48,16 @@ u32 func_001d7458(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = func_001a4db0(r4, r5, r6, r7);
     r15 = (u32)&D_003527f0;
-    r14 = (u32)(0x0035u << 16);
+    r14 = (u32)&D_003527e4;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    *(u32*)((u32)r14 + (s32)(10212)) = r16;
+    *(u32*)r14 = r16;
     return r2;
 }
 } // n001d7458
 
 // 001d7498 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001d7498 {
+extern u32 D_003527e4 asm("D_003527e4");
 u32 func_001a4e30(u32, u32, u32, u32) asm("func_001a4e30");
 extern u8 D_003527f0 asm("D_003527f0");
 u32 func_001d7498(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d7498");
@@ -62,8 +65,8 @@ u32 func_001d7498(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_003527f0;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
-    r13 = (u32)(0x0035u << 16);
-    *(u32*)((u32)r13 + (s32)(10212)) = 0u;
+    r13 = (u32)&D_003527e4;
+    *(u32*)r13 = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
     return r2;
@@ -72,6 +75,7 @@ u32 func_001d7498(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d74c8 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001d74c8 {
+extern u32 D_003527e4 asm("D_003527e4");
 u32 func_001a4e30(u32, u32, u32, u32) asm("func_001a4e30");
 extern u8 D_003527f0 asm("D_003527f0");
 u32 func_001d74c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d74c8");
@@ -79,8 +83,8 @@ u32 func_001d74c8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_003527f0;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
-    r13 = (u32)(0x0035u << 16);
-    *(u32*)((u32)r13 + (s32)(10212)) = 0u;
+    r13 = (u32)&D_003527e4;
+    *(u32*)r13 = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
     return r2;
@@ -570,9 +574,9 @@ void YS__ENEMYBASE___OVR__dead(u8* p) {
 // 001d7eb8 (from src/anon/tiny.cpp)
 namespace n001d7eb8 {
 void func_001d7eb8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d7eb8");
+extern u32 D_003528f8 asm("D_003528f8");
 void func_001d7eb8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0035u << 16);
-    *(u32*)((u32)b + (10488)) = (u32)a0;
+    D_003528f8 = a0;
 }
 } // n001d7eb8
 
@@ -591,10 +595,10 @@ u8* func_001d7ec8(s32 i) {
 // 001d7f10 (from src/anon/auto200_999.cpp)
 namespace n001d7f10 {
 u32 func_001d7f10(u32 a0) asm("func_001d7f10");
+extern u32 D_003528f8 asm("D_003528f8");
 u32 func_001d7f10(u32 a0) {
-    u32 base_addr = 0x00350000u;
     u32 off = a0 << 2;
-    register u32 base asm("$13") = *(u32 *)(base_addr + 10488);
+    register u32 base asm("$13") = D_003528f8;
     u32 ret = 0;
     u32 count = *(u32 *)(base + 4);
     u32 ok = (s32)a0 < (s32)count;
@@ -1767,11 +1771,11 @@ u32 func_001d96c0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001d96e8 (from src/anon/tiny_leaf.cpp)
 namespace n001d96e8 {
 u32 func_001d96e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d96e8");
+extern u32 D_0036e640 asm("D_0036e640");
 u32 func_001d96e8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
-    r14 = (u32)(0x0037u << 16);
     r15 = (u32)(r4 << 1);
-    r13 = *(u32*)((u32)r14 + (s32)(-6592));
+    r13 = D_0036e640;
     r15 = (u32)(r15 + r4);
     r15 = (u32)(r15 + r13);
     r15 = (u32)(r15 + r5);

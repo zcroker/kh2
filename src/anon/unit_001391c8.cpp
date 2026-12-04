@@ -804,14 +804,14 @@ u8 u_call4_00139d78(u32 a, u32, u32, u32) {
 // ---- 00139dc0 from src/anon/tiny_auto80_solver.cpp
 namespace n00139dc0 {
 extern u8 D_00347ea0 asm("D_00347ea0");
+extern u32 D_00347f80_139dc0 asm("D_00347f80");
 void func_00139dc0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00139dc0jjjjjjjj");
 void func_00139dc0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {                 
     u32 stride = 112;
     u32 base = (u32)&D_00347ea0;
     a0 *= stride;
     a0 += base;
-    u32 gp = 0x00340000u;
-    *(u32*)(gp + 32640) = a0;
+    D_00347f80_139dc0 = a0;
     *(u32*)(a0 + 96) = 0;
     *(u32*)(a0 + 100) = 0;
 }
@@ -991,10 +991,10 @@ void func_0013a200(void) {
 namespace n0013a218 {
 u32 func_001393f8(u32, u32, u32, u32) asm("_Z13func_001393f8jjjj");
 u32 dk__Obj2D__destroyLoopExec(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26dk__Obj2D__destroyLoopExecjjjj");
+extern u32 D_00347f80 asm("D_00347f80");
 u32 dk__Obj2D__destroyLoopExec(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    r15 = (u32)(0x0034u << 16);
-    r4 = *(u32*)((u32)r15 + (s32)(32640));
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
+    r4 = D_00347f80;
     return func_001393f8(r4, r5, r6, r7);
 }
 }  // namespace n0013a218

@@ -109,10 +109,10 @@ s32 dk__ObjCamera__collision_2(W3906Q* pos, W3906Q* from, W3906Q* to, u8 mode, u
         }
         f32 s;
         {
-            /* 30.0f from the literal pool at 0x0036adc4, with the 1 for the flag test in between */
+            /* 30.0f from the literal pool at D_0036adc4, with the 1 for the flag test in between */
             s32 one;
             register const f32* k30 asm("$14");
-            asm("lui $14,0x37\n\tli $15,1\n\taddiu $14,$14,-21052" : "=r"(k30), "=r"(one));
+            asm("lui $14,%%hi(D_0036adc4)\n\tli $15,1\n\taddiu $14,$14,%%lo(D_0036adc4)" : "=r"(k30), "=r"(one));
             s = *k30;
             if (flag != one) s = 5.0f;
         }

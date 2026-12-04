@@ -245,10 +245,10 @@ u32 func_001b2b58(u8* a0) asm("_Z13func_001b2b58Ph");
 
 // 001b2028: moved to src/anon/unit_001b1d20.cpp
 
+extern u32 D_00352130_b2b58 asm("D_00352130");
 u32 func_001b2b58(u8* a0) {
     f32 f1 = *(f32*)(a0 + 240);
-    u32* b = (u32*)0x00350000;
-    u32 p = b[2124];
+    u32 p = D_00352130_b2b58;
     f32 f0 = *(f32*)(p + 176);
     if (f0 <= f1) {
         return 1;

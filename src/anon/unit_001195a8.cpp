@@ -51,11 +51,14 @@ namespace g001196d0 {
 struct Pers { u32 x0; };
 typedef s32 (Pers::*Handler)(void*, void*, u32*, u32);
 struct Act { u32 x0; Handler fn; };
-// The member-function pointer constants {method, 0} of the three handlers (unlisted methods 0x119000, 0x119108,
-// 0x1192b0), passed by value to the action lookup.
-extern const u32 R_0036a858[2] asm("D_0036a858") __attribute__((aligned(8))) = { 0x119000, 0 };
-extern const u32 R_0036a860[2] asm("D_0036a860") __attribute__((aligned(8))) = { 0x119108, 0 };
-extern const u32 R_0036a868[2] asm("D_0036a868") __attribute__((aligned(8))) = { 0x1192b0, 0 };
+// The member-function pointer constants {method, 0} of the three handlers (unlisted methods func_00119000,
+// func_00119108, func_001192b0), passed by value to the action lookup.
+void func_00119000() asm("func_00119000");
+void func_00119108() asm("func_00119108");
+void func_001192b0() asm("func_001192b0");
+extern void* const R_0036a858[2] asm("D_0036a858") __attribute__((aligned(8))) = { (void*)func_00119000, 0 };
+extern void* const R_0036a860[2] asm("D_0036a860") __attribute__((aligned(8))) = { (void*)func_00119108, 0 };
+extern void* const R_0036a868[2] asm("D_0036a868") __attribute__((aligned(8))) = { (void*)func_001192b0, 0 };
 struct Pmf8 { u64 v; } __attribute__((packed));
 extern const Pmf8 K525 asm("D_0036a858");
 extern const Pmf8 K526 asm("D_0036a860");

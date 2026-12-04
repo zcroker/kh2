@@ -655,10 +655,10 @@ namespace n0023ee68 {
 void func_0023ee68(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0023ee68jjjjjjjj");
 /*TARGET 0023ee68*/
 void func_0023ee68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023ee68jjjjjjjj");
+extern u32 D_0035eb88_ee68 asm("D_0035eb88");
 void func_0023ee68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     if (a0 != 0) {
-        u32 base = 0x0036u << 16;
-        u32 obj = *(u32*)((u32)base + (s32)-5240);
+        u32 obj = D_0035eb88_ee68;
         void (**vt)() = *(void (***)())obj;
         ((void (*)(u32, u32, u32, u32, u32, u32, u32, u32))vt[1])(obj, a0, a2, a3, a4, a5, a6, a7);
     }

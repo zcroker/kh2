@@ -186,9 +186,9 @@ void func_002b6418(void) {
 namespace n002b64c8 {
 /*TARGET 002b64c8*/
 u32 SyntheData_GetMixDataFname() asm("_ZN2Tz10SyntheData15GetMixDataFnameEv");
+extern u32 D_0035f6d8 asm("D_0035f6d8");
 u32 SyntheData_GetMixDataFname() {
-    u32 b = (0x0036u << 16);
-    return *(u32*)((u32)b + (-2344));
+    return D_0035f6d8;
 }
 }  // namespace n002b64c8
 
@@ -226,11 +226,11 @@ u32 func_002b6530(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002b6530jjjj");
 // 0x00150bc0: definition moved into src/anon/unit_0014ecb8.cpp
 
 // 00158250: moved to src/anon/unit_00158050.cpp
+extern u32 D_0035f6dc asm("D_0035f6dc");
 u32 func_002b6530(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     if (r4 == 0u) {
-        r15 = (u32)(0x0036u << 16);
-        r4 = *(u32*)((u32)r15 + (s32)(-2340));
+        r4 = D_0035f6dc;
     }
     return func_00290a60(r4, r5, r6, r7);
 }

@@ -94,11 +94,10 @@ u32 func_00168b88(...) asm("func_00168b88");  // find_entry16_by_half_word
 u32 func_00181ba8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00181ba8");
 u32 func_00181ba8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)(0x0035u << 16);
     r6 = r4;
     r5 = (u32)((s32)0u + (12));
     r7 = 0u;
-    r4 = *(u32*)((u32)r15 + (s32)(-4876));
+    r4 = (u32)::D_0034ecf4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00168b88)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = 0u;
     if (r2 != 0u) {
@@ -111,11 +110,10 @@ u32 func_00181ba8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 u32 func_00181be8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00181be8");
 u32 func_00181be8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)(0x0035u << 16);
     r6 = r4;
     r5 = (u32)((s32)0u + (3));
     r7 = 0u;
-    r4 = *(u32*)((u32)r15 + (s32)(-4876));
+    r4 = (u32)::D_0034ecf4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00168b88)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = 0u;
     if (r2 != 0u) {
@@ -155,11 +153,10 @@ u32 func_00168b88(...) asm("func_00168b88");  // find_entry16_by_half_word
 u32 func_00181c80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_ZN2YS8AREADATA12GetEventDataEj");
 u32 func_00181c80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)(0x0035u << 16);
     r6 = r4;
     r5 = (u32)((s32)0u + (22));
     r7 = 0u;
-    r4 = *(u32*)((u32)r15 + (s32)(-4876));
+    r4 = (u32)::D_0034ecf4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00168b88)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = 0u;
     if (r2 != 0u) {

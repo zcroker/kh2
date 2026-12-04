@@ -540,9 +540,9 @@ extern "C" u32 func_002cab48(...) asm("func_002cab48");
 
 
 u32 func_002cab58() asm("func_002cab58");
+extern u32 D_00361e28_cab58 asm("D_00361e28");
 u32 func_002cab58() {
-    u32* base = (u32*)0x00360000;
-    u32 v = *(u32*)((u8*)base + 0x1e28);
+    u32 v = D_00361e28_cab58;
     if (v != 0) {
         if (func_002cab48(v) != 0) {
             return 1;

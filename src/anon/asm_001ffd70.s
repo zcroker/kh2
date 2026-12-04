@@ -2,7 +2,7 @@
 # Transcribed from the retail disassembly; calls and globals with a func_/D_ symbol are referenced
 # through it. Linked as its own unit (close-out of linking); replace with C/C++ later.
 #   No C draft saved.
-#     No symbol, written as literal lui/lo values: 0x00370298, 0x0037029c, 0x003702a0, 0x01d9e850, 0x01d9e860
+#     No symbol, written as literal lui/lo values: 0x01d9e850, 0x01d9e860
 	.set noreorder
 	.set noat
 	.set nomacro
@@ -62,9 +62,9 @@ func_001ffd70:
 	mtc1	$14,$f3
 	cvt.s.w	$f1,$f1
 	lh	$15,4($20)
-	lui	$14,0x37
+	lui	$14,%hi(D_00370298)
 	cvt.s.w	$f3,$f3
-	addiu	$14,$14,664
+	addiu	$14,$14,%lo(D_00370298)
 	sra	$15,$15,0x7
 	lwc1	$f0,0($14)
 	mtc1	$15,$f2
@@ -313,11 +313,11 @@ func_001ffd70:
 	lw	$13,304($29)
 	addu	$14,$15,$18
 	divu	$0,$14,$13
-	lui	$15,0x37
+	lui	$15,%hi(D_00370298+4)
 	beqzl	$13,.L00200208
 	break	0x7
 .L00200208:
-	addiu	$15,$15,668
+	addiu	$15,$15,%lo(D_00370298+4)
 	lwc1	$f0,0($15)
 	nop
 	nop
@@ -343,8 +343,8 @@ func_001ffd70:
 	qfsrv	$2,$2,$2
 	sb	$2,3($13)
 	lwc1	$f0,20($17)
-	lui	$15,0x37
-	addiu	$15,$15,672
+	lui	$15,%hi(D_00370298+8)
+	addiu	$15,$15,%lo(D_00370298+8)
 	mul.s	$f0,$f1,$f0
 	lwc1	$f1,0($15)
 	sub.s	$f1,$f1,$f0

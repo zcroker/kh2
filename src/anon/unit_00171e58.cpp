@@ -1909,12 +1909,12 @@ void func_001743e0(BD_VALUE* bd) { *(u32*)(*(u8**)(D_0034e948 + 2884) + 32) &= ~
 
 // ---- 00174400 from src/anon/tiny_wrappers_imp.cpp
 namespace n00174400 {
+extern u32 D_0034e948 asm("D_0034e948");
 u32 func_001d6ab0(u32, u32, u32, u32) asm("_Z13func_001d6ab0jjjj");
 u32 func_00174400(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00174400jjjj");
 u32 func_00174400(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
-    r15 = (u32)(0x0035u << 16);
-    r14 = *(u32*)((u32)r15 + (s32)(-5816));
+    r14 = D_0034e948;
     r4 = *(u32*)((u32)r14 + (s32)(2876));
     return func_001d6ab0(r4, r5, r6, r7);
 }
@@ -1922,13 +1922,13 @@ u32 func_00174400(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00174420 from src/anon/tiny_wrappers_imp.cpp
 namespace n00174420 {
+extern u32 D_0034e948 asm("D_0034e948");
 u32 func_001be4e0(u32, u32, u32, u32) asm("_Z13func_001be4e0jjjj");
 u32 func_00174420(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00174420jjjj");
 u32 func_00174420(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
-    r15 = (u32)(0x0035u << 16);
     r5 = (u32)((s32)0u + (6));
-    r14 = *(u32*)((u32)r15 + (s32)(-5816));
+    r14 = D_0034e948;
     r4 = *(u32*)((u32)r14 + (s32)(2884));
     return func_001be4e0(r4, r5, r6, r7);
 }
@@ -1952,12 +1952,12 @@ void func_00174448(BD_VALUE* bd) {
 
 // ---- 001744b8 from src/anon/tiny_wrappers_imp.cpp
 namespace n001744b8 {
+extern u32 D_0034e948 asm("D_0034e948");
 u32 func_001bf100(u32, u32, u32, u32) asm("_Z13func_001bf100jjjj");
 u32 func_001744b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001744b8jjjj");
 u32 func_001744b8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
-    r15 = (u32)(0x0035u << 16);
-    r14 = *(u32*)((u32)r15 + (s32)(-5816));
+    r14 = D_0034e948;
     r5 = *(u32*)((u32)r4 + (s32)(0));
     r4 = *(u32*)((u32)r14 + (s32)(2884));
     return func_001bf100(r4, r5, r6, r7);

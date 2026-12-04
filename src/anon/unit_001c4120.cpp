@@ -40,14 +40,14 @@ u32 func_001c4120(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001c4160 from src/anon/tiny.cpp
 namespace n001c4160 {
+extern u8 D_0035160c[] asm("D_0035160c");
 u32 func_001c4160(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c4160jjjj");
 u32 func_001c4160(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0035u << 16);
-    return (u32)(*(u8*)((u32)b + (5644)));
+    return (u32)D_0035160c[0];
 }
 }  // namespace n001c4160
 
@@ -96,13 +96,13 @@ void func_001c4200(u32 a, s32 idx, f32 f) {
 
 // ---- 001c42a0 from src/anon/tiny_auto80_solver.cpp
 namespace n001c42a0 {
+extern u32 D_00351600 asm("D_00351600");
 extern u8 D_01d49658 asm("D_01d49658");
 void func_001c42a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001c42a0jjjjjjjj");
 void func_001c42a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
-    r14 = (u32)(0x0035u << 16);
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_01d49658;
-    *(u32*)((u32)r14 + (s32)(5632)) = 0u;    *(u32*)((u32)r15 + (s32)(8)) = 0u;
+    D_00351600 = 0u;    *(u32*)((u32)r15 + (s32)(8)) = 0u;
     *(u32*)((u32)r15 + (s32)(4)) = 0u;
 }
 }  // namespace n001c42a0

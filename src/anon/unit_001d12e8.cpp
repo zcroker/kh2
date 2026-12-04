@@ -121,10 +121,10 @@ u32 SORA_GetEntryId(s32 a0) {
 }
 
 // ---- 001d14a0 from src/yasui/libys/sora.cpp
+extern u32 D_00352400 asm("D_00352400");
 u32 SORA_Get() asm("_ZN2YS4SORA3GetEv");
 u32 SORA_Get() {
-    u32 b = (0x0035u << 16);
-    return *(u32*)((u32)b + 9216);
+    return D_00352400;
 }
 
 // ---- 001d14b0 from src/yasui/libys/sora.cpp

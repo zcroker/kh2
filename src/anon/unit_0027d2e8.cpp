@@ -409,6 +409,7 @@ u32 func_0027db58(void) {
 
 // 0027dbd8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0027dbd8 {
+extern u32 D_0035f238 asm("D_0035f238");
 u32 func_00287db0(...) asm("func_00287db0");
 u32 func_0028dac8(...) asm("func_0028dac8");
 /*TARGET 0027dbd8*/
@@ -418,8 +419,7 @@ u32 func_0027dbd8(u32 a0, u32 a1) {
     r2 = ((u32(*)())func_00287db0)();
     r5 = (u32)((s32)0u + (1));
     if (r2 != 0u) {
-        r15 = (u32)(0x0036u << 16);
-        r4 = *(u32*)((u32)r15 + (s32)(-3528));
+        r4 = D_0035f238;
         r2 = ((u32(*)(u32,u32))func_0028dac8)(r4, r5);
     }
     return r2;

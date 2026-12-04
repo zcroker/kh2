@@ -1372,6 +1372,7 @@ u32 func_00276368(void) {
 
 // 00276398 (was src/anon/tiny_jal_wrappers.cpp)
 namespace n00276398 {
+extern u32 D_0035f204 asm("D_0035f204");
 u32 func_00276368(u32, u32, u32, u32) asm("_Z13func_00276368jjjj");
 /*TARGET 00276398*/
 // 0x0026ed20: definition moved into src/anon/unit_0026c450.cpp
@@ -1382,8 +1383,7 @@ u32 func_00276398(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00276398jjjj");
 u32 func_00276398(u32 a0, u32 a1, u32 a2, u32 a3) {  // state_is_150
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
     r2 = func_00276368(r4, r5, r6, r7);
-    r15 = (u32)(0x0036u << 16);
-    r14 = *(u32*)((u32)r15 + (s32)(-3580));
+    r14 = D_0035f204;
     r2 = *(u32*)((u32)r14 + (s32)(388));
     r2 = (u32)(r2 ^ 0x0098u);
     r2 = ((u32)r2 < 0x00000001u);
@@ -2063,17 +2063,17 @@ void Tz__CmAbility__Init(void)
 
 // 00277070 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00277070 {
+extern u32 D_0035f230 asm("D_0035f230");
 u32 func_00106420(...) asm("func_00106420");
 /*TARGET 00277070*/
 void func_00277070(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00277070jjjjjjjj");
 void func_00277070(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
-    r16 = (u32)(0x0036u << 16);
-    r15 = *(u32*)((u32)r16 + (s32)(-3536));
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
+    r15 = D_0035f230;
     r4 = r15;
     if (r15 != 0u) {
         ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00106420)(r4, r5, r6, r7, r8, r9, r10, r11);
-        *(u32*)((u32)r16 + (s32)(-3536)) = 0u;
+        D_0035f230 = 0u;
     }
 }
 }  // namespace n00277070

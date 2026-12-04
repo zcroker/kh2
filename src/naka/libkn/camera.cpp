@@ -133,8 +133,7 @@ u32 func_001069a8(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0034u << 16);
-    return (u32)(*(u8*)((u32)b + (-13244)));
+    return (u32)D_0033cc44_def;
 }
 }  // namespace n001069a8
 
@@ -165,16 +164,14 @@ u32 func_001069e8(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0034u << 16);
-    return (u32)(*(u32*)((u32)b + (-13256)));
+    return (u32)D_0033cc38_def;
 }
 }  // namespace n001069e8
 
 // ---- 001069f8 kn::setCameraNumber
 namespace kn {
 void setCameraNumber(s32 value) {
-    u32 b = (0x0034u << 16);
-    *(u32*)((u32)b + (-13248)) = (u32)value;
+    D_0033cc40_def = value;
 }
 }  // namespace kn
 
@@ -186,8 +183,7 @@ u32 func_00106a08(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0034u << 16);
-    return (u32)(*(u32*)((u32)b + (-13248)));
+    return (u32)D_0033cc40_def;
 }
 }  // namespace n00106a08
 

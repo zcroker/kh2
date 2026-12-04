@@ -676,10 +676,10 @@ namespace n001978f0 {
 void func_00196e88(u32, u32, u32, f32) asm("_Z13func_00196e88jjjf");
 u32 func_001c1130(...) asm("func_001c1130");
 void func_001978f0(void) asm("_Z13func_001978f0v");
+extern u32 D_0035037c asm("D_0035037c");
 void func_001978f0(void) {
     func_001c1130(12u);                               
-    u32 t7 = (u32)(0x0035u << 16);
-    func_00196e88(*(u32*)((u32)t7 + (s32)(892)), 9u, 0u, 0.0f);
+    func_00196e88(D_0035037c, 9u, 0u, 0.0f);
 }
 }  // namespace n001978f0
 
@@ -938,10 +938,10 @@ void func_00197e08(s32 a, s32 b) {
 // ---- 00197e40 from src/anon/tiny_auto80_queue.cpp
 namespace n00197e40 {
 u32 func_00197e40(void) asm("_Z13func_00197e40v");
+extern u32 D_0035037c asm("D_0035037c");
 u32 func_00197e40(void) {
     u32 t6 = 0u;
-    u32 t7 = (u32)(0x0035u << 16);
-    t7 = *(u32*)((u32)t7 + (s32)(892));
+    u32 t7 = D_0035037c;
     u32 v0 = 0u;
     if (t7 != 0u) {
         u32 p = *(u32*)((u32)t7 + (s32)(60));
@@ -955,10 +955,10 @@ u32 func_00197e40(void) {
 // ---- 00197e68 from src/anon/tiny_leaf.cpp
 namespace n00197e68 {
 void func_00197e68(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00197e68jjjj");
+extern u32 D_0035037c asm("D_0035037c");
 void func_00197e68(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13 = 0u, r14 = 0u, r15 = 0u;
-    r15 = (u32)(0x0035u << 16);
-    r13 = *(u32*)((u32)r15 + (s32)(892));
+    u32 r13 = 0u, r14 = 0u;
+    r13 = D_0035037c;
     r14 = *(u32*)((u32)r13 + (s32)(0));
     r14 = (u32)(r14 | 0x0010u);
     *(u32*)((u32)r13 + (s32)(0)) = r14;
@@ -968,9 +968,9 @@ void func_00197e68(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00197e80 YS::EVENT::ContinueControlOff (from src/yasui/libys/event.cpp)
 namespace n00197e80 {
 void EVENT_ContinueControlOff() asm("_ZN2YS5EVENT18ContinueControlOffEv");
+extern u32 D_0035037c asm("D_0035037c");
 void EVENT_ContinueControlOff() {
-    u32 t7 = (u32)(0x0035u << 16);
-    u32 t6 = *(u32*)((u32)t7 + (s32)(892));
+    u32 t6 = D_0035037c;
     if (t6 != 0u) {
         u32 t7v = *(u32*)((u32)t6 + (s32)(0));
         t7v = (u32)(t7v | 0x0020u);

@@ -288,9 +288,9 @@ void func_00288638(void) {
 namespace n00288648 {
 /*TARGET 00288648*/
 void func_00288648(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00288648jjjj");
+extern u16 D_0035f32a_88648 asm("D_0035f32a");
 void func_00288648(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u16*)((u32)b + (-3286)) = (u16)a0;
+    D_0035f32a_88648 = (u16)a0;
 }
 }  // namespace n00288648
 

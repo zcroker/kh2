@@ -223,11 +223,11 @@ namespace n002427d8 {
 u32 func_00242708(u32, u32, u32, u32) asm("_Z13func_00242708jjjj");
 /*TARGET 002427d8*/
 u32 func_002427d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002427d8jjjj");
+extern s16 D_0035eccc asm("D_0035eccc");
 u32 func_002427d8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15, r16;
-    r15 = (u32)(0x0036u << 16);
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r16;
     r16 = r4;
-    r4 = (u32)(s32)(*(s16*)((u32)r15 + (s32)(-4916)));
+    r4 = (u32)(s32)D_0035eccc;
     u32 (*fp_call4_00242708)(u32, u32, u32, u32) = func_00242708;
     r2 = fp_call4_00242708(r4, r5, r6, r7);
     r16 = (u32)(r16 ^ r2);
@@ -242,11 +242,11 @@ namespace n00242810 {
 u32 func_00242708(u32, u32, u32, u32) asm("_Z13func_00242708jjjj");
 /*TARGET 00242810*/
 u32 func_00242810(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00242810jjjj");
+extern s16 D_0035ecce asm("D_0035ecce");
 u32 func_00242810(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15, r16;
-    r15 = (u32)(0x0036u << 16);
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r16;
     r16 = r4;
-    r4 = (u32)(s32)(*(s16*)((u32)r15 + (s32)(-4914)));
+    r4 = (u32)(s32)D_0035ecce;
     u32 (*fp_call4_00242708)(u32, u32, u32, u32) = func_00242708;
     r2 = fp_call4_00242708(r4, r5, r6, r7);
     r16 = (u32)(r16 ^ r2);
@@ -259,10 +259,10 @@ u32 func_00242810(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00242848 (was src/tozawa/menu_sound.cpp)
 namespace Tz { // method 00242848
 /*TARGET 00242848*/
+extern s16 D_0035ecd0 asm("D_0035ecd0");
 u32 MenuSound::isBeep(s32 which) {
-    u32 r15 = (u32)(0x0036u << 16);
     u32 r16 = (u32)which;
-    u32 r4 = (u32)(s32)(*(s16*)((u32)r15 + (s32)(-4912)));
+    u32 r4 = (u32)(s32)D_0035ecd0;
     u32 r2 = GetSeId(r4);
     r16 = (u32)(r16 ^ r2);
     r16 = ((u32)r16 < 0x00000001u);
@@ -707,11 +707,11 @@ u32 func_00242fa0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00242fa0jjjj");
 
 // 0022b9e0: moved to src/sasa/musical_2d.cpp (linked unit)
 
+extern u32 D_0035f3d4 asm("D_0035f3d4");
 u32 func_00242fa0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u;
     r14 = (u32)((s32)0u + (30012));
-    r15 = (u32)(0x0036u << 16);
-    *(u32*)((u32)r15 + (s32)(-3116)) = r14;
+    D_0035f3d4 = r14;
     r4 = (u32)((s32)0u + (30026));
     r5 = (u32)((s32)0u + (-1));
     return func_0028d068(r4, r5, r6, r7);
@@ -845,13 +845,13 @@ u32 func_00243190(u32 v) {
 namespace n002431c0 {
 /*TARGET 002431c0*/
 u32 func_002431c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002431c0jjjj");
+extern u32 D_0035ece0 asm("D_0035ece0");
 u32 func_002431c0(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u32*)((u32)b + (-4896)));
+    return D_0035ece0;
 }
 }  // namespace n002431c0
 

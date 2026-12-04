@@ -618,12 +618,9 @@ void func_0023fcd0(u32 x) {
 namespace n0023fd30 {
 /*TARGET 0023fd30*/
 u32 func_0023fd30(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023fd30jjjj");
+extern s32 D_0035ebec asm("D_0035ebec");
 u32 func_0023fd30(u32 a0, u32 a1, u32 a2, u32 a3) {  // global_flag_nonzero
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)(0x0036u << 16);
-    r2 = *(u32*)((u32)r15 + (s32)(-5140));
-    r2 = ((s32)0u < (s32)r2);
-    return r2;
+    return 0 < D_0035ebec;
 }
 }  // namespace n0023fd30
 
@@ -659,14 +656,14 @@ u32 func_002422f0() asm("_Z13func_002422f0v");
 u32 func_0023fdc0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023fdc0jjjj");
 // 0x00236478: definition moved into src/anon/unit_00236180.cpp
 
+extern u32 D_0035ec84 asm("D_0035ec84");
 u32 func_0023fdc0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     u32 (*fp_call0_00240000)() = Tz__MCard__End;
     r2 = fp_call0_00240000();
     u32 (*fp_call0_002422f0)() = func_002422f0;
     r2 = fp_call0_002422f0();
-    r15 = (u32)(0x0036u << 16);
-    *(u32*)((u32)r15 + (s32)(-4988)) = 0u;
+    D_0035ec84 = 0u;
     return r2;
 }
 }  // namespace n0023fdc0
@@ -780,9 +777,9 @@ void Tz__MCard__End(void) {
 // 002400f8 (was src/tozawa/mcard.cpp)
 namespace Tz { // method 002400f8
 /*TARGET 002400f8*/
+extern s32 D_0035eca8 asm("D_0035eca8");
 void MCard::SetSystemMode(s32 mode) {
-    u32 b = (0x0036u << 16);
-    *(u32*)((u32)b + (-4952)) = (u32)mode;
+    D_0035eca8 = mode;
 }
 }  // Tz
 
@@ -790,13 +787,13 @@ void MCard::SetSystemMode(s32 mode) {
 namespace n00240108 {
 /*TARGET 00240108*/
 u32 func_00240108(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00240108jjjj");
+extern u32 D_0035eca8 asm("D_0035eca8");
 u32 func_00240108(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36eb68
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u32*)((u32)b + (-4952)));
+    return D_0035eca8;
 }
 }  // namespace n00240108
 
@@ -928,13 +925,13 @@ void Tz__MCard__MakeFname(s32 k) {
 namespace n00240430 {
 /*TARGET 00240430*/
 u32 func_00240430(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00240430jjjj");
+extern u32 D_0035ec88 asm("D_0035ec88");
 u32 func_00240430(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u32*)((u32)b + (-4984)));
+    return D_0035ec88;
 }
 }  // namespace n00240430
 
@@ -1218,11 +1215,9 @@ s32 MCard::GetSlot() {
 namespace n00240bb0 {
 /*TARGET 00240bb0*/
 void func_00240bb0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00240bb0jjjj");
+extern u8* D_0035ec94 asm("D_0035ec94");
 void func_00240bb0(u32 a0, u32 a1, u32 a2, u32 a3) {  // global_store_half2
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;
-    r15 = (u32)(0x0036u << 16);
-    r14 = *(u32*)((u32)r15 + (s32)(-4972));
-    *(u16*)((u32)r14 + (s32)(2)) = (u16)r4;
+    *(u16*)(D_0035ec94 + 2) = (u16)a0;
 }
 }  // namespace n00240bb0
 
@@ -1895,12 +1890,9 @@ s32 func_002418b8(void)
 namespace n002419d0 {
 /*TARGET 002419d0*/
 void func_002419d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002419d0jjjj");
+extern u8* D_0035ec94 asm("D_0035ec94");
 void func_002419d0(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_global_bool_converted
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;
-    r15 = (u32)(0x0036u << 16);
-    r4 = ((u32)0u < (u32)r4);
-    r14 = *(u32*)((u32)r15 + (s32)(-4972));
-    *(u8*)((u32)r14 + (s32)(4)) = (u8)r4;
+    D_0035ec94[4] = (0u < a0);
 }
 }  // namespace n002419d0
 
@@ -2010,16 +2002,9 @@ s32 func_00241a88(u8 a) {
 namespace n00241c20 {
 /*TARGET 00241c20*/
 u32 func_00241c20(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00241c20jjjj");
+extern u8* D_0035ec94 asm("D_0035ec94");
 u32 func_00241c20(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
-    r15 = (u32)(0x0036u << 16);
-    r4 = (u32)(r4 << 5);
-    r14 = *(u32*)((u32)r15 + (s32)(-4972));
-    r4 = (u32)(r4 + r14);
-    r2 = *(u32*)((u32)r4 + (s32)(8));
-    r2 = (u32)((s32)r2 >> 5);
-    r2 = (u32)(r2 & 0x0001u);
-    return r2;
+    return (*(s32*)((a0 << 5) + (u32)D_0035ec94 + 8) >> 5) & 1;
 }
 }  // namespace n00241c20
 

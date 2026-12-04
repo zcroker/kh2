@@ -1028,9 +1028,9 @@ u32 func_0016b0a0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0016b0d0 { // method (was YS::OBJ::GetPlayer)
 /*TARGET 0016b0d0*/
 u32 OBJ_GetPlayer(void* self) asm("_ZN2YS3OBJ9GetPlayerEv");
+extern u32 D_0034e948_6b0d0 asm("D_0034e948");
 u32 OBJ_GetPlayer(void* self) {
-    u32 b = (0x0035u << 16);
-    return (u32)(*(u32*)((u32)b + (-5816)));
+    return D_0034e948_6b0d0;
 }
 }
 

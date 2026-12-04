@@ -5,8 +5,8 @@
 #     Closest C: ~/re/kh2/tmp.w3960/best_00121cc8_nsa.cpp (_nsa, = best/00121cc8_w3870_nsa.cpp,
 #     opcode ratio 0.921, 1282 vs 1308 insns): frame 368 vs 384 (original caller-saves a value with sq/lq
 #     at 288(sp) around the func_00133bb8 call), part-loop latch/return block placement, TBW/PSM and-form.
-#     No symbol, written as literal lui/addiu values: 0x0036a9a8 (100000000.0f), 0x0036a9ac (2048.0f),
-#     0x0036a9b0 (4096.0f) literal-pool floats; other luis are GS register constants.
+#     Literal-pool floats D_0036a9a8 (100000000.0f), D_0036a9ac (2048.0f),
+#     D_0036a9b0 (4096.0f); other luis are GS register constants.
 	.set noreorder
 	.set noat
 	.set nomacro
@@ -161,8 +161,8 @@ kn__ModelSKL__drawNormal:
 	li	$15,10
 	bne	$2,$15,.L00122fdc
 	lw	$13,208($29)
-	lui	$15,0x37
-	addiu	$15,$15,-22104
+	lui	$15,%hi(D_0036a9a8)
+	addiu	$15,$15,%lo(D_0036a9a8)
 	lwc1	$f0,0($15)
 	swc1	$f0,56($16)
 .L00121ef0:
@@ -729,8 +729,8 @@ kn__ModelSKL__drawNormal:
 	mtc1	$16,$f1
 	cvt.s.w	$f1,$f1
 .L00122710:
-	lui	$13,0x37
-	addiu	$13,$13,-22100
+	lui	$13,%hi(D_0036a9ac)
+	addiu	$13,$13,%lo(D_0036a9ac)
 	lwc1	$f0,0($13)
 	bltz	$17,.L00122b74
 	mul.s	$f1,$f1,$f0
@@ -746,8 +746,8 @@ kn__ModelSKL__drawNormal:
 	mtc1	$21,$f1
 	cvt.s.w	$f1,$f1
 .L0012274c:
-	lui	$14,0x37
-	addiu	$14,$14,-22100
+	lui	$14,%hi(D_0036a9ac)
+	addiu	$14,$14,%lo(D_0036a9ac)
 	lwc1	$f0,0($14)
 	bltz	$22,.L00122b3c
 	mul.s	$f1,$f1,$f0
@@ -763,16 +763,16 @@ kn__ModelSKL__drawNormal:
 	mtc1	$30,$f1
 	cvt.s.w	$f1,$f1
 .L00122788:
-	lui	$15,0x37
-	addiu	$15,$15,-22096
+	lui	$15,%hi(D_0036a9b0)
+	addiu	$15,$15,%lo(D_0036a9b0)
 	lwc1	$f0,0($15)
 	bltz	$16,.L00122b04
 	mul.s	$f2,$f1,$f0
 	mtc1	$16,$f1
 	cvt.s.w	$f1,$f1
 .L001227a4:
-	lui	$13,0x37
-	addiu	$13,$13,-22100
+	lui	$13,%hi(D_0036a9ac)
+	addiu	$13,$13,%lo(D_0036a9ac)
 	lwc1	$f0,0($13)
 	mul.s	$f0,$f1,$f0
 	bltz	$17,.L00122ae8
@@ -789,16 +789,16 @@ kn__ModelSKL__drawNormal:
 	mtc1	$11,$f1
 	cvt.s.w	$f1,$f1
 .L001227e4:
-	lui	$14,0x37
-	addiu	$14,$14,-22096
+	lui	$14,%hi(D_0036a9b0)
+	addiu	$14,$14,%lo(D_0036a9b0)
 	lwc1	$f0,0($14)
 	bltz	$21,.L00122ab0
 	mul.s	$f2,$f1,$f0
 	mtc1	$21,$f1
 	cvt.s.w	$f1,$f1
 .L00122800:
-	lui	$15,0x37
-	addiu	$15,$15,-22100
+	lui	$15,%hi(D_0036a9ac)
+	addiu	$15,$15,%lo(D_0036a9ac)
 	lwc1	$f0,0($15)
 	mul.s	$f0,$f1,$f0
 	bltz	$22,.L00122a94
@@ -1078,8 +1078,8 @@ kn__ModelSKL__drawNormal:
 	mtc1	$16,$f1
 	cvt.s.w	$f1,$f1
 .L00122be0:
-	lui	$15,0x37
-	addiu	$15,$15,-22100
+	lui	$15,%hi(D_0036a9ac)
+	addiu	$15,$15,%lo(D_0036a9ac)
 	lwc1	$f0,0($15)
 	bltz	$17,.L00122de4
 	mul.s	$f1,$f1,$f0
@@ -1095,8 +1095,8 @@ kn__ModelSKL__drawNormal:
 	mtc1	$21,$f1
 	cvt.s.w	$f1,$f1
 .L00122c1c:
-	lui	$14,0x37
-	addiu	$14,$14,-22100
+	lui	$14,%hi(D_0036a9ac)
+	addiu	$14,$14,%lo(D_0036a9ac)
 	lwc1	$f0,0($14)
 	bltz	$22,.L00122dac
 	mul.s	$f1,$f1,$f0
@@ -1112,16 +1112,16 @@ kn__ModelSKL__drawNormal:
 	mtc1	$30,$f1
 	cvt.s.w	$f1,$f1
 .L00122c58:
-	lui	$15,0x37
-	addiu	$15,$15,-22096
+	lui	$15,%hi(D_0036a9b0)
+	addiu	$15,$15,%lo(D_0036a9b0)
 	lwc1	$f0,0($15)
 	bltz	$16,.L00122d74
 	mul.s	$f2,$f1,$f0
 	mtc1	$16,$f1
 	cvt.s.w	$f1,$f1
 .L00122c74:
-	lui	$13,0x37
-	addiu	$13,$13,-22100
+	lui	$13,%hi(D_0036a9ac)
+	addiu	$13,$13,%lo(D_0036a9ac)
 	lwc1	$f0,0($13)
 	mul.s	$f0,$f1,$f0
 	bltz	$17,.L00122d58
@@ -1138,16 +1138,16 @@ kn__ModelSKL__drawNormal:
 	mtc1	$11,$f1
 	cvt.s.w	$f1,$f1
 .L00122cb4:
-	lui	$14,0x37
-	addiu	$14,$14,-22096
+	lui	$14,%hi(D_0036a9b0)
+	addiu	$14,$14,%lo(D_0036a9b0)
 	lwc1	$f0,0($14)
 	bltz	$21,.L00122d20
 	mul.s	$f2,$f1,$f0
 	mtc1	$21,$f1
 	cvt.s.w	$f1,$f1
 .L00122cd0:
-	lui	$15,0x37
-	addiu	$15,$15,-22100
+	lui	$15,%hi(D_0036a9ac)
+	addiu	$15,$15,%lo(D_0036a9ac)
 	lwc1	$f0,0($15)
 	mul.s	$f0,$f1,$f0
 	bltz	$22,.L00122d04
@@ -1415,8 +1415,8 @@ kn__ModelSKL__drawNormal:
 	ori	$6,$6,0x101
 	jal	func_00133bb8
 	ori	$7,$7,0x400a
-	lui	$15,0x37
-	addiu	$15,$15,-22100
+	lui	$15,%hi(D_0036a9ac)
+	addiu	$15,$15,%lo(D_0036a9ac)
 	lwc1	$f0,0($15)
 	swc1	$f0,156($29)
 	addiu	$15,$29,144
