@@ -637,6 +637,14 @@ def write_symbols_ld(path: Path) -> int:
     for alias in collect_named_decl_aliases():
         # PROVIDE only binds a symbol nothing defines; never override an existing alias.
         by_name.setdefault(alias.name, alias.addr)
+    # Data labels named by address (D_xxxxxxxx) that no committed source defines: the game data
+    # stays in the user's own SLPM_666.75 (it is not in the repository), so bind each name to its address.
+    d_re = re.compile(r"\bD_([0-9a-f]{8})\b")
+    for src in sorted((ROOT / "src").rglob("*")):
+        if src.suffix not in (".c", ".cpp", ".h", ".hpp", ".s", ".S", ".ld"):
+            continue
+        for m in set(d_re.findall(src.read_text(errors="ignore"))):
+            by_name.setdefault("D_" + m, int(m, 16))
 
     aliases = [SymbolAlias(name=name, addr=addr) for name, addr in by_name.items()]
     aliases.sort(key=lambda x: (x.addr, x.name))

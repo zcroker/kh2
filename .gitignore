@@ -18,3 +18,6 @@ core
 # helper scratch folders
 /work/
 /.u.*
+
+# Game data generated locally from your own SLPM_666.75 (tools/gen_data.py); never commit it.
+src/data/data_*

@@ -1,3 +1,15 @@
+# Game data: what is in the repository and what is not
+
+The game's data (tables, strings, constants, microcode, images) is **not** part of this repository.
+The build copies those bytes from your own `SLPM_666.75`, and it still checks that every byte of the
+result matches. Data labels named by address (`D_xxxxxxxx`) get their addresses from the build
+(`write_symbols_ld` in `tools/build_elf.py`).
+
+`tools/gen_data.py` can write data files (`src/data/data_<addr>.s`) from your own copy, for local
+study or local experiments such as `make pack-check`. These files are git-ignored. Never commit them.
+
+The rest of this file describes how data units work when you generate them locally.
+
 # Data units: building the game data from source
 
 Before this change, every byte of `kh2.elf` that was not a function came straight from `SLPM_666.75`.

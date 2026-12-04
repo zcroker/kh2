@@ -32,7 +32,7 @@ It builds the current executable:
 | Functions that compile to the original bytes | **11,509 / 11,509 (100%)** |
 | Game code built from C/C++ source | **96.8%** |
 | Game code still kept as hand-copied assembly (`.s` files) | 3.2% (131 files) |
-| Game data (tables, strings, constants) built from source | **100%** (no code or data byte is copied from the original) |
+| Game data (tables, strings, constants) | taken from your own copy at build time (not in this repository) |
 | Functions with a real name | about 8,300 of 11,500 (about 70%) |
 
 Every commit keeps the rebuilt `kh2.elf` byte-identical to the retail executable.
@@ -54,10 +54,10 @@ Small jobs that are still open in this step:
   statements or extra `volatile` words to make the compiler produce the original order. See
   `notes/detrick.md`.
 
-**1. Data as source (mostly done).** The game's tables, strings and constants are now C source
-(`src/data/*.c` and the data of the linked units). The build makes them itself, and it stops if any
-byte differs from the original. Pointers inside the data are real references that the linker fills
-in. The `.ctors`/`.dtors` tables come from `src/data/ctors_dtors.ld`. What is left: better types and names for the tables that are still plain number arrays. See `notes/data.md`.
+**1. Data layout.** The game's tables, strings and constants are not in this repository: the build
+takes them from your own copy of the original executable. The build knows where each table is and
+which code points at it (`data_units.tsv`, `tools/gen_data.py`). `tools/gen_data.py` can write local
+data files from your copy for study; they are git-ignored and must never be committed. See `notes/data.md`.
 
 **2. A shiftable build.** Today every source file is placed at a fixed address, on top of a copy of
 the original executable. If you add one instruction, everything after it moves and the addresses
