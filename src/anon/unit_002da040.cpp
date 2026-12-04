@@ -16,6 +16,7 @@
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
 #include "../taito/mg_jump.hpp"
+#include "unit_002da040_structs.hpp"
 
 // 002da040 (was src/anon/batch_w82.cpp)
 namespace n002da040 {
@@ -40,15 +41,16 @@ void Ti__MGHachimitsuPlayer__reset(u8* a0) asm("Ti__MGHachimitsuPlayer__reset");
 void Ti__MGHachimitsuPlayer__reset(u8* a0)
 {
     s32 i;
-    a0[3077] = 0;
-    a0[3068] = 1;
-    if (*(u8**)(a0 + 3060)) func_0017f540(*(u8**)(a0 + 3060) + 320, 0, 0.0f, 0.0f);
-    if (*(u32*)(a0 + 3056)) {
-        if (func_001c0cd8(*(u32*)(a0 + 3056))) func_0017f540(*(u8**)(a0 + 3056) + 320, 0, 0.0f, 0.0f);
-        else func_0017f540(*(u8**)(a0 + 3056) + 320, 153, 0.0f, 0.0f);
+    HmPlayer* pl = (HmPlayer*)a0;
+    pl->field_c05 = 0;
+    pl->field_bfc = 1;
+    if (pl->pod) func_0017f540(pl->pod->motion, 0, 0.0f, 0.0f);
+    if (pl->po) {
+        if (func_001c0cd8((u32)pl->po)) func_0017f540(pl->po->motion, 0, 0.0f, 0.0f);
+        else func_0017f540(pl->po->motion, 153, 0.0f, 0.0f);
     }
-    func_0017f540(a0 + 320, 0, 0.0f, 0.0f);
-    for (i = 0; i < 8; i++) ((Vec82*)(a0 + 3232))[i] = *YS__OBJ__get_pos((u32)a0);  // obj_get_attach_or_alt
+    func_0017f540(pl->motion, 0, 0.0f, 0.0f);
+    for (i = 0; i < 8; i++) ((Vec82*)pl->pos_hist)[i] = *YS__OBJ__get_pos((u32)a0);  // obj_get_attach_or_alt
 }
 }  // namespace n002da040
 
@@ -378,11 +380,11 @@ void func_002da8f0(u32 a0, u32 a1) asm("_Z13func_002da8f0jj");
 void func_002da8f0(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s1 = a1;
-    u32 t7 = *(u32*)(a0 + 3060);
+    u32 t7 = (u32)((HmPlayer*)a0)->pod;
     if (t7 != 0) {
         Ti__MGHachimitsuPod__set_run_effect(t7);
     }
-    t7 = *(u32*)(s0 + 3056);
+    t7 = (u32)((HmPlayer*)s0)->po;
     if (t7 != 0) {
         Ti__MGHachimitsuPo__set_run_effect(t7, s1);
     }
@@ -398,11 +400,12 @@ void YS__MOTION__capture(u8*, u8*, s32, f32) asm("YS__MOTION__capture");
 void Ti__MGHachimitsuPlayer__start_special_motion(u8* p) asm("Ti__MGHachimitsuPlayer__start_special_motion");
 void Ti__MGHachimitsuPlayer__start_special_motion(u8* p)
 {
-    if (*(u8**)(p + 3060)) YS__MOTION__start_2(*(u8**)(p + 3060) + 320, 173, 8.0f, 0.0f);
-    u8* o = *(u8**)(p + 3056);
+    HmPlayer* pl = (HmPlayer*)p;
+    if (pl->pod) YS__MOTION__start_2(pl->pod->motion, 173, 8.0f, 0.0f);
+    u8* o = (u8*)pl->po;
     if (!o) return;
-    if (func_001c0cd8(o)) YS__MOTION__start_2(*(u8**)(p + 3056) + 320, 173, 8.0f, 0.0f);
-    YS__MOTION__capture(*(u8**)(p + 3056) + 320, p, 254, 8.0f);
+    if (func_001c0cd8(o)) YS__MOTION__start_2(pl->po->motion, 173, 8.0f, 0.0f);
+    YS__MOTION__capture(pl->po->motion, p, 254, 8.0f);
 }
 }  // namespace n002da958
 
@@ -561,9 +564,9 @@ void func_002dab68(u8* p) asm("func_002dab68");
 void func_002dab68(u8* p) {
     func_002d00a0(p);
     func_0016bd60(p, 3);
-    u8* t = *(u8**)(p + 2076);
+    HmEntry* t = ((HmObj*)p)->entry;
     if (t) {
-        f32 a = *(f32*)(t + 16), b = *(f32*)(t + 20), c = *(f32*)(t + 24);
+        f32 a = t->rot[0], b = t->rot[1], c = t->rot[2];
         V v;
         v.x = a; v.y = -b; v.z = -c;
         v.w = 0.0f;
@@ -630,11 +633,12 @@ void func_002dac50(u8* p, u32 a, u32 b) asm("func_002dac50");
 
 void func_002dac50(u8* p, u32 a, u32 b) {
     func_002cfeb0(p, a, 3, b);  // obj_init_field1416_bit800
-    *(u32*)(p + 2836) = 0;
-    *(u8*)(p + 2840) = 0;
+    HmGopher* g = (HmGopher*)p;
+    g->balloon = 0;
+    g->active = 0;
     *(void***)p = D_003627c8;
-    *(u32*)(p + 2844) = 0;
-    Ti__LFlag__set(p + 2800, 1, 0);
+    g->field_b1c = 0;
+    Ti__LFlag__set(g->lflag, 1, 0);
 }
 }  // namespace n002dac50
 
@@ -652,11 +656,12 @@ void Ti__MGHachimitsuGopher__MGHachimitsuGopher(u8* p, void* b, void* c) asm("Ti
 
 void Ti__MGHachimitsuGopher__MGHachimitsuGopher(u8* p, void* b, void* c) {
     func_002cfeb0(p, b, 3, c);  // obj_init_field1416_bit800
-    *(u32*)(p + 0xb14) = 0;
-    p[0xb18] = 0;
+    HmGopher* g = (HmGopher*)p;
+    g->balloon = 0;
+    g->active = 0;
     *(void**)p = D_003627c8;
-    *(u32*)(p + 0xb1c) = 0;
-    Ti__LFlag__set(p + 0xaf0, 1, 0);
+    g->field_b1c = 0;
+    Ti__LFlag__set(g->lflag, 1, 0);
 }
 }  // namespace n002daca0
 
@@ -738,9 +743,9 @@ void func_002dad78(u8* p) {
     V v;
     v.w = v.z = v.y = v.x = 0.0f;
     YS__OBJ__fly(p, &v, v.x);
-    u8* t = *(u8**)(p + 2076);
+    HmEntry* t = ((HmObj*)p)->entry;
     if (t) {
-        f32 a = *(f32*)(t + 16), b = *(f32*)(t + 20), c = *(f32*)(t + 24);
+        f32 a = t->rot[0], b = t->rot[1], c = t->rot[2];
         v.x = a; v.y = -b; v.z = -c;
         v.w = 0.0f;
         YS__OBJ__set_xyzrot(p, &v);
@@ -791,16 +796,17 @@ void Ti__MGHachimitsuGopher___OVR_pre_exec(u8* p) asm("Ti__MGHachimitsuGopher___
 void Ti__MGHachimitsuGopher___OVR_pre_exec(u8* p) {
     f32 v;
     func_00187750(p);
-    if (p[2840] == 0) return;
-    *(f32*)(p + 2864) += *(f32*)(p + 2848) * D_00349e10;
-    *(f32*)(p + 2868) += *(f32*)(p + 2852) * D_00349e10;
-    v = *(f32*)(p + 2852) - D_00349e10 * 0.16666666f;
-    *(f32*)(p + 2852) = v;
+    HmGopher* g = (HmGopher*)p;
+    if (g->active == 0) return;
+    g->ofs[0] += g->vel[0] * D_00349e10;
+    g->ofs[1] += g->vel[1] * D_00349e10;
+    v = g->vel[1] - D_00349e10 * 0.16666666f;
+    g->vel[1] = v;
     if (v < 0.0f) {
-        if (fabsf(*(f32*)(p + 2868) < 0.1f ? 1.0f : 0.0f) == 0.0f) return;
-        p[2840] = 0;
+        if (fabsf(g->ofs[1] < 0.1f ? 1.0f : 0.0f) == 0.0f) return;
+        g->active = 0;
         (*(VF0*)(*(u8**)p + 32))(p);
-        asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(p + 2864) : "memory");
+        asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(g->ofs) : "memory");
     }
 }
 }  // namespace n002daee8
@@ -846,17 +852,18 @@ void Ti__MGObj__set_matrix(u8*, QM*) asm("Ti__MGObj__set_matrix");
 void Ti__MGHachimitsuGopher___OVR_exec(u8* o) asm("Ti__MGHachimitsuGopher___OVR_exec");
 void Ti__MGHachimitsuGopher___OVR_exec(u8* o) {
     YS__OBJ___OVR_exec();
-    if (*(u8*)(o + 0xb18) == 0) return;
+    HmGopher* go = (HmGopher*)o;
+    if (go->active == 0) return;
     u8* g = D_00361f60;
-    if (*(s32*)(o + 0xb1c) == 0) {
+    if (go->field_b1c == 0) {
         QM m;
         QM* src = Ti__MGHachimitsu__get_current_center_matrix(g);
         QV* tp = &m.r[3];
         QCP4(&m, src);
         QV v;
-        v.x = *(f32*)(o + 0xb40) + *(f32*)(o + 0xb30);
-        v.y = *(f32*)(o + 0xb44) - *(f32*)(o + 0xb34);
-        v.z = *(f32*)(o + 0xb48);
+        v.x = go->base[0] + go->ofs[0];
+        v.y = go->base[1] - go->ofs[1];
+        v.z = go->base[2];
         v.w = 1.0f;
         QV t = m * v;
         t.w = 1.0f;
@@ -865,13 +872,13 @@ void Ti__MGHachimitsuGopher___OVR_exec(u8* o) {
     } else {
         QM m;
         fmatrix_set_identity(&m);
-        func_0011b7b0(&m, o + 0xb50);
-        *(s32*)(o + 0xb3c) = 0;
-        QV v = m * *(QV*)(o + 0xb30) + *(QV*)(o + 0xb40);
+        func_0011b7b0(&m, (u8*)go->rot);
+        *(s32*)&go->ofs[3] = 0;
+        QV v = m * *(QV*)go->ofs + *(QV*)go->base;
         func_0016ace0(o, &v);
-        YS__OBJ__set_xyzrot(o, o + 0xb50);
+        YS__OBJ__set_xyzrot(o, (u8*)go->rot);
         QM x;
-        Ti__MGHachimitsu__calc_player_matrix(-*(f32*)(o + 0xb34), &x, g, o + 0xb30);
+        Ti__MGHachimitsu__calc_player_matrix(-go->ofs[1], &x, g, (u8*)go->ofs);
         Ti__MGObj__set_matrix(o, &x);
     }
 }
@@ -902,8 +909,9 @@ struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 void func_002db188(u8* p) asm("func_002db188");
 void func_002db188(u8* p) {
-    if (*(u8**)(p + 2836) && YS__OBJ__is_exist(*(u8**)(p + 2836)) && func_001c0cd8(*(u8**)(p + 2836))) {
-        u8* o = *(u8**)(p + 2836);
+    HmGopher* g = (HmGopher*)p;
+    if (g->balloon && YS__OBJ__is_exist(g->balloon) && func_001c0cd8(g->balloon)) {
+        u8* o = g->balloon;
         (*(void (**)(u8*))(*(u8**)o + 32))(o);
     }
     if (D_00361f60) func_002d9208(D_00361f60, 0);
@@ -1145,7 +1153,7 @@ void func_002db5b8(u8* p) {
     V v;
     v.w = v.z = v.y = v.x = 0.0f;
     YS__OBJ__fly(p, &v, v.x);
-    *(u32*)(p + 264) |= 3;
+    ((HmObj*)p)->flags |= 3;
 }
 }  // namespace n002db5b8
 
@@ -1158,13 +1166,14 @@ u32 YS__OBJ__start_pax(u8*, s32, u32, u32, u32) asm("YS__OBJ__start_pax");
 /*TARGET 002db610*/
 void Ti__MGHachimitsuPod__set_run_effect(u8* p, s32 id) asm("Ti__MGHachimitsuPod__set_run_effect");
 void Ti__MGHachimitsuPod__set_run_effect(u8* p, s32 id) {
-    if (*(u32*)(p + 2828)) {
-        if (*(s32*)(p + 2836) == id) return;
-        func_001dc818(*(u32*)(p + 2828));
-        *(u32*)(p + 2828) = 0;
+    HmPod* d = (HmPod*)p;
+    if (d->run_effect) {
+        if (d->run_effect_id == id) return;
+        func_001dc818(d->run_effect);
+        d->run_effect = 0;
     }
-    if (id >= 0) *(u32*)(p + 2828) = YS__OBJ__start_pax(p, id, 1, 0, 0);
-    *(s32*)(p + 2836) = id;
+    if (id >= 0) d->run_effect = YS__OBJ__start_pax(p, id, 1, 0, 0);
+    d->run_effect_id = id;
 }
 }  // namespace n002db610
 
@@ -1279,9 +1288,10 @@ void func_002db768(u8* p) asm("func_002db768");
 void func_002db768(u8* p) {
     func_002d00a0(p);
     func_0016bd60(p, 3);
-    *(u32*)(p + 264) |= 3;
-    u8* t = *(u8**)(p + 2076);
-    if (t) YS__MOTION__start_2(p + 320, *(s32*)(t + 32) + 151, 0.0f, 0.0f);
+    HmObj* ob = (HmObj*)p;
+    ob->flags |= 3;
+    HmEntry* t = ob->entry;
+    if (t) YS__MOTION__start_2(ob->motion, t->field_20 + 151, 0.0f, 0.0f);
 }
 }  // namespace n002db768
 
@@ -1317,9 +1327,9 @@ void func_002db808(u8* p, u32 a, u32 b) asm("func_002db808");
 void func_002db808(u8* p, u32 a, u32 b) {
     NoTail g;
     func_002cfeb0(p, a, 3, b);  // obj_init_field1416_bit800
-    *(s32*)(p + 2836) = -1;
+    ((HmPo*)p)->run_effect_id = -1;
     *(u8**)p = D_00362908;
-    func_002e7308(p + 2976);
+    func_002e7308(((HmPo*)p)->field_ba0);
 }
 }  // namespace n002db808
 
@@ -1335,9 +1345,9 @@ extern void* D_00362908[] asm("D_00362908");
 s32 Ti__MGHachimitsuPo__MGHachimitsuPo(u8* p, u32 a, u32 b) asm("Ti__MGHachimitsuPo__MGHachimitsuPo");
 s32 Ti__MGHachimitsuPo__MGHachimitsuPo(u8* p, u32 a, u32 b) {
     func_002cfeb0(p, a, 3, b);  // obj_init_field1416_bit800
-    *(s32*)(p + 2836) = -1;
+    ((HmPo*)p)->run_effect_id = -1;
     *(void**)p = D_00362908;
-    return func_002e7308(p + 2976);
+    return func_002e7308(((HmPo*)p)->field_ba0);
 }
 }  // namespace n002db858
 
@@ -1464,7 +1474,7 @@ void Ti__MGHachimitsuPo___OVR_initialize(u8* p) {
     v.w = v.z = v.y = v.x = 0.0f;
     ((U32c*)(p + 264))->v |= 1;
     YS__OBJ__set_xyzrot(p, &v);
-    *(f32*)(p + 3056) = 0.0f;
+    ((HmPo*)p)->field_bf0 = 0.0f;
     Ti__Afp__calc_local_matrix(p, 1);
 }
 }  // namespace n002dba40
@@ -1531,13 +1541,14 @@ void Ti__MGHachimitsuPo___OVR_post_exec(u8* a0) {
         func_0016ace0(a0, w);
         return;
     }
-    if (a0[0xbc0]) return;
-    if (!(*(f32*)(a0 + 0xbf0) <= 0.0f)) return;
+    HmPo* po = (HmPo*)a0;
+    if (po->separate_blow) return;
+    if (!(po->field_bf0 <= 0.0f)) return;
     u8* s = D_00361f60;
     if (!s) return;
-    if (Ti__MGHachimitsu__check_collision(s, a0, a0 + 0xb20, a0 + 0xb60) <= 0) return;
-    a0[0xb1c] = *(f32*)(a0 + 0xb18) < 0.0f;
-    ((UF*)(a0 + 0xbf0))->f = *(f32*)(func_002d73f0(s) + 0x34);
+    if (Ti__MGHachimitsu__check_collision(s, a0, (u8*)po->field_b20, (u8*)po->field_b60) <= 0) return;
+    po->field_b1c = po->horizontal_pos < 0.0f;
+    ((UF*)&po->field_bf0)->f = *(f32*)(func_002d73f0(s) + 0x34);
     if (*(s32*)(s + 0x98) == 1) func_001d86a0(-1, 0);
 }
 }  // namespace n002dbb88
@@ -1698,7 +1709,8 @@ f32 Ti__MGHachimitsuPo__get_horizontal_pos(u8* a0) {
     if (func_001c0cd8()) return 0.0f;
     u8* cam = D_00361f60;
     if (!cam) return 0.0f;
-    *(f32*)(a0 + 2840) = 0.0f;
+    HmPo* po = (HmPo*)a0;
+    po->horizontal_pos = 0.0f;
     M287 m = *(M287*)(cam + 336);
     m.invert();
     V287 p = *YS__OBJ__get_pos(a0);  // obj_get_attach_or_alt
@@ -1708,17 +1720,17 @@ f32 Ti__MGHachimitsuPo__get_horizontal_pos(u8* a0) {
     r.w = 1.0f;
     r.y = 0.0f;
     r.z = 0.0f;
-    if (a0[3008]) {
-        *(f32*)(a0 + 2840) = r.x + *(f32*)(a0 + 3024) * D_00349e10;
-    } else if (*(f32*)(a0 + 3056) > r.y) {
+    if (po->separate_blow) {
+        po->horizontal_pos = r.x + po->field_bd0 * D_00349e10;
+    } else if (po->field_bf0 > r.y) {
         f32 s = *(f32*)(func_002d73f0(cam) + 48);
         f32 dt = D_00349e10;
-        *(f32*)(a0 + 2840) = r.x + (a0[2844] ? s : -s) * dt;
-        *(f32*)(a0 + 3056) -= D_00349e10;
+        po->horizontal_pos = r.x + (po->field_b1c ? s : -s) * dt;
+        po->field_bf0 -= D_00349e10;
     } else {
-        *(f32*)(a0 + 2840) = r.x;
+        po->horizontal_pos = r.x;
     }
-    return *(f32*)(a0 + 2840);
+    return po->horizontal_pos;
 }
 }  // namespace n002dbf50
 
@@ -1731,10 +1743,10 @@ f32 func_002dc100(u32 a0) {
     if (func_001c0cd8(a0) != 0) {
         return 0.0f;
     }
-    if (*(u8*)(a0 + 3008) == 0) {
+    if (((HmPo*)a0)->separate_blow == 0) {
         return 0.0f;
     }
-    return -*(f32*)(a0 + 3044);
+    return -((HmPo*)a0)->field_be4;
 }
 }  // namespace n002dc100
 
@@ -1777,15 +1789,16 @@ void Ti__MGHachimitsuPo__set_run_effect(u8* o, s32 id) asm("Ti__MGHachimitsuPo__
 // 0x002cbca0: definition moved into src/taito/path.cpp
 
 void Ti__MGHachimitsuPo__set_run_effect(u8* o, s32 id) {
-    if (func_001c0cd8(o) || o[3008]) id = -1;
-    u32 h = *(u32*)(o + 2828);
+    HmPo* po = (HmPo*)o;
+    if (func_001c0cd8(o) || po->separate_blow) id = -1;
+    u32 h = po->run_effect;
     if (h) {
-        if (*(s32*)(o + 2836) == id) return;
+        if (po->run_effect_id == id) return;
         func_001dc818(h);
-        *(u32*)(o + 2828) = 0;
+        po->run_effect = 0;
     }
-    if (id >= 0) *(u32*)(o + 2828) = YS__OBJ__start_pax(o, id, 1, 0, 0);
-    *(s32*)(o + 2836) = id;
+    if (id >= 0) po->run_effect = YS__OBJ__start_pax(o, id, 1, 0, 0);
+    po->run_effect_id = id;
 }
 }  // namespace n002dc1b8
 
@@ -2106,8 +2119,8 @@ u8* func_002dc7c8(void*) asm("func_002dc7c8");
 /*TARGET 002dc808*/
 f32 func_002dc808(u8* p) asm("func_002dc808");
 f32 func_002dc808(u8* p) {
-    if (*(u32*)(p + 0x8070)) return *(f32*)(func_002dc7c8(p) + 180);
-    return *(f32*)func_002dc7c8(p);
+    if (((MgJump*)p)->field_8070) return ((MgJumpCfg*)func_002dc7c8(p))->field_b4;
+    return ((MgJumpCfg*)func_002dc7c8(p))->field_0;
 }
 }  // namespace n002dc808
 
@@ -2442,8 +2455,8 @@ u8* func_002dc7c8(u8*) asm("func_002dc7c8");
 f32 func_002dceb0(u8* p) asm("func_002dceb0");
 f32 func_002dceb0(u8* p) {
     u8* q = p + 0x8000;
-    u8* r = func_002dc7c8(p);
-    f32 f = *(f32*)(q + 104) / *(f32*)(r + 160);
+    MgJumpCfg* r = (MgJumpCfg*)func_002dc7c8(p);
+    f32 f = *(f32*)(q + 104) / r->field_a0;
     if (f > 1.0f) f = 1.0f;
     if (f < 0.0f) f = 0.0f;
     return f;
@@ -2503,12 +2516,12 @@ void func_002dcf90_i(u8* self) {
     V3dcf90 ref;
     V3dcf90 pos;
     func_002dcf18(self);
-    if (self[0x8000 + 96]) return;
+    if (((MgJump*)self)->field_8060) return;
     if (!func_002dc7f8(self)) return;
     V4dcf90 v;
     V4dcf90* dst = &v;
     s32 m = kn__getProjection(1);  // buffer_get_256
-    kn__Projection__setFOV(m, 1, *(f32*)(self + 100));
+    kn__Projection__setFOV(m, 1, ((MgJump*)self)->fov);
     kn__Projection__calcMatrix(m);
     s32 cam = kn__getCamera(1);  // buffer_get_by_index
     pos.z = 0.0f;
@@ -2521,11 +2534,11 @@ void func_002dcf90_i(u8* self) {
     u8* p1 = func_002dc7c8(self);
     u8* p0 = func_002dc7c8(self);
     f32 t = func_002dceb0(self);
-    f32 lo = *(f32*)(p0 + 168);
-    f32 ang = (*(f32*)(p1 + 164) - lo) * t + lo;
-    pos.y = y - sinf(ang) * *(f32*)(self + 104);
-    pos.z = -cosf(ang) * *(f32*)(self + 104);
-    ref.x = pos.x = v.x * *(f32*)(self + 108);
+    f32 lo = ((MgJumpCfg*)p0)->field_a8;
+    f32 ang = (((MgJumpCfg*)p1)->field_a4 - lo) * t + lo;
+    pos.y = y - sinf(ang) * ((MgJump*)self)->field_68;
+    pos.z = -cosf(ang) * ((MgJump*)self)->field_68;
+    ref.x = pos.x = v.x * ((MgJump*)self)->field_6c;
     ref.y -= 300.0f;
     pos.y -= 300.0f;
     func_00107340_c(cam, ref.x, ref.y, ref.z);
@@ -2667,9 +2680,7 @@ f32 func_002dd250(u32 a0, u32 a1) {
     (void)a0;
     u32 s0 = a1;
     u32 p = func_002dc7c8();
-    s0 <<= 2;
-    s0 = s0 + p;
-    return *(f32*)(s0 + 16);
+    return ((MgJumpCfg*)p)->field_10[s0];
 }
 }  // namespace n002dd250
 
@@ -2682,9 +2693,7 @@ f32 func_002dd280(u32 a0, u32 a1) {
     (void)a0;
     u32 s0 = a1;
     u32 p = func_002dc7c8();
-    s0 <<= 2;
-    s0 = s0 + p;
-    return *(f32*)(s0 + 64);
+    return ((MgJumpCfg*)p)->field_40[s0];
 }
 }  // namespace n002dd280
 
@@ -2695,7 +2704,7 @@ u32 func_002dc7c8(...) asm("func_002dc7c8");
 f32 func_002dd2b0() asm("_Z13func_002dd2b0v");
 f32 func_002dd2b0() {
     u32 p = func_002dc7c8();
-    return *(f32*)(p + 116);
+    return ((MgJumpCfg*)p)->field_74;
 }
 }  // namespace n002dd2b0
 
@@ -2822,7 +2831,7 @@ void Ti__MGJump__on_get_prize(u8* p, s32 mul, s32 idx) asm("Ti__MGJump__on_get_p
 void Ti__MGJump__on_get_prize(u8* p, s32 mul, s32 idx)
 {
     Score3 t = D_00375dc8;
-    if (*(s32*)(p + 128) == 2) mission_add_count(t.v[idx] * mul, 0);
+    if (((MgJump*)p)->field_80 == 2) mission_add_count(t.v[idx] * mul, 0);
 }
 }  // namespace n002dd448
 
@@ -2836,12 +2845,7 @@ void Ti__MGJump__add_combo_count(u32 a0, u32 a1) {
     u32 s1 = a1;
     YS__MISSION__AddComboCounter(s1, 0, 0.0f);
 
-    u32 t6 = 0x8000;
-    s0 = s0 + t6;
-
-    u32 v = *(u32*)(s0 + 116);
-    v = v + s1;
-    *(u32*)(s0 + 116) = v;
+    ((MgJump*)s0)->combo_count += s1;
 }
 }  // namespace n002dd4a8
 
@@ -2859,9 +2863,7 @@ u32 Ti__MGJump__reset_combo_count(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r4 = 0u;
     r2 = YS_MISSION_ResetComboCounter(r4, r5, r6, r7);
-    r15 = (u32)(0u | 0x8000u);
-    r16 = (u32)(r16 + r15);
-    *(u32*)((u32)r16 + (s32)(116)) = 0u;
+    ((MgJump*)r16)->combo_count = 0;
     return r2;
 }
 }  // namespace n002dd4f8
