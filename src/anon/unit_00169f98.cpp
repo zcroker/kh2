@@ -189,7 +189,7 @@ u32 YS__OBJ__get_texture_data(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 
 // 0016a140 (was src/anon/tiny_wrappers_more.cpp)
 namespace n0016a140 {
-u32 func_00180828(u32, u32, u32, u32) asm("_Z13func_00180828jjjj");
+u32 YS__MOTION__get_first_motion_data(u32, u32, u32, u32) asm("_Z33YS__MOTION__get_first_motion_datajjjj");
 /*TARGET 0016a140*/
 // 0x00167288: definition moved into src/anon/unit_001664c0.cpp
 
@@ -199,7 +199,7 @@ u32 func_00180828(u32, u32, u32, u32) asm("_Z13func_00180828jjjj");
 
 // 00168a80: _GLOBAL__I_ stub, now made by gcc in src/yasui/libys/file.cpp
 
-u32 func_0016a140(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0016a140jjjj");
+u32 ys_obj_get_first_motion_data(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28ys_obj_get_first_motion_datajjjj");
 // 0x00167288: definition moved into src/anon/unit_001664c0.cpp
 
 // 001681d8: moved to src/anon/unit_00167358.cpp
@@ -208,8 +208,8 @@ u32 func_0016a140(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0016a140jjjj");
 
 // 00168a80: _GLOBAL__I_ stub, now made by gcc in src/yasui/libys/file.cpp
 
-u32 func_0016a140(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00180828(((u32)(a0) + 320u), a1, a2, a3);
+u32 ys_obj_get_first_motion_data(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return YS__MOTION__get_first_motion_data(((u32)(a0) + 320u), a1, a2, a3);
 }
 }  // namespace n0016a140
 
@@ -1481,11 +1481,11 @@ void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 // 0x0015cc80: definition moved into src/anon/unit_0015cb18.cpp
 
 // Calls virtual slot 13 on every object of the iterator.
-void func_0016bb38(u32 a, u32 b) asm("func_0016bb38");
+void ys_obj_all_call_slot13(u32 a, u32 b) asm("ys_obj_all_call_slot13");
 // 0x0015cc80: definition moved into src/anon/unit_0015cb18.cpp
 
 // Calls virtual slot 13 on every object of the iterator.
-void func_0016bb38(u32 a, u32 b) {
+void ys_obj_all_call_slot13(u32 a, u32 b) {
     void* o = 0;
     while ((o = YS__OBJ__Each(o)) != 0) (*(VFn3*)(*(u8**)o + 52))(o, a, b);
 }
@@ -1910,8 +1910,8 @@ Vr YS__OBJ__get_target_pos(u32) asm("YS__OBJ__get_target_pos");
 struct Lookup32 { u32 a, b, c, d; Vr v; Lookup32() { d = 0; } };
 void YS__COLLISION__set(Lookup32*, u32, u32) asm("YS__COLLISION__set");
 /*TARGET 0016c2b0*/
-Vr func_0016c2b0(u32 a) asm("func_0016c2b0");
-Vr func_0016c2b0(u32 a) {
+Vr ys_obj_get_aim_pos(u32 a) asm("ys_obj_get_aim_pos");
+Vr ys_obj_get_aim_pos(u32 a) {
     Lookup32 t;
     u32 r = YS__OBJ__search_collision(a, 17, -1);
     if (r) {

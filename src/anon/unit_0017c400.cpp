@@ -193,7 +193,7 @@ extern SObj14 D_00349a00 asm("D_00349a00");
 extern void* D_00349b40[] asm("D_00349b40");
 void dk__Fade__Fade(SObj14*) asm("dk__Fade__Fade");
 void set_vtbl_3486a8(SObj14*) asm("set_vtbl_3486a8");  // set_vtbl_3486a8
-void func_0014aed0(int init, int prio) asm("_Z13func_0014aed0ii");
+void dk__Fade__static_init_and_destroy(int init, int prio) asm("_Z33dk__Fade__static_init_and_destroyii");
 extern u8 D_00349e20 asm("D_00349e20");
 extern u32 D_00349e1c asm("D_00349e1c");
 extern u32 D_00349e08 asm("D_00349e08");
@@ -260,12 +260,12 @@ extern S349 D_00349f00 asm("D_00349f00");
 extern f32 D_00349e10 asm("D_00349e10");
 void* kn__ModelObj__findAnimation(u32, void*, u32, u32, u32) asm("kn__ModelObj__findAnimation");
 void kn__AnimationWork__setRatio(void*, f32) asm("kn__AnimationWork__setRatio");
-void func_00166930(u8*) asm("func_00166930");
+void gsrect_init_direct_u16(u8*) asm("gsrect_init_direct_u16");
 void drawbuf_reset(u8*) asm("drawbuf_reset");
 void drawbuf_dtor(u8*) asm("drawbuf_dtor");
 void kn__MotionPrototype0__calcLimitValue(Q16*, u8*) asm("kn__MotionPrototype0__calcLimitValue");
 f32 YS__ACTION_JUMP__calc_movement_y(u8*, u8*) asm("YS__ACTION_JUMP__calc_movement_y");
-void func_001002a0(s32) asm("func_001002a0") __attribute__((noreturn));
+void crt0_exit(s32) asm("crt0_exit") __attribute__((noreturn));
 
 Q16* action_jump_calc_movement_limit(Q16* ret, u8* a1, u8* a2) {
     union UF { u32 u; f32 f; };

@@ -62,7 +62,7 @@ f32 to_2f97c8(f32);
 }
 
 // Clamps *io (relative to origin *org) into the limit shape; returns whether it moved.
-extern "C" bool func_00128040(void* ctx, Limit* lim, LVec* org, LVec* io) {
+extern "C" bool kn_motion_apply_joint_limit(void* ctx, Limit* lim, LVec* org, LVec* io) {
     bool hit = false;
     s32 i;
     LVec c;

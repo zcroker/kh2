@@ -45,7 +45,7 @@ void func_00204fe0(u8*, PO*, PEnt*, PS*);
 PW* ppp_spr_buffer_flip(void);
 void func_00205798(u8*, PO*, void*, PEnt*, PS*, P96*, M64*);
 void ppp_assert_fail(char*, char*, s32);
-void func_0021cdd0(PT*, PW*);
+void shape_build_sprite_packet(PT*, PW*);
 void hw_regs_setup(void);
 void func_0020e0a0(void);
 
@@ -157,7 +157,7 @@ void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
         r->rgba[1] = (u8)o->col[1];
         r->rgba[2] = (u8)o->col[2];
         r->rgba[3] = (u8)o->col[3];
-        func_0021cdd0(t, r);
+        shape_build_sprite_packet(t, r);
         r->x0 = 10;
     }
     spr_free(480);

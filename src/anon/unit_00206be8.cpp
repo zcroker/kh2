@@ -368,8 +368,8 @@ namespace n00207308 {
 struct A207 { u8 pad[16]; s32 a; s32 b; s32 c; };
 struct B207 { u8 pad[257]; u8 x; u8 pad2[4]; u8 y; };
 /*TARGET 00207308*/
-s32 func_00207308(A207* a, B207* b) asm("func_00207308");
-s32 func_00207308(A207* a, B207* b) {
+s32 megabirth_model_can_update(A207* a, B207* b) asm("megabirth_model_can_update");
+s32 megabirth_model_can_update(A207* a, B207* b) {
     if (!a->a) return 0;
     if (b->y && !a->b) return 0;
     if (b->x && !a->c) return 0;

@@ -128,8 +128,8 @@ namespace n002b2d48 {
 extern u8* D_0035f634 asm("D_0035f634");
 s32 func_00139d78(void*) asm("func_00139d78");
 /*TARGET 002b2d48*/
-s32 func_002b2d48(void) asm("func_002b2d48");
-s32 func_002b2d48(void) {
+s32 jmpuzzle_any_obj_exists(void) asm("jmpuzzle_any_obj_exists");
+s32 jmpuzzle_any_obj_exists(void) {
     s32 r = 0;
     if (func_00139d78(D_0035f634 + 19992) || func_00139d78(D_0035f634 + 20400)) r = 1;
     return r;
@@ -238,7 +238,7 @@ extern GG* D_0035f638 asm("D_0035f638");
 extern u8* D_0035f634 asm("D_0035f634");
 GSav* func_002a9d68(void) asm("func_002a9d68");
 GS3U* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
-s32 func_002b2380(s32, s32) asm("func_002b2380");
+s32 jmpuzzle_grid_index(s32, s32) asm("jmpuzzle_grid_index");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void Tz__JmPuzzle__CalcUV(u32 a0, s32 idx, s32 mode, UV55* out) asm("Tz__JmPuzzle__CalcUV");
 void YI__SPRITE__SetDirextUV(u8* p, s16* a, s16* b) asm("YI__SPRITE__SetDirextUV");
@@ -252,7 +252,7 @@ void Tz__JmPuzzle__UpdateCursor(u8 a0)
     if (a0 != 0 || D_0035f638->b10) {
         u8* q = (u8*)GetCur(-1);
         // t is reused for both lookups (keeps the product out of v0).
-        s32 t = func_002b2380(D_0035f638->x[D_0035f638->b11], D_0035f638->y[D_0035f638->b11]);
+        s32 t = jmpuzzle_grid_index(D_0035f638->x[D_0035f638->b11], D_0035f638->y[D_0035f638->b11]);
         s32 off = t * 408;
         u8* s3 = D_0035f634 + off;
         u8* p = D_0035f634 + D_0035f638->b11 * 408 + 19992;
@@ -260,7 +260,7 @@ void Tz__JmPuzzle__UpdateCursor(u8 a0)
         if (D_0035f638->b11) {
             UV55 uv;
             p = (u8*)func_002a9d68();
-            t = func_002b2380(D_0035f638->x[0], D_0035f638->y[0]);
+            t = jmpuzzle_grid_index(D_0035f638->x[0], D_0035f638->y[0]);
             u8* base = D_0035f634;
             Tz__JmPuzzle__CalcUV(((GS3U*)q)->w.b27, ((GSav*)p)->e[((GS3U*)q)->b.b2][t].c0, D_0035f638->b12, &uv);
             q = base;
@@ -380,7 +380,7 @@ u8* Tz__JmPuzzle__GetImageInfo() asm("Tz__JmPuzzle__GetImageInfo");
 // list_entry_by_index_checked
 void Tz__JmNewInfo__SetPuzzlePieceFlg(u8) asm("Tz__JmNewInfo__SetPuzzlePieceFlg");
 /*TARGET 002b3420*/
-void func_002b3420() asm("func_002b3420");
-void func_002b3420() { Tz__JmNewInfo__SetPuzzlePieceFlg(Tz__JmPuzzle__GetImageInfo()[2]); }
+void jmpuzzle_set_piece_flg_current() asm("jmpuzzle_set_piece_flg_current");
+void jmpuzzle_set_piece_flg_current() { Tz__JmNewInfo__SetPuzzlePieceFlg(Tz__JmPuzzle__GetImageInfo()[2]); }
 }  // namespace n002b3420
 

@@ -17,7 +17,7 @@ u32 YS__BTLOBJ___turn_to_target_range(u32, u32, u32, u32);
 u32 func_0018c598(u32, u32, u32, u32);
 u32 func_0018ca90(u32, u32, u32, u32);
 u32 func_00194830(u32, u32, u32, u32);
-u32 func_00195530(u32, u32, u32, u32);
+u32 idset256_contains(u32, u32, u32, u32);
 u32 func_00195858(u32, u32, u32, u32);
 u32 YS__SHEET__is_mpdrive(u32, u32, u32, u32);
 u32 func_001a3168(u32, u32, u32, u32);
@@ -80,7 +80,7 @@ u32 std__type_info__base_dtor(u32, u32, u32, u32);  // set_vtbl_367878
 u32 __class_type_info__base_dtor(u32, u32, u32, u32);
 u32 std__exception__base_dtor(u32, u32, u32, u32);  // set_vtbl_367910
 u32 set_vtbl_3486a8_b(u32, u32, u32, u32);  // set_vtbl_3486a8_b
-u32 func_0031cd50(u32, u32, u32, u32);
+u32 dk__Sprite__dtor_3(u32, u32, u32, u32);
 u32 func_0031fec0(u32, u32, u32, u32);
 u32 func_0031ffc0(u32, u32, u32, u32);
 u32 func_003216c8(u32, u32, u32, u32);
@@ -294,7 +294,7 @@ u32 dk__INFORMATION__isOpenCounter(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f9
 u32 dk__INFORMATION__isOpenMissionGauge(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014fb40: definition moved into src/anon/unit_0014ecb8.cpp
 
 
-u32 func_00151100(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00151100: definition moved into src/anon/unit_0014ecb8.cpp
+u32 dk_timer_seq_param_is_one(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00151100: definition moved into src/anon/unit_0014ecb8.cpp
 
 u32 dk__TIMER__isCreate(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00151590: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -359,7 +359,7 @@ u32 func_001948e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001948e0: definition mo
 
 u32 YS__AREAINFO__IsGlow(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194908: definition moved into src/anon/unit_00194790.cpp
 
-u32 func_00195700(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00195700: definition moved into src/anon/unit_00194790.cpp
+u32 idset_group_contains(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00195700: definition moved into src/anon/unit_00194790.cpp
 
 void YS__UNIT_GROUP__operator_delete(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00199998: definition moved into src/anon/unit_00199688.cpp
 
@@ -545,7 +545,7 @@ u32 func_0028be58(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0028be58: definition mo
 u32 func_00290740(u32 a0, u32 a1, u32 a2, u32 a3);  // 00290740: moved to src/anon/unit_0028f1e0.cpp
 
 
-u32 func_00290820(u32 a0, u32 a1, u32 a2, u32 a3);  // 00290820: moved to src/anon/unit_0028f1e0.cpp
+u32 wordarray_destruct(u32 a0, u32 a1, u32 a2, u32 a3);  // 00290820: moved to src/anon/unit_0028f1e0.cpp
 
 u32 Tz__MenuFile__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 00290848: moved to src/anon/unit_0028f1e0.cpp
 
@@ -614,7 +614,7 @@ u32 Ts__ACTION_LIMIT_PETERPAN__end(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ece
 
 u32 func_002ed8a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ed8a0: definition moved into src/anon/unit_002ecdb0.cpp
 
-u32 func_002ed8c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ed8c0: definition moved into src/anon/unit_002ecdb0.cpp
+u32 trinity_shot_effect_callback(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ed8c0: definition moved into src/anon/unit_002ecdb0.cpp
 
 // 002f0e40: moved to src/naka/libkn/trapfunctions.cpp
 
@@ -670,7 +670,7 @@ u32 obj_show_clear_flag100(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00319f60: defi
 
 u32 YS__VOICE_IOP__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00319f88: definition moved into src/anon/unit_003197d0.cpp
 
-u32 func_0031bab8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031bab8: definition moved into src/anon/unit_0031b9e0.cpp
+u32 rect_sprite_2_dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031bab8: definition moved into src/anon/unit_0031b9e0.cpp
 
 u32 func_0031c980(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031c980: definition moved into src/anon/unit_0031b9e0.cpp
 
@@ -682,15 +682,15 @@ u32 YS__VOICE_EE__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031e7f8: definiti
 
 u32 func_0031ff60(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031ff60: definition moved into src/anon/unit_0031f2f8.cpp
 
-u32 func_003200f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003200f0: definition moved into src/anon/unit_0031f2f8.cpp
+u32 YS__ZAKO__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003200f0: definition moved into src/anon/unit_0031f2f8.cpp
 
 u32 YS__PLAYER_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003206c0: definition moved into src/anon/unit_00320528.cpp
 
 u32 YS__FIELD_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00320738: definition moved into src/anon/unit_00320528.cpp
 
-u32 func_003207a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003207a0: definition moved into src/anon/unit_00320528.cpp
+u32 YS__PRIZEBOX__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003207a0: definition moved into src/anon/unit_00320528.cpp
 
-u32 func_00320c58(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00320c58: definition moved into src/anon/unit_00320528.cpp
+u32 YS__LARGEZAKO__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00320c58: definition moved into src/anon/unit_00320528.cpp
 
 u32 func_00321620(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321620: definition moved into src/anon/unit_00320528.cpp
 

@@ -11,7 +11,7 @@ void vu1draw_draw_image_list(void*);
 void register_static_buffer(void);
 u64 kn__VU1DrawContext__getTest(void*);  // get_field16_64
 void kn__VU1DrawContext__setPacketForce(void*, u32, u64, u64, u64, u64, u64, u64);
-void func_0010a580(void*);
+void vu1draw_run_list_callbacks(void*);
 void vu1draw_flush_shadow_queue(void);
 void kn__VU1DrawContext__setSystemDefaultEnv(void*);
 void draw_buffers_reset(void);
@@ -112,7 +112,7 @@ extern u8 D_01d9ea40[];
 union QU { u128 q; f32 f[4]; };
 extern QU D_01d9ea80;
 struct NoTail { ~NoTail() {} };
-void func_001e2bc8(u32, u32, u32, u32);
+void ppp_init_dma_subsystems(u32, u32, u32, u32);
 void pppCreateHeap(Obj6*, u32, u32);
 void sceVu0UnitMatrix(void*);  // vu_store_w_splat
 void func_001e2b50(u32, u32);
@@ -316,7 +316,7 @@ extern u32 D_0035ed28;
 extern s32 D_0035f3d4;
 s32 func_0028afa8(void*);
 u8* func_002891b8(void*, s32);
-s32 func_002469a0(s32);
+s32 heco_nth_enabled_index(s32);
 void func_0028dcc0(u8*, u8*);
 void func_00139648(u8*);
 s32 func_0023aa18(u8*);
@@ -365,7 +365,7 @@ extern CamBlk D_01d9e840;
 void sceVu0CopyVector(V4r*, V4r*);  // memcpy16
 void sceVu0ScaleVector(V4r*, V4r*, f32);  // vec_scale_by_f12
 void sceVu0MulMatrix(M4r*, void*, M4r*);
-void func_0021efc0(DrawReq*);
+void ke_shp_anim_step(DrawReq*);
 void func_0021f060(DrawReq*);
 // Builds a billboard matrix from the model rows (scaled by size/length) and queues the draw request.
 void KeLnsCrn_Draw(DrawArg* a, u32 id);  // 0x0021fbd8: definition moved into src/anon/unit_0021e988.cpp
@@ -400,10 +400,10 @@ u32 YS__OBJ__search_collision(Actor*, s32, s32);
 void YS__COLLISION__set(HitShape*, Actor*, u32);
 s32 state_dispatch_0_1_3(Sph*, HitShape*);  // state_dispatch_0_1_3
 s32 YS__MOTION__is_in_loop(ActSub*);
-void func_001e2660(u32, QP*);
+void ryj_xlaser_pos_list_b_add(u32, QP*);
 void sound_create_se_at_pos(u32, QP*);
 void ryj__LASER__strike(HitCtx*, Actor*);
-void func_001e23b0(u32, QP*);
+void ryj_xlaser_pos_list_a_add(u32, QP*);
 // Hit check around the context position: big sphere vs downed actor (state 254-256), else small sphere.
 s32 ryj__LASER__check_obj_hit(HitCtx* c, Actor* o);  // 0x001e1350: definition moved into src/anon/unit_001e0cb8.cpp
 }

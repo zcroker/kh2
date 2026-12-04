@@ -52,12 +52,12 @@ struct Cam10fb10 {
 
 
 s32 is_field912_set(Cam10fb10*);
-void func_0010eee8(Cam10fb10*);
+void kn_friend_clear_action_history(Cam10fb10*);
 s32 kn__FriendPersonality__getActionTblSize(Who10fb10*);
 Ent10fb10* kn__FriendPersonality__getActionTable(Who10fb10*);
 s32 YS__SHEET__is_mpdrive(void*);
 s32 func_0010f648(s32);
-void func_0010ef28(Cam10fb10*, Ent10fb10*);
+void kn_friend_push_action_history(Cam10fb10*, Ent10fb10*);
 void func_0010eed8(Cam10fb10*, Ent10fb10*, s32);
 static inline s32 pick10fb10(Cam10fb10* c, Ent10fb10* e, Tgt10fb10* t, s32* s, s32 f)
 {
@@ -76,7 +76,7 @@ extern "C" s32 kn__Friend__emergencyAction(Cam10fb10* c)
     s32 save0 = c->f3168;
     s32 save1 = c->f3172;
     c->flags |= 0x20;
-    func_0010eee8(c);
+    kn_friend_clear_action_history(c);
     c->count = 0;
     s32 n = kn__FriendPersonality__getActionTblSize(c->who);
     Ent10fb10* ents = kn__FriendPersonality__getActionTable(c->who);
@@ -129,7 +129,7 @@ extern "C" s32 kn__Friend__emergencyAction(Cam10fb10* c)
                 fn(w + (d >> 1), e, tp, ps, 0);
             }
             if ((e->flags & 1) == 0) {
-                func_0010ef28(c, e);
+                kn_friend_push_action_history(c, e);
                 c->count += one;
             } else {
                 c->count = 0;

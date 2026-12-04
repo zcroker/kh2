@@ -37,7 +37,7 @@ extern u32 D_003638d0;
 extern u8 D_00351eb8;
 extern u8 D_00351ec0;
 
-void func_0010b978(void*);
+void kn__Friend__Friend_2(void*);
 void func_001e02a0(u8*, u8*);
 void kn__Friend___OVR_initialize(void*);
 void func_00320fa8(void*);
@@ -109,9 +109,9 @@ void SUMMON_Read(bool) asm("_ZN2YS6SUMMON4ReadEb");
 extern "C" {
 
 // 0x1c7f10 / 0x1c7fb8: C2 / C1 constructors of the summon object.
-void func_001c7f10(YsSumObj* o, u32 model, void* pos, f32 ang)
+void summon_obj_ctor(YsSumObj* o, u32 model, void* pos, f32 ang)
 {
-    func_0010b978(o);
+    kn__Friend__Friend_2(o);
     o->vt = (u32)D_00351e18;
     o->flags_588 |= 0x400000;
     o->flags_768 &= ~0x10;
@@ -126,7 +126,7 @@ void func_001c7f10(YsSumObj* o, u32 model, void* pos, f32 ang)
 
 void YS__SUMMON__SUMMON(YsSumObj* o, u32 model, void* pos, f32 ang)
 {
-    func_0010b978(o);
+    kn__Friend__Friend_2(o);
     o->vt = (u32)D_00351e18;
     o->flags_588 |= 0x400000;
     o->flags_768 &= ~0x10;
@@ -176,12 +176,12 @@ void func_001c8060(SumObj* p)
     p->~SumObj();
 }
 
-void func_001c8118(SumObj* p)
+void summon_obj_dtor(SumObj* p)
 {
     p->~SumObj();
 }
 
-void func_001c81d0(SumObj* p)
+void summon_obj_delete(SumObj* p)
 {
     p->~SumObj();
     func_00105110(p);
@@ -202,7 +202,7 @@ u32 YS__BTLOBJ__VTABLE_SUMMON__add_hp(u8* a0, s32 a1)
 }
 
 // 0x1c8300: start a summon (id), runs the appear thread 0x1c83f8.
-void func_001c8300(YsSumObj* o, s32 id)
+void summon_begin(YsSumObj* o, s32 id)
 {
     u8 v = YS__SUMMON_TABLE__find_index(id);
     func_001c8d80(&D_00351eb8, 0);
@@ -409,7 +409,7 @@ u32 SUMMON_GetCurrent(void)
     return 0;
 }
 
-extern "C" void func_001c8b30(void* bd) { YS__STDOBJ___OVR_voice(bd); }
+extern "C" void summon_obj_voice(void* bd) { YS__STDOBJ___OVR_voice(bd); }
 
 namespace YS {
 

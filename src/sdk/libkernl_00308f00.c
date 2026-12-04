@@ -184,7 +184,7 @@ typedef struct SD {
     int rid; int x38; struct SD *link; struct QD *base;
 } SD;
 typedef struct { int x0, x4, x8, xc; int rid; int pkt_addr; int x18; int client; int rpc_number; int size; int receive; int rsize; int rmode; SD *sd; } CallPkt;
-extern void func_003064e8(int);
+extern void iWakeupThread(int);
 typedef struct QD { int thread_id; int active; int x8; SD *start; int end; } QD;
 void func_00309428(CallPkt *req, void *data)
 {
@@ -204,5 +204,5 @@ void func_00309428(CallPkt *req, void *data)
     sd->rsize = req->rsize;
     sd->rmode = req->rmode;
     sd->rid = req->rid;
-    if (qd->thread_id >= 0 && !qd->active) func_003064e8(qd->thread_id);
+    if (qd->thread_id >= 0 && !qd->active) iWakeupThread(qd->thread_id);
 }

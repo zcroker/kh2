@@ -82,8 +82,8 @@ s32 func_0020f338(s32, Part20f1e0*) asm("func_0020f338");
 s32 func_00215f28(s32, Part20f1e0*) asm("func_00215f28");
 s32 func_00213ea8(s32, Part20f1e0*) asm("func_00213ea8");
 /*TARGET 0020f1e0*/
-s32 func_0020f1e0(s32 h, Part20f1e0* p, s32 n) asm("func_0020f1e0");
-s32 func_0020f1e0(s32 h, Part20f1e0* p, s32 n)
+s32 ppp_model_make_packet(s32 h, Part20f1e0* p, s32 n) asm("ppp_model_make_packet");
+s32 ppp_model_make_packet(s32 h, Part20f1e0* p, s32 n)
 {
     s32 r;
     if (p->flags & 4) {

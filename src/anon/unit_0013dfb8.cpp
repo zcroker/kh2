@@ -646,7 +646,7 @@ struct Pkt13eeb8 { u32 a; u32 b; u128* p; };
 struct Obj13eeb8 { u8 pad[0x10]; u8 c[4]; u8 pad2[0xc]; union { u128 q[15]; struct { u8 pad[0xa8]; u64 tag; } t; }; };
 void dk__Ft4Base__calcXYZ(Obj13eeb8*) asm("dk__Ft4Base__calcXYZ");
 void qwbuf_alloc(Pkt13eeb8*, s32) asm("qwbuf_alloc");
-void func_001b80d8(Pkt13eeb8*) asm("func_001b80d8");
+void gif_packet_close(Pkt13eeb8*) asm("gif_packet_close");
 void cache_buff_handle_release(Pkt13eeb8*) asm("cache_buff_handle_release");
 void dk__Ft4__drawPacket(Obj13eeb8* o) asm("dk__Ft4__drawPacket");
 void dk__Ft4__drawPacket(Obj13eeb8* o) {
@@ -657,7 +657,7 @@ void dk__Ft4__drawPacket(Obj13eeb8* o) {
     qwbuf_alloc(&k, 240);
     Pkt13eeb8* pk = &k; u128* src = o->q;
     for (s32 i = 14; i >= 0; i--) { *pk->p = *src++; pk->p++; }
-    func_001b80d8(&k);
+    gif_packet_close(&k);
     cache_buff_handle_release(&k);
 }
 }  // namespace n0013eeb8

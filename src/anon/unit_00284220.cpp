@@ -41,7 +41,7 @@ void func_00323978(void*) asm("func_00323978");
 void func_0028d140(void*) asm("func_0028d140");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void* Tz__Select__Alloc(u32) asm("Tz__Select__Alloc");
-void func_002889f0(void*, s32, s32) asm("func_002889f0");
+void select_init_with_tables(void*, s32, s32) asm("select_init_with_tables");
 void func_00239700(void*) asm("func_00239700");
 s32 func_00103570(void) asm("func_00103570");
 void* func_001063c0(u32, s32) asm("func_001063c0");
@@ -63,7 +63,7 @@ struct Seq436 : Seq408 {
     s32 f408; u8 pad412[24];
     Seq436() { f408 = 0; vt = D_00347e40; }
 };
-struct Obj56 { u8 b[56]; Obj56(s32 a, s32 c) { func_002889f0(this, a, c); } static void* operator new(u32 n) { return Tz__Select__Alloc(n); } };
+struct Obj56 { u8 b[56]; Obj56(s32 a, s32 c) { select_init_with_tables(this, a, c); } static void* operator new(u32 n) { return Tz__Select__Alloc(n); } };
 struct Obj444 : MenuObj { u8 b[444]; Obj444() { func_0028d140(this); } };
 
 extern s32 D_0035f2c0 asm("D_0035f2c0");
@@ -119,7 +119,7 @@ extern W1572_VObj *D_0035f2e0 asm("D_0035f2e0");
 extern u8 D_00347e60[] asm("D_00347e60");
 void func_00285460(void) asm("func_00285460");
 void Tz__Ending__SoundBufferFree(void) asm("Tz__Ending__SoundBufferFree");
-void func_0031acc0(void *) asm("func_0031acc0");
+void dk__Sprite__dtor_2(void *) asm("dk__Sprite__dtor_2");
 void func_00239870(void *) asm("func_00239870");
 void dk__Obj2D__dtor_base(void *) asm("dk__Obj2D__dtor_base");
 void func_00106420(void *) asm("func_00106420");
@@ -187,7 +187,7 @@ void func_00284220(void)
     }
 
     out2:
-    func_0031acc0(o + 436);
+    dk__Sprite__dtor_2(o + 436);
 
     *((u32 *) o) = (u32) D_00347e60;
     func_00239870(o + 24);

@@ -43,7 +43,7 @@ struct TsSkateObj {
     u8 pad_0x130[0x140 - 0x130];
     TsSkateMotion motion;      // 0x140
     u8 pad_0x164[0x23c - 0x164];
-    u8* field_23c;             // 0x23c returned by func_002eaf40; has its own motion at +0x140
+    u8* field_23c;             // 0x23c returned by skateboard_get_field_23c; has its own motion at +0x140
     u8 pad_0x240[0x508 - 0x240];
     void* path;                // 0x508 Ti::Path
     u8 pad_0x50c[0x514 - 0x50c];

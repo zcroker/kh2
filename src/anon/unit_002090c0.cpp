@@ -56,12 +56,12 @@ extern ViewD* D_01d9e6e8 asm("D_01d9e6e8");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern f32 D_01d9e8c0[4][4] asm("D_01d9e8c0");
-s32 func_00207308(EmD*, ParD*) asm("func_00207308");
+s32 megabirth_model_can_update(EmD*, ParD*) asm("megabirth_model_can_update");
 void func_00208978(ObjD*, ParD*, EmD*) asm("func_00208978");
-void func_00208a30(ObjD*, f32 (*)[4], ParD*, PartD*, u8*, f32 (*)[4], u8) asm("func_00208a30");
+void megabirth_model_set_matrix(ObjD*, f32 (*)[4], ParD*, PartD*, u8*, f32 (*)[4], u8) asm("megabirth_model_set_matrix");
 void sceVu0AddVector(f32*, f32*, VecD*) asm("sceVu0AddVector");
 void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]) asm("sceVu0MulMatrix");
-s32 func_0020f1e0(ModelD*, PkD*, s32) asm("func_0020f1e0");
+s32 ppp_model_make_packet(ModelD*, PkD*, s32) asm("ppp_model_make_packet");
 void func_00208cb0(u8* base, ParD* d, CtxD* c) asm("func_00208cb0");
 static inline void ini(PkD* q, void* m) { q->f1c = 0; q->f38 = D_01d9e6e8->f90; q->f3c = D_01d9e6e8->f94; q->tex = D_01d9eac0; q->f0c = 0; q->flags = 32; q->mtx = m; q->pos = 0; q->f40 = 0; }
 void func_00208cb0(u8* base, ParD* d, CtxD* c)
@@ -80,7 +80,7 @@ void func_00208cb0(u8* base, ParD* d, CtxD* c)
     EntD* ent;
     ModelD* md;
     s32 cr, cg, ca, cb;
-    if (!func_00207308(e, d)) return;
+    if (!megabirth_model_can_update(e, d)) return;
     if (d->id == 0xffff) return;
     func_00208978(&o, d, e);
     ent = &D_01d9e6e4->ents[d->id];
@@ -114,7 +114,7 @@ void func_00208cb0(u8* base, ParD* d, CtxD* c)
     for (s32 i = 0; i < n; i++) {
         if (pt->on) {
             s32 r, g, b, a;
-            func_00208a30(&o, m, d, pt, w, m2, d->b13);
+            megabirth_model_set_matrix(&o, m, d, pt, w, m2, d->b13);
             if (d->b13) {
                 sceVu0AddVector(m2[3], m2[3], &v);
                 sceVu0MulMatrix(m2, D_01d9e8c0, m2);
@@ -140,7 +140,7 @@ void func_00208cb0(u8* base, ParD* d, CtxD* c)
             *(s32*)&p.pos = (s32)(pt->x * 65536.0f);
             *((s32*)&p.pos + 1) = (s32)(pt->y * 65536.0f);
             p.prev = D_01d9eaa4;
-            D_01d9eaa4 = func_0020f1e0(md, &p, ent->f32);
+            D_01d9eaa4 = ppp_model_make_packet(md, &p, ent->f32);
         }
         if (w) w += 64;
         if (cl) cl++;

@@ -31,7 +31,7 @@ extern InEnt1941* D_0034a778 asm("D_0034a778");
 extern s32 D_0034a77c asm("D_0034a77c");
 extern OutEnt1941* D_0034a790 asm("D_0034a790");
 void pointlight_set_attenuation(f32, f32, f32) asm("pointlight_set_attenuation");
-void func_001535b0(OutEnt1941*, s32) asm("func_001535b0");
+void pointlight_set_color_index(OutEnt1941*, s32) asm("pointlight_set_color_index");
 void pointlight_apply_mask(void*) asm("pointlight_apply_mask");
 /*TARGET 00153678*/
 void pointlight_init(InHdr1941* h, void* p, Al1941* al) asm("pointlight_init");
@@ -55,7 +55,7 @@ void pointlight_init(InHdr1941* h, void* p, Al1941* al) {
         o->y = y;
         o->z = z;
         o->w = w;
-        func_001535b0(&D_0034a790[i], i);
+        pointlight_set_color_index(&D_0034a790[i], i);
     }
     pointlight_apply_mask(p);
 }

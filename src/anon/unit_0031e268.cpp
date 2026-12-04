@@ -48,8 +48,8 @@ void func_0031e2b8(void* self) { ((S32Word*)self)->field_0 = 0; }
 // 0031e2c0 (was src/anon/misc_3.cpp)
 namespace n0031e2c0 {
 /*TARGET 0031e2c0*/
-void func_0031e2c0(void* self) asm("_Z13func_0031e2c0Pv");
-void func_0031e2c0(void* self) { ((S32Word*)self)->field_0 = 0; }
+void zero_one_word_b(void* self) asm("_Z15zero_one_word_bPv");
+void zero_one_word_b(void* self) { ((S32Word*)self)->field_0 = 0; }
 }  // namespace n0031e2c0
 
 // 0031e2c8 (was src/anon/auto200_999.cpp)
@@ -57,10 +57,10 @@ namespace n0031e2c8 {
 /*TARGET 0031e2c8*/
 // 0x002bcf58: definition moved into src/anon/unit_002bc978.cpp
 
-void func_0031e2c8(u32 a0, u32 a1) asm("_Z13func_0031e2c8jj");
+void list_unlink_off40_b(u32 a0, u32 a1) asm("_Z19list_unlink_off40_bjj");
 // 0x002bcf58: definition moved into src/anon/unit_002bc978.cpp
 
-void func_0031e2c8(u32 a0, u32 a1) {
+void list_unlink_off40_b(u32 a0, u32 a1) {
     u32 t7 = ((ListHead*)a0)->first;
     u32 t5;
 
@@ -672,8 +672,8 @@ void func_0031ea00(u32 self) {  // big_obj_dtor
 // 0031ea80 (was src/anon/auto80_199_queue.cpp)
 namespace n0031ea80 {
 /*TARGET 0031ea80*/
-void func_0031ea80(u32 self) asm("_Z13func_0031ea80j");
-void func_0031ea80(u32 self) {
+void YS__WEAPON__dtor_delete(u32 self) asm("_Z23YS__WEAPON__dtor_deletej");
+void YS__WEAPON__dtor_delete(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_003503e0();
 
@@ -714,8 +714,8 @@ void func_0031eb08(u8* p) { ((Flags10cObj*)p)->flags |= 0x700; }
 namespace n0031eb18 {
 u32 YS__OBJ__show_shadow(u32, u32, u32, u32) asm("_Z20YS__OBJ__show_shadowjjjj");
 /*TARGET 0031eb18*/
-u32 func_0031eb18(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031eb18jjjj");
-u32 func_0031eb18(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 obj_show_shadow_clear_flags(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27obj_show_shadow_clear_flagsjjjj");
+u32 obj_show_shadow_clear_flags(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r14 = (u32)((s32)0u + (-257));
     r16 = r4;
@@ -747,8 +747,8 @@ void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 void func_001c0248(void*) asm("func_001c0248");
 u8 big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 0031eb68*/
-s32 func_0031eb68(u8* p) asm("func_0031eb68");
-s32 func_0031eb68(u8* p) {
+s32 YS__ENEMY__dtor(u8* p) asm("YS__ENEMY__dtor");
+s32 YS__ENEMY__dtor(u8* p) {
     *(void**)&((SeOwner*)p)->vt = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + offsetof(SeOwner, attack_slots));  // array8_free_slots
     func_001c0248(p + offsetof(SeOwner, field_a50));
@@ -765,8 +765,8 @@ void func_001c0248(void*) asm("func_001c0248");
 u8 big_obj_dtor(void*) asm("big_obj_dtor");
 extern u8 D_0034ee08[] asm("D_0034ee08");
 /*TARGET 0031ebb0*/
-void func_0031ebb0(u8* o) asm("func_0031ebb0");
-void func_0031ebb0(u8* o) {
+void YS__ENEMY__dtor_delete(u8* o) asm("YS__ENEMY__dtor_delete");
+void YS__ENEMY__dtor_delete(u8* o) {
     *(u8**)&((SeOwner*)o)->vt = D_0034ee08;
     YS__OBJ_ATTACK__clear(o + offsetof(SeOwner, attack_slots));  // array8_free_slots
     func_001c0248(o + offsetof(SeOwner, field_a50));
@@ -987,8 +987,8 @@ namespace n0031ee68 {
     }                                                                          \
     ((LinkT*)a1)->next = 0;
 /*TARGET 0031ee68*/
-void func_0031ee68(u32 a0, u32 a1) asm("_Z13func_0031ee68jj");
-void func_0031ee68(u32 a0, u32 a1) { UNLINK_BODY(LinkNodeC0) }
+void list_unlink_off192(u32 a0, u32 a1) asm("_Z18list_unlink_off192jj");
+void list_unlink_off192(u32 a0, u32 a1) { UNLINK_BODY(LinkNodeC0) }
 }  // namespace n0031ee68
 
 // 0031eec8 (gap)
@@ -1001,8 +1001,8 @@ u32 func_0031eec8(u32 a, u16* b) { a -= *b; return a; }
 // 0031eed8 (was src/anon/auto80_199_queue.cpp)
 namespace n0031eed8 {
 /*TARGET 0031eed8*/
-void func_0031eed8(u32 self) asm("_Z13func_0031eed8j");
-void func_0031eed8(u32 self) {
+void YS__SAVEPOINT__dtor(u32 self) asm("_Z19YS__SAVEPOINT__dtorj");
+void YS__SAVEPOINT__dtor(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_003503e0();
 
@@ -1029,8 +1029,8 @@ void func_0031eed8(u32 self) {
 // 0031ef58 (was src/anon/auto80_199_queue.cpp)
 namespace n0031ef58 {
 /*TARGET 0031ef58*/
-void func_0031ef58(u32 self) asm("_Z13func_0031ef58j");
-void func_0031ef58(u32 self) {
+void YS__SAVEPOINT__dtor_delete(u32 self) asm("_Z26YS__SAVEPOINT__dtor_deletej");
+void YS__SAVEPOINT__dtor_delete(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_003503e0();
 
@@ -1187,8 +1187,8 @@ namespace n0031f168 {
 struct W1781Ent616 { u8 d[616]; };
 struct W1781Mgr616 { W1781Ent616 ent[64]; s32 list[64]; s32 count; };
 /*TARGET 0031f168*/
-W1781Ent616* func_0031f168(W1781Mgr616* m, W1781Ent616* p) asm("func_0031f168");
-W1781Ent616* func_0031f168(W1781Mgr616* m, W1781Ent616* p) {
+W1781Ent616* entry_pool_next_unused(W1781Mgr616* m, W1781Ent616* p) asm("entry_pool_next_unused");
+W1781Ent616* entry_pool_next_unused(W1781Mgr616* m, W1781Ent616* p) {
     if (p) p++; else p = m->ent;
     while (p < &m->ent[64]) {
         s32 idx = p - m->ent;

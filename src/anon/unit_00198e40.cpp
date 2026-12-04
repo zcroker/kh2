@@ -88,9 +88,9 @@ void func_00198dc0(W1530_C* p) {
 }
 }  // namespace n00198d50
 
-void func_00198e40(void* self, s32 v) { *(s32*)((char*)self + 8) = v; }
+void event_slot_set_se(void* self, s32 v) { *(s32*)((char*)self + 8) = v; }
 
-void func_00198e48(void* self, s32 v) { *(s32*)((char*)self + 12) = v; }
+void event_slot_set_bgm(void* self, s32 v) { *(s32*)((char*)self + 12) = v; }
 
 EVENT88* YS__SIGNAL_HOOK__Search(s32 a, s32 b) asm("_Z23YS__SIGNAL_HOOK__Searchjjjj");
 
@@ -106,23 +106,23 @@ void YS__EVENT__Start(u32, u32, u8*);
 void YS__JUMPER__exec(u8*, u32);
 u8 func_0019f060(u8*);
 
-void func_00198e50(EVENT88* e, u32 a, s32 b) {
+void event_slot_set_flag(EVENT88* e, u32 a, s32 b) {
     e->f10 = a;
     e->f14 = b;
 }
 
-void func_00198e60(EVENT88* e, s32 n, u32* res) {
+void event_slot_set_resources(EVENT88* e, s32 n, u32* res) {
     e->nres = n;
     e->res = res;
 }
 
-void func_00198e70(EVENT88* e, u32 id) {
+void event_slot_add_entry0(EVENT88* e, u32 id) {
     Ent198* x = &e->ents[e->nents++];
     x->type = 0;
     x->id = id;
 }
 
-void func_00198ea8(EVENT88* e, u32 id) {
+void event_slot_add_entry1(EVENT88* e, u32 id) {
     Ent198* x = &e->ents[e->nents++];
     x->type = 1;
     x->id = id;

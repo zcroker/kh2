@@ -10,7 +10,7 @@ extern u128 D_00363ce0[2];
  * the COP2 control-register access; .set noreorder keeps gas from adding a hazard nop), then the two
  * initial VIF0 qwords go to the VIF0 FIFO. The last store is written without so 2.9 puts it in
  * the jr delay slot as the original does. */
-void func_002f49c0(void)
+void sceVpu0Reset(void)
 {
     *(volatile int *)0x10003830 = 0;
     *(volatile int *)0x10003820 = 0;

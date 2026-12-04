@@ -54,8 +54,8 @@ void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 void func_001c0248(void*) asm("func_001c0248");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 0031f340*/
-void func_0031f340(u8* p) asm("func_0031f340");
-void func_0031f340(u8* p) {
+void YS__FIELDOBJ__dtor_delete(u8* p) asm("YS__FIELDOBJ__dtor_delete");
+void YS__FIELDOBJ__dtor_delete(u8* p) {
     *(void**)&((SeOwner*)p)->vt = &D_0034ee08;
     YS__OBJ_ATTACK__clear(p + offsetof(SeOwner, attack_slots));  // array8_free_slots
     func_001c0248(p + offsetof(SeOwner, field_a50));
@@ -609,8 +609,8 @@ u32 YS__WINDOW_BASE__set_select(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0031fb78 {
 u32 YS__WINDOW_BASE__set_tail(u32, u32, u32, u32) asm("_Z25YS__WINDOW_BASE__set_tailjjjj");
 /*TARGET 0031fb78*/
-u32 func_0031fb78(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031fb78jjjj");
-u32 func_0031fb78(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 ys_window_set_tail(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18ys_window_set_tailjjjj");
+u32 ys_window_set_tail(u32 a0, u32 a1, u32 a2, u32 a3) {
     return YS__WINDOW_BASE__set_tail((a0 + offsetof(WinBaseMembers, tail)), a1, a2, a3);
 }
 }  // namespace n0031fb78
@@ -711,8 +711,8 @@ void YS__WINDOW_TUTORIAL__dtor_complete(u8* p) {
 namespace n0031fd60 {
 u32 ys_window_tutorial_part_set(u32, u32, u32, u32) asm("_Z27ys_window_tutorial_part_setjjjj");
 /*TARGET 0031fd60*/
-u32 func_0031fd60(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031fd60jjjj");
-u32 func_0031fd60(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 ys_window_set_tutorial_part(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27ys_window_set_tutorial_partjjjj");
+u32 ys_window_set_tutorial_part(u32 a0, u32 a1, u32 a2, u32 a3) {
     return ys_window_tutorial_part_set((a0 + offsetof(WinBaseMembers, field_b6c)), a1, a2, a3);
 }
 }  // namespace n0031fd60
@@ -737,8 +737,8 @@ namespace n0031fdb0 {
 struct LNode_w1671 { u8 pad[0x7c]; LNode_w1671* next; };
 struct LList_w1671 { LNode_w1671* head; LNode_w1671* tail; };
 /*TARGET 0031fdb0*/
-void func_0031fdb0(LList_w1671* l, LNode_w1671* after, LNode_w1671* n) asm("func_0031fdb0");
-void func_0031fdb0(LList_w1671* l, LNode_w1671* after, LNode_w1671* n) {
+void slist_insert_after(LList_w1671* l, LNode_w1671* after, LNode_w1671* n) asm("slist_insert_after");
+void slist_insert_after(LList_w1671* l, LNode_w1671* after, LNode_w1671* n) {
     if (after == 0) {
         LNode_w1671* h = l->head;
         if (h == 0) { l->tail = n; l->head = n; n->next = 0; return; }
@@ -782,9 +782,9 @@ namespace n0031fe00 {
     *(u32 *)(a1 + (link_offset)) = 0;
 /*TARGET 0031fe00*/
 // 0031f298: LIST<YS::MAGIC>::Remove, now made by gcc in src/yasui/libys/magiclist.cpp
-void func_0031fe00(u32 a0, u32 a1) asm("_Z13func_0031fe00jj");
+void list_unlink_off124(u32 a0, u32 a1) asm("_Z18list_unlink_off124jj");
 // 0031f298: LIST<YS::MAGIC>::Remove, now made by gcc in src/yasui/libys/magiclist.cpp
-void func_0031fe00(u32 a0, u32 a1) { UNLINK_BODY(124) }
+void list_unlink_off124(u32 a0, u32 a1) { UNLINK_BODY(124) }
 }  // namespace n0031fe00
 
 // 0031fe60 (gap; copy of 0x003200f0, was src/anon/tiny_auto80_fptr4.cpp)
@@ -945,8 +945,8 @@ void func_00320088(void** p) {
 // 003200c0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n003200c0 {
 /*TARGET 003200c0*/
-void func_003200c0(u32* a0) asm("_Z13func_003200c0Pj");
-void func_003200c0(u32* a0) {
+void index_pool_init16(u32* a0) asm("_Z17index_pool_init16Pj");
+void index_pool_init16(u32* a0) {
     s32 t5 = 0;
     u32* t6 = (u32*)((u8*)a0 + 640);
     while (1) {
@@ -966,8 +966,8 @@ namespace n003200f0 {
 u32 func_0031fec0(u32, u32, u32, u32) asm("_Z13func_0031fec0jjjj");
 extern u8 D_00351100 asm("D_00351100");
 /*TARGET 003200f0*/
-u32 func_003200f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_003200f0jjjj");
-u32 func_003200f0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__ZAKO__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14YS__ZAKO__dtorjjjj");
+u32 YS__ZAKO__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00351100;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -983,8 +983,8 @@ void func_00105110(void*) asm("func_00105110");
 void func_0031fec0(void*) asm("func_0031fec0");
 extern u8 D_00351100[] asm("D_00351100");
 /*TARGET 00320118*/
-void func_00320118(u8* p) asm("func_00320118");
-void func_00320118(u8* p) {
+void YS__ZAKO__dtor_delete(u8* p) asm("YS__ZAKO__dtor_delete");
+void YS__ZAKO__dtor_delete(u8* p) {
     *(u8**)p = D_00351100;
     func_0031fec0(p);
     func_00105110(p);
@@ -1080,8 +1080,8 @@ namespace n003201e8 {
     }                                                                          \
     *(u32 *)(a1 + (link_offset)) = 0;
 /*TARGET 003201e8*/
-void func_003201e8(u32 a0, u32 a1) asm("_Z13func_003201e8jj");
-void func_003201e8(u32 a0, u32 a1) { UNLINK_BODY(24) }
+void list_unlink_off24(u32 a0, u32 a1) asm("_Z17list_unlink_off24jj");
+void list_unlink_off24(u32 a0, u32 a1) { UNLINK_BODY(24) }
 }  // namespace n003201e8
 
 // 00320248 (gap; copy of 0x002cff98, was src/anon/unit_002cf260.cpp)
@@ -1216,8 +1216,8 @@ u32 func_00320408(u32 a, u16* b) { a -= *b; return a; }
 // 00320418 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00320418 {
 /*TARGET 00320418*/
-void func_00320418(u32* a0) asm("_Z13func_00320418Pj");
-void func_00320418(u32* a0) {
+void index_pool_init8(u32* a0) asm("_Z16index_pool_init8Pj");
+void index_pool_init8(u32* a0) {
     s32 t5 = 0;
     u32* t6 = (u32*)((u8*)a0 + 160);
     while (1) {
@@ -1278,6 +1278,6 @@ namespace n00320468 {
     }                                                                          \
     *(u32 *)(a1 + (link_offset)) = 0;
 /*TARGET 00320468*/
-void func_00320468(u32 a0, u32 a1) asm("_Z13func_00320468jj");
-void func_00320468(u32 a0, u32 a1) { UNLINK_BODY(2232) }
+void list_unlink_off2232(u32 a0, u32 a1) asm("_Z19list_unlink_off2232jj");
+void list_unlink_off2232(u32 a0, u32 a1) { UNLINK_BODY(2232) }
 }  // namespace n00320468

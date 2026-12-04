@@ -310,7 +310,7 @@ void YS::STDOBJ::hook_command_image()
 extern "C" {
 void YS__STDOBJ__reset_command_image(void) { dk__COMMAND_DRAW__resetCommandImage(); }
 
-void func_00198aa8(u8* o, s32 i, s32 v, s32 id) {
+void YS__STDOBJ__set_se(u8* o, s32 i, s32 v, s32 id) {
     s32 val;
     u8* e;
     if (id == 0) {

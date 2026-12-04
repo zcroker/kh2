@@ -309,7 +309,7 @@ s32 YS__PARTRAM__get_next_exp(u32, u32) asm("YS__PARTRAM__get_next_exp");
 u8 cmstat_sum_sheet_item_field7(s32) asm("cmstat_sum_sheet_item_field7");
 u8* YS__SAVERAM_BATTLE__get_formram(u8*, u32) asm("YS__SAVERAM_BATTLE__get_formram");
 u8 func_001d5c70(u32, u8*) asm("func_001d5c70");
-u8* func_001d5c10(u32, u8*) asm("func_001d5c10");
+u8* form_level_get_entry(u32, u8*) asm("form_level_get_entry");
 u8 YS__FORM_LEVEL__GetSummonExp() asm("YS__FORM_LEVEL__GetSummonExp");
 u8* YS__FORM_LEVEL__GetSummonTable() asm("YS__FORM_LEVEL__GetSummonTable");
 extern u32 D_0035f01c asm("D_0035f01c");
@@ -367,7 +367,7 @@ void Tz__CmStat__UpdateTopListNum(void) {
         d = 0;
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x524, D_00373370, lv = inf[2]);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x544, D_00373370, func_001d5c70(v, inf));
-        nx = func_001d5c10(v, inf);
+        nx = form_level_get_entry(v, inf);
         if (nx) d = *(s32*)(nx + 4) - *(s32*)(inf + 4);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x564, D_00373370, d);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x584, D_00373370, lv + 2);
@@ -1328,8 +1328,8 @@ void CmEquip_LeaveAll() {
 namespace n002677d8 {
 void itempicdraw_reset_state(void*) asm("_Z23itempicdraw_reset_statePv");
 /*TARGET 002677d8*/
-void func_002677d8(BD_VALUE* bd) asm("_Z13func_002677d8P8BD_VALUE");
-void func_002677d8(BD_VALUE* bd) { itempicdraw_reset_state(bd); }
+void cmequip_bd_reset_itempic(BD_VALUE* bd) asm("_Z24cmequip_bd_reset_itempicP8BD_VALUE");
+void cmequip_bd_reset_itempic(BD_VALUE* bd) { itempicdraw_reset_state(bd); }
 }  // namespace n002677d8
 
 // 002677f0 (was src/anon/auto80_199_queue.cpp)
@@ -1386,10 +1386,10 @@ s32 func_002570f0(void) asm("func_002570f0");
 void Tz__ScrollBar__Create(s32, s32, s32, s32, s32, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void Tz__ItemPicDraw__SetData(s32, s32, s32, s32, s32, s32, s32) asm("Tz__ItemPicDraw__SetData");
 void store_global_and_clear_flag(u8*) asm("store_global_and_clear_flag");
-void func_002677d8(void) asm("func_002677d8");
+void cmequip_bd_reset_itempic(void) asm("cmequip_bd_reset_itempic");
 s32 func_00257070(s32) asm("func_00257070");
 s32 func_00281198(s32, s32) asm("func_00281198");
-void func_00282240(s32, s32, s32) asm("func_00282240");
+void iteminfo_build(s32, s32, s32) asm("iteminfo_build");
 void Tz__ItemInfo__MakeMsgTbl(s32, s32, s32) asm("Tz__ItemInfo__MakeMsgTbl");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
@@ -1475,9 +1475,9 @@ void Tz__CmEquip__SetupTop(void) {
     func_0028d980(w, id, D_0035ef68, D_0035ef64, D_0035f03c, 287, 288, -1, 0);
     Tz__ItemPicDraw__SetData(30015, D_0035ef68, D_0035ef64, D_0035f03c, 0, 0, 0);
     store_global_and_clear_flag(w);
-    func_002677d8();
+    cmequip_bd_reset_itempic();
     v = func_00281198(D_0035f010, func_00257070(1)) + 5;
-    func_00282240(func_00257130(), v, 0);
+    iteminfo_build(func_00257130(), v, 0);
     v = 0xc000;
     Tz__ItemInfo__MakeMsgTbl(func_00257130(), 0, 0);
     Tz__Select__SetSelectMax(D_0035f01c, func_00281f18(func_00257130()));

@@ -95,8 +95,8 @@ s32 func_00139d78(u8*) asm("func_00139d78");
 extern u8* D_0035f60c asm("D_0035f60c");
 void jiminy_leave_list_rows(void) asm("jiminy_leave_list_rows");
 void jiminy_leave_list_rows2(void) asm("jiminy_leave_list_rows2");
-void func_002a94f8(void) asm("func_002a94f8");
-void func_002a94f8(void) {
+void jmquest_rows_call_slot20(void) asm("jmquest_rows_call_slot20");
+void jmquest_rows_call_slot20(void) {
     u32 off = 0;
     for (s32 i = 9; i >= 0; i--) {
         if (func_00139d78(D_0035f60c + off)) {

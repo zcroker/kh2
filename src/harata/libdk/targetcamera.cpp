@@ -125,7 +125,7 @@ void dk__ObjCamera__stepRadiusToDefault(f32, TcCam*);
 void dk__ObjCamera__collision_2(void*, void*, void*, u32, u32);
 void dk__ObjCamera__calcEyeTarget(TcCam*, TcVec*, u32);
 void func_0013fca8(TcCam*);
-void func_001904a8(void*, YS::TARGET*);
+void YS__TARGET__get_camera_collision_pos(void*, YS::TARGET*);
 u32 func_00167f18(s32);
 void dk__ObjCamera__cancelSubjective(f32);
 u8* func_00140df0(void);
@@ -324,7 +324,7 @@ void dk::TargetCamera::checkEyeCollision(TcCam* c) {
 
 void dk::TargetCamera::update(TcCam* c) {
     u8 buf[16];
-    func_001904a8(buf, &D_0034aa70);
+    YS__TARGET__get_camera_collision_pos(buf, &D_0034aa70);
     updateTargetCamera(c, (TcVec*)buf, 0.3f);
     u32 s = func_00167f18(0);
     void* o = (void*)c->target;

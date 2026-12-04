@@ -43,7 +43,7 @@ void Panel_ctor(Panel*) asm("func_0031dd50");
 u32 func_00194908_d(void) asm("YS__AREAINFO__IsGlow");
 
 extern "C" {
-void func_0015d828(u8* p);
+void Panel_draw(u8* p);
 void func_0015d8b0(u8* p);
 void dk__Glow__create(void);
 void dk__Glow__on(void);
@@ -55,7 +55,7 @@ extern "C" {
 static inline void vcall8(u8* o) { (*(void (**)(void*))(*(u8**)o + 8))(o); }
 
 // 0x15d828 (vtable slot 1): draw.
-void func_0015d828(u8* p) {
+void Panel_draw(u8* p) {
     rect_draw(p + 16);
     vcall8(p + 544);
     u8* q = p;
@@ -164,7 +164,7 @@ void dk__Glow__create(void) {
     ((void (*)(void*))o[0])(new_var2);
 }
 
-void func_0015def8(void) {
+void Panel_createSecondActive(void) {
     void** heap = D_0034b278;
     void** o = (void**)((void* (*)(void*, u32, void*))(*(void***)heap)[0])(heap, 4928, __builtin_return_address(0));
     Panel_ctor((Panel*)o);

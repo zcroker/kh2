@@ -82,8 +82,8 @@ void ObjCamera::initRadius() {
 
 // ---- 0013fd88 from src/anon/misc_1.cpp
 namespace n0013fd88 {
-void func_0013fd88(void* self) asm("_Z13func_0013fd88Pv");
-void func_0013fd88(void* self) { *(s32*)&((ObjCamData*)self)->field_c4 = 0; }
+void dk_objcamera_clear_c4(void* self) asm("_Z21dk_objcamera_clear_c4Pv");
+void dk_objcamera_clear_c4(void* self) { *(s32*)&((ObjCamData*)self)->field_c4 = 0; }
 }  // namespace n0013fd88
 
 // ---- 0013fd90 from src/harata/libdk/objcamera.cpp
@@ -199,7 +199,7 @@ struct Ob13 { u8 p0[0x3a]; u8 x3a; u8 p3b[5]; s32 x40; u8* x44; u8 p48[4]; f32 x
 extern f32 D_004573e8 asm("D_004573e8");
 s32 YS__OBJ__can_subjective(u8*) asm("YS__OBJ__can_subjective");
 s32 func_0019c4d0(u8*) asm("func_0019c4d0");
-void func_0013fd88(Ob13*) asm("func_0013fd88");
+void dk_objcamera_clear_c4(Ob13*) asm("dk_objcamera_clear_c4");
 void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 void dk__ObjCamera__objectiveUpDown(Ob13*, In13*, f32) asm("dk__ObjCamera__objectiveUpDown");
 void dk__ObjCamera__resetToHome(Ob13*) asm("dk__ObjCamera__resetToHome");
@@ -213,7 +213,7 @@ s32 dk__ObjCamera__objective_control(Ob13* o, In13* in, f32 dt) {
   if (YS__OBJ__can_subjective(o->x44) && (in->x8 & 0x400000)) {
     o->x40 = 1;
     o->xc0 = o->x4c + 0x1.921fb4p+1f;
-    func_0013fd88(o);
+    dk_objcamera_clear_c4(o);
     { f32 c = 30.0f; f32 a = 1.0f; YS__FADE__start(o->x44 + 0x834, a, 0.0f, c); }
   } else if (in->x8 & 0x20000) {
     dk__ObjCamera__resetToHome(o);
@@ -446,7 +446,7 @@ void dk__ObjCamera__cancelSubjective(f32) asm("dk__ObjCamera__cancelSubjective")
 f32 dk__ObjCamera__getTargetYaw(u8*) asm("dk__ObjCamera__getTargetYaw");
 void dk__ObjCamera__setTargetFromObj(u8*) asm("dk__ObjCamera__setTargetFromObj");
 void dk__ObjCamera__calcEyeTarget(u8*, u8*, s32) asm("dk__ObjCamera__calcEyeTarget");
-void func_0013fd88(u8*) asm("func_0013fd88");
+void dk_objcamera_clear_c4(u8*) asm("dk_objcamera_clear_c4");
 V140 YS__OBJ__get_subjective_camera_pos(u32) asm("YS__OBJ__get_subjective_camera_pos");
 void dk__ObjCamera__calcSubjective(u8*) asm("dk__ObjCamera__calcSubjective");
 extern f32 D_004573ec asm("D_004573ec");
@@ -461,7 +461,7 @@ void dk__ObjCamera__subjective_control(ObjCamData* c, In140* in) {
         dk__ObjCamera__calcEyeTarget(p, (u8*)c->field_80, 0);
         return;
     }
-    if (in->f8 & 0x20000) func_0013fd88(p);
+    if (in->f8 & 0x20000) dk_objcamera_clear_c4(p);
     f32 k = D_00349e10;
     *(V140*)c->field_60 = YS__OBJ__get_subjective_camera_pos(c->target);
     f32 x = dk__ObjCamera__getTargetYaw(p);
@@ -497,23 +497,23 @@ static inline void copyQ(void* d, const void* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
 struct FpW55 { s32 cls; u32 sign; s32 exp; u32 pad; u64 frac; } __attribute__((aligned(16)));
-s32 func_0015ce80(void) asm("func_0015ce80");
-void func_0015ceb8(Q16*) asm("func_0015ceb8");
-void func_0015cea0(Q16*) asm("func_0015cea0");
-f32 func_0015ced0(void) asm("func_0015ced0");
-f32 func_0015cee0(void) asm("func_0015cee0");
+s32 eventcamera_is_interpolating(void) asm("eventcamera_is_interpolating");
+void eventcamera_get_saved_reference(Q16*) asm("eventcamera_get_saved_reference");
+void eventcamera_get_saved_position(Q16*) asm("eventcamera_get_saved_position");
+f32 eventcamera_get_saved_fov(void) asm("eventcamera_get_saved_fov");
+f32 eventcamera_get_saved_roll(void) asm("eventcamera_get_saved_roll");
 void dk__EventCamera__resetEventInterpolation(void) asm("dk__EventCamera__resetEventInterpolation");
 void dk__ObjCamera__copyFromEventCamera(u8* p) asm("dk__ObjCamera__copyFromEventCamera");
 void dk__ObjCamera__copyFromEventCamera(u8* p) {
-    if (!func_0015ce80()) return;
+    if (!eventcamera_is_interpolating()) return;
     Q16 t;
-    func_0015ceb8(&t);
+    eventcamera_get_saved_reference(&t);
     if ((Q16*)p != &t) copyQ(p, &t);
     u8* q = p + 16;
-    func_0015cea0(&t);
+    eventcamera_get_saved_position(&t);
     if ((Q16*)q != &t) copyQ(q, &t);
-    ((ObjCamData*)p)->field_20 = func_0015ced0();
-    ((ObjCamData*)p)->field_24 = func_0015cee0();
+    ((ObjCamData*)p)->field_20 = eventcamera_get_saved_fov();
+    ((ObjCamData*)p)->field_24 = eventcamera_get_saved_roll();
     dk__EventCamera__resetEventInterpolation();                       
 }
 }  // namespace n001407d0

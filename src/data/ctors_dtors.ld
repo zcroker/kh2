@@ -70,7 +70,7 @@
     LONG(ABSOLUTE(_ZN3v2613func_0016d280Ejjjj))  /* src/anon/unit_0016c770.cpp */
     LONG(ABSOLUTE(YS__static_init))  /* src/anon/unit_0016d2e0.cpp */
     LONG(ABSOLUTE(_ZN2YS20trap_sysobj_is_existEP8BD_VALUE))  /* src/anon/unit_0016e8f8.cpp */
-    LONG(ABSOLUTE(_Z13func_00175550jjjj))  /* src/anon/unit_00171e58.cpp */
+    LONG(ABSOLUTE(_Z21YS__trap2_static_initjjjj))  /* src/anon/unit_00171e58.cpp */
     KEEP(out/build/src/yasui/libys/player.o(.ctors))  /* _GLOBAL__I_func_00177dc8 */
     LONG(ABSOLUTE(YS__ACTION__static_init))  /* src/anon/unit_0017a8f8.cpp */
     KEEP(out/build/src/yasui/libys/friend.o(.ctors))  /* _GLOBAL__I__ZN2f021YS__FRIEND__ctor_baseEPhjj */

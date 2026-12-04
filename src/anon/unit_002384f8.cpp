@@ -72,7 +72,7 @@ static inline u64 W1699Tag(u32 nloop, u32 eop, u32 pre, u32 prim, u32 flg, u32 n
 void qwbuf_alloc(W1699Pkt*, s32) asm("qwbuf_alloc");
 void cache_buff_handle_release(W1699Pkt*) asm("cache_buff_handle_release");
 void bump_field8_alloc(W1699Pkt*, s32) asm("bump_field8_alloc");
-void func_001b80d8(W1699Pkt*) asm("func_001b80d8");
+void gif_packet_close(W1699Pkt*) asm("gif_packet_close");
 u32 rgba_modulate(u32, s32) asm("rgba_modulate");
 u32 rgba_scale_alpha(f32, u32) asm("rgba_scale_alpha");
 s32 sceDmaGetChan(s32) asm("sceDmaGetChan");
@@ -219,7 +219,7 @@ void func_00237d38(W1699Obj* obj)
     tag->tag = W1699Tag(obj->count, 1, 1, 0x15c, 0, 13);
     tag->regs = W1699Regs(0xE, 3, 0xE, 4, 3, 0xE, 4, 3, 0xE, 4, 3, 0xE, 4);
     bump_field8_alloc(&pk, obj->count * 13 + 1);
-    func_001b80d8(&pk);
+    gif_packet_close(&pk);
     if (obj->B2()) sceDmaSend(sceDmaGetChan(2), D_0035e3f0);
     cache_buff_handle_release(&pk);
 }
@@ -300,7 +300,7 @@ static inline u64 W1699Tag(u32 nloop, u32 eop, u32 pre, u32 prim, u32 flg, u32 n
 void qwbuf_alloc(W1699Pkt*, s32) asm("qwbuf_alloc");
 void cache_buff_handle_release(W1699Pkt*) asm("cache_buff_handle_release");
 void bump_field8_alloc(W1699Pkt*, s32) asm("bump_field8_alloc");
-void func_001b80d8(W1699Pkt*) asm("func_001b80d8");
+void gif_packet_close(W1699Pkt*) asm("gif_packet_close");
 u32 rgba_modulate(u32, s32) asm("rgba_modulate");
 u32 rgba_scale_alpha(f32, u32) asm("rgba_scale_alpha");
 /*TARGET 00238570*/
@@ -435,7 +435,7 @@ void YI__SPRITE___Draw(W1699Obj* obj, s32 a1, s32 a2, s32 a3, s32 a4)
     tag->tag = W1699Tag(obj->count, 1, 1, 0x15c, 0, 13);
     tag->regs = W1699Regs(0xE, 3, 0xE, 4, 3, 0xE, 4, 3, 0xE, 4, 3, 0xE, 4);
     bump_field8_alloc(&pk, obj->count * 13 + 1);
-    func_001b80d8(&pk);
+    gif_packet_close(&pk);
     cache_buff_handle_release(&pk);
 }
 }  // namespace n00238570
@@ -502,7 +502,7 @@ struct W1700Pkt {
 };
 void qwbuf_alloc(W1700Pkt*, s32) asm("qwbuf_alloc");
 void* bump_field8_alloc(W1700Pkt*, s32) asm("bump_field8_alloc");
-void func_001b80d8(W1700Pkt*) asm("func_001b80d8");
+void gif_packet_close(W1700Pkt*) asm("gif_packet_close");
 void cache_buff_handle_release(W1700Pkt*) asm("cache_buff_handle_release");
 u32 rgba_modulate(u32, s32) asm("rgba_modulate");
 u32 rgba_scale_alpha(f32, u32) asm("rgba_scale_alpha");
@@ -608,7 +608,7 @@ void YI__SPRITE___Draw2(W1700Sprite* s, s32 x, s32 y, s32 ox, s32 oy) {
     tag->r0 = 3; tag->r1 = 0xe; tag->r2 = 4; tag->r3 = 3; tag->r4 = 0xe; tag->r5 = 4;
     tag->r6 = 3; tag->r7 = 0xe; tag->r8 = 4; tag->r9 = 3; tag->r10 = 0xe; tag->r11 = 4;
     bump_field8_alloc(&pkt, s->count * 12 + 1);
-    func_001b80d8(&pkt);
+    gif_packet_close(&pkt);
     cache_buff_handle_release(&pkt);
 }
 }  // namespace n00238c90
@@ -619,8 +619,8 @@ namespace n00239230 {
 
 extern f32 D_00349e14 asm("D_00349e14");
 /*TARGET 00239230*/
-void func_00239230(u8* p) asm("func_00239230");
-void func_00239230(u8* p) { *(f32*)(p + 0x48) += D_00349e14 * *(f32*)(p + 0x44); }
+void yi_sprite_advance_time(u8* p) asm("yi_sprite_advance_time");
+void yi_sprite_advance_time(u8* p) { *(f32*)(p + 0x48) += D_00349e14 * *(f32*)(p + 0x44); }
 }  // namespace n00239230
 
 // 00239250 (was src/anon/batch_w3728_nsa.cpp)
@@ -655,7 +655,7 @@ struct W3728Vtx { s32 u, v, pad0, pad1; s32 x, y, z, adc; };
 struct W3728Quad { u64 tex0; u64 rgba; W3728Vtx v[2]; };
 void qwbuf_alloc(W3728Pkt*, s32) asm("qwbuf_alloc");
 void bump_field8_alloc(W3728Pkt*, s32) asm("bump_field8_alloc");
-void func_001b80d8(W3728Pkt*) asm("func_001b80d8");
+void gif_packet_close(W3728Pkt*) asm("gif_packet_close");
 void cache_buff_handle_release(W3728Pkt*) asm("cache_buff_handle_release");
 u32 rgba_modulate(u32, s32) asm("rgba_modulate");
 u32 rgba_scale_alpha(f32, u32) asm("rgba_scale_alpha");
@@ -723,7 +723,7 @@ void func_00239250(W3728Obj* obj, s32 x, s32 y, s32 ox, s32 oy)
     tag[1] = 0x4343e;
     tag[0] = gt;
     bump_field8_alloc(&pk, obj->num * 5 + 1);
-    func_001b80d8(&pk);
+    gif_packet_close(&pk);
     cache_buff_handle_release(&pk);
 }
 }  // namespace n00239250

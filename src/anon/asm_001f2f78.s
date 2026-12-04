@@ -121,7 +121,7 @@ func_001f2f78:
 	andi	$5,$5,0xffff
 	lui	$4,0x7000
 	ori	$6,$6,0x800
-	jal	func_001f1248
+	jal	shipoly_spline_solve
 	move	$17,$0
 	beqz	$16,.L001f31a4
 	lui	$15,%hi(D_00370184+4)
@@ -151,7 +151,7 @@ func_001f2f78:
 	nop
 	nop
 	div.s	$f12,$f12,$f0
-	jal	func_001f1408
+	jal	shipoly_spline_eval
 	addiu	$17,$17,1
 	swc1	$f21,12($16)
 	slt	$15,$17,$20
@@ -361,7 +361,7 @@ func_001f2f78:
 	andi	$5,$5,0xffff
 	lui	$4,0x7000
 	addiu	$16,$15,1
-	jal	func_001f1248
+	jal	shipoly_spline_solve
 	ori	$6,$6,0x800
 	move	$17,$0
 	beqz	$16,.L001f3544
@@ -387,7 +387,7 @@ func_001f2f78:
 	nop
 	div.s	$f12,$f12,$f20
 	cvt.s.w	$f0,$f0
-	jal	func_001f1408
+	jal	shipoly_spline_eval
 	mul.s	$f12,$f12,$f0
 	swc1	$f21,12($16)
 	lqc2	$vf27,0($16)
@@ -863,7 +863,7 @@ func_001f3ab8:
 	sll	$15,$15,0x5
 	lwc1	$f12,12($17)
 	addu	$6,$6,$15
-	jal	func_001f1488
+	jal	shipoly_line_ends
 	addiu	$7,$6,16
 	lhu	$14,6($16)
 	lbu	$12,4($16)
@@ -1339,7 +1339,7 @@ func_001f3ab8:
 	lw	$6,8($16)
 	move	$5,$16
 	sll	$18,$15,0x4
-	jal	func_001f1728
+	jal	shipoly_transform_by_mode
 	addu	$6,$6,$18
 	lbu	$15,28($17)
 	beqzl	$15,.L001f4338

@@ -304,7 +304,7 @@ extern "C" {
 s32 YS__NPC__get_start_rtn_action(void*);
 FV2e3 YS__OBJ__get_dir(void*);
 FV2e3* YS__OBJ__get_pos(void*);
-FV2e3 func_0016c2b0(void*);
+FV2e3 ys_obj_get_aim_pos(void*);
 s32 YS__OBJ__set_path(void*, s32, void*);
 s32 YS__OBJ__set_path_by_id(void*, s32);
 void YS__OBJ__create_active_path(void*, void*);
@@ -419,7 +419,7 @@ void trap_is_rtn_change_dir(BD_VALUE* bd) {
 }  // namespace Ti
 
 extern "C" void Ti__trap_get_obj_head_pos(BD_VALUE* bd) {
-    s_vec = func_0016c2b0(TOBJ(bd));
+    s_vec = ys_obj_get_aim_pos(TOBJ(bd));
     bd[0].p = &s_vec;
 }
 

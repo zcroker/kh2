@@ -229,7 +229,7 @@ void func_00188b68(void*, void*, u8) asm("func_00188b68");
 void* YS__SAVERAM_BATTLE__get_partram(void*, s32) asm("YS__SAVERAM_BATTLE__get_partram");
 s32 YS__ITEM__WhereGet(void*, s32, s32) asm("_Z18YS__ITEM__WhereGetjjjj");
 void YS__ITEM__GetBackyard(void*, s32) asm("YS__ITEM__GetBackyard");
-void func_001a39c8(void*) asm("func_001a39c8");
+void item_command_list_add(void*) asm("item_command_list_add");
 R3188* YS__ITEM_TABLE__Get(void*, s32) asm("YS__ITEM_TABLE__Get");
 s32 YS__ITEM__Get(void* a0, s32 a1, u8 a2) asm("YS__ITEM__Get");
 s32 YS__ITEM__Get(void* a0, s32 a1, u8 a2) {
@@ -247,7 +247,7 @@ A:
         switch (r->b2) {
         case 0:
             YS__PARTRAM__add_item(v, a0);
-            if (n == 1 || n == 14) func_001a39c8(a0);
+            if (n == 1 || n == 14) item_command_list_add(a0);
             break;
         case 19:
             func_00188b68(v, a0, a2);
@@ -273,7 +273,7 @@ void YS__PROGRESS__CheckPooh(s32) asm("YS__PROGRESS__CheckPooh");
 void YS__PROGRESS__CheckLM(void) asm("YS__PROGRESS__CheckLM");
 void func_001a3168(s32, s32, s32) asm("_ZN2YS4ITEM6CanGetEiii");
 void YS__ITEM__GetForm(W1925_It*) asm("YS__ITEM__GetForm");
-void func_001a39c8(s32) asm("func_001a39c8");
+void item_command_list_add(s32) asm("item_command_list_add");
 W1925_It* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 void YS__ITEM__GetBackyard(s32 id, s32 n) asm("YS__ITEM__GetBackyard");
 void YS__ITEM__GetBackyard(s32 id, s32 n)
@@ -292,7 +292,7 @@ void YS__ITEM__GetBackyard(s32 id, s32 n)
     }
     if (id == 32) YS__PROGRESS__CheckPooh(-1);
     switch (it->type) {
-    case 0: func_001a39c8(id); return;
+    case 0: item_command_list_add(id); return;
     case 21: YS__ITEM__GetForm(it); return;
     case 18:
         if (had == 0) {
@@ -473,8 +473,8 @@ u32 YS__ITEM__MakeMessage(u8* a0, u32 a1, s32 a2) {
 // 001a37e8
 namespace i16 {
 u32 YS__ITEM__MakeMessage(u32, u32, u32, u32) asm("_Z21YS__ITEM__MakeMessagejjjj");
-u32 func_001a37e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a37e8");
-u32 func_001a37e8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 item_make_message_static(u32 a0, u32 a1, u32 a2, u32 a3) asm("item_make_message_static");
+u32 item_make_message_static(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r6 = r5;
     r5 = r4;
@@ -539,7 +539,7 @@ struct W2368Arg { u8 pad[0x10]; u16 id; };
 extern u8 D_0032e020 asm("D_0032e020");
 W2368Ent* YS__SAVERAM_BATTLE__get_formram(void*, s32) asm("YS__SAVERAM_BATTLE__get_formram");
 W2368Info* YS__COMMAND_ELEM__Get(u16) asm("YS__COMMAND_ELEM__Get");
-u16 func_001a3958(s32) asm("func_001a3958");
+u16 item_take_backyard_of_kind(s32) asm("item_take_backyard_of_kind");
 void YS__ITEM__GetForm(W2368Arg* a) asm("YS__ITEM__GetForm");
 void YS__ITEM__GetForm(W2368Arg* a) {
     W2368Ent* e = YS__SAVERAM_BATTLE__get_formram(&D_0032e020, 6);
@@ -548,7 +548,7 @@ void YS__ITEM__GetForm(W2368Arg* a) {
     switch (k) {
     case 1: case 4: case 5:
         e = YS__SAVERAM_BATTLE__get_formram(&D_0032e020, k);
-        if (e->v == 0) e->v = func_001a3958(2);
+        if (e->v == 0) e->v = item_take_backyard_of_kind(2);
         break;
     }
 }
@@ -559,8 +559,8 @@ namespace i21 {
 s32 has_ansem_entry(u32) asm("_ZN2Tz6JmInfo13HasAnsemEntryEj");
 u8* item_each(void*) asm("_ZN2YS10ITEM_TABLE4EachEPKS0_");
 void YS__ITEM__ReduceBackyard(u32, s32) asm("YS__ITEM__ReduceBackyard");
-u32 func_001a3958(u32 kind) asm("func_001a3958");
-u32 func_001a3958(u32 kind)
+u32 item_take_backyard_of_kind(u32 kind) asm("item_take_backyard_of_kind");
+u32 item_take_backyard_of_kind(u32 kind)
 {
     u8* it = 0;
     while ((it = item_each(it)) != 0) {
@@ -589,8 +589,8 @@ typedef struct SA
 } SA;
 extern SA D_0032e020 asm("D_0032e020");
 u16 YS__ITEM__GetCommand(void) asm("YS__ITEM__GetCommand");
-void func_001a39c8(s32 v) asm("func_001a39c8");
-void func_001a39c8(s32 v)
+void item_command_list_add(s32 v) asm("item_command_list_add");
+void item_command_list_add(s32 v)
 {
   SA *d = &D_0032e020;
   u16 *p;

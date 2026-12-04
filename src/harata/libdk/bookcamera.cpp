@@ -89,7 +89,7 @@ void fmatrix_set_identity(M4*);
 void func_0011b720(M4*, f32);
 s32 func_00167f18(s32);
 s32 dk__ObjCamera__collision_2(V4*, V4*, V4*, s32, s32);
-BcVec func_0016c2b0(BcTarget*);
+BcVec ys_obj_get_aim_pos(BcTarget*);
 BcVec* YS__OBJ__get_pos(BcTarget*);
 s32 dk__Octree__intersectLineCamera(BcSeg*, BcVec*, f32*, s32*);
 
@@ -176,7 +176,7 @@ void dk__DangleCamera__update(BcCam* c) {
     if (!c->target->vt->IsValid(c->target)) return;
     dk__BookCamera__saveState(c);
     if (D_0034a9e8 == 1) {
-        BcVec pos = func_0016c2b0(c->target);
+        BcVec pos = ys_obj_get_aim_pos(c->target);
         BcSeg seg;
         BcVec* pa = &seg.a;
         BcVec& r = *YS__OBJ__get_pos(c->target);

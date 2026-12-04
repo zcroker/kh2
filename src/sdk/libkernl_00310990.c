@@ -173,7 +173,7 @@ int iReleaseTimerAlarm(unsigned int id)
 extern int D_00367138_i asm("D_00367138");
 extern int D_0036713c_i asm("D_0036713c");
 extern char D_01e3b308_c[] asm("D_01e3b308");
-void func_00310d80(void) { D_00367138_i = 0; D_0036713c_i = 0; memset(D_01e3b308_c, 0, 512); }
+void gp_callback_table_reset(void) { D_00367138_i = 0; D_0036713c_i = 0; memset(D_01e3b308_c, 0, 512); }
 
 /* ---- 0x310da8 (gap) */
 struct E1324 { int a; int b; int gp; int pad; };
@@ -193,7 +193,7 @@ struct E1324 *func_00310da8(struct E1324 *tbl, unsigned int n)
 }
 
 /* ---- 0x310e28 */
-int func_00310e28(int id, int a, int b)
+int gp_callback_table_set(int id, int a, int b)
 {
     struct E1324 *t, *p;
     unsigned int n;

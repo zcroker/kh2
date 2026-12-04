@@ -26,7 +26,7 @@ namespace n001614a8 {
 // 00158050: moved to src/anon/unit_00158050.cpp
 
 void func_00144450(void*) asm("func_00144450");
-void func_001616d8(void*) asm("func_001616d8");
+void fmatrix_identity_thunk(void*) asm("fmatrix_identity_thunk");
 /*TARGET 001614e8*/
 void func_001614a8(u8* p, u32 v) asm("func_001614a8");
 void func_001614a8(u8* p, u32 v) {
@@ -37,7 +37,7 @@ void func_001614a8(u8* p, u32 v) {
     *(u32*)&m->time = 0;
     *(u32*)&m->length = 0;
     func_00144450(m->field_54);
-    func_001616d8(p);
+    fmatrix_identity_thunk(p);
 }
 }  // namespace n001614a8
 
@@ -46,7 +46,7 @@ namespace n001614e8 {
 // 00158050: moved to src/anon/unit_00158050.cpp
 
 void func_00144450(void*) asm("func_00144450");
-void func_001616d8(void*) asm("func_001616d8");
+void fmatrix_identity_thunk(void*) asm("fmatrix_identity_thunk");
 /*TARGET 001614e8*/
 void dk__Motion__Motion(u8* p, u32 v) asm("dk__Motion__Motion");
 void dk__Motion__Motion(u8* p, u32 v) {
@@ -57,7 +57,7 @@ void dk__Motion__Motion(u8* p, u32 v) {
     *(u32*)&m->time = 0;
     *(u32*)&m->length = 0;
     func_00144450(m->field_54);
-    func_001616d8(p);
+    fmatrix_identity_thunk(p);
 }
 }  // namespace n001614e8
 
@@ -126,10 +126,10 @@ namespace n00161540 {
 /*TARGET 00161540*/
 // 0x0014f200: definition moved into src/anon/unit_0014ecb8.cpp
 
-void func_00161540(void* self, s32 v) asm("_Z13func_00161540Pvi");
+void dk__Motion__set_field40(void* self, s32 v) asm("_Z23dk__Motion__set_field40Pvi");
 // 0x0014f200: definition moved into src/anon/unit_0014ecb8.cpp
 
-void func_00161540(void* self, s32 v) { ((DkMotion1614*)self)->field_40 = v; }
+void dk__Motion__set_field40(void* self, s32 v) { ((DkMotion1614*)self)->field_40 = v; }
 }  // namespace n00161540
 
 // 00161548 (was src/anon/batch_w2362.cpp)
@@ -189,7 +189,7 @@ struct VObj { s32 (**vt)(...); };
 
 void* dk__Motion__getMotionData(void*) asm("dk__Motion__getMotionData");
 void dk__Motion__setBoundingBox(void*) asm("dk__Motion__setBoundingBox");
-void func_001616d8(void*) asm("func_001616d8");
+void fmatrix_identity_thunk(void*) asm("fmatrix_identity_thunk");
 /*TARGET 001615e8*/
 void dk__Motion__start(u8* p, f32 f) asm("dk__Motion__start");
 void dk__Motion__start(u8* p, f32 f) {
@@ -200,7 +200,7 @@ void dk__Motion__start(u8* p, f32 f) {
         ((FU*)&m->time)->f = f;
         m->length = (f32)((s32 (*)(VObj*))v->vt[2])(v);
         dk__Motion__setBoundingBox(p);
-        func_001616d8(p);
+        fmatrix_identity_thunk(p);
     }
 }
 }  // namespace n001615e8
@@ -233,13 +233,13 @@ void dk__Motion__addTime(u8* a0, f32 a1) {
 
     f32 f0 = m->time + a1;
     m->time = f0;
-    func_001616f0((u32)a0, f0);
+    dk__Motion__get_anim_matrix((u32)a0, f0);
 
     f32 f2 = m->length;
     f32 f1 = m->time;
     if (f2 < f1) {
         m->time = f1 - f2;
-        return func_001616f0((u32)a0, f2);
+        return dk__Motion__get_anim_matrix((u32)a0, f2);
     }
 }
 }  // namespace n00161668
@@ -251,11 +251,11 @@ void fmatrix_set_identity(void*) asm("_Z20fmatrix_set_identityPv");
 // 0015ef38: moved to src/harata/libdk/map.cpp
 // 0015f6e8: moved to src/harata/libdk/map_effect.cpp
 // 0015f700: moved to src/harata/libdk/map_effect.cpp
-void func_001616d8(BD_VALUE* bd) asm("_Z13func_001616d8P8BD_VALUE");
+void fmatrix_identity_thunk(BD_VALUE* bd) asm("_Z22fmatrix_identity_thunkP8BD_VALUE");
 // 0015ef38: moved to src/harata/libdk/map.cpp
 // 0015f6e8: moved to src/harata/libdk/map_effect.cpp
 // 0015f700: moved to src/harata/libdk/map_effect.cpp
-void func_001616d8(BD_VALUE* bd) { fmatrix_set_identity(bd); }
+void fmatrix_identity_thunk(BD_VALUE* bd) { fmatrix_set_identity(bd); }
 }  // namespace n001616d8
 
 // 001616f0 (was src/anon/batch_w62.cpp)
@@ -273,15 +273,15 @@ struct Blk64 {
     }
 };
 struct VObj6 { s32 (**vt)(VObj6*, Blk64*); };
-void func_001616d8(Blk64*) asm("func_001616d8");
+void fmatrix_identity_thunk(Blk64*) asm("fmatrix_identity_thunk");
 /*TARGET 001616f0*/
-void func_001616f0(Blk64* p) asm("func_001616f0");
-void func_001616f0(Blk64* p) {
+void dk__Motion__get_anim_matrix(Blk64* p) asm("dk__Motion__get_anim_matrix");
+void dk__Motion__get_anim_matrix(Blk64* p) {
     Blk64 b;
     VObj6* o = (VObj6*)((DkMotion1614*)p)->anim;
     if (!o) return;
     if (o->vt[6](o, &b)) {
-        func_001616d8(p);
+        fmatrix_identity_thunk(p);
         return;
     }
     *p = b;
@@ -324,7 +324,7 @@ extern u32 D_0034c772 asm("D_0034c772");
 
 // 00160d38: moved to src/harata/libdk/bgobj.cpp
 
-void func_001617c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001617c8jjjj");
+void camera_cover_disable(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20camera_cover_disablejjjj");
 // 0x0014ce78: definition moved into src/anon/unit_0014c7f0.cpp
 
 // 0014dda0: moved to src/anon/unit_0014d680.cpp
@@ -339,7 +339,7 @@ void func_001617c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001617c8jjjj");
 
 // 00160d38: moved to src/harata/libdk/bgobj.cpp
 
-void func_001617c8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void camera_cover_disable(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -382,13 +382,13 @@ extern u8 D_0034c772 asm("D_0034c772");
 u8* func_00102c18(s32, s32, void (*)(void*)) asm("func_00102c18");
 void Camera_onceCover(void*) asm("_ZN2dk6Camera9onceCoverEP4TASK");
 void kn__VU1Draw__kick(s32) asm("_Z17kn__VU1Draw__kicki");
-void func_001617c8(void) asm("func_001617c8");
+void camera_cover_disable(void) asm("camera_cover_disable");
 // Camera kick task: queue the cover task unless kicking is off, then hand the flag on.
 void f(void) asm("func_00161818");
 void f(void) {
     if (!D_0034c772) func_00102c18(3, 0x16184, Camera_onceCover);
     kn__VU1Draw__kick(D_0034c772);
-    func_001617c8();
+    camera_cover_disable();
 }
 }  // namespace g00161818
 
@@ -441,7 +441,7 @@ void dk__Camera__createEffectDestroyTask(void) {
 
 // 001618f0 (was src/anon/batch_w85.cpp)
 namespace n001618f0 {
-void func_001617c8(void) asm("func_001617c8");
+void camera_cover_disable(void) asm("camera_cover_disable");
 void func_00106998(s32) asm("func_00106998");
 void func_001069f8(s32) asm("func_001069f8");
 u8* func_00102c18(s32, s32, void (*)(void)) asm("func_00102c18");
@@ -453,14 +453,14 @@ void func_00144250(void) asm("func_00144250");
 void dk__Camera__draw_queue_flush(void) asm("dk__Camera__draw_queue_flush");
 void func_001618a0(void) asm("func_001618a0");
 void ryj__EFFECT__DrawTask(void) asm("ryj__EFFECT__DrawTask");
-void func_00167228(void) asm("func_00167228");
+void screen_effect_task(void) asm("screen_effect_task");
 void func_0015de18(void) asm("func_0015de18");
 /*TARGET 001618f0*/
 // registers this module's handlers
 void dk__Camera__createSingleCameraTask(void) asm("dk__Camera__createSingleCameraTask");
 // registers this module's handlers
 void dk__Camera__createSingleCameraTask(void) {
-    func_001617c8();
+    camera_cover_disable();
     func_00106998(0);
     func_001069f8(0);
     func_00102c18(3, 6000, func_00161818);
@@ -471,7 +471,7 @@ void dk__Camera__createSingleCameraTask(void) {
     func_00102c18(3, 49999, dk__Camera__draw_queue_flush);
     func_00102c18(3, 50000, func_001618a0);
     func_00102c18(3, 60001, ryj__EFFECT__DrawTask);
-    func_00102c18(3, 71000, func_00167228)[4] = 0;
+    func_00102c18(3, 71000, screen_effect_task)[4] = 0;
     func_00102c18(3, 65000, func_0015de18);
 }
 }  // namespace n001618f0
@@ -483,8 +483,8 @@ namespace n001619e8 {
 u32* func_00102c80(void) asm("func_00102c80");
 void TASK_MANAGER__killTasks(u32, u32, u32) asm("TASK_MANAGER__killTasks");
 /*TARGET 001619e8*/
-void func_001619e8(void) asm("func_001619e8");
-void func_001619e8(void) {
+void task_kill_group3(void) asm("task_kill_group3");
+void task_kill_group3(void) {
     TASK_MANAGER__killTasks(func_00102c80()[1], 3, 3);
 }
 }  // namespace n001619e8
@@ -520,9 +520,9 @@ namespace n00161a58 {
 extern s32 D_0034c768 asm("D_0034c768");
 /*TARGET 00161a58*/
 // Clamp to [0, 128].
-void func_00161a58(s32 v) asm("func_00161a58");
+void screen_blend_b_set_alpha(s32 v) asm("screen_blend_b_set_alpha");
 // Clamp to [0, 128].
-void func_00161a58(s32 v) {
+void screen_blend_b_set_alpha(s32 v) {
     s32 r = (v < 0) ? 0 : (v > 128 ? 128 : v);
     D_0034c768 = r;
 }
@@ -535,11 +535,11 @@ extern s32 D_0034c76c asm("D_0034c76c");
 // 0x00152598: definition moved into src/anon/unit_0014ecb8.cpp
 
 // Clamp to 0..128 and store.
-void func_00161a80(s32 v) asm("func_00161a80");
+void screen_blend_a_set_alpha(s32 v) asm("screen_blend_a_set_alpha");
 // 0x00152598: definition moved into src/anon/unit_0014ecb8.cpp
 
 // Clamp to 0..128 and store.
-void func_00161a80(s32 v) {
+void screen_blend_a_set_alpha(s32 v) {
     s32 r;
     if (v >= 0) {
         r = v;
@@ -574,7 +574,7 @@ extern u8 D_004f3b60[] asm("D_004f3b60");
 extern u8 D_004f3e70[] asm("D_004f3e70");
 extern u8 D_0034c768 asm("D_0034c768");
 extern u8 D_0034c76c asm("D_0034c76c");
-void func_0014c050(u8* s) asm("func_0014c050");
+void rect_sprite_create_packet_2(u8* s) asm("rect_sprite_create_packet_2");
 void func_002fd188(void (*fn)(void)) asm("func_002fd188");
 void func_001623d8(void) asm("func_001623d8");
 void func_001623f0(void) asm("func_001623f0");
@@ -594,12 +594,12 @@ void draw2Camera_161aa8(void)
     u8* s0;
     u8* s1;
     if (!D_004f3b50) {
-        func_0014c050(D_004f3b60);
+        rect_sprite_create_packet_2(D_004f3b60);
         D_004f3b50 = 1;
         func_002fd188(func_001623d8);
     }
     if (!D_004f3b58) {
-        func_0014c050(D_004f3e70);
+        rect_sprite_create_packet_2(D_004f3e70);
         D_004f3b58 = 1;
         func_002fd188(func_001623f0);
     }
@@ -659,18 +659,18 @@ extern u32 D_0034c774 asm("D_0034c774");
 extern u32 D_0034c778 asm("D_0034c778");
 extern u8 D_0034c771 asm("D_0034c771");
 extern f32 D_00349e10 asm("D_00349e10");
-void func_001623b0(void) asm("func_001623b0");
+void task_kill_group5(void) asm("task_kill_group5");
 void dk__Camera__createSingleCameraTask(void) asm("dk__Camera__createSingleCameraTask");
 void TASK__kill(void*) asm("TASK__kill");
-void func_00161a58(s32) asm("func_00161a58");
-void func_00161a80(s32) asm("func_00161a80");
+void screen_blend_b_set_alpha(s32) asm("screen_blend_b_set_alpha");
+void screen_blend_a_set_alpha(s32) asm("screen_blend_a_set_alpha");
 struct Fade { u32 pad; f32 t; f32 len; f32 k; };
 // Fade task step: counts t down by the frame time, drives both screen fades, ends when t reaches 0.
 void f(Fade* o) asm("func_00161c88");
 void f(Fade* o) {
     f32 t = o->t;
     if (t <= 0.0f) {
-        func_001623b0();
+        task_kill_group5();
         dk__Camera__createSingleCameraTask();
         TASK__kill(o);
         D_0034c778 = 0;
@@ -679,8 +679,8 @@ void f(Fade* o) {
     }
     s32 a = (s32)(t * o->k);
     s32 b = (s32)((o->len - t) * o->k);
-    func_00161a58(a);
-    func_00161a80(b);
+    screen_blend_b_set_alpha(a);
+    screen_blend_a_set_alpha(b);
     f32 n = o->t - D_00349e10;
     o->t = n;
     if (n <= 0.0f) D_0034c771 = 0;
@@ -693,8 +693,8 @@ extern u32 D_0034c774 asm("D_0034c774");
 extern u8 D_0034c770 asm("D_0034c770");
 extern f32 D_00349e10 asm("D_00349e10");
 void TASK__kill(void*) asm("TASK__kill");
-void func_00161a58(s32) asm("func_00161a58");
-void func_00161a80(s32) asm("func_00161a80");
+void screen_blend_b_set_alpha(s32) asm("screen_blend_b_set_alpha");
+void screen_blend_a_set_alpha(s32) asm("screen_blend_a_set_alpha");
 struct Fade { u32 pad; f32 t; f32 len; f32 k; };
 void f(Fade* o) asm("func_00161d48");
 void f(Fade* o) {
@@ -702,8 +702,8 @@ void f(Fade* o) {
     o->t = t;
     s32 a = (s32)(t * o->k);
     s32 b = (s32)((o->len - t) * o->k);
-    func_00161a58(a);
-    func_00161a80(b);
+    screen_blend_b_set_alpha(a);
+    screen_blend_a_set_alpha(b);
     if (o->t <= 0.0f) {
         D_0034c770 = 0;
         TASK__kill(o);
@@ -729,9 +729,9 @@ void TASK__kill(void*) asm("TASK__kill");
 void to_1025f8(s32, W1814Obj*) asm("to_1025f8");
 W1814Obj* func_00102c18(s32, s32, void*) asm("func_00102c18");
 W1814Cur* func_00102c80(void) asm("func_00102c80");
-void func_001619e8(void) asm("func_001619e8");
+void task_kill_group3(void) asm("task_kill_group3");
 void dk__Camera__createMultiCameraTask(void) asm("dk__Camera__createMultiCameraTask");
-void func_001623b0(void) asm("func_001623b0");
+void task_kill_group5(void) asm("task_kill_group5");
 void func_00161c88(void) asm("func_00161c88");
 void func_00161d48(void) asm("func_00161d48");
 void func_00161de0(void) asm("func_00161de0");
@@ -740,10 +740,10 @@ void dk__Camera__crossFadeStartTask(W1814Arg* a) asm("dk__Camera__crossFadeStart
 void dk__Camera__crossFadeStartTask(W1814Arg* a) {
     if (D_0034c774 != 0) {
         to_1025f8(func_00102c80()->id, D_0034c774);
-        func_001623b0();
+        task_kill_group5();
     }
     if (a->m10 == 0) {
-        func_001619e8();
+        task_kill_group3();
         dk__Camera__createMultiCameraTask();
     }
     W1814Obj* o;
@@ -896,7 +896,7 @@ void camera_set_number0_task(void) asm("camera_set_number0_task");
 void camera_set_number1_task(void) asm("camera_set_number1_task");
 void func_00161a40(void) asm("func_00161a40");
 void func_00161c70(void) asm("func_00161c70");
-void func_00167228(void) asm("func_00167228");
+void screen_effect_task(void) asm("screen_effect_task");
 void ryj__EFFECT__CalcTask(void) asm("ryj__EFFECT__CalcTask");
 void ryj__EFFECT__DrawTask(void) asm("ryj__EFFECT__DrawTask");
 void func_00106998(s32) asm("func_00106998");
@@ -919,7 +919,7 @@ void dk__Camera__createMultiCameraTask(void)
     func_00102c18(5, 50000, func_001618a0);
     func_00102c18(5, 60000, camera_set_number0_task);
     func_00102c18(5, 60001, ryj__EFFECT__DrawTask);
-    func_00102c18(5, 71000, func_00167228)[4] = 0;
+    func_00102c18(5, 71000, screen_effect_task)[4] = 0;
     func_00102c18(5, 65000, func_0015de18);
     func_00102c18(5, 90000, func_00161a40);
     func_00102c18(5, 90005, func_0014df48);
@@ -934,7 +934,7 @@ void dk__Camera__createMultiCameraTask(void)
     func_00102c18(5, 90070, func_001618a0);
     func_00102c18(5, 90079, camera_set_number1_task);
     func_00102c18(5, 90080, ryj__EFFECT__DrawTask);
-    func_00102c18(5, 90100, func_00167228)[4] = 0;
+    func_00102c18(5, 90100, screen_effect_task)[4] = 0;
     func_00102c18(5, 90110, func_0015de18);
     func_00102c18(5, 90130, func_00161c70);
 }
@@ -949,12 +949,12 @@ void TASK_MANAGER__killTasks(u32, u32, u32) asm("TASK_MANAGER__killTasks");
 
 // 0015cea0: moved to src/anon/unit_0015cdb0.cpp
 
-void func_001623b0(void) asm("func_001623b0");
+void task_kill_group5(void) asm("task_kill_group5");
 // 0x0015b780: definition moved into src/anon/unit_0015b100.cpp
 
 // 0015cea0: moved to src/anon/unit_0015cdb0.cpp
 
-void func_001623b0(void) {
+void task_kill_group5(void) {
     TASK_MANAGER__killTasks(*(u32*)((u8*)func_00102c80() + 4), 5, 5);
 }
 }  // namespace n001623b0
@@ -1079,8 +1079,8 @@ struct V4w273 {
 } __attribute__((aligned(16)));
 struct Src273 { V4w273* v[4]; s32 n; };
 /*TARGET 001626e0*/
-void func_001626e0(Src273* p, V4w273* m) asm("func_001626e0");
-void func_001626e0(Src273* p, V4w273* m) {
+void poly_to_prism_vertices(Src273* p, V4w273* m) asm("poly_to_prism_vertices");
+void poly_to_prism_vertices(Src273* p, V4w273* m) {
   if (p->n == 3) {
     m[0] = m[3] = m[6] = *p->v[0];
     m[1] = m[4] = m[7] = *p->v[1];
@@ -1230,18 +1230,18 @@ void vec3pair_to_vec4pair(u32 a0, u32 a1) {
 
 // 00162a58 (was src/anon/batch_owner1022.cpp)
 namespace n00162a58 {
-void func_00162a88(u8* p, u32 b) asm("func_00162a88");
+void sphere_from_aabbox(u8* p, u32 b) asm("sphere_from_aabbox");
 /*TARGET 00162a58*/
-void func_00162a58(u8* p, u32 b) asm("func_00162a58");
-void func_00162a58(u8* p, u32 b) { func_00162a88(p, b); }
+void sphere_from_aabbox_thunk(u8* p, u32 b) asm("sphere_from_aabbox_thunk");
+void sphere_from_aabbox_thunk(u8* p, u32 b) { sphere_from_aabbox(p, b); }
 }  // namespace n00162a58
 
 // 00162a70 (was src/anon/batch_owner1022.cpp)
 namespace n00162a70 {
-void func_00162a88(u8* p, u32 b) asm("func_00162a88");
+void sphere_from_aabbox(u8* p, u32 b) asm("sphere_from_aabbox");
 /*TARGET 00162a70*/
-void func_00162a70(u8* p, u32 b) asm("func_00162a70");
-void func_00162a70(u8* p, u32 b) { func_00162a88(p, b); }
+void sphere_from_aabbox_thunk2(u8* p, u32 b) asm("sphere_from_aabbox_thunk2");
+void sphere_from_aabbox_thunk2(u8* p, u32 b) { sphere_from_aabbox(p, b); }
 }  // namespace n00162a70
 
 // 00162a88 (was src/anon/batch_w1672.cpp)
@@ -1252,8 +1252,8 @@ struct V4w1672 { f32 v[4]; } __attribute__((aligned(16)));
 void vec3pair_to_vec4pair(V4w1672*) asm("vec3pair_to_vec4pair");
 void dk__Aabbox__getCenter(u32, u8*) asm("dk__Aabbox__getCenter");
 /*TARGET 00162a88*/
-void func_00162a88(u8* p, u32 b) asm("func_00162a88");
-void func_00162a88(u8* p, u32 b) {
+void sphere_from_aabbox(u8* p, u32 b) asm("sphere_from_aabbox");
+void sphere_from_aabbox(u8* p, u32 b) {
     V4w1672 buf[2];
     V4w1672 d;
     vec3pair_to_vec4pair(buf);
@@ -1819,11 +1819,11 @@ struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 // 0x0015ac68: definition moved into src/anon/unit_0015a810.cpp
 
 // Which side of a plane: (b - a) . n
-s32 func_00163828(const f32* a, const f32* b, const f32* n) asm("func_00163828");
+s32 plane_side_test(const f32* a, const f32* b, const f32* n) asm("plane_side_test");
 // 0x0015ac68: definition moved into src/anon/unit_0015a810.cpp
 
 // Which side of a plane: (b - a) . n
-s32 func_00163828(const f32* a, const f32* b, const f32* n) {
+s32 plane_side_test(const f32* a, const f32* b, const f32* n) {
     Q16 d;
     f32 r;
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%0)\n\tvsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%2)" : : "r"(a), "r"(b), "r"(&d) : "memory");

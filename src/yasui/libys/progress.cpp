@@ -108,7 +108,7 @@ void YS__LINK_FLAG__Check(void) asm("YS__LINK_FLAG__Check");
 void YS__CA_SHIP__ProgressCallback(s32) asm("YS__CA_SHIP__ProgressCallback");
 void YS__WORLDFLAG__ProgressCallback(s32) asm("YS__WORLDFLAG__ProgressCallback");
 void func_001c0ba0(s32) asm("func_001c0ba0");
-void func_0019ef30(void) asm("func_0019ef30");
+void ys_area_flags_clear(void) asm("ys_area_flags_clear");
 void YS__WORLDPOINT__ProgressCallback(s32) asm("YS__WORLDPOINT__ProgressCallback");
 // Sets progress flag `flag` (world = flag >> 10) and runs the flag's script.
 void W3721_SetFlag(s32 flag) {
@@ -173,7 +173,7 @@ void W3721_SetFlag(s32 flag) {
     YS__WORLDFLAG__ProgressCallback(flag);
     func_001c0ba0(flag);
     W3721_ColosseumCheck();
-    if (flag == 0x8d0) func_0019ef30();
+    if (flag == 0x8d0) ys_area_flags_clear();
     YS__WORLDPOINT__ProgressCallback(flag);
 }
 }  // namespace g1

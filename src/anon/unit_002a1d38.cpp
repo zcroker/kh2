@@ -29,7 +29,7 @@ s32 func_0023f1b0(s32) asm("func_0023f1b0");
 s32 func_0023f988(s32, s32) asm("func_0023f988");
 u8* func_002766d0(void) asm("func_002766d0");
 void func_0028dcc0(void*, void*) asm("func_0028dcc0");
-s8* func_002a1bc0(u16) asm("func_002a1bc0");
+s8* jmdiagram_info3_entry(u16) asm("jmdiagram_info3_entry");
 struct S2a1d38 { s16 a, b, c; };
 struct T2a1d38 { s8 n; s8 p1; s8 kind; u8 pad[0x4d]; struct { u16 id; u8 p[6]; } e[1]; };
 extern s32 D_0035f210 asm("D_0035f210");
@@ -63,7 +63,7 @@ void Tz__JmDiagram__UpdateGra(void) {
         u8* q = w + 0xdca0;
         do {
             u8* o = p + 0x4398;
-            YI__IMAGE__Init(q, func_0023f988(D_0035f5dc.dc, func_002a1bc0(t->e[i++].id)[1]));
+            YI__IMAGE__Init(q, func_0023f988(D_0035f5dc.dc, jmdiagram_info3_entry(t->e[i++].id)[1]));
             bool on = 1; *(bool*)(q + 400) = on;
             dk__Sprite__create(o, k, m, q, D_00374b60[idx].a, 0);
             q += 0x1a0;
@@ -169,7 +169,7 @@ extern u8* D_0035f5e8 asm("D_0035f5e8");
 extern u8 D_00347e60[] asm("D_00347e60");
 extern u8 D_00347f98[] asm("D_00347f98");
 void func_00106420(void*) asm("func_00106420");
-void func_0031acc0(void*) asm("func_0031acc0");
+void dk__Sprite__dtor_2(void*) asm("dk__Sprite__dtor_2");
 void func_00239870(void*) asm("func_00239870");
 /*TARGET 002a2010*/
 void Tz__JmTreasure__Exit(void) asm("Tz__JmTreasure__Exit");
@@ -198,9 +198,9 @@ void Tz__JmTreasure__Exit(void) {
         o2:;
         }
         Ab* a = (Ab*)(q + 0x72c0);
-        func_0031acc0(q + 0x77c0);
-        func_0031acc0(q + 0x760c);
-        func_0031acc0(q + 0x7458);
+        dk__Sprite__dtor_2(q + 0x77c0);
+        dk__Sprite__dtor_2(q + 0x760c);
+        dk__Sprite__dtor_2(q + 0x7458);
         *(u8**)(q + 0x72c0) = D_00347e60;
         func_00239870(q + 0x72d8);
         *(u8**)(q + 0x72c0) = D_00347f98;
@@ -255,7 +255,7 @@ extern Big* D_0035f5e4 asm("D_0035f5e4");
 u8* jm_parent(void) asm("_ZN2Tz6Jiminy9GetParentEv");
 u8* jm_seqtbl(void) asm("_ZN2Tz6Jiminy9GetSeqTblEv");
 u8* jm_scrbar(void) asm("_ZN2Tz6Jiminy15GetScrBarSeqTblEv");
-s32 func_002a43f0(void) asm("func_002a43f0");
+s32 menu_mode_is_7_or_26(void) asm("menu_mode_is_7_or_26");
 void Tz__JmTreasure__GetTreasureList(void) asm("Tz__JmTreasure__GetTreasureList");
 void Tz__JmTreasure__GetNaviList(void) asm("Tz__JmTreasure__GetNaviList");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
@@ -285,7 +285,7 @@ void Tz__JmTreasure__Setup(void) asm("Tz__JmTreasure__Setup");
 void Tz__JmTreasure__Setup(void) {
     u8* par = jm_parent();
     u8* seq = jm_seqtbl();
-    if (func_002a43f0()) Tz__JmTreasure__GetTreasureList();
+    if (menu_mode_is_7_or_26()) Tz__JmTreasure__GetTreasureList();
     else Tz__JmTreasure__GetNaviList();
     if (!Tz__SelHist__isExist(0)) Tz__SelHist__Create(0, -1, 0);
     s16 h[4];
@@ -329,7 +329,7 @@ void func_00287c30(void) asm("func_00287c30");
 void func_00287cc0(s32) asm("func_00287cc0");
 s32 func_00287cd0(void) asm("func_00287cd0");
 void func_00287da0(void) asm("func_00287da0");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void global_zero_4dwords(void) asm("global_zero_4dwords");
 s32 func_00288040(void) asm("func_00288040");
 void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
@@ -352,7 +352,7 @@ void Tz__JmTreasure__Control(void) {
     if (st == 2) {
         if (Tz__Jiminy__isExistParent() || Tz__Jiminy__isExistSeqTbl() || Tz__JmTreasure__isExistList()) {
             if (pad->b & 0xc1fc) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 func_002a2150();
             }
         } else if (func_00292630() == 0) {
@@ -492,7 +492,7 @@ void func_00287c30(void) asm("func_00287c30");
 void func_00287cc0(s32) asm("func_00287cc0");
 s32 func_00287cd0(void) asm("func_00287cd0");
 void func_00287da0(void) asm("func_00287da0");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void global_zero_4dwords(void) asm("global_zero_4dwords");
 s32 func_00288040(void) asm("func_00288040");
 void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
@@ -515,7 +515,7 @@ void Tz__JmTreasure__CtrlPieceInfo(void) {
     if (st == 2) {
         if (Tz__Jiminy__isExistParent() || Tz__Jiminy__isExistSeqTbl() || Tz__JmTreasure__isExistList()) {
             if (pad->b & 0xc1fc) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 func_002a2150();
             }
         } else if (func_00292630() == 0) {
@@ -772,7 +772,7 @@ struct Mgr2a2ff8 { Item2a2ff8 items[512]; Grp2a2ff8 grp[15]; s32 num; s32 x4220;
 union MgrP2a2ff8 { Mgr2a2ff8* p; u32 u; u8 c; };
 extern MgrP2a2ff8 D_0035f5e4 asm("D_0035f5e4");
 #define G2a2ff8 D_0035f5e4.p
-s32 func_002a43f0(void) asm("func_002a43f0");
+s32 menu_mode_is_7_or_26(void) asm("menu_mode_is_7_or_26");
 s32 Tz__JmTreasure__isNoneTreasureWorld(s32 i) asm("Tz__JmTreasure__isNoneTreasureWorld");
 s32 func_002954e0(s32 i) asm("func_002954e0");
 /*TARGET 002a2ff8*/
@@ -814,7 +814,7 @@ void Tz__JmTreasure__SortList(void)
         if (n % 8) G2a2ff8->grp[k].pages++;
     }
     for (i = 0; i < 15; i++) {
-        if (func_002a43f0() && Tz__JmTreasure__isNoneTreasureWorld(i)) continue;
+        if (menu_mode_is_7_or_26() && Tz__JmTreasure__isNoneTreasureWorld(i)) continue;
         if (G2a2ff8->grp[i].pages == 0) {
             if (func_002954e0(i)) G2a2ff8->grp[i].pages = 1;
         }

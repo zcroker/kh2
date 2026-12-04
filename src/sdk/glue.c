@@ -94,6 +94,6 @@ int glue_kill(int a, int b)
     return 0;
 }
 
-int func_00305e20(void) { *__errno() = 5; return -1; }
+int glue_stub_eio(void) { *__errno() = 5; return -1; }
 
-int func_00305e48(void) { *__errno() = 5; return -1; }
+int glue_stub_eio_b(void) { *__errno() = 5; return -1; }

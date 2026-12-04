@@ -18,8 +18,8 @@ int alarm_find_insert_slot(int arg0, int arg1) {
 extern void scePrintf(const char *, ...);
 extern void sceSifInitRpc(int);
 extern void sceSifExitRpc(void);
-extern int func_0030ead0(char *, int);
-int func_0030eca0(char *img);  // 0x0030eca0: definition moved into src/sdk/iopreset.c
+extern int sceSifResetIop(char *, int);
+int sceSifRebootIop(char *img);  // 0x0030eca0: definition moved into src/sdk/iopreset.c
 
 typedef struct { int a[9]; void *server; int b[22]; } CD;
 typedef struct { int a; int b; int c; int size; int d; int e; void *buf; void *rdata; int pad[4]; } Send;
@@ -41,7 +41,7 @@ extern int D_00366968[2];
 extern void func_0030f280(int, int);
 extern int func_0030f240(int, void *, int);
 extern int strlen(const char *);
-int func_0030f290(const char *name, int argc, char **argv);  // 0x0030f290: definition moved into src/sdk/libkernl_0030f290.c
+int exec_copy_args(const char *name, int argc, char **argv);  // 0x0030f290: definition moved into src/sdk/libkernl_0030f290.c
 
 typedef struct { int port; int slot; int c; int d; int e; char name[1024]; } SendDir;
 extern SendDir D_01e33530;

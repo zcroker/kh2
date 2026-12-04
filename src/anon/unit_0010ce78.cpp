@@ -205,17 +205,17 @@ struct W261E { W261Pmf f; } __attribute__((aligned(8)));
 struct W261R { u32 pfn; int d; } __attribute__((aligned(8)));
 extern W261E D_00345ad0[] asm("D_00345ad0");
 typedef int (*W261Fn)(void*);
-int func_0010cc80(void*) asm("func_0010cc80");
+int kn_friend_can_attack_target(void*) asm("kn_friend_can_attack_target");
 int func_001b58a8(void) asm("func_001b58a8");
 int check_2924_lt14(void*) asm("check_2924_lt14");
 /*TARGET 0010d188*/
 // check_2924_lt14
 
-int func_0010d188(W261A* p) asm("func_0010d188");
+int kn_friend_check_lost_target(W261A* p) asm("kn_friend_check_lost_target");
 // check_2924_lt14
 
-int func_0010d188(W261A* p) {
-    if (!func_0010cc80(p)) return 1;
+int kn_friend_check_lost_target(W261A* p) {
+    if (!kn_friend_can_attack_target(p)) return 1;
     if (func_001b58a8()) return 1;
     if (check_2924_lt14(p)) {  // check_2924_lt14
         return (p->*D_00345ad0[*(int*)((char*)p + 0xb6c) - 8].f)();

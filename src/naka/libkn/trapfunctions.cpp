@@ -53,7 +53,7 @@ void kn__EffectObserver__addEntry(void*, s32);
 s32 kn__EffectObserver__getIndex(void*, s32);
 void YS__OBJ__stop(void*, s32, f32);
 void YS__MOTION__cont_push(void*, s32, s32, f32, f32);
-s32 func_0017fdc0(void*, void*);
+s32 YS__MOTION__sync_contains(void*, void*);
 s32 YS__BTLOBJ__is_reflect_motion(void*);
 void Ts__TARGET_SEARCHER__set_check_hide_from_friend(void*, s32);
 }
@@ -299,7 +299,7 @@ void trap_friend_action_clear(BD_VALUE* bd) {
 }
 
 static void trap_2f0f58(BD_VALUE* bd) {
-    bd[0].i = func_0017fdc0(OBJ(bd) + 320, OBJ(bd + 1) + 320);
+    bd[0].i = YS__MOTION__sync_contains(OBJ(bd) + 320, OBJ(bd + 1) + 320);
 }
 
 void trap_friend_is_start_leave(BD_VALUE* bd) {

@@ -5,7 +5,7 @@ u32 kn__vrand(u32, u32, u32, u32);  // int_to_float_scaled
 u32 kn__Friend__updateTarget(u32, u32, u32, u32);
 u32 kn__Friend__equipedAbility(u32, u32, u32, u32);
 extern "C" u32 kn_Friend_getToScript(u32, u32, u32, u32) asm("_ZN2kn6Friend11getToScriptEv");
-u32 func_00112760(u32, u32, u32, u32);
+u32 kn_friend_exchange_cf4(u32, u32, u32, u32);
 u32 kn__ModelObj__destroyAnimationList(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__getUsedSize(u32, u32, u32, u32);
 u32 dmatag_add_next(u32, u32, u32, u32);
@@ -49,7 +49,7 @@ extern "C" u32 YS_OBJ_is_xyzrot(u32, u32, u32, u32) asm("_ZN2YS3OBJ9is_xyzrotEv"
 u32 YS__OBJ__is_pirate_shade(u32, u32, u32, u32);
 extern "C" u32 YS_OBJ_can_capture_control(u32, u32, u32, u32) asm("_ZN2YS3OBJ19can_capture_controlEv");
 u32 YS__OBJ__is_stop(u32, u32, u32, u32);
-u32 func_0019f670(u32, u32, u32, u32);
+u32 pair_flag_table_set_off(u32, u32, u32, u32);
 extern "C" u32 YS_OBJ_is_hover(u32, u32, u32, u32) asm("_ZN2YS3OBJ8is_hoverEv");
 u32 YS__SHEET__get_level(u32, u32, u32, u32);
 extern "C" u32 YS_EFFECT_GetSystemPax(u32, u32, u32, u32) asm("_ZN2YS6EFFECT12GetSystemPaxEv");
@@ -157,7 +157,7 @@ u32 func_001752a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001752a0: definition mo
 // 001796e8: moved to src/yasui/libys/player.cpp
 
 // 00186378: moved to src/anon/unit_00185d10.cpp
-u32 func_00186378(u32 a0, u32 a1, u32 a2, u32 a3);
+u32 ys_btlobj_set_hitback_mark(u32 a0, u32 a1, u32 a2, u32 a3);
 
 u32 func_0018f2f8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0018f2f8: definition moved into src/anon/unit_0018f140.cpp
 
@@ -207,7 +207,7 @@ u32 Tz__Layout__isChgNext(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f140: defin
 
 u32 func_0023f1b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f1b0: definition moved into src/anon/unit_0023e5d0.cpp
 
-u32 func_0023f660(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f660: definition moved into src/anon/unit_0023f5b8.cpp
+u32 laybase_get_field40(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f660: definition moved into src/anon/unit_0023f5b8.cpp
 
 u32 Tz__Munny__Set(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242478: definition moved into src/anon/unit_00242478.cpp
 
@@ -269,8 +269,8 @@ u32 __i2b(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00303fc0: definition moved into
 
 u32 SQEX__CDev__Engine__Sd__Driver__PS3__FilterPS3__UpdateParameters(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031e8e0: definition moved into src/anon/unit_0031e268.cpp
 
-u32 func_0031eb18(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031eb18: definition moved into src/anon/unit_0031e268.cpp
+u32 obj_show_shadow_clear_flags(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031eb18: definition moved into src/anon/unit_0031e268.cpp
 
-u32 func_00320938(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00320938: definition moved into src/anon/unit_00320528.cpp
+u32 YS__ACTION_FLYTORNADO__calc_movement(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00320938: definition moved into src/anon/unit_00320528.cpp
 
 u32 YS__ACTION_NMGUN__calc_movement(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321468: definition moved into src/anon/unit_00320528.cpp

@@ -72,7 +72,7 @@ PPP8AC8_CHECK(PppPObj8ac8, field_9c, 0x9c);
 PPP8AC8_CHECK(PppPObj8ac8, work, 0xa0);
 
 // Parameter of the programs that make one object from an emitter entry
-// (pppVertexApLcCreatePObject, func_001ea458).
+// (pppVertexApLcCreatePObject, ppp_create_child_pobject_u16).
 struct PppPrmCreate8ac8 {
     s32 id;                // 0x00
     u8 pad_0x4[8];

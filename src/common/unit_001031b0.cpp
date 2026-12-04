@@ -28,7 +28,7 @@ extern s32 D_0032ba20__b1 asm("D_0032ba20");
 extern u8 D_0032ba1c__b1 asm("D_0032ba1c");
 extern s32 D_0032ba64__b1 asm("D_0032ba64");
 void func_00103a40__b1(void) asm("func_00103a40");
-s32 func_001033d8__b1(s32) asm("func_001033d8");
+s32 menu_lookup_table_id__b1(s32) asm("menu_lookup_table_id");
 void func_002530f0__b1(s32) asm("Tz__CampMenu__Exit");
 void func_00242fc8__b1(s32) asm("func_00242fc8");
 void func_00103748__b1(void) asm("func_00103748");
@@ -48,7 +48,7 @@ void GUMIBATTLE__ChangeGameModeFromPause__b1(void) asm("GUMIBATTLE__ChangeGameMo
 #define D_0032ba1c D_0032ba1c__b1
 #define D_0032ba64 D_0032ba64__b1
 #define func_00103a40 func_00103a40__b1
-#define func_001033d8 func_001033d8__b1
+#define menu_lookup_table_id menu_lookup_table_id__b1
 #define Tz__CampMenu__Exit func_002530f0__b1
 #define func_00242fc8 func_00242fc8__b1
 #define func_00103748 func_00103748__b1
@@ -71,9 +71,9 @@ void MENU__exec(void)
     func_00103a40();
     cur = D_003a6a50;
     if ((u32)(cur - 100) >= 800) {
-        Tz__CampMenu__Exit(func_001033d8(cur));
+        Tz__CampMenu__Exit(menu_lookup_table_id(cur));
     } else {
-        func_00242fc8(func_001033d8(cur));
+        func_00242fc8(menu_lookup_table_id(cur));
     }
     if (D_0032ba30 == 0) {
         func_00103748();
@@ -91,7 +91,7 @@ void MENU__exec(void)
             s32 v;
             D_0032ba20 = -1;
             D_003a6a50 = -1;
-            v = func_001033d8(next);
+            v = menu_lookup_table_id(next);
             if ((u32)(next - 100) >= 800) {
                 Tz__CampMenu__Start(v, -999);
             } else {
@@ -134,7 +134,7 @@ void MENU__exec(void)
 #undef D_0032ba1c
 #undef D_0032ba64
 #undef func_00103a40
-#undef func_001033d8
+#undef menu_lookup_table_id
 #undef Tz__CampMenu__Exit
 #undef func_00242fc8
 #undef func_00103748
@@ -147,12 +147,12 @@ void MENU__exec(void)
 #undef func_001384a0
 #undef GUMIBATTLE__ChangeGameModeFromPause
 
-void func_001033d8__b2(BD_VALUE*) asm("func_001033d8");
-#define func_001033d8 func_001033d8__b2
+void menu_lookup_table_id__b2(BD_VALUE*) asm("menu_lookup_table_id");
+#define menu_lookup_table_id menu_lookup_table_id__b2
 // 0x103398: Tz::MenuBasic::GetMenuNameId(unsigned int).
 void func_00103398(BD_VALUE* bd) asm("_ZN2Tz9MenuBasic13GetMenuNameIdEj");
-void func_00103398(BD_VALUE* bd) { func_001033d8(bd); }
-#undef func_001033d8
+void func_00103398(BD_VALUE* bd) { menu_lookup_table_id(bd); }
+#undef menu_lookup_table_id
 
 
 // 0x1033b0: Tz::MenuBase::Reset(): id range 0..99 / 100..899 / 900+.
@@ -173,7 +173,7 @@ struct KeyVal { s16 key; s16 val; };
 extern KeyVal D_00369da8__b4[] asm("D_00369da8");
 #define D_00369da8 D_00369da8__b4
 // 0x1033d8: map id -> menu name id.
-s32 lookup_001033d8(void* k) asm("_Z13func_001033d8Pv");
+s32 lookup_001033d8(void* k) asm("_Z20menu_lookup_table_idPv");
 s32 lookup_001033d8(void* k) {
     s32 r = -1;
     for (s32 i = 0; D_00369da8[i].key >= 0; i++)
@@ -203,9 +203,9 @@ s32 MENU__isPauseMenu(s32 id) {
 
 extern "C" {
 void MENU__SetPauseExitCallBack__b6(s32) asm("MENU__SetPauseExitCallBack");
-void func_00103500__b6(s32) asm("func_00103500");
+void menu_set_request_id__b6(s32) asm("menu_set_request_id");
 void MENU__ClearMapJump__b6(void) asm("MENU__ClearMapJump");
-void func_00103e78__b6(void) asm("func_00103e78");
+void menu_clear_ba38__b6(void) asm("menu_clear_ba38");
 void set_global_byte1__b6(void) asm("set_global_byte1");
 u8 dk__Pause__isDisable__b6(void) asm("dk__Pause__isDisable");
 void MENU__exec__b6(void) asm("MENU__exec");
@@ -216,9 +216,9 @@ extern u8 D_0032ba28__b6 asm("D_0032ba28");
 extern s32 D_0032ba20__b6 asm("D_0032ba20");
 extern u8 D_0032ba1c__b6 asm("D_0032ba1c");
 #define MENU__SetPauseExitCallBack MENU__SetPauseExitCallBack__b6
-#define func_00103500 func_00103500__b6
+#define menu_set_request_id menu_set_request_id__b6
 #define MENU__ClearMapJump MENU__ClearMapJump__b6
-#define func_00103e78 func_00103e78__b6
+#define menu_clear_ba38 menu_clear_ba38__b6
 #define set_global_byte1 set_global_byte1__b6
 #define dk__Pause__isDisable dk__Pause__isDisable__b6
 #define MENU__exec MENU__exec__b6
@@ -233,18 +233,18 @@ void MENU__initialize(void) {
     MENU__SetPauseExitCallBack(0);  // set_hook_ptr
     D_0032b9e8.f20 = (void*)func_00103100;
     D_0032b9e8.f24 = (void*)MENU__exec;
-    func_00103500(-1);
+    menu_set_request_id(-1);
     MENU__ClearMapJump();  // clear_hook_ptr
-    func_00103e78();
+    menu_clear_ba38();
     set_global_byte1();  // set_global_byte1
     D_0032ba20 = -1;
     D_0032ba1c = dk__Pause__isDisable();  // get_global_347e08
 }
 }
 #undef MENU__SetPauseExitCallBack
-#undef func_00103500
+#undef menu_set_request_id
 #undef MENU__ClearMapJump
-#undef func_00103e78
+#undef menu_clear_ba38
 #undef set_global_byte1
 #undef dk__Pause__isDisable
 #undef MENU__exec
@@ -262,7 +262,7 @@ extern s32 D_003a6a50__b7 asm("D_003a6a50");
 #define D_0032ba20 D_0032ba20__b7
 #define D_003a6a50 D_003a6a50__b7
 // 0x103500: selects the current id; falls back to a saved slot when the id is unknown.
-void func_00103500(s32 id) {
+void menu_set_request_id(s32 id) {
     if (func_00103b38(id)) {
         if (D_0032ba20 != id) D_0032ba20 = id;
     } else {
@@ -323,7 +323,7 @@ u32 func_00103580(u32 a0, u32 a1, u32 a2, u32 a3) {
 extern "C" {
 void func_001036d0__b9(void*, u32) asm("MENU__CreateAllocator_2");
 void* func_00106178__b9(void*, u32) asm("func_00106178");
-void* func_00104288__b9(void) asm("func_00104288");
+void* gumibattle_get_allocator__b9(void) asm("gumibattle_get_allocator");
 u8* YS__CACHE_BUFF__FixAlloc__b9(u32) asm("YS__CACHE_BUFF__FixAlloc");
 extern void* D_0032ba14__b9 asm("D_0032ba14");
 extern void* D_0032ba18__b9 asm("D_0032ba18");
@@ -334,7 +334,7 @@ extern u8 D_01f18014__b9[] asm("D_01f18014");
 extern u8 D_01f4a014__b9[] asm("D_01f4a014");
 #define MENU__CreateAllocator_2 func_001036d0__b9
 #define func_00106178 func_00106178__b9
-#define func_00104288 func_00104288__b9
+#define gumibattle_get_allocator gumibattle_get_allocator__b9
 #define YS__CACHE_BUFF__FixAlloc YS__CACHE_BUFF__FixAlloc__b9
 #define D_0032ba14 D_0032ba14__b9
 #define D_0032ba18 D_0032ba18__b9
@@ -360,7 +360,7 @@ void MENU__CreateAllocator(s32 lock, void* buf) {
         D_0032ba14 = func_00106178(p, 0x40000);
         D_0032ba18 = func_00106178(p + 0x40000, 0x2e000);
     } else if (m == 2) {
-        D_0032ba14 = func_00104288();
+        D_0032ba14 = gumibattle_get_allocator();
         D_0032ba18 = 0;
     } else {
         p = YS__CACHE_BUFF__FixAlloc(0xa0000);  // alloc_align128
@@ -372,7 +372,7 @@ void MENU__CreateAllocator(s32 lock, void* buf) {
 }
 #undef MENU__CreateAllocator_2
 #undef func_00106178
-#undef func_00104288
+#undef gumibattle_get_allocator
 #undef YS__CACHE_BUFF__FixAlloc
 #undef D_0032ba14
 #undef D_0032ba18
@@ -481,12 +481,12 @@ void func_0014df88__b13(void) asm("func_0014df88");
 void func_0014e0d8__b13(void) asm("func_0014e0d8");
 void set_global_byte1__b13(void) asm("set_global_byte1");
 s32 func_001050c8__b13(void) asm("func_001050c8");
-s32 func_00104288__b13(void) asm("func_00104288");
-s32 func_00104600__b13(void) asm("func_00104600");
+s32 gumibattle_get_allocator__b13(void) asm("gumibattle_get_allocator");
+s32 gumimenu_get_allocator__b13(void) asm("gumimenu_get_allocator");
 s32 TITLE__GetAllocator__b13(void) asm("TITLE__GetAllocator");
 void save_stack_open__b13(s32) asm("save_stack_open");
 void MENU__ClearMapJump__b13(void) asm("MENU__ClearMapJump");
-void func_00103e78__b13(void) asm("func_00103e78");
+void menu_clear_ba38__b13(void) asm("menu_clear_ba38");
 void PROC__start__b13(void*) asm("PROC__start");
 void pad_lock_all__b13(void) asm("pad_lock_all");
 void TASK__kill__b13(void*) asm("TASK__kill");
@@ -505,12 +505,12 @@ extern u8 D_0032b9e8__b13[] asm("D_0032b9e8");
 #define func_0014e0d8 func_0014e0d8__b13
 #define set_global_byte1 set_global_byte1__b13
 #define func_001050c8 func_001050c8__b13
-#define func_00104288 func_00104288__b13
-#define func_00104600 func_00104600__b13
+#define gumibattle_get_allocator gumibattle_get_allocator__b13
+#define gumimenu_get_allocator gumimenu_get_allocator__b13
 #define TITLE__GetAllocator TITLE__GetAllocator__b13
 #define save_stack_open save_stack_open__b13
 #define MENU__ClearMapJump MENU__ClearMapJump__b13
-#define func_00103e78 func_00103e78__b13
+#define menu_clear_ba38 menu_clear_ba38__b13
 #define PROC__start PROC__start__b13
 #define pad_lock_all pad_lock_all__b13
 #define TASK__kill TASK__kill__b13
@@ -546,12 +546,12 @@ void MENU__pauseExecTask(void* a0)
         }
         set_global_byte1();  // set_global_byte1
         if (IsMode156(D_0032ba24)) r = func_001050c8();
-        else if (D_0032ba24 == 2) r = func_00104288();
-        else if (D_0032ba24 == 3) r = func_00104600();
+        else if (D_0032ba24 == 2) r = gumibattle_get_allocator();
+        else if (D_0032ba24 == 3) r = gumimenu_get_allocator();
         else r = TITLE__GetAllocator();
         save_stack_open(r);
         MENU__ClearMapJump();  // clear_hook_ptr
-        func_00103e78();
+        menu_clear_ba38();
     }
     PROC__start(D_0032b9e8);
     pad_lock_all();
@@ -565,12 +565,12 @@ void MENU__pauseExecTask(void* a0)
 #undef func_0014e0d8
 #undef set_global_byte1
 #undef func_001050c8
-#undef func_00104288
-#undef func_00104600
+#undef gumibattle_get_allocator
+#undef gumimenu_get_allocator
 #undef TITLE__GetAllocator
 #undef save_stack_open
 #undef MENU__ClearMapJump
-#undef func_00103e78
+#undef menu_clear_ba38
 #undef PROC__start
 #undef pad_lock_all
 #undef TASK__kill
@@ -610,7 +610,7 @@ void zero_global_byte__b15(void) asm("zero_global_byte");
 void save_stack_close__b15(void) asm("save_stack_close");
 u8 dk__Pause__isDisable__b15(void) asm("dk__Pause__isDisable");
 void ryj__EFFECT__clear_all_flag_4000000__b15(void) asm("ryj__EFFECT__clear_all_flag_4000000");
-void func_001e0328__b15(void) asm("func_001e0328");
+void global_object_pop__b15(void) asm("global_object_pop");
 void MENU__ExecMapJump__b15(void) asm("MENU__ExecMapJump");
 void pad_lock_all__b15(void) asm("pad_lock_all");
 void func_0023d368__b15(void) asm("func_0023d368");
@@ -625,7 +625,7 @@ extern u32 D_0032ba48__b15 asm("D_0032ba48");
 #define save_stack_close save_stack_close__b15
 #define dk__Pause__isDisable dk__Pause__isDisable__b15
 #define ryj__EFFECT__clear_all_flag_4000000 ryj__EFFECT__clear_all_flag_4000000__b15
-#define func_001e0328 func_001e0328__b15
+#define global_object_pop global_object_pop__b15
 #define MENU__ExecMapJump MENU__ExecMapJump__b15
 #define pad_lock_all pad_lock_all__b15
 #define func_0023d368 func_0023d368__b15
@@ -653,7 +653,7 @@ void func_00103a40(void) {
     save_stack_close();
     D_0032ba1c = dk__Pause__isDisable();  // get_global_347e08
     ryj__EFFECT__clear_all_flag_4000000();
-    func_001e0328();
+    global_object_pop();
 
     if (MENU__IsMapJump() != 0) {  // get_hook_ptr
         MENU__ExecMapJump();
@@ -678,7 +678,7 @@ void func_00103a40(void) {
 #undef save_stack_close
 #undef dk__Pause__isDisable
 #undef ryj__EFFECT__clear_all_flag_4000000
-#undef func_001e0328
+#undef global_object_pop
 #undef MENU__ExecMapJump
 #undef pad_lock_all
 #undef func_0023d368
@@ -814,7 +814,7 @@ extern s32 D_0032ba2c__b20 asm("D_0032ba2c");
 extern s32 D_0032ba24__b20 asm("D_0032ba24");
 extern Cur103ca0 D_0032ba38__b20 asm("D_0032ba38");
 void MENU__ClearMapJump__b20(void) asm("MENU__ClearMapJump");
-void func_00103e78__b20(void) asm("func_00103e78");
+void menu_clear_ba38__b20(void) asm("menu_clear_ba38");
 void dk__Field__WorldMapStart__b20(s32, u32) asm("dk__Field__WorldMapStart");
 s32 func_0014aba8__b20(void) asm("func_0014aba8");
 void func_0014aa58__b20(s32, s32, s32) asm("func_0014aa58");
@@ -826,7 +826,7 @@ void func_00104f58__b20(Loc103ca0*, s32, s32, s32, s32) asm("AREA__MapJump");
 #define D_0032ba24 D_0032ba24__b20
 #define D_0032ba38 D_0032ba38__b20
 #define MENU__ClearMapJump MENU__ClearMapJump__b20
-#define func_00103e78 func_00103e78__b20
+#define menu_clear_ba38 menu_clear_ba38__b20
 #define dk__Field__WorldMapStart dk__Field__WorldMapStart__b20
 #define func_0014aba8 func_0014aba8__b20
 #define func_0014aa58 func_0014aa58__b20
@@ -868,7 +868,7 @@ void MENU__ExecMapJump(void)
         }
         break;
     }
-    func_00103e78();
+    menu_clear_ba38();
 }
 
 // 0x103e28 (not in the layout): sets a pending warp to a location.
@@ -893,7 +893,7 @@ void func_00103e58(s32 f10, s32 c) {
 #undef D_0032ba24
 #undef D_0032ba38
 #undef MENU__ClearMapJump
-#undef func_00103e78
+#undef menu_clear_ba38
 #undef dk__Field__WorldMapStart
 #undef func_0014aba8
 #undef func_0014aa58
@@ -907,7 +907,7 @@ extern u8 D_0032ba38__b21 asm("D_0032ba38");
 #define memset memset__b21
 #define D_0032ba38 D_0032ba38__b21
 // 0x103e78: clears the pending warp.
-u32 func_00103e78(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 menu_clear_ba38(u32 a0, u32 a1, u32 a2, u32 a3) {
     return memset((u32)&D_0032ba38, 0x00000000u, 0x0000000cu, a3);
 }
 #undef memset

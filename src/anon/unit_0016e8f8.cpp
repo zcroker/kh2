@@ -429,8 +429,8 @@ extern u8 D_0032e020[] asm("D_0032e020");
 u16* YS__SAVERAM_BATTLE__get_formram(void*, s32) asm("YS__SAVERAM_BATTLE__get_formram");
 u16* YS__SAVERAM_BATTLE__get_partram(void*, u16) asm("YS__SAVERAM_BATTLE__get_partram");
 static inline __attribute__((always_inline)) u16 getK_0016f610(YsObjEntry* o) { return o->field_4c; }
-u16 func_0016f610(YsObjEntry* o, s32 a1) asm("func_0016f610");
-u16 func_0016f610(YsObjEntry* o, s32 a1) {
+u16 ys_obj_get_party_ram_value(YsObjEntry* o, s32 a1) asm("ys_obj_get_party_ram_value");
+u16 ys_obj_get_party_ram_value(YsObjEntry* o, s32 a1) {
     u16 r;
     u16* p;
     if (o->field_4e == 0) r = 0;
@@ -449,11 +449,11 @@ u16 func_0016f610(YsObjEntry* o, s32 a1) {
 
 // 0016f6a0 (from src/anon/batch_w19.cpp)
 namespace n0016f6a0 {
-void* func_0016f610(const void*, s32) asm("func_0016f610");
+void* ys_obj_get_party_ram_value(const void*, s32) asm("ys_obj_get_party_ram_value");
 void* YS__WEAPON_ENTRY__Get(u32, void*) asm("YS__WEAPON_ENTRY__Get");
 void* get_weapon_entry(const void* self, s32 i) asm("_ZNK2YS8OBJENTRY16get_weapon_entryEi");
 void* get_weapon_entry(const void* self, s32 i) {
-    void* e = func_0016f610(self, i);
+    void* e = ys_obj_get_party_ram_value(self, i);
     if (!e) return 0;
     return YS__WEAPON_ENTRY__Get(((const YsObjEntry*)self)->field_4e, e);
 }
@@ -724,7 +724,7 @@ void YS__FILE__ReadBarBack(void*, u32, void*, void*) asm("YS__FILE__ReadBarBack"
 void bar_rebase(u32) asm("bar_rebase");
 void bar_release(u32) asm("bar_release");
 void YS__CACHE_BUFF__HEADER__transfer(YsCacheHeader*) asm("YS__CACHE_BUFF__HEADER__transfer");
-void func_001755a4(void*, const void*, s32) asm("_Z13func_001755a4PvPKvi");
+void qmemmove128(void*, const void*, s32) asm("_Z11qmemmove128PvPKvi");
 extern u8 D_00170160 asm("D_00170160");
 extern YsCacheHeader* D_0034dca0 asm("D_0034dca0");
 static inline YsCacheHeader* nx16fc10(YsCacheHeader* o) { if (o == 0) return D_0034dca0; return o->next; }
@@ -758,7 +758,7 @@ void YS__CACHE_BUFF__HEADER__flush(YsCacheHeader* a) {
         if (a->size != 0) {
             a->state = 1;
             bar_release(a->field_34);
-            func_001755a4((void*)a->addr, (const void*)a->field_34, a->size);
+            qmemmove128((void*)a->addr, (const void*)a->field_34, a->size);
             bar_rebase(a->addr);
             YS__CACHE_BUFF__HEADER__transfer(a);
         }
@@ -850,8 +850,8 @@ void YS__CACHE_BUFF__HEADER__transfer(CObj* o) {
 
 // 0016ffc8 (from src/anon/batch_w24.cpp)
 namespace n0016ffc8 {
-s32 func_0016ffc8(YsCacheHeader* p) asm("func_0016ffc8");
-s32 func_0016ffc8(YsCacheHeader* p) {
+s32 ys_cache_get_priority(YsCacheHeader* p) asm("ys_cache_get_priority");
+s32 ys_cache_get_priority(YsCacheHeader* p) {
     s32 v = p->priority;
     if (v < 0 && p->type == 0) {
         s32 id = p->u38.field_38;
@@ -865,7 +865,7 @@ s32 func_0016ffc8(YsCacheHeader* p) {
 namespace n00170018 {
 extern s32 D_0034dcc0[] asm("D_0034dcc0");
 extern s32 D_0034dcc8[] asm("D_0034dcc8");
-s32 func_0016ffc8(void*) asm("func_0016ffc8");
+s32 ys_cache_get_priority(void*) asm("ys_cache_get_priority");
 static inline bool is_big(s32 id) { return id >= 10000; }
 void YS__CACHE_BUFF__HEADER__clear(YsCacheHeader* p) asm("YS__CACHE_BUFF__HEADER__clear");
 void YS__CACHE_BUFF__HEADER__clear(YsCacheHeader* p) {
@@ -877,7 +877,7 @@ void YS__CACHE_BUFF__HEADER__clear(YsCacheHeader* p) {
             if (id == D_0034dcc0[i]) { p->priority = 29000; return; }
         }
         i = 0;
-        v = func_0016ffc8(p);
+        v = ys_cache_get_priority(p);
         p->priority = v;
         for (; i < 13; i++) {
             if (v == D_0034dcc8[i]) { p->priority = i + 15400; return; }
@@ -1230,7 +1230,7 @@ void func_00170888(u32 a0) {
     }
 
     YS__CACHE_BUFF__IsFlushingList();
-    if (func_00170e18() != 0) {
+    if (ys_cache_all_priority_high() != 0) {
         return;
     }
 
@@ -1515,8 +1515,8 @@ void YS__CACHE_BUFF__WaitFlush(void* a) {
 // 00170e18 (from src/anon/auto200_999.cpp)
 namespace n00170e18 {
 extern u32 D_0034dca0 asm("D_0034dca0");
-u32 func_00170e18() asm("func_00170e18");
-u32 func_00170e18() {
+u32 ys_cache_all_priority_high() asm("ys_cache_all_priority_high");
+u32 ys_cache_all_priority_high() {
     u32 p = D_0034dca0;
     u32 ret = 1;
     if (p != 0) {

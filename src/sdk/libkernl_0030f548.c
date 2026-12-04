@@ -11,7 +11,7 @@ extern void func_0030f4e0(int, int);
 extern void func_0030f4f0(int, void *, int);
 extern int func_0030f538(int);
 extern void func_003058a0(int);
-void func_0030f548(void)
+void InitAlarm(void)
 {
     unsigned int i;
     if (*(volatile int *)0x10001810 & 0x100) return;

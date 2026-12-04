@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_00305e70,"ax",@progbits
 	.align 2
-	.globl func_00305e70
-	.type func_00305e70, @function
-	.ent func_00305e70
-func_00305e70:
+	.globl _SyncDCache
+	.type _SyncDCache, @function
+	.ent _SyncDCache
+_SyncDCache:
 	lui	$7,0xffff
 	move	$6,$0
 	ori	$7,$7,0xf000
@@ -53,5 +53,5 @@ func_00305e70:
 	nop
 	jr	$31
 	nop
-	.end func_00305e70
-	.size func_00305e70, 164
+	.end _SyncDCache
+	.size _SyncDCache, 164

@@ -13,21 +13,21 @@ typedef unsigned int w3728_u128 __attribute__((mode(TI)));
 
 // 0020efe8 (was src/anon/tiny_wrappers_more.cpp)
 namespace n0020efe8 {
-u32 func_0020edd0(u32, u32, u32, u32) asm("_Z13func_0020edd0jjjj");
+u32 ppp_data_relocate(u32, u32, u32, u32) asm("_Z17ppp_data_relocatejjjj");
 /*TARGET 0020efe8*/
-u32 func_0020efe8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0020efe8jjjj");
-u32 func_0020efe8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0020edd0(a0, ((u32)(a0) + (u32)(((u32)(*(u32*)((u32)(a0) + 60u))))), a2, a3);
+u32 ppp_data_relocate_inplace(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25ppp_data_relocate_inplacejjjj");
+u32 ppp_data_relocate_inplace(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return ppp_data_relocate(a0, ((u32)(a0) + (u32)(((u32)(*(u32*)((u32)(a0) + 60u))))), a2, a3);
 }
 }  // namespace n0020efe8
 
 // 0020f008 (was gap)
 namespace n0020f008 {
-u32 func_0020edd0(u32, u32, u32, u32) asm("_Z13func_0020edd0jjjj");
+u32 ppp_data_relocate(u32, u32, u32, u32) asm("_Z17ppp_data_relocatejjjj");
 u32 func_0020f008(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0020f008");
 u32 func_0020f008(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 b = a0 + 16;
-    return func_0020edd0(b, b + *(u32*)(b + 60), a2, a3);
+    return ppp_data_relocate(b, b + *(u32*)(b + 60), a2, a3);
 }
 }  // namespace n0020f008
 

@@ -108,8 +108,8 @@ u32 YS__AREADATA__GetUnitData(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
     return r2;
 }
 
-u32 func_00181be8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00181be8");
-u32 func_00181be8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YS__AREADATA__find_type3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__AREADATA__find_type3");
+u32 YS__AREADATA__find_type3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r6 = r4;
     r5 = (u32)((s32)0u + (3));
@@ -130,8 +130,8 @@ namespace g2 {
 u32 bar_find_named(u32 a0, u32 a1, u32 a2, u32 a3) asm("bar_find_named");
 extern u32 D_0034ecf4 asm("D_0034ecf4");
 
-u32 func_00181c28(const s8 *a0) asm("func_00181c28");
-u32 func_00181c28(const s8 *a0) {
+u32 YS__AREADATA__find_type22_by_tag(const s8 *a0) asm("YS__AREADATA__find_type22_by_tag");
+u32 YS__AREADATA__find_type22_by_tag(const s8 *a0) {
     s32 c1 = (s32)a0[1];
     s32 d3 = (s32)a0[3];
     s32 e2 = (s32)a0[2];
@@ -393,11 +393,11 @@ struct T182280 { u8 pad_0x0[0x34]; u8 field_34[0x14]; s32 a; s32 b; s32 c; u32 f
 typedef char check_T182280_field_34[(offsetof(T182280, field_34) == 0x34) ? 1 : -1];
 typedef char check_T182280_a[(offsetof(T182280, a) == 0x48) ? 1 : -1];
 T182280* signal_hook_get_or_add(s32, s32) asm("signal_hook_get_or_add");
-void func_00198e50(T182280*, u32, s32) asm("func_00198e50");
+void event_slot_set_flag(T182280*, u32, s32) asm("event_slot_set_flag");
 void func_0019ef90_x8227(void*, u8*) asm("func_0019ef90");
-void func_00198e40(T182280*, s32) asm("func_00198e40");
-void func_00198e48(T182280*, s32) asm("func_00198e48");
-void func_00198e60(T182280*, s32, u8*) asm("func_00198e60");
+void event_slot_set_se(T182280*, s32) asm("event_slot_set_se");
+void event_slot_set_bgm(T182280*, s32) asm("event_slot_set_bgm");
+void event_slot_set_resources(T182280*, s32, u8*) asm("event_slot_set_resources");
 
 void YS__AREADATA__SETINDEX__signal_hook(void* unused, u8* p) asm("YS__AREADATA__SETINDEX__signal_hook");
 void YS__AREADATA__SETINDEX__signal_hook(void* unused, u8* p) {
@@ -407,7 +407,7 @@ void YS__AREADATA__SETINDEX__signal_hook(void* unused, u8* p) {
     while (p < end) {
         switch (((AreaUnitSubCode*)p)->op) {
         case 0:
-            func_00198e50(o, ((AreaUnitSubCode*)p)->word, ((AreaUnitSubCode*)p)->arg);
+            event_slot_set_flag(o, ((AreaUnitSubCode*)p)->word, ((AreaUnitSubCode*)p)->arg);
             p += 8;
             break;
         case 1:
@@ -415,11 +415,11 @@ void YS__AREADATA__SETINDEX__signal_hook(void* unused, u8* p) {
             p += 16;
             break;
         case 2:
-            func_00198e40(o, ((AreaUnitSubCode*)p)->arg);
+            event_slot_set_se(o, ((AreaUnitSubCode*)p)->arg);
             p += 4;
             break;
         case 3:
-            func_00198e48(o, ((AreaUnitSubCode*)p)->arg);
+            event_slot_set_bgm(o, ((AreaUnitSubCode*)p)->arg);
             p += 4;
             break;
         case 4:
@@ -431,7 +431,7 @@ void YS__AREADATA__SETINDEX__signal_hook(void* unused, u8* p) {
             p += 4;
             break;
         case 6:
-            func_00198e60(o, ((AreaUnitSubCode*)p)->arg, (u8*)&((AreaUnitSubCode*)p)->word);
+            event_slot_set_resources(o, ((AreaUnitSubCode*)p)->arg, (u8*)&((AreaUnitSubCode*)p)->word);
             p = p + ((AreaUnitSubCode*)p)->arg * 4 + 4;
             break;
         case 7:

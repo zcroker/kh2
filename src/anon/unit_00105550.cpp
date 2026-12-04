@@ -63,14 +63,14 @@ s32 longjmp_qregs(void* a0) {
 
 // 00105620 (was src/anon/batch_w88.cpp)
 namespace n00105620 {
-u32 wtarget_00105620(u32, u32, u32, u32) asm("_Z16wtarget_00105620jjjj");
+u32 swap_context_qregs(u32, u32, u32, u32) asm("_Z18swap_context_qregsjjjj");
 /*TARGET 00105620*/
 // extern "C"
 
-u32 wtarget_00105620(u32 a, u32 b, u32, u32) asm("_Z16wtarget_00105620jjjj");
+u32 swap_context_qregs(u32 a, u32 b, u32, u32) asm("_Z18swap_context_qregsjjjj");
 // extern "C"
 
-u32 wtarget_00105620(u32 a, u32 b, u32, u32) {
+u32 swap_context_qregs(u32 a, u32 b, u32, u32) {
     u32 save = a;
     u32 load = b;
     asm volatile(

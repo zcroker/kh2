@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_00306600,"ax",@progbits
 	.align 2
-	.globl func_00306600
-	.type func_00306600, @function
-	.ent func_00306600
-func_00306600:
+	.globl iSuspendThread
+	.type iSuspendThread, @function
+	.ent iSuspendThread
+iSuspendThread:
 	addiu	$29,$29,-32
 	sd	$31,16($29)
 	sd	$16,0($29)
@@ -52,5 +52,5 @@ func_00306600:
 	ld	$16,0($29)
 	jr	$31
 	addiu	$29,$29,32
-	.end func_00306600
-	.size func_00306600, 152
+	.end iSuspendThread
+	.size iSuspendThread, 152

@@ -2033,11 +2033,11 @@ void func_002aceb0(void) asm("func_002aceb0");
 // 002e9b58: moved to src/anon/unit_002e9a00.cpp
 
 // Accumulates two counters and returns their ratio as a percentage.
-s32 wtarget_002ad018(u32, u32, u32, u32) asm("_Z16wtarget_002ad018jjjj");
+s32 jmcomplete_get_percent(u32, u32, u32, u32) asm("_Z22jmcomplete_get_percentjjjj");
 // 002e9b58: moved to src/anon/unit_002e9a00.cpp
 
 // Accumulates two counters and returns their ratio as a percentage.
-s32 wtarget_002ad018(u32, u32, u32, u32) {
+s32 jmcomplete_get_percent(u32, u32, u32, u32) {
     if (D_0035f620 == 0) Tz__JmComplete__Init();
     Tz__JmComplete__CheckAll();
     u32 a, b;

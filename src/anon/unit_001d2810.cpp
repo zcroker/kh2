@@ -107,11 +107,11 @@ void YS__PRIZE_TR__dtor_delete(void** p) {
 namespace n001d2930 {
 extern void* D_00352668 asm("D_00352668");
 extern const f32 D_0036e3d0_x asm("D_0036e3d0");
-void func_001a5420(void*, const void*, void*) asm("func_001a5420");
+void prize_appear_scattered(void*, const void*, void*) asm("prize_appear_scattered");
 void YS__PRIZE_TR__Scatter(void* a, s32 n) asm("YS__PRIZE_TR__Scatter");
 void YS__PRIZE_TR__Scatter(void* a, s32 n) {
     if (D_00352668) {
-        for (s32 i = 0; i < n; i++) func_001a5420(D_00352668, &D_0036e3d0_x, a);
+        for (s32 i = 0; i < n; i++) prize_appear_scattered(D_00352668, &D_0036e3d0_x, a);
     }
 }
 }  // namespace n001d2930

@@ -110,12 +110,12 @@ void Tz__HECO__UpdateScore(void) {
 
 // 002474e0 (was src/anon/auto80_199_queue.cpp)
 namespace n002474e0 {
-u32 func_002469a0(u32 a0) asm("_Z13func_002469a0j");
+u32 heco_nth_enabled_index(u32 a0) asm("_Z22heco_nth_enabled_indexj");
 /*TARGET 002474e0*/
 u32 func_002474e0(u32 a0) asm("_Z13func_002474e0j");
 u32 func_002474e0(u32 a0) {
     u32 s1 = 0;
-    u32 s0 = func_002469a0(a0);
+    u32 s0 = heco_nth_enabled_index(a0);
     if (func_00246840() != 0) {
         s0 = *((u8*)((u32)&D_00371cb0 + s0));
     } else {
@@ -162,7 +162,7 @@ s32 func_00192b30(s32) asm("func_00192b30");
 void func_00192c90(s32, u8*) asm("func_00192c90");
 s32 func_00192c40(s32, u8*) asm("func_00192c40");
 s32 func_0023aa98(void*) asm("func_0023aa98");
-s32 func_002469a0(s32) asm("func_002469a0");
+s32 heco_nth_enabled_index(s32) asm("heco_nth_enabled_index");
 s32 func_00246840(void) asm("func_00246840");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
 u32 func_0028af88(s32) asm("func_0028af88");
@@ -204,7 +204,7 @@ void Tz__HECO__UpdateMaker(u8 flag) {
             YS__MESSAGE__Sprintf(buf + func_00192c40(func_00192048(19468), buf), D_00371ac0, c + 1);
         }
         s32 v = func_0023aa98(D_0035ed40 + sel * 408 + 7872);
-        k = func_002469a0(sel);
+        k = heco_nth_enabled_index(sel);
         cnt = (func_00246840() ? D_00371cc0 : D_00371cb8)[k];
         func_00138c68(e, (s32)((f32)v / (f32)(cnt - 1) * (f32)c), 0);
     } else {
@@ -233,7 +233,7 @@ extern u8 D_00371cc0[] asm("D_00371cc0");
 Pad24* func_00167f18(s32) asm("func_00167f18");
 s32 func_002891e8(void*) asm("func_002891e8");
 s32 func_002474e0(s32) asm("func_002474e0");
-s32 func_002469a0(s32) asm("func_002469a0");
+s32 heco_nth_enabled_index(s32) asm("heco_nth_enabled_index");
 s32 func_00246840(void) asm("func_00246840");
 Info24* func_001d56c8(u32) asm("func_001d56c8");
 /*TARGET 00247870*/
@@ -245,7 +245,7 @@ bool Tz__HECO__MoveMaker(u8 down)
     Pad24* pad = func_00167f18(0);
     s32 h = func_002891e8(D_0035ed20);
     if (!func_002474e0(h)) return 0;
-    s32 i = func_002469a0(h);
+    s32 i = heco_nth_enabled_index(h);
     u32 id = (func_00246840() ? D_00371cb0 : D_00371ca8)[i];
     Info24* info = func_001d56c8(id);
     s32 max = (func_00246840() ? D_00371cc0 : D_00371cb8)[i];
@@ -291,7 +291,7 @@ extern u32 D_0035ed28 asm("D_0035ed28");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 s32 func_0028afa8(void*) asm("func_0028afa8");
 u8* func_002891b8(void*, s32) asm("func_002891b8");
-s32 func_002469a0(s32) asm("func_002469a0");
+s32 heco_nth_enabled_index(s32) asm("heco_nth_enabled_index");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00139648(u8*) asm("func_00139648");
 s32 func_0023aa18(u8*) asm("func_0023aa18");
@@ -311,7 +311,7 @@ void Tz__HECO__CreateNewMark(void) {
         u8* nd = func_002891b8(D_0035ed20, i);
         u8* sub = nd + 24;
         s32 m = D_0035ed44;
-        u8 on = (m >> func_002469a0(i)) & 1;
+        u8 on = (m >> heco_nth_enabled_index(i)) & 1;
         if (on) {
             func_0028d8c0(D_0035ed34 + i * 408, id, 0, 0, D_0035ed28, 83, -1, 0);
             func_0028dcc0(D_0035ed34 + i * 408, nd);
@@ -355,7 +355,7 @@ extern s8 D_0035ed44 asm("D_0035ed44");
 struct E408 { u8 pad[388]; s32 st; u8 pad2[16]; };
 extern E408* D_0035ed34 asm("D_0035ed34");
 s32 func_002891e8(void*) asm("func_002891e8");
-s32 func_002469a0(s32) asm("func_002469a0");
+s32 heco_nth_enabled_index(s32) asm("heco_nth_enabled_index");
 s32 func_00139d78(void*) asm("func_00139d78");
 s32 func_00246840(void) asm("func_00246840");
 void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
@@ -363,7 +363,7 @@ void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
 void heco_mark_current_seen(void) asm("heco_mark_current_seen");
 void heco_mark_current_seen(void) {
     s32 a = func_002891e8(D_0035ed20);
-    s32 b = func_002469a0(a);
+    s32 b = heco_nth_enabled_index(a);
     bool off = !((D_0035ed44 >> b) & 1);
     if (off) return;
     if (func_00139d78(&D_0035ed34[a])) {
@@ -401,7 +401,7 @@ extern u8 D_0035ed68 asm("D_0035ed68");
 extern u8 D_0035ed69 asm("D_0035ed69");
 void func_00287b18(s32, s32) asm("func_00287b18");
 s32 Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
-void func_002889f0(s32, s32, s32) asm("func_002889f0");
+void select_init_with_tables(s32, s32, s32) asm("select_init_with_tables");
 void func_00288f48(s32, s32, s32, s32, s32) asm("func_00288f48");
 void Tz__SmHelpMsg__SmHelpMsg(void*) asm("Tz__SmHelpMsg__SmHelpMsg");
 void Tz__MenuCursor__SetPri(s32, s32) asm("Tz__MenuCursor__SetPri");
@@ -415,10 +415,10 @@ void Tz__MUMI__Init(void) {
     void* p;
     func_00287b18(2, 3);
     h = Tz__Select__Alloc(56);
-    func_002889f0(h, 3, 1);
+    select_init_with_tables(h, 3, 1);
     D_0035ed4c = h;
     h = Tz__Select__Alloc(56);
-    func_002889f0(h, 2, 0);
+    select_init_with_tables(h, 2, 0);
     D_0035ed50 = h;
     func_00288f48(h, 64, 128, 0, 0);
     D_0035ed54 = 0;

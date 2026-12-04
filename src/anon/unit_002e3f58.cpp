@@ -138,7 +138,7 @@ namespace n002e40a8 {
 
 // 002e3be8: moved to src/anon/unit_002e2f08.cpp
 
-void func_002e40a8(u32 a0, u32 a1) asm("_Z13func_002e40a8jj");
+void quat_copy(u32 a0, u32 a1) asm("_Z9quat_copyjj");
 // 0x002e13d8: definition moved into src/anon/unit_002de3c8.cpp
 
 // 002e3980: moved to src/anon/unit_002e2f08.cpp
@@ -149,7 +149,7 @@ void func_002e40a8(u32 a0, u32 a1) asm("_Z13func_002e40a8jj");
 
 // 002e3be8: moved to src/anon/unit_002e2f08.cpp
 
-void func_002e40a8(u32 a0, u32 a1) {
+void quat_copy(u32 a0, u32 a1) {
     f32* s = (f32*)a1;
     f32* d = (f32*)a0;
     f32 x = s[0];
@@ -333,9 +333,9 @@ void gap_002e4520(f32* q) {
 namespace n002e4588 {
 /*TARGET 002e4588*/
 // 0x002e0be0: definition moved into src/anon/unit_002de3c8.cpp
-f32* func_002e4588(f32* m, f32* q) asm("func_002e4588");
+f32* quat_to_matrix(f32* m, f32* q) asm("quat_to_matrix");
 // 0x002e0be0: definition moved into src/anon/unit_002de3c8.cpp
-f32* func_002e4588(f32* m, f32* q) {
+f32* quat_to_matrix(f32* m, f32* q) {
   m[0] = 1.0f - (q[1] * q[1] + q[2] * q[2]) * 2.0f;
   m[1] = (q[0] * q[1] + q[3] * q[2]) * 2.0f;
   m[2] = (q[0] * q[2] - q[3] * q[1]) * 2.0f;
@@ -378,7 +378,7 @@ Qt* quat_mul(Qt* o, Qt* a, Qt* b) {
 // 002e47a8 (was src/anon/batch_w3754.cpp)
 namespace n002e47a8 {
 struct Q1987 { f32 x, y, z, w; } __attribute__((aligned(16)));
-void func_002e40a8(Q1987*, Q1987*) asm("func_002e40a8");
+void quat_copy(Q1987*, Q1987*) asm("quat_copy");
 f32 vec4_dot_2(Q1987*, Q1987*) asm("vec4_dot_2");
 void vec4_scale(Q1987*, f32) asm("vec4_scale");
 void obj_init_floats_b(Q1987*) asm("obj_init_floats_b");
@@ -394,7 +394,7 @@ Q1987* quat_slerp(Q1987* out, Q1987* a, Q1987* b, f32 tp)
     f32 t; f32 u; f32 s0; f32 s; f32 s1;
     f32 c, om;
     t = tp;
-    func_002e40a8(&q, b);
+    quat_copy(&q, b);
     if (vec4_dot_2(a, &q) < 0.0f) {
         // identical arms on t (here and in the else below): merged after reload, they only add uses of t
         if (t == 0.0f) vec4_scale(&q, -1.0f); else vec4_scale(&q, -1.0f);

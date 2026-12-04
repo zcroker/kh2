@@ -1879,7 +1879,7 @@ u32 kn__Vif1PacketBuffer__addGsDirectPacket_2(u32 a0, u32 a1, u32 a2, u32 a3, u3
 
 // 001337f0 (was src/anon/batch_w28.cpp)
 namespace n001337f0 {
-u8* wtarget_001337f0(u32, u32, u32, u32) asm("_Z16wtarget_001337f0jjjj");
+u8* kn_vif1_packet_add_direct(u32, u32, u32, u32) asm("_Z25kn_vif1_packet_add_directjjjj");
 // Initialise a fixed descriptor when called with (1, 0xffff).
 // 00103080: static initialiser, now made by gcc in src/common/title.cpp
 
@@ -1887,8 +1887,8 @@ u8* wtarget_001337f0(u32, u32, u32, u32) asm("_Z16wtarget_001337f0jjjj");
 struct Pk { u16 h0; u8 b2; u8 b3; u32 f4; u32 f8; u32 fc; };
 union PkCursor { Pk* p; u32 w; u16 h; };
 /*TARGET 001337f0*/
-u8* wtarget_001337f0(u32 a, u32 n, u32 c, u32) asm("_Z16wtarget_001337f0jjjj");
-u8* wtarget_001337f0(u32 a, u32 n, u32 c, u32) {
+u8* kn_vif1_packet_add_direct(u32 a, u32 n, u32 c, u32) asm("_Z25kn_vif1_packet_add_directjjjj");
+u8* kn_vif1_packet_add_direct(u32 a, u32 n, u32 c, u32) {
     PkCursor* cur = (PkCursor*)a;
     cur->p->b2 = 0;
     cur->p->f8 = c;
@@ -2131,11 +2131,11 @@ u32 kn__Vif1PacketBuffer__addGsDirectPacket(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00133ba0 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00133ba0 {
-u32 func_001337f0(u32, u32, u32, u32) asm("_Z13func_001337f0jjjj");
+u32 kn_vif1_packet_add_direct(u32, u32, u32, u32) asm("_Z25kn_vif1_packet_add_directjjjj");
 /*TARGET 00133ba0*/
 u32 forward_sub24_to_1337f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23forward_sub24_to_1337f0jjjj");
 u32 forward_sub24_to_1337f0(u32 a0, u32 a1, u32 a2, u32 a3) {  // forward_sub24_to_1337f0
-    return func_001337f0(((u32)(a0) + 24u), a1, a2, a3);
+    return kn_vif1_packet_add_direct(((u32)(a0) + 24u), a1, a2, a3);
 }
 }  // namespace n00133ba0
 

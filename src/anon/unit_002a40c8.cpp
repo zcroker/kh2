@@ -19,7 +19,7 @@ namespace n002a3ba8 {
 u8* func_002766d0(void) asm("func_002766d0");
 s32 func_00276c38(s32) asm("func_00276c38");
 s32 func_00276c18(void) asm("func_00276c18");
-s32 func_002a43f0(void) asm("func_002a43f0");
+s32 menu_mode_is_7_or_26(void) asm("menu_mode_is_7_or_26");
 void memset(void*, s32, s32) asm("memset");
 void func_0028d980(u8*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 s32 func_0023aa78(u8*) asm("func_0023aa78");
@@ -114,7 +114,7 @@ void Tz__JmTreasure__CreateList(void)
         func_0028dcc0(o, seq);
         u8* q = p + 0x7470;
         func_001395f8(o);
-        ((Obj*)o)->x198 = (u8*) func_00192048(func_002a43f0() ? 0x4a11 : 0x4a13);
+        ((Obj*)o)->x198 = (u8*) func_00192048(menu_mode_is_7_or_26() ? 0x4a11 : 0x4a13);
         x = func_0023aa18(q);
         y = func_0023aa38(q);
         s32 col = func_00276c38(2);
@@ -299,10 +299,10 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 /*TARGET 002a43f0*/
 // 0x00288c20: definition moved into src/anon/unit_00288b00.cpp
 
-s32 func_002a43f0(void) asm("func_002a43f0");
+s32 menu_mode_is_7_or_26(void) asm("menu_mode_is_7_or_26");
 // 0x00288c20: definition moved into src/anon/unit_00288b00.cpp
 
-s32 func_002a43f0(void) {
+s32 menu_mode_is_7_or_26(void) {
     s32 v = func_00287bc0();
     s32 r = 0;
     if (v == 7 || v == 26) r = 1;
@@ -312,11 +312,11 @@ s32 func_002a43f0(void) {
 
 // 002a4430 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002a4430 {
-u32 func_002a4430() asm("func_002a4430");
+u32 menu_mode_is_8_or_33() asm("menu_mode_is_8_or_33");
 u32 func_00287bc0(...) asm("func_00287bc0");
 /*TARGET 002a4430*/
-u32 func_002a4430() asm("func_002a4430");
-u32 func_002a4430() {
+u32 menu_mode_is_8_or_33() asm("menu_mode_is_8_or_33");
+u32 menu_mode_is_8_or_33() {
     u32 v0 = func_00287bc0();
     return (v0 == 8 || v0 == 33) ? 1u : 0u;
 }

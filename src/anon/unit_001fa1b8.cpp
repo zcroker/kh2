@@ -401,7 +401,7 @@ void pppKeLnsClm(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
             u32 t7c = t5c + t3off;
             if (t7c != oldp) {
                 u32 a2c = s0->field_16;
-                func_0021f908((u32)s1, t7c, a2c);
+                ke_osc_set_init((u32)s1, t7c, a2c);
             }
         }
 

@@ -114,7 +114,7 @@ s32 func_001917c0(void) asm("func_001917c0");
 f32 func_00114370(void*) asm("func_00114370");
 s32 is_field912_set(W2043a_Obj*) asm("is_field912_set");
 void kn__Friend__searchEnemy(W2043a_Obj*) asm("kn__Friend__searchEnemy");
-s32 func_0010d188(W2043a_Obj*) asm("func_0010d188");
+s32 kn_friend_check_lost_target(W2043a_Obj*) asm("kn_friend_check_lost_target");
 extern u32 D_00341708 asm("D_00341708");
 s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) asm("_Z24kn__Friend__updateTargetjjjj");
 /*TARGET 0010e130*/
@@ -136,7 +136,7 @@ s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) {
     }
     if (!(o->flags & 0x20000) && d < *(f32*)((u8*)o + 0xbac)) o->flags |= 0x40;
     if (func_001917c0()) {
-        if (a1 || (!is_field912_set(o) && !(o->flags & 0x10000) && func_0010d188(o))) kn__Friend__searchEnemy(o);
+        if (a1 || (!is_field912_set(o) && !(o->flags & 0x10000) && kn_friend_check_lost_target(o))) kn__Friend__searchEnemy(o);
         W2043a_Hdl* h = &o->h;
         s32 ok = 0;
         if (func_00190140(h)) ok = h->p != 0;
@@ -289,8 +289,8 @@ namespace n0010e6e0 {
 // ---- 0x10e6e0: probe at three heights; returns the agreeing result ----
 s32 YS__OBJ__check_step(void*, s32, f32, f32, f32) asm("YS__OBJ__check_step");
 /*TARGET 0010e6e0*/
-s32 func_0010e6e0(u8* p, s32 a, f32 x, f32 y, f32 z) asm("func_0010e6e0");
-s32 func_0010e6e0(u8* p, s32 a, f32 x, f32 y, f32 z) {
+s32 kn_friend_check_step_3_heights(u8* p, s32 a, f32 x, f32 y, f32 z) asm("kn_friend_check_step_3_heights");
+s32 kn_friend_check_step_3_heights(u8* p, s32 a, f32 x, f32 y, f32 z) {
     if (*(s32*)(p + 2064) != 0) return 0;
     s32 r0 = YS__OBJ__check_step(p, a, *(f32*)(p + 1456) + x, y * 0.1f, z);
     if (r0 == YS__OBJ__check_step(p, a, *(f32*)(p + 1456) + x, y * 0.9f, z)) return r0;
@@ -418,7 +418,7 @@ V10e810* f10e810_attach(Fr10e810*) asm("YS__OBJ__get_pos");
 f32 f10e810_hi(Who10e810*, s32, s32, s32) asm("kn__FriendPersonality__getMoveRangeHi");
 f32 f10e810_lo(Who10e810*, s32, s32, s32) asm("kn__FriendPersonality__getMoveRangeLow");
 f32 f10e810_dist(Fr10e810*, s32) asm("kn__Friend__getMoveSpeed");
-s32 func_0010e6e0(Fr10e810*, V10e810*, f32, f32, f32) asm("func_0010e6e0");
+s32 kn_friend_check_step_3_heights(Fr10e810*, V10e810*, f32, f32, f32) asm("kn_friend_check_step_3_heights");
 s32 func_00143f28(u16, s32) asm("func_00143f28");
 s32 dk__Octree__intersectLineMap_2(Seg10e810*, V10e810*, V10e810*, s32) asm("dk__Octree__intersectLineMap_2");
 void f10e810_warp(Fr10e810*, s32, f32) asm("set_bit_and_fields");
@@ -470,7 +470,7 @@ void f10e810_followMove(Fr10e810* o, const VecSet10e810* vs)
     f32 reach = o->reach;
     f32 limit = reach;
     if (self && 0.0f < vs->x) limit = reach + vs->x;
-    switch (func_0010e6e0(o, &o->dir, o->dir.w, reach, limit)) {
+    switch (kn_friend_check_step_3_heights(o, &o->dir, o->dir.w, reach, limit)) {
     case 0:
     case 2:
         break;
@@ -529,8 +529,8 @@ void func_0010eed8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0010eee8 {
 u32 func_0010eed8(...) asm("func_0010eed8");
 /*TARGET 0010eee8*/
-void func_0010eee8(u8* a0) asm("_Z13func_0010eee8Ph");
-void func_0010eee8(u8* a0) {
+void kn_friend_clear_action_history(u8* a0) asm("_Z30kn_friend_clear_action_historyPh");
+void kn_friend_clear_action_history(u8* a0) {
     s32 t6 = 2;
     u32* t7 = (u32*)(a0 + 0xc54);
     do {
@@ -547,10 +547,10 @@ namespace n0010ef28 {
 /*TARGET 0010ef28*/
 // 0010a800: moved to src/anon/unit_00109c30.cpp
 
-void func_0010ef28(u32 a0, u32 a1) asm("_Z13func_0010ef28jj");
+void kn_friend_push_action_history(u32 a0, u32 a1) asm("_Z29kn_friend_push_action_historyjj");
 // 0010a800: moved to src/anon/unit_00109c30.cpp
 
-void func_0010ef28(u32 a0, u32 a1) {
+void kn_friend_push_action_history(u32 a0, u32 a1) {
     u32 p = a0 + 8;
     *(u32 *)(p + 3156) = *(u32 *)(p + 3152);
     p = a0 + 4;

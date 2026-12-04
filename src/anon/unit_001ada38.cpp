@@ -42,7 +42,7 @@ extern u64 D_0032f050 asm("D_0032f050");
 extern u8 D_0032bb30[] asm("D_0032bb30");
 extern u32 D_0034f240 asm("D_0034f240");
 void func_001c9770() asm("func_001c9770");
-void func_001adbc0() asm("func_001adbc0");
+void sheet_apply_max_drive() asm("sheet_apply_max_drive");
 s32 func_001a1658_x8414(s32, s32) asm("YS__SHEET__AllocPart");
 void func_001adb80(s32, s32) asm("func_001adb80");
 void func_001a17c8_x8416(s32) asm("YS__SHEET__Free");
@@ -56,7 +56,7 @@ void YS__RECOV__Exec(s32 n) {
     case 2: case 12:
         func_001c9770();
     case 10:
-        func_001adbc0();
+        sheet_apply_max_drive();
         break;
     case 5:
         D_0034f240 |= 0x40000;
@@ -64,7 +64,7 @@ void YS__RECOV__Exec(s32 n) {
         if (!(D_0032f050 & 0xffff00000000ULL)) return;
     case 6:
         func_001c9770();
-        func_001adbc0();
+        sheet_apply_max_drive();
         return;
     case 11:
         if (D_0032bb30[13604] == 6) {
@@ -101,8 +101,8 @@ extern St32 D_0032bb30 asm("D_0032bb30");
 void* func_001a15d0(s32, s32) asm("func_001a15d0");
 void YS__SHEET__max_drive(void*) asm("YS__SHEET__max_drive");
 void YS__SHEET__Free(void*) asm("YS__SHEET__Free");
-void func_001adbc0(void) asm("func_001adbc0");
-void func_001adbc0(void) {
+void sheet_apply_max_drive(void) asm("sheet_apply_max_drive");
+void sheet_apply_max_drive(void) {
     D_0032bb30.a = 0;
     D_0032bb30.b = 0;
     void* v = func_001a15d0(1, -1);
@@ -239,7 +239,7 @@ struct Ent17 { u32 f0; union { u32 flags; struct { u16 lo; u16 h6; }; }; u32 id;
 extern u8 D_00350ca0[] asm("D_00350ca0");
 extern u32 D_00350c88 asm("D_00350c88");
 Ent17* idx_find_entry(u32) asm("idx_find_entry");
-s32 func_002f79c8(s32) asm("func_002f79c8");
+s32 sceCdDiskReady(s32) asm("sceCdDiskReady");
 s32 sceCdRead(u32, s32, u32, u8*) asm("sceCdRead");
 void cd_sync_wait(void) asm("cd_sync_wait");
 void cd_break_and_sync(void) asm("cd_break_and_sync");
@@ -252,7 +252,7 @@ u32 idx_read_file(u32 key, u32 buf) {
     Ent17* e = idx_find_entry(key);
     if (!e) return 0;
     for (;;) {
-        if (func_002f79c8(1) != 2 || sceCdRead(e->id, (e->h6 & 0x3fff) + 1, buf, D_00350ca0) != 1) {
+        if (sceCdDiskReady(1) != 2 || sceCdRead(e->id, (e->h6 & 0x3fff) + 1, buf, D_00350ca0) != 1) {
             to_306698_arg10();
             continue;
         }
@@ -309,7 +309,7 @@ extern u8 D_00350ca0[] asm("D_00350ca0");
 extern s32 D_00350c88 asm("D_00350c88");
 U1ada38IdxEntry* idx_find_entry(u32) asm("idx_find_entry");
 s32 filename_is_stream(u32) asm("filename_is_stream");
-s32 func_002f79c8(s32) asm("func_002f79c8");
+s32 sceCdDiskReady(s32) asm("sceCdDiskReady");
 s32 sceCdRead(u32, u32, u32, u8*) asm("sceCdRead");
 void cd_sync_wait(void) asm("cd_sync_wait");
 void cd_break_and_sync(void) asm("cd_break_and_sync");
@@ -322,7 +322,7 @@ u32 idx_read_sectors(u32 a0, u32 a1, u32 a2, u16 a3)
     if (!h) return 0;
     u8* tbl = filename_is_stream(a0) ? D_00350ca8 : D_00350ca0;
     for (;;) {
-        if (func_002f79c8(1) != 2 || sceCdRead(h->sector + a2, a3, a1, tbl) != 1) {
+        if (sceCdDiskReady(1) != 2 || sceCdRead(h->sector + a2, a3, a1, tbl) != 1) {
             to_306698_arg10();
         } else {
             cd_sync_wait();
@@ -490,7 +490,7 @@ void func_001ae4b8(void) {}
 // ---- 001ae4c0 from src/anon/batch_w79.cpp
 namespace n001ae4c0 {
 void cd_read_retry(u32, u32, void*) asm("cd_read_retry");
-s32 func_002f79c8(s32) asm("func_002f79c8");
+s32 sceCdDiskReady(s32) asm("sceCdDiskReady");
 s32 sceCdRead(u32, u32, void*, void*) asm("sceCdRead");
 void to_306698_arg10(void) asm("to_306698_arg10");
 void cd_sync_wait(void) asm("cd_sync_wait");
@@ -501,7 +501,7 @@ extern s32 D_00350c88 asm("D_00350c88");
 void cd_read_retry(u32 a, u32 b, void* c) asm("cd_read_retry");
 void cd_read_retry(u32 a, u32 b, void* c) {
     for (;;) {
-        if (func_002f79c8(1) != 2 || sceCdRead(a, b, c, D_00350ca0) != 1) {
+        if (sceCdDiskReady(1) != 2 || sceCdRead(a, b, c, D_00350ca0) != 1) {
             to_306698_arg10();
             continue;
         }
@@ -523,7 +523,7 @@ void cd_search_file_retry(u32 a0, u32 a1) {
     const u32 s3 = 1;
 
     while (1) {
-        if (func_002f79c8(1) == s2) {
+        if (sceCdDiskReady(1) == s2) {
             if (cdvd_search_file_layer0(s1, s0) == s3) {
                 return;
             }
@@ -548,12 +548,12 @@ void cd_sync_wait(void) {
 namespace n001ae650 {
 void sceCdBreak(void) asm("sceCdBreak");
 void sif_wait(u32) asm("sif_wait");
-void func_002f79c8(u32) asm("func_002f79c8");
+void sceCdDiskReady(u32) asm("sceCdDiskReady");
 void cd_break_and_sync(void) asm("cd_break_and_sync");
 void cd_break_and_sync(void) {
     sceCdBreak();
     sif_wait(0);
-    func_002f79c8(0);
+    sceCdDiskReady(0);
 }
 }  // namespace n001ae650
 
@@ -621,7 +621,7 @@ void idx_stream_close(U1ada38CdFile* p) {
 namespace n001ae7d0 {
 inline void* operator new(unsigned int, void* p) { return p; }
 typedef U1ada38CdFile S1ae;
-s32 func_002f79c8(s32) asm("func_002f79c8");
+s32 sceCdDiskReady(s32) asm("sceCdDiskReady");
 s32 sceCdRead(u32, u32, u8*, void*) asm("sceCdRead");
 void to_306698_arg10(void) asm("to_306698_arg10");
 void cd_sync_wait(void) asm("cd_sync_wait");
@@ -634,7 +634,7 @@ u32 idx_read_sync(S1ae* s, u8* buf, u32 size) {
     u32 n = (size + 2047) >> 11;
     u32* sec = &s->entry->sector;
     for (;;) {
-        if (func_002f79c8(1) != 2 || sceCdRead(*sec, n, buf, &D_00350ca8) != 1) {
+        if (sceCdDiskReady(1) != 2 || sceCdRead(*sec, n, buf, &D_00350ca8) != 1) {
             to_306698_arg10();
             continue;
         }
@@ -654,7 +654,7 @@ namespace n001ae8d8 {
 struct Rd { u32 a; u32 obj; u32 buf; u32 size; u32 e; };
 extern Rd D_00350cb0 asm("D_00350cb0");
 extern u8 D_00350ca8[] asm("D_00350ca8");
-s32 func_002f79c8(s32) asm("func_002f79c8");
+s32 sceCdDiskReady(s32) asm("sceCdDiskReady");
 s32 sceCdRead(u32, u32, u32, u8*) asm("sceCdRead");
 void to_306698_arg10(void) asm("to_306698_arg10");
 void idx_read_async(U1ada38CdFile* p, u32 buf, u32 size, u32 a, u32 e) asm("idx_read_async");
@@ -668,7 +668,7 @@ void idx_read_async(U1ada38CdFile* p, u32 buf, u32 size, u32 a, u32 e)
     D_00350cb0.e = e;
     u32 n = (size + 2047) >> 11;
     for (;;) {
-        if (func_002f79c8(1) == 2 && sceCdRead(*f, n, buf, D_00350ca8) == 1) break;
+        if (sceCdDiskReady(1) == 2 && sceCdRead(*f, n, buf, D_00350ca8) == 1) break;
         to_306698_arg10();
     }
 }
@@ -1468,8 +1468,8 @@ void wtarget_001afa50(u32, u32, u32, u32) {
 // ---- 001afa88 from src/anon/auto80_199_queue.cpp
 namespace n001afa88 {
 extern u32 D_00350df8 asm("D_00350df8");
-void func_001afa88(u32 a0) asm("_Z13func_001afa88j");
-void func_001afa88(u32 a0) {
+void voice_wait_acquire(u32 a0) asm("_Z18voice_wait_acquirej");
+void voice_wait_acquire(u32 a0) {
     u32 s0 = a0;
     if (D_00350df8 != 0) {
         do {
@@ -1492,10 +1492,10 @@ void YS__VOICE__ReadEnd(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001afaf0 from src/anon/auto80_199_queue.cpp
 namespace n001afaf0 {
-void func_001afa88(u32 a0) asm("_Z13func_001afa88j");
+void voice_wait_acquire(u32 a0) asm("_Z18voice_wait_acquirej");
 void func_001afaf0(u32 a0) asm("_Z13func_001afaf0j");
 void func_001afaf0(u32 a0) {
-    func_001afa88(a0);
+    voice_wait_acquire(a0);
 
     u32* p = (u32*)(D_01c90000 + 16528);
     u32* end = (u32*)(D_01c90000 + 16564);
@@ -1515,14 +1515,14 @@ void func_001afaf0(u32 a0) {
 
 // ---- 001afb80 from src/anon/auto80_199_queue.cpp
 namespace n001afb80 {
-void func_001afa88(u32 a0) asm("_Z13func_001afa88j");
+void voice_wait_acquire(u32 a0) asm("_Z18voice_wait_acquirej");
 void func_001afb80(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001afb80jjjj");
 void func_001afb80(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s0 = a2;
     u32 s1 = a1;
     u32 s2 = a3;
 
-    func_001afa88(a0);
+    voice_wait_acquire(a0);
 
     s32 idx = YS__VOICE__GetBank(s0);
     if (idx >= 0) {
@@ -1590,8 +1590,8 @@ void YS__VOICE__ReadEntryId(u32 a, void* b)
 
 // ---- 001afdd0 (gap: load-done callback passed by 0x1afc00)
 namespace n001afdd0 {
-void func_001afe18_cb(s32, s32, s32) asm("func_001afe18");
-void func_001afe18_cb1(s32) asm("func_001afe18");
+void func_001afe18_cb(s32, s32, s32) asm("voice_wait_clear_pending");
+void func_001afe18_cb1(s32) asm("voice_wait_clear_pending");
 void sound_request_iop_voice_transfer(s32, s32, s32, void (*)(s32, s32, s32), s32) asm("sound_request_iop_voice_transfer");
 void func_001afdd0(s32 a, s32 b, s32 c) asm("func_001afdd0");
 void func_001afdd0(s32 a, s32 b, s32 c) {
@@ -1603,8 +1603,8 @@ void func_001afdd0(s32 a, s32 b, s32 c) {
 // ---- 001afe18 from src/anon/batch_w1667.cpp
 namespace n001afe18 {
 extern U1ada38VoiceWait* D_00350df8 asm("D_00350df8");
-void func_001afe18(void) asm("func_001afe18");
-void func_001afe18(void) {
+void voice_wait_clear_pending(void) asm("voice_wait_clear_pending");
+void voice_wait_clear_pending(void) {
     U1ada38VoiceWait* p = D_00350df8;
     if (p) p->pending = 0;
 }
@@ -1627,13 +1627,13 @@ s32 YS__VOICE__GetBank(s32 key) {
 // ---- 001afe70 from src/anon/batch_w39.cpp
 namespace n001afe70 {
 u8* YS__VOICE__GetTableNum(u32, u32, u32) asm("YS__VOICE__GetTableNum");
-int func_001affe0(u8*, u32, u32) asm("func_001affe0");
-int func_001afe70(u32 a, u32 b, u32 c, u32* out) asm("func_001afe70");
-int func_001afe70(u32 a, u32 b, u32 c, u32* out) {
+int voice_table_pick_random(u8*, u32, u32) asm("voice_table_pick_random");
+int voice_table_pick(u32 a, u32 b, u32 c, u32* out) asm("voice_table_pick");
+int voice_table_pick(u32 a, u32 b, u32 c, u32* out) {
     u8* r = YS__VOICE__GetTableNum(a, b, c);
     if (!r) return -1;
     *out = r[2];
-    return func_001affe0(r, a, c);
+    return voice_table_pick_random(r, a, c);
 }
 }  // namespace n001afe70
 
@@ -1676,13 +1676,13 @@ struct Ent273 { s8 id; s8 w; };
 struct Tbl273 { u8 pad[4]; Ent273 e[5]; };
 extern u32 D_003638d0 asm("D_003638d0");
 u64_273 __udivdi3(u64_273, u64_273) asm("__udivdi3");
-s32 func_001b0148(void*, s32, s32, s32) asm("func_001b0148");
+s32 voice_resolve_speaker(void*, s32, s32, s32) asm("voice_resolve_speaker");
 static inline u32 rnd273(void) {
   D_003638d0 = D_003638d0 * 0x10dcd;
   return D_003638d0;
 }
-s32 func_001affe0(Tbl273* t, s32 a1, s32 a2) asm("func_001affe0");
-s32 func_001affe0(Tbl273* t, s32 a1, s32 a2) {
+s32 voice_table_pick_random(Tbl273* t, s32 a1, s32 a2) asm("voice_table_pick_random");
+s32 voice_table_pick_random(Tbl273* t, s32 a1, s32 a2) {
   s32 out[5];
   s32 cnt = 0;
   s32 i = 0;
@@ -1690,7 +1690,7 @@ s32 func_001affe0(Tbl273* t, s32 a1, s32 a2) {
   u8* e = (u8*)t;
   s32* o = out;
   for (; i < 5; i++, e += 2) {
-    s32 r = func_001b0148(t, a1, (s8)e[4], a2);
+    s32 r = voice_resolve_speaker(t, a1, (s8)e[4], a2);
     if (r >= 0) {
       if ((s8)e[5] > 0) {
         pct -= (s8)e[5];
@@ -1713,8 +1713,8 @@ s32 func_001affe0(Tbl273* t, s32 a1, s32 a2) {
 // ---- 001b0148 from src/anon/batch_w12.cpp
 namespace n001b0148 {
 s32 YS__VOICE__GetPartyNum(s32, s32) asm("YS__VOICE__GetPartyNum");
-s32 func_001b0148(s32 x, s32 a, s32 v, s32 b) asm("func_001b0148");
-s32 func_001b0148(s32 x, s32 a, s32 v, s32 b) {
+s32 voice_resolve_speaker(s32 x, s32 a, s32 v, s32 b) asm("voice_resolve_speaker");
+s32 voice_resolve_speaker(s32 x, s32 a, s32 v, s32 b) {
     if (v < 0) {
         if (v == -3) return YS__VOICE__GetPartyNum(a, b);
         return -1;

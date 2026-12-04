@@ -25,7 +25,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 
 // --------------------
 extern s32 D_0035f200_2a5 asm("D_0035f200");
-s32 func_00289380_x10095(s32) asm("func_00289380");
+s32 func_00289380_x10095(s32) asm("select_update_input");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00287bc0() asm("func_00287bc0");
 s32 func_002a6718() asm("func_002a6718");
@@ -33,7 +33,7 @@ void func_002a67a8() asm("func_002a67a8");
 void func_002a4df8() asm("func_002a4df8");
 void Tz__JmBattle__SetupTop() asm("Tz__JmBattle__SetupTop");
 void Tz__JmBattle__SetupInfo() asm("Tz__JmBattle__SetupInfo");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void func_00287c30() asm("func_00287c30");
 void func_0028af18_x10108(s32, s32) asm("func_0028af18");
 s32 func_00276358() asm("func_00276358");
@@ -68,7 +68,7 @@ void Tz__JmBattle__CtrlInfo() {
     if (a == 2) {
         if (func_002a6718()) {
             if (r != -1) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 func_002a67a8();
             }
             return;
@@ -569,7 +569,7 @@ namespace n002a68e8 {
 s32 func_00103570() asm("func_00103570");
 s32 func_001063c0(s32, s32) asm("func_001063c0");
 void func_002907c0(s32, s32, s32) asm("func_002907c0");
-void func_00324380(s32) asm("func_00324380");
+void sprite_message_grid_4x2_ctor(s32) asm("sprite_message_grid_4x2_ctor");
 extern s32 D_0035f5f4 asm("D_0035f5f4");
 extern s32 D_0035f5f8 asm("D_0035f5f8");
 extern s8 D_0035f5fc asm("D_0035f5fc");
@@ -578,7 +578,7 @@ extern s8 D_0035f5fd asm("D_0035f5fd");
 void Tz__JmSynthe__Init(void) asm("Tz__JmSynthe__Init");
 void Tz__JmSynthe__Init(void) {
     s32 v = func_001063c0(0xE20, func_00103570());
-    func_00324380(v);
+    sprite_message_grid_4x2_ctor(v);
     D_0035f5f4 = v;
     s32 s = func_001063c0(0x18, func_00103570());
     func_002907c0(s, func_00103570(), 10);
@@ -702,13 +702,13 @@ namespace n002a6be0 {
 
 
 extern u32 D_0035f200 asm("D_0035f200");
-s32 func_00289380(u32) asm("func_00289380");
+s32 select_update_input(u32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void Tz__JmSynthe__LeaveAll(void) asm("Tz__JmSynthe__LeaveAll");
 s32 func_00292630(void) asm("func_00292630");
 void func_00287c30(void) asm("func_00287c30");
@@ -746,13 +746,13 @@ void Tz__JmSynthe__Control(void) asm("Tz__JmSynthe__Control");
 // Menu tick: handles the confirm/cancel states of this page.
 void Tz__JmSynthe__Control(void)
 {
-    s32 sel = func_00289380(D_0035f200);
+    s32 sel = select_update_input(D_0035f200);
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
         if (Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (sel != -1) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 Tz__JmSynthe__LeaveAll();
             }
             return;

@@ -12,8 +12,8 @@ typedef struct RelocHdr3780 {
 typedef struct RelocE32_3780 { u32 pad[5]; u32 p; u32 pad2[2]; } RelocE32_3780;
 typedef struct RelocE16_3780 { u32 pad; u32 p; u32 pad2[2]; } RelocE16_3780;
 
-void wtarget_0020edd0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_0020edd0jjjj");
-void wtarget_0020edd0(u32 a0, u32 a1, u32 a2, u32 a3)
+void ppp_data_relocate(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17ppp_data_relocatejjjj");
+void ppp_data_relocate(u32 a0, u32 a1, u32 a2, u32 a3)
 {
     RelocHdr3780* d = (RelocHdr3780*)a0;
     RelocHdr3780* s = (RelocHdr3780*)a1;

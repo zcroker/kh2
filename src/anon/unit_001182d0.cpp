@@ -16,12 +16,12 @@ s32 obj_is_culling(void*) asm("_ZN2YS3OBJ10is_cullingEv");
 // 001024b0: moved to src/global/unit_001022c0.cpp
 
 // Counts objects that are not culled.
-s32 func_001182d0(void) asm("func_001182d0");
+s32 kn_stitch_count_visible_enemies(void) asm("kn_stitch_count_visible_enemies");
 // Allocates a 288-byte object from the allocator and initialises it.
 // 001024b0: moved to src/global/unit_001022c0.cpp
 
 // Counts objects that are not culled.
-s32 func_001182d0(void) {
+s32 kn_stitch_count_visible_enemies(void) {
     s32 n = 0;
     void* p = 0;
     while ((p = kn__Friend__eachEnemy(p)) != 0) {
@@ -36,17 +36,17 @@ namespace n00118328 {
 u32 kn__Friend__checkHpRatio(...) asm("kn__Friend__checkHpRatio");
 // count_reached_threshold
 extern "C" u32 func_00111e38(...) asm("func_00111e38");
-u32 func_001182d0(...) asm("func_001182d0");
+u32 kn_stitch_count_visible_enemies(...) asm("kn_stitch_count_visible_enemies");
 /*TARGET 00118328*/
-u32 func_00118328(u32 a0) asm("_Z13func_00118328j");
-u32 func_00118328(u32 a0) {
+u32 kn_stitch_cond_hp_ratio_with_enemies(u32 a0) asm("_Z36kn_stitch_cond_hp_ratio_with_enemiesj");
+u32 kn_stitch_cond_hp_ratio_with_enemies(u32 a0) {
     u32 s0 = a0;
     u32 r2 = func_00111e38(0u);
     u32 t7 = *(u32*)((u32)s0 + (s32)(20));
     u32 v0 = ((u32(*)(u32, f32))kn__Friend__checkHpRatio)(r2, *(f32*)((u32)t7 + (s32)(8)));
     u32 r15 = 0u;
     if (v0 != 0u) {
-        v0 = func_001182d0();
+        v0 = kn_stitch_count_visible_enemies();
         r15 = (u32)((s32)0 < (s32)v0);
     }
     return r15;
@@ -203,7 +203,7 @@ extern f32 D_00349e18 asm("D_00349e18");
 void func_00190878(Tgt1185b0*, s32, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 s32 func_001b58a8(void) asm("_ZN2YS5LIMIT6IsExecEv");
 s32 kn__Friend__isContinueAction(Model1185b0*) asm("kn__Friend__isContinueAction");
-u32 func_00118328(Who1185b0*) asm("_Z13func_00118328j");
+u32 kn_stitch_cond_hp_ratio_with_enemies(Who1185b0*) asm("_Z36kn_stitch_cond_hp_ratio_with_enemiesj");
 void kn__Stitch__calc_move_target(Who1185b0*, s32) asm("kn__Stitch__calc_move_target");
 void kn__Stitch__updateYawFromDir(Who1185b0*) asm("kn__Stitch__updateYawFromDir");
 s32 kn__Stitch__isNearTarget(Who1185b0*) asm("kn__Stitch__isNearTarget");
@@ -225,7 +225,7 @@ s32 func_001185b0(Who1185b0* w, void* e, Tgt1185b0* t, s32* score, u8 check)
         if (w->model->f268 & 0x800) return 0;
         if (w->model->f352 & 0x40000000) return 0;
         if (!kn__Friend__isContinueAction(w->model)) {
-            if (!func_00118328(w)) return 0;
+            if (!kn_stitch_cond_hp_ratio_with_enemies(w)) return 0;
         ret1:
             return 1;
         }

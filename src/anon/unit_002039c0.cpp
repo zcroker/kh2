@@ -78,10 +78,10 @@ namespace n00203a88 {
 /*TARGET 00203a88*/
 // 0x001fc678: definition moved into src/anon/unit_001fb350.cpp
 
-s32 func_00203a88(u32 a0) asm("_Z13func_00203a88j");
+s32 megabirth_rand_spread_s8(u32 a0) asm("_Z24megabirth_rand_spread_s8j");
 // 0x001fc678: definition moved into src/anon/unit_001fb350.cpp
 
-s32 func_00203a88(u32 a0) {
+s32 megabirth_rand_spread_s8(u32 a0) {
     u32 s0 = a0 & 0xFF;
     u32 t7 = s0 << 1;
     f32 f20 = (f32)(s32)t7;

@@ -46,7 +46,7 @@ s32 Ts__FLARE__Alloc(void);
 void* YS__OBJ__get_pos(void*);
 void YS__COLLISION__set(HIT*, void*, void*);
 f32 kn__Friend__getFieldBf0(void*);
-s32 func_00112760(void*, s32);
+s32 kn_friend_exchange_cf4(void*, s32);
 s32 kn__Friend__callFromScript(void*, s32);
 void kn__Friend__disableSystemWishDir(void*);
 void kn__Friend__enableSystemWishDir(void*);
@@ -200,7 +200,7 @@ extern "C" void func_002e8f38(BD_VALUE* bd) {
 namespace Ts {
 
 void trap_friend_get_current_action(BD_VALUE* bd) {
-    bd[0].i = func_00112760(((OBJ*)bd[0].p)->f4, bd[1].i);
+    bd[0].i = kn_friend_exchange_cf4(((OBJ*)bd[0].p)->f4, bd[1].i);
 }
 
 void trap_friend_get_main_status(BD_VALUE* bd) {

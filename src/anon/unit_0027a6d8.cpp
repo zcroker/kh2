@@ -81,8 +81,8 @@ void func_0028aa40(u32) asm("func_0028aa40");
 extern u32 D_0035f04c asm("D_0035f04c");
 extern u32 D_0035f01c asm("D_0035f01c");
 /*TARGET 0027a7e0*/
-void func_0027a7e0(u8 a) asm("func_0027a7e0");
-void func_0027a7e0(u8 a) {
+void cmability_fade_out_list(u8 a) asm("cmability_fade_out_list");
+void cmability_fade_out_list(u8 a) {
     u8* v = func_00257770();
     if (func_00287bc0() != 16) return;
     func_0028dac8(v, 232);
@@ -97,8 +97,8 @@ void func_0027a7e0(u8 a) {
 // 0027a898 (was src/anon/auto80_199_queue.cpp)
 namespace n0027a898 {
 /*TARGET 0027a898*/
-void func_0027a898(u32 a0) asm("_Z13func_0027a898j");
-void func_0027a898(u32 a0) {
+void cmability_leave_list(u32 a0) asm("_Z20cmability_leave_listj");
+void cmability_leave_list(u32 a0) {
     u32 s0 = a0 & 0xff;
     func_00257a00();
     if (s0 != 0) {
@@ -116,7 +116,7 @@ void func_0027a898(u32 a0) {
 
 // 0027a908 (was src/anon/batch_w55.cpp)
 namespace n0027a908 {
-bool func_002577b0(void) asm("func_002577b0");
+bool cmtop_any_sub_obj_exists(void) asm("cmtop_any_sub_obj_exists");
 bool func_0027b528(void) asm("func_0027b528");
 s32 func_0028be58(void*) asm("func_0028be58");
 extern void* D_0035f04c asm("D_0035f04c");
@@ -125,11 +125,11 @@ s32 Select_isCreated(u8*) asm("_ZN2Tz6Select9isCreatedEz");
 /*TARGET 0027a908*/
 // 0x002638e0: definition moved into src/anon/unit_002632d0.cpp
 
-bool func_0027a908(u8 a) asm("func_0027a908");
+bool cmability_any_open(u8 a) asm("cmability_any_open");
 // 0x002638e0: definition moved into src/anon/unit_002632d0.cpp
 
-bool func_0027a908(u8 a) {
-    bool r = func_002577b0();
+bool cmability_any_open(u8 a) {
+    bool r = cmtop_any_sub_obj_exists();
     if (r) return r;
     if (a) r = func_0027b528();
     if (r) return r;
@@ -171,11 +171,11 @@ void Tz_Select_SetSequence(u8*, s32) asm("_ZN2Tz6Select11SetSequenceEz");
 typedef struct SeqEntry3687 { s16 a, b, seq; } SeqEntry3687;
 extern SeqEntry3687 D_00373e30[] asm("D_00373e30");
 /*TARGET 0027aa10*/
-void func_0027aa10(void) asm("func_0027aa10");
+void cmability_set_list_sequence(void) asm("cmability_set_list_sequence");
 /* Refreshes the menu list buffer and starts its selection sequence (231 in mode 16, else
    from the table entry of the current item). Declaring the check as returning
    s32 (not void) puts the buffer copy into a0 before the copy into s0, as in the original. */
-void func_0027aa10(void) {
+void cmability_set_list_sequence(void) {
     u8* p = Tz_CmTop_GetListBuffer();
     s32 n;
     u_call4_00139d78(p);
@@ -319,12 +319,12 @@ s32 func_0028be58(u32) asm("func_0028be58");
 extern u32 D_0035f04c asm("D_0035f04c");
 extern u32 D_0035f01c asm("D_0035f01c");
 // ---- 0027ad80
-s32 func_002577b0(void) asm("func_002577b0");
+s32 cmtop_any_sub_obj_exists(void) asm("cmtop_any_sub_obj_exists");
 /*TARGET 0027ad80*/
 s32 Tz__CmAbility__isExistAbilityList(void) asm("Tz__CmAbility__isExistAbilityList");
 s32 Tz__CmAbility__isExistAbilityList(void) {
     u8* v = func_00257770();
-    s32 r = func_002577b0();
+    s32 r = cmtop_any_sub_obj_exists();
     if (r) return r;
     r = func_00139d78(v + 2504) != 0;
     if (r) return r;
@@ -1383,13 +1383,13 @@ extern const u32 R_00373e68[2] asm("D_00373e68") __attribute__((aligned(4))) = {
 namespace n0027c700 {
 // --------------------
 extern s32 D_0035f01c_27c asm("D_0035f01c");
-s32 func_00289380_x9988(s32) asm("func_00289380");
+s32 func_00289380_x9988(s32) asm("select_update_input");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00287c10() asm("func_00287c10");
 s32 cmconfig_is_exist_list() asm("cmconfig_is_exist_list");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 s32 func_00289310_x9993(s32) asm("func_00289310");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void cmconfig_leave_list() asm("cmconfig_leave_list");
 void func_00287c30() asm("func_00287c30");
 void func_0028af18_x9997(s32, s32) asm("func_0028af18");
@@ -1430,7 +1430,7 @@ void Tz__CmConfig__Ctrl() {
         s32 st = func_00287c10();
         if (!cmconfig_is_exist_list() && !Tz__SelHist__isExist(0)) goto idle;
         if (r != -1 || func_00289310_x9993(D_0035f01c_27c)) {
-            func_00287f90(0);
+            menu_pad_mask_add(0);
             cmconfig_leave_list();
         }
         return;
@@ -1502,7 +1502,7 @@ s32 Tz__Config__isCameraHRev() asm("Tz__Config__isCameraHRev");
 s32 Tz__Config__GetSummonEffect() asm("Tz__Config__GetSummonEffect");
 s32 func_00242ae8() asm("func_00242ae8");
 s32 func_00242a00() asm("func_00242a00");
-s32 func_00242a68() asm("func_00242a68");
+s32 config_get_sound_mode() asm("config_get_sound_mode");
 s32 func_00242c70() asm("func_00242c70");
 s32 func_001058e8_x9950() asm("func_001058e8");
 s8 func_00105868(s32) asm("func_00105868");
@@ -1526,7 +1526,7 @@ void Tz__CmConfig__GetConfig() {
         case 5: D_0035f234[i] = func_00242ae8() == 0; break;
         case 6: D_0035f234[i] = func_00242a00() == 0; break;
         case 7: {
-            s32 v = func_00242a68();
+            s32 v = config_get_sound_mode();
             if (v == 0) D_0035f234[i] = 2;
             else if (v == 2) D_0035f234[i] = 1;
             else D_0035f234[i] = 0;
@@ -1554,7 +1554,7 @@ void Tz__Config__SetCameraHRev(s32) asm("Tz__Config__SetCameraHRev");
 void Tz__Config__SetSummonEffect(s32) asm("Tz__Config__SetSummonEffect");
 void Tz__Config__SetNaviMode(s32) asm("Tz__Config__SetNaviMode");
 void Tz__Config__SetVibration(s32) asm("Tz__Config__SetVibration");
-void func_00242a90(s32) asm("func_00242a90");
+void config_set_sound_mode(s32) asm("config_set_sound_mode");
 void Tz__Config__SetCommandKH2(s32) asm("Tz__Config__SetCommandKH2");
 /*TARGET 0027cb48*/
 void Tz__CmConfig__SetConfig() asm("Tz__CmConfig__SetConfig");
@@ -1583,7 +1583,7 @@ void Tz__CmConfig__SetConfig() {
             if (t == 2) v = 0;
             else if (t == 1) v = 2;
             else v = 1;
-            func_00242a90(v);
+            config_set_sound_mode(v);
             break;
         }
         case 8: Tz__Config__SetCommandKH2(D_0035f234[i] == 0); break;

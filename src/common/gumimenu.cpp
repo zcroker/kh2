@@ -150,7 +150,7 @@ GumiMenuMode* getGumiMenuMode(void) {
 }
 
 extern "C" {
-void* func_00104600(void) { return D_0032babc; }
+void* gumimenu_get_allocator(void) { return D_0032babc; }
 void* func_00104610(void) { return D_0032bac0; }
 void* func_00104620(void) { return D_0032bac4; }
 void* func_00104630(void) { return D_0032bac8; }

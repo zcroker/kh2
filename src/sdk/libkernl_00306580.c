@@ -14,7 +14,7 @@ extern int D_01e34e80;
 typedef struct { int p0; u32 idx; struct { unsigned char a, b; } q[512]; } Ring;
 extern Ring D_01e34e88;
 extern int func_00305650(int);
-int func_00306580(u32 c)
+int iRotateThreadReadyQueue(u32 c)
 {
     int i;
     if (c >= 128 || D_003660d0 == 0)

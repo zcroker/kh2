@@ -389,8 +389,8 @@ static inline __attribute__((always_inline)) void b0a8_add(B0a8V* d, B0a8V* a, B
 static inline __attribute__((always_inline)) void sub_B(B0a8V* a, B0a8V* b, B0a8V* d) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
-bool func_001cb0a8(B0a8V* self) asm("func_001cb0a8");
-bool func_001cb0a8(B0a8V* self) {
+bool prize_move_toward_player(B0a8V* self) asm("prize_move_toward_player");
+bool prize_move_toward_player(B0a8V* self) {
     B0a8V d;
     sub_B(self, YS__OBJ__get_pos(b0a8_current()), &d);
     f32 len = b0a8_normalize(&d);

@@ -37,13 +37,13 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 
 // --------------------
 extern s32 D_0035f200_29f asm("D_0035f200");
-s32 func_00289380_x9795(s32) asm("func_00289380");
+s32 func_00289380_x9795(s32) asm("select_update_input");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00287bc0() asm("func_00287bc0");
 s32 Tz__Jiminy__isExistParent() asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8_x9799(s32) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl() asm("Tz__Jiminy__isExistSeqTbl");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void Tz__JmAnsem__LeaveAll() asm("Tz__JmAnsem__LeaveAll");
 void func_00287c30() asm("func_00287c30");
 void func_0028af18_x9804(s32, s32) asm("func_0028af18");
@@ -81,7 +81,7 @@ void Tz__JmAnsem__CtrlInfo() {
     if (a == 2) {
         if (Tz__Jiminy__isExistParent() || func_0028acc8_x9799(D_0035f200_29f) || Tz__Jiminy__isExistSeqTbl()) {
             if (r != -1) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 Tz__JmAnsem__LeaveAll();
             }
             return;
@@ -560,7 +560,7 @@ struct V2a { u8 pad[4]; void (*f)(void*); };
 // 0x002588e8: definition moved into src/anon/unit_002588e8.cpp
 
 void func_00106420(void*) asm("func_00106420");
-void func_0031acc0(u8*) asm("func_0031acc0");
+void dk__Sprite__dtor_2(u8*) asm("dk__Sprite__dtor_2");
 void dk__Sprite__dtor(u8*) asm("dk__Sprite__dtor");
 void func_00239870(u8*) asm("func_00239870");
 extern u8 D_00347e60 asm("D_00347e60");
@@ -581,7 +581,7 @@ void Tz__JmDiagram__Exit(void) {
     }
     u8* p = D_0035f5d8;
     if (p) {
-        func_0031acc0(p + 1224);
+        dk__Sprite__dtor_2(p + 1224);
         dk__Sprite__dtor(p + 816);
         dk__Sprite__dtor(p + 408);
         *(u32*)p = (u32)&D_00347e60;

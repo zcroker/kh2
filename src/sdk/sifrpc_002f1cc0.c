@@ -8,15 +8,15 @@ typedef struct { int pad[9]; int serve; } ClientData;
 
 extern int WaitSema(int);
 extern int func_003094b8(ClientData *, int, int, void *, int, void *, int, void (*)(void *), void *);
-void func_002f1e00(void *);
+void rpc210_end_callback(void *);
 
 extern int D_00378ae0;
 extern ClientData D_01e2d900;
 extern int D_01e2d940[16];
 
-int func_002f1cc0(int a, void *r)
+int rpc210_call_cmd2(int a, void *r)
 {
     WaitSema(D_00378ae0);
     D_01e2d940[0] = a;
-    return func_003094b8(&D_01e2d900, 2, 1, D_01e2d940, 32, r, 32, func_002f1e00, 0);
+    return func_003094b8(&D_01e2d900, 2, 1, D_01e2d940, 32, r, 32, rpc210_end_callback, 0);
 }

@@ -5,17 +5,17 @@
  * this project's MIT License. */
 extern int DIntr(void);
 extern int EIntr(void);
-extern void func_00305fb0(unsigned int, unsigned int);
+extern void _InvalidDCache(unsigned int, unsigned int);
 
 /* ---- 0x306058 */
-void func_00306058(unsigned int a, unsigned int b)
+void InvalidDCache(unsigned int a, unsigned int b)
 {
     int st;
     asm volatile("mfc0 %0, $12" : "=r"(st));
     st &= 0x10000;
     if (st)
         DIntr();
-    func_00305fb0(a & 0xffffffc0, b & 0xffffffc0);
+    _InvalidDCache(a & 0xffffffc0, b & 0xffffffc0);
     if (st)
         EIntr();
 }
@@ -23,7 +23,7 @@ void func_00306058(unsigned int a, unsigned int b)
 /* ---- 0x3060d8 (gap) */
 void func_003060d8(unsigned int a, unsigned int b)
 {
-    func_00305fb0(a & 0xffffffc0, b & 0xffffffc0);
+    _InvalidDCache(a & 0xffffffc0, b & 0xffffffc0);
 }
 
 /* ---- 0x3060f0 */
@@ -133,7 +133,7 @@ extern void func_003054d0(int);
 extern void func_00305550(int);
 extern void func_00305590(int);
 extern void sio_printf(const char *);
-void func_00306320(Queue_w3754 *s)
+void top_thread(Queue_w3754 *s)
 {
     unsigned char *b = s->type;
     unsigned char *a = s->arg;
@@ -172,13 +172,13 @@ extern int func_00305510(void);
 extern int func_00305620(struct SemaParam *);
 extern int func_00305630(int);
 extern int func_00306760(int, void *);
-extern void func_00306320_v(void *) asm("func_00306320");
+extern void func_00306320_v(void *) asm("top_thread");
 extern int D_003660d0;
 extern char D_0037a800[];
 extern int D_01e34e80;
 extern int D_01e34e88[2];
 extern char D_01e34a80[];
-int func_003063f8(void)
+int InitThread(void)
 {
     struct ThreadParam tp;
     struct SemaParam sp;

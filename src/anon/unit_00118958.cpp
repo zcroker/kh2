@@ -13,8 +13,8 @@ u32 kn__Friend__checkMpRatio(...) asm("kn__Friend__checkMpRatio");
 // count_reached_threshold_b
 extern "C" u32 func_00111e38(...) asm("func_00111e38");
 /*TARGET 00118958*/
-u32 func_00118958(u32 a0) asm("_Z13func_00118958j");
-u32 func_00118958(u32 a0) {
+u32 kn_stitch_cond_mp_ratio(u32 a0) asm("_Z23kn_stitch_cond_mp_ratioj");
+u32 kn_stitch_cond_mp_ratio(u32 a0) {
     u32 s0 = a0;
     u32 r2 = func_00111e38(0u);
     u32 t7 = *(u32*)((u32)s0 + (s32)(20));
@@ -107,7 +107,7 @@ Lead118998* func_00111e38(s32) asm("func_00111e38");
 void func_00190878(Tgt118998*, s32, s32) asm("func_00190878");
 s32 func_001b58a8(void) asm("func_001b58a8");
 s32 kn__Friend__isContinueAction(Model118998*) asm("kn__Friend__isContinueAction");
-s32 func_00118958(Who118998*) asm("func_00118958");
+s32 kn_stitch_cond_mp_ratio(Who118998*) asm("kn_stitch_cond_mp_ratio");
 void kn__Stitch__calc_move_target(Who118998*, s32) asm("kn__Stitch__calc_move_target");
 void kn__Stitch__updateYawFromDir(Who118998*) asm("kn__Stitch__updateYawFromDir");
 s32 kn__Stitch__isNearTarget(Who118998*) asm("kn__Stitch__isNearTarget");
@@ -130,7 +130,7 @@ s32 kn__Stitch__lick(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 ch
         if (w->model->f268 & 0x800) return 0;
         if (w->model->f352 & 0x40000000) return 0;
         if (!kn__Friend__isContinueAction(w->model)) {
-            if (!func_00118958(w)) return 0;
+            if (!kn_stitch_cond_mp_ratio(w)) return 0;
         ret1:
             return 1;
         }

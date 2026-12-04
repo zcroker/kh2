@@ -5,7 +5,7 @@
  * this project's MIT License. */
 
 /* ---- 0x2f4820 */
-void func_002f4820(float *v0, float *v1)
+void vec3_copy(float *v0, float *v1)
 {
     v0[0] = v1[0];
     v0[1] = v1[1];

@@ -87,7 +87,7 @@ V159368* YS__OBJ__get_pos(Obj159368*);
 void dk__ObjCamera__resetVectors(Cam159368*);
 
 // Drops a point onto the ground below it (or keeps it when nothing is hit).
-void func_00159240(Q16* out, Q16* in) {
+void camera_probe_vertical(Q16* out, Q16* in) {
     s32 y = 0;
     Q16 x;
     Q16 lo = *in;
@@ -130,7 +130,7 @@ void dk__LightCycleCamera__update(Cam159368* c)
     } else {
         a = c->pos;
         t = *YS__OBJ__get_pos(c->obj);
-        func_00159240((Q16*)&p, (Q16*)&t);
+        camera_probe_vertical((Q16*)&p, (Q16*)&t);
         p.y -= 150.0f;
         d = p - a;
         f32 l;

@@ -27,7 +27,7 @@ extern u16 D_003755d0[] asm("D_003755d0");
 extern u16 D_003755d8[] asm("D_003755d8");
 extern u16 D_00375598[] asm("D_00375598");
 void* Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
-void func_002889f0(void*, s32, s32) asm("func_002889f0");
+void select_init_with_tables(void*, s32, s32) asm("select_init_with_tables");
 u8* menuitem_alloc_from_pool(s32, s32, s32, s32, s32) asm("menuitem_alloc_from_pool");
 s32 func_0023aa98(void*) asm("func_0023aa98");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
@@ -49,7 +49,7 @@ void dk__WM_LANDING__createSelectDeparture(u8* p) asm("dk__WM_LANDING__createSel
 void dk__WM_LANDING__createSelectDeparture(u8* p) {
     D_0035f3d4 = 30020;
     void* g = Tz__Select__Alloc(56);
-    func_002889f0(g, 2, 1);
+    select_init_with_tables(g, 2, 1);
     *(void**)(p + 872) = g;
     for (s32 i = 0; i < 2; i++) {
         s32 id = 18564;
@@ -128,9 +128,9 @@ void func_0023f1e0_4e98(u8*, s32, u8*, u32, Ent98*, u32, s32, s32) asm("Tz__LayM
 void func_00139620(u8*) asm("func_00139620");
 void func_001395e8_4e98(u8*) asm("func_001395e8");
 void func_001395f8(u8*) asm("func_001395f8");
-void func_0023f6c0_4e98(u8*, u32) asm("func_0023f6c0");
-u32 func_002c24e0(u32) asm("func_002c24e0");
-u32 func_002c2518(u32) asm("func_002c2518");
+void func_0023f6c0_4e98(u8*, u32) asm("laybase_set_field48");
+u32 wm_story_msg_lookup_first(u32) asm("wm_story_msg_lookup_first");
+u32 wm_story_msg_lookup_second(u32) asm("wm_story_msg_lookup_second");
 void func_0023f618(u8*, u32) asm("func_0023f618");
 void func_00139638_4e98(u8*) asm("func_00139638");
 void func_001391c8_4e98(u8*, s32, s32) asm("func_001391c8");
@@ -175,9 +175,9 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
             o += 76;
             e++;
         }
-        func_0023f618(p + 720, func_002c24e0(*(u32*)(p + 8236)));
+        func_0023f618(p + 720, wm_story_msg_lookup_first(*(u32*)(p + 8236)));
         func_00139638_4e98(p + 720);
-        func_0023f618(p + 796, func_002c2518(*(u32*)(p + 8236)));
+        func_0023f618(p + 796, wm_story_msg_lookup_second(*(u32*)(p + 8236)));
         func_00139638_4e98(p + 796);
     }
     func_001391c8_4e98(p, 30002, 0);
@@ -269,8 +269,8 @@ struct V4 { f32 x, y, z, w; V4(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c
 extern V4 D_01e2bd20 asm("D_01e2bd20");
 extern V4 D_01e2bd30 asm("D_01e2bd30");
 extern V4 D_01e2bd40 asm("D_01e2bd40");
-void wtarget_002c5298(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_002c5298jjjj");
-void wtarget_002c5298(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__WM_LANDING__static_init_body(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32dk__WM_LANDING__static_init_bodyjjjj");
+void dk__WM_LANDING__static_init_body(u32 a0, u32 a1, u32 a2, u32 a3) {
     if (a1 == 0xffff && a0 == 1) new (&D_01e2bd20) V4(0.0f, 0.0f, 1.0f, 0.0f);
     if (a1 == 0xffff && a0 == 1) new (&D_01e2bd30) V4(-120.0f, 40.0f, 1.3f, 0.0f);
     if (a1 == 0xffff && a0 == 1) new (&D_01e2bd40) V4(200.0f, 0.0f, 1.2f, 0.0f);
@@ -289,19 +289,19 @@ void func_002c5380() {}
 
 // ---- 002c5388 from src/anon/tiny_wrappers_more.cpp (_GLOBAL__I_ stub)
 namespace n002c5388 {
-u32 func_002c5298(u32, u32, u32, u32) asm("_Z16wtarget_002c5298jjjj");
+u32 dk__WM_LANDING__static_init_body(u32, u32, u32, u32) asm("_Z32dk__WM_LANDING__static_init_bodyjjjj");
 u32 dk__WM_LANDING__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27dk__WM_LANDING__static_initjjjj");
 u32 dk__WM_LANDING__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002c5298(0x00000001u, 0x0000ffffu, a2, a3);
+    return dk__WM_LANDING__static_init_body(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n002c5388
 
 // 002c53a8 (gap, never written): the _GLOBAL__D_ stub.
 namespace n002c53a8 {
-u32 func_002c5298(u32, u32, u32, u32) asm("_Z16wtarget_002c5298jjjj");
+u32 dk__WM_LANDING__static_init_body(u32, u32, u32, u32) asm("_Z32dk__WM_LANDING__static_init_bodyjjjj");
 u32 func_002c53a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002c53a8");
 u32 func_002c53a8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002c5298(0, 0x0000ffffu, a2, a3);
+    return dk__WM_LANDING__static_init_body(0, 0x0000ffffu, a2, a3);
 }
 }  // namespace n002c53a8
 

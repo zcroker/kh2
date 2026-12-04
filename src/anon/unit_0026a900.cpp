@@ -387,7 +387,7 @@ I26b0f8 *func_00281f20(s32) asm("_ZN2Tz8ItemInfo7GetInfoEv");
 s32 func_00257070(s32) asm("_ZN2Tz5CmTop9GetCurPosEi");
 P26b0f8 *func_00281180(u32, s32) asm("_ZN2Tz9PartyInfo8GetSheetEi");
 s32 func_00281198(u32, s32) asm("_ZN2Tz9PartyInfo8GetPartyEi");
-void func_00282240(s32, s32, s32) asm("func_00282240");
+void iteminfo_build(s32, s32, s32) asm("iteminfo_build");
 void Tz__ItemInfo__MakeMsgTbl(s32, s32, s32) asm("Tz__ItemInfo__MakeMsgTbl");
 /*TARGET 0026b0f8*/
 void Tz__CmEquip__CtrlAutoConfirm() asm("Tz__CmEquip__CtrlAutoConfirm");
@@ -413,13 +413,13 @@ void Tz__CmEquip__CtrlAutoConfirm()
   if (idx)
   {
     idx = func_00281198(D_0035f010, func_00257070(1)) + 5;
-    func_00282240(func_00257130(), idx, 0);
+    iteminfo_build(func_00257130(), idx, 0);
     Tz__ItemInfo__MakeMsgTbl(func_00257130(), 0, 0);
   }
   else
   {
     idx = func_00281198(D_0035f010, func_00257070(1)) + 5;
-    func_00282240(func_00257130(), idx, 0);
+    iteminfo_build(func_00257130(), idx, 0);
     Tz__ItemInfo__MakeMsgTbl(func_00257130(), 0, 0);
   }
 }

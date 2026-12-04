@@ -148,7 +148,7 @@ int sceDmaPutEnv(DmaEnv *env)
 }
 
 /* 0x2f38c8 (gap) sceDmaGetEnv: the env last set by sceDmaPutEnv */
-DmaEnv *func_002f38c8(DmaEnv *env)
+DmaEnv *sceDmaGetEnv(DmaEnv *env)
 {
     *env = D_01e2d960;
     return env;

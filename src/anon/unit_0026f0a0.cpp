@@ -19,14 +19,14 @@
 namespace n0026f0a0 {
 struct W1610Ob { u8 pad[408]; s32 id; };
 extern s32 D_0035f01c asm("D_0035f01c");
-s32 func_00289380(s32) asm("func_00289380");
+s32 select_update_input(s32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287c10(void) asm("func_00287c10");
 s32 func_00271ec8(void) asm("func_00271ec8");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 s32 func_00257970(void) asm("func_00257970");
 s32 func_00289310(s32) asm("func_00289310");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void cmcustom_leave_top_list(void) asm("cmcustom_leave_top_list");
 void func_00287c30(void) asm("func_00287c30");
 void func_0028f7e8(s32) asm("func_0028f7e8");
@@ -56,14 +56,14 @@ void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
 /*TARGET 0026f0a0*/
 void Tz__CmCustom__CtrlTop(void) asm("Tz__CmCustom__CtrlTop");
 void Tz__CmCustom__CtrlTop(void) {
-    s32 r = func_00289380(D_0035f01c);
+    s32 r = select_update_input(D_0035f01c);
     s32 v;
     s32 st = func_00287cd0();
     if (st == 2) {
         v = func_00287c10();
         if (func_00271ec8() || (v == 0 && Tz__SelHist__isExist(0)) || func_00257970()) {
             if (r != -1 || func_00289310(D_0035f01c)) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 cmcustom_leave_top_list();
             }
         } else {
@@ -302,15 +302,15 @@ extern s32 D_0035f010 asm("D_0035f010");
 extern s8 D_0035f129 asm("D_0035f129");
 extern u16 D_00373a18[] asm("D_00373a18");
 extern u16 D_00373a28[] asm("D_00373a28");
-s32 func_00289380(s32) asm("func_00289380");
+s32 select_update_input(s32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287c10(void) asm("func_00287c10");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
-s32 func_00256ef0(void) asm("func_00256ef0");
+s32 cmtop_list_obj_exists(void) asm("cmtop_list_obj_exists");
 s32 func_00272428(void) asm("func_00272428");
 s32 func_00257970(void) asm("func_00257970");
 s32 func_00289310(s32) asm("func_00289310");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void cmcustom_leave_list_all(void) asm("cmcustom_leave_list_all");
 void func_00256ea8(void) asm("func_00256ea8");
 void func_00287c30(void) asm("func_00287c30");
@@ -363,15 +363,15 @@ void Tz__CmCustom__CtrlCustomList(void) asm("Tz__CmCustom__CtrlCustomList");
 void Tz__CmCustom__CtrlCustomList(void)
 {
     s32 flag = 0;
-    s32 sel = func_00289380(D_0035f01c);
+    s32 sel = select_update_input(D_0035f01c);
     s32 st = func_00287cd0();
     if (st == 2) {
         s32 next = func_00287c10();
         if (next >= 25 && next <= 27) flag = Tz__SelHist__isExist(1);
-        if (next != 26 && next != 27) flag = flag || func_00256ef0();
+        if (next != 26 && next != 27) flag = flag || cmtop_list_obj_exists();
         if (func_00272428() || flag || func_00257970()) {
             if (sel != -1 || func_00289310(D_0035f01c)) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 cmcustom_leave_list_all();
                 if (next != 26 && next != 27) func_00256ea8();
             }
@@ -533,7 +533,7 @@ void func_00287c30(void) asm("func_00287c30");
 void func_00287cc0(s32) asm("func_00287cc0");
 s32 Tz__CmTop__isLoopWarningWin(s32) asm("Tz__CmTop__isLoopWarningWin");
 void func_00287c90(s32) asm("func_00287c90");
-s32 func_00289380(u32) asm("func_00289380");
+s32 select_update_input(u32) asm("select_update_input");
 s32 func_00289310(u32) asm("func_00289310");
 s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(s32) asm("func_00242848");
@@ -561,7 +561,7 @@ void Tz__CmCustom__CtrlAutoConfirm(void) {
         if (Tz__CmTop__isLoopWarningWin(0)) func_00287c90(1);
     }
     if (m == 1) {
-        s32 r = func_00289380(D_0035f024);
+        s32 r = select_update_input(D_0035f024);
         if (func_00242848(Tz__MenuBase__PadSE(r, func_00289310(D_0035f024), 0, 0, 1))) return;
         switch (r) {
         case -4:
@@ -591,7 +591,7 @@ u8* func_00257770(void) asm("func_00257770");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_002570a0(s32) asm("func_002570a0");
 s32 Tz__CmCustom__CurPos2CustomType(s32) asm("Tz__CmCustom__CurPos2CustomType");
-void func_00282240(s32, s32, s32) asm("func_00282240");
+void iteminfo_build(s32, s32, s32) asm("iteminfo_build");
 void Tz__ItemInfo__AddKnowItemInfo(s32) asm("Tz__ItemInfo__AddKnowItemInfo");
 void Tz__ItemInfo__MakeEmptyMsg(s32, s32) asm("Tz__ItemInfo__MakeEmptyMsg");
 void Tz__ItemInfo__SortItemInfo(s32) asm("Tz__ItemInfo__SortItemInfo");
@@ -662,7 +662,7 @@ void Tz__CmCustom__SetupCustom(void) {
         for (j = 0; j < 4; j++) D_01e21ec0[i][j] = D_00373a60[t];
     }
     if (t == 0) {
-        func_00282240(D_0035f014, 0, 10);
+        iteminfo_build(D_0035f014, 0, 10);
         Tz__ItemInfo__AddKnowItemInfo(D_0035f014);
         Tz__ItemInfo__MakeEmptyMsg(D_0035f014, -1);
         Tz__ItemInfo__SortItemInfo(D_0035f014);
@@ -825,7 +825,7 @@ void Tz__CmCustom__SetIndiCustomDefaultPos(void) {
 namespace n002708c0 {
 s32 func_00242848(s32) asm("func_00242848");
 s32 func_00256e80(void) asm("func_00256e80");
-s32 func_00256ef0(void) asm("func_00256ef0");
+s32 cmtop_list_obj_exists(void) asm("cmtop_list_obj_exists");
 s32 func_002570a0(s32) asm("func_002570a0");
 void Tz__CMenuHelp__FadeOut(void) asm("Tz__CMenuHelp__FadeOut");
 void Tz__CmCustom__SetupCustomList(void) asm("Tz__CmCustom__SetupCustomList");
@@ -851,11 +851,11 @@ void func_00287cc0(s32) asm("func_00287cc0");
 s32 func_00287cd0(void) asm("func_00287cd0");
 void func_00287da0(void) asm("func_00287da0");
 s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void global_zero_4dwords(void) asm("global_zero_4dwords");
 s32 func_00288040(void) asm("func_00288040");
 s32 func_00289310(s32) asm("func_00289310");
-s32 func_00289380(s32) asm("func_00289380");
+s32 select_update_input(s32) asm("select_update_input");
 s32 func_0028afa8(s32) asm("func_0028afa8");
 void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
 void func_0028f7e8(s32) asm("func_0028f7e8");
@@ -869,13 +869,13 @@ extern s8* D_0035f12c asm("D_0035f12c");
 void Tz__CmCustom__CtrlCustom(void) asm("Tz__CmCustom__CtrlCustom");
 void Tz__CmCustom__CtrlCustom(void)
 {
-    s32 sel = func_00289380(D_0035f01c);
+    s32 sel = select_update_input(D_0035f01c);
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (func_00272428() || Tz__SelHist__isExist(2) || func_00256ef0()) {
+        if (func_00272428() || Tz__SelHist__isExist(2) || cmtop_list_obj_exists()) {
             if (sel != -1 || func_00289310(D_0035f01c)) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 cmcustom_leave_list_all();
             }
             return;
@@ -997,7 +997,7 @@ struct W1712Rec {
     u8 pad[6];
     u8 kind;
 };
-void func_002713a0(s32, s8**, s32*) asm("func_002713a0");
+void cmcustom_get_type_table(s32, s8**, s32*) asm("cmcustom_get_type_table");
 s16 Tz__CmCustom__Command2Item(u16) asm("Tz__CmCustom__Command2Item");
 s32 YS__ITEM__MagicToItem(s32) asm("YS__ITEM__MagicToItem");
 W1712Rec* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
@@ -1028,7 +1028,7 @@ void W1712_func(s32 arg0)
     u32 id;
     s32 x;
 
-    func_002713a0(arg0, &list, &num);
+    cmcustom_get_type_table(arg0, &list, &num);
     W1712_memset(D_0035f12c, 0, sizeof(W1712List));
     sheet = *(W1712Sheet**)(W1712_GetSheet(D_0035f010, arg0) + 0x244);
     for (k = 0; k < num; k++) {
@@ -1205,8 +1205,8 @@ static inline void set_ptr_len(u8** out_p, s32* out_n, u8* p, s32 n) {
     *out_n = n;
 }
 /*TARGET 002713a0*/
-void func_002713a0(s32 a0, u8** a1, s32* a2) asm("func_002713a0");
-void func_002713a0(s32 a0, u8** a1, s32* a2) {
+void cmcustom_get_type_table(s32 a0, u8** a1, s32* a2) asm("cmcustom_get_type_table");
+void cmcustom_get_type_table(s32 a0, u8** a1, s32* a2) {
     if (a0 == 0)
         set_ptr_len(a1, a2, D_00373a98, 3);
     else

@@ -34,7 +34,7 @@ extern int func_00305620(struct DbcSema *);
 extern int func_00305630(int);
 extern int func_00305640(int);
 extern int func_00305660(int);
-extern void func_00305f18(void *, void *);
+extern void SyncDCache(void *, void *);
 extern int sceSifInitRpc(int);
 extern int sceSifCheckStatRpc(void *);
 extern int DIntr(void);
@@ -214,7 +214,7 @@ extern struct B64 D_01e2fe00;
 int sceDbcGetDepNumber(int port)
 {
     int r;
-    func_00305f18(&D_01e2fd80, (char *)&D_01e2fd80 + 128);
+    SyncDCache(&D_01e2fd80, (char *)&D_01e2fd80 + 128);
     DIntr();
     D_01e2fe00 = D_01e2fd80;
     EIntr();
@@ -234,7 +234,7 @@ int sceDbcGetDepNumber(int port)
 
 int dbc_get_port_connection(int port)
 {
-    func_00305f18(&D_01e2fd80, (char *)&D_01e2fd80 + 128);
+    SyncDCache(&D_01e2fd80, (char *)&D_01e2fd80 + 128);
     DIntr();
     D_01e2fe00 = D_01e2fd80;
     EIntr();
@@ -286,7 +286,7 @@ int sceDbcGetDeviceStatus(int x)
     return r;
 }
 
-int func_002f5498(int *p)
+int dbc_rpc_131d_request(int *p)
 {
     int r;
     func_00305660(D_01e2fe40);

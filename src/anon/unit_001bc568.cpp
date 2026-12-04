@@ -1371,8 +1371,8 @@ extern u8 D_0032bae0 asm("D_0032bae0");
 s32 func_001818a0(void*) asm("func_001818a0");
 s32 func_00177870(void*) asm("func_00177870");
 void YS__COMMAND_MENU__add(void*, s32, s32, s32) asm("YS__COMMAND_MENU__add");
-void func_001be540(u8* o, void* x) asm("func_001be540");
-void func_001be540(u8* o, void* x)
+void command_menu_add_first_command(u8* o, void* x) asm("command_menu_add_first_command");
+void command_menu_add_first_command(u8* o, void* x)
 {
     if (!func_001818a0(o)) { YS__COMMAND_MENU__add(x, 104, 0, 1); return; }
     if (D_0032bae0 == 9) { YS__COMMAND_MENU__add(x, 136, 0, 1); return; }
@@ -1409,7 +1409,7 @@ struct Obj63 { u8 pad[32]; u32 fl; u8 m[2492]; YsCmdObj* pl; };
 s32 func_001bd590(Obj63*) asm("func_001bd590");
 void YS__PLAYER_COMMAND__make_override_menu(Obj63*, u8*) asm("YS__PLAYER_COMMAND__make_override_menu");
 void func_001bc778(u8*) asm("func_001bc778");
-void func_001be540(Obj63*, u8*) asm("func_001be540");
+void command_menu_add_first_command(Obj63*, u8*) asm("command_menu_add_first_command");
 void YS__FIELD_COMMAND__rebuild_menu(Obj63*) asm("YS__FIELD_COMMAND__rebuild_menu");
 s32 func_001bdfe0(Obj63*) asm("func_001bdfe0");
 Snd63* YS__COMMAND_MENU__add(u8*, s32, s32, s32) asm("YS__COMMAND_MENU__add");
@@ -1426,7 +1426,7 @@ void YS__FIELD_COMMAND__make_top_a(Obj63* o)
         return;
     }
     func_001bc778(m);
-    func_001be540(o, m);
+    command_menu_add_first_command(o, m);
     if (o->pl->field_b50 == 3) {
         YS__FIELD_COMMAND__rebuild_menu(o);
         YS__COMMAND_MENU__add(m, 707, 0, 1);
@@ -1462,7 +1462,7 @@ s32 func_001819c0() asm("func_001819c0");
 s32 func_00181a18() asm("func_00181a18");
 void YS__PLAYER_COMMAND__make_override_menu(W22PC*, W22Menu*) asm("YS__PLAYER_COMMAND__make_override_menu");
 void YS__FIELD_COMMAND__make_genie_form(W22PC*) asm("YS__FIELD_COMMAND__make_genie_form");
-void func_001be540(W22PC*, W22Menu*) asm("func_001be540");
+void command_menu_add_first_command(W22PC*, W22Menu*) asm("command_menu_add_first_command");
 void YS__COMMAND_MENU__add(W22Menu*, s32, s32, s32) asm("YS__COMMAND_MENU__add");
 void YS__FIELD_COMMAND__make_top_b(W22PC* p) asm("YS__FIELD_COMMAND__make_top_b");
 void YS__FIELD_COMMAND__make_top_b(W22PC* p)
@@ -1470,7 +1470,7 @@ void YS__FIELD_COMMAND__make_top_b(W22PC* p)
     W22Menu* m = &p->menu;
     if (PC_is_override_top(p)) { YS__PLAYER_COMMAND__make_override_menu(p, m); return; }
     Menu_clear(m);
-    func_001be540(p, m);
+    command_menu_add_first_command(p, m);
     if (Summon_GetMode() == 0) {
         if (p->f358 > 0) YS__COMMAND_MENU__add(m, 0x48, 0, 1);
         else YS__COMMAND_MENU__add(m, 0x68, 0, 1);
@@ -1908,8 +1908,8 @@ static inline f32 frand(void) {
 static inline f32 rrange(f32 lo, f32 hi) {
     return lo + frand() * (hi - lo);
 }
-void func_001bf168(u8* p, u32* src, u32 arg, u32 owner, f32 f) asm("func_001bf168");
-void func_001bf168(u8* p, u32* src, u32 arg, u32 owner, f32 f) {
+void prize_obj_ctor(u8* p, u32* src, u32 arg, u32 owner, f32 f) asm("prize_obj_ctor");
+void prize_obj_ctor(u8* p, u32* src, u32 arg, u32 owner, f32 f) {
     YS__OBJ__OBJ(p, *src, src, 4, arg, rrange(-3.1415927f, 3.1415927f));
     YS_PRIZE(p)->flags_588 |= 0x40000;
     YS_PRIZE(p)->item = owner;
@@ -2168,7 +2168,7 @@ void YS__OBJ__get_dir(QWord*, u8*) asm("YS__OBJ__get_dir");
 void func_0016aeb8(u8*, f32) asm("func_0016aeb8");
 void YS__OBJ__get_center_pos(QWord*, u32) asm("YS__OBJ__get_center_pos");
 void func_0016ace0(u8*, QWord*) asm("func_0016ace0");
-u32 func_001a37e8(u32, s32) asm("func_001a37e8");
+u32 item_make_message_static(u32, s32) asm("item_make_message_static");
 void dk__TREASURE_INFO__openPrizeInfo(u32) asm("dk__TREASURE_INFO__openPrizeInfo");
 typedef void (*VF8)(u8*);
 void YS__ACTION_PRIZEBOX_GET__control(u8* a0, u8* p) asm("YS__ACTION_PRIZEBOX_GET__control");
@@ -2197,7 +2197,7 @@ void YS__ACTION_PRIZEBOX_GET__control(u8* a0, u8* p)
         return;
     }
     u32 h = YS_PRIZE(p)->item;
-    if (h) dk__TREASURE_INFO__openPrizeInfo(func_001a37e8(h, -1));
+    if (h) dk__TREASURE_INFO__openPrizeInfo(item_make_message_static(h, -1));
     ((VF8)(*(void***)p)[8])(p);
 }
 }  // namespace n001bfa08

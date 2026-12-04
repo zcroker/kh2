@@ -129,7 +129,7 @@ void sa__MUSICAL_SCORE1__update(W1572_Mgr* m) {
     m->cur = v;
 }
 
-void func_00229370() {
+void musical_score1_new() {
     u8* h = *(u8**)((u8*)D_00347f80 + 20);
     u8* o = (**(AllocFn**)h)(h, 2476, 0);
     *(u32*)(o + 12) = 0;

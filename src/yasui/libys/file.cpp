@@ -260,7 +260,7 @@ void func_001689e8(void* p) { idx_stream_close(p); }
 u32 func_00168a00(void* p, void* buf, u32 size) { return idx_read_sync(p, buf, size); }
 void func_00168a18(void* p, u32 buf, u32 size, u32 a, u32 e) { idx_read_async(p, buf, size, a, e); }
 
-void func_00168a30(void) {
+void YS__FILE__walk_requests(void) {
     for (REQ* p = 0; (p = s_list.Next(p)); ) {
     }
 }

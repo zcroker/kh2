@@ -250,7 +250,7 @@ extern FMTX206 D_01d9ea00;
 void pppGetRotMatrixXYZ(f32 (*m)[4], f32* rot);
 void sceVu0MulMatrix(f32 (*out)[4], f32 (*a)[4], f32 (*b)[4]); // sceVu0MulMatrix
 void sceVu0CopyVector(f32* out, f32* in);                  // sceVu0CopyVector
-u8* func_0020f1e0(Model206* m, DrawParam206* p, s32 x);
+u8* ppp_model_make_packet(Model206* m, DrawParam206* p, s32 x);
 
 void draw_model(List206* list) {
     FMTX206 local;
@@ -311,6 +311,6 @@ void draw_model(List206* list) {
         p.x4c = e->x10;
         p.x4d = e->x48;
         p.packet = D_01d9eaa4;
-        D_01d9eaa4 = func_0020f1e0(mdl, &p, me->x20);
+        D_01d9eaa4 = ppp_model_make_packet(mdl, &p, me->x20);
     }
 }

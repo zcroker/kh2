@@ -32,7 +32,7 @@ U1CF_CHECK(Ys1cfCommand, field_a30, 0xa30);
 // YS::MOTION sub-object at player +0x140.
 struct Ys1cfMotion {
     u8 pad_0x0[0x14];
-    s32 field_14;            // 0x014 (44 checked in func_001cf560)
+    s32 field_14;            // 0x014 (44 checked in lightcycle_player_is_running)
     u8 pad_0x18[0x194 - 0x18];
     void* callback_194;      // 0x194 called when the motion ends
 };

@@ -1052,9 +1052,9 @@ void kn__Model__pushDisplayFlag(Mdl11d740*, s32) asm("kn__Model__pushDisplayFlag
 void kn__Model__popDisplayFlag(Mdl11d740*, s32) asm("kn__Model__popDisplayFlag");
 /*TARGET 0011d740*/
 // draw a null-terminated list of child models under a parent matrix, then the owner's own model
-void func_0011d740(Self11d740* s, s32 a1, Desc11d740* desc, s32 a3, M11d740* own, M11d740* parent, Item11d740** list, s32 mode) asm("func_0011d740");
+void vu1draw_model_shadow(Self11d740* s, s32 a1, Desc11d740* desc, s32 a3, M11d740* own, M11d740* parent, Item11d740** list, s32 mode) asm("vu1draw_model_shadow");
 // draw a null-terminated list of child models under a parent matrix, then the owner's own model
-void func_0011d740(Self11d740* s, s32 a1, Desc11d740* desc, s32 a3, M11d740* own, M11d740* parent, Item11d740** list, s32 mode)
+void vu1draw_model_shadow(Self11d740* s, s32 a1, Desc11d740* desc, s32 a3, M11d740* own, M11d740* parent, Item11d740** list, s32 mode)
 {
     s32 pk = kn__VU1Draw__getContext();
     if (list) {

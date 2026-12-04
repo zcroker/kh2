@@ -26,12 +26,12 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 u8* func_00257770(void) asm("func_00257770");
 s32 func_0028b040(u32) asm("func_0028b040");
 s32 func_00257070(s32) asm("func_00257070");
-void func_002713a0(s32, s8**, s32*) asm("func_002713a0");
+void cmcustom_get_type_table(s32, s8**, s32*) asm("cmcustom_get_type_table");
 s32 func_00272c20(s32) asm("func_00272c20");
 void memset(void*, s32, s32) asm("memset");
 u8* func_00273140(s32) asm("func_00273140");
 void Tz__CmCustom__MakeItemMess(s32, u8*, s32, s32, s32) asm("Tz__CmCustom__MakeItemMess");
-void func_00271828(s32, u8*) asm("func_00271828");
+void cmcustom_copy_table_message(s32, u8*) asm("cmcustom_copy_table_message");
 u8* Tz__CmCustom__GetFriendInfo(s32, s32) asm("Tz__CmCustom__GetFriendInfo");
 void func_002595b8(s32, u8*, s32) asm("func_002595b8");
 extern u32 D_0035f01c asm("D_0035f01c");
@@ -59,7 +59,7 @@ void ttarget0_002713c8() {
     base = func_00257770();
     if (mode == 25) flag = func_0028b040(D_0035f01c);
     else flag = func_00257070(25);
-    func_002713a0(flag, &D_01e21ed0, &count);
+    cmcustom_get_type_table(flag, &D_01e21ed0, &count);
     for (i = 0; i < count; i++) {
         arr[i] = func_00272c20(D_01e21ed0[i]);
     }
@@ -93,7 +93,7 @@ void ttarget0_002713c8() {
                 Tz__CmCustom__MakeItemMess(*(s16*)(D_0035f12c + j * 8 + 8), base + k * 32 + 0xae10, on, a3, sel);
                 j++;
             } else {
-                func_00271828(*(s8*)(D_0035f12c + 3), base + k * 32 + 0xae10);
+                cmcustom_copy_table_message(*(s8*)(D_0035f12c + 3), base + k * 32 + 0xae10);
             }
             if (flag) {
                 s32 a0 = D_01e21ed0[i];
@@ -153,12 +153,12 @@ u32 CopyMessage(u32, u32) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
 
 // 00178570: moved to src/yasui/libys/player.cpp
 
-u32 func_00271828(u32 i, u32 b) asm("func_00271828");
+u32 cmcustom_copy_table_message(u32 i, u32 b) asm("cmcustom_copy_table_message");
 // 0x001712b0: definition moved into src/anon/unit_00170f58.cpp
 
 // 00178570: moved to src/yasui/libys/player.cpp
 
-u32 func_00271828(u32 i, u32 b) {
+u32 cmcustom_copy_table_message(u32 i, u32 b) {
     u32 s = b;
     CopyMessage(s, u_tail4_00192048(D_00373970[i]));
     return s;

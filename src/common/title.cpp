@@ -124,10 +124,10 @@ u32 TITLE__CreateThread(s32 a, s32 b, void* fn, u32 d) {
     return TASK_MANAGER__create_thread(D_0032b9a0.manager, a, b, fn, d);
 }
 
-u32 func_00102f70(void) { return D_0032b9d8.w & 1; }
-void func_00102f80(void) { D_0032b9d8.w &= ~1; }
+u32 title_get_flag_bit0(void) { return D_0032b9d8.w & 1; }
+void title_clear_flag_bit0(void) { D_0032b9d8.w &= ~1; }
 s32 func_00102f98(void) { return 1; }
-s32 func_00102fa0(void) { return D_0032b9dc != 0; }
+s32 title_has_b9dc(void) { return D_0032b9dc != 0; }
 void func_00102fb0(TitleSave* p) { D_0032b9d0 = *p; }
 void func_00102fd0(TitleSave* p) { *p = D_0032b9d0; }
 void TITLE__SetFindClearKH2(u8 on) { D_0032b9d8.b.bit2 = on != 0; }

@@ -36,19 +36,19 @@ extern u32 D_0035f080 asm("D_0035f080");
 extern u32 D_0035f084 asm("D_0035f084");
 extern VO* D_0035f088 asm("D_0035f088");
 extern u32 D_0035f08c asm("D_0035f08c");
-Ent* func_00253330(s32) asm("func_00253330");
+Ent* campmenu_find_entry(s32) asm("campmenu_find_entry");
 s32 MENU__getReserveType(void) asm("MENU__getReserveType");
 void Tz__Selector__SetSelectorData(s32, s32, s32) asm("Tz__Selector__SetSelectorData");
 void func_0025f578(void) asm("func_0025f578");
 void func_00242790(void) asm("func_00242790");
 void func_002427c0(void) asm("func_002427c0");
-void func_00102b68(void) asm("func_00102b68");
+void field_init_sound(void) asm("field_init_sound");
 void func_001384a0(s32) asm("func_001384a0");
 void movie_sound_pause_request(s32) asm("movie_sound_pause_request");
 extern "C" u8 D_0035f06a;
 void func_002582f8(void) asm("func_002582f8");
 void func_002582f8(void) {
-    if (D_0035f06a_b) func_00253330(D_0035f06c)->fn();
+    if (D_0035f06a_b) campmenu_find_entry(D_0035f06c)->fn();
     if (D_0035f088) { D_0035f088->vt[4](D_0035f088); D_0035f088 = 0; }
     if (D_0035f074) { D_0035f074->vt[1](D_0035f074); D_0035f074 = 0; }
     if (D_0035f078) { D_0035f078->vt[4](D_0035f078); D_0035f078 = 0; }
@@ -67,7 +67,7 @@ void func_002582f8(void) {
     if (D_0035f06b) {
         func_00242790();
         func_002427c0();
-        func_00102b68();
+        field_init_sound();
     }
     D_0035f06b = 0;
     func_001384a0(0);
@@ -224,7 +224,7 @@ u32 func_001050c8() asm("func_001050c8");
 void func_00274ee8(u32) asm("func_00274ee8");
 void func_002535b0(s32) asm("func_002535b0");
 void Tz__CampMenu__SetWorldMapType(s32) asm("Tz__CampMenu__SetWorldMapType");
-MenuFn* func_00253330(s32) asm("func_00253330");
+MenuFn* campmenu_find_entry(s32) asm("campmenu_find_entry");
 void MENU__SetPauseExitCallBack(void (*)()) asm("MENU__SetPauseExitCallBack");
 void func_00258ab0() asm("func_00258ab0");
 void pause_run_end_fade_callback() asm("_Z27pause_run_end_fade_callbackv");
@@ -245,7 +245,7 @@ void func_002586e0(u32 key) {
     } else if (D_0035f06c == 1) {
         Tz__CampMenu__SetWorldMapType(2);
     }
-    func_00253330(D_0035f06c)->f4();
+    campmenu_find_entry(D_0035f06c)->f4();
     D_0035f070 = 0;
     MENU__SetPauseExitCallBack(func_00258ab0);
     for (;;) {
@@ -279,7 +279,7 @@ void func_002586e0(u32 key) {
     }
     if (D_0035f06e < 0) func_002589b0();
     func_00102448(key, 1);
-    func_00253330(D_0035f06c)->f8();
+    campmenu_find_entry(D_0035f06c)->f8();
     D_0035f06c = D_0035f06e;
     D_0035f06e = -1;
     D_0035f06a = 0;

@@ -7,7 +7,7 @@
 struct YsNpcVObj { void** vt; };
 
 // YS::NPC::RTN_ACTION (0x60 bytes). Two of them live in YS::NPC at 0xa40 and 0xaa0
-// (both set up by func_0018c420 in the constructor).
+// (both set up by npc_trap_rtn_action_clear in the constructor).
 struct YsNpcRtnAction {
     s32 field_0;           // 0x00 kind (3, 4, 5, 7 seen)
     u32 field_4;           // 0x04

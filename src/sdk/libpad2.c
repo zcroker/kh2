@@ -19,7 +19,7 @@ extern void *memcpy(void *, const void *, int);
 /* strcpy is newlib's at 0x2ff2e8; the plain name keeps gcc's builtin strcpy (strcpy(s, "") is inlined). */
 extern char *strcpy(char *, const char *);
 extern void memset(void *, int, int);
-extern void func_00305f18(void *, void *);
+extern void SyncDCache(void *, void *);
 extern int scePrintf(const char *, ...);
 extern int sceDbcCreateSocket(void *, unsigned int, unsigned int);
 extern int sceDbcDeleteSocket(int);
@@ -279,7 +279,7 @@ Pad_6310* pad2_newer_read_buffer(int port)
     Pad_6310 *p = D_01e2fe48_6310[port].f10;
     a[0] = p;
     a[1] = p + 1;
-    func_00305f18(p, (char *)p + 255);
+    SyncDCache(p, (char *)p + 255);
     return a[a[0]->x7c < a[1]->x7c];
 }
 
@@ -289,7 +289,7 @@ Pad_6310* pad2_newer_read_buffer_256(int port)
     Pad_6310 *p = D_01e2fe48_6310[port].f10;
     a[0] = p;
     a[1] = p + 1;
-    func_00305f18(p, (char *)p + 256);
+    SyncDCache(p, (char *)p + 256);
     return a[a[0]->x7c < a[1]->x7c];
 }
 

@@ -81,8 +81,8 @@ void dk__GAUGE_PARTY__updateAction(u32 a0) {
     return dk__GAUGE_PLAYER__setFace(s0);
 }
 
-void func_001577c8(u32 a0) asm("func_001577c8");
-void func_001577c8(u32 a0) {
+void gauge_player_update_alert_se(u32 a0) asm("gauge_player_update_alert_se");
+void gauge_player_update_alert_se(u32 a0) {
     u32 s0 = a0;
     u32 p;
     if (func_001396c0(s0) != 0) {
@@ -141,7 +141,7 @@ namespace g3 {
 s32 dk__COMMAND_DRAW__isCommandSkip(void) asm("dk__COMMAND_DRAW__isCommandSkip");
 s32 table_word_indexed_by_3(u8*, s32) asm("table_word_indexed_by_3");  // table_word_indexed_by_3
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8*) asm("dk__GAUGE_PLAYER__getDriveLoopSqNum");
-s32 func_00155fc0(u8*) asm("func_00155fc0");
+s32 gauge_player_get_panel_sq_num(u8*) asm("gauge_player_get_panel_sq_num");
 void dk__GAUGE_PLAYER__skip(u8*) asm("dk__GAUGE_PLAYER__skip");
 u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 void func_00138c10(u8*, s32) asm("func_00138c10");
@@ -154,7 +154,7 @@ void dk__GAUGE_PLAYER__skip_2(u8* p)
         u8* s = p + 12060;
         func_00138c10(p + 6704, table_word_indexed_by_3(p, 0));
         func_00138c10(p + 11648, dk__GAUGE_PLAYER__getDriveLoopSqNum(p));
-        if (u_call4_00139d78(s)) func_00138c10(s, func_00155fc0(p));
+        if (u_call4_00139d78(s)) func_00138c10(s, gauge_player_get_panel_sq_num(p));
         dk__GAUGE_PLAYER__skip(p);
         p[32] = 1;
     } else if (p[12052]) {
@@ -205,8 +205,8 @@ void dk__GAUGE_PLAYER__checkHPold(u32) asm("dk__GAUGE_PLAYER__checkHPold");
 void dk__GAUGE_PLAYER__createCircle(u32, u32, u32) asm("dk__GAUGE_PLAYER__createCircle");  // entry592_process
 void dk__GAUGE_PLAYER__createBar(u32, u32, u32) asm("dk__GAUGE_PLAYER__createBar");
 
-void func_00157a00(u32 a0) asm("func_00157a00");
-void func_00157a00(u32 a0) {
+void gauge_player_update_hp_bars(u32 a0) asm("gauge_player_update_hp_bars");
+void gauge_player_update_hp_bars(u32 a0) {
     u32 s0 = a0;
     u32 s1;
     u32 s2;
@@ -247,10 +247,10 @@ f32 YS__SHEET__mpdrive_ratio(Cfg*) asm("YS__SHEET__mpdrive_ratio");
 s32 func_00158250(u8*) asm("func_00158250");
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8*) asm("dk__GAUGE_PLAYER__getDriveLoopSqNum");
 void func_00138c10(u8*, s32) asm("func_00138c10");
-void func_001565a8(u8*) asm("func_001565a8");
-void func_00156540(u8*) asm("func_00156540");
-void func_00155ab0(u8*, u32, u32) asm("func_00155ab0");
-void func_00155b58(u8*, u32, f32) asm("func_00155b58");
+void gauge_player_hide_overlay_sprite(u8*) asm("gauge_player_hide_overlay_sprite");
+void gauge_player_show_overlay_sprite(u8*) asm("gauge_player_show_overlay_sprite");
+void gauge_player_set_bar_scale(u8*, u32, u32) asm("gauge_player_set_bar_scale");
+void gauge_player_set_bar_scale_f(u8*, u32, f32) asm("gauge_player_set_bar_scale_f");
 void func_001395a8(u8*) asm("func_001395a8");
 
 void dk__GAUGE_PLAYER__updateMP(u8* o) asm("dk__GAUGE_PLAYER__updateMP");
@@ -266,13 +266,13 @@ void dk__GAUGE_PLAYER__updateMP(u8* o) {
             func_00138c10(o + 10824, 115);
             func_00138c10(o + 11236, 120);
             *(u32*)(s + 392) = 117;
-            func_001565a8(o);
+            gauge_player_hide_overlay_sprite(o);
         }
         c = (*(Wk**)(o + 52))->cfg;
         u32 a = c->f388;
         b = c->f384;
-        func_00155ab0(o, a, 9);
-        func_00155ab0(o, b, 10);
+        gauge_player_set_bar_scale(o, a, 9);
+        gauge_player_set_bar_scale(o, b, 10);
     } else {
         f32 v;
         if (func_00158250(o)) {
@@ -283,11 +283,11 @@ void dk__GAUGE_PLAYER__updateMP(u8* o) {
             func_00138c10(o + 10824, 109);
             func_00138c10(o + 11236, 114);
             *(u32*)(s + 392) = 111;
-            func_00156540(o);
+            gauge_player_show_overlay_sprite(o);
         } else if (dk__GAUGE_PLAYER__getDriveLoopSqNum(o) == 26) func_001395a8(o + 1324);
         v = YS__SHEET__mpdrive_ratio((*(Wk**)(o + 52))->cfg);
-        func_00155b58(o, 9, 1.0f);
-        func_00155b58(o, 10, v);
+        gauge_player_set_bar_scale_f(o, 9, 1.0f);
+        gauge_player_set_bar_scale_f(o, 10, v);
     }
 }
 }  // namespace g7
@@ -296,12 +296,12 @@ void dk__GAUGE_PLAYER__updateMP(u8* o) {
 namespace g8 {
 struct Sub4 { u8 pad[396]; void* owner; s32 f400; };
 void func_00156408(u8*) asm("func_00156408");
-s32 func_00156010(u8*) asm("func_00156010");
+s32 gauge_player_sheet_mode_is_zero(u8*) asm("gauge_player_sheet_mode_is_zero");
 s32 func_00156030(u8*) asm("func_00156030");
 s32 state_code_is_2(u8*) asm("state_code_is_2");  // state_code_is_2
 s32 state_code_is_3(u8*) asm("state_code_is_3");  // state_code_is_3
 void func_00155d80(u8*) asm("func_00155d80");
-void func_001560a8(u8*, s32*, s32*) asm("func_001560a8");
+void gauge_player_calc_drive_bar_fill(u8*, s32*, s32*) asm("gauge_player_calc_drive_bar_fill");
 void dk__GAUGE_PLAYER__createDriveTimeCircle(u8*, s32, s32) asm("dk__GAUGE_PLAYER__createDriveTimeCircle");
 s32 dk__GAUGE_PLAYER__getDriveCounter(u8*) asm("dk__GAUGE_PLAYER__getDriveCounter");
 void func_00138c10(u8*, s32) asm("func_00138c10");
@@ -323,13 +323,13 @@ void dk__GAUGE_PLAYER__updateDrive(u8* p) asm("dk__GAUGE_PLAYER__updateDrive");
 void dk__GAUGE_PLAYER__updateDrive(u8* p)
 {
     func_00156408(p);
-    if (func_00156010(p)) return;
+    if (gauge_player_sheet_mode_is_zero(p)) return;
     if (!func_00156030(p)) {
         if (state_code_is_2(p) || state_code_is_3(p)) {  // state_code_is_2
             s32 a = 0;
             s32 b = 0;
             func_00155d80(p);
-            func_001560a8(p, &a, &b);
+            gauge_player_calc_drive_bar_fill(p, &a, &b);
             dk__GAUGE_PLAYER__createDriveTimeCircle(p, a, b);
             if (p[15607] == 1) {
                 p[15607] = 0;
@@ -381,40 +381,40 @@ void dk__GAUGE_PLAYER__updateDrive(u8* p)
 
 // 157f08: GAUGE_PLAYER update
 namespace g9 {
-void func_00158300(void*) asm("func_00158300");
+void dk_gauge_party_process_events(void*) asm("dk_gauge_party_process_events");
 void dk__GAUGE_PARTY__updateAction(void*) asm("dk__GAUGE_PARTY__updateAction");
-void func_001577c8(void*) asm("func_001577c8");
+void gauge_player_update_alert_se(void*) asm("gauge_player_update_alert_se");
 void dk__GAUGE_PLAYER__skip_2(void*) asm("dk__GAUGE_PLAYER__skip_2");
-void func_00157a00(void*) asm("func_00157a00");
+void gauge_player_update_hp_bars(void*) asm("gauge_player_update_hp_bars");
 void dk__GAUGE_PLAYER__updateMP(void*) asm("dk__GAUGE_PLAYER__updateMP");
-s32 func_00157100(void*) asm("func_00157100");
+s32 gauge_player_mode_entered_3(void*) asm("gauge_player_mode_entered_3");
 void dk__GAUGE_PLAYER__summonStart(void*) asm("dk__GAUGE_PLAYER__summonStart");
-s32 func_00157130(void*) asm("func_00157130");
+s32 gauge_player_mode_left_3(void*) asm("gauge_player_mode_left_3");
 void dk__GAUGE_PLAYER__resetSummonFace(void*) asm("dk__GAUGE_PLAYER__resetSummonFace");
 void dk__GAUGE_PLAYER__returnNormal(void*) asm("dk__GAUGE_PLAYER__returnNormal");
-s32 func_001570a0(void*) asm("func_001570a0");
+s32 gauge_player_mode_entered_4(void*) asm("gauge_player_mode_entered_4");
 void func_00157068(void*) asm("func_00157068");
-s32 func_001570d0(void*) asm("func_001570d0");
+s32 gauge_player_mode_left_4(void*) asm("gauge_player_mode_left_4");
 void dk__GAUGE_PLAYER__updateDrive(void*) asm("dk__GAUGE_PLAYER__updateDrive");
 
-void func_00157f08(u8* p) asm("func_00157f08");
-void func_00157f08(u8* p) {
-    func_00158300(p);
+void gauge_player_update_body(u8* p) asm("gauge_player_update_body");
+void gauge_player_update_body(u8* p) {
+    dk_gauge_party_process_events(p);
     dk__GAUGE_PARTY__updateAction(p);
-    func_001577c8(p);
+    gauge_player_update_alert_se(p);
     if (*(u32*)(p + 52) == 0) return;
     if (*(u32*)(p + 12) & 0x100) return;
     dk__GAUGE_PLAYER__skip_2(p);
-    func_00157a00(p);
+    gauge_player_update_hp_bars(p);
     dk__GAUGE_PLAYER__updateMP(p);
-    if (func_00157100(p)) {
+    if (gauge_player_mode_entered_3(p)) {
         dk__GAUGE_PLAYER__summonStart(p);
-    } else if (func_00157130(p)) {
+    } else if (gauge_player_mode_left_3(p)) {
         dk__GAUGE_PLAYER__resetSummonFace(p);
         dk__GAUGE_PLAYER__returnNormal(p);
-    } else if (func_001570a0(p)) {
+    } else if (gauge_player_mode_entered_4(p)) {
         func_00157068(p);
-    } else if (func_001570d0(p)) {
+    } else if (gauge_player_mode_left_4(p)) {
         dk__GAUGE_PLAYER__returnNormal(p);
     } else {
         dk__GAUGE_PLAYER__updateDrive(p);

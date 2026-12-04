@@ -35,10 +35,10 @@ int sceDeci2Poll(int a)
 }
 
 /* ---- 0x3110a8 */
-int func_003110a8(unsigned char a, int b, int c) { int s[8]; s[0] = a; s[1] = b; s[2] = c; return func_00305a50(0x20, s); }
+int deci2_call_20(unsigned char a, int b, int c) { int s[8]; s[0] = a; s[1] = b; s[2] = c; return func_00305a50(0x20, s); }
 
 /* ---- 0x3110d8 */
-int func_003110d8(int a)
+int deci2_call_21(int a)
 {
     int r;
     r = a;
@@ -99,7 +99,7 @@ extern void func_003052d0(int, void *);
 extern void func_003052e0(int, void *);
 extern void func_00311740(void);
 extern void func_00311980(void);
-int func_00311218(int a)
+int tlb_refill_handler_install(int a)
 {
     D_00367470 = a;
     func_003052d0(1, func_00311740);

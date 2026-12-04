@@ -1,5 +1,5 @@
-// func_00202ce0: particle trail update (sibling of 00201d60 in batch_w3853b_nsa.c). C, -fno-strict-aliasing.
-// i is reused as the count passed to func_002029e8 (gives i its s1 priority, as in the sibling).
+// ryj_shipoly_bone_build: particle trail update (sibling of 00201d60 in batch_w3853b_nsa.c). C, -fno-strict-aliasing.
+// i is reused as the count passed to ryj_shipoly_bone_spline_solve (gives i its s1 priority, as in the sibling).
 // Partial asm: "+r" on c keeps the step = c register copy, as in the sibling (pure C: 1 line, move t1,zero).
 #include "../common/types.h"
 typedef struct { f32 x, y, z, w; } Vq __attribute__((aligned(16)));
@@ -8,10 +8,10 @@ typedef struct { u8 pad[8]; s32 n; u8 pad2[8]; s16 (*out)[2][3]; u8 pad3[4]; s32
 typedef struct { u8 pad0; s8 type; s16 count; u8 pad[12]; } PolyHdr;
 void sceVu0CopyVector(Vq* d, Vq* s);
 void sceVu0SubVector(Vq* d, Vq* a, Vq* b);
-void func_002029e8(Vq* in, s32 n, Vq* out);
-void func_00202ba0(Vq* o, Vq* a, Vq* b, f32 t);
+void ryj_shipoly_bone_spline_solve(Vq* in, s32 n, Vq* out);
+void ryj_shipoly_bone_spline_eval(Vq* o, Vq* a, Vq* b, f32 t);
 void sceVu0InterVector(Vq* d, Vq* a, Vq* b, f32 t);
-void func_00202c20(u8* prm, s32* x, s32* w, s32* y, s32* h);
+void ryj_shipoly_bone_uv_rect(u8* prm, s32* x, s32* w, s32* y, s32* h);
 void puts(const char*);
 extern Vq* D_00354680;
 extern s32 D_01d9ea9c;
@@ -22,7 +22,7 @@ extern char D_00370378[];
 extern char D_00370390[];
 extern char D_00370398[];
 
-void func_00202ce0(TrObj* obj, u8* prm, TrSt* st)
+void ryj_shipoly_bone_build(TrObj* obj, u8* prm, TrSt* st)
 {
     Vq tmp[128];
     Vq coef[128];
@@ -47,10 +47,10 @@ void func_00202ce0(TrObj* obj, u8* prm, TrSt* st)
             sceVu0SubVector(&tmp[i++], &(*key)[idx * 2 + k], D_00354680);
         }
         i = cnt;
-        func_002029e8(tmp, i, coef);
+        ryj_shipoly_bone_spline_solve(tmp, i, coef);
         for (i = 0; i < n + 1; i++) {
             s16* o = (s16*)(off + (u32)out) + i * 6;
-            func_00202ba0(&res, tmp, coef, (f32)i / (f32)n * (f32)(cnt - 1));
+            ryj_shipoly_bone_spline_eval(&res, tmp, coef, (f32)i / (f32)n * (f32)(cnt - 1));
             o[0] = res.x;
             o[1] = res.y;
             o[2] = res.z;
@@ -91,7 +91,7 @@ void func_00202ce0(TrObj* obj, u8* prm, TrSt* st)
         s32* hd = obj->poly;
         PolyHdr* rec = (PolyHdr*)((u8*)hd + hd[1]);
         s32 m, pos, step, sz, c;
-        func_00202c20(prm, &x, &w, &y, &h);
+        ryj_shipoly_bone_uv_rect(prm, &x, &w, &y, &h);
         m = n - dup;
         c = 0;
         if (m <= 0) {

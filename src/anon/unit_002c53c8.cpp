@@ -271,12 +271,12 @@ void worldmap__Player__ctor(u8* p, u32 a, u32 b, u32 c) {
 namespace n002c58c8 {
 void func_001780d8(void*, void*, void*) asm("_ZN2YS6PLAYER15_OVR_initializeEv");
 void func_0016bd60(void*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
-void func_002c6c60(void*, u32) asm("func_002c6c60");
+void worldmap__ObjCamera__create(void*, u32) asm("worldmap__ObjCamera__create");
 void ObjCamera_start(u8*, void*, void*) asm("_ZN8worldmap9ObjCamera5startEPNS_6PlayerEPN2YS3PADE");
 void ObjCamera_start(u8* self, void* pl, void* pad) {
     func_001780d8(self, pl, pad);
     func_0016bd60(self, 47);
-    func_002c6c60(self, ((WmPlayer*)self)->field_b38);
+    worldmap__ObjCamera__create(self, ((WmPlayer*)self)->field_b38);
 }
 }  // namespace n002c58c8
 

@@ -46,7 +46,7 @@ void func_00141980(ObjN*, u8*) asm("func_00141980");
 void func_00141c18(ObjN*, s32, s32, s32, s32) asm("func_00141c18");
 void dk__OctCollFile__selectPolygon(ObjN*, s32, V4n*, u16*, s32) asm("dk__OctCollFile__selectPolygon");
 void dk__OctCollFile__createPolygon(ObjN*, u8*, TriN*) asm("dk__OctCollFile__createPolygon");
-s32 func_00164d60(ObjN*, TriN*, V4n*, V4n*, V4n*, V4n*) asm("func_00164d60");
+s32 poly_closest_edge_point(ObjN*, TriN*, V4n*, V4n*, V4n*, V4n*) asm("poly_closest_edge_point");
 f32 func_00164c70(ObjN*, const V4n&, const V4n&, const V4n&) asm("func_00164c70");
 
 s32 dk__OctCollFile__getDanglePoint(ObjN* o, V4n& pos, AabbN* box, V4n* outA, V4n* outB, V4n& outC, V4n& dir, u16* outId) asm("dk__OctCollFile__getDanglePoint");
@@ -73,7 +73,7 @@ s32 dk__OctCollFile__getDanglePoint(ObjN* o, V4n& pos, AabbN* box, V4n* outA, V4
     for (s32 i = 0; i < r; i++) {
         u16 id = o->f60[i];
         dk__OctCollFile__createPolygon(o, o->f12 + id * 16, &t);
-        if (func_00164d60(o, &t, &p, &q, &v[0], &v[1])) {
+        if (poly_closest_edge_point(o, &t, &p, &q, &v[0], &v[1])) {
             SegN s2;
             s2.a = p;
             s2.b = q;

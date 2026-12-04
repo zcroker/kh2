@@ -26,7 +26,7 @@ U1664C0_CHECK(GsRect166, x, 0xa);
 U1664C0_CHECK(GsRect166, y, 0xc);
 U1664C0_CHECK(GsRect166, direct, 0xe);
 
-// Image header at image+0x10 (func_001664c0, dk__Tim2__getWidthHeight).
+// Image header at image+0x10 (tim2_load_and_store_back, dk__Tim2__getWidthHeight).
 struct ImgHdr166 {
     u32 field_0;     // +0x00
     u32 field_4;     // +0x04
@@ -56,7 +56,7 @@ struct ImgFile166 {
 };
 U1664C0_CHECK(ImgFile166, hdr, 0x10);
 
-// Screen fade state D_004f4240 (also passed to func_00166da8).
+// Screen fade state D_004f4240 (also passed to screen_effect_draw).
 struct Fade4240 {
     u8 flag;     // +0x00
     u8 b;        // +0x01
@@ -65,7 +65,7 @@ struct Fade4240 {
 };
 U1664C0_CHECK(Fade4240, time, 0x4);
 
-// Object passed to func_00167228: a byte at +4 set to 1 on first call.
+// Object passed to screen_effect_task: a byte at +4 set to 1 on first call.
 struct Once167228 {
     u8 pad_0[4];
     u8 field_4;  // +0x04

@@ -33,7 +33,7 @@ void sceVu0RotMatrix(f32 (*out)[4], f32 (*in)[4], f32* rot); // sceVu0RotMatrix
 // Builds an object's local matrix (copy or unit + translation, optional rotation from 16-bit angles, per-axis scale),
 // then places it with the view, the parent bone or the billboard matrix and optionally saves it.
 // Register pins on call arguments only reproduce the original's argument-move order (no asm instructions).
-void func_00208a30(f32 (*view)[4], f32 (*m)[4], Obj208* o, Xform208* x, f32 (*parent)[4], f32 (*save)[4], u8 doSave) {
+void megabirth_model_set_matrix(f32 (*view)[4], f32 (*m)[4], Obj208* o, Xform208* x, f32 (*parent)[4], f32 (*save)[4], u8 doSave) {
     FVEC208 v;
     FMTX208 tmp;
     FMTX208 rot;

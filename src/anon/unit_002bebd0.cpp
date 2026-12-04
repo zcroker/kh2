@@ -172,8 +172,8 @@ void worldmap__MessageWidget__dtor_delete(u8* o) {
 
 // ---- 002beef8 from src/anon/auto80_199_queue.cpp
 namespace n002beef8 {
-u32 func_002beef8(u8* self) asm("_Z13func_002beef8Ph");
-u32 func_002beef8(u8* self) {
+u32 worldmap_msgwidget_update(u8* self) asm("_Z25worldmap_msgwidget_updatePh");
+u32 worldmap_msgwidget_update(u8* self) {
     WmMessageWidget* w = (WmMessageWidget*)self;
     u32 a0 = (u32)w->box;
     u32 t7 = *(u32*)a0;
@@ -1239,7 +1239,7 @@ static inline f32 w1958a_vlen(const V58a* a) {
     return len;
 }
 void* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-void func_001904a8(V58a*, void*) asm("func_001904a8");
+void YS__TARGET__get_camera_collision_pos(V58a*, void*) asm("YS__TARGET__get_camera_collision_pos");
 extern V58a D_01e2bc70 asm("D_01e2bc70");
 extern V58a D_01e2bc80 asm("D_01e2bc80");
 extern V58a D_01e2bc90 asm("D_01e2bc90");
@@ -1249,10 +1249,10 @@ void worldmap__LockOnCamera__getEyeAt(O58a* o, V58a* out1, V58a* out2) {
     V58a a;
     V58a b;
     V58a* p = (V58a*)YS__OBJ__get_pos(o->x60);
-    func_001904a8(&a, o->x64);
+    YS__TARGET__get_camera_collision_pos(&a, o->x64);
     w1958_lerp(&c, p, &a, 0.15f);
     V58a* q = (V58a*)YS__OBJ__get_pos(o->x60);
-    func_001904a8(&b, o->x64);
+    YS__TARGET__get_camera_collision_pos(&b, o->x64);
     w1958a_vsub(&a, q, &b);
     f32 len = w1958a_vlen(&a);
     f32 t = 0.0f;
@@ -1305,8 +1305,8 @@ extern V4f D_01e2bc70 asm("D_01e2bc70");
 extern V4f D_01e2bc80 asm("D_01e2bc80");
 extern V4f D_01e2bc90 asm("D_01e2bc90");
 static inline void Set4(V4f* v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
-void wtarget_002c0738(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002c0738jjjj");
-void wtarget_002c0738(u32 a, u32 b, u32 c, u32 d)
+void unit_002bebd0__static_init_body(u32 a, u32 b, u32 c, u32 d) asm("_Z31unit_002bebd0__static_init_bodyjjjj");
+void unit_002bebd0__static_init_body(u32 a, u32 b, u32 c, u32 d)
 {
     if (b == 0xffff && a == 1) Set4(&D_01e2bc70, 0.0f, -500.0f, 0.0f, 1.0f);
     if (b == 0xffff && a == 1) Set4(&D_01e2bc80, 0.0f, -1840.0f, -2400.0f, 0.0f);
@@ -1316,19 +1316,19 @@ void wtarget_002c0738(u32 a, u32 b, u32 c, u32 d)
 
 // ---- 002c0820 from src/anon/tiny_wrappers_more.cpp
 namespace n002c0820 {
-u32 func_002c0738(u32, u32, u32, u32) asm("_Z13func_002c0738jjjj");
+u32 unit_002bebd0__static_init_body(u32, u32, u32, u32) asm("_Z31unit_002bebd0__static_init_bodyjjjj");
 u32 unit_002bebd0__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_002bebd0__static_initjjjj");
 u32 unit_002bebd0__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002c0738(0x00000001u, 0x0000ffffu, a2, a3);
+    return unit_002bebd0__static_init_body(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n002c0820
 
 // ---- 002c0840 gap
 namespace n002c0840 {
-u32 func_002c0738(u32, u32, u32, u32) asm("_Z13func_002c0738jjjj");
+u32 unit_002bebd0__static_init_body(u32, u32, u32, u32) asm("_Z31unit_002bebd0__static_init_bodyjjjj");
 u32 func_002c0840(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002c0840");
 u32 func_002c0840(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002c0738(0x00000000u, 0x0000ffffu, a2, a3);
+    return unit_002bebd0__static_init_body(0x00000000u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n002c0840
 

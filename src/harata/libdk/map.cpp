@@ -146,7 +146,7 @@ struct Fog : Rgba {
 s32 dk__Map__isChangeColorDisable(void) asm("dk__Map__isChangeColorDisable");
 void mapcolor_get_saved_rgba(u8*, u8*, u8*, u8*) asm("mapcolor_get_saved_rgba");
 void set_global_rgba(u8, u8, u8, u8) asm("set_global_rgba");
-void func_0015c4b8(void) asm("func_0015c4b8");
+void mapcolor_apply_clear_color(void) asm("mapcolor_apply_clear_color");
 Fog* func_0015cc60(void) asm("func_0015cc60");
 Fog* func_0015cc50(void) asm("func_0015cc50");
 s32 test_float12_zero_and_bits(Fog*) asm("test_float12_zero_and_bits");
@@ -198,7 +198,7 @@ void dk__Map__setColor(u8 r, u8 g, u8 b)
     c.b = (c.b * m.b) >> 7;
     c.a = (c.a * m.a) >> 7;
     set_global_rgba(c.r, c.g, c.b, c.a);
-    func_0015c4b8();
+    mapcolor_apply_clear_color();
     Fog* src = func_0015cc60();
     Fog* t = func_0015cc50();
     c.r = src->r;

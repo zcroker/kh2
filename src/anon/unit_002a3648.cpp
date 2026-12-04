@@ -26,8 +26,8 @@ struct Big2a3 { u8 p0[0x1000]; Grp2a3 g[16]; u8 p1080[4]; s32 sel; };
 extern Big2a3* D_0035f5e4 asm("D_0035f5e4");
 extern u8* D_0035f5e8 asm("D_0035f5e8");
 void func_00138c10(u8*, s32) asm("func_00138c10");
-s32 func_002a4430(void) asm("func_002a4430");
-s32 func_002a43f0(void) asm("func_002a43f0");
+s32 menu_mode_is_8_or_33(void) asm("menu_mode_is_8_or_33");
+s32 menu_mode_is_7_or_26(void) asm("menu_mode_is_7_or_26");
 /*TARGET 002a3648*/
 // Redraws a 9-row list of 8 cells: clears every cell, finds the group holding the selected item,
 // then draws the items from that group onwards, highlighted ones with a second style.
@@ -46,10 +46,10 @@ void Tz__JmTreasure__UpdateGraList(void)
             d = (u8*)(i * 0xcc0 + j * 0x198 + (u32)D_0035f5e8);
             func_00138c10(d, 2);
         }
-    if (func_002a4430()) {
+    if (menu_mode_is_8_or_33()) {
         off = 68;
         on = 67;
-    } else if (func_002a43f0()) {
+    } else if (menu_mode_is_7_or_26()) {
         off = 74;
         on = 73;
     } else {
@@ -98,21 +98,21 @@ void func_002a3908(void) {}
 
 // 002a3910 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002a3910 {
-u32 func_002a43f0(...) asm("func_002a43f0");
+u32 menu_mode_is_7_or_26(...) asm("menu_mode_is_7_or_26");
 u32 func_00276c50(...) asm("func_00276c50");
-u32 func_002a4430() asm("func_002a4430");
+u32 menu_mode_is_8_or_33() asm("menu_mode_is_8_or_33");
 /*TARGET 002a3910*/
 u32 select_id_by_check() asm("_Z18select_id_by_checkv");
 u32 select_id_by_check() {
     u32 a0;
     u32 v0;
 
-    if (func_002a4430() != 0) {
+    if (menu_mode_is_8_or_33() != 0) {
         a0 = 20346;
         goto call;
     }
 
-    v0 = func_002a43f0();
+    v0 = menu_mode_is_7_or_26();
     a0 = 18676;
     if (v0 == 0) {
         a0 = 18677;
@@ -133,8 +133,8 @@ extern W270Lt* D_0035f5e4 asm("D_0035f5e4");
 extern u8* D_0035f5e8 asm("D_0035f5e8");
 s32 Tz__JmTreasure__Cur2WorldId(s32) asm("Tz__JmTreasure__Cur2WorldId");
 s32 func_002a4ad8(s32) asm("func_002a4ad8");
-s32 func_002a4430(void) asm("func_002a4430");
-s32 func_002a43f0(void) asm("func_002a43f0");
+s32 menu_mode_is_8_or_33(void) asm("menu_mode_is_8_or_33");
+s32 menu_mode_is_7_or_26(void) asm("menu_mode_is_7_or_26");
 W270It* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 void Tz__MenuUtil__MakeQuestionStr(u32, u8*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
@@ -154,15 +154,15 @@ void Tz__JmTreasure__UpdateItemMess(void) {
     W270Le* e = (W270Le*)((u32)(b * 8) + (u32)D_0035f5e4->ent[a].list);
     u32 id = e->h6;
     if (e->b1) {
-        if (func_002a4430()) {
+        if (menu_mode_is_8_or_33()) {
             W270_dup(W270_tail4(id), D_0035f5e8 + 0x982c);
-        } else if (func_002a43f0()) {
+        } else if (menu_mode_is_7_or_26()) {
             W270_ctarget2(D_0035f5e8 + 0x982c, id, -1);
         } else {
             W270_dup(W270_tail4(YS__ITEM_TABLE__Get(id)->h8), D_0035f5e8 + 0x982c);  // table24_find_by_id
         }
     } else {
-        if (func_002a4430()) Tz__MenuUtil__MakeQuestionStr(id, D_0035f5e8 + 0x982c, 64);
+        if (menu_mode_is_8_or_33()) Tz__MenuUtil__MakeQuestionStr(id, D_0035f5e8 + 0x982c, 64);
         else Tz__MenuUtil__MakeQuestionStr(YS__ITEM_TABLE__Get(id)->h8, D_0035f5e8 + 0x982c, 64);
     }
 }
@@ -182,8 +182,8 @@ static inline void vsub(W78Vec* d, const W78Vec* a, const W78Vec* b) {
 }
 static inline W78Vec operator-(const W78Vec& a, const W78Vec& b) { W78Vec r; vsub(&r, &a, &b); return r; }
 s32 Tz__JmTreasure__Cur2WorldId(s32) asm("Tz__JmTreasure__Cur2WorldId");
-s32 func_002a4430(void) asm("func_002a4430");
-s32 func_002a43f0(void) asm("func_002a43f0");
+s32 menu_mode_is_8_or_33(void) asm("menu_mode_is_8_or_33");
+s32 menu_mode_is_7_or_26(void) asm("menu_mode_is_7_or_26");
 void Tz__JmNewInfo__SetPuzzleInfoFlg(s32) asm("Tz__JmNewInfo__SetPuzzleInfoFlg");
 void Tz__JmNewInfo__SetTreasureFlg(s32) asm("Tz__JmNewInfo__SetTreasureFlg");
 void Tz__JmNewInfo__SetNaviFlg(s32) asm("Tz__JmNewInfo__SetNaviFlg");
@@ -194,13 +194,13 @@ struct W78Slot8 { u8 a, b, on, done; u8 pad[4]; };
 void Tz__JmTreasure__UpdateNewMark(void) asm("Tz__JmTreasure__UpdateNewMark");
 void Tz__JmTreasure__UpdateNewMark(void) {
     s32 id = Tz__JmTreasure__Cur2WorldId(-1);
-    if (func_002a4430()) {
+    if (menu_mode_is_8_or_33()) {
         W78Slot8* e = (W78Slot8*)(id * 8 + (u32)D_0035f5e4 + 4096);
         if (e->on && !e->done) {
             Tz__JmNewInfo__SetPuzzleInfoFlg(id);
             ((W78Slot8*)(id * 8 + (u32)D_0035f5e4 + 4096))->done = 1;
         }
-    } else if (func_002a43f0()) {
+    } else if (menu_mode_is_7_or_26()) {
         W78Slot8* e = (W78Slot8*)(id * 8 + (u32)D_0035f5e4 + 4096);
         if (e->on && !e->done) {
             Tz__JmNewInfo__SetTreasureFlg(id);

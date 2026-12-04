@@ -8,8 +8,8 @@ extern u8* D_01d9e6e8 asm("D_01d9e6e8");
 extern u8 D_01d9e6f0 asm("D_01d9e6f0");
 void sceVu0ApplyMatrix(f32*, void*, f32*) asm("sceVu0ApplyMatrix");
 /*TARGET 00201bb0*/
-void func_00201bb0(u8* p, f32* v1, f32* v2) asm("func_00201bb0");
-void func_00201bb0(u8* p, f32* v1, f32* v2)
+void ryj_shipoly_line_ends(u8* p, f32* v1, f32* v2) asm("ryj_shipoly_line_ends");
+void ryj_shipoly_line_ends(u8* p, f32* v1, f32* v2)
 {
     f32 t[4];
     f32 a = *(f32*)(p + 16);
@@ -33,10 +33,10 @@ namespace n00201ca0 {
 /*TARGET 00201ca0*/
 // 0x001fb9a8: definition moved into src/anon/unit_001fb350.cpp
 
-void func_00201ca0(u8* p, s32* x, s32* w, s32* y, s32* h) asm("func_00201ca0");
+void ryj_shipoly_uv_rect(u8* p, s32* x, s32* w, s32* y, s32* h) asm("ryj_shipoly_uv_rect");
 // 0x001fb9a8: definition moved into src/anon/unit_001fb350.cpp
 
-void func_00201ca0(u8* p, s32* x, s32* w, s32* y, s32* h)
+void ryj_shipoly_uv_rect(u8* p, s32* x, s32* w, s32* y, s32* h)
 {
     s32 ox = 0;
     s32 wv = 4096;

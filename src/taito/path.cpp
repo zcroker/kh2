@@ -254,8 +254,8 @@ u32 func_002cb8e0(Ti::Path* a0) {
 
 // ---- 002cb918 from src/anon/misc_2.cpp
 namespace n002cb918 {
-s32 func_002cb918(void* self) asm("_Z13func_002cb918Pv");
-s32 func_002cb918(void* self) { return ((Ti::Path*)self)->head; }
+s32 Ti__Path__get_head(void* self) asm("_Z18Ti__Path__get_headPv");
+s32 Ti__Path__get_head(void* self) { return ((Ti::Path*)self)->head; }
 }  // namespace n002cb918
 
 // ---- 002cb920 from src/anon/tiny_more.cpp
@@ -393,8 +393,8 @@ f32* Ti__Path__get_next_movement(f32* out, Ti::Path* p) {
 // ---- 002cbcf0 from src/anon/tiny_wrappers_more.cpp
 namespace n002cbcf0 {
 u32 Ti__Path__forward_pointer(u32, u32, u32, u32) asm("_Z25Ti__Path__forward_pointerjjjj");
-u32 func_002cbcf0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002cbcf0jjjj");
-u32 func_002cbcf0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__Path__forward_pointer_1c(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Ti__Path__forward_pointer_1cjjjj");
+u32 Ti__Path__forward_pointer_1c(u32 a0, u32 a1, u32 a2, u32 a3) {
     return Ti__Path__forward_pointer(a0, (u32)&((Ti::Path*)a0)->field_1c, a2, a3);
 }
 }  // namespace n002cbcf0
@@ -484,10 +484,10 @@ static inline f32 Normalize_w1517(QW_w1517* v)
                  : "=f"(r) : "r"(v) : "$8", "memory");
     return r;
 }
-void func_002cdb00(QW_w1517*, f32) asm("func_002cdb00");
+void Ti__Path__calc_curve_pos_at(QW_w1517*, f32) asm("Ti__Path__calc_curve_pos_at");
 QW_w1517* Ti__Path__get_current_dir(QW_w1517* a0, u32 a1) asm("Ti__Path__get_current_dir");
 QW_w1517* Ti__Path__get_current_dir(QW_w1517* a0, u32 a1) {
-    func_002cdb00(a0, ((Ti::Path*)a1)->field_18);
+    Ti__Path__calc_curve_pos_at(a0, ((Ti::Path*)a1)->field_18);
     Normalize_w1517(a0);
     return a0;
 }
@@ -537,7 +537,7 @@ struct Path2cbf70 {
     u8 pad136[4];
     s32 mark;
 };
-s32 func_002cb918(Path2cbf70*) asm("func_002cb918");
+s32 Ti__Path__get_head(Path2cbf70*) asm("Ti__Path__get_head");
 s32 get_sum_fields_minus1(Path2cbf70*) asm("get_sum_fields_minus1");
 V2cbf70* Ti__Path__calc_curve_pos(Path2cbf70*, s32) asm("Ti__Path__calc_curve_pos");
 V2cbf70 func_002cb938(Path2cbf70*, f32) asm("func_002cb938");
@@ -585,7 +585,7 @@ s32 Ti__Path__get_next_pos(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist)
     }
     if (p->mode) {
         s32 i = (s32)(p->t + 1.0f);
-        if (i >= func_002cb918(p)) {
+        if (i >= Ti__Path__get_head(p)) {
             V2cbf70* v = Ti__Path__calc_curve_pos(p, i);
             p->b0 = v[0];
             p->b1 = v[1];
@@ -620,7 +620,7 @@ s32 Ti__Path__get_next_pos(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist)
                         p->a1 = p->b1;
                         return 0;
                     }
-                    if (i < func_002cb918(p)) {
+                    if (i < Ti__Path__get_head(p)) {
                         Ti__Path__calc_current_condition(p, pos);
                         done = 0;
                         p->t = p->t0;
@@ -629,7 +629,7 @@ s32 Ti__Path__get_next_pos(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist)
                 } else if (get_sum_fields_minus1(p) < i) {
                     if (p->loop) {
                         i = i - get_sum_fields_minus1(p) - 1;
-                        i += func_002cb918(p);
+                        i += Ti__Path__get_head(p);
                     } else if (p->stop) {
                         Ti__Path__reverse_way(p, pos);
                         done = 0;
@@ -649,13 +649,13 @@ s32 Ti__Path__get_next_pos(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist)
                 p->t -= step;
                 if (!(p->t <= p->a1.w)) continue;
                 i = (s32)(p->a1.w + 0.5f) - 1;
-                if (i < func_002cb918(p)) {
-                    i -= func_002cb918(p);
+                if (i < Ti__Path__get_head(p)) {
+                    i -= Ti__Path__get_head(p);
                     i = i + get_sum_fields_minus1(p) + 1;
                 }
                 if (p->mode) {
-                    if (p->t < (f32)func_002cb918(p)) return 0;
-                } else if (p->t <= (f32)func_002cb918(p)) {
+                    if (p->t < (f32)Ti__Path__get_head(p)) return 0;
+                } else if (p->t <= (f32)Ti__Path__get_head(p)) {
                     if (p->loop) {
                         p->t = (f32)(get_sum_fields_minus1(p) + 1);
                     } else if (p->stop) {
@@ -1456,8 +1456,8 @@ u32 Ti__Path__calc_curve_pos_2(u32 a0, u32 a1, s32 a2, f32 a3) {
 // ---- 002cdb00 from src/anon/auto80_199_queue.cpp
 namespace n002cdb00 {
 u32 Ti__Path__calc_curve_pos_2(u32 a0, u32 a1, s32 a2, f32 a3) asm("_Z26Ti__Path__calc_curve_pos_2jjif");
-u32 func_002cdb00(u32 a0, u32 a1, f32 a2) asm("_Z13func_002cdb00jjf");
-u32 func_002cdb00(u32 a0, u32 a1, f32 a2) {
+u32 Ti__Path__calc_curve_pos_at(u32 a0, u32 a1, f32 a2) asm("_Z27Ti__Path__calc_curve_pos_atjjf");
+u32 Ti__Path__calc_curve_pos_at(u32 a0, u32 a1, f32 a2) {
     f32 f20 = a2;
     u32 s0 = a1;
     u32 s1 = a0;
@@ -1850,18 +1850,18 @@ void func_002ce870(Ti::Path* a0, u32 a1) {
 namespace n002ce910 {
 struct W1669Pair { u32 a, b; };
 extern W1669Pair D_01e2be18 asm("D_01e2be18");
-void wtarget_002ce910(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_002ce910jjjj");
-void wtarget_002ce910(u32 a0, u32 a1, u32, u32) {
+void Ti__Path__static_init_body(u32 a0, u32 a1, u32, u32) asm("_Z26Ti__Path__static_init_bodyjjjj");
+void Ti__Path__static_init_body(u32 a0, u32 a1, u32, u32) {
     if (a1 == 0xffff && a0 == 1) { D_01e2be18.b = 0; D_01e2be18.a = 0; }
 }
 }  // namespace n002ce910
 
 // ---- 002ce938 from src/anon/tiny_wrappers_more.cpp
 namespace n002ce938 {
-u32 func_002ce910(u32, u32, u32, u32) asm("_Z13func_002ce910jjjj");
+u32 Ti__Path__static_init_body(u32, u32, u32, u32) asm("_Z26Ti__Path__static_init_bodyjjjj");
 u32 Ti__Path__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21Ti__Path__static_initjjjj");
 u32 Ti__Path__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002ce910(0x00000001u, 0x0000ffffu, a2, a3);
+    return Ti__Path__static_init_body(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n002ce938
 

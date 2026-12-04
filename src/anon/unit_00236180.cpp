@@ -666,10 +666,10 @@ namespace n00236cc0 {
 /*TARGET 00236cc0*/
 // 0x00231928: definition moved into src/anon/unit_00231500.cpp
 
-u32 func_00236cc0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00236cc0jjjj");
+u32 yi_image_freeze_entry_ptr(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25yi_image_freeze_entry_ptrjjjj");
 // 0x00231928: definition moved into src/anon/unit_00231500.cpp
 
-u32 func_00236cc0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 yi_image_freeze_entry_ptr(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
     r14 = ((YiImageFreezeRaw*)r4)->field_c;
     r5 = (u32)(r5 << 3);

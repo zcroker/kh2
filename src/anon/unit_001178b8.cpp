@@ -459,7 +459,7 @@ struct Who117f60 {
 extern f32 D_00349e18 asm("D_00349e18");
 void func_00190878(Tgt117f60*, s32, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 s32 func_001b58a8(void) asm("_ZN2YS5LIMIT6IsExecEv");
-s32 func_0010ef48(Model117f60*) asm("func_0010ef48");
+s32 kn_friend_choose_action(Model117f60*) asm("kn_friend_choose_action");
 s32 kn__Friend__isContinueAction(Model117f60*) asm("kn__Friend__isContinueAction");
 f32 kn__Friend__getActionTimer(Model117f60*) asm("kn__Friend__getActionTimer");
 void kn__Friend__setActionTimer(Model117f60*, f32, f32) asm("kn__Friend__setActionTimer");
@@ -482,7 +482,7 @@ s32 func_00117f60(Who117f60* w, void* e, Tgt117f60* t, s32* score, u8 check)
         *t = tmp;
         if (func_001b58a8()) return 0;
         if (w->model->f268 & 0x800) return 0;
-        if (func_0010ef48(w->model)) return 0;
+        if (kn_friend_choose_action(w->model)) return 0;
         if (!kn__Friend__isContinueAction(w->model)) return 1;
         if (kn__Friend__getActionTimer(w->model) <= 0.0f) return 0;
         return 1;
@@ -515,7 +515,7 @@ s32 func_00118108(Who117f60* w, s32 a1, Tgt117f60* t, s32* score, u8 check)
         *t = tmp;
         if (func_001b58a8()) return 0;
         if (w->model->f268 & 0x800) return 0;
-        if (func_0010ef48(w->model)) return 0;
+        if (kn_friend_choose_action(w->model)) return 0;
         if (kn__Friend__isContinueAction(w->model)) {
             if (kn__Stitch__isNearTarget(w)) goto no;
         } else if (kn__Friend__isSameAction(w->model, a1)) goto no;

@@ -15,7 +15,7 @@
 
 // 0010aef0 (from src/anon/batch_w3955.cpp)
 namespace n0010aef0 {
-void func_001081c8(void*) asm("func_001081c8");
+void kn_gsenv_init_packet_2(void*) asm("kn_gsenv_init_packet_2");
 void func_00108990(void*) asm("func_00108990");
 extern u8 D_003a8cd0[] asm("D_003a8cd0");
 extern u8 D_003a8db0[] asm("D_003a8db0");
@@ -33,11 +33,11 @@ extern u64 D_003a8ed0[46] asm("D_003a8ed0");
 #define GSCLAMP_aef0(a,b,c,d,e,f) ((u64)(a) | ((u64)(b) << 2) | ((u64)(c) << 4) | ((u64)(d) << 14) | ((u64)(e) << 24) | ((u64)(f) << 34))
 #define GSTEX0_aef0(tbp,tbw,psm,tw,th,tcc,tfx) ((u64)(tbp) | ((u64)(tbw) << 14) | ((u64)(psm) << 20) | ((u64)(tw) << 26) | ((u64)(th) << 30) | ((u64)(tcc) << 34) | ((u64)(tfx) << 35))
 // g++ static init (priority 0xffff) of a TU: table sizes, GS register packet.
-void func_0010aef0(int a0, int a1) asm("_Z13func_0010aef0ii");
-void func_0010aef0(int a0, int a1) asm("func_0010aef0");
-void func_0010aef0(int a0, int a1) {
-    if (a1 == 0xffff && a0 == 1) func_001081c8(D_003a8cd0);
-    if (a1 == 0xffff && a0 == 1) func_001081c8(D_003a8db0);
+void unit_0010aef0__static_init_and_destroy(int a0, int a1) asm("_Z38unit_0010aef0__static_init_and_destroyii");
+void unit_0010aef0__static_init_and_destroy(int a0, int a1) asm("unit_0010aef0__static_init_and_destroy");
+void unit_0010aef0__static_init_and_destroy(int a0, int a1) {
+    if (a1 == 0xffff && a0 == 1) kn_gsenv_init_packet_2(D_003a8cd0);
+    if (a1 == 0xffff && a0 == 1) kn_gsenv_init_packet_2(D_003a8db0);
     if (a1 == 0xffff && a0 == 1) D_003a8e90 = (u32)(D_003273a0 - D_00325c00) >> 4;
     if (a1 == 0xffff && a0 == 1) D_003a8e94 = (u32)(D_00329790 - D_00327400) >> 4;
     if (a1 == 0xffff && a0 == 1) D_003a8e98 = (u32)(D_00329b40 - D_00329800) >> 4;
@@ -111,9 +111,9 @@ void func_0010aef0(int a0, int a1) {
 
 // 0010b418 (from src/anon/tiny.cpp)
 namespace n0010b418 {
-void func_0010aef0(s32, s32) asm("func_0010aef0");
+void unit_0010aef0__static_init_and_destroy(s32, s32) asm("unit_0010aef0__static_init_and_destroy");
 // 00108028: moved to src/naka/libkn/camera.cpp
 void unit_0010aef0__static_init(BD_VALUE* bd) asm("unit_0010aef0__static_init");
-void unit_0010aef0__static_init(BD_VALUE* bd) { func_0010aef0(1, 0xffff); }
+void unit_0010aef0__static_init(BD_VALUE* bd) { unit_0010aef0__static_init_and_destroy(1, 0xffff); }
 }  // namespace n0010b418
 

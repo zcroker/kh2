@@ -41,10 +41,10 @@ s16 se_bank_data_get_id(void* self) { return (s16)(*(s16*)((char*)self + 8)); }
 
 // ---- 002bc990 from src/anon/tiny_wrappers_more.cpp
 namespace n002bc990 {
-u32 func_00324750(u32, u32, u32, u32) asm("_Z13func_00324750jjjj");
+u32 offset_table_get_u16(u32, u32, u32, u32) asm("_Z20offset_table_get_u16jjjj");
 u32 func_002bc990(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002bc990jjjj");
 u32 func_002bc990(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00324750(a0, 0xffffffffu, a2, a3);
+    return offset_table_get_u16(a0, 0xffffffffu, a2, a3);
 }
 }  // namespace n002bc990
 
@@ -586,8 +586,8 @@ void se_bank_clear_slots_11_to_24(void) {
 namespace n002bd218 {
 extern u32 D_003617d8 asm("D_003617d8");
 extern u32 D_003617dc asm("D_003617dc");
-void func_002bd218(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002bd218jjjj");
-void func_002bd218(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sound_global_pair_clear(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23sound_global_pair_clearjjjj");
+void sound_global_pair_clear(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -612,8 +612,8 @@ u32 store_global_pair_bool(s32 a, s32 b) {
 
 // ---- 002bd250 from src/anon/tiny.cpp
 namespace n002bd250 {
-u32 func_002bd250(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002bd250jjjj");
-u32 func_002bd250(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 sound_global_pair_get_second(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28sound_global_pair_get_secondjjjj");
+u32 sound_global_pair_get_second(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -731,15 +731,15 @@ void sound_iop_buffer_init(void) {
 // ---- 002bd570 from src/anon/tiny.cpp
 namespace n002bd570 {
 void ssl_rpc_func1(s32) asm("_Z13ssl_rpc_func1i");
-void func_002bd570(BD_VALUE* bd) asm("_Z13func_002bd570P8BD_VALUE");
-void func_002bd570(BD_VALUE* bd) { ssl_rpc_func1(-1); }
+void bd_ssl_rpc_func1(BD_VALUE* bd) asm("_Z16bd_ssl_rpc_func1P8BD_VALUE");
+void bd_ssl_rpc_func1(BD_VALUE* bd) { ssl_rpc_func1(-1); }
 }  // namespace n002bd570
 
 // ---- 002bd588 from src/anon/tiny.cpp
 namespace n002bd588 {
 void ssl_rpc_func2(void*) asm("_Z13ssl_rpc_func2Pv");
-void func_002bd588(BD_VALUE* bd) asm("_Z13func_002bd588P8BD_VALUE");
-void func_002bd588(BD_VALUE* bd) { ssl_rpc_func2(bd); }
+void bd_ssl_rpc_func2(BD_VALUE* bd) asm("_Z16bd_ssl_rpc_func2P8BD_VALUE");
+void bd_ssl_rpc_func2(BD_VALUE* bd) { ssl_rpc_func2(bd); }
 }  // namespace n002bd588
 
 // ---- 002bd5a0 gap
@@ -756,8 +756,8 @@ void func_002bd5a0(void) {
 // ---- 002bd5c8 from src/anon/tiny.cpp
 namespace n002bd5c8 {
 void ssl_pcm_stop(void*) asm("_Z12ssl_pcm_stopPv");
-void func_002bd5c8(BD_VALUE* bd) asm("_Z13func_002bd5c8P8BD_VALUE");
-void func_002bd5c8(BD_VALUE* bd) { ssl_pcm_stop(bd); }
+void bd_ssl_pcm_stop(BD_VALUE* bd) asm("_Z15bd_ssl_pcm_stopP8BD_VALUE");
+void bd_ssl_pcm_stop(BD_VALUE* bd) { ssl_pcm_stop(bd); }
 }  // namespace n002bd5c8
 
 // ---- 002bd5e0 gap

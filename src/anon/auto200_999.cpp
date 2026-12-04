@@ -31,7 +31,7 @@ void func_0028be18(u32);
 u32 func_0028acc8(u32);
 u32 func_0028be58(u32);
 u32 func_002cf268(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_002cff50(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 Ti__MGObj__clear_fields(u32, u32, u32, u32, u32, u32, u32, u32);
 void func_0016a358(u32);
 void YS__OBJ_ATTACK__clear(u32);  // array8_free_slots
 void abort(void) __attribute__((noreturn));
@@ -124,12 +124,12 @@ void dk_MapColor_getOnColorTable(u32, u32) asm(
 void dk_MapColor_getOnColorTable(u32 a0, u32 a1);  // 0x0015cb78: definition moved into src/anon/unit_0015cb18.cpp
 
 // 001570a0: moved to src/anon/unit_00153ea0.cpp
-u32 func_001570a0(u8 *a0);
+u32 gauge_player_mode_entered_4(u8 *a0);
 
 u32 dk__Tim2__getWidthHeight(u32 a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 *a5,
                   u32 *a6);  // 0x001665d8: definition moved into src/anon/unit_001664c0.cpp
 
-u32 func_00170e18();  // 0x00170e18: definition moved into src/anon/unit_0016e8f8.cpp
+u32 ys_cache_all_priority_high();  // 0x00170e18: definition moved into src/anon/unit_0016e8f8.cpp
 
 void menu__Widget__Widget_2(u32 a0);  // 0x002edf68: definition moved into src/anon/unit_002ecdb0.cpp
 
@@ -143,7 +143,7 @@ u8* read_uleb128(u8 *a0, u64 *a1);  // 0x00316f38: definition moved into src/lib
 
 void kn__VU1Draw__getFogColor(u8 *a0, u8 *a1, u8 *a2);  // 0010a800: moved to src/anon/unit_00109c30.cpp
 
-void func_0010ef28(u32 a0, u32 a1);  // 0x0010ef28: definition moved into src/anon/unit_0010dee8.cpp
+void kn_friend_push_action_history(u32 a0, u32 a1);  // 0x0010ef28: definition moved into src/anon/unit_0010dee8.cpp
 
 u64 kn__IKAdjust__is_terminator(u32 a0);  // 0x0011c230: definition moved into src/anon/unit_0011c128.cpp
 
@@ -217,13 +217,13 @@ u32 test_bit_global_array(u32 a0);  // 0x002943b0: definition moved into src/ano
 
 u32 YS__OBJ__is_pirate_shade(u32 a0, u32, u32, u32);  // 0x0019c440: definition moved into src/anon/unit_0019ba60.cpp
 
-u32 func_001d7f10(u32 a0);  // 0x001d7f10: definition moved into src/anon/unit_001d7458.cpp
+u32 offset_table_has_entry(u32 a0);  // 0x001d7f10: definition moved into src/anon/unit_001d7458.cpp
 
 // 0x1c7ee0: moved to src/anon/unit_001c7bc8.cpp
 
 // 001badd8: YS::MISSION::Prepare, moved to src/anon/unit_001ba7e0.cpp
 
-void func_001f0868(u32 a0, u32 a1);  // 0x001f0868: definition moved into src/anon/unit_001f0868.cpp
+void ppp_draw_mdl_loop_z_init(u32 a0, u32 a1);  // 0x001f0868: definition moved into src/anon/unit_001f0868.cpp
 
 // 00198630: moved to src/anon/unit_00197fe0.cpp
 
@@ -274,13 +274,13 @@ void dk__WM_OBJ__show_obj(u32 a0);  // 0x002c5628: definition moved into src/ano
 
 void _Unwind_SetGR(u32 a0, u32 a1, u64 a2);  // 0x003191d0: definition moved into src/libgcc/unwind-dw2.c
 
-void func_001c6c60(u32 a0);  // 0x001c6c60: definition moved into src/anon/unit_001c6c60.cpp
+void crowd_particle_hide(u32 a0);  // 0x001c6c60: definition moved into src/anon/unit_001c6c60.cpp
 
 void clear_entry_field60(u32 a0);  // 0x001e0dc8: definition moved into src/anon/unit_001e0cb8.cpp
 
 void func_002e9a00(u32 a0, u32 a1);  // 002e9a00: moved to src/anon/unit_002e9a00.cpp
 
-u32 func_00239cf0(u32 a0);  // 0x00239cf0: definition moved into src/anon/unit_00239988.cpp
+u32 yi_sequence_is_empty(u32 a0);  // 0x00239cf0: definition moved into src/anon/unit_00239988.cpp
 
 namespace dk {
 class Pause {
@@ -349,7 +349,7 @@ void Tz__CmTop__ResetCurPos();  // 0x00257000: definition moved into src/anon/un
 
 void SE_BANK__objectClear(u32 *a0);  // 0x002bcf58: definition moved into src/anon/unit_002bc978.cpp
 
-void func_0031e2c8(u32 a0, u32 a1);  // 0x0031e2c8: definition moved into src/anon/unit_0031e268.cpp
+void list_unlink_off40_b(u32 a0, u32 a1);  // 0x0031e2c8: definition moved into src/anon/unit_0031e268.cpp
 
 void list_unlink_off60(u32 a0, u32 a1);  // 0x0031e328: definition moved into src/anon/unit_0031e268.cpp
 
@@ -383,11 +383,11 @@ void list_unlink_off60(u32 a0, u32 a1);  // 0x0031e328: definition moved into sr
     }                                                                          \
     *(u32 *)(a1 + (link_offset)) = 0;
 
-void func_0031ee68(u32 a0, u32 a1);  // 0x0031ee68: definition moved into src/anon/unit_0031e268.cpp
+void list_unlink_off192(u32 a0, u32 a1);  // 0x0031ee68: definition moved into src/anon/unit_0031e268.cpp
 // 0031f298: LIST<YS::MAGIC>::Remove, now made by gcc in src/yasui/libys/magiclist.cpp
-void func_0031fe00(u32 a0, u32 a1);  // 0x0031fe00: definition moved into src/anon/unit_0031f2f8.cpp
-void func_003201e8(u32 a0, u32 a1);  // 0x003201e8: definition moved into src/anon/unit_0031f2f8.cpp
-void func_00320468(u32 a0, u32 a1);  // 0x00320468: definition moved into src/anon/unit_0031f2f8.cpp
+void list_unlink_off124(u32 a0, u32 a1);  // 0x0031fe00: definition moved into src/anon/unit_0031f2f8.cpp
+void list_unlink_off24(u32 a0, u32 a1);  // 0x003201e8: definition moved into src/anon/unit_0031f2f8.cpp
+void list_unlink_off2232(u32 a0, u32 a1);  // 0x00320468: definition moved into src/anon/unit_0031f2f8.cpp
 // 003204c8: LIST<YS::ITEM_EFFECT>::Remove, now made by gcc in src/yasui/libys/itemeffectlist.cpp
 void list_unlink_off80(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00320828: definition moved into src/anon/unit_00320528.cpp
 void list_unlink_off36(u32 a0, u32 a1);  // 0x003208a8: definition moved into src/anon/unit_00320528.cpp
@@ -413,7 +413,7 @@ void dk__SpriteMessage__dtor_delete(u32 self);  // 0x0031a2f0: definition moved 
 
 void dk__Sprite__dtor_delete(u32 self);  // 0x0031ac18: definition moved into src/anon/unit_003197d0.cpp
 
-void func_0031ad00(u32 self);  // 0x0031ad00: definition moved into src/anon/unit_003197d0.cpp
+void dk__Sprite__dtor_delete_2(u32 self);  // 0x0031ad00: definition moved into src/anon/unit_003197d0.cpp
 
 void dk__Sprite3D__dtor_delete(u32 self);  // 0x0031ada0: definition moved into src/anon/unit_003197d0.cpp
 

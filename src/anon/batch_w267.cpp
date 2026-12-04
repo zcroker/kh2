@@ -37,7 +37,7 @@ extern char D_00362dc8[];
 extern char D_00375eb8[];
 extern char D_00362d90[];
 extern u8* D_0034e948;
-void func_002ce958(void*, s32, u32, s32);
+void Ti__MiniGame__MiniGame(void*, s32, u32, s32);
 void Ti__MapPathOpt__MapPathOpt(void*);
 void func_002ceae8(void*, char*, char*);
 u32 func_001708f8(char*, s32);
@@ -60,7 +60,7 @@ struct S2e0 {
   void* f112;
 };
 void func_002e0be0(S2e0* p, u32 a1);  // 0x002e0be0: definition moved into src/anon/unit_002de3c8.cpp
-f32* func_002e4588(f32* m, f32* q);  // 0x002e4588: definition moved into src/anon/unit_002e3f58.cpp
+f32* quat_to_matrix(f32* m, f32* q);  // 0x002e4588: definition moved into src/anon/unit_002e3f58.cpp
 #define QCOPY267(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct QV267 {
   f32 x, y, z, w;

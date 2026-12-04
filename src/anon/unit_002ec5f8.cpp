@@ -33,24 +33,24 @@ void h_motion_push(void*, s32, s32, f32, f32) asm("_ZN2YS6MOTION4pushEiffPFvPNS_
 HV h_00184540(void*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 HV h_002eaf48(void*, s32) asm("Ts__ACTION_SKATEBOARDEDGE__Start");
 HV h_002eb4f0(void*) asm("Ts__ACTION_SKATEBOARD__calc_movement");
-void h_002eb4b0(void*) asm("func_002eb4b0");
+void h_002eb4b0(void*) asm("skateboard_jump_up");
 void h_002eb6f8(void*, s32, f32) asm("Ts__skateboard_motion_start");
 void h_002eb778(void*, s32, s32, f32) asm("Ts__skateboard_motion_change");
 void h_002eb778_3(void*, s32, s32) asm("Ts__skateboard_motion_change");
 void h_002eb7f0(void*, s32, f32) asm("Ts__ACTION_SKATEBOARD__TrickMotionPush");
 void h_002eb9d8(void*, void*, s32, f32) asm("Ts__ACTION_SKATEBOARD__change_motion");
 void h_002eba78(void*, void*) asm("obj_set_floats_272_276_b");
-void h_002ebac0(void*, void*) asm("func_002ebac0");
+void h_002ebac0(void*, void*) asm("skateboard_set_speed_motion_254");
 extern s32 D_00363540 asm("D_00363540");
 extern u32 D_00363560 asm("D_00363560");
 extern u8 D_00363548 asm("D_00363548");
 extern void* D_003637d0 asm("D_003637d0");
 extern HV D_01e2c050 asm("D_01e2c050");
 
-void func_002eaf38(void* p);
-u8* func_002eaf40(void* p);
+void skateboard_nop(void* p);
+u8* skateboard_get_field_23c(void* p);
 
-void wtarget_002eb460(u8* o, HV* q) asm("_Z16wtarget_002eb460jjjj");
+void skateboard_jump_toward(u8* o, HV* q) asm("_Z22skateboard_jump_towardjjjj");
 
 static inline f32 deg2rad(f32 d) { return d * 3.14159265f / 180.0f; }
 static f32 s_turn_small __attribute__((aligned(4))) = deg2rad(6.0f);   // 0x1e2c040
@@ -188,8 +188,8 @@ extern "C" void Ts__ACTION_SKATEBOARDEDGE__party_jump(void* unused, W1821Obj* p,
 }
 
 // ---- 2ec960
-void wtarget_002ec960(u8* o) asm("_Z16wtarget_002ec960jjjj");
-void wtarget_002ec960(u8* o) {
+void skateboard_edge_start_on_path(u8* o) asm("_Z29skateboard_edge_start_on_pathjjjj");
+void skateboard_edge_start_on_path(u8* o) {
     void* path = *(void**)(o + 1288);
     h_reset_current_pointer(path, h_0016c028(o));
     HV t = h_002eaf48(o, 1);
@@ -238,7 +238,7 @@ extern "C" void Ts__ACTION_SKATEBOARDRIDEEDGE__start(u32, u32 b) {
 void path_2ecaa0(void* c, u8* o) {}
 
 extern "C" void Ts__ACTION_SKATEBOARDRIDEEDGE__jump(void* c, u8* o, HV* q) {
-    wtarget_002eb460(o, q);
+    skateboard_jump_toward(o, q);
 }
 
 void path_2ecac8(void* c, u8* o) {

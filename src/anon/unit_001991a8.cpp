@@ -59,7 +59,7 @@ void SHOP__StartMenu(s32);
 void func_002430b0(s32);
 s32 YS__OBJ__SearchBySerial(s32);
 void unitscript_signal_callback(s32, s32);
-void func_0016bb38(s32, s32);
+void ys_obj_all_call_slot13(s32, s32);
 s32 signal_hook_call(s32, s32);
 s32 YS__OBJ__is_exist(u32) asm("_Z17YS__OBJ__is_existjjjj");
 void func_00102c18(s32, s32, void*);
@@ -84,7 +84,7 @@ s32 YS__SIGNAL__Call(s32 n, s32 a) {
     default:
         if ((n == 8 || n == 130) && a != 0) D_00350438 = YS__OBJ__SearchBySerial(a);
         unitscript_signal_callback(n, a);
-        func_0016bb38(n, a);
+        ys_obj_all_call_slot13(n, a);
         r = signal_hook_call(n, a);
         break;
     }

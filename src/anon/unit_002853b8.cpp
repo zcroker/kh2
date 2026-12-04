@@ -65,7 +65,7 @@ void func_00285418() {
 namespace n00285460 {
 u32 func_00170320(...) asm("func_00170320");
 u32 func_0023f900(...) asm("func_0023f900");
-u32 func_0023fad0(...) asm("func_0023fad0");
+u32 layfile_free_data(...) asm("layfile_free_data");
 u32 func_00293d80(...) asm("func_00293d80");
 u32 func_00293eb0(...) asm("func_00293eb0");
 /*TARGET 00285460*/
@@ -77,7 +77,7 @@ u32 func_00285460(u32 a0) {
     r2 = ((u32(*)(u32))func_0023f900)(r4);
     if (r2 != 0u) {
         r4 = D_0035f2c4;
-        r2 = ((u32(*)(u32))func_0023fad0)(r4);
+        r2 = ((u32(*)(u32))layfile_free_data)(r4);
     }
     r2 = ((u32(*)())func_00293eb0)();
     r4 = 0u;
@@ -196,7 +196,7 @@ namespace n00285760 {
 // 0x00265ab8: definition moved into src/anon/unit_00265580.cpp
 
 // 00285760
-s32 func_00289380(void*) asm("func_00289380");
+s32 select_update_input(void*) asm("select_update_input");
 s32 func_00289310(void*) asm("func_00289310");
 s32 func_0028ae28(void*, s32) asm("func_0028ae28");
 void func_00138c10(void*, s32) asm("func_00138c10");
@@ -208,7 +208,7 @@ extern void* D_0035f2d8 asm("D_0035f2d8");
 s32 Tz__Ending__SelCtrl(void) asm("Tz__Ending__SelCtrl");
 s32 Tz__Ending__SelCtrl(void)
 {
-    s32 r = func_00289380(D_0035f2dc);
+    s32 r = select_update_input(D_0035f2dc);
     if (r != -1 || func_00289310(D_0035f2dc)) {
         if (!func_0028ae28(D_0035f2dc, 0)) {
             func_00138c10(D_0035f2d8, 5);
@@ -231,7 +231,7 @@ struct O285828 { s32 a[20]; s32 b[3]; s32 c[18]; s32 d[9]; s32 e; u8 f[0x11c - 0
 extern O285828* volatile D_0035f2e4 asm("D_0035f2e4");
 s32 func_00103570() asm("func_00103570");
 O285828* func_001063c0(s32, s32) asm("func_001063c0");
-void func_00323ad0(void*) asm("func_00323ad0");
+void zero_20_words(void*) asm("zero_20_words");
 void memset(void*, s32, s32) asm("memset");
 void Tz__CmNewFlg__Init() asm("Tz__CmNewFlg__Init");
 /*TARGET 00285828*/
@@ -244,7 +244,7 @@ void func_00285828() {
     p = o->c; n = 17; do { *p = 0; n--; p++; } while (n >= 0);
     p = o->d; n = 8; do { *p = 0; n--; p++; } while (n >= 0);
     o->e = 0;
-    func_00323ad0(o->f);
+    zero_20_words(o->f);
     D_0035f2e4 = o;
     memset(D_0035f2e4, 0, 0x11c);
     Tz__CmNewFlg__Init();

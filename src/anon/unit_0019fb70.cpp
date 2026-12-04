@@ -917,8 +917,8 @@ void YS__ABILITY__init(W1834Grp*, W1834Big*) asm("YS__ABILITY__init");
 static inline void w1834_h4_init(W1834H4* h) { h->a = 0; h->b = 0; h->c = 0; h->d = 0; }
 static inline void w1834_p2_init(W1834P2* p) { p->n = 99999; p->m = 1; }
 static inline void w1834_grp_init(W1834Grp* g) { s32 k; for (k = 0; k < 8; k++) g->a[k] = 0; }
-void func_001a0c18(W1834Big* o) asm("func_001a0c18");
-void func_001a0c18(W1834Big* o) {
+void YS__SHEET__SHEET(W1834Big* o) asm("YS__SHEET__SHEET");
+void YS__SHEET__SHEET(W1834Big* o) {
     W1834E12* e = o->e;
     s32 i = 31;
     do { e->a = 0; e->b = 0; e->c = 0; e++; i--; } while (i != -1);
@@ -959,8 +959,8 @@ void YS__ABILITY__init(W1834Grp*, W1834Big*) asm("YS__ABILITY__init");
 static inline void w1834_h4_init(W1834H4* h) { h->a = 0; h->b = 0; h->c = 0; h->d = 0; }
 static inline void w1834_p2_init(W1834P2* p) { p->n = 99999; p->m = 1; }
 static inline void w1834_grp_init(W1834Grp* g) { s32 k; for (k = 0; k < 8; k++) g->a[k] = 0; }
-void func_001a0d48(W1834Big* o) asm("func_001a0d48");
-void func_001a0d48(W1834Big* o) {
+void YS__SHEET__SHEET_C1(W1834Big* o) asm("YS__SHEET__SHEET_C1");
+void YS__SHEET__SHEET_C1(W1834Big* o) {
     W1834E12* e = o->e;
     s32 i = 31;
     do { e->a = 0; e->b = 0; e->c = 0; e++; i--; } while (i != -1);
@@ -987,7 +987,7 @@ void* func_001a0e78() {
     ((YsSheetPool*)base)->nfree = n;
     u32 idx = ((YsSheetPool*)base)->free_list[n];
     void* out = base + (idx * 616);
-    func_001a0d48(out);
+    YS__SHEET__SHEET_C1(out);
     return out;
 }
 }  // namespace n001a0e78
@@ -1066,8 +1066,8 @@ static inline __attribute__((always_inline)) W447E1a1* w447_next1a1(W447E1a1* p)
     }
     return 0;
 }
-W447E1a1* func_001a1060(u32 a0) asm("func_001a1060");
-W447E1a1* func_001a1060(u32 a0)
+W447E1a1* enemy_sheet_find_or_alloc(u32 a0) asm("enemy_sheet_find_or_alloc");
+W447E1a1* enemy_sheet_find_or_alloc(u32 a0)
 {
     W447E1a1* p = 0;
     s32 v;
@@ -1230,7 +1230,7 @@ void SHEET_reload(void* s) {
 namespace n001a1490 {
 extern u8 D_01c62fb8[] asm("D_01c62fb8");
 extern u8 D_0032e020[] asm("D_0032e020");
-u8* func_0031f168(u8*, u8*) asm("func_0031f168");
+u8* entry_pool_next_unused(u8*, u8*) asm("entry_pool_next_unused");
 void YS__SHEET__save(u8*) asm("YS__SHEET__save");
 u8* func_001a0e78(void) asm("func_001a0e78");
 u32 YS__SAVERAM_BATTLE__get_partram(u8*, s32) asm("YS__SAVERAM_BATTLE__get_partram");
@@ -1239,7 +1239,7 @@ u8* YS__SHEET__AllocParty(s32 k)
 {
     if ((u32)(k - 1) >= 15) return 0;
     u8* o = 0;
-    while ((o = func_0031f168(D_01c62fb8, o))) {
+    while ((o = entry_pool_next_unused(D_01c62fb8, o))) {
         if (((YsSheet*)o)->part_id == k) {
             ((YsSheet*)o)->ref_count++;
             YS__SHEET__save(o);
@@ -2138,7 +2138,7 @@ void YS__SHEET__static_init_destruct(u32 a0, u32 a1) {
         u8* p = D_01c62fb8;
         s32 i = 63;
         do {
-            func_001a0d48((u32)p);
+            YS__SHEET__SHEET_C1((u32)p);
             i = i - 1;
             p = p + 616;
         } while (i != -1);

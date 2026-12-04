@@ -115,7 +115,7 @@ void cmitem_set_category(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002634d8 {
 extern s8 D_0035f0b5 asm("D_0035f0b5");
 s32 func_00257130(void) asm("func_00257130");
-void func_00282240(s32, s32, s32) asm("func_00282240");
+void iteminfo_build(s32, s32, s32) asm("iteminfo_build");
 void Tz__ItemInfo__SortItemInfo(s32) asm("Tz__ItemInfo__SortItemInfo");
 /*TARGET 002634d8*/
 void Tz__CmItem__GetItemInfo(s32 a) asm("Tz__CmItem__GetItemInfo");
@@ -130,7 +130,7 @@ void Tz__CmItem__GetItemInfo(s32 a) {
     case 3: n = 12; break;
     case 4: n = 14; break;
     }
-    func_00282240(func_00257130(), 0, n);
+    iteminfo_build(func_00257130(), 0, n);
     Tz__ItemInfo__SortItemInfo(func_00257130());
 }
 }  // namespace n002634d8

@@ -24,7 +24,7 @@ void func_00102298(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 }
 
 // 0x1022c0: TASK set-up (manager, priority, flags, function).
-void func_001022c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void TASK__init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     TASK* t = (TASK*)a0;
     *(volatile u32*)&t->manager = a1;
     t->fn = a4;
@@ -99,7 +99,7 @@ void TASK__exec(T102350* t)
 }
 
 // 0x102448: Tz::TaskYield: waits a1 frames, then yields back to the manager.
-u32 func_00105620_u(u32, u32, u32, u32) asm("func_00105620");
+u32 func_00105620_u(u32, u32, u32, u32) asm("swap_context_qregs");
 u32 func_00102448(u32 a0, u32 a1, u32 a2, u32 a3) {
     TASK* t = (TASK*)a0;
     *(u32*)&((TASK_CO*)t->co)->wait = a1;
@@ -107,12 +107,12 @@ u32 func_00102448(u32 a0, u32 a1, u32 a2, u32 a3) {
 }
 
 // 0x102470: waits x seconds (less one frame), then yields.
-void func_00105620(u8*, u8*);
+void swap_context_qregs(u8*, u8*);
 // The u8*/f32 union pun (kept from the matched form) makes gcc reload t->co after the store.
 union U102470 { u8* p; f32 f; };
 void TASK__sleep_2(TASK* t, f32 x) {
     ((U102470*)&((TASK_CO*)((U102470*)&t->co)->p)->timer)->f = x - D_00349e10;
-    func_00105620(((U102470*)&t->co)->p, ((TASK_MANAGER*)((U102470*)&t->manager)->p)->jmpbuf);
+    swap_context_qregs(((U102470*)&t->co)->p, ((TASK_MANAGER*)((U102470*)&t->manager)->p)->jmpbuf);
 }
 }
 
@@ -248,7 +248,7 @@ void TASK_MANAGER__destroy(void** p) {
 
 // 0x102788: TASK_MANAGER::create_task(int, int, void (*)(TASK*)).
 void* create_task(void* self, int a, int b, void* fn) asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
-void func_001022c0_t(void*, void*, int, int, void*) asm("func_001022c0");
+void func_001022c0_t(void*, void*, int, int, void*) asm("TASK__init");
 void func_00102528_t(void*, void*) asm("TASK_MANAGER__insertTask");
 void* create_task(void* self, int a, int b, void* fn) {
     typedef void* (*AllocFn)(void*, int, void*);

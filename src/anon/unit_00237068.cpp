@@ -112,8 +112,8 @@ u32 YI__SPRITE__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 // 00237278 (was src/anon/misc_2.cpp)
 namespace n00237278 {
 /*TARGET 00237278*/
-void func_00237278(void* self) asm("_Z13func_00237278Pv");
-void func_00237278(void* self) {}
+void yi_sprite_reset(void* self) asm("_Z15yi_sprite_resetPv");
+void yi_sprite_reset(void* self) {}
 }  // namespace n00237278
 
 // 00237280 (was src/anon/batch_w1822_nsa.cpp)
@@ -130,13 +130,13 @@ struct W22Obj {
 // 0x0018ad18: definition moved into src/yasui/libys/npc.cpp
 
 void YI__SPRITE__SetNormalMode(W22Obj*) asm("YI__SPRITE__SetNormalMode");
-void func_00237680(W22Obj*, s32) asm("func_00237680");
+void yi_sprite_select_group_thunk(W22Obj*, s32) asm("yi_sprite_select_group_thunk");
 void YI__SPRITE__SetRotate(W22Obj*, f32, f32, f32) asm("YI__SPRITE__SetRotate");
 void YI__SPRITE__SetScale(W22Obj*, f32, f32, f32) asm("YI__SPRITE__SetScale");
 void YI__SPRITE__SetDrawZ(W22Obj*, s32) asm("YI__SPRITE__SetDrawZ");
 /*TARGET 00237280*/
-s32 func_00237280(W22Obj* o, W22Hdr* h, s32 a) asm("func_00237280");
-s32 func_00237280(W22Obj* o, W22Hdr* h, s32 a)
+s32 yi_sprite_attach_data(W22Obj* o, W22Hdr* h, s32 a) asm("yi_sprite_attach_data");
+s32 yi_sprite_attach_data(W22Obj* o, W22Hdr* h, s32 a)
 {
     f32 one = 1.0f;
     o->p4 = (u8*)h + h->oc;
@@ -154,7 +154,7 @@ s32 func_00237280(W22Obj* o, W22Hdr* h, s32 a)
     o->f14 = 0;
     o->f18 = 0;
     YI__SPRITE__SetNormalMode(o);
-    func_00237680(o, 0);
+    yi_sprite_select_group_thunk(o, 0);
     YI__SPRITE__SetRotate(o, 0.0f, 0.0f, 0.0f);
     YI__SPRITE__SetScale(o, one, one, one);
     o->f8c = 0;
@@ -356,18 +356,18 @@ void YI__SPRITE__SetGroupWH(YiSprite* p, s32 i, s32 j, s32 dx, s32 dy) {
 
 // 00237680 (was src/anon/batch_w1725.cpp)
 namespace n00237680 {
-void func_00237698(void* p) asm("func_00237698");
+void yi_sprite_select_group(void* p) asm("yi_sprite_select_group");
 /*TARGET 00237680*/
-void func_00237680(void* p) asm("func_00237680");
-void func_00237680(void* p) { func_00237698(p); }
+void yi_sprite_select_group_thunk(void* p) asm("yi_sprite_select_group_thunk");
+void yi_sprite_select_group_thunk(void* p) { yi_sprite_select_group(p); }
 }  // namespace n00237680
 
 // 00237698 (was src/anon/batch_w2029_nsa.cpp)
 namespace n00237698 {
 struct W2029_O68 { u8 p0[8]; u8* f8; u16* fc; u8 p10[4]; u8* f14; u32 f18; u8 p1c[0x4c]; s32 f68; };
 /*TARGET 00237698*/
-void func_00237698(W2029_O68* o, s32 n) asm("func_00237698");
-void func_00237698(W2029_O68* o, s32 n) {
+void yi_sprite_select_group(W2029_O68* o, s32 n) asm("yi_sprite_select_group");
+void yi_sprite_select_group(W2029_O68* o, s32 n) {
     if (o->f68 != n) {
         u16* e = o->fc + n * 2;
         o->f68 = n;

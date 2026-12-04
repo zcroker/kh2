@@ -58,7 +58,7 @@ static inline void Mod1b1560(Col1b1560* d, const Col1b1560* s, f32 t)
 extern "C" {
 extern u1b14d8_frame::Eff1b1560* D_01d44100_e asm("D_01d44100");
 u1b14d8_frame::Fog1b1560* f1b1560_getFogDefault(void) asm("_ZN2dk8MapColor13getFogDefaultEv");
-s32 func_001b1b58_e(u1b14d8_frame::Eff1b1560*) asm("func_001b1b58");
+s32 func_001b1b58_e(u1b14d8_frame::Eff1b1560*) asm("fade_exec_is_active");
 void func_001b1ab8_e(u1b14d8_frame::Eff1b1560*) asm("YS__LIGHT__destroy");
 void dk__Map__setColor(u8, u8, u8);
 void dk__MapColor__setDefaultFog(u8, u8, u8, f32, f32, f32, f32);
@@ -212,7 +212,7 @@ void YS__LIGHT__destroy(u1b14d8_list::N1b* n) {
 
 // 0x1b1b58: steps the effect's fade; 0 once it has faded out.
 void YS__FADE__exec(...);  // float_accumulate_clamped
-u32 func_001b1b58(u8* a0) {
+u32 fade_exec_is_active(u8* a0) {
     u8* s0 = a0;
     YS__FADE__exec(s0 + 8);
     if (*(f32*)(s0 + 8) == 0.0f) {
@@ -247,7 +247,7 @@ void func_001b1be0_f(u8* p, f32 x) {
 
 // 0x1b1c10: fades the effect out over a1.
 void func_001ad990_u(u32, f32, f32, f32) asm("YS__FADE__start");
-void func_001b1c10(u8* a0, f32 a1) {
+void fade_to_zero(u8* a0, f32 a1) {
     func_001ad990_u((u32)(a0 + 8), *(f32*)(a0 + 8), 0.0f, a1);
 }
 }
@@ -257,7 +257,7 @@ namespace n001b1c38 {
 extern struct { u32 a, b; } D_01d44100 asm("D_01d44100");
 extern u8 D_01d44108[] asm("D_01d44108");
 void zero_one_word(void*) asm("_Z13zero_one_wordPv");
-void func_003200c0(void*) asm("func_003200c0");
+void index_pool_init16(void*) asm("index_pool_init16");
 void YS__LIGHT__static_init_destruct(u32 a, u32 b) asm("_Z31YS__LIGHT__static_init_destructjjjj");
 void YS__LIGHT__static_init_destruct(u32 a, u32 b)
 {
@@ -272,7 +272,7 @@ void YS__LIGHT__static_init_destruct(u32 a, u32 b)
             zero_one_word(p + 16);
             p += 40;
         }
-        func_003200c0(D_01d44108);
+        index_pool_init16(D_01d44108);
     }
 }
 void YS__LIGHT__static_init(void) asm("YS__LIGHT__static_init");

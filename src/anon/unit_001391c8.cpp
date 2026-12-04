@@ -821,8 +821,8 @@ void dk__Obj2D__selectManager(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 // ---- 00139de8 from src/anon/tiny.cpp
 namespace n00139de8 {
 void dk__Obj2D__selectManager(s32) asm("_Z24dk__Obj2D__selectManageri");
-void func_00139de8(BD_VALUE* bd) asm("_Z13func_00139de8P8BD_VALUE");
-void func_00139de8(BD_VALUE* bd) { dk__Obj2D__selectManager(0); }
+void dk_obj2d_select_manager_0(BD_VALUE* bd) asm("_Z25dk_obj2d_select_manager_0P8BD_VALUE");
+void dk_obj2d_select_manager_0(BD_VALUE* bd) { dk__Obj2D__selectManager(0); }
 }  // namespace n00139de8
 
 // ---- 00139e00 from src/anon/batch_w93.cpp
@@ -890,7 +890,7 @@ T139f38* TITLE__CreateTask(s32, s32, void*) asm("TITLE__CreateTask");
 T139f38* GUMIMENU__CreateTask(s32, s32, void*) asm("GUMIMENU__CreateTask");
 s32 TASK_MANAGER__allocTask(G139f38*) asm("TASK_MANAGER__allocTask");
 T139f38* func_00102788(s32, s32, s32, void*) asm("func_00102788");
-void func_00139de8(void) asm("func_00139de8");
+void dk_obj2d_select_manager_0(void) asm("dk_obj2d_select_manager_0");
 void func_00139390(void) asm("func_00139390");
 void dk__Obj2D__ExecAllTaskFinalizer(void) asm("dk__Obj2D__ExecAllTaskFinalizer");
 void dk__Obj2D__DestroyTask(void) asm("dk__Obj2D__DestroyTask");
@@ -910,7 +910,7 @@ void dk__Obj2D__init(G139f38* arg) {
     s32 m2 = func_001045f0();
     GAME_MODE__getExecMode(&mode);
     if (mode == m0) {
-        func_00102c18(1, 6010, (void*)func_00139de8);
+        func_00102c18(1, 6010, (void*)dk_obj2d_select_manager_0);
         o = func_00102c18(1, 100000, (void*)func_00139390);
         o->x4 = D_00347f80_u.p;
         o->x48 = (void*)dk__Obj2D__ExecAllTaskFinalizer;
@@ -1011,8 +1011,8 @@ namespace n0013a240 {
 struct Obj { s32 a0; s32 a4; s32 a8; s32 ac; s32 b0; s32 b4; u8 pad[8]; u8 sub[0x40]; s32 c0; u8 pad2[0xc]; ~Obj() {} };
 extern Obj D_00347ea0[2] asm("D_00347ea0");
 void func_0031ae00(void*) asm("func_0031ae00");
-void func_0013a240(int a, int b) asm("_Z13func_0013a240ii");
-void func_0013a240(int a, int b) {
+void dk__Obj2D__static_init_and_destroy(int a, int b) asm("_Z34dk__Obj2D__static_init_and_destroyii");
+void dk__Obj2D__static_init_and_destroy(int a, int b) {
     if (b == 0xffff && a == 1) {
         Obj* p = D_00347ea0; s32 n = 1; s32* q = (s32*)((u8*)p + 96);
         do {
@@ -1029,15 +1029,15 @@ void func_0013a240(int a, int b) {
 
 // ---- 0013a328 from src/anon/tiny.cpp
 namespace n0013a328 {
-void func_0013a240(s32, s32) asm("_Z13func_0013a240ii");
+void dk__Obj2D__static_init_and_destroy(s32, s32) asm("_Z34dk__Obj2D__static_init_and_destroyii");
 void dk__Obj2D__static_init(BD_VALUE* bd) asm("_Z22dk__Obj2D__static_initP8BD_VALUE");
-void dk__Obj2D__static_init(BD_VALUE* bd) { func_0013a240(1, 0xffff); }
+void dk__Obj2D__static_init(BD_VALUE* bd) { dk__Obj2D__static_init_and_destroy(1, 0xffff); }
 }  // namespace n0013a328
 
 // ---- 0013a348 gap: _GLOBAL__D_ stub of the Obj2D file
 namespace n0013a348 {
-void func_0013a240(s32, s32) asm("_Z13func_0013a240ii");
+void dk__Obj2D__static_init_and_destroy(s32, s32) asm("_Z34dk__Obj2D__static_init_and_destroyii");
 void func_0013a348(void) asm("func_0013a348");
-void func_0013a348(void) { func_0013a240(0, 0xffff); }
+void func_0013a348(void) { dk__Obj2D__static_init_and_destroy(0, 0xffff); }
 }  // namespace n0013a348
 

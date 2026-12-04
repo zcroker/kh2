@@ -8,7 +8,7 @@ extern "C" {
 void SOUND__getBgmFileName(u32);
 void SOUND__readBgmThread(u32);
 void SOUND__bgmPlay(u32, u32, u32, u32, u32, u32);
-void func_00106048(void);
+void field_jump_to_world_map(void);
 void WORLDMAP__gumiToWorldMap(void);
 void sound_stream_init(u32);
 void sound_stream_start(u32, u32, u32, u32);
@@ -21,8 +21,8 @@ void index(u32, u32);
 u32 YS__CACHE_BUFF__FixAlloc(u32);
 void func_00170c00(u32);
 void func_00170320(u32);
-void func_00102f70(void);
-void func_00102f80(void);
+void title_get_flag_bit0(void);
+void title_clear_flag_bit0(void);
 
 void func_00105a10(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
@@ -45,7 +45,7 @@ void func_00105a20(void) {
 
     SOUND__bgmPlay(0, 12288, 12288, 0, 0, 0);
 
-    func_00106048();
+    field_jump_to_world_map();
     WORLDMAP__gumiToWorldMap();
 
     sound_stream_init(0);
@@ -63,7 +63,7 @@ void func_00105a20(void) {
     func_00170c00(0);
     func_00170320(0);
 
-    func_00102f70();
-    func_00102f80();
+    title_get_flag_bit0();
+    title_clear_flag_bit0();
 }
 }

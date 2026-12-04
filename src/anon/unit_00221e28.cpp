@@ -306,8 +306,8 @@ s32 sceDmaGetChan(s32) asm("sceDmaGetChan");
 void sceDmaSend(s32, u8*) asm("sceDmaSend");
 void func_003058a0(s32) asm("func_003058a0");
 /*TARGET 002222b8*/
-void func_002222b8(N2222b8** list, s32 a1, s32 a2, s32 a3, U2222b8* pp, u64 e, u64 f) asm("func_002222b8");
-void func_002222b8(N2222b8** list, s32 a1, s32 a2, s32 a3, U2222b8* pp, u64 e, u64 f) {
+void KeThCp_Draw(N2222b8** list, s32 a1, s32 a2, s32 a3, U2222b8* pp, u64 e, u64 f) asm("KeThCp_Draw");
+void KeThCp_Draw(N2222b8** list, s32 a1, s32 a2, s32 a3, U2222b8* pp, u64 e, u64 f) {
     C2222b8 c;
     s32 id = sceDmaGetChan(2);
     c.d = a3;

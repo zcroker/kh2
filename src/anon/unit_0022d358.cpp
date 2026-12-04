@@ -577,8 +577,8 @@ struct Ent {
 struct Cmd { u8 pad[4]; s16 h4; u8 p6[2]; s16 h8; s16 ha; s16 hc; s16 type; s16 h10; };
 s32 sa__EVENT__checkStart(s32) asm("sa__EVENT__checkStart");
 s32 sa__EVENT__isJumpMode(s32) asm("sa__EVENT__isJumpMode");
-Ent* func_0022e330(s32) asm("func_0022e330");
-s32 func_0022e0a8(Ent*) asm("func_0022e0a8");
+Ent* event_effect_wk_find(s32) asm("event_effect_wk_find");
+s32 event_effect_is_alive(Ent*) asm("event_effect_is_alive");
 Res* find_loaded_read_wk(s32, s32) asm("find_loaded_read_wk");
 void YS__OBJ__is_valid(EffObj*) asm("YS__OBJ__is_valid");
 void* ryj__PAX__start(void*, s32, s32, s32, s32, EffObj*) asm("ryj__PAX__start");
@@ -596,7 +596,7 @@ void sa__EVENT__set_effect_seq(Cmd* c) {
     if (sa__EVENT__checkStart(c->h4) || sa__EVENT__isJumpMode(c->h4)) return;
     switch (c->type) {
     case 0: {
-        Ent* e = func_0022e330(c->h8);
+        Ent* e = event_effect_wk_find(c->h8);
         Res* r = find_loaded_read_wk(e->w0, 2);
         if (e->slot == -1) {
             eff_setup_1dddd0(e->sub, r->w14);
@@ -612,7 +612,7 @@ void sa__EVENT__set_effect_seq(Cmd* c) {
         break;
     }
     case 5: {
-        Ent* e = func_0022e330(c->h8);
+        Ent* e = event_effect_wk_find(c->h8);
         eff_setup_1dddd0(e->sub, find_loaded_read_wk(e->w0, 2)->w14);
         EffSlot* s = &D_0035dcfc[e->slot];
         EffObj* obj = s->obj;
@@ -624,29 +624,29 @@ void sa__EVENT__set_effect_seq(Cmd* c) {
         sa__EVENT__set_effect_wk(c);
         break;
     default: {
-        Ent* e = func_0022e330(c->h8);
+        Ent* e = event_effect_wk_find(c->h8);
         void* f;
         switch (c->type) {
         case 1:
-            if (func_0022e0a8(e)) {
+            if (event_effect_is_alive(e)) {
                 f = e->eff;
                 if (eff_is_alive(f) && eff_is_active(f) && eff_is_loop(f)) eff_kill(f);
             }
             break;
         case 6:
-            if (func_0022e0a8(e)) {
+            if (event_effect_is_alive(e)) {
                 f = e->eff;
                 if (eff_is_alive(f) && eff_is_active(f)) eff_kill(f);
             }
             break;
         case 3:
-            if (func_0022e0a8(e)) {
+            if (event_effect_is_alive(e)) {
                 f = e->eff;
                 if (eff_is_alive(f) && eff_is_active(f)) eff_fadeout_kill(f, c->h10);
             }
             break;
         case 2:
-            if (func_0022e0a8(e)) {
+            if (event_effect_is_alive(e)) {
                 f = e->eff;
                 if (eff_is_alive(f) && eff_is_active(f)) eff_loop_end_kill(f);
             }
@@ -665,8 +665,8 @@ namespace n0022e0a8 {
 // ---- 0022e0a8
 u32 ryj__PAX__each_group(u8*, u32, u32) asm("ryj__PAX__each_group");
 /*TARGET 0022e0a8*/
-s32 func_0022e0a8(u8* p) asm("func_0022e0a8");
-s32 func_0022e0a8(u8* p) {
+s32 event_effect_is_alive(u8* p) asm("event_effect_is_alive");
+s32 event_effect_is_alive(u8* p) {
     u32 v = 0;
     while ((v = ryj__PAX__each_group(p + 16, 0, v))) {
         if (*(u32*)(p + 12) == v) return 1;
@@ -787,8 +787,8 @@ namespace n0022e330 {
 struct E22e { u32 a; s32 key; u8 pad[44]; };
 extern E22e* D_0035dcf4 asm("D_0035dcf4");
 /*TARGET 0022e330*/
-E22e* func_0022e330(s32 key) asm("func_0022e330");
-E22e* func_0022e330(s32 key) {
+E22e* event_effect_wk_find(s32 key) asm("event_effect_wk_find");
+E22e* event_effect_wk_find(s32 key) {
     E22e* e = D_0035dcf4;
     s32 i;
     for (i = 0; i < 96; i++, e++) {
@@ -1453,7 +1453,7 @@ void YS__OBJ__is_valid(u8*) asm("YS__OBJ__is_valid");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void func_001c0e60(u8*) asm("func_001c0e60");
 void sa__EVENT__clearMotionCtrlWk(s16) asm("sa__EVENT__clearMotionCtrlWk");
-void func_00227950(void) asm("func_00227950");
+void event_free_read_wk_task(void) asm("event_free_read_wk_task");
 u8* func_00102c18(s32, s32, void (*)(void)) asm("func_00102c18");
 union HP { s16 h[4]; u8* q; };
 /*TARGET 0022f308*/
@@ -1468,7 +1468,7 @@ void sa__EVENT__set_bin_seq_mem(HP* hp)
     (*(VFn*)(*(u8**)((EvEntryWork*)e)->obj + 40))((u8*)((EvEntryWork*)e)->obj);
     ((EvEntryWork*)e)->obj = 0;
     sa__EVENT__clearMotionCtrlWk(hp->h[3]);
-    *(s32*)(func_00102c18(1, 0xa7ee, func_00227950) + 4) = hp->h[3];
+    *(s32*)(func_00102c18(1, 0xa7ee, event_free_read_wk_task) + 4) = hp->h[3];
 }
 }  // namespace n0022f308
 
@@ -1711,10 +1711,10 @@ f32 vec4_dot(const W1690Vec*, const W1690Vec*) asm("vec4_dot");
 /*TARGET 0022f928*/
 // Cubic Hermite interpolation: p0, p1 are the end points, t0, t1 the tangents.
 // The basis matrix is a function-local static (guard D_01dadb10, empty atexit dtor func_00230d68).
-void func_0022f928(W1690Pt* out, W1690Pt* p0, W1690Pt* p1, W1690Pt* t0, W1690Pt* t1, f32 t) asm("func_0022f928");
+void event_hermite_eval(W1690Pt* out, W1690Pt* p0, W1690Pt* p1, W1690Pt* t0, W1690Pt* t1, f32 t) asm("event_hermite_eval");
 // Cubic Hermite interpolation: p0, p1 are the end points, t0, t1 the tangents.
 // The basis matrix is a function-local static (guard D_01dadb10, empty atexit dtor func_00230d68).
-void func_0022f928(W1690Pt* out, W1690Pt* p0, W1690Pt* p1, W1690Pt* t0, W1690Pt* t1, f32 t)
+void event_hermite_eval(W1690Pt* out, W1690Pt* p0, W1690Pt* p1, W1690Pt* t0, W1690Pt* t1, f32 t)
 {
     if (!D_01dadb10) {
         W1690Vec r0(2.0f, -2.0f, 1.0f, 1.0f);
@@ -1774,11 +1774,11 @@ void func_002fd188(void (*)(void)) asm("func_002fd188");
 // atexit-style registration
 
 // out = B-spline point at parameter t for control points p0..p3.
-void func_0022fb98(W1691Point* out, f32 t, const W1691Point* p0, const W1691Point* p1, const W1691Point* p2, const W1691Point* p3) asm("func_0022fb98");
+void event_bspline_eval(W1691Point* out, f32 t, const W1691Point* p0, const W1691Point* p1, const W1691Point* p2, const W1691Point* p3) asm("event_bspline_eval");
 // atexit-style registration
 
 // out = B-spline point at parameter t for control points p0..p3.
-void func_0022fb98(W1691Point* out, f32 t, const W1691Point* p0, const W1691Point* p1, const W1691Point* p2, const W1691Point* p3) {
+void event_bspline_eval(W1691Point* out, f32 t, const W1691Point* p0, const W1691Point* p1, const W1691Point* p2, const W1691Point* p3) {
     if (!D_01dadb60) {
         W1691Vec r0(-1.0f / 6, 0.5f, -0.5f, 1.0f / 6);
         W1691Vec r1(0.5f, -1.0f, 0.5f, 0.0f);
@@ -1835,11 +1835,11 @@ static inline SplVec operator+(const SplVec& a, const SplVec& b) {
 struct SplKey { SplV3 pos; SplV3 out; SplV3 in; f32 pad; };
 struct Spline { u8 pad0[6]; s16 num; s16 type; u8 pad1[6]; SplKey key[1]; };
 #define SPL_VEC(v) (v).x, (v).y, (v).z, 0.0f
-void func_0022f928(SplVec* out, const SplVec* p0, const SplVec* p1, const SplVec* m0, const SplVec* m1, f32 t) asm("func_0022f928");
-void func_0022fb98(SplVec* out, const SplVec* a, const SplVec* b, const SplVec* c, const SplVec* d, f32 t) asm("func_0022fb98");
+void event_hermite_eval(SplVec* out, const SplVec* p0, const SplVec* p1, const SplVec* m0, const SplVec* m1, f32 t) asm("event_hermite_eval");
+void event_bspline_eval(SplVec* out, const SplVec* a, const SplVec* b, const SplVec* c, const SplVec* d, f32 t) asm("event_bspline_eval");
 /*TARGET 0022fe08*/
-void func_0022fe08(SplVec* out, f32 t, Spline* s, s32 idx) asm("func_0022fe08");
-void func_0022fe08(SplVec* out, f32 t, Spline* s, s32 idx) {
+void event_spline_eval_segment(SplVec* out, f32 t, Spline* s, s32 idx) asm("event_spline_eval_segment");
+void event_spline_eval_segment(SplVec* out, f32 t, Spline* s, s32 idx) {
     s32 n = s->num;
     s32 i = idx % n;
     s32 ip = (i + n - 1) % n;
@@ -1862,7 +1862,7 @@ void func_0022fe08(SplVec* out, f32 t, Spline* s, s32 idx) {
         SplVec d(SPL_VEC(k[i1].in));
         m0 = (a - b) * 3.0f;
         m1 = (c - d) * 3.0f;
-        func_0022f928(out, &b, &c, &m0, &m1, t);
+        event_hermite_eval(out, &b, &c, &m0, &m1, t);
         break;
     }
     case 2: { // uniform B-spline
@@ -1870,7 +1870,7 @@ void func_0022fe08(SplVec* out, f32 t, Spline* s, s32 idx) {
         SplVec b(SPL_VEC(k[i].pos));
         SplVec c(SPL_VEC(k[i1].pos));
         SplVec d(SPL_VEC(k[i2].pos));
-        func_0022fb98(out, &a, &b, &c, &d, t);
+        event_bspline_eval(out, &a, &b, &c, &d, t);
         break;
     }
     case 3: { // Catmull-Rom
@@ -1880,7 +1880,7 @@ void func_0022fe08(SplVec* out, f32 t, Spline* s, s32 idx) {
         SplVec d(SPL_VEC(k[i].pos));
         m0 = (a - b) * 0.5f;
         m1 = (c - d) * 0.5f;
-        func_0022f928(out, &d, &a, &m0, &m1, t);
+        event_hermite_eval(out, &d, &a, &m0, &m1, t);
         break;
     }
     }

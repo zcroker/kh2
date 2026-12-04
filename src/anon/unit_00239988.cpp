@@ -26,7 +26,7 @@
 // 00239988 (was src/anon/batch_w275.cpp)
 namespace n00239988 {
 // 00228618: moved to src/anon/unit_00228618.cpp (linked unit)
-void func_00237280(void*, void*) asm("func_00237280");
+void yi_sprite_attach_data(void*, void*) asm("yi_sprite_attach_data");
 void YI__SPRITE__SetNormalMode(void*) asm("YI__SPRITE__SetNormalMode");
 void yi_sequence_set_color(void*, f32, f32, f32, f32) asm("yi_sequence_set_color");
 void YI__SEQUENCE__SetXRotate(void*, f32) asm("YI__SEQUENCE__SetXRotate");
@@ -46,7 +46,7 @@ s32 YI__SEQUENCE__Init(u8* p, u8* d) asm("YI__SEQUENCE__Init");
 s32 YI__SEQUENCE__Init(u8* p, u8* d) {
     SeqObj* s = (SeqObj*)p;
     SeqFileHeader* h = (SeqFileHeader*)d;
-    func_00237280(p, d);
+    yi_sprite_attach_data(p, d);
     s->field_10 &= ~1;
     s->field_10 &= ~4;
     s->flags.w &= ~8;
@@ -92,10 +92,10 @@ namespace n00239af8 {
 /*TARGET 00239af8*/
 // 0x00236c38: definition moved into src/anon/unit_00236180.cpp
 
-u32 func_00239af8(void* a0, u32 a1) asm("_Z13func_00239af8Pvj");
+u32 yi_sequence_get_last_frame(void* a0, u32 a1) asm("_Z26yi_sequence_get_last_framePvj");
 // 0x00236c38: definition moved into src/anon/unit_00236180.cpp
 
-u32 func_00239af8(void* a0, u32 a1) {
+u32 yi_sequence_get_last_frame(void* a0, u32 a1) {
     u8* s0;
     u8* s1;
     s32 v0;
@@ -148,10 +148,10 @@ s32 YI__SEQUENCE__GetAllFrame(...) asm("YI__SEQUENCE__GetAllFrame");
 /*TARGET 00239bb8*/
 // 0x00237a68: definition moved into src/anon/unit_00237068.cpp
 
-f32 func_00239bb8(u8* a0) asm("_Z13func_00239bb8Ph");
+f32 yi_sequence_get_total_time(u8* a0) asm("_Z26yi_sequence_get_total_timePh");
 // 0x00237a68: definition moved into src/anon/unit_00237068.cpp
 
-f32 func_00239bb8(u8* a0) {
+f32 yi_sequence_get_total_time(u8* a0) {
     u8* s0 = a0;
     s32 v0 = YI__SEQUENCE__GetAllFrame((u32)a0);  // find_entry_in_group
     f32 f0 = (f32)v0;
@@ -206,7 +206,7 @@ u32 func_00239c38(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00239c68 {
 // 0x002278e0: definition moved into src/anon/unit_00224780.cpp
 
-s32 func_00239af8(SeqObj*, u32) asm("func_00239af8");
+s32 yi_sequence_get_last_frame(SeqObj*, u32) asm("yi_sequence_get_last_frame");
 void YI__SEQUENCE__ChangeNumber(SeqObj* p, u32 a1, u32 a2, u32 a3) asm("_Z26YI__SEQUENCE__ChangeNumberjjjj");
 /*TARGET 00239c68*/
 void YI__SEQUENCE__ChangeNumber(SeqObj* p, u32 a1, u32 a2, u32 a3) asm("_Z26YI__SEQUENCE__ChangeNumberjjjj");
@@ -216,7 +216,7 @@ void YI__SEQUENCE__ChangeNumber(SeqObj* p, u32 a1, u32 a2, u32 a3) {
     p->number = a1;
     p->loops_left = e->loops;
     p->loop_start = e->loop_start;
-    f32 v = func_00239af8(p, a1);
+    f32 v = yi_sequence_get_last_frame(p, a1);
     p->end_time = v;
     if (v < p->time) p->time = v;
     p->calced = 0;
@@ -230,10 +230,10 @@ namespace n00239cf0 {
 /*TARGET 00239cf0*/
 // 002e9a00: moved to src/anon/unit_002e9a00.cpp
 
-u32 func_00239cf0(u32 a0) asm("_Z13func_00239cf0j");
+u32 yi_sequence_is_empty(u32 a0) asm("_Z20yi_sequence_is_emptyj");
 // 002e9a00: moved to src/anon/unit_002e9a00.cpp
 
-u32 func_00239cf0(u32 a0) {
+u32 yi_sequence_is_empty(u32 a0) {
     s32 idx = ((SeqObj*)a0)->number;
     s32 stride = 36;
     u32 base = (u32)((SeqObj*)a0)->ranges;
@@ -1150,7 +1150,7 @@ struct Seq {
 };
 extern f32 D_00349e14 asm("D_00349e14");
 void YI__SEQUENCE__Calc(Seq*) asm("YI__SEQUENCE__Calc");
-void func_00239230(Seq*) asm("func_00239230");
+void yi_sprite_advance_time(Seq*) asm("yi_sprite_advance_time");
 void func_0023b798(Seq* o) asm("func_0023b798");
 void func_0023b798(Seq* o) {
     f32 dt = D_00349e14 * o->speed;
@@ -1160,7 +1160,7 @@ void func_0023b798(Seq* o) {
     case 1:
         o->frame = 0;
         o->state = 2;
-        func_00239230(o);
+        yi_sprite_advance_time(o);
         o->dirty = 1;
         o->cbCount = 0;
         break;
@@ -1182,7 +1182,7 @@ void func_0023b798(Seq* o) {
             }
         }
         YI__SEQUENCE__Calc(o);
-        func_00239230(o);
+        yi_sprite_advance_time(o);
         o->dirty = 1;
         break;
     }

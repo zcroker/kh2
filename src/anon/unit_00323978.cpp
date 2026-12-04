@@ -50,9 +50,9 @@ void func_00323978(u8* p) {
 namespace n00323ad0 {
 /*TARGET 00323ad0*/
 // 00149f30: static initialiser, now made by gcc in src/harata/libdk/area.cpp
-void func_00323ad0(u32* p) asm("func_00323ad0");
+void zero_20_words(u32* p) asm("zero_20_words");
 // 00149f30: static initialiser, now made by gcc in src/harata/libdk/area.cpp
-void func_00323ad0(u32* p) {
+void zero_20_words(u32* p) {
     s32 i = 19;
     do { *p = 0; i--;  p++; } while (i >= 0);
 }
@@ -133,8 +133,8 @@ u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 D_00347e60 asm("D_00347e60");
 extern u8 D_00347f98 asm("D_00347f98");
 /*TARGET 00323bf0*/
-u32 func_00323bf0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00323bf0jjjj");
-u32 func_00323bf0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Tz__LaySeqMess__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20Tz__LaySeqMess__dtorjjjj");
+u32 Tz__LaySeqMess__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r15 = (u32)&D_00347e60;
     r16 = r4;

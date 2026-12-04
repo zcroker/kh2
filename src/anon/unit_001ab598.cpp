@@ -86,14 +86,14 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
     return r;
 }
 void qwbuf_alloc(u8*, u32) asm("qwbuf_alloc");
-u32 func_001aaea8(u8*, u32) asm("func_001aaea8");
-void func_001b8010(u8*, u32, u32, u32, u32, u32, u32, u32, s32, u64, s32, u64, s32, u64, u64) asm("func_001b8010");
-void func_001b80d8_b750(u8*) asm("func_001b80d8");
-void func_001ab750(u8* p, u8* q) asm("func_001ab750");
-void func_001ab750(u8* p, u8* q) {
+u32 font_make_tex0(u8*, u32) asm("font_make_tex0");
+void gif_packet_add_ad_regs(u8*, u32, u32, u32, u32, u32, u32, u32, s32, u64, s32, u64, s32, u64, u64) asm("gif_packet_add_ad_regs");
+void func_001b80d8_b750(u8*) asm("gif_packet_close");
+void font_packet_setup(u8* p, u8* q) asm("font_packet_setup");
+void font_packet_setup(u8* p, u8* q) {
     qwbuf_alloc(q, 8);
-    u32 r = func_001aaea8(p, 0);
-    func_001b8010(q, 1, 71, 0x3000d, 63, 0, 6, r, 20, 96, 22, 0x4007ff8001300000ull, 66, 68, 0xffff);
+    u32 r = font_make_tex0(p, 0);
+    gif_packet_add_ad_regs(q, 1, 71, 0x3000d, 63, 0, 6, r, 20, 96, 22, 0x4007ff8001300000ull, 66, 68, 0xffff);
     func_001b80d8_b750(q);
 }
 } // n001ab750

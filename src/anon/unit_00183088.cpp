@@ -217,9 +217,9 @@ QV YS__OBJ__calc_motion_movement(O2* o) {
 namespace o3 {
 typedef unsigned int u128  asm("u128")__attribute__((mode(TI)));
 u32 kn__Vif1PacketBuffer__addRefPacket_2(u32, u32, u32, u32, u32) asm("_Z36kn__Vif1PacketBuffer__addRefPacket_2jjjj");
-u32 wtarget_00180828(u32, u32, u32, u32) asm("_Z16wtarget_00180828jjjj");
+u32 YS__MOTION__get_first_motion_data(u32, u32, u32, u32) asm("_Z33YS__MOTION__get_first_motion_datajjjj");
 u32 wtarget_001d9980(u32, u32, u32, u32) asm("_Z16wtarget_001d9980jjjj");
-void wtarget_002cb188(u32, u32, u32, u32) asm("_Z16wtarget_002cb188jjjj");
+void worldmap__CloseUpCamera__static_init_body(u32, u32, u32, u32) asm("_Z41worldmap__CloseUpCamera__static_init_bodyjjjj");
 void Ti__MG_ALEscape__exec(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 typedef s32 (*VFnI)(void*);
 typedef void (*VFn)(void*);
@@ -229,10 +229,10 @@ union PktCursor { Pkt* p; u32 u; u16 h; };
 u32 kn__Vif1PacketBuffer__addRefPacket_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0) asm("kn__Vif1PacketBuffer__addRefPacket_2");
 s32 YS__MOTIONSET__is_raw(void*) asm("YS__MOTIONSET__is_raw");
 u32 func_001a97b8(u32, s32) asm("func_001a97b8");
-u32 func_00180408(void*, u32) asm("func_00180408");
+u32 ys_motion_get_motion_data(void*, u32) asm("ys_motion_get_motion_data");
 extern s32 D_0036c5b8[] asm("D_0036c5b8");
 extern s32 D_0036c5cc[] asm("D_0036c5cc");
-u32 wtarget_00180828(u32 a0, u32, u32, u32) asm("func_00180828");
+u32 YS__MOTION__get_first_motion_data(u32 a0, u32, u32, u32) asm("YS__MOTION__get_first_motion_data");
 
 // Store v at p+16 normalized (VU0), set p+28 = x; returns the original length.
 f32 YS__OBJ__set_movement(u8* p, u128* v, f32 x) {  // copy_quad_at16_and_len
@@ -307,7 +307,7 @@ static inline f32 vnormalize(W63Vec* v) {
 }
 
 // Stores the horizontal (y = 0) unit direction from +1344 towards *target, and w.
-void func_001837c0(u8* p, const W63Vec* target, f32 w) {
+void YS__OBJ__set_move_dir_towards(u8* p, const W63Vec* target, f32 w) {
     W63Vec d;
     W63Vec t;
     YsMoveObj* o = (YsMoveObj*)p;
@@ -329,7 +329,7 @@ s32 dk__Aabbox__intersectInBox(u8*, u8*) asm("dk__Aabbox__intersectInBox");
 s32 Ti__MiniGame__check_obj_collision_ok(u8*, u8*) asm("Ti__MiniGame__check_obj_collision_ok");
 void YS__OBJCLSN__check(u32, u32, u32) asm("YS__OBJCLSN__check");
 
-void func_00183848(u8* a, u32 b) {
+void YS__OBJ__check_collisions_with_all(u8* a, u32 b) {
     u8* o = 0;
     while ((o = YS__OBJ__Each(o)) != 0) {
         if (!obj_is_blocked(o)) continue;
@@ -458,9 +458,9 @@ extern f32 D_00349e10 asm("D_00349e10");
 extern f32 D_00349e18 asm("D_00349e18");
 extern f32 D_0034ed08 asm("D_0034ed08");
 s32 obj_is_blocked(W1675Obj*) asm("obj_is_blocked");
-void func_00183848(W1675Obj*, const W1675Vec&) asm("func_00183848");
+void YS__OBJ__check_collisions_with_all(W1675Obj*, const W1675Vec&) asm("YS__OBJ__check_collisions_with_all");
 s32 get_global_361f60(void) asm("get_global_361f60");
-void func_002cf170(W1675Obj*, const W1675Vec&, const W1675Vec&) asm("func_002cf170");
+void minigame_current_call_slot20(W1675Obj*, const W1675Vec&, const W1675Vec&) asm("minigame_current_call_slot20");
 s32 YS__OBJ__is_hit_bg(W1675Obj*) asm("YS__OBJ__is_hit_bg");
 void W1675_PrepareBg(W1675Obj*) asm("_ZN2YS3OBJ20prepare_bg_collisionEv");
 s32 W1675_IsAttach(W1675Obj*) asm("_ZN2YS3OBJ9is_attachEv");
@@ -491,8 +491,8 @@ void YS__OBJ__move_at_bg(W1675Obj* self, W1675Vec acc, W1675Vec a, W1675Vec b)
     W1675Vec mv;
     W1675Vec d;
     f32 len;
-    if (obj_is_blocked(self)) func_00183848(self, a);
-    if (get_global_361f60()) func_002cf170(self, acc, a);
+    if (obj_is_blocked(self)) YS__OBJ__check_collisions_with_all(self, a);
+    if (get_global_361f60()) minigame_current_call_slot20(self, acc, a);
     if (YS__OBJ__is_hit_bg(self)) {
         W1675_PrepareBg(self);
         if (W1675_Blocked(self)) {
@@ -766,7 +766,7 @@ typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
 
-u32 func_001844e8(u32 a0) {
+u32 YS__OBJ__is_moved_xyz(u32 a0) {
     u32 s0 = a0;
     u32 s1 = 0;
     if (YS__OBJ__is_moved_xz(s0) != 0) {
@@ -1059,7 +1059,7 @@ void func_0016aeb8(U1_Turn*, f32) asm("func_0016aeb8");
 HasF4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 void TASK_MANAGER__create_thread(u32, u32, u32, void (*)(void), u32) asm("TASK_MANAGER__create_thread");
 U23_W80Vec* w80_pos_vec(void*) asm("YS__OBJ__get_pos");
-void func_002ed558(U24_W80Eff*, U24_W80Own*, u32, u32, void (*)(void)) asm("func_002ed558");
+void Ts__TRINITY_SHOT_EFFECT__setup_2(U24_W80Eff*, U24_W80Own*, u32, u32, void (*)(void)) asm("Ts__TRINITY_SHOT_EFFECT__setup_2");
 void w80_MenuCursor_Create(U11_CurObj* c, u32 a1, u32 a2, u32 a3, u32 sprA, u32 t1, u32 t2, s32 t3, u32 st) asm("_ZN2Tz10MenuCursor6CreateEz");
 void w80_JmBattle_LeaveAllInner(void) asm("_ZN2Tz8JmBattle13LeaveAllInnerEv");
 
@@ -1304,7 +1304,7 @@ HasF4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_al
 void* Ti__Path__Create(U1_Eff*, void*, HasF4*, f32) asm("Ti__Path__Create");
 void TASK_MANAGER__create_thread(u32, u32, u32, void (*)(void), u32) asm("TASK_MANAGER__create_thread");
 U23_W80Vec* w80_pos_vec(void*) asm("YS__OBJ__get_pos");
-void func_002ed558(U24_W80Eff*, U24_W80Own*, u32, u32, void (*)(void)) asm("func_002ed558");
+void Ts__TRINITY_SHOT_EFFECT__setup_2(U24_W80Eff*, U24_W80Own*, u32, u32, void (*)(void)) asm("Ts__TRINITY_SHOT_EFFECT__setup_2");
 void w80_MenuCursor_Create(U11_CurObj* c, u32 a1, u32 a2, u32 a3, u32 sprA, u32 t1, u32 t2, s32 t3, u32 st) asm("_ZN2Tz10MenuCursor6CreateEz");
 void w80_JmBattle_LeaveAllInner(void) asm("_ZN2Tz8JmBattle13LeaveAllInnerEv");
 
@@ -1570,7 +1570,7 @@ void func_0017fd30(u8*, u8*) asm("func_0017fd30");
 u32 func_001762c0(u8*, u32) asm("func_001762c0");
 void YS__OBJ__attach(u8*, u8*, u32, s32) asm("YS__OBJ__attach");
 
-void func_00185330(u8* p, u32 a1, u8* owner, u32 a3, u32 a4, u32 a5) {
+void ys_weapon_obj_ctor(u8* p, u32 a1, u8* owner, u32 a3, u32 a4, u32 a5) {
     Vq z;
     z.w = z.z = z.y = z.x = 0.0f;
     YS__STDOBJ__STDOBJ_base(p, a1, 12, &z, 3.1415927f);

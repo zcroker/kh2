@@ -145,7 +145,7 @@ Hdr* ringbuf_init(int x)
 extern int* __errno(void);
 
 typedef struct { int size; int count; int pad8; char *wp; char buf[1]; } Ring;
-void func_00306928(Ring *r)
+void ringbuf_advance_write(Ring *r)
 {
     r->count++;
     r->wp++;
@@ -154,7 +154,7 @@ void func_00306928(Ring *r)
 }
 
 typedef struct { int size; int count; char *rd; int pad; char buf[1]; } RingR;
-void func_00306968(RingR *r)
+void ringbuf_advance_read(RingR *r)
 {
     r->count--;
     r->rd++;
@@ -187,7 +187,7 @@ void deci2_tty_handler(int ev, int param, TI *ti)
             hdr = (unsigned short *)ti->rbuf;
             for (i = 12; i < *hdr; i++) {
                 *ti->ring->wp = ti->rbuf[i];
-                func_00306928(ti->ring);
+                ringbuf_advance_write(ti->ring);
             }
             ti->rlen = 0;
         }
@@ -263,7 +263,7 @@ int deci2_tty_write(const char *src, int n)
 typedef struct { int x0; volatile int x4; unsigned char *x8; } Q1328;
 typedef struct { int pad[6]; Q1328 *x18; } S1328;
 extern S1328 D_01e353d0_q asm("D_01e353d0");
-extern void func_00306968_q(Q1328 *) asm("func_00306968");
+extern void func_00306968_q(Q1328 *) asm("ringbuf_advance_read");
 int deci2_tty_read(char *buf, int n)
 {
     int i;

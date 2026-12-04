@@ -282,7 +282,7 @@ s32 func_00186110(void*, u8* p) {
 // ==== from src/anon/tiny_wrappers_more.cpp
 namespace src10 {
 u32 _Z29YS__ACT__static_init_destructjjjj(u32, u32, u32, u32) asm("_Z29YS__ACT__static_init_destructjjjj");
-u32 _Z16wtarget_00196b58jjjj(u32, u32, u32, u32) asm("_Z16wtarget_00196b58jjjj");
+u32 _Z29YS__UNITSCRIPT__damage_event6jjjj(u32, u32, u32, u32) asm("_Z29YS__UNITSCRIPT__damage_event6jjjj");
 u32 _Z17YS__STOP__end_alljjjj(u32, u32, u32, u32) asm("_Z17YS__STOP__end_alljjjj");
 u32 _ZN2YS6BTLOBJ16_OVR_exec_damageEPNS_6DAMAGEE(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS6BTLOBJ16_OVR_exec_damageEPNS_6DAMAGEE");
 u32 btlobj_dead_stop_all(u32 a0, u32 a1, u32 a2, u32 a3) asm("btlobj_dead_stop_all");
@@ -293,7 +293,7 @@ u32 btlobj_dead_stop_all(u32 a0, u32 a1, u32 a2, u32 a3) asm("btlobj_dead_stop_a
 namespace src10 {
 u32 _ZN2YS6BTLOBJ16_OVR_exec_damageEPNS_6DAMAGEE(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS6BTLOBJ16_OVR_exec_damageEPNS_6DAMAGEE");
 u32 _ZN2YS6BTLOBJ16_OVR_exec_damageEPNS_6DAMAGEE(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return _Z16wtarget_00196b58jjjj(a0, a1, a2, a3);
+    return _Z29YS__UNITSCRIPT__damage_event6jjjj(a0, a1, a2, a3);
 }
 }
 
@@ -334,7 +334,7 @@ u32 _ZN2YS6DAMAGE15GetReactionTypeEi(u8) asm("_ZN2YS6DAMAGE15GetReactionTypeEi")
 s32 _ZN2YS3OBJ9is_attachEv(Obj186*) asm("_ZN2YS3OBJ9is_attachEv");
 void _ZN2YS3OBJ6detachEv(Obj186*) asm("_ZN2YS3OBJ6detachEv");
 f32 YS__DAMAGE__get_hitback(Msg186*) asm("YS__DAMAGE__get_hitback");
-void func_00186378(Obj186*, Msg186*, f32) asm("func_00186378");
+void ys_btlobj_set_hitback_mark(Obj186*, Msg186*, f32) asm("ys_btlobj_set_hitback_mark");
 void YS__BTLOBJ__exec_damage_small_spot(Obj186*, Msg186*) asm("YS__BTLOBJ__exec_damage_small_spot");
 void YS__BTLOBJ__exec_damage_small(Obj186*, Msg186*, f32) asm("YS__BTLOBJ__exec_damage_small");
 void YS__DAMAGE__get_blow(Msg186*, f32*, f32*) asm("YS__DAMAGE__get_blow");
@@ -367,7 +367,7 @@ void YS__BTLOBJ__exec_damage(Obj186* obj, Msg186* msg) {
     if (_ZN2YS3OBJ9is_attachEv(obj) && mode != 0 && mode != 2) _ZN2YS3OBJ6detachEv(obj);
     switch (mode) {
     case 1:
-        func_00186378(obj, msg, YS__DAMAGE__get_hitback(msg));
+        ys_btlobj_set_hitback_mark(obj, msg, YS__DAMAGE__get_hitback(msg));
         break;
     case 2:
         YS__BTLOBJ__exec_damage_small_spot(obj, msg);
@@ -404,8 +404,8 @@ extern const u16 ro_0036c970[2] asm("D_0036c970") __attribute__((aligned(8))) = 
 
 // 186378
 namespace src12 {
-u32 func_00186378(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00186378");
-u32 func_00186378(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 ys_btlobj_set_hitback_mark(u32 a0, u32 a1, u32 a2, u32 a3) asm("ys_btlobj_set_hitback_mark");
+u32 ys_btlobj_set_hitback_mark(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r5;
     r2 = YS__BTLOBJ__set_hitback(r4, r5, r6, r7);
@@ -2331,8 +2331,8 @@ void act_shout_list_add(void*, void*) asm("act_shout_list_add");
 
 // 188470
 namespace src53 {
-void func_00188470(void* a, void* b) asm("func_00188470");
-void func_00188470(void* a, void* b) { act_shout_list_add(b, *(void**)((u8*)a + 0x88)); }
+void ys_act_add_shout(void* a, void* b) asm("ys_act_add_shout");
+void ys_act_add_shout(void* a, void* b) { act_shout_list_add(b, *(void**)((u8*)a + 0x88)); }
 }
 
 // ==== from src/anon/batch_w1670.cpp

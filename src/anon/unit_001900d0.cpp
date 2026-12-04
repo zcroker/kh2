@@ -246,8 +246,8 @@ struct QWord {
 } __attribute__((aligned(16)));
 void YS__TARGET__make_camera_collision(void*, void*) asm("YS__TARGET__make_camera_collision");
 struct Out1904 { u32 a[3]; u32 z; QWord q; };
-QWord func_001904a8(void* x) asm("func_001904a8");
-QWord func_001904a8(void* x) {
+QWord YS__TARGET__get_camera_collision_pos(void* x) asm("YS__TARGET__get_camera_collision_pos");
+QWord YS__TARGET__get_camera_collision_pos(void* x) {
     Out1904 l;
     l.z = 0;
     YS__TARGET__make_camera_collision(x, &l);
@@ -466,8 +466,8 @@ void YS__TARGET__search_auto_lockon(void*, void*, f32) asm("YS__TARGET__search_a
 void w920_set_obj(void*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 f32 w920_lockon(void*) asm("_ZN2YS6STATUS14GetLockOnRatioEv");
 extern void* D_0034e948 asm("D_0034e948");
-void wtarget_00190920(u8* self, u32 kind, u8* obj, u32 a3) asm("_Z16wtarget_00190920jjjj");
-void wtarget_00190920(u8* self, u32 kind, u8* obj, u32 a3) {
+void YS__TARGET__search_by_kind(u8* self, u32 kind, u8* obj, u32 a3) asm("_Z26YS__TARGET__search_by_kindjjjj");
+void YS__TARGET__search_by_kind(u8* self, u32 kind, u8* obj, u32 a3) {
     switch (kind) {
     case 0: YS__TARGET__SetBeforePlayer(self, obj); break;
     case 1: YS__TARGET__search_revenge(self, obj); break;
@@ -839,8 +839,8 @@ void YS__TARGET__search_btlnpc(Out38* out, u32 cam, f32 range)
 namespace n00191398 {
 void YS__PRIORITYTARGET__search(void*, u32, u32) asm("YS__PRIORITYTARGET__search");
 extern u8 D_01c60d10 asm("D_01c60d10");
-void func_00191398(u32 a, u32 b) asm("func_00191398");
-void func_00191398(u32 a, u32 b) { YS__PRIORITYTARGET__search(&D_01c60d10, b, a); }
+void ys_prioritytarget_search(u32 a, u32 b) asm("ys_prioritytarget_search");
+void ys_prioritytarget_search(u32 a, u32 b) { YS__PRIORITYTARGET__search(&D_01c60d10, b, a); }
 }  // namespace n00191398
 
 // ---- 001913b8 from src/anon/tiny_wrappers_more80_reloc.cpp

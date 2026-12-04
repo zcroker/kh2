@@ -35,7 +35,7 @@ u32 func_001b5400();
 u32 func_001d3b68();
 u32 func_001d77a0();
 u32 func_001d7828();
-u32 func_0020dde8();
+u32 ppp_gif_spr_init();
 u32 func_0020de30();
 u32 func_0020df70();
 u32 func_0020e960();
@@ -43,7 +43,7 @@ u32 func_00233c98();
 u32 func_00236200();
 u32 YI__IMAGE_FREEZE__Reset();
 u32 YI__IMAGE_CACHE__Reset();
-u32 func_00237278();
+u32 yi_sprite_reset();
 u32 func_002398d0();
 u32 YI__LAYOUT__Reset();
 u32 Tz__MCard__End();
@@ -62,7 +62,7 @@ u32 func_002f1850();
 u32 dk__BGM__init();
 u32 dk__TREASURE_INFO__on();
 u32 dk__TREASURE_INFO__off();
-u32 func_0014a470();
+u32 softreset_task_start();
 u32 func_0014d008();
 u32 dk__LAYER_ETC__on();
 u32 dk__LAYER_ETC__off();
@@ -80,9 +80,9 @@ u32 func_002c23f0();
 
 // 00102b68: moved to src/common/unit_00102a70.cpp
 
-u32 func_001385f8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001385f8: definition moved into src/anon/unit_00138480.cpp
+u32 dk_boot_init_dbuf(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001385f8: definition moved into src/anon/unit_00138480.cpp
 
-u32 func_00138620(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00138620: definition moved into src/anon/unit_00138480.cpp
+u32 dk_boot_start_tasks(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00138620: definition moved into src/anon/unit_00138480.cpp
 
 u32 func_0014f118(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f118: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -106,9 +106,9 @@ u32 YS__EVENT__LayerOn(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00197cc0: definiti
 
 u32 func_001d7778(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d7778: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_001e2bc8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e2bc8: definition moved into src/anon/unit_001e0cb8.cpp
+u32 ppp_init_dma_subsystems(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e2bc8: definition moved into src/anon/unit_001e0cb8.cpp
 
-u32 func_00233580(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00233580: definition moved into src/anon/unit_00232f08.cpp
+u32 yi_reset_all(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00233580: definition moved into src/anon/unit_00232f08.cpp
 
 u32 YI__IMAGE__SetTexBP(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00236410: definition moved into src/anon/unit_00236180.cpp
 
@@ -116,7 +116,7 @@ u32 YI__IMAGE__SetClutBP(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00236428: defini
 
 u32 yi_image_set_clut_psm(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00236478: definition moved into src/anon/unit_00236180.cpp
 
-u32 func_0023fdc0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023fdc0: definition moved into src/anon/unit_0023f5b8.cpp
+u32 mcard_shutdown(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023fdc0: definition moved into src/anon/unit_0023f5b8.cpp
 
 u32 Tz__CmNewFlg__Init(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002859c0: definition moved into src/anon/unit_002853b8.cpp
 

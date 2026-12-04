@@ -397,7 +397,7 @@ void YS__RECOV__Exec(s32) asm("YS__RECOV__Exec");
 void worldmap__Manager__readPack(void) asm("worldmap__Manager__readPack");
 void* YS__SAVERAM_BATTLE__get_partram(void*, s32) asm("YS__SAVERAM_BATTLE__get_partram");
 void func_00188bf8(void*, s32) asm("func_00188bf8");
-void func_00189028(void*, s32, s32, s32) asm("func_00189028");
+void YS__SAVERAM_BATTLE__set_partram(void*, s32, s32, s32) asm("YS__SAVERAM_BATTLE__set_partram");
 extern s32 D_0034ece8 asm("D_0034ece8");
 extern u8 D_0032e020 asm("D_0032e020");
 void YS__MISSION__OptionInit(s32 id) asm("YS__MISSION__OptionInit");
@@ -418,7 +418,7 @@ void YS__MISSION__OptionInit(s32 id) {
         func_00188bf8(YS__SAVERAM_BATTLE__get_partram(&D_0032e020, 1), 384);
         break;
     case 187:
-        func_00189028(&D_0032e020, 1, 41, 0);
+        YS__SAVERAM_BATTLE__set_partram(&D_0032e020, 1, 41, 0);
         break;
     case 189:
         func_00188bf8(YS__SAVERAM_BATTLE__get_partram(&D_0032e020, 1), 43);

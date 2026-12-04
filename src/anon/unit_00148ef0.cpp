@@ -154,7 +154,7 @@ extern W1654Gs D_00457480;
 extern W1654Ob** D_00457478;
 void kn__DrawParam__DrawParam(W1654Gs*);
 void dk__Aabbox__setMerge(W1654Box*, W1654Box*, W1654Box*);
-s32 func_00146730(void*, W1654Box*);
+s32 aabbox_transform_vertices(void*, W1654Box*);
 s32 dk__OctDrawFile__occlusionCulling(W1654Mgr*, W1654Box*);
 void dk__OctDrawFile__sethitTableAddress(W1654Mgr*, s16*);
 void dk__OctDrawFile__selectShadowGroup(W1654Mgr*, s32, W1654Box*, s32*, u8, W1654Ob**);
@@ -179,7 +179,7 @@ void dk__OctDrawFile__drawShadowModel(W1654Mgr* m, W1654Ob** list, s32 n)
     f32 h = (box.y1 - box.y0) * 0.5f;
     box.y1 += h + h;
     box.y1 += o->boxGrow;
-    if (!func_00146730(m->frustum, &box)) return;
+    if (!aabbox_transform_vertices(m->frustum, &box)) return;
     if (dk__OctDrawFile__occlusionCulling(m, &box) == 1) return;
     if (o->flags & 0x40) {
         g.flags |= 1;

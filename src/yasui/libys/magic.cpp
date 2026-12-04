@@ -346,7 +346,7 @@ void YS__MAGIC__shot(MAGIC* p) {
     func_0016cbc8(p->vm, 21, 0, 0);
 }
 
-void func_001a6490(f32 cost, MAGIC* p) {
+void magic_set_cost(f32 cost, MAGIC* p) {
     if (!(0.0f < cost)) return;
     p->cost = cost;
     func_001826c8(cost);

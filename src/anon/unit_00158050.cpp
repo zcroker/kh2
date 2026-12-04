@@ -16,22 +16,22 @@ void dk__GAUGE_ONE__create(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 x, u32 y) 
 }
 
 u32 qwbuf_alloc(...) asm("qwbuf_alloc");
-void func_001b8010(u32, u32, u32, u32, u32) asm("func_001b8010");
-void func_001b80d8(u32) asm("func_001b80d8");
+void gif_packet_add_ad_regs(u32, u32, u32, u32, u32) asm("gif_packet_add_ad_regs");
+void gif_packet_close(u32) asm("gif_packet_close");
 void cache_buff_handle_release(u32) asm("cache_buff_handle_release");
 void YI__SPRITE__SetDrawZ(u32, u32) asm("YI__SPRITE__SetDrawZ");
 void dk__Sprite__draw(u32) asm("dk__Sprite__draw");
 
-void func_00158088() asm("func_00158088");
-void func_00158088() {
+void gauge_one_send_ztest_always() asm("gauge_one_send_ztest_always");
+void gauge_one_send_ztest_always() {
     u32 s[4];
     u32 p = (u32)s;
 
     s[2] = 0;
     s[1] = 0;
     qwbuf_alloc(p, (s[0] = 0, 16));
-    func_001b8010(p, 1, 71, 0x00070000, 0xffff);
-    func_001b80d8(p);
+    gif_packet_add_ad_regs(p, 1, 71, 0x00070000, 0xffff);
+    gif_packet_close(p);
     cache_buff_handle_release(p);
 }
 
@@ -39,7 +39,7 @@ void dk__GAUGE_ONE__draw(u32 a0) asm("dk__GAUGE_ONE__draw");
 void dk__GAUGE_ONE__draw(u32 a0) {
     u32 s0 = a0;
     if (*(u32*)(a0 + 408) != 0) {
-        func_00158088();
+        gauge_one_send_ztest_always();
         u32 p = s0 + 24;
         u32 m = 0xfffffffd;
         u32 x = *(u32*)(p + 16);
@@ -165,8 +165,8 @@ void func_001582a8(Menu158*) asm("_ZN2dk11GAUGE_PARTY8checkObjEv");
 s32 gauge_global_check_flag(u32, s32) asm("gauge_global_check_flag");
 void gauge_global_reset_flag(u32, s32) asm("gauge_global_reset_flag");
 
-void func_00158300(Menu158* m) asm("func_00158300");
-void func_00158300(Menu158* m) {
+void dk_gauge_party_process_events(Menu158* m) asm("dk_gauge_party_process_events");
+void dk_gauge_party_process_events(Menu158* m) {
     u32 in = m->f44 + m->f48;
     func_001581f8(m);
     if (gauge_global_check_flag(in, 0)) {

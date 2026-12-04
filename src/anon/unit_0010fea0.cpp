@@ -26,9 +26,9 @@ namespace n0010fea0 {
 s32 check_2924_lt14(void*) asm("check_2924_lt14");
 /*TARGET 0010fea0*/
 // check_2924_lt14
-s32 func_0010fea0(u8* p) asm("func_0010fea0");
+s32 kn_friend_get_repeated_action(u8* p) asm("kn_friend_get_repeated_action");
 // check_2924_lt14
-s32 func_0010fea0(u8* p)
+s32 kn_friend_get_repeated_action(u8* p)
 {
     if (check_2924_lt14(p)) return 0;
     s32* a = (s32*)(p + 3156);
@@ -99,16 +99,16 @@ s32 kn__FriendPersonality__getActionTblSize(Who10ff08*) asm("kn__FriendPersonali
 Ent10ff08* kn__FriendPersonality__getActionTable(Who10ff08*) asm("kn__FriendPersonality__getActionTable");
 s32 YS__SHEET__is_mpdrive(Other10ff08*) asm("YS__SHEET__is_mpdrive");
 s32 func_0010f648(s32) asm("func_0010f648");
-s32 func_0010f600(Cam10ff08*) asm("func_0010f600");
+s32 kn_friend_can_attack_now(Cam10ff08*) asm("kn_friend_can_attack_now");
 f32 kn__Friend__getFRand(void) asm("kn__Friend__getFRand");
 f32 kn__FriendPersonality__getHopRatio(Who10ff08*) asm("kn__FriendPersonality__getHopRatio");
 s32 kn__FriendPersonality__getHopParamNum(Who10ff08*) asm("kn__FriendPersonality__getHopParamNum");
 Pt10ff08* kn__FriendPersonality__getHopParam(Who10ff08*, s32) asm("kn__FriendPersonality__getHopParam");
 void kn__Friend__startHop(Cam10ff08*, f32, f32, f32, f32, f32) asm("kn__Friend__startHop");
-void func_0010ef28(Cam10ff08*, Ent10ff08*) asm("func_0010ef28");
+void kn_friend_push_action_history(Cam10ff08*, Ent10ff08*) asm("kn_friend_push_action_history");
 void func_0010eed8(Cam10ff08*, Ent10ff08*, s32) asm("func_0010eed8");
 void func_00110630(Cam10ff08*) asm("func_00110630");
-Ent10ff08* func_0010fea0(Cam10ff08*) asm("func_0010fea0");
+Ent10ff08* kn_friend_get_repeated_action(Cam10ff08*) asm("kn_friend_get_repeated_action");
 u8* func_00112570(Cam10ff08*) asm("func_00112570");
 void YS__OBJ__set_wish_dir(Cam10ff08*, V10ff08*) asm("YS__OBJ__set_wish_dir");
 /*TARGET 0010ff08*/
@@ -146,7 +146,7 @@ void kn__Friend__battleAction(Cam10ff08* c)
             }
         }
     }
-    if (c->cur && (c->cur->flags & 2) && func_0010f600(c) && kn__Friend__getFRand() < kn__FriendPersonality__getHopRatio(c->who)) {
+    if (c->cur && (c->cur->flags & 2) && kn_friend_can_attack_now(c) && kn__Friend__getFRand() < kn__FriendPersonality__getHopRatio(c->who)) {
         cnt = kn__FriendPersonality__getHopParamNum(c->who);
         if (cnt > 0) {
             Pt10ff08* v = kn__FriendPersonality__getHopParam(c->who, func_0010f648(cnt));
@@ -167,7 +167,7 @@ void kn__Friend__battleAction(Cam10ff08* c)
     c->flags &= ~4;
     Cand10ff08* pick = 0;
     s32 pass = 0;
-    prev = func_0010fea0(c);
+    prev = kn_friend_get_repeated_action(c);
     do {
         cnt = 0;
         for (s32 i = 0; i < n; i++) {
@@ -219,7 +219,7 @@ found:
     (c->who->*pick->e->pick)(pick->e, &pick->t, &pick->score, 0);
     u32 f = pick->e->flags & 1;
     if (f == 0) {
-        func_0010ef28(c, pick->e);
+        kn_friend_push_action_history(c, pick->e);
         c->count++;
     } else {
         c->count = 0;
@@ -276,7 +276,7 @@ void Friend::followEnemy() {
 
 // 00110630 (was src/anon/auto80_199_queue.cpp)
 namespace n00110630 {
-u32 func_0010cc80(u8* a0) asm("_Z13func_0010cc80Ph");
+u32 kn_friend_can_attack_target(u8* a0) asm("_Z27kn_friend_can_attack_targetPh");
 /*TARGET 00110630*/
 /*AMBIG*/ void func_00110630(u8* a0);
 void func_00110630(u8* a0) {
@@ -284,7 +284,7 @@ void func_00110630(u8* a0) {
     u32 t6 = *(u32*)(s0 + 2940);
 
     if ((t6 & 0x1000) == 0) {
-        if (func_0010cc80(s0) != 0) {
+        if (kn_friend_can_attack_target(s0) != 0) {
             func_00110618(s0);
             return;
         }

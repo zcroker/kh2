@@ -3,7 +3,7 @@
 
 extern u32 D_0032b96c asm("D_0032b96c");
 void SINGLETON_TASK__start(void*, u32) asm("SINGLETON_TASK__start");
-void func_002c65f8(worldmap::ManagedCamera*) asm("func_002c65f8");
+void worldmap__Camera__clear_flag0(worldmap::ManagedCamera*) asm("worldmap__Camera__clear_flag0");
 void TASK__kill(TASK*) asm("TASK__kill");
 
 namespace worldmap {
@@ -74,7 +74,7 @@ s32 CameraManager::update() {
                 remove(i);
             }
         } else {
-            func_002c65f8(x);
+            worldmap__Camera__clear_flag0(x);
         }
     }
     return found;

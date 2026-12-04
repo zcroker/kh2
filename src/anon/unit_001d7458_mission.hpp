@@ -75,7 +75,7 @@ struct YsMissionWatch {
     u32 field_20;              // 0x20
     u32 field_24;              // 0x24
     u8 pad_0x28[4];
-    u32 hi_timer;              // 0x2c from func_0014f788, closed by dk::INFORMATION::closeHiTimer
+    u32 hi_timer;              // 0x2c from dk_timer_new, closed by dk::INFORMATION::closeHiTimer
     u32 param;                 // 0x30 set_param
 };
 YS_CHECK_OFFSET(YsMissionWatch, field_4, 0x4);

@@ -87,8 +87,8 @@ void kn__Vif1__reset(void) {
 // 00133e50 (was src/anon/auto80_199_queue.cpp)
 namespace n00133e50 {
 /*TARGET 00133e50*/
-void func_00133e50(void) asm("_Z13func_00133e50v");
-void func_00133e50(void) {
+void kn_vif1_add_end_packet(void) asm("_Z22kn_vif1_add_end_packetv");
+void kn_vif1_add_end_packet(void) {
     u32 s0 = (u32)&D_00347c88;
 
     forward_sub24_to_133980(s0, (u32)&D_0032a870, 0, 0, 0);  // forward_sub24_to_133980
@@ -311,13 +311,13 @@ s32 kn__Vif1__getCurrentAndSave(void) {
 
 // 001342a8 (was src/anon/tiny_jal_tail_wrappers.cpp)
 namespace n001342a8 {
-u32 func_00133e50() asm("_Z13func_00133e50v");
+u32 kn_vif1_add_end_packet() asm("_Z22kn_vif1_add_end_packetv");
 u32 kn__Vif1__restoreCurrent() asm("_Z24kn__Vif1__restoreCurrentv");
 /*TARGET 001342a8*/
 u32 kn__Vif1__closeImmediatePacket(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30kn__Vif1__closeImmediatePacketjjjj");
 u32 kn__Vif1__closeImmediatePacket(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = func_00133e50();
+    r2 = kn_vif1_add_end_packet();
     return kn__Vif1__restoreCurrent();
 }
 }  // namespace n001342a8

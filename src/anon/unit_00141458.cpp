@@ -381,9 +381,9 @@ struct FRes {
     f32 x80;
 };
 void dk__OctCollFile__createPolygon(FColl*, FTri*, FPoly*) asm("dk__OctCollFile__createPolygon");
-s32 func_00163828(FV*, FV*, FV*) asm("func_00163828");
-void func_001419f8(FColl* c, u16 idx, FRes* r, FV* p) asm("func_001419f8");
-void func_001419f8(FColl* c, u16 idx, FRes* r, FV* p) {
+s32 plane_side_test(FV*, FV*, FV*) asm("plane_side_test");
+void dk_octcollfile_test_polygon(FColl* c, u16 idx, FRes* r, FV* p) asm("dk_octcollfile_test_polygon");
+void dk_octcollfile_test_polygon(FColl* c, u16 idx, FRes* r, FV* p) {
     if (idx == 0xffff) {
         r->fl.hit = 1;
         r->idx = -1;
@@ -401,7 +401,7 @@ void func_001419f8(FColl* c, u16 idx, FRes* r, FV* p) {
         dk__OctCollFile__createPolygon(c, t, &poly);
         FV v = r->pos;
         if (!c->noMtx) v = c->mtx * v;
-        if (func_00163828(&v, poly.v[0], pl)) {
+        if (plane_side_test(&v, poly.v[0], pl)) {
             r->fl.hit = 1;
         } else {
             if ((*(u32*)((u8*)c->mats + (t->mat << 2)) & 0xf) == 2) r->fl.hit = 1;
@@ -785,7 +785,7 @@ struct Obj142 {
 f32 fabsf(f32) asm("fabsf");
 void func_00141c18(void*, s32, s32, s32, s32) asm("func_00141c18");
 s32 dk__OctCollFile__intersectLine(void*, Seg142*, QV142*, s16*, s32) asm("dk__OctCollFile__intersectLine");
-void func_001419f8(void*, u16, Obj142*, QV142) asm("func_001419f8");
+void dk_octcollfile_test_polygon(void*, u16, Obj142*, QV142) asm("dk_octcollfile_test_polygon");
 s32 dk__OctCollFile__probeFloor(void* self, Obj142* o) asm("dk__OctCollFile__probeFloor");
 s32 dk__OctCollFile__probeFloor(void* self, Obj142* o)
 {
@@ -802,12 +802,12 @@ s32 dk__OctCollFile__probeFloor(void* self, Obj142* o)
     if (dk__OctCollFile__intersectLine(self, &seg, &out, &hit, (s32)(o->bits_70 >> 3) & 0xf)) {
         o->miss = 0;
         o->f104 = out.y;
-        func_001419f8(self, hit, o, out);
+        dk_octcollfile_test_polygon(self, hit, o, out);
         return 1;
     }
     o->miss = 1;
     o->f104 = 320000.0f;
-    func_001419f8(self, hit, o, o->pos);
+    dk_octcollfile_test_polygon(self, hit, o, o->pos);
     return 0;
 }
 }  // namespace n001424c0

@@ -162,10 +162,10 @@ namespace n002dd968 {
 /*TARGET 002dd968*/
 // 0x002da8f0: definition moved into src/anon/unit_002da040.cpp
 
-void func_002dd968(u32 a0) asm("_Z13func_002dd968j");
+void mgjumpplayer_override_cmd565(u32 a0) asm("_Z28mgjumpplayer_override_cmd565j");
 // 0x002da8f0: definition moved into src/anon/unit_002da040.cpp
 
-void func_002dd968(u32 a0) {
+void mgjumpplayer_override_cmd565(u32 a0) {
     u32 scratch[8];
     func_00190128(scratch);
     func_00190878(scratch, a0, 0);
@@ -202,7 +202,7 @@ void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void Ti__play_voice_rand(void*, s32, void*, f32) asm("Ti__play_voice_rand");
 void Ti__MiniGame__stop(u8*) asm("Ti__MiniGame__stop");
 void func_00199718(u8*, s32, s32) asm("func_00199718");
-void func_00195750(void) asm("func_00195750");
+void idset_groups_init_all(void) asm("idset_groups_init_all");
 void AREA__MapJump(u8*, s32, s32, s32, s32) asm("AREA__MapJump");
 u32 init(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 
@@ -244,7 +244,7 @@ void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void Ti__play_voice_rand(void*, s32, void*, f32) asm("Ti__play_voice_rand");
 void Ti__MiniGame__stop(u8*) asm("Ti__MiniGame__stop");
 void func_00199718(u8*, s32, s32) asm("func_00199718");
-void func_00195750(void) asm("func_00195750");
+void idset_groups_init_all(void) asm("idset_groups_init_all");
 void AREA__MapJump(u8*, s32, s32, s32, s32) asm("AREA__MapJump");
 u32 init(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 
@@ -336,7 +336,7 @@ void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void Ti__play_voice_rand(void*, s32, void*, f32) asm("Ti__play_voice_rand");
 void Ti__MiniGame__stop(u8*) asm("Ti__MiniGame__stop");
 void func_00199718(u8*, s32, s32) asm("func_00199718");
-void func_00195750(void) asm("func_00195750");
+void idset_groups_init_all(void) asm("idset_groups_init_all");
 void AREA__MapJump(u8*, s32, s32, s32, s32) asm("AREA__MapJump");
 u32 init(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 

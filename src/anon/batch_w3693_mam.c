@@ -15,7 +15,7 @@ void Tz__MCard__MakeFname(s32);
 s32 mcard_gftmax_w8017(s32, s32) asm("_ZN2YI5MCARD15GetFileTableMaxEii");
 s32 strcmp(const char*, const char*);
 s32 round_up_1024(s32);
-s32 func_002408d0(s32);
+s32 mcard_calc_file_size(s32);
 s32 Tz__MCard__ChkFileSize(s32 mode)
 {
     s32 cnt = 0;
@@ -46,7 +46,7 @@ s32 Tz__MCard__ChkFileSize(s32 mode)
     s32 res;
     if (mode == 0) {
         res = 0;
-        if (3 == cnt || sum >= func_002408d0(0)) res = 1;
+        if (3 == cnt || sum >= mcard_calc_file_size(0)) res = 1;
     } else res = cnt == 3;
     return res;
 }

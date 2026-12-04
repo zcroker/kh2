@@ -25,8 +25,8 @@ void func_001dbfd0(s32* p, s32 v) { *p = v; }
 // ---- 001dbfd8 from src/anon/tiny.cpp
 namespace n001dbfd8 {
 void dpd_setup(void*) asm("_Z9dpd_setupPv");
-void func_001dbfd8(BD_VALUE* bd) asm("_Z13func_001dbfd8P8BD_VALUE");
-void func_001dbfd8(BD_VALUE* bd) { dpd_setup(bd); }
+void dpd_setup_bd(BD_VALUE* bd) asm("_Z12dpd_setup_bdP8BD_VALUE");
+void dpd_setup_bd(BD_VALUE* bd) { dpd_setup(bd); }
 }  // namespace n001dbfd8
 
 // ---- 001dbff0 manual (gap: relocate by a1 - offset)
@@ -197,7 +197,7 @@ inline void EFFLIST::Remove(EFF* p) {
     if (p == tail) tail = prev;
     p->next = 0;
 }
-void func_001e2c00(void*) asm("func_001e2c00");
+void ppp_part_mng_free_checked(void*) asm("ppp_part_mng_free_checked");
 void pppDeleteMng(void*) asm("pppDeleteMng");
 void list_unlink_off40(void*, void*) asm("list_unlink_off40");
 extern EFFLIST D_00352ae0 asm("D_00352ae0");
@@ -207,7 +207,7 @@ void func_001dc2f8(EFF* o) asm("func_001dc2f8");
 void func_001dc2f8(EFF* o) {
     o->vt = D_00352b48;
     if (o->f28) {
-        func_001e2c00(o->f28);
+        ppp_part_mng_free_checked(o->f28);
         pppDeleteMng(o->f28);
     }
     D_00352ae0.Remove(o);
@@ -217,7 +217,7 @@ void func_001dc3b0(RyjEffectObj* o) asm("func_001dc3b0");
 void func_001dc3b0(RyjEffectObj* o) {
     o->vt = (u32)D_00352b48;
     if (o->mng) {
-        func_001e2c00((void*)o->mng);
+        ppp_part_mng_free_checked((void*)o->mng);
         pppDeleteMng((void*)o->mng);
     }
     list_unlink_off40(&D_00352ae0, o);
@@ -227,7 +227,7 @@ void func_001dc3b0(RyjEffectObj* o) {
 
 // ---- 001dc418 from src/anon/batch_w44.cpp
 namespace n001dc418 {
-void func_001e2c00(void*) asm("func_001e2c00");
+void ppp_part_mng_free_checked(void*) asm("ppp_part_mng_free_checked");
 void pppDeleteMng(void*) asm("pppDeleteMng");
 void list_unlink_off40(void*, void*) asm("list_unlink_off40");
 void func_001dc4b8(void*) asm("func_001dc4b8");
@@ -238,7 +238,7 @@ void ryj__EFFECT__dtor(RyjEffectObj* o) asm("ryj__EFFECT__dtor");
 void ryj__EFFECT__dtor(RyjEffectObj* o) {
     o->vt = (u32)D_00352b48;
     if (o->mng) {
-        func_001e2c00((void*)o->mng);
+        ppp_part_mng_free_checked((void*)o->mng);
         pppDeleteMng((void*)o->mng);
     }
     list_unlink_off40(D_00352ae0, o);
@@ -298,7 +298,7 @@ u32 ryj__EFFECT__set_data(Effect* e, u32* data, u32 id, u32 priority) {
 namespace n001dc558 {
 u32 func_001e6b90(void) asm("func_001e6b90");
 u32 pppStartPartMng(u32, u32, u32, u32, f32) asm("pppStartPartMng");
-void func_001e2c00(u32) asm("func_001e2c00");
+void ppp_part_mng_free_checked(u32) asm("ppp_part_mng_free_checked");
 void pppDeleteMng(u32) asm("pppDeleteMng");
 s32 ryj__EFFECT__start(RyjEffectObj* p, f32 f) asm("ryj__EFFECT__start");
 s32 ryj__EFFECT__start(RyjEffectObj* p, f32 f) {
@@ -308,7 +308,7 @@ s32 ryj__EFFECT__start(RyjEffectObj* p, f32 f) {
         ok = pppStartPartMng(p->mng, p->data, p->id, p->priority, f) != 0;
     }
     if (!ok && p->mng) {
-        func_001e2c00(p->mng);
+        ppp_part_mng_free_checked(p->mng);
         pppDeleteMng(p->mng);
         p->mng = 0;
     }
@@ -469,14 +469,14 @@ u32 func_001dc840(u32 a0) {
 
 // ---- 001dc878 from src/anon/batch_w32.cpp
 namespace n001dc878 {
-void func_001e2c00(void*) asm("func_001e2c00");
+void ppp_part_mng_free_checked(void*) asm("ppp_part_mng_free_checked");
 void pppDeleteMng(void*) asm("pppDeleteMng");
 void EFFECT_free(RyjEffectObj*) asm("_ZN3ryj6EFFECT4freeEv");
 void EFFECT_free(RyjEffectObj* e) {
     e->flags |= 0x10000;
     void* h = (void*)e->mng;
     if (h) {
-        func_001e2c00(h);
+        ppp_part_mng_free_checked(h);
         pppDeleteMng((void*)e->mng);
         e->mng = 0;
     }
@@ -504,13 +504,13 @@ void ryj__EFFECT__fadeout_free(u32 a0, f32 a1) {
 // ---- 001dc920 from src/anon/batch_w34.cpp
 namespace n001dc920 {
 void EFFECT_kill(void*) asm("_ZN3ryj6EFFECT4killEv");
-void func_001e2c00(u32) asm("func_001e2c00");
+void ppp_part_mng_free_checked(u32) asm("ppp_part_mng_free_checked");
 void pppDeleteMng(u32) asm("pppDeleteMng");
 void EFFECT_kill(void* e) {
     RyjEffectObj* p = (RyjEffectObj*)e;
     p->flags |= 0x10001;
     if (p->mng) {
-        func_001e2c00(p->mng);
+        ppp_part_mng_free_checked(p->mng);
         pppDeleteMng(p->mng);
         p->mng = 0;
     }
@@ -946,10 +946,10 @@ u32 func_001dd140(u32 a0) {
 
 // ---- 001dd198 from src/anon/tiny_wrappers_more.cpp
 namespace n001dd198 {
-u32 func_001e6d28(u32, u32, u32, u32) asm("_Z13func_001e6d28jjjj");
+u32 ppp_set_pause(u32, u32, u32, u32) asm("_Z13ppp_set_pausejjjj");
 u32 func_001dd198(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001dd198jjjj");
 u32 func_001dd198(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001e6d28(((u32)(a0) & 0xffu), a1, a2, a3);
+    return ppp_set_pause(((u32)(a0) & 0xffu), a1, a2, a3);
 }
 }  // namespace n001dd198
 

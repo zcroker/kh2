@@ -240,8 +240,8 @@ void worldmap_closeup_end(void) {
 namespace n002cb188 {
 extern f32 D_01e2be10 asm("D_01e2be10");
 extern f32 D_01e2be14 asm("D_01e2be14");
-void wtarget_002cb188(u32, u32, u32, u32) asm("_Z16wtarget_002cb188jjjj");
-void wtarget_002cb188(u32 a, u32 b, u32, u32) {
+void worldmap__CloseUpCamera__static_init_body(u32, u32, u32, u32) asm("_Z41worldmap__CloseUpCamera__static_init_bodyjjjj");
+void worldmap__CloseUpCamera__static_init_body(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) D_01e2be10 = 1.1344639f;
     if (b == 0xffff && a == 1) D_01e2be14 = 1.8325956f;
 }
@@ -249,12 +249,12 @@ void wtarget_002cb188(u32 a, u32 b, u32, u32) {
 
 // ---- 002cb1e0 (from tiny_wrappers_more.cpp)
 namespace n002cb1e0 {
-u32 func_002cb188(u32, u32, u32, u32) asm("func_002cb188");
+u32 worldmap__CloseUpCamera__static_init_body(u32, u32, u32, u32) asm("worldmap__CloseUpCamera__static_init_body");
 
 
 u32 worldmap__CloseUpCamera__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("worldmap__CloseUpCamera__static_init");
 u32 worldmap__CloseUpCamera__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002cb188(0x00000001u, 0x0000ffffu, a2, a3);
+    return worldmap__CloseUpCamera__static_init_body(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n002cb1e0
 

@@ -23,18 +23,18 @@ extern u32 D_0035f018 asm("D_0035f018");
 extern s16 D_003736c0[6] asm("D_003736c0");
 extern u16 D_00373768[] asm("D_00373768");
 extern u16 D_00373788[] asm("D_00373788");
-s32 func_00289380(u32) asm("func_00289380");
+s32 select_update_input(u32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287c10(void) asm("func_00287c10");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
-s32 func_00256ef0(void) asm("func_00256ef0");
+s32 cmtop_list_obj_exists(void) asm("cmtop_list_obj_exists");
 s32 Tz__CmEquip__isExistList(void) asm("Tz__CmEquip__isExistList");
 s32 Tz__ItemStat__isExist(u32) asm("Tz__ItemStat__isExist");
 s32 func_00289310(u32) asm("func_00289310");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void func_00256ea8(void) asm("func_00256ea8");
 void Tz__CmEquip__LeaveList(void) asm("Tz__CmEquip__LeaveList");
-void func_00291288(u32) asm("func_00291288");
+void statwin_stop_all_parts(u32) asm("statwin_stop_all_parts");
 void func_0028f7e8(s32) asm("func_0028f7e8");
 void Tz__SelHist__LeaveAll(void) asm("Tz__SelHist__LeaveAll");
 void func_00287c30(void) asm("func_00287c30");
@@ -88,7 +88,7 @@ void global_zero_4dwords(void) asm("global_zero_4dwords");
 void Tz__CmEquip__SetupEquip(void) asm("Tz__CmEquip__SetupEquip");
 void Tz__CmEquip__SetupEquip(void)
 {
-    s32 sel = func_00289380(D_0035f01c);
+    s32 sel = select_update_input(D_0035f01c);
     s32 st = func_00287cd0();
     s32 mode;
     if (st == 2) {
@@ -96,13 +96,13 @@ void Tz__CmEquip__SetupEquip(void)
         s32 next = func_00287c10();
         if (next == 1 || next == 2) move = Tz__SelHist__isExist(1);
         else if (next == 16) move = Tz__SelHist__isExist(-1);
-        if (!(next == 1 || next == 2)) move = move || func_00256ef0();
+        if (!(next == 1 || next == 2)) move = move || cmtop_list_obj_exists();
         if (Tz__CmEquip__isExistList() || move || Tz__ItemStat__isExist(D_0035f018)) {
             if (sel != -1 || func_00289310(D_0035f01c)) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 if (!(next == 1 || next == 2)) func_00256ea8();
                 Tz__CmEquip__LeaveList();
-                func_00291288(D_0035f018);
+                statwin_stop_all_parts(D_0035f018);
                 if (next == 1) {
                     func_0028f7e8(1);
                     return;
@@ -154,7 +154,7 @@ void Tz__CmEquip__SetupEquip(void)
         case -1:
             break;
         case -4: {
-            func_00291288(D_0035f018);
+            statwin_stop_all_parts(D_0035f018);
             cmequip_pack_and_sort();
             func_00256c40();
             s32 cur = func_002891e8(D_0035f01c);

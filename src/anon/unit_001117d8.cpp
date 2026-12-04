@@ -513,13 +513,13 @@ extern s32 D_00341780 asm("D_00341780");
 extern s32 D_003417d0 asm("D_003417d0");
 extern s32 D_003417c4 asm("D_003417c4");
 extern s32 D_003417c8 asm("D_003417c8");
-void func_0010b550(void*) asm("func_0010b550");
+void kn_position_buffer_reset(void*) asm("kn_position_buffer_reset");
 void friend_obj_list_clear(void) asm("friend_obj_list_clear");
 /*TARGET 001124f8*/
 void kn__Friend__resetGlobals(u32, u32, u32, u32) asm("_Z24kn__Friend__resetGlobalsjjjj");
 void kn__Friend__resetGlobals(u32, u32, u32, u32) {
     D_00341700 = 0;
-    func_0010b550(D_003a9040);
+    kn_position_buffer_reset(D_003a9040);
     if (D_0032bae0 == 2056 || D_0032bae0 == 781) D_00341780 = 1;
     else D_00341780 = 2;
     D_003417d0 = -1;
@@ -645,8 +645,8 @@ s32 Friend::getToScript() { return reinterpret_cast<FriendLayout*>(this)->toScri
 // 00112760 (was src/anon/tiny_more.cpp)
 namespace n00112760 {
 /*TARGET 00112760*/
-u32 func_00112760(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_00112760jjjj");
-u32 func_00112760(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 old = ((FdObj*)a0)->field_cf4; ((FdObj*)a0)->field_cf4 = a1; return old; }
+u32 kn_friend_exchange_cf4(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z22kn_friend_exchange_cf4jjjj");
+u32 kn_friend_exchange_cf4(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 old = ((FdObj*)a0)->field_cf4; ((FdObj*)a0)->field_cf4 = a1; return old; }
 }  // namespace n00112760
 
 // 00112770 (was gap, never written)
@@ -906,8 +906,8 @@ u32 kn__Friend__isStartLeave(u8* p) { return ((s32)((FdObj*)p)->flags >> 30) & 1
 namespace n00112c80 {
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 /*TARGET 00112c80*/
-u32 func_00112c80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00112c80jjjjjjjj");
-u32 func_00112c80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 obj_exists_with_flag4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21obj_exists_with_flag4jjjjjjjj");
+u32 obj_exists_with_flag4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     if (!((r4 != 0u))) {
         r15 = 0u;
@@ -939,7 +939,7 @@ u32 func_00112cc8(s32* a0) {
         s0 = (u32)(*s1 != 0);
     }
     if ((s0 & 0xff) != 0) {
-        t6 = func_00112c80((u32)*s1);
+        t6 = obj_exists_with_flag4((u32)*s1);
     }
     return t6;
 }
@@ -1254,16 +1254,16 @@ namespace n00113470 {
 // ---- 00113470: static init/destroy for priority 0xffff (two constructors, three empty-dtor array loops).
 struct W1878E { u8 v[16]; ~W1878E() {} };
 struct W1878H { u8 hdr[16]; W1878E arr[32]; };
-void func_0010b450(void*) asm("func_0010b450");
+void kn_position_buffer_reset_thunk(void*) asm("kn_position_buffer_reset_thunk");
 void func_00190128(void*) asm("func_00190128");
 extern W1878H D_003a9040 asm("D_003a9040");
 extern W1878E D_00341750[3] asm("D_00341750");
 extern W1878E D_00341720[3] asm("D_00341720");
 extern u8 D_003417b0[] asm("D_003417b0");
 /*TARGET 00113470*/
-void func_00113470(int a, int b) asm("_Z13func_00113470ii");
-void func_00113470(int a, int b) {
-    if (b == 0xffff && a == 1) func_0010b450(&D_003a9040);
+void kn__Friend__static_init_and_destroy(int a, int b) asm("_Z35kn__Friend__static_init_and_destroyii");
+void kn__Friend__static_init_and_destroy(int a, int b) {
+    if (b == 0xffff && a == 1) kn_position_buffer_reset_thunk(&D_003a9040);
     if (b == 0xffff && a == 1) func_00190128(D_003417b0);
     if (b == 0xffff && a == 0) {
         if (D_00341750) {
@@ -1293,7 +1293,7 @@ void func_00113470(int a, int b) {
 namespace n001135b0 {
 struct E1135b0 { u8 v[16]; ~E1135b0() {} };
 extern E1135b0 D_003a99b0[2] asm("D_003a99b0");
-void func_00113470(int a, int b) asm("_Z13func_00113470ii");
+void kn__Friend__static_init_and_destroy(int a, int b) asm("_Z35kn__Friend__static_init_and_destroyii");
 void func_001135b0(void) asm("func_001135b0");
 void func_001135b0(void)
 {
@@ -1303,7 +1303,7 @@ void func_001135b0(void)
     }
 }
 void kn__Friend__static_init(void) asm("kn__Friend__static_init");
-void kn__Friend__static_init(void) { func_00113470(1, 0xffff); }
+void kn__Friend__static_init(void) { kn__Friend__static_init_and_destroy(1, 0xffff); }
 void func_00113608(void) asm("func_00113608");
-void func_00113608(void) { func_00113470(0, 0xffff); }
+void func_00113608(void) { kn__Friend__static_init_and_destroy(0, 0xffff); }
 }  // namespace n001135b0

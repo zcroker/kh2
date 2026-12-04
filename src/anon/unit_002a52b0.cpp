@@ -7,10 +7,10 @@ namespace n002a52b0 {
 
 
 extern u32 D_0035f200 asm("D_0035f200");
-s32 func_00289380(u32) asm("func_00289380");
+s32 select_update_input(u32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 s32 func_00292630(void) asm("func_00292630");
 void func_00287c30(void) asm("func_00287c30");
 void func_0028af18(u32, s32) asm("func_0028af18");
@@ -52,13 +52,13 @@ void Tz__JmBattle__FadeOutAll(void) asm("Tz__JmBattle__FadeOutAll");
 void Tz__JmBattle__CtrlTop(void) asm("Tz__JmBattle__CtrlTop");
 void Tz__JmBattle__CtrlTop(void)
 {
-    s32 sel = func_00289380(D_0035f200);
+    s32 sel = select_update_input(D_0035f200);
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
         if (func_002a6718()) {
             if (sel != -1) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 func_002a67a8();
             }
             return;

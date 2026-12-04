@@ -37,8 +37,8 @@ extern void* D_0035f4d4 asm("D_0035f4d4");
 extern s32 D_0035f4bc asm("D_0035f4bc");
 // 0028e710: moved to src/anon/unit_0028c878.cpp
 
-void func_00292a58(void) asm("func_00292a58");
-void func_00292a58(void) {
+void unitload_clear_table(void) asm("unitload_clear_table");
+void unitload_clear_table(void) {
     D_0035f4d8 = 0;
     memset(D_0035f4d4, 0, D_0035f4bc << 4);
     func_00292998();
@@ -68,8 +68,8 @@ namespace n00292af0 {
 extern s16 D_0035f4e0 asm("D_0035f4e0");
 struct E4 { u16 id; u16 x; };
 extern E4* D_0035f4dc asm("D_0035f4dc");
-s32 func_00292af0(s32 id) asm("func_00292af0");
-s32 func_00292af0(s32 id)
+s32 unitload_has_id(s32 id) asm("unitload_has_id");
+s32 unitload_has_id(s32 id)
 {
     s32 r = 0;
     for (s32 i = 0; i < D_0035f4e0; i++) {
@@ -114,7 +114,7 @@ extern U0035f4dc D_0035f4dc asm("D_0035f4dc");
 union U0035f4e0 { s16 v; u8 c; };
 extern U0035f4e0 D_0035f4e0 asm("D_0035f4e0");
 s32 Tz__UnitLoad__isLoad(s16 id) asm("Tz__UnitLoad__isLoad");
-s32 func_00292af0(s16 id) asm("func_00292af0");
+s32 unitload_has_id(s16 id) asm("unitload_has_id");
 void func_00292998(void) asm("func_00292998");
 void Tz__UnitLoad__ReadCallback(void) asm("Tz__UnitLoad__ReadCallback");
 void func_00292b40(s16* list, s32 n) asm("func_00292b40");
@@ -127,7 +127,7 @@ void func_00292b40(s16* list, s32 n)
     cnt = 0;
     for (i = 0; i < n; i++) {
         if (Tz__UnitLoad__isLoad(list[i])) continue;
-        if (func_00292af0(list[i])) continue;
+        if (unitload_has_id(list[i])) continue;
         buf[cnt++].v = list[i];
     }
     if (cnt + D_0035f4e0.v > D_0035f4d0.v) {

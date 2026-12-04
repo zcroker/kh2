@@ -34,7 +34,7 @@ void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 void Tz__JmDiagram__SetCharaName(void) asm("Tz__JmDiagram__SetCharaName");
 void Tz__JmDiagram__GetCharaIdx(s32, s32) asm("Tz__JmDiagram__GetCharaIdx");
-u8* func_002a1bc0(u16) asm("func_002a1bc0");
+u8* jmdiagram_info3_entry(u16) asm("jmdiagram_info3_entry");
 void func_002a1cd8(void) asm("func_002a1cd8");
 void jmdiagram_draw_help_mess(void) asm("jmdiagram_draw_help_mess");
 s32 Tz__JmNewInfo__isCharaNew(u16) asm("Tz__JmNewInfo__isCharaNew");
@@ -99,7 +99,7 @@ void Tz__JmDiagram__Setup(s32 sel)
         s8* np; s32 nn;
         do {
             u8* o1 = q + 4248;
-            u8* it = func_002a1bc0(((Sel5d4*)D_0035f5d4.p)->it[i].id);
+            u8* it = jmdiagram_info3_entry(((Sel5d4*)D_0035f5d4.p)->it[i].id);
             s32 c = D_00374b70[f6 + (s8)it[2]];
             func_0028d8c0(o1, zm, D_0035f14c, D_0035f148, D_0035f210, c, -1, 0);
             c = 2;
@@ -160,7 +160,7 @@ void func_002a1bf8(void) asm("func_002a1bf8");
 void Tz__JmDiagram__UpdateGra(void) asm("Tz__JmDiagram__UpdateGra");
 s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
-void func_00287f90(s32 a) asm("func_00287f90");
+void menu_pad_mask_add(s32 a) asm("menu_pad_mask_add");
 s32 func_00287c10(void) asm("func_00287c10");
 void Tz__JmDiagram__LeaveAll(s32 m) asm("Tz__JmDiagram__LeaveAll");
 s32 func_00292630(void) asm("func_00292630");
@@ -218,7 +218,7 @@ void Tz__JmDiagram__CtrlSel(void) {
     if (st == 2) {
         if (Tz__Jiminy__isExistParent() || Tz__Jiminy__isExistSeqTbl()) {
             if (pad->rep & 0x1fc) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 Tz__JmDiagram__LeaveAll(func_00287c10());
             }
             return;
@@ -522,7 +522,7 @@ u32 func_00192048(u32) asm("func_00192048");
 // Shows the help text for the highlighted entry (or clears it when nothing is selected).
 extern u8* D_0035f5d8 asm("D_0035f5d8");
 extern u8* D_0035f5d4 asm("D_0035f5d4");
-u8* func_002a1bc0(u16) asm("func_002a1bc0");
+u8* jmdiagram_info3_entry(u16) asm("jmdiagram_info3_entry");
 u32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
 void message_format(u32, u8*, s32, u32) asm("message_format");
 void func_002595e8(u8*, u32) asm("func_002595e8");
@@ -535,7 +535,7 @@ void Tz__JmDiagram__SetCharaName(void) {
         *(u32*)(D_0035f5d8 + 1632) = 0;
         return;
     }
-    u8* it = func_002a1bc0(*(u16*)(D_0035f5d4 + k * 8 + 80));
+    u8* it = jmdiagram_info3_entry(*(u16*)(D_0035f5d4 + k * 8 + 80));
     if (*(u16*)(it + 16) & 0x400) {
         u32 m = func_00192048(*(u16*)(it + 6));
         u32 m2 = func_00192048(Tz__JmWorldSel__GetId2WorldName(((s8*)D_0035f5d4)[2], 1));
@@ -637,8 +637,8 @@ s32 Tz__JmDiagram__GetNewInfo(void) {
 namespace n002a1bc0 {
 u32 func_00294000(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00294000jjjjjjjj");
 /*TARGET 002a1bc0*/
-u32 func_002a1bc0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002a1bc0jjjjjjjj");
-u32 func_002a1bc0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 jmdiagram_info3_entry(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21jmdiagram_info3_entryjjjjjjjj");
+u32 jmdiagram_info3_entry(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r16 = r4;
     r4 = (u32)((s32)0u + (3));
@@ -682,7 +682,7 @@ void JmDiagram_FileAlloc(void) {
 namespace n002a1c68 {
 s32 LoadDataIsFlushing_at(void) asm("func_00292630");
 s32 func_0023f900(void*) asm("func_0023f900");
-void func_0023fad0(void*) asm("func_0023fad0");
+void layfile_free_data(void*) asm("layfile_free_data");
 void func_00293d80(s32) asm("func_00293d80");
 // 0x00293668: definition moved into src/anon/unit_00292e60.cpp
 
@@ -693,7 +693,7 @@ extern void* D_0035f5dc asm("D_0035f5dc");
 void jmdiagram_file_free(void) asm("jmdiagram_file_free");
 void jmdiagram_file_free(void) {
     if (LoadDataIsFlushing_at()) return;
-    if (D_0035f5e0 && func_0023f900(D_0035f5dc)) func_0023fad0(D_0035f5dc);
+    if (D_0035f5e0 && func_0023f900(D_0035f5dc)) layfile_free_data(D_0035f5dc);
     func_00293d80(5101);
     D_0035f5e0 = 0;
     D_0035f5e1 = 0;

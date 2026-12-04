@@ -44,10 +44,10 @@ vec3_scale_by_f12:
 
 	.section .text.func_002f4888,"ax",@progbits
 	.align 2
-	.globl func_002f4888
-	.type func_002f4888, @function
-	.ent func_002f4888
-func_002f4888:
+	.globl sceVu0ClipScreen
+	.type sceVu0ClipScreen, @function
+	.ent sceVu0ClipScreen
+sceVu0ClipScreen:
 	vsub.wxyz	$vf4,$vf0,$vf0
 	lui	$2,0x4580
 	dsll	$2,$2,0x10
@@ -66,8 +66,8 @@ func_002f4888:
 	cfc2.ni	$2,$16
 	jr	$31
 	andi	$2,$2,0xc0
-	.end func_002f4888
-	.size func_002f4888, 72
+	.end sceVu0ClipScreen
+	.size sceVu0ClipScreen, 72
 
 	.section .text.func_002f48d0,"ax",@progbits
 	.align 2

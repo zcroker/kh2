@@ -49,11 +49,11 @@ void sprintf(char*, const char*, ...);  // sprintf
 void strlen(char*);  // strlen
 void func_001688c8(void*);
 void YS__FILE__ReadBarBack(void*, u8*, s32, s32);
-void func_0031ae58(void*, void*);
+void bar_collect_type25_entries(void*, void*);
 
-void func_0013a4a8(void);
+void dk_field2dd_clear_read_config_command(void);
 s32 dk__Field2DD__readCommand(void);
-void func_0013a6b8(void);
+void dk_field2dd_reset_command_ids(void);
 
 // Builds the command demo table from the (25, 24) resource entries of the command file.
 void dk__Field2DD__restartCommand(void) {
@@ -69,7 +69,7 @@ void dk__Field2DD__restartCommand(void) {
     }
     if (func_0013d498()) return;
     command_draw_global_recreate();
-    func_0013a4a8();
+    dk_field2dd_clear_read_config_command();
 }
 
 }
@@ -89,7 +89,7 @@ void Field2DD::readConfigCommand() {
 
 extern "C" {
 
-void func_0013a4a8(void) { D_00347ff4 = 0; }
+void dk_field2dd_clear_read_config_command(void) { D_00347ff4 = 0; }
 u8 dk__Field2DD__isReadConfigCommand(void) { return D_00347ff4; }
 
 // Loads the command demo file of the current room and chapter when it changed.
@@ -130,22 +130,22 @@ void dk__Field2DD__read(void) {
 namespace dk {
 
 void Field2DD::ensureMonochrome() {
-    if (!func_00242c70()) func_0013a6b8();
+    if (!func_00242c70()) dk_field2dd_reset_command_ids();
 }
 
 }  // namespace dk
 
 extern "C" {
 
-void func_0013a6b8(void) {
+void dk_field2dd_reset_command_ids(void) {
     D_00347fec = (u32)-1;
     D_00347ff0 = -1;
 }
 
 void dk__Field2DD__initField(void) {
     D_00347fe8 = (u32)-1;
-    func_0013a6b8();
-    func_0013a4a8();
+    dk_field2dd_reset_command_ids();
+    dk_field2dd_clear_read_config_command();
 }
 
 // Builds the field demo table from the (25, 24) resource entries of the field file.
@@ -159,7 +159,7 @@ void dk__Field2DD__initArea(void) {
         else
             D_00347fb0.e[i].imd = 0;
     }
-    func_0031ae58(&D_00347fd8, D_004193c0);
+    bar_collect_type25_entries(&D_00347fd8, D_004193c0);
 }
 
 }
@@ -171,7 +171,7 @@ u32 Field2DD::getSqd(s32 index) { return D_00347fb0.e[index].sqd; }
 
 }  // namespace dk
 
-extern "C" u32 func_0013a800(void) { return D_00347fd8.e[0].imd; }
+extern "C" u32 dk_field2dd_get_imd_command(void) { return D_00347fd8.e[0].imd; }
 
 namespace dk {
 

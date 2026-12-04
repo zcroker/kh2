@@ -82,7 +82,7 @@ void sprintf(char*, const char*, ...);
 u32 Ti__MGObj__release_work(void*);
 void func_00105110(void*);
 void func_00170950(u32);
-u32 func_00146730(void*, void*);
+u32 aabbox_transform_vertices(void*, void*);
 u32 kn__getProjection(u32);
 M4* func_00106ad0(u32);
 u8* kn__getCamera(u32);
@@ -176,7 +176,7 @@ u32 Ti__MiniGame__is_enable_unit(u32 a) {
     return 0;
 }
 
-u32 vf_culling(void* f, void* box) { return func_00146730((u8*)f + 16, box); }
+u32 vf_culling(void* f, void* box) { return aabbox_transform_vertices((u8*)f + 16, box); }
 
 u32 Ti::MiniGame::is_visible(const void* box) {
     u32 r = 0;
@@ -186,7 +186,7 @@ u32 Ti::MiniGame::is_visible(const void* box) {
     return r;
 }
 
-void func_002cec50(u32 a0) {
+void minigame_current_call_slot12(u32 a0) {
     u8* o = (u8*)D_00361f60;
     if (o != 0) {
         (*(void (**)(void*, u32))(*(u8**)o + 12))(o, a0);
@@ -285,7 +285,7 @@ void wt_002cf058(u8* self, u8* obj) {
     else *(u32*)(obj + 104) &= ~1;
 }
 
-void func_002cf170(u32 a0, u32 a1, u32 a2) {
+void minigame_current_call_slot20(u32 a0, u32 a1, u32 a2) {
     u8* o = (u8*)D_00361f60;
     if (o != 0) {
         (*(void (**)(void*, u32, u32, u32))(*(u8**)o + 20))(o, a0, a1, a2);

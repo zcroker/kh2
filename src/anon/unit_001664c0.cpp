@@ -21,8 +21,8 @@ void sceGsSetDefStoreImage(void*, s32, s16, s32, s32, s32, s16, s16) asm("sceGsS
 void FlushCache(s32) asm("FlushCache");
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 void sceGsExecStoreImage(void*, u8*) asm("sceGsExecStoreImage");
-void func_001664c0(u8* p) asm("func_001664c0");
-void func_001664c0(u8* p) {
+void tim2_load_and_store_back(u8* p) asm("tim2_load_and_store_back");
+void tim2_load_and_store_back(u8* p) {
     ImgHdr166* h = &((ImgFile166*)p)->hdr;
     u8* data = (u8*)h + h->dataOff;
     if ((u8)(h->kind - 6) < 2) return;
@@ -203,8 +203,8 @@ void frame_set_with_offset_2(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16
 // ---- 001668f8 from src/anon/batch_w14.cpp
 namespace n001668f8 {
 void zero_fields_0_4_6_8(void*) asm("zero_fields_0_4_6_8");
-void func_001668f8(u8* p) asm("func_001668f8");
-void func_001668f8(u8* p) {
+void gsrect_init_direct(u8* p) asm("gsrect_init_direct");
+void gsrect_init_direct(u8* p) {
     zero_fields_0_4_6_8(p);
     ((GsRect166*)p)->y = 0;
     ((GsRect166*)p)->direct = 1;
@@ -215,8 +215,8 @@ void func_001668f8(u8* p) {
 // ---- 00166930 from src/anon/batch_w15.cpp
 namespace n00166930 {
 void zero_fields_0_4_6_8(void*) asm("zero_fields_0_4_6_8");
-void func_00166930(u8* p) asm("func_00166930");
-void func_00166930(u8* p) {
+void gsrect_init_direct_u16(u8* p) asm("gsrect_init_direct_u16");
+void gsrect_init_direct_u16(u8* p) {
     zero_fields_0_4_6_8(p);
     *(u16*)&((GsRect166*)p)->y = 0;
     ((GsRect166*)p)->direct = 1;
@@ -254,7 +254,7 @@ extern u16 D_0034c870 asm("D_0034c870");
 extern u16 D_0034c872 asm("D_0034c872");
 extern u16 D_0034c874 asm("D_0034c874");
 extern u16 D_0034c876 asm("D_0034c876");
-void func_00242980(s32*, s32*) asm("func_00242980");
+void config_get_screen_offset(s32*, s32*) asm("config_get_screen_offset");
 void sceGsSetDefDispEnv(sceGsDispEnv*, s16, s16, s16, s16, s16) asm("sceGsSetDefDispEnv");
 void sceGsPutDispEnv(sceGsDispEnv*) asm("sceGsPutDispEnv");
 void screen_set_display_env(Screen1669e0* s) asm("screen_set_display_env");
@@ -263,7 +263,7 @@ void screen_set_display_env(Screen1669e0* s)
     sceGsDispEnv env;
     s32 ox = 0, oy = 0;
     u16 dx, dy;
-    func_00242980(&ox, &oy);
+    config_get_screen_offset(&ox, &oy);
     dx = ox; dy = oy;
     D_0034c870 = dx;
     D_0034c872 = dy;
@@ -398,8 +398,8 @@ extern u8 D_0034cce0[] asm("D_0034cce0");
 extern u8 D_0034d150[] asm("D_0034d150");
 extern u8 D_0034d180[] asm("D_0034d180");
 void gif_dma_send_sync(void*) asm("gif_dma_send_sync");
-void func_00166da8(Src166da8* p) asm("func_00166da8");
-void func_00166da8(Src166da8* p)
+void screen_effect_draw(Src166da8* p) asm("screen_effect_draw");
+void screen_effect_draw(Src166da8* p)
 {
     if (!p->on) return;
     if (!p->mode) {
@@ -470,8 +470,8 @@ void func_00166da8(Src166da8* p)
 // ---- 001671e8 from src/anon/batch_w6.cpp
 namespace n001671e8 {
 extern Fade4240 D_004f4240 asm("D_004f4240");
-void func_001671e8(s32 t, u8 b) asm("func_001671e8");
-void func_001671e8(s32 t, u8 b) {
+void screen_effect_start(s32 t, u8 b) asm("screen_effect_start");
+void screen_effect_start(s32 t, u8 b) {
     if (t < 15000) t = 15000;
     D_004f4240.time = t;
     D_004f4240.flag = 1;
@@ -481,29 +481,29 @@ void func_001671e8(s32 t, u8 b) {
 
 // ---- 00167218 from src/anon/tiny.cpp
 namespace n00167218 {
-void func_00167218(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00167218jjjj");
+void screen_effect_stop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18screen_effect_stopjjjj");
 extern Fade4240 D_004f4240 asm("D_004f4240");
-void func_00167218(u32 a0, u32 a1, u32 a2, u32 a3) {
+void screen_effect_stop(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_004f4240.flag = 0;
 }
 }  // namespace n00167218
 
 // ---- 00167228 from src/anon/tiny_auto80_queue.cpp
 namespace n00167228 {
-u32 func_00166da8(...) asm("func_00166da8");
-u32 func_00167218(...) asm("func_00167218");
+u32 screen_effect_draw(...) asm("screen_effect_draw");
+u32 screen_effect_stop(...) asm("screen_effect_stop");
 extern u8 D_004f4240 asm("D_004f4240");
-u32 func_00167228(u32 a0) asm("_Z13func_00167228j");
-u32 func_00167228(u32 a0) {
+u32 screen_effect_task(u32 a0) asm("_Z18screen_effect_taskj");
+u32 screen_effect_task(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
     r15 = (u32)((Once167228*)r4)->field_4;
     r16 = r4;
     if (r15 == 0u) {
-        r2 = ((u32(*)(u32))func_00167218)(r4);
+        r2 = ((u32(*)(u32))screen_effect_stop)(r4);
         r15 = (u32)((s32)0u + (1));
         ((Once167228*)r16)->field_4 = (u8)r15;
     }
-    return ((u32(*)(u32))func_00166da8)((u32)&D_004f4240);
+    return ((u32(*)(u32))screen_effect_draw)((u32)&D_004f4240);
 }
 }  // namespace n00167228
 

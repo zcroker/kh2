@@ -64,7 +64,7 @@ void m2c3638_toJiminy(s32) asm("_ZN8worldmap4Menu8toJiminyEi");
 s32 m2c3638_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 void m2c3638_sprSetNum(void*, s32) asm("_ZN2dk6Sprite6setNumEi");
 s32 m2c3638_GetCurrent(s32) asm("_ZN2Tz6Select10GetCurrentEv");
-s32 func_00289380(s32);
+s32 select_update_input(s32);
 s32 m2c3638_isCursorMove(s32) asm("_ZN2Tz6Select12isCursorMoveEv");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32);
 s32 func_0028b040(s32);
@@ -132,7 +132,7 @@ void dk__WM_LANDING__selectList(M2c3638* m)
         }
         if (m2c3638_f1(m->flags)) return;
         s32 prev = m2c3638_GetCurrent(m->list);
-        s32 ret = func_00289380(m->list);
+        s32 ret = select_update_input(m->list);
         s32 cur = m2c3638_GetCurrent(m->list);
         if (m2c3638_isCursorMove(m->list)) {
             s32 half = (m->nEnt - 1) & ~1;
@@ -205,7 +205,7 @@ void dk__WM_LANDING__selectList(M2c3638* m)
     if (m->nRows != 3) return;
     if (!(m->nRows < m->nList2)) return;
     s32 i;
-    func_00289380(m->list2);
+    select_update_input(m->list2);
     s32 moved = m2c3638_isCursorMove(m->list2);
     s32 top = func_0028b040(m->list2);
     if (moved) m2c3638_sePlay(1);

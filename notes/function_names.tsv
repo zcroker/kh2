@@ -8143,3 +8143,907 @@ addr	name	source	confidence	reason
 00104370	gumimenu_get_buf0	opus-helper	sure	returns the static buffer s_buf0 when gumimenu_get_flag(0) is set, else 0
 001043a0	gumimenu_get_buf	opus-helper	sure	returns s_buf[i] when gumimenu_get_flag(i+1) is set, else 0
 001045b8	gumimenu_create_thread	opus-helper	sure	TASK_MANAGER::create_thread on the manager D_0032ba90 with the four arguments
+001a1060	enemy_sheet_find_or_alloc	opus-helper	likely	finds sheet entry whose key equals YS__ENEMYPARAM__Get(id), bumps count, else YS__SHEET__AllocEnemy
+001a37e8	item_make_message_static	opus-helper	likely	calls YS__ITEM__MakeMessage into static buffer D_01c6cac0 and returns it
+001a3958	item_take_backyard_of_kind	opus-helper	likely	walks items of given kind with backyard stock, reduces backyard by 1, returns item id (E3: ItemShop::GetStockItem)
+001a39c8	item_command_list_add	opus-helper	likely	adds id to 8-slot command list unless already present; seeds from YS__ITEM__GetCommand
+001a5380	prize_get_with_effect	opus-helper	sure	YS__PRIZEEFFECT__get then YS__PRIZE__get_common
+001a5420	prize_appear_scattered	opus-helper	likely	YS__PRIZEOBJ__appear then sets random velocity
+001a5880	prize_appear_scattered_n	opus-helper	likely	calls prize_appear_scattered n times
+001a6490	magic_set_cost	opus-helper	sure	stores positive cost in MAGIC and calls func_001826c8
+001a74f8	win_wait_job_obj	opus-helper	likely	f_win_busy then f_win_wait on s_job.obj
+001a8cd0	bits5_find_slot	opus-helper	likely	returns index 0..3 whose 5-bit field equals key, -1 otherwise
+001a8f68	party_move_member_to_last	opus-helper	likely	removes member part from slots 1..2 (filled from slot 3) and stores it in slot 3
+001aa310	font_space_table_entry	opus-helper	likely	returns tbl + round(space width * message h scale)*16
+001aa790	font_packet_init	opus-helper	likely	initialises font packet struct and calls func_001ab750
+001aa850	font_packet_alloc	opus-helper	likely	qwbuf_alloc of glyph count * size, resets cursor
+001aa8a8	font_packet_make_italic	opus-helper	sure	wraps YS__FONT__make_packet_italic with packet's scales
+001aaea8	font_make_tex0	opus-helper	sure	builds GS TEX0 register (tbp, tbw, psm, tw/th, cbp) from font texture descriptor
+001ab260	font_put_glyph	opus-helper	likely	clips with YS__FONT__is_clip, computes glyph cell uv from code, emits sprite into packet
+001aa8f0	font_packet_put_glyph	opus-helper	likely	wraps font_put_glyph with packet's slant and scales
+001ab750	font_packet_setup	opus-helper	likely	qwbuf_alloc 8 qw and writes GIF regs incl. font_make_tex0
+001adbc0	sheet_apply_max_drive	opus-helper	likely	allocs sheet, YS__SHEET__max_drive, frees it
+001afa88	voice_wait_acquire	opus-helper	likely	spins on func_00102448 until D_00350df8 clear, then stores self
+001afe18	voice_wait_clear_pending	opus-helper	likely	clears pending flag of current voice wait D_00350df8
+001afe70	voice_table_pick	opus-helper	likely	YS__VOICE__GetTableNum then voice_table_pick_random
+001affe0	voice_table_pick_random	opus-helper	likely	random percentage pick among 5 table candidates
+001b0148	voice_resolve_speaker	opus-helper	likely	negative code -3 -> YS__VOICE__GetPartyNum, other negatives -1
+001b1b58	fade_exec_is_active	opus-helper	likely	YS__FADE__exec, returns 0 when fade value reaches 0
+001b1c10	fade_to_zero	opus-helper	likely	starts fade from current value to 0 over given time
+001b2578	path_next_waypoint	opus-helper	likely	advances index when within radius of current point, returns current point
+001b2618	path_buffer_from_unit	opus-helper	likely	allocates path buffer and copies YS__UNIT__GetPath points
+001b53b0	limit_gauge_drain	opus-helper	likely	sets mission gauge to current value minus x times owner ability rate
+001b8010	gif_packet_add_ad_regs	opus-helper	sure	varargs (reg, data) A+D pairs until 0xffff terminator, writes GIF tag
+001b80d8	gif_packet_close	opus-helper	likely	writes GIF tag qword count for packet from start to cursor
+001be540	command_menu_add_first_command	opus-helper	likely	chooses command 104/136/365/541/1 by player state and calls YS__COMMAND_MENU__add
+001bf168	prize_obj_ctor	opus-helper	likely	YS__OBJ__OBJ with random yaw, sets prize item/scale and vtable D_003512e8
+001c0c38	systable_bsearch	opus-helper	sure	bsearch over D_01d49360 table of 32-byte rows
+001c5c08	crowd_particle_try_cull	opus-helper	likely	when fewer than 50 and YS__CROWDEFFECT__is_culling, hides particle (crowd_particle_hide)
+001c6c60	crowd_particle_hide	opus-helper	likely	sets alpha byte to 0 and update callback to func_001c6a28
+001c6400	crowd_particle_launch	opus-helper	likely	sets velocity = dir*30, life 12, update callback crowd_particle_update_linear
+001c6320	crowd_particle_update_linear	opus-helper	likely	moves pos by vel*dt while life remains, fades alpha under 4, leave_if_requested
+001c6760	crowd_particle_step_drag	opus-helper	likely	0.95 horizontal drag, clamped vertical accel, moves, fades alpha under 4
+001c6850	crowd_particle_update_drag	opus-helper	likely	leave_if_requested; runs crowd_particle_step_drag while time remains
+001c71f8	obj_bounce_on_ground	opus-helper	likely	collision_to_map_from_obj; reflects/damps vertical velocity and plays bounce SE
+001c7f10	summon_obj_ctor	opus-helper	likely	base ctor, vtable D_00351e18, registers in 2-slot summon object table
+001c8118	summon_obj_dtor	opus-helper	sure	calls SumObj destructor
+001c81d0	summon_obj_delete	opus-helper	sure	SumObj destructor then func_00105110 free
+001c8300	summon_begin	opus-helper	likely	looks up summon table index, stores summon id, picks genie form for id 89
+001c8b30	summon_obj_voice	opus-helper	sure	forwards to YS__STDOBJ___OVR_voice
+001c8fe8	carpet_jump_check_land	opus-helper	likely	when rising test YS__ACTION_CARPETJUMP__CheckLand and call land handler
+001ca758	prize_drop_by_counts	opus-helper	likely	for 9 prize kinds spawns cnt[i+2] prizes via prize_appear_scattered
+001ca830	prize_try_collect	opus-helper	likely	if player exists, prize flag set and YS__PRIZEEFFECT__can_get, calls YS__PRIZEEFFECT__get
+001cb0a8	prize_move_toward_player	opus-helper	likely	steps position toward current target pos, capped step
+001cd4c0	continue_can_save	opus-helper	likely	true if mission info bit12, or world below 51 with no mission running (E3: CONTINUE::Save)
+001cd168	continue_save_if_allowed	opus-helper	likely	when continue_can_save, copies save data D_0032bb30 to continue buffer
+001cd2b8	continue_save	opus-helper	likely	copies save data D_0032bb30 and location bytes to continue buffer
+001cf560	lightcycle_player_is_running	opus-helper	likely	YS__ACTION_LIGHTCYCLE__IsRun or motion 44
+001d0878	skateboard_player_ctor	opus-helper	likely	YS__PLAYER__ctor_b, vtable D_00352410, clears skateboard_mode
+001d12e8	changein_begin	opus-helper	likely	plays motion 0x89, party voice, YS__CHANGEIN__Start
+001d1380	summon_invoke	opus-helper	likely	plays motion 0x8a, starts pax 0x13, subtracts drive, summon_begin
+001d2130	mission2d_add_count	opus-helper	likely	adds n to clamped count, updates peak, sets timer
+001d4528	item_entry_is_owned	opus-helper	likely	YS__ITEM__GetNum(entry id, kind) > 0
+001d5068	vibration_create_by_key	opus-helper	likely	bsearch key in D_01d5ba68 table, YI__VIBRATION__Create with the found bar entry
+001d5700	singleton_se_stop_bd	opus-helper	sure	forwards BD_VALUE to YS__SINGLETON_SE__stop
+001d5c10	form_level_get_entry	opus-helper	likely	YS__FORM_LEVEL__find_entry for level byte when below form count
+001d7ec8	offset_table_get_entry	opus-helper	sure	returns base + offset[i] from D_003528f8 table when offset_table_has_entry
+001d7f10	offset_table_has_entry	opus-helper	likely	index in range and offset nonzero in D_003528f8 table
+001d8550	mission_init_count_part	opus-helper	likely	YS__MISSION__init_mission2d on mission count slot (56 bytes at +232)
+001d94f8	party_remove_members_in	opus-helper	likely	clears (sets 18) every 5-bit member slot also present in other list (E3: UNDRESS::Exec)
+001da070	player_is_near_obj	opus-helper	likely	player exists, |dy-50|<=90 and horizontal distance <= 80
+001da340	prize_try_collect_b	opus-helper	likely	if player exists, prize flag set and YS__PRIZEEFFECT__can_get, collects prize
+001da3f8	popstack_pop_u32	opus-helper	sure	decrements stack pointer by 4 and reads the word
+001db688	index_pool_init	opus-helper	sure	placement-constructs W8009Pool then index_pool_reset
+001db710	index_pool_init_b	opus-helper	sure	placement-constructs W8009Pool then index_pool_reset (second copy)
+001dbfd8	dpd_setup_bd	opus-helper	sure	forwards BD_VALUE to dpd_setup
+001de328	effect_list_remove_by_id	opus-helper	likely	walks list and unlinks the node whose info id matches
+001de610	effect_group_prune_finished	opus-helper	likely	unlinks nodes whose field8 bit20 is set
+001de6d0	effect_groups_prune_all	opus-helper	likely	runs effect_group_prune_finished on every group in D_01d9e348 list
+001e0310	global_object_push	opus-helper	likely	saves D_00352b50 to D_00352b54 and stores new value
+001e0328	global_object_pop	opus-helper	likely	store_global_object with saved previous D_00352b54
+001a6d38	job_buffer_free	opus-helper	likely	f_pool_free of the buffer pointer at +4 when set
+001a6dd8	job_start_with_buffer	opus-helper	likely	allocates buffer p[1] from pool if missing, fills s_job_obj, f_task_start(1, 15000) and stores p
+0023c6b8	layout_get_all_frame_scaled	opus-helper	likely	returns YI::LAYOUT::GetAllFrame(obj) * const * obj->f72
+0023d2b0	menucommon_boot_reset_ids	opus-helper	likely	called by Tz::MenuCommon::BootInit; sets two globals to -1
+0023d410	newgame_clear_save_area	opus-helper	likely	called by Tz::MenuCommon::NewGame; memset(getSaveRam()+20000, 0xff, 1920)
+0023d4f8	menubase_construct_work	opus-helper	likely	called by Tz::MenuBase::Init; sets vtable, builds 4 kn::Projection+kn::Camera pairs and parts
+0023e700	rand_frames_10_to_29_sec	opus-helper	sure	returns (kn::vrand(20)+10)*60.0f
+0023e990	menuobj_set_slot_alpha	opus-helper	likely	called by Tz::MenuObj::SyncAlpha; writes color[3] of a MenuObjSlot
+0023ed38	menubase_restore_pad_map	opus-helper	likely	called by Tz::MenuBase::Exit; pad_pop_button_map and clears flag
+0023efb8	layout_full_control	opus-helper	likely	Tz::Layout::update + YI::LAYOUT::Control, chains to next layout when playing ends
+0023f628	laybase_set_field40	opus-helper	likely	setter: check obj then p->field_40 = a
+0023f660	laybase_get_field40	opus-helper	likely	getter: check obj then return p->field_40
+0023f688	laybase_set_field28	opus-helper	likely	setter: check obj then p->field_28 = a
+0023f6c0	laybase_set_field48	opus-helper	likely	setter: check obj then p->field_48 = a
+0023f7e0	layfile_construct	opus-helper	likely	sets LayFile vtable then calls Tz::LayFile::Init
+0023fad0	layfile_free_data	opus-helper	likely	YS::CACHE_BUFF::Free(obj->data) then clears data fields
+0023fdc0	mcard_shutdown	opus-helper	likely	calls Tz::MCard::End and func_002422f0, clears state flag
+002402e0	mcard_get_region_fname	opus-helper	likely	called by Tz::MCard::GetFname; picks string by REGION::Get result
+002408d0	mcard_calc_file_size	opus-helper	likely	called by Tz::MCard::ChkFileSize, CmSave::CtrlChkFreeSize; sums round_up_1024 block sizes
+00241608	mcard_write_save_entry	opus-helper	likely	called by CmSave::CtrlDataSave/CtrlSysSave; YI::MCARD::EntryWrite with mcard_data_size
+002418b8	mcard_find_newest_save	opus-helper	likely	scans 99 entries with flag 0x10, keeps the latest date
+00241e18	mcard_pick_random_available_entry	opus-helper	likely	called by Tz::MCard::CopySaveRam2DataBuff; picks one of 8 entries passing PROGRESS::CheckFlag by play time modulo
+002422a0	obj_save_header_merge_words	opus-helper	likely	forwards obj->field4 to save_header_kh2s_merge_words
+00242908	config_apply_vibration_sound	opus-helper	likely	called by CmLoad::CtrlDataLoad; enables/disables YI::VIBRATION and sets ssl output mode from config
+00242980	config_get_screen_offset	opus-helper	likely	called by screen_set_display_env; reads two shorts at getSaveRam()+16800
+002429c0	config_set_screen_offset	opus-helper	likely	writes the two shorts at getSaveRam()+16800 read by config_get_screen_offset
+00242a68	config_get_sound_mode	opus-helper	likely	called by CmConfig::GetConfig; result feeds ssl_set_output_mode (0/1/2)
+00242a90	config_set_sound_mode	opus-helper	likely	called by CmConfig::SetConfig; stores 0/1/2 mode in save config block
+00242e48	get_voice_language_flag	opus-helper	likely	called by sa::EVENT::getVoiceLanguage; returns global & 1
+00243130	cache_buff_free_if_nonnull	opus-helper	sure	if (p) YS::CACHE_BUFF::Free(p)
+00243150	submenu_find_entry_by_id	opus-helper	likely	linear search of id table terminated by id<0; called by MenuBasic::MenuThread, SubMenu::Init
+00243190	submenu_find_index	opus-helper	likely	called by SubMenu::Start; index of value in 11-entry table
+00244888	heft_clear_select_items	opus-helper	likely	called by Tz::HEFT::Draw; select_clear_items on both HEFT selects
+00244988	heft_push_cursor	opus-helper	likely	called by HEFT::CtrlTop; save_stack_push(Select::GetCurrent)
+002449c0	heft_pop_cursor	opus-helper	likely	called by HEFT::Setup; save_stack_pop then Select::SetCurrent
+00244a10	heft_is_cleared	opus-helper	likely	called by HEFT::Setup; minigame 8 score >=2 or Jiminy::isFullOpen
+00246708	heco_clear_select_items	opus-helper	likely	called by Tz::HECO::Control/Draw; select_clear_items on both selects
+002469a0	heco_nth_enabled_index	opus-helper	likely	returns index of the a0-th entry for which HECO::Cur2SelPos is nonzero
+0024ad50	trte_is_cleared	opus-helper	likely	called by Tz::TRTE::Setup; minigame 10 score >=2 or Jiminy full open
+0024dea8	ttpt_clear_select_items	opus-helper	likely	called by Tz::TTPT::Draw; select_clear_items on both selects
+0024e080	ttpt_any_minigame_cleared	opus-helper	likely	called by TTPT::Setup; Jiminy full open or any table minigame score >=2
+0024eff8	ttmy_set_msg_by_index	opus-helper	likely	Tz::LayMsg::setMsg on TTMY message object from table
+00251ec8	cana_set_msg_by_index	opus-helper	likely	Tz::LayMsg::setMsg on CANA message object from table
+00253330	campmenu_find_entry	opus-helper	likely	called by CampMenu Init/Start/Exit; linear id search in table
+00253888	cmdata_release_from_index	opus-helper	likely	called by Tz::CMData::FreeDataIdx; clears 7 entries at or past index, records freed offset
+002537e0	cmdata_release_slot	opus-helper	likely	if slot in use, cmdata_release_from_index(slot.a)
+00256ef0	cmtop_list_obj_exists	opus-helper	likely	u_call4_00139d78(Tz::CmTop::GetListBuffer()+2940)
+00256f18	cmtop_clear_select_items	opus-helper	likely	called by CmTop Control/Draw; select_clear_items on CmTop selects
+00258158	party_exit_three_parts	opus-helper	likely	calls func_0031acc0 on three sub objects (p, p+436, p+872)
+00258d58	timedraw_set_values	opus-helper	likely	called by Tz::TimeDraw ctor; stores three shorts in globals
+0025cd40	cmsave_fade_out_sound	opus-helper	likely	called by CmSave::CtrlDataSave; sound_stream_fade(60)
+0025f698	cmitem_bd_reset_category	opus-helper	likely	BD_VALUE callback: cmitem_set_category(0)
+002539d0	cmdata_bd_read_callback	opus-helper	likely	BD_VALUE callback forwarding to Tz::CMData::ReadCallback
+00257ff8	cmtop_bitmask_rank	opus-helper	sure	returns position of bit n among set bits of the 8-bit mask global
+002677d8	cmequip_bd_reset_itempic	opus-helper	likely	BD_VALUE callback forwarding to itempicdraw_reset_state; used by CmEquip::SetupTop
+002713a0	cmcustom_get_type_table	opus-helper	likely	returns one of two 3-entry tables via set_ptr_len by a0; used by CmCustom list code
+00271828	cmcustom_copy_table_message	opus-helper	likely	CopyMessage(dst, message for id table[i]); returns dst
+002728c8	cmcustom_fill_indi_fixed	opus-helper	likely	called by CmCustom::UpdateIndiCustomList; sets 2 list entries from fixed message id table
+00272a00	cmcustom_fill_indi_friend3	opus-helper	likely	called by CmCustom::UpdateIndiCustomList; 6 entries from CmCustom::GetFriendInfo(3, i)
+00272a70	cmcustom_fill_indi_friend4	opus-helper	likely	called by CmCustom::UpdateIndiCustomList; 3 entries from CmCustom::GetFriendInfo(4, i)
+00276410	jiminy_set_lead_text	opus-helper	likely	called by Tz::Jiminy::PauseThread; Tz::LeadDataSetText(.., CmSLBase::GetLeadMesId(3))
+00256b40	cmtop_set_lead_text	opus-helper	likely	called by Tz::CmTop::PauseThread; Tz::LeadDataSetText(.., CmSLBase::GetLeadMesId(2))
+00276438	jiminy_clear_select_items	opus-helper	likely	called by Tz::Jiminy::Control/Draw; select_clear_items on the Jiminy select
+00276598	jiminy_clear_tables	opus-helper	likely	called by Tz::Jiminy::Setup; zeroes two 41-short tables
+00277008	cmability_bd_exit	opus-helper	likely	BD_VALUE callback forwarding to Tz::CmAbility::Exit
+002763c8	jiminy_destroy_menu_obj	opus-helper	likely	called by Tz::Jiminy::LeaveAll; MenuObj::DestroyObj(MenuBase::GetMenuObj()) if alive
+0027a7e0	cmability_fade_out_list	opus-helper	likely	only in mode 16: Select::FadeOut list buffer, fades sub win and selects
+0027a898	cmability_leave_list	opus-helper	likely	called by CmAbility LeaveAll; leaves list sub win and selects
+0027a908	cmability_any_open	opus-helper	likely	true if any CmTop part, sub win, or select is still created
+0027aa10	cmability_set_list_sequence	opus-helper	likely	Tz::Select::SetSequence on list buffer (231 in mode 16 else per ability type)
+002577b0	cmtop_any_sub_obj_exists	opus-helper	likely	called by CmAbility::isExistAbilityList; checks a chain of sub objects with u_call4_00139d78
+00280420	format_gumi_advice_path	opus-helper	sure	sprintf with "gumibattle/advice/%s/advice_%03d.imz"; called by ChkLoadRequest
+00280ee0	partyinfo_bd_destroy	opus-helper	likely	BD_VALUE callback forwarding to Tz::PartyInfo::dtor
+00280ec8	partyinfo_bd_destroy_alt	opus-helper	likely	second identical BD_VALUE callback forwarding to Tz::PartyInfo::dtor
+00281cf0	helpmess_set	opus-helper	likely	called by CmEquip/CmItem::UpdateHelpMess; resets 15.0f timer, sets help message id
+00282240	iteminfo_build	opus-helper	likely	Tz::ItemInfo::SetItemInfo + GetItemTypeMask, then item list (b<5) or ItemInfo::SetEquip
+002822c0	iteminfo_build_item_list	opus-helper	likely	ItemInfo ctor then walks items via func_001a8110 filling the list
+00287f90	menu_pad_mask_add	opus-helper	likely	ORs a 4x64-bit pad state (current pad if null) into the global pad mask
+00289380	select_update_input	opus-helper	likely	reads pad, handles cursor movement for a Tz::Select; callers test result != -1
+002889f0	select_init_with_tables	opus-helper	likely	called by CANA/HBTE/HECO::Init; clears Select fields then select_alloc_tables
+0028b940	multiseq_holder_init	opus-helper	likely	allocates 60 bytes via allocator vtable, Tz::MultiSeq ctor, clears holder fields
+0028cc08	menu_heap_alloc	opus-helper	likely	calls allocator D_0035f3f8 vtable slot 0 with size and return address
+0028cc40	menu_heap_free	opus-helper	likely	if (p) allocator D_0035f3f8 vtable slot 1 (free)
+0028d188	lightcur_init_fields	opus-helper	likely	called by Tz::LightCur ctor/Create; zeroes fields and sets 30.0f
+0028e190	multiseq_init	opus-helper	likely	called by multiseq_create_list; resets offsets, scale 1.0f, builds n seqs
+0028eb00	multiseq_set_field2c	opus-helper	likely	setter for MultiSeq field_2c (float)
+0028eb38	multiseq_set_seq_field164	opus-helper	likely	sets float field_164 of seq[i] (380-byte entries)
+00290760	wordarray_construct	opus-helper	likely	sets vtable, allocates count words from heap (default heap if 0), clears
+00290820	wordarray_destruct	opus-helper	likely	resets vtable to the word-array class and releases storage via func_002908f0
+002908a8	wordarray_clear	opus-helper	sure	zeroes header fields and all count words
+00291288	statwin_stop_all_parts	opus-helper	likely	StopIfActive on all sub objects; called by CmEquip/CmItem control
+0024dfe0	ttpt_get_item_count	opus-helper	likely	returns one of two counts by mode flag; same counts bound the loop in ttpt_any_minigame_cleared
+0024e008	ttpt_get_item_info	opus-helper	likely	returns &table[i] (6-byte entries) from one of two tables by mode flag
+0024e058	ttpt_get_pos_table	opus-helper	likely	returns one of two table addresses by the TTPT mode flag; used by TTPT selector code
+002468a0	heco_get_item_info	opus-helper	likely	returns 6-byte entry i from one of two tables by Tz::SubMenu::GetCallSignal
+00246868	heco_get_pos_table	opus-helper	likely	returns one of two table addresses by Tz::SubMenu::GetCallSignal
+0024b1a0	trte_get_item_info	opus-helper	likely	returns table entry n (special entry when n==1 and Tz::TRTE::GetSeqInfo)
+00258d78	timedraw_set_all	opus-helper	likely	set_short_pair(a, c) then timedraw_set_values(a, b, d)
+00292520	int_compare_lt2_eq1_gt0	opus-helper	likely	returns 2 if a1<a2, 1 if equal, 0 if greater
+002945a8	jmworldsel_leave_on_mode0	opus-helper	likely	if MenuBase::GetMode()==0: JmWorldSel::LeaveAll, clear flag
+00295868	jmreport_leave_on_mode1_2	opus-helper	likely	if GetMode() in 1..2: JmReport::LeaveAll
+002aecf0	jmpuzzle_leave_on_puzzle_mode	opus-helper	likely	if GetMode() in puzzle modes: JmPuzzle::LeaveAll + LeaveSeqTbl
+002956a0	jmworldsel_show_help_48cb	opus-helper	likely	JmReport_DrawMessage(0x48cb,0) between JmWorldSel methods
+002978d0	jmstory_show_help_48d7	opus-helper	likely	JmReport_DrawMessage(0x48d7,0) between JmStory methods
+0029df98	jmdic_seq_fade_out	opus-helper	likely	Select::FadeOut(Jiminy seq table,3) between JmDic methods
+0029e258	jmdic_row_fade_out	opus-helper	likely	Select::FadeOut(seq table + (i+1)*408, 9); row stride like jmdic_is_exist_row_obj
+0029e298	jmdic_row_obj_call_slot20	opus-helper	likely	if row obj exists call its vtable +20
+0029e338	jmdic_row_obj_is_state8	opus-helper	likely	row obj exists and field +388 == 8
+0029e960	glow_menu_create	opus-helper	sure	creates menu task into D_0035f5c0 once; dk::Glow::menuDestroy frees it
+0029da68	jmdic_info3_entry	opus-helper	likely	JmInfo::GetData(3)+16+i*36
+002a1bc0	jmdiagram_info3_entry	opus-helper	likely	JmInfo::GetData(3)+16+i*36
+002a43f0	menu_mode_is_7_or_26	opus-helper	likely	GetMode()==7||26
+002a4430	menu_mode_is_8_or_33	opus-helper	likely	GetMode()==8||33
+002ad018	jmcomplete_get_percent	opus-helper	sure	CheckAll+CheckDiagram sums, returns done/total*100
+002b2338	jmpuzzle_nth_flagged_index	opus-helper	likely	index of n-th of 10 entries (stride 36) with flag 0x01000000
+002b2380	jmpuzzle_grid_index	opus-helper	sure	x + y*width, width from current image info
+002b3420	jmpuzzle_set_piece_flg_current	opus-helper	sure	SetPuzzlePieceFlg(GetImageInfo()[2])
+002b4370	bd_laymsg_set_msg	opus-helper	sure	BD wrapper: LayMsg::setMsg(bd->i)
+002ba2d0	bd_ssl_bgm_cmd18	opus-helper	sure	BD wrapper: ssl_bgm_cmd18
+002baba8	bd_ssl_cmd41	opus-helper	sure	BD wrapper: ssl_cmd41
+002ba5d0	transfer_request_ch10	opus-helper	likely	transfer_request(10,1,a,b,0,0)
+002ba810	se_bank_lookup_loaded_default	opus-helper	likely	se_bank_lookup_loaded(&D_01e2a410,...)
+002b99a0	ssl_get_1e2a3c0	opus-helper	likely	returns D_01e2a3c0 (ssl module getter)
+0029ae30	jmdic_set_setup_flag	opus-helper	likely	sets byte D_0035f5b4=1; called first in JmDic::Setup
+00292550	loaddata_clear_13ec	opus-helper	likely	LoadData::Clear(0x13ec)
+002bd218	sound_global_pair_clear	opus-helper	likely	zeroes D_003617d8/dc, the pair store_global_pair_bool writes
+002bd250	sound_global_pair_get_second	opus-helper	likely	returns D_003617dc (second of store_global_pair_bool pair)
+002bd570	bd_ssl_rpc_func1	opus-helper	sure	BD wrapper: ssl_rpc_func1(-1)
+002bd588	bd_ssl_rpc_func2	opus-helper	sure	BD wrapper: ssl_rpc_func2
+002bd5c8	bd_ssl_pcm_stop	opus-helper	sure	BD wrapper: ssl_pcm_stop
+002beef8	worldmap_msgwidget_update	opus-helper	likely	WmMessageWidget: updates box, closes it at state 3, stops voice, sets done flag
+002c24e0	wm_story_msg_lookup_first	opus-helper	likely	AreaWorld2JmWorld + jminfo_get_story_msg_ids, looks up first id
+002c2518	wm_story_msg_lookup_second	opus-helper	likely	same, second id
+002cb530	dk_wm_gumi_noop	opus-helper	likely	empty function after dk::WM_GUMI::showCheck
+002d18e8	Ti__MGOarashi__reset_and_pre_exec	opus-helper	likely	zero +324/+328 then MGOarashi task_pre_exec
+002d1908	Ti__MGOarashi__update	opus-helper	sure	source comment: per-frame update (camera, ride along Afp path)
+002d1f40	Ti__MGOarashi__set_flag88	opus-helper	likely	sets byte +88 = 1
+002d1f50	bd_mgoarashi_reset	opus-helper	sure	BD wrapper of Ti__MGOarashi__reset_and_pre_exec
+002d2058	Ti__MGOarashi__task_set_flag88	opus-helper	likely	task wrapper: set_flag88(task->obj)
+002d2070	mgoarashi_exit_map_jump	opus-helper	likely	AREA__MapJump to fixed area D_0032bae0, next to _prepare_zone
+002cff50	Ti__MGObj__clear_fields	opus-helper	likely	zeroes MGObj fields, inits mg_flags; between MGObj ctor and dtor
+002d12b0	Ti__MGOarashi__init_fields	opus-helper	likely	base init (id, afp=0, vtable, vectors), between MGOarashi init and ctor
+002d1bf8	Ti__MGOarashi__clamp_to_view	opus-helper	sure	source comment: clamp v inside view frustum with margins
+002d1b90	Ti__MGOarashi__clamp_to_view_default	opus-helper	sure	clamp_to_view with margins (70,5)/(70,240)
+002e6930	Ti__Afp__Data__path_direction	opus-helper	sure	source comment: path direction at t, normalized key delta
+002cb918	Ti__Path__get_head	opus-helper	sure	returns Path->head
+002cbcf0	Ti__Path__forward_pointer_1c	opus-helper	likely	Path::forward_pointer(this, &field_1c)
+002cdb00	Ti__Path__calc_curve_pos_at	opus-helper	likely	splits t into int/frac and calls calc_curve_pos_2
+002dd250	Ti__MGJump__cfg_get_field10	opus-helper	likely	returns MGJump config ->field_10[i]
+002dd2b0	Ti__MGJump__cfg_get_field74	opus-helper	likely	returns MGJump config ->field_74
+002dd348	Ti__MGJump__clamp_to_move_range	opus-helper	sure	clamps x into get_move_range(lo,hi)
+002df1a8	mgjump_clamp_to_move_range_global	opus-helper	likely	clamp_to_move_range on global MGJump D_00361f60
+002df198	ActPoJump_get_field30	opus-helper	likely	returns ActPoJump byte field_30
+002df1a0	ActPoJump_get_field24	opus-helper	likely	returns ActPoJump float field_24
+002e13d8	Ti__MG_ALEscape__calc_afp_matrix	opus-helper	likely	Afp::calc_all_matrix(afp, field_78)
+002e1758	bd_mg_alescape_calc_afp_matrix	opus-helper	sure	BD wrapper of Ti__MG_ALEscape__calc_afp_matrix
+002e1770	Ti__MG_ALEscape__task_update_camera_thunk	opus-helper	likely	task wrapper: task_update_camera(task->obj)
+002e7310	bd_interval_voice_stop	opus-helper	sure	BD wrapper: Ti::IntervalVoice::stop
+00292a58	unitload_clear_table	opus-helper	likely	zeroes count D_0035f4d8 and memsets table; before Tz::UnitLoad::isLoad
+002e7058	Ti__Afp__free_elems	opus-helper	likely	delete[] of element array at +4; between Afp ctor and dtor
+002dceb0	Ti__MGJump__get_clamped_ratio	opus-helper	likely	value(+0x8068)/cfg->field_a0 clamped to [0,1]
+002b2d48	jmpuzzle_any_obj_exists	opus-helper	likely	true if either puzzle object (+19992/+20400) exists
+002b8984	voice_stream_set_params	opus-helper	likely	stores a,b into stream struct, returns 0; next to voice_stream_setup
+002a94f8	jmquest_rows_call_slot20	opus-helper	likely	for 10 rows (stride 436) that exist call vtable +20
+002b56e8	cmsl_any_obj_exists	opus-helper	likely	true if any of 4 objects D_0035f680[] exists
+00292870	unitload_init_buffers	opus-helper	likely	sets UnitLoad buffer base/size/count globals, clears table; after UnitLoad::Exit
+002e4588	quat_to_matrix	opus-helper	sure	builds 4x4 rotation matrix from quaternion; between vec4_scale and quat_mul
+0029ac00	jmdic_destroy_objs	opus-helper	likely	destroys each existing JmDic object (stride 436); after JmDic::LeaveAll
+002e73a8	Ti__IntervalVoice__reset_timer	opus-helper	sure	timer = vrandf_range(min,max); after IntervalVoice::start
+00292af0	unitload_has_id	opus-helper	sure	true if id is in the UnitLoad entry list
+002d88a8	mghachimitsu_exit_map_jump	opus-helper	likely	AREA__MapJump to fixed area D_0032bae0 (MGHachimitsu file)
+002dd140	mgjump_exit_map_jump	opus-helper	likely	AREA__MapJump to fixed area D_0032bae0 (MGJump file)
+002e2350	Ti__MG_EHSidecar__start_path	opus-helper	likely	resets path state to course info point 0, updates matrix, sets started flag
+002e24e0	Ti__MG_EHSidecar__update_path_matrix	opus-helper	likely	Afp::calc_all_matrix(afp, t) and copies path matrix into object
+002ce958	Ti__MiniGame__MiniGame	opus-helper	sure	minigame_ctor.cpp: Ti::MiniGame constructor C2, called by every minigame ctor
+002cec50	minigame_current_call_slot12	opus-helper	likely	if current minigame D_00361f60 exists call its vtable +12
+002cf170	minigame_current_call_slot20	opus-helper	likely	if current minigame D_00361f60 exists call its vtable +20
+002c65f8	worldmap__Camera__clear_flag0	opus-helper	likely	clears bit 0 of word +84; after worldmap::Camera::update
+002c6c60	worldmap__ObjCamera__create	opus-helper	likely	new(160) ObjCamera ctor, append to CameraManager
+002eac98	Ts__ACTION_DICE__jump_wrap	opus-helper	likely	forwards to Ts__ACTION_DICE__jump(a1,a2,...)
+002c0738	unit_002bebd0__static_init_body	opus-helper	sure	static init body (a==1,b==0xffff) of file vectors; called by unit_002bebd0__static_init
+002c5298	dk__WM_LANDING__static_init_body	opus-helper	sure	static init body of file vectors; before dk__WM_LANDING__static_init
+002c6cd8	worldmap__Camera__static_init_body	opus-helper	sure	static init body of camera vectors; before worldmap__Camera__static_init
+002cb188	worldmap__CloseUpCamera__static_init_body	opus-helper	sure	static init body of angles; before worldmap__CloseUpCamera__static_init
+002ce910	Ti__Path__static_init_body	opus-helper	sure	static init body of file pair; before Ti__Path__static_init
+002e7610	unit_002e5f70__static_init_body	opus-helper	sure	static init body of list head D_01e2bf00; before unit_002e5f70__static_init
+002e40a8	quat_copy	opus-helper	sure	copies 4 floats src->dst; among quat_* helpers
+002b8214	ssl_stub_return_zero	opus-helper	likely	returns 0; next to ssl_get_iop_buffer
+002c1478	dk_wm_total_info_call_slot16_if_set	opus-helper	likely	if obj non-null call its vtable +16; next to dk::WM_TOTAL_INFO
+002c9ea8	dk_wm_glanding_info_call_slot16_if_set	opus-helper	likely	if obj non-null call its vtable +16; next to dk::WM_GLANDING_INFO
+002dd968	mgjumpplayer_override_cmd565	opus-helper	likely	YS::PLAYER_COMMAND::override(cmd 565) on the player; after MGJumpPlayer _OVR_exec
+0015d828	Panel_draw	opus-helper	likely	vtable 0x34b250 slot draw of the 2D overlay panel (unit comment); draws its rects/cells
+0015def8	Panel_createSecondActive	opus-helper	likely	allocs 0x1340-byte Panel, stores in second instance 0x34b244, inits, sets active=1
+0015f298	dk__Map__clearFlag140	opus-helper	likely	calls dk__Octree__clearFlag140 + bgobj_global_flag_clear and clears effect flag bit21; mirror of 0x15f340
+001617c8	camera_cover_disable	opus-helper	likely	sets D_0034c772=1, the flag that stops func_00161818 queuing Camera::onceCover
+001619e8	task_kill_group3	opus-helper	sure	TASK_MANAGER__killTasks(mgr,3,3)
+00161a58	screen_blend_b_set_alpha	opus-helper	likely	clamps 0..128 into D_0034c768, alpha of the second full-screen sprite drawn in 0x161aa8
+00161a80	screen_blend_a_set_alpha	opus-helper	likely	clamps 0..128 into D_0034c76c, alpha of the first full-screen sprite drawn in 0x161aa8
+001623b0	task_kill_group5	opus-helper	sure	TASK_MANAGER__killTasks(mgr,5,5)
+001626e0	poly_to_prism_vertices	opus-helper	likely	copies a 3- or 4-point polygon into 8 vertices with w=1
+00162a88	sphere_from_aabbox	opus-helper	likely	radius = half the box diagonal, centre from dk__Aabbox__getCenter
+00163828	plane_side_test	opus-helper	likely	sign of (b-a).n with 0.001 epsilon: 1 behind, 0 in front, 2 on plane
+00164d60	poly_closest_edge_point	opus-helper	likely	projects point onto each polygon edge, keeps the nearest in-range projection
+001664c0	tim2_load_and_store_back	opus-helper	likely	dk__Tim2__loadImage then sceGsExecStoreImage reads it back, kind 4->6, 5->7
+001668f8	gsrect_init_direct	opus-helper	likely	zeroes fields, x=y=0, direct=1
+00166930	gsrect_init_direct_u16	opus-helper	likely	same as 0x1668f8 with 16-bit x/y stores
+00166da8	screen_effect_draw	opus-helper	likely	draws the D_004f4240 full-screen effect with offset sprite passes via gif_dma_send_sync when on
+001671e8	screen_effect_start	opus-helper	likely	sets D_004f4240 time (min 15000), flag=1 and parameter
+00167218	screen_effect_stop	opus-helper	likely	clears D_004f4240.flag
+00167228	screen_effect_task	opus-helper	likely	once-init (stop) then screen_effect_draw(&D_004f4240)
+00168a30	YS__FILE__walk_requests	opus-helper	likely	walks the file request list s_list doing nothing
+0016bb38	ys_obj_all_call_slot13	opus-helper	likely	YS__OBJ__Each over all objects, calling virtual slot 13 (a,b)
+0016c2b0	ys_obj_get_aim_pos	opus-helper	likely	position of collision kind 17 when present, else YS__OBJ__get_target_pos
+0016d800	ys_trap_rotation_between	opus-helper	likely	script trap: *self = ys_math_rotation_between(self, x, y)
+0016d968	ys_make_scale_pos_matrix	opus-helper	likely	builds identity*scale with translation pos (result unused)
+0016f610	ys_obj_get_party_ram_value	opus-helper	likely	reads form RAM or part RAM entry for the object's kind from YS__SAVERAM_BATTLE
+0016ffc8	ys_cache_get_priority	opus-helper	likely	priority, or the id for special ids 2300-2399/2410-2419/2420-2429 when negative
+00170e18	ys_cache_all_priority_high	opus-helper	likely	1 when every entry of the D_0034dca0 list has priority >= 10000
+001755a4	qmemmove128	opus-helper	likely	overlap-safe 128-byte-block quadword move (forward or backward by sign of dst-src)
+00176680	YS__PARTY__hitback	opus-helper	likely	hitback along -dir via YS__BTLOBJ__set_hitback, motion 42, then PARTY::star(80)
+00176c68	YS__PARTY__tick_handle_timer	opus-helper	likely	counts down field_ae8 by frame time and releases handle field_ae4 when expired or flag 0x4000
+001773b8	YS__PARTY__collision_offset_to_target	opus-helper	likely	vector from own kind-3 collision to target collision, returns sum of radii
+00177ab8	YS__PARTY__check_combo_continue	opus-helper	likely	adds combo / inc counter / reset combo, clears flag 0x02000000, returns 1 if handled
+001781a8	YS__PLAYER__attach	opus-helper	sure	starts player camera, YS__UNIT__SetPlayer(this), starts the indication 0x1c5f530; mirror of 0x1781e8
+001781e8	YS__PLAYER__detach	opus-helper	sure	destroys player camera, SetPlayer(0), ends indication
+001782c8	YS__PLAYER__make_movement_dispatch	opus-helper	likely	carpet / kind 2 / kinds 0x18,0x35 / _OVR_make_movement by player state
+0017a3b0	YS__PLAYER__check_command_start	opus-helper	likely	when command_phase 0 and vslot16 or func_001ad938 true, set_command_phase(1)
+0017e9d0	YS__MOTION__MOTION_C1	opus-helper	sure	unit comment: MOTION constructor C1 (0x17e858 is C2)
+0017f268	YS__MOTION__start_by_id	opus-helper	likely	id_to_num then motion_start_by_id, with raw motionset transition through motion 6; stores id
+0017fdc0	YS__MOTION__sync_contains	opus-helper	likely	1 when node is in the motion's sync list
+0017fff8	YS__MOTION__update_aabb	opus-helper	likely	unless is_no_motion, gets anim bounds (vslot5) and dk::Aabbox::set
+00181be8	YS__AREADATA__find_type3	opus-helper	likely	bar_find_named(areadata, 3, name) entry data
+00181c28	YS__AREADATA__find_type22_by_tag	opus-helper	likely	bar_find_named(areadata, 22, 4-char tag) entry data
+001837c0	YS__OBJ__set_move_dir_towards	opus-helper	likely	horizontal unit direction from pos to target into movement, w into movement[3]
+00183848	YS__OBJ__check_collisions_with_all	opus-helper	likely	for every other blocked object (aabb + minigame check) YS__OBJCLSN__check
+001844e8	YS__OBJ__is_moved_xyz	opus-helper	likely	YS__OBJ__is_moved_xz or y differs from prev_pos
+00185330	ys_weapon_obj_ctor	opus-helper	likely	STDOBJ base + vtable 0x34ed18, owner, weapon motion set from YS__WEAPON_MSET__GetFilename, attaches to owner
+00186378	ys_btlobj_set_hitback_mark	opus-helper	likely	YS__BTLOBJ__set_hitback then sets bit0 of the hit record +24
+00188e08	YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1	opus-helper	sure	same body as the C2 YS__SAVERAM_BATTLE__SAVERAM_BATTLE 0x188c30
+00188948	u16pair_store	opus-helper	likely	stores two u16 at +0/+2 (used for part RAM entries)
+00189028	YS__SAVERAM_BATTLE__set_partram	opus-helper	likely	u16pair_store(get_partram(a,b), c, d)
+00189170	YS__FORMRAM__FORMRAM	opus-helper	likely	56-byte element ctor of the SAVERAM_BATTLE array at +3588 that get_formram indexes
+001892b8	YS__ANMATR__each_range_event	opus-helper	likely	YS__ANMATR__each_range with the event-table command callback 0x1892d8
+00189d18	YS__ANMATR__each_trigger_event	opus-helper	likely	YS__ANMATR__each_trigger with the event-table command callback 0x189740
+0018a250	body_ellipsoid_overlap	opus-helper	likely	scaled distance of positions by summed radii/heights < 1
+0018a318	body_cylinder_overlap	opus-helper	likely	vertical extent check then horizontal distance vs summed radii (rounded caps)
+0018a670	body_pushout_vector	opus-helper	likely	horizontal push-out vector between two bodies from the scaled offset (+5 margin)
+0018a7d0	body_pushout_if_round	opus-helper	likely	body_pushout_vector only when both shape types are 0 or 3
+0018b0c8	npc_face_target_pos	opus-helper	likely	gets aim position (0x16c2b0) and npc_face_point
+0018df90	ys_attack_dir_xz	opus-helper	likely	horizontal unit vector from the object to the attack source position
+0018ef68	ys_trap_ref_syscallback	opus-helper	likely	YS__VM__syscallback with the ref's vm and id
+0018f2d0	ys_trap_set_hitback	opus-helper	likely	BD trap: ys_btlobj_set_hitback_mark(obj, int, float)
+001904a8	YS__TARGET__get_camera_collision_pos	opus-helper	likely	YS__TARGET__make_camera_collision and returns its vector
+00191758	YS__STATUS__Reset	opus-helper	likely	clears status bits, Init(0), battle hold 30, prize ratio 1, lock-on ratio 1
+001919a8	YS__STATUS__ResetMode	opus-helper	likely	Init(0), mode switch delay 0, then tail 0x1917d0
+00191ab8	ys_party_has_unequipped_weapon	opus-helper	likely	1 if any party member's existing weapon object (+2808) is not equipped
+00191bf0	YS__STATUS__SetLockOnRatio	opus-helper	sure	stores lock-on ratio (GetLockOnRatio reads it) and sets lock-out range base*ratio
+00191c30	YS__STATUS__SetLockOutRange	opus-helper	sure	stores D_01c6196c that STATUS::GetLockOutRange returns
+001920f0	YS__MESSAGE__format_six_numbers	opus-helper	likely	sprintf %d of six values (3x2) then message_format into the text
+00192940	YS__MESSAGE__measure_line	opus-helper	likely	wrapper of message_measure_line with style by value
+00192b80	YS__MESSAGE__count_lines	opus-helper	likely	counts newline control codes (2) up to the end code (0)
+00194010	YS__OBJ__exec_fades	opus-helper	likely	runs the object's five YS__FADE__exec slots, colour and exec_fade
+0015d7e8	field_demo2d_static_init	opus-helper	sure	_GLOBAL__I_ stub of the field 2D-demo sequence player file (unit_0015d440, comment)
+0015f738	dk__MapEffect__static_init_and_destroy	opus-helper	sure	gcc static init of map_effect.cpp (builds the ryj::PAX effect set)
+0015f7b0	dk__MapEffect__static_init	opus-helper	sure	_GLOBAL__I_ stub of map_effect.cpp
+00161410	dk__BgObj__static_init_and_destroy	opus-helper	sure	static init of the dk::BgObj last part (clears the object lists, unit_001611a8 comment)
+00161488	dk__BgObj__static_init	opus-helper	sure	_GLOBAL__I_ stub of unit_001611a8
+00161540	dk__Motion__set_field40	opus-helper	likely	stores v at +0x40 of the dk motion object
+001616d8	fmatrix_identity_thunk	opus-helper	sure	calls fmatrix_set_identity(arg)
+001616f0	dk__Motion__get_anim_matrix	opus-helper	likely	gets the 64-byte matrix from anim vslot 6, identity on failure
+00162a58	sphere_from_aabbox_thunk	opus-helper	sure	calls sphere_from_aabbox
+00162a70	sphere_from_aabbox_thunk2	opus-helper	sure	calls sphere_from_aabbox (second copy)
+00168068	pad_static_init_and_destroy	opus-helper	sure	static init of both pad slot arrays (unit_00167358 comment)
+001681d8	pad_static_init	opus-helper	sure	_GLOBAL__I_ stub of the pad/IOP file
+00168a58	YS__FILE__static_init_destruct	opus-helper	sure	gcc static init of file.cpp (YS::FILE)
+00168a80	YS__FILE__static_init	opus-helper	sure	_GLOBAL__I_ stub, made by gcc in file.cpp
+0016e858	YS__static_init_destruct	opus-helper	sure	(1,0xffff) static init of the YS trap file: random seed 0x34d8a8 = 1; I stub is YS__static_init
+00175520	YS__trap2_static_init_destruct	opus-helper	sure	empty static init of the second YS trap file (unit_00171e58 comment)
+00175550	YS__trap2_static_init	opus-helper	sure	_GLOBAL__I_ stub: calls 0x175520(1, 0xffff)
+00179ea0	ys_trap_player_detach	opus-helper	sure	BD trap: YS__PLAYER__detach
+0017a7e0	YS__PLAYER__static_init_destruct	opus-helper	sure	static initialiser of the player resource object 0x1c5f530 (player.cpp comment)
+0017a8b8	YS__PLAYER__static_init	opus-helper	sure	_GLOBAL__I_ stub of player.cpp
+0017e808	YS__FRIEND__static_init_destruct	opus-helper	sure	friend.cpp static initialiser (follow angle 20 degrees)
+0017e838	YS__FRIEND__static_init	opus-helper	sure	_GLOBAL__I_ stub of friend.cpp
+00180408	ys_motion_get_motion_data	opus-helper	likely	bar_find_nth(kind 9) entry value, same as dk__Motion__getMotionData
+00180828	YS__MOTION__get_first_motion_data	opus-helper	likely	first id of the raw/normal id table found in the motion set, then its motion data
+0016a140	ys_obj_get_first_motion_data	opus-helper	likely	YS__MOTION__get_first_motion_data on the object's motion (+320)
+00180d40	YS__MOTION__disable_effect_add	opus-helper	sure	adds id to the 16-entry disable_effect list unless already present
+00182720	YS__AREADATA__static_init_destruct	opus-helper	sure	areadata.cpp static initialiser (current area id = -1)
+00182760	YS__AREADATA__static_init	opus-helper	sure	_GLOBAL__I_ stub of areadata.cpp
+00188470	ys_act_add_shout	opus-helper	likely	act_shout_list_add(b, a->+0x88)
+0018c420	npc_trap_rtn_action_clear	opus-helper	likely	BD trap: clears the NPC RTN_ACTION (0x18c438)
+0018cf18	YS__DAMAGE__static_init_destruct	opus-helper	sure	static init of the YS::DAMAGE pool of four records
+0018d010	YS__DAMAGE__static_init	opus-helper	sure	_GLOBAL__I_ stub of damage.cpp
+0018f0b0	YS__ATTACK__static_init_destruct	opus-helper	likely	(1,0xffff) static init: D_01c60cd0 angle pi/4 and its list
+00190920	YS__TARGET__search_by_kind	opus-helper	sure	switch over 7 search kinds (before player, revenge, btlnpc, lockon, auto lockon), stores kind
+00191398	ys_prioritytarget_search	opus-helper	likely	YS__PRIORITYTARGET__search(&D_01c60d10, b, a)
+00191ee0	YS__STATUS__static_init_destruct	opus-helper	sure	status.cpp static initialiser
+00191f00	YS__STATUS__static_init	opus-helper	sure	_GLOBAL__I_ stub, made by gcc in status.cpp
+00192fc8	YS__MESSAGE__static_init_destruct	opus-helper	sure	message.cpp static initialiser
+00193018	YS__MESSAGE__static_init	opus-helper	sure	_GLOBAL__I_ stub of message.cpp
+00195430	idset256_init	opus-helper	sure	head -1, count 0, 256 u16 slots cleared
+00195468	idset256_find	opus-helper	sure	index of key among 256 u16 slots, -1 if none
+001954a0	idset256_add	opus-helper	likely	if not contained, stores key in the first free (0) slot
+001954f8	idset256_remove	opus-helper	sure	clears the slot holding key
+00195530	idset256_contains	opus-helper	sure	idset256_find >= 0
+00195558	idset_group_init	opus-helper	likely	inits four 520-byte idsets and the index at +2084
+001956e8	idset_group_remove	opus-helper	likely	idset256_remove on the current set (+2080)
+00195700	idset_group_contains	opus-helper	likely	idset256_contains on the current set
+00195720	idset_group_clear_current	opus-helper	likely	idset256_init on the current set
+00195738	ys_trap_idset_groups_init	opus-helper	sure	BD trap: idset_groups_init_all
+00195750	idset_groups_init_all	opus-helper	likely	idset_group_init on D_0034f250 and D_0034fa78
+00196b58	YS__UNITSCRIPT__damage_event6	opus-helper	likely	YS__UNITSCRIPT__DamageCallback(6, {a0,a1}, 2)
+00196e88	YS__EVENT__set_phase	opus-helper	likely	stores phase +48, sub +52, timer +56 (used with phases 4/6/8)
+00198e40	event_slot_set_se	opus-helper	sure	stores the slot's se (+8, struct comment)
+00198e48	event_slot_set_bgm	opus-helper	sure	stores the slot's bgm (+12)
+00199188	event_slot_static_init	opus-helper	sure	_GLOBAL__I_ stub of event slots part 2 (static init 0x199120)
+00199668	event_watch_static_init	opus-helper	sure	_GLOBAL__I_ stub of unit_001991a8 (static init 0x1995f8)
+0019fa58	YS__OBJ_ATTACK__create_attack_obj	opus-helper	likely	replaces the entry's attack object with a new YS::ATTACK_OBJ (0x2e0 bytes)
+00198aa8	YS__STDOBJ__set_se	opus-helper	likely	se[i].id = (bank id from se_bank or given) * 1000 + v
+00198e50	event_slot_set_flag	opus-helper	likely	stores the slot's flag pair (+0x10, +0x14)
+00198e60	event_slot_set_resources	opus-helper	likely	stores resource count and list (+0x18, +0x1c)
+00198e70	event_slot_add_entry0	opus-helper	likely	appends an entry of type 0 with id
+00198ea8	event_slot_add_entry1	opus-helper	likely	appends an entry of type 1 with id
+00199b90	unit_group_register_signal_hooks	opus-helper	likely	for each table entry signal_hook_get_or_add and adds a type 0/1 slot entry
+0019a1a0	YS__UNIT_GROUP__run_signal_action	opus-helper	likely	switch over the signal type: area jump, spawn, end, appear npc, activate, jump, set value
+0019a480	YS__UNIT_GROUP__check_area_jump	opus-helper	likely	builds the area key and does unit_group_map_jump / YS__UNIT_GROUP__jump_area by type
+0019a808	YS__UNIT_GROUP__spawn_units	opus-helper	likely	appears table units (random pos / fixed / default) with per-entry delay and level-up
+0019cc88	YS__LOCKON__retarget	opus-helper	likely	unless locked, switches to the new target (other group via 0x19ca90, else set target and dk__LockOn__change mark), then libra
+0019ead0	YS__RC_SEARCHER__set_limit_auto_command	opus-helper	likely	gets YS__LIMIT_TABLE__GetAutoCommand and YS__RC_SEARCHER__set with a fresh target record
+0019ebc0	ys_area_apply_hide_groups	opus-helper	likely	dk::Map::setHideGroup for every bit of the area's hide mask D_0034ecc8
+0019eeb8	ys_area_is_known_or_flagged	opus-helper	likely	YS__AREAINFO__IsKnown or bit b of D_0032de28[a]
+0019ef30	ys_area_flags_clear	opus-helper	likely	clears the 19 x 8-byte bit table D_0032de28 that 0x19eeb8 tests
+0019f4e8	bitpair_clear	opus-helper	likely	clears bit n in two consecutive words
+0019f610	pair_flag_table_set_on	opus-helper	likely	find (a,b) entry or an empty one in the 8 x 12-byte table, store with flag 1
+0019f670	pair_flag_table_set_off	opus-helper	likely	same as 0x19f610 with flag 0
+0019f6c8	pair_flag_table_remove	opus-helper	likely	finds the (a,b) entry and clears it
+0019f8c0	YS__PLACE__get_elem_data	opus-helper	likely	YS__PLACE__GetElem then elem + offset at +2, 0 if none
+0019f8f8	YS__OBJ_ATTACK__OBJ_ATTACK_C2	opus-helper	sure	same body as YS__OBJ_ATTACK__OBJ_ATTACK 0x19f950 (ctor copy)
+001a0c18	YS__SHEET__SHEET	opus-helper	sure	SHEET constructor body (entries, groups, YS__ABILITY__init); C2 copy of 0x1a0d48
+001a0d48	YS__SHEET__SHEET_C1	opus-helper	sure	constructs a sheet; called by the sheet pool allocator 0x1a0e78
+002f1b48	rpc210_client_bind	opus-helper	likely	creates the semaphore and binds SIF RPC server 0x80000210 ("CreateSema Error", "bind errr")
+002f1c60	rpc210_call_cmd1	opus-helper	sure	WaitSema then sceSifCallRpc cmd 1 on the 0x80000210 client, 32-byte reply, end callback
+002f1cc0	rpc210_call_cmd2	opus-helper	sure	WaitSema, stores the int argument, sceSifCallRpc cmd 2 on the 0x80000210 client
+002f1d30	rpc210_call_cmd3	opus-helper	sure	WaitSema, stores the int argument, sceSifCallRpc cmd 3 on the 0x80000210 client
+002f1da0	rpc210_sync	opus-helper	sure	mode 0 waits for the client semaphore, mode 1 returns sceSifCheckStatRpc of the 0x80000210 client
+002f1e00	rpc210_end_callback	opus-helper	sure	iSignalSema on the client semaphore; passed as the end function of the rpc210 calls
+002f38c8	sceDmaGetEnv	opus-helper	likely	libdma: copies the saved DMA environment D_01e2d960 to *env and returns env (pair of sceDmaPutEnv)
+002f44e8	sceVu0ViewScreenMatrix	opus-helper	likely	libvu0 between sceVu0LightColorMatrix and the clip helpers; matrix out plus nine floats (eighth on the stack), two unit-matrix calls and a matrix multiply
+002f4820	vec3_copy	opus-helper	sure	copies three floats from v1 to v0
+002f4888	sceVu0ClipScreen	opus-helper	likely	libvu0: VU0 compare of one vector against 0..4096.0 (0x45800000), returns the clip flags &0xc0
+002f49c0	sceVpu0Reset	opus-helper	likely	libvu0: resets VIF0 (FBRST/ERR/MARK), sets the VU0 reset bit in vi28, writes two qwords to the VIF0 FIFO
+002f5498	dbc_rpc_131d_request	opus-helper	sure	libdbc: sceSifCallRpc 0x8000131d with command 2 and p[2], p[3]; returns the reply word under the dbc semaphore
+002f7118	sceCdGetReadPos	opus-helper	likely	libcdvd N-command 14 with no arguments and a 4-byte reply (ps2sdk CD_NCMD 0x0e)
+002f79c8	sceCdDiskReady	opus-helper	sure	libcdvd: "NEW DiskReady Call", "Libcdvd bind err CdDiskReady", binds 0x8000059c
+002f7f18	cdvd_scmd34_call	opus-helper	sure	libcdvd S-command 34 with one int argument, returns the reply word
+00305ab0	vsync_wait_intc	opus-helper	likely	clears INTC_STAT bit 2 (VBLANK start), polls until set, clears it again; used by sceGsSyncV
+00305b40	vsync_wait_get_csr	opus-helper	likely	SetVSyncFlag then the same INTC_STAT VBLANK wait; its result is read as the GS CSR by sceGsSyncV
+00305e20	glue_stub_eio	opus-helper	sure	newlib glue stub: errno = EIO (5), returns -1
+00305e48	glue_stub_eio_b	opus-helper	sure	newlib glue stub: errno = EIO (5), returns -1
+00305e70	_SyncDCache	opus-helper	likely	loops over the data cache (index load tag, compares the line address to the range, cache 0x14 DHWBIN)
+00305f18	SyncDCache	opus-helper	likely	libkernl: masks the range to 64 bytes and calls _SyncDCache with interrupts disabled when they were enabled
+00305fb0	_InvalidDCache	opus-helper	likely	loops over the data cache (index load tag, address range check, cache 0x16 DHIN)
+00306058	InvalidDCache	opus-helper	likely	libkernl: masks the range to 64 bytes and calls _InvalidDCache with interrupts disabled when enabled
+00306320	top_thread	opus-helper	sure	libkernl thread "SceKerneltopThread": loops on its semaphore and runs queued WakeupThread / RotateThreadReadyQueue / SuspendThread requests (ps2sdk topThread)
+003063f8	InitThread	opus-helper	sure	creates the "SceKerneltopThread" semaphore and thread (ps2sdk InitThread); called from the libkernl init
+003064e8	iWakeupThread	opus-helper	sure	syscall iGetThreadId; other threads go to _iWakeupThread, the current one is queued (type 0) for the top thread
+00306580	iRotateThreadReadyQueue	opus-helper	sure	priority < 128 check, queues request type 1 for the top thread and iSignalSema
+00306600	iSuspendThread	opus-helper	sure	syscall iGetThreadId; other threads go to _iSuspendThread, the current one is queued (type 2)
+00306928	ringbuf_advance_write	opus-helper	sure	count++, write pointer++ wrapping at buf+size (ringbuf_init neighbour)
+00306968	ringbuf_advance_read	opus-helper	sure	count--, read pointer++ wrapping at buf+size
+0030a3b0	fileio_callback_trampoline	opus-helper	likely	calls the stored function with its argument under the saved gp D_01e38a40, then sync and ei
+0030a6c8	fileio_rpc_cmd_fe	opus-helper	sure	fileio RPC command 0xfe with an address (16 KB aligned, < 1 MB) and a size (1..32)
+0030a808	fileio_rpc_cmd_fd	opus-helper	sure	fileio RPC command 0xfd with one int argument, returns the reply word
+0030ead0	sceSifResetIop	opus-helper	likely	libkernl iopreset: stops SIF DMA, sends the reset packet (cid 0x80000003, mode, argument string) to the IOP
+0030ec28	sceSifIsAliveIop	opus-helper	sure	returns SIF register 4 (SMFLAG) & 0x10000 (SIF_STAT_SIFINIT) != 0
+0030ec50	sceSifSyncIop	opus-helper	sure	returns 0 until SMFLAG & 0x40000 (BOOTEND), then resets the TTY flag and the gp callbacks and returns 1
+0030eca0	sceSifRebootIop	opus-helper	sure	builds "rom0:UDNL " + image ("too long parameter '%s'"), calls sceSifResetIop(param, 0)
+0030ef20	kernel_table_read_word	opus-helper	likely	reads word i of the kernel table at D_00366188 through the kernel copy helper
+0030ef58	kernel_find_patch_table	opus-helper	likely	SetSyscall twice, then FindAddress of two code patterns in kernel memory until their offsets agree; stores the address in D_00366188
+0030f068	_InitSys	opus-helper	likely	libkernl start-up called from crt0: thread params, kernel table, alarm patch, InitTimer, StartTimerSystemTime, InitThread, OSD patch, InitTLBFunctions, gp callbacks reset
+0030f128	osd_patch_is_needed	opus-helper	likely	writes OSD config with version bits 13-15 = 1, reads back, restores; true when the kernel keeps version 0 (ps2sdk PatchIsNeeded)
+0030f190	InitOsd	opus-helper	likely	when osd_patch_is_needed, copies the OSD config patch to 0x80074000 and sets its syscalls
+0030f290	exec_copy_args	opus-helper	sure	copies the file name and up to 15 argv strings into the kernel argument area D_003674b8
+0030f3a8	exec_init_tlb	opus-helper	sure	calls InitTLB; run before _LoadExecPS2, _ExecOSD and Exit
+0030f420	LoadExecPS2	opus-helper	sure	exec_copy_args, InitTLB, then _LoadExecPS2(name, argc, copied argv)
+0030f490	ExecOSD	opus-helper	sure	exec_copy_args("", argc, argv), InitTLB, then _ExecOSD(argc, copied argv)
+0030f548	InitAlarm	opus-helper	likely	unless T3_MODE & 0x100, copies the kernel alarm patch to 0x80076000 / 0x82000 and sets its syscalls (ps2sdk alarm patch)
+00310d80	gp_callback_table_reset	opus-helper	sure	clears the gp callback table pointers and the 32-entry table D_01e3b308 (run_gp_callback_table neighbour)
+00310e28	gp_callback_table_set	opus-helper	sure	stores function, argument and the current gp into slot id of the gp callback table (negative ids use the 32-entry table)
+003110a8	deci2_call_20	opus-helper	sure	Deci2Call(0x20) with three arguments
+003110d8	deci2_call_21	opus-helper	sure	Deci2Call(0x21) with one argument
+00311218	tlb_refill_handler_install	opus-helper	sure	stores the argument and installs func_00311740 with SetVTLBRefillHandler for causes 1..3
+002eace8	Ts__ACTION_DICEBLOW__jump	opus-helper	likely	jump slot of the BLOW-start vtable at 0x363460 (ACTION vtable order start,end,jump,jump_height,fall,land); same body as ACTION_DICEJUMP's jump
+002ead20	Ts__ACTION_DICEBLOW__land	opus-helper	likely	land slot of the same vtable: calls the action's virtual _land with action 43, like Ts__ACTION_DICEJUMP__land; E3 sim-low agrees
+002ead48	action_dice_static_init_destruct	opus-helper	sure	static initialiser (initialize==1, priority 0xffff) sets D_00363448 = pi/8 (Ts__ACTION_DICE params)
+002eae08	Ts__ACTION_CARD__calc_movement	opus-helper	likely	calc_movement slot (after control) of the vtable at 0x363510; uses the parameters set by Ts__ACTION_CARD__SetSpec
+002eaee8	action_card_static_init_destruct	opus-helper	sure	static initialiser setting D_003634f0 = pi/8 (ACTION_CARD params, unit_002eae08.cpp)
+002eaf18	action_card_global_ctors	opus-helper	sure	_GLOBAL__I .ctors entry calling the ACTION_CARD static initialiser
+002eaf38	skateboard_nop	opus-helper	sure	empty function, called before the skateboard motion change
+002eaf40	skateboard_get_field_23c	opus-helper	sure	returns field_23c of the skateboard object
+002eb068	skateboard_is_action_3d_or_33	opus-helper	sure	returns whether the current action id is 0x3d or 0x33
+002eb460	skateboard_jump_toward	opus-helper	sure	prepare_jump with the given vector, motion ids 256/257, change_action(49)
+002eb4b0	skateboard_jump_up	opus-helper	sure	prepare_jump_height, motion ids 256/257, change_action(49)
+002eb890	skateboard_begin_ride	opus-helper	sure	clears velocity, starts SKATEBOARDSCORE, sets the special command, change_action(48), Ride
+002eb920	skateboard_play_motion	opus-helper	sure	skateboard_motion_change(n, 1, f); clears flag 1 when the action is 0x31 (trap command)
+002eba30	skateboard_change_motion_252_stop	opus-helper	sure	change_motion 252 at 8.0 and clears the velocity
+002ebac0	skateboard_set_speed_motion_254	opus-helper	sure	sets both speeds to 20.0 and the big turn angle, change_motion 254 at 4.0
+002ebc00	Ts__ACTION_SKATEBOARD__jump	opus-helper	sure	jump slot of the ACTION_SKATEBOARD vtable (between end and jump_height, before Ts__ACTION_SKATEBOARD__fall)
+002ec960	skateboard_edge_start_on_path	opus-helper	sure	resets the path pointer to the object position, SKATEBOARDEDGE::Start, change_action(61)
+002ed2b0	Ts__TRINITY_SHOT_OBJ__ctor	opus-helper	likely	MASSOBJ base ctor, installs vtable D_00363758 and stores the singleton D_00363748 used by TRINITY_SHOT_OBJ::Start/Ensure
+002ed300	Ts__TRINITY_SHOT_OBJ__ctor_2	opus-helper	likely	second clone of the same constructor
+002ed508	Ts__TRINITY_SHOT_EFFECT__setup	opus-helper	likely	obj_init_from_src, field_50, YS::TARGET ctor at +100; next to Ts__TRINITY_SHOT_EFFECT__init
+002ed558	Ts__TRINITY_SHOT_EFFECT__setup_2	opus-helper	likely	clone of the same setup; called with Ts::TRINITY_SHOT_EFFECT::PhaseMain
+002ed720	trinity_shot_effect_tick_timer	opus-helper	sure	field_58 -= D_00349e10 (frame step); called from the trinity shot effect update
+002ed8c0	trinity_shot_effect_callback	opus-helper	likely	forwards to u_call4_002ed830; stored as the effect callback
+002eda10	Ts__SKATEBOARDSCORE__ctor	opus-helper	sure	zeroes the count and registers the instance D_003637d0; called by Ts__SKATEBOARDSCORE__Start after the alloc
+002eda30	Ts__SKATEBOARDSCORE__clear_instance	opus-helper	sure	clears the instance pointer D_003637d0
+002ede48	action_adjust_height_to_floor	opus-helper	sure	moves out.y one step toward the target height above the floor (Ts__ACTION_LIB__HeightFromFloor)
+002ee8a8	view_init_wrapper	opus-helper	sure	calls ViewInit(p, a, b)
+002ef7c8	qwbuf_select_by_pause	opus-helper	sure	qwbuf_use_ram when MenuSound::isPauseActive, else qwbuf_use_scratchpad
+002f0598	friend_fly_jump_toward	opus-helper	sure	prepare_jump with the given vector then change_action(63)
+002f05d8	friend_fly_jump_up	opus-helper	sure	prepare_jump_height then change_action(63)
+0031a1a0	treasure_record_operator_assign	opus-helper	likely	field copy including dk__TREASURE_INFO_BASE__operator_assign of the sub-object (W1622A::operator=)
+0031acc0	dk__Sprite__dtor_2	opus-helper	sure	dtor slot of a dk_Sprite-derived vtable: sets D_00347e60, YI::SEQUENCE dtor at +24, resets D_00347f98
+0031ad00	dk__Sprite__dtor_delete_2	opus-helper	sure	same body then frees through the dk allocator
+0031ae58	bar_collect_type25_entries	opus-helper	sure	stores the bar, counts type-25 entries and copies their field_8 (and type 24 when present) into the table
+0031b7c8	dk__RectParamBase__dtor_delete	opus-helper	sure	slot 1 of D_00348698 (dk::RectParamBase vtable): resets the vtable and calls operator delete; E3 agrees
+0031b8f0	rect_abstract_dtor_delete	opus-helper	likely	deleting dtor in an abstract rect vtable (0x3486f0, __cxa_pure_virtual draw): RectParamBase vtable then operator delete
+0031ba88	rect_abstract_dtor_delete_b	opus-helper	likely	deleting dtor in abstract vtable D_00348d58 (__cxa_pure_virtual draw)
+0031bab8	rect_sprite_2_dtor	opus-helper	sure	slot 0 of D_00349d90 (draw rect_sprite_draw_packet_2): sets the vtable, calls the base dtor
+0031bb28	dk__Rect__dtor_delete	opus-helper	likely	deleting dtor in the vtable whose draw slot is dk__Rect__drawPacket (0x349b24)
+0031bb58	rect_abstract_dtor_delete_c	opus-helper	likely	deleting dtor in abstract vtable D_00349b40 (__cxa_pure_virtual draw)
+0031bb78	rect_sprite_2_dtor_delete	opus-helper	sure	slot 1 of D_00349d90 (draw rect_sprite_draw_packet_2)
+0031bba8	rect_sprite_3_dtor_delete	opus-helper	sure	deleting dtor in the vtable with rect_sprite_draw_packet_3
+0031bbd8	rect_subclass_dtor_delete	opus-helper	likely	deleting dtor in the vtable 0x349dd4 that reuses dk__Rect__drawPacket
+0031bc08	rect_sprite_dtor_delete	opus-helper	sure	deleting dtor in the vtable with rect_sprite_draw_packet
+0031bc38	rectscis_dtor_delete	opus-helper	sure	deleting dtor in the vtable with rectscis_draw_packet
+0031c0b8	dk__INFO_BASE__dtor_delete	opus-helper	likely	deleting dtor slot of the vtable with dk__INFO_BASE__update and dk__Obj2D__draw
+0031cd50	dk__Sprite__dtor_3	opus-helper	sure	sets D_00347e60 (dk_Sprite_vtable), YI::SEQUENCE dtor at +24, resets D_00347f98
+0031d770	dk__BILLBOARD_BASE__dtor_delete	opus-helper	likely	deleting dtor slot of the vtable with dk__BILLBOARD_BASE__update and dk__Obj2D__draw
+0031d7c0	dk__BILLBOARD_GUIDE__dtor_delete	opus-helper	likely	deleting dtor of the billboard vtable after BILLBOARD_DISABLE_REASON (own draw 0x15ab70); E3 sim-sandwich BILLBOARD_GUIDE
+0031d978	dk__BILLBOARD_PLACE_M__dtor_delete	opus-helper	sure	deleting dtor slot of the vtable with dk::BILLBOARD_PLACE_M::draw
+0031e2c0	zero_one_word_b	opus-helper	sure	stores 0 to the first word
+0031e2c8	list_unlink_off40_b	opus-helper	sure	unlinks a node from a singly linked list (first/last), next pointer at +0x28
+0031ea80	YS__WEAPON__dtor_delete	opus-helper	likely	slot 1 of D_0034ed18, the vtable installed by YS__WEAPON__WEAPON; SE nodes, VOICE, OBJ base, free
+0031eb18	obj_show_shadow_clear_flags	opus-helper	sure	clears flag 0x100, YS__OBJ__show_shadow, clears flag 0x400
+0031eb68	YS__ENEMY__dtor	opus-helper	likely	slot 0 of D_0034ed78, the vtable installed by YS__ENEMY__ENEMY
+0031ebb0	YS__ENEMY__dtor_delete	opus-helper	likely	slot 1 of D_0034ed78; same body then area_free
+0031ee68	list_unlink_off192	opus-helper	sure	singly linked list unlink, next pointer at +0xc0
+0031eed8	YS__SAVEPOINT__dtor	opus-helper	likely	slot 0 of D_003502d8, the vtable installed by YS__SAVEPOINT__SAVEPOINT
+0031ef58	YS__SAVEPOINT__dtor_delete	opus-helper	likely	slot 1 of D_003502d8; same body then free
+0031f168	entry_pool_next_unused	opus-helper	sure	returns the next of 64 entries after p whose index is not in the manager's used list, or 0
+0031f340	YS__FIELDOBJ__dtor_delete	opus-helper	likely	slot 1 of D_00350910, the vtable installed by YS__FIELDOBJ__FIELDOBJ
+0031fb78	ys_window_set_tail	opus-helper	sure	forwards to YS__WINDOW_BASE__set_tail on the window's tail member (window vtable slot)
+0031fd60	ys_window_set_tutorial_part	opus-helper	sure	forwards to ys_window_tutorial_part_set on member +0xb6c (window vtable slot)
+0031fdb0	slist_insert_after	opus-helper	sure	inserts node n after `after` (or at the head when 0) in a head/tail singly linked list
+0031fe00	list_unlink_off124	opus-helper	sure	singly linked list unlink, next pointer at +124
+003200c0	index_pool_init16	opus-helper	sure	fills 16 index slots at +640 with 0..15 and sets the count to 16
+003200f0	YS__ZAKO__dtor	opus-helper	likely	slot 0 of D_00350e98, the vtable installed by YS__ZAKO__ZAKO
+00320118	YS__ZAKO__dtor_delete	opus-helper	likely	slot 1 of D_00350e98; same body then free
+003201e8	list_unlink_off24	opus-helper	sure	singly linked list unlink, next pointer at +24
+00320418	index_pool_init8	opus-helper	sure	fills 8 index slots at +160 with 0..7 and sets the count to 8
+00320468	list_unlink_off2232	opus-helper	sure	singly linked list unlink, next pointer at +2232
+003207a0	YS__PRIZEBOX__dtor	opus-helper	likely	slot 0 of D_003512e8, the vtable installed by YS__PRIZEBOX__PRIZEBOX
+003207c8	YS__PRIZEBOX__dtor_delete	opus-helper	likely	slot 1 of D_003512e8
+00320938	YS__ACTION_FLYTORNADO__calc_movement	opus-helper	likely	calc_movement slot after YS__ACTION_FLYTORNADO__control; calls YS__ACTION_TORNADO__CalcMovement and returns out
+00320968	YS__SHOPPOINT__dtor	opus-helper	likely	slot 0 of D_003513a8, the vtable installed by YS__SHOPPOINT__SHOPPOINT
+003209e8	YS__SHOPPOINT__dtor_delete	opus-helper	likely	slot 1 of D_003513a8
+00320c58	YS__LARGEZAKO__dtor	opus-helper	likely	slot 0 of D_00351580, the vtable installed by YS__LARGEZAKO__LARGEZAKO
+00320c80	YS__LARGEZAKO__dtor_delete	opus-helper	likely	slot 1 of D_00351580
+00320da8	YS__CROWD_M_EX760__dtor	opus-helper	likely	slot 0 of D_00351cd8, the vtable installed by YS__CROWD_M_EX760__CROWD_M_EX760
+00320e20	YS__CROWD_M_EX760__dtor_delete	opus-helper	likely	slot 1 of D_00351cd8
+003215a8	YS__LMPLAYER__dtor_delete	opus-helper	likely	slot 1 of D_003524b8, the vtable installed by YS__LMPLAYER__LMPLAYER; frees at the end
+00321648	YS__MISSION_GAUGE__dtor_delete	opus-helper	sure	slot after YS::MISSION_GAUGE::~MISSION_GAUGE in YS_MISSION_GAUGE_vtable: destroy then operator delete
+003218c8	YS__ENEMYBASE__dtor	opus-helper	likely	slot 0 of D_00352878, the vtable installed by YS__ENEMYBASE__ENEMYBASE
+00321910	YS__ENEMYBASE__dtor_delete	opus-helper	likely	slot 1 of D_00352878
+00323ad0	zero_20_words	opus-helper	sure	stores 0 to 20 words
+00323bf0	Tz__LaySeqMess__dtor	opus-helper	likely	dtor slot just before Tz__LaySeqMess__dtor_delete in the same vtable (Sprite dtor body)
+00324380	sprite_message_grid_4x2_ctor	opus-helper	sure	constructs 4 x 2 SpriteMessage-vtable sprites (Obj2D, Sprite, sequence, vtable D_00347e40)
+00324448	sprite_message_grid_10x2_ctor	opus-helper	sure	constructs 10 x 2 SpriteMessage-vtable sprites (same inline ctor)
+00324710	zero_one_word_c	opus-helper	sure	stores 0 to the first word
+00324750	offset_table_get_u16	opus-helper	likely	returns the 16-bit value of entry idx (idx -1: first valid entry) through the offset table, or -1
+00324808	worldmap__Obj__dtor	opus-helper	likely	slot 0 of D_00361810, the vtable installed by worldmap__Obj__ctor
+00324898	worldmap__Obj__dtor_delete	opus-helper	likely	slot 1 of D_00361810
+00324d50	YI__SPRITE__copy_ctor	opus-helper	likely	installs YI_SPRITE_vtable D_0035eae8 then copies every field from the source
+00325700	Ts__TRINITY_SHOT_OBJ__dtor	opus-helper	likely	slot 0 of D_00363758, the vtable installed by Ts__TRINITY_SHOT_OBJ__ctor
+00325780	Ts__TRINITY_SHOT_OBJ__dtor_delete	opus-helper	likely	slot 1 of D_00363758
+001e0cb8	ryj_laser_init_index	opus-helper	likely	stores the laser index (a1) at +0x20 and clears +0x24/+0x28; LAST_XEMNUS_LASER__init calls it for each 48-byte laser with i
+001e0d08	ryj_laser_set_matrix_pos	opus-helper	likely	writes v xyz into row 3 (m[12..14]) of the laser's 64-byte matrix in D_00352bd0->arr[idx]
+001e0d68	ryj_laser_set_matrix_dir	opus-helper	likely	writes v xyz into row 2 (m[8..10]) of the laser's matrix; called with laser+16 (direction)
+001e0de8	ryj_laser_copy_entry_rows	opus-helper	likely	copies the two matrix rows from entry64_by_field32 / _b into the item, zeroing w; called for each item in LAST_XEMNUS_LASER__setup
+001e0e40	ryj_laser_set_state1	opus-helper	sure	sets RyjLaser state = 1 (fade-in state of ryj__LASER__exec_state)
+001e0f90	ryj_laser_add_part_set_state5	opus-helper	likely	adds a part at the laser matrix to the manager's 200-part list (func_001e26b8) then state = 5, timer = 0
+001e0fd0	ryj_laser_is_state_1_to_3	opus-helper	sure	returns RyjLaser state in 1..3
+001e0fe0	ryj_laser_state0_idle	opus-helper	sure	empty handler for case 0 of ryj__LASER__exec_state
+001e0fe8	ryj_laser_state1_ramp_up	opus-helper	likely	case 1 of ryj__LASER__exec_state: raises the slot byte by 10 per call; state 2 when it saturates
+001e1068	ryj_laser_state2_wait	opus-helper	sure	empty handler for case 2 of ryj__LASER__exec_state
+001e1160	ryj_laser_scatter_random_dir	opus-helper	likely	reverses the laser direction, tilts it down by rand 0.5..1 and rotates Y by +-10 degrees, sets it, then state 4
+001e1638	ryj_laser_state4_move_timed	opus-helper	sure	case 4 of ryj__LASER__exec_state: ryj__LASER__move, after 30 frames state 6
+001e1698	ryj_laser_state5_clear	opus-helper	sure	case 5 of ryj__LASER__exec_state: clear_entry_field60 then state 0
+001e16c0	ryj_laser_state6_reset	opus-helper	sure	case 6 of ryj__LASER__exec_state: resets matrix rows; state 1 if the manager is attacking, else 0
+001e1d20	ryj_xlaser_state1_activate_lasers	opus-helper	sure	case 1 of LAST_XEMNUS_LASER__exec_state: sets one laser to state 1 every 0.25 frames, then manager state 2
+001e1df0	ryj_xlaser_state2_wait	opus-helper	sure	empty handler for case 2 of ryj__LAST_XEMNUS_LASER__exec_state
+001e1df8	ryj_xlaser_state3_wait_attack	opus-helper	sure	case 3 of LAST_XEMNUS_LASER__exec_state: after 20 frames resets timers and sets state 4 (exec_attack)
+001e2130	ryj_xlaser_state5_attack_all	opus-helper	sure	case 5 of LAST_XEMNUS_LASER__exec_state: when every laser is in state 2 calls ryj__LASER__attack on all, state 6
+001e21f0	ryj_xlaser_state6_wait	opus-helper	sure	empty handler for case 6 of ryj__LAST_XEMNUS_LASER__exec_state
+001e23b0	ryj_xlaser_pos_list_a_add	opus-helper	likely	fills the first free entry of the 10-entry list at manager+0 (flag byte +12) with a position, random byte, life 30
+001e2660	ryj_xlaser_pos_list_b_add	opus-helper	likely	fills the first free entry of the 10-entry list at manager+160 (flag byte +172) with a position, life 30
+001e26b8	ryj_xlaser_parts_add	opus-helper	likely	fills the first free entry of the 200-entry parts list (manager+0x140) with a position, random byte, life 60
+001e2760	ryj_xlaser_slot_byte60_ptr	opus-helper	likely	returns &mng->slots[idx] + 60 (64-byte slots)
+001e2778	ryj_xlaser_is_attacking	opus-helper	sure	returns manager state in 4..5 (exec_attack / attack_all)
+001e2aa0	ryj_xlaser_set_state3	opus-helper	sure	sets the LAST_XEMNUS_LASER manager (D_00352bd0) state 3 and clears its timer
+001e2ac0	ryj_xlaser_set_state7	opus-helper	sure	sets the LAST_XEMNUS_LASER manager state 7 (stop_se)
+001e2b78	ppp_alloc_bd	opus-helper	sure	one-line wrapper: pppAlloc(bd)
+001e2bc8	ppp_init_dma_subsystems	opus-helper	sure	calls func_0020dde8 (gif dma + spr reset), 0020de30, 0020df70, 0020e960 in turn; called from the ppp init
+001e2c00	ppp_part_mng_free_checked	opus-helper	sure	asserts "pMng != NULL" (partMng.c:357) then ppp_part_mng_free_all
+001e2c90	dpd_relocate_rsd_texp_clutp	opus-helper	sure	moves TEX0 texp/clutp of rsd records; asserts TEXNORMAL_START/CLUT_END bounds and "unknown ptype." (partMng.c)
+001e3040	dpd_relocate_shape_texp_clutp	opus-helper	sure	moves TEX0 texp/clutp of shape records by shTexpNew/shClutpNew; asserts the TEXNORMAL/CLUT bounds (partMng.c)
+001e38f8	dpd_set_shape_tex	opus-helper	likely	for each shape whose use-bit is set, relocates its texp/clutp (dpd_relocate_shape_texp_clutp); E3 signature dpd_set_shape_tex(int*,u_char*,short,short) matches
+001e3a88	dpd_set_rsd_tex	opus-helper	likely	for each rsd whose use-bit is set, relocates its texp/clutp (dpd_relocate_rsd_texp_clutp)
+001e3c18	dpd_set_object_tex	opus-helper	likely	walks list item 2 of the mng and calls dpd_set_shape_tex then dpd_set_rsd_tex with the mng texp/clutp
+001e3c98	dpd_set_shape_data	opus-helper	sure	registers shapes into the 128-entry shape table D_00353e48; asserts "nShpNo < MAX_SHP" / "shape data is over!"
+001e3e48	dpd_set_rsd_data	opus-helper	sure	registers rsd records into D_00352c48; asserts "shRsdNo < MAX_RSD" / "rsd data is over!"
+001e4028	dpd_set_vsf_data	opus-helper	sure	registers vsf records into D_00354248; asserts "vsfno < MAX_VSF" / "vsf data is over!"
+001e41e0	dpd_set_object_data	opus-helper	likely	takes the mng and calls dpd_set_shape_data, dpd_set_rsd_data, dpd_set_vsf_data on its lists; E3 dpd_set_object_data(_pppMngSt*)
+001e4248	dpd_set_monochrome_clut_data	opus-helper	sure	turns 256/16-entry CLUTs (fmt 19/20) grey with 0.3/0.59/0.11
+001e4320	dpd_set_monochrome_model_data	opus-helper	sure	turns every model's vertex colours grey (0.3/0.59/0.11); asserts "0 == (int)model % 16"
+001e4f00	dpd_set_monochrome_all	opus-helper	sure	chains dpd_set_monochrome_clut_data, dpd_set_monochrome_rsd_data, dpd_set_monochrome_model_data over the data list
+001e6038	ppp_part_dec_timers	opus-helper	likely	obj_dec_timer on the ten timers at +176..+320; called by pppPartCalc
+001e6b00	ppp_part_mng_clear	opus-helper	likely	memset 336 bytes of a pppPartMng and sets default scale/colour 1.0 fields
+001e6d28	ppp_set_pause	opus-helper	likely	sets D_01d9ea9c, the flag that stops pppPartCalc / part draw
+001e7878	ppp_mng_run_pre_exec_handlers	opus-helper	likely	calls each handler fn of the mng; called before pppRunPartExec and pppRunPartDraw
+001e7948	ppp_node_run_restart_handlers	opus-helper	likely	writes each entry's start value and calls its vtable slot 0x20; called when a part node restarts
+001e79f0	ppp_item_run_add_handlers	opus-helper	likely	writes each entry's start value and calls its vtable slot 0x1c; called when an item is inserted
+001ea458	ppp_create_child_pobject_u16	opus-helper	likely	creates a pppPObject from emitter b->emit, sets its owner, stores a u16 into its work
+001eff30	ppp_point_loop_init	opus-helper	sure	lazy init of the pppPointLoop work (stores arg, zeroes xyz); called only from pppPointLoop
+001f0080	ppp_angle_loop_init	opus-helper	sure	lazy init of the pppAngleLoop work; called only from pppAngleLoop
+001f02b0	ppp_scale_loop_init	opus-helper	sure	lazy init of the pppScaleLoop work; called only from pppScaleLoop
+001f0430	ppp_draw_mdl_loop_init	opus-helper	sure	lazy init of the pppDrawMdlLoop work; called only from pppDrawMdlLoop
+001f0868	ppp_draw_mdl_loop_z_init	opus-helper	sure	lazy init of the pppDrawMdlLoopZ work; called only from pppDrawMdlLoopZ
+001f1248	shipoly_spline_solve	opus-helper	likely	VU0 spline coefficient solve (SPLINE_SOLVE macro, scratchpad work); used by drawShipoly code
+001f1408	shipoly_spline_eval	opus-helper	likely	VU0 cubic spline evaluate at t between segment i and i+1
+001f1488	shipoly_line_ends	opus-helper	likely	two ends (+-h/2 on Y) through the model matrix, then transformed by mode 0..3
+001f1728	shipoly_transform_by_mode	opus-helper	likely	copies a vector and multiplies by the mode's matrices (0 none, 1 world, 2 parent, 3 world+ref)
+001f6868	ke_born_rnd_vec2_angle	opus-helper	likely	atan2-style angle of a 2D vector; returns 0 for a zero vector
+001f6eb8	ke_born_pt_vec2_angle	opus-helper	likely	same atan2-style 2D angle helper (copy next to KeBornPtCmlp); returns 0 for a zero vector
+00201978	ryj_shipoly_spline_solve	opus-helper	likely	SPLINE_SOLVE with 32 work quads; in the pppRyjDrawShipoly unit
+00201b30	ryj_shipoly_spline_eval	opus-helper	likely	VU0 cubic spline evaluate at t; pppRyjDrawShipoly unit
+00201bb0	ryj_shipoly_line_ends	opus-helper	likely	two ends (+-h/2) through the matrix; pppRyjDrawShipoly unit
+00201ca0	ryj_shipoly_uv_rect	opus-helper	likely	texture x/w/y/h from size codes (4096/2048/1024); pppRyjDrawShipoly unit
+00201d60	ryj_shipoly_build	opus-helper	likely	builds the trail: spline solve/eval, line ends, uv rect; pppRyjDrawShipoly unit
+002029e8	ryj_shipoly_bone_spline_solve	opus-helper	likely	SPLINE_SOLVE with 128 work quads; pppRyjDrawShipolyBone unit
+00202ba0	ryj_shipoly_bone_spline_eval	opus-helper	likely	VU0 cubic spline evaluate at t; pppRyjDrawShipolyBone unit
+00202c20	ryj_shipoly_bone_uv_rect	opus-helper	likely	texture x/w/y/h from size codes; pppRyjDrawShipolyBone unit
+00202ce0	ryj_shipoly_bone_build	opus-helper	likely	builds the bone trail with spline solve/eval and uv rect; pppRyjDrawShipolyBone unit
+00203408	ryj_shipoly_bone_update_samples	opus-helper	likely	allocates pVal->pvecSmp history and records samples, then ryj_shipoly_bone_build ("ryjProg/pppRyjDrawShipolyBone.c")
+00203a88	megabirth_rand_spread_s8	opus-helper	likely	same body as rand_spread_s8: (n*2)*vu_rand - n/2 as s8; copy in the pppRyjMegaBirth unit
+0020a000	megabirth_filter_rand_spread_s8	opus-helper	likely	same body as rand_spread_s8; copy in the MegaBirthFilter unit (next to birth)
+0020b458	megabirth_model_filter_rand_spread_s8	opus-helper	likely	same body as rand_spread_s8; copy in the MegaBirthModelFilter unit (next to birth_2)
+00203b48	megabirth_birth	opus-helper	likely	7-arg particle birth in the pppRyjMegaBirth unit (E3 birth(_pppPObject*,VRyjMegaBirth*,PRyjMegaBirth*,VColor*,_PARTICLE_DATA*,_PARTICLE_WMAT*,_PARTICLE_COLOR*) 
+00204850	megabirth_calc	opus-helper	likely	per-particle step (V,P,PARTICLE_DATA,VColor,PARTICLE_COLOR shape = E3 calc(VRyjMegaBirth*...)); pppRyjMegaBirth unit
+00204bd0	megabirth_update	opus-helper	likely	calls megabirth_calc on live particles and megabirth_birth for new ones; called when the emitter is on
+00207350	megabirth_model_birth	opus-helper	likely	particle birth in the MegaBirthModel unit (6 args like E3 birth(VRyjMegaBirthModel*,...)); uses vu0_rand01/rand_spread_s8
+00208298	megabirth_model_calc	opus-helper	likely	per-particle step (wind,P,PARTICLE_DATA,VColor,PARTICLE_COLOR); MegaBirthModel unit
+002086e0	megabirth_model_update	opus-helper	likely	calls megabirth_model_calc and megabirth_model_birth; called after megabirth_model_can_update
+00207308	megabirth_model_can_update	opus-helper	likely	returns 0 unless the emitter buffers the descriptor asks for were allocated; gates megabirth_model_update
+00208a30	megabirth_model_set_matrix	opus-helper	likely	7-arg particle matrix build (view, in, param, data, wmat, save, flag); E3 set_matrix(...,PRyjMegaBirthModel*,...) matches
+0020a510	megabirth_filter_emit	opus-helper	likely	clears the particle work and calls birth (MegaBirthFilter) for new particles
+0020ab48	megabirth_filter_update	opus-helper	likely	calls init_param and megabirth_filter_emit; called when the MegaBirthFilter emitter is on
+0020bdb0	megabirth_model_filter_emit	opus-helper	likely	clears the particle work and calls birth_2 (MegaBirthModelFilter) for new particles
+0020bef8	megabirth_model_filter_calc	opus-helper	likely	per-particle step (src, dst, colour) in the MegaBirthModelFilter unit
+0020c580	megabirth_model_filter_update	opus-helper	likely	calls megabirth_model_filter_calc and megabirth_model_filter_emit; called when the emitter is on (distance check)
+0020e9f8	ppp_fog_set_range	opus-helper	sure	computes the fog scale/offset from near/far into D_00359110; pppSetFogParam is a one-line call to it
+0020ea48	ppp_fog_set_color	opus-helper	sure	stores three colour bytes at D_00359150; pppSetFogColor is a one-line call to it
+0020ea70	ppp_fog_set_clamp	opus-helper	sure	stores two clamp bytes in D_00359110; pppSetFogClamp is a one-line call to it
+0020f1e0	ppp_model_make_packet	opus-helper	sure	builds a model packet by flags (0x80/0x300/4 pick one of six builders); prints "MODEL: PACKET OVER! size:%d" when out of space
+0021efa8	ke_shp_anim_init	opus-helper	likely	sets the shape anim state: flag byte 0, frame = header field_12
+0021efc0	ke_shp_anim_step	opus-helper	likely	advances the shape anim time by 0x200 and steps frames; loops when the frame flag 0x80 is set
+0021f908	ke_osc_set_init	opus-helper	likely	initialises each element with ke_shp_anim_init and, unless flag 1, seeds values with a 16-bit LCG (sd*2061+7)/65535
+0021cdd0	shape_build_sprite_packet	opus-helper	sure	copies the sprite words to scratchpad and builds the DMA ref chain; asserts "sh->counter <= MAX_SHP_SPRITE" (draw/shape.c)
+002222b8	KeThCp_Draw	opus-helper	likely	walks a KeThCp list on DMA channel 2 with two u64 GS words (Alpha, Test); E3 KeThCp_Draw(...,u_qword**,ULONGLONG Alpha,ULONGLONG Test), sits between KeThCp_Upda
+00222aa8	clut256_fill_gradient	opus-helper	sure	fills a 256-entry swizzled CLUT: solid colour up to pos then a VU0 gradient between colB and colA
+00222d40	ppp_draw_model_with_flags	opus-helper	likely	draws model entry idx with colour, z/x/y and flag bits through ppp_model_make_packet
+002236d0	megabirth_user_ctrl_draw_shapes	opus-helper	likely	shape draw (spr buffers, func_0021cdd0) called from pppRyjDrawMegaBirthUserCtrl
+00223af8	megabirth_user_ctrl2_draw_shapes	opus-helper	likely	shape draw called from pppRyjDrawMegaBirthUserCtrl2 (shape case)
+00224358	megabirth_user_ctrl2_draw_models	opus-helper	likely	model draw via ppp_model_make_packet called from pppRyjDrawMegaBirthUserCtrl2 (model case)
+00223e98	megabirth_user_ctrl3_draw_shapes	opus-helper	likely	shape draw with count/scale/len called from pppRyjDrawMegaBirthUserCtrl3
+001e2b90	ppp_send_pri_lists_if_any	opus-helper	likely	if the packet pointer D_01d9eaa8 is set, sends the priority DMA lists (dma_pri_list_send) and calls func_0020df70; used by pppPartDraw
+0020dde8	ppp_gif_spr_init	opus-helper	sure	gif_dma_chan_init then spr_alloc_reset; first call of ppp_init_dma_subsystems
+0020edd0	ppp_data_relocate	opus-helper	likely	turns the offset tables of a data header (counts at +0x42..) into pointers by adding the source base
+0020efe8	ppp_data_relocate_inplace	opus-helper	sure	ppp_data_relocate(a0, a0 + *(a0+60))
+00224f38	musical_create_print_task	opus-helper	likely	creates a task with sa__printTaskFinalizer and a musical_input_new object; called per input type
+00225788	event_read_bgm_and_wave	opus-helper	sure	event command 47: initBgmMemory, requests the BGM file and then its wave file through free read_wk entries
+00225aa8	event_is_waiting	opus-helper	likely	returns 1 while D_0035daec / D_0035daed are set or func_00225a68 says so; gates the event frame advance
+00225d30	event_update_frame	opus-helper	likely	checkEnd, then unless waiting advances the event frame by the frame time or jumps to the next jump frame
+00226050	event_jump_list_add	opus-helper	sure	event command 36: stores the command in the first free slot of the 64-entry list D_0035dd08 (read by the jump-mode lookup)
+00226ce8	event_end_finish	opus-helper	likely	ends the movie, waits for the cache buffer flush and finishes the event; run as a thread or directly by event_end_begin
+00226dc8	event_end_begin	opus-helper	likely	sets event state 4, frees event audio and SE, then runs event_end_finish on a new thread or directly
+00226ea0	event_end_now	opus-helper	likely	clears D_0035de27, sets event state 4 and calls sa__EVENT__event_end_sub(0)
+00226f20	event_set_target_frame	opus-helper	likely	stores the target frame; zero resets the frame counter, otherwise counter -2 and jump index -1
+002272a8	event_set_state_ready	opus-helper	sure	sets the event state D_0035db10 to 2 (event_ctrl waits for state 2 before starting)
+00227950	event_free_read_wk_task	opus-helper	likely	task: frees read_wk entries with the task's key, kind 1, sub 4, then TASK__kill
+00228618	musical_create_score_displays	opus-helper	likely	allocates two 6-digit sa::MUSICAL_SCORE objects (score and second counter)
+00229370	musical_score1_new	opus-helper	likely	allocates the MUSICAL_SCORE1 object with its 6 sequence elements and calls sa__MUSICAL_SCORE1__init
+0022c758	event_mission_effect_is_alive	opus-helper	likely	returns 1 while the PAX group D_0035de88 is still listed by ryj__PAX__each_group; next to set_bin_seq_mission_effect
+0022e0a8	event_effect_is_alive	opus-helper	likely	returns 1 while the work's PAX group is still listed by ryj__PAX__each_group
+0022e330	event_effect_wk_find	opus-helper	likely	finds the effect work with the given key in the 96-entry table D_0035dcf4
+0022f928	event_hermite_eval	opus-helper	sure	cubic Hermite interpolation (2,-2,1,1 / -3,3,-2,-1 basis) of two points and two tangents
+0022fb98	event_bspline_eval	opus-helper	sure	uniform cubic B-spline interpolation (1/6 basis) of four points
+0022fe08	event_spline_eval_segment	opus-helper	likely	evaluates spline segment idx at t with event_hermite_eval or event_bspline_eval
+002302c0	event_spline_path_eval	opus-helper	likely	evaluates the path position at t (event_spline_eval_segment) and the facing rotation (calc_rot_y_toward)
+00230838	event_spline_list_add	opus-helper	sure	event command 29: stores the command in the first free slot of the 64-entry spline list
+00232398	event_audio_list_request	opus-helper	sure	event command 35: set_audio_data then requests a read_wk for each audio entry
+00232e18	event_motion_wk_find	opus-helper	likely	finds the used (!= -1) motion work with the given id in the table at D_0035dcf8
+00232e60	event_motion_wk_get_free	opus-helper	sure	returns the first free (-1) 64-byte motion work in D_0035dcf8
+00232ea0	event_motion_wk_setup	opus-helper	likely	fills a motion work from the command (frames *2, ids) and marks it active
+00233580	yi_reset_all	opus-helper	likely	calls the YI resets in turn (image freeze, image cache, sprite, sequence, ...) and YI__VIBRATION__Reset
+00234720	mcard_queue_delete_ex0	opus-helper	sure	YI__MCARD__queue_delete_ex(a, 0, b, c, d)
+00236cc0	yi_image_freeze_entry_ptr	opus-helper	likely	returns base + table[idx].offset of the image freeze data; next to YI::IMAGE_FREEZE::GetImage
+00237278	yi_sprite_reset	opus-helper	likely	empty function in the YI reset list (yi_reset_all), in the YI::SPRITE unit between dtor_delete and set-up
+00237280	yi_sprite_attach_data	opus-helper	likely	points the sprite at the header's tables, sets defaults, SetNormalMode, group 0, rotate 0, scale 1, draw Z 0
+00237698	yi_sprite_select_group	opus-helper	likely	if group n differs, stores it and sets the current entry pointer and count from the group table
+00237680	yi_sprite_select_group_thunk	opus-helper	sure	one-line call to yi_sprite_select_group
+00239230	yi_sprite_advance_time	opus-helper	sure	time += frame_time * speed (+0x48 += D_00349e14 * +0x44)
+00239af8	yi_sequence_get_last_frame	opus-helper	likely	last frame index: GetAllFrame - 1, clamped by the range's loop field
+00239bb8	yi_sequence_get_total_time	opus-helper	sure	GetAllFrame * frame time * speed
+00239cf0	yi_sequence_is_empty	opus-helper	sure	returns 1 when the current range has no frames
+0023c5a0	yi_layout_get_last_frame	opus-helper	likely	YI__LAYOUT__GetAllFrame - 1, clamped by func_0023ca30
+00154100	dk_face_calc_image_buffer_addrs	opus-helper	likely	sums per-slot tex/clut sizes plus GAUGE_DRAW image sizes into two out params
+001544b0	gauge_enemy_reset_bar_visibility	opus-helper	likely	localHide all 16x2 bar sprites then localShow first field_3cd0
+001548a8	gauge_enemy_show_bars	opus-helper	likely	Obj2D::localShow on up to n of 16 bar sprites
+00154cd0	gauge_friend_set_hp_ring	opus-helper	likely	rate t -> Ft4Base::setRot and RectParam XY/size for ring i
+00154de8	gauge_friend_set_mp_ring	opus-helper	likely	(1-t) -> Ft4Base::setRot and RectParam for the MP ring
+00155300	gauge_friend_bind_owner	opus-helper	likely	GAUGE::getObj, FACE::reload, copies sheet value into hp fields
+001554c0	gauge_friend_wait_appear	opus-helper	likely	sets done flag on command skip (setNum base sq) or when sprite anim ends
+00155658	gauge_friend_update_hp_rings	opus-helper	likely	getHpRate and field_24/max into gauge_friend_set_hp_ring 1 and 2
+001556c0	gauge_friend_update_mp_ring	opus-helper	likely	getMpRate into gauge_friend_set_mp_ring
+00155758	gauge_player_calc_ring_params	opus-helper	likely	for n<60: angle n*k (FixRadian) and quarter-ring rect size/offset by n/20; returns 1 when n>=60
+00155830	gauge_player_calc_bar_params	opus-helper	likely	for n>=60: length (n-60)*3, scale/100, fixed angle; returns 1 when n<60
+00155ab0	gauge_player_set_bar_scale	opus-helper	likely	SEQUENCE::SetScaleY(v/100) on bar i, bar 9 also moves sprite offset
+00155b58	gauge_player_set_bar_scale_f	opus-helper	likely	float variant of gauge_player_set_bar_scale (SetScaleY, bar 9 offset -f*100)
+00155fc0	gauge_player_get_panel_sq_num	opus-helper	likely	returns sq 49/139/25 by owner sheet field_1af, used for GAUGE_ONE create and setNum
+00156010	gauge_player_sheet_mode_is_zero	opus-helper	likely	returns owner && sheet->field_1af == 0
+001560a8	gauge_player_calc_drive_bar_fill	opus-helper	likely	splits sheet drive value into per-bar size, remainder and full-bar count (returned)
+001564b0	gauge_player_create_overlay_sprite	opus-helper	likely	Sprite::create(7005, sq 27) at +1324 parented to bar sprite, then hides it
+00156540	gauge_player_show_overlay_sprite	opus-helper	likely	hide, setNum 27 on +1324 sprite, localShow when drive-in sq is 21
+001565a8	gauge_player_hide_overlay_sprite	opus-helper	likely	Obj2D::localHide on the +1324 sprite
+001570a0	gauge_player_mode_entered_4	opus-helper	sure	returns 1 when previous mode field_3cf0 != 4 and sheet field_1af == 4
+001570d0	gauge_player_mode_left_4	opus-helper	sure	returns 1 when previous mode field_3cf0 == 4 and sheet field_1af != 4
+00157100	gauge_player_mode_entered_3	opus-helper	sure	returns 1 when previous mode field_3cf0 != 3 and sheet field_1af == 3
+00157130	gauge_player_mode_left_3	opus-helper	sure	returns 1 when previous mode field_3cf0 == 3 and sheet field_1af != 3
+00154b80	gauge_enemy_end_thunk	opus-helper	sure	single call to dk__GAUGE_ENEMY__end
+001554a8	gauge_friend_cure_thunk	opus-helper	sure	single call to dk__GAUGE_FRIEND__cure
+0014f300	dk_information_alloc_layouts	opus-helper	likely	called by LAYER_MISSION::init; clearSlots then halloc+ctor TIMER, info window, NEXT_EXP, GET_MUNNY into globals
+0014f788	dk_timer_new	opus-helper	sure	allocates 6576 bytes via allocator vtable, TIMER ctor, then dk_timer_create_with_param
+00150648	dk_counter_release_alert_thunk	opus-helper	sure	single call to dk__COUNTER__releaseAlert
+00150660	dk_counter_reset_sprite_loops	opus-helper	likely	sets frame/alert sprite field_188 to 4/10 (dk__COUNTER__close sets them to -1)
+00150de0	dk_timer_create_with_param	opus-helper	sure	stores a5 in field_19a0 then dk__TIMER__create(..., -1)
+00151100	dk_timer_seq_param_is_one	opus-helper	likely	returns a1>0 && SEQUENCE::GetParamEx(+928)==1; sits before TIMER::update
+00151bd8	dk_mission_gauge_reset_sprite_loops	opus-helper	likely	sets frame/alert sprite field_188 to 4/10 (MISSION_GAUGE::close sets them to -1)
+00152508	levelup_info_create_message	opus-helper	likely	SpriteMessage::create(9000, Field2DD sqd, GAUGE_DRAW image) then pos_y and GetParamCr
+001525b8	levelup_info_create_q0_entry	opus-helper	likely	LEVELUP_INFO::update queue 0 handler: pair_get by mode table, stores fields, levelup_info_create_message
+00152990	levelup_info_create_q1_entry	opus-helper	likely	LEVELUP_INFO::update queue 1 handler: pair_get table 34a6b8, stores fields, levelup_info_create_message
+00152ab8	levelup_info_create_fixed_entry	opus-helper	likely	stores fields then levelup_info_create_message with sq 108
+00152718	levelup_info_draw_sub_message	opus-helper	sure	MESSAGEDRAW of field_1b8 at seq param X/Y+17 when field_1b8 != 0
+001527b8	levelup_info_draw_main_message	opus-helper	sure	MESSAGEDRAW of field_1b4 at given position
+00152910	levelup_info_draw_entry	opus-helper	sure	SpriteMessage::draw, LEVEL_UP::calcPos, main message, LEVEL_UP_SUMMON::draw, sub message
+00152a30	levelup_info_draw_entry_opt_summon	opus-helper	sure	as levelup_info_draw_entry but LEVEL_UP_SUMMON::draw only when field_1c0 != 0
+00152ae8	levelup_info_draw_entry_no_sub	opus-helper	sure	as levelup_info_draw_entry without the sub message
+001492d0	mapfile_get_bar27_data	opus-helper	sure	MapFile getter (8 bytes) returning the field loaded from BAR entry type 27; caller passes it to pointlight_init
+001492d8	mapfile_get_bar14_data	opus-helper	sure	MapFile getter returning the field loaded from BAR entry type 14; caller passes it to MapColor::setup (see naming_review: E3/object disagree, so behavior name)
+001492e8	mapfile_get_radar_data	opus-helper	sure	MapFile getter returning radar[i], loaded from the i-th BAR entry type 10
+001492f8	mapfile_get_bar24_data	opus-helper	sure	MapFile getter returning the field loaded from BAR entry type 24
+00149300	mapfile_get_bar25_data	opus-helper	sure	MapFile getter returning the field loaded from BAR entry type 25
+0014a238	softreset_task_request_stop	opus-helper	likely	sets D_00349269=1, which makes the soft-reset task loop (0014a310) return; zero_global_byte_b clears it at task start
+0014a258	softreset_task_stop_requested	opus-helper	likely	returns D_00349269, checked first in each soft-reset task iteration
+0014a268	softreset_should_pause	opus-helper	likely	returns ctarget_002b99a0()==1; sets the reset/pause state in the soft-reset task
+0014a290	softreset_can_resume	opus-helper	likely	returns ctarget_002b99a0()!=1 && cd_get_last_error()==0; clears the pause state in the soft-reset task
+0014a2c8	cd_disk_is_ready	opus-helper	sure	returns sceCdDiskReady(1) == 2 (libcdvd 002f79c8 prints "NEW DiskReady Call")
+0014a2f0	softreset_wait_frame	opus-helper	likely	u_call4_00167b08(0) then u_tail0_0014d060; called each loop of the soft-reset task while waiting
+0014a470	softreset_task_start	opus-helper	likely	clears flags then func_00102788(stack, 0, 0x1c908, soft-reset task 0014a310)
+00119b10	kn__Stitch__static_init_and_destroy	opus-helper	sure	gcc static init/destroy (a1==0xffff, a0 init flag); kn__Stitch__static_init tail-calls it with (1,0xffff)
+0013a240	dk__Obj2D__static_init_and_destroy	opus-helper	sure	gcc static init/destroy pattern; dk__Obj2D__static_init tail-calls it with (1,0xffff)
+0013df48	unit_0013a8b8__static_init_and_destroy	opus-helper	sure	gcc static init/destroy pattern; unit_0013a8b8__static_init tail-calls it with (1,0xffff)
+0014d530	unit_0014d298__static_init_and_destroy	opus-helper	sure	gcc static init/destroy pattern for unit_0014d298.cpp; 0014d640 tail-calls it with (1,0xffff)
+0014d640	unit_0014d298__static_init	opus-helper	sure	tail-calls unit_0014d298__static_init_and_destroy(1,0xffff)
+00158000	unit_00157688__static_init_and_destroy	opus-helper	sure	gcc static init/destroy pattern for unit_00157688.cpp; 00158030 tail-calls it with (1,0xffff)
+00158030	unit_00157688__static_init	opus-helper	sure	tail-calls unit_00157688__static_init_and_destroy(1,0xffff)
+00158988	unit_00158900__static_init_and_destroy	opus-helper	sure	empty gcc static init/destroy (jr ra) of src/yasui/libys/light.cpp unit; 00158990 tail-calls it
+00158990	unit_00158900__static_init	opus-helper	sure	tail-calls unit_00158900__static_init_and_destroy(1,0xffff)
+00158fd8	dk__BookCamera__static_init_and_destroy	opus-helper	sure	gcc static init/destroy pattern in bookcamera.cpp unit; 00159030 tail-calls it
+00159030	dk__BookCamera__static_init	opus-helper	sure	tail-calls dk__BookCamera__static_init_and_destroy(1,0xffff)
+001591e8	dk__LightCycleCamera__static_init_and_destroy	opus-helper	sure	gcc static init/destroy pattern in lightcyclecamera.cpp unit; 00159220 tail-calls it
+00159220	dk__LightCycleCamera__static_init	opus-helper	sure	tail-calls dk__LightCycleCamera__static_init_and_destroy(1,0xffff)
+00159728	unit_00159240__static_init_and_destroy	opus-helper	sure	gcc static init/destroy pattern for unit_00159240.cpp; 00159770 tail-calls it
+00159770	unit_00159240__static_init	opus-helper	sure	tail-calls unit_00159240__static_init_and_destroy(1,0xffff)
+00159c58	dk__TalkCamera__static_init_and_destroy	opus-helper	sure	gcc static init/destroy pattern in talkcamera.cpp unit; 00159cc0 tail-calls it
+00159cc0	dk__TalkCamera__static_init	opus-helper	sure	tail-calls dk__TalkCamera__static_init_and_destroy(1,0xffff)
+0015a768	dk__TargetCamera__static_init_and_destroy	opus-helper	sure	gcc static init/destroy pattern in targetcamera.cpp unit; 0015a7d0 tail-calls it
+0015a7d0	dk__TargetCamera__static_init	opus-helper	sure	tail-calls dk__TargetCamera__static_init_and_destroy(1,0xffff)
+0015d3f8	unit_0015cdb0__static_init_and_destroy	opus-helper	sure	empty gcc static init/destroy of unit_0015cdb0.cpp; 0015d400 tail-calls it
+0015d400	unit_0015cdb0__static_init	opus-helper	sure	tail-calls unit_0015cdb0__static_init_and_destroy(1,0xffff)
+0015d730	unit_0015d440__static_init_and_destroy	opus-helper	sure	gcc static init/destroy pattern for unit_0015d440.cpp; 0015d7e8 tail-calls it
+001443c0	dk__Octree__static_init_and_destroy	opus-helper	sure	gcc static init/destroy pattern (destroy path loops global array); dk__Octree__static_init tail-calls it
+0014ec40	dk__FPSCamera__static_init_and_destroy	opus-helper	sure	gcc static init/destroy in fpscamera.cpp unit (copies two rodata floats to globals); 0014ec98 tail-calls it
+0014ec98	dk__FPSCamera__static_init	opus-helper	sure	tail-calls dk__FPSCamera__static_init_and_destroy(1,0xffff)
+00113470	kn__Friend__static_init_and_destroy	opus-helper	sure	gcc static init/destroy of unit_001117d8.cpp globals; kn__Friend__static_init tail-calls it
+0010aef0	unit_0010aef0__static_init_and_destroy	opus-helper	sure	gcc static init/destroy pattern; unit_0010aef0__static_init tail-calls it
+00141100	unit_00141100__static_init_and_destroy	opus-helper	sure	gcc static init (nine float globals); unit_00141100__static_init tail-calls it with (1,0xffff)
+00149f30	dk__Area__static_init_and_destroy	opus-helper	sure	gcc static init in area.cpp unit: constructs global MapFile (jal dk__MapFile__MapFile); 00149f68 tail-calls it
+00149f68	dk__Area__static_init	opus-helper	sure	tail-calls dk__Area__static_init_and_destroy(1,0xffff)
+0014aed0	dk__Fade__static_init_and_destroy	opus-helper	sure	gcc static init/destroy of fade.cpp unit's global objects; 0014b110 tail-calls it
+0014b110	dk__Fade__static_init	opus-helper	sure	tail-calls dk__Fade__static_init_and_destroy(1,0xffff)
+0010cb50	kn_friend_set_command_target	opus-helper	likely	if obj: sets c32=a1, c30=2, clears flags, YS::TARGET::set_obj when changed, copies target to cmd_target; between setCommandAttack and setCommandItem
+0010cc80	kn_friend_can_attack_target	opus-helper	likely	returns !(flags_b7c&0x40) && is_active_enemy_target && YS::TARGET::can_attack
+0010d188	kn_friend_check_lost_target	opus-helper	likely	returns 1 if target cannot be attacked or LIMIT running, else dispatches the per-mode check through table D_00345ad0 (checkLostTarget_far is one entry)
+0010e6e0	kn_friend_check_step_3_heights	opus-helper	likely	YS::OBJ::check_step at 0.1 and 0.9 of height, and at 0.5 when those disagree
+0010eee8	kn_friend_clear_action_history	opus-helper	sure	zeros the 3-slot action history at +0xc54 then setLastAction(0,0)
+0010ef28	kn_friend_push_action_history	opus-helper	sure	shifts the 3-slot action history at +0xc54 and stores a1 as newest
+0010ef48	kn_friend_choose_action	opus-helper	likely	walks FriendPersonality action table (getActionTable/Size), skipping the repeated action, calling each entry's condition
+0010f448	kn_friend_check_action_conditions	opus-helper	likely	checks an action entry's requirements (kind, flags, ability, target can-attack, isInActionRange); returns 0 on any failure
+0010f600	kn_friend_can_attack_now	opus-helper	likely	kind 0 and flags_160&4 and kn_friend_can_attack_target
+0010fea0	kn_friend_get_repeated_action	opus-helper	likely	returns the action-history entry when all 3 slots are equal, else 0
+001111c8	kn_friend_roll_magic_flag	opus-helper	likely	clears flag 0x20 then sets it when getFRand() <= FriendPersonality::getMagicRatio scaled by hp ratio
+00112760	kn_friend_exchange_cf4	opus-helper	sure	stores a1 in field_cf4 and returns the old value
+00112c80	obj_exists_with_flag4	opus-helper	likely	returns obj && YS::OBJ::is_exist(obj) && (flags_588 & 4)
+001022c0	TASK__init	opus-helper	sure	stores manager, fn, flags, priority into a TASK and clears exit_fn, co and fields 40/44; precedes TASK__finish/TASK__exec
+00102b58	field_request_cache_destroy	opus-helper	likely	sets D_0032b998=1; field set-up (0x102a70) calls YS::CACHE_BUFF::DestroyAll when it is set, 0x102b48 clears it
+00102b68	field_init_sound	opus-helper	sure	calls SOUND__fieldInit, dk__BGSE__init and dk__BGM__init
+00102f70	title_get_flag_bit0	opus-helper	likely	returns bit 0 of title flag word D_0032b9d8 (bit 2 is TITLE__SetFindClearKH2)
+00102f80	title_clear_flag_bit0	opus-helper	likely	clears bit 0 of title flag word D_0032b9d8
+00102fa0	title_has_b9dc	opus-helper	likely	returns D_0032b9dc != 0
+001033d8	menu_lookup_table_id	opus-helper	likely	searches s16 (key,value) pair table at 0x369da8 (negative key ends) for a0, returns value or -1; result goes to CampMenu::Exit/Start
+00103500	menu_set_request_id	opus-helper	likely	if MENU::isRunning(id) stores id in D_0032ba20, else stores it in D_003a6a50 and sets D_0032ba20 = -1
+00103e78	menu_clear_ba38	opus-helper	likely	memset(&D_0032ba38, 0, 12)
+00104288	gumibattle_get_allocator	opus-helper	sure	returns D_0032ba74, the overlay memory allocator created in GUMIBATTLE::Setup (0xce0000 bytes)
+00104600	gumimenu_get_allocator	opus-helper	sure	returns D_0032babc, the 0xb00000 allocator created in the gumimenu setup task
+00104de0	area_start_by_entrance	opus-helper	likely	builds an AREA {world, area, entrance, layout/event/btl = 0xffff} on the stack and passes it to 00104da0
+00105310	area_is_skip_area	opus-helper	sure	returns YS::CA_SHIP::IsSkipArea(a,j) || YS::EVENT_SKIP::IsSkip(a,j)
+00105620	swap_context_qregs	opus-helper	sure	saves gp/sp/fp/ra, s0-s7 (sq) and f20-f31 to a0 then reloads them from a1; pair of longjmp_qregs
+00105860	SAVERAM__SetGameLevel	opus-helper	sure	stores v at +9368, the SAVERAM::Layout gameLevel read by SAVERAM::GetGameLevel; new game sets 1
+00105870	saveram_get_save_magic	opus-helper	sure	returns "KH2" + region letter (J/E/U by REGION::Get), stored at save offset 0 on new game
+00105f80	WORLD__GetName	opus-helper	likely	returns the u32 message id from table D_00369ff8 by world index; callers pass it to the message lookup (E3 has WORLD::GetName)
+00106048	field_jump_to_world_map	opus-helper	likely	sets save world 15 (world map), area 0, entrance 0 and calls the field mode object's vtable slot 0
+00106358	kn_memory_allocator_recreate_global	opus-helper	likely	destroys the allocator in D_0033cc08 (vtable destroy) and stores a new createMemoryAllocator(a0,a1)
+00108068	kn_friend_reset_globals_thunk	opus-helper	sure	single call to kn__Friend__resetGlobals
+00108098	kn_gsenv_init_packet	opus-helper	likely	fills a 13-register A+D GIF packet (FRAME/ZBUF/TEST/ALPHA... default GS environment) next to kn__GSEnv__GSEnv
+001081c8	kn_gsenv_init_packet_2	opus-helper	likely	identical copy of kn_gsenv_init_packet used by the camera unit static init
+0010a580	vu1draw_run_list_callbacks	opus-helper	likely	walks the list at D_0033cc84 calling the two callbacks at +80/+84 with a0&0xff and adding a VIF1 flush tag after each
+0010b450	kn_position_buffer_reset_thunk	opus-helper	sure	single call to kn_position_buffer_reset (0010b550)
+0010b550	kn_position_buffer_reset	opus-helper	sure	clears bytes 0/1 and sets word +4 to -1; next to kn::PositionBuffer::entry/invalidate
+0010b978	kn__Friend__Friend_2	opus-helper	likely	second copy of the kn::Friend constructor body (YS::FRIEND base ctor, vtable D_00345c08, same field init as kn__Friend__Friend)
+00114690	kn_ability_info_ability2index	opus-helper	sure	searches 29-row ability table at 0x345d40 for column 0 == a0, returns column 3 or -1; neighbour of AbilityInfo::ability2item (column 1)
+00114600	kn_friend_save_ram_ability2index	opus-helper	likely	returns kn_ability_info_ability2index(a0) + 7; follows kn__FriendSaveRam__item2index
+001182d0	kn_stitch_count_visible_enemies	opus-helper	sure	counts kn__Friend__eachEnemy entries that are not obj_is_culling
+00118328	kn_stitch_cond_hp_ratio_with_enemies	opus-helper	likely	party chara 0 checkHpRatio(param+8) and kn_stitch_count_visible_enemies() > 0
+00118958	kn_stitch_cond_mp_ratio	opus-helper	likely	party chara 0 checkMpRatio(param+12) != 0
+00119c88	kn_genie_change_form_by_summon	opus-helper	likely	kn__Genie__changeForm(self, YS::SUMMON::get_current_tink_msg())
+0011b408	fmatrix_from_axis_angle_2	opus-helper	sure	same Rodrigues rotation as fmatrix_from_axis_angle: identity, normalized axis xyz, angle w via sinf/cosf
+0011d740	vu1draw_model_shadow	opus-helper	likely	kn::VU1Draw::shadowEnv(mode), DrawParam with per-mode flags 0x10140/0x20140/0x40140, draws the item list
+00120cf0	kn_modelskl_setup_dma_tag_buffers	opus-helper	likely	lays out two count*4 regions from base and calls kn__ModelSKL__setDMATagBuffer for each (slot 0 and 1)
+00127d40	kn_motion_construct_by_type	opus-helper	sure	switch on type at +144: MotionPrototype0 ctor (0) or MotionRAW ctor (1), returns object or 0
+00127dc8	kn_motion_construct_by_type_thunk	opus-helper	sure	single call to kn_motion_construct_by_type
+00128040	kn_motion_apply_joint_limit	opus-helper	likely	called through motLimit(ctx, lim, v, io) in the MotionPrototype0 joint evaluation
+00129960	fmatrix_snap_x_axis_vertical	opus-helper	likely	when |x-axis.y| >= 0.65 rebuilds an orthonormal basis with x = +-up keeping the axis lengths and translation, else copies
+00129c38	kn_motion_prototype0_eval_joints	opus-helper	likely	walks the motion joints applying expressions (evalExpression to scale/rot/trans) and constraints, builds joint matrices
+0012d728	kn_motion_prototype0_eval_joints_2	opus-helper	likely	second variant of kn_motion_prototype0_eval_joints with the same joint/expression/constraint walk
+001337f0	kn_vif1_packet_add_direct	opus-helper	likely	writes a DMA cnt tag (qwc n) with VIF codes c and DIRECT n (0x50000000|n) at the cursor, advances it past n qwords, returns the data pointer
+00133e50	kn_vif1_add_end_packet	opus-helper	likely	adds a DMA call tag to D_0032a870 and an end tag to the VIF1 packet buffer D_00347c88; called by kn::VU1Draw::close (E3 sibling match addEndPacket)
+001349a8	lightset_calc_local_directions	opus-helper	likely	inverts the model matrix and transforms the three light vectors into it, negating y/z and normalizing; next to LIGHTSET__build
+00136840	dk_bgse_stop_current	opus-helper	sure	StopBgSeHandle(D_00347d24, 480) when the handle is not -1
+00136cc8	dk_bgm_on_read_done	opus-helper	likely	calls dk__BGM__transferWaveFile(req) when id == 118
+00137840	dk_treasure_box_info_init	opus-helper	likely	dk__TREASURE_INFO_BASE__init(self, 76, a1, -1, 0.0) then field_1b0=2 when SEQUENCE::GetParamEx == 1; between TREASURE_BOX_INFO::update and TREASURE_EVENT_INFO::init
+001385f8	dk_boot_init_dbuf	opus-helper	likely	boot step after IOP module load: dbuf_get_gif_dma_chan, u_call0_0014d680, u_tail0_0014d008
+00138620	dk_boot_start_tasks	opus-helper	likely	boot step: u_call0_0014dfa8, dk__createFadeTask, clears soft-reset flag, softreset_task_start
+00139de8	dk_obj2d_select_manager_0	opus-helper	likely	single call dk__Obj2D__selectManager(0)
+0013a4a8	dk_field2dd_clear_read_config_command	opus-helper	sure	clears D_00347ff4, the flag returned by dk__Field2DD__isReadConfigCommand
+0013a6b8	dk_field2dd_reset_command_ids	opus-helper	sure	sets cached room/chapter ids D_00347fec/D_00347ff0 to -1 so dk__Field2DD__readCommand reloads
+0013a800	dk_field2dd_get_imd_command	opus-helper	sure	returns D_00347fd8.e[0].imd; pair of Field2DD::getSqdCommand (e[0].sqd)
+0013a8b8	dk_monochrome_apply	opus-helper	likely	calls color_tree_to_gray when monochrome is enabled (D_00347ffc) and mode D_00347ff8 == 1; precedes dk__Monochrome__init
+0013b258	dk_command_draw_set_player_cmd	opus-helper	sure	stores v in COMMAND_DRAW player_cmd
+0013cb08	dk_command_draw_top_menu_is_14	opus-helper	likely	returns player_cmd && player_cmd->menus[0] entry == 14
+0013cdc8	dk_command_one_set_state_from_seq	opus-helper	likely	field_1b0 = 2 when SEQUENCE::GetParamEx(+24) != 0, else 0
+0013f1e8	dk_jump_effect_wait_fade_task	opus-helper	likely	task: when dk::getAllFade() +252 is 0, TASK__kill(self) and signals 0013f048
+0013fd88	dk_objcamera_clear_c4	opus-helper	likely	zeros ObjCamera field_c4; between ObjCamera::initRadius and initLockRadius
+001419f8	dk_octcollfile_test_polygon	opus-helper	likely	idx 0xffff marks hit with idx -1; otherwise builds the triangle with OctCollFile::createPolygon, transforms the point by the coll matrix and tests it
+001434d0	dk_octree_get_bounding_box	opus-helper	likely	dk__OctCollFile__getBoundingBox(global coll file, 0, a0, a3)
+00146070	dk_octdrawfile_set_idx_list	opus-helper	sure	stores v in OctDrawFile idx_list; pair of dk__OctDrawFile__setDrawMapModel
+00146730	aabbox_transform_vertices	opus-helper	sure	dk__Aabbox__generateVertex8 into 8 vectors then mat4_transform_vecs by the matrix
+00146ab0	pyramid_corners_to_planes	opus-helper	likely	builds 5 planes (4 sides and base) with 00163650 from the apex a1 and 4 corners a2; next to box_corners_to_planes
+00146bd8	pyramid_corners_to_planes_thunk	opus-helper	sure	single call to pyramid_corners_to_planes
+00146e28	dk_octdrawfile_push_draw_entry	opus-helper	likely	stores entry index in obj+284 and appends obj to the list at +17248 (count at +21344)
+00146e88	dk_octdrawfile_request_draw_object	opus-helper	likely	when object flags (+248) have 4 or 8, pushes it with dk_octdrawfile_push_draw_entry and marks the entry
+00143328	dk_octree_request_draw_object	opus-helper	likely	dk_octdrawfile_request_draw_object(global D_00348800, obj)
+00146ed8	octdraw_update_visible_flag	opus-helper	likely	clears flag 0x800 and returns 1 when the byte is positive and flag 0x10 set, else sets 0x800 and returns 0
+00148560	dk__OctDrawFile__hideSky	opus-helper	sure	clears flag 4 (+248) on the two sky objects at +21360/+21364; follows dk__OctDrawFile__showSky
+00146e70	dk_octdrawfile_set_sky_object	opus-helper	likely	stores obj in sky slot +21360 (a2==0) or +21364 (a2!=0), the slots used by showSky/drawSkyObject
+00147240	dk_octdrawfile_is_near_object	opus-helper	likely	0 during scene events or when field_778 is off; else obj flag 1 and distance f < field_774
+00147aa8	dk_octdrawfile_update_object	opus-helper	likely	clears flag 0x4000, updates light directions, collects the object tree when near (state=1), queues shadow entries
+00147ca0	dk_octdrawfile_collect_tree	opus-helper	likely	recursively appends nodes with flag 4 whose table slot is on to the draw list (+0x798), counting per list
+00147d80	dk_octdrawfile_collect_tree_grouped	opus-helper	likely	recursive variant of dk_octdrawfile_collect_tree that appends nodes to per-group lists (0x370-byte groups)
+00148b40	dk_octdrawfile_draw_object_shadow	opus-helper	likely	sets gray shadow colour in D_00457480 and calls kn__ModelObj__drawShadow with an identity 31-bone list
+00148bc8	dk_octdrawfile_draw_shadows_in_box	opus-helper	likely	walks the object list, Aabbox::intersectInBox, draws shadow for objects with flag 2
+0014bd50	rect_sprite_create_packet	opus-helper	likely	dk__RectBase__createPacket, vtable D_00349d90, fills the A+D entry list; first of three create/draw packet pairs
+0014c050	rect_sprite_create_packet_2	opus-helper	likely	same packet set-up as rect_sprite_create_packet; precedes rect_sprite_draw_packet_2
+0014c5a0	rect_sprite_create_packet_3	opus-helper	likely	packet set-up with vtable D_00349d78; precedes rect_sprite_draw_packet_3
+0014ca78	s64_identity	opus-helper	sure	returns its first 64-bit argument unchanged
+00153310	levelup_info_push_ring_request	opus-helper	likely	ring16_push_matrices(D_0034a6f0 + 24, 1, a..e); precedes dk__LEVELUP_INFO__pushRequest
+001535b0	pointlight_set_color_index	opus-helper	likely	rgba_to_vec4_normalized(p+32) from 24-byte table D_0034a778[i]; precedes pointlight_set_attenuation
+001577c8	gauge_player_update_alert_se	opus-helper	likely	stops the SOUND alert SE when the gauge is hidden or the owner isDead, otherwise starts it as needed (isSeAlertPlay/seAlertPlayOff)
+00157a00	gauge_player_update_hp_bars	opus-helper	likely	checkHPold then createCircle/createBar for the owner HP values (circles 1/2, bars 4/5...)
+00157f08	gauge_player_update_body	opus-helper	likely	per-frame player gauge update: party events, updateAction, alert SE, skip_2, HP bars, updateMP, summon/mode transitions
+00158088	gauge_one_send_ztest_always	opus-helper	likely	sends a one-register GS packet (reg 0x47 TEST_1 = 0x70000, z test always) via qwbuf
+00158300	dk_gauge_party_process_events	opus-helper	likely	GAUGE_PARTY::calcHPStatus then checks and resets gauge global flags 0..n, calling vtable slots 6/7 and GAUGE_PARTY::checkObj
+00159240	camera_probe_vertical	opus-helper	likely	dk__Octree__intersectLineCamera on a vertical segment (y-100 .. y+10000) through the point; copies input when nothing is hit
+0015ce80	eventcamera_is_interpolating	opus-helper	sure	returns D_0034af38, set to 1 by dk::EventCamera::end(1) and cleared by resetEventInterpolation
+0015cea0	eventcamera_get_saved_position	opus-helper	sure	returns D_004f3800, saved from kn::Camera::getPosition in dk::EventCamera::end
+0015ceb8	eventcamera_get_saved_reference	opus-helper	sure	returns D_004f37f0, saved from kn::Camera::getReference in dk::EventCamera::end
+0015ced0	eventcamera_get_saved_fov	opus-helper	sure	returns D_004f3810, saved from kn::Projection::getFOV in dk::EventCamera::end
+0015cee0	eventcamera_get_saved_roll	opus-helper	sure	returns D_004f3814, saved from kn::Camera::getRoll in dk::EventCamera::end
+0015c4b8	mapcolor_apply_clear_color	opus-helper	likely	mapcolor_get_current_rgba then dbuf_set_clear_color(r,g,b)
+0015a8d0	blind_collision_test_segment	opus-helper	likely	tests the segment against each sphere in D_0034aa90 (count D_0034aa94) with sphere_segment_collide; follows dk::BlindCollision::make
+0010001c	crt0_start	opus-helper	sure	ELF entry point (e_entry 0x10001c, kh2.ld _start); Sony crt0 start that clears the registers
+001002a0	crt0_exit	opus-helper	sure	Sony crt0 _exit: tail jump to thread_exit; src/newlib/libc/exit.c aliases _exit to it
+0015aea8	dk_billboard_disable_reason_set	opus-helper	likely	switches sprite sq 48 to 47 (Sprite::setNum) and stores a1 at +408; between BILLBOARD_DISABLE_REASON::update and draw

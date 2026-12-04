@@ -12,7 +12,7 @@ struct X { u8 p[0xc]; s32 idx; s32 o16; u8 q[4]; s32 o24; };
 extern Mgr* D_01d9e6e0 asm("D_01d9e6e0");
 Obj* pppCreatePObject(Mgr*, El*) asm("pppCreatePObject");
 void KeVu0CopyVecXYZ(void*, V4*) asm("KeVu0CopyVecXYZ");
-s32 func_001f6868(V4*, f32*) asm("func_001f6868");
+s32 ke_born_rnd_vec2_angle(V4*, f32*) asm("ke_born_rnd_vec2_angle");
 f32 vu_sqrt_f12(f32) asm("vu_sqrt_f12");
 void func_001f69c0(s32 a, X* x, s16* v) asm("func_001f69c0");
 void func_001f69c0(s32 a, X* x, s16* v) {
@@ -33,11 +33,11 @@ void func_001f69c0(s32 a, X* x, s16* v) {
     s32* r = (s32*)((u8*)o + x->o24 + 160);
     p.y = px;
     p.x = -y;
-    if (func_001f6868(&p, &ang)) r[2] = (s32)((double)(ang * 32768.0f) / 3.141592654);
+    if (ke_born_rnd_vec2_angle(&p, &ang)) r[2] = (s32)((double)(ang * 32768.0f) / 3.141592654);
     y = y * y + px * px;
     p.x = vu_sqrt_f12(y);
     p.y = -p.z;
-    if (func_001f6868(&p, &ang)) r[0] = (s32)((double)(ang * 32768.0f) / 3.141592654);
+    if (ke_born_rnd_vec2_angle(&p, &ang)) r[0] = (s32)((double)(ang * 32768.0f) / 3.141592654);
     r[1] = 0;
 }
 }  // namespace n001f69c0

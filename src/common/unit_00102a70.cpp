@@ -14,7 +14,7 @@ extern u8 D_0038aa50[];
 struct FieldMode { u32 vt; void* manager; u8 pad8[24]; void* setup; void* ensure; u32 f28; };
 extern FieldMode D_0032b968_m asm("D_0032b968");
 void func_001050b8(void);
-void func_00102b68_v(void) asm("func_00102b68");
+void func_00102b68_v(void) asm("field_init_sound");
 void dk__Field__init(void);
 void gb__PLAYER_CAMERA__exec(void);
 extern u8 D_0032b998_b asm("D_0032b998");
@@ -22,7 +22,7 @@ void func_00170a50(void);
 void YS__FieldInit(void);
 extern u32 D_0032b994_w asm("D_0032b994");
 void func_00104da0(u32);
-void func_00104de0(u8, u8, u8);
+void area_start_by_entrance(u8, u8, u8);
 extern u8 D_0032bb30[];
 extern s8 D_0032bb10;
 void func_00226a70(void);
@@ -43,7 +43,7 @@ void func_00102a70(TASK* t) {
         func_00104da0(D_0032b994_w);
         D_0032b994_w = 0;
     } else {
-        func_00104de0(D_0032bb30[12], D_0032bb30[13], D_0032bb30[14]);
+        area_start_by_entrance(D_0032bb30[12], D_0032bb30[13], D_0032bb30[14]);
     }
     func_00226a70();
     func_0013ef70();
@@ -59,7 +59,7 @@ void func_00102b48(void) {
 
 extern u32 D_0032b998;
 extern "C" {
-void func_00102b58(u32 a0, u32 a1, u32 a2, u32 a3) {
+void field_request_cache_destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -71,7 +71,7 @@ void func_00102b58(u32 a0, u32 a1, u32 a2, u32 a3) {
 u32 dk__BGSE__init();
 u32 SOUND__fieldInit();
 u32 dk__BGM__init();
-extern "C" u32 func_00102b68(u32 a0, u32 a1, u32 a2, u32 a3) {
+extern "C" u32 field_init_sound(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call0_002b9e80)() = SOUND__fieldInit;
     r2 = fp_call0_002b9e80();
@@ -98,7 +98,7 @@ void func_00102b90(TASK* t) {
 
 // 0x102bd8: installs the field hooks.
 extern "C" {
-void func_00102b58_v(void) asm("func_00102b58");
+void func_00102b58_v(void) asm("field_request_cache_destroy");
 void func_00102b90_v(void) asm("func_00102b90");
 void func_00102a70_v(void) asm("func_00102a70");
 }

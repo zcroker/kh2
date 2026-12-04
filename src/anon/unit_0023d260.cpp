@@ -25,7 +25,7 @@
 // 0023d260 (was src/anon/batch_w64.cpp)
 namespace n0023d260 {
 // ---------------------------------------------------------------------------
-void func_0023d2b0(void) asm("func_0023d2b0");
+void menucommon_boot_reset_ids(void) asm("menucommon_boot_reset_ids");
 void Tz__CMData__Init(void) asm("Tz__CMData__Init");
 void Tz__CmTop__ResetCurPos(void) asm("Tz__CmTop__ResetCurPos");
 extern u8 D_00349e20 asm("D_00349e20");
@@ -35,7 +35,7 @@ extern u32 D_0035eb54 asm("D_0035eb54");
 /*TARGET 0023d260*/
 void Tz__MenuCommon__BootInit(void) asm("Tz__MenuCommon__BootInit");
 void Tz__MenuCommon__BootInit(void) {
-    func_0023d2b0();
+    menucommon_boot_reset_ids();
     Tz__CMData__Init();
     Tz__CmTop__ResetCurPos();
     D_0035eb50 = D_00349e20 == 0;
@@ -50,10 +50,10 @@ extern u32 D_0035eb4c asm("D_0035eb4c");
 /*TARGET 0023d2b0*/
 // 0x0022d3b8: definition moved into src/anon/unit_0022d358.cpp
 
-void func_0023d2b0(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_0023d2b0jjjj");
+void menucommon_boot_reset_ids(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z25menucommon_boot_reset_idsjjjj");
 // 0x0022d3b8: definition moved into src/anon/unit_0022d358.cpp
 
-void func_0023d2b0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; u32 v=(u32)((s32)-1); D_0035eb48=v; D_0035eb4c=v; }
+void menucommon_boot_reset_ids(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; u32 v=(u32)((s32)-1); D_0035eb48=v; D_0035eb4c=v; }
 }  // namespace n0023d2b0
 
 // 0023d2c8 (was src/anon/tiny_more2.cpp)
@@ -139,14 +139,14 @@ namespace n0023d3d0 {
 u8* func_001058e8(void) asm("func_001058e8");
 void memset(void*, s32, s32) asm("memset");
 void Tz__Config__Init(void) asm("Tz__Config__Init");
-void func_0023d410(void) asm("func_0023d410");
+void newgame_clear_save_area(void) asm("newgame_clear_save_area");
 void Tz__CmTop__ResetCurPos(void) asm("Tz__CmTop__ResetCurPos");
 /*TARGET 0023d3d0*/
 void Tz__MenuCommon__NewGame(void) asm("Tz__MenuCommon__NewGame");
 void Tz__MenuCommon__NewGame(void) {
     memset(func_001058e8() + 16796, 0, 5124);
     Tz__Config__Init();
-    func_0023d410();
+    newgame_clear_save_area();
     Tz__CmTop__ResetCurPos();
 }
 }  // namespace n0023d3d0
@@ -154,11 +154,11 @@ void Tz__MenuCommon__NewGame(void) {
 // 0023d410 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023d410 {
 u32 func_001058e8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001058e8jjjjjjjj");
-u32 func_0023d410(void) asm("_Z13func_0023d410v");
+u32 newgame_clear_save_area(void) asm("_Z23newgame_clear_save_areav");
 u32 memset(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z6memsetjjjjjjjj");
 /*TARGET 0023d410*/
-u32 func_0023d410(void) asm("_Z13func_0023d410v");
-u32 func_0023d410(void) {
+u32 newgame_clear_save_area(void) asm("_Z23newgame_clear_save_areav");
+u32 newgame_clear_save_area(void) {
     u32 v0 = ((u32(*)())func_001058e8)();
     return ((u32(*)(u32, u32, u32))memset)(v0 + 20000, 255, 1920);
 }
@@ -190,9 +190,9 @@ u32 Tz__MenuObj__MenuObj(void* a0, u32 a1) {
         s0 += 0x140;
     }
 
-    func_0014c050(s2 + 0xb80);
-    func_0014c050(s2 + 0xe90);
-    func_0014c050(s2 + 0x11a0);
+    rect_sprite_create_packet_2(s2 + 0xb80);
+    rect_sprite_create_packet_2(s2 + 0xe90);
+    rect_sprite_create_packet_2(s2 + 0x11a0);
 
     *(u32*)(s2 + 0xb6c) = a1;
     return Tz__MenuObj__Init(s2);
@@ -202,8 +202,8 @@ u32 Tz__MenuObj__MenuObj(void* a0, u32 a1) {
 // 0023d4f8 (was src/anon/auto80_199_queue.cpp)
 namespace n0023d4f8 {
 /*TARGET 0023d4f8*/
-u32 func_0023d4f8(void* a0, u32 a1) asm("_Z13func_0023d4f8Pvj");
-u32 func_0023d4f8(void* a0, u32 a1) {
+u32 menubase_construct_work(void* a0, u32 a1) asm("_Z23menubase_construct_workPvj");
+u32 menubase_construct_work(void* a0, u32 a1) {
     u8* s2;
     u8* s0;
     s32 i;
@@ -225,9 +225,9 @@ u32 func_0023d4f8(void* a0, u32 a1) {
         s0 += 0x140;
     }
 
-    func_0014c050(s2 + 0xb80);
-    func_0014c050(s2 + 0xe90);
-    func_0014c050(s2 + 0x11a0);
+    rect_sprite_create_packet_2(s2 + 0xb80);
+    rect_sprite_create_packet_2(s2 + 0xe90);
+    rect_sprite_create_packet_2(s2 + 0x11a0);
 
     *(u32*)(s2 + 0xb6c) = a1;
     return Tz__MenuObj__Init(s2);
@@ -491,7 +491,7 @@ Res23da00* func_001a93e8(void*) asm("func_001a93e8");
 Mot23da00* YS__OBJDATA__get_kna(void*, s32, s32) asm("YS__OBJDATA__get_kna");
 void* func_001a9420(void*) asm("func_001a9420");
 void kn__ModelObj__setChunkList(s32, void*) asm("kn__ModelObj__setChunkList");
-f32 func_0023e700(Mgr23da00*) asm("func_0023e700");
+f32 rand_frames_10_to_29_sec(Mgr23da00*) asm("rand_frames_10_to_29_sec");
 void* func_001a9528(void*) asm("func_001a9528");
 void ryj__PAX__init(void*, void*) asm("ryj__PAX__init");
 void YS__OBJDATA__start_model_effect(void*, Obj23da00*, void*, s32*) asm("YS__OBJDATA__start_model_effect");
@@ -537,7 +537,7 @@ void Tz__MenuObj__CreateObj(Mgr23da00* m, s32 idx, s32 a2, s32 a3, s32 t0, s32 t
     if (o->mot) {
         o->f300 = o->mot->len();
         o->f304 = o->mot->len();
-        o->f308 = func_0023e700(m);
+        o->f308 = rand_frames_10_to_29_sec(m);
         o->b316 = 1;
         o->w296 = 0;
     }
@@ -624,7 +624,7 @@ void kn__ModelObj__playAnimation(f32, s32) asm("kn__ModelObj__playAnimation");
 u8 u_call4_00139d78(s32) asm("_Z16u_call4_00139d78jjjj");
 f32 dk__Vsync__getFuncFrameTime(void) asm("dk__Vsync__getFuncFrameTime");
 void Tz__MenuObj__DestroyObj(W1705Owner*) asm("Tz__MenuObj__DestroyObj");
-f32 func_0023e700(W1705Owner*) asm("func_0023e700");
+f32 rand_frames_10_to_29_sec(W1705Owner*) asm("rand_frames_10_to_29_sec");
 /*TARGET 0023de00*/
 void Tz__MenuObj__update(W1705Owner* o) asm("Tz__MenuObj__update");
 void Tz__MenuObj__update(W1705Owner* o)
@@ -661,7 +661,7 @@ void Tz__MenuObj__update(W1705Owner* o)
                 p->state = 0;
                 p->time = p->idle->GetStart();
                 p->wait = p->idle->GetStart();
-                p->waitMax = func_0023e700(o);
+                p->waitMax = rand_frames_10_to_29_sec(o);
             }
             switch (p->state) {
             case 0: m = p->idle; break;

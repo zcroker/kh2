@@ -25,8 +25,8 @@ struct M20a510 { u8 pad[0x7c]; f32 x, y, z; u8 pad2[0x9c - 0x88]; f32 r0, r1; };
 f32 vu_const_5f_c() asm("vu_const_5f_c");
 void birth(M20a510*, I20a510*, u8*) asm("birth");
 /*TARGET 0020a510*/
-void func_0020a510(void* self, void* mv, void* itv, u8* buf) asm("func_0020a510");
-void func_0020a510(void* self, void* mv, void* itv, u8* buf) {
+void megabirth_filter_emit(void* self, void* mv, void* itv, u8* buf) asm("megabirth_filter_emit");
+void megabirth_filter_emit(void* self, void* mv, void* itv, u8* buf) {
     M20a510* m = (M20a510*)mv;
     I20a510* it = (I20a510*)itv;
     memset(it, 0, 0x60);

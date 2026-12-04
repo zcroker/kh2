@@ -94,7 +94,7 @@ static inline void ViewInit(u8* p, u32 a, u32 b) {
     ((V4*)(p + 384))->set(0.0f, 0.0f, 500.0f, 1.0f);
 }
 
-void func_002ee8a8(u8* p, u32 a, u32 b) {
+void view_init_wrapper(u8* p, u32 a, u32 b) {
     ViewInit(p, a, b);
 }
 

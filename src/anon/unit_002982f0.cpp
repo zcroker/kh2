@@ -198,13 +198,13 @@ u32 func_002983d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n00298410 {
 extern s32 D_0035f200 asm("D_0035f200");
 extern u8 D_0035f5a0 asm("D_0035f5a0");
-s32 func_00289380(s32) asm("func_00289380");
+s32 select_update_input(s32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 s32 func_00287c10(void) asm("func_00287c10");
 void Tz__JmAlbum__LeaveAll(s32) asm("Tz__JmAlbum__LeaveAll");
 s32 func_00292630(void) asm("func_00292630");
@@ -238,13 +238,13 @@ void global_zero_4dwords(void) asm("global_zero_4dwords");
 void Tz__JmAlbum__Control(void) asm("Tz__JmAlbum__Control");
 void Tz__JmAlbum__Control(void)
 {
-    s32 r = func_00289380(D_0035f200);
+    s32 r = select_update_input(D_0035f200);
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
         if (Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (r != -1) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 Tz__JmAlbum__LeaveAll(func_00287c10());
             }
             return;
@@ -391,13 +391,13 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 // --------------------
 extern s32 D_0035f200_298 asm("D_0035f200");
-s32 func_00289380_x10684(s32) asm("func_00289380");
+s32 func_00289380_x10684(s32) asm("select_update_input");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00287bc0() asm("func_00287bc0");
 s32 Tz__Jiminy__isExistParent() asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8_x10688(s32) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl() asm("Tz__Jiminy__isExistSeqTbl");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 s32 func_00287c10() asm("func_00287c10");
 void Tz__JmAlbum__LeaveAll(s32) asm("Tz__JmAlbum__LeaveAll");
 void Tz__JmAlbum__Setup() asm("Tz__JmAlbum__Setup");
@@ -435,7 +435,7 @@ void Tz__JmAlbum__PhotoControl() {
     if (a == 2) {
         if (Tz__Jiminy__isExistParent() || func_0028acc8_x10688(D_0035f200_298) || Tz__Jiminy__isExistSeqTbl()) {
             if (r != -1) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 Tz__JmAlbum__LeaveAll(func_00287c10());
             }
             return;
@@ -610,13 +610,13 @@ void LayFileReset(void) asm("_ZN2Tz12LayFileResetEv");
 extern u8 D_0035f5a2 asm("D_0035f5a2");
 extern u32 D_0035f59c asm("D_0035f59c");
 s32 func_0023f900(u32) asm("func_0023f900");
-void func_0023fad0(u32) asm("func_0023fad0");
+void layfile_free_data(u32) asm("layfile_free_data");
 void func_00293d80(u32) asm("func_00293d80");
 /*TARGET 00298f90*/
 void LayFileReset(void) asm("_ZN2Tz12LayFileResetEv");
 void LayFileReset(void) {
     if (D_0035f5a2) {
-        if (func_0023f900(D_0035f59c)) func_0023fad0(D_0035f59c);
+        if (func_0023f900(D_0035f59c)) layfile_free_data(D_0035f59c);
     }
     func_00293d80(5101);
     D_0035f5a2 = 0;

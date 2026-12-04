@@ -179,9 +179,9 @@ namespace n00119b10 {
 struct V { f32 x, y, z; u32 w; };
 extern V D_003a99d0 asm("D_003a99d0");
 extern V D_003a99e0 asm("D_003a99e0");
-void func_wt119b10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_00119b10jjjj");
+void func_wt119b10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35kn__Stitch__static_init_and_destroyjjjj");
 /*TARGET 00119b10*/
-void func_wt119b10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_00119b10jjjj");
+void func_wt119b10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35kn__Stitch__static_init_and_destroyjjjj");
 void func_wt119b10(u32 a0, u32 a1, u32 a2, u32 a3) {
     if (a1 == 0xffff) {
         if (a0 == 1) {
@@ -204,7 +204,7 @@ void func_wt119b10(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00119bb8 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00119bb8 {
-u32 func_00119b10(u32, u32, u32, u32) asm("_Z13func_00119b10jjjj");
+u32 kn__Stitch__static_init_and_destroy(u32, u32, u32, u32) asm("_Z35kn__Stitch__static_init_and_destroyjjjj");
 /*TARGET 00119bb8*/
 // 00109670: moved to src/anon/unit_001085a8.cpp
 
@@ -212,14 +212,14 @@ u32 kn__Stitch__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23kn__Stitch_
 // 00109670: moved to src/anon/unit_001085a8.cpp
 
 u32 kn__Stitch__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00119b10(0x00000001u, 0x0000ffffu, a2, a3);
+    return kn__Stitch__static_init_and_destroy(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n00119bb8
 
 
 // 00119bd8 (was gap): _GLOBAL__D_ stub of the static init 0x119b10.
 namespace g00119bd8 {
-u32 func_00119b10(u32, u32, u32, u32) asm("_Z13func_00119b10jjjj");
+u32 kn__Stitch__static_init_and_destroy(u32, u32, u32, u32) asm("_Z35kn__Stitch__static_init_and_destroyjjjj");
 u32 f(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00119bd8");
-u32 f(u32 a0, u32 a1, u32 a2, u32 a3) { return func_00119b10(0, 0xffff, a2, a3); }
+u32 f(u32 a0, u32 a1, u32 a2, u32 a3) { return kn__Stitch__static_init_and_destroy(0, 0xffff, a2, a3); }
 }  // namespace g00119bd8

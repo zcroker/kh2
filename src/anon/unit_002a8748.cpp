@@ -181,7 +181,7 @@ void Tz__JmQuest__FadeOutAll(void* self) {}
 
 // 002a8a88 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002a8a88 {
-void func_002a94f8(...) asm("func_002a94f8");
+void jmquest_rows_call_slot20(...) asm("jmquest_rows_call_slot20");
 u32 func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 u32 func_00287bc0(...) asm("func_00287bc0");
 /*TARGET 002a8a88*/
@@ -189,7 +189,7 @@ void Tz__JmQuest__LeaveAll() asm("_Z21Tz__JmQuest__LeaveAllv");
 void Tz__JmQuest__LeaveAll() {
     u32 v0 = func_00287bc0();
     if (v0 == 10 || v0 == 35) {
-        func_002a94f8();
+        jmquest_rows_call_slot20();
         func_00274ac8();
     }
 }

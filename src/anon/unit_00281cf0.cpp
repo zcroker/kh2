@@ -30,8 +30,8 @@ extern u8 D_0035f298 asm("D_0035f298");
 extern f32 D_0035f294 asm("D_0035f294");
 extern u16 D_0035f280 asm("D_0035f280");
 /*TARGET 00281cf0*/
-void func_00281cf0(u32 a) asm("func_00281cf0");
-void func_00281cf0(u32 a) {
+void helpmess_set(u32 a) asm("helpmess_set");
+void helpmess_set(u32 a) {
     D_0035f294 = 15.0f;
     D_0035f298 = 0;
     func_00281b30(a);
@@ -274,20 +274,20 @@ u32 bit_test_idx(u32 a0, u32 a1, u32 a2) {  // bit_test_idx
 namespace n00282240 {
 void Tz__ItemInfo__SetItemInfo(s32, s32, s32) asm("Tz__ItemInfo__SetItemInfo");
 s32 Tz__ItemInfo__GetItemTypeMask(s32, s32, s32) asm("Tz__ItemInfo__GetItemTypeMask");
-void func_002822c0(s32, s32, s32) asm("func_002822c0");
+void iteminfo_build_item_list(s32, s32, s32) asm("iteminfo_build_item_list");
 void Tz__ItemInfo__SetEquip(s32, s32, s32) asm("Tz__ItemInfo__SetEquip");
 /*TARGET 00282240*/
 // 0x002589b0: definition moved into src/anon/unit_002588e8.cpp
 
-void func_00282240(s32 a, s32 b, s32 c) asm("func_00282240");
+void iteminfo_build(s32 a, s32 b, s32 c) asm("iteminfo_build");
 // 0x002589b0: definition moved into src/anon/unit_002588e8.cpp
 
-void func_00282240(s32 a, s32 b, s32 c) {
+void iteminfo_build(s32 a, s32 b, s32 c) {
     s32 r;
     Tz__ItemInfo__SetItemInfo(a, b, c);
     r = Tz__ItemInfo__GetItemTypeMask(a, b, c);
     if (b < 5) {
-        func_002822c0(a, b, r);
+        iteminfo_build_item_list(a, b, r);
     } else {
         Tz__ItemInfo__SetEquip(a, b, r);
     }
@@ -308,8 +308,8 @@ s32 bit_test_idx(L2822c0*, u8, s32) asm("bit_test_idx");
 u8 func_001a3570(u16) asm("func_001a3570");
 s32 func_00282ec0(u16) asm("func_00282ec0");
 /*TARGET 002822c0*/
-void func_002822c0(L2822c0* l, s32 a1, s32 a2) asm("func_002822c0");
-void func_002822c0(L2822c0* l, s32 a1, s32 a2) {
+void iteminfo_build_item_list(L2822c0* l, s32 a1, s32 a2) asm("iteminfo_build_item_list");
+void iteminfo_build_item_list(L2822c0* l, s32 a1, s32 a2) {
     u16* it = 0;
     E2822c0* e = l->e;
     Tz__ItemInfo__ItemInfo(l);

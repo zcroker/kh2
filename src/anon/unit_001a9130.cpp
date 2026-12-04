@@ -536,7 +536,7 @@ void YS__MESSAGEDRAW__ENV__ENV(T1a9*, u32) asm("YS__MESSAGEDRAW__ENV__ENV");
 void align_point_by_mode(u32, u8*, s32*, s32*) asm("align_point_by_mode");
 u32 YS__MESSAGEDRAW__AlignDrawPos(S1a9*, u32) asm("YS__MESSAGEDRAW__AlignDrawPos");
 u32 YS__MESSAGE__get_line_length(u8*) asm("YS__MESSAGE__get_line_length");
-void func_001aa850(T1a9*, u32) asm("func_001aa850");
+void font_packet_alloc(T1a9*, u32) asm("font_packet_alloc");
 u8* YS__MESSAGEDRAW__draw_line(S1a9*, T1a9*, u8*) asm("YS__MESSAGEDRAW__draw_line");
 void func_001aa980(T1a9*) asm("func_001aa980");
 void cache_buff_handle_release(void*) asm("cache_buff_handle_release");
@@ -562,7 +562,7 @@ void wt_001a9ae8(S1a9* self, s32 x, s32 y, u32 z) {
     t.f28 = 0;
     t.f20 = YS__MESSAGEDRAW__AlignDrawPos(self, 0x60000000);
     do {
-        func_001aa850(&t, YS__MESSAGE__get_line_length(it));
+        font_packet_alloc(&t, YS__MESSAGE__get_line_length(it));
         it = YS__MESSAGEDRAW__draw_line(self, &t, it);
         func_001aa980(&t);
     } while (it);
@@ -618,7 +618,7 @@ struct Win1a9c20 {
 void YS__MESSAGE___get_page_size(u8*, s32, Style1a9c20*, Out1a9c20*) asm("YS__MESSAGE___get_page_size");
 s32 YS__MESSAGE__is_control_code(u8*, s32) asm("YS__MESSAGE__is_control_code");
 u8* YS__MESSAGE__each(u8*) asm("YS__MESSAGE__each");
-s32 func_001aa310(Win1a9c20*, Ctx1a9c20*, s32) asm("func_001aa310");
+s32 font_space_table_entry(Win1a9c20*, Ctx1a9c20*, s32) asm("font_space_table_entry");
 void YS__MESSAGE__STYLE__reset(Style1a9c20*) asm("YS__MESSAGE__STYLE__reset");
 s32* w1a9c20_FontStyleGet(s32, s32) asm("_ZN2YS9FONTSTYLE3GetEii");
 s32 YS__MESSAGEDRAW__AlignDrawPos(Win1a9c20*, s32) asm("YS__MESSAGEDRAW__AlignDrawPos");
@@ -648,7 +648,7 @@ u8* YS__MESSAGEDRAW__draw_line(Win1a9c20* w, Ctx1a9c20* c, u8* p)
                 w->flags |= 1;
                 return 0;
             case 1:
-                x = func_001aa310(w, c, x);
+                x = font_space_table_entry(w, c, x);
                 break;
             case 2:
                 c->y += (c->font->lineGap + c->style.shift) * 16;
@@ -783,9 +783,9 @@ struct Ctx1aa0a8 {
 };
 struct Win1aa0a8 { u8 pad[76]; f32 fade; };
 extern s32 D_00350a18[4] asm("D_00350a18");
-s32 a0a8_001aa310(Win1aa0a8*, Ctx1aa0a8*, s32) asm("func_001aa310");
-s32 func_001aa8a8(Ctx1aa0a8*, s32, u32, u32, s32) asm("func_001aa8a8");
-s32 func_001aa8f0(Ctx1aa0a8*, s32, u32, u32, s32) asm("func_001aa8f0");
+s32 a0a8_001aa310(Win1aa0a8*, Ctx1aa0a8*, s32) asm("font_space_table_entry");
+s32 font_packet_make_italic(Ctx1aa0a8*, s32, u32, u32, s32) asm("font_packet_make_italic");
+s32 font_packet_put_glyph(Ctx1aa0a8*, s32, u32, u32, s32) asm("font_packet_put_glyph");
 u32 YS__FONT__get_width(Font1aa0a8*, s32) asm("YS__FONT__get_width");
 f32 a0a8_00192fb8(Style1aa0a8*) asm("YS__MESSAGE__STYLE__get_h_scale");
 u32 __fixunssfsi(f32) asm("__fixunssfsi");
@@ -800,20 +800,20 @@ s32 YS__MESSAGEDRAW__draw_letter(Win1a9c20* w_, Ctx1a9c20* c_, s32 x, u32 y, s32
     switch (font->kind) {
     case 2:
         for (s32 i = 0; i < 4; i++) {
-            if (func_001aa8a8(c, x + D_00350a18[i], y + D_00350a18[(i + 1) & 3], c->shadow, ch)) c->lines++;
+            if (font_packet_make_italic(c, x + D_00350a18[i], y + D_00350a18[(i + 1) & 3], c->shadow, ch)) c->lines++;
         }
         font = c->font;
         break;
     case 1:
-        { s32 rr = func_001aa8a8(c, x + 32, y + 32, c->shadow, ch); font = c->font; if (rr) c->lines++; }
+        { s32 rr = font_packet_make_italic(c, x + 32, y + 32, c->shadow, ch); font = c->font; if (rr) c->lines++; }
         break;
     }
     if (0.0f < w->fade && c->width / w->fade < 1.0f) {
         color = (color & 0xffffff) | (__fixunssfsi(c->width / w->fade * 128.0f) << 24);
     }
     s32 r;
-    if (font->IsRuby()) r = func_001aa8f0(c, x, y, color, ch);
-    else r = func_001aa8a8(c, x, y, color, ch);
+    if (font->IsRuby()) r = font_packet_put_glyph(c, x, y, color, ch);
+    else r = font_packet_make_italic(c, x, y, color, ch);
     if (r) c->lines++;
     return x + (s32)(YS__FONT__get_width(c->font, ch) * a0a8_00192fb8(&c->style) + 0.5f) * 16;
 }
@@ -823,8 +823,8 @@ s32 YS__MESSAGEDRAW__draw_letter(Win1a9c20* w_, Ctx1a9c20* c_, s32 x, u32 y, s32
 namespace n001aa310 {
 s32 YS__FONT__get_space_width(u32) asm("YS__FONT__get_space_width");
 f32 YS__MESSAGE__STYLE__get_h_scale(u32*) asm("YS__MESSAGE__STYLE__get_h_scale");
-u8* func_001aa310(u32 a0, u32* a, u8* tbl) asm("func_001aa310");
-u8* func_001aa310(u32 a0, u32* a, u8* tbl) {
+u8* font_space_table_entry(u32 a0, u32* a, u8* tbl) asm("font_space_table_entry");
+u8* font_space_table_entry(u32 a0, u32* a, u8* tbl) {
     f32 s = (f32)YS__FONT__get_space_width(*a);
     return tbl + (s32)(s * YS__MESSAGE__STYLE__get_h_scale(a + 8) + 0.5f) * 16;
 }
@@ -840,7 +840,7 @@ typedef void (*W1962TF1)(W1962Tgt*, u8);
 typedef void (*W1962TF3)(W1962Tgt*, u8, u8, u8);
 struct W1962Tgt { void** vt; s32 f4; s32 f8; };
 struct W1962Ob2 { u32 f0; u32 f4; u32 f8; W1962Cmd* cur; W1962S8 f10; W1962Tgt* tg; u32 f1c; u32 f20; W1962S24 s; u8 p3c[0x10]; f32 f4c; u8 p50[0xc]; f32 f5c; };
-void func_00192940(W1962Cmd*, u32, W1962S24, W1962S8*) asm("func_00192940");
+void YS__MESSAGE__measure_line(W1962Cmd*, u32, W1962S24, W1962S8*) asm("YS__MESSAGE__measure_line");
 s32 YS__MESSAGE__is_control_code(W1962Cmd*, s32) asm("YS__MESSAGE__is_control_code");
 W1962Cmd* YS__MESSAGE__each(W1962Cmd*) asm("YS__MESSAGE__each");
 s32 YS__MESSAGE__get_short(W1962Cmd*, s32) asm("YS__MESSAGE__get_short");
@@ -849,7 +849,7 @@ void wt_001aa388(W1962Ob2* o, W1962Cmd* c, u32, u32) asm("_Z25YS__MESSAGEDRAW__s
 void wt_001aa388(W1962Ob2* o, W1962Cmd* c, u32, u32) {
     W1962Cmd* p = c;
     o->f0 = 0;
-    func_00192940(c, o->f4, o->s, &o->f10);
+    YS__MESSAGE__measure_line(c, o->f4, o->s, &o->f10);
     o->f1c = 0;
     o->f20 = 0;
     while (p != 0) {
@@ -989,9 +989,9 @@ void YS__MESSAGEDRAW__Draw(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) {
 namespace n001aa790 {
 struct Tri { u32 a, b, c; };
 void obj_init_float_const(void*) asm("obj_init_float_const");
-void func_001ab750(u32, void*) asm("func_001ab750");
-void func_001aa790(u32* p, u32 a) asm("func_001aa790");
-void func_001aa790(u32* p, u32 a) {
+void font_packet_setup(u32, void*) asm("font_packet_setup");
+void font_packet_init(u32* p, u32 a) asm("font_packet_init");
+void font_packet_init(u32* p, u32 a) {
     p[0] = a;
     p[5] = 0x60000000;
     p[1] = 0;
@@ -1003,14 +1003,14 @@ void func_001aa790(u32* p, u32 a) {
     q->c = 0;
     q->b = 0;
     p[19] = 0;
-    func_001ab750(p[0], q);
+    font_packet_setup(p[0], q);
 }
 } // n001aa790
 
 // 001aa7f0 (from src/anon/batch_w30.cpp)
 namespace n001aa7f0 {
 void obj_init_float_const(void*) asm("obj_init_float_const");
-void func_001ab750(u32, void*) asm("func_001ab750");
+void font_packet_setup(u32, void*) asm("font_packet_setup");
 struct Q3 {
     u32 a, b, c;
 };
@@ -1027,14 +1027,14 @@ void YS__MESSAGEDRAW__ENV__ENV(u32* p, u32 a) {
     q->c = 0;
     q->b = 0;
     p[19] = 0;
-    func_001ab750(p[0], q);
+    font_packet_setup(p[0], q);
 }
 } // n001aa7f0
 
 // 001aa850 (from src/anon/auto80_199_queue.cpp)
 namespace n001aa850 {
-void func_001aa850(s32* a0, s32 a1) asm("func_001aa850");
-void func_001aa850(s32* a0, s32 a1) {
+void font_packet_alloc(s32* a0, s32 a1) asm("font_packet_alloc");
+void font_packet_alloc(s32* a0, s32 a1) {
     qwbuf_alloc(a0 + 16, (*(s32*)(a0[0] + 0x18) * a1) + 1);
     s32 t15 = a0[18];
     a0[1] = 0;
@@ -1048,8 +1048,8 @@ void func_001aa850(s32* a0, s32 a1) {
 // 001aa8a8 (from src/anon/batch_w29.cpp)
 namespace n001aa8a8 {
 u8 YS__FONT__make_packet_italic(u32, u32*, u32, u32, u32, u32, f32, f32) asm("YS__FONT__make_packet_italic");
-u8 func_001aa8a8(u32* p, u32 a, u32 b, u32 c, u32 d) asm("func_001aa8a8");
-u8 func_001aa8a8(u32* p, u32 a, u32 b, u32 c, u32 d) {
+u8 font_packet_make_italic(u32* p, u32 a, u32 b, u32 c, u32 d) asm("font_packet_make_italic");
+u8 font_packet_make_italic(u32* p, u32 a, u32 b, u32 c, u32 d) {
     return YS__FONT__make_packet_italic(p[0], p + 16, a, b, c, d, *(f32*)(p + 9), *(f32*)(p + 10));
 }
 } // n001aa8a8
@@ -1057,12 +1057,12 @@ u8 func_001aa8a8(u32* p, u32 a, u32 b, u32 c, u32 d) {
 // 001aa8f0 (from src/anon/batch_w56.cpp)
 namespace n001aa8f0 {
 struct NoTail { ~NoTail() {} };
-void func_001ab260(u32, u8*, u32, u32, u32, u32, u32, f32, f32) asm("func_001ab260");
-void func_001aa8f0(u8* p, u32 a1, u32 a2, u32 a3, u32 a4) asm("func_001aa8f0");
-void func_001aa8f0(u8* p, u32 a1, u32 a2, u32 a3, u32 a4)
+void font_put_glyph(u32, u8*, u32, u32, u32, u32, u32, f32, f32) asm("font_put_glyph");
+void font_packet_put_glyph(u8* p, u32 a1, u32 a2, u32 a3, u32 a4) asm("font_packet_put_glyph");
+void font_packet_put_glyph(u8* p, u32 a1, u32 a2, u32 a3, u32 a4)
 {
     NoTail g;
-    func_001ab260(*(u32*)p, p + 64, a1, a2, a3, a4, *(u32*)(p + 56), *(f32*)(p + 36), *(f32*)(p + 40));
+    font_put_glyph(*(u32*)p, p + 64, a1, a2, a3, a4, *(u32*)(p + 56), *(f32*)(p + 36), *(f32*)(p + 40));
 }
 } // n001aa8f0
 

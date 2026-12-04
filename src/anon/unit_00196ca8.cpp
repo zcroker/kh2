@@ -165,9 +165,9 @@ void YS__EVENT__dtor(O196* a)
 
 // ---- 00196e88 from src/anon/tiny_auto80_queue.cpp
 namespace n00196e88 {
-void func_00196e88(u32, u32, u32, f32) asm("_Z13func_00196e88jjjf");
-void func_00196e88(u32 a0, u32 a1, u32 a2, f32 a3) asm("_Z13func_00196e88jjjf");
-void func_00196e88(u32 a0, u32 a1, u32 a2, f32 a3) {
+void YS__EVENT__set_phase(u32, u32, u32, f32) asm("_Z20YS__EVENT__set_phasejjjf");
+void YS__EVENT__set_phase(u32 a0, u32 a1, u32 a2, f32 a3) asm("_Z20YS__EVENT__set_phasejjjf");
+void YS__EVENT__set_phase(u32 a0, u32 a1, u32 a2, f32 a3) {
     *(u32*)((u32)a0 + (s32)(48)) = a1;
     *(u32*)((u32)a0 + (s32)(52)) = a2;
     *(f32*)((u32)a0 + (s32)(56)) = a3;
@@ -212,7 +212,7 @@ void func_0014c9d8(s32) asm("func_0014c9d8");
 void func_00197760(void) asm("func_00197760");
 void func_00197c90(void) asm("func_00197c90");
 void SINGLETON_TASK__start(void*, u32) asm("SINGLETON_TASK__start");
-void func_00196e88(P196*, s32, s32, f32) asm("func_00196e88");
+void YS__EVENT__set_phase(P196*, s32, s32, f32) asm("YS__EVENT__set_phase");
 extern P196* D_0035037c asm("D_0035037c");
 extern G196 D_0032b968 asm("D_0032b968");
 extern u8 D_01c61b10 asm("D_01c61b10");
@@ -233,7 +233,7 @@ void YS__EVENT__start(P196* p) {
     SINGLETON_TASK__start(&D_01c61b10, D_0032b968.f4);
     SINGLETON_TASK__start(&D_01c61b20, D_0032b968.f4);
     if (!bit0_196(p->f60)) p->f0 |= 2;
-    func_00196e88(p, 0, 0, 0.0f);
+    YS__EVENT__set_phase(p, 0, 0, 0.0f);
 }
 }  // namespace n00196f00
 
@@ -310,7 +310,7 @@ void func_0014aa58(u32, s32, s32) asm("func_0014aa58");
 void dk__KeyHoleJumpEffect__out(void) asm("dk__KeyHoleJumpEffect__out");
 void SINGLETON_TASK__start(u8*, u32) asm("SINGLETON_TASK__start");
 void func_002bc788(void) asm("func_002bc788");
-void func_00196e88(Obj14*, s32, s32, f32) asm("func_00196e88");
+void YS__EVENT__set_phase(Obj14*, s32, s32, f32) asm("YS__EVENT__set_phase");
 void YS__EVENT__phase_fadeout(Obj14* o) asm("YS__EVENT__phase_fadeout");
 void YS__EVENT__phase_fadeout(Obj14* o) {
     switch (o->info->kind) {
@@ -323,8 +323,8 @@ void YS__EVENT__phase_fadeout(Obj14* o) {
         if (o->info->type == 16) o->flags |= 4;
         func_002bc788();
     }
-    if (G00(o->info)) func_00196e88(o, 1, 1, 0.0f);
-    else func_00196e88(o, 4, 0, 0.0f);
+    if (G00(o->info)) YS__EVENT__set_phase(o, 1, 1, 0.0f);
+    else YS__EVENT__set_phase(o, 4, 0, 0.0f);
 }
 }  // namespace n00197148
 
@@ -348,7 +348,7 @@ void func_00197280(u32 a0) {
     func_00197738();
     func_002bc798();
     sound_event_mode_on();
-    func_00196e88(s0, 2, 3, 0.0f);
+    YS__EVENT__set_phase(s0, 2, 3, 0.0f);
 }
 }  // namespace n00197280
 
@@ -375,7 +375,7 @@ struct PoolI {
     ~PoolI() {}
 } __attribute__((aligned(16)));
 void func_00170320(u32) asm("func_00170320");
-void func_00196e88_7318(u32*, u32, u32, f32) asm("func_00196e88");
+void func_00196e88_7318(u32*, u32, u32, f32) asm("YS__EVENT__set_phase");
 union UH_00197318 { u16 h; u32 i; };
 void YS__EVENT__phase_clear_cache(u32* p) asm("YS__EVENT__phase_clear_cache");
 void YS__EVENT__phase_clear_cache(u32* p) {
@@ -392,7 +392,7 @@ void YS__EVENT__phase_clear_cache(u32* p) {
 // ---- 00197390 from src/anon/batch_w24.cpp
 namespace n00197390 {
 s32 YS__EVENT__phase_wait_fade(u32*) asm("YS__EVENT__phase_wait_fade");
-void func_00196e88(u32*, s32, s32, f32) asm("func_00196e88");
+void YS__EVENT__set_phase(u32*, s32, s32, f32) asm("YS__EVENT__set_phase");
 void func_00197390(u32* p) asm("func_00197390");
 void func_00197390(u32* p) {
     if (YS__EVENT__phase_wait_fade(p)) {
@@ -400,13 +400,13 @@ void func_00197390(u32* p) {
         return;
     }
     p[0] |= 2;
-    func_00196e88(p, 4, 0, 0.0f);
+    YS__EVENT__set_phase(p, 4, 0, 0.0f);
 }
 }  // namespace n00197390
 
 // ---- 001973f0 from src/anon/batch_w16.cpp
 namespace n001973f0 {
-u32 func_00196e88(void*, u32, u32, f32) asm("func_00196e88");
+u32 YS__EVENT__set_phase(void*, u32, u32, f32) asm("YS__EVENT__set_phase");
 struct Flags2 {
     u16 a;
     u16 on : 1;
@@ -414,8 +414,8 @@ struct Flags2 {
 static inline u8 is_on(u8* p) { return (*(Flags2**)(p + 60))->on; }
 void func_001973f0(u8* p) asm("func_001973f0");
 void func_001973f0(u8* p) {
-    if (is_on(p)) func_00196e88(p, 6, 2, 0.0f);
-    else func_00196e88(p, 6, 0, 0.0f);
+    if (is_on(p)) YS__EVENT__set_phase(p, 6, 2, 0.0f);
+    else YS__EVENT__set_phase(p, 6, 0, 0.0f);
 }
 }  // namespace n001973f0
 
@@ -447,7 +447,7 @@ u32 func_0014aba8(void) asm("func_0014aba8");
 void func_0014aa58(u32, s32, s32) asm("func_0014aa58");
 void dk__Fade__fadeIn(u32, s32, s32) asm("dk__Fade__fadeIn");
 void func_0013f160(void) asm("func_0013f160");
-void func_00196e88(Obj15*, s32, s32, f32) asm("func_00196e88");
+void YS__EVENT__set_phase(Obj15*, s32, s32, f32) asm("YS__EVENT__set_phase");
 void YS__EVENT__phase_fadein(Obj15* p) asm("YS__EVENT__phase_fadein");
 void YS__EVENT__phase_fadein(Obj15* p)
 {
@@ -466,20 +466,20 @@ void YS__EVENT__phase_fadein(Obj15* p)
         dk__Fade__fadeIn(func_0014aba8(), (s32)(p->vol * 0.5f), 1);
         break;
     }
-    if (!p->def->Alt()) func_00196e88(p, 7, 2, 0.0f);
-    else func_00196e88(p, 8, 0, 0.0f);
+    if (!p->def->Alt()) YS__EVENT__set_phase(p, 7, 2, 0.0f);
+    else YS__EVENT__set_phase(p, 8, 0, 0.0f);
 }
 }  // namespace n00197430
 
 // ---- 00197568 from src/anon/tiny_auto80_queue.cpp
 namespace n00197568 {
-void func_00196e88(u32, u32, u32, f32) asm("_Z13func_00196e88jjjf");
+void YS__EVENT__set_phase(u32, u32, u32, f32) asm("_Z20YS__EVENT__set_phasejjjf");
 extern "C" u32 func_002bc788(...) asm("_ZN5SOUND11SE3DDisableEv");
 void func_00197568(u32 a0) asm("_Z13func_00197568j");
 void func_00197568(u32 a0) {
     u32 s0 = a0;
     func_002bc788(a0);
-    func_00196e88(s0, 8u, 0u, 0.0f);
+    YS__EVENT__set_phase(s0, 8u, 0u, 0.0f);
 }
 }  // namespace n00197568
 
@@ -651,7 +651,7 @@ s32 func_00224e90() asm("func_00224e90");
 void func_00138480(u32) asm("func_00138480");
 void YS__SELECTOR__SetPauseMode(u32) asm("YS__SELECTOR__SetPauseMode");
 void func_002bc798() asm("func_002bc798");
-void func_00196e88_7828(G197*, u32, u32, f32) asm("func_00196e88");
+void func_00196e88_7828(G197*, u32, u32, f32) asm("YS__EVENT__set_phase");
 struct F197 { u16 pad; u16 b0:1; u16 b1:1; u16 b2:1; u16 b3:1; u16 b4:1; u16 b5:1; };
 static inline u8 b0_197828() { return ((F197*)D_0035037c.g->o)->b0; }
 static inline u8 b5_197828() { return ((F197*)D_0035037c.g->o)->b5; }
@@ -673,13 +673,13 @@ void YS__EVENT__StartMainEvent(f32 f) {
 
 // ---- 001978f0 from src/anon/tiny_auto80_queue.cpp
 namespace n001978f0 {
-void func_00196e88(u32, u32, u32, f32) asm("_Z13func_00196e88jjjf");
+void YS__EVENT__set_phase(u32, u32, u32, f32) asm("_Z20YS__EVENT__set_phasejjjf");
 u32 YS__SELECTOR__SetPauseMode(...) asm("YS__SELECTOR__SetPauseMode");
 void func_001978f0(void) asm("_Z13func_001978f0v");
 extern u32 D_0035037c asm("D_0035037c");
 void func_001978f0(void) {
     YS__SELECTOR__SetPauseMode(12u);                               
-    func_00196e88(D_0035037c, 9u, 0u, 0.0f);
+    YS__EVENT__set_phase(D_0035037c, 9u, 0u, 0.0f);
 }
 }  // namespace n001978f0
 

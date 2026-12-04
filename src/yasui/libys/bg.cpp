@@ -105,7 +105,7 @@ u8* kn__getProjection(s32);
 Mc* func_00106ad0(u8*);
 u8* kn__getCamera(s32);
 void copy_quad4_if_diff(Ob64*, Mc*);
-u32 func_00146730(Ob64*, u8*);
+u32 aabbox_transform_vertices(Ob64*, u8*);
 f32 func_0017ce10(f32);
 f32 sinf(f32);
 f32 cosf(f32);
@@ -214,7 +214,7 @@ u32 YS__BG__IsCulling(u8* a) {
     Mc r;
     mmul91(&r, &m, n);
     copy_quad4_if_diff(&ob, &r);  // copy_quad4_if_diff
-    return func_00146730(&ob, a) == 0;
+    return aabbox_transform_vertices(&ob, a) == 0;
 }
 
 V7b func_001a7888(W1835Vec* v, f32 lo, f32 hi, s32 n) {

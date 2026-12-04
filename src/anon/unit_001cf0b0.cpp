@@ -224,8 +224,8 @@ void func_001cf4f8(u8* p) {
 namespace n001cf560 {
 inline void* operator new(unsigned int, void* p) { return p; }
 s32 YS__ACTION_LIGHTCYCLE__IsRun(void*) asm("YS__ACTION_LIGHTCYCLE__IsRun");
-s32 func_001cf560(u8* o) asm("func_001cf560");
-s32 func_001cf560(u8* o) {
+s32 lightcycle_player_is_running(u8* o) asm("lightcycle_player_is_running");
+s32 lightcycle_player_is_running(u8* o) {
     s32 r = 0;
     if (YS__ACTION_LIGHTCYCLE__IsRun(o) || U1CF_PL(o)->motion.field_14 == 44) r = 1;
     return r;
@@ -1032,8 +1032,8 @@ s32 func_001d6d88(void) asm("func_001d6d88");
 u8* YS__SELECTOR__SetPauseMode(s32) asm("YS__SELECTOR__SetPauseMode");
 u32 func_00192048(s32) asm("func_00192048");
 void func_001c11a8(s32) asm("func_001c11a8");
-void func_001d0878(u8* o, u32 a, s32 kind) asm("func_001d0878");
-void func_001d0878(u8* o, u32 a, s32 kind)
+void skateboard_player_ctor(u8* o, u32 a, s32 kind) asm("skateboard_player_ctor");
+void skateboard_player_ctor(u8* o, u32 a, s32 kind)
 {
     YS__PLAYER__ctor_b(o, a, kind);
     U1CF_SO(o)->field_b68 = 0;

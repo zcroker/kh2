@@ -27,7 +27,7 @@ void sceVu0RotMatrix(M20bef8*, M20bef8*, V20bef8*);
 void sceVu0ApplyMatrix(V20bef8*, M20bef8*, V20bef8*);
 void sceVu0ScaleVector(V20bef8*, V20bef8*, f32);
 void birth_2(Src20bef8*, Dst20bef8*, f32*);
-void func_0020bef8(void* unused, Src20bef8* s, Dst20bef8* d, void* unused2, Cf20bef8* cf)
+void megabirth_model_filter_calc(void* unused, Src20bef8* s, Dst20bef8* d, void* unused2, Cf20bef8* cf)
 {
     V20bef8 v;
     V20bef8 n;

@@ -886,7 +886,7 @@ namespace n001b3b10 {
 u32 func_001b3b10(u32 a0) asm("_Z13func_001b3b10j");
 u32 func_001b3b10(u32 a0) {
     u32 s0 = a0;
-    func_00190920((u32)U1B_OBJ(a0)->field_9f4, 3, s0);
+    YS__TARGET__search_by_kind((u32)U1B_OBJ(a0)->field_9f4, 3, s0);
     YS__STDOBJ___OVR_initialize(s0);
     u32 v0 = func_0016a070(s0);
 
@@ -985,7 +985,7 @@ void YS__PIERROT__dup_sheet(u32 a0, u32 a1) {
         YS__SHEET__Free(t7);
     }
 
-    u32 v0 = func_001a1060(s1);
+    u32 v0 = enemy_sheet_find_or_alloc(s1);
     U1B_OBJ(s0)->sheet = (u8*)v0;
     if (v0 != 0) {
         ((YsU1bSheet*)v0)->owner = s0;
@@ -1151,7 +1151,7 @@ extern u8 D_0036da70[] asm("D_0036da70");
 s32 func_001883d8(u8*, u8*) asm("func_001883d8");
 void func_001880b0(u8*, u8*) asm("func_001880b0");
 struct Tmp48 { u8 d[16]; };
-void func_0016c2b0(Tmp48*, u8*) asm("func_0016c2b0");
+void ys_obj_get_aim_pos(Tmp48*, u8*) asm("ys_obj_get_aim_pos");
 void YS__PIERROT__AddExp(u8*, u32, Tmp48*) asm("YS__PIERROT__AddExp");
 void func_0016be00(u8*, u16) asm("func_0016be00");
 void YS__BTLOBJ___OVR__dead(u8*) asm("YS__BTLOBJ___OVR__dead");
@@ -1164,7 +1164,7 @@ void YS__PIERROT___OVR__dead(u8* p)
     YsU1bSheet* t = (YsU1bSheet*)U1B_OBJ(p)->sheet;
     if (t && t->field_264) {
         Tmp48 tmp;
-        func_0016c2b0(&tmp, p);
+        ys_obj_get_aim_pos(&tmp, p);
         YS__PIERROT__AddExp(((YsU1bSheet*)U1B_OBJ(p)->sheet)->field_264, U1B_OBJ(p)->attacker, &tmp);
         u16 v = *(u16*)(((YsU1bSheet*)U1B_OBJ(p)->sheet)->field_264 + 88);
         if (v) func_0016be00(p, v);
@@ -1771,7 +1771,7 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 void YS__VM__dtor(u8*) asm("YS__VM__dtor");
 void func_0016c7d8(u8*) asm("func_0016c7d8");
 void ryj__PAX__ensure(u8*) asm("ryj__PAX__ensure");
-void func_001b1c10(u32, f32) asm("func_001b1c10");
+void fade_to_zero(u32, f32) asm("fade_to_zero");
 void YS__OBJ__StopEndAll(s32) asm("YS__OBJ__StopEndAll");
 void YS__LIMIT_TABLE__update_score(u32, u32) asm("YS__LIMIT_TABLE__update_score");
 void func_00170950(u32) asm("func_00170950");
@@ -1804,7 +1804,7 @@ void YS__LIMIT__dtor(u8* p)
     u8* a = (u8*)&U1B_LIMIT(p)->pax;
     if (U1B_LIMIT(p)->pax.field_0) ryj__PAX__ensure(a);
     u8* w = (u8*)&U1B_LIMIT(p)->count;
-    func_001b1c10(U1B_LIMIT(p)->field_38, 30.0f);
+    fade_to_zero(U1B_LIMIT(p)->field_38, 30.0f);
     YS__OBJ__StopEndAll(1);
     YS__LIMIT_TABLE__update_score((u32)U1B_LIMIT(p)->data, ((YsLimitCount*)w)->field_38);
     if (U1B_LIMIT(p)->field_4) func_00170950(U1B_LIMIT(p)->field_4);
@@ -1832,7 +1832,7 @@ s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 void YS__VM__dtor(void*) asm("YS__VM__dtor");
 void func_0016c7d8(void*) asm("func_0016c7d8");
 void ryj__PAX__ensure(void*) asm("ryj__PAX__ensure");
-void func_001b1c10(void*, f32) asm("func_001b1c10");
+void fade_to_zero(void*, f32) asm("fade_to_zero");
 void YS__OBJ__StopEndAll(s32) asm("YS__OBJ__StopEndAll");
 void YS__LIMIT_TABLE__update_score(void*, void*) asm("YS__LIMIT_TABLE__update_score");
 void func_00170950(void*) asm("func_00170950");
@@ -1861,7 +1861,7 @@ void func_001b4f40(u8* p) {
     u8* m24 = (u8*)&U1B_LIMIT(p)->pax;
     if (U1B_LIMIT(p)->pax.field_0) ryj__PAX__ensure(m24);
     u8* m = (u8*)&U1B_LIMIT(p)->count;
-    func_001b1c10((void*)U1B_LIMIT(p)->field_38, 30.0f);
+    fade_to_zero((void*)U1B_LIMIT(p)->field_38, 30.0f);
     YS__OBJ__StopEndAll(1);
     YS__LIMIT_TABLE__update_score(U1B_LIMIT(p)->data, (void*)((YsLimitCount*)m)->field_38);
     void* o4 = (void*)U1B_LIMIT(p)->field_4; if (o4) func_00170950(o4);
@@ -1985,7 +1985,7 @@ void YS__VOICE__exec(s32) asm("YS__VOICE__exec");
 s32 YS__VM__exec(s32, s32) asm("YS__VM__exec");
 void func_001b5588(W1886Obj*) asm("func_001b5588");
 s32 YS__LIMIT__is_add_time(W1886Obj*) asm("YS__LIMIT__is_add_time");
-void func_001b53b0(W1886Obj*, f32) asm("func_001b53b0");
+void limit_gauge_drain(W1886Obj*, f32) asm("limit_gauge_drain");
 /*TARGET 001b5250*/
 void YS__LIMIT__exec(W1886Obj* t, u8 flag) asm("YS__LIMIT__exec");
 void YS__LIMIT__exec(W1886Obj* t, u8 flag)
@@ -2007,7 +2007,7 @@ void YS__LIMIT__exec(W1886Obj* t, u8 flag)
     }
     if (t->p44) YS__VOICE__exec(t->p44);
     if (t->p34 && YS__VM__exec(t->p34, 0) == 1) func_001b5588(t);
-    if (YS__LIMIT__is_add_time(t)) func_001b53b0(t, D_00349e10);
+    if (YS__LIMIT__is_add_time(t)) limit_gauge_drain(t, D_00349e10);
 }
 }  // namespace n001b5250
 
@@ -2020,12 +2020,12 @@ void YS__MISSION_GAUGE__set(f32, u8*) asm("YS__MISSION_GAUGE__set");
 
 // 001cc310: moved to src/anon/unit_001cc048.cpp
 
-void func_001b53b0(u8* o, f32 x) asm("func_001b53b0");
+void limit_gauge_drain(u8* o, f32 x) asm("limit_gauge_drain");
 // 0x001ae788: definition moved into src/anon/unit_001ada38.cpp
 
 // 001cc310: moved to src/anon/unit_001cc048.cpp
 
-void func_001b53b0(u8* o, f32 x) {
+void limit_gauge_drain(u8* o, f32 x) {
     u8* p = (u8*)&U1B_LIMIT(o)->gauge;
     YS__MISSION_GAUGE__set(((YsLimitGauge*)p)->field_2c + -x * *(f32*)(ys_party_get_ability_w1670((u32)U1B_LIMIT(o)->owner) + 0x60), p);
 }
@@ -2417,12 +2417,12 @@ void YS__LIMIT__PlayVoice(u32 a0, u32 a1, u32 a2) {
 // 001b5ab0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001b5ab0 {
 u32 func_001b58a8(...) asm("func_001b58a8");
-void func_001d2130(...) asm("func_001d2130");
+void mission2d_add_count(...) asm("mission2d_add_count");
 /*TARGET 001b5ab0*/
 void YS__LIMIT__ComboHit() asm("_Z19YS__LIMIT__ComboHitv");
 void YS__LIMIT__ComboHit() {
     if (func_001b58a8() != 0) {
-        ((void(*)(u32, u32, f32))func_001d2130)((u32)&U1B_LIMIT(D_01d48cb0)->count, 1, 0.0f);
+        ((void(*)(u32, u32, f32))mission2d_add_count)((u32)&U1B_LIMIT(D_01d48cb0)->count, 1, 0.0f);
     }
 }
 }  // namespace n001b5ab0
@@ -2687,7 +2687,7 @@ void func_001b5fe0(u32 a0) asm("_Z13func_001b5fe0j");
 void func_001b5fe0(u32 a0) {
     u32 s0 = a0;
     u32 v0 = func_001a8bd0(-1);
-    func_001a8f68(v0, ((YsU1bTask*)s0)->field_8);
+    party_move_member_to_last(v0, ((YsU1bTask*)s0)->field_8);
     YS__VOICE__ReadEnd();
     func_001c8d98((u32)&D_00351ec0, 2);
     D_00351180 = 0;

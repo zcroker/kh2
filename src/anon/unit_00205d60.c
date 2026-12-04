@@ -30,7 +30,7 @@ void func_0021cda0(s32);
 Pk205d60* ppp_spr_buffer_a(void);
 Pk205d60* ppp_spr_buffer_b(void);
 Pk205d60* ppp_spr_buffer_flip(void);
-void func_0021cdd0(u8*, Pk205d60*);
+void shape_build_sprite_packet(u8*, Pk205d60*);
 void func_002f4000(M205d60*);
 void func_002f3f40(V205d60*, V205d60*, f32);
 void hw_regs_setup(void);
@@ -125,7 +125,7 @@ void pppRyjMegaBirthPrizeDraw(void* unused, Emit205d60* e)
         pk->m[1] = D_01d9e6e8->m80.r[1];
         pk->m[2] = D_01d9e6e8->m80.r[2];
         pk->m[3] = D_01d9e6e8->m80.r[3];
-        func_0021cdd0(data, pk);
+        shape_build_sprite_packet(data, pk);
         pk->w0 = 10;
         if (D_01d9ea9c == 0 && (D_01d9e6e0->flags & 0xff0000ff00ULL) == 0) {
             u8 o = p->frame;

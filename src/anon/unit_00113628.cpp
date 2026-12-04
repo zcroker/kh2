@@ -229,9 +229,9 @@ u32 get_bit3_of_field2940(u32 a0) asm("get_bit3_of_field2940");
 // get_bit3_of_field2940
 f32 kn__Friend__getActionTimer(u32 a0) asm("kn__Friend__getActionTimer");
 // get_float_3284
-u32 func_0010ef48(u32 a0) asm("func_0010ef48");
+u32 kn_friend_choose_action(u32 a0) asm("kn_friend_choose_action");
 u32 kn__Friend__isSameAction(u32 a0, u32 a1) asm("kn__Friend__isSameAction");
-u32 func_0010cc80(u32 a0) asm("func_0010cc80");
+u32 kn_friend_can_attack_target(u32 a0) asm("kn_friend_can_attack_target");
 u8* kn__Friend__getEnemyVec(u32 a0) asm("kn__Friend__getEnemyVec");
 void YS__OBJ__set_wish_dir(u32, Vec4*) asm("YS__OBJ__set_wish_dir");
 // obj_set_float1644_from_pair
@@ -258,7 +258,7 @@ u8 kn__FriendPersonality__idle(u32 param_1, u32 param_2, Rec20* param_3, u32* pa
         } else if (kn__Friend__isSameAction(((FpData*)param_1)->obj, param_2) != 0) {
             return 0;
         }
-        return (u8)(func_0010ef48(((FpData*)param_1)->obj) ^ 1);
+        return (u8)(kn_friend_choose_action(((FpData*)param_1)->obj) ^ 1);
     }
 
     if (kn__Friend__isContinueAction(((FpData*)param_1)->obj) == 0) {  // test_field2940_bit2
@@ -268,7 +268,7 @@ u8 kn__FriendPersonality__idle(u32 param_1, u32 param_2, Rec20* param_3, u32* pa
         kn__Friend__setActionTimer(f12, f13, ((FpData*)param_1)->obj);
     }
     Vec4 v;
-    if (func_0010cc80(((FpData*)param_1)->obj) != 0) {
+    if (kn_friend_can_attack_target(((FpData*)param_1)->obj) != 0) {
         u8* q = kn__Friend__getEnemyVec(((FpData*)param_1)->obj);
         // 128-bit copy (hand-written lq/sq)
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&v), "r"(q + 32) : "$8", "memory");
@@ -306,7 +306,7 @@ u8 func_00113990(u32 param_1, u32 param_2, u32 param_3, u32* param_4, u8 param_5
                 return 0;
             }
         }
-        return (u8)(func_0010ef48(((FpData*)param_1)->obj) ^ 1);
+        return (u8)(kn_friend_choose_action(((FpData*)param_1)->obj) ^ 1);
     }
 
     if (kn__Friend__isContinueAction(((FpData*)param_1)->obj) == 0) {  // test_field2940_bit2
@@ -326,7 +326,7 @@ struct St5 { s32 a, b, c, d, e; };
 struct Inner { u8 pad[0x300]; u8 sub[0x6f4]; St5 st; };
 struct Owner { u32 x0; Inner* in; };
 struct Req { u8 pad[0x10]; s32 id; };
-u8 func_0010f448(Inner*, Req*, s32, s32) asm("func_0010f448");
+u8 kn_friend_check_action_conditions(Inner*, Req*, s32, s32) asm("kn_friend_check_action_conditions");
 void func_00110630(Inner*) asm("func_00110630");
 void kn__Friend__setCommandAttack(Inner*, s32) asm("kn__Friend__setCommandAttack");
 u8 func_00113a40(Owner* o, Req* a, St5* st, s32* out, u8 mode) asm("func_00113a40");
@@ -335,7 +335,7 @@ u8 func_00113a40(Owner* o, Req* a, St5* st, s32* out, u8 mode) {
     if (mode) {
         *out = 0;
         *st = o->in->st;
-        return func_0010f448(o->in, a, 1, 1);
+        return kn_friend_check_action_conditions(o->in, a, 1, 1);
     }
     func_00110630(o->in);
     kn__Friend__setCommandAttack(o->in, a->id);

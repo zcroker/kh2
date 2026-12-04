@@ -56,8 +56,8 @@ u32 kn__Genie__Genie(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 namespace n00119c88 {
 u32 YS__SUMMON__get_current_tink_msg(void) asm("YS__SUMMON__get_current_tink_msg");
 void kn__Genie__changeForm(u32, u32) asm("kn__Genie__changeForm");
-void func_00119c88(u32 a0) asm("func_00119c88");
-void func_00119c88(u32 a0) {
+void kn_genie_change_form_by_summon(u32 a0) asm("kn_genie_change_form_by_summon");
+void kn_genie_change_form_by_summon(u32 a0) {
     kn__Genie__changeForm(a0, YS__SUMMON__get_current_tink_msg());
 }
 }  // namespace n00119c88

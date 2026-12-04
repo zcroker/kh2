@@ -11,7 +11,7 @@
 // Part of the YS::SHEET an owner object points at (YsPartyObj.sheet), as the gauges read it.
 struct DkGaugeSheet {
     u32 field_0;                // 0x000 copied into the gauge on cure/reload
-    u32 field_4;                // 0x004 divisor of DkGaugeParty.field_24 in func_00155658
+    u32 field_4;                // 0x004 divisor of DkGaugeParty.field_24 in gauge_friend_update_hp_rings
     u8 pad_0x8[0x1a7];
     u8 field_1af;               // 0x1af state code (0..4)
     u8 pad_0x1b0;
@@ -67,7 +67,7 @@ struct DkFace {
     DkSprite spr;               // 0x000
     u8 pad_0x198[8];
     u8 image[0x1a0];            // 0x1a0 YI::IMAGE
-    s32 field_340;              // 0x340 number of entries summed in func_00154100
+    s32 field_340;              // 0x340 number of entries summed in dk_face_calc_image_buffer_addrs
     u8 has_image;               // 0x344 set when the face image was loaded
     u8 pad_0x345[0xb];
 };

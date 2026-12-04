@@ -134,8 +134,8 @@ void hw_regs_setup(void);  // 0x001e7538: definition moved into src/anon/unit_00
 
 s32 sa__EVENT__checkStart(s32);
 void* func_00227ca8(void*);
-void func_001671e8(void*, s32);
-void func_00167218(void);
+void screen_effect_start(void*, s32);
+void screen_effect_stop(void);
 
 
 f32 func_002f8ad0(f32, f32);
@@ -151,7 +151,7 @@ void sa__EVENT__clearMotionCtrlWk(s32 id);  // 0x00232db0: definition moved into
 extern void* D_0035ee0c;
 extern u32 D_003723a0[];
 void Tz__LayMsg__setMsg_2(void*, u32, s32);
-void func_0024eff8(s32 i);  // 0x0024eff8: definition moved into src/anon/unit_0024e7e8.cpp
+void ttmy_set_msg_by_index(s32 i);  // 0x0024eff8: definition moved into src/anon/unit_0024e7e8.cpp
 
 struct Obj253410 { u8 pad[37]; u8 active : 1; };
 u8* func_0014aba8(void);
@@ -167,7 +167,7 @@ extern E2538 D_0035eee0[7];
 extern u8 D_01dae6c0[];
 extern s32 D_0035ef50;
 extern s32 D_0035ef54;
-void func_00253888(s32 a);  // 0x00253888: definition moved into src/anon/unit_002530c8.cpp
+void cmdata_release_from_index(s32 a);  // 0x00253888: definition moved into src/anon/unit_002530c8.cpp
 }
 
 extern "C" {
@@ -209,7 +209,7 @@ void jmdiagram_fade_out_list(void);  // 0x002a1ec8: definition moved into src/an
 
 extern u8* D_0035f638;
 s32 func_0023f900(void*);
-void func_0023fad0(void*);
+void layfile_free_data(void*);
 void func_00293d80(s32);
 void Tz__JmPuzzle__LeaveAll(void);  // 0x002b2840: definition moved into src/anon/unit_002b1db8.cpp
 

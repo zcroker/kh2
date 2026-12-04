@@ -11,7 +11,7 @@ extern G1cd548 D_01d499b0;
 
 extern "C" {
 void clear_18x64_entries(void*);
-void func_00188e08(void*);
+void YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(void*);
 void init_18x4_entries(void*);
 void clear_19_words(void*);
 void func_002e7768(void*);
@@ -24,7 +24,7 @@ void wt_001cd548(u32 init, u32 prio, u32, u32)
         /* member constructors */
         G1cd548* g = &D_01d499b0;
         clear_18x64_entries(&g->a);
-        func_00188e08(&g->b);
+        YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(&g->b);
         init_18x4_entries(&g->c);
         clear_19_words(&g->d);
         func_002e7768(&g->e);

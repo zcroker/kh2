@@ -354,7 +354,7 @@ u32 func_0023c4b8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0023c4d8 (was src/anon/tiny_wrappers_more.cpp)
 namespace n0023c4d8 {
-u32 func_00236cc0(u32, u32, u32, u32) asm("_Z13func_00236cc0jjjj");
+u32 yi_image_freeze_entry_ptr(u32, u32, u32, u32) asm("_Z25yi_image_freeze_entry_ptrjjjj");
 /*TARGET 0023c4d8*/
 // 0x002346a0: definition moved into src/anon/unit_002335e8.cpp
 
@@ -362,7 +362,7 @@ u32 YI__LAYOUT__GetImageUnit(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24YI__LAYOUT
 // 0x002346a0: definition moved into src/anon/unit_002335e8.cpp
 
 u32 YI__LAYOUT__GetImageUnit(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00236cc0(((u32)(*(u32*)((u32)(a0) + 40u))), a1, a2, a3);
+    return yi_image_freeze_entry_ptr(((u32)(*(u32*)((u32)(a0) + 40u))), a1, a2, a3);
 }
 }  // namespace n0023c4d8
 
@@ -392,8 +392,8 @@ namespace n0023c5a0 {
 extern "C" u32 YI__LAYOUT__GetAllFrame(...) asm("YI__LAYOUT__GetAllFrame");
 u32 func_0023ca30(...) asm("func_0023ca30");
 /*TARGET 0023c5a0*/
-u32 func_0023c5a0(u32 a0) asm("_Z13func_0023c5a0j");
-u32 func_0023c5a0(u32 a0) {
+u32 yi_layout_get_last_frame(u32 a0) asm("_Z24yi_layout_get_last_framej");
+u32 yi_layout_get_last_frame(u32 a0) {
     s32 s1 = (s32)YI__LAYOUT__GetAllFrame(a0) - 1;
     s32 v0 = (s32)func_0023ca30(a0, 0);
     if (v0 != 0) {
@@ -435,8 +435,8 @@ extern f32 D_00349e14 asm("D_00349e14");
 // find_entry_in_group
 extern "C" u32 YI__LAYOUT__GetAllFrame(...) asm("YI__LAYOUT__GetAllFrame");
 /*TARGET 0023c6b8*/
-f32 func_0023c6b8(u32 a0) asm("_Z13func_0023c6b8j");
-f32 func_0023c6b8(u32 a0) {
+f32 layout_get_all_frame_scaled(u32 a0) asm("_Z27layout_get_all_frame_scaledj");
+f32 layout_get_all_frame_scaled(u32 a0) {
     u32 s0 = a0;
     s32 v0 = (s32)YI__LAYOUT__GetAllFrame(s0);
     return (f32)v0 * D_00349e14 * *(f32*)(s0 + 72);
@@ -479,7 +479,7 @@ struct Obj {
 };
 u8* GetImage294(void*, s32) asm("_ZN2YI12IMAGE_FREEZE8GetImageEi");
 void wtarget294_00239bf8(void*, s32) asm("_Z23YI__SEQUENCE__SetNumberjjjj");
-s32 func_0023c5a0(Obj*, s32) asm("func_0023c5a0");
+s32 yi_layout_get_last_frame(Obj*, s32) asm("yi_layout_get_last_frame");
 void YI__SEQUENCE__Init(Item*, u8*, u8*) asm("YI__SEQUENCE__Init");
 u8 YI__LAYOUT__GetLoopMode(Obj*) asm("YI__LAYOUT__GetLoopMode");
 /*TARGET 0023c728*/
@@ -490,7 +490,7 @@ void YI__LAYOUT__ChangeNumber(Obj* o, s32 idx) {
     o->f52 = e->f2;
     delete[] o->f48;
     o->f48 = new (o->f4) Item[o->f52];
-    f32 r = func_0023c5a0(o, idx);
+    f32 r = yi_layout_get_last_frame(o, idx);
     o->f68 = r;
     if (r < o->f64) o->f64 = r;
     o->f68 = o->f68 + 1.0f;

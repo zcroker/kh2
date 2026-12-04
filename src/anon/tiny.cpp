@@ -4,21 +4,21 @@
 // merged from: jtraps_wrappers.cpp
 void __deregister_frame_info_bases(void*);
 void TASK_MANAGER__removeTask(void*);
-void func_001033d8(void*);
-void func_00133e50(void*);
+void menu_lookup_table_id(void*);
+void kn_vif1_add_end_packet(void*);
 void kn__Vif1__sync(void*);
-void func_0010b550(void*);
+void kn_position_buffer_reset(void*);
 void kn__Friend__searchEnemy_free(void*);
 void kn__vrand(void*);  // int_to_float_scaled
 void kn__Motion__duplicateMotionContext(void*);
-void func_00136840(void*);
+void dk_bgse_stop_current(void*);
 void dk__Sprite__update(void*);
 extern "C" void dk_Aabbox_set_vectors(void*) asm("_ZN2dk6Aabbox3setERKN2kn7FVectorES4_");
 void dk__Aabbox__setMerge(void*);
-void func_00146ab0(void*);
+void pyramid_corners_to_planes(void*);
 void dk__MapFile__clear(void*);
 void dk__BILLBOARD__exit(void*);
-void func_0014f300(void*);
+void dk_information_alloc_layouts(void*);
 void dk__INFORMATION__exit(void*);
 void dk__INFORMATION__on(void*);
 void dk__INFORMATION__off(void*);
@@ -31,12 +31,12 @@ void dk__Octree__showSky(void*);
 void dk__Octree__hideSky(void*);
 void fmatrix_set_identity(void*);
 void idx_load_gumi(void*);
-void func_001781e8(void*);
+void YS__PLAYER__detach(void*);
 void YS__STDOBJ___OVR__destroy(void*);
 void btlobj_dead_stop_all(void*);
 void func_0018c438(void*);
 void message_measure_page(void*);
-void func_00195750(void*);
+void idset_groups_init_all(void*);
 void YS__WINDOW__close(void*);
 void YS__ACTION_JUMP__start(void*);
 void func_00105110(void*);
@@ -97,36 +97,36 @@ void Tz__CmComm__SetDrawTime(s32);
 void Tz__LayMsg__setMsg_2(s32);
 void ssl_rpc_func1(s32);
 void YS__LIBRETTO__exec(s32);
-void func_002d18e8(s32);
+void Ti__MGOarashi__reset_and_pre_exec(s32);
 void Ti__MGHachimitsu__exec(s32);
 void Ti__MGHachimitsu__post_exec(s32);
 void Ti__MGJump__pre_exec(s32);
 void Ti__MGJump__draw(s32);
 void Ti__MGJump__update_camera(s32);
-void func_002e13d8(s32);
+void Ti__MG_ALEscape__calc_afp_matrix(s32);
 void saveram_static_init(s32, s32);
 void camera_static_init_destruct(s32, s32);
-void func_0010aef0(s32, s32);
-void func_00113470(s32, s32);
+void unit_0010aef0__static_init_and_destroy(s32, s32);
+void kn__Friend__static_init_and_destroy(s32, s32);
 void vif1_static_init_destruct(s32, s32);
 void light_static_init(s32, s32);
-void func_0013a240(s32, s32);
-void func_00141100(s32, s32);
+void dk__Obj2D__static_init_and_destroy(s32, s32);
+void unit_00141100__static_init_and_destroy(s32, s32);
 void unit_00148ef0__static_init_and_destroy(s32, s32);
-void func_00149f30(s32, s32);
+void dk__Area__static_init_and_destroy(s32, s32);
 void unit_00149fa8__static_init_and_destroy(s32, s32);
-void func_0014aed0(s32, s32);
+void dk__Fade__static_init_and_destroy(s32, s32);
 void unit_0014d680__static_init_and_destroy(s32, s32);
-void func_001591e8(s32, s32);
-void func_00159c58(s32, s32);
-void func_0015a768(s32, s32);
+void dk__LightCycleCamera__static_init_and_destroy(s32, s32);
+void dk__TalkCamera__static_init_and_destroy(s32, s32);
+void dk__TargetCamera__static_init_and_destroy(s32, s32);
 
 void __deregister_frame_info(BD_VALUE* bd);  // 0x001008d0: definition moved into src/libgcc/unwind-dw2-fde.c
 // 00102670: moved to src/global/unit_001022c0.cpp
 // 00103398: Tz::MenuBasic::GetMenuNameId, moved to src/common/unit_001031b0.cpp
 void kn__VU1Draw__close(BD_VALUE* bd);  // 00109e18: moved to src/anon/unit_00109c30.cpp
 void kn__VU1Draw__wait(BD_VALUE* bd);  // 00109e90: moved to src/anon/unit_00109c30.cpp
-void func_0010b450(BD_VALUE* bd);  // 0x0010b450: definition moved into src/anon/unit_0010b450.cpp
+void kn_position_buffer_reset_thunk(BD_VALUE* bd);  // 0x0010b450: definition moved into src/anon/unit_0010b450.cpp
 void kn__Friend__searchEnemy_lockon(BD_VALUE* bd);  // 0x0010d900: definition moved into src/anon/unit_0010d900.cpp
 void func_0010f648(BD_VALUE* bd);  // 0x0010f648: definition moved into src/anon/unit_0010f338.cpp
 void motion_duplicate_context_thunk(BD_VALUE* bd);  // 0x0011d710: definition moved into src/anon/unit_0011c128.cpp
@@ -134,43 +134,43 @@ void motion_duplicate_context_thunk(BD_VALUE* bd);  // 0x0011d710: definition mo
 void dk__SpriteMessage__update(BD_VALUE* bd);  // 0x001390a8: definition moved into src/anon/unit_00138480.cpp
 void dk__Aabbox__Aabbox_vv_base(BD_VALUE* bd);  // 0x001444b0: definition moved into src/anon/unit_00144450.cpp
 void dk__Aabbox__Aabbox_merge(BD_VALUE* bd);  // 0x001444f8: definition moved into src/anon/unit_00144450.cpp
-void func_00146bd8(BD_VALUE* bd);  // 0x00146bd8: definition moved into src/anon/unit_00145600.cpp
+void pyramid_corners_to_planes_thunk(BD_VALUE* bd);  // 0x00146bd8: definition moved into src/anon/unit_00145600.cpp
 // 001491c0: moved to src/harata/libdk/mapfile.cpp
 void dk__LAYER_MAP__finalizer(BD_VALUE* bd);  // 0x0014f1e0: definition moved into src/anon/unit_0014ecb8.cpp
 void func_0014f208(BD_VALUE* bd);  // 0x0014f208: definition moved into src/anon/unit_0014ecb8.cpp
 void dk__LAYER_MISSION__finalizer(BD_VALUE* bd);  // 0x0014f220: definition moved into src/anon/unit_0014ecb8.cpp
 void dk__LAYER_MISSION__on(BD_VALUE* bd);  // 0x0014f238: definition moved into src/anon/unit_0014ecb8.cpp
 void dk__LAYER_MISSION__off(BD_VALUE* bd);  // 0x0014f250: definition moved into src/anon/unit_0014ecb8.cpp
-void func_00150648(BD_VALUE* bd);  // 0x00150648: definition moved into src/anon/unit_0014ecb8.cpp
+void dk_counter_release_alert_thunk(BD_VALUE* bd);  // 0x00150648: definition moved into src/anon/unit_0014ecb8.cpp
 void dk__Layout__exit(BD_VALUE* bd);  // 0x00153c80: definition moved into src/anon/unit_00153678.cpp
 // 00154b80: moved to src/anon/unit_00153ea0.cpp
-void func_00154b80(BD_VALUE* bd);
+void gauge_enemy_end_thunk(BD_VALUE* bd);
 // 001554a8: moved to src/anon/unit_00153ea0.cpp
-void func_001554a8(BD_VALUE* bd);
+void gauge_friend_cure_thunk(BD_VALUE* bd);
 // 0015ef38: moved to src/harata/libdk/map.cpp
 // 0015f6e8: moved to src/harata/libdk/map_effect.cpp
 // 0015f700: moved to src/harata/libdk/map_effect.cpp
-void func_001616d8(BD_VALUE* bd);  // 0x001616d8: definition moved into src/anon/unit_001614e8.cpp
+void fmatrix_identity_thunk(BD_VALUE* bd);  // 0x001616d8: definition moved into src/anon/unit_001614e8.cpp
 // 00179ea0: moved to src/yasui/libys/player.cpp
 // 00186008: moved to src/anon/unit_00185d10.cpp
 void YS__BTLOBJ___OVR__destroy(BD_VALUE* bd);
 // 00187850: moved to src/anon/unit_00185d10.cpp
 void YS__BTLOBJ___OVR__dead(BD_VALUE* bd);
-void func_0018c420(BD_VALUE* bd);  // 0x0018c420: definition moved into src/yasui/libys/npc.cpp
+void npc_trap_rtn_action_clear(BD_VALUE* bd);  // 0x0018c420: definition moved into src/yasui/libys/npc.cpp
 // 00192800: moved to src/yasui/libys/message.cpp
-void func_00195738(BD_VALUE* bd);  // 0x00195738: definition moved into src/anon/unit_00194790.cpp
+void ys_trap_idset_groups_init(BD_VALUE* bd);  // 0x00195738: definition moved into src/anon/unit_00194790.cpp
 // 001acda8: moved to src/anon/unit_001abb28.cpp
 // 001b20f0: moved to src/anon/unit_001b1d20.cpp
 void YS__OBJCLSN__free(BD_VALUE* bd);  // 0x001b78b8: definition moved into src/anon/unit_001b6a50.cpp
 // 0x1c8b30: moved to src/yasui/libys/summon.cpp
 void YS__ACTION_LKDASH_JUMP__jump(BD_VALUE* bd);  // 0x001ce838: definition moved into src/anon/unit_001ce6e8.cpp
 void YS__MISSION_TIMER__get(BD_VALUE* bd);  // 0x001d1998: definition moved into src/anon/unit_001d14e0.cpp
-void func_001d5700(BD_VALUE* bd);  // 0x001d5700: definition moved into src/anon/unit_001d4f40.cpp
+void singleton_se_stop_bd(BD_VALUE* bd);  // 0x001d5700: definition moved into src/anon/unit_001d4f40.cpp
 void YS__SINGLETON_SE__dtor(BD_VALUE* bd);  // 0x001d5718: definition moved into src/anon/unit_001d4f40.cpp
 void YS__INDICATION__init_field(BD_VALUE* bd);  // 0x001d68e0: definition moved into src/anon/unit_001d68e0.cpp
-void func_001dbfd8(BD_VALUE* bd);  // 0x001dbfd8: definition moved into src/anon/unit_001dbfd8.cpp
+void dpd_setup_bd(BD_VALUE* bd);  // 0x001dbfd8: definition moved into src/anon/unit_001dbfd8.cpp
 void ryj__EFFECT__SetFogRange(BD_VALUE* bd);  // 0x001dd1b0: definition moved into src/anon/unit_001dbfd8.cpp
-void func_001e2b78(BD_VALUE* bd);  // 0x001e2b78: definition moved into src/anon/unit_001e0cb8.cpp
+void ppp_alloc_bd(BD_VALUE* bd);  // 0x001e2b78: definition moved into src/anon/unit_001e0cb8.cpp
 void func_001e6630(BD_VALUE* bd);  // 0x001e6630: definition moved into src/anon/unit_001e0cb8.cpp
 void pppKeLnsArnd(BD_VALUE* bd);  // 0x001fa830: definition moved into src/anon/unit_001fa1b8.cpp
 void pppKeLnsCrn(BD_VALUE* bd);  // 0x001fabc8: definition moved into src/anon/unit_001fa1b8.cpp
@@ -178,28 +178,28 @@ void pppKeLnsFls(BD_VALUE* bd);  // 0x001fad78: definition moved into src/anon/u
 void sa__EVENT__motionCallback(BD_VALUE* bd);  // 0x002330b0: definition moved into src/anon/unit_00232f08.cpp
 void to_236830(BD_VALUE* bd);  // 0x00236788: definition moved into src/anon/unit_00236180.cpp
 void func_00236ce0(BD_VALUE* bd);  // 0x00236ce0: definition moved into src/anon/unit_00236180.cpp
-void func_002539d0(BD_VALUE* bd);  // 0x002539d0: definition moved into src/anon/unit_002530c8.cpp
+void cmdata_bd_read_callback(BD_VALUE* bd);  // 0x002539d0: definition moved into src/anon/unit_002530c8.cpp
 void cmload_selhist_leave_all(BD_VALUE* bd);  // 0x0025f550: definition moved into src/anon/unit_0025da20.cpp
 void cmitem_leave_list_sub_win(BD_VALUE* bd);  // 0x002631f8: definition moved into src/anon/unit_0025f6b8.cpp
 void Tz__CmEquip__Exit(BD_VALUE* bd);  // 0x00267608: definition moved into src/anon/unit_00265580.cpp
-void func_002677d8(BD_VALUE* bd);  // 0x002677d8: definition moved into src/anon/unit_00265580.cpp
-void func_00277008(BD_VALUE* bd);  // 0x00277008: definition moved into src/anon/unit_002748a0.cpp
+void cmequip_bd_reset_itempic(BD_VALUE* bd);  // 0x002677d8: definition moved into src/anon/unit_00265580.cpp
+void cmability_bd_exit(BD_VALUE* bd);  // 0x00277008: definition moved into src/anon/unit_002748a0.cpp
 void cmability_leave_list_sub_win(BD_VALUE* bd);  // 0x0027b510: definition moved into src/anon/unit_0027a6d8.cpp
-void func_00280ec8(BD_VALUE* bd);  // 0x00280ec8: definition moved into src/anon/unit_0027f2b0.cpp
-void func_00280ee0(BD_VALUE* bd);  // 0x00280ee0: definition moved into src/anon/unit_0027f2b0.cpp
+void partyinfo_bd_destroy_alt(BD_VALUE* bd);  // 0x00280ec8: definition moved into src/anon/unit_0027f2b0.cpp
+void partyinfo_bd_destroy(BD_VALUE* bd);  // 0x00280ee0: definition moved into src/anon/unit_0027f2b0.cpp
 void Tz__CmNewFlg__SetMagicFlg(BD_VALUE* bd);  // 0x00286280: definition moved into src/anon/unit_002853b8.cpp
 void func_0028dac8(BD_VALUE* bd);  // 0028dac8: moved to src/anon/unit_0028c878.cpp
 void Tz__HelpGra__update(BD_VALUE* bd);  // 00290708: moved to src/anon/unit_0028f1e0.cpp
 void SslSetReverbDepth(BD_VALUE* bd);  // 0x002b9ab8: definition moved into src/anon/unit_002b9ab8.cpp
 void sound_bgm_transfer(BD_VALUE* bd);  // 0x002ba1a0: definition moved into src/anon/unit_002b9ab8.cpp
-void func_002ba2d0(BD_VALUE* bd);  // 0x002ba2d0: definition moved into src/anon/unit_002b9ab8.cpp
+void bd_ssl_bgm_cmd18(BD_VALUE* bd);  // 0x002ba2d0: definition moved into src/anon/unit_002b9ab8.cpp
 void SOUND__voicePlay(BD_VALUE* bd);  // 0x002baa08: definition moved into src/anon/unit_002b9ab8.cpp
 void func_002baa60(BD_VALUE* bd);  // 0x002baa60: definition moved into src/anon/unit_002b9ab8.cpp
-void func_002baba8(BD_VALUE* bd);  // 0x002baba8: definition moved into src/anon/unit_002b9ab8.cpp
-void func_002bd588(BD_VALUE* bd);  // 0x002bd588: definition moved into src/anon/unit_002bc978.cpp
-void func_002bd5c8(BD_VALUE* bd);  // 0x002bd5c8: definition moved into src/anon/unit_002bc978.cpp
+void bd_ssl_cmd41(BD_VALUE* bd);  // 0x002baba8: definition moved into src/anon/unit_002b9ab8.cpp
+void bd_ssl_rpc_func2(BD_VALUE* bd);  // 0x002bd588: definition moved into src/anon/unit_002bc978.cpp
+void bd_ssl_pcm_stop(BD_VALUE* bd);  // 0x002bd5c8: definition moved into src/anon/unit_002bc978.cpp
 void YS__OBJ__VTABLE_MGHachimitsuGimObj__exec(BD_VALUE* bd);  // 0x002dabd0: definition moved into src/anon/unit_002da040.cpp
-void func_002e7310(BD_VALUE* bd);  // 0x002e7310: definition moved into src/anon/unit_002e5f70.cpp
+void bd_interval_voice_stop(BD_VALUE* bd);  // 0x002e7310: definition moved into src/anon/unit_002e5f70.cpp
 void to_2e7458(BD_VALUE* bd);  // 0x002e7328: definition moved into src/anon/unit_002e5f70.cpp
 // 002e7670, 002e7698, 002e76b0: moved to src/anon/unit_002e7658.cpp
 void to_2f9268(BD_VALUE* bd);  // 0x002f8ab8: definition moved into src/newlib/libm/wf_asin.c
@@ -210,7 +210,7 @@ void dk__TREASURE_INFO__on(BD_VALUE* bd);  // 0x00138128: definition moved into 
 void dk__Obj2D__ExecAllTaskFinalizer(BD_VALUE* bd);  // 0x001393c8: definition moved into src/anon/unit_001393c8.cpp
 void dk__Obj2D__ExecMenuAllTaskFinalizer(BD_VALUE* bd);  // 0x001393e0: definition moved into src/anon/unit_001393c8.cpp
 void dk__Obj2D__DestroyTask(BD_VALUE* bd);  // 0x001394c0: definition moved into src/anon/unit_001393c8.cpp
-void func_00139de8(BD_VALUE* bd);  // 0x00139de8: definition moved into src/anon/unit_001393c8.cpp
+void dk_obj2d_select_manager_0(BD_VALUE* bd);  // 0x00139de8: definition moved into src/anon/unit_001393c8.cpp
 void dk__LockOn__hide(BD_VALUE* bd);  // 0x0013e8a8: definition moved into src/anon/unit_0013dfb8.cpp
 void dk__LEVELUP_INFO__on(BD_VALUE* bd);  // 0x00153140: definition moved into src/anon/unit_0014ecb8.cpp
 void dk__Camera__packet_kick(BD_VALUE* bd);  // 0x00161868: definition moved into src/anon/unit_001614e8.cpp
@@ -223,20 +223,20 @@ void to_306698_arg10(BD_VALUE* bd);  // 0x001ae678: definition moved into src/an
 void func_001ae690(BD_VALUE* bd);  // 0x001ae690: definition moved into src/anon/unit_001ada38.cpp
 void sa__VIEWER__hideAllTask(BD_VALUE* bd);  // 0x00225248: definition moved into src/anon/unit_00224780.cpp
 // 0022b930: moved to src/sasa/musical_2d.cpp (linked unit)
-void func_0025f698(BD_VALUE* bd);  // 0x0025f698: definition moved into src/anon/unit_0025da20.cpp
+void cmitem_bd_reset_category(BD_VALUE* bd);  // 0x0025f698: definition moved into src/anon/unit_0025da20.cpp
 void cmparty_fade_out_warning_win(BD_VALUE* bd);  // 0x0026d168: definition moved into src/anon/unit_0026c450.cpp
 void func_0028ff00(BD_VALUE* bd);  // 0028ff00: moved to src/anon/unit_0028f1e0.cpp
 void func_00290420(BD_VALUE* bd);  // 00290420: moved to src/anon/unit_0028f1e0.cpp
-void func_002b4370(BD_VALUE* bd);  // 0x002b4370: definition moved into src/anon/unit_002b3ac8.cpp
-void func_002bd570(BD_VALUE* bd);  // 0x002bd570: definition moved into src/anon/unit_002bc978.cpp
+void bd_laymsg_set_msg(BD_VALUE* bd);  // 0x002b4370: definition moved into src/anon/unit_002b3ac8.cpp
+void bd_ssl_rpc_func1(BD_VALUE* bd);  // 0x002bd570: definition moved into src/anon/unit_002bc978.cpp
 void worldmap__Libretto__exec(BD_VALUE* bd);  // 0x002bdb58: definition moved into src/anon/unit_002bc978.cpp
-void func_002d1f50(BD_VALUE* bd);  // 0x002d1f50: definition moved into src/anon/unit_002cf260.cpp
+void bd_mgoarashi_reset(BD_VALUE* bd);  // 0x002d1f50: definition moved into src/anon/unit_002cf260.cpp
 void Ti__MGHachimitsu__task_main(BD_VALUE* bd);  // 0x002d8cf0: definition moved into src/anon/unit_002d6f70.cpp
 void Ti__MGHachimitsu__task_post_exec(BD_VALUE* bd);  // 0x002d8d28: definition moved into src/anon/unit_002d6f70.cpp
 void Ti__MGJump__task_pre_exec(BD_VALUE* bd);  // 0x002dd198: definition moved into src/anon/unit_002da040.cpp
 void Ti__MGJump__task_draw_cloth(BD_VALUE* bd);  // 0x002dd1e8: definition moved into src/anon/unit_002da040.cpp
 void Ti__MGJump__task_update_camera(BD_VALUE* bd);  // 0x002dd200: definition moved into src/anon/unit_002da040.cpp
-void func_002e1758(BD_VALUE* bd);  // 0x002e1758: definition moved into src/anon/unit_002de3c8.cpp
+void bd_mg_alescape_calc_afp_matrix(BD_VALUE* bd);  // 0x002e1758: definition moved into src/anon/unit_002de3c8.cpp
 // 001059d0: _GLOBAL__I_ stub, now made by gcc in src/common/saveram.cpp
 // 001059f0: _GLOBAL__D_ stub, now made by gcc in src/common/saveram.cpp
 // 00108028: moved to src/naka/libkn/camera.cpp
@@ -350,7 +350,7 @@ void dk__LoopDemo__reset(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a1e0: moved to
 
 void zero_global_byte_b(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a248: moved to src/anon/unit_00149fa8.cpp
 
-u32 func_0014a258(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a258: moved to src/anon/unit_00149fa8.cpp
+u32 softreset_task_stop_requested(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a258: moved to src/anon/unit_00149fa8.cpp
 
 void dk__SoftReset__enable(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a4c0: moved to src/anon/unit_00149fa8.cpp
 
@@ -388,7 +388,7 @@ u32 dk__Camera__isCrossFade(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00162098: def
 
 void dk__ObjOcc__disableWall(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00165870: definition moved into src/anon/unit_001656b8.cpp
 
-void func_00167218(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00167218: definition moved into src/anon/unit_001664c0.cpp
+void screen_effect_stop(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00167218: definition moved into src/anon/unit_001664c0.cpp
 
 // 00182df0: moved to src/anon/unit_00182780.cpp
 
@@ -504,7 +504,7 @@ void func_001e2b68(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e2b68: definition m
 
 u32 func_001e2c78(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e2c78: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_001e6d28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e6d28: definition moved into src/anon/unit_001e0cb8.cpp
+void ppp_set_pause(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e6d28: definition moved into src/anon/unit_001e0cb8.cpp
 
 void pppSetMonochrome(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e70a0: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -627,19 +627,19 @@ u32 func_002ba620(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba620: definition mo
 
 extern "C" void func_002bc798(u32, u32, u32, u32) asm("_ZN5SOUND10SE3DEnableEv");
 
-u32 func_002bd250(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bd250: definition moved into src/anon/unit_002bc978.cpp
+u32 sound_global_pair_get_second(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bd250: definition moved into src/anon/unit_002bc978.cpp
 
 void worldmap__Manager__readPackEnable(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bea00: definition moved into src/anon/unit_002be020.cpp
 
 void worldmap__Key__setTable(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c22a8: definition moved into src/anon/unit_002c2228.cpp
 
-void func_002cb530(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002cb530: definition moved into src/anon/unit_002cb200.cpp
+void dk_wm_gumi_noop(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002cb530: definition moved into src/anon/unit_002cb200.cpp
 
 u32 func_002d1260(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d1260: definition moved into src/anon/unit_002cf260.cpp
 
 u32 get_global_35e958(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002dc7f8: definition moved into src/anon/unit_002da040.cpp
 
-void func_002eda30(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002eda30: definition moved into src/anon/unit_002ecdb0.cpp
+void Ts__SKATEBOARDSCORE__clear_instance(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002eda30: definition moved into src/anon/unit_002ecdb0.cpp
 
 // 002ef618: moved to src/anon/unit_002ef1f8.cpp
 
@@ -1138,7 +1138,7 @@ void dk__Octree__wallClipOn(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143298: def
 
 // 00149338: moved to src/harata/libdk/mapfile.cpp
 
-void func_0014a238(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a238: moved to src/anon/unit_00149fa8.cpp
+void softreset_task_request_stop(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a238: moved to src/anon/unit_00149fa8.cpp
 
 void dk__allFadeDisable(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014acd8: definition moved into src/harata/libdk/fade.cpp
 
@@ -1160,7 +1160,7 @@ f32 dk__Vsync__getFuncFrameTime(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014ce78:
 
 // 00160d38: moved to src/harata/libdk/bgobj.cpp
 
-void func_001617c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001617c8: definition moved into src/anon/unit_001614e8.cpp
+void camera_cover_disable(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001617c8: definition moved into src/anon/unit_001614e8.cpp
 
 void set_table_word(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016fa98: definition moved into src/anon/unit_0016e8f8.cpp
 
@@ -1214,7 +1214,7 @@ void sa__EVENT__waitSoundOn(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002259f0: def
 
 void sa__EVENT__waitMessageOn(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00225a10: definition moved into src/anon/unit_00224780.cpp
 
-void func_002272a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002272a8: definition moved into src/anon/unit_00224780.cpp
+void event_set_state_ready(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002272a8: definition moved into src/anon/unit_00224780.cpp
 
 void sa__EVENT__set_bin_seq_start_camera(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00232100: definition moved into src/anon/unit_00231500.cpp
 
@@ -1239,7 +1239,7 @@ void Tz__Select__Set2DMode(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0028b200: defi
 
 void Tz__ChgMember__SetInitInfo(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00293bb0: definition moved into src/anon/unit_00292e60.cpp
 
-void func_0029ae30(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0029ae30: definition moved into src/anon/unit_00299920.cpp
+void jmdic_set_setup_flag(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0029ae30: definition moved into src/anon/unit_00299920.cpp
 
 u32 halfword_table_374cb0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002b3b60: definition moved into src/anon/unit_002b3ac8.cpp
 
@@ -1247,7 +1247,7 @@ void sound_event_mode_on(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba600: defini
 
 extern "C" void func_002bc788(u32, u32, u32, u32) asm("_ZN5SOUND11SE3DDisableEv");
 
-void func_002bd218(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bd218: definition moved into src/anon/unit_002bc978.cpp
+void sound_global_pair_clear(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bd218: definition moved into src/anon/unit_002bc978.cpp
 
 void func_002be760(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002be760: definition moved into src/anon/unit_002be020.cpp
 
@@ -1263,7 +1263,7 @@ u32 halfword_375540_b(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x2c83a8: moved to sr
 u32 halfword_375540(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x2c9e90: moved to src/anon/unit_002c9998.cpp
 
 
-void func_002d1f40(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d1f40: definition moved into src/anon/unit_002cf260.cpp
+void Ti__MGOarashi__set_flag88(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d1f40: definition moved into src/anon/unit_002cf260.cpp
 
 // 002e7688: moved to src/anon/unit_002e7658.cpp
 

@@ -7,7 +7,7 @@
 /* ---- 0x30f128 */
 extern void func_003056d0(unsigned int *);
 extern void func_003056c0(unsigned int *);
-int func_0030f128(void)
+int osd_patch_is_needed(void)
 {
     unsigned int old, v;
     func_003056d0(&old);
@@ -26,10 +26,10 @@ extern void func_0030f0c0(int, int);
 extern void func_0030f0d0(int, void *, int);
 extern int func_0030f118(int);
 extern void func_003058a0(int);
-void func_0030f190(void)
+void InitOsd(void)
 {
     unsigned int i;
-    if (func_0030f128() == 0)
+    if (osd_patch_is_needed() == 0)
         return;
     func_0030f0c0(D_00366950[0].a, D_00366950[0].b);
     func_0030f0d0(0x80074000, D_003661a8, 1960);

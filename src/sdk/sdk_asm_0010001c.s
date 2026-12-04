@@ -8,10 +8,10 @@
 	.set nomacro
 	.section .text.func_0010001c,"ax",@progbits
 	.align 2
-	.globl func_0010001c
-	.type func_0010001c, @function
-	.ent func_0010001c
-func_0010001c:
+	.globl crt0_start
+	.type crt0_start, @function
+	.ent crt0_start
+crt0_start:
 	padduw	$1,$0,$0
 	padduw	$2,$0,$0
 	padduw	$3,$0,$0
@@ -119,7 +119,7 @@ func_0010001c:
 	addiu	$5,$5,%lo(_heap_size)
 	li	$3,61
 	syscall
-	jal	func_0030f068
+	jal	_InitSys
 	nop
 	jal	FlushCache
 	move	$4,$0
@@ -145,5 +145,5 @@ func_0010001c:
 	addiu	$5,$2,4
 	j	exit
 	move	$4,$2
-	.end func_0010001c
-	.size func_0010001c, 524
+	.end crt0_start
+	.size crt0_start, 524

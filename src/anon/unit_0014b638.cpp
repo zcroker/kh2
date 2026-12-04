@@ -69,7 +69,7 @@ struct W1820Pkt {
     W1820Pkt() { p = 0; b = 0; a = 0; }
 };
 void qwbuf_alloc(W1820Pkt*, s32) asm("qwbuf_alloc");
-void func_001b80d8(W1820Pkt*) asm("func_001b80d8");
+void gif_packet_close(W1820Pkt*) asm("gif_packet_close");
 void cache_buff_handle_release(W1820Pkt*) asm("cache_buff_handle_release");
 /*TARGET 0014b698*/
 // 0x0013e940: definition moved into src/anon/unit_0013dfb8.cpp
@@ -87,7 +87,7 @@ void dk__Rect__drawPacket(W1820Gs* p)
     W1820Pkt* pp = &pkt;
     W1820u128* s = (W1820u128*)p->g;
     for (s32 i = 12; i >= 0; i--) { *pp->p = *s; s++; pp->p++; }
-    func_001b80d8(&pkt);
+    gif_packet_close(&pkt);
     cache_buff_handle_release(&pkt);
 }
 }  // namespace n0014b698

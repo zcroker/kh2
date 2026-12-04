@@ -180,7 +180,7 @@ namespace n001459e0 {
 extern u8 D_0034c6e0[] asm("D_0034c6e0");
 extern u8 D_00349dc0[] asm("D_00349dc0");
 extern u8 D_00348d58[] asm("D_00348d58");
-void func_0031bab8(u8*) asm("func_0031bab8");
+void rect_sprite_2_dtor(u8*) asm("rect_sprite_2_dtor");
 void set_vtbl_3486a8_b(u8*) asm("set_vtbl_3486a8_b");
 void func_001070e8(u8*) asm("func_001070e8");
 void func_00106ac8(u8*) asm("func_00106ac8");
@@ -209,7 +209,7 @@ void func_001459e0(u8* t) {
     done:;
     }
     ((OctDrawFile*)t)->vtbl_790 = D_0034c6e0;
-    func_0031bab8(t + 2352);
+    rect_sprite_2_dtor(t + 2352);
     ((OctDrawFile*)t)->vtbl_820 = D_00349dc0;
     set_vtbl_3486a8_b(t + 2080);
     ((OctDrawFile*)t)->vtbl_790 = D_00348d58;
@@ -238,7 +238,7 @@ struct NoTail { ~NoTail() {} };
 extern u8 D_0034c6e0[] asm("D_0034c6e0");
 extern u8 D_00349dc0[] asm("D_00349dc0");
 extern u8 D_00348d58[] asm("D_00348d58");
-void func_0031bab8(u8*) asm("func_0031bab8");
+void rect_sprite_2_dtor(u8*) asm("rect_sprite_2_dtor");
 void set_vtbl_3486a8_b(u8*) asm("set_vtbl_3486a8_b");
 // set_vtbl_3486a8_b
 void func_001070e8(u8*) asm("func_001070e8");
@@ -256,7 +256,7 @@ void dk__OctDrawFile__dtor(u8* o) {
         if (b != p) { p--; p->vt[0](p); goto top1; }
     }
     ((OctDrawFile*)o)->vtbl_790 = D_0034c6e0;
-    func_0031bab8(o + 2352);
+    rect_sprite_2_dtor(o + 2352);
     ((OctDrawFile*)o)->vtbl_820 = D_00349dc0;
     set_vtbl_3486a8_b(o + 2080);  // set_vtbl_3486a8_b
     ((OctDrawFile*)o)->vtbl_790 = D_00348d58;
@@ -448,10 +448,10 @@ namespace n00146070 {
 /*TARGET 00146070*/
 // 0x0013fd88: definition moved into src/anon/unit_0013fca8.cpp
 
-void func_00146070(void* self, s32 v) asm("_Z13func_00146070Pvi");
+void dk_octdrawfile_set_idx_list(void* self, s32 v) asm("_Z27dk_octdrawfile_set_idx_listPvi");
 // 0x0013fd88: definition moved into src/anon/unit_0013fca8.cpp
 
-void func_00146070(void* self, s32 v) { ((OctDrawFile*)self)->idx_list = (u16*)v; }
+void dk_octdrawfile_set_idx_list(void* self, s32 v) { ((OctDrawFile*)self)->idx_list = (u16*)v; }
 }  // namespace n00146070
 
 // 00146078 (was src/anon/misc_1.cpp)
@@ -515,13 +515,13 @@ namespace n00146128 {
 // 0x00143b88: definition moved into src/anon/unit_00142c90.cpp
 
 // 00146128
-s32 func_00146730(void*, void*) asm("func_00146730");
+s32 aabbox_transform_vertices(void*, void*) asm("aabbox_transform_vertices");
 void array_push_short(void*, s32*, s16) asm("array_push_short");
 /*TARGET 00146128*/
 void dk__OctDrawFile__classifyEntry(u8* self, s32* cnt, s16 idx) asm("dk__OctDrawFile__classifyEntry");
 void dk__OctDrawFile__classifyEntry(u8* self, s32* cnt, s16 idx)
 {
-    switch (func_00146730(self + 560, ((OctDrawFile*)self)->ents28 + idx * 28 + 4)) {
+    switch (aabbox_transform_vertices(self + 560, ((OctDrawFile*)self)->ents28 + idx * 28 + 4)) {
     case 0: break;
     case 1: array_push_short(self, cnt, idx); break;
     case 2: ((OctDrawFile*)self)->idx_list[*cnt] = idx | 0x8000; (*cnt)++; break;
@@ -646,7 +646,7 @@ namespace n00146498 {
 struct Node14 { s16 child[8]; u8 box[24]; s16 first; s16 end; u8 pad[4]; };
 struct Item14 { u8 on; u8 pad[3]; u8 box[24]; };
 struct Tree14 { u8 pad[4]; Node14* nodes; Item14* items; u8 pad2[484]; u8 view[1]; };
-s32 func_00146730(void*, void*) asm("func_00146730");
+s32 aabbox_transform_vertices(void*, void*) asm("aabbox_transform_vertices");
 void dk__OctDrawFile__collectVisibleNodes(Tree14*, s32, void*) asm("dk__OctDrawFile__collectVisibleNodes");
 s32 dk__OctDrawFile__occlusionCulling(Tree14*, void*) asm("dk__OctDrawFile__occlusionCulling");
 void array_push_short(Tree14*, void*, s16) asm("array_push_short");
@@ -659,7 +659,7 @@ void dk__OctDrawFile__drawTree(Tree14* t, s32 idx, void* arg) asm("dk__OctDrawFi
 void dk__OctDrawFile__drawTree(Tree14* t, s32 idx, void* arg)
 {
     Node14* n = &t->nodes[idx];
-    switch (func_00146730(t->view, n->box)) {
+    switch (aabbox_transform_vertices(t->view, n->box)) {
     case 1:
         dk__OctDrawFile__collectVisibleNodes(t, idx, arg);
         return;
@@ -671,7 +671,7 @@ void dk__OctDrawFile__drawTree(Tree14* t, s32 idx, void* arg)
         for (s32 i = n->first; i < end; i++) {
             Item14* it = (Item14*)(i * sizeof(Item14) + (u32)t->items);
             if (it->on) {
-                switch (func_00146730(t->view, it->box)) {
+                switch (aabbox_transform_vertices(t->view, it->box)) {
                 case 0: break;
                 case 1: array_push_short(t, arg, i); break;
                 case 2: dk__OctDrawFile__classifyEntry(t, arg, i); break;
@@ -738,16 +738,16 @@ s32 mat4_transform_vecs(Vec4* m, Vec4* v) {  // mat4_transform_vecs
 // 00146730 (was src/anon/batch_w29.cpp)
 namespace n00146730 {
 struct E16 { u32 w[4]; ~E16() {} } __attribute__((aligned(16)));
-void wtarget_00146730(u32 a, u32 b) asm("_Z16wtarget_00146730jjjj");
+void aabbox_transform_vertices(u32 a, u32 b) asm("_Z25aabbox_transform_verticesjjjj");
 void dk__Aabbox__generateVertex8(u32, E16*) asm("dk__Aabbox__generateVertex8");
 void mat4_transform_vecs(u32, E16*) asm("mat4_transform_vecs");
 /*TARGET 00146730*/
 // 0x00140ce8: definition moved into src/anon/unit_0013fca8.cpp
 
-void wtarget_00146730(u32 a, u32 b) asm("_Z16wtarget_00146730jjjj");
+void aabbox_transform_vertices(u32 a, u32 b) asm("_Z25aabbox_transform_verticesjjjj");
 // 0x00140ce8: definition moved into src/anon/unit_0013fca8.cpp
 
-void wtarget_00146730(u32 a, u32 b) {
+void aabbox_transform_vertices(u32 a, u32 b) {
     E16 buf[8];
     dk__Aabbox__generateVertex8(b, buf);
     mat4_transform_vecs(a, buf);  // mat4_transform_vecs
@@ -827,10 +827,10 @@ struct V146 {
     }
 } __attribute__((aligned(16)));
 V146 plane_from_points_2(const V146*, const V146*, const V146*) asm("plane_from_points_2");
-void f_00146ab0(V146* pl, const V146* eye, const V146* c) asm("_Z13func_00146ab0Pv");
+void f_00146ab0(V146* pl, const V146* eye, const V146* c) asm("_Z25pyramid_corners_to_planesPv");
 /*TARGET 00146ab0*/
 // builds 5 planes: one from the far corners, four from the eye and corner pairs
-void f_00146ab0(V146* pl, const V146* eye, const V146* c) asm("_Z13func_00146ab0Pv");
+void f_00146ab0(V146* pl, const V146* eye, const V146* c) asm("_Z25pyramid_corners_to_planesPv");
 // builds 5 planes: one from the far corners, four from the eye and corner pairs
 void f_00146ab0(V146* pl, const V146* eye, const V146* c) {
     pl[0] = plane_from_points_2(&c[0], &c[1], &c[2]);
@@ -843,17 +843,17 @@ void f_00146ab0(V146* pl, const V146* eye, const V146* c) {
 
 // 00146bd8 (was src/anon/tiny.cpp)
 namespace n00146bd8 {
-void func_00146ab0(void*) asm("_Z13func_00146ab0Pv");
+void pyramid_corners_to_planes(void*) asm("_Z25pyramid_corners_to_planesPv");
 /*TARGET 00146bd8*/
-void func_00146bd8(BD_VALUE* bd) asm("_Z13func_00146bd8P8BD_VALUE");
-void func_00146bd8(BD_VALUE* bd) { func_00146ab0(bd); }
+void pyramid_corners_to_planes_thunk(BD_VALUE* bd) asm("_Z31pyramid_corners_to_planes_thunkP8BD_VALUE");
+void pyramid_corners_to_planes_thunk(BD_VALUE* bd) { pyramid_corners_to_planes(bd); }
 }  // namespace n00146bd8
 
 // 00146bf0 (was gap, never written)
 namespace n00146bf0 {
-void func_00146ab0(void*) asm("_Z13func_00146ab0Pv");
+void pyramid_corners_to_planes(void*) asm("_Z25pyramid_corners_to_planesPv");
 void func_00146bf0(BD_VALUE* bd) asm("func_00146bf0");
-void func_00146bf0(BD_VALUE* bd) { func_00146ab0(bd); }
+void func_00146bf0(BD_VALUE* bd) { pyramid_corners_to_planes(bd); }
 }  // namespace n00146bf0
 
 // 00146c08 (was src/anon/batch_w68.cpp)
@@ -993,12 +993,12 @@ namespace n00146e28 {
 /*TARGET 00146e28*/
 // 0x00143f78: definition moved into src/anon/unit_00142c90.cpp
 
-void func_00146e28(u32 a0, u32 a1) asm("_Z13func_00146e28jj");
+void dk_octdrawfile_push_draw_entry(u32 a0, u32 a1) asm("_Z30dk_octdrawfile_push_draw_entryjj");
 // 0x00143f78: definition moved into src/anon/unit_00142c90.cpp
 
 // Pointer fields are read/written as u32 here: the original accesses were all u32, and typed
 // pointer accesses change alias analysis (load hoisting/reordering).
-void func_00146e28(u32 a0, u32 a1) {
+void dk_octdrawfile_push_draw_entry(u32 a0, u32 a1) {
     union Cnt {
         u32 w;
         u16 h;
@@ -1028,8 +1028,8 @@ void func_00146e28(u32 a0, u32 a1) {
 // 00146e70 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00146e70 {
 /*TARGET 00146e70*/
-void func_00146e70(u32 a0, u32 a1, u32 a2) asm("_Z13func_00146e70jjj");
-void func_00146e70(u32 a0, u32 a1, u32 a2) {
+void dk_octdrawfile_set_sky_object(u32 a0, u32 a1, u32 a2) asm("_Z29dk_octdrawfile_set_sky_objectjjj");
+void dk_octdrawfile_set_sky_object(u32 a0, u32 a1, u32 a2) {
     if (a2 == 0u) {
         ((OctDrawFile*)a0)->field_5370 = a1;
         return;
@@ -1043,10 +1043,10 @@ namespace n00146e88 {
 static inline u32 add_lhs(u32 a, u32 b) { return a + b; }
 // 0x00143f78: definition moved into src/anon/unit_00142c90.cpp
 
-void func_00146e28(u32 a0, u32 a1) asm("_Z13func_00146e28jj");
+void dk_octdrawfile_push_draw_entry(u32 a0, u32 a1) asm("_Z30dk_octdrawfile_push_draw_entryjj");
 /*TARGET 00146e88*/
-void func_00146e88(u32 a0, u32 a1) asm("_Z13func_00146e88jj");
-void func_00146e88(u32 a0, u32 a1) {
+void dk_octdrawfile_request_draw_object(u32 a0, u32 a1) asm("_Z34dk_octdrawfile_request_draw_objectjj");
+void dk_octdrawfile_request_draw_object(u32 a0, u32 a1) {
     u32 t7 = ((OdfNode*)a1)->flags;
     u32 t6 = t7 & 8;
     t7 &= 4;
@@ -1061,7 +1061,7 @@ void func_00146e88(u32 a0, u32 a1) {
     u32 t7w = ((OctDrawFile*)t6w)->draw_list[0].flags;
     t7w |= 2;
     ((OctDrawFile*)t6w)->draw_list[0].flags = t7w;
-    func_00146e28(a0, a1);
+    dk_octdrawfile_push_draw_entry(a0, a1);
 }
 }  // namespace n00146e88
 
@@ -1071,8 +1071,8 @@ namespace n00146ed8 {
 
 struct S146 { u8 pad[235]; u8 b; u8 pad2[12]; u32 w; };
 /*TARGET 00146ed8*/
-u32 func_00146ed8(void* a0, S146* p) asm("func_00146ed8");
-u32 func_00146ed8(void* a0, S146* p) {
+u32 octdraw_update_visible_flag(void* a0, S146* p) asm("octdraw_update_visible_flag");
+u32 octdraw_update_visible_flag(void* a0, S146* p) {
     u8 b = p->b;
     if (b) { if ((s8)p->b >= 0) { if (p->w & 0x10) { p->w &= ~0x800; return 1; } } }
     p->w |= 0x800;
@@ -1087,9 +1087,9 @@ namespace n00146f28 {
 struct Node6 { u8 pad[236]; Node6* sib; Node6* child; u8 pad2[4]; u32 flags; u8 pad3[28]; s16 h280; s16 h282; };
 struct St6 { u32 f; u32 pad; };
 struct Tree6 { u8 pad[17252]; St6 st[511]; u8 pad2[21344 - 17252 - 4088]; s32 cur; };
-s32 func_00146ed8(Tree6*, Node6*) asm("func_00146ed8");
+s32 octdraw_update_visible_flag(Tree6*, Node6*) asm("octdraw_update_visible_flag");
 void dk__OctDrawFile__cacheFindDrawObject(Tree6*, Node6*) asm("dk__OctDrawFile__cacheFindDrawObject");
-void func_00146e28(Tree6*, Node6*) asm("func_00146e28");
+void dk_octdrawfile_push_draw_entry(Tree6*, Node6*) asm("dk_octdrawfile_push_draw_entry");
 void dk__OctDrawFile__insertDrawObject(Tree6* t, Node6* n, u8 flag) asm("_Z33dk__OctDrawFile__insertDrawObjectjjjj");
 static inline __attribute__((always_inline)) u32* StP6(Tree6* t, s32 i) { return &t->st[i].f; }
 #define ST6(t) (*StP6((t), (t)->cur))
@@ -1101,7 +1101,7 @@ void dk__OctDrawFile__insertDrawObject(Tree6* t, Node6* n, u8 flag)
     if (fl & 4) goto on;
     if (!(fl & 8)) goto kids;
 on:
-    if ((fl & 0x1000) || func_00146ed8(t, n)) {
+    if ((fl & 0x1000) || octdraw_update_visible_flag(t, n)) {
         if (!flag) goto clr;
         ST6(t) |= 2;
     } else {
@@ -1117,7 +1117,7 @@ zero:
     n->h282 = 0;
     n->h280 = 0;
 done:
-    func_00146e28(t, n);
+    dk_octdrawfile_push_draw_entry(t, n);
 kids:
     Node6* c = 0;
     while ((c = !c ? n->child : c->sib) != 0) dk__OctDrawFile__insertDrawObject(t, c, 0);

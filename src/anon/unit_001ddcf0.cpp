@@ -349,8 +349,8 @@ struct O1de328 { u8 pad[0xc]; L1de328 list; };
 void func_001dc920(u32) asm("func_001dc920");
 void ryj__PAX__watch(N1de328*) asm("ryj__PAX__watch");
 /*TARGET 001de328*/
-void func_001de328(O1de328* o, u32 id) asm("func_001de328");
-void func_001de328(O1de328* o, u32 id)
+void effect_list_remove_by_id(O1de328* o, u32 id) asm("effect_list_remove_by_id");
+void effect_list_remove_by_id(O1de328* o, u32 id)
 {
     N1de328* head = o->list.head;
     N1de328* n = head;
@@ -541,8 +541,8 @@ void list_unlink_node(void*, void*) asm("list_unlink_node");
 // list_unlink_node
 void ryj__PAX__watch(void*) asm("ryj__PAX__watch");
 /*TARGET 001de610*/
-void func_001de610(u8* t) asm("func_001de610");
-void func_001de610(u8* t) {
+void effect_group_prune_finished(u8* t) asm("effect_group_prune_finished");
+void effect_group_prune_finished(u8* t) {
     u8* n = *(u8**)(t + 12);
     while (n) {
         u8* a = *(u8**)(n + 64);
@@ -578,14 +578,14 @@ void ryj__PAX__ExecTask(void) {
 // 001de6d0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001de6d0 {
 extern u32 D_01d9e348 asm("D_01d9e348");
-void func_001de610(...) asm("func_001de610");
+void effect_group_prune_finished(...) asm("effect_group_prune_finished");
 /*TARGET 001de6d0*/
-void func_001de6d0(void) asm("_Z13func_001de6d0v");
-void func_001de6d0(void) {
+void effect_groups_prune_all(void) asm("_Z23effect_groups_prune_allv");
+void effect_groups_prune_all(void) {
     u32 s0 = D_01d9e348;
     while (s0 != 0u) {
         u32 next = *(u32*)(u32)(s0 + 20);
-        func_001de610(s0);
+        effect_group_prune_finished(s0);
         s0 = next;
     }
 }
@@ -709,13 +709,13 @@ void ryj__PAX__TaskStart(void) {
 namespace n001de8a8 {
 u8* func_00102788(u32, u32, u32, void*) asm("func_00102788");
 void ryj__PAX__ExecTask(void) asm("ryj__PAX__ExecTask");
-void func_001de6d0(void) asm("func_001de6d0");
+void effect_groups_prune_all(void) asm("effect_groups_prune_all");
 void ryj__PAX__WatchTaskFinalizer(void) asm("ryj__PAX__WatchTaskFinalizer");
 /*TARGET 001de8a8*/
 void ryj__PAX__create_tasks(u32 a0, u32 a1, u32 a2, u32 a3) asm("ryj__PAX__create_tasks");
 void ryj__PAX__create_tasks(u32 a0, u32 a1, u32 a2, u32 a3) {
     func_00102788(a0, a1, a2, (void*)ryj__PAX__ExecTask);
-    u8* t = func_00102788(a0, a1, a3, (void*)func_001de6d0);
+    u8* t = func_00102788(a0, a1, a3, (void*)effect_groups_prune_all);
     *(void**)(t + 48) = (void*)ryj__PAX__WatchTaskFinalizer;
 }
 }  // namespace n001de8a8

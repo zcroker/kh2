@@ -63,7 +63,7 @@ struct YsTrapObj {
     u8 flags_238;          // 0x238 bit array
     u8 flags_239;          // 0x239 bit array
     u8 pad_0x23a[0x300 - 0x23a];
-    u8 field_300[0x114];   // 0x300 passed to func_00188470
+    u8 field_300[0x114];   // 0x300 passed to ys_act_add_shout
     u8 field_414[0x68];    // 0x414 passed to func_0019f* helpers
     u8 coll_flag_47c[8];   // 0x47c passed to YS__COLLISION_FLAG__enable
     u32 field_484;         // 0x484

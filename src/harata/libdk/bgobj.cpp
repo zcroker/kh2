@@ -162,7 +162,7 @@ void kn__ModelObj__startAnimation(void*, s32, s32, s32) asm("kn__ModelObj__start
 void dk__BgObj__draw(Obj*) asm("dk__BgObj__draw");
 void dk__Octree__getOnPolygonInfo_2(QWord*, Light*) asm("dk__Octree__getOnPolygonInfo_2");
 void dk__BgObj__setColor(Obj*, s32, s32, s32) asm("dk__BgObj__setColor");
-void func_00161540(void*, void*) asm("func_00161540");
+void dk__Motion__set_field40(void*, void*) asm("dk__Motion__set_field40");
 void dk__Motion__start(void*, s32, f32) asm("dk__Motion__start");
 void dk__BgObj__startTask(Obj*, u32) asm("dk__BgObj__startTask");
 
@@ -226,7 +226,7 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
         void* e = entry_get_80(D_0034c73c, kind);
         if (e) {
             o->state |= 2;
-            func_00161540(o->sub, e);
+            dk__Motion__set_field40(o->sub, e);
             dk__Motion__start(o->sub, t3, (f32)a8 * 2.0f);
         }
     }
@@ -314,7 +314,7 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
         void* e = entry_get_80(D_0034c73c, kind);
         if (e) {
             o->state |= 2;
-            func_00161540(o->sub, e);
+            dk__Motion__set_field40(o->sub, e);
             dk__Motion__start(o->sub, t3, (f32)a8 * 2.0f);
         }
     }
@@ -601,7 +601,7 @@ namespace a80 {
 void dk__BgObj__calcMotionBoundingBox(void*) asm("dk__BgObj__calcMotionBoundingBox");
 void dk__BgObj__draw(void*) asm("dk__BgObj__draw");
 void dk__Octree__insertDrawObject(void*) asm("dk__Octree__insertDrawObject");
-void func_00143328(void*) asm("func_00143328");
+void dk_octree_request_draw_object(void*) asm("dk_octree_request_draw_object");
 void dk__BgObj__update(BgObjData* a0) asm("dk__BgObj__update");
 void dk__BgObj__update(BgObjData* a0) {
     if ((a0->state & 2u) != 0u) {
@@ -617,7 +617,7 @@ void dk__BgObj__update(BgObjData* a0) {
     if (t != 0u) {
         dk__BgObj__draw(a0);
     }
-    return func_00143328(&a0->gfx);
+    return dk_octree_request_draw_object(&a0->gfx);
 }
 }
 

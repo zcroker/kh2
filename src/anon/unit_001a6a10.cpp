@@ -47,7 +47,7 @@ void f_memclr(void*, u32) asm("bzero");
 void f_btlobj_ctor(u8*, u32, u32, u32) asm("func_001b3b70");
 void* f_get_serial(void*) asm("_ZN2YS3OBJ10get_serialEv");
 void f_history_set(void*, void*) asm("YS__HISTORY__set");
-u8 f_history_test(void*, void*) asm("func_00195700");
+u8 f_history_test(void*, void*) asm("idset_group_contains");
 void f_menuflag_changed(void) asm("YS__LINK_FLAG__Check");
 void f_pool_free(u32) asm("YS__LIBRETTO__Free");
 u32 f_pool_alive(u32, u32, u32, u32) asm("YS__LIBRETTO__exec");
@@ -153,8 +153,8 @@ u32 MENUFLAG_Check(u32 n) {
 
 // ---- job pool handle ----
 
-void func_001a6d38(u32 a0) asm("func_001a6d38");
-void func_001a6d38(u32 a0) {
+void job_buffer_free(u32 a0) asm("job_buffer_free");
+void job_buffer_free(u32 a0) {
     u32 p = *(u32*)(a0 + 4);
     if (p != 0u) f_pool_free(p);
 }
@@ -173,8 +173,8 @@ void YS__TEST_LIBRETTO__ExecThread(u32 a0, u32 a1, u32 a2, u32 a3) {
 }
 
 void f_job_poll(u32, u32) asm("_Z29YS__TEST_LIBRETTO__ExecThreadjjjj");
-void func_001a6dd8(u32* p, u32 b, S20* src, u32 d, u32 e) asm("func_001a6dd8");
-void func_001a6dd8(u32* p, u32 b, S20* src, u32 d, u32 e) {
+void job_start_with_buffer(u32* p, u32 b, S20* src, u32 d, u32 e) asm("job_start_with_buffer");
+void job_start_with_buffer(u32* p, u32 b, S20* src, u32 d, u32 e) {
     if (!p[1]) p[1] = f_pool_alloc(p[0], e);
     ((JobW*)&s_job_obj)->b = b;
     ((JobW*)&s_job_obj)->s = *src;
@@ -187,7 +187,7 @@ void YS__SYSRC__check(u32 a0, u32 a1, u32 a2) asm("YS__SYSRC__check");
 void YS__SYSRC__check(u32 a0, u32 a1, u32 a2) {
     f_rec_copy(12);
     f_lock(0);
-    func_001a6dd8((u32*)a0, a1, (S20*)a2, (u32)&func_001a6ef0, (u32)&YS__TEST_LIBRETTO__Callback);
+    job_start_with_buffer((u32*)a0, a1, (S20*)a2, (u32)&func_001a6ef0, (u32)&YS__TEST_LIBRETTO__Callback);
 }
 
 // ---- job 1: hold the target while a window is open ----
@@ -223,7 +223,7 @@ struct Win;
 struct WinVt { void* f[8]; void (*Close)(Win*); };
 struct Win { WinVt* vt; u8 pad[0x6c]; s32 state; u8 pad2[0xb6c - 0x74]; };
 void w_WinObj2D(void*, Win*) asm("_ZN2YS12WINDOW_OBJ2DC1EPNS_6WINDOWE");
-s32 f_win_wait_arg(s32) asm("func_001a74f8");
+s32 f_win_wait_arg(s32) asm("win_wait_job_obj");
 void f_win_open_a(Win*, u32) asm("YS__WINDOW_CHECK__WINDOW_CHECK");
 void f_win_open_b(Win*, u32) asm("YS__WINDOW_TALK__ctor_dup");
 static inline bool w_IsOpen(Win* w) { return w->state != 3; }
@@ -251,7 +251,7 @@ void YS__SYSRC__talk(u32 a0, u32 a1, u32 a2) asm("YS__SYSRC__talk");
 void YS__SYSRC__talk(u32 a0, u32 a1, u32 a2) {
     f_rec_copy(12);
     f_lock(0);
-    func_001a6dd8((u32*)a0, a1, (S20*)a2, (u32)&func_001a7108, (u32)&func_001a7440);
+    job_start_with_buffer((u32*)a0, a1, (S20*)a2, (u32)&func_001a7108, (u32)&func_001a7440);
 }
 
 u8* f_party_get(s32) asm("_ZN2YS5PARTY3GetEi");
@@ -327,8 +327,8 @@ s32 func_001a7440(WinMsg* m, WinTask* t) {
     return 1;
 }
 
-u8 func_001a74f8(void) asm("func_001a74f8");
-u8 func_001a74f8(void) {
+u8 win_wait_job_obj(void) asm("win_wait_job_obj");
+u8 win_wait_job_obj(void) {
     u32 v = f_win_busy();
     *(u8**)(s_job.obj + 2480) = 0;
     return f_win_wait(s_job.obj, v);

@@ -20,7 +20,7 @@ namespace Tz { class Select { public: u32 isCursorMove(); u32 isSelectTopMove();
 
 // ---- 002c3c90 from src/anon/batch_w254.cpp
 namespace n002c3c90 {
-s32 func_00289380(void*) asm("func_00289380");
+s32 select_update_input(void*) asm("select_update_input");
 s32 func_00289310(void*) asm("func_00289310");
 s32 func_002891e8(void*) asm("func_002891e8");
 void func_002cac40(s32) asm("func_002cac40");
@@ -30,7 +30,7 @@ void func_002c8648(void) asm("func_002c8648");
 struct W254S10 { s16 h[5]; };
 void dk__WM_LANDING__select(u8* a0) asm("dk__WM_LANDING__select");
 void dk__WM_LANDING__select(u8* a0) {
-    s32 r = func_00289380(*(void**)(a0 + 872));
+    s32 r = select_update_input(*(void**)(a0 + 872));
     if (func_00289310(*(void**)(a0 + 872))) func_002cac40(1);
     switch (r) {
     case -2:

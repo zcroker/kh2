@@ -411,12 +411,12 @@ void func_001b23f8(Nd* p) {
 // 001b2488 (from src/anon/batch_w13.cpp)
 namespace n001b2488 {
 void func_00105110(void*) asm("func_00105110");
-void func_003201e8(void*, void*) asm("func_003201e8");
+void list_unlink_off24(void*, void*) asm("list_unlink_off24");
 extern u8 D_01d48c80 asm("D_01d48c80");
 void path_buffer_free(u8* p) asm("path_buffer_free");
 void path_buffer_free(u8* p) {
     func_00105110(*(void**)(p + 20));
-    func_003201e8(&D_01d48c80, p);
+    list_unlink_off24(&D_01d48c80, p);
 }
 }  // namespace n001b2488
 
@@ -480,8 +480,8 @@ static inline f32 vlen(const void* v) {
     return d;
 }
 struct Path29 { u32 f0; s32 n; u32 f8; s32 idx; f32 radius; Vec128* pts; };
-Vec128* func_001b2578(Path29* p, Vec128* pos) asm("func_001b2578");
-Vec128* func_001b2578(Path29* p, Vec128* pos) {
+Vec128* path_next_waypoint(Path29* p, Vec128* pos) asm("path_next_waypoint");
+Vec128* path_next_waypoint(Path29* p, Vec128* pos) {
     Vec128 e;
     Vec128 d;
     vsub3(&d, &p->pts[p->idx], pos);
@@ -499,8 +499,8 @@ Src* YS__UNIT__GetPath(void) asm("YS__UNIT__GetPath");
 u8* func_001050d8(s32) asm("func_001050d8");
 void path_buffer_ctor(u8*, u16) asm("path_buffer_ctor");
 void path_buffer_push(u8*, f32*) asm("path_buffer_push");
-u8* func_001b2618(void) asm("func_001b2618");
-u8* func_001b2618(void)
+u8* path_buffer_from_unit(void) asm("path_buffer_from_unit");
+u8* path_buffer_from_unit(void)
 {
     s32 i = 0;
     Src* s = YS__UNIT__GetPath();

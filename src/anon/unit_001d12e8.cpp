@@ -25,10 +25,10 @@ u8* func_001b90c8(u8*) asm("func_001b90c8");
 void YS__SHEET__sub_drive_count(u8*, u8) asm("YS__SHEET__sub_drive_count");
 void YS__BATTLE_REPORT__IncrementFormCount(u8*) asm("YS__BATTLE_REPORT__IncrementFormCount");
 s32 YS__CHANGEFORM__Start(u8*, u8*) asm("YS__CHANGEFORM__Start");
-s32 func_001d1380(u8*, Msg*) asm("func_001d1380");
+s32 summon_invoke(u8*, Msg*) asm("summon_invoke");
 s32 YS__LIMIT__Start(u16, u8*) asm("YS__LIMIT__Start");
 s32 func_001d1408(u8*, Msg*) asm("func_001d1408");
-s32 func_001d12e8(u8*, u32) asm("func_001d12e8");
+s32 changein_begin(u8*, u32) asm("changein_begin");
 s32 func_001d1190(u8* p, Msg* m) asm("func_001d1190");
 s32 func_001d1190(u8* p, Msg* m) {
     s32 r = (s32)m;
@@ -41,10 +41,10 @@ s32 func_001d1190(u8* p, Msg* m) {
         YS__BATTLE_REPORT__IncrementFormCount(e);
         return YS__CHANGEFORM__Start(p, e);
     }
-    case 72: return func_001d1380(p, m);
+    case 72: return summon_invoke(p, m);
     case 81: case 707: return YS__LIMIT__Start(*(u16*)(*(u8**)(p + 2884) + 6), p);
     case 316: return func_001d1408(p, m);
-    case 73: return func_001d12e8(p, *(u32*)(*(u8**)(p + 2884) + 12));
+    case 73: return changein_begin(p, *(u32*)(*(u8**)(p + 2884) + 12));
     }
     return r;
 }
@@ -59,8 +59,8 @@ u32 member_Get_w1672(s32) asm("_ZN2YS6MEMBER3GetEi");
 u32 member_get_part_w1672(u32, s32) asm("_ZNK2YS6MEMBER8get_partEi");
 void party_voice_part_w1672(u8*, u32) asm("_ZN2YS5PARTY10voice_partEi");
 void YS__CHANGEIN__Start(u32) asm("YS__CHANGEIN__Start");
-void func_001d12e8(u8* p, u32 b) asm("func_001d12e8");
-void func_001d12e8(u8* p, u32 b) {
+void changein_begin(u8* p, u32 b) asm("changein_begin");
+void changein_begin(u8* p, u32 b) {
     f17f488_w1672(p + 0x140, 0x89, 0.0f, 0.0f);
     motion_push_w1672(p + 0x140, 0, 0.0f, 0.0f, 0);
     party_voice_part_w1672(p, member_get_part_w1672(member_Get_w1672(-1), 3));
@@ -74,13 +74,13 @@ void f17f488_w1672(u8*, int, float, float) asm("_Z19YS__MOTION__start_2iiff");
 u32 GetSystemPax_w1672(void) asm("_ZN2YS6EFFECT12GetSystemPaxEv");
 u32 ryj__PAX__start(u32, u32, u32, u32, u32, u8*) asm("ryj__PAX__start");
 void YS__SHEET__sub_drive_count(u32, u32) asm("YS__SHEET__sub_drive_count");
-void func_001c8300(u8*, u32) asm("func_001c8300");
-void func_001d1380(u8* p, u8* q) asm("func_001d1380");
-void func_001d1380(u8* p, u8* q) {
+void summon_begin(u8*, u32) asm("summon_begin");
+void summon_invoke(u8* p, u8* q) asm("summon_invoke");
+void summon_invoke(u8* p, u8* q) {
     f17f488_w1672(p + 0x140, 0x8a, 8.0f, 0.0f);
     *(u32*)(p + 0xb68) = ryj__PAX__start(GetSystemPax_w1672(), 0x13, 0, 1, 0, p);
     YS__SHEET__sub_drive_count(*(u32*)(p + 0x48c), q[0x1c]);
-    func_001c8300(p, *(u16*)q);
+    summon_begin(p, *(u16*)q);
 }
 }  // namespace n001d1380
 

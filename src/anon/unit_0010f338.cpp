@@ -112,17 +112,17 @@ struct Af44 { u32 flags; s32 i4; s32 i8; s32 ic; Tf44* t; s32 i14; s32 i18; s32 
 u8* getFSR_f44(Of44*) asm("_ZN2kn6Friend16getFriendSaveRamEv");
 s32 ct_10f7b0_f44(Of44*, s32, s32) asm("_Z26kn__Friend__equipedAbilityjjjj");
 s32 uc_1a1de0_f44(Hf44*) asm("_Z21YS__SHEET__is_mpdrivejjjj");
-s32 func_0010cc80(Of44*) asm("func_0010cc80");
+s32 kn_friend_can_attack_target(Of44*) asm("kn_friend_can_attack_target");
 s32 kn__Friend__isInActionRange(Of44*, QWf44*, Tf44*, f32) asm("kn__Friend__isInActionRange");
 /*TARGET 0010f448*/
 // Checks whether an action entry may be used now (party member, flags, save state, target, facing).
 // The ==3 return shares its block with the failed ctarget call (goto zero) so if-conversion keeps it,
 // and the function ends on return 1, which makes cross-jumping keep that early return-0 block.
-s32 func_0010f448(Of44* o, Af44* a, u8 c1, u8 c2) asm("func_0010f448");
+s32 kn_friend_check_action_conditions(Of44* o, Af44* a, u8 c1, u8 c2) asm("kn_friend_check_action_conditions");
 // Checks whether an action entry may be used now (party member, flags, save state, target, facing).
 // The ==3 return shares its block with the failed ctarget call (goto zero) so if-conversion keeps it,
 // and the function ends on return 1, which makes cross-jumping keep that early return-0 block.
-s32 func_0010f448(Of44* o, Af44* a, u8 c1, u8 c2) {
+s32 kn_friend_check_action_conditions(Of44* o, Af44* a, u8 c1, u8 c2) {
     if (c1) {
         Kf44* k = o->k;
         if (!k) return 0;
@@ -140,7 +140,7 @@ s32 func_0010f448(Of44* o, Af44* a, u8 c1, u8 c2) {
             if (uc_1a1de0_f44(o->h)) return 0;
         }
         if (a->flags & 2) {
-            if (!func_0010cc80(o)) return 0;
+            if (!kn_friend_can_attack_target(o)) return 0;
             f32 f = o->fbf0;
             if (!kn__Friend__isInActionRange(o, &o->vbb0, a->t, f)) return 0;
             if (!(a->t->flags & 0x10)) {
@@ -156,21 +156,21 @@ s32 func_0010f448(Of44* o, Af44* a, u8 c1, u8 c2) {
 
 // 0010f600 (was src/anon/batch_w34.cpp)
 namespace n0010f600 {
-s32 func_0010cc80(void*) asm("func_0010cc80");
+s32 kn_friend_can_attack_target(void*) asm("kn_friend_can_attack_target");
 /*TARGET 0010f600*/
 // Selects the current id; falls back to a saved slot when the id is unknown.
 // 00103500: moved to src/common/unit_001031b0.cpp
 
-s32 func_0010f600(u8* p) asm("func_0010f600");
+s32 kn_friend_can_attack_now(u8* p) asm("kn_friend_can_attack_now");
 // Selects the current id; falls back to a saved slot when the id is unknown.
 // 00103500: moved to src/common/unit_001031b0.cpp
 
-s32 func_0010f600(u8* p) {
+s32 kn_friend_can_attack_now(u8* p) {
     FrKind* q = ((FrObj*)p)->kind;
     if (q == 0) return 0;
     if (q->kind != 0) return 0;
     if (!(((FrObj*)p)->flags_160 & 4)) return 0;
-    return func_0010cc80(p) != 0;
+    return kn_friend_can_attack_target(p) != 0;
 }
 }  // namespace n0010f600
 

@@ -93,7 +93,7 @@ static inline void elems(u8* e) {
     }
 }
 
-void func_00228618(void) {
+void musical_create_score_displays(void) {
     u8* o = alloc(2900);
     *(s32*)(o + 12) = 0;
     *(void**)o = D_0035e190;

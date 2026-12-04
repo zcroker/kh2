@@ -60,8 +60,8 @@ struct P7e9d0 { s32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24, f28; u8 p2
   u8 bd8[0x18]; s32 ff0; f32 ff4; s32 ff8; s32 ffc, f100, f104; s32 a108[8][2]; s32 f148; s32 a14c[16];
   s32 f18c, f190, f194; u8 p198[0x20]; s32 f1b8; };
 /*TARGET 0017e9d0*/
-void func_0017e9d0(P7e9d0* p, s32 a1) asm("func_0017e9d0");
-void func_0017e9d0(P7e9d0* p, s32 a1) {
+void YS__MOTION__MOTION_C1(P7e9d0* p, s32 a1) asm("YS__MOTION__MOTION_C1");
+void YS__MOTION__MOTION_C1(P7e9d0* p, s32 a1) {
     p->f00 = 0; p->f08 = a1; *(s32*)((u8*)p + 0x04) = 0; p->f0c = 0; p->f10 = 0; p->f14 = -1; p->f18 = -1; p->f1c = -1; p->f20 = 0; p->f24 = 0; p->f28 = 0;
     s32* q = p->f3c;
     {

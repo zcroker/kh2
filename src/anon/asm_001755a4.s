@@ -1,4 +1,4 @@
-# func_001755a4: frameless memmove in 128-byte blocks (lq/sq), forward or backward depending on
+# qmemmove128: frameless memmove in 128-byte blocks (lq/sq), forward or backward depending on
 # the overlap. Hand-written assembly in the original. Moved here from src/anon/batch_w81.cpp (inline
 # asm in a C function) to link it as its own unit: the C function's 8-byte alignment put it at
 # 0x1755a8 instead of 0x1755a4 (notes/shiftable.md, step 9).
@@ -8,12 +8,12 @@
 
 	.section .text.func_001755a4,"ax",@progbits
 	.align 2
-	.globl func_001755a4
-	.type func_001755a4, @function
-	.ent func_001755a4
-func_001755a4:
-	.globl _Z13func_001755a4PvPKvi	# the C++ name its callers use
-_Z13func_001755a4PvPKvi:
+	.globl qmemmove128
+	.type qmemmove128, @function
+	.ent qmemmove128
+qmemmove128:
+	.globl _Z11qmemmove128PvPKvi	# the C++ name its callers use
+_Z11qmemmove128PvPKvi:
 	sub	$2,$4,$5
 	beqz	$2,2f
 	nop
@@ -69,5 +69,5 @@ _Z13func_001755a4PvPKvi:
 	addiu	$5,$5,-128
 	jr	$31
 	nop
-	.end func_001755a4
-	.size func_001755a4, .-func_001755a4
+	.end qmemmove128
+	.size qmemmove128, .-qmemmove128

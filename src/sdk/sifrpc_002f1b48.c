@@ -23,9 +23,9 @@ extern int D_01e2d940[16];
 
 extern int D_00378ae0;
 
-void func_002f1e00(void *);
+void rpc210_end_callback(void *);
 
-int func_002f1b48(void)
+int rpc210_client_bind(void)
 {
     SemaParam s;
     int i;
@@ -49,8 +49,8 @@ int func_002f1b48(void)
     return 0;
 }
 
-int func_002f1c60(void *r)
+int rpc210_call_cmd1(void *r)
 {
     WaitSema(D_00378ae0);
-    return func_003094b8(&D_01e2d900, 1, 1, D_01e2d940, 32, r, 32, func_002f1e00, 0);
+    return func_003094b8(&D_01e2d900, 1, 1, D_01e2d940, 32, r, 32, rpc210_end_callback, 0);
 }

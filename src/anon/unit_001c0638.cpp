@@ -444,8 +444,8 @@ namespace n001c0c38 {
 extern u8* D_01d49360 asm("D_01d49360");
 extern u32 D_00320888 asm("D_00320888");
 u8 bsearch(void*, void*, u32, s32, void*) asm("bsearch");
-s32 func_001c0c38(void* a) asm("func_001c0c38");
-s32 func_001c0c38(void* a) {
+s32 systable_bsearch(void* a) asm("systable_bsearch");
+s32 systable_bsearch(void* a) {
     return bsearch(a, ((SysTableU1c0*)D_01d49360)->data, (u32)((SysTableU1c0*)D_01d49360)->count, 32, &D_00320888);
 }
 } // n001c0c38
@@ -793,7 +793,7 @@ namespace n001c1268 {
 inline void* operator new(unsigned int, void* p) { return p; }
 struct W8021Pool { u8 pad[0x1c]; };
 s32 func_001050c8(void) asm("func_001050c8");
-void func_001db710(W8021Pool*, s32, s32, s32) asm("func_001db710");
+void index_pool_init_b(W8021Pool*, s32, s32, s32) asm("index_pool_init_b");
 void* func_001050d8(s32) asm("func_001050d8");
 struct W8021Buf {
     s32 a; const s32 mode; s32 sz; s32 c; s32 d; W8021Pool pool; void* buf; s32 e;
@@ -803,7 +803,7 @@ struct W8021Buf {
         sz = 16;
         d = 0;
         c = 0;
-        func_001db710(&pool, func_001050c8(), b, n);
+        index_pool_init_b(&pool, func_001050c8(), b, n);
         e = 0;
         switch (mode_) {
         case 0: buf = func_001050d8(n << 4); break;
@@ -822,7 +822,7 @@ namespace n001c1308 {
 inline void* operator new(unsigned int, void* p) { return p; }
 struct W8021Pool { u8 pad[0x1c]; };
 s32 func_001050c8(void) asm("func_001050c8");
-void func_001db710(W8021Pool*, s32, s32, s32) asm("func_001db710");
+void index_pool_init_b(W8021Pool*, s32, s32, s32) asm("index_pool_init_b");
 void* func_001050d8(s32) asm("func_001050d8");
 struct W8021Buf {
     s32 a; const s32 mode; s32 sz; s32 c; s32 d; W8021Pool pool; void* buf; s32 e;
@@ -832,7 +832,7 @@ struct W8021Buf {
         sz = 16;
         d = 0;
         c = 0;
-        func_001db710(&pool, func_001050c8(), b, n);
+        index_pool_init_b(&pool, func_001050c8(), b, n);
         e = 0;
         switch (mode_) {
         case 0: buf = func_001050d8(n << 4); break;

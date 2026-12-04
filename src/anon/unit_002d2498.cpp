@@ -39,8 +39,8 @@ struct V {
     }
 } __attribute__((aligned(16)));
 V* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
-void func_002d1b90(u8*, V*) asm("func_002d1b90");
-void func_002d1bf8(u8*, V*, V*, V*) asm("func_002d1bf8");
+void Ti__MGOarashi__clamp_to_view_default(u8*, V*) asm("Ti__MGOarashi__clamp_to_view_default");
+void Ti__MGOarashi__clamp_to_view(u8*, V*, V*, V*) asm("Ti__MGOarashi__clamp_to_view");
 void func_002d2330(u8* self, u8* o, const V& off, V& out) asm("func_002d2330");
 void func_002d2330(u8* self, u8* o, const V& off, V& out)
 {
@@ -49,11 +49,11 @@ void func_002d2330(u8* self, u8* o, const V& off, V& out)
     V u = (*YS__OBJ__get_pos(o) + off) + out;
     V t = u;
     if (*(u32*)(o + 1416) & 0x80) {
-        func_002d1b90(self, &t);
+        Ti__MGOarashi__clamp_to_view_default(self, &t);
     } else {
         V a(50.0f, 30.0f, 0.0f, 0.0f);
         V b(50.0f, 30.0f, 0.0f, 0.0f);
-        func_002d1bf8(self, &t, &a, &b);
+        Ti__MGOarashi__clamp_to_view(self, &t, &a, &b);
     }
     out = (t - u) + out;
 }

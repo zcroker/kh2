@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_0030a3b0,"ax",@progbits
 	.align 2
-	.globl func_0030a3b0
-	.type func_0030a3b0, @function
-	.ent func_0030a3b0
-func_0030a3b0:
+	.globl fileio_callback_trampoline
+	.type fileio_callback_trampoline, @function
+	.ent fileio_callback_trampoline
+fileio_callback_trampoline:
 	addiu	$29,$29,-32
 	lw	$3,0($5)
 	sd	$31,16($29)
@@ -27,5 +27,5 @@ func_0030a3b0:
 	ld	$16,0($29)
 	jr	$31
 	addiu	$29,$29,32
-	.end func_0030a3b0
-	.size func_0030a3b0, 68
+	.end fileio_callback_trampoline
+	.size fileio_callback_trampoline, 68

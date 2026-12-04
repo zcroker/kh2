@@ -42,7 +42,7 @@ void func_00139598(void*);
 s32 func_0023aa98(void*);
 void func_00138c68(void*, s32, s32);
 void dk__SpriteImage__create(void*, s32, s32, s32);
-s32 func_00239cf0(void*, s32);
+s32 yi_sequence_is_empty(void*, s32);
 void func_00226e60(s32);
 void TASK__kill(u32);
 void func_00102c18(s32, s32, void*);
@@ -75,7 +75,7 @@ void func_0022bda0(u8* self, s32 mode, u32 flag) {
     Th* t = func_00197df8();
     dk__SpriteImage__create(self + 416, 26000, *(s32*)t, 16);
     dk__Sprite__create(self, 26000, t->f4, self + 448, mode, 16);
-    if (func_00239cf0(self + 24, mode) != 0) {
+    if (yi_sequence_is_empty(self + 24, mode) != 0) {
         self[864] = 0;
     }
 }

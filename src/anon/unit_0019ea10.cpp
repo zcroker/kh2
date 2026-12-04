@@ -45,8 +45,8 @@ void func_00190128(void*) asm("func_00190128");
 void* YS__LIMIT_TABLE__GetAutoCommand(u32, u16) asm("YS__LIMIT_TABLE__GetAutoCommand");
 void func_00190878(void*, u32, u32) asm("func_00190878");
 void YS__RC_SEARCHER__set(u8*, void*, void*, u32, u32) asm("YS__RC_SEARCHER__set");
-u32 func_0019ead0(u8* p, u32 b) asm("func_0019ead0");
-u32 func_0019ead0(u8* p, u32 b) {
+u32 YS__RC_SEARCHER__set_limit_auto_command(u8* p, u32 b) asm("YS__RC_SEARCHER__set_limit_auto_command");
+u32 YS__RC_SEARCHER__set_limit_auto_command(u8* p, u32 b) {
     u8 buf[32];
     void* o = YS__LIMIT_TABLE__GetAutoCommand(b, *(u16*)(*(u8**)p + 38));
     if (o) {
@@ -75,8 +75,8 @@ void Activate46(char*) {
 namespace n0019ebc0 {
 extern u64 D_0034ecc8 asm("D_0034ecc8");
 void func_0015ee10(s32) asm("func_0015ee10");
-void func_0019ebc0(void) asm("func_0019ebc0");
-void func_0019ebc0(void) {
+void ys_area_apply_hide_groups(void) asm("ys_area_apply_hide_groups");
+void ys_area_apply_hide_groups(void) {
     for (s32 i = 0; i < 64; i++) if ((u8)((D_0034ecc8 >> i) & 1)) func_0015ee10(i);
 }
 }  // namespace n0019ebc0

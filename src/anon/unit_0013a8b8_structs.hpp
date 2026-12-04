@@ -65,7 +65,7 @@ struct CmdDrawData {
     u8 field_ff;
     u32 field_100;
     CmdDrawSprite sprite;      // 0x104
-    CmdDrawPlayerCmd* player_cmd; // 0x29c: set by func_0013b258
+    CmdDrawPlayerCmd* player_cmd; // 0x29c: set by dk_command_draw_set_player_cmd
     u32 special_image;         // 0x2a0: set by setSpecialCommandImage
     u32 command_image;         // 0x2a4: set by setCommandImage
     u8 on;                     // 0x2a8: 1 after on(), 0 after off()

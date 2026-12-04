@@ -23,8 +23,8 @@ namespace n0013a8b8 {
 u32 color_tree_to_gray(...) asm("color_tree_to_gray");
 extern u8 D_00347ff8 asm("D_00347ff8");
 extern u8 D_00347ffc asm("D_00347ffc");
-void func_0013a8b8(void) asm("func_0013a8b8");
-void func_0013a8b8(void) {
+void dk_monochrome_apply(void) asm("dk_monochrome_apply");
+void dk_monochrome_apply(void) {
     if (D_00347ffc == (u8)0u) return;
     if (*(u32*)&D_00347ff8 != 1u) return;
     color_tree_to_gray();
@@ -462,7 +462,7 @@ void dk__COMMAND_DRAW__createObj(u32 a0) {
 
 // 0013b1d0 (from src/anon/batch_w50.cpp)
 namespace n0013b1d0 {
-u32 func_0013a800(void) asm("func_0013a800");
+u32 dk_field2dd_get_imd_command(void) asm("dk_field2dd_get_imd_command");
 void dk__SpriteImage__create(void*, s32, u32, s32) asm("dk__SpriteImage__create");
 s32 func_00242c70(void) asm("func_00242c70");
 s32 func_0013a9d0(void) asm("func_0013a9d0");
@@ -471,7 +471,7 @@ void YI__IMAGE__InitLoadImage(void*) asm("YI__IMAGE__InitLoadImage");
 extern u8* D_00348050 asm("D_00348050");
 void dk__COMMAND_DRAW__create(void) asm("dk__COMMAND_DRAW__create");
 void dk__COMMAND_DRAW__create(void) {
-    dk__SpriteImage__create(D_00348050, 5200, func_0013a800(), 1);
+    dk__SpriteImage__create(D_00348050, 5200, dk_field2dd_get_imd_command(), 1);
     if (func_00242c70()) return;
     if (!func_0013a9d0()) return;
     u8* p = D_00348050 + 32;
@@ -482,19 +482,19 @@ void dk__COMMAND_DRAW__create(void) {
 
 // 0013b258 (from src/anon/misc_1.cpp)
 namespace n0013b258 {
-void func_0013b258(void* self, s32 v) asm("func_0013b258");
-void func_0013b258(void* self, s32 v) { *(s32*)&((CmdDrawData*)self)->player_cmd = v; }
+void dk_command_draw_set_player_cmd(void* self, s32 v) asm("dk_command_draw_set_player_cmd");
+void dk_command_draw_set_player_cmd(void* self, s32 v) { *(s32*)&((CmdDrawData*)self)->player_cmd = v; }
 } // n0013b258
 
 // 0013b260 (from src/anon/batch_w16.cpp)
 namespace n0013b260 {
-void func_0013b258(void*) asm("func_0013b258");
+void dk_command_draw_set_player_cmd(void*) asm("dk_command_draw_set_player_cmd");
 void dk__COMMAND_DRAW__create(void*) asm("dk__COMMAND_DRAW__create");
 void dk__COMMAND_DRAW__createBGSprite(void*) asm("dk__COMMAND_DRAW__createBGSprite");
 void dk__COMMAND_DRAW__createObj(void*) asm("dk__COMMAND_DRAW__createObj");
 void dk__COMMAND_DRAW__setup(void* p) asm("dk__COMMAND_DRAW__setup");
 void dk__COMMAND_DRAW__setup(void* p) {
-    func_0013b258(p);
+    dk_command_draw_set_player_cmd(p);
     dk__COMMAND_DRAW__create(p);
     dk__COMMAND_DRAW__createBGSprite(p);
     dk__COMMAND_DRAW__createObj(p);
@@ -582,7 +582,7 @@ void func_0013b348(u32 a0) {
     u32 s1 = a0;
     u32 v0 = D_003484a0;
     if (v0 != 0) {
-        func_0013b258(v0, s1);
+        dk_command_draw_set_player_cmd(v0, s1);
         return;
     }
 
@@ -1319,7 +1319,7 @@ u32 dk__COMMAND_DRAW__isModeChanged(u32 a0, u32 a1) {
 // 0013c8b0
 namespace dk {
 extern u8 D_003484a0 asm("D_003484a0");
-extern "C" u32 func_0013cb08(...);
+extern "C" u32 dk_command_draw_top_menu_is_14(...);
 extern "C" u32 YS__COMMAND_MENU__is_shortcut_menu(...);
 extern "C" u32 func_0013a810(...);
 u32 COMMAND_DRAW::isInsertSkipCommand() {
@@ -1329,7 +1329,7 @@ u32 COMMAND_DRAW::isInsertSkipCommand() {
         t6 = 0u;
     } else {
         u32 s0 = (u32)((CmdDrawPlayerCmd*)t7)->menus[0];
-        if (func_0013cb08() != 0u) {
+        if (dk_command_draw_top_menu_is_14() != 0u) {
             t6 = 0u;
         } else {
             t6 = YS__COMMAND_MENU__is_shortcut_menu(s0);  // state_in_set_5_10_13to18
@@ -1404,8 +1404,8 @@ void dk__COMMAND_DRAW__update(P* p)
 
 // 0013cb08 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0013cb08 {
-u32 ctarget_0013cb08(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0013cb08");
-u32 ctarget_0013cb08(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk_command_draw_top_menu_is_14(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk_command_draw_top_menu_is_14");
+u32 dk_command_draw_top_menu_is_14(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t6 = (u32)((CmdDrawData*)a0)->player_cmd;
     if (t6 == 0) return 0;
     u32 t7 = *((CmdDrawPlayerCmd*)t6)->menus[0];
@@ -1416,7 +1416,7 @@ u32 ctarget_0013cb08(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0013cb30
 namespace dk {
 u32 COMMAND_DRAW::getSqd() {
-    if (func_0013cb08(*(u32*)&D_003484a0) != 0u) {
+    if (dk_command_draw_top_menu_is_14(*(u32*)&D_003484a0) != 0u) {
         return (*(CmdDrawData**)&D_003484a0)->special_image;
     }
     u32 t6 = (*(CmdDrawData**)&D_003484a0)->command_image;
@@ -1442,7 +1442,7 @@ u32 get_global_358050(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace dk {
 u32 COMMAND_DRAW::getShortCutType() {
     u32 r4 = *(u32*)&D_003484a0;
-    u32 r2 = func_0013cb08(r4);
+    u32 r2 = dk_command_draw_top_menu_is_14(r4);
     r2 = ((u32)0u < (u32)r2);
     return r2;
 }
@@ -1494,8 +1494,8 @@ void dk__COMMAND_DRAW__shortCut(u8* self, W317H* h, u8 a2) {
 // 0013cdc8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0013cdc8 {
 u32 func_0023aa98(...) asm("func_0023aa98");
-void func_0013cdc8(u32 a0, u32 a1) asm("func_0013cdc8");
-void func_0013cdc8(u32 a0, u32 a1) {
+void dk_command_one_set_state_from_seq(u32 a0, u32 a1) asm("dk_command_one_set_state_from_seq");
+void dk_command_one_set_state_from_seq(u32 a0, u32 a1) {
     u32 s0 = a1;
     if (func_0023aa98((u32)((s32)a1 + (24))) == 0u) {
         ((CmdOneData*)s0)->field_1b0 = 0u;
@@ -1559,7 +1559,7 @@ void func_00139580(void*) asm("func_00139580");
 void func_00139570(void*) asm("func_00139570");
 void dk__Obj2D__setLeaveHide(void*) asm("dk__Obj2D__setLeaveHide");
 s32 func_001396c0(void*) asm("func_001396c0");
-void func_0013cdc8(W1640Cmd*, void*) asm("func_0013cdc8");
+void dk_command_one_set_state_from_seq(W1640Cmd*, void*) asm("dk_command_one_set_state_from_seq");
 void dk__Sprite__create(W1640Spr*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
 void func_00138c40(W1640Spr*, s32, s32) asm("func_00138c40");
 f32 command_draw_global_get_f2b0(void) asm("command_draw_global_get_f2b0");
@@ -1613,7 +1613,7 @@ void dk__COMMAND_DRAW__recom(W1640Cmd* self, s32 n)
         func_00139570(p);
     }
 common:
-    func_0013cdc8(self, p);
+    dk_command_one_set_state_from_seq(self, p);
     self->lastId = id;
     self->lastCol = c;
     if (self->flash == 1) {
@@ -1756,7 +1756,7 @@ u32 COMMAND_DRAW::isSpecialCommand() {
     u32 t6 = *(u32*)&D_003484a0;
     u32 ret = 0u;
     if (t6 != 0u) {
-        ret = func_0013cb08(t6);
+        ret = dk_command_draw_top_menu_is_14(t6);
     }
     return ret;
 }
@@ -1824,7 +1824,7 @@ void dk__COMMAND_DRAW__setSpecialCommandImage(u32 a, u32 b) {
 // 0013d620 (from src/anon/batch_w55.cpp)
 namespace n0013d620 {
 void func_00138698(u32, u32) asm("func_00138698");
-u32 func_0013a800(void) asm("func_0013a800");
+u32 dk_field2dd_get_imd_command(void) asm("dk_field2dd_get_imd_command");
 void command_draw_global_reset(void) asm("command_draw_global_reset");
 u32 func_0013a810(void) asm("func_0013a810");
 u32 get_global_358050(void) asm("get_global_358050");
@@ -1835,7 +1835,7 @@ extern u8* D_003484a0 asm("D_003484a0");
 extern u32 D_00348578[2] asm("D_00348578");
 void dk__COMMAND_DRAW__resetSpecialCommandImage(void) asm("dk__COMMAND_DRAW__resetSpecialCommandImage");
 void dk__COMMAND_DRAW__resetSpecialCommandImage(void) {
-    func_00138698(D_00348050, func_0013a800());
+    func_00138698(D_00348050, dk_field2dd_get_imd_command());
     ((CmdDrawData*)D_003484a0)->special_image = 0;
     command_draw_global_reset();
     u32 s = func_0013a810();
@@ -2370,8 +2370,8 @@ void dk__GAUGE__cure(u32 a0) {
 namespace n0013df48 {
 struct S_348638 { s32 a, b, c; s32 d[3]; };
 extern S_348638 D_00348638 asm("D_00348638");
-void wtarget_0013df48(u32 a, u32 b, u32, u32) asm("_Z16wtarget_0013df48jjjj");
-void wtarget_0013df48(u32 a, u32 b, u32, u32) {
+void unit_0013a8b8__static_init_and_destroy(u32 a, u32 b, u32, u32) asm("_Z38unit_0013a8b8__static_init_and_destroyjjjj");
+void unit_0013a8b8__static_init_and_destroy(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         S_348638* s = &D_00348638;
         s32* p = s->d;
@@ -2383,9 +2383,9 @@ void wtarget_0013df48(u32 a, u32 b, u32, u32) {
 
 // 0013df98 (from src/anon/tiny_wrappers_more.cpp)
 namespace n0013df98 {
-u32 func_0013df48(u32, u32, u32, u32) asm("func_0013df48");
+u32 unit_0013a8b8__static_init_and_destroy(u32, u32, u32, u32) asm("unit_0013a8b8__static_init_and_destroy");
 u32 unit_0013a8b8__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("unit_0013a8b8__static_init");
 u32 unit_0013a8b8__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0013df48(0x00000001u, 0x0000ffffu, a2, a3);
+    return unit_0013a8b8__static_init_and_destroy(0x00000001u, 0x0000ffffu, a2, a3);
 }
 } // n0013df98

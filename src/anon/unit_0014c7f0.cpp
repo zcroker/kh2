@@ -270,8 +270,8 @@ u32 timer_tick(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
 // 0014ca78 (was src/anon/misc_1.cpp)
 namespace n0014ca78 {
 /*TARGET 0014ca78*/
-s64 func_0014ca78(s64 param0, s64 param1, s64 param2, s64 param3) asm("_Z13func_0014ca78xxxx");
-s64 func_0014ca78(s64 param0, s64 param1, s64 param2, s64 param3) {
+s64 s64_identity(s64 param0, s64 param1, s64 param2, s64 param3) asm("_Z12s64_identityxxxx");
+s64 s64_identity(s64 param0, s64 param1, s64 param2, s64 param3) {
     s64 result = 0, arg0 = param0, arg1 = param1, arg2 = param2, arg3 = param3, returnAddr = 0;
     result = arg0 + 0;
     return result;
@@ -283,13 +283,13 @@ namespace n0014ca80 {
 // 0x00146128: definition moved into src/anon/unit_00145600.cpp
 
 // 0014ca80: split a 60 Hz frame counter into hours/minutes/seconds/hundredths.
-u32 func_0014ca78(u32) asm("func_0014ca78");
+u32 s64_identity(u32) asm("s64_identity");
 s32 __fixunssfsi(f32) asm("__fixunssfsi");
 /*TARGET 0014ca80*/
 void dk__Clock__vCountToHMSMS(u32 a0, u32* h, u32* m, u32* s, s32* cs) asm("dk__Clock__vCountToHMSMS");
 void dk__Clock__vCountToHMSMS(u32 a0, u32* h, u32* m, u32* s, s32* cs)
 {
-    u32 t = func_0014ca78(a0);
+    u32 t = s64_identity(a0);
     *h = t / 216000; t %= 216000;
     *m = t / 3600; t %= 3600;
     *s = t / 60; t %= 60;
@@ -580,7 +580,7 @@ void func_0014cf80(void* self) {}
 namespace n0014cf88 {
 void func_0014cf80(void) asm("func_0014cf80");
 void qwbuf_sync_reset(void) asm("qwbuf_sync_reset");
-void func_002ef7c8(void) asm("func_002ef7c8");
+void qwbuf_select_by_pause(void) asm("qwbuf_select_by_pause");
 void func_0014d060(void) asm("func_0014d060");
 u32 dbuf_get_instance(void) asm("dbuf_get_instance");
 void dbuf_send_copy_packet(u32) asm("dbuf_send_copy_packet");
@@ -589,7 +589,7 @@ void dk__Vsync__vsync_task(void) asm("dk__Vsync__vsync_task");
 void dk__Vsync__vsync_task(void) {
     func_0014cf80();
     qwbuf_sync_reset();
-    func_002ef7c8();
+    qwbuf_select_by_pause();
     func_0014d060();
     dbuf_send_copy_packet(dbuf_get_instance());
 }

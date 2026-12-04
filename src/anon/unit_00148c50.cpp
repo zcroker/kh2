@@ -35,7 +35,7 @@ struct Tree83 {
     u8 pad0[4]; Node83* nodes; Tri83* tris; u8 pad1[560 - 12]; Sys83 sys; u8 pad2[0x5364 - 561]; u16* list;
 };
 s32 dk__Aabbox__intersectInBox(Box83*, void*) asm("dk__Aabbox__intersectInBox");
-s32 func_00146730(Sys83*, Box83*) asm("func_00146730");
+s32 aabbox_transform_vertices(Sys83*, Box83*) asm("aabbox_transform_vertices");
 /*TARGET 00148c50*/
 void dk__OctDrawFile__selectShadowGroup(Tree83* t, s32 node, void* q, s32* cnt, s32 k, void* x) asm("dk__OctDrawFile__selectShadowGroup");
 void dk__OctDrawFile__selectShadowGroup(Tree83* t, s32 node, void* q, s32* cnt, s32 k, void* x) {
@@ -55,7 +55,7 @@ void dk__OctDrawFile__selectShadowGroup(Tree83* t, s32 node, void* q, s32* cnt, 
             u8 g = t->tris[i].grp;
             asm("" : : "r"(kp), "r"(end));
             if (g == k || g == kp || g == km) {
-                switch (func_00146730(&t->sys, &t->tris[i].box)) {
+                switch (aabbox_transform_vertices(&t->sys, &t->tris[i].box)) {
                 case 0:
                     break;
                 case 1:

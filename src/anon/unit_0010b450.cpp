@@ -20,19 +20,19 @@ extern "C" float fabsf(float);
 
 // 0010b438: second copy of 0x10b450 (C2/C1 pair; never written before)
 namespace n0010b438 {
-void func_0010b550(void*) asm("_Z13func_0010b550Pv");
+void kn_position_buffer_reset(void*) asm("_Z24kn_position_buffer_resetPv");
 void func_0010b438(BD_VALUE* bd) asm("func_0010b438");
-void func_0010b438(BD_VALUE* bd) { func_0010b550(bd); }
+void func_0010b438(BD_VALUE* bd) { kn_position_buffer_reset(bd); }
 }  // namespace n0010b438
 
 // 0010b450 (was src/anon/tiny.cpp)
 namespace n0010b450 {
-void func_0010b550(void*) asm("_Z13func_0010b550Pv");
+void kn_position_buffer_reset(void*) asm("_Z24kn_position_buffer_resetPv");
 /*TARGET 0010b450*/
 // 00109e90: moved to src/anon/unit_00109c30.cpp
-void func_0010b450(BD_VALUE* bd) asm("_Z13func_0010b450P8BD_VALUE");
+void kn_position_buffer_reset_thunk(BD_VALUE* bd) asm("_Z30kn_position_buffer_reset_thunkP8BD_VALUE");
 // 00109e90: moved to src/anon/unit_00109c30.cpp
-void func_0010b450(BD_VALUE* bd) { func_0010b550(bd); }
+void kn_position_buffer_reset_thunk(BD_VALUE* bd) { kn_position_buffer_reset(bd); }
 }  // namespace n0010b450
 
 // 0010b468 (was src/anon/batch_w85.cpp)
@@ -87,8 +87,8 @@ u8 kn__PositionBuffer__entry(u32 a0, u32 a1, u32, u32) {
 namespace n0010b550 {
 struct Pair8 { u8 a; u8 b; u8 pad[2]; s32 c; };
 /*TARGET 0010b550*/
-void func_0010b550(Pair8* p) asm("func_0010b550");
-void func_0010b550(Pair8* p) {
+void kn_position_buffer_reset(Pair8* p) asm("kn_position_buffer_reset");
+void kn_position_buffer_reset(Pair8* p) {
     p->a = 0;
     p->b = 0;
     p->c = -1;

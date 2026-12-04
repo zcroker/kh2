@@ -428,8 +428,8 @@ LimitEntry* GetLimitEntry(s32 id) {
 // 001d4528 (from src/anon/batch_w3.cpp)
 namespace n001d4528 {
 s32 YS__ITEM__GetNum(u16, u8) asm("YS__ITEM__GetNum");
-u32 func_001d4528(u8* p) asm("func_001d4528");
-u32 func_001d4528(u8* p) { return YS__ITEM__GetNum(*(u16*)(p + 42), p[1]) > 0; }
+u32 item_entry_is_owned(u8* p) asm("item_entry_is_owned");
+u32 item_entry_is_owned(u8* p) { return YS__ITEM__GetNum(*(u16*)(p + 42), p[1]) > 0; }
 } // n001d4528
 
 // 001d4550 (from src/anon/tiny_auto80_fptr4.cpp)

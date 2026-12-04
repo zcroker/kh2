@@ -21,11 +21,11 @@ struct C20c580 { s32 pad; s32 x4; u8 pad2[4]; u16 max; u16 period; };
 struct G20c580 { u8 pad[0xa8]; u64 flags; };
 extern G20c580* D_01d9e6e0 asm("D_01d9e6e0");
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-void func_0020bdb0(void*, void*, void*, u8*) asm("func_0020bdb0");
-void func_0020bef8(M20c580*, C20c580*, I20c580*, s32, u8*) asm("func_0020bef8");
+void megabirth_model_filter_emit(void*, void*, void*, u8*) asm("megabirth_model_filter_emit");
+void megabirth_model_filter_calc(M20c580*, C20c580*, I20c580*, s32, u8*) asm("megabirth_model_filter_calc");
 /*TARGET 0020c580*/
-void func_0020c580(M20c580* m, C20c580* c, s32 a2) asm("func_0020c580");
-void func_0020c580(M20c580* m, C20c580* c, s32 a2) {
+void megabirth_model_filter_update(M20c580* m, C20c580* c, s32 a2) asm("megabirth_model_filter_update");
+void megabirth_model_filter_update(M20c580* m, C20c580* c, s32 a2) {
     s32 cnt = 0;
     I20c580* it = m->items;
     u8* buf = m->buf;
@@ -36,10 +36,10 @@ void func_0020c580(M20c580* m, C20c580* c, s32 a2) {
     m->tick++;
     for (s32 i = 0; i < n; i++) {
         if (it->busy) {
-            func_0020bef8(m, c, it, a2, buf);
+            megabirth_model_filter_calc(m, c, it, a2, buf);
         } else if (c->period <= m->tick) {
             if (cnt < c->max) {
-                func_0020bdb0(m, c, it, buf);
+                megabirth_model_filter_emit(m, c, it, buf);
                 cnt++;
             }
         }
@@ -62,7 +62,7 @@ u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void memset(u8*, s32, s32) asm("_Z6memsetjjjj");
 void sceVu0SubVector(VG*, VG*, VG*) asm("sceVu0SubVector");
 s32 func_0020a060(EmG*, u8*) asm("_Z13func_0020b4b8PhS_");
-void func_0020c580(EmG*, u8*, u8*) asm("func_0020c580");
+void megabirth_model_filter_update(EmG*, u8*, u8*) asm("megabirth_model_filter_update");
 void func_0020c6c0(u8* base, u8* d, CtxG* c) asm("func_0020c6c0");
 void func_0020c6c0(u8* base, u8* d, CtxG* c) {
     u8* b = base + c->off[2];
@@ -99,7 +99,7 @@ void func_0020c6c0(u8* base, u8* d, CtxG* c) {
             else e->f12 = 1.0f;
         }
     }
-    if (e->on) func_0020c580(e, d, w);
+    if (e->on) megabirth_model_filter_update(e, d, w);
 }
 }  // namespace n0020c6c0
 
@@ -230,7 +230,7 @@ extern u8 D_01d9eac0[] asm("D_01d9eac0");
 s32 func_0020b4b8(Grp20c9d0*, Par20c9d0*) asm("func_0020b4b8");
 void func_0020c858(Obj20c9d0*, Par20c9d0*, Grp20c9d0*) asm("func_0020c858");
 f32 megabirth_model_filter_set_matrix(Obj20c9d0*, f32*, Par20c9d0*, Grp20c9d0*, Elem20c9d0*) asm("megabirth_model_filter_set_matrix");
-s32 func_0020f1e0(u16*, Param20c9d0*, s32) asm("func_0020f1e0");
+s32 ppp_model_make_packet(u16*, Param20c9d0*, s32) asm("ppp_model_make_packet");
 /*TARGET 0020c9d0*/
 void pppRyjDrawMegaBirthModelFilter(u8* base, Par20c9d0* par, Arg20c9d0* arg) asm("pppRyjDrawMegaBirthModelFilter");
 void pppRyjDrawMegaBirthModelFilter(u8* base, Par20c9d0* par, Arg20c9d0* arg)
@@ -322,7 +322,7 @@ void pppRyjDrawMegaBirthModelFilter(u8* base, Par20c9d0* par, Arg20c9d0* arg)
                 p.pos.s.y = (s32)(e->y * 65536.0f);
                 if (p.c[3]) {
                     p.prev = D_01d9eaa4;
-                    D_01d9eaa4 = func_0020f1e0(d, &p, ent->f20);
+                    D_01d9eaa4 = ppp_model_make_packet(d, &p, ent->f20);
                 }
             }
             e++;
@@ -393,7 +393,7 @@ void pppRyjMegaBirthModelFilterDes(u32 a0, u32 a1) {
 namespace n0020ce60 {
 extern u8  D_00350000 asm("D_00350000");
 // vec3_length
-extern "C" void func_002236d0(...) asm("func_002236d0");
+extern "C" void megabirth_user_ctrl_draw_shapes(...) asm("megabirth_user_ctrl_draw_shapes");
 /*TARGET 0020ce60*/
 void pppRyjDrawMegaBirthUserCtrl(u32 a0, u8* a1) asm("_Z27pppRyjDrawMegaBirthUserCtrljPh");
 void pppRyjDrawMegaBirthUserCtrl(u32 a0, u8* a1) {
@@ -401,7 +401,7 @@ void pppRyjDrawMegaBirthUserCtrl(u32 a0, u8* a1) {
     if (*(s32*)((u8*)&D_00350000 + 18048u) != 0) {
         u8* t5 = a1;
         if (*(s32*)((u8*)&D_00350000 + 18052u) > 0) {
-            func_002236d0(*(u32*)(t5 + 4), (u32)(a1 + 8), *(u8*)(a1 + 16), *(u8*)(t5 + 17));
+            megabirth_user_ctrl_draw_shapes(*(u32*)(t5 + 4), (u32)(a1 + 8), *(u8*)(a1 + 16), *(u8*)(t5 + 17));
         }
     }
 }
@@ -428,11 +428,11 @@ void pppRyjDrawMegaBirthUserCtrl2(u32 a0, u32 a1) {
         if (*(s32*)(D_00350000 + 18060) > 0) {
             u32 a2 = *(u8*)(s0 + 24);
             u32 a3 = *(u8*)(s0 + 25);
-            func_00224358(*(u32*)(s0 + 16), s0 + 20, a2, a3);
+            megabirth_user_ctrl2_draw_models(*(u32*)(s0 + 16), s0 + 20, a2, a3);
 
             a2 = *(u8*)(s0 + 24);
             a3 = *(u8*)(s0 + 25);
-            func_00223af8(*(u32*)(s0 + 4), s0 + 8, a2, a3);
+            megabirth_user_ctrl2_draw_shapes(*(u32*)(s0 + 4), s0 + 8, a2, a3);
         }
     }
 }
@@ -450,7 +450,7 @@ void func_0020cf40(void) {
 
 // 0020cf60 (was src/anon/batch_w29.cpp)
 namespace n0020cf60 {
-void func_00223e98(u32, u8*, u32, u32, f32, f32, u32) asm("func_00223e98");
+void megabirth_user_ctrl3_draw_shapes(u32, u8*, u32, u32, f32, f32, u32) asm("megabirth_user_ctrl3_draw_shapes");
 extern u32 D_00354688 asm("D_00354688");
 extern s32 D_0035468c asm("D_0035468c");
 /*TARGET 0020cf60*/
@@ -461,7 +461,7 @@ void pppRyjDrawMegaBirthUserCtrl3(u32 a, u8* e) asm("pppRyjDrawMegaBirthUserCtrl
 
 void pppRyjDrawMegaBirthUserCtrl3(u32 a, u8* e) {
     if (D_00354688 && D_0035468c > 0)
-        func_00223e98(*(u32*)(e + 4), e + 8, e[28], e[29], *(f32*)(e + 12), *(f32*)(e + 16), *(u32*)(e + 20));
+        megabirth_user_ctrl3_draw_shapes(*(u32*)(e + 4), e + 8, e[28], e[29], *(f32*)(e + 12), *(f32*)(e + 16), *(u32*)(e + 20));
 }
 }  // namespace n0020cf60
 

@@ -11,7 +11,7 @@ u32 sound_get_seb_filename(s32);
 u32 sound_get_wave_filename(s32);
 void sound_set_se_impl(u32, u32, u32, u32, u32, s32*, u32, u32);
 void SOUND__setSe(u32, u32, u32, u32, u32, u32, u32);
-void func_002ba5d0(u32, u32);
+void transfer_request_ch10(u32, u32);
 void sound_wait_transfer(u32);
 void SslSetReverbDepth(s32);
 void SOUND__worldInit(void);
@@ -47,7 +47,7 @@ public:
 
 extern "C" {
 void dk__BGSE__readFileThread(u32 p, u32 a, u32 b);
-void func_00136840(void);
+void dk_bgse_stop_current(void);
 u32 se_make_id(s32 a, s32 b);
 void dk__BGSE__resetBankIds(void);
 void dk__BGSE__fieldInit(void);
@@ -93,7 +93,7 @@ void dk__BGSE__loadWave(u32 self) {
         u32 b = dk::BGSE::alloc((char*)a, n);
         if (n) {
             dk__BGSE__readFileThread(self, a, b);
-            func_002ba5d0(b, n);
+            transfer_request_ch10(b, n);
             sound_wait_transfer(self);
         }
         dk::BGSE::free((void*)b);
@@ -139,7 +139,7 @@ void dk__BGSE__readFileThread(u32 p, u32 a, u32 b) {
     while (YS__CACHE_BUFF__IsFlushing()) TaskYield(p, 0);
 }
 
-void func_00136840(void) {
+void dk_bgse_stop_current(void) {
     if (D_00347d24 != -1) StopBgSeHandle(D_00347d24, 480);
 }
 
@@ -148,10 +148,10 @@ void dk__BGSE__playBackGroundSe(void) {
     u64 unused[2];
     SeInfo* p = get_global_1c9408c();
     if (!p) return;
-    if (p->f8 == -1) func_00136840();
+    if (p->f8 == -1) dk_bgse_stop_current();
     else if (p->f8 == D_003b8b20.f8 && p->f4 == D_003b8b20.f4 && p->f6 == D_003b8b20.f6) {}
     else {
-        func_00136840();
+        dk_bgse_stop_current();
         D_00347d24 = SOUND__createBgLoopSe(se_make_id(p->f6, p->f8), D_003b8b38);
     }
     D_003b8b20 = *p;
@@ -170,7 +170,7 @@ void dk__BGSE__init(void) {
     dk::BGSE::clearOff();
 }
 
-void dk__BGSE__fieldExit(void) { func_00136840(); }
+void dk__BGSE__fieldExit(void) { dk_bgse_stop_current(); }
 
 void dk__BGSE__resetBankIds(void) {
     D_003b8b20.f10 = -1;
@@ -189,7 +189,7 @@ void dk__BGSE__fieldInit(void) {
 }
 
 void dk__BGSE__terminate(void) {
-    func_00136840();
+    dk_bgse_stop_current();
     dk__BGSE__resetBankIds();
     dk__BGSE__clearOn();
 }

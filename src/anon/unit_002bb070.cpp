@@ -83,7 +83,7 @@ void next_global_id(Nd28* n, s32 a1, s32 a2) {
 
 // 002bb180 (from src/anon/tiny_auto80_queue.cpp)
 namespace n002bb180 {
-u32 func_002ba810(...) asm("func_002ba810");
+u32 se_bank_lookup_loaded_default(...) asm("se_bank_lookup_loaded_default");
 void se_number_split(s32 a0, s32* a1, s32* a2) asm("se_number_split");
 void obj_init_with_temp_blocks(u32 a0, u32 a1) asm("obj_init_with_temp_blocks");
 void obj_init_with_temp_blocks(u32 a0, u32 a1) {
@@ -94,7 +94,7 @@ void obj_init_with_temp_blocks(u32 a0, u32 a1) {
     u32 out1;
 
     ((void(*)(u32, u32*, u32*))se_number_split)(a1, &out0, &out1);
-    u32 v0 = func_002ba810(out0);
+    u32 v0 = se_bank_lookup_loaded_default(out0);
     u32 t7 = out1;
 
     *(u32*)(s0 + 16) = t7;

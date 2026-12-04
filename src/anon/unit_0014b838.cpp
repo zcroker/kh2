@@ -73,7 +73,7 @@ void scis_set_rect(u8* p, s16 x, s16 y, u16 w, u16 h) {
 namespace n0014b9a8 {
 struct W1764Pkt { u32 a, b; u128* p; };
 void qwbuf_alloc(W1764Pkt*, s32) asm("qwbuf_alloc");
-void func_001b80d8(W1764Pkt*) asm("func_001b80d8");
+void gif_packet_close(W1764Pkt*) asm("gif_packet_close");
 void cache_buff_handle_release(W1764Pkt*) asm("cache_buff_handle_release");
 /*TARGET 0014b9a8*/
 void func_0014b9a8(u128* src) asm("func_0014b9a8");
@@ -87,7 +87,7 @@ void func_0014b9a8(u128* src) {
         *q->p = *src++;
         q->p++;
     }
-    func_001b80d8(&pk);
+    gif_packet_close(&pk);
     cache_buff_handle_release(&pk);
 }
 }  // namespace n0014b9a8
@@ -180,7 +180,7 @@ struct BObj {
     u16 sw, sh;
 };
 void qwbuf_alloc(BPkt*, s32) asm("qwbuf_alloc");
-void func_001b80d8(BPkt*) asm("func_001b80d8");
+void gif_packet_close(BPkt*) asm("gif_packet_close");
 void cache_buff_handle_release(BPkt*) asm("cache_buff_handle_release");
 /*TARGET 0014bb30*/
 void rectscis_draw_packet(BObj* o) asm("rectscis_draw_packet");
@@ -202,7 +202,7 @@ void rectscis_draw_packet(BObj* o) {
             *q->p = *s++;
             q->p++;
         }
-        func_001b80d8(&k1);
+        gif_packet_close(&k1);
     }
     {
         k2.p = 0; k2.b = 0; k2.a = 0;
@@ -213,7 +213,7 @@ void rectscis_draw_packet(BObj* o) {
             *q->p = *s++;
             q->p++;
         }
-        func_001b80d8(&k2);
+        gif_packet_close(&k2);
     }
     {
         k3.p = 0; k3.b = 0; k3.a = 0;
@@ -225,7 +225,7 @@ void rectscis_draw_packet(BObj* o) {
             *q->p = *s++;
             q->p++;
         }
-        func_001b80d8(&k3);
+        gif_packet_close(&k3);
     }
     cache_buff_handle_release(&k3);
     cache_buff_handle_release(&k2);
@@ -257,12 +257,12 @@ extern u8 D_00349d10[] asm("D_00349d10");
 extern u8 D_00349d30[] asm("D_00349d30");
 extern u8 D_00349d50[] asm("D_00349d50");
 static inline void W1640_SetEnt(W1640ParamEnt* e, u8 f, void* q) { e->flag = f; e->ptr = q; }
-void func_0014bd50(W1640ParamObj* p) asm("func_0014bd50");
+void rect_sprite_create_packet(W1640ParamObj* p) asm("rect_sprite_create_packet");
 /*TARGET 0014bd50*/
-// constructor (second copy, same vtable as func_0014c050): fills a 33-entry parameter table
-void func_0014bd50(W1640ParamObj* p) asm("func_0014bd50");
-// constructor (second copy, same vtable as func_0014c050): fills a 33-entry parameter table
-void func_0014bd50(W1640ParamObj* p) {
+// constructor (second copy, same vtable as rect_sprite_create_packet_2): fills a 33-entry parameter table
+void rect_sprite_create_packet(W1640ParamObj* p) asm("rect_sprite_create_packet");
+// constructor (second copy, same vtable as rect_sprite_create_packet_2): fills a 33-entry parameter table
+void rect_sprite_create_packet(W1640ParamObj* p) {
     dk__RectBase__createPacket((u8*)p);
     p->vt = D_00349d90;
     W1640_SetEnt(&p->e[0], 48, D_00349b50); p->e[0].type = 2;
@@ -325,12 +325,12 @@ extern u8 D_00349d10[] asm("D_00349d10");
 extern u8 D_00349d30[] asm("D_00349d30");
 extern u8 D_00349d50[] asm("D_00349d50");
 static inline void setEnt(ParamEnt* e, u8 f, void* q) { e->flag = f; e->ptr = q; }
-void func_0014c050(ParamObj* p) asm("func_0014c050");
+void rect_sprite_create_packet_2(ParamObj* p) asm("rect_sprite_create_packet_2");
 /*TARGET 0014c050*/
 // constructor filling a 33-entry parameter table
-void func_0014c050(ParamObj* p) asm("func_0014c050");
+void rect_sprite_create_packet_2(ParamObj* p) asm("rect_sprite_create_packet_2");
 // constructor filling a 33-entry parameter table
-void func_0014c050(ParamObj* p) {
+void rect_sprite_create_packet_2(ParamObj* p) {
     dk__RectBase__createPacket((u8*)p);
     p->vt = D_00349d90;
     setEnt(&p->e[0], 48, D_00349b50); p->e[0].type = 2;
@@ -444,10 +444,10 @@ extern u8 D_00349c10[] asm("D_00349c10");
 extern u8 D_00349c30[] asm("D_00349c30");
 extern u8 D_00349d50[] asm("D_00349d50");
 static inline void setEnt(ParamEnt* e, u8 f, void* q) { e->flag = f; e->ptr = q; }
-void func_0014c5a0(ParamObj* p) asm("func_0014c5a0");
+void rect_sprite_create_packet_3(ParamObj* p) asm("rect_sprite_create_packet_3");
 /*TARGET 0014c5a0*/
-void func_0014c5a0(ParamObj* p) asm("func_0014c5a0");
-void func_0014c5a0(ParamObj* p) {
+void rect_sprite_create_packet_3(ParamObj* p) asm("rect_sprite_create_packet_3");
+void rect_sprite_create_packet_3(ParamObj* p) {
     dk__RectBase__createPacket((u8*)p);
     p->vt = D_00349d78;
     setEnt(&p->e[0], 48, D_00349b50); p->e[0].type = 2;

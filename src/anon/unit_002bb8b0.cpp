@@ -718,7 +718,7 @@ struct P2bc7f0 { E2bc7f0 e[64]; s32 idx[64]; s32 n; };
 extern L2bc7f0 D_01e2aa80 asm("D_01e2aa80");
 extern L2bc7f0 D_01e2aa88 asm("D_01e2aa88");
 extern P2bc7f0 D_01e2aa90 asm("D_01e2aa90");
-void func_00324710(void*) asm("func_00324710");
+void zero_one_word_c(void*) asm("zero_one_word_c");
 void se_cpp_static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18se_cpp_static_initjjjj");
 void se_cpp_static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     if (a1 == 0xffff && a0 == 1) {
@@ -731,7 +731,7 @@ void se_cpp_static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     }
     if (a1 == 0xffff && a0 == 1) {
         E2bc7f0* e = D_01e2aa90.e;
-        for (s32 i = 63; i != -1; ) { i--; func_00324710(e->d + 0x24); e++; }
+        for (s32 i = 63; i != -1; ) { i--; zero_one_word_c(e->d + 0x24); e++; }
         P2bc7f0* b = &D_01e2aa90;
         s32* q = b->idx;
         for (s32 j = 0; j < 64; j++) *q++ = j;

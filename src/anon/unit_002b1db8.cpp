@@ -148,9 +148,9 @@ void func_002b2220(void) {
 // 002b2338 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002b2338 {
 /*TARGET 002b2338*/
-u32 func_002b2338(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002b2338jjjjjjjj");
+u32 jmpuzzle_nth_flagged_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26jmpuzzle_nth_flagged_indexjjjjjjjj");
 extern u32 D_0035f630 asm("D_0035f630");
-u32 func_002b2338(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 jmpuzzle_nth_flagged_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r12, r13, r14, r15;
     r13 = 0u;
     r14 = D_0035f630;
@@ -177,10 +177,10 @@ namespace n002b2380 {
 /*TARGET 002b2380*/
 // 0x002aecf0: definition moved into src/anon/unit_002aeba0.cpp
 
-s32 func_002b2380(s32 a0, s32 a1) asm("_Z13func_002b2380ii");
+s32 jmpuzzle_grid_index(s32 a0, s32 a1) asm("_Z19jmpuzzle_grid_indexii");
 // 0x002aecf0: definition moved into src/anon/unit_002aeba0.cpp
 
-s32 func_002b2380(s32 a0, s32 a1) {
+s32 jmpuzzle_grid_index(s32 a0, s32 a1) {
     u32* p = Tz__JmPuzzle__GetImageInfo(-1);  // list_entry_by_index_checked
     u32 t7 = p[0];
     t7 >>= 25;
@@ -195,7 +195,7 @@ s32 func_002b2380(s32 a0, s32 a1) {
 // 002b23e0 (was src/anon/batch_w32.cpp)
 namespace n002b23e0 {
 s32 func_00276608(s32) asm("func_00276608");
-s32 func_002b2338(s32) asm("func_002b2338");
+s32 jmpuzzle_nth_flagged_index(s32) asm("jmpuzzle_nth_flagged_index");
 extern u8* D_0035f630 asm("D_0035f630");
 /*TARGET 002b23e0*/
 // 0x00282c68: definition moved into src/anon/unit_00282c68.cpp
@@ -205,7 +205,7 @@ u8* Tz__JmPuzzle__GetImageInfo(s32 i) asm("Tz__JmPuzzle__GetImageInfo");
 
 u8* Tz__JmPuzzle__GetImageInfo(s32 i) {  // list_entry_by_index_checked
     if (i < 0) i = func_00276608(28);
-    return D_0035f630 + func_002b2338(i) * 36;
+    return D_0035f630 + jmpuzzle_nth_flagged_index(i) * 36;
 }
 }  // namespace n002b23e0
 
@@ -367,13 +367,13 @@ namespace n002b2840 {
 
 extern u8* D_0035f638 asm("D_0035f638");
 s32 func_0023f900(void*) asm("func_0023f900");
-void func_0023fad0(void*) asm("func_0023fad0");
+void layfile_free_data(void*) asm("layfile_free_data");
 void func_00293d80(s32) asm("func_00293d80");
 /*TARGET 002b2840*/
 void Tz__JmPuzzle__LeaveAll(void) asm("Tz__JmPuzzle__LeaveAll");
 void Tz__JmPuzzle__LeaveAll(void) {
     if (*(u32*)(D_0035f638 + 52) & 0x200) {
-        if (func_0023f900(D_0035f638)) func_0023fad0(D_0035f638);
+        if (func_0023f900(D_0035f638)) layfile_free_data(D_0035f638);
     }
     func_00293d80(5101);
     *(u32*)(D_0035f638 + 52) &= ~0x200;

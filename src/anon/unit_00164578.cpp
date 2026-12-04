@@ -279,8 +279,8 @@ static inline __attribute__((always_inline)) bool W3868InBox(const W3868V& p, co
 yes:
     o = 1; return o;
 }
-s32 func_00164d60(void* self, W3868Poly* p, W3868V* c, W3868V* out, W3868V* outA, W3868V* outB) asm("func_00164d60");
-s32 func_00164d60(void* self, W3868Poly* p, W3868V* c, W3868V* out, W3868V* outA, W3868V* outB) {
+s32 poly_closest_edge_point(void* self, W3868Poly* p, W3868V* c, W3868V* out, W3868V* outA, W3868V* outB) asm("poly_closest_edge_point");
+s32 poly_closest_edge_point(void* self, W3868Poly* p, W3868V* c, W3868V* out, W3868V* outA, W3868V* outB) {
     if (!D_004f41a0) {
         new (&D_004f41b0) W3868V(0.008f, 0.008f, 0.008f, 1.0f);
         D_004f41a0 = 1;

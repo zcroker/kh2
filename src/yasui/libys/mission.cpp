@@ -23,7 +23,7 @@ void YS__MISSION__activate(YsMission*);
 void func_001bb020(YsMission*);
 void func_001d5470_x8493(YsMissionSub*, s32, C1bb2c8*) asm("YS__MISSION_CAMERA__set");
 void func_001d8248(YsMission*, C1bb2c8*);
-void func_001d8550(YsMission*, C1bb2c8*);
+void mission_init_count_part(YsMission*, C1bb2c8*);
 void func_001d8b68(YsMission*, C1bb2c8*);
 void YS__MISSION__start_combo(YsMission*, C1bb2c8*);
 void func_001d93f0(YsMission*, C1bb2c8*);
@@ -57,7 +57,7 @@ void func_001d6c58(void);
 void func_001c11a8(s32);
 void YS__SELECTOR__SetPauseMode(s32);
 void YS__GAMEOVER__Abort(void);
-void func_001919a8(void);
+void YS__STATUS__ResetMode(void);
 void func_001d6c88(void);
 void func_001bbac0(void);
 void func_002bc798(void);
@@ -112,7 +112,7 @@ s32 YS__MISSION__CodeParser(C1bb2c8* c, YsMission* x) {
         func_001d8248(x, c);
         break;
     case 5:
-        func_001d8550(x, c);
+        mission_init_count_part(x, c);
         break;
     case 6:
         func_001d8b68(x, c);
@@ -285,7 +285,7 @@ void YS__MISSION__PostEnd(void) {
 void func_001bb8f0() {
     YsMission* g = D_01d49320;
     g->flags &= 0xffffffef;
-    func_001919a8();
+    YS__STATUS__ResetMode();
 
     D_0034f240 &= 0xfffffffd;
     func_001d6c88();

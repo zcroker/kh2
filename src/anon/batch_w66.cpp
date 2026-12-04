@@ -61,7 +61,7 @@ void func_01f18014(s32, void*);
 struct E10a { u32 f0; u32 f4; u32 f8; u32 pad; u8 v16[64]; u8 v80[64]; u8 v144[64]; u8 v208[64]; u32 f272; u32 pad2[3]; };
 extern u32 D_0033cc68;
 extern E10a* D_0033cc70;
-void func_0011d740(u32, void*, void*, u32, void*, void*, u32, u32);
+void vu1draw_model_shadow(u32, void*, void*, u32, void*, void*, u32, u32);
 void vu1draw_flush_shadow_queue(void);  // 0010a4d0: moved to src/anon/unit_00109c30.cpp
 // ---- 0010b568
 void kn__PositionBuffer__entry(u8*, Vq*);
@@ -254,9 +254,9 @@ s32 func_0028acb8(u32);
 void func_0028aa40(u32);
 extern u32 D_0035f04c;
 extern u32 D_0035f01c;
-void func_0027a7e0(u8 a);  // 0x0027a7e0: definition moved into src/anon/unit_0027a6d8.cpp
+void cmability_fade_out_list(u8 a);  // 0x0027a7e0: definition moved into src/anon/unit_0027a6d8.cpp
 // ---- 0027ad80
-s32 func_002577b0(void);
+s32 cmtop_any_sub_obj_exists(void);
 s32 Tz__CmAbility__isExistAbilityList(void);  // 0x0027ad80: definition moved into src/anon/unit_0027a6d8.cpp
 // ---- 0027c118
 u32 func_002570a0(s32);

@@ -162,7 +162,7 @@ struct W2380Blk {
     int a0; u32 flags; W2380Hdr* volatile hdr; int c; int d; float f; u8 p18[8]; u8 b20; u8 p21[3];
     u8* p24; u8* p28; u8* p2c; u8* p30; u8* p34;
 };
-void func_00199b90(W2380Blk*) asm("func_00199b90");
+void unit_group_register_signal_hooks(W2380Blk*) asm("unit_group_register_signal_hooks");
 void func_001999b0(W2380Blk* b, int a, W2380Hdr* h) asm("func_001999b0");
 void func_001999b0(W2380Blk* b, int a, W2380Hdr* h)
 {
@@ -193,7 +193,7 @@ void func_001999b0(W2380Blk* b, int a, W2380Hdr* h)
     }
     s32 m = 1;
     if (h->opts & m) b->flags |= 1;
-    func_00199b90(b);
+    unit_group_register_signal_hooks(b);
 }
 } // n001999b0
 
@@ -205,7 +205,7 @@ struct W2380Blk {
     int a0; u32 flags; W2380Hdr* volatile hdr; int c; int d; float f; u8 p18[8]; u8 b20; u8 p21[3];
     u8* p24; u8* p28; u8* p2c; u8* p30; u8* p34;
 };
-void func_00199b90(W2380Blk*) asm("func_00199b90");
+void unit_group_register_signal_hooks(W2380Blk*) asm("unit_group_register_signal_hooks");
 void YS__UNIT_GROUP__UNIT_GROUP(W2380Blk* b, int a, W2380Hdr* h) asm("YS__UNIT_GROUP__UNIT_GROUP");
 void YS__UNIT_GROUP__UNIT_GROUP(W2380Blk* b, int a, W2380Hdr* h)
 {
@@ -236,7 +236,7 @@ void YS__UNIT_GROUP__UNIT_GROUP(W2380Blk* b, int a, W2380Hdr* h)
     }
     s32 m = 1;
     if (h->opts & m) b->flags |= 1;
-    func_00199b90(b);
+    unit_group_register_signal_hooks(b);
 }
 } // n00199aa0
 
@@ -246,18 +246,18 @@ struct E9b90 { u16 id; u16 sub; u8 kind; u8 pad[3]; };
 struct H9b90 { u8 pad[2]; u16 x; u8 pad2[8]; u16 n; };
 struct O9b90 { u8 pad[8]; H9b90* h; u8 pad2[0x34-0xc]; E9b90* e; };
 s32 signal_hook_get_or_add(u16, s32) asm("signal_hook_get_or_add");
-void func_00198e70(s32, u16) asm("func_00198e70");
-void func_00198ea8(s32, u16) asm("func_00198ea8");
-void func_00199b90(O9b90* o) asm("func_00199b90");
-void func_00199b90(O9b90* o) {
+void event_slot_add_entry0(s32, u16) asm("event_slot_add_entry0");
+void event_slot_add_entry1(s32, u16) asm("event_slot_add_entry1");
+void unit_group_register_signal_hooks(O9b90* o) asm("unit_group_register_signal_hooks");
+void unit_group_register_signal_hooks(O9b90* o) {
     for (s32 i = 0; i < o->h->n; i++) {
         u16 id = ((E9b90*)(i*8 + (u8*)o->e))->id;
         s32 sub = -1;
         if (id != 0x4a) sub = ((E9b90*)(i*8 + (u8*)o->e))->sub;
         s32 r = signal_hook_get_or_add(id, sub);
         switch (((E9b90*)(i*8 + (u8*)o->e))->kind) {
-        case 0: func_00198e70(r, o->h->x); break;
-        case 1: func_00198ea8(r, o->h->x); break;
+        case 0: event_slot_add_entry0(r, o->h->x); break;
+        case 1: event_slot_add_entry1(r, o->h->x); break;
         }
     }
 }
@@ -412,7 +412,7 @@ static inline Sub15* Next15(Obj15* o, Sub15* p) {
 extern f32 D_00349e10 asm("D_00349e10");
 void YS__UNIT_GROUP__exec_battle(Obj15*, u32) asm("YS__UNIT_GROUP__exec_battle");
 s32 YS__STATUS__IsDisableZone(Obj15*, u32) asm("YS__STATUS__IsDisableZone");
-s32 func_0019a1a0(Obj15*, Sub15*) asm("func_0019a1a0");
+s32 YS__UNIT_GROUP__run_signal_action(Obj15*, Sub15*) asm("YS__UNIT_GROUP__run_signal_action");
 void YS__UNIT_GROUP__exec(Obj15* o, u32 arg) asm("YS__UNIT_GROUP__exec");
 void YS__UNIT_GROUP__exec(Obj15* o, u32 arg) {
     Sub15* p;
@@ -430,7 +430,7 @@ void YS__UNIT_GROUP__exec(Obj15* o, u32 arg) {
         if (*o->type == 6 && *(u16*)(p->info + 44) != 1) continue;
         if (((s32 (*)(Sub15*, u32))p->vt[2])(p, arg)) {
             o->b3 = 1;
-            if (func_0019a1a0(o, p)) return;
+            if (YS__UNIT_GROUP__run_signal_action(o, p)) return;
         }
     }
 }
@@ -440,22 +440,22 @@ void YS__UNIT_GROUP__exec(Obj15* o, u32 arg) {
 namespace n0019a1a0 {
 struct W1809S19a1 { u8 type; u8 pad; u16 h2; };
 struct W1809O19a1 { u8 pad[8]; W1809S19a1* p; };
-s32 func_0019a480() asm("func_0019a480");
-void func_0019a808() asm("func_0019a808");
+s32 YS__UNIT_GROUP__check_area_jump() asm("YS__UNIT_GROUP__check_area_jump");
+void YS__UNIT_GROUP__spawn_units() asm("YS__UNIT_GROUP__spawn_units");
 void unit_group_signal_end() asm("unit_group_signal_end");
 void func_0019b4d0() asm("func_0019b4d0");
 void YS__UNIT_GROUP__appear_npc() asm("YS__UNIT_GROUP__appear_npc");
 void YS__UNIT_GROUP__activate() asm("YS__UNIT_GROUP__activate");
 void Ti__ACTION_PO_JUMP__exec_jump() asm("Ti__ACTION_PO_JUMP__exec_jump");
 extern u8* D_0034e948 asm("D_0034e948");
-s32 func_0019a1a0(W1809O19a1* o, s32 a1) asm("func_0019a1a0");
-s32 func_0019a1a0(W1809O19a1* o, s32 a1) {
+s32 YS__UNIT_GROUP__run_signal_action(W1809O19a1* o, s32 a1) asm("YS__UNIT_GROUP__run_signal_action");
+s32 YS__UNIT_GROUP__run_signal_action(W1809O19a1* o, s32 a1) {
     W1809S19a1* p = o->p;
     switch (p->type) {
     case 1:
-        if (a1 == 0 || func_0019a480() == 0) return 0;
+        if (a1 == 0 || YS__UNIT_GROUP__check_area_jump() == 0) return 0;
         break;
-    case 2: func_0019a808(); break;
+    case 2: YS__UNIT_GROUP__spawn_units(); break;
     case 3: unit_group_signal_end(); break;
     case 6: YS__UNIT_GROUP__appear_npc(); break;
     case 7:
@@ -479,10 +479,10 @@ struct O { u32 id; u32 x; u32 y; N* head; };
 s32 get_global_361f60(O*) asm("get_global_361f60");
 s32 func_002ceb08(void) asm("func_002ceb08");
 s32 Ti__MiniGame__is_enable_unit(u32) asm("Ti__MiniGame__is_enable_unit");
-void func_002cec50(N*) asm("func_002cec50");
+void minigame_current_call_slot12(N*) asm("minigame_current_call_slot12");
 static inline N* Next(O* o, N* p) { return !p ? o->head : p->next; }
 static inline void Each(O* o, N* p) {
-    while ((p = Next(o, p)) != 0) func_002cec50(p);
+    while ((p = Next(o, p)) != 0) minigame_current_call_slot12(p);
 }
 void func_0019a288(O* o) asm("func_0019a288");
 void func_0019a288(O* o) {
@@ -558,8 +558,8 @@ s32 func_00196768(u8, u8) asm("func_00196768");
 void unit_group_map_jump(Obj_w1568_9a*, Key_w1568*, s32) asm("unit_group_map_jump");
 s32 YS__UNIT_GROUP__jump_area(Obj_w1568_9a*, Key_w1568*, Sub_w1568*, s32, s32) asm("YS__UNIT_GROUP__jump_area");
 s32 func_001db198(Ctx_w1568*, u8) asm("func_001db198");
-s32 func_0019a480(Obj_w1568_9a* p, Ctx_w1568* c) asm("func_0019a480");
-s32 func_0019a480(Obj_w1568_9a* p, Ctx_w1568* c)
+s32 YS__UNIT_GROUP__check_area_jump(Obj_w1568_9a* p, Ctx_w1568* c) asm("YS__UNIT_GROUP__check_area_jump");
+s32 YS__UNIT_GROUP__check_area_jump(Obj_w1568_9a* p, Ctx_w1568* c)
 {
     s32 two = 0;
     Key_w1568 k;
@@ -666,14 +666,14 @@ struct W1965cTbl { u8 pad[4]; u16 count; u8 pad2[38]; W1965cEnt ent[1]; };
 struct W1965cObj { u8 pad[8]; W1965cTbl* tbl; u8 pad2[8]; f32 timer; u8 pad3[8]; u8 level; };
 extern u8 D_0034f250[] asm("D_0034f250");
 s32 YS__OBJ__SearchBySerial(u16) asm("YS__OBJ__SearchBySerial");
-s32 func_00195700(u8*, u16) asm("func_00195700");
+s32 idset_group_contains(u8*, u16) asm("idset_group_contains");
 s32 YS__UNIT_DATA_OBJ__appear(W1965cEnt*, W1965cObj*, W1965cV*) asm("YS__UNIT_DATA_OBJ__appear");
 s32 func_00199938(W1965cEnt*, W1965cObj*) asm("func_00199938");
 s32 unit_group_levelup_to_entry(W1965cObj*) asm("unit_group_levelup_to_entry");
 W1965cV YS__UNIT_GROUP__RandomPosPlayer(s32) asm("YS__UNIT_GROUP__RandomPosPlayer");
 W1965cV YS__UNIT_GROUP__RandomPos(s32, W1965cV*, f32, f32) asm("YS__UNIT_GROUP__RandomPos");
-void func_0019a808(W1965cObj* o) asm("func_0019a808");
-void func_0019a808(W1965cObj* o)
+void YS__UNIT_GROUP__spawn_units(W1965cObj* o) asm("YS__UNIT_GROUP__spawn_units");
+void YS__UNIT_GROUP__spawn_units(W1965cObj* o)
 {
     s32 i;
     do {
@@ -686,7 +686,7 @@ void func_0019a808(W1965cObj* o)
                 if (type == 2) {
                     s32 r;
                     if (YS__OBJ__SearchBySerial(id)) continue;
-                    if (func_00195700(D_0034f250, id)) continue;
+                    if (idset_group_contains(D_0034f250, id)) continue;
                     if (o->level < o->tbl->ent[i].lvl) continue;
                     W1965cV v;
                     switch (o->tbl->ent[i].mode) {
@@ -749,15 +749,15 @@ namespace n0019aa60 {
 extern u8 D_0034f250 asm("D_0034f250");
 s32 byte48_ge100(u8*, u8*) asm("byte48_ge100");
 u32 func_0016bff0(u8*) asm("func_0016bff0");
-void func_001956e8(u8*, u32) asm("func_001956e8");
+void idset_group_remove(u8*, u32) asm("idset_group_remove");
 s32 func_0016bf20(u8*) asm("func_0016bf20");
 void unit_group_dec_count(u8*) asm("unit_group_dec_count");
 void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) asm("YS__UNIT_GROUP__leave_enemy");
 void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) {
     if (e->flags_7f8 & 4) {
-        if (byte48_ge100((u8*)o, (u8*)e)) func_001956e8(&D_0034f250, func_0016bff0((u8*)e));
+        if (byte48_ge100((u8*)o, (u8*)e)) idset_group_remove(&D_0034f250, func_0016bff0((u8*)e));
     } else {
-        func_001956e8(&D_0034f250, func_0016bff0((u8*)e));
+        idset_group_remove(&D_0034f250, func_0016bff0((u8*)e));
         s32 r = func_0016bf20((u8*)e);
         if (r >= 0 && (r < 2 || r == 3) && (e->flags_588 & 0x800)) unit_group_dec_count((u8*)o);
     }
@@ -767,11 +767,11 @@ void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) {
 
 // 0019ab30 (from src/anon/batch_w24.cpp)
 namespace n0019ab30 {
-s32 func_00195700(void*) asm("func_00195700");
+s32 idset_group_contains(void*) asm("idset_group_contains");
 extern u8 D_0034f250 asm("D_0034f250");
 s32 func_0019ab30(s32* p) asm("func_0019ab30");
 s32 func_0019ab30(s32* p) {
-    if (!func_00195700(&D_0034f250)) {
+    if (!idset_group_contains(&D_0034f250)) {
         s32 v = p[7] + 1;
         p[7] = v;
         p[6] = v;
@@ -831,14 +831,14 @@ u32 func_0019abe8(void) {
 
 // 0019ac30 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0019ac30 {
-u32 func_00195700(...) asm("func_00195700");
+u32 idset_group_contains(...) asm("idset_group_contains");
 u32 YS__OBJ__SearchBySerial(...) asm("YS__OBJ__SearchBySerial");
 extern u8 D_0034f250 asm("D_0034f250");
 u32 func_0019ac30(u32 a0, u32 a1) asm("func_0019ac30");
 u32 func_0019ac30(u32 a0, u32 a1) {
     u32 s0 = a1;
     u32 s1 = 0u;
-    if (func_00195700((u32)&D_0034f250) != 0u) {
+    if (idset_group_contains((u32)&D_0034f250) != 0u) {
         u32 v0 = YS__OBJ__SearchBySerial(s0);
         s1 = (u32)(v0 < 1u);
     }
@@ -923,7 +923,7 @@ void YS__UNIT_GROUP__levelup(UnitGroup* p) {
 namespace n0019aec0 {
 extern u8 D_0034f250 asm("D_0034f250");
 s32 func_0019ac30(void*, u16) asm("func_0019ac30");
-void func_001956e8(void*, u16) asm("func_001956e8");
+void idset_group_remove(void*, u16) asm("idset_group_remove");
 struct Rec { u8 pad[30]; u16 id; u8 pad2[16]; u8 lv; u8 pad3[15]; };
 struct Def { u8 pad[72]; u8 kind; u8 pad2[63]; };
 struct Tbl { u8 pad[4]; u16 count; u8 pad2[2]; Def d[1]; };
@@ -935,7 +935,7 @@ void YS__UNIT_GROUP__check_levelup(Own* p, s32 lv)
         if (*((u8*)p->tbl + i * 64 + 72) != 2) continue;
         if (p->recs[i].lv < lv) continue;
         if (func_0019ac30(p, p->recs[i].id))
-            func_001956e8(&D_0034f250, p->recs[i].id);
+            idset_group_remove(&D_0034f250, p->recs[i].id);
     }
     p->lv = lv;
 }
@@ -1149,7 +1149,7 @@ struct E56 { u8 pad[16]; S16 s; u8 pad2[24]; };
 extern s32 D_00350440 asm("D_00350440");
 extern E56 D_01c62198[] asm("D_01c62198");
 extern u8 D_0034f250 asm("D_0034f250");
-void func_00195720(void*) asm("func_00195720");
+void idset_group_clear_current(void*) asm("idset_group_clear_current");
 void func_0019b478(void) asm("func_0019b478");
 void func_0019b478(void) {
     for (s32 i = 0; i < D_00350440; i++) {
@@ -1157,7 +1157,7 @@ void func_0019b478(void) {
         S16* p = &e->s;
         p->c = p->d;
     }
-    func_00195720(&D_0034f250);
+    idset_group_clear_current(&D_0034f250);
 }
 } // n0019b478
 
@@ -1268,7 +1268,7 @@ struct W1647Obj { W1647ObjVt* vt; };
 W1647Obj* YS__OBJ__SearchBySerial(u16) asm("YS__OBJ__SearchBySerial");
 W1647V4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void YS__OBJ__get_dir(W1647V4*, void*) asm("YS__OBJ__get_dir");
-s32 func_00195700(void*, u16) asm("func_00195700");
+s32 idset_group_contains(void*, u16) asm("idset_group_contains");
 f32 fabsf(f32) asm("fabsf");
 void W1647_appear(W1647Unit*, W1647Group*) asm("_ZNK2YS13UNIT_DATA_OBJ6appearEPNS_10UNIT_GROUPE");
 extern void* D_0034e948 asm("D_0034e948");
@@ -1294,7 +1294,7 @@ void Ti__ACTION_PO_JUMP__exec_jump(W1647Group* g)
                 YS__OBJ__get_dir(&t, player);
                 if (d.dot(t) < -0.7f) o->vt->kill(o);
             }
-        } else if (func_00195700(D_0034f250, u->id) == 0) {
+        } else if (idset_group_contains(D_0034f250, u->id) == 0) {
             f32 px = u->pos.x, py = u->pos.y, pz = u->pos.z;
             d.x = px; d.y = py; d.z = pz; d.w = 0.0f;
             d -= *YS__OBJ__get_pos(player);

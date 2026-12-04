@@ -57,9 +57,9 @@ void YS__trap_sysobj_appear(u32* p) {
 
 // ---- 00171030 gap
 namespace g00171030 {
-f32 func_001837c0(s32, s32, f32) asm("func_001837c0");
+f32 YS__OBJ__set_move_dir_towards(s32, s32, f32) asm("YS__OBJ__set_move_dir_towards");
 void func_00171030(BD_VALUE* bd) asm("func_00171030");
-void func_00171030(BD_VALUE* bd) { bd->f = func_001837c0(bd[0].i, bd[1].i, bd[2].f); }
+void func_00171030(BD_VALUE* bd) { bd->f = YS__OBJ__set_move_dir_towards(bd[0].i, bd[1].i, bd[2].f); }
 }  // namespace g00171030
 
 // ---- 00171068 from src/ys/traps.cpp

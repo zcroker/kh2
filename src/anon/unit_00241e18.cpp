@@ -25,8 +25,8 @@
 // 00241e18 (was src/anon/auto80_199_queue.cpp)
 namespace n00241e18 {
 /*TARGET 00241e18*/
-u32 func_00241e18(void) asm("_Z13func_00241e18v");
-u32 func_00241e18(void) {
+u32 mcard_pick_random_available_entry(void) asm("_Z33mcard_pick_random_available_entryv");
+u32 mcard_pick_random_available_entry(void) {
     u32 picks[8];
     u16* s16 = D_003717a8;
     s32 s17 = 0;

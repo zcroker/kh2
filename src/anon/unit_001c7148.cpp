@@ -91,8 +91,8 @@ void collision_to_map_from_obj(W1972Ent*) asm("collision_to_map_from_obj");
 void sound_create_se_at_pos(s32, W1972Ent*) asm("sound_create_se_at_pos");
 f32 fabsf(f32) asm("fabsf");
 
-void func_001c71f8(W1972Ent* o, f32 k) asm("func_001c71f8");
-void func_001c71f8(W1972Ent* o, f32 k) {
+void obj_bounce_on_ground(W1972Ent* o, f32 k) asm("obj_bounce_on_ground");
+void obj_bounce_on_ground(W1972Ent* o, f32 k) {
     collision_to_map_from_obj(o);
     f32 vy = o->vel.y;
     if (0.0f <= vy && !(D_01d498d0.flags & (1ULL << 32))) {
@@ -123,10 +123,10 @@ void func_001c71f8(W1972Ent* o, f32 k) {
 
 // 001c73e0 (from src/anon/batch_wlit.cpp)
 namespace n001c73e0 {
-u8 func_001c71f8(u32 p, f32 f) asm("func_001c71f8");
+u8 obj_bounce_on_ground(u32 p, f32 f) asm("obj_bounce_on_ground");
 u8 func_001c7440(u32 p, u32 z) asm("func_001c7440");
 u32 u_call4_001c73e0(u32 p, u32, u32, u32) asm("_Z16u_call4_001c73e0jjjj");
-u32 u_call4_001c73e0(u32 p, u32, u32, u32) { func_001c71f8(p, -0.8f); return func_001c7440(p, 0); }
+u32 u_call4_001c73e0(u32 p, u32, u32, u32) { obj_bounce_on_ground(p, -0.8f); return func_001c7440(p, 0); }
 } // n001c73e0
 
 // 001c7420 (from src/anon/tiny_auto80_fptr4.cpp)

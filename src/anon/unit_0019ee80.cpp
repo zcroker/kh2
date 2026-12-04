@@ -39,8 +39,8 @@ namespace n0019eeb8 {
 s32 YS__AREAINFO__IsKnown(u32, s32) asm("YS__AREAINFO__IsKnown");
 extern u32 D_0032de28[][2] asm("D_0032de28");
 static inline s32 bit_test(const u32* bits, u32 n) { return (bits[n >> 5] & (1 << (n & 31))) != 0; }
-s32 func_0019eeb8(s32 a, u32 b) asm("func_0019eeb8");
-s32 func_0019eeb8(s32 a, u32 b) {
+s32 ys_area_is_known_or_flagged(s32 a, u32 b) asm("ys_area_is_known_or_flagged");
+s32 ys_area_is_known_or_flagged(s32 a, u32 b) {
     if (YS__AREAINFO__IsKnown(b, a)) return 1;
     return bit_test(D_0032de28[a], b);
 }
@@ -49,8 +49,8 @@ s32 func_0019eeb8(s32 a, u32 b) {
 // ---- 0019ef30 from src/anon/tiny_auto80_queue.cpp
 namespace n0019ef30 {
 extern u8 D_0032de28 asm("D_0032de28");
-void func_0019ef30(void) asm("_Z13func_0019ef30v");
-void func_0019ef30(void) {
+void ys_area_flags_clear(void) asm("_Z19ys_area_flags_clearv");
+void ys_area_flags_clear(void) {
     u32 t7 = (u32)&D_0032de28;
     s32 t6 = 18;
     do {
@@ -153,7 +153,7 @@ void YS__MEMBER__MEMBER(Mem*) asm("YS__MEMBER__MEMBER");
 s32 YS__JUMPER__get_jump_area(Cmd*, Sel*) asm("YS__JUMPER__get_jump_area");
 Mem* func_001a8bd0(s32) asm("func_001a8bd0");
 void func_001a8d40(Mem*, s32) asm("func_001a8d40");
-void func_001d94f8(Mem, Mem*) asm("func_001d94f8");
+void party_remove_members_in(Mem, Mem*) asm("party_remove_members_in");
 void YS__MAGIC__Reset(void) asm("YS__MAGIC__Reset");
 void func_002533e0(s32, const void*) asm("func_002533e0");
 void AREA__MapJump(Sel*, u32, s32, s32, s32) asm("AREA__MapJump");
@@ -214,7 +214,7 @@ void YS__JUMPER__exec(Cmd* o, u32 a1) {
             if (k == 1) goto blk;
             if (k == 2) {
                 a = 2;
-                func_001d94f8(D_01c62fa8, m);
+                party_remove_members_in(D_01c62fa8, m);
             blk:
                 YS__MAGIC__Reset();
                 func_002533e0(a, ps);
@@ -325,8 +325,8 @@ void func_0019f4b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 // ---- 0019f4e8 from src/anon/batch_w1670.cpp
 namespace n0019f4e8 {
 static inline void bitclr_w1670(u32* p, u32 n) { u32* w = &p[n >> 5]; *w &= ~(1 << (n & 0x1f)); }
-void func_0019f4e8(u32* p, u32 n) asm("func_0019f4e8");
-void func_0019f4e8(u32* p, u32 n) {
+void bitpair_clear(u32* p, u32 n) asm("bitpair_clear");
+void bitpair_clear(u32* p, u32 n) {
     bitclr_w1670(p, n);
     bitclr_w1670(p + 1, n);
 }
@@ -403,8 +403,8 @@ Pair12* find_entry12_pair(Pair12* e, u32 a, u32 b) {
 
 // ---- 0019f610 from src/anon/auto80_199_queue.cpp
 namespace n0019f610 {
-void func_0019f610(u32 a0, u32 a1, u32 a2) asm("_Z13func_0019f610jjj");
-void func_0019f610(u32 a0, u32 a1, u32 a2) {
+void pair_flag_table_set_on(u32 a0, u32 a1, u32 a2) asm("_Z22pair_flag_table_set_onjjj");
+void pair_flag_table_set_on(u32 a0, u32 a1, u32 a2) {
     u32 s0 = a0;
     u32 s1 = a1;
     u32 s2 = a2;
@@ -422,8 +422,8 @@ void func_0019f610(u32 a0, u32 a1, u32 a2) {
 
 // ---- 0019f670 from src/anon/auto80_199_queue.cpp
 namespace n0019f670 {
-void func_0019f670(u32 a0, u32 a1, u32 a2) asm("_Z13func_0019f670jjj");
-void func_0019f670(u32 a0, u32 a1, u32 a2) {
+void pair_flag_table_set_off(u32 a0, u32 a1, u32 a2) asm("_Z23pair_flag_table_set_offjjj");
+void pair_flag_table_set_off(u32 a0, u32 a1, u32 a2) {
     u32 s0 = a0;
     u32 s1 = a1;
     u32 s2 = a2;
@@ -442,8 +442,8 @@ void func_0019f670(u32 a0, u32 a1, u32 a2) {
 // ---- 0019f6c8 from src/anon/tiny_auto80_queue.cpp
 namespace n0019f6c8 {
 u32 find_entry12_pair(...) asm("find_entry12_pair");
-void func_0019f6c8(void) asm("_Z13func_0019f6c8v");
-void func_0019f6c8(void) {
+void pair_flag_table_remove(void) asm("_Z22pair_flag_table_removev");
+void pair_flag_table_remove(void) {
     u32 v0 = find_entry12_pair();
     if (v0 != 0u) {
         *(u32*)((u32)v0 + (s32)0) = 0u;
@@ -553,8 +553,8 @@ u32 func_0019f880() {
 // ---- 0019f8c0 from src/anon/batch_w13.cpp
 namespace n0019f8c0 {
 u8* YS__PLACE__GetElem(void) asm("YS__PLACE__GetElem");
-u8* func_0019f8c0(void) asm("func_0019f8c0");
-u8* func_0019f8c0(void) {
+u8* YS__PLACE__get_elem_data(void) asm("YS__PLACE__get_elem_data");
+u8* YS__PLACE__get_elem_data(void) {
     u8* v = YS__PLACE__GetElem();
     if (v) {
         u16 t = *(u16*)(v + 2);
@@ -570,8 +570,8 @@ struct W1753Pair { u32 a; u32 b; };
 struct W1753Sub { u32 w[16]; };
 struct W1753S1 { u32 x0; u32 x4; W1753Pair arr[8]; W1753Sub sub; };
 void YS__ATTACK_CHECK__ATTACK_CHECK(W1753Sub*, u32) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
-void func_0019f8f8(W1753S1* p, u32 v) asm("func_0019f8f8");
-void func_0019f8f8(W1753S1* p, u32 v) {
+void YS__OBJ_ATTACK__OBJ_ATTACK_C2(W1753S1* p, u32 v) asm("YS__OBJ_ATTACK__OBJ_ATTACK_C2");
+void YS__OBJ_ATTACK__OBJ_ATTACK_C2(W1753S1* p, u32 v) {
     p->x0 = v;
     p->x4 = 0;
     YS__ATTACK_CHECK__ATTACK_CHECK(&p->sub, v);
@@ -652,8 +652,8 @@ W2380Ent* func_0019fa08(W2380Mgr*, u32, u32) asm("func_0019fa08");
 void func_0018f028(W2380Obj*) asm("func_0018f028");
 W2380Obj* func_001050d8(u32) asm("func_001050d8");
 void YS__ATTACK_OBJ__ATTACK_OBJ(W2380Obj*, W2380Ctx*, u32, u32, W2380Obj**, s32, u32) asm("YS__ATTACK_OBJ__ATTACK_OBJ");
-void wtarget_0019fa58(W2380Mgr* m, u32 key, u32 a2, u32 a3, u32 tag) asm("_Z16wtarget_0019fa58jjjj");
-void wtarget_0019fa58(W2380Mgr* m, u32 key, u32 a2, u32 a3, u32 tag) {
+void YS__OBJ_ATTACK__create_attack_obj(W2380Mgr* m, u32 key, u32 a2, u32 a3, u32 tag) asm("_Z33YS__OBJ_ATTACK__create_attack_objjjjj");
+void YS__OBJ_ATTACK__create_attack_obj(W2380Mgr* m, u32 key, u32 a2, u32 a3, u32 tag) {
     s32 id = tag ? m->f4 : -1;
     W2380Ent* e = func_0019fa08(m, a2, a3);
     if (e->p4) {

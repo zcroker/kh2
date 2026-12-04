@@ -90,8 +90,8 @@ extern u32 D_00352768 asm("D_00352768");
 u8* bsearch(u32, u8*, u32, u32, void*) asm("bsearch");
 u8* bar_find_nth(u32, u32, u8) asm("bar_find_nth");
 void YI__VIBRATION__Create(u32) asm("YI__VIBRATION__Create");
-void func_001d5068(u32 key) asm("func_001d5068");
-void func_001d5068(u32 key) {
+void vibration_create_by_key(u32 key) asm("vibration_create_by_key");
+void vibration_create_by_key(u32 key) {
     U1d4f40Table* t = (U1d4f40Table*)D_01d5ba68;
     u8* r = bsearch(key, t->entries, t->count, 2, D_00321790);
     YI__VIBRATION__Create(((BarEntry*)bar_find_nth(D_00352768, 47, r[1]))->data);
@@ -353,8 +353,8 @@ void YS__SINGLETON_SE__SINGLETON_SE(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (vo
 // 001d5700 (from src/anon/tiny.cpp)
 namespace n001d5700 {
 void YS__SINGLETON_SE__stop(void*) asm("YS__SINGLETON_SE__stop");
-void func_001d5700(BD_VALUE* bd) asm("func_001d5700");
-void func_001d5700(BD_VALUE* bd) { YS__SINGLETON_SE__stop(bd); }
+void singleton_se_stop_bd(BD_VALUE* bd) asm("singleton_se_stop_bd");
+void singleton_se_stop_bd(BD_VALUE* bd) { YS__SINGLETON_SE__stop(bd); }
 } // n001d5700
 
 // 001d5718 (from src/anon/tiny.cpp)
@@ -643,8 +643,8 @@ u32 YS__FORM_LEVEL__count_forms_plus2() {
 // 001d5c10 (from src/anon/auto80_199_queue.cpp)
 namespace n001d5c10 {
 u32 YS__FORM_LEVEL__count_forms_plus2() asm("YS__FORM_LEVEL__count_forms_plus2");
-u32 func_001d5c10(u32 a0, u8* a1) asm("func_001d5c10");
-u32 func_001d5c10(u32 a0, u8* a1) {
+u32 form_level_get_entry(u32 a0, u8* a1) asm("form_level_get_entry");
+u32 form_level_get_entry(u32 a0, u8* a1) {
     u32 t14 = YS__FORM_LEVEL__count_forms_plus2();
     u32 t15 = a1[2];
     if ((s32)t15 < (s32)t14) {
@@ -788,7 +788,7 @@ s32 YS__MISSION__IsNoExp(void*) asm("YS__MISSION__IsNoExp");
 struct Level { u32 a; s32 v; };
 extern u8 D_0032e020[] asm("D_0032e020");
 Level* YS__SAVERAM_BATTLE__get_formram(void*, u32) asm("YS__SAVERAM_BATTLE__get_formram");
-Level* func_001d5c10(u32, Level*) asm("func_001d5c10");
+Level* form_level_get_entry(u32, Level*) asm("form_level_get_entry");
 void YS__FORM_LEVEL__LevelUp(void*, u32) asm("YS__FORM_LEVEL__LevelUp");
 void YS__LEVELUP__ShowEffectDrive(void*) asm("YS__LEVELUP__ShowEffectDrive");
 void YS__FORM_LEVEL__AddExp(u8* self, s32 add) asm("YS__FORM_LEVEL__AddExp");
@@ -800,7 +800,7 @@ void YS__FORM_LEVEL__AddExp(u8* self, s32 add)
     Level* e = YS__SAVERAM_BATTLE__get_formram(D_0032e020, k);
     e->v += add;
     for (;;) {
-        Level* nx = func_001d5c10(k, e);
+        Level* nx = form_level_get_entry(k, e);
         if (!nx) { e->v = 0; break; }
         if (e->v < nx->v) break;
         YS__FORM_LEVEL__LevelUp(self, k);

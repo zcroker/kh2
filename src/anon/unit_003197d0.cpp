@@ -572,7 +572,7 @@ void big_obj_dtor(u32 self) {  // big_obj_dtor
 
 // 0031a030 (was src/anon/tiny_wrappers_more.cpp)
 namespace n0031a030 {
-u32 func_0019fa58(u32, u32, u32, u32) asm("_Z13func_0019fa58jjjj");
+u32 YS__OBJ_ATTACK__create_attack_obj(u32, u32, u32, u32) asm("_Z33YS__OBJ_ATTACK__create_attack_objjjjj");
 /*TARGET 0031a030*/
 // 0x002f8b18: definition moved into src/newlib/libm/wf_log.c
 
@@ -580,7 +580,7 @@ u32 func_0031a030(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031a030jjjj");
 // 0x002f8b18: definition moved into src/newlib/libm/wf_log.c
 
 u32 func_0031a030(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0019fa58(((u32)(a0) + 2568u), a1, a2, a3);
+    return YS__OBJ_ATTACK__create_attack_obj(((u32)(a0) + 2568u), a1, a2, a3);
 }
 }  // namespace n0031a030
 
@@ -677,8 +677,8 @@ struct Obj31a {
 };
 void dk__TREASURE_INFO_BASE__operator_assign(u8*, u8*) asm("dk__TREASURE_INFO_BASE__operator_assign");
 /*TARGET 0031a1a0*/
-Obj31a* func_0031a1a0(Obj31a* d, Obj31a* s) asm("func_0031a1a0");
-Obj31a* func_0031a1a0(Obj31a* d, Obj31a* s) {
+Obj31a* treasure_record_operator_assign(Obj31a* d, Obj31a* s) asm("treasure_record_operator_assign");
+Obj31a* treasure_record_operator_assign(Obj31a* d, Obj31a* s) {
     *(u32*)((u8*)d + 4) = *(u32*)((u8*)s + 4);
     *(u32*)((u8*)d + 8) = *(u32*)((u8*)s + 8);
     *(u32*)((u8*)d + 12) = *(u32*)((u8*)s + 12);
@@ -1318,8 +1318,8 @@ u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 D_00347e60 asm("D_00347e60");
 extern u8 D_00347f98 asm("D_00347f98");
 /*TARGET 0031acc0*/
-u32 func_0031acc0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031acc0jjjj");
-u32 func_0031acc0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__Sprite__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18dk__Sprite__dtor_2jjjj");
+u32 dk__Sprite__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r15 = (u32)&D_00347e60;
     r16 = r4;
@@ -1342,8 +1342,8 @@ extern u8 D_00347f98 asm("D_00347f98");
 static inline u32 addr_D_00347e60() { return (u32)&D_00347e60; }
 static inline u32 addr_D_00347f98() { return (u32)&D_00347f98; }
 /*TARGET 0031ad00*/
-void func_0031ad00(u32 self) asm("_Z13func_0031ad00j");
-void func_0031ad00(u32 self) {
+void dk__Sprite__dtor_delete_2(u32 self) asm("_Z25dk__Sprite__dtor_delete_2j");
+void dk__Sprite__dtor_delete_2(u32 self) {
     u32 s16 = self;
     *(u32 *)s16 = addr_D_00347e60();
     func_00239870(s16 + 24);
@@ -1454,9 +1454,9 @@ s32 bar_count_type(u32, s32) asm("bar_count_type");
 u8* bar_find_nth(u32, s32, s32) asm("bar_find_nth");
 /*TARGET 0031ae58*/
 // entry_array_find_nth
-void func_0031ae58(u32* p, u32 a) asm("func_0031ae58");
+void bar_collect_type25_entries(u32* p, u32 a) asm("bar_collect_type25_entries");
 // entry_array_find_nth
-void func_0031ae58(u32* p, u32 a)
+void bar_collect_type25_entries(u32* p, u32 a)
 {
     p[0] = a;
     s32 n = bar_count_type(a, 25);
@@ -1999,10 +1999,10 @@ extern u8 D_00348698 asm("D_00348698");
 /*TARGET 0031b7c8*/
 // 0x00315608: definition moved into src/libsupc++/tinfo.cpp
 
-u32 func_0031b7c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0031b7c8jjjjjjjj");
+u32 dk__RectParamBase__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z30dk__RectParamBase__dtor_deletejjjjjjjj");
 // 0x00315608: definition moved into src/libsupc++/tinfo.cpp
 
-u32 func_0031b7c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 dk__RectParamBase__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_00348698;
     ((DkVtObj*)r4)->vt = r15;
@@ -2084,8 +2084,8 @@ namespace n0031b8f0 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
 extern u8 D_00348698 asm("D_00348698");
 /*TARGET 0031b8f0*/
-u32 func_0031b8f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0031b8f0jjjjjjjj");
-u32 func_0031b8f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 rect_abstract_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25rect_abstract_dtor_deletejjjjjjjj");
+u32 rect_abstract_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_00348698;
     ((DkVtObj*)r4)->vt = r15;

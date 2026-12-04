@@ -5,17 +5,17 @@
  * this project's MIT License. */
 extern int DIntr(void);
 extern int EIntr(void);
-extern void func_00305e70(unsigned int, unsigned int);
+extern void _SyncDCache(unsigned int, unsigned int);
 
 /* ---- 0x305f18 */
-void func_00305f18(unsigned int a, unsigned int b)
+void SyncDCache(unsigned int a, unsigned int b)
 {
     int st;
     asm volatile("mfc0 %0, $12" : "=r"(st));
     st &= 0x10000;
     if (st)
         DIntr();
-    func_00305e70(a & 0xffffffc0, b & 0xffffffc0);
+    _SyncDCache(a & 0xffffffc0, b & 0xffffffc0);
     if (st)
         EIntr();
 }
@@ -23,5 +23,5 @@ void func_00305f18(unsigned int a, unsigned int b)
 /* ---- 0x305f98 (gap) */
 void func_00305f98(unsigned int a, unsigned int b)
 {
-    func_00305e70(a & 0xffffffc0, b & 0xffffffc0);
+    _SyncDCache(a & 0xffffffc0, b & 0xffffffc0);
 }

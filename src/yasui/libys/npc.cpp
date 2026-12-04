@@ -21,7 +21,7 @@
 // ---- 0018aac0 gap: C2 copy of the YS::NPC constructor 0x18aba0 (never written before)
 namespace n0018aac0 {
 void YS__STDOBJ__STDOBJ_base(void*) asm("YS__STDOBJ__STDOBJ_base");
-void func_0018c420(void*) asm("func_0018c420");
+void npc_trap_rtn_action_clear(void*) asm("npc_trap_rtn_action_clear");
 extern void* D_0034ee90[] asm("D_0034ee90");
 void func_0018aac0(YsNpc* p) asm("func_0018aac0");
 void func_0018aac0(YsNpc* p) {
@@ -29,8 +29,8 @@ void func_0018aac0(YsNpc* p) {
     p->vtable = D_0034ee90;
     p->field_a20.field_4 = p->field_a20.field_0 = 0.0f;
     p->field_a30 = 0;
-    func_0018c420(&p->rtn_action);
-    func_0018c420(&p->field_aa0);
+    npc_trap_rtn_action_clear(&p->rtn_action);
+    npc_trap_rtn_action_clear(&p->field_aa0);
     p->field_b00 = 0.0f;
     p->field_588 |= 8;
     p->field_600 = (p->field_600 & ~0x78) | 0x18;
@@ -52,7 +52,7 @@ void func_0018aac0(YsNpc* p) {
 // ---- 0018aba0 from src/anon/batch_w84.cpp
 namespace n0018aba0 {
 void YS__STDOBJ__STDOBJ_base(void*) asm("YS__STDOBJ__STDOBJ_base");
-void func_0018c420(void*) asm("func_0018c420");
+void npc_trap_rtn_action_clear(void*) asm("npc_trap_rtn_action_clear");
 extern void* D_0034ee90[] asm("D_0034ee90");
 void YS__NPC__NPC(YsNpc* p) asm("YS__NPC__NPC");
 void YS__NPC__NPC(YsNpc* p) {
@@ -60,8 +60,8 @@ void YS__NPC__NPC(YsNpc* p) {
     p->vtable = D_0034ee90;
     p->field_a20.field_4 = p->field_a20.field_0 = 0.0f;
     p->field_a30 = 0;
-    func_0018c420(&p->rtn_action);
-    func_0018c420(&p->field_aa0);
+    npc_trap_rtn_action_clear(&p->rtn_action);
+    npc_trap_rtn_action_clear(&p->field_aa0);
     p->field_b00 = 0.0f;
     p->field_588 |= 8;
     p->field_600 = (p->field_600 & ~0x78) | 0x18;
@@ -264,14 +264,14 @@ void npc_face_point(void* a, W1788V4* p, void* c) {
 
 // ---- 0018b0c8 from src/anon/tiny_auto80_queue.cpp
 namespace n0018b0c8 {
-u32 func_0016c2b0(...) asm("func_0016c2b0");
+u32 ys_obj_get_aim_pos(...) asm("ys_obj_get_aim_pos");
 u32 npc_face_point(...) asm("npc_face_point");
-void func_0018b0c8(u32 a0, u32 a1, u32 a2) asm("_Z13func_0018b0c8jjj");
-void func_0018b0c8(u32 a0, u32 a1, u32 a2) {
+void npc_face_target_pos(u32 a0, u32 a1, u32 a2) asm("_Z19npc_face_target_posjjj");
+void npc_face_target_pos(u32 a0, u32 a1, u32 a2) {
     u8 tmp[16];
     u32 s0 = a0;
     u32 s1 = a2;
-    func_0016c2b0((u32)tmp);
+    ys_obj_get_aim_pos((u32)tmp);
     npc_face_point(s0, (u32)tmp, s1);
 }
 }  // namespace n0018b0c8
@@ -986,8 +986,8 @@ void func_0018c408(BD_VALUE* bd) { func_0018c438(bd); }
 // ---- 0018c420 from src/anon/tiny.cpp
 namespace n0018c420 {
 void func_0018c438(void*) asm("_Z13func_0018c438Pv");
-void func_0018c420(BD_VALUE* bd) asm("_Z13func_0018c420P8BD_VALUE");
-void func_0018c420(BD_VALUE* bd) { func_0018c438(bd); }
+void npc_trap_rtn_action_clear(BD_VALUE* bd) asm("_Z25npc_trap_rtn_action_clearP8BD_VALUE");
+void npc_trap_rtn_action_clear(BD_VALUE* bd) { func_0018c438(bd); }
 }  // namespace n0018c420
 
 // ---- 0018c438 (RTN_ACTION clear; store order written rotated to get the retail schedule under -g)

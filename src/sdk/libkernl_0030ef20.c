@@ -7,7 +7,7 @@
 /* ---- 0x30ef20 */
 extern int *D_00366188_p asm("D_00366188");
 extern void func_0030ee88(void *, void *, int);
-int func_0030ef20(int i)
+int kernel_table_read_word(int i)
 {
     int v;
     func_0030ee88(&v, D_00366188_p + i, 4);
@@ -21,7 +21,7 @@ extern int D_0030eed0[];
 extern int D_0030ee98[];
 extern int D_00366190[4];
 extern unsigned int D_00366188;
-void func_0030ef58(void)
+void kernel_find_patch_table(void)
 {
     unsigned int a, b, pa, pb;
     func_0030f058(D_00366190[0], D_00366190[1]);

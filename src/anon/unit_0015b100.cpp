@@ -31,7 +31,7 @@ void dk__BILLBOARD__exit(void*)
 namespace n0015b1b0 {
 extern char D_004f3608[] asm("D_004f3608");
 extern void* D_0034aaa0 asm("D_0034aaa0");
-s32 func_0019eeb8(void*, void*) asm("func_0019eeb8");
+s32 ys_area_is_known_or_flagged(void*, void*) asm("ys_area_is_known_or_flagged");
 char* func_0019f880(void*, void*) asm("func_0019f880");
 char* func_00192048(s32) asm("func_00192048");
 s32 func_00192c40(char*, char*) asm("func_00192c40");
@@ -39,7 +39,7 @@ void dk__BILLBOARD_BASE__create(void*, char*, s32, f32) asm("dk__BILLBOARD_BASE_
 void dk__BILLBOARD__DrawGuide(void* a, void* b, u8 c) asm("dk__BILLBOARD__DrawGuide");
 void dk__BILLBOARD__DrawGuide(void* a, void* b, u8 c) {
     s32 n;
-    if (func_0019eeb8(b, a)) {
+    if (ys_area_is_known_or_flagged(b, a)) {
         n = func_00192c40(func_0019f880(a, b), D_004f3608);
     } else {
         n = func_00192c40(func_00192048(0x82b8), D_004f3608);
@@ -59,7 +59,7 @@ union U15b { S15b* p; f32 f; };
 extern s32 D_0034aa98 asm("D_0034aa98");
 extern U15b D_0034aa9c asm("D_0034aa9c");
 void dk__BILLBOARD__DrawDisableReason(S15b*, u32) asm("dk__BILLBOARD__DrawDisableReason");
-void func_0015aea8(S15b*, u32) asm("func_0015aea8");
+void dk_billboard_disable_reason_set(S15b*, u32) asm("dk_billboard_disable_reason_set");
 void billboard_show_disable_reason(u32 a, f32 f) asm("billboard_show_disable_reason");
 void billboard_show_disable_reason(u32 a, f32 f) {
     if (D_0034aa98 == 0) {
@@ -67,7 +67,7 @@ void billboard_show_disable_reason(u32 a, f32 f) {
         D_0034aa98++;
     } else {
         D_0034aa9c.p->f = f;
-        func_0015aea8(D_0034aa9c.p, a);
+        dk_billboard_disable_reason_set(D_0034aa9c.p, a);
     }
 }
 }  // namespace n0015b268
@@ -77,15 +77,15 @@ namespace n0015b2d0 {
 extern u32  D_0034aaac asm("D_0034aaac");
 extern u32 D_0034aaa8 asm("D_0034aaa8");
 extern u32 D_0034aaa4 asm("D_0034aaa4");
-u32 func_001492f8(u32) asm("func_001492f8");
-u32 func_00149300(u32) asm("func_00149300");
+u32 mapfile_get_bar24_data(u32) asm("mapfile_get_bar24_data");
+u32 mapfile_get_bar25_data(u32) asm("mapfile_get_bar25_data");
 u32 func_0019f880(s32, s32) asm("func_0019f880");
 void dk__BILLBOARD_BASE__create(u32, u32, u32, f32) asm("dk__BILLBOARD_BASE__create");
 void dk__BILLBOARD__DrawPlace(u32, u32, u32) asm("dk__BILLBOARD__DrawPlace");
 void billboard_draw_place_from_map(void) asm("billboard_draw_place_from_map");
 void billboard_draw_place_from_map(void) {
-    u32 a = func_001492f8(D_0034aaac);
-    u32 b = func_00149300(D_0034aaac);
+    u32 a = mapfile_get_bar24_data(D_0034aaac);
+    u32 b = mapfile_get_bar25_data(D_0034aaac);
     if (!a || !b) {
         dk__BILLBOARD_BASE__create(D_0034aaa8, func_0019f880(-1, -1), 20, 120.0f);
     } else {

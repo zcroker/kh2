@@ -355,7 +355,7 @@ extern UV D_00354be0 asm("D_00354be0");
 extern u8 D_01d9e900[] asm("D_01d9e900");
 extern u8 D_01d9eaa4[] asm("D_01d9eaa4");
 typedef PppCmd Ctx;
-void func_002222b8(u8* p, u8* list, UV* uv, u8* q, u8* pp, u64 tag, u64 mode) asm("func_002222b8");
+void KeThCp_Draw(u8* p, u8* list, UV* uv, u8* q, u8* pp, u64 tag, u64 mode) asm("KeThCp_Draw");
 void func_001f4d90(u8* obj, u8* in, Ctx* ctx) asm("func_001f4d90");
 void func_001f4d90(u8* obj, u8* in, Ctx* ctx) {
     u8* p = ((PppObj*)obj)->work + *ctx->offs;
@@ -375,7 +375,7 @@ void func_001f4d90(u8* obj, u8* in, Ctx* ctx) {
         mode = 0x70000;
         break;
     }
-    func_002222b8(p, D_01d9e900, &uv, p + 16, D_01d9eaa4, tag, mode);
+    KeThCp_Draw(p, D_01d9e900, &uv, p + 16, D_01d9eaa4, tag, mode);
 }
 }  // namespace n001f4d90
 

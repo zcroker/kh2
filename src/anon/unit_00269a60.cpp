@@ -141,7 +141,7 @@ s32 Tz__CmEquip__CurPos2FormType(s32) asm("Tz__CmEquip__CurPos2FormType");
 u16* Tz__CmEquip__GetItemTbl(s32, s32) asm("Tz__CmEquip__GetItemTbl");
 s32 func_002811b0(s32, s32) asm("func_002811b0");
 void itempicdraw_reset_state(void) asm("itempicdraw_reset_state");
-void func_00281cf0(u16) asm("func_00281cf0");
+void helpmess_set(u16) asm("helpmess_set");
 s32 func_00281f18(s32) asm("func_00281f18");
 u8* func_00281f20(s32) asm("func_00281f20");
 s32 func_00287bc0(void) asm("func_00287bc0");
@@ -202,7 +202,7 @@ B:
         return;
     }
     idx -= (u32)(mode - 7) < 3;
-    func_00281cf0(Tz__CmEquip__GetItemTbl(idx, -1)[10]);
+    helpmess_set(Tz__CmEquip__GetItemTbl(idx, -1)[10]);
     if (mode == 2) {
         func_00291068(D_0035f018, 1, *Tz__CmEquip__GetItemTbl(idx, -1), buf + 0xb350, s4, s3);
         return;

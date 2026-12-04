@@ -29,7 +29,7 @@ typedef struct { s16 x, y, z; } Vx203b48;
 extern Wk203b48* D_01d9e6e8;
 extern Bk203b48* D_01d9e6e4;
 f32 vu_const_5f(void);
-s8 func_00203a88(u8);
+s8 megabirth_rand_spread_s8(u8);
 void fill_words(void*, s32, s32);
 void sceVu0UnitMatrix(f32*);
 void sceVu0RotMatrix(f32*, f32*, f32*);
@@ -42,7 +42,7 @@ double fptodp(f32);
 double __subdf3(double, double);
 f32 __truncdfsf2(double);
 
-void func_00203b48(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, f32* base, Cf203b48* cf)
+void megabirth_birth(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, f32* base, Cf203b48* cf)
 {
     f32 dir[4];
     f32 ang[4];
@@ -202,10 +202,10 @@ void func_00203b48(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, f3
         break;
     }
     }
-    pt->b40 = func_00203a88(p->b72);
-    pt->b41 = func_00203a88(p->b73);
-    pt->b42 = func_00203a88(p->b74);
-    pt->b43 = func_00203a88(p->b75);
+    pt->b40 = megabirth_rand_spread_s8(p->b72);
+    pt->b41 = megabirth_rand_spread_s8(p->b73);
+    pt->b42 = megabirth_rand_spread_s8(p->b74);
+    pt->b43 = megabirth_rand_spread_s8(p->b75);
     if (p->b36) {
         pt->f84 = col[11];
         pt->b92 = p->b36;
@@ -321,7 +321,7 @@ struct Pt048 {
     f32 f52, f56, f60, f64, f68, f72, f76, f80, f84, f88; u8 b92, b93, b94, b95;
 };
 struct Cf048 { f32 x, y, z, w, vx, vy, vz, vw; };
-void func_00204850(Em048* e, Pr048* p, Pt048* pt, u8* col, Cf048* cf)
+void megabirth_calc(Em048* e, Pr048* p, Pt048* pt, u8* col, Cf048* cf)
 {
     s32 alpha = col[11];
     if (cf) {
@@ -391,10 +391,10 @@ struct Sys204bd0 { u8 pad0[168]; u64 flags; };
 extern s32 D_01d9ea9c;
 extern Sys204bd0* D_01d9e6e0;
 extern Bk204bd0* D_01d9e6e4_bd0 asm("D_01d9e6e4");
-void func_00204850_bd0(Em204bd0*, Pr204bd0*, Pt204bd0*, s32, Cf204bd0*) asm("func_00204850");
-void func_00203b48_bd0(s32, Em204bd0*, Pr204bd0*, s32, Pt204bd0*, Cl204bd0*, Cf204bd0*) asm("func_00203b48");
+void func_00204850_bd0(Em204bd0*, Pr204bd0*, Pt204bd0*, s32, Cf204bd0*) asm("megabirth_calc");
+void func_00203b48_bd0(s32, Em204bd0*, Pr204bd0*, s32, Pt204bd0*, Cl204bd0*, Cf204bd0*) asm("megabirth_birth");
 
-void func_00204bd0(s32 owner, Em204bd0* em, Pr204bd0* pr, s32 col)
+void megabirth_update(s32 owner, Em204bd0* em, Pr204bd0* pr, s32 col)
 {
     s32 born = 0;
     s32 i;

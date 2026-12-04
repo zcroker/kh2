@@ -105,12 +105,12 @@ void Tz__JmQuest__Setup(void) {
 
 // 002a8d98 (was src/anon/batch_w1262.cpp)
 namespace n002a8d98 {
-s32 func_00289380(void *s) asm("func_00289380");
+s32 select_update_input(void *s) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
-void func_00287f90(s32 a) asm("func_00287f90");
+void menu_pad_mask_add(s32 a) asm("menu_pad_mask_add");
 s32 func_00292630(void) asm("func_00292630");
 void func_00276690(s32 a) asm("func_00276690");
 void func_00287c30(void) asm("func_00287c30");
@@ -145,7 +145,7 @@ void Tz__JmQuest__FadeOutAll(void) asm("Tz__JmQuest__FadeOutAll");
 void Tz__JmQuest__Control(void) asm("Tz__JmQuest__Control");
 void Tz__JmQuest__Control(void)
 {
-  s32 cur = func_00289380(D_0035f200);
+  s32 cur = select_update_input(D_0035f200);
   s32 st = func_00287cd0();
   s32 mode = func_00287bc0();
   if (st == 2)
@@ -156,7 +156,7 @@ void Tz__JmQuest__Control(void)
       {
         return;
       }
-      func_00287f90(0);
+      menu_pad_mask_add(0);
       Tz__JmQuest__LeaveAll();
       return;
     }

@@ -44,8 +44,8 @@ s32 WORLD__GetIdFromCode(void* p) {
 // ---- 00105f80 (from src/anon/tiny_more2.cpp)
 namespace n00105f80 {
 extern u32 D_00369ff8 asm("D_00369ff8");
-u32 func_00105f80(u32 a0,u32 a1,u32 a2,u32 a3) asm("func_00105f80");
-u32 func_00105f80(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&D_00369ff8 + ((u32)a0 << 2) + (0)); }
+u32 WORLD__GetName(u32 a0,u32 a1,u32 a2,u32 a3) asm("WORLD__GetName");
+u32 WORLD__GetName(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&D_00369ff8 + ((u32)a0 << 2) + (0)); }
 }  // namespace n00105f80
 
 // ---- 00105f98 (from src/anon/tiny_jal_wrappers_reloc.cpp)
@@ -95,8 +95,8 @@ struct VObj { void (**vt)(VObj*); };
 struct Col106 { u8 a, b, c; u8 pad; u16 d, e, f; };
 u8* func_001058e8(void) asm("func_001058e8");
 VObj* func_00102c80(void) asm("func_00102c80");
-void func_00106048(void) asm("func_00106048");
-void func_00106048(void) {
+void field_jump_to_world_map(void) asm("field_jump_to_world_map");
+void field_jump_to_world_map(void) {
     Col106 c;
     u16 v = 0xffff;
     c.a = v; c.b = v; c.c = v; c.d = v; c.e = v; c.f = v;

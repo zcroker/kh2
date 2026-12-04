@@ -113,11 +113,11 @@ namespace p3 {
 void iop_load_module(const char*) asm("iop_load_module");
 void sceCdInitEeCB(s32, void*, s32) asm("sceCdInitEeCB");
 void sceCdInit(s32) asm("sceCdInit");
-void func_002f7f18(s32) asm("func_002f7f18");
+void cdvd_scmd34_call(s32) asm("cdvd_scmd34_call");
 void sceSifInitRpc(s32) asm("sceSifInitRpc");
 void sceFsReset() asm("sceFsReset");
-s32 func_0030ec50() asm("func_0030ec50");
-s32 func_0030eca0(const char*) asm("func_0030eca0");
+s32 sceSifSyncIop() asm("sceSifSyncIop");
+s32 sceSifRebootIop(const char*) asm("sceSifRebootIop");
 extern u8 D_004f4250[] asm("D_004f4250");
 
 // IRX module load list. The two pad2/ds2o.irx loads are a 2-iteration loop:
@@ -126,13 +126,13 @@ void iop_reboot_and_load_modules(void) {
     sceSifInitRpc(0);
     sceFsReset();
     sceCdInit(0);
-    func_002f7f18(2);
-    while (func_0030eca0("cdrom0:\\IOPRP300.IMG") == 0) {}
-    while (func_0030ec50() == 0) {}
+    cdvd_scmd34_call(2);
+    while (sceSifRebootIop("cdrom0:\\IOPRP300.IMG") == 0) {}
+    while (sceSifSyncIop() == 0) {}
     sceSifInitRpc(0);
     sceCdInit(0);
     sceCdInitEeCB(10, D_004f4250, 0x1000);
-    func_002f7f18(2);
+    cdvd_scmd34_call(2);
     iop_load_module("sio2man.irx");
     iop_load_module("sio2d.irx");
     iop_load_module("dbcman.irx");

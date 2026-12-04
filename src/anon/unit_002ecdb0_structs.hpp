@@ -51,7 +51,7 @@ U2ECDB0_CHECK(ActObj2ecdb0, field_11c, 0x11c);
 U2ECDB0_CHECK(ActObj2ecdb0, field_128, 0x128);
 U2ECDB0_CHECK(ActObj2ecdb0, field_12c, 0x12c);
 
-// effect object set up by func_002ed508/func_002ed558 and Ts__TRINITY_SHOT_EFFECT__init
+// effect object set up by Ts__TRINITY_SHOT_EFFECT__setup/Ts__TRINITY_SHOT_EFFECT__setup_2 and Ts__TRINITY_SHOT_EFFECT__init
 struct Effect2ed508 {
     u8 pad_0x0[0x14];
     u8 field_14;              // 0x14
@@ -88,7 +88,7 @@ struct MenuMode {
 U2ECDB0_CHECK(MenuMode, field_4, 0x4);
 U2ECDB0_CHECK(MenuMode, field_1c, 0x1c);
 
-// source object passed to func_002ed508/func_002ed558
+// source object passed to Ts__TRINITY_SHOT_EFFECT__setup/Ts__TRINITY_SHOT_EFFECT__setup_2
 struct EffectSrc2ed508 {
     u8 pad_0x0[0x9f4];
     u32 field_9f4;            // 0x9f4
@@ -109,7 +109,7 @@ struct Obj2edca0 {
 };
 U2ECDB0_CHECK(Obj2edca0, field_570, 0x570);
 
-// 4-byte object allocated in Ts__SKATEBOARDSCORE__Start and cleared by func_002eda10
+// 4-byte object allocated in Ts__SKATEBOARDSCORE__Start and cleared by Ts__SKATEBOARDSCORE__ctor
 struct Obj2eda10 {
     u32 field_0;              // 0x00
 };

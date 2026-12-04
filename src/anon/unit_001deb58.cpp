@@ -1089,10 +1089,10 @@ extern u32 D_00352b54 asm("D_00352b54");
 /*TARGET 001e0310*/
 // 0x001afe18: definition moved into src/anon/unit_001ada38.cpp
 
-void func_001e0310(u32 a) asm("func_001e0310");
+void global_object_push(u32 a) asm("global_object_push");
 // 0x001afe18: definition moved into src/anon/unit_001ada38.cpp
 
-void func_001e0310(u32 a) {
+void global_object_push(u32 a) {
     D_00352b54 = D_00352b50;
     D_00352b50 = a;
 }
@@ -1104,10 +1104,10 @@ u32 store_global_object(u32, u32, u32, u32) asm("_Z19store_global_objectjjjj");
 /*TARGET 001e0328*/
 // 0x001d6d88: definition moved into src/anon/unit_001d68e0.cpp
 
-u32 func_001e0328(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e0328jjjj");
+u32 global_object_pop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17global_object_popjjjj");
 // 0x001d6d88: definition moved into src/anon/unit_001d68e0.cpp
 
-u32 func_001e0328(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 global_object_pop(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r4 = SR_00352b54;
     return store_global_object(r4, r5, r6, r7);

@@ -174,7 +174,7 @@ s32 func_0016a020(u8*) asm("func_0016a020");
 s32 func_0019c768(u8*) asm("func_0019c768");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 u8* func_00199938(Info2cf*, s32) asm("func_00199938");
-void func_002cff50(u8*) asm("func_002cff50");
+void Ti__MGObj__clear_fields(u8*) asm("Ti__MGObj__clear_fields");
 u32 lookup_entry_by_half(u32, s32, u16) asm("lookup_entry_by_half");
 void func_0016ace0(u8*, f32*) asm("func_0016ace0");
 void Ti__MGObj__awake_from_hibernation(u8*) asm("Ti__MGObj__awake_from_hibernation");
@@ -208,7 +208,7 @@ u8* Ti__MGObj__appear(Params2cf* p)
         obj = func_00199938(p->info, p->f20);
     }
     if (func_0019c768(obj)) {
-        func_002cff50(obj);
+        Ti__MGObj__clear_fields(obj);
     }
     if (p->ref0) {
         ((MGObjFields*)obj)->field_af8 = lookup_entry_by_half(D_00361f60->f92, p->f0, *p->ref0->data);
@@ -518,7 +518,7 @@ namespace n002cfeb0 {
 u32 func_002cf268(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002cf268jjjjjjjj");
 u32 obj_init_field1416_bit800(u32) asm("_Z25obj_init_field1416_bit800j");
 // obj_init_field1416_bit800
-u32 func_002cff50(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002cff50jjjjjjjj");
+u32 Ti__MGObj__clear_fields(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23Ti__MGObj__clear_fieldsjjjjjjjj");
 extern u8 D_00361fc8 asm("D_00361fc8");
 u32 func_001b3b70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b3b70jjjjjjjj");
 /*TARGET 002cfeb0*/
@@ -529,7 +529,7 @@ u32 obj_init_field1416_bit800(u32 a0) {  // obj_init_field1416_bit800
     *(u32*)s0 = (u32)&D_00361fc8;
     ((u32(*)(u32, u32))func_002cf268)((u32)&((MGObjFields*)s0)->mg_flags, 0);
     ((MGObjFields*)s0)->flags_588 |= 0x08000000u;
-    return ((u32(*)(u32))func_002cff50)(s0);
+    return ((u32(*)(u32))Ti__MGObj__clear_fields)(s0);
 }
 }  // namespace n002cfeb0
 
@@ -537,7 +537,7 @@ u32 obj_init_field1416_bit800(u32 a0) {  // obj_init_field1416_bit800
 namespace n002cff00 {
 u32 func_001b3b70(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001b3b70jjjjjjjj");
 u32 func_002cf268(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002cf268jjjjjjjj");
-u32 func_002cff50(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002cff50jjjjjjjj");
+u32 Ti__MGObj__clear_fields(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23Ti__MGObj__clear_fieldsjjjjjjjj");
 extern u8 D_00361fc8 asm("D_00361fc8");
 /*TARGET 002cff00*/
 // 00290610: moved to src/anon/unit_0028f1e0.cpp
@@ -551,7 +551,7 @@ u32 Ti__MGObj__MGObj(u32 a0) {
     *(u32 *)s0 = (u32)&D_00361fc8;
     ((u32 (*)(u32, u32))func_002cf268)((u32)&((MGObjFields*)s0)->mg_flags, 0);
     ((MGObjFields*)s0)->flags_588 |= 0x08000000u;
-    return ((u32 (*)(u32))func_002cff50)(s0);
+    return ((u32 (*)(u32))Ti__MGObj__clear_fields)(s0);
 }
 }  // namespace n002cff00
 
@@ -561,8 +561,8 @@ namespace n002cff50 {
 
 void func_002cf2d0(void*) asm("func_002cf2d0");
 /*TARGET 002cff50*/
-void func_002cff50(u8* o) asm("func_002cff50");
-void func_002cff50(u8* o) {
+void Ti__MGObj__clear_fields(u8* o) asm("Ti__MGObj__clear_fields");
+void Ti__MGObj__clear_fields(u8* o) {
     func_002cf2d0((u8*)&((MGObjFields*)o)->mg_flags);
     ((MGObjFields*)o)->field_af4 = 0;
     ((MGObjFields*)o)->field_af8 = 0;
@@ -1469,7 +1469,7 @@ struct W1656Oarashi {
 };
 extern u8 D_00362158[] asm("D_00362158");
 extern u8 D_00362110[] asm("D_00362110");
-void func_002ce958(W1656Oarashi* p, s32 a, s32 b, s32 c) asm("func_002ce958");
+void Ti__MiniGame__MiniGame(W1656Oarashi* p, s32 a, s32 b, s32 c) asm("Ti__MiniGame__MiniGame");
 void MiniGame_make_data_path_W1656(W1656Oarashi* p, char* out, const char* name) asm("_ZN2Ti8MiniGame14make_data_pathEPcS1_");
 s32 CACHE_BUFF_Alloc_W1656(const char* path, s32 n) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 W1656Res* bar_find_nth(s32 h, s32 kind, s32 idx) asm("bar_find_nth");
@@ -1483,8 +1483,8 @@ void kn__pushCameraNumber(s32 a) asm("kn__pushCameraNumber");
 void Ti__MiniGame__create_task(s32 a, u8* b) asm("Ti__MiniGame__create_task");
 void Ti__MGObj__reset_all_members(s32 a) asm("Ti__MGObj__reset_all_members");
 /*TARGET 002d12b0*/
-void func_002d12b0(W1656Oarashi* p, s32 id, s32 b) asm("func_002d12b0");
-void func_002d12b0(W1656Oarashi* p, s32 id, s32 b)
+void Ti__MGOarashi__init_fields(W1656Oarashi* p, s32 id, s32 b) asm("Ti__MGOarashi__init_fields");
+void Ti__MGOarashi__init_fields(W1656Oarashi* p, s32 id, s32 b)
 {
     s32 data, r;
     f32 z = 0.0f;
@@ -1493,7 +1493,7 @@ void func_002d12b0(W1656Oarashi* p, s32 id, s32 b)
     W1656Mtx& m224 = p->m224;
     W1656Vec& v288 = p->v288;
     W1656Vec& v304 = p->v304;
-    func_002ce958(p, 0, b, 2048);
+    Ti__MiniGame__MiniGame(p, 0, b, 2048);
     p->f104 = id;
     p->f100 = 0;
     p->afp = 0;
@@ -1609,7 +1609,7 @@ struct G2d1550 {
 };
 extern u8 D_00362158[] asm("D_00362158");
 extern u8 D_00362110[] asm("D_00362110");
-void func_002ce958(G2d1550*, s32, s32, s32) asm("func_002ce958");
+void Ti__MiniGame__MiniGame(G2d1550*, s32, s32, s32) asm("Ti__MiniGame__MiniGame");
 void g2d1550_make_data_path(G2d1550*, char*, const char*) asm("_ZN2Ti8MiniGame14make_data_pathEPcS1_");
 s32 g2d1550_Alloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 Ent2d1550* bar_find_nth(s32, s32, s32) asm("bar_find_nth");
@@ -1626,7 +1626,7 @@ void Ti__MGObj__reset_all_members(s32) asm("Ti__MGObj__reset_all_members");
 void Ti__MGOarashi__MGOarashi(G2d1550* g, s32 id, s32 arg) asm("Ti__MGOarashi__MGOarashi");
 void Ti__MGOarashi__MGOarashi(G2d1550* g, s32 id, s32 arg)
 {
-    func_002ce958(g, 0, arg, 0x800);
+    Ti__MiniGame__MiniGame(g, 0, arg, 0x800);
     M2d1550* m0 = &g->m0;
     M2d1550* m1 = &g->m1;
     V2d1550* v288 = &g->v288;
@@ -1746,10 +1746,10 @@ u32 Ti__MGOarashi__stop(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002d1898 {
 struct PadE { u64 b0 : 1; u64 rest : 63; };
 PadE* entry384_get(s32) asm("entry384_get");
-void func_002d2070(u8*) asm("func_002d2070");
+void mgoarashi_exit_map_jump(u8*) asm("mgoarashi_exit_map_jump");
 static inline bool on() { u8 r = entry384_get(0)->b0; return r; }
 void func_002d1898(u8* p) asm("func_002d1898");
-void func_002d1898(u8* p) { if (on()) func_002d2070(p); }
+void func_002d1898(u8* p) { if (on()) mgoarashi_exit_map_jump(p); }
 }  // namespace n002d1898
 
 // 002d18e8 (was src/anon/tiny_auto80.cpp)
@@ -1759,11 +1759,11 @@ u32 Ti__MGOarashi__task_pre_exec(u32, u32, u32, u32) asm("_Z28Ti__MGOarashi__tas
 // 0x2c9ea8: moved to src/anon/unit_002c9998.cpp
 
 
-u32 func_002d18e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d18e8jjjj");
+u32 Ti__MGOarashi__reset_and_pre_exec(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z33Ti__MGOarashi__reset_and_pre_execjjjj");
 // 0x2c9ea8: moved to src/anon/unit_002c9998.cpp
 
 
-u32 func_002d18e8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGOarashi__reset_and_pre_exec(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     *(u32*)((u32)r4 + (s32)(324)) = 0u;
     *(u32*)((u32)r4 + (s32)(328)) = 0u;
@@ -1847,12 +1847,12 @@ void* g2d1908_00106a18(s32) asm("kn__getProjection");
 void g2d1908_00106de8(void*, s32, f32) asm("kn__Projection__setFOV");
 void g2d1908_00106c08(void*) asm("kn__Projection__calcMatrix");
 void g2d1908_002e6ab0(s32, f32, M2d1550*) asm("Ti__Afp__Data__calc_matrix");
-void func_002e6930(f32, s32, V2d1550*) asm("func_002e6930");
+void Ti__Afp__Data__path_direction(f32, s32, V2d1550*) asm("Ti__Afp__Data__path_direction");
 f32* g2d1908_config(G2d1550*) asm("_ZN2Ti9MGOarashi6configEv");
 f32 g2d1908_fabsf(f32) asm("fabsf");
-void g2d1908(G2d1550*) asm("_Z16wtarget_002d1908jjjj");
+void g2d1908(G2d1550*) asm("_Z21Ti__MGOarashi__updatejjjj");
 /*TARGET 002d1908*/
-void g2d1908(G2d1550* g) asm("_Z16wtarget_002d1908jjjj");
+void g2d1908(G2d1550* g) asm("_Z21Ti__MGOarashi__updatejjjj");
 void g2d1908(G2d1550* g)
 {
     g2d1908_exec();
@@ -1867,9 +1867,9 @@ void g2d1908(G2d1550* g)
     if (!g->f320) {
         f32 thr = 0.5f;
         V2d1550 a, b;
-        func_002e6930(g->f144, g->afp, &a);
+        Ti__Afp__Data__path_direction(g->f144, g->afp, &a);
         f32 k = *g2d1908_config(g);
-        func_002e6930(g->f144 + k * 15.0f * 11.0f, g->afp, &b);
+        Ti__Afp__Data__path_direction(g->f144 + k * 15.0f * 11.0f, g->afp, &b);
         if (g2d1908_fabsf(b.y) < thr) {
             if (g->f152 > 0.0f) g->f152 -= 1.3333333f;
         } else if (thr < g2d1908_fabsf(a.y)) {
@@ -1897,7 +1897,7 @@ typedef struct V4
   f32 z;
   f32 w;
 } V4;
-void func_002d1bf8(u8 *, u8 *, V4 *, V4 *) asm("func_002d1bf8");
+void Ti__MGOarashi__clamp_to_view(u8 *, u8 *, V4 *, V4 *) asm("Ti__MGOarashi__clamp_to_view");
 inline static void v4set(V4 *v, f32 a, f32 b, f32 c, f32 d)
 {
   v->x = a;
@@ -1906,8 +1906,8 @@ inline static void v4set(V4 *v, f32 a, f32 b, f32 c, f32 d)
   v->w = d;
 }
 /*TARGET 002d1b90*/
-void func_002d1b90(u8 *a, u8 *b) asm("func_002d1b90");
-void func_002d1b90(u8 *a, u8 *b)
+void Ti__MGOarashi__clamp_to_view_default(u8 *a, u8 *b) asm("Ti__MGOarashi__clamp_to_view_default");
+void Ti__MGOarashi__clamp_to_view_default(u8 *a, u8 *b)
 {
   V4 v0;
   V4 v1;
@@ -1915,7 +1915,7 @@ void func_002d1b90(u8 *a, u8 *b)
   new_var = 240.0f;
   v4set(&v0, 70.0f, 5.0f, 0.0f, 0.0f);
   v4set(&v1, 70.0f, new_var, 0.0f, 0.0f);
-  func_002d1bf8(a, b, &v1, &v0);
+  Ti__MGOarashi__clamp_to_view(a, b, &v1, &v0);
 }
 }  // namespace n002d1b90
 
@@ -1927,10 +1927,10 @@ f32 fabsf(f32) asm("fabsf");
 /*TARGET 002d1bf8*/
 // fabsf
 // 002d1bf8: clamp v (relative to the camera at +208) inside the view frustum, with margins lo/hi
-void func_002d1bf8(u8* cam, Vec4* v, f32* hi, f32* lo) asm("func_002d1bf8");
+void Ti__MGOarashi__clamp_to_view(u8* cam, Vec4* v, f32* hi, f32* lo) asm("Ti__MGOarashi__clamp_to_view");
 // fabsf
 // 002d1bf8: clamp v (relative to the camera at +208) inside the view frustum, with margins lo/hi
-void func_002d1bf8(u8* cam, Vec4* v, f32* hi, f32* lo)
+void Ti__MGOarashi__clamp_to_view(u8* cam, Vec4* v, f32* hi, f32* lo)
 {
     Vec4* c = (Vec4*)(cam + 208);
     asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(v), "r"(c) : "memory");
@@ -2071,11 +2071,11 @@ namespace n002d1f40 {
 // 0x2c9e90: moved to src/anon/unit_002c9998.cpp
 
 
-void func_002d1f40(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d1f40jjjj");
+void Ti__MGOarashi__set_flag88(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Ti__MGOarashi__set_flag88jjjj");
 // 0x2c9e90: moved to src/anon/unit_002c9998.cpp
 
 
-void func_002d1f40(u32 a0, u32 a1, u32 a2, u32 a3) {
+void Ti__MGOarashi__set_flag88(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -2086,21 +2086,21 @@ void func_002d1f40(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002d1f50 (was src/anon/tiny.cpp)
 namespace n002d1f50 {
-void func_002d18e8(s32) asm("_Z13func_002d18e8i");
+void Ti__MGOarashi__reset_and_pre_exec(s32) asm("_Z33Ti__MGOarashi__reset_and_pre_execi");
 /*TARGET 002d1f50*/
 // 0x002bdb58: definition moved into src/anon/unit_002bc978.cpp
-void func_002d1f50(BD_VALUE* bd) asm("_Z13func_002d1f50P8BD_VALUE");
+void bd_mgoarashi_reset(BD_VALUE* bd) asm("_Z18bd_mgoarashi_resetP8BD_VALUE");
 // 0x002bdb58: definition moved into src/anon/unit_002bc978.cpp
-void func_002d1f50(BD_VALUE* bd) { func_002d18e8(bd[1].i); }
+void bd_mgoarashi_reset(BD_VALUE* bd) { Ti__MGOarashi__reset_and_pre_exec(bd[1].i); }
 }  // namespace n002d1f50
 
 // 002d1f68 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002d1f68 {
-u32 func_002d1908(u32, u32, u32, u32) asm("_Z13func_002d1908jjjj");
+u32 Ti__MGOarashi__update(u32, u32, u32, u32) asm("_Z21Ti__MGOarashi__updatejjjj");
 /*TARGET 002d1f68*/
 u32 func_002d1f68(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d1f68jjjj");
 u32 func_002d1f68(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002d1908(((u32)(*(u32*)((u32)(a0) + 4u))), a1, a2, a3);
+    return Ti__MGOarashi__update(((u32)(*(u32*)((u32)(a0) + 4u))), a1, a2, a3);
 }
 }  // namespace n002d1f68
 
@@ -2149,11 +2149,11 @@ void Ti__MGOarashi__task_update_camera(u8* o) {
 
 // 002d2058 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002d2058 {
-u32 func_002d1f40(u32, u32, u32, u32) asm("_Z13func_002d1f40jjjj");
+u32 Ti__MGOarashi__set_flag88(u32, u32, u32, u32) asm("_Z25Ti__MGOarashi__set_flag88jjjj");
 /*TARGET 002d2058*/
-u32 func_002d2058(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d2058jjjj");
-u32 func_002d2058(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002d1f40(((u32)(*(u32*)((u32)(a0) + 4u))), a1, a2, a3);
+u32 Ti__MGOarashi__task_set_flag88(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30Ti__MGOarashi__task_set_flag88jjjj");
+u32 Ti__MGOarashi__task_set_flag88(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return Ti__MGOarashi__set_flag88(((u32)(*(u32*)((u32)(a0) + 4u))), a1, a2, a3);
 }
 }  // namespace n002d2058
 
@@ -2161,14 +2161,14 @@ u32 func_002d2058(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002d2070 {
 struct S10_w1756 { s16 h[5]; };
 extern S10_w1756 D_0032bae0 asm("D_0032bae0");
-void func_00195750() asm("func_00195750");
+void idset_groups_init_all() asm("idset_groups_init_all");
 void AREA__MapJump(S10_w1756*, s32, s32, s32, s32) asm("AREA__MapJump");
 /*TARGET 002d2070*/
-void func_002d2070() asm("func_002d2070");
-void func_002d2070()
+void mgoarashi_exit_map_jump() asm("mgoarashi_exit_map_jump");
+void mgoarashi_exit_map_jump()
 {
     S10_w1756 x = D_0032bae0;
-    func_00195750();
+    idset_groups_init_all();
     AREA__MapJump(&x, 1, 0, 0, 0);
 }
 }  // namespace n002d2070

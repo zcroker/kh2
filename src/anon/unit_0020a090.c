@@ -20,14 +20,14 @@ typedef struct { u8 pad0[6]; s16 h6; } Shape20a090;
 typedef struct { Shape20a090* sh; s32 pad; } ShapeEnt20a090;
 typedef struct { u8 pad0[20]; ShapeEnt20a090* shapes; } Res20a090;
 extern Res20a090* D_01d9e6e4_20a090 asm("D_01d9e6e4"); /* same global as D_01d9e6e4, typed for this function */
-s8 func_0020a000(u8);
+s8 megabirth_filter_rand_spread_s8(u8);
 f32 vu_const_5f_c(void);
 void birth(Src20a090* s, Dst20a090* d, f32* pos)
 {
-    d->col[0] = func_0020a000(s->col[0]);
-    d->col[1] = func_0020a000(s->col[1]);
-    d->col[2] = func_0020a000(s->col[2]);
-    d->col[3] = func_0020a000(s->col[3]);
+    d->col[0] = megabirth_filter_rand_spread_s8(s->col[0]);
+    d->col[1] = megabirth_filter_rand_spread_s8(s->col[1]);
+    d->col[2] = megabirth_filter_rand_spread_s8(s->col[2]);
+    d->col[3] = megabirth_filter_rand_spread_s8(s->col[3]);
     {
         s32 k = s->kind * 8; /* byte offset into the 8-byte shape entries */
         d->h34 = (*(Shape20a090**)((u8*)D_01d9e6e4_20a090->shapes + k))->h6 * vu_const_5f_c();

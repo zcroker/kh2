@@ -16,15 +16,15 @@ typedef struct {
     f32 rot[3]; f32 rotv[6]; f32 speed; f32 u, v, du, dv; f32 f140, f144; f32 alpha;
     union { u64 all; u8 cnt; } f;
 } Dst20b4e8;
-s8 func_0020b458(u8);
+s8 megabirth_model_filter_rand_spread_s8(u8);
 f32 vu_const_5f_b(void);
 void birth_2(Src20b4e8* s, Dst20b4e8* d, f32* pos)
 {
     s32 i;
-    d->col[0] = func_0020b458(s->col[0]);
-    d->col[1] = func_0020b458(s->col[1]);
-    d->col[2] = func_0020b458(s->col[2]);
-    d->col[3] = func_0020b458(s->col[3]);
+    d->col[0] = megabirth_model_filter_rand_spread_s8(s->col[0]);
+    d->col[1] = megabirth_model_filter_rand_spread_s8(s->col[1]);
+    d->col[2] = megabirth_model_filter_rand_spread_s8(s->col[2]);
+    d->col[3] = megabirth_model_filter_rand_spread_s8(s->col[3]);
     if (s->fadeIn) {
         d->f.cnt = s->fadeIn;
         d->f.all |= 0x200;

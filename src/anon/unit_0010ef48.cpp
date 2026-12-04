@@ -29,10 +29,10 @@ struct S1882 { u8 pad[2912]; C1882* obj; u8 pad2[24]; u32 f2940; };
 s32 kn__FriendPersonality__getActionTblSize(C1882*) asm("kn__FriendPersonality__getActionTblSize");
 E1882* kn__FriendPersonality__getActionTable(C1882*) asm("kn__FriendPersonality__getActionTable");
 void func_00190128(L1882*) asm("func_00190128");
-E1882* func_0010fea0(S1882*) asm("func_0010fea0");
+E1882* kn_friend_get_repeated_action(S1882*) asm("kn_friend_get_repeated_action");
 /*TARGET 0010ef48*/
-s32 func_0010ef48(S1882* self) asm("func_0010ef48");
-s32 func_0010ef48(S1882* self) {
+s32 kn_friend_choose_action(S1882* self) asm("kn_friend_choose_action");
+s32 kn_friend_choose_action(S1882* self) {
     s32 i = 0;
     s32 r = 0;
     s32 n = kn__FriendPersonality__getActionTblSize(self->obj);
@@ -43,7 +43,7 @@ s32 func_0010ef48(S1882* self) {
     s32 f = self->f2940;
     self->f2940 = f & ~4;
     s32 had = (f >> 2) & 1;
-    E1882* skip = func_0010fea0(self);
+    E1882* skip = kn_friend_get_repeated_action(self);
     for (; i < n; i++, e++) {
         u32 ptr = e->ptr;
         if (!ptr) continue;
@@ -72,7 +72,7 @@ struct S1882 { u8 pad[2912]; C1882* obj; u8 pad2[24]; u32 f2940; };
 s32 kn__FriendPersonality__getActionTblSize(C1882*) asm("kn__FriendPersonality__getActionTblSize");
 E1882* kn__FriendPersonality__getActionTable(C1882*) asm("kn__FriendPersonality__getActionTable");
 void func_00190128(L1882*) asm("func_00190128");
-E1882* func_0010fea0(S1882*) asm("func_0010fea0");
+E1882* kn_friend_get_repeated_action(S1882*) asm("kn_friend_get_repeated_action");
 s32 func_0010f098(S1882* self) asm("func_0010f098");
 s32 func_0010f098(S1882* self) {
     s32 i = 0;
@@ -85,7 +85,7 @@ s32 func_0010f098(S1882* self) {
     s32 f = self->f2940;
     self->f2940 = f & ~4;
     s32 had = (f >> 2) & 1;
-    E1882* skip = func_0010fea0(self);
+    E1882* skip = kn_friend_get_repeated_action(self);
     for (; i < n; i++, e++) {
         u32 ptr = e->ptr;
         if (!ptr) continue;
@@ -113,7 +113,7 @@ struct S1882 { u8 pad[2912]; C1882* obj; u8 pad2[24]; u32 f2940; };
 s32 kn__FriendPersonality__getActionTblSize(C1882*) asm("kn__FriendPersonality__getActionTblSize");
 E1882* kn__FriendPersonality__getActionTable(C1882*) asm("kn__FriendPersonality__getActionTable");
 void func_00190128(L1882*) asm("func_00190128");
-E1882* func_0010fea0(S1882*) asm("func_0010fea0");
+E1882* kn_friend_get_repeated_action(S1882*) asm("kn_friend_get_repeated_action");
 s32 func_0010f1e8(S1882* self) asm("func_0010f1e8");
 s32 func_0010f1e8(S1882* self) {
     s32 i = 0;
@@ -126,7 +126,7 @@ s32 func_0010f1e8(S1882* self) {
     s32 f = self->f2940;
     self->f2940 = f & ~4;
     s32 had = (f >> 2) & 1;
-    E1882* skip = func_0010fea0(self);
+    E1882* skip = kn_friend_get_repeated_action(self);
     for (; i < n; i++, e++) {
         u32 ptr = e->ptr;
         if (!ptr) continue;

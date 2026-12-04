@@ -272,7 +272,7 @@ void func_002ca410(WMGlanding* a0) {
 namespace n002ca4c0 {
 s32 func_002891e8(void*) asm("func_002891e8");
 // ---- 0x2ca4c0 ----
-s32 func_00289380(void*) asm("func_00289380");
+s32 select_update_input(void*) asm("select_update_input");
 s32 func_00289310(void*) asm("func_00289310");
 void Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 void func_002cac40(s32) asm("func_002cac40");
@@ -281,7 +281,7 @@ void func_002ca0a8(void) asm("func_002ca0a8");
 
 void dk__WM_GLANDING__select(WMGlanding* p) asm("dk__WM_GLANDING__select");
 void dk__WM_GLANDING__select(WMGlanding* p) {
-    s32 a = func_00289380((void*)p->select);
+    s32 a = select_update_input((void*)p->select);
     Tz__MenuBase__PadSE(a, func_00289310((void*)p->select), 0, 0, 1);
     switch (a) {
     case -2:
@@ -446,7 +446,7 @@ u32 func_002891d0(...) asm("func_002891d0");
 u32 Tz__LightCur__setParent(...) asm("Tz__LightCur__setParent");
 // record_set_value_refresh
 u32 func_001396b0(...) asm("func_001396b0");
-struct W319C { void f(s32, s32) asm("func_002889f0"); };
+struct W319C { void f(s32, s32) asm("select_init_with_tables"); };
 
 void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) asm("dk__WM_GLANDING__createSelectDeparture");
 void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) {

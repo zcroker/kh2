@@ -136,13 +136,13 @@ struct E16b { u8 pad[16]; };
 extern E16b D_0036e600[] asm("D_0036e600");
 extern u32 D_0036e620[] asm("D_0036e620");
 extern u32 D_003527e4 asm("D_003527e4");
-u8* func_001a5420(u32, void*, u32) asm("func_001a5420");
+u8* prize_appear_scattered(u32, void*, u32) asm("prize_appear_scattered");
 void func_001d76c8(void) asm("func_001d76c8");
 void YS__MISSION__AddCountForce(u32, s32) asm("YS__MISSION__AddCountForce");
 u8* func_001ba158(void) asm("func_001ba158");
 void colosseum_prize_appear(u32 a0, s32 i) asm("colosseum_prize_appear");
 void colosseum_prize_appear(u32 a0, s32 i) {
-    u8* r = func_001a5420(D_003527e4, &D_0036e600[i], a0);
+    u8* r = prize_appear_scattered(D_003527e4, &D_0036e600[i], a0);
     if (!r) return;
     u32 v = D_0036e620[i];
     *(void**)(r + 16) = (void*)func_001d76c8;
@@ -186,11 +186,11 @@ namespace n001d7730 {
 struct VT208 { void* f[22]; void (*fn)(void*, void*); };
 struct Obj208 { VT208* vt; };
 struct O80_208 { char pad[80]; Obj208* o; };
-u8 func_001c71f8(u32 p, f32 f) asm("func_001c71f8");
+u8 obj_bounce_on_ground(u32 p, f32 f) asm("obj_bounce_on_ground");
 void ctarget_001d7730(u32, u32, u32, u32) asm("_Z16ctarget_001d7730jjjj");
 void ctarget_001d7730(u32 a, u32, u32, u32) {
     O80_208* s = (O80_208*)a;
-    func_001c71f8(a, -0.8f);
+    obj_bounce_on_ground(a, -0.8f);
     Obj208* o = s->o;
     o->vt->fn(o, s);
 }
@@ -464,7 +464,7 @@ u32 YS__MISSION_WATCH__set_param(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d7c38 (from src/anon/auto80_199_queue.cpp)
 namespace n001d7c38 {
-u32 func_0014f788(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("func_0014f788");
+u32 dk_timer_new(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("dk_timer_new");
 void YS__MISSION_WATCH__activate(u32 a0) asm("YS__MISSION_WATCH__activate");
 void YS__MISSION_WATCH__activate(u32 a0) {
     u32 s16 = a0;
@@ -477,7 +477,7 @@ void YS__MISSION_WATCH__activate(u32 a0) {
         return;
     }
 
-    u32 v0 = func_0014f788(
+    u32 v0 = dk_timer_new(
         ((YsMissionWatch*)s16)->field_4,
         ((YsMissionWatch*)s16)->field_8,
         ((YsMissionWatch*)s16)->field_20,
@@ -540,11 +540,11 @@ void YS__ENEMYBASE__ENEMYBASE(u8* o, u8* a, u32 b) {
 
 // 001d7e00 (from src/anon/batch_w21.cpp)
 namespace n001d7e00 {
-void func_00190920(void*, s32, void*) asm("func_00190920");
+void YS__TARGET__search_by_kind(void*, s32, void*) asm("YS__TARGET__search_by_kind");
 void YS__STDOBJ___OVR_initialize(void*) asm("YS__STDOBJ___OVR_initialize");
 void YS__ENEMYBASE___OVR_initialize(u8* p) asm("YS__ENEMYBASE___OVR_initialize");
 void YS__ENEMYBASE___OVR_initialize(u8* p) {
-    func_00190920(((YsU1bObj*)p)->field_9f4, 2, p);
+    YS__TARGET__search_by_kind(((YsU1bObj*)p)->field_9f4, 2, p);
     YS__STDOBJ___OVR_initialize(p);
 }
 } // n001d7e00
@@ -584,11 +584,11 @@ void sys_table_set_ptya(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d7ec8 (from src/anon/batch_w26.cpp)
 namespace n001d7ec8 {
-s32 func_001d7f10(s32) asm("func_001d7f10");
+s32 offset_table_has_entry(s32) asm("offset_table_has_entry");
 extern u8* D_003528f8 asm("D_003528f8");
-u8* func_001d7ec8(s32 i) asm("func_001d7ec8");
-u8* func_001d7ec8(s32 i) {
-    if (!func_001d7f10(i)) return 0;
+u8* offset_table_get_entry(s32 i) asm("offset_table_get_entry");
+u8* offset_table_get_entry(s32 i) {
+    if (!offset_table_has_entry(i)) return 0;
     u8* b = D_003528f8;
     return b + ((u32*)b)[i + 2];
 }
@@ -596,9 +596,9 @@ u8* func_001d7ec8(s32 i) {
 
 // 001d7f10 (from src/anon/auto200_999.cpp)
 namespace n001d7f10 {
-u32 func_001d7f10(u32 a0) asm("func_001d7f10");
+u32 offset_table_has_entry(u32 a0) asm("offset_table_has_entry");
 extern u32 D_003528f8 asm("D_003528f8");
-u32 func_001d7f10(u32 a0) {
+u32 offset_table_has_entry(u32 a0) {
     u32 off = a0 << 2;
     register u32 base asm("$13") = D_003528f8;
     u32 ret = 0;
@@ -928,8 +928,8 @@ void func_001d84e0(u32 a0) {
 // 001d8550 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001d8550 {
 u32 YS__MISSION__init_mission2d(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__MISSION__init_mission2d");
-u32 func_001d8550(u32 a0, u32 a1) asm("func_001d8550");
-u32 func_001d8550(u32 a0, u32 a1) {
+u32 mission_init_count_part(u32 a0, u32 a1) asm("mission_init_count_part");
+u32 mission_init_count_part(u32 a0, u32 a1) {
     u32 a2 = a0 + ((YsMissionPartParam*)a1)->slot * 56 + 232;
     return ((u32(*)(u32, u32, u32))YS__MISSION__init_mission2d)(a0, a1, a2);
 }
@@ -1464,7 +1464,7 @@ void YS__MISSION__AddComboCounter(u32 a0, u32 a1, f32 a2) {
 
     v0 = func_001bbcb0();
     u32 a4 = v0 + s16;
-    func_001d2130(a4 + 608, s17, s20);
+    mission2d_add_count(a4 + 608, s17, s20);
 }
 } // n001d9050
 
@@ -1702,8 +1702,8 @@ void masked_byte_store(u32*, s32, s32) asm("masked_byte_store");
 u32 func_001a8c10(u32*, s32) asm("func_001a8c10");
 u8* YS__SAVERAM_BATTLE__get_partram(u8*, u32) asm("YS__SAVERAM_BATTLE__get_partram");
 void give_and_clear_items(u8*, u32) asm("give_and_clear_items");
-void func_001d94f8(u32 a, u32* other) asm("func_001d94f8");
-void func_001d94f8(u32 a, u32* other) {
+void party_remove_members_in(u32 a, u32* other) asm("party_remove_members_in");
+void party_remove_members_in(u32 a, u32* other) {
     u32 p = a;
     for (s32 i = 0; i < 4; i++) {
         get_bits5_at(&p, i);                 

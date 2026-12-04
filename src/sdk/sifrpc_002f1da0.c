@@ -15,7 +15,7 @@ extern ClientData D_01e2d900;
 
 extern int D_00378ae0;
 
-int func_002f1da0(int mode)
+int rpc210_sync(int mode)
 {
     switch (mode) {
     case 0:
@@ -28,7 +28,7 @@ int func_002f1da0(int mode)
     return -1;
 }
 
-void func_002f1e00(void *p)
+void rpc210_end_callback(void *p)
 {
     iSignalSema(D_00378ae0);
 }

@@ -35,7 +35,7 @@ extern f32 D_004573f8[4][6] asm("D_004573f8");
 extern u8 D_00348710[] asm("D_00348710");
 void dk__ObjCamera__clearState(u8*) asm("dk__ObjCamera__clearState");
 #define W1625_INIT(var, val) if (id == 0xffff && kind == 1) var = val
-void func_00141100_ii(s32 kind, s32 id) asm("_Z13func_00141100ii");
+void func_00141100_ii(s32 kind, s32 id) asm("_Z38unit_00141100__static_init_and_destroyii");
 void func_00141100_ii(s32 kind, s32 id)
 {
     struct NoTail { ~NoTail() {} } nt;
@@ -82,15 +82,15 @@ void func_00141100_ii(s32 kind, s32 id)
 
 // ---- 00141418 from src/anon/tiny.cpp
 namespace n00141418 {
-void func_00141100(s32, s32) asm("_Z13func_00141100ii");
+void unit_00141100__static_init_and_destroy(s32, s32) asm("_Z38unit_00141100__static_init_and_destroyii");
 void unit_00141100__static_init(BD_VALUE* bd) asm("_Z26unit_00141100__static_initP8BD_VALUE");
-void unit_00141100__static_init(BD_VALUE* bd) { func_00141100(1, 0xffff); }
+void unit_00141100__static_init(BD_VALUE* bd) { unit_00141100__static_init_and_destroy(1, 0xffff); }
 }  // namespace n00141418
 
 // ---- 00141438 gap (_GLOBAL__D_ stub)
 namespace n00141438 {
-void func_00141100(s32, s32) asm("_Z13func_00141100ii");
+void unit_00141100__static_init_and_destroy(s32, s32) asm("_Z38unit_00141100__static_init_and_destroyii");
 void func_00141438(void) asm("func_00141438");
-void func_00141438(void) { func_00141100(0, 0xffff); }
+void func_00141438(void) { unit_00141100__static_init_and_destroy(0, 0xffff); }
 }  // namespace n00141438
 

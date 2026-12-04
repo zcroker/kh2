@@ -77,15 +77,15 @@ s32 Tz__CmAbility__SetupFormSelector(s32 start)
 namespace n00277938 {
 extern s32 D_0035f01c asm("D_0035f01c");
 s32 func_00257770(void) asm("func_00257770");
-s32 func_00289380(s32) asm("func_00289380");
+s32 select_update_input(s32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287c10(void) asm("func_00287c10");
-s32 func_00256ef0(void) asm("func_00256ef0");
+s32 cmtop_list_obj_exists(void) asm("cmtop_list_obj_exists");
 s32 Tz__CmAbility__isExistSelList(void) asm("Tz__CmAbility__isExistSelList");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 s32 func_00257970(void) asm("func_00257970");
 s32 func_00289310(s32) asm("func_00289310");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void Tz__CmAbility__LeaveSelList(void) asm("Tz__CmAbility__LeaveSelList");
 void func_00256ea8(void) asm("func_00256ea8");
 void Tz__SelHist__LeaveAll(void) asm("Tz__SelHist__LeaveAll");
@@ -131,15 +131,15 @@ void Tz__CmAbility__CtrlSel(void)
     s32 v;
     s32 w;
     s32 h = func_00257770();
-    s32 r = func_00289380(D_0035f01c);
+    s32 r = select_update_input(D_0035f01c);
     s32 st = func_00287cd0();
     if (st == 2) {
         s32 h2 = 0;
         s32 m = func_00287c10();
-        if (m == 0) h2 = func_00256ef0();
+        if (m == 0) h2 = cmtop_list_obj_exists();
         if (Tz__CmAbility__isExistSelList() || h2 || (m < 2u && Tz__SelHist__isExist(0)) || func_00257970()) {
             if (r != -1 || func_00289310(D_0035f01c)) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 Tz__CmAbility__LeaveSelList();
                 if (m == 0) func_00256ea8();
                 if (m < 2u) Tz__SelHist__LeaveAll();
@@ -432,17 +432,17 @@ namespace n00278318 {
 extern s32 D_0035f01c asm("D_0035f01c");
 extern u16 D_00373e28[] asm("D_00373e28");
 u8* func_00257770(void) asm("func_00257770");
-s32 func_00289380(s32) asm("func_00289380");
+s32 select_update_input(s32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287c10(void) asm("func_00287c10");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
-s32 func_00256ef0(void) asm("func_00256ef0");
+s32 cmtop_list_obj_exists(void) asm("cmtop_list_obj_exists");
 s32 func_00257970(void) asm("func_00257970");
-s32 func_0027a908(s32) asm("func_0027a908");
+s32 cmability_any_open(s32) asm("cmability_any_open");
 s32 func_00289310(s32) asm("func_00289310");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void func_00256ea8(void) asm("func_00256ea8");
-void func_0027a898(s32) asm("func_0027a898");
+void cmability_leave_list(s32) asm("cmability_leave_list");
 void func_0028f7e8(s32) asm("func_0028f7e8");
 void Tz__SelHist__LeaveAll(void) asm("Tz__SelHist__LeaveAll");
 void func_00287c30(void) asm("func_00287c30");
@@ -457,7 +457,7 @@ void cmability_split_type_index(s32, s32*, s32*) asm("cmability_split_type_index
 void func_00257050(s32, s32, s32) asm("func_00257050");
 void func_002677f0(s32, s32) asm("func_002677f0");
 s32 func_0027a990(void) asm("func_0027a990");
-void func_0027aa10(void) asm("func_0027aa10");
+void cmability_set_list_sequence(void) asm("cmability_set_list_sequence");
 void func_0028da70(u8*, s32) asm("func_0028da70");
 void func_0028fa98(s32) asm("func_0028fa98");
 void func_00256e30(void) asm("func_00256e30");
@@ -475,7 +475,7 @@ void global_zero_4dwords(void) asm("global_zero_4dwords");
 void func_0027b548(s32) asm("func_0027b548");
 void Tz__CMenuHelp__FadeOut(void) asm("Tz__CMenuHelp__FadeOut");
 void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
-void func_0027a7e0(s32) asm("func_0027a7e0");
+void cmability_fade_out_list(s32) asm("cmability_fade_out_list");
 void func_00287c00(s32) asm("func_00287c00");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
@@ -498,7 +498,7 @@ void Tz__CmAbility__CtrlTop(void) asm("Tz__CmAbility__CtrlTop");
 void Tz__CmAbility__CtrlTop(void) {
     s32 c = 0;
     u8* w = func_00257770();
-    s32 r = func_00289380(D_0035f01c);
+    s32 r = select_update_input(D_0035f01c);
     s32 st = func_00287cd0();
     s32 a, b;
     if (st == 2) {
@@ -512,13 +512,13 @@ void Tz__CmAbility__CtrlTop(void) {
             else break;
             c = Tz__SelHist__isExist(k);
         } while (0);
-        if (m >= 17 && m <= 19) c = c || func_00256ef0();
+        if (m >= 17 && m <= 19) c = c || cmtop_list_obj_exists();
         s32 ok = c || func_00257970();
-        if (ok || func_0027a908(notA) || (m == 15 && Tz__SelHist__isExist(1)) || (m == 2 && Tz__SelHist__isExist(-1))) {
+        if (ok || cmability_any_open(notA) || (m == 15 && Tz__SelHist__isExist(1)) || (m == 2 && Tz__SelHist__isExist(-1))) {
             if (r != -1 || func_00289310(D_0035f01c)) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 if (m >= 17 && m <= 19) func_00256ea8();
-                func_0027a898(notA);
+                cmability_leave_list(notA);
                 if (m == 15 || m == 16) func_0028f7e8(1);
                 else if (m == 2) Tz__SelHist__LeaveAll();
             }
@@ -547,7 +547,7 @@ void Tz__CmAbility__CtrlTop(void) {
         return;
     }
     if ((r != -1 || func_00289310(D_0035f01c)) && !func_0027a990()) {
-        func_0027aa10();
+        cmability_set_list_sequence();
         func_0028da70(w + 0xb350, 273);
         func_0028fa98(-1);
         func_00256e30();
@@ -568,7 +568,7 @@ void Tz__CmAbility__CtrlTop(void) {
             func_0027b548(r == -10);
             Tz__CMenuHelp__FadeOut();
             Tz__SelHist__FadeOut(1);
-            func_0027a7e0(1);
+            cmability_fade_out_list(1);
             func_00287c90(1);
             func_00287c00(16);
             func_00257050(16, 0, 0);
@@ -591,7 +591,7 @@ void Tz__CmAbility__CtrlTop(void) {
             Tz__SelHist__FadeOut(1);
             Tz__SelHist__FadeOut(0);
             func_00256e80();
-            func_0027a7e0(1);
+            cmability_fade_out_list(1);
             func_00287c90(1);
             func_00287c00(2);
             func_00257050(16, func_002891e8(D_0035f01c), func_0028b038(D_0035f01c));
@@ -608,7 +608,7 @@ void Tz__CmAbility__CtrlTop(void) {
             func_0028fb28(2, D_00373e28[v]);
             func_00256e80();
             Tz__CMenuHelp__FadeOut();
-            func_0027a7e0(0);
+            cmability_fade_out_list(0);
             func_00287c90(1);
             func_00287c00(a);
             func_00257050(16, func_002891e8(D_0035f01c), func_0028b038(D_0035f01c));
@@ -617,7 +617,7 @@ void Tz__CmAbility__CtrlTop(void) {
         case -2:
             Tz__CMenuHelp__FadeOut();
             Tz__SelHist__FadeOut(1);
-            func_0027a7e0(1);
+            cmability_fade_out_list(1);
             func_00287c90(1);
             func_00287c00(15);
             if (!Tz__CmTop__isEnableSelector(0)) func_00256e80();

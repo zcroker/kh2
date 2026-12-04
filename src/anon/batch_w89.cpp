@@ -58,7 +58,7 @@ extern Pos24 D_003b8b20;
 extern u32 D_003b8b38;
 extern u32 D_00347d24;
 Pos24* get_global_1c9408c(void);  // get_global_1c9408c
-void func_00136840(void);
+void dk_bgse_stop_current(void);
 u32 se_make_id(s32, s32);
 u32 SOUND__createBgLoopSe(u32, u32);
 // Tracks the current position record; reloads when the area/map changes.
@@ -134,7 +134,7 @@ extern "C" {
 extern u8 D_0034f250;
 s32 byte48_ge100(u8*, u8*);
 u32 func_0016bff0(u8*);
-void func_001956e8(u8*, u32);
+void idset_group_remove(u8*, u32);
 s32 func_0016bf20(u8*);
 void unit_group_dec_count(u8*);
 void YS__UNIT_GROUP__leave_enemy(u8* o, u8* e);  // 0x0019aa60: definition moved into src/anon/unit_00199688.cpp
@@ -398,7 +398,7 @@ extern "C" {
 extern u8 D_0034c6e0[];
 extern u8 D_00349dc0[];
 extern u8 D_00348d58[];
-void func_0031bab8(u8*);
+void rect_sprite_2_dtor(u8*);
 void set_vtbl_3486a8_b(u8*);  // set_vtbl_3486a8_b
 void func_001070e8(u8*);
 void func_00106ac8(u8*);

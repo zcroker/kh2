@@ -543,13 +543,13 @@ u32 func_002e81b0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002e81d0 (was an unwritten gap)
 namespace g002e81d0 {
-void func_002eb890(u32, u32) asm("func_002eb890");
+void skateboard_begin_ride(u32, u32) asm("skateboard_begin_ride");
 struct O { u8 pad[4]; u32 obj; };
 void gap_002e81d0(BD_VALUE* bd) asm("gap_002e81d0");
-void gap_002e81d0(BD_VALUE* bd) { O* x = (O*)bd[0].p; O* y = (O*)bd[1].p; func_002eb890(y->obj, x->obj); }
-void func_002eb920(u32, u32, f32) asm("func_002eb920");
+void gap_002e81d0(BD_VALUE* bd) { O* x = (O*)bd[0].p; O* y = (O*)bd[1].p; skateboard_begin_ride(y->obj, x->obj); }
+void skateboard_play_motion(u32, u32, f32) asm("skateboard_play_motion");
 void gap_002e81f8(BD_VALUE* bd) asm("gap_002e81f8");
-void gap_002e81f8(BD_VALUE* bd) { BD_VALUE a = bd[0]; u32 x = ((O*)a.p)->obj; func_002eb920(x, bd[1].u, bd[2].f); }
+void gap_002e81f8(BD_VALUE* bd) { BD_VALUE a = bd[0]; u32 x = ((O*)a.p)->obj; skateboard_play_motion(x, bd[1].u, bd[2].f); }
 }  // namespace g002e81d0
 
 // 002e8220 (was src/anon/batch_w7.cpp)
@@ -571,11 +571,11 @@ void Ts__trap_skateboard_trick(Args* a) {
 
 // 002e8248 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002e8248 {
-u32 func_002ec960(u32, u32, u32, u32) asm("_Z13func_002ec960jjjj");
+u32 skateboard_edge_start_on_path(u32, u32, u32, u32) asm("_Z29skateboard_edge_start_on_pathjjjj");
 /*TARGET 002e8248*/
 u32 func_002e8248(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e8248jjjj");
 u32 func_002e8248(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002ec960(((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 0u)))) + 4u))), a1, a2, a3);
+    return skateboard_edge_start_on_path(((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 0u)))) + 4u))), a1, a2, a3);
 }
 }  // namespace n002e8248
 

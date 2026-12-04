@@ -87,7 +87,7 @@ struct YsAttack {
     u8 check[0x54];             // 0x30 YS::ATTACK_CHECK
     s32 field_84;
     void* field_88;             // 0x88
-    void* field_8c;             // 0x8c address passed to func_0018ef68
+    void* field_8c;             // 0x8c address passed to ys_trap_ref_syscallback
     u8 pad_0x90[4];
     void* field_94;             // 0x94
     s32 field_98;

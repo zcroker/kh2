@@ -161,8 +161,8 @@ s32 func_00139d78(void*) asm("func_00139d78");
 typedef void (*VoidFn)(void*);
 static inline void StopIfActive(VObj* o) { if (func_00139d78(o)) ((VoidFn)o->vt[5])(o); }
 // 00291288
-void func_00291288(u8* self) asm("func_00291288");
-void func_00291288(u8* self)
+void statwin_stop_all_parts(u8* self) asm("statwin_stop_all_parts");
+void statwin_stop_all_parts(u8* self)
 {
     u8* p = self;
     s32 i;
@@ -584,42 +584,42 @@ void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p
 // 002920c0 (from src/anon/sweep_002920c0_nsa.cpp)
 namespace n002920c0 {
 u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
-void func_00292520(s32, u32, u32) asm("func_00292520");
+void int_compare_lt2_eq1_gt0(s32, u32, u32) asm("int_compare_lt2_eq1_gt0");
 void itemstat_calc_ap_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("itemstat_calc_ap_change");
 void itemstat_calc_ap_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
     u8* x = find_or_default_offset(a0, a2);
     u8* y = find_or_default_offset(a0, a3);
     s32 v = *(u16*)(t0 + 0x18e);
     *a1 = v - x[7] + y[7];
-    func_00292520(a0, x[7], y[7]);
+    int_compare_lt2_eq1_gt0(a0, x[7], y[7]);
 }
 }  // namespace n002920c0
 
 // 00292148 (from src/anon/sweep_00292148_nsa.cpp)
 namespace n00292148 {
 u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
-void func_00292520(s32, u32, u32) asm("func_00292520");
+void int_compare_lt2_eq1_gt0(s32, u32, u32) asm("int_compare_lt2_eq1_gt0");
 void itemstat_calc_strength_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("itemstat_calc_strength_change");
 void itemstat_calc_strength_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
     u8* x = find_or_default_offset(a0, a2);
     u8* y = find_or_default_offset(a0, a3);
     s32 v = *(u16*)(t0 + 0x188);
     *a1 = v - x[4] + y[4];
-    func_00292520(a0, x[4], y[4]);
+    int_compare_lt2_eq1_gt0(a0, x[4], y[4]);
 }
 }  // namespace n00292148
 
 // 002921d0 (from src/anon/sweep_002921d0_nsa.cpp)
 namespace n002921d0 {
 u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
-void func_00292520(s32, u32, u32) asm("func_00292520");
+void int_compare_lt2_eq1_gt0(s32, u32, u32) asm("int_compare_lt2_eq1_gt0");
 void itemstat_calc_magic_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("itemstat_calc_magic_change");
 void itemstat_calc_magic_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
     u8* x = find_or_default_offset(a0, a2);
     u8* y = find_or_default_offset(a0, a3);
     s32 v = *(u16*)(t0 + 0x18a);
     *a1 = v - x[5] + y[5];
-    func_00292520(a0, x[5], y[5]);
+    int_compare_lt2_eq1_gt0(a0, x[5], y[5]);
 }
 }  // namespace n002921d0
 
@@ -628,13 +628,13 @@ namespace n00292258 {
 typedef struct E6 { u8 pad[6]; u8 b; } E6;
 typedef struct S18c { u8 pad[0x18c]; u16 h; } S18c;
 E6* find_or_default_offset(s32, s32) asm("find_or_default_offset");
-s32 func_00292520(s32, u32, u32) asm("func_00292520");
+s32 int_compare_lt2_eq1_gt0(s32, u32, u32) asm("int_compare_lt2_eq1_gt0");
 void itemstat_calc_defense_change(s32 a0, s32* out, s32 a2, s32 a3, S18c* s) asm("itemstat_calc_defense_change");
 void itemstat_calc_defense_change(s32 a0, s32* out, s32 a2, s32 a3, S18c* s) {
     E6* p = find_or_default_offset(a0, a2);
     E6* q = find_or_default_offset(a0, a3);
     *out = s->h - p->b + q->b;
-    func_00292520(a0, p->b, q->b);
+    int_compare_lt2_eq1_gt0(a0, p->b, q->b);
 }
 }  // namespace n00292258
 
@@ -645,7 +645,7 @@ struct Obj { u8 p0[424]; u8 r[156]; Tbl* t; };
 struct Rec { u8 p0[2]; u8 kind; };
 u8* find_or_default_offset(u8*, u32) asm("find_or_default_offset");
 Rec* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
-void func_00292520(u8*, s32, s32) asm("func_00292520");
+void int_compare_lt2_eq1_gt0(u8*, s32, s32) asm("int_compare_lt2_eq1_gt0");
 void Tz__ItemStat__CalcElem(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o) asm("Tz__ItemStat__CalcElem");
 void Tz__ItemStat__CalcElem(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o)
 {
@@ -670,7 +670,7 @@ void Tz__ItemStat__CalcElem(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o)
         if (a) v = (v * find_or_default_offset(p, a)[k + 8] + 99) / 100;
     }
     *out = 100 - v;
-    func_00292520(p, base, 100 - v);
+    int_compare_lt2_eq1_gt0(p, base, 100 - v);
 }
 }  // namespace n002922e0
 
@@ -687,8 +687,8 @@ u8* find_or_default_offset(u8* p, u32 a) {  // find_or_default_offset
 
 // 00292520 (from src/anon/tiny_auto80_queue.cpp)
 namespace n00292520 {
-u32 func_00292520(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00292520");
-u32 func_00292520(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 int_compare_lt2_eq1_gt0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("int_compare_lt2_eq1_gt0");
+u32 int_compare_lt2_eq1_gt0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = ((s32)r5 < (s32)r6);
     r2 = (u32)((s32)0u + (2));
@@ -710,8 +710,8 @@ void func_00292540(void) { D_0035f4b8 = 0; }
 // 00292550 (from src/anon/tiny_wrappers_more.cpp)
 namespace n00292550 {
 extern "C" u32 Tz_LoadData_Clear(u32, u32, u32, u32) asm("_ZN2Tz8LoadData5ClearEi");
-u32 func_00292550(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00292550");
-u32 func_00292550(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 loaddata_clear_13ec(u32 a0, u32 a1, u32 a2, u32 a3) asm("loaddata_clear_13ec");
+u32 loaddata_clear_13ec(u32 a0, u32 a1, u32 a2, u32 a3) {
     return Tz_LoadData_Clear(0x000013ecu, a1, a2, a3);
 }
 }  // namespace n00292550

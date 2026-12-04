@@ -80,7 +80,7 @@ func_00268460:
 	addu	$15,$14,$15
 	addiu	$2,$2,1
 	lh	$6,0($15)
-	jal	func_00282240
+	jal	iteminfo_build
 	move	$5,$2
 	lw	$14,48($29)
 	li	$15,9
@@ -402,7 +402,7 @@ func_00268460:
 	li	$4,30015
 	jal	store_global_and_clear_flag
 	move	$4,$16
-	jal	func_002677d8
+	jal	cmequip_bd_reset_itempic
 	nop
 	lw	$14,64($29)
 	bnez	$14,.L00268a58

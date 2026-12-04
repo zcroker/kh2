@@ -1,6 +1,6 @@
 #include "../common/types.h"
 
-/* func_00207350: particle/effect spawn. Fills a 0xb0-byte particle state (EffOut) from an
+/* megabirth_model_birth: particle/effect spawn. Fills a 0xb0-byte particle state (EffOut) from an
  * emitter description (EffDesc): initial direction/basis, velocity by emitter shape
  * (cone, box, mesh vertices), rotation/scale with random spread, life, color.
  * Built as C. The original walked raw float pointers in several 3-component loops
@@ -128,7 +128,7 @@ extern EffData* D_01d9e6e4;
 extern EffCtx* D_01d9e6e8;
 extern u8 D_01d9e6f0[];
 
-void func_00207350(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void* p40, EffColor* pcol) {
+void megabirth_model_birth(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void* p40, EffColor* pcol) {
     f32 t[8];
     s32 k;
     f32 mtx[16];

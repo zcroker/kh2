@@ -173,7 +173,7 @@ u32 dk__SpriteImage__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031ab38: defin
 
 u32 dk__Sprite__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031abd8: definition moved into src/anon/unit_003197d0.cpp
 
-u32 func_0031acc0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031acc0: definition moved into src/anon/unit_003197d0.cpp
+u32 dk__Sprite__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031acc0: definition moved into src/anon/unit_003197d0.cpp
 
 u32 dk__Sprite3D__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031ad60: definition moved into src/anon/unit_003197d0.cpp
 
@@ -181,7 +181,7 @@ u32 dk__ReactionDecideSprite__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031af
 
 u32 dk__ScisSpriteMessage__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031c028: definition moved into src/anon/unit_0031b9e0.cpp
 
-u32 func_0031cd50(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031cd50: definition moved into src/anon/unit_0031b9e0.cpp
+u32 dk__Sprite__dtor_3(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031cd50: definition moved into src/anon/unit_0031b9e0.cpp
 
 u32 dk__GAUGE_ONE__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031d6c0: definition moved into src/anon/unit_0031b9e0.cpp
 
@@ -193,7 +193,7 @@ u32 sa__MUSICAL_TARGET__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003228c8: de
 
 u32 Tz__LaySeq__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00323b50: definition moved into src/anon/unit_00323978.cpp
 
-u32 func_00323bf0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00323bf0: definition moved into src/anon/unit_00323978.cpp
+u32 Tz__LaySeqMess__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00323bf0: definition moved into src/anon/unit_00323978.cpp
 
 u32 func_00323c90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00323c90: definition moved into src/anon/unit_00323978.cpp
 

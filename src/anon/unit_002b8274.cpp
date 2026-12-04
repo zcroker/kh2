@@ -210,8 +210,8 @@ void voice_stream_setup(Obj78* o, u32 a, u32 b, u32 c, u32 d)
 namespace n002b8984 {
 struct S2b8984 { u8 pad[0x4801c]; u32 a; u32 b; };
 /*TARGET 002b8984*/
-s32 func_002b8984(S2b8984* p, u32 a, u32 b) asm("func_002b8984");
-s32 func_002b8984(S2b8984* p, u32 a, u32 b) {
+s32 voice_stream_set_params(S2b8984* p, u32 a, u32 b) asm("voice_stream_set_params");
+s32 voice_stream_set_params(S2b8984* p, u32 a, u32 b) {
     p->a = a;
     p->b = b;
     return 0;

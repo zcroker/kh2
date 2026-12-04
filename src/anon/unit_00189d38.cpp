@@ -229,8 +229,8 @@ static inline f32 w1795_dot(const W1795V4& a, const W1795V4& b) {
     return r;
 }
 struct W1795Ob { f32 f0, y, z, w; W1795V4 p; };
-s32 func_0018a250(W1795Ob* a, W1795Ob* b) asm("func_0018a250");
-s32 func_0018a250(W1795Ob* a, W1795Ob* b) {
+s32 body_ellipsoid_overlap(W1795Ob* a, W1795Ob* b) asm("body_ellipsoid_overlap");
+s32 body_ellipsoid_overlap(W1795Ob* a, W1795Ob* b) {
     W1795V4 m;
     W1795V4 s;
     f32 r = 1.0f / (a->y + b->y);
@@ -264,8 +264,8 @@ static inline f32 vdot3m(const W253Vec& a, const W253Vec& b) {
     asm volatile("lqc2 vf1,0(%1)\n\tlqc2 vf2,0(%2)\n\tvmul.xyz vf1,vf1,vf2\n\tvaddy.x vf1,vf1,vf1\n\tvaddz.x vf1,vf1,vf1\n\tqmfc2 $8,vf1\n\tmtc1 $8,%0" : "=f"(r) : "r"(&a), "r"(&b) : "$8", "memory");
     return r;
 }
-s32 func_0018a318(u8* a0, u8* a1) asm("func_0018a318");
-s32 func_0018a318(u8* a0, u8* a1) {
+s32 body_cylinder_overlap(u8* a0, u8* a1) asm("body_cylinder_overlap");
+s32 body_cylinder_overlap(u8* a0, u8* a1) {
     W253Vec d;
     d = vsub((f32*)(a1 + 16), (f32*)(a0 + 16));
     f32 dy;
@@ -356,8 +356,8 @@ s32 collision_sphere_hit(Sph18a* a, Sph18a* b) {
 // ---- 0018a550 from src/anon/batch_w97.cpp
 namespace n0018a550 {
 struct Shape18a { s32 type; };
-u8 func_0018a250(Shape18a*, Shape18a*) asm("func_0018a250");
-u8 func_0018a318(Shape18a*, Shape18a*) asm("func_0018a318");
+u8 body_ellipsoid_overlap(Shape18a*, Shape18a*) asm("body_ellipsoid_overlap");
+u8 body_cylinder_overlap(Shape18a*, Shape18a*) asm("body_cylinder_overlap");
 u8 collision_cylinder_hit(Shape18a*, Shape18a*) asm("collision_cylinder_hit");
 u8 collision_sphere_hit(Shape18a*, Shape18a*) asm("collision_sphere_hit");
 s32 state_dispatch_0_1_3(Shape18a* a, Shape18a* b) asm("state_dispatch_0_1_3");
@@ -365,20 +365,20 @@ s32 state_dispatch_0_1_3(Shape18a* a, Shape18a* b) {
     switch (a->type) {
     case 0:
         switch (b->type) {
-        case 0: case 3: return func_0018a250(a, b);
-        case 1: return func_0018a318(a, b);
+        case 0: case 3: return body_ellipsoid_overlap(a, b);
+        case 1: return body_cylinder_overlap(a, b);
         }
         break;
     case 1:
         switch (b->type) {
-        case 0: case 3: return func_0018a318(b, a);
+        case 0: case 3: return body_cylinder_overlap(b, a);
         case 1: return collision_cylinder_hit(a, b);
         }
         break;
     case 3:
         switch (b->type) {
-        case 0: return func_0018a250(a, b);
-        case 1: return func_0018a318(a, b);
+        case 0: return body_ellipsoid_overlap(a, b);
+        case 1: return body_cylinder_overlap(a, b);
         case 3: return collision_sphere_hit(a, b);
         }
         break;
@@ -412,8 +412,8 @@ struct W1886V {
     }
 } __attribute__((aligned(16)));
 struct W1886Body { u8 pad[4]; f32 h; f32 r; u8 pad2[4]; W1886V pos; };
-void func_0018a670(W1886Body* a, W1886Body* b, W1886V* out) asm("func_0018a670");
-void func_0018a670(W1886Body* a, W1886Body* b, W1886V* out)
+void body_pushout_vector(W1886Body* a, W1886Body* b, W1886V* out) asm("body_pushout_vector");
+void body_pushout_vector(W1886Body* a, W1886Body* b, W1886V* out)
 {
     W1886V s;
     W1886V inv;
@@ -435,14 +435,14 @@ void func_0018a670(W1886Body* a, W1886Body* b, W1886V* out)
 
 // ---- 0018a7d0 from src/anon/tiny_auto80_queue.cpp
 namespace n0018a7d0 {
-u32 func_0018a670(...) asm("func_0018a670");
-void func_0018a7d0(u32 a0, u32 a1) asm("_Z13func_0018a7d0jj");
-void func_0018a7d0(u32 a0, u32 a1) {
+u32 body_pushout_vector(...) asm("body_pushout_vector");
+void body_pushout_if_round(u32 a0, u32 a1) asm("_Z21body_pushout_if_roundjj");
+void body_pushout_if_round(u32 a0, u32 a1) {
     u32 t = *(u32*)a0;
     if (t != 0u && t != 3u) return;
     t = *(u32*)a1;
     if (t != 0u && t != 3u) return;
-    func_0018a670(a0, a1);
+    body_pushout_vector(a0, a1);
 }
 }  // namespace n0018a7d0
 

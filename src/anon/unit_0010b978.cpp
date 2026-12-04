@@ -53,7 +53,7 @@ extern const Pair10b978 D_0036a450 asm("D_0036a450");
 void YS__FRIEND__ctor_base__10b978(Pl10b978*) asm("YS__FRIEND__ctor_base");
 void func_00190128__10b978(void*) asm("func_00190128");
 void func_0017bf40__10b978(void*) asm("YS__COMMAND__clear");
-void func_0010eee8__10b978(Pl10b978*) asm("func_0010eee8");
+void kn_friend_clear_action_history__10b978(Pl10b978*) asm("kn_friend_clear_action_history");
 Pl10b978* func_0017df58__10b978(s32) asm("func_0017df58");
 s32 func_0016a070__10b978(Pl10b978*) asm("func_0016a070");
 void* func_001050d8__10b978(u32) asm("func_001050d8");
@@ -72,8 +72,8 @@ static inline void* Tab10b978(s32 k) { return (u8*)D_00341800 + D_00341800[k]; }
 #define NEW10b978(sz, fn) { void* c = func_001050d8__10b978(sz); fn##__10b978(c, p, Tab10b978(p->kind)); p->ctl = c; }
 static inline void CtorM10b978(u8* m) { func_00190128__10b978(m + 8); func_0017bf40__10b978(m); }
 /*TARGET 0010b978*/
-void func_0010b978(Pl10b978* p) asm("func_0010b978");
-void func_0010b978(Pl10b978* p)
+void kn__Friend__Friend_2(Pl10b978* p) asm("kn__Friend__Friend_2");
+void kn__Friend__Friend_2(Pl10b978* p)
 {
     YS__FRIEND__ctor_base__10b978(p);
     p->vt = (u32)D_00345c08;
@@ -89,7 +89,7 @@ void func_0010b978(Pl10b978* p)
     p->f2936 = 0;
     p->f3168 = 0;
     p->f3172 = 0;
-    func_0010eee8__10b978(p);
+    kn_friend_clear_action_history__10b978(p);
     p->f3284[0] = 0; p->f3284[1] = 0; p->f3284[2] = 0; p->f3284[3] = 0;
     p->f3284[4] = 0; p->f3284[5] = 0; p->f3284[6] = 0;
     p->kind = 0;
@@ -188,7 +188,7 @@ extern const Pair10c078 D_0036a450_x11765 asm("D_0036a450");
 void YS__FRIEND__ctor_base__10c078(Pl10c078*) asm("YS__FRIEND__ctor_base");
 void func_00190128__10c078(void*) asm("func_00190128");
 void func_0017bf40__10c078(void*) asm("YS__COMMAND__clear");
-void func_0010eee8__10c078(Pl10c078*) asm("func_0010eee8");
+void kn_friend_clear_action_history__10c078(Pl10c078*) asm("kn_friend_clear_action_history");
 Pl10c078* func_0017df58__10c078(s32) asm("func_0017df58");
 s32 func_0016a070__10c078(Pl10c078*) asm("func_0016a070");
 void* func_001050d8__10c078(u32) asm("func_001050d8");
@@ -223,7 +223,7 @@ void kn__Friend__Friend(Pl10c078* p)
     p->f2936 = 0;
     p->f3168 = 0;
     p->f3172 = 0;
-    func_0010eee8__10c078(p);
+    kn_friend_clear_action_history__10c078(p);
     p->f3284[0] = 0; p->f3284[1] = 0; p->f3284[2] = 0; p->f3284[3] = 0;
     p->f3284[4] = 0; p->f3284[5] = 0; p->f3284[6] = 0;
     p->kind = 0;
@@ -519,8 +519,8 @@ void kn__Friend__setCommandAttack(u8* a0, u8* a1) {
 // 0010cb50 (was src/anon/auto80_199_queue.cpp)
 namespace n0010cb50 {
 /*TARGET 0010cb50*/
-void func_0010cb50(u8* a0, s32 a1, u32 a2) asm("_Z13func_0010cb50Phij");
-void func_0010cb50(u8* a0, s32 a1, u32 a2) {
+void kn_friend_set_command_target(u8* a0, s32 a1, u32 a2) asm("_Z28kn_friend_set_command_targetPhij");
+void kn_friend_set_command_target(u8* a0, s32 a1, u32 a2) {
     FriendObj10b978* f = (FriendObj10b978*)a0;
     FriendTarget10b978* p = &f->target;
     if (a2 == 0) {
@@ -580,8 +580,8 @@ u32 kn__Friend__getEnemyVec(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0010cc80 (was src/anon/auto80_199_queue.cpp)
 namespace n0010cc80 {
 /*TARGET 0010cc80*/
-u32 func_0010cc80(u8* a0) asm("_Z13func_0010cc80Ph");
-u32 func_0010cc80(u8* a0) {
+u32 kn_friend_can_attack_target(u8* a0) asm("_Z27kn_friend_can_attack_targetPh");
+u32 kn_friend_can_attack_target(u8* a0) {
     FriendObj10b978* f = (FriendObj10b978*)a0;
     u8* s0 = (u8*)&f->target;
     u32 s1 = 0;

@@ -42,7 +42,7 @@ extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
-s32 func_0020f1e0(Mdl1fd368*, Req1fd368*, s32) asm("func_0020f1e0");
+s32 ppp_model_make_packet(Mdl1fd368*, Req1fd368*, s32) asm("ppp_model_make_packet");
 void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c) asm("pppDrawMdlTs2Draw");
 void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c)
 {
@@ -90,7 +90,7 @@ void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c)
     r.p52 = D_01d9eaa4;
     r.b76 = 0;
     r.b77 = e->b33;
-    D_01d9eaa4 = func_0020f1e0(m, &r, *(s32*)(set + 32));
+    D_01d9eaa4 = ppp_model_make_packet(m, &r, *(s32*)(set + 32));
 }
 }  // namespace n001fd368
 
@@ -223,7 +223,7 @@ extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 extern u8 D_01d9e840[] asm("D_01d9e840");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
-s32 func_0020f1e0(u32*, Prm*, s32) asm("func_0020f1e0");
+s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
 void func_001fd948(u8* base, Arg1* a, Arg2* b) asm("func_001fd948");
 void func_001fd948(u8* base, Arg1* a, Arg2* b) {
     Prm prm;
@@ -266,7 +266,7 @@ void func_001fd948(u8* base, Arg1* a, Arg2* b) {
     prm.w52 = D_01d9eaa4;
     prm.b76 = a->b13;
     prm.b77 = a->b14;
-    D_01d9eaa4 = func_0020f1e0(h, &prm, s->w32);
+    D_01d9eaa4 = ppp_model_make_packet(h, &prm, s->w32);
 }
 }  // namespace n001fd948
 
@@ -291,7 +291,7 @@ extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 extern u8 D_01d9e840[] asm("D_01d9e840");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
-s32 func_0020f1e0(u32*, Prm*, s32) asm("func_0020f1e0");
+s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
 void func_001fdb90(u8* base, Arg1* a, Arg2* b) asm("func_001fdb90");
 void func_001fdb90(u8* base, Arg1* a, Arg2* b) {
     Prm prm;
@@ -333,7 +333,7 @@ void func_001fdb90(u8* base, Arg1* a, Arg2* b) {
     prm.p40 = D_01d9e980;
     prm.p44 = g->a16;
     prm.w52 = D_01d9eaa4;
-    D_01d9eaa4 = func_0020f1e0(h, &prm, s->w32);
+    D_01d9eaa4 = ppp_model_make_packet(h, &prm, s->w32);
 }
 }  // namespace n001fdb90
 
@@ -417,7 +417,7 @@ extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 void sceVu0MulMatrix(M1fded0*, M1fded0*, M1fded0*) asm("sceVu0MulMatrix");
-s32 func_0020f1e0(Mdl1fded0*, Req1fded0*, s32) asm("func_0020f1e0");
+s32 ppp_model_make_packet(Mdl1fded0*, Req1fded0*, s32) asm("ppp_model_make_packet");
 void pppDrawMdlTs3Draw(u8* base, Ent1fded0* e, Ctx1fded0* c) asm("pppDrawMdlTs3Draw");
 void pppDrawMdlTs3Draw(u8* base, Ent1fded0* e, Ctx1fded0* c)
 {
@@ -474,6 +474,6 @@ void pppDrawMdlTs3Draw(u8* base, Ent1fded0* e, Ctx1fded0* c)
     r.p52 = D_01d9eaa4;
     r.b76 = 0;
     r.b77 = e->b37;
-    D_01d9eaa4 = func_0020f1e0(m, &r, *(s32*)(set + 32));
+    D_01d9eaa4 = ppp_model_make_packet(m, &r, *(s32*)(set + 32));
 }
 }  // namespace n001fded0

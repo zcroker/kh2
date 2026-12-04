@@ -578,7 +578,7 @@ namespace n0014e1f0 {
 struct NoTail { ~NoTail() {} };
 struct S349 { u8 pad[736]; u8 a[16]; u8 b[480]; u8 c; };
 extern S349 D_00349f00 asm("D_00349f00");
-void func_00166930(u8*) asm("func_00166930");
+void gsrect_init_direct_u16(u8*) asm("gsrect_init_direct_u16");
 void drawbuf_reset(u8*) asm("drawbuf_reset");
 void drawbuf_dtor(u8*) asm("_Z12drawbuf_dtorPv");
 void unit_0014d680__static_init_and_destroy(s32 a, s32 b) asm("_Z38unit_0014d680__static_init_and_destroyii");
@@ -586,7 +586,7 @@ void unit_0014d680__static_init_and_destroy(s32 a, s32 b) {
     NoTail g;
     if (b == 0xffff && a == 1) {
         S349* s = &D_00349f00;
-        func_00166930(s->a);
+        gsrect_init_direct_u16(s->a);
         drawbuf_reset(s->b);
         s->c = 0x80;
     }

@@ -13,13 +13,13 @@ struct LibrettoSlot {
 };
 
 extern "C" void func_00320408(void);           // bsearch compare
-extern "C" void func_00320418(void* pool);     // reset the free list
+extern "C" void index_pool_init8(void* pool);     // reset the free list
 
 struct LibrettoPool {
     LibrettoSlot slot[8];
     s32 free[8];   // 160
     s32 nfree;     // 192
-    LibrettoPool() { func_00320418(this); }
+    LibrettoPool() { index_pool_init8(this); }
 };
 
 extern "C" {

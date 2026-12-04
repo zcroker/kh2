@@ -300,7 +300,7 @@ int cdvd_check_ncmd(int cmd)
 /* ---- N command 14 (status). */
 extern char D_00364f50[];
 extern char D_00363e00[];
-int func_002f7118(void)
+int sceCdGetReadPos(void)
 {
     int r;
     if (!cdvd_check_ncmd(2)) return 0;

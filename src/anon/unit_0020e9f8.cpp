@@ -50,10 +50,10 @@ struct W211Q { f32 a; f32 b; };
 extern W211Q D_00359110 asm("D_00359110");
 // 0x001e1df8: definition moved into src/anon/unit_001e0cb8.cpp
 
-void wtarget_0020e9f8(f32 a, f32 b) asm("_Z16wtarget_0020e9f8jjjj");
+void ppp_fog_set_range(f32 a, f32 b) asm("_Z17ppp_fog_set_rangejjjj");
 /*TARGET 0020e9f8*/
-void wtarget_0020e9f8(f32 a, f32 b) asm("_Z16wtarget_0020e9f8jjjj");
-void wtarget_0020e9f8(f32 a, f32 b) {
+void ppp_fog_set_range(f32 a, f32 b) asm("_Z17ppp_fog_set_rangejjjj");
+void ppp_fog_set_range(f32 a, f32 b) {
     f32 x = b * 255.0f;
     b = b - a;
     D_00359110.a = -255.0f / b;
@@ -65,8 +65,8 @@ void wtarget_0020e9f8(f32 a, f32 b) {
 namespace n0020ea48 {
 extern u8 D_00359150[3] asm("D_00359150");
 /*TARGET 0020ea48*/
-void func_0020ea48(u8 a, u8 b, u8 c) asm("func_0020ea48");
-void func_0020ea48(u8 a, u8 b, u8 c) {
+void ppp_fog_set_color(u8 a, u8 b, u8 c) asm("ppp_fog_set_color");
+void ppp_fog_set_color(u8 a, u8 b, u8 c) {
     D_00359150[0] = a;
     D_00359150[1] = b;
     D_00359150[2] = c;
@@ -79,8 +79,8 @@ namespace n0020ea70 {
 struct S359110 { u32 pad[2]; f32 x; f32 y; };
 extern S359110 D_00359110 asm("D_00359110");
 /*TARGET 0020ea70*/
-void wtarget_0020ea70(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_0020ea70jjjj");
-void wtarget_0020ea70(u32 a0, u32 a1, u32, u32) {
+void ppp_fog_set_clamp(u32 a0, u32 a1, u32, u32) asm("_Z17ppp_fog_set_clampjjjj");
+void ppp_fog_set_clamp(u32 a0, u32 a1, u32, u32) {
     u8 y = a0;
     u8 x = a1;
     D_00359110.x = x;

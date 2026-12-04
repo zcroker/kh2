@@ -1864,7 +1864,7 @@ W2040Ent* bar_find_nth(s32, s32, s32) asm("bar_find_nth");
 s32 YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_0016bd60(s32, s32) asm("func_0016bd60");
 s32 func_001708f8(char*, s32) asm("func_001708f8");
-void func_002ce958(void*, s32, s32, s32) asm("func_002ce958");
+void Ti__MiniGame__MiniGame(void*, s32, s32, s32) asm("Ti__MiniGame__MiniGame");
 void func_002ceae8(void*, char*, const char*) asm("func_002ceae8");
 void Ti__MiniGame__create_task(s32, void*) asm("Ti__MiniGame__create_task");
 s32 get_global_35e958(void*) asm("get_global_35e958");
@@ -1885,7 +1885,7 @@ void func_002dc2b8(W2040Obj* self, s32 x, s32 y) {
     s32 r;
     W2040Ent* e;
     u8* m;
-    func_002ce958(self, 2, y, 160);
+    Ti__MiniGame__MiniGame(self, 2, y, 160);
     m = self->m7e20;
     self->vt = D_003629e8;
     self->f64 = 0.34906584f;
@@ -1954,7 +1954,7 @@ W2040Ent* bar_find_nth(s32, s32, s32) asm("bar_find_nth");
 s32 YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_0016bd60(s32, s32) asm("func_0016bd60");
 s32 func_001708f8(char*, s32) asm("func_001708f8");
-void func_002ce958(void*, s32, s32, s32) asm("func_002ce958");
+void Ti__MiniGame__MiniGame(void*, s32, s32, s32) asm("Ti__MiniGame__MiniGame");
 void func_002ceae8(void*, char*, const char*) asm("func_002ceae8");
 void Ti__MiniGame__create_task(s32, void*) asm("Ti__MiniGame__create_task");
 s32 get_global_35e958(void*) asm("get_global_35e958");
@@ -1975,7 +1975,7 @@ void Ti__MGJump__MGJump(W2040Obj* self, s32 x, s32 y) {
     s32 r;
     W2040Ent* e;
     u8* m;
-    func_002ce958(self, 2, y, 160);
+    Ti__MiniGame__MiniGame(self, 2, y, 160);
     m = self->m7e20;
     self->vt = D_003629e8;
     self->f64 = 0.34906584f;
@@ -2452,8 +2452,8 @@ namespace n002dceb0 {
 
 u8* func_002dc7c8(u8*) asm("func_002dc7c8");
 /*TARGET 002dceb0*/
-f32 func_002dceb0(u8* p) asm("func_002dceb0");
-f32 func_002dceb0(u8* p) {
+f32 Ti__MGJump__get_clamped_ratio(u8* p) asm("Ti__MGJump__get_clamped_ratio");
+f32 Ti__MGJump__get_clamped_ratio(u8* p) {
     u8* q = p + 0x8000;
     MgJumpCfg* r = (MgJumpCfg*)func_002dc7c8(p);
     f32 f = *(f32*)(q + 104) / r->field_a0;
@@ -2503,7 +2503,7 @@ s32 kn__getCamera(s32) asm("kn__getCamera");
 V4dcf90* YS__OBJ__get_pos(s32) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
 u8* func_002dc7c8(u8*) asm("func_002dc7c8");
-f32 func_002dceb0(u8*) asm("func_002dceb0");
+f32 Ti__MGJump__get_clamped_ratio(u8*) asm("Ti__MGJump__get_clamped_ratio");
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
 void func_00107340_c(s32, f32, f32, f32) asm("_ZN2kn6Camera12setReferenceEfff");
@@ -2533,7 +2533,7 @@ void func_002dcf90_i(u8* self) {
     ref.y = y - 80.0f;
     u8* p1 = func_002dc7c8(self);
     u8* p0 = func_002dc7c8(self);
-    f32 t = func_002dceb0(self);
+    f32 t = Ti__MGJump__get_clamped_ratio(self);
     f32 lo = ((MgJumpCfg*)p0)->field_a8;
     f32 ang = (((MgJumpCfg*)p1)->field_a4 - lo) * t + lo;
     pos.y = y - sinf(ang) * ((MgJump*)self)->field_68;
@@ -2550,13 +2550,13 @@ void func_002dcf90_i(u8* self) {
 namespace n002dd140 {
 struct W1757Msg { s16 h[5]; };
 extern W1757Msg D_0032bae0 asm("D_0032bae0");
-void func_00195750(void) asm("func_00195750");
+void idset_groups_init_all(void) asm("idset_groups_init_all");
 void AREA__MapJump(W1757Msg*, s32, s32, s32, s32) asm("AREA__MapJump");
 /*TARGET 002dd140*/
-void func_002dd140(void) asm("func_002dd140");
-void func_002dd140(void) {
+void mgjump_exit_map_jump(void) asm("mgjump_exit_map_jump");
+void mgjump_exit_map_jump(void) {
     W1757Msg m = D_0032bae0;
-    func_00195750();
+    idset_groups_init_all();
     AREA__MapJump(&m, 1, 0, 0, 0);
 }
 }  // namespace n002dd140
@@ -2675,8 +2675,8 @@ s32 func_002dd248(void) { return 1; }
 namespace n002dd250 {
 u32 func_002dc7c8(...) asm("func_002dc7c8");
 /*TARGET 002dd250*/
-f32 func_002dd250(u32 a0, u32 a1) asm("_Z13func_002dd250jj");
-f32 func_002dd250(u32 a0, u32 a1) {
+f32 Ti__MGJump__cfg_get_field10(u32 a0, u32 a1) asm("_Z27Ti__MGJump__cfg_get_field10jj");
+f32 Ti__MGJump__cfg_get_field10(u32 a0, u32 a1) {
     (void)a0;
     u32 s0 = a1;
     u32 p = func_002dc7c8();
@@ -2701,8 +2701,8 @@ f32 get_float_indexed(u32 a0, u32 a1) {
 namespace n002dd2b0 {
 u32 func_002dc7c8(...) asm("func_002dc7c8");
 /*TARGET 002dd2b0*/
-f32 func_002dd2b0() asm("_Z13func_002dd2b0v");
-f32 func_002dd2b0() {
+f32 Ti__MGJump__cfg_get_field74() asm("_Z27Ti__MGJump__cfg_get_field74v");
+f32 Ti__MGJump__cfg_get_field74() {
     u32 p = func_002dc7c8();
     return ((MgJumpCfg*)p)->field_74;
 }
@@ -2751,8 +2751,8 @@ void Ti__MGJump__get_move_range(u8* p, f32* a, f32* b) {
 namespace n002dd348 {
 void Ti__MGJump__get_move_range(...) asm("Ti__MGJump__get_move_range");
 /*TARGET 002dd348*/
-f32 func_002dd348(u32 a0, f32 a1) asm("_Z13func_002dd348jf");
-f32 func_002dd348(u32 a0, f32 a1) {
+f32 Ti__MGJump__clamp_to_move_range(u32 a0, f32 a1) asm("_Z31Ti__MGJump__clamp_to_move_rangejf");
+f32 Ti__MGJump__clamp_to_move_range(u32 a0, f32 a1) {
     f32 lo;
     f32 hi;
     f32 x = a1;

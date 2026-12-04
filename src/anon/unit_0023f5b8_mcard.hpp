@@ -109,7 +109,7 @@ struct McSaveBuf {
     McBlk84 field_2444;     // 0x2444
     u8 pad_2498[0x4198 - 0x2498];
     u32 field_4198;         // 0x4198
-    union { u32 w; u8 b; } field_419c; // 0x419c: low byte from func_00241e18, bit 8 from func_00241ed8
+    union { u32 w; u8 b; } field_419c; // 0x419c: low byte from mcard_pick_random_available_entry, bit 8 from func_00241ed8
     u8 pad_41a0[0x10fc0 - 0x41a0];
 };
 typedef char check_McSaveBuf_field_2444[(offsetof(McSaveBuf, field_2444) == 0x2444) ? 1 : -1];

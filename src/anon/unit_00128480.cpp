@@ -287,7 +287,7 @@ void vec4_copy_normalize(const QWord* fwd, const QWord* up, QWord* out) {  // ve
 
 // 00128e98 (was src/anon/batch_w1888_nsa.cpp)
 namespace n00128e98 {
-// kn__MotionPrototype0__getCnsPos: bone midpoint helper (MotCtx/MotPose, see func_0012d728).
+// kn__MotionPrototype0__getCnsPos: bone midpoint helper (MotCtx/MotPose, see kn_motion_prototype0_eval_joints_2).
 struct W1888eV {
     f32 x, y, z, w;
     W1888eV() {}
@@ -655,10 +655,10 @@ void fmatrix_set_identity(M129960*) asm("fmatrix_set_identity");
 /*TARGET 00129960*/
 /* Re-orthonormalize a matrix's rotation rows, keeping each row's length;
    when the x row is nearly vertical, rebuild the basis around an up axis. */
-void func_00129960(const M129960* src, M129960* dst) asm("func_00129960");
+void fmatrix_snap_x_axis_vertical(const M129960* src, M129960* dst) asm("fmatrix_snap_x_axis_vertical");
 /* Re-orthonormalize a matrix's rotation rows, keeping each row's length;
    when the x row is nearly vertical, rebuild the basis around an up axis. */
-void func_00129960(const M129960* src, M129960* dst)
+void fmatrix_snap_x_axis_vertical(const M129960* src, M129960* dst)
 {
     V129960 x(src->r[0]);
     V129960 y(src->r[1]);
@@ -688,7 +688,7 @@ void func_00129960(const M129960* src, M129960* dst)
 
 // 00129c38 (was src/anon/batch_w1658_nsa.cpp)
 namespace n00129c38 {
-// Motion joint solver with per-joint scale (sibling of func_0012d728, which is the
+// Motion joint solver with per-joint scale (sibling of kn_motion_prototype0_eval_joints_2, which is the
 // same solver without scale). Types are a copy of batch_w1659_nsa.cpp's, kept in
 // namespace mot1 so the two files do not clash; MotCtx gains the accumulated
 // scale array (0x14) and MotBone its rest scale (0x10).
@@ -941,12 +941,12 @@ u32 FMatrix_rotateX(MotMtx*, f32) asm("_ZN2kn7FMatrix7rotateXEf");
 void FMatrix_rotateXYZ(MotMtx*, MotVec*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
 void fmatrix_to_euler_nearest(MotMtx*, MotVec*) asm("fmatrix_to_euler_nearest");
 void gm__GRID__draw(MotVec*, MotVec*, s32, f32, f32, MotMtx*, MotMtx*, f32, f32, MotVec*) asm("gm__GRID__draw");
-void func_00128040(MotCtx*, void*, MotVec*, MotVec*) asm("func_00128040");
+void kn_motion_apply_joint_limit(MotCtx*, void*, MotVec*, MotVec*) asm("kn_motion_apply_joint_limit");
 void vec4_copy_normalize(MotVec*, MotVec*, MotMtx*) asm("vec4_copy_normalize");
 void kn__MotionPrototype0__getCnsPos(MotCtx*, MotPose*, u32, u32, MotVec*, MotMtx*, MotVec*) asm("kn__MotionPrototype0__getCnsPos");
 void kn__MotionPrototype0__getCnsPos_2(MotCtx*, MotPose*, MotConstraint*, MotVec*, MotMtx*, MotVec*) asm("kn__MotionPrototype0__getCnsPos_2");
 f32 kn__MotionPrototype0__evalExpression(MotCtx*, MotPose*, u16) asm("kn__MotionPrototype0__evalExpression");
-void func_00129960(MotMtx*, MotMtx*) asm("func_00129960");
+void fmatrix_snap_x_axis_vertical(MotMtx*, MotMtx*) asm("fmatrix_snap_x_axis_vertical");
 s32 dk__Octree__intersectLineIk(MotVec*, MotVec*) asm("dk__Octree__intersectLineIk");
 static inline MotBone* motRest(MotHeader* m, s32 i) {
     return (MotBone*)((u8*)m + m->restOff) + (i - m->boneCount);
@@ -991,7 +991,7 @@ static inline void motIK2(MotVec* a, MotVec* b, f32 l1, f32 l2, MotMtx* m1, MotM
 static inline void motIK1(MotVec* a, MotVec* b, f32 l1, MotMtx* m1, f32& r1, MotVec* pole) {
     gm__GRID__draw(a, b, 0, l1, 0.0f, m1, 0, r1, 0.0f, pole);
 }
-static inline void motLimit(MotCtx* ctx, void* lim, MotVec v, MotVec* io) { func_00128040(ctx, lim, &v, io); }
+static inline void motLimit(MotCtx* ctx, void* lim, MotVec v, MotVec* io) { kn_motion_apply_joint_limit(ctx, lim, &v, io); }
 static inline bool motIsEndType(s32 t) {
     switch (t) {
     case 0: case 1: case 5:
@@ -1000,8 +1000,8 @@ static inline bool motIsEndType(s32 t) {
     return false;
 }
 /*TARGET 00129c38*/
-void func_00129c38(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, MotEnt* ents) asm("func_00129c38");
-void func_00129c38(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, MotEnt* ents) {
+void kn_motion_prototype0_eval_joints(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, MotEnt* ents) asm("kn_motion_prototype0_eval_joints");
+void kn_motion_prototype0_eval_joints(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, MotEnt* ents) {
     MotMtx m0;
     MotMtx m40;
     MotVec v80;
@@ -1344,7 +1344,7 @@ void func_00129c38(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                 if (parent >= 0) {
                     MotMtx s;
                     m40 = *motWorld(ctx, pose, parent);
-                    func_00129960(motWorld(ctx, pose, parent), &s);
+                    fmatrix_snap_x_axis_vertical(motWorld(ctx, pose, parent), &s);
                     v80 = *motWorld(ctx, pose, parent) * m.r[3];
                     m40.inverse();
                     motRot3(&v110, m40 * s, &tgt->pos);
@@ -1375,7 +1375,7 @@ void func_00129c38(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
 
 // 0012d728 (was src/anon/batch_w1659_nsa.cpp)
 namespace n0012d728 {
-// Motion joint solver, second variant (sibling of func_00129c38).
+// Motion joint solver, second variant (sibling of kn_motion_prototype0_eval_joints).
 // Per joint: expression channels, constraint scan, then one of
 //   - 0x200000: plain local rotation (optional rebuild from rot)
 //   - mode 1: one-bone IK, mode 2/3: two-bone IK (with optional ground entities)
@@ -1610,12 +1610,12 @@ u32 FMatrix_rotateX(MotMtx*, f32) asm("_ZN2kn7FMatrix7rotateXEf");
 void FMatrix_rotateXYZ(MotMtx*, MotVec*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
 void fmatrix_to_euler_nearest(MotMtx*, MotVec*) asm("fmatrix_to_euler_nearest");
 void gm__GRID__draw(MotVec*, MotVec*, s32, f32, f32, MotMtx*, MotMtx*, f32, f32, MotVec*) asm("gm__GRID__draw");
-void func_00128040(MotCtx*, void*, MotVec*, MotVec*) asm("func_00128040");
+void kn_motion_apply_joint_limit(MotCtx*, void*, MotVec*, MotVec*) asm("kn_motion_apply_joint_limit");
 void vec4_copy_normalize(MotVec*, MotVec*, MotMtx*) asm("vec4_copy_normalize");
 void kn__MotionPrototype0__getCnsPos(MotCtx*, MotPose*, u32, u32, MotVec*, MotMtx*, MotVec*) asm("kn__MotionPrototype0__getCnsPos");
 void kn__MotionPrototype0__getCnsPos_2(MotCtx*, MotPose*, MotConstraint*, MotVec*, MotMtx*, MotVec*) asm("kn__MotionPrototype0__getCnsPos_2");
 f32 kn__MotionPrototype0__evalExpression(MotCtx*, MotPose*, u16) asm("kn__MotionPrototype0__evalExpression");
-void func_00129960(MotMtx*, MotMtx*) asm("func_00129960");
+void fmatrix_snap_x_axis_vertical(MotMtx*, MotMtx*) asm("fmatrix_snap_x_axis_vertical");
 s32 dk__Octree__intersectLineIk(MotVec*, MotVec*) asm("dk__Octree__intersectLineIk");
 static inline MotBone* motRest(MotHeader* m, s32 i) {
     return (MotBone*)((u8*)m + m->restOff) + (i - m->boneCount);
@@ -1653,7 +1653,7 @@ static inline void motIK2(MotVec* a, MotVec* b, f32& l1, f32& l2, MotMtx* m1, Mo
 static inline void motIK1(MotVec* a, MotVec* b, f32& l1, MotMtx* m1, f32& r1, MotVec* pole) {
     gm__GRID__draw(a, b, 0, l1, 0.0f, m1, 0, r1, 0.0f, pole);
 }
-static inline void motLimit(MotCtx* ctx, void* lim, MotVec v, MotVec* io) { func_00128040(ctx, lim, &v, io); }
+static inline void motLimit(MotCtx* ctx, void* lim, MotVec v, MotVec* io) { kn_motion_apply_joint_limit(ctx, lim, &v, io); }
 static inline bool motIsEndType(s32 t) {
     switch (t) {
     case 0: case 1: case 5:
@@ -1662,8 +1662,8 @@ static inline bool motIsEndType(s32 t) {
     return false;
 }
 /*TARGET 0012d728*/
-void func_0012d728(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, MotEnt* ents) asm("func_0012d728");
-void func_0012d728(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, MotEnt* ents) {
+void kn_motion_prototype0_eval_joints_2(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, MotEnt* ents) asm("kn_motion_prototype0_eval_joints_2");
+void kn_motion_prototype0_eval_joints_2(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, MotEnt* ents) {
     MotMtx m0;
     MotMtx m40;
     MotVec v80;
@@ -1973,7 +1973,7 @@ void func_0012d728(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, Mot
                 if (parent >= 0) {
                     MotMtx s;
                     m40 = *motWorld(ctx, pose, parent);
-                    func_00129960(motWorld(ctx, pose, parent), &s);
+                    fmatrix_snap_x_axis_vertical(motWorld(ctx, pose, parent), &s);
                     v80 = *motWorld(ctx, pose, parent) * m.r[3];
                     m40.inverse();
                     motRot3(&v110, m40 * s, &tgt->pos);

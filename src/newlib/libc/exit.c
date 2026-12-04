@@ -2,7 +2,7 @@
  * Linked unit 0x2fd348-0x2fd3d0. Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. newlib, Copyright (c) 1990 The Regents of the University of California (BSD license). */
 #include "newlib.h"
-asm("_exit = func_001002a0");
+asm("_exit = crt0_exit");
 void _exit(int) __attribute__((noreturn));
 
 void exit(int code)

@@ -445,7 +445,7 @@ u32 func_002b81ec(void* a) { return 0; }
 namespace n002b8214 {
 /*TARGET 002b8214*/
 // ---- 002b8214
-s32 func_002b8214(s32 a) asm("func_002b8214");
+s32 ssl_stub_return_zero(s32 a) asm("ssl_stub_return_zero");
 // ---- 002b8214
-s32 func_002b8214(s32 a) { return 0; }
+s32 ssl_stub_return_zero(s32 a) { return 0; }
 }  // namespace n002b8214

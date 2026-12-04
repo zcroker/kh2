@@ -20,13 +20,13 @@ struct O208 { u8 pad[16]; u8* items; u8* b; u8* c; s32 n; u16 f32; };
 struct A208 { u8 pad[30]; u16 max; u16 delay; };
 extern u32 D_01d9ea9c asm("D_01d9ea9c");
 extern u8* D_01d9e6e0 asm("D_01d9e6e0");
-void func_00208298(O208*, A208*, u8*, u32, u8*) asm("func_00208298");
-void func_00207350(O208*, A208*, u32, u8*, u8*, u8*) asm("func_00207350");
+void megabirth_model_calc(O208*, A208*, u8*, u32, u8*) asm("megabirth_model_calc");
+void megabirth_model_birth(O208*, A208*, u32, u8*, u8*, u8*) asm("megabirth_model_birth");
 /*TARGET 002086e0*/
 // Updates spawn slots: live ones tick, free ones spawn after the delay (up to max per call).
-void func_002086e0(O208* o, A208* a, u32 arg) asm("func_002086e0");
+void megabirth_model_update(O208* o, A208* a, u32 arg) asm("megabirth_model_update");
 // Updates spawn slots: live ones tick, free ones spawn after the delay (up to max per call).
-void func_002086e0(O208* o, A208* a, u32 arg) {
+void megabirth_model_update(O208* o, A208* a, u32 arg) {
     s32 cnt = 0;
     u8* it = o->items;
     u8* b = o->b;
@@ -37,9 +37,9 @@ void func_002086e0(O208* o, A208* a, u32 arg) {
     o->f32++;
     for (s32 i = 0; i < n; i++) {
         if (*(u16*)(it + 64)) {
-            func_00208298(o, a, it, arg, c);
+            megabirth_model_calc(o, a, it, arg, c);
         } else if (a->delay <= o->f32 && cnt < a->max) {
-            func_00207350(o, a, arg, it, b, c);
+            megabirth_model_birth(o, a, arg, it, b, c);
             cnt++;
         }
         if (b) b += 64;
@@ -58,8 +58,8 @@ extern u8* D_01d9e6e4 asm("D_01d9e6e4");
 u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void memset(u8*, s32, s32) asm("_Z6memsetjjjj");
 void sceVu0Normalize(EmH*, EmH*) asm("sceVu0Normalize");
-s32 func_00207308(EmH*, u8*) asm("func_00207308");
-void func_002086e0(EmH*, u8*, u8*) asm("func_002086e0");
+s32 megabirth_model_can_update(EmH*, u8*) asm("megabirth_model_can_update");
+void megabirth_model_update(EmH*, u8*, u8*) asm("megabirth_model_update");
 void func_00208828(u8* base, u8* d, CtxG* c) asm("func_00208828");
 void func_00208828(u8* base, u8* d, CtxG* c) {
     EmH* e = (EmH*)(base + c->off[2] + 160);
@@ -82,7 +82,7 @@ void func_00208828(u8* base, u8* d, CtxG* c) {
         *(s32*)&e->v[3] = 0;
         sceVu0Normalize(e, e);
     }
-    if (func_00207308(e, d)) { void (*f)(EmH*, u8*, u8*) = func_002086e0; f(e, d, w); }
+    if (megabirth_model_can_update(e, d)) { void (*f)(EmH*, u8*, u8*) = megabirth_model_update; f(e, d, w); }
 }
 }  // namespace n00208828
 

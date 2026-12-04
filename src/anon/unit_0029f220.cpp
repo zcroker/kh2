@@ -23,12 +23,12 @@ void func_00287cc0(s32) asm("func_00287cc0");
 s32 func_00287cd0() asm("func_00287cd0");
 void func_00287da0() asm("func_00287da0");
 s32 Tz__MenuBase__PadSE(s32, s32, s32, void*, s32) asm("Tz__MenuBase__PadSE");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void global_zero_4dwords() asm("global_zero_4dwords");
 s32 func_00288040() asm("func_00288040");
 s32 func_002891e8(void*) asm("func_002891e8");
 s32 func_00289310(void*) asm("func_00289310");
-s32 func_00289380(void*) asm("func_00289380");
+s32 select_update_input(void*) asm("select_update_input");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 void func_0028af18(void*, s32) asm("func_0028af18");
 s32 func_0028b038(void*) asm("func_0028b038");
@@ -43,13 +43,13 @@ extern char D_002a0518[] asm("D_002a0518");
 /*TARGET 0029f220*/
 void Tz__JmAnsem__CtrlTop(void) asm("Tz__JmAnsem__CtrlTop");
 void Tz__JmAnsem__CtrlTop(void) {
-    s32 sel = func_00289380(D_0035f200);
+    s32 sel = select_update_input(D_0035f200);
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
         if (Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (sel != -1) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 Tz__JmAnsem__LeaveAll();
             }
             return;
@@ -154,7 +154,7 @@ struct RD { s8 x0; s8 x1; s8 x2; s8 x3; u16 x4; s8 items[1]; };
 extern RD* D_0035f5d0 asm("D_0035f5d0");
 s32 yi_cr(void*) asm("func_0023aa78");
 s32 func_00192048(u32) asm("func_00192048");
-s32 func_00192b80(s32) asm("func_00192b80");
+s32 YS__MESSAGE__count_lines(s32) asm("YS__MESSAGE__count_lines");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void Tz__Select__SetSelectTop(s32, s32) asm("Tz__Select__SetSelectTop");
@@ -211,7 +211,7 @@ void Tz__JmAnsem__SetupInfo(void) {
     Ent2* e = obj4_entry_by_index(D_0035f5d0->items[sp]);
     D_0035f5d0->x4 = e->x4;
     D_0035f5d0->x2 = yi_cr(seq + 24);
-    D_0035f5d0->x1 = func_00192b80(func_00192048(e->x4));
+    D_0035f5d0->x1 = YS__MESSAGE__count_lines(func_00192048(e->x4));
     c->x198 = func_00192048(e->x2);
     s8 v = D_0035f5d0->x1;
     if (v >= 10) pg = v - 8;

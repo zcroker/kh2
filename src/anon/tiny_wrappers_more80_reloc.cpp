@@ -29,14 +29,14 @@ u32 dk__OctCollFile__getPolygon(u32, u32, u32, u32);
 u32 dk__OctCollFile__getPlane(u32, u32, u32, u32);
 u32 dk__OctCollFile__getVertex(u32, u32, u32, u32);
 u32 dk__OctCollFile__getBoundingBox(u32, u32, u32, u32);
-u32 func_00146e70(u32, u32, u32, u32);
+u32 dk_octdrawfile_set_sky_object(u32, u32, u32, u32);
 u32 dk__OctDrawFile__insertDrawObject(u32, u32, u32, u32);
 u32 func_00149370(u32, u32, u32, u32);
 u32 dk__MapFile__setMapFile(u32, u32, u32, u32);
 u32 dk__Fade__update(u32, u32, u32, u32);
 u32 func_0014b248(u32, u32, u32, u32);
 u32 func_00170518(u32, u32, u32, u32);
-u32 func_00189028(u32, u32, u32, u32);
+u32 YS__SAVERAM_BATTLE__set_partram(u32, u32, u32, u32);
 u32 YS__MISSION__complete(u32, u32, u32, u32);
 u32 YS__PRIORITYTARGET__clear(u32, u32, u32, u32);
 u32 offset_table_get_or_default(u32, u32, u32, u32);
@@ -175,7 +175,7 @@ u32 dk__Octree__insertDrawObject(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143398
 
 u32 state_set_slot(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001433c0: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_001434d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001434d0: definition moved into src/anon/unit_00142c90.cpp
+u32 dk_octree_get_bounding_box(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001434d0: definition moved into src/anon/unit_00142c90.cpp
 
 u32 dk__Octree__getPolygon(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143ea8: definition moved into src/anon/unit_00142c90.cpp
 
@@ -235,16 +235,16 @@ u32 pppDrawMatrix(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001eb2a0: definition mo
 
 u32 pppDrawMatrixLoop(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001f0400: definition moved into src/anon/unit_001ef780.cpp
 
-u32 func_0023f7e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f7e0: definition moved into src/anon/unit_0023f5b8.cpp
+u32 layfile_construct(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f7e0: definition moved into src/anon/unit_0023f5b8.cpp
 
 u32 func_0023f800(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f800: definition moved into src/anon/unit_0023f5b8.cpp
 
 
 u32 Tz__CmGra__Setup(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0027db28: definition moved into src/anon/unit_0027d2e8.cpp
 
-u32 func_00280420(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00280420: definition moved into src/anon/unit_0027f2b0.cpp
+u32 format_gumi_advice_path(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00280420: definition moved into src/anon/unit_0027f2b0.cpp
 
-u32 func_002ba810(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba810: definition moved into src/anon/unit_002b9ab8.cpp
+u32 se_bank_lookup_loaded_default(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba810: definition moved into src/anon/unit_002b9ab8.cpp
 
 u32 sound_stream_fade(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bd760: definition moved into src/anon/unit_002bc978.cpp
 

@@ -45,8 +45,8 @@ void kn__Motion__clearIKAdjustResult(void*) asm("kn__Motion__clearIKAdjustResult
 void kn__MotionPrototype0__setConstantValue(Obj*, Arg*) asm("kn__MotionPrototype0__setConstantValue");
 void kn__MotionPrototype0__setFcurveValue(Obj*, Arg*, f32) asm("kn__MotionPrototype0__setFcurveValue");
 void kn__MotionPrototype0__setConstraintActivation(Obj*, f32) asm("kn__MotionPrototype0__setConstraintActivation");
-void func_0012d728(Obj*, Arg*, Mtx*, void*, void*) asm("func_0012d728");
-void func_00129c38(Obj*, Arg*, Mtx*, void*, void*) asm("func_00129c38");
+void kn_motion_prototype0_eval_joints_2(Obj*, Arg*, Mtx*, void*, void*) asm("kn_motion_prototype0_eval_joints_2");
+void kn_motion_prototype0_eval_joints(Obj*, Arg*, Mtx*, void*, void*) asm("kn_motion_prototype0_eval_joints");
 /*TARGET 00130d28*/
 void kn__MotionPrototype0__calc(Obj* o, Arg* a, const Mtx* mtx, void* p3, void* p4, f32 t) asm("kn__MotionPrototype0__calc");
 void kn__MotionPrototype0__calc(Obj* o, Arg* a, const Mtx* mtx, void* p3, void* p4, f32 t) {
@@ -62,8 +62,8 @@ void kn__MotionPrototype0__calc(Obj* o, Arg* a, const Mtx* mtx, void* p3, void* 
     CopyMtx(&m, mtx);
     ScaleRow(r1, -1.0f);
     ScaleRow(r2, -1.0f);
-    if (o->cam->type == 1) func_0012d728(o, a, &m, p3, p4);
-    else func_00129c38(o, a, &m, p3, p4);
+    if (o->cam->type == 1) kn_motion_prototype0_eval_joints_2(o, a, &m, p3, p4);
+    else kn_motion_prototype0_eval_joints(o, a, &m, p3, p4);
 }
 }  // namespace n00130d28
 

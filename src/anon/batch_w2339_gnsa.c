@@ -16,7 +16,7 @@ struct Pt208298 {
     f32 f144, f148, f152, f156, f160, f164, f168; u8 b172, b173, b174;
 };
 struct Cf208298 { f32 x, y, z, w, vx, vy, vz, vw; };
-void func_00208298(f32* wind, Pr208298* p, Pt208298* pt, u8* col, Cf208298* cf)
+void megabirth_model_calc(f32* wind, Pr208298* p, Pt208298* pt, u8* col, Cf208298* cf)
 {
     s32 alpha = col[11];
     s32 i;

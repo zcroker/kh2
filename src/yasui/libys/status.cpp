@@ -61,20 +61,20 @@ s32 YS__OBJ__is_kinoko(u8*);
 s32 CanOpenCampMenu_191e40() asm("_ZN2YS8PROGRESS15CanOpenCampMenuEv");
 
 void YS__STATUS__Init(s32 v);
-void func_00191bf0(f32 x);
-void func_00191c30(f32 a);
+void YS__STATUS__SetLockOnRatio(f32 x);
+void YS__STATUS__SetLockOutRange(f32 a);
 s32 YS__STATUS__CheckBattleMode(void);
 void YS__STATUS__CheckEnemy(void);
 void u_tail0_001917d0(void) asm("_Z16u_tail0_001917d0v");
 
-void func_00191758(void) {
+void YS__STATUS__Reset(void) {
     D_0034f240.bits = 0;
     YS__STATUS__Init(0);
     f32 a = 1.0f;
     D_01c61960 = 0;
     D_01c6195c = 30.0f;
     D_01c61964 = a;
-    func_00191bf0(a);
+    YS__STATUS__SetLockOnRatio(a);
 }
 
 }
@@ -132,7 +132,7 @@ void STATUS::CageOn() { YS__STATUS__Init(2); }
 
 extern "C" {
 
-void func_001919a8(void) {
+void YS__STATUS__ResetMode(void) {
     YS__STATUS__Init(0);
     D_01c61960 = 0;
     u_tail0_001917d0();
@@ -166,7 +166,7 @@ out:
     return r;
 }
 
-s32 func_00191ab8(void) {
+s32 ys_party_has_unequipped_weapon(void) {
     s32 i, j;
     for (i = 0; i < 3; i++) {
         u8* p = func_00176b20(i);
@@ -201,9 +201,9 @@ f32 func_00191b70() {
     return s;
 }
 
-void func_00191bf0(f32 x) {
+void YS__STATUS__SetLockOnRatio(f32 x) {
     D_01c61968 = x;
-    func_00191c30(*(f32*)(D_00352130 + 80) * x);
+    YS__STATUS__SetLockOutRange(*(f32*)(D_00352130 + 80) * x);
 }
 
 }
@@ -214,7 +214,7 @@ f32 STATUS::GetLockOnRatio() { return D_01c61968; }
 
 }  // namespace YS
 
-extern "C" void func_00191c30(f32 a) { D_01c6196c = a; }
+extern "C" void YS__STATUS__SetLockOutRange(f32 a) { D_01c6196c = a; }
 
 namespace YS {
 
@@ -260,7 +260,7 @@ void YS__STATUS__CheckEnemy(void) {
 }
 
 s32 YS__STATUS__IsDisableCampMenu() {
-    if (func_00191ab8() || YS__MUTEX__is_lock(D_00351ec0, 0) || !CanOpenCampMenu_191e40()) return 1;
+    if (ys_party_has_unequipped_weapon() || YS__MUTEX__is_lock(D_00351ec0, 0) || !CanOpenCampMenu_191e40()) return 1;
     P191e40* p = (P191e40*)D_0034e948;
     if (!YS__OBJ__is_exist((u8*)p) || p->state == 12 || (p->flags & 0x4000)) return 1;
     return YS__MAGIC__IsFriendCasting() != 0;

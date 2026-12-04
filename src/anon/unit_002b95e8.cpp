@@ -119,10 +119,10 @@ void* ssl_all_voice_stop() { return ssl_send_command(1, 24); }
 // 002b99a0 (was src/anon/batch_w200_O0.cpp)
 namespace n002b99a0 {
 extern u32 D_01e2a3c0 asm("D_01e2a3c0");
-u32 ctarget_002b99a0() asm("_Z16ctarget_002b99a0jjjj");
+u32 ssl_get_1e2a3c0() asm("_Z15ssl_get_1e2a3c0jjjj");
 /*TARGET 002b99a0*/
-u32 ctarget_002b99a0() asm("_Z16ctarget_002b99a0jjjj");
-u32 ctarget_002b99a0() { return D_01e2a3c0; }
+u32 ssl_get_1e2a3c0() asm("_Z15ssl_get_1e2a3c0jjjj");
+u32 ssl_get_1e2a3c0() { return D_01e2a3c0; }
 }  // namespace n002b99a0
 
 // 002b99c8 (was src/anon/batch_w205_O0.cpp)

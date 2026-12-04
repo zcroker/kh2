@@ -175,6 +175,6 @@ void func_00104210(s32 a) {
 }
 
 void func_00104278(u8 a) { D_0032ba88 = a; }
-u32 func_00104288(void) { return D_0032ba74; }
+u32 gumibattle_get_allocator(void) { return D_0032ba74; }
 
 }

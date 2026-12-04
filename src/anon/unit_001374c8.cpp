@@ -169,8 +169,8 @@ void dk__TREASURE_BOX_INFO__update(u8* p)
 namespace n00137840 {
 void dk__TREASURE_INFO_BASE__init(...) asm("dk__TREASURE_INFO_BASE__init");
 u32 func_0023aa98(...) asm("func_0023aa98");
-void func_00137840(u32 a0, u32 a1) asm("_Z13func_00137840jj");
-void func_00137840(u32 a0, u32 a1) {
+void dk_treasure_box_info_init(u32 a0, u32 a1) asm("_Z25dk_treasure_box_info_initjj");
+void dk_treasure_box_info_init(u32 a0, u32 a1) {
     u32 s0 = a0;
     f32 f12 = 0.0f;
     ((void(*)(u32, u32, u32, u32, f32))dk__TREASURE_INFO_BASE__init)(a0, 76, a1, 0xFFFFFFFFu, f12);
@@ -343,7 +343,7 @@ struct W1622A : W1622Base {
     f32 f180;
     u32 f184[4];
     u8 p, q;
-    W1622A& operator=(const W1622A&) asm("func_0031a1a0");
+    W1622A& operator=(const W1622A&) asm("treasure_record_operator_assign");
 };
 struct W1622Sub : W1622Base0 { u32 x, y; } __attribute__((aligned(8)));
 struct W1622Blk { u32 vt; u8 body[412]; W1622Blk& operator=(const W1622Blk&) asm("memcpy_unaligned"); } __attribute__((aligned(16)));
@@ -393,7 +393,7 @@ struct W1622Mgr {
     W1622Ring<W1622Item2, 16> q2;
 };
 void dk__TREASURE_BOX_INFO__init(W1622Item1*, u32, u32) asm("dk__TREASURE_BOX_INFO__init");
-void func_00137840(W1622Item2*, u32*) asm("func_00137840");
+void dk_treasure_box_info_init(W1622Item2*, u32*) asm("dk_treasure_box_info_init");
 s32 func_00139d78(void*) asm("func_00139d78");
 void dk__TREASURE_INFO__update(W1622Mgr* m) asm("dk__TREASURE_INFO__update");
 void dk__TREASURE_INFO__update(W1622Mgr* m) {
@@ -412,7 +412,7 @@ void dk__TREASURE_INFO__update(W1622Mgr* m) {
     if (!m->q2.empty()) {
         W1622Item2* cur = &m->q2.front();
         if (m->f2.busy() == true) {
-            func_00137840(cur, cur->tail);
+            dk_treasure_box_info_init(cur, cur->tail);
             m->f2.clearBusy();
             if (m->f2.more() == true) cur->rate = 0;
         } else if (!func_00139d78(cur)) {

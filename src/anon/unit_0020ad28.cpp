@@ -25,7 +25,7 @@ u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void memset(u8*, s32, s32) asm("_Z6memsetjjjj");
 void sceVu0SubVector(VG*, VG*, VG*) asm("sceVu0SubVector");
 s32 func_0020a060(EmG*, u8*) asm("_Z13func_0020a060PhS_");
-void func_0020ab48(EmG*, u8*, u8*) asm("func_0020ab48");
+void megabirth_filter_update(EmG*, u8*, u8*) asm("megabirth_filter_update");
 void func_0020ad28(u8* base, u8* d, CtxG* c) asm("func_0020ad28");
 void func_0020ad28(u8* base, u8* d, CtxG* c) {
     u8* b = base + c->off[2];
@@ -62,7 +62,7 @@ void func_0020ad28(u8* base, u8* d, CtxG* c) {
             else e->f12 = 1.0f;
         }
     }
-    if (e->on) func_0020ab48(e, d, w);
+    if (e->on) megabirth_filter_update(e, d, w);
 }
 }  // namespace n0020ad28
 
@@ -290,8 +290,8 @@ f32 vu_const_5f_b(void) {  // vu_const_5f_b
 // 0020b458 (was src/anon/auto80_199_queue.cpp)
 namespace n0020b458 {
 /*TARGET 0020b458*/
-s32 func_0020b458(u32 a0) asm("_Z13func_0020b458j");
-s32 func_0020b458(u32 a0) {
+s32 megabirth_model_filter_rand_spread_s8(u32 a0) asm("_Z37megabirth_model_filter_rand_spread_s8j");
+s32 megabirth_model_filter_rand_spread_s8(u32 a0) {
     u32 s0 = a0 & 0xff;
     f32 f20 = (f32)(s32)(s0 << 1);
     f32 f0 = vu_const_5f_b(a0);  // vu_const_5f_b

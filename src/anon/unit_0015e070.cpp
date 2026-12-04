@@ -160,7 +160,7 @@ void dk__SpotBlend__draw(Owner15e070* o)
 namespace n15e3b8 {
 extern u8 D_0034c6e0[] asm("D_0034c6e0");
 void rect_sprite_ctor_base(u8*) asm("rect_sprite_ctor_base");
-void func_0014c050(u8*) asm("func_0014c050");
+void rect_sprite_create_packet_2(u8*) asm("rect_sprite_create_packet_2");
 void func_0014b610(u8*, u64) asm("func_0014b610");
 void func_0014b608(u8*, u64) asm("func_0014b608");
 void func_0014b5e0(u8*, u64) asm("func_0014b5e0");
@@ -176,7 +176,7 @@ void dk__SpotBlend__SpotBlend(u8* p) {
     *(u32*)p = (u32)D_0034c6e0;
     u8* a = p + 144;
     rect_sprite_ctor_base(a);
-    func_0014c050(p + 416);
+    rect_sprite_create_packet_2(p + 416);
     *(u32*)(p + 1200) = 0;
     func_0014b610(a, 0x131000070ULL);
     func_0014b608(a, 0x00ffffff00080140ULL);
@@ -197,7 +197,7 @@ void dk__SpotBlend__SpotBlend(u8* p) {
 namespace n15e4e0 {
 void func_0014b208(u32, u32, u32) asm("func_0014b208");
 void rect_sprite_ctor_base(u32) asm("rect_sprite_ctor_base");
-void func_0014c050(u32) asm("func_0014c050");
+void rect_sprite_create_packet_2(u32) asm("rect_sprite_create_packet_2");
 void func_0014b610(u32, u64) asm("func_0014b610");
 void func_0014b608(u32, u64) asm("func_0014b608");
 void func_0014b5e0(u32, u32) asm("func_0014b5e0");
@@ -218,7 +218,7 @@ void gm__SPRITEFROM3D__draw_common(u32 p) {
     s1 = p + 144;
     rect_sprite_ctor_base(s1);
     s2 = p + 416;
-    func_0014c050(s2);
+    rect_sprite_create_packet_2(s2);
     *(u32*)(p + 1200) = 0;
     func_0014b610(s1, 0x131000070ULL);
     func_0014b608(s1, 0x00ffffff00080140ULL);
@@ -272,7 +272,7 @@ void gm__FRAMEBUFFER__Init(u8* p) asm("gm__FRAMEBUFFER__Init");
 void gm__FRAMEBUFFER__Init(u8* p) {
     *(u32*)(p + 4) = 0;
     *(u32*)p = (u32)D_0034c6c8;
-    func_0014c050(p + 80);
+    rect_sprite_create_packet_2(p + 80);
     *(u32*)(p + 864) = 0;
     func_0014b610(D_004f3820, 0x131000070ULL);
     func_0014b608(D_004f3820, 0x80140);
@@ -297,7 +297,7 @@ void dk__ModelSprite__ModelSprite(u32 p) {
     *(u32*)(p + 4) = 0;
     *(u32*)p = (u32)D_0034c6c8;
     s2 = p + 80;
-    func_0014c050(s2);
+    rect_sprite_create_packet_2(s2);
     *(u32*)(p + 864) = 0;
     g = (u32)D_004f3820;
     func_0014b610(g, 0x131000070ULL);
@@ -317,12 +317,12 @@ void dk__ModelSprite__ModelSprite(u32 p) {
 
 // 0x15eaf8: static init of the file-static rect at 0x4f3820, with its I (0x15eb68) and D (0x15eb88) stubs.
 namespace n15eaf8 {
-void func_0014c050(void*) asm("func_0014c050");
+void rect_sprite_create_packet_2(void*) asm("rect_sprite_create_packet_2");
 extern u8 D_004f3820[] asm("D_004f3820");
 extern void* D_00348698[] asm("D_00348698");
 void unit_0015e070__static_init_and_destroy(u32 a, u32 b, u32, u32) asm("_Z38unit_0015e070__static_init_and_destroyjjjj");
 void unit_0015e070__static_init_and_destroy(u32 a, u32 b, u32, u32) {
-    if (b == 0xffff && a == 1) func_0014c050(D_004f3820);
+    if (b == 0xffff && a == 1) rect_sprite_create_packet_2(D_004f3820);
     if (b == 0xffff && a == 0) *(void***)D_004f3820 = D_00348698;
 }
 u32 sid_0015eaf8(u32, u32, u32, u32) asm("_Z38unit_0015e070__static_init_and_destroyjjjj");

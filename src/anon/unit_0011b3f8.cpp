@@ -67,8 +67,8 @@ struct NM269 {
 void fmatrix_set_identity(f32*) asm("fmatrix_set_identity");
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
-void func_0011b408(f32* m, const QV269* a) asm("func_0011b408");
-void func_0011b408(f32* m, const QV269* a) {
+void fmatrix_from_axis_angle_2(f32* m, const QV269* a) asm("fmatrix_from_axis_angle_2");
+void fmatrix_from_axis_angle_2(f32* m, const QV269* a) {
     fmatrix_set_identity(m);
     QV269 v;
     v = *a;

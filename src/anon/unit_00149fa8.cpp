@@ -121,38 +121,38 @@ u8 LoopDemo_isLoopDemo(void) {
     return D_00349268;
 }
 
-void func_0014a238(void) asm("func_0014a238");
-void func_0014a238(void) { D_00349269 = 1; }
+void softreset_task_request_stop(void) asm("softreset_task_request_stop");
+void softreset_task_request_stop(void) { D_00349269 = 1; }
 void zero_global_byte_b(void) asm("zero_global_byte_b");
 void zero_global_byte_b(void) { D_00349269 = 0; }
-u8 func_0014a258(void) asm("func_0014a258");
-u8 func_0014a258(void) { return D_00349269; }
+u8 softreset_task_stop_requested(void) asm("softreset_task_stop_requested");
+u8 softreset_task_stop_requested(void) { return D_00349269; }
 
-s32 func_002b99a0(void) asm("func_002b99a0");
+s32 ssl_get_1e2a3c0(void) asm("ssl_get_1e2a3c0");
 s32 cd_get_last_error(void) asm("cd_get_last_error");
-s32 func_002f79c8(s32) asm("func_002f79c8");
+s32 sceCdDiskReady(s32) asm("sceCdDiskReady");
 void func_00167b08(s32) asm("func_00167b08");
 void func_0014d060(void) asm("func_0014d060");
 
 // 0014a268: reset buttons held
-bool func_0014a268(void) asm("func_0014a268");
-bool func_0014a268(void) { return func_002b99a0() == 1; }
+bool softreset_should_pause(void) asm("softreset_should_pause");
+bool softreset_should_pause(void) { return ssl_get_1e2a3c0() == 1; }
 
 // 0014a290
-bool func_0014a290(void) asm("func_0014a290");
-bool func_0014a290(void) {
+bool softreset_can_resume(void) asm("softreset_can_resume");
+bool softreset_can_resume(void) {
     bool r = 0;
-    if (func_002b99a0() != 1) r = cd_get_last_error() == 0;
+    if (ssl_get_1e2a3c0() != 1) r = cd_get_last_error() == 0;
     return r;
 }
 
 // 0014a2c8
-bool func_0014a2c8(void) asm("func_0014a2c8");
-bool func_0014a2c8(void) { return func_002f79c8(1) == 2; }
+bool cd_disk_is_ready(void) asm("cd_disk_is_ready");
+bool cd_disk_is_ready(void) { return sceCdDiskReady(1) == 2; }
 
 // 0014a2f0: wait one frame
-void func_0014a2f0(void) asm("func_0014a2f0");
-void func_0014a2f0(void) {
+void softreset_wait_frame(void) asm("softreset_wait_frame");
+void softreset_wait_frame(void) {
     func_00167b08(0);
     func_0014d060();
 }
@@ -172,9 +172,9 @@ void func_0014a310(void) {
     s32 loop = 1;
     s32 r = 0;
     do {
-        if (func_0014a258()) return;
-        if (func_0014a268()) reset = 1;
-        if (func_0014a290()) reset = 0;
+        if (softreset_task_stop_requested()) return;
+        if (softreset_should_pause()) reset = 1;
+        if (softreset_can_resume()) reset = 0;
         if (!paused && reset == 1) {
             r = get_global_359e0c();
             Tz__MenuSound__SetPause(1);
@@ -192,18 +192,18 @@ void func_0014a310(void) {
             }
         }
         if (reset) {
-            func_0014a2f0();
+            softreset_wait_frame();
         } else {
             if (D_0034926a) {
                 do {
-                    if (func_0014a2c8()) {
+                    if (cd_disk_is_ready()) {
                         D_0034926a = 0;
                         if (!r) func_0014c9f0(1);
                         movie_sound_pause_request(0);
                         func_00242790();
                         break;
                     }
-                    func_0014a2f0();
+                    softreset_wait_frame();
                 } while (D_0034926a);
             }
             loop = 0;
@@ -215,8 +215,8 @@ extern u32 D_0032b91c asm("D_0032b91c");
 void func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
 
 // 0014a470: start the soft-reset task
-void func_0014a470(void) asm("func_0014a470");
-void func_0014a470(void) {
+void softreset_task_start(void) asm("softreset_task_start");
+void softreset_task_start(void) {
     D_0034926a = 0;
     zero_global_byte_b();
     func_00102788(D_0032b91c, 0, 0x1c908, func_0014a310);

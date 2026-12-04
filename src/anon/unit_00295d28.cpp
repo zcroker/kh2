@@ -166,14 +166,14 @@ namespace n00296168 {
 extern s32 D_0035f200 asm("D_0035f200");
 extern u8 D_00296f28[] asm("D_00296f28");
 extern u16 D_00374758[] asm("D_00374758");
-s32 func_00289380(s32) asm("func_00289380");
+s32 select_update_input(s32) asm("select_update_input");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00287bc0() asm("func_00287bc0");
 s32 Tz__Jiminy__isExistParent() asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl() asm("Tz__Jiminy__isExistSeqTbl");
-void func_00287f90(s32) asm("func_00287f90");
-void func_00295868() asm("func_00295868");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
+void jmreport_leave_on_mode1_2() asm("jmreport_leave_on_mode1_2");
 s32 func_00292630() asm("func_00292630");
 void func_00287c30() asm("func_00287c30");
 void Tz__Jiminy__LoadData(s32) asm("Tz__Jiminy__LoadData");
@@ -214,19 +214,19 @@ void Tz__JmReport__Control(void) asm("Tz__JmReport__Control");
 // 0x00265018: definition moved into src/anon/unit_00264be0.cpp
 
 void Tz__JmReport__Control(void) {
-    s32 r = func_00289380(D_0035f200);
+    s32 r = select_update_input(D_0035f200);
     s32 st = func_00287cd0();
     s32 m = func_00287bc0();
     if (st == 2) {
         if (Tz__Jiminy__isExistParent() != 0 || func_0028acc8(D_0035f200) != 0 || Tz__Jiminy__isExistSeqTbl() != 0) {
             if (r != -1) {
-                func_00287f90(0);
-                func_00295868();
+                menu_pad_mask_add(0);
+                jmreport_leave_on_mode1_2();
             }
             return;
         }
         if (func_00292630() != 0) return;
-        func_00295868();
+        jmreport_leave_on_mode1_2();
         func_00287c30();
         {
             /* sched2 tie: gcc puts li a1 in the jal delay slot; the original keeps m's copy there. */
@@ -424,7 +424,7 @@ void Tz__JmReport__SetupRoxas(void)
 // 002968d8 (was src/anon/batch_w95.cpp)
 namespace n002968d8 {
 extern u32 D_0035f200 asm("D_0035f200");
-s32 func_00289380(u32) asm("func_00289380");
+s32 select_update_input(u32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 void Tz__JmReport__UpdateLoad(void) asm("Tz__JmReport__UpdateLoad");
 s32 func_00289310(u32) asm("func_00289310");
@@ -438,7 +438,7 @@ void func_00287da0(void) asm("func_00287da0");
 /*TARGET 002968d8*/
 void Tz__JmReport__ControlRoxas(void) asm("Tz__JmReport__ControlRoxas");
 void Tz__JmReport__ControlRoxas(void) {
-    s32 sel = func_00289380(D_0035f200);
+    s32 sel = select_update_input(D_0035f200);
     s32 busy = func_00287cd0();
     Tz__JmReport__UpdateLoad();
     if (sel != -1 || func_00289310(D_0035f200)) {
@@ -502,7 +502,7 @@ void Tz__JmReport__LeaveAll(void) asm("_Z22Tz__JmReport__LeaveAllv");
 void Tz__JmReport__LeaveAll(void) {
     if (D_0035f590 != 0) {
         if (func_0023f900(D_0035f58c) != 0) {
-            func_0023fad0(D_0035f58c);
+            layfile_free_data(D_0035f58c);
         }
     }
     func_00293d80(5101);
@@ -807,7 +807,7 @@ void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
 void set_field28_half(s32, s32) asm("set_field28_half");
 void func_0028b1e8_m7050(s32, s32) asm("func_0028b1e8");
 void Tz__JmStory__UpdateNewMark(void) asm("Tz__JmStory__UpdateNewMark");
-void func_002978d0(void) asm("func_002978d0");
+void jmstory_show_help_48d7(void) asm("jmstory_show_help_48d7");
 void func_00287cc0(s32) asm("func_00287cc0");
 /*TARGET 00297050*/
 void Tz__JmStory__Setup(void) asm("Tz__JmStory__Setup");
@@ -873,7 +873,7 @@ void Tz__JmStory__Setup(void)
     set_field28_half(D_0035f200, 10);
     func_0028b1e8_m7050(D_0035f200, 0);
     Tz__JmStory__UpdateNewMark();
-    func_002978d0();
+    jmstory_show_help_48d7();
     func_00287cc0(0);
 }
 }  // namespace n00297050
@@ -895,7 +895,7 @@ u16 func_0023aa78(s32) asm("func_0023aa78");
 s32 func_0023aa58(s32) asm("func_0023aa58");
 Lim* func_001aae68(s32) asm("func_001aae68");
 s32 func_00192048(u16) asm("func_00192048");
-s16 func_00192b80(s32) asm("func_00192b80");
+s16 YS__MESSAGE__count_lines(s32) asm("YS__MESSAGE__count_lines");
 /*TARGET 00297478*/
 void Tz__JmStory__GetStoryInfo(void) asm("Tz__JmStory__GetStoryInfo");
 void Tz__JmStory__GetStoryInfo(void) {
@@ -923,7 +923,7 @@ void Tz__JmStory__GetStoryInfo(void) {
     t = m - d - lim->v;
     if (t < 0) D_0035f594->m -= t;
     for (i = 0; i < D_0035f594->n; i++) {
-        D_0035f594->e[i].val = func_00192b80(func_00192048(D_0035f594->e[i].id));
+        D_0035f594->e[i].val = YS__MESSAGE__count_lines(func_00192048(D_0035f594->e[i].id));
         D_0035f594->e[i].mul = (u16)D_0035f594->e[i].val * D_0035f594->m;
     }
     D_0035f594->z = 0;
@@ -936,13 +936,13 @@ namespace n00297630 {
 
 // ---- f14.cpp
 extern s32 D_0035f200 asm("D_0035f200");
-s32 func_00289380(s32) asm("func_00289380");
+s32 select_update_input(s32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void func_00297010(void) asm("func_00297010");
 s32 func_00292630(void) asm("func_00292630");
 void func_00276690(s32) asm("func_00276690");
@@ -975,13 +975,13 @@ void func_00287cc0(s32) asm("func_00287cc0");
 /*TARGET 00297630*/
 void Tz__JmStory__Control(void) asm("Tz__JmStory__Control");
 void Tz__JmStory__Control(void) {
-    s32 a = func_00289380(D_0035f200);
+    s32 a = select_update_input(D_0035f200);
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
         if (Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (a != -1) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 func_00297010();
             }
             return;
@@ -1047,8 +1047,8 @@ void func_00297878(s32 a0, u32 a1, s32 a2) {
 namespace n002978d0 {
 u32 func_00276c50(u32, u32, u32, u32) asm("_Z13func_00276c50jjjj");
 /*TARGET 002978d0*/
-u32 func_002978d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002978d0jjjj");
-u32 func_002978d0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 jmstory_show_help_48d7(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22jmstory_show_help_48d7jjjj");
+u32 jmstory_show_help_48d7(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00276c50(0x000048d7u, 0x00000000u, a2, a3);
 }
 }  // namespace n002978d0

@@ -69,8 +69,8 @@ namespace n0031ba88 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
 extern u8 D_00348d58 asm("D_00348d58");
 /*TARGET 0031ba88*/
-u32 func_0031ba88(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0031ba88jjjjjjjj");
-u32 func_0031ba88(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 rect_abstract_dtor_delete_b(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z27rect_abstract_dtor_delete_bjjjjjjjj");
+u32 rect_abstract_dtor_delete_b(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_00348d58;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -97,8 +97,8 @@ namespace n0031bab8 {
 u32 set_vtbl_3486a8_b(u32, u32, u32, u32) asm("_Z17set_vtbl_3486a8_bjjjj");
 extern u8 D_00349d90 asm("D_00349d90");
 /*TARGET 0031bab8*/
-u32 func_0031bab8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031bab8jjjj");
-u32 func_0031bab8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 rect_sprite_2_dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18rect_sprite_2_dtorjjjj");
+u32 rect_sprite_2_dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00349d90;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -161,8 +161,8 @@ namespace n0031bb28 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
 extern u8 D_00348698 asm("D_00348698");
 /*TARGET 0031bb28*/
-u32 func_0031bb28(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0031bb28jjjjjjjj");
-u32 func_0031bb28(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 dk__Rect__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21dk__Rect__dtor_deletejjjjjjjj");
+u32 dk__Rect__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_00348698;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -188,8 +188,8 @@ namespace n0031bb58 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
 extern u8 D_00348698 asm("D_00348698");
 /*TARGET 0031bb58*/
-u32 func_0031bb58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0031bb58jjjjjjjj");
-u32 func_0031bb58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 rect_abstract_dtor_delete_c(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z27rect_abstract_dtor_delete_cjjjjjjjj");
+u32 rect_abstract_dtor_delete_c(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_00348698;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -202,8 +202,8 @@ namespace n0031bb78 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
 extern u8 D_00348698 asm("D_00348698");
 /*TARGET 0031bb78*/
-u32 func_0031bb78(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0031bb78jjjjjjjj");
-u32 func_0031bb78(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 rect_sprite_2_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25rect_sprite_2_dtor_deletejjjjjjjj");
+u32 rect_sprite_2_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_00348698;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -229,8 +229,8 @@ namespace n0031bba8 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
 extern u8 D_00348698 asm("D_00348698");
 /*TARGET 0031bba8*/
-u32 func_0031bba8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0031bba8jjjjjjjj");
-u32 func_0031bba8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 rect_sprite_3_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25rect_sprite_3_dtor_deletejjjjjjjj");
+u32 rect_sprite_3_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_00348698;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -256,8 +256,8 @@ namespace n0031bbd8 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
 extern u8 D_00348698 asm("D_00348698");
 /*TARGET 0031bbd8*/
-u32 func_0031bbd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0031bbd8jjjjjjjj");
-u32 func_0031bbd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 rect_subclass_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25rect_subclass_dtor_deletejjjjjjjj");
+u32 rect_subclass_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_00348698;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -283,8 +283,8 @@ namespace n0031bc08 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
 extern u8 D_00348698 asm("D_00348698");
 /*TARGET 0031bc08*/
-u32 func_0031bc08(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0031bc08jjjjjjjj");
-u32 func_0031bc08(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 rect_sprite_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23rect_sprite_dtor_deletejjjjjjjj");
+u32 rect_sprite_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_00348698;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -310,8 +310,8 @@ namespace n0031bc38 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
 extern u8 D_00348698 asm("D_00348698");
 /*TARGET 0031bc38*/
-u32 func_0031bc38(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0031bc38jjjjjjjj");
-u32 func_0031bc38(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 rectscis_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20rectscis_dtor_deletejjjjjjjj");
+u32 rectscis_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_00348698;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -572,10 +572,10 @@ typedef void (*VFn2)(void*, void*);
 /*TARGET 0031c0b8*/
 // 0x00314640: definition moved into src/libgcc/_unpack_sf.c
 
-void func_0031c0b8(void** p) asm("func_0031c0b8");
+void dk__INFO_BASE__dtor_delete(void** p) asm("dk__INFO_BASE__dtor_delete");
 // 0x00314640: definition moved into src/libgcc/_unpack_sf.c
 
-void func_0031c0b8(void** p) {
+void dk__INFO_BASE__dtor_delete(void** p) {
     *p = D_00347f98;
     Allocator00347f80* al = D_00347f80->alloc;
     al->vt->free(al, p);
@@ -1035,7 +1035,7 @@ void func_0031c928(u32* o) {
 // 0031c980 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0031c980 {
 // set_vtbl_3486a8_b
-u32 func_0031cd50(u32, u32, u32, u32) asm("_Z13func_0031cd50jjjj");
+u32 dk__Sprite__dtor_3(u32, u32, u32, u32) asm("_Z18dk__Sprite__dtor_3jjjj");
 extern u8 D_00347e40 asm("D_00347e40");
 /*TARGET 0031c980*/
 u32 func_0031c980(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031c980jjjj");
@@ -1043,7 +1043,7 @@ u32 func_0031c980(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00347e40;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_0031cd50)(u32, u32, u32, u32) = func_0031cd50;
+    u32 (*fp_call4_0031cd50)(u32, u32, u32, u32) = dk__Sprite__dtor_3;
     r2 = fp_call4_0031cd50(r4, r5, r6, r7);
     return r2;
 }
@@ -1055,12 +1055,12 @@ struct VObj { void (**vt)(...); };
 typedef void (*VFn)(void*, void*);
 extern u8 D_00347e40 asm("D_00347e40");
 extern Sys00347f80* D_00347f80 asm("D_00347f80");
-void func_0031cd50(void*) asm("func_0031cd50");
+void dk__Sprite__dtor_3(void*) asm("dk__Sprite__dtor_3");
 /*TARGET 0031c9a8*/
 void func_0031c9a8(u32* o) asm("func_0031c9a8");
 void func_0031c9a8(u32* o) {
     o[0] = (u32)&D_00347e40;
-    func_0031cd50(o);
+    dk__Sprite__dtor_3(o);
     Allocator00347f80* al = D_00347f80->alloc;
     al->vt->free(al, o);
 }
@@ -1069,7 +1069,7 @@ void func_0031c9a8(u32* o) {
 // 0031c9f8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0031c9f8 {
 // set_vtbl_3486a8_b
-u32 func_0031cd50(u32, u32, u32, u32) asm("_Z13func_0031cd50jjjj");
+u32 dk__Sprite__dtor_3(u32, u32, u32, u32) asm("_Z18dk__Sprite__dtor_3jjjj");
 extern u8 D_00347e40 asm("D_00347e40");
 /*TARGET 0031c9f8*/
 u32 func_0031c9f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031c9f8jjjj");
@@ -1077,7 +1077,7 @@ u32 func_0031c9f8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00347e40;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_0031cd50)(u32, u32, u32, u32) = func_0031cd50;
+    u32 (*fp_call4_0031cd50)(u32, u32, u32, u32) = dk__Sprite__dtor_3;
     r2 = fp_call4_0031cd50(r4, r5, r6, r7);
     return r2;
 }
@@ -1086,7 +1086,7 @@ u32 func_0031c9f8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0031ca20 (was src/anon/batch_w26.cpp)
 namespace n0031ca20 {
 // ee_intr_get_enable
-void func_0031cd50(void*) asm("func_0031cd50");
+void dk__Sprite__dtor_3(void*) asm("dk__Sprite__dtor_3");
 extern u8 D_00347e40[] asm("D_00347e40");
 extern Sys00347f80* D_00347f80 asm("D_00347f80");
 struct Obj { void (**vt)(Obj*); };
@@ -1098,7 +1098,7 @@ void func_0031ca20(u8* o) asm("func_0031ca20");
 
 void func_0031ca20(u8* o) {
     *(u8**)o = D_00347e40;
-    func_0031cd50(o);
+    dk__Sprite__dtor_3(o);
     Allocator00347f80* al = D_00347f80->alloc;
     al->vt->free(al, o);
 }
@@ -1230,8 +1230,8 @@ u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 D_00347e60 asm("D_00347e60");
 extern u8 D_00347f98 asm("D_00347f98");
 /*TARGET 0031cd50*/
-u32 func_0031cd50(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031cd50jjjj");
-u32 func_0031cd50(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__Sprite__dtor_3(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18dk__Sprite__dtor_3jjjj");
+u32 dk__Sprite__dtor_3(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r15 = (u32)&D_00347e60;
     r16 = r4;
@@ -1700,8 +1700,8 @@ extern Sys00347f80* D_00347f80 asm("D_00347f80");
 
 struct VObj { void** vt; };
 /*TARGET 0031d770*/
-void func_0031d770(void** p) asm("func_0031d770");
-void func_0031d770(void** p) {
+void dk__BILLBOARD_BASE__dtor_delete(void** p) asm("dk__BILLBOARD_BASE__dtor_delete");
+void dk__BILLBOARD_BASE__dtor_delete(void** p) {
     *(void**)p = D_00347f98;
     Allocator00347f80* al = D_00347f80->alloc;
     al->vt->free(al, p);
@@ -1734,8 +1734,8 @@ struct Mgr31d { u8 pad[20]; VObj31d* o; };
 extern void* D_00347f80 asm("D_00347f80");
 extern void* D_00347f98[] asm("D_00347f98");
 /*TARGET 0031d7c0*/
-void func_0031d7c0(void** p) asm("func_0031d7c0");
-void func_0031d7c0(void** p) {
+void dk__BILLBOARD_GUIDE__dtor_delete(void** p) asm("dk__BILLBOARD_GUIDE__dtor_delete");
+void dk__BILLBOARD_GUIDE__dtor_delete(void** p) {
     *p = D_00347f98;
     VObj31d* o = ((Mgr31d*)D_00347f80)->o;
     ((void (*)(VObj31d*, void*))o->vt[1])(o, p);
@@ -1843,8 +1843,8 @@ namespace n0031d978 {
 extern void* D_00347f98[] asm("D_00347f98");
 extern void** D_00347f80 asm("D_00347f80");
 /*TARGET 0031d978*/
-void func_0031d978(void** p) asm("func_0031d978");
-void func_0031d978(void** p) {
+void dk__BILLBOARD_PLACE_M__dtor_delete(void** p) asm("dk__BILLBOARD_PLACE_M__dtor_delete");
+void dk__BILLBOARD_PLACE_M__dtor_delete(void** p) {
     *p = D_00347f98;
     void** o = (void**)D_00347f80[5];
     ((void (*)(void*, void*))((void**)*o)[1])(o, p);
@@ -2058,8 +2058,8 @@ void func_0031dd50(u32 self) {
     s32 s17 = 5;
     s32 s19 = -1;
 
-    func_0014c5a0(s18 + 16);
-    func_0014c5a0(s18 + 544);
+    rect_sprite_create_packet_3(s18 + 16);
+    rect_sprite_create_packet_3(s18 + 544);
 
     do {
         rect_ctor_base(s16);
@@ -2076,7 +2076,7 @@ void func_0031dd50(u32 self) {
         s16 += 256;
     } while (s17 != s19);
 
-    func_0014c050(s18 + 4144);
+    rect_sprite_create_packet_2(s18 + 4144);
 }
 }  // namespace n0031dd50
 

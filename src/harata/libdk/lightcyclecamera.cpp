@@ -14,7 +14,7 @@ struct O159070 { u8 pad[68]; C159070* c; };
 
 extern "C" {
 s32 YS__OBJ__can_control(C159070*);
-V159070 func_001904a8(YS::TARGET*);
+V159070 YS__TARGET__get_camera_collision_pos(YS::TARGET*);
 void dk__TargetCamera__updateTargetCamera(O159070*, V159070*, f32);
 u32 func_00167f18(u32);
 void dk__TargetCamera__control(u32, O159070*);
@@ -25,7 +25,7 @@ void dk__ReactionCamera__update(O159070* o) {
     if (YS__OBJ__can_control(o->c) || !D_0034a9f0.is_exist()) {
         dk::LightCycleCamera::create();
     } else {
-        V159070 v = func_001904a8(&D_0034a9f0);
+        V159070 v = YS__TARGET__get_camera_collision_pos(&D_0034a9f0);
         dk__TargetCamera__updateTargetCamera(o, &v, 1.0f);
         u32 k = func_00167f18(0);
         if (o->c->vt->f64(o->c)) dk__TargetCamera__control(k, o);

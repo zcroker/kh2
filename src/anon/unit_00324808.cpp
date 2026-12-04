@@ -20,8 +20,8 @@
 // 00324808 (was src/anon/auto80_199_queue.cpp)
 namespace n00324808 {
 /*TARGET 00324808*/
-void func_00324808(u32 self) asm("_Z13func_00324808j");
-void func_00324808(u32 self) {
+void worldmap__Obj__dtor(u32 self) asm("_Z19worldmap__Obj__dtorj");
+void worldmap__Obj__dtor(u32 self) {
     u32 s2 = self;
     *(u32*)s2 = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s2 + 2568);  // array8_free_slots
@@ -50,8 +50,8 @@ void func_00324808(u32 self) {
 // 00324898 (was src/anon/auto80_199_queue.cpp)
 namespace n00324898 {
 /*TARGET 00324898*/
-u32 func_00324898(u32 self) asm("_Z13func_00324898j");
-u32 func_00324898(u32 self) {
+u32 worldmap__Obj__dtor_delete(u32 self) asm("_Z26worldmap__Obj__dtor_deletej");
+u32 worldmap__Obj__dtor_delete(u32 self) {
     u32 s2 = self;
     *(u32*)s2 = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s2 + 2568);  // array8_free_slots
@@ -297,12 +297,12 @@ struct Obj324bc0 {
     s32 f340;
 };
 extern u8 D_0035eaf8[] asm("D_0035eaf8");
-void func_00324d50(Obj324bc0* d, Obj324bc0* s) asm("func_00324d50");
+void YI__SPRITE__copy_ctor(Obj324bc0* d, Obj324bc0* s) asm("YI__SPRITE__copy_ctor");
 /*TARGET 00324bc0*/
 void obj_ctor_copy(Obj324bc0* d, Obj324bc0* s) asm("obj_ctor_copy");
 void obj_ctor_copy(Obj324bc0* d, Obj324bc0* s)
 {
-    func_00324d50(d, s);
+    YI__SPRITE__copy_ctor(d, s);
     d->vt = (u32)D_0035eaf8;
     d->f176 = s->f176;
     d->f180 = s->f180;
@@ -424,8 +424,8 @@ struct Obj
 };
 extern u8 D_0035eae8 asm("D_0035eae8");
 /*TARGET 00324d50*/
-void func_00324d50(Obj *d, const Obj *s) asm("func_00324d50");
-void func_00324d50(Obj *d, const Obj *s)
+void YI__SPRITE__copy_ctor(Obj *d, const Obj *s) asm("YI__SPRITE__copy_ctor");
+void YI__SPRITE__copy_ctor(Obj *d, const Obj *s)
 {
   d->vptr = &D_0035eae8;
   d->m4.a = s->m4.a;
@@ -1186,8 +1186,8 @@ void func_003256f8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00325700 (was src/anon/auto80_199_queue.cpp)
 namespace n00325700 {
 /*TARGET 00325700*/
-void func_00325700(u32 self) asm("_Z13func_00325700j");
-void func_00325700(u32 self) {
+void Ts__TRINITY_SHOT_OBJ__dtor(u32 self) asm("_Z26Ts__TRINITY_SHOT_OBJ__dtorj");
+void Ts__TRINITY_SHOT_OBJ__dtor(u32 self) {
     u32 s2 = self;
     *(u32*)s2 = addr_D_003503e0();
 
@@ -1214,8 +1214,8 @@ void func_00325700(u32 self) {
 // 00325780 (was src/anon/auto80_199_queue.cpp)
 namespace n00325780 {
 /*TARGET 00325780*/
-u32 func_00325780(u32 self) asm("_Z13func_00325780j");
-u32 func_00325780(u32 self) {
+u32 Ts__TRINITY_SHOT_OBJ__dtor_delete(u32 self) asm("_Z33Ts__TRINITY_SHOT_OBJ__dtor_deletej");
+u32 Ts__TRINITY_SHOT_OBJ__dtor_delete(u32 self) {
     u32 s2 = self;
     *(u32*)s2 = addr_D_003503e0();
 

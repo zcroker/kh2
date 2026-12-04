@@ -13,7 +13,7 @@ extern int D_003660c8;
 
 void tty_ready_flag_reset(void) { D_003660c8 = 0; }
 
-void func_00305ab0(void)
+void vsync_wait_intc(void)
 {
     int s;
     u32 x;

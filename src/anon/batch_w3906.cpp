@@ -41,7 +41,7 @@ static inline void W3906VScale(W3906Q& r, const W3906Q& v, f32 s)
 }
 extern "C" {
 void func_0015a8a0(void);
-s32 func_0015a8d0(W3906Seg*, W3906Q*);
+s32 blind_collision_test_segment(W3906Seg*, W3906Q*);
 s32 dk__Octree__intersectLineCamera(W3906Seg*, W3906Q*, W3906HitInfo*, W3906HitObj*);
 void func_00143e50(W3906Q*, u16, s32);
 s32 func_00143f28(u16, s32);
@@ -70,7 +70,7 @@ s32 dk__ObjCamera__collision_2(W3906Q* pos, W3906Q* from, W3906Q* to, u8 mode, u
     *pend = *to;
     if (mode == 1) {
         func_0015a8a0();
-        if (func_0015a8d0(ps, ph)) {
+        if (blind_collision_test_segment(ps, ph)) {
             *to = *ph;
             *pend = *ph;
             ret = 1;

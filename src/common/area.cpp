@@ -94,7 +94,7 @@ extern u64 D_0034ecc0;
 extern char D_00351ec8[];
 
 void GAME_MODE__enable(void);
-void func_001cd168(void);
+void continue_save_if_allowed(void);
 u32 func_0014ac08(void);
 u32 get_data_359840(void);
 u32 get_data_359950(void);
@@ -107,7 +107,7 @@ void ryj__PAX__Init(void*, u32, u32);
 void ryj__SHAKE__Init(void);
 void dk__Area__initMap(u64);
 void YS__AreaStart(void);
-void func_00108068(void);
+void kn_friend_reset_globals_thunk(void);
 void dk__Area__start(void);
 void func_00226a78(void);
 void dk__BGM__areaStart(void);
@@ -176,14 +176,14 @@ void func_00104da0(AREA* a);
 void AREA__Exit(void);
 void func_001050b8(void);
 void AREA__setCurrent(AREA* a);
-s32 func_00105310(AREA* a, Jumper* j);
+s32 area_is_skip_area(AREA* a, Jumper* j);
 void AREA__CreateAllocator(u32 size, u32 a1);
 }
 
 void AREA::start() {
     D_0032bad8 = 1;
     GAME_MODE__enable();
-    func_001cd168();
+    continue_save_if_allowed();
     dk__Fade__fadeIn(func_0014ac08(), 0, 0);
     dk__Fade__fadeIn(get_data_359840(), 0, 0);
     dk__Fade__fadeIn(get_data_359950(), 0, 0);
@@ -195,7 +195,7 @@ void AREA::start() {
     ryj__SHAKE__Init();
     dk__Area__initMap(D_0034ecc0);
     YS__AreaStart();
-    func_00108068();
+    kn_friend_reset_globals_thunk();
     dk__Area__start();
     func_00226a78();
     dk__BGM__areaStart();
@@ -215,7 +215,7 @@ void AREA__mainThread(TASK* task) {
     kn__VU1Draw__init();
     for (;;) {
         YS__AreaInit(task);
-        if (!func_00105310(&D_0032bae0, &j)) break;
+        if (!area_is_skip_area(&D_0032bae0, &j)) break;
         set_table_word(6, 0x8c0000);
         AREA__CreateAllocator(0x380000, 0x100000);
         ryj__PAX__Init(D_0032bb1c, 0x80000, 0x20000);
@@ -289,7 +289,7 @@ void func_00104da0(AREA* a) {
     TASK_MANAGER__create_thread(D_0032b96c, 1, 5000, AREA__mainThread, 0x2000);
 }
 
-void func_00104de0(u32 world, u32 area, u32 entrance) {
+void area_start_by_entrance(u32 world, u32 area, u32 entrance) {
     struct {
         u8 world, area, entrance, pad;
         u16 layout, event, btl;
@@ -426,7 +426,7 @@ bool AREA::IsMapJumpExec() {
 
 extern "C" {
 
-s32 func_00105310(AREA* a, Jumper* j) {
+s32 area_is_skip_area(AREA* a, Jumper* j) {
     s32 r = 0;
     if (YS__CA_SHIP__IsSkipArea(a, j) || YS__EVENT_SKIP__IsSkip(a, j)) r = 1;
     return r;

@@ -351,7 +351,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 extern u32 D_0035ed4c asm("D_0035ed4c");
 extern u8 D_0035ed68 asm("D_0035ed68");
 s32 func_00287cd0() asm("func_00287cd0");
-s32 func_00289380_x8715(s32) asm("func_00289380");
+s32 func_00289380_x8715(s32) asm("select_update_input");
 s32 func_00289310_x8716(s32) asm("func_00289310");
 s32 func_0028ae28_x8717(s32, s32) asm("func_0028ae28");
 void Tz__MUMI__LoopAll() asm("Tz__MUMI__LoopAll");
@@ -410,7 +410,7 @@ extern s32 D_0035ed60 asm("D_0035ed60");
 extern E36 D_00371d90[] asm("D_00371d90");
 extern s16 D_00371d18[] asm("D_00371d18");
 s32 func_00287cd0(void) asm("func_00287cd0");
-s32 func_00289380(s32) asm("func_00289380");
+s32 select_update_input(s32) asm("select_update_input");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 func_00289310(s32) asm("func_00289310");
 void func_0028abe0(s32) asm("func_0028abe0");
@@ -430,7 +430,7 @@ void mumi_ctrl_sel(void) asm("mumi_ctrl_sel");
 void mumi_ctrl_sel(void)
 {
     s32 mode = func_00287cd0();
-    s32 r = func_00289380(D_0035ed50);
+    s32 r = select_update_input(D_0035ed50);
     if (mode == 2) {
         if (func_0028acc8(D_0035ed50)) {
             if (r != -1 || func_00289310(D_0035ed50)) func_0028abe0(D_0035ed50);
@@ -804,7 +804,7 @@ extern u8* D_0035ed8c asm("D_0035ed8c");
 extern s8 D_0035ed9c asm("D_0035ed9c");
 void func_00287b18(s32, s32) asm("func_00287b18");
 s32 Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
-void func_002889f0(s32, s32, s32) asm("func_002889f0");
+void select_init_with_tables(s32, s32, s32) asm("select_init_with_tables");
 void func_00288f48(s32, s32, s32, s32, s32) asm("func_00288f48");
 void Tz__SmHelpMsg__SmHelpMsg(s32) asm("Tz__SmHelpMsg__SmHelpMsg");
 s32 func_00103570(void) asm("func_00103570");
@@ -828,10 +828,10 @@ void func_00249508(void) {
     void* e40 = &D_00347e40;
     func_00287b18(2, 3);
     v = Tz__Select__Alloc(0x38);
-    func_002889f0(v, 2, 1);
+    select_init_with_tables(v, 2, 1);
     D_0035ed70 = v;
     v = Tz__Select__Alloc(0x38);
-    func_002889f0(v, 2, 0);
+    select_init_with_tables(v, 2, 0);
     D_0035ed74 = v;
     func_00288f48(v, 0x40, 0x80, 0, 0);
     D_0035ed78 = 0;
@@ -1014,8 +1014,8 @@ s32 func_002887c8(void) asm("func_002887c8");
 void func_00288750(void (*)(void)) asm("func_00288750");
 Ent36* entry36_by_index(s32) asm("entry36_by_index");
 void trte_pop_cursor_pos(void) asm("trte_pop_cursor_pos");
-s16* func_0024b1a0(s32) asm("func_0024b1a0");
-s32 func_0024ad50(void) asm("func_0024ad50");
+s16* trte_get_item_info(s32) asm("trte_get_item_info");
+s32 trte_is_cleared(void) asm("trte_is_cleared");
 void Tz__TRTE__CreateScore(void) asm("Tz__TRTE__CreateScore");
 void Tz__TRTE__LoopAll(void) asm("Tz__TRTE__LoopAll");
 void func_0024a260(void) asm("func_0024a260");
@@ -1098,14 +1098,14 @@ void Tz__TRTE__Setup(void) {
     Tz__SmHelpMsg__Create(D_0035ed90, 30003, D_0035ed78, D_00371ea0, D_00371ec0, D_00371ec8, D_00371ed0, D_00371ed8, D_00371ee0, half, D_0035eda0, 0, 0);
     D_0035ed80 = NewLayout();
     {
-        s16* r = func_0024b1a0(sel);
+        s16* r = trte_get_item_info(sel);
         Tz__MenuUtil__CreateLay(D_0035ed80, 30002, 0, 0, r[0], r[2], 0, 0, 0);
     }
     Tz__Layout__SetImageCache(D_0035ed80);
     D_0035ed7c = NewLayout();
     Tz__MenuUtil__CreateLay(D_0035ed7c, 30019, 0, 0, 33, 35, 0, 0, 0);
     Tz__Layout__SetImageCache(D_0035ed7c);
-    if (func_001a6d08(9) && func_0024ad50()) {
+    if (func_001a6d08(9) && trte_is_cleared()) {
         func_0028af40(D_0035ed70, 512);
         func_0028d980(D_0035ed84, 30011, 0, 0, D_0035ed78, 31, 33, 1074, 0);
         func_00139620(D_0035ed84);

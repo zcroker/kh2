@@ -140,7 +140,7 @@ struct Act40 { u8 pad[20]; u8 kind; u8 pad2[19]; u32 fl; u8 pad3[24]; u8 lv; };
 extern u8* D_0034e948 asm("D_0034e948");
 s32 YS__STATUS__IsPeterpanPrizeDrain(void) asm("YS__STATUS__IsPeterpanPrizeDrain");
 s32 YS__STATUS__IsPrizeDrain(void) asm("YS__STATUS__IsPrizeDrain");
-void func_001a5380(u8*, u8*, Act40*) asm("func_001a5380");
+void prize_get_with_effect(u8*, u8*, Act40*) asm("prize_get_with_effect");
 u8* func_00176b20(s32) asm("_ZN2YS5PARTY3GetEi");
 s32 YS__OBJ__is_exist(u8*) asm("_Z17YS__OBJ__is_existjjjj");
 s32 YS__PRIZEEFFECT__can_get(Act40*, u8*, f32, f32) asm("YS__PRIZEEFFECT__can_get");
@@ -153,10 +153,10 @@ void YS__PRIZE___OVR_check_get(u8* o, Act40* a)
     NoTail40 nt;
     if (YS__STATUS__IsPeterpanPrizeDrain()) a->fl |= 8;
     if (YS__STATUS__IsPrizeDrain()) {
-        func_001a5380(o, D_0034e948, a);
+        prize_get_with_effect(o, D_0034e948, a);
         return;
     }
-    if ((a->fl & 8) && a->lv >= 3) func_001a5380(o, D_0034e948, a);
+    if ((a->fl & 8) && a->lv >= 3) prize_get_with_effect(o, D_0034e948, a);
     for (s32 i = 0; i < 3; i++) {
         u8* e = func_00176b20(i);
         if (!YS__OBJ__is_exist(e)) continue;
@@ -167,7 +167,7 @@ void YS__PRIZE___OVR_check_get(u8* o, Act40* a)
             if ((u32)(a->kind - 7) < 2) continue;
         }
         if (YS__PRIZEEFFECT__can_get(a, e, 0.0f, 0.0f)) {  // copy_quad_if_flag
-            func_001a5380(o, e, a);
+            prize_get_with_effect(o, e, a);
             return;
         }
     }
@@ -207,8 +207,8 @@ namespace n001a5380 {
 extern void (*D_0032ba34)(void);
 void YS__PRIZEEFFECT__get(void*, void*, s32) asm("YS__PRIZEEFFECT__get");
 void YS__PRIZE__get_common(void*, void*, void*) asm("YS__PRIZE__get_common");
-void func_001a5380(void* a0, void* a1, void* a2) asm("func_001a5380");
-void func_001a5380(void* a0, void* a1, void* a2) {
+void prize_get_with_effect(void* a0, void* a1, void* a2) asm("prize_get_with_effect");
+void prize_get_with_effect(void* a0, void* a1, void* a2) {
     YS__PRIZEEFFECT__get(a2, a1, 0);
     YS__PRIZE__get_common(a0, a1, a2);
 }
@@ -233,8 +233,8 @@ void func_001c7420(void) asm("func_001c7420");
 struct V4 { f32 x, y, z, w; };
 static inline f32 frnd() { D_003638d0 = D_003638d0 * 0x10dcd; return (f32)D_003638d0 * 2.3283064e-10f; }
 static inline f32 add8(f32 lo, f32 r) { return lo + r; }
-u8* func_001a5420(u32 a, u32 b, u32 c) asm("func_001a5420");
-u8* func_001a5420(u32 a, u32 b, u32 c) {
+u8* prize_appear_scattered(u32 a, u32 b, u32 c) asm("prize_appear_scattered");
+u8* prize_appear_scattered(u32 a, u32 b, u32 c) {
     u8* v = YS__PRIZEOBJ__appear(a, b, c, (void*)func_001c7420);
     if (v != 0) {
         V4* p = (V4*)(v + 0x30);
@@ -261,10 +261,10 @@ s32 status_GetPrizeRatio(W1687PrizeTable*, s32, f32) asm("_ZN2YS6STATUS13GetPriz
 f32 func_00191b70(void) asm("_ZNK2YS10PRIZETABLE7get_numEif");
 s32 YS__MICKEY__IsExist(void) asm("YS__MICKEY__IsExist");
 s32 get_byte_global_table(s32) asm("get_byte_global_table");
-void func_001a5880(u32, s32, s32) asm("func_001a5880");
+void prize_appear_scattered_n(u32, s32, s32) asm("prize_appear_scattered_n");
 void YS__PRIZEBOX__Appear(u32, u32) asm("YS__PRIZEBOX__Appear");
 void YS__PRIZE_MU__AppearTable(u32, W1687PrizeTable*) asm("YS__PRIZE_MU__AppearTable");
-void func_001ca758(u32, W1687PrizeTable*) asm("func_001ca758");
+void prize_drop_by_counts(u32, W1687PrizeTable*) asm("prize_drop_by_counts");
 void YS__PRIZE_COLOSSEUM__AppearTable(u32, W1687PrizeTable*) asm("YS__PRIZE_COLOSSEUM__AppearTable");
 extern s32 D_00350790 asm("D_00350790");
 extern u32 D_0034f240 asm("D_0034f240");
@@ -317,9 +317,9 @@ void YS__PRIZE__Appear(u32 obj, s32 id)
                 if ((u32)(kind - 2) < 3) {
                     s32 m = n - (s32)(n * r);
                     n -= m;
-                    func_001a5880(obj, get_byte_global_table(kind), m);
+                    prize_appear_scattered_n(obj, get_byte_global_table(kind), m);
                 }
-                func_001a5880(obj, kind, n);
+                prize_appear_scattered_n(obj, kind, n);
             }
             if (!(D_0034f240 & 0x400) && !flag) {
                 f32 luck = party_luck();
@@ -328,7 +328,7 @@ void YS__PRIZE__Appear(u32 obj, s32 id)
         }
         if (!flag) {
             YS__PRIZE_MU__AppearTable(obj, t);
-            func_001ca758(obj, t);
+            prize_drop_by_counts(obj, t);
             YS__PRIZE_COLOSSEUM__AppearTable(obj, t);
         }
     }
@@ -339,11 +339,11 @@ void YS__PRIZE__Appear(u32 obj, s32 id)
 namespace n001a5880 {
 extern u32 D_00350790 asm("D_00350790");
 extern u8 D_0036d4e8[] asm("D_0036d4e8");
-void func_001a5420(u32, u8*, u32) asm("func_001a5420");
-void func_001a5880(u32 a, s32 k, s32 n) asm("func_001a5880");
-void func_001a5880(u32 a, s32 k, s32 n) {
+void prize_appear_scattered(u32, u8*, u32) asm("prize_appear_scattered");
+void prize_appear_scattered_n(u32 a, s32 k, s32 n) asm("prize_appear_scattered_n");
+void prize_appear_scattered_n(u32 a, s32 k, s32 n) {
     s32 i;
-    for (i = 0; i < n; i++) func_001a5420(D_00350790, D_0036d4e8 + k * 16, a);
+    for (i = 0; i < n; i++) prize_appear_scattered(D_00350790, D_0036d4e8 + k * 16, a);
 }
 }  // namespace n001a5880
 

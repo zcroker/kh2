@@ -83,8 +83,8 @@ namespace n00147240 {
 
 s32 func_00228378(u8*, u8*) asm("func_00228378");
 /*TARGET 00147240*/
-s32 func_00147240(u8* p, u8* q, f32 f) asm("func_00147240");
-s32 func_00147240(u8* p, u8* q, f32 f) {
+s32 dk_octdrawfile_is_near_object(u8* p, u8* q, f32 f) asm("dk_octdrawfile_is_near_object");
+s32 dk_octdrawfile_is_near_object(u8* p, u8* q, f32 f) {
     s32 r;
     if (func_00228378(p, q)) r = 0;
     else if (!((OctDrawFile*)p)->field_778) r = 0;
@@ -166,7 +166,7 @@ void dk__OctDrawFile__quickSort(void*, void*, s32, s32) asm("dk__OctDrawFile__qu
 void dk__OctDrawFile__drawShadowObject(W1649Mgr*, W1649Ob*, W1649Ob** out, s32* n) asm("dk__OctDrawFile__drawShadowObject");
 void dk__OctDrawFile__drawShadowModel(W1649Mgr*, W1649Ob**, s32) asm("dk__OctDrawFile__drawShadowModel");
 s32 array_find_prev_not_one(W1649Mgr*, s32*, s32*) asm("array_find_prev_not_one");
-void func_00147aa8(W1649Mgr*, W1649Ob*, f32) asm("func_00147aa8");
+void dk_octdrawfile_update_object(W1649Mgr*, W1649Ob*, f32) asm("dk_octdrawfile_update_object");
 void W1649_effCreate(void*) asm("_ZN3ryj6EFFECT6CreateEPN2dk10UserEffectE");
 // Scratchpad sort arrays (see dk__OctDrawFile__quickSort): keys are floats, the carried values are entry pointers.
 union W1649FI { f32 f; W1649Ent* e; };
@@ -248,7 +248,7 @@ void dk__OctDrawFile__drawObjectAll(W1649Mgr* m)
     if (!m->grouped) {
         for (s32 i = last; i >= 0; i--) {
             W1649Ent* e = sorted[i].e;
-            if (e->flags & 2) func_00147aa8(m, e->obj, keys[i].f);
+            if (e->flags & 2) dk_octdrawfile_update_object(m, e->obj, keys[i].f);
         }
     } else {
         for (s32 i = last; i >= 0; i--) state[i] = sorted[i].e->obj->group;
@@ -261,7 +261,7 @@ void dk__OctDrawFile__drawObjectAll(W1649Mgr* m)
                 W1649Ent* e = sorted[j].e;
                 if (state[j] != 1 && state[j] == g) {
                     state[j] = 1;
-                    if (e->flags & 2) func_00147aa8(m, e->obj, 0.0f);
+                    if (e->flags & 2) dk_octdrawfile_update_object(m, e->obj, 0.0f);
                 }
             }
         }
@@ -413,36 +413,36 @@ RET1:
 namespace n00147aa8 {
 struct Ob { u8 pad[56]; u32 f56; u8 pad1[4]; u8 f64[184]; u32 flags; u8 pad2[4]; u32 f256; u8 pad3[10]; u8 state[4]; };
 struct Mgr { u8 pad[3152]; s32 cnt[(21356 - 3152) / 4]; s32 idx; };
-void func_001349a8(u32, u8*, u32) asm("func_001349a8");
-s32 func_00147240(Mgr*, Ob*, f32) asm("func_00147240");
-void func_00147ca0(Mgr*, Ob*, f32) asm("func_00147ca0");
-void func_00147d80(Mgr*, Ob*, f32) asm("func_00147d80");
+void lightset_calc_local_directions(u32, u8*, u32) asm("lightset_calc_local_directions");
+s32 dk_octdrawfile_is_near_object(Mgr*, Ob*, f32) asm("dk_octdrawfile_is_near_object");
+void dk_octdrawfile_collect_tree(Mgr*, Ob*, f32) asm("dk_octdrawfile_collect_tree");
+void dk_octdrawfile_collect_tree_grouped(Mgr*, Ob*, f32) asm("dk_octdrawfile_collect_tree_grouped");
 void dk__OctDrawFile__drawModel(Mgr*, Ob*) asm("dk__OctDrawFile__drawModel");
 /*TARGET 00147aa8*/
 // Per-frame update of an entry: refreshes it, then queues it (bounded at 16 per slot) by state.
-void func_00147aa8(Mgr* m, Ob* o, f32 t) asm("func_00147aa8");
+void dk_octdrawfile_update_object(Mgr* m, Ob* o, f32 t) asm("dk_octdrawfile_update_object");
 // Per-frame update of an entry: refreshes it, then queues it (bounded at 16 per slot) by state.
-void func_00147aa8(Mgr* m, Ob* o, f32 t) {
+void dk_octdrawfile_update_object(Mgr* m, Ob* o, f32 t) {
     s32 had = 0;
     if (o->flags & 0x4000) {
         o->flags &= ~0x4000;
         had = 1;
     }
-    if (o->f56 && o->f256) func_001349a8(o->f56, o->f64, o->f256);
-    if (func_00147240(m, o, t)) {
-        func_00147ca0(m, o, t);
+    if (o->f56 && o->f256) lightset_calc_local_directions(o->f56, o->f64, o->f256);
+    if (dk_octdrawfile_is_near_object(m, o, t)) {
+        dk_octdrawfile_collect_tree(m, o, t);
         o->state[m->idx] = 1;
         return;
     }
-    if (o->state[m->idx] == 1) func_00147ca0(m, o, t);
+    if (o->state[m->idx] == 1) dk_octdrawfile_collect_tree(m, o, t);
     if (((OctDrawObj*)o)->field_eb != 0 && *(s8*)&((OctDrawObj*)o)->field_eb >= 0 && m->cnt[m->idx] < 16 && (o->flags & 0x10)) {
         if (had == 1) return;
-        func_00147d80(m, o, t);
+        dk_octdrawfile_collect_tree_grouped(m, o, t);
         m->cnt[m->idx]++;
         return;
     }
     if (o->state[m->idx] == 2 && m->cnt[m->idx] < 16) {
-        func_00147d80(m, o, t);
+        dk_octdrawfile_collect_tree_grouped(m, o, t);
         m->cnt[m->idx]++;
     }
     dk__OctDrawFile__drawModel(m, o);
@@ -484,11 +484,11 @@ void copy_bytes_232_to_12(MgrW2378*, NodeW2378*, f32) asm("copy_bytes_232_to_12"
 // copy_bytes_232_to_12
 
 // Queues every enabled node of the tree (flag 4 + table bit) and counts it for the current slot.
-void func_00147ca0(MgrW2378* m, NodeW2378* n, f32 t) asm("func_00147ca0");
+void dk_octdrawfile_collect_tree(MgrW2378* m, NodeW2378* n, f32 t) asm("dk_octdrawfile_collect_tree");
 // copy_bytes_232_to_12
 
 // Queues every enabled node of the tree (flag 4 + table bit) and counts it for the current slot.
-void func_00147ca0(MgrW2378* m, NodeW2378* n, f32 t)
+void dk_octdrawfile_collect_tree(MgrW2378* m, NodeW2378* n, f32 t)
 {
     u16 idx = n->idx;
     if ((n->flags & 4) && ((TblW2378*)((u32)m + (idx << 3) + 0x4364))->on) {
@@ -502,7 +502,7 @@ void func_00147ca0(MgrW2378* m, NodeW2378* n, f32 t)
         p[3]++;
     }
     NodeW2378* c = 0;
-    while ((c = !c ? n->child : c->next) != 0) func_00147ca0(m, c, t);
+    while ((c = !c ? n->child : c->next) != 0) dk_octdrawfile_collect_tree(m, c, t);
 }
 }  // namespace n00147ca0
 
@@ -522,8 +522,8 @@ struct Sub2W { u8 p[14]; u8 st; void set(u8 v) { st = v; } };
 // status slot address.
 void copy_bytes_232_to_12(MgrW*, NodeW*) asm("copy_bytes_232_to_12");
 /*TARGET 00147d80*/
-void func_00147d80(MgrW* m, NodeW* n, f32 t) asm("func_00147d80");
-void func_00147d80(MgrW* m, NodeW* n, f32 t)
+void dk_octdrawfile_collect_tree_grouped(MgrW* m, NodeW* n, f32 t) asm("dk_octdrawfile_collect_tree_grouped");
+void dk_octdrawfile_collect_tree_grouped(MgrW* m, NodeW* n, f32 t)
 {
     u32 idx = n->idx;
     if ((n->flags & 4) && ((TblW*)((u32)m + (idx << 3) + 0x4364))->on) {
@@ -538,7 +538,7 @@ void func_00147d80(MgrW* m, NodeW* n, f32 t)
         ((Sub2W*)(idx + 0x100))->set(2);
     }
     NodeW* c = 0;
-    while ((c = !c ? n->child : c->next) != 0) func_00147d80(m, c, t);
+    while ((c = !c ? n->child : c->next) != 0) dk_octdrawfile_collect_tree_grouped(m, c, t);
 }
 }  // namespace n00147d80
 
@@ -861,8 +861,8 @@ void dk__OctDrawFile__showSky(u32 a0) {
 // 00148560 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00148560 {
 /*TARGET 00148560*/
-void func_00148560(u32 a0) asm("_Z13func_00148560j");
-void func_00148560(u32 a0) {
+void dk__OctDrawFile__hideSky(u32 a0) asm("_Z24dk__OctDrawFile__hideSkyj");
+void dk__OctDrawFile__hideSky(u32 a0) {
     u32 t5 = (u32)((OctDrawFile*)a0)->field_5370;
     if (t5 != 0u) {
         u32 t6 = 0xfffffffbu;
@@ -1137,8 +1137,8 @@ extern G48 D_00457480 asm("D_00457480");
 extern s32 D_00457478 asm("D_00457478");
 void kn__ModelObj__drawShadow(s32, G48*, s16*, s32, s32) asm("_Z24kn__ModelObj__drawShadowiP3G48Psii");
 /*TARGET 00148b40*/
-void func_00148b40(s32 u, s32* p) asm("_Z13func_00148b40iPi");
-void func_00148b40(s32 u, s32* p) {
+void dk_octdrawfile_draw_object_shadow(s32 u, s32* p) asm("_Z33dk_octdrawfile_draw_object_shadowiPi");
+void dk_octdrawfile_draw_object_shadow(s32 u, s32* p) {
     s16 buf[32];
     s32 i;
     s32 n;
@@ -1158,8 +1158,8 @@ void func_00148b40(s32 u, s32* p) {
 namespace n00148bc8 {
 u32 dk__Aabbox__intersectInBox(f32* a0, f32* a1) asm("dk__Aabbox__intersectInBox");
 /*TARGET 00148bc8*/
-void func_00148bc8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00148bc8jjjjjjjj");
-void func_00148bc8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void dk_octdrawfile_draw_shadows_in_box(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z34dk_octdrawfile_draw_shadows_in_boxjjjjjjjj");
+void dk_octdrawfile_draw_shadows_in_box(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a4;
     (void)a5;
     (void)a6;
@@ -1176,7 +1176,7 @@ void func_00148bc8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
     while (cur != 0) {
         if (dk__Aabbox__intersectInBox((f32*)((OctDrawObj*)cur)->aabb, a3) == 1) {
             if ((((OctDrawObj*)cur)->flags & 2) != 0) {
-                func_00148b40(a0, cur);
+                dk_octdrawfile_draw_object_shadow(a0, cur);
             }
         }
         cur = (u32)((OctDrawObj*)cur)->next;

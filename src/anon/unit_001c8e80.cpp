@@ -88,8 +88,8 @@ struct W1774Obj {
 };
 W1774Vec func_0019fbe0r(void) asm("YS__ACTION_BLOW__calc_movement");
 s32 YS__ACTION_CARPETJUMP__CheckLand(void*, W1774Vec*) asm("YS__ACTION_CARPETJUMP__CheckLand");
-W1774Vec* func_001c8fe8(W1774Vec* r, W1774Obj* o, void* x) asm("func_001c8fe8");
-W1774Vec* func_001c8fe8(W1774Vec* r, W1774Obj* o, void* x) {
+W1774Vec* carpet_jump_check_land(W1774Vec* r, W1774Obj* o, void* x) asm("carpet_jump_check_land");
+W1774Vec* carpet_jump_check_land(W1774Vec* r, W1774Obj* o, void* x) {
     W1774Vec t;
     *r = func_0019fbe0r();
     if (r->y > 0.0f) {

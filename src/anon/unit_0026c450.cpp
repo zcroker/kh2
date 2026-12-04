@@ -39,10 +39,10 @@ void cmparty_destroy_menu_obj(void) {
 
 // 0026c470 (was src/anon/batch_w120.cpp)
 namespace n0026c470 {
-s32 func_00289380(u32) asm("func_00289380");
+s32 select_update_input(u32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void func_00287c30(void) asm("func_00287c30");
 s32 func_00289310(u32) asm("func_00289310");
 void func_00287c90(s32) asm("func_00287c90");
@@ -87,7 +87,7 @@ void func_0026cb90(void) asm("func_0026cb90");
 void Tz__CmParty__Ctrl(void) asm("Tz__CmParty__Ctrl");
 void Tz__CmParty__Ctrl(void)
 {
-    s32 sel = func_00289380(D_0035f01c);
+    s32 sel = select_update_input(D_0035f01c);
     s32 st = func_00287cd0();
     if (st != 2 && func_002938e0() && func_002938f0() && D_0035f0f0) Tz__CmParty__SetupPartyObj();
     if (func_00287bc0() != 20) return;
@@ -95,7 +95,7 @@ void Tz__CmParty__Ctrl(void)
     if (st == 2) {
         if (Tz__CmParty__isExistList() || func_00139d78(item) || Tz__SelHist__isExist(0)) {
             if (sel != -1 || func_00289310(D_0035f01c)) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 func_0026cc30();
             }
             return;
@@ -175,7 +175,7 @@ void Tz__CmParty__Setup2ndSel(void)
 namespace n0026c818 {
 extern void* D_0035f024 asm("D_0035f024");
 extern u8 D_0035f0f0 asm("D_0035f0f0");
-s32 func_00289380(void*) asm("func_00289380");
+s32 select_update_input(void*) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_002938e0(void) asm("func_002938e0");
 s32 func_002938f0(void) asm("func_002938f0");
@@ -202,7 +202,7 @@ void Tz__CmParty__Ctrl2ndSel(void) asm("Tz__CmParty__Ctrl2ndSel");
 // Menu update for this list: close handling, cursor feedback and entry dispatch.
 void Tz__CmParty__Ctrl2ndSel(void)
 {
-    s32 sel = func_00289380(D_0035f024);
+    s32 sel = select_update_input(D_0035f024);
     s32 st = func_00287cd0();
     if (func_002938e0() && func_002938f0() && D_0035f0f0) Tz__CmParty__SetupPartyObj();
     if (st == 2) {
@@ -255,7 +255,7 @@ void Tz_CmParty_CreateInfo() {
 // 0026c9f0 (was src/anon/batch_w446.cpp)
 namespace n0026c9f0 {
 extern s32 D_0035f024 asm("D_0035f024");
-s32 func_00289380(s32) asm("func_00289380");
+s32 select_update_input(s32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 void Tz__CmParty__Ctrl(void) asm("Tz__CmParty__Ctrl");
 s32 cmparty_is_exist_warning(void) asm("cmparty_is_exist_warning");
@@ -272,7 +272,7 @@ void func_00287c00(s32) asm("func_00287c00");
 /*TARGET 0026c9f0*/
 void Tz__CmParty__CtrlInfo(void) asm("Tz__CmParty__CtrlInfo");
 void Tz__CmParty__CtrlInfo(void) {
-    s32 a = func_00289380(D_0035f024);
+    s32 a = select_update_input(D_0035f024);
     s32 b = func_00287cd0();
     Tz__CmParty__Ctrl();
     if (b == 2) {
@@ -849,10 +849,10 @@ struct W1934C436 : W1934B408 {
 };
 void func_0028d140(void*) asm("func_0028d140");
 void Tz__HelpGra__HelpGra(void*) asm("Tz__HelpGra__HelpGra");
-void func_002889f0(void*, s32, s32) asm("func_002889f0");
+void select_init_with_tables(void*, s32, s32) asm("select_init_with_tables");
 struct W1934X444 { u8 d[444]; W1934X444() { func_0028d140(this); } static void* operator new(unsigned int n) { return W1934Alloc(n); } };
 struct W1934X832 { u8 d[832]; W1934X832() { Tz__HelpGra__HelpGra(this); } static void* operator new(unsigned int n) { return W1934Alloc(n); } };
-struct W1934X56 { u8 d[56]; W1934X56(s32 a, s32 b) { func_002889f0(this, a, b); } static void* operator new(unsigned int n) { return Tz__Select__Alloc(n); } };
+struct W1934X56 { u8 d[56]; W1934X56(s32 a, s32 b) { select_init_with_tables(this, a, b); } static void* operator new(unsigned int n) { return Tz__Select__Alloc(n); } };
 /*TARGET 0026d968*/
 void Tz__Selector__Init(void) asm("Tz__Selector__Init");
 void Tz__Selector__Init(void)
@@ -1246,7 +1246,7 @@ extern const u32 R_0037387c[1] asm("D_0037387c") __attribute__((aligned(4))) = {
 // 0026e638 (was src/anon/batch_w1605.cpp)
 namespace n0026e638 {
 struct F11c { u8 pad[24]; void (*fn)(s32, s32); };
-s32 func_00289380(u32) asm("func_00289380");
+s32 select_update_input(u32) asm("select_update_input");
 void func_002892f8(u32) asm("func_002892f8");
 s32 func_00289310(u32) asm("func_00289310");
 s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
@@ -1268,7 +1268,7 @@ extern s8 D_0035f120 asm("D_0035f120");
 /*TARGET 0026e638*/
 void Tz__Selector__CtrlSelector(s32 a0) asm("Tz__Selector__CtrlSelector");
 void Tz__Selector__CtrlSelector(s32 a0) {
-    s32 r = func_00289380(D_0035f10c);
+    s32 r = select_update_input(D_0035f10c);
     func_002892f8(D_0035f10c);
     s32 ret = Tz__MenuBase__PadSE(r, func_00289310(D_0035f10c), 1, 0, 0);
     switch (r) {

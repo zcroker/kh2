@@ -27,8 +27,8 @@ extern int func_00305300(int, int, int);
 extern void EnableIntc(int);
 /* 0x002f33f0 sceGsSyncVCallback: definition moved into src/sdk/libgraph3.c */
 
-extern void func_00305ab0(void);
-extern long func_00305b40(void);
+extern void vsync_wait_intc(void);
+extern long vsync_wait_get_csr(void);
 int sceGsSyncV(int x) asm("_Z10sceGsSyncVi") __attribute__((section(".text._Z13func_002f2508i")));
 /* 0x002f2508 sceGsSyncV: definition moved into src/sdk/libgraph2.c */
 
@@ -39,7 +39,7 @@ extern void func_00305640(int);
 extern char D_00364f50[];
 extern char D_00363e00[];
 extern int D_00363da8;
-int func_002f7118(void);  // 0x002f7118: definition moved into src/sdk/libcdvd_002f6870.c
+int sceCdGetReadPos(void);  // 0x002f7118: definition moved into src/sdk/libcdvd_002f6870.c
 
 extern char D_00365900[];
 extern char D_00364f80[];

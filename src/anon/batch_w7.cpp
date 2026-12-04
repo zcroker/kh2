@@ -12,17 +12,17 @@ void func_001a9350(u32);
 void func_0016c358(u32);
 f32 func_002f8ad0(f32, f32);
 u32 YS__OBJ__SearchByEntry(u32);
-void func_00188470(u32, u32, f32);
+void ys_act_add_shout(u32, u32, f32);
 void YS__INDICATION__release_lockon(u32);
 void YS__PARTY___OVR__dead(u32);
 void motion_release(u32);
 u8 YS__MOTION__dtor(u32);
 void YS__LIMIT__camera_start(u32, u32, f32, u32);
-void func_00191c30(f32);
+void YS__STATUS__SetLockOutRange(f32);
 u8 YS__JUMPER__get_jump_area(u32, u32);
 void sceCdBreak(void);
 void sif_wait(u32);
-void func_002f79c8(u32);
+void sceCdDiskReady(u32);
 void YS__OBJ__prepare_jump_height(u32);
 void func_0016bd60(u32, u32);
 u32 func_001a36e0(u32);
@@ -73,7 +73,7 @@ struct Args { u32 a; u32 b; f32 c; u32 d; };
 f32 kn__vrandf_range(f32 a, f32 b) asm("_Z16kn__vrandf_rangejjjjjjjj");
 // 001065a8: moved to src/anon/unit_00106490.cpp
 
-void func_00119c88(u32 a0);  // 0x00119c88: definition moved into src/anon/unit_00119bf8.cpp
+void kn_genie_change_form_by_summon(u32 a0);  // 0x00119c88: definition moved into src/anon/unit_00119bf8.cpp
 
 // Virtual call (slot 15) on the object at +20, forwarding the field at +260.
 void kn__ModelObj__showPart(u8* a0, u32 a1);  // 0x0011c7c8: definition moved into src/anon/unit_0011c128.cpp
@@ -150,13 +150,13 @@ void YI__IMAGE__ResetGS(void);  // 0x002367a0: definition moved into src/anon/un
 void Tz__MCard__AddDirInfoStat(s32 i, u32 bits);  // 0x00240fd8: definition moved into src/anon/unit_0023f5b8.cpp
 
 // Index of v in an 11-entry table, or 11.
-u32 func_00243190(u32 v);  // 0x00243190: definition moved into src/anon/unit_00242478.cpp
+u32 submenu_find_index(u32 v);  // 0x00243190: definition moved into src/anon/unit_00242478.cpp
 
 void func_00258a88(void);  // 0x00258a88: definition moved into src/anon/unit_002588e8.cpp
 
 void cmequip_setup_yes_no_confirm(void);  // 0x002691c8: definition moved into src/anon/unit_00268b30.cpp
 
-void func_00276410(void);  // 0x00276410: definition moved into src/anon/unit_002748a0.cpp
+void jiminy_set_lead_text(void);  // 0x00276410: definition moved into src/anon/unit_002748a0.cpp
 
 u32 Tz__Jiminy__isExistHelp(void);  // 0x00276df8: definition moved into src/anon/unit_002748a0.cpp
 

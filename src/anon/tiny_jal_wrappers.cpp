@@ -2,9 +2,9 @@
 
 u32 func_001058e8(u32, u32, u32, u32);
 u32 func_00112570(u32, u32, u32, u32);
-u32 func_00114690(u32, u32, u32, u32);
+u32 kn_ability_info_ability2index(u32, u32, u32, u32);
 u32 dk__COMMAND_DRAW__off(u32, u32, u32, u32);
-u32 func_0013cb08(u32, u32, u32, u32);
+u32 dk_command_draw_top_menu_is_14(u32, u32, u32, u32);
 u32 dk__GAUGE_DRAW__off(u32, u32, u32, u32);
 u32 dk__Octree__getAttr(u32, u32, u32, u32);
 u32 dk__Glow__destroy(u32, u32, u32, u32);
@@ -21,7 +21,7 @@ u32 YS__BTLOBJ___OVR__destroy(u32, u32, u32, u32);
 u32 YS__ACT__TABLE__search(u32, u32, u32, u32);
 u32 YS__SAVERAM_BATTLE__get_kill_count_pt(u32, u32, u32, u32);
 u32 YS__AREAINFO__Get(u32, u32, u32, u32);
-u32 func_00195468(u32, u32, u32, u32);
+u32 idset256_find(u32, u32, u32, u32);
 u32 YS__SIGNAL_HOOK__Search(u32, u32, u32, u32);
 u32 YS__UNIT_GROUP__Search(u32, u32, u32, u32);
 u32 YS__ITEM__WhereGet(u32, u32, u32, u32);
@@ -40,17 +40,17 @@ u32 Tz__CmCustom__Exit(u32, u32, u32, u32);
 u32 Tz__Jiminy__isExistParent(u32, u32, u32, u32);
 u32 cmability_get_item_entry(u32, u32, u32, u32);
 u32 ssl_voice_pending_count(u32, u32, u32, u32);
-u32 func_002b99a0(u32, u32, u32, u32);
+u32 ssl_get_1e2a3c0(u32, u32, u32, u32);
 u32 SOUND__createSe(u32, u32, u32, u32);
 u32 func_002cec08(u32, u32, u32, u32);
 u32 func_002ef7a0(u32, u32, u32, u32);
 u32 sceDmaGetChan(u32, u32, u32, u32);
-u32 func_002f79c8(u32, u32, u32, u32);
+u32 sceCdDiskReady(u32, u32, u32, u32);
 u32 func_003058a0(u32, u32, u32, u32);
 
 u32 kn__Friend__getSaveRamByte0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001125b8: definition moved into src/anon/unit_001117d8.cpp
 
-u32 func_00114600(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114600: definition moved into src/anon/unit_001142a0.cpp
+u32 kn_friend_save_ram_ability2index(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114600: definition moved into src/anon/unit_001142a0.cpp
 
 u32 command_draw_global_off(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013b320: definition moved into src/anon/unit_0013a8b8.cpp
 
@@ -60,9 +60,9 @@ u32 func_00143f28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143f28: definition mo
 
 // 00149db8: moved to src/harata/libdk/area.cpp
 
-u32 func_0014a268(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a268: moved to src/anon/unit_00149fa8.cpp
+u32 softreset_should_pause(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a268: moved to src/anon/unit_00149fa8.cpp
 
-u32 func_0014a2c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a2c8: moved to src/anon/unit_00149fa8.cpp
+u32 cd_disk_is_ready(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a2c8: moved to src/anon/unit_00149fa8.cpp
 
 u32 dk__Clock__getPlayTime(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014cba0: definition moved into src/anon/unit_0014c7f0.cpp
 
@@ -87,7 +87,7 @@ u32 func_00189108(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00189108: definition mo
 
 u32 func_00194a08(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194a08: definition moved into src/anon/unit_00194790.cpp
 
-u32 func_00195530(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00195530: definition moved into src/anon/unit_00194790.cpp
+u32 idset256_contains(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00195530: definition moved into src/anon/unit_00194790.cpp
 
 // 00198d00: moved to src/anon/unit_00198b88.cpp
 
@@ -114,7 +114,7 @@ u32 func_001d76c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d76c8: definition mo
 
 u32 gif_dma_chan_init(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0020de08: definition moved into src/anon/unit_0020dde8.cpp
 
-u32 func_00242a68(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242a68: definition moved into src/anon/unit_00242478.cpp
+u32 config_get_sound_mode(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242a68: definition moved into src/anon/unit_00242478.cpp
 
 u32 Tz__Config__isCameraHRev(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242ce8: definition moved into src/anon/unit_00242478.cpp
 

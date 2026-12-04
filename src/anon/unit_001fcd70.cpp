@@ -86,7 +86,7 @@ extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
-s32 func_0020f1e0(u32*, Prm*, s32) asm("func_0020f1e0");
+s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
 void func_001fcf48(u8* base, Arg1* a, Arg2* b) asm("func_001fcf48");
 void func_001fcf48(u8* base, Arg1* a, Arg2* b) {
     Prm prm;
@@ -120,7 +120,7 @@ void func_001fcf48(u8* base, Arg1* a, Arg2* b) {
     prm.w52 = D_01d9eaa4;
     prm.b76 = a->b9;
     prm.b77 = a->b10;
-    D_01d9eaa4 = func_0020f1e0(h, &prm, s->w32);
+    D_01d9eaa4 = ppp_model_make_packet(h, &prm, s->w32);
 }
 }  // namespace n001fcf48
 
@@ -142,7 +142,7 @@ extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
-s32 func_0020f1e0(u32*, Prm*, s32) asm("func_0020f1e0");
+s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
 void func_001fd0d8(u8* base, Arg1* a, Arg2* b) asm("func_001fd0d8");
 void func_001fd0d8(u8* base, Arg1* a, Arg2* b) {
     Prm prm;
@@ -174,7 +174,7 @@ void func_001fd0d8(u8* base, Arg1* a, Arg2* b) {
     prm.p40 = D_01d9e980;
     prm.p44 = g->a16;
     prm.w52 = D_01d9eaa4;
-    D_01d9eaa4 = func_0020f1e0(h, &prm, s->w32);
+    D_01d9eaa4 = ppp_model_make_packet(h, &prm, s->w32);
 }
 }  // namespace n001fd0d8
 

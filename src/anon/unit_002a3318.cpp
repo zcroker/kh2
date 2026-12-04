@@ -37,7 +37,7 @@ u32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldNa
 s32 func_002954e0(s32) asm("func_002954e0");
 void* func_00192048(u32) asm("func_00192048");
 void* Tz__MenuUtil__MakeQuestionStr(u32, void*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
-s32 func_002a43f0(void) asm("func_002a43f0");
+s32 menu_mode_is_7_or_26(void) asm("menu_mode_is_7_or_26");
 void Tz__JmTreasure__UpdateGraList(void) asm("Tz__JmTreasure__UpdateGraList");
 void Tz__JmTreasure__UpdateItemMess(void) asm("Tz__JmTreasure__UpdateItemMess");
 /*TARGET 002a3318*/
@@ -78,7 +78,7 @@ void Tz__JmTreasure__UpdateList(void) {
         else *(void**)(o + 0x198) = Tz__MenuUtil__MakeQuestionStr(t, base + i * 64 + 0x110a0, 64);
         if (!D_0035f5e4->ent[k].b0) {
             t = (u32)(D_0035f5e8 + i * 0x1b4 + 0x88c8);
-            *(void**)((u8*)t + 0x198) = func_00192048(func_002a43f0() ? D_00374ba0 : D_00374ba4);
+            *(void**)((u8*)t + 0x198) = func_00192048(menu_mode_is_7_or_26() ? D_00374ba0 : D_00374ba4);
         }
         if (func_002954e0(k)) {
             if (D_0035f5e4->ent[k].b2) {

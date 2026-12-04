@@ -137,8 +137,8 @@ namespace n00153310 {
 extern u8* D_0034a6f0 asm("D_0034a6f0");
 void ring16_push_matrices(u8*, u32, u32, u32, u32, u32, u32) asm("ring16_push_matrices");
 /*TARGET 00153310*/
-void func_00153310(u32 a, u32 b, u32 c, u32 d, u32 e) asm("func_00153310");
-void func_00153310(u32 a, u32 b, u32 c, u32 d, u32 e) {
+void levelup_info_push_ring_request(u32 a, u32 b, u32 c, u32 d, u32 e) asm("levelup_info_push_ring_request");
+void levelup_info_push_ring_request(u32 a, u32 b, u32 c, u32 d, u32 e) {
     ring16_push_matrices(D_0034a6f0 + 24, 1, a, b, c, d, e);
 }
 }  // namespace n00153310
@@ -274,8 +274,8 @@ struct E24 { u8 pad[20]; u8 a, b, c, d; };
 extern E24* D_0034a778 asm("D_0034a778");
 void rgba_to_vec4_normalized(void*, u32, u32, u32, u32) asm("rgba_to_vec4_normalized");
 /*TARGET 001535b0*/
-void func_001535b0(u8* p, s32 i) asm("func_001535b0");
-void func_001535b0(u8* p, s32 i) {
+void pointlight_set_color_index(u8* p, s32 i) asm("pointlight_set_color_index");
+void pointlight_set_color_index(u8* p, s32 i) {
     E24* e = (E24*)(i * 24 + (u32)D_0034a778);
     rgba_to_vec4_normalized(p + 32, e->a, e->b, e->c, e->d);
 }

@@ -553,7 +553,7 @@ struct Obj {
 
 };
 typedef void (*VCall4)(Obj*, u32);
-void func_0031e2c8(u32, u32) asm("func_0031e2c8");
+void list_unlink_off40_b(u32, u32) asm("list_unlink_off40_b");
 u32 YS__VM__dtor(...) asm("YS__VM__dtor");
 u32 func_0016c7d8(...) asm("func_0016c7d8");
 void func_0016cff0(u32, u32, u32) asm("func_0016cff0");
@@ -615,7 +615,7 @@ void func_0016cff0(u8* a0, u32 a1, u32 a2) {
     while (s0 != 0) {
         u32 s1 = ((YsVm*)s0)->next;
         if ((((YsVm*)s0)->field_20 & s3) == s2) {
-            func_0031e2c8((u32)&((YsVm*)s4)->kids_head, s0);
+            list_unlink_off40_b((u32)&((YsVm*)s4)->kids_head, s0);
             if (s0 != 0) {
                 YS__VM__dtor(s0);
                 func_0016c7d8(s0);

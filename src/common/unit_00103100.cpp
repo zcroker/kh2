@@ -14,11 +14,11 @@ void pad_unlock_all(void) asm("pad_unlock_all");
 void func_00103748(void) asm("func_00103748");
 void MENU__CreateAllocator(s32, void*) asm("MENU__CreateAllocator");
 u32 func_001031b0(void) asm("_ZN4MENU17CreateTaskManagerEv");
-s32 func_001033d8(s32) asm("func_001033d8");
+s32 menu_lookup_table_id(s32) asm("menu_lookup_table_id");
 void Tz__CampMenu__Init(s32) asm("Tz__CampMenu__Init");
 void Tz__SubMenu__Init(s32) asm("Tz__SubMenu__Init");
 void ryj__EFFECT__set_all_flag_4000000(void) asm("ryj__EFFECT__set_all_flag_4000000");
-void func_001e0310(s32) asm("func_001e0310");
+void global_object_push(s32) asm("global_object_push");
 }
 void func_00103100(void) asm("func_00103100");
 void func_00103100(void)
@@ -35,12 +35,12 @@ void func_00103100(void)
     D_0032b9e8.task = func_001031b0();
     cur = D_003a6a50;
     if ((u32)(cur - 100) >= 800) {
-        Tz__CampMenu__Init(func_001033d8(cur));
+        Tz__CampMenu__Init(menu_lookup_table_id(cur));
     } else {
-        Tz__SubMenu__Init(func_001033d8(cur));
+        Tz__SubMenu__Init(menu_lookup_table_id(cur));
     }
     ryj__EFFECT__set_all_flag_4000000();
-    func_001e0310(3);
+    global_object_push(3);
 }
 }  // namespace g00103100
 

@@ -148,8 +148,8 @@ s32 func_002cb528(u8* p) {
 
 // ---- 002cb530 from src/anon/tiny.cpp
 namespace n002cb530 {
-void func_002cb530(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002cb530jjjj");
-void func_002cb530(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk_wm_gumi_noop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15dk_wm_gumi_noopjjjj");
+void dk_wm_gumi_noop(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;

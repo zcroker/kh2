@@ -135,10 +135,10 @@ void Tz__CmStat__SetupHelp(void) {
 
 // 00265018 (was src/anon/batch_w3692_g.cpp)
 namespace n00265018 {
-s32 func_00289380(s32) asm("func_00289380");
+s32 select_update_input(s32) asm("select_update_input");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00287bc0() asm("func_00287bc0");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void func_00287c30() asm("func_00287c30");
 void func_0028af18(s32, s32) asm("func_0028af18");
 s32 func_00289310(s32) asm("func_00289310");
@@ -155,7 +155,7 @@ s32 func_00287c10() asm("func_00287c10");
 s32 cmstat_is_exist_list_all() asm("cmstat_is_exist_list_all");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 s32 func_00257970() asm("func_00257970");
-s32 func_00256ef0() asm("func_00256ef0");
+s32 cmtop_list_obj_exists() asm("cmtop_list_obj_exists");
 void cmstat_leave_list_all() asm("cmstat_leave_list_all");
 void func_00256ea8() asm("func_00256ea8");
 void func_0028f7e8(s32) asm("func_0028f7e8");
@@ -183,16 +183,16 @@ void Tz__CmStat__CtrlHelp(void) asm("Tz__CmStat__CtrlHelp");
 void Tz__CmStat__CtrlHelp(void) {
     u32 sel = global_ptr_by_flag32();
     D_0035f0e8 = 0;
-    s32 st = func_00289380(sel);
+    s32 st = select_update_input(sel);
     s32 mode = func_00287cd0();
     if (mode == 2) {
         s32 f = 0;
         s32 cur = func_00287c10();
         if (cmstat_is_exist_list_all() || Tz__SelHist__isExist(1) || func_00257970()) f = 1;
-        if (cur == 23) f = f || func_00256ef0();
+        if (cur == 23) f = f || cmtop_list_obj_exists();
         if (f) {
             if (st != -1 || func_00289310(sel)) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 cmstat_leave_list_all();
                 if (cur == 23) func_00256ea8();
             }

@@ -668,8 +668,8 @@ void unitscript_signal_callback(u32 a0, u32 a1) {
 // ---- 00196b58 from src/anon/tiny_auto80_queue.cpp
 namespace n00196b58 {
 u32 YS__UNITSCRIPT__DamageCallback(...) asm("YS__UNITSCRIPT__DamageCallback");
-void func_00196b58(u32 a0, u32 a1) asm("_Z13func_00196b58jj");
-void func_00196b58(u32 a0, u32 a1) {
+void YS__UNITSCRIPT__damage_event6(u32 a0, u32 a1) asm("_Z29YS__UNITSCRIPT__damage_event6jj");
+void YS__UNITSCRIPT__damage_event6(u32 a0, u32 a1) {
     u32 sp[2];
     sp[0] = a0;
     sp[1] = a1;

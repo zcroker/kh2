@@ -73,7 +73,7 @@ u8 MenuSound::isPauseActive() {
 }
 }
 
-extern "C" void func_002ef7c8(void) {
+extern "C" void qwbuf_select_by_pause(void) {
     if (Tz::MenuSound::isPauseActive())
         qwbuf_use_ram();
     else

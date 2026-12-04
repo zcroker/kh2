@@ -46,27 +46,27 @@ u32 func_002deaa0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 u32 std__type_info__deleting_dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00315608: definition moved into src/libsupc++/tinfo.cpp
 
-u32 func_0031b7c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031b7c8: definition moved into src/anon/unit_003197d0.cpp
+u32 dk__RectParamBase__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031b7c8: definition moved into src/anon/unit_003197d0.cpp
 
-u32 func_0031b8f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031b8f0: definition moved into src/anon/unit_003197d0.cpp
+u32 rect_abstract_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031b8f0: definition moved into src/anon/unit_003197d0.cpp
 
 u32 dk__Ft4__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031b920: definition moved into src/anon/unit_003197d0.cpp
 
-u32 func_0031ba88(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031ba88: definition moved into src/anon/unit_0031b9e0.cpp
+u32 rect_abstract_dtor_delete_b(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031ba88: definition moved into src/anon/unit_0031b9e0.cpp
 
-u32 func_0031bb28(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bb28: definition moved into src/anon/unit_0031b9e0.cpp
+u32 dk__Rect__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bb28: definition moved into src/anon/unit_0031b9e0.cpp
 
-u32 func_0031bb58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bb58: definition moved into src/anon/unit_0031b9e0.cpp
+u32 rect_abstract_dtor_delete_c(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bb58: definition moved into src/anon/unit_0031b9e0.cpp
 
-u32 func_0031bb78(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bb78: definition moved into src/anon/unit_0031b9e0.cpp
+u32 rect_sprite_2_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bb78: definition moved into src/anon/unit_0031b9e0.cpp
 
-u32 func_0031bba8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bba8: definition moved into src/anon/unit_0031b9e0.cpp
+u32 rect_sprite_3_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bba8: definition moved into src/anon/unit_0031b9e0.cpp
 
-u32 func_0031bbd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bbd8: definition moved into src/anon/unit_0031b9e0.cpp
+u32 rect_subclass_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bbd8: definition moved into src/anon/unit_0031b9e0.cpp
 
-u32 func_0031bc08(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bc08: definition moved into src/anon/unit_0031b9e0.cpp
+u32 rect_sprite_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bc08: definition moved into src/anon/unit_0031b9e0.cpp
 
-u32 func_0031bc38(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bc38: definition moved into src/anon/unit_0031b9e0.cpp
+u32 rectscis_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bc38: definition moved into src/anon/unit_0031b9e0.cpp
 
 u32 Ts__ACTION_TT_BALL_BLOW__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x003256c0: definition moved into src/anon/unit_00324808.cpp
 

@@ -457,7 +457,7 @@ void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
 void menubase_reset_mode_state(void) asm("menubase_reset_mode_state");
 void reset_global_pair_0_m1(void) asm("reset_global_pair_0_m1");
 void Tz__MenuPad__Push(u32) asm("Tz__MenuPad__Push");
-void func_0023d4f8(void*, u32) asm("func_0023d4f8");
+void menubase_construct_work(void*, u32) asm("menubase_construct_work");
 void clear_global_flag_return_m1(void) asm("clear_global_flag_return_m1");
 // clear_global_flag_return_m1
 void Tz__MenuItem__init(u32) asm("Tz__MenuItem__init");
@@ -477,7 +477,7 @@ void Tz__MenuBase__Init(u32 a, u32 b, u8 c) {
     if (b) {
         Heap2* h = D_00347f80.p->heap;
         void* m = h->vt->alloc(h, 5360, 0);
-        func_0023d4f8(m, D_0035f318);
+        menubase_construct_work(m, D_0035f318);
         D_0035f31c = m;
     }
     D_0035f314 = 0;
@@ -496,7 +496,7 @@ s32 YS__SIGNAL__Call(u32, u32) asm("YS__SIGNAL__Call");
 void func_0028c4f8(void) asm("func_0028c4f8");
 void Tz__Layout__End(void) asm("Tz__Layout__End");
 void func_00288b78(void) asm("func_00288b78");
-void func_0023ed38(void) asm("func_0023ed38");
+void menubase_restore_pad_map(void) asm("menubase_restore_pad_map");
 void clear_global_flag_return_m1(void) asm("clear_global_flag_return_m1");
 // clear_global_flag_return_m1
 void Tz__MenuBase__SavePadExit(void) asm("Tz__MenuBase__SavePadExit");
@@ -513,7 +513,7 @@ void Tz__MenuBase__Exit(void) {
     func_0028c4f8();
     Tz__Layout__End();
     func_00288b78();
-    func_0023ed38();
+    menubase_restore_pad_map();
     D_0035f2ec = -1;
     D_0035f318 = 0;
     D_0035f2f0 = 0;
@@ -958,8 +958,8 @@ typedef signed int s32;
 s32 func_00167f18(void) asm("_ZN2Tz10MenuCursor13GetInputStateEz");
 extern volatile long * volatile D_0035f324 asm("D_0035f324");
 /*TARGET 00287f90*/
-void func_00287f90(u64 *s) asm("func_00287f90");
-void func_00287f90(u64 *s)
+void menu_pad_mask_add(u64 *s) asm("menu_pad_mask_add");
+void menu_pad_mask_add(u64 *s)
 {
   u64 a;
   u64 b;

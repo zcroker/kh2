@@ -34,27 +34,27 @@ void h_motion_push(void*, s32, s32, f32, f32) asm("_ZN2YS6MOTION4pushEiffPFvPNS_
 HV h_00184540(void*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 HV h_002eaf48(void*, s32) asm("Ts__ACTION_SKATEBOARDEDGE__Start");
 HV h_002eb4f0(void*) asm("Ts__ACTION_SKATEBOARD__calc_movement");
-void h_002eb4b0(void*) asm("func_002eb4b0");
+void h_002eb4b0(void*) asm("skateboard_jump_up");
 void h_002eb6f8(void*, s32, f32) asm("Ts__skateboard_motion_start");
 void h_002eb778(void*, s32, s32, f32) asm("Ts__skateboard_motion_change");
 void h_002eb778_3(void*, s32, s32) asm("Ts__skateboard_motion_change");
 void h_002eb7f0(void*, s32, f32) asm("Ts__ACTION_SKATEBOARD__TrickMotionPush");
 void h_002eb9d8(void*, void*, s32, f32) asm("Ts__ACTION_SKATEBOARD__change_motion");
 void h_002eba78(void*, void*) asm("obj_set_floats_272_276_b");
-void h_002ebac0(void*, void*) asm("func_002ebac0");
+void h_002ebac0(void*, void*) asm("skateboard_set_speed_motion_254");
 extern s32 D_00363540 asm("D_00363540");
 extern u32 D_00363560 asm("D_00363560");
 extern u8 D_00363548 asm("D_00363548");
 extern void* D_003637d0 asm("D_003637d0");
 extern HV D_01e2c050 asm("D_01e2c050");
 
-void func_002eaf38(void* p) {}
+void skateboard_nop(void* p) {}
 
-u8* func_002eaf40(void* p) {
+u8* skateboard_get_field_23c(void* p) {
     return ((TsSkateObj*)p)->field_23c;
 }
 
-void wtarget_002eb460(u8* o, HV* q) asm("_Z16wtarget_002eb460jjjj");
+void skateboard_jump_toward(u8* o, HV* q) asm("_Z22skateboard_jump_towardjjjj");
 
 extern f32 s_turn_small asm("D_01e2c040");   // set by the static initialiser in unit_002ec5f8.cpp
 extern f32 s_turn_big asm("D_01e2c044");
@@ -106,7 +106,7 @@ extern "C" V4e* Ts__ACTION_SKATEBOARDEDGE__Start(V4e* out, u8* obj, u8 notify) {
 }
 
 // ---- 2eb068
-extern "C" u32 func_002eb068(u8* p) {
+extern "C" u32 skateboard_is_action_3d_or_33(u8* p) {
     s32 t = ((TsSkateObj*)p)->action->id;
     u32 r = 0;
     if ((t ^ 0x3d) == 0 || (t ^ 0x33) == 0) r = 1;
@@ -174,14 +174,14 @@ struct V3 {
 } __attribute__((aligned(16)));
 struct B3 { f32 v[8]; };
 extern u8* D_0034e948 asm("D_0034e948");
-s32 func_002eb068(u8*) asm("func_002eb068");
+s32 skateboard_is_action_3d_or_33(u8*) asm("skateboard_is_action_3d_or_33");
 void* YS__UNIT_GROUP__Search(s32) asm("YS__UNIT_GROUP__Search");
 s32 YS__OBJ__set_path(u8*, s32, void*) asm("YS__OBJ__set_path");
 V3* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void func_002cbec0(void*, V3*) asm("func_002cbec0");
 V3 func_002cbed8(void*) asm("func_002cbed8");
 V3 Ts__ACTION_SKATEBOARDEDGE__Start(u8*, s32) asm("Ts__ACTION_SKATEBOARDEDGE__Start");
-s32 func_002eaf40(u8*) asm("func_002eaf40");
+s32 skateboard_get_field_23c(u8*) asm("skateboard_get_field_23c");
 void func_00190128(B3*) asm("func_00190128");
 void func_00190878(B3*, s32, s32) asm("func_00190878");
 s32 YS__PLAYER_COMMAND__override(s32, s32, s32, B3*, s32, s32) asm("YS__PLAYER_COMMAND__override");
@@ -204,7 +204,7 @@ V3* func_002cbed8r(V3*, void*) asm("func_002cbed8");
 V3* func_002eaf48r(V3*, u8*, s32) asm("Ts__ACTION_SKATEBOARDEDGE__Start");
 extern "C" void Ts__CheckEdge(u8* self) {
 
-    if (func_002eb068(self)) return;
+    if (skateboard_is_action_3d_or_33(self)) return;
     void* t = YS__UNIT_GROUP__Search(((TsSkateObj*)self)->field_b4c);
     if (!t) return;
     if (!YS__OBJ__set_path(self, -1, t)) return;
@@ -226,7 +226,7 @@ extern "C" void Ts__CheckEdge(u8* self) {
     if (!(300.0f < vlen(&d))) return;
     {
     s32 o = ((TsSkateObj*)D_0034e948)->field_b44;
-    s32 e = func_002eaf40(self);
+    s32 e = skateboard_get_field_23c(self);
     B3 b;
     void* tc = &b;
     func_00190128((B3*)tc);
@@ -239,7 +239,7 @@ extern "C" void Ts__CheckEdge(u8* self) {
 
 // ---- 2eb3b8 (src/anon/batch_wcx.cpp)
 namespace n2eb3b8 {
-u32 func_002eaf40(u8*) asm("func_002eaf40");
+u32 skateboard_get_field_23c(u8*) asm("skateboard_get_field_23c");
 s32 func_001c0cd8(u32) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 s32 YS__OBJ__is_jump(u8*) asm("YS__OBJ__is_jump");
@@ -247,7 +247,7 @@ void YS__OBJ__prepare_jump_height(u8*, s32, f32) asm("YS__OBJ__prepare_jump_heig
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 extern "C" s32 Ts__CheckCancel(u8* p)
 {
-    u32 r = func_002eaf40(p);
+    u32 r = skateboard_get_field_23c(p);
     u8* q = (u8*)&((TsSkateObj*)p)->motion;
     if ((((TsSkateObj*)p)->motion.flags & 0x4000) && func_001c0cd8(r)) return 0;
     if (((TsSkateObj*)p)->motion.flags & 0x4000) YS__MOTION__start_2(q, 0, 0.0f, 0.0f);
@@ -262,7 +262,7 @@ extern "C" s32 Ts__CheckCancel(u8* p)
 }
 
 // ---- 2eb460
-void wtarget_002eb460(u8* o, HV* q) {
+void skateboard_jump_toward(u8* o, HV* q) {
     HV t(*q);
     h_0017c4c8(o, &t);
     ((TsSkateObj*)o)->field_100 = 256;
@@ -271,7 +271,7 @@ void wtarget_002eb460(u8* o, HV* q) {
 }
 
 // ---- 2eb4b0
-extern "C" void func_002eb4b0(u8* p) {
+extern "C" void skateboard_jump_up(u8* p) {
     h_0017c430(p);
     ((TsSkateObj*)p)->field_100 = 256;
     ((TsSkateObj*)p)->field_104 = 257;
@@ -366,13 +366,13 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
     return r;
 }
 void motion_start_or_capture(u8*, u32, f32) asm("motion_start_or_capture");
-u8* func_002eaf40(u8*) asm("func_002eaf40");
+u8* skateboard_get_field_23c(u8*) asm("skateboard_get_field_23c");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 extern "C" void Ts__skateboard_motion_start(u8* p, s32 id, f32 x) {
     if (id < 0) return;
     motion_start_or_capture((u8*)&((TsSkateObj*)p)->motion, id, x);
-    func_002eaf40(p);
-    YS__MOTION__start_2((u8*)&((TsSkateObj*)func_002eaf40(p))->motion, id - 101, x, 0.0f);
+    skateboard_get_field_23c(p);
+    YS__MOTION__start_2((u8*)&((TsSkateObj*)skateboard_get_field_23c(p))->motion, id - 101, x, 0.0f);
 }
 }
 
@@ -395,7 +395,7 @@ extern "C" void Ts__skateboard_motion_change(u8* p, s32 a1, bool a2, f32 x)
 // ---- 2eb7f0
 extern "C" void Ts__ACTION_SKATEBOARD__TrickMotionPush(u8* o, s32 n, f32 f) {
     h_0017f5f8((u8*)&((TsSkateObj*)o)->motion, n, 0, f, 0.0f);
-    h_motion_push((u8*)&((TsSkateObj*)func_002eaf40(o))->motion, n - 101, 0, f, 0.0f);
+    h_motion_push((u8*)&((TsSkateObj*)skateboard_get_field_23c(o))->motion, n - 101, 0, f, 0.0f);
 }
 
 // ---- 2eb868
@@ -419,7 +419,7 @@ void Ts__SKATEBOARDSCORE__Start(void) asm("Ts__SKATEBOARDSCORE__Start");
 void set_special_command_w1672(u32, s32) asm("_ZN2YS6STDOBJ19set_special_commandEi");
 void change_action_w1672(u8*, u32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 void Ts__ACTION_SKATEBOARD__Ride(u8*, f32) asm("Ts__ACTION_SKATEBOARD__Ride");
-extern "C" void func_002eb890(u8* p, u32 b) {
+extern "C" void skateboard_begin_ride(u8* p, u32 b) {
     Q16w1672 z;
     asm volatile("vsub.xyzw $vf1,$vf0,$vf0\n sqc2 $vf1,0(%0)" : : "r"(&z) : "memory");
     *(Q16w1672*)((TsSkateObj*)p)->field_20 = z;
@@ -435,8 +435,8 @@ extern "C" void func_002eb890(u8* p, u32 b) {
 }
 
 // ---- 2eb920
-extern "C" void func_002eb920(u8* o, s32 n, f32 f) {
-    func_002eaf38(o);
+extern "C" void skateboard_play_motion(u8* o, s32 n, f32 f) {
+    skateboard_nop(o);
     h_002eb778(o, n, 1, f);
     if ((((TsSkateObj*)o)->action->id ^ 0x31) == 0)
         ((TsSkateObj*)o)->flags_10c &= ~1;
@@ -448,7 +448,7 @@ struct ACTION_SKATEBOARD {
     static void Trick(YS::OBJ* o, s32 n, f32 f);
 };
 void ACTION_SKATEBOARD::Trick(YS::OBJ* o, s32 n, f32 f) {
-    func_002eaf38(o);
+    skateboard_nop(o);
     h_002eb7f0(o, n, f);
 }
 }
@@ -466,7 +466,7 @@ extern "C" void Ts__ACTION_SKATEBOARD__change_motion(void* c, u8* o, s32 k, f32 
 }
 
 // ---- 2eba30
-extern "C" void func_002eba30(void* c, u8* o) {
+extern "C" void skateboard_change_motion_252_stop(void* c, u8* o) {
     D_00363540 = 0;
     h_002eb9d8(c, o, 252, 8.0f);
     u8* v = (u8*)((TsSkateObj*)o)->field_20;
@@ -481,7 +481,7 @@ extern "C" void obj_set_floats_272_276_b(void* a, u8* b) {
 }
 
 // ---- 2ebac0
-extern "C" void func_002ebac0(void* a, u8* b) {
+extern "C" void skateboard_set_speed_motion_254(void* a, u8* b) {
     ((TsSkateObj*)b)->field_114 = ((TsSkateObj*)b)->field_110 = 20.0f;
     ((TsSkateObj*)b)->field_11c = s_turn_big;
     h_002eb9d8(a, b, 254, 4.0f);
@@ -511,8 +511,8 @@ void skate_2ebbd8(void* c, u8* o) {
     ((TsSkateObj*)o)->field_118 = t[2];
 }
 
-extern "C" void func_002ebc00(void* c, u8* o, HV* q) {
-    wtarget_002eb460(o, q);
+extern "C" void Ts__ACTION_SKATEBOARD__jump(void* c, u8* o, HV* q) {
+    skateboard_jump_toward(o, q);
 }
 
 void skate_2ebc20(void* c, u8* o) {
@@ -576,9 +576,9 @@ extern s32 D_00363540 asm("D_00363540");
 extern f32 D_01e2c044 asm("D_01e2c044");
 void Ts__CheckEdge(O2ebc80*) asm("Ts__CheckEdge");
 s32 Ts__CheckCancel(O2ebc80*) asm("Ts__CheckCancel");
-void func_002eba30(void*, O2ebc80*) asm("func_002eba30");
+void skateboard_change_motion_252_stop(void*, O2ebc80*) asm("skateboard_change_motion_252_stop");
 void obj_set_floats_272_276_b(void*, O2ebc80*) asm("obj_set_floats_272_276_b");
-void func_002ebac0(void*, O2ebc80*) asm("func_002ebac0");
+void skateboard_set_speed_motion_254(void*, O2ebc80*) asm("skateboard_set_speed_motion_254");
 void Ts__skateboard_motion_change(O2ebc80*, s32, s32, f32) asm("Ts__skateboard_motion_change");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 f32 func_0017ce10(f32) asm("func_0017ce10");
@@ -592,7 +592,7 @@ extern "C" void Ts__ACTION_SKATEBOARD__control(void* c, O2ebc80* o)
     f32 spd = v.length();
     if (o->w == v.y) {
         if (spd < 2.0f) {
-            func_002eba30(c, o);
+            skateboard_change_motion_252_stop(c, o);
             return;
         }
         if (o->w == 0.0f) {
@@ -613,7 +613,7 @@ extern "C" void Ts__ACTION_SKATEBOARD__control(void* c, O2ebc80* o)
     if (mo->id == 253) {
         if (!(o->flags & 2)) return;
         if (++D_00363540 <= 0) return;
-        if (8.0f <= spd) func_002ebac0(c, o);
+        if (8.0f <= spd) skateboard_set_speed_motion_254(c, o);
         return;
     }
     if (D_00363540 > 0) {
@@ -701,7 +701,7 @@ void jump_2ec0f8(void* c, u8* o) {
 }
 
 extern "C" void Ts__ACTION_SKATEBOARDJUMP__jump(void* c, u8* o, HV* q) {
-    wtarget_002eb460(o, q);
+    skateboard_jump_toward(o, q);
 }
 
 void jump_2ec158(void* c, u8* o) {
@@ -803,7 +803,7 @@ void rail_2ec550(void) {
 }
 
 extern "C" void Ts__ACTION_SKATEBOARDEDGE__jump(void* c, u8* o, HV* q) {
-    wtarget_002eb460(o, q);
+    skateboard_jump_toward(o, q);
 }
 
 void rail_2ec580(void* c, u8* o) {

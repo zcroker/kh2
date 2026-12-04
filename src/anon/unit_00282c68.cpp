@@ -206,7 +206,7 @@ namespace n002830b8 {
 void func_00239870(u8*) asm("func_00239870");
 void func_00106420(void*) asm("func_00106420");
 void dk__Sprite__dtor(u8*) asm("dk__Sprite__dtor");
-void func_0031acc0(u8*) asm("func_0031acc0");
+void dk__Sprite__dtor_2(u8*) asm("dk__Sprite__dtor_2");
 void dk__Obj2D__dtor_base(u8*) asm("dk__Obj2D__dtor_base");
 void func_002361d0(u8*) asm("func_002361d0");
 extern u8 D_00347e60[] asm("D_00347e60");
@@ -230,7 +230,7 @@ void func_002830b8(void) {
     if (s) {
         dk__Sprite__dtor(s + 1696);
         dk__Sprite__dtor(s + 1288);
-        func_0031acc0(s + 852);
+        dk__Sprite__dtor_2(s + 852);
         *(u32*)sub = (u32)D_00347e60;
         func_00239870(s + 440);
         dk__Obj2D__dtor_base(sub);

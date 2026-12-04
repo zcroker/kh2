@@ -10,7 +10,7 @@ extern int D_00366968[2];
 extern void func_0030f280(int, int);
 extern int func_0030f240(int, void *, int);
 extern int strlen(const char *);
-int func_0030f290(const char *name, int argc, char **argv)
+int exec_copy_args(const char *name, int argc, char **argv)
 {
     int area = D_003674b8;
     int p = area + 64;
@@ -37,36 +37,36 @@ int func_0030f290(const char *name, int argc, char **argv)
 
 /* ---- 0x30f3a8 */
 extern void InitTLB(void);
-void func_0030f3a8(void) { InitTLB(); }
+void exec_init_tlb(void) { InitTLB(); }
 
 /* ---- 0x30f3b0 (gap) */
 extern int func_00305270(void *, void *, int, char **);
 int func_0030f3b0(void *entry, void *gp, int argc, char **argv)
 {
     char *s = "";
-    func_0030f290(s, argc, argv);
-    func_0030f3a8();
+    exec_copy_args(s, argc, argv);
+    exec_init_tlb();
     return func_00305270(entry, gp, argc, (char **)(D_003674b8 + 4));
 }
 
 /* ---- 0x30f420 */
 extern void func_00305260(int, int, char **);
-void func_0030f420(const char *name, int argc, char **argv)
+void LoadExecPS2(const char *name, int argc, char **argv)
 {
-    int r = func_0030f290(name, argc, argv);
-    func_0030f3a8();
+    int r = exec_copy_args(name, argc, argv);
+    exec_init_tlb();
     func_00305260(r, argc, (char **)(D_003674b8 + 4));
 }
 
 /* ---- 0x30f468 */
 extern void func_00305240(int);
-void thread_exit(int a) { func_0030f3a8(); func_00305240(a); }
+void thread_exit(int a) { exec_init_tlb(); func_00305240(a); }
 
 /* ---- 0x30f490 */
 extern void func_00305a40(int, char **);
-void func_0030f490(int argc, char **argv)
+void ExecOSD(int argc, char **argv)
 {
-    func_0030f290("", argc, argv);
-    func_0030f3a8();
+    exec_copy_args("", argc, argv);
+    exec_init_tlb();
     func_00305a40(argc, (char **)(D_003674b8 + 4));
 }

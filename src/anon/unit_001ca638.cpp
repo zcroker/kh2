@@ -96,22 +96,22 @@ namespace n001ca758 {
 extern void* D_00351f68 asm("D_00351f68");
 extern const u8 D_0036e0f8[] asm("D_0036e0f8");
 extern const u8 D_0036e108[][16] asm("D_0036e108");
-void func_001a5420(void*, const void*, u32) asm("func_001a5420");
-void func_001ca758(u32 a0, u8* cnt) asm("func_001ca758");
-void func_001ca758(u32 a0, u8* cnt)
+void prize_appear_scattered(void*, const void*, u32) asm("prize_appear_scattered");
+void prize_drop_by_counts(u32 a0, u8* cnt) asm("prize_drop_by_counts");
+void prize_drop_by_counts(u32 a0, u8* cnt)
 {
     if (!D_00351f68) return;
     for (s32 i = 0; i < 9; i++)
         for (s32 j = 0; j < cnt[i + 2]; j++)
-            func_001a5420(D_00351f68, D_0036e108[D_0036e0f8[i]], a0);
+            prize_appear_scattered(D_00351f68, D_0036e108[D_0036e0f8[i]], a0);
 }
 }  // namespace n001ca758
 
 // ---- 001ca830 from src/anon/auto80_199_queue.cpp
 namespace n001ca830 {
-void func_001ca830(u32, u8* a1) asm("_Z13func_001ca830jPh");
+void prize_try_collect(u32, u8* a1) asm("_Z17prize_try_collectjPh");
 extern u32 D_0034e948 asm("D_0034e948");
-void func_001ca830(u32, u8* a1) {
+void prize_try_collect(u32, u8* a1) {
     u32 s0 = D_0034e948;
     if (YS__OBJ__is_exist(s0) == 0) {
         return;

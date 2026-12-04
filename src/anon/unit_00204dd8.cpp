@@ -29,7 +29,7 @@ void vec3_scale_by_f12(f32, f32*, f32*) asm("vec3_scale_by_f12");
 void sceVu0CopyVector(f32*, f32*) asm("sceVu0CopyVector");
 void sceVu0CopyMatrix(f32 (*)[4], f32 (*)[4]) asm("sceVu0CopyMatrix");
 s32 func_00203ae8(EmG*, u8*) asm("func_00203ae8");
-void func_00204bd0(u8*, EmG*, u8*, u8*) asm("func_00204bd0");
+void megabirth_update(u8*, EmG*, u8*, u8*) asm("megabirth_update");
 void func_00204dd8(u8* base, u8* d, CtxG* c) asm("func_00204dd8");
 void func_00204dd8(u8* base, u8* d, CtxG* c) {
     EmG* e = (EmG*)(base + c->off[2] + 160);
@@ -67,7 +67,7 @@ void func_00204dd8(u8* base, u8* d, CtxG* c) {
             sceVu0CopyMatrix(e->m, D_01d9e6f0);
             break;
         }
-        void (*f)(u8*, EmG*, u8*, u8*) = func_00204bd0;
+        void (*f)(u8*, EmG*, u8*, u8*) = megabirth_update;
         f(base, e, d, w);
     }
 }

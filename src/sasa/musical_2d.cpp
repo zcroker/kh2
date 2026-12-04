@@ -20,12 +20,12 @@ u32 func_001050c8(void);
 void func_00236a58(u8*, u32, u32);
 u32 func_0023c100(u8*, u32, u8*, u32) asm("func_0023c100");
 void dk__Obj2D__leaveGroup(s32);
-u32 func_0023fad0(u8*);
+u32 layfile_free_data(u8*);
 void YI__IMAGE_FREEZE__dtor(u8*);
 void YI__LAYOUT__dtor(u8*);
 void func_0023f848(u8*);
 void func_00105110(u8*);
-u32 func_00236cc0(u8*, u32);
+u32 yi_image_freeze_entry_ptr(u8*, u32);
 u32 func_0023c4b8(u8*, u32);
 
 static char D_01dad938[40] asm("D_01dad938");
@@ -59,7 +59,7 @@ void sa__MUSICAL_2D__init(void) {
 
 void sa__MUSICAL_2D__leave(BD_VALUE* bd) { dk__Obj2D__leaveGroup(11); }
 
-u32 func_0022b948(void) { return func_0023fad0(D_0035e2e8); }
+u32 func_0022b948(void) { return layfile_free_data(D_0035e2e8); }
 
 void func_0022b968(void) {
     u8* p = D_0035e2e8;
@@ -72,6 +72,6 @@ void func_0022b968(void) {
     }
 }
 
-u32 func_0022b9b8(void) { return func_00236cc0(D_0035e2e8 + 120, 0); }
+u32 func_0022b9b8(void) { return yi_image_freeze_entry_ptr(D_0035e2e8 + 120, 0); }
 
 u32 func_0022b9e0(void) { return func_0023c4b8(D_0035e2e8 + 28, 0); }

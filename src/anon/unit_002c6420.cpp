@@ -78,8 +78,8 @@ s32 worldmap__Camera__update(C6490* p) {
 
 // ---- 002c65f8: clear flag bit 0 (from tiny.cpp)
 namespace n002c65f8 {
-void func_002c65f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002c65f8");
-void func_002c65f8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void worldmap__Camera__clear_flag0(u32 a0, u32 a1, u32 a2, u32 a3) asm("worldmap__Camera__clear_flag0");
+void worldmap__Camera__clear_flag0(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -315,8 +315,8 @@ u32 func_001050d8(...) asm("func_001050d8");
 u32 func_002c6218() asm("func_002c6218");
 u32 worldmap__CameraManager__append(...) asm("worldmap__CameraManager__append");
 void worldmap__ObjCamera__ctor_2(u32, u32, u32) asm("worldmap__ObjCamera__ctor_2");
-void func_002c6c60(u32 a0, u32 a1) asm("func_002c6c60");
-void func_002c6c60(u32 a0, u32 a1) {
+void worldmap__ObjCamera__create(u32 a0, u32 a1) asm("worldmap__ObjCamera__create");
+void worldmap__ObjCamera__create(u32 a0, u32 a1) {
     u32 s1 = a0;
     u32 s2 = a1;
 
@@ -344,8 +344,8 @@ extern V4w284 D_01e2bdd0 asm("D_01e2bdd0");
 extern V4w284 D_01e2bde0 asm("D_01e2bde0");
 extern V4w284 D_01e2bdf0 asm("D_01e2bdf0");
 extern V4w284 D_01e2be00 asm("D_01e2be00");
-void wtarget_002c6cd8(u32, u32, u32, u32) asm("_Z16wtarget_002c6cd8jjjj");
-void wtarget_002c6cd8(u32 a, u32 b, u32, u32) {
+void worldmap__Camera__static_init_body(u32, u32, u32, u32) asm("_Z34worldmap__Camera__static_init_bodyjjjj");
+void worldmap__Camera__static_init_body(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) { f32 z = 0.0f; set4w284(&D_01e2bdc0, z, -500.0f, z, 1.0f); }
     if (b == 0xffff && a == 1) set4w284(&D_01e2bdd0, 0.0f, -2300.0f, -3000.0f, 1.0f);
     if (b == 0xffff && a == 1) set4w284(&D_01e2bde0, 0.0f, -1760.0f, -3180.0f, 1.0f);
@@ -356,13 +356,13 @@ void wtarget_002c6cd8(u32 a, u32 b, u32, u32) {
 
 // ---- 002c6e78 / 002c6e98: _GLOBAL__I_ stub (from tiny_wrappers_more.cpp) and _GLOBAL__D_ stub (never written)
 namespace n002c6e78 {
-u32 func_002c6cd8(u32, u32, u32, u32) asm("_Z16wtarget_002c6cd8jjjj");
+u32 worldmap__Camera__static_init_body(u32, u32, u32, u32) asm("_Z34worldmap__Camera__static_init_bodyjjjj");
 u32 worldmap__Camera__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("worldmap__Camera__static_init");
 u32 worldmap__Camera__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002c6cd8(0x00000001u, 0x0000ffffu, a2, a3);
+    return worldmap__Camera__static_init_body(0x00000001u, 0x0000ffffu, a2, a3);
 }
 u32 func_002c6e98(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002c6e98");
 u32 func_002c6e98(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002c6cd8(0, 0x0000ffffu, a2, a3);
+    return worldmap__Camera__static_init_body(0, 0x0000ffffu, a2, a3);
 }
 }

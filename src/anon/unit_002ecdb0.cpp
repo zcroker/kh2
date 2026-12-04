@@ -230,7 +230,7 @@ void YS__OBJ__set_movement(O*, QV*, f32) asm("YS__OBJ__set_movement");
 // copy_quad_at16_and_len
 QV kn__MotionPrototype0__calcLimitValue(O*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 void YS__OBJ__turn_to_dir(O*, QV*) asm("YS__OBJ__turn_to_dir");
-QV func_002ede48(O*, QV*, f32, f32) asm("func_002ede48");
+QV action_adjust_height_to_floor(O*, QV*, f32, f32) asm("action_adjust_height_to_floor");
 /*TARGET 002ed068*/
 QV Ts__ACTION_LIMIT_HOVER__calc_movement(void* unused, O* o) asm("Ts__ACTION_LIMIT_HOVER__calc_movement");
 QV Ts__ACTION_LIMIT_HOVER__calc_movement(void* unused, O* o) {
@@ -246,7 +246,7 @@ QV Ts__ACTION_LIMIT_HOVER__calc_movement(void* unused, O* o) {
     f32 d = dot3(&r);
     register f32 z asm("$f12") = 0.0f;
     if (z < d) YS__OBJ__turn_to_dir(o, &r);
-    r = func_002ede48(o, &r, D_00363630.f28, D_00363630.g32);
+    r = action_adjust_height_to_floor(o, &r, D_00363630.f28, D_00363630.g32);
     return r;
 }
 }  // namespace n002ed068
@@ -325,10 +325,10 @@ extern void* D_00363748 asm("D_00363748");
 /*TARGET 002ed2b0*/
 // 002e9b10: moved to src/anon/unit_002e9a00.cpp
 
-void func_002ed2b0(void** p, void* b, void* c) asm("func_002ed2b0");
+void Ts__TRINITY_SHOT_OBJ__ctor(void** p, void* b, void* c) asm("Ts__TRINITY_SHOT_OBJ__ctor");
 // 002e9b10: moved to src/anon/unit_002e9a00.cpp
 
-void func_002ed2b0(void** p, void* b, void* c) {
+void Ts__TRINITY_SHOT_OBJ__ctor(void** p, void* b, void* c) {
     YS__MASSOBJ__MASSOBJ_base(p, b, 0, 1, 0, 128, c);
     p[0] = D_00363758;
     D_00363748 = p;
@@ -341,8 +341,8 @@ void YS__MASSOBJ__MASSOBJ_base(void*, void*, s32, s32, s32, s32, void*) asm("YS_
 extern void* D_00363758[] asm("D_00363758");
 extern void* D_00363748 asm("D_00363748");
 /*TARGET 002ed300*/
-void func_002ed300(void** p, void* a, void* b) asm("func_002ed300");
-void func_002ed300(void** p, void* a, void* b) {
+void Ts__TRINITY_SHOT_OBJ__ctor_2(void** p, void* a, void* b) asm("Ts__TRINITY_SHOT_OBJ__ctor_2");
+void Ts__TRINITY_SHOT_OBJ__ctor_2(void** p, void* a, void* b) {
     YS__MASSOBJ__MASSOBJ_base(p, a, 0, 1, 0, 128, b);
     *p = D_00363758;
     D_00363748 = p;
@@ -366,7 +366,7 @@ struct U24_W80Own { u8 pad[2548]; u8* heap; };
 U24_W80Eff* YS__SIZEBLOCK__alloc(U24_W80Heap*, u32, void*) asm("YS__SIZEBLOCK__alloc");
 // record_index_calc
 void func_002ed8a0(void) asm("func_002ed8a0");
-void func_002ed558(U24_W80Eff*, U24_W80Own*, u32, u32, void (*)(void)) asm("func_002ed558");
+void Ts__TRINITY_SHOT_EFFECT__setup_2(U24_W80Eff*, U24_W80Own*, u32, u32, void (*)(void)) asm("Ts__TRINITY_SHOT_EFFECT__setup_2");
 void Ts__TRINITY_SHOT_EFFECT__init(U24_W80Eff*) asm("Ts__TRINITY_SHOT_EFFECT__init");
 /*TARGET 002ed350*/
 // 0x002e1668: definition moved into src/anon/unit_002de3c8.cpp
@@ -381,7 +381,7 @@ U24_W80Eff* Ts__TRINITY_SHOT_OBJ__start(U24_W80Own* own, u32 a1, const U24_W80Pa
     U24_W80Eff* e;
     if (!h->f8) return 0;
     e = YS__SIZEBLOCK__alloc(h, 128, __builtin_return_address(0));  // record_index_calc
-    func_002ed558(e, own, a1, a3, func_002ed8a0);
+    Ts__TRINITY_SHOT_EFFECT__setup_2(e, own, a1, a3, func_002ed8a0);
     e->prm = *prm;
     e->pos = *pos;
     Ts__TRINITY_SHOT_EFFECT__init(e);
@@ -395,13 +395,13 @@ namespace n002ed438 {
 
 void* func_001050d8(u32) asm("func_001050d8");
 void* func_0016e920(u32) asm("func_0016e920");
-void func_002ed300(void*, void*, u32) asm("func_002ed300");
+void Ts__TRINITY_SHOT_OBJ__ctor_2(void*, void*, u32) asm("Ts__TRINITY_SHOT_OBJ__ctor_2");
 void TrinityShot_Init(void* self) asm("_ZN2Ts16TRINITY_SHOT_OBJ4InitEv");
 /*TARGET 002ed438*/
 void TrinityShot_Init(void* self) asm("_ZN2Ts16TRINITY_SHOT_OBJ4InitEv");
 void TrinityShot_Init(void* self) {
     void* v = func_001050d8(2560);
-    func_002ed300(v, func_0016e920(1475), 256);
+    Ts__TRINITY_SHOT_OBJ__ctor_2(v, func_0016e920(1475), 256);
 }
 }  // namespace n002ed438
 
@@ -455,14 +455,14 @@ void func_00190128(void*) asm("func_00190128");
 
 // 002eb9d8: moved to src/anon/unit_002eaf38.cpp
 
-void func_002ed508(u8* p, u8* q, u32 c, u32 d, u32 e) asm("func_002ed508");
+void Ts__TRINITY_SHOT_EFFECT__setup(u8* p, u8* q, u32 c, u32 d, u32 e) asm("Ts__TRINITY_SHOT_EFFECT__setup");
 // 0x002dc278: definition moved into src/anon/unit_002da040.cpp
 
 // 002e3c28: moved to src/anon/unit_002e2f08.cpp
 
 // 002eb9d8: moved to src/anon/unit_002eaf38.cpp
 
-void func_002ed508(u8* p, u8* q, u32 c, u32 d, u32 e) {
+void Ts__TRINITY_SHOT_EFFECT__setup(u8* p, u8* q, u32 c, u32 d, u32 e) {
     obj_init_from_src(p, ((EffectSrc2ed508*)q)->field_9f4, d, e);  // obj_init_from_src
     ((Effect2ed508*)p)->field_50 = c;
     func_00190128(p + 100);
@@ -476,8 +476,8 @@ void obj_init_from_src(void*, u32, u32, u32) asm("obj_init_from_src");
 // obj_init_from_src
 void func_00190128(void*) asm("func_00190128");
 /*TARGET 002ed558*/
-void func_002ed558(u8* p, u8* q, u32 a2, u32 a3, u32 a4) asm("func_002ed558");
-void func_002ed558(u8* p, u8* q, u32 a2, u32 a3, u32 a4) {
+void Ts__TRINITY_SHOT_EFFECT__setup_2(u8* p, u8* q, u32 a2, u32 a3, u32 a4) asm("Ts__TRINITY_SHOT_EFFECT__setup_2");
+void Ts__TRINITY_SHOT_EFFECT__setup_2(u8* p, u8* q, u32 a2, u32 a3, u32 a4) {
     obj_init_from_src(p, ((EffectSrc2ed508*)q)->field_9f4, a3, a4);  // obj_init_from_src
     ((Effect2ed508*)p)->field_50 = a2;
     func_00190128(p + 100);
@@ -559,11 +559,11 @@ namespace n002ed720 {
 /*TARGET 002ed720*/
 // 0x002e0870: definition moved into src/anon/unit_002de3c8.cpp
 
-void func_002ed720(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002ed720jjjj");
+void trinity_shot_effect_tick_timer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30trinity_shot_effect_tick_timerjjjj");
 // 0x002e0870: definition moved into src/anon/unit_002de3c8.cpp
 
 extern f32 D_00349e10 asm("D_00349e10");
-void func_002ed720(u32 a0, u32 a1, u32 a2, u32 a3) {
+void trinity_shot_effect_tick_timer(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     f32 f0 = 0.0f, f1 = 0.0f;
     f0 = ((Effect2ed508*)r4)->field_58;
@@ -585,9 +585,9 @@ double fptodp(f32) asm("fptodp");
 s32 dpcmp(double, double) asm("dpcmp");
 // double_compare
 void Ts__TRINITY_SHOT_EFFECT__exec_move(void*) asm("Ts__TRINITY_SHOT_EFFECT__exec_move");
-void func_002ed720(void*) asm("func_002ed720");
+void trinity_shot_effect_tick_timer(void*) asm("trinity_shot_effect_tick_timer");
 u32 func_002ed830(void*) asm("func_002ed830");
-void func_002ed8c0(void) asm("func_002ed8c0");
+void trinity_shot_effect_callback(void) asm("trinity_shot_effect_callback");
 struct Fx { u32 pos[4]; u32 cb; u8 cur; u8 pad[63]; u8 src; u8 pad2[3]; f32 t; u8 pad3[8]; u8 trk[20]; struct { u32 on : 1; } fl; };
 u32 Ts__TRINITY_SHOT_EFFECT__main(Fx* self, u32, u32, u32) asm("_Z29Ts__TRINITY_SHOT_EFFECT__mainjjjj");
 /*TARGET 002ed738*/
@@ -605,10 +605,10 @@ u32 Ts__TRINITY_SHOT_EFFECT__main(Fx* self, u32, u32, u32)
         }
     }
     Ts__TRINITY_SHOT_EFFECT__exec_move(self);
-    func_002ed720(self);
+    trinity_shot_effect_tick_timer(self);
     if (dpcmp(fptodp(self->t), 0.0) <= 0) {  // double_compare
         self->t = 8.0f;
-        self->cb = (u32)func_002ed8c0;
+        self->cb = (u32)trinity_shot_effect_callback;
         return func_002ed830(self);
     }
     return 1;
@@ -619,7 +619,7 @@ u32 Ts__TRINITY_SHOT_EFFECT__main(Fx* self, u32, u32, u32)
 namespace n002ed830 {
 u32 u_call4_002ed830(u32, u32, u32, u32) asm("_Z16u_call4_002ed830jjjj");
 void Ts__TRINITY_SHOT_EFFECT__exec_move(void*) asm("Ts__TRINITY_SHOT_EFFECT__exec_move");
-void func_002ed720(void*) asm("func_002ed720");
+void trinity_shot_effect_tick_timer(void*) asm("trinity_shot_effect_tick_timer");
 /*TARGET 002ed830*/
 // 002e3a18: moved to src/anon/unit_002e2f08.cpp
 
@@ -633,7 +633,7 @@ u32 u_call4_002ed830(u32 a, u32, u32, u32) asm("_Z16u_call4_002ed830jjjj");
 u32 u_call4_002ed830(u32 a, u32, u32, u32) {
     u8* o = (u8*)a;
     Ts__TRINITY_SHOT_EFFECT__exec_move(o);
-    func_002ed720(o);
+    trinity_shot_effect_tick_timer(o);
     f32 f = ((Effect2ed508*)o)->field_58;
     if (f < 0.0f) return 0;
     ((Effect2ed508*)o)->field_15 = (s32)(f * 0.125f * 128.0f);
@@ -659,8 +659,8 @@ u32 func_002ed8a0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002ed8c0 {
 u32 func_002ed830(u32, u32, u32, u32) asm("_Z13func_002ed830jjjj");
 /*TARGET 002ed8c0*/
-u32 func_002ed8c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002ed8c0jjjj");
-u32 func_002ed8c0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 trinity_shot_effect_callback(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28trinity_shot_effect_callbackjjjj");
+u32 trinity_shot_effect_callback(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call4_002ed830)(u32, u32, u32, u32) = func_002ed830;
     r2 = fp_call4_002ed830(r4, r5, r6, r7);
@@ -733,11 +733,11 @@ namespace n002eda10 {
 /*TARGET 002eda10*/
 // 0x002d8898: definition moved into src/anon/unit_002d6f70.cpp
 
-void func_002eda10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002eda10jjjj");
+void Ts__SKATEBOARDSCORE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Ts__SKATEBOARDSCORE__ctorjjjj");
 // 0x002d8898: definition moved into src/anon/unit_002d6f70.cpp
 
 extern u32 D_003637d0_a asm("D_003637d0");
-void func_002eda10(u32 a0, u32 a1, u32 a2, u32 a3) {
+void Ts__SKATEBOARDSCORE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     ((Obj2eda10*)r4)->field_0 = 0u;
     D_003637d0_a = r4;
@@ -759,11 +759,11 @@ namespace n002eda30 {
 /*TARGET 002eda30*/
 // 0x002dc7f8: definition moved into src/anon/unit_002da040.cpp
 
-void func_002eda30(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002eda30jjjj");
+void Ts__SKATEBOARDSCORE__clear_instance(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35Ts__SKATEBOARDSCORE__clear_instancejjjj");
 // 0x002dc7f8: definition moved into src/anon/unit_002da040.cpp
 
 extern u32 D_003637d0_b asm("D_003637d0");
-void func_002eda30(u32 a0, u32 a1, u32 a2, u32 a3) {
+void Ts__SKATEBOARDSCORE__clear_instance(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_003637d0_b = 0;
 }
 }  // namespace n002eda30
@@ -836,7 +836,7 @@ void Ts__SKATEBOARDSCORE__Start(void) {
     }
 
     u32 p = func_001050d8(4);
-    func_002eda10(p);
+    Ts__SKATEBOARDSCORE__ctor(p);
     u32 q = func_00102c18(1, 20500, (u32)&D_002edb90);
     ((Task2edb38*)q)->field_30 = (u32)&D_002edbb0;
 }
@@ -858,7 +858,7 @@ u32 Ts__SKATEBOARDSCORE__ExecTask(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002edbb0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002edbb0 {
-void func_002eda30(...) asm("func_002eda30");
+void Ts__SKATEBOARDSCORE__clear_instance(...) asm("Ts__SKATEBOARDSCORE__clear_instance");
 u32 func_00106420(...) asm("func_00106420");
 /*TARGET 002edbb0*/
 void Ts__SKATEBOARDSCORE__ExecFinalize() asm("_Z33Ts__SKATEBOARDSCORE__ExecFinalizev");
@@ -867,7 +867,7 @@ void Ts__SKATEBOARDSCORE__ExecFinalize() {
     u32 s0 = D_003637d0_d;
 
     if (s0 != 0) {
-        func_002eda30(s0);
+        Ts__SKATEBOARDSCORE__clear_instance(s0);
         func_00106420(s0);
     }
 }
@@ -984,13 +984,13 @@ s32 dpcmp(double, double) asm("dpcmp");
 // 002e2940: moved to src/anon/unit_002e1908.cpp
 
 // Copies a2 into a0 and nudges its y toward the target height by one step.
-Vec82* func_002ede48(Vec82* a0, u32 a1, Vec82* a2, f32 f12, f32 f13) asm("func_002ede48");
+Vec82* action_adjust_height_to_floor(Vec82* a0, u32 a1, Vec82* a2, f32 f12, f32 f13) asm("action_adjust_height_to_floor");
 // double_compare
 
 // 002e2940: moved to src/anon/unit_002e1908.cpp
 
 // Copies a2 into a0 and nudges its y toward the target height by one step.
-Vec82* func_002ede48(Vec82* a0, u32 a1, Vec82* a2, f32 f12, f32 f13)
+Vec82* action_adjust_height_to_floor(Vec82* a0, u32 a1, Vec82* a2, f32 f12, f32 f13)
 {
     f32 diff = Ts__ACTION_LIB__HeightFromFloor(a1) - f12;
     f32 step;

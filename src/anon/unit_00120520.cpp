@@ -392,8 +392,8 @@ struct B120cf0
 };
 u32 kn__ModelSKL__setDMATagBuffer(S120cf0 *, B120cf0 *, u32, u32, s32) asm("kn__ModelSKL__setDMATagBuffer");
 /*TARGET 00120cf0*/
-void func_00120cf0(S120cf0 *s, B120cf0 *b, u32 base) asm("func_00120cf0");
-void func_00120cf0(S120cf0 *s, B120cf0 *b, u32 base)
+void kn_modelskl_setup_dma_tag_buffers(S120cf0 *s, B120cf0 *b, u32 base) asm("kn_modelskl_setup_dma_tag_buffers");
+void kn_modelskl_setup_dma_tag_buffers(S120cf0 *s, B120cf0 *b, u32 base)
 {
   U120cf0 new_var2;
   u32 end;
@@ -437,7 +437,7 @@ struct Obj {
     u8* vis;
 };
 void obj_clear_16_onwards(Obj*) asm("obj_clear_16_onwards");
-void func_00120cf0(Mdl*, Obj*, u8*) asm("func_00120cf0");
+void kn_modelskl_setup_dma_tag_buffers(Mdl*, Obj*, u8*) asm("kn_modelskl_setup_dma_tag_buffers");
 void obj_init_and_call(Mdl*, Obj*) asm("obj_init_and_call");
 Obj* func_00120d90(Mdl* mdl, Alloc* al) asm("func_00120d90");
 Obj* func_00120d90(Mdl* mdl, Alloc* al)
@@ -470,7 +470,7 @@ Obj* func_00120d90(Mdl* mdl, Alloc* al)
     q += h->cnt * 64;
     o->al = al;
     o->p48 = q;
-    func_00120cf0(mdl, o, (u8*)(o->p36 + h->cnt));
+    kn_modelskl_setup_dma_tag_buffers(mdl, o, (u8*)(o->p36 + h->cnt));
     obj_init_and_call(mdl, o);
     return o;
 }

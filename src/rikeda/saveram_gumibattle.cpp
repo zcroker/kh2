@@ -11,8 +11,8 @@ void YS__OBJ__set_xyzrot(void*, s32) asm("_Z19YS__OBJ__set_xyzrotjjjj");
 void ryj__LAST_XEMNUS_LASER__Start(void*);
 void ryj__LAST_XEMNUS_LASER__Optimize(BD_VALUE*);
 void ryj__LAST_XEMNUS_LASER__OptimizeEnd(BD_VALUE*);
-void func_001e2aa0(BD_VALUE*);
-void func_001e2ac0(BD_VALUE*);
+void ryj_xlaser_set_state3(BD_VALUE*);
+void ryj_xlaser_set_state7(BD_VALUE*);
 }
 
 namespace ryj {
@@ -119,8 +119,8 @@ void trap_player_push_ability_button(BD_VALUE* bd) {
     ryj__LAST_XEMNUS_LASER__Start(*(void**)((char*)bd[0].p + 4));
 }
 
-static void trap_1e0b80(BD_VALUE* bd) { func_001e2aa0(bd); }
-static void trap_1e0b98(BD_VALUE* bd) { func_001e2ac0(bd); }
+static void trap_1e0b80(BD_VALUE* bd) { ryj_xlaser_set_state3(bd); }
+static void trap_1e0b98(BD_VALUE* bd) { ryj_xlaser_set_state7(bd); }
 static void trap_1e0bb0(BD_VALUE* bd) { ryj__LAST_XEMNUS_LASER__Optimize(bd); }
 static void trap_1e0bc8(BD_VALUE* bd) { ryj__LAST_XEMNUS_LASER__OptimizeEnd(bd); }
 

@@ -161,7 +161,7 @@ void* func_0023f1b0(W1722Lay*) asm("func_0023f1b0");
 s32 func_0023c4b8(void*, s32) asm("func_0023c4b8");
 s32 func_00236ca8(s32, s32) asm("func_00236ca8");
 s32 func_00181500(s32) asm("func_00181500");
-s32 func_00105f80(s32) asm("func_00105f80");
+s32 WORLD__GetName(s32) asm("WORLD__GetName");
 s32 func_00192048(s32) asm("func_00192048");
 void func_00138d60(W1722Sprite*, s32, s32, s32, s32, s32, s32) asm("func_00138d60");
 void func_00139620(W1722Sprite*) asm("func_00139620");
@@ -264,7 +264,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
     if (kind == 4 && func_00181500(0x1077) != 0) {
         msg = 0x8ae9;
     } else {
-        msg = func_00105f80(kind);
+        msg = WORLD__GetName(kind);
     }
     msg = func_00192048(msg);
     W1722CreateMsg(&title->s, 0x7585, self->unit, self->image, 0x98, msg, 0xc9);
@@ -406,7 +406,7 @@ void* func_0023f1b0(W1722Lay*) asm("func_0023f1b0");
 s32 func_0023c4b8(void*, s32) asm("func_0023c4b8");
 s32 func_00236ca8(s32, s32) asm("func_00236ca8");
 s32 func_00181500(s32) asm("func_00181500");
-s32 func_00105f80(s32) asm("func_00105f80");
+s32 WORLD__GetName(s32) asm("WORLD__GetName");
 s32 func_00192048(s32) asm("func_00192048");
 void func_00138d60(W1722Sprite*, s32, s32, s32, s32, s32, s32) asm("func_00138d60");
 void func_00139620(W1722Sprite*) asm("func_00139620");
@@ -509,7 +509,7 @@ void func_002c77b8(W1722Menu* self, s32 kind) {
     if (kind == 4 && func_00181500(0x1077) != 0) {
         msg = 0x8ae9;
     } else {
-        msg = func_00105f80(kind);
+        msg = WORLD__GetName(kind);
     }
     msg = func_00192048(msg);
     W1722CreateMsg(&title->s, 0x7585, self->unit, self->image, 0x98, msg, 0xc9);

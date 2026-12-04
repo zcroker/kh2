@@ -21,7 +21,7 @@ extern int func_00305670(int s);
 extern int func_00305640(int s);
 extern int cdvd_create_semaphores(void);
 extern int cdvd_check_ncmd(int);
-extern int func_002f7118(void);
+extern int sceCdGetReadPos(void);
 extern int sceCdSyncS(int m);
 extern int cdvd_check_scmd(int);
 extern void func_002f6910(void *);
@@ -105,8 +105,8 @@ int cdvd_disk_ready_old(int mode)
 }
 
 /* sceCdDiskReady, new RPC version; falls back to the old one. */
-int ctarget_002f79c8(int mode) asm("_Z16ctarget_002f79c8jjjj");
-int ctarget_002f79c8(int mode)
+int sceCdDiskReady(int mode) asm("_Z14sceCdDiskReadyjjjj");
+int sceCdDiskReady(int mode)
 {
     int i, cnt;
     int r;
@@ -169,7 +169,7 @@ int sceCdRead(unsigned int lsn, unsigned int sec, void *buf, RMode *mode)
 {
     int size;
     RArg *p = &D_00363e80;
-    if (!((*(int*)&D_00363db8) & 1) && func_002f7118() == 6)
+    if (!((*(int*)&D_00363db8) & 1) && sceCdGetReadPos() == 6)
         return 0;
     if (!cdvd_check_ncmd(4))
         return 0;
@@ -241,7 +241,7 @@ int sceCdBreak(void)
     return r;
 }
 
-int func_002f7f18(int a)
+int cdvd_scmd34_call(int a)
 {
     int r;
     int *p = D_003653c0;

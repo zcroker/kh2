@@ -193,8 +193,8 @@ namespace n0013f1e8 {
 u32 TASK__kill(...) asm("TASK__kill");
 u32 func_0013f048(...) asm("func_0013f048");
 u32 func_0014aba8(...) asm("func_0014aba8");
-void func_0013f1e8(u32 a0) asm("_Z13func_0013f1e8j");
-void func_0013f1e8(u32 a0) {
+void dk_jump_effect_wait_fade_task(u32 a0) asm("_Z29dk_jump_effect_wait_fade_taskj");
+void dk_jump_effect_wait_fade_task(u32 a0) {
     u32 s0 = a0;
     u32 r2 = func_0014aba8();
     u32 t7 = *(u32*)((u32)r2 + (s32)(252));
@@ -229,7 +229,7 @@ u32 dk__JumpEffect__in(void) {
     u32 v0 = func_00102c80();
     u32 a0 = *(u32*)(v0 + 4);
     u32 a2 = 0x00040000;
-    u32 a3 = (u32)&func_0013f1e8;
+    u32 a3 = (u32)&dk_jump_effect_wait_fade_task;
     func_00102788(a0, 1, a2 | 0x93E0, a3);
     v0 = func_0014aba8();
     return dk__Fade__fadeIn(v0, 15, 0);

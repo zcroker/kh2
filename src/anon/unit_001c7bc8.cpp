@@ -17,7 +17,7 @@ void func_001a4e30(void*);
 void func_00105110(void*);
 f32 func_00191b70(void);
 s32 func_001a5bd0(u32, s32, f32);
-void func_001a5420(void*, const void*, u32);
+void prize_appear_scattered(void*, const void*, u32);
 void YS__PRIZE__CheckGetGauge(u8*, u32, f32);
 void YS__MASSEFFECT__MANAGER__clear(u32);
 }
@@ -72,7 +72,7 @@ void YS__PRIZE_MU__AppearTable(u32 a, u32 b)
     if (D_00351d98) {
         for (s32 i = 0; i < 9; i++) {
             for (s32 j = 0; j < func_001a5bd0(b, i, k); j++)
-                func_001a5420(D_00351d98, D_0036e000[D_0036dfe0[i]], a);
+                prize_appear_scattered(D_00351d98, D_0036e000[D_0036dfe0[i]], a);
         }
     }
 }
@@ -82,7 +82,7 @@ void YS__PRIZE_MU__Scatter(u32 a0, f32 x)
     if (!D_00351d98) return;
     for (s32 i = 0; i < 3; i++) {
         s32 n = (s32)(x * D_0036dff0[i] / D_0036e030[i]);
-        for (s32 j = 0; j < n; j++) func_001a5420(D_00351d98, D_0036e000[i], a0);
+        for (s32 j = 0; j < n; j++) prize_appear_scattered(D_00351d98, D_0036e000[i], a0);
         x -= D_0036e030[i] * (f32)n;
     }
 }

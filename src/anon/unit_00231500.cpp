@@ -466,7 +466,7 @@ u32 func_00232328(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00232348 (was src/anon/batch_w63.cpp)
 namespace n00232348 {
 s32 func_00105c30(void) asm("func_00105c30");
-s32 func_00242e48(void) asm("func_00242e48");
+s32 get_voice_language_flag(void) asm("get_voice_language_flag");
 extern u32 D_0033caf0 asm("D_0033caf0");
 extern u32 D_0033caf4 asm("D_0033caf4");
 extern u8 D_003712d0 asm("D_003712d0");
@@ -479,7 +479,7 @@ u32 sa__EVENT__getVoiceLanguage(void) asm("sa__EVENT__getVoiceLanguage");
 u32 sa__EVENT__getVoiceLanguage(void) {
     u32 r;
     if (func_00105c30() == 8) {
-        if (func_00242e48()) r = (u32)&D_003712d0;
+        if (get_voice_language_flag()) r = (u32)&D_003712d0;
         else r = D_0033caf0;
     } else r = D_0033caf4;
     return r;
@@ -500,8 +500,8 @@ void sa__EVENT__set_audio_data(void) asm("sa__EVENT__set_audio_data");
 W1816O* sa__EVENT__get_free_read_wk(void) asm("sa__EVENT__get_free_read_wk");
 void strcat(char*, const char*) asm("strcat");
 /*TARGET 00232398*/
-void func_00232398(W1816M* m) asm("func_00232398");
-void func_00232398(W1816M* m) {
+void event_audio_list_request(W1816M* m) asm("event_audio_list_request");
+void event_audio_list_request(W1816M* m) {
     s32 i;
     sa__EVENT__set_audio_data();
     D_0035de4c = m;
@@ -923,8 +923,8 @@ void sa__EVENT__clearMotionCtrlWk(s32 id) {
 namespace n00232e18 {
 extern u8  D_00360000 asm("D_00360000");
 /*TARGET 00232e18*/
-u32 func_00232e18(u32 a0) asm("_Z13func_00232e18j");
-u32 func_00232e18(u32 a0) {
+u32 event_motion_wk_find(u32 a0) asm("_Z20event_motion_wk_findj");
+u32 event_motion_wk_find(u32 a0) {
     s32 i = 0;
     u8* t6 = *(u8**)((u8*)&D_00360000 - 8968u);
     while (true) {
@@ -948,8 +948,8 @@ namespace n00232e60 {
 extern u32* D_0035dcf8 asm("D_0035dcf8");
 extern void (*D_0035e380[])(void) asm("D_0035e380");
 /*TARGET 00232e60*/
-u32* func_00232e60(void) asm("func_00232e60");
-u32* func_00232e60(void) {
+u32* event_motion_wk_get_free(void) asm("event_motion_wk_get_free");
+u32* event_motion_wk_get_free(void) {
     u32* p = D_0035dcf8;
     s32 i;
     for (i = 0; i < 64; i++) {
@@ -964,8 +964,8 @@ u32* func_00232e60(void) {
 namespace n00232ea0 {
 union U { u8 c; u16 h; s16 sh; u32 w; float f; };
 /*TARGET 00232ea0*/
-void func_00232ea0(U* a0, U* a1, U* a2, u32 a3) asm("func_00232ea0");
-void func_00232ea0(U* a0, U* a1, U* a2, u32 a3) {
+void event_motion_wk_setup(U* a0, U* a1, U* a2, u32 a3) asm("event_motion_wk_setup");
+void event_motion_wk_setup(U* a0, U* a1, U* a2, u32 a3) {
   a0[0].w = a2[0].w; a0[1].w = a2[1].w; a0[2].w = a2[2].w;
   a0[5].f = (float)a1[2].h * 2.0f;
   a0[6].h = ((U*)((u8*)a1+10))->h;

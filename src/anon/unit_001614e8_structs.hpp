@@ -8,8 +8,8 @@
 
 // dk::Motion data (this pointer of dk__Motion__*).
 struct DkMotion1614 {
-    f32 mtx[16];                // 0x00 matrix, reset by func_001616d8 (fmatrix_set_identity)
-    s32 field_40;               // 0x40 set by func_00161540, indexes the motion table
+    f32 mtx[16];                // 0x00 matrix, reset by fmatrix_identity_thunk (fmatrix_set_identity)
+    s32 field_40;               // 0x40 set by dk__Motion__set_field40, indexes the motion table
     u8* owner;                  // 0x44 object passed to the constructor
     u8* anim;                   // 0x48 current motion object (vtable), 0 = none
     f32 time;                   // 0x4c current time, advanced by addTime
@@ -45,7 +45,7 @@ struct Vec4Pair1614 {
 M1614_CHECK(Vec3Pair1614, b, 0x0c);
 M1614_CHECK(Vec4Pair1614, b, 0x10);
 
-// Object filled by func_00162a88 (radius at 0x10).
+// Object filled by sphere_from_aabbox (radius at 0x10).
 struct Sphere1614 {
     f32 center[4];              // 0x00 written by dk__Aabbox__getCenter
     f32 radius;                 // 0x10

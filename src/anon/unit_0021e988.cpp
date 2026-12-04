@@ -241,10 +241,10 @@ namespace n0021efa8 {
 /*TARGET 0021efa8*/
 // 0x001e2760: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_0021efa8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0021efa8jjjj");
+void ke_shp_anim_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16ke_shp_anim_initjjjj");
 // 0x001e2760: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_0021efa8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void ke_shp_anim_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r15 = (u32)*(KeShpHdr**)r5;
     r14 = (u32)(((KeShpHdr*)r15)->field_12);
@@ -263,10 +263,10 @@ struct W2368AnimObj { W2368AnimHdr** hdr; W2368AnimState* st; };
 /*TARGET 0021efc0*/
 // Advances the animation clock by 0x200; on reaching the frame's duration steps to the next
 // frame, and at the end of the table either rewinds (flag 0x80) or holds the last frame.
-void func_0021efc0(W2368AnimObj* o) asm("func_0021efc0");
+void ke_shp_anim_step(W2368AnimObj* o) asm("ke_shp_anim_step");
 // Advances the animation clock by 0x200; on reaching the frame's duration steps to the next
 // frame, and at the end of the table either rewinds (flag 0x80) or holds the last frame.
-void func_0021efc0(W2368AnimObj* o) {
+void ke_shp_anim_step(W2368AnimObj* o) {
     W2368AnimState* st = o->st;
     W2368AnimFrame* f = &(*o->hdr)->frm[st->frame];
     st->time += 0x200;
@@ -470,7 +470,7 @@ struct A21f620 { H21f620* h; s32 col; s32 f8; f32 scale; f32 fade; f32* rot; };
 void U21f620_ucall4(M21f620*, KeLnsObj*) asm("_Z16sceVu0CopyMatrixjjjj");
 void sceVu0UnitMatrix(M21f620*) asm("sceVu0UnitMatrix");
 void U21f620_wtarget(M21f620*, s32, M21f620*) asm("_Z15sceVu0MulMatrixjjjj");
-void func_0021efc0(S21f620*) asm("func_0021efc0");
+void ke_shp_anim_step(S21f620*) asm("ke_shp_anim_step");
 void func_0021f060(S21f620*) asm("func_0021f060");
 extern u8 D_01d9e360 asm("D_01d9e360");
 extern M21f620 D_01d9e840 asm("D_01d9e840");
@@ -535,7 +535,7 @@ void KeLnsClm_Draw(A21f620* a, s32 id) {
         f32 t = e->t;
         st.p = e;
         n--;
-        func_0021efc0(&st);
+        ke_shp_anim_step(&st);
         e++;
         bx += dx * t;
         by += dy * t;
@@ -556,13 +556,13 @@ namespace n0021f908 {
 // ---- unit 6 (good21f.cpp)
 struct U6_Osc { f32 f0; f32 val; };
 struct U6_OscSet { u8 pad[4]; u32 f4; u8 n; u8 flags; u8 pad2[6]; U6_Osc e[1]; };
-void func_0021efa8(U6_Osc*, u32) asm("func_0021efa8");
+void ke_shp_anim_init(U6_Osc*, u32) asm("ke_shp_anim_init");
 /*TARGET 0021f908*/
-void func_0021f908(U6_OscSet* s, u32 a, u32 seed) asm("func_0021f908");
-void func_0021f908(U6_OscSet* s, u32 a, u32 seed) {
+void ke_osc_set_init(U6_OscSet* s, u32 a, u32 seed) asm("ke_osc_set_init");
+void ke_osc_set_init(U6_OscSet* s, u32 a, u32 seed) {
     s32 i;
     s->f4 = a;
-    for (i = 0; i < s->n; i++) func_0021efa8(&s->e[i], a);
+    for (i = 0; i < s->n; i++) ke_shp_anim_init(&s->e[i], a);
     if (s->flags & 1) return;
     {
         u32 sd = seed;
@@ -601,7 +601,7 @@ void W1652_ucall4(W1652M21fa28*, KeLnsObj*) asm("_Z16sceVu0CopyMatrixjjjj");
 void sceVu0UnitMatrix(W1652M21fa28*) asm("sceVu0UnitMatrix");
 void sceVu0ScaleVector(f32, f32*, f32*) asm("sceVu0ScaleVector");
 void W1652_wtarget(W1652M21fa28*, s32, W1652M21fa28*) asm("_Z15sceVu0MulMatrixjjjj");
-void func_0021efc0(W1652S21fa28*) asm("func_0021efc0");
+void ke_shp_anim_step(W1652S21fa28*) asm("ke_shp_anim_step");
 void func_0021f060(W1652S21fa28*) asm("func_0021f060");
 extern u8 D_01d9e360 asm("D_01d9e360");
 extern W1652M21fa28 D_01d9e840 asm("D_01d9e840");
@@ -635,7 +635,7 @@ void KeLnsArnd_Draw(W1652A21fa28* a, s32 id) {
     st.col.a = (s32)((f32)st.col.a * o->v[3]);
     st.n = h->n;
     st.p = (u8*)h + 8;
-    func_0021efc0(&st);
+    ke_shp_anim_step(&st);
     st.f18 = id;
     st.mtx = &m;
     st.f44 = 0;
@@ -698,7 +698,7 @@ void sceVu0CopyVector(V4r*, V4r*) asm("sceVu0CopyVector");
 void sceVu0ScaleVector(V4r*, V4r*, f32) asm("sceVu0ScaleVector");
 // vec_scale_by_f12
 void sceVu0MulMatrix(M4r*, void*, M4r*) asm("sceVu0MulMatrix");
-void func_0021efc0(DrawReq*) asm("func_0021efc0");
+void ke_shp_anim_step(DrawReq*) asm("ke_shp_anim_step");
 void func_0021f060(DrawReq*) asm("func_0021f060");
 /*TARGET 0021fbd8*/
 // Builds a billboard matrix from the model rows (scaled by size/length) and queues the draw request.
@@ -735,7 +735,7 @@ void KeLnsCrn_Draw(DrawArg* a, u32 id) {
     req.c[3] = (s32)(req.c[3] * md->scale * lim);
     req.tex = src->tex;
     req.data = (u32)src->data;
-    func_0021efc0(&req);
+    ke_shp_anim_step(&req);
     req.id = id;
     req.mtx = &m;
     req.f44 = 0;
@@ -748,12 +748,12 @@ void KeLnsCrn_Draw(DrawArg* a, u32 id) {
 
 // 0021fe08 (was src/anon/tiny_wrappers_more.cpp)
 namespace n0021fe08 {
-u32 func_0021efa8(u32, u32, u32, u32) asm("_Z13func_0021efa8jjjj");
+u32 ke_shp_anim_init(u32, u32, u32, u32) asm("_Z16ke_shp_anim_initjjjj");
 /*TARGET 0021fe08*/
 u32 KeLnsCrn_SetShp(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15KeLnsCrn_SetShpjjjj");
 u32 KeLnsCrn_SetShp(u32 a0, u32 a1, u32 a2, u32 a3) {
     ((KeLnsHead*)a0)->field_4 = (u32)(a1);
-    return func_0021efa8(((u32)(a0) + 8u), a1, a2, a3);
+    return ke_shp_anim_init(((u32)(a0) + 8u), a1, a2, a3);
 }
 }  // namespace n0021fe08
 
@@ -809,7 +809,7 @@ void sceVu0UnitMatrix(M4r*) asm("sceVu0UnitMatrix");
 void sceVu0ScaleVector(V4r*, V4r*, f32) asm("sceVu0ScaleVector");
 // vec_scale_by_f12
 void sceVu0MulMatrix(M4r*, void*, M4r*) asm("sceVu0MulMatrix");
-void func_0021efc0(DrawReq*) asm("func_0021efc0");
+void ke_shp_anim_step(DrawReq*) asm("ke_shp_anim_step");
 void func_0021f060(DrawReq*) asm("func_0021f060");
 /*TARGET 0021fe40*/
 void KeLnsFls_Draw(DrawArg* a, u32 id) asm("KeLnsFls_Draw");
@@ -850,7 +850,7 @@ void KeLnsFls_Draw(DrawArg* a, u32 id) {
     req.c[3] = (s32)(req.c[3] * md->scale * lim);
     req.tex = src->tex;
     req.data = (u32)src->data;
-    func_0021efc0(&req);
+    ke_shp_anim_step(&req);
     req.id = id;
     req.mtx = &m;
     req.f44 = 0;

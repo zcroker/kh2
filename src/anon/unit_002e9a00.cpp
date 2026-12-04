@@ -385,7 +385,7 @@ V YS__OBJ__get_dir(O*) asm("YS__OBJ__get_dir");
 void set_rot(O*, f32) asm("_ZN2YS3OBJ7set_rotEf");
 V YS__OBJ__get_center_pos(u8*) asm("YS__OBJ__get_center_pos");
 void set_pos(O*, const V&) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
-u32 func_001a37e8(u32, s32) asm("func_001a37e8");
+u32 item_make_message_static(u32, s32) asm("item_make_message_static");
 void dk__TREASURE_INFO__openPrizeInfo(u32) asm("dk__TREASURE_INFO__openPrizeInfo");
 void func_002ea0f0(void*, O* o) asm("func_002ea0f0");
 void func_002ea0f0(void*, O* o)
@@ -405,7 +405,7 @@ void func_002ea0f0(void*, O* o)
         set_pos(o, YS__OBJ__get_center_pos(tgt) + v);
         if (k < 0.1f) { k *= 9.999999f; o->f3c = o->f9b8 * k; }
     } else {
-        dk__TREASURE_INFO__openPrizeInfo(func_001a37e8(o->f9b4, -1));
+        dk__TREASURE_INFO__openPrizeInfo(item_make_message_static(o->f9b4, -1));
         ((void (*)(O*))o->vt[8])(o);
     }
 }

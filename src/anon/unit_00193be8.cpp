@@ -168,8 +168,8 @@ void YS__OBJ__make_draw_matrix(u8* o)
 
 // ---- 00194010 from src/anon/auto80_199_queue.cpp
 namespace n00194010 {
-u32 func_00194010(u32 a0) asm("_Z13func_00194010j");
-u32 func_00194010(u32 a0) {
+u32 YS__OBJ__exec_fades(u32 a0) asm("_Z19YS__OBJ__exec_fadesj");
+u32 YS__OBJ__exec_fades(u32 a0) {
     u32 s0 = a0;
     YS__FADE__exec(a0 + 2092);                             
     YS__FADE__exec(s0 + 2240);                             

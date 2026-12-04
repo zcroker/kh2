@@ -423,8 +423,8 @@ struct PathKey { KV pos; KV pad; };
 struct Path { u32 pad0; s32 count; f32 start; u32 padc; PathKey key[1]; };
 static inline QV conv(const KV& p) { return QV(p.x, -p.y, -p.z, 0.0f); }
 /*TARGET 002e6930*/
-void func_002e6930(Path* p, QV* out, f32 t) asm("func_002e6930");
-void func_002e6930(Path* p, QV* out, f32 t)
+void Ti__Afp__Data__path_direction(Path* p, QV* out, f32 t) asm("Ti__Afp__Data__path_direction");
+void Ti__Afp__Data__path_direction(Path* p, QV* out, f32 t)
 {
     s32 n = p->count - 1;
     s32 i = (s32)(t - p->start);
@@ -509,7 +509,7 @@ struct Quat {
     ~Quat() { quat_dtor(this); }
 } __attribute__((aligned(16)));
 Quat quat_slerp(const Quat&, const Quat&, f32) asm("quat_slerp");
-Mtx quat_to_mtx(const Quat&) asm("func_002e4588");
+Mtx quat_to_mtx(const Quat&) asm("quat_to_matrix");
 struct KV { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct PathKey { KV pos; KV rot; };
 struct Path { u8 pad0[3]; u8 flags; s32 count; f32 start; u32 padc; PathKey key[1]; };
@@ -597,9 +597,9 @@ namespace n002e7058 {
 struct Elem64 { u8 d[64]; ~Elem64() {} } __attribute__((aligned(16)));
 /*TARGET 002e7058*/
 // delete[] of an array of 64-byte elements with an empty destructor.
-void func_002e7058(u8* p) asm("func_002e7058");
+void Ti__Afp__free_elems(u8* p) asm("Ti__Afp__free_elems");
 // delete[] of an array of 64-byte elements with an empty destructor.
-void func_002e7058(u8* p) {
+void Ti__Afp__free_elems(u8* p) {
     delete[] *(Elem64**)(p + 4);
 }
 }  // namespace n002e7058
@@ -712,9 +712,9 @@ namespace n002e7310 {
 void Ti__IntervalVoice__stop(void*) asm("_Z23Ti__IntervalVoice__stopPv");
 /*TARGET 002e7310*/
 // 0x002dabd0: definition moved into src/anon/unit_002da040.cpp
-void func_002e7310(BD_VALUE* bd) asm("_Z13func_002e7310P8BD_VALUE");
+void bd_interval_voice_stop(BD_VALUE* bd) asm("_Z22bd_interval_voice_stopP8BD_VALUE");
 // 0x002dabd0: definition moved into src/anon/unit_002da040.cpp
-void func_002e7310(BD_VALUE* bd) { Ti__IntervalVoice__stop(bd); }
+void bd_interval_voice_stop(BD_VALUE* bd) { Ti__IntervalVoice__stop(bd); }
 }  // namespace n002e7310
 
 // 002e7328 (was src/anon/tiny.cpp)
@@ -731,7 +731,7 @@ namespace n002e7340 {
 struct Node1762 { Node1762* next; s32 a; s32 b; u8* p; f32 x; f32 y; s32 c; };
 struct List1762 { Node1762* head; Node1762* tail; };
 extern List1762 D_01e2bf00 asm("D_01e2bf00");
-void func_002e73a8(Node1762*) asm("func_002e73a8");
+void Ti__IntervalVoice__reset_timer(Node1762*) asm("Ti__IntervalVoice__reset_timer");
 /*TARGET 002e7340*/
 void Ti__IntervalVoice__start(Node1762* n, s32 a, s32 b, u8* p, f32 x, f32 y) asm("Ti__IntervalVoice__start");
 void Ti__IntervalVoice__start(Node1762* n, s32 a, s32 b, u8* p, f32 x, f32 y) {
@@ -750,7 +750,7 @@ void Ti__IntervalVoice__start(Node1762* n, s32 a, s32 b, u8* p, f32 x, f32 y) {
         n->next = 0;
         D_01e2bf00.tail = n;
     }
-    func_002e73a8(n);
+    Ti__IntervalVoice__reset_timer(n);
 }
 }  // namespace n002e7340
 
@@ -759,9 +759,9 @@ namespace n002e73a8 {
 f32 kn__vrandf_range(f32, f32) asm("_Z16kn__vrandf_rangejjjjjjjj");
 /*TARGET 002e73a8*/
 // 0x001a9160: definition moved into src/anon/unit_001a9130.cpp
-void func_002e73a8(u8* p) asm("func_002e73a8");
+void Ti__IntervalVoice__reset_timer(u8* p) asm("Ti__IntervalVoice__reset_timer");
 // 0x001a9160: definition moved into src/anon/unit_001a9130.cpp
-void func_002e73a8(u8* p) {
+void Ti__IntervalVoice__reset_timer(u8* p) {
     *(f32*)(p + 0x1c) = kn__vrandf_range(*(f32*)(p + 0x10), *(f32*)(p + 0x14));
 }
 }  // namespace n002e73a8
@@ -781,7 +781,7 @@ void timer_decrement(u32 a0) {  // timer_decrement
         u32 a2 = *(u32*)(a0 + 24);
         VFn73d8 fn = *(VFn73d8*)(vt + 84);
         fn(obj, *(u8*)t7, a2);
-        func_002e73a8(a0);
+        Ti__IntervalVoice__reset_timer(a0);
     }
 }
 }  // namespace n002e73d8
@@ -878,17 +878,17 @@ namespace n002e7610 {
 struct W1669Pair { u32 a, b; };
 extern W1669Pair D_01e2bf00 asm("D_01e2bf00");
 // 0x002ce910: definition moved into src/taito/path.cpp
-void wtarget_002e7610(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_002e7610jjjj");
+void unit_002e5f70__static_init_body(u32 a0, u32 a1, u32, u32) asm("_Z31unit_002e5f70__static_init_bodyjjjj");
 /*TARGET 002e7610*/
-void wtarget_002e7610(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_002e7610jjjj");
-void wtarget_002e7610(u32 a0, u32 a1, u32, u32) {
+void unit_002e5f70__static_init_body(u32 a0, u32 a1, u32, u32) asm("_Z31unit_002e5f70__static_init_bodyjjjj");
+void unit_002e5f70__static_init_body(u32 a0, u32 a1, u32, u32) {
     if (a1 == 0xffff && a0 == 1) { D_01e2bf00.b = 0; D_01e2bf00.a = 0; }
 }
 }  // namespace n002e7610
 
 // 002e7638 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002e7638 {
-u32 func_002e7610(u32, u32, u32, u32) asm("_Z13func_002e7610jjjj");
+u32 unit_002e5f70__static_init_body(u32, u32, u32, u32) asm("_Z31unit_002e5f70__static_init_bodyjjjj");
 /*TARGET 002e7638*/
 // 0x002e18b8: definition moved into src/anon/unit_002de3c8.cpp
 
@@ -936,7 +936,7 @@ u32 unit_002e5f70__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_002
 // 002e3ef8: moved to src/anon/unit_002e2f08.cpp
 
 u32 unit_002e5f70__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002e7610(0x00000001u, 0x0000ffffu, a2, a3);
+    return unit_002e5f70__static_init_body(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n002e7638
 

@@ -6,9 +6,9 @@ u32 dk__COMMAND_DRAW__on(u32, u32, u32, u32);
 u32 dk__GAUGE_DRAW__on(u32, u32, u32, u32);
 u32 dk__Octree__showSky(u32, u32, u32, u32);
 u32 dk__Octree__hideSky(u32, u32, u32, u32);
-u32 func_00146e88(u32, u32, u32, u32);
+u32 dk_octdrawfile_request_draw_object(u32, u32, u32, u32);
 u32 dk__OctDrawFile__showSky(u32, u32, u32, u32);
-u32 func_00148560(u32, u32, u32, u32);
+u32 dk__OctDrawFile__hideSky(u32, u32, u32, u32);
 u32 vsync_update_frame_time(u32, u32, u32, u32);
 u32 dk__GET_MUNNY__create(u32, u32, u32, u32);
 u32 dk__NEXT_EXP__create(u32, u32, u32, u32);
@@ -28,9 +28,9 @@ u32 func_001d6ab0(u32, u32, u32, u32);
 u32 YS__SUMMON_TABLE__Get(u32, u32, u32, u32);
 u32 store_global_object(u32, u32, u32, u32);
 u32 event_bgm_volume_reset(u32, u32, u32, u32);
-u32 func_00236cc0(u32, u32, u32, u32);
+u32 yi_image_freeze_entry_ptr(u32, u32, u32, u32);
 u32 func_0023c4b8(u32, u32, u32, u32);
-u32 func_0023fad0(u32, u32, u32, u32);
+u32 layfile_free_data(u32, u32, u32, u32);
 u32 Tz__CampMenu__Start(u32, u32, u32, u32);
 u32 cmequip_alloc_item_info(u32, u32, u32, u32);
 u32 func_002766b0(u32, u32, u32, u32);
@@ -43,7 +43,7 @@ u32 sound_se_fade_bank2(u32, u32, u32, u32);
 u32 worldmap__Libretto__exec(u32, u32, u32, u32);
 u32 worldmap__Libretto__parse(u32, u32, u32, u32);
 u32 func_002dc7e8(u32, u32, u32, u32);
-u32 func_002dd348(u32, u32, u32, u32);
+u32 Ti__MGJump__clamp_to_move_range(u32, u32, u32, u32);
 u32 timer_countdown_signal151(u32, u32, u32, u32);
 u32 sceVu0ApplyMatrix(u32, u32, u32, u32);
 u32 _malloc_r(u32, u32, u32, u32);
@@ -67,7 +67,7 @@ u32 dk__Octree__forceHideSky(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143228: de
 
 u32 dk__Octree__releaseHideSky(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143248: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_00143328(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143328: definition moved into src/anon/unit_00142c90.cpp
+u32 dk_octree_request_draw_object(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143328: definition moved into src/anon/unit_00142c90.cpp
 
 u32 func_0014ce30(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014ce30: definition moved into src/anon/unit_0014c7f0.cpp
 
@@ -99,7 +99,7 @@ u32 func_001d0ce8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d0ce8: definition mo
 
 u32 func_001d6d88(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d6d88: definition moved into src/anon/unit_001d68e0.cpp
 
-u32 func_001e0328(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e0328: definition moved into src/anon/unit_001deb58.cpp
+u32 global_object_pop(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e0328: definition moved into src/anon/unit_001deb58.cpp
 
 u32 pppParMatrix(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001eb000: definition moved into src/anon/unit_001e8ac8.cpp
 
@@ -142,7 +142,7 @@ u32 func_002be408(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002be408: definition mo
 
 u32 func_002df140(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002df140: definition moved into src/anon/unit_002de3c8.cpp
 
-u32 func_002df1a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002df1a8: definition moved into src/anon/unit_002de3c8.cpp
+u32 mgjump_clamp_to_move_range_global(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002df1a8: definition moved into src/anon/unit_002de3c8.cpp
 
 // 002e3890: moved to src/anon/unit_002e2f08.cpp
 

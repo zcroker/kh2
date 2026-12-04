@@ -132,13 +132,13 @@ loop:
 
 // 00127d40 (was src/anon/batch_w44.cpp)
 namespace n00127d40 {
-u32 wtarget_00127d40(u32, u32, u32, u32) asm("_Z16wtarget_00127d40jjjj");
+u32 kn_motion_construct_by_type(u32, u32, u32, u32) asm("_Z27kn_motion_construct_by_typejjjj");
 // set_vtbl_347940
 void kn__MotionPrototype0__ctor(u32, u32) asm("kn__MotionPrototype0__ctor");
 void kn__MotionRAW__ctor(u32, u32) asm("kn__MotionRAW__ctor");
 /*TARGET 00127d40*/
-u32 wtarget_00127d40(u32 a, u32, u32, u32) asm("_Z16wtarget_00127d40jjjj");
-u32 wtarget_00127d40(u32 a, u32, u32, u32) {
+u32 kn_motion_construct_by_type(u32 a, u32, u32, u32) asm("_Z27kn_motion_construct_by_typejjjj");
+u32 kn_motion_construct_by_type(u32 a, u32, u32, u32) {
     u32 r = 0;
     u32 s = a + 144;
     switch (*(s32*)s) {
@@ -166,11 +166,11 @@ void func_00127da0(void** o) {
 
 // 00127dc8 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00127dc8 {
-u32 func_00127d40(u32, u32, u32, u32) asm("_Z13func_00127d40jjjj");
+u32 kn_motion_construct_by_type(u32, u32, u32, u32) asm("_Z27kn_motion_construct_by_typejjjj");
 /*TARGET 00127dc8*/
-u32 func_00127dc8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00127dc8jjjj");
-u32 func_00127dc8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00127d40(a0, a1, a2, a3);
+u32 kn_motion_construct_by_type_thunk(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z33kn_motion_construct_by_type_thunkjjjj");
+u32 kn_motion_construct_by_type_thunk(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return kn_motion_construct_by_type(a0, a1, a2, a3);
 }
 }  // namespace n00127dc8
 

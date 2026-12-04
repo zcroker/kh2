@@ -624,7 +624,7 @@ extern HeapRef D_00347f80 asm("D_00347f80");
 extern u8 D_00347e60[] asm("D_00347e60");
 void func_00239700(void*) asm("func_00239700");
 void Tz__MultiSeq__MultiSeq(void*) asm("Tz__MultiSeq__MultiSeq");
-void func_00258d58(u32, u32, u32) asm("func_00258d58");
+void timedraw_set_values(u32, u32, u32) asm("timedraw_set_values");
 typedef u8* (*AllocFn)(void*, u32, u32);
 static inline u8* HeapAlloc(u32 n) { VObj* al = *(VObj**)(D_00347f80.p + 20); return ((AllocFn)al->vt[0])(al, n, 0); }
 struct Pair290 { u8* a; u8* b; u16 v[3]; u16 pad; u32 x; };
@@ -641,7 +641,7 @@ void timedraw_construct_parts(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src)
     self->b = b;
     for (s32 i = 0; i < 3; i++) self->v[i] = src[i];
     self->x = a1;
-    func_00258d58(a1, a2, a3);
+    timedraw_set_values(a1, a2, a3);
 }
 }  // namespace n00290098
 
@@ -651,7 +651,7 @@ extern u8* D_00347f80 asm("D_00347f80");
 extern u8 D_00347e60[] asm("D_00347e60");
 void func_00239700(u8*) asm("func_00239700");
 void Tz__MultiSeq__MultiSeq(u8*) asm("Tz__MultiSeq__MultiSeq");
-void func_00258d58(u32, u32, u32) asm("func_00258d58");
+void timedraw_set_values(u32, u32, u32) asm("timedraw_set_values");
 typedef u8* (*AllocFn91)(u8*, u32, u32);
 void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) asm("Tz__TimeDraw__TimeDraw");
 void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) {
@@ -667,7 +667,7 @@ void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) {
     *(u8**)(self + 4) = o2;
     for (s32 i = 0; i < 3; i++) ((u16*)(self + 8))[i] = arr[i];
     *(u32*)(self + 16) = a;
-    func_00258d58(a, b, c);
+    timedraw_set_values(a, b, c);
 }
 }  // namespace n00290198
 
@@ -977,16 +977,16 @@ namespace n00290760 {
 u32 func_00103570(...) asm("func_00103570");
 extern u32 D_0035f4b0 asm("D_0035f4b0");
 u32 func_001063f0(u32, u32) asm("func_001063f0");
-void func_002908a8(u32) asm("func_002908a8");
-void func_00290760(u32 self, u32 base, u32 count) asm("func_00290760");
-void func_00290760(u32 self, u32 base, u32 count) {
+void wordarray_clear(u32) asm("wordarray_clear");
+void wordarray_construct(u32 self, u32 base, u32 count) asm("wordarray_construct");
+void wordarray_construct(u32 self, u32 base, u32 count) {
     *(u32*)self = (u32)&D_0035f4b0;
     if (base == 0) {
         base = func_00103570();
     }
     *(u32*)(self + 12) = count;
     *(u32*)(self + 20) = func_001063f0(count << 2, base);
-    func_002908a8(self);
+    wordarray_clear(self);
 }
 }  // namespace n00290760
 
@@ -995,7 +995,7 @@ namespace n002907c0 {
 u32 func_00103570(...) asm("func_00103570");
 extern u32 D_0035f4b0 asm("D_0035f4b0");
 u32 func_001063f0(u32, u32) asm("func_001063f0");
-void func_002908a8(u32) asm("func_002908a8");
+void wordarray_clear(u32) asm("wordarray_clear");
 void func_002907c0(u32 self, u32 base, u32 count) asm("_ZN2Tz8MenuFileC1EP9ALLOCATORi");
 void func_002907c0(u32 self, u32 base, u32 count) {
     *(u32*)self = (u32)&D_0035f4b0;
@@ -1004,7 +1004,7 @@ void func_002907c0(u32 self, u32 base, u32 count) {
     }
     *(u32*)(self + 12) = count;
     *(u32*)(self + 20) = func_001063f0(count << 2, base);
-    func_002908a8(self);
+    wordarray_clear(self);
 }
 }  // namespace n002907c0
 
@@ -1012,8 +1012,8 @@ void func_002907c0(u32 self, u32 base, u32 count) {
 namespace n00290820 {
 u32 func_002908f0(u32, u32, u32, u32) asm("func_002908f0");
 extern u8 D_0035f4b0 asm("D_0035f4b0");
-u32 func_00290820(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00290820");
-u32 func_00290820(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 wordarray_destruct(u32 a0, u32 a1, u32 a2, u32 a3) asm("wordarray_destruct");
+u32 wordarray_destruct(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_0035f4b0;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -1055,8 +1055,8 @@ void Tz__MenuFile__dtor_delete(void* p) {
 namespace n002908a8 {
 // 0028d0f8: moved to src/anon/unit_0028c878.cpp
 
-void func_002908a8(u8* p) asm("func_002908a8");
-void func_002908a8(u8* p) {
+void wordarray_clear(u8* p) asm("wordarray_clear");
+void wordarray_clear(u8* p) {
     s32* q = (s32*)p;
     q[1] = 0;
     p[16] = 0;

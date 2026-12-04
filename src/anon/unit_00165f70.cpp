@@ -21,9 +21,9 @@ struct O5 {
     s32 n;           
 };
 void dk__OctCollFile__createPolygon(O5*, T5*, X5*) asm("dk__OctCollFile__createPolygon");
-void func_001626e0(X5*, V5*) asm("func_001626e0");
+void poly_to_prism_vertices(X5*, V5*) asm("poly_to_prism_vertices");
 s32 mat4_transform_vecs(void*, V5*) asm("mat4_transform_vecs");
-void func_00146ab0(u8*, P5*, V5*) asm("func_00146ab0");
+void pyramid_corners_to_planes(u8*, P5*, V5*) asm("pyramid_corners_to_planes");
 static inline __attribute__((always_inline)) f32 dot(const P5* a, const P5* b) {
     f32 r;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvmul.xyz $vf1, $vf1, $vf2\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tqmfc2 $8, $vf1\n\tmtc1 $8, %0\n\t.set reorder"
@@ -49,9 +49,9 @@ void dk__OctCollFile__selectOcclusionFrustum(O5* o, P5* p, u8* out, s32* cnt, vo
                     P5* pl = &o->pl[t->idx];
                     if (dot(p, pl) + pl->d < 0.0f) continue;
                     dk__OctCollFile__createPolygon(o, t, &x);
-                    func_001626e0(&x, poly);
+                    poly_to_prism_vertices(&x, poly);
                     if (mat4_transform_vecs(a4, poly)) {
-                        func_00146ab0(out, p, poly);
+                        pyramid_corners_to_planes(out, p, poly);
                         out += 80;
                         (*cnt)++;
                     }

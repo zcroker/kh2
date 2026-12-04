@@ -392,7 +392,7 @@ extern List D_01c6ced0 asm("D_01c6ced0");
 s32 func_00192048(s32) asm("func_00192048");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, s32, s32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 s32 func_001a9808(s32, s32) asm("func_001a9808");
-void func_0031fdb0(List*, Node*, Node*) asm("func_0031fdb0");
+void slist_insert_after(List*, Node*, Node*) asm("slist_insert_after");
 static inline Node* nextOf(Node* p) { return p ? p->next : D_01c6ced0.head; }
 void YS__WINDOW__WINDOW(Node* self, s32 a1, s32 a2, s32 a3, s32 pri, s32 b4, s32 b8) asm("YS__WINDOW__WINDOW");
 void YS__WINDOW__WINDOW(Node* self, s32 a1, s32 a2, s32 a3, s32 pri, s32 b4, s32 b8) {
@@ -446,7 +446,7 @@ void func_001ac4c0(Node* self, s32 a1, s32 a2, s32 a3, s32 pri, s32 b4, s32 b8) 
     for (; (p = nextOf(p)) != 0; prev = p) {
         if (pri < p->f78) break;
     }
-    func_0031fdb0(&D_01c6ced0, prev, self);
+    slist_insert_after(&D_01c6ced0, prev, self);
 }
 }
 
@@ -479,19 +479,19 @@ void YS__WINDOW__dtor_base(W1521Node* p) {
 namespace w17 {
 extern u32 D_00350c50 asm("D_00350c50");
 extern u8 D_01c6ced0 asm("D_01c6ced0");
-void func_0031fe00(void*, void*) asm("func_0031fe00");
+void list_unlink_off124(void*, void*) asm("list_unlink_off124");
 void func_00105110(void*) asm("_ZN4AREA4FreeEPv");
 void func_001ac630(void** p) asm("func_001ac630");
 struct NoTail { ~NoTail() {} };
 void func_001ac630(void** p) {
     NoTail keep_frame;
     *p = &D_00350c50;
-    func_0031fe00(&D_01c6ced0, p);
+    list_unlink_off124(&D_01c6ced0, p);
 }
 void YS__WINDOW__dtor(void** p) asm("YS__WINDOW__dtor");
 void YS__WINDOW__dtor(void** p) {
     *p = &D_00350c50;
-    func_0031fe00(&D_01c6ced0, p);
+    list_unlink_off124(&D_01c6ced0, p);
     func_00105110(p);
 }
 }

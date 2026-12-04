@@ -19,8 +19,8 @@ u32 kn__Friend__resetGlobals(u32, u32, u32, u32) asm("kn__Friend__resetGlobals")
 
 // 00106490: moved to src/anon/unit_00106490.cpp
 
-u32 func_00108068(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00108068");
-u32 func_00108068(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn_friend_reset_globals_thunk(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn_friend_reset_globals_thunk");
+u32 kn_friend_reset_globals_thunk(u32 a0, u32 a1, u32 a2, u32 a3) {
     return kn__Friend__resetGlobals(a0, a1, a2, a3);
 }
 }  // namespace n00108068
@@ -42,8 +42,8 @@ struct W1897GifTag {
 } __attribute__((aligned(16)));
 struct W1897AD { u64 data; u64 addr; };
 struct W1897Pkt { W1897GifTag tag; W1897AD ad[13]; };
-void func_00108098(W1897Pkt* p) asm("func_00108098");
-void func_00108098(W1897Pkt* p) {
+void kn_gsenv_init_packet(W1897Pkt* p) asm("kn_gsenv_init_packet");
+void kn_gsenv_init_packet(W1897Pkt* p) {
     *(u128*)&p->tag = 0;
     p->tag.NLOOP = 13;
     p->tag.EOP = 1;
@@ -88,8 +88,8 @@ struct W1833GifTag {
 } __attribute__((aligned(16)));
 struct W1833AD { u64 data; u64 addr; };
 struct W1833Pkt { W1833GifTag tag; W1833AD ad[13]; };
-void func_001081c8(W1833Pkt* p) asm("func_001081c8");
-void func_001081c8(W1833Pkt* p) {
+void kn_gsenv_init_packet_2(W1833Pkt* p) asm("kn_gsenv_init_packet_2");
+void kn_gsenv_init_packet_2(W1833Pkt* p) {
     *(u128*)&p->tag = 0;
     p->tag.NLOOP = 13;
     p->tag.EOP = 1;

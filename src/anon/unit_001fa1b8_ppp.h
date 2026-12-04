@@ -69,7 +69,7 @@ struct PppPrmLnsShp {
     u16 field_10;          // 0x10
     u16 field_12;          // 0x12
     u8 pad_0x14[2];
-    u8 field_16;           // 0x16 passed to func_0021f908
+    u8 field_16;           // 0x16 passed to ke_osc_set_init
     u8 field_17;           // 0x17
 };
 

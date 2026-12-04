@@ -33,7 +33,7 @@ u32 YS__PRIZE__PRIZE(u32, u32, u32, u32);
 u32 func_001a4e30(...);
 void func_001a4e30_v(void*) asm("func_001a4e30");
 void func_00105110(void*);
-u8* func_001a5420(void*, u8*, void*);
+u8* prize_appear_scattered(void*, u8*, void*);
 Vn1cc0 YS__OBJ__get_target_pos(u8*);
 s32 o1cc220_get_entry_id(void*) asm("_ZN2YS3OBJ12get_entry_idEv");
 O1cc220* YS__BTLOBJ__Each(O1cc220*);
@@ -42,7 +42,7 @@ s32 YS__BTLOBJ__is_reflect_motion(O1cc220*);
 s32 YS__PRIZEEFFECT__can_get(void*, O1cc220*, f32, f32);
 void YS__PRIZEEFFECT__get(void*, O1cc220*, s32);
 s32 YS__SIGNAL__Call(s32, s32);
-void func_001c71f8(u8*, f32);
+void obj_bounce_on_ground(u8*, f32);
 s32 func_001cc358(void);
 
 // 0x1cc008: C2 constructor copy (same body as the C1 at 0x1cc048).
@@ -100,7 +100,7 @@ void YS__PRIZE_CA__dtor_delete(void** self) {
 u8* PrizeSetAppear(void* self, void* pos) asm("_ZN2YS5PRIZE6appearEPKNS_11PRIZEEFFECT5PARAMERKN2kn7FVectorE");
 u8* PrizeSetAppear(void* self, void* pos)
 {
-    u8* p = func_001a5420(self, (u8*)D_0036e228, pos);
+    u8* p = prize_appear_scattered(self, (u8*)D_0036e228, pos);
     if (p) *(u32*)(p + 40) |= 4;
     return p;
 }
@@ -154,7 +154,7 @@ s32 func_001cc310(O1cc220* o, void* b)
 s32 func_001cc358(void)
 {
     u8* p;
-    func_001c71f8(p, -0.5f);
+    obj_bounce_on_ground(p, -0.5f);
     if (p[68] >= 2) { PrizeSet* s = (PrizeSet*)D_00352050; s->vt->take(s, p); }
     return 1;
 }

@@ -31,7 +31,7 @@ extern int D_00366164;
 extern int D_01e37280[];
 extern char D_01e37ec0[];
 extern char D_01e38980[];
-int func_0030a6c8(unsigned int addr, unsigned int size);  // 0x0030a6c8: definition moved into src/sdk/filestub.c
+int fileio_rpc_cmd_fe(unsigned int addr, unsigned int size);  // 0x0030a6c8: definition moved into src/sdk/filestub.c
 
 typedef struct { int fd; int valid; } FioFile;
 extern FioFile *iob_get(int);
@@ -62,7 +62,7 @@ extern void run_gp_callback_table(int, int);
 extern void func_003058f0(void);
 extern unsigned int func_00305a30(int);
 extern void func_00305a20(unsigned int, unsigned int);
-int func_0030ead0(char *arg, int mode);  // 0x0030ead0: definition moved into src/sdk/iopreset.c
+int sceSifResetIop(char *arg, int mode);  // 0x0030ead0: definition moved into src/sdk/iopreset.c
 
 /* libmc */
 typedef struct { int pad[9]; int f; } McCd;

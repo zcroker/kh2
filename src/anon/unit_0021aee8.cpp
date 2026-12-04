@@ -2043,8 +2043,8 @@ static inline void shpAssert(const char* e, const char* f, s32 l) {
     asm volatile("break");
 }
 /*TARGET 0021cdd0*/
-void func_0021cdd0(Shape21cdd0* sh, ShpWork21cdd0* w) asm("func_0021cdd0");
-void func_0021cdd0(Shape21cdd0* sh, ShpWork21cdd0* w)
+void shape_build_sprite_packet(Shape21cdd0* sh, ShpWork21cdd0* w) asm("shape_build_sprite_packet");
+void shape_build_sprite_packet(Shape21cdd0* sh, ShpWork21cdd0* w)
 {
     s32 n, q, q1;
     u64* spr;

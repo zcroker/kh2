@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_003064e8,"ax",@progbits
 	.align 2
-	.globl func_003064e8
-	.type func_003064e8, @function
-	.ent func_003064e8
-func_003064e8:
+	.globl iWakeupThread
+	.type iWakeupThread, @function
+	.ent iWakeupThread
+iWakeupThread:
 	addiu	$29,$29,-32
 	sd	$31,16($29)
 	sd	$16,0($29)
@@ -51,5 +51,5 @@ func_003064e8:
 	ld	$16,0($29)
 	jr	$31
 	addiu	$29,$29,32
-	.end func_003064e8
-	.size func_003064e8, 148
+	.end iWakeupThread
+	.size iWakeupThread, 148

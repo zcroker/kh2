@@ -20,7 +20,7 @@ u8* func_001a15d0(s32, s32) asm("func_001a15d0");
 s32 func_001818a0(void) asm("func_001818a0");
 u32 func_0016f6a0(u32, s32) asm("func_0016f6a0");
 void YS__PARTY__set_weapon(u8*, u32, s32) asm("YS__PARTY__set_weapon");
-void func_001781a8(u8*) asm("func_001781a8");
+void YS__PLAYER__attach(u8*) asm("YS__PLAYER__attach");
 static inline bool HasSub7(s32 k)
 {
     return k != 0 && k < 7;
@@ -61,7 +61,7 @@ void YS__PLAYER__ctor_b(u8* p, u32 res, s32 kind, u32 a3, u32 t0)
         x = func_0016f6a0(res, 1);
         if (x) YS__PARTY__set_weapon(p, x, 1);
     }
-    func_001781a8(p);
+    YS__PLAYER__attach(p);
 }
 }  // namespace q_7dc8
 
@@ -76,7 +76,7 @@ u8* func_001a15d0(s32, s32) asm("func_001a15d0");
 s32 func_001818a0(void) asm("func_001818a0");
 u32 func_0016f6a0(u32, s32) asm("func_0016f6a0");
 void YS__PARTY__set_weapon(u8*, u32, s32) asm("YS__PARTY__set_weapon");
-void func_001781a8(u8*) asm("func_001781a8");
+void YS__PLAYER__attach(u8*) asm("YS__PLAYER__attach");
 static inline bool HasSub7(s32 k)
 {
     return k != 0 && k < 7;
@@ -117,7 +117,7 @@ void YS__PLAYER__PLAYER(u8* p, u32 res, s32 kind, u32 a3, u32 t0)
         x = func_0016f6a0(res, 1);
         if (x) YS__PARTY__set_weapon(p, x, 1);
     }
-    func_001781a8(p);
+    YS__PLAYER__attach(p);
 }
 }  // namespace q_7f50
 
@@ -155,12 +155,12 @@ void YS__PLAYER__start_player_camera(u32 a) {
 // 001781a8 (src/anon/tiny_auto80_solver.cpp)
 namespace q4 {
 u32 YS__PLAYER__start_player_camera(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__PLAYER__start_player_camera");
-u32 func_001781a8(u32) asm("func_001781a8");
+u32 YS__PLAYER__attach(u32) asm("YS__PLAYER__attach");
 u32 YS__UNIT__SetPlayer(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__UNIT__SetPlayer");  // store_global_35ed04
 u32 YS__INDICATION__start(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__INDICATION__start");
 extern u8 D_01c5f530 asm("D_01c5f530");
 
-u32 func_001781a8(u32 a0) {
+u32 YS__PLAYER__attach(u32 a0) {
     u32 s0 = a0;
     ((u32(*)(u32))YS__PLAYER__start_player_camera)(a0);
     ((u32(*)(u32))YS__UNIT__SetPlayer)(s0);
@@ -178,7 +178,7 @@ void YS__UNIT__SetPlayer(s32) asm("YS__UNIT__SetPlayer");  // store_global_35ed0
 void YS__INDICATION__end(void*) asm("YS__INDICATION__end");
 void* func_00102c18(s32, s32, void (*)(void)) asm("func_00102c18");
 
-void func_001781e8(u8* p) {
+void YS__PLAYER__detach(u8* p) {
     dk__ObjCamera__destroy(p);
     YS__UNIT__SetPlayer(0);  // store_global_35ed04
     YS__INDICATION__end((void*)YS_PLAYER(p)->indication);
@@ -203,7 +203,7 @@ void player_arrive_area(void) {
 
 // 00178280 (src/anon/batch_w32.cpp)
 namespace q7 {
-void func_001781e8(void*) asm("func_001781e8");
+void YS__PLAYER__detach(void*) asm("YS__PLAYER__detach");
 void func_001dc920(void*) asm("func_001dc920");
 void YS__PARTY___OVR_leave_req(void*) asm("YS__PARTY___OVR_leave_req");
 extern void* D_0034e948 asm("D_0034e948");
@@ -212,7 +212,7 @@ void YS__PLAYER___OVR_leave_req(void*, u32, u32, u32) asm("_Z26YS__PLAYER___OVR_
 void YS__PLAYER___OVR_leave_req(void* a0, u32, u32, u32) {
     u8* p = (u8*)a0;
     *(u32*)&D_0034e948 = 0;
-    func_001781e8(p);
+    YS__PLAYER__detach(p);
     void* e = (void*)YS_PLAYER(p)->lkdash_effect;
     if (e) {
         func_001dc920(e);
@@ -291,7 +291,7 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
-void func_001782c8(u32 a0) {
+void YS__PLAYER__make_movement_dispatch(u32 a0) {
     u32 t6 = (u32)YS_PLAYER(a0)->field_c;
     u32 t7 = ((YsPlayerC*)t6)->flags_8;
 
@@ -505,7 +505,7 @@ void YS__SHEET__add_drive_time(u8*, f32) asm("YS__SHEET__add_drive_time");
 void YS__PLAYER__exec_lkdash_effect(u8*) asm("YS__PLAYER__exec_lkdash_effect");
 s32 YS__OBJ__can_control(u8*) asm("YS__OBJ__can_control");  // vtable_call_slot64_flags
 void player_arrive_area(u8*) asm("player_arrive_area");
-void func_0017a3b0(u8*) asm("func_0017a3b0");
+void YS__PLAYER__check_command_start(u8*) asm("YS__PLAYER__check_command_start");
 void YS__PLAYER___OVR_pre_exec(u8* p) asm("YS__PLAYER___OVR_pre_exec");
 void YS__PLAYER___OVR_pre_exec(u8* p)
 {
@@ -533,7 +533,7 @@ void YS__PLAYER___OVR_pre_exec(u8* p)
         }
         YS_PLAYER(p)->field_b48 = 0;
     }
-    func_0017a3b0(p);
+    YS__PLAYER__check_command_start(p);
 }
 }  // namespace q_8758
 
@@ -562,7 +562,7 @@ void func_00178888(u32 a0) {
 
 // 001788b8 (src/anon/batch_w1815_nsa.cpp)
 namespace q16 {
-void wtarget_0018cf18(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_0018cf18jjjj");
+void YS__DAMAGE__static_init_destruct(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32YS__DAMAGE__static_init_destructjjjj");
 struct B178 { u16 id; u16 pad; u32 flags; };
 struct D178 { u32 a; B178 b; };
 struct O178 {
@@ -847,7 +847,7 @@ void* b0a8_current(void) asm("_ZN2Ti8MGPlayer7currentEv");
 Fe8Atk* fe8_get_partyattack(Fe8Party*, s32) asm("_ZN2YS5PARTY15get_partyattackEi");
 bool fe8_is_combo_finish(Fe8Party*, s32) asm("_ZN2YS5PARTY15is_combo_finishEi");
 bool YS__PARTYATTACK__is_active(Fe8Atk*, Fe8Party*) asm("YS__PARTYATTACK__is_active");
-bool func_00177ab8(Fe8Party*, bool) asm("func_00177ab8");
+bool YS__PARTY__check_combo_continue(Fe8Party*, bool) asm("YS__PARTY__check_combo_continue");
 void YS__PARTY__partyattack(Fe8Party*, Fe8Atk*, s32) asm("YS__PARTY__partyattack");
 
 bool YS__PLAYER__ability_attack(Fe8Party* self, s32 i) {
@@ -856,7 +856,7 @@ bool YS__PLAYER__ability_attack(Fe8Party* self, s32 i) {
         if (YS__PARTYATTACK__is_active(a, self)) {
             if (a->isCombo() || !fe8_is_combo_finish(self, 0)) {
                 if ((self->f160 & 0x400) || (self->f168 & 0x20)) {
-                    if (func_00177ab8(self, self->chk108(0x2000000))) {
+                    if (YS__PARTY__check_combo_continue(self, self->chk108(0x2000000))) {
                         YS__PARTY__partyattack(self, a, self->fb40 + 4);
                         return 1;
                     }
@@ -1052,7 +1052,7 @@ void func_0016bd60(U0_Act*, u32) asm("func_0016bd60");
 HasF4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 void TASK_MANAGER__create_thread(u32, u32, u32, void (*)(void), u32) asm("TASK_MANAGER__create_thread");
 U23_W80Vec* w80_pos_vec(void*) asm("YS__OBJ__get_pos");
-void func_002ed558(U24_W80Eff*, U24_W80Own*, u32, u32, void (*)(void)) asm("func_002ed558");
+void Ts__TRINITY_SHOT_EFFECT__setup_2(U24_W80Eff*, U24_W80Own*, u32, u32, void (*)(void)) asm("Ts__TRINITY_SHOT_EFFECT__setup_2");
 void w80_MenuCursor_Create(U11_CurObj* c, u32 a1, u32 a2, u32 a3, u32 sprA, u32 t1, u32 t2, s32 t3, u32 st) asm("_ZN2Tz10MenuCursor6CreateEz");
 void w80_JmBattle_LeaveAllInner(void) asm("_ZN2Tz8JmBattle13LeaveAllInnerEv");
 static inline bool func_00179450_flag(U0_Act* a) { return (a->sub->f8 & 2) || (a->f352 & 0x40); }
@@ -1510,7 +1510,7 @@ struct Obj {
 typedef void (*VCall4)(Obj*, u32);
 extern u32 D_0034e948 asm("D_0034e948");
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
-void func_00179ea0(u32) asm("func_00179ea0");
+void ys_trap_player_detach(u32) asm("ys_trap_player_detach");
 extern u32 D_0034e94c asm("D_0034e94c");
 typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
@@ -1566,7 +1566,7 @@ u32 func_00179e48() {
         YS__OBJ__is_exist(D_0034e948);
     }
 
-    func_00179ea0(D_0034e948);
+    ys_trap_player_detach(D_0034e948);
 
     u32 t7 = D_0034e948;
     D_0034e948 = 0;
@@ -1577,10 +1577,10 @@ u32 func_00179e48() {
 
 // 00179ea0 (src/anon/tiny.cpp)
 namespace q44 {
-void func_001781e8(void*) asm("func_001781e8");
+void YS__PLAYER__detach(void*) asm("YS__PLAYER__detach");
 
 // 001688a0: moved to src/yasui/libys/file.cpp
-void func_00179ea0(BD_VALUE* bd) { func_001781e8(bd); }
+void ys_trap_player_detach(BD_VALUE* bd) { YS__PLAYER__detach(bd); }
 }  // namespace q44
 
 // 00179eb8 (src/anon/auto80_199_queue.cpp)
@@ -1688,11 +1688,11 @@ u32 func_00179f10(u32 a0) {
 // 00179f58 (src/anon/batch_w1.cpp)
 namespace q47 {
 void func_00179f10(void*) asm("func_00179f10");
-void func_001781a8(void*) asm("func_001781a8");
+void YS__PLAYER__attach(void*) asm("YS__PLAYER__attach");
 
 void func_00179f58(void* p) {
     func_00179f10(p);
-    func_001781a8(p);
+    YS__PLAYER__attach(p);
 }
 }  // namespace q47
 
@@ -1953,7 +1953,7 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
-void func_0017a3b0(u32 a0) {
+void YS__PLAYER__check_command_start(u32 a0) {
     u32 s0 = a0;
 
     if (YS_PLAYER(a0)->command_phase != 0) {

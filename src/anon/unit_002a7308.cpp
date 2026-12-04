@@ -196,7 +196,7 @@ void Tz__JmSynthe__GetMixData(void)
 namespace n002a7678 {
 void* tz_lsys(void) asm("_ZN2Tz17LoadDataGetSystemEv");
 void* tz_alloc(u32, void*) asm("_ZN2Tz13LoadDataAllocEjj");
-void func_00324448(void*) asm("func_00324448");
+void sprite_message_grid_10x2_ctor(void*) asm("sprite_message_grid_10x2_ctor");
 // 0x002a1f88: definition moved into src/anon/unit_002a1d38.cpp
 
 /* 002a7678 */
@@ -208,7 +208,7 @@ void Tz__JmMiniGame__Init(void) {
     void* t;
     D_0035f600 = tz_alloc(0x104, tz_lsys());
     t = tz_alloc(0x2350, tz_lsys());
-    func_00324448(t);
+    sprite_message_grid_10x2_ctor(t);
     D_0035f604 = t;
 }
 }  // namespace n002a7678
@@ -360,12 +360,12 @@ namespace n002a7a60 {
 
 
 
-s32 func_00289380(void *s) asm("func_00289380");
+s32 select_update_input(void *s) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
-void func_00287f90(s32 a) asm("func_00287f90");
+void menu_pad_mask_add(s32 a) asm("menu_pad_mask_add");
 s32 func_00292630(void) asm("func_00292630");
 void func_00276690(s32 a) asm("func_00276690");
 void func_00287c30(void) asm("func_00287c30");
@@ -400,7 +400,7 @@ void Tz__JmMiniGame__FadeOutAll(void) asm("Tz__JmMiniGame__FadeOutAll");
 void Tz__JmMiniGame__Control(void) asm("Tz__JmMiniGame__Control");
 void Tz__JmMiniGame__Control(void)
 {
-  s32 cur = func_00289380(D_0035f200);
+  s32 cur = select_update_input(D_0035f200);
   s32 st = func_00287cd0();
   s32 mode = func_00287bc0();
   if (st == 2)
@@ -413,13 +413,13 @@ void Tz__JmMiniGame__Control(void)
       }
       if (mode || D_0035f200)
       {
-        func_00287f90(0);
+        menu_pad_mask_add(0);
         Tz__JmMiniGame__LeaveAll();
         return;
       }
       else
       {
-        func_00287f90(0);
+        menu_pad_mask_add(0);
         Tz__JmMiniGame__LeaveAll();
         return;
       }

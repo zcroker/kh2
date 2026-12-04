@@ -202,8 +202,8 @@ namespace n002c24e0 {
 u32 Tz__Jiminy__AreaWorld2JmWorld(...) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void jminfo_get_story_msg_ids(...) asm("jminfo_get_story_msg_ids");
 u32 func_00192048(...) asm("func_00192048");
-void func_002c24e0(u32 a0) asm("_Z13func_002c24e0j");
-void func_002c24e0(u32 a0) {
+void wm_story_msg_lookup_first(u32 a0) asm("_Z25wm_story_msg_lookup_firstj");
+void wm_story_msg_lookup_first(u32 a0) {
     u32 out0;
     u32 out1;
     u32 v0 = Tz__Jiminy__AreaWorld2JmWorld(a0);
@@ -217,8 +217,8 @@ namespace n002c2518 {
 u32 Tz__Jiminy__AreaWorld2JmWorld(...) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void jminfo_get_story_msg_ids(...) asm("jminfo_get_story_msg_ids");
 u32 func_00192048(...) asm("func_00192048");
-void func_002c2518(u32 a0) asm("_Z13func_002c2518j");
-void func_002c2518(u32 a0) {
+void wm_story_msg_lookup_second(u32 a0) asm("_Z26wm_story_msg_lookup_secondj");
+void wm_story_msg_lookup_second(u32 a0) {
     u32 out0;
     u32 out1;
     u32 v0 = Tz__Jiminy__AreaWorld2JmWorld(a0);

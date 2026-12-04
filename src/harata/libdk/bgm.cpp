@@ -57,7 +57,7 @@ u32 func_002ba848(u32);
 void SOUND__bgmPlay(s32, s32, s32, s32, s32, s32);
 void SOUND__bgmFadeOut(s32, s32);
 s32 ssl_bgm_play_pending_count(s32);
-s32 func_002bd250();
+s32 sound_global_pair_get_second();
 s32 SOUND__getBgmFileName(s32);
 void SOUND__readBgmThread(W1618Req*);
 s32 get_global_byte_36de29(void);
@@ -131,7 +131,7 @@ void dk__BGM__transferWaveFile(u32 a) {
     h->vt->free(h, mem);
 }
 
-void func_00136cc8(W1618Req* r, s32 id) {
+void dk_bgm_on_read_done(W1618Req* r, s32 id) {
     if (id == 118) dk__BGM__transferWaveFile((u32)r);
 }
 
@@ -148,7 +148,7 @@ void dk__BGM__areaRead(W1618Req* r) {
     s32 id;
     if (D_00347d30_bgm[0].flags & 1) {
         id = D_00347d30_bgm[0].id;
-        func_00136cc8(r, id);
+        dk_bgm_on_read_done(r, id);
         r->handle = SOUND__getBgmFileName(id);
         r->id = id;
         r->slot = 0;
@@ -249,7 +249,7 @@ void dk__BGM__typeHold(Pair36fd0* arg) {
             if (i == 0) {
                 if (*arg0 != 0) {
                     d->f |= 2;
-                    if (d->b != *arg0 || d->b != func_002bd250()) {
+                    if (d->b != *arg0 || d->b != sound_global_pair_get_second()) {
                         d->b = *arg0;
                         d->f |= 1;
                     }

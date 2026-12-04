@@ -22,8 +22,8 @@
 // 001aaea8 (from src/anon/batch_w1811.cpp)
 namespace n001aaea8 {
 struct W1811Tex { s32 fmt; s32 tbp; s32 tw; s32 th; u8 pad[2]; u8 dw; u8 dh; };
-u64 func_001aaea8(W1811Tex* t, s32 n) asm("func_001aaea8");
-u64 func_001aaea8(W1811Tex* t, s32 n) {
+u64 font_make_tex0(W1811Tex* t, s32 n) asm("font_make_tex0");
+u64 font_make_tex0(W1811Tex* t, s32 n) {
     s32 q = n / (((1 << t->tw) / t->dw) * ((1 << t->th) / t->dh));
     s32 cbp = 36;
     if (q >= 2) cbp = 44;
@@ -69,7 +69,7 @@ static inline void ad1aafe8(Pkt1aafe8* p, u64 reg, u64 data)
 }
 extern s32 D_00350a30 asm("D_00350a30");
 s32 YS__FONT__is_clip(Tex1aafe8*, s32, s32, s32, s32) asm("YS__FONT__is_clip");
-u64 func_001aaea8(Tex1aafe8*, s32) asm("func_001aaea8");
+u64 font_make_tex0(Tex1aafe8*, s32) asm("font_make_tex0");
 s32 YS__FONT__make_packet_italic(Tex1aafe8* t, Pkt1aafe8* p, s32 x, s32 y, u32 color, s32 code, f32 scale, f32 aspect) asm("YS__FONT__make_packet_italic");
 s32 YS__FONT__make_packet_italic(Tex1aafe8* t, Pkt1aafe8* p, s32 x, s32 y, u32 color, s32 code, f32 scale, f32 aspect)
 {
@@ -81,7 +81,7 @@ s32 YS__FONT__make_packet_italic(Tex1aafe8* t, Pkt1aafe8* p, s32 x, s32 y, u32 c
     s32 rows = (1 << t->th) / t->ch;
     s32 u = code % cols * t->cw * 16 + 8;
     s32 v = code % (cols * rows) / cols * t->ch * 16 + 8;
-    ad1aafe8(p, 6, func_001aaea8(t, code));
+    ad1aafe8(p, 6, font_make_tex0(t, code));
     put1aafe8(p, color & 0xff, (color >> 8) & 0xff, (color >> 16) & 0xff, color >> 24);
     put1aafe8(p, u, v, 0, 0);
     put1aafe8(p, x, y - h, 0, 0x8000);
@@ -115,7 +115,7 @@ static inline void ad1ab260(Pkt1ab260* p, u64 reg, u64 data)
 }
 extern s32 D_00350a30 asm("D_00350a30");
 s32 YS__FONT__is_clip(Tex1ab260*, s32, s32, s32, s32) asm("YS__FONT__is_clip");
-u64 func_001aaea8(Tex1ab260*, s32) asm("func_001aaea8");
+u64 font_make_tex0(Tex1ab260*, s32) asm("font_make_tex0");
 // Slanted twin of 001aafe8: one glyph as a triangle strip (4 UV/XYZ pairs); returns 0 when clipped.
 // The glyph number is copied to a local and the parameter is then used as a scratch variable: cleared
 // at the top (a dead store) and later set to the texel width (cw - 1) * 16. The parameter's pseudo so
@@ -123,8 +123,8 @@ u64 func_001aaea8(Tex1ab260*, s32) asm("func_001aaea8");
 // for its incoming register t1: the width lands in t1, tied neither to cw - 1 (t7) nor to u2 (t2).
 // Without the `c = 0` the copy is forwarded back into the parameter and it takes s0 for the whole
 // function. (Same code without the dead store: -fno-gcse -fno-cse-follow-jumps -fno-cse-skip-blocks.)
-s32 func_001ab260(Tex1ab260* t, Pkt1ab260* p, s32 x, s32 y, u32 color, s32 c, s32 slant, f32 scale, f32 aspect) asm("func_001ab260");
-s32 func_001ab260(Tex1ab260* t, Pkt1ab260* p, s32 x, s32 y, u32 color, s32 c, s32 slant, f32 scale, f32 aspect)
+s32 font_put_glyph(Tex1ab260* t, Pkt1ab260* p, s32 x, s32 y, u32 color, s32 c, s32 slant, f32 scale, f32 aspect) asm("font_put_glyph");
+s32 font_put_glyph(Tex1ab260* t, Pkt1ab260* p, s32 x, s32 y, u32 color, s32 c, s32 slant, f32 scale, f32 aspect)
 {
     s32 code = c;
     c = 0;
@@ -136,7 +136,7 @@ s32 func_001ab260(Tex1ab260* t, Pkt1ab260* p, s32 x, s32 y, u32 color, s32 c, s3
     s32 rows = (1 << t->th) / t->ch;
     s32 v = code % (cols * rows) / cols * t->ch * 16 + 8;
     s32 u = code % cols * t->cw * 16 + 8;
-    ad1ab260(p, 6, func_001aaea8(t, code));
+    ad1ab260(p, 6, font_make_tex0(t, code));
     put1ab260(p, color & 0xff, (color >> 8) & 0xff, (color >> 16) & 0xff, color >> 24);
     c = (t->cw - 1) << 4;
     s32 u2 = u + c;

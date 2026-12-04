@@ -80,8 +80,8 @@ extern W1959Item* D_0034aa90 asm("D_0034aa90");
 extern s32 D_0034aa94 asm("D_0034aa94");
 s32 vec3_distance(W1959Sphere*, W1959V*, f32*) asm("vec3_distance");
 s32 sphere_segment_collide(W1959Sphere*, W1959V*, W1959V*) asm("sphere_segment_collide");
-s32 func_0015a8d0(W1959V* seg, W1959V* out) asm("func_0015a8d0");
-s32 func_0015a8d0(W1959V* seg, W1959V* out) {
+s32 blind_collision_test_segment(W1959V* seg, W1959V* out) asm("blind_collision_test_segment");
+s32 blind_collision_test_segment(W1959V* seg, W1959V* out) {
     W1959V a = seg[0];
     W1959V b = seg[1];
     W1959V q;
@@ -260,8 +260,8 @@ void dk__BILLBOARD_DISABLE_REASON__update(u8* a) {
 // ---- 0x0015aea8 (src/anon/tiny_auto80_queue.cpp)
 namespace n0015aea8 {
 extern "C" u32 func_00138c10(...) asm("func_00138c10");
-void func_0015aea8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0015aea8");
-void func_0015aea8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void dk_billboard_disable_reason_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk_billboard_disable_reason_set");
+void dk_billboard_disable_reason_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15, r16, r17;
     r15 = (u32)((s32)0u + (48));
     r16 = r4;

@@ -108,9 +108,9 @@ struct Rel168Ent { u16 type; u16 flags; u32 pad; u32 ofs; u32 size; };
 struct Rel168Hdr { u32 pad; s32 count; u32 base; u32 pad2; Rel168Ent e[1]; };
 void kn__modelSetup(u32) asm("kn__modelSetup");
 void color_tree_relocate(u32) asm("color_tree_relocate");
-void func_0013a8b8(u32) asm("func_0013a8b8");
+void dk_monochrome_apply(u32) asm("dk_monochrome_apply");
 void ryj__EFFECT_DATA__Setup(u32) asm("ryj__EFFECT_DATA__Setup");
-void func_00127d40(u32) asm("func_00127d40");
+void kn_motion_construct_by_type(u32) asm("kn_motion_construct_by_type");
 void ryj__PAX__Setup(u32) asm("ryj__PAX__Setup");
 /*TARGET 00168be8*/
 void bar_relocate(Rel168Hdr* h) asm("bar_relocate");
@@ -135,13 +135,13 @@ void bar_relocate(Rel168Hdr* h) {
             break;
         case 7:
             color_tree_relocate(p);
-            func_0013a8b8(p);
+            dk_monochrome_apply(p);
             break;
         case 8:
             ryj__EFFECT_DATA__Setup(p);
             break;
         case 9:
-            func_00127d40(p);
+            kn_motion_construct_by_type(p);
             break;
         case 18:
             ryj__PAX__Setup(p);
@@ -158,9 +158,9 @@ struct W1831Ent { u8 hdr[16]; u16 type; u16 flags; u32 pad; u8* ptr; u32 size; }
 struct W1831Blk { u32 f0; s32 count; W1831Blk* base; u32 fc; };
 void kn__modelShift(u8*) asm("kn__modelShift");
 void chunk_tree_rebase(u8*) asm("chunk_tree_rebase");
-void func_0013a8b8(u8*) asm("func_0013a8b8");
+void dk_monochrome_apply(u8*) asm("dk_monochrome_apply");
 void ryj__EFFECT_DATA__Shift(u8*) asm("ryj__EFFECT_DATA__Shift");
-void func_00127dc8(u8*) asm("func_00127dc8");
+void kn_motion_construct_by_type_thunk(u8*) asm("kn_motion_construct_by_type_thunk");
 void ryj__PAX__Shift(u8*) asm("ryj__PAX__Shift");
 void SOUND__destroyVsbVoiceBank(u8*) asm("SOUND__destroyVsbVoiceBank");
 /*TARGET 00168d08*/
@@ -188,13 +188,13 @@ void bar_rebase(W1831Blk* b, u8* x) {
             break;
         case 7:
             chunk_tree_rebase(p);
-            func_0013a8b8(p);
+            dk_monochrome_apply(p);
             break;
         case 8:
             ryj__EFFECT_DATA__Shift(p);
             break;
         case 9:
-            func_00127dc8(p);
+            kn_motion_construct_by_type_thunk(p);
             break;
         case 18:
             ryj__PAX__Shift(p);
@@ -299,7 +299,7 @@ namespace n00168fd8 {
 /*TARGET 00168fd8*/
 void func_00168fd8(u32 a0) asm("_Z13func_00168fd8j");
 void func_00168fd8(u32 a0) {
-    func_00195738();
+    ys_trap_idset_groups_init();
     func_001afa50();
     YS__WORLDWORK__Clear();  // to_2fd310_block
 
@@ -330,7 +330,7 @@ void func_0016f7b0(void) asm("func_0016f7b0");
 void YS__AREADATA__Init(Area169*) asm("YS__AREADATA__Init");
 void func_00170320(s32) asm("func_00170320");
 void YS__SELECTOR__AreaInit(void) asm("YS__SELECTOR__AreaInit");
-void func_00191758(void) asm("func_00191758");
+void YS__STATUS__Reset(void) asm("YS__STATUS__Reset");
 void YS__MISSION__Init(void) asm("YS__MISSION__Init");
 void signal_hook_pool_init(void) asm("signal_hook_pool_init");
 void func_001aebf0(Area169*) asm("func_001aebf0");
@@ -356,7 +356,7 @@ void YS__AreaInit(u32 a) {
     while (func_001688b8()) func_00102448(a, 0);
     func_00170320(-200);
     YS__SELECTOR__AreaInit();
-    func_00191758();
+    YS__STATUS__Reset();
     YS__MISSION__Init();
     signal_hook_pool_init();
     func_001aebf0(ar);

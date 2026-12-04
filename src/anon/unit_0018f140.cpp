@@ -26,7 +26,7 @@ extern u32 D_0034e948_g asm("D_0034e948");
 extern u32 D_0034d8a0_g asm("D_0034d8a0");
 namespace n0018f140 {
 u32 tgt_is_exist(u8*) asm("_ZNK2YS6TARGET8is_existEv");
-void tgt_set(u8*, s32, u8*) asm("func_00190920");
+void tgt_set(u8*, s32, u8*) asm("YS__TARGET__search_by_kind");
 void func_0018f140(BD_VALUE* bd) asm("func_0018f140");
 void func_0018f140(BD_VALUE* bd) {
     YsBtlObj* o = ((YsTrapRef*)bd[0].p)->obj;
@@ -112,12 +112,12 @@ void YS__trap_enemy_exec_damage_small(BD_VALUE* bd) {
 
 // ---- 0018f2d0 from src/anon/batch_w1.cpp
 namespace n0018f2d0 {
-void func_00186378(void*, s32, f32) asm("func_00186378");
-void func_0018f2d0(BD_VALUE* bd) asm("func_0018f2d0");
-void func_0018f2d0(BD_VALUE* bd) {
+void ys_btlobj_set_hitback_mark(void*, s32, f32) asm("ys_btlobj_set_hitback_mark");
+void ys_trap_set_hitback(BD_VALUE* bd) asm("ys_trap_set_hitback");
+void ys_trap_set_hitback(BD_VALUE* bd) {
     void* o = ((YsTrapRef*)bd[0].p)->obj;
     s32 i = bd[1].i;
-    func_00186378(o, i, bd[2].f);
+    ys_btlobj_set_hitback_mark(o, i, bd[2].f);
 }
 }  // namespace n0018f2d0
 
@@ -757,7 +757,7 @@ u32 func_0018fc80(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0018fcc0 from src/anon/batch_w4.cpp
 namespace n0018fcc0 {
-void func_001a6490(u32, f32) asm("func_001a6490");
+void magic_set_cost(u32, f32) asm("magic_set_cost");
 struct ArgsUF {
     u32 a;
     f32 f;
@@ -765,7 +765,7 @@ struct ArgsUF {
 void YS__trap_magic_set_cost(ArgsUF* p) asm("YS__trap_magic_set_cost");
 void YS__trap_magic_set_cost(ArgsUF* p) {
     u32 a = p->a;
-    func_001a6490(a, p->f);
+    magic_set_cost(a, p->f);
 }
 }  // namespace n0018fcc0
 
@@ -1037,7 +1037,7 @@ struct TRAP { void (*fn)(BD_VALUE*); u32 flags; };
 void t_0018f218(BD_VALUE*) asm("func_0018f218");
 void t_0018f248(BD_VALUE*) asm("YS__trap_enemy_exec_damage_blow");
 void t_0018f2a8(BD_VALUE*) asm("YS__trap_enemy_exec_damage_small");
-void t_0018f2d0(BD_VALUE*) asm("func_0018f2d0");
+void t_0018f2d0(BD_VALUE*) asm("ys_trap_set_hitback");
 void t_0018f2f8(BD_VALUE*) asm("_Z13func_0018f2f8jjjj");
 void t_0018f328(BD_VALUE*) asm("func_0018f328");
 void t_0018f348(BD_VALUE*) asm("_Z13func_0018f348jjjj");

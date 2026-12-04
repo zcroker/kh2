@@ -39,8 +39,8 @@ typedef struct { short s0; short s2; short s4; short mode; int f8; int fc; } sce
 extern sceGsGParam *sceGsGetGParam(void);
 
 extern int scePrintf(const char *, ...);          /* scePrintf */
-extern void func_00305ab0(void);
-extern long func_00305b40(void);
+extern void vsync_wait_intc(void);
+extern long vsync_wait_get_csr(void);
 extern int func_00305940(void);                       /* GsGetIMR */
 extern int func_00305960(int);                        /* GsPutIMR */
 extern void DisableIntc(int);

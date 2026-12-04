@@ -152,11 +152,11 @@ void* func_001061d0(Alloc* m, u32 size) {
 namespace n001062b8 {
 typedef kn::MemBlock Block;
 typedef kn::MemoryAllocator Alloc;
-void func_00168a30(void*, void*) asm("func_00168a30");
+void YS__FILE__walk_requests(void*, void*) asm("YS__FILE__walk_requests");
 void func_001062b8(Alloc* m, void* ptr) asm("func_001062b8");
 void func_001062b8(Alloc* m, void* ptr) {
     Block* b = (Block*)ptr - 1;
-    func_00168a30(b, (u8*)b + b->size);
+    YS__FILE__walk_requests(b, (u8*)b + b->size);
     if (m->last == b) m->last = b->prev;
     m->used -= b->size;
     Block* n = ((Block*)ptr)[-1].next;
@@ -183,8 +183,8 @@ u32 func_00106350(Alloc* m) { return m->used; }
 namespace n00106358 {
 extern u32 D_0033cc08 asm("D_0033cc08");
 u32 func_00106178(u32 a0, u32 a1) asm("func_00106178");
-u32 func_00106358(u32 a0, u32 a1) asm("func_00106358");
-u32 func_00106358(u32 a0, u32 a1) {
+u32 kn_memory_allocator_recreate_global(u32 a0, u32 a1) asm("kn_memory_allocator_recreate_global");
+u32 kn_memory_allocator_recreate_global(u32 a0, u32 a1) {
     u32 s2 = D_0033cc08;
     u32 s1 = a0;
     u32 s0 = a1;

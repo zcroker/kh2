@@ -138,8 +138,8 @@ bool MenuCursor::isInit() { return D_0035f3f8_sel != 0; }
 namespace n0028cc08 {
 typedef s32 (*VFn3)(void*, void*, void*);
 extern void* D_0035f3f8 asm("D_0035f3f8");
-s32 func_0028cc08(void* a) asm("func_0028cc08");
-s32 func_0028cc08(void* a) {
+s32 menu_heap_alloc(void* a) asm("menu_heap_alloc");
+s32 menu_heap_alloc(void* a) {
     void* o = D_0035f3f8;
     return (*(VFn3*)(*(u8**)o))(o, a, __builtin_return_address(0));
 }
@@ -148,8 +148,8 @@ s32 func_0028cc08(void* a) {
 // 0028cc40 (from src/anon/batch_w12.cpp)
 namespace n0028cc40 {
 extern void** D_0035f3f8 asm("D_0035f3f8");
-void func_0028cc40(void* a) asm("func_0028cc40");
-void func_0028cc40(void* a) {
+void menu_heap_free(void* a) asm("menu_heap_free");
+void menu_heap_free(void* a) {
     if (a) {
         void** o = D_0035f3f8;
         (*(void (**)(void*, void*))((u8*)*o + 4))(o, a);
@@ -343,7 +343,7 @@ dk::Sprite* MenuCursor::GetSprite(s32 index) {
 // 0028d0f8 (from src/anon/batch_w28.cpp)
 namespace n0028d0f8 {
 void func_00239700(void*) asm("func_00239700");
-void func_0028d188(void*) asm("func_0028d188");
+void lightcur_init_fields(void*) asm("lightcur_init_fields");
 extern u8 D_00347e60[] asm("D_00347e60");
 extern u8 D_0035f420[] asm("D_0035f420");
 void Tz__LightCur__LightCur(u8* p) asm("Tz__LightCur__LightCur");
@@ -352,7 +352,7 @@ void Tz__LightCur__LightCur(u8* p) {
     *(void**)p = D_00347e60;
     func_00239700(((Spr878*)p)->seq);
     *(void**)p = D_0035f420;
-    func_0028d188(p);
+    lightcur_init_fields(p);
 }
 }  // namespace n0028d0f8
 
@@ -360,7 +360,7 @@ void Tz__LightCur__LightCur(u8* p) {
 namespace n0028d140 {
 void ItemStat_ctor(u32* p) asm("_ZN2Tz8ItemStatC1Ev");
 void func_00239700(void*) asm("func_00239700");
-void func_0028d188(void*) asm("func_0028d188");
+void lightcur_init_fields(void*) asm("lightcur_init_fields");
 extern u8 D_00347e60[] asm("D_00347e60");
 extern u8 D_0035f420[] asm("D_0035f420");
 void ItemStat_ctor(u32* p) {
@@ -368,7 +368,7 @@ void ItemStat_ctor(u32* p) {
     *(void**)p = D_00347e60;
     func_00239700(p + 6);
     *(void**)p = D_0035f420;
-    func_0028d188(p);
+    lightcur_init_fields(p);
 }
 }  // namespace n0028d140
 
@@ -377,8 +377,8 @@ void ItemStat_ctor(u32* p) {
 namespace n0028d188 {
 // 00159f90: moved to src/harata/libdk/targetcamera.cpp
 
-void func_0028d188(u8* p) asm("func_0028d188");
-void func_0028d188(u8* p) {
+void lightcur_init_fields(u8* p) asm("lightcur_init_fields");
+void lightcur_init_fields(u8* p) {
     LightCur878* o = (LightCur878*)p;
     o->field_19c = 0;
     o->field_19d = 0;
@@ -416,7 +416,7 @@ struct O28d1c0 { u8 pad[392]; s32 f392; u8 pad2[10]; s16 h[3]; };
 void func_0028d6e8(O28d1c0*) asm("func_0028d6e8");
 u32 func_0023c4b8(u8*, u32) asm("func_0023c4b8");
 u8* func_00236ca8_28d1c0(u32, u32) asm("func_00236ca8");
-void func_0028d188(O28d1c0*) asm("func_0028d188");
+void lightcur_init_fields(O28d1c0*) asm("lightcur_init_fields");
 void func_001386e0_28d1c0(O28d1c0*, s32, u32, u8*, s32, s32) asm("dk__Sprite__create");
 void Tz__LightCur__Create(O28d1c0* o, s32 id, u32 a, u32 b, u32 bank, s16* src) asm("Tz__LightCur__Create");
 void Tz__LightCur__Create(O28d1c0* o, s32 id, u32 a, u32 b, u32 bank, s16* src)
@@ -424,7 +424,7 @@ void Tz__LightCur__Create(O28d1c0* o, s32 id, u32 a, u32 b, u32 bank, s16* src)
     func_0028d6e8(o);
     u32 h = func_0023c4b8(func_0023f1b0(bank), a);
     u8* w = func_00236ca8_28d1c0(((SprInfo878*)func_0023f1b0(bank))->field_28, b);
-    func_0028d188(o);
+    lightcur_init_fields(o);
     for (s32 i = 0; i < 3; i++) o->h[i] = src[i];
     func_001386e0_28d1c0(o, id, h, w, o->h[0], 0);
     o->f392 = o->h[2];
@@ -1030,14 +1030,14 @@ void func_001391c8(u8*, u32) asm("func_001391c8");
 void func_001391c8(u8*, u32, u32) asm("func_001391c8");
 void func_001391c8(u8*, u32, u32) asm("func_001391c8");
 void Tz__MultiSeq__create(u8*, s32) asm("Tz__MultiSeq__create");
-void func_0028e190(u8*, s32) asm("func_0028e190");
+void multiseq_init(u8*, s32) asm("multiseq_init");
 void func_0028e3b8(u8*, s32, u32, u32, s16) asm("func_0028e3b8");
 void multiseq_create_list(u8* p, u32 a1, u32 a2, u32 a3, s16* list, s32 n, u32 t2) asm("multiseq_create_list");
 void multiseq_create_list(u8* p, u32 a1, u32 a2, u32 a3, s16* list, s32 n, u32 t2)
 {
     func_001391c8(p, a1, t2);
     Tz__MultiSeq__create(p, n);
-    func_0028e190(p, n);
+    multiseq_init(p, n);
     for (s32 i = 0; i < n; i++) func_0028e3b8(p, i, a2, a3, list[i]);
 }
 }  // namespace n0028e0d8
@@ -1068,8 +1068,8 @@ struct Ch_w96 {
 };
 union ChU_w96 { Ch_w96* p; u32 u; u16 h; };
 // Resets the channel table: n channels back to defaults.
-void func_0028e190(u8* self, s32 n) asm("func_0028e190");
-void func_0028e190(u8* self, s32 n) {
+void multiseq_init(u8* self, s32 n) asm("multiseq_init");
+void multiseq_init(u8* self, s32 n) {
     s32 i;
     ((MultiSeq878*)self)->field_1c = 0;
     ((MultiSeq878*)self)->field_20 = 0;
@@ -1522,8 +1522,8 @@ extern "C" u32 func_00139d78(...) asm("func_00139d78");
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
-void func_0028eb00(void* a0, f32 a1) asm("func_0028eb00");
-void func_0028eb00(void* a0, f32 a1) {
+void multiseq_set_field2c(void* a0, f32 a1) asm("multiseq_set_field2c");
+void multiseq_set_field2c(void* a0, f32 a1) {
     u8* s0 = (u8*)a0;
     f32 f20 = a1;
     func_00139d78(s0);
@@ -1557,8 +1557,8 @@ extern "C" u32 func_00139d78(...) asm("func_00139d78");
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
-void func_0028eb38(void* a0, s32 a1, f32 a2) asm("func_0028eb38");
-void func_0028eb38(void* a0, s32 a1, f32 a2) {
+void multiseq_set_seq_field164(void* a0, s32 a1, f32 a2) asm("multiseq_set_seq_field164");
+void multiseq_set_seq_field164(void* a0, s32 a1, f32 a2) {
     u8* s1 = (u8*)a0;
     s32 s0 = a1;
     f32 f20 = a2;

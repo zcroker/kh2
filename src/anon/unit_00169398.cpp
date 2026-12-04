@@ -13,9 +13,9 @@ extern u8 D_0034d850[];
 extern u32 D_0034f240;
 void func_001ddd10(void*);
 void YS__SPEC__SPEC(void*);
-void func_0017e9d0(void*, void*);
+void YS__MOTION__MOTION_C1(void*, void*);
 void func_0019f578(void*);
-void func_0031e2c0(void*);
+void zero_one_word_b(void*);
 void obj_reset_state_vectors(void*);
 void obj_init_large(void*);
 void YS__OBJDATA__clear(void*);
@@ -49,7 +49,7 @@ struct W1637X1c { u8 d[0x1c]; W1637_AI inline W1637X1c() { func_001ddd10(this); 
 struct W1637V3 { f32 x, y, z; };
 struct W1637M9 { W1637V3 v[3]; W1637_AI inline W1637M9() { v[0].x = 0.0f; v[2].z = 0.0f; v[0].z = 0.0f; v[1].x = 0.0f; v[1].y = 0.0f; v[1].z = 0.0f; v[2].x = 0.0f; v[2].y = 0.0f; v[0].y = 0.0f; } };
 struct W1637X110 { u8 d[0x30]; W1637_AI inline W1637X110() { YS__SPEC__SPEC(this); } };
-struct W1637X140 { u8 d[0x1c0]; W1637_AI inline W1637X140(void* own) { func_0017e9d0(this, own); } };
+struct W1637X140 { u8 d[0x1c0]; W1637_AI inline W1637X140(void* own) { YS__MOTION__MOTION_C1(this, own); } };
 // One-element pointer tables. Clear() is a template member: gcc inlines it only at its first use in the file
 // (while the instantiation is still pending) and calls the out-of-line copy everywhere after that, which is
 // what makes the two constructor clones differ (C2 inlines one Clear per table, C1 inlines none).
@@ -63,7 +63,7 @@ struct W1637S300 {
     W1637_AI inline W1637S300() { a = 0; b = 0; c[0] = 0; c[1] = 0; c[2] = 0; c[3] = 0; c[4] = 0; e.Clear(); d = 0; }
 };
 struct W1637X60 { u8 d[0x60]; W1637_AI inline W1637X60() { func_0019f578(this); } };
-struct W1637X4 { u32 d; W1637_AI inline W1637X4() { func_0031e2c0(this); } };
+struct W1637X4 { u32 d; W1637_AI inline W1637X4() { zero_one_word_b(this); } };
 struct W1637Pair { s32 a, b; W1637_AI inline W1637Pair() : a(0), b(0) {} };
 struct W1637Q4a0 { s32 a, b, c, d; W1637_AI inline W1637Q4a0() : a(0), b(0), c(0), d(-1) {} };
 struct W1637EF { f32 e, f; W1637_AI inline W1637EF() { f = e = 0.0f; } };

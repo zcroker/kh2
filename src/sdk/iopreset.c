@@ -5,7 +5,7 @@
  * Linked unit (linked_units.tsv). .rodata 0x3783c0; the reset packet (0x1e38e80) stays retail data.
  * Each function keeps the declarations its old matched file used, with a _ADDR suffix and an asm
  * label to the real symbol, so their types do not clash. */
-/* 0030ead0 func_0030ead0 (was src/sdk/sdk_w1331.c) */
+/* 0030ead0 sceSifResetIop (was src/sdk/sdk_w1331.c) */
 typedef struct { unsigned int src; unsigned int dest; int size; unsigned int attr; } Dma_0ead0;
 typedef struct { unsigned int psize:8; unsigned int dsize:24; unsigned int dest; unsigned int cid; unsigned int opt; } RHdr_0ead0;
 typedef struct { RHdr_0ead0 hdr; int arglen; int mode; char arg[80]; } ResetPkt_0ead0;
@@ -16,7 +16,7 @@ extern void func_00310f38_0ead0(int, int) asm("run_gp_callback_table");
 extern void func_003058f0_0ead0(void) asm("func_003058f0");
 extern unsigned int func_00305a30_0ead0(int) asm("func_00305a30");
 extern void func_00305a20_0ead0(unsigned int, unsigned int) asm("func_00305a20");
-int func_0030ead0(char *arg, int mode)
+int sceSifResetIop(char *arg, int mode)
 {
     Dma_0ead0 dma;
     unsigned int dest;
@@ -50,15 +50,15 @@ int func_0030ead0(char *arg, int mode)
     return 0;
 }
 
-/* 0030ec28 func_0030ec28 (was src/sdk/sdk_w508.c) */
+/* 0030ec28 sceSifIsAliveIop (was src/sdk/sdk_w508.c) */
 extern int func_00305a30_0ec28(int) asm("func_00305a30");
-int func_0030ec28(void) { int r = func_00305a30_0ec28(4); if (r & 0x10000) return 1; return 0; }
+int sceSifIsAliveIop(void) { int r = func_00305a30_0ec28(4); if (r & 0x10000) return 1; return 0; }
 
-/* 0030ec50 func_0030ec50 (was src/sdk/sdk_w515.c) */
+/* 0030ec50 sceSifSyncIop (was src/sdk/sdk_w515.c) */
 extern int func_00305a30_0ec50(int) asm("func_00305a30");
 extern int func_00305aa0_0ec50(void) asm("tty_ready_flag_reset");
 extern int func_00310f38_0ec50(int, int) asm("run_gp_callback_table");
-int func_0030ec50(void)
+int sceSifSyncIop(void)
 {
     if (!(func_00305a30_0ec50(4) & 0x40000)) return 0;
     func_00305aa0_0ec50();
@@ -67,12 +67,12 @@ int func_0030ec50(void)
     return 1;
 }
 
-/* 0030eca0 func_0030eca0 (was src/sdk/sdk_w1330.c) */
+/* 0030eca0 sceSifRebootIop (was src/sdk/sdk_w1330.c) */
 extern void func_003080d0_0eca0(const char *, ...) asm("scePrintf");
 extern void func_00308b30_0eca0(int) asm("sceSifInitRpc");
 extern void func_00308cd0_0eca0(void) asm("sceSifExitRpc");
-extern int func_0030ead0_0eca0(char *, int) asm("func_0030ead0");
-int func_0030eca0(char *img)
+extern int func_0030ead0_0eca0(char *, int) asm("sceSifResetIop");
+int sceSifRebootIop(char *img)
 {
     char param[80];
     char *s = "rom0:UDNL ";

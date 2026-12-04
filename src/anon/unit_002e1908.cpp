@@ -274,7 +274,7 @@ extern u8 D_00362eb8[] asm("D_00362eb8");
 extern u8 D_00375f18[] asm("D_00375f18");
 extern u8 D_00362e80[] asm("D_00362e80");
 extern u8* D_0034e948 asm("D_0034e948");
-void func_002ce958(Obj57*, s32, u32, s32) asm("func_002ce958");
+void Ti__MiniGame__MiniGame(Obj57*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
 void Ti__MapPathOpt__MapPathOpt(u8*) asm("Ti__MapPathOpt__MapPathOpt");
 void func_002ceae8(Obj57*, char*, u8*) asm("func_002ceae8");
 u32 func_001708f8(char*, s32) asm("func_001708f8");
@@ -287,10 +287,10 @@ void Ti__Afp__Afp(void*, u32) asm("Ti__Afp__Afp");
 void Ti__MiniGame__create_task(s32, u8*) asm("Ti__MiniGame__create_task");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 u8* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
-void func_002e2350(Obj57*) asm("func_002e2350");
+void Ti__MG_EHSidecar__start_path(Obj57*) asm("Ti__MG_EHSidecar__start_path");
 extern "C" void Ti__MG_EHSidecar__MG_EHSidecar_2(Obj57* o, u32 a)
 {
-    func_002ce958(o, 5, a, 0);
+    Ti__MiniGame__MiniGame(o, 5, a, 0);
     o->vt = (u32)D_00362eb8;
     Ti__MapPathOpt__MapPathOpt(o->sub);
     char name[64];
@@ -312,7 +312,7 @@ extern "C" void Ti__MG_EHSidecar__MG_EHSidecar_2(Obj57* o, u32 a)
     p = YS__OBJ__SearchByEntry(2113);
     func_0016bd60(p, 54);
     *(u32*)(p + 264) |= 1;
-    func_002e2350(o);
+    Ti__MG_EHSidecar__start_path(o);
     o->b88 = 1;
 }
 }
@@ -343,7 +343,7 @@ extern u8 D_00362eb8[] asm("D_00362eb8");
 extern u8 D_00375f18[] asm("D_00375f18");
 extern u8 D_00362e80[] asm("D_00362e80");
 extern u8* D_0034e948 asm("D_0034e948");
-void func_002ce958(Obj57*, s32, u32, s32) asm("func_002ce958");
+void Ti__MiniGame__MiniGame(Obj57*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
 void Ti__MapPathOpt__MapPathOpt(u8*) asm("Ti__MapPathOpt__MapPathOpt");
 void func_002ceae8(Obj57*, char*, u8*) asm("func_002ceae8");
 u32 func_001708f8(char*, s32) asm("func_001708f8");
@@ -356,7 +356,7 @@ void Ti__Afp__Afp(void*, u32) asm("Ti__Afp__Afp");
 void Ti__MiniGame__create_task(s32, u8*) asm("Ti__MiniGame__create_task");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 u8* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
-void func_002e2350(Obj57*) asm("func_002e2350");
+void Ti__MG_EHSidecar__start_path(Obj57*) asm("Ti__MG_EHSidecar__start_path");
 extern u8* D_0034e948 asm("D_0034e948");
 struct Rec83 { u8 pad[8]; u32 v; };
 struct Obj83 { u32 vt; u8 pad[84]; u8 b88; u8 pad2[7]; u32 h; u32 pad3; u8 sub[4]; void* m; };
@@ -364,7 +364,7 @@ extern u8 D_00362eb8[] asm("D_00362eb8");
 extern u8 D_00375f18[] asm("D_00375f18");
 extern u8 D_00362e80[] asm("D_00362e80");
 extern u8* D_0034e948 asm("D_0034e948");
-void func_002ce958_102666(Obj83*, s32, u32, s32) asm("func_002ce958");
+void func_002ce958_102666(Obj83*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
 void Ti__MapPathOpt__MapPathOpt(u8*) asm("Ti__MapPathOpt__MapPathOpt");
 void func_002ceae8_102666(Obj83*, char*, u8*) asm("func_002ceae8");
 u32 func_001708f8(char*, s32) asm("func_001708f8");
@@ -377,7 +377,7 @@ void Ti__Afp__Afp(void*, u32) asm("Ti__Afp__Afp");
 void Ti__MiniGame__create_task(s32, u8*) asm("Ti__MiniGame__create_task");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 u8* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
-void func_002e2350_102666(Obj83*) asm("func_002e2350");
+void func_002e2350_102666(Obj83*) asm("Ti__MG_EHSidecar__start_path");
 extern "C" void Ti__MG_EHSidecar__MG_EHSidecar(Obj83* o, u32 a)
 {
     func_002ce958_102666(o, 5, a, 0);
@@ -470,8 +470,8 @@ struct O2e2350 {
     U2e2350 f272; U2e2350 f276; u8 p280[8]; V2e2350 v288; V2e2350 v304;
 };
 s32* func_002e34d8_2e2350(u8*, s32) asm("Ti__MapPathOpt__get_course_info");
-void func_002e24e0(O2e2350*) asm("func_002e24e0");
-void Init2e2350(O2e2350* o) asm("func_002e2350");
+void Ti__MG_EHSidecar__update_path_matrix(O2e2350*) asm("Ti__MG_EHSidecar__update_path_matrix");
+void Init2e2350(O2e2350* o) asm("Ti__MG_EHSidecar__start_path");
 void Init2e2350(O2e2350* o)
 {
     o->f264 = 0;
@@ -479,7 +479,7 @@ void Init2e2350(O2e2350* o)
     s32* c = func_002e34d8_2e2350(o->b104, 0);
     o->cur.p = c;
     o->f260 = (f32)*c;
-    func_002e24e0(o);
+    Ti__MG_EHSidecar__update_path_matrix(o);
     o->f268 = 1;
     o->f276.i = -1;
     o->f272.u = 0;
@@ -498,7 +498,7 @@ namespace n2e2440 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 s32 func_00197920(u8*) asm("func_00197920");
 void Ti__MG_EHSidecar__play_path(u8*, s32, u8) asm("Ti__MG_EHSidecar__play_path");
-void func_002e24e0(u8*) asm("func_002e24e0");
+void Ti__MG_EHSidecar__update_path_matrix(u8*) asm("Ti__MG_EHSidecar__update_path_matrix");
 extern V4 D_00362e70 asm("D_00362e70");
 extern u8* D_0034e948 asm("D_0034e948");
 void func_0016ace0(u8*, V4*) asm("func_0016ace0");
@@ -513,7 +513,7 @@ void Ti__MG_EHSidecar__exec(u32 a, u32, u32, u32)
         *(s32*)(p + 276) = -1;
     }
     asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(p + 240) : "memory");
-    func_002e24e0(p);
+    Ti__MG_EHSidecar__update_path_matrix(p);
     if (p[268]) {
         V4 t;
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&t), "r"(p + 224) : "$8", "memory");
@@ -544,7 +544,7 @@ struct Mq {
 extern struct { u8 v; } D_01d48d94;
 void Ti__Afp__calc_all_matrix(u32, f32) asm("Ti__Afp__calc_all_matrix");
 Mq func_002e71a0(u32, u32, s32) asm("func_002e71a0");
-extern "C" void func_002e24e0(u8* p) {
+extern "C" void Ti__MG_EHSidecar__update_path_matrix(u8* p) {
     Mq* d = (Mq*)(p + 176);
     Ti__Afp__calc_all_matrix(*(u32*)(p + 108), *(f32*)(p + 260));
     *d = func_002e71a0(*(u32*)(p + 108), *(u8*)(*(u32*)(p + 100) + 8), 1);

@@ -14,7 +14,7 @@ extern u8 D_00361da8;
 
 u32 musical_add_combo(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002248d0: definition moved into src/anon/unit_00224780.cpp
 
-u32 func_00226ea0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00226ea0: definition moved into src/anon/unit_00224780.cpp
+u32 event_end_now(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00226ea0: definition moved into src/anon/unit_00224780.cpp
 
 u32 func_00258b00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00258b00: definition moved into src/anon/unit_002588e8.cpp
 

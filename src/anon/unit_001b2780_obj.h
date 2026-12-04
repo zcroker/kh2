@@ -47,7 +47,7 @@ struct YsU1bObj {
     u8 fade_82c[0x188];      // 0x82c YS::FADE
     u8* field_9b4;           // 0x9b4 (s16 at +2 is a se id)
     u8 pad_0x9b8[0x9f4 - 0x9b8];
-    u8 field_9f4[0xc8];      // 0x9f4 sub-object passed to func_00190920
+    u8 field_9f4[0xc8];      // 0x9f4 sub-object passed to YS__TARGET__search_by_kind
     u32 mask_abc[3];         // 0xabc on, set, off
     u8 pad_0xac8[0xae4 - 0xac8];
     u32 attacker;            // 0xae4 set by YS__PIERROT__set_attacker

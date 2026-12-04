@@ -827,10 +827,10 @@ extern u8 D_003590c0[] asm("D_003590c0");
 /*TARGET 00201978*/
 // 0x001f1248: definition moved into src/anon/unit_001f0cd8.cpp
 
-void func_00201978(void* in, s32 n, void* out) asm("func_00201978");
+void ryj_shipoly_spline_solve(void* in, s32 n, void* out) asm("ryj_shipoly_spline_solve");
 // 0x001f1248: definition moved into src/anon/unit_001f0cd8.cpp
 
-void func_00201978(void* in, s32 n, void* out)
+void ryj_shipoly_spline_solve(void* in, s32 n, void* out)
 {
     u128 work[32];
     SPLINE_SOLVE(in, n, out, D_003590c0, work);
@@ -852,8 +852,8 @@ struct Vq {
 // Cubic interpolation between key pairs a[i..i+1] / b[i..i+1] at fractional t (VU0).
 extern Vq D_003590d0 asm("D_003590d0");
 /*TARGET 00201b30*/
-void func_00201b30(Vq* o, Vq* a, Vq* b, f32 t) asm("func_00201b30");
-void func_00201b30(Vq* o, Vq* a, Vq* b, f32 t) {
+void ryj_shipoly_spline_eval(Vq* o, Vq* a, Vq* b, f32 t) asm("ryj_shipoly_spline_eval");
+void ryj_shipoly_spline_eval(Vq* o, Vq* a, Vq* b, f32 t) {
     s32 i = (s32)t;
     a += i;
     b += i;

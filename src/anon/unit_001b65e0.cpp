@@ -47,7 +47,7 @@ s32 YS__OBJ__is_exist(W1624Obj*);
 s32 YS__MOTION__is_in_loop(void*);
 s32 YS__SACRIFICE__IsExec(void);
 void func_00102448(void*, s32);
-void func_001b1c10(W1624Eff*, f32);
+void fade_to_zero(W1624Eff*, f32);
 void func_0019ed78(W1624Fade*, f32);
 void func_0019ca20(s32);
 void* func_001050d8(u32);
@@ -105,7 +105,7 @@ void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y)
                 func_00102448(task, 0);
 
         func_00102448(task, 2);
-        func_001b1c10(c->eff, 15.0f);
+        fade_to_zero(c->eff, 15.0f);
         c->eff = 0;
         func_0019ed78(&D_00350448, 20.0f);
     }

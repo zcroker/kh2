@@ -43,7 +43,7 @@ void func_002f3ef8(Vq*, Vq*, Vq*);
 void func_002f3f40(Vq*, Vq*, f32);
 void func_002f3d98(Vq*, Vq*);
 void func_002f3fc0(Vi*, Vq*);
-s32 func_002f4888(Vq*);
+s32 sceVu0ClipScreen(Vq*);
 void func_003058a0(s32);
 s32 sceDmaGetChan(s32);
 void sceDmaSend(s32, u32);
@@ -210,7 +210,7 @@ void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
     pk->q64 = D_01da8be0;
     n = 0;
     for (i = 0; i < 8; i++) {
-        if (func_002f4888(&c[i]) == 0) {
+        if (sceVu0ClipScreen(&c[i]) == 0) {
             if (s->persp) {
                 if (i < 4) func_002f3f40(&t, &uv[i], iw[0]);
                 else func_002f3f40(&t, &uv[i], iw[1]);

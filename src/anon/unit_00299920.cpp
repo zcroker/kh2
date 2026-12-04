@@ -225,13 +225,13 @@ void Tz__JmCollection__SetupSelMess(void) {
 namespace n00299e70 {
 extern s32 D_0035f200 asm("D_0035f200");
 extern u16 D_00374910[] asm("D_00374910");
-s32 func_00289380(s32) asm("func_00289380");
+s32 select_update_input(s32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
-void func_00287f90(s32) asm("func_00287f90");
+void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void Tz__JmCollection__LeaveAll(void) asm("Tz__JmCollection__LeaveAll");
 s32 func_00292630(void) asm("func_00292630");
 void func_00287c30(void) asm("func_00287c30");
@@ -274,13 +274,13 @@ void global_zero_4dwords(void) asm("global_zero_4dwords");
 void Tz__JmCollection__Control(void) asm("Tz__JmCollection__Control");
 void Tz__JmCollection__Control(void)
 {
-    s32 r = func_00289380(D_0035f200);
+    s32 r = select_update_input(D_0035f200);
     s32 mode = func_00287cd0();
     s32 m = func_00287bc0();
     if (mode == 2) {
         if (Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (r != -1) {
-                func_00287f90(0);
+                menu_pad_mask_add(0);
                 Tz__JmCollection__LeaveAll();
             }
             return;
@@ -406,7 +406,7 @@ void jmcollection_file_free(void) asm("_Z22jmcollection_file_freev");
 void jmcollection_file_free(void) {
     if (D_0035f5a8 != 0) {
         if (func_0023f900(D_0035f5a4) != 0) {
-            func_0023fad0(D_0035f5a4);
+            layfile_free_data(D_0035f5a4);
         }
     }
     func_00293d80(5101);
@@ -597,7 +597,7 @@ namespace n0029a820 {
 s32 func_00103570(void) asm("func_00103570");
 s32 func_001063c0(s32, s32) asm("func_001063c0");
 void func_00323fd8(s32) asm("func_00323fd8");
-void func_0023d4f8(s32, u32) asm("func_0023d4f8");
+void menubase_construct_work(s32, u32) asm("menubase_construct_work");
 typedef s32 (*VFn)(u32, s32, s32);
 extern s32 D_0035f5ac asm("D_0035f5ac");
 extern s32 D_0035f5b0 asm("D_0035f5b0");
@@ -624,7 +624,7 @@ void func_0029a820(void) {
     register u32 g asm("$13"); asm volatile("lw %0,%%lo(D_00347f80)(%1)" : "=r"(g) : "r"(h));
     u32 obj = *(u32*)(g + 20);
     s32 q = ((VFn)**(u32**)obj)(obj, 0x14f0, z);
-    func_0023d4f8(q, 1);
+    menubase_construct_work(q, 1);
     s32 m = -1;
     D_0035f5b4 = 0; D_0035f5bc = q; D_0035f5b6 = m; D_0035f5c4 = m; D_0035f5b8 = 0; D_0035f5c0 = 0;
 }
@@ -646,7 +646,7 @@ extern s8 D_0035f5c4 asm("D_0035f5c4");
 extern u8 D_00347e60[] asm("D_00347e60");
 void func_00106420(void*) asm("func_00106420");
 void dk__Sprite__dtor(u8*) asm("dk__Sprite__dtor");
-void func_0031acc0(u8*) asm("func_0031acc0");
+void dk__Sprite__dtor_2(u8*) asm("dk__Sprite__dtor_2");
 void func_00239870(u8*) asm("func_00239870");
 void dk__Obj2D__dtor_base(u8*) asm("dk__Obj2D__dtor_base");
 /*TARGET 0029a8e0*/
@@ -681,9 +681,9 @@ void Tz__JmDic__Exit(void) {
             goto top2;
         }
     out2:
-        func_0031acc0(o + 1308);
-        func_0031acc0(o + 872);
-        func_0031acc0(o + 436);
+        dk__Sprite__dtor_2(o + 1308);
+        dk__Sprite__dtor_2(o + 872);
+        dk__Sprite__dtor_2(o + 436);
         *(u32*)o = (u32)D_00347e60;
         func_00239870(o + 24);
         dk__Obj2D__dtor_base(o);
@@ -706,19 +706,19 @@ void Tz__JmDic__Exit(void) {
 namespace n0029aa30 {
 struct NoTail { ~NoTail() {} };
 s32 func_00287bc0(void) asm("func_00287bc0");
-void func_0029df98(void) asm("func_0029df98");
+void jmdic_seq_fade_out(void) asm("jmdic_seq_fade_out");
 void jmdic_fade_out_base_win(void) asm("jmdic_fade_out_base_win");
-void func_0029e258(s32) asm("func_0029e258");
+void jmdic_row_fade_out(s32) asm("jmdic_row_fade_out");
 /*TARGET 0029aa30*/
 void Tz__JmDic__FadeOutAll(void) asm("Tz__JmDic__FadeOutAll");
 void Tz__JmDic__FadeOutAll(void) {
     NoTail keep_frame; // forces jal instead of a sibling call
     s32 m = func_00287bc0();
     if ((u32)(m - 14) < 2 || m == 18 || m == 21 || m == 16 || m == 19 || m == 22 || m == 17 || m == 20 || m == 23) {
-        func_0029df98();
+        jmdic_seq_fade_out();
         jmdic_fade_out_base_win();
-        func_0029e258(0);
-        func_0029e258(1);
+        jmdic_row_fade_out(0);
+        jmdic_row_fade_out(1);
     }
 }
 }  // namespace n0029aa30
@@ -731,7 +731,7 @@ extern u8* D_0035f5bc asm("D_0035f5bc");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void func_00274ac8(void) asm("func_00274ac8");
 void func_0028f7e8(s32) asm("func_0028f7e8");
-void func_0029ac00(void) asm("func_0029ac00");
+void jmdic_destroy_objs(void) asm("jmdic_destroy_objs");
 u8* func_00287dc0(void) asm("func_00287dc0");
 s32 func_00139d78(void*) asm("func_00139d78");
 void Tz__MenuObj__DestroyObj(u8*) asm("Tz__MenuObj__DestroyObj");
@@ -745,7 +745,7 @@ void Tz__JmDic__LeaveAll(s32 k)
     func_00274ac8();
     if (!((u32)(k - 14) < 2 || k == 18 || k == 21 || k == 16 || k == 19 || k == 22)) func_0028f7e8(0);
     if (!((u32)(k - 15) < 2 || k == 18 || k == 21)) func_0028f7e8(1);
-    func_0029ac00();
+    jmdic_destroy_objs();
     u8* o = func_00287dc0();
     if (func_00139d78(o)) Tz__MenuObj__DestroyObj(o);
     if (func_00139d78(D_0035f5bc)) Tz__MenuObj__DestroyObj(D_0035f5bc);
@@ -761,8 +761,8 @@ void func_00139510(void*) asm("func_00139510");
 struct W265Sub { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); u8 pad[432]; };
 struct W265Big { u8 pad[1744]; W265Sub arr[10]; };
 /*TARGET 0029ac00*/
-void func_0029ac00(void) asm("func_0029ac00");
-void func_0029ac00(void) {
+void jmdic_destroy_objs(void) asm("jmdic_destroy_objs");
+void jmdic_destroy_objs(void) {
     s32 i;
     s32 off;
     if (D_0035f5b0 == 0) return;
@@ -812,10 +812,10 @@ extern u32 D_0035f5b4 asm("D_0035f5b4");
 /*TARGET 0029ae30*/
 // 0x00293bb0: definition moved into src/anon/unit_00292e60.cpp
 
-void func_0029ae30(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0029ae30jjjj");
+void jmdic_set_setup_flag(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20jmdic_set_setup_flagjjjj");
 // 0x00293bb0: definition moved into src/anon/unit_00292e60.cpp
 
-void func_0029ae30(u32 a0, u32 a1, u32 a2, u32 a3) {
+void jmdic_set_setup_flag(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -849,7 +849,7 @@ extern s8 D_0035f5c4 asm("D_0035f5c4");
 void select_clear_items(s32) asm("select_clear_items");
 s32 func_00287bc0() asm("func_00287bc0");
 void Tz__SelHist__SetSeqList2(void*) asm("Tz__SelHist__SetSeqList2");
-void func_0029ae30() asm("func_0029ae30");
+void jmdic_set_setup_flag() asm("jmdic_set_setup_flag");
 void Tz__JmDic__SetupWorldSel() asm("Tz__JmDic__SetupWorldSel");
 void jmdic_set_image_index(s32) asm("jmdic_set_image_index");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
@@ -861,7 +861,7 @@ void Tz__JmDic__Setup() {
     select_clear_items(D_0035f200_x9084);
     s32 n = func_00287bc0();
     Tz__SelHist__SetSeqList2(D_00374ad8);
-    func_0029ae30();
+    jmdic_set_setup_flag();
     switch (n) {
     case 14:
         Tz__JmDic__SetupWorldSel();

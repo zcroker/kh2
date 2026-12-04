@@ -831,8 +831,8 @@ void obj_set_clamped_index(void *p, s32 n)
 namespace n001d2130 {
 void obj_set_clamped_index(void*, s32) asm("obj_set_clamped_index");
 void YS__MISSION2D__update_peak(void*, s32) asm("YS__MISSION2D__update_peak");
-void func_001d2130(u8* p, s32 n, f32 f) asm("func_001d2130");
-void func_001d2130(u8* p, s32 n, f32 f) {
+void mission2d_add_count(u8* p, s32 n, f32 f) asm("mission2d_add_count");
+void mission2d_add_count(u8* p, s32 n, f32 f) {
     Mission2D* m = (Mission2D*)p;
     obj_set_clamped_index(p, m->count + n);
     YS__MISSION2D__update_peak(p, m->count);

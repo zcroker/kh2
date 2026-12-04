@@ -39,8 +39,8 @@ typedef struct { short s0; short s2; short s4; short mode; int f8; int fc; } sce
 extern sceGsGParam *sceGsGetGParam(void);
 
 extern void scePrintf(const char *, ...);         /* scePrintf */
-extern void func_00305ab0(void);
-extern long func_00305b40(void);
+extern void vsync_wait_intc(void);
+extern long vsync_wait_get_csr(void);
 extern int func_00305940(void);                       /* GsGetIMR */
 extern int func_00305960(int);                        /* GsPutIMR */
 extern void DisableIntc(int);
@@ -75,11 +75,11 @@ int sceGsSyncV(int x)
     sceGsGParam *p = sceGsGetGParam();
     long r;
     if (p->f8 == 0) {
-        func_00305ab0();
+        vsync_wait_intc();
         if (p->s0 != 1) return 1;
         return (*(volatile unsigned long *)0x12001000 >> 13) & 1;
     }
-    r = (func_00305b40() >> 13) & 1;
+    r = (vsync_wait_get_csr() >> 13) & 1;
     if (p->s0 != 1) return 1;
     return r;
 }

@@ -606,7 +606,7 @@ s32 objIsLeave(void*) asm("_ZN2YS3OBJ8is_leaveEv");
 s32 objIsDummy(void*) asm("_ZN2YS3OBJ11is_dummyobjEv");
 s32 ctarget(void*) asm("_Z16YS__OBJ__is_stopjjjj");
 void YS__STOP__exec(void*) asm("YS__STOP__exec");
-void func_00194010(void*) asm("func_00194010");
+void YS__OBJ__exec_fades(void*) asm("YS__OBJ__exec_fades");
 void YS__MOTION__add_time(void*, f32) asm("YS__MOTION__add_time");
 void YS__MOTION__exec(void*) asm("YS__MOTION__exec");
 void YS__OBJ__move(void*) asm("YS__OBJ__move");
@@ -637,7 +637,7 @@ void YS__OBJ__sys_exec(U1b87a0Obj* self) {
                 YS__MOTION__exec((u8*)self + 320);
                 YS__OBJ__move(self);
             }
-            func_00194010(self);
+            YS__OBJ__exec_fades(self);
             if ((self->field_82c == 0.0f && (self->flags_7f8 & 0x10)) || self->field_8d0 == 0.0f) VV(32);
         } else {
             if (!objIsDummy(self)) YS__MOTION__exec((u8*)self + 320);
@@ -801,7 +801,7 @@ struct Nd2List { Nd2* head; Nd2* tail; };
 extern Nd2List D_01d48db0 asm("D_01d48db0");
 void func_001b9b28(Nd2*) asm("func_001b9b28");
 s32 func_001c0cd8(Nd2*) asm("func_001c0cd8");
-void func_00320468(Nd2List*, Nd2*) asm("func_00320468");
+void list_unlink_off2232(Nd2List*, Nd2*) asm("list_unlink_off2232");
 // Unlinks every node flagged dead, then repeatedly sweeps the list, releasing nodes that
 // func_001c0cd8 rejects or whose 0x100 flag is set, until the list is empty.
 // Pins: p in s1 and h in t7 give the original's register rotation; hb is the list's high
@@ -844,7 +844,7 @@ void YS__OBJ__CalcMotion(void)
             it = qn;
             if (!func_001c0cd8(q) || (q->sub->flags & 0x100)) {
                 func_001b9b28(q);
-                func_00320468(&D_01d48db0, q);
+                list_unlink_off2232(&D_01d48db0, q);
             }
         }
     }

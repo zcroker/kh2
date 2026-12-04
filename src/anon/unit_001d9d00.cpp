@@ -196,7 +196,7 @@ void YS__JIGSAWPIECE___OVR_initialize(u8* p)
 // 001d9fd8 (was gap)
 namespace n001d9fd8 {
 typedef void (*VFn9fd8)(u8*);
-s32 func_001da070(void*) asm("func_001da070");
+s32 player_is_near_obj(void*) asm("player_is_near_obj");
 u32 func_001d9d28_fd8(u32) asm("_Z15YS__JIGSAW__getjjjj");
 u32 u_tail4_00192048(u32) asm("_Z16u_tail4_00192048jjjj");
 void dk__TREASURE_INFO__openPrizeInfo(u32) asm("dk__TREASURE_INFO__openPrizeInfo");
@@ -205,7 +205,7 @@ u32 YS__OBJ__start_pax(void*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void gap_001d9fd8(u8* p) asm("gap_001d9fd8");
 void gap_001d9fd8(u8* p) {
     YsJigsawPiece1d9* o = (YsJigsawPiece1d9*)p;
-    if (!func_001da070(p)) return;
+    if (!player_is_near_obj(p)) return;
     u32 t = o->jigsaw_entry;
     if (t) {
         func_001d9d28_fd8(t);
@@ -241,9 +241,9 @@ QWord* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 f32 fabsf(f32) asm("fabsf");
 /*TARGET 001da070*/
 // fabsf
-s32 func_001da070(void* o) asm("func_001da070");
+s32 player_is_near_obj(void* o) asm("player_is_near_obj");
 // fabsf
-s32 func_001da070(void* o)
+s32 player_is_near_obj(void* o)
 {
     void* p = D_0034e948;
     if (!YS__OBJ__is_exist(p)) return 0;
@@ -377,13 +377,13 @@ namespace n001da2b8 {
 
 extern u32 D_00352960 asm("D_00352960");
 extern u8 D_0036e680 asm("D_0036e680");
-u8* func_001a5420(u32, u8*, u32) asm("func_001a5420");
+u8* prize_appear_scattered(u32, u8*, u32) asm("prize_appear_scattered");
 /*TARGET 001da2b8*/
 void func_001da2b8(u32 a, s32 n) asm("func_001da2b8");
 void func_001da2b8(u32 a, s32 n) {
     if (D_00352960 != 0) {
         for (s32 i = 0; i < n; i++) {
-            *(f32*)(func_001a5420(D_00352960, &D_0036e680, a) + 0x40) = 120.0f;
+            *(f32*)(prize_appear_scattered(D_00352960, &D_0036e680, a) + 0x40) = 120.0f;
         }
     }
 }
@@ -398,10 +398,10 @@ namespace n001da340 {
 /*TARGET 001da340*/
 // 0x001d9768: definition moved into src/anon/unit_001d7458.cpp
 
-void func_001da340(u32 a0, u32 a1) asm("_Z13func_001da340jj");
+void prize_try_collect_b(u32 a0, u32 a1) asm("_Z19prize_try_collect_bjj");
 // 0x001d9768: definition moved into src/anon/unit_001d7458.cpp
 
-void func_001da340(u32 a0, u32 a1) {
+void prize_try_collect_b(u32 a0, u32 a1) {
     (void)a0;
     u32 s17 = a1;
     u32 s16 = D_0034e948;
@@ -444,8 +444,8 @@ struct U4 { u8 b[4]; };
 
 struct PopStack { u8 pad[12]; union { U4* p; u32 u; u8 c; } sp; };
 /*TARGET 001da3f8*/
-void func_001da3f8(PopStack* s, U4* out) asm("func_001da3f8");
-void func_001da3f8(PopStack* s, U4* out) { s->sp.u -= 4; *out = *s->sp.p; }
+void popstack_pop_u32(PopStack* s, U4* out) asm("popstack_pop_u32");
+void popstack_pop_u32(PopStack* s, U4* out) { s->sp.u -= 4; *out = *s->sp.p; }
 }  // namespace n001da3f8
 
 // 001da420 (was src/anon/batch_w19.cpp)
@@ -525,7 +525,7 @@ struct BdVM {
 struct BdFunc { void (*fn)(BdVal*); u32 info; };
 typedef void (*BdHook)(BdVM*, s32, void*);
 void stream_append_unaligned(BdVM*, BdVal*) asm("stream_append_unaligned");
-void func_001da3f8(BdVM*, BdVal*) asm("func_001da3f8");
+void popstack_pop_u32(BdVM*, BdVal*) asm("popstack_pop_u32");
 u32 stream_op_by_subtype(BdVM*, BdOpF) asm("stream_op_by_subtype");
 void memcpy(void*, void*, u32) asm("memcpy");
 // memcpy
@@ -573,27 +573,27 @@ s32 BdExecVM(BdVM* vm, BdFunc** fns, BdHook hook, void* arg)
             break;
         case 1:
             tmp.u = stream_op_by_subtype(vm, op.f);
-            func_001da3f8(vm, (BdVal*)tmp.u);
+            popstack_pop_u32(vm, (BdVal*)tmp.u);
             break;
         case 2: {
-            func_001da3f8(vm, &tmp);
+            popstack_pop_u32(vm, &tmp);
             n = vm->prog->code[vm->pc++];
             memcpy((void*)stream_op_by_subtype(vm, op.f), (void*)tmp.u, n);
             break;
         }
         case 3:
-            func_001da3f8(vm, &tmp);
+            popstack_pop_u32(vm, &tmp);
             tmp.u += vm->prog->code[vm->pc++];
             stream_append_unaligned(vm, (BdVal*)tmp.u);
             break;
         case 4:
-            func_001da3f8(vm, &v[0]);
-            func_001da3f8(vm, &tmp);
+            popstack_pop_u32(vm, &v[0]);
+            popstack_pop_u32(vm, &tmp);
             if (!op.f.arg) __builtin_memcpy((void*)tmp.u, &v[0], 4);
             else BdCopy((void*)tmp.u, (void*)v[0].u, op.f.arg);
             break;
         case 5:
-            func_001da3f8(vm, &v[0]);
+            popstack_pop_u32(vm, &v[0]);
             switch (op.f.type) {
             case 0:
                 switch (op.f.arg) {
@@ -632,8 +632,8 @@ s32 BdExecVM(BdVM* vm, BdFunc** fns, BdHook hook, void* arg)
             stream_append_unaligned(vm, &v[0]);
             break;
         case 6:
-            func_001da3f8(vm, &v[1]);
-            func_001da3f8(vm, &v[0]);
+            popstack_pop_u32(vm, &v[1]);
+            popstack_pop_u32(vm, &v[0]);
             switch (op.f.type) {
             case 0:
                 switch (op.f.arg) {
@@ -674,11 +674,11 @@ s32 BdExecVM(BdVM* vm, BdFunc** fns, BdHook hook, void* arg)
                 vm->pc += off;
                 break;
             case 1:
-                func_001da3f8(vm, &v[0]);
+                popstack_pop_u32(vm, &v[0]);
                 if (!v[0].i) vm->pc += off;
                 break;
             case 2:
-                func_001da3f8(vm, &v[0]);
+                popstack_pop_u32(vm, &v[0]);
                 if (v[0].i) vm->pc += off;
                 break;
             default:
@@ -717,30 +717,30 @@ s32 BdExecVM(BdVM* vm, BdFunc** fns, BdHook hook, void* arg)
                 break;
             }
             case 3:
-                func_001da3f8(vm, &v[0]);
+                popstack_pop_u32(vm, &v[0]);
                 break;
             case 5:
-                func_001da3f8(vm, &v[0]);
+                popstack_pop_u32(vm, &v[0]);
                 stream_append_unaligned(vm, &v[0]);
                 stream_append_unaligned(vm, &v[0]);
                 break;
             case 6:
-                func_001da3f8(vm, &v[0]);
+                popstack_pop_u32(vm, &v[0]);
                 v[0].f = sinf(to_2f9a38(v[0].f + 3.1415925f, 6.283185f) - 3.1415925f);
                 stream_append_unaligned(vm, &v[0]);
                 break;
             case 7:
-                func_001da3f8(vm, &v[0]);
+                popstack_pop_u32(vm, &v[0]);
                 v[0].f = cosf(to_2f9a38(v[0].f + 3.1415925f, 6.283185f) - 3.1415925f);
                 stream_append_unaligned(vm, &v[0]);
                 break;
             case 8:
-                func_001da3f8(vm, &v[0]);
+                popstack_pop_u32(vm, &v[0]);
                 v[0].f = to_2f9a38(v[0].f * 3.1415925f / 180.0f + 3.1415925f, 6.283185f) - 3.1415925f;
                 stream_append_unaligned(vm, &v[0]);
                 break;
             case 9:
-                func_001da3f8(vm, &v[0]);
+                popstack_pop_u32(vm, &v[0]);
                 v[0].f = v[0].f * 180.0f / 3.1415925f;
                 stream_append_unaligned(vm, &v[0]);
                 break;
@@ -751,7 +751,7 @@ s32 BdExecVM(BdVM* vm, BdFunc** fns, BdHook hook, void* arg)
             break;
         case 10: {
             BdFunc* f = fns[op.f.arg]; f += vm->prog->code[vm->pc++];
-            s32 i = (u16)f->info; for (i--; i >= 0; i--) func_001da3f8(vm, &args[i]);
+            s32 i = (u16)f->info; for (i--; i >= 0; i--) popstack_pop_u32(vm, &args[i]);
             f->fn(args);
             if (f->info & 0x40000000) stream_append_unaligned(vm, args);
             break;
@@ -1148,8 +1148,8 @@ struct W8009Pool {
 };
 void index_pool_reset(W8009Pool*) asm("index_pool_reset");
 /*TARGET 001db688*/
-void func_001db688(W8009Pool* p, W8009Al* a, s32 sz, s32 cnt) asm("func_001db688");
-void func_001db688(W8009Pool* p, W8009Al* a, s32 sz, s32 cnt) {
+void index_pool_init(W8009Pool* p, W8009Al* a, s32 sz, s32 cnt) asm("index_pool_init");
+void index_pool_init(W8009Pool* p, W8009Al* a, s32 sz, s32 cnt) {
     new (p) W8009Pool(a, sz, cnt);
     index_pool_reset(p);
 }
@@ -1174,8 +1174,8 @@ struct W8009Pool {
 };
 void index_pool_reset(W8009Pool*) asm("index_pool_reset");
 /*TARGET 001db710*/
-void func_001db710(W8009Pool* p, W8009Al* a, s32 sz, s32 cnt) asm("func_001db710");
-void func_001db710(W8009Pool* p, W8009Al* a, s32 sz, s32 cnt) {
+void index_pool_init_b(W8009Pool* p, W8009Al* a, s32 sz, s32 cnt) asm("index_pool_init_b");
+void index_pool_init_b(W8009Pool* p, W8009Al* a, s32 sz, s32 cnt) {
     new (p) W8009Pool(a, sz, cnt);
     index_pool_reset(p);
 }

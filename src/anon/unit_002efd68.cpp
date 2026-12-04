@@ -56,7 +56,7 @@ void YS__OBJ__prepare_jump(void*, W1634Vec*);
 void YS__ACTION_IDLE__Jump(W1634Vec*, void*, s32*, u8);
 }
 void YS__ACTION_JUMP___land(void*, void*, s32) asm("_Z22YS__ACTION_JUMP___landjjjj");
-void wtarget_002f0598(void* o, W1634Vec* q) asm("_Z16wtarget_002f0598jjjj");
+void friend_fly_jump_toward(void* o, W1634Vec* q) asm("_Z22friend_fly_jump_towardjjjj");
 
 static inline void W1634VecCopy(W1634Vec* d, const W1634Vec* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
@@ -279,24 +279,24 @@ void ctl_2f0588(void* self, W1634MotObj* obj) {}
 
 void ctl_2f0590(void* self, W1634MotObj* obj) {}
 
-void wtarget_002f0598(void* o, W1634Vec* q) {
+void friend_fly_jump_toward(void* o, W1634Vec* q) {
     W1634Vec t;
     W1634VecCopy(&t, q);
     YS__OBJ__prepare_jump(o, &t);
     func_0016bd60(o, 63);
 }
 
-extern "C" void func_002f05d8(void* o) {
+extern "C" void friend_fly_jump_up(void* o) {
     YS__OBJ__prepare_jump_height(o);
     func_0016bd60(o, 63);
 }
 
 void ctl_2f0608(void* self, void* o, W1634Vec* q) {
-    wtarget_002f0598(o, q);
+    friend_fly_jump_toward(o, q);
 }
 
 void ctl_2f0628(void* self, void* o) {
-    func_002f05d8(o);
+    friend_fly_jump_up(o);
 }
 
 extern "C" void kn__ACTION_CHICKENLITTLE_FPS__party_jump(void* self, u8* obj, u8 flag) {
@@ -313,11 +313,11 @@ extern "C" void kn__ACTION_CHICKENLITTLE_FPS__party_jump(void* self, u8* obj, u8
 }
 
 extern "C" void kn__ACTION_CHICKENLITTLE_FPS_JUMP__jump(void* self, void* o, W1634Vec* q) {
-    wtarget_002f0598(o, q);
+    friend_fly_jump_toward(o, q);
 }
 
 void ctl_2f06d0(void* self, void* o) {
-    func_002f05d8(o);
+    friend_fly_jump_up(o);
 }
 
 extern "C" void kn__ACTION_CHICKENLITTLE_FPS_JUMP__land(void* self, void* o) {

@@ -54,7 +54,7 @@ struct NoTail { ~NoTail() {} };
 void printf(const char*, ...) asm("printf");
 /*AMBIG-MULTI*/ // device_vprintf_va
 extern "C" char D_0036ef58[], D_0036efc8[], D_0036ef88[], D_0036ef98[];
-void func_001e7878(u8*) asm("func_001e7878");
+void ppp_mng_run_pre_exec_handlers(u8*) asm("ppp_mng_run_pre_exec_handlers");
 void pppRunPartExec(u8*) asm("pppRunPartExec");
 void pppRunPartDraw(u8*) asm("pppRunPartDraw");
 static inline void assert1e8bb8(const char* e, const char* f, s32 l) {
@@ -67,7 +67,7 @@ void func_001e8bb8(u8* p) asm("func_001e8bb8");
 void func_001e8bb8(u8* p) {
     NoTail g;
     if (!p) assert1e8bb8(D_0036efc8, D_0036ef88, 982);
-    func_001e7878(p);
+    ppp_mng_run_pre_exec_handlers(p);
     pppRunPartExec(p);
     pppRunPartDraw(p);
 }
@@ -949,8 +949,8 @@ namespace n001ea458 {
 extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 PppPObj8ac8* pppCreatePObject(PppMng8ac8*, PppEmit8ac8*) asm("pppCreatePObject");
 /*TARGET 001ea458*/
-void func_001ea458(u32 a, PppPrmCreate8ac8* b, u16 c) asm("func_001ea458");
-void func_001ea458(u32 a, PppPrmCreate8ac8* b, u16 c) {
+void ppp_create_child_pobject_u16(u32 a, PppPrmCreate8ac8* b, u16 c) asm("ppp_create_child_pobject_u16");
+void ppp_create_child_pobject_u16(u32 a, PppPrmCreate8ac8* b, u16 c) {
     if (b->emit == -1) return;
     PppMng8ac8* m = D_01d9e6e0;
     PppPObj8ac8* r = 0;
@@ -975,7 +975,7 @@ extern St4d8* D_01d9e6e0 asm("D_01d9e6e0");
 extern Bank4d8* D_01d9e6e4 asm("D_01d9e6e4");
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
 extern s32 D_01d9eab4 asm("D_01d9eab4");
-void func_001ea458(s32 a, Obj4d8* o, u16 v) asm("func_001ea458");
+void ppp_create_child_pobject_u16(s32 a, Obj4d8* o, u16 v) asm("ppp_create_child_pobject_u16");
 static __inline__ f32 VRand(void)
 {
     f32 u;
@@ -1000,12 +1000,12 @@ void pppVertexApAt(s32 base, Obj4d8* o, Arg4d8* arg)
         case 0:
             while (--n != -1) {
                 if (c->cur >= e->x2) c->cur = 0;
-                func_001ea458(base, o, c->cur++);
+                ppp_create_child_pobject_u16(base, o, c->cur++);
             }
             break;
         case 1:
             while (--n != -1) {
-                func_001ea458(base, o, (u16)(s32)(VRand() * (f32)e->x2));
+                ppp_create_child_pobject_u16(base, o, (u16)(s32)(VRand() * (f32)e->x2));
             }
             break;
         }
@@ -1637,7 +1637,7 @@ extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
-s32 func_0020f1e0(u32*, Prm*, s32) asm("func_0020f1e0");
+s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
 /*TARGET 001eb528*/
 void pppDrawMdlDraw(u8* base, Arg1* a, Arg2* b) asm("pppDrawMdlDraw");
 void pppDrawMdlDraw(u8* base, Arg1* a, Arg2* b) {
@@ -1672,7 +1672,7 @@ void pppDrawMdlDraw(u8* base, Arg1* a, Arg2* b) {
     prm.w68 = 0;
     prm.b76 = 0;
     prm.b77 = 0;
-    D_01d9eaa4 = func_0020f1e0(h, &prm, s->w32);
+    D_01d9eaa4 = ppp_model_make_packet(h, &prm, s->w32);
 }
 }  // namespace n001eb528
 
@@ -1696,7 +1696,7 @@ extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
-s32 func_0020f1e0(u32*, Prm1eb668*, s32) asm("func_0020f1e0");
+s32 ppp_model_make_packet(u32*, Prm1eb668*, s32) asm("ppp_model_make_packet");
 /*TARGET 001eb668*/
 void pppDrawMdlSemiDraw(u8* base, Arg11eb668* a, Arg21eb668* b) asm("pppDrawMdlSemiDraw");
 void pppDrawMdlSemiDraw(u8* base, Arg11eb668* a, Arg21eb668* b) {
@@ -1730,7 +1730,7 @@ void pppDrawMdlSemiDraw(u8* base, Arg11eb668* a, Arg21eb668* b) {
     prm.p44 = g->a16;
     prm.w52 = D_01d9eaa4;
     prm.w68 = 0;
-    D_01d9eaa4 = func_0020f1e0(h, &prm, s->w32);
+    D_01d9eaa4 = ppp_model_make_packet(h, &prm, s->w32);
 }
 }  // namespace n001eb668
 
@@ -1789,7 +1789,7 @@ extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
-s32 func_0020f1e0(u32*, Prm*, s32) asm("func_0020f1e0");
+s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
 /*TARGET 001eb8a8*/
 void pppDrawMdlTsDraw(u8* base, Arg1* a, Arg2* b) asm("pppDrawMdlTsDraw");
 void pppDrawMdlTsDraw(u8* base, Arg1* a, Arg2* b) {
@@ -1827,7 +1827,7 @@ void pppDrawMdlTsDraw(u8* base, Arg1* a, Arg2* b) {
     prm.w68 = 0;
     prm.b76 = 0;
     prm.b77 = 0;
-    D_01d9eaa4 = func_0020f1e0(h, &prm, s->w32);
+    D_01d9eaa4 = ppp_model_make_packet(h, &prm, s->w32);
 }
 }  // namespace n001eb8a8
 

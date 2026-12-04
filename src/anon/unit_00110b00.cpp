@@ -69,7 +69,7 @@ f32 fabsf(f32) asm("fabsf");
 struct RayQ { Vec4 a, b, c, hit; u8 pad[48]; u64 on : 1, rest : 33, hitflag : 1, rest2 : 29; u8 pad2[24]; };
 extern u8 D_003a9250[] asm("D_003a9250");
 extern u8* D_00341708 asm("D_00341708");
-s32 w146730(void*, u32) asm("_Z16wtarget_00146730jjjj");
+s32 w146730(void*, u32) asm("_Z25aabbox_transform_verticesjjjj");
 void func_00319e90(RayQ*, void*) asm("func_00319e90");
 void dk__Octree__collisionToMap(RayQ*) asm("dk__Octree__collisionToMap");
 static inline void vsub(Vec4* d, const Vec4* a, const Vec4* b) {
@@ -160,7 +160,7 @@ struct O110c90 {
 extern Pts110c90 D_003a9040 asm("D_003a9040");
 extern u8 D_003a9250[] asm("D_003a9250");
 extern O110c90* D_00341708 asm("D_00341708");
-s32 func_00146730(u8*, Box110c90*) asm("func_00146730");
+s32 aabbox_transform_vertices(u8*, Box110c90*) asm("aabbox_transform_vertices");
 V110c90* f110c90_attach(O110c90*) asm("YS__OBJ__get_pos");
 s32 kn__Friend__canWarp(O110c90*, V110c90*, Box110c90*) asm("kn__Friend__canWarp");
 s32 f110c90_rand(s32) asm("func_0010f648");
@@ -175,7 +175,7 @@ s32 kn__Friend__searchWarpPoint(O110c90* o)
     if (0.0f < o->f3292) return -1;
     if (__builtin_expect(!!(o->f3288 < 40), 1)) return -1;
     Box110c90 box = o->getBox();
-    if (func_00146730(D_003a9250, &box)) return -1;
+    if (aabbox_transform_vertices(D_003a9250, &box)) return -1;
     V110c90 p = *f110c90_attach(o);
     Box110c90 b;
     register Box110c90* pb asm("$23") = &b;
@@ -350,9 +350,9 @@ f32 kn__FriendPersonality__getMagicRatio(u32) asm("kn__FriendPersonality__getMag
 f32 kn__Friend__getFRand(void) asm("kn__Friend__getFRand");
 /*TARGET 001111c8*/
 // cvt_20001_scaled
-void func_001111c8(u8* p) asm("func_001111c8");
+void kn_friend_roll_magic_flag(u8* p) asm("kn_friend_roll_magic_flag");
 // cvt_20001_scaled
-void func_001111c8(u8* p)
+void kn_friend_roll_magic_flag(u8* p)
 {
     *(u32*)(p + 2940) &= ~0x20;
     if (*(u8**)(p + 1164)) {
@@ -430,7 +430,7 @@ s32 is_field912_set(Fr1112a8*) asm("is_field912_set");
 void kn__Friend__updateTarget(Fr1112a8*, s32) asm("kn__Friend__updateTarget");
 f32 fabsf(f32) asm("fabsf");
 s32 func_001917c0(void) asm("func_001917c0");
-void func_001111c8(Fr1112a8*) asm("func_001111c8");
+void kn_friend_roll_magic_flag(Fr1112a8*) asm("kn_friend_roll_magic_flag");
 void kn__Friend__updateEmergencyTarget(Fr1112a8*) asm("kn__Friend__updateEmergencyTarget");
 s32 kn__Friend__emergencyAction(Fr1112a8*) asm("kn__Friend__emergencyAction");
 void kn__Friend__battleAction(Fr1112a8*) asm("kn__Friend__battleAction");
@@ -453,7 +453,7 @@ void kn__Friend__normal_exec(Fr1112a8* o)
     if (g1112a8_leader->f2064) o->f3288++;
     if (400.0f < fabsf(o->f2944)) o->f3288++;
     if (func_001917c0() && !(o->f352 & 0x40000000)) {
-        func_001111c8(o);
+        kn_friend_roll_magic_flag(o);
         kn__Friend__updateEmergencyTarget(o);
         if (!kn__Friend__emergencyAction(o)) kn__Friend__battleAction(o);
     } else {
@@ -518,7 +518,7 @@ void func_00187f90(u8*) asm("func_00187f90");
 void func_0010eed8(Fr*, s32, s32) asm("func_0010eed8");
 s32 YS__PARTY__exec_hook(Fr*) asm("YS__PARTY__exec_hook");
 s32 func_001917c0(void) asm("func_001917c0");
-void func_0010eee8(Fr*) asm("func_0010eee8");
+void kn_friend_clear_action_history(Fr*) asm("kn_friend_clear_action_history");
 void YS__OBJ__exec_vm(Fr*) asm("YS__OBJ__exec_vm");
 void YS__PARTY__exec_command(Fr*, u8*) asm("YS__PARTY__exec_command");
 void kn__Friend__jump(Fr*, f32, u32) asm("kn__Friend__jump");
@@ -547,7 +547,7 @@ void func_00111520(Fr* o) {
         f32 dt = D_00349e10;
         if (0.0f < o->tmr1) o->tmr1 -= dt;
         if (0.0f < o->tmr0) o->tmr0 -= dt;
-        if (!func_001917c0() && D_00341700) func_0010eee8(o);
+        if (!func_001917c0() && D_00341700) kn_friend_clear_action_history(o);
         if (o->pmf) (o->*(o->pmf))();
         YS__OBJ__exec_vm(o);
         u32 f = o->f160;

@@ -27,7 +27,7 @@ struct O { void* vt; In* in; Obj* obj; u8 pad[20]; V4 v; };
 u32 kn__Friend__isContinueAction(In*) asm("kn__Friend__isContinueAction");
 u32 get_bit3_of_field2940(In*) asm("get_bit3_of_field2940");
 f32 kn__Friend__getActionTimer(In*) asm("kn__Friend__getActionTimer");
-u32 func_0010cc80(In*) asm("func_0010cc80");
+u32 kn_friend_can_attack_target(In*) asm("kn_friend_can_attack_target");
 void kn__Friend__setActionTimer(f32, f32, In*) asm("kn__Friend__setActionTimer");
 void func_00110630(In*) asm("func_00110630");
 V4* kn__Friend__getMovement(In*) asm("kn__Friend__getMovement");
@@ -40,7 +40,7 @@ u8 func_001149a0(O* o, u32 a1, u32 a2, u32 a3, u8 mode) {
             if (get_bit3_of_field2940(o->in)) return 0;
             if (kn__Friend__getActionTimer(o->in) <= 0.0f) return 0;
         }
-        if (!func_0010cc80(o->in)) return 0;
+        if (!kn_friend_can_attack_target(o->in)) return 0;
     } else if (kn__Friend__isContinueAction(o->in) == 0) {
         kn__Friend__setActionTimer(o->obj->a, o->obj->b, o->in);
         func_00110630(o->in);

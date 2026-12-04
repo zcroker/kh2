@@ -50,7 +50,7 @@ struct PppRotAngles {
 };
 U21E_CHECK(PppRotAngles, z, 0x8);
 
-/* func_0021efa8: shape state reset from a shape header. */
+/* ke_shp_anim_init: shape state reset from a shape header. */
 struct KeShpHdr {
     u8 pad0[0x12];
     u16 field_12;       /* 0x12 */

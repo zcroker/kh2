@@ -394,8 +394,8 @@ void func_00195360(Pair_195360* out) {
 
 // ---- 00195430 from src/anon/tiny_auto80_queue.cpp
 namespace n00195430 {
-void _Z16wtarget_00195430jjjj(u32 a0) asm("_Z13func_00195430j");
-void _Z16wtarget_00195430jjjj(u32 a0) {
+void _Z13idset256_initjjjj(u32 a0) asm("_Z13idset256_initj");
+void _Z13idset256_initjjjj(u32 a0) {
     u32 t7 = (u32)-1;
     *(u32*)((u32)a0 + (s32)(4)) = 0u;
     *(u32*)((u32)a0 + (s32)(0)) = t7;
@@ -413,8 +413,8 @@ L0:
 
 // ---- 00195468 from src/anon/batch_w22.cpp
 namespace n00195468 {
-s32 ctarget_00195468(u32, u32, u32, u32) asm("_Z16ctarget_00195468jjjj");
-s32 ctarget_00195468(u32 a, u32 key, u32, u32) {
+s32 idset256_find(u32, u32, u32, u32) asm("_Z13idset256_findjjjj");
+s32 idset256_find(u32 a, u32 key, u32, u32) {
     s16* q = (s16*)(a + 8);
     for (s32 i = 0; i < 256; i++) {
         if (q[i] == (s32)key) return i;
@@ -425,13 +425,13 @@ s32 ctarget_00195468(u32 a, u32 key, u32, u32) {
 
 // ---- 001954a0 from src/anon/batch_w27.cpp
 namespace n001954a0 {
-void wtarget_001954a0(u32, u32, u32, u32) asm("_Z16wtarget_001954a0jjjj");
-s32 func_00195530(void*) asm("func_00195530");
-s32 _Z16ctarget_00195468jjjj(void*, u32) asm("_Z16ctarget_00195468jjjj");
-void wtarget_001954a0(u32 a, u32 b, u32, u32) {
+void idset256_add(u32, u32, u32, u32) asm("_Z12idset256_addjjjj");
+s32 idset256_contains(void*) asm("idset256_contains");
+s32 _Z13idset256_findjjjj(void*, u32) asm("_Z13idset256_findjjjj");
+void idset256_add(u32 a, u32 b, u32, u32) {
     u8* p = (u8*)a;
-    if (func_00195530(p) == 0) {
-        s32 i = _Z16ctarget_00195468jjjj(p, 0);
+    if (idset256_contains(p) == 0) {
+        s32 i = _Z13idset256_findjjjj(p, 0);
         if (i >= 0) *(u16*)(p + i * 2 + 8) = b;
     }
 }
@@ -439,11 +439,11 @@ void wtarget_001954a0(u32 a, u32 b, u32, u32) {
 
 // ---- 001954f8 from src/anon/tiny_auto80_queue.cpp
 namespace n001954f8 {
-u32 _Z16ctarget_00195468jjjj(...) asm("_Z16ctarget_00195468jjjj");
-void _Z16wtarget_001954f8jjjj(u32 a0, u32 a1) asm("_Z13func_001954f8jj");
-void _Z16wtarget_001954f8jjjj(u32 a0, u32 a1) {
+u32 _Z13idset256_findjjjj(...) asm("_Z13idset256_findjjjj");
+void _Z15idset256_removejjjj(u32 a0, u32 a1) asm("_Z15idset256_removejj");
+void _Z15idset256_removejjjj(u32 a0, u32 a1) {
     u32 s0 = a0;
-    s32 v0 = (s32)_Z16ctarget_00195468jjjj(a0, a1);
+    s32 v0 = (s32)_Z13idset256_findjjjj(a0, a1);
     if (v0 >= 0) {
         u32 t7 = (u32)((u32)v0 << 1);
         t7 = (u32)(t7 + s0);
@@ -454,11 +454,11 @@ void _Z16wtarget_001954f8jjjj(u32 a0, u32 a1) {
 
 // ---- 00195530 from src/anon/tiny_jal_wrappers.cpp
 namespace n00195530 {
-u32 _Z16ctarget_00195468jjjj(u32, u32, u32, u32) asm("_Z13func_00195468jjjj");
-u32 func_00195530(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00195530jjjj");
-u32 func_00195530(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 _Z13idset256_findjjjj(u32, u32, u32, u32) asm("_Z13idset256_findjjjj");
+u32 idset256_contains(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17idset256_containsjjjj");
+u32 idset256_contains(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = _Z16ctarget_00195468jjjj(r4, r5, r6, r7);
+    r2 = _Z13idset256_findjjjj(r4, r5, r6, r7);
     r2 = (u32)(~(0u | r2));
     r2 = (u32)(r2 >> 31);
     return r2;
@@ -467,11 +467,11 @@ u32 func_00195530(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00195558 from src/anon/batch_w52.cpp
 namespace n00195558 {
-void _Z16wtarget_00195430jjjj(u8*) asm("_Z16wtarget_00195430jjjj");
-void func_00195558(u8* p) asm("func_00195558");
-void func_00195558(u8* p) {
+void _Z13idset256_initjjjj(u8*) asm("_Z13idset256_initjjjj");
+void idset_group_init(u8* p) asm("idset_group_init");
+void idset_group_init(u8* p) {
     u8* q;
-    for (q = p; (s32)q < (s32)(p + 2080); q += 520) _Z16wtarget_00195430jjjj(q);
+    for (q = p; (s32)q < (s32)(p + 2080); q += 520) _Z13idset256_initjjjj(q);
     *(u32*)(p + 2084) = 0;
 }
 }  // namespace n00195558
@@ -481,7 +481,7 @@ namespace n001955a8 {
 struct Entry1832 { s32 id; s32 time; u8 pad[0x200]; };
 struct Cache1832 { Entry1832 e[4]; Entry1832* cur; s32 counter; };
 extern u8 D_0032bae1 asm("D_0032bae1");
-void _Z16wtarget_00195430jjjj(Entry1832*) asm("_Z16wtarget_00195430jjjj");
+void _Z13idset256_initjjjj(Entry1832*) asm("_Z13idset256_initjjjj");
 void YS__HISTORY__next(Cache1832* c, s32 range) asm("YS__HISTORY__next");
 void YS__HISTORY__next(Cache1832* c, s32 range) {
     Entry1832* e = c->e;
@@ -499,7 +499,7 @@ void YS__HISTORY__next(Cache1832* c, s32 range) {
     }
     if (found == 0) {
         c->cur = lru;
-        _Z16wtarget_00195430jjjj(lru);
+        _Z13idset256_initjjjj(lru);
         c->cur->id = id;
         found = c->cur;
     } else {
@@ -513,30 +513,30 @@ void YS__HISTORY__next(Cache1832* c, s32 range) {
 
 // ---- 001956d0 from src/anon/tiny_wrappers_more.cpp
 namespace n001956d0 {
-u32 _Z16wtarget_001954a0jjjj(u32, u32, u32, u32) asm("_Z13func_001954a0jjjj");
+u32 _Z12idset256_addjjjj(u32, u32, u32, u32) asm("_Z12idset256_addjjjj");
 u32 YS__HISTORY__set(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16YS__HISTORY__setjjjj");
 u32 YS__HISTORY__set(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return _Z16wtarget_001954a0jjjj(((u32)(*(u32*)((u32)(a0) + 2080u))), a1, a2, a3);
+    return _Z12idset256_addjjjj(((u32)(*(u32*)((u32)(a0) + 2080u))), a1, a2, a3);
 }
 }  // namespace n001956d0
 
 // ---- 001956e8 from src/anon/tiny_wrappers_more.cpp
 namespace n001956e8 {
-u32 _Z16wtarget_001954f8jjjj(u32, u32, u32, u32) asm("_Z13func_001954f8jjjj");
-u32 func_001956e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001956e8jjjj");
-u32 func_001956e8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return _Z16wtarget_001954f8jjjj(((u32)(*(u32*)((u32)(a0) + 2080u))), a1, a2, a3);
+u32 _Z15idset256_removejjjj(u32, u32, u32, u32) asm("_Z15idset256_removejjjj");
+u32 idset_group_remove(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18idset_group_removejjjj");
+u32 idset_group_remove(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return _Z15idset256_removejjjj(((u32)(*(u32*)((u32)(a0) + 2080u))), a1, a2, a3);
 }
 }  // namespace n001956e8
 
 // ---- 00195700 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00195700 {
-u32 func_00195530(u32, u32, u32, u32) asm("_Z13func_00195530jjjj");
-u32 func_00195700(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00195700jjjj");
-u32 func_00195700(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 idset256_contains(u32, u32, u32, u32) asm("_Z17idset256_containsjjjj");
+u32 idset_group_contains(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20idset_group_containsjjjj");
+u32 idset_group_contains(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = *(u32*)((u32)r4 + (s32)(2080));
-    u32 (*fp_call4_00195530)(u32, u32, u32, u32) = func_00195530;
+    u32 (*fp_call4_00195530)(u32, u32, u32, u32) = idset256_contains;
     r2 = fp_call4_00195530(r4, r5, r6, r7);
     return r2;
 }
@@ -544,29 +544,29 @@ u32 func_00195700(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00195720 from src/anon/tiny_wrappers_more.cpp
 namespace n00195720 {
-u32 _Z16wtarget_00195430jjjj(u32, u32, u32, u32) asm("_Z13func_00195430jjjj");
-u32 func_00195720(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00195720jjjj");
-u32 func_00195720(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return _Z16wtarget_00195430jjjj(((u32)(*(u32*)((u32)(a0) + 2080u))), a1, a2, a3);
+u32 _Z13idset256_initjjjj(u32, u32, u32, u32) asm("_Z13idset256_initjjjj");
+u32 idset_group_clear_current(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25idset_group_clear_currentjjjj");
+u32 idset_group_clear_current(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return _Z13idset256_initjjjj(((u32)(*(u32*)((u32)(a0) + 2080u))), a1, a2, a3);
 }
 }  // namespace n00195720
 
 // ---- 00195738 from src/anon/tiny.cpp
 namespace n00195738 {
-void func_00195750(void*) asm("_Z13func_00195750Pv");
-void func_00195738(BD_VALUE* bd) asm("_Z13func_00195738P8BD_VALUE");
-void func_00195738(BD_VALUE* bd) { func_00195750(bd); }
+void idset_groups_init_all(void*) asm("_Z21idset_groups_init_allPv");
+void ys_trap_idset_groups_init(BD_VALUE* bd) asm("_Z25ys_trap_idset_groups_initP8BD_VALUE");
+void ys_trap_idset_groups_init(BD_VALUE* bd) { idset_groups_init_all(bd); }
 }  // namespace n00195738
 
 // ---- 00195750 from src/anon/batch_w2.cpp
 namespace n00195750 {
 extern u8 D_0034f250[] asm("D_0034f250");
 extern u8 D_0034fa78[] asm("D_0034fa78");
-void func_00195558(void*) asm("func_00195558");
-void func_00195750(void) asm("func_00195750");
-void func_00195750(void) {
-    func_00195558(D_0034f250);
-    func_00195558(D_0034fa78);
+void idset_group_init(void*) asm("idset_group_init");
+void idset_groups_init_all(void) asm("idset_groups_init_all");
+void idset_groups_init_all(void) {
+    idset_group_init(D_0034f250);
+    idset_group_init(D_0034fa78);
 }
 }  // namespace n00195750
 

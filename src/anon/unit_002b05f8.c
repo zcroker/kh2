@@ -5,7 +5,7 @@ typedef struct Bf Bf;
 struct Fl { u8 pad[486]; Bf h486; };
 extern void* D_0035f200;
 extern void* D_0035f214;
-s32 func_00289380(void*);
+s32 select_update_input(void*);
 s32 func_00287cd0(void);
 s32 func_00287bc0(void);
 struct Fl* func_002a9d68(void);
@@ -13,8 +13,8 @@ s32 func_00287c10(void);
 s32 Tz__Jiminy__isExistParent(void);
 s32 func_0028acc8(void*);
 s32 Tz__Jiminy__isExistSeqTbl(void);
-void func_00287f90(s32);
-void func_002aecf0(s32);
+void menu_pad_mask_add(s32);
+void jmpuzzle_leave_on_puzzle_mode(s32);
 void func_00287c30(void);
 void func_0028af18(void*, s32);
 void func_00276690(s32);
@@ -34,7 +34,7 @@ void Tz__ScrollBar__SetPos(void*, s32);
 void Tz__JmPuzzle__FadeOutAll(void);
 void Tz__Jiminy__FadeOutHelp(void);
 s32 func_00276608(s32);
-s32 func_002b2338(s32);
+s32 jmpuzzle_nth_flagged_index(s32);
 void Tz__JmPuzzle__RequestGraLoad(s32);
 void func_00287c00(s32);
 void func_00287cc0(s32);
@@ -45,7 +45,7 @@ void func_002765e8(s32, s32, s32);
 void func_00287da0(void);
 
 void Tz__JmPuzzle__CtrlTutorial(void) {
-    s32 r = func_00289380(D_0035f200);
+    s32 r = select_update_input(D_0035f200);
     s32 st = func_00287cd0();
     s32 m = func_00287bc0();
     struct Fl* f = func_002a9d68();
@@ -53,12 +53,12 @@ void Tz__JmPuzzle__CtrlTutorial(void) {
         s32 n = func_00287c10();
         if (Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (r != -1) {
-                func_00287f90(0);
-                func_002aecf0(n != 29);
+                menu_pad_mask_add(0);
+                jmpuzzle_leave_on_puzzle_mode(n != 29);
             }
             return;
         }
-        func_002aecf0(n != 29);
+        jmpuzzle_leave_on_puzzle_mode(n != 29);
         func_00287c30();
         m = func_00287bc0();
         func_0028af18(D_0035f200, 115);
@@ -104,7 +104,7 @@ void Tz__JmPuzzle__CtrlTutorial(void) {
         v = 27;
         if (m == 30) {
             v = 29;
-            Tz__JmPuzzle__RequestGraLoad(func_002b2338(func_00276608(28)));
+            Tz__JmPuzzle__RequestGraLoad(jmpuzzle_nth_flagged_index(func_00276608(28)));
         }
         func_00287c00(v);
         func_00287cc0(2);

@@ -211,7 +211,7 @@ Tz__JmBattle__SetupInfo:
 	lhu	$4,4($17)	# 2a588c
 	jal	func_00192048	# 2a5890
 	lw	$16, %lo(D_0035f5ec)($19)	# 2a5894
-	jal	func_00192b80	# 2a5898
+	jal	YS__MESSAGE__count_lines	# 2a5898
 	move	$4,$2	# 2a589c
 	sb	$2,1($16)	# 2a58a0
 	jal	func_00192048	# 2a58a4

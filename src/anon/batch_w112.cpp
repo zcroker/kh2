@@ -27,7 +27,7 @@ struct RayQ { Vec4 a, b, c, hit; u8 pad[48]; u64 on : 1, rest : 33, hitflag : 1,
 extern "C" {
 extern u8 D_003a9250[];
 extern u8* D_00341708;
-s32 w146730(void*, u32) asm("_Z16wtarget_00146730jjjj");
+s32 w146730(void*, u32) asm("_Z25aabbox_transform_verticesjjjj");
 void func_00319e90(RayQ*, void*);
 void dk__Octree__collisionToMap(RayQ*);
 }
@@ -106,15 +106,15 @@ namespace n00147aa8 {
 struct Ob { u8 pad[56]; u32 f56; u8 pad1[4]; u8 f64[184]; u32 flags; u8 pad2[4]; u32 f256; u8 pad3[10]; u8 state[4]; };
 struct Mgr { u8 pad[3152]; s32 cnt[(21356 - 3152) / 4]; s32 idx; };
 extern "C" {
-void func_001349a8(u32, u8*, u32);
-s32 func_00147240(Mgr*, Ob*, f32);
-void func_00147ca0(Mgr*, Ob*, f32);
-void func_00147d80(Mgr*, Ob*, f32);
+void lightset_calc_local_directions(u32, u8*, u32);
+s32 dk_octdrawfile_is_near_object(Mgr*, Ob*, f32);
+void dk_octdrawfile_collect_tree(Mgr*, Ob*, f32);
+void dk_octdrawfile_collect_tree_grouped(Mgr*, Ob*, f32);
 void dk__OctDrawFile__drawModel(Mgr*, Ob*);
 }
 extern "C" {
 // Per-frame update of an entry: refreshes it, then queues it (bounded at 16 per slot) by state.
-void func_00147aa8(Mgr* m, Ob* o, f32 t);  // 0x00147aa8: definition moved into src/anon/unit_00147140.cpp
+void dk_octdrawfile_update_object(Mgr* m, Ob* o, f32 t);  // 0x00147aa8: definition moved into src/anon/unit_00147140.cpp
 }
 }
 
@@ -128,10 +128,10 @@ f32 YS__SHEET__mpdrive_ratio(Cfg*);
 s32 func_00158250(u8*);
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8*);
 void func_00138c10(u8*, s32);
-void func_001565a8(u8*);
-void func_00156540(u8*);
-void func_00155ab0(u8*, u32, u32);
-void func_00155b58(u8*, u32, f32);
+void gauge_player_hide_overlay_sprite(u8*);
+void gauge_player_show_overlay_sprite(u8*);
+void gauge_player_set_bar_scale(u8*, u32, u32);
+void gauge_player_set_bar_scale_f(u8*, u32, f32);
 void func_001395a8(u8*);
 }
 extern "C" {

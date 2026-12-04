@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_002f44e8,"ax",@progbits
 	.align 2
-	.globl func_002f44e8
-	.type func_002f44e8, @function
-	.ent func_002f44e8
-func_002f44e8:
+	.globl sceVu0ViewScreenMatrix
+	.type sceVu0ViewScreenMatrix, @function
+	.ent sceVu0ViewScreenMatrix
+sceVu0ViewScreenMatrix:
 	addiu	$29,$29,-160
 	neg.s	$f0,$f17
 	swc1	$f20,96($29)
@@ -74,5 +74,5 @@ func_002f44e8:
 	lwc1	$f20,96($29)
 	jr	$31
 	addiu	$29,$29,160
-	.end func_002f44e8
-	.size func_002f44e8, 260
+	.end sceVu0ViewScreenMatrix
+	.size sceVu0ViewScreenMatrix, 260

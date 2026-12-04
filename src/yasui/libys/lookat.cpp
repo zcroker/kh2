@@ -48,7 +48,7 @@ namespace src2 {
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 u32 YS__FADE__exec(...) asm("YS__FADE__exec");
 u32 YS__LOOKAT__is_exec(u32 a0) asm("YS__LOOKAT__is_exec");
-void func_0016c2b0(void* a0, u32 a1) asm("func_0016c2b0");
+void ys_obj_get_aim_pos(void* a0, u32 a1) asm("ys_obj_get_aim_pos");
 void YS__LOOKAT__set_pos_limit_can_look(u32 a0, void* a1) asm("YS__LOOKAT__set_pos_limit_can_look");
 
 }
@@ -85,7 +85,7 @@ void func_001b04d8(u32 a0) {
     u32 v0 = YS__OBJ__is_exist(*(u32*)(s0 + 48));
     if (v0 != 0) {
         u8 tmp[16];
-        func_0016c2b0(tmp, *(u32*)(s0 + 48));
+        ys_obj_get_aim_pos(tmp, *(u32*)(s0 + 48));
         YS__LOOKAT__set_pos_limit_can_look(s0, tmp);
     } else {
         *(u32*)(s0 + 4) = 0;
@@ -554,7 +554,7 @@ bool t1b1100(Obj1b1100* o, V1b1100* target)
 
 // ==== from src/anon/batch_w12.cpp
 namespace src11 {
-void func_0016c2b0(void*) asm("func_0016c2b0");
+void ys_obj_get_aim_pos(void*) asm("ys_obj_get_aim_pos");
 void YS__OBJ__can_look_2(u32, void*) asm("YS__OBJ__can_look_2");
 
 void YS__OBJ__can_look(u32, u32, u32, u32) asm("_Z17YS__OBJ__can_lookjjjj");
@@ -564,7 +564,7 @@ void YS__OBJ__can_look(u32, u32, u32, u32) asm("_Z17YS__OBJ__can_lookjjjj");
 namespace src11 {
 void YS__OBJ__can_look(u32 a, u32 b, u32 c, u32 d) {
     u8 buf[16];
-    func_0016c2b0(buf);
+    ys_obj_get_aim_pos(buf);
     YS__OBJ__can_look_2(a, buf);
 }
 }

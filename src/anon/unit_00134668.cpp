@@ -194,7 +194,7 @@ static inline f32 w2048_vnorm(f32* v) {
 }
 
 // builds a 3-row normal basis from the inverse of m and copies 4 points
-void func_001349a8(W2048Dst* d, W2048M4* sm, W2048Src* s) {
+void lightset_calc_local_directions(W2048Dst* d, W2048M4* sm, W2048Src* s) {
     W2048M4 m; w2048_mcopy(&m, sm);
     W2048V4 v, o;
     f32* r0 = d->r[0]; w2048_vzero(r0);

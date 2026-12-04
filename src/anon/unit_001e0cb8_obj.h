@@ -9,19 +9,19 @@ struct RyjLaserSlot {
     u8 pad_0x0[0x20];
     u8 field_20[0x10];     // 0x20 address returned by entry64_by_field32_b
     u8 field_30[0xc];      // 0x30 address returned by entry64_by_field32
-    u32 field_3c;          // 0x3c cleared by clear_entry_field60; byte 0 read by func_001e0fe8
+    u32 field_3c;          // 0x3c cleared by clear_entry_field60; byte 0 read by ryj_laser_state1_ramp_up
 };
 
 // ryj::LASER (48 bytes, RyjXLaserMng::lasers[nlasers]).
 struct RyjLaser {
-    u8 pad_0x0[0x20];      // 0x00, 0x10: two vectors (set by func_001e0d08 / func_001e0d68)
-    s32 slot;              // 0x20 index into RyjXLaserMng::slots (set by func_001e0cb8)
+    u8 pad_0x0[0x20];      // 0x00, 0x10: two vectors (set by ryj_laser_set_matrix_pos / ryj_laser_set_matrix_dir)
+    s32 slot;              // 0x20 index into RyjXLaserMng::slots (set by ryj_laser_init_index)
     s32 state;             // 0x24 switch in ryj__LASER__exec_state
     union { f32 timer; u32 timer_u; };  // 0x28
     u8 pad_0x2c[4];
 };
 
-// One 16-byte entry of RyjXLaserMng::parts (200 of them, filled by func_001e26b8).
+// One 16-byte entry of RyjXLaserMng::parts (200 of them, filled by ryj_xlaser_parts_add).
 struct RyjXLaserPart {
     u8 field_0[12];
     u8 field_c;            // 0x0c 0 = free
@@ -71,7 +71,7 @@ typedef char check_RyjLaser_size[(sizeof(RyjLaser) == 48) ? 1 : -1];
 typedef char check_RyjXLaserPart_size[(sizeof(RyjXLaserPart) == 16) ? 1 : -1];
 typedef char check_RyjXLaserMng_size[(sizeof(RyjXLaserMng) == 0xe10) ? 1 : -1];
 
-// pppPartMng (particle part manager, 336 bytes: func_001e6b00 clears 336, pppDeleteMng).
+// pppPartMng (particle part manager, 336 bytes: ppp_part_mng_clear clears 336, pppDeleteMng).
 struct PppPartMng {
     u8 pad_0x0[0x74];
     u8* first;             // 0x74 object list (each freed with pppAllFreePObject; next at +0)
@@ -79,7 +79,7 @@ struct PppPartMng {
     u32 field_80;          // 0x80 freed with pppFree
     u8 field_84;           // 0x84
     u8 loop_end;           // 0x85 set to 1 by pppLoopEnd
-    u16 field_86;          // 0x86 (8 after func_001e6b00)
+    u16 field_86;          // 0x86 (8 after ppp_part_mng_clear)
     u32 field_88;          // 0x88 data passed to pppStartPartMng
     union { u8* field_8c; s32 field_8c_i; };  // 0x8c part data (bit masks at +0xc0/+0xd0/+0xe0)
     u8 pad_0x90;
@@ -156,7 +156,7 @@ struct PppDecTimer {
 RYJ_CHECK(PppDecTimer, field_c, 0xc);
 typedef char check_PppDecTimer_size[(sizeof(PppDecTimer) == 16) ? 1 : -1];
 
-// Image/CLUT header used by ppp_clut_load_image (same layout as Hdr1e in func_001e4248).
+// Image/CLUT header used by ppp_clut_load_image (same layout as Hdr1e in dpd_set_monochrome_clut_data).
 struct PppImageHdr {
     s16 field_0;
     s16 field_2;           // 0x02 VRAM position (0 = none)
@@ -171,7 +171,7 @@ RYJ_CHECK(PppImageHdr, psm, 0x6);
 RYJ_CHECK(PppImageHdr, data_off, 0x18);
 RYJ_CHECK(PppImageHdr, field_1e, 0x1e);
 
-// Record body read by func_001e3e48 (16 bytes after the record header).
+// Record body read by dpd_set_rsd_data (16 bytes after the record header).
 struct PppRec3e48 {
     u8 pad_0x0[8];
     s32 off_8;             // 0x08 offset from this body
@@ -181,8 +181,8 @@ struct PppRec3e48 {
     s16 field_14;
 };
 RYJ_CHECK(PppRec3e48, field_14, 0x14);
-// 16-byte record header (body follows at +16); read by func_001e38f8, func_001e3a88,
-// func_001e3c98 and func_001e3e48.
+// 16-byte record header (body follows at +16); read by dpd_set_shape_tex, dpd_set_rsd_tex,
+// dpd_set_shape_data and dpd_set_rsd_data.
 struct PppRecHdr {
     s16 id;                // 0x00 table index (< 128)
     s16 field_2;           // 0x02
@@ -192,7 +192,7 @@ struct PppRecHdr {
     u8 pad_0xc[4];
 };
 RYJ_CHECK(PppRecHdr, field_8, 0x8);
-// Record read by func_001e4028.
+// Record read by dpd_set_vsf_data.
 struct PppRec4028 {
     s32 id;                // 0x00 index into D_00354248
     u16 field_4;           // 0x04
@@ -224,7 +224,7 @@ struct PppHandler {
 };
 RYJ_CHECK(PppHandler, fn, 0x10);
 
-// Header of the part data walked by func_001e2c90.
+// Header of the part data walked by dpd_relocate_rsd_texp_clutp.
 struct PppPartDataHdr {
     u32 field_0;
     s32 field_4;           // 0x04 offset of the first record from this header

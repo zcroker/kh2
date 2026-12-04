@@ -46,7 +46,7 @@ extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 void sceVu0MulMatrix(M1f0a38*, M1f0a38*, M1f0a38*) asm("sceVu0MulMatrix");
-s32 func_0020f1e0(Mdl1f0a38*, Req1f0a38*, s32) asm("func_0020f1e0");
+s32 ppp_model_make_packet(Mdl1f0a38*, Req1f0a38*, s32) asm("ppp_model_make_packet");
 //@a
 void pppDrawMdlLoopZDraw(u8* base, Ent1f0a38* e, Ctx1f0a38* c) asm("pppDrawMdlLoopZDraw");
 void pppDrawMdlLoopZDraw(u8* base, Ent1f0a38* e, Ctx1f0a38* c)
@@ -99,7 +99,7 @@ void pppDrawMdlLoopZDraw(u8* base, Ent1f0a38* e, Ctx1f0a38* c)
     r.w64 = 0;
     r.b76 = 0;
     r.b77 = 0;
-    D_01d9eaa4 = func_0020f1e0(m, &r, D_01d9e6e4->sets[e->set].p32);
+    D_01d9eaa4 = ppp_model_make_packet(m, &r, D_01d9e6e4->sets[e->set].p32);
 }
 }  // namespace n001f0a38
 
@@ -408,8 +408,8 @@ namespace n001f1248 {
         : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "$19", "memory")
 extern u8 D_00359090[] asm("D_00359090");
 /*TARGET 001f1248*/
-void func_001f1248(void* in, s32 n, void* out) asm("func_001f1248");
-void func_001f1248(void* in, s32 n, void* out)
+void shipoly_spline_solve(void* in, s32 n, void* out) asm("shipoly_spline_solve");
+void shipoly_spline_solve(void* in, s32 n, void* out)
 {
     SPLINE_SOLVE(in, n, out, D_00359090, (u128*)0x70002000);
 }
@@ -422,8 +422,8 @@ namespace n001f1408 {
 /* hand-written VU0 spline interpolation */
 extern f32 D_003590a0[4] asm("D_003590a0");
 /*TARGET 001f1408*/
-void func_001f1408(f32* out, u8* a, u8* b, f32 t) asm("func_001f1408");
-void func_001f1408(f32* out, u8* a, u8* b, f32 t) {
+void shipoly_spline_eval(f32* out, u8* a, u8* b, f32 t) asm("shipoly_spline_eval");
+void shipoly_spline_eval(f32* out, u8* a, u8* b, f32 t) {
     s32 i = (s32)t;
     f32 f = t - (f32)i;
     a += i * 16;
@@ -471,8 +471,8 @@ static inline void apply1f1488(V1f1488* d, M1f1488* m, V1f1488* v)
                  : : "r"(d), "r"(m), "r"(v) : "memory");
 }
 /*TARGET 001f1488*/
-void func_001f1488(Ob1f1488* o, u8* mdl, V1f1488* a, V1f1488* b, f32 h) asm("func_001f1488");
-void func_001f1488(Ob1f1488* o, u8* mdl, V1f1488* a, V1f1488* b, f32 h)
+void shipoly_line_ends(Ob1f1488* o, u8* mdl, V1f1488* a, V1f1488* b, f32 h) asm("shipoly_line_ends");
+void shipoly_line_ends(Ob1f1488* o, u8* mdl, V1f1488* a, V1f1488* b, f32 h)
 {
     V1f1488 v;
     v.x = 0.0f;
@@ -530,9 +530,9 @@ extern u8* D_00354688 asm("D_00354688");
         ".set reorder\n" : : "r"(v), "r"(m) : "memory")
 /*TARGET 001f1728*/
 /* Copy the vector at b+0x60 to out, then transform it by the matrices that a->mode selects. */
-void func_001f1728(struct A1f1728* a, struct B1f1728* b, u128_1f1728* out) asm("func_001f1728");
+void shipoly_transform_by_mode(struct A1f1728* a, struct B1f1728* b, u128_1f1728* out) asm("shipoly_transform_by_mode");
 /* Copy the vector at b+0x60 to out, then transform it by the matrices that a->mode selects. */
-void func_001f1728(struct A1f1728* a, struct B1f1728* b, u128_1f1728* out) {
+void shipoly_transform_by_mode(struct A1f1728* a, struct B1f1728* b, u128_1f1728* out) {
     *out = b->v;
     switch (a->mode) {
     case 0:

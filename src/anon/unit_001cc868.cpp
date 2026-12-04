@@ -258,12 +258,12 @@ void YS__PRIZE_TT__dtor_delete(void* p) {
 }
 
 extern u8 D_0036e278[][16];
-u8* func_001a5420(void*, void*, void*);
+u8* prize_appear_scattered(void*, void*, void*);
 void YS__PRIZE_TT__Scatter(void* a0, s32 a1, s32 n) {
     if (D_003520c0) {
         s32 i;
         for (i = 0; i < n; i++) {
-            u8* r = func_001a5420(D_003520c0, D_0036e278[a1], a0);
+            u8* r = prize_appear_scattered(D_003520c0, D_0036e278[a1], a0);
             *(u32*)(r + 40) |= 4;
         }
     }

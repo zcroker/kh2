@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_00305b40,"ax",@progbits
 	.align 2
-	.globl func_00305b40
-	.type func_00305b40, @function
-	.ent func_00305b40
-func_00305b40:
+	.globl vsync_wait_get_csr
+	.type vsync_wait_get_csr, @function
+	.ent vsync_wait_get_csr
+vsync_wait_get_csr:
 	addiu	$29,$29,-32
 	sd	$31,16($29)
 	move	$4,$29
@@ -54,5 +54,5 @@ func_00305b40:
 	ld	$31,16($29)
 	jr	$31
 	addiu	$29,$29,32
-	.end func_00305b40
-	.size func_00305b40, 164
+	.end vsync_wait_get_csr
+	.size vsync_wait_get_csr, 164

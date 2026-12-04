@@ -25,7 +25,7 @@ struct Owner { u32 x0; Inner* in; };
 struct Req { u8 pad[0x10]; s32* q; u8 pad2[0xc]; s32 id; };
 s32 func_001883d8(void*, s32) asm("func_001883d8");
 s32 YS__ACT__can_control(void*) asm("YS__ACT__can_control");
-s32 func_0010f448(Inner*, Req*, s32, s32) asm("func_0010f448");
+s32 kn_friend_check_action_conditions(Inner*, Req*, s32, s32) asm("kn_friend_check_action_conditions");
 void func_00188170(void*, s32) asm("func_00188170");
 /*TARGET 00113fb0*/
 // mode != 0: save the state block into *st and run the checks; mode == 0: restore it.
@@ -36,7 +36,7 @@ s32 kn__FriendPersonality__execScriptAction(Owner* o, Req* a, St5* st, s32* out,
         *out = 0;
         *st = o->in->st;
         if (!a || !a->id || !func_001883d8(o->in->pad + 0x300, a->id) || !YS__ACT__can_control(o->in->pad + 0x300)) return 0;
-        if (!func_0010f448(o->in, a, 1, 1)) return 0;
+        if (!kn_friend_check_action_conditions(o->in, a, 1, 1)) return 0;
     } else {
         o->in->st = *st;
         if (a->q) { s32 v = a->q[2]; o->in->flag = v; }
@@ -410,16 +410,16 @@ s32 kn__FriendSaveRam__item2index(s32 x) {
 
 // 00114600 (was src/anon/tiny_jal_wrappers.cpp)
 namespace n00114600 {
-u32 func_00114690(u32, u32, u32, u32) asm("_Z13func_00114690jjjj");
+u32 kn_ability_info_ability2index(u32, u32, u32, u32) asm("_Z29kn_ability_info_ability2indexjjjj");
 /*TARGET 00114600*/
 // 0x001125b8: definition moved into src/anon/unit_001117d8.cpp
 
-u32 func_00114600(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00114600jjjj");
+u32 kn_friend_save_ram_ability2index(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32kn_friend_save_ram_ability2indexjjjj");
 // 0x001125b8: definition moved into src/anon/unit_001117d8.cpp
 
-u32 func_00114600(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn_friend_save_ram_ability2index(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = func_00114690(r4, r5, r6, r7);
+    r2 = kn_ability_info_ability2index(r4, r5, r6, r7);
     r2 = (u32)((s32)r2 + (7));
     return r2;
 }
@@ -474,8 +474,8 @@ s32 func_00114658(u32 a0) {
 namespace n00114690 {
 extern u8 D_00345d40 asm("D_00345d40");
 /*TARGET 00114690*/
-s32 func_00114690(u32 a0) asm("_Z13func_00114690j");
-s32 func_00114690(u32 a0) {
+s32 kn_ability_info_ability2index(u32 a0) asm("_Z29kn_ability_info_ability2indexj");
+s32 kn_ability_info_ability2index(u32 a0) {
     u32 t6 = 0;
     u8* v2 = &D_00345d40;
     while (1) {

@@ -18,10 +18,10 @@ u32 spr_alloc_reset() asm("_Z15spr_alloc_resetv");
 /*TARGET 0020dde8*/
 // 0x001dcd68: definition moved into src/anon/unit_001dbfd8.cpp
 
-u32 func_0020dde8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0020dde8jjjj");
+u32 ppp_gif_spr_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16ppp_gif_spr_initjjjj");
 // 0x001dcd68: definition moved into src/anon/unit_001dbfd8.cpp
 
-u32 func_0020dde8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 ppp_gif_spr_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = gif_dma_chan_init();
     return spr_alloc_reset();

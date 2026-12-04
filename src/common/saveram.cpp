@@ -8,19 +8,19 @@
 namespace n00105748 {
 void bzero(void*, u32) asm("bzero");
 void clear_18x64_entries(void*) asm("clear_18x64_entries");  // clear_18x64_entries
-void func_00188e08(void*) asm("func_00188e08");
+void YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(void*) asm("YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1");
 void init_18x4_entries(void*) asm("init_18x4_entries");  // init_18x4_entries
 void clear_20words_blocks(void*) asm("clear_20words_blocks");
 void clear_fields_and_blocks(void*) asm("clear_fields_and_blocks");
 void clear_fixed_blocks(void*) asm("clear_fixed_blocks");  // clear_fixed_blocks
 void func_002e7768(void*) asm("func_002e7768");
 void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*) asm("ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE");
-u32 func_00105870(void) asm("func_00105870");
+u32 saveram_get_save_magic(void) asm("saveram_get_save_magic");
 void YS__SAVERAM_BATTLE__new_game(void*) asm("YS__SAVERAM_BATTLE__new_game");
 void func_002be760(void*) asm("func_002be760");
 void func_001e0998(void*) asm("func_001e0998");
 void dk__Clock__newGame(void) asm("dk__Clock__newGame");
-void func_00105860(void*, s32) asm("func_00105860");
+void SAVERAM__SetGameLevel(void*, s32) asm("SAVERAM__SetGameLevel");
 void YS__VMCOMMON__NewGame(void) asm("YS__VMCOMMON__NewGame");
 void Tz__MenuCommon__NewGame(void) asm("Tz__MenuCommon__NewGame");
 struct Q { u32 w[4]; u8 b; };
@@ -31,7 +31,7 @@ void SAVERAM__Init(u8* p) {
     u8* d = p + 16796;
     u8* b = p + 16364;
     clear_18x64_entries(p + 12);
-    func_00188e08(a);
+    YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(a);
     init_18x4_entries(b);
     clear_20words_blocks(p + 16808);
     *(u32*)(p + 18904) = 0;
@@ -45,13 +45,13 @@ void SAVERAM__Init(u8* p) {
     func_002e7768(p + 21920);
     u8* c = p + 0x100e0;
     ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(c);
-    *(u32*)(p + 0) = func_00105870();
+    *(u32*)(p + 0) = saveram_get_save_magic();
     *(u32*)(p + 4) = 58;
     YS__SAVERAM_BATTLE__new_game(a);
     func_002be760(b);
     func_001e0998(c);
     dk__Clock__newGame();
-    func_00105860(p, 1);
+    SAVERAM__SetGameLevel(p, 1);
     YS__VMCOMMON__NewGame();
     Tz__MenuCommon__NewGame();
 }
@@ -59,8 +59,8 @@ void SAVERAM__Init(u8* p) {
 
 // 00105860
 namespace n00105860 {
-void func_00105860(void* self, s32 v) asm("_Z13func_00105860Pvi");
-void func_00105860(void* self, s32 v) { *(s32*)((char*)self + 9368) = v; }
+void SAVERAM__SetGameLevel(void* self, s32 v) asm("_Z21SAVERAM__SetGameLevelPvi");
+void SAVERAM__SetGameLevel(void* self, s32 v) { *(s32*)((char*)self + 9368) = v; }
 }  // namespace n00105860
 
 // 00105868
@@ -71,8 +71,8 @@ s32 GetGameLevel(void* self) { return reinterpret_cast<Layout*>(self)->gameLevel
 // 00105870: the save id ("KH2J", "KH2E" or "KH2U" by region).
 namespace n00105870 {
 s32 func_00105c30() asm("func_00105c30");
-u32 func_00105870() asm("_Z13func_00105870v");
-u32 func_00105870() {
+u32 saveram_get_save_magic() asm("_Z22saveram_get_save_magicv");
+u32 saveram_get_save_magic() {
     s32 v = func_00105c30();
     s32 c;
     switch (v) {
@@ -113,7 +113,7 @@ u32 func_001058e8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // The save block itself; gcc makes the static initialiser 0x1058f8 and the stubs 0x1059d0/0x1059f0.
 namespace n001058f8 {
 void clear_18x64_entries(void*) asm("clear_18x64_entries");
-void func_00188e08(void*) asm("func_00188e08");
+void YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(void*) asm("YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1");
 void init_18x4_entries(void*) asm("init_18x4_entries");
 void clear_20words_blocks(void*) asm("clear_20words_blocks");
 void zero_two_words(void*) asm("zero_two_words");  // zero_two_words
@@ -129,7 +129,7 @@ struct SaveBlock {
     SaveBlock()
     {
         clear_18x64_entries(b + 12);
-        func_00188e08(b + 9456);
+        YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(b + 9456);
         init_18x4_entries(b + 16364);
         clear_20words_blocks(b + 16808);
         zero_two_words(b + 18904);

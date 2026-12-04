@@ -145,8 +145,8 @@ f32 vu_const_5f_c(void) {  // vu_const_5f_c
 // 0020a000 (was src/anon/auto80_199_queue.cpp)
 namespace n0020a000 {
 /*TARGET 0020a000*/
-s32 func_0020a000(u32 a0) asm("_Z13func_0020a000j");
-s32 func_0020a000(u32 a0) {
+s32 megabirth_filter_rand_spread_s8(u32 a0) asm("_Z31megabirth_filter_rand_spread_s8j");
+s32 megabirth_filter_rand_spread_s8(u32 a0) {
     u32 s0 = a0 & 0xff;
     f32 f20 = (f32)(s32)(s0 << 1);
     f32 f0 = vu_const_5f_c(a0);  // vu_const_5f_c

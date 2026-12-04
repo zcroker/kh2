@@ -130,8 +130,8 @@ void big_obj_dtor(void*) asm("big_obj_dtor");
 // Empty-destructor local: keeps the final call from becoming a tail call.
 struct NoTail { ~NoTail() {} };
 /*TARGET 003218c8*/
-void func_003218c8(void** p) asm("func_003218c8");
-void func_003218c8(void** p) {
+void YS__ENEMYBASE__dtor(void** p) asm("YS__ENEMYBASE__dtor");
+void YS__ENEMYBASE__dtor(void** p) {
     NoTail g;
     *p = D_0034ee08;
     YS__OBJ_ATTACK__clear((u8*)p + 2568);  // array8_free_slots
@@ -149,8 +149,8 @@ void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 void func_001c0248(void*) asm("func_001c0248");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 00321910*/
-void func_00321910(void** p) asm("func_00321910");
-void func_00321910(void** p) {
+void YS__ENEMYBASE__dtor_delete(void** p) asm("YS__ENEMYBASE__dtor_delete");
+void YS__ENEMYBASE__dtor_delete(void** p) {
     *p = D_0034ee08;
     YS__OBJ_ATTACK__clear((u8*)p + 2568);  // array8_free_slots
     func_001c0248((u8*)p + 2640);

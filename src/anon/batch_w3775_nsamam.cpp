@@ -43,9 +43,9 @@ extern s32 D_01d9ea9c;
 extern EfState* D_01d9e6e0;
 extern EfBank* D_01d9e6e4;
 void init_param(EfEmitter* e, EfDef* def, EfPart* p, u32 a3, u8* w);
-void func_0020a510(EfEmitter* e, EfDef* def, EfPart* p, u8* w);
+void megabirth_filter_emit(EfEmitter* e, EfDef* def, EfPart* p, u8* w);
 
-void func_0020ab48(EfEmitter* e, EfDef* def, u32 arg2) {
+void megabirth_filter_update(EfEmitter* e, EfDef* def, u32 arg2) {
     s32 i;
     s32 spawned = 0;
     EfPart* p = e->parts;
@@ -83,7 +83,7 @@ void func_0020ab48(EfEmitter* e, EfDef* def, u32 arg2) {
                 }
             }
         } else if (def->interval <= e->timer && spawned < def->maxSpawn) {
-            { EfPart* q = p; u8* ww = w; asm("" : "+r"(q)); asm("" : "+r"(ww)); func_0020a510(e, def, q, ww); asm("" : "+r"(spawned)); spawned++; }
+            { EfPart* q = p; u8* ww = w; asm("" : "+r"(q)); asm("" : "+r"(ww)); megabirth_filter_emit(e, def, q, ww); asm("" : "+r"(spawned)); spawned++; }
         }
         p++;
         if (w) w += 32;

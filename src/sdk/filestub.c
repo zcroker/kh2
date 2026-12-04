@@ -100,7 +100,7 @@ int sceFsReset(void)
     return 0;
 }
 
-/* 0030a6c8 func_0030a6c8 (was src/sdk/sdk_w1331.c) */
+/* 0030a6c8 fileio_rpc_cmd_fe (was src/sdk/sdk_w1331.c) */
 extern int func_00309c58_0a6c8(void) asm("iob_count_used");
 extern int func_0030a2d0_0a6c8(int) asm("fileio_lock");
 extern void func_0030a300_0a6c8(void) asm("fileio_unlock");
@@ -111,7 +111,7 @@ extern int D_00366164_0a6c8 asm("D_00366164");
 extern int D_01e37280_0a6c8[] asm("D_01e37280");
 extern char D_01e37ec0_0a6c8[] asm("D_01e37ec0");
 extern char D_01e38980_0a6c8[] asm("D_01e38980");
-int func_0030a6c8(unsigned int addr, unsigned int size)
+int fileio_rpc_cmd_fe(unsigned int addr, unsigned int size)
 {
     int r;
     func_0030a2d0_0a6c8(0xfe);
@@ -140,7 +140,7 @@ int func_0030a6c8(unsigned int addr, unsigned int size)
     return r;
 }
 
-/* 0030a808 func_0030a808 (was src/sdk/sdk_w1329.c) */
+/* 0030a808 fileio_rpc_cmd_fd (was src/sdk/sdk_w1329.c) */
 int func_00309d60_0a808(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 extern int func_00309c58_0a808(void) asm("iob_count_used");
 extern int func_0030a2d0_0a808(int) asm("fileio_lock");
@@ -151,7 +151,7 @@ extern int D_00366164_0a808 asm("D_00366164");
 extern int D_01e37280_0a808[] asm("D_01e37280");
 extern char D_01e37ec0_0a808[] asm("D_01e37ec0");
 extern char D_01e38980_0a808[] asm("D_01e38980");
-int func_0030a808(int arg)
+int fileio_rpc_cmd_fd(int arg)
 {
     int r;
     r = func_0030a2d0_0a808(0xfd);

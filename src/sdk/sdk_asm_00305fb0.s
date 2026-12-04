@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_00305fb0,"ax",@progbits
 	.align 2
-	.globl func_00305fb0
-	.type func_00305fb0, @function
-	.ent func_00305fb0
-func_00305fb0:
+	.globl _InvalidDCache
+	.type _InvalidDCache, @function
+	.ent _InvalidDCache
+_InvalidDCache:
 	lui	$7,0xffff
 	move	$6,$0
 	ori	$7,$7,0xf000
@@ -53,5 +53,5 @@ func_00305fb0:
 	nop
 	jr	$31
 	nop
-	.end func_00305fb0
-	.size func_00305fb0, 164
+	.end _InvalidDCache
+	.size _InvalidDCache, 164

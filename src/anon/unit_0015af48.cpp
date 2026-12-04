@@ -1,5 +1,5 @@
 // dk__BILLBOARD__init: allocates the target-system objects through the heap allocator (a 0x24 list, a 0x1b8 object,
-// then a 0x340 or 0x24 object depending on func_001492f8 / func_00149300).
+// then a 0x340 or 0x24 object depending on mapfile_get_bar24_data / mapfile_get_bar25_data).
 typedef unsigned char u8; typedef unsigned int u32; typedef int s32; typedef short s16; typedef float f32;
 namespace n0015af48 {
 struct Heap { virtual void* Alloc(u32 size, void* ra); };
@@ -14,8 +14,8 @@ extern u8 D_0034aad8[] asm("D_0034aad8");
 void func_0031a838(void*) asm("func_0031a838");
 void func_00239700(void*) asm("func_00239700");
 void func_002361a0(void*) asm("func_002361a0");
-s32 func_001492f8(u32) asm("func_001492f8");
-s32 func_00149300(u32) asm("func_00149300");
+s32 mapfile_get_bar24_data(u32) asm("mapfile_get_bar24_data");
+s32 mapfile_get_bar25_data(u32) asm("mapfile_get_bar25_data");
 struct MenuObj {
     static void* operator new(u32 size) { return D_00347f80->heap->Alloc(size, 0); }
     static void* operator new(u32, void* p) { return p; }
@@ -44,8 +44,8 @@ void dk__BILLBOARD__init(u32 a0, u32, u32, u32) {
     Target* t9 = new Target(tv2 = tv);
     D_0034aa9c = t9;
     s32 i; for (i = 0; i != 1; i++) {
-        s32 a = func_001492f8(a0);
-        s32 b = func_00149300(a0);
+        s32 a = mapfile_get_bar24_data(a0);
+        s32 b = mapfile_get_bar25_data(a0);
         if (!a || !b) D_0034aaa8 = new TargetS(tv2);
         else { TargetB* t = new TargetB(tv2); D_0034aaa4 = t; }
     }

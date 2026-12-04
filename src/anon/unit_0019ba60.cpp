@@ -882,7 +882,7 @@ void YS__LOCKON__libra(W231S* s) {
 
 // ---- 0019cbe8 from src/anon/tiny_auto80_queue.cpp
 namespace n0019cbe8 {
-u32 func_00154b80(...) asm("func_00154b80");
+u32 gauge_enemy_end_thunk(...) asm("gauge_enemy_end_thunk");
 void lockon_release_libra(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20lockon_release_librajjjjjjjj");
 void lockon_release_libra(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
@@ -890,7 +890,7 @@ void lockon_release_libra(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
     r15 = YS_LOCKON(r4)->libra;
     r4 = r15;
     if (r15 != 0u) {
-        ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00154b80)(r4, r5, r6, r7, r8, r9, r10, r11);
+        ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))gauge_enemy_end_thunk)(r4, r5, r6, r7, r8, r9, r10, r11);
         YS_LOCKON(r16)->libra = 0u;
     }
 }
@@ -917,8 +917,8 @@ void YS__LOCKON__release(s32* p) {
 // ---- 0019cc88 from src/anon/auto80_199_queue.cpp
 namespace n0019cc88 {
 void func_0019ca90(u32 a0, u32 a1, u32 a2) asm("_Z13func_0019ca90jjj");
-void func_0019cc88(u32 a0, u32 a1) asm("_Z13func_0019cc88jj");
-void func_0019cc88(u32 a0, u32 a1) {
+void YS__LOCKON__retarget(u32 a0, u32 a1) asm("_Z20YS__LOCKON__retargetjj");
+void YS__LOCKON__retarget(u32 a0, u32 a1) {
     u32 s0 = a0 + 4;
     u32 s1 = a0;
     u32 s2 = a1;
@@ -1004,7 +1004,7 @@ struct W1720Obj {
 extern f32 D_00349e10 asm("D_00349e10");
 void func_00190128(W1720Rec*) asm("func_00190128");
 s32 func_00190140(W1720Rec*) asm("func_00190140");
-void func_00190920(W1720Rec*, s32, W1720Owner*) asm("func_00190920");
+void YS__TARGET__search_by_kind(W1720Rec*, s32, W1720Owner*) asm("YS__TARGET__search_by_kind");
 W1720Rec YS__TARGET__change(f32, W1720Rec*, W1720Owner*) asm("YS__TARGET__change");
 W1720Rec YS__TARGET__change_dir(W1720Rec*, W1720Owner*, void*) asm("YS__TARGET__change_dir");
 W1720Ent* entry384_get(s32) asm("entry384_get");
@@ -1012,7 +1012,7 @@ s32 YS__OBJ__is_hit_attack(s32) asm("YS__OBJ__is_hit_attack");
 s32 YS__OBJ__can_lockon(s32) asm("YS__OBJ__can_lockon");
 void func_0019ca90(W1720Obj*, s32, W1720Rec*) asm("func_0019ca90");
 void YS__LOCKON__release(W1720Obj*) asm("YS__LOCKON__release");
-void func_0019cc88(W1720Obj*, W1720Rec*) asm("func_0019cc88");
+void YS__LOCKON__retarget(W1720Obj*, W1720Rec*) asm("YS__LOCKON__retarget");
 s32 func_0019d4a8(W1720Obj*) asm("func_0019d4a8");
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 void func_002c0688(W1720Owner*, W1720Rec*) asm("func_002c0688");
@@ -1042,9 +1042,9 @@ void YS__LOCKON__check_lockon(W1720Obj* self) {
         } else if (self->timer > 0.0f && YS__OBJ__is_hit_attack(self->rec.w[0]) != 0) {
             self->timer -= D_00349e10;
         } else {
-            func_00190920(&rec, 6, self->owner);
+            YS__TARGET__search_by_kind(&rec, 6, self->owner);
             if (func_00190140(&rec) != 0) {
-                func_0019cc88(self, &rec);
+                YS__LOCKON__retarget(self, &rec);
             } else {
                 YS__LOCKON__release(self);
             }
@@ -1059,7 +1059,7 @@ void YS__LOCKON__check_lockon(W1720Obj* self) {
             if (ent->flags & 0xf0000) {
                 rec = YS__TARGET__change_dir(cur, self->owner, ent->x20);
                 if (func_00190140(&rec) != 0) {
-                    func_0019cc88(self, &rec);
+                    YS__LOCKON__retarget(self, &rec);
                     func_002c0688(self->owner, &rec);
                 }
             }
@@ -1072,7 +1072,7 @@ void YS__LOCKON__check_lockon(W1720Obj* self) {
                 break;
             }
             if (func_00190140(&rec) != 0) {
-                func_0019cc88(self, &rec);
+                YS__LOCKON__retarget(self, &rec);
                 func_0015a6c8(&rec);
             }
         }
@@ -1080,10 +1080,10 @@ void YS__LOCKON__check_lockon(W1720Obj* self) {
     }
     }
     if (next != -1) {
-        func_00190920(&rec, next, self->owner);
+        YS__TARGET__search_by_kind(&rec, next, self->owner);
         if (func_00190140(&rec) != 0) {
             if (state == self->state) {
-                func_0019cc88(self, &rec);
+                YS__LOCKON__retarget(self, &rec);
             } else {
                 func_0019ca90(self, state, &rec);
             }
@@ -1645,7 +1645,7 @@ s32 dd_is_exist(u8*) asm("_ZN2YS12COMMAND_SLOT8is_existEv");
 s32 dd_is_pinch(u32) asm("_ZNK2YS5SHEET8is_pinchEv");
 s32 YS__RC_SEARCHER__check_auto_summon(u8*, u8*) asm("YS__RC_SEARCHER__check_auto_summon");
 s32 func_0019e6e8(u8*, u8*) asm("func_0019e6e8");
-void func_0019ead0(u8*, u8*) asm("func_0019ead0");
+void YS__RC_SEARCHER__set_limit_auto_command(u8*, u8*) asm("YS__RC_SEARCHER__set_limit_auto_command");
 struct Sub140 { u8 pad[32]; u32 flags; u8 pad2[216]; u32 obj; };
 void YS__RC_SEARCHER__exec(u8* self) asm("YS__RC_SEARCHER__exec");
 void YS__RC_SEARCHER__exec(u8* self)
@@ -1688,7 +1688,7 @@ void YS__RC_SEARCHER__exec(u8* self)
     if (!dd_is_pinch((u32)YS_OBJ(ob)->command->field_9e8)) return;
     if (YS__RC_SEARCHER__check_auto_summon(self, ob)) return;
     if (func_0019e6e8(self, ob)) return;
-    func_0019ead0(self, ob);
+    YS__RC_SEARCHER__set_limit_auto_command(self, ob);
 }
 }  // namespace n0019dd10
 

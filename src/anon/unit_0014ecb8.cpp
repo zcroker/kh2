@@ -371,10 +371,10 @@ void dk__LAYER_MAP__off(void* self) {}
 
 // 0014f208 (was src/anon/tiny.cpp)
 namespace n0014f208 {
-void func_0014f300(void*) asm("_Z13func_0014f300Pv");
+void dk_information_alloc_layouts(void*) asm("_Z28dk_information_alloc_layoutsPv");
 /*TARGET 0014f208*/
 void func_0014f208(BD_VALUE* bd) asm("_Z13func_0014f208P8BD_VALUE");
-void func_0014f208(BD_VALUE* bd) { func_0014f300(bd); }
+void func_0014f208(BD_VALUE* bd) { dk_information_alloc_layouts(bd); }
 }  // namespace n0014f208
 
 // 0014f220 (was src/anon/tiny.cpp)
@@ -495,8 +495,8 @@ void dk__GET_MUNNY__ctor(void*) asm("dk__GET_MUNNY__ctor");
 extern Sys* D_00347f80 asm("D_00347f80");
 static inline void* halloc(u32 n) { Sys* s = D_00347f80; return s->heap->vt->alloc(s->heap, n, 0); }
 /*TARGET 0014f300*/
-void func_0014f300(void* a0) asm("_Z13func_0014f300Pv");
-void func_0014f300(void* a0) {
+void dk_information_alloc_layouts(void* a0) asm("_Z28dk_information_alloc_layoutsPv");
+void dk_information_alloc_layouts(void* a0) {
     void*& g0 = D_0034a428; void*& g2 = D_0034a430;
     dk__INFORMATION__clearSlots(a0);
     void* p = halloc(0x19b0);
@@ -712,12 +712,12 @@ namespace n0014f788 {
 
 // 0014ddb0: moved to src/anon/unit_0014d680.cpp
 
-u32 func_0014f788(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("_Z13func_0014f788jjjjj");
+u32 dk_timer_new(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("_Z12dk_timer_newjjjjj");
 // 001491d8: moved to src/harata/libdk/mapfile.cpp
 
 // 0014ddb0: moved to src/anon/unit_0014d680.cpp
 
-u32 func_0014f788(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
+u32 dk_timer_new(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 b34 = 0x00340000;
     u32 s1 = a4;
     u32 s2 = a1;
@@ -730,7 +730,7 @@ u32 func_0014f788(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 fn = *(u32*)(*(u32*)obj + 0);
     u32 s0 = ((u32 (*)(u32, u32, u32))fn)(obj, 6576, 0);
     dk__TIMER__ctor(s0);
-    func_00150de0(s0, s5, s2, s3, s4, s1);
+    dk_timer_create_with_param(s0, s5, s2, s3, s4, s1);
     return s0;
 }
 }  // namespace n0014f788
@@ -1084,7 +1084,7 @@ s32 func_0023a988(W1630Seq *) asm("_ZN2YI8SEQUENCE10GetActiveYEv");
 s32 func_0023aa78(W1630Seq *) asm("_ZN2YI8SEQUENCE10GetParamCrEv");
 s32 func_0023aa98(W1630Seq *) asm("_ZN2YI8SEQUENCE10GetParamExEv");
 void dk__INFO_BASE__create(W1630Menu *, u32, s32, u32, u32, s32) asm("dk__INFO_BASE__create");
-void func_00150660(W1630Menu *) asm("func_00150660");
+void dk_counter_reset_sprite_loops(W1630Menu *) asm("dk_counter_reset_sprite_loops");
 inline static void W1630_setParent(W1630Sprite *obj, W1630Sprite *parent)
 {
   obj->parent = parent;
@@ -1193,7 +1193,7 @@ void dk__COUNTER__create(W1630Menu *self, u32 a1, u32 a2, s32 mode, s32 hasExtra
   dk__INFO_BASE__create(self, *new_var2, cr, 3200, 8, *new_var);
   W1630_setParent(&self->base, 0);
   func_00138c40(&self->base, self->x, self->y);
-  func_00150660(self);
+  dk_counter_reset_sprite_loops(self);
   self->f6152 = -1;
   sum = 1;
   self->f6164 = -sum;
@@ -1340,8 +1340,8 @@ void COUNTER_alertLoop(u8* self) {
 namespace n00150648 {
 void dk__COUNTER__releaseAlert(void*) asm("_Z25dk__COUNTER__releaseAlertPv");
 /*TARGET 00150648*/
-void func_00150648(BD_VALUE* bd) asm("_Z13func_00150648P8BD_VALUE");
-void func_00150648(BD_VALUE* bd) { dk__COUNTER__releaseAlert(bd); }
+void dk_counter_release_alert_thunk(BD_VALUE* bd) asm("_Z30dk_counter_release_alert_thunkP8BD_VALUE");
+void dk_counter_release_alert_thunk(BD_VALUE* bd) { dk__COUNTER__releaseAlert(bd); }
 }  // namespace n00150648
 
 // 00150660 (was src/anon/tiny_more2.cpp)
@@ -1349,10 +1349,10 @@ namespace n00150660 {
 /*TARGET 00150660*/
 // 0x0013c720: definition moved into src/anon/unit_0013a8b8.cpp
 
-void func_00150660(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_00150660jjjj");
+void dk_counter_reset_sprite_loops(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z29dk_counter_reset_sprite_loopsjjjj");
 // 0x0013c720: definition moved into src/anon/unit_0013a8b8.cpp
 
-void func_00150660(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; ((DkCounterLayout*)a0)->frame.field_188 = 4; ((DkCounterLayout*)a0)->alert.field_188 = 10; }
+void dk_counter_reset_sprite_loops(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; ((DkCounterLayout*)a0)->frame.field_188 = 4; ((DkCounterLayout*)a0)->alert.field_188 = 10; }
 }  // namespace n00150660
 
 // 00150678 (was src/anon/auto80_199_queue.cpp)
@@ -1700,10 +1700,10 @@ void dk__TIMER__create(void*, u32, u32, u32, u32, s32) asm("dk__TIMER__create");
 /*TARGET 00150de0*/
 // 0x00143b60: definition moved into src/anon/unit_00142c90.cpp
 
-void func_00150de0(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) asm("func_00150de0");
+void dk_timer_create_with_param(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) asm("dk_timer_create_with_param");
 // 0x00143b60: definition moved into src/anon/unit_00142c90.cpp
 
-void func_00150de0(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
+void dk_timer_create_with_param(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
     ((DkTimerLayout*)p)->field_19a0 = a5;
     dk__TIMER__create(p, a1, a2, a3, a4, -1);
 }
@@ -1828,8 +1828,8 @@ namespace n00151100 {
 // set_vtbl_36eb28_then_call
 u32 func_0023aa98(u32, u32, u32, u32) asm("_Z13func_0023aa98jjjj");
 /*TARGET 00151100*/
-u32 func_00151100(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00151100jjjj");
-u32 func_00151100(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk_timer_seq_param_is_one(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25dk_timer_seq_param_is_onejjjj");
+u32 dk_timer_seq_param_is_one(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r16;
     r4 = (u32)((s32)r4 + (928));
     r16 = r5;
@@ -1879,7 +1879,7 @@ void dk__TIMER__forceLeave(W1898Menu2*) asm("dk__TIMER__forceLeave");
 void func_00138c40(W1898Sprite*, s32, s32) asm("func_00138c40");
 s32 timer_get_count(void) asm("timer_get_count");
 void dk__Clock__vCountToHMSMS(s32, s32*, s32*, s32*, s32*) asm("dk__Clock__vCountToHMSMS");
-s32 func_00151100(W1898Menu2*, s32) asm("func_00151100");
+s32 dk_timer_seq_param_is_one(W1898Menu2*, s32) asm("dk_timer_seq_param_is_one");
 void func_00150260(void*, s32, s32, s32*) asm("func_00150260");
 void func_00138c10(W1898Sprite*, s32) asm("func_00138c10");
 s32 func_0014c9a0(void) asm("func_0014c9a0");
@@ -1916,7 +1916,7 @@ void dk__TIMER__update(W1898Menu2* self) {
         return;
     }
     if (self->shown != v) {
-        if (func_00151100(self, v)) {
+        if (dk_timer_seq_param_is_one(self, v)) {
             v += 60;
             dk__Clock__vCountToHMSMS(v, &a, &b, &c, &d);
         }
@@ -1931,7 +1931,7 @@ void dk__TIMER__update(W1898Menu2* self) {
         func_00138c10(&self->items[5], buf[0]);
         func_00138c10(&self->extra, 23);
         func_00138c10(&self->extra2, 24);
-        if (func_00151100(self, v)) {
+        if (dk_timer_seq_param_is_one(self, v)) {
             v -= 60;
             dk__Clock__vCountToHMSMS(v, &a, &b, &c, &d);
         }
@@ -2115,7 +2115,7 @@ s32 func_0023aa38(W2418Seq*) asm("func_0023aa38");
 s32 func_0023aa78(W2418Seq*) asm("func_0023aa78");
 void dk__INFO_BASE__create(W2418Menu3*, u32, s32, u32, u32, s32) asm("dk__INFO_BASE__create");
 void dk__MISSION_GAUGE__updateGauge(W2418Menu3*) asm("dk__MISSION_GAUGE__updateGauge");
-void func_00151bd8(W2418Menu3*) asm("func_00151bd8");
+void dk_mission_gauge_reset_sprite_loops(W2418Menu3*) asm("dk_mission_gauge_reset_sprite_loops");
 static inline void W2418_setParent(W2418Sprite* obj, W2418Sprite* parent) {
     obj->parent = parent;
     func_001396b0(obj);
@@ -2174,7 +2174,7 @@ void dk__MISSION_GAUGE__create(W2418Menu3* self, u32 a1, u32 a2, s32 mode, f32* 
     func_00138c68(&self->spr[2], func_0023aa18(&self->spr[0].seq), func_0023aa38(&self->spr[0].seq));
     W2418_setParent(&self->spr[0], 0);
     func_00138c40(&self->spr[0], self->x, self->y);
-    func_00151bd8(self);
+    dk_mission_gauge_reset_sprite_loops(self);
     self->f2892 = nm1;
 }
 }  // namespace n001516b0
@@ -2282,8 +2282,8 @@ void dk__MISSION_GAUGE__releaseAlert(u32 a0) {
 // 00151bd8 (was src/anon/tiny_more2.cpp)
 namespace n00151bd8 {
 /*TARGET 00151bd8*/
-void func_00151bd8(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_00151bd8jjjj");
-void func_00151bd8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; ((DkMissionGaugeLayout*)a0)->frame.field_188 = 4; ((DkMissionGaugeLayout*)a0)->alert.field_188 = 10; }
+void dk_mission_gauge_reset_sprite_loops(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z35dk_mission_gauge_reset_sprite_loopsjjjj");
+void dk_mission_gauge_reset_sprite_loops(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; ((DkMissionGaugeLayout*)a0)->frame.field_188 = 4; ((DkMissionGaugeLayout*)a0)->alert.field_188 = 10; }
 }  // namespace n00151bd8
 
 // 00151bf0 (was src/anon/auto80_199_queue.cpp)
@@ -2676,8 +2676,8 @@ u32 func_0013d7e0(void) asm("func_0013d7e0");
 void func_00138d60(u8*, u32, u32, u32, u32, u32, u32) asm("func_00138d60");
 void func_0023aa78(u8*) asm("func_0023aa78");
 /*TARGET 00152508*/
-void func_00152508(u8* p, u32 a, u32 b, u32 c, u32 d) asm("func_00152508");
-void func_00152508(u8* p, u32 a, u32 b, u32 c, u32 d) {
+void levelup_info_create_message(u8* p, u32 a, u32 b, u32 c, u32 d) asm("levelup_info_create_message");
+void levelup_info_create_message(u8* p, u32 a, u32 b, u32 c, u32 d) {
     u32 r = func_0013a7e8(1);
     func_00138d60(p, 9000, r, func_0013d7e0(), a, c, 14);
     ((DkSpriteExLayout*)p)->sprite.pos_y = d;
@@ -2703,10 +2703,10 @@ namespace n001525b8 {
 extern char D_0034a678[] asm("D_0034a678");
 extern char D_0034a698[] asm("D_0034a698");
 u32 pair_get(u8*, u32, u32, char*) asm("pair_get");
-void func_00152508(u8*, u32, u32, u32, u32) asm("func_00152508");
+void levelup_info_create_message(u8*, u32, u32, u32, u32) asm("levelup_info_create_message");
 /*TARGET 001525b8*/
-void func_001525b8(u8* p, s32 mode, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("func_001525b8");
-void func_001525b8(u8* p, s32 mode, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
+void levelup_info_create_q0_entry(u8* p, s32 mode, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("levelup_info_create_q0_entry");
+void levelup_info_create_q0_entry(u8* p, s32 mode, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
     u32 r = 0;
     switch (mode) {
     case 0: r = pair_get(p, e, c, D_0034a678); break;
@@ -2716,7 +2716,7 @@ void func_001525b8(u8* p, s32 mode, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
     ((DkSpriteExLayout*)p)->field_1bc = d;
     ((DkSpriteExLayout*)p)->field_1b8 = c;
     ((DkSpriteExLayout*)p)->field_1b4 = a;
-    func_00152508(p, r, a, b, f);
+    levelup_info_create_message(p, r, a, b, f);
 }
 }  // namespace n001525b8
 
@@ -2740,8 +2740,8 @@ void dk__LEVEL_UP_SUMMON__draw(u8* a, void* b, void* c, void* d) {
 // 00152718 (was src/anon/auto80_199_queue.cpp)
 namespace n00152718 {
 /*TARGET 00152718*/
-void func_00152718(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00152718jjjj");
-void func_00152718(u32 a0, u32 a1, u32 a2, u32 a3) {
+void levelup_info_draw_sub_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29levelup_info_draw_sub_messagejjjj");
+void levelup_info_draw_sub_message(u32 a0, u32 a1, u32 a2, u32 a3) {
     u8 buf[96];
     u32 s1 = a0 + 24;
     u32 s2 = a1;
@@ -2767,8 +2767,8 @@ void func_00152718(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001527b8 (was src/anon/auto80_199_queue.cpp)
 namespace n001527b8 {
 /*TARGET 001527b8*/
-void func_001527b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001527b8jjjj");
-void func_001527b8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void levelup_info_draw_main_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30levelup_info_draw_main_messagejjjj");
+void levelup_info_draw_main_message(u32 a0, u32 a1, u32 a2, u32 a3) {
     u8 buf[96];
     u32 s2 = a3;
     u32 s0 = a1;
@@ -2806,11 +2806,11 @@ void dk__LEVEL_UP__calcPos(u8* p, s32* x, s32* y, s32* r, s32* b, u32* fl) {
 
 // 00152910 (was src/anon/auto80_199_queue.cpp)
 namespace n00152910 {
-void func_00152718(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00152718jjjj");
-void func_001527b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001527b8jjjj");
+void levelup_info_draw_sub_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29levelup_info_draw_sub_messagejjjj");
+void levelup_info_draw_main_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30levelup_info_draw_main_messagejjjj");
 /*TARGET 00152910*/
-void func_00152910(u32 a0) asm("_Z13func_00152910j");
-void func_00152910(u32 a0) {
+void levelup_info_draw_entry(u32 a0) asm("_Z23levelup_info_draw_entryj");
+void levelup_info_draw_entry(u32 a0) {
     u32 s0 = a0;
     u32 v0;
     u32 v1;
@@ -2822,9 +2822,9 @@ void func_00152910(u32 a0) {
 
     dk__LEVEL_UP__calcPos(s0, (u32)&v0, (u32)&v1, (u32)&v2, (u32)&v3, (u32)&v4);
 
-    func_001527b8(s0, v0, v1, v4);
+    levelup_info_draw_main_message(s0, v0, v1, v4);
     dk__LEVEL_UP_SUMMON__draw(s0, v2, v3, v4);
-    func_00152718(s0, v0, v1, v4);
+    levelup_info_draw_sub_message(s0, v0, v1, v4);
 }
 }  // namespace n00152910
 
@@ -2833,27 +2833,27 @@ namespace n00152990 {
 // 0x0014ad58: definition moved into src/harata/libdk/fade.cpp
 extern u8 D_0034a6b8[] asm("D_0034a6b8");
 u32 pair_get(u8*, u32, u32, u8*) asm("pair_get");
-void func_00152508(u8*, u32, u32, u32, u32) asm("func_00152508");
+void levelup_info_create_message(u8*, u32, u32, u32, u32) asm("levelup_info_create_message");
 /*TARGET 00152990*/
-void func_00152990(u8* p, u32 a1, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) asm("func_00152990");
-void func_00152990(u8* p, u32 a1, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g)
+void levelup_info_create_q1_entry(u8* p, u32 a1, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) asm("levelup_info_create_q1_entry");
+void levelup_info_create_q1_entry(u8* p, u32 a1, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g)
 {
     u32 r = pair_get(p, f, d, D_0034a6b8);
     ((DkSpriteExLayout*)p)->field_1c0 = f;
     ((DkSpriteExLayout*)p)->field_1bc = e;
     ((DkSpriteExLayout*)p)->field_1b8 = d;
     ((DkSpriteExLayout*)p)->field_1b4 = b;
-    func_00152508(p, r, b, c, g);
+    levelup_info_create_message(p, r, b, c, g);
 }
 }  // namespace n00152990
 
 // 00152a30 (was src/anon/auto80_199_queue.cpp)
 namespace n00152a30 {
-void func_00152718(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00152718jjjj");
-void func_001527b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001527b8jjjj");
+void levelup_info_draw_sub_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29levelup_info_draw_sub_messagejjjj");
+void levelup_info_draw_main_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30levelup_info_draw_main_messagejjjj");
 /*TARGET 00152a30*/
-void func_00152a30(u32 a0) asm("_Z13func_00152a30j");
-void func_00152a30(u32 a0) {
+void levelup_info_draw_entry_opt_summon(u32 a0) asm("_Z34levelup_info_draw_entry_opt_summonj");
+void levelup_info_draw_entry_opt_summon(u32 a0) {
     u32 s0 = a0;
     u32 v0;
     u32 v1;
@@ -2864,32 +2864,32 @@ void func_00152a30(u32 a0) {
     func_001390c0(s0);
     dk__LEVEL_UP__calcPos(s0, (u32)&v0, (u32)&v1, (u32)&v2, (u32)&v3, (u32)&v4);
 
-    func_001527b8(s0, v0, v1, v4);
+    levelup_info_draw_main_message(s0, v0, v1, v4);
     if (((DkSpriteExLayout*)s0)->field_1c0 != 0) {
         dk__LEVEL_UP_SUMMON__draw(s0, v2, v3, v4);
     }
-    func_00152718(s0, v0, v1, v4);
+    levelup_info_draw_sub_message(s0, v0, v1, v4);
 }
 }  // namespace n00152a30
 
 // 00152ab8 (was src/anon/batch_w203.cpp)
 namespace n00152ab8 {
-void func_00152508(void*, u32, u32, u32, u32) asm("func_00152508");
+void levelup_info_create_message(void*, u32, u32, u32, u32) asm("levelup_info_create_message");
 struct W203C { u8 p[0x1b4]; u32 a, b, c, d; };
 /*TARGET 00152ab8*/
-void func_00152ab8(W203C* a, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00152ab8");
-void func_00152ab8(W203C* a, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void levelup_info_create_fixed_entry(W203C* a, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("levelup_info_create_fixed_entry");
+void levelup_info_create_fixed_entry(W203C* a, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
   a->c = a5; a->b = a4; a->a = a2; a->d = a6;
-  func_00152508(a, 108, a2, a3, a7);
+  levelup_info_create_message(a, 108, a2, a3, a7);
 }
 }  // namespace n00152ab8
 
 // 00152ae8 (was src/anon/auto80_199_queue.cpp)
 namespace n00152ae8 {
-void func_001527b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001527b8jjjj");
+void levelup_info_draw_main_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30levelup_info_draw_main_messagejjjj");
 /*TARGET 00152ae8*/
-void func_00152ae8(u32 a0) asm("_Z13func_00152ae8j");
-void func_00152ae8(u32 a0) {
+void levelup_info_draw_entry_no_sub(u32 a0) asm("_Z30levelup_info_draw_entry_no_subj");
+void levelup_info_draw_entry_no_sub(u32 a0) {
     u32 s0 = a0;
     u32 v0;
     u32 v1;
@@ -2900,7 +2900,7 @@ void func_00152ae8(u32 a0) {
     func_001390c0(s0);
     dk__LEVEL_UP__calcPos(s0, (u32)&v0, (u32)&v1, (u32)&v2, (u32)&v3, (u32)&v4);
 
-    func_001527b8(s0, v0, v1, v4);
+    levelup_info_draw_main_message(s0, v0, v1, v4);
     dk__LEVEL_UP_SUMMON__draw(s0, v2, v3, v4);
 }
 }  // namespace n00152ae8
@@ -2939,9 +2939,9 @@ struct W1631Entry {
     u8 ext[64];     // 0x218
 };
 s32 func_00139d78(void*) asm("func_00139d78");
-s32 func_001525b8(W1631Entry*, s32, s32, void*, void*, s32, s32, s32) asm("func_001525b8");
-s32 func_00152990(W1631Entry*, s32, s32, void*, void*, s32, s32, s32) asm("func_00152990");
-s32 func_00152ab8(W1631Entry*, s32, s32, void*, void*, s32, s32, s32) asm("func_00152ab8");
+s32 levelup_info_create_q0_entry(W1631Entry*, s32, s32, void*, void*, s32, s32, s32) asm("levelup_info_create_q0_entry");
+s32 levelup_info_create_q1_entry(W1631Entry*, s32, s32, void*, void*, s32, s32, s32) asm("levelup_info_create_q1_entry");
+s32 levelup_info_create_fixed_entry(W1631Entry*, s32, s32, void*, void*, s32, s32, s32) asm("levelup_info_create_fixed_entry");
 typedef s32 (*W1631EntryFn)(W1631Entry*, s32, s32, void*, void*, s32, s32, s32);
 template <int N> struct W1631Ring {
     s32 w;
@@ -2990,17 +2990,17 @@ void dk__LEVELUP_INFO__update(W1631Disp* self) asm("dk__LEVELUP_INFO__update");
 void dk__LEVELUP_INFO__update(W1631Disp* self) {
     {
         W1631Queue<16>& q = self->q0;
-        if (!self->q0.ring.isEmpty() && (s32)(self->q0.flags & 1) == 1) q.process<func_001525b8>();
+        if (!self->q0.ring.isEmpty() && (s32)(self->q0.flags & 1) == 1) q.process<levelup_info_create_q0_entry>();
         q.check();
     }
     {
         W1631Queue<4>& q = self->q1;
-        if (!self->q1.ring.isEmpty() && (s32)(self->q1.flags & 1) == 1) q.process<func_00152990>();
+        if (!self->q1.ring.isEmpty() && (s32)(self->q1.flags & 1) == 1) q.process<levelup_info_create_q1_entry>();
         q.check();
     }
     {
         W1631Queue<4>& q = self->q2;
-        if (!self->q2.ring.isEmpty() && (s32)(self->q2.flags & 1) == 1) q.process<func_00152ab8>();
+        if (!self->q2.ring.isEmpty() && (s32)(self->q2.flags & 1) == 1) q.process<levelup_info_create_fixed_entry>();
         q.check();
     }
 }

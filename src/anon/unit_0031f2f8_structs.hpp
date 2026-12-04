@@ -24,7 +24,7 @@ struct Word70Obj {
 U31F2F8_CHECK(Word70Obj, field_70, 0x70);
 
 // YS::WINDOW_BASE members passed by address: the select member at 0x33c, the tail member at 0x4ac
-// and the member at 0xb6c used by func_0031fd60.
+// and the member at 0xb6c used by ys_window_set_tutorial_part.
 struct WinBaseMembers {
     u8 pad_0[0x33c];
     u8 select[0x4ac - 0x33c];

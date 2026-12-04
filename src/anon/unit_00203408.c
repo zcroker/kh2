@@ -22,8 +22,8 @@ void* pppAlloc(Res203408*, s32);
 void ppp_assert_fail(char*, char*, s32);
 void sceVu0CopyVector(V203408*, V203408*);
 s32 puts(char*);
-void func_00202ce0(Set203408*, Ent203408*, St203408*);
-s32 func_00203408(u8* base, Ent203408* e, Ctx203408* c)
+void ryj_shipoly_bone_build(Set203408*, Ent203408*, St203408*);
+s32 ryj_shipoly_bone_update_samples(u8* base, Ent203408* e, Ctx203408* c)
 {
     St203408* st = (St203408*)(base + c->off[1] + 160);
     Set203408* set;
@@ -83,7 +83,7 @@ s32 func_00203408(u8* base, Ent203408* e, Ctx203408* c)
         h = (H203408*)((u8*)h + size * h->count);
         h = h + 1;
     }
-    if (set->w0 == set->w8 * 2 + 2) func_00202ce0(set, e, st);
+    if (set->w0 == set->w8 * 2 + 2) ryj_shipoly_bone_build(set, e, st);
 }
 
 /* 00203740 (was gap, written for the unit): strip draw: fill the packet and hand it to the model drawer. */
@@ -106,7 +106,7 @@ extern f32 D_01d9e840[4][4];
 extern f32 D_01d9ea00[4][4];
 void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 void sceVu0UnitMatrix(f32 (*)[4]);
-s32 func_0020f1e0(Model203740*, Pk203740*, s32);
+s32 ppp_model_make_packet(Model203740*, Pk203740*, s32);
 static inline void ini203740(Pk203740* q, Model203740* md) { q->p44 = 0; q->h08 = md->h22; q->f1c = 0; q->b0a = 0; }
 void func_00203740(u8* base, Par203740* d, Ctx203408* c)
 {
@@ -115,7 +115,7 @@ void func_00203740(u8* base, Par203740* d, Ctx203408* c)
     u8* col;
     Ent203740* ent;
     Model203740* md;
-    func_00203408(base, (Ent203408*)d, c);
+    ryj_shipoly_bone_update_samples(base, (Ent203408*)d, c);
     if (d->id == 0xffff) return;
     if (D_00354680 == 0) return;
     if (D_00354684 <= 0) return;
@@ -159,5 +159,5 @@ void func_00203740(u8* base, Par203740* d, Ctx203408* c)
     p.f0c = 0;
     p.pos = 0;
     p.f40 = 0;
-    D_01d9eaa4 = func_0020f1e0(md, &p, ent->f32);
+    D_01d9eaa4 = ppp_model_make_packet(md, &p, ent->f32);
 }

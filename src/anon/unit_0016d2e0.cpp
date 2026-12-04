@@ -323,8 +323,8 @@ struct V209 {
 } __attribute__((aligned(16)));
 struct VP209 { V209* p; u32 x; f32 y; };
 extern V209 ys_math_rotation_between(V209* self, u32 x, f32 y) asm("ys_math_rotation_between");
-void func_0016d800(VP209* a) asm("func_0016d800");
-void func_0016d800(VP209* a) {
+void ys_trap_rotation_between(VP209* a) asm("ys_trap_rotation_between");
+void ys_trap_rotation_between(VP209* a) {
     V209* self = a->p;
     u32 x = a->x;
     *self = ys_math_rotation_between(self, x, a->y);
@@ -423,8 +423,8 @@ static inline void W2437_scaleM(W2437M4* m, W2437V4* s) {
 }
 struct W2437Obj { W2437V4* pos; f32 scale; };
 void fmatrix_set_identity(W2437M4*) asm("fmatrix_set_identity");
-void func_0016d968(W2437Obj* o) asm("func_0016d968");
-void func_0016d968(W2437Obj* o) {
+void ys_make_scale_pos_matrix(W2437Obj* o) asm("ys_make_scale_pos_matrix");
+void ys_make_scale_pos_matrix(W2437Obj* o) {
     W2437M4 m;
     fmatrix_set_identity(&m);
     W2437V4 s;
@@ -729,11 +729,11 @@ u32 func_0016e090(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0016e0c8 (from anon/tiny_wrappers_more80_reloc.cpp)
 namespace n0016e0c8 {
-u32 func_00189028(u32, u32, u32, u32) asm("func_00189028");
+u32 YS__SAVERAM_BATTLE__set_partram(u32, u32, u32, u32) asm("YS__SAVERAM_BATTLE__set_partram");
 extern u8 D_0032e020 asm("D_0032e020");
 u32 func_0016e0c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS28trap_saveram_set_form_weaponEP8BD_VALUE");
 u32 func_0016e0c8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00189028((u32)&D_0032e020, ((u32)(*(u32*)((u32)(a0) + 0u))), ((u32)(*(u32*)((u32)(a0) + 4u))), ((u32)(*(u32*)((u32)(a0) + 8u))));
+    return YS__SAVERAM_BATTLE__set_partram((u32)&D_0032e020, ((u32)(*(u32*)((u32)(a0) + 0u))), ((u32)(*(u32*)((u32)(a0) + 4u))), ((u32)(*(u32*)((u32)(a0) + 8u))));
 }
 }  // namespace n0016e0c8
 
@@ -1141,8 +1141,8 @@ void trap_item_reduce(BD_VALUE* bd) { YS_ITEM_Reduce(bd->i, bd[1].i); }
 // 0016e858 (from anon/tiny_auto80_queue.cpp)
 namespace n0016e858 {
 extern u8 D_0034d8a8 asm("D_0034d8a8");
-void func_0016e858(u32 a0, u32 a1) asm("_Z16wtarget_0016e858jjjj");
-void func_0016e858(u32 a0, u32 a1) {
+void YS__static_init_destruct(u32 a0, u32 a1) asm("_Z24YS__static_init_destructjjjj");
+void YS__static_init_destruct(u32 a0, u32 a1) {
     if (a1 == 0xffffu) {
         if (a0 == 1u) {
             *(u32*)&D_0034d8a8 = a0;
@@ -1173,18 +1173,18 @@ void func_0016e8b0(void) {}
 
 // 0016e8b8 (from anon/tiny_wrappers_more.cpp)
 namespace n0016e8b8 {
-u32 func_0016e858(u32, u32, u32, u32) asm("_Z16wtarget_0016e858jjjj");
+u32 YS__static_init_destruct(u32, u32, u32, u32) asm("_Z24YS__static_init_destructjjjj");
 u32 YS__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__static_init");
 u32 YS__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0016e858(0x00000001u, 0x0000ffffu, a2, a3);
+    return YS__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n0016e8b8
 
 // 0016e8d8 (never written before: the _GLOBAL__D_ stub)
 namespace g0016e8d8 {
-u32 func_0016e858(u32, u32, u32, u32) asm("_Z16wtarget_0016e858jjjj");
+u32 YS__static_init_destruct(u32, u32, u32, u32) asm("_Z24YS__static_init_destructjjjj");
 u32 func_0016e8d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0016e8d8");
 u32 func_0016e8d8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0016e858(0, 0x0000ffffu, a2, a3);
+    return YS__static_init_destruct(0, 0x0000ffffu, a2, a3);
 }
 }  // namespace g0016e8d8

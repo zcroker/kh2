@@ -94,7 +94,7 @@ void message_file_clear(s32 idx) {
     s->data = 0;
 }
 
-void func_001920f0(u8* msg);
+void YS__MESSAGE__format_six_numbers(u8* msg);
 }
 
 struct NoTail { ~NoTail() {} };
@@ -108,7 +108,7 @@ void u_tail4_00192048(u32 id, u32, u32, u32)
         if (o && (r = YS__STOP_TABLE__Get(o, id))) break;
     }
     if (!r) r = YS__STOP_TABLE__Get(s_files[1].data, 0x8adc);
-    if (id - 19136 < 3) func_001920f0(r);
+    if (id - 19136 < 3) YS__MESSAGE__format_six_numbers(r);
 }
 
 extern "C" {
@@ -118,7 +118,7 @@ char* message_format(u8* s, char* out, s32 unused, ...);
 static char s_text[256];
 static char s_num[6][8];
 
-void func_001920f0(u8* msg) {
+void YS__MESSAGE__format_six_numbers(u8* msg) {
     s32 i, j, k = 0;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 2; j++) {
@@ -349,7 +349,7 @@ void message_measure_line(u8* n, MsgFont* a, MsgStyle* b, R192868* out)
     out->sum -= k2;
 }
 
-void func_00192940(u8* p, MsgFont* font, MsgStyle st, R192868* out) {
+void YS__MESSAGE__measure_line(u8* p, MsgFont* font, MsgStyle st, R192868* out) {
     message_measure_line(p, font, &st, out);
 }
 
@@ -399,7 +399,7 @@ int MESSAGE::get_size() const {
 }  // namespace YS
 
 extern "C" {
-s32 func_00192b80(u8* n) {
+s32 YS__MESSAGE__count_lines(u8* n) {
     s32 depth = 1;
     if (n) {
         do {

@@ -8,7 +8,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 #include <stdarg.h>
 
 // 00202978 (was gap, written for the unit): trail reset (ryjProg/pppRyjDrawShipoly.c, the init of
-// func_00202428/func_00201d60's state; same shape as func_002039c0).
+// func_00202428/ryj_shipoly_build's state; same shape as func_002039c0).
 namespace n00202978 {
 struct StG { u32 cur; u8 cnt; u8 on; u8 pad6[2]; void* key; };
 void func_00202978(u8* base, u8* c) asm("func_00202978");
@@ -153,10 +153,10 @@ extern u8 D_003590e0[] asm("D_003590e0");
 /*TARGET 002029e8*/
 // 0x00201978: definition moved into src/anon/unit_00200578.cpp
 
-void func_002029e8(void* in, s32 n, void* out) asm("func_002029e8");
+void ryj_shipoly_bone_spline_solve(void* in, s32 n, void* out) asm("ryj_shipoly_bone_spline_solve");
 // 0x00201978: definition moved into src/anon/unit_00200578.cpp
 
-void func_002029e8(void* in, s32 n, void* out)
+void ryj_shipoly_bone_spline_solve(void* in, s32 n, void* out)
 {
     u128 work[128];
     SPLINE_SOLVE(in, n, out, D_003590e0, work);
@@ -182,11 +182,11 @@ extern F8 D_003590f0 asm("D_003590f0");
 // 0x001d7d68: definition moved into src/anon/unit_001d7458.cpp
 
 // Cubic interpolation between key pairs a[i], b[i] at fraction t (VU0).
-void func_00202ba0(Vec4* out, Vec4* a, Vec4* b, f32 t) asm("func_00202ba0");
+void ryj_shipoly_bone_spline_eval(Vec4* out, Vec4* a, Vec4* b, f32 t) asm("ryj_shipoly_bone_spline_eval");
 // 0x001d7d68: definition moved into src/anon/unit_001d7458.cpp
 
 // Cubic interpolation between key pairs a[i], b[i] at fraction t (VU0).
-void func_00202ba0(Vec4* out, Vec4* a, Vec4* b, f32 t) {
+void ryj_shipoly_bone_spline_eval(Vec4* out, Vec4* a, Vec4* b, f32 t) {
     s32 i = (s32)t;
     a += i;
     b += i;
@@ -205,8 +205,8 @@ void func_00202ba0(Vec4* out, Vec4* a, Vec4* b, f32 t) {
 // 00202c20 (was src/anon/batch_w77.cpp)
 namespace n00202c20 {
 /*TARGET 00202c20*/
-void func_00202c20(u8* p, s32* x, s32* w, s32* y, s32* h) asm("func_00202c20");
-void func_00202c20(u8* p, s32* x, s32* w, s32* y, s32* h)
+void ryj_shipoly_bone_uv_rect(u8* p, s32* x, s32* w, s32* y, s32* h) asm("ryj_shipoly_bone_uv_rect");
+void ryj_shipoly_bone_uv_rect(u8* p, s32* x, s32* w, s32* y, s32* h)
 {
     s32 x0 = 0;
     s32 ww = 4096;

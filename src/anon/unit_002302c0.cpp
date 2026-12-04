@@ -44,11 +44,11 @@ struct Path {
     f32 length;
     PathKey keys[1];
 };
-void func_0022fe08(Vec* out, f32 s, Path* p, s32 i) asm("func_0022fe08");
+void event_spline_eval_segment(Vec* out, f32 s, Path* p, s32 i) asm("event_spline_eval_segment");
 void calc_rot_y_toward(Vec* a, Vec* b, Rot* rot) asm("calc_rot_y_toward");
 /*TARGET 002302c0*/
-s32 func_002302c0(f32 t, Path* p, Vec* out, Rot* rot) asm("func_002302c0");
-s32 func_002302c0(f32 t, Path* p, Vec* out, Rot* rot) {
+s32 event_spline_path_eval(f32 t, Path* p, Vec* out, Rot* rot) asm("event_spline_path_eval");
+s32 event_spline_path_eval(f32 t, Path* p, Vec* out, Rot* rot) {
     Vec p0, p1, d;
     f32 pos;
     f32 acc;
@@ -73,15 +73,15 @@ s32 func_002302c0(f32 t, Path* p, Vec* out, Rot* rot) {
             if (k->dist <= pos && pos < k[1].dist) {
                 f32 l;
                 acc = k->dist;
-                func_0022fe08(&p0, 0.0f, p, i);
+                event_spline_eval_segment(&p0, 0.0f, p, i);
                 if (pos == acc) {
                     *out = p0;
-                    func_0022fe08(&p1, 0.025f, p, i);
+                    event_spline_eval_segment(&p1, 0.025f, p, i);
                     calc_rot_y_toward(&p0, &p1, rot);
                     return 1;
                 }
                 for (s = 0.025f; s <= 1.0f; s += 0.025f) {
-                    func_0022fe08(&p1, s, p, i);
+                    event_spline_eval_segment(&p1, s, p, i);
                     d = p1 - p0;
                     l = d.length();
                     if (pos < acc + l) {
@@ -111,15 +111,15 @@ s32 func_002302c0(f32 t, Path* p, Vec* out, Rot* rot) {
             if (k->dist <= pos && pos <= k[1].dist) {
                 f32 l;
                 acc = k->dist;
-                func_0022fe08(&p0, 0.0f, p, i);
+                event_spline_eval_segment(&p0, 0.0f, p, i);
                 if (pos == acc) {
                     *out = p0;
-                    func_0022fe08(&p1, 0.025f, p, i);
+                    event_spline_eval_segment(&p1, 0.025f, p, i);
                     calc_rot_y_toward(&p0, &p1, rot);
                     return 1;
                 }
                 for (s = 0.025f; s < 1.0f; s += 0.025f) {
-                    func_0022fe08(&p1, s, p, i);
+                    event_spline_eval_segment(&p1, s, p, i);
                     d = p1 - p0;
                     l = d.length();
                     if (pos < acc + l) {
@@ -157,7 +157,7 @@ extern f32 D_0035de1c asm("D_0035de1c");
 void YS__OBJ__is_valid(s32) asm("YS__OBJ__is_valid");
 void func_0016ace0(s32, V4*) asm("func_0016ace0");
 void func_0016aeb8(s32, f32) asm("func_0016aeb8");
-s32 func_002302c0(f32, s32, V4*, S2*) asm("func_002302c0");
+s32 event_spline_path_eval(f32, s32, V4*, S2*) asm("event_spline_path_eval");
 f32 sa__EVENT__calcValue_2(f32, void*, u32, s32) asm("sa__EVENT__calcValue_2");
 /*TARGET 002306a8*/
 void sa__EVENT__spline_ctrl(void) asm("sa__EVENT__spline_ctrl");
@@ -173,7 +173,7 @@ void sa__EVENT__spline_ctrl(void) {
                 } else if (D_0035de20 >= o->start) {
                     V4 v; S2 s;
                     Clip* c = D_0035dcec[i].r->clip;
-                    if (func_002302c0(sa__EVENT__calcValue_2(D_0035de1c * 0.5f - (f32)o->start, c->data, c->n, 0),
+                    if (event_spline_path_eval(sa__EVENT__calcValue_2(D_0035de1c * 0.5f - (f32)o->start, c->data, c->n, 0),
                                       D_0035dcec[i].r->b, &v, &s) == 1) {
                         s32 w;
                         v.w = 1.0f;
@@ -213,8 +213,8 @@ struct E230838 { s32 a; s32 b; };
 union U230838 { E230838* p; s32 i; };
 extern U230838 D_0035dce8_x10906 asm("D_0035dce8");
 /*TARGET 00230838*/
-void func_00230838(s32 v) asm("func_00230838");
-void func_00230838(s32 v) {
+void event_spline_list_add(s32 v) asm("event_spline_list_add");
+void event_spline_list_add(s32 v) {
     s32 i;
     for (i = 0; i < 64; i++) {
         E230838* e = (E230838*)((i << 3) + (u32)D_0035dce8_x10906.p);

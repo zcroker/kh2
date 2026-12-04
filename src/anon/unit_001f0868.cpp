@@ -8,11 +8,11 @@ namespace n001f0868 {
 
 
 
-void func_001f0868(u32 a0, u32 a1) asm("_Z13func_001f0868jj");
+void ppp_draw_mdl_loop_z_init(u32 a0, u32 a1) asm("_Z24ppp_draw_mdl_loop_z_initjj");
 
 
 
-void func_001f0868(u32 a0, u32 a1) {
+void ppp_draw_mdl_loop_z_init(u32 a0, u32 a1) {
     f32 f1 = *(f32 *)(a0 + 8);
     f32 z = 0.0f;
     *(volatile f32 *)(a1 + 4) = f1;
@@ -72,7 +72,7 @@ struct OscIn { u32 id; u32 pad[2]; f32 a, b; u32 pad2; f32 c, d; };
 extern u32 D_01d9ea9c asm("D_01d9ea9c");
 extern u32 D_01d9eab4 asm("D_01d9eab4");
 extern u8* D_01d9e6e0 asm("D_01d9e6e0");
-void func_001f0868(OscIn*, Osc*) asm("func_001f0868");
+void ppp_draw_mdl_loop_z_init(OscIn*, Osc*) asm("ppp_draw_mdl_loop_z_init");
 f32 to_2f9a38(f32, f32) asm("to_2f9a38");
 /*TARGET 001f08e0*/
 // to_2f9a38
@@ -80,7 +80,7 @@ void pppDrawMdlLoopZ(u8* base, OscIn* in, XfCtx2* c) asm("pppDrawMdlLoopZ");
 // to_2f9a38
 void pppDrawMdlLoopZ(u8* base, OscIn* in, XfCtx2* c) {
     Osc* o = (Osc*)(base + c->offs[2] + 160);
-    if (o->on == 0) func_001f0868(in, o);
+    if (o->on == 0) ppp_draw_mdl_loop_z_init(in, o);
     if (D_01d9ea9c) return;
     if (*(u64*)(D_01d9e6e0 + 168) & 0x000000ff0000ff00ULL) return;
     if (in->id == *(u32*)(base + 12)) {

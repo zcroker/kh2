@@ -58,8 +58,8 @@ void func_0023f618(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0023f628 {
 u32 func_00139d78(void*) asm("func_00139d78");
 /*TARGET 0023f628*/
-void func_0023f628(LayBaseObj* p, u32 a) asm("func_0023f628");
-void func_0023f628(LayBaseObj* p, u32 a) {
+void laybase_set_field40(LayBaseObj* p, u32 a) asm("laybase_set_field40");
+void laybase_set_field40(LayBaseObj* p, u32 a) {
     func_00139d78(p);
     p->field_40 = a;
 }
@@ -69,8 +69,8 @@ void func_0023f628(LayBaseObj* p, u32 a) {
 namespace n0023f660 {
 u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
 /*TARGET 0023f660*/
-u32 func_0023f660(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f660jjjj");
-u32 func_0023f660(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 laybase_get_field40(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19laybase_get_field40jjjj");
+u32 laybase_get_field40(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
     r2 = func_00139d78(r4, r5, r6, r7);
@@ -87,10 +87,10 @@ u32 func_00139d78(void*) asm("func_00139d78");
 /*TARGET 0023f688*/
 // 0x00226a78: definition moved into src/anon/unit_00224780.cpp
 
-void func_0023f688(LayBaseObj* p, u32 v) asm("func_0023f688");
+void laybase_set_field28(LayBaseObj* p, u32 v) asm("laybase_set_field28");
 // 0x00226a78: definition moved into src/anon/unit_00224780.cpp
 
-void func_0023f688(LayBaseObj* p, u32 v) {
+void laybase_set_field28(LayBaseObj* p, u32 v) {
     func_00139d78(p);
     p->field_28 = v;
 }
@@ -100,8 +100,8 @@ void func_0023f688(LayBaseObj* p, u32 v) {
 namespace n0023f6c0 {
 u8 func_00139d78(void*) asm("func_00139d78");
 /*TARGET 0023f6c0*/
-void func_0023f6c0(LayBaseObj* p, u32 a) asm("func_0023f6c0");
-void func_0023f6c0(LayBaseObj* p, u32 a) {
+void laybase_set_field48(LayBaseObj* p, u32 a) asm("laybase_set_field48");
+void laybase_set_field48(LayBaseObj* p, u32 a) {
     func_00139d78(p);
     p->field_48 = a;
 }
@@ -199,8 +199,8 @@ namespace n0023f7e0 {
 u32 Tz__LayFile__Init(u32, u32, u32, u32) asm("_Z17Tz__LayFile__Initjjjj");
 extern u8 D_0035ebd8 asm("D_0035ebd8");
 /*TARGET 0023f7e0*/
-u32 func_0023f7e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f7e0jjjj");
-u32 func_0023f7e0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 layfile_construct(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17layfile_constructjjjj");
+u32 layfile_construct(u32 a0, u32 a1, u32 a2, u32 a3) {
     ((LayFileObj*)a0)->vtbl = (u32)&D_0035ebd8;
     return Tz__LayFile__Init(a0, a1, a2, a3);
 }
@@ -288,7 +288,7 @@ void Tz__LayFile__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0023f8c8 (was src/anon/batch_w203.cpp)
 namespace n0023f8c8 {
 // to_161f48_arg1
-void func_0023fad0(void*) asm("func_0023fad0");
+void layfile_free_data(void*) asm("layfile_free_data");
 // 0x00152ab8: definition moved into src/anon/unit_0014ecb8.cpp
 
 // 00159c20: moved to src/harata/libdk/talkcamera.cpp
@@ -297,7 +297,7 @@ void u_call4_0023f8c8(LayFileObj* a) asm("_Z16u_call4_0023f8c8jjjj");
 /*TARGET 0023f8c8*/
 void u_call4_0023f8c8(LayFileObj* a) asm("_Z16u_call4_0023f8c8jjjj");
 void u_call4_0023f8c8(LayFileObj* a) {
-  if (a->loaded) func_0023fad0(a);
+  if (a->loaded) layfile_free_data(a);
   a->data = 0;
 }
 }  // namespace n0023f8c8
@@ -459,10 +459,10 @@ void LayFile_alloc(LayFileObj* self, const char* name) {
 // 0023fad0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023fad0 {
 u32 func_00170950(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00170950jjjjjjjj");
-u32 func_0023fad0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0023fad0jjjjjjjj");
+u32 layfile_free_data(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z17layfile_free_datajjjjjjjj");
 /*TARGET 0023fad0*/
-u32 func_0023fad0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023fad0jjjjjjjj");
-u32 func_0023fad0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 layfile_free_data(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z17layfile_free_datajjjjjjjj");
+u32 layfile_free_data(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
     r16 = r4;
     r4 = ((LayFileObj*)r4)->data;
@@ -655,11 +655,11 @@ u32 func_002422f0() asm("_Z13func_002422f0v");
 /*TARGET 0023fdc0*/
 // 0x00236478: definition moved into src/anon/unit_00236180.cpp
 
-u32 func_0023fdc0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023fdc0jjjj");
+u32 mcard_shutdown(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14mcard_shutdownjjjj");
 // 0x00236478: definition moved into src/anon/unit_00236180.cpp
 
 extern u32 D_0035ec84 asm("D_0035ec84");
-u32 func_0023fdc0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 mcard_shutdown(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     u32 (*fp_call0_00240000)() = Tz__MCard__End;
     r2 = fp_call0_00240000();
@@ -814,7 +814,7 @@ struct W93Ver { u32 a, b, c; };
 void* func_00105c30(void) asm("func_00105c30");
 W93Ver* REGION__GetProductCode(void*) asm("REGION__GetProductCode");
 // entry12_34cae4
-u32 func_002402e0(void) asm("func_002402e0");
+u32 mcard_get_region_fname(void) asm("mcard_get_region_fname");
 void sprintf(char*, const char*, ...) asm("sprintf");
 extern char D_00371658[] asm("D_00371658");
 extern char D_00371668[] asm("D_00371668");
@@ -829,13 +829,13 @@ void Tz__MCard__GetFname(char* buf, s32 a, s32 mode)
 {
     W93Ver* v = REGION__GetProductCode(func_00105c30());  // entry12_34cae4
     if (a < 0) {
-        sprintf(buf, D_00371658, func_002402e0(), v->a, v->b, v->c);
+        sprintf(buf, D_00371658, mcard_get_region_fname(), v->a, v->b, v->c);
     } else if (mode == 1) {
-        sprintf(buf, D_00371668, func_002402e0(), v->a, v->b, v->c);
+        sprintf(buf, D_00371668, mcard_get_region_fname(), v->a, v->b, v->c);
     } else if (mode == 2) {
-        sprintf(buf, D_00371678, func_002402e0(), D_0035ec04);
+        sprintf(buf, D_00371678, mcard_get_region_fname(), D_0035ec04);
     } else {
-        sprintf(buf, D_00371680, func_002402e0(), v->a, v->b, v->c, a);
+        sprintf(buf, D_00371680, mcard_get_region_fname(), v->a, v->b, v->c, a);
     }
 }
 }  // namespace n00240118
@@ -875,10 +875,10 @@ s32 func_00105c30(void) asm("func_00105c30");
 /*TARGET 002402e0*/
 // 0x002368e8: definition moved into src/anon/unit_00236180.cpp
 
-u32 func_002402e0(void) asm("func_002402e0");
+u32 mcard_get_region_fname(void) asm("mcard_get_region_fname");
 // 0x002368e8: definition moved into src/anon/unit_00236180.cpp
 
-u32 func_002402e0(void) {
+u32 mcard_get_region_fname(void) {
     switch (func_00105c30()) {
     case 1:
     case 8:
@@ -1092,10 +1092,10 @@ s32 round_up_1024(u32) asm("round_up_1024");
 /*TARGET 002408d0*/
 // 0x00237988: definition moved into src/anon/unit_00237068.cpp
 
-s32 func_002408d0(u32 mode) asm("func_002408d0");
+s32 mcard_calc_file_size(u32 mode) asm("mcard_calc_file_size");
 // 0x00237988: definition moved into src/anon/unit_00237068.cpp
 
-s32 func_002408d0(u32 mode) {
+s32 mcard_calc_file_size(u32 mode) {
     s32 b = 0;
     s32 a = 0;
     if (mode < 2) {
@@ -1141,13 +1141,13 @@ namespace n00240a08 {
 struct S240 { u32 a; u32 b; u32 c; };
 extern S240* D_0035ec90 asm("D_0035ec90");
 u32 savedata_calc_crc(S240*) asm("savedata_calc_crc");
-u32 func_00105870(void) asm("func_00105870");
+u32 saveram_get_save_magic(void) asm("saveram_get_save_magic");
 /*TARGET 00240a08*/
 int savedata_is_valid(S240* p) asm("savedata_is_valid");
 int savedata_is_valid(S240* p) {
     if (!p) p = D_0035ec90;
     if (savedata_calc_crc(p) != p->c) return 0;
-    if (p->a != func_00105870()) return 0;
+    if (p->a != saveram_get_save_magic()) return 0;
     return p->b == 0x3a;
 }
 }  // namespace n00240a08
@@ -1157,7 +1157,7 @@ namespace n00240a70 {
 // round_up_1024
 u32 func_001058e8(void) asm("func_001058e8");
 void memcpy(void*, u32, u32) asm("memcpy");
-u8 func_00241e18(void) asm("func_00241e18");
+u8 mcard_pick_random_available_entry(void) asm("mcard_pick_random_available_entry");
 u32 func_00241ed8(u8) asm("func_00241ed8");
 u32 savedata_calc_crc(u8*) asm("savedata_calc_crc");
 struct B240 { u64 lo : 32; u64 b : 8; u64 f : 1; u64 rest : 23; };
@@ -1168,7 +1168,7 @@ void Tz__MCard__CopySaveRam2DataBuff(McSaveBuf* p) asm("Tz__MCard__CopySaveRam2D
 void Tz__MCard__CopySaveRam2DataBuff(McSaveBuf* p) {
     if (!p) p = (McSaveBuf*)D_0035ec90;
     memcpy(p, func_001058e8(), sizeof(McSaveBuf));
-    p->field_419c.b = func_00241e18();
+    p->field_419c.b = mcard_pick_random_available_entry();
     ((B240*)&p->field_4198)->f = func_00241ed8(p->field_0c) != 0;
     p->field_2444 = D_0035ec30;
     p->field_08 = savedata_calc_crc((u8*)p);
@@ -1680,8 +1680,8 @@ extern McWork* D_0035ec94 asm("D_0035ec94");
 extern u32 D_0035ec88 asm("D_0035ec88");
 extern u32 D_0035ec90 asm("D_0035ec90");
 /*TARGET 00241608*/
-void func_00241608(u32 a, u32 b, u32 c) asm("func_00241608");
-void func_00241608(u32 a, u32 b, u32 c) {
+void mcard_write_save_entry(u32 a, u32 b, u32 c) asm("mcard_write_save_entry");
+void mcard_write_save_entry(u32 a, u32 b, u32 c) {
     u32 v = mcard_data_size(a, b, c);
     McWork* s = D_0035ec94;
     u32 x = b;
@@ -1773,7 +1773,7 @@ struct E2417a0 { u8 pad[8]; u32 f8; u8 pad2[20]; };
 struct T2417a0 { u8 pad[2]; s16 lim; u8 pad4; s8 b5; };
 union G2417a0 { T2417a0* p; u32 u; };
 extern G2417a0 D_0035ec94 asm("D_0035ec94");
-s32 func_002408d0(s32) asm("func_002408d0");
+s32 mcard_calc_file_size(s32) asm("mcard_calc_file_size");
 /*TARGET 002417a0*/
 void Tz__MCard__SetSizeFullInfo() asm("Tz__MCard__SetSizeFullInfo");
 void Tz__MCard__SetSizeFullInfo()
@@ -1783,9 +1783,9 @@ void Tz__MCard__SetSizeFullInfo()
     s16 lim = t->lim;
     if (lim < 0) return;
     if (t->b5) {
-        if (lim >= func_002408d0(1)) return;
+        if (lim >= mcard_calc_file_size(1)) return;
     } else {
-        if (lim >= func_002408d0(0)) return;
+        if (lim >= mcard_calc_file_size(0)) return;
     }
     {
         for (s32 i = 0; i < 99; i++) {
@@ -1867,9 +1867,9 @@ static inline __attribute__((always_inline)) s32 Older2418(const Date2418* a, co
 }
 /*TARGET 002418b8*/
 // Returns the index of the newest valid entry (0 if none).
-s32 func_002418b8(void) asm("func_002418b8");
+s32 mcard_find_newest_save(void) asm("mcard_find_newest_save");
 // Returns the index of the newest valid entry (0 if none).
-s32 func_002418b8(void)
+s32 mcard_find_newest_save(void)
 {
     Date2418 best;
     s32 found = -1;

@@ -73,8 +73,8 @@ void YS__STATUS__StopStart(void);
 void YS__STATUS__StopEnd(void);
 void dk__Glow__on(void);
 void func_0015e038(void);
-void func_001671e8(s32, s32);
-void func_00167218(void);
+void screen_effect_start(s32, s32);
+void screen_effect_stop(void);
 }
 
 extern u32 D_0033caf4;
@@ -108,7 +108,7 @@ void sa__EVENT__set_bin_seq_layout_noname(u8* a0) {
     func_00153f08(sa__EVENT__getLayoutFileName(c->name), c->field_6);
 }
 
-s32 func_0022c758(void);
+s32 event_mission_effect_is_alive(void);
 
 void sa__EVENT__set_bin_seq_mission_effect(W291S22* s) {
     if (sa__EVENT__checkStart(s->a)) return;
@@ -121,21 +121,21 @@ void sa__EVENT__set_bin_seq_mission_effect(W291S22* s) {
         D_0035de88 = ryj__PAX__start(w, s->b, 1, 3, 0x9c41, 0);
         break;
     case 1:
-        if (D_0035de88 && func_0022c758() && func_001dc9d0(D_0035de88) && func_001dc9e0(D_0035de88) && func_001dc7e8(D_0035de88))
+        if (D_0035de88 && event_mission_effect_is_alive() && func_001dc9d0(D_0035de88) && func_001dc9e0(D_0035de88) && func_001dc7e8(D_0035de88))
             func_001dc840(D_0035de88);
         break;
     case 2:
-        if (D_0035de88 && func_0022c758() && func_001dc9d0(D_0035de88) && func_001dc9e0(D_0035de88))
+        if (D_0035de88 && event_mission_effect_is_alive() && func_001dc9d0(D_0035de88) && func_001dc9e0(D_0035de88))
             func_001dc978(D_0035de88, 8.0f);
         break;
     case 3:
-        if (D_0035de88 && func_0022c758() && func_001dc9d0(D_0035de88) && func_001dc9e0(D_0035de88))
+        if (D_0035de88 && event_mission_effect_is_alive() && func_001dc9d0(D_0035de88) && func_001dc9e0(D_0035de88))
             func_001dc920(D_0035de88);
         break;
     }
 }
 
-s32 func_0022c758(void) {
+s32 event_mission_effect_is_alive(void) {
     s32 v = 0;
     while ((v = ryj__PAX__each_group(D_0035de84, 0, v)) != 0) {
         if (D_0035de88 == v) return 1;
@@ -319,9 +319,9 @@ void sa__EVENT__set_bin_seq_focus(S4* p) {
         if (p->b6 == 0) {
             u8 b = p->b7;
             new_var = b == 0;
-            func_001671e8(func_00227ca8(&p->p8), new_var);
+            screen_effect_start(func_00227ca8(&p->p8), new_var);
         } else {
-            func_00167218();
+            screen_effect_stop();
         }
     }
 }

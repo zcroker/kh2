@@ -5,8 +5,8 @@
 // ---- 001c6c60 from src/anon/auto200_999.cpp
 namespace n001c6c60 {
 void func_001c6a28() asm("func_001c6a28");
-void func_001c6c60(u32 a0) asm("_Z13func_001c6c60j");
-void func_001c6c60(u32 a0) {
+void crowd_particle_hide(u32 a0) asm("_Z19crowd_particle_hidej");
+void crowd_particle_hide(u32 a0) {
     *(u8 *)(a0 + 21) = 0;
     *(u32 *)(a0 + 84) = (u32)func_001c6a28;
 }

@@ -20,8 +20,8 @@
 // 00324380 (was src/anon/auto80_199_queue.cpp)
 namespace n00324380 {
 /*TARGET 00324380*/
-void func_00324380(u32 self) asm("_Z13func_00324380j");
-void func_00324380(u32 self) {
+void sprite_message_grid_4x2_ctor(u32 self) asm("_Z28sprite_message_grid_4x2_ctorj");
+void sprite_message_grid_4x2_ctor(u32 self) {
     u32 s18 = self;
     s32 s23 = 3;
     s32 s19 = -1;
@@ -50,8 +50,8 @@ void func_00324380(u32 self) {
 // 00324448 (was src/anon/auto80_199_queue.cpp)
 namespace n00324448 {
 /*TARGET 00324448*/
-void func_00324448(u32 self) asm("_Z13func_00324448j");
-void func_00324448(u32 self) {
+void sprite_message_grid_10x2_ctor(u32 self) asm("_Z29sprite_message_grid_10x2_ctorj");
+void sprite_message_grid_10x2_ctor(u32 self) {
     u32 s18 = self;
     s32 s23 = 9;
     s32 s19 = -1;
@@ -145,8 +145,8 @@ void sa__MUSICAL_SCORE5__init(u8* t)
 // 00324710 (was src/anon/misc_3.cpp)
 namespace n00324710 {
 /*TARGET 00324710*/
-void func_00324710(void* self) asm("_Z13func_00324710Pv");
-void func_00324710(void* self) { *(s32*)((char*)self + 0) = 0; }
+void zero_one_word_c(void* self) asm("_Z15zero_one_word_cPv");
+void zero_one_word_c(void* self) { *(s32*)((char*)self + 0) = 0; }
 }  // namespace n00324710
 
 // 00324718 (was src/anon/batch_w20.cpp)

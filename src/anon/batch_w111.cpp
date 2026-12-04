@@ -28,12 +28,12 @@ void func_0014df88(void);
 void func_0014e0d8(void);
 void set_global_byte1(void);  // set_global_byte1
 s32 func_001050c8(void);
-s32 func_00104288(void);
-s32 func_00104600(void);
+s32 gumibattle_get_allocator(void);
+s32 gumimenu_get_allocator(void);
 s32 TITLE__GetAllocator(void);
 void save_stack_open(s32);
 void MENU__ClearMapJump(void);  // clear_hook_ptr
-void func_00103e78(void);
+void menu_clear_ba38(void);
 void PROC__start(void*);
 void pad_lock_all(void);
 void TASK__kill(void*);
@@ -110,7 +110,7 @@ struct Node14 { s16 child[8]; u8 box[24]; s16 first; s16 end; u8 pad[4]; };
 struct Item14 { u8 on; u8 pad[3]; u8 box[24]; };
 struct Tree14 { u8 pad[4]; Node14* nodes; Item14* items; u8 pad2[484]; u8 view[1]; };
 extern "C" {
-s32 func_00146730(void*, void*);
+s32 aabbox_transform_vertices(void*, void*);
 void dk__OctDrawFile__collectVisibleNodes(Tree14*, s32, void*);
 s32 dk__OctDrawFile__occlusionCulling(Tree14*, void*);
 void array_push_short(Tree14*, void*, s16);
@@ -134,7 +134,7 @@ extern SObj14 D_00349a00;
 extern void* D_00349b40[];
 void dk__Fade__Fade(SObj14*);
 void set_vtbl_3486a8(SObj14*);  // set_vtbl_3486a8
-void func_0014aed0(int init, int prio) asm("_Z13func_0014aed0ii");
+void dk__Fade__static_init_and_destroy(int init, int prio) asm("_Z33dk__Fade__static_init_and_destroyii");
 }
 // Static construction / destruction of this unit's seven global objects.
 // 0014aed0: static initialiser, now made by gcc in src/harata/libdk/fade.cpp
@@ -211,12 +211,12 @@ struct Obj18 {
 };
 extern "C" {
 void YS__PARTRAM__PARTRAM(E18a*);
-void func_00189170(E18b*);
+void YS__FORMRAM__FORMRAM(E18b*);
 void YS__MEMBER__MEMBER(E18c*);  // obj_set_header_bytes
 void zero_4_words(void*);
 void YS__BATTLE_REPORT__BATTLE_REPORT(void*);
 // Initialises the owner object: constructs its element arrays and clears the tables.
-void func_00188e08(Obj18* o);  // 0x00188e08: definition moved into src/anon/unit_00188848.cpp
+void YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(Obj18* o);  // 0x00188e08: definition moved into src/anon/unit_00188848.cpp
 }
 
 struct Data1c { u16 h0; u16 kind; u8 pad[2]; s8 slot; u8 b7; };
@@ -249,7 +249,7 @@ extern u8 D_00371cc0[];
 Pad24* func_00167f18(s32);
 s32 func_002891e8(void*);
 s32 func_002474e0(s32);
-s32 func_002469a0(s32);
+s32 heco_nth_enabled_index(s32);
 s32 func_00246840(void);
 Info24* func_001d56c8(u32);
 // Steps the current selection up/down (wrapping on a fresh press); returns whether it changed.
@@ -260,10 +260,10 @@ extern "C" {
 extern void* D_0035ee58;
 extern void* D_0035ee5c;
 s32 func_00287cd0(void);
-s32 func_00289380(void*);
+s32 select_update_input(void*);
 s32 func_002519d0(void);
 s32 func_00289310(void*);
-void func_00287f90(s32);
+void menu_pad_mask_add(s32);
 void func_00251a08(void);
 void func_0028af18(void*, s32);
 void func_00287bd0(s32, s32);
@@ -287,7 +287,7 @@ void Tz__CANA__ControlSel(void);  // 0x00251780: definition moved into src/anon/
 extern "C" {
 extern void* D_0035f024;
 extern u8 D_0035f0f0;
-s32 func_00289380(void*);
+s32 select_update_input(void*);
 s32 func_00287cd0(void);
 s32 func_002938e0(void);
 s32 func_002938f0(void);
@@ -335,7 +335,7 @@ void YI__LAYOUT__LAYOUT(void*);  // obj_ctor_36eae8
 void Tz__MenuUtil__CreateLay(void*, s32, s32, s32, s32, s32, s32, s32, s32);
 void Tz__Layout__SetImageCache(void*);
 void Tz__SelHist__Init(void*, void*, void*, void*, void*);
-void func_00276598(void);
+void jiminy_clear_tables(void);
 void func_00239700(void*);
 void Tz__Jiminy__SetParentSeqNum(s32, s32);
 void jiminy_create_main_frame_cursor(void);

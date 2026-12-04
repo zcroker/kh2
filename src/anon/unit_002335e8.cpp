@@ -882,8 +882,8 @@ namespace n00234720 {
 
 void YI__MCARD__queue_delete_ex(u32, u32, u32, u32, u32) asm("YI__MCARD__queue_delete_ex");
 /*TARGET 00234720*/
-void func_00234720(u32 a, u32 b, u32 c, u32 d) asm("func_00234720");
-void func_00234720(u32 a, u32 b, u32 c, u32 d) {
+void mcard_queue_delete_ex0(u32 a, u32 b, u32 c, u32 d) asm("mcard_queue_delete_ex0");
+void mcard_queue_delete_ex0(u32 a, u32 b, u32 c, u32 d) {
     YI__MCARD__queue_delete_ex(a, 0, b, c, d);
 }
 }  // namespace n00234720

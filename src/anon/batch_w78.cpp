@@ -76,7 +76,7 @@ struct W78Pair { u32 a, b; u32 c[19]; };
 struct W78Loc { u32 a, b; s32 i; u32 n; };
 
 // 00155758: moved to src/anon/unit_00153ea0.cpp
-s32 func_00155758(s32 n, f32* a, s32* b, s32* c, s32* d, f32* ang);
+s32 gauge_player_calc_ring_params(s32 n, f32* a, s32* b, s32* c, s32* d, f32* ang);
 }
 
 void dk__GAUGE_PLAYER__setCure(u8* p) asm("_Z25dk__GAUGE_PLAYER__setCurejjjj");
@@ -86,8 +86,8 @@ void dk__GAUGE_PLAYER__setCure(u8* p) asm("_Z25dk__GAUGE_PLAYER__setCurejjjj");
 extern "C" {
 u8* func_00102c80(void);
 void to_1025f8(u32, void*);  // to_1025f8
-void func_001623b0(void);
-void func_001619e8(void);
+void task_kill_group5(void);
+void task_kill_group3(void);
 void dk__Camera__createMultiCameraTask(void);
 u8* func_00102c18(s32, u32, void*);
 void TASK__kill(void*);
@@ -350,7 +350,7 @@ extern s32 D_003722ec;
 extern s32 D_003722f0;
 extern u8 D_003722e0[];
 extern u8 D_003722e8[];
-s32 func_0024e080(void);  // 0x0024e080: definition moved into src/anon/unit_0024cda8.cpp
+s32 ttpt_any_minigame_cleared(void);  // 0x0024e080: definition moved into src/anon/unit_0024cda8.cpp
 
 u32 func_00257770(void);
 s32 func_00287bc0(void);
@@ -383,8 +383,8 @@ void func_0028ff00(u8*);
 struct W78Mot { u32 obj; u32 x4; s16 a8; s16 pad; s16 a12; s16 pad2; u16 a16; };
 
 s32 Tz__JmTreasure__Cur2WorldId(s32);
-s32 func_002a4430(void);
-s32 func_002a43f0(void);
+s32 menu_mode_is_8_or_33(void);
+s32 menu_mode_is_7_or_26(void);
 void Tz__JmNewInfo__SetPuzzleInfoFlg(s32);
 void Tz__JmNewInfo__SetTreasureFlg(s32);
 void Tz__JmNewInfo__SetNaviFlg(s32);
@@ -429,7 +429,7 @@ extern u8* D_0035f620;
 
 u8* Tz__JmPuzzle__GetImageInfo(s32);  // list_entry_by_index_checked
 u8* w78_9d68(void) asm("func_002a9d68");
-s32 func_002b2380(s16, s16);
+s32 jmpuzzle_grid_index(s16, s16);
 extern u8* D_0035f638;
 s32 Tz__JmPuzzle__GameSelCheck(u32 mask);  // 0x002b3c38: definition moved into src/anon/unit_002b3ac8.cpp
 
@@ -444,7 +444,7 @@ void se_bank_clear_slot(u8*, s32);
 extern W78Vec D_01e2bd20;
 extern W78Vec D_01e2bd30;
 extern W78Vec D_01e2bd40;
-void wtarget_002c5298(u32 a, u32 b) asm("_Z16wtarget_002c5298jjjj");
+void dk__WM_LANDING__static_init_body(u32 a, u32 b) asm("_Z32dk__WM_LANDING__static_init_bodyjjjj");
 
 // ---- c9
 extern "C" {

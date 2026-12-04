@@ -195,8 +195,8 @@ s32 getBaseNum(void*, s32 index) {
 
 // ---- 002c1478 from src/anon/tiny_auto80.cpp
 namespace n002c1478 {
-void func_002c1478(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002c1478jjjj");
-void func_002c1478(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk_wm_total_info_call_slot16_if_set(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35dk_wm_total_info_call_slot16_if_setjjjj");
+void dk_wm_total_info_call_slot16_if_set(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;
     if (r4 != 0u) {
         r15 = *(u32*)((u32)r4 + (s32)(0));

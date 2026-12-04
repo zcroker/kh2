@@ -666,7 +666,7 @@ u32 func_001b7658(u32 a0, u32 a1, u32 a2) {
     u32 s3 = a2;
     u32 s2 = func_001b77a8(s1);
     u32 t0 = arg123_to_index(s0, s1);
-    return func_00153310(s2, *(u32*)(s0 + 0), *(u32*)(s0 + 4), s3, t0);
+    return levelup_info_push_ring_request(s2, *(u32*)(s0 + 0), *(u32*)(s0 + 4), s3, t0);
 }
 }  // namespace n001b7658
 
@@ -892,7 +892,7 @@ static inline void SubIn(QWord* a, const QWord* b)
 struct Item { u8 p0[16]; u8 key[16]; };
 struct List { s32 n; u8 p4[12]; Item items[1]; };
 void* YS__OBJCLSN__check_collision(void*, void*) asm("YS__OBJCLSN__check_collision");
-void func_0018a7d0(void*, void*, QWord*) asm("func_0018a7d0");
+void body_pushout_if_round(void*, void*, QWord*) asm("body_pushout_if_round");
 void YS__OBJCLSN__avoid(void*, List*, QWord*, QWord*) asm("YS__OBJCLSN__avoid");
 void YS__OBJCLSN__make_space(void*, QWord*) asm("YS__OBJCLSN__make_space");
 /*TARGET 001b7a18*/
@@ -906,7 +906,7 @@ void YS__OBJCLSN__check(void* o, List* l, QWord* acc)
     for (s32 i = 0; i < l->n; i++) {
         void* x = YS__OBJCLSN__check_collision(o, l->items[i].p0);
         if (x) {
-            func_0018a7d0(x, l->items[i].p0, &t);
+            body_pushout_if_round(x, l->items[i].p0, &t);
             YS__OBJCLSN__avoid(o, l, acc, &t);
             Scale(&s, &t, -1.0f);
             YS__OBJCLSN__make_space(o, &s);  // add_vec_to_records
@@ -1020,7 +1020,7 @@ namespace n001b7df0 {
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 s32 YS__OBJ__is_heavy(u8*) asm("YS__OBJ__is_heavy");
 u8* YS__OBJCLSN__check_collision(u8*, u32) asm("YS__OBJCLSN__check_collision");
-void func_0018a7d0(u8*, u32, Vec4*) asm("func_0018a7d0");
+void body_pushout_if_round(u8*, u32, Vec4*) asm("body_pushout_if_round");
 /*TARGET 001b7df0*/
 void func_001b7df0(u8* p, u32 b) asm("func_001b7df0");
 void func_001b7df0(u8* p, u32 b) {
@@ -1028,7 +1028,7 @@ void func_001b7df0(u8* p, u32 b) {
     u8* v = YS__OBJCLSN__check_collision(p, b);
     if (!v) return;
     Vec4 t;
-    func_0018a7d0(v, b, &t);
+    body_pushout_if_round(v, b, &t);
     u8* d = *(u8**)(p + 4) + 2160;
     asm volatile("lqc2 $vf1,0(%0)\n\tlqc2 $vf2,0(%1)\n\tvsub.wxyz $vf1,$vf1,$vf2\n\tsqc2 $vf1,0(%0)" : : "r"(d), "r"(&t) : "memory");
 }
@@ -1139,9 +1139,9 @@ struct W1795AD { u64 data, addr; };
 struct W1795Pkt { u32 f0, f4; W1795AD* ptr; };
 /*TARGET 001b8010*/
 // Appends A+D register writes (reg, value pairs ending with 0xffff) after a GIF tag.
-void func_001b8010(W1795Pkt* p, s32 eop, ...) asm("func_001b8010");
+void gif_packet_add_ad_regs(W1795Pkt* p, s32 eop, ...) asm("gif_packet_add_ad_regs");
 // Appends A+D register writes (reg, value pairs ending with 0xffff) after a GIF tag.
-void func_001b8010(W1795Pkt* p, s32 eop, ...) {
+void gif_packet_add_ad_regs(W1795Pkt* p, s32 eop, ...) {
     va_list ap;
     W1795AD* tag = p->ptr;
     p->ptr++;
@@ -1176,8 +1176,8 @@ static inline u64 Tag15(s32 qwc, s32 irq)
     return (s64)qwc | (u64)(s64)irq << 63 | 0x70000000;
 }
 /*TARGET 001b80d8*/
-void func_001b80d8(Pkt15* p) asm("func_001b80d8");
-void func_001b80d8(Pkt15* p)
+void gif_packet_close(Pkt15* p) asm("gif_packet_close");
+void gif_packet_close(Pkt15* p)
 {
     u64* s = p->start;
     if (!s) return;

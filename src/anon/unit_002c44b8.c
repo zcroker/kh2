@@ -21,7 +21,7 @@ extern s32 D_0037558c;
 extern s32 D_00375590;
 void dk__mitem_draw(void);
 void* Tz__Select__Alloc(s32);
-void func_002889f0(void*, s32, s32);
+void select_init_with_tables(void*, s32, s32);
 s32 YS__LANDING__GetSqd(void);
 u32 func_002c3268(u8*);
 void Tz__LaySeq__create(u8*, s32, s32, s32, u8*, u32, u8*, s32, s32);
@@ -120,7 +120,7 @@ void dk__WM_LANDING__createSelect(P44b8* p)
     s32 idx = 0;
     g = Tz__Select__Alloc(56);
     row = 0;
-    func_002889f0(g, 8, 1);
+    select_init_with_tables(g, 8, 1);
     p->grid = g;
     h = YS__LANDING__GetSqd();
     s32 n = p->n;
@@ -234,7 +234,7 @@ done:
     D_0035f3d4 = 30036;
     if (p->shown == 0) return;
     void* g2 = Tz__Select__Alloc(56);
-    func_002889f0(g2, p->shown, 1);
+    select_init_with_tables(g2, p->shown, 1);
     p->lst = g2;
     D_00361c0c = g2;
     D_01e2bd10 = p->f8236;

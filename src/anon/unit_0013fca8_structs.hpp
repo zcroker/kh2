@@ -21,8 +21,8 @@ U13FCA8_CHECK(ObjCamTarget, field_114, 0x114);
 struct ObjCamData {
     f32 eye[4];                 // 0x00 quadword (copied out by dk__ObjCamera__calcDefaultView)
     f32 at[4];                  // 0x10 quadword
-    f32 field_20;               // 0x20 set from func_0015ced0
-    f32 field_24;               // 0x24 set from func_0015cee0
+    f32 field_20;               // 0x20 set from eventcamera_get_saved_fov
+    f32 field_24;               // 0x24 set from eventcamera_get_saved_roll
     u8 pad_0x28[0x10];
     u8 field_38;                // 0x38 set by func_00140f10, consumed by func_00140f30
     u8 home_request;            // 0x39 set by setHome, consumed by dk__ObjCamera__checkHomeRequest

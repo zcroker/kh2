@@ -6,9 +6,9 @@ void dk__TIMER__create(void*, u32, u32, u32, u32, s32);
 void dk__Obj2D__localHideByOwner(s32);
 void dk__Obj2D__setLocalPauseGroup(s32);
 void func_00179f10(void*);
-void func_001781a8(void*);
+void YS__PLAYER__attach(void*);
 void YS__BTLOBJ__set_hitback(void*, s32, f32);
-void func_00186378(void*, s32, f32);
+void ys_btlobj_set_hitback_mark(void*, s32, f32);
 void func_001b0700(void*, f32);
 void YS__PARTRAM__set_item_max(s32, s32);
 void YS__ATTACK_MAGIC__set_pos(s32, s32);
@@ -60,13 +60,13 @@ void dk__Obj2D__popManager(void);  // 0x0013a200: definition moved into src/anon
 
 void dk__Octree__intersectLine_2(u32 a0, u32 a1, u32 a2);  // 0x00143b60: definition moved into src/anon/unit_00142c90.cpp
 
-void func_00150de0(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);  // 0x00150de0: definition moved into src/anon/unit_0014ecb8.cpp
+void dk_timer_create_with_param(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);  // 0x00150de0: definition moved into src/anon/unit_0014ecb8.cpp
 
 // 00154b18: moved to src/anon/unit_00153ea0.cpp
 void dk__GAUGE_ENEMY__end(u8* p);
 
 // Clamp to [0, 128].
-void func_00161a58(s32 v);  // 0x00161a58: definition moved into src/anon/unit_001614e8.cpp
+void screen_blend_b_set_alpha(s32 v);  // 0x00161a58: definition moved into src/anon/unit_001614e8.cpp
 
 void trap_obj_set_hitback(BD_VALUE* bd);  // 0x001713f0: definition moved into src/anon/unit_00170f58.cpp
 
@@ -76,7 +76,7 @@ void YS__trap_obj_look_end(BD_VALUE* bd);  // 0x00172830: definition moved into 
 
 // 00179f58: moved to src/yasui/libys/player.cpp
 
-void func_0018f2d0(BD_VALUE* bd);  // 0x0018f2d0: definition moved into src/anon/unit_0018f140.cpp
+void ys_trap_set_hitback(BD_VALUE* bd);  // 0x0018f2d0: definition moved into src/anon/unit_0018f140.cpp
 
 // 001a8548: moved to src/anon/unit_001a82f0.cpp
 

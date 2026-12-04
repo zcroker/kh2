@@ -167,12 +167,12 @@ namespace f5 {
 struct Ent253 { s16 a; s16 id; s32 pad[2]; s32* val; };
 extern u8 D_0033cbb0 asm("D_0033cbb0");
 void func_00197c90(void) asm("func_00197c90");
-Ent253* func_00253330(u32) asm("func_00253330");
+Ent253* campmenu_find_entry(u32) asm("campmenu_find_entry");
 s32 func_00103550(void) asm("func_00103550");
 s32 func_00103b38(void) asm("func_00103b38");
 u8 MENU__isPauseMenu(s32) asm("MENU__isPauseMenu");
 s32 MENU__getReserveType(void) asm("MENU__getReserveType");
-void func_00103500(s32) asm("func_00103500");
+void menu_set_request_id(s32) asm("menu_set_request_id");
 s32 func_00253380(u32) asm("func_00253380");
 void func_00253538(s32) asm("func_00253538");
 void MENU__startPauseTask(void) asm("MENU__startPauseTask");

@@ -18,9 +18,9 @@ void sceVu0AddVector(V222aa8*, V222aa8*, V222aa8*) asm("sceVu0AddVector");
 u32 __fixunssfsi(f32) asm("__fixunssfsi");
 /*TARGET 00222aa8*/
 /* __fixunssfsi in the game image */
-void func_00222aa8(u32 colA, u32 colB, u32* clut, f32 pos) asm("func_00222aa8");
+void clut256_fill_gradient(u32 colA, u32 colB, u32* clut, f32 pos) asm("clut256_fill_gradient");
 /* __fixunssfsi in the game image */
-void func_00222aa8(u32 colA, u32 colB, u32* clut, f32 pos)
+void clut256_fill_gradient(u32 colA, u32 colB, u32* clut, f32 pos)
 {
     Swz222aa8* sw = (Swz222aa8*)spr_alloc(32);
     s32 n, i;
@@ -109,12 +109,12 @@ extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
-s32 func_0020f1e0(u32*, Param*, s32) asm("func_0020f1e0");
+s32 ppp_model_make_packet(u32*, Param*, s32) asm("ppp_model_make_packet");
 /*TARGET 00222d40*/
 /* 00222d40: builds a draw parameter block for sprite idx (colour col, position x/y, flags fl) and submits it. */
-void func_00222d40(s32 idx, u16* col, s32 z, s32 x, s32 y, u8 fl, s32 extra) asm("func_00222d40");
+void ppp_draw_model_with_flags(s32 idx, u16* col, s32 z, s32 x, s32 y, u8 fl, s32 extra) asm("ppp_draw_model_with_flags");
 /* 00222d40: builds a draw parameter block for sprite idx (colour col, position x/y, flags fl) and submits it. */
-void func_00222d40(s32 idx, u16* col, s32 z, s32 x, s32 y, u8 fl, s32 extra)
+void ppp_draw_model_with_flags(s32 idx, u16* col, s32 z, s32 x, s32 y, u8 fl, s32 extra)
 {
     Ent24* e;
     u32* d;
@@ -161,7 +161,7 @@ void func_00222d40(s32 idx, u16* col, s32 z, s32 x, s32 y, u8 fl, s32 extra)
     p.h0c = 0;
     p.f40 = 0;
     p.b0a = 0;
-    D_01d9eaa4 = func_0020f1e0(d, &p, e->f20);
+    D_01d9eaa4 = ppp_model_make_packet(d, &p, e->f20);
 }
 }  // namespace n00222d40
 
@@ -501,16 +501,16 @@ void func_0021cda0(s32) asm("func_0021cda0");
 PrtReq* ppp_spr_buffer_a(void) asm("ppp_spr_buffer_a");
 PrtReq* ppp_spr_buffer_b(void) asm("ppp_spr_buffer_b");
 PrtReq* ppp_spr_buffer_flip(void) asm("ppp_spr_buffer_flip");
-void func_0021cdd0(u8*, PrtReq*) asm("func_0021cdd0");
+void shape_build_sprite_packet(u8*, PrtReq*) asm("shape_build_sprite_packet");
 void hw_regs_setup(void) asm("hw_regs_setup");
 void func_0020e0a0(void) asm("func_0020e0a0");
 /*TARGET 002236d0*/
 // Draws animation idx once per entry of the D_00354680 list: rotated about Z
 // and scaled by the entry's control bytes, then steps the entry's frame.
-void func_002236d0(u32 idx, u8* rgba, u8 mode) asm("func_002236d0");
+void megabirth_user_ctrl_draw_shapes(u32 idx, u8* rgba, u8 mode) asm("megabirth_user_ctrl_draw_shapes");
 // Draws animation idx once per entry of the D_00354680 list: rotated about Z
 // and scaled by the entry's control bytes, then steps the entry's frame.
-void func_002236d0(u32 idx, u8* rgba, u8 mode) {
+void megabirth_user_ctrl_draw_shapes(u32 idx, u8* rgba, u8 mode) {
     func_0021cda0(mode);
     PrtReq* r0 = ppp_spr_buffer_a();
     PrtReq* r1 = ppp_spr_buffer_b();
@@ -581,7 +581,7 @@ void func_002236d0(u32 idx, u8* rgba, u8 mode) {
         r->mtx[1] = D_01d9e6e8->view[1];
         r->mtx[2] = D_01d9e6e8->view[2];
         r->mtx[3] = D_01d9e6e8->view[3];
-        func_0021cdd0(data, r);
+        shape_build_sprite_packet(data, r);
         r->type = 10;
         if (ctl && D_01d9ea9c == 0 && (D_01d9e6e0->flags & 0xff0000ff00ULL) == 0) {
             if (++ctl[1] >= anim->count) {
@@ -622,12 +622,12 @@ void func_0021cda0(s32) asm("func_0021cda0");
 PrtReq* ppp_spr_buffer_a(void) asm("ppp_spr_buffer_a");
 PrtReq* ppp_spr_buffer_b(void) asm("ppp_spr_buffer_b");
 PrtReq* ppp_spr_buffer_flip(void) asm("ppp_spr_buffer_flip");
-void func_0021cdd0(u8*, PrtReq*) asm("func_0021cdd0");
+void shape_build_sprite_packet(u8*, PrtReq*) asm("shape_build_sprite_packet");
 void hw_regs_setup(void) asm("hw_regs_setup");
 void func_0020e0a0(void) asm("func_0020e0a0");
 /*TARGET 00223af8*/
-void func_00223af8(u32 idx, u8* rgba, u8 mode) asm("func_00223af8");
-void func_00223af8(u32 idx, u8* rgba, u8 mode) {
+void megabirth_user_ctrl2_draw_shapes(u32 idx, u8* rgba, u8 mode) asm("megabirth_user_ctrl2_draw_shapes");
+void megabirth_user_ctrl2_draw_shapes(u32 idx, u8* rgba, u8 mode) {
     func_0021cda0(mode);
     PrtReq* r0 = ppp_spr_buffer_a();
     PrtReq* r1 = ppp_spr_buffer_b();
@@ -681,7 +681,7 @@ void func_00223af8(u32 idx, u8* rgba, u8 mode) {
         r->mtx[1] = D_01d9e6e8->view[1];
         r->mtx[2] = D_01d9e6e8->view[2];
         r->mtx[3] = D_01d9e6e8->view[3];
-        func_0021cdd0(data, r);
+        shape_build_sprite_packet(data, r);
         asm("" :: "r"(ctl)); // extra use of ctl: it takes s1 like the original
         r->type = 10;
         if (ctl && D_01d9ea9c == 0 && (D_01d9e6e0->flags & 0xff0000ff00ULL) == 0) {
@@ -725,14 +725,14 @@ void func_0021cda0(s32) asm("func_0021cda0");
 PrtReq* ppp_spr_buffer_a(void) asm("ppp_spr_buffer_a");
 PrtReq* ppp_spr_buffer_b(void) asm("ppp_spr_buffer_b");
 PrtReq* ppp_spr_buffer_flip(void) asm("ppp_spr_buffer_flip");
-void func_0021cdd0(u8*, PrtReq*) asm("func_0021cdd0");
+void shape_build_sprite_packet(u8*, PrtReq*) asm("shape_build_sprite_packet");
 void hw_regs_setup(void) asm("hw_regs_setup");
 void func_0020e0a0(void) asm("func_0020e0a0");
 /*TARGET 00223e98*/
 // VU0 macro code below is hand-written (no memory clobber, as in the original).
-void func_00223e98(u32 idx, u8* rgba, u8 mode, s32 unused, u32 n, f32 scale, f32 len) asm("func_00223e98");
+void megabirth_user_ctrl3_draw_shapes(u32 idx, u8* rgba, u8 mode, s32 unused, u32 n, f32 scale, f32 len) asm("megabirth_user_ctrl3_draw_shapes");
 // VU0 macro code below is hand-written (no memory clobber, as in the original).
-void func_00223e98(u32 idx, u8* rgba, u8 mode, s32 unused, u32 n, f32 scale, f32 len) {
+void megabirth_user_ctrl3_draw_shapes(u32 idx, u8* rgba, u8 mode, s32 unused, u32 n, f32 scale, f32 len) {
     PrtAnim* anim; PrtFrame* fr;
     f32 step = len / n;
     func_0021cda0(mode);
@@ -784,7 +784,7 @@ u8* ctl = 0; f32 sc = 1.0f; f32 off = -(n * 0.5f * step); u32 frame = 0;
             r->mtx[2] = D_01d9e6e8->view[2];
             r->mtx[3] = D_01d9e6e8->view[3];
             off += step;
-            func_0021cdd0(data, r);
+            shape_build_sprite_packet(data, r);
             r->type = 10;
         }
         if (ctl && D_01d9ea9c == 0 && (D_01d9e6e0->flags & 0xff0000ff00ULL) == 0) {
@@ -821,10 +821,10 @@ extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern Mtx224358 D_01d9ea00 asm("D_01d9ea00");
 extern Mtx224358* D_00354688 asm("D_00354688");
 extern s32 D_0035468c asm("D_0035468c");
-s32 func_0020f1e0(Hdr224358*, Prm224358*, s32) asm("func_0020f1e0");
+s32 ppp_model_make_packet(Hdr224358*, Prm224358*, s32) asm("ppp_model_make_packet");
 /*TARGET 00224358*/
-void func_00224358(u32 idx, u8* rgba, u8 b2, u8 b3) asm("func_00224358");
-void func_00224358(u32 idx, u8* rgba, u8 b2, u8 b3) {
+void megabirth_user_ctrl2_draw_models(u32 idx, u8* rgba, u8 b2, u8 b3) asm("megabirth_user_ctrl2_draw_models");
+void megabirth_user_ctrl2_draw_models(u32 idx, u8* rgba, u8 b2, u8 b3) {
     Prm224358 prm;
     if (idx == 0xffff) return;
     Sys224358* sys = D_01d9e6e4; Slot224358* s = &sys->slots[idx];
@@ -875,7 +875,7 @@ void func_00224358(u32 idx, u8* rgba, u8 b2, u8 b3) {
                      "sqc2 $vf1, 0(%2)\n\tsqc2 $vf2, 16(%2)\n\tsqc2 $vf3, 32(%2)\n\tsqc2 $vf4, 48(%2)"
                      : : "r"(e), "r"(&D_01d9ea00), "r"(D_01d9e6e8->a80), "r"(sc) : "memory");
         prm.w52 = D_01d9eaa4;
-        D_01d9eaa4 = func_0020f1e0(h, &prm, s->w32);
+        D_01d9eaa4 = ppp_model_make_packet(h, &prm, s->w32);
     }
 }
 }  // namespace n00224358
@@ -883,11 +883,11 @@ void func_00224358(u32 idx, u8* rgba, u8 b2, u8 b3) {
 // 00224600 (was src/anon/batch_wcx2.cpp)
 namespace n00224600 {
 /*TARGET 00224600*/
-// func_001affe0: not yet matching (scheduling around the game's 64-bit divide calls); left as asm.
+// voice_table_pick_random: not yet matching (scheduling around the game's 64-bit divide calls); left as asm.
 
 // Entire body is hand-written VU0 macro code in the original.
 void func_00224600(void* out, const void* m, const void* v) asm("func_00224600");
-// func_001affe0: not yet matching (scheduling around the game's 64-bit divide calls); left as asm.
+// voice_table_pick_random: not yet matching (scheduling around the game's 64-bit divide calls); left as asm.
 
 // Entire body is hand-written VU0 macro code in the original.
 void func_00224600(void* out, const void* m, const void* v)

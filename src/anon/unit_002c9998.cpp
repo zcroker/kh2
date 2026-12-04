@@ -199,8 +199,8 @@ u32 halfword_375540(u32 a0, u32 a1, u32 a2, u32 a3) {  // halfword_375540
 namespace n002c9ea8 {
 
 
-void func_002c9ea8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002c9ea8");
-void func_002c9ea8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk_wm_glanding_info_call_slot16_if_set(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk_wm_glanding_info_call_slot16_if_set");
+void dk_wm_glanding_info_call_slot16_if_set(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;
     if (r4 != 0u) {
         r15 = *(u32*)((u32)r4 + (s32)(0));

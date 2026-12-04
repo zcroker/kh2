@@ -82,12 +82,12 @@ void dk__EventCamera__end(u8 a) {
     }
 }
 
-u8 func_0015ce80(void) { return D_0034af38; }
+u8 eventcamera_is_interpolating(void) { return D_0034af38; }
 void dk__EventCamera__resetEventInterpolation(void) { D_0034af38 = 0; }
-FVec func_0015cea0(void) { return D_004f3800; }
-FVec func_0015ceb8(void) { return D_004f37f0; }
-f32 func_0015ced0(void) { return D_004f3810; }
-f32 func_0015cee0(void) { return D_004f3814; }
+FVec eventcamera_get_saved_position(void) { return D_004f3800; }
+FVec eventcamera_get_saved_reference(void) { return D_004f37f0; }
+f32 eventcamera_get_saved_fov(void) { return D_004f3810; }
+f32 eventcamera_get_saved_roll(void) { return D_004f3814; }
 
 void eventcamera_init_interpolation(void) {
     FVec* v = func_00140df0();

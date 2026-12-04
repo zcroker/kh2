@@ -42,7 +42,7 @@ u8 dk__Map__isChangeColorDisable(void) { return D_0034c70d; }
 void dk__Map__changeColorDisable(void) { D_0034c70d = 1; }
 void dk__Map__changeColorEnable(void) { D_0034c70d = 0; }
 
-void func_0015f298(void)
+void dk__Map__clearFlag140(void)
 {
     u8* o = 0;
     dk__Octree__clearFlag140();

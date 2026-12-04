@@ -54,7 +54,7 @@ void func_00154408(u8*, u32);
 extern f32 D_004f3604;
 extern u8 D_0034aa70[];
 void func_00190128(void*);
-void func_0015a768(int a, int b) asm("_Z13func_0015a768ii");
+void dk__TargetCamera__static_init_and_destroy(int a, int b) asm("_Z41dk__TargetCamera__static_init_and_destroyii");
 // 0015a768: static initialiser, now made by gcc in src/harata/libdk/targetcamera.cpp
 
 // --- 00166880
@@ -133,8 +133,8 @@ void func_001aea00(u8* p);  // 0x001aea00: definition moved into src/anon/unit_0
 
 // --- 001afe70
 u8* YS__VOICE__GetTableNum(u32, u32, u32);
-int func_001affe0(u8*, u32, u32);
-int func_001afe70(u32 a, u32 b, u32 c, u32* out);  // 0x001afe70: definition moved into src/anon/unit_001ada38.cpp
+int voice_table_pick_random(u8*, u32, u32);
+int voice_table_pick(u32 a, u32 b, u32 c, u32* out);  // 0x001afe70: definition moved into src/anon/unit_001ada38.cpp
 
 // --- 001d1fa8
 // Constructor: base part (vtable 0x3525c8), then derived vtable 0x3525e8.
@@ -211,7 +211,7 @@ void save_stack_pop(u32 x);  // 0x0023fcd0: definition moved into src/anon/unit_
 struct S240 { u32 a; u32 b; u32 c; };
 extern S240* D_0035ec90;
 u32 savedata_calc_crc(S240*);
-u32 func_00105870(void);
+u32 saveram_get_save_magic(void);
 int savedata_is_valid(S240* p);  // 0x00240a08: definition moved into src/anon/unit_0023f5b8.cpp
 
 // --- 00267320
@@ -226,14 +226,14 @@ u8* func_00257770(void);
 u32 func_00257140(int);
 u16* Tz__CmCustom__GetFriendInfo(int, int);  // state_dispatch_2_3
 u32 func_00192048(u16);
-void func_00272a00(void);  // 0x00272a00: definition moved into src/anon/unit_00271e08.cpp
+void cmcustom_fill_indi_friend3(void);  // 0x00272a00: definition moved into src/anon/unit_00271e08.cpp
 
 // --- 00276438
 extern u32 D_0035f200;
 int func_002892f8(u32);
 int func_0028acc8(u32);
 void select_clear_items(u32);
-void func_00276438(void);  // 0x00276438: definition moved into src/anon/unit_002748a0.cpp
+void jiminy_clear_select_items(void);  // 0x00276438: definition moved into src/anon/unit_002748a0.cpp
 
 // --- 00288fd8
 // Fills the 4 entries of row i of both tables (second one with w, or v if w is 0).

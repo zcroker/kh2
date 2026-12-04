@@ -1,24 +1,24 @@
-// func_00201d60 (w3853) + gap func_00202428 (trail update): C, -fno-strict-aliasing (_nsa). Builds the trail strip: spline-sampled key points
+// ryj_shipoly_build (w3853) + gap func_00202428 (trail update): C, -fno-strict-aliasing (_nsa). Builds the trail strip: spline-sampled key points
 // into obj->out, optional fade, then the alpha/colour/vertex records. i is reused as the count passed to
-// func_00201978 (gives i its s1 priority). One empty asm reader left (partial asm): it keeps the "step = c" register copy.
+// ryj_shipoly_spline_solve (gives i its s1 priority). One empty asm reader left (partial asm): it keeps the "step = c" register copy.
 #include "../common/types.h"
 typedef struct { f32 x, y, z, w; } Vq __attribute__((aligned(16)));
 typedef struct { u32 cur; u8 cnt; u8 on; u8 pad[2]; Vq (*key)[2]; } TrSt;
 typedef struct { u8 pad[8]; s32 n; u8 pad2[8]; s16 (*out)[2][3]; u8 pad3[4]; s32* poly; } TrObj;
 typedef struct { u8 pad0; s8 type; s16 count; u8 pad[12]; } PolyHdr;
-void func_00201bb0(u8* prm, Vq* a, Vq* b);
+void ryj_shipoly_line_ends(u8* prm, Vq* a, Vq* b);
 void sceVu0CopyVector(Vq* d, Vq* s);
 void sceVu0SubVector(Vq* d, Vq* a, Vq* b);
-void func_00201978(Vq* in, s32 n, Vq* out);
-void func_00201b30(Vq* o, Vq* a, Vq* b, f32 t);
+void ryj_shipoly_spline_solve(Vq* in, s32 n, Vq* out);
+void ryj_shipoly_spline_eval(Vq* o, Vq* a, Vq* b, f32 t);
 void sceVu0InterVector(Vq* d, Vq* a, Vq* b, f32 t);
-void func_00201ca0(u8* prm, s32* x, s32* w, s32* y, s32* h);
+void ryj_shipoly_uv_rect(u8* prm, s32* x, s32* w, s32* y, s32* h);
 s32 puts(const char*);
 extern Vq D_00354bc0;
 extern char D_003702e0[];
 
 
-void func_00201d60(TrObj* obj, u8* prm, TrSt* st)
+void ryj_shipoly_build(TrObj* obj, u8* prm, TrSt* st)
 {
     Vq tmp[32];
     Vq coef[32];
@@ -32,7 +32,7 @@ void func_00201d60(TrObj* obj, u8* prm, TrSt* st)
     s32 dup = 0;
     s16 (*out)[2][3];
     s32 i, k, off;
-    func_00201bb0(prm, key[cur], &key[cur][1]);
+    ryj_shipoly_line_ends(prm, key[cur], &key[cur][1]);
     out = obj->out;
     for (k = 0, off = 0; k < 2; k++) {
         for (i = 0; i < cnt; i++) {
@@ -42,10 +42,10 @@ void func_00201d60(TrObj* obj, u8* prm, TrSt* st)
             if (prm[21]) sceVu0SubVector(&tmp[i], &tmp[i], &D_00354bc0);
         }
         i = cnt;
-        func_00201978(tmp, i, coef);
+        ryj_shipoly_spline_solve(tmp, i, coef);
         for (i = 0; i < n + 1; i++) {
             s16* o = (s16*)(off + (u32)out) + i * 6;
-            func_00201b30(&res, tmp, coef, (f32)i / (f32)n * (f32)(cnt - 1));
+            ryj_shipoly_spline_eval(&res, tmp, coef, (f32)i / (f32)n * (f32)(cnt - 1));
             o[0] = res.x;
             o[1] = res.y;
             o[2] = res.z;
@@ -86,7 +86,7 @@ void func_00201d60(TrObj* obj, u8* prm, TrSt* st)
         s32* hd = obj->poly;
         PolyHdr* rec = (PolyHdr*)((u8*)hd + hd[1]);
         s32 m, pos, step, sz, c;
-        func_00201ca0(prm, &x, &w, &y, &h);
+        ryj_shipoly_uv_rect(prm, &x, &w, &y, &h);
         m = n - dup;
         c = 0;
         if (m <= 0) {
@@ -210,7 +210,7 @@ s32 func_00202428(u8* base, u8* e, Ctx* c)
         else if (st->cnt >= 32) st->cnt = 32;
         st->key = pppAlloc(D_01d9e6e4, st->cnt * 32);
         if (st->key == 0) ppp_assert_fail("NULL != pVal->pvecSmp", "ryjProg/pppRyjDrawShipoly.c", 548);
-        for (i = 0; i < st->cnt; i++) func_00201bb0(e, st->key[i], &st->key[i][1]);
+        for (i = 0; i < st->cnt; i++) ryj_shipoly_line_ends(e, st->key[i], &st->key[i][1]);
     }
     h = (PolyHdr*)(set->data + *(s32*)(set->data + 4));
     k = 0;
@@ -245,7 +245,7 @@ s32 func_00202428(u8* base, u8* e, Ctx* c)
         h = (PolyHdr*)((u8*)h + size * h->count);
         h = h + 1;
     }
-    if (set->w0 == set->w8 * 2 + 2) func_00201d60((TrObj*)set, e, st);
+    if (set->w0 == set->w8 * 2 + 2) ryj_shipoly_build((TrObj*)set, e, st);
 }
 
 /* 00202708 (was whole asm): trail draw: fill the packet and hand it to the model drawer. The matrix pointer is stored in each
@@ -271,8 +271,8 @@ extern f32 D_01d9e840[4][4];
 extern f32 D_01d9ea00[4][4];
 void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 void sceVu0UnitMatrix(f32 (*)[4]);
-s32 func_0020f1e0(Model*, Pk*, s32);
-void func_002f4820(f32* d, f32* s);
+s32 ppp_model_make_packet(Model*, Pk*, s32);
+void vec3_copy(f32* d, f32* s);
 static inline void ini(Pk* q, Model* md) { q->p44 = 0; q->h08 = md->h22; q->f1c = 0; q->b0a = 0; }
 static inline void clr(Pk* q) { q->f0c = 0; q->pos = 0; q->f40 = 0; }
 void func_00202708(u8* base, Par* d, Ctx* c)
@@ -309,7 +309,7 @@ void func_00202708(u8* base, Par* d, Ctx* c)
     p.tex = D_01d9eac0;
     if (d->b21) {
         sceVu0UnitMatrix((f32 (*)[4])(D_01d9e6e8 + 80));
-        func_002f4820((f32*)(D_01d9e6e8 + 128), &D_00354bc0.x);
+        vec3_copy((f32*)(D_01d9e6e8 + 128), &D_00354bc0.x);
         sceVu0MulMatrix((f32 (*)[4])(D_01d9e6e8 + 80), D_01d9ea00, (f32 (*)[4])(D_01d9e6e8 + 80));
         p.mtx = D_01d9e6e8 + 80;
     } else {
@@ -325,5 +325,5 @@ void func_00202708(u8* base, Par* d, Ctx* c)
     p.prev = D_01d9eaa4;
     p.b4c = d->b12;
     p.b4d = d->b25;
-    D_01d9eaa4 = func_0020f1e0(md, &p, ent->f32);
+    D_01d9eaa4 = ppp_model_make_packet(md, &p, ent->f32);
 }

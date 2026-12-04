@@ -422,8 +422,8 @@ s32 func_002899e0(W1717Obj*, W1717Pad*) asm("func_002899e0");
 s32 func_00289ef8(W1717Obj*, W1717Pad*) asm("func_00289ef8");
 s32 obj_test_flag_mask(W1717Obj*, s32) asm("obj_test_flag_mask");
 /*TARGET 00289380*/
-s16 func_00289380(W1717Obj* o) asm("func_00289380");
-s16 func_00289380(W1717Obj* o) {
+s16 select_update_input(W1717Obj* o) asm("select_update_input");
+s16 select_update_input(W1717Obj* o) {
     W1717Pad pad;
     s32 r;
     o->m2 = func_0028b040(o);
@@ -1603,12 +1603,12 @@ void Tz__LaySeqMess__SetSeqNum(void* a0, void* a1) {  // anim_copy3
 namespace n0028b750 {
 // --- 0028b750
 extern u32 D_0035f3a0 asm("D_0035f3a0");
-void func_0023f7e0(void*) asm("func_0023f7e0");
+void layfile_construct(void*) asm("layfile_construct");
 void func_0028b870(void*) asm("func_0028b870");
 /*TARGET 0028b750*/
 void func_0028b750(void** p) asm("func_0028b750");
 void func_0028b750(void** p) {
-    func_0023f7e0(p);
+    layfile_construct(p);
     *p = &D_0035f3a0;
     func_0028b870(p);
 }
@@ -1618,12 +1618,12 @@ void func_0028b750(void** p) {
 namespace n0028b788 {
 void LeadDataInit(void*) asm("_ZN2Tz12LeadDataInitEPv");
 extern u32 D_0035f3a0 asm("D_0035f3a0");
-void func_0023f7e0(void*) asm("func_0023f7e0");
+void layfile_construct(void*) asm("layfile_construct");
 void func_0028b870(void*) asm("func_0028b870");
 /*TARGET 0028b788*/
 void LeadDataInit(void* p) asm("_ZN2Tz12LeadDataInitEPv");
 void LeadDataInit(void* p) {
-    func_0023f7e0(p);
+    layfile_construct(p);
     *(void**)p = &D_0035f3a0;
     func_0028b870(p);
 }
@@ -1744,9 +1744,9 @@ extern G28* D_00347f80 asm("D_00347f80");
 void Tz__MultiSeq__MultiSeq(u32) asm("Tz__MultiSeq__MultiSeq");
 /*TARGET 0028b940*/
 // obj_ctor_36f440
-void func_0028b940(u32* p) asm("func_0028b940");
+void multiseq_holder_init(u32* p) asm("multiseq_holder_init");
 // obj_ctor_36f440
-void func_0028b940(u32* p) {
+void multiseq_holder_init(u32* p) {
     VObj28* o = D_00347f80->o;
     u32 v = o->vt->f0(o, 60, 0);
     Tz__MultiSeq__MultiSeq(v);  // obj_ctor_36f440

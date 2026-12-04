@@ -48,7 +48,7 @@ void func_0023e5d0(void* a0, u32 a1, void* a2) {
         s0->field_130 = vf(obj);
     }
 
-    s0->field_134 = func_0023e700(o);
+    s0->field_134 = rand_frames_10_to_29_sec(o);
     s0->active = 1;
     s0->field_128 = 0;
 
@@ -94,9 +94,9 @@ namespace n0023e700 {
 extern int kn__vrand(int) asm("kn__vrand");
 /*TARGET 0023e700*/
 // int_to_float_scaled
-float func_0023e700(void) asm("func_0023e700");
+float rand_frames_10_to_29_sec(void) asm("rand_frames_10_to_29_sec");
 // int_to_float_scaled
-float func_0023e700(void) {
+float rand_frames_10_to_29_sec(void) {
     return (float)(kn__vrand(20) + 10) * 60.0f;
 }
 }  // namespace n0023e700
@@ -280,8 +280,8 @@ void Tz__MenuObj__SetColor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 // 0023e990 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023e990 {
 /*TARGET 0023e990*/
-void func_0023e990(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023e990jjjjjjjj");
-void func_0023e990(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void menuobj_set_slot_alpha(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22menuobj_set_slot_alphajjjjjjjj");
+void menuobj_set_slot_alpha(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     a1 += a0;
     u32 stride = sizeof(Tz::MenuObjSlot);
     u32 idx = ((Tz::MenuObjLayout*)a1)->slot_idx[0];
@@ -327,7 +327,7 @@ struct Obj { u8 p0[2924]; s32 n; u8 p2928[2368]; u8* a[4]; u8* b[4]; u8* c[4]; }
 u32 func_0023f6f8(u8*) asm("func_0023f6f8");
 s32 func_00139d78(u8*) asm("func_00139d78");
 u32 func_0023a918(u8*) asm("func_0023a918");
-void func_0023e990(Obj*, s32, u32) asm("func_0023e990");
+void menuobj_set_slot_alpha(Obj*, s32, u32) asm("menuobj_set_slot_alpha");
 /*TARGET 0023e9f0*/
 void Tz__MenuObj__SyncAlpha(Obj* o) asm("Tz__MenuObj__SyncAlpha");
 void Tz__MenuObj__SyncAlpha(Obj* o)
@@ -340,7 +340,7 @@ void Tz__MenuObj__SyncAlpha(Obj* o)
             else if (func_00139d78(o->b[i])) v = func_0023a918(o->b[i] + 24) >> 24;
             else v = 0;
         } else v = func_0023f6f8(o->a[i]);
-        func_0023e990(o, i, v);
+        menuobj_set_slot_alpha(o, i, v);
     }
 }
 }  // namespace n0023e9f0
@@ -500,8 +500,8 @@ extern u8  D_0035eb81 asm("D_0035eb81");
 void pad_pop_button_map(...) asm("pad_pop_button_map");
 void set_global_byte1(...) asm("set_global_byte1");
 /*TARGET 0023ed38*/
-void func_0023ed38() asm("_Z13func_0023ed38v");
-void func_0023ed38() {
+void menubase_restore_pad_map() asm("_Z24menubase_restore_pad_mapv");
+void menubase_restore_pad_map() {
     if (D_0035eb81 == 0) {
         set_global_byte1();  // set_global_byte1
     }
@@ -663,8 +663,8 @@ s32 YI__LAYOUT__isPlaying(u8*) asm("YI__LAYOUT__isPlaying");
 void func_0023f108(u8*) asm("func_0023f108");
 typedef void (*VFn)(u8*);
 /*TARGET 0023efb8*/
-void func_0023efb8(u8* p) asm("func_0023efb8");
-void func_0023efb8(u8* p)
+void layout_full_control(u8* p) asm("layout_full_control");
+void layout_full_control(u8* p)
 {
     Tz__Layout__update(p);
     u8* q = p + 48;
@@ -828,8 +828,8 @@ u8* func_0023f1b0(u32) asm("func_0023f1b0");
 u32 YI__LAYOUT__SearchSequence(u8*, s16, s32) asm("YI__LAYOUT__SearchSequence");
 void Tz__LayMsg__setMsg_2(Snd23*, u32, u32) asm("Tz__LayMsg__setMsg_2");
 s32 func_0023aa58(u32) asm("func_0023aa58");
-void func_0023f6c0(Snd23*, s32) asm("func_0023f6c0");
-void func_0023f688(Snd23*, s32) asm("func_0023f688");
+void laybase_set_field48(Snd23*, s32) asm("laybase_set_field48");
+void laybase_set_field28(Snd23*, s32) asm("laybase_set_field28");
 void entry_set_field68(Snd23*, u32) asm("entry_set_field68");
 void func_001395e8(Snd23*) asm("func_001395e8");
 void func_00139610(Snd23*) asm("func_00139610");
@@ -854,8 +854,8 @@ void Tz__LayMsg__create(Snd23* p, u32 a1, u32 bank, u32 a3, u32 t0, u32 t1, u32 
     p->color = 0x80e5e5e5;
     s32 n = func_0023aa58(p->voice);
     p->len = n > 0 ? n : 15;
-    func_0023f6c0(p, 0);
-    func_0023f688(p, 1);
+    laybase_set_field48(p, 0);
+    laybase_set_field28(p, 1);
     p->f68 = 0;
     entry_set_field68(p, func_0023aa78((u8*)p->voice));
     func_001395e8(p);
