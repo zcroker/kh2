@@ -163,4 +163,5 @@ Numbers are bytes of the file image 0x100000-0x37a800 (2,598,912 bytes).
   `src/sdk/libkernl_00366dd0.c` (func_00366dd0, T3 alarm timer start, C),
   `src/sdk/libkernl_00366fd8.s` (eret trampoline, user-mode stub, TLB routines, data words; asm).
 - No code or data bytes of 0x100000-0x37a800 are copied from SLPM any more.
-- The ELF header, program headers and section table also still come from SLPM.
+- The ELF header, program headers and section table also still come from SLPM in the default build.
+  `make pack-check` (`tools/pack_elf.py`, notes/shiftable.md step 9) builds the whole file without SLPM.

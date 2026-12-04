@@ -1,5 +1,4 @@
-// try.sh: 3 diffs at -O0 as C (_O0.c); the 3 are gp-relative string addresses (addiu a0,gp,N). Instruction shapes all match.
-// Needs a build change: link defines no _gp (original _gp = 0x37a800, from crt0) and the .sdata strings must sit at 0x378ab0/0x378ab8/0x378ac0; full build fails with "relocation truncated: R_MIPS_GPREL16".
+// 002b6550: a linked unit (-O0 -G8): its three format strings are its own .sdata at 0x378ab0, read gp-relative.
 #include "../common/types.h"
 void func_002fdfc8(const char*, ...);
 

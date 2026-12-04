@@ -53,7 +53,7 @@ define require_slpm
 endef
 
 .PHONY: all build verify clean distclean preflight ps2-docker toolchain-check \
-        regen-layout progress inner-all shift-test inner-shift-test objdiff-config objdiff-report FORCE
+        regen-layout progress inner-all shift-test inner-shift-test pack-check inner-pack objdiff-config objdiff-report FORCE
 
 all: build
 
@@ -268,6 +268,25 @@ inner-shift-test:
 	@echo "== ordered, $(SHIFT_GROW) grown, symbols: $(SHIFT_SYMS)"
 	@python3 $(TOOLS)/refcheck.py $(TMP_LINK_ELF) $(SHIFT_DIR)/grown.elf --map $(SHIFT_DIR)/grown.map --list $(SHIFT_DIR)/refcheck.tsv
 	@echo "full list: $(SHIFT_DIR)/refcheck.tsv (unsure data words: refcheck_maybe.tsv; old value mode: refcheck.py --values)"
+
+# Step 9 of notes/shiftable.md: pack kh2.elf from the link output and source files alone
+# (tools/pack_elf.py; it never reads SLPM_666.75), then compare it with the retail file.
+# A full link of its own (out/pack/linked.elf), so a fast link of `make` does not matter.
+# The default build is unchanged; this is an alternative final step for now.
+PACK_DIR := $(OUT)/pack
+PACK_ELF := $(PACK_DIR)/kh2.elf
+PACK_LINKED_ELF := $(PACK_DIR)/linked.elf
+ELF_SECTIONS_OBJ := out/build/src/elf/elf_sections.o
+
+pack-check: $(TARGET)
+	@$(DOCKER_RUN_PS2) bash -lc '/usr/bin/make --no-print-directory inner-pack'
+	@python3 $(TOOLS)/pack_elf.py compare $(PACK_ELF) $(SLPM) >/dev/null || python3 $(TOOLS)/pack_elf.py compare $(PACK_ELF) $(SLPM)
+	@cmp $(PACK_ELF) $(SLPM) && echo "PACK MATCHED!"
+
+inner-pack: $(ELF_SECTIONS_OBJ) $(TMP_LD)
+	@mkdir -p $(PACK_DIR)
+	@/opt/ps2/gcc/bin/ee-ld --no-check-sections -T $(TMP_LD) -T $(LINK_RSP) -o $(PACK_LINKED_ELF) -L/opt/ps2/gcc/lib/gcc-lib/ee/3.2-ee-040921 -lgcc
+	@python3 $(TOOLS)/pack_elf.py pack --linked-elf $(PACK_LINKED_ELF) --sections-obj $(ELF_SECTIONS_OBJ) --out $(PACK_ELF)
 
 clean:
 	rm -rf $(OUT)/build

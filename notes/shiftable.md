@@ -17,7 +17,8 @@ scripts are in `scratch/` of the work copy (not committed): `shift_exp.py`, `ref
     units are whole-asm `.s` files (70,372 bytes).
   - 15 functions (4,088 bytes) are still placed one by one (`.kh2cxx_<addr>`). 5 of them still
     need `retarget_local_data_refs` to patch immediates (174 bytes differ without it). One of them
-    (0x1755a4) links 8 bytes longer than its slot and is cut short.
+    (0x1755a4) links 8 bytes longer than its slot and is cut short. (Step 9: now 11, and only
+    0x13f9e0 is patched.)
   - Data 0x325bd0-0x37a4b4 comes from 20 data files and 532 unit data sections.
 - Test: build the image 0x100000-0x37a800 from the link output alone, with no SLPM bytes. Only
   1,620 bytes differ from retail, and 2,232 bytes are not covered by any section. These are:
@@ -97,7 +98,7 @@ What still breaks after that, and why:
 8. **Data words: number or address?** Code pointers in data are already relocations (only about 3
    doubtful words). Data words that point to data: 70 broke in the test. Words that point into
    `.bss` were not tested.
-9. **The ELF container.** The headers, the section named `main`, `.reginfo`, the empty
+9. **The ELF container** (step 9 done: `make pack-check`). The headers, the section named `main`, `.reginfo`, the empty
    `overlay` NOBITS section at 0x1f18000, `.mdebug.eabi64` and the 14 `.DVP.overlay` sections
    with `.DVP.ovlytab` all come from SLPM. The ovlytab entries hold load addresses inside main
    (0x325c08-0x32b770, the VU microcode in the data files). If that data moves, the table must
@@ -204,6 +205,59 @@ work, listed in `out/shift/refcheck.tsv`). The 1,314 data words that look like .
 relocation and are not relocation targets or symbols, so refcheck counts them as numbers; most are
 probably real pointers in the gen_data `.word` files and need a check (step 8).
 
+## Step 9 (done 2026-12-04, one function left)
+
+`make pack-check` builds the game ELF without reading `SLPM_666.75`, then compares:
+
+- It runs after the normal build. It does its own full link (`out/pack/linked.elf`, same script and
+  objects as the full link of `make`), assembles `src/elf/elf_sections.s`, and runs
+  `tools/pack_elf.py pack`. Output: `out/pack/kh2.elf`. Then `pack_elf.py compare` lists the first
+  differences (by section and address) and `cmp` must be silent (`PACK MATCHED!`).
+- `tools/pack_elf.py` takes from the link: every allocated PROGBITS section from the lowest address
+  up to `.ctors` (the `main` section; overlapping sections: the later one wins, with a warning if bytes
+  differ; holes: a warning), `.ctors`, `.dtors`, `.reginfo` (placed at `_gp`; its gp value must be
+  `_gp`), `.kh2bss` (written as `.bss`), the entry point and the ELF flags. The file layout is the
+  retail one: headers, `main` at file offset 0x1000, `.reginfo` on the next page, then
+  `.mdebug.eabi64`, `.DVP.*`, `.shstrtab` and the section table. Program headers: one LOAD for main
+  (file bytes up to `_gp`, memory up to the end of .bss) and one for `overlay` (no file bytes).
+  The only fixed numbers in the tool are `main`'s flags/alignment (WAX, 0x80) and `.bss` alignment 0x80.
+- `src/elf/elf_sections.s` holds what is not in the link: the 14 `.DVP.overlay..*` sections (7 VU
+  microcode programs cut into 0x800-byte overlays; in the retail file these sections are all zero, only
+  the sizes matter), `.DVP.ovlystrtab` (per program a 0 byte and its overlay names), `.DVP.ovlytab`
+  (per overlay: name offset, LMA, VMA), the empty `overlay` NOBITS section (0x98 bytes, address from
+  `__kh2_overlay_vma` = 0x1f18000, purpose unknown) and the empty `.mdebug.eabi64`. ee-as already
+  knows the DVP section types (0x7ffff420/0x7ffff421, entsize 12, link to the string table). The LMA
+  words are relocations against the microcode's data symbol plus an offset (`D_00325c00 + 0x8 +
+  0x808*k`, ...): `pack_elf.py` resolves them with the link's symbols, so the table follows the data.
+- The packed ELF equals SLPM in everything (headers, section table, `.reginfo`, DVP sections,
+  `.shstrtab`, .ctors/.dtors) except 9 bytes: the 3 `%hi/%lo` pairs of `func_0013f9e0`
+  (`src/anon/batch_w3906.cpp`), the last function-path function that needs
+  `retarget_local_data_refs`. Its float pool (1.0, 30.0, 5.0 at 0x36adc0) is in `data_00367418.c`;
+  the C function gets its own pool at `.cxx_sdata`. To fix: make the file a linked unit `-G0` with
+  `.rodata@0036adc0` and remove the 3 floats from the data file. Blocker: the inline asm that loads
+  30.0 (`D_0036adc4`, for the `li` between `lui` and `addiu`) keeps 30.0 out of the pool. Tried
+  (2026-12-04, about 130 variants): with `s = 30.0f;` in C the pool order is right (1.0, 30.0, 5.0).
+  Pure C (`s = 30.0f; if (flag != 1) s = 5.0f;`) shares one `li 1` with block 2: 15 lines differ.
+  Best: `s32 one = 1; asm("" : "+r"(one)); asm volatile(""); s = 30.0f; if (flag != one) s = 5.0f;`:
+  1 line differs (`li t7,1` comes before `lui t6`, retail has it after). Unit flags
+  (-fno-sched-interblock, -fno-schedule-insns/insns2) do not help. The permuter cannot take this
+  function (inline asm in every vector helper and `operator=`, C++).
+- Four of the five patched functions were fixed for this step (they are linked units now):
+  - `func_001755a4` (memmove, hand-written asm in the original): `src/anon/asm_001755a4.s`. As C
+    with inline asm it was aligned to 8 and linked 4 bytes late (normalize cut it).
+  - `func_002b6550` (`vsb_dump_owner1025_O0.c`, `-O0 -G8`): its 3 format strings are its `.sdata` at
+    0x378ab0.
+  - `func_002b9404` (`vsb_owner1025_O0.cpp`, `-O0 -G8`): `.rodata@00374ec0` (3 strings) and
+    `.sdata@00378ac8` (2 strings). The ESC[44m prefix string is shared with `unit_002b6678.cpp`'s
+    .rodata (0x374dd8), so the function names it: `extern const char D_00374dd8[]`.
+  - `func_0031b940` (`batch_w2436.c`, `-G0`): its switch table is its `.rodata@0036aefc`; the
+    hand-written table `D_0036aefc` at the end of `unit_00141458.cpp` is gone.
+  - The strings were cut out of `data_00372140.c` (chunk now starts at 0x374f30) and
+    `data_00378a80.c` (new chunk at 0x378ad8).
+- 11 functions are still placed one by one (`.kh2cxx_<addr>`); 10 of them link as they are.
+- Next for step 10: make `pack_elf.py` the final step of `make` (`normalize` becomes the check
+  against SLPM only), once `func_0013f9e0` is fixed.
+
 ## Plan
 
 Rule for every step: `make` still prints `MATCHED!` and `cmp kh2.elf SLPM_666.75` is silent.
@@ -218,7 +272,7 @@ Rule for every step: `make` still prints `MATCHED!` and `cmp kh2.elf SLPM_666.75
 | 6 | Take the last bytes off SLPM: write the 4 gap functions as asm units, move the 15 function-path functions into units (end `retarget_local_data_refs`), fix the typeinfo `:nocopy` sections. | 1-2 days | yes, small jobs |
 | 7 | `.ctors`/`.dtors`: add the 111 missing entries and keep retail order (list the objects in order in `kh2.ld`). | 1 day | no |
 | 8 | Alignment: record the real alignment of every section. VU/DMA data and `lq` targets need 16. Make the ordered script honour it. Test shifts of 4, 8, 16 and 64 bytes at several places. Also fix the 70 data words that point to data. | 1-2 days | partly (checking ranges) |
-| 9 | ELF packer: write `kh2.elf` from the link output alone (headers, `main`, `.reginfo`, overlay section, DVP sections with a rebuilt ovlytab). No SLPM bytes. Compare with `cmp`. | 1-2 days | no |
+| 9 | **Done 2026-12-04** except one function (see "Step 9" below). ELF packer: write `kh2.elf` from the link output alone (headers, `main`, `.reginfo`, overlay section, DVP sections with a rebuilt ovlytab). No SLPM bytes. Compare with `cmp`. | 1-2 days | no |
 | 10 | Switch tools to names: `normalize` becomes "pack the link output", `fast-link` and objdiff use symbols from the link, `layout.tsv` becomes a report. Keep a "compare with retail" check that only reads SLPM. | 1-2 days | partly |
 | 11 | Proof: grow a function in a real C file, rebuild, `refcheck` shows 0 broken references, and the game boots in an emulator (a person checks this). | 0.5 day + human test | no |
 

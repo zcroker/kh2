@@ -132,43 +132,7 @@ void func_0017eb98(u8*);
 void func_001ddd88(u8*);
 void YS__OBJ__deleting_dtor(u8* o);  // 0x0016a4e8: definition moved into src/anon/unit_00169f98.cpp
 
-// --- 001755a4: hand-written assembly in the original (frameless lq/sq memmove
-// in 128-byte blocks, forward or backward depending on overlap).
-void func_001755a4(void* d, const void* s, s32 n) {
-    asm volatile(
-        ".set noreorder\n\t"
-        "sub $2, $4, $5\n\t"
-        "beqz $2, 2f\n\t"
-        "nop\n\t"
-        "bgtz $2, 3f\n\t"
-        "nop\n"
-        "1:\n\t"
-        "lq $8, 0($5)\n\tlq $9, 16($5)\n\tlq $10, 32($5)\n\tlq $11, 48($5)\n\t"
-        "lq $12, 64($5)\n\tlq $13, 80($5)\n\tlq $14, 96($5)\n\tlq $15, 112($5)\n\t"
-        "sq $8, 0($4)\n\tsq $9, 16($4)\n\tsq $10, 32($4)\n\tsq $11, 48($4)\n\t"
-        "sq $12, 64($4)\n\tsq $13, 80($4)\n\tsq $14, 96($4)\n\tsq $15, 112($4)\n\t"
-        "addiu $6, $6, -128\n\t"
-        "addiu $4, $4, 128\n\t"
-        "bgtz $6, 1b\n\t"
-        "addiu $5, $5, 128\n"
-        "2:\n\t"
-        "jr $31\n\t"
-        "nop\n"
-        "3:\n\t"
-        "addu $4, $4, $6\n\t"
-        "addu $5, $5, $6\n"
-        "4:\n\t"
-        "lq $8, -16($5)\n\tlq $9, -32($5)\n\tlq $10, -48($5)\n\tlq $11, -64($5)\n\t"
-        "lq $12, -80($5)\n\tlq $13, -96($5)\n\tlq $14, -112($5)\n\tlq $15, -128($5)\n\t"
-        "sq $8, -16($4)\n\tsq $9, -32($4)\n\tsq $10, -48($4)\n\tsq $11, -64($4)\n\t"
-        "sq $12, -80($4)\n\tsq $13, -96($4)\n\tsq $14, -112($4)\n\tsq $15, -128($4)\n\t"
-        "addiu $6, $6, -128\n\t"
-        "addiu $4, $4, -128\n\t"
-        "bgtz $6, 4b\n\t"
-        "addiu $5, $5, -128\n\t"
-        ".set reorder"
-        : : : "$2", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
-}
+// --- 001755a4: definition moved to src/anon/asm_001755a4.s (hand-written assembly, its own unit).
 
 // --- 0017a2d0: push along the flattened, reversed direction of the target
 extern u32 D_0034ece4;

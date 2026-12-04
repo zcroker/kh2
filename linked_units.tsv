@@ -444,10 +444,12 @@ src/anon/unit_002b2a18.cpp	002b2a18	002b3440	-	-G0 -g -fno-strict-aliasing -fmov
 src/anon/unit_002b3440.cpp	002b3440	002b3ac8	-	-G0 -g -fno-strict-aliasing
 src/anon/unit_002b3ac8.cpp	002b3ac8	002b60e8	.rodata@00374c80	-G0 -g -fno-strict-aliasing
 src/anon/unit_002b60e8.cpp	002b60e8	002b6550	-	-G0
+src/anon/vsb_dump_owner1025_O0.c	002b6550	002b6678	.sdata@00378ab0	-O0 -G8
 src/anon/unit_002b6678.cpp	002b6678	002b6f28	.rodata@00374dd8	-G0 -O0
 src/anon/unit_002b6f28.cpp	002b6f28	002b823c	.rodata@00374e78	-G0 -O0
 src/anon/unit_002b823c.c	002b823c	002b8274	-	-O0 -G8
 src/anon/unit_002b8274.cpp	002b8274	002b9404	-	-G0 -O0
+src/anon/vsb_owner1025_O0.cpp	002b9404	002b95e8	.rodata@00374ec0,.sdata@00378ac8	-O0 -G8
 src/anon/unit_002b95e8.cpp	002b95e8	002b9ab8	-	-G0 -O0
 src/anon/unit_002b9ab8.cpp	002b9ab8	002bac78	-	-G0
 src/anon/unit_002bac78.cpp	002bac78	002bb070	.bss@01e2a5e8	-G0 -fno-strict-aliasing
@@ -572,6 +574,7 @@ src/anon/unit_0016d2e0.cpp	0016d2e0	0016e8f8	.rodata@0036c240	-G0 -fno-strength-
 src/anon/unit_0016e8f8.cpp	0016e8f8	00170f58	.rodata@0036c3d8	-G0
 src/anon/unit_00170f58.cpp	00170f58	00171e58	.rodata@0036c490	-G0
 src/anon/unit_00171e58.cpp	00171e58	00175590	.rodata@0036c4a4	-G0 -fno-strict-aliasing
+src/anon/asm_001755a4.s	001755a4	00175670	-	-
 src/yasui/libys/party.cpp	00175670	00177dc8	.rodata@0036c4ac	-G0 -fno-strict-aliasing
 src/yasui/libys/player.cpp	00177dc8	0017a8f8	.rodata@0036c4c8,.bss@01c5f530	-G0 -fno-strict-aliasing
 src/anon/unit_0017a8f8.cpp	0017a8f8	0017bf40	.rodata@0036c4f8	-G0
@@ -859,6 +862,7 @@ src/sdk/libcdvd_002f77b0.c	002f77b0	002f8010	.rodata@00376d10	-G0 as=ee-as
 src/sdk/libkernl_00305aa0.c	00305aa0	00305b40	-	-G0
 src/anon/gcc_crt_init.s	00319788	003197ac	-	-
 src/anon/unit_003197d0.cpp	003197d0	0031b940	-	-G0 -fno-strict-aliasing
+src/anon/batch_w2436.c	0031b940	0031b9e0	.rodata@0036aefc	-G0
 src/anon/unit_0031b9e0.cpp	0031b9e0	0031e268	.rodata@0036b474	-G0 -fno-strict-aliasing
 src/anon/unit_0031e268.cpp	0031e268	0031f298	.rodata@0036c238	-G0
 src/anon/unit_0031f2f8.cpp	0031f2f8	003204c8	-	-G0

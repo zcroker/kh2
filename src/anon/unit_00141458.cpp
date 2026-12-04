@@ -993,12 +993,5 @@ void dk__OctCollFile__createPolygonSe(u8* p) {
 }  // namespace n00142bf8
 
 
-// 0x36aefc: jump table of the switch in the out-of-line inline flag test at 0x31b940
-// (called from 0x141c38). It sits at the end of this file's .rodata.
-extern "C" char func_0031b940_code[] asm("func_0031b940");
-#define L(o) (func_0031b940_code + (o))
-extern "C" char* const D_0036aefc[16] __attribute__((aligned(4))) = {
-    L(0x80), L(0x24), L(0x38), L(0x44), L(0x68), L(0x74), L(0x80), L(0x8c),
-    L(0x8c), L(0x8c), L(0x8c), L(0x8c), L(0x8c), L(0x8c), L(0x8c), L(0x94),
-};
-#undef L
+// 0x36aefc: the jump table of func_0031b940's switch is that function's own .rodata now
+// (src/anon/batch_w2436.c, a linked unit).

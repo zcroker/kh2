@@ -1,6 +1,7 @@
 #include "../common/types.h"
 
-/* 0031b940: flag test by kind. Case 0 and case 6 are written as two bodies so
+/* 0031b940: flag test by kind. A linked unit: the switch's jump table is its .rodata at 0x36aefc (in
+   the original it sits at the end of unit_00141458's .rodata). Case 0 and case 6 are written as two bodies so
    that the shared sltu return label gets the jump alignment of the original. */
 _Bool func_0031b940(void* self, s32 k, u32* fl) {
     switch (k) {
