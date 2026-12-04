@@ -20,7 +20,7 @@
 
 // 002d96d8 (was src/anon/batch_w26.cpp)
 namespace n002d96d8 {
-void func_002d0ea8(void*) asm("func_002d0ea8");
+void Ti__MGPlayer__MGPlayer_2(void*) asm("Ti__MGPlayer__MGPlayer_2");
 extern u8 D_003625e0[] asm("D_003625e0");
 /*TARGET 002d96d8*/
 // 0x002d72e0: definition moved into src/anon/unit_002d6f70.cpp
@@ -29,7 +29,7 @@ void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer(HachiPlayer* o) asm("Ti__MGHachi
 // 0x002d72e0: definition moved into src/anon/unit_002d6f70.cpp
 
 void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer(HachiPlayer* o) {
-    func_002d0ea8(o);
+    Ti__MGPlayer__MGPlayer_2(o);
     o->vtbl = D_003625e0;
     o->pot = 0;
     o->pooh = 0;
@@ -47,11 +47,11 @@ namespace n002d9730 {
 // 0x002d7338: definition moved into src/anon/unit_002d6f70.cpp
 
 extern u32 D_003625e0 asm("D_003625e0");
-void func_002d0ea8(void*) asm("func_002d0ea8");
+void Ti__MGPlayer__MGPlayer_2(void*) asm("Ti__MGPlayer__MGPlayer_2");
 /*TARGET 002d9730*/
-void func_002d9730(HachiPlayer* p) asm("func_002d9730");
-void func_002d9730(HachiPlayer* p) {
-    func_002d0ea8(p);
+void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer_2(HachiPlayer* p) asm("Ti__MGHachimitsuPlayer__MGHachimitsuPlayer_2");
+void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer_2(HachiPlayer* p) {
+    Ti__MGPlayer__MGPlayer_2(p);
     p->vtbl = &D_003625e0;
     p->pot = 0;
     p->pooh = 0;

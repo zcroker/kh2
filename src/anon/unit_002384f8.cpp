@@ -69,8 +69,8 @@ static inline u64 W1699Tag(u32 nloop, u32 eop, u32 pre, u32 prim, u32 flg, u32 n
 {
     return (u64)(nloop | (eop << 15)) | ((u64)flg << 58) | ((u64)prim << 47) | ((u64)pre << 46) | ((u64)nreg << 60);
 }
-void func_001b7e68(W1699Pkt*, s32) asm("func_001b7e68");
-void func_001b7f30(W1699Pkt*) asm("func_001b7f30");
+void qwbuf_alloc(W1699Pkt*, s32) asm("qwbuf_alloc");
+void cache_buff_handle_release(W1699Pkt*) asm("cache_buff_handle_release");
 void bump_field8_alloc(W1699Pkt*, s32) asm("bump_field8_alloc");
 void func_001b80d8(W1699Pkt*) asm("func_001b80d8");
 u32 rgba_modulate(u32, s32) asm("rgba_modulate");
@@ -114,7 +114,7 @@ void func_00237d38(W1699Obj* obj)
     pk.cur = 0;
     pk.end = 0;
     pk.start = 0;
-    func_001b7e68(&pk, obj->count * 13 + 1);
+    qwbuf_alloc(&pk, obj->count * 13 + 1);
     tag = (W1699GifTag*)(pk.start + 0x10);
     q = (W1699Quad*)(pk.start + 0x20);
     spr = obj->sprs;
@@ -221,7 +221,7 @@ void func_00237d38(W1699Obj* obj)
     bump_field8_alloc(&pk, obj->count * 13 + 1);
     func_001b80d8(&pk);
     if (obj->B2()) sceDmaSend(sceDmaGetChan(2), D_0035e3f0);
-    func_001b7f30(&pk);
+    cache_buff_handle_release(&pk);
 }
 }  // namespace n00237d38
 
@@ -297,8 +297,8 @@ static inline u64 W1699Tag(u32 nloop, u32 eop, u32 pre, u32 prim, u32 flg, u32 n
 {
     return (u64)(nloop | (eop << 15)) | ((u64)flg << 58) | ((u64)prim << 47) | ((u64)pre << 46) | ((u64)nreg << 60);
 }
-void func_001b7e68(W1699Pkt*, s32) asm("func_001b7e68");
-void func_001b7f30(W1699Pkt*) asm("func_001b7f30");
+void qwbuf_alloc(W1699Pkt*, s32) asm("qwbuf_alloc");
+void cache_buff_handle_release(W1699Pkt*) asm("cache_buff_handle_release");
 void bump_field8_alloc(W1699Pkt*, s32) asm("bump_field8_alloc");
 void func_001b80d8(W1699Pkt*) asm("func_001b80d8");
 u32 rgba_modulate(u32, s32) asm("rgba_modulate");
@@ -336,7 +336,7 @@ void YI__SPRITE___Draw(W1699Obj* obj, s32 a1, s32 a2, s32 a3, s32 a4)
     pk.cur = 0;
     pk.end = 0;
     pk.start = 0;
-    func_001b7e68(&pk, obj->count * 13 + 1);
+    qwbuf_alloc(&pk, obj->count * 13 + 1);
     tag = (W1699GifTag*)(pk.start + 0x10);
     q = (W1699Quad*)(pk.start + 0x20);
     spr = obj->sprs;
@@ -436,7 +436,7 @@ void YI__SPRITE___Draw(W1699Obj* obj, s32 a1, s32 a2, s32 a3, s32 a4)
     tag->regs = W1699Regs(0xE, 3, 0xE, 4, 3, 0xE, 4, 3, 0xE, 4, 3, 0xE, 4);
     bump_field8_alloc(&pk, obj->count * 13 + 1);
     func_001b80d8(&pk);
-    func_001b7f30(&pk);
+    cache_buff_handle_release(&pk);
 }
 }  // namespace n00238570
 
@@ -500,10 +500,10 @@ struct W1700Pkt {
     u32 c;
     W1700Pkt() { c = 0; b = 0; base = 0; }
 };
-void func_001b7e68(W1700Pkt*, s32) asm("func_001b7e68");
+void qwbuf_alloc(W1700Pkt*, s32) asm("qwbuf_alloc");
 void* bump_field8_alloc(W1700Pkt*, s32) asm("bump_field8_alloc");
 void func_001b80d8(W1700Pkt*) asm("func_001b80d8");
-void func_001b7f30(W1700Pkt*) asm("func_001b7f30");
+void cache_buff_handle_release(W1700Pkt*) asm("cache_buff_handle_release");
 u32 rgba_modulate(u32, s32) asm("rgba_modulate");
 u32 rgba_scale_alpha(f32, u32) asm("rgba_scale_alpha");
 /*TARGET 00238c90*/
@@ -519,7 +519,7 @@ void YI__SPRITE___Draw2(W1700Sprite* s, s32 x, s32 y, s32 ox, s32 oy) {
     sox = ox * 16;
     W1700Pkt pkt;
     soy = oy * 16;
-    func_001b7e68(&pkt, s->count * 12 + 1);
+    qwbuf_alloc(&pkt, s->count * 12 + 1);
     W1700GifTag* tag = (W1700GifTag*)(pkt.base + 0x10);
     W1700Vtx* q = (W1700Vtx*)(pkt.base + 0x20);
     W1700Piece* pc = s->pieces;
@@ -609,7 +609,7 @@ void YI__SPRITE___Draw2(W1700Sprite* s, s32 x, s32 y, s32 ox, s32 oy) {
     tag->r6 = 3; tag->r7 = 0xe; tag->r8 = 4; tag->r9 = 3; tag->r10 = 0xe; tag->r11 = 4;
     bump_field8_alloc(&pkt, s->count * 12 + 1);
     func_001b80d8(&pkt);
-    func_001b7f30(&pkt);
+    cache_buff_handle_release(&pkt);
 }
 }  // namespace n00238c90
 
@@ -653,10 +653,10 @@ struct W3728Obj {
 };
 struct W3728Vtx { s32 u, v, pad0, pad1; s32 x, y, z, adc; };
 struct W3728Quad { u64 tex0; u64 rgba; W3728Vtx v[2]; };
-void func_001b7e68(W3728Pkt*, s32) asm("func_001b7e68");
+void qwbuf_alloc(W3728Pkt*, s32) asm("qwbuf_alloc");
 void bump_field8_alloc(W3728Pkt*, s32) asm("bump_field8_alloc");
 void func_001b80d8(W3728Pkt*) asm("func_001b80d8");
-void func_001b7f30(W3728Pkt*) asm("func_001b7f30");
+void cache_buff_handle_release(W3728Pkt*) asm("cache_buff_handle_release");
 u32 rgba_modulate(u32, s32) asm("rgba_modulate");
 u32 rgba_scale_alpha(f32, u32) asm("rgba_scale_alpha");
 /*TARGET 00239250*/
@@ -679,7 +679,7 @@ void func_00239250(W3728Obj* obj, s32 x, s32 y, s32 ox, s32 oy)
         sx = sy;
     }
     pk.cur = 0; pk.pad = 0; pk.start = 0;
-    func_001b7e68(&pk, obj->num * 5 + 1);
+    qwbuf_alloc(&pk, obj->num * 5 + 1);
     u64* tag = (u64*)(pk.start + 0x10);
     W3728Quad* q = (W3728Quad*)(pk.start + 0x20);
     W3728Spr* s = obj->sprs;
@@ -724,7 +724,7 @@ void func_00239250(W3728Obj* obj, s32 x, s32 y, s32 ox, s32 oy)
     tag[0] = gt;
     bump_field8_alloc(&pk, obj->num * 5 + 1);
     func_001b80d8(&pk);
-    func_001b7f30(&pk);
+    cache_buff_handle_release(&pk);
 }
 }  // namespace n00239250
 

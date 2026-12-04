@@ -18,15 +18,15 @@ namespace n0014b838 {
 #define GS_SET_RGBAQ(r, g, b, a, q) ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
 #define GS_SET_XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
 struct Spr { u8 pad[4]; u16 w, h; s16 x, y; u32 z; u8 r, g, b, a; u8 pad2[180]; u64 rgbaq; u8 pad3[8]; u64 xyz0; u8 pad4[8]; u64 xyz1; u8 pad5[16]; u8 next[4]; };
-void func_0014d8d0(u8*) asm("func_0014d8d0");
+void gif_dma_send_sync(u8*) asm("gif_dma_send_sync");
 /*TARGET 0014b838*/
-void func_0014b838(Spr* p) asm("func_0014b838");
-void func_0014b838(Spr* p)
+void rect_sprite_draw_packet(Spr* p) asm("rect_sprite_draw_packet");
+void rect_sprite_draw_packet(Spr* p)
 {
     p->rgbaq = GS_SET_RGBAQ(p->r, p->g, p->b, p->a, 1);
     p->xyz0 = GS_SET_XYZ(p->x * 16 + 0x7000, p->y * 16 + 0x7300, p->z);
     p->xyz1 = GS_SET_XYZ((p->x + p->w) * 16 + 0x7000, (p->y + p->h) * 16 + 0x7300, p->z);
-    func_0014d8d0(p->next);
+    gif_dma_send_sync(p->next);
 }
 }  // namespace n0014b838
 
@@ -45,8 +45,8 @@ void gap_0014b8f0(u64* p) {
 // 0014b920 (was src/anon/batch_wcx2.cpp)
 namespace n0014b920 {
 /*TARGET 0014b920*/
-void func_0014b920(u64* p) asm("func_0014b920");
-void func_0014b920(u64* p) {
+void scis_init_packet(u64* p) asm("scis_init_packet");
+void scis_init_packet(u64* p) {
     p[0] = 0x1000000000008001ULL;
     p[1] = 14;
     p[2] = 0x19f000001ff0000ULL;
@@ -60,11 +60,11 @@ namespace n0014b950 {
 // 0x00143348: definition moved into src/anon/unit_00142c90.cpp
 
 // GS SCISSOR register value from x/y/w/h.
-void func_0014b950(u8* p, s16 x, s16 y, u16 w, u16 h) asm("func_0014b950");
+void scis_set_rect(u8* p, s16 x, s16 y, u16 w, u16 h) asm("scis_set_rect");
 // 0x00143348: definition moved into src/anon/unit_00142c90.cpp
 
 // GS SCISSOR register value from x/y/w/h.
-void func_0014b950(u8* p, s16 x, s16 y, u16 w, u16 h) {
+void scis_set_rect(u8* p, s16 x, s16 y, u16 w, u16 h) {
     *(u64*)(p + 16) = (u64)x | ((u64)(x + w - 1) << 16) | ((u64)y << 32) | ((u64)(y + h - 1) << 48);
 }
 }  // namespace n0014b950
@@ -72,23 +72,23 @@ void func_0014b950(u8* p, s16 x, s16 y, u16 w, u16 h) {
 // 0014b9a8 (was src/anon/batch_w1764_nsa.cpp)
 namespace n0014b9a8 {
 struct W1764Pkt { u32 a, b; u128* p; };
-void func_001b7e68(W1764Pkt*, s32) asm("func_001b7e68");
+void qwbuf_alloc(W1764Pkt*, s32) asm("qwbuf_alloc");
 void func_001b80d8(W1764Pkt*) asm("func_001b80d8");
-void func_001b7f30(W1764Pkt*) asm("func_001b7f30");
+void cache_buff_handle_release(W1764Pkt*) asm("cache_buff_handle_release");
 /*TARGET 0014b9a8*/
 void func_0014b9a8(u128* src) asm("func_0014b9a8");
 void func_0014b9a8(u128* src) {
     W1764Pkt pk;
     s32 i;
     pk.p = 0; pk.b = 0; pk.a = 0;
-    func_001b7e68(&pk, 32);
+    qwbuf_alloc(&pk, 32);
     W1764Pkt* q = &pk;
     for (i = 1; i >= 0; i--) {
         *q->p = *src++;
         q->p++;
     }
     func_001b80d8(&pk);
-    func_001b7f30(&pk);
+    cache_buff_handle_release(&pk);
 }
 }  // namespace n0014b9a8
 
@@ -102,8 +102,8 @@ extern u64 D_0036b0d8 asm("D_0036b0d8");
 extern void* D_00349da8[] asm("D_00349da8");
 void dk__RectBase__createPacket(u8*) asm("dk__RectBase__createPacket");
 /*TARGET 0014ba20*/
-void func_0014ba20(u8* p) asm("func_0014ba20");
-void func_0014ba20(u8* p) {
+void rectscis_create_packet(u8* p) asm("rectscis_create_packet");
+void rectscis_create_packet(u8* p) {
     dk__RectBase__createPacket(p);
     u64 d = D_0036b0d8;
     *(void**)p = D_00349da8;
@@ -179,12 +179,12 @@ struct BObj {
     s16 sx, sy;
     u16 sw, sh;
 };
-void func_001b7e68(BPkt*, s32) asm("func_001b7e68");
+void qwbuf_alloc(BPkt*, s32) asm("qwbuf_alloc");
 void func_001b80d8(BPkt*) asm("func_001b80d8");
-void func_001b7f30(BPkt*) asm("func_001b7f30");
+void cache_buff_handle_release(BPkt*) asm("cache_buff_handle_release");
 /*TARGET 0014bb30*/
-void func_0014bb30(BObj* o) asm("func_0014bb30");
-void func_0014bb30(BObj* o) {
+void rectscis_draw_packet(BObj* o) asm("rectscis_draw_packet");
+void rectscis_draw_packet(BObj* o) {
     BPkt k1, k2, k3;
     s32 i;
     *(u64*)((u8*)o + 0x110) = (u64)(s16)o->sx | ((u64)(o->sx + o->sw - 1) << 16) | ((u64)o->sy << 32) | ((u64)(o->sy + o->sh - 1) << 48);
@@ -194,7 +194,7 @@ void func_0014bb30(BObj* o) {
     *(u64*)((u8*)o + 0xe8) = (u64)((o->x + o->w) * 16 + 0x7000) | ((u64)((o->y + o->h) * 16 + 0x7300) << 16) | z;
     {
         k1.p = 0; k1.b = 0; k1.a = 0;
-        func_001b7e68(&k1, 32);
+        qwbuf_alloc(&k1, 32);
         BPkt* q = &k1;
         u128* s = o->q100;
         s32 j;
@@ -206,7 +206,7 @@ void func_0014bb30(BObj* o) {
     }
     {
         k2.p = 0; k2.b = 0; k2.a = 0;
-        func_001b7e68(&k2, 0xd0);
+        qwbuf_alloc(&k2, 0xd0);
         BPkt* q = &k2;
         u128* s = o->q20;
         for (i = 12; i >= 0; i--) {
@@ -217,7 +217,7 @@ void func_0014bb30(BObj* o) {
     }
     {
         k3.p = 0; k3.b = 0; k3.a = 0;
-        func_001b7e68(&k3, 32);
+        qwbuf_alloc(&k3, 32);
         BPkt* q = &k3;
         u128* s = o->q120;
         s32 j;
@@ -227,9 +227,9 @@ void func_0014bb30(BObj* o) {
         }
         func_001b80d8(&k3);
     }
-    func_001b7f30(&k3);
-    func_001b7f30(&k2);
-    func_001b7f30(&k1);
+    cache_buff_handle_release(&k3);
+    cache_buff_handle_release(&k2);
+    cache_buff_handle_release(&k1);
 }
 }  // namespace n0014bb30
 
@@ -374,15 +374,15 @@ namespace n0014c350 {
 #define GS_SET_RGBAQ(r, g, b, a, q) ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
 #define GS_SET_XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
 struct Spr { u8 pad[4]; u16 w, h; s16 x, y; u32 z; u8 r, g, b, a; u8 pad2[180]; u64 rgbaq; u8 pad3[8]; u64 xyz0; u8 pad4[8]; u64 xyz1; u8 pad5[16]; u8 next[4]; };
-void func_0014d8d0(u8*) asm("func_0014d8d0");
+void gif_dma_send_sync(u8*) asm("gif_dma_send_sync");
 /*TARGET 0014c350*/
-void func_0014c350(Spr* p) asm("func_0014c350");
-void func_0014c350(Spr* p)
+void rect_sprite_draw_packet_2(Spr* p) asm("rect_sprite_draw_packet_2");
+void rect_sprite_draw_packet_2(Spr* p)
 {
     p->rgbaq = GS_SET_RGBAQ(p->r, p->g, p->b, p->a, 1);
     p->xyz0 = GS_SET_XYZ(p->x * 16 + 0x7000, p->y * 16 + 0x7300, p->z);
     p->xyz1 = GS_SET_XYZ((p->x + p->w) * 16 + 0x7000, (p->y + p->h) * 16 + 0x7300, p->z);
-    func_0014d8d0(p->next);
+    gif_dma_send_sync(p->next);
 }
 }  // namespace n0014c350
 
@@ -475,15 +475,15 @@ namespace n0014c738 {
 #define GS_SET_RGBAQ(r, g, b, a, q) ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
 #define GS_SET_XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
 struct Spr { u8 pad[4]; u16 w, h; s16 x, y; u32 z; u8 r, g, b, a; u8 pad2[180]; u64 rgbaq; u8 pad3[8]; u64 xyz0; u8 pad4[8]; u64 xyz1; u8 pad5[16]; u8 next[4]; };
-void func_0014d8d0(u8*) asm("func_0014d8d0");
+void gif_dma_send_sync(u8*) asm("gif_dma_send_sync");
 /*TARGET 0014c738*/
-void func_0014c738(Spr* p) asm("func_0014c738");
-void func_0014c738(Spr* p)
+void rect_sprite_draw_packet_3(Spr* p) asm("rect_sprite_draw_packet_3");
+void rect_sprite_draw_packet_3(Spr* p)
 {
     p->rgbaq = GS_SET_RGBAQ(p->r, p->g, p->b, p->a, 1);
     p->xyz0 = GS_SET_XYZ(p->x * 16 + 0x7000, p->y * 16 + 0x7300, p->z);
     p->xyz1 = GS_SET_XYZ((p->x + p->w) * 16 + 0x7000, (p->y + p->h) * 16 + 0x7300, p->z);
-    func_0014d8d0(p->next);
+    gif_dma_send_sync(p->next);
 }
 }  // namespace n0014c738
 

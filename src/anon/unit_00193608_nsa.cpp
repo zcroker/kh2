@@ -65,7 +65,7 @@ s32 func_001c0cd8(O*);
 s32 YS__OBJ__is_hit_bg(O*);
 s32 YS__OBJ__is_jump(O*);
 s32 func_0016a070(O*);
-V func_0017fe10(void*, f32);
+V motion_get_root_trans(void*, f32);
 void func_0016b0e0(void*, u32, M*) asm("YS__OBJ__get_bone_matrix");
 void YS__OBJ__make_matrix_sub(O*, V*, void*, M*);
 void func_00193d38(O*, M*) asm("YS__OBJ__make_matrix_lk");
@@ -120,7 +120,7 @@ void func_00193608(O* o)
     m.scale(scale);
     if (func_001c0cd8(o)) {
         const f32 k = -1.0f;
-        a = func_0017fe10(o->v320, k);
+        a = motion_get_root_trans(o->v320, k);
         fmatrix_set_identity(&m2);
         m2 = *func_0011b720(&m2, a.w);
         m2.r[3] = o->pos + a;

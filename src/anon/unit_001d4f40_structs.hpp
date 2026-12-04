@@ -8,7 +8,7 @@
 
 #define U1D4F40_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
-// First argument of func_001d4fa8 / func_001d4fd0 / func_001d4ff0 (passed on to
+// First argument of YS__MISSION_COUNT__set_steps / func_001d4fd0 / func_001d4ff0 (passed on to
 // YS__MISSION_COUNT__set / YS__LEVELUP__AddExp).
 struct U1d4f40CountObj {
     u8 pad_0x0[0x2c];
@@ -32,7 +32,7 @@ struct U1d4f40Score {
 U1D4F40_CHECK(U1d4f40Score, rank, 0x0);
 U1D4F40_CHECK(U1d4f40Score, value, 0x4);
 
-// 8-byte form RAM / form level table entry (YS__SAVERAM_BATTLE__get_formram, func_001d5b78).
+// 8-byte form RAM / form level table entry (YS__SAVERAM_BATTLE__get_formram, YS__FORM_LEVEL__find_entry).
 struct U1d4f40FormEntry {
     u8 field_0;               // 0x0
     u8 field_1;               // 0x1
@@ -83,7 +83,7 @@ struct U1d4f40BraveArg {
 U1D4F40_CHECK(U1d4f40Link, obj, 0x8);
 U1D4F40_CHECK(U1d4f40BraveArg, link, 0x1c);
 
-// Argument of func_001d58f0: 12 link flags from 0x4, a needed count at 0x38.
+// Argument of link_flag_set_is_reached: 12 link flags from 0x4, a needed count at 0x38.
 struct U1d4f40LinkSet {
     u32 field_0;              // 0x00
     u32 flags[13];            // 0x04 link flags (YS__LINK_FLAG__is_ok)

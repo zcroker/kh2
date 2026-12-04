@@ -63,7 +63,7 @@ s32 func_002befa8(MsgWidget*) asm("func_002befa8");
 void func_002be020(Libretto*, u32, u32) asm("func_002be020");
 void worldmap__Libretto__flush(Libretto*) asm("worldmap__Libretto__flush");
 void YS__OBJENTRY__ReadRequest(u32, s32, s32) asm("YS__OBJENTRY__ReadRequest");
-void func_002be960(Libretto*) asm("func_002be960");
+void worldmap__Obj__checkStateAll(Libretto*) asm("worldmap__Obj__checkStateAll");
 void worldmap__Obj__applyStateAll(void) asm("worldmap__Obj__applyStateAll");
 void SOUND__createSe(s32) asm("SOUND__createSe");
 void func_002c0130(f32, Vec4*, Vec4*) asm("func_002c0130");
@@ -165,7 +165,7 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
         break;
     }
     case 0x105:
-        func_002be960(self);
+        worldmap__Obj__checkStateAll(self);
         TASK__sleep_2(240.0f, task);
         worldmap__Obj__applyStateAll();
         SOUND__createSe(16008);

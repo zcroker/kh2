@@ -656,7 +656,7 @@ struct Ent27ff00 {
 };
 extern List27ff00* D_0035f260 asm("D_0035f260");
 void memset(void*, s32, s32) asm("memset");
-s32 func_002f1ab8(void) asm("func_002f1ab8");
+s32 gumi_advice_count(void) asm("gumi_advice_count");
 Ent27ff00* entry_ptr(s32) asm("entry_ptr");
 s32 bitmask_test(s32) asm("bitmask_test");
 /*TARGET 0027ff00*/
@@ -668,7 +668,7 @@ void Tz__GumiPause__GetAdviceInfo(void) {
     D_0035f260->b6 = -1;
     D_0035f260->b7 = -1;
     D_0035f260->b5 = 0;
-    s32 cnt = func_002f1ab8();
+    s32 cnt = gumi_advice_count();
     for (i = 0; i < cnt; i++) {
         Ent27ff00* e = entry_ptr(i);
         if (e->flag != 0 && !bitmask_test(e->id)) continue;

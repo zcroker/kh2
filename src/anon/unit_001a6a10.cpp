@@ -51,7 +51,7 @@ u8 f_history_test(void*, void*) asm("func_00195700");
 void f_menuflag_changed(void) asm("YS__LINK_FLAG__Check");
 void f_pool_free(u32) asm("YS__LIBRETTO__Free");
 u32 f_pool_alive(u32, u32, u32, u32) asm("YS__LIBRETTO__exec");
-u32 f_pool_alloc(u32, u32) asm("func_001b8680");
+u32 f_pool_alloc(u32, u32) asm("libretto_slot_alloc");
 u8* f_task_start(s32, s32, u32, s32) asm("FIELD__CreateThread");
 u32 f_rec_copy(u32) asm("YS__SELECTOR__SetPauseMode");
 void f_rec_restore(u32) asm("func_001c11a8");
@@ -96,8 +96,8 @@ void u_tail0_001a6ae8(void) {
 // ---- two object constructors ----
 
 struct B600 { u32 lo : 3; u32 m : 4; u32 rest : 25; };
-void func_001a6b58(u8* p, u32 a, u32 b) asm("func_001a6b58");
-void func_001a6b58(u8* p, u32 a, u32 b) {
+void YS__FIELDOBJ__ctor_base(u8* p, u32 a, u32 b) asm("YS__FIELDOBJ__ctor_base");
+void YS__FIELDOBJ__ctor_base(u8* p, u32 a, u32 b) {
     f_btlobj_ctor(p, a, 4, b);
     *(void**)p = D_00350910;
     *(u32*)(p + 1416) |= 0x100;
@@ -225,7 +225,7 @@ struct Win { WinVt* vt; u8 pad[0x6c]; s32 state; u8 pad2[0xb6c - 0x74]; };
 void w_WinObj2D(void*, Win*) asm("_ZN2YS12WINDOW_OBJ2DC1EPNS_6WINDOWE");
 s32 f_win_wait_arg(s32) asm("func_001a74f8");
 void f_win_open_a(Win*, u32) asm("YS__WINDOW_CHECK__WINDOW_CHECK");
-void f_win_open_b(Win*, u32) asm("func_001ad4a8");
+void f_win_open_b(Win*, u32) asm("YS__WINDOW_TALK__ctor_dup");
 static inline bool w_IsOpen(Win* w) { return w->state != 3; }
 
 s32 YS__TEST_LIBRETTO__Callback(WinMsg* m, WinTask* t) asm("YS__TEST_LIBRETTO__Callback");
@@ -258,7 +258,7 @@ u8* f_party_get(s32) asm("_ZN2YS5PARTY3GetEi");
 void f_member_face(u8*, f32, f32, f32) asm("_Z15YS__FADE__startjfff");
 u32 f_npc_check(void*) asm("YS__NPC__talk_eye");
 void f_tgt_lock(YS::TARGET*, u32) asm("dk__TalkCamera__create");
-void f_tgt_unlock(void) asm("func_00159c20");
+void f_tgt_unlock(void) asm("dk__TalkCamera__destroy");
 V4 f_obj_dir(void*) asm("YS__OBJ__get_dir");
 void f_npc_face(void*, V4*, f32) asm("YS__NPC__before_talk");
 void f_npc_end(void*) asm("YS__NPC__after_talk");

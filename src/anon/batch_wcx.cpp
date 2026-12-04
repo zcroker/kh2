@@ -18,12 +18,12 @@ void func_0013ac60(u8*, u32, u32);
 
 void dk__COMMAND_ONE__start(u8* p, u32 x, u32 y, u32 z, u32 w, u32 v, u32 u);  // 0x0013aa78: definition moved into src/anon/unit_0013a8b8.cpp
 
-s32 func_0013d390(void);
+s32 dk__COMMAND_DRAW__updateBGSkip(void);
 void dk__Obj2D__setPauseGroup(s32);
-void func_001399c0(s32);
+void dk__Obj2D__localHideByOwner(s32);
 void dk__Obj2D__resetPauseGroup(s32);
-void func_00139948(s32);
-void func_0013b2d8(f32);
+void dk__Obj2D__localShowGroup(s32);
+void command_draw_global_set_f2b0(f32);
 f32 mul_float684_692(u8*);  // mul_float684_692
 void func_00138d48(u8*, f32, f32, f32, f32);
 
@@ -34,7 +34,7 @@ void obj_clamp_min(u8*);
 void obj_clamp_max(u8*);
 
 // 00140150: step the value at +72 towards the target at +200
-void func_00140150(u8* p, f32 x);  // 0x00140150: definition moved into src/anon/unit_0013fca8.cpp
+void dk__ObjCamera__stepRadiusHalfToDefault(u8* p, f32 x);  // 0x00140150: definition moved into src/anon/unit_0013fca8.cpp
 
 s32 dk__Exp__getSeqNumber(void*, u32, s32*);
 void func_00239c38(void*, s32);
@@ -71,9 +71,9 @@ void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32);
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
 s32 func_0016a020(u8*);
 s32 YS__WORLDPOINT__AreaToNum(u8, u8);
-void func_001963c8(s32);
+void worldpoint_set_flag(s32);
 
-void func_00195e28(u8* p, u32 a, u32 b);  // 0x00195e28: definition moved into src/anon/unit_00195d00.cpp
+void YS__SAVEPOINT__ctor_base(u8* p, u32 a, u32 b);  // 0x00195e28: definition moved into src/anon/unit_00195d00.cpp
 
 extern u8 D_00350e8c;
 extern u32 D_0034f240;
@@ -97,7 +97,7 @@ s32 sceCdRead(u32, u32, u32, u8*);
 void to_306698_arg10(void);  // to_306698_arg10
 
 // 001ae8d8: record a read request and retry until the drive accepts it
-void func_001ae8d8(u8* p, u32 buf, u32 size, u32 a, u32 e);  // 0x001ae8d8: definition moved into src/anon/unit_001ada38.cpp
+void idx_read_async(u8* p, u32 buf, u32 size, u32 a, u32 e);  // 0x001ae8d8: definition moved into src/anon/unit_001ada38.cpp
 
 V4* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 f32 YS__OBJ__get_shadow_height(u8*);
@@ -123,7 +123,7 @@ void YS__COLLISION__set(B32*, u8*, u8*);
 // 001cddb8: moved to src/anon/unit_001cd660.cpp
 void YS__CHOOSE_ATTACK__check_enemy(u32 a);
 
-void func_001d1720(u8*, s32);
+void YS__MISSION2D__send_signal(u8*, s32);
 void func_001d17b0(u8*, s32);
 
 // 001d1da0: clamp the gauge value to [0, max], firing the empty/full events
@@ -257,10 +257,10 @@ struct P2 { u32 a, b; };
 extern P2 D_00348578;
 void func_0013b348(s32);
 void func_00138698(u32, u32);
-void func_0013d4c8(void);
+void command_draw_global_reset(void);
 u8* get_global_358050(void);  // get_global_358050
 void dk__Sprite__initSqd(u8*, u32, u8*, u32);
-void func_0013b2d8(f32);
+void command_draw_global_set_f2b0(f32);
 void dk__COMMAND_DRAW__setCommandImage(u32 a, u32 b);  // 0x0013d6b0: definition moved into src/anon/unit_0013a8b8.cpp
 
 void sceVu0ApplyMatrix(f32*);
@@ -269,9 +269,9 @@ extern u8* D_00348808;
 void func_00141c18(u8*, s32, s32, s32, s32);
 s32 dk__OctCollFile__intersectLine(u8*, u32, u32, u16*, s32);
 
-void func_00144860(f32* d, f32* a, f32* b) asm("_Z13func_00144860Pv");
+void dk__Aabbox__setMerge(f32* d, f32* a, f32* b) asm("_Z20dk__Aabbox__setMergePv");
 
-void func_0014d8d0(u8*);
+void gif_dma_send_sync(u8*);
 
 s32 dk__Exp__getSeqNumber(void*, u32, s32*);
 void func_00239c38(void*, s32);
@@ -336,7 +336,7 @@ void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32);
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
 s32 func_0016a020(u8*);
 s32 YS__WORLDPOINT__AreaToNum(u8, u8);
-void func_001963c8(s32);
+void worldpoint_set_flag(s32);
 void YS__SAVEPOINT__SAVEPOINT(u8* p, u32 a, u32 b);  // 0x00195ed8: definition moved into src/anon/unit_00195d00.cpp
 
 f32 func_0017ce10(f32);
@@ -350,12 +350,12 @@ u8* YS__UNIT_DATA_OBJ__appear(u8* p, u32 a, u32 b);  // 0x00199890: definition m
 void lockon_release_libra(u8*);
 u32* func_00177860(u8*);
 s32 YS__OBJ__is_exist(u8*);
-u32 func_00154b40(u32, u32);
+u32 gauge_enemy_set_hp(u32, u32);
 
 struct S20 { u32 w[5]; };
 struct Job { u32 b; S20 s; };
 extern Job D_01c6cb78;
-u32 func_001b8680(u32, u32);
+u32 libretto_slot_alloc(u32, u32);
 u8* FIELD__CreateThread(s32, s32, u32, s32);
 // 001a6dd8: moved to src/anon/unit_001a6a10.cpp
 }
@@ -379,7 +379,7 @@ struct B32 { f32 a, y, c; u32 d; V4 pos; };
 void lockon_release_libra(u8*);
 u32* func_00177860(u8*);
 s32 YS__OBJ__is_exist(u8*);
-u32 func_00154b40(u32, u32);
+u32 gauge_enemy_set_hp(u32, u32);
 }
 
 }
@@ -576,7 +576,7 @@ void YI__SEQUENCE__dtor_base(u8*);  // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*);
 void func_00105110(u8*);
 // same shape as 0031f820
-void func_0031fa18(u8* p);  // 0x0031fa18: definition moved into src/anon/unit_0031f2f8.cpp
+void YS__WINDOW_BASE__dtor_delete(u8* p);  // 0x0031fa18: definition moved into src/anon/unit_0031f2f8.cpp
 f32 kn__FriendPersonality__getMagicRatio(u32);
 f32 kn__Friend__getFRand(void);  // cvt_20001_scaled
 void func_001111c8(u8* p);  // 0x001111c8: definition moved into src/anon/unit_00110b00.cpp
@@ -590,7 +590,7 @@ void TASK_MANAGER__killTasks(u32, u32, u32, u32) asm("_Z23TASK_MANAGER__killTask
 typedef void (*Fn60)(u8*, s32, u32);
 u8* kn__ModelMulti__getModel(u8*, s32);  // list_nth_node_rel
 void kn__ModelMulti__showPart(u8* p, s32 base, u32 c);  // 0x00124278: definition moved into src/anon/unit_00123990.cpp
-f32* func_001333c8(u8*);
+f32* kn__UVScrollWork__getChunkData(u8*);
 f32 fabsf(f32);  // fabsf
 void obj_clamp_min(u8*);
 void obj_clamp_max(u8*);
@@ -600,14 +600,14 @@ struct Seg { V4 a, b; };
 void func_00144490(Seg*, f32, f32, f32, f32, f32, f32);
 void zero_6_halfwords(Seg*);  // zero_6_halfwords
 u32 vtable_get12(u8*);  // vtable_get12
-void func_00144e50(Seg*, Seg*, u32);
+void aabbox_quantize(Seg*, Seg*, u32);
 void func_00141c18(u8*, s32, s32, s32, s32);
 void dk__OctCollFile__selectPolygon(u8*, s32, Seg*, u16*, s32);
 static inline u8* NextK(u8* n, u8* c) { if (!c) return *(u8**)(n + 240); return *(u8**)(c + 236); }
 struct S10 { u8 a, b, c; u16 d, e, f; };
 void YS__SIGNAL__Call(s32, s32);
 u8* func_001058e8(void);
-u8 func_00149fa8(s32);
+u8 area_pair_lookup(s32);
 void AREA__MapJump(S10*, u32, s32, s32, s32);
 void YI__SEQUENCE__SetScaleY(u8*, f32);  // obj_set_float312_and_flags
 void func_00138c68(u8*, s32, s32);
@@ -620,13 +620,13 @@ namespace w71_b3 {
 extern "C" {
 void TASK_MANAGER__removeTask(u8*, u8*);
 void TASK_MANAGER__killTasks(u32, u32, u32, u32) asm("_Z23TASK_MANAGER__killTasksjjjj");
-f32* func_001333c8(u8*);
+f32* kn__UVScrollWork__getChunkData(u8*);
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Seg { V4 a, b; };
 void func_00144490(Seg*, f32, f32, f32, f32, f32, f32);
 void zero_6_halfwords(V4*);  // zero_6_halfwords
 u32 vtable_get12(u8*);  // vtable_get12
-void func_00144e50(V4*, Seg*, u32);
+void aabbox_quantize(V4*, Seg*, u32);
 void func_00141c18(u8*, s32, s32, s32, s32);
 void dk__OctCollFile__selectPolygon(u8*, s32, V4*, u16*, s32);
 u16 dk__OctCollFile__selectDownAllPolygon(u8* o, u8* p);  // 0x00142848: definition moved into src/anon/unit_00141458.cpp
@@ -636,7 +636,7 @@ void dk__OctDrawFile__drawShadowObject(u32 ctx, u8* n, u8** out, s32* cnt);  // 
 struct S10 { u8 a, b, c; u16 d, e, f; };
 void YS__SIGNAL__Call(s32, s32);
 u8* func_001058e8(void);
-u8 func_00149fa8(s32);
+u8 area_pair_lookup(s32);
 void AREA__MapJump(S10*, u32, s32, s32, s32);
 void dk__Field__WorldMapStart(s32 a, u32 b);  // 00149fe0: moved to src/anon/unit_00149fa8.cpp
 }
@@ -656,7 +656,7 @@ void YS__CACHE_BUFF__HEADER__flush(u8*);
 void YS__CACHE_BUFF__flush_all(void);  // 0x001707d8: definition moved into src/anon/unit_0016e8f8.cpp
 s32 strcmp(u8*, u32);  // strcmp
 static inline u8* NextA(u8* n) { if (!n) return D_0034dca0; return *(u8**)(n + 60); }
-u8* func_0018bc60(u8*, s32);
+u8* npc_find_colliding_obj(u8*, s32);
 u32 YS__NPC__check_friendship(u8*, u8*);
 // YS::STDOBJ::hook_command_image
 extern s8 D_0036d0c8[4];
@@ -668,12 +668,12 @@ typedef s32 (*Fn8)(u8*, u32);
 static inline u8* NextR(u8* p, u8* n) { if (!n) return *(u8**)(p + 12); return *(u8**)(n + 96); }
 struct E56 { u32 a; u32 b; u8 pad[4]; u32 c; u32 d; u8 pad2[36]; };
 extern E56 D_01c62198[64];
-void func_00199cd0(E56*);
-void wtarget_0019b970(u32, u32, u32, u32) asm("_Z16wtarget_0019b970jjjj");
+void unit_group_delete_objs(E56*);
+void YS__UNIT_GROUP__static_init_destruct(u32, u32, u32, u32) asm("_Z36YS__UNIT_GROUP__static_init_destructjjjj");
 void YS__RC_SEARCHER__check_obj(u8**, u32);
 void YS__RC_SEARCHER__check_all_obj(u8** p);  // 0x0019e170: definition moved into src/anon/unit_0019ba60.cpp
 extern u8 D_00350ab0[];
-void func_001ac970(u8*, s32, s32, u32, s32, s32, s32, s32);
+void YS__WINDOW_BASE__ctor_base(u8*, s32, s32, u32, s32, s32, s32, s32);
 void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8*);
 void func_00239700(u8*);
 void YS__MESSAGEDRAW__set_font_size(u8*, s32);
@@ -694,7 +694,7 @@ u32 func_001050c8(void);
 void func_001db710(u32*, u32, u32, u32);
 u32 func_001050d8(s32);
 struct E4 { u8 used; u8 cnt; u16 id; };
-void func_001d4f40(u8*, u16, u8);
+void YS__MISSION_COUNT__add_decayed(u8*, u16, u8);
 void YS__LOCKON__exec(u8*);
 void YS__PLAYER_COMMAND__exec(u8*);
 void func_001d6ab0(u8*);
@@ -779,9 +779,9 @@ extern "C" {
 u8* YS__JIGSAW__Each(u8*);  // record_range_check_or_first
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8);
 extern u8* D_0035f610;
-s32 func_002b7d5c(u32, u32, s32, u32);
-s32 func_002b97d8(u32, u32, s32, u32);
-u8 func_002b73ac(u32, u32, u32, s32, u32);
+s32 ssl_cmd32(u32, u32, s32, u32);
+s32 vsb_voice_fade(u32, u32, s32, u32);
+u8 ssl_se_fade(u32, u32, u32, s32, u32);
 extern u8* D_01e2aa80;
 s32 se3d_node_stop(u32, u32, u32, u32) asm("_Z14se3d_node_stopjjjj");
 void return_zero_4args(u32, u32, u32, s32);
@@ -829,7 +829,7 @@ void kn__ModelMulti__hidePart(u8* p, s32 base, u32 c);  // 0x00124338: definitio
 u32 __fixunssfsi(f32);
 u32 int_to_float_pair(u8* p, u32 a, u32 b);  // 0x001333f8: definition moved into src/anon/unit_00131418.cpp
 void dk__Aabbox__getCenter(f32* b, V4* out);  // 0x00144908: definition moved into src/anon/unit_00144450.cpp
-void func_00148a68(u32, u8*);
+void octdrawfile_slot_table_add(u32, u8*);
 void dk__OctDrawFile__drawModelBase(u32, u8*);
 static inline u8* NextK(u8* n, u8* c) { if (!c) return *(u8**)(n + 240); return *(u8**)(c + 236); }
 s32 func_001541d8(u8*, u32*, u32);
@@ -928,7 +928,7 @@ S36 YS__SIGNAL_HOOK__GetJumper(void);
 namespace w72_e1 {
 extern "C" {
 extern u8 D_00350ab0[];
-void func_001ac970(u8*, s32, s32, u32, s32, s32, s32, s32);
+void YS__WINDOW_BASE__ctor_base(u8*, s32, s32, u32, s32, s32, s32, s32);
 void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8*);
 void func_00239700(u8*);
 void YS__MESSAGEDRAW__set_font_size(u8*, s32);
@@ -985,12 +985,12 @@ extern "C" {
 #define GS_SET_RGBAQ(r, g, b, a, q) ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
 #define GS_SET_XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
 struct Spr { u8 pad[4]; u16 w, h; s16 x, y; u32 z; u8 r, g, b, a; u8 pad2[180]; u64 rgbaq; u8 pad3[8]; u64 xyz0; u8 pad4[8]; u64 xyz1; u8 pad5[16]; u8 next[4]; };
-void func_0014d8d0(u8*);
-void func_0014b838(Spr* p);  // 0x0014b838: definition moved into src/anon/unit_0014b838.cpp
+void gif_dma_send_sync(u8*);
+void rect_sprite_draw_packet(Spr* p);  // 0x0014b838: definition moved into src/anon/unit_0014b838.cpp
 
-void func_0014c350(Spr* p);  // 0x0014c350: definition moved into src/anon/unit_0014b838.cpp
+void rect_sprite_draw_packet_2(Spr* p);  // 0x0014c350: definition moved into src/anon/unit_0014b838.cpp
 
-void func_0014c738(Spr* p);  // 0x0014c738: definition moved into src/anon/unit_0014b838.cpp
+void rect_sprite_draw_packet_3(Spr* p);  // 0x0014c738: definition moved into src/anon/unit_0014b838.cpp
 
 }
 
@@ -1001,12 +1001,12 @@ typedef void (*Fn68)(u8*, s32, u32);
 u8* kn__ModelMulti__getModel(u8*, s32);  // list_nth_node_rel
 void kn__ModelMulti__setStealth(u8* p, s32 base, u32 c);  // 0x001243f8: definition moved into src/anon/unit_00123990.cpp
 u32 __fixunssfsi(f32);
-u32 func_001334a8(u8* p, u32 a, u32 b);  // 0x001334a8: definition moved into src/anon/unit_00131418.cpp
+u32 kn__UVScrollWork__calcOffset(u8* p, u32 a, u32 b);  // 0x001334a8: definition moved into src/anon/unit_00131418.cpp
 void func_0014b220(u8*, s32, s32, s32, s32);
 void func_0014b620(u8*, s32);
 extern u8* D_00347f80;
 typedef u8* (*AllocFn)(u8*, s32, s32);
-void func_0031bcf8(u8*);
+void dk__MISSION_GAUGE__ctor(u8*);
 void dk__MISSION_GAUGE__create(u8*, u32, u32, u32, u32, u32, f32);
 struct T96 { u8 pad[80]; s32 v; u8 pad2[12]; };
 void func_002ba2e8(s32, s32);
@@ -1103,13 +1103,13 @@ static inline void VAdd(V4* d, V4* a, V4* b)
 }
 void YI__SEQUENCE__Control(u8*);
 void YI__SEQUENCE__Draw(u8*);
-void func_001abba8(u8*, u32, u32);
+void YS__CURSOR__draw(u8*, u32, u32);
 // 001abf38: moved to src/anon/unit_001abb28.cpp
 typedef void (*CbFn)(u32, u32, s32);
 struct Rd { CbFn volatile cb; u8* obj; u32 buf; u32 size; s32 e; };
 extern Rd D_00350cb0;
 void func_003058a0(s32);
-s32 func_002f7dc8(void);
+s32 sceCdGetError(void);
 void obj_init_from_src(u8*, u32, u32, u32);  // obj_init_from_src
 struct Hit { u8 pad[16]; u32 a; s32 id; };
 s32 dk__Octree__intersectLine(V4*, Hit*, u16*, u32*, u32);
@@ -1158,7 +1158,7 @@ s32 func_002570a0(s32);
 u8* Tz__CmItem__isSoraOnly(s32);
 u32 tail4_00192048(u32) asm("_Z16u_tail4_00192048jjjj");
 u32 Tz__CmComm__GetItemIconMsgId(u8);
-void func_00192e50(u32, u8*, s32, u32, u32);
+void message_format(u32, u8*, s32, u32, u32);
 void Tz__CmTop__SetupWarningWin_2(u8*, s32);
 void Tz__CmTop__SetupWarningConfirm(s32);
 void func_00287cc0(s32);
@@ -1205,8 +1205,8 @@ void Tz__JmPuzzle__RequestGraLoad(u32 v);  // 0x002b2428: definition moved into 
 extern u8 D_01e2a410[];
 extern u32 D_003616e0;
 extern u32 D_01e2a400[3];
-void func_002b7fbc(s32);
-void func_002b6bc4(s32);
+void ssl_cmd50(s32);
+void ssl_set_output_mode(s32);
 void SslSetReverbDepth(s32);
 void SOUND__bgmStop(s32);
 void func_002ba390(void);
@@ -1239,7 +1239,7 @@ void kn__ModelMulti__resetStealth(u8* p, s32 base, u32 c);  // 0x001244b8: defin
 extern f32 D_00349e10;
 f32 func_0017ce10(f32);
 f32 fabsf(f32);  // fabsf
-s32 func_00116d08(u8* p);  // 0x00116d08: definition moved into src/anon/unit_00114a90.cpp
+s32 kn__Stitch__isNearTarget(u8* p);  // 0x00116d08: definition moved into src/anon/unit_00114a90.cpp
 void kn__EffectObserver__removeEntry(u8*, u32);
 void kn__EffectObserver__update(u8*);
 u32 func_001dc5f0(u32);
@@ -1312,8 +1312,8 @@ static inline void ApplyM(V4* d, M4* m, V4* v)
 }
 extern u8 D_0034c70c;
 extern u8 D_0034c6f0[];
-void func_001431c0(void);
-void func_00161228(void);
+void dk__Octree__clearFlag140(void);
+void bgobj_global_flag_clear(void);
 u8* ryj__PAX__each_group(u8*, s32, u8*);
 s32 func_001dc9e0(u8*);
 void set_flag_bit21(u8*, s32);
@@ -1324,10 +1324,10 @@ extern s32 D_0034ed00;
 void func_00182940(E12*);
 // 00182bc0: moved to src/anon/unit_00182780.cpp
 f32 func_0017ce10(f32);
-void func_0017d1d8(M4*, u32, f32);
+void ys_math_axis_angle_matrix(M4*, u32, f32);
 struct B32 { f32 a, y, c; u32 d; V4 pos; };
 f32 fabsf(f32);  // fabsf
-s32 func_0018a420(B32* a, B32* b);  // 0x0018a420: definition moved into src/anon/unit_00189d38.cpp
+s32 collision_cylinder_hit(B32* a, B32* b);  // 0x0018a420: definition moved into src/anon/unit_00189d38.cpp
 typedef void (*PosFn)(V4*, u8*);
 V4* func_0018df90(V4* out, u8* p, u8* o);  // 0x0018df90: definition moved into src/anon/unit_0018d050.cpp
 struct S36 { u32 w[9]; };
@@ -1349,7 +1349,7 @@ static inline void VCopyChk(V4* d, V4* s)
     if (d != s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
 typedef void (*Fn20)(u8*, u8*);
-void func_0017c870(V4*, f32, f32);
+void action_jump_calc_movement_limit(V4*, f32, f32);
 s32 YS__ACTION_CARPETJUMP__CheckLand(u8*, V4*);
 u8* YS__OBJ__Each(u8*);
 u8* YS__OBJ__SearchByPart(s32);
@@ -1357,7 +1357,7 @@ s32 YS__OBJ__is_exist(u8*);
 void func_00190878(u8*, u8*, s32);
 void func_001bc778(u8*);
 s32 func_001c8bb8(s8*);
-u32 func_001c8cc0(s8);
+u32 YS__SUMMON__get_tink_msg(s8);
 void YS__COMMAND_MENU__add(u8*, u32, u8*, s32);
 u8* YS__FIELD_COMMAND__make_genie_form(u8* p);  // 0x001bf010: definition moved into src/anon/unit_001bc568.cpp
 extern f32 D_00349e10;
@@ -1535,7 +1535,7 @@ void YS__CACHE_BUFF__remove_header(u8*, s32);
 void YS__CACHE_BUFF__HEADER__flush(u8*);
 s32 strcmp(u8*, u32);  // strcmp
 static inline u8* NextA(u8* n) { if (!n) return D_0034dca0; return *(u8**)(n + 60); }
-u8* func_0018bc60(u8*, s32);
+u8* npc_find_colliding_obj(u8*, s32);
 u32 YS__NPC__check_friendship(u8*, u8*);
 // YS::STDOBJ::hook_command_image
 extern s8 D_0036d0c8[4];
@@ -1548,11 +1548,11 @@ typedef s32 (*Fn8)(u8*, u32);
 static inline u8* NextR(u8* p, u8* n) { if (!n) return *(u8**)(p + 12); return *(u8**)(n + 96); }
 struct E56 { u32 a; u32 b; u8 pad[4]; u32 c; u32 d; u8 pad2[36]; };
 extern E56 D_01c62198[64];
-void func_00199cd0(E56*);
-void wtarget_0019b970(u32, u32, u32, u32) asm("_Z16wtarget_0019b970jjjj");
+void unit_group_delete_objs(E56*);
+void YS__UNIT_GROUP__static_init_destruct(u32, u32, u32, u32) asm("_Z36YS__UNIT_GROUP__static_init_destructjjjj");
 void YS__RC_SEARCHER__check_obj(u8**, u32);
 extern u8 D_00350ab0[];
-void func_001ac970(u8*, s32, s32, u32, s32, s32, s32, s32);
+void YS__WINDOW_BASE__ctor_base(u8*, s32, s32, u32, s32, s32, s32, s32);
 void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8*);
 void func_00239700(u8*);
 void YS__MESSAGEDRAW__set_font_size(u8*, s32);
@@ -1572,7 +1572,7 @@ struct E6 { s16 a, b, c; };
 extern E6 D_00347770[6];
 void func_00194108(u32, s16);
 void func_001940f0(u32, s16);
-void func_001c8cf8(s32);
+void YS__SUMMON__set_tink_id(s32);
 void kn__Genie__changeForm(u8* p, s32 v);  // 0x00119e60: definition moved into src/anon/unit_00119bf8.cpp
 u32* sceDmaGetChan(s32);
 void func_003058a0(s32);
@@ -1597,7 +1597,7 @@ u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 extern u64 D_0034c710;
 extern u8 D_0034c70c;
 extern u8 D_0034c6f0[];
-void func_00143228(void);
+void dk__Octree__forceHideSky(void);
 void dk__ObjEntry__hide(s32);
 void ryj__PAX__kill_group(u8*, s32);
 // 0015f4a0: moved to src/harata/libdk/map_effect.cpp
@@ -1625,7 +1625,7 @@ void func_0016aef0(u8*, V4*);
 s32 YS__OBJ__is_exist(u8*);
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 void YS__NPC__before_talk(u8* p, V4* v, f32 x);  // 0x0018b288: definition moved into src/yasui/libys/npc.cpp
-s32 func_0018bd50(u32, s32);
+s32 npc_collides_with_player(u32, s32);
 s32 u_call4_0018c598(u32, u32, u32, u32) asm("_Z16u_call4_0018c598jjjj");
 extern u8* D_0034e948;
 extern u8 D_01c60d10[];
@@ -1658,7 +1658,7 @@ void YS__LIMIT_TABLE__CheckRead(void);
 namespace w75_h4 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" {
-void func_001bd668(u8*);
+void YS__PLAYER_COMMAND__close_all(u8*);
 void YS__SPECIAL_COMMAND__set(u8*, u32, u32, u32, u32);
 void func_001d48e8(u8*, u32, u8*);
 void YS__PLAYER_COMMAND__open(u8*, s32, s32);
@@ -1812,7 +1812,7 @@ void func_0014b220(u8*, s32, s32, s32, s32);
 void func_0014b620(u8*, s32);
 extern u8* D_00347f80;
 typedef u8* (*AllocFn)(u8*, s32, s32);
-void func_0031bcf8(u8*);
+void dk__MISSION_GAUGE__ctor(u8*);
 void dk__MISSION_GAUGE__create(u8*, u32, u32, u32, u32, u32, f32);
 struct T96 { u8 pad[80]; s32 v; u8 pad2[12]; };
 void func_002ba2e8(s32, s32);

@@ -39,7 +39,7 @@ int sceCdCallback(int a)
 }
 
 #define V(x) (*(volatile int *)&(x))
-void func_002f6700(int *p)
+void cdvd_end_command_callback(int *p)
 {
     V(D_00363de0) = *p;
     V(D_00363de4) = V(D_00363de0);
@@ -59,7 +59,7 @@ void func_002f6700(int *p)
 
 /* Callback thread: waits on the semaphore, resets the command state when it reads -1, then calls the user callback
  * with the library's $gp swapped in. The empty asm after the first store pins sched2's order (store, lui, stores). */
-void func_002f67a0(void)
+void cdvd_callback_thread(void)
 {
     void (*cb)(int);
     int old;

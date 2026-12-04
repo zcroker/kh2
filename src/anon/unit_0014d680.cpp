@@ -13,14 +13,14 @@ void sceGsResetPath();
 // --- 0014d680
 namespace n0014d680 {
 extern "C" {
-void func_002f1e18(s32, s32, s32, s32);
-void func_0014d6b0();
+void sceGsResetGraph(s32, s32, s32, s32);
+void dbuf_clear_both_frames();
 }
 void u_call0_0014d680(void) asm("_Z16u_call0_0014d680v");
 void u_call0_0014d680(void) {
     sceGsResetPath();
-    func_002f1e18(0, 1, 2, 0);
-    func_0014d6b0();
+    sceGsResetGraph(0, 1, 2, 0);
+    dbuf_clear_both_frames();
 }
 }  // namespace n0014d680
 
@@ -28,8 +28,8 @@ void u_call0_0014d680(void) {
 namespace n0014d6b0 {
 struct GsPkHdr14d { u16 qwc; u8 pad2; u8 flag; u64* data; };
 struct Spr14d;
-void spr14d_ctor(Spr14d*, u16, u32, u16, u16, u16, u32) asm("func_0014dca8");
-void spr14d_dtor(void*) asm("_Z13func_0014dd10Pv");
+void spr14d_ctor(Spr14d*, u16, u32, u16, u16, u16, u32) asm("drawbuf_ctor");
+void spr14d_dtor(void*) asm("_Z12drawbuf_dtorPv");
 struct Spr14d {
     u8 pad[480];
     Spr14d(u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) { spr14d_ctor(this, a, b, c, d, e, f); }
@@ -39,12 +39,12 @@ extern "C" {
 extern u64 D_0036b1a0[];
 extern u64 D_0036b120[];
 extern u64 D_0036b160[];
-void func_0014d8d0(GsPkHdr14d*);
+void gif_dma_send_sync(GsPkHdr14d*);
 void sceGsSyncPath(s32, s32);
 void store_3bytes_470(Spr14d*, u32, u32, u32) asm("_Z16store_3bytes_470jjjj");
 void store_byte_473(Spr14d*, u32) asm("_Z14store_byte_473jjjj");
-void func_0014dd18(Spr14d*) asm("_Z13func_0014dd18j");
-void func_0014ddb0(Spr14d*) asm("_Z13func_0014ddb0j");
+void drawbuf_build_packets(Spr14d*) asm("_Z21drawbuf_build_packetsj");
+void drawbuf_send(Spr14d*) asm("_Z12drawbuf_sendj");
 
 static inline __attribute__((always_inline)) void gsInit14d() {
     u64 pk[44];
@@ -73,24 +73,24 @@ static inline __attribute__((always_inline)) void gsInit14d() {
     hdr.qwc = 0x16;
     hdr.flag = 0;
     hdr.data = pk;
-    func_0014d8d0(&hdr);
+    gif_dma_send_sync(&hdr);
     register s32 a1 asm("$5") = 0; // pinned: the original sets a1 before a0
     sceGsSyncPath(0, a1);
 }
 // GS init packet, then two sprite objects drawn with a path sync after each.
-void func_0014d6b0(void) {
+void dbuf_clear_both_frames(void) {
     gsInit14d();
     Spr14d a(1, 0, 512, 448, 49, 112);
     store_3bytes_470(&a, 0, 0, 0);
     store_byte_473(&a, 1);
-    func_0014dd18(&a);
-    func_0014ddb0(&a);
+    drawbuf_build_packets(&a);
+    drawbuf_send(&a);
     sceGsSyncPath(0, 0);
     Spr14d b(0, 216, 512, 416, 49, 112);
     store_3bytes_470(&b, 0, 0, 0);
     store_byte_473(&b, 1);
-    func_0014dd18(&b);
-    func_0014ddb0(&b);
+    drawbuf_build_packets(&b);
+    drawbuf_send(&b);
     sceGsSyncPath(0, 0);
 }
 }
@@ -100,8 +100,8 @@ void func_0014d6b0(void) {
 namespace n0014d8a8 {
 extern u8 D_00349ef8 asm("D_00349ef8");
 u32 sceDmaGetChan(u32, u32, u32, u32) asm("sceDmaGetChan");
-u32 func_0014d8a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014d8a8jjjj");
-u32 func_0014d8a8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dbuf_get_gif_dma_chan(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21dbuf_get_gif_dma_chanjjjj");
+u32 dbuf_get_gif_dma_chan(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     r4 = (u32)((s32)0u + (2));
     r2 = sceDmaGetChan(r4, r5, r6, r7);
@@ -117,7 +117,7 @@ extern void* D_00349ef8;
 void func_003058a0(u32);
 void sceGsSyncPath(u32, u32);
 void sceDmaSend(void*, void*);
-void func_0014d8d0(void* p) {
+void gif_dma_send_sync(void* p) {
     func_003058a0(0);
     sceGsSyncPath(0, 0);
     sceDmaSend(D_00349ef8, p);
@@ -131,7 +131,7 @@ extern "C" {
 extern u32 D_00349ef8;
 void sceGsSyncPath(u32, u32);
 void sceDmaSend(u32, u32);
-void func_0014d910(u32 a) {
+void gif_dma_send(u32 a) {
     sceGsSyncPath(0, 0);
     sceDmaSend(D_00349ef8, a);
 }
@@ -169,7 +169,7 @@ struct W2380DrawEnv {
 extern "C" {
 // Builds the draw-environment DMA packet: GIF tag (A+D, 6 regs) for ZBUF, FRAME, TEST, ALPHA,
 // SCISSOR and XYOFFSET, centred on the 4096x4096 GS primitive space.
-void func_0014d948(W2380DrawEnv* e)
+void drawbuf_build_env_packet(W2380DrawEnv* e)
 {
     e->giftag[0] = 0x6000000000008001ULL;
     e->giftag[1] = 0xeeeeee;
@@ -211,7 +211,7 @@ struct S14da40 {
     Pk14da40 pk; u64 tag[2]; u64 prim[2]; u64 tag2[2]; XY14da40 xy[0x10]; u8 pad1d0[6]; u8 r, g, b;
 };
 extern "C" {
-void func_0014da40(S14da40* s) {
+void drawbuf_build_clear_packet(S14da40* s) {
     int n = s->w >> 5;
     s->tag[0] = GIF_TAG(1, 0, 0, 0, 1, 2);
     s->tag[1] = 0x10;
@@ -247,7 +247,7 @@ void func_0014da40(S14da40* s) {
 namespace n0014db78 {
 extern "C" {
 void vec3_set_shorts(u8*, u16, u32, u16, u16);
-void func_0014db78(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
+void drawbuf_set(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
     vec3_set_shorts(p, a, b, c, d);
     *(u16*)(p + 0x1d4) = e;
     *(u32*)(p + 0x1d0) = f;
@@ -259,7 +259,7 @@ void func_0014db78(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
 namespace n0014dbc8 {
 extern "C" {
 void zero_fields_0_4_6_8(u8*);
-void func_0014dbc8(u8* p) {
+void drawbuf_init_zero(u8* p) {
     zero_fields_0_4_6_8(p);  // zero_fields_0_4_6_8
     *(u32*)(p + 464) = 0;
     *(u16*)(p + 468) = 0;
@@ -275,7 +275,7 @@ void func_0014dbc8(u8* p) {
 namespace n0014dc08 {
 extern "C" {
 void zero_fields_0_4_6_8(u8*);
-void func_0014dc08(u8* p) {
+void drawbuf_reset(u8* p) {
     zero_fields_0_4_6_8(p);  // zero_fields_0_4_6_8
     *(s32*)(p + 464) = 0;
     *(s16*)(p + 468) = 0;
@@ -291,7 +291,7 @@ void func_0014dc08(u8* p) {
 namespace n0014dc48 {
 extern "C" {
 void obj_store_masked(void*, u16, u32, u16, u16);  // obj_store_masked
-void func_0014dc48(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
+void drawbuf_init(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
     obj_store_masked(p, a, b, c, d);  // obj_store_masked
     *(u32*)(p + 464) = f;
     *(u16*)(p + 468) = e;
@@ -307,7 +307,7 @@ void func_0014dc48(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
 namespace n0014dca8 {
 extern "C" {
 void obj_store_masked(u8*, u16, u32, u16, u16);  // obj_store_masked
-void func_0014dca8(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
+void drawbuf_ctor(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
     obj_store_masked(p, a, b, c, d);  // obj_store_masked
     *(u32*)(p + 464) = f;
     *(u16*)(p + 468) = e;
@@ -327,20 +327,20 @@ void func_0014dd08(void* self) {}
 
 // --- 0014dd10
 namespace n0014dd10 {
-void func_0014dd10(void* self) asm("_Z13func_0014dd10Pv");
-void func_0014dd10(void* self) {}
+void drawbuf_dtor(void* self) asm("_Z12drawbuf_dtorPv");
+void drawbuf_dtor(void* self) {}
 }  // namespace n0014dd10
 
 // --- 0014dd18
 namespace n0014dd18 {
-extern "C" u32 func_0014d948(...);
-extern "C" u32 func_0014da40(...);
-void func_0014dd18(u32 a0) asm("_Z13func_0014dd18j");
-void func_0014dd18(u32 a0) {
+extern "C" u32 drawbuf_build_env_packet(...);
+extern "C" u32 drawbuf_build_clear_packet(...);
+void drawbuf_build_packets(u32 a0) asm("_Z21drawbuf_build_packetsj");
+void drawbuf_build_packets(u32 a0) {
     u32 s0 = a0;
-    func_0014d948(a0);
+    drawbuf_build_env_packet(a0);
     if (*(u8*)((u32)s0 + (s32)(473)) == (u8)1u) {
-        func_0014da40(s0);
+        drawbuf_build_clear_packet(s0);
         return;
     }
 }
@@ -360,7 +360,7 @@ void store_3bytes_470(S* p, u8 r, u8 g, u8 b) {
 // --- 0014dd80
 namespace n0014dd80 {
 extern "C" {
-void func_0014dd80(u8* p, u8* a, u8* b, u8* c) {
+void drawbuf_get_clear_color(u8* p, u8* a, u8* b, u8* c) {
     *a = p[470];
     *b = p[471];
     *c = p[472];
@@ -381,11 +381,11 @@ void store_byte_473(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_byte_473
 
 // --- 0014ddb0
 namespace n0014ddb0 {
-void func_0014d8d0(u32) asm("func_0014d8d0");
-void func_0014ddb0(u32 a0) asm("_Z13func_0014ddb0j");
-void func_0014ddb0(u32 a0) {
+void gif_dma_send_sync(u32) asm("gif_dma_send_sync");
+void drawbuf_send(u32 a0) asm("_Z12drawbuf_sendj");
+void drawbuf_send(u32 a0) {
     u32 s0 = a0;
-    func_0014d8d0(a0 + 16);
+    gif_dma_send_sync(a0 + 16);
     u32 p = s0 + 144;
     if (*(u8*)(s0 + 473) != 1) {
         return;
@@ -399,7 +399,7 @@ void func_0014ddb0(u32 a0) {
     v |= t;
     v |= ((u64)b1) << 8;
     *(u64*)(s0 + 184) = v;
-    func_0014d8d0(p);
+    gif_dma_send_sync(p);
 }
 }  // namespace n0014ddb0
 
@@ -408,7 +408,7 @@ namespace n0014de30 {
 extern "C" {
 void gs_load_image(u32, u32, u32, u32, u32, u32, u32);
 struct P14d { u32 pad; s16 w; u16 h; };
-void func_0014de30(P14d* p, u8* q, s32 n) {
+void dbuf_load_frame_fields(P14d* p, u8* q, s32 n) {
     gs_load_image((u32)q, 1, (s16)(n << 5), p->w, (u32)p->h >> 1, 0, 0);
     gs_load_image((u32)(q + 0x4e000), 1, (s16)(n << 5), p->w, (u32)p->h >> 1, (u32)p->h >> 1, 1);
 }
@@ -423,7 +423,7 @@ void sceGsSetDefStoreImage(u8*, s16, u32, u32, u32, u32, s16, s16);
 void func_003058a0(u32);
 void sceGsSyncPath(u32, u32);
 void sceGsExecStoreImage(u8*, u32);
-void func_0014dec0(s16* a, u32 b) {
+void gs_store_image_sync(s16* a, u32 b) {
     sceGsSetDefStoreImage(D_004574d0, (u16)a[0] << 5, (u16)a[2] >> 6, 1, 0, 0, a[2], a[3]);
     func_003058a0(0);
     sceGsSyncPath(0, 0);
@@ -472,14 +472,14 @@ void zero_global_byte(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_byte
 // --- 0014dfa8
 namespace n0014dfa8 {
 extern "C" {
-void* func_0014e638(void*);
+void* ptr_add736(void*);
 void* ptr_add752(void*);  // ptr_add752
-void func_00166968(void*, s32, s32, s32, s32, s32, s32, s32);
-void func_0014db78(void*, s32, s32, s32, s32, s32, s32);
+void frame_set_with_offset_3(void*, s32, s32, s32, s32, s32, s32, s32);
+void drawbuf_set(void*, s32, s32, s32, s32, s32, s32);
 void store_3bytes_470(void*, s32, s32, s32) asm("_Z16store_3bytes_470jjjj");  // store_3bytes_470
 void store_byte_473(void*, s32) asm("_Z14store_byte_473jjjj");  // store_byte_473
-void func_0014dd18(void*) asm("_Z13func_0014dd18j");
-void func_0014e2c0(void*);
+void drawbuf_build_packets(void*) asm("_Z21drawbuf_build_packetsj");
+void dbuf_build_copy_packet(void*);
 void func_00102788(u32, s32, s32, void (*)(void));
 void func_0014df48(void);
 extern u8 D_00349f00[];
@@ -487,14 +487,14 @@ extern u32 D_0032b91c;
 }
 void u_call0_0014dfa8() asm("_Z16u_call0_0014dfa8v");
 void u_call0_0014dfa8() {
-    void* a = func_0014e638(D_00349f00);
+    void* a = ptr_add736(D_00349f00);
     void* b = ptr_add752(D_00349f00);  // ptr_add752
-    func_00166968(a, 1, 1, 0, 512, 448, 0, 0);
-    func_0014db78(b, 0, 216, 512, 416, 49, 112);
+    frame_set_with_offset_3(a, 1, 1, 0, 512, 448, 0, 0);
+    drawbuf_set(b, 0, 216, 512, 416, 49, 112);
     store_3bytes_470(b, 0, 0, 0);  // store_3bytes_470
     store_byte_473(b, 1);  // store_byte_473
-    func_0014dd18(b);
-    func_0014e2c0(D_00349f00);
+    drawbuf_build_packets(b);
+    dbuf_build_copy_packet(D_00349f00);
     func_00102788(D_0032b91c, 0, 100000, func_0014df48);
 }
 }  // namespace n0014dfa8
@@ -502,8 +502,8 @@ void u_call0_0014dfa8() {
 // --- 0014e088
 namespace n0014e088 {
 extern u8 D_00349f00 asm("D_00349f00");
-u32 func_0014e088(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014e088jjjj");
-u32 func_0014e088(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dbuf_get_instance(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17dbuf_get_instancejjjj");
+u32 dbuf_get_instance(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -516,20 +516,20 @@ u32 func_0014e088(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0014e098 {
 extern u8 D_00457580 asm("D_00457580");
 extern u8 D_00349f00 asm("D_00349f00");
-u32 func_0014de30(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_0014de30");
-u32 func_0014dec0(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_0014dec0");
+u32 dbuf_load_frame_fields(u32, u32, u32, u32, u32, u32, u32, u32) asm("dbuf_load_frame_fields");
+u32 gs_store_image_sync(u32, u32, u32, u32, u32, u32, u32, u32) asm("gs_store_image_sync");
 u32 ptr_add752(u32, u32, u32, u32, u32, u32, u32, u32) asm("ptr_add752");  // ptr_add752
 u32 func_0014e098(u32 a0) asm("_Z13func_0014e098j");
 u32 func_0014e098(u32 a0) {
     u32 s0 = a0;
     u32 v0 = ((u32(*)(u32))ptr_add752)((u32)&D_00349f00);
-    return ((u32(*)(u32, u32, u32))func_0014de30)(v0, (u32)&D_00457580, s0);
+    return ((u32(*)(u32, u32, u32))dbuf_load_frame_fields)(v0, (u32)&D_00457580, s0);
 }
 
 u32 func_0014e0d8(void) asm("_Z13func_0014e0d8v");
 u32 func_0014e0d8(void) {
     u32 v0 = ((u32(*)(u32))ptr_add752)((u32)&D_00349f00);
-    return ((u32(*)(u32, u32))func_0014dec0)(v0, (u32)&D_00457580);
+    return ((u32(*)(u32, u32))gs_store_image_sync)(v0, (u32)&D_00457580);
 }
 }  // namespace n0014e098
 
@@ -544,8 +544,8 @@ u8* func_0014e108(void) { return D_00457580; }
 namespace n0014e118 {
 extern u8 D_00457580 asm("D_00457580");
 u32 memset(u32, u32, u32, u32) asm("memset");
-u32 func_0014e118(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014e118jjjj");
-u32 func_0014e118(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dbuf_clear_image_buffer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23dbuf_clear_image_bufferjjjj");
+u32 dbuf_clear_image_buffer(u32 a0, u32 a1, u32 a2, u32 a3) {
     return memset((u32)&D_00457580, 0x00000000u, 0x0009c000u, a3);
 }
 }  // namespace n0014e118
@@ -556,7 +556,7 @@ extern "C" {
 extern u8 D_00349f00[];
 void* ptr_add752(void*);  // ptr_add752
 void store_3bytes_470(void*, u8, u8, u8) asm("_Z16store_3bytes_470jjjj");  // store_3bytes_470
-void func_0014e140(u8 a, u8 b, u8 c) {
+void dbuf_set_clear_color(u8 a, u8 b, u8 c) {
     store_3bytes_470(ptr_add752(D_00349f00), a, b, c);  // store_3bytes_470
 }
 }
@@ -566,10 +566,10 @@ void func_0014e140(u8 a, u8 b, u8 c) {
 namespace n0014e198 {
 extern u8 D_00349f00[] asm("D_00349f00");
 void* ptr_add752(void*) asm("ptr_add752");
-void func_0014dd80(void*, u8*, u8*, u8*) asm("func_0014dd80");
+void drawbuf_get_clear_color(void*, u8*, u8*, u8*) asm("drawbuf_get_clear_color");
 void func_0014e198(u8* a, u8* b, u8* c) asm("func_0014e198");
 void func_0014e198(u8* a, u8* b, u8* c) {
-    func_0014dd80(ptr_add752(D_00349f00), a, b, c);
+    drawbuf_get_clear_color(ptr_add752(D_00349f00), a, b, c);
 }
 }  // namespace n0014e198
 
@@ -579,20 +579,20 @@ struct NoTail { ~NoTail() {} };
 struct S349 { u8 pad[736]; u8 a[16]; u8 b[480]; u8 c; };
 extern S349 D_00349f00 asm("D_00349f00");
 void func_00166930(u8*) asm("func_00166930");
-void func_0014dc08(u8*) asm("func_0014dc08");
-void func_0014dd10(u8*) asm("_Z13func_0014dd10Pv");
-void func_0014e1f0(s32 a, s32 b) asm("_Z13func_0014e1f0ii");
-void func_0014e1f0(s32 a, s32 b) {
+void drawbuf_reset(u8*) asm("drawbuf_reset");
+void drawbuf_dtor(u8*) asm("_Z12drawbuf_dtorPv");
+void unit_0014d680__static_init_and_destroy(s32 a, s32 b) asm("_Z38unit_0014d680__static_init_and_destroyii");
+void unit_0014d680__static_init_and_destroy(s32 a, s32 b) {
     NoTail g;
     if (b == 0xffff && a == 1) {
         S349* s = &D_00349f00;
         func_00166930(s->a);
-        func_0014dc08(s->b);
+        drawbuf_reset(s->b);
         s->c = 0x80;
     }
     if (b == 0xffff && a == 0) {
         S349* s = &D_00349f00;
-        func_0014dd10(s->b);
+        drawbuf_dtor(s->b);
     }
 }
 }  // namespace n0014e1f0
@@ -600,9 +600,9 @@ void func_0014e1f0(s32 a, s32 b) {
 // --- 0014e280, 0014e2a0 (_GLOBAL__I_ / _GLOBAL__D_ stubs as plain functions)
 namespace n0014e280 {
 struct BD_VALUE;
-void func_0014e1f0(s32, s32) asm("_Z13func_0014e1f0ii");
+void unit_0014d680__static_init_and_destroy(s32, s32) asm("_Z38unit_0014d680__static_init_and_destroyii");
 void unit_0014d680__static_init(BD_VALUE* bd) asm("_Z26unit_0014d680__static_initP8BD_VALUE");
-void unit_0014d680__static_init(BD_VALUE* bd) { func_0014e1f0(1, 0xffff); }
+void unit_0014d680__static_init(BD_VALUE* bd) { unit_0014d680__static_init_and_destroy(1, 0xffff); }
 void func_0014e2a0(BD_VALUE* bd) asm("func_0014e2a0");
-void func_0014e2a0(BD_VALUE* bd) { func_0014e1f0(0, 0xffff); }
+void func_0014e2a0(BD_VALUE* bd) { unit_0014d680__static_init_and_destroy(0, 0xffff); }
 }  // namespace n0014e280

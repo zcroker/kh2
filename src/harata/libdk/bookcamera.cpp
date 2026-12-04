@@ -77,12 +77,12 @@ u8* func_00140df0(void);   // dk::ObjCamera::getInstance
 s32 func_00140dc0(void);   // dk::ObjCamera::getMode
 void func_00140dd0(u8*);   // dk::ObjCamera::returnMode
 void dk__ObjCamera__cancelSubjective(f32);
-f32 func_0013fd10(BcCam*);
+f32 dk__ObjCamera__getTargetYaw(BcCam*);
 void func_0013fd78(BcCam*);
 s32 func_0019c4d0(BcTarget*);
 void dk__ObjCamera__objectiveUpDown(BcCam*, BcPad*, f32);
-s32 func_001584f8(BcPad*);
-s32 func_00158548(BcPad*);
+s32 cameraconfig_is_yaw_dec(BcPad*);
+s32 cameraconfig_is_yaw_inc(BcPad*);
 f32 func_0017ce10(f32);
 f32 YS__MATH__TurnRadian(f32, f32, f32);
 void fmatrix_set_identity(M4*);
@@ -93,7 +93,7 @@ BcVec func_0016c2b0(BcTarget*);
 BcVec* YS__OBJ__get_pos(BcTarget*);
 s32 dk__Octree__intersectLineCamera(BcSeg*, BcVec*, f32*, s32*);
 
-void func_001589d0(u8* p) {
+void dk__BookCamera__update(u8* p) {
     M4* m = (M4*)(D_004f35a0 + 64);
     ApplyTo((V4*)(p + 96), m, (V4*)(D_004f35a0 + 2928));
     ApplyTo((V4*)(p + 128), m, (V4*)(D_004f35a0 + 2944));
@@ -139,13 +139,13 @@ void dk__DangleCamera__calcEyeTarget(BcCam* c);
 void dk__DangleCamera__control(BcPad* a, BcCam* b) {
     f32 k = D_00349e10;
     if (a->flags & 0x20000) {
-        b->out = func_0013fd10(b);
+        b->out = dk__ObjCamera__getTargetYaw(b);
         func_0013fd78(b);
         VAssign(&b->cur, &b->v96);
-    } else if (func_001584f8(a)) {
+    } else if (cameraconfig_is_yaw_dec(a)) {
         b->val += D_004f35a4 * a->speed * k;
         b->out = b->val = func_0017ce10(b->val);
-    } else if (func_00158548(a)) {
+    } else if (cameraconfig_is_yaw_inc(a)) {
         b->val -= D_004f35a4 * a->speed * k;
         b->out = b->val = func_0017ce10(b->val);
     }
@@ -189,7 +189,7 @@ void dk__DangleCamera__update(BcCam* c) {
         f32* pt = &t;
         if (dk__Octree__intersectLineCamera(&seg, &hit, pt, &n)) D_0034a9b0 = hit;
         else D_0034a9b0 = pos;
-        *(f32*)((u8*)c + 80) = func_0013fd10(c);
+        *(f32*)((u8*)c + 80) = dk__ObjCamera__getTargetYaw(c);
         D_0034a9e8 = 0;
     } else {
         dk__DangleCamera__control((BcPad*)mode, c);

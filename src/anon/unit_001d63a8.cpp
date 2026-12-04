@@ -75,12 +75,12 @@ s32 YS__ANTI_FORM__IsFinal(u8 *a0)
 
 // 001d64f8 (never written before)
 namespace n001d64f8 {
-void func_001ce378(u8* p) asm("func_001ce378");
+void YS__CROWD_EVENT__CROWD_EVENT_base(u8* p) asm("YS__CROWD_EVENT__CROWD_EVENT_base");
 extern u8 D_01d5ba78[] asm("D_01d5ba78");
 extern u8 D_00352780[] asm("D_00352780");
 void func_001d64f8(u8* p) asm("func_001d64f8");
 void func_001d64f8(u8* p) {
-    func_001ce378(p);
+    YS__CROWD_EVENT__CROWD_EVENT_base(p);
     *(u8**)p = D_00352780;
     *(u8**)(p + 2552) = D_01d5ba78;
 }
@@ -88,12 +88,12 @@ void func_001d64f8(u8* p) {
 
 // 001d6538 (from src/anon/batch_w20.cpp)
 namespace n001d6538 {
-void func_001ce378(void*) asm("func_001ce378");
+void YS__CROWD_EVENT__CROWD_EVENT_base(void*) asm("YS__CROWD_EVENT__CROWD_EVENT_base");
 extern void* D_01d5ba78[] asm("D_01d5ba78");
 extern void* D_00352780[] asm("D_00352780");
-void func_001d6538(void** p) asm("func_001d6538");
-void func_001d6538(void** p) {
-    func_001ce378(p);
+void YS__CROWD_N_MU060__CROWD_N_MU060(void** p) asm("YS__CROWD_N_MU060__CROWD_N_MU060");
+void YS__CROWD_N_MU060__CROWD_N_MU060(void** p) {
+    YS__CROWD_EVENT__CROWD_EVENT_base(p);
     *p = D_00352780;
     *(void**)((u8*)p + 0x9f8) = D_01d5ba78;
 }
@@ -108,7 +108,7 @@ u32 YS__CROWD_N_MU060__Create(u32 a0, u32 a1, f32 a2) {
     u32 s18 = a0;
     u32 s17 = YS__CROWDOBJ__Create(a0, 0, 6000);
     u32 s16 = func_001050d8(2560);
-    func_001d6538(s16, s17, s18, s19, f20);
+    YS__CROWD_N_MU060__CROWD_N_MU060(s16, s17, s18, s19, f20);
     return s16;
 }
 } // n001d6578
@@ -190,7 +190,7 @@ namespace n001d6850 {
 struct W3w1672 { u32 a; u32 b; f32 c; };
 extern W3w1672 D_01d5ba78 asm("D_01d5ba78");
 extern W3w1672 D_01d5ba88 asm("D_01d5ba88");
-void wt_001d6850(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001d6850jjjj");
+void wt_001d6850(u32 a, u32 b, u32, u32) asm("_Z35unit_001d63a8__static_init_destructjjjj");
 void wt_001d6850(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         D_01d5ba78.a = 0;
@@ -207,9 +207,9 @@ void wt_001d6850(u32 a, u32 b, u32, u32) {
 
 // 001d68c0 (from src/anon/tiny_wrappers_more.cpp)
 namespace n001d68c0 {
-u32 func_001d6850(u32, u32, u32, u32) asm("func_001d6850");
+u32 unit_001d63a8__static_init_destruct(u32, u32, u32, u32) asm("unit_001d63a8__static_init_destruct");
 u32 YS__CROWD_N_MU060__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__CROWD_N_MU060__static_init");
 u32 YS__CROWD_N_MU060__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001d6850(0x00000001u, 0x0000ffffu, a2, a3);
+    return unit_001d63a8__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 } // n001d68c0

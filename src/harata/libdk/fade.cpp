@@ -17,7 +17,7 @@ extern u8 D_00349b28[];  // Fade vtable
 extern f32 D_00349e14;   // frame step (1.0f)
 extern u32 D_0032b91c;
 
-void func_0014b638(void*);  // RectBase C2 ctor
+void rect_ctor(void*);  // RectBase C2 ctor
 void clear_fields_244_260(void*);
 void Fade_setColor(void*, u32, u32, u32, u32) asm("_ZN2dk13RectParamBase8setColorEhhhh");
 void Fade_setGsAlpha(void*, u64) asm("_ZN2dk8RectBase10setGsAlphaEy");
@@ -29,14 +29,14 @@ void func_00102c18(s32, s32, void (*)(void));
 
 // 0x14a918: dk::Fade C2 ctor (same body as the C1)
 extern "C" void func_0014a918(void** p) {
-    func_0014b638(p);
+    rect_ctor(p);
     *p = D_00349b28;
     clear_fields_244_260(p);
 }
 
 // 0x14a950: dk::Fade C1 ctor
-extern "C" void func_0014a950(void** p) {
-    func_0014b638(p);
+extern "C" void dk__Fade__Fade(void** p) {
+    rect_ctor(p);
     *p = D_00349b28;
     clear_fields_244_260(p);
 }
@@ -106,10 +106,10 @@ struct W14aaa8 {
     f32 t;
     f32 scale;
 };
-void wtarget_0014aaa8(W14aaa8* p) asm("_Z16wtarget_0014aaa8jjjj");
+void dk__Fade__update(W14aaa8* p) asm("_Z16dk__Fade__updatejjjj");
 
 // 0x14aaa8: dk::Fade::update
-void wtarget_0014aaa8(W14aaa8* p) {
+void dk__Fade__update(W14aaa8* p) {
     switch (p->state) {
     case 0:
         return;
@@ -141,7 +141,7 @@ void wtarget_0014aaa8(W14aaa8* p) {
 }
 }  // namespace n0014aaa8
 
-extern "C" void Fade_update(u8*) asm("_Z16wtarget_0014aaa8jjjj");
+extern "C" void Fade_update(u8*) asm("_Z16dk__Fade__updatejjjj");
 
 // 0x14aba8-0x14ac08: the fade objects
 extern "C" u32 getAllFade(void) asm("_ZN2dk10getAllFadeEv");
@@ -156,7 +156,7 @@ extern "C" u32 getWideMaskBeforeFade(void) asm("_ZN2dk21getWideMaskBeforeFadeEv"
 extern "C" u32 getWideMaskBeforeFade(void) { return (u32)D_00349a00; }
 
 // 0x14ac18: task: update the all-screen fade unless paused
-extern "C" void func_0014ac18(void) {
+extern "C" void fade_update_all_screen(void) {
     if (D_00349b10 == 0) {
         Fade_update(D_003493a0);
         return;
@@ -164,12 +164,12 @@ extern "C" void func_0014ac18(void) {
 }
 
 // 0x14ac48 .. 0x14acb0: tasks that update the other fades
-extern "C" void func_0014ac48(void) { Fade_update(D_003494b0); }
+extern "C" void fade_update_3d(void) { Fade_update(D_003494b0); }
 extern "C" void func_0014ac68(void) {
     Fade_update(D_003495c0);
     Fade_update(D_003496d0);
 }
-extern "C" void func_0014ac90(void) { Fade_update(D_00349a00); }
+extern "C" void fade_update_wide_masks(void) { Fade_update(D_00349a00); }
 extern "C" void func_0014acb0(void) {
     Fade_update(D_003497e0);
     Fade_update(D_003498f0);
@@ -180,15 +180,15 @@ extern "C" void dk__allFadeDisable(void) { D_00349b10 = 1; }
 extern "C" void dk__allFadeEnable(void) { D_00349b10 = 0; }
 
 // 0x14acf8
-extern "C" void func_0014acf8(void) {
+extern "C" void fade_reset_all_screen(void) {
     dk__allFadeEnable();
     clear_fields_244_260(D_003493a0);
 }
 
 // 0x14ad20: reset and start the all-screen fade task
 extern "C" void dk__createFadeTask(void) {
-    func_0014acf8();
-    func_00102788(D_0032b91c, 0, 0x50910, func_0014ac18);
+    fade_reset_all_screen();
+    func_00102788(D_0032b91c, 0, 0x50910, fade_update_all_screen);
 }
 
 // 0x14ad58: place the four letterbox bars
@@ -212,9 +212,9 @@ extern "C" void dk__createFieldFadeTask(void) {
     clear_fields_244_260(D_00349a00);
     clear_fields_244_260(D_003494b0);
     dk__initWide();
-    func_00102c18(0, 80000, func_0014ac48);
+    func_00102c18(0, 80000, fade_update_3d);
     func_00102c18(0, 80000, func_0014ac68);
-    func_00102c18(0, 0x19640, func_0014ac90);
+    func_00102c18(0, 0x19640, fade_update_wide_masks);
     func_00102c18(0, 0x19a28, func_0014acb0);
 }
 
@@ -226,7 +226,7 @@ extern u8 D_00349b40[] asm("D_00349b40");  // RectBase vtable
 void RectBase_dtor(void*) asm("set_vtbl_3486a8");
 struct FadeObj {
     u8 b[0x110];
-    FadeObj() { func_0014a950((void**)this); }
+    FadeObj() { dk__Fade__Fade((void**)this); }
     ~FadeObj()
     {
         *(u8**)this = D_00349b40;

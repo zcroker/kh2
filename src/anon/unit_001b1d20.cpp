@@ -199,12 +199,12 @@ void YS__ITEMPIC__FreeImageData() {
 
 // 001b2050 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001b2050 {
-u32 func_001d7cd0(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_001d7cd0");
+u32 YS__ENEMYBASE__ENEMYBASE_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__ENEMYBASE__ENEMYBASE_base");
 extern u8 D_00350f28 asm("D_00350f28");
 u32 func_001b2050(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001b2050");
 u32 func_001b2050(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 s0 = a0;
-    u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_001d7cd0)(a0, a1, a2, a3, a4, a5, a6, a7);
+    u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__ENEMYBASE__ENEMYBASE_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 vtbl = (u32)&D_00350f28;
     u32 m1 = *(u32*)(s0 + 1416);
     u32 m2 = *(u32*)(s0 + 2748);
@@ -221,12 +221,12 @@ u32 func_001b2050(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 001b20a0 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001b20a0 {
-u32 func_001d7cd0(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_001d7cd0");
+u32 YS__ENEMYBASE__ENEMYBASE_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__ENEMYBASE__ENEMYBASE_base");
 extern u8 D_00350f28 asm("D_00350f28");
 u32 func_001b20a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001b20a0");
 u32 func_001b20a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 s0 = a0;
-    u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_001d7cd0)(a0, a1, a2, a3, a4, a5, a6, a7);
+    u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__ENEMYBASE__ENEMYBASE_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 vtbl = (u32)&D_00350f28;
     u32 m1 = *(u32*)(s0 + 1416);
     u32 m2 = *(u32*)(s0 + 2748);
@@ -344,8 +344,8 @@ struct Lnk { u32 f0; u32 f4; u32 f8; u32 f12; f32 f16; void* f20; void* next; };
 struct LList { void* head; void* tail; };
 void* func_001050d8(u32) asm("func_001050d8");
 extern LList D_01d48c80 asm("D_01d48c80");
-void func_001b2308(Lnk* a0, u32 n) asm("func_001b2308");
-void func_001b2308(Lnk* a0, u32 n) {
+void path_buffer_ctor_base(Lnk* a0, u32 n) asm("path_buffer_ctor_base");
+void path_buffer_ctor_base(Lnk* a0, u32 n) {
     a0->f4 = 0;
     a0->f0 = n;
     a0->f16 = 50.0f;
@@ -371,8 +371,8 @@ struct Buf1b2 { u32 n; u32 f4; u32 f8; u32 fc; f32 f10; void* data; void* next; 
 struct List1b2 { void* head; void* tail; };
 extern List1b2 D_01d48c80 asm("D_01d48c80");
 void* func_001050d8(u32) asm("func_001050d8");
-void func_001b2380(Buf1b2* p, u32 n) asm("func_001b2380");
-void func_001b2380(Buf1b2* p, u32 n) {
+void path_buffer_ctor(Buf1b2* p, u32 n) asm("path_buffer_ctor");
+void path_buffer_ctor(Buf1b2* p, u32 n) {
     p->f4 = 0;
     p->n = n;
     p->f10 = 50.0f;
@@ -413,8 +413,8 @@ namespace n001b2488 {
 void func_00105110(void*) asm("func_00105110");
 void func_003201e8(void*, void*) asm("func_003201e8");
 extern u8 D_01d48c80 asm("D_01d48c80");
-void func_001b2488(u8* p) asm("func_001b2488");
-void func_001b2488(u8* p) {
+void path_buffer_free(u8* p) asm("path_buffer_free");
+void path_buffer_free(u8* p) {
     func_00105110(*(void**)(p + 20));
     func_003201e8(&D_01d48c80, p);
 }
@@ -429,15 +429,15 @@ void func_001b24c0(void* self) {}
 // 001b24c8 (from src/anon/batch_w55.cpp)
 namespace n001b24c8 {
 extern u8* D_01d48c80 asm("D_01d48c80");
-void func_001b2488(u8*) asm("func_001b2488");
+void path_buffer_free(u8*) asm("path_buffer_free");
 void func_00105110(void*) asm("func_00105110");
-void func_001b24c8(void) asm("func_001b24c8");
-void func_001b24c8(void) {
+void path_buffer_free_all(void) asm("path_buffer_free_all");
+void path_buffer_free_all(void) {
     u8* n = D_01d48c80;
     while (n) {
         u8* next = *(u8**)(n + 24);
         if (n) {
-            func_001b2488(n);
+            path_buffer_free(n);
             func_00105110(n);
         }
         n = next;
@@ -448,8 +448,8 @@ void func_001b24c8(void) {
 // 001b2520 (from src/anon/batch_w56.cpp)
 namespace n001b2520 {
 struct Ring { s32 cap; s32 count; s32 head; u32 pad[2]; u128* buf; };
-void func_001b2520(Ring* r, u128* v) asm("func_001b2520");
-void func_001b2520(Ring* r, u128* v)
+void path_buffer_push(Ring* r, u128* v) asm("path_buffer_push");
+void path_buffer_push(Ring* r, u128* v)
 {
     u128* d = r->buf + r->head;
     if (d != v) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(v) : "$8", "memory");
@@ -497,22 +497,22 @@ struct Pt { f32 x, y, z; };
 struct Src { u16 f0; u16 n; u8 pad[4]; Pt p[1]; };
 Src* YS__UNIT__GetPath(void) asm("YS__UNIT__GetPath");
 u8* func_001050d8(s32) asm("func_001050d8");
-void func_001b2380(u8*, u16) asm("func_001b2380");
-void func_001b2520(u8*, f32*) asm("func_001b2520");
+void path_buffer_ctor(u8*, u16) asm("path_buffer_ctor");
+void path_buffer_push(u8*, f32*) asm("path_buffer_push");
 u8* func_001b2618(void) asm("func_001b2618");
 u8* func_001b2618(void)
 {
     s32 i = 0;
     Src* s = YS__UNIT__GetPath();
     u8* o = func_001050d8(28);
-    func_001b2380(o, s->n);
+    path_buffer_ctor(o, s->n);
     for (; i < s->n; i++) {
         f32 v[4];
         v[0] = s->p[i].x;
         v[1] = s->p[i].y;
         v[2] = s->p[i].z;
         v[3] = 1.0f;
-        func_001b2520(o, v);
+        path_buffer_push(o, v);
     }
     return o;
 }
@@ -523,9 +523,9 @@ u8* func_001050d8(s32) asm("func_001050d8");
 namespace n001b26e0 {
 struct L26e0 { u32 a, b; };
 extern L26e0 D_01d48c80 asm("D_01d48c80");
-void wtarget_001b26e0(u32, u32, u32, u32) asm("_Z16wtarget_001b26e0jjjj");
-void wtarget_001b26e0(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001b26e0jjjj");
-void wtarget_001b26e0(u32 a, u32 b, u32, u32) {
+void YS__ITEMPIC__static_init_destruct(u32, u32, u32, u32) asm("_Z33YS__ITEMPIC__static_init_destructjjjj");
+void YS__ITEMPIC__static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z33YS__ITEMPIC__static_init_destructjjjj");
+void YS__ITEMPIC__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         D_01d48c80.b = 0;
         D_01d48c80.a = 0;
@@ -535,10 +535,10 @@ void wtarget_001b26e0(u32 a, u32 b, u32, u32) {
 
 // 001b2708 (from src/anon/tiny_wrappers_more.cpp)
 namespace n001b2708 {
-u32 func_001b26e0(u32, u32, u32, u32) asm("_Z16wtarget_001b26e0jjjj");
+u32 YS__ITEMPIC__static_init_destruct(u32, u32, u32, u32) asm("_Z33YS__ITEMPIC__static_init_destructjjjj");
 u32 YS__ITEMPIC__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ITEMPIC__static_init");
 u32 YS__ITEMPIC__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001b26e0(0x00000001u, 0x0000ffffu, a2, a3);
+    return YS__ITEMPIC__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001b2708
 

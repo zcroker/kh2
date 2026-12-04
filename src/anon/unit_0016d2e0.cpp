@@ -322,12 +322,12 @@ struct V209 {
     }
 } __attribute__((aligned(16)));
 struct VP209 { V209* p; u32 x; f32 y; };
-extern V209 func_0017d348(V209* self, u32 x, f32 y) asm("func_0017d348");
+extern V209 ys_math_rotation_between(V209* self, u32 x, f32 y) asm("ys_math_rotation_between");
 void func_0016d800(VP209* a) asm("func_0016d800");
 void func_0016d800(VP209* a) {
     V209* self = a->p;
     u32 x = a->x;
-    *self = func_0017d348(self, x, a->y);
+    *self = ys_math_rotation_between(self, x, a->y);
 }
 }  // namespace n0016d800
 
@@ -521,8 +521,8 @@ void func_0016db98(s32* p) {
 // 0016dbe0 (from anon/batch_w33.cpp)
 namespace n0016dbe0 {
 void* func_00167f18(s32) asm("func_00167f18");
-void func_0016dbe0(s32* p) asm("func_0016dbe0");
-void func_0016dbe0(s32* p) {
+void trap_pad_check_button(s32* p) asm("trap_pad_check_button");
+void trap_pad_check_button(s32* p) {
     u64* v = (u64*)func_00167f18(0);
     *p = (u8)((v[1] >> *p) & 1);
 }

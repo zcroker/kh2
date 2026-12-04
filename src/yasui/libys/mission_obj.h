@@ -17,8 +17,8 @@ struct YsMissionInfo {
     u8 snd;            // 0x0d sound played on complete, 0 = none
     u8 field_e;        // 0x0e
     u8 pad_0xf[5];
-    u32 field_14;      // 0x14 passed to func_001bbe18 by complete
-    u32 field_18;      // 0x18 passed to func_001bbe18 by func_001bb768
+    u32 field_14;      // 0x14 passed to YS__MISSION__play_se_if by complete
+    u32 field_18;      // 0x18 passed to YS__MISSION__play_se_if by func_001bb768
 };
 YS_CHECK_OFFSET(YsMissionInfo, flags, 0x4);
 YS_CHECK_OFFSET(YsMissionInfo, information, 0x6);
@@ -67,7 +67,7 @@ struct YsMission {
     u32 score_bar[2];        // 0x2e8
     u32 score_flags;         // 0x2f0
     u8 pad_0x2f4[0x234];
-    u32 field_528;           // 0x528 bits set/cleared by func_001bbe38/func_001bbe78
+    u32 field_528;           // 0x528 bits set/cleared by YS__MISSION__set_flags528/YS__MISSION__clear_flags528
     u32 count_warning_se;    // 0x52c
     f32 field_530;           // 0x530
 };

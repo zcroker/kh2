@@ -204,8 +204,8 @@ namespace n0019ee28 {
 union Cell00350448 { s32 i; f32 f; };
 extern Cell00350448 D_00350448[9] asm("D_00350448");
 extern f32 D_00350464 asm("D_00350464");
-void wtarget_0019ee28(u32, u32, u32, u32) asm("_Z16wtarget_0019ee28jjjj");
-void wtarget_0019ee28(u32 a, u32 b, u32, u32) {
+void YS__BLUR__static_init_destruct(u32, u32, u32, u32) asm("_Z30YS__BLUR__static_init_destructjjjj");
+void YS__BLUR__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         // union cells: the +0x20 float store and the +0 int store can alias, which keeps their order in sched2
         Cell00350448* p = D_00350448;
@@ -219,10 +219,10 @@ void wtarget_0019ee28(u32 a, u32 b, u32, u32) {
 
 // ---- 0019ee60 from src/anon/tiny_wrappers_more.cpp
 namespace n0019ee60 {
-u32 func_0019ee28(u32, u32, u32, u32) asm("_Z13func_0019ee28jjjj");
+u32 YS__BLUR__static_init_destruct(u32, u32, u32, u32) asm("_Z30YS__BLUR__static_init_destructjjjj");
 u32 YS__BLUR__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__BLUR__static_initjjjj");
 u32 YS__BLUR__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0019ee28(0x00000001u, 0x0000ffffu, a2, a3);
+    return YS__BLUR__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n0019ee60
 

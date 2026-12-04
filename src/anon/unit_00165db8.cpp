@@ -65,8 +65,8 @@ u8* dk__ObjOcc__each(u8* p) {
 namespace n00165f28 {
 struct LIST2 { u32 head; u32 tail; void init() { head = 0; tail = 0; } };
 extern LIST2 D_004f41c0 asm("D_004f41c0");
-void func_00165f28(u32 init, u32 prio) asm("_Z16wtarget_00165f28jjjj");
-void func_00165f28(u32 init, u32 prio) {
+void dk__ObjOcc__static_init_and_destroy(u32 init, u32 prio) asm("_Z35dk__ObjOcc__static_init_and_destroyjjjj");
+void dk__ObjOcc__static_init_and_destroy(u32 init, u32 prio) {
     if (prio == 0xffff && init == 1) {
         LIST2* l = &D_004f41c0;
         l->tail = 0;
@@ -77,9 +77,9 @@ void func_00165f28(u32 init, u32 prio) {
 
 // 00165f50 (from src/anon/tiny_wrappers_more.cpp)
 namespace n00165f50 {
-u32 func_00165f28(u32, u32, u32, u32) asm("_Z16wtarget_00165f28jjjj");
+u32 dk__ObjOcc__static_init_and_destroy(u32, u32, u32, u32) asm("_Z35dk__ObjOcc__static_init_and_destroyjjjj");
 u32 dk__ObjOcc__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__ObjOcc__static_init");
 u32 dk__ObjOcc__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00165f28(0x00000001u, 0x0000ffffu, a2, a3);
+    return dk__ObjOcc__static_init_and_destroy(0x00000001u, 0x0000ffffu, a2, a3);
 }
 } // n00165f50

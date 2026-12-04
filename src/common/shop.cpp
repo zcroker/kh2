@@ -41,7 +41,7 @@ void pad_lock_all(TASK*);
 void func_0014c9d8(s32);
 void func_0014df88(void);
 void func_0014e0d8(void);
-void func_00168548(const char*, s32, s32);
+void YS__FILE__ReadBackReserved(const char*, s32, s32);
 s32 func_001688b8(void);
 void func_00102448(TASK*, s32);  // Tz::TaskYield
 void func_003058a0(s32, s32);    // FlushCache
@@ -63,7 +63,7 @@ void Start(TASK* task) {
     func_0014df88();
     func_0014e0d8();
     if (D_0032b968.f28) D_0032b968.f28 = 2;
-    func_00168548("ovl_shop.x", 0, 0);
+    YS__FILE__ReadBackReserved("ovl_shop.x", 0, 0);
     while (func_001688b8()) func_00102448(task, 0);
     func_003058a0(2, 0);
     func_01f18014(0, &D_0033cb80);

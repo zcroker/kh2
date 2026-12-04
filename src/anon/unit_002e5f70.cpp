@@ -502,13 +502,13 @@ struct Mtx {
     }
 } __attribute__((aligned(16)));
 void quat_dtor(Quat*) asm("_Z13func_002e44b8Pv");
-void quat_from_mtx(Quat*, Mtx*) asm("func_002e42d8");
+void quat_from_mtx(Quat*, Mtx*) asm("quat_from_matrix_2");
 struct Quat {
     f32 x, y, z, w;
     Quat() {}
     ~Quat() { quat_dtor(this); }
 } __attribute__((aligned(16)));
-Quat func_002e47a8(const Quat&, const Quat&, f32) asm("func_002e47a8");
+Quat quat_slerp(const Quat&, const Quat&, f32) asm("quat_slerp");
 Mtx quat_to_mtx(const Quat&) asm("func_002e4588");
 struct KV { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct PathKey { KV pos; KV rot; };
@@ -536,7 +536,7 @@ void Ti__Afp__Data__calc_matrix(Path* p, Mtx* m, f32 t)
         quat_from_mtx(&q0, &m0);
         Quat q1;
         quat_from_mtx(&q1, &m1);
-        Quat q = func_002e47a8(q0, q1, frac);
+        Quat q = quat_slerp(q0, q1, frac);
         QV a = conv(k0->pos);
         QV b = conv(k1->pos);
         QV pos = a + (b - a) * frac;

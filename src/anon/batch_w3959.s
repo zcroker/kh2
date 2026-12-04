@@ -3,8 +3,8 @@
 # Replace with C/C++ after 100%.
 #   dk__OctCollFile__collideWithWorld: sphere-vs-collision-face sweep (sibling of 00162c28/001632c0/00164718): loop 1 over the
 #     face list (vec3_dot_plus_scale plane test, dk__OctCollFile__createPolygon poly, dk__Aabbox__Aabbox_4/dk__Aabbox__intersectInBox box test,
-#     func_00162bb0 hit, gpr_field_update report, VU0 m80/m144 transforms when b209 is clear), deferring
-#     missed faces to a u16[1024] stack list; loop 2 retries them with func_00162c28 edge/vertex hits.
+#     sphere_polygon_contact_point hit, gpr_field_update report, VU0 m80/m144 transforms when b209 is clear), deferring
+#     missed faces to a u16[1024] stack list; loop 2 retries them with sphere_polygon_collide edge/vertex hits.
 #     Closest C: ~/re/kh2/tmp.w3959/best_00163898.cpp (_mam, = best/00163898_w3946_mam.cpp, 568 lines
 #     off): loop 1 hoists a different set of matrix pointers and float constants, so registers and stack
 #     slots differ throughout.
@@ -165,7 +165,7 @@ dk__OctCollFile__collideWithWorld:
 	move	$4,$16
 	addiu	$5,$29,2064
 	addiu	$7,$29,2224
-	jal	func_00162bb0
+	jal	sphere_polygon_contact_point
 	move	$8,$29
 	beqz	$2,.L00163c5c
 	lui	$13,%hi(D_0036b4bc)
@@ -306,7 +306,7 @@ dk__OctCollFile__collideWithWorld:
 	move	$4,$19
 	move	$6,$16
 	addiu	$7,$29,2224
-	jal	func_00162bb0
+	jal	sphere_polygon_contact_point
 	move	$8,$29
 	beqz	$2,.L001642b0
 	lw	$5,2236($29)
@@ -464,7 +464,7 @@ dk__OctCollFile__collideWithWorld:
 	move	$4,$22
 .L00163f28:
 	addiu	$5,$29,2064
-	jal	func_00162c28
+	jal	sphere_polygon_collide
 	move	$6,$29
 	beqz	$2,.L00164108
 	addiu	$15,$29,2160
@@ -603,7 +603,7 @@ dk__OctCollFile__collideWithWorld:
 	move	$4,$19
 .L0016412c:
 	addiu	$5,$29,2064
-	jal	func_00162c28
+	jal	sphere_polygon_collide
 	move	$6,$29
 	beqz	$2,.L00164254
 	lw	$12,2244($29)
@@ -798,7 +798,7 @@ dk__OctCollFile__collideWithWorld:
 	move	$4,$16
 	addiu	$5,$29,2064
 	addiu	$7,$29,2224
-	jal	func_00162bb0
+	jal	sphere_polygon_contact_point
 	move	$8,$29
 	beqz	$2,.L00163c5c
 	lui	$12,%hi(D_0036b4bc)

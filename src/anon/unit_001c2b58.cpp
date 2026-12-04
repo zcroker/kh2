@@ -73,11 +73,11 @@ void YS__HITMARK__Add(void* x) {
 
 // ---- 001c2c98 from src/anon/batch_w28.cpp
 namespace n001c2c98 {
-void func_001d7cd0(void*) asm("func_001d7cd0");
+void YS__ENEMYBASE__ENEMYBASE_base(void*) asm("YS__ENEMYBASE__ENEMYBASE_base");
 extern u8 D_00351468[] asm("D_00351468");
 void func_001c2c98(u8* p) asm("func_001c2c98");
 void func_001c2c98(u8* p) {
-    func_001d7cd0(p);
+    YS__ENEMYBASE__ENEMYBASE_base(p);
     *(void**)p = D_00351468;
     *(u32*)(p + 0x588) |= 0x200000;
     *(u32*)(p + 0xabc) |= 4;
@@ -86,11 +86,11 @@ void func_001c2c98(u8* p) {
 
 // ---- 001c2ce8 from src/anon/batch_w29.cpp
 namespace n001c2ce8 {
-void func_001d7cd0(void*) asm("func_001d7cd0");
+void YS__ENEMYBASE__ENEMYBASE_base(void*) asm("YS__ENEMYBASE__ENEMYBASE_base");
 extern u8 D_00351468[] asm("D_00351468");
 void func_001c2ce8(u8* p) asm("func_001c2ce8");
 void func_001c2ce8(u8* p) {
-    func_001d7cd0(p);
+    YS__ENEMYBASE__ENEMYBASE_base(p);
     *(void**)p = D_00351468;
     *(u32*)(p + 1416) |= 0x200000;
     *(u32*)(p + 2748) |= 4;
@@ -300,10 +300,10 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-void func_00134668(void* p) asm("func_00134668");
+void LIGHTSET__init(void* p) asm("LIGHTSET__init");
 struct PoolI {
     u8 d[112];
-    PoolI() { func_00134668(this); }
+    PoolI() { LIGHTSET__init(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
 struct Stat1c3 {
@@ -439,18 +439,18 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-void func_00134668(void* p) asm("func_00134668");
+void LIGHTSET__init(void* p) asm("LIGHTSET__init");
 struct PoolI {
     u8 d[112];
-    PoolI() { func_00134668(this); }
+    PoolI() { LIGHTSET__init(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
 struct E_001c3670 { u16 id; u8 pad[6]; };
 struct T_001c3670 { u32 x; s32 n; E_001c3670 e[1]; };
 extern T_001c3670* D_01d49560 asm("D_01d49560");
 extern u32 D_0032fca8[] asm("D_0032fca8");
-void func_001c3670(u32 id) asm("func_001c3670");
-void func_001c3670(u32 id) {
+void landing_flag_set_both(u32 id) asm("landing_flag_set_both");
+void landing_flag_set_both(u32 id) {
     T_001c3670* t = D_01d49560;
     E_001c3670* e = t->e;
     for (s32 i = 0; i < t->n; i++, e++) {
@@ -469,8 +469,8 @@ namespace n001c36e8 {
 u32 table_find_short(u32, u32) asm("_Z16table_find_shortjj");
 extern u32 D_01d49560 asm("D_01d49560");
 extern u32 D_0032fcb8[] asm("D_0032fcb8");
-void func_001c36e8(u32 a0) asm("_Z13func_001c36e8j");
-void func_001c36e8(u32 a0) {
+void landing_flag_clear_second(u32 a0) asm("_Z25landing_flag_clear_secondj");
+void landing_flag_clear_second(u32 a0) {
     u32 s0 = a0;
     table_find_short(D_01d49560, s0);
 
@@ -486,9 +486,9 @@ namespace n001c3748 {
 struct Ent_w96 { u16 id; u8 kind; u8 pad[5]; };
 struct EntTbl_w96 { u32 hdr; s32 count; Ent_w96 ents[1]; };
 extern EntTbl_w96* D_01d49560 asm("D_01d49560");
-s32 func_001c3850(Ent_w96*) asm("func_001c3850");
-Ent_w96* func_001c3748(u32 kind, Ent_w96* e) asm("func_001c3748");
-Ent_w96* func_001c3748(u32 kind, Ent_w96* e) {
+s32 landing_entry_flag_test(Ent_w96*) asm("landing_entry_flag_test");
+Ent_w96* landing_find_entry_by_kind(u32 kind, Ent_w96* e) asm("landing_find_entry_by_kind");
+Ent_w96* landing_find_entry_by_kind(u32 kind, Ent_w96* e) {
     if (e == 0) {
         s32 i;
         for (i = 0; i < D_01d49560->count; i++) {
@@ -501,7 +501,7 @@ Ent_w96* func_001c3748(u32 kind, Ent_w96* e) {
         e++;
     }
     for (; e != 0 && e < &D_01d49560->ents[D_01d49560->count] && e->kind == kind; e++) {
-        if (func_001c3850(e)) return e;
+        if (landing_entry_flag_test(e)) return e;
     }
     return 0;
 }
@@ -510,8 +510,8 @@ Ent_w96* func_001c3748(u32 kind, Ent_w96* e) {
 // ---- 001c3850 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001c3850 {
 extern u8 D_0032fca8 asm("D_0032fca8");
-u32 func_001c3850(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c3850jjjj");
-u32 func_001c3850(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 landing_entry_flag_test(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23landing_entry_flag_testjjjj");
+u32 landing_entry_flag_test(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r12, r13, r14, r15;
     r14 = (u32)(*(u16*)((u32)r4 + (s32)(0)));
     r15 = (u32)&D_0032fca8;

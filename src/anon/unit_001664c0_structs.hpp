@@ -8,7 +8,7 @@
 
 #define U1664C0_CHECK(T, f, off) typedef char check_u1664c0_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
-// GS frame/texture rect, 16 bytes. Same layout as the screen passed to func_001669e0
+// GS frame/texture rect, 16 bytes. Same layout as the screen passed to screen_set_display_env
 // (fbp, width, height, psm, x, y, direct); gs_make_tex0 builds TEX0 from fbp, w and psm.
 struct GsRect166 {
     u32 fbp;     // +0x00

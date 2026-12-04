@@ -87,19 +87,19 @@ public:
 }
 
 extern "C" {
-void func_00136a98() {
+void dk__BGM__resetFlags() {
     D_00347d50 = 0;
     D_00347d54 = 0;
     D_00347d55 = 0;
 }
 
 // Clears both slots, then resets the rest of the block.
-void func_00136ab8(void) {
+void dk__BGM__init(void) {
     D_00347d30_clr[0].flags = 0;
     D_00347d30_clr[0].Clear();
     D_00347d30_clr[1].Clear();
     D_00347d30_clr[1].flags = 0;
-    func_00136a98();
+    dk__BGM__resetFlags();
 }
 }
 
@@ -119,7 +119,7 @@ void bgm_slot_set_volume(s32 i, s32 v) { D_00347d30[i].vol = v; }
 s32 bgm_slot_get_volume(s32 i) { return D_00347d30[i].vol; }
 
 // Load the music118 sound data into a temporary 64-byte aligned buffer, send it, free it.
-void func_00136ba8(u32 a) {
+void dk__BGM__transferWaveFile(u32 a) {
     Heap* h = AREA_GetAllocator();
     u32 size = YS_FILE_GetSize(D_0036ac80);
     void* mem = h->vt->alloc(h, (size + 0x83f) & ~0x7ff, 0);
@@ -132,10 +132,10 @@ void func_00136ba8(u32 a) {
 }
 
 void func_00136cc8(W1618Req* r, s32 id) {
-    if (id == 118) func_00136ba8((u32)r);
+    if (id == 118) dk__BGM__transferWaveFile((u32)r);
 }
 
-void func_00136cf0(void) {
+void dk__BGM__fadeOutPending(void) {
     if (ssl_bgm_play_pending_count(1) != 0) {
         if (D_00347d40 != 0) {
             SOUND__bgmFadeOut(240, 1);
@@ -190,7 +190,7 @@ void dk__BGM__areaRead(W1618Req* r) {
             W1618_bgmFade(0, 0x3000, 20);
             bgm_slot_set_volume(0, 0x3000);
         }
-        func_00136cf0();
+        dk__BGM__fadeOutPending();
     } else {
         if (D_00347d40 == 0) return;
         if (ssl_bgm_play_pending_count(1)) return;
@@ -199,7 +199,7 @@ void dk__BGM__areaRead(W1618Req* r) {
         D_00347d50 = 0;
         SOUND__bgmPlay(0, 0, 0x3000, 20, 1, 0);
         bgm_slot_set_volume(0, 0x3000);
-        func_00136cf0();
+        dk__BGM__fadeOutPending();
     }
 }
 
@@ -295,7 +295,7 @@ void dk__BGM__typeChange(Pair36fd0* arg) {
 }
 
 void dk__BGM__checkFieldBgm(void);
-void func_00137340(void);
+void dk__BGM__fadeToField(void);
 
 // Field task: switch between the field and battle music when the battle mode changes.
 void func_00137250(TASK*) {
@@ -305,7 +305,7 @@ void func_00137250(TASK*) {
     if (b == 1) {
         if (D_00347d50 == 0) dk__BGM__checkFieldBgm();
     } else {
-        if (D_00347d50 == 1) func_00137340();
+        if (D_00347d50 == 1) dk__BGM__fadeToField();
     }
     D_00347d55 = b;
 }
@@ -321,7 +321,7 @@ void dk__BGM__checkFieldBgm(void) {
     }
 }
 
-void func_00137340(void) {
+void dk__BGM__fadeToField(void) {
     D_00347d50 = 0;
     if (D_00347d40 != 0) {
         SOUND__bgmFadeOut(720, 1);

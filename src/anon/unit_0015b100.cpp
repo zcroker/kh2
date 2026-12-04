@@ -35,7 +35,7 @@ s32 func_0019eeb8(void*, void*) asm("func_0019eeb8");
 char* func_0019f880(void*, void*) asm("func_0019f880");
 char* func_00192048(s32) asm("func_00192048");
 s32 func_00192c40(char*, char*) asm("func_00192c40");
-void func_0015aa98(void*, char*, s32, f32) asm("func_0015aa98");
+void dk__BILLBOARD_BASE__create(void*, char*, s32, f32) asm("dk__BILLBOARD_BASE__create");
 void dk__BILLBOARD__DrawGuide(void* a, void* b, u8 c) asm("dk__BILLBOARD__DrawGuide");
 void dk__BILLBOARD__DrawGuide(void* a, void* b, u8 c) {
     s32 n;
@@ -48,7 +48,7 @@ void dk__BILLBOARD__DrawGuide(void* a, void* b, u8 c) {
         n += func_00192c40(func_00192048(0x8add), D_004f3608 + n);
     }
     D_004f3608[n] = 0;
-    func_0015aa98(D_0034aaa0, D_004f3608, 16, 0.0f);
+    dk__BILLBOARD_BASE__create(D_0034aaa0, D_004f3608, 16, 0.0f);
 }
 }  // namespace n0015b1b0
 
@@ -60,8 +60,8 @@ extern s32 D_0034aa98 asm("D_0034aa98");
 extern U15b D_0034aa9c asm("D_0034aa9c");
 void dk__BILLBOARD__DrawDisableReason(S15b*, u32) asm("dk__BILLBOARD__DrawDisableReason");
 void func_0015aea8(S15b*, u32) asm("func_0015aea8");
-void func_0015b268(u32 a, f32 f) asm("func_0015b268");
-void func_0015b268(u32 a, f32 f) {
+void billboard_show_disable_reason(u32 a, f32 f) asm("billboard_show_disable_reason");
+void billboard_show_disable_reason(u32 a, f32 f) {
     if (D_0034aa98 == 0) {
         dk__BILLBOARD__DrawDisableReason(D_0034aa9c.p, a);
         D_0034aa98++;
@@ -80,14 +80,14 @@ extern u32 D_0034aaa4 asm("D_0034aaa4");
 u32 func_001492f8(u32) asm("func_001492f8");
 u32 func_00149300(u32) asm("func_00149300");
 u32 func_0019f880(s32, s32) asm("func_0019f880");
-void func_0015aa98(u32, u32, u32, f32) asm("func_0015aa98");
+void dk__BILLBOARD_BASE__create(u32, u32, u32, f32) asm("dk__BILLBOARD_BASE__create");
 void dk__BILLBOARD__DrawPlace(u32, u32, u32) asm("dk__BILLBOARD__DrawPlace");
-void func_0015b2d0(void) asm("func_0015b2d0");
-void func_0015b2d0(void) {
+void billboard_draw_place_from_map(void) asm("billboard_draw_place_from_map");
+void billboard_draw_place_from_map(void) {
     u32 a = func_001492f8(D_0034aaac);
     u32 b = func_00149300(D_0034aaac);
     if (!a || !b) {
-        func_0015aa98(D_0034aaa8, func_0019f880(-1, -1), 20, 120.0f);
+        dk__BILLBOARD_BASE__create(D_0034aaa8, func_0019f880(-1, -1), 20, 120.0f);
     } else {
         dk__BILLBOARD__DrawPlace(D_0034aaa4, a, b);
     }
@@ -135,8 +135,8 @@ void dk__Exp__create(u32 self, u32 a1, u32 a2, u32 a3) {
 namespace n0015b4c0 {
 typedef void (*VFn1)(void*, void*);
 void* func_001050c8(void*) asm("func_001050c8");
-void func_0015b4c0(void* p) asm("func_0015b4c0");
-void func_0015b4c0(void* p) {
+void area_allocator_free(void* p) asm("area_allocator_free");
+void area_allocator_free(void* p) {
     void* o = func_001050c8(p);
     (*(VFn1*)(*(u8**)o + 4))(o, p);
 }
@@ -298,11 +298,11 @@ void dk__Exp__on(void) {
 
 // ---- 0x0015b7a0 (src/anon/batch_w5.cpp)
 namespace n0015b7a0 {
-void func_001398d0(u32) asm("func_001398d0");
+void dk__Obj2D__hideGroup(u32) asm("dk__Obj2D__hideGroup");
 void dk__Obj2D__setPauseGroup(u32) asm("dk__Obj2D__setPauseGroup");
 void dk__Exp__off(void) asm("dk__Exp__off");
 void dk__Exp__off(void) {
-    func_001398d0(15);
+    dk__Obj2D__hideGroup(15);
     dk__Obj2D__setPauseGroup(15);
 }
 }  // namespace n0015b7a0

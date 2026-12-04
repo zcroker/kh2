@@ -93,20 +93,20 @@ static void func_0014d298(s32 i) {
     }
 }
 
-void func_0014d2e8(s32 i) {
+void worker_clear_slot(s32 i) {
     D_00349e48[i].cb = 0;
     D_00349e48[i].arg = 0;
 }
 
-void func_0014d308(void) {
+void worker_system_init(void) {
     struct NoTail { ~NoTail() {} } nt;
     ChangeThreadPriority(GetThreadId(), 30);
     D_00349e28.create();
-    func_0014d2e8(0);
-    func_0014d2e8(1);
+    worker_clear_slot(0);
+    worker_clear_slot(1);
 }
 
-void func_0014d358(void* stack, s32 size, void (*func)(void*), void* arg) {
+void worker_start(void* stack, s32 size, void (*func)(void*), void* arg) {
     s32 i;
     s32 off;
     for (i = 0, off = 0; i < 2; i++, off += 88) {
@@ -126,18 +126,18 @@ void func_0014d358(void* stack, s32 size, void (*func)(void*), void* arg) {
     }
 }
 
-void func_0014d430(void) {
+void worker_wait_all(void) {
     s32 i;
     for (i = 0; i < 2; i++) D_00349e48[i].sema.wait();
 }
 
-void func_0014d478(void) {
+void worker_signal_all(void) {
     s32 i;
     D_00349e28.wait();
     for (i = 0; i < 2; i++) D_00349e48[i].sema.signal();
 }
 
-void func_0014d4e8(void) {
+void worker_isignal_main(void) {
     D_00349e28.isignal();
 }
 

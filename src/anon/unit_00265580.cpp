@@ -557,7 +557,7 @@ s32 func_0028b040(s32) asm("func_0028b040");
 u32 cmstat_mask_nth_set_bit(s32) asm("cmstat_mask_nth_set_bit");
 s32 func_00192048(u16) asm("func_00192048");
 s32 func_00281140(s32, s32) asm("func_00281140");
-s32 func_00192e50(s32, void *, s32, s32) asm("func_00192e50");
+s32 message_format(s32, void *, s32, s32) asm("message_format");
 void func_00192b30(s32) asm("func_00192b30");
 void func_00192c90(s32, void *) asm("func_00192c90");
 void Tz__CMenuHelp__Create_2(void *, s32) asm("Tz__CMenuHelp__Create_2");
@@ -583,7 +583,7 @@ void Tz__CmStat__UpdateHelpMess(void)
       case 0:
       {
         ;
-        func_00192b30(func_00192e50(func_00192048(id), D_0035f0e4->buf, 160, func_00281140(D_0035f010, 0)));
+        func_00192b30(message_format(func_00192048(id), D_0035f0e4->buf, 160, func_00281140(D_0035f010, 0)));
         break;
       }
 
@@ -609,7 +609,7 @@ void Tz__CmStat__UpdateHelpMess(void)
       {
         obj = v - 6;
         st = func_00192048(id);
-        func_00192b30(func_00192e50(st, D_0035f0e4->buf, 160, func_00281140(D_0035f010, obj)));
+        func_00192b30(message_format(st, D_0035f0e4->buf, 160, func_00281140(D_0035f010, obj)));
         break;
       }
 

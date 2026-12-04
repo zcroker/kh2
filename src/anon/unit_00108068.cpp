@@ -14,14 +14,14 @@
 
 // 00108068 (from src/anon/tiny_wrappers_more.cpp)
 namespace n00108068 {
-u32 func_001124f8(u32, u32, u32, u32) asm("func_001124f8");
+u32 kn__Friend__resetGlobals(u32, u32, u32, u32) asm("kn__Friend__resetGlobals");
 // 00105ec8: _GLOBAL__I_ stub, now made by gcc in src/common/shop.cpp
 
 // 00106490: moved to src/anon/unit_00106490.cpp
 
 u32 func_00108068(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00108068");
 u32 func_00108068(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001124f8(a0, a1, a2, a3);
+    return kn__Friend__resetGlobals(a0, a1, a2, a3);
 }
 }  // namespace n00108068
 

@@ -33,7 +33,7 @@ struct FdObj {
     u8 pad_b74[0xb7c - 0xb74];
     u32 flags;                    // +0xb7c  (0x400 system wish dir, 0x1000 no follow enemy, 0x10000 has target)
     u8 pad_b80[0xbe0 - 0xb80];
-    u8 field_be0[0xcd0 - 0xbe0];  // +0xbe0  (address returned by func_001127a0)
+    u8 field_be0[0xcd0 - 0xbe0];  // +0xbe0  (address returned by kn__Friend__getFieldBe0)
     s32 field_cd0;                // +0xcd0
     u8 pad_cd4[0xcd8 - 0xcd4];
     u32 field_cd8;                // +0xcd8

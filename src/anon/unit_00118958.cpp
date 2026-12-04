@@ -109,8 +109,8 @@ s32 func_001b58a8(void) asm("func_001b58a8");
 s32 kn__Friend__isContinueAction(Model118998*) asm("kn__Friend__isContinueAction");
 s32 func_00118958(Who118998*) asm("func_00118958");
 void kn__Stitch__calc_move_target(Who118998*, s32) asm("kn__Stitch__calc_move_target");
-void func_001168c0(Who118998*) asm("func_001168c0");
-s32 func_00116d08(Who118998*) asm("func_00116d08");
+void kn__Stitch__updateYawFromDir(Who118998*) asm("kn__Stitch__updateYawFromDir");
+s32 kn__Stitch__isNearTarget(Who118998*) asm("kn__Stitch__isNearTarget");
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, f32, f32, void*) asm("func_0017f5e0");
 void func_001a1a50(void*, s32) asm("func_001a1a50");
@@ -151,7 +151,7 @@ s32 kn__Stitch__lick(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 ch
         f32 sp = len * D_00349e18;
         w->dir.w = sp;
         if (w->maxSpeed < sp) w->dir.w = w->maxSpeed;
-        func_001168c0(w);
+        kn__Stitch__updateYawFromDir(w);
         if (len < 100.0f) {
             w->to.w = 0.0f;
             w->state++;
@@ -163,7 +163,7 @@ s32 kn__Stitch__lick(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 ch
         f32 sp = w->dir.normalize() * D_00349e18;
         w->dir.w = sp;
         if (w->maxSpeed < sp) w->dir.w = w->maxSpeed;
-        if (func_00116d08(w)) w->state++;
+        if (kn__Stitch__isNearTarget(w)) w->state++;
         break;
     }
     case 2: {

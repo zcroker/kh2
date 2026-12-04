@@ -79,12 +79,12 @@ void SysDataKH2__Update(SaveHeader2ef938* h) {
         *d++ |= *s++;
 }
 
-void func_002efb60(SaveHeader2ef938* h) {
+void save_header_kh2s_update(SaveHeader2ef938* h) {
     SysDataKH2__Update(h);
     SysDataKH2__MergeProgress(h);
 }
 
-void func_002efb88(SaveHeader2ef938* h, u32* out) {
+void save_header_kh2s_merge_words(SaveHeader2ef938* h, u32* out) {
     u32* s = h->data;
     s32 i;
     for (i = 151; i >= 0; i--)

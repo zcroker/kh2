@@ -457,7 +457,7 @@ s32 func_00192048(u32) asm("func_00192048");
 s32 func_00293bc0(void) asm("func_00293bc0");
 s32 YS__MEMBER__is_fix(s32, s32) asm("YS__MEMBER__is_fix");
 s32 func_001a8c10(s32, s32) asm("func_001a8c10");
-s32 func_001d6e60(void) asm("func_001d6e60");
+s32 YS__SUMMON_TABLE__has_any(void) asm("YS__SUMMON_TABLE__has_any");
 static inline void setState26c(Item26c* p) { p->state = 2; }
 /*TARGET 0026ceb0*/
 void cmparty_setup_member_change_confirm(void) asm("cmparty_setup_member_change_confirm");
@@ -498,7 +498,7 @@ void cmparty_setup_member_change_confirm(void)
             if (i && YS__MEMBER__is_fix(h, i)) {
                 s32 k = func_001a8c10(h, i);
                 u16 id = D_00373858[k];
-                if (k == 15) id = func_001d6e60() ? 0xcc9f : id;
+                if (k == 15) id = YS__SUMMON_TABLE__has_any() ? 0xcc9f : id;
                 Item26c* p = &D_f0f4b->items[2];
                 p->f198.v = func_00192048(id);
             }

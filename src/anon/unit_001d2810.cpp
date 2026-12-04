@@ -21,8 +21,8 @@ namespace n001d2810 {
 extern u8 D_00352668 asm("D_00352668");
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 D_00352678 asm("D_00352678");
-u32 func_001d2810(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d2810jjjj");
-u32 func_001d2810(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_TR__PRIZE_TR_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YS__PRIZE_TR__PRIZE_TR_basejjjj");
+u32 YS__PRIZE_TR__PRIZE_TR_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (100));
     r7 = (u32)((s32)0u + (96));
@@ -59,8 +59,8 @@ namespace n001d2890 {
 extern u8 D_00352668 asm("D_00352668");
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 D_00352678 asm("D_00352678");
-u32 func_001d2890(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d2890jjjj");
-u32 func_001d2890(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_TR__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__PRIZE_TR__dtor_basejjjj");
+u32 YS__PRIZE_TR__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_00352678;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
@@ -76,8 +76,8 @@ namespace n001d28c0 {
 extern u8 D_00352668 asm("D_00352668");
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 D_00352678 asm("D_00352678");
-u32 func_001d28c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d28c0jjjj");
-u32 func_001d28c0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_TR__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18YS__PRIZE_TR__dtorjjjj");
+u32 YS__PRIZE_TR__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_00352678;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
@@ -94,8 +94,8 @@ void func_00105110(void*) asm("func_00105110");
 extern void* D_00352678 asm("D_00352678");
 extern void* D_00352668 asm("D_00352668");
 void func_001a4e30(void*) asm("func_001a4e30");
-void func_001d28f0(void** p) asm("func_001d28f0");
-void func_001d28f0(void** p) {
+void YS__PRIZE_TR__dtor_delete(void** p) asm("YS__PRIZE_TR__dtor_delete");
+void YS__PRIZE_TR__dtor_delete(void** p) {
     *p = &D_00352678;
     D_00352668 = 0;
     func_001a4e30(p);
@@ -108,8 +108,8 @@ namespace n001d2930 {
 extern void* D_00352668 asm("D_00352668");
 extern const f32 D_0036e3d0_x asm("D_0036e3d0");
 void func_001a5420(void*, const void*, void*) asm("func_001a5420");
-void func_001d2930(void* a, s32 n) asm("func_001d2930");
-void func_001d2930(void* a, s32 n) {
+void YS__PRIZE_TR__Scatter(void* a, s32 n) asm("YS__PRIZE_TR__Scatter");
+void YS__PRIZE_TR__Scatter(void* a, s32 n) {
     if (D_00352668) {
         for (s32 i = 0; i < n; i++) func_001a5420(D_00352668, &D_0036e3d0_x, a);
     }
@@ -132,15 +132,15 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-void func_00134668(void* p) asm("func_00134668");
+void LIGHTSET__init(void* p) asm("LIGHTSET__init");
 struct PoolI {
     u8 d[112];
-    PoolI() { func_00134668(this); }
+    PoolI() { LIGHTSET__init(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
 void YS__PRIZE__CheckGetGauge(u8*, f32, s32) asm("YS__PRIZE__CheckGetGauge");
-void func_001d29a0(u8* a, u8* b) asm("func_001d29a0");
-void func_001d29a0(u8* a, u8* b) {
+void YS__PRIZE_TR___OVR_check_get(u8* a, u8* b) asm("YS__PRIZE_TR___OVR_check_get");
+void YS__PRIZE_TR___OVR_check_get(u8* a, u8* b) {
     YS__PRIZE__CheckGetGauge(b, 1.0f, 0);
 }
 }  // namespace n001d29a0
@@ -412,25 +412,25 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-void func_00134668(void* p) asm("func_00134668");
+void LIGHTSET__init(void* p) asm("LIGHTSET__init");
 struct PoolI {
     u8 d[112];
-    PoolI() { func_00134668(this); }
+    PoolI() { LIGHTSET__init(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
 extern f32 D_01d5ba08 asm("D_01d5ba08");
-void wtarget_001d3060(u32, u32, u32, u32) asm("_Z16wtarget_001d3060jjjj");
-void wtarget_001d3060(u32 a0, u32 a1, u32, u32) {
+void unit_001d2810__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001d2810__static_init_destructjjjj");
+void unit_001d2810__static_init_destruct(u32 a0, u32 a1, u32, u32) {
     if (a1 == 0xffff && a0 == 1) D_01d5ba08 = 1.57079625f;
 }
 }  // namespace n001d3060
 
 // ---- 001d3090 from src/anon/tiny_wrappers_more.cpp
 namespace n001d3090 {
-u32 func_001d3060(u32, u32, u32, u32) asm("_Z13func_001d3060jjjj");
+u32 unit_001d2810__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001d2810__static_init_destructjjjj");
 u32 YS__ACTION_LM_DOLPHIN__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z34YS__ACTION_LM_DOLPHIN__static_initjjjj");
 u32 YS__ACTION_LM_DOLPHIN__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001d3060(0x00000001u, 0x0000ffffu, a2, a3);
+    return unit_001d2810__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001d3090
 

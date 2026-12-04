@@ -79,7 +79,7 @@ struct W1959Item { u32 pad0; f32 r; u32 pad8[2]; W1959V c; };
 extern W1959Item* D_0034aa90 asm("D_0034aa90");
 extern s32 D_0034aa94 asm("D_0034aa94");
 s32 vec3_distance(W1959Sphere*, W1959V*, f32*) asm("vec3_distance");
-s32 func_001632c0(W1959Sphere*, W1959V*, W1959V*) asm("func_001632c0");
+s32 sphere_segment_collide(W1959Sphere*, W1959V*, W1959V*) asm("sphere_segment_collide");
 s32 func_0015a8d0(W1959V* seg, W1959V* out) asm("func_0015a8d0");
 s32 func_0015a8d0(W1959V* seg, W1959V* out) {
     W1959V a = seg[0];
@@ -100,7 +100,7 @@ s32 func_0015a8d0(W1959V* seg, W1959V* out) {
         s.c = it->c;
         s.r = r;
         if (vec3_distance(&s, &a, &t)) continue;
-        if (func_001632c0(&s, &a, &q)) {
+        if (sphere_segment_collide(&s, &a, &q)) {
             x = a;
             y = q;
             d.sub(y, x);
@@ -119,8 +119,8 @@ s32 func_0015a8d0(W1959V* seg, W1959V* out) {
 // ---- 0x0015aa98 (src/anon/batch_w61.cpp)
 namespace n0015aa98 {
 void func_001391c8(void*, u32, u32) asm("func_001391c8");
-void func_0015aa98(u8* p, u32 a, u32 b, f32 f) asm("func_0015aa98");
-void func_0015aa98(u8* p, u32 a, u32 b, f32 f) {
+void dk__BILLBOARD_BASE__create(u8* p, u32 a, u32 b, f32 f) asm("dk__BILLBOARD_BASE__create");
+void dk__BILLBOARD_BASE__create(u8* p, u32 a, u32 b, f32 f) {
     func_001391c8(p, 11000, 0);
     *(u32*)(p + 24) = a;
     *(f32*)(p + 28) = f;

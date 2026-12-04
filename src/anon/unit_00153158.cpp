@@ -23,14 +23,14 @@ struct CallSub { f32 a; u32 b; u32 c; u32 d; u32 e; };
 struct CallMgr { u8 pad[24]; CallSub s0; u8 pad2[9644 - 44]; CallSub s1; u8 pad3[12064 - 9664]; CallSub s2; };
 extern u32 D_0034a6f0 asm("D_0034a6f0");
 // CallMgr*, kept as an integer (it is reloaded after the u32 stores)
-void func_001398d0(s32) asm("func_001398d0");
+void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
 void dk__Obj2D__leaveGroup(s32) asm("dk__Obj2D__leaveGroup");
 /*TARGET 00153158*/
 // Reset three sub-records of the manager and set bit 0 of each one's c word.
 void dk__LEVELUP_INFO__off(void) asm("_Z21dk__LEVELUP_INFO__offv");
 // Reset three sub-records of the manager and set bit 0 of each one's c word.
 void dk__LEVELUP_INFO__off(void) {
-    func_001398d0(14);
+    dk__Obj2D__hideGroup(14);
     dk__Obj2D__leaveGroup(14);
     {
         CallMgr* m = (CallMgr*)D_0034a6f0;
@@ -135,11 +135,11 @@ namespace n00153310 {
 
 // --- 00153310
 extern u8* D_0034a6f0 asm("D_0034a6f0");
-void func_0031cc30(u8*, u32, u32, u32, u32, u32, u32) asm("func_0031cc30");
+void ring16_push_matrices(u8*, u32, u32, u32, u32, u32, u32) asm("ring16_push_matrices");
 /*TARGET 00153310*/
 void func_00153310(u32 a, u32 b, u32 c, u32 d, u32 e) asm("func_00153310");
 void func_00153310(u32 a, u32 b, u32 c, u32 d, u32 e) {
-    func_0031cc30(D_0034a6f0 + 24, 1, a, b, c, d, e);
+    ring16_push_matrices(D_0034a6f0 + 24, 1, a, b, c, d, e);
 }
 }  // namespace n00153310
 
@@ -178,8 +178,8 @@ extern Mgr *D_0034a6f0 asm("D_0034a6f0");
 void func_00192c90(s32, M64 *) asm("_ZNK2YS7MESSAGE3dupEPc");
 void func_00192b30(s32) asm("_ZNK2YS7MESSAGE8get_sizeEv");
 /*TARGET 00153350*/
-void func_00153350(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) asm("func_00153350");
-void func_00153350(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
+void dk__LEVELUP_INFO__pushRequest(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) asm("dk__LEVELUP_INFO__pushRequest");
+void dk__LEVELUP_INFO__pushRequest(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
 {
   int new_var;
   Q *q = &D_0034a6f0->q;
@@ -252,11 +252,11 @@ namespace n00153540 {
 // 0x00166808: definition moved into src/anon/unit_001664c0.cpp
 
 // RGBA bytes to a float colour normalised by 255 (VU0).
-void func_00153540(f32* v, u8 r, u8 g, u8 b, u8 a) asm("func_00153540");
+void rgba_to_vec4_normalized(f32* v, u8 r, u8 g, u8 b, u8 a) asm("rgba_to_vec4_normalized");
 // 0x00166808: definition moved into src/anon/unit_001664c0.cpp
 
 // RGBA bytes to a float colour normalised by 255 (VU0).
-void func_00153540(f32* v, u8 r, u8 g, u8 b, u8 a) {
+void rgba_to_vec4_normalized(f32* v, u8 r, u8 g, u8 b, u8 a) {
     v[0] = r;
     v[1] = g;
     v[2] = b;
@@ -272,12 +272,12 @@ namespace n001535b0 {
 
 struct E24 { u8 pad[20]; u8 a, b, c, d; };
 extern E24* D_0034a778 asm("D_0034a778");
-void func_00153540(void*, u32, u32, u32, u32) asm("func_00153540");
+void rgba_to_vec4_normalized(void*, u32, u32, u32, u32) asm("rgba_to_vec4_normalized");
 /*TARGET 001535b0*/
 void func_001535b0(u8* p, s32 i) asm("func_001535b0");
 void func_001535b0(u8* p, s32 i) {
     E24* e = (E24*)(i * 24 + (u32)D_0034a778);
-    func_00153540(p + 32, e->a, e->b, e->c, e->d);
+    rgba_to_vec4_normalized(p + 32, e->a, e->b, e->c, e->d);
 }
 }  // namespace n001535b0
 
@@ -287,8 +287,8 @@ extern u32 D_0034a780 asm("D_0034a780");
 extern u32 D_0034a784 asm("D_0034a784");
 extern u32 D_0034a788 asm("D_0034a788");
 /*TARGET 001535f0*/
-void func_001535f0(f32 a0, f32 a1, f32 a2) asm("_Z13func_001535f0fff");
-void func_001535f0(f32 a0, f32 a1, f32 a2) {
+void pointlight_set_attenuation(f32 a0, f32 a1, f32 a2) asm("_Z26pointlight_set_attenuationfff");
+void pointlight_set_attenuation(f32 a0, f32 a1, f32 a2) {
     *(f32*)&D_0034a780 = a0;
     *(f32*)&D_0034a784 = a1;
     *(f32*)&D_0034a788 = a2;
@@ -305,12 +305,12 @@ extern f32 D_0034a788 asm("D_0034a788");
 
 // 00149c40: moved to src/harata/libdk/area.cpp
 
-f32 func_00153610(f32 x) asm("func_00153610");
+f32 pointlight_calc_attenuation(f32 x) asm("pointlight_calc_attenuation");
 // 0x00142208: definition moved into src/anon/unit_00141458.cpp
 
 // 00149c40: moved to src/harata/libdk/area.cpp
 
-f32 func_00153610(f32 x) {
+f32 pointlight_calc_attenuation(f32 x) {
     f32 r = 1.0f / (D_0034a780 + D_0034a784 * x + D_0034a788 * x * x);
     if (1.0f < r) r = 1.0f;
     if (r < 0.0f) r = 0.0f;

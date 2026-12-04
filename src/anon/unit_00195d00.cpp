@@ -75,9 +75,9 @@ void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32) asm("YS__STDOBJ__STDOBJ_base");
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 s32 func_0016a020(u8*) asm("func_0016a020");
 s32 YS__WORLDPOINT__AreaToNum(u8, u8) asm("YS__WORLDPOINT__AreaToNum");
-void func_001963c8(s32) asm("func_001963c8");
-void func_00195e28(u8* p, u32 a, u32 b) asm("func_00195e28");
-void func_00195e28(u8* p, u32 a, u32 b)
+void worldpoint_set_flag(s32) asm("worldpoint_set_flag");
+void YS__SAVEPOINT__ctor_base(u8* p, u32 a, u32 b) asm("YS__SAVEPOINT__ctor_base");
+void YS__SAVEPOINT__ctor_base(u8* p, u32 a, u32 b)
 {
     YS__STDOBJ__STDOBJ_base(p, a, 7, b);
     *(u32*)(p + 2552) = 0;
@@ -88,7 +88,7 @@ void func_00195e28(u8* p, u32 a, u32 b)
     *(u32*)(p + 2548) = YS__OBJ__start_pax(p, 1, 1, 0, 0);
     if (func_0016a020(p) == 569) {
         s32 r = YS__WORLDPOINT__AreaToNum(D_0032bae0[0], D_0032bae0[1]);
-        if (r >= 0) func_001963c8(r);
+        if (r >= 0) worldpoint_set_flag(r);
     }
 }
 }  // namespace n00195e28
@@ -101,7 +101,7 @@ void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32) asm("YS__STDOBJ__STDOBJ_base");
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 s32 func_0016a020(u8*) asm("func_0016a020");
 s32 YS__WORLDPOINT__AreaToNum(u8, u8) asm("YS__WORLDPOINT__AreaToNum");
-void func_001963c8(s32) asm("func_001963c8");
+void worldpoint_set_flag(s32) asm("worldpoint_set_flag");
 void YS__SAVEPOINT__SAVEPOINT(u8* p, u32 a, u32 b) asm("YS__SAVEPOINT__SAVEPOINT");
 void YS__SAVEPOINT__SAVEPOINT(u8* p, u32 a, u32 b)
 {
@@ -114,7 +114,7 @@ void YS__SAVEPOINT__SAVEPOINT(u8* p, u32 a, u32 b)
     *(u32*)(p + 2548) = YS__OBJ__start_pax(p, 1, 1, 0, 0);
     if (func_0016a020(p) == 569) {
         s32 r = YS__WORLDPOINT__AreaToNum(D_0032bae0a[0], D_0032bae0a[1]);
-        if (r >= 0) func_001963c8(r);
+        if (r >= 0) worldpoint_set_flag(r);
     }
 }
 }  // namespace n00195ed8
@@ -257,8 +257,8 @@ void YS__VM__exec(u8*, s32) asm("YS__VM__exec");
 void YS__VM__dtor(u8*) asm("YS__VM__dtor");
 void func_0016c7d8(u8*) asm("func_0016c7d8");
 extern u32 D_01c61b00 asm("D_01c61b00");
-void func_00196288(u32 a) asm("func_00196288");
-void func_00196288(u32 a) {
+void vmcommon_exec_script(u32 a) asm("vmcommon_exec_script");
+void vmcommon_exec_script(u32 a) {
     u8* v = func_0016d080(D_01c61b00, 0);
     u32 t = a;
     func_0016cbc8(v, 12, &t, 1);
@@ -294,8 +294,8 @@ struct W1760C3 {
     W1760Q6 q;
     W1760C3(int v) : r(v), g(v), b(v), q(v) {}
 };
-W1760C3* func_00196328(W1760C3* p, s32 i) asm("func_00196328");
-W1760C3* func_00196328(W1760C3* p, s32 i) {
+W1760C3* YS__WORLDPOINT__GetArea(W1760C3* p, s32 i) asm("YS__WORLDPOINT__GetArea");
+W1760C3* YS__WORLDPOINT__GetArea(W1760C3* p, s32 i) {
     new (p) W1760C3(0xffff);
     p->r = D_01c61b04[i * 4 + 0];
     p->g = D_01c61b04[i * 4 + 1];
@@ -331,8 +331,8 @@ L0:
 // ---- 001963c8 from src/anon/auto200_999.cpp
 namespace n001963c8 {
 extern u8 D_0032da20 asm("D_0032da20");
-void func_001963c8(u32 a0) asm("_Z13func_001963c8j");
-void func_001963c8(u32 a0) {
+void worldpoint_set_flag(u32 a0) asm("_Z19worldpoint_set_flagj");
+void worldpoint_set_flag(u32 a0) {
     u32 idx = a0 >> 5;
     u32 *p = (u32 *)((u8 *)&D_0032da20 + (idx << 2));
     a0 &= 31;
@@ -345,8 +345,8 @@ void func_001963c8(u32 a0) {
 // ---- 001963f8 from src/anon/tiny_auto80_solver.cpp
 namespace n001963f8 {
 extern u8 D_0032da20 asm("D_0032da20");
-void func_001963f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001963f8jjjjjjjj");
-void func_001963f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void worldpoint_clear_flag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21worldpoint_clear_flagjjjjjjjj");
+void worldpoint_clear_flag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = a0 >> 5;
     u32 base = (u32)&D_0032da20;
     idx <<= 2;
@@ -368,15 +368,15 @@ struct S196430 {
     u16 d, e, f;
     S196430() { u16 m = 0xffff; a = m; b = m; c = m; d = m; e = m; f = m; }
 };
-S196430 func_00196328(u32) asm("func_00196328");
+S196430 YS__WORLDPOINT__GetArea(u32) asm("YS__WORLDPOINT__GetArea");
 s32 func_00196768(u8, u8) asm("func_00196768");
 extern u32 D_0032da20[] asm("D_0032da20");
-s32 func_00196430(u32 x) asm("func_00196430");
-s32 func_00196430(u32 x) {
+s32 worldpoint_get_state(u32 x) asm("worldpoint_get_state");
+s32 worldpoint_get_state(u32 x) {
     S196430 s;
     s32 r = 0;
     if (D_0032da20[x >> 5] & (1 << (x & 0x1f))) {
-        s = func_00196328(x);
+        s = YS__WORLDPOINT__GetArea(x);
         r = func_00196768(s.a, s.b) == 0 ? 1 : 2;
     }
     return r;
@@ -386,7 +386,7 @@ s32 func_00196430(u32 x) {
 // ---- 001964d8 from src/anon/batch_w38.cpp
 namespace n001964d8 {
 struct S1964d8 { u8 a, b, c; u16 d, e, f; };
-S1964d8 func_00196328(u32) asm("func_00196328");
+S1964d8 YS__WORLDPOINT__GetArea(u32) asm("YS__WORLDPOINT__GetArea");
 void func_001967f0(u8, u8, s32) asm("func_001967f0");
 void func_001964d8(u32 x) asm("func_001964d8");
 void func_001964d8(u32 x) {
@@ -398,26 +398,26 @@ void func_001964d8(u32 x) {
     s.d = m;
     s.e = m;
     s.f = m;
-    s = func_00196328(x);
+    s = YS__WORLDPOINT__GetArea(x);
     func_001967f0(s.a, s.b, 1);
 }
 }  // namespace n001964d8
 
 // ---- 00196540 from src/anon/batch_w87.cpp
 namespace n00196540 {
-void func_001963c8(s32) asm("func_001963c8");
+void worldpoint_set_flag(s32) asm("worldpoint_set_flag");
 void YS__WORLDPOINT__ProgressCallback(s32 id) asm("YS__WORLDPOINT__ProgressCallback");
 void YS__WORLDPOINT__ProgressCallback(s32 id) {
     switch (id) {
-    case 2232: func_001963c8(47); return;
-    case 4193: func_001963c8(30); return;
-    case 5151: func_001963c8(9); return;
+    case 2232: worldpoint_set_flag(47); return;
+    case 4193: worldpoint_set_flag(30); return;
+    case 5151: worldpoint_set_flag(9); return;
     case 6178:
-    case 6263: func_001963c8(31); return;
-    case 8227: func_001963c8(41); return;
-    case 10274: func_001963c8(38); return;
-    case 12306: func_001963c8(19); return;
-    case 16414: func_001963c8(16); return;
+    case 6263: worldpoint_set_flag(31); return;
+    case 8227: worldpoint_set_flag(41); return;
+    case 10274: worldpoint_set_flag(38); return;
+    case 12306: worldpoint_set_flag(19); return;
+    case 16414: worldpoint_set_flag(16); return;
     }
 }
 }  // namespace n00196540
@@ -479,13 +479,13 @@ struct Tbl7928 { u8 pad[7928]; S16x2 arr[1]; };
 extern Tbl7928 D_0032bb30 asm("D_0032bb30");
 extern u8* D_01c61b08 asm("D_01c61b08");
 s32 YS__WORLDPOINT__AreaToNum(u32, u32) asm("YS__WORLDPOINT__AreaToNum");
-void func_001963f8(s32) asm("func_001963f8");
+void worldpoint_clear_flag(s32) asm("worldpoint_clear_flag");
 void func_001966b0(s32 i) asm("func_001966b0");
 void func_001966b0(s32 i) {
     D_0032bb30.arr[i].a = -1;
     u8* e = (u8*)(i * 2 + (u32)D_01c61b08);
     s32 r = YS__WORLDPOINT__AreaToNum(e[2], e[3]);
-    if (r >= 0) func_001963f8(r);
+    if (r >= 0) worldpoint_clear_flag(r);
 }
 }  // namespace n001966b0
 
@@ -493,14 +493,14 @@ void func_001966b0(s32 i) {
 namespace n00196710 {
 void clear_table_entry_u16(u32) asm("clear_table_entry_u16");
 s32 YS__WORLDPOINT__AreaToNum(u8, u8) asm("YS__WORLDPOINT__AreaToNum");
-void func_001963f8(s32) asm("func_001963f8");
+void worldpoint_clear_flag(s32) asm("worldpoint_clear_flag");
 extern u8* D_01c61b08 asm("D_01c61b08");
 void func_00196710(u32 i) asm("func_00196710");
 void func_00196710(u32 i) {
     clear_table_entry_u16(i);
     u8* e = (u8*)(i * 2) + (u32)D_01c61b08;
     s32 r = YS__WORLDPOINT__AreaToNum(e[2], e[3]);
-    if (r >= 0) func_001963f8(r);
+    if (r >= 0) worldpoint_clear_flag(r);
 }
 }  // namespace n00196710
 
@@ -656,8 +656,8 @@ void YS__UNITSCRIPT__DamageCallback(void* a0, s32 a1, s32 a2) {
 // ---- 00196b28 from src/anon/tiny_auto80_queue.cpp
 namespace n00196b28 {
 u32 YS__UNITSCRIPT__DamageCallback(...) asm("YS__UNITSCRIPT__DamageCallback");
-void func_00196b28(u32 a0, u32 a1) asm("_Z13func_00196b28jj");
-void func_00196b28(u32 a0, u32 a1) {
+void unitscript_signal_callback(u32 a0, u32 a1) asm("_Z26unitscript_signal_callbackjj");
+void unitscript_signal_callback(u32 a0, u32 a1) {
     u32 sp[2];
     sp[0] = a0;
     sp[1] = a1;

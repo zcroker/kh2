@@ -79,7 +79,7 @@ struct KnLimitObj {
 typedef char check_KnLimitParam_28[(offsetof(KnLimitParam, field_28) == 0x28) ? 1 : -1];
 typedef char check_KnLimitObj_12c[(offsetof(KnLimitObj, field_12c) == 0x12c) ? 1 : -1];
 
-// Object set up by func_001d2668 before it opens an information window.
+// Object set up by info_win_user_open before it opens an information window.
 struct InfoWinUser {
     u8 pad_0[0x20];
     u32 field_20;               // 0x20 passed to openInformationWindow

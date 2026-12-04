@@ -271,7 +271,7 @@ void YI__VIBRATION__Enable() asm("YI__VIBRATION__Enable");
 // set_global_word1
 void YI__VIBRATION__Disable() asm("YI__VIBRATION__Disable");
 // zero_global_d
-void func_002b6bc4(s32) asm("func_002b6bc4");
+void ssl_set_output_mode(s32) asm("ssl_set_output_mode");
 /*TARGET 0027d868*/
 void Tz__CmConfig__ChgConfig(u8 dir) asm("Tz__CmConfig__ChgConfig");
 void Tz__CmConfig__ChgConfig(u8 dir) {
@@ -292,7 +292,7 @@ void Tz__CmConfig__ChgConfig(u8 dir) {
         s8 m = D_0035f234[7];
         if (m == 2) v = 0;
         else v = (m == 1) ? 2 : 1;
-        func_002b6bc4(v);
+        ssl_set_output_mode(v);
     }
     if (k == 0) {
         s8* p = D_0035f234;

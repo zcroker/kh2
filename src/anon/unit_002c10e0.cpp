@@ -46,8 +46,8 @@ extern struct O2c10e0* D_00361a90 asm("D_00361a90");
 void func_00170950(u32) asm("func_00170950");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
-void func_002c10e0(O2c10e0* o) asm("func_002c10e0");
-void func_002c10e0(O2c10e0* o)
+void dk__WM_TOTAL_INFO__dtor_2(O2c10e0* o) asm("dk__WM_TOTAL_INFO__dtor_2");
+void dk__WM_TOTAL_INFO__dtor_2(O2c10e0* o)
 {
     o->vt = (u32)D_00361aa0_2c10e0;
     func_00170950(o->z.f160);
@@ -89,8 +89,8 @@ void SEQUENCE_dtor(u8*) asm("_ZN2YI8SEQUENCED1Ev");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 typedef void (*VF12)(u8*);
-void func_002c1200(WmTotalInfo* p) asm("func_002c1200");
-void func_002c1200(WmTotalInfo* p) {
+void dk__WM_TOTAL_INFO__dtor(WmTotalInfo* p) asm("dk__WM_TOTAL_INFO__dtor");
+void dk__WM_TOTAL_INFO__dtor(WmTotalInfo* p) {
     WmTiSeqObj* e;
     p->vt = D_00361aa0;
     CACHE_BUFF_Free((void*)p->obj2d.cache_buf);
@@ -141,8 +141,8 @@ void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 typedef void (*VF265)(u8*);
 typedef void (*VF265b)(u8*, u8*);
-void func_002c1320(WmTotalInfo* p) asm("func_002c1320");
-void func_002c1320(WmTotalInfo* p) {
+void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) asm("dk__WM_TOTAL_INFO__dtor_delete");
+void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) {
     p->vt = D_00361aa0;
     func_00170950(p->obj2d.cache_buf);
     D_00361a90 = (D_00361a90 == (u8*)p) ? 0 : D_00361a90;
@@ -447,11 +447,11 @@ extern const u8 R_00375518[9][3] asm("D_00375518") = {
 
 // ---- 002c1a58 from src/anon/batch_w58.cpp
 namespace n002c1a58 {
-void func_002be770(u8*) asm("func_002be770");
+void worldmap__Obj__ctor_2(u8*) asm("worldmap__Obj__ctor_2");
 extern u8 D_00361b20[] asm("D_00361b20");
-void func_002c1a58(WmGumi* p) asm("func_002c1a58");
-void func_002c1a58(WmGumi* p) {
-    func_002be770((u8*)p);
+void worldmap__Gumi__ctor_2(WmGumi* p) asm("worldmap__Gumi__ctor_2");
+void worldmap__Gumi__ctor_2(WmGumi* p) {
+    worldmap__Obj__ctor_2((u8*)p);
     p->state = 0;
     p->vt = D_00361b20;
     p->flags_58c |= 1;
@@ -461,11 +461,11 @@ void func_002c1a58(WmGumi* p) {
 
 // ---- 002c1aa0 from src/anon/batch_w59.cpp
 namespace n002c1aa0 {
-void func_002be770(u8*) asm("func_002be770");
+void worldmap__Obj__ctor_2(u8*) asm("worldmap__Obj__ctor_2");
 extern u8 D_00361b20[] asm("D_00361b20");
 void worldmap__Gumi__ctor(WmGumi* p) asm("worldmap__Gumi__ctor");
 void worldmap__Gumi__ctor(WmGumi* p) {
-    func_002be770((u8*)p);
+    worldmap__Obj__ctor_2((u8*)p);
     p->vt = D_00361b20;
     p->flags_58c |= 1;
     p->state = 0;
@@ -500,7 +500,7 @@ u32 getCourse(void* self) {
 
 // ---- 002c1b60 from src/anon/batch_w61.cpp
 namespace n002c1b60 {
-void func_002c1cb0(u32, u8) asm("func_002c1cb0");
+void worldmap__Gumi__Table__setState(u32, u8) asm("worldmap__Gumi__Table__setState");
 void worldmap__Gumi__setState(WmGumi* p, u8* a) asm("worldmap__Gumi__setState");
 void worldmap__Gumi__setState(WmGumi* p, u8* a) {
     if (*a == 1) goto clr;
@@ -513,7 +513,7 @@ clr:
 set:
     p->flags_108 |= 0x62;
 done:
-    func_002c1cb0((u32)p->bg_ids, *a);
+    worldmap__Gumi__Table__setState((u32)p->bg_ids, *a);
     p->state = *a;
 }
 }  // namespace n002c1b60
@@ -560,8 +560,8 @@ u32 func_002c1c88(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002c1cb0 {
 void dk__BgObj__hideNth(u8) asm("dk__BgObj__hideNth");
 void dk__BgObj__showNth(u8) asm("dk__BgObj__showNth");
-void func_002c1cb0(u8* c, s32 mode) asm("func_002c1cb0");
-void func_002c1cb0(u8* c, s32 mode) {
+void worldmap__Gumi__Table__setState(u8* c, s32 mode) asm("worldmap__Gumi__Table__setState");
+void worldmap__Gumi__Table__setState(u8* c, s32 mode) {
     switch (mode) {
     case 1:
         dk__BgObj__showNth(c[0]);

@@ -1,6 +1,6 @@
 #include "../common/types.h"
 
-u32 func_00136968();
+u32 dk__BGSE__init();
 u32 func_00137fb8();
 u32 func_0013b458();
 u32 dk__COMMAND_DRAW__on();
@@ -12,7 +12,7 @@ u32 dk__LockOn__init();
 u32 func_0014a4f0();
 u32 dk__createFadeTask();
 u32 func_0014d680();
-u32 func_0014d8a8();
+u32 dbuf_get_gif_dma_chan();
 u32 func_0014dfa8();
 u32 dk__LAYER_MAP__on();
 u32 dk__LAYER_MAP__off();
@@ -59,7 +59,7 @@ u32 func_002ba390();
 u32 func_002c2458();
 u32 YS__LANDING__Init();
 u32 func_002f1850();
-u32 func_00136ab8();
+u32 dk__BGM__init();
 u32 dk__TREASURE_INFO__on();
 u32 dk__TREASURE_INFO__off();
 u32 func_0014a470();

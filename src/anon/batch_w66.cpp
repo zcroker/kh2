@@ -50,7 +50,7 @@ void func_0014e0d8(void);
 struct S32b968 { u8 pad[28]; s32 f28; };
 extern S32b968 D_0032b968;
 extern char D_00369f50[];
-void func_00168548(char*, s32, s32);
+void YS__FILE__ReadBackReserved(char*, s32, s32);
 s32 func_001688b8(void);
 void func_00102448(u32, s32);
 void func_003058a0(s32, s32);
@@ -62,7 +62,7 @@ struct E10a { u32 f0; u32 f4; u32 f8; u32 pad; u8 v16[64]; u8 v80[64]; u8 v144[6
 extern u32 D_0033cc68;
 extern E10a* D_0033cc70;
 void func_0011d740(u32, void*, void*, u32, void*, void*, u32, u32);
-void func_0010a4d0(void);  // 0010a4d0: moved to src/anon/unit_00109c30.cpp
+void vu1draw_flush_shadow_queue(void);  // 0010a4d0: moved to src/anon/unit_00109c30.cpp
 // ---- 0010b568
 void kn__PositionBuffer__entry(u8*, Vq*);
 void kn__PositionBuffer__invalidate(u8* a, Vq* b, f32 r) asm("_Z30kn__PositionBuffer__invalidatejjjj");
@@ -102,8 +102,8 @@ void func_001586b8(void);
 void func_00159700(void);
 // 00178100: moved to src/yasui/libys/player.cpp
 // ---- 00187a18
-u8* func_00187ab8(u32, u32);
-u8* func_00187b30(u32);
+u8* YS__ACT__TABLE__search(u32, u32);
+u8* YS__ACT__TABLE__find_free(u32);
 struct S187 { u32 f0; s16 lo; s16 hi; s16 d; u16 v[11]; };
 // Finds (or allocates) a record and fills it.
 // 00187a18: moved to src/anon/unit_00185d10.cpp
@@ -124,7 +124,7 @@ u32 YS__OBJ__search_collision(u32, u32, s32);
 void YS__COLLISION__set(S18b*, u32, u32);
 s32 state_dispatch_0_1_3(S18b*, S18b*);  // state_dispatch_0_1_3
 extern u32 D_0034e948;
-s32 func_0018bd50(u32 a, u32 b);  // 0x0018bd50: definition moved into src/yasui/libys/npc.cpp
+s32 npc_collides_with_player(u32 a, u32 b);  // 0x0018bd50: definition moved into src/yasui/libys/npc.cpp
 
 // ---- 00192a80
 s32 YS__MESSAGE__is_control_code(u8*, s32);  // is_byte_lt25
@@ -358,6 +358,6 @@ struct Obj322 : Base31 {
 
 extern "C" {
 void func_001e2898(Obj1e2* p);  // 0x001e2898: definition moved into src/anon/unit_001e0cb8.cpp
-void func_0031cf88(Obj31c* p);  // 0x0031cf88: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__GAUGE_ENEMY__dtor(Obj31c* p);  // 0x0031cf88: definition moved into src/anon/unit_0031b9e0.cpp
 void Tz__MenuObj__dtor(Obj322* p);  // 0x00322be0: definition moved into src/anon/unit_00321728.cpp
 }

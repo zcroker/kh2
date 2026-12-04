@@ -29,7 +29,7 @@ u8* func_0016f6a0(u32, s32) asm("func_0016f6a0");
 void YS__PARTY__set_weapon(u8*, u8*, s32) asm("YS__PARTY__set_weapon");
 
 // Constructor: registers in the 2-slot table and attaches child parts.
-void func_0017d968(u8* p, u32 a, u32 b) {
+void YS__FRIEND__ctor_base(u8* p, u32 a, u32 b) {
     s32 i = 0;
     YS__PARTY__ctor_b(p, a, 1, b);
     YS_FRIEND(p)->field_b38 = 0;
@@ -128,14 +128,14 @@ u32 YS__FRIEND___OVR__destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0017dc38: virtual (FRIEND vtable): release the friend's slot, effects and target (never written before)
 namespace f_dc38 {
-void func_0013dde8(s32) asm("func_0013dde8");
+void gauge_global_clear_obj(s32) asm("gauge_global_clear_obj");
 void func_0017de70(u8*) asm("func_0017de70");
 void func_001dc818(void*) asm("func_001dc818");
 void YS__PARTY___OVR_leave_req(u8*) asm("YS__PARTY___OVR_leave_req");
 
 void func_0017dc38(u8* o) asm("func_0017dc38");
 void func_0017dc38(u8* o) {
-    func_0013dde8(YS_FRIEND(o)->slot + 1);
+    gauge_global_clear_obj(YS_FRIEND(o)->slot + 1);
     if (YS_FRIEND(o)->flags_7f8 & 4) func_0017de70(o);
     void* p = (void*)YS_FRIEND(o)->pax;
     if (p) {
@@ -897,7 +897,7 @@ namespace f23 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 func_0017df58(...) asm("func_0017df58");
 
-u32 func_0017e6d8() {
+u32 friend_exists_any() {
     u32 s0 = 0u;
     u32 t6;
     do {

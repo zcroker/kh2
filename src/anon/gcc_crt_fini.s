@@ -18,7 +18,7 @@
 func_003197ac:
 	daddiu	$29,$29,-48
 	sd	$31,40($29)
-	jal	func_001002b0
+	jal	__do_global_dtors_aux
 	nop
 	ld	$31,40($29)
 	jr	$31

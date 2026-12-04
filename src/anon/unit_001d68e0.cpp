@@ -27,13 +27,13 @@ void YS__INDICATION__init_field(BD_VALUE* bd) { YS__FIELD_COMMAND__init_field(bd
 namespace n001d68f8 {
 u32 YS__FIELD_COMMAND__init_area(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__FIELD_COMMAND__init_area");
 u32 YS__INDICATION__init_area(u32) asm("YS__INDICATION__init_area");
-u32 func_001d6a80(u32) asm("func_001d6a80");
+u32 YS__INDICATION__release_lockon(u32) asm("YS__INDICATION__release_lockon");
 u32 YS__INDICATION__init_area(u32 a0) asm("YS__INDICATION__init_area");
 u32 YS__INDICATION__init_area(u32 a0) {
     u32 s0 = a0;
     ((YsIndication*)a0)->flags = 0;
     ((YsIndication*)a0)->player = 0;
-    ((u32(*)(u32))func_001d6a80)(a0);
+    ((u32(*)(u32))YS__INDICATION__release_lockon)(a0);
     u32 v0 = ((u32(*)(u32))YS__FIELD_COMMAND__init_area)(s0);
     ((YsIndication*)s0)->counter = 15;
     return v0;
@@ -63,14 +63,14 @@ void YS__INDICATION__start(YsIndication* o, YsIndPlayer* p) {
 namespace n001d69d0 {
 void func_001d6a28(u8*) asm("func_001d6a28");
 void func_0019ca20(u8*) asm("func_0019ca20");
-void func_0013dde8(s32) asm("func_0013dde8");
+void gauge_global_clear_obj(s32) asm("gauge_global_clear_obj");
 void YS__FIELD_COMMAND__reset_special_command(u8*) asm("YS__FIELD_COMMAND__reset_special_command");
 extern u32 D_003527e0 asm("D_003527e0");
 void YS__INDICATION__end(YsIndication* p) asm("YS__INDICATION__end");
 void YS__INDICATION__end(YsIndication* p) {
     func_001d6a28((u8*)p);
     func_0019ca20(p->lockon);
-    if (p->player->sheet) func_0013dde8(0);
+    if (p->player->sheet) gauge_global_clear_obj(0);
     YS__FIELD_COMMAND__reset_special_command((u8*)p);
     *(u32*)&p->player = 0;
     D_003527e0 = 0;
@@ -82,7 +82,7 @@ namespace n001d6a28 {
 void func_001d6a28(u32 a0) asm("func_001d6a28");
 void func_001d6a28(u32 a0) {
     YsIndication* s16 = (YsIndication*)a0;
-    func_0019d720((u32)s16->field_9f8);
+    recom_release_and_init((u32)s16->field_9f8);
 
     s16->flags_a18 = s16->flags_a18 & ~1u;
     s16->flags_20 = s16->flags_20 | 1u;
@@ -95,9 +95,9 @@ void func_001d6a28(u32 a0) {
 namespace n001d6a80 {
 u32 YS__LOCKON__release(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__LOCKON__release");
 u32 func_001d6a28(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_001d6a28");
-u32 func_001d6a80(u32) asm("func_001d6a80");
-u32 func_001d6a80(u32 a0) asm("func_001d6a80");
-u32 func_001d6a80(u32 a0) {
+u32 YS__INDICATION__release_lockon(u32) asm("YS__INDICATION__release_lockon");
+u32 YS__INDICATION__release_lockon(u32 a0) asm("YS__INDICATION__release_lockon");
+u32 YS__INDICATION__release_lockon(u32 a0) {
     u32 s0 = a0;
     ((u32(*)(u32))YS__LOCKON__release)((u32)((YsIndication*)a0)->lockon);
     return ((u32(*)(u32))func_001d6a28)(s0);
@@ -192,13 +192,13 @@ u32 func_001d6c48() { return D_003527e0; }
 
 // 001d6c58 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d6c58 {
-u32 func_001d6a80(...) asm("func_001d6a80");
+u32 YS__INDICATION__release_lockon(...) asm("YS__INDICATION__release_lockon");
 extern YsIndication* D_003527e0 asm("D_003527e0");
 void func_001d6c58(void) asm("func_001d6c58");
 void func_001d6c58(void) {
     YsIndication* t6 = D_003527e0;
     if (t6 != 0u) {
-        func_001d6a80(t6);
+        YS__INDICATION__release_lockon(t6);
     }
 }
 } // n001d6c58
@@ -245,8 +245,8 @@ W2361Ent* YS__SUMMON_TABLE__Each(W2361Ent* e) {
 namespace n001d6d00 {
 extern YsSummonTable* D_01d5ba98 asm("D_01d5ba98");
 u16* YS__SUMMON_TABLE__Each(u16*) asm("YS__SUMMON_TABLE__Each");
-s32 func_001d6d00(u32 id) asm("func_001d6d00");
-s32 func_001d6d00(u32 id) {
+s32 YS__SUMMON_TABLE__find_index(u32 id) asm("YS__SUMMON_TABLE__find_index");
+s32 YS__SUMMON_TABLE__find_index(u32 id) {
     u16* e = 0;
     while ((e = YS__SUMMON_TABLE__Each(e))) {
         if (*e == id) return (YsSummonEnt*)e - D_01d5ba98->e + 1;
@@ -316,8 +316,8 @@ void YS__SUMMON_TABLE__read(u8* p) {
 namespace n001d6e60 {
 extern YsSummonTable* D_01d5ba98 asm("D_01d5ba98");
 void YS__SUMMON_TABLE__MakeList(u16*) asm("YS__SUMMON_TABLE__MakeList");
-int func_001d6e60(void) asm("func_001d6e60");
-int func_001d6e60(void) {
+int YS__SUMMON_TABLE__has_any(void) asm("YS__SUMMON_TABLE__has_any");
+int YS__SUMMON_TABLE__has_any(void) {
     u16 buf[(u32)D_01d5ba98->count + 1];
     YS__SUMMON_TABLE__MakeList(buf);
     return buf[0] != 0;
@@ -346,8 +346,8 @@ void func_001d7000(u8, u8*) asm("func_001d7000");
 void YS__LEVELUP__ShowEffectDrive(u32) asm("YS__LEVELUP__ShowEffectDrive");
 extern u8 D_0032e020[] asm("D_0032e020");
 extern u32 D_0034e948 asm("D_0034e948");
-void func_001d6f28(s32 n) asm("func_001d6f28");
-void func_001d6f28(s32 n) {
+void YS__SUMMON_LEVEL__add_exp(s32 n) asm("YS__SUMMON_LEVEL__add_exp");
+void YS__SUMMON_LEVEL__add_exp(s32 n) {
     if (n <= 0) return;
     if (YS__MISSION__IsNoExp()) return;
     YsSaveData* g = (YsSaveData*)D_0032e020;

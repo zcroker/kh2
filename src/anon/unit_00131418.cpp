@@ -326,9 +326,9 @@ void func_001320a8(void) asm("func_001320a8");
 s32 func_002fd188(void (*)(void)) asm("func_002fd188");
 /*TARGET 001319d8*/
 /* Desaturate an RGBA colour: t >= 1 gives grey (YIQ luma), t < 1 blends towards the original. */
-u32 func_001319d8(u32 c, f32 t) asm("func_001319d8");
+u32 color_to_gray(u32 c, f32 t) asm("color_to_gray");
 /* Desaturate an RGBA colour: t >= 1 gives grey (YIQ luma), t < 1 blends towards the original. */
-u32 func_001319d8(u32 c, f32 t) {
+u32 color_to_gray(u32 c, f32 t) {
     if (!D_003b8a90) {
         CVec r0(0.299f, 0.587f, 0.114f, 0.0f);
         CVec r1(0.596f, -0.274f, -0.322f, 0.0f);
@@ -370,12 +370,12 @@ u32 func_001319d8(u32 c, f32 t) {
 namespace n00131da8 {
 struct U0_Node { s16 type; u16 flags; u32 count; u32 offs[6]; u32 valOff; };
 // obj_get_sub_ptr_by12
-u32 func_001319d8(u32, f32) asm("func_001319d8");
+u32 color_to_gray(u32, f32) asm("color_to_gray");
 /*TARGET 00131da8*/
 // 0x001214c0: definition moved into src/anon/unit_00120520.cpp
-void func_00131da8(U0_Node* n) asm("func_00131da8");
+void color_tree_to_gray(U0_Node* n) asm("color_tree_to_gray");
 // 0x001214c0: definition moved into src/anon/unit_00120520.cpp
-void func_00131da8(U0_Node* n) {
+void color_tree_to_gray(U0_Node* n) {
     u32 i;
     s16 t;
     if (n->flags & 1) return;
@@ -384,11 +384,11 @@ void func_00131da8(U0_Node* n) {
     if (t != -1) {
         if (t == 0) {
         u32* v = (u32*)((u8*)n + n->valOff);
-        for (i = 0; i < n->count; i++, v++) *v = func_001319d8(*v, 1.0f);
+        for (i = 0; i < n->count; i++, v++) *v = color_to_gray(*v, 1.0f);
         }
     } else {
         u32* o = n->offs;
-        for (i = 0; i < n->count; i++, o++) func_00131da8((U0_Node*)((u8*)n + *o));
+        for (i = 0; i < n->count; i++, o++) color_tree_to_gray((U0_Node*)((u8*)n + *o));
     }
 }
 }  // namespace n00131da8
@@ -399,9 +399,9 @@ namespace n00131e80 {
 // --------------------
 struct E131e80 { u8 pad[0x74]; u32 ptr; u8 pad78[0x18]; };
 struct N131e80 { s16 type; u16 done; u32 nkids; s32 last; u8 padc[8]; u32 tbl; };
-N131e80* Reloc131e80(N131e80* n) asm("func_00131e80");
+N131e80* Reloc131e80(N131e80* n) asm("color_tree_relocate");
 /*TARGET 00131e80*/
-N131e80* Reloc131e80(N131e80* n) asm("func_00131e80");
+N131e80* Reloc131e80(N131e80* n) asm("color_tree_relocate");
 N131e80* Reloc131e80(N131e80* n)
 {
     s16 t = n->type;
@@ -782,8 +782,8 @@ s32 kn__AnimationWork__getSync(void* self) { return (s32)((U131418_AnimationWork
 // 00132368 (was src/anon/misc_1.cpp)
 namespace n00132368 {
 /*TARGET 00132368*/
-void func_00132368(void* self, s32 v) asm("_Z13func_00132368Pvi");
-void func_00132368(void* self, s32 v) { ((U131418_AnimationWork*)self)->field_20 = v; }
+void kn__AnimationWork__setSync(void* self, s32 v) asm("_Z26kn__AnimationWork__setSyncPvi");
+void kn__AnimationWork__setSync(void* self, s32 v) { ((U131418_AnimationWork*)self)->field_20 = v; }
 }  // namespace n00132368
 
 // 00132370 (was src/anon/tiny_auto80_queue.cpp)
@@ -809,11 +809,11 @@ namespace n00132390 {
 // 0x00127de8: definition moved into src/anon/unit_00127a88.cpp
 
 // Walks the list from a (up to b) and returns the first node whose virtual test accepts.
-void* func_00132390(void* a, void* b, u32 c, u32 d, u32 e) asm("func_00132390");
+void* kn__AnimationWork__findMatch(void* a, void* b, u32 c, u32 d, u32 e) asm("kn__AnimationWork__findMatch");
 // 0x00127de8: definition moved into src/anon/unit_00127a88.cpp
 
 // Walks the list from a (up to b) and returns the first node whose virtual test accepts.
-void* func_00132390(void* a, void* b, u32 c, u32 d, u32 e) {
+void* kn__AnimationWork__findMatch(void* a, void* b, u32 c, u32 d, u32 e) {
     for (; a && a != b; a = (void*)((U131418_AnimationWork*)a)->next) {
         if ((*(s32 (**)(void*, u32, u32, u32))(*(u8**)a + 12))(a, c, d, e)) return a;
     }
@@ -939,7 +939,7 @@ void kn__TEXAnmWork__dtor_delete(void* p) {
 // 001325c8 (was src/anon/batch_w2437.cpp)
 namespace n001325c8 {
 struct T2437Tbl { u8 pad[8]; u16 lo; u16 hi; u16 n; u16 pad2; u8 pad3[8]; s32 off; };
-T2437Tbl* func_00132c68(s32) asm("func_00132c68");
+T2437Tbl* kn__TEXAnmWork__getChunkData(s32) asm("kn__TEXAnmWork__getChunkData");
 /*TARGET 001325c8*/
 // The shared fail block sits in the mask == 0 arm, so that arm's compare falls into it
 // (bnez -> out, b fail), and the two failure tests of the mask arm are separate gotos.
@@ -947,7 +947,7 @@ s32 kn__TEXAnmWork__getSequenceNo(s32 a0, u32 mask, u32 id) asm("kn__TEXAnmWork_
 // The shared fail block sits in the mask == 0 arm, so that arm's compare falls into it
 // (bnez -> out, b fail), and the two failure tests of the mask arm are separate gotos.
 s32 kn__TEXAnmWork__getSequenceNo(s32 a0, u32 mask, u32 id) {
-    T2437Tbl* t = func_00132c68(a0);
+    T2437Tbl* t = kn__TEXAnmWork__getChunkData(a0);
     s32 r = -1;
     u32 v;
     if (t) {
@@ -976,12 +976,12 @@ namespace n00132678 {
 struct H { u8 pad[28]; s32 tab; u8 pad2[4]; u32 id; };
 struct O { u8 pad[628]; u8* cur; };
 void kn__AnimationWork__setData(O*, s32) asm("_Z26kn__AnimationWork__setDataPvi");
-H* func_00132c68(O*) asm("func_00132c68");
+H* kn__TEXAnmWork__getChunkData(O*) asm("kn__TEXAnmWork__getChunkData");
 s32 kn__TEXAnmWork__getSequenceNo(O*, u32, u32) asm("kn__TEXAnmWork__getSequenceNo");
 void func_00132678(O* o, s32 v) asm("func_00132678");
 void func_00132678(O* o, s32 v) {
     kn__AnimationWork__setData(o, v);
-    H* h = func_00132c68(o);
+    H* h = kn__TEXAnmWork__getChunkData(o);
     s32 i = kn__TEXAnmWork__getSequenceNo(o, 0, h->id);
     if (i >= 0) o->cur = (u8*)h + ((s32*)((u8*)h + h->tab))[i];
 }
@@ -1018,8 +1018,8 @@ struct Obj132 {
 };
 u32 kn__vrand_range(u32, u32) asm("kn__vrand_range");
 /*TARGET 00132720*/
-void func_00132720(Obj132* p, Snd132* s) asm("func_00132720");
-void func_00132720(Obj132* p, Snd132* s) {
+void kn__TEXAnmWork__setCurrentSequence(Obj132* p, Snd132* s) asm("kn__TEXAnmWork__setCurrentSequence");
+void kn__TEXAnmWork__setCurrentSequence(Obj132* p, Snd132* s) {
     if (p->cur != s) {
         if (s) {
             p->flags.v |= 1;
@@ -1036,15 +1036,15 @@ void func_00132720(Obj132* p, Snd132* s) {
 namespace n001327b0 {
 struct H { u8 pad[28]; s32 tab; };
 struct O;
-H* func_00132c68(O*) asm("func_00132c68");
+H* kn__TEXAnmWork__getChunkData(O*) asm("kn__TEXAnmWork__getChunkData");
 s32 kn__TEXAnmWork__getSequenceNo(O*, u32, u32) asm("kn__TEXAnmWork__getSequenceNo");
-void func_00132720(O*, u8*) asm("func_00132720");
+void kn__TEXAnmWork__setCurrentSequence(O*, u8*) asm("kn__TEXAnmWork__setCurrentSequence");
 void func_001327b0(O* o, u32 m, u32 id) asm("func_001327b0");
 void func_001327b0(O* o, u32 m, u32 id) {
-    H* h = func_00132c68(o);
+    H* h = kn__TEXAnmWork__getChunkData(o);
     if (h) {
         s32 i = kn__TEXAnmWork__getSequenceNo(o, m, id);
-        if (i >= 0) func_00132720(o, (u8*)h + ((s32*)((u8*)h + h->tab))[i]);
+        if (i >= 0) kn__TEXAnmWork__setCurrentSequence(o, (u8*)h + ((s32*)((u8*)h + h->tab))[i]);
     }
 }
 }  // namespace
@@ -1057,8 +1057,8 @@ struct Obj850 {
     u8 pad0[0x14]; u32 flags; f32 speed; u8 pad1[4]; Obj850* link;
     u8 pad2[0x274 - 0x24]; s32 f274; u8* base; K850* cur; f32 dur; f32 time;
 };
-Anim850* func_00132c68(Obj850*) asm("func_00132c68");
-void func_00132720(Obj850*, s32) asm("func_00132720");
+Anim850* kn__TEXAnmWork__getChunkData(Obj850*) asm("kn__TEXAnmWork__getChunkData");
+void kn__TEXAnmWork__setCurrentSequence(Obj850*, s32) asm("kn__TEXAnmWork__setCurrentSequence");
 u32 kn__vrand_range(u16, s32) asm("kn__vrand_range");
 /*TARGET 00132850*/
 // Advance an object's key-frame cursor by dt * speed. A linked object copies
@@ -1075,9 +1075,9 @@ void kn__TEXAnmWork__play(Obj850* o, f32 dt) asm("kn__TEXAnmWork__play");
 // the original's aligned loop head (the goto loop has no loop notes, so the
 // li 2/li 3 constants stay in the loop as in the original).
 void kn__TEXAnmWork__play(Obj850* o, f32 dt) {
-    Anim850* a = func_00132c68(o);
+    Anim850* a = kn__TEXAnmWork__getChunkData(o);
     if (a == 0) return;
-    if (!(o->flags & 4)) func_00132720(o, o->f274);
+    if (!(o->flags & 4)) kn__TEXAnmWork__setCurrentSequence(o, o->f274);
     else o->flags &= ~4;
     Obj850* l = o->link;
     if (l != 0) {
@@ -1148,12 +1148,12 @@ void func_00132a60(O* o) { o->b = 0; o->a = 0; }
 
 // 00132a70 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00132a70 {
-extern "C" u32 func_00132c68(...);
+extern "C" u32 kn__TEXAnmWork__getChunkData(...);
 /*TARGET 00132a70*/
 u32 kn__TEXAnmWork__isBusy(u32 a0) asm("_Z22kn__TEXAnmWork__isBusyj");
 u32 kn__TEXAnmWork__isBusy(u32 a0) {
     u32 s0 = a0;
-    u32 v0 = func_00132c68(a0);
+    u32 v0 = kn__TEXAnmWork__getChunkData(a0);
     s32 r14 = 1;
     if (v0 == 0u) goto ZERO;
     if ((u32)((U131418_TEXAnmWork*)s0)->field_27c != 0u) goto RET;
@@ -1170,14 +1170,14 @@ struct W1575Hdr { u16 f0, f2, f4, f6, lo, hi, max, fe, f10, f12, f14, f16; s32 o
 struct W1575Obj { u8 pad[8]; s32 f8; };
 // Compare two resources: same header fields and the same set of valid table entries.
 s32 kn__AnimationWork__getType(W1575Obj*) asm("kn__AnimationWork__getType");
-W1575Hdr* func_00132c68(W1575Obj*) asm("func_00132c68");
+W1575Hdr* kn__TEXAnmWork__getChunkData(W1575Obj*) asm("kn__TEXAnmWork__getChunkData");
 /*TARGET 00132ab0*/
 s32 kn__TEXAnmWork__isSameTarget(W1575Obj* a, W1575Obj* b) asm("kn__TEXAnmWork__isSameTarget");
 s32 kn__TEXAnmWork__isSameTarget(W1575Obj* a, W1575Obj* b) {
     if (a == b) return 1;
     if (a->f8 != kn__AnimationWork__getType(b)) return 0;
-    W1575Hdr* x = func_00132c68(a);
-    W1575Hdr* y = func_00132c68(b);
+    W1575Hdr* x = kn__TEXAnmWork__getChunkData(a);
+    W1575Hdr* y = kn__TEXAnmWork__getChunkData(b);
     if (!x) return 0;
     if (!y) return 0;
     if (x->f0 != y->f0) return 0;
@@ -1209,8 +1209,8 @@ s32 kn__TEXAnmWork__isSameTarget(W1575Obj* a, W1575Obj* b) {
 namespace n00132c68 {
 u32 kn__Chunk__getData(...) asm("kn__Chunk__getData");
 /*TARGET 00132c68*/
-extern "C" u32 func_00132c68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);
-u32 func_00132c68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+extern "C" u32 kn__TEXAnmWork__getChunkData(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);
+u32 kn__TEXAnmWork__getChunkData(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r2 = 0u;
     r15 = ((U131418_AnimationWork*)r4)->chunk;
@@ -1257,12 +1257,12 @@ void kn__TEXAnmWork__swap(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00132cd0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00132cd0 {
-extern "C" u32 func_00132c68(...);
+extern "C" u32 kn__TEXAnmWork__getChunkData(...);
 /*TARGET 00132cd0*/
 u32 kn__TEXAnmWork__getX(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20kn__TEXAnmWork__getXjjjjjjjj");
 u32 kn__TEXAnmWork__getX(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r2 = ((u32(*)())func_00132c68)();
+    r2 = ((u32(*)())kn__TEXAnmWork__getChunkData)();
     r15 = (u32)((s32)0u + (-1));
     if (r2 != 0u) {
         r15 = (u32)((U131418_TexAnmData*)r2)->field_10;
@@ -1274,12 +1274,12 @@ u32 kn__TEXAnmWork__getX(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 
 // 00132d00 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00132d00 {
-extern "C" u32 func_00132c68(...);
+extern "C" u32 kn__TEXAnmWork__getChunkData(...);
 /*TARGET 00132d00*/
 u32 kn__TEXAnmWork__getY(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20kn__TEXAnmWork__getYjjjjjjjj");
 u32 kn__TEXAnmWork__getY(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r2 = ((u32(*)())func_00132c68)();
+    r2 = ((u32(*)())kn__TEXAnmWork__getChunkData)();
     r15 = (u32)((s32)0u + (-1));
     if (r2 != 0u) {
         r15 = (u32)((U131418_TexAnmData*)r2)->field_12;
@@ -1291,12 +1291,12 @@ u32 kn__TEXAnmWork__getY(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 
 // 00132d30 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00132d30 {
-extern "C" u32 func_00132c68(...);
+extern "C" u32 kn__TEXAnmWork__getChunkData(...);
 /*TARGET 00132d30*/
 u32 kn__TEXAnmWork__getW(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20kn__TEXAnmWork__getWjjjjjjjj");
 u32 kn__TEXAnmWork__getW(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r2 = ((u32(*)())func_00132c68)();
+    r2 = ((u32(*)())kn__TEXAnmWork__getChunkData)();
     r15 = (u32)((s32)0u + (-1));
     if (r2 != 0u) {
         r15 = (u32)((U131418_TexAnmData*)r2)->field_14;
@@ -1308,12 +1308,12 @@ u32 kn__TEXAnmWork__getW(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 
 // 00132d60 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00132d60 {
-extern "C" u32 func_00132c68(...);
+extern "C" u32 kn__TEXAnmWork__getChunkData(...);
 /*TARGET 00132d60*/
 u32 kn__TEXAnmWork__getH(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20kn__TEXAnmWork__getHjjjjjjjj");
 u32 kn__TEXAnmWork__getH(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r2 = ((u32(*)())func_00132c68)();
+    r2 = ((u32(*)())kn__TEXAnmWork__getChunkData)();
     r15 = (u32)((s32)0u + (-1));
     if (r2 != 0u) {
         r15 = (u32)((U131418_TexAnmData*)r2)->field_16;
@@ -1327,11 +1327,11 @@ u32 kn__TEXAnmWork__getH(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 namespace n00132d90 {
 typedef struct H6 { u8 pad[6]; u16 x6; u8 pad2[0x14 - 8]; u16 x14; u16 x16; u8 pad3[8]; s32 x20; } H6;
 typedef struct O6 { u8 pad[0x27c]; u16* t; } O6;
-H6* func_00132c68(O6*) asm("func_00132c68");
+H6* kn__TEXAnmWork__getChunkData(O6*) asm("kn__TEXAnmWork__getChunkData");
 /*TARGET 00132d90*/
 u8* kn__TEXAnmWork__getPixelData(O6* o, s32 i) asm("kn__TEXAnmWork__getPixelData");
 u8* kn__TEXAnmWork__getPixelData(O6* o, s32 i) {
-    register H6* h asm("$10") = func_00132c68(o);
+    register H6* h asm("$10") = kn__TEXAnmWork__getChunkData(o);
     u8* r = 0;
     if (h) {
         u16* t;
@@ -1352,20 +1352,20 @@ void func_00132e18(O* o) { o->flags |= 2; }
 // 00132e28 (was src/anon/batch_w56.cpp)
 namespace n00132e28 {
 // 00132e28: look up an entry, flag the owner and hand the entry's data to 00132720
-u8* func_00132c68(void*, u32) asm("func_00132c68");
+u8* kn__TEXAnmWork__getChunkData(void*, u32) asm("kn__TEXAnmWork__getChunkData");
 s32 kn__TEXAnmWork__getSequenceNo(void*, s32, u32) asm("kn__TEXAnmWork__getSequenceNo");
-void func_00132720(void*, u8*) asm("func_00132720");
+void kn__TEXAnmWork__setCurrentSequence(void*, u8*) asm("kn__TEXAnmWork__setCurrentSequence");
 /*TARGET 00132e28*/
 void kn__TEXAnmWork__set(u8* a, u32 b) asm("kn__TEXAnmWork__set");
 void kn__TEXAnmWork__set(u8* a, u32 b)
 {
-    u8* h = func_00132c68(a, b);
+    u8* h = kn__TEXAnmWork__getChunkData(a, b);
     if (h) {
         s32 i = kn__TEXAnmWork__getSequenceNo(a, 0xffff, b);
         if (i >= 0) {
             u8* t = h + *(u32*)(h + (u32)((U131418_TexAnmData*)h)->seq_tab + i * 4);
             ((U131418_AnimationWork*)a)->flags |= 4;
-            func_00132720(a, t);
+            kn__TEXAnmWork__setCurrentSequence(a, t);
         }
     }
 }
@@ -1376,12 +1376,12 @@ namespace n00132ec0 {
 // 0x0011c828: definition moved into src/anon/unit_0011c128.cpp
 
 // ---- 00132ec0
-u8* func_00132c68(u8*, u32) asm("func_00132c68");
+u8* kn__TEXAnmWork__getChunkData(u8*, u32) asm("kn__TEXAnmWork__getChunkData");
 s32 kn__TEXAnmWork__getSequenceNo(u8*, u32, u32) asm("kn__TEXAnmWork__getSequenceNo");
 /*TARGET 00132ec0*/
 void kn__TEXAnmWork__setDefaultSequence(u8* p, u32 id) asm("kn__TEXAnmWork__setDefaultSequence");
 void kn__TEXAnmWork__setDefaultSequence(u8* p, u32 id) {
-    u8* d = func_00132c68(p, id);
+    u8* d = kn__TEXAnmWork__getChunkData(p, id);
     if (d) {
         s32 i = kn__TEXAnmWork__getSequenceNo(p, 0xffff, id);
         if (i >= 0) {
@@ -1394,12 +1394,12 @@ void kn__TEXAnmWork__setDefaultSequence(u8* p, u32 id) {
 
 // 00132f38 (was src/anon/batch_w45.cpp)
 namespace n00132f38 {
-u8* func_00132c68(u8*) asm("func_00132c68");
+u8* kn__TEXAnmWork__getChunkData(u8*) asm("kn__TEXAnmWork__getChunkData");
 s32 kn__TEXAnmWork__getSequenceNo(u8*, u32, u32) asm("kn__TEXAnmWork__getSequenceNo");
 /*TARGET 00132f38*/
 void kn__TEXAnmWork__resetDefaultSequence(u8* a0) asm("kn__TEXAnmWork__resetDefaultSequence");
 void kn__TEXAnmWork__resetDefaultSequence(u8* a0) {
-    u8* v = func_00132c68(a0);
+    u8* v = kn__TEXAnmWork__getChunkData(a0);
     s32 r = kn__TEXAnmWork__getSequenceNo(a0, 0, ((U131418_TexAnmData*)v)->field_24);
     if (r >= 0) {
         ((U131418_TEXAnmWork*)a0)->default_seq = v + *(s32*)(v + ((U131418_TexAnmData*)v)->seq_tab + r * 4);
@@ -1413,7 +1413,7 @@ namespace n00132f98 {
 // Walks a list and collects (counts) the active entries with the given id/owner.
 s32 kn__AnimationWork__getType(u8*) asm("kn__AnimationWork__getType");
 // get_field8
-u8* func_00132c68(u8*) asm("func_00132c68");
+u8* kn__TEXAnmWork__getChunkData(u8*) asm("kn__TEXAnmWork__getChunkData");
 u8* func_00132350(u8*) asm("func_00132350");
 /*TARGET 00132f98*/
 s32 kn__TEXAnmWork__getActiveTEXAnmWork(u8* p, u32 id, u8** out, u32, u8* owner) asm("kn__TEXAnmWork__getActiveTEXAnmWork");
@@ -1421,7 +1421,7 @@ s32 kn__TEXAnmWork__getActiveTEXAnmWork(u8* p, u32 id, u8** out, u32, u8* owner)
     s32 n = 0;
     if (p) do {
         if (kn__AnimationWork__getType(p) == 1) {  // get_field8
-            u8* d = func_00132c68(p);
+            u8* d = kn__TEXAnmWork__getChunkData(p);
             if ((!owner || (u8*)((U131418_AnimationWork*)p)->owner == owner) && d && ((U131418_TexAnmData*)d)->id == id && ((U131418_TEXAnmWork*)p)->field_27c) {
                 if (out) out[n] = p;
                 n++;
@@ -1545,10 +1545,10 @@ void kn__UVScrollWork__dtor_delete(void** p) {
 // 00133260 (was unwritten gap)
 namespace n00133260 {
 struct O;
-u32* func_001333c8(O*) asm("func_001333c8");
+u32* kn__UVScrollWork__getChunkData(O*) asm("kn__UVScrollWork__getChunkData");
 s32 func_00133260(O* o, s32 k, u32 m, u32 v) asm("func_00133260");
 s32 func_00133260(O* o, s32 k, u32 m, u32 v) {
-    u32* p = func_001333c8(o);
+    u32* p = kn__UVScrollWork__getChunkData(o);
     if (k == 2 && p) {
         if ((*p & m) == v) return 1;
     }
@@ -1574,11 +1574,11 @@ struct W1784O1 {
     s32 ix;       /* 0x24 */
     s32 iy;       /* 0x28 */
 };
-W1784V3* func_001333c8(W1784O1*) asm("func_001333c8");
+W1784V3* kn__UVScrollWork__getChunkData(W1784O1*) asm("kn__UVScrollWork__getChunkData");
 /*TARGET 001332e8*/
 void kn__UVScrollWork__play(W1784O1* o, f32 dt) asm("kn__UVScrollWork__play");
 void kn__UVScrollWork__play(W1784O1* o, f32 dt) {
-    W1784V3* v = func_001333c8(o);
+    W1784V3* v = kn__UVScrollWork__getChunkData(o);
     if (v) {
         u32 a = o->b0;
         if (!o->b1) {
@@ -1614,8 +1614,8 @@ s32 func_001333a8(O* o) {
 namespace n001333c8 {
 u32 kn__Chunk__getData(...) asm("kn__Chunk__getData");
 /*TARGET 001333c8*/
-u32 func_001333c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001333c8jjjjjjjj");
-u32 func_001333c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 kn__UVScrollWork__getChunkData(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z30kn__UVScrollWork__getChunkDatajjjjjjjj");
+u32 kn__UVScrollWork__getChunkData(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r2 = 0u;
     r15 = ((U131418_AnimationWork*)r4)->chunk;
@@ -1645,8 +1645,8 @@ namespace n001334a8 {
 // 0x001243f8: definition moved into src/anon/unit_00123990.cpp
 u32 __fixunssfsi(f32) asm("__fixunssfsi");
 /*TARGET 001334a8*/
-u32 func_001334a8(u8* p, u32 a, u32 b) asm("func_001334a8");
-u32 func_001334a8(u8* p, u32 a, u32 b)
+u32 kn__UVScrollWork__calcOffset(u8* p, u32 a, u32 b) asm("kn__UVScrollWork__calcOffset");
+u32 kn__UVScrollWork__calcOffset(u8* p, u32 a, u32 b)
 {
     f32 r = (f32)a / (f32)b;
     return (__fixunssfsi((f32)((U131418_UVScrollWork*)p)->field_28 * r) >> 16) & 0xfff;
@@ -1666,10 +1666,10 @@ u32 kn__Vif1PacketBuffer__releasePacketBuffer(u32, u32, u32, u32) asm("_Z41kn__V
 /*TARGET 00133570*/
 // 0x00127e88: definition moved into src/anon/unit_00127a88.cpp
 
-u32 func_00133570(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00133570jjjj");
+u32 kn__Vif1PacketBuffer__ctor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26kn__Vif1PacketBuffer__ctorjjjj");
 // 0x00127e88: definition moved into src/anon/unit_00127a88.cpp
 
-u32 func_00133570(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn__Vif1PacketBuffer__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
     return kn__Vif1PacketBuffer__releasePacketBuffer(a0, a1, a2, a3);
 }
 }  // namespace n00133570
@@ -1706,9 +1706,9 @@ void kn__Vif1PacketBuffer__setPacketBuffer(u32 a0, u32 a1, u32 a2) {
     ((U131418_Vif1PacketBuffer*)a0)->saved = 0;
 
     forward_sub24_to_1338e8(a0, 0, 0, 0);  // forward_sub24_to_1338e8
-    func_00133690(a0);
+    kn__Vif1PacketBuffer__swapBuffer(a0);
     forward_sub24_to_1338e8(a0, 0, 0, 0);  // forward_sub24_to_1338e8
-    func_00133690(a0);
+    kn__Vif1PacketBuffer__swapBuffer(a0);
 }
 }  // namespace n00133598
 
@@ -1739,8 +1739,8 @@ namespace n00133658 {
 // set_vtbl_347c00
 u32 func_001336f8(u32, u32, u32, u32) asm("_Z13func_001336f8jjjj");
 /*TARGET 00133658*/
-u32 func_00133658(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00133658jjjj");
-u32 func_00133658(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn__Vif1PacketBuffer__isEmpty(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29kn__Vif1PacketBuffer__isEmptyjjjj");
+u32 kn__Vif1PacketBuffer__isEmpty(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15, r16;
     r16 = r4;
     u32 (*fp_call4_001336f8)(u32, u32, u32, u32) = func_001336f8;
@@ -1759,10 +1759,10 @@ u32 func_001336f8(u32 a0) asm("_Z13func_001336f8j");
 /*TARGET 00133690*/
 // 0x00127cf8: definition moved into src/anon/unit_00127a88.cpp
 
-void func_00133690(u32 a0) asm("_Z13func_00133690j");
+void kn__Vif1PacketBuffer__swapBuffer(u32 a0) asm("_Z32kn__Vif1PacketBuffer__swapBufferj");
 // 0x00127cf8: definition moved into src/anon/unit_00127a88.cpp
 
-void func_00133690(u32 a0) {
+void kn__Vif1PacketBuffer__swapBuffer(u32 a0) {
     u32 s0 = a0;
     if (((U131418_Vif1PacketBuffer*)a0)->buf_sel != 0) {
         ((U131418_Vif1PacketBuffer*)a0)->buf_sel = 0;
@@ -1779,8 +1779,8 @@ call:
 // 001336d8 (was src/anon/tiny_leaf.cpp)
 namespace n001336d8 {
 /*TARGET 001336d8*/
-void func_001336d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001336d8jjjj");
-void func_001336d8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void kn__Vif1PacketBuffer__saveCurrent(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z33kn__Vif1PacketBuffer__saveCurrentjjjj");
+void kn__Vif1PacketBuffer__saveCurrent(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r15 = ((U131418_Vif1PacketBuffer*)r4)->cur;
     ((U131418_Vif1PacketBuffer*)r4)->saved = r15;
@@ -1790,8 +1790,8 @@ void func_001336d8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001336e8 (was src/anon/tiny_leaf.cpp)
 namespace n001336e8 {
 /*TARGET 001336e8*/
-void func_001336e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001336e8jjjj");
-void func_001336e8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void kn__Vif1PacketBuffer__restoreCurrent(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z36kn__Vif1PacketBuffer__restoreCurrentjjjj");
+void kn__Vif1PacketBuffer__restoreCurrent(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r15 = ((U131418_Vif1PacketBuffer*)r4)->saved;
     ((U131418_Vif1PacketBuffer*)r4)->saved = 0u;
@@ -1821,10 +1821,10 @@ s32 kn__Vif1PacketBuffer__getCurrent(void* self) { return (s32)((U131418_Vif1Pac
 namespace n00133720 {
 u32 func_001336f8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001336f8jjjjjjjj");
 u32 kn__Vif1PacketBuffer__getCurrent(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z32kn__Vif1PacketBuffer__getCurrentjjjjjjjj");
-u32 func_00133720(u32) asm("_Z13func_00133720j");
+u32 kn__Vif1PacketBuffer__getUsedSize(u32) asm("_Z33kn__Vif1PacketBuffer__getUsedSizej");
 /*TARGET 00133720*/
-u32 func_00133720(u32 a0) asm("_Z13func_00133720j");
-u32 func_00133720(u32 a0) {
+u32 kn__Vif1PacketBuffer__getUsedSize(u32 a0) asm("_Z33kn__Vif1PacketBuffer__getUsedSizej");
+u32 kn__Vif1PacketBuffer__getUsedSize(u32 a0) {
     u32 s1 = a0;
     u32 s0 = ((u32(*)(u32))kn__Vif1PacketBuffer__getCurrent)(a0);
     u32 v0 = ((u32(*)(u32))func_001336f8)(s1);
@@ -1834,17 +1834,17 @@ u32 func_00133720(u32 a0) {
 
 // 00133768 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00133768 {
-u32 func_00133720(u32, u32, u32, u32) asm("_Z13func_00133720jjjj");
+u32 kn__Vif1PacketBuffer__getUsedSize(u32, u32, u32, u32) asm("_Z33kn__Vif1PacketBuffer__getUsedSizejjjj");
 /*TARGET 00133768*/
 // 0x0011e3c8: definition moved into src/anon/unit_0011c128.cpp
 
-u32 func_00133768(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00133768jjjj");
+u32 kn__Vif1PacketBuffer__getFreeSize(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z33kn__Vif1PacketBuffer__getFreeSizejjjj");
 // 0x0011e3c8: definition moved into src/anon/unit_0011c128.cpp
 
-u32 func_00133768(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn__Vif1PacketBuffer__getFreeSize(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_00133720(r4, r5, r6, r7);
+    r2 = kn__Vif1PacketBuffer__getUsedSize(r4, r5, r6, r7);
     r15 = r2;
     r2 = ((U131418_Vif1PacketBuffer*)r16)->buf_size;
     r2 = (u32)(r2 - r15);
@@ -1946,10 +1946,10 @@ u32 entry16_init_flag96(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, 
 // 001338e8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n001338e8 {
 // entry16_init_flag96
-u32 func_001338e8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001338e8jjjjjjjj");
+u32 dmatag_add_end(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z14dmatag_add_endjjjjjjjj");
 /*TARGET 001338e8*/
-u32 func_001338e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001338e8jjjjjjjj");
-u32 func_001338e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 dmatag_add_end(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z14dmatag_add_endjjjjjjjj");
+u32 dmatag_add_end(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32* pp = (u32*)a0;
     ((U131418_DmaTag*)*pp)->field_2 = 0;
     ((U131418_DmaTag*)*pp)->vif0 = a2;
@@ -1968,10 +1968,10 @@ u32 func_001338e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n00133938 {
 // 00133938: write a 16-byte packet header at the cursor and advance the cursor
 struct PktHdr { u16 id; u8 b2; u8 b3; PktHdr* next; PktHdr* p8; PktHdr* p12; };
-PktHdr* wtarget_00133938(PktHdr** pp, PktHdr* next, u32 id, u32 a3, u32 a4) asm("_Z16wtarget_00133938jjjj");
+PktHdr* dmatag_add_next(PktHdr** pp, PktHdr* next, u32 id, u32 a3, u32 a4) asm("_Z15dmatag_add_nextjjjj");
 /*TARGET 00133938*/
-PktHdr* wtarget_00133938(PktHdr** pp, PktHdr* next, u32 id, u32 a3, u32 a4) asm("_Z16wtarget_00133938jjjj");
-PktHdr* wtarget_00133938(PktHdr** pp, PktHdr* next, u32 id, u32 a3, u32 a4)
+PktHdr* dmatag_add_next(PktHdr** pp, PktHdr* next, u32 id, u32 a3, u32 a4) asm("_Z15dmatag_add_nextjjjj");
+PktHdr* dmatag_add_next(PktHdr** pp, PktHdr* next, u32 id, u32 a3, u32 a4)
 {
     (*pp)->b2 = 0;
     (*pp)->p8 = (PktHdr*)a3;
@@ -1990,12 +1990,12 @@ PktHdr* wtarget_00133938(PktHdr** pp, PktHdr* next, u32 id, u32 a3, u32 a4)
 namespace n00133980 {
 struct Hd { u16 n; u8 b2; u8 b3; u32 a; u32 c; u32 d; };
 union HP { Hd* h; u8* b; };
-u8* wtarget_00133980(HP*, u32, u32, u32, u32) asm("_Z16wtarget_00133980jjjj");
+u8* dmatag_add_call(HP*, u32, u32, u32, u32) asm("_Z15dmatag_add_calljjjj");
 /*TARGET 00133980*/
 // Appends a 16-byte header plus n*16 bytes to a packet cursor; the fifth word arrives in t0.
-u8* wtarget_00133980(HP* pp, u32 a1, u32 a2, u32 a3, u32 t0) asm("_Z16wtarget_00133980jjjj");
+u8* dmatag_add_call(HP* pp, u32 a1, u32 a2, u32 a3, u32 t0) asm("_Z15dmatag_add_calljjjj");
 // Appends a 16-byte header plus n*16 bytes to a packet cursor; the fifth word arrives in t0.
-u8* wtarget_00133980(HP* pp, u32 a1, u32 a2, u32 a3, u32 t0) {
+u8* dmatag_add_call(HP* pp, u32 a1, u32 a2, u32 a3, u32 t0) {
     pp->h->b2 = 0;
     pp->h->c = a3;
     pp->h->d = t0;
@@ -2110,8 +2110,8 @@ void kn__Vif1PacketBuffer__closeGsRegisterPacket(u32 a0, u32 a1, u32, u32) {
 // 00133b78 (was src/anon/tiny_leaf.cpp)
 namespace n00133b78 {
 /*TARGET 00133b78*/
-void func_00133b78(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00133b78jjjj");
-void func_00133b78(u32 a0, u32 a1, u32 a2, u32 a3) {
+void kn__Vif1PacketBuffer__restoreTop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32kn__Vif1PacketBuffer__restoreTopjjjj");
+void kn__Vif1PacketBuffer__restoreTop(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r15 = ((U131418_Vif1PacketBuffer*)r4)->top;
     ((U131418_Vif1PacketBuffer*)r4)->top = 0u;
@@ -2154,8 +2154,8 @@ namespace n00133bd0 {
 // entry16_init_flag16
 u32 entry16_init_flag96(u32, u32, u32, u32) asm("_Z19entry16_init_flag96jjjj");
 /*TARGET 00133bd0*/
-u32 func_00133bd0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00133bd0jjjj");
-u32 func_00133bd0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 forward_sub24_to_133898(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23forward_sub24_to_133898jjjj");
+u32 forward_sub24_to_133898(u32 a0, u32 a1, u32 a2, u32 a3) {
     return entry16_init_flag96(((u32)(a0) + 24u), a1, a2, a3);  // entry16_init_flag96
 }
 }  // namespace n00133bd0
@@ -2163,37 +2163,37 @@ u32 func_00133bd0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00133be8 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00133be8 {
 // entry16_init_flag96
-u32 func_001338e8(u32, u32, u32, u32) asm("_Z13func_001338e8jjjj");
+u32 dmatag_add_end(u32, u32, u32, u32) asm("_Z14dmatag_add_endjjjj");
 /*TARGET 00133be8*/
 u32 forward_sub24_to_1338e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23forward_sub24_to_1338e8jjjj");
 u32 forward_sub24_to_1338e8(u32 a0, u32 a1, u32 a2, u32 a3) {  // forward_sub24_to_1338e8
-    return func_001338e8(((u32)(a0) + 24u), a1, a2, a3);
+    return dmatag_add_end(((u32)(a0) + 24u), a1, a2, a3);
 }
 }  // namespace n00133be8
 
 // 00133c00 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00133c00 {
-u32 func_00133938(u32, u32, u32, u32) asm("_Z13func_00133938jjjj");
+u32 dmatag_add_next(u32, u32, u32, u32) asm("_Z15dmatag_add_nextjjjj");
 /*TARGET 00133c00*/
-u32 func_00133c00(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00133c00jjjj");
-u32 func_00133c00(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00133938(((u32)(a0) + 24u), a1, a2, a3);
+u32 forward_sub24_to_133938(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23forward_sub24_to_133938jjjj");
+u32 forward_sub24_to_133938(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return dmatag_add_next(((u32)(a0) + 24u), a1, a2, a3);
 }
 }  // namespace n00133c00
 
 // 00133c18 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00133c18 {
-u32 func_00133938(u32, u32, u32, u32) asm("_Z13func_00133938jjjj");
+u32 dmatag_add_next(u32, u32, u32, u32) asm("_Z15dmatag_add_nextjjjj");
 /*TARGET 00133c18*/
-u32 func_00133c18(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00133c18jjjj");
-u32 func_00133c18(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn__Vif1PacketBuffer__addNextPacketSkip(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z39kn__Vif1PacketBuffer__addNextPacketSkipjjjj");
+u32 kn__Vif1PacketBuffer__addNextPacketSkip(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u, r17 = 0u;
     r15 = (u32)(r6 << 4);
     r17 = r4;
     r16 = ((U131418_Vif1PacketBuffer*)r4)->cur;
     r4 = (u32)((s32)r4 + (24));
     r16 = (u32)(r16 + r15);
-    r2 = func_00133938(r4, r5, r6, r7);
+    r2 = dmatag_add_next(r4, r5, r6, r7);
     r16 = (u32)((s32)r16 + (16));
     ((U131418_Vif1PacketBuffer*)r17)->cur = r16;
     return r2;
@@ -2202,11 +2202,11 @@ u32 func_00133c18(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00133c60 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00133c60 {
-u32 func_00133980(u32, u32, u32, u32) asm("_Z13func_00133980jjjj");
+u32 dmatag_add_call(u32, u32, u32, u32) asm("_Z15dmatag_add_calljjjj");
 /*TARGET 00133c60*/
 u32 forward_sub24_to_133980(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23forward_sub24_to_133980jjjj");
 u32 forward_sub24_to_133980(u32 a0, u32 a1, u32 a2, u32 a3) {  // forward_sub24_to_133980
-    return func_00133980(((u32)(a0) + 24u), a1, a2, a3);
+    return dmatag_add_call(((u32)(a0) + 24u), a1, a2, a3);
 }
 }  // namespace n00133c60
 

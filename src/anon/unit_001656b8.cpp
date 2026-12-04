@@ -41,7 +41,7 @@ struct ObjN { u8 p0[12]; u8* f12; u8 p16[44]; u16* f60; u8 p64[16]; M4n m80; M4n
 void dk__Aabbox__mulMatrix(AabbN*, M4n*) asm("dk__Aabbox__mulMatrix");
 void zero_6_halfwords(V4n*) asm("zero_6_halfwords");
 u32 vtable_get12(ObjN*) asm("vtable_get12");
-void func_00144e50(V4n*, AabbN*, u32) asm("func_00144e50");
+void aabbox_quantize(V4n*, AabbN*, u32) asm("aabbox_quantize");
 void func_00141980(ObjN*, u8*) asm("func_00141980");
 void func_00141c18(ObjN*, s32, s32, s32, s32) asm("func_00141c18");
 void dk__OctCollFile__selectPolygon(ObjN*, s32, V4n*, u16*, s32) asm("dk__OctCollFile__selectPolygon");
@@ -56,7 +56,7 @@ s32 dk__OctCollFile__getDanglePoint(ObjN* o, V4n& pos, AabbN* box, V4n* outA, V4
     dk__Aabbox__mulMatrix(&s, &o->m144);
     V4n b;
     zero_6_halfwords(&b);
-    func_00144e50(&b, &s, vtable_get12(o));
+    aabbox_quantize(&b, &s, vtable_get12(o));
     u16 r = 0;
     u8 buf[2048];
     func_00141980(o, buf);
@@ -123,13 +123,13 @@ extern L12 D_004f41c0 asm("D_004f41c0");
 extern union { u32 v; u8 c; } D_0034c7a4 asm("D_0034c7a4");
 void func_001656c0(Nd12*) asm("func_001656c0");
 void* func_001063c0(u32, u32) asm("func_001063c0");
-void func_001415e8(void*, u32, s32) asm("func_001415e8");
+void dk__OctCollFile__setup(void*, u32, s32) asm("dk__OctCollFile__setup");
 void dk__ObjOcc__setup(Nd12* n, u32 a1, u32 a2) asm("dk__ObjOcc__setup");
 void dk__ObjOcc__setup(Nd12* n, u32 a1, u32 a2) {
     func_001656c0(n);
     n->f0 = a2;
     void* o = func_001063c0(224, D_0034c7a4.v);
-    func_001415e8(o, a1, -1);
+    dk__OctCollFile__setup(o, a1, -1);
     n->f4 = o;
 
     if (!D_004f41c0.tail) { D_004f41c0.tail = n; D_004f41c0.head = n; n->next = 0; }
@@ -169,14 +169,14 @@ void dk__ObjOcc__destroy(U0_Link* n) {
 
 // 00165830 (from src/anon/batch_w16.cpp)
 namespace n00165830 {
-void func_00142940(u32, void*) asm("func_00142940");
-void func_00165830(u8* p, void* m) asm("func_00165830");
-void func_00165830(u8* p, void* m) {
+void dk__OctCollFile__setMatrix(u32, void*) asm("dk__OctCollFile__setMatrix");
+void dk__ObjOcc__setMatrix(u8* p, void* m) asm("dk__ObjOcc__setMatrix");
+void dk__ObjOcc__setMatrix(u8* p, void* m) {
     u32 tmp[16] __attribute__((aligned(16)));
     asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\t"
                  "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
                  : : "r"(tmp), "r"(m) : "$8", "$9", "$10", "$11", "memory");
-    func_00142940(*(u32*)(p + 4), tmp);
+    dk__OctCollFile__setMatrix(*(u32*)(p + 4), tmp);
 }
 } // n00165830
 
@@ -206,7 +206,7 @@ struct Node_165898 { s32 a, b; u8 c[8]; };
 struct Pool_165898 { Node_165898 n[64]; s32 idx[64]; s32 cnt; };
 struct Pair_165898 { s32 a, b; };
 void* tz_alloc_165898(u32, u32) asm("_ZN2Tz13LoadDataAllocEjj");
-void lst_165898(void*) asm("_Z13func_0031a830Pv");
+void lst_165898(void*) asm("_Z13zero_one_wordPv");
 extern Pair_165898 D_004f41c0 asm("D_004f41c0");
 extern s32 D_0034c7a4 asm("D_0034c7a4");
 extern Pool_165898* D_0034c7a0 asm("D_0034c7a0");
@@ -318,10 +318,10 @@ struct Hit165ad8 {
     s32 owner;
     f32 f128;
 };
-void func_0031b9e0(Hit165ad8*) asm("func_0031b9e0");
+void obj_reset_state_vectors(Hit165ad8*) asm("obj_reset_state_vectors");
 Ent165ad8* dk__ObjOcc__each(Ent165ad8*) asm("dk__ObjOcc__each");
 s32 dk__OctCollFile__isSmallMatrix(void*) asm("dk__OctCollFile__isSmallMatrix");
-s32 func_001424c0(void*, Hit165ad8*) asm("func_001424c0");
+s32 dk__OctCollFile__probeFloor(void*, Hit165ad8*) asm("dk__OctCollFile__probeFloor");
 s32 dk__ObjOcc__collisionDown(Hit165ad8* h, f32* minDist) asm("dk__ObjOcc__collisionDown");
 s32 dk__ObjOcc__collisionDown(Hit165ad8* h, f32* minDist)
 {
@@ -330,13 +330,13 @@ s32 dk__ObjOcc__collisionDown(Hit165ad8* h, f32* minDist)
     f32 bestD = 10000000.0f;
     *minDist = bestD;
     Hit165ad8 best;
-    func_0031b9e0(&best);
+    obj_reset_state_vectors(&best);
     f32 saved = h->v3.y;
     u64 mask = (u64)1 << 32;
     while ((e = dk__ObjOcc__each(e)) != 0) {
         if (e->id == h->owner) continue;
         if (dk__OctCollFile__isSmallMatrix(e->body)) continue;
-        if (!func_001424c0(e->body, h)) continue;
+        if (!dk__OctCollFile__probeFloor(e->body, h)) continue;
         h->ent = e;
         if (!(*(u64*)&h->a & mask)) {
             if (h->v3.y < bestD) {

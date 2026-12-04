@@ -67,8 +67,8 @@ void YS__SACRIFICE__StartForm(void* p) {
 
 // ---- 001c98f0 from src/anon/auto80_199_queue.cpp
 namespace n001c98f0 {
-void func_001c98f0(f32 a0) asm("_Z13func_001c98f0f");
-void func_001c98f0(f32 a0) {
+void YS__SACRIFICE__start_for_friends(f32 a0) asm("_Z32YS__SACRIFICE__start_for_friendsf");
+void YS__SACRIFICE__start_for_friends(f32 a0) {
     s32 s17 = 0;
     while (s17 < 2) {
         u32 s16 = func_0017df58((u32)s17);
@@ -126,13 +126,13 @@ s32 YS__SACRIFICE__GetFormStatus(s32 mode) {
 
 // ---- 001c9ab8 from src/anon/batch_w55.cpp
 namespace n001c9ab8 {
-s32 func_001bc010(void) asm("func_001bc010");
+s32 YS__MISSION__info_flag_bit13(void) asm("YS__MISSION__info_flag_bit13");
 u32 func_0017df58(s32) asm("func_0017df58");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 s32 func_0017e3b8(u32) asm("func_0017e3b8");
 s32 YS__SACRIFICE__CanSummon(void) asm("YS__SACRIFICE__CanSummon");
 s32 YS__SACRIFICE__CanSummon(void) {
-    if (func_001bc010()) return 1;
+    if (YS__MISSION__info_flag_bit13()) return 1;
     s32 i;
     for (i = 0; i < 2; i++) {
         u32 o = func_0017df58(i);
@@ -166,14 +166,14 @@ out:
 
 // ---- 001c9b90 from src/anon/batch_w36.cpp
 namespace n001c9b90 {
-void func_001c9c00(void) asm("func_001c9c00");
+void YS__SACRIFICE__can_end_all(void) asm("YS__SACRIFICE__can_end_all");
 void YS__SACRIFICE__Return(u32) asm("YS__SACRIFICE__Return");
 extern s32 D_00351f30 asm("D_00351f30");
 extern u32 D_01d49980[] asm("D_01d49980");
-void func_001c9b90(void) asm("func_001c9b90");
-void func_001c9b90(void) {
+void YS__SACRIFICE__return_all(void) asm("YS__SACRIFICE__return_all");
+void YS__SACRIFICE__return_all(void) {
     s32 i;
-    func_001c9c00();
+    YS__SACRIFICE__can_end_all();
     for (i = 0; i < D_00351f30; i++) YS__SACRIFICE__Return(D_01d49980[i]);
     D_00351f30 = 0;
 }
@@ -184,8 +184,8 @@ namespace n001c9c00 {
 extern s32 D_00351f30 asm("D_00351f30");
 extern u32 D_01d49980[] asm("D_01d49980");
 s32 func_001c9d88(u32) asm("func_001c9d88");
-s32 func_001c9c00(void) asm("func_001c9c00");
-s32 func_001c9c00(void) {
+s32 YS__SACRIFICE__can_end_all(void) asm("YS__SACRIFICE__can_end_all");
+s32 YS__SACRIFICE__can_end_all(void) {
     for (s32 i = 0; i < D_00351f30; i++) {
         if (!func_001c9d88(D_01d49980[i])) return 0;
     }

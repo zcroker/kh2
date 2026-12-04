@@ -19,7 +19,7 @@ struct YsIndication {
     u8 pad_0x24[0x9e0 - 0x24];
     YsIndPlayer* field_9e0;    // 0x9e0 player when already initialised
     u8 pad_0x9e4[0x9f8 - 0x9e4];
-    u8 field_9f8[0xa18 - 0x9f8]; // 0x9f8 sub-object passed to func_0019d720
+    u8 field_9f8[0xa18 - 0x9f8]; // 0x9f8 sub-object passed to recom_release_and_init
     u32 flags_a18;             // 0xa18 bit 0
     u8 pad_0xa1c[0xac0 - 0xa1c];
     u8 lockon[0xaf0 - 0xac0];  // 0xac0 YS::LOCKON

@@ -37,8 +37,8 @@ u32 kn__PartsColor__setPacket(u32 a0, const u8* a1) {
 namespace n00108600 {
 void kn__VU1Draw__getFogColor(u8*, u8*, u8*) asm("kn__VU1Draw__getFogColor");
 // copy_global_3bytes
-void func_00108600(u8* p) asm("func_00108600");
-void func_00108600(u8* p) {
+void kn__DrawParam__DrawParam_2(u8* p) asm("kn__DrawParam__DrawParam_2");
+void kn__DrawParam__DrawParam_2(u8* p) {
     KnDrawParam* d = (KnDrawParam*)p;
     d->flags = 0;
     d->color[0] = d->color[1] = d->color[2] = d->color[3] = 0x80;
@@ -620,7 +620,7 @@ void draw_buffers_reset(void) {
 // 00109140 (from src/anon/batch_w59.cpp)
 namespace n00109140 {
 void* create_task(void* self, int a, int b, void* fn) asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
-void func_00133de8(void) asm("func_00133de8");
+void kn__Vif1__reset(void) asm("kn__Vif1__reset");
 void draw_reset_bound_texture(void) asm("draw_reset_bound_texture");
 void to_109450_zero(void) asm("to_109450_zero");
 void kn__VU1Draw__setFogColor(int, int, int) asm("kn__VU1Draw__setFogColor");
@@ -628,9 +628,9 @@ void kn__VU1Draw__setFogRange(f32, f32) asm("kn__VU1Draw__setFogRange");
 void kn__VU1Draw__setFogLimiter(f32, f32) asm("kn__VU1Draw__setFogLimiter");
 extern u64 D_003a8e10 asm("D_003a8e10");
 extern u8 D_00340eb0 asm("D_00340eb0");
-void func_00109140(void) asm("func_00109140");
-void func_00109140(void) {
-    func_00133de8();
+void kn__VU1Draw__init(void) asm("kn__VU1Draw__init");
+void kn__VU1Draw__init(void) {
+    kn__Vif1__reset();
     draw_reset_bound_texture();  // set_global_3756_return
     to_109450_zero();  // to_109450_zero
     D_003a8e10 = 0x4000000001300000ULL;
@@ -869,8 +869,8 @@ void kn__VU1Draw__checkVRAM(Pkt_w* p, s32 arg)
 // 00109670 (from src/anon/tiny_wrappers_more.cpp)
 namespace n00109670 {
 u32 vram_block_table_fill(u32, u32, u32, u32) asm("vram_block_table_fill");
-u32 func_00109670(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00109670");
-u32 func_00109670(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 vram_block_reserve_default(u32 a0, u32 a1, u32 a2, u32 a3) asm("vram_block_reserve_default");
+u32 vram_block_reserve_default(u32 a0, u32 a1, u32 a2, u32 a3) {
     return vram_block_table_fill(0x00000140u, 0x000000c0u, 0x00000001u, a3);
 }
 }  // namespace n00109670
@@ -883,8 +883,8 @@ u64* forward_sub24_to_1337f0(u32, u32, u32) asm("forward_sub24_to_1337f0");
 
 // GIF tag (NLOOP=1, EOP, NREG=1, REGS=A+D) followed by one A+D pair (TEXFLUSH).
 struct W41GifTag { u64 nloop:15; u64 eop:1; u64 pad:30; u64 pre:1; u64 prim:11; u64 flg:2; u64 nreg:4; u64 r0:4; u64 rr:60; u64 data; u64 addr; };
-void func_00109690(u32 a) asm("func_00109690");
-void func_00109690(u32 a) {
+void gif_add_texflush(u32 a) asm("gif_add_texflush");
+void gif_add_texflush(u32 a) {
     W41GifTag* t = (W41GifTag*)forward_sub24_to_1337f0(a, 2, 0x13000000);  // forward_sub24_to_1337f0
     *(u128*)t = 0;
     t->nloop = 1;
@@ -904,8 +904,8 @@ u64* forward_sub24_to_1337f0(u32, u32, u32) asm("forward_sub24_to_1337f0");
 // GIF tag (NLOOP=1, EOP, NREG=1, REGS=A+D) followed by one A+D pair (TEX2_1). The 64-bit register value
 // is a literal: gcc keeps it in the constant pool (.rodata 0x36a288), it was never a global.
 struct GifTagAD { u64 nloop:15; u64 eop:1; u64 pad:30; u64 pre:1; u64 prim:11; u64 flg:2; u64 nreg:4; u64 r0:4; u64 rr:60; u64 data; u64 addr; };
-void func_00109708(u32 a) asm("func_00109708");
-void func_00109708(u32 a) {
+void gif_add_tex2_default(u32 a) asm("gif_add_tex2_default");
+void gif_add_tex2_default(u32 a) {
     GifTagAD* t = (GifTagAD*)forward_sub24_to_1337f0(a, 2, 0x13000000);
     *(u128*)t = 0;
     t->nloop = 1;

@@ -40,7 +40,7 @@ void GetActiveXY(u8*, s32*, s32*) asm("_ZN2YI8SEQUENCE11GetActiveXYEPiS1_");
 void getPos(u8*, s32*, s32*) asm("_ZN2dk6Sprite6getPosERiS1_");
 void getOfs(u8*, s16*, s16*) asm("dk__RectParamBase__getXY");
 void setXY(u8*, s16, s16) asm("_ZN2dk13RectParamBase5setXYEss");
-void draw(u8*) asm("func_0013eeb8");
+void draw(u8*) asm("dk__Ft4__drawPacket");
 void func_0013e028(u8* o) asm("func_0013e028");
 void func_0013e028(u8* o) {
     s16 x, y;
@@ -94,7 +94,7 @@ void GetActiveXY(u8*, s32*, s32*) asm("_ZN2YI8SEQUENCE11GetActiveXYEPiS1_");
 void getPos(u8*, s32*, s32*) asm("_ZN2dk6Sprite6getPosERiS1_");
 void getOfs(u8*, u16*, u16*) asm("dk__RectParamBase__getXY");
 void setXY(u8*, s16, s16) asm("_ZN2dk13RectParamBase5setXYEss");
-void draw(u8*) asm("func_0013eeb8");
+void draw(u8*) asm("dk__Ft4__drawPacket");
 void draw2(u8*) asm("dk__Rect__drawPacket");
 void func_0013e1c8(u8* o) asm("func_0013e1c8");
 void func_0013e1c8(u8* o) {
@@ -231,14 +231,14 @@ void func_0013e520(u32 a0, u32 a1) {
 namespace n0013e5a8 {
 s32 func_00139d78(void*) asm("func_00139d78");
 void func_00139510(void*) asm("func_00139510");
-void func_0013e610(u32) asm("func_0013e610");
+void lockon_pool_start(u32) asm("lockon_pool_start");
 struct O13e { void (**vt)(O13e*); u8 pad[432]; u32 f1b4; u32 pad2[2]; u8 sub[16]; };
 static inline void upd13e(u8* s) { if (func_00139d78(s)) func_00139510(s); }
 void dk__LockOn__change(O13e* p) asm("dk__LockOn__change");
 void dk__LockOn__change(O13e* p) {
     if (func_00139d78(p)) p->vt[5](p);
     upd13e(p->sub);
-    func_0013e610(p->f1b4);
+    lockon_pool_start(p->f1b4);
 }
 }  // namespace n0013e5a8
 
@@ -249,8 +249,8 @@ struct G13e { u32 v; };
 extern u8* D_003486a4 asm("D_003486a4");
 extern G13e D_003486a0 asm("D_003486a0");
 void dk__LockOn__start(u8*, u32, u32) asm("dk__LockOn__start");
-u8* func_0013e610(u32 a) asm("func_0013e610");
-u8* func_0013e610(u32 a) {
+u8* lockon_pool_start(u32 a) asm("lockon_pool_start");
+u8* lockon_pool_start(u32 a) {
     Pool13e* p = (Pool13e*)D_003486a4;
     s32 n = p->n - 1;
     p->n = n;
@@ -364,19 +364,19 @@ void LockOn::show() { Obj2D_showGroup(0x11); }
 
 // ---- 0013e8a8 from src/anon/tiny.cpp
 namespace n0013e8a8 {
-void func_001398d0(s32) asm("_Z13func_001398d0i");
+void dk__Obj2D__hideGroup(s32) asm("_Z20dk__Obj2D__hideGroupi");
 void dk__LockOn__hide(BD_VALUE* bd) asm("_Z16dk__LockOn__hideP8BD_VALUE");
-void dk__LockOn__hide(BD_VALUE* bd) { func_001398d0(17); }
+void dk__LockOn__hide(BD_VALUE* bd) { dk__Obj2D__hideGroup(17); }
 }  // namespace n0013e8a8
 
 // ---- 0013e8c0 from src/anon/tiny_auto80_solver.cpp
 namespace n0013e8c0 {
-u32 func_0013e8c0(u32) asm("_Z13func_0013e8c0j");
+u32 dk__Ft4Base__Ft4Base(u32) asm("_Z20dk__Ft4Base__Ft4Basej");
 u32 dk__Ft4Base__createPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z25dk__Ft4Base__createPacketjjjjjjjj");
 void obj_init_fields_14b150(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22obj_init_fields_14b150jjjjjjjj");
 extern u8 D_003486f0 asm("D_003486f0");
-u32 func_0013e8c0(u32 a0) asm("_Z13func_0013e8c0j");
-u32 func_0013e8c0(u32 a0) {
+u32 dk__Ft4Base__Ft4Base(u32 a0) asm("_Z20dk__Ft4Base__Ft4Basej");
+u32 dk__Ft4Base__Ft4Base(u32 a0) {
     u32 s0 = a0;
     ((u32(*)(u32))obj_init_fields_14b150)(a0);
     ((Ft4Fields*)s0)->rot = 0;
@@ -392,8 +392,8 @@ namespace n0013e900 {
 u32 dk__Ft4Base__createPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z25dk__Ft4Base__createPacketjjjjjjjj");
 void obj_init_fields_14b150(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22obj_init_fields_14b150jjjjjjjj");
 extern u8 D_003486f0 asm("D_003486f0");
-u32 func_0013e900(u32 a0) asm("_Z13func_0013e900j");
-u32 func_0013e900(u32 a0) {
+u32 dk__Ft4Base__Ft4Base_2(u32 a0) asm("_Z22dk__Ft4Base__Ft4Base_2j");
+u32 dk__Ft4Base__Ft4Base_2(u32 a0) {
     u32 s0 = a0;
     ((u32 (*)(u32))obj_init_fields_14b150)(a0);
     ((Ft4Fields*)s0)->rot = 0;
@@ -611,13 +611,13 @@ void Ft4Base::setGsUV(u64 a0, u64 a1, u64 a2, u64 a3) {
 
 // ---- 0013ee58 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n0013ee58 {
-u32 func_0013e8c0(u32, u32, u32, u32) asm("_Z13func_0013e8c0jjjj");
+u32 dk__Ft4Base__Ft4Base(u32, u32, u32, u32) asm("_Z20dk__Ft4Base__Ft4Basejjjj");
 extern u8 D_003486d8 asm("D_003486d8");
-u32 func_0013ee58(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0013ee58jjjj");
-u32 func_0013ee58(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__Ft4__Ft4(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z12dk__Ft4__Ft4jjjj");
+u32 dk__Ft4__Ft4(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_0013e8c0(r4, r5, r6, r7);
+    r2 = dk__Ft4Base__Ft4Base(r4, r5, r6, r7);
     r15 = (u32)&D_003486d8;
     ((Ft4Fields*)r16)->vtbl = (void*)r15;
     return r2;
@@ -626,13 +626,13 @@ u32 func_0013ee58(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0013ee88 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n0013ee88 {
-u32 func_0013e8c0(u32, u32, u32, u32) asm("_Z13func_0013e8c0jjjj");
+u32 dk__Ft4Base__Ft4Base(u32, u32, u32, u32) asm("_Z20dk__Ft4Base__Ft4Basejjjj");
 extern u8 D_003486d8 asm("D_003486d8");
-u32 func_0013ee88(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0013ee88jjjj");
-u32 func_0013ee88(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__Ft4__Ft4_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14dk__Ft4__Ft4_2jjjj");
+u32 dk__Ft4__Ft4_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_0013e8c0(r4, r5, r6, r7);
+    r2 = dk__Ft4Base__Ft4Base(r4, r5, r6, r7);
     r15 = (u32)&D_003486d8;
     ((Ft4Fields*)r16)->vtbl = (void*)r15;
     return r2;
@@ -645,20 +645,20 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 struct Pkt13eeb8 { u32 a; u32 b; u128* p; };
 struct Obj13eeb8 { u8 pad[0x10]; u8 c[4]; u8 pad2[0xc]; union { u128 q[15]; struct { u8 pad[0xa8]; u64 tag; } t; }; };
 void dk__Ft4Base__calcXYZ(Obj13eeb8*) asm("dk__Ft4Base__calcXYZ");
-void func_001b7e68(Pkt13eeb8*, s32) asm("func_001b7e68");
+void qwbuf_alloc(Pkt13eeb8*, s32) asm("qwbuf_alloc");
 void func_001b80d8(Pkt13eeb8*) asm("func_001b80d8");
-void func_001b7f30(Pkt13eeb8*) asm("func_001b7f30");
-void func_0013eeb8(Obj13eeb8* o) asm("func_0013eeb8");
-void func_0013eeb8(Obj13eeb8* o) {
+void cache_buff_handle_release(Pkt13eeb8*) asm("cache_buff_handle_release");
+void dk__Ft4__drawPacket(Obj13eeb8* o) asm("dk__Ft4__drawPacket");
+void dk__Ft4__drawPacket(Obj13eeb8* o) {
     o->t.tag = (u64)o->c[0] | ((u64)o->c[1] << 8) | ((u64)o->c[2] << 16) | ((u64)o->c[3] << 24) | ((u64)1 << 32);
     dk__Ft4Base__calcXYZ(o);
     Pkt13eeb8 k;
     k.p = 0; k.b = 0; k.a = 0;
-    func_001b7e68(&k, 240);
+    qwbuf_alloc(&k, 240);
     Pkt13eeb8* pk = &k; u128* src = o->q;
     for (s32 i = 14; i >= 0; i--) { *pk->p = *src++; pk->p++; }
     func_001b80d8(&k);
-    func_001b7f30(&k);
+    cache_buff_handle_release(&k);
 }
 }  // namespace n0013eeb8
 

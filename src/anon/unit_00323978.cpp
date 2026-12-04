@@ -96,8 +96,8 @@ u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 D_00347e60 asm("D_00347e60");
 extern u8 D_00347f98 asm("D_00347f98");
 /*TARGET 00323b50*/
-u32 func_00323b50(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00323b50jjjj");
-u32 func_00323b50(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Tz__LaySeq__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16Tz__LaySeq__dtorjjjj");
+u32 Tz__LaySeq__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r15 = (u32)&D_00347e60;
     r16 = r4;
@@ -113,8 +113,8 @@ u32 func_00323b50(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00323b90 (was src/anon/auto80_199_queue.cpp)
 namespace n00323b90 {
 /*TARGET 00323b90*/
-void func_00323b90(u32 self) asm("_Z13func_00323b90j");
-void func_00323b90(u32 self) {
+void Tz__LaySeq__dtor_delete(u32 self) asm("_Z23Tz__LaySeq__dtor_deletej");
+void Tz__LaySeq__dtor_delete(u32 self) {
     u32 s0 = self;
     *(u32*)s0 = addr_D_00347e60();
     func_00239870(s0 + 24);
@@ -150,8 +150,8 @@ u32 func_00323bf0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00323c30 (was src/anon/auto80_199_queue.cpp)
 namespace n00323c30 {
 /*TARGET 00323c30*/
-void func_00323c30(u32 self) asm("_Z13func_00323c30j");
-void func_00323c30(u32 self) {
+void Tz__LaySeqMess__dtor_delete(u32 self) asm("_Z27Tz__LaySeqMess__dtor_deletej");
+void Tz__LaySeqMess__dtor_delete(u32 self) {
     u32 s0 = self;
     *(u32*)s0 = addr_D_00347e60();
     func_00239870(s0 + 24);
@@ -207,8 +207,8 @@ u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 D_00347e60 asm("D_00347e60");
 extern u8 D_00347f98 asm("D_00347f98");
 /*TARGET 00323d30*/
-u32 func_00323d30(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00323d30jjjj");
-u32 func_00323d30(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Tz__LightCur__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18Tz__LightCur__dtorjjjj");
+u32 Tz__LightCur__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r15 = (u32)&D_00347e60;
     r16 = r4;
@@ -224,8 +224,8 @@ u32 func_00323d30(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00323d70 (was src/anon/auto80_199_queue.cpp)
 namespace n00323d70 {
 /*TARGET 00323d70*/
-void func_00323d70(u32 self) asm("_Z13func_00323d70j");
-void func_00323d70(u32 self) {
+void Tz__LightCur__dtor_delete(u32 self) asm("_Z25Tz__LightCur__dtor_deletej");
+void Tz__LightCur__dtor_delete(u32 self) {
     u32 s0 = self;
     *(u32*)s0 = addr_D_00347e60();
     func_00239870(s0 + 24);

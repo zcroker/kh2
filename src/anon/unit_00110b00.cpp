@@ -431,7 +431,7 @@ void kn__Friend__updateTarget(Fr1112a8*, s32) asm("kn__Friend__updateTarget");
 f32 fabsf(f32) asm("fabsf");
 s32 func_001917c0(void) asm("func_001917c0");
 void func_001111c8(Fr1112a8*) asm("func_001111c8");
-void func_0010fa68(Fr1112a8*) asm("func_0010fa68");
+void kn__Friend__updateEmergencyTarget(Fr1112a8*) asm("kn__Friend__updateEmergencyTarget");
 s32 kn__Friend__emergencyAction(Fr1112a8*) asm("kn__Friend__emergencyAction");
 void kn__Friend__battleAction(Fr1112a8*) asm("kn__Friend__battleAction");
 void kn__Friend__followPlayer(Fr1112a8*) asm("kn__Friend__followPlayer");
@@ -454,7 +454,7 @@ void kn__Friend__normal_exec(Fr1112a8* o)
     if (400.0f < fabsf(o->f2944)) o->f3288++;
     if (func_001917c0() && !(o->f352 & 0x40000000)) {
         func_001111c8(o);
-        func_0010fa68(o);
+        kn__Friend__updateEmergencyTarget(o);
         if (!kn__Friend__emergencyAction(o)) kn__Friend__battleAction(o);
     } else {
         kn__Friend__followPlayer(o);

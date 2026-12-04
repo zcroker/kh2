@@ -145,8 +145,8 @@ u32 YS__UNIT_GROUP__operator_new(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5,
 
 // 00199998 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n00199998 {
-void func_00199998(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00199998");
-void func_00199998(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YS__UNIT_GROUP__operator_delete(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__UNIT_GROUP__operator_delete");
+void YS__UNIT_GROUP__operator_delete(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15;
     r15 = SR_00350440;
     r15 = (u32)((s32)r15 + (-1));
@@ -206,8 +206,8 @@ struct W2380Blk {
     u8* p24; u8* p28; u8* p2c; u8* p30; u8* p34;
 };
 void func_00199b90(W2380Blk*) asm("func_00199b90");
-void func_00199aa0(W2380Blk* b, int a, W2380Hdr* h) asm("func_00199aa0");
-void func_00199aa0(W2380Blk* b, int a, W2380Hdr* h)
+void YS__UNIT_GROUP__UNIT_GROUP(W2380Blk* b, int a, W2380Hdr* h) asm("YS__UNIT_GROUP__UNIT_GROUP");
+void YS__UNIT_GROUP__UNIT_GROUP(W2380Blk* b, int a, W2380Hdr* h)
 {
     b->hdr = h;
     W2380Hdr* t = b->hdr;
@@ -245,7 +245,7 @@ namespace n00199b90 {
 struct E9b90 { u16 id; u16 sub; u8 kind; u8 pad[3]; };
 struct H9b90 { u8 pad[2]; u16 x; u8 pad2[8]; u16 n; };
 struct O9b90 { u8 pad[8]; H9b90* h; u8 pad2[0x34-0xc]; E9b90* e; };
-s32 func_00198c28(u16, s32) asm("func_00198c28");
+s32 signal_hook_get_or_add(u16, s32) asm("signal_hook_get_or_add");
 void func_00198e70(s32, u16) asm("func_00198e70");
 void func_00198ea8(s32, u16) asm("func_00198ea8");
 void func_00199b90(O9b90* o) asm("func_00199b90");
@@ -254,7 +254,7 @@ void func_00199b90(O9b90* o) {
         u16 id = ((E9b90*)(i*8 + (u8*)o->e))->id;
         s32 sub = -1;
         if (id != 0x4a) sub = ((E9b90*)(i*8 + (u8*)o->e))->sub;
-        s32 r = func_00198c28(id, sub);
+        s32 r = signal_hook_get_or_add(id, sub);
         switch (((E9b90*)(i*8 + (u8*)o->e))->kind) {
         case 0: func_00198e70(r, o->h->x); break;
         case 1: func_00198ea8(r, o->h->x); break;
@@ -283,8 +283,8 @@ void func_00199c68(P199* p) {
 // 00199cd0 (from src/anon/batch_w43.cpp)
 namespace n00199cd0 {
 struct P199 { u32 f0; u32 flag : 1; u32 rest : 31; u32 f8; u8* o; u32 f16; };
-void func_00199cd0(P199* p) asm("func_00199cd0");
-void func_00199cd0(P199* p) {
+void unit_group_delete_objs(P199* p) asm("unit_group_delete_objs");
+void unit_group_delete_objs(P199* p) {
     p->flag = 1;
     u8* o = p->o;
     while (o) {
@@ -323,7 +323,7 @@ W1962Nd* YS__ZONE__Create(W1962Ent*) asm("YS__ZONE__Create");
 s32 YS__UNIT_GROUP__init_appear_sub(W1962Ev*) asm("YS__UNIT_GROUP__init_appear_sub");
 W1962Chr* GetCharaData_0016e920(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 s32 Ti__MGObj__IsInitAppear(W1962Chr*) asm("Ti__MGObj__IsInitAppear");
-void func_00199f90(W1962Obj*, W1962Ev*) asm("func_00199f90");
+void unit_group_appear_obj(W1962Obj*, W1962Ev*) asm("unit_group_appear_obj");
 void func_0019ab30(W1962Obj*, u16) asm("func_0019ab30");
 void YS__UNIT_GROUP__init_appear(W1962Obj* o) asm("YS__UNIT_GROUP__init_appear");
 void YS__UNIT_GROUP__init_appear(W1962Obj* o) {
@@ -354,7 +354,7 @@ void YS__UNIT_GROUP__init_appear(W1962Obj* o) {
                 if (c->kind != 16 || Ti__MGObj__IsInitAppear(c)) {
                     switch (e->mode) {
                     case 0: case 1: case 3:
-                        func_00199f90(o, e);
+                        unit_group_appear_obj(o, e);
                         break;
                     case 2:
                         switch (c->kind) {
@@ -380,8 +380,8 @@ char* func_0016e920(u32) asm("func_0016e920");
 u32 YS__UNIT_GROUP__init_appear_sub(char*) asm("YS__UNIT_GROUP__init_appear_sub");
 u32 func_0019ab30(char*, u32) asm("func_0019ab30");
 void func_00199938(char*, char*) asm("_ZNK2YS13UNIT_DATA_OBJ6appearEPNS_10UNIT_GROUPE");
-void func_00199f90(char* t, char* s) asm("func_00199f90");
-void func_00199f90(char* t, char* s) {
+void unit_group_appear_obj(char* t, char* s) asm("unit_group_appear_obj");
+void unit_group_appear_obj(char* t, char* s) {
     u32 w = *(u32*)(t + 4);
     u8 fl = w & 1;
     if (!fl) {
@@ -442,7 +442,7 @@ struct W1809S19a1 { u8 type; u8 pad; u16 h2; };
 struct W1809O19a1 { u8 pad[8]; W1809S19a1* p; };
 s32 func_0019a480() asm("func_0019a480");
 void func_0019a808() asm("func_0019a808");
-void func_0019af98() asm("func_0019af98");
+void unit_group_signal_end() asm("unit_group_signal_end");
 void func_0019b4d0() asm("func_0019b4d0");
 void YS__UNIT_GROUP__appear_npc() asm("YS__UNIT_GROUP__appear_npc");
 void YS__UNIT_GROUP__activate() asm("YS__UNIT_GROUP__activate");
@@ -456,7 +456,7 @@ s32 func_0019a1a0(W1809O19a1* o, s32 a1) {
         if (a1 == 0 || func_0019a480() == 0) return 0;
         break;
     case 2: func_0019a808(); break;
-    case 3: func_0019af98(); break;
+    case 3: unit_group_signal_end(); break;
     case 6: YS__UNIT_GROUP__appear_npc(); break;
     case 7:
         if (a1 == 0) break;
@@ -555,7 +555,7 @@ struct Ctx_w1568 { u8 pad[0x6c]; Sub_w1568* sub; };
 extern u8 D_0032bae0 asm("D_0032bae0");
 s32 func_001917b0(void) asm("func_001917b0");
 s32 func_00196768(u8, u8) asm("func_00196768");
-void func_0019a610(Obj_w1568_9a*, Key_w1568*, s32) asm("func_0019a610");
+void unit_group_map_jump(Obj_w1568_9a*, Key_w1568*, s32) asm("unit_group_map_jump");
 s32 YS__UNIT_GROUP__jump_area(Obj_w1568_9a*, Key_w1568*, Sub_w1568*, s32, s32) asm("YS__UNIT_GROUP__jump_area");
 s32 func_001db198(Ctx_w1568*, u8) asm("func_001db198");
 s32 func_0019a480(Obj_w1568_9a* p, Ctx_w1568* c) asm("func_0019a480");
@@ -579,7 +579,7 @@ s32 func_0019a480(Obj_w1568_9a* p, Ctx_w1568* c)
     case 0: {
         u8 bb = p->b0;
         if (!bb && r == 0 && func_001db198(c, p->info->id)) {
-            func_0019a610(p, &k, 0);
+            unit_group_map_jump(p, &k, 0);
             p->flags |= 1;
         }
         break;
@@ -602,8 +602,8 @@ extern u8 D_0032bae0 asm("D_0032bae0");
 s32 YS__SIGNAL__Call(u32, u32) asm("YS__SIGNAL__Call");
 void AREA__MapJump(void*, u32, u32, u32, u32) asm("AREA__MapJump");
 union Obj5b { struct { u32 f0, f4; u16* info; } s; s16 h[6]; };
-void func_0019a610(Obj5b* o, Rec5* src) asm("func_0019a610");
-void func_0019a610(Obj5b* o, Rec5* src) {
+void unit_group_map_jump(Obj5b* o, Rec5* src) asm("unit_group_map_jump");
+void unit_group_map_jump(Obj5b* o, Rec5* src) {
     D_0032bb00 = *src;
     if (YS__SIGNAL__Call(1, o->s.info[1]) == 0) {
         u32 a = 0, b = 0;
@@ -621,7 +621,7 @@ extern void* D_0034e948 asm("D_0034e948");
 V4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void YS__OBJ__get_dir(V4*, void*) asm("YS__OBJ__get_dir");
 void dk__BILLBOARD__DrawGuide(u8, u8, u8) asm("dk__BILLBOARD__DrawGuide");
-void func_0015b268(f32, s32) asm("func_0015b268");
+void billboard_show_disable_reason(f32, s32) asm("billboard_show_disable_reason");
 s32 func_001967f0(u8, u8, s32) asm("func_001967f0");
 static inline f32 vnorm(V4* v) {
     f32 len;
@@ -644,7 +644,7 @@ s32 YS__UNIT_GROUP__jump_area(void* self, u8* ids, f32* pos, u8 flag, u8 arg) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvmul.xyz $vf1, $vf1, $vf2\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tqmfc2 $8, $vf1\n\tmtc1 $8, %0" : "=f"(dot) : "r"(&v), "r"(&w) : "$8", "memory");
     if (dot >= z) {
         if (flag) dk__BILLBOARD__DrawGuide(ids[1], ids[0], arg);
-        else func_0015b268(6.0f, func_001967f0(ids[0], ids[1], 0));
+        else billboard_show_disable_reason(6.0f, func_001967f0(ids[0], ids[1], 0));
         return 1;
     }
     return 0;
@@ -669,7 +669,7 @@ s32 YS__OBJ__SearchBySerial(u16) asm("YS__OBJ__SearchBySerial");
 s32 func_00195700(u8*, u16) asm("func_00195700");
 s32 YS__UNIT_DATA_OBJ__appear(W1965cEnt*, W1965cObj*, W1965cV*) asm("YS__UNIT_DATA_OBJ__appear");
 s32 func_00199938(W1965cEnt*, W1965cObj*) asm("func_00199938");
-s32 func_0019ac80(W1965cObj*) asm("func_0019ac80");
+s32 unit_group_levelup_to_entry(W1965cObj*) asm("unit_group_levelup_to_entry");
 W1965cV YS__UNIT_GROUP__RandomPosPlayer(s32) asm("YS__UNIT_GROUP__RandomPosPlayer");
 W1965cV YS__UNIT_GROUP__RandomPos(s32, W1965cV*, f32, f32) asm("YS__UNIT_GROUP__RandomPos");
 void func_0019a808(W1965cObj* o) asm("func_0019a808");
@@ -710,7 +710,7 @@ void func_0019a808(W1965cObj* o)
                 }
             }
         } while (!(o->timer <= 0.0f));
-    } while (func_0019ac80(o));
+    } while (unit_group_levelup_to_entry(o));
 }
 } // n0019a808
 
@@ -734,13 +734,13 @@ u32 byte48_ge100(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7)
 namespace n0019aa00 {
 struct BF { u32 f0; u32 flag : 1; };
 s32 byte48_ge100(u8*, u8*) asm("byte48_ge100");
-void func_0019ab80(u8*) asm("func_0019ab80");
+void unit_group_dec_count(u8*) asm("unit_group_dec_count");
 void YS__UNIT_GROUP__dead_enemy(BF* a0, UgBtlObj* a1) asm("YS__UNIT_GROUP__dead_enemy");
 void YS__UNIT_GROUP__dead_enemy(BF* a0, UgBtlObj* a1) {
     if ((u8)a0->flag) return;
     if (!(a1->flags_588 & 0x800)) return;
     if (byte48_ge100((u8*)a0, (u8*)a1)) return;
-    func_0019ab80((u8*)a0);
+    unit_group_dec_count((u8*)a0);
 }
 } // n0019aa00
 
@@ -751,7 +751,7 @@ s32 byte48_ge100(u8*, u8*) asm("byte48_ge100");
 u32 func_0016bff0(u8*) asm("func_0016bff0");
 void func_001956e8(u8*, u32) asm("func_001956e8");
 s32 func_0016bf20(u8*) asm("func_0016bf20");
-void func_0019ab80(u8*) asm("func_0019ab80");
+void unit_group_dec_count(u8*) asm("unit_group_dec_count");
 void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) asm("YS__UNIT_GROUP__leave_enemy");
 void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) {
     if (e->flags_7f8 & 4) {
@@ -759,7 +759,7 @@ void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) {
     } else {
         func_001956e8(&D_0034f250, func_0016bff0((u8*)e));
         s32 r = func_0016bf20((u8*)e);
-        if (r >= 0 && (r < 2 || r == 3) && (e->flags_588 & 0x800)) func_0019ab80((u8*)o);
+        if (r >= 0 && (r < 2 || r == 3) && (e->flags_588 & 0x800)) unit_group_dec_count((u8*)o);
     }
     o->field_14 = o->def->field_20;
 }
@@ -783,8 +783,8 @@ s32 func_0019ab30(s32* p) {
 
 // 0019ab80 (from src/anon/auto80_199_queue.cpp)
 namespace n0019ab80 {
-void func_0019ab80(u32 a0) asm("func_0019ab80");
-void func_0019ab80(u32 a0) {
+void unit_group_dec_count(u32 a0) asm("unit_group_dec_count");
+void unit_group_dec_count(u32 a0) {
     u32 t7 = ((UnitGroup*)a0)->flags;
     u8 t6 = (u8)(t7 & 1);
     if (t6 != 0) {
@@ -850,15 +850,15 @@ u32 func_0019ac30(u32 a0, u32 a1) {
 namespace n0019ac80 {
 s32 func_0019ad58(u8*) asm("func_0019ad58");
 void YS__UNIT_GROUP__levelup(u8*) asm("YS__UNIT_GROUP__levelup");
-s32 func_0019ad00(u8*, u8) asm("func_0019ad00");
-s32 func_0019ac80(UnitGroup* p) asm("func_0019ac80");
-s32 func_0019ac80(UnitGroup* p) {
+s32 unit_group_has_level_entry(u8*, u8) asm("unit_group_has_level_entry");
+s32 unit_group_levelup_to_entry(UnitGroup* p) asm("unit_group_levelup_to_entry");
+s32 unit_group_levelup_to_entry(UnitGroup* p) {
     if (p->level >= 200) return 0;
     s32 n = func_0019ad58((u8*)p);
     if (p->def->field_22 < n) return 0;
     while (1) {
         YS__UNIT_GROUP__levelup((u8*)p);
-        if (func_0019ad00((u8*)p, p->level)) return 1;
+        if (unit_group_has_level_entry((u8*)p, p->level)) return 1;
         if (p->level >= 200) return 0;
     }
 }
@@ -869,8 +869,8 @@ namespace n0019ad00 {
 struct W2365_Ent { u8 type; u8 pad1[0x13]; u8 id; u8 pad2[0x2b]; };
 struct W2365_Tbl { u8 pad0[4]; u16 count; u8 pad1[0x42]; W2365_Ent e[1]; };
 struct W2365_Own { u8 pad0[8]; W2365_Tbl* tbl; };
-s32 func_0019ad00(W2365_Own* o, s32 id) asm("func_0019ad00");
-s32 func_0019ad00(W2365_Own* o, s32 id)
+s32 unit_group_has_level_entry(W2365_Own* o, s32 id) asm("unit_group_has_level_entry");
+s32 unit_group_has_level_entry(W2365_Own* o, s32 id)
 {
     for (s32 i = 0; i < o->tbl->count; i++) {
         if (o->tbl->e[i].type == 2 && o->tbl->e[i].id == id) return 1;
@@ -944,8 +944,8 @@ void YS__UNIT_GROUP__check_levelup(Own* p, s32 lv)
 // 0019af98 (from src/anon/batch_w19.cpp)
 namespace n0019af98 {
 void YS__SIGNAL__Call(u32, u32) asm("YS__SIGNAL__Call");
-void func_0019af98(UnitGroup* p) asm("func_0019af98");
-void func_0019af98(UnitGroup* p) {
+void unit_group_signal_end(UnitGroup* p) asm("unit_group_signal_end");
+void unit_group_signal_end(UnitGroup* p) {
     UgDef* t = p->def;
     YS__SIGNAL__Call(t->field_1c, t->id);
     p->flags |= 1;
@@ -1320,10 +1320,10 @@ void Ti__ACTION_PO_JUMP__exec_jump(W1647Group* g)
 namespace n0019b970 {
 struct Sub19 { u32 a; u32 b; u32 c; u32 d; };
 struct Elem19 { u32 x0; Sub19 s; u8 pad[36]; ~Elem19(); };
-void func_00199cd0(Elem19*) asm("func_00199cd0");
-inline Elem19::~Elem19() { func_00199cd0(this); }
+void unit_group_delete_objs(Elem19*) asm("unit_group_delete_objs");
+inline Elem19::~Elem19() { unit_group_delete_objs(this); }
 extern Elem19 D_01c62198[64] asm("D_01c62198");
-void wt19(u32 init, u32 prio, u32, u32) asm("_Z16wtarget_0019b970jjjj");
+void wt19(u32 init, u32 prio, u32, u32) asm("_Z36YS__UNIT_GROUP__static_init_destructjjjj");
 void wt19(u32 init, u32 prio, u32, u32)
 {
     if (prio == 0xffff && init == 1) {
@@ -1344,7 +1344,7 @@ void wt19(u32 init, u32 prio, u32, u32)
         top:
             if (p == base) goto out;
             p--;
-            func_00199cd0(p);
+            unit_group_delete_objs(p);
             goto top;
         out:;
         }
@@ -1355,18 +1355,18 @@ void wt19(u32 init, u32 prio, u32, u32)
 
 // 0019ba20 (from src/anon/tiny_wrappers_more.cpp)
 namespace n0019ba20 {
-u32 func_0019b970(u32, u32, u32, u32) asm("func_0019b970");
+u32 YS__UNIT_GROUP__static_init_destruct(u32, u32, u32, u32) asm("YS__UNIT_GROUP__static_init_destruct");
 u32 YS__UNIT_GROUP__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__UNIT_GROUP__static_init");
 u32 YS__UNIT_GROUP__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0019b970(0x00000001u, 0x0000ffffu, a2, a3);
+    return YS__UNIT_GROUP__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 } // n0019ba20
 
 // 0019ba40 (gap: _GLOBAL__D_ stub)
 namespace n0019ba40 {
-u32 func_0019b970(u32, u32, u32, u32) asm("func_0019b970");
+u32 YS__UNIT_GROUP__static_init_destruct(u32, u32, u32, u32) asm("YS__UNIT_GROUP__static_init_destruct");
 u32 func_0019ba40(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0019ba40");
 u32 func_0019ba40(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0019b970(0, 0x0000ffffu, a2, a3);
+    return YS__UNIT_GROUP__static_init_destruct(0, 0x0000ffffu, a2, a3);
 }
 } // n0019ba40

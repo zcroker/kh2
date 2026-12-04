@@ -389,7 +389,7 @@ bool YS__OBJ__is_exist(O_w3727*) asm("YS__OBJ__is_exist");
 bool func_001b58a8() asm("func_001b58a8");
 s32 func_001c8ab0() asm("func_001c8ab0");
 bool YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
-bool func_001410c8() asm("func_001410c8");
+bool dk__ObjCamera__isMode7() asm("dk__ObjCamera__isMode7");
 bool func_001917c0() asm("func_001917c0");
 s32 YS__SHEET__is_mpdrive(s32) asm("YS__SHEET__is_mpdrive");
 s32 YS__LIMIT_TABLE__CanExec() asm("YS__LIMIT_TABLE__CanExec");
@@ -404,7 +404,7 @@ done:
 body:
     if (func_001b58a8()) goto fail;
     if (func_001c8ab0() != 2) { bool b = !YS__MUTEX__is_lock(&D_00351eb8, 0); if (!b) goto fail; }
-    if (func_001410c8()) goto fail;
+    if (dk__ObjCamera__isMode7()) goto fail;
     if (!func_001917c0()) { r = 0; goto done; }
     r = !YS__SHEET__is_mpdrive(o->x);
     goto done;
@@ -753,7 +753,7 @@ void YS__MISSION_SCORE__open(u32* p, u32 a, u32 b, u32 c) {
 
 // 001d4e00 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001d4e00 {
-u32 func_0014f8d0(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_0014f8d0");
+u32 dk__INFORMATION__openCounter(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__INFORMATION__openCounter");
 u32 func_001d16f8(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_001d16f8");
 u32 func_001d4e00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001d4e00");
 u32 func_001d4e00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -767,7 +767,7 @@ u32 func_001d4e00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r7 = 0;
     u32 r11 = *(u32*)(s0 + 36);
     u32 r8 = 4;
-    u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0014f8d0)(r4, r5, r6, r7, r8, r9, r10, r11);
+    u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__INFORMATION__openCounter)(r4, r5, r6, r7, r8, r9, r10, r11);
     *(u32*)(s0 + 48) = ret;
     return ret;
 }
@@ -795,7 +795,7 @@ struct K1d4e50
   u8 pad[0x28];
   u16 f2a;
 };
-void func_001d4f40(M1d4e50 *, u16, u8) asm("func_001d4f40");
+void YS__MISSION_COUNT__add_decayed(M1d4e50 *, u16, u8) asm("YS__MISSION_COUNT__add_decayed");
 void func_001d4e50(M1d4e50 *m, K1d4e50 *k) asm("func_001d4e50");
 void func_001d4e50(M1d4e50 *m, K1d4e50 *k)
 {
@@ -837,20 +837,20 @@ void func_001d4e50(M1d4e50 *m, K1d4e50 *k)
   a = hit->age;
 
   hit->age = a + 1;
-  func_001d4f40(m, k->f2a, a);
+  YS__MISSION_COUNT__add_decayed(m, k->f2a, a);
 }
 } // n001d4e50
 
 // 001d4ef0 (from src/anon/batch_w30.cpp)
 namespace n001d4ef0 {
 u8* table_find_or_add(void*, s32, u32) asm("table_find_or_add");
-void func_001d4f40(void*, u32, u32) asm("func_001d4f40");
+void YS__MISSION_COUNT__add_decayed(void*, u32, u32) asm("YS__MISSION_COUNT__add_decayed");
 void func_001d4ef0(u8* p, u8* a) asm("func_001d4ef0");
 void func_001d4ef0(u8* p, u8* a) {
     u8* v = table_find_or_add(p + 56, 1, a[0]);
     u32 c = v[1];
     v[1] = c + 1;
-    func_001d4f40(p, *(u16*)(a + 0x42), c);
+    YS__MISSION_COUNT__add_decayed(p, *(u16*)(a + 0x42), c);
 }
 } // n001d4ef0
 

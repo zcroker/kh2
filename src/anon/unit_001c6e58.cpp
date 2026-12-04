@@ -8,11 +8,11 @@ struct NoTail { ~NoTail() {} };
 
 // 001c6e58 (from src/anon/batch_w24.cpp)
 namespace n001c6e58 {
-void func_001c23a8(u32*, u32, s32, s32, s32, u32, u32) asm("func_001c23a8");
+void YS__MASSOBJ__MASSOBJ_base(u32*, u32, s32, s32, s32, u32, u32) asm("YS__MASSOBJ__MASSOBJ_base");
 extern void* D_00351d38[] asm("D_00351d38");
 void YS__PRIZEOBJ__PRIZEOBJ(u32* p, u32 a, u32 b, u32 c) asm("YS__PRIZEOBJ__PRIZEOBJ");
 void YS__PRIZEOBJ__PRIZEOBJ(u32* p, u32 a, u32 b, u32 c) {
-    func_001c23a8(p, a, 0, 1, 0, c, b);
+    YS__MASSOBJ__MASSOBJ_base(p, a, 0, 1, 0, c, b);
     *(void**)p = D_00351d38;
 }
 } // n001c6e58
@@ -20,10 +20,10 @@ void YS__PRIZEOBJ__PRIZEOBJ(u32* p, u32 a, u32 b, u32 c) {
 // 001c6ea0 (from src/anon/batch_w25.cpp)
 namespace n001c6ea0 {
 extern u8 D_00351d38 asm("D_00351d38");
-void func_001c23a8(void*, u32, u32, u32, u32, u32, u32) asm("func_001c23a8");
-void func_001c6ea0(void* o, u32 a, u32 b, u32 c) asm("func_001c6ea0");
-void func_001c6ea0(void* o, u32 a, u32 b, u32 c) {
-    func_001c23a8(o, a, 0, 1, 0, c, b);
+void YS__MASSOBJ__MASSOBJ_base(void*, u32, u32, u32, u32, u32, u32) asm("YS__MASSOBJ__MASSOBJ_base");
+void YS__PRIZEOBJ__PRIZEOBJ_c1(void* o, u32 a, u32 b, u32 c) asm("YS__PRIZEOBJ__PRIZEOBJ_c1");
+void YS__PRIZEOBJ__PRIZEOBJ_c1(void* o, u32 a, u32 b, u32 c) {
+    YS__MASSOBJ__MASSOBJ_base(o, a, 0, 1, 0, c, b);
     *(void**)o = &D_00351d38;
 }
 } // n001c6ea0

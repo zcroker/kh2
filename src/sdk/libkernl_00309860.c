@@ -189,7 +189,7 @@ Ent* iob_alloc(void)
 
 /* ---- 0x309d60 */
 extern int sceSifCallRpc(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp);
-extern int func_00306698(int) asm("_Z13func_00306698i");
+extern int DelayThread(int) asm("_Z11DelayThreadi");
 int fileio_call_rpc_retry(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry)
 {
     int i, d, r;
@@ -201,7 +201,7 @@ int fileio_call_rpc_retry(void *cd, int fno, int mode, void *send, int ssize, vo
             break;
         if (noretry)
             break;
-        func_00306698(d * 1000);
+        DelayThread(d * 1000);
         if (d < 127)
             d *= 2;
         i++;

@@ -2,8 +2,8 @@
 
 extern "C" {
 void dk__Octree__intersectLine(u32, u32, u32*, u32*, u32);
-void func_00150e00(void*, u32, u32, u32, u32, s32);
-void func_001399c0(s32);
+void dk__TIMER__create(void*, u32, u32, u32, u32, s32);
+void dk__Obj2D__localHideByOwner(s32);
 void dk__Obj2D__setLocalPauseGroup(s32);
 void func_00179f10(void*);
 void func_001781a8(void*);
@@ -22,7 +22,7 @@ void func_0028dac8(void*, s32);
 void* func_00281238(void);
 void func_0016e920(void*);
 void func_00076160(u32);
-void func_0014e658(void*);
+void fpscamera_calc_look_angles(void*);
 void dk__ObjCamera__setHome(void*);
 
 extern s32 D_00347f80;
@@ -63,7 +63,7 @@ void dk__Octree__intersectLine_2(u32 a0, u32 a1, u32 a2);  // 0x00143b60: defini
 void func_00150de0(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);  // 0x00150de0: definition moved into src/anon/unit_0014ecb8.cpp
 
 // 00154b18: moved to src/anon/unit_00153ea0.cpp
-void func_00154b18(u8* p);
+void dk__GAUGE_ENEMY__end(u8* p);
 
 // Clamp to [0, 128].
 void func_00161a58(s32 v);  // 0x00161a58: definition moved into src/anon/unit_001614e8.cpp

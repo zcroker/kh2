@@ -33,7 +33,7 @@ void func_001c7b88(void* p, u32 a1)
 }
 
 // 0x1c7bc8: C1 constructor.
-void func_001c7bc8(void* p, u32 a1)
+void YS__PRIZE_MU__PRIZE_MU(void* p, u32 a1)
 {
     YS__PRIZE__PRIZE(p, a1, 256, 96);
     *(void**)p = &D_00351da8;
@@ -41,7 +41,7 @@ void func_001c7bc8(void* p, u32 a1)
 }
 
 // 0x1c7c08 / 0x1c7c38: D2 / D1 destructors.
-void func_001c7c08(void* p)
+void YS__PRIZE_MU__dtor_base(void* p)
 {
     struct NoTail { ~NoTail() {} } nt;
     *(void**)p = &D_00351da8;
@@ -49,7 +49,7 @@ void func_001c7c08(void* p)
     func_001a4e30(p);
 }
 
-void func_001c7c38(void* p)
+void YS__PRIZE_MU__dtor(void* p)
 {
     struct NoTail { ~NoTail() {} } nt;
     *(void**)p = &D_00351da8;
@@ -58,7 +58,7 @@ void func_001c7c38(void* p)
 }
 
 // 0x1c7c68: D0 (deleting) destructor.
-void func_001c7c68(void* p)
+void YS__PRIZE_MU__dtor_delete(void* p)
 {
     *(void**)p = &D_00351da8;
     D_00351d98 = 0;
@@ -77,7 +77,7 @@ void YS__PRIZE_MU__AppearTable(u32 a, u32 b)
     }
 }
 
-void func_001c7d90(u32 a0, f32 x)
+void YS__PRIZE_MU__Scatter(u32 a0, f32 x)
 {
     if (!D_00351d98) return;
     for (s32 i = 0; i < 3; i++) {

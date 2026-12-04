@@ -5,11 +5,11 @@ u32 dk__Obj2D__DestroyLoop(u32, u32, u32, u32);
 u32 dk__COMMAND_DRAW__on(u32, u32, u32, u32);
 u32 dk__GAUGE_DRAW__on(u32, u32, u32, u32);
 u32 dk__Octree__showSky(u32, u32, u32, u32);
-u32 func_00143208(u32, u32, u32, u32);
+u32 dk__Octree__hideSky(u32, u32, u32, u32);
 u32 func_00146e88(u32, u32, u32, u32);
 u32 dk__OctDrawFile__showSky(u32, u32, u32, u32);
 u32 func_00148560(u32, u32, u32, u32);
-u32 func_0014ce88(u32, u32, u32, u32);
+u32 vsync_update_frame_time(u32, u32, u32, u32);
 u32 dk__GET_MUNNY__create(u32, u32, u32, u32);
 u32 dk__NEXT_EXP__create(u32, u32, u32, u32);
 u32 func_0016bd60(u32, u32, u32, u32);
@@ -20,8 +20,8 @@ u32 YS__OBJ__create_active_path(u32, u32, u32, u32);
 u32 func_001afa50(u32, u32, u32, u32);
 u32 YS__PIERROT__set_attacker(u32, u32, u32, u32);
 u32 YS__FIELD_COMMAND__set_side(u32, u32, u32, u32);
-u32 func_001bf100(u32, u32, u32, u32);
-u32 func_001c8cc0(u32, u32, u32, u32);
+u32 YS__PLAYER_COMMAND__mask_ab0_set(u32, u32, u32, u32);
+u32 YS__SUMMON__get_tink_msg(u32, u32, u32, u32);
 u32 YS__LIGHTCYCLE__exec(u32, u32, u32, u32);
 u32 func_001d5a38(u32, u32, u32, u32);
 u32 func_001d6ab0(u32, u32, u32, u32);
@@ -39,12 +39,12 @@ u32 Tz__MenuCursor__SetPri(u32, u32, u32, u32);
 u32 func_0028dac8(u32, u32, u32, u32);
 u32 func_00290948(u32, u32, u32, u32);
 u32 func_002ba2e8(u32, u32, u32, u32);
-u32 func_002ba330(u32, u32, u32, u32);
+u32 sound_se_fade_bank2(u32, u32, u32, u32);
 u32 worldmap__Libretto__exec(u32, u32, u32, u32);
 u32 worldmap__Libretto__parse(u32, u32, u32, u32);
 u32 func_002dc7e8(u32, u32, u32, u32);
 u32 func_002dd348(u32, u32, u32, u32);
-u32 func_002eda40(u32, u32, u32, u32);
+u32 timer_countdown_signal151(u32, u32, u32, u32);
 u32 sceVu0ApplyMatrix(u32, u32, u32, u32);
 u32 _malloc_r(u32, u32, u32, u32);
 u32 _puts_r(u32, u32, u32, u32);
@@ -55,17 +55,17 @@ u32 _localeconv_r(u32, u32, u32, u32);
 
 u32 dk__Obj2D__destroyLoopExec(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013a218: definition moved into src/anon/unit_001393c8.cpp
 
-u32 func_0013b2f8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013b2f8: definition moved into src/anon/unit_0013a8b8.cpp
+u32 command_draw_global_on(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013b2f8: definition moved into src/anon/unit_0013a8b8.cpp
 
-u32 func_0013dab0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dab0: definition moved into src/anon/unit_0013a8b8.cpp
+u32 gauge_draw_on_set_flag(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dab0: definition moved into src/anon/unit_0013a8b8.cpp
 
 u32 dk__Octree__showSky(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001431e8: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_00143208(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143208: definition moved into src/anon/unit_00142c90.cpp
+u32 dk__Octree__hideSky(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143208: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_00143228(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143228: definition moved into src/anon/unit_00142c90.cpp
+u32 dk__Octree__forceHideSky(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143228: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_00143248(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143248: definition moved into src/anon/unit_00142c90.cpp
+u32 dk__Octree__releaseHideSky(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143248: definition moved into src/anon/unit_00142c90.cpp
 
 u32 func_00143328(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143328: definition moved into src/anon/unit_00142c90.cpp
 

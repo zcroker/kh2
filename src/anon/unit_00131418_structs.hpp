@@ -57,7 +57,7 @@ U131418_CHECK(U131418_TEXAnmWork, field_278, 0x278);
 U131418_CHECK(U131418_TEXAnmWork, field_27c, 0x27c);
 U131418_SIZE(U131418_TEXAnmWork, 0x280);
 
-// Chunk data of a TEXAnmWork (what func_00132c68 returns).
+// Chunk data of a TEXAnmWork (what kn__TEXAnmWork__getChunkData returns).
 struct U131418_TexAnmData {
     u16 field_0;                    // 0x00
     u16 id;                         // 0x02 compared with the id in getActiveTEXAnmWork

@@ -66,14 +66,14 @@ namespace n001c4188 {
 struct W1765Ent { s32 a, b; f32 f; };
 extern s32 D_00351600 asm("D_00351600");
 extern W1765Ent D_01d49658[] asm("D_01d49658");
-void func_001c4200(void*, s32) asm("func_001c4200");
+void crowd_ex660_list_insert(void*, s32) asm("crowd_ex660_list_insert");
 void YS__DEADREQUEST__Add(void* p, f32 x) asm("YS__DEADREQUEST__Add");
 void YS__DEADREQUEST__Add(void* p, f32 x) {
     s32 i;
     for (i = 0; i < D_00351600; i++) {
-        if (D_01d49658[i].f < x) { func_001c4200(p, i); return; }
+        if (D_01d49658[i].f < x) { crowd_ex660_list_insert(p, i); return; }
     }
-    if (D_00351600 == 0) func_001c4200(p, 0);
+    if (D_00351600 == 0) crowd_ex660_list_insert(p, 0);
 }
 }  // namespace n001c4188
 
@@ -82,8 +82,8 @@ namespace n001c4200 {
 struct ListEnt12 { u32 a; u32 b; f32 c; };
 extern ListEnt12 D_01d49658[30] asm("D_01d49658");
 extern s32 D_00351600 asm("D_00351600");
-void func_001c4200(u32 a, s32 idx, f32 f) asm("func_001c4200");
-void func_001c4200(u32 a, s32 idx, f32 f) {
+void crowd_ex660_list_insert(u32 a, s32 idx, f32 f) asm("crowd_ex660_list_insert");
+void crowd_ex660_list_insert(u32 a, s32 idx, f32 f) {
     for (s32 i = D_00351600 - 2; i >= idx; i--) D_01d49658[i + 1] = D_01d49658[i];
     ListEnt12* e = &D_01d49658[idx];
     e->a = a;
@@ -156,13 +156,13 @@ void func_001c42c0(void) {
 
 // ---- 001c4410 gap: C2 copy of the 0x1c4498 ctor (Mgr base ctor, vptr, wave angle table)
 namespace n001c4410 {
-void func_001db8f8(void*, u32, s32, s32) asm("func_001db8f8");
+void YS__CROWDOBJ__CROWDOBJ_base(void*, u32, s32, s32) asm("YS__CROWDOBJ__CROWDOBJ_base");
 extern u8 D_00351618[] asm("D_00351618");
 struct E16f { u8 pad[12]; f32 v; };
 extern E16f D_01d49590[] asm("D_01d49590");
 void func_001c4410(u8* p, u32 a1) asm("func_001c4410");
 void func_001c4410(u8* p, u32 a1) {
-    func_001db8f8(p, a1, 0, 1500);
+    YS__CROWDOBJ__CROWDOBJ_base(p, a1, 0, 1500);
     *(void**)p = D_00351618;
     for (s32 i = 0; i < 8; i++) D_01d49590[i].v = (f32)i * 0.125f * 6.2831855f;
 }
@@ -170,13 +170,13 @@ void func_001c4410(u8* p, u32 a1) {
 
 // ---- 001c4498 from src/anon/batch_w58.cpp
 namespace n001c4498 {
-void func_001db8f8(void*, u32, s32, s32) asm("func_001db8f8");
+void YS__CROWDOBJ__CROWDOBJ_base(void*, u32, s32, s32) asm("YS__CROWDOBJ__CROWDOBJ_base");
 extern u8 D_00351618[] asm("D_00351618");
 struct E16f { u8 pad[12]; f32 v; };
 extern E16f D_01d49590[] asm("D_01d49590");
-void func_001c4498(u8* p, u32 a1) asm("func_001c4498");
-void func_001c4498(u8* p, u32 a1) {
-    func_001db8f8(p, a1, 0, 1500);
+void YS__CROWD_M_EX660__CROWD_M_EX660(u8* p, u32 a1) asm("YS__CROWD_M_EX660__CROWD_M_EX660");
+void YS__CROWD_M_EX660__CROWD_M_EX660(u8* p, u32 a1) {
+    YS__CROWDOBJ__CROWDOBJ_base(p, a1, 0, 1500);
     *(void**)p = D_00351618;
     for (s32 i = 0; i < 8; i++) D_01d49590[i].v = (f32)i * 0.125f * 6.2831855f;
 }
@@ -195,11 +195,11 @@ extern s32 D_00351608 asm("D_00351608");
 extern u8 D_0035160c asm("D_0035160c");
 extern Pos1c4520 D_01d49580 asm("D_01d49580");
 void* area_alloc_1c4520(u32) asm("_ZN4AREA5AllocEj");
-void func_001c4498(struct Mgr1c4520*, void*) asm("func_001c4498");
+void YS__CROWD_M_EX660__CROWD_M_EX660(struct Mgr1c4520*, void*) asm("YS__CROWD_M_EX660__CROWD_M_EX660");
 struct Mgr1c4520 {
     u8 p0[2548]; Mgr1c4520* owner; u8 p9f8[2560 - 2552];
     static void* operator new(unsigned int n) { return area_alloc_1c4520(n); }
-    Mgr1c4520(void* a) { func_001c4498(this, a); }
+    Mgr1c4520(void* a) { YS__CROWD_M_EX660__CROWD_M_EX660(this, a); }
 };
 Mgr1c4520* YS__CROWDOBJ__Search(void*) asm("YS__CROWDOBJ__Search");
 void YS__BG__GetGroundPos(Pos1c4520*, Pos1c4520*, s32, f32, f32) asm("YS__BG__GetGroundPos");

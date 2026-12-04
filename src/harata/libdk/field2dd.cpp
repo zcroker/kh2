@@ -38,7 +38,7 @@ extern u8 D_0032bae0;
 u32 bar_count_type(void*, s32);
 u8* bar_find_nth(void*, s32, s32);  // entry_array_find_nth
 s32 func_0013d498(void);
-void func_0013b3f8(void);
+void command_draw_global_recreate(void);
 void dk__COMMAND_DRAW__leaveAll(void);
 s32 func_00242ea8(void);
 s32 func_0014a1f0(void);
@@ -68,7 +68,7 @@ void dk__Field2DD__restartCommand(void) {
             D_00347fd8.e[i].imd = 0;
     }
     if (func_0013d498()) return;
-    func_0013b3f8();
+    command_draw_global_recreate();
     func_0013a4a8();
 }
 

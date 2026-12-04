@@ -32,8 +32,8 @@ extern long func_00305b40(void);
 int sceGsSyncV(int x) asm("_Z10sceGsSyncVi") __attribute__((section(".text._Z13func_002f2508i")));
 /* 0x002f2508 sceGsSyncV: definition moved into src/sdk/libgraph2.c */
 
-extern int func_002f6fc0(int);
-extern int func_002f72c0(int);
+extern int cdvd_check_ncmd(int);
+extern int cdvd_check_scmd(int);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
 extern void func_00305640(int);
 extern char D_00364f50[];
@@ -44,7 +44,7 @@ int func_002f7118(void);  // 0x002f7118: definition moved into src/sdk/libcdvd_0
 extern char D_00365900[];
 extern char D_00364f80[];
 extern int D_00363dac;
-int func_002f7dc8(void);  // 0x002f7dc8: definition moved into src/sdk/libcdvd_002f77b0.c
+int sceCdGetError(void);  // 0x002f7dc8: definition moved into src/sdk/libcdvd_002f77b0.c
 
 typedef struct { int status; void *func; void *stack; int size; void *gp; int prio; int cur; u32 attr; void *option; } TP;
 extern TP D_01e331d8;
@@ -61,4 +61,4 @@ extern int sceRead(int, void *, int);
 extern int sceClose(int);
 extern int atoi(char *);
 extern char D_003762c8[];
-int func_002f2020(void);  // 0x002f2020: definition moved into src/sdk/libgraph_002f1e18.c
+int gs_romver_is_newer(void);  // 0x002f2020: definition moved into src/sdk/libgraph_002f1e18.c

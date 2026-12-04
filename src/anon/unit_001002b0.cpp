@@ -17,8 +17,8 @@ extern u8 D_0037aa00 asm("D_0037aa00");
 extern void (**D_0032b914)() asm("D_0032b914");
 extern BD_VALUE D_00378ae8 asm("D_00378ae8");
 /*TARGET 001002b0*/
-void func_001002b0(void) asm("func_001002b0");
-void func_001002b0(void) {
+void __do_global_dtors_aux(void) asm("__do_global_dtors_aux");
+void __do_global_dtors_aux(void) {
     if (!D_0037aa00) {
         void (**p)();
         void (*f)();
@@ -39,9 +39,9 @@ void func_001002b0(void) {
 namespace n00100338 {
 /*TARGET 00100338*/
 // Empty function that still saves ra (clobber forces the frame).
-void func_00100338(void) asm("func_00100338");
+void call___do_global_dtors_aux(void) asm("call___do_global_dtors_aux");
 // Empty function that still saves ra (clobber forces the frame).
-void func_00100338(void) {
+void call___do_global_dtors_aux(void) {
     asm volatile("" : : : "$31");
 }
 }  // namespace n00100338
@@ -51,10 +51,10 @@ namespace n00100350 {
 /*TARGET 00100350*/
 // 0x001003c8: definition moved into src/libgcc/unwind-dw2-fde.c
 
-void func_00100350(void) asm("_Z13func_00100350v");
+void frame_dummy(void) asm("_Z11frame_dummyv");
 // 0x001003c8: definition moved into src/libgcc/unwind-dw2-fde.c
 
-void func_00100350(void) {
+void frame_dummy(void) {
     if (__register_frame_info != 0) {
         __register_frame_info(&D_00378ae8, (u32)&D_0037aa08);
     }
@@ -71,8 +71,8 @@ void func_00100350(void) {
 namespace n001003b0 {
 /*TARGET 001003b0*/
 // Empty function that still saves ra (the clobber forces the frame).
-void func_001003b0() asm("func_001003b0");
+void call_frame_dummy() asm("call_frame_dummy");
 // Empty function that still saves ra (the clobber forces the frame).
-void func_001003b0() { asm volatile("" ::: "$31"); }
+void call_frame_dummy() { asm volatile("" ::: "$31"); }
 }  // namespace n001003b0
 

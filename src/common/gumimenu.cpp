@@ -62,7 +62,7 @@ u8 D_0032bad0[3] = {0, 0, 0};
 
 extern "C" {
 void pad_set_button_map(s32);
-void func_00168548(const char*, s32, s32);
+void YS__FILE__ReadBackReserved(const char*, s32, s32);
 void func_00170888(TASK*);
 void func_003058a0(s32);  // FlushCache
 void YS__FILE__LoadGumiIndex(void);
@@ -81,7 +81,7 @@ u8* func_00104318(s32 i) {
     return s_buf[i - 1];
 }
 
-u8 func_00104340(s32 i) {
+u8 gumimenu_get_flag(s32 i) {
     return D_0032bad0[i];
 }
 
@@ -89,21 +89,21 @@ void func_00104358(s32 i, u8 v) {
     D_0032bad0[i] = v;
 }
 
-u8* func_00104370(void) {
-    u8 ok = func_00104340(0);
+u8* gumimenu_get_buf0(void) {
+    u8 ok = gumimenu_get_flag(0);
     u8* r = 0;
     if (ok) r = s_buf0;
     return r;
 }
 
-u8* func_001043a0(s32 i) {
-    if (!func_00104340(i + 1)) return 0;
+u8* gumimenu_get_buf(s32 i) {
+    if (!gumimenu_get_flag(i + 1)) return 0;
     return s_buf[i];
 }
 
 void D_001043e8(TASK* task) {
     pad_set_button_map(4);
-    func_00168548("ovl_gumimenu.x", 0, 0);
+    YS__FILE__ReadBackReserved("ovl_gumimenu.x", 0, 0);
     func_00170888(task);
     func_003058a0(2);
     YS__FILE__LoadGumiIndex();
@@ -140,7 +140,7 @@ u32 GUMIMENU__CreateTask(u32 a0, u32 a1, u32 a2) {
     return func_00102788(D_0032ba90.manager, a0, a1, a2);
 }
 
-void func_001045b8(u32 a, u32 b, u32 c, u32 d) {
+void gumimenu_create_thread(u32 a, u32 b, u32 c, u32 d) {
     TASK_MANAGER__create_thread(D_0032ba90.manager, a, b, c, d);
 }
 }

@@ -22,8 +22,8 @@ extern "C" float fabsf(float);
 // 0010f338 (was src/anon/batch_w1664.cpp)
 namespace n0010f338 {
 /*TARGET 0010f338*/
-f32 func_0010f338(u8* p) asm("func_0010f338");
-f32 func_0010f338(u8* p) { return ((FrObj*)p)->field_bf0; }
+f32 kn__Friend__getFieldBf0(u8* p) asm("kn__Friend__getFieldBf0");
+f32 kn__Friend__getFieldBf0(u8* p) { return ((FrObj*)p)->field_bf0; }
 }  // namespace n0010f338
 
 // 0010f340 (was src/anon/auto200_999_queue.cpp)
@@ -31,10 +31,10 @@ namespace n0010f340 {
 /*TARGET 0010f340*/
 // 00108c00: moved to src/anon/unit_001085a8.cpp
 
-u32 func_0010f340(u32 a0, u32 a1, u32 a2, f32 a3) asm("_Z13func_0010f340jjjf");
+u32 kn__Friend__isInActionRange(u32 a0, u32 a1, u32 a2, f32 a3) asm("_Z27kn__Friend__isInActionRangejjjf");
 // 00108c00: moved to src/anon/unit_001085a8.cpp
 
-u32 func_0010f340(u32 a0, u32 a1, u32 a2, f32 a3) {
+u32 kn__Friend__isInActionRange(u32 a0, u32 a1, u32 a2, f32 a3) {
     (void)a0;
     FrRelPos* pos = (FrRelPos*)a1;
     FrActRange* r = (FrActRange*)a2;
@@ -113,7 +113,7 @@ u8* getFSR_f44(Of44*) asm("_ZN2kn6Friend16getFriendSaveRamEv");
 s32 ct_10f7b0_f44(Of44*, s32, s32) asm("_Z26kn__Friend__equipedAbilityjjjj");
 s32 uc_1a1de0_f44(Hf44*) asm("_Z21YS__SHEET__is_mpdrivejjjj");
 s32 func_0010cc80(Of44*) asm("func_0010cc80");
-s32 func_0010f340(Of44*, QWf44*, Tf44*, f32) asm("func_0010f340");
+s32 kn__Friend__isInActionRange(Of44*, QWf44*, Tf44*, f32) asm("kn__Friend__isInActionRange");
 /*TARGET 0010f448*/
 // Checks whether an action entry may be used now (party member, flags, save state, target, facing).
 // The ==3 return shares its block with the failed ctarget call (goto zero) so if-conversion keeps it,
@@ -142,7 +142,7 @@ s32 func_0010f448(Of44* o, Af44* a, u8 c1, u8 c2) {
         if (a->flags & 2) {
             if (!func_0010cc80(o)) return 0;
             f32 f = o->fbf0;
-            if (!func_0010f340(o, &o->vbb0, a->t, f)) return 0;
+            if (!kn__Friend__isInActionRange(o, &o->vbb0, a->t, f)) return 0;
             if (!(a->t->flags & 0x10)) {
                 QWf44 v(o->v550);
                 v.y = 0.0f;
@@ -484,8 +484,8 @@ u32 kn__Friend__getInertia(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0010fa68 (was src/anon/auto80_199_queue.cpp)
 namespace n0010fa68 {
 /*TARGET 0010fa68*/
-void func_0010fa68(u8* a0) asm("_Z13func_0010fa68Ph");
-void func_0010fa68(u8* a0) {
+void kn__Friend__updateEmergencyTarget(u8* a0) asm("_Z33kn__Friend__updateEmergencyTargetPh");
+void kn__Friend__updateEmergencyTarget(u8* a0) {
     u8* s0 = a0;
     u32 s1;
 

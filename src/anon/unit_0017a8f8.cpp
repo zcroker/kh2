@@ -70,7 +70,7 @@ extern V4 D_01c60510 asm("D_01c60510");
 void func_0017bef8(void) asm("func_0017bef8");
 void func_002fd188(void (*)(void)) asm("func_002fd188");  // pool_alloc_block
 void kn__Friend__disableInertia(u32, u32, u32, u32) asm("_Z26kn__Friend__disableInertiajjjj");
-void wtarget_0016c5b8(u32, u32, u32, u32) asm("_Z16wtarget_0016c5b8jjjj");
+void YS__OBJ__StopAllByType(u32, u32, u32, u32) asm("_Z22YS__OBJ__StopAllByTypejjjj");
 Q16* YS__ACTION__calc_movement(Q16*) asm("_Z25YS__ACTION__calc_movementjjjj");
 u32 YS__MOTION__is_in_loop(u8*) asm("_Z22YS__MOTION__is_in_loopjjjj");
 void AddDeadEffect(void*) asm("_ZN2YS6EFFECT13AddDeadEffectEPN3ryj6EFFECTE");
@@ -80,7 +80,7 @@ s32 wtarget_002e3418(u32, u32, u32, u32) asm("_Z16wtarget_002e3418jjjj");
 void TutorialWidgetCtor(u8*, s32) asm("_ZN4menu14TutorialWidgetC1Ei");
 const char* _setlocale_r(u32, u32, u32, u32) asm("_Z12_setlocale_rjjjj");
 void kn__Friend__disableInertia(u32 a, u32, u32, u32) asm("kn__Friend__disableInertia");
-void wtarget_0016c5b8(u32 a, u32 b, u32, u32) asm("func_0016c5b8");
+void YS__OBJ__StopAllByType(u32 a, u32 b, u32, u32) asm("YS__OBJ__StopAllByType");
 
 // Function-local static zero vector, returned by value.
 Q16* YS__ACTION__calc_movement(Q16* out) {
@@ -142,7 +142,7 @@ struct NoTail { ~NoTail() {} };
 
 extern "C" {
 void store_zero_u32(Flags*);
-void func_002dfb10(Big*);
+void Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER_2(Big*);
 void func_002ea2d8(Big*);
 void obj_init_with_floats(Big*, f32, f32);
 void set_vtbl_362d20(Big*);
@@ -417,7 +417,7 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         *(u32*)&D_01c60210.vt = (u32)D_00352610;
         D_01c60210.f.v |= 0x18a;
     }
-    if (prio == 0xffff && init == 1) func_002dfb10(&D_01c60220);
+    if (prio == 0xffff && init == 1) Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER_2(&D_01c60220);
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c602a0, 32);
         *(u32*)&D_01c602a0.vt = (u32)D_00363958;

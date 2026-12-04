@@ -35,7 +35,7 @@ U1D9D00_CHECK(YsCrowdObj1d9, flags_588, 0x588);
 U1D9D00_CHECK(YsCrowdObj1d9, child_count, 0x9f8);
 typedef char check_YsCrowdObj1d9_size[(sizeof(YsCrowdObj1d9) == 0xa00) ? 1 : -1];
 
-// Index pool filled by func_001db850.
+// Index pool filled by index_pool_reset.
 struct IndexPool1d9 {
     u8 pad_0x0[0x8];
     s32 count;                   // 0x08

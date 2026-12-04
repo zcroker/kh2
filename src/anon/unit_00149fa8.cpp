@@ -11,8 +11,8 @@ struct AreaPair { u32 value; u32 key; };
 extern AreaPair D_0036b028[] asm("D_0036b028");
 
 // 00149fa8: area number -> world id.
-u32 func_00149fa8(u32 key) asm("func_00149fa8");
-u32 func_00149fa8(u32 key) {
+u32 area_pair_lookup(u32 key) asm("area_pair_lookup");
+u32 area_pair_lookup(u32 key) {
     AreaPair* p = D_0036b028;
     for (s32 i = 0; i < 15; i++, p++) {
         if (key == p->key) return p->value;
@@ -23,7 +23,7 @@ u32 func_00149fa8(u32 key) {
 struct S10 { u8 a, b, c; u16 d, e, f; };
 void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 u8* func_001058e8(void) asm("func_001058e8");
-u8 func_00149fa8_b(s32) asm("func_00149fa8");
+u8 func_00149fa8_b(s32) asm("area_pair_lookup");
 void AREA__MapJump(S10*, u32, s32, s32, s32) asm("AREA__MapJump");
 
 // 00149fe0: dk::Field::WorldMapStart
@@ -129,7 +129,7 @@ u8 func_0014a258(void) asm("func_0014a258");
 u8 func_0014a258(void) { return D_00349269; }
 
 s32 func_002b99a0(void) asm("func_002b99a0");
-s32 func_001ae990(void) asm("func_001ae990");
+s32 cd_get_last_error(void) asm("cd_get_last_error");
 s32 func_002f79c8(s32) asm("func_002f79c8");
 void func_00167b08(s32) asm("func_00167b08");
 void func_0014d060(void) asm("func_0014d060");
@@ -142,7 +142,7 @@ bool func_0014a268(void) { return func_002b99a0() == 1; }
 bool func_0014a290(void) asm("func_0014a290");
 bool func_0014a290(void) {
     bool r = 0;
-    if (func_002b99a0() != 1) r = func_001ae990() == 0;
+    if (func_002b99a0() != 1) r = cd_get_last_error() == 0;
     return r;
 }
 
@@ -161,7 +161,7 @@ s32 get_global_359e0c(void) asm("get_global_359e0c");
 void Tz__MenuSound__SetPause(s32) asm("Tz__MenuSound__SetPause");
 void func_0014c9d8(s32) asm("func_0014c9d8");
 void func_0014c9f0(s32) asm("func_0014c9f0");
-void func_002ef7f0(s32) asm("func_002ef7f0");
+void movie_sound_pause_request(s32) asm("movie_sound_pause_request");
 void func_00242790(void) asm("func_00242790");
 
 // 0014a310: soft-reset task (never written before)
@@ -182,7 +182,7 @@ void func_0014a310(void) {
                 func_0014c9d8(1);
                 func_0014c9d8(1);
             }
-            func_002ef7f0(1);
+            movie_sound_pause_request(1);
             paused = 1;
         }
         if (paused == 1) {
@@ -199,7 +199,7 @@ void func_0014a310(void) {
                     if (func_0014a2c8()) {
                         D_0034926a = 0;
                         if (!r) func_0014c9f0(1);
-                        func_002ef7f0(0);
+                        movie_sound_pause_request(0);
                         func_00242790();
                         break;
                     }
@@ -249,7 +249,7 @@ f32 dk__Ft4Base__getRot(void*) asm("dk__Ft4Base__getRot");
 void f14a500_setGsTex0(void*, u64) asm("_ZN2dk7Ft4Base9setGsTex0Ey");
 void dk__Ft4Base__setGsTex1(void*, s64) asm("dk__Ft4Base__setGsTex1");
 void f14a500_setGsUV(void*, u64, u64, u64, u64) asm("_ZN2dk7Ft4Base7setGsUVEyyyy");
-void func_0013eeb8(void*) asm("func_0013eeb8");
+void dk__Ft4__drawPacket(void*) asm("dk__Ft4__drawPacket");
 void f14a500_setXY(void*, s16, s16) asm("_ZN2dk13RectParamBase5setXYEss");
 void f14a500_loadImage(u32) asm("_ZN2dk9loadImageEj");
 void f14a500_storeImage(void) asm("_ZN2dk10storeImageEv");
@@ -289,7 +289,7 @@ void dk__Blur__update(void)
         }
     }
     f14a500_setRot(D_00349270, rot);
-    func_0013eeb8(D_00349270);
+    dk__Ft4__drawPacket(D_00349270);
     if (D_0034939d == 1) f14a500_storeImage();
 }
 
@@ -349,20 +349,20 @@ void func_0014a830(u8* p) {
     dk__Blur__update();
 }
 
-void func_0013ee88(void*) asm("func_0013ee88");
+void dk__Ft4__Ft4_2(void*) asm("dk__Ft4__Ft4_2");
 extern u32 D_00349270_w asm("D_00349270");
 extern u8 D_00348698[] asm("D_00348698");
 
 // 0014a868: static init/destroy of the blur sprite (built by the sprite C1 0x13ee88, destroyed by the
 // inline base dtor that only sets vptr 0x348698).
-void func_0014a868(int a, int b) asm("_Z13func_0014a868ii");
-void func_0014a868(int a, int b) {
-    if (b == 0xffff && a == 1) func_0013ee88(D_00349270);
+void unit_00149fa8__static_init_and_destroy(int a, int b) asm("_Z38unit_00149fa8__static_init_and_destroyii");
+void unit_00149fa8__static_init_and_destroy(int a, int b) {
+    if (b == 0xffff && a == 1) dk__Ft4__Ft4_2(D_00349270);
     if (b == 0xffff && a == 0) D_00349270_w = (u32)D_00348698;
 }
 
 // 0014a8d8: _GLOBAL__I_ stub; 0014a8f8: _GLOBAL__D_ stub (never written before)
 void unit_00149fa8__static_init(void) asm("unit_00149fa8__static_init");
-void unit_00149fa8__static_init(void) { func_0014a868(1, 0xffff); }
+void unit_00149fa8__static_init(void) { unit_00149fa8__static_init_and_destroy(1, 0xffff); }
 void func_0014a8f8(void) asm("func_0014a8f8");
-void func_0014a8f8(void) { func_0014a868(0, 0xffff); }
+void func_0014a8f8(void) { unit_00149fa8__static_init_and_destroy(0, 0xffff); }

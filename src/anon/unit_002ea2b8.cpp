@@ -138,7 +138,7 @@ struct CB {
         return *this;
     }
 };
-void coll_ctor(void*) asm("func_0031b9e0");
+void coll_ctor(void*) asm("obj_reset_state_vectors");
 struct COLL : CB {
     u32 f128;
     COLL() { coll_ctor(this); }

@@ -58,7 +58,7 @@ u32 func_001cc008(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
-u32 func_001cc048(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_CA__PRIZE_CA(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (256));
     r7 = (u32)((s32)0u + (96));
@@ -70,7 +70,7 @@ u32 func_001cc048(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
-u32 func_001cc088(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_CA__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_00352060;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
@@ -80,7 +80,7 @@ u32 func_001cc088(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
-u32 func_001cc0b8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_CA__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_00352060;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
@@ -90,7 +90,7 @@ u32 func_001cc0b8(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
-void func_001cc0e8(void** self) {
+void YS__PRIZE_CA__dtor_delete(void** self) {
     *self = &D_00352060;
     D_00352050 = 0;
     func_001a4e30_v(self);

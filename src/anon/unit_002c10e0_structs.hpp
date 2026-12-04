@@ -100,7 +100,7 @@ U2C10E0_CHECK(WmActor, motion, 0x140);
 U2C10E0_CHECK(WmActor, field_b44, 0xb44);
 U2C10E0_CHECK(WmActor, warp, 0xb70);
 
-// worldmap::Gumi (vtable 0x361b18, built on the object made by func_002be770).
+// worldmap::Gumi (vtable 0x361b18, built on the object made by worldmap__Obj__ctor_2).
 struct WmGumi {
     void* vt;                   // 0x000
     u8 pad_0x4[0x108 - 0x4];
@@ -108,7 +108,7 @@ struct WmGumi {
     u8 pad_0x10c[0x58c - 0x10c];
     u32 flags_58c;              // 0x58c: bit 0 set by the ctor, tested by the course search
     u8 pad_0x590[0xae4 - 0x590];
-    u8* bg_ids;                 // 0xae4: course triple in 0x375518 (passed to func_002c1cb0)
+    u8* bg_ids;                 // 0xae4: course triple in 0x375518 (passed to worldmap__Gumi__Table__setState)
     u8 state;                   // 0xae8: last setState value
 };
 U2C10E0_CHECK(WmGumi, flags_108, 0x108);

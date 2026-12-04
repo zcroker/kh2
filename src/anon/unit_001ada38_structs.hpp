@@ -21,7 +21,7 @@ struct YsGameOverTask {
     void* field_30;  // 0x30
 };
 
-// Game-over manager, 0x50 bytes (allocated by func_001af290), current one at D_00350df0.
+// Game-over manager, 0x50 bytes (allocated by gameover_create), current one at D_00350df0.
 struct YsGameOver {
     s32 mode;               // 0x00 (0..3, set by YS__GAMEOVER__GAMEOVER)
     s32 field_04;           // 0x04
@@ -43,7 +43,7 @@ typedef char check_YsGameOver_field_4c[(offsetof(YsGameOver, field_4c) == 0x4c) 
 typedef char check_YsGameOver_size[(sizeof(YsGameOver) == 0x50) ? 1 : -1];
 typedef char check_YsGameOverTask_field_30[(offsetof(YsGameOverTask, field_30) == 0x30) ? 1 : -1];
 
-// 16-byte IDX entry returned by func_001ae460 (lookup by key); sector is the CD LBN read with sceCdRead.
+// 16-byte IDX entry returned by idx_find_entry (lookup by key); sector is the CD LBN read with sceCdRead.
 struct U1ada38IdxEntry {
     u32 field_00;  // 0x00
     u32 field_04;  // 0x04
@@ -51,7 +51,7 @@ struct U1ada38IdxEntry {
     u32 field_0c;  // 0x0c
 };
 
-// Open CD file handle (func_001ae7d0 reads from it, func_001ae788 closes it).
+// Open CD file handle (idx_read_sync reads from it, idx_stream_close closes it).
 struct U1ada38CdFile {
     u32 pos;                 // 0x00 bytes read so far
     u32 field_04;            // 0x04

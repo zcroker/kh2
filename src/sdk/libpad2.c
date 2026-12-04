@@ -50,15 +50,15 @@ int slots_reset(void)
 
 /* 0x2f5cb0 scePad2End */
 extern int D_01e2fe48_5cb0[] asm("D_01e2fe48");
-extern int func_002f5e20(int);
-int func_002f5cb0(void)
+extern int scePad2DeleteSocket(int);
+int scePad2End(void)
 {
     int i, r;
     int *p = D_01e2fe48_5cb0;
     D_00363d28 = 0;
     for (i = 0; i < 16; i++, p += 205) {
         if (*p) {
-            r = func_002f5e20(i);
+            r = scePad2DeleteSocket(i);
             if (r < 0)
                 return r;
         }
@@ -73,9 +73,9 @@ typedef struct { int flag; int a; int b; int c; Name_5d18 n; } P1_5d18;
 typedef struct { int flag; int one; int a; int b; int c; Name_5d18 n; } P2_5d18;
 typedef struct { int a; int b; int c; int d; void *e; char pad[800]; } Pad_5d18;
 extern Pad_5d18 D_01e2fe48_5d18[] asm("D_01e2fe48");
-extern void func_002f6240(int);
-int func_002f5d18(P1_5d18 *p, unsigned int buf) asm("_Z16ctarget_002f5d18jjjj");
-int func_002f5d18(P1_5d18 *p, unsigned int buf)
+extern void pad2_clear_read_buffers(int);
+int scePad2CreateSocket(P1_5d18 *p, unsigned int buf) asm("_Z19scePad2CreateSocketjjjj");
+int scePad2CreateSocket(P1_5d18 *p, unsigned int buf)
 {
     P2_5d18 q;
     int r;
@@ -102,14 +102,14 @@ int func_002f5d18(P1_5d18 *p, unsigned int buf)
     if (r < 0) return r;
     D_01e2fe48_5d18[r].a = 1;
     D_01e2fe48_5d18[r].e = (void *)buf;
-    func_002f6240(r);
+    pad2_clear_read_buffers(r);
     return r;
 }
 
 /* 0x2f5e20 scePad2DeleteSocket */
 typedef struct { int a; int b; int c; int d; char pad[804]; } Ent_5e20;
 extern Ent_5e20 D_01e2fe48_5e20[] asm("D_01e2fe48");
-int func_002f5e20(int port)
+int scePad2DeleteSocket(int port)
 {
     int r = sceDbcDeleteSocket(port);
     if (r < 0)
@@ -124,15 +124,15 @@ int func_002f5e20(int port)
 typedef struct { int x0; int x4; int pad[3]; char x14[0x334 - 0x14]; } E_5e78;
 typedef struct { unsigned char x0, x1, x2, x3; int x4; int pad[5]; unsigned char x1c[1]; } F_5e78;
 extern E_5e78 D_01e2fe48_5e78[] asm("D_01e2fe48");
-extern int func_002f62b8(int);
-extern F_5e78 *func_002f6310_5e78(int) asm("func_002f6310");
-extern int func_002f6440_5e78(void *, void *) asm("func_002f6440");
-int func_002f5e78(int port, void *buf)
+extern int pad2_update_dep_number(int);
+extern F_5e78 *func_002f6310_5e78(int) asm("pad2_newer_read_buffer");
+extern int func_002f6440_5e78(void *, void *) asm("pad2_build_button_table");
+int scePad2Read(int port, void *buf)
 {
     F_5e78 *p;
     int n;
     if (D_01e2fe48_5e78[port].x0 == 0) return -1;
-    if (D_01e2fe48_5e78[port].x4 == 0 && func_002f62b8(port) < 0) return -1;
+    if (D_01e2fe48_5e78[port].x4 == 0 && pad2_update_dep_number(port) < 0) return -1;
     p = func_002f6310_5e78(port);
     n = p->x2;
     if (n != 0 && p->x1c != 0) {
@@ -147,16 +147,16 @@ int func_002f5e78(int port, void *buf)
 typedef struct { u8 b0, b1, off, len; int x4; int pad[5]; u8 data[1]; } Pkt_5f50;
 typedef struct { int x0, x4, x8, xc, x10; u8 rest[800]; } Port_5f50;
 extern Port_5f50 D_01e2fe48_5f50[] asm("D_01e2fe48");
-extern void func_002f6020_5f50(int) asm("func_002f6020");
-extern Pkt_5f50 *func_002f6378_5f50(int) asm("func_002f6378");
-extern void func_002f6440_5f50(u8 *, void *) asm("func_002f6440");
-int func_002f5f50(int port, void *buf)
+extern void func_002f6020_5f50(int) asm("scePad2GetState");
+extern Pkt_5f50 *func_002f6378_5f50(int) asm("pad2_newer_read_buffer_256");
+extern void func_002f6440_5f50(u8 *, void *) asm("pad2_build_button_table");
+int scePad2GetButtonProfile(int port, void *buf)
 {
     Pkt_5f50 *p;
     int n;
     func_002f6020_5f50(port);
     if (D_01e2fe48_5f50[port].x4 == 0) {
-        if (func_002f62b8(port) < 0)
+        if (pad2_update_dep_number(port) < 0)
             return -1;
     }
     p = func_002f6378_5f50(port);
@@ -173,9 +173,9 @@ int func_002f5f50(int port, void *buf)
 /* 0x2f6020 scePad2GetState */
 typedef struct { int x0; int active; char pad[812]; } Ent_6020;
 extern Ent_6020 D_01e2fe48_6020[] asm("D_01e2fe48");
-extern int func_002f63e0(int);
-extern u8 *func_002f6378_6020(int) asm("func_002f6378");
-int func_002f6020(int port)
+extern int pad2_has_new_data(int);
+extern u8 *func_002f6378_6020(int) asm("pad2_newer_read_buffer_256");
+int scePad2GetState(int port)
 {
     PadCmd cmd;
     unsigned char res;
@@ -183,13 +183,13 @@ int func_002f6020(int port)
     unsigned char *p;
 
     if (D_01e2fe48_6020[port].active == 0) {
-        if (func_002f62b8(port) < 0)
+        if (pad2_update_dep_number(port) < 0)
             return 0;
     }
-    if (func_002f63e0(port)) {
+    if (pad2_has_new_data(port)) {
         p = func_002f6378_6020(port);
         if (((int *)p)[1] == 0) {
-            if (func_002f62b8(port) < 0)
+            if (pad2_update_dep_number(port) < 0)
                 goto fail;
         }
         res = *p;
@@ -204,7 +204,7 @@ int func_002f6020(int port)
     }
 fail:
     D_01e2fe48_6020[port].active = 0;
-    func_002f6240(port);
+    pad2_clear_read_buffers(port);
     return 0;
 out:
     return res;
@@ -213,7 +213,7 @@ out:
 /* 0x2f6160 (gap) scePad2GetButtonInfo: one button's state from read data, using the button table */
 typedef struct { int x0, x4, x8, xc, x10; Btn btn[40]; char rest[820 - 20 - 640]; } Ent_6160;
 extern Ent_6160 D_01e2fe48_6160[] asm("D_01e2fe48");
-int func_002f6160(int port, u8 *data, int no)
+int scePad2GetButtonInfo(int port, u8 *data, int no)
 {
     Btn b = D_01e2fe48_6160[port].btn[no];
     u8 v;
@@ -241,7 +241,7 @@ int func_002f6160(int port, u8 *data, int no)
 typedef struct { unsigned char a, b, c, d; int x4; char pad[20]; char buf[96]; int x7c; } Ent_6240;
 typedef struct { char pad[16]; Ent_6240 *ent; char pad2[820 - 20]; } Port_6240;
 extern Port_6240 D_01e2fe48_6240[] asm("D_01e2fe48");
-void func_002f6240(int n)
+void pad2_clear_read_buffers(int n)
 {
     int i;
     Ent_6240 *e = D_01e2fe48_6240[n].ent;
@@ -260,7 +260,7 @@ void func_002f6240(int n)
 /* 0x2f62b8 */
 typedef struct { int a; int b; int c; int d; char pad[820 - 16]; } Ent_62b8;
 extern Ent_62b8 D_01e2fe48_62b8[] asm("D_01e2fe48");
-int func_002f62b8(int i)
+int pad2_update_dep_number(int i)
 {
     int r = sceDbcGetDepNumber(i);
     if (r < 0) return r;
@@ -273,7 +273,7 @@ int func_002f62b8(int i)
 typedef struct { char pad[0x7c]; int x7c; } Pad_6310;
 typedef struct { char pad0[8]; int f8; int pad1; Pad_6310 *f10; char rest[820 - 20]; } PortT_6310;
 extern PortT_6310 D_01e2fe48_6310[] asm("D_01e2fe48");
-Pad_6310* func_002f6310(int port)
+Pad_6310* pad2_newer_read_buffer(int port)
 {
     Pad_6310 *a[2];
     Pad_6310 *p = D_01e2fe48_6310[port].f10;
@@ -283,7 +283,7 @@ Pad_6310* func_002f6310(int port)
     return a[a[0]->x7c < a[1]->x7c];
 }
 
-Pad_6310* func_002f6378(int port)
+Pad_6310* pad2_newer_read_buffer_256(int port)
 {
     Pad_6310 *a[2];
     Pad_6310 *p = D_01e2fe48_6310[port].f10;
@@ -293,9 +293,9 @@ Pad_6310* func_002f6378(int port)
     return a[a[0]->x7c < a[1]->x7c];
 }
 
-int func_002f63e0(int port)
+int pad2_has_new_data(int port)
 {
-    int v = func_002f6310(port)->x7c;
+    int v = pad2_newer_read_buffer(port)->x7c;
     if (v == 0)
         return 0;
     if (v == D_01e2fe48_6310[port].f8)
@@ -305,7 +305,7 @@ int func_002f63e0(int port)
 }
 
 /* 0x2f6440 build the button table from the profile bit mask */
-int func_002f6440(unsigned char *bits, Btn *e)
+int pad2_build_button_table(unsigned char *bits, Btn *e)
 {
     int i, bit = 0, t1 = 0, a3 = 0;
     for (i = 0; i < 40; i++, e++) {
@@ -340,7 +340,7 @@ int func_002f6440(unsigned char *bits, Btn *e)
 
 /* 0x2f64f0 (gap) scePad2StateIntToStr */
 char *D_00363d38[4] = { "NOLINK", "STABLE", "EXECCMD", "ERROR" };
-void func_002f64f0(unsigned int state, char *str)
+void scePad2StateIntToStr(unsigned int state, char *str)
 {
     if (state < 4)
         strcpy(str, D_00363d38[state]);

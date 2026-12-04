@@ -32,9 +32,9 @@ u32 YS__PRIZE__PRIZE(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001a4df0 {
 u32 YS__PRIZEOBJ__PRIZEOBJ(u32, u32, u32, u32) asm("YS__PRIZEOBJ__PRIZEOBJ");
 extern u8 D_003507a0 asm("D_003507a0");
-u32 func_001a4df0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a4df0");
+u32 YS__PRIZE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE__ctor");
 extern u32 D_00350790 asm("D_00350790");
-u32 func_001a4df0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14, r15, r16;
     r16 = r4;
     u32 (*fp_call4_001c6e58)(u32, u32, u32, u32) = YS__PRIZEOBJ__PRIZEOBJ;
@@ -369,12 +369,12 @@ namespace n001a5928 {
 void* W1578_AREA_Alloc(u32) asm("_ZN4AREA5AllocEj");
 void YS__PRIZEEFFECT__Init(void) asm("YS__PRIZEEFFECT__Init");
 void* W1578_JmInfo_GetCharaData(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
-void func_001a4df0(void*, void*, s32, s32) asm("func_001a4df0");
+void YS__PRIZE__ctor(void*, void*, s32, s32) asm("YS__PRIZE__ctor");
 void YS__PRIZE__Init(void) asm("YS__PRIZE__Init");
 void YS__PRIZE__Init(void) {
     YS__PRIZEEFFECT__Init();
     void* p = W1578_AREA_Alloc(0xa00);
-    func_001a4df0(p, W1578_JmInfo_GetCharaData(0x5c3), 0x100, 0x60);
+    YS__PRIZE__ctor(p, W1578_JmInfo_GetCharaData(0x5c3), 0x100, 0x60);
 }
 }  // namespace n001a5928
 
@@ -458,16 +458,16 @@ u32 get_byte_global_table(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (vo
 // 001a5b08 (from anon/batch_wlit.cpp)
 namespace n001a5b08 {
 extern f32 D_01c6cb18 asm("D_01c6cb18");
-void wtarget_001a5b08(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001a5b08jjjj");
-void wtarget_001a5b08(u32 a, u32 b, u32, u32) { if (b == 0xffff && a == 1) D_01c6cb18 = 0.52359873f; }
+void YS__PRIZE__static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z31YS__PRIZE__static_init_destructjjjj");
+void YS__PRIZE__static_init_destruct(u32 a, u32 b, u32, u32) { if (b == 0xffff && a == 1) D_01c6cb18 = 0.52359873f; }
 }  // namespace n001a5b08
 
 // 001a5b38 (from anon/tiny_wrappers_more.cpp)
 namespace n001a5b38 {
-u32 func_001a5b08(u32, u32, u32, u32) asm("_Z16wtarget_001a5b08jjjj");
+u32 YS__PRIZE__static_init_destruct(u32, u32, u32, u32) asm("_Z31YS__PRIZE__static_init_destructjjjj");
 u32 YS__PRIZE__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE__static_init");
 u32 YS__PRIZE__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001a5b08(0x00000001u, 0x0000ffffu, a2, a3);
+    return YS__PRIZE__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001a5b38
 

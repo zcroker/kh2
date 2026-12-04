@@ -31,7 +31,7 @@ SAVERAM_GUMIBATTLE::SAVERAM_GUMIBATTLE() {
     *(u32*)((u32)this + 3800) = 0;
     *(u32*)((u32)this + 3804) = 0;
     saveram_gumibattle_add_initial((u8*)this);
-    func_001e0958((GB_REC*)this);
+    gumibattle_records_init_ids((GB_REC*)this);
 }
 
 }  // namespace ryj
@@ -53,7 +53,7 @@ void saveram_gumibattle_add_initial(u8* p) {
 }
 
 // Number a 9x3 grid of 64-byte cells: row index and 1-based column.
-void func_001e0958(GB_REC* p) {
+void gumibattle_records_init_ids(GB_REC* p) {
     s32 i, j;
     for (i = 0; i < 9; i++) {
         for (j = 0; j < 3; j++) {

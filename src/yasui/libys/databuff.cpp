@@ -18,9 +18,9 @@ public:
 extern "C" {
 u32 YS__FILE__Read(const char* name, void* buf);  // YS::FILE::Read
 
-void func_001b13d8(void) { D_00350e88 = s_buff; }
+void databuff_attach(void) { D_00350e88 = s_buff; }
 
-void func_001b13f0(void) { D_00350e88 = 0; }
+void databuff_detach(void) { D_00350e88 = 0; }
 }
 
 namespace YS {

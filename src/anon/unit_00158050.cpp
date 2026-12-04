@@ -15,10 +15,10 @@ void dk__GAUGE_ONE__create(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 x, u32 y) 
     *(u32*)(p + 408) = x;
 }
 
-u32 func_001b7e68(...) asm("func_001b7e68");
+u32 qwbuf_alloc(...) asm("qwbuf_alloc");
 void func_001b8010(u32, u32, u32, u32, u32) asm("func_001b8010");
 void func_001b80d8(u32) asm("func_001b80d8");
-void func_001b7f30(u32) asm("func_001b7f30");
+void cache_buff_handle_release(u32) asm("cache_buff_handle_release");
 void YI__SPRITE__SetDrawZ(u32, u32) asm("YI__SPRITE__SetDrawZ");
 void dk__Sprite__draw(u32) asm("dk__Sprite__draw");
 
@@ -29,10 +29,10 @@ void func_00158088() {
 
     s[2] = 0;
     s[1] = 0;
-    func_001b7e68(p, (s[0] = 0, 16));
+    qwbuf_alloc(p, (s[0] = 0, 16));
     func_001b8010(p, 1, 71, 0x00070000, 0xffff);
     func_001b80d8(p);
-    func_001b7f30(p);
+    cache_buff_handle_release(p);
 }
 
 void dk__GAUGE_ONE__draw(u32 a0) asm("dk__GAUGE_ONE__draw");
@@ -57,8 +57,8 @@ u32 func_00158290(u32) asm("_ZN2dk11GAUGE_PARTY8getGroupEv");
 u32 func_00166cc8(u32) asm("func_00166cc8");
 u32 dk__GAUGE_STATUS__isDead(u32) asm("dk__GAUGE_STATUS__isDead");
 s32 YS__SHEET__is_mpdrive(u32) asm("_Z21YS__SHEET__is_mpdrivejjjj");
-void func_001399c0(u32) asm("func_001399c0");
-void func_00139948(u32) asm("func_00139948");
+void dk__Obj2D__localHideByOwner(u32) asm("dk__Obj2D__localHideByOwner");
+void dk__Obj2D__localShowGroup(u32) asm("dk__Obj2D__localShowGroup");
 
 u32 func_00158138(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2dk11GAUGE_PARTY6createEPN2YS3OBJEii");
 u32 func_00158138(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -147,10 +147,10 @@ void func_001582a8(u32 a0) {
     u32 s0 = a0;
     u32 v = func_00158290(s0);
     if (*(u32*)(s0 + 52) == 0) {
-        return func_001399c0(v);
+        return dk__Obj2D__localHideByOwner(v);
     }
     if (v != 3) {
-        return func_00139948(v);
+        return dk__Obj2D__localShowGroup(v);
     }
 }
 }  // namespace h1
@@ -162,35 +162,35 @@ typedef void (*Menu158Fn)(Menu158*);
 struct Menu158 { Menu158Fn* vt; u8 pad[40]; u32 f44; u32 f48; u32 f52; };
 void func_001581f8(Menu158*) asm("_ZN2dk11GAUGE_PARTY12calcHPStatusEv");
 void func_001582a8(Menu158*) asm("_ZN2dk11GAUGE_PARTY8checkObjEv");
-s32 func_0013dd48(u32, s32) asm("func_0013dd48");
-void func_0013dd78(u32, s32) asm("func_0013dd78");
+s32 gauge_global_check_flag(u32, s32) asm("gauge_global_check_flag");
+void gauge_global_reset_flag(u32, s32) asm("gauge_global_reset_flag");
 
 void func_00158300(Menu158* m) asm("func_00158300");
 void func_00158300(Menu158* m) {
     u32 in = m->f44 + m->f48;
     func_001581f8(m);
-    if (func_0013dd48(in, 0)) {
-        func_0013dd78(in, 0);
+    if (gauge_global_check_flag(in, 0)) {
+        gauge_global_reset_flag(in, 0);
         m->vt[6](m);
         func_001582a8(m);
     }
-    if (func_0013dd48(in, 1)) {
-        func_0013dd78(in, 1);
+    if (gauge_global_check_flag(in, 1)) {
+        gauge_global_reset_flag(in, 1);
         if (!m->f52) return;
         m->vt[7](m);
     }
-    if (func_0013dd48(in, 2)) {
-        func_0013dd78(in, 2);
+    if (gauge_global_check_flag(in, 2)) {
+        gauge_global_reset_flag(in, 2);
         if (!m->f52) return;
         m->vt[8](m);
     }
-    if (func_0013dd48(in, 3)) {
-        func_0013dd78(in, 3);
+    if (gauge_global_check_flag(in, 3)) {
+        gauge_global_reset_flag(in, 3);
         if (!m->f52) return;
         m->vt[9](m);
     }
-    if (func_0013dd48(in, 4)) {
-        func_0013dd78(in, 4);
+    if (gauge_global_check_flag(in, 4)) {
+        gauge_global_reset_flag(in, 4);
         if (!m->f52) return;
         m->vt[10](m);
     }

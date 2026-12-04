@@ -340,7 +340,7 @@ struct P22d098 { u8 pad[4]; s16 h4; s16 h6; u8 x8[4]; u8 x12[4]; };
 extern "C" {
 s32 dk__Shake__exec(void*);
 void func_002f1460(void*, s32, f32, f32, f32, f32);
-s32 func_0014f0e0(void*);
+s32 value_approach_step_frame(void*);
 void dk__MapColor__setFogFar(f32);
 void func_00106420(void*);
 void obj_set_lerp_params(f32*, f32, f32, f32);
@@ -367,7 +367,7 @@ void sa__EVENT__set_bin_shake(s16* p) {
 void sa__EVENT__blackFogTask(u8* a0) {
     EvTask* t = (EvTask*)a0;
     f32* s = t->work.fp;
-    if (func_0014f0e0(s) != 0) {
+    if (value_approach_step_frame(s) != 0) {
         goto done;
     }
     dk__MapColor__setFogFar(*s);

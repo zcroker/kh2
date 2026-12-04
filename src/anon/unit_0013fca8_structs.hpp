@@ -19,13 +19,13 @@ U13FCA8_CHECK(ObjCamTarget, field_114, 0x114);
 // in harata/libdk/objcamera.hpp for radius/defaultRadius/defaultLockRadius.
 // Full size unknown; only the part used here is laid out.
 struct ObjCamData {
-    f32 eye[4];                 // 0x00 quadword (copied out by func_00140f78)
+    f32 eye[4];                 // 0x00 quadword (copied out by dk__ObjCamera__calcDefaultView)
     f32 at[4];                  // 0x10 quadword
     f32 field_20;               // 0x20 set from func_0015ced0
     f32 field_24;               // 0x24 set from func_0015cee0
     u8 pad_0x28[0x10];
     u8 field_38;                // 0x38 set by func_00140f10, consumed by func_00140f30
-    u8 home_request;            // 0x39 set by setHome, consumed by func_00140370
+    u8 home_request;            // 0x39 set by setHome, consumed by dk__ObjCamera__checkHomeRequest
     u8 field_3a;                // 0x3a auto camera enabled when 1
     u8 pad_0x3b;
     u32 preset;                 // 0x3c row index into the D_004573f8 table (6 floats per row)
@@ -36,9 +36,9 @@ struct ObjCamData {
     f32 field_50;               // 0x50 angle (radians)
     u8 pad_0x54[0xc];
     f32 field_60[4];            // 0x60 quadword
-    f32 field_70[4];            // 0x70 quadword, previous field_60 (func_00140850)
+    f32 field_70[4];            // 0x70 quadword, previous field_60 (dk__ObjCamera__savePrevious)
     f32 field_80[4];            // 0x80 quadword
-    f32 field_90[4];            // 0x90 quadword, previous field_80 (func_00140850)
+    f32 field_90[4];            // 0x90 quadword, previous field_80 (dk__ObjCamera__savePrevious)
     f32 field_a0[4];            // 0xa0 quadword
     f32 field_b0[4];            // 0xb0 quadword, previous field_a0
     f32 field_c0;               // 0xc0 subjective yaw

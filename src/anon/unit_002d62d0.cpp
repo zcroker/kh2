@@ -230,8 +230,8 @@ void Ti__MGOarashiPo___OVR_exec_damage(Act2d6* a, Ctx2d6* c) {
 // 002d6948 (was never written: gap function)
 namespace n002d6948 {
 u32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_002d6948(u8* p, u8* o) asm("func_002d6948");
-void func_002d6948(u8* p, u8* o)
+void Ti__MGObj__VTABLE_MGOarashiPo__correct_draw_matrix(u8* p, u8* o) asm("Ti__MGObj__VTABLE_MGOarashiPo__correct_draw_matrix");
+void Ti__MGObj__VTABLE_MGOarashiPo__correct_draw_matrix(u8* p, u8* o)
 {
     if (!func_001c0cd8(p)) *(f32*)(o + 56) -= 50.0f;
 }
@@ -244,10 +244,10 @@ extern u8 D_00362398 asm("D_00362398");
 /*TARGET 002d6990*/
 // 002cea68: moved to src/taito/minigame_base.cpp (linked unit)
 
-u32 func_002d6990(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d6990jjjj");
+u32 Ti__MGOarashiBalloon__MGOarashiBalloon(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z38Ti__MGOarashiBalloon__MGOarashiBalloonjjjj");
 // 002cea68: moved to src/taito/minigame_base.cpp (linked unit)
 
-u32 func_002d6990(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGOarashiBalloon__MGOarashiBalloon(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r7 = r6;
     r6 = (u32)((s32)0u + (1));
@@ -264,8 +264,8 @@ namespace n002d69c8 {
 u32 obj_init_field1416_bit800(u32, u32, u32, u32) asm("_Z25obj_init_field1416_bit800jjjj");
 extern u8 D_00362398 asm("D_00362398");
 /*TARGET 002d69c8*/
-u32 func_002d69c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d69c8jjjj");
-u32 func_002d69c8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGOarashiBalloon__MGOarashiBalloon_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z40Ti__MGOarashiBalloon__MGOarashiBalloon_2jjjj");
+u32 Ti__MGOarashiBalloon__MGOarashiBalloon_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r7 = r6;
     r6 = (u32)((s32)0u + (1));
@@ -289,10 +289,10 @@ s32 func_002d1260() asm("func_002d1260");
 /*TARGET 002d6a00*/
 // 0x002cf320: definition moved into src/anon/unit_002cf260.cpp
 
-void func_002d6a00(s32 a0) asm("func_002d6a00");
+void YS__OBJ__VTABLE_MGOarashiBalloon__initialize(s32 a0) asm("YS__OBJ__VTABLE_MGOarashiBalloon__initialize");
 // 0x002cf320: definition moved into src/anon/unit_002cf260.cpp
 
-void func_002d6a00(s32 a0)
+void YS__OBJ__VTABLE_MGOarashiBalloon__initialize(s32 a0)
 {
     func_002d00a0(a0);
     func_0016bd60(a0, 3);
@@ -306,15 +306,15 @@ void func_002d6a00(s32 a0)
 
 // 002d6aa0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002d6aa0 {
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 D_00362398 asm("D_00362398");
 /*TARGET 002d6aa0*/
-u32 func_002d6aa0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d6aa0jjjj");
-u32 func_002d6aa0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGOarashiBalloon__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Ti__MGOarashiBalloon__dtor_2jjjj");
+u32 Ti__MGOarashiBalloon__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00362398;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = func_002cff98;
+    u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
     return r2;
 }
@@ -322,15 +322,15 @@ u32 func_002d6aa0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002d6ac8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002d6ac8 {
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 D_00362398 asm("D_00362398");
 /*TARGET 002d6ac8*/
-u32 func_002d6ac8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d6ac8jjjj");
-u32 func_002d6ac8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGOarashiBalloon__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26Ti__MGOarashiBalloon__dtorjjjj");
+u32 Ti__MGOarashiBalloon__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00362398;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = func_002cff98;
+    u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
     return r2;
 }
@@ -339,13 +339,13 @@ u32 func_002d6ac8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002d6af0 (was src/anon/batch_w20.cpp)
 namespace n002d6af0 {
 void func_00105110(void*) asm("func_00105110");
-u8 func_002cff98(void*) asm("func_002cff98");
+u8 Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
 extern void* D_00362398[] asm("D_00362398");
 /*TARGET 002d6af0*/
-void func_002d6af0(void** p) asm("func_002d6af0");
-void func_002d6af0(void** p) {
+void Ti__MGOarashiBalloon__dtor_delete(void** p) asm("Ti__MGOarashiBalloon__dtor_delete");
+void Ti__MGOarashiBalloon__dtor_delete(void** p) {
     *p = D_00362398;
-    func_002cff98(p);
+    Ti__MGObj__dtor_2(p);
     func_00105110(p);
 }
 }  // namespace n002d6af0
@@ -426,8 +426,8 @@ void func_002d6cd0(void) {}
 namespace n002d6cd8 {
 u32 func_002d1878(...) asm("func_002d1878");
 /*TARGET 002d6cd8*/
-void func_002d6cd8(u32 a0) asm("_Z13func_002d6cd8j");
-void func_002d6cd8(u32 a0) {
+void Ti__ACTION_PO_OARASHI_TORNADO_S__start(u32 a0) asm("_Z38Ti__ACTION_PO_OARASHI_TORNADO_S__startj");
+void Ti__ACTION_PO_OARASHI_TORNADO_S__start(u32 a0) {
     u32 p = func_002d1878(D_00361f60_g);
     *(f32*)(a0 + 12) = *(f32*)(p + 172);
 }
@@ -460,8 +460,8 @@ void Ti__MGOarashiPlayer__stop_tornado_attack(...) asm("Ti__MGOarashiPlayer__sto
 
 extern f32 D_00349e10 asm("D_00349e10");
 /*TARGET 002d6d88*/
-void func_002d6d88(u32 a0, u32 a1) asm("_Z13func_002d6d88jj");
-void func_002d6d88(u32 a0, u32 a1) {
+void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 a0, u32 a1) asm("_Z40Ti__ACTION_PO_OARASHI_TORNADO_S__controljj");
+void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 a0, u32 a1) {
     f32 zero = 0.0f;
     f32 dec = D_00349e10;
     u32 self = a0;

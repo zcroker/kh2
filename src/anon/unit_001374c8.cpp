@@ -21,8 +21,8 @@ namespace n001374c8 {
 u32 func_0013a7e8(u32) asm("func_0013a7e8");
 u32 func_0013d7e0(void) asm("func_0013d7e0");
 void func_00138d60(void*, u32, u32, u32, u32, u32, u32) asm("func_00138d60");
-void func_001374c8(u8* t, f32 f, u32 a, u32 b, u32 c) asm("func_001374c8");
-void func_001374c8(u8* t, f32 f, u32 a, u32 b, u32 c) {
+void dk__TREASURE_INFO_BASE__init(u8* t, f32 f, u32 a, u32 b, u32 c) asm("dk__TREASURE_INFO_BASE__init");
+void dk__TREASURE_INFO_BASE__init(u8* t, f32 f, u32 a, u32 b, u32 c) {
     u32 x = func_0013a7e8(1);
     u32 y = func_0013d7e0();
     func_00138d60(t, 11100, x, y, a, b, 13);
@@ -58,10 +58,10 @@ void dk__TREASURE_INFO_BASE__update(u8* p) {
 
 // ---- 001375f0 from src/anon/batch_wlit.cpp
 namespace n001375f0 {
-void func_001374c8(u8* p, s32 n, u32 a, u32 b, f32 f) asm("func_001374c8");
-void func_001375f0(u8* p, u32 a, u32 b) asm("func_001375f0");
-void func_001375f0(u8* p, u32 a, u32 b) {
-    func_001374c8(p, 79, a, b, 60.0f);
+void dk__TREASURE_INFO_BASE__init(u8* p, s32 n, u32 a, u32 b, f32 f) asm("dk__TREASURE_INFO_BASE__init");
+void dk__TREASURE_BOX_INFO__init(u8* p, u32 a, u32 b) asm("dk__TREASURE_BOX_INFO__init");
+void dk__TREASURE_BOX_INFO__init(u8* p, u32 a, u32 b) {
+    dk__TREASURE_INFO_BASE__init(p, 79, a, b, 60.0f);
     ((TreasureObj*)p)->image_data = 0;
 }
 }  // namespace n001375f0
@@ -167,13 +167,13 @@ void dk__TREASURE_BOX_INFO__update(u8* p)
 
 // ---- 00137840 from src/anon/tiny_auto80_queue.cpp
 namespace n00137840 {
-void func_001374c8(...) asm("func_001374c8");
+void dk__TREASURE_INFO_BASE__init(...) asm("dk__TREASURE_INFO_BASE__init");
 u32 func_0023aa98(...) asm("func_0023aa98");
 void func_00137840(u32 a0, u32 a1) asm("_Z13func_00137840jj");
 void func_00137840(u32 a0, u32 a1) {
     u32 s0 = a0;
     f32 f12 = 0.0f;
-    ((void(*)(u32, u32, u32, u32, f32))func_001374c8)(a0, 76, a1, 0xFFFFFFFFu, f12);
+    ((void(*)(u32, u32, u32, u32, f32))dk__TREASURE_INFO_BASE__init)(a0, 76, a1, 0xFFFFFFFFu, f12);
     u32 v0 = func_0023aa98(s0 + 24);
     if (v0 == 1) {
         ((TreasureObj*)s0)->field_1b0 = 2;
@@ -392,15 +392,15 @@ struct W1622Mgr {
     W1622Flags f2;
     W1622Ring<W1622Item2, 16> q2;
 };
-void func_001375f0(W1622Item1*, u32, u32) asm("func_001375f0");
+void dk__TREASURE_BOX_INFO__init(W1622Item1*, u32, u32) asm("dk__TREASURE_BOX_INFO__init");
 void func_00137840(W1622Item2*, u32*) asm("func_00137840");
 s32 func_00139d78(void*) asm("func_00139d78");
-void func_00137c88(W1622Mgr* m) asm("func_00137c88");
-void func_00137c88(W1622Mgr* m) {
+void dk__TREASURE_INFO__update(W1622Mgr* m) asm("dk__TREASURE_INFO__update");
+void dk__TREASURE_INFO__update(W1622Mgr* m) {
     if (!m->q1.empty()) {
         W1622Item1* cur = &m->q1.front();
         if (m->f1.busy() == true) {
-            func_001375f0(cur, cur->f520, cur->f524);
+            dk__TREASURE_BOX_INFO__init(cur, cur->f520, cur->f524);
             m->f1.clearBusy();
             if (m->f1.more() == true) cur->rate = 0;
         } else if (!func_00139d78(cur)) {
@@ -426,9 +426,9 @@ void func_00137c88(W1622Mgr* m) {
 
 // ---- 00137fb8 from src/anon/batch_w94.cpp
 namespace n00137fb8 {
-void func_0031a830(void*) asm("func_0031a830");
+void zero_one_word(void*) asm("zero_one_word");
 void func_0031a838(void*) asm("func_0031a838");
-void func_0031a350(void*) asm("func_0031a350");
+void dk__TREASURE_BOX_INFO__ctor(void*) asm("dk__TREASURE_BOX_INFO__ctor");
 void func_00239700(void*) asm("func_00239700");
 void dk__TREASURE_INFO__create(void*) asm("dk__TREASURE_INFO__create");
 extern u8* D_00347f80 asm("D_00347f80");
@@ -445,16 +445,16 @@ void u_call0_00137fb8(void) {
     ((TreasureInfoMgr*)p)->field_c = 0;
     ((TreasureInfoMgr*)p)->vtable = D_00347d70;
     u32* r = (u32*)&((TreasureInfoMgr*)p)->field_30;
-    func_0031a830(&((TreasureInfoMgr*)p)->field_20);
+    zero_one_word(&((TreasureInfoMgr*)p)->field_20);
     u8* q = (u8*)((TreasureInfoMgr*)p)->box_infos;
     for (s32 i = 7; i != -1; i--) {
-        func_0031a350(q);
+        dk__TREASURE_BOX_INFO__ctor(q);
         q += 1328;
     }
     r[0] = 0;
     r[1] = 0;
     u8** r2 = (u8**)&((TreasureInfoMgr*)p)->prize_head;
-    func_0031a830(&((TreasureInfoMgr*)p)->field_29c0);
+    zero_one_word(&((TreasureInfoMgr*)p)->field_29c0);
     q = (u8*)((TreasureInfoMgr*)p)->prizes;
     for (s32 i = 15; i != -1; i--) {
         *(u32**)q = D_00347f98;
@@ -496,14 +496,14 @@ void dk__TREASURE_INFO__on(BD_VALUE* bd) { func_00139858(13); }
 
 // ---- 00138140 from src/anon/batch_w28.cpp
 namespace n00138140 {
-void func_001398d0(u32) asm("func_001398d0");
+void dk__Obj2D__hideGroup(u32) asm("dk__Obj2D__hideGroup");
 void dk__Obj2D__leaveGroup(u32) asm("dk__Obj2D__leaveGroup");
 struct G347 { u8 pad[0x20]; u32 f20; u8 p2[0xc]; u32 f30; u32 f34; u8 p3[0x29c0 - 0x38]; u32 f29c0; u32 f29c4; u32 f29c8; };
 union G347Ptr { G347* p; u32 w; };
 extern G347Ptr D_00347d64 asm("D_00347d64");
 void dk__TREASURE_INFO__off(void) asm("dk__TREASURE_INFO__off");
 void dk__TREASURE_INFO__off(void) {
-    func_001398d0(13);
+    dk__Obj2D__hideGroup(13);
     dk__Obj2D__leaveGroup(13);
     G347* p = D_00347d64.p;
     p->f20 = 1;

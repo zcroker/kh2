@@ -1065,7 +1065,7 @@ extern u8* D_0035f224 asm("D_0035f224");
 extern Hdr* D_0035f594 asm("D_0035f594");
 u8* func_002766d0(void) asm("func_002766d0");
 s32 func_0028b040(s32) asm("func_0028b040");
-void func_0014b950(void*, s16, s16, u16, u16) asm("func_0014b950");
+void scis_set_rect(void*, s16, s16, u16, u16) asm("scis_set_rect");
 void func_0014b9a8(void*) asm("func_0014b9a8");
 s32 func_0023aa58(void*) asm("func_0023aa58");
 s32 func_0023aa78(void*) asm("func_0023aa78");
@@ -1088,7 +1088,7 @@ void func_002978f0(s32 x, s32 y, s32 z) {
     s32 lim;
     s32 py;
     s32 b, acc, w;
-    func_0014b950(D_0035f224 + 32, x, y, 512 - x, D_0035f594->m * 10);
+    scis_set_rect(D_0035f224 + 32, x, y, 512 - x, D_0035f594->m * 10);
     func_0014b9a8(D_0035f224 + 32);
     lim = y + D_0035f594->m * 10;
     py = y;

@@ -44,12 +44,12 @@ void* func_001063c0(s32 size, s32 heap) asm("func_001063c0");
 void kn__DrawParam__DrawParam(void*) asm("kn__DrawParam__DrawParam");
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
 void kn__ModelObj__setChunkList(s32, void*) asm("kn__ModelObj__setChunkList");
-void func_0011e880(s32, s32, s32, s32) asm("func_0011e880");
+void kn__ModelObj__startAnimation(s32, s32, s32, s32) asm("kn__ModelObj__startAnimation");
 void kn__ModelObj__setDefaultTexanm(s32, s32) asm("kn__ModelObj__setDefaultTexanm");
-void func_001415e8(void*, s32, u64) asm("func_001415e8");
+void dk__OctCollFile__setup(void*, s32, u64) asm("dk__OctCollFile__setup");
 void dk__OctCollFile__createPolygonSe(void*) asm("dk__OctCollFile__createPolygonSe");
-void func_00143278(void) asm("func_00143278");
-void func_00143298(void) asm("func_00143298");
+void dk__Octree__resetSkipAll(void) asm("dk__Octree__resetSkipAll");
+void dk__Octree__wallClipOn(void) asm("dk__Octree__wallClipOn");
 void dk__OctDrawFile__OctDrawFile(void*, s32, u8, u64) asm("dk__OctDrawFile__OctDrawFile");
 W1677Res* dk__MapFile__getMapModelAddress(void*) asm("dk__MapFile__getMapModelAddress");
 void* dk__MapFile__getMapTexAddress(void*) asm("dk__MapFile__getMapTexAddress");
@@ -62,15 +62,15 @@ s32 dk__MapFile__getMonAddress(void*) asm("dk__MapFile__getMonAddress");
 s32 func_001492d0(void*) asm("func_001492d0");
 s32 func_001492d8(void*) asm("func_001492d8");
 void dk__POLYGONSE__init(void) asm("dk__POLYGONSE__init");
-void func_00153678(s32, u64, s32) asm("func_00153678");
-void func_0015c500(void) asm("func_0015c500");
+void pointlight_init(s32, u64, s32) asm("pointlight_init");
+void dk__MapColor__init(void) asm("dk__MapColor__init");
 void dk__MapColor__setup(s32) asm("dk__MapColor__setup");
 void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) asm("dk__Octree__create");
 void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) {
     D_0034881c = flag;
     D_0034881d = 0;
-    func_00143298();
-    func_00143278();
+    dk__Octree__wallClipOn();
+    dk__Octree__resetSkipAll();
 
     void* p = func_001063c0(0x5380, heap);
     dk__OctDrawFile__OctDrawFile(p, dk__MapFile__getOcdAddress(setup), flag, mask);
@@ -90,7 +90,7 @@ void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) {
     }
     fmatrix_set_identity(work);
     kn__ModelObj__setDefaultTexanm(m->handle, 0);
-    func_0011e880(m->handle, 2, 0, 0);
+    kn__ModelObj__startAnimation(m->handle, 2, 0, 0);
     m->flag = 0;
     D_00348818 = m;
 
@@ -98,33 +98,33 @@ void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) {
     dk__POLYGONSE__init();
     if (dk__MapFile__getOccAddress(setup)) {
         q = func_001063c0(0xe0, heap);
-        func_001415e8(q, dk__MapFile__getOccAddress(setup), mask);
+        dk__OctCollFile__setup(q, dk__MapFile__getOccAddress(setup), mask);
         D_00348804 = q;
         dk__OctCollFile__createPolygonSe(q);
     }
     if (dk__MapFile__getOchAddress(setup)) {
         q = func_001063c0(0xe0, heap);
-        func_001415e8(q, dk__MapFile__getOchAddress(setup), mask);
+        dk__OctCollFile__setup(q, dk__MapFile__getOchAddress(setup), mask);
         D_00348808 = q;
     }
     if (dk__MapFile__getOclAddress(setup)) {
         q = func_001063c0(0xe0, heap);
-        func_001415e8(q, dk__MapFile__getOclAddress(setup), mask);
+        dk__OctCollFile__setup(q, dk__MapFile__getOclAddress(setup), mask);
         D_0034880c = q;
     }
     if (dk__MapFile__getOwaAddress(setup)) {
         q = func_001063c0(0xe0, heap);
-        func_001415e8(q, dk__MapFile__getOwaAddress(setup), mask);
+        dk__OctCollFile__setup(q, dk__MapFile__getOwaAddress(setup), mask);
         D_00348810 = q;
     }
     if (dk__MapFile__getMonAddress(setup)) {
         q = func_001063c0(0xe0, heap);
-        func_001415e8(q, dk__MapFile__getMonAddress(setup), mask);
+        dk__OctCollFile__setup(q, dk__MapFile__getMonAddress(setup), mask);
         D_00348814 = q;
     }
-    func_0015c500();
+    dk__MapColor__init();
     if (func_001492d8(setup)) dk__MapColor__setup(func_001492d8(setup));
-    func_00153678(func_001492d0(setup), mask, heap);
+    pointlight_init(func_001492d0(setup), mask, heap);
 }
 }  // namespace n00142c90
 
@@ -165,14 +165,14 @@ extern Snd5* D_00348818 asm("D_00348818");
 extern void* D_00348804 asm("D_00348804");
 extern u8* D_00348800 asm("D_00348800");
 void dk__POLYGONSE__destroy(void) asm("dk__POLYGONSE__destroy");
-void func_001537f8(void) asm("func_001537f8");
+void pointlight_exit(void) asm("pointlight_exit");
 void func_00106420(void*) asm("func_00106420");
 void dk__OctDrawFile__dtor(u8*) asm("dk__OctDrawFile__dtor");
 void dk__Octree__destroy(void) asm("dk__Octree__destroy");
 void dk__Octree__destroy(void)
 {
     dk__POLYGONSE__destroy();
-    func_001537f8();
+    pointlight_exit();
     if (D_00348814) { func_00106420(D_00348814); D_00348814 = 0; }
     if (D_00348810) { func_00106420(D_00348810); D_00348810 = 0; }
     if (D_0034880c) { func_00106420(D_0034880c); D_0034880c = 0; }
@@ -195,11 +195,11 @@ void dk__Octree__destroy(void)
 
 // ---- 00143060 from src/anon/auto80_199_queue.cpp
 namespace n00143060 {
-void func_00143060(u32 a0) asm("_Z13func_00143060j");
-void func_00143060(u32 a0) {
+void dk__Octree__disableGroup(u32 a0) asm("_Z24dk__Octree__disableGroupj");
+void dk__Octree__disableGroup(u32 a0) {
     u32 s0 = a0 & 0xFF;
 
-    func_00145c28(D_00348800, s0);
+    dk__OctDrawFile__deactivateId(D_00348800, s0);
 
     if (D_00348814 != 0) {
         clear_records_by_index(D_00348814, s0);                           
@@ -221,8 +221,8 @@ void func_00143060(u32 a0) {
 
 // ---- 00143110 from src/anon/auto80_199_queue.cpp
 namespace n00143110 {
-void func_00143110(u32 a0) asm("_Z13func_00143110j");
-void func_00143110(u32 a0) {
+void dk__Octree__enableGroup(u32 a0) asm("_Z23dk__Octree__enableGroupj");
+void dk__Octree__enableGroup(u32 a0) {
     u32 s0 = a0 & 0xFF;
 
     array_find_byte(D_00348800, s0);
@@ -248,8 +248,8 @@ void func_00143110(u32 a0) {
 // ---- 001431c0 from src/anon/tiny.cpp
 namespace n001431c0 {
 extern u32 D_00348818 asm("D_00348818");
-void func_001431c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001431c0jjjj");
-void func_001431c0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__Octree__clearFlag140(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24dk__Octree__clearFlag140jjjj");
+void dk__Octree__clearFlag140(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -261,8 +261,8 @@ void func_001431c0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001431d0 from src/anon/batch_w1666.cpp
 namespace n001431d0 {
 extern u8* D_00348818 asm("D_00348818");
-void func_001431d0(void) asm("func_001431d0");
-void func_001431d0(void) { D_00348818[140] = 1; }
+void dk__Octree__setFlag140(void) asm("dk__Octree__setFlag140");
+void dk__Octree__setFlag140(void) { D_00348818[140] = 1; }
 }  // namespace n001431d0
 
 // ---- 001431e8 from src/anon/tiny_wrappers_imp.cpp
@@ -281,10 +281,10 @@ u32 dk__Octree__showSky(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00143208 from src/anon/tiny_wrappers_imp.cpp
 namespace n00143208 {
 extern u32 D_00348800 asm("D_00348800");
-u32 func_00143208(u32, u32, u32, u32) asm("_Z13func_00143208jjjj");
+u32 dk__Octree__hideSky(u32, u32, u32, u32) asm("_Z19dk__Octree__hideSkyjjjj");
 u32 func_00148560(u32, u32, u32, u32) asm("_Z13func_00148560jjjj");
-u32 func_00143208(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00143208jjjj");
-u32 func_00143208(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__Octree__hideSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__Octree__hideSkyjjjj");
+u32 dk__Octree__hideSky(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r4 = D_00348800;
     return func_00148560(r4, r5, r6, r7);
@@ -294,13 +294,13 @@ u32 func_00143208(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00143228 from src/anon/tiny_wrappers_imp.cpp
 namespace n00143228 {
 extern u8 D_0034881d[] asm("D_0034881d");
-u32 func_00143208(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00143208jjjj");
-u32 func_00143228(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00143228jjjj");
-u32 func_00143228(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__Octree__hideSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__Octree__hideSkyjjjj");
+u32 dk__Octree__forceHideSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24dk__Octree__forceHideSkyjjjj");
+u32 dk__Octree__forceHideSky(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r14 = (u32)((s32)0u + (1));
     D_0034881d[0] = (u8)r14;
-    return func_00143208(r4, r5, r6, r7);
+    return dk__Octree__hideSky(r4, r5, r6, r7);
 }
 }  // namespace n00143228
 
@@ -308,8 +308,8 @@ u32 func_00143228(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00143248 {
 extern u8 D_0034881d[] asm("D_0034881d");
 u32 dk__Octree__showSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__Octree__showSkyjjjj");
-u32 func_00143248(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00143248jjjj");
-u32 func_00143248(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__Octree__releaseHideSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26dk__Octree__releaseHideSkyjjjj");
+u32 dk__Octree__releaseHideSky(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     D_0034881d[0] = (u8)0u;
     return dk__Octree__showSky(r4, r5, r6, r7);
@@ -332,8 +332,8 @@ void dk__Octree__setSkipAll(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00143278 from src/anon/tiny.cpp
 namespace n00143278 {
 extern u8 D_0034881d[] asm("D_0034881d");
-void func_00143278(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00143278jjjj");
-void func_00143278(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__Octree__resetSkipAll(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24dk__Octree__resetSkipAlljjjj");
+void dk__Octree__resetSkipAll(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_0034881d[1] = (u8)0;
 }
 }  // namespace n00143278
@@ -350,8 +350,8 @@ u32 func_00143288(void) {
 // ---- 00143298 from src/anon/tiny.cpp
 namespace n00143298 {
 extern u32 D_0034881f asm("D_0034881f");
-void func_00143298(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00143298jjjj");
-void func_00143298(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__Octree__wallClipOn(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22dk__Octree__wallClipOnjjjj");
+void dk__Octree__wallClipOn(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -454,7 +454,7 @@ void func_001433e8(void) asm("_Z13func_001433e8v");
 void func_001433e8(void) {
     dk__OctDrawFile__clearObjDrawList(D_00348800);
     u32 s0 = D_00348818;
-    func_0011c4b0(*(u32*)s0);
+    kn__ModelObj__calc(*(u32*)s0);
 
     if (*(u8*)(s0 + 140) != 0) {
         return;
@@ -486,21 +486,21 @@ u32 dk__Octree__getDanglePoint(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) 
 
 // ---- 001434d0 from src/anon/tiny_wrappers_more80_reloc.cpp
 namespace n001434d0 {
-u32 func_00142900(u32, u32, u32, u32) asm("_Z13func_00142900jjjj");
+u32 dk__OctCollFile__getBoundingBox(u32, u32, u32, u32) asm("_Z31dk__OctCollFile__getBoundingBoxjjjj");
 extern u8 D_00350000 asm("D_00350000");
 u32 func_001434d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001434d0jjjj");
 u32 func_001434d0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00142900(((u32)(*(u32*)((u32)((u32)&D_00350000) - 30716u))), 0x00000000u, a0, a3);
+    return dk__OctCollFile__getBoundingBox(((u32)(*(u32*)((u32)((u32)&D_00350000) - 30716u))), 0x00000000u, a0, a3);
 }
 }  // namespace n001434d0
 
 // ---- 001434f8: unwritten gap wrapper (like 0x1434d0, with the object at 0x348808)
 namespace n001434f8 {
-u32 func_00142900(u32, u32, u32, u32) asm("_Z13func_00142900jjjj");
+u32 dk__OctCollFile__getBoundingBox(u32, u32, u32, u32) asm("_Z31dk__OctCollFile__getBoundingBoxjjjj");
 extern u32 D_00348808 asm("D_00348808");
 u32 func_001434f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001434f8");
 u32 func_001434f8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00142900(D_00348808, 0, a0, a3);
+    return dk__OctCollFile__getBoundingBox(D_00348808, 0, a0, a3);
 }
 }  // namespace n001434f8
 
@@ -521,19 +521,19 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-void func_00134668(void* p) asm("func_00134668");
+void LIGHTSET__init(void* p) asm("LIGHTSET__init");
 struct PoolI {
     u8 d[112];
-    PoolI() { func_00134668(this); }
+    PoolI() { LIGHTSET__init(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
 struct S_00143520 { u8 pad[48]; Vec4 pos; u8 pad2[32]; s16 h96, h98, h100; u8 pad3[6]; f32 f108; u8 pad4[8]; u32 w120; u8 pad5[20]; };
-void func_0031b9e0(S_00143520*) asm("func_0031b9e0");
+void obj_reset_state_vectors(S_00143520*) asm("obj_reset_state_vectors");
 void dk__Octree__getOnPolygonInfo(S_00143520*, u32) asm("dk__Octree__getOnPolygonInfo");
 void dk__Octree__getOnPolygonInfo_2(Vec4* v, u32 a1) asm("dk__Octree__getOnPolygonInfo_2");
 void dk__Octree__getOnPolygonInfo_2(Vec4* v, u32 a1) {
     S_00143520 s;
-    func_0031b9e0(&s);
+    obj_reset_state_vectors(&s);
     if (&s.pos != v) QCOPY(&s.pos, v);
     s.w120 = 0;
     s.h96 = -1;
@@ -600,7 +600,7 @@ void func_0015cb78(u8*, s32) asm("func_0015cb78");
 void func_00141980(MgrQ*, u8*) asm("func_00141980");
 s32 dk__OctCollFile__selectDownAllPolygon(MgrQ*, ObjQ*) asm("dk__OctCollFile__selectDownAllPolygon");
 u16 dk__OctCollFile__getOnPolygon(MgrQ*, u32*, s32, ObjQ*) asm("dk__OctCollFile__getOnPolygon");
-void func_001539c0(u8*, V4q*) asm("func_001539c0");
+void pointlight_calc_color(u8*, V4q*) asm("pointlight_calc_color");
 u32 dk__Octree__getSkeltonType(ObjQ*) asm("dk__Octree__getSkeltonType");
 V4q func_00143e50(u16, s32) asm("func_00143e50");
 V4q dk__OctCollFile__getNormal(MgrQ*, u16) asm("dk__OctCollFile__getNormal");
@@ -632,7 +632,7 @@ void dk__Octree__getOnPolygonInfo(ObjQ* o, OutQ* out) {
     }
     V4q p = o->pos;
     p.y -= o->f108;
-    func_001539c0(out->sub, &p);
+    pointlight_calc_color(out->sub, &p);
     out->f48 = dk__Octree__getSkeltonType(o);
     out->f36 = o->h96;
     if (o->h96 == 0xffff) {
@@ -681,7 +681,7 @@ void func_0015cb78(void*, u32) asm("func_0015cb78");
 void func_00141c18(void*, u32, u32, u32, u32) asm("func_00141c18");
 s32 dk__OctCollFile__intersectLine(void*, void*, void*, void*, s32) asm("dk__OctCollFile__intersectLine");
 struct W78VecC { f32 x,y,z,w; W78VecC(const W78VecC& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); } } __attribute__((aligned(16)));
-void func_001539c0(void*, W78VecC) asm("func_001539c0");
+void pointlight_calc_color(void*, W78VecC) asm("pointlight_calc_color");
 extern u8* D_0034880c asm("D_0034880c");
 struct W78Hit { u8 pad[12]; u8* tbl; };
 void* dk__Octree__getColorInfo(void* self, W78VecC* v) asm("dk__Octree__getColorInfo");
@@ -694,7 +694,7 @@ void* dk__Octree__getColorInfo(void* self, W78VecC* v) {
         if (dk__OctCollFile__intersectLine(D_0034880c, v, &a, &idx, 15) && (u16)idx != 0xffff)
             func_0015cb78(self, *(u8*)(((W78Hit*)D_0034880c)->tbl + ((u16)idx << 4)));
     }
-    func_001539c0(self, *v);
+    pointlight_calc_color(self, *v);
     return self;
 }
 }  // namespace n00143860
@@ -733,7 +733,7 @@ extern s32 D_00348804 asm("D_00348804");
 s32 dk__ObjOcc__collisionSphere() asm("dk__ObjOcc__collisionSphere");
 s32 dk__OctCollFile__collisionSphere_2(s32, O143*) asm("dk__OctCollFile__collisionSphere_2");
 s32 dk__ObjOcc__collisionDown(O143*, f32*) asm("dk__ObjOcc__collisionDown");
-s32 func_001424c0(s32, O143*) asm("func_001424c0");
+s32 dk__OctCollFile__probeFloor(s32, O143*) asm("dk__OctCollFile__probeFloor");
 s32 dk__Octree__collisionToMap(O143* o) asm("dk__Octree__collisionToMap");
 s32 dk__Octree__collisionToMap(O143* o) {
     o->h64 = -1;
@@ -743,7 +743,7 @@ s32 dk__Octree__collisionToMap(O143* o) {
     s32 r = dk__ObjOcc__collisionSphere() | dk__OctCollFile__collisionSphere_2(D_00348804, o);
     o->i78 = 0;
     if (dk__ObjOcc__collisionDown(o, &t) == 0) {
-        if (func_001424c0(D_00348804, o)) o->i78 = 0;
+        if (dk__OctCollFile__probeFloor(D_00348804, o)) o->i78 = 0;
     } else {
         o->v10 = v143_sub(o->v30, o->v0);
         r |= dk__OctCollFile__collisionSphere_2(D_00348804, o);
@@ -914,11 +914,11 @@ u32 dk__Octree__getPolygon(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00143ec8 from src/anon/tiny_wrappers_more80_reloc.cpp
 namespace n00143ec8 {
-u32 func_00142278(u32, u32, u32, u32) asm("_Z13func_00142278jjjj");
+u32 dk__OctCollFile__getPlane(u32, u32, u32, u32) asm("_Z25dk__OctCollFile__getPlanejjjj");
 extern u8 D_00350000 asm("D_00350000");
 u32 dk__Octree__getPlane(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20dk__Octree__getPlanejjjj");
 u32 dk__Octree__getPlane(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00142278(((u32)(*(u32*)((u32)((u32)&D_00350000) - 30716u))), ((u32)(a0) & 0xffffu), a2, a3);
+    return dk__OctCollFile__getPlane(((u32)(*(u32*)((u32)((u32)&D_00350000) - 30716u))), ((u32)(a0) & 0xffffu), a2, a3);
 }
 }  // namespace n00143ec8
 
@@ -992,13 +992,13 @@ namespace n00143fc8 {
 extern s32 D_00348820 asm("D_00348820");
 extern u8 D_00348830[][80] asm("D_00348830");
 s32 mat4_transform_vecs(void*) asm("mat4_transform_vecs");
-s32 func_00146cb0(void*, void*) asm("func_00146cb0");
-s32 func_00143fc8(void* a, void* b) asm("func_00143fc8");
-s32 func_00143fc8(void* a, void* b) {
+s32 occlusion_frustum_contains_points(void*, void*) asm("occlusion_frustum_contains_points");
+s32 dk__Octree__isCulled(void* a, void* b) asm("dk__Octree__isCulled");
+s32 dk__Octree__isCulled(void* a, void* b) {
     s32 i;
     if (!mat4_transform_vecs(a)) return 1;
     for (i = 0; i < D_00348820; i++) {
-        if (func_00146cb0(D_00348830[i], b)) return 1;
+        if (occlusion_frustum_contains_points(D_00348830[i], b)) return 1;
     }
     return 0;
 }
@@ -1081,7 +1081,7 @@ extern u8* D_00348818 asm("D_00348818");
 extern u8 D_0034881d asm("D_0034881d");
 extern u8 D_0034881e asm("D_0034881e");
 void dk__OctDrawFile__calcViewFrustumMatrix(u8*) asm("dk__OctDrawFile__calcViewFrustumMatrix");
-void func_00146de0(u8*) asm("func_00146de0");
+void dk__OctDrawFile__clearDrawListFlags(u8*) asm("dk__OctDrawFile__clearDrawListFlags");
 void dk__Octree__buildOcclusionFrustum(void) asm("dk__Octree__buildOcclusionFrustum");
 void dk__Octree__calcSpotSize(void) asm("dk__Octree__calcSpotSize");
 void func_00146070(u8*, s16*) asm("func_00146070");
@@ -1098,7 +1098,7 @@ void func_00144250(void) {
     s32 n;
     if (D_0034881e == 1) return;
     dk__OctDrawFile__calcViewFrustumMatrix(D_00348800);
-    func_00146de0(D_00348800);
+    dk__OctDrawFile__clearDrawListFlags(D_00348800);
     dk__Octree__buildOcclusionFrustum();
     dk__Octree__calcSpotSize();
     list[0] = -1;

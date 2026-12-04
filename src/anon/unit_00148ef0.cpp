@@ -153,7 +153,7 @@ extern "C" {
 extern W1654Gs D_00457480;
 extern W1654Ob** D_00457478;
 void kn__DrawParam__DrawParam(W1654Gs*);
-void func_00144860(W1654Box*, W1654Box*, W1654Box*);
+void dk__Aabbox__setMerge(W1654Box*, W1654Box*, W1654Box*);
 s32 func_00146730(void*, W1654Box*);
 s32 dk__OctDrawFile__occlusionCulling(W1654Mgr*, W1654Box*);
 void dk__OctDrawFile__sethitTableAddress(W1654Mgr*, s16*);
@@ -173,7 +173,7 @@ void dk__OctDrawFile__drawShadowModel(W1654Mgr* m, W1654Ob** list, s32 n)
     W1654Box* src = &o->box;
     box = *src;
     for (s32 i = 0; i < n; i++) {
-        func_00144860(&box, &box, &(*p)->box);
+        dk__Aabbox__setMerge(&box, &box, &(*p)->box);
         p++;
     }
     f32 h = (box.y1 - box.y0) * 0.5f;
@@ -213,8 +213,8 @@ namespace n00149150 {
 u32 kn__DrawParam__DrawParam(...) asm("kn__DrawParam__DrawParam");
 extern u8 D_00457480 asm("D_00457480");
 /*TARGET 00149150*/
-void func_00149150(u32 a0, u32 a1) asm("_Z13func_00149150jj");
-void func_00149150(u32 a0, u32 a1) {
+void unit_00148ef0__static_init_and_destroy(u32 a0, u32 a1) asm("_Z38unit_00148ef0__static_init_and_destroyjj");
+void unit_00148ef0__static_init_and_destroy(u32 a0, u32 a1) {
     u32 t7 = 0xffffu;
     if (a1 != t7) {
         return;
@@ -231,11 +231,11 @@ void func_00149150(u32 a0, u32 a1) {
 
 // 00149188 (was src/anon/tiny.cpp)
 namespace n00149188 {
-void func_00149150(s32, s32) asm("_Z13func_00149150ii");
+void unit_00148ef0__static_init_and_destroy(s32, s32) asm("_Z38unit_00148ef0__static_init_and_destroyii");
 /*TARGET 00149188*/
 // 0x00141418: definition moved into src/anon/unit_00141100.cpp
 void unit_00148ef0__static_init(BD_VALUE* bd) asm("_Z26unit_00148ef0__static_initP8BD_VALUE");
 // 0x00141418: definition moved into src/anon/unit_00141100.cpp
-void unit_00148ef0__static_init(BD_VALUE* bd) { func_00149150(1, 0xffff); }
+void unit_00148ef0__static_init(BD_VALUE* bd) { unit_00148ef0__static_init_and_destroy(1, 0xffff); }
 }  // namespace n00149188
 

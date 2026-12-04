@@ -98,9 +98,9 @@ static f32 s_pitchMax = Angle(1.22173035f);
 
 extern "C" {
 u64 gs_make_tex0(TexInfo*);
-void func_001669e0(u8*);
-void func_0014d8d0(u8*);
-void func_0014ddb0(u8*);
+void screen_set_display_env(u8*);
+void gif_dma_send_sync(u8*);
+void drawbuf_send(u8*);
 W290Q* YS__OBJ__get_pos(u32);
 f32 func_002f8ad0(f32, f32);
 void* kn__getProjection(s32);
@@ -116,14 +116,14 @@ Pad14e8b8* c14e8b8_167f18(s32) asm("func_00167f18");
 void c14e8b8_11b6a8(M14e8b8*) asm("fmatrix_set_identity");
 void c14e8b8_11b6d8(M14e8b8*, f32) asm("func_0011b6d8");
 void c14e8b8_11b720(M14e8b8*, f32) asm("func_0011b720");
-s32 func_001584f8(Pad14e8b8*);
-s32 func_00158548(Pad14e8b8*);
-s32 func_00158450(Pad14e8b8*);
-s32 func_001584a0(Pad14e8b8*);
+s32 cameraconfig_is_yaw_dec(Pad14e8b8*);
+s32 cameraconfig_is_yaw_inc(Pad14e8b8*);
+s32 cameraconfig_is_pitch_inc(Pad14e8b8*);
+s32 cameraconfig_is_pitch_dec(Pad14e8b8*);
 f32 func_0017ce10(f32);
 f32 fabsf(f32);
 
-void func_0014e2c0(CopyPkt* p)
+void dbuf_build_copy_packet(CopyPkt* p)
 {
     Env* env = &p->env;
     TexInfo* tex = &p->tex;
@@ -178,20 +178,20 @@ void func_0014e5b0(CopyPkt* p, u8 b) {
     p->pkt.rgbaq = GS_RGBAQ(b, b, b, 0x80, 1);
 }
 
-void func_0014e5f0(u8* p) {
-    func_001669e0(p + 736);
-    func_0014d8d0(p);
+void dbuf_send_copy_packet(u8* p) {
+    screen_set_display_env(p + 736);
+    gif_dma_send_sync(p);
 }
 
 void dk__Dbuf__clearDrawFrame(u8* p) {
-    func_0014ddb0(p + 752);
+    drawbuf_send(p + 752);
 }
 
-u8* func_0014e638(u8* p) { return p + 736; }
+u8* ptr_add736(u8* p) { return p + 736; }
 u8* ptr_add752(u8* p) { return p + 752; }
 
 // Yaw/pitch (atan2) of the offset from the target to the eye point.
-void func_0014e658(Cam14e8b8* c) {
+void fpscamera_calc_look_angles(Cam14e8b8* c) {
     f32 d[4] __attribute__((aligned(16)));
     W290Q* a = D_0034a3f4;
     W290Q* b = YS__OBJ__get_pos(D_0034a3f0);
@@ -234,14 +234,14 @@ void dk__FPSCamera__update(Cam14e8b8* c)
     c->tgt.y -= D_0034a3f8;
     Pad14e8b8* pad = c14e8b8_167f18(0);
     if (pad->flags & 0x20000) {
-        func_0014e658(c);
+        fpscamera_calc_look_angles(c);
     } else {
         f32 dt = D_00349e10;
-        if (func_001584f8(pad)) c->yaw = func_0017ce10(c->yaw - dt * 0.05235987901687622f);
-        else if (func_00158548(pad)) c->yaw = func_0017ce10(c->yaw + dt * 0.05235987901687622f);
+        if (cameraconfig_is_yaw_dec(pad)) c->yaw = func_0017ce10(c->yaw - dt * 0.05235987901687622f);
+        else if (cameraconfig_is_yaw_inc(pad)) c->yaw = func_0017ce10(c->yaw + dt * 0.05235987901687622f);
         c->f76 = c->f80 = func_0017ce10(c->yaw - 3.1415927410125732f);
-        if (func_00158450(pad)) c->pitch = func_0017ce10(c->pitch + fabsf(pad->stick * pad->scale) * 0.05235987901687622f * dt);
-        else if (func_001584a0(pad)) c->pitch = func_0017ce10(c->pitch - fabsf(pad->stick * pad->scale) * 0.05235987901687622f * dt);
+        if (cameraconfig_is_pitch_inc(pad)) c->pitch = func_0017ce10(c->pitch + fabsf(pad->stick * pad->scale) * 0.05235987901687622f * dt);
+        else if (cameraconfig_is_pitch_dec(pad)) c->pitch = func_0017ce10(c->pitch - fabsf(pad->stick * pad->scale) * 0.05235987901687622f * dt);
     }
     dk__FPSCamera__clamp(c);
     V14e8b8 v;
@@ -265,7 +265,7 @@ void dk__FPSCamera__create(u32 target, W290Q* from, f32 height) {
     D_0034a3f0 = target;
     D_0034a3f4 = from;
     D_0034a3f8 = height;
-    func_0014e658(c);
+    fpscamera_calc_look_angles(c);
     dk__FPSCamera__clamp(c);
     dk__FPSCamera__update(c);
 }
@@ -280,7 +280,7 @@ void FPSCamera::destroy() {
 }
 
 void FPSCamera::adjust() {
-    func_0014e658(func_00140df0());
+    fpscamera_calc_look_angles(func_00140df0());
 }
 
 }  // namespace dk

@@ -8,7 +8,7 @@ void func_001ddd10(void*);
 void func_001ddd88(void*);
 extern u8 D_01c6cae0[];
 extern u32 D_01c6cb00[];
-void wtarget_001a3d70(u32 a0, u32 a1, u32, u32) {
+void YS__EFFECT__static_init_destruct(u32 a0, u32 a1, u32, u32) {
     if (a1 == 0xffff && a0 == 1) func_001ddd10(D_01c6cae0);
     if (a1 == 0xffff && a0 == 1) {
         u32* base = D_01c6cb00;
@@ -20,12 +20,12 @@ void wtarget_001a3d70(u32 a0, u32 a1, u32, u32) {
 }
 
 // 0x1a3e30: the _GLOBAL__I_ stub.
-u32 func_001a3d70(u32, u32, u32, u32);
+u32 effect_sid_u32(u32, u32, u32, u32) asm("_Z32YS__EFFECT__static_init_destructjjjj");
 extern "C" u32 unit_001a3d70__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001a3d70(0x00000001u, 0x0000ffffu, a2, a3);
+    return effect_sid_u32(0x00000001u, 0x0000ffffu, a2, a3);
 }
 
 // 0x1a3e50 (not in the layout): the _GLOBAL__D_ stub.
 extern "C" u32 func_001a3e50(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001a3d70(0x00000000u, 0x0000ffffu, a2, a3);
+    return effect_sid_u32(0x00000000u, 0x0000ffffu, a2, a3);
 }

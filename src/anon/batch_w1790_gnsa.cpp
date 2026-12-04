@@ -44,7 +44,7 @@ s32 seq_GetParamY(void*) asm("_ZN2YI8SEQUENCE9GetParamYEv");
 void YI__SEQUENCE__Draw(W1790Pos*);
 extern s32 D_0034805c;
 
-void func_00148a68(W1790Mgr*, W1790Node*);
+void octdrawfile_slot_table_add(W1790Mgr*, W1790Node*);
 void dk__OctDrawFile__drawModelBase(W1790Mgr*, W1790Node*);
 
 void Tz__JmNewInfo__CheckSynthesis(void);  // 0x002abba8: definition moved into src/anon/unit_002a99c8.cpp

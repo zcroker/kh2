@@ -3,9 +3,9 @@
  * Linked unit 0x305be8-0x305e70 (the object starts earlier: 0x305aa0, 0x305ab0 and whole-asm 0x305b40 stay outside).
  * Third-party code notice: this is a routine from Sony Computer Entertainment's PlayStation 2 Runtime Library that
  * the game links, rebuilt to match. It is not covered by this project's MIT License. */
-extern int func_00306d88(void);
-extern int func_00306b40(int a, int b);
-extern int func_00306cb8(int a, int b);
+extern int deci2_tty_open(void);
+extern int deci2_tty_write(int a, int b);
+extern int deci2_tty_read(int a, int b);
 extern int *__errno(void);
 extern unsigned int func_00305600(void);
 extern void thread_exit(int);
@@ -17,11 +17,11 @@ int glue_write(int fd, int a, int b)
     if (fd != 1 && fd != 2)
         goto fail;
     if (D_003660c8 == 0) {
-        if (func_00306d88() == 0)
+        if (deci2_tty_open() == 0)
             goto fail;
         D_003660c8 = 1;
     }
-    return func_00306b40(a, b);
+    return deci2_tty_write(a, b);
 fail:
     return -1;
 }
@@ -31,16 +31,16 @@ int glue_read(int fd, int a, int b)
     if (fd != 0)
         goto fail;
     if (D_003660c8 == 0) {
-        if (func_00306d88() == 0)
+        if (deci2_tty_open() == 0)
             goto fail;
         D_003660c8 = 1;
     }
-    return func_00306cb8(a, b);
+    return deci2_tty_read(a, b);
 fail:
     return -1;
 }
 
-int func_00305ce0(void) { *__errno() = 5; return -1; }
+int glue_open(void) { *__errno() = 5; return -1; }
 
 int glue_close(int fd) { return -1; }
 

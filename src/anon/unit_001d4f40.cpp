@@ -22,8 +22,8 @@ namespace n001d4f40 {
 typedef struct T8 { u8 pad[0x2c]; s32 w2c; } T8;
 f32 f_powf(f32, f32) asm("f_powf");
 void _Z22YS__MISSION_COUNT__setjjjj(T8*, s32) asm("_Z22YS__MISSION_COUNT__setjjjj");
-void func_001d4f40(T8* a0, s32 a1, s32 a2) asm("func_001d4f40");
-void func_001d4f40(T8* a0, s32 a1, s32 a2) {
+void YS__MISSION_COUNT__add_decayed(T8* a0, s32 a1, s32 a2) asm("YS__MISSION_COUNT__add_decayed");
+void YS__MISSION_COUNT__add_decayed(T8* a0, s32 a1, s32 a2) {
     a1 = (s32)(a1 * f_powf(0.5f, a2));
     if (a1 == 0) a1 = 1;
     _Z22YS__MISSION_COUNT__setjjjj(a0, a0->w2c + a1);
@@ -33,8 +33,8 @@ void func_001d4f40(T8* a0, s32 a1, s32 a2) {
 // 001d4fa8 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001d4fa8 {
 u32 YS__MISSION_COUNT__set(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__MISSION_COUNT__set");
-u32 func_001d4fa8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001d4fa8");
-u32 func_001d4fa8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YS__MISSION_COUNT__set_steps(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__MISSION_COUNT__set_steps");
+u32 YS__MISSION_COUNT__set_steps(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 offset = a1;
     u32 stride = ((U1d4f40CountObj*)a0)->field_238;
     u32 base = ((U1d4f40CountObj*)a0)->count;
@@ -141,7 +141,7 @@ void YS__CA_SHIP__ArriveArea(u8* p)
 // 001d5218 (from src/anon/batch_w61.cpp)
 namespace n001d5218 {
 u32* func_001ba158(void) asm("func_001ba158");
-void func_001963c8(u32) asm("func_001963c8");
+void worldpoint_set_flag(u32) asm("worldpoint_set_flag");
 struct Pair { s32 id; u32 val; };
 extern Pair D_0036e548[4] asm("D_0036e548");
 void YS__CA_SHIP__ProgressCallback(s32 id) asm("YS__CA_SHIP__ProgressCallback");
@@ -152,7 +152,7 @@ void YS__CA_SHIP__ProgressCallback(s32 id) {
             break;
         }
     }
-    if (id == 16414) func_001963c8(13);
+    if (id == 16414) worldpoint_set_flag(13);
 }
 } // n001d5218
 
@@ -459,8 +459,8 @@ void progress_table_set_link(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d58f0 (from src/anon/auto80_199_queue.cpp)
 namespace n001d58f0 {
-u32 func_001d58f0(u32 a0) asm("func_001d58f0");
-u32 func_001d58f0(u32 a0) {
+u32 link_flag_set_is_reached(u32 a0) asm("link_flag_set_is_reached");
+u32 link_flag_set_is_reached(u32 a0) {
     s32 s17 = 12;
     s32 s18 = 0;
     u32 s19 = a0;
@@ -486,11 +486,11 @@ u32 func_001d58f0(u32 a0) {
 // 001d5960 (from src/anon/batch_w60.cpp)
 namespace n001d5960 {
 s32 YS__LINK_FLAG__is_ok(void*) asm("YS__LINK_FLAG__is_ok");
-s32 func_001d58f0(void*) asm("func_001d58f0");
+s32 link_flag_set_is_reached(void*) asm("link_flag_set_is_reached");
 void YS__LINK_FLAG__FLAG__set(void*) asm("YS__LINK_FLAG__FLAG__set");
 void YS__LINK_FLAG__exec(void* p) asm("YS__LINK_FLAG__exec");
 void YS__LINK_FLAG__exec(void* p) {
-    if (!YS__LINK_FLAG__is_ok(p) && func_001d58f0(p)) YS__LINK_FLAG__FLAG__set(p);
+    if (!YS__LINK_FLAG__is_ok(p) && link_flag_set_is_reached(p)) YS__LINK_FLAG__FLAG__set(p);
 }
 } // n001d5960
 
@@ -614,8 +614,8 @@ namespace n001d5b78 {
 u8 bsearch(u32, void*, u32, u32, void*) asm("bsearch");
 extern u8* D_01d5ba70 asm("D_01d5ba70");
 extern u8 D_003217a0 asm("D_003217a0");
-u8 func_001d5b78(u32 a, u32 b) asm("func_001d5b78");
-u8 func_001d5b78(u32 a, u32 b) {
+u8 YS__FORM_LEVEL__find_entry(u32 a, u32 b) asm("YS__FORM_LEVEL__find_entry");
+u8 YS__FORM_LEVEL__find_entry(u32 a, u32 b) {
     U1d4f40Table* t = (U1d4f40Table*)D_01d5ba70;
     return bsearch((a << 4) | b, t->entries, t->count, 8, &D_003217a0);
 }
@@ -623,8 +623,8 @@ u8 func_001d5b78(u32 a, u32 b) {
 
 // 001d5bb8 (from src/anon/auto80_199_queue.cpp)
 namespace n001d5bb8 {
-u32 func_001d5bb8() asm("func_001d5bb8");
-u32 func_001d5bb8() {
+u32 YS__FORM_LEVEL__count_forms_plus2() asm("YS__FORM_LEVEL__count_forms_plus2");
+u32 YS__FORM_LEVEL__count_forms_plus2() {
     u32 s16 = 1;
     u32 s17 = 2;
 
@@ -642,13 +642,13 @@ u32 func_001d5bb8() {
 
 // 001d5c10 (from src/anon/auto80_199_queue.cpp)
 namespace n001d5c10 {
-u32 func_001d5bb8() asm("func_001d5bb8");
+u32 YS__FORM_LEVEL__count_forms_plus2() asm("YS__FORM_LEVEL__count_forms_plus2");
 u32 func_001d5c10(u32 a0, u8* a1) asm("func_001d5c10");
 u32 func_001d5c10(u32 a0, u8* a1) {
-    u32 t14 = func_001d5bb8();
+    u32 t14 = YS__FORM_LEVEL__count_forms_plus2();
     u32 t15 = a1[2];
     if ((s32)t15 < (s32)t14) {
-        return func_001d5b78(a0, t15);
+        return YS__FORM_LEVEL__find_entry(a0, t15);
     }
     return 0;
 }
@@ -659,7 +659,7 @@ namespace n001d5c70 {
 u32 func_001d5c70(u32 a0, u8* a1) asm("func_001d5c70");
 u32 func_001d5c70(u32 a0, u8* a1) {
     u8* s16 = a1;
-    u32 v0 = func_001d5b78(a0, 1);
+    u32 v0 = YS__FORM_LEVEL__find_entry(a0, 1);
     u32 t4 = ((U1d4f40FormEntry*)s16)->field_2;
     u32 t5 = 1;
     u32 t6 = ((U1d4f40FormEntry*)s16)->exp;
@@ -683,14 +683,14 @@ u32 func_001d5c70(u32 a0, u8* a1) {
 // 001d5cd0 (from src/anon/batch_wcx2.cpp)
 namespace n001d5cd0 {
 s32 YS__SUMMON_LEVEL__GetMax() asm("YS__SUMMON_LEVEL__GetMax");
-s32 func_001d5b78(u32, u32) asm("func_001d5b78");
+s32 YS__FORM_LEVEL__find_entry(u32, u32) asm("YS__FORM_LEVEL__find_entry");
 struct G_001d5cd0 { u8 pad[4150]; u8 c; };
 extern G_001d5cd0 D_0032e020 asm("D_0032e020");
 s32 YS__FORM_LEVEL__GetSummonTable() asm("YS__FORM_LEVEL__GetSummonTable");
 s32 YS__FORM_LEVEL__GetSummonTable() {
     G_001d5cd0* g = &D_0032e020;
     s32 n = YS__SUMMON_LEVEL__GetMax();
-    if (g->c < n) return func_001d5b78(0, g->c);
+    if (g->c < n) return YS__FORM_LEVEL__find_entry(0, g->c);
     return 0;
 }
 } // n001d5cd0
@@ -699,10 +699,10 @@ s32 YS__FORM_LEVEL__GetSummonTable() {
 namespace n001d5d20 {
 struct G32bb30 { u8 pad[13606]; u8 n; u8 pad2[14052 - 13607]; s32 total; u8 pad3[8]; u8 pad4[8]; u16 cur[4]; };
 extern G32bb30 D_0032bb30 asm("D_0032bb30");
-u8* func_001d5b78(s32, s32) asm("func_001d5b78");
+u8* YS__FORM_LEVEL__find_entry(s32, s32) asm("YS__FORM_LEVEL__find_entry");
 s32 YS__FORM_LEVEL__GetSummonExp(void) asm("YS__FORM_LEVEL__GetSummonExp");
 s32 YS__FORM_LEVEL__GetSummonExp(void) {
-    u8* e = func_001d5b78(0, 1);
+    u8* e = YS__FORM_LEVEL__find_entry(0, 1);
     s32 v = D_0032bb30.total;
     s32 n = D_0032bb30.n;
     s32 i = 1;
@@ -727,7 +727,7 @@ struct Cnt1d5d80 { u8 pad[2]; u8 cnt; u8 pad2[5]; u8 tbl[1]; };
 struct Sub1d5d80 { u8 pad[580]; u8* tbl; Cnt1d5d80* c; };
 struct Obj1d5d80 { u8 pad[1164]; Sub1d5d80* sub; };
 struct NoTail1d5d80 { ~NoTail1d5d80() {} };
-Ent1d5d80* func_001d5b78(void*, u8) asm("func_001d5b78");
+Ent1d5d80* YS__FORM_LEVEL__find_entry(void*, u8) asm("YS__FORM_LEVEL__find_entry");
 void func_001b74b8(Buf1d5d80*) asm("func_001b74b8");
 void func_001b74c8(Buf1d5d80*, s32) asm("func_001b74c8");
 s32 halfword_table_lookup(void*, s32, void*, s32) asm("halfword_table_lookup");
@@ -743,7 +743,7 @@ void YS__FORM_LEVEL__LevelUp(Obj1d5d80* o, void* a) {
     Sub1d5d80* s = o->sub;
     Cnt1d5d80* c = s->c;
     u8* t = s->tbl;
-    Ent1d5d80* e = func_001d5b78(a, ++c->cnt);
+    Ent1d5d80* e = YS__FORM_LEVEL__find_entry(a, ++c->cnt);
     func_001b74b8(&b0);
     func_001b74b8(&b1);
     func_001b74c8(&b0, 0xc3f2);
@@ -918,7 +918,7 @@ s32 YS__ANTI_FORM__CheckForm(void* a, s32 b) {
 namespace n001d62b0 {
 u32 YS__SACRIFICE__GetFormStatus(s32) asm("YS__SACRIFICE__GetFormStatus");
 struct R8 { u8 a; u8 b; u8 pad[2]; s32 v; };
-R8* func_001d5b78(s32, s32) asm("func_001d5b78");
+R8* YS__FORM_LEVEL__find_entry(s32, s32) asm("YS__FORM_LEVEL__find_entry");
 u8* func_00177860(u8*) asm("func_00177860");
 s32 func_001bbcc0(void) asm("func_001bbcc0");
 u64 __udivdi3(u64, u64) asm("__udivdi3");
@@ -927,7 +927,7 @@ u32 YS__ANTI_FORM__IsAnti(u8* who, u8* st) asm("YS__ANTI_FORM__IsAnti");
 u32 YS__ANTI_FORM__IsAnti(u8* who, u8* st) {
     s32 r = 0;
     if (YS__SACRIFICE__GetFormStatus(6)) return r;
-    R8* e = func_001d5b78(6, 1);
+    R8* e = YS__FORM_LEVEL__find_entry(6, 1);
     s32 lv = ((U1d4f40FormEntry*)st)->exp;
     while (lv < e->v) e++;
     s32 chance = 100;

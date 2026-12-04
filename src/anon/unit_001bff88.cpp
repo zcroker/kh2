@@ -123,10 +123,10 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-void func_00134668(void* p) asm("func_00134668");
+void LIGHTSET__init(void* p) asm("LIGHTSET__init");
 struct PoolI {
     u8 d[112];
-    PoolI() { func_00134668(this); }
+    PoolI() { LIGHTSET__init(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
 struct L_001c0150 { u8* head; u8* tail; };
@@ -177,11 +177,11 @@ void func_001c01e0(u8* p) {
 
 // ---- 001c0248 from src/anon/tiny_wrappers_more80_reloc.cpp
 namespace n001c0248 {
-u32 func_00320828(u32, u32, u32, u32) asm("_Z13func_00320828jjjj");
+u32 list_unlink_off80(u32, u32, u32, u32) asm("_Z17list_unlink_off80jjjj");
 extern u8 D_01d49350 asm("D_01d49350");
 u32 func_001c0248(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c0248jjjj");
 u32 func_001c0248(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00320828((u32)&D_01d49350, a0, a2, a3);
+    return list_unlink_off80((u32)&D_01d49350, a0, a2, a3);
 }
 }  // namespace n001c0248
 
@@ -312,11 +312,11 @@ void YS__ATTACK_CHECK__Exec(void) {
 
 // ---- 001c05b0 from src/anon/batch_w49.cpp
 namespace n001c05b0 {
-void wtarget_001c05b0(u32, u32, u32, u32) asm("_Z16wtarget_001c05b0jjjj");
+void unit_001bff88__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001bff88__static_init_destructjjjj");
 extern u32 D_01d49328[8] asm("D_01d49328");
 struct S1d49350 { u32 a, b; };
 extern S1d49350 D_01d49350 asm("D_01d49350");
-void wtarget_001c05b0(u32 a, u32 b, u32, u32) {
+void unit_001bff88__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         u32* p = D_01d49328;
         for (s32 i = 7; i >= 0; i--) *p++ = 0;
@@ -330,10 +330,10 @@ void wtarget_001c05b0(u32 a, u32 b, u32, u32) {
 
 // ---- 001c0618 from src/anon/tiny_wrappers_more.cpp
 namespace n001c0618 {
-u32 func_001c05b0(u32, u32, u32, u32) asm("_Z13func_001c05b0jjjj");
+u32 unit_001bff88__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001bff88__static_init_destructjjjj");
 u32 YS__ATTACK_CHECK__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29YS__ATTACK_CHECK__static_initjjjj");
 u32 YS__ATTACK_CHECK__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001c05b0(0x00000001u, 0x0000ffffu, a2, a3);
+    return unit_001bff88__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001c0618
 

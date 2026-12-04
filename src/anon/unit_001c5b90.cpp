@@ -183,8 +183,8 @@ namespace n001c5f38 {
 struct E1c5 { u8 pad[20]; s32 n; u8 pad2[8]; };
 extern E1c5 D_00351680[] asm("D_00351680");
 void YS__CROWD_M_EX760__ActionLeave(void*) asm("YS__CROWD_M_EX760__ActionLeave");
-s32 func_001c5f38(u8* p) asm("func_001c5f38");
-s32 func_001c5f38(u8* p) {
+s32 YS__CROWD_M_EX760__leave_if_requested(u8* p) asm("YS__CROWD_M_EX760__leave_if_requested");
+s32 YS__CROWD_M_EX760__leave_if_requested(u8* p) {
     if (D_00351680[p[82]].n > 0) {
         YS__CROWD_M_EX760__ActionLeave(p);
         return 1;
@@ -311,7 +311,7 @@ struct M {
     }
 } __attribute__((aligned(16)));
 struct N { V pos; u8 pad0[5]; u8 alpha; u8 pad1[60]; u8 slot; };
-s32 func_001c5f38(N*) asm("func_001c5f38");
+s32 YS__CROWD_M_EX760__leave_if_requested(N*) asm("YS__CROWD_M_EX760__leave_if_requested");
 s32 YS__CROWD_M_EX760__CheckAttack(N*) asm("YS__CROWD_M_EX760__CheckAttack");
 s32 func_001c5c08(N*) asm("_Z13func_001c5c08Pv");
 s32 YS__CROWD_M_EX760__AppearObj(N*) asm("YS__CROWD_M_EX760__AppearObj");
@@ -324,7 +324,7 @@ extern M D_01d497f0 asm("D_01d497f0");
 extern f32 D_01d498a0 asm("D_01d498a0");
 void func_001c6108(N* o) asm("func_001c6108");
 void func_001c6108(N* o) {
-    if (func_001c5f38(o)) return;
+    if (YS__CROWD_M_EX760__leave_if_requested(o)) return;
     if (YS__CROWD_M_EX760__CheckAttack(o)) return;
     if (func_001c5c08(o)) return;
     if ((D_0035169c[o->slot * 8] & 1) == 1) {
@@ -375,7 +375,7 @@ struct QW { f32 f[4]; } __attribute__((aligned(16)));
 struct P { QW pos; u8 pad[0x40-16]; QW vel; };
 union FU { f32 f; u8 c; };
 extern FU D_00349e10 asm("D_00349e10");
-s32 func_001c5f38(P*) asm("func_001c5f38");
+s32 YS__CROWD_M_EX760__leave_if_requested(P*) asm("YS__CROWD_M_EX760__leave_if_requested");
 void crowd_set_action_appear(P*) asm("crowd_set_action_appear");
 static inline void Scale(QW* d, QW* a, f32 s) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
@@ -387,7 +387,7 @@ static inline void Add(QW* d, QW* a, QW* b) {
 }
 void func_001c6320(P* s) asm("func_001c6320");
 void func_001c6320(P* s) {
-    if (func_001c5f38(s)) return;
+    if (YS__CROWD_M_EX760__leave_if_requested(s)) return;
     if (0.0f < s->vel.f[3]) {
         s->vel.f[3] -= D_00349e10.f;
         QW t;
@@ -503,7 +503,7 @@ struct N1c6460 {
 extern V1c6460 D_00352a60 asm("D_00352a60");
 extern M1c6460 D_01d497f0 asm("D_01d497f0");
 extern f32 D_00349e10 asm("D_00349e10");
-s32 func_001c5f38(N1c6460*) asm("func_001c5f38");
+s32 YS__CROWD_M_EX760__leave_if_requested(N1c6460*) asm("YS__CROWD_M_EX760__leave_if_requested");
 s32 func_001c5c08(N1c6460*) asm("func_001c5c08");
 void func_001c6310(N1c6460*) asm("func_001c6310");
 s32 YS__CROWDEFFECT__is_culling(N1c6460*) asm("YS__CROWDEFFECT__is_culling");
@@ -513,7 +513,7 @@ s32 dpcmp(double, double) asm("dpcmp");
 void YS__CROWD_M_EX760__ActionAppear(N1c6460* n) asm("YS__CROWD_M_EX760__ActionAppear");
 void YS__CROWD_M_EX760__ActionAppear(N1c6460* n)
 {
-    if (func_001c5f38(n)) return;
+    if (YS__CROWD_M_EX760__leave_if_requested(n)) return;
     if (func_001c5c08(n)) return;
     V1c6460 d, p;
     d = n->pos - D_00352a60;
@@ -596,14 +596,14 @@ void func_001c6760(W1811Part* o) {
 
 // ---- 001c6850 from src/anon/batch_w57.cpp
 namespace n001c6850 {
-u32 func_001c5f38(void*) asm("func_001c5f38");
+u32 YS__CROWD_M_EX760__leave_if_requested(void*) asm("YS__CROWD_M_EX760__leave_if_requested");
 void func_001c6760(void*) asm("func_001c6760");
 u32 YS__CROWDEFFECT__is_culling(void*) asm("YS__CROWDEFFECT__is_culling");
 void crowd_set_action_appear(void*) asm("crowd_set_action_appear");
 struct T1c6 { u8 p[4]; f32 f4; u8 p2[13]; u8 b21; u8 p3[30]; f32 f52; u8 p4[20]; f32 f76; u8 b80; };
 void func_001c6850(T1c6* t) asm("func_001c6850");
 void func_001c6850(T1c6* t) {
-    if (func_001c5f38(t)) return;
+    if (YS__CROWD_M_EX760__leave_if_requested(t)) return;
     if (t->f76 > 0.0f) {
         func_001c6760(t);
         return;

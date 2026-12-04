@@ -2,17 +2,17 @@
 extern "C" {
 void draw_reset_bound_texture(void);  // set_global_3756_return
 void to_109450_zero(void);  // to_109450_zero
-void func_001344b8(u32);
+void kn__Vif1__setDoubleBuffer(u32);
 void kn__VU1DrawContext__setVU1DrawDefaultEnv(void*);
 void kn__VU1DrawContext__setFogcol(void*, u64);
 void kn__VU1DrawContext__flush(void*);
-void func_00109fe8(void*);
-void func_0010a1d0(void*);
+void vu1draw_draw_model_list(void*);
+void vu1draw_draw_image_list(void*);
 void register_static_buffer(void);
 u64 kn__VU1DrawContext__getTest(void*);  // get_field16_64
 void kn__VU1DrawContext__setPacketForce(void*, u32, u64, u64, u64, u64, u64, u64);
 void func_0010a580(void*);
-void func_0010a4d0(void);
+void vu1draw_flush_shadow_queue(void);
 void kn__VU1DrawContext__setSystemDefaultEnv(void*);
 void draw_buffers_reset(void);
 }
@@ -32,7 +32,7 @@ void func_0014b220(u8*, s32, s32, s32, s32);
 void func_0014b208(u8*, s32, s32);
 void func_0014b630(u8*, u32);
 void func_0014b618(u8*, u32);
-void func_0014b468(u8*, s32, s32);
+void rectbase_set_uv_point(u8*, s32, s32);
 void func_0014b628(u8*, u64);
 }
 extern u64 D_00371510;
@@ -183,7 +183,7 @@ u32 func_00198040(s32);
 u32 func_0016eb18(u32, s32);
 JmSrc* get_data_1c7cc10(void);  // get_data_1c7cc10
 u32 YS__FRIEND__GetMenuEntryId(s32);
-void* func_001d3408(u32);
+void* registry96_bsearch(u32);
 void* GetCharaData_0016e920(u32 id) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 // Maps special chara ids (story-dependent) to their data entry.
 void* GetCharaData_0016e920(u32 id);  // 0x0016e920: definition moved into src/anon/unit_0016e8f8.cpp

@@ -35,7 +35,7 @@ extern u8 D_0034c720[] asm("D_0034c720");
 void dk__BgObj__ctor_a(BgObjData*, u32, u32, QWord, QWord, QWord, u32, s32, u32, u32, u32) asm("dk__BgObj__ctor_a");
 void state_set_slot(void*, u32) asm("state_set_slot");
 void func_0015f7f0(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("func_0015f7f0");
-void func_0015f8d8(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("func_0015f8d8");
+void dk__Sky__Sky(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("dk__Sky__Sky");
 void func_0015f7f0(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) {
     dk__BgObj__ctor_a(o, 0, a1, a, b, c, t1, -1, 0, 0, 0);
     o->vt = D_0034c720;
@@ -52,7 +52,7 @@ void func_0015f7f0(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const Q
     o->flags &= ~0x80;
     o->flags &= ~0x100;
 }
-void func_0015f8d8(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) {
+void dk__Sky__Sky(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) {
     dk__BgObj__ctor_a(o, 0, a1, a, b, c, t1, -1, 0, 0, 0);
     o->vt = D_0034c720;
     if (!t2) {
@@ -152,13 +152,13 @@ Model* entry_get_78(void*, u32) asm("entry_get_78");
 u32 get_entry12_field124(void*, u32) asm("get_entry12_field124");
 void* entry_get_80(void*, u32) asm("entry_get_80");
 void kn__ModelObj__setChunkList(void*, u32) asm("kn__ModelObj__setChunkList");
-void func_001604f8(Obj*) asm("func_001604f8");
+void dk__BgObj__calcMatrix(Obj*) asm("dk__BgObj__calcMatrix");
 void func_001444c8(Box*, QWord*, QWord*) asm("func_001444c8");
 void dk__Aabbox__generateDrawVertex8(Box*, void*) asm("dk__Aabbox__generateDrawVertex8");
 void dk__BgObj__setBoundingBox(Obj*, Mtx) asm("dk__BgObj__setBoundingBox");
 void dk__Octree__findDrawObject(void*) asm("dk__Octree__findDrawObject");
 void kn__ModelObj__setDefaultTexanm(void*, s32) asm("kn__ModelObj__setDefaultTexanm");
-void func_0011e880(void*, s32, s32, s32) asm("func_0011e880");
+void kn__ModelObj__startAnimation(void*, s32, s32, s32) asm("kn__ModelObj__startAnimation");
 void dk__BgObj__draw(Obj*) asm("dk__BgObj__draw");
 void dk__Octree__getOnPolygonInfo_2(QWord*, Light*) asm("dk__Octree__getOnPolygonInfo_2");
 void dk__BgObj__setColor(Obj*, s32, s32, s32) asm("dk__BgObj__setColor");
@@ -195,7 +195,7 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     o->gfx = ((void* (*)(Model*, void*))o->model->vt->f[9])(o->model, D_0034c738);
     kn__ModelObj__setChunkList(o->gfx, get_entry12_field124(D_0034c73c, kind));
     o->field_1ec = get_entry12_field124(D_0034c73c, kind);
-    func_001604f8(o);
+    dk__BgObj__calcMatrix(o);
     o->mtx2 = o->mtx;
     o->pos2 = o->pos;
     QWord mn, mx;
@@ -210,7 +210,7 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     dk__Octree__findDrawObject(&o->gfx);
     o->flags = (o->flags & ~8) | 0x20;
     kn__ModelObj__setDefaultTexanm(o->gfx, 0);
-    func_0011e880(o->gfx, 2, 0, 0);
+    kn__ModelObj__startAnimation(o->gfx, 2, 0, 0);
     if ((u8)(a10 & 1)) {
         o->flags |= 1;
         dk__BgObj__draw(o);
@@ -283,7 +283,7 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     o->gfx = ((void* (*)(Model*, void*))o->model->vt->f[9])(o->model, D_0034c738);
     kn__ModelObj__setChunkList(o->gfx, get_entry12_field124(D_0034c73c, kind));
     o->field_1ec = get_entry12_field124(D_0034c73c, kind);
-    func_001604f8(o);
+    dk__BgObj__calcMatrix(o);
     o->mtx2 = o->mtx;
     o->pos2 = o->pos;
     QWord mn, mx;
@@ -298,7 +298,7 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     dk__Octree__findDrawObject(&o->gfx);
     o->flags = (o->flags & ~8) | 0x20;
     kn__ModelObj__setDefaultTexanm(o->gfx, 0);
-    func_0011e880(o->gfx, 2, 0, 0);
+    kn__ModelObj__startAnimation(o->gfx, 2, 0, 0);
     if ((u8)(a10 & 1)) {
         o->flags |= 1;
         dk__BgObj__draw(o);
@@ -366,8 +366,8 @@ struct C160 {
         ((VF160*)*owner)[10](owner, *(void**)&D_0034c738, ((BgObjData*)this)->gfx);
     }
 };
-void func_00160268(C160* t) asm("func_00160268");
-void func_00160268(C160* t) { t->~C160(); }
+void dk__BgObj__dtor_a(C160* t) asm("dk__BgObj__dtor_a");
+void dk__BgObj__dtor_a(C160* t) { t->~C160(); }
 }
 
 namespace w1771 {
@@ -381,8 +381,8 @@ struct O1602 {
     u32 vt; I1602* x; u8 pad[0x88]; E1602 arr[8]; M1602 m; u8 pad2[0xa0]; s32 v;
     ~O1602() { vt = (u32)D_0034c750; x->fa(D_0034c738, v); }
 };
-void func_001602f8(O1602* o) asm("func_001602f8");
-void func_001602f8(O1602* o) { o->~O1602(); }
+void dk__BgObj__dtor_b(O1602* o) asm("dk__BgObj__dtor_b");
+void dk__BgObj__dtor_b(O1602* o) { o->~O1602(); }
 }
 
 namespace w1780 {
@@ -446,8 +446,8 @@ void dk__BgObj__setColor(BgObjData* p, u8 r, u8 g, u8 b) {
 namespace tw {
 u32 dk__Motion__initMotionTime(u32, u32, u32, u32) asm("dk__Motion__initMotionTime");
 u32 kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32) asm("kn__ModelObj__setAnimationSpeedRatio");
-u32 func_001604d8(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("func_001604d8");
-u32 func_001604d8(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__BgObj__initMotionTime(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__initMotionTime");
+u32 dk__BgObj__initMotionTime(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
     return dk__Motion__initMotionTime((u32)a0->motion, a1, a2, a3);
 }
 void dk__BgObj__move(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__move");
@@ -463,8 +463,8 @@ static inline void VCopyM(M4* d, M4* s)
 }
 void fmatrix_set_identity(M4*) asm("fmatrix_set_identity");
 M4* func_0011b7b0(M4*, u8*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
-void func_001604f8(BgObjData* p) asm("func_001604f8");
-void func_001604f8(BgObjData* p)
+void dk__BgObj__calcMatrix(BgObjData* p) asm("dk__BgObj__calcMatrix");
+void dk__BgObj__calcMatrix(BgObjData* p)
 {
     M4* m = (M4*)p->mtx;
     fmatrix_set_identity(m);
@@ -591,8 +591,8 @@ void dk__BgObj__draw(BgObjData* p) {
 
 namespace tw2 {
 u32 kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32) asm("kn__ModelObj__setAnimationSpeedRatio");
-u32 func_00160940(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("func_00160940");
-u32 func_00160940(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__BgObj__setAnimationSpeedRatio(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__setAnimationSpeedRatio");
+u32 dk__BgObj__setAnimationSpeedRatio(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
     return kn__ModelObj__setAnimationSpeedRatio(a0->gfx, a1, 0x00000000u, 0x00000000u);
 }
 }
@@ -602,8 +602,8 @@ void dk__BgObj__calcMotionBoundingBox(void*) asm("dk__BgObj__calcMotionBoundingB
 void dk__BgObj__draw(void*) asm("dk__BgObj__draw");
 void dk__Octree__insertDrawObject(void*) asm("dk__Octree__insertDrawObject");
 void func_00143328(void*) asm("func_00143328");
-void func_00160960(BgObjData* a0) asm("func_00160960");
-void func_00160960(BgObjData* a0) {
+void dk__BgObj__update(BgObjData* a0) asm("dk__BgObj__update");
+void dk__BgObj__update(BgObjData* a0) {
     if ((a0->state & 2u) != 0u) {
         dk__BgObj__calcMotionBoundingBox(a0);
         u32 t = a0->flags & 1u;
@@ -855,7 +855,7 @@ void func_00160ec0(void) {
 
 namespace w48 {
 extern BgObjData* D_004f3b38 asm("D_004f3b38");
-void func_001604d8(BgObjData*) asm("func_001604d8");
+void dk__BgObj__initMotionTime(BgObjData*) asm("dk__BgObj__initMotionTime");
 static inline BgObjData* next160(BgObjData* p) {
     if (!p) return D_004f3b38;
     return p->next;
@@ -864,7 +864,7 @@ void dk__BgObj__initMotionTimeGroup(s32 id) asm("dk__BgObj__initMotionTimeGroup"
 void dk__BgObj__initMotionTimeGroup(s32 id) {
     BgObjData* p = 0;
     while ((p = next160(p))) {
-        if (p->group == id) func_001604d8(p);
+        if (p->group == id) dk__BgObj__initMotionTime(p);
     }
 }
 }

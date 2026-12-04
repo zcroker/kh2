@@ -52,7 +52,7 @@ void LayoutWidget::initialize(void* mes_res, void* gra_res) {
 
 extern "C" {
 
-void func_002ef258(u8* d, LayoutRes2ef258* s) {
+void menu__LayoutWidget__setMessageRes(u8* d, LayoutRes2ef258* s) {
     *(LayoutRes2ef258*)(d + 64) = *s;
 }
 
@@ -99,7 +99,7 @@ struct SeqPlayer2ef370 {
     ReqQueue2ef370 queue; // +812
 };
 
-void func_002ef370(SeqPlayer2ef370* s, u32* a) {
+void layout_seq_player_init(SeqPlayer2ef370* s, u32* a) {
     u32 v = a[0];
     s->f36 = v;
     s->f40 = a[1];
@@ -108,12 +108,12 @@ void func_002ef370(SeqPlayer2ef370* s, u32* a) {
     YI__SEQUENCE__Init(s->seq, s->f40, s->image);
 }
 
-void func_002ef3c8(SeqPlayer2ef370* s, u8* layout, u32 img, u32 unit) {
+void layout_seq_player_init_from_layout(SeqPlayer2ef370* s, u8* layout, u32 img, u32 unit) {
     s->cur = func_00236ca8(*(u32*)(layout + 40), img);
     YI__SEQUENCE__Init(s->seq, func_0023c4b8(layout, unit), s->cur);
 }
 
-void func_002ef5c8(SeqPlayer2ef370* s, s32 id);
+void layout_seq_player_set_number(SeqPlayer2ef370* s, s32 id);
 
 s32 seq_2ef438(SeqPlayer2ef370* s) {
     if (s->flags & 4) return 0;
@@ -126,7 +126,7 @@ s32 seq_2ef438(SeqPlayer2ef370* s) {
                 s->flags |= 4;
                 return 0;
             }
-            func_002ef5c8(s, id);
+            layout_seq_player_set_number(s, id);
         }
     }
     return 1;
@@ -141,12 +141,12 @@ void seq_2ef4f8(SeqPlayer2ef370* s, Pos2ef340 pos, Rgba2ef340 c) {
     YI__SEQUENCE__Draw(q);
 }
 
-void func_002ef5a8(SeqPlayer2ef370* s, s32 id) {
+void layout_seq_player_play(SeqPlayer2ef370* s, s32 id) {
     s->queue.clear();
-    func_002ef5c8(s, id);
+    layout_seq_player_set_number(s, id);
 }
 
-void func_002ef5c8(SeqPlayer2ef370* s, s32 id) {
+void layout_seq_player_set_number(SeqPlayer2ef370* s, s32 id) {
     YI__SEQUENCE__SetNumber(s->seq, id);
 }
 
@@ -160,13 +160,13 @@ void menu__ImageWidget__clearCache(void) {
 
 struct XY2ef628 { s32 x, y; };
 
-XY2ef628 func_002ef628(SeqPlayer2ef370* s) {
+XY2ef628 layout_seq_player_get_pos(SeqPlayer2ef370* s) {
     XY2ef628 r;
     func_0023a9c0(s->seq, &r.x, &r.y);
     return r;
 }
 
-Rgba2ef340 func_002ef660(SeqPlayer2ef370* s) {
+Rgba2ef340 layout_seq_player_get_color(SeqPlayer2ef370* s) {
     Rgba2ef340 c;
     u32 v = func_0023a918(s->seq);
     c.r = v;

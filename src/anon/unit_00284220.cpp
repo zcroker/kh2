@@ -546,8 +546,8 @@ void Tz__Ending__Setup(void)
 namespace n00284e40 {
 typedef u32 (*AllocFn)(void*, u32, s32);
 void* func_00103580(void) asm("func_00103580");
-void func_002bd788(u32) asm("func_002bd788");
-void func_002bd730(void*, s32, s32, s32) asm("func_002bd730");
+void sound_stream_init(u32) asm("sound_stream_init");
+void sound_stream_start(void*, s32, s32, s32) asm("sound_stream_start");
 // 0x00269ef8: definition moved into src/anon/unit_00269a60.cpp
 
 extern u32 D_0035f2c0 asm("D_0035f2c0");
@@ -559,8 +559,8 @@ void Tz__Ending__SoundSetup(void) {
     u32 v = (**(AllocFn**)o)(o, 0x48800, 0);
     u32 a = (v + 63) & ~63;
     D_0035f2c0 = v;
-    func_002bd788(a);
-    func_002bd730(D_00374348, 16383, 0, 0);
+    sound_stream_init(a);
+    sound_stream_start(D_00374348, 16383, 0, 0);
 }
 }  // namespace n00284e40
 

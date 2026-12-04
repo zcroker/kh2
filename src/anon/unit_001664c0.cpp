@@ -16,7 +16,7 @@
 // ---- 001664c0 from src/anon/batch_w98.cpp
 namespace n001664c0 {
 extern u8 D_004f41d0[] asm("D_004f41d0");
-void func_00166148(u8*, s32, s32) asm("func_00166148");
+void dk__Tim2__loadImage(u8*, s32, s32) asm("dk__Tim2__loadImage");
 void sceGsSetDefStoreImage(void*, s32, s16, s32, s32, s32, s16, s16) asm("sceGsSetDefStoreImage");
 void FlushCache(s32) asm("FlushCache");
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
@@ -26,7 +26,7 @@ void func_001664c0(u8* p) {
     ImgHdr166* h = &((ImgFile166*)p)->hdr;
     u8* data = (u8*)h + h->dataOff;
     if ((u8)(h->kind - 6) < 2) return;
-    func_00166148(p, 10240, 13568);
+    dk__Tim2__loadImage(p, 10240, 13568);
     s32 x = 0, y = 0, z = 0;
     switch (h->kind) {
     case 4:
@@ -179,8 +179,8 @@ u32 ceil_log2(u32 a0) {
 // ---- 00166808 from src/anon/batch_w38.cpp
 namespace n00166808 {
 void obj_store_masked(u8*, u16, u32, u16, u16) asm("obj_store_masked");
-void func_00166808(u8* p, u8 k, u16 a, u32 b, u16 c, u16 d, s16 x, s16 y) asm("func_00166808");
-void func_00166808(u8* p, u8 k, u16 a, u32 b, u16 c, u16 d, s16 x, s16 y) {
+void frame_set_with_offset(u8* p, u8 k, u16 a, u32 b, u16 c, u16 d, s16 x, s16 y) asm("frame_set_with_offset");
+void frame_set_with_offset(u8* p, u8 k, u16 a, u32 b, u16 c, u16 d, s16 x, s16 y) {
     obj_store_masked(p, a, b, c, d);
     ((GsRect166*)p)->x = x;
     ((GsRect166*)p)->y = y;
@@ -191,8 +191,8 @@ void func_00166808(u8* p, u8 k, u16 a, u32 b, u16 c, u16 d, s16 x, s16 y) {
 // ---- 00166880 from src/anon/batch_w39.cpp
 namespace n00166880 {
 void obj_store_masked(u8*, u16, u32, u16, u16) asm("obj_store_masked");
-void func_00166880(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16 y) asm("func_00166880");
-void func_00166880(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16 y) {
+void frame_set_with_offset_2(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16 y) asm("frame_set_with_offset_2");
+void frame_set_with_offset_2(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16 y) {
     obj_store_masked(p, a, b, d, e);
     ((GsRect166*)p)->x = x;
     ((GsRect166*)p)->y = y;
@@ -227,8 +227,8 @@ void func_00166930(u8* p) {
 // ---- 00166968 from src/anon/batch_w40.cpp
 namespace n00166968 {
 void vec3_set_shorts(u8*, u16, u32, u16, u16) asm("vec3_set_shorts");
-void func_00166968(u8* p, u8 b, u16 c, u32 d, u16 e, u16 g, s16 h, s16 i) asm("func_00166968");
-void func_00166968(u8* p, u8 b, u16 c, u32 d, u16 e, u16 g, s16 h, s16 i) {
+void frame_set_with_offset_3(u8* p, u8 b, u16 c, u32 d, u16 e, u16 g, s16 h, s16 i) asm("frame_set_with_offset_3");
+void frame_set_with_offset_3(u8* p, u8 b, u16 c, u32 d, u16 e, u16 g, s16 h, s16 i) {
     vec3_set_shorts(p, c, d, e, g);
     ((GsRect166*)p)->direct = b;
     ((GsRect166*)p)->x = h;
@@ -257,8 +257,8 @@ extern u16 D_0034c876 asm("D_0034c876");
 void func_00242980(s32*, s32*) asm("func_00242980");
 void sceGsSetDefDispEnv(sceGsDispEnv*, s16, s16, s16, s16, s16) asm("sceGsSetDefDispEnv");
 void sceGsPutDispEnv(sceGsDispEnv*) asm("sceGsPutDispEnv");
-void func_001669e0(Screen1669e0* s) asm("func_001669e0");
-void func_001669e0(Screen1669e0* s)
+void screen_set_display_env(Screen1669e0* s) asm("screen_set_display_env");
+void screen_set_display_env(Screen1669e0* s)
 {
     sceGsDispEnv env;
     s32 ox = 0, oy = 0;
@@ -362,8 +362,8 @@ f32 int_div_float(s32 a0, s32 a1) {
 // ---- 00166d38 from src/anon/tiny_auto80_queue.cpp
 namespace n00166d38 {
 f32 int_div_float(s32, s32) asm("_Z13int_div_floatii");
-f32 func_00166d38(u32 a0) asm("_Z13func_00166d38j");
-f32 func_00166d38(u32 a0) {
+f32 dk__GAUGE_STATUS__getHpRate(u32 a0) asm("_Z27dk__GAUGE_STATUS__getHpRatej");
+f32 dk__GAUGE_STATUS__getHpRate(u32 a0) {
     if (a0 == 0u) {
         return 0.0f;
     }
@@ -377,8 +377,8 @@ f32 func_00166d38(u32 a0) {
 // ---- 00166d70 from src/anon/tiny_auto80_queue.cpp
 namespace n00166d70 {
 f32 int_div_float(s32, s32) asm("_Z13int_div_floatii");
-f32 func_00166d70(u32 a0) asm("_Z13func_00166d70j");
-f32 func_00166d70(u32 a0) {
+f32 dk__GAUGE_STATUS__getMpRate(u32 a0) asm("_Z27dk__GAUGE_STATUS__getMpRatej");
+f32 dk__GAUGE_STATUS__getMpRate(u32 a0) {
     if (a0 == 0u) {
         return 0.0f;
     }
@@ -397,7 +397,7 @@ extern u64 D_0034caf0[] asm("D_0034caf0");
 extern u8 D_0034cce0[] asm("D_0034cce0");
 extern u8 D_0034d150[] asm("D_0034d150");
 extern u8 D_0034d180[] asm("D_0034d180");
-void func_0014d8d0(void*) asm("func_0014d8d0");
+void gif_dma_send_sync(void*) asm("gif_dma_send_sync");
 void func_00166da8(Src166da8* p) asm("func_00166da8");
 void func_00166da8(Src166da8* p)
 {
@@ -432,7 +432,7 @@ void func_00166da8(Src166da8* p)
         D_0034caf0[51] = 0x120808080ULL;
         D_0034caf0[53] = ((u64)p->z << 32) | 0x72e07000;
         D_0034caf0[55] = ((u64)p->z << 32) | 0x8ce09000;
-        func_0014d8d0(D_0034cce0);
+        gif_dma_send_sync(D_0034cce0);
     } else {
         D_0034caf0[3] = 0x120808080ULL;
         D_0034caf0[5] = ((u64)p->z << 32) | 0x72d06fe0;
@@ -461,9 +461,9 @@ void func_00166da8(Src166da8* p)
         D_0034caf0[51] = 0x140808080ULL;
         D_0034caf0[53] = 0x3a9872e07000ULL;
         D_0034caf0[55] = 0x3a988ce09000ULL;
-        func_0014d8d0(D_0034d150);
+        gif_dma_send_sync(D_0034d150);
     }
-    func_0014d8d0(D_0034d180);
+    gif_dma_send_sync(D_0034d180);
 }
 }  // namespace n00166da8
 
@@ -510,27 +510,27 @@ u32 func_00167228(u32 a0) {
 // ---- 00167268 from src/anon/batch_w1667.cpp
 namespace n00167268 {
 extern Fade4240 D_004f4240 asm("D_004f4240");
-void wtarget_00167268(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_00167268jjjj");
-void wtarget_00167268(u32 a, u32 b, u32 c, u32 d) {
+void unit_001664c0__static_init_and_destroy(u32 a, u32 b, u32 c, u32 d) asm("_Z38unit_001664c0__static_init_and_destroyjjjj");
+void unit_001664c0__static_init_and_destroy(u32 a, u32 b, u32 c, u32 d) {
     if (b == 0xffff && a == 1) D_004f4240.flag = 0;
 }
 }  // namespace n00167268
 
 // ---- 00167288 from src/anon/tiny_wrappers_more.cpp
 namespace n00167288 {
-u32 func_00167268(u32, u32, u32, u32) asm("_Z13func_00167268jjjj");
+u32 unit_001664c0__static_init_and_destroy(u32, u32, u32, u32) asm("_Z38unit_001664c0__static_init_and_destroyjjjj");
 u32 unit_001664c0__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_001664c0__static_initjjjj");
 u32 unit_001664c0__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00167268(0x00000001u, 0x0000ffffu, a2, a3);
+    return unit_001664c0__static_init_and_destroy(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n00167288
 
 // ---- 001672a8 gap: _GLOBAL__D_ stub of the 0x167268 static init
 namespace n001672a8 {
-u32 func_00167268(u32, u32, u32, u32) asm("_Z13func_00167268jjjj");
+u32 unit_001664c0__static_init_and_destroy(u32, u32, u32, u32) asm("_Z38unit_001664c0__static_init_and_destroyjjjj");
 u32 func_001672a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001672a8");
 u32 func_001672a8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00167268(0x00000000u, 0x0000ffffu, a2, a3);
+    return unit_001664c0__static_init_and_destroy(0x00000000u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001672a8
 

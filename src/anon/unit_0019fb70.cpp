@@ -877,8 +877,8 @@ void func_001a0b40(void* self, u8* o) {
 
 // ---- 001a0bc0 from src/anon/auto80_199_queue.cpp
 namespace n001a0bc0 {
-void func_001a0bc0() asm("_Z13func_001a0bc0v");
-void func_001a0bc0() {
+void sheet_pool_init() asm("_Z15sheet_pool_initv");
+void sheet_pool_init() {
     u8* base = D_01c62fb8;
     s32 i = 0;
     u32* p = (u32*)((YsSheetPool*)base)->free_list;
@@ -1430,7 +1430,7 @@ u32 func_001a1990(u32 a0, s32 a1) {
         if (s0 > 0) {
             f32 k = ((YsParam*)D_00352130)->field_7c;
             f32 v = (f32)s0 * k;
-            func_001a1d50(s1, -v);
+            sheet_add_mpdrive_time(s1, -v);
         }
         return *(u32*)&((YsSheet*)s1)->mp;
     }
@@ -1474,13 +1474,13 @@ void YS__SHEET__add_mp(u8* p, void* a, u8 b) {
 // ---- 001a1a50 from src/anon/tiny_auto80_queue.cpp
 namespace n001a1a50 {
 void YS__SHEET__add_mp(...) asm("YS__SHEET__add_mp");
-void func_001a1db8(...) asm("func_001a1db8");
+void sheet_refill_mp(...) asm("sheet_refill_mp");
 u32 YS__SHEET__is_mpdrive(...) asm("YS__SHEET__is_mpdrive");
 void func_001a1a50(u32 a0, u32 a1) asm("_Z13func_001a1a50jj");
 void func_001a1a50(u32 a0, u32 a1) {
     u32 s1 = a1 & 0xFFu;
     if (YS__SHEET__is_mpdrive(a0) != 0u) {
-        func_001a1db8(a0);
+        sheet_refill_mp(a0);
     }
     YS__SHEET__add_mp(a0, *(u32*)&((YsSheet*)a0)->max_mp, s1);
 }
@@ -1532,7 +1532,7 @@ void YS__SHEET__sub_drive_count(S1a1b30* s, s32 n) {
 namespace n001a1b68 {
 void YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 s32 sheet_drive_gauge_level(u8*) asm("sheet_drive_gauge_level");
-void func_001d6f28(s32) asm("func_001d6f28");
+void YS__SUMMON_LEVEL__add_exp(s32) asm("YS__SUMMON_LEVEL__add_exp");
 void YS__SHEET__add_drive_time(u8* p, f32 d) asm("YS__SHEET__add_drive_time");
 void YS__SHEET__add_drive_time(u8* p, f32 d) {
     YS__OBJ__is_exist((u32)((YsSheet*)p)->owner);
@@ -1548,7 +1548,7 @@ void YS__SHEET__add_drive_time(u8* p, f32 d) {
     else if (((YsSheet*)p)->drive_time_max < v) r = ((YsSheet*)p)->drive_time_max;
     else r = v;
     ((YsSheet*)p)->drive_time = r;
-    if (((YsSheet*)p)->drive_form == 3) func_001d6f28(a - sheet_drive_gauge_level(p));
+    if (((YsSheet*)p)->drive_form == 3) YS__SUMMON_LEVEL__add_exp(a - sheet_drive_gauge_level(p));
 }
 }  // namespace n001a1b68
 
@@ -1621,15 +1621,15 @@ void func_001a1d40(u32 a0, f32 f12) {
 
 // ---- 001a1d50 from src/anon/batch_w45.cpp
 namespace n001a1d50 {
-void func_001a1db8(u8*) asm("func_001a1db8");
-void func_001a1d50(u8* a0, f32 d) asm("func_001a1d50");
-void func_001a1d50(u8* a0, f32 d) {
+void sheet_refill_mp(u8*) asm("sheet_refill_mp");
+void sheet_add_mpdrive_time(u8* a0, f32 d) asm("sheet_add_mpdrive_time");
+void sheet_add_mpdrive_time(u8* a0, f32 d) {
     f32 max = ((YsSheet*)a0)->mpdrive_time_max;
     if (0.0f < max) {
         f32 v = ((YsSheet*)a0)->mpdrive_time + d;
         f32 r = v < 0.0f ? 0.0f : (max < v ? max : v);
         ((YsSheet*)a0)->mpdrive_time = r;
-        if (r == 0.0f) func_001a1db8(a0);
+        if (r == 0.0f) sheet_refill_mp(a0);
     }
 }
 }  // namespace n001a1d50
@@ -1638,8 +1638,8 @@ void func_001a1d50(u8* a0, f32 d) {
 namespace n001a1db8 {
 void YS__SHEET__add_mp(void*, u32, u32) asm("YS__SHEET__add_mp");
 struct Obj1a1db8 { u8 pad[444]; f32 x, y; };
-void func_001a1db8(Obj1a1db8* p) asm("func_001a1db8");
-void func_001a1db8(Obj1a1db8* p) {
+void sheet_refill_mp(Obj1a1db8* p) asm("sheet_refill_mp");
+void sheet_refill_mp(Obj1a1db8* p) {
     p->x = p->y = 0.0f;
     YS__SHEET__add_mp(p, *(u32*)&((YsSheet*)p)->max_mp, 0);
 }
@@ -1886,7 +1886,7 @@ s32 YS__SHEET__adjust_element_ability(s32 a0, s32 v, P22* p, Q22* q) {
 
 // ---- 001a2340 from src/anon/batch_w90.cpp
 namespace n001a2340 {
-s32 func_00177ba0(u32) asm("func_00177ba0");
+s32 YS__PARTY__get_combo_num(u32) asm("YS__PARTY__get_combo_num");
 s32 func_00177bf8(u32) asm("func_00177bf8");
 struct BonusSrc { u8 pad[472]; u32 flags; u8 pad2[58]; u16 r0; u16 r1; u16 r2; u8 pad3[64]; u32 h; };
 struct BonusMask { u8 pad[46]; u8 b0 : 1, b1 : 1, b2 : 1; };
@@ -1899,7 +1899,7 @@ s32 YS__SHEET__adjust_combo_damage(u32 unused, s32 dmg, BonusSrc* p, BonusMask* 
     if (!p) return dmg;
     if ((p->flags & 0x40) && Mask0(q)) {
         s32 s = p->r0;
-        dmg += (dmg * (s * func_00177ba0(p->h)) + 99) / 100;
+        dmg += (dmg * (s * YS__PARTY__get_combo_num(p->h)) + 99) / 100;
     } else if ((p->flags & 0x80) && Mask1(q)) {
         s32 s = p->r1;
         dmg += (dmg * (s * func_00177bf8(p->h)) + 99) / 100;
@@ -2032,7 +2032,7 @@ void func_001a26b8(u32 a0) {
         u32 v1;
         u32 p = (u32)((YsSheet*)a0)->owner;
         if (YS__OBJ__get_face(p, (u32)&v0, (u32)&v1)) {
-            func_0013dab0();
+            gauge_draw_on_set_flag();
         }
         ((YsSheet*)s0)->flags = ((YsSheet*)s0)->flags | 1;
     }
@@ -2132,8 +2132,8 @@ u32 YS__SHEET__get_level(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 
 // ---- 001a27f0 from src/anon/auto80_199_queue.cpp
 namespace n001a27f0 {
-void func_001a27f0(u32 a0, u32 a1) asm("_Z13func_001a27f0jj");
-void func_001a27f0(u32 a0, u32 a1) {
+void YS__SHEET__static_init_destruct(u32 a0, u32 a1) asm("_Z31YS__SHEET__static_init_destructjj");
+void YS__SHEET__static_init_destruct(u32 a0, u32 a1) {
     if (a1 == 0xffff && a0 == 1) {
         u8* p = D_01c62fb8;
         s32 i = 63;
@@ -2158,10 +2158,10 @@ void func_001a27f0(u32 a0, u32 a1) {
 
 // ---- 001a2898 from src/anon/tiny_wrappers_more.cpp
 namespace n001a2898 {
-u32 func_001a27f0(u32, u32, u32, u32) asm("_Z13func_001a27f0jjjj");
+u32 YS__SHEET__static_init_destruct(u32, u32, u32, u32) asm("_Z31YS__SHEET__static_init_destructjjjj");
 u32 unit_0019fb70__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_0019fb70__static_initjjjj");
 u32 unit_0019fb70__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001a27f0(0x00000001u, 0x0000ffffu, a2, a3);
+    return YS__SHEET__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001a2898
 

@@ -111,14 +111,14 @@ TcVec* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 u8* kn__getProjection(s32);  // buffer_get_256
 u8* kn__getCamera(s32);  // buffer_get_by_index
 s32* dk__Obj2D__get2DPos(void*, M159*);
-s32 func_00158450(TcPad*);
-s32 func_001584a0(TcPad*);
+s32 cameraconfig_is_pitch_inc(TcPad*);
+s32 cameraconfig_is_pitch_dec(TcPad*);
 s32 obj_clamp_min(TcCam*);
 void obj_clamp_max(TcCam*);
 f32 func_002f8ad0(f32, f32);  // atan2
 f32 func_0017ce10(f32);
-void* func_001584f8(TcPad*);
-s32 func_00158548(TcPad*);
+void* cameraconfig_is_yaw_dec(TcPad*);
+s32 cameraconfig_is_yaw_inc(TcPad*);
 void* func_0019c4d0(u32);
 void func_0013fd90(TcCam*);
 void dk__ObjCamera__stepRadiusToDefault(f32, TcCam*);
@@ -140,7 +140,7 @@ void dk__TargetCamera__getTargetPos(TcCam* c, TcVec* out) {
 }
 
 // out = from + (to - from) * t
-void func_00159d30(TcCam* c, const TcVec* to, TcVec* out, f32 t) {
+void dk__TargetCamera__lerpTargetPos(TcCam* c, const TcVec* to, TcVec* out, f32 t) {
     TcVec from;
     dk__TargetCamera__getTargetPos(c, &from);
     TcVec d;
@@ -167,7 +167,7 @@ u32 dk::TargetCamera::checkVisibleObject(TcVec obj, s32* rc) {
     return f;
 }
 
-void func_00159ef8(TcCam* c) {
+void targetcamera_save_eye_and_target(TcCam* c) {
     TcVec* src = &c->eye;
     TcVec* v = YS__OBJ__get_pos(c->target);
     TcVec* d = (TcVec*)D_0034aa50;
@@ -179,7 +179,7 @@ void func_00159ef8(TcCam* c) {
 // A global constant in the original: it stays in .rodata although the multiply becomes an add.
 extern const f32 D_0036b37c = 2.0f;
 
-u32 func_00159f50(TcCam* c, u32 clip) {
+u32 targetcamera_adjust_pitch_on_clip(TcCam* c, u32 clip) {
     f32 k = D_00349e10;
     if (clip & 1) return 0;
     if (!(clip & 2)) return 0;
@@ -187,18 +187,18 @@ u32 func_00159f50(TcCam* c, u32 clip) {
     return 1;
 }
 
-s32 func_00159f90(TcCam*, u32 clip) {
+s32 targetcamera_set_yaw_offset_from_clip(TcCam*, u32 clip) {
     D_0034aa44 = 0.0f;
     if (clip & 4) D_0034aa44 = 0.34906584f;        // 20 degrees
     else if (clip & 8) D_0034aa44 = -0.34906584f;
     return 1;
 }
 
-void func_00159fd0(TcCam* b, TcPad* in, f32 dt) {
-    if (func_00158450(in)) {
+void targetcamera_pad_control(TcCam* b, TcPad* in, f32 dt) {
+    if (cameraconfig_is_pitch_inc(in)) {
         D_0034aa84 = b->f72 -= in->speed * 8.0f * dt;
         obj_clamp_min(b);
-    } else if (func_001584a0(in)) {
+    } else if (cameraconfig_is_pitch_dec(in)) {
         D_0034aa84 = b->f72 += in->speed * 8.0f * dt;
         obj_clamp_max(b);
     } else return;
@@ -224,7 +224,7 @@ static inline f32 YawC(TcVecC v) { return func_002f8ad0(v.x, v.z); }
 extern "C" {
 
 // Yaw from the player to the target.
-f32 func_0015a098(void) {
+f32 targetcamera_calc_saved_yaw(void) {
     TcVecC a, d;
     TcVecC* p = (TcVecC*)D_0034aa50;
     a = p[0];
@@ -234,23 +234,23 @@ f32 func_0015a098(void) {
     return YawC(d);
 }
 
-void func_0015a118(TcCam* c) {
-    c->f80 = func_0017ce10(func_0015a098() + D_0034aa44);
+void targetcamera_apply_saved_yaw(TcCam* c) {
+    c->f80 = func_0017ce10(targetcamera_calc_saved_yaw() + D_0034aa44);
 }
 
 void dk::TargetCamera::control(TcPad* p, TcCam* o) {
     f32 k = D_00349e10;
-    if (func_001584f8(p)) {
+    if (cameraconfig_is_yaw_dec(p)) {
         o->f76 += D_004f3604.v * p->speed * k;
         o->f80 = o->f76 = func_0017ce10(o->f76);
-    } else if (func_00158548(p)) {
+    } else if (cameraconfig_is_yaw_inc(p)) {
         o->f76 -= D_004f3604.v * p->speed * k;
         o->f80 = o->f76 = func_0017ce10(o->f76);
     }
-    if (!func_0019c4d0(o->target)) func_00159fd0(o, p, k);
-    else if (p->f0 & 0x100000000ull) func_00159fd0(o, p, k);
+    if (!func_0019c4d0(o->target)) targetcamera_pad_control(o, p, k);
+    else if (p->f0 & 0x100000000ull) targetcamera_pad_control(o, p, k);
     if (p->f8 & 0x20000) {
-        o->f80 = func_0015a098();
+        o->f80 = targetcamera_calc_saved_yaw();
         func_0013fd90(o);
         D_0034aa84 = o->f72;
     }
@@ -258,14 +258,14 @@ void dk::TargetCamera::control(TcPad* p, TcCam* o) {
 
 void dk::TargetCamera::updateTargetCamera(TcCam* self, TcVec* target, f32 t) {
     TcVec cur;
-    func_00159d30(self, target, &cur, t);
-    func_00159ef8(self);
+    dk__TargetCamera__lerpTargetPos(self, target, &cur, t);
+    targetcamera_save_eye_and_target(self);
     TcVec pos = *YS__OBJ__get_pos(self->target);
     pos.y -= 100.0f;
     s32 id0 = checkVisibleObject(*target, D_0034aa30);
     s32 id1 = checkVisibleObject(pos, D_0034aa30);
-    s32 vis0 = func_00159f50(self, id0);
-    s32 vis1 = func_00159f50(self, id1);
+    s32 vis0 = targetcamera_adjust_pitch_on_clip(self, id0);
+    s32 vis1 = targetcamera_adjust_pitch_on_clip(self, id1);
     obj_clamp_min(self);
     obj_clamp_max(self);
     TcVec dir;
@@ -287,9 +287,9 @@ void dk::TargetCamera::updateTargetCamera(TcCam* self, TcVec* target, f32 t) {
             if (id1 == 0) goto set_eye;
             id = id1;
         }
-        if (func_00159f90(self, id)) {
+        if (targetcamera_set_yaw_offset_from_clip(self, id)) {
             self->eye = cur;
-            func_0015a118(self);
+            targetcamera_apply_saved_yaw(self);
         }
         return;
     }

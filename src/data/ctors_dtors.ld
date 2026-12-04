@@ -73,7 +73,7 @@
     LONG(ABSOLUTE(_Z13func_00175550jjjj))  /* src/anon/unit_00171e58.cpp */
     KEEP(out/build/src/yasui/libys/player.o(.ctors))  /* _GLOBAL__I_func_00177dc8 */
     LONG(ABSOLUTE(YS__ACTION__static_init))  /* src/anon/unit_0017a8f8.cpp */
-    KEEP(out/build/src/yasui/libys/friend.o(.ctors))  /* _GLOBAL__I__ZN2f013func_0017d968EPhjj */
+    KEEP(out/build/src/yasui/libys/friend.o(.ctors))  /* _GLOBAL__I__ZN2f021YS__FRIEND__ctor_baseEPhjj */
     KEEP(out/build/src/yasui/libys/areadata.o(.ctors))  /* _GLOBAL__I_D_0034ecc0 */
     KEEP(out/build/src/anon/unit_00182780.o(.ctors))  /* _GLOBAL__I_D_0034ed00 */
     LONG(ABSOLUTE(YS__ACT__static_init))  /* src/anon/unit_00188550.cpp */
@@ -102,7 +102,7 @@
     LONG(ABSOLUTE(YS__LIGHT__static_init))  /* src/anon/unit_001b14d8.cpp */
     LONG(ABSOLUTE(YS__ITEMPIC__static_init))  /* src/anon/unit_001b1d20.cpp */
     LONG(ABSOLUTE(_Z26unit_001b6a50__static_initjjjj))  /* src/anon/unit_001b6a50.cpp */
-    KEEP(out/build/src/anon/unit_001b82d8.o(.ctors))  /* _GLOBAL__I__Z13func_001b82d8Pc */
+    KEEP(out/build/src/anon/unit_001b82d8.o(.ctors))  /* _GLOBAL__I__Z27YS__LIBRETTO__make_filenamePc */
     KEEP(out/build/src/anon/unit_001b87a0.o(.ctors))  /* _GLOBAL__I__Z23progress_table_set_wldfjjjj */
     KEEP(out/build/src/yasui/libys/itemeffect.o(.ctors))  /* _GLOBAL__I__ZN2YS11ITEM_EFFECTC2EP3OBJjj */
     LONG(ABSOLUTE(YS__MISSION__static_init))  /* src/yasui/libys/mission.cpp */
@@ -121,7 +121,7 @@
     KEEP(out/build/src/anon/unit_001d30b0.o(.ctors))  /* _GLOBAL__I_func_001d30b0 */
     KEEP(out/build/src/anon/unit_001d35e0.o(.ctors))  /* _GLOBAL__I_YS__BGHIT__check_line */
     LONG(ABSOLUTE(YS__CROWD_N_MU060__static_init))  /* src/anon/unit_001d63a8.cpp */
-    LONG(ABSOLUTE(func_001d9ce0))  /* src/anon/unit_001d7458.cpp */
+    LONG(ABSOLUTE(unit_001d7458__global_ctors))  /* src/anon/unit_001d7458.cpp */
     LONG(ABSOLUTE(_Z26unit_001d9d00__static_initjjjj))  /* src/anon/unit_001d9d00.cpp */
     KEEP(out/build/src/anon/unit_001dbbe0.o(.ctors))  /* _GLOBAL__I_D_00352ad0 */
     KEEP(out/build/src/anon/unit_001dd920.o(.ctors))  /* _GLOBAL__I_func_001dd920 */

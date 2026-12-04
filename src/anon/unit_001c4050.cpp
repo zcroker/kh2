@@ -14,10 +14,10 @@ void func_001c4050(void) {
 
 // ---- 001c4080 from src/anon/batch_w23.cpp
 namespace n001c4080 {
-void wtarget_001c4080(u32, u32, u32, u32) asm("_Z16wtarget_001c4080jjjj");
+void unit_001c4050__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001c4050__static_init_destructjjjj");
 struct Flags3 { u8 a[3]; u8 pad; u16 h[3]; };
 extern Flags3 D_01d49570 asm("D_01d49570");
-void wtarget_001c4080(u32 a, u32 b, u32, u32) {
+void unit_001c4050__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         u16* h = D_01d49570.h;
         u8* c = D_01d49570.a;
@@ -29,10 +29,10 @@ void wtarget_001c4080(u32 a, u32 b, u32, u32) {
 
 // ---- 001c40c0 from src/anon/tiny_wrappers_more.cpp
 namespace n001c40c0 {
-u32 func_001c4080(u32, u32, u32, u32) asm("_Z16wtarget_001c4080jjjj");
+u32 unit_001c4050__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001c4050__static_init_destructjjjj");
 u32 unit_001c4050__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_001c4050__static_initjjjj");
 u32 unit_001c4050__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001c4080(0x00000001u, 0x0000ffffu, a2, a3);
+    return unit_001c4050__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001c40c0
 

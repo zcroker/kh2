@@ -19,12 +19,12 @@ void func_002f1a68(void) {
     D_00363c2c = D_01e2c100;
 }
 
-void func_002f1a80(void) {
+void gumi_advice_load(void) {
     D_00363c2c = 0;
     YS__FILE__ReadBack(D_00363c28, D_01e2c100, func_002f1a68, 0);
 }
 
-u32 func_002f1ab8(void) {
+u32 gumi_advice_count(void) {
     return *(u32*)(D_00363c2c + 4);
 }
 

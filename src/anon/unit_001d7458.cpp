@@ -42,8 +42,8 @@ namespace n001d7458 {
 extern u32 D_003527e4 asm("D_003527e4");
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("YS__PRIZE__PRIZE");
 extern u8 D_003527f0 asm("D_003527f0");
-u32 func_001d7458(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d7458");
-u32 func_001d7458(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM");
+u32 YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (256));
     r7 = (u32)((s32)0u + (96));
@@ -62,8 +62,8 @@ namespace n001d7498 {
 extern u32 D_003527e4 asm("D_003527e4");
 u32 func_001a4e30(u32, u32, u32, u32) asm("func_001a4e30");
 extern u8 D_003527f0 asm("D_003527f0");
-u32 func_001d7498(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d7498");
-u32 func_001d7498(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_COLOSSEUM__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE_COLOSSEUM__dtor_base");
+u32 YS__PRIZE_COLOSSEUM__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_003527f0;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
@@ -80,8 +80,8 @@ namespace n001d74c8 {
 extern u32 D_003527e4 asm("D_003527e4");
 u32 func_001a4e30(u32, u32, u32, u32) asm("func_001a4e30");
 extern u8 D_003527f0 asm("D_003527f0");
-u32 func_001d74c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d74c8");
-u32 func_001d74c8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_COLOSSEUM__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE_COLOSSEUM__dtor");
+u32 YS__PRIZE_COLOSSEUM__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_003527f0;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
@@ -99,8 +99,8 @@ void func_00105110(void*) asm("func_00105110");
 void func_001a4e30(void*) asm("func_001a4e30");
 extern u32 D_003527f0 asm("D_003527f0");
 extern void* D_003527e4 asm("D_003527e4");
-void func_001d74f8(void** p) asm("func_001d74f8");
-void func_001d74f8(void** p) {
+void YS__PRIZE_COLOSSEUM__dtor_delete(void** p) asm("YS__PRIZE_COLOSSEUM__dtor_delete");
+void YS__PRIZE_COLOSSEUM__dtor_delete(void** p) {
     *p = &D_003527f0;
     D_003527e4 = 0;
     func_001a4e30(p);
@@ -490,7 +490,7 @@ void YS__MISSION_WATCH__activate(u32 a0) {
 // 001d7c90 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d7c90 {
 u32 dk__INFORMATION__closeHiTimer(...) asm("dk__INFORMATION__closeHiTimer");
-u32 func_001d1708(...) asm("func_001d1708");
+u32 YS__MISSION2D__clear_flag4(...) asm("YS__MISSION2D__clear_flag4");
 u32 YS__MISSION_WATCH__deactivate(u32 a0) asm("YS__MISSION_WATCH__deactivate");
 u32 YS__MISSION_WATCH__deactivate(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
@@ -502,7 +502,7 @@ u32 YS__MISSION_WATCH__deactivate(u32 a0) {
         ((YsMissionWatch*)r16)->hi_timer = 0u;
     }
     r4 = r16;
-    return ((u32(*)(u32))func_001d1708)(r4);
+    return ((u32(*)(u32))YS__MISSION2D__clear_flag4)(r4);
 }
 } // n001d7c90
 
@@ -512,8 +512,8 @@ extern u8 D_00352878[] asm("D_00352878");
 void func_001b3b70(void*, void*, s32, u32) asm("func_001b3b70");
 s32 YS__OBJ__is_kinoko(void*) asm("YS__OBJ__is_kinoko");
 struct Bits1536 { u32 lo:3; u32 v:4; u32 hi:25; };
-void func_001d7cd0(u8* p, u8* q, u32 c) asm("func_001d7cd0");
-void func_001d7cd0(u8* p, u8* q, u32 c) {
+void YS__ENEMYBASE__ENEMYBASE_base(u8* p, u8* q, u32 c) asm("YS__ENEMYBASE__ENEMYBASE_base");
+void YS__ENEMYBASE__ENEMYBASE_base(u8* p, u8* q, u32 c) {
     func_001b3b70(p, q, 3, c);
     ((YsU1bObj*)p)->vt = (u32)D_00352878;
     ((YsU1bObj*)p)->flags_588 |= 0x20000;
@@ -761,7 +761,7 @@ void YS__MISSION__SetTimerParam(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s18 = a1;
     u32 s19 = a2;
 
-    if (func_001bb4b0(s17) == 0) {
+    if (YS__MISSION__is_exec_flag4_clear(s17) == 0) {
         return;
     }
 
@@ -794,7 +794,7 @@ void func_001d8310(s32 a0, u32 a1) {
     u32 s16 = a1;
     s32 s17 = a0;
 
-    if (func_001bb4b0((u32)s17) == 0) {
+    if (YS__MISSION__is_exec_flag4_clear((u32)s17) == 0) {
         return;
     }
 
@@ -944,7 +944,7 @@ void YS__MISSION__SetCountParam(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s18 = a1;
     u32 s19 = a2;
 
-    if (func_001bb4b0(s17) == 0) {
+    if (YS__MISSION__is_exec_flag4_clear(s17) == 0) {
         return;
     }
 
@@ -979,7 +979,7 @@ void func_001d8618(u32 a0, u32 a1) {
     u32 s16 = a1;
     u32 s17 = a0;
 
-    if (func_001bb4b0(s17) == 0) {
+    if (YS__MISSION__is_exec_flag4_clear(s17) == 0) {
         return;
     }
 
@@ -1002,7 +1002,7 @@ void func_001d8618(u32 a0, u32 a1) {
 
 // 001d86a0 (from src/anon/batch_w40.cpp)
 namespace n001d86a0 {
-s32 func_001bb4b0(void) asm("func_001bb4b0");
+s32 YS__MISSION__is_exec_flag4_clear(void) asm("YS__MISSION__is_exec_flag4_clear");
 u8* func_001bbcb0(void) asm("func_001bbcb0");
 void YS__MISSION__AddCountForce(s32, s32) asm("YS__MISSION__AddCountForce");
 static inline bool mission_entry_on(s32 i) {
@@ -1012,7 +1012,7 @@ static inline bool mission_entry_on(s32 i) {
 }
 void mission_add_count(s32 a, s32 i) asm("_ZN2YS7MISSION8AddCountEii");
 void mission_add_count(s32 a, s32 i) {
-    if (func_001bb4b0() && mission_entry_on(i))
+    if (YS__MISSION__is_exec_flag4_clear() && mission_entry_on(i))
         YS__MISSION__AddCountForce(a, i);
 }
 } // n001d86a0
@@ -1060,7 +1060,7 @@ void func_001d8820(u32 a0) asm("func_001d8820");
 void func_001d8820(u32 a0) {
     u32 s16 = a0;
 
-    if (func_001bb4b0(s16) == 0) {
+    if (YS__MISSION__is_exec_flag4_clear(s16) == 0) {
         return;
     }
 
@@ -1226,7 +1226,7 @@ void YS__MISSION__SetGaugeParam(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s18 = a1;
     u32 s19 = a2;
 
-    if (func_001bb4b0(s17) == 0) {
+    if (YS__MISSION__is_exec_flag4_clear(s17) == 0) {
         return;
     }
 
@@ -1259,7 +1259,7 @@ void YS__MISSION__SetGauge(u32 a0, f32 a1) {
     f32 s20 = a1;
     u32 s16 = a0;
 
-    if (func_001bb4b0(s16) == 0) {
+    if (YS__MISSION__is_exec_flag4_clear(s16) == 0) {
         return;
     }
 
@@ -1288,12 +1288,12 @@ void YS__MISSION__SetGauge(u32 a0, f32 a1) {
 
 // 001d8d08 (from src/anon/batch_w1565.cpp)
 namespace n001d8d08 {
-s32 func_001bb4b0(s32) asm("func_001bb4b0");
+s32 YS__MISSION__is_exec_flag4_clear(s32) asm("YS__MISSION__is_exec_flag4_clear");
 void* func_001bbcb0(void) asm("func_001bbcb0");
 void YS__MISSION__SetGauge(s32, f32) asm("YS__MISSION__SetGauge");
 void YS__MISSION__AddGauge(s32 i, f32 v) asm("YS__MISSION__AddGauge");
 void YS__MISSION__AddGauge(s32 i, f32 v) {
-    if (func_001bb4b0(i) == 0) return;
+    if (YS__MISSION__is_exec_flag4_clear(i) == 0) return;
     u8* b = (u8*)func_001bbcb0();
     s32 o = i * 52;
     if (!(u8)((YsMissionGauge*)(b + o + 400))->flags.bits.on) return;
@@ -1309,7 +1309,7 @@ void func_001d8da0(u32 a0, f32 a1) {
     f32 s20 = a1;
     u32 s16 = a0;
 
-    if (func_001bb4b0(s16) == 0) {
+    if (YS__MISSION__is_exec_flag4_clear(s16) == 0) {
         return;
     }
 
@@ -1448,7 +1448,7 @@ void YS__MISSION__AddComboCounter(u32 a0, u32 a1, f32 a2) {
     u32 s16 = a1 << 6;
     u32 s17 = a0;
 
-    if (func_001bb4b0(s17) == 0) {
+    if (YS__MISSION__is_exec_flag4_clear(s17) == 0) {
         return;
     }
 
@@ -1474,7 +1474,7 @@ void func_001d90e0(u32 a0) asm("func_001d90e0");
 void func_001d90e0(u32 a0) {
     u32 s16 = a0 << 6;
 
-    if (func_001bb4b0(a0) == 0) {
+    if (YS__MISSION__is_exec_flag4_clear(a0) == 0) {
         return;
     }
 
@@ -1532,7 +1532,7 @@ void func_001d91a8(u32 a0, u32 a1) {
 
     v0 = func_001bbcb0();
     u32 a4 = v0 + s16;
-    func_001d2248(a4 + 608, s17);
+    YS__MISSION2D__update_peak(a4 + 608, s17);
 }
 } // n001d91a8
 
@@ -1561,7 +1561,7 @@ void YS__MISSION__SetComboCounterParam(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s18 = a1;
     u32 s19 = a2;
 
-    if (func_001bb4b0(s17) == 0) {
+    if (YS__MISSION__is_exec_flag4_clear(s17) == 0) {
         return;
     }
 
@@ -1701,7 +1701,7 @@ s32 get_bits5_at(u32*, s32) asm("get_bits5_at");
 void masked_byte_store(u32*, s32, s32) asm("masked_byte_store");
 u32 func_001a8c10(u32*, s32) asm("func_001a8c10");
 u8* YS__SAVERAM_BATTLE__get_partram(u8*, u32) asm("YS__SAVERAM_BATTLE__get_partram");
-void func_001d9630(u8*, u32) asm("func_001d9630");
+void give_and_clear_items(u8*, u32) asm("give_and_clear_items");
 void func_001d94f8(u32 a, u32* other) asm("func_001d94f8");
 void func_001d94f8(u32 a, u32* other) {
     u32 p = a;
@@ -1717,9 +1717,9 @@ void func_001d94f8(u32 a, u32* other) {
     for (s32 i = 0; i < 4; i++) {
         if (get_bits5_at(&p, i) == 18) continue;
         u8* e = YS__SAVERAM_BATTLE__get_partram(D_0032e020, func_001a8c10(&p, i));
-        func_001d9630(e + 20, 8);
-        func_001d9630(e + 36, 8);
-        func_001d9630(e + 52, 8);
+        give_and_clear_items(e + 20, 8);
+        give_and_clear_items(e + 36, 8);
+        give_and_clear_items(e + 52, 8);
         u16* q = (u16*)(e + 80);
         for (s32 n = 0; n < 80; n++) q[n + 2] &= 0x7fff;
     }
@@ -1729,8 +1729,8 @@ void func_001d94f8(u32 a, u32* other) {
 // 001d9630 (from src/anon/batch_w60.cpp)
 namespace n001d9630 {
 void YS__ITEM__Get(u16, s32, s32) asm("YS__ITEM__Get");
-void func_001d9630(u16* p, s32 n) asm("func_001d9630");
-void func_001d9630(u16* p, s32 n) {
+void give_and_clear_items(u16* p, s32 n) asm("give_and_clear_items");
+void give_and_clear_items(u16* p, s32 n) {
     s32 i;
     for (i = 0; i < n; i++) {
         if (p[i]) {
@@ -1744,8 +1744,8 @@ void func_001d9630(u16* p, s32 n) {
 // 001d9688 (from src/anon/batch_w22.cpp)
 namespace n001d9688 {
 struct R3 { u8 v[3]; };
-u8 wtarget_001d9688(R3*, u32, u32, u32) asm("_Z16wtarget_001d9688jjjj");
-u8 wtarget_001d9688(R3* a, u32 b, u32 c, u32) {
+u8 counter_inc_cap99(R3*, u32, u32, u32) asm("_Z17counter_inc_cap99jjjj");
+u8 counter_inc_cap99(R3* a, u32 b, u32 c, u32) {
     if (a[b].v[c] < 99) a[b].v[c]++;
     return a[b].v[c];
 }
@@ -1753,11 +1753,11 @@ u8 wtarget_001d9688(R3* a, u32 b, u32 c, u32) {
 
 // 001d96c0 (from src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n001d96c0 {
-u32 func_001d9688(u32, u32, u32, u32) asm("func_001d9688");
+u32 counter_inc_cap99(u32, u32, u32, u32) asm("counter_inc_cap99");
 extern u8 D_00370000 asm("D_00370000");
 u32 func_001d96c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d96c0");
 u32 func_001d96c0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001d9688(((u32)(*(u32*)((u32)((u32)&D_00370000) - 6592u))), a0, a1, a3);
+    return counter_inc_cap99(((u32)(*(u32*)((u32)((u32)&D_00370000) - 6592u))), a0, a1, a3);
 }
 } // n001d96c0
 
@@ -1973,7 +1973,7 @@ extern u8 D_01d5baa0[5] asm("D_01d5baa0");
 extern u32 D_003638d0 asm("D_003638d0");
 s32 func_001d9af8(void) asm("func_001d9af8");
 u64 __udivdi3(u64, u64) asm("__udivdi3");
-s32 func_001d9c68(u8*) asm("func_001d9c68");
+s32 all5_equal_one(u8*) asm("all5_equal_one");
 void func_001d9ad8(s32) asm("func_001d9ad8");
 bool func_001d9b40(void) asm("func_001d9b40");
 bool func_001d9b40(void)
@@ -1991,15 +1991,15 @@ bool func_001d9b40(void)
         u64 step = __udivdi3((u32)(n - 1) + 0x100000000ULL, (u32)n);
         D_01d5baa0[(s8)buf[(s32)__udivdi3(seed, step)]] = 2;
     }
-    if (func_001d9c68(D_01d5baa0)) func_001d9ad8(k);
+    if (all5_equal_one(D_01d5baa0)) func_001d9ad8(k);
     return r;
 }
 } // n001d9b40
 
 // 001d9c68 (from src/anon/batch_w23.cpp)
 namespace n001d9c68 {
-s32 func_001d9c68(u8* p) asm("func_001d9c68");
-s32 func_001d9c68(u8* p) {
+s32 all5_equal_one(u8* p) asm("all5_equal_one");
+s32 all5_equal_one(u8* p) {
     s32 i;
     for (i = 0; i < 5; i++) {
         if (p[i] != 1) return 0;
@@ -2010,20 +2010,20 @@ s32 func_001d9c68(u8* p) {
 
 // 001d9ca0 (from src/anon/batch_w16.cpp)
 namespace n001d9ca0 {
-void wtarget_001d9ca0(u32, u32, u32, u32);
+void unit_001d7458__static_init_destruct(u32, u32, u32, u32);
 void func_001d9a18(void*, s32) asm("func_001d9a18");
 extern u8 D_01d5baa0 asm("D_01d5baa0");
-void wtarget_001d9ca0(u32 a0, u32 a1, u32, u32) asm("func_001d9ca0");
-void wtarget_001d9ca0(u32 a0, u32 a1, u32, u32) {
+void unit_001d7458__static_init_destruct(u32 a0, u32 a1, u32, u32) asm("unit_001d7458__static_init_destruct");
+void unit_001d7458__static_init_destruct(u32 a0, u32 a1, u32, u32) {
     if (a1 == 0xffff && a0 == 1) func_001d9a18(&D_01d5baa0, -1);
 }
 } // n001d9ca0
 
 // 001d9ce0 (from src/anon/tiny_wrappers_more.cpp)
 namespace n001d9ce0 {
-u32 func_001d9ca0(u32, u32, u32, u32) asm("func_001d9ca0");
-u32 func_001d9ce0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d9ce0");
-u32 func_001d9ce0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001d9ca0(0x00000001u, 0x0000ffffu, a2, a3);
+u32 unit_001d7458__static_init_destruct(u32, u32, u32, u32) asm("unit_001d7458__static_init_destruct");
+u32 unit_001d7458__global_ctors(u32 a0, u32 a1, u32 a2, u32 a3) asm("unit_001d7458__global_ctors");
+u32 unit_001d7458__global_ctors(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return unit_001d7458__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 } // n001d9ce0

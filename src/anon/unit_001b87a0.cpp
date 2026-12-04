@@ -30,7 +30,7 @@ void progress_table_set_wldf(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001b87b0 {
 void u_tail0_001b87b0(void) asm("_Z16u_tail0_001b87b0v");
 void YS__WORLDFLAG__Set(s32) asm("YS__WORLDFLAG__Set");
-void func_001b8da0(void) asm("func_001b8da0");
+void YS__WORLDFLAG__exec_updated(void) asm("YS__WORLDFLAG__exec_updated");
 struct B288 { u32 w[8]; u8 _20[255]; u8 flag; };
 extern B288 D_0032fb68 asm("D_0032fb68");
 void u_tail0_001b87b0(void) asm("_Z16u_tail0_001b87b0v");
@@ -44,7 +44,7 @@ void u_tail0_001b87b0(void) {
     }
     b->flag = 0;
     YS__WORLDFLAG__Set(0);
-    func_001b8da0();
+    YS__WORLDFLAG__exec_updated();
 }
 }  // namespace n001b87b0
 
@@ -136,8 +136,8 @@ Obj_b* table_entry_ptr_b(u16) asm("table_entry_ptr_b");
 void func_001b6d88(Obj_b*, s32) asm("func_001b6d88");
 void func_001b8bf8(Cmd_b*, s32) asm("func_001b8bf8");
 void YS__WORLDFLAG__CodeParser(Cmd_b*, s32) asm("YS__WORLDFLAG__CodeParser");
-void func_001c3670(u16) asm("func_001c3670");
-void func_001c36e8(u16) asm("func_001c36e8");
+void landing_flag_set_both(u16) asm("landing_flag_set_both");
+void landing_flag_clear_second(u16) asm("landing_flag_clear_second");
 void YS__DARKNESS__Set(u16) asm("YS__DARKNESS__Set");
 extern u8 D_0032fcc9 asm("D_0032fcc9");
 extern u8 D_01d48d94 asm("D_01d48d94");
@@ -180,11 +180,11 @@ s32 func_001b89d0(Cmd_b* p)
     case 11: YS__WORLDFLAG__CodeParser(p, 3); break;
     case 12:
         for (i = 0; i < p->n; i++)
-            func_001c3670(p->e[i].id);
+            landing_flag_set_both(p->e[i].id);
         break;
     case 13:
         for (i = 0; i < p->n; i++)
-            func_001c36e8(p->e[i].id);
+            landing_flag_clear_second(p->e[i].id);
         break;
     case 15:
         if (D_01d48d94)
@@ -291,8 +291,8 @@ u8 YS__WORLDFLAG__GetUpdateFlag(u8* dst) {
 
 // 001b8da0 (was src/anon/auto80_199_queue.cpp)
 namespace n001b8da0 {
-void func_001b8da0() asm("_Z13func_001b8da0v");
-void func_001b8da0() {
+void YS__WORLDFLAG__exec_updated() asm("_Z27YS__WORLDFLAG__exec_updatedv");
+void YS__WORLDFLAG__exec_updated() {
     u8 buf[256];
     u32 s0 = 0;
     u32 s1 = YS__WORLDFLAG__GetUpdateFlag(buf);

@@ -44,13 +44,13 @@ static u32 D_01d48cc0 __attribute__((aligned(4)));  // table handle
 static u8* D_01d48cc4 __attribute__((aligned(4)));  // table data
 static LibrettoPool D_01d48cc8;
 
-void func_001b82d8(char* buf) {
+void YS__LIBRETTO__make_filename(char* buf) {
     sprintf(buf, D_003511c4, func_00105ee8(D_0032bae0));
 }
 
 void YS__LIBRETTO__Read(void) {
     char buf[48];
-    func_001b82d8(buf);
+    YS__LIBRETTO__make_filename(buf);
     func_00170518(buf, 1040, 0);
 }
 
@@ -59,7 +59,7 @@ namespace LIBRETTO {
 
 void Init() {
     char buf[48];
-    func_001b82d8(buf);
+    YS__LIBRETTO__make_filename(buf);
     D_01d48cc0 = func_001708f8(buf, -1);
     D_01d48cc4 = *(u8**)(bar_find_nth(D_01d48cc0, 2, 0) + 8);
     for (s32 i = 0; i < 8; i++) D_01d48cc8.free[i] = i;
@@ -79,12 +79,12 @@ u8* YS__LIBRETTO__init(u32 key) {
     return bsearch(key, D_01d48cc4 + 8, *(u32*)(D_01d48cc4 + 4), 8, func_00320408);
 }
 
-u32 func_001b8420(u32 key) {
+u32 YS__LIBRETTO__get_entry_data(u32 key) {
     u8* e = YS__LIBRETTO__init(key);
     return (u32)(D_01d48cc4 + *(u32*)(e + 4));
 }
 
-void func_001b8450(LibrettoSlot* s, u32 key, s32 (*fn)(void*, LibrettoSlot*)) {
+void libretto_slot_init(LibrettoSlot* s, u32 key, s32 (*fn)(void*, LibrettoSlot*)) {
     u8* e = YS__LIBRETTO__init(key);
     s->key = key;
     if (e) s->count = *(u16*)(e + 2);
@@ -103,7 +103,7 @@ extern "C" s32 YS__LIBRETTO__CodeParser(LibrettoCmd* c, LibrettoSlot* x);
 u32 YS__LIBRETTO__exec(LibrettoSlot* p, s32 id) {
     if (!p->count) return 0;
     p->id = id;
-    if (!p->cur) p->cur = func_001b8420(p->key);
+    if (!p->cur) p->cur = YS__LIBRETTO__get_entry_data(p->key);
     p->cur = func_001db610(p->cur, (s32 (*)(void*, LibrettoSlot*))YS__LIBRETTO__CodeParser, p);
     return p->cur != 0;
 }
@@ -142,10 +142,10 @@ s32 YS__LIBRETTO__CodeParser(LibrettoCmd* c, LibrettoSlot* x) {
     }
 }
 
-LibrettoSlot* func_001b8680(u32 key, s32 (*fn)(void*, LibrettoSlot*)) {
+LibrettoSlot* libretto_slot_alloc(u32 key, s32 (*fn)(void*, LibrettoSlot*)) {
     LibrettoPool* pool = &D_01d48cc8;
     LibrettoSlot* s = &pool->slot[pool->free[--pool->nfree]];
-    func_001b8450(s, key, fn);
+    libretto_slot_init(s, key, fn);
     return s;
 }
 

@@ -147,7 +147,7 @@ struct Skel { virtual void v0(); virtual void v1(); virtual void v2(); virtual v
 struct Arg { u8 pad[20]; Skel* skel; u8 pad2[20]; Mtx* mats; };
 struct Self { u32 x0; Hdr* h; };
 static Pick D_003b8a10[32];  // .bss@003b8a10 (file static, 128 bytes)
-s32 func_0011f270(Skel*, s32) asm("func_0011f270");
+s32 kn__Model__getParentSkipFlagged(Skel*, s32) asm("kn__Model__getParentSkipFlagged");
 
 Out* func_00130ea0(Self* self, Arg* a, Alloc* al) asm("func_00130ea0");
 Out* func_00130ea0(Self* self, Arg* a, Alloc* al) {
@@ -190,7 +190,7 @@ Out* func_00130ea0(Self* self, Arg* a, Alloc* al) {
             Vec v1 = a->mats[p->id + 1] * v0;
             Vec v2, v3;
             Mtx inv;
-            s32 par = func_0011f270(a->skel, p->id);
+            s32 par = kn__Model__getParentSkipFlagged(a->skel, p->id);
             if (par < 0) par = rec[p->id].parent;
             inv = a->mats[par];
             inv.inverse();

@@ -1,7 +1,7 @@
 #include "../common/types.h"
 
 struct WHdr_w2370 { u8 pad[12]; s32 count; };
-void func_001e4f40(u32);
+void dpd_setup(u32);
 
 // Relocates a loaded data block: patches the non-null offsets in its 32-byte
 // entries to absolute addresses, then hands each listed offset to 001e4f40.

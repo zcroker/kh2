@@ -8,48 +8,48 @@ u32 kn__PositionBuffer__entry(u32, u32, u32, u32);
 u32 kn__PositionBuffer__invalidate(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__setPacketBuffer(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__releasePacketBuffer(u32, u32, u32, u32);
-u32 func_001336d8(u32, u32, u32, u32);
-u32 func_001336e8(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__saveCurrent(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__restoreCurrent(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__getCurrent(u32, u32, u32, u32);
-u32 func_00133720(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__getUsedSize(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__openGsRegisterPacket(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__setGsRegisterPacket(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__closeGsRegisterPacket(u32, u32, u32, u32);
-u32 func_00133b78(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__restoreTop(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__addGsDirectPacket(u32, u32, u32, u32);
 u32 forward_sub24_to_133848(u32, u32, u32, u32);  // forward_sub24_to_133848
 u32 kn__Vif1__addGsDirectPacket(u32, u32, u32, u32);
 u32 func_0013dbe0(u32, u32, u32, u32);
-u32 func_0013dc38(u32, u32, u32, u32);
-u32 func_0013dc58(u32, u32, u32, u32);
-u32 func_0013dcb0(u32, u32, u32, u32);
-u32 func_0013dd18(u32, u32, u32, u32);
+u32 dk__GAUGE__setObj(u32, u32, u32, u32);
+u32 dk__GAUGE__clearObj(u32, u32, u32, u32);
+u32 dk__GAUGE__resetFlag(u32, u32, u32, u32);
+u32 dk__GAUGE__getObjAt(u32, u32, u32, u32);
 u32 dk__ObjCamera__update(u32, u32, u32, u32);
 u32 dk__OctCollFile__getPolygon(u32, u32, u32, u32);
-u32 func_00142278(u32, u32, u32, u32);
+u32 dk__OctCollFile__getPlane(u32, u32, u32, u32);
 u32 dk__OctCollFile__getVertex(u32, u32, u32, u32);
-u32 func_00142900(u32, u32, u32, u32);
+u32 dk__OctCollFile__getBoundingBox(u32, u32, u32, u32);
 u32 func_00146e70(u32, u32, u32, u32);
 u32 dk__OctDrawFile__insertDrawObject(u32, u32, u32, u32);
 u32 func_00149370(u32, u32, u32, u32);
 u32 dk__MapFile__setMapFile(u32, u32, u32, u32);
-u32 func_0014aaa8(u32, u32, u32, u32);
+u32 dk__Fade__update(u32, u32, u32, u32);
 u32 func_0014b248(u32, u32, u32, u32);
 u32 func_00170518(u32, u32, u32, u32);
 u32 func_00189028(u32, u32, u32, u32);
 u32 YS__MISSION__complete(u32, u32, u32, u32);
 u32 YS__PRIORITYTARGET__clear(u32, u32, u32, u32);
-u32 func_001ce2a0(u32, u32, u32, u32);
+u32 offset_table_get_or_default(u32, u32, u32, u32);
 u32 YS__INDICATION__init_field(u32, u32, u32, u32);
 u32 YS__INDICATION__init_area(u32, u32, u32, u32);
-u32 func_001d9688(u32, u32, u32, u32);
+u32 counter_inc_cap99(u32, u32, u32, u32);
 u32 func_001d9a18(u32, u32, u32, u32);
 u32 shake_wave_set(u32, u32, u32, u32);
 u32 shake_wave_update(u32, u32, u32, u32);
 u32 Tz__LayFile__Init(u32, u32, u32, u32);
 u32 func_00290668(u32, u32, u32, u32);
-u32 func_002b89e4(u32, u32, u32, u32);
-u32 func_002bcd60(u32, u32, u32, u32);
+u32 voice_stream_fade(u32, u32, u32, u32);
+u32 se_bank_lookup_loaded(u32, u32, u32, u32);
 u32 sceVu0MulMatrix(u32, u32, u32, u32);
 u32 bzero(u32, u32, u32, u32);
 u32 memset(u32, u32, u32, u32);
@@ -57,7 +57,7 @@ u32 _signal_r(u32, u32, u32, u32);
 u32 sprintf(u32, u32, u32, u32);
 u32 _strtol_r(u32, u32, u32, u32);
 u32 _setlocale_r(u32, u32, u32, u32);
-u32 func_00320828(u32, u32, u32, u32);
+u32 list_unlink_off80(u32, u32, u32, u32);
 
 extern u8 D_0032ba38;
 extern u8 D_0032bae0;
@@ -139,17 +139,17 @@ u32 kn__Vif1__setPacketBuffer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133cf0: d
 
 u32 kn__Vif1__releasePacketBuffer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133d18: definition moved into src/anon/unit_00133cf0.cpp
 
-u32 func_00133f20(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133f20: definition moved into src/anon/unit_00133cf0.cpp
+u32 kn__Vif1__saveCurrent(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133f20: definition moved into src/anon/unit_00133cf0.cpp
 
-u32 func_00133f40(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133f40: definition moved into src/anon/unit_00133cf0.cpp
+u32 kn__Vif1__restoreCurrent(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133f40: definition moved into src/anon/unit_00133cf0.cpp
 
-u32 func_00133f60(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133f60: definition moved into src/anon/unit_00133cf0.cpp
+u32 kn__Vif1__getUsedSize(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133f60: definition moved into src/anon/unit_00133cf0.cpp
 
-u32 func_00134258(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134258: definition moved into src/anon/unit_00133cf0.cpp
+u32 kn__Vif1__getCurrent(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134258: definition moved into src/anon/unit_00133cf0.cpp
 
 u32 kn__Vif1__addGsDirectPacket(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001342c8: definition moved into src/anon/unit_00133cf0.cpp
 
-u32 func_00134320(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134320: definition moved into src/anon/unit_00133cf0.cpp
+u32 vif1_add_cnt_tag(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134320: definition moved into src/anon/unit_00133cf0.cpp
 
 u32 kn__Vif1__openGsRegisterPacket(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134408: definition moved into src/anon/unit_00133cf0.cpp
 
@@ -157,17 +157,17 @@ u32 kn__Vif1__setGsRegisterPacket(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013442
 
 u32 kn__Vif1__closeGsRegisterPacket(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134450: definition moved into src/anon/unit_00133cf0.cpp
 
-u32 func_00134470(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134470: definition moved into src/anon/unit_00133cf0.cpp
+u32 kn__Vif1__restoreTop(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134470: definition moved into src/anon/unit_00133cf0.cpp
 
-u32 func_00134490(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134490: definition moved into src/anon/unit_00133cf0.cpp
+u32 kn__Vif1__addFlushTag(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134490: definition moved into src/anon/unit_00133cf0.cpp
 
-u32 func_0013dd78(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dd78: definition moved into src/anon/unit_0013a8b8.cpp
+u32 gauge_global_reset_flag(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dd78: definition moved into src/anon/unit_0013a8b8.cpp
 
 u32 func_0013dda0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dda0: definition moved into src/anon/unit_0013a8b8.cpp
 
 u32 dk__GAUGE__create(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013ddc0: definition moved into src/anon/unit_0013a8b8.cpp
 
-u32 func_0013dde8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dde8: definition moved into src/anon/unit_0013a8b8.cpp
+u32 gauge_global_clear_obj(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dde8: definition moved into src/anon/unit_0013a8b8.cpp
 
 u32 func_00140cc8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00140cc8: definition moved into src/anon/unit_0013fca8.cpp
 
@@ -189,9 +189,9 @@ u32 dk__Octree__getVertex(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143f50: defin
 
 u32 func_0014a768(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a768: moved to src/anon/unit_00149fa8.cpp
 
-u32 func_0014ac48(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014ac48: definition moved into src/harata/libdk/fade.cpp
+u32 fade_update_3d(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014ac48: definition moved into src/harata/libdk/fade.cpp
 
-u32 func_0014ac90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014ac90: definition moved into src/harata/libdk/fade.cpp
+u32 fade_update_wide_masks(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014ac90: definition moved into src/harata/libdk/fade.cpp
 
 // 0014e118: moved to src/anon/unit_0014d680.cpp
 
@@ -246,7 +246,7 @@ u32 func_00280420(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00280420: definition mo
 
 u32 func_002ba810(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba810: definition moved into src/anon/unit_002b9ab8.cpp
 
-u32 func_002bd760(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bd760: definition moved into src/anon/unit_002bc978.cpp
+u32 sound_stream_fade(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bd760: definition moved into src/anon/unit_002bc978.cpp
 
 u32 func_002ceae8(u32 a0, u32 a1, u32 a2, u32 a3);  // 002ceae8: moved to src/taito/minigame_base.cpp (linked unit)
 
@@ -268,4 +268,4 @@ u32 YS__ZONE_CYLINDER__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321ad0: def
 
 u32 func_00321b00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321b00: definition moved into src/anon/unit_00321728.cpp
 
-u32 func_003251f8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003251f8: definition moved into src/anon/unit_00324808.cpp
+u32 worldmap__Camera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003251f8: definition moved into src/anon/unit_00324808.cpp

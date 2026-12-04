@@ -43,17 +43,17 @@ void kn__Friend___OVR_initialize(void*);
 void func_00320fa8(void*);
 void func_00105110(void*);
 void YS__SHEET__add_drive_time(u32, f32);
-u8 func_001d6d00(s32);
+u8 YS__SUMMON_TABLE__find_index(s32);
 void func_001c8d80(void*, s32);
 void func_001c8d98(void*, s32);
 YsSumTask* TASK_MANAGER__create_thread(u32, s32, s32, void*, s32);
-void func_001c98f0(f32);
+void YS__SACRIFICE__start_for_friends(f32);
 void YS__BATTLE_REPORT__IncrementSummonCount(u8);
 void func_0014c9d8(s32);
 void func_0014c9f0(s32);
-void func_001bbe38(s32);
-void func_001bbe78(s32);
-void func_0016c5b8(s32, u32);
+void YS__MISSION__set_flags528(s32);
+void YS__MISSION__clear_flags528(s32);
+void YS__OBJ__StopAllByType(s32, u32);
 void YS__OBJ__StopEndAll(s32);
 s32 Tz__Config__GetSummonEffect(u32);
 YsSumEntry* func_001d6d88(void);
@@ -66,7 +66,7 @@ void func_001880b0(u8*, const char*);
 s32 YS__OBJ__is_exist(YsSumObj*);
 void func_00102448(u32, s32);
 void YS__SACRIFICE__WaitStable(u32);
-void func_001c9b90(void);
+void YS__SACRIFICE__return_all(void);
 u32 func_0016a070(YsSumObj*);
 void YS__STDOBJ___OVR_voice(void*);
 u32 func_001a36e0(s32);
@@ -78,7 +78,7 @@ YsSumObj* func_001d14a0(void);
 s32 YS__CACHE_BUFF__IsFlushing(void);
 void func_00170320(s32);
 void func_00170888(s32);
-s32 func_0017e6d8(void);
+s32 friend_exists_any(void);
 void func_001a1c90(u8*, s32, s32);
 const Vq* YS__OBJ__get_pos(YsSumObj*);
 void func_001dc920(u32);
@@ -97,7 +97,7 @@ void YS__SUMMON__SUMMON(YsSumObj* o, u32 model, void* pos, f32 ang);
 s32 YS__SUMMON__IsPlayEvent(u32 id, YsSumObj* o);
 void YS__SUMMON__Start(void);
 void YS__SUMMON__StartThreadFinalizer(void);
-s8 func_001c8c38(void);
+s8 YS__SUMMON__pick_random_genie_form(void);
 void func_001c83f8(u32 th);
 void func_001c86e8(void);
 void YS__SUMMON__EndThread(u32 t);
@@ -204,20 +204,20 @@ u32 YS__BTLOBJ__VTABLE_SUMMON__add_hp(u8* a0, s32 a1)
 // 0x1c8300: start a summon (id), runs the appear thread 0x1c83f8.
 void func_001c8300(YsSumObj* o, s32 id)
 {
-    u8 v = func_001d6d00(id);
+    u8 v = YS__SUMMON_TABLE__find_index(id);
     func_001c8d80(&D_00351eb8, 0);
     D_0032bb30.summon_id = v;
     D_01d49968 = 2;
     if (id != 89) {
         if (id == 306) D_0032bb30.field_3527 = 1;
     } else {
-        D_0032bb30.field_3527 = func_001c8c38();
+        D_0032bb30.field_3527 = YS__SUMMON__pick_random_genie_form();
     }
     *(u32*)&o->flags_108 |= 0x104;
     YsSumTask* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)func_001c83f8, 0x2000);
     D_00351e08 = (u8*)t;
     *(u8**)&t->end_hook = (u8*)func_001c86e8;
-    func_001c98f0(15.0f);
+    YS__SACRIFICE__start_for_friends(15.0f);
     YS__SUMMON__Start();
     YS__BATTLE_REPORT__IncrementSummonCount(v);
 }
@@ -239,7 +239,7 @@ void func_001c83f8(u32 th)
     func_00170320(5000);
     SUMMON_Read(false);
     func_00170888(0);
-    while (YS__CACHE_BUFF__IsFlushing() || 0.0f < t || func_0017e6d8()) {
+    while (YS__CACHE_BUFF__IsFlushing() || 0.0f < t || friend_exists_any()) {
         t -= D_00349e10;
         func_00102448(th, 0);
     }
@@ -285,15 +285,15 @@ void YS__SUMMON__Start(void)
 {
     func_001c8d80(&D_00351ec0, 3);
     func_0014c9d8(16);
-    func_001bbe38(1);
-    func_0016c5b8(2, 0xfff7ffdc);
+    YS__MISSION__set_flags528(1);
+    YS__OBJ__StopAllByType(2, 0xfff7ffdc);
 }
 
 void YS__SUMMON__StartThreadFinalizer(void)
 {
     func_001c8d98(&D_00351ec0, 3);
     func_0014c9f0(16);
-    func_001bbe78(1);
+    YS__MISSION__clear_flags528(1);
     YS__OBJ__StopEndAll(2);
 }
 
@@ -336,8 +336,8 @@ YsSumObj* YS__SUMMON__Appear(V4* pos, f32 ang)
 
 }  // extern "C"
 
-void ctarget_001c8948(u32, u32, u32, u32) asm("_Z16ctarget_001c8948jjjj");
-void ctarget_001c8948(u32, u32, u32, u32)
+void YS__SUMMON__start_end_thread(u32, u32, u32, u32) asm("_Z28YS__SUMMON__start_end_threadjjjj");
+void YS__SUMMON__start_end_thread(u32, u32, u32, u32)
 {
     if (SUMMON_GetMode()) {
         D_01d49968 = 3;
@@ -361,7 +361,7 @@ void YS__SUMMON__EndThread(u32 t)
     }
     func_00102448(t, 2);
     YS__SACRIFICE__WaitStable(t);
-    func_001c9b90();
+    YS__SACRIFICE__return_all();
 }
 
 // 0x1c8a70: end hook of the leave thread.
@@ -416,7 +416,7 @@ namespace YS {
 u8 SUMMON::IsTinkExist()
 {
     u8 r = 0;
-    u32 id = func_001d6d00(306);
+    u32 id = YS__SUMMON_TABLE__find_index(306);
     if (SUMMON_GetMode() && D_0032bb30.summon_id == id) r = D_0032bb30.field_3527 != 0;
     return r;
 }
@@ -439,7 +439,7 @@ s32 SUMMON::MakeGenieFormList(char* list)
 
 extern "C" {
 
-s8 func_001c8c38(void)
+s8 YS__SUMMON__pick_random_genie_form(void)
 {
     s8 buf[16];
     s32 n = YS::SUMMON::MakeGenieFormList((char*)buf);
@@ -451,17 +451,17 @@ s8 func_001c8c38(void)
 
 static const u16 s_tink_msg[] = { 0x217, 0x218, 0, 0x219, 0x21a };
 
-u32 func_001c8cc0(u32 i)
+u32 YS__SUMMON__get_tink_msg(u32 i)
 {
     return s_tink_msg[i - 1];
 }
 
-u32 func_001c8cd8(void)
+u32 YS__SUMMON__get_current_tink_msg(void)
 {
-    return func_001c8cc0(D_0032bb30.field_3527);
+    return YS__SUMMON__get_tink_msg(D_0032bb30.field_3527);
 }
 
-void func_001c8cf8(u32 v)
+void YS__SUMMON__set_tink_id(u32 v)
 {
     D_0032bb30.field_3527 = v;
 }
@@ -475,13 +475,13 @@ void YS__SUMMON__Stop(void)
 }  // extern "C"
 
 // 0x1c8d40: static initialiser (clears the seen flags) and its _GLOBAL__I_ stub 0x1c8d60.
-void w1c8d40(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001c8d40jjjj");
+void w1c8d40(u32 a, u32 b, u32, u32) asm("_Z32YS__SUMMON__static_init_destructjjjj");
 void w1c8d40(u32 a, u32 b, u32, u32)
 {
     if (b == 0xffff && a == 1) D_01d49970[0] = 0;
 }
 
-u32 w1c8d40_r(u32, u32, u32, u32) asm("_Z16wtarget_001c8d40jjjj");
+u32 w1c8d40_r(u32, u32, u32, u32) asm("_Z32YS__SUMMON__static_init_destructjjjj");
 extern "C" u32 YS__SUMMON__static_init(u32 a0, u32 a1, u32 a2, u32 a3)
 {
     return w1c8d40_r(1, 0xffff, a2, a3);

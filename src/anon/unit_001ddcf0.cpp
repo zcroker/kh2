@@ -633,7 +633,7 @@ u32 ryj__PAX__Shift(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001de798 (was gap)
 namespace n001de798 {
-s32 func_001dcd88_798() asm("func_001dcd88");
+s32 func_001dcd88_798() asm("ryj__EFFECT__load_texcommon");
 s32 gap_001de798() asm("gap_001de798");
 s32 gap_001de798() { return func_001dcd88_798(); }
 }  // namespace n001de798
@@ -641,13 +641,13 @@ s32 gap_001de798() { return func_001dcd88_798(); }
 // 001de7b0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001de7b0 {
 u32 ryj__EFFECT__TexCommonLoaded(...) asm("ryj__EFFECT__TexCommonLoaded");
-u32 func_001dcd88(...) asm("func_001dcd88");
+u32 ryj__EFFECT__load_texcommon(...) asm("ryj__EFFECT__load_texcommon");
 /*TARGET 001de7b0*/
 u32 ryj__PAX__ReadRequest(u32 a0) asm("_Z21ryj__PAX__ReadRequestj");
 u32 ryj__PAX__ReadRequest(u32 a0) {
     a0 = (u32)(a0 & 0xffu);
     if (a0 == 1u) {
-        return func_001dcd88();
+        return ryj__EFFECT__load_texcommon();
     }
     return ryj__EFFECT__TexCommonLoaded();
 }
@@ -726,7 +726,7 @@ namespace n001de910 {
 
 struct Pair { u32 a, b; };
 void ryj__PAX__ExecTask(u32) asm("ryj__PAX__ExecTask");
-void func_001dced0(void) asm("func_001dced0");
+void ryj__EFFECT__release_all(void) asm("ryj__EFFECT__release_all");
 extern Pair D_01d9e348 asm("D_01d9e348");
 /*TARGET 001de910*/
 void ryj__PAX__Ensure(void) asm("ryj__PAX__Ensure");
@@ -734,7 +734,7 @@ void ryj__PAX__Ensure(void) {
     ryj__PAX__ExecTask(0);
     D_01d9e348.a = 0;
     D_01d9e348.b = 0;
-    func_001dced0();
+    ryj__EFFECT__release_all();
 }
 }  // namespace n001de910
 

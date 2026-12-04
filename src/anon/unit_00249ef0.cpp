@@ -408,7 +408,7 @@ s32 Tz__TRTE__GetSeqInfo(void) asm("Tz__TRTE__GetSeqInfo");
 void func_002b4388(u32, void*, s32) asm("func_002b4388");
 s32 func_001a6d08(s32) asm("func_001a6d08");
 void func_00139858(s32) asm("func_00139858");
-void func_001398d0(s32) asm("func_001398d0");
+void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
 /*TARGET 0024a948*/
 void Tz__TRTE__DrawSelector(void* obj, s32 quiet, void* target) asm("Tz__TRTE__DrawSelector");
 void Tz__TRTE__DrawSelector(void* obj, s32 quiet, void* target)
@@ -440,7 +440,7 @@ void Tz__TRTE__DrawSelector(void* obj, s32 quiet, void* target)
     if (kind == 1) {
         func_00139858(100);
     } else {
-        func_001398d0(100);
+        dk__Obj2D__hideGroup(100);
     }
 }
 }  // namespace n0024a948
@@ -591,7 +591,7 @@ s32 func_00192b30(u32) asm("func_00192b30");
 u32 func_00192048(u32) asm("func_00192048");
 void func_00192c90(u32, u8*) asm("func_00192c90");
 s32 func_002891e8(u32) asm("func_002891e8");
-void func_001398d0(s32) asm("func_001398d0");
+void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
 /*TARGET 0024ada0*/
 void Tz__TRTE__CreateScore(void) asm("Tz__TRTE__CreateScore");
 void Tz__TRTE__CreateScore(void) {
@@ -614,7 +614,7 @@ void Tz__TRTE__CreateScore(void) {
         func_00192c90(func_00192048(0xcb98), buf + n);
     }
     if (func_002891e8(D_0035ed70)) return;
-    func_001398d0(100);
+    dk__Obj2D__hideGroup(100);
 }
 }  // namespace n0024ada0
 

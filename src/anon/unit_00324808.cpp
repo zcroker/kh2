@@ -97,8 +97,8 @@ void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 void func_001c0248(void*) asm("func_001c0248");
 u8 big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 00324938*/
-s32 func_00324938(void** p) asm("func_00324938");
-s32 func_00324938(void** p) {
+s32 worldmap__Symbol__dtor(void** p) asm("worldmap__Symbol__dtor");
+s32 worldmap__Symbol__dtor(void** p) {
     p[0] = D_0034ee08;
     YS__OBJ_ATTACK__clear((u8*)p + 0xa08);  // array8_free_slots
     func_001c0248((u8*)p + 0xa50);
@@ -116,9 +116,9 @@ void func_001c0248(void*) asm("func_001c0248");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 00324980*/
 // big_obj_dtor
-void func_00324980(u8* p) asm("func_00324980");
+void worldmap__Symbol__dtor_delete(u8* p) asm("worldmap__Symbol__dtor_delete");
 // big_obj_dtor
-void func_00324980(u8* p) {
+void worldmap__Symbol__dtor_delete(u8* p) {
     *(void**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
     func_001c0248(p + 2640);
@@ -207,8 +207,8 @@ void big_obj_dtor(void*) asm("big_obj_dtor");
 void func_00105110(void*) asm("func_00105110");
 extern void* D_0034ee08[] asm("D_0034ee08");
 /*TARGET 00324b08*/
-void func_00324b08(void** p) asm("func_00324b08");
-void func_00324b08(void** p) {
+void worldmap__Gumi__dtor_delete(void** p) asm("worldmap__Gumi__dtor_delete");
+void worldmap__Gumi__dtor_delete(void** p) {
     *p = D_0034ee08;
     YS__OBJ_ATTACK__clear((u8*)p + 2568);  // array8_free_slots
     func_001c0248((u8*)p + 2640);
@@ -618,8 +618,8 @@ void func_001c0248(void*) asm("func_001c0248");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 void AREA_Free_25158(void*) asm("_ZN4AREA4FreeEPv");
 /*TARGET 00325158*/
-void func_00325158(u8* p) asm("func_00325158");
-void func_00325158(u8* p) {
+void worldmap__Player__dtor_delete(u8* p) asm("worldmap__Player__dtor_delete");
+void worldmap__Player__dtor_delete(u8* p) {
     *(u32**)p = &D_00361d00;
     ((H_25158*)(p + 0xb70))->~H_25158();
     *(u32**)p = &D_0034e8b8;
@@ -655,8 +655,8 @@ namespace n003251f8 {
 u32 func_00105110(u32, u32, u32, u32) asm("_Z13func_00105110jjjj");
 extern u8 D_00361da8 asm("D_00361da8");
 /*TARGET 003251f8*/
-u32 func_003251f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_003251f8jjjj");
-u32 func_003251f8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 worldmap__Camera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29worldmap__Camera__dtor_deletejjjj");
+u32 worldmap__Camera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)(a0) + 0u) = (u32)((u32)&D_00361da8);
     return func_00105110(a0, a1, a2, a3);
 }
@@ -867,8 +867,8 @@ namespace n003253e0 {
 u32 func_002d0f38(u32, u32, u32, u32) asm("_Z13func_002d0f38jjjj");
 extern u8 D_003622c0 asm("D_003622c0");
 /*TARGET 003253e0*/
-u32 func_003253e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_003253e0jjjj");
-u32 func_003253e0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGOarashiPlayer__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Ti__MGOarashiPlayer__dtorjjjj");
+u32 Ti__MGOarashiPlayer__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_003622c0;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -885,8 +885,8 @@ void func_00105110(void*) asm("func_00105110");
 extern u32 D_003622c0 asm("D_003622c0");
 void func_002d0f38(void*) asm("func_002d0f38");
 /*TARGET 00325408*/
-void func_00325408(void** p) asm("func_00325408");
-void func_00325408(void** p) {
+void Ti__MGOarashiPlayer__dtor_delete(void** p) asm("Ti__MGOarashiPlayer__dtor_delete");
+void Ti__MGOarashiPlayer__dtor_delete(void** p) {
     *p = &D_003622c0;
     func_002d0f38(p);
     func_00105110(p);
@@ -931,12 +931,12 @@ struct Obj325498 {
 // 001a4060: moved to src/anon/unit_001a3e70.cpp
 
 // Deleting destructor.
-void func_00325498(Obj325498* p) asm("func_00325498");
+void Ti__MGHachimitsuPlayer__dtor_delete(Obj325498* p) asm("Ti__MGHachimitsuPlayer__dtor_delete");
 // Deleting destructor.
 // 001a4060: moved to src/anon/unit_001a3e70.cpp
 
 // Deleting destructor.
-void func_00325498(Obj325498* p) {
+void Ti__MGHachimitsuPlayer__dtor_delete(Obj325498* p) {
     p->~Obj325498();
     Obj325498::operator delete(p);
 }
@@ -969,8 +969,8 @@ namespace n00325528 {
 u32 func_002d0f38(u32, u32, u32, u32) asm("_Z13func_002d0f38jjjj");
 extern u8 D_00362a20 asm("D_00362a20");
 /*TARGET 00325528*/
-u32 func_00325528(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00325528jjjj");
-u32 func_00325528(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGJumpPlayer__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Ti__MGJumpPlayer__dtorjjjj");
+u32 Ti__MGJumpPlayer__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00362a20;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -986,8 +986,8 @@ void func_00105110(void*) asm("func_00105110");
 extern u32 D_00362a20 asm("D_00362a20");
 void func_002d0f38(void*) asm("func_002d0f38");
 /*TARGET 00325550*/
-void func_00325550(void** p) asm("func_00325550");
-void func_00325550(void** p) {
+void Ti__MGJumpPlayer__dtor_delete(void** p) asm("Ti__MGJumpPlayer__dtor_delete");
+void Ti__MGJumpPlayer__dtor_delete(void** p) {
     *p = &D_00362a20;
     func_002d0f38(p);
     func_00105110(p);
@@ -1011,8 +1011,8 @@ namespace n00325590 {
 u32 set_vtbl_362d20(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z15set_vtbl_362d20jjjjjjjj");
 extern u8 D_00362cc8 asm("D_00362cc8");
 /*TARGET 00325590*/
-u32 func_00325590(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00325590jjjjjjjj");
-u32 func_00325590(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 Ti__ACTION_PO_JUMP_TIGGER__dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z31Ti__ACTION_PO_JUMP_TIGGER__dtorjjjjjjjj");
+u32 Ti__ACTION_PO_JUMP_TIGGER__dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&D_00362cc8;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -1029,9 +1029,9 @@ extern u32 D_00362cc8 asm("D_00362cc8");
 void set_vtbl_362d20(void*) asm("set_vtbl_362d20");
 /*TARGET 003255b8*/
 // set_vtbl_362d20
-void func_003255b8(void** p) asm("func_003255b8");
+void Ti__ACTION_PO_JUMP_TIGGER__dtor_delete(void** p) asm("Ti__ACTION_PO_JUMP_TIGGER__dtor_delete");
 // set_vtbl_362d20
-void func_003255b8(void** p) {
+void Ti__ACTION_PO_JUMP_TIGGER__dtor_delete(void** p) {
     *p = &D_00362cc8;
     set_vtbl_362d20(p);  // set_vtbl_362d20
     func_00106420(p);
@@ -1062,9 +1062,9 @@ void set_vtbl_362d20(void*) asm("set_vtbl_362d20");
 extern u8 D_00362c70 asm("D_00362c70");
 /*TARGET 00325618*/
 // Deleting destructor: reset vtable, run base dtor, free.
-void func_00325618(void** p) asm("func_00325618");
+void Ti__ACTION_PO_JUMP_ROO__dtor_delete(void** p) asm("Ti__ACTION_PO_JUMP_ROO__dtor_delete");
 // Deleting destructor: reset vtable, run base dtor, free.
-void func_00325618(void** p) {
+void Ti__ACTION_PO_JUMP_ROO__dtor_delete(void** p) {
     *p = &D_00362c70;
     set_vtbl_362d20(p);  // set_vtbl_362d20
     func_00106420(p);
@@ -1095,8 +1095,8 @@ void set_vtbl_362d20(void*) asm("set_vtbl_362d20");
 extern void (*D_0035e380[])(void) asm("D_0035e380");
 extern u8 D_00362c18 asm("D_00362c18");
 /*TARGET 00325678*/
-void func_00325678(void** p) asm("func_00325678");
-void func_00325678(void** p) {
+void Ti__ACTION_PO_JUMP_PLAYER__dtor_delete(void** p) asm("Ti__ACTION_PO_JUMP_PLAYER__dtor_delete");
+void Ti__ACTION_PO_JUMP_PLAYER__dtor_delete(void** p) {
     *p = &D_00362c18;
     set_vtbl_362d20(p);  // set_vtbl_362d20
     func_00106420(p);
@@ -1126,8 +1126,8 @@ namespace n003256c0 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
 extern u8 D_00363410 asm("D_00363410");
 /*TARGET 003256c0*/
-u32 func_003256c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_003256c0jjjjjjjj");
-u32 func_003256c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 Ts__ACTION_TT_BALL_BLOW__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z36Ts__ACTION_TT_BALL_BLOW__dtor_deletejjjjjjjj");
+u32 Ts__ACTION_TT_BALL_BLOW__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_00363410;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -1261,8 +1261,8 @@ namespace n00325818 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
 extern u8 D_003637e0 asm("D_003637e0");
 /*TARGET 00325818*/
-u32 func_00325818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00325818jjjjjjjj");
-u32 func_00325818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 menu__Widget__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25menu__Widget__dtor_deletejjjjjjjj");
+u32 menu__Widget__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_003637e0;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -1385,11 +1385,11 @@ void YS__WINDOW__dtor_base(u8*) asm("YS__WINDOW__dtor_base");
 // 0x002bbc90: definition moved into src/anon/unit_002bb8b0.cpp
 
 
-void func_003259a0(u8* o) asm("func_003259a0");
+void menu__TutorialWidget__dtor_delete(u8* o) asm("menu__TutorialWidget__dtor_delete");
 // 0x002bbc90: definition moved into src/anon/unit_002bb8b0.cpp
 
 
-void func_003259a0(u8* o) {
+void menu__TutorialWidget__dtor_delete(u8* o) {
     u8* s = o + 44;
     *(u8**)o = D_00363828;
     *(u8**)s = D_00350ab0;

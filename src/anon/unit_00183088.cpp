@@ -89,7 +89,7 @@ W1652Vec YS__BTLOBJ__exec_hitback(W1652Obj*) asm("YS__BTLOBJ__exec_hitback");
 s32 YS__OBJ__is_hit_bg(W1652Obj*) asm("YS__OBJ__is_hit_bg");
 s32 YS__OBJ__is_jump(W1652Obj*) asm("YS__OBJ__is_jump");
 W1652Vec YS__OBJ__get_belt_conveyor_movement(W1652Obj*) asm("YS__OBJ__get_belt_conveyor_movement");
-W1652Vec func_001d3ac0(W1652Obj*) asm("func_001d3ac0");
+W1652Vec YS__VACUUM__sum_movement(W1652Obj*) asm("YS__VACUUM__sum_movement");
 W1652Vec YS__OBJOCC__RIDE__get_movement(s32*, W1652Obj*) asm("YS__OBJOCC__RIDE__get_movement");
 void YS__OBJ__move_at_bg(W1652Obj*, const W1652Vec&, const W1652Vec&, W1652Vec&) asm("YS__OBJ__move_at_bg");
 static inline bool W1652_CtlBusy(W1652Obj* self) { return (self->ctl->flags & 2) || (self->flags160 & 0x40); }
@@ -119,7 +119,7 @@ void YS__OBJ__move(W1652Obj* self)
             if (W1652_CanPush(self)) acc += YS__OBJ__get_belt_conveyor_movement(self);
         }
         acc += self->push;
-        acc += func_001d3ac0(self);
+        acc += YS__VACUUM__sum_movement(self);
         a = self->v870;
         a.w = 1.0f;
         s32* pu = &self->unk810;
@@ -263,7 +263,7 @@ f32 YS__OBJ__set_movement(u8* p, u128* v, f32 x) {  // copy_quad_at16_and_len
 // 001837c0 (src/anon/batch_w63.cpp)
 namespace o4 {
 typedef void (*VFn)(void*);
-s32 func_00141080(u32) asm("func_00141080");
+s32 dk__ObjCamera__isSubjective(u32) asm("dk__ObjCamera__isSubjective");
 s32 YS__OBJ__can_control(u32) asm("YS__OBJ__can_control");  // vtable_call_slot64_flags
 void YS__OBJ__add_rot(u32, f32) asm("YS__OBJ__add_rot");
 void YS__PARTY___OVR_post_exec(u32) asm("YS__PARTY___OVR_post_exec");
@@ -1383,7 +1383,7 @@ void YS__OBJ__create_active_path(u32 a, u32 b, u32, u32) {
 namespace o26 {
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-void func_00134508(s32, s32) asm("_Z13func_00134508ii");
+void vif1_static_init_destruct(s32, s32) asm("_Z25vif1_static_init_destructii");
 void u_call0_0018d790(void) asm("_Z16u_call0_0018d790v");
 void YS__STDOBJ___OVR_post_exec(u32, u32, u32, u32) asm("_Z26YS__STDOBJ___OVR_post_execjjjj");
 u32 YS__LIBRETTO__exec(u32, u32, u32, u32) asm("_Z18YS__LIBRETTO__execjjjj");
@@ -1391,9 +1391,9 @@ void pppMemClear(u32, u32, u32, u32) asm("_Z11pppMemClearjjjj");
 void Tz__MenuCursor__SetPri(u32, u32, u32, u32) asm("_Z22Tz__MenuCursor__SetPrijjjj");
 Vec4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 extern u8 D_00347c88[] asm("D_00347c88");
-void func_00133570(void*) asm("func_00133570");
+void kn__Vif1PacketBuffer__ctor(void*) asm("kn__Vif1PacketBuffer__ctor");
 void func_00133590(void*) asm("func_00133590");
-void func_00134508(s32 a, s32 b) asm("func_00134508");
+void vif1_static_init_destruct(s32 a, s32 b) asm("vif1_static_init_destruct");
 void Ti__Path__get_next_movement(Vec4*, u32, Vec4*, u8*) asm("Ti__Path__get_next_movement");
 
 Vec4* YS__OBJ__get_path_movement(Vec4* out, u8* p) {

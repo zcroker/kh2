@@ -33,7 +33,7 @@ DKG_CHECK(DkGaugeSheet, flags_250, 0x250);
 
 // The owner object of a party gauge (the same layout as YsPartyObj in yasui/libys/party_obj.h
 // at these offsets). sheet is kept as an address word: as a pointer type it changes the load order
-// in func_00155390.
+// in dk__GAUGE_FRIEND__setDamage.
 struct DkGaugeOwner {
     u8 pad_0x0[0x48c];
     u32 sheet;                  // 0x48c DkGaugeSheet* (YS::SHEET)
@@ -164,7 +164,7 @@ DKG_CHECK(DkGaugePlayer, field_3cf8, 0x3cf8);
 DKG_CHECK(DkGaugePlayer, field_3cfa, 0x3cfa);
 DKG_CHECK(DkGaugePlayer, field_3cfb, 0x3cfb);
 
-// The task func_00157160 runs on: word 1 is the player gauge.
+// The task gauge_player_summon_face_task runs on: word 1 is the player gauge.
 struct DkGaugeTask {
     u32 field_0;
     u32 gauge;                  // 0x004 DkGaugePlayer*

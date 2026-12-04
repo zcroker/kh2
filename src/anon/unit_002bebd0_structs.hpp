@@ -5,7 +5,7 @@
 
 #define U2BEBD0_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
-// Message box object owned by worldmap::MessageWidget (made by func_001ad0f8 / func_001ad330).
+// Message box object owned by worldmap::MessageWidget (made by YS__WINDOW_BALLOON__ctor_dup / YS__WINDOW_TUTORIAL__ctor).
 struct WmMsgBox {
     void* vtbl;             // 0x00
     s32 field_4;            // 0x04

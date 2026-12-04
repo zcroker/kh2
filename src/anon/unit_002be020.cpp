@@ -430,11 +430,11 @@ void func_002be760(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 002be770 from src/anon/batch_w27.cpp
 namespace n002be770 {
-void func_00185ed8(void*, u32, u32, u32) asm("func_00185ed8");
+void YS__BTLOBJ__ctor_base(void*, u32, u32, u32) asm("YS__BTLOBJ__ctor_base");
 extern u32 D_00361810 asm("D_00361810");
-void func_002be770(u8* p, u32 a, u32 b) asm("func_002be770");
-void func_002be770(u8* p, u32 a, u32 b) {
-    func_00185ed8(p, a, 4, b);
+void worldmap__Obj__ctor_2(u8* p, u32 a, u32 b) asm("worldmap__Obj__ctor_2");
+void worldmap__Obj__ctor_2(u8* p, u32 a, u32 b) {
+    YS__BTLOBJ__ctor_base(p, a, 4, b);
     *(void**)p = &D_00361810;
     *(u32*)(p + 1416) |= 0x40000000;
 }
@@ -442,11 +442,11 @@ void func_002be770(u8* p, u32 a, u32 b) {
 
 // ---- 002be7b8 from src/anon/batch_w28.cpp
 namespace n002be7b8 {
-void func_00185ed8(void*, u32, u32, u32) asm("func_00185ed8");
+void YS__BTLOBJ__ctor_base(void*, u32, u32, u32) asm("YS__BTLOBJ__ctor_base");
 extern u8 D_00361810[] asm("D_00361810");
 void worldmap__Obj__ctor(u8* p, u32 a, u32 b) asm("worldmap__Obj__ctor");
 void worldmap__Obj__ctor(u8* p, u32 a, u32 b) {
-    func_00185ed8(p, a, 4, b);
+    YS__BTLOBJ__ctor_base(p, a, 4, b);
     *(void**)p = D_00361810;
     *(u32*)(p + 0x588) |= 0x40000000;
 }
@@ -490,8 +490,8 @@ u8* worldmap__Obj__appear(u8* d, u32 a, f32 f) {
 // ---- 002be908 from src/anon/batch_w1756.cpp
 namespace n002be908 {
 void* YS__OBJ__Each(void*) asm("_Z13YS__OBJ__Eachjjjj");
-void* func_002be908(void* p) asm("func_002be908");
-void* func_002be908(void* p)
+void* worldmap__Obj__next(void* p) asm("worldmap__Obj__next");
+void* worldmap__Obj__next(void* p)
 {
     while ((p = YS__OBJ__Each(p)) != 0) {
         if (*(u32*)((u8*)p + 0x588) & 0x40000000) return p;
@@ -503,23 +503,23 @@ void* func_002be908(void* p)
 // ---- 002be960 from src/anon/batch_w25.cpp
 namespace n002be960 {
 struct VObj { void (**vt)(...); };
-VObj* func_002be908(VObj*) asm("func_002be908");
-void func_002be960(void) asm("func_002be960");
-void func_002be960(void) {
+VObj* worldmap__Obj__next(VObj*) asm("worldmap__Obj__next");
+void worldmap__Obj__checkStateAll(void) asm("worldmap__Obj__checkStateAll");
+void worldmap__Obj__checkStateAll(void) {
     VObj* o = 0;
-    while ((o = func_002be908(o)) != 0) ((void (*)(VObj*))o->vt[32])(o);
+    while ((o = worldmap__Obj__next(o)) != 0) ((void (*)(VObj*))o->vt[32])(o);
 }
 }  // namespace n002be960
 
 // ---- 002be9b0 from src/anon/batch_w34.cpp
 namespace n002be9b0 {
-void* func_002be908(void*) asm("func_002be908");
+void* worldmap__Obj__next(void*) asm("worldmap__Obj__next");
 void worldmap__Course__applyStateAll(void) asm("worldmap__Course__applyStateAll");
 typedef void (*VFn)(void*);
 void worldmap__Obj__applyStateAll(void) asm("worldmap__Obj__applyStateAll");
 void worldmap__Obj__applyStateAll(void) {
     void* o = 0;
-    while ((o = func_002be908(o)) != 0) (*(VFn*)(*(u8**)o + 124))(o);
+    while ((o = worldmap__Obj__next(o)) != 0) (*(VFn*)(*(u8**)o + 124))(o);
     worldmap__Course__applyStateAll();
 }
 }  // namespace n002be9b0

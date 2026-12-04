@@ -56,10 +56,10 @@ s32 state_gate_flags(W2045_Obj*) asm("state_gate_flags");
 s32 func_001dc790(W2045_Obj*) asm("func_001dc790");
 s32 func_001dc9d0(W2045_Obj*) asm("func_001dc9d0");
 s32 func_001dc9e0(W2045_Obj*) asm("func_001dc9e0");
-void func_001dca70(W2045_Obj*) asm("func_001dca70");
+void ryj__EFFECT__set_ppp_reference(W2045_Obj*) asm("ryj__EFFECT__set_ppp_reference");
 void ryj__EFFECT__fade(W2045_Obj*) asm("ryj__EFFECT__fade");
 s32 ryj__EFFECT__is_draw(W2045_Obj*) asm("ryj__EFFECT__is_draw");
-s32 func_001dccc8(W2045_Obj*, u8) asm("func_001dccc8");
+s32 ryj__EFFECT__is_visible(W2045_Obj*, u8) asm("ryj__EFFECT__is_visible");
 void pppStopParticle(s32, s32) asm("pppStopParticle");
 void pppSetUp(s32) asm("pppSetUp");
 void func_001e6250(void) asm("func_001e6250");
@@ -103,9 +103,9 @@ void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2) {
         if (func_001dc9d0(o) && !w2045_flag26(o) && ryj__EFFECT__is_draw(o)) {
             if (o->h) {
                 pppStopParticle(o->h, func_001dc790(o));
-                func_001dca70(o);
+                ryj__EFFECT__set_ppp_reference(o);
                 pppSetUp(o->h);
-                if (!pppPartCalc(o->h, func_001dccc8(o, a2))) {
+                if (!pppPartCalc(o->h, ryj__EFFECT__is_visible(o, a2))) {
                     pppDeleteMng(o->h);
                     o->h = 0;
                     o->flags |= 0x10000;

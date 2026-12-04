@@ -60,11 +60,11 @@ void func_001ce740(u32 a, u8* o) {
 // ---- 001ce7e8 gap (never-written function)
 namespace g001ce7e8 {
 struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory"); return *this; } } __attribute__((aligned(16)));
-Vq func_0017c870(u32, u8*, f32, f32) asm("func_0017c870");
+Vq action_jump_calc_movement_limit(u32, u8*, f32, f32) asm("action_jump_calc_movement_limit");
 Vq func_001ce7e8(u32 a, u8* o) asm("func_001ce7e8");
 Vq func_001ce7e8(u32 a, u8* o) {
     YsObjParam* p = ((YsObj*)o)->param;
-    return func_0017c870(a, o, p->field_28, p->field_2c);
+    return action_jump_calc_movement_limit(a, o, p->field_28, p->field_2c);
 }
 }  // namespace g001ce7e8
 
@@ -98,8 +98,8 @@ void func_001ce850(u32, u8* o) {
 // ---- 001ce880 from src/anon/tiny_auto80_solver.cpp
 namespace n001ce880 {
 u32 Tz__Mg2DTron__Mg2DTron(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22Tz__Mg2DTron__Mg2DTronjjjjjjjj");
-u32 func_001ce880(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001ce880jjjjjjjj");
-u32 func_001ce880(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YS__LIGHTCYCLE__LIGHTCYCLE_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z31YS__LIGHTCYCLE__LIGHTCYCLE_basejjjjjjjj");
+u32 YS__LIGHTCYCLE__LIGHTCYCLE_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
     ((LightCycle*)r4)->state = 0;
     r16 = r4;
@@ -115,8 +115,8 @@ u32 func_001ce880(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // ---- 001ce8b8 from src/anon/tiny_auto80_solver.cpp
 namespace n001ce8b8 {
 u32 Tz__Mg2DTron__Mg2DTron(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22Tz__Mg2DTron__Mg2DTronjjjjjjjj");
-u32 func_001ce8b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001ce8b8jjjjjjjj");
-u32 func_001ce8b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YS__LIGHTCYCLE__LIGHTCYCLE(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26YS__LIGHTCYCLE__LIGHTCYCLEjjjjjjjj");
+u32 YS__LIGHTCYCLE__LIGHTCYCLE(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
     ((LightCycle*)r4)->state = 0;
     r16 = r4;
@@ -132,8 +132,8 @@ u32 func_001ce8b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // ---- 001ce8f0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001ce8f0 {
 u32 Tz__Mg2DTron__dtor(u32, u32, u32, u32) asm("_Z18Tz__Mg2DTron__dtorjjjj");
-u32 func_001ce8f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001ce8f0jjjj");
-u32 func_001ce8f0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__LIGHTCYCLE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25YS__LIGHTCYCLE__dtor_basejjjj");
+u32 YS__LIGHTCYCLE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)r4 + (12));
     u32 (*fp_call4_00287760)(u32, u32, u32, u32) = Tz__Mg2DTron__dtor;
@@ -145,8 +145,8 @@ u32 func_001ce8f0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001ce910 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001ce910 {
 u32 Tz__Mg2DTron__dtor(u32, u32, u32, u32) asm("_Z18Tz__Mg2DTron__dtorjjjj");
-u32 func_001ce910(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001ce910jjjj");
-u32 func_001ce910(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__LIGHTCYCLE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__LIGHTCYCLE__dtorjjjj");
+u32 YS__LIGHTCYCLE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)r4 + (12));
     u32 (*fp_call4_00287760)(u32, u32, u32, u32) = Tz__Mg2DTron__dtor;
@@ -160,7 +160,7 @@ namespace n001ce930 {
 inline void* operator new(unsigned int, void* p) { return p; }
 struct S1ce { s32 state; u32 f4; union { struct { u32 r0 : 1; u32 r1 : 1; } b; u32 req; }; };
 u32 func_00167f18(s32) asm("func_00167f18");
-void func_001ceb40(S1ce*, s32) asm("func_001ceb40");
+void YS__LIGHTCYCLE__create_seq_sides(S1ce*, s32) asm("YS__LIGHTCYCLE__create_seq_sides");
 s32 YS__BTLOBJ__is_damage_motion(u8*) asm("YS__BTLOBJ__is_damage_motion");
 void YS__LIGHTCYCLE__check_turn(S1ce*, u8*, u32) asm("YS__LIGHTCYCLE__check_turn");
 extern u8* D_0034e948 asm("D_0034e948");
@@ -173,20 +173,20 @@ void wt_001ce930(S1ce* s) {
     if (s->b.r1) {
         s32 st = s->state;
         if (st < 2) {
-            func_001ceb40(s, 2);
+            YS__LIGHTCYCLE__create_seq_sides(s, 2);
             s->state = on;
             st = on;
         }
         if (st == on && (!YS__BTLOBJ__is_damage_motion(t) || (((YsObj*)t)->flags_160 & 0x10))) YS__LIGHTCYCLE__check_turn(s, t, v);
     } else if (s->b.r0) {
         if (s->state <= 0) {
-            func_001ceb40(s, 0);
+            YS__LIGHTCYCLE__create_seq_sides(s, 0);
             s->state = one;
         }
     } else {
         switch (s->state) {
-        case 1: func_001ceb40(s, 1); break;
-        case 2: func_001ceb40(s, 4); break;
+        case 1: YS__LIGHTCYCLE__create_seq_sides(s, 1); break;
+        case 2: YS__LIGHTCYCLE__create_seq_sides(s, 4); break;
         }
         s->state = 0;
     }
@@ -234,8 +234,8 @@ void YS__LIGHTCYCLE__check_turn(Cea* o, u8* e, u64* pad) {
 
 // ---- 001ceb40 from src/anon/auto80_199_queue.cpp
 namespace n001ceb40 {
-void func_001ceb40(u8* a0, u32 a1) asm("_Z13func_001ceb40Phj");
-void func_001ceb40(u8* a0, u32 a1) {
+void YS__LIGHTCYCLE__create_seq_sides(u8* a0, u32 a1) asm("_Z32YS__LIGHTCYCLE__create_seq_sidesPhj");
+void YS__LIGHTCYCLE__create_seq_sides(u8* a0, u32 a1) {
     s32 i = 0;
     while (i < 2) {
         s32 x = ((LightCycle*)a0)->sides;
@@ -257,13 +257,13 @@ struct W2365_Task { u8 pad[0x30]; W2365_TaskFn next; };
 void* W2365_AreaAlloc(u32) asm("_ZN4AREA5AllocEj");
 W2365_Task* W2365_CreateTask(s32, s32, W2365_TaskFn) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 struct W2365_Obj;
-void func_001ce8b8(W2365_Obj*) asm("func_001ce8b8");
+void YS__LIGHTCYCLE__LIGHTCYCLE(W2365_Obj*) asm("YS__LIGHTCYCLE__LIGHTCYCLE");
 void YS__LIGHTCYCLE__Exec(TASK*) asm("YS__LIGHTCYCLE__Exec");
 void func_001cec28(TASK*) asm("func_001cec28");
 struct W2365_Obj {
     u8 data[60];
     static void* operator new(unsigned int n) { return W2365_AreaAlloc(n); }
-    W2365_Obj() { func_001ce8b8(this); }
+    W2365_Obj() { YS__LIGHTCYCLE__LIGHTCYCLE(this); }
 };
 extern W2365_Obj* D_003521d0 asm("D_003521d0");
 void YS__LIGHTCYCLE__Init(void) asm("YS__LIGHTCYCLE__Init");
@@ -290,13 +290,13 @@ u32 YS__LIGHTCYCLE__Exec(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001cec28 gap (never-written function)
 namespace g001cec28 {
 extern u8* D_003521d0 asm("D_003521d0");
-void func_001ce910(u8*) asm("func_001ce910");
+void YS__LIGHTCYCLE__dtor(u8*) asm("YS__LIGHTCYCLE__dtor");
 void func_00105110(u8*) asm("func_00105110");
 void func_001cec28() asm("func_001cec28");
 void func_001cec28() {
     u8* p = D_003521d0;
     if (p) {
-        func_001ce910(p);
+        YS__LIGHTCYCLE__dtor(p);
         func_00105110(p);
     }
     D_003521d0 = 0;
@@ -377,12 +377,12 @@ ret52:
 
 // ---- 001ced10 from src/anon/batch_w34.cpp
 namespace n001ced10 {
-void func_00177dc8(void*, u32, u32, u32, u32) asm("func_00177dc8");
+void YS__PLAYER__ctor_b(void*, u32, u32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__SINGLETON_SE__SINGLETON_SE(void*) asm("YS__SINGLETON_SE__SINGLETON_SE");
 extern void* D_003521e0[] asm("D_003521e0");
-void func_001ced10(u8* p, u32 a, u32 b, u32 c) asm("func_001ced10");
-void func_001ced10(u8* p, u32 a, u32 b, u32 c) {
-    func_00177dc8(p, a, 0, b, c);
+void YS__TRPLAYER__TRPLAYER_base(u8* p, u32 a, u32 b, u32 c) asm("YS__TRPLAYER__TRPLAYER_base");
+void YS__TRPLAYER__TRPLAYER_base(u8* p, u32 a, u32 b, u32 c) {
+    YS__PLAYER__ctor_b(p, a, 0, b, c);
     ((YsObj*)p)->field_b68 = 0;
     ((YsObj*)p)->turn_state = 0;
     ((YsObj*)p)->vtable = D_003521e0;
@@ -393,12 +393,12 @@ void func_001ced10(u8* p, u32 a, u32 b, u32 c) {
 
 // ---- 001ced68 from src/anon/batch_w35.cpp
 namespace n001ced68 {
-void func_00177dc8(void*, u32, u32, u32, u32) asm("func_00177dc8");
+void YS__PLAYER__ctor_b(void*, u32, u32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__SINGLETON_SE__SINGLETON_SE(void*) asm("YS__SINGLETON_SE__SINGLETON_SE");
 extern u8 D_003521e0[] asm("D_003521e0");
 void YS__TRPLAYER__TRPLAYER(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__TRPLAYER__TRPLAYER");
 void YS__TRPLAYER__TRPLAYER(u8* p, u32 a1, u32 a2, u32 a3) {
-    func_00177dc8(p, a1, 0, a2, a3);
+    YS__PLAYER__ctor_b(p, a1, 0, a2, a3);
     ((YsObj*)p)->field_b68 = 0;
     ((YsObj*)p)->turn_state = 0;
     ((YsObj*)p)->vtable = D_003521e0;
@@ -423,10 +423,10 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-void func_00134668(void* p) asm("func_00134668");
+void LIGHTSET__init(void* p) asm("LIGHTSET__init");
 struct PoolI {
     u8 d[112];
-    PoolI() { func_00134668(this); }
+    PoolI() { LIGHTSET__init(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
 void func_001780d8(u8*) asm("func_001780d8");

@@ -25,7 +25,7 @@ U10F338_CHECK(FrSheet, max_hp, 0x4);
 U10F338_CHECK(FrSheet, mp, 0x180);
 U10F338_CHECK(FrSheet, max_mp, 0x184);
 
-// Range entry tested by func_0010f340 (flags bits pick which tests run).
+// Range entry tested by kn__Friend__isInActionRange (flags bits pick which tests run).
 struct FrActRange {
     u8 pad_0[0xc];
     u32 flags;     // +0x0c
@@ -44,7 +44,7 @@ U10F338_CHECK(FrActRange, field_1c, 0x1c);
 U10F338_CHECK(FrActRange, field_2c, 0x2c);
 U10F338_CHECK(FrActRange, field_38, 0x38);
 
-// Relative position block passed to func_0010f340 (Friend+0xbb0).
+// Relative position block passed to kn__Friend__isInActionRange (Friend+0xbb0).
 struct FrRelPos {
     f32 x;         // +0x00
     u8 pad_4[0x2c - 0x4];

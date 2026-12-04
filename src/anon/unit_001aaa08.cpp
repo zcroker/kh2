@@ -77,7 +77,7 @@ void sprintf(char*, const char*, ...) asm("sprintf");
 u32 YS__CACHE_BUFF__FixAlloc(u32) asm("YS__CACHE_BUFF__FixAlloc");
 void func_00168328(char*, u32) asm("func_00168328");
 u8* bar_find_nth(u32, u32, u32) asm("bar_find_nth");
-void func_001aad28(u32, u32, u32, u32, u32, u32) asm("func_001aad28");
+void gs_load_image_sync(u32, u32, u32, u32, u32, u32) asm("gs_load_image_sync");
 void func_00170c00(u32) asm("func_00170c00");
 extern const char* D_00350a2c asm("D_00350a2c");
 extern u32 D_0033caf4 asm("D_0033caf4");
@@ -90,22 +90,22 @@ void YS__FONT__InitTexture(void) {
     h = YS__CACHE_BUFF__FixAlloc(0x80000);                   
     func_00168328(path, h);
     p = *(u32*)(bar_find_nth(h, 36, 0) + 8);                         
-    func_001aad28(0, 8, 36, 512, 256, p);
-    func_001aad28(0, 8, 44, 512, 256, p + 0x10000);
+    gs_load_image_sync(0, 8, 36, 512, 256, p);
+    gs_load_image_sync(0, 8, 44, 512, 256, p + 0x10000);
     p = *(u32*)(bar_find_nth(h, 36, 1) + 8);                         
-    func_001aad28(2048, 8, 36, 512, 512, p);
-    func_001aad28(2048, 8, 44, 512, 512, p + 0x20000);
+    gs_load_image_sync(2048, 8, 36, 512, 512, p);
+    gs_load_image_sync(2048, 8, 44, 512, 512, p + 0x20000);
     p = *(u32*)(bar_find_nth(h, 36, 2) + 8);                         
-    func_001aad28(6144, 4, 27, 256, 160, p);
-    func_001aad28(16380, 1, 0, 16, 16, p + 0xa000);
+    gs_load_image_sync(6144, 4, 27, 256, 160, p);
+    gs_load_image_sync(16380, 1, 0, 16, 16, p + 0xa000);
     func_00170c00(h);
 }
 } // n001aabd8
 
 // 001aad28 (from src/anon/auto80_199_queue.cpp)
 namespace n001aad28 {
-void func_001aad28(s16 a0, s16 a1, s16 a2, s16 a3, s16 a4, u32 a5) asm("func_001aad28");
-void func_001aad28(s16 a0, s16 a1, s16 a2, s16 a3, s16 a4, u32 a5) {
+void gs_load_image_sync(s16 a0, s16 a1, s16 a2, s16 a3, s16 a4, u32 a5) asm("gs_load_image_sync");
+void gs_load_image_sync(s16 a0, s16 a1, s16 a2, s16 a3, s16 a4, u32 a5) {
     u8 stack_70[96];
     sceGsSetDefLoadImage(stack_70, (u32)a0, (u32)a1, (u32)a2, 0, 0, (u32)a3, (u32)a4);
     func_003058a0(0);

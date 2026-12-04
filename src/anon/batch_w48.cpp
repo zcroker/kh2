@@ -12,9 +12,9 @@ struct Vq {
 } __attribute__((aligned(16)));
 
 extern "C" {
-s32 func_00112c48(void);
-f32 func_00112c28(void);
-f32 func_00112c38(void);
+s32 friend_get_global_3417d0(void);
+f32 friend_get_global_3417c8(void);
+f32 friend_get_global_3417cc(void);
 s32 func_00111e38(s32);
 void kn__ChickenLittle__update_lockon(s32);
 u8* kn__getCamera(s32);  // buffer_get_by_index
@@ -36,7 +36,7 @@ void kn__ChickenLittle__exec_fps(s32 a);  // 0x0011b038: definition moved into s
 
 void dk__LockOn__setPos(u8* o, Vq* v);  // 0x0013e3b0: definition moved into src/anon/unit_0013dfb8.cpp
 
-void func_0013fd10(u8* o);  // 0x0013fd10: definition moved into src/anon/unit_0013fca8.cpp
+void dk__ObjCamera__getTargetYaw(u8* o);  // 0x0013fd10: definition moved into src/anon/unit_0013fca8.cpp
 
 void dk__Octree__buildOcclusionFrustum(void);  // 0x00144060: definition moved into src/anon/unit_00142c90.cpp
 
@@ -47,7 +47,7 @@ extern void* D_0034a42c;
 void dk__INFORMATION__closeInformationWindow(s32 id);  // 0x0014f5d0: definition moved into src/anon/unit_0014ecb8.cpp
 
 extern u8* D_004f3b38;
-void func_001604d8(u8*);
+void dk__BgObj__initMotionTime(u8*);
 static inline u8* next160(u8* p) {
     if (!p) return D_004f3b38;
     return *(u8**)(p + 128);
@@ -116,16 +116,16 @@ void YS__FIELD_COMMAND__InitShortcut(void);  // 0x001bdff0: definition moved int
 void func_001bc778(void*);
 u8* func_001bd570(void*, s32);
 void YS__COMMAND_MENU__add(void*, u32, void*, u32);
-void func_001be890(void* o, void* b);  // 0x001be890: definition moved into src/anon/unit_001bc568.cpp
+void YS__PLAYER_COMMAND__make_override_menu(void* o, void* b);  // 0x001be890: definition moved into src/anon/unit_001bc568.cpp
 
-u8* func_001d5b78(s32, s32);
+u8* YS__FORM_LEVEL__find_entry(s32, s32);
 /* sum of the 'count' fields of the first n-1 entries; the nops are the R5900 short-loop padding */
 s32 YS__FORM_LEVEL__GetSummonExp(void);  // 0x001d5d20: definition moved into src/anon/unit_001d4f40.cpp
 
 extern u8 D_01d9e370[];
 extern u8 D_01d9e6f0[];
 void sceVu0ApplyMatrix(void*, void*, void*);
-u8* func_001e3468(u8* o);  // 0x001e3468: definition moved into src/anon/unit_001e0cb8.cpp
+u8* ppp_transform_box_corners(u8* o);  // 0x001e3468: definition moved into src/anon/unit_001e0cb8.cpp
 
 
 
@@ -213,7 +213,7 @@ void func_0023fad0(void*);
 void func_00293d80(s32);
 void Tz__JmPuzzle__LeaveAll(void);  // 0x002b2840: definition moved into src/anon/unit_002b1db8.cpp
 
-s32 func_002bc988(s32);
+s32 se_bank_data_get_id(s32);
 void find_entry12_set_field(void*, s32, s32);  // find_entry12_set_field
 void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0);  // 0x002bcbf0: definition moved into src/anon/unit_002bc978.cpp
 

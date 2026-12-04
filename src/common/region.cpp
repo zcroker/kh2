@@ -19,8 +19,8 @@ const char* D_0033cb20[8][3] = {
     { "SLPM", "666", "75" },
 };
 
-void func_001ae590(void*, const char*);
-void func_001ae4c0(u32, u32, void*);
+void cd_search_file_retry(void*, const char*);
+void cd_read_retry(u32, u32, void*);
 s32 strncmp(const void*, const void*, u32);
 }
 
@@ -43,8 +43,8 @@ void Detect(void) {
     u32 info[12];
     u8 buf[2048];
     s32 i;
-    func_001ae590(info, D_0033caf8);
-    func_001ae4c0(info[0], (info[1] + 2047) >> 11, buf);
+    cd_search_file_retry(info, D_0033caf8);
+    cd_read_retry(info[0], (info[1] + 2047) >> 11, buf);
     for (i = 1; i < 9; i++) {
         if (strncmp(buf + 16, GetProductCode(i)[0], 4) == 0 &&
             strncmp(buf + 21, GetProductCode(i)[1], 3) == 0 &&

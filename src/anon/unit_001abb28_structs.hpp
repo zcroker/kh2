@@ -11,7 +11,7 @@
 struct YiSeq {
     void* vt;            // 0x00
     u8 pad_0x04[0x114 - 0x04];
-    u32 field_114;       // 0x114 (current number, see func_001ac0d0)
+    u32 field_114;       // 0x114 (current number, see ys_window_tail_next_frame)
     u8 pad_0x118[0x148 - 0x118];
     s32 x;               // 0x148
     s32 y;               // 0x14c
@@ -22,7 +22,7 @@ U1ABB_CHECK(YiSeq, x, 0x148);
 U1ABB_CHECK(YiSeq, y, 0x14c);
 U1ABB_SIZE(YiSeq, 0x158);
 
-// YS::CURSOR (0x16c bytes): ctor func_001abb28.
+// YS::CURSOR (0x16c bytes): ctor YS__CURSOR__ctor.
 struct YsCursor {
     s32 state;           // 0x00
     s32 cur;             // 0x04
@@ -35,7 +35,7 @@ U1ABB_CHECK(YsCursor, x, 0x0c);
 U1ABB_CHECK(YsCursor, seq, 0x14);
 U1ABB_SIZE(YsCursor, 0x16c);
 
-// YS::TURNPAGE (0x2c8 bytes): ctor func_001abd90. mode 1 = arrow sequence, 2 = cursor.
+// YS::TURNPAGE (0x2c8 bytes): ctor YS__TURNPAGE__ctor. mode 1 = arrow sequence, 2 = cursor.
 struct YsTurnPage {
     s32 mode;            // 0x00
     YiSeq seq;           // 0x04
@@ -45,11 +45,11 @@ U1ABB_CHECK(YsTurnPage, seq, 0x04);
 U1ABB_CHECK(YsTurnPage, cursor, 0x15c);
 U1ABB_SIZE(YsTurnPage, 0x2c8);
 
-// Window tail part (0x15c bytes): ctor func_001ac028.
+// Window tail part (0x15c bytes): ctor ys_window_tail_ctor.
 struct YsWinTail {
     u8 on;               // 0x00
     u8 field_1;          // 0x01
-    u8 mode;             // 0x02 (alignment, see func_001ac108)
+    u8 mode;             // 0x02 (alignment, see ys_window_tail_draw)
     u8 pad_0x03;
     YiSeq seq;           // 0x04
 };
@@ -104,7 +104,7 @@ U1ABB_CHECK(YsWindow, priority, 0x78);
 U1ABB_CHECK(YsWindow, id, 0x80);
 U1ABB_SIZE(YsWindow, 0x84);
 
-// YS::WINDOW_BASE (0xb6c bytes): ctor func_001ac970 / YS__WINDOW_BASE__WINDOW_BASE.
+// YS::WINDOW_BASE (0xb6c bytes): ctor YS__WINDOW_BASE__ctor_base / YS__WINDOW_BASE__WINDOW_BASE.
 struct YsWindowBase {
     YsWindow win;        // 0x000
     YiSeq frame;         // 0x084
@@ -124,7 +124,7 @@ U1ABB_CHECK(YsWindowBase, anime, 0x608);
 U1ABB_CHECK(YsWindowBase, anime_count, 0xb68);
 U1ABB_SIZE(YsWindowBase, 0xb6c);
 
-// YS::WINDOW_TUTORIAL (0x1230 bytes): ctor func_001ad280.
+// YS::WINDOW_TUTORIAL (0x1230 bytes): ctor YS__WINDOW_TUTORIAL__ctor_base.
 struct YsWindowTutorial {
     YsWindowBase base;        // 0x000
     YsWinTutorialPart part;   // 0xb6c

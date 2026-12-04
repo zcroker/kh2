@@ -33,7 +33,7 @@ It builds the current executable:
 | Game code built from C/C++ source | **96.8%** |
 | Game code still kept as hand-copied assembly (`.s` files) | 3.2% (131 files) |
 | Game data (tables, strings, constants) | taken from your own copy at build time (not in this repository) |
-| Functions with a real name | about 8,700 of 11,500 (about 73%) |
+| Functions with a real name | about 9,900 of 11,500 (about 84%) |
 
 Every commit keeps the rebuilt `kh2.elf` byte-identical to the retail executable.
 

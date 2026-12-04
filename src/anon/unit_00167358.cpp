@@ -12,7 +12,7 @@ extern "C" s32 toupper(s32 c);
 
 // ---- globals (.data 0x34d3c0) ----
 void PadClear_g(void*, u64) asm("_Z14YS__PAD__clearjjjj");
-void PadList_g(void*) asm("_Z13func_0031a830Pv");
+void PadList_g(void*) asm("_Z13zero_one_wordPv");
 inline void* operator new(unsigned int, void* p) { return p; }
 struct PadQ { u8 b[16]; ~PadQ() {} } __attribute__((aligned(16)));
 struct PadBase {
@@ -69,8 +69,8 @@ extern char D_0036b600[] asm("D_0036b600");
 char* strcpy(char*, const char*) asm("strcpy");
 char* strcat(char*, const char*) asm("strcat");
 s32 sceSifLoadModule(char*, u32, u32) asm("sceSifLoadModule");
-void wtarget_00167358(u32 a0, u32 a1, u32 a2, u32) asm("_Z16wtarget_00167358jjjj");
-void wtarget_00167358(u32 a0, u32 a1, u32 a2, u32) {
+void sif_load_module_from_path(u32 a0, u32 a1, u32 a2, u32) asm("_Z25sif_load_module_from_pathjjjj");
+void sif_load_module_from_path(u32 a0, u32 a1, u32 a2, u32) {
   char buf[256];
   strcpy(buf, D_0036b600);
   strcat(buf, (const char*)a0);
@@ -87,9 +87,9 @@ void wtarget_00167358(u32 a0, u32 a1, u32 a2, u32) {
 
 // 00167448 (src/anon/tiny_wrappers_more.cpp)
 namespace p1 {
-u32 func_00167358(u32, u32, u32, u32) asm("func_00167358");
+u32 sif_load_module_from_path(u32, u32, u32, u32) asm("sif_load_module_from_path");
 u32 iop_load_module(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00167358(a0, 0x00000000u, 0x00000000u, a3);
+    return sif_load_module_from_path(a0, 0x00000000u, 0x00000000u, a3);
 }
 }  // namespace p1
 
@@ -224,7 +224,7 @@ void pad_update_button_state(S2* p, s64 v) {
 
 // 00167728 (src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace p9 {
-u32 func_002f5d18(u32, u32, u32, u32) asm("func_002f5d18");
+u32 scePad2CreateSocket(u32, u32, u32, u32) asm("scePad2CreateSocket");
 extern u8 D_0034d7b0 asm("D_0034d7b0");
 u32 pad_port_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -237,7 +237,7 @@ u32 pad_port_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     r14 = (u32)(r14 + r15);
     r5 = (u32)((s32)r4 + (128));
     r4 = r14;
-    r2 = func_002f5d18(r4, r5, r6, r7);
+    r2 = scePad2CreateSocket(r4, r5, r6, r7);
     *(u32*)((u32)r16 + (s32)(76)) = r2;
     return r2;
 }
@@ -480,9 +480,9 @@ struct Pad {
     u8 info[2];
     u8 mode;
 };
-s32 func_002f6020(s32) asm("func_002f6020");
-s32 func_002f5f50(s32, u8*) asm("func_002f5f50");
-s32 func_002f5e78(s32, u8*) asm("func_002f5e78");
+s32 scePad2GetState(s32) asm("scePad2GetState");
+s32 scePad2GetButtonProfile(s32, u8*) asm("scePad2GetButtonProfile");
+s32 scePad2Read(s32, u8*) asm("scePad2Read");
 s32 func_00105c30(void) asm("func_00105c30");
 s32 func_00242bd0(void) asm("func_00242bd0");
 s32 func_00242a00(void) asm("func_00242a00");
@@ -496,11 +496,11 @@ void pad_read_port(Pad* p) {
     u8 buf[256];
     u8 ok = 0;
     u64 btn = 0;
-    s32 st = func_002f6020(p->port);
+    s32 st = scePad2GetState(p->port);
     p->valid = st != 0;
     if (st == 1) {
-        if (p->connected == 0 && func_002f5f50(p->port, p->info) < 0) goto done;
-        if (func_002f5e78(p->port, buf) >= 0) {
+        if (p->connected == 0 && scePad2GetButtonProfile(p->port, p->info) < 0) goto done;
+        if (scePad2Read(p->port, buf) >= 0) {
             u32 a;
             btn = (buf[0] | (buf[1] << 8)) ^ 0xffff;
             if (IsJp(st)) {

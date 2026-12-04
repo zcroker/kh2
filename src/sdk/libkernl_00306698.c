@@ -11,10 +11,10 @@ extern int func_00305630(int);
 extern int func_00305660(int);
 extern long TimerUSec2BusClock(int, int);
 extern int SetTimerAlarm(long, void *, int);
-extern void func_003068d8_v(void) asm("func_003068d8");
+extern void func_003068d8_v(void) asm("delay_thread_alarm_handler");
 
-int func_00306698(int usec) asm("_Z13func_00306698i");
-int func_00306698(int usec)
+int DelayThread(int usec) asm("_Z11DelayThreadi");
+int DelayThread(int usec)
 {
     SemaParam p;
     int st, s, r;
@@ -123,7 +123,7 @@ typedef unsigned int u32;
 extern int* __errno(void);
 
 extern void func_00305650(int);
-int func_003068d8(int a, int b, int c, int d) { func_00305650(d); asm volatile("sync.l; ei"); return 0; }
+int delay_thread_alarm_handler(int a, int b, int c, int d) { func_00305650(d); asm volatile("sync.l; ei"); return 0; }
 
 /* Sony PS2 Runtime Library 3.0.0: libkernl. Built with ee-gcc 2.9-991111 -O2 -G0. */
 typedef struct { int p0, p4, p8, pc; unsigned int flags; int p14; int p18; } Sem;
@@ -167,7 +167,7 @@ typedef struct { int sock; volatile int wlen; volatile int rlen; volatile int bu
 extern void sio_printf(const char *fmt, ...);
 extern int sceDeci2ExRecv(int, char *, unsigned short);
 extern int sceDeci2ExSend(int, char *, unsigned short);
-void func_003069a8(int ev, int param, TI *ti)
+void deci2_tty_handler(int ev, int param, TI *ti)
 {
     int i;
     unsigned short *hdr;
@@ -218,7 +218,7 @@ extern int DIntr(void);
 
 extern int sceDeci2ReqSend(int, char);
 extern void sceDeci2Poll(int);
-int func_00306b40(const char *src, int n)
+int deci2_tty_write(const char *src, int n)
 {
     int cnt = 0;
     int i = 0;
@@ -264,7 +264,7 @@ typedef struct { int x0; volatile int x4; unsigned char *x8; } Q1328;
 typedef struct { int pad[6]; Q1328 *x18; } S1328;
 extern S1328 D_01e353d0_q asm("D_01e353d0");
 extern void func_00306968_q(Q1328 *) asm("func_00306968");
-int func_00306cb8(char *buf, int n)
+int deci2_tty_read(char *buf, int n)
 {
     int i;
     for (i = 0; i < n; i++) {
@@ -290,12 +290,12 @@ extern void func_003058a0(int);
 extern int sceDeci2Open(int, void *, void *);
 
 
-int func_00306d88(void)
+int deci2_tty_open(void)
 {
     struct D1324 *d = &D_01e353d0_d;
     struct H1324 *h;
     func_003058a0(0);
-    D_01e353d0_d.id = sceDeci2Open(0x210, d, (void *)func_003069a8);
+    D_01e353d0_d.id = sceDeci2Open(0x210, d, (void *)deci2_tty_handler);
     if (D_01e353d0_d.id < 0)
         return 0;
     d->c = 0;

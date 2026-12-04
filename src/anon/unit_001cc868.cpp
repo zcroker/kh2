@@ -206,7 +206,7 @@ u32 func_001a4e30(...);
 void func_001a4e30v(void*) asm("func_001a4e30");
 void func_00105110(void*);
 
-u32 func_001ccdf8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_TT__PRIZE_TT_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (256));
     r7 = (u32)((s32)0u + (96));
@@ -218,7 +218,7 @@ u32 func_001ccdf8(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
-u32 func_001cce38(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_TT__PRIZE_TT(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (256));
     r7 = (u32)((s32)0u + (96));
@@ -230,7 +230,7 @@ u32 func_001cce38(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
-u32 func_001cce78(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_TT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_003520d0;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
@@ -240,7 +240,7 @@ u32 func_001cce78(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
-u32 func_001ccea8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_TT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_003520d0;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
@@ -250,7 +250,7 @@ u32 func_001ccea8(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
-void func_001cced8(void* p) {
+void YS__PRIZE_TT__dtor_delete(void* p) {
     *(void**)p = &D_003520d0;
     D_003520c0 = 0;
     func_001a4e30v(p);
@@ -259,7 +259,7 @@ void func_001cced8(void* p) {
 
 extern u8 D_0036e278[][16];
 u8* func_001a5420(void*, void*, void*);
-void func_001ccf18(void* a0, s32 a1, s32 n) {
+void YS__PRIZE_TT__Scatter(void* a0, s32 a1, s32 n) {
     if (D_003520c0) {
         s32 i;
         for (i = 0; i < n; i++) {

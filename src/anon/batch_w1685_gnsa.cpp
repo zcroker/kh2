@@ -60,7 +60,7 @@ extern s32 D_003616ec;
 W1685Cam* kn__getCamera(s32);
 f32 YS__MATH__VectorAngle(W1685Vec, W1685Vec);
 
-void func_002bb5f8(W1685Fade* p)
+void se3d_calc_distance_volume(W1685Fade* p)
 {
     W1685Vec fwd(0.0f, 0.0f, 1.0f, 1.0f);
     W1685Vec d;

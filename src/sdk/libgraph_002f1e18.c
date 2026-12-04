@@ -77,7 +77,7 @@ void sceGsResetPath(void)
 }
 
 /* Reads the ROM version string and checks its date part against 20010608 (0x1315670). */
-int func_002f2020(void)
+int gs_romver_is_newer(void)
 {
     char buf[256];
     char *p;

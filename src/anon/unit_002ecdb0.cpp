@@ -114,8 +114,8 @@ void Ts__ACTION_LIMIT_PETERPAN__start(u32, u8* o) {
 namespace n002eced8 {
 u32 func_00195858(u32, u32, u32, u32) asm("_Z13func_00195858jjjj");
 /*TARGET 002eced8*/
-u32 func_002eced8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002eced8jjjj");
-u32 func_002eced8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ts__ACTION_LIMIT_PETERPAN__end(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30Ts__ACTION_LIMIT_PETERPAN__endjjjj");
+u32 Ts__ACTION_LIMIT_PETERPAN__end(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)r5 + (272));
     r5 = (u32)((s32)0u + (1));
@@ -319,7 +319,7 @@ void wt_002ed268(u32 a, u32 b, u32 c, u32 d) {
 
 // 002ed2b0 (was src/anon/batch_w32.cpp)
 namespace n002ed2b0 {
-void func_001c23a8(void*, void*, s32, s32, s32, s32, void*) asm("func_001c23a8");
+void YS__MASSOBJ__MASSOBJ_base(void*, void*, s32, s32, s32, s32, void*) asm("YS__MASSOBJ__MASSOBJ_base");
 extern u8 D_00363758[] asm("D_00363758");
 extern void* D_00363748 asm("D_00363748");
 /*TARGET 002ed2b0*/
@@ -329,7 +329,7 @@ void func_002ed2b0(void** p, void* b, void* c) asm("func_002ed2b0");
 // 002e9b10: moved to src/anon/unit_002e9a00.cpp
 
 void func_002ed2b0(void** p, void* b, void* c) {
-    func_001c23a8(p, b, 0, 1, 0, 128, c);
+    YS__MASSOBJ__MASSOBJ_base(p, b, 0, 1, 0, 128, c);
     p[0] = D_00363758;
     D_00363748 = p;
 }
@@ -337,13 +337,13 @@ void func_002ed2b0(void** p, void* b, void* c) {
 
 // 002ed300 (was src/anon/batch_w33.cpp)
 namespace n002ed300 {
-void func_001c23a8(void*, void*, s32, s32, s32, s32, void*) asm("func_001c23a8");
+void YS__MASSOBJ__MASSOBJ_base(void*, void*, s32, s32, s32, s32, void*) asm("YS__MASSOBJ__MASSOBJ_base");
 extern void* D_00363758[] asm("D_00363758");
 extern void* D_00363748 asm("D_00363748");
 /*TARGET 002ed300*/
 void func_002ed300(void** p, void* a, void* b) asm("func_002ed300");
 void func_002ed300(void** p, void* a, void* b) {
-    func_001c23a8(p, a, 0, 1, 0, 128, b);
+    YS__MASSOBJ__MASSOBJ_base(p, a, 0, 1, 0, 128, b);
     *p = D_00363758;
     D_00363748 = p;
 }
@@ -538,7 +538,7 @@ struct W1811Tgt { s32 a, b, c, d, e; };
 struct W1811Homer { W1811V pos; u8 p10[0x20]; W1811V dir; W1811V vel; u8 p50[0xc]; f32 spd; f32 turn; W1811Tgt tgt; s32 flags; };
 extern f32 D_00349e10 asm("D_00349e10");
 W1811V YS__TARGET__get_pos(W1811Tgt*) asm("YS__TARGET__get_pos");
-W1811V func_0017d348(W1811V*, W1811V*, f32) asm("func_0017d348");
+W1811V ys_math_rotation_between(W1811V*, W1811V*, f32) asm("ys_math_rotation_between");
 /*TARGET 002ed630*/
 // 0x001c6760: definition moved into src/anon/unit_001c5b90.cpp
 
@@ -548,7 +548,7 @@ void Ts__TRINITY_SHOT_EFFECT__exec_move(W1811Homer* o) asm("Ts__TRINITY_SHOT_EFF
 void Ts__TRINITY_SHOT_EFFECT__exec_move(W1811Homer* o) {
     if ((o->flags & 1) == 1) {
         o->dir = YS__TARGET__get_pos(&o->tgt) - o->pos;
-        o->vel = func_0017d348(&o->vel, &o->dir, o->turn);
+        o->vel = ys_math_rotation_between(&o->vel, &o->dir, o->turn);
     }
     o->pos += o->vel * o->spd * D_00349e10;
 }
@@ -770,7 +770,7 @@ void func_002eda30(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002eda40 (was src/anon/batch_w59.cpp)
 namespace n002eda40 {
-void wtarget_002eda40(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002eda40jjjj");
+void timer_countdown_signal151(u32 a, u32 b, u32 c, u32 d) asm("_Z25timer_countdown_signal151jjjj");
 // 0x002c1aa0: definition moved into src/anon/unit_002c10e0.cpp
 
 // --- 002eda40
@@ -778,8 +778,8 @@ void wtarget_002eda40(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002eda40jjjj"
 extern f32 D_00349e10 asm("D_00349e10");
 void YS__SIGNAL__Call(u32, u32) asm("YS__SIGNAL__Call");
 /*TARGET 002eda40*/
-void wtarget_002eda40(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002eda40jjjj");
-void wtarget_002eda40(u32 a, u32 b, u32 c, u32 d) {
+void timer_countdown_signal151(u32 a, u32 b, u32 c, u32 d) asm("_Z25timer_countdown_signal151jjjj");
+void timer_countdown_signal151(u32 a, u32 b, u32 c, u32 d) {
     f32* p = (f32*)a;
     if (0.0f < *p) {
         *p = *p - D_00349e10;
@@ -844,7 +844,7 @@ void Ts__SKATEBOARDSCORE__Start(void) {
 
 // 002edb90 (was src/anon/tiny_wrappers_imp.cpp)
 namespace n002edb90 {
-u32 func_002eda40(u32, u32, u32, u32) asm("_Z13func_002eda40jjjj");
+u32 timer_countdown_signal151(u32, u32, u32, u32) asm("_Z25timer_countdown_signal151jjjj");
 /*TARGET 002edb90*/
 u32 Ts__SKATEBOARDSCORE__ExecTask(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29Ts__SKATEBOARDSCORE__ExecTaskjjjj");
 extern u32 D_003637d0_c asm("D_003637d0");
@@ -852,7 +852,7 @@ u32 Ts__SKATEBOARDSCORE__ExecTask(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r5 = r4;
     r4 = D_003637d0_c;
-    return func_002eda40(r4, r5, r6, r7);
+    return timer_countdown_signal151(r4, r5, r6, r7);
 }
 }  // namespace n002edb90
 
@@ -1257,10 +1257,10 @@ extern u8 D_003637e0[] asm("D_003637e0");
 /*TARGET 002ee380*/
 // 0x001c3b20: definition moved into src/anon/unit_001c2b58.cpp
 
-void func_002ee380(W1767Node* n) asm("func_002ee380");
+void menu__Window__dtor(W1767Node* n) asm("menu__Window__dtor");
 // 0x001c3b20: definition moved into src/anon/unit_001c2b58.cpp
 
-void func_002ee380(W1767Node* n) {
+void menu__Window__dtor(W1767Node* n) {
     W1767Node* prev;
     W1767Node* c;
     n->vt = D_00363808;
@@ -1377,17 +1377,17 @@ u32 func_002ee530(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002ee540 {
 struct W1669Pair { u32 a, b; };
 extern W1669Pair D_01e2c080 asm("D_01e2c080");
-void wtarget_002ee540(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_002ee540jjjj");
+void menu_window_list_static_init(u32 a0, u32 a1, u32, u32) asm("_Z28menu_window_list_static_initjjjj");
 /*TARGET 002ee540*/
-void wtarget_002ee540(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_002ee540jjjj");
-void wtarget_002ee540(u32 a0, u32 a1, u32, u32) {
+void menu_window_list_static_init(u32 a0, u32 a1, u32, u32) asm("_Z28menu_window_list_static_initjjjj");
+void menu_window_list_static_init(u32 a0, u32 a1, u32, u32) {
     if (a1 == 0xffff && a0 == 1) { D_01e2c080.b = 0; D_01e2c080.a = 0; }
 }
 }  // namespace n002ee540
 
 // 002ee568 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002ee568 {
-u32 func_002ee540(u32, u32, u32, u32) asm("_Z13func_002ee540jjjj");
+u32 menu_window_list_static_init(u32, u32, u32, u32) asm("_Z28menu_window_list_static_initjjjj");
 /*TARGET 002ee568*/
 // 002ead78: moved to src/anon/unit_002eaa68.cpp
 
@@ -1419,7 +1419,7 @@ u32 unit_002ecdb0__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_002
 // 002ecd58: moved to src/anon/unit_002ec5f8.cpp
 
 u32 unit_002ecdb0__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002ee540(0x00000001u, 0x0000ffffu, a2, a3);
+    return menu_window_list_static_init(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n002ee568
 

@@ -24,10 +24,10 @@ struct A15eba8 { AV15eba8* vt; };
 
 extern "C" {
 extern A15eba8* D_0034c738;
-void func_0015f288();
+void dk__Map__changeColorEnable();
 void dk__BgObj__init(u8*, u8*);
 void dk__Octree__create(u8*, u8*, u8, u64);
-void func_0015f8d8(void*, s32, V15eba8*, V15eba8*, V15eba8*, s32, s32);
+void dk__Sky__Sky(void*, s32, V15eba8*, V15eba8*, V15eba8*, s32, s32);
 void dk__ObjEntry__create(s32, u64);
 u32 dk__MapFile__getPaxAddress(u8*) asm("_ZN2dk7MapFile13getPaxAddressEv");
 void ryj__PAX__init(void*, u32) asm("_Z14ryj__PAX__initjjjj");
@@ -35,12 +35,12 @@ void ryj__PAX__start_group(void*, s32, s32, s32, s32, s32);
 s32 func_001de568(void*) asm("_ZN3ryj3PAX11ThisIsValidEPS0_");
 void ryj__PAX__ensure(void*);
 void dk__Octree__destroy(void);
-void func_00143060(void);
-void func_001538d8(u8);
+void dk__Octree__disableGroup(void);
+void pointlight_set_flag_by_id(u8);
 void dk__ObjEntry__hide(u32);
 void ryj__PAX__kill_group(void*, u32);
-void func_00143110(u32);
-void func_00153948(u8);
+void dk__Octree__enableGroup(u32);
+void pointlight_clear_flag_by_id(u8);
 void dk__ObjEntry__show(u32);
 u32 func_00143318(u32);
 void kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32, f32) asm("_Z36kn__ModelObj__setAnimationSpeedRatiojjjj");
@@ -48,7 +48,7 @@ void dk__BgObj__setAnimationSpeedRatioAll(u32, f32);
 
 void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
 {
-    func_0015f288();
+    dk__Map__changeColorEnable();
     D_0034c710 = mask;
     dk__BgObj__init(x, o);
     dk__Octree__create(o, x, flag, mask);
@@ -61,7 +61,7 @@ void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
     if (n0 == 1) {
         void* p = D_0034c738->vt->alloc(D_0034c738, 752, __builtin_return_address(0));
         V15eba8 ta(a), tb(b), tc(c);
-        func_0015f8d8(p, 0, &ta, &tb, &tc, 0, 0);
+        dk__Sky__Sky(p, 0, &ta, &tb, &tc, 0, 0);
         made = 1;
     }
     s32 n1 = *(s32*)(o + 0x70);
@@ -69,7 +69,7 @@ void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
         void* p = D_0034c738->vt->alloc(D_0034c738, 752, __builtin_return_address(0));
         V15eba8 tc, tb, ta;
         ta.Set15eba8(a); tb.Set15eba8(b); tc.Set15eba8(c);
-        func_0015f8d8(p, made, &ta, &tb, &tc, made, 1);
+        dk__Sky__Sky(p, made, &ta, &tb, &tc, made, 1);
     }
     dk__ObjEntry__create(n0 + n1, mask);
     D_0034c70c = 0;
@@ -99,8 +99,8 @@ namespace dk {
 void Map::setHideGroup(u32 g)
 {
     D_0034c710 = ~(1ULL << g) & D_0034c710;
-    func_00143060();
-    func_001538d8(g);
+    dk__Octree__disableGroup();
+    pointlight_set_flag_by_id(g);
     dk__ObjEntry__hide(g);
     if (D_0034c70c == 1) ryj__PAX__kill_group(&D_0034c6f0, g);
 }
@@ -108,8 +108,8 @@ void Map::setHideGroup(u32 g)
 void Map::setVisibleGroup(u32 g)
 {
     D_0034c710 = (1ULL << g) | D_0034c710;
-    func_00143110(g);
-    func_00153948(g);
+    dk__Octree__enableGroup(g);
+    pointlight_clear_flag_by_id(g);
     dk__ObjEntry__show(g);
     if (D_0034c70c == 1) ryj__PAX__start_group(&D_0034c6f0, g, 1, 2, 0, 0);
 }
@@ -143,8 +143,8 @@ struct Fog : Rgba {
     f32 near, far, min, max;
     inline void update();
 };
-s32 func_0015f268(void) asm("func_0015f268");
-void func_0015cb18(u8*, u8*, u8*, u8*) asm("func_0015cb18");
+s32 dk__Map__isChangeColorDisable(void) asm("dk__Map__isChangeColorDisable");
+void mapcolor_get_saved_rgba(u8*, u8*, u8*, u8*) asm("mapcolor_get_saved_rgba");
 void set_global_rgba(u8, u8, u8, u8) asm("set_global_rgba");
 void func_0015c4b8(void) asm("func_0015c4b8");
 Fog* func_0015cc60(void) asm("func_0015cc60");
@@ -182,7 +182,7 @@ void dk__Map__setColor(u8 r, u8 g, u8 b)
 {
     Rgba c;
     Rgba m;
-    if (func_0015f268()) return;
+    if (dk__Map__isChangeColorDisable()) return;
     s32 alpha = 0x80;
     m.r = r;
     m.g = g;
@@ -192,7 +192,7 @@ void dk__Map__setColor(u8 r, u8 g, u8 b)
     fr = r * 0.0078125f;
     fg = g * 0.0078125f;
     f32 fb = b * 0.0078125f;
-    func_0015cb18(&c.r, &c.g, &c.b, &c.a);
+    mapcolor_get_saved_rgba(&c.r, &c.g, &c.b, &c.a);
     c.r = (c.r * m.r) >> 7;
     c.g = (c.g * m.g) >> 7;
     c.b = (c.b * m.b) >> 7;

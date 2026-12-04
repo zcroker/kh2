@@ -79,9 +79,9 @@ s32 func_001c8b48(void) asm("func_001c8b48");
 s32 type_is_2_or_25(void) asm("type_is_2_or_25");
 s32 func_001c8ab0(void) asm("func_001c8ab0");
 void func_001d1408(W93Pl*) asm("func_001d1408");
-void func_001af328(W93Pl*) asm("func_001af328");
-void func_001af360(W93Pl*) asm("func_001af360");
-void func_001af290(W93Pl*) asm("func_001af290");
+void gameover_create_mode2(W93Pl*) asm("gameover_create_mode2");
+void gameover_create_mode3(W93Pl*) asm("gameover_create_mode3");
+void gameover_create(W93Pl*) asm("gameover_create");
 static inline bool W93Dead(W93Pl* p) { return p->state == 12; }
 void func_001d0d60(W93Pl* p) asm("func_001d0d60");
 void func_001d0d60(W93Pl* p)
@@ -104,12 +104,12 @@ void func_001d0d60(W93Pl* p)
     if (func_001c8b48()) {
         if (W93Dead(p)) { YS__CHANGEFORM__Dead(p); return; }
         func_001d0eb8(p);
-        func_001af328(p);
+        gameover_create_mode2(p);
         return;
     }
     if (type_is_2_or_25()) {                    
         func_001d0eb8(p);
-        func_001af360(p);
+        gameover_create_mode3(p);
         return;
     }
     if (YS__PLAYER__is_changing(p) || W93Dead(p)) {
@@ -118,7 +118,7 @@ void func_001d0d60(W93Pl* p)
     }
     if (func_001c8ab0() == 2) func_001d1408(p);
     func_001d0eb8(p);
-    func_001af290(p);
+    gameover_create(p);
 }
 }  // namespace n001d0d60
 

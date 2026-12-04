@@ -34,7 +34,7 @@ void func_00106ac8(u8*);
 void func_001a9350(u8*);
 void func_00106420(u8*);
 void kn__ModelObj__playAnimation(s32, f32);
-void func_0011c4e8(s32, void*, s32, s32, s32, s32, f32);
+void kn__ModelObj__calcWithMatrix(s32, void*, s32, s32, s32, s32, f32);
 void kn__ModelObj__drawImmediate(s32, void*, void*, void*, s32);
 void sceGsSyncPath(s32, s32);
 void kn__ModelObj__setTexanm(s32, s32);
@@ -142,7 +142,7 @@ s32 menu__ObjWidget__update(u8* p) {
     kn__ModelObj__playAnimation(*(s32*)(p + 68), t);
     f32 y = s->t;
     s32 x = (s32)s->src;
-    func_0011c4e8(*(s32*)(p + 68), p + 336, x, 0, 0, 0, y);
+    kn__ModelObj__calcWithMatrix(*(s32*)(p + 68), p + 336, x, 0, 0, 0, y);
     return 1;
 }
 

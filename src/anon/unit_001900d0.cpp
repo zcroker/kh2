@@ -951,8 +951,8 @@ struct B91658 { E91658 e[128]; s32 idx[128]; s32 n; };
 extern A91658 D_01c60d10[8] asm("D_01c60d10");
 extern B91658 D_01c60d50 asm("D_01c60d50");
 void func_00190128(E91658*) asm("func_00190128");
-void wtarget_00191658(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_00191658jjjj");
-void wtarget_00191658(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YS__TARGET__static_init_destruct(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32YS__TARGET__static_init_destructjjjj");
+void YS__TARGET__static_init_destruct(u32 a0, u32 a1, u32 a2, u32 a3) {
     if (a1 == 0xffff && a0 == 1) {
         A91658* p = D_01c60d10;
         for (s32 i = 7; i != -1; i--, p++) p->b = 0;
@@ -970,10 +970,10 @@ void wtarget_00191658(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00191738 from src/anon/tiny_wrappers_more.cpp
 namespace n00191738 {
-u32 func_00191658(u32, u32, u32, u32) asm("_Z13func_00191658jjjj");
+u32 YS__TARGET__static_init_destruct(u32, u32, u32, u32) asm("_Z32YS__TARGET__static_init_destructjjjj");
 u32 YS__TARGET__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__TARGET__static_initjjjj");
 u32 YS__TARGET__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00191658(0x00000001u, 0x0000ffffu, a2, a3);
+    return YS__TARGET__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n00191738
 

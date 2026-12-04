@@ -86,12 +86,12 @@ void func_001d1380(u8* p, u8* q) {
 
 // ---- 001d1408 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001d1408 {
-u32 func_001c8948(u32, u32, u32, u32) asm("_Z13func_001c8948jjjj");
+u32 YS__SUMMON__start_end_thread(u32, u32, u32, u32) asm("_Z28YS__SUMMON__start_end_threadjjjj");
 u32 func_001d1408(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d1408jjjj");
 u32 func_001d1408(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_001c8948(r4, r5, r6, r7);
+    r2 = YS__SUMMON__start_end_thread(r4, r5, r6, r7);
     r14 = *(u32*)((u32)r16 + (s32)(1164));
     r15 = (u32)((s32)0u + (1));
     *(u8*)((u32)r14 + (s32)(431)) = (u8)r15;

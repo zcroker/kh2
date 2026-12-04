@@ -6,7 +6,7 @@ u32 SOUND__silentBgSeOn(u32);
 void func_0014a4b0(void);
 void func_0015e038(void);
 void MOVIE__init(void);
-void func_002ef750(void);
+void movie_overlay_load(void);
 s32 func_002ef7b8(void);
 s32 func_0014a1f0(void);
 void func_00102448(u32, s32);
@@ -15,7 +15,7 @@ void ryj__EFFECT__StopTask(void);
 void dk__Octree__setSkipAll(void);
 void TASK__kill(u32, s32);
 s32 func_002ef7a0(s32, void*);
-void func_0014d910(s32);
+void gif_dma_send(s32);
 u64* func_00167f18(s32);
 s32 func_00225e48(void);
 void func_00225e28(void);
@@ -45,7 +45,7 @@ void func_0022ba08(u32 a0, u32 a1) {
     func_0014a4b0();
     func_0015e038();
     MOVIE__init();
-    func_002ef750();
+    movie_overlay_load();
     while (1) {
         if (func_002ef7b8() != 0) {
             break;
@@ -67,7 +67,7 @@ void func_0022ba88(u32 a0) {
     if (p == 0) {
         return;
     }
-    func_0014d910(p);
+    gif_dma_send(p);
     if (func_0014a1f0() == 0) {
         return;
     }

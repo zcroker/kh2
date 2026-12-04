@@ -2,25 +2,25 @@
 
 extern "C" {
 f32 kn__vrandf(f32);
-u32 func_001c8cd8(void);
+u32 YS__SUMMON__get_current_tink_msg(void);
 void kn__Genie__changeForm(u32, u32);
 void func_001391c8(u32, u32, u32);
-void func_0013b128(u32);
+void dk__COMMAND_DRAW__clearSlots(u32);
 u32 func_00140df0(u32);
-void func_00140e30(u32, u32);
+void dk__ObjCamera__loadPreset(u32, u32);
 void func_001a9350(u32);
 void func_0016c358(u32);
 f32 func_002f8ad0(f32, f32);
 u32 YS__OBJ__SearchByEntry(u32);
 void func_00188470(u32, u32, f32);
-void func_001d6a80(u32);
+void YS__INDICATION__release_lockon(u32);
 void YS__PARTY___OVR__dead(u32);
-void func_00180ce0(u32);
+void motion_release(u32);
 u8 YS__MOTION__dtor(u32);
 void YS__LIMIT__camera_start(u32, u32, f32, u32);
 void func_00191c30(f32);
 u8 YS__JUMPER__get_jump_area(u32, u32);
-void func_002f7e60(void);
+void sceCdBreak(void);
 void sif_wait(u32);
 void func_002f79c8(u32);
 void YS__OBJ__prepare_jump_height(u32);
@@ -78,7 +78,7 @@ void func_00119c88(u32 a0);  // 0x00119c88: definition moved into src/anon/unit_
 // Virtual call (slot 15) on the object at +20, forwarding the field at +260.
 void kn__ModelObj__showPart(u8* a0, u32 a1);  // 0x0011c7c8: definition moved into src/anon/unit_0011c128.cpp
 
-void func_0013b1a0(u32 a0);  // 0x0013b1a0: definition moved into src/anon/unit_0013a8b8.cpp
+void dk__COMMAND_DRAW__createObj(u32 a0);  // 0x0013b1a0: definition moved into src/anon/unit_0013a8b8.cpp
 
 // 001586b8: moved to src/harata/libdk/cannoncamera.cpp
 
@@ -110,7 +110,7 @@ void YS__trap_limit_camera_start(Args* a);  // 0x0018fde0: definition moved into
 
 u32 YS__EVENT__GetJumpArea(u32 a0);  // 0x001979d8: definition moved into src/anon/unit_00195d00.cpp
 
-void func_001ae650(void);  // 0x001ae650: definition moved into src/anon/unit_001ada38.cpp
+void cd_break_and_sync(void);  // 0x001ae650: definition moved into src/anon/unit_001ada38.cpp
 
 void YS__ACTION_CARPETJUMP__jump_height(u32 a0, u32 a1);  // 0x001b2c18: definition moved into src/anon/unit_001b2780.cpp
 
@@ -164,7 +164,7 @@ void func_00288610(void);  // 0x00288610: definition moved into src/anon/unit_00
 
 void SOUND__setSe(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2);  // 0x002ba3b8: definition moved into src/anon/unit_002b9ab8.cpp
 
-void func_002ba948(void);  // 0x002ba948: definition moved into src/anon/unit_002b9ab8.cpp
+void sound_bgm_fade_down_both(void);  // 0x002ba948: definition moved into src/anon/unit_002b9ab8.cpp
 
 void Ts__trap_skateboard_trick(Args* a);  // 0x002e8220: definition moved into src/anon/unit_002e7b10.cpp
 

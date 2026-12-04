@@ -140,8 +140,8 @@ namespace n001d9eb0 {
 extern u32 D_00352908 asm("D_00352908");
 void YS__STDOBJ__STDOBJ_base(void*, u32, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
 /*TARGET 001d9eb0*/
-void func_001d9eb0(u8* p, u32 a, u32 b) asm("func_001d9eb0");
-void func_001d9eb0(u8* p, u32 a, u32 b) {
+void YS__JIGSAWPIECE__JIGSAWPIECE_base(u8* p, u32 a, u32 b) asm("YS__JIGSAWPIECE__JIGSAWPIECE_base");
+void YS__JIGSAWPIECE__JIGSAWPIECE_base(u8* p, u32 a, u32 b) {
     YsJigsawPiece1d9* o = (YsJigsawPiece1d9*)p;
     YS__STDOBJ__STDOBJ_base(p, a, 10, b);
     o->jigsaw_entry = 0;
@@ -454,9 +454,9 @@ namespace n001da420 {
 
 struct KeyVal { u32 k, v; };
 /*TARGET 001da420*/
-u32 wtarget_001da420(u32, u32, u32, u32) asm("_Z16wtarget_001da420jjjj");
+u32 keyval_table_find(u32, u32, u32, u32) asm("_Z17keyval_table_findjjjj");
 // Looks up key in a zero-terminated {key, value} table at (*a)+28.
-u32 wtarget_001da420(u32 a, u32 key, u32, u32) {
+u32 keyval_table_find(u32 a, u32 key, u32, u32) {
     KeyVal* e = (KeyVal*)(*(u32*)a + 28);
     for (; e->v; e++)
         if (e->k == key) return e->v;
@@ -842,7 +842,7 @@ void gap_001db048(Obj1881* o, Src1881* s) {
 namespace n001db198 {
 // 0x001d59b0: definition moved into src/anon/unit_001d4f40.cpp
 
-s32 func_001db200(void*, s32) asm("func_001db200");
+s32 player_exists_and_can_control(void*, s32) asm("player_exists_and_can_control");
 s32 YS__ZONE__is_jump(void*) asm("YS__ZONE__is_jump");
 /*TARGET 001db198*/
 s32 func_001db198(void* p, s32 n) asm("func_001db198");
@@ -853,7 +853,7 @@ s32 func_001db198(void* p, s32 n) {
     case 1:
     case 2: {
         s32 r = 0;
-        if (func_001db200(p, n) && YS__ZONE__is_jump(p)) r = 1;
+        if (player_exists_and_can_control(p, n) && YS__ZONE__is_jump(p)) r = 1;
         return r;
     }
     }
@@ -871,8 +871,8 @@ extern "C" u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 
 extern u8 D_0034e948 asm("D_0034e948");
 /*TARGET 001db200*/
-u32 func_001db200() asm("_Z13func_001db200v");
-u32 func_001db200() {
+u32 player_exists_and_can_control() asm("_Z29player_exists_and_can_controlv");
+u32 player_exists_and_can_control() {
     u32 s0 = *(u32*)&D_0034e948;
     u32 s1 = 0;
     if (YS__OBJ__is_exist(s0) != 0) {
@@ -1047,8 +1047,8 @@ struct QM1770 {
 } __attribute__((aligned(16)));
 struct Ob1770 { u8 pad[16]; QM1770 m; f32 f50; };
 /*TARGET 001db510*/
-f32 func_001db510(Ob1770* o, const QV1770* p) asm("func_001db510");
-f32 func_001db510(Ob1770* o, const QV1770* p) {
+f32 YS__ZONE__get_box_ratio(Ob1770* o, const QV1770* p) asm("YS__ZONE__get_box_ratio");
+f32 YS__ZONE__get_box_ratio(Ob1770* o, const QV1770* p) {
     QV1770 v;
     v = *p;
     v.w = 1.0f;
@@ -1146,12 +1146,12 @@ struct W8009Pool {
     inline W8009Pool(W8009Al* a, s32 s, s32 c)
         : vt(D_00352a38), al(a), buf(a->vt->alloc(a, (s + 4) * c, 0)), end(buf + s * c), sz(s), cnt(c) {}
 };
-void func_001db850(W8009Pool*) asm("func_001db850");
+void index_pool_reset(W8009Pool*) asm("index_pool_reset");
 /*TARGET 001db688*/
 void func_001db688(W8009Pool* p, W8009Al* a, s32 sz, s32 cnt) asm("func_001db688");
 void func_001db688(W8009Pool* p, W8009Al* a, s32 sz, s32 cnt) {
     new (p) W8009Pool(a, sz, cnt);
-    func_001db850(p);
+    index_pool_reset(p);
 }
 }  // namespace n001db688
 
@@ -1172,12 +1172,12 @@ struct W8009Pool {
     inline W8009Pool(W8009Al* a, s32 s, s32 c)
         : vt(D_00352a38), al(a), buf(a->vt->alloc(a, (s + 4) * c, 0)), end(buf + s * c), sz(s), cnt(c) {}
 };
-void func_001db850(W8009Pool*) asm("func_001db850");
+void index_pool_reset(W8009Pool*) asm("index_pool_reset");
 /*TARGET 001db710*/
 void func_001db710(W8009Pool* p, W8009Al* a, s32 sz, s32 cnt) asm("func_001db710");
 void func_001db710(W8009Pool* p, W8009Al* a, s32 sz, s32 cnt) {
     new (p) W8009Pool(a, sz, cnt);
-    func_001db850(p);
+    index_pool_reset(p);
 }
 }  // namespace n001db710
 
@@ -1232,11 +1232,11 @@ namespace n001db850 {
 // 0x001d7e00: definition moved into src/anon/unit_001d7458.cpp
 
 // Fill the index table with 0..n-1 and reset the count.
-void func_001db850(u8* p) asm("func_001db850");
+void index_pool_reset(u8* p) asm("index_pool_reset");
 // 0x001d7e00: definition moved into src/anon/unit_001d7458.cpp
 
 // Fill the index table with 0..n-1 and reset the count.
-void func_001db850(u8* p) {
+void index_pool_reset(u8* p) {
     s32 i;
     IndexPool1d9* q = (IndexPool1d9*)p;
     for (i = 0; i < q->capacity; i++) q->indices[i] = i;
@@ -1268,8 +1268,8 @@ s32 YS__SIZEBLOCK__alloc(s32* a0) {  // record_index_calc
 namespace n001db8b8 {
 struct W2029_Q { int a, b; int n; int base; u32* arr; u32 div; };
 /*TARGET 001db8b8*/
-void func_001db8b8(W2029_Q* q, int v) asm("func_001db8b8");
-void func_001db8b8(W2029_Q* q, int v) {
+void index_pool_free(W2029_Q* q, int v) asm("index_pool_free");
+void index_pool_free(W2029_Q* q, int v) {
     int n = q->n;
     u32 r = (u32)(v - q->base) / q->div;
     q->arr[n] = r;
@@ -1279,18 +1279,18 @@ void func_001db8b8(W2029_Q* q, int v) {
 
 // 001db8f8 (was src/anon/batch_w29.cpp)
 namespace n001db8f8 {
-void ctarget_001db8f8(u8* p, u32 a, u32 b, u32 c) asm("_Z16ctarget_001db8f8jjjj");
-void func_001c23a8(u8*, u32, u32, u32, u32, u32, u32) asm("func_001c23a8");
+void YS__CROWDOBJ__CROWDOBJ_base(u8* p, u32 a, u32 b, u32 c) asm("_Z27YS__CROWDOBJ__CROWDOBJ_basejjjj");
+void YS__MASSOBJ__MASSOBJ_base(u8*, u32, u32, u32, u32, u32, u32) asm("YS__MASSOBJ__MASSOBJ_base");
 extern u8 D_00352a78[] asm("D_00352a78");
 /*TARGET 001db8f8*/
 // 0x001d9228: definition moved into src/anon/unit_001d7458.cpp
 
-void ctarget_001db8f8(u8* p, u32 a, u32 b, u32 c) asm("_Z16ctarget_001db8f8jjjj");
+void YS__CROWDOBJ__CROWDOBJ_base(u8* p, u32 a, u32 b, u32 c) asm("_Z27YS__CROWDOBJ__CROWDOBJ_basejjjj");
 // 0x001d9228: definition moved into src/anon/unit_001d7458.cpp
 
-void ctarget_001db8f8(u8* p, u32 a, u32 b, u32 c) {
+void YS__CROWDOBJ__CROWDOBJ_base(u8* p, u32 a, u32 b, u32 c) {
     YsCrowdObj1d9* o = (YsCrowdObj1d9*)p;
-    func_001c23a8(p, a, b, 0, 0, 96, c);
+    YS__MASSOBJ__MASSOBJ_base(p, a, b, 0, 0, 96, c);
     o->flags_588 |= 0x10000000;
     o->child_count = 0;
     o->vtbl = D_00352a78;
@@ -1299,7 +1299,7 @@ void ctarget_001db8f8(u8* p, u32 a, u32 b, u32 c) {
 
 // 001db950 (was src/anon/batch_w30.cpp)
 namespace n001db950 {
-void func_001c23a8(void*, u32, u32, u32, u32, u32, u32) asm("func_001c23a8");
+void YS__MASSOBJ__MASSOBJ_base(void*, u32, u32, u32, u32, u32, u32) asm("YS__MASSOBJ__MASSOBJ_base");
 extern u8 D_00352a78[] asm("D_00352a78");
 /*TARGET 001db950*/
 // 0x001d4ef0: definition moved into src/anon/unit_001d3c08.cpp
@@ -1309,7 +1309,7 @@ void YS__CROWDOBJ__CROWDOBJ(u8* p, u32 a, u32 b, u32 c) asm("YS__CROWDOBJ__CROWD
 
 void YS__CROWDOBJ__CROWDOBJ(u8* p, u32 a, u32 b, u32 c) {
     YsCrowdObj1d9* o = (YsCrowdObj1d9*)p;
-    func_001c23a8(p, a, b, 0, 0, 96, c);
+    YS__MASSOBJ__MASSOBJ_base(p, a, b, 0, 0, 96, c);
     o->child_count = 0;
     o->flags_588 |= 0x10000000;
     o->vtbl = D_00352a78;

@@ -177,8 +177,8 @@ void dk__WM_OBJ__show_obj(u32 a0) {
 namespace n002c5658 {
 void func_001dc978(void*, f32) asm("_ZN3ryj6EFFECT12fadeout_killEf");
 void* ryj__PAX__start(u32, u32, s32, s32, s32, void*) asm("ryj__PAX__start");
-void func_002c5658(u8* p, u32 a, u32 b) asm("func_002c5658");
-void func_002c5658(u8* p, u32 a, u32 b) {
+void wm_obj_start_effect(u8* p, u32 a, u32 b) asm("wm_obj_start_effect");
+void wm_obj_start_effect(u8* p, u32 a, u32 b) {
     WmObj* o = (WmObj*)p;
     if (o->effect) func_001dc978((void*)o->effect, 10.0f);
     o->effect = (u32)ryj__PAX__start(a, b, 0, 1, 0x9c41, p);
@@ -236,12 +236,12 @@ u8* func_002c5710(u8* e, u32 a, f32 f) {
 
 // 002c57d8 (gap, C2 copy of 002c5850) and 002c5850 (from src/anon/batch_w43.cpp)
 namespace n002c5850 {
-void func_00177dc8(void*, u32, s32, u32, u32) asm("func_00177dc8");
+void YS__PLAYER__ctor_b(void*, u32, s32, u32, u32) asm("YS__PLAYER__ctor_b");
 extern void* D_00361d00[] asm("D_00361d00");
 void YS__FIELD_COMMAND__set_minigame(u32, s32, s32) asm("YS__FIELD_COMMAND__set_minigame");
 void func_002c57d8(u8* p, u32 a, u32 b, u32 c) asm("func_002c57d8");
 void func_002c57d8(u8* p, u32 a, u32 b, u32 c) {
-    func_00177dc8(p, a, 11, b, c);
+    YS__PLAYER__ctor_b(p, a, 11, b, c);
     WmPlayer* q = (WmPlayer*)p;
     q->vt = D_00361d00;
     q->flags_588 |= 0x20000000;
@@ -254,7 +254,7 @@ void func_002c57d8(u8* p, u32 a, u32 b, u32 c) {
 }
 void worldmap__Player__ctor(u8* p, u32 a, u32 b, u32 c) asm("worldmap__Player__ctor");
 void worldmap__Player__ctor(u8* p, u32 a, u32 b, u32 c) {
-    func_00177dc8(p, a, 11, b, c);
+    YS__PLAYER__ctor_b(p, a, 11, b, c);
     WmPlayer* q = (WmPlayer*)p;
     q->vt = D_00361d00;
     q->flags_588 |= 0x20000000;
@@ -320,13 +320,13 @@ void func_002c5980(u8* p) {
 // 002c5a08 (gap): vtable slot after 002c5980.
 namespace n002c5a08 {
 void YS__PLAYER___OVR_post_exec(u8*) asm("_Z26YS__PLAYER___OVR_post_execjjjj");
-void func_002f1940(u8*) asm("func_002f1940");
+void ryj_effect_slot_clear_if_dead(u8*) asm("ryj_effect_slot_clear_if_dead");
 u32 func_001849b8(u8*) asm("_ZN2YS3OBJ10get_groundEv");
 void worldmap__Player__checkDark(u8*, u32) asm("worldmap__Player__checkDark");
 void func_002c5a08(u8* p) asm("func_002c5a08");
 void func_002c5a08(u8* p) {
     YS__PLAYER___OVR_post_exec(p);
-    func_002f1940((u8*)&((WmPlayer*)p)->dash_effect);
+    ryj_effect_slot_clear_if_dead((u8*)&((WmPlayer*)p)->dash_effect);
     worldmap__Player__checkDark(p, func_001849b8(p));
 }
 }  // namespace n002c5a08
@@ -336,7 +336,7 @@ namespace n002c5a48 {
 struct S5a48b { u8 pad[4]; u8 v; };
 struct S5a48 { u8 pad[0x588]; s32 a; u32 b; u8 pad2[0xaf8-0x590]; S5a48b* p; };
 s32 YS__OBJ__is_exist(S5a48*) asm("YS__OBJ__is_exist");
-s32 func_002bfdf8() asm("func_002bfdf8");
+s32 worldmap__Event__isActive() asm("worldmap__Event__isActive");
 s32 func_002c1b48(S5a48*) asm("func_002c1b48");
 void dk__WM_LANDING_INFO__start(s32) asm("dk__WM_LANDING_INFO__start");
 void func_002c8648() asm("func_002c8648");
@@ -344,7 +344,7 @@ void dk__WM_GLANDING_INFO__start(s32) asm("dk__WM_GLANDING_INFO__start");
 void func_002ca0a8() asm("func_002ca0a8");
 void func_002c5a48(void* self, S5a48* o) asm("func_002c5a48");
 void func_002c5a48(void* self, S5a48* o) {
-    if (func_002bfdf8() != 0) return;
+    if (worldmap__Event__isActive() != 0) return;
     s32 s1 = -1;
     s32 s2 = -1;
     if (YS__OBJ__is_exist(o) != 0) {

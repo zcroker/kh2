@@ -44,7 +44,7 @@ void func_00242790(void) asm("func_00242790");
 void func_002427c0(void) asm("func_002427c0");
 void func_00102b68(void) asm("func_00102b68");
 void func_001384a0(s32) asm("func_001384a0");
-void func_002ef7f0(s32) asm("func_002ef7f0");
+void movie_sound_pause_request(s32) asm("movie_sound_pause_request");
 extern "C" u8 D_0035f06a;
 void func_002582f8(void) asm("func_002582f8");
 void func_002582f8(void) {
@@ -72,7 +72,7 @@ void func_002582f8(void) {
     D_0035f06b = 0;
     func_001384a0(0);
     D_0035f068 = 0;
-    func_002ef7f0(0);
+    movie_sound_pause_request(0);
 }
 }  // namespace
 

@@ -342,18 +342,18 @@ void kn__Projection__set(P106d40* o, f32 p0, f32 p1, f32 p2, f32 p3, f32 p4, f32
 
 // ---- 00106de8 (from src/anon/batch_w98.cpp)
 namespace n00106de8 {
-f32 func_002f8a18(f32) asm("func_002f8a18");
+f32 tanf(f32) asm("tanf");
 f32 atanf(f32) asm("atanf");
 struct Proj106 { u8 pad[64]; f32 dist; f32 fovx; f32 fovy; f32 w; f32 h; };
 void kn__Projection__setFOV(Proj106* p, s32 vert, f32 fov) asm("kn__Projection__setFOV");
 void kn__Projection__setFOV(Proj106* p, s32 vert, f32 fov) {
     if (!vert) {
-        f32 d = 512.0f / p->w * 0.5f / func_002f8a18(fov * 0.5f);
+        f32 d = 512.0f / p->w * 0.5f / tanf(fov * 0.5f);
         p->fovx = fov;
         p->dist = d;
         p->fovy = atanf(416.0f / p->h * 0.5f / d) * 2;
     } else {
-        f32 d = 416.0f / p->h * 0.5f / func_002f8a18(fov * 0.5f);
+        f32 d = 416.0f / p->h * 0.5f / tanf(fov * 0.5f);
         p->dist = d;
         f32 r = atanf(512.0f / p->w * 0.5f / d) * 2;
         p->fovy = fov;
@@ -371,13 +371,13 @@ f32 Projection::getFOV(WorH a1) const {
 
 // ---- 00106f40 (from src/anon/batch_w235.cpp)
 namespace n00106f40 {
-f32 func_002f8a18(f32) asm("func_002f8a18");
+f32 tanf(f32) asm("tanf");
 f32 atanf(f32) asm("atanf");
 struct W235A { u8 p[76]; f32 w; f32 h; };
 f32 kn__Projection__fovXToFovY(W235A* o, f32 x) asm("kn__Projection__fovXToFovY");
 f32 kn__Projection__fovXToFovY(W235A* o, f32 x) {
     f32 a = 512.0f / o->w;
-    f32 t = func_002f8a18(x * 0.5f);
+    f32 t = tanf(x * 0.5f);
     a = a * 0.5f;
     a = a / t;
     f32 b = 416.0f / o->h;

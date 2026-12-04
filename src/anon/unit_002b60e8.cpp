@@ -120,7 +120,7 @@ s32 func_002b6298(u32 a) {
 // 002b6338 (was src/anon/batch_w36.cpp)
 namespace n002b6338 {
 u32 func_00192048(u32) asm("func_00192048");
-void func_00192e50(u32, u32, u32, u32) asm("func_00192e50");
+void message_format(u32, u32, u32, u32) asm("message_format");
 /*TARGET 002b6338*/
 // 0x002b1660: definition moved into src/anon/unit_002b0950.cpp
 
@@ -130,7 +130,7 @@ void hash_with_seed_choice(u32 a, u32 b, u32 c, u32 d) asm("hash_with_seed_choic
 void hash_with_seed_choice(u32 a, u32 b, u32 c, u32 d) {  // hash_with_seed_choice
     u32 id = !d ? 0xb7d4 : 0xb7d5;
     u32 x = func_00192048(c);
-    func_00192e50(x, a, b, func_00192048(id));
+    message_format(x, a, b, func_00192048(id));
 }
 }  // namespace n002b6338
 

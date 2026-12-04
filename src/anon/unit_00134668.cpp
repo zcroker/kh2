@@ -39,7 +39,7 @@ extern "C" {
 LIGHT D_00347cc0;                                   // shadow light
 FVector D_00347ce0(0.3f, 0.3f, 0.3f, 1.0f);         // ambient colour
 
-// 0x1345c0: byte-identical twin of func_00134668 (the C2/C1 pair of the LIGHTSET constructor; own 1.0f literal)
+// 0x1345c0: byte-identical twin of LIGHTSET__init (the C2/C1 pair of the LIGHTSET constructor; own 1.0f literal)
 void func_001345c0(LIGHTSET* o) {
     FVector* b = &o->dir[1]; FVector* c = &o->dir[2]; FVector* d = &o->col[0]; FVector* e = &o->col[1]; FVector* f = &o->col[2]; FVector* g = &o->amb;
     o->dir[0].Zero();
@@ -54,7 +54,7 @@ void func_001345c0(LIGHTSET* o) {
     *g = D_00347ce0;
 }
 
-void func_00134668(LIGHTSET* o) {
+void LIGHTSET__init(LIGHTSET* o) {
     FVector* b = &o->dir[1]; FVector* c = &o->dir[2]; FVector* d = &o->col[0]; FVector* e = &o->col[1]; FVector* f = &o->col[2]; FVector* g = &o->amb;
     o->dir[0].Zero();
     b->Zero();
@@ -107,11 +107,11 @@ static inline f32 Normalize_w2050a(FVector* v)
     return r;
 }
 extern "C" {
-void func_00134d78(LIGHT*, FVector*);
-void func_00134db0(LIGHT*, FVector*);
-void func_00135670(FVector*);
+void LIGHT__getPos(LIGHT*, FVector*);
+void LIGHT__getColor(LIGHT*, FVector*);
+void light_get_ambient(FVector*);
 
-void func_00134730(LIGHTSET* self, const FMatrixC& src, LIGHT* a, LIGHT* b, LIGHT* c)
+void LIGHTSET__build(LIGHTSET* self, const FMatrixC& src, LIGHT* a, LIGHT* b, LIGHT* c)
 {
     FMatrixC m(src);
     FVector v;
@@ -125,7 +125,7 @@ void func_00134730(LIGHTSET* self, const FMatrixC& src, LIGHT* a, LIGHT* b, LIGH
     Inverse_w2050a(&m);
     for (s32 i = 0; i < 3; i++) {
         if (n[i]) {
-            func_00134d78(n[i], &v);
+            LIGHT__getPos(n[i], &v);
             ApplyPoint_w2050a(&t, &m, &v);
             t.y = -t.y;
             t.z = -t.z;
@@ -135,12 +135,12 @@ void func_00134730(LIGHTSET* self, const FMatrixC& src, LIGHT* a, LIGHT* b, LIGH
             *(f32*)((u8*)self + o) = t.x;
             *(f32*)((u8*)a1 + o) = t.y;
             *(f32*)((u8*)a2 + o) = t.z;
-            func_00134db0(n[i], &self->col[i]);
+            LIGHT__getColor(n[i], &self->col[i]);
         } else {
             Zero_w2050a(&self->col[i]);
         }
     }
-    func_00135670(&self->amb);
+    light_get_ambient(&self->amb);
 }
 }
 
@@ -234,7 +234,7 @@ struct W78Mtx {
 extern "C" {
 W78Vec* forward_sub24_to_133848(u32, s32, u32, u32);  // forward_sub24_to_133848
 
-void func_00134c00(W78Vec* v, u32 a) {
+void LIGHTSET__addPacket(W78Vec* v, u32 a) {
     W78Vec* d = forward_sub24_to_133848(a, 3, 0x01000101, 0x6c034005);  // forward_sub24_to_133848
     d[0] = v[0];
     d[1] = v[1];
@@ -259,11 +259,11 @@ LIGHT::LIGHT() {
 LIGHT::~LIGHT() {}
 
 extern "C" {
-void func_00134d60(LIGHT* l, const FVector* v) { l->pos = *v; }
-void func_00134d78(LIGHT* l, FVector* v) { *v = l->pos; }
+void LIGHT__setPos(LIGHT* l, const FVector* v) { l->pos = *v; }
+void LIGHT__getPos(LIGHT* l, FVector* v) { *v = l->pos; }
 void func_00134d90(LIGHT* l, const FVector* v) { l->color = *v; }
-void func_00134db0(LIGHT* l, FVector* v) { *v = l->color; }
-void func_00134dd0(LIGHT* l, const FMatrixC& m, LIGHTSET* s) { func_00134730(s, m, l, 0, 0); }
+void LIGHT__getColor(LIGHT* l, FVector* v) { *v = l->color; }
+void LIGHT__makeLightSet(LIGHT* l, const FMatrixC& m, LIGHTSET* s) { LIGHTSET__build(s, m, l, 0, 0); }
 }
 
 // ---- 0x134df8: shadow camera
@@ -450,7 +450,7 @@ void gm__CONVERT__CreateModel(V* pos, V* pts, M* view, M* tex, s32 mode) {
     *tex = s * p * m;
 }
 
-LIGHT* func_00135640(void) { return &D_00347cc0; }
+LIGHT* light_get_default(void) { return &D_00347cc0; }
 void func_00135650(const FVector* v) { D_00347ce0 = *v; }
-void func_00135670(FVector* v) { *v = D_00347ce0; }
+void light_get_ambient(FVector* v) { *v = D_00347ce0; }
 }

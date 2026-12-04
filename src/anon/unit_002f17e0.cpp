@@ -60,7 +60,7 @@ void YS__SINGLETON_EFFECT__start_bind(u32* slot, u32 a1, u32 a2) {
 
 void func_002f1990(u32* slot);
 
-void func_002f1940(u32* slot) {
+void ryj_effect_slot_clear_if_dead(u32* slot) {
     if (*slot && !ryj_EFFECT_is_alive(*slot)) func_002f1990(slot);
 }
 

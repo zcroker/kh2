@@ -49,7 +49,7 @@ u32 func_00170320(...);
 
 u32 func_00170c00(...);
 
-void func_0013f050(u32);
+void dk__JumpEffect__outByType(u32);
 
 u32 func_00103b38(...);
 
@@ -126,7 +126,7 @@ extern u32 D_0033cc68;
 
 extern u32 D_00340ea8;
 
-void func_00134490();
+void kn__Vif1__addFlushTag();
 
 extern u8 D_0033cc84;
 
@@ -226,7 +226,7 @@ void kn__TEXAnmWork__setDefaultSequence(u32 a0, u32 a1);
 
 void kn__TEXAnmWork__resetDefaultSequence(u32 a0);
 
-void func_0011ecc8();
+void kn__ModelObj__removeProperty();
 
 u32 memcpy(u32 a0, u32 a1, u32 a2);
 
@@ -254,7 +254,7 @@ u32 kn__MotionPrototype0__getCnsPos(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 
 
 u32 kn__Chunk__getTag(u32 a0);
 
-u8* func_00132c68(u32 a0, u32 a1);
+u8* kn__TEXAnmWork__getChunkData(u32 a0, u32 a1);
 
 s32 kn__TEXAnmWork__getSequenceNo(u32 a0, u32 a1, u32 a2);
 
@@ -262,11 +262,11 @@ u32 func_001336f8(u32 a0);
 
 void forward_sub24_to_1338e8(u32 a0, u32 a1, u32 a2, u32 a3);
 
-void func_00133690(u32 a0);
+void kn__Vif1PacketBuffer__swapBuffer(u32 a0);
 
 u32 sceGsSyncPath(...);
 
-u32 func_00133d38(void);
+u32 vif1_dma_hw_reset(void);
 
 void sceDmaSend(u32 a0, u32 a1);
 
@@ -282,7 +282,7 @@ extern u32 D_00347cb0;
 
 void forward_sub24_to_133980(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
-void func_00133768(u32 a0);
+void kn__Vif1PacketBuffer__getFreeSize(u32 a0);
 
 extern u32 D_00347c88;
 
@@ -362,25 +362,25 @@ extern u8 D_00347ffc;
 
 void func_0013b258(u32 a0, u32 a1);
 
-void func_0013b570(void);
+void obj2d_push_manager0_if_menu(void);
 
 void dk__COMMAND_ONE__init(void);
 
 void dk__COMMAND_DRAW__COMMAND_DRAW(u32 a0);
 
-void func_0013b260(u32 a0, u32 a1);
+void dk__COMMAND_DRAW__setup(u32 a0, u32 a1);
 
 void dk__COMMAND_DRAW__off(void);
 
-void func_0013b5a8(void);
+void obj2d_pop_manager_if_menu(void);
 
 extern u32 D_003484a0;
 
 void dk__COMMAND_DRAW__create(u32 a0);
 
-void func_0013d2d0(u32 a0);
+void dk__COMMAND_DRAW__createBGSprite_2(u32 a0);
 
-void func_0013b1a0(u32 a0);
+void dk__COMMAND_DRAW__createObj(u32 a0);
 
 void dk__COMMAND_DRAW__on(void);
 
@@ -408,7 +408,7 @@ u32 func_00138c10(...);
 
 extern u32 D_00348578;
 
-void func_0013b838(u32 a0);
+void dk__COMMAND_DRAW__releaseSlotsFromStart(u32 a0);
 
 void dk__COMMAND_DRAW__resetBGskip(void);
 
@@ -455,9 +455,9 @@ u32 dk__JumpEffect__out(void);
 
 void dk__KeyHoleJumpEffect__out(void);
 
-u32 func_0013f378(void);
+u32 dk__FadeBlackJumpEffect__out(void);
 
-void func_0013f498(void);
+void dk__StopJumpEffect__out(void);
 
 u32 dk__JumpEffect__outInit(void);
 
@@ -476,11 +476,11 @@ u32 func_0013f1e8(void);
 
 u32 func_0013f2e0(void);
 
-u32 func_0013f330(void);
+u32 dk__FadeBlackJumpEffect__jumpEffectIn_task(void);
 
 u32 func_00140dc0(...);
 
-u32 func_00140ef8(u32);
+u32 dk__ObjCamera__reloadPreset(u32);
 
 u32 func_001069e8(void);
 
@@ -500,7 +500,7 @@ extern u32 D_00348810;
 
 extern u32 D_00348814;
 
-u32 func_00145c28(u32, u32);
+u32 dk__OctDrawFile__deactivateId(u32, u32);
 
 u32 clear_records_by_index(u32, u32);
 
@@ -514,13 +514,13 @@ extern f32 D_00349e10;
 
 u32 dk__OctDrawFile__clearObjDrawList(u32);
 
-u32 func_0011c4b0(u32);
+u32 kn__ModelObj__calc(u32);
 
 u32 kn__ModelObj__playAnimation(u32, f32);
 
 u32 dk__OctCollFile__getNormal(u32, u32, u32);
 
-u32 func_001471d8(u32, u32);
+u32 octdrawfile_draw_request_clear_flag4(u32, u32);
 
 extern u32 D_003a99f0[];
 
@@ -534,9 +534,9 @@ u32 func_001058e8(...);
 
 u32 dk__Clock__vCountToHMSMS(u32, u32, u32, u32, u32);
 
-u32 func_0014d8d0(u32);
+u32 gif_dma_send_sync(u32);
 
-u32 func_0031bd98(u32);
+u32 dk__TIMER__ctor(u32);
 
 u32 func_00150de0(u32, u32, u32, u32, u32, u32);
 
@@ -590,7 +590,7 @@ void YI__IMAGE__InitLoadImage(u32);
 
 u32 state_index_0_1_2(u32, u32);
 
-void func_00154af0(u32);
+void dk__GAUGE_ENEMY__start(u32);
 
 void dk__GAUGE_ENEMY__cure(u32, u32);
 
@@ -598,7 +598,7 @@ void dk__INFO_BASE__update(u32);
 
 void func_00138c40(u32, u32, u32) asm("_ZN2dk6Sprite6setPosEii");
 
-u32 func_00154950(u32);
+u32 dk__GAUGE_ENEMY__initBars(u32);
 
 u32 func_0013dda0(u32);
 
@@ -658,13 +658,13 @@ void dk__GAUGE_PLAYER__createCircle(u32, u32, u32);
 
 void dk__GAUGE_PLAYER__createBar(u32, u32, u32);
 
-u32 func_001b7e68(...);
+u32 qwbuf_alloc(...);
 
 void func_001b8010(u32, u32, u32, u32, u32);
 
 void func_001b80d8(u32);
 
-void func_001b7f30(u32);
+void cache_buff_handle_release(u32);
 
 void func_00158088();
 
@@ -674,13 +674,13 @@ void dk__Sprite__draw(u32);
 
 u32 func_00158290(u32);
 
-void func_001399c0(u32);
+void dk__Obj2D__localHideByOwner(u32);
 
-void func_00139948(u32);
+void dk__Obj2D__localShowGroup(u32);
 
-void func_001585e8(u32);
+void dk__CannonCamera__control(u32);
 
-void func_0013f828(u32);
+void dk__ObjCamera__setTargetFromObj(u32);
 
 void dk__ObjCamera__calcEyeTarget(u32, u32, u32);
 
@@ -708,9 +708,9 @@ void func_00139170();
 
 void YI__SEQUENCE__Draw(u32);
 
-extern void func_00143110(u32);
+extern void dk__Octree__enableGroup(u32);
 
-extern void func_00153948(u32);
+extern void pointlight_clear_flag_by_id(u32);
 
 extern void dk__ObjEntry__show(u32);
 
@@ -740,7 +740,7 @@ u32 YS__FILE__Init(u32);
 
 u32 pad_system_init();
 
-u32 func_001b13d8();
+u32 databuff_attach();
 
 u32 YS__OBJENTRY__Load();
 
@@ -766,7 +766,7 @@ u32 YS__MESSAGE__SysInit();
 
 u32 YS__JIGSAW__Init();
 
-u32 func_001b13f0();
+u32 databuff_detach();
 
 u32 func_00195738();
 
@@ -814,7 +814,7 @@ void YS__ACT__end(void*);
 
 void func_0016ce90(u32);
 
-u32 func_00180ce0(...);
+u32 motion_release(...);
 
 void func_001826c8(f32);
 
@@ -892,7 +892,7 @@ u32 func_001a75d8(u32, u32, u32);
 
 u32 func_001050d8(...);
 
-void func_001ad0f8(u32, u32, u32);
+void YS__WINDOW_BALLOON__ctor_dup(u32, u32, u32);
 
 void func_001ac7c8(u32, u32);
 
@@ -908,11 +908,11 @@ void YS__PLAYER_COMMAND__override_top(u32, u32, u32);
 
 extern u32 D_0034e948;
 
-u32 func_001bb9b0(u32);
+u32 YS__MISSION__info_flag_bit4(u32);
 
 void func_00180800(u32, u32);
 
-void func_00177540(u32);
+void YS__PARTY__leave_weapon(u32);
 
 u32 func_0016a020(...);
 
@@ -922,7 +922,7 @@ u32 YS__STDOBJ___OVR_initialize(...);
 
 extern "C" u32 func_001917c0(...) asm("_ZN2YS6STATUS12IsBattleModeEv");
 
-void func_00176a68(u32);
+void YS__PARTY__update_star(u32);
 
 void func_00176c68(u32);
 
@@ -1076,7 +1076,7 @@ struct Obj_001806f8 {
 
 void func_00180c38(void);
 
-void func_00180ef0(u32 a0);
+void motion_unlink_effects(u32 a0);
 
 u32 func_00181550(void);
 
@@ -1090,9 +1090,9 @@ extern u32 D_0034ecf4;
 
 u32 YS__AREADATA__SETINDEX__parse_code(u32 a0, u32 a1);
 
-void func_00199cd0(u32 a0);
+void unit_group_delete_objs(u32 a0);
 
-void func_00199998(u32 a0);
+void YS__UNIT_GROUP__operator_delete(u32 a0);
 
 u32 YS__OBJ__is_moved_xz(u32 a0);
 
@@ -1106,11 +1106,11 @@ void YS__OBJ___OVR_leave_req(u32 a0);
 
 void YS__UNIT_GROUP__dead_enemy(u32 a0, u32 a1);
 
-void func_00187868(u32 a0);
+void btlobj_dead_stop_all(u32 a0);
 
-u32 func_00187ab8(u32 a0, u32 a1);
+u32 YS__ACT__TABLE__search(u32 a0, u32 a1);
 
-void func_00187ef0(u32 a0, u32 a1);
+void YS__ACT__queue_push(u32 a0, u32 a1);
 
 void func_00187f90(u32 a0);
 
@@ -1124,17 +1124,17 @@ void YS__COLLISION_FLAG__clear(u32 a0);
 
 void func_0019f578(u32 a0);
 
-u32 func_0018be00(u32 a0, u32 a1);
+u32 npc_find_obj_ahead(u32 a0, u32 a1);
 
 u32 YS__NPC__check_friendship(u32 a0, u32 a1);
 
-void func_0018ba28(u32 a0, u32 a1);
+void npc_start_give_way(u32 a0, u32 a1);
 
 void func_0018c438(u32 a0);
 
-u32 func_0018c528(u32 a0);
+u32 npc_rtn_param_type_to_motion_id(u32 a0);
 
-u32 func_0018c490(u32 a0, u32 a1);
+u32 npc_rtn_action_motion_reached(u32 a0, u32 a1);
 
 void func_0018c480(u32 a0, u32 a1);
 
@@ -1164,7 +1164,7 @@ u32 YS__MESSAGE__each(u32 a0);
 
 u32 YS__FADE__exec(...);
 
-void func_001942b8(u32 a0);
+void obj_set_effect_colors(u32 a0);
 
 void YS__OBJ__exec_fade(u32 a0, f32 a1);
 
@@ -1212,7 +1212,7 @@ extern u8 D_01c60000[];
 
 u32 byte48_ge100();
 
-void func_0019ab80(u32 a0);
+void unit_group_dec_count(u32 a0);
 
 u32 YS__SIGNAL__Call(...);
 
@@ -1238,7 +1238,7 @@ u32 lockon_set_target(...);
 
 void func_002ba2e8(u32, u32);
 
-void func_0019d438(u32);
+void lockon_start_camera(u32);
 
 extern "C" u32 func_0016bff0(...) asm("_ZN2YS3OBJ10get_serialEv");
 
@@ -1299,7 +1299,7 @@ void func_001a11b0(u32 a0, u32 a1);
 
 u32 YS__SHEET__is_mpdrive(u32 a0);
 
-void func_001a1d50(u32 a0, f32 a1);
+void sheet_add_mpdrive_time(u32 a0, f32 a1);
 
 extern u32 D_00352130;
 
@@ -1307,7 +1307,7 @@ void func_001a1a50(u32 a0, u32 a1);
 
 u32 func_001a1c90(u32 a0, u32 a1, u32 a2);
 
-void func_0013dab0();
+void gauge_draw_on_set_flag();
 
 u32 YS__ITEM_TABLE__Get(...);
 
@@ -1411,15 +1411,15 @@ extern u8 D_01c94000[];
 
 void YS__FILE__ReadBack(u32 a0, u32 a1, u32 a2, u32 a3);
 
-u32 func_001ae308(u32 a0, u32 a1);
+u32 idx_table_find(u32 a0, u32 a1);
 
 extern u8 D_00350000[];
 
 u32 func_002f79c8(u32 a0);
 
-u32 func_002f6fa0(u32 a0, u32 a1);
+u32 cdvd_search_file_layer0(u32 a0, u32 a1);
 
-u32 func_002f7dc8();
+u32 sceCdGetError();
 
 void func_001ae690();
 
@@ -1499,7 +1499,7 @@ void YS__LIGHT__destroy(u32 a0);
 
 void YS__CHANGEFORM__dtor(u32 a0);
 
-void func_001c9b90();
+void YS__SACRIFICE__return_all();
 
 extern u32 D_00350448;
 
@@ -1524,7 +1524,7 @@ u32 func_001a8b68(u32 a0);
 
 u32 YS__ITEM__MakeMessage(...);
 
-u32 func_00192e50(...);
+u32 message_format(...);
 
 u32 func_001b77a8(u32 a0);
 
@@ -1536,15 +1536,15 @@ u32 func_00153310(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
 u32 func_001a36e0(...);
 
-u32 func_00153350(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
+u32 dk__LEVELUP_INFO__pushRequest(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
 u32 func_0018a218(u32 a0, u32 a1);
 
-void func_001b7f88();
+void qwbuf_sync_reset();
 
 extern u8 D_003511c3;
 
-void func_001b82d8(void* a0);
+void YS__LIBRETTO__make_filename(void* a0);
 
 extern u32 D_01d48cc0;
 
@@ -1615,7 +1615,7 @@ u32 func_00176e78(u32 a0, u32 a1, u32 a2);
 
 void YS__ITEM_EFFECT__ITEM_EFFECT(u32 a0, u32 a1, u32 a2, u32 a3);
 
-u32 func_001ba408(u32 a0);
+u32 YS__ITEM_EFFECT__exec(u32 a0);
 
 void func_001ba310(u32 a0);
 
@@ -1667,7 +1667,7 @@ u32 YS__COMMAND_MENU__add(...);
 
 void func_001bc778(u32 a0);
 
-u32 func_001bd668(...);
+u32 YS__PLAYER_COMMAND__close_all(...);
 
 u32 func_001818a0();
 
@@ -1762,7 +1762,7 @@ void Tz__Mg2DTron__CreateSeq(u32, u32, u32);
 
 extern u32 D_003521d0;
 
-void func_001d6a80(u32);
+void YS__INDICATION__release_lockon(u32);
 
 u32 func_001d14a0();
 
@@ -1774,7 +1774,7 @@ void YS__PLAYER___OVR_exec(u32);
 
 u32 get_data_1c7cc10();
 
-u32 func_001d1760();
+u32 YS__MISSION_GAUGE__is_past_warning();
 
 typedef void (*Cb)(u32);
 
@@ -1782,17 +1782,17 @@ u32 func_001d16f8(...);
 
 u32 YS__MATH__GetFigure(u32);
 
-u32 func_0014f8d0(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 dk__INFORMATION__openCounter(u32, u32, u32, u32, u32, u32, u32, u32);
 
 void func_00150610(u32);
 
-void func_001d1720(u32, u32);
+void YS__MISSION2D__send_signal(u32, u32);
 
 void func_001d17b0(u32, u32);
 
 void YS__MISSION_GAUGE__destroy(u32);
 
-u32 func_0014fa48(u32, u32, u32, u32, u32, f32);
+u32 dk__INFORMATION__openMissionGauge(u32, u32, u32, u32, u32, f32);
 
 u32 YS__LIMIT_TABLE__get_filename(u32 a0);
 
@@ -1820,17 +1820,17 @@ void YS__WORLDFLAG__Set(u32 a0);
 
 u32 YS__LINK_FLAG__is_ok(u32 a0);
 
-u32 func_001d5bb8();
+u32 YS__FORM_LEVEL__count_forms_plus2();
 
-u32 func_001d5b78(u32 a0, u32 a1);
+u32 YS__FORM_LEVEL__find_entry(u32 a0, u32 a1);
 
 void YS__FORM_LEVEL__AddExp(u32 a0, u32 a1);
 
 u32 YS__CROWDOBJ__Create(u32 a0, u32 a1, u32 a2);
 
-void func_001d6538(u32 a0, u32 a1, u32 a2, u32 a3, f32 a4);
+void YS__CROWD_N_MU060__CROWD_N_MU060(u32 a0, u32 a1, u32 a2, u32 a3, f32 a4);
 
-void func_0019d720(u32 a0);
+void recom_release_and_init(u32 a0);
 
 void func_0013b348();
 
@@ -1877,7 +1877,7 @@ void func_001d8070(u32 a0);
 
 void YS__MISSION__activate_2d(u32 a0);
 
-u32 func_001bb4b0(u32 a0);
+u32 YS__MISSION__is_exec_flag4_clear(u32 a0);
 
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
 
@@ -2031,7 +2031,7 @@ union U32U8_001d90e0 {
     u8 b;
 };
 
-void func_001d2248(u32 a0, u32 a1);
+void YS__MISSION2D__update_peak(u32 a0, u32 a1);
 
 union U32U8_001d91a8 {
     u32 u;
@@ -2080,11 +2080,11 @@ u32 func_001dc488(u32 a0);
 
 void ryj__EFFECT__EFFECT(u32 a0, u32 a1, u32 a2);
 
-u32 func_001dc4e8(u32 a0, u32 a1, u32 a2, u32 a3);
+u32 ryj__EFFECT__find_data(u32 a0, u32 a1, u32 a2, u32 a3);
 
 u32 ryj__EFFECT__start(u32 a0, f32 a1);
 
-u32 func_001dc540(u32 a0, u32 a1, u32 a2, u32 a3);
+u32 ryj__EFFECT__set_data(u32 a0, u32 a1, u32 a2, u32 a3);
 
 void list_unlink_node(u32 a0, u32 a1);
 
@@ -2092,13 +2092,13 @@ void ryj__PAX__watch(u32 a0);
 
 void SOUND__destroySe(u32 a0, u32 a1);
 
-void func_001dee10(u32 a0);
+void ryj__PAX__free_buffer(u32 a0);
 
 void func_001de978(u32 a0);
 
 void saveram_gumibattle_add_initial(u32 a0);
 
-void func_001e0958(u32 a0);
+void gumibattle_records_init_ids(u32 a0);
 
 void YS__TARGET__make_collision(u32 a0, u32 a1);
 
@@ -2112,7 +2112,7 @@ u32 func_001e2778(u32 a0);
 
 void func_001e0e40(u32 a0);
 
-void func_001e2298(u32 a0);
+void ryj__LAST_XEMNUS_LASER__exec_state(u32 a0);
 
 void obj_clear_header(u32 a0);
 
@@ -2235,7 +2235,7 @@ u32 event_free_heap_buffers();
 
 u32 sa__EVENT__last_countdown();
 
-u32 func_0015f288();
+u32 dk__Map__changeColorEnable();
 
 extern u32 D_0035db10;
 
@@ -2362,7 +2362,7 @@ inline void func_00229d90_call20(u32 a0) {
 
 u32 fn(...);
 
-u32 func_00322790(u32);
+u32 sa__MUSICAL_INPUT__ctor(u32);
 
 u32 sa__MUSICAL_INPUT__create(u32, u32);
 
@@ -2419,7 +2419,7 @@ u32 func_0015e038();
 
 u32 MOVIE__init();
 
-u32 func_002ef750();
+u32 movie_overlay_load();
 
 u32 func_002ef7b8(...);
 
@@ -2433,7 +2433,7 @@ void dk__Octree__setSkipAll();
 
 u32 func_002ef7a0(...);
 
-u32 func_0014d910(u32);
+u32 gif_dma_send(u32);
 
 u32 func_00167f18(...);
 
@@ -2463,7 +2463,7 @@ void func_001382b8(u32) asm("_ZN2dk13TREASURE_INFO13openEventInfoEi");
 
 u32 YI__VIBRATION__IsBusy(u32);
 
-u32 func_0014f0e0(u32);
+u32 value_approach_step_frame(u32);
 
 void dk__MapColor__setFogFar(f32);
 
@@ -2594,7 +2594,7 @@ u32 dk__Clock__getPlayTime(void);
 
 u32 Tz__McSys__isGameClearKH2(u32 a0);
 
-void func_002efb60(u32 a0);
+void save_header_kh2s_update(u32 a0);
 
 void Tz__McSys__randomize_tail(u32 a0);
 
@@ -3674,9 +3674,9 @@ extern u8 D_00374348;
 
 u32 func_00103580(void);
 
-void func_002bd788(u32);
+void sound_stream_init(u32);
 
-void func_002bd730(u32, s32, u32, u32);
+void sound_stream_start(u32, s32, u32, u32);
 
 extern u32 D_0035f2bc;
 
@@ -4172,7 +4172,7 @@ extern u32 D_0034b27c;
 
 extern u8 D_0015de58;
 
-void func_0015df98(void);
+void glow_destroy_panel(void);
 
 extern u32 D_0035f5d8;
 
@@ -4302,11 +4302,11 @@ u32 ssl_bgm_play(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);
 
 void ssl_bgm_fade(s32 a0, s32 a1, u32 a2);
 
-void func_002b73ac(s32 a0, s32 a1, u32 a2, u32 a3, u32 a4);
+void ssl_se_fade(s32 a0, s32 a1, u32 a2, u32 a3, u32 a4);
 
 void func_002baa60();
 
-u32 func_002b83b4();
+u32 ssl_pcm_stop();
 
 void next_global_id(u32 a0, u32 a1, u32 a2);
 
@@ -4314,25 +4314,25 @@ void se3d_node_set_pos(u32 a0, u32 a1);
 
 void obj_init_with_temp_blocks(u32 a0, u32 a1);
 
-u32 func_002bb0e0(u32 a0);
+u32 se3d_node_check_handle(u32 a0);
 
 u32 dk__POLYGONSE__calc(u32 a0, u32 a1, u32 a2);
 
-void func_002bb5f8(u32 a0);
+void se3d_calc_distance_volume(u32 a0);
 
 u32 SOUND__allocSe();
 
-void func_002bb1c8(u32 a0, u32 a1, u32 a2);
+void se3d_node_init_pos_se(u32 a0, u32 a1, u32 a2);
 
-void func_002bb2b8(u32 a0, u32 a1, u32 a2, u32 a3);
+void se3d_node_init_bg_loop_se(u32 a0, u32 a1, u32 a2, u32 a3);
 
-u32 func_002bbda0();
+u32 se3d_find_node();
 
 u32 sound_alloc_se_node();
 
-void func_002bb378(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
+void se3d_node_init_iop_voice(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
-u32 func_002bc988(u32 a0);
+u32 se_bank_data_get_id(u32 a0);
 
 s32 table_find_two_words(u32 a0, u32 a1, u32 a2);
 
@@ -4342,7 +4342,7 @@ void SE_BANK__objectClear(u32 a0);
 
 void SE_BANK__objectDestroy(u32 a0);
 
-void func_002bd1c0(u32 a0);
+void se_bank_clear_slots_11_to_24(u32 a0);
 
 s32 table_find_word(u32 a0, u32 a1);
 
@@ -4462,7 +4462,7 @@ void SINGLETON_TASK__start(u32, u32);
 
 extern u32 D_0032b96c;
 
-void func_002c6780(u32, u32, u32);
+void worldmap__ObjCamera__ctor_2(u32, u32, u32);
 
 typedef void (*VCall20)(void*);
 
@@ -4514,9 +4514,9 @@ void Ti__Path__clear_active_path(u32);
 
 u32 Ti__Path__calc_curve_pos(u32, u32);
 
-void func_002cd770(f32, u32, u32, u32, u32);
+void hermite_interp(f32, u32, u32, u32, u32);
 
-void func_002cd950(f32, u32, u32, u32, u32);
+void hermite_derivative(f32, u32, u32, u32, u32);
 
 f32 floorf(u32);
 
@@ -4702,9 +4702,9 @@ static inline u32 addr_D_0034ab80() {
 
 void dk__RectScis__RectScis(u32);
 
-void func_0013ee88(u32);
+void dk__Ft4__Ft4_2(u32);
 
-void func_0014b668(u32);
+void rect_ctor_base(u32);
 
 void func_0014c5a0(u32);
 

@@ -34,11 +34,11 @@ struct YsMotion180 {
     u32 field_100;              // 0x100
     u8 pad_0x104[4];
     YsMotionSe se[8];           // 0x108 play_se table
-    s32* ref;                   // 0x148 counter dropped by func_00180ce0
+    s32* ref;                   // 0x148 counter dropped by motion_release
     s32 disable_effect[16];     // 0x14c effect ids, -1 = free
     u8* effect_head;            // 0x18c list of linked effects (next at +0x2c)
     u8* effect_tail;            // 0x190
-    void (*on_end)(void*);      // 0x194 called with obj by func_00180ce0, then cleared
+    void (*on_end)(void*);      // 0x194 called with obj by motion_release, then cleared
 };
 M180_CHECK(YsMotion180, obj, 0x8);
 M180_CHECK(YsMotion180, cur, 0x14);

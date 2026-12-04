@@ -725,7 +725,7 @@ struct W2024a_Bb { u8 pad[0x20]; u64 bitblt; };
 struct W2024a_Tx { u8 pad[0x70]; u64 tex0; };
 extern s32 D_003a99f0[] asm("D_003a99f0");
 void kn__VU1Draw__entryImage(void*, void*) asm("kn__VU1Draw__entryImage");
-void func_00109708(void*) asm("func_00109708");
+void gif_add_tex2_default(void*) asm("gif_add_tex2_default");
 s32 entry_ptr_from_header(W2024a_Hdr*) asm("entry_ptr_from_header");
 s32 kn__TEXAnmWork__getActiveTEXAnmWork(void*, s32, s32*, s32, s32) asm("kn__TEXAnmWork__getActiveTEXAnmWork");
 s32 kn__TEXAnmWork__getPixelData(s32, s32) asm("kn__TEXAnmWork__getPixelData");
@@ -752,7 +752,7 @@ void kn__ModelSKL__setTexture(W2024a_Obj* o, void* ctx, s32 n, void* a3, W2024a_
     x += 0x90;
     bb = (W2024a_Bb*)((u32)h + (h->off14 + x));
     kn__VU1Draw__entryImage(ctx, base + h->off14);
-    func_00109708(ctx);
+    gif_add_tex2_default(ctx);
     kn__VU1Draw__entryImage(ctx, bb);
     cnt = kn__TEXAnmWork__getActiveTEXAnmWork(a3, e->idx, D_003a99f0, 0x3c00, entry_ptr_from_header(h));
     if (cnt > 0) {
@@ -784,12 +784,12 @@ void kn__ModelSKL__setTexture(u8*, u32, u32, u32, u32) asm("kn__ModelSKL__setTex
 void kn__Vif1__openGsRegisterPacket(void) asm("kn__Vif1__openGsRegisterPacket");
 void kn__Vif1__setGsRegisterPacket(s32, u64) asm("kn__Vif1__setGsRegisterPacket");
 void kn__Vif1__closeGsRegisterPacket(s32) asm("kn__Vif1__closeGsRegisterPacket");
-u32 func_00109f58(s32, u32, u8) asm("func_00109f58");
-u32 func_00109ea8(s32, u32, u8) asm("func_00109ea8");
+u32 gs_alpha_for_blend_mode(s32, u32, u8) asm("gs_alpha_for_blend_mode");
+u32 gs_test_for_blend_mode(s32, u32, u8) asm("gs_test_for_blend_mode");
 u32 kn__VU1Draw__getContext(void) asm("kn__VU1Draw__getContext");
 // get_table_34ed8
 void kn__VU1DrawContext__setPacketForce(u32, s32, u64, u64, u32, u32, s32, s32) asm("kn__VU1DrawContext__setPacketForce");
-void func_00109670(void) asm("func_00109670");
+void vram_block_reserve_default(void) asm("vram_block_reserve_default");
 /*TARGET 001219b8*/
 void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32 a6, u32 a7) asm("kn__ModelSKL__setTexfade");
 void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32 a6, u32 a7)
@@ -825,15 +825,15 @@ void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32
     kn__Vif1__setGsRegisterPacket(6, 0x2000000620012800ull);
     kn__Vif1__closeGsRegisterPacket(1);
     if (!flag) {
-        u32 x = func_00109f58(7, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
-        u32 y = func_00109ea8(7, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
+        u32 x = gs_alpha_for_blend_mode(7, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
+        u32 y = gs_test_for_blend_mode(7, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
         kn__VU1DrawContext__setPacketForce(kn__VU1Draw__getContext(), 15, *(u64*)(q + 16), *(u64*)(q + 24) & ~(1ull << 32), y, x, 0, 0);
     } else {
-        u32 x = func_00109f58(11, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
-        u32 y = func_00109ea8(11, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
+        u32 x = gs_alpha_for_blend_mode(11, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
+        u32 y = gs_test_for_blend_mode(11, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
         kn__VU1DrawContext__setPacketForce(kn__VU1Draw__getContext(), 15, *(u64*)(q + 16) | (0xffull << 56), *(u64*)(q + 24) | (1ull << 32), y, x, 0, 0);
     }
-    func_00109670();
+    vram_block_reserve_default();
 }
 }  // namespace n001219b8
 

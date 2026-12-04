@@ -808,9 +808,9 @@ u32 JMData::Clear(s32 which) {
 
 // 00293da0 (was src/tozawa/jm_data.cpp)
 namespace Tz { // method 00293da0
-u32 func_001703a8(u32) asm("func_001703a8");
+u32 YS__CACHE_BUFF__RemoveByPriority(u32) asm("YS__CACHE_BUFF__RemoveByPriority");
 /*TARGET 00293da0*/
-u32 JMData::Destroy(s32 which) { return func_001703a8((u32)which); }
+u32 JMData::Destroy(s32 which) { return YS__CACHE_BUFF__RemoveByPriority((u32)which); }
 }  // Tz
 
 // 00293db8 (was src/tozawa/jm_data.cpp)

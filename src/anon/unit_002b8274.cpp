@@ -21,9 +21,9 @@ extern u8 D_01e22040[] asm("D_01e22040");
 s32 sceSifCallRpc(u8*, s32, s32, s32*, s32, s32*, s32, s32, s32) asm("sceSifCallRpc");
 /*TARGET 002b8274*/
 // Retries the request until it is accepted; returns the value sent.
-s32 func_002b8274(s32 x) asm("_Z13func_002b8274i");
+s32 ssl_rpc_func1(s32 x) asm("_Z13ssl_rpc_func1i");
 // Retries the request until it is accepted; returns the value sent.
-s32 func_002b8274(s32 x) {
+s32 ssl_rpc_func1(s32 x) {
     s32 r;
     D_01e21f40 = x;
     do {
@@ -35,15 +35,15 @@ s32 func_002b8274(s32 x) {
 
 // 002b82f8 (was src/anon/batch_w53_O0.cpp)
 namespace n002b82f8 {
-u32 func_002b82f8(void) asm("_Z13func_002b82f8Pv");
+u32 ssl_rpc_func2(void) asm("_Z13ssl_rpc_func2Pv");
 s32 sceSifCallRpc(void*, s32, s32, void*, s32, void*, s32, s32, s32) asm("sceSifCallRpc");
 extern u8 D_01e22040[] asm("D_01e22040");
 extern u32 D_01e21f40[] asm("D_01e21f40");
 /*TARGET 002b82f8*/
 // Retry until the call succeeds (returns 0), then read the first result word.
-u32 func_002b82f8(void) asm("_Z13func_002b82f8Pv");
+u32 ssl_rpc_func2(void) asm("_Z13ssl_rpc_func2Pv");
 // Retry until the call succeeds (returns 0), then read the first result word.
-u32 func_002b82f8(void) {
+u32 ssl_rpc_func2(void) {
     s32 r;
     ;
     do {
@@ -57,25 +57,25 @@ u32 func_002b82f8(void) {
 namespace n002b8374 {
 u32 ssl_send_command(u32, u32, u32) asm("ssl_send_command");
 /*TARGET 002b8374*/
-u32 func_002b8374(u32 a) asm("func_002b8374");
-u32 func_002b8374(u32 a) { return ssl_send_command(2, 36, a); }
+u32 ssl_cmd36(u32 a) asm("ssl_cmd36");
+u32 ssl_cmd36(u32 a) { return ssl_send_command(2, 36, a); }
 }  // namespace n002b8374
 
 // 002b83b4 (was src/anon/batch_w204_O0.cpp)
 namespace n002b83b4 {
 extern void* ssl_send_command(int, int) asm("ssl_send_command");
-void* func_002b83b4(void) asm("_Z13func_002b83b4Pv");
+void* ssl_pcm_stop(void) asm("_Z12ssl_pcm_stopPv");
 /*TARGET 002b83b4*/
-void* func_002b83b4(void) asm("_Z13func_002b83b4Pv");
-void* func_002b83b4(void) { return ssl_send_command(1, 39); }
+void* ssl_pcm_stop(void) asm("_Z12ssl_pcm_stopPv");
+void* ssl_pcm_stop(void) { return ssl_send_command(1, 39); }
 }  // namespace n002b83b4
 
 // 002b83ec (was src/anon/batch_w55_O0.cpp)
 namespace n002b83ec {
 s32 ssl_send_command(s32, s32, s32, s32) asm("ssl_send_command");
 /*TARGET 002b83ec*/
-s32 func_002b83ec(s32 a, s32 b) asm("func_002b83ec");
-s32 func_002b83ec(s32 a, s32 b) {
+s32 ssl_cmd38(s32 a, s32 b) asm("ssl_cmd38");
+s32 ssl_cmd38(s32 a, s32 b) {
     return ssl_send_command(3, 38, a, b);
 }
 }  // namespace n002b83ec
@@ -87,9 +87,9 @@ extern u8 D_01e22040 asm("D_01e22040");
 extern u32 D_01e21f40[64] asm("D_01e21f40");
 /*TARGET 002b8434*/
 // Retries an RPC call (send/receive through the same 256-byte buffer) until it succeeds.
-u32 func_002b8434(u32 a) asm("func_002b8434");
+u32 ssl_rpc_set_pause(u32 a) asm("ssl_rpc_set_pause");
 // Retries an RPC call (send/receive through the same 256-byte buffer) until it succeeds.
-u32 func_002b8434(u32 a) {
+u32 ssl_rpc_set_pause(u32 a) {
     s32 r;
     D_01e21f40[0] = a;
     do {
@@ -105,8 +105,8 @@ s32 sceSifCallRpc(void*, s32, s32, void*, s32, void*, s32, s32, s32) asm("sceSif
 extern u8 D_01e22040[] asm("D_01e22040");
 extern s32 D_01e21f40 asm("D_01e21f40");
 /*TARGET 002b84b8*/
-s32 func_002b84b8(void) asm("func_002b84b8");
-s32 func_002b84b8(void) {
+s32 ssl_rpc_func4(void) asm("ssl_rpc_func4");
+s32 ssl_rpc_func4(void) {
     s32 r;
     do {
         r = sceSifCallRpc(D_01e22040, 4, 0, &D_01e21f40, 256, &D_01e21f40, 256, 0, 0);
@@ -159,9 +159,9 @@ s32 func_002b85e4(s32 id)
 namespace n002b8694 {
 /*TARGET 002b8694*/
 // Byte-swaps a 32-bit word.
-s32 func_002b8694(s32 x) asm("func_002b8694");
+s32 bswap32(s32 x) asm("bswap32");
 // Byte-swaps a 32-bit word.
-s32 func_002b8694(s32 x) {
+s32 bswap32(s32 x) {
     s32 b[4];
     b[0] = x & 0xff;
     b[1] = (x >> 8) & 0xff;
@@ -177,8 +177,8 @@ namespace n002b871c {
 struct Clip2b8 { s32 a, b, c, d, e, f, g; s32 xmax; s32 step; s32 ymax; s32 flag; };
 struct Ctx2b8 { u8 pad[0x48000]; Clip2b8 clip; };
 /*TARGET 002b871c*/
-void func_002b871c(Ctx2b8* p) asm("func_002b871c");
-void func_002b871c(Ctx2b8* p) {
+void voice_stream_reset(Ctx2b8* p) asm("voice_stream_reset");
+void voice_stream_reset(Ctx2b8* p) {
     p->clip.a = p->clip.b = p->clip.c = p->clip.d = p->clip.e = p->clip.f = p->clip.g = 0;
     p->clip.xmax = 16383;
     p->clip.step = 64;
@@ -192,8 +192,8 @@ namespace n002b8824 {
 struct Ctl78 { s32 on; s32 f4, f8, f12, f16, f20; s32 f24; u32 a, b, c, d; s32 f44, f48, f52; };
 struct Obj78 { u8 pad[0x48000]; Ctl78 ctl; };
 /*TARGET 002b8824*/
-void func_002b8824(Obj78* o, u32 a, u32 b, u32 c, u32 d) asm("func_002b8824");
-void func_002b8824(Obj78* o, u32 a, u32 b, u32 c, u32 d)
+void voice_stream_setup(Obj78* o, u32 a, u32 b, u32 c, u32 d) asm("voice_stream_setup");
+void voice_stream_setup(Obj78* o, u32 a, u32 b, u32 c, u32 d)
 {
     o->ctl.f4 = o->ctl.f8 = o->ctl.f12 = o->ctl.f16 = o->ctl.f20 = 0;
     o->ctl.f24 = 0x8000;
@@ -222,12 +222,12 @@ s32 func_002b8984(S2b8984* p, u32 a, u32 b) {
 namespace n002b89e4 {
 u32 func_002b6708_5(u32, u32, u32, u32, u32) asm("ssl_send_command");
 struct Sub2b8 { u8 p[36]; u32 x; u32 y; };
-u32 wtarget_002b89e4(u32 a, u32 b, u32 c) asm("_Z16wtarget_002b89e4jjjj");
+u32 voice_stream_fade(u32 a, u32 b, u32 c) asm("_Z17voice_stream_fadejjjj");
 /*TARGET 002b89e4*/
 // Record two values in the sub-block at +0x48000, then dispatch (4, 28).
-u32 wtarget_002b89e4(u32 a, u32 b, u32 c) asm("_Z16wtarget_002b89e4jjjj");
+u32 voice_stream_fade(u32 a, u32 b, u32 c) asm("_Z17voice_stream_fadejjjj");
 // Record two values in the sub-block at +0x48000, then dispatch (4, 28).
-u32 wtarget_002b89e4(u32 a, u32 b, u32 c) {
+u32 voice_stream_fade(u32 a, u32 b, u32 c) {
     ((Sub2b8*)(a + 0x48000))->x = b;
     ((Sub2b8*)(a + 0x48000))->y = c;
     return func_002b6708_5(4, 28, a + 0x8000, b, c);
@@ -238,8 +238,8 @@ u32 wtarget_002b89e4(u32 a, u32 b, u32 c) {
 namespace n002b8a70 {
 void ssl_voice_stop(u8*) asm("ssl_voice_stop");
 /*TARGET 002b8a70*/
-void func_002b8a70(u8* p) asm("func_002b8a70");
-void func_002b8a70(u8* p) {
+void voice_stream_stop(u8* p) asm("voice_stream_stop");
+void voice_stream_stop(u8* p) {
     ssl_voice_stop(p + 0x8000);
     *(u32*)(p + 0x48000) = 0;
 }
@@ -252,9 +252,9 @@ struct Strm { u8 pad[0x48000]; StrmSt st; };
 s32 func_002b85e4(u8*) asm("func_002b85e4");
 /*TARGET 002b8ac0*/
 // Classifies the stream buffer state: 0 idle, 1 small, 2 in range, 3 behind.
-s32 func_002b8ac0(Strm* p) asm("func_002b8ac0");
+s32 voice_stream_check_refill(Strm* p) asm("voice_stream_check_refill");
 // Classifies the stream buffer state: 0 idle, 1 small, 2 in range, 3 behind.
-s32 func_002b8ac0(Strm* p) {
+s32 voice_stream_check_refill(Strm* p) {
     s32 r = 0;
     s32 n = func_002b85e4((u8*)p + 0x8000);
     if (p->st.mode != 0) {
@@ -273,11 +273,11 @@ struct Obj78 { u8 pad[0x48000]; Ctl78 ctl; };
 // ---- 002b8c78
 struct Hdr78 { u8 pad0[12]; s32 f12; u8 pad1[4]; s32 f20; s32 f24; u8 pad2; u8 f29; };
 void memcpy(void*, void*, u32) asm("memcpy");
-s32 func_002b8694(s32) asm("func_002b8694");
+s32 bswap32(s32) asm("bswap32");
 s32 ssl_send_command(s32, s32, void*, s32, u32, u32, s32, s32) asm("ssl_send_command");
 /*TARGET 002b8c78*/
-void func_002b8c78(Obj78* o) asm("func_002b8c78");
-void func_002b8c78(Obj78* o)
+void voice_stream_update(Obj78* o) asm("voice_stream_update");
+void voice_stream_update(Obj78* o)
 {
     s32 i;
     if (o->ctl.on != 0) {
@@ -287,9 +287,9 @@ void func_002b8c78(Obj78* o)
                 Hdr78* h = (Hdr78*)o;
                 o->ctl.f20 = h->f29;
                 if (h->f20 == 0) o->ctl.f8 = 0;
-                else o->ctl.f8 = func_002b8694(h->f20) / 28 * o->ctl.f20 * 16 + 128;
-                if (h->f24 == 0) o->ctl.f12 = func_002b8694(h->f12);
-                else o->ctl.f12 = func_002b8694(h->f24) / 28 * o->ctl.f20 * 16 + 128;
+                else o->ctl.f8 = bswap32(h->f20) / 28 * o->ctl.f20 * 16 + 128;
+                if (h->f24 == 0) o->ctl.f12 = bswap32(h->f12);
+                else o->ctl.f12 = bswap32(h->f24) / 28 * o->ctl.f20 * 16 + 128;
                 o->ctl.f48 = o->ctl.f8 & -0x8000;
             }
             memcpy((u8*)o + o->ctl.f4 + 0x8000, o, 0x8000);

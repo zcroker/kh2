@@ -246,7 +246,7 @@ struct W1696Chan { W1696Key key[2]; };
 struct W1696Player { u8 pad[0x40]; W1696Mtx mtx; };
 extern W1696Chan D_0035de90[8] asm("D_0035de90");
 extern s32 D_0035de28 asm("D_0035de28");
-void func_00140f78(W1696Vec* eye, W1696Vec* at) asm("func_00140f78");
+void dk__ObjCamera__calcDefaultView(W1696Vec* eye, W1696Vec* at) asm("dk__ObjCamera__calcDefaultView");
 W1696Proj* kn__getProjection(s32) asm("kn__getProjection");
 void* kn__getCamera(s32) asm("kn__getCamera");
 f32 kn__Projection__fovXToFovY(W1696Proj*, f32) asm("kn__Projection__fovXToFovY");
@@ -261,7 +261,7 @@ void sa__EVENT__set_objcamera_event_in(s32 frame) asm("sa__EVENT__set_objcamera_
 void sa__EVENT__set_objcamera_event_in(s32 frame) {
     W1696Vec at;
     W1696Vec eye;
-    func_00140f78(&eye, &at);
+    dk__ObjCamera__calcDefaultView(&eye, &at);
     W1696Proj* proj = kn__getProjection(1);
     f32 fov = kn__Projection__fovXToFovY(proj, W1696_getFov()) * 57.2957763671875f;
     eye.w = 1.0f;
@@ -727,7 +727,7 @@ struct U7_SeReq { u8 pad[4]; s16 id; s16 fade; };
 extern U7_SeTbl* D_0035de4c asm("D_0035de4c");
 s32 sa__EVENT__checkStart(s32) asm("sa__EVENT__checkStart");
 s32 func_002baa20(u32) asm("func_002baa20");
-void func_002b797c(u32, u32, s32) asm("func_002b797c");
+void ssl_voice_fade(u32, u32, s32) asm("ssl_voice_fade");
 /*TARGET 002328c0*/
 void sa__EVENT__set_bin_voice_all_fadeout(U7_SeReq* r) asm("sa__EVENT__set_bin_voice_all_fadeout");
 void sa__EVENT__set_bin_voice_all_fadeout(U7_SeReq* r) {
@@ -744,7 +744,7 @@ void sa__EVENT__set_bin_voice_all_fadeout(U7_SeReq* r) {
         if (e->state == 1) {
             U7_SeObj* o = (U7_SeObj*)e->obj;
             if (func_002baa20(o->h) == 1) {
-                func_002b797c(o->h, 0, sh);
+                ssl_voice_fade(o->h, 0, sh);
                 e->state = 2;
             }
         }

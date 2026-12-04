@@ -49,10 +49,10 @@ extern "C" {
 void dk__BGSE__readFileThread(u32 p, u32 a, u32 b);
 void func_00136840(void);
 u32 se_make_id(s32 a, s32 b);
-void func_001369d0(void);
+void dk__BGSE__resetBankIds(void);
 void dk__BGSE__fieldInit(void);
-void func_00136a40(void);
-void func_00136a60(void);
+void dk__BGSE__clearOn(void);
+void dk__BGSE__clearIfRequested(void);
 
 // Loads the two banks of the record (f6, f4) unless they are the current ones.
 void dk__BGSE__loadAreaSe(u32 p) {
@@ -85,7 +85,7 @@ void func_001364b8(u32 p, s32 id, u32 slot) {
     dk::BGSE::free((void*)d);
 }
 
-void func_00136560(u32 self) {
+void dk__BGSE__loadWave(u32 self) {
     SeInfo* v = get_global_1c9408c(self);
     if (v->r[0] != D_003b8b20.r[0]) {
         u32 a = sound_get_wave_filename(v->r[0]);
@@ -112,14 +112,14 @@ void dk__BGSE__areaRead(u32 a) {
     else SslSetReverbDepth(r->f0);
     SOUND_setReverb(r->f2);
     if (D_0032bae0 != D_00347d20) {
-        func_001369d0();
+        dk__BGSE__resetBankIds();
         dk__BGSE__fieldInit();
         D_00347d20 = D_0032bae0;
         SOUND__worldInit();
     }
-    func_00136a60();
+    dk__BGSE__clearIfRequested();
     dk__BGSE__loadAreaSe(a);
-    func_00136560(a);
+    dk__BGSE__loadWave(a);
 }
 
 u32 se_make_id(s32 a, s32 b) { return a * 1000 + b; }
@@ -159,8 +159,8 @@ void dk__BGSE__playBackGroundSe(void) {
 
 s32 dk__BGSE__getBackGroundSeBank(void) { return D_003b8b38; }
 
-void func_00136968(void) {
-    func_001369d0();
+void dk__BGSE__init(void) {
+    dk__BGSE__resetBankIds();
     dk__BGSE__fieldInit();
     D_003b8b38 = -1;
     D_003b8b20.f2 = -1;
@@ -172,7 +172,7 @@ void func_00136968(void) {
 
 void dk__BGSE__fieldExit(void) { func_00136840(); }
 
-void func_001369d0(void) {
+void dk__BGSE__resetBankIds(void) {
     D_003b8b20.f10 = -1;
     D_003b8b20.f8 = -1;
     D_003b8b20.f6 = -1;
@@ -190,16 +190,16 @@ void dk__BGSE__fieldInit(void) {
 
 void dk__BGSE__terminate(void) {
     func_00136840();
-    func_001369d0();
-    func_00136a40();
+    dk__BGSE__resetBankIds();
+    dk__BGSE__clearOn();
 }
 
-void func_00136a40(void) { D_00347d28 = 1; }
+void dk__BGSE__clearOn(void) { D_00347d28 = 1; }
 }
 
 void dk::BGSE::clearOff() { D_00347d28 = 0; }
 
-extern "C" void func_00136a60(void) {
+extern "C" void dk__BGSE__clearIfRequested(void) {
     if (D_00347d28 != 1) return;
     SOUND__bgSeClear();
     dk::BGSE::clearOff();

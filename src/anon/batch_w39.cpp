@@ -42,7 +42,7 @@ void kn__VU1Draw__shadowTextureSoft(int n);  // 0010ab08: moved to src/anon/unit
 extern u64 D_0036b0d8;
 extern void* D_00349da8[];
 void dk__RectBase__createPacket(u8*);
-void func_0014ba20(u8* p);  // 0x0014ba20: definition moved into src/anon/unit_0014b838.cpp
+void rectscis_create_packet(u8* p);  // 0x0014ba20: definition moved into src/anon/unit_0014b838.cpp
 
 // --- 001576e8
 u32 table_word_indexed_by_3(u8*, int);  // table_word_indexed_by_3
@@ -59,7 +59,7 @@ void func_0015a768(int a, int b) asm("_Z13func_0015a768ii");
 
 // --- 00166880
 void obj_store_masked(u8*, u16, u32, u16, u16);  // obj_store_masked
-void func_00166880(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16 y);  // 0x00166880: definition moved into src/anon/unit_001664c0.cpp
+void frame_set_with_offset_2(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16 y);  // 0x00166880: definition moved into src/anon/unit_001664c0.cpp
 
 // --- 001675b0
 void pad_set_repeat_timing(f32, f32, f32);
@@ -157,7 +157,7 @@ u16 halfword_table_lookup(u16* p, int n, int a, int b);  // 0x001d5ec0: definiti
 struct S1d6 { u32 a; u32 n; };
 extern S1d6* D_01d5ba98;
 void YS__SUMMON_TABLE__MakeList(u16*);
-int func_001d6e60(void);  // 0x001d6e60: definition moved into src/anon/unit_001d68e0.cpp
+int YS__SUMMON_TABLE__has_any(void);  // 0x001d6e60: definition moved into src/anon/unit_001d68e0.cpp
 
 // --- 001db5a8
 struct S1db { u32 a; u32 n; u8 data[1]; };
@@ -275,7 +275,7 @@ extern u32 D_003617ec;
 extern u32 D_003617f0;
 extern u32 D_003617f4;
 extern u8 D_003617f8;
-void func_002b8a70(u32);
+void voice_stream_stop(u32);
 void to_1025f8(u32, u32);  // to_1025f8
 void global_cleanup(void);  // 0x002bd7d8: definition moved into src/anon/unit_002bc978.cpp
 
@@ -328,6 +328,6 @@ struct VT31b { u32 a[4]; };
 extern VT31b D_0034a618;
 extern VT31b D_00347e60;
 void func_00239700(u8*);
-void func_0031bf50(u8* p);  // 0x0031bf50: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__GET_MUNNY__ctor(u8* p);  // 0x0031bf50: definition moved into src/anon/unit_0031b9e0.cpp
 
 }  // extern "C"

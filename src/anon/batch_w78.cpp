@@ -43,7 +43,7 @@ void func_0015cb78(void*, u32);
 void func_00141c18(void*, u32, u32, u32, u32);
 s32 dk__OctCollFile__intersectLine(void*, void*, void*, void*, s32);
 struct W78VecC { f32 x,y,z,w; W78VecC(const W78VecC& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); } } __attribute__((aligned(16)));
-void func_001539c0(void*, W78VecC);
+void pointlight_calc_color(void*, W78VecC);
 void copy_bytes_232_to_12(u8*, u8*, f32);  // copy_bytes_232_to_12
 u8* func_001058e8(void);
 f32 func_0017ce10(f32);
@@ -189,13 +189,13 @@ W78Slot* YS__PLAYER_COMMAND__force_override(u8* o, s32 idx, u32 key, W78Five* sr
 
 // ---- c4
 extern "C" {
-u8 func_001d6d00(s32);
+u8 YS__SUMMON_TABLE__find_index(s32);
 void func_001c8d80(void*, s32);
-u8 func_001c8c38(void);
+u8 YS__SUMMON__pick_random_genie_form(void);
 u8* TASK_MANAGER__create_thread(u32, s32, s32, void*, s32);
 void func_001c83f8(void);
 void func_001c86e8(void);
-void func_001c98f0(f32);
+void YS__SACRIFICE__start_for_friends(f32);
 void YS__SUMMON__Start(void);
 void YS__BATTLE_REPORT__IncrementSummonCount(u8);
 extern u8 D_00351eb8;
@@ -205,7 +205,7 @@ extern u32 D_00351214;
 extern u8* D_00351e08;
 // 0x1c8300: moved to src/yasui/libys/summon.cpp
 
-void func_00177dc8(u8*, u32, s32, u32, u32);
+void YS__PLAYER__ctor_b(u8*, u32, s32, u32, u32);
 void func_00158a90(u8*);
 extern u8 D_00352288[];
 struct W78V4 {
@@ -225,7 +225,7 @@ void func_001d7000(u8, u8*);
 void YS__LEVELUP__ShowEffectDrive(u32);
 extern u8 D_0032e020[];
 extern u32 D_0034e948;
-void func_001d6f28(s32 n);  // 0x001d6f28: definition moved into src/anon/unit_001d68e0.cpp
+void YS__SUMMON_LEVEL__add_exp(s32 n);  // 0x001d6f28: definition moved into src/anon/unit_001d68e0.cpp
 
 void printf(const char*, ...);  // device_vprintf_va
 u8* ppp_counted_list_items(void*);  // ptr_add4
@@ -433,12 +433,12 @@ s32 func_002b2380(s16, s16);
 extern u8* D_0035f638;
 s32 Tz__JmPuzzle__GameSelCheck(u32 mask);  // 0x002b3c38: definition moved into src/anon/unit_002b3ac8.cpp
 
-u32 func_002bc988(u32);
-s32 func_002bc9d8(u8*, u32);
+u32 se_bank_data_get_id(u32);
+s32 se_bank_find_slot(u8*, u32);
 void find_entry12_set_field(u8*, s32, u32);  // find_entry12_set_field
-s32 func_002bc978(u32);
-void func_002bcda8(u8*, s32);
-void func_002bd188(u8*, s32);
+s32 se_bank_data_slot_count(u32);
+void se_bank_reset_entry(u8*, s32);
+void se_bank_clear_slot(u8*, s32);
 }
 
 extern W78Vec D_01e2bd20;
@@ -448,7 +448,7 @@ void wtarget_002c5298(u32 a, u32 b) asm("_Z16wtarget_002c5298jjjj");
 
 // ---- c9
 extern "C" {
-f32 func_002f8a18(f32);
+f32 tanf(f32);
 f32 fabsf(f32);  // fabsf
 struct W78VecC2 {
     f32 x, y, z, w;

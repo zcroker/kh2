@@ -46,10 +46,10 @@ u32 dk__OctDrawFile__drawRequestOneObject(u32, u32, u32, u32) asm("_Z37dk__OctDr
 /*TARGET 001471d8*/
 // 0x00138c10: definition moved into src/anon/unit_00138480.cpp
 
-u32 func_001471d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001471d8jjjj");
+u32 octdrawfile_draw_request_clear_flag4(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z36octdrawfile_draw_request_clear_flag4jjjj");
 // 0x00138c10: definition moved into src/anon/unit_00138480.cpp
 
-u32 func_001471d8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 octdrawfile_draw_request_clear_flag4(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r5;
     r2 = dk__OctDrawFile__drawRequestOneObject(r4, r5, r6, r7);
@@ -65,8 +65,8 @@ u32 func_001471d8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00147210 {
 u32 dk__OctDrawFile__drawRequestOneObject(u32, u32, u32, u32) asm("_Z37dk__OctDrawFile__drawRequestOneObjectjjjj");
 /*TARGET 00147210*/
-u32 func_00147210(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00147210jjjj");
-u32 func_00147210(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 octdrawfile_draw_request_set_flag4(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z34octdrawfile_draw_request_set_flag4jjjj");
+u32 octdrawfile_draw_request_set_flag4(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r5;
     r2 = dk__OctDrawFile__drawRequestOneObject(r4, r5, r6, r7);
@@ -158,14 +158,14 @@ void kn__Camera__getPosition(void*, W1649Pos*) asm("kn__Camera__getPosition");
 void dk__OctDrawFile__drawSkyObject(W1649Mgr*, void*) asm("dk__OctDrawFile__drawSkyObject");
 void func_001b81e8(void) asm("func_001b81e8");
 void zero_global_byte_f(void) asm("zero_global_byte_f");
-void func_00148a30(W1649Mgr*) asm("func_00148a30");
-void func_00148ac0(W1649Mgr*) asm("func_00148ac0");
+void octdrawfile_slot_table_clear(W1649Mgr*) asm("octdrawfile_slot_table_clear");
+void octdrawfile_slot_table_draw(W1649Mgr*) asm("octdrawfile_slot_table_draw");
 void dk__OctDrawFile__calcCameraRelative(W1649Mgr*, W1649Ob*) asm("dk__OctDrawFile__calcCameraRelative");
 f32 dk__OctDrawFile__calcObjZ(W1649Mgr*, W1649Ob*, W1649Pos*) asm("dk__OctDrawFile__calcObjZ");
 void dk__OctDrawFile__quickSort(void*, void*, s32, s32) asm("dk__OctDrawFile__quickSort");
 void dk__OctDrawFile__drawShadowObject(W1649Mgr*, W1649Ob*, W1649Ob** out, s32* n) asm("dk__OctDrawFile__drawShadowObject");
 void dk__OctDrawFile__drawShadowModel(W1649Mgr*, W1649Ob**, s32) asm("dk__OctDrawFile__drawShadowModel");
-s32 func_00147a68(W1649Mgr*, s32*, s32*) asm("func_00147a68");
+s32 array_find_prev_not_one(W1649Mgr*, s32*, s32*) asm("array_find_prev_not_one");
 void func_00147aa8(W1649Mgr*, W1649Ob*, f32) asm("func_00147aa8");
 void W1649_effCreate(void*) asm("_ZN3ryj6EFFECT6CreateEPN2dk10UserEffectE");
 // Scratchpad sort arrays (see dk__OctDrawFile__quickSort): keys are floats, the carried values are entry pointers.
@@ -203,7 +203,7 @@ void dk__OctDrawFile__drawObjectAll(W1649Mgr* m)
     m->extraOn[m->slot] = 0;
     m->effCount[m->slot] = 0;
     func_001b81e8();
-    func_00148a30(m);
+    octdrawfile_slot_table_clear(m);
     kn__Camera__getPosition(kn__getCamera(1), &cam);
     n = m->entCount;
     {
@@ -255,7 +255,7 @@ void dk__OctDrawFile__drawObjectAll(W1649Mgr* m)
         s32 k = last;
         for (;;) {
             s32 j = k;
-            s32 g = func_00147a68(m, &k, state);
+            s32 g = array_find_prev_not_one(m, &k, state);
             if (g == 1) break;
             for (; j >= 0; j--) {
                 W1649Ent* e = sorted[j].e;
@@ -266,7 +266,7 @@ void dk__OctDrawFile__drawObjectAll(W1649Mgr* m)
             }
         }
     }
-    func_00148ac0(m);
+    octdrawfile_slot_table_draw(m);
     zero_global_byte_f();
     s32 ec = m->effCount[m->slot];
     for (s32 i = 0; i < ec; i++) {
@@ -383,8 +383,8 @@ void dk__OctDrawFile__calcCameraRelative(u32, OctDrawObj* o) {
 // 00147a68 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00147a68 {
 /*TARGET 00147a68*/
-u32 func_00147a68(u32 a0, u32 a1, u32 a2) asm("_Z13func_00147a68jjj");
-u32 func_00147a68(u32 a0, u32 a1, u32 a2) {
+u32 array_find_prev_not_one(u32 a0, u32 a1, u32 a2) asm("_Z23array_find_prev_not_onejjj");
+u32 array_find_prev_not_one(u32 a0, u32 a1, u32 a2) {
     s32 t6 = *(s32*)a1;
     u32 t7;
     u32 t5;
@@ -818,7 +818,7 @@ struct W1790Flag { u32 f : 1; u32 r : 31; u32 pad; };
 struct W1790Mgr { u8 p[17252]; W1790Flag tbl[1]; };
 static inline u32 w1790_tst(u8* base, u32 off) { return ((W1790Flag*)(base + off))->f; }
 static inline W1790Node* w1790_next(W1790Node* n, W1790Node* c) { return c == 0 ? n->f0 : c->ec; }
-void func_00148a68(W1790Mgr*, W1790Node*) asm("func_00148a68");
+void octdrawfile_slot_table_add(W1790Mgr*, W1790Node*) asm("octdrawfile_slot_table_add");
 void dk__OctDrawFile__drawModelBase(W1790Mgr*, W1790Node*) asm("dk__OctDrawFile__drawModelBase");
 /*TARGET 00148470*/
 // 0x0013aba8: definition moved into src/anon/unit_0013a8b8.cpp
@@ -830,7 +830,7 @@ void dk__OctDrawFile__drawModel(W1790Mgr* g, W1790Node* n) {
     u16 i = n->h11c;
     if (n->eb && (n->f8 & 4)) {
         if (w1790_tst((u8*)g->tbl, i * 8)) {
-            if (n->b11f) func_00148a68(g, n); else dk__OctDrawFile__drawModelBase(g, n);
+            if (n->b11f) octdrawfile_slot_table_add(g, n); else dk__OctDrawFile__drawModelBase(g, n);
         }
     }
     W1790Node* c = 0;
@@ -1070,8 +1070,8 @@ void dk__OctDrawFile__drawRequestOneObject(u32 a0, u32 a1, u32 a2, u32 a3, u32 a
 namespace n00148a30 {
 extern u8 D_003a99f0 asm("D_003a99f0");
 /*TARGET 00148a30*/
-void func_00148a30(u32 a0) asm("_Z13func_00148a30j");
-void func_00148a30(u32 a0) {
+void octdrawfile_slot_table_clear(u32 a0) asm("_Z28octdrawfile_slot_table_clearj");
+void octdrawfile_slot_table_clear(u32 a0) {
     ((OctDrawFile*)a0)->table_count = 0u;
     u32 t7 = (u32)&D_003a99f0;
     s32 t6 = 255;
@@ -1093,9 +1093,9 @@ extern u32 D_003a99f0[] asm("D_003a99f0");
 struct Obj148 { u8 pad[287]; u8 slot; };
 /*TARGET 00148a68*/
 // Put o into the first free slot at or after its preferred index; bump the owner's count.
-void func_00148a68(OctDrawFile* owner, Obj148* o) asm("func_00148a68");
+void octdrawfile_slot_table_add(OctDrawFile* owner, Obj148* o) asm("octdrawfile_slot_table_add");
 // Put o into the first free slot at or after its preferred index; bump the owner's count.
-void func_00148a68(OctDrawFile* owner, Obj148* o) {
+void octdrawfile_slot_table_add(OctDrawFile* owner, Obj148* o) {
     u32* t = D_003a99f0;
     u32 i = o->slot;
     while (t[i]) i++;
@@ -1107,8 +1107,8 @@ void func_00148a68(OctDrawFile* owner, Obj148* o) {
 // 00148ac0 (was src/anon/auto80_199_queue.cpp)
 namespace n00148ac0 {
 /*TARGET 00148ac0*/
-void func_00148ac0(u8* a0) asm("_Z13func_00148ac0Ph");
-void func_00148ac0(u8* a0) {
+void octdrawfile_slot_table_draw(u8* a0) asm("_Z27octdrawfile_slot_table_drawPh");
+void octdrawfile_slot_table_draw(u8* a0) {
     s32 s0 = 0;
     u32* s2 = D_003a99f0;
     s32 s1 = ((OctDrawFile*)a0)->table_count;

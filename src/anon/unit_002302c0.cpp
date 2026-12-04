@@ -302,7 +302,7 @@ union FP230 { f32* p; f32 f; };
 struct Obj230 { u32 f0; u32 owner; FP230 x; FP230 y; FP230 z; };
 s32 YS__OBJ__is_valid(u32) asm("YS__OBJ__is_valid");
 // list_contains_ptr
-s32 func_0014f0e0(f32*) asm("func_0014f0e0");
+s32 value_approach_step_frame(f32*) asm("value_approach_step_frame");
 void func_0016ace0(u32, f32*) asm("func_0016ace0");
 void func_00106420(f32*) asm("func_00106420");
 void TASK__kill(Obj230*) asm("TASK__kill");
@@ -316,9 +316,9 @@ void sa__EVENT__objMoveTask(Obj230* o) {
     v[3] = 1.0f;
     f32* pz = o->z.p;
     f32* py = o->y.p;
-    s32 bx = func_0014f0e0(px);
-    s32 by = func_0014f0e0(py);
-    s32 bz = func_0014f0e0(pz);
+    s32 bx = value_approach_step_frame(px);
+    s32 by = value_approach_step_frame(py);
+    s32 bz = value_approach_step_frame(pz);
     if (!bx && !by && !bz) {
         v[0] = *px;
         v[1] = *py;

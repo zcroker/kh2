@@ -33,7 +33,7 @@ void Tz__Ending__LeaveAll(void) asm("Tz__Ending__LeaveAll");
 void func_00103c80(s32) asm("func_00103c80");
 s32 func_0014aba8(void) asm("func_0014aba8");
 void func_0014aa58(s32, s32, s32) asm("func_0014aa58");
-void func_002bd760(s32) asm("func_002bd760");
+void sound_stream_fade(s32) asm("sound_stream_fade");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_00287cc0(s32) asm("func_00287cc0");
 s32 Tz__Ending__SelCtrl(void) asm("Tz__Ending__SelCtrl");
@@ -58,7 +58,7 @@ void Tz__Ending__CtrlInfo(void) {
             } else {
                 func_00103c80(3);
                 func_0014aa58(func_0014aba8(), 0xF, 0);
-                func_002bd760(0x3C);
+                sound_stream_fade(0x3C);
                 D_0035f2d4 = s0;
             }
         }

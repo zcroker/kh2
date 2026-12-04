@@ -68,10 +68,10 @@ s32 wt_002b70b8(u32 a0, u32 a1, u32 a2) {
 // 002b7108 (was src/anon/batch_w208_O0.cpp)
 namespace n002b7108 {
 extern void* ssl_send_command(int, int, void*) asm("ssl_send_command");
-void* func_002b7108(void*) asm("_Z13func_002b7108Pv");
+void* ssl_bgm_cmd18(void*) asm("_Z13ssl_bgm_cmd18Pv");
 /*TARGET 002b7108*/
-void* func_002b7108(void* a) asm("_Z13func_002b7108Pv");
-void* func_002b7108(void* a) { return ssl_send_command(2, 18, a); }
+void* ssl_bgm_cmd18(void* a) asm("_Z13ssl_bgm_cmd18Pv");
+void* ssl_bgm_cmd18(void* a) { return ssl_send_command(2, 18, a); }
 }  // namespace n002b7108
 
 // 002b7148 (was src/anon/batch_w96_O0.cpp)
@@ -127,8 +127,8 @@ u32 ssl_se_stop(u32 a, u32 b, u32 c) {
 namespace n002b7334 {
 s32 ssl_send_command(s32, s32, s32, s32, s32, s32, s32) asm("ssl_send_command");
 /*TARGET 002b7334*/
-s32 func_002b7334(s32 a, s32 b, s32 c, s32 d, s32 e) asm("func_002b7334");
-s32 func_002b7334(s32 a, s32 b, s32 c, s32 d, s32 e) {
+s32 ssl_se_update(s32 a, s32 b, s32 c, s32 d, s32 e) asm("ssl_se_update");
+s32 ssl_se_update(s32 a, s32 b, s32 c, s32 d, s32 e) {
     if (d >= 14848) e = 64;
     return ssl_send_command(6, 21, a, b, c, d, e);
 }
@@ -138,8 +138,8 @@ s32 func_002b7334(s32 a, s32 b, s32 c, s32 d, s32 e) {
 namespace n002b73ac {
 s32 ssl_send_command(s32, s32, u32, u32, u32, u32, u32) asm("ssl_send_command");
 /*TARGET 002b73ac*/
-s32 func_002b73ac(u32 a, u32 b, u32 c, u32 d, u32 e) asm("func_002b73ac");
-s32 func_002b73ac(u32 a, u32 b, u32 c, u32 d, u32 e) {
+s32 ssl_se_fade(u32 a, u32 b, u32 c, u32 d, u32 e) asm("ssl_se_fade");
+s32 ssl_se_fade(u32 a, u32 b, u32 c, u32 d, u32 e) {
     return ssl_send_command(6, 22, a, b, c, d, e);
 }
 }  // namespace n002b73ac
@@ -161,9 +161,9 @@ extern Ent2b7 D_01e22084[] asm("D_01e22084"), D_01e22088[] asm("D_01e22088"), D_
 s32 func_003058a0(s32 a) asm("func_003058a0");
 /*TARGET 002b7440*/
 // Count type-19/43 entries matching the given keys (negative key = wildcard).
-s32 func_002b7440(s32 a, s32 b, s32 c) asm("func_002b7440");
+s32 ssl_se_play_pending_count(s32 a, s32 b, s32 c) asm("ssl_se_play_pending_count");
 // Count type-19/43 entries matching the given keys (negative key = wildcard).
-s32 func_002b7440(s32 a, s32 b, s32 c) {
+s32 ssl_se_play_pending_count(s32 a, s32 b, s32 c) {
     s32 i;
     s32 n = 0;
     func_003058a0(0);
@@ -217,8 +217,8 @@ u32 w_002b78ec(u32 a) { return ssl_send_command(2, 26, a); }
 namespace n002b792c {
 s32 ssl_send_command(s32, s32, ...) asm("ssl_send_command");
 /*TARGET 002b792c*/
-s32 func_002b792c(u32 a, u32 b, u32 c) asm("func_002b792c");
-s32 func_002b792c(u32 a, u32 b, u32 c) {
+s32 ssl_voice_set_volume(u32 a, u32 b, u32 c) asm("ssl_voice_set_volume");
+s32 ssl_voice_set_volume(u32 a, u32 b, u32 c) {
     return ssl_send_command(4, 27, a, b, c);
 }
 }  // namespace n002b792c
@@ -227,8 +227,8 @@ s32 func_002b792c(u32 a, u32 b, u32 c) {
 namespace n002b797c {
 s32 ssl_send_command(s32, s32, ...) asm("ssl_send_command");
 /*TARGET 002b797c*/
-s32 func_002b797c(s32 a, s32 b, s32 c) asm("func_002b797c");
-s32 func_002b797c(s32 a, s32 b, s32 c) {
+s32 ssl_voice_fade(s32 a, s32 b, s32 c) asm("ssl_voice_fade");
+s32 ssl_voice_fade(s32 a, s32 b, s32 c) {
     return ssl_send_command(4, 28, a, b, c);
 }
 }  // namespace n002b797c
@@ -270,9 +270,9 @@ namespace n002b7c34 {
 s32 ssl_send_command(s32, s32, s32, s32, s32, s32) asm("ssl_send_command");
 /*TARGET 002b7c34*/
 // Forwards to ssl_send_command(5, 29, ...), capping d at 64 for large c.
-s32 func_002b7c34(s32 a, s32 b, s32 c, s32 d) asm("func_002b7c34");
+s32 ssl_cmd29_play(s32 a, s32 b, s32 c, s32 d) asm("ssl_cmd29_play");
 // Forwards to ssl_send_command(5, 29, ...), capping d at 64 for large c.
-s32 func_002b7c34(s32 a, s32 b, s32 c, s32 d) {
+s32 ssl_cmd29_play(s32 a, s32 b, s32 c, s32 d) {
     if (c >= 14848) d = 64;
     return ssl_send_command(5, 29, a, b, c, d);
 }
@@ -282,8 +282,8 @@ s32 func_002b7c34(s32 a, s32 b, s32 c, s32 d) {
 namespace n002b7ca4 {
 u32 ssl_send_command(u32, u32, ...) asm("ssl_send_command");
 /*TARGET 002b7ca4*/
-u32 func_002b7ca4(u32 a, u32 b) asm("func_002b7ca4");
-u32 func_002b7ca4(u32 a, u32 b) {
+u32 ssl_cmd30(u32 a, u32 b) asm("ssl_cmd30");
+u32 ssl_cmd30(u32 a, u32 b) {
     return ssl_send_command(3, 30, a, b);
 }
 }  // namespace n002b7ca4
@@ -292,8 +292,8 @@ u32 func_002b7ca4(u32 a, u32 b) {
 namespace n002b7cec {
 s32 ssl_send_command(s32, s32, s32, s32, s32, s32) asm("ssl_send_command");
 /*TARGET 002b7cec*/
-s32 func_002b7cec(s32 a, s32 b, s32 c, s32 d) asm("func_002b7cec");
-s32 func_002b7cec(s32 a, s32 b, s32 c, s32 d) {
+s32 ssl_cmd31_update(s32 a, s32 b, s32 c, s32 d) asm("ssl_cmd31_update");
+s32 ssl_cmd31_update(s32 a, s32 b, s32 c, s32 d) {
     if (c >= 14848) d = 64;
     return ssl_send_command(5, 31, a, b, c, d);
 }
@@ -303,8 +303,8 @@ s32 func_002b7cec(s32 a, s32 b, s32 c, s32 d) {
 namespace n002b7d5c {
 s32 ssl_send_command(s32, s32, s32, s32, s32, s32) asm("ssl_send_command");
 /*TARGET 002b7d5c*/
-s32 func_002b7d5c(s32 a, s32 b, s32 c, s32 d) asm("func_002b7d5c");
-s32 func_002b7d5c(s32 a, s32 b, s32 c, s32 d) {
+s32 ssl_cmd32(s32 a, s32 b, s32 c, s32 d) asm("ssl_cmd32");
+s32 ssl_cmd32(s32 a, s32 b, s32 c, s32 d) {
     return ssl_send_command(5, 32, a, b, c, d);
 }
 }  // namespace n002b7d5c
@@ -314,9 +314,9 @@ namespace n002b7db4 {
 u32 ssl_send_command(u32, u32, u32, u32, u32, u32, u32, u32, u32, u32) asm("ssl_send_command");
 /*TARGET 002b7db4*/
 // Forward the eight caller arguments to the dispatcher with fixed ids 9/43.
-u32 func_002b7db4(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h) asm("func_002b7db4");
+u32 ssl_se_play_ex(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h) asm("ssl_se_play_ex");
 // Forward the eight caller arguments to the dispatcher with fixed ids 9/43.
-u32 func_002b7db4(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h) {
+u32 ssl_se_play_ex(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h) {
     return ssl_send_command(9, 43, a, b, c, d, e, f, g, h);
 }
 }  // namespace n002b7db4
@@ -325,16 +325,16 @@ u32 func_002b7db4(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h) {
 namespace n002b7e34 {
 u32 ssl_send_command(u32, u32, u32) asm("ssl_send_command");
 /*TARGET 002b7e34*/
-u32 func_002b7e34(u32 a) asm("func_002b7e34");
-u32 func_002b7e34(u32 a) { return ssl_send_command(2, 44, a); }
+u32 ssl_cmd44(u32 a) asm("ssl_cmd44");
+u32 ssl_cmd44(u32 a) { return ssl_send_command(2, 44, a); }
 }  // namespace n002b7e34
 
 // 002b7e74 (was src/anon/batch_w35_O0.cpp)
 namespace n002b7e74 {
 s32 ssl_send_command(s32, s32, ...) asm("ssl_send_command");
 /*TARGET 002b7e74*/
-s32 func_002b7e74(u32 a, u32 b) asm("func_002b7e74");
-s32 func_002b7e74(u32 a, u32 b) {
+s32 ssl_cmd45(u32 a, u32 b) asm("ssl_cmd45");
+s32 ssl_cmd45(u32 a, u32 b) {
     return ssl_send_command(3, 45, b, a);
 }
 }  // namespace n002b7e74
@@ -343,24 +343,24 @@ s32 func_002b7e74(u32 a, u32 b) {
 namespace n002b7ebc {
 extern void* ssl_send_command(int, int, void*) asm("ssl_send_command");
 /*TARGET 002b7ebc*/
-void* func_002b7ebc(void* a) asm("func_002b7ebc");
-void* func_002b7ebc(void* a) { return ssl_send_command(2, 46, a); }
+void* ssl_cmd46(void* a) asm("ssl_cmd46");
+void* ssl_cmd46(void* a) { return ssl_send_command(2, 46, a); }
 }  // namespace n002b7ebc
 
 // 002b7efc (was src/anon/batch_w208_O0.cpp)
 namespace n002b7efc {
 extern void* ssl_send_command(int, int, void*) asm("ssl_send_command");
 /*TARGET 002b7efc*/
-void* func_002b7efc(void* a) asm("func_002b7efc");
-void* func_002b7efc(void* a) { return ssl_send_command(2, 47, a); }
+void* ssl_cmd47(void* a) asm("ssl_cmd47");
+void* ssl_cmd47(void* a) { return ssl_send_command(2, 47, a); }
 }  // namespace n002b7efc
 
 // 002b7f3c (was src/anon/batch_w54_O0.cpp)
 namespace n002b7f3c {
 s32 ssl_send_command(s32, s32, ...) asm("ssl_send_command");
 /*TARGET 002b7f3c*/
-s32 func_002b7f3c(s32 a, s32 b) asm("func_002b7f3c");
-s32 func_002b7f3c(s32 a, s32 b) {
+s32 ssl_cmd48(s32 a, s32 b) asm("ssl_cmd48");
+s32 ssl_cmd48(s32 a, s32 b) {
     return ssl_send_command(3, 48, a, b);
 }
 }  // namespace n002b7f3c
@@ -369,48 +369,48 @@ s32 func_002b7f3c(s32 a, s32 b) {
 namespace n002b7f84 {
 extern void* ssl_send_command(int, int) asm("ssl_send_command");
 /*TARGET 002b7f84*/
-void* func_002b7f84(void) asm("func_002b7f84");
-void* func_002b7f84(void) { return ssl_send_command(1, 49); }
+void* ssl_cmd49(void) asm("ssl_cmd49");
+void* ssl_cmd49(void) { return ssl_send_command(1, 49); }
 }  // namespace n002b7f84
 
 // 002b7fbc (was src/anon/batch_w207_O0.cpp)
 namespace n002b7fbc {
 u32 ssl_send_command(u32, u32, u32) asm("ssl_send_command");
 /*TARGET 002b7fbc*/
-u32 func_002b7fbc(u32 a) asm("func_002b7fbc");
-u32 func_002b7fbc(u32 a) { return ssl_send_command(2, 50, a); }
+u32 ssl_cmd50(u32 a) asm("ssl_cmd50");
+u32 ssl_cmd50(u32 a) { return ssl_send_command(2, 50, a); }
 }  // namespace n002b7fbc
 
 // 002b7ffc (was src/anon/batch_w207_O0.cpp)
 namespace n002b7ffc {
 u32 ssl_send_command(u32, u32, u32) asm("ssl_send_command");
 /*TARGET 002b7ffc*/
-u32 func_002b7ffc(u32 a) asm("func_002b7ffc");
-u32 func_002b7ffc(u32 a) { return ssl_send_command(2, 51, a); }
+u32 ssl_cmd51(u32 a) asm("ssl_cmd51");
+u32 ssl_cmd51(u32 a) { return ssl_send_command(2, 51, a); }
 }  // namespace n002b7ffc
 
 // 002b803c (was src/anon/batch_w206_O0.cpp)
 namespace n002b803c {
 s32 ssl_send_command(s32, s32, s32) asm("ssl_send_command");
 /*TARGET 002b803c*/
-s32 func_002b803c(s32 a) asm("func_002b803c");
-s32 func_002b803c(s32 a) { return ssl_send_command(2, 52, a); }
+s32 ssl_cmd52(s32 a) asm("ssl_cmd52");
+s32 ssl_cmd52(s32 a) { return ssl_send_command(2, 52, a); }
 }  // namespace n002b803c
 
 // 002b807c (was src/anon/batch_w2386_O0.cpp)
 namespace n002b807c {
 u32 printf(const char*, ...) asm("printf");
-s32 func_002b803c(s32 a) asm("func_002b803c");
+s32 ssl_cmd52(s32 a) asm("ssl_cmd52");
 extern s32 D_01e22080[512][16] asm("D_01e22080");
 /*TARGET 002b807c*/
 // sound play slots, 64 bytes each
 
-// 002b807c: with a == 0, print every active sound play slot; then forward a to func_002b803c.
-void func_002b807c(s32 a) asm("func_002b807c");
+// 002b807c: with a == 0, print every active sound play slot; then forward a to ssl_cmd52.
+void ssl_print_play_list(s32 a) asm("ssl_print_play_list");
 // sound play slots, 64 bytes each
 
-// 002b807c: with a == 0, print every active sound play slot; then forward a to func_002b803c.
-void func_002b807c(s32 a)
+// 002b807c: with a == 0, print every active sound play slot; then forward a to ssl_cmd52.
+void ssl_print_play_list(s32 a)
 {
     if (a) {
         // nothing extra here: the original jumps straight to the final call
@@ -423,7 +423,7 @@ void func_002b807c(s32 a)
             }
         }
     }
-    func_002b803c(a);
+    ssl_cmd52(a);
 }
 }  // namespace n002b807c
 

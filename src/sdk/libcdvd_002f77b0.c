@@ -19,11 +19,11 @@ extern void sceSifWriteBackDCache(void *p, int n);
 extern void sceSifInitRpc(int m);
 extern int func_00305670(int s);
 extern int func_00305640(int s);
-extern int func_002f69c8(void);
-extern int func_002f6fc0(int);
+extern int cdvd_create_semaphores(void);
+extern int cdvd_check_ncmd(int);
 extern int func_002f7118(void);
-extern int func_002f7250(int m);
-extern int func_002f72c0(int);
+extern int sceCdSyncS(int m);
+extern int cdvd_check_scmd(int);
 extern void func_002f6910(void *);
 
 extern int D_00363d90;
@@ -50,7 +50,7 @@ extern int D_00365930;
 extern CdClient D_01e33410;
 extern int D_01e33450[4];
 
-int func_002f77b0(int mode)
+int cdvd_disk_ready_old(int mode)
 {
     int i;
     int r;
@@ -60,10 +60,10 @@ int func_002f77b0(int mode)
     D_00363dc0 = 1;
     if (i)
         EIntr();
-    func_002f69c8();
+    cdvd_create_semaphores();
     if (D_00363dac != func_00305670(D_00363dac))
         return 6;
-    if (func_002f7250(1)) {
+    if (sceCdSyncS(1)) {
         func_00305640(D_00363dac);
         if (mode == 8)
             return -1;
@@ -112,7 +112,7 @@ int ctarget_002f79c8(int mode)
     int r;
     if (D_00363d90 > 0)
         scePrintf("NEW DiskReady Call\n");
-    func_002f69c8();
+    cdvd_create_semaphores();
     if (D_00363db0 != func_00305670(D_00363db0)) {
         if (mode == 8)
             return -1;
@@ -136,7 +136,7 @@ int ctarget_002f79c8(int mode)
             }
             if (cnt >= 17) {
                 func_00305640(D_00363db0);
-                return func_002f77b0(mode);
+                return cdvd_disk_ready_old(mode);
             }
             i = 0x100000;
             while (i--)
@@ -171,7 +171,7 @@ int sceCdRead(unsigned int lsn, unsigned int sec, void *buf, RMode *mode)
     RArg *p = &D_00363e80;
     if (!((*(int*)&D_00363db8) & 1) && func_002f7118() == 6)
         return 0;
-    if (!func_002f6fc0(4))
+    if (!cdvd_check_ncmd(4))
         return 0;
     p->lsn = lsn;
     p->sec = sec;
@@ -211,10 +211,10 @@ int sceCdRead(unsigned int lsn, unsigned int sec, void *buf, RMode *mode)
 extern void func_00305640_v(int s) asm("func_00305640");
 extern int D_00363dac_nv asm("D_00363dac");
 
-int func_002f7dc8(void)
+int sceCdGetError(void)
 {
     int r;
-    if (!func_002f72c0(3)) return -1;
+    if (!cdvd_check_scmd(3)) return -1;
     if (sceSifCallRpc(D_00365900, 4, 0, 0, 0, D_00364f80, 4, 0, 0) < 0) {
         func_00305640_v(D_00363dac_nv);
         return -1;
@@ -224,10 +224,10 @@ int func_002f7dc8(void)
     return r;
 }
 
-int func_002f7e60(void)
+int sceCdBreak(void)
 {
     int r;
-    if (!func_002f72c0(30))
+    if (!cdvd_check_scmd(30))
         return 0;
     D_00363de0_v = 8;
     if (sceSifCallRpc(D_00365900, 22, 0, 0, 0, D_00364f80, 4, 0, 0) < 0) {
@@ -245,7 +245,7 @@ int func_002f7f18(int a)
 {
     int r;
     int *p = D_003653c0;
-    if (!func_002f72c0(34)) return 0;
+    if (!cdvd_check_scmd(34)) return 0;
     *p = a;
     sceSifWriteBackDCache(p, 4);
     if (sceSifCallRpc(D_00365900, D_00365928, 0, p, D_0036592c, D_00364f80, D_00365930, 0, 0) < 0) {

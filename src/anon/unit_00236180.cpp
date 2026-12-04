@@ -440,7 +440,7 @@ void yi_image_exec_load(u8* p) {
 
 // 002368e8 (was src/anon/batch_w53.cpp)
 namespace n002368e8 {
-s32 func_001319d8(s32, f32) asm("func_001319d8");
+s32 color_to_gray(s32, f32) asm("color_to_gray");
 /*TARGET 002368e8*/
 // 0022afa0: moved to src/sasa/musical_input.cpp (linked unit)
 
@@ -452,7 +452,7 @@ void YI__IMAGE__ClutGray(u8* p, f32 x) {
         s32 n = ((YiImageRaw*)p)->clut_w * ((YiImageRaw*)p)->clut_h;
         s32* a = (s32*)((YiImageRaw*)p)->clut_data;
         for (; n > 0; n--) {
-            *a = func_001319d8(*a, x);
+            *a = color_to_gray(*a, x);
             a++;
         }
         *((YiImageRaw*)p)->gray_done = 1;

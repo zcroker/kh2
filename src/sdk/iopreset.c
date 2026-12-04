@@ -56,7 +56,7 @@ int func_0030ec28(void) { int r = func_00305a30_0ec28(4); if (r & 0x10000) retur
 
 /* 0030ec50 func_0030ec50 (was src/sdk/sdk_w515.c) */
 extern int func_00305a30_0ec50(int) asm("func_00305a30");
-extern int func_00305aa0_0ec50(void) asm("func_00305aa0");
+extern int func_00305aa0_0ec50(void) asm("tty_ready_flag_reset");
 extern int func_00310f38_0ec50(int, int) asm("run_gp_callback_table");
 int func_0030ec50(void)
 {

@@ -89,7 +89,7 @@ YS_OBJ_CHECK(YsObj, field_b48, 0xb48);
 
 #define YS_OBJ(p) ((YsObj*)(p))
 
-// YS::LOCKON (fields seen in func_0019c920 / func_0019ca90 / libra / exec).
+// YS::LOCKON (fields seen in YS__LOCKON__reset / func_0019ca90 / libra / exec).
 struct YsLockon {
     s32 mode;              // 0x00 1 = auto, 2 = locked
     u32 target[5];         // 0x04 YS::TARGET record (target[0] is the object)
@@ -146,7 +146,7 @@ struct YsCommandSlot {
 YS_OBJ_CHECK(YsCommandSlot, field_2, 0x2);
 YS_OBJ_CHECK(YsCommandSlot, field_5, 0x5);
 
-// YS::RECOM (YS__RECOM__init / func_0019d518 / YS__RECOM__exec).
+// YS::RECOM (YS__RECOM__init / recom_clear / YS__RECOM__exec).
 struct YsRecom {
     void* owner;           // 0x00 its word at 0x9e0 is the player object
     u32 field_4;           // 0x04

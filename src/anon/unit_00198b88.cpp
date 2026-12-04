@@ -33,7 +33,7 @@ extern EVENT88 D_01c61b48[16];
 void YS__SIGNAL_HOOK__exec(EVENT88*);
 s32 YS__SIGNAL_HOOK__SignalCall(EVENT88*);
 
-void func_00198b88(void) {
+void signal_hook_pool_init(void) {
     EVENT88* p;
     for (p = D_01c61b48; (s32)p < (s32)(D_01c61b48 + 16); p++) new (p) EVENT88;
 }
@@ -54,7 +54,7 @@ EVENT88* YS__SIGNAL_HOOK__Search(s32 a, s32 b) {
 }
 
 extern "C" {
-EVENT88* func_00198c28(s32 a, s32 b) {
+EVENT88* signal_hook_get_or_add(s32 a, s32 b) {
     EVENT88* fr = 0;
     for (s32 i = 0; i < 16; i++) {
         EVENT88* e = &D_01c61b48[i];
@@ -67,7 +67,7 @@ EVENT88* func_00198c28(s32 a, s32 b) {
     return fr;
 }
 
-s32 func_00198cb8(s32 a, s32 b) {
+s32 signal_hook_call(s32 a, s32 b) {
     EVENT88* e = YS__SIGNAL_HOOK__Search(a, b);
     s32 r;
     if (e != 0) {
@@ -79,7 +79,7 @@ s32 func_00198cb8(s32 a, s32 b) {
     return r;
 }
 
-bool func_00198d00(s32 a, s32 b) {
+bool signal_hook_exists(s32 a, s32 b) {
     return YS__SIGNAL_HOOK__Search(a, b) != 0;
 }
 

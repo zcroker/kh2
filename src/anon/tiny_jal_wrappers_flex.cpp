@@ -6,9 +6,9 @@ u32 kn__Friend__updateTarget(u32, u32, u32, u32);
 u32 kn__Friend__equipedAbility(u32, u32, u32, u32);
 extern "C" u32 kn_Friend_getToScript(u32, u32, u32, u32) asm("_ZN2kn6Friend11getToScriptEv");
 u32 func_00112760(u32, u32, u32, u32);
-u32 func_0011e350(u32, u32, u32, u32);
-u32 func_00133720(u32, u32, u32, u32);
-u32 func_00133938(u32, u32, u32, u32);
+u32 kn__ModelObj__destroyAnimationList(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__getUsedSize(u32, u32, u32, u32);
+u32 dmatag_add_next(u32, u32, u32, u32);
 u32 func_00139d78(u32, u32, u32, u32);
 extern "C" u32 dk_ObjCamera_getInstance(u32, u32, u32, u32) asm("_ZN2dk9ObjCamera11getInstanceEv");
 u32 dk__OctDrawFile__drawRequestOneObject(u32, u32, u32, u32);
@@ -64,7 +64,7 @@ u32 func_001bb4a0(u32, u32, u32, u32);
 extern "C" u32 YS_ATTACK_CHECK_NewComboGroup(u32, u32, u32, u32) asm("_ZN2YS12ATTACK_CHECK13NewComboGroupEv");
 extern "C" u32 YS_OBJ_is_attach(u32, u32, u32, u32) asm("_ZN2YS3OBJ9is_attachEv");
 u32 YS__ACTION_TORNADO__CalcMovement(u32, u32, u32, u32);
-u32 func_001c8948(u32, u32, u32, u32);
+u32 YS__SUMMON__start_end_thread(u32, u32, u32, u32);
 u32 YS__PRIZE_CA__Vacuum(u32, u32, u32, u32);
 u32 YS__MISSION2D__init(u32, u32, u32, u32);  // obj_init_28bytes
 u32 func_001d1698(u32, u32, u32, u32);
@@ -72,7 +72,7 @@ u32 obj_set_clamped_index(u32, u32, u32, u32);
 extern "C" u32 YS_MISSION_ResetComboCounter(u32, u32, u32, u32) asm("_ZN2YS7MISSION17ResetComboCounterEi");
 u32 YS__MISSION__GetMaxComboCounter(u32, u32, u32, u32);
 u32 YS__MISSION__GetComboCounter(u32, u32, u32, u32);
-u32 func_001e4f40(u32, u32, u32, u32);
+u32 dpd_setup(u32, u32, u32, u32);
 u32 func_00239c38(u32, u32, u32, u32);
 u32 YI__SEQUENCE__ChangeNumber(u32, u32, u32, u32);
 extern "C" u32 YI_SEQUENCE_GetActiveXY(u32, u32, u32, u32) asm("_ZN2YI8SEQUENCE11GetActiveXYEPiS1_");
@@ -86,17 +86,17 @@ u32 _Balloc(u32, u32, u32, u32);
 
 // 00106520: moved to src/anon/unit_00106490.cpp
 
-u32 func_0011e3c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011e3c8: definition moved into src/anon/unit_0011c128.cpp
+u32 kn__ModelObj__replaceAnimationList(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011e3c8: definition moved into src/anon/unit_0011c128.cpp
 
-u32 func_00133768(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133768: definition moved into src/anon/unit_00131418.cpp
+u32 kn__Vif1PacketBuffer__getFreeSize(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133768: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_00133c18(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133c18: definition moved into src/anon/unit_00131418.cpp
+u32 kn__Vif1PacketBuffer__addNextPacketSkip(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133c18: definition moved into src/anon/unit_00131418.cpp
 
 u32 func_00138c10(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00138c10: definition moved into src/anon/unit_00138480.cpp
 
-u32 func_001471d8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001471d8: definition moved into src/anon/unit_00147140.cpp
+u32 octdrawfile_draw_request_clear_flag4(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001471d8: definition moved into src/anon/unit_00147140.cpp
 
-u32 func_00147210(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00147210: definition moved into src/anon/unit_00147140.cpp
+u32 octdrawfile_draw_request_set_flag4(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00147210: definition moved into src/anon/unit_00147140.cpp
 
 // 00158a90 dk::BookCamera::create: moved to src/harata/libdk/bookcamera.cpp
 

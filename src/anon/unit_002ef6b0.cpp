@@ -11,10 +11,10 @@ void ovl_functionCall(s32, void*) asm("_Z16wtarget_01f18014jjjj");
 extern "C" {
 void* YS__CACHE_BUFF__FixAlloc(u32);
 void MENU__CreateAllocator(s32, void*);
-void func_00168548(const char*, void (*)(void), s32);
+void YS__FILE__ReadBackReserved(const char*, void (*)(void), s32);
 s32 FlushCache(s32);
-void func_001b8228(void);
-void func_001b8258(void);
+void qwbuf_use_ram(void);
+void qwbuf_use_scratchpad(void);
 }
 
 struct Movie3638d0 {
@@ -47,13 +47,13 @@ extern "C" void MOVIE__ensure(void) {
     D_003638c8 = 0;
 }
 
-extern "C" void func_002ef778(void);
+extern "C" void movie_overlay_loaded(void);
 
-extern "C" void func_002ef750(void) {
-    func_00168548("ovl_movie.x", func_002ef778, 0);
+extern "C" void movie_overlay_load(void) {
+    YS__FILE__ReadBackReserved("ovl_movie.x", movie_overlay_loaded, 0);
 }
 
-extern "C" void func_002ef778(void) {
+extern "C" void movie_overlay_loaded(void) {
     FlushCache(2);
     D_003638c0 = 1;
 }
@@ -75,12 +75,12 @@ u8 MenuSound::isPauseActive() {
 
 extern "C" void func_002ef7c8(void) {
     if (Tz::MenuSound::isPauseActive())
-        func_001b8228();
+        qwbuf_use_ram();
     else
-        func_001b8258();
+        qwbuf_use_scratchpad();
 }
 
-extern "C" void func_002ef7f0(s32 on) {
+extern "C" void movie_sound_pause_request(s32 on) {
     if (!Tz::MenuSound::isPauseActive()) return;
     if (on) {
         if (D_003638c8 == 0) MOVIE::functionCall(3, 0);

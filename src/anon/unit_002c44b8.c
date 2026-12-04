@@ -48,7 +48,7 @@ void Tz__MenuCursor__SetPri(s32, s32);
 void Tz__LightCur__Create(u8*, s32, s32, s32, u8*, u8*, s32);
 s32 func_002891d0(void*);
 void Tz__LightCur__setParent(u8*, s32);
-s32 func_002c2550(s32);
+s32 landing_entry_count(s32);
 s32 func_0023f1b0(u8*);
 s32 func_0023c4b8(s32, s32);
 s32 func_00192048(s32);
@@ -219,7 +219,7 @@ done:
     Tz__LightCur__setParent(rec, func_002891d0(g));
     func_001396b0(rec);
     func_00138c68(rec, func_0023aa98(p->items[0].box), 0);
-    s32 k = func_002c2550(p->f8236);
+    s32 k = landing_entry_count(p->f8236);
     p->pages = k;
     p->shown = k < 4 ? k : 3;
     s32 res = func_0023c4b8(func_0023f1b0(lay), 1);

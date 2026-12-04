@@ -20,9 +20,9 @@ struct FVector {
 
 extern "C" {
 void kn__Stitch__set_screen_position(void*, s32);
-void func_001178b8(kn::FVector*, void*);
+void kn__Stitch__getPosition(kn::FVector*, void*);
 s32 kn__Stitch__startEffect(void*, s32, s32, s32, s32, s32, s32, s32);
-void func_00117aa8(void*, s32);
+void entry64_set_bit30(void*, s32);
 void kn__Stitch__move_request(void*, s32);
 void kn__Stitch__shotEffect(void*, s32);
 void kn__Genie__changeForm(void*, s32);
@@ -39,14 +39,14 @@ void kn__Friend__followPlayer(void*);
 void kn__Friend__invalidateWarpPoint(void*, f32);
 void kn__Friend__addWarpPoint(void*);
 void kn__Friend__setTarget(void*, s32, s32);
-kn::FVector* func_001127a0(void*);
+kn::FVector* kn__Friend__getFieldBe0(void*);
 void* friend_obj_list_get(s32);
 void kn__Friend__startLeave(void*);
-s32 func_00112c70(void*);
+s32 kn__Friend__isStartLeave(void*);
 void kn__Friend__disableFollowEnemy(void*);
 void kn__Friend__enableFollowEnemy(void*);
-void func_00113420(void*);
-void func_00113438(void*);
+void kn__Friend__setFlag20000(void*);
+void kn__Friend__clearFlag20000(void*);
 void func_00113450(void*, s32, s32);
 s32 kn__FriendPersonality__getActionParam(void*, s32);
 void kn__EffectObserver__addEntry(void*, s32);
@@ -87,7 +87,7 @@ void trap_empty_func(BD_VALUE* bd) {
 
 static void trap_2f0740(BD_VALUE* bd) {
     FVector t;
-    func_001178b8(&t, Friend_getPersonality(OBJ(bd)));
+    kn__Stitch__getPosition(&t, Friend_getPersonality(OBJ(bd)));
     s_ret = t;
     bd[0].p = &s_ret;
 }
@@ -96,12 +96,12 @@ static void trap_2f0740(BD_VALUE* bd) {
 
 extern "C" {
 
-void func_002f0798(BD_VALUE* bd) {
+void kn__trap_personality_vslot10(BD_VALUE* bd) {
     void* p = Friend_getPersonality(OBJ(bd));
     (*(void (**)(void*))(*(u8**)p + 40))(p);
 }
 
-void func_002f07c8(BD_VALUE* bd) {
+void kn__trap_personality_vslot11(BD_VALUE* bd) {
     void* p = Friend_getPersonality(OBJ(bd));
     (*(void (**)(void*))(*(u8**)p + 44))(p);
 }
@@ -126,7 +126,7 @@ void trap_friend_get_target_last_position(BD_VALUE* bd) {
 }
 
 static void trap_2f0890(BD_VALUE* bd) {
-    s_ret = *func_001127a0(OBJ(bd));
+    s_ret = *kn__Friend__getFieldBe0(OBJ(bd));
     bd[0].p = &s_ret;
 }
 
@@ -171,7 +171,7 @@ extern "C" void kn__trap_sysobj_motion_cont_push(BD_VALUE* bd) {
 namespace kn {
 
 void trap_stitch_effect_kill(BD_VALUE* bd) {
-    func_00117aa8(Friend_getPersonality(OBJ(bd)), bd[1].i);
+    entry64_set_bit30(Friend_getPersonality(OBJ(bd)), bd[1].i);
 }
 
 static void trap_2f0aa0(BD_VALUE* bd) {
@@ -307,7 +307,7 @@ void trap_friend_is_start_leave(BD_VALUE* bd) {
 }
 
 static void trap_2f0fb8(BD_VALUE* bd) {
-    bd[0].i = func_00112c70(OBJ(bd));
+    bd[0].i = kn__Friend__isStartLeave(OBJ(bd));
 }
 
 static void trap_2f0fe8(BD_VALUE* bd) {
@@ -333,11 +333,11 @@ static void trap_2f1050(BD_VALUE* bd) {
 }
 
 static void trap_2f1070(BD_VALUE* bd) {
-    func_00113420(OBJ(bd));
+    kn__Friend__setFlag20000(OBJ(bd));
 }
 
 static void trap_2f1090(BD_VALUE* bd) {
-    func_00113438(OBJ(bd));
+    kn__Friend__clearFlag20000(OBJ(bd));
 }
 
 static void trap_2f10b0(BD_VALUE* bd) {
@@ -396,8 +396,8 @@ kn::TRAP D_00363a40[60] = {
     { kn::trap_2f0700, 0 },
     { kn::trap_empty_func, 2 },
     { kn::trap_2f0740, 0x40000001 },
-    { func_002f0798, 1 },
-    { func_002f07c8, 1 },
+    { kn__trap_personality_vslot10, 1 },
+    { kn__trap_personality_vslot11, 1 },
     { kn__trap_chickenlittle_get_shoot_target, 0x40000001 },
     { kn::trap_obj_set_special_command, 2 },
     { kn::trap_friend_get_target_last_position, 1 },

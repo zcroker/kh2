@@ -256,7 +256,7 @@ void Tz__ItemPicDraw__Exit(void) asm("Tz__ItemPicDraw__Exit");
 void Tz__SimpleStat__Exit(void) asm("Tz__SimpleStat__Exit");
 void Tz__ChgWeapon__Exit(void) asm("Tz__ChgWeapon__Exit");
 void Tz__ChgMember__Exit(void) asm("Tz__ChgMember__Exit");
-void func_001776a8(void) asm("func_001776a8");
+void YS__PARTY__MenuOut(void) asm("YS__PARTY__MenuOut");
 void ExitPartyImpl_4020(void) asm("_ZN2Tz5CmTop13ExitPartyImplEz");
 /*TARGET 00254020*/
 void ExitPartyImpl_4020(void) asm("_ZN2Tz5CmTop13ExitPartyImplEz");
@@ -441,7 +441,7 @@ void ExitPartyImpl_4020(void) {
     Tz__SimpleStat__Exit();
     Tz__ChgWeapon__Exit();
     Tz__ChgMember__Exit();
-    func_001776a8();
+    YS__PARTY__MenuOut();
 }
 }  // namespace n00254020
 
@@ -2843,7 +2843,7 @@ extern void* D_0035f074 asm("D_0035f074");
 extern void* D_0035f078 asm("D_0035f078");
 extern void* D_0035f07c asm("D_0035f07c");
 extern void* D_0035f088 asm("D_0035f088");
-void func_002ef7f0(s32) asm("func_002ef7f0");
+void movie_sound_pause_request(s32) asm("movie_sound_pause_request");
 u32 func_00103570(void) asm("func_00103570");
 void* func_001063c0(s32, u32) asm("func_001063c0");
 void func_0023f800(void*) asm("func_0023f800");
@@ -2856,7 +2856,7 @@ static inline u8* mk(void) { AO* a = D_00347f80->a; u8* p = (u8*)a->vt->alloc(a,
 void func_002581b0(void) asm("func_002581b0");
 void func_002581b0(void) {
     D_0035f068 = 1;
-    func_002ef7f0(1);
+    movie_sound_pause_request(1);
     D_0035f074 = new (func_00103570()) Tz::LayFile;
     D_0035f078 = 0;
     D_0035f07c = mk();

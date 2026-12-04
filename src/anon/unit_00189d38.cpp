@@ -301,8 +301,8 @@ static inline f32 VDot(V4* a, V4* b)
 }
 struct B32 { f32 a, y, c; u32 d; V4 pos; };
 f32 fabsf(f32) asm("fabsf");
-s32 func_0018a420(B32* a, B32* b) asm("func_0018a420");
-s32 func_0018a420(B32* a, B32* b)
+s32 collision_cylinder_hit(B32* a, B32* b) asm("collision_cylinder_hit");
+s32 collision_cylinder_hit(B32* a, B32* b)
 {
     V4 t, d;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%2)\n\t.set reorder" : : "r"(&b->pos), "r"(&a->pos), "r"(&d) : "memory");
@@ -343,8 +343,8 @@ static inline f32 vdot46(const Vq& a, const Vq& b) {
     return r;
 }
 struct Sph18a { u32 pad; f32 r; u32 pad2[2]; Vq c; };
-s32 func_0018a4d8(Sph18a* a, Sph18a* b) asm("func_0018a4d8");
-s32 func_0018a4d8(Sph18a* a, Sph18a* b) {
+s32 collision_sphere_hit(Sph18a* a, Sph18a* b) asm("collision_sphere_hit");
+s32 collision_sphere_hit(Sph18a* a, Sph18a* b) {
     Vq d;
     d = vsub46n(b->c, a->c);
     f32 dd = vdot46(d, d);
@@ -358,8 +358,8 @@ namespace n0018a550 {
 struct Shape18a { s32 type; };
 u8 func_0018a250(Shape18a*, Shape18a*) asm("func_0018a250");
 u8 func_0018a318(Shape18a*, Shape18a*) asm("func_0018a318");
-u8 func_0018a420(Shape18a*, Shape18a*) asm("func_0018a420");
-u8 func_0018a4d8(Shape18a*, Shape18a*) asm("func_0018a4d8");
+u8 collision_cylinder_hit(Shape18a*, Shape18a*) asm("collision_cylinder_hit");
+u8 collision_sphere_hit(Shape18a*, Shape18a*) asm("collision_sphere_hit");
 s32 state_dispatch_0_1_3(Shape18a* a, Shape18a* b) asm("state_dispatch_0_1_3");
 s32 state_dispatch_0_1_3(Shape18a* a, Shape18a* b) {
     switch (a->type) {
@@ -372,14 +372,14 @@ s32 state_dispatch_0_1_3(Shape18a* a, Shape18a* b) {
     case 1:
         switch (b->type) {
         case 0: case 3: return func_0018a318(b, a);
-        case 1: return func_0018a420(a, b);
+        case 1: return collision_cylinder_hit(a, b);
         }
         break;
     case 3:
         switch (b->type) {
         case 0: return func_0018a250(a, b);
         case 1: return func_0018a318(a, b);
-        case 3: return func_0018a4d8(a, b);
+        case 3: return collision_sphere_hit(a, b);
         }
         break;
     }

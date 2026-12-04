@@ -34,11 +34,11 @@ void rb_setGsTex0(u8*, u64) asm("_ZN2dk8RectBase9setGsTex0Ey");
 void rp_setColor(u8*, u8, u8, u8, u8) asm("_ZN2dk13RectParamBase8setColorEhhhh");
 void rp_setWidthHeight(u8*, u16, u16) asm("_ZN2dk13RectParamBase14setWidthHeightEtt");
 void rp_setXY(u8*, s16, s16) asm("_ZN2dk13RectParamBase5setXYEss");
-void rp_setUVSize(u8*, s32, s32) asm("func_0014b468");
-void rp_setUVRect(u8*, s32, s32, s32, s32) asm("func_0014b4b0");
+void rp_setUVSize(u8*, s32, s32) asm("rectbase_set_uv_point");
+void rp_setUVRect(u8*, s32, s32, s32, s32) asm("rectbase_set_uv_rect");
 u32 tbp_alloc(s32) asm("ceil_log2");
-void rect_draw(u8*) asm("func_0014c738");
-void rect_draw2(u8*) asm("func_0014c350");
+void rect_draw(u8*) asm("rect_sprite_draw_packet_3");
+void rect_draw2(u8*) asm("rect_sprite_draw_packet_2");
 void Panel_ctor(Panel*) asm("func_0031dd50");
 u32 func_00194908_d(void) asm("YS__AREAINFO__IsGlow");
 
@@ -143,7 +143,7 @@ void func_0015de18(void) {
     if (o->active == 1) o->vt->draw(o);
 }
 
-void func_0015de58(void) {
+void dk__Glow__draw(void) {
     Panel* o = (Panel*)D_0034b244;
     if (o->active == 1) o->vt->draw(o);
 }
@@ -183,7 +183,7 @@ void dk__Glow__createArea(void) {
 }
 
 // 0x15df98 / 0x15dfd8: delete a panel.
-void func_0015df98(void) {
+void glow_destroy_panel(void) {
     Panel* o = (Panel*)D_0034b244;
     if (o) o->vt->d0(o);
     D_0034b244 = 0;

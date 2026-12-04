@@ -145,10 +145,10 @@ extern "C" u32 bar_find_nth(...) asm("bar_find_nth");
 /*TARGET 0016a0d0*/
 // entry_array_find_nth
 
-u32 func_0016a0d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0016a0d0jjjjjjjj");
+u32 YS__OBJ__get_model_data(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23YS__OBJ__get_model_datajjjjjjjj");
 // entry_array_find_nth
 
-u32 func_0016a0d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YS__OBJ__get_model_data(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r5 = (u32)((s32)0u + (4));
     r6 = 0u;
@@ -169,10 +169,10 @@ u32 bar_find_nth(...) asm("bar_find_nth");
 /*TARGET 0016a108*/
 // entry_array_find_nth
 
-u32 func_0016a108(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0016a108jjjjjjjj");
+u32 YS__OBJ__get_texture_data(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25YS__OBJ__get_texture_datajjjjjjjj");
 // entry_array_find_nth
 
-u32 func_0016a108(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YS__OBJ__get_texture_data(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r5 = (u32)((s32)0u + (7));
     r6 = 0u;
@@ -348,7 +348,7 @@ void YS__OBJCLSN__free(u32) asm("YS__OBJCLSN__free");
 // to_105110
 void Ti__Path__dtor_delete(u32) asm("Ti__Path__dtor_delete");
 void func_00105110(u32) asm("func_00105110");
-void func_001b3098(void*) asm("func_001b3098");
+void occ_list_destroy(void*) asm("occ_list_destroy");
 void func_001a9350(void*) asm("func_001a9350");
 void YS__SYSRC__dtor(void*) asm("YS__SYSRC__dtor");
 void func_00187b90(void*) asm("func_00187b90");
@@ -379,7 +379,7 @@ void u_call4_0016a358(u32 a0, u32, u32, u32)
         Ti__Path__dtor_delete(p);
         func_00105110(p);
     }
-    func_001b3098(o + 2048);
+    occ_list_destroy(o + 2048);
     func_001a9350(o + 1952);
     YS__SYSRC__dtor(o + 1280);
     func_00187b90(o + 768);
@@ -399,7 +399,7 @@ void YS__OBJCLSN__free(void*) asm("YS__OBJCLSN__free");
 // to_105110
 void Ti__Path__dtor_delete(void*) asm("Ti__Path__dtor_delete");
 void func_00105110(void*) asm("func_00105110");
-void func_001b3098(void*) asm("func_001b3098");
+void occ_list_destroy(void*) asm("occ_list_destroy");
 void func_001a9350(void*) asm("func_001a9350");
 void YS__SYSRC__dtor(void*) asm("YS__SYSRC__dtor");
 void func_00187b90(void*) asm("func_00187b90");
@@ -420,7 +420,7 @@ void YS__OBJ__dtor(u8* p) {
         Ti__Path__dtor_delete(s);
         func_00105110(s);
     }
-    func_001b3098(p + 2048);
+    occ_list_destroy(p + 2048);
     func_001a9350(p + 1952);
     YS__SYSRC__dtor(p + 1280);
     func_00187b90(p + 768);
@@ -441,7 +441,7 @@ void YS__OBJCLSN__free(u32) asm("YS__OBJCLSN__free");
 // to_105110
 void Ti__Path__dtor_delete(u32) asm("Ti__Path__dtor_delete");
 void func_00105110(u32) asm("func_00105110");
-void func_001b3098(u8*) asm("func_001b3098");
+void occ_list_destroy(u8*) asm("occ_list_destroy");
 void func_001a9350(u8*) asm("func_001a9350");
 void YS__SYSRC__dtor(u8*) asm("YS__SYSRC__dtor");
 void func_00187b90(u8*) asm("func_00187b90");
@@ -456,7 +456,7 @@ void YS__OBJ__deleting_dtor(u8* o) {
     if (((U169Obj*)o)->clsn_510) YS__OBJCLSN__free(((U169Obj*)o)->clsn_510);  // to_105110
     u32 p = ((U169Obj*)o)->path;
     if (p) { Ti__Path__dtor_delete(p); func_00105110(p); }
-    func_001b3098(o + 2048);
+    occ_list_destroy(o + 2048);
     func_001a9350(o + 1952);
     YS__SYSRC__dtor(o + 1280);
     func_00187b90(o + 768);
@@ -1224,7 +1224,7 @@ void YS__OBJ___OVR_leave_req(u8* a0) {
             func_0016ce90(((U169Obj*)a0)->vm);
         }
 
-        func_00180ce0(a0 + 320);
+        motion_release(a0 + 320);
 
         u32 t7v = ((U169Obj*)a0)->entry->field_54;
         func_001826c8((f32)(-(s32)t7v));
@@ -2073,10 +2073,10 @@ namespace n0016c5b8 {
 u32 YS__OBJ__Each(u32) asm("YS__OBJ__Each");
 s32 func_0016a040(u32) asm("func_0016a040");
 void YS__OBJ__stop(u32, u32, f32) asm("YS__OBJ__stop");
-void wtarget_0016c5b8(u32, u32, u32, u32) asm("_Z16wtarget_0016c5b8jjjj");
+void YS__OBJ__StopAllByType(u32, u32, u32, u32) asm("_Z22YS__OBJ__StopAllByTypejjjj");
 /*TARGET 0016c5b8*/
-void wtarget_0016c5b8(u32 a, u32 b, u32, u32) asm("_Z16wtarget_0016c5b8jjjj");
-void wtarget_0016c5b8(u32 a, u32 b, u32, u32) {
+void YS__OBJ__StopAllByType(u32 a, u32 b, u32, u32) asm("_Z22YS__OBJ__StopAllByTypejjjj");
+void YS__OBJ__StopAllByType(u32 a, u32 b, u32, u32) {
     u32 i = 0;
     while ((i = YS__OBJ__Each(i)) != 0) {
         if ((1 << func_0016a040(i)) & b) YS__OBJ__stop(i, a, 0.0f);

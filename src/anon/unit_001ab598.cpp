@@ -85,13 +85,13 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-void func_001b7e68(u8*, u32) asm("func_001b7e68");
+void qwbuf_alloc(u8*, u32) asm("qwbuf_alloc");
 u32 func_001aaea8(u8*, u32) asm("func_001aaea8");
 void func_001b8010(u8*, u32, u32, u32, u32, u32, u32, u32, s32, u64, s32, u64, s32, u64, u64) asm("func_001b8010");
 void func_001b80d8_b750(u8*) asm("func_001b80d8");
 void func_001ab750(u8* p, u8* q) asm("func_001ab750");
 void func_001ab750(u8* p, u8* q) {
-    func_001b7e68(q, 8);
+    qwbuf_alloc(q, 8);
     u32 r = func_001aaea8(p, 0);
     func_001b8010(q, 1, 71, 0x3000d, 63, 0, 6, r, 20, 96, 22, 0x4007ff8001300000ull, 66, 68, 0xffff);
     func_001b80d8_b750(q);
@@ -144,8 +144,8 @@ void image_ctor_001ab890(void*) asm("_ZN2YI5IMAGEC1Ev");
 void func_002361d0(void*) asm("func_002361d0");
 extern u8 D_01c6cc60[] asm("D_01c6cc60");
 extern u8 D_01c6cd20[] asm("D_01c6cd20");
-void wtarget_001ab890(u32 init, u32 prio, u32 a2, u32 a3) asm("_Z16wtarget_001ab890jjjj");
-void wtarget_001ab890(u32 init, u32 prio, u32 a2, u32 a3)
+void YS__FONT__static_init_destruct(u32 init, u32 prio, u32 a2, u32 a3) asm("_Z30YS__FONT__static_init_destructjjjj");
+void YS__FONT__static_init_destruct(u32 init, u32 prio, u32 a2, u32 a3)
 {
     if (prio == 0xffff && init == 1) {
         obj_init_from_6args(D_01c6cc60, 0, 0, 9, 8, 18, 18, 18, 18, 6, 6);
@@ -169,18 +169,18 @@ void wtarget_001ab890(u32 init, u32 prio, u32 a2, u32 a3)
 
 // 001aba98 (from src/anon/tiny_wrappers_more.cpp)
 namespace n001aba98 {
-u32 func_001ab890(u32, u32, u32, u32) asm("func_001ab890");
+u32 YS__FONT__static_init_destruct(u32, u32, u32, u32) asm("YS__FONT__static_init_destruct");
 u32 YS__FONT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__FONT__static_init");
 u32 YS__FONT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001ab890(0x00000001u, 0x0000ffffu, a2, a3);
+    return YS__FONT__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 } // n001aba98
 
 // 001abab8 (gap: _GLOBAL__D_ stub)
 namespace n001abab8 {
-u32 func_001ab890(u32, u32, u32, u32) asm("func_001ab890");
+u32 YS__FONT__static_init_destruct(u32, u32, u32, u32) asm("YS__FONT__static_init_destruct");
 u32 func_001abab8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001abab8");
 u32 func_001abab8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001ab890(0, 0x0000ffffu, a2, a3);
+    return YS__FONT__static_init_destruct(0, 0x0000ffffu, a2, a3);
 }
 } // n001abab8

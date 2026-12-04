@@ -126,7 +126,7 @@ void func_0016ace0(Cam1998Act*, const Cam1998Vec&) asm("func_0016ace0");
 void YS__OBJ__set_xyzrot(Cam1998Act*, Cam1998Vec*) asm("YS__OBJ__set_xyzrot");
 void fmatrix_set_identity(Cam1998Mtx*) asm("fmatrix_set_identity");
 void func_0011b720(Cam1998Mtx*, f32) asm("func_0011b720");
-void func_002d08b8(Cam1998Vec*, const Cam1998Mtx&) asm("func_002d08b8");
+void matrix_to_euler(Cam1998Vec*, const Cam1998Mtx&) asm("matrix_to_euler");
 extern "C" void Ti__ACTION_AL_ESCAPE__control(void*, Cam1998Act* o)
 {
     s32 cam = D_00361f60;
@@ -148,11 +148,11 @@ extern "C" void Ti__ACTION_AL_ESCAPE__control(void*, Cam1998Act* o)
         fmatrix_set_identity(&inv);
         func_0011b720(&inv, 3.1415927f);
         inv = view * inv;
-        func_002d08b8(&pos, inv);
+        matrix_to_euler(&pos, inv);
         YS__OBJ__set_xyzrot(o, &pos);
     } else {
         const Cam1998Mtx34 m = func_002e1108(cam);
-        func_002d08b8(&pos, *(const Cam1998Mtx*)&m);
+        matrix_to_euler(&pos, *(const Cam1998Mtx*)&m);
         YS__OBJ__set_xyzrot(o, &pos);
         const Cam1998Vec t;
         func_0016ace0(o, t);
@@ -206,7 +206,7 @@ W2024b_Vec* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void func_002e10d0(W2024b_Mtx*, W2024b_Cam*) asm("func_002e10d0");
 void func_002e1140(W2024b_Mtx*, W2024b_Cam*) asm("func_002e1140");
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
-void func_002d08b8(W2024b_Vec*, const W2024b_Mtx*) asm("func_002d08b8");
+void matrix_to_euler(W2024b_Vec*, const W2024b_Mtx*) asm("matrix_to_euler");
 extern "C" void Ti__ACTION_AL_ESCAPE_CARPET__control(void* self, W2024b_Obj* o) {
     W2024b_Cam* c = D_00361f60;
     W2024b_Mtx a, b, m;
@@ -228,11 +228,11 @@ extern "C" void Ti__ACTION_AL_ESCAPE_CARPET__control(void* self, W2024b_Obj* o) 
         m.m[0].w = 0.0f;
         m.m[1].w = 0.0f;
         m.m[2].w = 0.0f;
-        func_002d08b8(&q, &m);
+        matrix_to_euler(&q, &m);
         W2024b_obj_set_rot(o, &q);
     } else {
         func_002e1140(&b2, c);
-        func_002d08b8(&q2, &b2);
+        matrix_to_euler(&q2, &b2);
         W2024b_obj_set_rot(o, &q2);
         W2024b_obj_set_pos(o, &b2.m[3]);
     }
@@ -288,7 +288,7 @@ void Ti__MiniGame__create_task(s32, u8*) asm("Ti__MiniGame__create_task");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 u8* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_002e2350(Obj57*) asm("func_002e2350");
-extern "C" void func_002e1f70(Obj57* o, u32 a)
+extern "C" void Ti__MG_EHSidecar__MG_EHSidecar_2(Obj57* o, u32 a)
 {
     func_002ce958(o, 5, a, 0);
     o->vt = (u32)D_00362eb8;
@@ -431,7 +431,7 @@ void Ti__Afp__dtor(void*) asm("Ti__Afp__dtor");
 void func_00106420(void*) asm("func_00106420");
 void Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
 struct NoTail { ~NoTail() {} };
-extern "C" void func_002e2298(void** p) {
+extern "C" void Ti__MG_EHSidecar__dtor_2(void** p) {
     NoTail g;
     *p = D_00362eb8;
     void* o = p[27];
@@ -712,7 +712,7 @@ s32 func_00197920(S001d*) asm("func_00197920");
 static inline void QCopy82(void* d, const void* s) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory"); }
 static inline void VSub82(void* d, const void* a, const void* b) { asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory"); }
 static inline void VAdd82(void* d, const void* a, const void* b) { asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory"); }
-void func_002e2a30(u8*, Vec82*, u8*, u8*) asm("func_002e2a30");
+void Ti__MG_EHSidecar__correct_pos(u8*, Vec82*, u8*, u8*) asm("Ti__MG_EHSidecar__correct_pos");
 extern "C" void Ti__MG_EHSidecar___check_collision(u8* a0, u8* a1, Vec82* a2, Vec82* a3)
 {
     Vec82 b, a, e, d;
@@ -722,7 +722,7 @@ extern "C" void Ti__MG_EHSidecar___check_collision(u8* a0, u8* a1, Vec82* a2, Ve
     VAdd82(&a, YS__OBJ__get_pos((u32)a1), a2);  // obj_get_attach_or_alt
     VAdd82(&b, &a, a3);
     QCopy82(&a, &b);
-    func_002e2a30(a0, &a, a0 + 288, a0 + 304);
+    Ti__MG_EHSidecar__correct_pos(a0, &a, a0 + 288, a0 + 304);
     VSub82(&d, &a, &b);
     VAdd82(&e, &d, a3);
     *a3 = e;
@@ -760,15 +760,15 @@ struct QM_x {
 } __attribute__((aligned(16)));
 struct Obj_x { u8 pad[0xb0]; QM_x m; };
 extern f32 D_00362e60 asm("D_00362e60");
-f32 func_002f8a18(f32) asm("func_002f8a18");
+f32 tanf(f32) asm("tanf");
 f32 fabsf(f32) asm("fabsf");
-extern "C" void func_002e2a30(Obj_x* o, QV_x* v, const QV_x* lo, const QV_x* hi)
+extern "C" void Ti__MG_EHSidecar__correct_pos(Obj_x* o, QV_x* v, const QV_x* lo, const QV_x* hi)
 {
     QM_x inv = o->m;
     inv.invOrtho();
     v->w = 1.0f;
     *v = inv * *v;
-    f32 t = func_002f8a18(D_00362e60 * 0.5f * 0.017453292f);
+    f32 t = tanf(D_00362e60 * 0.5f * 0.017453292f);
     t = t * fabsf(v->z);
     f32 h = t * 4.0f / 3.0f;
     f32 a = h - hi->x;
@@ -796,7 +796,7 @@ void MG_EHSidecar::task_update_camera(TASK* t) {
     Ti__MG_EHSidecar__exec(*(void**)((u8*)t + 4));
 }
 }
-extern "C" void func_002e2c68(TASK* t) {
+extern "C" void Ti__MG_EHSidecar__task_update_camera_2(TASK* t) {
     Ti__MG_EHSidecar__update_camera(*(void**)((u8*)t + 4));
 }
 extern "C" void Ti__MG_EHSidecar__task_post_exec(TASK* t) {

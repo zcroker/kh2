@@ -56,7 +56,7 @@ s32 func_00139d78(s32) asm("func_00139d78");
 void Tz__MenuObj__SyncAlpha(Mgr*) asm("Tz__MenuObj__SyncAlpha");
 void func_00138c50(s32, s32*, s32*) asm("func_00138c50");
 void func_00138cb8(s32, s32*, s32*) asm("func_00138cb8");
-void func_0014c350(u8*) asm("func_0014c350");
+void rect_sprite_draw_packet_2(u8*) asm("rect_sprite_draw_packet_2");
 void kn__ModelObj__drawImmediate(s32, M*, M*, u8*, s32) asm("kn__ModelObj__drawImmediate");
 void func_001de590(u8*) asm("func_001de590");
 void ryj__EFFECT__set_color(s32, u8*) asm("ryj__EFFECT__set_color");
@@ -130,8 +130,8 @@ void func_0023e188(Mgr* m)
                 x = x + w - 256;
                 y = y + h - 208;
             }
-            func_0014c350(m->gs0);
-            if (m->flag[2]) func_0014c350(m->gs1);
+            rect_sprite_draw_packet_2(m->gs0);
+            if (m->flag[2]) rect_sprite_draw_packet_2(m->gs1);
             if (o->w48) {
                 o->f80 = 0x31000070;
                 o->f72 = 0x80140;
@@ -153,7 +153,7 @@ void func_0023e188(Mgr* m)
             func_0014b1e0(m->gs2, (s16)x, (s16)y);
             func_0014b200(m->gs2, 0xffffff);
             func_0014b220(m->gs2, o->col[0], o->col[1], o->col[2], o->col[3]);
-            func_0014c350(m->gs2);
+            rect_sprite_draw_packet_2(m->gs2);
         }
     }
     if (cam) {

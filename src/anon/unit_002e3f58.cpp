@@ -66,7 +66,7 @@ namespace n002e3fa0 {
 
 // 002e3de0: moved to src/anon/unit_002e2f08.cpp
 
-void func_002e3fa0(f32* a0, f32* a1, f32 a2) asm("_Z13func_002e3fa0PfS_f");
+void quat_from_axis_angle(f32* a0, f32* a1, f32 a2) asm("_Z20quat_from_axis_anglePfS_f");
 // 0x002e0f20: definition moved into src/anon/unit_002de3c8.cpp
 
 // 002e22f0: moved to src/anon/unit_002e1908.cpp
@@ -83,7 +83,7 @@ void func_002e3fa0(f32* a0, f32* a1, f32 a2) asm("_Z13func_002e3fa0PfS_f");
 
 // 002e3de0: moved to src/anon/unit_002e2f08.cpp
 
-void func_002e3fa0(f32* a0, f32* a1, f32 a2) {
+void quat_from_axis_angle(f32* a0, f32* a1, f32 a2) {
     f32 v = cosf((u32)a0, (u32)a1);
     a0[3] = v;
     f32 s = sinf(a2);
@@ -97,8 +97,8 @@ void func_002e3fa0(f32* a0, f32* a1, f32 a2) {
 // 002e4010 (was src/anon/auto80_199_queue.cpp)
 namespace n002e4010 {
 /*TARGET 002e4010*/
-void func_002e4010(f32* a0, f32* a1, f32 a2) asm("_Z13func_002e4010PfS_f");
-void func_002e4010(f32* a0, f32* a1, f32 a2) {
+void quat_from_axis_angle_2(f32* a0, f32* a1, f32 a2) asm("_Z22quat_from_axis_angle_2PfS_f");
+void quat_from_axis_angle_2(f32* a0, f32* a1, f32 a2) {
     f32 v = cosf((u32)a0, (u32)a1);
     a0[3] = v;
     f32 s = sinf(a2);
@@ -177,8 +177,8 @@ typedef signed int s32;
 typedef float f32;
 void obj_init_floats_a(f32 *q) asm("obj_init_floats_a");
 /*TARGET 002e4100*/
-void func_002e4100(f32 *q, f32 (*m)[4]) asm("func_002e4100");
-void func_002e4100(f32 *q, f32 (*m)[4])
+void quat_from_matrix(f32 *q, f32 (*m)[4]) asm("quat_from_matrix");
+void quat_from_matrix(f32 *q, f32 (*m)[4])
 {
   f32 t[4];
   s32 i;
@@ -223,8 +223,8 @@ typedef signed int s32;
 typedef float f32;
 void obj_init_floats_a(f32 *q) asm("obj_init_floats_a");
 /*TARGET 002e42d8*/
-void func_002e42d8(f32 *q, f32 (*m)[4]) asm("func_002e42d8");
-void func_002e42d8(f32 *q, f32 (*m)[4])
+void quat_from_matrix_2(f32 *q, f32 (*m)[4]) asm("quat_from_matrix_2");
+void quat_from_matrix_2(f32 *q, f32 (*m)[4])
 {
   f32 t[4];
   s32 i;
@@ -364,8 +364,8 @@ namespace n002e46d0 {
 struct Qt { f32 x, y, z, w; };
 void obj_init_floats_b(Qt*, Qt*, Qt*) asm("obj_init_floats_b");
 /*TARGET 002e46d0*/
-Qt* func_002e46d0(Qt* o, Qt* a, Qt* b) asm("func_002e46d0");
-Qt* func_002e46d0(Qt* o, Qt* a, Qt* b) {
+Qt* quat_mul(Qt* o, Qt* a, Qt* b) asm("quat_mul");
+Qt* quat_mul(Qt* o, Qt* a, Qt* b) {
     obj_init_floats_b(o, a, b);
     o->w = a->w * b->w - (a->x * b->x + a->y * b->y + a->z * b->z);
     o->x = (a->w * b->x + b->w * a->x) + (a->y * b->z - a->z * b->y);
@@ -387,8 +387,8 @@ f32 acos1987(f32) asm("_ZN3Axa15InnerProductXYZERKNS_8FVECTOR4ES2_");
 f32 sinf(f32) asm("sinf");
 f32 fabsf(f32) asm("fabsf");
 /*TARGET 002e47a8*/
-Q1987* func_002e47a8(Q1987* out, Q1987* a, Q1987* b, f32 tp) asm("func_002e47a8");
-Q1987* func_002e47a8(Q1987* out, Q1987* a, Q1987* b, f32 tp)
+Q1987* quat_slerp(Q1987* out, Q1987* a, Q1987* b, f32 tp) asm("quat_slerp");
+Q1987* quat_slerp(Q1987* out, Q1987* a, Q1987* b, f32 tp)
 {
     Q1987 q;
     f32 t; f32 u; f32 s0; f32 s; f32 s1;
@@ -658,8 +658,8 @@ struct O2e5010
   E2e5010 e[41];
 };
 /*TARGET 002e5010*/
-void func_002e5010(O2e5010 *o, f32 a, f32 b) asm("func_002e5010");
-void func_002e5010(O2e5010 *o, f32 a, f32 b)
+void Ti__Cord__add_vertical_force(O2e5010 *o, f32 a, f32 b) asm("Ti__Cord__add_vertical_force");
+void Ti__Cord__add_vertical_force(O2e5010 *o, f32 a, f32 b)
 {
   f32 w;
   f32 t;

@@ -86,7 +86,7 @@ u8* YS__EFFECT__CategoryStart(u32 a, u32 b, V4* v, u32 c, u32 d, u32 e)
     return r;
 }
 
-u8* func_001a3bf0(u32 a, u32 b, u32 e, u32 c, u32 d, u32 f) {
+u8* effect_start_pax_lookup(u32 a, u32 b, u32 e, u32 c, u32 d, u32 f) {
     s32 r = func_001de2e0(a, b);
     if (r < 0) return 0;
     return ryj__PAX__start(a, r, c, d, f, e);

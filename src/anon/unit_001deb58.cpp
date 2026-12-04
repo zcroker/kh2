@@ -233,8 +233,8 @@ struct E16 { u8 d[16]; ~E16() {} } __attribute__((aligned(16)));
 struct Odee { u8 pad[32]; E16 e[2]; static void operator delete(void* p) asm("pax_heap_free_1"); };
 void pax_heap_free_2(void*) asm("pax_heap_free_2");
 /*TARGET 001dee10*/
-void func_001dee10(u8* p) asm("func_001dee10");
-void func_001dee10(u8* p)
+void ryj__PAX__free_buffer(u8* p) asm("ryj__PAX__free_buffer");
+void ryj__PAX__free_buffer(u8* p)
 {
     NoTail keep_frame; // forces jal instead of a sibling call
     u32 fl = *(u32*)(p + 92);
@@ -734,7 +734,7 @@ s32 func_001dc9f0(H1dfa38*) asm("func_001dc9f0");
 void ryj__PAX__MANAGER__set_obj_color(O1dfa38*, s32) asm("ryj__PAX__MANAGER__set_obj_color");
 void ryj__PAX__MANAGER__set_bg_color(O1dfa38*, s32) asm("ryj__PAX__MANAGER__set_bg_color");
 void ryj__PAX__MANAGER__set_obj_fade(O1dfa38*) asm("ryj__PAX__MANAGER__set_obj_fade");
-void func_001e00b0(O1dfa38*) asm("func_001e00b0");
+void ryj__PAX__update_se_pos(O1dfa38*) asm("ryj__PAX__update_se_pos");
 void* f1dfa38_pos(H1dfa38*) asm("func_001dc5f8");
 s32 f1dfa38_effect(s32, void*) asm("sound_create_se_at_pos");
 s32 ryj__PAX__MANAGER__bind_effect_off(O1dfa38*) asm("ryj__PAX__MANAGER__bind_effect_off");
@@ -764,7 +764,7 @@ void ryj__PAX__MANAGER__exec(O1dfa38* o)
         else ryj__PAX__MANAGER__set_bg_color(o, 1);
     }
     if ((o->def->flags & 0x800) && o->fb.local) ryj__PAX__MANAGER__set_obj_fade(o);
-    func_001e00b0(o);
+    ryj__PAX__update_se_pos(o);
     if (!(o->flags & 0x40) && o->delay <= o->time && o->def->effect > 0) {
         o->effect = f1dfa38_effect(o->def->effect, f1dfa38_pos(o->h));
         o->flags |= 0x40;
@@ -904,7 +904,7 @@ namespace n001e0058 {
 // 0x001dced0: definition moved into src/anon/unit_001dbfd8.cpp
 
 void SOUND__destroySe(s32, s32) asm("SOUND__destroySe");
-void func_001dee10(u8*) asm("func_001dee10");
+void ryj__PAX__free_buffer(u8*) asm("ryj__PAX__free_buffer");
 void func_001de978(u8*) asm("func_001de978");
 /*TARGET 001e0058*/
 void ryj__PAX__watch(u8* p) asm("ryj__PAX__watch");
@@ -912,7 +912,7 @@ void ryj__PAX__watch(u8* p) {
     s32 h = *(s32*)(p + 84);
     if (h >= 0) SOUND__destroySe(h, 120);
     if (p) {
-        func_001dee10(p);
+        ryj__PAX__free_buffer(p);
         func_001de978(p);
     }
 }
@@ -928,10 +928,10 @@ s32 ryj__EFFECT__is_draw(u8* p) asm("ryj__EFFECT__is_draw");
 /*TARGET 001e00b0*/
 // 0x001dcc60: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001e00b0(u8* p) asm("func_001e00b0");
+void ryj__PAX__update_se_pos(u8* p) asm("ryj__PAX__update_se_pos");
 // 0x001dcc60: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001e00b0(u8* p) {
+void ryj__PAX__update_se_pos(u8* p) {
     if (*(s32*)(p + 84) < 0) return;
     if (!func_001dc790(*(u32*)(p + 64)) && ryj__EFFECT__is_draw(*(u8**)(p + 64))) {
         SOUND__setPosSe(*(u32*)(p + 84), func_001dc5f8(*(u32*)(p + 64)));
@@ -1002,9 +1002,9 @@ void pax_heap_free_2(u32 a0) {
 namespace n001e01e8 {
 /*TARGET 001e01e8*/
 // Replaces value a with b on every list node not flagged 0x200.
-void func_001e01e8(u8* list, u32 a, u32 b) asm("func_001e01e8");
+void ryj__PAX__MANAGER__replace_bind(u8* list, u32 a, u32 b) asm("ryj__PAX__MANAGER__replace_bind");
 // Replaces value a with b on every list node not flagged 0x200.
-void func_001e01e8(u8* list, u32 a, u32 b) {
+void ryj__PAX__MANAGER__replace_bind(u8* list, u32 a, u32 b) {
     u8* p = *(u8**)(list + 12);
     while (p) {
         if (!(*(u32*)(*(u8**)(p + 68) + 16) & 0x200)) {
@@ -1021,13 +1021,13 @@ namespace n001e0230 {
 
 struct N1e0 { u8 pad[20]; N1e0* next; };
 extern N1e0* D_01d9e348 asm("D_01d9e348");
-void func_001e01e8(N1e0*, u32, u32) asm("func_001e01e8");
+void ryj__PAX__MANAGER__replace_bind(N1e0*, u32, u32) asm("ryj__PAX__MANAGER__replace_bind");
 static inline N1e0* Next1e0(N1e0* n) { if (!n) return D_01d9e348; return n->next; }
 /*TARGET 001e0230*/
 void ryj__PAX__Rebind(u32 a, u32 b) asm("ryj__PAX__Rebind");
 void ryj__PAX__Rebind(u32 a, u32 b) {
     N1e0* n = 0;
-    while ((n = Next1e0(n))) func_001e01e8(n, a, b);
+    while ((n = Next1e0(n))) ryj__PAX__MANAGER__replace_bind(n, a, b);
 }
 }  // namespace n001e0230
 
@@ -1118,11 +1118,11 @@ u32 func_001e0328(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001e0348 {
 // 0x001d5b78: definition moved into src/anon/unit_001d4f40.cpp
 
-void wtarget_impl(u32, u32, u32, u32) asm("_Z16wtarget_001e0348jjjj");
+void wtarget_impl(u32, u32, u32, u32) asm("_Z35unit_001deb58__static_init_destructjjjj");
 struct W2 { u32 a; u32 b; };
 extern W2 D_01d9e348 asm("D_01d9e348");
 /*TARGET 001e0348*/
-void wtarget_impl(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001e0348jjjj");
+void wtarget_impl(u32 a, u32 b, u32, u32) asm("_Z35unit_001deb58__static_init_destructjjjj");
 void wtarget_impl(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         D_01d9e348.b = 0;
@@ -1144,11 +1144,11 @@ void func_001e0370(void* self) {}
 
 // 001e0378 (was src/anon/tiny_wrappers_more.cpp)
 namespace n001e0378 {
-u32 func_001e0348(u32, u32, u32, u32) asm("_Z13func_001e0348jjjj");
+u32 unit_001deb58__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001deb58__static_init_destructjjjj");
 /*TARGET 001e0378*/
 u32 ryj__PAX__MANAGER__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30ryj__PAX__MANAGER__static_initjjjj");
 u32 ryj__PAX__MANAGER__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001e0348(0x00000001u, 0x0000ffffu, a2, a3);
+    return unit_001deb58__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001e0378
 

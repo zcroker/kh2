@@ -6,7 +6,7 @@ void __deregister_frame_info_bases(void*);
 void TASK_MANAGER__removeTask(void*);
 void func_001033d8(void*);
 void func_00133e50(void*);
-void func_001340e8(void*);
+void kn__Vif1__sync(void*);
 void func_0010b550(void*);
 void kn__Friend__searchEnemy_free(void*);
 void kn__vrand(void*);  // int_to_float_scaled
@@ -14,7 +14,7 @@ void kn__Motion__duplicateMotionContext(void*);
 void func_00136840(void*);
 void dk__Sprite__update(void*);
 extern "C" void dk_Aabbox_set_vectors(void*) asm("_ZN2dk6Aabbox3setERKN2kn7FVectorES4_");
-void func_00144860(void*);
+void dk__Aabbox__setMerge(void*);
 void func_00146ab0(void*);
 void dk__MapFile__clear(void*);
 void dk__BILLBOARD__exit(void*);
@@ -24,28 +24,28 @@ void dk__INFORMATION__on(void*);
 void dk__INFORMATION__off(void*);
 void dk__COUNTER__releaseAlert(void*);
 void Tz__Layout__End(void*);
-void func_00154b18(void*);
+void dk__GAUGE_ENEMY__end(void*);
 void dk__GAUGE_FRIEND__cure(void*);
 void func_00143318(void*);
 void dk__Octree__showSky(void*);
-void func_00143208(void*);
+void dk__Octree__hideSky(void*);
 void fmatrix_set_identity(void*);
-void func_001adea8(void*);
+void idx_load_gumi(void*);
 void func_001781e8(void*);
 void YS__STDOBJ___OVR__destroy(void*);
-void func_00187868(void*);
+void btlobj_dead_stop_all(void*);
 void func_0018c438(void*);
-void func_00192528(void*);
+void message_measure_page(void*);
 void func_00195750(void*);
 void YS__WINDOW__close(void*);
 void YS__ACTION_JUMP__start(void*);
 void func_00105110(void*);
 void YS__STDOBJ___OVR_voice(void*);
 void YS__ACTION__jump(void*);
-void func_0014ca38(void*);
+void timer_get_count(void*);
 void YS__SINGLETON_SE__stop(void*);
 void YS__FIELD_COMMAND__init_field(void*);
-void func_001e4f40(void*);
+void dpd_setup(void*);
 void pppSetFogParam(void*);
 void pppAlloc(void*);  // alloc_aligned16
 void func_0020dff0(void*);
@@ -64,14 +64,14 @@ void Tz__CmAbility__Exit(void*);
 void Tz__PartyInfo__dtor(void*);
 void cmnewflg_set_sram_bit(void*);
 void func_0028da70(void*);
-void func_002b6b84(void*);
+void ssl_set_reverb_depth(void*);
 void ssl_bgm_transfer(void*);
-void func_002b7108(void*);
+void ssl_bgm_cmd18(void*);
 void ssl_voice_play(void*);
 void ssl_all_voice_stop(void*);
-void func_002b99c8(void*);
-void func_002b82f8(void*);
-void func_002b83b4(void*);
+void ssl_cmd41(void*);
+void ssl_rpc_func2(void*);
+void ssl_pcm_stop(void*);
 void YS__OBJ___OVR_exec(void*);  // to_16a950
 void Ti__IntervalVoice__stop(void*);
 void func_002e7688(void*);
@@ -82,11 +82,11 @@ void strchr(void*);  // memset
 void func_00139858(s32);
 void dk__Obj2D__selectManager(s32);
 void dk__Obj2D__DestroyLoop(s32);
-void func_001398d0(s32);
+void dk__Obj2D__hideGroup(s32);
 void kn__VU1Draw__kick(s32);
 void func_001069f8(s32);
 void dk__Camera__crossFadeStart(s32);
-void func_00306698(s32);
+void DelayThread(s32);
 void sceGsSyncV(s32);
 void dk__Obj2D__leaveGroup(s32);
 void cmitem_set_category(s32);
@@ -95,7 +95,7 @@ void func_00257530(s32);
 void Tz__CmComm__SetDrawMunnies(s32);
 void Tz__CmComm__SetDrawTime(s32);
 void Tz__LayMsg__setMsg_2(s32);
-void func_002b8274(s32);
+void ssl_rpc_func1(s32);
 void YS__LIBRETTO__exec(s32);
 void func_002d18e8(s32);
 void Ti__MGHachimitsu__exec(s32);
@@ -108,15 +108,15 @@ void saveram_static_init(s32, s32);
 void camera_static_init_destruct(s32, s32);
 void func_0010aef0(s32, s32);
 void func_00113470(s32, s32);
-void func_00134508(s32, s32);
+void vif1_static_init_destruct(s32, s32);
 void light_static_init(s32, s32);
 void func_0013a240(s32, s32);
 void func_00141100(s32, s32);
-void func_00149150(s32, s32);
+void unit_00148ef0__static_init_and_destroy(s32, s32);
 void func_00149f30(s32, s32);
-void func_0014a868(s32, s32);
+void unit_00149fa8__static_init_and_destroy(s32, s32);
 void func_0014aed0(s32, s32);
-void func_0014e1f0(s32, s32);
+void unit_0014d680__static_init_and_destroy(s32, s32);
 void func_001591e8(s32, s32);
 void func_00159c58(s32, s32);
 void func_0015a768(s32, s32);
@@ -129,11 +129,11 @@ void kn__VU1Draw__wait(BD_VALUE* bd);  // 00109e90: moved to src/anon/unit_00109
 void func_0010b450(BD_VALUE* bd);  // 0x0010b450: definition moved into src/anon/unit_0010b450.cpp
 void kn__Friend__searchEnemy_lockon(BD_VALUE* bd);  // 0x0010d900: definition moved into src/anon/unit_0010d900.cpp
 void func_0010f648(BD_VALUE* bd);  // 0x0010f648: definition moved into src/anon/unit_0010f338.cpp
-void func_0011d710(BD_VALUE* bd);  // 0x0011d710: definition moved into src/anon/unit_0011c128.cpp
+void motion_duplicate_context_thunk(BD_VALUE* bd);  // 0x0011d710: definition moved into src/anon/unit_0011c128.cpp
 // 001369b8: moved to src/harata/libdk/bgse.cpp
 void dk__SpriteMessage__update(BD_VALUE* bd);  // 0x001390a8: definition moved into src/anon/unit_00138480.cpp
-void func_001444b0(BD_VALUE* bd);  // 0x001444b0: definition moved into src/anon/unit_00144450.cpp
-void func_001444f8(BD_VALUE* bd);  // 0x001444f8: definition moved into src/anon/unit_00144450.cpp
+void dk__Aabbox__Aabbox_vv_base(BD_VALUE* bd);  // 0x001444b0: definition moved into src/anon/unit_00144450.cpp
+void dk__Aabbox__Aabbox_merge(BD_VALUE* bd);  // 0x001444f8: definition moved into src/anon/unit_00144450.cpp
 void func_00146bd8(BD_VALUE* bd);  // 0x00146bd8: definition moved into src/anon/unit_00145600.cpp
 // 001491c0: moved to src/harata/libdk/mapfile.cpp
 void dk__LAYER_MAP__finalizer(BD_VALUE* bd);  // 0x0014f1e0: definition moved into src/anon/unit_0014ecb8.cpp
@@ -198,7 +198,7 @@ void func_002baa60(BD_VALUE* bd);  // 0x002baa60: definition moved into src/anon
 void func_002baba8(BD_VALUE* bd);  // 0x002baba8: definition moved into src/anon/unit_002b9ab8.cpp
 void func_002bd588(BD_VALUE* bd);  // 0x002bd588: definition moved into src/anon/unit_002bc978.cpp
 void func_002bd5c8(BD_VALUE* bd);  // 0x002bd5c8: definition moved into src/anon/unit_002bc978.cpp
-void func_002dabd0(BD_VALUE* bd);  // 0x002dabd0: definition moved into src/anon/unit_002da040.cpp
+void YS__OBJ__VTABLE_MGHachimitsuGimObj__exec(BD_VALUE* bd);  // 0x002dabd0: definition moved into src/anon/unit_002da040.cpp
 void func_002e7310(BD_VALUE* bd);  // 0x002e7310: definition moved into src/anon/unit_002e5f70.cpp
 void to_2e7458(BD_VALUE* bd);  // 0x002e7328: definition moved into src/anon/unit_002e5f70.cpp
 // 002e7670, 002e7698, 002e76b0: moved to src/anon/unit_002e7658.cpp
@@ -215,10 +215,10 @@ void dk__LockOn__hide(BD_VALUE* bd);  // 0x0013e8a8: definition moved into src/a
 void dk__LEVELUP_INFO__on(BD_VALUE* bd);  // 0x00153140: definition moved into src/anon/unit_0014ecb8.cpp
 void dk__Camera__packet_kick(BD_VALUE* bd);  // 0x00161868: definition moved into src/anon/unit_001614e8.cpp
 namespace kn { void setCameraNumber(s32); }
-void func_00161a10(BD_VALUE* bd);  // 0x00161a10: definition moved into src/anon/unit_001614e8.cpp
-void func_00161a28(BD_VALUE* bd);  // 0x00161a28: definition moved into src/anon/unit_001614e8.cpp
+void camera_set_number0_task(BD_VALUE* bd);  // 0x00161a10: definition moved into src/anon/unit_001614e8.cpp
+void camera_set_number1_task(BD_VALUE* bd);  // 0x00161a28: definition moved into src/anon/unit_001614e8.cpp
 void to_161f48_arg1(BD_VALUE* bd);  // 0x00162058: definition moved into src/anon/unit_001614e8.cpp
-void func_00162070(BD_VALUE* bd);  // 0x00162070: definition moved into src/anon/unit_001614e8.cpp
+void camera_crossfade_start_task(BD_VALUE* bd);  // 0x00162070: definition moved into src/anon/unit_001614e8.cpp
 void to_306698_arg10(BD_VALUE* bd);  // 0x001ae678: definition moved into src/anon/unit_001ada38.cpp
 void func_001ae690(BD_VALUE* bd);  // 0x001ae690: definition moved into src/anon/unit_001ada38.cpp
 void sa__VIEWER__hideAllTask(BD_VALUE* bd);  // 0x00225248: definition moved into src/anon/unit_00224780.cpp
@@ -300,15 +300,15 @@ u32 get_global_34ed4(u32 a0, u32 a1, u32 a2, u32 a3);  // 0010aba8: moved to src
 
 u32 kn__Friend__getFlag(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00112740: definition moved into src/anon/unit_001117d8.cpp
 
-void func_001127b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001127b0: definition moved into src/anon/unit_001117d8.cpp
+void friend_obj_list_clear(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001127b0: definition moved into src/anon/unit_001117d8.cpp
 
-u32 func_00112c48(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00112c48: definition moved into src/anon/unit_001117d8.cpp
+u32 friend_get_global_3417d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00112c48: definition moved into src/anon/unit_001117d8.cpp
 
 void kn__Friend__disableFollowEnemy(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001133f8: definition moved into src/anon/unit_001117d8.cpp
 
 u32 kn__AnimationWork__getType(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00132338: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_001341e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001341e8: definition moved into src/anon/unit_00133cf0.cpp
+u32 kn__Vif1__getDmacHandlerId(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001341e8: definition moved into src/anon/unit_00133cf0.cpp
 
 // 001357c8: moved to src/naka/libkn/obj_observer.cpp
 
@@ -336,13 +336,13 @@ u32 get_global_358050(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013cb80: definitio
 
 void dk__COMMAND_DRAW__resetBGskip(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013d7d0: definition moved into src/anon/unit_0013a8b8.cpp
 
-u32 func_0013d810(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013d810: definition moved into src/anon/unit_0013a8b8.cpp
+u32 gauge_draw_get_global_3485f8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013d810: definition moved into src/anon/unit_0013a8b8.cpp
 
 u32 dk__JumpEffect__outIsExist(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013ef80: definition moved into src/anon/unit_0013ef70.cpp
 
 void dk__ObjCamera__destroy(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00140db0: definition moved into src/anon/unit_0013fca8.cpp
 
-void func_00143278(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143278: definition moved into src/anon/unit_00142c90.cpp
+void dk__Octree__resetSkipAll(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143278: definition moved into src/anon/unit_00142c90.cpp
 
 void dk__Octree__wallClipOff(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001432a8: definition moved into src/anon/unit_00142c90.cpp
 
@@ -358,7 +358,7 @@ void func_0014a4f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a4f0: moved to src/a
 
 void dk__allFadeEnable(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014ace8: definition moved into src/harata/libdk/fade.cpp
 
-u32 func_0014ca38(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014ca38: definition moved into src/anon/unit_0014c7f0.cpp
+u32 timer_get_count(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014ca38: definition moved into src/anon/unit_0014c7f0.cpp
 
 // 0014df98: moved to src/anon/unit_0014d680.cpp
 
@@ -384,7 +384,7 @@ void dk__Motion__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00161530: definitio
 
 u32 dk__Camera__isMultiCrossFade(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00162088: definition moved into src/anon/unit_001614e8.cpp
 
-u32 func_00162098(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00162098: definition moved into src/anon/unit_001614e8.cpp
+u32 dk__Camera__isCrossFade(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00162098: definition moved into src/anon/unit_001614e8.cpp
 
 void dk__ObjOcc__disableWall(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00165870: definition moved into src/anon/unit_001656b8.cpp
 
@@ -421,7 +421,7 @@ u32 YS__FONT__GetSequence(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ab810: defin
 
 // 001ad938: moved to src/anon/unit_001abb28.cpp
 
-u32 func_001ae990(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ae990: definition moved into src/anon/unit_001ada38.cpp
+u32 cd_get_last_error(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ae990: definition moved into src/anon/unit_001ada38.cpp
 
 u32 get_global_1c9408c(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001aec40: definition moved into src/anon/unit_001ada38.cpp
 
@@ -631,7 +631,7 @@ u32 func_002bd250(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bd250: definition mo
 
 void worldmap__Manager__readPackEnable(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bea00: definition moved into src/anon/unit_002be020.cpp
 
-void func_002c22a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c22a8: definition moved into src/anon/unit_002c2228.cpp
+void worldmap__Key__setTable(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c22a8: definition moved into src/anon/unit_002c2228.cpp
 
 void func_002cb530(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002cb530: definition moved into src/anon/unit_002cb200.cpp
 
@@ -795,7 +795,7 @@ void dk__Monochrome__setEffectCommonRead(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x
 
 u32 obj_state_is_5(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013ba50: definition moved into src/anon/unit_0013a8b8.cpp
 
-u32 func_001410b8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001410b8: definition moved into src/anon/unit_0013fca8.cpp
+u32 dk__ObjCamera__isExist(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001410b8: definition moved into src/anon/unit_0013fca8.cpp
 
 void dk__Blur__setBlurType(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a7e8: moved to src/anon/unit_00149fa8.cpp
 
@@ -905,7 +905,7 @@ void Tz__MenuBase__SetLoadImage(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00287eb8:
 
 // 002baf38: moved to src/anon/unit_002bac78.cpp
 
-u32 func_002bfdf8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bfdf8: definition moved into src/anon/unit_002bebd0.cpp
+u32 worldmap__Event__isActive(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bfdf8: definition moved into src/anon/unit_002bebd0.cpp
 
 u32 get_global_361f60(u32 a0, u32 a1, u32 a2, u32 a3);  // 002cebb0: moved to src/taito/minigame_base.cpp (linked unit)
 
@@ -1061,9 +1061,9 @@ void draw_reset_bound_texture(u32 a0, u32 a1, u32 a2, u32 a3);  // 00109330: mov
 
 void kn__Friend__disableSystemWishDir(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010f8f0: definition moved into src/anon/unit_0010f338.cpp
 
-f32 func_00112c28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00112c28: definition moved into src/anon/unit_001117d8.cpp
+f32 friend_get_global_3417c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00112c28: definition moved into src/anon/unit_001117d8.cpp
 
-f32 func_00112c38(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00112c38: definition moved into src/anon/unit_001117d8.cpp
+f32 friend_get_global_3417cc(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00112c38: definition moved into src/anon/unit_001117d8.cpp
 
 f32 kn__FriendPersonality__getMagicRatio(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001142a0: definition moved into src/anon/unit_001142a0.cpp
 
@@ -1126,11 +1126,11 @@ void dk__ObjCamera__setHome(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00140f20: def
 
 f32 func_00141070(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00141070: definition moved into src/anon/unit_0013fca8.cpp
 
-void func_001431c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001431c0: definition moved into src/anon/unit_00142c90.cpp
+void dk__Octree__clearFlag140(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001431c0: definition moved into src/anon/unit_00142c90.cpp
 
 void dk__Octree__setSkipAll(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143268: definition moved into src/anon/unit_00142c90.cpp
 
-void func_00143298(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143298: definition moved into src/anon/unit_00142c90.cpp
+void dk__Octree__wallClipOn(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143298: definition moved into src/anon/unit_00142c90.cpp
 
 // 00149308: moved to src/harata/libdk/mapfile.cpp
 
@@ -1188,7 +1188,7 @@ u32 YS__OBJPART__GetChangeinCommand(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b7
 
 // 0x1c8cc0: moved to src/yasui/libys/summon.cpp
 
-void func_001d1708(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d1708: definition moved into src/anon/unit_001d14e0.cpp
+void YS__MISSION2D__clear_flag4(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d1708: definition moved into src/anon/unit_001d14e0.cpp
 
 u32 func_001d56c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d56c8: definition moved into src/anon/unit_001d4f40.cpp
 

@@ -70,8 +70,8 @@ void worldmap__BG__hideObj(u32 a0) {
 // ---- 002c22a8 from src/anon/tiny.cpp
 namespace n002c22a8 {
 extern u32 D_01e2bd00 asm("D_01e2bd00");
-void func_002c22a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002c22a8jjjj");
-void func_002c22a8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void worldmap__Key__setTable(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23worldmap__Key__setTablejjjj");
+void worldmap__Key__setTable(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_01e2bd00 = (u32)a0;
 }
 }  // namespace n002c22a8
@@ -106,8 +106,8 @@ s32 worldmap__Key__getOpenNum(u8* a0) {
 
 // ---- 002c2358 from src/anon/auto80_199_queue.cpp
 namespace n002c2358 {
-u32 func_002c2358(u8* a0) asm("_Z13func_002c2358Ph");
-u32 func_002c2358(u8* a0) {
+u32 worldmap__Key__countBothFlagsSet(u8* a0) asm("_Z32worldmap__Key__countBothFlagsSetPh");
+u32 worldmap__Key__countBothFlagsSet(u8* a0) {
     u8* s0 = a0;
     s32 s1 = 2;
     u32 s2 = 0;
@@ -229,13 +229,13 @@ void func_002c2518(u32 a0) {
 
 // ---- 002c2550 from src/anon/tiny_auto80_queue.cpp
 namespace n002c2550 {
-u32 func_001c3748(...) asm("func_001c3748");
-u32 func_002c2550(u32 a0) asm("_Z13func_002c2550j");
-u32 func_002c2550(u32 a0) {
+u32 landing_find_entry_by_kind(...) asm("landing_find_entry_by_kind");
+u32 landing_entry_count(u32 a0) asm("_Z19landing_entry_countj");
+u32 landing_entry_count(u32 a0) {
     u32 count = 0;
     u32 cur = 0;
 
-    while ((cur = func_001c3748(a0, cur)) != 0) {
+    while ((cur = landing_find_entry_by_kind(a0, cur)) != 0) {
         ++count;
     }
 
@@ -246,12 +246,12 @@ u32 func_002c2550(u32 a0) {
 // ---- 002c2598 from src/anon/batch_w36.cpp
 namespace n002c2598 {
 u32 func_00192048(u32) asm("func_00192048");
-u8* func_001c3748(u32, u8*) asm("func_001c3748");
+u8* landing_find_entry_by_kind(u32, u8*) asm("landing_find_entry_by_kind");
 u32 landing_nth_entry_name(u32 a, s32 n) asm("landing_nth_entry_name");
 u32 landing_nth_entry_name(u32 a, s32 n) {
     s32 i = 0;
     u8* v = 0;
-    while ((v = func_001c3748(a, v)) != 0) {
+    while ((v = landing_find_entry_by_kind(a, v)) != 0) {
         if (i == n) return func_00192048(*(u16*)(v + 4));
         i++;
     }
@@ -261,13 +261,13 @@ u32 landing_nth_entry_name(u32 a, s32 n) {
 
 // ---- 002c2610 from src/anon/batch_w3724.cpp
 namespace n002c2610 {
-void* func_001c3748(s32, void*) asm("func_001c3748");
+void* landing_find_entry_by_kind(s32, void*) asm("landing_find_entry_by_kind");
 s32 u_tail4(u32) asm("_Z16u_tail4_00192048jjjj");
 s32 func_002c2610(s32 a0, s32 n) asm("func_002c2610");
 s32 func_002c2610(s32 a0, s32 n) {
     s32 i = 0;
     void* p = 0;
-    while ((p = func_001c3748(a0, p)) != 0) {
+    while ((p = landing_find_entry_by_kind(a0, p)) != 0) {
         if (i == n) return u_tail4(((u16*)p)[3]);
         i++;
     }
@@ -277,13 +277,13 @@ s32 func_002c2610(s32 a0, s32 n) {
 
 // ---- 002c2688 from src/anon/batch_w45.cpp
 namespace n002c2688 {
-u32 func_001c3748(u32, u32) asm("func_001c3748");
+u32 landing_find_entry_by_kind(u32, u32) asm("landing_find_entry_by_kind");
 u8 test_bit_by_halfword(u32) asm("test_bit_by_halfword");
 u8 landing_nth_entry_flag(u32 a0, s32 a1) asm("landing_nth_entry_flag");
 u8 landing_nth_entry_flag(u32 a0, s32 a1) {
     u32 v = 0;
     s32 i = 0;
-    while ((v = func_001c3748(a0, v)) != 0) {
+    while ((v = landing_find_entry_by_kind(a0, v)) != 0) {
         if (i == a1) return test_bit_by_halfword(v);
         i++;
     }
@@ -302,7 +302,7 @@ extern u8 D_0035f380[] asm("D_0035f380");
 extern u8 D_00347e40[] asm("D_00347e40");
 extern u8* D_00361c10 asm("D_00361c10");
 void func_0031a838(void*) asm("func_0031a838");
-void func_0031a830(void*) asm("func_0031a830");
+void zero_one_word(void*) asm("zero_one_word");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(void*) asm("YI__LAYOUT__LAYOUT");
 void func_0028d140(void*) asm("func_0028d140");
@@ -353,10 +353,10 @@ void func_002c26f8(WmLanding* t)
     for (s32 i = 7; i != -1; i--) {
         *(u32*)(e3 + 0) = 0; *(u32*)(e3 + 4) = 0; *(u32*)(e3 + 8) = 0;
         func_002361a0(e3 + 16);
-        func_0031a830(e3 + 432);
+        zero_one_word(e3 + 432);
         ((Id3b2c29d8*)(e3 + 436))->Fill(0xffff);
         ((Id3h2c29d8*)(e3 + 440))->Fill(0xffff);
-        func_0031a830(e3 + 432);
+        zero_one_word(e3 + 432);
         e3 += 448;
     }
     u8* m1 = t->obj_2e60;
@@ -395,7 +395,7 @@ extern u8 D_0035f380[] asm("D_0035f380");
 extern u8 D_00347e40[] asm("D_00347e40");
 extern u8* D_00361c10 asm("D_00361c10");
 void func_0031a838(void*) asm("func_0031a838");
-void func_0031a830(void*) asm("func_0031a830");
+void zero_one_word(void*) asm("zero_one_word");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(void*) asm("YI__LAYOUT__LAYOUT");
 void func_0028d140(void*) asm("func_0028d140");
@@ -446,10 +446,10 @@ void dk__WM_LANDING__WM_LANDING(WmLanding* t)
     for (s32 i = 7; i != -1; i--) {
         *(u32*)(e3 + 0) = 0; *(u32*)(e3 + 4) = 0; *(u32*)(e3 + 8) = 0;
         func_002361a0(e3 + 16);
-        func_0031a830(e3 + 432);
+        zero_one_word(e3 + 432);
         ((Id3b2c29d8*)(e3 + 436))->Fill(0xffff);
         ((Id3h2c29d8*)(e3 + 440))->Fill(0xffff);
-        func_0031a830(e3 + 432);
+        zero_one_word(e3 + 432);
         e3 += 448;
     }
     u8* m1 = t->obj_2e60;

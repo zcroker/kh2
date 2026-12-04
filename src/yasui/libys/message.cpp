@@ -88,7 +88,7 @@ void YS__MESSAGE__Set(s32 idx, void* obj) {
     if (has4(p)) YS__FONT__SetImage(p->val);
 }
 
-void func_00192028(s32 idx) {
+void message_file_clear(s32 idx) {
     MSGFILE* s = &s_files[idx];
     s->file = 0;
     s->data = 0;
@@ -113,7 +113,7 @@ void u_tail4_00192048(u32 id, u32, u32, u32)
 
 extern "C" {
 char* YS__MESSAGE__Sprintf(char* buf, const char* fmt, ...);
-char* func_00192e50(u8* s, char* out, s32 unused, ...);
+char* message_format(u8* s, char* out, s32 unused, ...);
 
 static char s_text[256];
 static char s_num[6][8];
@@ -126,7 +126,7 @@ void func_001920f0(u8* msg) {
             k++;
         }
     }
-    func_00192e50(msg, s_text, 256, s_num[0], s_num[1], s_num[2], s_num[3], s_num[4], s_num[5]);
+    message_format(msg, s_text, 256, s_num[0], s_num[1], s_num[2], s_num[3], s_num[4], s_num[5]);
 }
 
 static char s_path[40];
@@ -163,7 +163,7 @@ void YS__MESSAGE__Exit(s32 i) {
     void* p = s_files[i].file;
     if (p) {
         func_00170950(p);
-        func_00192028(i);
+        message_file_clear(i);
     }
 }
 
@@ -193,7 +193,7 @@ u8* YS__MESSAGE__each(u8* p) {
 
 s32 YS__MESSAGE__is_control_code(u8* p, s32 i);
 
-u8* func_001923c8(u8* p) {
+u8* message_next_page(u8* p) {
     if (p == 0) return 0;
     while (1) {
         if (YS__MESSAGE__is_control_code(p, 0)) {
@@ -210,7 +210,7 @@ s32 YS__MESSAGE__is_control_code(u8* p, s32 i) {
 }
 
 // Decodes the text code at p[i]: plain codes >= 32, two-byte codes 25..31 + next byte, else -1.
-s32 func_00192450(u8* p, s32 i) {
+s32 message_decode_char(u8* p, s32 i) {
     u32 c = p[i];
     s32 r = c - 32;
     if (c < 32) {
@@ -228,7 +228,7 @@ s32 YS__MESSAGE__get_short(u8* p, s32 i) {
     return (s16)(p[i] | p[j] << 8);
 }
 
-s32 func_001924c0(u8* p) {
+s32 message_count_pages(u8* p) {
     s32 n = 1;
     while (p != 0) {
         if (YS__MESSAGE__is_control_code(p, 0)) {
@@ -243,8 +243,8 @@ void YS__MESSAGE__STYLE__reset(MsgStyle*);
 f32 YS__MESSAGE__STYLE__get_h_scale(MsgStyle*);
 }
 
-u8* func_00192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) asm("_Z13func_00192528Pv");
-u8* func_00192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
+u8* message_measure_page(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) asm("_Z20message_measure_pagePv");
+u8* message_measure_page(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
     out->w = 0;
     s32 prev = -1;
     s32 stop = 0;
@@ -289,7 +289,7 @@ u8* func_00192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
             }
             }
         } else {
-            s32 c = func_00192450(p, 0);
+            s32 c = message_decode_char(p, 0);
             u32 w = YS__FONT__get_width(font, c);
             if (c == 0x46 && prev == c) {
                 w -= 2;
@@ -310,7 +310,7 @@ u8* func_00192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
 
 extern "C" {
 u8* to_192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
-    return func_00192528(p, font, st, out);
+    return message_measure_page(p, font, st, out);
 }
 
 void YS__MESSAGE___get_page_size(u8* p, MsgFont* font, MsgStyle st, MsgSize* out) {
@@ -320,7 +320,7 @@ void YS__MESSAGE___get_page_size(u8* p, MsgFont* font, MsgStyle st, MsgSize* out
 struct R192868 { u32 max; s32 sum; };
 
 // The original returns nothing here, but the caller below uses v0 (the last line pointer).
-void func_00192868(u8* n, MsgFont* a, MsgStyle* b, R192868* out)
+void message_measure_line(u8* n, MsgFont* a, MsgStyle* b, R192868* out)
 {
     R192868 tmp;
     s32 k;
@@ -350,17 +350,17 @@ void func_00192868(u8* n, MsgFont* a, MsgStyle* b, R192868* out)
 }
 
 void func_00192940(u8* p, MsgFont* font, MsgStyle st, R192868* out) {
-    func_00192868(p, font, &st, out);
+    message_measure_line(p, font, &st, out);
 }
 
 struct P2 { u32 x, y; };
 typedef u8* (*LineFn)(u8*, MsgFont*, MsgStyle*, R192868*);
-void func_00192990(u8* a0, MsgFont* a1, MsgStyle c, P2* a3) {
+void message_measure_text(u8* a0, MsgFont* a1, MsgStyle c, P2* a3) {
     P2 l;
     l.x = 0; l.y = 0;
     a3->x = 0; a3->y = 0;
     while (a0) {
-        a0 = ((LineFn)func_00192868)(a0, a1, &c, (R192868*)&l);
+        a0 = ((LineFn)message_measure_line)(a0, a1, &c, (R192868*)&l);
         a3->x = l.x < a3->x ? a3->x : l.x;
         a3->y = l.y < a3->y ? a3->y : l.y;
     }
@@ -482,7 +482,7 @@ u8* func_00192de8(const u16* s, s32 n, u8* out) {
 }
 
 // Expands '\r' markers in a message with formatted varargs.
-char* func_00192e50(u8* s, char* out, s32 unused, ...) {
+char* message_format(u8* s, char* out, s32 unused, ...) {
     va_list ap;
     va_start(ap, unused);
     u8* start = s;

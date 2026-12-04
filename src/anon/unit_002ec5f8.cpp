@@ -20,7 +20,7 @@ namespace YS { struct OBJ; }
 void h_0017c4c8(void*, HV*) asm("YS__OBJ__prepare_jump");
 void h_0017c430(void*) asm("YS__OBJ__prepare_jump_height");
 void h_0017c660(void*, void*) asm("YS__ACTION_JUMP__end");
-HV h_0017c870(void*, void*, f32, f32) asm("func_0017c870");
+HV h_0017c870(void*, void*, f32, f32) asm("action_jump_calc_movement_limit");
 void h_change_action(void*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 void h_set_pos(void*, HV*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 HV h_get_current_pos(void*) asm("_ZN2Ti4Path15get_current_posEv");
@@ -237,7 +237,7 @@ extern "C" void Ts__ACTION_SKATEBOARDRIDEEDGE__start(u32, u32 b) {
 // ---- 2eca9c
 void path_2ecaa0(void* c, u8* o) {}
 
-extern "C" void func_002ecaa8(void* c, u8* o, HV* q) {
+extern "C" void Ts__ACTION_SKATEBOARDRIDEEDGE__jump(void* c, u8* o, HV* q) {
     wtarget_002eb460(o, q);
 }
 
@@ -260,7 +260,7 @@ s32 Ts__ACTION_SKATEBOARDRIDEEDGE__calc_movement(u32) asm("Ts__ACTION_SKATEBOARD
 void Ts__ACTION_SKATEBOARDRIDEEDGE__control(u32) asm("Ts__ACTION_SKATEBOARDRIDEEDGE__control");
 extern f32 D_01e2c060 asm("D_01e2c060");
 extern f32 D_00349e10 asm("D_00349e10");
-extern "C" void func_002ecb10(u32 a0, u32 a1) {
+extern "C" void Ts__ACTION_SKATEBOARDRIDEEDGE__update(u32 a0, u32 a1) {
     if (Ts__CheckCancel(a1)) return;
     D_01e2c060 += D_00349e10;
     if (10.0f < D_01e2c060 || Ts__ACTION_SKATEBOARDRIDEEDGE__calc_movement(a1)) Ts__ACTION_SKATEBOARDRIDEEDGE__control(a1);
@@ -307,7 +307,7 @@ u64 dpmul(u64, u64) asm("dpmul");
 f32 __truncdfsf2(u64) asm("__truncdfsf2");
 f32 sinf(f32) asm("sinf");
 W1840Vec* YS__OBJ__get_pos(W1840PathOwner*) asm("YS__OBJ__get_pos");
-extern "C" W1840Vec* func_002ecb90(W1840Vec* r, void* self, W1840PathOwner* o) {
+extern "C" W1840Vec* Ts__ACTION_SKATEBOARDRIDEEDGE__get_move_offset(W1840Vec* r, void* self, W1840PathOwner* o) {
     f32 s = D_01e2c060 / 10.0f;
     s = sinf(__truncdfsf2(dpmul(fptodp(s * 3.14159274f), 0x3fe0000000000000ULL)));
     W1840Vec p;

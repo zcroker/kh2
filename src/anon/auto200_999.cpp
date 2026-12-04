@@ -2,12 +2,12 @@
 #include "../tozawa/menu_sound.hpp"
 
 u32 dk__Ft4Base__createPacket(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_00149350(u32, u32, u32, u32);
+u32 dk__MapFile__setAreaName(u32, u32, u32, u32);
 void obj_init_fields_14b150(u32, u32, u32, u32, u32, u32, u32, u32);  // obj_init_fields_14b150
 u32 kn__EffectObserver__clear(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_00177dc8(...);
+u32 YS__PLAYER__ctor_b(...);
 u32 YS__UNIT__SetPlayer(...);  // store_global_35ed04
-u32 func_00185ed8(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 YS__BTLOBJ__ctor_base(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_001b3b70(u32, u32, u32, u32, u32, u32, u32, u32);
 void obj_init_float_const(void *);  // obj_init_float_const
 void YS__MESSAGEDRAW__set_font_size(void *, u32);
@@ -37,7 +37,7 @@ void YS__OBJ_ATTACK__clear(u32);  // array8_free_slots
 void abort(void) __attribute__((noreturn));
 u32 func_00290738(...);
 void YS__VOICE_EE__dtor(u32);
-void func_0014c8e0();
+void timer_clear_all();
 typedef void (*Fn_00322908)(u32, u32);
 extern u8 D_0014c7f0;
 extern u8 D_0032f234;
@@ -114,9 +114,9 @@ static inline u32 addr_D_00350e60() { return (u32)&D_00350e60; }
 
 // 00135e10: moved to src/naka/libkn/effect_observer.cpp
 
-u32 func_0013e900(u32 a0);  // 0x0013e900: definition moved into src/anon/unit_0013dfb8.cpp
+u32 dk__Ft4Base__Ft4Base_2(u32 a0);  // 0x0013e900: definition moved into src/anon/unit_0013dfb8.cpp
 
-void func_0015cb18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
+void mapcolor_get_saved_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
                    u32 a7);  // 0x0015cb18: definition moved into src/anon/unit_0015cb18.cpp
 
 void dk_MapColor_getOnColorTable(u32, u32) asm(
@@ -177,7 +177,7 @@ u32 func_001977d8();  // 0x001977d8: definition moved into src/anon/unit_00195d0
 
 u32 YS__EVENT__CanStart();  // 0x00197800: definition moved into src/anon/unit_00195d00.cpp
 
-u32 func_001bf140(u32 a0, u32 a1);  // 0x001bf140: definition moved into src/anon/unit_001bc568.cpp
+u32 YS__PLAYER_COMMAND__mask_ab0_test(u32 a0, u32 a1);  // 0x001bf140: definition moved into src/anon/unit_001bc568.cpp
 
 f32 YS__OBJ__get_weight(u32 a0);  // 0x0016a0a0: definition moved into src/anon/unit_00169f98.cpp
 
@@ -236,7 +236,7 @@ u32 YS_OBJ_get_draw_color(u32 a0);  // 0x001946f0: definition moved into src/ano
 
 u32 YS__AREAINFO__IsShowNavimap();  // 0x001949d0: definition moved into src/anon/unit_00194790.cpp
 
-void func_001963c8(u32 a0);  // 0x001963c8: definition moved into src/anon/unit_00195d00.cpp
+void worldpoint_set_flag(u32 a0);  // 0x001963c8: definition moved into src/anon/unit_00195d00.cpp
 
 // 00198e70: moved to src/anon/unit_00198e40.cpp
 
@@ -264,7 +264,7 @@ void decrement_global_clamped();  // 0x00232718: definition moved into src/anon/
 
 u32 entry16_get_flag_bit(u32 a0);  // 0x002538f8: definition moved into src/anon/unit_002530c8.cpp
 
-void func_002f5c48(u32, ...);  // 0x002f5c48: definition moved into src/sdk/libdbc.c
+void dbc_debug_printf(u32, ...);  // 0x002f5c48: definition moved into src/sdk/libdbc.c
 
 u32 bit_test_idx(u32 a0, u32 a1, u32 a2);  // 0x00282228: definition moved into src/anon/unit_00281cf0.cpp
 
@@ -333,7 +333,7 @@ struct WORLDFLAG {
 } // namespace YS
 
 // 001c09c0: moved to src/anon/unit_001c0638.cpp
-u32 func_001c09c0(u32 a0);
+u32 YS__BONUSLEVEL__is_flag_set(u32 a0);
 
 u32 mission_flag_test(u32 a0);  // 0x001d5668: definition moved into src/anon/unit_001d4f40.cpp
 
@@ -389,8 +389,8 @@ void func_0031fe00(u32 a0, u32 a1);  // 0x0031fe00: definition moved into src/an
 void func_003201e8(u32 a0, u32 a1);  // 0x003201e8: definition moved into src/anon/unit_0031f2f8.cpp
 void func_00320468(u32 a0, u32 a1);  // 0x00320468: definition moved into src/anon/unit_0031f2f8.cpp
 // 003204c8: LIST<YS::ITEM_EFFECT>::Remove, now made by gcc in src/yasui/libys/itemeffectlist.cpp
-void wtarget_00320828(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00320828: definition moved into src/anon/unit_00320528.cpp
-void func_003208a8(u32 a0, u32 a1);  // 0x003208a8: definition moved into src/anon/unit_00320528.cpp
+void list_unlink_off80(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00320828: definition moved into src/anon/unit_00320528.cpp
+void list_unlink_off36(u32 a0, u32 a1);  // 0x003208a8: definition moved into src/anon/unit_00320528.cpp
 // 003216c8: LIST<ATTRACT>::Remove, now made by gcc in src/anon/attractlist.cpp
 void list_unlink_off40(u32 a0, u32 a1);  // 0x00321c50: definition moved into src/anon/unit_00321728.cpp
 void list_unlink_node(u32 a0, u32 a1);  // 0x00321ce8: definition moved into src/anon/unit_00321728.cpp
@@ -425,7 +425,7 @@ void dk__BILLBOARD_DISABLE_REASON__dtor_delete(u32 self);  // 0x0031d840: defini
 
 void big_obj_dtor(u32 self);  // 0x00319fb0: definition moved into src/anon/unit_003197d0.cpp
 
-void func_0031e690(u32 self);  // 0x0031e690: definition moved into src/anon/unit_0031e268.cpp
+void YS__PARTY__dtor(u32 self);  // 0x0031e690: definition moved into src/anon/unit_0031e268.cpp
 
 u32 gxx_size_of_encoded_value(u32 a0);  // 0x003149e8: definition moved into src/libsupc++/eh_personality.cpp
 

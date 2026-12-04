@@ -58,7 +58,7 @@ extern char D_01e2d980[];
 extern DbcRecv D_01e2da80;
 extern int func_00305660(int);
 extern int func_00305640(int);
-extern int func_002f5c48(const char *, ...);
+extern int dbc_debug_printf(const char *, ...);
 int sceDbcSendData(int a, int b, int *size, unsigned char *buf);  // 0x002f56e8: definition moved into src/sdk/libdbc.c
 
 int sceDbcReceiveData(int a, int b, int *size, unsigned char *buf);  // 0x002f5b20: definition moved into src/sdk/libdbc.c

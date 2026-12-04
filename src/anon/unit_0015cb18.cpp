@@ -8,9 +8,9 @@
 // ---- 0x0015cb18 (src/anon/auto200_999.cpp)
 namespace n0015cb18 {
 extern u8 D_004f36a8 asm("D_004f36a8");
-void func_0015cb18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
-                   u32 a7) asm("func_0015cb18");
-void func_0015cb18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
+void mapcolor_get_saved_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
+                   u32 a7) asm("mapcolor_get_saved_rgba");
+void mapcolor_get_saved_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
                    u32 a7) {
     u8 *p = (u8 *)&D_004f36a8;
     *(u8 *)a0 = p[0];
@@ -23,8 +23,8 @@ void func_0015cb18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 // ---- 0x0015cb48 (src/anon/tiny_auto80_solver.cpp)
 namespace n0015cb48 {
 extern u8 D_004f3700 asm("D_004f3700");
-void func_0015cb48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0015cb48");
-void func_0015cb48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void mapcolor_get_current_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("mapcolor_get_current_rgba");
+void mapcolor_get_current_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u8* p = (u8*)&D_004f3700;
     *(u8*)a0 = p[0];
     *(u8*)a1 = p[1];
@@ -77,8 +77,8 @@ extern "C" void func_0015cbe8(u8 a, u8 b, u8 c, u8 d) {
 namespace n0015cc18 {
 struct Rgba { u8 r, g, b, a; };
 extern Rgba D_004f3704[] asm("D_004f3704");
-void func_0015cc18(s32 i, u8 r, u8 g, u8 b, u8 a) asm("func_0015cc18");
-void func_0015cc18(s32 i, u8 r, u8 g, u8 b, u8 a) {
+void dk__MapColor__setOnColorTable(s32 i, u8 r, u8 g, u8 b, u8 a) asm("dk__MapColor__setOnColorTable");
+void dk__MapColor__setOnColorTable(s32 i, u8 r, u8 g, u8 b, u8 a) {
     Rgba* c = &D_004f3704[i];
     c->r = r; c->g = g; c->b = b; c->a = a;
 }
@@ -138,8 +138,8 @@ struct FadeEnt { u32 pad[3]; u32 count; f32 alpha; };
 extern FadeEnt D_004f3694 asm("D_004f3694");
 extern FadeEnt D_004f36ec asm("D_004f36ec");
 extern FadeEnt D_004f3744 asm("D_004f3744");
-void wtarget_0015ccf0(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_0015ccf0jjjj");
-void wtarget_0015ccf0(u32 a, u32 b, u32 c, u32 d) {
+void dk__MapColor__static_init_and_destroy(u32 a, u32 b, u32 c, u32 d) asm("_Z37dk__MapColor__static_init_and_destroyjjjj");
+void dk__MapColor__static_init_and_destroy(u32 a, u32 b, u32 c, u32 d) {
     if (b == 0xffff && a == 1) { D_004f3694.count = 0; D_004f3694.alpha = 255.0f; }
     if (b == 0xffff && a == 1) { D_004f36ec.count = 0; D_004f36ec.alpha = 255.0f; }
     if (b == 0xffff && a == 1) { D_004f3744.count = 0; D_004f3744.alpha = 255.0f; }
@@ -148,9 +148,9 @@ void wtarget_0015ccf0(u32 a, u32 b, u32 c, u32 d) {
 
 // ---- 0x0015cd90 (src/anon/tiny_wrappers_more.cpp)
 namespace n0015cd90 {
-u32 func_0015ccf0(u32, u32, u32, u32) asm("func_0015ccf0");
+u32 dk__MapColor__static_init_and_destroy(u32, u32, u32, u32) asm("dk__MapColor__static_init_and_destroy");
 u32 dk__MapColor__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__MapColor__static_init");
 u32 dk__MapColor__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0015ccf0(0x00000001u, 0x0000ffffu, a2, a3);
+    return dk__MapColor__static_init_and_destroy(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n0015cd90

@@ -220,7 +220,7 @@ kn__ModelBG__drawCommon:
 	lw	$5,104($29)
 	beqz	$2,.L0011fab4
 	lw	$4,100($29)
-	jal	func_00109708
+	jal	gif_add_tex2_default
 	lw	$4,96($29)
 	lw	$4,100($29)
 .L0011fab4:
@@ -354,7 +354,7 @@ kn__ModelBG__drawCommon:
 	lw	$15,52($29)
 	move	$4,$2
 	move	$5,$16
-	jal	func_00109f58
+	jal	gs_alpha_for_blend_mode
 	lbu	$6,7($15)
 	sw	$21,32($29)
 	lw	$10,72($29)
@@ -438,7 +438,7 @@ kn__ModelBG__drawCommon:
 	addiu	$8,$8,-1
 	move	$5,$0
 	li	$6,2
-	jal	func_00132390
+	jal	kn__AnimationWork__findMatch
 	li	$7,-1
 	beqz	$2,.L0011fea8
 	move	$17,$2
@@ -488,7 +488,7 @@ kn__ModelBG__drawCommon:
 	andi	$5,$5,0x3ff
 	dsll32	$5,$5,0x0
 	dsra32	$5,$5,0x0
-	jal	func_001334a8
+	jal	kn__UVScrollWork__calcOffset
 	addiu	$5,$5,1
 	sw	$2,28($29)
 .L0011fea8:
@@ -827,7 +827,7 @@ kn__ModelBG__drawCommon:
 .L00120350:
 	beqzl	$20,.L00120268
 	lw	$14,64($29)
-	jal	func_00109690
+	jal	gif_add_texflush
 	lw	$4,96($29)
 	b	.L00120268
 	lw	$14,64($29)

@@ -154,10 +154,10 @@ extern u8 D_0034e888[] asm("D_0034e888");
 extern u8 D_00363828[] asm("D_00363828");
 extern u8 D_003637e0[] asm("D_003637e0");
 void big_obj_dtor_b(void*) asm("big_obj_dtor_b");
-void func_002ee380(void*) asm("func_002ee380");
+void menu__Window__dtor(void*) asm("menu__Window__dtor");
 /*TARGET 0031e398*/
-void func_0031e398(u8* p) asm("func_0031e398");
-void func_0031e398(u8* p) {
+void YS__TUTORIAL_PAUSE__dtor_delete(u8* p) asm("YS__TUTORIAL_PAUSE__dtor_delete");
+void YS__TUTORIAL_PAUSE__dtor_delete(u8* p) {
     void** q36 = (void**)&((Obj398*)p)->vt_24;
     u8* o = p + offsetof(Obj398, inner);
     *(void**)&((Obj398*)p)->vt = D_0034e888;
@@ -175,7 +175,7 @@ void func_0031e398(u8* p) {
     func_00239870(o + offsetof(Win398Inner, mb78));
     big_obj_dtor_b(o);
     *q36 = D_003637e0;
-    func_002ee380(p);
+    menu__Window__dtor(p);
     func_00105110(p);
 }
 }  // namespace n0031e398
@@ -189,7 +189,7 @@ extern u8 D_0034e888[] asm("D_0034e888");
 extern u8 D_00363828[] asm("D_00363828");
 extern u8 D_003637e0[] asm("D_003637e0");
 void big_obj_dtor_b(void*) asm("big_obj_dtor_b");
-void func_002ee380(void*) asm("func_002ee380");
+void menu__Window__dtor(void*) asm("menu__Window__dtor");
 /*TARGET 0031e460*/
 // Destructor (0x31e398 is the deleting one).
 void func_0031e460(u8* p) asm("func_0031e460");
@@ -211,7 +211,7 @@ void func_0031e460(u8* p) {
     func_00239870(o + offsetof(Win398Inner, mb78));
     big_obj_dtor_b(o);
     *q36 = D_003637e0;
-    func_002ee380(p);
+    menu__Window__dtor(p);
     u32 t = (u32)p;
     (void)t;
 }
@@ -342,8 +342,8 @@ static inline u32 addr_D_0034ee08() { return (u32)&D_0034ee08; }
 static inline u32 addr_D_003503e0() { return (u32)&D_003503e0; }
 static inline u32 addr_D_00350e60() { return (u32)&D_00350e60; }
 /*TARGET 0031e690*/
-void func_0031e690(u32 self) asm("_Z13func_0031e690j");
-void func_0031e690(u32 self) {
+void YS__PARTY__dtor(u32 self) asm("_Z15YS__PARTY__dtorj");
+void YS__PARTY__dtor(u32 self) {
     u32 c0 = addr_D_0034e8b8();
     u32 c2824 = addr_D_00350e60();
     ((SeOwner*)self)->voice_iop_vt = c2824;
@@ -379,8 +379,8 @@ void func_0031e690(u32 self) {
 // 0031e740 (was src/anon/auto80_199_queue.cpp)
 namespace n0031e740 {
 /*TARGET 0031e740*/
-void func_0031e740(u32 self) asm("_Z13func_0031e740j");
-void func_0031e740(u32 self) {
+void YS__PARTY__dtor_delete(u32 self) asm("_Z22YS__PARTY__dtor_deletej");
+void YS__PARTY__dtor_delete(u32 self) {
     u32 c0 = addr_D_0034e8b8();
     u32 c2824 = addr_D_00350e60();
     ((SeOwner*)self)->voice_iop_vt = c2824;
@@ -433,8 +433,8 @@ u32 YS__VOICE_EE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0031e820 (was src/anon/auto80_199_queue.cpp)
 namespace n0031e820 {
 /*TARGET 0031e820*/
-void func_0031e820(u32 self) asm("_Z13func_0031e820j");
-void func_0031e820(u32 self) {
+void YS__PLAYER__dtor(u32 self) asm("_Z16YS__PLAYER__dtorj");
+void YS__PLAYER__dtor(u32 self) {
     u32 s16 = self;
     ((SeOwner*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + offsetof(SeOwner, voice_iop_vt));
@@ -450,8 +450,8 @@ void func_0031e820(u32 self) {
 // 0031e878 (was src/anon/auto80_199_queue.cpp)
 namespace n0031e878 {
 /*TARGET 0031e878*/
-void func_0031e878(u32 self) asm("_Z13func_0031e878j");
-void func_0031e878(u32 self) {
+void YS__PLAYER__dtor_delete(u32 self) asm("_Z23YS__PLAYER__dtor_deletej");
+void YS__PLAYER__dtor_delete(u32 self) {
     u32 s16 = self;
     ((SeOwner*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + offsetof(SeOwner, voice_iop_vt));
@@ -602,8 +602,8 @@ void func_0031e940(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0031e948 (was src/anon/auto80_199_queue.cpp)
 namespace n0031e948 {
 /*TARGET 0031e948*/
-void func_0031e948(u32 self) asm("_Z13func_0031e948j");
-void func_0031e948(u32 self) {
+void YS__FRIEND__dtor(u32 self) asm("_Z16YS__FRIEND__dtorj");
+void YS__FRIEND__dtor(u32 self) {
     u32 s16 = self;
     ((SeOwner*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + offsetof(SeOwner, voice_iop_vt));
@@ -619,8 +619,8 @@ void func_0031e948(u32 self) {
 // 0031e9a0 (was src/anon/auto80_199_queue.cpp)
 namespace n0031e9a0 {
 /*TARGET 0031e9a0*/
-void func_0031e9a0(u32 self) asm("_Z13func_0031e9a0j");
-void func_0031e9a0(u32 self) {
+void YS__FRIEND__dtor_delete(u32 self) asm("_Z23YS__FRIEND__dtor_deletej");
+void YS__FRIEND__dtor_delete(u32 self) {
     u32 s16 = self;
     ((SeOwner*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + offsetof(SeOwner, voice_iop_vt));
@@ -778,8 +778,8 @@ void func_0031ebb0(u8* o) {
 // 0031ebf8 (was src/anon/auto80_199_queue.cpp)
 namespace n0031ebf8 {
 /*TARGET 0031ebf8*/
-void func_0031ebf8(u32 self) asm("_Z13func_0031ebf8j");
-void func_0031ebf8(u32 self) {
+void YS__BTLOBJ__dtor(u32 self) asm("_Z16YS__BTLOBJ__dtorj");
+void YS__BTLOBJ__dtor(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
@@ -809,8 +809,8 @@ void func_0031ebf8(u32 self) {
 // 0031ec98 (was src/anon/auto80_199_queue.cpp)
 namespace n0031ec98 {
 /*TARGET 0031ec98*/
-void func_0031ec98(u32 self) asm("_Z13func_0031ec98j");
-void func_0031ec98(u32 self) {
+void YS__BTLOBJ__dtor_delete(u32 self) asm("_Z23YS__BTLOBJ__dtor_deletej");
+void YS__BTLOBJ__dtor_delete(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
@@ -865,8 +865,8 @@ void func_0031ed40(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0031ed48 (was src/anon/auto80_199_queue.cpp)
 namespace n0031ed48 {
 /*TARGET 0031ed48*/
-void func_0031ed48(u32 self) asm("_Z13func_0031ed48j");
-void func_0031ed48(u32 self) {
+void YS__NPC__dtor(u32 self) asm("_Z13YS__NPC__dtorj");
+void YS__NPC__dtor(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_003503e0();
 
@@ -893,8 +893,8 @@ void func_0031ed48(u32 self) {
 // 0031edc8 (was src/anon/auto80_199_queue.cpp)
 namespace n0031edc8 {
 /*TARGET 0031edc8*/
-void func_0031edc8(u32 self) asm("_Z13func_0031edc8j");
-void func_0031edc8(u32 self) {
+void YS__NPC__dtor_delete(u32 self) asm("_Z20YS__NPC__dtor_deletej");
+void YS__NPC__dtor_delete(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_003503e0();
 
@@ -1139,8 +1139,8 @@ void func_0031f040(u32 self) {  // big_obj_dtor
 // 0031f0c0 (was src/anon/auto80_199_queue.cpp)
 namespace n0031f0c0 {
 /*TARGET 0031f0c0*/
-void func_0031f0c0(u32 self) asm("_Z13func_0031f0c0j");
-void func_0031f0c0(u32 self) {
+void YS__STDOBJ__dtor_delete(u32 self) asm("_Z23YS__STDOBJ__dtor_deletej");
+void YS__STDOBJ__dtor_delete(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_003503e0();
 
@@ -1204,7 +1204,7 @@ W1781Ent616* func_0031f168(W1781Mgr616* m, W1781Ent616* p) {
 
 // 0031f210 (gap; copy of 0x001b0188, was src/anon/unit_001ada38.cpp)
 namespace n0031f210 {
-u32 func_0018d420(u32, u32, u32, u32) asm("_Z13func_0018d420jjjj");
+u32 YS__ATTACK__dtor_base(u32, u32, u32, u32) asm("_Z21YS__ATTACK__dtor_basejjjj");
 extern u8 D_00350778 asm("D_00350778");
 u32 func_0031f210(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0031f210");
 /*TARGET 0031f210*/
@@ -1213,7 +1213,7 @@ u32 func_0031f210(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00350778;
     ((VtWord*)r4)->vt = r15;
-    u32 (*fp_call4_0018d420)(u32, u32, u32, u32) = func_0018d420;
+    u32 (*fp_call4_0018d420)(u32, u32, u32, u32) = YS__ATTACK__dtor_base;
     r2 = fp_call4_0018d420(r4, r5, r6, r7);
     return r2;
 }
@@ -1222,7 +1222,7 @@ u32 func_0031f210(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0031f238 (was src/anon/batch_w21.cpp)
 namespace n0031f238 {
 void func_00105110(void*) asm("func_00105110");
-void func_0018d420(void*) asm("func_0018d420");
+void YS__ATTACK__dtor_base(void*) asm("YS__ATTACK__dtor_base");
 extern u32 D_00350778 asm("D_00350778");
 /*TARGET 0031f238*/
 // 0x002df160: definition moved into src/anon/unit_002de3c8.cpp
@@ -1231,16 +1231,16 @@ extern u32 D_00350778 asm("D_00350778");
 
 // 002f0e60: moved to src/naka/libkn/trapfunctions.cpp
 
-void func_0031f238(void** p) asm("func_0031f238");
+void YS__ATTACK_MAGIC__dtor_delete(void** p) asm("YS__ATTACK_MAGIC__dtor_delete");
 // 0x002df160: definition moved into src/anon/unit_002de3c8.cpp
 
 // 002f0da8: moved to src/naka/libkn/trapfunctions.cpp
 
 // 002f0e60: moved to src/naka/libkn/trapfunctions.cpp
 
-void func_0031f238(void** p) {
+void YS__ATTACK_MAGIC__dtor_delete(void** p) {
     *p = &D_00350778;
-    func_0018d420(p);
+    YS__ATTACK__dtor_base(p);
     func_00105110(p);
 }
 }  // namespace n0031f238

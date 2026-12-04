@@ -245,7 +245,7 @@ void func_0014b220(u8*, s32, s32, s32, s32) asm("func_0014b220");
 void func_0014b208(u8*, s32, s32) asm("func_0014b208");
 void func_0014b630(u8*, u32) asm("func_0014b630");
 void func_0014b618(u8*, u32) asm("func_0014b618");
-void func_0014b468(u8*, s32, s32) asm("func_0014b468");
+void rectbase_set_uv_point(u8*, s32, s32) asm("rectbase_set_uv_point");
 void func_0014b628(u8*, u64) asm("func_0014b628");
 extern u64 D_00371510 asm("D_00371510");
 extern u64 D_00371518 asm("D_00371518");
@@ -302,14 +302,14 @@ void Tz__MenuObj__Init(Work* w) {
     func_0014b630(w->gs1, 96);
     func_0014b618(w->gs1, 0x30003);
     func_0014b208(w->gs1, 512, 416);
-    func_0014b468(w->gs1, 512, 416);
+    rectbase_set_uv_point(w->gs1, 512, 416);
     func_0014b628(w->gs1, D_00371510);
     func_0014b610(w->gs2, 0x131000070ULL);
     func_0014b5e0(w->gs2, 342);
     func_0014b630(w->gs2, 96);
     func_0014b618(w->gs2, 13);
     func_0014b208(w->gs2, 512, 416);
-    func_0014b468(w->gs2, 512, 416);
+    rectbase_set_uv_point(w->gs2, 512, 416);
     func_0014b628(w->gs2, D_00371518);
 }
 }  // namespace n0023d5b8
@@ -619,7 +619,7 @@ struct W1705Owner {
 s32 kn__vrand(s32) asm("kn__vrand");
 void fmatrix_set_identity(W1705Mtx*) asm("fmatrix_set_identity");
 void func_0011b7b0(W1705Mtx*, W1705Vec*) asm("func_0011b7b0");
-void func_0011c4e8(f32, s32, W1705Mtx*, W1705Motion*, s32, s32, s32) asm("func_0011c4e8");
+void kn__ModelObj__calcWithMatrix(f32, s32, W1705Mtx*, W1705Motion*, s32, s32, s32) asm("kn__ModelObj__calcWithMatrix");
 void kn__ModelObj__playAnimation(f32, s32) asm("kn__ModelObj__playAnimation");
 u8 u_call4_00139d78(s32) asm("_Z16u_call4_00139d78jjjj");
 f32 dk__Vsync__getFuncFrameTime(void) asm("dk__Vsync__getFuncFrameTime");
@@ -683,7 +683,7 @@ void Tz__MenuObj__update(W1705Owner* o)
                          "vmulx.wxyz $vf1, $vf1, $vf4x\n\tvmuly.wxyz $vf2, $vf2, $vf4y\n\tvmulz.wxyz $vf3, $vf3, $vf4z\n\t"
                          "sqc2 $vf1, 0(%0)\n\tsqc2 $vf2, 16(%0)\n\tsqc2 $vf3, 32(%0)"
                          : : "r"(mtx), "r"(&p->scale) : "memory");
-            func_0011c4e8(p->time, p->model, mtx, m, 0, 0, 0);
+            kn__ModelObj__calcWithMatrix(p->time, p->model, mtx, m, 0, 0, 0);
             kn__ModelObj__playAnimation(dt, p->model);
         }
     }

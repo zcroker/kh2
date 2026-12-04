@@ -16,7 +16,7 @@ struct Spr {
     void setFlip(s32 f) asm("dk__RectBase__setMirror");
     void set630(s32 a) asm("func_0014b630");
     void set620(s32 a) asm("func_0014b620");
-    void setScale(u16 w, u16 h) asm("func_0014b468");
+    void setScale(u16 w, u16 h) asm("rectbase_set_uv_point");
 };
 struct Ft4 {
     u8 b[288];

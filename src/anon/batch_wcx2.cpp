@@ -136,7 +136,7 @@ extern u8* D_0034e948;
 void YS__STDOBJ__reset_special_command(u8*) asm("_Z33YS__STDOBJ__reset_special_commandjjjj");
 u8* bar_find_named(u32, s32, u32, s32);  // find_entry16_by_half_word
 void YS__PLAYER_COMMAND__set_special_command(u8*, s32, u32, u32, u8*);
-void func_0019d720(u8*);
+void recom_release_and_init(u8*);
 #define ID4(s) ((s)[0] | ((s)[1] << 8) | ((s)[2] << 16) | ((s)[3] << 24))
 void set_special_command(u8* self, s32 cmd) asm("_ZN2YS6STDOBJ19set_special_commandEi");
 // command: moved to src/anon/unit_00197fe0.cpp
@@ -144,15 +144,15 @@ void set_special_command(u8* self, s32 cmd) asm("_ZN2YS6STDOBJ19set_special_comm
 extern u8 D_00350ca8[];
 extern u8 D_00350ca0[];
 extern s32 D_00350c88;
-u8* func_001ae460(u32);
-s32 func_001ae010(u32);
+u8* idx_find_entry(u32);
+s32 filename_is_stream(u32);
 s32 func_002f79c8(s32);
 s32 sceCdRead(u32, u32, u32, u8*);
-void func_001ae620(void);
-void func_001ae650(void);
+void cd_sync_wait(void);
+void cd_break_and_sync(void);
 void to_306698_arg10(void);  // to_306698_arg10
-s32 func_002f7dc8(void);
-u32 func_001ae0a0(u32 a0, u32 a1, u32 a2, u16 a3);  // 0x001ae0a0: definition moved into src/anon/unit_001ada38.cpp
+s32 sceCdGetError(void);
+u32 idx_read_sectors(u32 a0, u32 a1, u32 a2, u16 a3);  // 0x001ae0a0: definition moved into src/anon/unit_001ada38.cpp
 
 struct Q18 { u32 bits[8]; u8 queue[255]; u8 count; };
 extern Q18 D_0032fb68;
@@ -194,7 +194,7 @@ s32 func_00252098(s32);
 void Tz__LaySeq__create(Obj30*, s32, s32, s32, u32, u8*, u8*, s32, s32);
 void Tz__CANA__CreateNewMark(void);  // 0x00252208: definition moved into src/anon/unit_00250fb8.cpp
 
-f32 func_002f8a18(f32);
+f32 tanf(f32);
 f32 fabsf(f32);  // fabsf
 // 002d1bf8: clamp v (relative to the camera at +208) inside the view frustum, with margins lo/hi
 void func_002d1bf8(u8* cam, Vec4* v, f32* hi, f32* lo);  // 0x002d1bf8: definition moved into src/anon/unit_002cf260.cpp
@@ -290,7 +290,7 @@ extern f32 D_00349e14;
 void dk__INFO_BASE__update(u8*);
 s32 func_00139538(u8*);
 void func_00139510(u8*);
-void func_0014b950(u8*, s32, s16, u32, s32);
+void scis_set_rect(u8*, s32, s16, u32, s32);
 void func_00138c40(u8*, s32, s32);
 u32 func_0023aa98(u8*);
 void func_00150b68(u8*);
@@ -308,15 +308,15 @@ s32 func_001917c0(void);
 void YS__SHEET__add_drive_time(u8*, f32);
 void YS__PLAYER__exec_lkdash_effect(u8*);
 s32 YS__OBJ__can_control(u8*);  // vtable_call_slot64_flags
-void func_00178220(u8*);
+void player_arrive_area(u8*);
 void func_0017a3b0(u8*);
 // 00178758: moved to src/yasui/libys/player.cpp
 
 struct Ent13 { u32 key; union { s32 v; u16 sub; }; u32 a, b; };
 struct Tbl13 { s32 n; Ent13 e[1]; };
-u32 func_001ae210(u32);
-u16 func_001ae270(u32);
-Ent13* func_001ae308(Tbl13* t, u32 name);  // 0x001ae308: definition moved into src/anon/unit_001ada38.cpp
+u32 idx_name_crc32(u32);
+u16 idx_name_crc16(u32);
+Ent13* idx_table_find(Tbl13* t, u32 name);  // 0x001ae308: definition moved into src/anon/unit_001ada38.cpp
 
 extern u8 D_003511c2;
 extern u8 D_003511c0;
@@ -365,7 +365,7 @@ extern u8 D_01d5baa0[5];
 extern u32 D_003638d0;
 s32 func_001d9af8(void);
 u64 __udivdi3(u64, u64);
-s32 func_001d9c68(u8*);
+s32 all5_equal_one(u8*);
 void func_001d9ad8(s32);
 bool func_001d9b40(void);  // 0x001d9b40: definition moved into src/anon/unit_001d7458.cpp
 
@@ -540,7 +540,7 @@ extern Snd5* D_00348818;
 extern void* D_00348804;
 extern u8* D_00348800;
 void dk__POLYGONSE__destroy(void);
-void func_001537f8(void);
+void pointlight_exit(void);
 void func_00106420(void*);
 void dk__OctDrawFile__dtor(u8*);
 void dk__Octree__destroy(void);  // 0x00142f50: definition moved into src/anon/unit_00142c90.cpp
@@ -557,15 +557,15 @@ static inline __attribute__((always_inline)) u32* StP6(Tree6* t, s32 i) { return
 void dk__OctDrawFile__insertDrawObject(Tree6* t, Node6* n, u8 flag);  // 0x00146f28: definition moved into src/anon/unit_00145600.cpp
 
 struct Pg7 { u8 pad[15552]; s32 total; s32 count; s32 last; u8 pad2[4]; s32 page; s32 n0; s32 n1; s32 n2; u8 pad3; u8 one; };
-void func_00139948(s32);
-s32 func_00154910(Pg7*);
-s32 func_00154930(Pg7*);
+void dk__Obj2D__localShowGroup(s32);
+s32 dk__GAUGE_ENEMY__getBarIndex(Pg7*);
+s32 dk__GAUGE_ENEMY__getDispBarIndex(Pg7*);
 void func_00139598(u8*);
 void func_001544b0(Pg7*);
 void dk__GAUGE_ENEMY__updateHP(Pg7*, s32, s32);
 void func_001548a8(Pg7*, s32);
 // 00154950: moved to src/anon/unit_00153ea0.cpp
-void func_00154950(Pg7* p);
+void dk__GAUGE_ENEMY__initBars(Pg7* p);
 
 struct Sub4 { u8 pad[396]; void* owner; s32 f400; };
 extern f32 D_00349e14;
@@ -596,11 +596,11 @@ struct Mdl5 {
     u8 b208, b209, b210, b211;
     u32 f212, f216, f220;
 };
-void func_00141850(Mdl5*, u32);
+void dk__OctCollFile__setGroupMask(Mdl5*, u32);
 void fmatrix_set_identity(Mtx5*);
-void func_00142940(Mdl5*, Mtx5*);
-void func_00141808(Mdl5*);
-void func_001415e8(Mdl5* m, u32 hp, u32 a2);  // 0x001415e8: definition moved into src/anon/unit_00141458.cpp
+void dk__OctCollFile__setMatrix(Mdl5*, Mtx5*);
+void dk__OctCollFile__checkAttrKind5(Mdl5*);
+void dk__OctCollFile__setup(Mdl5* m, u32 hp, u32 a2);  // 0x001415e8: definition moved into src/anon/unit_00141458.cpp
 
 struct VB6 {
     f32 x, y, z, w;
@@ -612,7 +612,7 @@ struct Tri6 { VB6 v[2]; };
 struct Face6 { u8 pad[10]; u16 n; u8 pad2[4]; };
 struct Mesh6 { u8 pad[12]; Face6* faces; u8 pad2[8]; VB6* norms; u8 pad3[32]; u16* list; };
 void dk__OctCollFile__createPolygon(Mesh6*, Face6*, Tri6*);  // collect_entry_ptrs_by_halves
-s32 func_001628d8(VB6*, Tri6*, VB6*, VB6*);
+s32 segment_polygon_intersect(VB6*, Tri6*, VB6*, VB6*);
 // squared distance |b - a| (VU0, hand-written)
 static inline f32 Dist2_6(const VB6& b, const VB6& a)
 {
@@ -674,7 +674,7 @@ struct VB13 {
     VB13& operator=(const VB13& s) { QCOPY(this, &s); return *this; }
 } __attribute__((aligned(16)));
 struct Shk13 { u32 a; f32 b, c; u32 d; VB13 pos; };
-s32 func_001b5858(u8*);
+s32 YS__LIMIT__get_cost(u8*);
 u8* bar_find_named(u32, s32, u32, s32);  // find_entry16_by_half_word
 u32 YS__STDOBJ__get_camera_data(u32, s8*);
 void func_00185278(u32, u8, f32);
@@ -704,7 +704,7 @@ void func_001b1c10(u32, f32);
 void YS__OBJ__StopEndAll(s32);
 void YS__LIMIT_TABLE__update_score(u32, u32);
 void func_00170950(u32);
-s32 func_001b5858(u8*);
+s32 YS__LIMIT__get_cost(u8*);
 s32 func_001b5cb8(u8*);
 void func_001c8d98(u8*, s32);
 void YS__MISSION_GAUGE__destroy(u8*);
@@ -842,8 +842,8 @@ struct V33 {
     f32 x, y, z, w;
     V33& operator=(const V33& o) { if (this != &o) QCOPY(this, &o); return *this; }
 } __attribute__((aligned(16)));
-V33 func_00163650(const V33*, const V33*, const V33*);
-void func_00146788(V33* out, V33* p);  // 0x00146788: definition moved into src/anon/unit_00145600.cpp
+V33 plane_from_points_2(const V33*, const V33*, const V33*);
+void box_corners_to_planes(V33* out, V33* p);  // 0x00146788: definition moved into src/anon/unit_00145600.cpp
 
 struct V34 {
     f32 x, y, z, w;
@@ -946,7 +946,7 @@ void YI__IMAGE__ResetGS(void);
 void YI__WIN_SEQ__SetSize(u8*, u32, u32);
 void YI__SEQUENCE__Control(u8*);
 void YI__SEQUENCE__Draw(u8*);
-void func_001ac108(u8*, u32, u32, u32, u32);
+void ys_window_tail_draw(u8*, u32, u32, u32, u32);
 void YS__WINDOW__draw(Obj41*);
 void YS__TURNPAGE__draw(u8*, u32, u32);
 void YI__SEQUENCE__SetNumber(u8*, s32);
@@ -1157,8 +1157,8 @@ u8* YS__OBJ__SearchByEntry(s32);
 void func_002e2350(Obj57*);
 // 002e1f70: moved to src/anon/unit_002e1908.cpp
 
-V33 func_00163650(const V33*, const V33*, const V33*);
-void func_001468f0(V33* out, V33* p);  // 0x001468f0: definition moved into src/anon/unit_00145600.cpp
+V33 plane_from_points_2(const V33*, const V33*, const V33*);
+void box_corners_to_planes_2(V33* out, V33* p);  // 0x001468f0: definition moved into src/anon/unit_00145600.cpp
 
 struct V62 {
     f32 x, y, z, w;
@@ -1184,10 +1184,10 @@ void YS__PIERROT__AddExp(Obj62* o, u8* e, const V62* pos);  // 0x001b4198: defin
 struct Snd63 { u8 pad[5]; u8 pri; };
 struct Obj63 { u8 pad[32]; u32 fl; u8 m[2492]; u8* pl; };
 s32 func_001bd590(Obj63*);
-void func_001be890(Obj63*, u8*);
+void YS__PLAYER_COMMAND__make_override_menu(Obj63*, u8*);
 void func_001bc778(u8*);
 void func_001be540(Obj63*, u8*);
-void func_001bf0c8(Obj63*);
+void YS__FIELD_COMMAND__rebuild_menu(Obj63*);
 s32 func_001bdfe0(Obj63*);
 Snd63* YS__COMMAND_MENU__add(u8*, s32, s32, s32);
 s32 YS__PLAYER_COMMAND__is_disable_item(Obj63*);
@@ -1202,7 +1202,7 @@ extern u8 D_00351ec0[];
 extern u8 D_00351eb8[];
 void func_001bc778(u8*);
 s32 YS__MUTEX__is_lock(u8*, s32);
-s32 func_001bbf40(void);
+s32 YS__MISSION__info_flag_bit1(void);
 s32 func_001a36e0(s32);
 s32 func_001a3570(s32);
 u16* func_001a3868(s32);
@@ -1555,7 +1555,7 @@ void* AllocE(u32 n) asm("_ZN4AREA5AllocEj");
 void PaxCtorE(void* p) asm("_ZN3ryj3PAXC1Ev");
 void EvAllocInitE(void* self, void* buf, s32 n) asm("_ZN2sa11EVENT_ALLOC4initEPvi");
 void* YS__CACHE_BUFF__FixAlloc(s32 n);  // alloc_align128
-void func_00134668(void* p);
+void LIGHTSET__init(void* p);
 struct PoolA { u32 v; PoolA() { v = 0; } };
 struct PoolB { s32 id; u32 v; PoolB() { id = -1; } };
 struct PoolC { u32 a, b; PoolC() { a = 0; b = 0; } };
@@ -1584,7 +1584,7 @@ struct PoolH {
 };
 struct PoolI {
     u8 d[112];
-    PoolI() { func_00134668(this); }
+    PoolI() { LIGHTSET__init(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
 
@@ -1856,15 +1856,15 @@ u8* AllocR(u32 size) asm("_ZN4AREA5AllocEj");
 u32 func_00167f18_0290(s32 a) asm("func_00167f18");
 void Ti__MGOarashiPlayer__MGOarashiPlayer(u8* p, Src2d0* s, u32 v, u32 a, f32 f);
 void Ti__MGJumpPooh__MGJumpPooh(u8* p, Src2d0* s, u32 v, u32 a, f32 f);
-void func_002d9730(u8* p, Src2d0* s, u32 v, u32 a, f32 f);
+void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer_2(u8* p, Src2d0* s, u32 v, u32 a, f32 f);
 void Ti__MGObj__MGObj(u8* p, Src2d0* s, s32 k, u32 a, f32 f);
 void Ti__MGHachimitsuPo__MGHachimitsuPo(u8* p, Src2d0* s, u32 a, f32 f);
 void Ti__MGHachimitsuPod__MGHachimitsuPod(u8* p, Src2d0* s, u32 a, f32 f);
-void func_002d5d50(u8* p, Src2d0* s, u32 a, f32 f);
-void func_002d69c8(u8* p, Src2d0* s, u32 a, f32 f);
+void Ti__MGOarashiPo__ctor_2(u8* p, Src2d0* s, u32 a, f32 f);
+void Ti__MGOarashiBalloon__MGOarashiBalloon_2(u8* p, Src2d0* s, u32 a, f32 f);
 void Ti__MGOarashiPiglet__MGOarashiPiglet(u8* p, Src2d0* s, u32 a, f32 f);
 void func_00177f50_0290(u8* p, Src2d0* s, s32 k, u32 v, u32 a, f32 f) asm("YS__PLAYER__PLAYER");
-void func_002d29a8(u8* p, Src2d0* s, s32 k, u32 a, f32 f);
+void Ti__MGOarashiGimObj__MGOarashiGimObj(u8* p, Src2d0* s, s32 k, u32 a, f32 f);
 void Ti__MGJumpGimObj__MGJumpGimObj(u8* p, Src2d0* s, u32 a, f32 f);
 void Ti__MGHachimitsuGopher__MGHachimitsuGopher(u8* p, Src2d0* s, u32 a, f32 f);
 void Ti__MGHachimitsuGimObj__MGHachimitsuGimObj(u8* p, Src2d0* s, u32 a, f32 f);
@@ -2575,7 +2575,7 @@ extern const char D_0036c880[];
 extern const char D_0036c888[];
 extern u8 D_0034f250[];
 extern u8 D_0034fa78[];
-void func_00182df0(void);
+void YS__UNIT__ClearPlayer(void);
 u8* bar_find_named(u32, s32, u32, s32);  // find_entry16_by_half_word
 void chunk_find(u32, u16);
 void YS__HISTORY__next(void*, s32);
@@ -2614,8 +2614,8 @@ void func_0015de18(void);
 void dk__Camera__packet_kick(void);
 void dk__Camera__draw_queue_flush(void);
 void func_001618a0(void);
-void func_00161a10(void);
-void func_00161a28(void);
+void camera_set_number0_task(void);
+void camera_set_number1_task(void);
 void func_00161a40(void);
 void func_00161c70(void);
 void func_00167228(void);
@@ -2708,11 +2708,11 @@ void kn__ModelSKL__setTexture(u8*, u32, u32, u32, u32);
 void kn__Vif1__openGsRegisterPacket(void);
 void kn__Vif1__setGsRegisterPacket(s32, u64);
 void kn__Vif1__closeGsRegisterPacket(s32);
-u32 func_00109f58(s32, u32, u8);
-u32 func_00109ea8(s32, u32, u8);
+u32 gs_alpha_for_blend_mode(s32, u32, u8);
+u32 gs_test_for_blend_mode(s32, u32, u8);
 u32 kn__VU1Draw__getContext(void);  // get_table_34ed8
 void kn__VU1DrawContext__setPacketForce(u32, s32, u64, u64, u32, u32, s32, s32);
-void func_00109670(void);
+void vram_block_reserve_default(void);
 void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32 a6, u32 a7);  // 0x001219b8: definition moved into src/anon/unit_00120520.cpp
 
 // ---- 002f8420
@@ -2785,7 +2785,7 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg);  // 0x002c4e98: defi
 // ---- 0013c820
 u32 dk__COMMAND_DRAW__open(u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, f32);
 void func_00139570_c820(u32) asm("func_00139570");
-void func_0013c820(u32 a0, u32 a1);  // 0x0013c820: definition moved into src/anon/unit_0013a8b8.cpp
+void dk__COMMAND_DRAW__openHidden(u32 a0, u32 a1);  // 0x0013c820: definition moved into src/anon/unit_0013a8b8.cpp
 
 // ---- 00176818
 void func_0017f540(u8*, u32, f32, f32);
@@ -2800,7 +2800,7 @@ static inline __attribute__((always_inline)) void h_0017c108(u8* q, u32 f, u32 v
 
 // ---- 001d5cd0
 s32 YS__SUMMON_LEVEL__GetMax();
-s32 func_001d5b78(u32, u32);
+s32 YS__FORM_LEVEL__find_entry(u32, u32);
 struct G_001d5cd0 { u8 pad[4150]; u8 c; };
 extern G_001d5cd0 D_0032e020;
 s32 YS__FORM_LEVEL__GetSummonTable();  // 0x001d5cd0: definition moved into src/anon/unit_001d4f40.cpp
@@ -2891,7 +2891,7 @@ void kn__ModelMulti__dtor_delete(u32* p);  // 0x00123c98: definition moved into 
 
 // ---- 00143520
 struct S_00143520 { u8 pad[48]; Vec4 pos; u8 pad2[32]; s16 h96, h98, h100; u8 pad3[6]; f32 f108; u8 pad4[8]; u32 w120; u8 pad5[20]; };
-void func_0031b9e0(S_00143520*);
+void obj_reset_state_vectors(S_00143520*);
 void dk__Octree__getOnPolygonInfo(S_00143520*, u32);
 void dk__Octree__getOnPolygonInfo_2(Vec4* v, u32 a1);  // 0x00143520: definition moved into src/anon/unit_00142c90.cpp
 
@@ -2917,7 +2917,7 @@ struct E_001c3670 { u16 id; u8 pad[6]; };
 struct T_001c3670 { u32 x; s32 n; E_001c3670 e[1]; };
 extern T_001c3670* D_01d49560;
 extern u32 D_0032fca8[];
-void func_001c3670(u32 id);  // 0x001c3670: definition moved into src/anon/unit_001c2b58.cpp
+void landing_flag_set_both(u32 id);  // 0x001c3670: definition moved into src/anon/unit_001c2b58.cpp
 
 // ---- 001b14d8
 struct T2_001b14d8 { u32 a, b; };
@@ -2954,7 +2954,7 @@ bool f_002aaa38(s32 n);  // 0x002aaa38: definition moved into src/anon/unit_002a
 // ---- 002e0698
 extern u8* D_00361f60;
 struct VT_002e0698 { u8 pad[48]; u32 (*f)(void*); };
-void func_00180c88(u8*, u32, f32);
+void motion_start_or_capture(u8*, u32, f32);
 s32 func_00197920();
 void func_001d86a0(s32, u32);
 void Ti__MGJump__reset_combo_count(u8*);
@@ -3026,7 +3026,7 @@ extern s8 D_003638c8;
 s32 YS__SHEET__is_mpdrive(u32);
 s32 func_001b58a8();
 u8* func_00177860(u8*);
-void func_001a1d50(u32, f32);
+void sheet_add_mpdrive_time(u32, f32);
 extern f32 D_00349e10;
 // 00176f00: moved to src/yasui/libys/party.cpp
 
@@ -3037,7 +3037,7 @@ s32 func_0018ca48(u8);
 // 0018cd28: moved to src/yasui/libys/damage.cpp
 
 // ---- 001ab750
-void func_001b7e68(u8*, u32);
+void qwbuf_alloc(u8*, u32);
 u32 func_001aaea8(u8*, u32);
 void func_001b8010(u8*, u32, u32, u32, u32, u32, u32, u32, s32, u64, s32, u64, s32, u64, u64);
 void func_001b80d8_b750(u8*) asm("func_001b80d8");
@@ -3204,22 +3204,22 @@ const u8* fde_read_encoded_value_with_base(u8 encoding, u32 base, const u8* p, u
 
 // --------------------
 u32 func_001069e8(void);
-void func_00140850(u8*);
-void func_001403b0(u8*);
-void func_0013f608(u8*);
+void dk__ObjCamera__savePrevious(u8*);
+void dk__ObjCamera__updateObjective(u8*);
+void dk__ObjCamera__initAngle(u8*);
 void func_00140f30(u8*);
-void func_001407d0(u8*);
+void dk__ObjCamera__copyFromEventCamera(u8*);
 void dk__ObjCamera__setCamera(u8*, u8);
-void func_00140760(u8*);
+void dk__ObjCamera__updateSubjective(u8*);
 void func_0015a5a8(u8*);
 void func_00159070_x8002(u8*) asm("dk__ReactionCamera__update");
 void func_00159b00(u8*);
-void func_00159368(u8*);
+void dk__LightCycleCamera__update(u8*);
 void dk__DangleCamera__update(u8*);
 void dk__ScopeCamera__update(u8*);
-void func_00158658(u8*);
+void dk__CannonCamera__update(u8*);
 void dk__FPSCamera__update(u8*);
-void func_001589d0(u8*);
+void dk__BookCamera__update(u8*);
 
 void dk__ObjCamera__update(u8* p, u8 flag) asm("_Z21dk__ObjCamera__updatejjjj");
 void dk__ObjCamera__update(u8* p, u8 flag);  // 0x00140b68: definition moved into src/anon/unit_0013fca8.cpp
@@ -3238,7 +3238,7 @@ struct W14aaa8 {
     f32 t;
     f32 scale;
 };
-void wtarget_0014aaa8(W14aaa8* p) asm("_Z16wtarget_0014aaa8jjjj");
+void dk__Fade__update(W14aaa8* p) asm("_Z16dk__Fade__updatejjjj");
 // 0x0014aaa8: definition moved into src/harata/libdk/fade.cpp
 
 // --------------------
@@ -3253,7 +3253,7 @@ s32 dk__GAUGE_PLAYER__getDriveCounter(u8* p);
 struct Rel168Ent { u16 type; u16 flags; u32 pad; u32 ofs; u32 size; };
 struct Rel168Hdr { u32 pad; s32 count; u32 base; u32 pad2; Rel168Ent e[1]; };
 void kn__modelSetup(u32);
-void func_00131e80(u32);
+void color_tree_relocate(u32);
 void func_0013a8b8(u32);
 void ryj__EFFECT_DATA__Setup(u32);
 void func_00127d40(u32);
@@ -3280,7 +3280,7 @@ void YS__OBJ__footstep(u8* obj, s32 n);  // 0x0016c168: definition moved into sr
 
 // --------------------
 struct T182280 { u8 pad[72]; s32 a; s32 b; s32 c; u32 flags; };
-T182280* func_00198c28(s32, s32);
+T182280* signal_hook_get_or_add(s32, s32);
 void func_00198e50(T182280*, u32, s32);
 void func_0019ef90_x8227(void*, u8*) asm("func_0019ef90");
 void func_00198e40(T182280*, s32);
@@ -3308,13 +3308,13 @@ s32 YS__EVENT__exec(T197028* p);  // 0x00197028: definition moved into src/anon/
 
 // --------------------
 extern s32 D_00350438;
-void func_001993a0(s32, s32);
+void event_watch_cancel(s32, s32);
 void SHOP__StartMenu(s32);
 void func_002430b0(s32);
 s32 YS__OBJ__SearchBySerial(s32);
-void func_00196b28(s32, s32);
+void unitscript_signal_callback(s32, s32);
 void func_0016bb38(s32, s32);
-s32 func_00198cb8(s32, s32);
+s32 signal_hook_call(s32, s32);
 // 001991a8: moved to src/anon/unit_001991a8.cpp
 
 // --------------------
@@ -3367,24 +3367,24 @@ s32 func_0018ca48_x8557(s32) asm("func_0018ca48");
 s32 func_001d87b8(s32);
 void func_001d86a0_x8559(s32, s32) asm("func_001d86a0");
 void YS__OBJ__get_center_pos(V1cd078*, u8*);
-void func_001ccf18(V1cd078*, s32, s32);
+void YS__PRIZE_TT__Scatter(V1cd078*, s32, s32);
 // 001cd078: moved to src/anon/unit_001cd078.cpp
 
 // --------------------
 extern f32 D_00349e10;
 s32 YS__OBJ__is_exist(u8*);
-void func_001e1ce0(u8*);
+void ryj__LAST_XEMNUS_LASER__start(u8*);
 void func_001e1d20(u8*);
 void func_001e1df0(u8*);
 void func_001e1df8(u8*);
 void ryj__LAST_XEMNUS_LASER__exec_attack(u8*);
 void func_001e2130(u8*);
 void func_001e21f0(u8*);
-void func_001e21f8(u8*);
-void func_001e2238(u8*);
-void func_001e2620(u8*);
-void func_001e2640(u8*);
-void func_001e2298(u8* p);  // 0x001e2298: definition moved into src/anon/unit_001e0cb8.cpp
+void ryj__LAST_XEMNUS_LASER__stop_se(u8*);
+void ryj__LAST_XEMNUS_LASER__exec_lasers(u8*);
+void ryj__LAST_XEMNUS_LASER__sort_pos_list_10(u8*);
+void ryj__LAST_XEMNUS_LASER__sort_pos_list_200(u8*);
+void ryj__LAST_XEMNUS_LASER__exec_state(u8* p);  // 0x001e2298: definition moved into src/anon/unit_001e0cb8.cpp
 
 // --------------------
 extern u8 D_01d9e840[];
@@ -3623,13 +3623,13 @@ void* YS__CROWD_M_EX660__Create(u8*);
 void* YS__CROWD_M_EX760__Create(u8*);
 void* YS__CROWD_EVENT__Create(u8*);
 void* YS__CROWD_N_MU060__Create(u8*);
-void func_001c7bc8(void*, u8*);
-void func_001cc048(void*, u8*);
+void YS__PRIZE_MU__PRIZE_MU(void*, u8*);
+void YS__PRIZE_CA__PRIZE_CA(void*, u8*);
 void func_001ca678(void*, u8*);
-void func_001cce38(void*, u8*);
+void YS__PRIZE_TT__PRIZE_TT(void*, u8*);
 void YS__PRIZE_PO__PRIZE_PO(void*, u8*);
 void YS__PRIZE_HE__PRIZE_HE(void*, u8*);
-void func_001d7458(void*, u8*);
+void YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(void*, u8*);
 void func_001da1d8(void*, u8*);
 // 001c25e8: moved to src/anon/unit_001c0638.cpp
 void* YS__MASSOBJ__Create(u8* d);
@@ -4275,12 +4275,12 @@ union U102470 { u8* p; f32 f; };
 
 // --------------------
 extern u64 D_0036b0d0;
-void func_0014b920(u64* p);  // 0x0014b920: definition moved into src/anon/unit_0014b838.cpp
+void scis_init_packet(u64* p);  // 0x0014b920: definition moved into src/anon/unit_0014b838.cpp
 
 // --------------------
 extern f32 D_01c60be8;
-void wtarget_0018c868(u32, u32, u32, u32) asm("_Z16wtarget_0018c868jjjj");
-void wtarget_0018c868(u32 a0, u32 a1, u32, u32);  // 0x0018c868: definition moved into src/yasui/libys/npc.cpp
+void YS__NPC__static_init_destruct(u32, u32, u32, u32) asm("_Z29YS__NPC__static_init_destructjjjj");
+void YS__NPC__static_init_destruct(u32 a0, u32 a1, u32, u32);  // 0x0018c868: definition moved into src/yasui/libys/npc.cpp
 
 // --------------------
 struct YS_DAMAGE { u8 pad[39]; u8 type; };
@@ -4296,12 +4296,12 @@ void YS__NMPLAYER__set_param(u8* p, f32 a, f32 b, f32 c, f32 d);  // 0x001cfac0:
 
 // --------------------
 void YS__PRIZE__CheckGetGauge(u8*, f32, s32);
-void func_001d29a0(u8* a, u8* b);  // 0x001d29a0: definition moved into src/anon/unit_001d2810.cpp
+void YS__PRIZE_TR___OVR_check_get(u8* a, u8* b);  // 0x001d29a0: definition moved into src/anon/unit_001d2810.cpp
 
 // --------------------
 extern f32 D_01d5ba08;
-void wtarget_001d3060(u32, u32, u32, u32) asm("_Z16wtarget_001d3060jjjj");
-void wtarget_001d3060(u32 a0, u32 a1, u32, u32);  // 0x001d3060: definition moved into src/anon/unit_001d2810.cpp
+void unit_001d2810__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001d2810__static_init_destructjjjj");
+void unit_001d2810__static_init_destruct(u32 a0, u32 a1, u32, u32);  // 0x001d3060: definition moved into src/anon/unit_001d2810.cpp
 
 // --------------------
 void Ti__Path__clear_active_path(u8* p);  // 0x002cd260: definition moved into src/taito/path.cpp
@@ -4364,7 +4364,7 @@ void ryj__LASER__exec(u8*);
 void func_001e1638(u8*);
 void func_001e1698(u8*);
 void func_001e16c0(u8*);
-void func_001e1728(u8* p);  // 0x001e1728: definition moved into src/anon/unit_001e0cb8.cpp
+void ryj__LASER__exec_state(u8* p);  // 0x001e1728: definition moved into src/anon/unit_001e0cb8.cpp
 
 // --------------------
 struct E1815d0 { s32 a; s32 b; };
@@ -4447,7 +4447,7 @@ void TASK_MANAGER__killTasks(M102688* m, u32 mask, u32 v, u32) asm("_Z23TASK_MAN
 // --------------------
 struct E182fa0 { u32 a; u32 b; u32 c; };
 extern E182fa0 D_01c60588[64];
-void func_001828b8__182fa0(E182fa0*) asm("func_001828b8");
+void YS__UNIT__dtor__182fa0(E182fa0*) asm("YS__UNIT__dtor");
 static inline void Del182fa0(E182fa0* a)
 {
     if (a != 0) {
@@ -4456,11 +4456,11 @@ static inline void Del182fa0(E182fa0* a)
     top:
         if (p == b) return;
         --p;
-        func_001828b8__182fa0(p);
+        YS__UNIT__dtor__182fa0(p);
         goto top;
     }
 }
-void wtarget_00182fa0(s32 init, s32 prio, u32, u32) asm("_Z16wtarget_00182fa0jjjj");
+void YS__UNIT__static_init_destruct(s32 init, s32 prio, u32, u32) asm("_Z30YS__UNIT__static_init_destructjjjj");
 // 00182fa0: static initialiser, now made by gcc in src/anon/unit_00182780.cpp
 
 // --------------------
@@ -4526,7 +4526,7 @@ s32 func_0019ba60__1c89a8(u8*) asm("YS__OBJ__is_exist");
 void func_001880b0__1c89a8(u8*, char*) asm("func_001880b0");
 void func_00102448__1c89a8(u32, u32) asm("func_00102448");
 void func_001c9e50__1c89a8(u32) asm("YS__SACRIFICE__WaitStable");
-void func_001c9b90__1c89a8(void) asm("func_001c9b90");
+void YS__SACRIFICE__return_all__1c89a8(void) asm("YS__SACRIFICE__return_all");
 // 0x1c89a8: moved to src/yasui/libys/summon.cpp
 
 // --------------------
@@ -4549,7 +4549,7 @@ V1ba340* func_0016c028__1ba340(u8*) asm("YS__OBJ__get_pos");
 extern u64 D_0034c710;
 extern u8 D_0034c70c;
 extern u8 D_0034c6f0[];
-void func_00143248__15f548(void) asm("func_00143248");
+void dk__Octree__releaseHideSky__15f548(void) asm("dk__Octree__releaseHideSky");
 void dk__BgObj__showGroup__15f548(s32) asm("dk__BgObj__showGroup");
 void* ryj__PAX__each_group__15f548(void*, s32, void*) asm("ryj__PAX__each_group");
 s32 func_001dc9e0__15f548(void*) asm("func_001dc9e0");
@@ -4717,7 +4717,7 @@ extern s32 D_00341800[];
 extern const Pair10b978 D_0036a440;
 extern const Pair10b978 D_0036a448;
 extern const Pair10b978 D_0036a450;
-void func_0017d968__10b978(Pl10b978*) asm("func_0017d968");
+void YS__FRIEND__ctor_base__10b978(Pl10b978*) asm("YS__FRIEND__ctor_base");
 void func_00190128__10b978(void*) asm("func_00190128");
 void func_0017bf40__10b978(void*) asm("YS__COMMAND__clear");
 void func_0010eee8__10b978(Pl10b978*) asm("func_0010eee8");
@@ -4730,7 +4730,7 @@ void kn__Friend__disableFollowEnemy__10b978(Pl10b978*) asm("kn__Friend__disableF
 #define CTL10b978(fn) void fn##__10b978(void*, Pl10b978*, void*) asm(#fn);
 CTL10b978(kn__FriendPersonality__FriendPersonality) CTL10b978(kn__Goofy__Goofy) CTL10b978(kn__Donald__Donald) CTL10b978(kn__Beast__Beast_2)
 CTL10b978(kn__Sparrow__Sparrow_2) CTL10b978(kn__Mulan__Mulan) CTL10b978(kn__Aladdin__Aladdin_2) CTL10b978(kn__Auron__Auron_2)
-CTL10b978(kn__Riku__Riku) CTL10b978(func_001154c8) CTL10b978(func_00115620) CTL10b978(kn__Genie__Genie)
+CTL10b978(kn__Riku__Riku) CTL10b978(kn__Simba__Simba_2) CTL10b978(kn__Tron__Tron_2) CTL10b978(kn__Genie__Genie)
 CTL10b978(kn__Stitch__Stitch) CTL10b978(kn__ChickenLittle__ChickenLittle) CTL10b978(kn__Tink__Tink_2) CTL10b978(kn__Peterpan__Peterpan)
 CTL10b978(kn__Pin__Pin_2) CTL10b978(kn__Jack__Jack_2)
 static inline void* Tab10b978(s32 k) { return (u8*)D_00341800 + D_00341800[k]; }
@@ -4753,7 +4753,7 @@ extern s32 D_00341800[];
 extern const Pair10c078 D_0036a440_x11763 asm("D_0036a440");
 extern const Pair10c078 D_0036a448_x11764 asm("D_0036a448");
 extern const Pair10c078 D_0036a450_x11765 asm("D_0036a450");
-void func_0017d968__10c078(Pl10c078*) asm("func_0017d968");
+void YS__FRIEND__ctor_base__10c078(Pl10c078*) asm("YS__FRIEND__ctor_base");
 void func_00190128__10c078(void*) asm("func_00190128");
 void func_0017bf40__10c078(void*) asm("YS__COMMAND__clear");
 void func_0010eee8__10c078(Pl10c078*) asm("func_0010eee8");
@@ -4766,7 +4766,7 @@ void kn__Friend__disableFollowEnemy__10c078(Pl10c078*) asm("kn__Friend__disableF
 #define CTL10c078(fn) void fn##__10c078(void*, Pl10c078*, void*) asm(#fn);
 CTL10c078(kn__FriendPersonality__FriendPersonality) CTL10c078(kn__Goofy__Goofy) CTL10c078(kn__Donald__Donald) CTL10c078(kn__Beast__Beast_2)
 CTL10c078(kn__Sparrow__Sparrow_2) CTL10c078(kn__Mulan__Mulan) CTL10c078(kn__Aladdin__Aladdin_2) CTL10c078(kn__Auron__Auron_2)
-CTL10c078(kn__Riku__Riku) CTL10c078(func_001154c8) CTL10c078(func_00115620) CTL10c078(kn__Genie__Genie)
+CTL10c078(kn__Riku__Riku) CTL10c078(kn__Simba__Simba_2) CTL10c078(kn__Tron__Tron_2) CTL10c078(kn__Genie__Genie)
 CTL10c078(kn__Stitch__Stitch) CTL10c078(kn__ChickenLittle__ChickenLittle) CTL10c078(kn__Tink__Tink_2) CTL10c078(kn__Peterpan__Peterpan)
 CTL10c078(kn__Pin__Pin_2) CTL10c078(kn__Jack__Jack_2)
 static inline void* Tab10c078(s32 k) { return (u8*)D_00341800 + D_00341800[k]; }
@@ -5470,7 +5470,7 @@ extern f32 D_00348d40[];
     } \
 } while (0)
 union O144e50 { s16 v; u8 c; };
-void func_00144e50(O144e50* out, f32* in, s32 mode);  // 0x00144e50: definition moved into src/anon/unit_00144450.cpp
+void aabbox_quantize(O144e50* out, f32* in, s32 mode);  // 0x00144e50: definition moved into src/anon/unit_00144450.cpp
 
 // --------------------
 // Effect particle: integrate motion, apply the per-frame delta, then emit its sprite.
@@ -5848,9 +5848,9 @@ void kn__Projection__Projection(u8* p);
 void kn__Camera__Camera(u8* p);
 void gm__SPRITEFROM3D__draw_common(u8* p);
 void dk__ModelSprite__ModelSprite(u8* p);
-void func_0031a830(u32* p);
+void zero_one_word(u32* p);
 void func_001447c0_x14971(u8* p, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) asm("func_001447c0");
-void func_00145b90(Obj145830* o, s32 a);
+void dk__OctDrawFile__setGroupMask(Obj145830* o, s32 a);
 void dk__OctDrawFile__clearNodeObjDrawList(Obj145830* o);
 void dk__OctDrawFile__OctDrawFile(Obj145830* o, Hdr145830* h, u8 flag, s32 a);  // 0x00145830: definition moved into src/anon/unit_00145600.cpp
 
@@ -5913,7 +5913,7 @@ void func_0014b208(u8* s, u16 w, u16 h);
 void func_0014b5e8(u8* s, u64 uv0, u64 uv1);
 void func_0014b628(u8* s, u64 a);
 void func_0014b220(u8* s, u8 r, u8 g, u8 b, u8 a);
-void func_0014c350(u8* s);
+void rect_sprite_draw_packet_2(u8* s);
 void func_0014e098(s32 a);
 void draw2Camera_161aa8(void) asm("_ZN2dk6Camera11draw2CameraEv");
 void draw2Camera_161aa8(void);  // 0x00161aa8: definition moved into src/anon/unit_001614e8.cpp
@@ -6086,10 +6086,10 @@ struct A15eba8;
 struct AV15eba8 { void* (*alloc)(A15eba8*, u32, void*); };
 struct A15eba8 { AV15eba8* vt; };
 extern A15eba8* D_0034c738;
-void func_0015f288();
+void dk__Map__changeColorEnable();
 void dk__BgObj__init(u8*, u8*);
 void dk__Octree__create(u8*, u8*, u8, u64);
-void func_0015f8d8(void*, s32, V15eba8*, V15eba8*, V15eba8*, s32, s32);
+void dk__Sky__Sky(void*, s32, V15eba8*, V15eba8*, V15eba8*, s32, s32);
 void dk__ObjEntry__create(s32, u64);
 u32 dk__MapFile__getPaxAddress(u8*);
 void ryj__PAX__init(u8*, u32);
@@ -6220,7 +6220,7 @@ void Ts__TARGET_SEARCHER__operator_call(S2e9d08* s, u32* res, V2e9d08* origin, V
 
 // --------------------
 extern u8 D_00350758[];
-void func_0018d050(u8*, u8*, u32, u32, u32, s32, u32);
+void YS__ATTACK__ctor_base(u8*, u8*, u32, u32, u32, s32, u32);
 static inline u32 K1a3f08(u8* p)
 {
     u8* q;
@@ -6362,7 +6362,7 @@ f32 Ti__Cord__init(O2e50f8* o, f32 a, f32 b);  // 0x002e50f8: definition moved i
 // --------------------
 struct E131e80 { u8 pad[0x74]; u32 ptr; u8 pad78[0x18]; };
 struct N131e80 { s16 type; u16 done; u32 nkids; s32 last; u8 padc[8]; u32 tbl; };
-N131e80* Reloc131e80(N131e80* n) asm("func_00131e80");
+N131e80* Reloc131e80(N131e80* n) asm("color_tree_relocate");
 N131e80* Reloc131e80(N131e80* n);  // 0x00131e80: definition moved into src/anon/unit_00131418.cpp
 
 // --------------------
@@ -6404,7 +6404,7 @@ union G31a6d0 { u8* p; u32 u; };
 extern G31a6d0 D_00347f80_31a6d0 asm("D_00347f80");
 extern u8 D_00347d70_31a6d0[] asm("D_00347d70");
 extern u8 D_00347f98_31a6d0[] asm("D_00347f98");
-void func_0031a6d0(O31a6d0* o);  // 0x0031a6d0: definition moved into src/anon/unit_003197d0.cpp
+void dk__TREASURE_INFO__dtor_delete(O31a6d0* o);  // 0x0031a6d0: definition moved into src/anon/unit_003197d0.cpp
 
 // --------------------
 struct E31c450;
@@ -6445,7 +6445,7 @@ void dk__TIMER__dtor(O31c450* o);  // 0x0031c450: definition moved into src/anon
 // --------------------
 struct F11c148 { u64 lo : 51; u64 b51 : 1; u64 b52 : 1; u64 b53 : 1; u64 hi : 10; };
 struct O11c148 { u8 pad[0x10]; F11c148 fl; f32 k; u16 h; u16 id; };
-u16 func_0011f238(u32, u32);
+u16 kn__Model__getHrcParent(u32, u32);
 void kn__IKAdjust__set(O11c148* o, u32 a, u32 id, u8 x, u8 y, f32 k);  // 0x0011c148: definition moved into src/anon/unit_0011c128.cpp
 
 // --------------------
@@ -6650,7 +6650,7 @@ static inline __attribute__((always_inline)) void name(M* m) \
 DEL31ca70(DelC31ca70, MB31ca70, 4, func_0031c9f8)
 DEL31ca70(DelB31ca70, MB31ca70, 4, func_0031c980)
 DEL31ca70(DelA31ca70, MA31ca70, 16, obj_dtor_parts_b)
-void func_0031ca70(O31ca70* o);  // 0x0031ca70: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__LEVELUP_INFO__dtor_delete(O31ca70* o);  // 0x0031ca70: definition moved into src/anon/unit_0031b9e0.cpp
 
 // --------------------
 u8* func_00177860_19e758(u8*) asm("func_00177860");
@@ -6709,7 +6709,7 @@ static inline __attribute__((always_inline)) void DelM31db80(M31db80* m)
     m->vt = (u32)D_00349b40_31db80;
     set_vtbl_3486a8(m);
 }
-void func_0031db80(O31db80* o);  // 0x0031db80: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__Radar__dtor_delete(O31db80* o);  // 0x0031db80: definition moved into src/anon/unit_0031b9e0.cpp
 
 // --------------------
 struct AVt322300 { void* alloc; void (*free)(void* self, void* p); };
@@ -6813,7 +6813,7 @@ extern struct O2c10e0* D_00361a90;
 void func_00170950(u32);
 void YI__LAYOUT__dtor(u8*);
 void YI__IMAGE_FREEZE__dtor(u8*);
-void func_002c10e0(O2c10e0* o);  // 0x002c10e0: definition moved into src/anon/unit_002c10e0.cpp
+void dk__WM_TOTAL_INFO__dtor_2(O2c10e0* o);  // 0x002c10e0: definition moved into src/anon/unit_002c10e0.cpp
 
 // --------------------
 struct S28c198 { u8 pad[184]; u32 flags; void Set() { flags |= 8; } void Clr() { flags &= ~8; } };
@@ -6856,7 +6856,7 @@ f32 dk__Ft4Base__getRot(void*);
 void f14a500_setGsTex0(void*, u64) asm("_ZN2dk7Ft4Base9setGsTex0Ey");
 void dk__Ft4Base__setGsTex1(void*, s64);
 void f14a500_setGsUV(void*, u64, u64, u64, u64) asm("_ZN2dk7Ft4Base7setGsUVEyyyy");
-void func_0013eeb8(void*);
+void dk__Ft4__drawPacket(void*);
 void f14a500_setXY(void*, s16, s16) asm("_ZN2dk13RectParamBase5setXYEss");
 void f14a500_loadImage(u32) asm("_ZN2dk9loadImageEj");
 void f14a500_storeImage(void) asm("_ZN2dk10storeImageEv");
@@ -6962,9 +6962,9 @@ void r15e608_setPrim(Rect15e608*, u64) asm("_ZN2dk8RectBase9setGsPrimEy");
 void r15e608_setFrame(Rect15e608*, u64) asm("_ZN2dk8RectBase10setGsFrameEy");
 void r15e608_setZbuf(Rect15e608*, u64) asm("_ZN2dk8RectBase9setGsZbufEy");
 void r15e608_setTex0(Rect15e608*, u64) asm("_ZN2dk8RectBase9setGsTex0Ey");
-void b15e_0014b838(Rect15e608*) asm("func_0014b838");
-void b15e_0014c350(Rect15e608*) asm("func_0014c350");
-u64 b15e_00166148(u8*, s32, s32) asm("func_00166148");
+void b15e_0014b838(Rect15e608*) asm("rect_sprite_draw_packet");
+void b15e_0014c350(Rect15e608*) asm("rect_sprite_draw_packet_2");
+u64 b15e_00166148(u8*, s32, s32) asm("dk__Tim2__loadImage");
 u32 b15e_00313bc0(f32) asm("__fixunssfsi");
 // 0015e608: moved to src/anon/unit_0015e070.cpp
 
@@ -7027,7 +7027,7 @@ s32 YS__MESSAGEDRAW__AlignDrawPos(Win1a9c20*, s32);
 s32 YS__MESSAGE__get_max_size(Ctx1a9c20*, s32, u32, s32, s32);
 s32 get_byte_from_global(s32);
 s32 YS__MESSAGE__get_short(u8*, s32);
-s32 func_00192450(u8*, s32);
+s32 message_decode_char(u8*, s32);
 f32 YS__MESSAGE__STYLE__get_h_scale(Style1a9c20*);
 s32 YS__MESSAGEDRAW__draw_letter(Win1a9c20*, Ctx1a9c20*, s32, u32, s32);
 u8* YS__MESSAGEDRAW__draw_line(Win1a9c20* w, Ctx1a9c20* c, u8* p);  // 0x001a9c20: definition moved into src/anon/unit_001a9130.cpp
@@ -7150,7 +7150,7 @@ void kn__Friend__updateTarget(Fr1112a8*, s32);
 f32 fabsf(f32);
 s32 func_001917c0(void);
 void func_001111c8(Fr1112a8*);
-void func_0010fa68(Fr1112a8*);
+void kn__Friend__updateEmergencyTarget(Fr1112a8*);
 s32 kn__Friend__emergencyAction(Fr1112a8*);
 void kn__Friend__battleAction(Fr1112a8*);
 void kn__Friend__followPlayer(Fr1112a8*);
@@ -7182,7 +7182,7 @@ s32 func_001dc9f0(H1dfa38*);
 void ryj__PAX__MANAGER__set_obj_color(O1dfa38*, s32);
 void ryj__PAX__MANAGER__set_bg_color(O1dfa38*, s32);
 void ryj__PAX__MANAGER__set_obj_fade(O1dfa38*);
-void func_001e00b0(O1dfa38*);
+void ryj__PAX__update_se_pos(O1dfa38*);
 void* f1dfa38_pos(H1dfa38*) asm("func_001dc5f8");
 s32 f1dfa38_effect(s32, void*) asm("sound_create_se_at_pos");
 s32 ryj__PAX__MANAGER__bind_effect_off(O1dfa38*);
@@ -7216,12 +7216,12 @@ struct E10a1d0 {
 };
 extern s32 D_00340ed4;
 extern u8 D_00340ed8[];
-u32 f10a1d0_w(s32, s32, u8) asm("func_00109f58");
-u32 f10a1d0_h(s32, s32, u8) asm("func_00109ea8");
+u32 f10a1d0_w(s32, s32, u8) asm("gs_alpha_for_blend_mode");
+u32 f10a1d0_h(s32, s32, u8) asm("gs_test_for_blend_mode");
 void kn__VU1DrawContext__setPacket(u8*, s32, u64, u64, u32, u32, u64, u64);
 s32 f10a1d0_draw(Img10a1d0*, s32*, s32, s32, s32, s32) asm("kn__ModelObj__draw_");
-void func_00134490(void);
-void func_0010a1d0(E10a1d0* e);  // 0010a1d0: moved to src/anon/unit_00109c30.cpp
+void kn__Vif1__addFlushTag(void);
+void vu1draw_draw_image_list(E10a1d0* e);  // 0010a1d0: moved to src/anon/unit_00109c30.cpp
 
 
 // --------------------
@@ -7557,7 +7557,7 @@ static inline void cross125860(V125860* d, const V125860* a, const V125860* b)
 	lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf3, $vf0, $vf0\n\tvopmula.xyz ACC, $vf1, $vf2\n\tvopmsub.xyz $vf3, $vf2, $vf1\n\tsqc2 $vf3, 0(%0)\n\t.set reorder"
                  : : "r"(d), "r"(a), "r"(b) : "memory");
 }
-void func_00125860(M125860* d, const M125860* a, const M125860* b, f32 t);  // 0x00125860: definition moved into src/anon/unit_00123990.cpp
+void matrix_lerp_orthonormal_best_axis(M125860* d, const M125860* a, const M125860* b, f32 t);  // 0x00125860: definition moved into src/anon/unit_00123990.cpp
 
 struct V14e8b8 {
     f32 x, y, z, w;
@@ -7603,15 +7603,15 @@ void func_0014ebd8();
 void dk__ObjCamera__setDefaultFovRoll(Cam14e8b8*);
 V14e8b8* c14e8b8_16c028(void*) asm("YS__OBJ__get_pos");
 Pad14e8b8* c14e8b8_167f18(s32) asm("func_00167f18");
-void func_0014e658(Cam14e8b8*);
+void fpscamera_calc_look_angles(Cam14e8b8*);
 void dk__FPSCamera__clamp(Cam14e8b8*);
 void c14e8b8_11b6a8(M14e8b8*) asm("fmatrix_set_identity");
 void c14e8b8_11b6d8(M14e8b8*, f32) asm("func_0011b6d8");
 void c14e8b8_11b720(M14e8b8*, f32) asm("func_0011b720");
-s32 func_001584f8(Pad14e8b8*);
-s32 func_00158548(Pad14e8b8*);
-s32 func_00158450(Pad14e8b8*);
-s32 func_001584a0(Pad14e8b8*);
+s32 cameraconfig_is_yaw_dec(Pad14e8b8*);
+s32 cameraconfig_is_yaw_inc(Pad14e8b8*);
+s32 cameraconfig_is_pitch_inc(Pad14e8b8*);
+s32 cameraconfig_is_pitch_dec(Pad14e8b8*);
 f32 func_0017ce10(f32);
 f32 fabsf(f32);
 void c14e8b8_def(Cam14e8b8* c) asm("dk__FPSCamera__update");

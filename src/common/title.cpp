@@ -49,11 +49,11 @@ s8 D_0032b9dc = 0;
 
 extern "C" {
 void zero_global_byte(void);
-void func_0014e140(s32, s32, s32);
+void dbuf_set_clear_color(s32, s32, s32);
 void pad_lock_all(void);
 u32 YS__CACHE_BUFF__FixAlloc(u32);
 Allocator* func_00106178(u32, u32);
-void func_00168548(const char*, s32, s32);
+void YS__FILE__ReadBackReserved(const char*, s32, s32);
 s32 func_001688b8(void);
 void func_00102448(TASK*, s32);  // Tz::TaskYield
 void func_003058a0(u32);  // FlushCache
@@ -69,10 +69,10 @@ namespace TITLE {
 
 void Setup(TASK* t) {
     zero_global_byte();
-    func_0014e140(0, 0, 0);
+    dbuf_set_clear_color(0, 0, 0);
     pad_lock_all();
     D_0032b9cc = func_00106178(YS__CACHE_BUFF__FixAlloc(0x400000), 0x400000);
-    func_00168548("ovl_title.x", 0, 0);
+    YS__FILE__ReadBackReserved("ovl_title.x", 0, 0);
     while (func_001688b8()) func_00102448(t, 0);
     func_003058a0(2);
     D_0032b9dc = 1;

@@ -60,7 +60,7 @@ void func_0031a260(void*, s32);
 s32 sa__MUSICAL__getScore(void);
 void YI__SEQUENCE__SetScaleY(void* p, f32 v);
 void sa__MUSICAL__setScore(s32);
-QV func_0013f6e8(QV, QV, QV, f32, f32, f32, f32);
+QV vec_spring_damper_step(QV, QV, QV, f32, f32, f32, f32);
 void func_00138c68(void*, s32, s32);
 void func_00138c10(void*, s32);
 s32 func_00139d78(void*);
@@ -225,7 +225,7 @@ void sa__MUSICAL_GAUGE3__calcCursorPos(C8BD8O* o) {
     o->f4e4 = f;
     a.x = f;
     b.x = f;
-    b = func_0013f6e8(b, d, a, 0.4f, 1.2f, 0.5f, 0.1f);
+    b = vec_spring_damper_step(b, d, a, 0.4f, 1.2f, 0.5f, 0.1f);
     o->f4e0 = b.x;
     func_00138c68(&o->s1b0, 0, (s32)b.x);
     if (o->f4e8 != c) {

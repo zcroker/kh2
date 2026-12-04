@@ -33,11 +33,11 @@ void func_0014f118(void);
 void dk__COMMAND_DRAW__resetBGskip(void);
 s32 func_001051a0(void*, void*);
 s32 YS__MISSION__IsActivate2d(void);
-void func_0015b2d0(void);
+void billboard_draw_place_from_map(void);
 void dk__COMMAND_DRAW__setBGskip(void);
 u32 dk__Glow__destroy(void);
 s32 func_00242ea8(void);
-void func_001703a8(s32);
+void YS__CACHE_BUFF__RemoveByPriority(s32);
 void worldmap__Manager__readPackEnable(void);
 void worldmap__Manager__readPackDisable(void);
 void dk__BlindCollision__exit(void);
@@ -96,7 +96,7 @@ void Area::start(void) {
     func_0014f118();
     dk__COMMAND_DRAW__resetBGskip();
     if (func_001051a0(&D_0032bae0, &D_0032bb10) == 0 && YS__MISSION__IsActivate2d() != 0) {
-        func_0015b2d0();
+        billboard_draw_place_from_map();
         dk__COMMAND_DRAW__setBGskip();
     }
 }
@@ -109,19 +109,19 @@ void Area::exit(void) {
 void Area::cacheBuffDestroy(AREA* a) {
     u8* p = (u8*)a;
     if (func_00242ea8()) return;
-    if (!func_001051a0(&D_0032bae0, p)) func_001703a8(1070);
+    if (!func_001051a0(&D_0032bae0, p)) YS__CACHE_BUFF__RemoveByPriority(1070);
     if (*p != D_0032bae0) {
-        func_001703a8(900);
-        func_001703a8(950);
-        func_001703a8(1080);
-        func_001703a8(1090);
+        YS__CACHE_BUFF__RemoveByPriority(900);
+        YS__CACHE_BUFF__RemoveByPriority(950);
+        YS__CACHE_BUFF__RemoveByPriority(1080);
+        YS__CACHE_BUFF__RemoveByPriority(1090);
     }
     worldmap__Manager__readPackEnable();
     if (D_0032bae0 != 15) return;
     if (*p != D_0032bae0) {
-        func_001703a8(1040);
-        func_001703a8(1040);
-        func_001703a8(2500);
+        YS__CACHE_BUFF__RemoveByPriority(1040);
+        YS__CACHE_BUFF__RemoveByPriority(1040);
+        YS__CACHE_BUFF__RemoveByPriority(2500);
     } else {
         worldmap__Manager__readPackDisable();
     }

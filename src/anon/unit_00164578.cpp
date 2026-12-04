@@ -94,13 +94,13 @@ struct Ent {
 struct Box6 { f32 a[6]; Box6() {} Box6(const V& p) { a[0] = p.x; a[1] = p.y; a[2] = p.z; a[3] = p.x; a[4] = p.y; a[5] = p.z; } };
 struct Aab;
 void func_00144490(Aab*, f32, f32, f32, f32, f32, f32) asm("func_00144490");
-void func_001444f8(Aab*, const Box6*, const Aab*) asm("func_001444f8");
-struct Aab { V lo, hi; Aab() {} Aab(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) { func_00144490(this, a, b, c, d, e, f); } Aab(const Box6& b, const Aab& o) { func_001444f8(this, &b, &o); } };
+void dk__Aabbox__Aabbox_merge(Aab*, const Box6*, const Aab*) asm("dk__Aabbox__Aabbox_merge");
+struct Aab { V lo, hi; Aab() {} Aab(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) { func_00144490(this, a, b, c, d, e, f); } Aab(const Box6& b, const Aab& o) { dk__Aabbox__Aabbox_merge(this, &b, &o); } };
 struct Sphere { V c; f32 r; };
 struct Seg { V a, b; Seg() {} Seg(const V& x, const V& y) { a = x; b = y; } };
 void zero_6_halfwords(V*) asm("zero_6_halfwords");
 u32 vtable_get12(Obj*) asm("vtable_get12");
-void func_00144e50(V*, Aab*, u32) asm("func_00144e50");
+void aabbox_quantize(V*, Aab*, u32) asm("aabbox_quantize");
 void func_00141980(Obj*, u8*) asm("func_00141980");
 void func_00141c18(Obj*, s32, s32, s32, s32) asm("func_00141c18");
 void dk__OctCollFile__selectPolygon(Obj*, s32, V*, u16*, s32) asm("dk__OctCollFile__selectPolygon");
@@ -133,7 +133,7 @@ s32 dk__OctCollFile__collisionSphere_2(Obj* o, Ent* e) {
     Aab u(b6, a);
     V bb;
     zero_6_halfwords(&bb);
-    func_00144e50(&bb, &u, vtable_get12(o));
+    aabbox_quantize(&bb, &u, vtable_get12(o));
     u16 hit = 0;
     u8 buf[2048];
     func_00141980(o, buf);

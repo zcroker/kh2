@@ -30,12 +30,12 @@ extern Al1941* D_0034a78c asm("D_0034a78c");
 extern InEnt1941* D_0034a778 asm("D_0034a778");
 extern s32 D_0034a77c asm("D_0034a77c");
 extern OutEnt1941* D_0034a790 asm("D_0034a790");
-void func_001535f0(f32, f32, f32) asm("func_001535f0");
+void pointlight_set_attenuation(f32, f32, f32) asm("pointlight_set_attenuation");
 void func_001535b0(OutEnt1941*, s32) asm("func_001535b0");
-void func_00153840(void*) asm("func_00153840");
+void pointlight_apply_mask(void*) asm("pointlight_apply_mask");
 /*TARGET 00153678*/
-void func_00153678(InHdr1941* h, void* p, Al1941* al) asm("func_00153678");
-void func_00153678(InHdr1941* h, void* p, Al1941* al) {
+void pointlight_init(InHdr1941* h, void* p, Al1941* al) asm("pointlight_init");
+void pointlight_init(InHdr1941* h, void* p, Al1941* al) {
     D_0034a78c = al;
     if (h == 0) {
         D_0034a77c = 0;
@@ -46,7 +46,7 @@ void func_00153678(InHdr1941* h, void* p, Al1941* al) {
     D_0034a778 = (InEnt1941*)((u8*)h + h->off);
     D_0034a77c = h->size / 24;
     D_0034a790 = (OutEnt1941*)al->vt->alloc(al, D_0034a77c << 6, 0);
-    func_001535f0(0.125f, 0.5f, 16.0f);
+    pointlight_set_attenuation(0.125f, 0.5f, 16.0f);
     s32 n = D_0034a77c;
     for (s32 i = 0; i < n; i++) {
         OutEnt1941* o = &D_0034a790[i];
@@ -57,7 +57,7 @@ void func_00153678(InHdr1941* h, void* p, Al1941* al) {
         o->w = w;
         func_001535b0(&D_0034a790[i], i);
     }
-    func_00153840(p);
+    pointlight_apply_mask(p);
 }
 }  // namespace n00153678
 
@@ -66,8 +66,8 @@ namespace n001537f8 {
 extern u32 D_0034a78c asm("D_0034a78c");
 extern u32 D_0034a790 asm("D_0034a790");
 /*TARGET 001537f8*/
-void func_001537f8() asm("_Z13func_001537f8v");
-void func_001537f8() {
+void pointlight_exit() asm("_Z15pointlight_exitv");
+void pointlight_exit() {
     u32 v = D_0034a790;
     if (v != 0) {
         Obj001537f8* o = (Obj001537f8*)D_0034a78c;
@@ -82,16 +82,16 @@ namespace n00153840 {
 // 00153840: mark every slot, then process each bit set in a 64-bit mask
 extern s32 D_0034a77c asm("D_0034a77c");
 extern u8* D_0034a790 asm("D_0034a790");
-void func_00153948(u8) asm("func_00153948");
+void pointlight_clear_flag_by_id(u8) asm("pointlight_clear_flag_by_id");
 /*TARGET 00153840*/
-void func_00153840(u64 mask) asm("func_00153840");
-void func_00153840(u64 mask)
+void pointlight_apply_mask(u64 mask) asm("pointlight_apply_mask");
+void pointlight_apply_mask(u64 mask)
 {
     s32 n = D_0034a77c;
     for (s32 i = 0; i < n; i++) D_0034a790[i * 64 + 48] = 1;
     for (s32 i = 0; i < 64; i++) {
         u64 bit = 1ULL << i;
-        if (mask & bit) func_00153948(i);
+        if (mask & bit) pointlight_clear_flag_by_id(i);
     }
 }
 }  // namespace n00153840
@@ -105,8 +105,8 @@ extern u8* D_0034a790 asm("D_0034a790");
 extern s32 D_0034a77c asm("D_0034a77c");
 extern u8* D_0034a778 asm("D_0034a778");
 /*TARGET 001538d8*/
-void func_001538d8(u8 id) asm("func_001538d8");
-void func_001538d8(u8 id)
+void pointlight_set_flag_by_id(u8 id) asm("pointlight_set_flag_by_id");
+void pointlight_set_flag_by_id(u8 id)
 {
     if (!D_0034a790) return;
     s32 n = D_0034a77c;
@@ -127,8 +127,8 @@ extern E34a790* D_0034a790 asm("D_0034a790");
 extern s32 D_0034a77c asm("D_0034a77c");
 extern E34a778* D_0034a778 asm("D_0034a778");
 /*TARGET 00153948*/
-void func_00153948(u8 id) asm("func_00153948");
-void func_00153948(u8 id) {
+void pointlight_clear_flag_by_id(u8 id) asm("pointlight_clear_flag_by_id");
+void pointlight_clear_flag_by_id(u8 id) {
     if (D_0034a790 == 0) return;
     s32 n = D_0034a77c;
     for (s32 i = 0; i < n; i++)
@@ -182,18 +182,18 @@ extern s32 D_0034a77c asm("D_0034a77c");
 // light count
 extern W1631Light* D_0034a790 asm("D_0034a790");
 // light array
-void func_00153540(W1631Vec*, u8, u8, u8, u8) asm("func_00153540");
-f32 func_00153610(f32) asm("func_00153610");
+void rgba_to_vec4_normalized(W1631Vec*, u8, u8, u8, u8) asm("rgba_to_vec4_normalized");
+f32 pointlight_calc_attenuation(f32) asm("pointlight_calc_attenuation");
 s32 vec3_distance(W1631Light*, W1631Vec*, f32*) asm("vec3_distance");
 /*TARGET 001539c0*/
 // Tints an RGBA colour (in place) by the first enabled light that reaches pos:
 // col = clamp(col * (1 - k) + light.color * k), k from the distance ratio.
 // Matches only with -g.
-void func_001539c0(u8* rgba, W1631Vec* pos) asm("func_001539c0");
+void pointlight_calc_color(u8* rgba, W1631Vec* pos) asm("pointlight_calc_color");
 // Tints an RGBA colour (in place) by the first enabled light that reaches pos:
 // col = clamp(col * (1 - k) + light.color * k), k from the distance ratio.
 // Matches only with -g.
-void func_001539c0(u8* rgba, W1631Vec* pos) {
+void pointlight_calc_color(u8* rgba, W1631Vec* pos) {
     W1631Vec add;
     W1631Vec col;
     f32 t;
@@ -203,13 +203,13 @@ void func_001539c0(u8* rgba, W1631Vec* pos) {
     if (n == 0) return;
     t = 0.0f;
     f = 0.0f;
-    func_00153540(&col, rgba[0], rgba[1], rgba[2], rgba[3]);
+    rgba_to_vec4_normalized(&col, rgba[0], rgba[1], rgba[2], rgba[3]);
     for (i = 0; i < n; i++) {
         if (D_0034a790[i].off != 0) continue;
         if (!vec3_distance(&D_0034a790[i], pos, &t)) continue;
         add = D_0034a790[i].color;
         t = t / D_0034a790[i].range;
-        f = func_00153610(t);
+        f = pointlight_calc_attenuation(t);
         col = col * (1.0f - f);
         W1631_clamp(col, 0.0f, 1.0f);
         add = add * f;

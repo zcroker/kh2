@@ -8,8 +8,8 @@ extern s32 D_0032b920;
 extern const char D_00374dd8[]; /* "\x1b[44m%06d:\x1b[0m", in unit_002b6678.cpp's .rodata */
 s32 strcmp(const void*, const char*);
 void printf(const char*, ...);
-void func_002b6550(void*, s32);
-s32 func_002b9404(void* data, s32 idx, u32* size, u16* kind)
+void hex_dump(void*, s32);
+s32 vsb_find_voice(void* data, s32 idx, u32* size, u16* kind)
 {
     Pak* h;
     u32* p;
@@ -19,7 +19,7 @@ s32 func_002b9404(void* data, s32 idx, u32* size, u16* kind)
         printf(D_00374dd8, D_0032b920);
         printf("Vsb data error ee_buff(%08x)no(%2d)\n", data, idx);
         printf("\x1b[41m");
-        func_002b6550(data, 4);
+        hex_dump(data, 4);
         printf("\x1b[0m");
         return -1;
     }

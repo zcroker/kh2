@@ -3,7 +3,7 @@
 void printf(const char*, ...);
 
 /* hex dump: per row print the address, 16 bytes in hex, then the printable text */
-void func_002b6550(u8* p, s32 rows) {
+void hex_dump(u8* p, s32 rows) {
     char text[17];
     s32 j;
     s32 i;

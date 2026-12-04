@@ -79,12 +79,12 @@ extern "C" {
 u32 D_0034aa08;  // 1: fixed view
 
 s32 dk__Octree__intersectLineCamera(Q16Pair*, Q16*, Q16*, s32*);
-s32 func_00162098(void);
+s32 dk__Camera__isCrossFade(void);
 void to_161f48_arg1(f32);
 void* func_00140df0(void);
 u8* func_00167f18(s32);
 V159368* YS__OBJ__get_pos(Obj159368*);
-void func_0013f648(Cam159368*);
+void dk__ObjCamera__resetVectors(Cam159368*);
 
 // Drops a point onto the ground below it (or keeps it when nothing is hit).
 void func_00159240(Q16* out, Q16* in) {
@@ -101,9 +101,9 @@ void func_00159240(Q16* out, Q16* in) {
     if (!dk__Octree__intersectLineCamera(&seg, out, &x, &y)) *out = *in;
 }
 
-void func_00159308(u8* p) {
+void lightcyclecamera_toggle_view(u8* p) {
     if (*(u64*)(p + 8) & 0x400000) {
-        if (!func_00162098()) {
+        if (!dk__Camera__isCrossFade()) {
             D_0034aa08 ^= 1;
             to_161f48_arg1(12.0f);
         }
@@ -111,13 +111,13 @@ void func_00159308(u8* p) {
 }
 
 // Camera follow.
-void func_00159368(Cam159368* c)
+void dk__LightCycleCamera__update(Cam159368* c)
 {
     static V159368 s_ofs(600.0f, -500.0f, 0.0f, 1.0f);
     static V159368 s_fixEye(51.0f, -1492.0f, 0.0f, 1.0f);
     static V159368 s_fixAt(256.0f, -1777.0f, 0.0f, 1.0f);
     u8* in = func_00167f18(0);
-    if (c->obj->vt->check(c->obj)) func_00159308(in);
+    if (c->obj->vt->check(c->obj)) lightcyclecamera_toggle_view(in);
     V159368 d;
     V159368 t;
     V159368 p;
@@ -149,7 +149,7 @@ void func_00159368(Cam159368* c)
     c->f52 = 0.0f;
     c->f128 = a;
     c->f96 = b;
-    func_0013f648(c);
+    dk__ObjCamera__resetVectors(c);
 }
 
 

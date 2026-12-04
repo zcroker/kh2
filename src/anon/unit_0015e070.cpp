@@ -105,9 +105,9 @@ void r15e608_setPrim(Rect15e608*, u64) asm("_ZN2dk8RectBase9setGsPrimEy");
 void r15e608_setFrame(Rect15e608*, u64) asm("_ZN2dk8RectBase10setGsFrameEy");
 void r15e608_setZbuf(Rect15e608*, u64) asm("_ZN2dk8RectBase9setGsZbufEy");
 void r15e608_setTex0(Rect15e608*, u64) asm("_ZN2dk8RectBase9setGsTex0Ey");
-void b15e_0014b838(Rect15e608*) asm("func_0014b838");
-void b15e_0014c350(Rect15e608*) asm("func_0014c350");
-u64 b15e_00166148(u8*, s32, s32) asm("func_00166148");
+void b15e_0014b838(Rect15e608*) asm("rect_sprite_draw_packet");
+void b15e_0014c350(Rect15e608*) asm("rect_sprite_draw_packet_2");
+u64 b15e_00166148(u8*, s32, s32) asm("dk__Tim2__loadImage");
 u32 b15e_00313bc0(f32) asm("__fixunssfsi");
 }  // namespace n15e608
 
@@ -159,7 +159,7 @@ void dk__SpotBlend__draw(Owner15e070* o)
 // 0x15e3b8 (C2) / 0x15e4e0 (C1): class A constructor.
 namespace n15e3b8 {
 extern u8 D_0034c6e0[] asm("D_0034c6e0");
-void func_0014b7f0(u8*) asm("func_0014b7f0");
+void rect_sprite_ctor_base(u8*) asm("rect_sprite_ctor_base");
 void func_0014c050(u8*) asm("func_0014c050");
 void func_0014b610(u8*, u64) asm("func_0014b610");
 void func_0014b608(u8*, u64) asm("func_0014b608");
@@ -168,14 +168,14 @@ void func_0014b630(u8*, u64) asm("func_0014b630");
 void func_0014b618(u8*, u64) asm("func_0014b618");
 void func_0014b5e8(u8*, u64, u64) asm("func_0014b5e8");
 void func_0014b208(u8*, u64, u64) asm("func_0014b208");
-void func_0014b468(u8*, u64, u64) asm("func_0014b468");
+void rectbase_set_uv_point(u8*, u64, u64) asm("rectbase_set_uv_point");
 void func_0014b628(u8*, u64) asm("func_0014b628");
 void dk__SpotBlend__SpotBlend(u8* p) asm("dk__SpotBlend__SpotBlend");
 void dk__SpotBlend__SpotBlend(u8* p) {
     *(u32*)(p + 4) = 0;
     *(u32*)p = (u32)D_0034c6e0;
     u8* a = p + 144;
-    func_0014b7f0(a);
+    rect_sprite_ctor_base(a);
     func_0014c050(p + 416);
     *(u32*)(p + 1200) = 0;
     func_0014b610(a, 0x131000070ULL);
@@ -189,14 +189,14 @@ void dk__SpotBlend__SpotBlend(u8* p) {
     func_0014b630(p + 416, 96);
     func_0014b618(p + 416, 0x3001d);
     func_0014b208(p + 416, 512, 416);
-    func_0014b468(p + 416, 512, 416);
+    rectbase_set_uv_point(p + 416, 512, 416);
     func_0014b628(p + 416, 0x2006a00664022800ULL);
 }
 }  // namespace n15e3b8
 
 namespace n15e4e0 {
 void func_0014b208(u32, u32, u32) asm("func_0014b208");
-void func_0014b7f0(u32) asm("func_0014b7f0");
+void rect_sprite_ctor_base(u32) asm("rect_sprite_ctor_base");
 void func_0014c050(u32) asm("func_0014c050");
 void func_0014b610(u32, u64) asm("func_0014b610");
 void func_0014b608(u32, u64) asm("func_0014b608");
@@ -204,7 +204,7 @@ void func_0014b5e0(u32, u32) asm("func_0014b5e0");
 void func_0014b630(u32, u32) asm("func_0014b630");
 void func_0014b618(u32, u32) asm("func_0014b618");
 void func_0014b5e8(u32, u64, u64) asm("func_0014b5e8");
-void func_0014b468(u32, u32, u32) asm("func_0014b468");
+void rectbase_set_uv_point(u32, u32, u32) asm("rectbase_set_uv_point");
 void func_0014b628(u32, u64) asm("func_0014b628");
 void func_0014b220(u32, u32, u32, u32, u32) asm("func_0014b220");
 extern u8 D_0034c6e0[] asm("D_0034c6e0");
@@ -216,7 +216,7 @@ void gm__SPRITEFROM3D__draw_common(u32 p) {
     *(u32*)(p + 4) = 0;
     *(u32*)p = (u32)D_0034c6e0;
     s1 = p + 144;
-    func_0014b7f0(s1);
+    rect_sprite_ctor_base(s1);
     s2 = p + 416;
     func_0014c050(s2);
     *(u32*)(p + 1200) = 0;
@@ -231,7 +231,7 @@ void gm__SPRITEFROM3D__draw_common(u32 p) {
     func_0014b630(s2, 96);
     func_0014b618(s2, 0x3001d);
     func_0014b208(s2, 512, 416);
-    func_0014b468(s2, 512, 416);
+    rectbase_set_uv_point(s2, 512, 416);
     func_0014b628(s2, 0x2006a00664022800ULL);
 }
 }  // namespace n15e4e0
@@ -284,7 +284,7 @@ void gm__FRAMEBUFFER__Init(u8* p) {
     func_0014b630(p + 80, 96);
     func_0014b618(p + 80, 0x3001d);
     func_0014b208(p + 80, 512, 416);
-    func_0014b468(p + 80, 512, 416);
+    rectbase_set_uv_point(p + 80, 512, 416);
     func_0014b628(p + 80, 0x2006a00664022800ULL);
 }
 }  // namespace n15e3b8
@@ -310,7 +310,7 @@ void dk__ModelSprite__ModelSprite(u32 p) {
     func_0014b630(s2, 96);
     func_0014b618(s2, 0x3001d);
     func_0014b208(s2, 512, 416);
-    func_0014b468(s2, 512, 416);
+    rectbase_set_uv_point(s2, 512, 416);
     func_0014b628(s2, 0x2006a00664022800ULL);
 }
 }  // namespace n15e4e0
@@ -320,18 +320,18 @@ namespace n15eaf8 {
 void func_0014c050(void*) asm("func_0014c050");
 extern u8 D_004f3820[] asm("D_004f3820");
 extern void* D_00348698[] asm("D_00348698");
-void wtarget_0015eaf8(u32 a, u32 b, u32, u32) asm("_Z16wtarget_0015eaf8jjjj");
-void wtarget_0015eaf8(u32 a, u32 b, u32, u32) {
+void unit_0015e070__static_init_and_destroy(u32 a, u32 b, u32, u32) asm("_Z38unit_0015e070__static_init_and_destroyjjjj");
+void unit_0015e070__static_init_and_destroy(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) func_0014c050(D_004f3820);
     if (b == 0xffff && a == 0) *(void***)D_004f3820 = D_00348698;
 }
-u32 func_0015eaf8(u32, u32, u32, u32) asm("_Z16wtarget_0015eaf8jjjj");
+u32 sid_0015eaf8(u32, u32, u32, u32) asm("_Z38unit_0015e070__static_init_and_destroyjjjj");
 u32 unit_0015e070__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("unit_0015e070__static_init");
 u32 unit_0015e070__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0015eaf8(0x00000001u, 0x0000ffffu, a2, a3);
+    return sid_0015eaf8(0x00000001u, 0x0000ffffu, a2, a3);
 }
 u32 func_0015eb88(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0015eb88");
 u32 func_0015eb88(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0015eaf8(0, 0x0000ffffu, a2, a3);
+    return sid_0015eaf8(0, 0x0000ffffu, a2, a3);
 }
 }  // namespace n15eaf8

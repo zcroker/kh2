@@ -114,7 +114,7 @@ Registry::Registry() {
 
 extern "C" {
 
-u8** func_001d3350(Registry* r, u8* v) {
+u8** registry96_find_slot(Registry* r, u8* v) {
     u8** p = r->slot;
     for (s32 i = 0; i < 3; i++) {
         if (*p == v) return p;
@@ -126,18 +126,18 @@ u8** func_001d3350(Registry* r, u8* v) {
 void func_001d3380(void*) {}
 void func_001d3388(void*) {}
 
-u8* func_001d3390(u8* a) {
-    u8** r = func_001d3350(&D_01d5ba10, 0);
+u8* registry96_add(u8* a) {
+    u8** r = registry96_find_slot(&D_01d5ba10, 0);
     func_001d3388(a);
     *r = a;
     return a;
 }
 
-void func_001d33e0(u8* a) {
-    *func_001d3350(&D_01d5ba10, a) = 0;
+void registry96_remove(u8* a) {
+    *registry96_find_slot(&D_01d5ba10, a) = 0;
 }
 
-u32 func_001d3408(u32 key) {
+u32 registry96_bsearch(u32 key) {
     u8** pp = D_01d5ba10.slot;
     for (s32 i = 0; i < 3; i++) {
         u8* e = *pp++;
@@ -149,27 +149,27 @@ u32 func_001d3408(u32 key) {
     return 0;
 }
 
-u8* func_001d3498(u8* p, u8* cur) {
+u8* table96_next(u8* p, u8* cur) {
     if (!cur) return p + 8;
     if (cur == p + 8 + (*(s32*)(p + 4) - 1) * 96) return 0;
     return cur + 96;
 }
 
-s32 func_001d3558(u8* t, u8* p);
+s32 table96_contains_ptr(u8* t, u8* p);
 
-u8* func_001d34d0(u8* p) {
+u8* registry96_next_entry(u8* p) {
     u8** t = D_01d5ba10.slot;
     s32 i;
     for (i = 0; i < 3; i++, t++) {
-        if (*t && (!p || func_001d3558(*t, p))) {
-            p = func_001d3498(*t, p);
+        if (*t && (!p || table96_contains_ptr(*t, p))) {
+            p = table96_next(*t, p);
             if (p) return p;
         }
     }
     return 0;
 }
 
-s32 func_001d3558(u8* t, u8* p) {
+s32 table96_contains_ptr(u8* t, u8* p) {
     if (p < t + 8) return 0;
     return p < t + *(s32*)(t + 4) * 96 + 8;
 }

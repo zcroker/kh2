@@ -146,8 +146,8 @@ extern u8 D_01c608c0 asm("D_01c608c0");
 
 // 1887d8
 namespace src5 {
-void func_001887d8(u32 a0, u32 a1) asm("func_001887d8");
-void func_001887d8(u32 a0, u32 a1) {
+void YS__ACT__static_init_destruct(u32 a0, u32 a1) asm("YS__ACT__static_init_destruct");
+void YS__ACT__static_init_destruct(u32 a0, u32 a1) {
     if (a1 == 0xffffu) {
         if (a0 == (u32)1u) {
             u32* p = (u32*)(u32)&D_01c608c0;
@@ -162,7 +162,7 @@ void func_001887d8(u32 a0, u32 a1) {
 
 // ==== from src/anon/tiny_wrappers_more.cpp
 namespace src6 {
-u32 func_001887d8(u32, u32, u32, u32) asm("func_001887d8");
+u32 YS__ACT__static_init_destruct(u32, u32, u32, u32) asm("YS__ACT__static_init_destruct");
 
 }
 
@@ -170,7 +170,7 @@ u32 func_001887d8(u32, u32, u32, u32) asm("func_001887d8");
 namespace src6 {
 u32 YS__ACT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ACT__static_init");
 u32 YS__ACT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001887d8(0x00000001u, 0x0000ffffu, a2, a3);
+    return YS__ACT__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }
 

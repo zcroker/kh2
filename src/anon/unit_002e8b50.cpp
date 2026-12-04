@@ -39,20 +39,20 @@ extern VEC D_0034eef0;
 
 extern "C" {
 void YS__ENEMY__StopStartAll(void*);
-void func_002e98b0(void*);
+void Ts__FLARE__Free(void*);
 void Ts__FLARE__set_pos(void*, VEC);
 void Ts__FLARE__set_radius(u32, f32, f32);
 s32 Ts__FLARE__Alloc(void);
 void* YS__OBJ__get_pos(void*);
 void YS__COLLISION__set(HIT*, void*, void*);
-f32 func_0010f338(void*);
+f32 kn__Friend__getFieldBf0(void*);
 s32 func_00112760(void*, s32);
 s32 kn__Friend__callFromScript(void*, s32);
 void kn__Friend__disableSystemWishDir(void*);
 void kn__Friend__enableSystemWishDir(void*);
 s32 YS__LIMIT__GetExecCommand(void);
 s32 Ts__TRINITY_SHOT_OBJ__Start(void*, s32, VEC, VEC);
-double func_002f8a88(double);  // sqrt
+double sqrt(double);  // sqrt
 }
 void* EachCollision(void*, s32, void*) asm("_ZN2YS3OBJ14each_collisionEiPKNS_14COLLISION_ELEME");
 void YS__OBJ__StopEndAll(void*) asm("_Z19YS__OBJ__StopEndAlljjjj");
@@ -113,7 +113,7 @@ extern "C" void func_002e8be8(BD_VALUE* bd) {
 namespace Ts {
 
 void trap_flare_free(BD_VALUE* bd) {
-    func_002e98b0(bd[0].p);
+    Ts__FLARE__Free(bd[0].p);
 }
 
 }  // namespace Ts
@@ -172,7 +172,7 @@ extern "C" void func_002e8de8(BD_VALUE* bd) {
         if (a != 0.0f) {
             f32 d = b * b - a * c * 4.0f;
             if (0.0f < d) {
-                f32 s = func_002f8a88(d);
+                f32 s = sqrt(d);
                 f32 t1 = (s - b) / a;
                 f32 t2 = (-b - s) / a;
                 if (t2 < t1) {
@@ -187,7 +187,7 @@ extern "C" void func_002e8de8(BD_VALUE* bd) {
 }
 
 extern "C" void func_002e8f08(BD_VALUE* bd) {
-    bd[0].f = func_0010f338(((OBJ*)bd[0].p)->f4);
+    bd[0].f = kn__Friend__getFieldBf0(((OBJ*)bd[0].p)->f4);
 }
 
 extern "C" void func_002e8f38(BD_VALUE* bd) {

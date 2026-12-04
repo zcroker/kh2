@@ -14,7 +14,7 @@ struct RyjEffectObj {
                            //      0x40000 ref pos, 0x80000 ref matrix, 0x800000 no draw)
         struct { u16 flags_lo; s16 flags_hi; };  // 0x08 / 0x0a halves (is_alive reads 0x0a)
     };
-    RyjEffectObj* relative;  // 0x0c read by func_001dcd38 (its id)
+    RyjEffectObj* relative;  // 0x0c read by ryj__EFFECT__get_relative_id (its id)
     u32 priority;          // 0x10
     u32 data;              // 0x14 filled by ryj__EFFECT_DATA__no_search
     u32 id;                // 0x18 filled by ryj__EFFECT_DATA__no_search

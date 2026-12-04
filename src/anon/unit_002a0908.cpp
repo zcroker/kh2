@@ -524,7 +524,7 @@ extern u8* D_0035f5d8 asm("D_0035f5d8");
 extern u8* D_0035f5d4 asm("D_0035f5d4");
 u8* func_002a1bc0(u16) asm("func_002a1bc0");
 u32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
-void func_00192e50(u32, u8*, s32, u32) asm("func_00192e50");
+void message_format(u32, u8*, s32, u32) asm("message_format");
 void func_002595e8(u8*, u32) asm("func_002595e8");
 /*TARGET 002a17e8*/
 void Tz__JmDiagram__SetCharaName(void) asm("Tz__JmDiagram__SetCharaName");
@@ -539,7 +539,7 @@ void Tz__JmDiagram__SetCharaName(void) {
     if (*(u16*)(it + 16) & 0x400) {
         u32 m = func_00192048(*(u16*)(it + 6));
         u32 m2 = func_00192048(Tz__JmWorldSel__GetId2WorldName(((s8*)D_0035f5d4)[2], 1));
-        func_00192e50(m, D_0035f5d4 + 4, 64, m2);
+        message_format(m, D_0035f5d4 + 4, 64, m2);
     } else {
         func_002595e8(D_0035f5d4 + 4, func_00192048(*(u16*)(it + 6)));
     }

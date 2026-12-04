@@ -13,7 +13,7 @@ s32 func_0018ca48_x8557(s32) asm("func_0018ca48");
 s32 func_001d87b8(s32);
 void func_001d86a0_x8559(s32, s32) asm("func_001d86a0");
 void YS__OBJ__get_center_pos(V1cd078*, u8*);
-void func_001ccf18(V1cd078*, s32, s32);
+void YS__PRIZE_TT__Scatter(V1cd078*, s32, s32);
 void YS__PRIZE_TT__ExecDamage(u8* p) {
     V1cd078 v;
     s32 n, a, b;
@@ -38,7 +38,7 @@ void YS__PRIZE_TT__ExecDamage(u8* p) {
     if (n <= 0) return;
     func_001d86a0_x8559(-n, a);
     YS__OBJ__get_center_pos(&v, *(u8**)(p + 20));
-    func_001ccf18(&v, b, n);
+    YS__PRIZE_TT__Scatter(&v, b, n);
 }
 
 // ---- 0x1cd168: snapshot the live game state into the backup copies
@@ -104,14 +104,14 @@ void YS__CONTINUE__Load(void) {
 }
 
 // ---- 0x1cd4c0
-s32 func_001bbf00(void);
+s32 YS__MISSION__info_flag_bit12(void);
 s32 func_001bb4a0(void);
 extern u8 D_00350378;
 extern u8 D_0032bae0b asm("D_0032bae0");
 s32 func_001cd4c0(void) {
     s32 r;
     u8* g = &D_0032bae0b;
-    if (func_001bbf00()) r = 1;
+    if (YS__MISSION__info_flag_bit12()) r = 1;
     else if (*(u16*)(g + 4) < 51 && !D_00350378 && !func_001bb4a0()) r = 1;
     else r = 0;
     return r;

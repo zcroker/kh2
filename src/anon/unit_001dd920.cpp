@@ -31,7 +31,7 @@ s32 func_001dc9d0(W93Sp*) asm("func_001dc9d0");
 void func_001dc878(W93Sp*) asm("func_001dc878");
 s32 ryj__EFFECT__is_draw(W93Sp*) asm("ryj__EFFECT__is_draw");
 void pppInitDraw(void) asm("pppInitDraw");
-void func_001dca70(W93Sp*) asm("func_001dca70");
+void ryj__EFFECT__set_ppp_reference(W93Sp*) asm("ryj__EFFECT__set_ppp_reference");
 void pppSetUp(u32) asm("pppSetUp");
 s32 pppPartDraw(u32) asm("pppPartDraw");
 void pppDeleteMng(u32) asm("pppDeleteMng");
@@ -64,7 +64,7 @@ void ryj__EFFECT__DrawTask(void)
                 pppInitDraw();
                 any = 0;
             }
-            func_001dca70(o);
+            ryj__EFFECT__set_ppp_reference(o);
             pppSetUp(o->tex);
             if (pppPartDraw(o->tex)) continue;
             pppDeleteMng(o->tex);                        
@@ -143,8 +143,8 @@ extern char D_001dd2b8[] asm("D_001dd2b8");
 extern char D_001dd920[] asm("D_001dd920");
 extern char D_001dda78[] asm("D_001dda78");
 extern char D_001ddb30[] asm("D_001ddb30");
-u8* func_001ddb78(void* a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("func_001ddb78");
-u8* func_001ddb78(void* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
+u8* ryj__EFFECT__create_tasks(void* a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("ryj__EFFECT__create_tasks");
+u8* ryj__EFFECT__create_tasks(void* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     func_00102788_p(a0, a1, a2, D_001dd2b8);
     func_00102788_p(a0, a1, a3, D_001dd920);
     u8* r = func_00102788_p(a0, a1, a4, D_001dda78);
@@ -156,8 +156,8 @@ u8* func_001ddb78(void* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
 // ---- 001ddc08 from src/anon/batch_w14.cpp
 namespace n001ddc08 {
 extern u8* D_00352ae0 asm("D_00352ae0");
-void func_001ddc08(void) asm("func_001ddc08");
-void func_001ddc08(void) {
+void ryj__EFFECT__set_all_flag_4000000(void) asm("ryj__EFFECT__set_all_flag_4000000");
+void ryj__EFFECT__set_all_flag_4000000(void) {
     u8* p;
     for (p = D_00352ae0; p; p = *(u8**)(p + 40)) {
         *(u32*)(p + 8) |= 0x4000000;
@@ -168,8 +168,8 @@ void func_001ddc08(void) {
 // ---- 001ddc48 from src/anon/batch_w20.cpp
 namespace n001ddc48 {
 extern u8* D_00352ae0 asm("D_00352ae0");
-void func_001ddc48(void) asm("func_001ddc48");
-void func_001ddc48(void) {
+void ryj__EFFECT__clear_all_flag_4000000(void) asm("ryj__EFFECT__clear_all_flag_4000000");
+void ryj__EFFECT__clear_all_flag_4000000(void) {
     for (u8* n = D_00352ae0; n; n = *(u8**)(n + 40))
         *(u32*)(n + 8) &= ~0x4000000;
 }

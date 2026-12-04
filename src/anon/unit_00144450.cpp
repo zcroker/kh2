@@ -40,11 +40,11 @@ void Aabbox_C1_f6(Box* b, f32 a, f32 c, f32 d, f32 e, f32 f, f32 g) {
 }
 
 void Aabbox_set_vv(Box* b, const f32* a, const f32* c) asm("_ZN2dk6Aabbox3setERKN2kn7FVectorES4_");
-void Aabbox_set_sphere(Box* b, const u8* s) asm("func_00144860");
+void Aabbox_set_sphere(Box* b, const u8* s) asm("dk__Aabbox__setMerge");
 void Aabbox_set_x(Box* b, const void* a, const void* c, const void* d) asm("_Z17dk__Aabbox__set_3jjjj");
 
 // Aabbox(FVector const&, FVector const&): C2, C1
-void Aabbox_C2_vv(Box* b, const f32* a, const f32* c) asm("func_001444b0");
+void Aabbox_C2_vv(Box* b, const f32* a, const f32* c) asm("dk__Aabbox__Aabbox_vv_base");
 void Aabbox_C2_vv(Box* b, const f32* a, const f32* c) { Aabbox_set_vv(b, a, c); }
 void Aabbox_C1_vv(Box* b, const f32* a, const f32* c) asm("_ZN2dk6AabboxC1ERKN2kn7FVectorES4_");
 void Aabbox_C1_vv(Box* b, const f32* a, const f32* c) { Aabbox_set_vv(b, a, c); }
@@ -52,7 +52,7 @@ void Aabbox_C1_vv(Box* b, const f32* a, const f32* c) { Aabbox_set_vv(b, a, c); 
 // Aabbox(Sphere const&) forwarding to set: C2 (0x1444e0, never written), C1
 void Aabbox_C2_s(Box* b, const u8* s) asm("func_001444e0");
 void Aabbox_C2_s(Box* b, const u8* s) { Aabbox_set_sphere(b, s); }
-void Aabbox_C1_s(Box* b, const u8* s) asm("func_001444f8");
+void Aabbox_C1_s(Box* b, const u8* s) asm("dk__Aabbox__Aabbox_merge");
 void Aabbox_C1_s(Box* b, const u8* s) { Aabbox_set_sphere(b, s); }
 
 // Box around a sphere (center xyz, radius at +16): C2 (0x144510, never written), C1
@@ -73,11 +73,11 @@ static inline void sphere_box(f32* box, const u8* s) {
 }
 void Aabbox_C2_sb(f32* box, const u8* s) asm("func_00144510");
 void Aabbox_C2_sb(f32* box, const u8* s) { sphere_box(box, s); }
-void Aabbox_C1_sb(f32* box, const u8* s) asm("func_00144570");
+void Aabbox_C1_sb(f32* box, const u8* s) asm("dk__Aabbox__Aabbox_sphere");
 void Aabbox_C1_sb(f32* box, const u8* s) { sphere_box(box, s); }
 
 // C2/C1 forwarding to 0x144630
-void Aabbox_C2_x(Box* b, const void* a, const void* c, const void* d) asm("func_001445d0");
+void Aabbox_C2_x(Box* b, const void* a, const void* c, const void* d) asm("dk__Aabbox__Aabbox_4_base");
 void Aabbox_C2_x(Box* b, const void* a, const void* c, const void* d) { Aabbox_set_x(b, a, c, d); }
 void Aabbox_C1_x(Box* b, const void* a, const void* c, const void* d) asm("dk__Aabbox__Aabbox_4");
 void Aabbox_C1_x(Box* b, const void* a, const void* c, const void* d) { Aabbox_set_x(b, a, c, d); }
@@ -184,10 +184,10 @@ static inline V11a858 operator+(const V11a858& a, const V11a858& b) {
     return r;
 }
 // Merge two boxes: componentwise min of the first corner, max of the second.
-void func_00144860(Box144860* __restrict o, Box144860* a, Box144860* b) asm("_Z13func_00144860Pv");
+void dk__Aabbox__setMerge(Box144860* __restrict o, Box144860* a, Box144860* b) asm("_Z20dk__Aabbox__setMergePv");
 /*TARGET 00144860*/
-void func_00144860(Box144860* __restrict o, Box144860* a, Box144860* b) asm("_Z13func_00144860Pv");
-void func_00144860(Box144860* __restrict o, Box144860* a, Box144860* b) {
+void dk__Aabbox__setMerge(Box144860* __restrict o, Box144860* a, Box144860* b) asm("_Z20dk__Aabbox__setMergePv");
+void dk__Aabbox__setMerge(Box144860* __restrict o, Box144860* a, Box144860* b) {
     o->mn[0] = a->mn[0] < b->mn[0] ? a->mn[0] : b->mn[0];
     o->mn[1] = a->mn[1] < b->mn[1] ? a->mn[1] : b->mn[1];
     o->mn[2] = a->mn[2] < b->mn[2] ? a->mn[2] : b->mn[2];
@@ -432,8 +432,8 @@ extern f32 D_00348d40[] asm("D_00348d40");
 } while (0)
 union O144e50 { s16 v; u8 c; };
 /*TARGET 00144e50*/
-void func_00144e50(O144e50* out, f32* in, s32 mode) asm("func_00144e50");
-void func_00144e50(O144e50* out, f32* in, s32 mode)
+void aabbox_quantize(O144e50* out, f32* in, s32 mode) asm("aabbox_quantize");
+void aabbox_quantize(O144e50* out, f32* in, s32 mode)
 {
     f32 b = D_00348d30[mode];
     f32 s = D_00348d40[mode];
@@ -455,9 +455,9 @@ extern f32 D_00348d30[] asm("D_00348d30");
 union HalfOrFloat6 { s16 h[6]; f32 f[6]; };
 /*TARGET 001450e8*/
 /* six s16 values to floats, optionally scaled by a table entry */
-void func_001450e8(HalfOrFloat6* src, s32 idx, HalfOrFloat6* out) asm("func_001450e8");
+void aabbox_dequantize(HalfOrFloat6* src, s32 idx, HalfOrFloat6* out) asm("aabbox_dequantize");
 /* six s16 values to floats, optionally scaled by a table entry */
-void func_001450e8(HalfOrFloat6* src, s32 idx, HalfOrFloat6* out)
+void aabbox_dequantize(HalfOrFloat6* src, s32 idx, HalfOrFloat6* out)
 {
     if (idx == 0) {
         out->f[0] = src->h[0];

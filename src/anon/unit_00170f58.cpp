@@ -797,9 +797,9 @@ namespace g00171d50 {
 void YS__ACT__push(u8*, s32) asm("YS__ACT__push");
 void func_00171d50(BD_VALUE* bd) asm("func_00171d50");
 void func_00171d50(BD_VALUE* bd) { YS__ACT__push((u8*)&U170(bd[0].p)->field_4->act, bd[1].i); }
-void func_001882a8(u8*, s32) asm("func_001882a8");
+void YS__ACT__queue_push_front(u8*, s32) asm("YS__ACT__queue_push_front");
 void func_00171d78(BD_VALUE* bd) asm("func_00171d78");
-void func_00171d78(BD_VALUE* bd) { func_001882a8((u8*)&U170(bd[0].p)->field_4->act, bd[1].i); }
+void func_00171d78(BD_VALUE* bd) { YS__ACT__queue_push_front((u8*)&U170(bd[0].p)->field_4->act, bd[1].i); }
 void func_00171da0(BD_VALUE* bd) asm("func_00171da0");
 void func_00171da0(BD_VALUE* bd) {
     YsAct* q = &U170(bd[0].p)->field_4->act;

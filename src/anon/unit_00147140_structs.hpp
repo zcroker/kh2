@@ -7,7 +7,7 @@
 struct OctDrawObj {
     u32 field_0;            // 0x00 passed as the model to kn__ModelObj__drawWithDisplayFlag
     u8 pad_0x4[4];
-    u32 field_8;            // 0x08 bit2 set/cleared by func_00147210/func_001471d8; address passed to drawWithDisplayFlag
+    u32 field_8;            // 0x08 bit2 set/cleared by octdrawfile_draw_request_set_flag4/octdrawfile_draw_request_clear_flag4; address passed to drawWithDisplayFlag
     u8 pad_0xc[0xc];
     u64 field_18;           // 0x18
     u64 field_20;           // 0x20

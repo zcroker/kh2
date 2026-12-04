@@ -111,12 +111,12 @@ void func_00108068(void);
 void dk__Area__start(void);
 void func_00226a78(void);
 void dk__BGM__areaStart(void);
-void func_0013f0d0(void);
+void dk__JumpEffect__inByType(void);
 void YS__MISSION__Activate(void);
 void func_0019ef70(Jumper*);
 void YS__JUMPER__exec(Jumper*, s32);
 void dk__Vsync__initGameSpeed(void);
-void func_00109140(void);
+void kn__VU1Draw__init(void);
 void YS__AreaInit(TASK*);
 void set_table_word(s32, u32);
 s32 YS__TREASURE__IsInfoEmpty(void);
@@ -134,7 +134,7 @@ void dk__BGM__areaInit(void);
 void func_00169148(TASK*);
 void dk__Monochrome__init(void);
 void func_00149c08(void);
-s32 func_0013a9f8(void);
+s32 monochrome_take_request_or_is_on(void);
 void ryj__PAX__ReadRequest(s32);
 void YS__AreaReadRequest(void);
 void func_00170888(TASK*);
@@ -152,7 +152,7 @@ void func_00169350(void);
 void dk__Area__finalizer(AREA*);
 void dk__Monochrome__exit(AREA*);
 void func_00181ba0(void);
-void func_0013f050(u32);
+void dk__JumpEffect__outByType(u32);
 s32 func_00103b38(void);
 s32 func_002ee530(void);
 void YS__RECOV__Exec(u32);
@@ -199,7 +199,7 @@ void AREA::start() {
     dk__Area__start();
     func_00226a78();
     dk__BGM__areaStart();
-    func_0013f0d0();
+    dk__JumpEffect__inByType();
     YS__MISSION__Activate();
 }
 
@@ -212,7 +212,7 @@ void AREA__mainThread(TASK* task) {
     j.f32 = 0;
     func_0019ef70(&j);
     dk__Vsync__initGameSpeed();
-    func_00109140();
+    kn__VU1Draw__init();
     for (;;) {
         YS__AreaInit(task);
         if (!func_00105310(&D_0032bae0, &j)) break;
@@ -245,7 +245,7 @@ void AREA__mainThread(TASK* task) {
     func_00169148(task);
     dk__Monochrome__init();
     func_00149c08();
-    ryj__PAX__ReadRequest(func_0013a9f8());
+    ryj__PAX__ReadRequest(monochrome_take_request_or_is_on());
     YS__AreaReadRequest();
     func_00170888(task);
     dk__BGSE__playBackGroundSe();
@@ -328,7 +328,7 @@ void AREA::MapJumpTask(TASK* t) {
         n -= 1;
         self->counter = n;
         if (n > 0) return;
-        func_0013f050(self->id);
+        dk__JumpEffect__outByType(self->id);
     }
     if (func_00103b38() != 0) return;
     if (func_002ee530() != 0) return;
@@ -347,7 +347,7 @@ extern "C" {
 
 void AREA__MapJump(const AREA* pos, u32 id, u32 mode, u8 flag, u32 snd) {
     if (D_003a7b00) {
-        func_0013f050(id | 0x80000000);
+        dk__JumpEffect__outByType(id | 0x80000000);
         D_003a7b08 = *pos;
         if (snd) YS__RECOV__Exec(snd);
         return;
@@ -360,7 +360,7 @@ void AREA__MapJump(const AREA* pos, u32 id, u32 mode, u8 flag, u32 snd) {
     D_0032bb20->id = id;
     if (mode == 0) {
         D_0032bb20->snd = snd;
-        func_0013f050(id);
+        dk__JumpEffect__outByType(id);
     } else {
         YS__RECOV__Exec(snd);
         D_0032bb20->snd = 0;

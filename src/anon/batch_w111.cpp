@@ -73,7 +73,7 @@ typedef void (*Fn11a)(VObj11*, u8*, Mtx11*, u32, u32, f32);
 typedef void (*Fn11b)(VObj11*, u8*);
 // Sets the object's work matrix (and negates its two direction vectors), publishes it, then runs the setup hook.
 #define WORK_MTX(o) ((Mtx11*)((o) + 128))
-void func_0011c4e8(u8* o, Mtx11* m, VObj11* src, u32 a3, u32 a4, Mtx11* m2, f32 f);  // 0x0011c4e8: definition moved into src/anon/unit_0011c128.cpp
+void kn__ModelObj__calcWithMatrix(u8* o, Mtx11* m, VObj11* src, u32 a3, u32 a4, Mtx11* m2, f32 f);  // 0x0011c4e8: definition moved into src/anon/unit_0011c128.cpp
 }
 
 #define QCOPY12(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
@@ -97,8 +97,8 @@ struct Src12 {
 struct Dst12 { V12* pos; union { M12* mtx; f32 fx; }; u8 pad[4]; union { s32 f12; Src12Sub* f12p; }; void* tbl; Src12Sub* shape; u8 b24; u8 b25; };
 // Builds a runtime pose copy (positions, scales, matrices, optional link table) from a source shape.
 extern "C" {
-void func_00124828(Dst12*);
-void* func_00124c48(Src12Sub*, s32);
+void skeleton_matrices_invalidate(Dst12*);
+void* motion_find_entry_by_id(Src12Sub*, s32);
 void memcpy(void*, void*, s32);
 Dst12* kn__Motion__duplicateMotionContext(Src12* o, Heap12* heap) asm("_Z34kn__Motion__duplicateMotionContextPv");
 typedef s32 (*CountFn12)(Src12Sub*);
@@ -114,7 +114,7 @@ s32 func_00146730(void*, void*);
 void dk__OctDrawFile__collectVisibleNodes(Tree14*, s32, void*);
 s32 dk__OctDrawFile__occlusionCulling(Tree14*, void*);
 void array_push_short(Tree14*, void*, s16);
-void func_00146128(Tree14*, void*, s16);
+void dk__OctDrawFile__classifyEntry(Tree14*, void*, s16);
 void dk__OctDrawFile__drawObject(Tree14*, Node14*);
 // Recursively visits a node tree against a view volume, handling items of partly visible nodes.
 void dk__OctDrawFile__drawTree(Tree14* t, s32 idx, void* arg);  // 0x00146498: definition moved into src/anon/unit_00145600.cpp
@@ -132,7 +132,7 @@ extern SObj14 D_003497e0;
 extern SObj14 D_003498f0;
 extern SObj14 D_00349a00;
 extern void* D_00349b40[];
-void func_0014a950(SObj14*);
+void dk__Fade__Fade(SObj14*);
 void set_vtbl_3486a8(SObj14*);  // set_vtbl_3486a8
 void func_0014aed0(int init, int prio) asm("_Z13func_0014aed0ii");
 }
@@ -147,7 +147,7 @@ extern f32 D_00349e10;
 extern f32 D_00349e0c;
 extern f32 D_00349e14;
 extern f32 D_00349e18;
-void func_0014d478(void);
+void worker_signal_all(void);
 void u_tail0_0014d060(void) asm("_Z16u_tail0_0014d060v");
 }
 // Per-frame timing step: catch up on missed ticks, then derive the clamped frame delta and its rate.
@@ -174,10 +174,10 @@ void* kn__getCamera(s32);  // buffer_get_by_index
 void kn__Camera__getPosition(void*, Vq14*);  // vec_copy_at80_if_diff
 Vq14* dk__Octree__getPlane(u16);
 Pts14* dk__Octree__getPolygon(u16);
-s32 func_00162b68(Sph14*, Vq14*, f32*);
-s32 func_00162bb0(Sph14*, Pts14*, Vq14*, f32*, Vq14*);
-s32 func_00162c28(Sph14*, Pts14*, Vq14*);
-s32 func_00163168(Sph14*, Pts14*, Vq14*);
+s32 sphere_plane_distance(Sph14*, Vq14*, f32*);
+s32 sphere_polygon_contact_point(Sph14*, Pts14*, Vq14*, f32*, Vq14*);
+s32 sphere_polygon_collide(Sph14*, Pts14*, Vq14*);
+s32 sphere_find_nearest_point(Sph14*, Pts14*, Vq14*);
 // Picks the point of object `id` nearest the camera (within 5000 units); *direct tells whether it was a direct hit.
 s32 dk__POLYGONSE__calc(s32 id, Vq14* out, u8* direct);  // 0x0014ee28: definition moved into src/anon/unit_0014ecb8.cpp
 }

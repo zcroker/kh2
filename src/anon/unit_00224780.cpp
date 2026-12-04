@@ -791,12 +791,12 @@ void func_00225208() {
 
 // 00225248 (was src/anon/tiny.cpp)
 namespace n00225248 {
-void func_001398d0(s32) asm("_Z13func_001398d0i");
+void dk__Obj2D__hideGroup(s32) asm("_Z20dk__Obj2D__hideGroupi");
 /*TARGET 00225248*/
 // 0x001ae690: definition moved into src/anon/unit_001ada38.cpp
 void sa__VIEWER__hideAllTask(BD_VALUE* bd) asm("_Z23sa__VIEWER__hideAllTaskP8BD_VALUE");
 // 0x001ae690: definition moved into src/anon/unit_001ada38.cpp
-void sa__VIEWER__hideAllTask(BD_VALUE* bd) { func_001398d0(11); }
+void sa__VIEWER__hideAllTask(BD_VALUE* bd) { dk__Obj2D__hideGroup(11); }
 }  // namespace n00225248
 
 // 00225260 (was src/anon/tiny_auto80_fptr4.cpp)
@@ -1808,7 +1808,7 @@ void PaxCtorE(void* p) asm("_ZN3ryj3PAXC1Ev");
 void EvAllocInitE(void* self, void* buf, s32 n) asm("_ZN2sa11EVENT_ALLOC4initEPvi");
 void* YS__CACHE_BUFF__FixAlloc(s32 n) asm("YS__CACHE_BUFF__FixAlloc");
 // alloc_align128
-void func_00134668(void* p) asm("func_00134668");
+void LIGHTSET__init(void* p) asm("LIGHTSET__init");
 struct PoolA { u32 v; PoolA() { v = 0; } };
 struct PoolB { s32 id; u32 v; PoolB() { id = -1; } };
 struct PoolC { u32 a, b; PoolC() { a = 0; b = 0; } };
@@ -1837,7 +1837,7 @@ struct PoolH {
 };
 struct PoolI {
     u8 d[112];
-    PoolI() { func_00134668(this); }
+    PoolI() { LIGHTSET__init(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
 extern PoolA* D_0035dce0 asm("D_0035dce0");
@@ -2173,7 +2173,7 @@ CLEANUP:
     sa__EVENT__event_end_sub(a0);
     event_free_heap_buffers();
     sa__EVENT__last_countdown();
-    return func_0015f288();
+    return dk__Map__changeColorEnable();
 
 LOOP_CALL:
     func_00102448(a0, 0);

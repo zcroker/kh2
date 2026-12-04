@@ -22,11 +22,11 @@
 namespace n001d14e0 {
 extern u8 D_003524b8 asm("D_003524b8");
 extern u8 D_0036e3a8 asm("D_0036e3a8");
-void func_00177dc8(u8*, u32, u32, u32, u32) asm("func_00177dc8");
+void YS__PLAYER__ctor_b(u8*, u32, u32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__FIELD_COMMAND__set_minigame(u32, void*, u32) asm("YS__FIELD_COMMAND__set_minigame");
-void func_001d14e0(u8* o, u32 a, u32 b, u32 c) asm("func_001d14e0");
-void func_001d14e0(u8* o, u32 a, u32 b, u32 c) {
-    func_00177dc8(o, a, 8, b, c);
+void YS__LMPLAYER__LMPLAYER_base(u8* o, u32 a, u32 b, u32 c) asm("YS__LMPLAYER__LMPLAYER_base");
+void YS__LMPLAYER__LMPLAYER_base(u8* o, u32 a, u32 b, u32 c) {
+    YS__PLAYER__ctor_b(o, a, 8, b, c);
     *(void**)o = &D_003524b8;
     ((LmPlayer*)o)->flags_588 |= 0x4000000;
     YS__FIELD_COMMAND__set_minigame((u32)((LmPlayer*)o)->field_b44, &D_0036e3a8, 2);
@@ -36,13 +36,13 @@ void func_001d14e0(u8* o, u32 a, u32 b, u32 c) {
 // ---- 001d1540 from src/anon/batch_w26.cpp
 namespace n001d1540 {
 inline void* operator new(unsigned int, void* p) { return p; }
-void func_00177dc8(void*, void*, s32, void*, void*) asm("func_00177dc8");
+void YS__PLAYER__ctor_b(void*, void*, s32, void*, void*) asm("YS__PLAYER__ctor_b");
 void YS__FIELD_COMMAND__set_minigame(void*, void*, s32) asm("YS__FIELD_COMMAND__set_minigame");
 extern u8 D_003524b8[] asm("D_003524b8");
 extern u8 D_0036e3a8[] asm("D_0036e3a8");
 void YS__LMPLAYER__LMPLAYER(u8* o, void* a, void* b, void* c) asm("YS__LMPLAYER__LMPLAYER");
 void YS__LMPLAYER__LMPLAYER(u8* o, void* a, void* b, void* c) {
-    func_00177dc8(o, a, 8, b, c);
+    YS__PLAYER__ctor_b(o, a, 8, b, c);
     *(u8**)o = D_003524b8;
     ((LmPlayer*)o)->flags_588 |= 0x4000000;
     YS__FIELD_COMMAND__set_minigame(((LmPlayer*)o)->field_b44, D_0036e3a8, 2);
@@ -151,8 +151,8 @@ void func_001d16f8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001d1708 from src/anon/tiny.cpp
 namespace n001d1708 {
-void func_001d1708(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d1708jjjj");
-void func_001d1708(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YS__MISSION2D__clear_flag4(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26YS__MISSION2D__clear_flag4jjjj");
+void YS__MISSION2D__clear_flag4(u32 a0, u32 a1, u32 a2, u32 a3) {
     Mission2D* m = (Mission2D*)a0;
     (void)a1;
     (void)a2;
@@ -166,8 +166,8 @@ void func_001d1708(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001d1720 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1720 {
 u32 YS__SIGNAL__Call(...) asm("YS__SIGNAL__Call");
-void func_001d1720(u8* a0, u32 a1) asm("_Z13func_001d1720Phj");
-void func_001d1720(u8* a0, u32 a1) {
+void YS__MISSION2D__send_signal(u8* a0, u32 a1) asm("_Z26YS__MISSION2D__send_signalPhj");
+void YS__MISSION2D__send_signal(u8* a0, u32 a1) {
     Mission2D* m = (Mission2D*)a0;
     u32 t6 = a1;
     u32 a5 = m->field_10;
@@ -188,8 +188,8 @@ void func_001d1720(u8* a0, u32 a1) {
 // ---- 001d1760 from src/anon/batch_w2362.cpp
 namespace n001d1760 {
 struct Gauge { u8 pad[0x14]; s32 max; u32 p18; s32 cur; };
-s32 func_001d1760(Gauge* g, s32 n) asm("func_001d1760");
-s32 func_001d1760(Gauge* g, s32 n) {
+s32 YS__MISSION_GAUGE__is_past_warning(Gauge* g, s32 n) asm("YS__MISSION_GAUGE__is_past_warning");
+s32 YS__MISSION_GAUGE__is_past_warning(Gauge* g, s32 n) {
     s32 cur = g->cur;
     s32 r = 0;
     if (cur > 0) {
@@ -213,7 +213,7 @@ void func_001d17b0(u32 a0) {
         return;
     }
 
-    if (func_001d1760() != 0) {
+    if (YS__MISSION_GAUGE__is_past_warning() != 0) {
         if ((m->flags & 8u) != 0) {
             return;
         }
@@ -271,14 +271,14 @@ void YS__MISSION2D__disable(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 // ---- 001d18c0 from src/anon/batch_w34.cpp
 namespace n001d18c0 {
 void func_001d16f8(void*) asm("func_001d16f8");
-void func_0014f688(u32, u32, u32, u32, u32) asm("func_0014f688");
+void dk__INFORMATION__openTimer(u32, u32, u32, u32, u32) asm("dk__INFORMATION__openTimer");
 void YS__MISSION_TIMER__start(void*, u32) asm("YS__MISSION_TIMER__start");
-void func_001d18c0(u8* p) asm("func_001d18c0");
-void func_001d18c0(u8* p) {
+void YS__MISSION_TIMER__activate_start(u8* p) asm("YS__MISSION_TIMER__activate_start");
+void YS__MISSION_TIMER__activate_start(u8* p) {
     Mission2D* m = (Mission2D*)p;
     func_001d16f8(p);
     u32 t = m->field_4;
-    if (t) func_0014f688(t, m->field_8, m->field_20, m->field_24, m->field_1c);
+    if (t) dk__INFORMATION__openTimer(t, m->field_8, m->field_20, m->field_24, m->field_1c);
     YS__MISSION_TIMER__start(p, m->field_14);
 }
 }  // namespace n001d18c0
@@ -287,12 +287,12 @@ void func_001d18c0(u8* p) {
 namespace g001d1910 {
 void dk__INFORMATION__closeTimer() asm("dk__INFORMATION__closeTimer");
 void func_0014c9d8(s32) asm("func_0014c9d8");
-void func_001d1708(u8*) asm("func_001d1708");
+void YS__MISSION2D__clear_flag4(u8*) asm("YS__MISSION2D__clear_flag4");
 void func_001d1910(u8* p) asm("func_001d1910");
 void func_001d1910(u8* p) {
     if (((Mission2D*)p)->field_4) dk__INFORMATION__closeTimer();
     func_0014c9d8(2);
-    func_001d1708(p);
+    YS__MISSION2D__clear_flag4(p);
 }
 }  // namespace g001d1910
 
@@ -323,9 +323,9 @@ L196c:
 
 // ---- 001d1998 from src/anon/tiny.cpp
 namespace n001d1998 {
-void func_0014ca38(void*) asm("func_0014ca38");
+void timer_get_count(void*) asm("timer_get_count");
 void YS__MISSION_TIMER__get(BD_VALUE* bd) asm("_Z22YS__MISSION_TIMER__getP8BD_VALUE");
-void YS__MISSION_TIMER__get(BD_VALUE* bd) { func_0014ca38(bd); }
+void YS__MISSION_TIMER__get(BD_VALUE* bd) { timer_get_count(bd); }
 }  // namespace n001d1998
 
 // ---- 001d19b0 gap (never-written function)
@@ -388,7 +388,7 @@ void func_001d1a50(u32 a0) {
     u32 arg3 = f & 2u;
     arg3 = (0u < arg3);
 
-    u32 v = func_0014f8d0(
+    u32 v = dk__INFORMATION__openCounter(
         m->field_4,
         m->field_8,
         m->field_20,
@@ -409,7 +409,7 @@ void func_001d1a50(u32 a0) {
 // ---- 001d1ae8 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1ae8 {
 u32 dk__INFORMATION__closeCounter(...) asm("dk__INFORMATION__closeCounter");
-u32 func_001d1708(...) asm("func_001d1708");
+u32 YS__MISSION2D__clear_flag4(...) asm("YS__MISSION2D__clear_flag4");
 u32 YS__MISSION_COUNT__deactivate(u32 a0) asm("_Z29YS__MISSION_COUNT__deactivatej");
 u32 YS__MISSION_COUNT__deactivate(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
@@ -421,14 +421,14 @@ u32 YS__MISSION_COUNT__deactivate(u32 a0) {
         *(u32*)((u32)r16 + (s32)(48)) = 0u;
     }
     r4 = r16;
-    return ((u32(*)(u32))func_001d1708)(r4);
+    return ((u32(*)(u32))YS__MISSION2D__clear_flag4)(r4);
 }
 }  // namespace n001d1ae8
 
 // ---- 001d1b28 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1b28 {
 u32 dk__INFORMATION__closeCounter(...) asm("dk__INFORMATION__closeCounter");
-u32 func_001d1708(...) asm("func_001d1708");
+u32 YS__MISSION2D__clear_flag4(...) asm("YS__MISSION2D__clear_flag4");
 u32 YS__MISSION_COUNT__limit_deactivate(u32 a0) asm("_Z35YS__MISSION_COUNT__limit_deactivatej");
 u32 YS__MISSION_COUNT__limit_deactivate(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
@@ -439,7 +439,7 @@ u32 YS__MISSION_COUNT__limit_deactivate(u32 a0) {
         r2 = ((u32(*)(u32))dk__INFORMATION__closeCounter)(r4);
     }
     r4 = r16;
-    return ((u32(*)(u32))func_001d1708)(r4);
+    return ((u32(*)(u32))YS__MISSION2D__clear_flag4)(r4);
 }
 }  // namespace n001d1b28
 
@@ -454,14 +454,14 @@ void YS__MISSION_COUNT__set(u32 a0, s32 a1) {
 
     if (a1 >= v) {
         if (m->count < v) {
-            func_001d1720(a0, 123);
+            YS__MISSION2D__send_signal(a0, 123);
             v = m->max;
         }
         s0 = v;
     } else {
         if (a1 <= 0) {
             if (m->count > 0) {
-                func_001d1720(a0, 14);
+                YS__MISSION2D__send_signal(a0, 14);
             }
             s0 = 0;
         }
@@ -563,7 +563,7 @@ void func_001d1d00(u32 a0) {
         YS__MISSION_GAUGE__destroy(s0);
 
         f32 f = (f32)m->max;
-        m->field_30 = func_0014fa48(
+        m->field_30 = dk__INFORMATION__openMissionGauge(
             m->field_4,
             m->field_8,
             m->field_20,
@@ -577,7 +577,7 @@ void func_001d1d00(u32 a0) {
 // ---- 001d1d68 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1d68 {
 u32 dk__INFORMATION__closeMissionGauge(...) asm("dk__INFORMATION__closeMissionGauge");
-u32 func_001d1708(...) asm("func_001d1708");
+u32 YS__MISSION2D__clear_flag4(...) asm("YS__MISSION2D__clear_flag4");
 u32 YS__MISSION_GAUGE__deactivate(u32 a0) asm("_Z29YS__MISSION_GAUGE__deactivatej");
 u32 YS__MISSION_GAUGE__deactivate(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
@@ -588,23 +588,23 @@ u32 YS__MISSION_GAUGE__deactivate(u32 a0) {
         r2 = ((u32(*)(u32))dk__INFORMATION__closeMissionGauge)(r4);
     }
     r4 = r16;
-    return ((u32(*)(u32))func_001d1708)(r4);
+    return ((u32(*)(u32))YS__MISSION2D__clear_flag4)(r4);
 }
 }  // namespace n001d1d68
 
 // ---- 001d1da0 from src/anon/batch_wcx.cpp
 namespace n001d1da0 {
-void func_001d1720(u8*, s32) asm("func_001d1720");
+void YS__MISSION2D__send_signal(u8*, s32) asm("YS__MISSION2D__send_signal");
 void func_001d17b0(u8*, s32) asm("func_001d17b0");
 void YS__MISSION_GAUGE__set(u8* p, f32 x) asm("YS__MISSION_GAUGE__set");
 void YS__MISSION_GAUGE__set(u8* p, f32 x)
 {
     Mission2D* m = (Mission2D*)p;
     if (x <= 0.0f) {
-        if (0.0f < m->value) func_001d1720(p, 136);
+        if (0.0f < m->value) YS__MISSION2D__send_signal(p, 136);
         x = 0.0f;
     } else if ((f32)m->max <= x) {
-        if (m->value < (f32)m->max) func_001d1720(p, 137);
+        if (m->value < (f32)m->max) YS__MISSION2D__send_signal(p, 137);
         x = (f32)m->max;
     }
     func_001d17b0(p, (s32)x);
@@ -778,7 +778,7 @@ void func_001d20a8(u32 a0) {
         m->figure = YS__MATH__GetFigure(m->max);
     }
 
-    u32 v = func_0014f8d0(
+    u32 v = dk__INFORMATION__openCounter(
         m->field_4,
         m->field_8,
         m->field_20,
@@ -830,12 +830,12 @@ void obj_set_clamped_index(void *p, s32 n)
 // ---- 001d2130 from src/anon/batch_w35.cpp
 namespace n001d2130 {
 void obj_set_clamped_index(void*, s32) asm("obj_set_clamped_index");
-void func_001d2248(void*, s32) asm("func_001d2248");
+void YS__MISSION2D__update_peak(void*, s32) asm("YS__MISSION2D__update_peak");
 void func_001d2130(u8* p, s32 n, f32 f) asm("func_001d2130");
 void func_001d2130(u8* p, s32 n, f32 f) {
     Mission2D* m = (Mission2D*)p;
     obj_set_clamped_index(p, m->count + n);
-    func_001d2248(p, m->count);
+    YS__MISSION2D__update_peak(p, m->count);
     m->timer = f;
 }
 }  // namespace n001d2130
@@ -862,8 +862,8 @@ u32 YS__COMBOCOUNTER__reset(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d21c0 {
 extern f32 D_00349e10 asm("D_00349e10");
 void YS__COMBOCOUNTER__reset(void*) asm("YS__COMBOCOUNTER__reset");
-s32 func_001d21c0(u8* p) asm("func_001d21c0");
-s32 func_001d21c0(u8* p) {
+s32 YS__COMBOCOUNTER__tick_timer(u8* p) asm("YS__COMBOCOUNTER__tick_timer");
+s32 YS__COMBOCOUNTER__tick_timer(u8* p) {
     Mission2D* m = (Mission2D*)p;
     if (m->timer > 0.0f) {
         f32 n = m->timer - D_00349e10;
@@ -889,8 +889,8 @@ void u_call4_001d2210(u32 a0, u32, u32, u32) {
 namespace n001d2248 {
 struct M2D { u8 pad[0x1c]; s32 m1c; u8 pad2[0x18]; s32 m38; };
 void check_warning(M2D* self, s32 v) asm("_ZN2YS9MISSION2D13check_warningEi");
-void func_001d2248(M2D* o, s32 v) asm("func_001d2248");
-void func_001d2248(M2D* o, s32 v)
+void YS__MISSION2D__update_peak(M2D* o, s32 v) asm("YS__MISSION2D__update_peak");
+void YS__MISSION2D__update_peak(M2D* o, s32 v)
 {
     if (o->m38 < v) {
         o->m38 = v;
@@ -1163,8 +1163,8 @@ void YS__INTERVAL_INFO__start(s32* p) {
 // ---- 001d2668 from src/anon/tiny_auto80_queue.cpp
 namespace n001d2668 {
 void dk__INFORMATION__openInformationWindow(...) asm("dk__INFORMATION__openInformationWindow");
-void func_001d2668(u8* a0, u32 a1, f32 a2) asm("_Z13func_001d2668Phjf");
-void func_001d2668(u8* a0, u32 a1, f32 a2) {
+void info_win_user_open(u8* a0, u32 a1, f32 a2) asm("_Z18info_win_user_openPhjf");
+void info_win_user_open(u8* a0, u32 a1, f32 a2) {
     InfoWinUser* t7 = (InfoWinUser*)a0;
     t7->field_20 = a1;
     t7->field_24 = a2;
@@ -1213,7 +1213,7 @@ union FU001d { f32 f; s32 i; };
 struct Q001d { u32 a; FU001d f; };
 struct S001d { s32 end; s32 cur; Q001d e[3]; u32 cur_a; f32 cur_f; f32 timer; };
 s32 func_00197920(S001d*) asm("func_00197920");
-void func_001d2668(S001d*, u32, f32) asm("func_001d2668");
+void info_win_user_open(S001d*, u32, f32) asm("info_win_user_open");
 void YS__INTERVAL_INFO__exec(S001d* a0) asm("YS__INTERVAL_INFO__exec");
 void YS__INTERVAL_INFO__exec(S001d* a0)
 {
@@ -1230,9 +1230,9 @@ void YS__INTERVAL_INFO__exec(S001d* a0)
     if (i != a0->end) {
         Q001d* q = &a0->e[i];
         a0->cur = (i + 1) % 3;
-        func_001d2668(a0, q->a, q->f.f);
+        info_win_user_open(a0, q->a, q->f.f);
     } else if (a0->cur_a) {
-        func_001d2668(a0, a0->cur_a, a0->cur_f);
+        info_win_user_open(a0, a0->cur_a, a0->cur_f);
     }
 }
 }  // namespace n001d2750

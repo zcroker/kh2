@@ -588,7 +588,7 @@ u32 func_00192048(s32) asm("func_00192048");
 u16* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 // list_entry_by_index_checked
 u32 func_001a37e8(u16, s32) asm("func_001a37e8");
-void func_00192e50(u32, u8*, s32, u32) asm("func_00192e50");
+void message_format(u32, u8*, s32, u32) asm("message_format");
 /*TARGET 002b1af0*/
 void func_002b1af0(void) asm("func_002b1af0");
 void func_002b1af0(void)
@@ -601,7 +601,7 @@ void func_002b1af0(void)
     func_0028dcc0(o, r);
     *(u32*)(o + 432) = 2;
     u32 x = func_00192048(20688);
-    func_00192e50(x, D_0035f638 + 88, 64, func_001a37e8(*Tz__JmPuzzle__GetImageInfo(-1), -1));
+    message_format(x, D_0035f638 + 88, 64, func_001a37e8(*Tz__JmPuzzle__GetImageInfo(-1), -1));
     *(u8**)(o + 408) = D_0035f638 + 88;
 }
 }  // namespace n002b1af0

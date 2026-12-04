@@ -176,7 +176,7 @@ void func_00139660(W1722Sprite*) asm("func_00139660");
 void func_00139688(W1722Sprite*) asm("func_00139688");
 void func_00138c68(W1722Sprite*, s32, s32) asm("func_00138c68");
 s32 func_0023aa98(void*) asm("func_0023aa98");
-void func_0014cc40(s32*, s32*, s32*, s32*, s32) asm("func_0014cc40");
+void clock_get_record_time_hmsms(s32*, s32*, s32*, s32*, s32) asm("clock_get_record_time_hmsms");
 void func_001391c8(W1722Menu*, s32, s32) asm("func_001391c8");
 static inline void W1722InitSprite(W1722Sprite* s) {
     s->m0c = 0;
@@ -295,7 +295,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
         }
     }
 
-    func_0014cc40(&p0, &p1, &p2, &p3, kind);
+    clock_get_record_time_hmsms(&p0, &p1, &p2, &p3, kind);
     ofs = 0;
     n = dk__WM_LANDING__makeNumber(p0, 3, digB);
     for (s32 i = 0; i < n; i++) {
@@ -421,7 +421,7 @@ void func_00139660(W1722Sprite*) asm("func_00139660");
 void func_00139688(W1722Sprite*) asm("func_00139688");
 void func_00138c68(W1722Sprite*, s32, s32) asm("func_00138c68");
 s32 func_0023aa98(void*) asm("func_0023aa98");
-void func_0014cc40(s32*, s32*, s32*, s32*, s32) asm("func_0014cc40");
+void clock_get_record_time_hmsms(s32*, s32*, s32*, s32*, s32) asm("clock_get_record_time_hmsms");
 void func_001391c8(W1722Menu*, s32, s32) asm("func_001391c8");
 static inline void W1722InitSprite(W1722Sprite* s) {
     s->m0c = 0;
@@ -540,7 +540,7 @@ void func_002c77b8(W1722Menu* self, s32 kind) {
         }
     }
 
-    func_0014cc40(&p0, &p1, &p2, &p3, kind);
+    clock_get_record_time_hmsms(&p0, &p1, &p2, &p3, kind);
     ofs = 0;
     n = dk__WM_LANDING__makeNumber(p0, 3, digB);
     for (s32 i = 0; i < n; i++) {

@@ -29,13 +29,13 @@ void dk__RadarRect__updateRect(u8* p) {
 namespace n0015bbc8 {
 void dk__INFO_BASE__create(u8* p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) asm("dk__INFO_BASE__create");
 void func_0015b7c0(void*, s32) asm("func_0015b7c0");
-void func_0015c068(void*, s32) asm("func_0015c068");
+void dk__Radar__setImageSize(void*, s32) asm("dk__Radar__setImageSize");
 void func_001664c0(u32) asm("func_001664c0");
 void dk__Radar__init(u8* p, s32 a1) asm("dk__Radar__init");
 void dk__Radar__init(u8* p, s32 a1) {
     dk__INFO_BASE__create(p, 18, 0, 5000, 0, 1);
     func_0015b7c0(p + 48, a1);
-    func_0015c068(p, a1);
+    dk__Radar__setImageSize(p, a1);
     func_001664c0(*(u32*)(p + 2976));
     *(f32*)(p + 2992) = 1.0f;
     *(u8*)(p + 3024) = 1;
@@ -101,15 +101,15 @@ struct W1646Hud {
 extern u8 D_0034ac00 asm("D_0034ac00");
 void func_0013edd0(W1646Spr*, f32) asm("func_0013edd0");
 void func_0013ee28(W1646Spr*, u64) asm("func_0013ee28");
-void func_0013eeb8(W1646Spr*) asm("func_0013eeb8");
+void dk__Ft4__drawPacket(W1646Spr*) asm("dk__Ft4__drawPacket");
 void func_0014b1e0(W1646Spr*, s16, s16) asm("func_0014b1e0");
 void func_0014b208(W1646Spr*, u16, u16) asm("func_0014b208");
 void func_0014b220(W1646Spr*, u8, u8, u8, u8) asm("func_0014b220");
 void func_0014b628(W1646Spr*, u64) asm("func_0014b628");
 void dk__Rect__drawPacket(W1646Spr*) asm("dk__Rect__drawPacket");
-void func_0014bb30(W1646Spr*) asm("func_0014bb30");
+void rectscis_draw_packet(W1646Spr*) asm("rectscis_draw_packet");
 void dk__RadarRect__updateRect(W1646Map*) asm("dk__RadarRect__updateRect");
-u64 func_00166148(void*, s32, s32) asm("func_00166148");
+u64 dk__Tim2__loadImage(void*, s32, s32) asm("dk__Tim2__loadImage");
 W1646Vec YS__OBJ__get_dir(void*) asm("YS__OBJ__get_dir");
 void* func_0016b0d0(void) asm("func_0016b0d0");
 W1646Vec* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
@@ -128,7 +128,7 @@ void dk__Radar__draw(W1646Hud* o) {
     W1646Map* m = &o->map;
     dk__RadarRect__updateRect(m);
     func_0014b220(&o->map.frame, 0x80, 0x80, 0x80, o->alpha);
-    u64 tex = func_00166148(&D_0034ac00, 0x3500, 0x3520);
+    u64 tex = dk__Tim2__loadImage(&D_0034ac00, 0x3500, 0x3520);
     dk__Rect__drawPacket(&o->map.frame);
     func_0014b628(&o->map.ringB[0], tex);
     for (s32 i = 0; i < 4; i++) {
@@ -142,7 +142,7 @@ void dk__Radar__draw(W1646Hud* o) {
         ((void (*)(W1646Spr*))b->vt->fn[2])(b);
     }
     W1646Spr* ar = &m->arrow;
-    func_0014b628(&m->gauge, func_00166148(m->texsrc, 0x2800, 0x34e0));
+    func_0014b628(&m->gauge, dk__Tim2__loadImage(m->texsrc, 0x2800, 0x34e0));
     func_0014b220(&m->gauge, 0x80, 0x80, 0x80, o->alpha);
     func_0014b220(ar, 0x80, 0x80, 0x80, o->alpha);
     u32 hw = o->scrW >> 1;
@@ -184,17 +184,17 @@ void dk__Radar__draw(W1646Hud* o) {
     s16 px = x - cx + 0x1c0;
     py = m->yoff;
     func_0014b1e0(&m->gauge, px, py + y - cy + 0x30);
-    func_0014bb30(&m->gauge);
+    rectscis_draw_packet(&m->gauge);
     func_0013ee28(ar, tex);
-    func_0013eeb8(ar);
+    dk__Ft4__drawPacket(ar);
 }
 }  // namespace n0015bc80
 
 // ---- 0x0015c068 (src/anon/batch_w56.cpp)
 namespace n0015c068 {
 s32 dk__Tim2__getWidthHeight(void*, f32*, f32*, f32*, f32*, f32*, f32*) asm("dk__Tim2__getWidthHeight");
-void func_0015c068(u8* p, void* a) asm("func_0015c068");
-void func_0015c068(u8* p, void* a)
+void dk__Radar__setImageSize(u8* p, void* a) asm("dk__Radar__setImageSize");
+void dk__Radar__setImageSize(u8* p, void* a)
 {
     u32 n = dk__Tim2__getWidthHeight(a, (f32*)(p + 3000), (f32*)(p + 3004), (f32*)(p + 3016), (f32*)(p + 3020), (f32*)(p + 3008), (f32*)(p + 3012));
     *(f32*)(p + 2996) = (f32)n * 100.0f * 0.001953125f;
@@ -370,8 +370,8 @@ u32 dk__ObjEntry__hide(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0x0015c4b8 (src/anon/tiny_auto80_queue.cpp)
 namespace n0015c4b8 {
-extern "C" u32 func_0014e140(...) asm("func_0014e140");
-extern "C" u32 func_0015cb48(...) asm("func_0015cb48");
+extern "C" u32 dbuf_set_clear_color(...) asm("dbuf_set_clear_color");
+extern "C" u32 mapcolor_get_current_rgba(...) asm("mapcolor_get_current_rgba");
 void func_0015c4b8(void) asm("func_0015c4b8");
 void func_0015c4b8(void) {
     struct {
@@ -384,8 +384,8 @@ void func_0015c4b8(void) {
     sp.b1 = (u8)0u;
     sp.b2 = (u8)0u;
     sp.b3 = (u8)0u;
-    func_0015cb48((u32)&sp, (u32)&sp.b1, (u32)&sp.b2, (u32)&sp.b3);
-    func_0014e140((u32)sp.b0, (u32)sp.b1, (u32)sp.b2);
+    mapcolor_get_current_rgba((u32)&sp, (u32)&sp.b1, (u32)&sp.b2, (u32)&sp.b3);
+    dbuf_set_clear_color((u32)sp.b0, (u32)sp.b1, (u32)sp.b2);
 }
 }  // namespace n0015c4b8
 
@@ -444,13 +444,13 @@ namespace n0015c500 {
 using namespace nfog;
 void set_global_rgba(s32, s32, s32, s32) asm("set_global_rgba");
 void func_0015c4b8(void) asm("func_0015c4b8");
-void func_0015cc18(s32, s32, s32, s32, s32) asm("func_0015cc18");
-void func_0015c500(void) asm("func_0015c500");
-void func_0015c500(void) {
+void dk__MapColor__setOnColorTable(s32, s32, s32, s32, s32) asm("dk__MapColor__setOnColorTable");
+void dk__MapColor__init(void) asm("dk__MapColor__init");
+void dk__MapColor__init(void) {
     s32 i;
     set_global_rgba(0, 0, 0, 128);
     func_0015c4b8();
-    for (i = 0; i < 16; i++) func_0015cc18(i, 128, 128, 128, 128);
+    for (i = 0; i < 16; i++) dk__MapColor__setOnColorTable(i, 128, 128, 128, 128);
     D_004f3700.fog.setRange(1000.0f, 1000000.0f, 0.0f, 255.0f);
     SetRgba(&D_004f3700.fog, 128, 128, 128, 128);
     D_004f3700.fog.update();

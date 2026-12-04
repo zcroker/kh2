@@ -97,7 +97,7 @@ static inline void MtxInverse(Mtx* m) {
 struct Xf { u8 pad[80]; Mtx world; Mtx inv; u8 pad3[1]; u8 identity; };
 extern "C" {
 // Sets the world matrix (flagging identity) and its inverse; m is inverted in place.
-void func_00142940(Xf* o, Mtx* m);  // 0x00142940: definition moved into src/anon/unit_00141458.cpp
+void dk__OctCollFile__setMatrix(Xf* o, Mtx* m);  // 0x00142940: definition moved into src/anon/unit_00141458.cpp
 }
 }
 
@@ -146,10 +146,10 @@ extern "C" {
 u32 func_00167f18(u32);
 void* func_001050d8(u32);
 void Ti__MGOarashiPlayer__MGOarashiPlayer(void*, u32*, u32, u32, f32);
-void func_002d9730(void*, u32*, u32, u32, f32);
+void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer_2(void*, u32*, u32, u32, f32);
 void Ti__MGJumpPooh__MGJumpPooh(void*, u32*, u32, u32, f32);
 void YS__LMPLAYER__LMPLAYER(void*, u32*, u32, u32, f32);
-void func_001cf698(void*, u32*, u32, u32, f32);
+void YS__NMPLAYER__NMPLAYER(void*, u32*, u32, u32, f32);
 void YS__TRPLAYER__TRPLAYER(void*, u32*, u32, u32, f32);
 void YS__SORA__SORA(void*, u32*, u32, u32, u32, f32);
 }
@@ -258,8 +258,8 @@ extern "C" {
 extern u8 D_01e2a410[];
 s32 func_002ba620(void);
 s32 SE_BANK__getBackGroundBank(u8*, u32, u32, s32*, s32*);
-s32 func_002bca78(u8*, u32, u32, s32*, s32*);
-s32 func_002bcb60(u8*, s32, u32, u32, s32*, s32*);
+s32 se_bank_alloc_slots(u8*, u32, u32, s32*, s32*);
+s32 se_bank_assign_slot_pair_key(u8*, s32, u32, u32, s32*, s32*);
 void transfer_request(s32, u32, u32, u32, void (*)(u32), u32);
 void find_entry12_set_flag(u8*, s32);  // find_entry12_set_flag
 }
@@ -287,7 +287,7 @@ void YS__SHEET__add_drive(Lv*, u32);  // ring_buffer_index
 void YS__MOTION__start_2(u8*, u32, f32, f32);
 void func_0017f5e0(u8*, u32, u32, f32, f32);
 void func_00190128(Iter*);
-void func_001d0558(Ch*);
+void YS__MICKEY__start_pax_10_21(Ch*);
 void YS__INTERVAL_INFO__start(u8*, u32, f32);  // clear_fields_0_4_32
 void YS__INTERVAL_INFO__push(u8*, u32, f32);
 u32 func_001d14a0(void);
@@ -317,9 +317,9 @@ struct Pad {
     u8 mode;
 };
 extern "C" {
-s32 func_002f6020(s32);
-s32 func_002f5f50(s32, u8*);
-s32 func_002f5e78(s32, u8*);
+s32 scePad2GetState(s32);
+s32 scePad2GetButtonProfile(s32, u8*);
+s32 scePad2Read(s32, u8*);
 s32 func_00105c30(void);
 s32 func_00242bd0(void);
 s32 func_00242a00(void);

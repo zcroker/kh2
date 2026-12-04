@@ -4,7 +4,7 @@ u32 func_001058e8();
 u32 dk__Map__hideSky();
 u32 func_00274db8();
 u32 func_002baa60();
-u32 func_002bbde0();
+u32 SE3D__init();
 u32 func_002bbe30();
 u32 YS__LANDING__ReadRequest();
 void func_001384a0(u32, u32, u32, u32);
@@ -24,7 +24,7 @@ u32 func_0015e038();
 u32 func_001917d0();
 u32 func_001b87b0();
 u32 sa__MUSICAL_2D__read();
-u32 func_002b83b4();
+u32 ssl_pcm_stop();
 u32 func_002b9ad0();
 u32 func_002c23d8();
 
@@ -113,17 +113,17 @@ void kn__FriendPersonality__FriendPersonality_base(u32, u32, u32, u32);
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32);
 u32 kn__FriendPersonality__getActionParam(u32, u32, u32, u32);
 u32 kn__Stitch__set_screen_position(u32, u32, u32, u32);
-u32 func_00117aa8(u32, u32, u32, u32);
+u32 entry64_set_bit30(u32, u32, u32, u32);
 u32 kn__Stitch__move_request(u32, u32, u32, u32);
 u32 kn__Stitch__shotEffect(u32, u32, u32, u32);
 u32 kn__Genie__changeForm(u32, u32, u32, u32);
 u32 func_00119f48(u32, u32, u32, u32);
 u32 func_0011a408(u32, u32, u32, u32);
 u32 kn__ChickenLittle__set_shoot_target(u32, u32, u32, u32);
-u32 func_0011c3b0(u32, u32, u32, u32);
+u32 kn__ModelObj__release_2(u32, u32, u32, u32);
 u32 kn__ModelObj__drawImmediate(u32, u32, u32, u32);
 void func_0011d440(u32, u32, u32, u32);
-u32 func_0011e350(u32, u32, u32, u32);
+u32 kn__ModelObj__destroyAnimationList(u32, u32, u32, u32);
 u32 kn__ModelObj__addAnimation(u32, u32, u32, u32);
 u32 kn__ModelObj__setDefaultTexanm(u32, u32, u32, u32);
 u32 kn__Model__dtor_base(u32, u32, u32, u32);  // set_vtbl_347940
@@ -137,16 +137,16 @@ u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32);  // set_vtbl_347c00
 u32 func_001336f8(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__getCurrent(u32, u32, u32, u32);
 u32 forward_sub24_to_133848(u32, u32, u32, u32);  // forward_sub24_to_133848
-u32 func_00133c00(u32, u32, u32, u32);
-u32 func_00133c18(u32, u32, u32, u32);
+u32 forward_sub24_to_133938(u32, u32, u32, u32);
+u32 kn__Vif1PacketBuffer__addNextPacketSkip(u32, u32, u32, u32);
 u32 forward_sub24_to_133980(u32, u32, u32, u32);  // forward_sub24_to_133980
 u32 kn__Vif1PacketBuffer__addRefPacket(u32, u32, u32, u32);
-u32 func_00133f20(u32, u32, u32, u32);
-u32 func_00134258(u32, u32, u32, u32);
+u32 kn__Vif1__saveCurrent(u32, u32, u32, u32);
+u32 kn__Vif1__getCurrent(u32, u32, u32, u32);
 u32 kn__Vif1__openGsRegisterPacket(u32, u32, u32, u32);
 u32 kn__Vif1__setGsRegisterPacket(u32, u32, u32, u32);
 u32 kn__Vif1__closeGsRegisterPacket(u32, u32, u32, u32);
-u32 func_00134730(u32, u32, u32, u32);
+u32 LIGHTSET__build(u32, u32, u32, u32);
 u32 kn__ObjObserver__ObjObserver(u32, u32, u32, u32);
 u32 func_00135aa0(u32, u32, u32, u32);
 u32 kn__ObjObserver__update(u32, u32, u32, u32);
@@ -154,11 +154,11 @@ u32 kn__ObjObserver__replaceEntry(u32, u32, u32, u32);
 u32 kn__EffectObserver__EffectObserver(u32, u32, u32, u32);
 u32 kn__EffectObserver__clear(u32, u32, u32, u32);
 u32 kn__EffectObserver__addEntry(u32, u32, u32, u32);
-void func_001369d0(u32, u32, u32, u32);
+void dk__BGSE__resetBankIds(u32, u32, u32, u32);
 void dk__BGSE__fieldInit(u32, u32, u32, u32);
 u32 dk__BGSE__terminate(u32, u32, u32, u32);
 u32 func_00136a50(u32, u32, u32, u32);
-void func_00136a98(u32, u32, u32, u32);
+void dk__BGM__resetFlags(u32, u32, u32, u32);
 u32 dk__TREASURE_INFO__openBoxInfo(u32, u32, u32, u32);
 u32 func_001382b8(u32, u32, u32, u32);
 void func_00138480(u32, u32, u32, u32);
@@ -174,9 +174,9 @@ u32 func_001395f8(u32, u32, u32, u32);
 u32 func_00139768(u32, u32, u32, u32);
 u32 dk__Obj2D__leaveGroup(u32, u32, u32, u32);
 u32 func_00139858(u32, u32, u32, u32);
-u32 func_001398d0(u32, u32, u32, u32);
-u32 func_00139948(u32, u32, u32, u32);
-u32 func_001399c0(u32, u32, u32, u32);
+u32 dk__Obj2D__hideGroup(u32, u32, u32, u32);
+u32 dk__Obj2D__localShowGroup(u32, u32, u32, u32);
+u32 dk__Obj2D__localHideByOwner(u32, u32, u32, u32);
 u32 dk__Obj2D__setPauseGroup(u32, u32, u32, u32);
 u32 dk__Obj2D__resetPauseGroup(u32, u32, u32, u32);
 u32 dk__Obj2D__setLocalPauseGroup(u32, u32, u32, u32);
@@ -187,34 +187,34 @@ u32 dk__Field2DD__readCommand(u32, u32, u32, u32);
 u32 dk__Field2DD__read(u32, u32, u32, u32);
 u32 dk__Field2DD__initField(u32, u32, u32, u32);
 u32 dk__Monochrome__setEffectCommonRead(u32, u32, u32, u32);
-u32 func_0013b128(u32, u32, u32, u32);
-u32 func_0013b1a0(u32, u32, u32, u32);
+u32 dk__COMMAND_DRAW__clearSlots(u32, u32, u32, u32);
+u32 dk__COMMAND_DRAW__createObj(u32, u32, u32, u32);
 u32 dk__COMMAND_DRAW__create(u32, u32, u32, u32);
 u32 func_0013b258(u32, u32, u32, u32);
-u32 func_0013b570(u32, u32, u32, u32);
-u32 func_0013b5a8(u32, u32, u32, u32);
-u32 func_0013d208(u32, u32, u32, u32);
+u32 obj2d_push_manager0_if_menu(u32, u32, u32, u32);
+u32 obj2d_pop_manager_if_menu(u32, u32, u32, u32);
+u32 dk__COMMAND_DRAW__createBGSprite(u32, u32, u32, u32);
 u32 dk__COMMAND_DRAW__resetSpecialCommandImage(u32, u32, u32, u32);
 u32 dk__COMMAND_DRAW__setBGskip(u32, u32, u32, u32);
-u32 func_0013d810(u32, u32, u32, u32);
-u32 func_0013dce8(u32, u32, u32, u32);
+u32 gauge_draw_get_global_3485f8(u32, u32, u32, u32);
+u32 dk__GAUGE__checkFlag(u32, u32, u32, u32);
 u32 dk__Ft4Base__createPacket(u32, u32, u32, u32);
 u32 dk__JumpEffect__outInit(u32, u32, u32, u32);
 u32 func_0013f030(u32, u32, u32, u32);
 u32 func_0013f048(u32, u32, u32, u32);
-u32 func_0013f558(u32, u32, u32, u32);
+u32 dk__ObjCamera__reset(u32, u32, u32, u32);
 u32 dk__ObjCamera__collision_2(u32, u32, u32, u32);
 u32 dk__ObjCamera__destroy(u32, u32, u32, u32);
 u32 func_00140dd0(u32, u32, u32, u32);
 u32 func_00140df0(u32, u32, u32, u32);
-u32 func_00140e30(u32, u32, u32, u32);
+u32 dk__ObjCamera__loadPreset(u32, u32, u32, u32);
 u32 func_00140f10(u32, u32, u32, u32);
 u32 dk__ObjCamera__setHome(u32, u32, u32, u32);
 u32 dk__OctCollFile__isExistPolygon(u32, u32, u32, u32);
 u32 vtable_get12(u32, u32, u32, u32);  // vtable_get12
 u32 func_00144450(u32, u32, u32, u32);
-u32 func_001450e8(u32, u32, u32, u32);
-u32 func_001493b8(u32, u32, u32, u32);
+u32 aabbox_dequantize(u32, u32, u32, u32);
+u32 dk__MapFile__setMapFile_2(u32, u32, u32, u32);
 u32 dk__MapFile__readRequest(u32, u32, u32, u32);
 u32 zero_global_byte_b(u32, u32, u32, u32);  // zero_global_byte_b
 u32 func_0014a4b0(u32, u32, u32, u32);
@@ -226,14 +226,14 @@ u32 func_0014aba8(u32, u32, u32, u32);
 u32 get_data_359840(u32, u32, u32, u32);  // get_data_359840
 u32 get_data_359950(u32, u32, u32, u32);  // get_data_359950
 u32 dk__allFadeEnable(u32, u32, u32, u32);
-u32 func_0014acf8(u32, u32, u32, u32);
+u32 fade_reset_all_screen(u32, u32, u32, u32);
 u32 dk__createFieldFadeTask(u32, u32, u32, u32);
 void obj_init_fields_14b150(u32, u32, u32, u32);  // obj_init_fields_14b150
 u32 func_0014b208(u32, u32, u32, u32);
 void func_0014b5e8(u32, u32, u32, u32);
-u32 func_0014b638(u32, u32, u32, u32);
+u32 rect_ctor(u32, u32, u32, u32);
 u32 func_0014b9a8(u32, u32, u32, u32);
-void func_0014c8e0(u32, u32, u32, u32);
+void timer_clear_all(u32, u32, u32, u32);
 void func_0014c9d8(u32, u32, u32, u32);
 void func_0014c9f0(u32, u32, u32, u32);
 u32 func_0014ce20(u32, u32, u32, u32);
@@ -241,26 +241,26 @@ u32 func_0014ce30(u32, u32, u32, u32);
 u32 dk__Vsync__initGameSpeed(u32, u32, u32, u32);
 u32 func_0014cf80(u32, u32, u32, u32);
 u32 func_0014d060(u32, u32, u32, u32);
-void func_0014d2e8(u32, u32, u32, u32);
-u32 func_0014d358(u32, u32, u32, u32);
-u32 func_0014d8d0(u32, u32, u32, u32);
-u32 func_0014de30(u32, u32, u32, u32);
-u32 func_0014dec0(u32, u32, u32, u32);
-u32 func_0014e088(u32, u32, u32, u32);
+void worker_clear_slot(u32, u32, u32, u32);
+u32 worker_start(u32, u32, u32, u32);
+u32 gif_dma_send_sync(u32, u32, u32, u32);
+u32 dbuf_load_frame_fields(u32, u32, u32, u32);
+u32 gs_store_image_sync(u32, u32, u32, u32);
+u32 dbuf_get_instance(u32, u32, u32, u32);
 u32 func_0014e098(u32, u32, u32, u32);
 u32 func_0014e0d8(u32, u32, u32, u32);
-u32 func_0014e5f0(u32, u32, u32, u32);
+u32 dbuf_send_copy_packet(u32, u32, u32, u32);
 u32 ptr_add752(u32, u32, u32, u32);  // ptr_add752
-u32 func_0014e658(u32, u32, u32, u32);
+u32 fpscamera_calc_look_angles(u32, u32, u32, u32);
 u32 obj_set_lerp_params(u32, u32, u32, u32);  // obj_set_lerp_params
-u32 func_0014f8d0(u32, u32, u32, u32);
+u32 dk__INFORMATION__openCounter(u32, u32, u32, u32);
 u32 dk__TIMER__init(u32, u32, u32, u32);
 u32 dk__GET_MUNNY__initNumber(u32, u32, u32, u32);
 u32 dk__LEVELUP_INFO__openSummon(u32, u32, u32, u32);
-u32 func_00153540(u32, u32, u32, u32);
+u32 rgba_to_vec4_normalized(u32, u32, u32, u32);
 u32 dk__Layout__create(u32, u32, u32, u32);
 u32 func_00154408(u32, u32, u32, u32);
-u32 func_00154450(u32, u32, u32, u32);
+u32 dk__GAUGE_ENEMY__setHP(u32, u32, u32, u32);
 u32 dk__GAUGE_FRIEND__getBaseSqNum(u32, u32, u32, u32);  // field24_state_code
 u32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u32, u32, u32, u32);
 u32 func_00156408(u32, u32, u32, u32);
@@ -268,11 +268,11 @@ u32 func_001581f8(u32, u32, u32, u32);
 u32 dk__RadarRect__createRect(u32, u32, u32, u32);
 u32 dk__RadarRect__updateRect(u32, u32, u32, u32);
 u32 dk__EventCamera__resetEventInterpolation(u32, u32, u32, u32);  // zero_global_byte_g
-u32 func_00160268(u32, u32, u32, u32);
+u32 dk__BgObj__dtor_a(u32, u32, u32, u32);
 u32 func_001616d8(u32, u32, u32, u32);
 u32 dk__ObjOcc__init(u32, u32, u32, u32);
 void zero_fields_0_4_6_8(u32, u32, u32, u32);  // zero_fields_0_4_6_8
-u32 func_001669e0(u32, u32, u32, u32);
+u32 screen_set_display_env(u32, u32, u32, u32);
 u32 YS__PAD__clear(u32, u32, u32, u32);
 u32 pad_read_port(u32, u32, u32, u32);
 u32 pad_remap_port(u32, u32, u32, u32);
@@ -282,7 +282,7 @@ u32 pad_unlock(u32, u32, u32, u32);
 u32 func_00167f18(u32, u32, u32, u32);
 u32 pad_set_button_map(u32, u32, u32, u32);
 u32 YS__FILE__ReadBack(u32, u32, u32, u32);
-u32 func_00168548(u32, u32, u32, u32);
+u32 YS__FILE__ReadBackReserved(u32, u32, u32, u32);
 u32 func_001688c8(u32, u32, u32, u32);
 u32 bar_find_nth(u32, u32, u32, u32);  // entry_array_find_nth
 u32 func_0016a070(u32, u32, u32, u32);
@@ -302,7 +302,7 @@ u32 func_0016bd60(u32, u32, u32, u32);
 extern "C" u32 func_0016bff0(u32, u32, u32, u32) asm("_ZN2YS3OBJ10get_serialEv");
 u32 func_0016c358(u32, u32, u32, u32);
 u32 YS__OBJ__collect_collisions18(u32, u32, u32, u32);
-u32 func_0016c5b8(u32, u32, u32, u32);
+u32 YS__OBJ__StopAllByType(u32, u32, u32, u32);
 u32 YS__OBJ__StopEndAll(u32, u32, u32, u32);
 u32 YS__VM__syscallback(u32, u32, u32, u32);
 u32 obj_list_insert(u32, u32, u32, u32);
@@ -324,7 +324,7 @@ u32 YS__PARTY___OVR_exec_damage(u32, u32, u32, u32);
 u32 YS__PARTY___OVR__dead(u32, u32, u32, u32);
 u32 func_00177498(u32, u32, u32, u32);
 u32 YS__PARTY___OVR_menu_in(u32, u32, u32, u32);
-u32 func_00177dc8(u32, u32, u32, u32);
+u32 YS__PLAYER__ctor_b(u32, u32, u32, u32);
 u32 func_001780d8(u32, u32, u32, u32);
 u32 YS__PLAYER__start_player_camera(u32, u32, u32, u32);
 u32 func_001781a8(u32, u32, u32, u32);
@@ -342,12 +342,12 @@ u32 YS__MOTION__dtor(u32, u32, u32, u32);
 u32 func_001802d8(u32, u32, u32, u32);
 u32 func_00180408(u32, u32, u32, u32);
 u32 YS__MOTION__get_motion(u32, u32, u32, u32);
-u32 func_00180ce0(u32, u32, u32, u32);
+u32 motion_release(u32, u32, u32, u32);
 u32 func_00181178(u32, u32, u32, u32);
 u32 YS__UNIT__SetPlayer(u32, u32, u32, u32);  // store_global_35ed04
 u32 YS__OBJ__set_ground_pos(u32, u32, u32, u32);
-u32 func_00185ed8(u32, u32, u32, u32);
-u32 func_001860b0(u32, u32, u32, u32);
+u32 YS__BTLOBJ__ctor_base(u32, u32, u32, u32);
+u32 btlobj_dir_opposes(u32, u32, u32, u32);
 u32 YS__BTLOBJ___OVR__dead(u32, u32, u32, u32);
 u32 YS__ACT__TABLE__add(u32, u32, u32, u32);
 u32 YS__ACT__callback(u32, u32, u32, u32);
@@ -359,7 +359,7 @@ u32 func_001891b8(u32, u32, u32, u32);
 u32 YS__SAVERAM_BATTLE__get_formram(u32, u32, u32, u32);
 u32 YS__ANMATR__each_range(u32, u32, u32, u32);
 u32 YS__ANMATR__each_trigger(u32, u32, u32, u32);
-u32 func_0018d420(u32, u32, u32, u32);
+u32 YS__ATTACK__dtor_base(u32, u32, u32, u32);
 u32 YS__ATTACK__set_team(u32, u32, u32, u32);
 u32 YS__ATTACK__SetHitmarkPos(u32, u32, u32, u32);
 void func_00190128(u32, u32, u32, u32);
@@ -384,7 +384,7 @@ u32 YS__STDOBJ__STDOBJ_base(u32, u32, u32, u32);
 u32 YS__STDOBJ___OVR_initialize(u32, u32, u32, u32);
 u32 YS__STDOBJ___OVR_voice(u32, u32, u32, u32);
 u32 YS__STDOBJ__reset_special_command(u32, u32, u32, u32);
-u32 func_00198c28(u32, u32, u32, u32);
+u32 signal_hook_get_or_add(u32, u32, u32, u32);
 u32 YS__SIGNAL__Call(u32, u32, u32, u32);
 u32 YS__UNIT_GROUP__Search(u32, u32, u32, u32);
 u32 YS__OBJ__is_exist(u32, u32, u32, u32);
@@ -393,7 +393,7 @@ extern "C" u32 func_0019c898(u32, u32, u32, u32) asm("_ZN2YS3OBJ8IsKinokoEi");
 u32 func_0019ca20(u32, u32, u32, u32);
 u32 YS__LOCKON__release(u32, u32, u32, u32);
 u32 YS__RECOM__init(u32, u32, u32, u32);
-u32 func_0019d548(u32, u32, u32, u32);
+u32 recom_end_effect(u32, u32, u32, u32);
 void func_0019ec88(u32, u32, u32, u32);
 u32 YS__BLUR__stop(u32, u32, u32, u32);
 u32 YS__JUMPER__get_jump_area(u32, u32, u32, u32);
@@ -418,7 +418,7 @@ u32 YS__EFFECT__Exec(u32, u32, u32, u32);
 u32 func_001a4550(u32, u32, u32, u32);
 u32 YS__ATTACK_MAGIC__set_pos(u32, u32, u32, u32);
 u32 YS__ATTACK_MAGIC__set_line(u32, u32, u32, u32);
-u32 func_001a4df0(u32, u32, u32, u32);
+u32 YS__PRIZE__ctor(u32, u32, u32, u32);
 u32 func_001a4e30(u32, u32, u32, u32);
 u32 YS__PRIZE__get_common(u32, u32, u32, u32);
 u32 YS__PRIZE__Appear(u32, u32, u32, u32);
@@ -442,15 +442,15 @@ u32 YS__OBJDATA___set(u32, u32, u32, u32);
 u32 func_001a9350(u32, u32, u32, u32);
 u32 func_001ab800(u32, u32, u32, u32);
 u32 YS__FONT__GetSequence(u32, u32, u32, u32);  // get_global_1c7cec0
-u32 func_001ac310(u32, u32, u32, u32);
+u32 ys_window_tutorial_part_draw(u32, u32, u32, u32);
 u32 YS__WINDOW__dtor_base(u32, u32, u32, u32);
 u32 YS__WINDOW_BASE__page_end(u32, u32, u32, u32);
 u32 YS__WINDOW_BASE___draw(u32, u32, u32, u32);
-u32 func_001ad280(u32, u32, u32, u32);
-u32 func_001ad330(u32, u32, u32, u32);
+u32 YS__WINDOW_TUTORIAL__ctor_base(u32, u32, u32, u32);
+u32 YS__WINDOW_TUTORIAL__ctor(u32, u32, u32, u32);
 u32 YS__RECOV__Exec(u32, u32, u32, u32);
-u32 func_001adf00(u32, u32, u32, u32);
-u32 func_001ae0a0(u32, u32, u32, u32);
+u32 idx_read_file(u32, u32, u32, u32);
+u32 idx_read_sectors(u32, u32, u32, u32);
 u32 YS__GAMEOVER__GAMEOVER(u32, u32, u32, u32);
 u32 YS__GAMEOVER__get_motion(u32, u32, u32, u32);
 u32 func_001afaf0(u32, u32, u32, u32);
@@ -459,7 +459,7 @@ u32 YS__VOICE__dtor_base(u32, u32, u32, u32);
 u32 func_001b0330(u32, u32, u32, u32);
 u32 YS__DATABUFF__Read(u32, u32, u32, u32);
 u32 YS__ITEMPIC__ReadImage(u32, u32, u32, u32);
-u32 func_001b24c8(u32, u32, u32, u32);
+u32 path_buffer_free_all(u32, u32, u32, u32);
 u32 func_001b3b70(u32, u32, u32, u32);
 u32 YS__LIMIT__start_effect(u32, u32, u32, u32);
 u32 func_001b6298(u32, u32, u32, u32);
@@ -467,7 +467,7 @@ u32 YS__CHANGEFORM__Capture(u32, u32, u32, u32);
 u32 table_entry_ptr_b(u32, u32, u32, u32);  // table_entry_ptr_b
 u32 func_001b77a8(u32, u32, u32, u32);
 u32 YS__OBJPART__GetMessageId(u32, u32, u32, u32);
-u32 func_001b7f88(u32, u32, u32, u32);
+u32 qwbuf_sync_reset(u32, u32, u32, u32);
 u32 func_001b83d0(u32, u32, u32, u32);
 u32 YS__COMMAND_ELEM__Get(u32, u32, u32, u32);
 void func_001b9c28(u32, u32, u32, u32);
@@ -480,14 +480,14 @@ u32 func_001ba740(u32, u32, u32, u32);
 u32 func_001badd8(u32, u32, u32, u32);
 u32 func_001bb468(u32, u32, u32, u32);
 u32 YS__MISSION__PostEnd(u32, u32, u32, u32);
-u32 func_001bbe38(u32, u32, u32, u32);
-u32 func_001bbe78(u32, u32, u32, u32);
+u32 YS__MISSION__set_flags528(u32, u32, u32, u32);
+u32 YS__MISSION__clear_flags528(u32, u32, u32, u32);
 void func_001bc688(u32, u32, u32, u32);
 u32 func_001bc778(u32, u32, u32, u32);
 u32 YS__COMMAND_MENU__make(u32, u32, u32, u32);
 u32 func_001bd2d0(u32, u32, u32, u32);
 u32 YS__PLAYER_COMMAND__open(u32, u32, u32, u32);
-u32 func_001bd668(u32, u32, u32, u32);
+u32 YS__PLAYER_COMMAND__close_all(u32, u32, u32, u32);
 u32 YS__PLAYER_COMMAND__decide_command(u32, u32, u32, u32);
 u32 YS__PLAYER_COMMAND__close_submenu(u32, u32, u32, u32);
 u32 func_001bdc18(u32, u32, u32, u32);
@@ -500,16 +500,16 @@ u32 func_001c11a8(u32, u32, u32, u32);
 u32 YS__MASSEFFECT__MANAGER__exec(u32, u32, u32, u32);
 u32 func_001c14e0(u32, u32, u32, u32);
 u32 YS__BTLOBJ__tornado(u32, u32, u32, u32);
-u32 func_001c23a8(u32, u32, u32, u32);
+u32 YS__MASSOBJ__MASSOBJ_base(u32, u32, u32, u32);
 u32 func_001c2b58(u32, u32, u32, u32);
 u32 func_001c2d48(u32, u32, u32, u32);
 u32 YS__PRIZEEFFECT__Init(u32, u32, u32, u32);
 u32 YS__PRIZEEFFECT__get(u32, u32, u32, u32);
-u32 func_001c8cd8(u32, u32, u32, u32);
+u32 YS__SUMMON__get_current_tink_msg(u32, u32, u32, u32);
 u32 func_001c8d80(u32, u32, u32, u32);
 void func_001c8d98(u32, u32, u32, u32);
 u32 func_001c9770(u32, u32, u32, u32);
-u32 func_001ce378(u32, u32, u32, u32);
+u32 YS__CROWD_EVENT__CROWD_EVENT_base(u32, u32, u32, u32);
 u32 func_001d01e0(u32, u32, u32, u32);
 u32 func_001d14a0(u32, u32, u32, u32);
 void YS__MISSION2D__init(u32, u32, u32, u32);  // obj_init_28bytes
@@ -522,35 +522,35 @@ u32 func_001d2210(u32, u32, u32, u32);
 u32 func_001d2298(u32, u32, u32, u32);
 u32 YS__INTERVAL_INFO__push(u32, u32, u32, u32);
 u32 func_001d2710(u32, u32, u32, u32);
-u32 func_001d2930(u32, u32, u32, u32);
-u32 func_001d3350(u32, u32, u32, u32);
+u32 YS__PRIZE_TR__Scatter(u32, u32, u32, u32);
+u32 registry96_find_slot(u32, u32, u32, u32);
 u32 func_001d3388(u32, u32, u32, u32);
-u32 func_001d3390(u32, u32, u32, u32);
+u32 registry96_add(u32, u32, u32, u32);
 u32 func_001d44d8(u32, u32, u32, u32);
 u32 func_001d4550(u32, u32, u32, u32);
 u32 func_001d48b0(u32, u32, u32, u32);
-u32 func_001d4f40(u32, u32, u32, u32);
+u32 YS__MISSION_COUNT__add_decayed(u32, u32, u32, u32);
 u32 func_001d56c8(u32, u32, u32, u32);
 u32 YS__LINK_FLAG__Check(u32, u32, u32, u32);
 u32 YS__SCORE__update(u32, u32, u32, u32);
 u32 YS__INDICATION__start(u32, u32, u32, u32);
 u32 YS__INDICATION__end(u32, u32, u32, u32);
 u32 func_001d6a28(u32, u32, u32, u32);
-u32 func_001d6a80(u32, u32, u32, u32);
+u32 YS__INDICATION__release_lockon(u32, u32, u32, u32);
 u32 func_001d6ab0(u32, u32, u32, u32);
-u32 func_001d7cd0(u32, u32, u32, u32);
+u32 YS__ENEMYBASE__ENEMYBASE_base(u32, u32, u32, u32);
 u32 YS__MISSION__init_mission2d(u32, u32, u32, u32);
 u32 YS__MISSION__WarningGauge(u32, u32, u32, u32);
 u32 func_001d96c0(u32, u32, u32, u32);
 u32 YS__ENEMYPARAM__Get(u32, u32, u32, u32);
 u32 YS__SIZEBLOCK__dtor(u32, u32, u32, u32);
-u32 func_001db8b8(u32, u32, u32, u32);
+u32 index_pool_free(u32, u32, u32, u32);
 u32 YS__CROWDOBJ__dec_child(u32, u32, u32, u32);
 u32 func_001dc878(u32, u32, u32, u32);
 u32 func_001dc920(u32, u32, u32, u32);
 u32 func_001dc9e0(u32, u32, u32, u32);
 u32 ryj__EFFECT__Init(u32, u32, u32, u32);
-u32 func_001dced0(u32, u32, u32, u32);
+u32 ryj__EFFECT__release_all(u32, u32, u32, u32);
 void func_001ddd10(u32, u32, u32, u32);
 u32 ryj__PAX__ensure(u32, u32, u32, u32);
 u32 ryj__PAX__start(u32, u32, u32, u32);  // scan_list_by_half
@@ -758,19 +758,19 @@ u32 Tz__JmPuzzle__GetImageInfo(u32, u32, u32, u32);  // list_entry_by_index_chec
 u32 OvlShop__ItemShop__SetupConfirm(u32, u32, u32, u32);
 u32 func_002b6ab8(u32, u32, u32, u32);
 u32 ssl_clear_bank(u32, u32, u32, u32);
-u32 func_002b6c04(u32, u32, u32, u32);
+u32 ssl_cmd10(u32, u32, u32, u32);
 u32 ssl_se_transfer(u32, u32, u32, u32);
 u32 ssl_iop_voice_transfer(u32, u32, u32, u32);
 u32 ssl_bgm_stop(u32, u32, u32, u32);
 u32 ssl_bgm_fade(u32, u32, u32, u32);
 u32 ssl_se_play(u32, u32, u32, u32);
 u32 ssl_se_stop(u32, u32, u32, u32);
-u32 func_002b73ac(u32, u32, u32, u32);
-u32 func_002b7fbc(u32, u32, u32, u32);
-u32 func_002b823c(u32, u32, u32, u32);
-u32 func_002b83b4(u32, u32, u32, u32);
-u32 func_002b871c(u32, u32, u32, u32);
-u32 func_002b8824(u32, u32, u32, u32);
+u32 ssl_se_fade(u32, u32, u32, u32);
+u32 ssl_cmd50(u32, u32, u32, u32);
+u32 ssl_get_iop_buffer(u32, u32, u32, u32);
+u32 ssl_pcm_stop(u32, u32, u32, u32);
+u32 voice_stream_reset(u32, u32, u32, u32);
+u32 voice_stream_setup(u32, u32, u32, u32);
 u32 func_002b9b78(u32, u32, u32, u32);
 u32 SOUND__worldInit(u32, u32, u32, u32);
 u32 func_002ba2e8(u32, u32, u32, u32);
@@ -779,8 +779,8 @@ u32 func_002ba848(u32, u32, u32, u32);
 u32 SOUND__voicePlay(u32, u32, u32, u32);
 u32 func_002baa60(u32, u32, u32, u32);
 u32 transfer_request(u32, u32, u32, u32);
-void func_002bb0c8(u32, u32, u32, u32);
-u32 func_002bb0e0(u32, u32, u32, u32);
+void se3d_set_distance_scale(u32, u32, u32, u32);
+u32 se3d_node_check_handle(u32, u32, u32, u32);
 u32 next_global_id(u32, u32, u32, u32);  // next_global_id
 u32 obj_init_with_temp_blocks(u32, u32, u32, u32);  // obj_init_with_temp_blocks
 u32 SOUND__destroySeBank(u32, u32, u32, u32);
@@ -788,9 +788,9 @@ u32 SOUND__destroyIopVoiceBank(u32, u32, u32, u32);
 extern "C" u32 func_002bc798(u32, u32, u32, u32) asm("_ZN5SOUND10SE3DEnableEv");
 void SE_BANK__setFieldMode(u32, u32, u32, u32);
 u32 SE_BANK__clearField(u32, u32, u32, u32);
-u32 func_002bd760(u32, u32, u32, u32);
+u32 sound_stream_fade(u32, u32, u32, u32);
 u32 global_cleanup(u32, u32, u32, u32);
-u32 func_002be770(u32, u32, u32, u32);
+u32 worldmap__Obj__ctor_2(u32, u32, u32, u32);
 u32 worldmap__Manager__readPackEnable(u32, u32, u32, u32);
 u32 worldmap__Symbol__setState(u32, u32, u32, u32);
 u32 func_002c1b48(u32, u32, u32, u32);
@@ -808,13 +808,13 @@ u32 func_002cf2d0(u32, u32, u32, u32);
 u32 Ti__MGObj__release_work(u32, u32, u32, u32);
 u32 obj_init_field1416_bit800(u32, u32, u32, u32);  // obj_init_field1416_bit800
 u32 func_002cff50(u32, u32, u32, u32);
-u32 func_002cff98(u32, u32, u32, u32);
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32);
 u32 func_002d0f38(u32, u32, u32, u32);
 u32 Ti__MGOarashi__MGOarashi(u32, u32, u32, u32);
 u32 Ti__MGOarashi__task_pre_exec(u32, u32, u32, u32);
 u32 func_002d2948(u32, u32, u32, u32);
-u32 func_002d2a08(u32, u32, u32, u32);
-u32 func_002db530(u32, u32, u32, u32);
+u32 Ti__MGOarashiGimObj__dtor(u32, u32, u32, u32);
+u32 Ti__MGHachimitsuYukidama__dtor_2(u32, u32, u32, u32);
 u32 Ti__MGHachimitsuPod__set_run_effect(u32, u32, u32, u32);
 u32 Ti__MGJump__MGJump(u32, u32, u32, u32);
 u32 set_vtbl_362d20(u32, u32, u32, u32);  // set_vtbl_362d20
@@ -851,7 +851,7 @@ u32 sceDmaSend(u32, u32, u32, u32);
 u32 sceVu0CopyVector(u32, u32, u32, u32);  // memcpy16
 u32 sif_wait(u32, u32, u32, u32);
 u32 func_002f79c8(u32, u32, u32, u32);
-u32 func_002f7e60(u32, u32, u32, u32);
+u32 sceCdBreak(u32, u32, u32, u32);
 u32 sceMcOpen(u32, u32, u32, u32);
 u32 bsearch(u32, u32, u32, u32);
 u32 memcpy(u32, u32, u32, u32);
@@ -898,7 +898,7 @@ u32 func_0031fec0(u32, u32, u32, u32);
 u32 func_0031ffc0(u32, u32, u32, u32);
 u32 func_003201e8(u32, u32, u32, u32);
 u32 func_003204c8(u32, u32, u32, u32);
-u32 func_003208a8(u32, u32, u32, u32);
+u32 list_unlink_off36(u32, u32, u32, u32);
 u32 table_find_or_add(u32, u32, u32, u32);
 u32 list_remove_by_ptr(u32, u32, u32, u32);
 u32 list_unlink_off32(u32, u32, u32, u32);
@@ -1083,15 +1083,15 @@ void func_00113450(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00113450: definition m
 
 void func_0011d440(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011d440: definition moved into src/anon/unit_0011c128.cpp
 
-void func_00124828(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00124828: definition moved into src/anon/unit_00123990.cpp
+void skeleton_matrices_invalidate(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00124828: definition moved into src/anon/unit_00123990.cpp
 
 void kn__Vif1PacketBuffer__releasePacketBuffer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00133630: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_00134020(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134020: definition moved into src/anon/unit_00133cf0.cpp
+u32 kn__Vif1__isBusy(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00134020: definition moved into src/anon/unit_00133cf0.cpp
 
 void dk__Sprite__getPosAddOffset(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00138c90: definition moved into src/anon/unit_00138480.cpp
 
-void func_0013f538(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013f538: definition moved into src/anon/unit_0013ef70.cpp
+void dk__ObjCamera__clearState(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013f538: definition moved into src/anon/unit_0013ef70.cpp
 
 void zero_6_halfwords(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00144e30: definition moved into src/anon/unit_00144450.cpp
 
@@ -1115,7 +1115,7 @@ void YS__COLLISION_FLAG__clear(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0019f480: 
 
 void YS__CHANGEIN__CHANGEIN(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b5ce8: definition moved into src/anon/unit_001b2780.cpp
 
-u32 func_001dc540(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dc540: definition moved into src/anon/unit_001dbfd8.cpp
+u32 ryj__EFFECT__set_data(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dc540: definition moved into src/anon/unit_001dbfd8.cpp
 
 void func_001ddd10(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ddd10: definition moved into src/anon/unit_001ddcf0.cpp
 

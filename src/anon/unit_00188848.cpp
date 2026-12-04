@@ -663,7 +663,7 @@ s32 YS__BTLOBJ__turn_to_target(u8*, f32) asm("YS__BTLOBJ__turn_to_target");
 s32 YS__BTLOBJ__turn_to_lockon(u8*, f32) asm("YS__BTLOBJ__turn_to_lockon");
 void YS__MAGIC__shot(s32) asm("YS__MAGIC__shot");
 void YS__OBJ__footprint(u8*, u16) asm("YS__OBJ__footprint");
-void func_00177540(u8*) asm("func_00177540");
+void YS__PARTY__leave_weapon(u8*) asm("YS__PARTY__leave_weapon");
 void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 void YS__OBJ__set_parts_color(u8*, s32, u32, f32) asm("YS__OBJ__set_parts_color");
 void func_00194610(u8*, s32, f32) asm("func_00194610");
@@ -754,7 +754,7 @@ void func_00189740(Cmd* cmd, Ctx* ctx)
             if (YS__BTLOBJ__turn_to_lockon(obj, cmd->a * 0.017453292f)) ctx->f28 |= 8;
         }
         break;
-    case 22: if (W(obj, 1416) & 4) func_00177540(obj); break;
+    case 22: if (W(obj, 1416) & 4) YS__PARTY__leave_weapon(obj); break;
     case 23: { f32 v = cmd->a; if (!(W(obj, 2040) & 0x10)) YS__FADE__start(obj + 2092, 1.0f, 0.0f, v); break; }
     case 24: { f32 v = cmd->a; if (!(W(obj, 2040) & 0x10)) YS__FADE__start(obj + 2092, 0.0f, 1.0f, v); break; }
     case 25:

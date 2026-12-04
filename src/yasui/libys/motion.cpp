@@ -16,11 +16,11 @@ s32 D_0034ec60 = -1;
 
 // 0017eb68 (src/anon/batch_w7.cpp)
 namespace g1 {
-void func_00180ce0(u32) asm("func_00180ce0");
+void motion_release(u32) asm("motion_release");
 u8 YS__MOTION__dtor(u32) asm("YS__MOTION__dtor");
 
 u32 func_0017eb68(u32 a0) {
-    func_00180ce0(a0);
+    motion_release(a0);
     return YS__MOTION__dtor(a0);
 }
 }  // namespace g1
@@ -30,11 +30,11 @@ namespace g2 {
 typedef void (*VFn)(void*);
 typedef void (*VF3)(void*, u32, u32);
 typedef u32 (*VR3)(void*, u32, u32);
-void func_00180ce0(void*) asm("func_00180ce0");
+void motion_release(void*) asm("motion_release");
 u8 YS__MOTION__dtor(void*) asm("YS__MOTION__dtor");
 
 u32 func_0017eb98(void* p) {
-    func_00180ce0(p);
+    motion_release(p);
     return YS__MOTION__dtor(p);
 }
 }  // namespace g2
@@ -319,7 +319,7 @@ struct O6 {
 };
 s32 YS__OBJ__is_stop(C6*) asm("YS__OBJ__is_stop");
 void YS__STOP__end_all(void*) asm("YS__STOP__end_all");
-void func_00180ce0(O6*) asm("func_00180ce0");
+void motion_release(O6*) asm("motion_release");
 void YS__ANMATR__Reset(O6*) asm("YS__ANMATR__Reset");
 R6* bar_find_nth(void*, s32, s32) asm("bar_find_nth");
 void func_00180800(O6*, s32) asm("func_00180800");
@@ -334,7 +334,7 @@ s32 YS__MOTION__start_motion(O6* o, void* r, f32 a, f32 b) {
         (*o->ref)--;
         o->ref = 0;
     }
-    func_00180ce0(o);
+    motion_release(o);
     YS__ANMATR__Reset(o);
     if (!r) {
         o->fc = 0;
@@ -383,14 +383,14 @@ u32 YS__MOTION__start_id(Nd*, u32) asm("YS__MOTION__start_id");
 s32 YS__MOTION__start_motion(Nd*, u32, f32, f32) asm("YS__MOTION__start_motion");
 u32 func_0017eda8(Nd*, u32) asm("func_0017eda8");
 void func_00180800(Nd*, u32) asm("func_00180800");
-s32 func_0017f178(Nd* p, u32 a, f32 x, f32 y) asm("func_0017f178");
+s32 motion_start_by_id(Nd* p, u32 a, f32 x, f32 y) asm("motion_start_by_id");
 static inline Nd* Next(Nd* p, Nd* c)
 {
     if (!c) return p->child;
     return c->next;
 }
 
-s32 func_0017f178(Nd* p, u32 a, f32 x, f32 y)
+s32 motion_start_by_id(Nd* p, u32 a, f32 x, f32 y)
 {
     if (func_001a9798(p->h)) x = 0.0f;
     p->f252 = 0;
@@ -400,7 +400,7 @@ s32 func_0017f178(Nd* p, u32 a, f32 x, f32 y)
     p->f24 = a;
     func_00180800(p, func_0017eda8(p, a));
     Nd* c = 0;
-    while ((c = Next(p, c))) func_0017f178(c, a, x, y);
+    while ((c = Next(p, c))) motion_start_by_id(c, a, x, y);
     return 1;
 }
 }  // namespace g15
@@ -410,7 +410,7 @@ namespace g16 {
 struct M256 { u8 pad[20]; s32 i20; s32 i24; u32 i28; };
 s32 YS__MOTION__id_to_num(M256*, s32) asm("YS__MOTION__id_to_num");
 s32 YS__MOTIONSET__is_raw(M256*) asm("YS__MOTIONSET__is_raw");
-s32 func_0017f178(M256*, s32, f32, f32) asm("func_0017f178");
+s32 motion_start_by_id(M256*, s32, f32, f32) asm("motion_start_by_id");
 u32 mo_start_num_w256(M256*, s32) asm("_ZN2YS6MOTION9start_numEiff");
 s32 mo_is_exist_w256(M256*, s32) asm("_ZN2YS6MOTION8is_existEi");
 s32 mo_push_w256(M256*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
@@ -428,7 +428,7 @@ s32 func_0017f268(M256* m, s32 a1, f32 x, f32 y) {
       }
     }
   }
-  if (!func_0017f178(m, k, x, y)) return 0;
+  if (!motion_start_by_id(m, k, x, y)) return 0;
   m->i20 = a1;
 one:
   return 1;
@@ -554,10 +554,10 @@ void EFFECT_kill(void*) asm("_ZN3ryj6EFFECT4killEv");
 u32 YI__MCARD__queue_mkdir(u32, u32, u32, u32) asm("_Z22YI__MCARD__queue_mkdirjjjj");
 void Layout_setNum(void*, s32, s32) asm("_ZN2Tz6Layout6setNumEii");
 void Ti__MG_EHSidecar__PlayPath(u32, u32, u32, u32) asm("_Z26Ti__MG_EHSidecar__PlayPathjjjj");
-void func_0014cfc8(void) asm("func_0014cfc8");
+void vsync_init_defaults(void) asm("vsync_init_defaults");
 void dk__Timer__init(void) asm("dk__Timer__init");
 void sceGsSyncVCallback(void*) asm("sceGsSyncVCallback");
-void func_0014d308(void) asm("func_0014d308");
+void worker_system_init(void) asm("worker_system_init");
 void dk__Vsync__vSyncCallback(void) asm("dk__Vsync__vSyncCallback");
 void dk__Vsync__vsync_task(void) asm("dk__Vsync__vsync_task");
 void func_00102788(u32, u32, u32, void*) asm("func_00102788");
@@ -788,7 +788,7 @@ s32 W1638_is_no_motion(W1638Motion*) asm("_ZN2YS6MOTION12is_no_motionEv");
 void W1638_exec_trigger(W1638Motion*, f32, f32) asm("_ZNK2YS6ANMATR12exec_triggerEPNS_6MOTIONEff");
 void W1638_check_range(W1638Motion*, f32) asm("_ZNK2YS6ANMATR11check_rangeEPNS_6MOTIONEf");
 u32 W1638_is_player(u32, s32) asm("_ZNK2YS9MOTIONSET9is_playerEv");
-void func_0017fef0(W1638Motion*, f32) asm("func_0017fef0");
+void motion_apply_root_delta(W1638Motion*, f32) asm("motion_apply_root_delta");
 void YS__ANMATR__Reset(W1638Motion*) asm("YS__ANMATR__Reset");
 void YS__OBJ__check_battle_to_relax(u8*) asm("YS__OBJ__check_battle_to_relax");
 void YS__MOTION___Capture(u32, u32, u32, u8*, u32, f32) asm("YS__MOTION___Capture");
@@ -821,12 +821,12 @@ void YS__MOTION__add_time(W1638Motion* m, f32 dt) {
     } else if (m->end <= m->time) {
         W1638Vq tmp;
         W1638_exec_trigger(m, old, m->end);
-        func_0017fef0(m, m->end);
+        motion_apply_root_delta(m, m->end);
         tmp = *rot;
         m->time -= m->end;
         W1638Queue* q = &m->q;
         if (q->empty()) {
-            func_0017fef0(m, m->anim->vt->length(m->anim));
+            motion_apply_root_delta(m, m->anim->vt->length(m->anim));
             m->time += m->anim->vt->length(m->anim);
             if (m->end < m->time) {
                 m->time = m->end;
@@ -834,7 +834,7 @@ void YS__MOTION__add_time(W1638Motion* m, f32 dt) {
                 W1638_exec_trigger(m, m->anim->vt->length(m->anim), m->time);
             }
             rot->zero();
-            func_0017fef0(m, m->time);
+            motion_apply_root_delta(m, m->time);
             rot->add(tmp);
             YS__OBJ__check_battle_to_relax(m->obj);
         } else {
@@ -955,7 +955,7 @@ s32 W1638_is_no_motion(W1638Motion*) asm("_ZN2YS6MOTION12is_no_motionEv");
 void W1638_exec_trigger(W1638Motion*, f32, f32) asm("_ZNK2YS6ANMATR12exec_triggerEPNS_6MOTIONEff");
 void W1638_check_range(W1638Motion*, f32) asm("_ZNK2YS6ANMATR11check_rangeEPNS_6MOTIONEf");
 u32 W1638_is_player(u32, s32) asm("_ZNK2YS9MOTIONSET9is_playerEv");
-void func_0017fef0(W1638Motion*, f32) asm("func_0017fef0");
+void motion_apply_root_delta(W1638Motion*, f32) asm("motion_apply_root_delta");
 void W1638_identity(W1638Mtx*) asm("_Z20fmatrix_set_identityPv");
 W1638Mtx& W1638_rotateY(W1638Mtx*, f32) asm("_ZN2kn7FMatrix7rotateYEf");
 u32 W1638_get_allocator(void) asm("_ZN4AREA12GetAllocatorEv");
@@ -965,10 +965,10 @@ void YS__MOTION__dtor(W1638Motion*) asm("YS__MOTION__dtor");
 void func_0017fff8(W1638Motion*) asm("func_0017fff8");
 void clear_vec_at160(W1638Motion*) asm("clear_vec_at160");
 void YS__MOTION__make_ik_adjust(W1638Motion*, W1638Node*) asm("YS__MOTION__make_ik_adjust");
-void func_00124b10(u32, W1638Mtx*) asm("func_00124b10");
+void skeleton_matrices_mul(u32, W1638Mtx*) asm("skeleton_matrices_mul");
 u32 YS__LOOKAT__make_to_face(u8*) asm("YS__LOOKAT__make_to_face");
-void func_0011c4e8(u32, u8*, W1638Anim*, u32, W1638Node*, u32, f32) asm("func_0011c4e8");
-void func_00180b98(W1638Motion*) asm("func_00180b98");
+void kn__ModelObj__calcWithMatrix(u32, u8*, W1638Anim*, u32, W1638Node*, u32, f32) asm("kn__ModelObj__calcWithMatrix");
+void motion_update_se(W1638Motion*) asm("motion_update_se");
 void YS__MOTION__exec_effect(W1638Motion*) asm("YS__MOTION__exec_effect");
 
 void YS__MOTION__exec(W1638Motion* m) {
@@ -985,10 +985,10 @@ void YS__MOTION__exec(W1638Motion* m) {
                 mtx.t.y = m->prev.y;
                 mtx.t.z = m->prev.z;
                 mtx = W1638_rotateY(&mtx, m->prev.w);
-                func_00124b10(m->fd0, &mtx);
+                skeleton_matrices_mul(m->fd0, &mtx);
             }
             YS__MOTION__make_ik_adjust(m, nodes);
-            func_0011c4e8(model, (u8*)YS_PARTY(m->obj)->field_40, m->anim, YS__LOOKAT__make_to_face(YS_PARTY(m->obj)->field_4a0), nodes, 0, m->loop_start);
+            kn__ModelObj__calcWithMatrix(model, (u8*)YS_PARTY(m->obj)->field_40, m->anim, YS__LOOKAT__make_to_face(YS_PARTY(m->obj)->field_4a0), nodes, 0, m->loop_start);
             m->fd4 = W1638_copy_pose(model, W1638_get_allocator());
             if (!(m->f104 & 2)) m->fd0 = W1638_copy_pose(model, W1638_get_allocator());
             W1638_matrix_swap(model);
@@ -998,10 +998,10 @@ void YS__MOTION__exec(W1638Motion* m) {
         clear_vec_at160(m);
         m->fstop = 0;
     }
-    func_0017fef0(m, m->time);
+    motion_apply_root_delta(m, m->time);
     m->prev = m->pos;
     m->fb7 = 1;
-    func_00180b98(m);
+    motion_update_se(m);
     YS__MOTION__exec_effect(m);
     if (m->fb13) {
         m->fb13 = 0;
@@ -1023,12 +1023,12 @@ struct Obj1941 {
 };
 static inline bool gt0_1941(f32 x) { return 0.0f < x; }
 s32 func_00180cd0(Obj1941*) asm("func_00180cd0");
-void func_0011c4b0(void*) asm("func_0011c4b0");
+void kn__ModelObj__calc(void*) asm("kn__ModelObj__calc");
 void YS__MOTION__make_ik_adjust(Obj1941*, E1941*) asm("YS__MOTION__make_ik_adjust");
 void YS__MOTION__check_ik(Obj1941*, E1941*) asm("YS__MOTION__check_ik");
 s32 YS__LOOKAT__make_to_face(void*) asm("YS__LOOKAT__make_to_face");
-void func_0011c6a8(f32, void*, s32, s32, s32, s32, E1941*, s32) asm("func_0011c6a8");
-void func_0011c4e8(f32, void*, s32, s32, s32, E1941*, s32) asm("func_0011c4e8");
+void kn__ModelObj__calcMotion(f32, void*, s32, s32, s32, s32, E1941*, s32) asm("kn__ModelObj__calcMotion");
+void kn__ModelObj__calcWithMatrix(f32, void*, s32, s32, s32, E1941*, s32) asm("kn__ModelObj__calcWithMatrix");
 
 void YS__MOTION__calc(Obj1941* self, s32 a) {
     void* h = self->sub->p1648;
@@ -1042,15 +1042,15 @@ void YS__MOTION__calc(Obj1941* self, s32 a) {
             f32 d = self->f52;
             bool pos = gt0_1941(d);
             if (pos) {
-                func_0011c6a8(self->f48 / d, h, a, self->v208, self->v212, r, arr, 0);
+                kn__ModelObj__calcMotion(self->f48 / d, h, a, self->v208, self->v212, r, arr, 0);
             } else {
                 s32 v = self->v12;
-                func_0011c4e8(self->f48, h, a, v, r, arr, 0);
+                kn__ModelObj__calcWithMatrix(self->f48, h, a, v, r, arr, 0);
             }
             YS__MOTION__check_ik(self, arr);
             self->flags260 |= 2;
         } else {
-            func_0011c4b0(h);
+            kn__ModelObj__calc(h);
         }
     }
 }
@@ -1228,7 +1228,7 @@ f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 void func_00102788(u32, s32, s32, void (*)(void)) asm("func_00102788");
 static inline bool is_up(u8* o) { return YS_MOTION(o)->hold > 0.0f; }
 
-f32* func_0017fe10(f32* out, u8* o, f32 t) {
+f32* motion_get_root_trans(f32* out, u8* o, f32 t) {
     f32 m[16];
     u8* c;
     if (t < 0.0f) t = YS_MOTION(o)->time;
@@ -1274,7 +1274,7 @@ void func_001397d8_i(s32 id) asm("_Z21dk__Obj2D__leaveGroupi");
 f32 FixRadian46(f32 x) asm("_ZN2YS4MATH9FixRadianEf");
 void Activate46(char*) asm("_ZN2YS4UNIT8ActivateEPc");
 struct VObj11c { void (**vt)(VObj11c*, u32, u32); };
-s32 func_0011f078(VObj11c*, u32) asm("func_0011f078");
+s32 kn__Model__isAnyStealth(VObj11c*, u32) asm("kn__Model__isAnyStealth");
 struct Node139 { void (**vt)(Node139*); Node139* next; u32 pad[2]; s32 id; };
 struct Head139 { u32 pad; Node139* first; };
 extern Head139* D_00347f80 asm("D_00347f80");
@@ -1292,10 +1292,10 @@ static inline Node160* Next160(Node160* n) {
 }
 f32 to_2f9a38(f32, f32) asm("to_2f9a38");  // to_2f9a38
 struct Obj17f { u8 pad[160]; Vq pos; Vq rot; };
-Vq func_0017fe10(Obj17f*) asm("func_0017fe10");
+Vq motion_get_root_trans(Obj17f*) asm("motion_get_root_trans");
 
-void func_0017fef0(Obj17f* p) {
-    Vq t = func_0017fe10(p);
+void motion_apply_root_delta(Obj17f* p) {
+    Vq t = motion_get_root_trans(p);
     Vq* rot = &p->rot;
     Vq d = vsub46(t, p->pos);
     vaddto46(*rot, d);

@@ -31,12 +31,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -220,8 +220,8 @@ namespace n002de750 {
 u32 obj_init_field1416_bit800(u32, u32, u32, u32) asm("_Z25obj_init_field1416_bit800jjjj");
 extern u8 D_00362ad8 asm("D_00362ad8");
 /*TARGET 002de750*/
-u32 func_002de750(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002de750jjjj");
-u32 func_002de750(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGJumpPooh__MGJumpPooh_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Ti__MGJumpPooh__MGJumpPooh_2jjjj");
+u32 Ti__MGJumpPooh__MGJumpPooh_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r7 = r6;
     r6 = 0u;
@@ -253,15 +253,15 @@ u32 obj_ctor_arg(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_ctor_arg
 
 // 002de7c0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002de7c0 {
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 D_00362ad8 asm("D_00362ad8");
 /*TARGET 002de7c0*/
-u32 func_002de7c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002de7c0jjjj");
-u32 func_002de7c0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGJumpPooh__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Ti__MGJumpPooh__dtor_2jjjj");
+u32 Ti__MGJumpPooh__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00362ad8;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = func_002cff98;
+    u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
     return r2;
 }
@@ -269,15 +269,15 @@ u32 func_002de7c0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002de7e8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002de7e8 {
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 D_00362ad8 asm("D_00362ad8");
 /*TARGET 002de7e8*/
-u32 func_002de7e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002de7e8jjjj");
-u32 func_002de7e8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGJumpPooh__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20Ti__MGJumpPooh__dtorjjjj");
+u32 Ti__MGJumpPooh__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00362ad8;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = func_002cff98;
+    u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
     return r2;
 }
@@ -286,18 +286,18 @@ u32 func_002de7e8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002de810 (was src/anon/batch_w13.cpp)
 namespace n002de810 {
 void func_00105110(void*) asm("func_00105110");
-void func_002cff98(void*) asm("func_002cff98");
+void Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
 extern void (*D_0035e380[])(void) asm("D_0035e380");
 extern u8 D_00362ad8 asm("D_00362ad8");
 /*TARGET 002de810*/
 // 0x002cd910: definition moved into src/taito/path.cpp
 
-void func_002de810(void** p) asm("func_002de810");
+void Ti__MGJumpPooh__dtor_delete(void** p) asm("Ti__MGJumpPooh__dtor_delete");
 // 0x002cd910: definition moved into src/taito/path.cpp
 
-void func_002de810(void** p) {
+void Ti__MGJumpPooh__dtor_delete(void** p) {
     *p = &D_00362ad8;
-    func_002cff98(p);
+    Ti__MGObj__dtor_2(p);
     func_00105110(p);
 }
 }  // namespace n002de810
@@ -319,12 +319,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -450,12 +450,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -511,12 +511,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -682,12 +682,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -724,12 +724,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -766,12 +766,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -808,12 +808,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -938,12 +938,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -1015,12 +1015,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -1113,12 +1113,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -1155,12 +1155,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -1609,8 +1609,8 @@ namespace n002dfac0 {
 extern void obj_init_with_floats(f32, f32) asm("obj_init_with_floats");
 extern u32 D_00362c18 asm("D_00362c18");
 /*TARGET 002dfac0*/
-void func_002dfac0(u32* t) asm("func_002dfac0");
-void func_002dfac0(u32* t) {
+void Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER(u32* t) asm("Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER");
+void Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER(u32* t) {
     obj_init_with_floats(0.0f, 50.0f);  // obj_init_with_floats
     t[2] |= 0x800;
     t[0] = (u32)&D_00362c18;
@@ -1622,8 +1622,8 @@ namespace n002dfb10 {
 extern void obj_init_with_floats(f32, f32) asm("obj_init_with_floats");
 extern u32 D_00362c18 asm("D_00362c18");
 /*TARGET 002dfb10*/
-void func_002dfb10(u32* t) asm("func_002dfb10");
-void func_002dfb10(u32* t) {
+void Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER_2(u32* t) asm("Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER_2");
+void Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER_2(u32* t) {
     obj_init_with_floats(0.0f, 50.0f);  // obj_init_with_floats
     t[2] |= 0x800;
     t[0] = (u32)&D_00362c18;
@@ -1647,12 +1647,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -1689,12 +1689,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -1731,12 +1731,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -2102,12 +2102,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -2129,7 +2129,7 @@ void func_002e05a8(J* o, u8* p, f32 x, f32 y, f32 z) {
         if (((HmObj*)p)->flags & 0x10000) o->b49 = 1;
         else func_002e0858((u8*)o);
     }
-    if (!o->b49 && x < o->f64) func_002e5010(func_002df140((u8*)o), y, -z);
+    if (!o->b49 && x < o->f64) Ti__Cord__add_vertical_force(func_002df140((u8*)o), y, -z);
 }
 }  // namespace n002e05a8
 
@@ -2150,12 +2150,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -2184,7 +2184,7 @@ namespace n002e0698 {
 // ---- 002e0698
 extern u8* D_00361f60 asm("D_00361f60");
 struct VT_002e0698 { u8 pad[48]; u32 (*f)(void*); };
-void func_00180c88(u8*, u32, f32) asm("func_00180c88");
+void motion_start_or_capture(u8*, u32, f32) asm("motion_start_or_capture");
 s32 func_00197920() asm("func_00197920");
 void func_001d86a0(s32, u32) asm("func_001d86a0");
 void Ti__MGJump__reset_combo_count(u8*) asm("Ti__MGJump__reset_combo_count");
@@ -2192,7 +2192,7 @@ void Ti__MGJump__reset_combo_count(u8*) asm("Ti__MGJump__reset_combo_count");
 void Ti__ACTION_PO_JUMP_PLAYER__on_land(VT_002e0698** o, u8* p) asm("Ti__ACTION_PO_JUMP_PLAYER__on_land");
 void Ti__ACTION_PO_JUMP_PLAYER__on_land(VT_002e0698** o, u8* p) {
     u32 t = (*o)->f(o);
-    func_00180c88(p + 320, t, 0.0f);
+    motion_start_or_capture(p + 320, t, 0.0f);
     u8* g = D_00361f60;
     if (((MgJumpObj*)g)->combo_count > 0 && ((MgJumpObj*)g)->field_80 == 2 && !func_00197920()) func_001d86a0(-1, 1);
     Ti__MGJump__reset_combo_count(g);
@@ -2230,12 +2230,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -2337,7 +2337,7 @@ extern G2e0898* g2e0898_gs asm("D_0034e948");
 extern f32 g2e0898_one asm("D_00349e10");
 void* func_002df140(void) asm("func_002df140");
 f32 Ti__Cord__get_vertical_pos(void*, f32) asm("Ti__Cord__get_vertical_pos");
-void func_002e5010(void*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(void*, f32, f32) asm("Ti__Cord__add_vertical_force");
 f32 fabsf(f32) asm("fabsf");
 f32 func_002dd250(void*, s32) asm("func_002dd250");
 f32 get_float_indexed(void*, s32) asm("get_float_indexed");
@@ -2392,7 +2392,7 @@ void func_002e0898(O2e0898* o, P2e0898* p, f32 x)
     o->time += g2e0898_one * rate;
     if (o->vel < 0.0f && o->y <= h) {
         o->y = h;
-        func_002e5010(fld, x, -bounce);
+        Ti__Cord__add_vertical_force(fld, x, -bounce);
         o->time = 0.0f;
         o->onGround = 1;
         o->land(p);
@@ -2570,10 +2570,10 @@ extern u8 D_00362dc8[] asm("D_00362dc8");
 /*TARGET 002e0ec8*/
 // 0x002daa50: definition moved into src/anon/unit_002da040.cpp
 
-u8 func_002e0ec8(u8* p) asm("func_002e0ec8");
+u8 Ti__MG_ALEscape__dtor_2(u8* p) asm("Ti__MG_ALEscape__dtor_2");
 // 0x002daa50: definition moved into src/anon/unit_002da040.cpp
 
-u8 func_002e0ec8(u8* p) {
+u8 Ti__MG_ALEscape__dtor_2(u8* p) {
     *(void**)p = D_00362dc8;
     void* q = ((MgALEscape*)p)->afp;
     if (q) {
@@ -2617,12 +2617,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -2659,12 +2659,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -2968,12 +2968,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
@@ -3060,18 +3060,18 @@ struct C2040Mtx {
 } __attribute__((aligned(16)));
 extern f32 D_00362d70 asm("D_00362d70");
 C2040Mtx func_002e10d0(void*) asm("func_002e10d0");
-f32 func_002f8a18(f32) asm("func_002f8a18");
+f32 tanf(f32) asm("tanf");
 f32 fabsf(f32) asm("fabsf");
 /*TARGET 002e1440*/
 // 0x002dc4e0: definition moved into src/anon/unit_002da040.cpp
-void func_002e1440(void* self, C2040Vec* v, C2040Vec* mn, C2040Vec* mx) asm("func_002e1440");
+void Ti__MG_ALEscape__correct_pos(void* self, C2040Vec* v, C2040Vec* mn, C2040Vec* mx) asm("Ti__MG_ALEscape__correct_pos");
 // 0x002dc4e0: definition moved into src/anon/unit_002da040.cpp
-void func_002e1440(void* self, C2040Vec* v, C2040Vec* mn, C2040Vec* mx) {
+void Ti__MG_ALEscape__correct_pos(void* self, C2040Vec* v, C2040Vec* mn, C2040Vec* mx) {
     C2040Mtx m = func_002e10d0(self);
     C2040Mtx inv = m.inverse();
     v->w = 1.0f;
     *v = inv * *v;
-    f32 t = func_002f8a18(D_00362d70 * 0.5f * 0.017453292f) * fabsf(v->z);
+    f32 t = tanf(D_00362d70 * 0.5f * 0.017453292f) * fabsf(v->z);
     f32 hx = t * 4.0f / 3.0f;
     if (hx - mx->x < v->x) v->x = hx - mx->x;
     if (v->x < mn->x - hx) v->x = mn->x - hx;
@@ -3114,7 +3114,7 @@ static inline void U23_w80_vcopy(U23_W80Vec* d, const U23_W80Vec* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
 s32 func_00197920(U23_W80Obj*) asm("func_00197920");
-void func_002e1440(U23_W80Obj*, U23_W80Vec*, U23_W80Vec*, U23_W80Vec*) asm("func_002e1440");
+void Ti__MG_ALEscape__correct_pos(U23_W80Obj*, U23_W80Vec*, U23_W80Vec*, U23_W80Vec*) asm("Ti__MG_ALEscape__correct_pos");
 U23_W80Vec* w80_pos_vec(void*) asm("YS__OBJ__get_pos");
 /*TARGET 002e1668*/
 // 0x002d8a78: definition moved into src/anon/unit_002d6f70.cpp
@@ -3129,7 +3129,7 @@ void Ti__MG_ALEscape___check_collision(U23_W80Obj* o, void* p, const U23_W80Vec*
         U23_w80_vadd(&t, w80_pos_vec(p), ofs);
         U23_w80_vadd(&u, &t, acc);
         U23_w80_vcopy(&t, &u);
-        func_002e1440(o, &t, &o->f208, &o->f224);
+        Ti__MG_ALEscape__correct_pos(o, &t, &o->f208, &o->f224);
         {
             U23_W80Vec x, w;
             U23_w80_vsub(&w, &t, &u);
@@ -3256,12 +3256,12 @@ extern u8 D_00362b68 asm("D_00362b68");
 extern u8 D_00362d20[] asm("D_00362d20");
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362bf0[] asm("D_00362bf0");
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 u8* func_002df140(u8*) asm("func_002df140");
-void func_002e5010(u8*, f32, f32) asm("func_002e5010");
+void Ti__Cord__add_vertical_force(u8*, f32, f32) asm("Ti__Cord__add_vertical_force");
 void func_002e0858(u8*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
 u8* config(u8*) asm("_ZN2Ti6MGJump6configEv");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");

@@ -38,7 +38,7 @@ sceGsSetDefDispEnv:
 	sltiu	$2,$2,2
 	bnezl	$2,.L002f2170
 	sw	$0,12($29)
-	jal	func_002f2020
+	jal	gs_romver_is_newer
 	nop
 	beqz	$2,.L002f2168
 	move	$5,$29

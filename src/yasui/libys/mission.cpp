@@ -35,9 +35,9 @@ void func_001c0890(u8);
 s32 func_001d83c0(s32);
 void func_001d4fd0(u32*);
 void func_001d4ff0(u32*);
-void func_001bbe18(void*);
+void YS__MISSION__play_se_if(void*);
 void YS__MISSION__PostEnd(void);
-u32 func_00198d00(s32, s32);
+u32 signal_hook_exists(s32, s32);
 void YS__MISSION_CAMERA__start(void*, void*, u32);
 void mission_set_state_4(YsMission*);
 void func_001bb630(u32, u32);
@@ -72,11 +72,11 @@ void YS__HE_COLOSSEUM__Start(void);
 void YS__RECOV__Exec(s32);
 void YS__SIGNAL_HOOK__GetJumper(u8*, s32);
 void YS__JUMPER__exec(u8*, u32);
-void func_001af360(s32);
-void func_001af2e8(void);
+void gameover_create_mode3(s32);
+void gameover_create_mode1(void);
 void func_001d4e50(u8*, u32);
 void func_001d4ef0(u8*, u32);
-void func_001d4fa8(u8*, u32);
+void YS__MISSION_COUNT__set_steps(u8*, u32);
 void SOUND__createSe(void);
 u32 func_001bb4a0(void);
 YsMission* func_001bbcb0(void);
@@ -165,7 +165,7 @@ u32 func_001bb4a0(void) {
     return D_01d49320 != 0;
 }
 
-u32 func_001bb4b0(void) {
+u32 YS__MISSION__is_exec_flag4_clear(void) {
     u32 r = 0;
     if (func_001bb4a0()) { u32 m = D_01d49320->flags & 4; r = m == 0; }
     return r;
@@ -179,11 +179,11 @@ void YS__MISSION__complete(YsMission* o, u32 id, u32 arg) {
         if (func_001d83c0(0) > 0) func_001d4fd0(q);
         func_001d4ff0(q);
     }
-    func_001bbe18(o->info->field_14);
+    YS__MISSION__play_se_if(o->info->field_14);
     YS__MISSION__PostEnd();
     u32* m = &o->field_68.field_0;
     if (m[1]) {
-        u32 v = func_00198d00(id, -1);
+        u32 v = signal_hook_exists(id, -1);
         if (id == 16 || id == 156 || (v && !(o->info->flags & 0x40))) {
             YS__MISSION_CAMERA__start(m, o->field_c, 0);
             o->state = 2;
@@ -246,7 +246,7 @@ void func_001bb740(s32 a) {
 }
 
 void func_001bb768(void) {
-    func_001bbe18(MISSION_W->info->field_18);
+    YS__MISSION__play_se_if(MISSION_W->info->field_18);
     *(u32*)&MISSION_W->field_a0.field_14 = 2;
     YS__MISSION_CAMERA__start(&MISSION_W->field_a0, MISSION_W->field_c, 0);
     YS__MISSION__PostEnd();
@@ -261,7 +261,7 @@ void func_001bb768(void) {
 
 s32 func_001bb7f8(void) {
     s32 r = 0;
-    if (func_001bb4a0() && (func_00198d00(8, -1) || D_01d49320->field_a0.field_c)) r = 1;
+    if (func_001bb4a0() && (signal_hook_exists(8, -1) || D_01d49320->field_a0.field_c)) r = 1;
     return r;
 }
 
@@ -302,7 +302,7 @@ void YS__MISSION__ShowInformation(s32 n) {
     if (n > 0) dk__INFORMATION__openInformationWindow(w1758_tail4_192048(n));
 }
 
-s32 func_001bb9b0(void) {
+s32 YS__MISSION__info_flag_bit4(void) {
     s32 r = 0;
     if (func_001bb4a0()) {
         u32 h = D_01d49320->info->flags;
@@ -391,10 +391,10 @@ void func_001bbc30(void) {
     case 2:
     case 30:
     case 35:
-        func_001af360(0);
+        gameover_create_mode3(0);
         break;
     default:
-        func_001af2e8();
+        gameover_create_mode1();
         break;
     }
 }
@@ -408,7 +408,7 @@ s32 func_001bbcc0(void) {
     return 1;
 }
 
-void func_001bbcf8(u32 a0) {
+void YS__MISSION__score_on_exec(u32 a0) {
     u32 s0 = a0;
     if (func_001bb4a0() == 0) {
         return;
@@ -423,7 +423,7 @@ void func_001bbcf8(u32 a0) {
     return func_001d4e50((u8*)&v0->score, s0);
 }
 
-void func_001bbd58(u32 a0) {
+void YS__MISSION__score_on_attack(u32 a0) {
     u32 s0 = a0;
     if (func_001bb4a0() == 0) {
         return;
@@ -438,23 +438,23 @@ void func_001bbd58(u32 a0) {
     return func_001d4ef0((u8*)&v0->score, s0);
 }
 
-s32 func_001bbdb8(u32 a0) {
+s32 YS__MISSION__score_add_steps(u32 a0) {
     if (func_001bb4a0()) {
         if (func_001bbcb0()->score_flags & 4) {
-            func_001d4fa8((u8*)&func_001bbcb0()->score, a0);
+            YS__MISSION_COUNT__set_steps((u8*)&func_001bbcb0()->score, a0);
             return 1;
         }
     }
     return 0;
 }
 
-void func_001bbe18(void* a0) {
+void YS__MISSION__play_se_if(void* a0) {
     if (a0 != 0) {
         SOUND__createSe();
     }
 }
 
-void func_001bbe38(u32 a0) {
+void YS__MISSION__set_flags528(u32 a0) {
     u32 s0 = a0;
     if (func_001bb4a0() != 0) {
         YsMission* v0 = func_001bbcb0();
@@ -464,7 +464,7 @@ void func_001bbe38(u32 a0) {
     }
 }
 
-void func_001bbe78(u32 a0) {
+void YS__MISSION__clear_flags528(u32 a0) {
     u32 s0 = a0;
     if (func_001bb4a0() != 0) {
         YsMission* v0 = func_001bbcb0();
@@ -475,7 +475,7 @@ void func_001bbe78(u32 a0) {
     }
 }
 
-u32 func_001bbec0(void) {
+u32 YS__MISSION__info_flag_bit11(void) {
     u32 r = 0;
     if (func_001bb4a0()) {
         u32 h = func_001bbcb0()->info->flags;
@@ -484,13 +484,13 @@ u32 func_001bbec0(void) {
     return r;
 }
 
-u32 func_001bbf00(void) {
+u32 YS__MISSION__info_flag_bit12(void) {
     if (!func_001bb4a0()) return 0;
     u32 v = func_001bbcb0()->info->flags;
     return (v >> 12) & 1;
 }
 
-u32 func_001bbf40(void) {
+u32 YS__MISSION__info_flag_bit1(void) {
     u32 r = 0;
     if (func_001bb4a0()) {
         YsMission* v = func_001bbcb0();
@@ -516,7 +516,7 @@ f32 func_001bbfd0(void) {
     return 1.0f;
 }
 
-u32 func_001bc010(void) {
+u32 YS__MISSION__info_flag_bit13(void) {
     u32 r = 0;
     if (func_001bb4a0()) { u32 h = func_001bbcb0()->info->flags; r = (h >> 13) & 1; }
     return r;
@@ -535,7 +535,7 @@ u32 func_001bc090(u32) {
 
 void mission_set_state_4(YsMission* m) { m->state = 4; }
 
-s32 func_001bc0e0(void) {
+s32 YS__MISSION__allows_control(void) {
     s32 r = 0;
     if (!func_001bb4a0() || !(func_001bbcb0()->flags & 0x10)) r = 1;
     return r;
@@ -585,7 +585,7 @@ static inline __attribute__((always_inline)) void w246_h2(YsMission* self) {
 static inline __attribute__((always_inline)) void w246_h3(YsMission* self) {
     func_001ddd88(self->field_c);
 }
-void wt(u32 a, u32 b) asm("_Z16wtarget_001bc188jjjj");
+void wt(u32 a, u32 b) asm("_Z33YS__MISSION__static_init_destructjjjj");
 void wt(u32 a, u32 b) {
     W246NoTail nt;
     if (b == 0xffff && a == 1) __sti___11_mission_cpp_fcee223a(&D_01d48de8);

@@ -34,8 +34,8 @@ s32 SE3D__checkVolume(u8* p) {
 
 // 002bb950 (from src/anon/auto80_199_queue.cpp)
 namespace n002bb950 {
-void func_002bb950(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_002bb950");
-void func_002bb950(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void se3d_polygon_se_calc(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("se3d_polygon_se_calc");
+void se3d_polygon_se_calc(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -49,7 +49,7 @@ void func_002bb950(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
     u32 ok = dk__POLYGONSE__calc(*(u16*)(s16 + 46), s16, (u32)&tmp);
     if (ok != 0) {
-        func_002bb5f8(s16);
+        se3d_calc_distance_volume(s16);
         if (tmp == 1) {
             *(u16*)(s16 + 44) = 64;
         }
@@ -66,12 +66,12 @@ namespace n002bb9b8 {
 struct Snd9b8 { u8 pad[0x10]; s32 f10; s32 f14; s32 f18; u8 pad1[8]; u32 f24; u8 pad2[4]; s16 f2c; u8 pad3[2]; u8 b30; u8 b31; };
 void ssl_se_play(s32, s32, s32, s32, s32) asm("ssl_se_play");
 void wt72e4(u32, u32, u32) asm("_Z11ssl_se_stopjjjj");
-void func_002b7334(s32, s32, s32, s32, s32) asm("func_002b7334");
-void func_002b73ac(s32, s32, s32, s32, s32) asm("func_002b73ac");
+void ssl_se_update(s32, s32, s32, s32, s32) asm("ssl_se_update");
+void ssl_se_fade(s32, s32, s32, s32, s32) asm("ssl_se_fade");
 s32 se3d_node_is_playing(Snd9b8*) asm("se3d_node_is_playing");
-void func_002bb5f8(Snd9b8*) asm("func_002bb5f8");
+void se3d_calc_distance_volume(Snd9b8*) asm("se3d_calc_distance_volume");
 s32 SE3D__checkVolume(Snd9b8*) asm("SE3D__checkVolume");
-void func_002bb950(Snd9b8*) asm("func_002bb950");
+void se3d_polygon_se_calc(Snd9b8*) asm("se3d_polygon_se_calc");
 void StopBg9b8(s32, s32) asm("SOUND__destroySe");
 void SE3D__calcSe(Snd9b8* s) asm("SE3D__calcSe");
 void SE3D__calcSe(Snd9b8* s) {
@@ -82,8 +82,8 @@ void SE3D__calcSe(Snd9b8* s) {
     case 1:
         switch (s->b31) {
         case 1: case 2: case 3: ssl_se_play(s->f18, s->f10, s->f14, SE3D__checkVolume(s), s->f2c); s->b30 = 2; break;
-        case 4: func_002bb950(s); ssl_se_play(s->f18, s->f10, s->f14, SE3D__checkVolume(s), s->f2c); s->b30 = 2; break;
-        default: func_002bb5f8(s); ssl_se_play(s->f18, s->f10, s->f14, SE3D__checkVolume(s), s->f2c); s->b30 = 2; break;
+        case 4: se3d_polygon_se_calc(s); ssl_se_play(s->f18, s->f10, s->f14, SE3D__checkVolume(s), s->f2c); s->b30 = 2; break;
+        default: se3d_calc_distance_volume(s); ssl_se_play(s->f18, s->f10, s->f14, SE3D__checkVolume(s), s->f2c); s->b30 = 2; break;
         }
         break;
     case 2:
@@ -93,23 +93,23 @@ void SE3D__calcSe(Snd9b8* s) {
         }
         switch (s->b31) {
         case 2:
-            func_002b73ac(s->f18, s->f10, s->f14, SE3D__checkVolume(s), 30);
+            ssl_se_fade(s->f18, s->f10, s->f14, SE3D__checkVolume(s), 30);
             return;
         case 4:
-            func_002bb950(s);
+            se3d_polygon_se_calc(s);
             r = SE3D__checkVolume(s);
             if (r == 0) {
                 if (se3d_node_is_playing(s)) wt72e4(s->f18, s->f10, s->f14);
                 return;
             }
-            if (se3d_node_is_playing(s)) func_002b7334(s->f18, s->f10, s->f14, r, s->f2c);
+            if (se3d_node_is_playing(s)) ssl_se_update(s->f18, s->f10, s->f14, r, s->f2c);
             else ssl_se_play(s->f18, s->f10, s->f14, r, s->f2c);
             return;
         default:
-            func_002bb5f8(s);
+            se3d_calc_distance_volume(s);
         case 1: case 3:
             r = SE3D__checkVolume(s);
-            func_002b7334(s->f18, s->f10, s->f14, r, s->f2c);
+            ssl_se_update(s->f18, s->f10, s->f14, r, s->f2c);
             return;
         }
     case 3:
@@ -123,19 +123,19 @@ void SE3D__calcSe(Snd9b8* s) {
 namespace n002bbbc8 {
 struct S2bb { u8 pad0[16]; u32 f16; u32 f20; u32 f24; u8 pad28[12]; s16 h40; s16 pad42; s16 h44; u8 pad46[2]; u8 state; };
 void SE3D__checkVolume(void*) asm("SE3D__checkVolume");
-void func_002b7c34(u32, u32, s16, s16) asm("func_002b7c34");
+void ssl_cmd29_play(u32, u32, s16, s16) asm("ssl_cmd29_play");
 s32 se3d_node_is_playing(void*) asm("se3d_node_is_playing");
-void func_002bb5f8(void*) asm("func_002bb5f8");
-void func_002b7cec(u32, u32, s16, s16) asm("func_002b7cec");
+void se3d_calc_distance_volume(void*) asm("se3d_calc_distance_volume");
+void ssl_cmd31_update(u32, u32, s16, s16) asm("ssl_cmd31_update");
 void SOUND__destroySe(u32, s32) asm("SOUND__destroySe");
-void func_002bbbc8(struct S2bb* p) asm("func_002bbbc8");
-void func_002bbbc8(struct S2bb* p) {
+void se3d_iop_voice_calc(struct S2bb* p) asm("se3d_iop_voice_calc");
+void se3d_iop_voice_calc(struct S2bb* p) {
     switch (p->state) {
     case 0:
         break;
     case 1:
         SE3D__checkVolume(p);
-        func_002b7c34(p->f24, p->f16, p->h40, p->h44);
+        ssl_cmd29_play(p->f24, p->f16, p->h40, p->h44);
         p->state = 2;
         break;
     case 2:
@@ -143,9 +143,9 @@ void func_002bbbc8(struct S2bb* p) {
             SOUND__destroySe(p->f20, 1);
             break;
         }
-        func_002bb5f8(p);
+        se3d_calc_distance_volume(p);
         SE3D__checkVolume(p);
-        func_002b7cec(p->f24, p->f16, p->h40, p->h44);
+        ssl_cmd31_update(p->f24, p->f16, p->h40, p->h44);
         break;
     case 3:
         SOUND__destroySe(p->f20, 1);
@@ -158,19 +158,19 @@ void func_002bbbc8(struct S2bb* p) {
 namespace n002bbc90 {
 struct U20_Fade { u8 pad[16]; u32 f16; u32 f20; u32 f24; u8 pad2[12]; s16 f40; u8 pad3[2]; s16 f44; u8 pad4[2]; u8 state; };
 s32 se3d_node_is_playing(U20_Fade*) asm("se3d_node_is_playing");
-void func_002bb5f8(U20_Fade*) asm("func_002bb5f8");
+void se3d_calc_distance_volume(U20_Fade*) asm("se3d_calc_distance_volume");
 void SE3D__checkVolume(U20_Fade*) asm("SE3D__checkVolume");
-void func_002b9728(u32, u32, s32, s32) asm("func_002b9728");
-void func_002b95e8(u32, u32, s32, s32) asm("func_002b95e8");
+void vsb_voice_set_volume(u32, u32, s32, s32) asm("vsb_voice_set_volume");
+void vsb_voice_play(u32, u32, s32, s32) asm("vsb_voice_play");
 void SOUND__destroySe(u32, u32) asm("SOUND__destroySe");
-void func_002bbc90(U20_Fade* f) asm("func_002bbc90");
-void func_002bbc90(U20_Fade* f) {
+void se3d_vsb_voice_calc(U20_Fade* f) asm("se3d_vsb_voice_calc");
+void se3d_vsb_voice_calc(U20_Fade* f) {
     switch (f->state) {
     case 0:
         break;
     case 1:
         SE3D__checkVolume(f);
-        func_002b95e8(f->f24, f->f16, f->f40, f->f44);
+        vsb_voice_play(f->f24, f->f16, f->f40, f->f44);
         f->state = 2;
         break;
     case 2:
@@ -178,9 +178,9 @@ void func_002bbc90(U20_Fade* f) {
             SOUND__destroySe(f->f20, 1);
             break;
         }
-        func_002bb5f8(f);
+        se3d_calc_distance_volume(f);
         SE3D__checkVolume(f);
-        func_002b9728(f->f24, f->f16, f->f40, f->f44);
+        vsb_voice_set_volume(f->f24, f->f16, f->f40, f->f44);
         break;
     case 3:
         SOUND__destroySe(f->f20, 1);
@@ -192,13 +192,13 @@ void func_002bbc90(U20_Fade* f) {
 // 002bbd58 (from src/anon/batch_w26.cpp)
 namespace n002bbd58 {
 u8 SE3D__calcSe(void*) asm("SE3D__calcSe");
-s32 func_002bbc90(void*) asm("func_002bbc90");
-s32 func_002bbbc8(void*) asm("func_002bbbc8");
-s32 func_002bbd58(u8* o) asm("func_002bbd58");
-s32 func_002bbd58(u8* o) {
+s32 se3d_vsb_voice_calc(void*) asm("se3d_vsb_voice_calc");
+s32 se3d_iop_voice_calc(void*) asm("se3d_iop_voice_calc");
+s32 se3d_node_calc(u8* o) asm("se3d_node_calc");
+s32 se3d_node_calc(u8* o) {
     switch (o[49]) {
-    case 5: return func_002bbbc8(o);
-    case 6: return func_002bbc90(o);
+    case 5: return se3d_iop_voice_calc(o);
+    case 6: return se3d_vsb_voice_calc(o);
     }
     return SE3D__calcSe(o);
 }
@@ -209,8 +209,8 @@ namespace n002bbda0 {
 struct L2b { u8 pad[20]; s32 key; u8 pad2[4]; L2b* next; };
 extern L2b* D_01e2aa80 asm("D_01e2aa80");
 static inline L2b* list2b_next(L2b* n) { if (!n) return D_01e2aa80; return n->next; }
-L2b* func_002bbda0(s32 key) asm("func_002bbda0");
-L2b* func_002bbda0(s32 key) {
+L2b* se3d_find_node(s32 key) asm("se3d_find_node");
+L2b* se3d_find_node(s32 key) {
     L2b* n = 0;
     while ((n = list2b_next(n)) != 0) {
         if (n->key == key) return n;
@@ -226,14 +226,14 @@ extern s32 D_003616f4 asm("D_003616f4");
 extern s32 D_003616e8 asm("D_003616e8");
 extern SeList2363 D_01e2aa80 asm("D_01e2aa80");
 extern SeList2363 D_01e2aa88 asm("D_01e2aa88");
-void func_002bb0c8(s32) asm("func_002bb0c8");
+void se3d_set_distance_scale(s32) asm("se3d_set_distance_scale");
 void se3d_enable_w2363() asm("_ZN5SOUND10SE3DEnableEv");
-void func_002bbde0() asm("func_002bbde0");
-void func_002bbde0()
+void SE3D__init() asm("SE3D__init");
+void SE3D__init()
 {
     D_003616f4 = 0;
     D_003616e8 = 1;
-    func_002bb0c8(100);
+    se3d_set_distance_scale(100);
     SeList2363* a = &D_01e2aa80;
     SeList2363* b = &D_01e2aa88;
     a->tail = 0;
@@ -338,14 +338,14 @@ extern LList D_01e2aa80 asm("D_01e2aa80");
 extern LList D_01e2aa88 asm("D_01e2aa88");
 extern LPool D_01e2aa90 asm("D_01e2aa90");
 extern s32 D_003616f4 asm("D_003616f4");
-void func_002bbd58(LNode*) asm("func_002bbd58");
+void se3d_node_calc(LNode*) asm("se3d_node_calc");
 static inline LNode* nextA(LNode* n) { return !n ? D_01e2aa80.head : n->next; }
 static inline LNode* nextB(LNode* n) { return !n ? D_01e2aa88.head : n->next2; }
 void SOUND__calcSe3D(void) asm("SOUND__calcSe3D");
 void SOUND__calcSe3D(void) {
     LNode* n = 0;
     while ((n = nextA(n)) != 0) {
-        func_002bbd58(n);
+        se3d_node_calc(n);
         if (n->state == 4) {
             if (!D_01e2aa88.tail) {
                 D_01e2aa88.tail = n;
@@ -414,19 +414,19 @@ u32 SOUND__allocSe(s32 a) {
 // 002bc188 (from src/anon/batch_w38.cpp)
 namespace n002bc188 {
 u8* func_002bc158_0(void) asm("SOUND__allocSe");
-void func_002bb1c8(void*, u32, u32) asm("func_002bb1c8");
+void se3d_node_init_pos_se(void*, u32, u32) asm("se3d_node_init_pos_se");
 u32 sound_create_se_at_pos(u32 a, u32 b) asm("sound_create_se_at_pos");
 u32 sound_create_se_at_pos(u32 a, u32 b) {
     u8* v = func_002bc158_0();
     if (!v) return 0;
-    func_002bb1c8(v, a, b);
+    se3d_node_init_pos_se(v, a, b);
     return *(u32*)(v + 20);
 }
 } // n002bc188
 
 // 002bc1e8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n002bc1e8 {
-u32 func_002bb228(...) asm("func_002bb228");
+u32 se3d_node_init_se(...) asm("se3d_node_init_se");
 u32 SOUND__allocSe(...) asm("SOUND__allocSe");
 u32 SOUND__createSe(u32 a0, u32 a1) asm("SOUND__createSe");
 u32 SOUND__createSe(u32 a0, u32 a1) {
@@ -438,7 +438,7 @@ u32 SOUND__createSe(u32 a0, u32 a1) {
     r5 = r16;
     r2 = 0u;
     if (r17 != 0u) {
-        r2 = ((u32(*)(u32,u32))func_002bb228)(r4, r5);
+        r2 = ((u32(*)(u32,u32))se3d_node_init_se)(r4, r5);
         r2 = *(u32*)((u32)r17 + (s32)(20));
     }
     return r2;
@@ -447,7 +447,7 @@ u32 SOUND__createSe(u32 a0, u32 a1) {
 
 // 002bc238 (from src/anon/tiny_auto80_queue.cpp)
 namespace n002bc238 {
-u32 func_002bb270(...) asm("func_002bb270");
+u32 se3d_node_init_event_se(...) asm("se3d_node_init_event_se");
 u32 SOUND__allocSe(...) asm("SOUND__allocSe");
 u32 func_002bc238(u32 a0, u32 a1) asm("func_002bc238");
 u32 func_002bc238(u32 a0, u32 a1) {
@@ -459,7 +459,7 @@ u32 func_002bc238(u32 a0, u32 a1) {
     r5 = r16;
     r2 = 0u;
     if (r17 != 0u) {
-        r2 = ((u32(*)(u32,u32))func_002bb270)(r4, r5);
+        r2 = ((u32(*)(u32,u32))se3d_node_init_event_se)(r4, r5);
         r2 = *(u32*)((u32)r17 + (s32)(20));
     }
     return r2;
@@ -485,7 +485,7 @@ u32 SOUND__createBgLoopSe(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
         return 0;
     }
 
-    func_002bb2b8(s18, s16, s17, 0);
+    se3d_node_init_bg_loop_se(s18, s16, s17, 0);
     return *(u32*)(s18 + 20);
 }
 } // n002bc288
@@ -504,22 +504,22 @@ u32 SOUND__createPolygonSe(u32 a, u32 b, u32 c) {
 } // n002bc2e8
 
 namespace n002bc358 {
-u32 func_002bbda0(u32) asm("func_002bbda0");
+u32 se3d_find_node(u32) asm("se3d_find_node");
 void se3d_node_destroy(u32, u32) asm("se3d_node_destroy");
 void MenuSound_StopBgSeHandle(u32, u32) asm("SOUND__destroySe");
 void MenuSound_StopBgSeHandle(u32 a, u32 b) {
-    u32 h = func_002bbda0(a);
+    u32 h = se3d_find_node(a);
     if (h) se3d_node_destroy(h, b);
 }
 } // n002bc358
 
 // 002bc398 (from src/anon/batch_w32.cpp)
 namespace n002bc398 {
-void* func_002bbda0(void*) asm("func_002bbda0");
+void* se3d_find_node(void*) asm("se3d_find_node");
 void se3d_node_set_pos(void*, void*) asm("se3d_node_set_pos");
 void SOUND__setPosSe(void* a, void* b) asm("SOUND__setPosSe");
 void SOUND__setPosSe(void* a, void* b) {
-    u8* n = (u8*)func_002bbda0(a);
+    u8* n = (u8*)se3d_find_node(a);
     if (n) {
         se3d_node_set_pos(n, b);
         *(u32*)(n + 36) &= ~8;
@@ -529,11 +529,11 @@ void SOUND__setPosSe(void* a, void* b) {
 
 // 002bc3f0 (from src/anon/tiny_auto80_queue.cpp)
 namespace n002bc3f0 {
-u32 func_002bbda0(...) asm("func_002bbda0");
+u32 se3d_find_node(...) asm("se3d_find_node");
 u32 SOUND__setVolume0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("SOUND__setVolume0");
 u32 SOUND__setVolume0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r2 = ((u32(*)())func_002bbda0)();
+    r2 = ((u32(*)())se3d_find_node)();
     if (r2 != 0u) {
         r15 = ((u32*)(u32)r2)[9];
         r15 = (u32)(r15 | 0x0008u);
@@ -546,11 +546,11 @@ u32 SOUND__setVolume0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 // 002bc420 (from src/anon/tiny_auto80_queue.cpp)
 namespace n002bc420 {
 u32 se3d_node_is_playing(...) asm("se3d_node_is_playing");
-u32 func_002bbda0(...) asm("func_002bbda0");
+u32 se3d_find_node(...) asm("se3d_find_node");
 u32 SOUND__isPlaySe(u32 a0) asm("SOUND__isPlaySe");
 u32 SOUND__isPlaySe(u32 a0) {
     u32 r4 = a0, r2, r15;
-    r2 = ((u32(*)())func_002bbda0)();
+    r2 = ((u32(*)())se3d_find_node)();
     r4 = r2;
     r15 = 0u;
     if (r2 != 0u) {
@@ -564,10 +564,10 @@ u32 SOUND__isPlaySe(u32 a0) {
 
 // 002bc458 (from src/anon/tiny_wrappers_more.cpp)
 namespace n002bc458 {
-u32 func_002bb0c8(u32, u32, u32, u32) asm("func_002bb0c8");
+u32 se3d_set_distance_scale(u32, u32, u32, u32) asm("se3d_set_distance_scale");
 u32 func_002bc458(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002bc458");
 u32 func_002bc458(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002bb0c8(a0, a1, a2, a3);
+    return se3d_set_distance_scale(a0, a1, a2, a3);
 }
 } // n002bc458
 
@@ -624,7 +624,7 @@ u32 SOUND__createIopVoice(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
         return 0;
     }
 
-    func_002bb378(s20, s16, s17, s18, s19);
+    se3d_node_init_iop_voice(s20, s16, s17, s18, s19);
     return *(u32*)(s20 + 20);
 }
 } // n002bc588
@@ -651,14 +651,14 @@ void SOUND__destroyIopVoiceBank(u32 key) {
 // 002bc688 (never written before)
 namespace n002bc688 {
 u32 sound_alloc_se_node() asm("sound_alloc_se_node");
-void func_002bb3f0(u32, u32, u32, u32, u32) asm("func_002bb3f0");
+void se3d_node_init_vsb_voice(u32, u32, u32, u32, u32) asm("se3d_node_init_vsb_voice");
 u32 func_002bc688(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002bc688");
 u32 func_002bc688(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s20 = sound_alloc_se_node();
     if (s20 == 0) {
         return 0;
     }
-    func_002bb3f0(s20, a0, a1, a2, a3);
+    se3d_node_init_vsb_voice(s20, a0, a1, a2, a3);
     return *(u32*)(s20 + 20);
 }
 } // n002bc688

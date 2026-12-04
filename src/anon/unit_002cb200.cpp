@@ -21,8 +21,8 @@ struct W1938Mgr { W1938Slot slots[8]; s32 max; };
 struct W1938Entry { u8 id; u8 type; u8 slot; u8 pad; };
 struct W1938List { s32 x0; s32 count; W1938Entry e[1]; };
 W1938List* YS__LANDING__GetList(void) asm("YS__LANDING__GetList");
-s32 func_00196430(u8) asm("func_00196430");
-W1938Info func_00196328(u8) asm("func_00196328");
+s32 worldpoint_get_state(u8) asm("worldpoint_get_state");
+W1938Info YS__WORLDPOINT__GetArea(u8) asm("YS__WORLDPOINT__GetArea");
 s32 func_0019f880(u8, s32) asm("func_0019f880");
 s32 func_002f18c8(W1938Entry*) asm("func_002f18c8");
 s32 func_001964d8(u8) asm("func_001964d8");
@@ -36,13 +36,13 @@ s32 dk__WM_LANDING_LIST__createLandingList(W1938Mgr* m, s32 type, s32* out) {
     for (i = 0; i < l->count; i++) {
         W1938Entry* e = &l->e[i];
         if (e->type == type) {
-            s32 r = func_00196430(e->id);
+            s32 r = worldpoint_get_state(e->id);
             if (r) {
                 if (m->max < e->slot) m->max = e->slot;
                 W1938Slot* s = &m->slots[e->slot - 1];
                 W1938Slot* t = &m->slots[e->slot];
                 t[-1].flags |= 2;
-                t[-1].info = func_00196328(e->id);
+                t[-1].info = YS__WORLDPOINT__GetArea(e->id);
                 t[-1].x0 = func_0019f880(s->info.b, type);
                 s->x8 = func_002f18c8(e);
                 if (r == 2) {

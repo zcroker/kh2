@@ -16,7 +16,7 @@ struct RyjLaserSlot {
 struct RyjLaser {
     u8 pad_0x0[0x20];      // 0x00, 0x10: two vectors (set by func_001e0d08 / func_001e0d68)
     s32 slot;              // 0x20 index into RyjXLaserMng::slots (set by func_001e0cb8)
-    s32 state;             // 0x24 switch in func_001e1728
+    s32 state;             // 0x24 switch in ryj__LASER__exec_state
     union { f32 timer; u32 timer_u; };  // 0x28
     u8 pad_0x2c[4];
 };
@@ -36,7 +36,7 @@ struct RyjXLaserMng {
     u8 field_0[160];       // 0x000
     u8 field_a0[160];      // 0x0a0
     RyjXLaserPart parts[200];  // 0x140
-    s32 state;             // 0xdc0 switch in func_001e2298
+    s32 state;             // 0xdc0 switch in ryj__LAST_XEMNUS_LASER__exec_state
     u8* slots;             // 0xdc4 RyjLaserSlot[nlasers]
     u8* lasers;            // 0xdc8 RyjLaser[nlasers]
     s32 nlasers;           // 0xdcc

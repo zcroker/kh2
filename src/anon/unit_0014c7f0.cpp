@@ -61,14 +61,14 @@ void gap_0014c7f0() {
 
 // 0014c8e0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0014c8e0 {
-void func_0014c8e0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0014c8e0jjjjjjjj");
+void timer_clear_all(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z15timer_clear_alljjjjjjjj");
 extern u8 D_00349de8 asm("D_00349de8");
 extern u8 D_00349dec asm("D_00349dec");
 extern u8 D_00349df8 asm("D_00349df8");
 extern u8 D_00349dfc asm("D_00349dfc");
 /*TARGET 0014c8e0*/
-void func_0014c8e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0014c8e0jjjjjjjj");
-void func_0014c8e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void timer_clear_all(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z15timer_clear_alljjjjjjjj");
+void timer_clear_all(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32* r15 = (u32*)&D_00349de8;
     u32* r14 = (u32*)&D_00349df8;
     *r15 = 0;
@@ -84,7 +84,7 @@ void func_0014c8e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 namespace n0014c908 {
 // to_1025f8
 u32 func_00102788(u32, u32, u32, u32) asm("_Z13func_00102788jjjj");
-void func_0014c8e0() asm("_Z13func_0014c8e0v");
+void timer_clear_all() asm("_Z15timer_clear_allv");
 extern u8 D_0014c7f0 asm("D_0014c7f0");
 extern u32 D_0032b91c asm("D_0032b91c");
 /*TARGET 0014c908*/
@@ -94,7 +94,7 @@ u32 dk__Timer__init() asm("_Z15dk__Timer__initv");
 // 0x0011ee18: definition moved into src/anon/unit_0011c128.cpp
 
 u32 dk__Timer__init() {
-    func_0014c8e0();
+    timer_clear_all();
     u32 a0 = D_0032b91c;
     return func_00102788(a0, 0, 1, (u32)&D_0014c7f0);
 }
@@ -229,14 +229,14 @@ u32 dk__Timer__end(void) {
 // 0014ca38 (was src/anon/tiny.cpp)
 namespace n0014ca38 {
 extern u8 D_00349df8 asm("D_00349df8");
-void func_0014ca38(void*) asm("_Z13func_0014ca38jjjj");
+void timer_get_count(void*) asm("_Z15timer_get_countjjjj");
 /*TARGET 0014ca38*/
 // 0x0014ace8: definition moved into src/harata/libdk/fade.cpp
 
-u32 func_0014ca38(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014ca38jjjj");
+u32 timer_get_count(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15timer_get_countjjjj");
 // 0x0014ace8: definition moved into src/harata/libdk/fade.cpp
 
-u32 func_0014ca38(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 timer_get_count(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -252,10 +252,10 @@ u32 get_global_359e0c(...) asm("get_global_359e0c");
 /*TARGET 0014ca48*/
 // get_global_359e0c
 
-u32 func_0014ca48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0014ca48jjjjjjjj");
+u32 timer_tick(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z10timer_tickjjjjjjjj");
 // get_global_359e0c
 
-u32 func_0014ca48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 timer_tick(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r2 = ((u32(*)())get_global_359e0c)();
     if (r2 == 0u) {
@@ -340,8 +340,8 @@ u32 dk__Clock__getPlayTime(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0014cbc0 {
 u32 func_001058e8(u32, u32, u32, u32) asm("_Z13func_001058e8jjjj");
 /*TARGET 0014cbc0*/
-u32 func_0014cbc0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014cbc0jjjj");
-u32 func_0014cbc0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 clock_get_saved_play_time(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25clock_get_saved_play_timejjjj");
+u32 clock_get_saved_play_time(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = func_001058e8(r4, r5, r6, r7);
     r2 = *(u32*)((u32)r2 + (s32)(9288));
@@ -369,8 +369,8 @@ namespace n0014cc40 {
 void* getSaveRam_w1521(void) asm("_Z10getSaveRamv");
 void dk__Clock__vCountToHMSMS(s32, s32, s32, s32, s32) asm("dk__Clock__vCountToHMSMS");
 /*TARGET 0014cc40*/
-void func_0014cc40(s32 a0, s32 a1, s32 a2, s32 a3, s32 idx) asm("func_0014cc40");
-void func_0014cc40(s32 a0, s32 a1, s32 a2, s32 a3, s32 idx) {
+void clock_get_record_time_hmsms(s32 a0, s32 a1, s32 a2, s32 a3, s32 idx) asm("clock_get_record_time_hmsms");
+void clock_get_record_time_hmsms(s32 a0, s32 a1, s32 a2, s32 a3, s32 idx) {
     u8* b = (u8*)getSaveRam_w1521();
     b += 0x2444;
     idx <<= 2;
@@ -417,11 +417,11 @@ u32 dk__Vsync__setGameSpeed_2(f32) asm("_Z25dk__Vsync__setGameSpeed_2f");
 
 extern "C" u32 TASK__kill(...) asm("TASK__kill");
 extern u8 D_004574b8 asm("D_004574b8");
-u32 func_0014f0b0(...) asm("func_0014f0b0");
+u32 value_approach_step2(...) asm("value_approach_step2");
 /*TARGET 0014cd98*/
 u32 dk__Vsync__gameSpeedTask(u32 a0) asm("_Z24dk__Vsync__gameSpeedTaskj");
 u32 dk__Vsync__gameSpeedTask(u32 a0) {
-    if (func_0014f0b0(&D_004574b8) == 0u) {
+    if (value_approach_step2(&D_004574b8) == 0u) {
         TASK__kill(a0);
     }
     return dk__Vsync__setGameSpeed_2(*(f32*)&D_004574b8);
@@ -464,7 +464,7 @@ void func_0014ce20(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0014ce30 (was src/anon/tiny_wrappers_imp.cpp)
 namespace n0014ce30 {
 extern u8 D_00349e1c asm("D_00349e1c");
-u32 func_0014ce88(u32, u32, u32, u32) asm("_Z13func_0014ce88jjjj");
+u32 vsync_update_frame_time(u32, u32, u32, u32) asm("_Z23vsync_update_frame_timejjjj");
 /*TARGET 0014ce30*/
 // 0x00143328: definition moved into src/anon/unit_00142c90.cpp
 
@@ -474,7 +474,7 @@ u32 func_0014ce30(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014ce30jjjj");
 u32 func_0014ce30(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     *(u32*)((u32)&D_00349e1c) = r4;
-    return func_0014ce88(r4, r5, r6, r7);
+    return vsync_update_frame_time(r4, r5, r6, r7);
 }
 }  // namespace n0014ce30
 
@@ -523,7 +523,7 @@ f32 dk__Vsync__getFuncFrameTime(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0014ce88 (was src/anon/batch_w56.cpp)
 namespace n0014ce88 {
-void wtarget_0014ce88(void) asm("_Z16wtarget_0014ce88jjjj");
+void vsync_update_frame_time(void) asm("_Z23vsync_update_frame_timejjjj");
 // 0x00143ae0: definition moved into src/anon/unit_00142c90.cpp
 
 // 0014ce88: count frames then derive a scaled time step and its reciprocal
@@ -533,8 +533,8 @@ extern f32 D_00349e0c asm("D_00349e0c");
 extern f32 D_00349e14 asm("D_00349e14");
 extern f32 D_00349e18 asm("D_00349e18");
 /*TARGET 0014ce88*/
-void wtarget_0014ce88(void) asm("_Z16wtarget_0014ce88jjjj");
-void wtarget_0014ce88(void)
+void vsync_update_frame_time(void) asm("_Z23vsync_update_frame_timejjjj");
+void vsync_update_frame_time(void)
 {
     D_00349e10 = 0.0f;
     for (s32 i = 0; i < D_00349e1c + 1; i++) D_00349e10 += 1.0f;
@@ -550,18 +550,18 @@ namespace n0014cf18 {
 // C++ linkage: the build binds these to their absolute addresses.
 void dk__Clock__iupdatePlayTime(void) asm("_Z26dk__Clock__iupdatePlayTimev");
 void func_003058d0(s32) asm("_Z13func_003058d0i");
-void func_0014ca48(void) asm("func_0014ca48");
-void func_0014d4e8(void) asm("func_0014d4e8");
+void timer_tick(void) asm("timer_tick");
+void worker_isignal_main(void) asm("worker_isignal_main");
 extern volatile s32 D_00349e04 asm("D_00349e04");
 extern volatile s32 D_00349e08 asm("D_00349e08");
 /*TARGET 0014cf18*/
 s32 dk__Vsync__vSyncCallback(void) asm("dk__Vsync__vSyncCallback");
 s32 dk__Vsync__vSyncCallback(void) {
     dk__Clock__iupdatePlayTime();
-    func_0014ca48();
+    timer_tick();
     D_00349e04++;
     D_00349e08++;
-    func_0014d4e8();
+    worker_isignal_main();
     func_003058d0(0);
     func_003058d0(2);
     asm volatile("sync.l\n\tei");  // gcc cannot emit sync.l / ei
@@ -579,19 +579,19 @@ void func_0014cf80(void* self) {}
 // 0014cf88 (was src/anon/batch_w17.cpp)
 namespace n0014cf88 {
 void func_0014cf80(void) asm("func_0014cf80");
-void func_001b7f88(void) asm("func_001b7f88");
+void qwbuf_sync_reset(void) asm("qwbuf_sync_reset");
 void func_002ef7c8(void) asm("func_002ef7c8");
 void func_0014d060(void) asm("func_0014d060");
-u32 func_0014e088(void) asm("func_0014e088");
-void func_0014e5f0(u32) asm("func_0014e5f0");
+u32 dbuf_get_instance(void) asm("dbuf_get_instance");
+void dbuf_send_copy_packet(u32) asm("dbuf_send_copy_packet");
 /*TARGET 0014cf88*/
 void dk__Vsync__vsync_task(void) asm("dk__Vsync__vsync_task");
 void dk__Vsync__vsync_task(void) {
     func_0014cf80();
-    func_001b7f88();
+    qwbuf_sync_reset();
     func_002ef7c8();
     func_0014d060();
-    func_0014e5f0(func_0014e088());
+    dbuf_send_copy_packet(dbuf_get_instance());
 }
 }  // namespace n0014cf88
 
@@ -606,10 +606,10 @@ extern volatile s32 D_00349e08 asm("D_00349e08");
 /*TARGET 0014cfc8*/
 // 0x00138698: definition moved into src/anon/unit_00138480.cpp
 
-void func_0014cfc8(void) asm("func_0014cfc8");
+void vsync_init_defaults(void) asm("vsync_init_defaults");
 // 0x00138698: definition moved into src/anon/unit_00138480.cpp
 
-void func_0014cfc8(void) {
+void vsync_init_defaults(void) {
     func_0014ce20(1);
     func_0014ce30(1);
     dk__Vsync__initGameSpeed();
@@ -621,10 +621,10 @@ void func_0014cfc8(void) {
 // 0014d008 (was src/anon/batch_w34.cpp)
 namespace n0014d008 {
 void u_tail0_0014d008(void) asm("_Z16u_tail0_0014d008v");
-void func_0014cfc8(void) asm("func_0014cfc8");
+void vsync_init_defaults(void) asm("vsync_init_defaults");
 void dk__Timer__init(void) asm("dk__Timer__init");
 void sceGsSyncVCallback(void*) asm("sceGsSyncVCallback");
-void func_0014d308(void) asm("func_0014d308");
+void worker_system_init(void) asm("worker_system_init");
 void dk__Vsync__vSyncCallback(void) asm("dk__Vsync__vSyncCallback");
 void dk__Vsync__vsync_task(void) asm("dk__Vsync__vsync_task");
 void func_00102788(u32, u32, u32, void*) asm("func_00102788");
@@ -632,10 +632,10 @@ extern u32 D_0032b91c asm("D_0032b91c");
 /*TARGET 0014d008*/
 void u_tail0_0014d008(void) asm("_Z16u_tail0_0014d008v");
 void u_tail0_0014d008(void) {
-    func_0014cfc8();
+    vsync_init_defaults();
     dk__Timer__init();
     sceGsSyncVCallback((void*)dk__Vsync__vSyncCallback);
-    func_0014d308();
+    worker_system_init();
     func_00102788(D_0032b91c, 0, 0xc3500, (void*)dk__Vsync__vsync_task);
 }
 }  // namespace n0014d008
@@ -649,7 +649,7 @@ extern f32 D_00349e10 asm("D_00349e10");
 extern f32 D_00349e0c asm("D_00349e0c");
 extern f32 D_00349e14 asm("D_00349e14");
 extern f32 D_00349e18 asm("D_00349e18");
-void func_0014d478(void) asm("func_0014d478");
+void worker_signal_all(void) asm("worker_signal_all");
 void u_tail0_0014d060(void) asm("_Z16u_tail0_0014d060v");
 /*TARGET 0014d060*/
 // Per-frame timing step: catch up on missed ticks, then derive the clamped frame delta and its rate.
@@ -657,16 +657,16 @@ void u_tail0_0014d060(void) asm("_Z16u_tail0_0014d060v");
 // Per-frame timing step: catch up on missed ticks, then derive the clamped frame delta and its rate.
 void u_tail0_0014d060(void)
 {
-    func_0014d478();
+    worker_signal_all();
     if (!D_00349e20) {
         D_00349e10 = 2.0f;
         if (D_00349e08 < D_00349e1c + 1)
-            for (u32 i = 0; i < D_00349e1c; i++) func_0014d478();
+            for (u32 i = 0; i < D_00349e1c; i++) worker_signal_all();
     } else {
         D_00349e10 = D_00349e08;
         if (D_00349e08 < D_00349e1c + 1)
             for (u32 i = 0; i < D_00349e1c; i++) {
-                func_0014d478();
+                worker_signal_all();
                 D_00349e10 = D_00349e08;
             }
     }
@@ -684,17 +684,17 @@ namespace n0014d240 {
 struct W1669Tri { u32 a, b; f32 c; };
 extern W1669Tri D_004574b8 asm("D_004574b8");
 // 0x001cbf20: definition moved into src/anon/unit_001ca8e0.cpp
-void wtarget_0014d240(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_0014d240jjjj");
+void unit_0014c7f0__static_init_and_destroy(u32 a0, u32 a1, u32, u32) asm("_Z38unit_0014c7f0__static_init_and_destroyjjjj");
 /*TARGET 0014d240*/
-void wtarget_0014d240(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_0014d240jjjj");
-void wtarget_0014d240(u32 a0, u32 a1, u32, u32) {
+void unit_0014c7f0__static_init_and_destroy(u32 a0, u32 a1, u32, u32) asm("_Z38unit_0014c7f0__static_init_and_destroyjjjj");
+void unit_0014c7f0__static_init_and_destroy(u32 a0, u32 a1, u32, u32) {
     if (a1 == 0xffff && a0 == 1) { D_004574b8.a = 0; D_004574b8.b = 0; D_004574b8.c = 1.0f; }
 }
 }  // namespace n0014d240
 
 // 0014d278 (was src/anon/tiny_wrappers_more.cpp)
 namespace n0014d278 {
-u32 func_0014d240(u32, u32, u32, u32) asm("_Z13func_0014d240jjjj");
+u32 unit_0014c7f0__static_init_and_destroy(u32, u32, u32, u32) asm("_Z38unit_0014c7f0__static_init_and_destroyjjjj");
 /*TARGET 0014d278*/
 // 0x001445e8: definition moved into src/anon/unit_00144450.cpp
 
@@ -710,7 +710,7 @@ u32 unit_0014c7f0__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_001
 // 00149bd0: moved to src/harata/libdk/mapfile.cpp
 
 u32 unit_0014c7f0__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0014d240(0x00000001u, 0x0000ffffu, a2, a3);
+    return unit_0014c7f0__static_init_and_destroy(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n0014d278
 

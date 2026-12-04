@@ -138,7 +138,7 @@ void Tz__McSys__Update(u32 a0) asm("_Z17Tz__McSys__Updatej");
 void Tz__McSys__Update(u32 a0) {
     u32 s18 = Tz__McSys__isGameClearKH2(a0);
     u32 s17 = *(u32*)(a0 + 4);
-    func_002efb60(s17);
+    save_header_kh2s_update(s17);
     Tz__McSys__randomize_tail(a0);
     if (s18 != 0) {
         SysDataKH2__SetGameClear(s17);
@@ -233,11 +233,11 @@ void Tz__McSys__randomize_tail(u32 a0) {
 
 // 002422a0 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002422a0 {
-u32 func_002efb88(u32, u32, u32, u32) asm("_Z13func_002efb88jjjj");
+u32 save_header_kh2s_merge_words(u32, u32, u32, u32) asm("_Z28save_header_kh2s_merge_wordsjjjj");
 /*TARGET 002422a0*/
 u32 func_002422a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002422a0jjjj");
 u32 func_002422a0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002efb88(((u32)(*(u32*)((u32)(a0) + 4u))), a1, a2, a3);
+    return save_header_kh2s_merge_words(((u32)(*(u32*)((u32)(a0) + 4u))), a1, a2, a3);
 }
 }  // namespace n002422a0
 

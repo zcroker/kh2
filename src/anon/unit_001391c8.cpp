@@ -142,13 +142,13 @@ namespace n00139390 {
 struct M { u32 f0, f4, f8, f12, f16; };
 struct TASK { u32 x0; M* owner; };
 extern M* D_00347f80 asm("D_00347f80");
-void func_00139c90(void) asm("func_00139c90");
+void dk__Obj2D__updateViewProjection(void) asm("dk__Obj2D__updateViewProjection");
 void TASK_MANAGER__execAllTasks(u32) asm("TASK_MANAGER__execAllTasks");
 void func_00139390(TASK* t) asm("func_00139390");
 void func_00139390(TASK* t) {
     M* m = t->owner;
     D_00347f80 = m;
-    func_00139c90();
+    dk__Obj2D__updateViewProjection();
     m->f16 = 0;
     m->f12 = 0;
     TASK_MANAGER__execAllTasks(m->f0);
@@ -225,8 +225,8 @@ int obj_is_exist_00139768(void*) asm("_Z13func_00139768jjjjjjjj");
 void dk__Obj2D__DestroyTask(void*) asm("dk__Obj2D__DestroyTask");
 void TASK_MANAGER__destroy(u32) asm("TASK_MANAGER__destroy");
 extern u32* D_00347f80 asm("D_00347f80");
-void func_001394d8(void* p) asm("func_001394d8");
-void func_001394d8(void* p) {
+void dk__Obj2D__destroyWithTask(void* p) asm("dk__Obj2D__destroyWithTask");
+void dk__Obj2D__destroyWithTask(void* p) {
     obj_is_exist_00139768(p);
     dk__Obj2D__DestroyTask(p);
     TASK_MANAGER__destroy(*D_00347f80);
@@ -590,7 +590,7 @@ static inline Node139* nextNode(Node139* o) {
     return o->next;
 }
 void hide139(Node139*) asm("_ZN2dk5Obj2D4hideEv");
-void func_001398d0_i(s32 id) asm("_Z13func_001398d0i");
+void func_001398d0_i(s32 id) asm("_Z20dk__Obj2D__hideGroupi");
 void func_001398d0_i(s32 id) {
     Node139* o = 0;
     while ((o = nextNode(o)) != 0)
@@ -609,8 +609,8 @@ static inline Node139* nextNode(Node139* o) {
     return o->next;
 }
 void lshow139(Node139*) asm("_ZN2dk5Obj2D9localShowEv");
-void func_00139948(s32 id) asm("func_00139948");
-void func_00139948(s32 id) {
+void dk__Obj2D__localShowGroup(s32 id) asm("dk__Obj2D__localShowGroup");
+void dk__Obj2D__localShowGroup(s32 id) {
     Node139* o = 0;
     while ((o = nextNode(o)) != 0)
         if (o->id == id) lshow139(o);
@@ -628,8 +628,8 @@ static inline Node1399c0* nextNode(Node1399c0* o) {
     if (!o) return l->head;
     return o->next;
 }
-void func_001399c0(void* owner) asm("func_001399c0");
-void func_001399c0(void* owner) {
+void dk__Obj2D__localHideByOwner(void* owner) asm("dk__Obj2D__localHideByOwner");
+void dk__Obj2D__localHideByOwner(void* owner) {
     Node1399c0* o = 0;
     while ((o = nextNode(o)) != 0)
         if (o->owner == owner) func_00139598(o);
@@ -774,8 +774,8 @@ struct Mats { u8 p0[16]; Mtx m; };
 extern Cam* D_00347f80 asm("D_00347f80");
 Mtx* kn__getProjection(s32) asm("kn__getProjection");
 Mats* kn__getCamera(s32) asm("kn__getCamera");
-void func_00139c90(void) asm("func_00139c90");
-void func_00139c90(void)
+void dk__Obj2D__updateViewProjection(void) asm("dk__Obj2D__updateViewProjection");
+void dk__Obj2D__updateViewProjection(void)
 {
     Mtx* d = &D_00347f80->m;
     Mtx* a = kn__getProjection(0);                   
@@ -850,7 +850,7 @@ W93Task* func_00102788(u32, u32, u32, void*) asm("func_00102788");
 void func_00139390() asm("func_00139390");
 void dk__Obj2D__ExecMenuAllTaskFinalizer() asm("dk__Obj2D__ExecMenuAllTaskFinalizer");
 void dk__Obj2D__DestroyTask() asm("dk__Obj2D__DestroyTask");
-void func_001394d8() asm("func_001394d8");
+void dk__Obj2D__destroyWithTask() asm("dk__Obj2D__destroyWithTask");
 void func_00139308() asm("func_00139308");
 void dk__Obj2D__menuInit(u32 a, u8 flag) asm("dk__Obj2D__menuInit");
 void dk__Obj2D__menuInit(u32 a, u8 flag)
@@ -867,7 +867,7 @@ void dk__Obj2D__menuInit(u32 a, u8 flag)
     if (flag) t = SHOP__CreateTask(0, 0x1944c, (void*)dk__Obj2D__DestroyTask);
     else t = MENU__CreateTask(0, 0x1944c, (void*)dk__Obj2D__DestroyTask);
     *(W93G**)&((Obj2DTask*)t)->manager = D_00347f80;
-    *(W93G**)&((Obj2DTask*)t)->finalizer = (W93G*)func_001394d8;
+    *(W93G**)&((Obj2DTask*)t)->finalizer = (W93G*)dk__Obj2D__destroyWithTask;
     *(W93G**)&((Obj2DManager*)D_00347f80)->task_manager = (W93G*)TASK_MANAGER__allocTask(a);
     t = func_00102788(D_00347f80->f0, 0, 0x19258, (void*)func_00139308);
     t->owner = D_00347f80;
@@ -894,7 +894,7 @@ void func_00139de8(void) asm("func_00139de8");
 void func_00139390(void) asm("func_00139390");
 void dk__Obj2D__ExecAllTaskFinalizer(void) asm("dk__Obj2D__ExecAllTaskFinalizer");
 void dk__Obj2D__DestroyTask(void) asm("dk__Obj2D__DestroyTask");
-void func_001394d8(void) asm("func_001394d8");
+void dk__Obj2D__destroyWithTask(void) asm("dk__Obj2D__destroyWithTask");
 void func_00139308(void) asm("func_00139308");
 void dk__Obj2D__init(G139f38* arg) asm("dk__Obj2D__init");
 void dk__Obj2D__init(G139f38* arg) {
@@ -916,7 +916,7 @@ void dk__Obj2D__init(G139f38* arg) {
         o->x48 = (void*)dk__Obj2D__ExecAllTaskFinalizer;
         o = func_00102c18(1, 103500, (void*)dk__Obj2D__DestroyTask);
         o->x4 = D_00347f80_u.p;
-        o->x48 = (void*)func_001394d8;
+        o->x48 = (void*)dk__Obj2D__destroyWithTask;
         D_00347f80_u.p->x0 = TASK_MANAGER__allocTask(arg);
         func_00102788(D_00347f80_u.p->x0, 0, 103000, (void*)func_00139308)->x4 = D_00347f80_u.p;
     } else if (mode == m1) {
@@ -925,7 +925,7 @@ void dk__Obj2D__init(G139f38* arg) {
         o->x48 = (void*)dk__Obj2D__ExecAllTaskFinalizer;
         o = TITLE__CreateTask(0, 125000, (void*)dk__Obj2D__DestroyTask);
         o->x4 = D_00347f80_u.p;
-        o->x48 = (void*)func_001394d8;
+        o->x48 = (void*)dk__Obj2D__destroyWithTask;
         D_00347f80_u.p->x0 = TASK_MANAGER__allocTask(arg);
         func_00102788(D_00347f80_u.p->x0, 0, 120000, (void*)func_00139308)->x4 = D_00347f80_u.p;
     } else if (mode == m2) {
@@ -934,7 +934,7 @@ void dk__Obj2D__init(G139f38* arg) {
         o->x48 = (void*)dk__Obj2D__ExecAllTaskFinalizer;
         o = GUMIMENU__CreateTask(0, 127500, (void*)dk__Obj2D__DestroyTask);
         o->x4 = D_00347f80_u.p;
-        o->x48 = (void*)func_001394d8;
+        o->x48 = (void*)dk__Obj2D__destroyWithTask;
         D_00347f80_u.p->x0 = TASK_MANAGER__allocTask(arg);
         func_00102788(D_00347f80_u.p->x0, 0, 110000, (void*)func_00139308)->x4 = D_00347f80_u.p;
     }

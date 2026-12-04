@@ -17,7 +17,7 @@ void clear_19_words(void*);
 void func_002e7768(void*);
 void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*);
 void f_002e77a0(void*) asm("_Z13func_002e77a0Pv");
-void wt_001cd548(u32 init, u32 prio, u32, u32) asm("_Z16wtarget_001cd548jjjj");
+void wt_001cd548(u32 init, u32 prio, u32, u32) asm("_Z35unit_001cd548__static_init_destructjjjj");
 void wt_001cd548(u32 init, u32 prio, u32, u32)
 {
     if (prio == 0xffff && init == 1) {
@@ -54,7 +54,7 @@ void wt_001cd548(u32 init, u32 prio, u32, u32)
 }
 
 // 0x1cd620: the _GLOBAL__I_ stub.
-u32 func_001cd548_u(u32, u32, u32, u32) asm("_Z16wtarget_001cd548jjjj");
+u32 func_001cd548_u(u32, u32, u32, u32) asm("_Z35unit_001cd548__static_init_destructjjjj");
 u32 unit_001cd548__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001cd548_u(0x00000001u, 0x0000ffffu, a2, a3);
 }

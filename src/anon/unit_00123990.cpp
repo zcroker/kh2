@@ -262,8 +262,8 @@ void obj_clear_16_onwards(Obj123e30*) asm("obj_clear_16_onwards");
 u8* kn__ModelSKL__setDMATagBuffer(Mdl123e30*, Obj123e30*, u8*, u8*, s32) asm("kn__ModelSKL__setDMATagBuffer");
 void obj_init_and_call(Mdl123e30*, Obj123e30*) asm("obj_init_and_call");
 /*TARGET 00123e30*/
-Obj123e30* func_00123e30(Mdl123e30* mdl, Alloc123e30* al) asm("func_00123e30");
-Obj123e30* func_00123e30(Mdl123e30* mdl, Alloc123e30* al)
+Obj123e30* kn__ModelMulti__createModelObj(Mdl123e30* mdl, Alloc123e30* al) asm("kn__ModelMulti__createModelObj");
+Obj123e30* kn__ModelMulti__createModelObj(Mdl123e30* mdl, Alloc123e30* al)
 {
     s32 i = 0;
     Hdr123e30* h = kn__ModelMulti__getModel(mdl, 0)->hdr;
@@ -543,8 +543,8 @@ void func_00124818(Obj00124810* p) { p->field_18 = 0; p->mats_done = 0; }
 // 00124828 (was src/anon/tiny_auto80.cpp)
 namespace n00124828 {
 /*TARGET 00124828*/
-void func_00124828(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00124828jjjj");
-void func_00124828(u32 a0, u32 a1, u32 a2, u32 a3) {
+void skeleton_matrices_invalidate(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28skeleton_matrices_invalidatejjjj");
+void skeleton_matrices_invalidate(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     ((Obj00124810*)r4)->field_18 = (u8)0u;
     ((Obj00124810*)r4)->mats_done = (u8)0u;
@@ -602,8 +602,8 @@ struct W1985SkelVt { void* f[8]; W1985Bone* (*bones)(void*); };
 struct W1985Skel { W1985SkelVt* vt; };
 struct W1985Bones { u32 f0; W1985Mtx* mats; u8 pad[12]; W1985Skel* skel; };
 /*TARGET 00124848*/
-void func_00124848(W1985Bones* self, s32 idx, W1985Mtx* out) asm("func_00124848");
-void func_00124848(W1985Bones* self, s32 idx, W1985Mtx* out)
+void bone_matrix_through_flagged_parents(W1985Bones* self, s32 idx, W1985Mtx* out) asm("bone_matrix_through_flagged_parents");
+void bone_matrix_through_flagged_parents(W1985Bones* self, s32 idx, W1985Mtx* out)
 {
     W1985Bone* b = self->skel->vt->bones(self->skel);
     if (b[idx].parent >= 0 && (b[b[idx].parent].flags & 0x100000000ULL)) {
@@ -624,10 +624,10 @@ struct VObj;
 typedef u8* (*GetFn)(VObj*);
 typedef s32 (*CountFn)(VObj*);
 struct VObj { void** vt; };
-void func_00124848(Obj00124810*, s32, u32) asm("func_00124848");
+void bone_matrix_through_flagged_parents(Obj00124810*, s32, u32) asm("bone_matrix_through_flagged_parents");
 /*TARGET 00124a40*/
-void func_00124a40(Obj00124810* p) asm("func_00124a40");
-void func_00124a40(Obj00124810* p)
+void skeleton_calc_matrices(Obj00124810* p) asm("skeleton_calc_matrices");
+void skeleton_calc_matrices(Obj00124810* p)
 {
     if (p->mats_done) return;
     VObj* o = (VObj*)p->skel;
@@ -637,7 +637,7 @@ void func_00124a40(Obj00124810* p)
     s32 n = ((CountFn)o->vt[7])(o);
     for (; i < n; i++) {
         if (!(((n00124848::W1985Bone*)arr)[i].flags & (1ULL << 32)))
-            func_00124848(p, i, (u32)p->mats + i * 64);
+            bone_matrix_through_flagged_parents(p, i, (u32)p->mats + i * 64);
     }
     p->mats_done = 1;
 }
@@ -672,11 +672,11 @@ struct Mtx {
 // 0x0010c940: definition moved into src/anon/unit_0010b978.cpp
 
 // 00124b10: obj->matrix = m * obj->matrix (VU0)
-void func_00124b10(Obj00124810* p, Mtx* m) asm("func_00124b10");
+void skeleton_matrices_mul(Obj00124810* p, Mtx* m) asm("skeleton_matrices_mul");
 // 0x0010c940: definition moved into src/anon/unit_0010b978.cpp
 
 // 00124b10: obj->matrix = m * obj->matrix (VU0)
-void func_00124b10(Obj00124810* p, Mtx* m)
+void skeleton_matrices_mul(Obj00124810* p, Mtx* m)
 {
     Mtx* d = (Mtx*)p->mats;
     Mtx t;
@@ -776,8 +776,8 @@ typedef struct Item00124c48 { u32 a, b, c, d; } Item00124c48;
 typedef struct Ent00124c48 { s32 id; s32 n; u32 x8, xc; } Ent00124c48;
 typedef struct Obj00124c48 { u32 x0; Hdr00124c48* h; } Obj00124c48;
 /*TARGET 00124c48*/
-Ent00124c48* func_00124c48(Obj00124c48* o, s32 id) asm("func_00124c48");
-Ent00124c48* func_00124c48(Obj00124c48* o, s32 id) {
+Ent00124c48* motion_find_entry_by_id(Obj00124c48* o, s32 id) asm("motion_find_entry_by_id");
+Ent00124c48* motion_find_entry_by_id(Obj00124c48* o, s32 id) {
     register Hdr00124c48* h asm("$14") = o->h;
     Ent00124c48* e = h->cnt ? (Ent00124c48*)((u8*)h + h->off) : 0;
     if (e) {
@@ -985,7 +985,7 @@ struct Skel1253c0 {
 };
 struct Self1253c0 { u8 pad0[20]; Skel1253c0* skel; u8 pad1[16]; M1253c0* local; M1253c0* world; };
 extern M1253c0 D_003a99f0[] asm("D_003a99f0");
-s32 func_0011f270(Skel1253c0*, s32) asm("func_0011f270");
+s32 kn__Model__getParentSkipFlagged(Skel1253c0*, s32) asm("kn__Model__getParentSkipFlagged");
 /*TARGET 001253c0*/
 void func_001253c0(Self1253c0* s, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 idx, f32 f) asm("func_001253c0");
 void func_001253c0(Self1253c0* s, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 idx, f32 f)
@@ -996,7 +996,7 @@ void func_001253c0(Self1253c0* s, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 id
     while (idx >= 0) {
         V1253c0 t;
         s32 parent;
-        if (!bones[idx].hasParent) parent = func_0011f270(s->skel, idx);
+        if (!bones[idx].hasParent) parent = kn__Model__getParentSkipFlagged(s->skel, idx);
         else parent = bones[idx].parent;
         if (parent < 0) {
             mats[idx] = s->local[idx];
@@ -1027,8 +1027,8 @@ static inline void vouter(f32* d, f32* a, f32* b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf3, $vf0, $vf0\n\tvopmula.xyz ACC, $vf1, $vf2\n\tvopmsub.xyz $vf3, $vf2, $vf1\n\tsqc2 $vf3, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 /*TARGET 001256c0*/
-void func_001256c0(f32 (*d)[4], f32 (*a)[4], f32 (*b)[4], f32 t) asm("func_001256c0");
-void func_001256c0(f32 (*d)[4], f32 (*a)[4], f32 (*b)[4], f32 t) {
+void matrix_lerp_orthonormal(f32 (*d)[4], f32 (*a)[4], f32 (*b)[4], f32 t) asm("matrix_lerp_orthonormal");
+void matrix_lerp_orthonormal(f32 (*d)[4], f32 (*a)[4], f32 (*b)[4], f32 t) {
     vlerp(d[3], a[3], b[3], t);
     vlerp(d[0], a[0], b[0], t);
     vnorm(d[0]);
@@ -1083,8 +1083,8 @@ static inline void cross125860(V125860* d, const V125860* a, const V125860* b)
                  : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 /*TARGET 00125860*/
-void func_00125860(M125860* d, const M125860* a, const M125860* b, f32 t) asm("func_00125860");
-void func_00125860(M125860* d, const M125860* a, const M125860* b, f32 t)
+void matrix_lerp_orthonormal_best_axis(M125860* d, const M125860* a, const M125860* b, f32 t) asm("matrix_lerp_orthonormal_best_axis");
+void matrix_lerp_orthonormal_best_axis(M125860* d, const M125860* a, const M125860* b, f32 t)
 {
     lerp125860(&d->r[3], &a->r[3], &b->r[3], t);
     f32 d0 = dot125860(&a->r[0], &b->r[0]);

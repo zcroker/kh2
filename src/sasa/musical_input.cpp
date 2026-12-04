@@ -135,9 +135,9 @@ void func_0023a9c0(void*, s32*, s32*);
 void func_00138c50(void*, s32*, s32*);
 void func_0014b1e0(void*, s16, s16);
 void dk__RectParamBase__getXY(void*, u16*, u16*);
-void func_0013eeb8(void*);
+void dk__Ft4__drawPacket(void*);
 void dk__Rect__drawPacket(void*);
-void func_00322790(void*);
+void sa__MUSICAL_INPUT__ctor(void*);
 f32 func_0017ce10(f32);
 void func_001396b0(void*);
 void func_0031a260(void*, s32);
@@ -271,7 +271,7 @@ void func_0022a200(u8* a0) {
             func_0014b1e0(&g->r2, rx + X, ry + Y);
         }
     }
-    func_0013eeb8(&g->r0);
+    dk__Ft4__drawPacket(&g->r0);
     if (g->field_344 == 1) {
         dk__Rect__drawPacket(&g->r1);
         dk__Rect__drawPacket(&g->r2);
@@ -281,7 +281,7 @@ void func_0022a200(u8* a0) {
 void* musical_input_new(s32 type) {
     Heap2* h = D_00347f80.p->heap;
     W1636Score* o = (W1636Score*)h->vt->alloc(h, sizeof(W1636Score), 0);
-    func_00322790(o);
+    sa__MUSICAL_INPUT__ctor(o);
     sa__MUSICAL_INPUT__create(o, type);
     return o;
 }

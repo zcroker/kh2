@@ -14,7 +14,7 @@ struct GB_REC {
 
 extern "C" {
 void saveram_gumibattle_add_initial(u8* p);
-void func_001e0958(GB_REC* p);
+void gumibattle_records_init_ids(GB_REC* p);
 }
 
 namespace ryj {

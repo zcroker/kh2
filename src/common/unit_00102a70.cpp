@@ -27,7 +27,7 @@ extern u8 D_0032bb30[];
 extern s8 D_0032bb10;
 void func_00226a70(void);
 void func_0013ef70(void);
-void func_0013f050(s32);
+void dk__JumpEffect__outByType(s32);
 
 // 0x102a70 (not in the layout): field set-up.
 void func_00102a70(TASK* t) {
@@ -47,7 +47,7 @@ void func_00102a70(TASK* t) {
     }
     func_00226a70();
     func_0013ef70();
-    func_0013f050(1);
+    dk__JumpEffect__outByType(1);
     D_0032bb10 = -1;
 }
 
@@ -68,16 +68,16 @@ void func_00102b58(u32 a0, u32 a1, u32 a2, u32 a3) {
 }
 }
 
-u32 func_00136968();
+u32 dk__BGSE__init();
 u32 SOUND__fieldInit();
-u32 func_00136ab8();
+u32 dk__BGM__init();
 extern "C" u32 func_00102b68(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call0_002b9e80)() = SOUND__fieldInit;
     r2 = fp_call0_002b9e80();
-    u32 (*fp_call0_00136968)() = func_00136968;
+    u32 (*fp_call0_00136968)() = dk__BGSE__init;
     r2 = fp_call0_00136968();
-    return func_00136ab8();
+    return dk__BGM__init();
 }
 
 extern "C" {

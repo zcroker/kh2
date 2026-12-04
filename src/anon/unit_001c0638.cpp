@@ -22,8 +22,8 @@ void sys_table_set_bons(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001c0648 (from src/anon/batch_w65.cpp)
 namespace n001c0648 {
 extern u8* D_01d49358 asm("D_01d49358");
-u8* func_001c0648(u32 key) asm("func_001c0648");
-u8* func_001c0648(u32 key) {
+u8* YS__BONUSLEVEL__find_entry(u32 key) asm("YS__BONUSLEVEL__find_entry");
+u8* YS__BONUSLEVEL__find_entry(u32 key) {
     u8* t = D_01d49358;
     s32 n = ((SysTableU1c0*)t)->count;
     u8* e = ((SysTableU1c0*)t)->data;
@@ -103,8 +103,8 @@ struct BL1c08 { u8 pad[14080]; u8 count; u8 pad2[3]; u32 bits[1]; };
 struct T1c08 { u32 pad; s32 n; u8 e[1]; };
 extern BL1c08 D_0032bb30 asm("D_0032bb30");
 extern T1c08* D_01d49358 asm("D_01d49358");
-u8* func_001c0648(u32) asm("func_001c0648");
-s32 func_001c09c0(u32) asm("func_001c09c0");
+u8* YS__BONUSLEVEL__find_entry(u32) asm("YS__BONUSLEVEL__find_entry");
+s32 YS__BONUSLEVEL__is_flag_set(u32) asm("YS__BONUSLEVEL__is_flag_set");
 u32 YS__SHEET__AllocPart(u8, s32) asm("YS__SHEET__AllocPart");
 void YS__BONUSLEVEL__up(u8*, u32) asm("YS__BONUSLEVEL__up");
 void YS__SHEET__Free(u32) asm("YS__SHEET__Free");
@@ -113,8 +113,8 @@ void bonuslevel_up(u32) asm("_ZN2YS10BONUSLEVEL2UpEi");
 void bonuslevel_up(u32 id) asm("bonuslevel_up");
 void bonuslevel_up(u32 id)
 {
-    u8* e = func_001c0648(id);
-    if (func_001c09c0(id)) return;
+    u8* e = YS__BONUSLEVEL__find_entry(id);
+    if (YS__BONUSLEVEL__is_flag_set(id)) return;
     BL1c08* bl = &D_0032bb30;
     bl->count++;
     u32* bits = bl->bits;
@@ -132,8 +132,8 @@ void bonuslevel_up(u32 id)
 // 001c09c0 (from src/anon/auto200_999.cpp)
 namespace n001c09c0 {
 extern u8 D_0032f234 asm("D_0032f234");
-u32 func_001c09c0(u32 a0) asm("_Z13func_001c09c0j");
-u32 func_001c09c0(u32 a0) {
+u32 YS__BONUSLEVEL__is_flag_set(u32 a0) asm("_Z27YS__BONUSLEVEL__is_flag_setj");
+u32 YS__BONUSLEVEL__is_flag_set(u32 a0) {
     u32 idx = a0 >> 5;
     u32 *p = (u32 *)((u8 *)&D_0032f234 + (idx << 2));
     u32 bit = a0 & 31;
@@ -154,8 +154,8 @@ void sys_table_set_btlv(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001c0a00 (from src/anon/batch_w54.cpp)
 namespace n001c0a00 {
-void func_001c0ae0(void*) asm("func_001c0ae0");
-void func_001c0ca0(s32) asm("func_001c0ca0");
+void bonus_stats_accumulate(void*) asm("bonus_stats_accumulate");
+void entry12_by_index_cached(s32) asm("entry12_by_index_cached");
 extern u8 D_01d49368[] asm("D_01d49368");
 extern void* D_00351338 asm("D_00351338");
 extern s32 D_01d4937c asm("D_01d4937c");
@@ -163,7 +163,7 @@ extern u8 D_0032bae0 asm("D_0032bae0");
 void func_001c0a00(s32 a) asm("func_001c0a00");
 void func_001c0a00(s32 a) {
     if (a == 0) {
-        func_001c0ae0(D_01d49368);
+        bonus_stats_accumulate(D_01d49368);
         D_00351338 = D_01d49368;
         D_01d4937c = D_01d49368[D_0032bae0];
     } else {
@@ -175,14 +175,14 @@ void func_001c0a00(s32 a) {
         D_01d4937c = 1;
 
     }
-    func_001c0ca0(D_01d4937c);
+    entry12_by_index_cached(D_01d4937c);
 }
 } // n001c0a00
 
 // 001c0a80 (from src/anon/batch_w9.cpp)
 namespace n001c0a80 {
-void func_001c0a80(u8* p) asm("func_001c0a80");
-void func_001c0a80(u8* p) {
+void clear_bytes19(u8* p) asm("clear_bytes19");
+void clear_bytes19(u8* p) {
     s32 i;
     for (i = 0; i < 19; i++) p[i] = 0;
 }
@@ -299,12 +299,12 @@ struct E { u32 id; u32 f4; u8 data[24]; };
 struct Tbl { u32 f0; s32 n; E e[1]; };
 extern Tbl* D_01d49360 asm("D_01d49360");
 extern u32 D_0032f254[] asm("D_0032f254");
-void func_001c0a80(void*) asm("func_001c0a80");
+void clear_bytes19(void*) asm("clear_bytes19");
 void func_001c0ab0(void*, void*) asm("func_001c0ab0");
-void func_001c0ae0(void* o) asm("func_001c0ae0");
-void func_001c0ae0(void* o)
+void bonus_stats_accumulate(void* o) asm("bonus_stats_accumulate");
+void bonus_stats_accumulate(void* o)
 {
-    func_001c0a80(o);
+    clear_bytes19(o);
     E* e = D_01d49360->e;
     for (s32 i = 0; i < D_01d49360->n; i++, e++) {
         if (D_0032f254[e->id >> 5] & (1 << (e->id & 31))) func_001c0ab0(o, e->data);
@@ -478,9 +478,9 @@ u32 entry12_by_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 // 001c0ca0 (from src/anon/tiny_jal_wrappers.cpp)
 namespace n001c0ca0 {
 u32 entry12_by_index(u32, u32, u32, u32) asm("_Z16entry12_by_indexjjjj");
-u32 func_001c0ca0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c0ca0jjjj");
+u32 entry12_by_index_cached(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23entry12_by_index_cachedjjjj");
 extern u32 D_0035133c asm("D_0035133c");
-u32 func_001c0ca0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 entry12_by_index_cached(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = entry12_by_index(r4, r5, r6, r7);
     D_0035133c = r2;
@@ -880,7 +880,7 @@ struct W1789Node { u8 pad[0x24]; W1789Node* next; };
 struct W1789List { u8 pad[0xc]; W1789Node* head; u8 pad2[0x30 - 0x10]; W1789Ctx ctx; s32 count; };
 s32 YS__MASSEFFECT__exec(W1789Node*) asm("YS__MASSEFFECT__exec");
 void YS__MASSEFFECT__make_reference(W1789Node*, W1789Ctx*) asm("YS__MASSEFFECT__make_reference");
-void func_001c1890(W1789Node*) asm("func_001c1890");
+void YS__MASSEFFECT__ELEM__unlink_free(W1789Node*) asm("YS__MASSEFFECT__ELEM__unlink_free");
 void masseffect_set_reference_pos(W1789List*, s32) asm("masseffect_set_reference_pos");
 void YS__MASSEFFECT__MANAGER__exec(W1789List* l) asm("YS__MASSEFFECT__MANAGER__exec");
 void YS__MASSEFFECT__MANAGER__exec(W1789List* l) {
@@ -892,7 +892,7 @@ void YS__MASSEFFECT__MANAGER__exec(W1789List* l) {
         W1789Node* next = !it ? l->head : it->next;
         it = next;
         if (YS__MASSEFFECT__exec(n)) { YS__MASSEFFECT__make_reference(n, &c); l->count++; }
-        else if (n) func_001c1890(n);
+        else if (n) YS__MASSEFFECT__ELEM__unlink_free(n);
         n = next;
     }
     masseffect_set_reference_pos(l, l->count);
@@ -921,7 +921,7 @@ QM* kn__getProjection(s32) asm("kn__getProjection");
 Cam* kn__getCamera(s32) asm("kn__getCamera");
 s32 YS__MASSEFFECT__exec(ONode*) asm("YS__MASSEFFECT__exec");
 void YS__MASSEFFECT__link_zsort_list(ONode*, LList*, u8*, QM*) asm("YS__MASSEFFECT__link_zsort_list");
-void func_001c1890(ONode*) asm("func_001c1890");
+void YS__MASSEFFECT__ELEM__unlink_free(ONode*) asm("YS__MASSEFFECT__ELEM__unlink_free");
 void YS__MASSEFFECT__make_reference(s32, s32*) asm("YS__MASSEFFECT__make_reference");
 void masseffect_set_reference_pos(Mgr*, s32) asm("masseffect_set_reference_pos");
 void func_001c14e0(Mgr* g) asm("func_001c14e0");
@@ -948,7 +948,7 @@ void func_001c14e0(Mgr* g) {
             w += 12;
             g->n34++;
         } else if (p) {
-            func_001c1890(p);
+            YS__MASSEFFECT__ELEM__unlink_free(p);
         }
         p = cur;
     }
@@ -984,13 +984,13 @@ u32 func_001c16f0(u32* a0, u32* a1) {
 
 // 001c1708 (from src/anon/batch_w22.cpp)
 namespace n001c1708 {
-void func_001c1890(u8*) asm("func_001c1890");
+void YS__MASSEFFECT__ELEM__unlink_free(u8*) asm("YS__MASSEFFECT__ELEM__unlink_free");
 void YS__MASSEFFECT__MANAGER__clear(u8* p) asm("YS__MASSEFFECT__MANAGER__clear");
 void YS__MASSEFFECT__MANAGER__clear(u8* p) {
     u8* n = (u8*)((YsMassEffectU1c0*)p)->head;
     while (n) {
         u8* nx = (u8*)((YsMassEffectElemU1c0*)n)->next;
-        if (n) func_001c1890(n);
+        if (n) YS__MASSEFFECT__ELEM__unlink_free(n);
         n = nx;
     }
 }
@@ -1049,7 +1049,7 @@ namespace n001c1808 {
 struct LItem { u8 pad[12]; LItem* head; LItem* tail; u8 pad2[8]; LItem* owner; u32 pad3; LItem* next; };
 struct LItemList { LItem* head; LItem* tail; };
 struct NoTail { ~NoTail() {} };
-void func_001db8b8(void*, LItem*) asm("func_001db8b8");
+void index_pool_free(void*, LItem*) asm("index_pool_free");
 void YS__MASSEFFECT__dtor(LItem* n) asm("YS__MASSEFFECT__dtor");
 void YS__MASSEFFECT__dtor(LItem* n) {
     NoTail g;
@@ -1065,18 +1065,18 @@ void YS__MASSEFFECT__dtor(LItem* n) {
     }
     if (n == l->tail) l->tail = prev;
     n->next = 0;
-    func_001db8b8((u8*)n->owner + 20, n);
+    index_pool_free((u8*)n->owner + 20, n);
 }
 } // n001c1808
 
 // 001c1890 (from src/anon/batch_w23.cpp)
 namespace n001c1890 {
-void func_003208a8(void*, void*) asm("func_003208a8");
-u8 func_001db8b8(void*, void*) asm("func_001db8b8");
-s32 func_001c1890(u8* p) asm("func_001c1890");
-s32 func_001c1890(u8* p) {
-    func_003208a8(&((YsMassEffectElemU1c0*)p)->owner->head, p);
-    return func_001db8b8(((YsMassEffectElemU1c0*)p)->owner->field_14, p);
+void list_unlink_off36(void*, void*) asm("list_unlink_off36");
+u8 index_pool_free(void*, void*) asm("index_pool_free");
+s32 YS__MASSEFFECT__ELEM__unlink_free(u8* p) asm("YS__MASSEFFECT__ELEM__unlink_free");
+s32 YS__MASSEFFECT__ELEM__unlink_free(u8* p) {
+    list_unlink_off36(&((YsMassEffectElemU1c0*)p)->owner->head, p);
+    return index_pool_free(((YsMassEffectElemU1c0*)p)->owner->field_14, p);
 }
 } // n001c1890
 
@@ -1553,8 +1553,8 @@ void* func_001de168b(void*, void*, s32, s32, s32, s32) asm("ryj__PAX__start");
 void to_1e34e0_field28(void*, void*) asm("to_1e34e0_field28");
 void* func_001050d8(u32) asm("func_001050d8");
 void YS__MASSEFFECT__MANAGER__MANAGER(void*, void*, void*, void*, void*) asm("YS__MASSEFFECT__MANAGER__MANAGER");
-void func_001c23a8(u8* p, void* a1, void* a2, void* a3, void* t0, void* t1, void* t2) asm("func_001c23a8");
-void func_001c23a8(u8* p, void* a1, void* a2, void* a3, void* t0, void* t1, void* t2) {
+void YS__MASSOBJ__MASSOBJ_base(u8* p, void* a1, void* a2, void* a3, void* t0, void* t1, void* t2) asm("YS__MASSOBJ__MASSOBJ_base");
+void YS__MASSOBJ__MASSOBJ_base(u8* p, void* a1, void* a2, void* a3, void* t0, void* t1, void* t2) {
     YS__STDOBJ__STDOBJ_base(p, a1, 4, D_01d49520, 0.0f);
     *(u32*)p = (u32)D_00351408;
     ((YsObjU1c0*)p)->flags_588 |= 0x100000;
@@ -1702,13 +1702,13 @@ void* YS__CROWD_M_EX660__Create(u8*) asm("YS__CROWD_M_EX660__Create");
 void* YS__CROWD_M_EX760__Create(u8*) asm("YS__CROWD_M_EX760__Create");
 void* YS__CROWD_EVENT__Create(u8*) asm("YS__CROWD_EVENT__Create");
 void* YS__CROWD_N_MU060__Create(u8*) asm("YS__CROWD_N_MU060__Create");
-void func_001c7bc8(void*, u8*) asm("func_001c7bc8");
-void func_001cc048(void*, u8*) asm("func_001cc048");
+void YS__PRIZE_MU__PRIZE_MU(void*, u8*) asm("YS__PRIZE_MU__PRIZE_MU");
+void YS__PRIZE_CA__PRIZE_CA(void*, u8*) asm("YS__PRIZE_CA__PRIZE_CA");
 void func_001ca678(void*, u8*) asm("func_001ca678");
-void func_001cce38(void*, u8*) asm("func_001cce38");
+void YS__PRIZE_TT__PRIZE_TT(void*, u8*) asm("YS__PRIZE_TT__PRIZE_TT");
 void YS__PRIZE_PO__PRIZE_PO(void*, u8*) asm("YS__PRIZE_PO__PRIZE_PO");
 void YS__PRIZE_HE__PRIZE_HE(void*, u8*) asm("YS__PRIZE_HE__PRIZE_HE");
-void func_001d7458(void*, u8*) asm("func_001d7458");
+void YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(void*, u8*) asm("YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM");
 void func_001da1d8(void*, u8*) asm("func_001da1d8");
 void* YS__MASSOBJ__Create(u8* d) asm("YS__MASSOBJ__Create");
 void* YS__MASSOBJ__Create(u8* d) {
@@ -1716,13 +1716,13 @@ void* YS__MASSOBJ__Create(u8* d) {
     switch (d[5]) {
     case 2: return YS__CROWD_M_EX660__Create(d);
     case 3: return YS__CROWD_M_EX760__Create(d);
-    case 4: { void* p = func_001050d8_x9233(2560); func_001c7bc8(p, d); return p; }
-    case 6: { void* p = func_001050d8_x9233(2560); func_001cc048(p, d); return p; }
+    case 4: { void* p = func_001050d8_x9233(2560); YS__PRIZE_MU__PRIZE_MU(p, d); return p; }
+    case 6: { void* p = func_001050d8_x9233(2560); YS__PRIZE_CA__PRIZE_CA(p, d); return p; }
     case 7: { void* p = func_001050d8_x9233(2560); func_001ca678(p, d); return p; }
-    case 8: { void* p = func_001050d8_x9233(2560); func_001cce38(p, d); return p; }
+    case 8: { void* p = func_001050d8_x9233(2560); YS__PRIZE_TT__PRIZE_TT(p, d); return p; }
     case 9: { void* p = func_001050d8_x9233(2560); YS__PRIZE_PO__PRIZE_PO(p, d); return p; }
     case 12: { void* p = func_001050d8_x9233(2560); YS__PRIZE_HE__PRIZE_HE(p, d); return p; }
-    case 13: { void* p = func_001050d8_x9233(2560); func_001d7458(p, d); return p; }
+    case 13: { void* p = func_001050d8_x9233(2560); YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(p, d); return p; }
     case 10: case 11: case 14: return YS__CROWD_EVENT__Create(d);
     case 15: return YS__CROWD_N_MU060__Create(d);
     case 16: { void* p = func_001050d8_x9233(2560); func_001da1d8(p, d); return p; }
@@ -1803,8 +1803,8 @@ s32 YS__MASSOBJ__APPEAR_ITER__exec(G* g, V4* o, u8 jit) {
 namespace n001c2ad8 {
 struct F4_w1670 { f32 a, b, c, d; };
 extern F4_w1670 D_01d49520 asm("D_01d49520");
-void wtarget_001c2ad8(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001c2ad8jjjj");
-void wtarget_001c2ad8(u32 a, u32 b, u32, u32) {
+void unit_001c0638__static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z35unit_001c0638__static_init_destructjjjj");
+void unit_001c0638__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         f32 z = 0.0f, o = 1.0f;
         D_01d49520.a = z;
@@ -1817,18 +1817,18 @@ void wtarget_001c2ad8(u32 a, u32 b, u32, u32) {
 
 // 001c2b18 (from src/anon/tiny_wrappers_more.cpp)
 namespace n001c2b18 {
-u32 func_001c2ad8(u32, u32, u32, u32) asm("_Z13func_001c2ad8jjjj");
+u32 unit_001c0638__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001c0638__static_init_destructjjjj");
 u32 unit_001c0638__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_001c0638__static_initjjjj");
 u32 unit_001c0638__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001c2ad8(0x00000001u, 0x0000ffffu, a2, a3);
+    return unit_001c0638__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 } // n001c2b18
 
 // 001c2b38 (gap, _GLOBAL__D_ stub)
 namespace n001c2b38 {
-u32 func_001c2ad8(u32, u32, u32, u32) asm("_Z13func_001c2ad8jjjj");
+u32 unit_001c0638__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001c0638__static_init_destructjjjj");
 u32 func_001c2b38(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001c2b38");
 u32 func_001c2b38(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001c2ad8(0, 0x0000ffffu, a2, a3);
+    return unit_001c0638__static_init_destruct(0, 0x0000ffffu, a2, a3);
 }
 } // n001c2b38

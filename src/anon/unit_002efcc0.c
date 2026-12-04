@@ -2,7 +2,7 @@
 
 /* Backwards LZ-style decompressor, in place: the stream ends with a key byte
    (after zero padding) and is read from the end towards buf. */
-void func_002efcc0(u8 *buf, int outsize, int insize)
+void lz_decompress_backward(u8 *buf, int outsize, int insize)
 {
     u8 *src = buf + insize;
     u8 *dst;

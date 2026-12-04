@@ -54,11 +54,11 @@ u32 kn__Genie__Genie(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 
 // ---- 00119c88 from src/anon/batch_w7.cpp
 namespace n00119c88 {
-u32 func_001c8cd8(void) asm("func_001c8cd8");
+u32 YS__SUMMON__get_current_tink_msg(void) asm("YS__SUMMON__get_current_tink_msg");
 void kn__Genie__changeForm(u32, u32) asm("kn__Genie__changeForm");
 void func_00119c88(u32 a0) asm("func_00119c88");
 void func_00119c88(u32 a0) {
-    kn__Genie__changeForm(a0, func_001c8cd8());
+    kn__Genie__changeForm(a0, YS__SUMMON__get_current_tink_msg());
 }
 }  // namespace n00119c88
 
@@ -154,7 +154,7 @@ struct E6 { s16 a, b, c; };
 extern E6 D_00347770[6] asm("D_00347770");
 void func_00194108(u32, s16) asm("func_00194108");
 void func_001940f0(u32, s16) asm("func_001940f0");
-void func_001c8cf8(s32) asm("func_001c8cf8");
+void YS__SUMMON__set_tink_id(s32) asm("YS__SUMMON__set_tink_id");
 void kn__Genie__changeForm(u8* p, s32 v) asm("kn__Genie__changeForm");
 void kn__Genie__changeForm(u8* p, s32 v)
 {
@@ -163,7 +163,7 @@ void kn__Genie__changeForm(u8* p, s32 v)
     for (i = 0; i < 6; i++) func_00194108(*(u32*)(p + 4), D_00347770[i].c);
     for (i = 0; i < 6; i++)
         if (*(s32*)(p + 20) == D_00347770[i].a) { func_001940f0(*(u32*)(p + 4), D_00347770[i].c); break; }
-    func_001c8cf8(i + 1);
+    YS__SUMMON__set_tink_id(i + 1);
 }
 }  // namespace n00119e60
 

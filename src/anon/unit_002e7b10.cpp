@@ -723,11 +723,11 @@ void gap_002e84a8(u32* v) { YS__OBJ__StopEndAll(v[0]); }
 
 // 002e84c0 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002e84c0 {
-u32 func_0016c5b8(u32, u32, u32, u32) asm("_Z13func_0016c5b8jjjj");
+u32 YS__OBJ__StopAllByType(u32, u32, u32, u32) asm("_Z22YS__OBJ__StopAllByTypejjjj");
 /*TARGET 002e84c0*/
 u32 func_002e84c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e84c0jjjj");
 u32 func_002e84c0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0016c5b8(((u32)(*(u32*)((u32)(a0) + 0u))), ((u32)(*(u32*)((u32)(a0) + 4u))), a2, a3);
+    return YS__OBJ__StopAllByType(((u32)(*(u32*)((u32)(a0) + 0u))), ((u32)(*(u32*)((u32)(a0) + 4u))), a2, a3);
 }
 }  // namespace n002e84c0
 

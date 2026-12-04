@@ -390,7 +390,7 @@ void dk__GAUGE_PLAYER__updateMP(void*) asm("dk__GAUGE_PLAYER__updateMP");
 s32 func_00157100(void*) asm("func_00157100");
 void dk__GAUGE_PLAYER__summonStart(void*) asm("dk__GAUGE_PLAYER__summonStart");
 s32 func_00157130(void*) asm("func_00157130");
-void func_001574d8(void*) asm("func_001574d8");
+void dk__GAUGE_PLAYER__resetSummonFace(void*) asm("dk__GAUGE_PLAYER__resetSummonFace");
 void dk__GAUGE_PLAYER__returnNormal(void*) asm("dk__GAUGE_PLAYER__returnNormal");
 s32 func_001570a0(void*) asm("func_001570a0");
 void func_00157068(void*) asm("func_00157068");
@@ -410,7 +410,7 @@ void func_00157f08(u8* p) {
     if (func_00157100(p)) {
         dk__GAUGE_PLAYER__summonStart(p);
     } else if (func_00157130(p)) {
-        func_001574d8(p);
+        dk__GAUGE_PLAYER__resetSummonFace(p);
         dk__GAUGE_PLAYER__returnNormal(p);
     } else if (func_001570a0(p)) {
         func_00157068(p);

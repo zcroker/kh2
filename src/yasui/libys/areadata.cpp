@@ -392,7 +392,7 @@ namespace g7 {
 struct T182280 { u8 pad_0x0[0x34]; u8 field_34[0x14]; s32 a; s32 b; s32 c; u32 flags; };
 typedef char check_T182280_field_34[(offsetof(T182280, field_34) == 0x34) ? 1 : -1];
 typedef char check_T182280_a[(offsetof(T182280, a) == 0x48) ? 1 : -1];
-T182280* func_00198c28(s32, s32) asm("func_00198c28");
+T182280* signal_hook_get_or_add(s32, s32) asm("signal_hook_get_or_add");
 void func_00198e50(T182280*, u32, s32) asm("func_00198e50");
 void func_0019ef90_x8227(void*, u8*) asm("func_0019ef90");
 void func_00198e40(T182280*, s32) asm("func_00198e40");
@@ -402,7 +402,7 @@ void func_00198e60(T182280*, s32, u8*) asm("func_00198e60");
 void YS__AREADATA__SETINDEX__signal_hook(void* unused, u8* p) asm("YS__AREADATA__SETINDEX__signal_hook");
 void YS__AREADATA__SETINDEX__signal_hook(void* unused, u8* p) {
     u8* end = p + ((AreaUnitSetCode*)p)->n * 4 + 4;
-    T182280* o = func_00198c28(((AreaUnitSetCode*)p)->id0, ((AreaUnitSetCode*)p)->id1);
+    T182280* o = signal_hook_get_or_add(((AreaUnitSetCode*)p)->id0, ((AreaUnitSetCode*)p)->id1);
     p += 8;
     while (p < end) {
         switch (((AreaUnitSubCode*)p)->op) {
@@ -476,7 +476,7 @@ extern const char D_0036c880[] asm("D_0036c880");
 extern const char D_0036c888[] asm("D_0036c888");
 extern u8 D_0034f250[] asm("D_0034f250");
 extern u8 D_0034fa78[] asm("D_0034fa78");
-void func_00182df0(void) asm("func_00182df0");
+void YS__UNIT__ClearPlayer(void) asm("YS__UNIT__ClearPlayer");
 BarEntry* bar_find_named(u32, s32, u32, s32) asm("bar_find_named");  // find_entry16_by_half_word
 void chunk_find(u32, u16) asm("chunk_find");
 void YS__HISTORY__next(void*, s32) asm("YS__HISTORY__next");
@@ -502,7 +502,7 @@ void YS__AREADATA__InitSet(u16* p)
     D_01c60548 = 0;
     D_01c60550 = 0;
     D_01c60558 = 0;
-    func_00182df0();
+    YS__UNIT__ClearPlayer();
     if ((e = bar_find_named(D_0034ecf4, 13, FCC_3d0(D_0036c878), 0)) != 0) { u32 v = e->data; chunk_find(v, p[0]); }
     if ((e = bar_find_named(D_0034ecf4, 13, FCC_3d0(D_0036c880), 0)) != 0) { u32 v = e->data; chunk_find(v, p[1]); }
     if ((e = bar_find_named(D_0034ecf4, 13, FCC_3d0(D_0036c888), 0)) != 0) { u32 v = e->data; chunk_find(v, p[2]); }

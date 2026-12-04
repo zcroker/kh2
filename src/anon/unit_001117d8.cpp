@@ -201,10 +201,10 @@ s32 func_00111d60() {
 namespace n00111d98 {
 /* 00111d98: look up a non-zero table entry after the matched one. */
 extern void* D_00341708[] asm("D_00341708");
-void* wtarget_00111d98(void* a, u32 b, u32 c, u32 d) asm("_Z16wtarget_00111d98jjjj");
+void* kn__Friend__getOtherPartyMember(void* a, u32 b, u32 c, u32 d) asm("_Z31kn__Friend__getOtherPartyMemberjjjj");
 /*TARGET 00111d98*/
-void* wtarget_00111d98(void* a, u32 b, u32 c, u32 d) asm("_Z16wtarget_00111d98jjjj");
-void* wtarget_00111d98(void* a, u32 b, u32 c, u32 d) {
+void* kn__Friend__getOtherPartyMember(void* a, u32 b, u32 c, u32 d) asm("_Z31kn__Friend__getOtherPartyMemberjjjj");
+void* kn__Friend__getOtherPartyMember(void* a, u32 b, u32 c, u32 d) {
     s32 i, j;
     for (i = 0; i < 3; i++) {
         if (i != 0 && D_00341708[i] == a) {
@@ -220,7 +220,7 @@ void* wtarget_00111d98(void* a, u32 b, u32 c, u32 d) {
 
 // 00111e20 (was src/naka/libkn/friend.cpp)
 namespace kn { // method 00111e20
-extern u32 Friend_getPartner_raw(u32) asm("_Z16wtarget_00111d98jjjj");
+extern u32 Friend_getPartner_raw(u32) asm("_Z31kn__Friend__getOtherPartyMemberjjjj");
 class Friend;
 /*TARGET 00111e20*/
 u32 Friend::getPartner() { return Friend_getPartner_raw((u32)this); }
@@ -398,11 +398,11 @@ extern s32 D_003417cc asm("D_003417cc");
 extern f32 D_003417c8 asm("D_003417c8");
 extern f32 D_00349e10 asm("D_00349e10");
 u8 func_001917c0() asm("func_001917c0");
-void func_001127b0() asm("func_001127b0");
+void friend_obj_list_clear() asm("friend_obj_list_clear");
 void func_001122a0() asm("func_001122a0");
 void func_001122a0() {
     u8 v = func_001917c0();
-    if (D_00341700 && !v) func_001127b0();
+    if (D_00341700 && !v) friend_obj_list_clear();
     D_00341700 = v;
     u8* q = D_00341708[0];
     if (q == 0 || D_003417d0 != ((FdObj*)q)->field_154) {
@@ -451,7 +451,7 @@ u8* func_00102c80(void) asm("func_00102c80");
 void kn__Friend__pre_friend_proc(void) asm("kn__Friend__pre_friend_proc");
 void func_001122a0(void) asm("func_001122a0");
 void kn__Friend__effect_observer_proc(void) asm("kn__Friend__effect_observer_proc");
-void func_001127b0(void) asm("func_001127b0");
+void friend_obj_list_clear(void) asm("friend_obj_list_clear");
 void func_00190128(void*) asm("func_00190128");
 void kn__ObjObserver__Init(void) asm("kn__ObjObserver__Init");
 void kn__EffectObserver__Init(void) asm("kn__EffectObserver__Init");
@@ -476,7 +476,7 @@ void kn__Friend__Init(void) {
     }
     D_00341700 = 0;
     D_00341780 = 2;
-    func_001127b0();
+    friend_obj_list_clear();
     func_00190128(D_003417b0);
     kn__ObjObserver__Init();
     kn__EffectObserver__Init();
@@ -505,7 +505,7 @@ u32 kn__Friend__setWarpLevel(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; 
 
 // 001124f8 (was src/anon/batch_w47.cpp)
 namespace n001124f8 {
-void wtarget_001124f8(u32, u32, u32, u32) asm("_Z16wtarget_001124f8jjjj");
+void kn__Friend__resetGlobals(u32, u32, u32, u32) asm("_Z24kn__Friend__resetGlobalsjjjj");
 extern u8 D_00341700 asm("D_00341700");
 extern u8 D_003a9040[] asm("D_003a9040");
 extern u16 D_0032bae0 asm("D_0032bae0");
@@ -514,10 +514,10 @@ extern s32 D_003417d0 asm("D_003417d0");
 extern s32 D_003417c4 asm("D_003417c4");
 extern s32 D_003417c8 asm("D_003417c8");
 void func_0010b550(void*) asm("func_0010b550");
-void func_001127b0(void) asm("func_001127b0");
+void friend_obj_list_clear(void) asm("friend_obj_list_clear");
 /*TARGET 001124f8*/
-void wtarget_001124f8(u32, u32, u32, u32) asm("_Z16wtarget_001124f8jjjj");
-void wtarget_001124f8(u32, u32, u32, u32) {
+void kn__Friend__resetGlobals(u32, u32, u32, u32) asm("_Z24kn__Friend__resetGlobalsjjjj");
+void kn__Friend__resetGlobals(u32, u32, u32, u32) {
     D_00341700 = 0;
     func_0010b550(D_003a9040);
     if (D_0032bae0 == 2056 || D_0032bae0 == 781) D_00341780 = 1;
@@ -525,7 +525,7 @@ void wtarget_001124f8(u32, u32, u32, u32) {
     D_003417d0 = -1;
     D_003417c4 = 0;
     D_003417c8 = 0;
-    func_001127b0();
+    friend_obj_list_clear();
 }
 }  // namespace n001124f8
 
@@ -556,8 +556,8 @@ u32 func_00112570(u32 a0) {
 namespace n001125b8 {
 u32 func_00112570(u32, u32, u32, u32) asm("_Z13func_00112570jjjj");
 /*TARGET 001125b8*/
-u32 func_001125b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001125b8jjjj");
-u32 func_001125b8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn__Friend__getSaveRamByte0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27kn__Friend__getSaveRamByte0jjjj");
+u32 kn__Friend__getSaveRamByte0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = func_00112570(r4, r5, r6, r7);
     r2 = (u32)(*(u8*)((u32)r2 + (s32)(0)));
@@ -693,17 +693,17 @@ u32 kn__Friend__callFromScript(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001127a0 {
 /*TARGET 001127a0*/
 // 00104200: moved to src/common/gumibattle.cpp
-u8* func_001127a0(u8* p) asm("func_001127a0");
+u8* kn__Friend__getFieldBe0(u8* p) asm("kn__Friend__getFieldBe0");
 // 00104200: moved to src/common/gumibattle.cpp
-u8* func_001127a0(u8* p) { return ((FdObj*)p)->field_be0; }
+u8* kn__Friend__getFieldBe0(u8* p) { return ((FdObj*)p)->field_be0; }
 }  // namespace n001127a0
 
 // 001127b0 (was src/anon/tiny.cpp)
 namespace n001127b0 {
 extern u32 D_003417a8[2] asm("D_003417a8");
 /*TARGET 001127b0*/
-void func_001127b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001127b0jjjj");
-void func_001127b0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void friend_obj_list_clear(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21friend_obj_list_clearjjjj");
+void friend_obj_list_clear(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_003417a8[0] = 0u;
 }
 }  // namespace n001127b0
@@ -850,8 +850,8 @@ u32 func_00112c18() { return D_003417c4; }
 namespace n00112c28 {
 extern u32 D_003417c8 asm("D_003417c8");
 /*TARGET 00112c28*/
-f32 func_00112c28(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00112c28jjjj");
-f32 func_00112c28(u32 a0, u32 a1, u32 a2, u32 a3) {
+f32 friend_get_global_3417c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24friend_get_global_3417c8jjjj");
+f32 friend_get_global_3417c8(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -864,8 +864,8 @@ f32 func_00112c28(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00112c38 {
 extern u32 D_003417cc asm("D_003417cc");
 /*TARGET 00112c38*/
-f32 func_00112c38(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00112c38jjjj");
-f32 func_00112c38(u32 a0, u32 a1, u32 a2, u32 a3) {
+f32 friend_get_global_3417cc(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24friend_get_global_3417ccjjjj");
+f32 friend_get_global_3417cc(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -878,8 +878,8 @@ f32 func_00112c38(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00112c48 {
 extern u32 D_003417d0[12] asm("D_003417d0");
 /*TARGET 00112c48*/
-u32 func_00112c48(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00112c48jjjj");
-u32 func_00112c48(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 friend_get_global_3417d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24friend_get_global_3417d0jjjj");
+u32 friend_get_global_3417d0(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -898,8 +898,8 @@ void kn__Friend__startLeave(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (
 // 00112c70 (was src/anon/batch_w1666.cpp)
 namespace n00112c70 {
 /*TARGET 00112c70*/
-u32 func_00112c70(u8* p) asm("func_00112c70");
-u32 func_00112c70(u8* p) { return ((s32)((FdObj*)p)->flags >> 30) & 1; }
+u32 kn__Friend__isStartLeave(u8* p) asm("kn__Friend__isStartLeave");
+u32 kn__Friend__isStartLeave(u8* p) { return ((s32)((FdObj*)p)->flags >> 30) & 1; }
 }  // namespace n00112c70
 
 // 00112c80 (was src/anon/tiny_auto80_queue.cpp)
@@ -1157,8 +1157,8 @@ s32 kn__Friend__strike(V2040* pos, Ent2040** pe, Ctx2040* ctx, s32 id) {
 // 001132d8 (was src/anon/auto80_199_queue.cpp)
 namespace n001132d8 {
 /*TARGET 001132d8*/
-void func_001132d8(u32 a0, u32 a1, u32 a2) asm("_Z13func_001132d8jjj");
-void func_001132d8(u32 a0, u32 a1, u32 a2) {
+void kn__Friend__strikeTarget(u32 a0, u32 a1, u32 a2) asm("_Z24kn__Friend__strikeTargetjjj");
+void kn__Friend__strikeTarget(u32 a0, u32 a1, u32 a2) {
     u32 s0 = a1;
     u32 s1 = a0;
     u32 s2 = a2;
@@ -1215,15 +1215,15 @@ void kn__Friend__enableFollowEnemy(u8* p) { ((FdObj*)p)->flags &= ~0x1000; }
 // 00113420 (was src/anon/batch_w1666.cpp)
 namespace n00113420 {
 /*TARGET 00113420*/
-void func_00113420(u8* p) asm("func_00113420");
-void func_00113420(u8* p) { ((FdObj*)p)->flags |= 0x20000; }
+void kn__Friend__setFlag20000(u8* p) asm("kn__Friend__setFlag20000");
+void kn__Friend__setFlag20000(u8* p) { ((FdObj*)p)->flags |= 0x20000; }
 }  // namespace n00113420
 
 // 00113438 (was src/anon/batch_w1667.cpp)
 namespace n00113438 {
 /*TARGET 00113438*/
-void func_00113438(u8* p) asm("func_00113438");
-void func_00113438(u8* p) { ((FdObj*)p)->flags &= ~0x20000; }
+void kn__Friend__clearFlag20000(u8* p) asm("kn__Friend__clearFlag20000");
+void kn__Friend__clearFlag20000(u8* p) { ((FdObj*)p)->flags &= ~0x20000; }
 }  // namespace n00113438
 
 // 00113450 (was src/anon/tiny_auto80.cpp)

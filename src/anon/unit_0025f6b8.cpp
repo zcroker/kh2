@@ -1059,7 +1059,7 @@ void Tz__CmItem__CtrlItemUseParty(void) {
 // 002615b0 (was src/anon/batch_w1580_g.cpp)
 namespace n002615b0 {
 s32 func_00192048(s32) asm("func_00192048");
-void func_00192e50(s32, s32, s32, s32, s32) asm("func_00192e50");
+void message_format(s32, s32, s32, s32, s32) asm("message_format");
 s32 func_002570a0(s32) asm("func_002570a0");
 void Tz__CmTop__SetupWarningConfirm(s32) asm("Tz__CmTop__SetupWarningConfirm");
 void Tz__CmTop__SetupWarningWin_2(s32, s32) asm("Tz__CmTop__SetupWarningWin_2");
@@ -1076,7 +1076,7 @@ void Tz__CmItem__SetupItemUseWarning(void) {
     s32 b = func_00192048(Tz__CmComm__GetItemIconMsgId(p[2]));
     s32 c = func_00192048(*(u16*)(p + 8));
     base += 0xB290;
-    func_00192e50(a, base, 0xC0, b, c);
+    message_format(a, base, 0xC0, b, c);
     Tz__CmTop__SetupWarningWin_2(base, 0);
     Tz__CmTop__SetupWarningConfirm(0);
     func_00287cc0(0);
@@ -1160,7 +1160,7 @@ void Tz__CmItem__CtrlItemUseWarning() {
 // 00261820 (was src/anon/batch_w1580_g.cpp)
 namespace n00261820 {
 s32 func_00192048(s32) asm("func_00192048");
-void func_00192e50(s32, s32, s32, s32, s32) asm("func_00192e50");
+void message_format(s32, s32, s32, s32, s32) asm("message_format");
 s32 func_002570a0(s32) asm("func_002570a0");
 void Tz__CmTop__SetupWarningConfirm(s32) asm("Tz__CmTop__SetupWarningConfirm");
 void Tz__CmTop__SetupWarningWin_2(s32, s32) asm("Tz__CmTop__SetupWarningWin_2");
@@ -1177,7 +1177,7 @@ void Tz__CmItem__SetupItemDumpConfirm(void) {
     s32 b = func_00192048(Tz__CmComm__GetItemIconMsgId(p[2]));
     s32 c = func_00192048(*(u16*)(p + 8));
     base += 0xB290;
-    func_00192e50(a, base, 0xC0, b, c);
+    message_format(a, base, 0xC0, b, c);
     Tz__CmTop__SetupWarningWin_2(base, 0);
     Tz__CmTop__SetupWarningConfirm(1);
     func_00287cc0(0);

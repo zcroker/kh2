@@ -14,7 +14,7 @@ struct SaveHeader2efbb8 {
 
 extern "C" {
 
-u16 func_002efbb8(void) {
+u16 save_region_code(void) {
     u16 r = 0x5355;
     switch (REGION_Get()) {
     case 2: break;
@@ -26,7 +26,7 @@ u16 func_002efbb8(void) {
 
 s32 func_002efc10(SaveHeader2efbb8* h) {
     s32 r = 0;
-    if (h->magic == 0x004d4f43 && h->region == func_002efbb8())
+    if (h->magic == 0x004d4f43 && h->region == save_region_code())
         r = h->version == 1;
     return r;
 }

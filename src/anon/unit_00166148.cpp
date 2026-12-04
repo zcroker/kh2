@@ -1,4 +1,4 @@
-/* func_00166148: uploads a texture (two halves when size > 32767) and its CLUT, returns the TEX0 value. Row needs -fno-strict-aliasing: the texture parameters are plain locals that reload spills, and without strict aliasing their stack slots conflict with the header loads in sched2. cpsm is a named zero so the 1<<61 term stays outermost in the OR tree. */
+/* dk__Tim2__loadImage: uploads a texture (two halves when size > 32767) and its CLUT, returns the TEX0 value. Row needs -fno-strict-aliasing: the texture parameters are plain locals that reload spills, and without strict aliasing their stack slots conflict with the header loads in sched2. cpsm is a named zero so the 1<<61 term stays outermost in the OR tree. */
 #include "../common/types.h"
 extern "C" {
 struct LoadImage166148 { u8 data[96]; };
@@ -8,7 +8,7 @@ s32 ceil_log2(u16);
 s32 sceGsSetDefLoadImage(LoadImage166148*, s16, s16, s16, s16, s16, s16, s16);
 void func_003058a0(s32);
 s32 sceGsExecLoadImage(LoadImage166148*, void*);
-u64 func_00166148(u8* img, s32 tbp, s32 cbp)
+u64 dk__Tim2__loadImage(u8* img, s32 tbp, s32 cbp)
 {
     u8* pix; s32 tcc, psm, tbw, tw, th;
     s32 xpsm; s32 cpsm = 0; u8* data;

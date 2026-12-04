@@ -129,8 +129,8 @@ u32 ssl_clear_bank(u32 a, u32 b) { return ssl_send_command(3, 6, b, a); }
 namespace n002b6b24 {
 s32 ssl_send_command(s32, s32, u32, u32, u32, u32, u32) asm("ssl_send_command");
 /*TARGET 002b6b24*/
-s32 func_002b6b24(u32 a, u32 b, u32 c, u32 d, u32 e) asm("func_002b6b24");
-s32 func_002b6b24(u32 a, u32 b, u32 c, u32 d, u32 e) {
+s32 ssl_cmd7(u32 a, u32 b, u32 c, u32 d, u32 e) asm("ssl_cmd7");
+s32 ssl_cmd7(u32 a, u32 b, u32 c, u32 d, u32 e) {
     return ssl_send_command(6, 7, a, b, c, d, e);
 }
 }  // namespace n002b6b24
@@ -138,26 +138,26 @@ s32 func_002b6b24(u32 a, u32 b, u32 c, u32 d, u32 e) {
 // 002b6b84 (was src/anon/batch_w208_O0.cpp)
 namespace n002b6b84 {
 extern void* ssl_send_command(int, int, void*) asm("ssl_send_command");
-void* func_002b6b84(void*) asm("_Z13func_002b6b84Pv");
+void* ssl_set_reverb_depth(void*) asm("_Z20ssl_set_reverb_depthPv");
 /*TARGET 002b6b84*/
-void* func_002b6b84(void* a) asm("_Z13func_002b6b84Pv");
-void* func_002b6b84(void* a) { return ssl_send_command(2, 8, a); }
+void* ssl_set_reverb_depth(void* a) asm("_Z20ssl_set_reverb_depthPv");
+void* ssl_set_reverb_depth(void* a) { return ssl_send_command(2, 8, a); }
 }  // namespace n002b6b84
 
 // 002b6bc4 (was src/anon/batch_w206_O0.cpp)
 namespace n002b6bc4 {
 s32 ssl_send_command(s32, s32, s32) asm("ssl_send_command");
 /*TARGET 002b6bc4*/
-s32 func_002b6bc4(s32 a) asm("func_002b6bc4");
-s32 func_002b6bc4(s32 a) { return ssl_send_command(2, 9, a); }
+s32 ssl_set_output_mode(s32 a) asm("ssl_set_output_mode");
+s32 ssl_set_output_mode(s32 a) { return ssl_send_command(2, 9, a); }
 }  // namespace n002b6bc4
 
 // 002b6c04 (was src/anon/batch_w208_O0.cpp)
 namespace n002b6c04 {
 extern void* ssl_send_command(int, int, void*) asm("ssl_send_command");
 /*TARGET 002b6c04*/
-void* func_002b6c04(void* a) asm("func_002b6c04");
-void* func_002b6c04(void* a) { return ssl_send_command(2, 10, a); }
+void* ssl_cmd10(void* a) asm("ssl_cmd10");
+void* ssl_cmd10(void* a) { return ssl_send_command(2, 10, a); }
 }  // namespace n002b6c04
 
 // 002b6c44, 002b6d34, 002b6e24 (were whole asm: src/anon/asm_002b6c44.s, asm_002b6d34.s, asm_002b6e24.s)
@@ -169,7 +169,7 @@ namespace n002b6c44 {
 extern "C" void printf(const char*, ...);
 extern s32 D_0032b920 asm("D_0032b920");
 s32 ssl_send_command(s32, ...) asm("ssl_send_command");
-void func_002b6550(char*, s32) asm("func_002b6550");
+void hex_dump(char*, s32) asm("hex_dump");
 void ssl_clear_bank(s32, u32) asm("ssl_clear_bank");
 void w_002b7078(u32) asm("_Z12ssl_bgm_stopjjjj");
 void ssl_se_stop(u32, s32, s32) asm("ssl_se_stop");
@@ -181,7 +181,7 @@ struct Hd { char a; char b; };
         printf("\x1b[44m%06d:\x1b[0m", D_0032b920); \
         printf(msg); \
         { register char* p asm("$4"); p = gp - 7480; red: printf(p); } \
-        func_002b6550((char*)(s), 8); \
+        hex_dump((char*)(s), 8); \
         { register char* p asm("$4"); p = gp - 7472; reset: printf(p); } \
     }
 

@@ -191,7 +191,7 @@ namespace n00242740 {
 s32 func_00197920(void) asm("func_00197920");
 void SOUND__pushState10(s32) asm("SOUND__pushState10");
 s32 func_002ef7b8(void) asm("func_002ef7b8");
-void func_002bd680(void) asm("func_002bd680");
+void Tz__MenuSound__SetPauseImpl(void) asm("Tz__MenuSound__SetPauseImpl");
 /*TARGET 00242740*/
 void Tz__MenuSound__SetPause(s32 a) asm("Tz__MenuSound__SetPause");
 void Tz__MenuSound__SetPause(s32 a)
@@ -200,7 +200,7 @@ void Tz__MenuSound__SetPause(s32 a)
         a = func_00197920() ? 1 : 2;
     }
     SOUND__pushState10(a);
-    if (func_002ef7b8()) func_002bd680();
+    if (func_002ef7b8()) Tz__MenuSound__SetPauseImpl();
 }
 }  // namespace n00242740
 
@@ -306,7 +306,7 @@ s32 func_00242a00() asm("func_00242a00");
 void YI__VIBRATION__Enable() asm("YI__VIBRATION__Enable");
 void YI__VIBRATION__Disable() asm("YI__VIBRATION__Disable");
 s32 func_00242a68() asm("func_00242a68");
-void func_002b6bc4(s32) asm("func_002b6bc4");
+void ssl_set_output_mode(s32) asm("ssl_set_output_mode");
 /*TARGET 00242908*/
 // 0x00288f60: definition moved into src/anon/unit_00288b00.cpp
 
@@ -322,7 +322,7 @@ void func_00242908() {
     case 1:
     default: a = 1; break;
     }
-    func_002b6bc4(a);
+    ssl_set_output_mode(a);
 }
 }  // namespace n00242908
 
@@ -1836,7 +1836,7 @@ void memset(void*, s32, u32) asm("memset");
 u32 func_002891e8(u32) asm("func_002891e8");
 s32 func_00244ee8(u32) asm("func_00244ee8");
 void func_00139858(s32) asm("func_00139858");
-void func_001398d0(s32) asm("func_001398d0");
+void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
 u8* func_001d56c8(s32) asm("func_001d56c8");
 u32 YS__MESSAGE__Sprintf(u8*, void*, u32) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(u32) asm("func_00192b30");
@@ -1854,7 +1854,7 @@ void Tz__HEFT__UpdateScore(void) {
     u8* p;
     if (func_00139d78(D_0035ed00) == 0) return;
     memset(D_0035ed10, 0, 32);
-    if (func_00244ee8(func_002891e8(D_0035ece8)) == 0) func_001398d0(100);
+    if (func_00244ee8(func_002891e8(D_0035ece8)) == 0) dk__Obj2D__hideGroup(100);
     else func_00139858(100);
     buf = D_0035ed10;
     p = func_001d56c8(8);

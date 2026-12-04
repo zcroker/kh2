@@ -145,7 +145,7 @@ static inline QMat Mul(const QMat& a, const QMat& b)
     return r;
 }
 typedef void (*VF2)(u8*, QMat*);
-QWord func_0017fe10(u8*, f32) asm("func_0017fe10");
+QWord motion_get_root_trans(u8*, f32) asm("motion_get_root_trans");
 void fmatrix_set_identity(QMat*) asm("fmatrix_set_identity");
 QMat* func_0011b720(QMat*, f32) asm("func_0011b720");
 void YS__OBJ__make_draw_matrix(u8* o) asm("YS__OBJ__make_draw_matrix");
@@ -154,7 +154,7 @@ void YS__OBJ__make_draw_matrix(u8* o)
     QWord v;
     QMat m;
     QMat* pm = &m;
-    v = func_0017fe10(o + 320, -1.0f);
+    v = motion_get_root_trans(o + 320, -1.0f);
     fmatrix_set_identity(pm);
     pm->r[3].f[0] = -v.f[0];
     pm->r[3].f[1] = -v.f[1];
@@ -173,7 +173,7 @@ u32 func_00194010(u32 a0) {
     u32 s0 = a0;
     YS__FADE__exec(a0 + 2092);                             
     YS__FADE__exec(s0 + 2240);                             
-    func_001942b8(s0);
+    obj_set_effect_colors(s0);
     if (YS__FADE__exec(s0 + 2248) != 0) {                             
         YS__OBJ__exec_fade(s0, *(f32*)(s0 + 2248));
     }
@@ -282,8 +282,8 @@ void YS__OBJ__set_tex_fade(W2368Obj* o, s32 i, f32 v) {
 // ---- 001942b8 from src/anon/batch_w64.cpp
 namespace n001942b8 {
 void ryj__EFFECT__set_color(u32, u8*) asm("ryj__EFFECT__set_color");
-void func_001942b8(u8* p) asm("func_001942b8");
-void func_001942b8(u8* p) {
+void obj_set_effect_colors(u8* p) asm("obj_set_effect_colors");
+void obj_set_effect_colors(u8* p) {
     for (s32 i = 0; i < 16; i++) {
         u32 x = *(u32*)(p + 1976 + i * 4);
         if (x) ryj__EFFECT__set_color(x, p + 1880);
@@ -434,8 +434,8 @@ u32 YS_OBJ_get_draw_color(u32 a0) {
 namespace n00194710 {
 struct F4_w1670 { f32 a, b, c, d; };
 extern F4_w1670 D_01c61ae0 asm("D_01c61ae0");
-void wtarget_00194710(u32 a, u32 b, u32, u32) asm("_Z16wtarget_00194710jjjj");
-void wtarget_00194710(u32 a, u32 b, u32, u32) {
+void YS__OBJ__static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z29YS__OBJ__static_init_destructjjjj");
+void YS__OBJ__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         f32 z = 0.0f, o = 1.0f;
         D_01c61ae0.a = z;
@@ -448,19 +448,19 @@ void wtarget_00194710(u32 a, u32 b, u32, u32) {
 
 // ---- 00194750 from src/anon/tiny_wrappers_more.cpp
 namespace n00194750 {
-u32 func_00194710(u32, u32, u32, u32) asm("_Z16wtarget_00194710jjjj");
+u32 YS__OBJ__static_init_destruct(u32, u32, u32, u32) asm("_Z29YS__OBJ__static_init_destructjjjj");
 u32 YS__OBJ__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__OBJ__static_initjjjj");
 u32 YS__OBJ__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00194710(0x00000001u, 0x0000ffffu, a2, a3);
+    return YS__OBJ__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n00194750
 
 
 // ---- 00194770 gap: _GLOBAL__D_ stub of the 0x194710 static init (unwritten before)
 namespace n00194770 {
-u32 func_00194710(u32, u32, u32, u32) asm("_Z16wtarget_00194710jjjj");
+u32 YS__OBJ__static_init_destruct(u32, u32, u32, u32) asm("_Z29YS__OBJ__static_init_destructjjjj");
 u32 func_00194770(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00194770");
 u32 func_00194770(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00194710(0, 0x0000ffffu, a2, a3);
+    return YS__OBJ__static_init_destruct(0, 0x0000ffffu, a2, a3);
 }
 }  // namespace n00194770

@@ -77,7 +77,7 @@ static inline QV267 ScaleQ267(const QV267& a, f32 k) {
   return r;
 }
 struct V186 { QV267 v; s32 pad[2]; u32 f24; };
-s32 func_001860b0(u8*, V186*, u32, u32);
+s32 btlobj_dir_opposes(u8*, V186*, u32, u32);
 void func_0016aef0(u8*, QV267*);
 void YS__MOTION__start_2(u8*, u32, f32, f32);
 void func_00186888(u8*, QV267*);

@@ -23,8 +23,8 @@ extern u32 SR_003617dc asm("D_003617dc");
 
 // ---- 002bc978 from src/anon/tiny_leaf_more.cpp
 namespace n002bc978 {
-u32 func_002bc978(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002bc978jjjj");
-u32 func_002bc978(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 se_bank_data_slot_count(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23se_bank_data_slot_countjjjj");
+u32 se_bank_data_slot_count(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     r15 = *(u32*)((u32)r4 + (s32)(16));
     r2 = (u32)((s32)0u + (1));
@@ -35,8 +35,8 @@ u32 func_002bc978(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 002bc988 from src/anon/misc_2.cpp
 namespace n002bc988 {
-s16 func_002bc988(void* self) asm("_Z13func_002bc988Pv");
-s16 func_002bc988(void* self) { return (s16)(*(s16*)((char*)self + 8)); }
+s16 se_bank_data_get_id(void* self) asm("_Z19se_bank_data_get_idPv");
+s16 se_bank_data_get_id(void* self) { return (s16)(*(s16*)((char*)self + 8)); }
 }  // namespace n002bc988
 
 // ---- 002bc990 from src/anon/tiny_wrappers_more.cpp
@@ -70,8 +70,8 @@ void find_entry12_set_field(s32 a0, u32 a1, u32 a2) {
 // ---- 002bc9d8 from src/anon/batch_w11.cpp
 namespace n002bc9d8 {
 struct E2bc { s32 v; s32 key; u32 c; };
-s32 func_002bc9d8(u8* p, s32 key) asm("func_002bc9d8");
-s32 func_002bc9d8(u8* p, s32 key) {
+s32 se_bank_find_slot(u8* p, s32 key) asm("se_bank_find_slot");
+s32 se_bank_find_slot(u8* p, s32 key) {
     E2bc* e = (E2bc*)(p + 132);
     do {
         if (e->key == key) return e->v;
@@ -116,27 +116,27 @@ s32 table_find_word(s32 a0, u32 a1) {
 
 // ---- 002bca78 from src/anon/batch_w247.cpp
 namespace n002bca78 {
-u32 func_002bc988(void*) asm("_Z13func_002bc988Pv");
-s32 func_002bc9d8(u8*, u32) asm("func_002bc9d8");
+u32 se_bank_data_get_id(void*) asm("_Z19se_bank_data_get_idPv");
+s32 se_bank_find_slot(u8*, u32) asm("se_bank_find_slot");
 void find_entry12_set_field(u8*, s32, u32) asm("find_entry12_set_field");
-s32 func_002bc978(void*) asm("func_002bc978");
-void func_002bcda8(u8*, s32) asm("func_002bcda8");
-void func_002bd188(u8*, s32) asm("func_002bd188");
-s32 func_002bca78(u8* o, void* a, void* b, s32* out, u32* out2) asm("func_002bca78");
-s32 func_002bca78(u8* o, void* a, void* b, s32* out, u32* out2)
+s32 se_bank_data_slot_count(void*) asm("se_bank_data_slot_count");
+void se_bank_reset_entry(u8*, s32) asm("se_bank_reset_entry");
+void se_bank_clear_slot(u8*, s32) asm("se_bank_clear_slot");
+s32 se_bank_alloc_slots(u8* o, void* a, void* b, s32* out, u32* out2) asm("se_bank_alloc_slots");
+s32 se_bank_alloc_slots(u8* o, void* a, void* b, s32* out, u32* out2)
 {
-    *out2 = func_002bc988(a);
-    s32 r = func_002bc9d8(o, *out2);
+    *out2 = se_bank_data_get_id(a);
+    s32 r = se_bank_find_slot(o, *out2);
     *out = r;
     if (r == -1) {
         s32 v = *(s32*)(o + 328);
         *out = v;
         find_entry12_set_field(o, v, *out2);
-        s32 n = func_002bc978(b);
+        s32 n = se_bank_data_slot_count(b);
         for (s32 i = 0; i < n - 1; i++) {
             s32 x = *(s32*)(o + 328) + i + 1;
-            func_002bcda8(o, x);
-            func_002bd188(o, x);
+            se_bank_reset_entry(o, x);
+            se_bank_clear_slot(o, x);
         }
         *(s32*)(o + 328) += n;
         return 1;
@@ -147,8 +147,8 @@ s32 func_002bca78(u8* o, void* a, void* b, s32* out, u32* out2)
 
 // ---- 002bcb60 from src/anon/auto80_199_queue.cpp
 namespace n002bcb60 {
-u32 func_002bcb60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002bcb60jjjjjjjj");
-u32 func_002bcb60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 se_bank_assign_slot_pair_key(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z28se_bank_assign_slot_pair_keyjjjjjjjj");
+u32 se_bank_assign_slot_pair_key(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a3;
     (void)a6;
     (void)a7;
@@ -158,7 +158,7 @@ u32 func_002bcb60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 s18 = a4;
     u32 s19 = a5;
 
-    u32 v = func_002bc988(a2);
+    u32 v = se_bank_data_get_id(a2);
     *(u32*)s19 = v;
 
     s32 r = table_find_two_words(s16, v, s17);
@@ -177,11 +177,11 @@ u32 func_002bcb60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // ---- 002bcbf0 from src/anon/batch_w48.cpp
 namespace n002bcbf0 {
-s32 func_002bc988(s32) asm("func_002bc988");
+s32 se_bank_data_get_id(s32) asm("se_bank_data_get_id");
 void find_entry12_set_field(void*, s32, s32) asm("find_entry12_set_field");
 void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0) asm("SE_BANK__getBackGroundBank");
 void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0) {
-    *t0 = func_002bc988(a1);
+    *t0 = se_bank_data_get_id(a1);
     s32 m = *(s32*)(o + 332);
     *a3 = m;
     find_entry12_set_field(o, m, *t0);
@@ -191,8 +191,8 @@ void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0) {
 
 // ---- 002bcc60 from src/anon/auto80_199_queue.cpp
 namespace n002bcc60 {
-void func_002bcc60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002bcc60jjjjjjjj");
-void func_002bcc60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void se_bank_reset_objects_to_slot30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z31se_bank_reset_objects_to_slot30jjjjjjjj");
+void se_bank_reset_objects_to_slot30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a2;
     (void)a3;
     (void)a5;
@@ -206,9 +206,9 @@ void func_002bcc60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
     SE_BANK__objectClear(s16);
     SE_BANK__objectDestroy(s16);
-    func_002bd1c0(s16);
+    se_bank_clear_slots_11_to_24(s16);
 
-    *(u32*)s18 = func_002bc988(s17);
+    *(u32*)s18 = se_bank_data_get_id(s17);
     *(u32*)s19 = 30;
 
     find_entry12_set_field(s16, 30, *(u32*)s18);
@@ -217,8 +217,8 @@ void func_002bcc60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // ---- 002bccd8 from src/anon/auto80_199_queue.cpp
 namespace n002bccd8 {
-u32 func_002bccd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002bccd8jjjjjjjj");
-u32 func_002bccd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 se_bank_assign_slot(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z19se_bank_assign_slotjjjjjjjj");
+u32 se_bank_assign_slot(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a3;
     (void)a5;
     (void)a6;
@@ -229,7 +229,7 @@ u32 func_002bccd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 s18 = a4;
     u32 s19 = a5;
 
-    u32 v = func_002bc988(a2);
+    u32 v = se_bank_data_get_id(a2);
     *(u32*)s19 = v;
 
     s32 r = table_find_word(s16, v);
@@ -248,8 +248,8 @@ u32 func_002bccd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // ---- 002bcd60 from src/anon/tiny_auto80_queue.cpp
 namespace n002bcd60 {
-s32 func_002bcd60(s32 a0, u32 a1) asm("_Z13func_002bcd60ij");
-s32 func_002bcd60(s32 a0, u32 a1) {
+s32 se_bank_lookup_loaded(s32 a0, u32 a1) asm("_Z21se_bank_lookup_loadedij");
+s32 se_bank_lookup_loaded(s32 a0, u32 a1) {
     s32 end = a0 + 324;
 
     while (1) {
@@ -272,8 +272,8 @@ s32 func_002bcd60(s32 a0, u32 a1) {
 
 // ---- 002bcda8 from src/anon/tiny_auto80_queue.cpp
 namespace n002bcda8 {
-void func_002bcda8(s32 a0, u32 a1) asm("_Z13func_002bcda8ij");
-void func_002bcda8(s32 a0, u32 a1) {
+void se_bank_reset_entry(s32 a0, u32 a1) asm("_Z19se_bank_reset_entryij");
+void se_bank_reset_entry(s32 a0, u32 a1) {
     s32 i = 0;
 
     while (1) {
@@ -558,8 +558,8 @@ loop:
 namespace n002bd188 {
 void ssl_clear_bank(s32, u32) asm("ssl_clear_bank");
 void func_002b6ab8(void) asm("func_002b6ab8");
-void func_002bd188(u32 a, u32 b) asm("func_002bd188");
-void func_002bd188(u32 a, u32 b) {
+void se_bank_clear_slot(u32 a, u32 b) asm("se_bank_clear_slot");
+void se_bank_clear_slot(u32 a, u32 b) {
     ssl_clear_bank(2, b);
     ssl_clear_bank(0, b);
     func_002b6ab8();
@@ -571,8 +571,8 @@ namespace n002bd1c0 {
 extern u32 D_003616f8[] asm("D_003616f8");
 void ssl_clear_bank(u32, u32) asm("ssl_clear_bank");
 void func_002b6ab8(void) asm("func_002b6ab8");
-void func_002bd1c0(void) asm("func_002bd1c0");
-void func_002bd1c0(void) {
+void se_bank_clear_slots_11_to_24(void) asm("se_bank_clear_slots_11_to_24");
+void se_bank_clear_slots_11_to_24(void) {
     s32 i;
     for (i = 11; i < 25; i++) {
         ssl_clear_bank(2, D_003616f8[i]);
@@ -716,56 +716,56 @@ void SOUND__readBgmThread(Ctx2bd310* c)
 
 // ---- 002bd538 from src/anon/batch_w13.cpp
 namespace n002bd538 {
-u32 func_002b823c(void) asm("func_002b823c");
+u32 ssl_get_iop_buffer(void) asm("ssl_get_iop_buffer");
 extern u32 D_003617e0 asm("D_003617e0");
 extern u32 D_003617e4 asm("D_003617e4");
 extern u8 D_003617e8 asm("D_003617e8");
-void func_002bd538(void) asm("func_002bd538");
-void func_002bd538(void) {
+void sound_iop_buffer_init(void) asm("sound_iop_buffer_init");
+void sound_iop_buffer_init(void) {
     D_003617e4 = 0;
-    D_003617e0 = func_002b823c();
+    D_003617e0 = ssl_get_iop_buffer();
     D_003617e8 = 1;
 }
 }  // namespace n002bd538
 
 // ---- 002bd570 from src/anon/tiny.cpp
 namespace n002bd570 {
-void func_002b8274(s32) asm("_Z13func_002b8274i");
+void ssl_rpc_func1(s32) asm("_Z13ssl_rpc_func1i");
 void func_002bd570(BD_VALUE* bd) asm("_Z13func_002bd570P8BD_VALUE");
-void func_002bd570(BD_VALUE* bd) { func_002b8274(-1); }
+void func_002bd570(BD_VALUE* bd) { ssl_rpc_func1(-1); }
 }  // namespace n002bd570
 
 // ---- 002bd588 from src/anon/tiny.cpp
 namespace n002bd588 {
-void func_002b82f8(void*) asm("_Z13func_002b82f8Pv");
+void ssl_rpc_func2(void*) asm("_Z13ssl_rpc_func2Pv");
 void func_002bd588(BD_VALUE* bd) asm("_Z13func_002bd588P8BD_VALUE");
-void func_002bd588(BD_VALUE* bd) { func_002b82f8(bd); }
+void func_002bd588(BD_VALUE* bd) { ssl_rpc_func2(bd); }
 }  // namespace n002bd588
 
 // ---- 002bd5a0 gap
 namespace n002bd5a0 {
-void func_002b8374(void) asm("func_002b8374");
+void ssl_cmd36(void) asm("ssl_cmd36");
 extern u8 D_003617e8 asm("D_003617e8");
 void func_002bd5a0(void) asm("func_002bd5a0");
 void func_002bd5a0(void) {
-    func_002b8374();
+    ssl_cmd36();
     D_003617e8 = 0;
 }
 }  // namespace n002bd5a0
 
 // ---- 002bd5c8 from src/anon/tiny.cpp
 namespace n002bd5c8 {
-void func_002b83b4(void*) asm("_Z13func_002b83b4Pv");
+void ssl_pcm_stop(void*) asm("_Z12ssl_pcm_stopPv");
 void func_002bd5c8(BD_VALUE* bd) asm("_Z13func_002bd5c8P8BD_VALUE");
-void func_002bd5c8(BD_VALUE* bd) { func_002b83b4(bd); }
+void func_002bd5c8(BD_VALUE* bd) { ssl_pcm_stop(bd); }
 }  // namespace n002bd5c8
 
 // ---- 002bd5e0 gap
 namespace n002bd5e0 {
-void func_002b83ec(void) asm("func_002b83ec");
+void ssl_cmd38(void) asm("ssl_cmd38");
 void func_002bd5e0(void) asm("func_002bd5e0");
 void func_002bd5e0(void) {
-    func_002b83ec();
+    ssl_cmd38();
 }
 }  // namespace n002bd5e0
 
@@ -807,13 +807,13 @@ u32 func_002bd668(void) {
 namespace n002bd680 {
 extern u32 func_003617e4 asm("func_003617e4");
 extern u8  func_003617e8 asm("func_003617e8");
-void func_002b8434(...) asm("func_002b8434");
-void func_002bd680() asm("_Z13func_002bd680v");
-void func_002bd680() {
+void ssl_rpc_set_pause(...) asm("ssl_rpc_set_pause");
+void Tz__MenuSound__SetPauseImpl() asm("_Z27Tz__MenuSound__SetPauseImplv");
+void Tz__MenuSound__SetPauseImpl() {
     if (func_003617e8 != 1) {
         u32 t = func_003617e4;
         if (t == 0) {
-            func_002b8434(1);
+            ssl_rpc_set_pause(1);
             t = func_003617e4;
         }
         func_003617e4 = t + 1;
@@ -825,10 +825,10 @@ void func_002bd680() {
 namespace n002bd6d0 {
 extern u8 D_003617e8 asm("D_003617e8");
 extern s32 D_003617e4 asm("D_003617e4");
-void func_002b8434(s32) asm("func_002b8434");
+void ssl_rpc_set_pause(s32) asm("ssl_rpc_set_pause");
 void ResetPauseImpl_002bd6d0(void) asm("_ZN2Tz9MenuSound14ResetPauseImplEv");
 void ResetPauseImpl_002bd6d0(void) {
-    if (D_003617e8 != 1 && D_003617e4 > 0 && --D_003617e4 == 0) func_002b8434(0);
+    if (D_003617e8 != 1 && D_003617e4 > 0 && --D_003617e4 == 0) ssl_rpc_set_pause(0);
 }
 }  // namespace n002bd6d0
 
@@ -843,23 +843,23 @@ u32 func_002bd720(void) {
 
 // ---- 002bd730 from src/anon/batch_w10.cpp
 namespace n002bd730 {
-void func_002b8824(void*, void*, s32, void*, void*) asm("func_002b8824");
+void voice_stream_setup(void*, void*, s32, void*, void*) asm("voice_stream_setup");
 extern s32 D_003617f0 asm("D_003617f0");
 extern void* D_003617ec asm("D_003617ec");
-void func_002bd730(s32 a, void* b, void* c, void* d) asm("func_002bd730");
-void func_002bd730(s32 a, void* b, void* c, void* d) {
+void sound_stream_start(s32 a, void* b, void* c, void* d) asm("sound_stream_start");
+void sound_stream_start(s32 a, void* b, void* c, void* d) {
     D_003617f0 = a;
-    func_002b8824(D_003617ec, b, 64, c, d);
+    voice_stream_setup(D_003617ec, b, 64, c, d);
 }
 }  // namespace n002bd730
 
 // ---- 002bd760 from src/anon/tiny_wrappers_more80_reloc.cpp
 namespace n002bd760 {
-u32 func_002b89e4(u32, u32, u32, u32) asm("_Z13func_002b89e4jjjj");
+u32 voice_stream_fade(u32, u32, u32, u32) asm("_Z17voice_stream_fadejjjj");
 extern u8 D_00360000 asm("D_00360000");
-u32 func_002bd760(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002bd760jjjj");
-u32 func_002bd760(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002b89e4(((u32)(*(u32*)((u32)((u32)&D_00360000) + 6124u))), 0x00000000u, a0, a3);
+u32 sound_stream_fade(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17sound_stream_fadejjjj");
+u32 sound_stream_fade(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return voice_stream_fade(((u32)(*(u32*)((u32)((u32)&D_00360000) + 6124u))), 0x00000000u, a0, a3);
 }
 }  // namespace n002bd760
 
@@ -868,15 +868,15 @@ namespace n002bd788 {
 extern u32 D_003617ec asm("D_003617ec"); extern u32 D_003617f4 asm("D_003617f4");
 extern u8 D_003617f8 asm("D_003617f8");
 extern u32 D_0032b91c asm("D_0032b91c");
-void func_002b871c(void) asm("func_002b871c");
+void voice_stream_reset(void) asm("voice_stream_reset");
 u32 func_00102788(u32, u32, u32, u32) asm("func_00102788");
-void func_002bd870(void) asm("func_002bd870");
-void func_002bd788(u32 a) asm("func_002bd788");
-void func_002bd788(u32 a) {
+void sound_stream_task(void) asm("sound_stream_task");
+void sound_stream_init(u32 a) asm("sound_stream_init");
+void sound_stream_init(u32 a) {
     D_003617f8 = 0;
     D_003617ec = a;
-    func_002b871c();
-    D_003617f4 = func_00102788(D_0032b91c, 0, 0x5cc60, (u32)func_002bd870);
+    voice_stream_reset();
+    D_003617f4 = func_00102788(D_0032b91c, 0, 0x5cc60, (u32)sound_stream_task);
 }
 }  // namespace n002bd788
 
@@ -887,11 +887,11 @@ extern u32 D_003617ec asm("D_003617ec");
 extern u32 D_003617f0 asm("D_003617f0");
 extern u32 D_003617f4 asm("D_003617f4");
 extern u8 D_003617f8 asm("D_003617f8");
-void func_002b8a70(u32) asm("func_002b8a70");
+void voice_stream_stop(u32) asm("voice_stream_stop");
 void to_1025f8(u32, u32) asm("to_1025f8");
 void global_cleanup(void) asm("global_cleanup");
 void global_cleanup(void) {
-    func_002b8a70(D_003617ec);
+    voice_stream_stop(D_003617ec);
     D_003617ec = 0;
     D_003617f0 = 0;
     to_1025f8(D_0032b91c, D_003617f4);
@@ -904,12 +904,12 @@ void global_cleanup(void) {
 namespace n002bd838 {
 extern u32 func_003617ec asm("func_003617ec");
 extern u8  func_003617f8 asm("func_003617f8");
-void func_002b8c78(...) asm("func_002b8c78");
-void func_002bd838() asm("_Z13func_002bd838v");
-void func_002bd838() {
+void voice_stream_update(...) asm("voice_stream_update");
+void sound_stream_read_done() asm("_Z22sound_stream_read_donev");
+void sound_stream_read_done() {
     u32 t = func_003617ec;
     if (t != 0) {
-        func_002b8c78(t);
+        voice_stream_update(t);
         func_003617f8 = 0;
     }
 }
@@ -917,19 +917,19 @@ void func_002bd838() {
 
 // ---- 002bd870 from src/anon/batch_w50.cpp
 namespace n002bd870 {
-s32 func_002b8ac0(u8*) asm("func_002b8ac0");
+s32 voice_stream_check_refill(u8*) asm("voice_stream_check_refill");
 extern u8* D_003617ec asm("D_003617ec");
 extern u8* D_003617f0 asm("D_003617f0");
 extern u8 D_003617f8 asm("D_003617f8");
 void YS__FILE__ReadBack_2(u8*, u8*, u32, s32, void*, s32) asm("YS__FILE__ReadBack_2");
-void func_002bd838(void) asm("func_002bd838");
-void func_002bd870(void) asm("func_002bd870");
-void func_002bd870(void) {
-    if (!func_002b8ac0(D_003617ec)) return;
+void sound_stream_read_done(void) asm("sound_stream_read_done");
+void sound_stream_task(void) asm("sound_stream_task");
+void sound_stream_task(void) {
+    if (!voice_stream_check_refill(D_003617ec)) return;
     if (D_003617f8) return;
     u8* p = D_003617f0;
     if (!p) return;
-    YS__FILE__ReadBack_2(p, D_003617ec, *(u32*)(D_003617ec + 0x4802c), 16, (void*)func_002bd838, 0);
+    YS__FILE__ReadBack_2(p, D_003617ec, *(u32*)(D_003617ec + 0x4802c), 16, (void*)sound_stream_read_done, 0);
     D_003617f8 = 1;
 }
 }  // namespace n002bd870
@@ -940,16 +940,16 @@ struct V4 {
     f32 x, y, z, w;
     V4(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
 };
-void* func_001b8680(u32, void*) asm("func_001b8680");
+void* libretto_slot_alloc(u32, void*) asm("libretto_slot_alloc");
 void menu__Widget__Widget_2(void*) asm("menu__Widget__Widget_2");
 void func_002c20f8(void*) asm("func_002c20f8");
 void func_002c2168(void*) asm("func_002c2168");
 extern char D_002be408[] asm("D_002be408");
 extern u32 D_003617fc asm("D_003617fc");
-void func_002bd8f8(u32* p, u32 a1) asm("func_002bd8f8");
-void func_002bd8f8(u32* p, u32 a1) {
+void worldmap__Libretto__ctor_2(u32* p, u32 a1) asm("worldmap__Libretto__ctor_2");
+void worldmap__Libretto__ctor_2(u32* p, u32 a1) {
     p[0] = a1;
-    p[1] = (u32)func_001b8680(a1, D_002be408);
+    p[1] = (u32)libretto_slot_alloc(a1, D_002be408);
     menu__Widget__Widget_2(p + 2);
     p[15] = 0;
     p[26] = 0;
@@ -966,7 +966,7 @@ void func_002bd8f8(u32* p, u32 a1) {
 
 // ---- 002bd998 from src/anon/batch_w227.cpp
 namespace n002bd998 {
-void* func_001b8680(u32, const void*) asm("func_001b8680");
+void* libretto_slot_alloc(u32, const void*) asm("libretto_slot_alloc");
 void menu__Widget__Widget_2(void*) asm("menu__Widget__Widget_2");
 void func_002c20f8(f32*) asm("func_002c20f8");
 void func_002c2168(f32*) asm("func_002c2168");
@@ -976,7 +976,7 @@ struct U_002bd998 { u32 a; void* b; u8 p0[0x34]; u32 c; u8 p1[0x28]; u32 f; };
 void worldmap__Libretto__ctor(U_002bd998* t, u32 a1) asm("worldmap__Libretto__ctor");
 void worldmap__Libretto__ctor(U_002bd998* t, u32 a1) {
     t->a = a1;
-    t->b = func_001b8680(a1, D_002be408);
+    t->b = libretto_slot_alloc(a1, D_002be408);
     menu__Widget__Widget_2((u8*)t + 8);
     t->c = 0;
     t->f = 0;
@@ -1001,8 +1001,8 @@ void YS__LIBRETTO__Free(u32) asm("YS__LIBRETTO__Free");
 void func_00170320(s32) asm("func_00170320");
 extern u32 D_003617fc asm("D_003617fc");
 extern u8 D_003637e0[] asm("D_003637e0");
-void func_002bda38(u8* p) asm("func_002bda38");
-void func_002bda38(u8* p) {
+void worldmap__Libretto__dtor_2(u8* p) asm("worldmap__Libretto__dtor_2");
+void worldmap__Libretto__dtor_2(u8* p) {
     func_002be148(p);
     VObj2b* o = *(VObj2b**)(p + 16);
     while (o) {

@@ -7,7 +7,7 @@ extern u8 D_00363848[];
 
 extern "C" {
 void menu__Widget__ctor(void*);  // obj_ctor_3637e0 (base class constructor)
-void func_001ad330(void*, s32);
+void YS__WINDOW_TUTORIAL__ctor(void*, s32);
 void YS__WINDOW_BASE__update(void*);
 void YS__WINDOW_BASE__close(void*);
 void YS__WINDOW_TUTORIAL__draw(void*);
@@ -41,7 +41,7 @@ TutorialWidget::TutorialWidget(s32 a) {
     id = a;
     state = 0;
     *(u32*)this = (u32)D_00363828;
-    func_001ad330(widget, a);
+    YS__WINDOW_TUTORIAL__ctor(widget, a);
 }
 
 static inline bool is_phase(u8* w, s32 p) { return *(s32*)(w + 112) == p; }

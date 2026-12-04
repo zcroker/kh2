@@ -62,12 +62,12 @@ void func_002d2330(u8* self, u8* o, const V& off, V& out)
 // 002d2498 (was never written: gap function)
 namespace n002d2498 {
 struct V4g { f32 x, y, z, w; V4g(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
-bool func_002d1e08(u8*, u8*, V4g*) asm("func_002d1e08");
+bool camera_point_in_view(u8*, u8*, V4g*) asm("camera_point_in_view");
 bool func_002d2498(u8* a, u8* b) asm("func_002d2498");
 bool func_002d2498(u8* a, u8* b)
 {
     V4g v(100.0f, 100.0f, 0.0f, 0.0f);
-    return !func_002d1e08(a, b, &v);
+    return !camera_point_in_view(a, b, &v);
 }
 u32 func_002d24e0(void) asm("func_002d24e0");
 u32 func_002d24e0(void) { return 1; }
@@ -309,8 +309,8 @@ void func_002d2948(u8* a0) {
 // 002d29a8 (was src/anon/auto80_199_queue.cpp)
 namespace n002d29a8 {
 /*TARGET 002d29a8*/
-void func_002d29a8(u8* a0) asm("_Z13func_002d29a8Ph");
-void func_002d29a8(u8* a0) {
+void Ti__MGOarashiGimObj__MGOarashiGimObj(u8* a0) asm("_Z36Ti__MGOarashiGimObj__MGOarashiGimObjPh");
+void Ti__MGOarashiGimObj__MGOarashiGimObj(u8* a0) {
     u8* s0 = a0;
 
     obj_init_field1416_bit800((u32)a0);  // obj_init_field1416_bit800
@@ -330,19 +330,19 @@ void func_002d29a8(u8* a0) {
 
 // 002d2a08 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002d2a08 {
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 D_00362230 asm("D_00362230");
 /*TARGET 002d2a08*/
 // 0x002d1818: definition moved into src/anon/unit_002cf260.cpp
 
-u32 func_002d2a08(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d2a08jjjj");
+u32 Ti__MGOarashiGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Ti__MGOarashiGimObj__dtorjjjj");
 // 0x002d1818: definition moved into src/anon/unit_002cf260.cpp
 
-u32 func_002d2a08(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGOarashiGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00362230;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = func_002cff98;
+    u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
     return r2;
 }
@@ -350,7 +350,7 @@ u32 func_002d2a08(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002d2a30 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002d2a30 {
-u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
+u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 D_00362230 asm("D_00362230");
 /*TARGET 002d2a30*/
 u32 Ti__MGOarashi__PadToMovement(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Ti__MGOarashi__PadToMovementjjjj");
@@ -358,7 +358,7 @@ u32 Ti__MGOarashi__PadToMovement(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00362230;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = func_002cff98;
+    u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
     return r2;
 }
@@ -367,13 +367,13 @@ u32 Ti__MGOarashi__PadToMovement(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002d2a58 (was src/anon/batch_w19.cpp)
 namespace n002d2a58 {
 void func_00105110(void*) asm("func_00105110");
-u8 func_002cff98(void*) asm("func_002cff98");
+u8 Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
 extern u8 D_00362230[] asm("D_00362230");
 /*TARGET 002d2a58*/
 void Ti__MGOarashi__dtor_delete(void** p) asm("Ti__MGOarashi__dtor_delete");
 void Ti__MGOarashi__dtor_delete(void** p) {
     *p = D_00362230;
-    func_002cff98(p);
+    Ti__MGObj__dtor_2(p);
     func_00105110(p);
 }
 }  // namespace n002d2a58
@@ -1272,8 +1272,8 @@ u32 func_002d1260(...) asm("func_002d1260");
 // is_field340_eq151
 extern "C" void func_002d5950(...) asm("func_002d5950");
 /*TARGET 002d4290*/
-void func_002d4290(u32 a0) asm("_Z13func_002d4290j");
-void func_002d4290(u32 a0) {
+void YS__OBJ__VTABLE_MGOarashiPiglet___destroy(u32 a0) asm("_Z41YS__OBJ__VTABLE_MGOarashiPiglet___destroyj");
+void YS__OBJ__VTABLE_MGOarashiPiglet___destroy(u32 a0) {
     u32 s0 = a0;
     u32 p = func_002d1260(a0);
     if (p != 0) {

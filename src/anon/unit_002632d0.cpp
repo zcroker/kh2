@@ -612,7 +612,7 @@ u32 func_00138440(void) asm("func_00138440");
 void dk__TREASURE_INFO__createEventInfo(void) asm("dk__TREASURE_INFO__createEventInfo");
 u32 func_00287db0(void) asm("func_00287db0");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
-void func_0017a798(void) asm("func_0017a798");
+void player_check_crown(void) asm("player_check_crown");
 void func_00287da0(void) asm("func_00287da0");
 /*TARGET 00263e18*/
 u32 Tz__ItemGet__PauseThread(void) asm("Tz__ItemGet__PauseThread");
@@ -625,7 +625,7 @@ u32 Tz__ItemGet__PauseThread(void) {
         return 1;
     }
     if (func_00138470()) {
-        func_0017a798();
+        player_check_crown();
         func_00287da0();
     }
     return 0;

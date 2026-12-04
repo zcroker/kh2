@@ -7,8 +7,8 @@ extern s32 ssl_send_command(s32, ...);
 extern s32 D_00378adc;
 /* size note for the assembler: lets -G8 make the access gp-relative */
 __asm__(".extern D_00378adc, 4");
-s32 func_002b823c(void) asm("func_002b823c");
-s32 func_002b823c(void) {
+s32 ssl_get_iop_buffer(void) asm("ssl_get_iop_buffer");
+s32 ssl_get_iop_buffer(void) {
     ssl_send_command(1, 33);
     return D_00378adc;
 }

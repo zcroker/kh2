@@ -33,7 +33,7 @@ struct AreaCodeHead {
 };
 typedef char check_AreaCodeHead_n[(offsetof(AreaCodeHead, n) == 0x2) ? 1 : -1];
 
-// Set code 12 (unit set-up): header, two ids for func_00198c28, then sub-codes.
+// Set code 12 (unit set-up): header, two ids for signal_hook_get_or_add, then sub-codes.
 struct AreaUnitSetCode {
     u16 op;        // 0x0
     s16 n;         // 0x2 number of 32-bit words after the header

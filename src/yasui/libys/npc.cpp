@@ -144,7 +144,7 @@ struct W22Bits {
 struct W22P;
 void YS__STDOBJ___OVR_initialize(W22P*) asm("YS__STDOBJ___OVR_initialize");
 W22Ent* func_0019b308(W22Q*) asm("func_0019b308");
-s32 func_0018c528(u8) asm("func_0018c528");
+s32 npc_rtn_param_type_to_motion_id(u8) asm("npc_rtn_param_type_to_motion_id");
 struct W22P {
     u8 pad[0x818]; W22Q* f818; W22R* f81c;
     u8 pad2[0xa40 - 0x820]; s32 a40; s32 a44; s32 a48;
@@ -155,7 +155,7 @@ struct W22P {
         s32 n = q->s->n;
         W22Ent* e = func_0019b308(q);
         for (s32 j = 0; j < n; j++) {
-            if ((e[j].w & 0xff0000ff) == 0x04000000) a48 = func_0018c528(((u8*)&e[j])[1]);
+            if ((e[j].w & 0xff0000ff) == 0x04000000) a48 = npc_rtn_param_type_to_motion_id(((u8*)&e[j])[1]);
         }
     }
 };
@@ -174,7 +174,7 @@ void YS__NPC___OVR_initialize(W22P* p)
 
 // ---- 0018ae30 gap: YS::NPC vtable slot (0x34ee9c), per-frame update (never written before)
 namespace n0018ae30 {
-void func_0018b110(void*) asm("func_0018b110");
+void npc_exec_turn_fade(void*) asm("npc_exec_turn_fade");
 void YS__NPC__check_run_action(void*) asm("YS__NPC__check_run_action");
 s32 YS__STATUS__IsDisableZone() asm("YS__STATUS__IsDisableZone");
 void YS__FADE__start(void*, f32, f32, f32) asm("YS__FADE__start");
@@ -184,7 +184,7 @@ void func_0018ae30(YsNpc* p) asm("func_0018ae30");
 void func_0018ae30(YsNpc* p) {
     if ((p->option_flags[0] & 1) == 1) p->field_108 |= 4;
     else YS__NPC__check_run_action(p);
-    func_0018b110(p);
+    npc_exec_turn_fade(p);
     u8* t = p->field_81c;
     if (t && t[28] == 2) {
         YsNpcFade* s = &p->field_82c;
@@ -253,8 +253,8 @@ static inline f32 W1788_norm(W1788V4* v) {
 }
 W1788V4* YS__OBJ__get_pos() asm("YS__OBJ__get_pos");
 void func_0018b008(void*, W1788V4*, void*, W1788V4*) asm("func_0018b008");
-void func_0018b010(void* a, W1788V4* p, void* c) asm("func_0018b010");
-void func_0018b010(void* a, W1788V4* p, void* c) {
+void npc_face_point(void* a, W1788V4* p, void* c) asm("npc_face_point");
+void npc_face_point(void* a, W1788V4* p, void* c) {
     W1788V4 d;
     d = *p - *YS__OBJ__get_pos();
     W1788_norm(&d);
@@ -265,29 +265,29 @@ void func_0018b010(void* a, W1788V4* p, void* c) {
 // ---- 0018b0c8 from src/anon/tiny_auto80_queue.cpp
 namespace n0018b0c8 {
 u32 func_0016c2b0(...) asm("func_0016c2b0");
-u32 func_0018b010(...) asm("func_0018b010");
+u32 npc_face_point(...) asm("npc_face_point");
 void func_0018b0c8(u32 a0, u32 a1, u32 a2) asm("_Z13func_0018b0c8jjj");
 void func_0018b0c8(u32 a0, u32 a1, u32 a2) {
     u8 tmp[16];
     u32 s0 = a0;
     u32 s1 = a2;
     func_0016c2b0((u32)tmp);
-    func_0018b010(s0, (u32)tmp, s1);
+    npc_face_point(s0, (u32)tmp, s1);
 }
 }  // namespace n0018b0c8
 
 // ---- 0018b110 from src/anon/batch_w65.cpp
 namespace n0018b110 {
-s32 func_0018b198(void*) asm("func_0018b198");
+s32 npc_is_turn_fading(void*) asm("npc_is_turn_fading");
 void YS__FADE__exec(void*) asm("YS__FADE__exec");
 void func_0016aeb8(void*, f32) asm("func_0016aeb8");
 void YS__LOOKAT__start(void*, void*, s32, f32) asm("YS__LOOKAT__start");
-void func_0018b110(YsNpc* p) asm("func_0018b110");
-void func_0018b110(YsNpc* p) {
-    if (!func_0018b198(p)) return;
+void npc_exec_turn_fade(YsNpc* p) asm("npc_exec_turn_fade");
+void npc_exec_turn_fade(YsNpc* p) {
+    if (!npc_is_turn_fading(p)) return;
     YS__FADE__exec(&p->field_a20);
     func_0016aeb8(p, p->field_a04 + p->field_a08 * p->field_a20.field_0);
-    if (func_0018b198(p)) return;
+    if (npc_is_turn_fading(p)) return;
     if (p->field_a00) {
         YS__LOOKAT__start(p->field_4a0, p->field_a10, 0, 20.0f);
         p->field_a00 = 0;
@@ -297,8 +297,8 @@ void func_0018b110(YsNpc* p) {
 
 // ---- 0018b198 from src/anon/tiny_auto80_queue.cpp
 namespace n0018b198 {
-u32 func_0018b198(u32 a0) asm("_Z13func_0018b198j");
-u32 func_0018b198(u32 a0) {
+u32 npc_is_turn_fading(u32 a0) asm("_Z18npc_is_turn_fadingj");
+u32 npc_is_turn_fading(u32 a0) {
     u32 r = 1u;
     if (((YsNpc*)a0)->field_a20.field_4 == 0.0f) {
         r = 0u;
@@ -458,24 +458,24 @@ static inline f32 w1646_vdot(const W1646Vec* a, const W1646Vec* b) {
 }
 extern f32 D_00349e10 asm("D_00349e10");
 s32 func_001c0cd8(W1646Npc*) asm("func_001c0cd8");
-void func_0018c570(W1646Act*) asm("func_0018c570");
-s32 func_0018bd50(W1646Npc*, s32) asm("func_0018bd50");
+void npc_rtn_action_tick_timer(W1646Act*) asm("npc_rtn_action_tick_timer");
+s32 npc_collides_with_player(W1646Npc*, s32) asm("npc_collides_with_player");
 void func_0018c438(W1646Act*) asm("func_0018c438");
 f32 w1646_angle(f32, f32) asm("_Z16kn__vrandf_rangejjjjjjjj");
-W1646Npc* func_0018b8e0(W1646Npc*, s32*) asm("func_0018b8e0");
+W1646Npc* npc_find_friend_partner(W1646Npc*, s32*) asm("npc_find_friend_partner");
 void YS__OBJ__get_dir(W1646Vec*, W1646Npc*) asm("YS__OBJ__get_dir");
-void func_0018bb70(W1646Npc*, s32, W1646Npc*, u8, f32) asm("func_0018bb70");
+void npc_start_friend_rtn_action(W1646Npc*, s32, W1646Npc*, u8, f32) asm("npc_start_friend_rtn_action");
 void YS__NPC__check_in_zone(W1646Npc*) asm("YS__NPC__check_in_zone");
 void YS__NPC__check_run_action(W1646Npc* o) asm("YS__NPC__check_run_action");
 void YS__NPC__check_run_action(W1646Npc* o) {
     if (func_001c0cd8(o)) return;
-    func_0018c570(&o->act);
+    npc_rtn_action_tick_timer(&o->act);
     f32 t = o->timer;
     if (t > 0.0f) o->timer = t - D_00349e10;
     s32 type = o->act.type;
     if (type != 4) {
         if (o->prev.type != 4 || (t = o->timer) <= 0.0f) {
-            if (func_0018bd50(o, 5)) {
+            if (npc_collides_with_player(o, 5)) {
                 if (o->act.type != 0) o->prev = o->act;
                 func_0018c438(&o->act);
                 o->act.f50 = w1646_angle(o->fb10, o->fb14);
@@ -491,7 +491,7 @@ void YS__NPC__check_run_action(W1646Npc* o) {
     if ((u32)(type - 4) >= 2) {
         if (o->prev.type == 5 && !((t = o->timer) <= 0.0f)) return;
         s32 ids[2];
-        W1646Npc* other = func_0018b8e0(o, ids);
+        W1646Npc* other = npc_find_friend_partner(o, ids);
         if (other) {
             if (o->act.type != 0) o->prev = o->act;
             W1646Vec va;
@@ -506,8 +506,8 @@ void YS__NPC__check_run_action(W1646Npc* o) {
             w1646_vnorm(&va);
             w1646_vnorm(&vb);
             if (zero <= w1646_vdot(&va, &vb)) front = 0;
-            func_0018bb70(o, ids[0], other, 1, ang);
-            func_0018bb70(other, ids[1], o, front, ang);
+            npc_start_friend_rtn_action(o, ids[0], other, 1, ang);
+            npc_start_friend_rtn_action(other, ids[1], o, front, ang);
             return;
         }
     }
@@ -567,11 +567,11 @@ void YS__NPC__check_in_zone(YsNpc* p) {
 // ---- 0018b8e0 from src/anon/batch_w2370.cpp
 namespace n0018b8e0 {
 struct Obj_w2370 { u8 pad[0x588]; u32 flags; u8 pad2[0xa70 - 0x58c]; u8 busy; };
-Obj_w2370* func_0018bc60(void*, s32) asm("func_0018bc60");
+Obj_w2370* npc_find_colliding_obj(void*, s32) asm("npc_find_colliding_obj");
 s32 YS__NPC__check_friendship(void*, void*) asm("YS__NPC__check_friendship");
-Obj_w2370* func_0018b8e0(void* a, s32* out) asm("func_0018b8e0");
-Obj_w2370* func_0018b8e0(void* a, s32* out) {
-    Obj_w2370* p = func_0018bc60(a, 0);
+Obj_w2370* npc_find_friend_partner(void* a, s32* out) asm("npc_find_friend_partner");
+Obj_w2370* npc_find_friend_partner(void* a, s32* out) {
+    Obj_w2370* p = npc_find_colliding_obj(a, 0);
     if (p == 0) return 0;
     if ((p->flags & 8) && !p->busy) {
         s32 x = YS__NPC__check_friendship(a, p);
@@ -589,12 +589,12 @@ Obj_w2370* func_0018b8e0(void* a, s32* out) {
 
 // ---- 0018b988 from src/anon/auto80_199_queue.cpp
 namespace n0018b988 {
-void func_0018b988(u32 a0) asm("_Z13func_0018b988j");
-void func_0018b988(u32 a0) {
+void npc_check_give_way(u32 a0) asm("_Z18npc_check_give_wayj");
+void npc_check_give_way(u32 a0) {
     u32 s1 = a0;
     if (((YsNpc*)a0)->rtn_action.field_30 != 0) return;
 
-    u32 s2 = func_0018be00(a0, 0);
+    u32 s2 = npc_find_obj_ahead(a0, 0);
     if (s2 == 0) return;
     if ((((YsNpc*)s2)->field_588 & 8) == 0) return;
 
@@ -602,16 +602,16 @@ void func_0018b988(u32 a0) {
     u32 v0 = YS__NPC__check_friendship(s2, s1);
     if (s0 != 0) return;
     if (v0 != 0) return;
-    func_0018ba28(s1, s2);
+    npc_start_give_way(s1, s2);
 }
 }  // namespace n0018b988
 
 // ---- 0018ba28 from src/anon/batch_w77.cpp
 namespace n0018ba28 {
 void func_0018c438(void*) asm("func_0018c438");
-void func_0018bfa0(void*, void*, f32) asm("func_0018bfa0");
-void func_0018ba28(YsNpc* a, YsNpc* b) asm("func_0018ba28");
-void func_0018ba28(YsNpc* a, YsNpc* b)
+void npc_set_sidestep_dir(void*, void*, f32) asm("npc_set_sidestep_dir");
+void npc_start_give_way(YsNpc* a, YsNpc* b) asm("npc_start_give_way");
+void npc_start_give_way(YsNpc* a, YsNpc* b)
 {
     YsNpc* hi = a;
     YsNpc* lo = b;
@@ -627,7 +627,7 @@ void func_0018ba28(YsNpc* a, YsNpc* b)
     hi->rtn_action.field_c = (u8*)lo;
     hi->rtn_action.field_24 = 0;
     hi->rtn_action.field_0 = 3;
-    func_0018bfa0(hi, lo, 200.0f);
+    npc_set_sidestep_dir(hi, lo, 200.0f);
     func_0018c438(&lo->rtn_action);
     lo->rtn_action.field_50 = k;
     lo->rtn_action.field_31 = 1;
@@ -657,8 +657,8 @@ W1545E18* YS__NPC__check_friendship(W1545O18* self, s32 key) {
 
 // ---- 0018bb70 from src/anon/auto80_199_queue.cpp
 namespace n0018bb70 {
-void func_0018bb70(u32 a0, u32 a1, u32 a2, u32 a3, float f12) asm("_Z13func_0018bb70jjjjf");
-void func_0018bb70(u32 a0, u32 a1, u32 a2, u32 a3, float f12) {
+void npc_start_friend_rtn_action(u32 a0, u32 a1, u32 a2, u32 a3, float f12) asm("_Z27npc_start_friend_rtn_actionjjjjf");
+void npc_start_friend_rtn_action(u32 a0, u32 a1, u32 a2, u32 a3, float f12) {
     u32 s0 = a0;
     u32 s1 = a3 & 0xFF;
     u32 s2 = a2;
@@ -671,7 +671,7 @@ void func_0018bb70(u32 a0, u32 a1, u32 a2, u32 a3, float f12) {
     ((YsNpc*)s0)->rtn_action.field_c = (u8*)s2;
     ((YsNpc*)s0)->rtn_action.field_4 = 1;
     ((YsNpc*)s0)->rtn_action.field_24 = (u8)s1;
-    ((YsNpc*)s0)->rtn_action.field_8 = func_0018c528(*(u8*)(s3 + 1));
+    ((YsNpc*)s0)->rtn_action.field_8 = npc_rtn_param_type_to_motion_id(*(u8*)(s3 + 1));
 }
 }  // namespace n0018bb70
 
@@ -679,12 +679,12 @@ void func_0018bb70(u32 a0, u32 a1, u32 a2, u32 a3, float f12) {
 namespace n0018bbf8 {
 u32 YS__NPC__get_start_rtn_action(u32, u32, u32, u32) asm("_Z29YS__NPC__get_start_rtn_actionjjjj");
 u32 YS__OBJ__get_pos(void) asm("YS__OBJ__get_pos");
-u32 func_0018c490(void*, u32) asm("func_0018c490");
+u32 npc_rtn_action_motion_reached(void*, u32) asm("npc_rtn_action_motion_reached");
 void func_0018c480(void*, u32) asm("func_0018c480");
 u32 YS__NPC__get_start_rtn_action(u32 a0, u32, u32, u32) {
     YsNpcRtnAction* q = &((YsNpc*)a0)->rtn_action;
     if (q->field_30) return 0;
-    u32 r = func_0018c490(q, YS__OBJ__get_pos());
+    u32 r = npc_rtn_action_motion_reached(q, YS__OBJ__get_pos());
     if (r) func_0018c480(q, 1);
     return r;
 }
@@ -702,8 +702,8 @@ void YS__COLLISION__set(Info32*, void*, void*) asm("YS__COLLISION__set");
 void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 s32 func_0016bff0(void*) asm("func_0016bff0");
 s32 state_dispatch_0_1_3(Info32*, Info32*) asm("state_dispatch_0_1_3");
-void* func_0018bc60(void* a, void* b) asm("func_0018bc60");
-void* func_0018bc60(void* a, void* b) {
+void* npc_find_colliding_obj(void* a, void* b) asm("npc_find_colliding_obj");
+void* npc_find_colliding_obj(void* a, void* b) {
     void* v = YS__OBJ__search_collision(a, b, -1);
     if (!v) return 0;
     Info32 i0;
@@ -728,8 +728,8 @@ u32 YS__OBJ__search_collision(u32, u32, s32) asm("YS__OBJ__search_collision");
 void YS__COLLISION__set(S18b*, u32, u32) asm("YS__COLLISION__set");
 s32 state_dispatch_0_1_3(S18b*, S18b*) asm("state_dispatch_0_1_3");
 extern u32 D_0034e948 asm("D_0034e948");
-s32 func_0018bd50(u32 a, u32 b) asm("func_0018bd50");
-s32 func_0018bd50(u32 a, u32 b) {
+s32 npc_collides_with_player(u32 a, u32 b) asm("npc_collides_with_player");
+s32 npc_collides_with_player(u32 a, u32 b) {
     u32 v = YS__OBJ__search_collision(a, b, -1);
     if (!v) return 0;
     S18b t1;
@@ -768,9 +768,9 @@ void YS__COLLISION__set(W1949Hit*, W1949Obj*, void*) asm("YS__COLLISION__set");
 W1949Obj* YS__OBJ__Each(W1949Obj*) asm("YS__OBJ__Each");
 s32 func_0016bff0(W1949Obj*) asm("func_0016bff0");
 s32 state_dispatch_0_1_3(W1949Hit*, W1949Hit*) asm("state_dispatch_0_1_3");
-void func_0018bfa0(W1949Obj*, W1949Obj*, f32) asm("func_0018bfa0");
-W1949Obj* func_0018be00(W1949Obj* o, s32 k) asm("func_0018be00");
-W1949Obj* func_0018be00(W1949Obj* o, s32 k) {
+void npc_set_sidestep_dir(W1949Obj*, W1949Obj*, f32) asm("npc_set_sidestep_dir");
+W1949Obj* npc_find_obj_ahead(W1949Obj* o, s32 k) asm("npc_find_obj_ahead");
+W1949Obj* npc_find_obj_ahead(W1949Obj* o, s32 k) {
     void* h = YS__OBJ__search_collision(o, k, -1);
     if (h == 0) return 0;
     W1949Hit a;
@@ -786,7 +786,7 @@ W1949Obj* func_0018be00(W1949Obj* o, s32 k) {
         YS__COLLISION__set(&b, e, h);
         b.b = b.b + b.b;
         W1949Vec t2 = e->p; w1949_scalew(&t2); w1949_add(&b.v, &t2);
-        if (state_dispatch_0_1_3(&a, &b)) { func_0018bfa0(o, e, b.b); return e; }
+        if (state_dispatch_0_1_3(&a, &b)) { npc_set_sidestep_dir(o, e, b.b); return e; }
     }
     return 0;
 }
@@ -839,8 +839,8 @@ struct QV_b0a8 {
     QV_b0a8(const QV_b0a8& o) { QCOPY_b0a8(this, &o); }
 } __attribute__((aligned(16)));
 QV_bfa0* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-void func_0018bfa0(Act_bfa0* a, void* b, f32 dist) asm("func_0018bfa0");
-void func_0018bfa0(Act_bfa0* a, void* b, f32 dist) {
+void npc_set_sidestep_dir(Act_bfa0* a, void* b, f32 dist) asm("npc_set_sidestep_dir");
+void npc_set_sidestep_dir(Act_bfa0* a, void* b, f32 dist) {
   QV_bfa0 d = *YS__OBJ__get_pos(a) - *YS__OBJ__get_pos(b);                          
   normalize_bfa0(&d);
   QV_bfa0 c = cross_bfa0(d, QV_bfa0(0.0f, 1.0f, 0.0f, 0.0f));
@@ -930,14 +930,14 @@ struct Obj18c {
 };
 void YS__OBJ__get_dir(QW18c*, Obj18c*) asm("YS__OBJ__get_dir");
 QW18c* YS__OBJ__get_pos(Obj18c*) asm("YS__OBJ__get_pos");
-s32 func_0018c458(s32*) asm("func_0018c458");
+s32 npc_rtn_action_is_active(s32*) asm("npc_rtn_action_is_active");
 s32 ctarget_0019ba60_18c(Obj18c*) asm("_Z17YS__OBJ__is_existjjjj");
 extern Obj18c* D_0034e948 asm("D_0034e948");
 QW18c YS__NPC__get_rtn_action_dir(Obj18c* o) asm("YS__NPC__get_rtn_action_dir");
 QW18c YS__NPC__get_rtn_action_dir(Obj18c* o) {
     QW18c dir;
     YS__OBJ__get_dir(&dir, o);
-    if (func_0018c458(&o->kind) && o->mode) {
+    if (npc_rtn_action_is_active(&o->kind) && o->mode) {
         QW18c pos(*YS__OBJ__get_pos(o));
         pos.y = 0.0f;
         if (o->kind == 3) {
@@ -1005,8 +1005,8 @@ void func_0018c438(YsNpcRtnAction* p) {
 
 // ---- 0018c458 from src/anon/tiny_auto80_queue.cpp
 namespace n0018c458 {
-u32 func_0018c458(u32 a0) asm("_Z13func_0018c458j");
-u32 func_0018c458(u32 a0) {
+u32 npc_rtn_action_is_active(u32 a0) asm("_Z24npc_rtn_action_is_activej");
+u32 npc_rtn_action_is_active(u32 a0) {
     u32 v0 = 0u;
     if (((YsNpcRtnAction*)a0)->field_31 != 0u) goto L1;
     if (((YsNpcRtnAction*)a0)->field_20 == 0) goto L2;
@@ -1030,16 +1030,16 @@ void func_0018c480(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0018c490 from src/anon/batch_w54.cpp
 namespace n0018c490 {
-f32 func_001db510(void*) asm("func_001db510");
-s32 func_0018c490(YsNpcRtnAction* p) asm("func_0018c490");
-s32 func_0018c490(YsNpcRtnAction* p) {
+f32 YS__ZONE__get_box_ratio(void*) asm("YS__ZONE__get_box_ratio");
+s32 npc_rtn_action_motion_reached(YsNpcRtnAction* p) asm("npc_rtn_action_motion_reached");
+s32 npc_rtn_action_motion_reached(YsNpcRtnAction* p) {
     s32 r = 1;
     if (!p->field_31) {
         void* q = p->field_20;
         r = 0;
         if (q) {
             bool lt = p->field_2c < 0.5f;
-            f32 v = func_001db510(q);
+            f32 v = YS__ZONE__get_box_ratio(q);
             r = 1;
             if (lt) {
                 if (!(p->field_28 <= v)) r = 0;
@@ -1054,8 +1054,8 @@ s32 func_0018c490(YsNpcRtnAction* p) {
 
 // ---- 0018c528 from src/anon/batch_w1744.cpp
 namespace n0018c528 {
-s32 func_0018c528(u32 a) asm("func_0018c528");
-s32 func_0018c528(u32 a) {
+s32 npc_rtn_param_type_to_motion_id(u32 a) asm("npc_rtn_param_type_to_motion_id");
+s32 npc_rtn_param_type_to_motion_id(u32 a) {
     s32 r = 0;
     switch (a) {
     case 2: r = 287; break;
@@ -1071,8 +1071,8 @@ s32 func_0018c528(u32 a) {
 // ---- 0018c570 from src/anon/tiny_auto80_queue.cpp
 namespace n0018c570 {
 extern f32 D_00349e10 asm("D_00349e10");
-void func_0018c570(u32 a0) asm("_Z13func_0018c570j");
-void func_0018c570(u32 a0) {
+void npc_rtn_action_tick_timer(u32 a0) asm("_Z25npc_rtn_action_tick_timerj");
+void npc_rtn_action_tick_timer(u32 a0) {
     f32 f1 = ((YsNpcRtnAction*)a0)->field_50;
     if (0.0f < f1) {
         f32 f0 = *(f32*)((u32)&D_00349e10 + (s32)(0));
@@ -1086,14 +1086,14 @@ void func_0018c570(u32 a0) {
 namespace n0018c598 {
 struct Uc4Tgt { u8 pad[0x154]; s32 state; u8 pad2[0xa4c - 0x158]; u32 id; };
 struct Uc4 { s32 kind; u8 pad4[8]; Uc4Tgt* tgt; u8 pad10[0x20]; u8 on; u8 pad31[0x1f]; f32 time; };
-s32 func_0018bd50(u32, s32) asm("func_0018bd50");
+s32 npc_collides_with_player(u32, s32) asm("npc_collides_with_player");
 s32 YS__OBJ__is_exist(Uc4Tgt*) asm("YS__OBJ__is_exist");
 u32 u_call4_0018c598(u32 a, u32 b, u32 c, u32 d) asm("_Z16u_call4_0018c598jjjj");
 u32 u_call4_0018c598(u32 a, u32 b, u32 c, u32 d) {
     Uc4* u = (Uc4*)a;
     if (!u->on) return 1;
     if (u->time <= 0.0f) return 1;
-    if (u->kind == 4 && !func_0018bd50(b, 5)) return 1;
+    if (u->kind == 4 && !npc_collides_with_player(b, 5)) return 1;
     if (u->kind == 5 && (!YS__OBJ__is_exist(u->tgt) || u->tgt->id != b || u->tgt->state == 50)) return 1;
     return 0;
 }
@@ -1118,10 +1118,10 @@ struct O318 { u8 pad[108]; H318* h; };
 struct R318c { s32 a; s32 b; s32 c; s32 d; Q318 q; O318* obj; u8 b36; u8 pad[3]; f32 f40; f32 f44; u8 pad2[32]; f32 f80; };
 u32 kn__vrand(int) asm("kn__vrand");
 void func_0018c438(R318c*) asm("func_0018c438");
-int func_0018c528(int) asm("func_0018c528");
+int npc_rtn_param_type_to_motion_id(int) asm("npc_rtn_param_type_to_motion_id");
 int YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 f32 kn__vrandf(f32) asm("kn__vrandf");
-f32 func_001db510(O318*, Q318) asm("func_001db510");
+f32 YS__ZONE__get_box_ratio(O318*, Q318) asm("YS__ZONE__get_box_ratio");
 f32 kn__vrandf_range(f32, f32) asm("kn__vrandf_range");
 int YS__NPC__RTN_ACTION__lot(R318c* o, Q318* v, int n, E318c* tab, O318* obj, f32 fa, f32 fb) asm("YS__NPC__RTN_ACTION__lot");
 int YS__NPC__RTN_ACTION__lot(R318c* o, Q318* v, int n, E318c* tab, O318* obj, f32 fa, f32 fb) {
@@ -1142,7 +1142,7 @@ int YS__NPC__RTN_ACTION__lot(R318c* o, Q318* v, int n, E318c* tab, O318* obj, f3
     if (sel) {
     func_0018c438(o);
     o->a = sel->b1 == 1 ? 6 : 2;
-    o->c = func_0018c528(sel->b1);
+    o->c = npc_rtn_param_type_to_motion_id(sel->b1);
     switch (sel->b3) {
     case 1:
         o->b = 1;
@@ -1164,7 +1164,7 @@ int YS__NPC__RTN_ACTION__lot(R318c* o, Q318* v, int n, E318c* tab, O318* obj, f3
     if (sp5 && kn__vrand(100) < sp5->b2) o->b36 = 1;
     o->obj = obj;
     o->f40 = kn__vrandf(1.0f);
-    o->f44 = func_001db510(o->obj, *v);
+    o->f44 = YS__ZONE__get_box_ratio(o->obj, *v);
     o->f80 = kn__vrandf_range(fa, fb);
     return 1;
     }
@@ -1175,17 +1175,17 @@ int YS__NPC__RTN_ACTION__lot(R318c* o, Q318* v, int n, E318c* tab, O318* obj, f3
 // ---- 0018c868 from src/anon/batch_wcx2.cpp
 namespace n0018c868 {
 extern f32 D_01c60be8 asm("D_01c60be8");
-void wtarget_0018c868(u32, u32, u32, u32) asm("_Z16wtarget_0018c868jjjj");
-void wtarget_0018c868(u32 a0, u32 a1, u32, u32) {
+void YS__NPC__static_init_destruct(u32, u32, u32, u32) asm("_Z29YS__NPC__static_init_destructjjjj");
+void YS__NPC__static_init_destruct(u32 a0, u32 a1, u32, u32) {
     if (a1 == 0xffff && a0 == 1) D_01c60be8 = 0.34906584f;
 }
 }  // namespace n0018c868
 
 // ---- 0018c898 from src/anon/tiny_wrappers_more.cpp
 namespace n0018c898 {
-u32 func_0018c868(u32, u32, u32, u32) asm("_Z13func_0018c868jjjj");
+u32 YS__NPC__static_init_destruct(u32, u32, u32, u32) asm("_Z29YS__NPC__static_init_destructjjjj");
 u32 YS__NPC__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__NPC__static_initjjjj");
 u32 YS__NPC__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0018c868(0x00000001u, 0x0000ffffu, a2, a3);
+    return YS__NPC__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n0018c898

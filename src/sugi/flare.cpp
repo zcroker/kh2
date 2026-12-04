@@ -95,9 +95,9 @@ double fptodp(f32);           // float_to_double
 s32 dpcmp(double, double);   // double_compare
 u32 func_001dc9e0(void*);
 VEC* func_001dc5f8(void*);
-FLARE_OBJ* func_002e97b8(FLARE_OBJ*);
+FLARE_OBJ* Ts__FLARE__next(FLARE_OBJ*);
 void Ts__FLARE__set_pos(FLARE_OBJ*, const VEC&);
-void func_002e93b0(FLARE_OBJ*);
+void Ts__FLARE__resolve_collision(FLARE_OBJ*);
 }
 FIELD_COLS D_01e2bfb0;
 
@@ -117,10 +117,10 @@ void Ts__ExecAllFlare(void) {
 
 void func_002e92e8(void*) {
     Ts__ExecAllFlare();
-    FLARE_OBJ* o = func_002e97b8(0);
+    FLARE_OBJ* o = Ts__FLARE__next(0);
     while (o) {
-        func_002e93b0(o);
-        o = func_002e97b8(o);
+        Ts__FLARE__resolve_collision(o);
+        o = Ts__FLARE__next(o);
     }
 }
 
@@ -139,12 +139,12 @@ FLARE_OBJ::FLARE_OBJ() {
 
 extern "C" {
 
-void func_002e93b0(FLARE_OBJ* self) {
-    func_002e97b8(0);
+void Ts__FLARE__resolve_collision(FLARE_OBJ* self) {
+    Ts__FLARE__next(0);
     if (self->eff != 0 && !EffectIsActive(self->eff)) self->eff = 0;
     VEC push;
     FLARE_OBJ* o = 0;
-    while ((o = func_002e97b8(o)) != 0) {
+    while ((o = Ts__FLARE__next(o)) != 0) {
         if (o != self && state_dispatch_0_1_3(&self->col, &o->col)) {
             func_0018a7d0(&self->col, &o->col, &push);
             Ts__FLARE__set_pos(o, VEC(o->pos) + push * 0.5f);
@@ -202,7 +202,7 @@ void FLARE::Init() {
 extern "C" {
 
 // The next object in use after p (0: the first).
-FLARE_OBJ* func_002e97b8(FLARE_OBJ* p) {
+FLARE_OBJ* Ts__FLARE__next(FLARE_OBJ* p) {
     FLARE_POOL* pool = D_01e2bfa0;
     FLARE_OBJ* q = p ? p + 1 : pool->item;
     while (q < pool->item + 30) {
@@ -236,7 +236,7 @@ FLARE_OBJ* Ts__FLARE__Alloc(void) {
     return r;
 }
 
-void func_002e98b0(FLARE_OBJ* e) {
+void Ts__FLARE__Free(FLARE_OBJ* e) {
     FLARE_POOL* p = D_01e2bfa0;
     D_01e2bfa4--;
     s32 n = p->count;

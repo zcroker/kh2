@@ -345,7 +345,7 @@ struct Self {
     Sub subs[1];      // 0x278 (overlaps 0x290)
 };
 s32 worldmap__Key__getOpenNum(s32) asm("worldmap__Key__getOpenNum");
-s32 func_002c2358(s32) asm("func_002c2358");
+s32 worldmap__Key__countBothFlagsSet(s32) asm("worldmap__Key__countBothFlagsSet");
 void dk__Sprite__create(Sub*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
 void func_001396b0(Sub*) asm("func_001396b0");
 void func_0031a260(Sub*, s32) asm("func_0031a260");
@@ -363,7 +363,7 @@ void dk__WM_LANDING_INFO__setupKey(Self* self, s32 arg) {
     s32 n = worldmap__Key__getOpenNum(arg);
     if (n != 0) {
         s32 i = 0;
-        s32 m = func_002c2358(arg);
+        s32 m = worldmap__Key__countBothFlagsSet(arg);
         Cnt* c; u8* z;
         if (i < n) {
 c = &self->cnt; z = (u8*)self + 0x290;

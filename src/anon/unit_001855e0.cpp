@@ -67,7 +67,7 @@ struct Obj1857 { VT1857* vt; u32 pad; Info1857* info; u8 pad2[256]; u32 flags; u
 void func_0016ac38_185770(Obj1857*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void YS__OBJ__set_fog(Obj1857*, s32, s32, s32, f32, f32) asm("YS__OBJ__set_fog");  // obj_set_bytes_and_lerp
 s32 func_0019c650(u32) asm("func_0019c650");
-void func_00177638(u32) asm("func_00177638");
+void YS__PARTY__hide_hilt(u32) asm("YS__PARTY__hide_hilt");
 static inline bool Flag1857(Obj1857* o) { return (o->info->bits >> 7) & 1; }
 
 void YS__WEAPON__appear(Obj1857* o)
@@ -84,7 +84,7 @@ void YS__WEAPON__appear(Obj1857* o)
         o->flags &= ~0x400;
     }
     else o->vt->f72(o);
-    if (Flag1857(o)) func_00177638(o->w2548);
+    if (Flag1857(o)) YS__PARTY__hide_hilt(o->w2548);
 }
 }  // namespace r0
 
@@ -226,14 +226,14 @@ extern u8 D_00457460[] asm("D_00457460");
 void atexit(void*) asm("atexit");  // pool_alloc_block
 void func_00142c88(void) asm("func_00142c88");
 void dk__OctCollFile__createPolygon(u8*, u32, u8*) asm("dk__OctCollFile__createPolygon");  // collect_entry_ptrs_by_halves
-void func_001d7cd0(u8*) asm("func_001d7cd0");
+void YS__ENEMYBASE__ENEMYBASE_base(u8*) asm("YS__ENEMYBASE__ENEMYBASE_base");
 extern u8 D_0034ed78[] asm("D_0034ed78");
 s32 get_byte74(u8*) asm("get_byte74");  // get_byte74
 u32 dk__OctCollFile__getPolygon(u32 a0, u32 a1, u32, u32) asm("dk__OctCollFile__getPolygon");
 
 void ctarget_00185b00(u32 a0, u32, u32, u32) {
     u8* p = (u8*)a0;
-    func_001d7cd0(p);
+    YS__ENEMYBASE__ENEMYBASE_base(p);
     *(u32*)(p + 2800) = 0;
     *(void**)p = D_0034ed78;
     *(u32*)(p + 1416) |= 0x10;
@@ -247,12 +247,12 @@ namespace r11 {
 void atexit(void (*)(void)) asm("atexit");  // pool_alloc_block
 typedef s32 (*VFn)(void*);
 typedef void (*VFn0)(void*);
-void func_001d7cd0(void*) asm("func_001d7cd0");
+void YS__ENEMYBASE__ENEMYBASE_base(void*) asm("YS__ENEMYBASE__ENEMYBASE_base");
 s32 get_byte74(void*) asm("get_byte74");  // get_byte74
 extern u8 D_0034ed78[] asm("D_0034ed78");
 
 void YS__ENEMY__ENEMY(u8* p) {
-    func_001d7cd0(p);
+    YS__ENEMYBASE__ENEMYBASE_base(p);
     *(u32*)(p + 2800) = 0;
     *(void**)p = D_0034ed78;
     *(u32*)(p + 1416) |= 0x10;
@@ -328,7 +328,7 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
-u32 func_00185be0(u32 a0, u32 a1, float a2) {
+u32 enemy_new(u32 a0, u32 a1, float a2) {
     u32 s0 = _ZN4AREA5AllocEj(2816);
     YS__ENEMY__ENEMY(s0, a0, a1, a2);
     return s0;

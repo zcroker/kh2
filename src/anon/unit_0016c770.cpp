@@ -199,10 +199,10 @@ void YS__VM__dtor(Node* p)
 
 // 0016cb88 (src/anon/tiny_wrappers_more.cpp)
 namespace v7 {
-u32 func_001da420(u32, u32, u32, u32) asm("func_001da420");
+u32 keyval_table_find(u32, u32, u32, u32) asm("keyval_table_find");
 
 u32 func_0016cb88(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001da420(a0, a1, a2, a3);
+    return keyval_table_find(a0, a1, a2, a3);
 }
 }  // namespace v7
 

@@ -482,7 +482,7 @@ void YS__MESSAGEDRAW__MESSAGEDRAW(u32 *a0, u32 a1, u32 a2, u32 a3, u32 a4) {
 // 001a9970 (from src/anon/batch_w242.cpp)
 namespace n001a9970 {
 struct S6 { u32 a[6]; };
-void func_00192990(u32, u32, S6*, char*) asm("func_00192990");
+void message_measure_text(u32, u32, S6*, char*) asm("message_measure_text");
 void YS__MESSAGEDRAW__set_page(char*, u32) asm("YS__MESSAGEDRAW__set_page");
 void YS__MESSAGEDRAW__set_font_size(char* t, int n) asm("YS__MESSAGEDRAW__set_font_size");
 void YS__MESSAGEDRAW__set_font_size(char* t, int n) {
@@ -497,7 +497,7 @@ void YS__MESSAGEDRAW__set_font_size(char* t, int n) {
     u32 o = *(u32*)(t + 8);
     if (o) {
         S6 s = *(S6*)(t + 36);
-        func_00192990(o, *(u32*)(t + 4), &s, t + 80);
+        message_measure_text(o, *(u32*)(t + 4), &s, t + 80);
         YS__MESSAGEDRAW__set_page(t, *(u32*)(t + 8));
     }
 }
@@ -505,8 +505,8 @@ void YS__MESSAGEDRAW__set_font_size(char* t, int n) {
 
 // 001a9a28 (from src/anon/batch_w1793.cpp)
 namespace n001a9a28 {
-void func_001a9a28(u32 m, u32* p, u32* x, u32* y) asm("func_001a9a28");
-void func_001a9a28(u32 m, u32* p, u32* x, u32* y) {
+void align_point_by_mode(u32 m, u32* p, u32* x, u32* y) asm("align_point_by_mode");
+void align_point_by_mode(u32 m, u32* p, u32* x, u32* y) {
     switch (m) {
     case 1: *x -= p[0]; break;
     case 2: *x -= p[0] >> 1; break;
@@ -533,20 +533,20 @@ struct S1a9 {
 };
 extern f32 D_00349e10 asm("D_00349e10");
 void YS__MESSAGEDRAW__ENV__ENV(T1a9*, u32) asm("YS__MESSAGEDRAW__ENV__ENV");
-void func_001a9a28(u32, u8*, s32*, s32*) asm("func_001a9a28");
+void align_point_by_mode(u32, u8*, s32*, s32*) asm("align_point_by_mode");
 u32 YS__MESSAGEDRAW__AlignDrawPos(S1a9*, u32) asm("YS__MESSAGEDRAW__AlignDrawPos");
 u32 YS__MESSAGE__get_line_length(u8*) asm("YS__MESSAGE__get_line_length");
 void func_001aa850(T1a9*, u32) asm("func_001aa850");
 u8* YS__MESSAGEDRAW__draw_line(S1a9*, T1a9*, u8*) asm("YS__MESSAGEDRAW__draw_line");
 void func_001aa980(T1a9*) asm("func_001aa980");
-void func_001b7f30(void*) asm("func_001b7f30");
+void cache_buff_handle_release(void*) asm("cache_buff_handle_release");
 void wt_001a9ae8(S1a9*, s32, s32, u32) asm("_Z21YS__MESSAGEDRAW__drawjjjj");
 void wt_001a9ae8(S1a9* self, s32 x, s32 y, u32 z) {
     u8* it = self->f12;
     if (!it) return;
     T1a9 t;
     YS__MESSAGEDRAW__ENV__ENV(&t, self->f4);
-    func_001a9a28(self->f88, self->f16, &x, &y);
+    align_point_by_mode(self->f88, self->f16, &x, &y);
     f32 f = self->f28 + D_00349e10;
     x = x * 16 + 28672;
     y = y * 16 + 29440;
@@ -566,7 +566,7 @@ void wt_001a9ae8(S1a9* self, s32 x, s32 y, u32 z) {
         it = YS__MESSAGEDRAW__draw_line(self, &t, it);
         func_001aa980(&t);
     } while (it);
-    func_001b7f30(t.sub);
+    cache_buff_handle_release(t.sub);
 }
 } // n001a9ae8
 
@@ -625,7 +625,7 @@ s32 YS__MESSAGEDRAW__AlignDrawPos(Win1a9c20*, s32) asm("YS__MESSAGEDRAW__AlignDr
 s32 YS__MESSAGE__get_max_size(Ctx1a9c20*, s32, u32, s32, s32) asm("YS__MESSAGE__get_max_size");
 s32 get_byte_from_global(s32) asm("get_byte_from_global");
 s32 YS__MESSAGE__get_short(u8*, s32) asm("YS__MESSAGE__get_short");
-s32 func_00192450(u8*, s32) asm("func_00192450");
+s32 message_decode_char(u8*, s32) asm("message_decode_char");
 f32 YS__MESSAGE__STYLE__get_h_scale(Style1a9c20*) asm("YS__MESSAGE__STYLE__get_h_scale");
 s32 YS__MESSAGEDRAW__draw_letter(Win1a9c20*, Ctx1a9c20*, s32, u32, s32) asm("YS__MESSAGEDRAW__draw_letter");
 u8* YS__MESSAGEDRAW__draw_line(Win1a9c20* w, Ctx1a9c20* c, u8* p) asm("YS__MESSAGEDRAW__draw_line");
@@ -707,7 +707,7 @@ u8* YS__MESSAGEDRAW__draw_line(Win1a9c20* w, Ctx1a9c20* c, u8* p)
                 break;
             }
         } else {
-            s32 ch = func_00192450(p, 0);
+            s32 ch = message_decode_char(p, 0);
             if (ch == 70 && prev == 70) {
                 ch = 71;
                 x -= (s32)(YS__MESSAGE__STYLE__get_h_scale(&c->style) * 32.0f);
@@ -937,11 +937,11 @@ u32 YS__MESSAGEDRAW__set_window(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001aa688 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001aa688 {
-u32 func_001923c8(...) asm("func_001923c8");
+u32 message_next_page(...) asm("message_next_page");
 void YS__MESSAGEDRAW__set_page(...) asm("YS__MESSAGEDRAW__set_page");
-u32 func_001aa688(u32 a0) asm("func_001aa688");
-u32 func_001aa688(u32 a0) {
-    u32 r = func_001923c8(*(u32*)(a0 + 0xC));
+u32 messagedraw_try_next_page(u32 a0) asm("messagedraw_try_next_page");
+u32 messagedraw_try_next_page(u32 a0) {
+    u32 r = message_next_page(*(u32*)(a0 + 0xC));
     u32 out = 0;
     if (r != 0u) {
         YS__MESSAGEDRAW__set_page(a0, r);
@@ -1035,7 +1035,7 @@ void YS__MESSAGEDRAW__ENV__ENV(u32* p, u32 a) {
 namespace n001aa850 {
 void func_001aa850(s32* a0, s32 a1) asm("func_001aa850");
 void func_001aa850(s32* a0, s32 a1) {
-    func_001b7e68(a0 + 16, (*(s32*)(a0[0] + 0x18) * a1) + 1);
+    qwbuf_alloc(a0 + 16, (*(s32*)(a0[0] + 0x18) * a1) + 1);
     s32 t15 = a0[18];
     a0[1] = 0;
     s32 t14 = t15;

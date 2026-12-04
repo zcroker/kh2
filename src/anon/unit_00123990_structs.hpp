@@ -50,7 +50,7 @@ struct Obj00124810 {
     u32 field_10;        // 0x10
     void* skel;          // 0x14, object with vtable (slot 7 count, slot 8 bone array)
     u8 field_18;         // 0x18
-    u8 mats_done;        // 0x19, set once func_00124a40 has filled mats
+    u8 mats_done;        // 0x19, set once skeleton_calc_matrices has filled mats
 };
 typedef char check_Obj00124810_mats[(offsetof(Obj00124810, mats) == 0x4) ? 1 : -1];
 typedef char check_Obj00124810_10[(offsetof(Obj00124810, field_10) == 0x10) ? 1 : -1];

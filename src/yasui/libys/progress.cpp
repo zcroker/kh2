@@ -41,7 +41,7 @@ void progress_table_set_epsd(u32) asm("progress_table_set_epsd");
 void progress_table_set_wlds(u32) asm("progress_table_set_wlds");
 void func_001c8e80(u32) asm("func_001c8e80");
 void progress_table_set_link(u32) asm("progress_table_set_link");
-void func_002c22a8(u32) asm("func_002c22a8");
+void worldmap__Key__setTable(u32) asm("worldmap__Key__setTable");
 
 static inline u32 TAG(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
 
@@ -61,7 +61,7 @@ void YS__PROGRESS__Read(void)
     progress_table_set_wlds(bar_find_named(h, 2, TAG(D_0036c618), 0)->data);
     func_001c8e80(bar_find_nth(h, 44, 0)->data);
     progress_table_set_link(bar_find_named(h, 2, TAG(D_0036c620), 0)->data);
-    func_002c22a8(bar_find_named(h, 2, TAG(D_0036c628), 0)->data);
+    worldmap__Key__setTable(bar_find_named(h, 2, TAG(D_0036c628), 0)->data);
 }
 }  // namespace g0
 
@@ -97,12 +97,12 @@ void clear_table_entry_u16(u32) asm("clear_table_entry_u16");
 void func_001966b0(u32) asm("func_001966b0");
 void func_00196710(u32) asm("func_00196710");
 void func_001a9140(s32, u32) asm("func_001a9140");
-void func_001814b8(u32) asm("func_001814b8");
+void progress_clear_flag(u32) asm("progress_clear_flag");
 void YS__MENUFLAG__Set(u32) asm("YS__MENUFLAG__Set");
 u8* table_entry_ptr_b(s32) asm("table_entry_ptr_b");
 void YS__PROGRESS__CheckPooh(s32) asm("YS__PROGRESS__CheckPooh");
 void YS__PROGRESS__CheckLM(void) asm("YS__PROGRESS__CheckLM");
-void func_001817f0(s32) asm("func_001817f0");
+void progress_set_flags_for_id(s32) asm("progress_set_flags_for_id");
 void func_00181778(void) asm("func_00181778");
 void YS__LINK_FLAG__Check(void) asm("YS__LINK_FLAG__Check");
 void YS__CA_SHIP__ProgressCallback(s32) asm("YS__CA_SHIP__ProgressCallback");
@@ -143,7 +143,7 @@ void W3721_SetFlag(s32 flag) {
             func_001a9140(world, a[0]);
             break;
         case 7:
-            for (i = 0; i < c->n; i++) func_001814b8(a[i]);
+            for (i = 0; i < c->n; i++) progress_clear_flag(a[i]);
             break;
         case 8:
             for (i = 0; i < c->n; i++) YS__MENUFLAG__Set(a[i]);
@@ -166,7 +166,7 @@ void W3721_SetFlag(s32 flag) {
     }
     YS__PROGRESS__CheckPooh(flag);
     YS__PROGRESS__CheckLM();
-    func_001817f0(flag);
+    progress_set_flags_for_id(flag);
     func_00181778();
     YS__LINK_FLAG__Check();
     YS__CA_SHIP__ProgressCallback(flag);
@@ -189,8 +189,8 @@ namespace g2 {
 extern u32 D_0032d7c0[][8] asm("D_0032d7c0");
 
 // Clears flag bit `id` (1024 bits per row).
-void func_001814b8(s32 id) asm("func_001814b8");
-void func_001814b8(s32 id) {
+void progress_clear_flag(s32 id) asm("progress_clear_flag");
+void progress_clear_flag(s32 id) {
     u32* r = (u32*)((u8*)D_0032d7c0 + (id >> 10) * 32);
     id &= 0x3ff;
     r += (u32)id >> 5;
@@ -337,8 +337,8 @@ struct E1817 { s32 id; s32 a; s32 b; };
 extern E1817 D_0036c710[14] asm("D_0036c710");
 void set_bit_in_table(s32, s32) asm("set_bit_in_table");
 
-void func_001817f0(s32 id) asm("func_001817f0");
-void func_001817f0(s32 id) {
+void progress_set_flags_for_id(s32 id) asm("progress_set_flags_for_id");
+void progress_set_flags_for_id(s32 id) {
     for (E1817* e = D_0036c710; (s32)e < (s32)(D_0036c710 + 14); e++) {
         if (e->id == id) set_bit_in_table(e->a, e->b);
     }

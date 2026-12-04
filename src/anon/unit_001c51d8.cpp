@@ -25,7 +25,7 @@ struct Slot1c51d8 { V1c51d8 pos; s32 count; s32 f20; s32 f24; s32 f28; };
 struct Node1c51d8 { u8 pad[82]; u8 slot; };
 struct Grp1c51d8;
 void* f1c51d8_alloc(u32) asm("func_001050d8");
-void f1c51d8_ctor(Grp1c51d8*, void*) asm("func_001c51a0");
+void f1c51d8_ctor(Grp1c51d8*, void*) asm("YS__CROWD_M_EX760__CROWD_M_EX760");
 struct Grp1c51d8 {
     u8 pad[2548];
     u8* pool;

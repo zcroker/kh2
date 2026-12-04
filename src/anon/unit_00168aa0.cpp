@@ -107,7 +107,7 @@ namespace n00168be8 {
 struct Rel168Ent { u16 type; u16 flags; u32 pad; u32 ofs; u32 size; };
 struct Rel168Hdr { u32 pad; s32 count; u32 base; u32 pad2; Rel168Ent e[1]; };
 void kn__modelSetup(u32) asm("kn__modelSetup");
-void func_00131e80(u32) asm("func_00131e80");
+void color_tree_relocate(u32) asm("color_tree_relocate");
 void func_0013a8b8(u32) asm("func_0013a8b8");
 void ryj__EFFECT_DATA__Setup(u32) asm("ryj__EFFECT_DATA__Setup");
 void func_00127d40(u32) asm("func_00127d40");
@@ -134,7 +134,7 @@ void bar_relocate(Rel168Hdr* h) {
             kn__modelSetup(p);
             break;
         case 7:
-            func_00131e80(p);
+            color_tree_relocate(p);
             func_0013a8b8(p);
             break;
         case 8:
@@ -253,7 +253,7 @@ u32 func_00168f18() asm("_Z13func_00168f18v");
 u32 func_00168f18() {
     YS__FILE__Init(0xFFFFFFFFu);
     pad_system_init();
-    func_001b13d8();
+    databuff_attach();
     YS__OBJENTRY__Load();
     YS__PROGRESS__Read();
     YS__BATTLE__SysInit();
@@ -266,7 +266,7 @@ u32 func_00168f18() {
     func_0019f790();
     YS__MESSAGE__SysInit();
     YS__JIGSAW__Init();
-    return func_001b13f0();
+    return databuff_detach();
 }
 }  // namespace n00168f18
 
@@ -332,7 +332,7 @@ void func_00170320(s32) asm("func_00170320");
 void YS__SELECTOR__AreaInit(void) asm("YS__SELECTOR__AreaInit");
 void func_00191758(void) asm("func_00191758");
 void YS__MISSION__Init(void) asm("YS__MISSION__Init");
-void func_00198b88(void) asm("func_00198b88");
+void signal_hook_pool_init(void) asm("signal_hook_pool_init");
 void func_001aebf0(Area169*) asm("func_001aebf0");
 void func_001947a0(void) asm("func_001947a0");
 void YS__AREADATA__InitSet(void*) asm("YS__AREADATA__InitSet");
@@ -358,7 +358,7 @@ void YS__AreaInit(u32 a) {
     YS__SELECTOR__AreaInit();
     func_00191758();
     YS__MISSION__Init();
-    func_00198b88();
+    signal_hook_pool_init();
     func_001aebf0(ar);
     func_001947a0();
     YS__AREADATA__InitSet(ar->f4);
@@ -439,7 +439,7 @@ void func_0017dec0(void) asm("func_0017dec0");
 void YS__ENEMY__Init(void) asm("YS__ENEMY__Init");
 void func_001aeae0(void) asm("func_001aeae0");
 void YS__UNITSCRIPT__Init(void) asm("YS__UNITSCRIPT__Init");
-void func_001a0bc0(void) asm("func_001a0bc0");
+void sheet_pool_init(void) asm("sheet_pool_init");
 void YS__ATTACK__Init(void) asm("YS__ATTACK__Init");
 void YS__MAGIC__Init(void) asm("YS__MAGIC__Init");
 void YS__SIGNAL__Init(void) asm("YS__SIGNAL__Init");
@@ -477,7 +477,7 @@ void YS__AreaStart(void) {
     YS__ENEMY__Init();
     func_001aeae0();
     YS__UNITSCRIPT__Init();
-    func_001a0bc0();
+    sheet_pool_init();
     YS__ATTACK__Init();
     YS__MAGIC__Init();
     YS__SIGNAL__Init();
@@ -501,7 +501,7 @@ void YS__AreaStart(void) {
 namespace n00169308 {
 void YS__MAGIC__ClearAll(void) asm("YS__MAGIC__ClearAll");
 void func_001ba740(void) asm("func_001ba740");
-void func_001b24c8(void) asm("func_001b24c8");
+void path_buffer_free_all(void) asm("path_buffer_free_all");
 void func_001bb468(void) asm("func_001bb468");
 void YS__MESSAGE__Exit(s32) asm("YS__MESSAGE__Exit");
 void func_001b83d0(void) asm("func_001b83d0");
@@ -516,7 +516,7 @@ void AreaExit(void) asm("_ZN2YS8AreaExitEv");
 void AreaExit(void) {
     YS__MAGIC__ClearAll();
     func_001ba740();
-    func_001b24c8();
+    path_buffer_free_all();
     func_001bb468();
     YS__MESSAGE__Exit(2);
     func_001b83d0();

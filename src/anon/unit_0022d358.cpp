@@ -244,7 +244,7 @@ void func_0022d728(u8* a0) {
 
 // 0022d778 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0022d778 {
-void func_00143298(...) asm("func_00143298");
+void dk__Octree__wallClipOn(...) asm("dk__Octree__wallClipOn");
 void dk__Octree__wallClipOff(...) asm("dk__Octree__wallClipOff");
 u32 sa__EVENT__checkStart(...) asm("sa__EVENT__checkStart");
 /*TARGET 0022d778*/
@@ -255,7 +255,7 @@ void sa__EVENT__set_bin_wall_clip(u8* a0) {
         return;
     }
     if (((EvCmd*)s0)->arg_6 == 0) {
-        func_00143298();
+        dk__Octree__wallClipOn();
     } else {
         dk__Octree__wallClipOff();
     }
@@ -401,8 +401,8 @@ struct WinReq
 void *W1688_area_alloc(u32) asm("_ZN4AREA5AllocEj");
 void W1688_obj2d_ctor(void *self, void *win) asm("_ZN2YS12WINDOW_OBJ2DC1EPNS_6WINDOWE");
 void func_00102448(u32, s32) asm("_ZN2Tz9TaskYieldEz");
-void func_001ad0f8(void *, s32, s32) asm("func_001ad0f8");
-void func_001ad330(void *, s32) asm("func_001ad330");
+void YS__WINDOW_BALLOON__ctor_dup(void *, s32, s32) asm("YS__WINDOW_BALLOON__ctor_dup");
+void YS__WINDOW_TUTORIAL__ctor(void *, s32) asm("YS__WINDOW_TUTORIAL__ctor");
 void sa__EVENT__waitMessageOn(void) asm("sa__EVENT__waitMessageOn");
 void sa__EVENT__waitMessageOff(void) asm("sa__EVENT__waitMessageOff");
 s32 sa__EVENT__isJumpMode(s32) asm("sa__EVENT__isJumpMode");
@@ -438,7 +438,7 @@ void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task)
           {
             s16 id = req->id;
             void* w = W1688_area_alloc(0xb6c);
-            func_001ad0f8(w, id, 0);
+            YS__WINDOW_BALLOON__ctor_dup(w, id, 0);
             W1688_obj2d_ctor(W1688_area_alloc(0x1c), w);
             D_01dad9c0[i].obj = (void **) w;
             break;
@@ -449,7 +449,7 @@ void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task)
           {
             s16 id = req->id;
             void* w = W1688_area_alloc(0x1230);
-            func_001ad330(w, id);
+            YS__WINDOW_TUTORIAL__ctor(w, id);
             W1688_obj2d_ctor(W1688_area_alloc(0x1c), w);
             D_01dad9c0[i].obj = (void **) w;
             break;
@@ -458,7 +458,7 @@ void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task)
           {
             s16 id = req->id;
             void* w = W1688_area_alloc(0x1230);
-            func_001ad330(w, id);
+            YS__WINDOW_TUTORIAL__ctor(w, id);
             W1688_obj2d_ctor(W1688_area_alloc(0x1c), w);
             D_01dad9c0[i].obj = (void **) w;
             break;
@@ -903,7 +903,7 @@ void YS__OBJ__is_valid(void*) asm("YS__OBJ__is_valid");
 // list_contains_ptr
 double fptodp(f32) asm("fptodp");
 // float_to_double
-double func_002f83f0(double) asm("func_002f83f0");
+double fabs(double) asm("fabs");
 f32 __truncdfsf2(double) asm("__truncdfsf2");
 // double_trunc
 struct Rot { s16 pad0, pad1; s16 a, b, nx, ny, nz; };
@@ -917,13 +917,13 @@ void sa__EVENT__set_mirror_seq(Rot* r) {
     Hold* v = (Hold*)func_00227d10(r->b);
     YS__OBJ__is_valid(v->o);  // list_contains_ptr
     f32* o = v->o;
-    o[12] = __truncdfsf2(func_002f83f0(fptodp(o[12])));  // double_trunc
+    o[12] = __truncdfsf2(fabs(fptodp(o[12])));  // double_trunc
     if (r->nx) { v->o[12] = -v->o[12];  }
     o = v->o;
-    o[13] = __truncdfsf2(func_002f83f0(fptodp(o[13])));  // double_trunc
+    o[13] = __truncdfsf2(fabs(fptodp(o[13])));  // double_trunc
     if (r->ny) { v->o[13] = -v->o[13];  }
     o = v->o;
-    o[14] = __truncdfsf2(func_002f83f0(fptodp(o[14])));  // double_trunc
+    o[14] = __truncdfsf2(fabs(fptodp(o[14])));  // double_trunc
     if (r->nz) v->o[14] = -v->o[14];
 }
 }  // namespace n0022e4f0
@@ -976,7 +976,7 @@ void sa__EVENT__setScale(s32 which, u8* a1, f32 f) {
 // 0022e728 (was gap)
 namespace n0022e728 {
 s32 YS__OBJ__is_valid(u32) asm("YS__OBJ__is_valid");
-s32 func_0014f0e0(f32*) asm("func_0014f0e0");
+s32 value_approach_step_frame(f32*) asm("value_approach_step_frame");
 void sa__EVENT__setScale(s32, u32, f32) asm("sa__EVENT__setScale");
 void func_00106420(f32*) asm("func_00106420");
 void TASK__kill(u8*) asm("TASK__kill");
@@ -986,7 +986,7 @@ void func_0022e728(u8* t) {
     if (!YS__OBJ__is_valid(obj)) return;
     f32* v = (f32*)((EvObjTask*)t)->work;
     s32 which = ((EvObjTask*)t)->which;
-    if (func_0014f0e0(v) == 0) {
+    if (value_approach_step_frame(v) == 0) {
         sa__EVENT__setScale(which, obj, v[0]);
         func_00106420(v);
         ((EvObjTask*)t)->work = 0;
@@ -1227,7 +1227,7 @@ void sa__EVENT__set_lookat_seq(W1975Ev* self) {
 // 0022ed70 (was gap)
 namespace n0022ed70 {
 s32 YS__OBJ__is_valid(u8*) asm("YS__OBJ__is_valid");
-s32 func_0014f0e0(f32*) asm("func_0014f0e0");
+s32 value_approach_step_frame(f32*) asm("value_approach_step_frame");
 void func_00106420(f32*) asm("func_00106420");
 void TASK__kill(u8*) asm("TASK__kill");
 void func_0022ed70(u8* t) asm("func_0022ed70");
@@ -1235,7 +1235,7 @@ void func_0022ed70(u8* t) {
     u8* obj = (u8*)((EvObjTask*)t)->obj;
     if (!YS__OBJ__is_valid(obj)) return;
     f32* v = (f32*)((EvObjTask*)t)->work;
-    if (func_0014f0e0(v) == 0) {
+    if (value_approach_step_frame(v) == 0) {
         ((EvActor*)obj)->field_9a8 = v[0];
         func_00106420(v);
         ((EvObjTask*)t)->work = 0;

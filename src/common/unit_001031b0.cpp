@@ -609,7 +609,7 @@ u32 MENU__IsMapJump__b15(void) asm("MENU__IsMapJump");
 void zero_global_byte__b15(void) asm("zero_global_byte");
 void save_stack_close__b15(void) asm("save_stack_close");
 u8 dk__Pause__isDisable__b15(void) asm("dk__Pause__isDisable");
-void func_001ddc48__b15(void) asm("func_001ddc48");
+void ryj__EFFECT__clear_all_flag_4000000__b15(void) asm("ryj__EFFECT__clear_all_flag_4000000");
 void func_001e0328__b15(void) asm("func_001e0328");
 void MENU__ExecMapJump__b15(void) asm("MENU__ExecMapJump");
 void pad_lock_all__b15(void) asm("pad_lock_all");
@@ -624,7 +624,7 @@ extern u32 D_0032ba48__b15 asm("D_0032ba48");
 #define zero_global_byte zero_global_byte__b15
 #define save_stack_close save_stack_close__b15
 #define dk__Pause__isDisable dk__Pause__isDisable__b15
-#define func_001ddc48 func_001ddc48__b15
+#define ryj__EFFECT__clear_all_flag_4000000 ryj__EFFECT__clear_all_flag_4000000__b15
 #define func_001e0328 func_001e0328__b15
 #define MENU__ExecMapJump MENU__ExecMapJump__b15
 #define pad_lock_all pad_lock_all__b15
@@ -652,7 +652,7 @@ void func_00103a40(void) {
 
     save_stack_close();
     D_0032ba1c = dk__Pause__isDisable();  // get_global_347e08
-    func_001ddc48();
+    ryj__EFFECT__clear_all_flag_4000000();
     func_001e0328();
 
     if (MENU__IsMapJump() != 0) {  // get_hook_ptr
@@ -677,7 +677,7 @@ void func_00103a40(void) {
 #undef zero_global_byte
 #undef save_stack_close
 #undef dk__Pause__isDisable
-#undef func_001ddc48
+#undef ryj__EFFECT__clear_all_flag_4000000
 #undef func_001e0328
 #undef MENU__ExecMapJump
 #undef pad_lock_all

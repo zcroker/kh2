@@ -78,7 +78,7 @@ f32 func_002f8ad0(f32, f32);
 f32 func_0017ce10(f32);
 void fmatrix_set_identity(M159790*);
 void func_0011b720(M159790*, f32);
-void func_0013f648(C159790*);
+void dk__ObjCamera__resetVectors(C159790*);
 void dk__ObjCamera__cancelSubjective(f32);
 void to_161f48_arg1(f32);
 void TASK__kill(TASK*);
@@ -135,7 +135,7 @@ extern "C" void dk__TalkCamera__calcCamera(C159790* c)
     }
     c->f48 = D_004f3600;
     c->x52 = 0;
-    func_0013f648(c);
+    dk__ObjCamera__resetVectors(c);
 }
 
 namespace dk {
@@ -169,7 +169,7 @@ void TalkCamera::ensureTask(TASK* task) {
 
 }  // namespace dk
 
-extern "C" void func_00159c20(void) {
+extern "C" void dk__TalkCamera__destroy(void) {
     FIELD_CreateTask(1, 25990, dk::TalkCamera::ensureTask);
     to_161f48_arg1(8.0f);
 }

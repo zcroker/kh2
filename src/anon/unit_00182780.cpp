@@ -13,9 +13,9 @@ struct UnitHdr { u32 f0; s32 n; u8 data[1]; };
 extern "C" {
 UnitHdr* YS__AREADATA__GetUnitData(void*);
 UnitItem* YS__UNIT_GROUP__operator_new(s32);
-void func_00199aa0(UnitItem*, void*, u8*);
-void func_00199cd0(void*);
-void func_00199998(void*);
+void YS__UNIT_GROUP__UNIT_GROUP(UnitItem*, void*, u8*);
+void unit_group_delete_objs(void*);
+void YS__UNIT_GROUP__operator_delete(void*);
 void YS__UNIT_GROUP__read_request(void*);
 void YS__UNITSCRIPT__Start(void*);
 void YS__UNIT_GROUP__init_appear(void*);
@@ -81,8 +81,8 @@ YS::UNIT::~UNIT() {
     if (f != 0) return;
     void* p = obj;
     if (!p) return;
-    func_00199cd0(p);
-    func_00199998(p);
+    unit_group_delete_objs(p);
+    YS__UNIT_GROUP__operator_delete(p);
 }
 
 void YS::UNIT::update() {
@@ -114,7 +114,7 @@ void YS__UNIT__Entry(void* o, u8 f) {
     u8* p = h->data;
     for (s32 i = 0; i < h->n; i++) {
         UnitItem* it = YS__UNIT_GROUP__operator_new(56);
-        func_00199aa0(it, o, p);
+        YS__UNIT_GROUP__UNIT_GROUP(it, o, p);
         new YS::UNIT((u32)o, it, f);
         p = it->f52 + it->def->f12 * 8;
     }
@@ -175,7 +175,7 @@ void u_call0_00182d80(void) {
     for (s32 i = D_0034ed00 - 1; i >= 0; i--) delete &D_01c60588[i];
 }
 
-void func_00182df0(void) { D_0034ed04 = 0; }
+void YS__UNIT__ClearPlayer(void) { D_0034ed04 = 0; }
 void func_00182e00(void) {}
 
 u32 YS__UNIT__GetPath(u32 a0) {

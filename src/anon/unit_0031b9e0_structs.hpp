@@ -11,7 +11,7 @@ struct F116 { u32 c0 : 1; u32 c1 : 1; u32 c2 : 1; u32 rest : 29; };
 }  // namespace n0031b9e0
 
 // Six quadword vectors followed by three s16 indices and state words
-// (reset by func_0031b9e0, written by gpr_field_update).
+// (reset by obj_reset_state_vectors, written by gpr_field_update).
 struct Obj0031b9e0 {
     u8 vec[6][16];              // 0x00: cleared to (0,0,0,1)
     s16 field_60;               // 0x60
@@ -231,8 +231,8 @@ struct DkSprite0034a440 {
     DkSprite198 sprite;         // 0x000
     u32 field_198;              // 0x198
     u8 pad_19c[0x24];
-    u8 field_1c0[0x20];         // 0x1c0: built by func_0014b920
-    u8 field_1e0[0x20];         // 0x1e0: built by func_0014b920
+    u8 field_1c0[0x20];         // 0x1c0: built by scis_init_packet
+    u8 field_1e0[0x20];         // 0x1e0: built by scis_init_packet
 };
 typedef char check_DkSprite0034a440_field_198[(offsetof(DkSprite0034a440, field_198) == 0x198) ? 1 : -1];
 typedef char check_DkSprite0034a440_field_1c0[(offsetof(DkSprite0034a440, field_1c0) == 0x1c0) ? 1 : -1];

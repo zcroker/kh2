@@ -12,7 +12,7 @@ struct TASK;
 struct PROC;
 
 extern "C" {
-void func_002b9bd0(void);
+void sound_system_init(void);
 void func_00105a10(void);
 TASK_MANAGER* func_00102508(void*, u32);
 void YS__CACHE_BUFF__init_heap(void);
@@ -121,7 +121,7 @@ extern u8 D_0032bb30[];
 extern PROC D_0032b9a0;
 
 void func_00101d50(void) {
-    func_002b9bd0();
+    sound_system_init();
 }
 
 void func_00101d68(void) {

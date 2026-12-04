@@ -148,10 +148,10 @@ extern u8 D_003625a8[] asm("D_003625a8");
 /*TARGET 002d72e0*/
 // 0x002cff98: definition moved into src/anon/unit_002cf260.cpp
 
-u8 func_002d72e0(u8* o) asm("func_002d72e0");
+u8 Ti__MGHachimitsu__dtor_2(u8* o) asm("Ti__MGHachimitsu__dtor_2");
 // 0x002cff98: definition moved into src/anon/unit_002cf260.cpp
 
-u8 func_002d72e0(u8* o) {
+u8 Ti__MGHachimitsu__dtor_2(u8* o) {
     *(u8**)o = D_003625a8;
     void* p = *(void**)(o + 160);
     if (p) {
@@ -1236,8 +1236,8 @@ struct LFlag { u8 pad; };
 typedef void (*ObjFn)(Obj*);
 struct Obj { ObjFn* vt; u8 pad4[4]; Kind* kind; u8 pad0c[2040 - 12]; u32 f7f8; u8 pad7fc[2800 - 2044]; LFlag flag; };
 s32 lflag_check(LFlag*, u32) asm("_ZN2Ti5LFlag5checkEj");
-void quat_from_mtx(Quat*, Mtx*) asm("func_002e42d8");
-Quat quat_slerp(const Quat&, const Quat&, f32) asm("func_002e47a8");
+void quat_from_mtx(Quat*, Mtx*) asm("quat_from_matrix_2");
+Quat quat_slerp(const Quat&, const Quat&, f32) asm("quat_slerp");
 Mtx quat_to_mtx(const Quat&) asm("func_002e4588");
 Rgn* YS__OBJ__search_collision(Obj*, s32, s32) asm("YS__OBJ__search_collision");
 void YS__COLLISION__set(Hit*, Obj*, Rgn*) asm("YS__COLLISION__set");

@@ -57,7 +57,7 @@ U3197D0_CHECK(DkObj592, sub_20, 0x20);
 U3197D0_CHECK(DkObj592, sub_140, 0x140);
 U3197D0_SIZE(DkObj592, 592);
 
-// 336 bytes: vt 00348678, word at +12, sub-object at +32 (func_0013ee88).
+// 336 bytes: vt 00348678, word at +12, sub-object at +32 (dk__Ft4__Ft4_2).
 struct DkObj336 {
     u32 vt;
     u8 pad_4[8];
@@ -109,7 +109,7 @@ U3197D0_CHECK(DkInformation, a1a30, 6704);
 U3197D0_CHECK(DkInformation, m3260, 12896);
 U3197D0_CHECK(DkInformation, a33b0, 13232);
 
-// Object torn down by func_0031b3b8.
+// Object torn down by dk__GAUGE_FRIEND__ctor.
 struct DkWidget3b8 {
     DkWidgetHead head;
     DkObj412 a394[4];
@@ -119,7 +119,7 @@ struct DkWidget3b8 {
 U3197D0_CHECK(DkWidget3b8, a394, 916);
 U3197D0_CHECK(DkWidget3b8, aa10, 2576);
 
-// Object built by func_0031b4f0: 6 objects at +48, then 16 rows of 2 at +2496.
+// Object built by dk__GAUGE_ENEMY__ctor: 6 objects at +48, then 16 rows of 2 at +2496.
 struct DkWidget4f0 {
     u32 vt;
     u8 pad_4[8];
@@ -162,7 +162,7 @@ struct Clear3199d0 {
 U3197D0_CHECK(Clear3199d0, field_34, 0x34);
 U3197D0_CHECK(Clear3199d0, field_241, 0x241);
 
-// Object whose flag word at 0x10c is set (|= 0x300) by func_00319f50 and cleared (bit 0x100) by func_00319f60.
+// Object whose flag word at 0x10c is set (|= 0x300) by func_00319f50 and cleared (bit 0x100) by obj_show_clear_flag100.
 struct Flags10c {
     u8 pad_0[0x10c];
     u32 flags_10c;

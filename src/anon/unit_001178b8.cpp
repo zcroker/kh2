@@ -11,9 +11,9 @@
 namespace n001178b8 {
 /*TARGET 001178b8*/
 // 0x00113420: definition moved into src/anon/unit_001117d8.cpp
-u8* func_001178b8(u8* d, u8* s) asm("func_001178b8");
+u8* kn__Stitch__getPosition(u8* d, u8* s) asm("kn__Stitch__getPosition");
 // 0x00113420: definition moved into src/anon/unit_001117d8.cpp
-u8* func_001178b8(u8* d, u8* s) {
+u8* kn__Stitch__getPosition(u8* d, u8* s) {
     s += 1600;
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
     return d;
@@ -25,10 +25,10 @@ namespace n001178d0 {
 /*TARGET 001178d0*/
 // 0x0011a750: definition moved into src/anon/unit_0011a660.cpp
 
-u32 func_001178d0(u32 a0) asm("_Z13func_001178d0j");
+u32 kn__Stitch__allocEffectSlot(u32 a0) asm("_Z27kn__Stitch__allocEffectSlotj");
 // 0x0011a750: definition moved into src/anon/unit_0011a660.cpp
 
-u32 func_001178d0(u32 a0) {
+u32 kn__Stitch__allocEffectSlot(u32 a0) {
     u32 v0 = 0u;
     u32 t6 = (u32)((s32)a0 + (32));
     u32 t5;
@@ -103,7 +103,7 @@ struct W3831SlotP { s32 d; s32 w; s32 z; s32 pad; };
 struct W3831Slot64 { u8 pad[32]; W3831SlotH h; W3831SlotP p; f32 v0[4]; f32 v1[4]; };
 struct W3831Slot { W3831SlotH h; W3831SlotP p; f32 v0[4]; f32 v1[4]; };
 struct W3831SlotMgr { s32 pad0; s32 owner; u8 pad8[24]; W3831Slot slot[24]; };
-s32 func_001178d0(W3831SlotMgr*) asm("func_001178d0");
+s32 kn__Stitch__allocEffectSlot(W3831SlotMgr*) asm("kn__Stitch__allocEffectSlot");
 s32 func_00111e38(s32) asm("func_00111e38");
 /*TARGET 00117970*/
 s32 kn__Stitch__startEffect(W3831SlotMgr* m, s32 a, s32 y, s32 z, s32 w, u8 b, s32 c, s32 d) asm("kn__Stitch__startEffect");
@@ -114,7 +114,7 @@ s32 kn__Stitch__startEffect(W3831SlotMgr* m, s32 a, s32 y, s32 z, s32 w, u8 b, s
     register s32 w_ asm("$16") = w;
     register s32 d_ asm("$18") = d;
     asm("" : "+r"(d_));
-    s32 i = func_001178d0(m);
+    s32 i = kn__Stitch__allocEffectSlot(m);
     W3831Slot64* s = (W3831Slot64*)((i << 6) + (u32)m);
     W3831SlotP* p = &s->p;
     register W3831SlotH* h asm("$13") = &s->h;
@@ -147,10 +147,10 @@ namespace n00117aa8 {
 /*TARGET 00117aa8*/
 // 0x00111040: definition moved into src/anon/unit_00110b00.cpp
 
-void func_00117aa8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00117aa8jjjj");
+void entry64_set_bit30(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17entry64_set_bit30jjjj");
 // 0x00111040: definition moved into src/anon/unit_00110b00.cpp
 
-void func_00117aa8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void entry64_set_bit30(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r5 = (u32)(r5 << 6);
     r14 = (u32)(0x4000u << 16);
@@ -230,9 +230,9 @@ void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
 void entry64_clear_fields(Obj*, s32) asm("entry64_clear_fields");
 /*TARGET 00117b38*/
 // entry64_clear_fields
-void func_00117b38(Obj* o) asm("func_00117b38");
+void kn__Stitch__Stitch_2(Obj* o) asm("kn__Stitch__Stitch_2");
 // entry64_clear_fields
-void func_00117b38(Obj* o)
+void kn__Stitch__Stitch_2(Obj* o)
 {
     kn__FriendPersonality__FriendPersonality_base(o);
     o->vt = D_003476f0;
@@ -310,8 +310,8 @@ void entry64_clear_fields(void*, s32) asm("entry64_clear_fields");
 void func_0018f028(void*) asm("func_0018f028");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 /*TARGET 00117d18*/
-void func_00117d18(u8* p) asm("func_00117d18");
-void func_00117d18(u8* p) {
+void kn__Stitch__dtor_base(u8* p) asm("kn__Stitch__dtor_base");
+void kn__Stitch__dtor_base(u8* p) {
     NoTail nt;
     *(void**)p = D_003476f0;
     s32 i = 0;
@@ -468,9 +468,9 @@ s32 func_001917c0(void) asm("_ZN2YS6STATUS12IsBattleModeEv");
 f32 func_0017ce10(f32) asm("_ZN2YS4MATH9FixRadianEf");
 f32 func_002f8870(f32) asm("fabsf");
 void func_0017f540(void*, s32, f32, f32) asm("_ZN2YS6MOTION6changeEiff");
-s32 func_00116d08(Who117f60*) asm("func_00116d08");
+s32 kn__Stitch__isNearTarget(Who117f60*) asm("kn__Stitch__isNearTarget");
 void kn__Stitch__calc_move_target(Who117f60*, s32) asm("kn__Stitch__calc_move_target");
-void func_001168c0(Who117f60*) asm("func_001168c0");
+void kn__Stitch__updateYawFromDir(Who117f60*) asm("kn__Stitch__updateYawFromDir");
 
 s32 func_00117f60(Who117f60* w, void* e, Tgt117f60* t, s32* score, u8 check) asm("func_00117f60");
 s32 func_00117f60(Who117f60* w, void* e, Tgt117f60* t, s32* score, u8 check)
@@ -517,7 +517,7 @@ s32 func_00118108(Who117f60* w, s32 a1, Tgt117f60* t, s32* score, u8 check)
         if (w->model->f268 & 0x800) return 0;
         if (func_0010ef48(w->model)) return 0;
         if (kn__Friend__isContinueAction(w->model)) {
-            if (func_00116d08(w)) goto no;
+            if (kn__Stitch__isNearTarget(w)) goto no;
         } else if (kn__Friend__isSameAction(w->model, a1)) goto no;
         return 1;
     no:
@@ -531,7 +531,7 @@ s32 func_00118108(Who117f60* w, s32 a1, Tgt117f60* t, s32* score, u8 check)
     f32 sp = w->dir.normalize() * D_00349e18;
     w->dir.w = sp;
     if (w->maxSpeed < sp) w->dir.w = w->maxSpeed;
-    func_001168c0(w);
+    kn__Stitch__updateYawFromDir(w);
     return 1;
 }
 }  // namespace n00117f60

@@ -193,7 +193,7 @@ kn__ModelSKL__drawNormal:
 	lw	$5,236($29)
 	beqz	$2,.L00121f60
 	lw	$4,224($29)
-	jal	func_00109708
+	jal	gif_add_tex2_default
 	lw	$4,220($29)
 	lw	$4,224($29)
 .L00121f60:
@@ -341,7 +341,7 @@ kn__ModelSKL__drawNormal:
 	lw	$16,4($15)
 	lbu	$6,7($20)
 	move	$4,$2
-	jal	func_00109f58
+	jal	gs_alpha_for_blend_mode
 	move	$5,$16
 	li	$15,-49
 	sd	$2,264($29)
@@ -533,7 +533,7 @@ kn__ModelSKL__drawNormal:
 	move	$4,$2
 	lbu	$6,3($17)
 	lw	$15,4($14)
-	jal	func_00109f58
+	jal	gs_alpha_for_blend_mode
 	lw	$5,4($15)
 	lbu	$13,2($17)
 	li	$15,127
@@ -571,7 +571,7 @@ kn__ModelSKL__drawNormal:
 	addiu	$8,$8,-1
 	move	$5,$0
 	li	$6,2
-	jal	func_00132390
+	jal	kn__AnimationWork__findMatch
 	li	$7,-1
 	beqz	$2,.L00122590
 	move	$17,$2
@@ -622,7 +622,7 @@ kn__ModelSKL__drawNormal:
 	andi	$5,$5,0x3ff
 	dsll32	$5,$5,0x0
 	dsra32	$5,$5,0x0
-	jal	func_001334a8
+	jal	kn__UVScrollWork__calcOffset
 	addiu	$5,$5,1
 	sw	$2,156($29)
 .L00122590:
@@ -975,7 +975,7 @@ kn__ModelSKL__drawNormal:
 .L00122a74:
 	beqzl	$22,.L001228d0
 	lw	$14,192($29)
-	jal	func_00109690
+	jal	gif_add_texflush
 	lw	$4,220($29)
 	b	.L001228d0
 	lw	$14,192($29)
@@ -1269,7 +1269,7 @@ kn__ModelSKL__drawNormal:
 	bnez	$15,.L00122888
 	addiu	$15,$29,144
 	lw	$4,216($29)
-	jal	func_00134c00
+	jal	LIGHTSET__addPacket
 	lw	$5,220($29)
 	b	.L00122884
 	addiu	$14,$29,160
@@ -1289,7 +1289,7 @@ kn__ModelSKL__drawNormal:
 	move	$4,$2
 	lbu	$6,3($17)
 	lw	$15,4($13)
-	jal	func_00109f58
+	jal	gs_alpha_for_blend_mode
 	lw	$5,4($15)
 	jal	get_global_34ed4
 	move	$16,$2
@@ -1297,7 +1297,7 @@ kn__ModelSKL__drawNormal:
 	move	$4,$2
 	lbu	$6,3($17)
 	lw	$15,4($14)
-	jal	func_00109ea8
+	jal	gs_test_for_blend_mode
 	lw	$5,4($15)
 	lbu	$13,2($17)
 	li	$15,127
@@ -1455,7 +1455,7 @@ kn__ModelSKL__drawNormal:
 	bnezl	$14,.L00121ef4
 	addiu	$2,$16,80
 	lw	$4,216($29)
-	jal	func_00134c00
+	jal	LIGHTSET__addPacket
 	lw	$5,220($29)
 	b	.L00121ef4
 	addiu	$2,$16,80

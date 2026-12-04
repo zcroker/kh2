@@ -30,7 +30,7 @@ struct YsPartyObj {
     u8 pad_0x10[0x10];
     f32 field_20[4];            // 0x020
     u8 pad_0x30[0x10];
-    f32 field_40[4];            // 0x040 (passed by address to func_0011c4e8)
+    f32 field_40[4];            // 0x040 (passed by address to kn__ModelObj__calcWithMatrix)
     u8 pad_0x50[0xa8];
     f32 field_f8;               // 0x0f8
     u8 pad_0xfc[8];

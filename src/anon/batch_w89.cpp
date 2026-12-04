@@ -35,7 +35,7 @@ void func_0011d440(void);
 void fmatrix_set_identity(Mtx*);
 void kn__Motion__calc(u8*, u32, u32, u32, u32, u32, f32);
 // Loads the given matrix (or identity when null) into the shared work matrix, then sets up the object.
-void func_0011c6a8(u8* o, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, Mtx* m, f32 f);  // 0x0011c6a8: definition moved into src/anon/unit_0011c128.cpp
+void kn__ModelObj__calcMotion(u8* o, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, Mtx* m, f32 f);  // 0x0011c6a8: definition moved into src/anon/unit_0011c128.cpp
 }
 }
 
@@ -78,8 +78,8 @@ void dk__Sprite__create(u8*, u32, u32, s32, u32, u32);
 void func_00138c40(u8*, u32, u32);
 f32 mul_float684_692(u8*);  // mul_float684_692
 void func_00138d48(u8*, f32, f32, f32, f32);
-void func_0013d1d0(u8*);
-void func_0013d208(u8* o);  // 0x0013d208: definition moved into src/anon/unit_0013a8b8.cpp
+void dk__COMMAND_DRAW__hideBGIfFlag8(u8*);
+void dk__COMMAND_DRAW__createBGSprite(u8* o);  // 0x0013d208: definition moved into src/anon/unit_0013a8b8.cpp
 }
 }
 
@@ -136,7 +136,7 @@ s32 byte48_ge100(u8*, u8*);
 u32 func_0016bff0(u8*);
 void func_001956e8(u8*, u32);
 s32 func_0016bf20(u8*);
-void func_0019ab80(u8*);
+void unit_group_dec_count(u8*);
 void YS__UNIT_GROUP__leave_enemy(u8* o, u8* e);  // 0x0019aa60: definition moved into src/anon/unit_00199688.cpp
 }
 }
@@ -438,7 +438,7 @@ static inline f32 Dot(const QWord& a, const QWord& b)
 struct Plane { f32 x, y, z, d; };
 extern "C" {
 // Plane through three points: unit normal and signed distance.
-void func_00163568(Plane* out, const QWord& p0, const QWord& p1, const QWord& p2);  // 0x00163568: definition moved into src/anon/unit_001614e8.cpp
+void plane_from_points(Plane* out, const QWord& p0, const QWord& p1, const QWord& p2);  // 0x00163568: definition moved into src/anon/unit_001614e8.cpp
 }
 }
 
@@ -453,7 +453,7 @@ void set_vtbl_348c08_b(u8*);  // set_vtbl_348c08_b
 void dk__Ft4__dtor(u8*);  // set_vtbl_3486a8_d
 void set_vtbl_3486a8(u8*);  // set_vtbl_3486a8
 // Destructor body: own vtable, inlined member destructor (two arrays, members, base), base vtable.
-void func_0031dc78(u8* o);  // 0x0031dc78: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__Radar__dtor(u8* o);  // 0x0031dc78: definition moved into src/anon/unit_0031b9e0.cpp
 }
 }
 

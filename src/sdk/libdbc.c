@@ -28,7 +28,7 @@ struct B64 { unsigned char b[64]; };
 
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
 extern int sceSifBindRpc(DbcClient *, unsigned int, int);
-extern int func_002f5c48(const char *, ...);
+extern int dbc_debug_printf(const char *, ...);
 extern int scePrintf(const char *, ...);
 extern int func_00305620(struct DbcSema *);
 extern int func_00305630(int);
@@ -72,7 +72,7 @@ int sceDbcInit(void)
     while (1) {
         if (sceSifBindRpc(&D_01e2d980_c, 0x80001300, 0) < 0)
             {
-                func_002f5c48("libdbc: bind failed\n");
+                dbc_debug_printf("libdbc: bind failed\n");
                 return 0;
             }
         if (D_01e2d980_c.serve != 0)
@@ -90,7 +90,7 @@ int sceDbcInit(void)
     while (1) {
         if (sceSifBindRpc(&D_01e2d9d0_c, 0x8000131c, 0) < 0)
             {
-                func_002f5c48("libdbc: bind failed\n");
+                dbc_debug_printf("libdbc: bind failed\n");
                 return 0;
             }
         if (D_01e2d9d0_c.serve != 0)
@@ -103,7 +103,7 @@ int sceDbcInit(void)
         while (1) {
             if (sceSifBindRpc(&D_01e2d9f8_c[j], 0x8000131e + j, 0) < 0)
                 {
-                func_002f5c48("libdbc: bind failed\n");
+                dbc_debug_printf("libdbc: bind failed\n");
                 return 0;
             }
             if (D_01e2d9f8_c[j].serve != 0)
@@ -121,13 +121,13 @@ int sceDbcInit(void)
         return 0;
     for (i = 15; i >= 0; i--)
         D_01e2fe00_i[i] = 0;
-    func_002f5c48("libdbc: SifDmaAddr %08x\n", D_01e2fd80_c);
+    dbc_debug_printf("libdbc: SifDmaAddr %08x\n", D_01e2fd80_c);
     sceDbcSetWorkAddr(D_01e2fd80_c);
     D_00363d10 = 1;
     return 1;
 }
 
-int func_002f4d18(void)
+int sceDbcEnd(void)
 {
     if (!D_00363d10)
         return 0;
@@ -137,7 +137,7 @@ int func_002f4d18(void)
     return 1;
 }
 
-int func_002f4d60(void)
+int dbc_get_work_addr(void)
 {
     if (sceSifCallRpc(D_01e2d980, 0x80001305, 0, D_01e2da80, 144, D_01e2da80, 144, 0, 0) < 0)
         return 0;
@@ -148,7 +148,7 @@ int sceDbcSetWorkAddr(void *x)
 {
     D_01e2da80[1] = (int)x;
     if (sceSifCallRpc(D_01e2d980, 0x80001304, 0, D_01e2da80, 144, D_01e2da80, 144, 0, 0) < 0) {
-        func_002f5c48("sceDbcSetWorkAddr: rpc error\n");
+        dbc_debug_printf("sceDbcSetWorkAddr: rpc error\n");
         return 0;
     }
     return D_01e2da80[0];
@@ -183,7 +183,7 @@ int sceDbcCreateSocket(DbcSocketParam *p, void *sbuf, void *rbuf)
     for (i = 0; i < 16; i++)
         s->name[i] = p->name[i];
     if (sceSifCallRpc(D_01e2d980, 0x80001301, 0, &D_01e2da80_s, 144, &D_01e2da80_s, 144, 0, 0) < 0) {
-        func_002f5c48("sceDbcCreateSocket: rpc error\n");
+        dbc_debug_printf("sceDbcCreateSocket: rpc error\n");
         func_00305640(D_01e2fe40);
         return 0;
     }
@@ -200,7 +200,7 @@ int sceDbcDeleteSocket(int x)
     func_00305660(D_01e2fe40);
     D_01e2da80[0] = x;
     if (sceSifCallRpc(D_01e2d980, 0x80001302, 0, D_01e2da80, 144, D_01e2da80, 144, 0, 0) < 0) {
-        func_002f5c48("sceDbcDeleteSocket: rpc error\n");
+        dbc_debug_printf("sceDbcDeleteSocket: rpc error\n");
         func_00305640(D_01e2fe40);
         return 0;
     }
@@ -223,7 +223,7 @@ int sceDbcGetDepNumber(int port)
     func_00305660(D_01e2fe40);
     D_01e2da80[0] = port;
     if (sceSifCallRpc(D_01e2d980, 0x80001303, 0, D_01e2da80, 144, D_01e2da80, 144, 0, 0) < 0) {
-        func_002f5c48("sceDbcGetDepNumber: rpc error\n");
+        dbc_debug_printf("sceDbcGetDepNumber: rpc error\n");
         func_00305640(D_01e2fe40);
         return 0;
     }
@@ -232,7 +232,7 @@ int sceDbcGetDepNumber(int port)
     return r;
 }
 
-int func_002f5190(int port)
+int dbc_get_port_connection(int port)
 {
     func_00305f18(&D_01e2fd80, (char *)&D_01e2fd80 + 128);
     DIntr();
@@ -247,7 +247,7 @@ int sceDbcInitSocket(int x)
     func_00305660(D_01e2fe40);
     D_01e2da80[0] = x;
     if (sceSifCallRpc(D_01e2d980, 0x80001315, 0, D_01e2da80, 144, D_01e2da80, 144, 0, 0) < 0) {
-        func_002f5c48("sceDbcInitSocket: rpc error\n");
+        dbc_debug_printf("sceDbcInitSocket: rpc error\n");
         func_00305640(D_01e2fe40);
         return 0;
     }
@@ -262,7 +262,7 @@ int sceDbcResetSocket(int x)
     func_00305660(D_01e2fe40);
     D_01e2da80[0] = x;
     if (sceSifCallRpc(D_01e2d980, 0x80001316, 0, D_01e2da80, 144, D_01e2da80, 144, 0, 0) < 0) {
-        func_002f5c48("sceDbcResetSocket: rpc error\n");
+        dbc_debug_printf("sceDbcResetSocket: rpc error\n");
         func_00305640(D_01e2fe40);
         return 0;
     }
@@ -277,7 +277,7 @@ int sceDbcGetDeviceStatus(int x)
     func_00305660(D_01e2fe40);
     D_01e2da80[0] = x;
     if (sceSifCallRpc(D_01e2d980, 0x80001317, 0, D_01e2da80, 144, D_01e2da80, 144, 0, 0) < 0) {
-        func_002f5c48("sceDbcGetDeviceStatus: rpc error\n");
+        dbc_debug_printf("sceDbcGetDeviceStatus: rpc error\n");
         func_00305640(D_01e2fe40);
         return 0;
     }
@@ -294,7 +294,7 @@ int func_002f5498(int *p)
     D_01e2da80[4] = p[2];
     D_01e2da80[5] = p[3];
     if (sceSifCallRpc(D_01e2d980, 0x8000131d, 0, D_01e2da80, 144, D_01e2da80, 144, 0, 0) < 0) {
-        func_002f5c48("sceDbcGetDeviceStatus: rpc error\n");
+        dbc_debug_printf("sceDbcGetDeviceStatus: rpc error\n");
         func_00305640(D_01e2fe40);
         return -1;
     }
@@ -319,7 +319,7 @@ int sceDbcSRData(int a, int b, int *n1, char *s, int *n2, char *r)
     for (i = 0; i < *n1; i++)
         p->s[i] = s[i];
     if (sceSifCallRpc(D_01e2d980, 0x80001318, 0, &D_01e2da80_p, 144, &D_01e2da80_p, 144, 0, 0) < 0) {
-        func_002f5c48("sceDbcSRData: rpc error\n");
+        dbc_debug_printf("sceDbcSRData: rpc error\n");
         func_00305640(D_01e2fe40);
         return 0;
     }
@@ -349,7 +349,7 @@ int sceDbcSendData(int a, int b, int *size, unsigned char *buf)
     for (i = 0; i < *size; i++)
         s->data[i] = buf[i];
     if (sceSifCallRpc(D_01e2d980, 0x80001319, 0, &D_01e2da80_r, 144, &D_01e2da80_r, 144, 0, 0) < 0) {
-        func_002f5c48("sceDbcSendData: rpc error\n");
+        dbc_debug_printf("sceDbcSendData: rpc error\n");
         func_00305640(D_01e2fe40);
         return 0;
     }
@@ -368,7 +368,7 @@ int sceDbcSendData2(int a, int t, int *sz, char *data)
     Pkt1951 *p;
     int i;
     if (*sz > 128) {
-        func_002f5c48("libdbc: SendData2 data length too long [%d]\n", *sz);
+        dbc_debug_printf("libdbc: SendData2 data length too long [%d]\n", *sz);
         return 0;
     }
     func_00305660(D_01e2fe40);
@@ -381,12 +381,12 @@ int sceDbcSendData2(int a, int t, int *sz, char *data)
     for (i = 0; i < *sz; i++)
         p->buf[i] = data[i];
     if (sceSifCheckStatRpc(D_01e2d9f8[D_00363d14]) == 1) {
-        func_002f5c48("dbcman : SendData2 BUSY\n");
+        dbc_debug_printf("dbcman : SendData2 BUSY\n");
         func_00305640(D_01e2fe40);
         return 0;
     }
     if (sceSifCallRpc(D_01e2d9f8[D_00363d14], D_00363d14, 1, &D_01e2fc00[D_00363d14], 144, &D_01e2fc00[D_00363d14], 144, 0, 0) < 0) {
-        func_002f5c48("sceDbcSendData2: rpc error\n");
+        dbc_debug_printf("sceDbcSendData2: rpc error\n");
         func_00305640(D_01e2fe40);
         return 0;
     }
@@ -402,12 +402,12 @@ int sceDbcSendData3(int a, int b, int *size, unsigned char *buf, void *end)
     DbcSend3 *s;
     int i;
     if (*size > 8320) {
-        func_002f5c48("libdbc: SendData3 data length too long [%d]\n", *size);
+        dbc_debug_printf("libdbc: SendData3 data length too long [%d]\n", *size);
         return 0;
     }
     func_00305660(D_01e2fe40);
     if (sceSifCheckStatRpc(D_01e2d9d0) == 1) {
-        func_002f5c48("dbcman : SendData3 BUSY\n");
+        dbc_debug_printf("dbcman : SendData3 BUSY\n");
         func_00305640(D_01e2fe40);
         return 0;
     }
@@ -436,7 +436,7 @@ int sceDbcReceiveData(int a, int b, int *size, unsigned char *buf)
     s->b = b;
     s->size = *size;
     if (sceSifCallRpc(D_01e2d980, 0x8000131a, 0, &D_01e2da80_r, 144, &D_01e2da80_r, 144, 0, 0) < 0) {
-        func_002f5c48("sceDbcReceiveData: rpc error\n");
+        dbc_debug_printf("sceDbcReceiveData: rpc error\n");
         func_00305640(D_01e2fe40);
         return 0;
     }
@@ -451,6 +451,6 @@ int sceDbcReceiveData(int a, int b, int *size, unsigned char *buf)
 }
 
 /* The library's debug print: compiled out, so it only takes its arguments. */
-int func_002f5c48(const char *fmt, ...)
+int dbc_debug_printf(const char *fmt, ...)
 {
 }

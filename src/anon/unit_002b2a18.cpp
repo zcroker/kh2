@@ -287,7 +287,7 @@ s32 func_0028b040(s32) asm("func_0028b040");
 extern s32 D_0035f200 asm("D_0035f200");
 extern u8 *D_0035f224 asm("D_0035f224");
 extern u8 *D_0035f638 asm("D_0035f638");
-void func_0014b950(u8 *, s16, s16, u16, u16) asm("func_0014b950");
+void scis_set_rect(u8 *, s16, s16, u16, u16) asm("scis_set_rect");
 void func_0014b9a8(u8 *) asm("func_0014b9a8");
 s32 func_0023aa58(u8 *) asm("func_0023aa58");
 s32 func_0023aa78(u8 *) asm("func_0023aa78");
@@ -310,7 +310,7 @@ void Tz__JmPuzzle__DrawMess(s32 a0, s32 a1, s32 a2)
   s32 m;
   s32 y;
   u8 *q;
-  func_0014b950(D_0035f224 + 32, a0, a1, x2, (*((s16 *) (D_0035f638 + 40))) * 9);
+  scis_set_rect(D_0035f224 + 32, a0, a1, x2, (*((s16 *) (D_0035f638 + 40))) * 9);
   func_0014b9a8(D_0035f224 + 32);
   n = func_0023aa58(p);
   m = func_0023aa78(p);

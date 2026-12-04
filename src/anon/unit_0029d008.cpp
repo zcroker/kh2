@@ -62,7 +62,7 @@ void *func_00192048(u32) asm("_Z16u_tail4_00192048jjjj");
 s32 func_0028afa8(s32) asm("_ZN2Tz6Select12GetSelectMaxEv");
 s32 test_bit_global_array(E29d *) asm("test_bit_global_array");
 u32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
-void *func_00192e50(void *, char *, s32, void *) asm("func_00192e50");
+void *message_format(void *, char *, s32, void *) asm("message_format");
 void func_002595e8(char *, void *) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
 void *YS__MESSAGE__get_line_length(void *) asm("YS__MESSAGE__get_line_length");
 void Tz__MenuUtil__MakeQuestionStr_2(char *, void *) asm("Tz__MenuUtil__MakeQuestionStr_2");
@@ -113,7 +113,7 @@ void Tz__JmDic__UpdateCharaSel(void)
       {
         void *m = func_00192048(t);
         t = k << 6;
-        func_00192e50(m, (((char *) D_0035f5ac) + t) + 0x108, 64, func_00192048(Tz__JmWorldSel__GetId2WorldName(D_0035f5ac->b4, 1)));
+        message_format(m, (((char *) D_0035f5ac) + t) + 0x108, 64, func_00192048(Tz__JmWorldSel__GetId2WorldName(D_0035f5ac->b4, 1)));
       }
       else
       {
@@ -128,7 +128,7 @@ void Tz__JmDic__UpdateCharaSel(void)
       if (e->flags & 0x400)
       {
         void *mm = func_00192048(t);
-        m = func_00192e50(mm, buf, 64, func_00192048(Tz__JmWorldSel__GetId2WorldName(D_0035f5ac->b4, 1)));
+        m = message_format(mm, buf, 64, func_00192048(Tz__JmWorldSel__GetId2WorldName(D_0035f5ac->b4, 1)));
       }
       else
       {
@@ -198,7 +198,7 @@ void func_001395f8(void*) asm("func_001395f8");
 void func_0028dcc0(void*, void*) asm("func_0028dcc0");
 s32 func_00192048(s32) asm("func_00192048");
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
-void func_00192e50(s32, char*, s32, s32) asm("func_00192e50");
+void message_format(s32, char*, s32, s32) asm("message_format");
 void func_002595e8(char*, s32) asm("func_002595e8");
 s32 func_0023aa18(void*) asm("func_0023aa18");
 s32 func_0023aa38(void*) asm("func_0023aa38");
@@ -265,7 +265,7 @@ void Tz__JmDic__CreateCharaInfo(void)
     s->x1a4 = 0x60000008;
     if (e->flags.v & 0x400) {
         s32 t = func_00192048(v);
-        func_00192e50(t, D_0035f5ac->name, 64, func_00192048(Tz__JmWorldSel__GetId2WorldName(D_0035f5ac->x4, 1)));
+        message_format(t, D_0035f5ac->name, 64, func_00192048(Tz__JmWorldSel__GetId2WorldName(D_0035f5ac->x4, 1)));
     } else {
         func_002595e8(D_0035f5ac->name, func_00192048(v));
     }
@@ -460,7 +460,7 @@ extern u8 *D_0035f224 asm("D_0035f224");
 extern Gw29dba0 *D_0035f5b0 asm("D_0035f5b0");
 u8 *func_002766d0(void) asm("func_002766d0");
 s32 func_0028b040(void *a) asm("func_0028b040");
-void func_0014b950(void *p, s16 x, s16 y, u16 w, u16 c) asm("func_0014b950");
+void scis_set_rect(void *p, s16 x, s16 y, u16 w, u16 c) asm("scis_set_rect");
 void func_0014b9a8(void *p) asm("func_0014b9a8");
 s32 func_0023aa58(void *p) asm("func_0023aa58");
 s32 func_0023aa78(void *p) asm("func_0023aa78");
@@ -482,7 +482,7 @@ void Tz__JmDic__DrawMess(s32 x, s32 y, s32 z)
   s32 b;
   ent = func_002766d0() + 24;
   sc = func_0028b040(D_0035f200);
-  func_0014b950(D_0035f224 + 32, x, y, 512 - x, D_0035f5b0->col * 7);
+  scis_set_rect(D_0035f224 + 32, x, y, 512 - x, D_0035f5b0->col * 7);
   func_0014b9a8(D_0035f224 + 32);
   a = func_0023aa58(ent);
   b = func_0023aa78(ent);
@@ -1089,7 +1089,7 @@ extern u32 D_0034b27c asm("D_0034b27c");
 u32 func_00103eb0() asm("func_00103eb0");
 void to_1025f8(u32, u32) asm("to_1025f8");
 // to_1025f8
-extern "C" void func_0015df98() asm("func_0015df98");
+extern "C" void glow_destroy_panel() asm("glow_destroy_panel");
 /*TARGET 0029e9d0*/
 void Glow::menuDestroy() {
     if (D_0035f5c0 == 0) {
@@ -1098,7 +1098,7 @@ void Glow::menuDestroy() {
 
     u32 v0 = func_00103eb0();
     to_1025f8(*(u32*)(v0 + 4), D_0035f5c0);  // to_1025f8
-    func_0015df98();
+    glow_destroy_panel();
 
     D_0035f5c0 = 0;
     D_0034b278 = D_0034b27c;

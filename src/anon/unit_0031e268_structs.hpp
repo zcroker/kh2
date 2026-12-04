@@ -112,7 +112,7 @@ struct TutorialWidgetObj {
 };
 U31E268_CHECK(TutorialWidgetObj, m24, 0x24);
 
-// Win590 extended with a second array of 344-byte objects (torn down by func_0031e398).
+// Win590 extended with a second array of 344-byte objects (torn down by YS__TUTORIAL_PAUSE__dtor_delete).
 struct Win398Inner {
     Win590 base;
     u8 pad_b68[0xb78 - 0xb68];
@@ -123,7 +123,7 @@ U31E268_CHECK(Win398Inner, mb78, 0xb78);
 U31E268_CHECK(Win398Inner, items2, 0xcd0);
 U31E268_SIZE(Win398Inner, 0x1230);
 
-// Object deleted by func_0031e398: vtables at 0 and 0x24, a Win398Inner at 0x50.
+// Object deleted by YS__TUTORIAL_PAUSE__dtor_delete: vtables at 0 and 0x24, a Win398Inner at 0x50.
 struct Obj398 {
     u32 vt;
     u8 pad_4[0x24 - 0x4];

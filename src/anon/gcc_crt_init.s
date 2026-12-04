@@ -15,7 +15,7 @@
 _init:
 	daddu	$sp,$sp,-48		# crti.asm
 	sd	$31,40($sp)
-	jal	func_00100350		# crtbegin
+	jal	frame_dummy		# crtbegin
 	jal	__do_global_ctors_aux		# crtend
 	ld	$31,40($sp)		# crtn.asm
 	daddu	$sp,$sp,48

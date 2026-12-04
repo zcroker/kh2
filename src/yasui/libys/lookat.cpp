@@ -242,7 +242,7 @@ void YS__LOOKAT__start_2(OBv* o, s32 a, s32 b, f32 t) {
 
 // ==== from src/anon/batch_w45.cpp
 namespace src7 {
-void func_001b08e8(u8*, u32) asm("func_001b08e8");
+void lookat_set_dir(u8*, u32) asm("lookat_set_dir");
 void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 
 }
@@ -253,7 +253,7 @@ void YS__LOOKAT__start_dir(u8* a0, f32 f, u32 a1, u32 a2) asm("YS__LOOKAT__start
 void YS__LOOKAT__start_dir(u8* a0, f32 f, u32 a1, u32 a2) {
     if (*(s32*)(a0 + 12) >= 0) {
         *(u32*)(a0 + 4) = 3;
-        func_001b08e8(a0, a1);
+        lookat_set_dir(a0, a1);
         YS__FADE__start(a0 + 16, 0.0f, 1.0f, f);
         *(u32*)(a0 + 8) = a2;
     }
@@ -300,8 +300,8 @@ void func_001b08c8(u8* p, const Q16* v) {
 
 // 1b08e8
 namespace src8 {
-void func_001b08e8(u8* p, const Q16* v) asm("func_001b08e8");
-void func_001b08e8(u8* p, const Q16* v) {
+void lookat_set_dir(u8* p, const Q16* v) asm("lookat_set_dir");
+void lookat_set_dir(u8* p, const Q16* v) {
     Q16* d = (Q16*)(p + 32);
     *d = *v;
     vu0_normalize_nr(*d);

@@ -2,8 +2,8 @@
 # Transcribed from the retail disassembly; calls and globals with a func_/D_ symbol are referenced
 # through it. Replace with C/C++ after 100%.
 #   kn__Motion__calc: motion blend (1732 insns, 928-byte frame, 7 args incl. f12 blend weight): bone-flag init
-#     on both motions (func_00124a40), function-local static (guard byte + atexit func_002fd188), per-bone
-#     parent lookup / matrix + quat lerp (func_001256c0, func_00125860), world-matrix update (func_001253c0).
+#     on both motions (skeleton_calc_matrices), function-local static (guard byte + atexit func_002fd188), per-bone
+#     parent lookup / matrix + quat lerp (matrix_lerp_orthonormal, matrix_lerp_orthonormal_best_axis), world-matrix update (func_001253c0).
 #     Closest C: none; never drafted (best/00125f78.cpp holds structure notes only).
 #     No symbol, written as literal lui/addiu values: 0x0036a9d4, 0x0036a9d8 (float pool words),
 #     0x00127e80 (atexit destructor
@@ -87,9 +87,9 @@ kn__Motion__calc:
 	qmtc2	$8,$vf2
 	vmulx.wxyz	$vf1,$vf1,vf2x
 	sqc2	$vf1,0($15)
-	jal	func_00124a40
+	jal	skeleton_calc_matrices
 	lw	$4,644($29)
-	jal	func_00124a40
+	jal	skeleton_calc_matrices
 	lw	$4,648($29)
 	lw	$7,644($29)
 	lui	$12,%hi(D_003a99f0)
@@ -289,7 +289,7 @@ kn__Motion__calc:
 	sq	$3,736($29)
 	sq	$6,752($29)
 	sq	$24,800($29)
-	jal	func_0011f270
+	jal	kn__Model__getParentSkipFlagged
 	sq	$25,816($29)
 	lq	$3,736($29)
 	lq	$6,752($29)
@@ -1246,7 +1246,7 @@ kn__Motion__calc:
 	bnezl	$15,.L001271ec
 	lh	$17,4($2)
 	lw	$4,20($20)
-	jal	func_0011f270
+	jal	kn__Model__getParentSkipFlagged
 	move	$5,$19
 	move	$17,$2
 .L001271ec:
@@ -1258,7 +1258,7 @@ kn__Motion__calc:
 	lw	$6,4($7)
 	addu	$5,$5,$16
 	addu	$4,$4,$16
-	jal	func_001256c0
+	jal	matrix_lerp_orthonormal
 	addu	$6,$6,$16
 	lw	$15,40($20)
 	addu	$15,$15,$16
@@ -1612,7 +1612,7 @@ kn__Motion__calc:
 	bnez	$15,.L00127974
 	lw	$12,644($29)
 	lw	$4,20($20)
-	jal	func_0011f270
+	jal	kn__Model__getParentSkipFlagged
 	move	$5,$22
 	lw	$7,644($29)
 	mov.s	$f12,$f21
@@ -1623,7 +1623,7 @@ kn__Motion__calc:
 	lw	$6,4($8)
 	addu	$4,$4,$16
 	addu	$5,$5,$16
-	jal	func_001256c0
+	jal	matrix_lerp_orthonormal
 	addu	$6,$6,$16
 	lw	$13,40($20)
 .L0012777c:
@@ -1767,7 +1767,7 @@ kn__Motion__calc:
 	addu	$4,$4,$16
 	lh	$17,4($2)
 	addu	$5,$5,$16
-	jal	func_00125860
+	jal	matrix_lerp_orthonormal_best_axis
 	addu	$6,$6,$16
 	b	.L0012777c
 	lw	$13,40($20)

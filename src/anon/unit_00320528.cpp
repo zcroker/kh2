@@ -237,9 +237,9 @@ namespace n00320828 {
     ((Link320<link_offset> *)a1)->next = 0;
 /*TARGET 00320828*/
 // 003204c8: LIST<YS::ITEM_EFFECT>::Remove, now made by gcc in src/yasui/libys/itemeffectlist.cpp
-void wtarget_00320828(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_00320828jjjj");
+void list_unlink_off80(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17list_unlink_off80jjjj");
 // 003204c8: LIST<YS::ITEM_EFFECT>::Remove, now made by gcc in src/yasui/libys/itemeffectlist.cpp
-void wtarget_00320828(u32 a0, u32 a1, u32 a2, u32 a3) { UNLINK_BODY(80) }
+void list_unlink_off80(u32 a0, u32 a1, u32 a2, u32 a3) { UNLINK_BODY(80) }
 }  // namespace n00320828
 
 // 00320888 (gap)
@@ -288,8 +288,8 @@ namespace n003208a8 {
     }                                                                          \
     ((Link320<link_offset> *)a1)->next = 0;
 /*TARGET 003208a8*/
-void func_003208a8(u32 a0, u32 a1) asm("_Z13func_003208a8jj");
-void func_003208a8(u32 a0, u32 a1) { UNLINK_BODY(36) }
+void list_unlink_off36(u32 a0, u32 a1) asm("_Z17list_unlink_off36jj");
+void list_unlink_off36(u32 a0, u32 a1) { UNLINK_BODY(36) }
 }  // namespace n003208a8
 
 // 00320908 (gap; copy of 0x00320938, was src/anon/tiny_jal_wrappers_flex.cpp)
@@ -417,8 +417,8 @@ void func_00320a70(u32 self) {  // big_obj_dtor
 // 00320af0 (was src/anon/auto80_199_queue.cpp)
 namespace n00320af0 {
 /*TARGET 00320af0*/
-void func_00320af0(u32 self) asm("_Z13func_00320af0j");
-void func_00320af0(u32 self) {
+void YS__MASSOBJ__dtor_delete(u32 self) asm("_Z24YS__MASSOBJ__dtor_deletej");
+void YS__MASSOBJ__dtor_delete(u32 self) {
     u32 s18 = self;
     ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
@@ -575,8 +575,8 @@ void func_00320cb8(u32 self) {
 // 00320d30 (was src/anon/auto80_199_queue.cpp)
 namespace n00320d30 {
 /*TARGET 00320d30*/
-void func_00320d30(u32 self) asm("_Z13func_00320d30j");
-void func_00320d30(u32 self) {
+void YS__CROWD_M_EX660__dtor_delete(u32 self) asm("_Z30YS__CROWD_M_EX660__dtor_deletej");
+void YS__CROWD_M_EX660__dtor_delete(u32 self) {
     u32 s18 = self;
     ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
@@ -658,8 +658,8 @@ void func_00320e20(u32 self) {
 // 00320e98 (was src/anon/auto80_199_queue.cpp)
 namespace n00320e98 {
 /*TARGET 00320e98*/
-void func_00320e98(u32 self) asm("_Z13func_00320e98j");
-void func_00320e98(u32 self) {
+void YS__MASSEFFECT__MANAGER__dtor_complete(u32 self) asm("_Z38YS__MASSEFFECT__MANAGER__dtor_completej");
+void YS__MASSEFFECT__MANAGER__dtor_complete(u32 self) {
     u32 s18 = self;
     ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
@@ -686,8 +686,8 @@ void func_00320e98(u32 self) {
 // 00320f18 (was src/anon/auto80_199_queue.cpp)
 namespace n00320f18 {
 /*TARGET 00320f18*/
-void func_00320f18(u32 self) asm("_Z13func_00320f18j");
-void func_00320f18(u32 self) {
+void YS__MASSEFFECT__MANAGER__dtor_delete(u32 self) asm("_Z36YS__MASSEFFECT__MANAGER__dtor_deletej");
+void YS__MASSEFFECT__MANAGER__dtor_delete(u32 self) {
     u32 s18 = self;
     ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
@@ -833,8 +833,8 @@ void zero_3_words(u32* a0) {  // zero_3_words
 // 003211c0 (was src/anon/auto80_199_queue.cpp)
 namespace n003211c0 {
 /*TARGET 003211c0*/
-void func_003211c0(u32 self) asm("_Z13func_003211c0j");
-void func_003211c0(u32 self) {
+void YS__CROWD_EVENT__dtor(u32 self) asm("_Z21YS__CROWD_EVENT__dtorj");
+void YS__CROWD_EVENT__dtor(u32 self) {
     u32 s18 = self;
     ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
@@ -861,8 +861,8 @@ void func_003211c0(u32 self) {
 // 00321240 (was src/anon/auto80_199_queue.cpp)
 namespace n00321240 {
 /*TARGET 00321240*/
-void func_00321240(u32 self) asm("_Z13func_00321240j");
-void func_00321240(u32 self) {
+void YS__CROWD_EVENT__dtor_delete(u32 self) asm("_Z28YS__CROWD_EVENT__dtor_deletej");
+void YS__CROWD_EVENT__dtor_delete(u32 self) {
     u32 s18 = self;
     ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
@@ -918,8 +918,8 @@ void func_003212c8(u32 self) {
 // 00321338 (was src/anon/auto80_199_queue.cpp)
 namespace n00321338 {
 /*TARGET 00321338*/
-void func_00321338(u32 self) asm("_Z13func_00321338j");
-void func_00321338(u32 self) {
+void YS__TRPLAYER__dtor_delete(u32 self) asm("_Z25YS__TRPLAYER__dtor_deletej");
+void YS__TRPLAYER__dtor_delete(u32 self) {
     u32 s16 = self;
     ((VObj321*)s16)->vt = addr_D_003521e0();
     YS__SINGLETON_SE__dtor(s16 + 2932);  // list_free_nodes
@@ -940,8 +940,8 @@ void func_00321338(u32 self) {
 // 003213a8 (was src/anon/auto80_199_queue.cpp)
 namespace n003213a8 {
 /*TARGET 003213a8*/
-void func_003213a8(u32 self) asm("_Z13func_003213a8j");
-void func_003213a8(u32 self) {
+void YS__NMPLAYER__dtor(u32 self) asm("_Z18YS__NMPLAYER__dtorj");
+void YS__NMPLAYER__dtor(u32 self) {
     u32 s16 = self;
     ((VObj321*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + 2824);
@@ -957,8 +957,8 @@ void func_003213a8(u32 self) {
 // 00321400 (was src/anon/auto80_199_queue.cpp)
 namespace n00321400 {
 /*TARGET 00321400*/
-void func_00321400(u32 self) asm("_Z13func_00321400j");
-void func_00321400(u32 self) {
+void YS__NMPLAYER__dtor_delete(u32 self) asm("_Z25YS__NMPLAYER__dtor_deletej");
+void YS__NMPLAYER__dtor_delete(u32 self) {
     u32 s16 = self;
     ((VObj321*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + 2824);
@@ -1014,8 +1014,8 @@ void func_00321490(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00321498 (was src/anon/auto80_199_queue.cpp)
 namespace n00321498 {
 /*TARGET 00321498*/
-void func_00321498(u32 self) asm("_Z13func_00321498j");
-void func_00321498(u32 self) {
+void YS__SORA__dtor(u32 self) asm("_Z14YS__SORA__dtorj");
+void YS__SORA__dtor(u32 self) {
     u32 s16 = self;
     ((VObj321*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + 2824);
@@ -1031,8 +1031,8 @@ void func_00321498(u32 self) {
 // 003214f0 (was src/anon/auto80_199_queue.cpp)
 namespace n003214f0 {
 /*TARGET 003214f0*/
-void func_003214f0(u32 self) asm("_Z13func_003214f0j");
-void func_003214f0(u32 self) {
+void YS__SORA__dtor_delete(u32 self) asm("_Z21YS__SORA__dtor_deletej");
+void YS__SORA__dtor_delete(u32 self) {
     u32 s16 = self;
     ((VObj321*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + 2824);

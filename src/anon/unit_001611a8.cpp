@@ -83,16 +83,16 @@ void dk__BgObj__setColorAll(u8 a, u8 b, u8 c) {
 }
 
 namespace flag {
-void func_00161228(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00161228");
-void func_00161228(u32 a0, u32 a1, u32 a2, u32 a3) { D_0034c740 = 0; }
-void func_00161238(void) asm("func_00161238");
-void func_00161238(void) { D_0034c740 = 1; }
+void bgobj_global_flag_clear(u32 a0, u32 a1, u32 a2, u32 a3) asm("bgobj_global_flag_clear");
+void bgobj_global_flag_clear(u32 a0, u32 a1, u32 a2, u32 a3) { D_0034c740 = 0; }
+void bgobj_global_flag_set(void) asm("bgobj_global_flag_set");
+void bgobj_global_flag_set(void) { D_0034c740 = 1; }
 }
 
 namespace w49 {
 struct Node161248 { u8 pad[128]; Node161248* next; };
 extern Node161248* D_004f3b38 asm("D_004f3b38");
-void func_00160940(Node161248*, u32, f32) asm("func_00160940");
+void dk__BgObj__setAnimationSpeedRatio(Node161248*, u32, f32) asm("dk__BgObj__setAnimationSpeedRatio");
 static inline Node161248* next161248(Node161248* n) {
     if (!n) return D_004f3b38;
     return n->next;
@@ -100,7 +100,7 @@ static inline Node161248* next161248(Node161248* n) {
 void dk__BgObj__setAnimationSpeedRatioAll(f32 x, u32 a) asm("dk__BgObj__setAnimationSpeedRatioAll");
 void dk__BgObj__setAnimationSpeedRatioAll(f32 x, u32 a) {
     Node161248* n = 0;
-    while ((n = next161248(n)) != 0) func_00160940(n, a, x);
+    while ((n = next161248(n)) != 0) dk__BgObj__setAnimationSpeedRatio(n, a, x);
 }
 }
 
@@ -111,7 +111,7 @@ typedef void (*W1578TaskFn)(W1578Task*);
 W1578Mode* W1578_getFieldMode(void) asm("_Z12getFieldModev");
 W1578Mode* W1578_getGumiBattleMode(void) asm("_Z17getGumiBattleModev");
 void GAME_MODE__getExecMode(W1578Mode**) asm("GAME_MODE__getExecMode");
-void func_00161228(void) asm("func_00161228");
+void bgobj_global_flag_clear(void) asm("bgobj_global_flag_clear");
 W1578Task* W1578_FIELD_CreateTask(s32, s32, W1578TaskFn) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 W1578Task* W1578_TM_create_task(s32, s32, s32, W1578TaskFn) asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
 s32 TASK_MANAGER__allocTask(s32) asm("TASK_MANAGER__allocTask");
@@ -128,7 +128,7 @@ void dk__BgObj__init(s32 a0, s32 a1) asm("dk__BgObj__init");
 void dk__BgObj__init(s32 a0, s32 a1) {
     D_0034c73c = a1;
     D_0034c738 = a0;
-    func_00161228();
+    bgobj_global_flag_clear();
     W1578Mode* f = W1578_getFieldMode();
     W1578Mode* g = W1578_getGumiBattleMode();
     W1578Mode* cur;

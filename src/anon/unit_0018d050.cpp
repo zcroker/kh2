@@ -27,8 +27,8 @@ s32 YS__LIMIT__GetPax(void) asm("YS__LIMIT__GetPax");
 typedef YsAttack W296Obj;
 struct W296List { W296Obj* head; W296Obj* tail; };
 extern W296List D_list asm("D_01c60cd8");
-void func_0018d050(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s32 a6) asm("func_0018d050");
-void func_0018d050(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void YS__ATTACK__ctor_base(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s32 a6) asm("YS__ATTACK__ctor_base");
+void YS__ATTACK__ctor_base(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     s32 v;
     *(u32*)&o->flags = 0;
     o->field_10 = (YsAtkBtlObj*)a2;
@@ -142,8 +142,8 @@ extern u8 D_0034ef18[] asm("D_0034ef18");
 void YS__ATTACK__refresh(Node18d*) asm("YS__ATTACK__refresh");
 void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
 void func_001c0248(u8*) asm("func_001c0248");
-void func_0018d420(Node18d* o) asm("func_0018d420");
-void func_0018d420(Node18d* o) {
+void YS__ATTACK__dtor_base(Node18d* o) asm("YS__ATTACK__dtor_base");
+void YS__ATTACK__dtor_base(Node18d* o) {
     NoTail81 nt;
     o->vt = D_0034ef18;
     if (o->field_8) o->field_8->ref_count--;
@@ -206,8 +206,8 @@ void func_0031ee68(void*, void*) asm("func_0031ee68");
 void YS__ATTACK__refresh(void*) asm("YS__ATTACK__refresh");
 void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
 void func_001c0248(void*) asm("func_001c0248");
-void func_0018d590(YsAttack* p) asm("func_0018d590");
-void func_0018d590(YsAttack* p) {
+void YS__ATTACK__dtor(YsAttack* p) asm("YS__ATTACK__dtor");
+void YS__ATTACK__dtor(YsAttack* p) {
     p->vt = D_0034ef18;
     if (p->field_8) p->field_8->ref_count--;
     if (p->field_10) p->field_10->ref_count--;

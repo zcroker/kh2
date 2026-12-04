@@ -16,17 +16,17 @@
 
 // ---- 00119f48 from src/anon/batch_w222.cpp
 namespace n00119f48 {
-int func_00112c48(u32) asm("func_00112c48");
-float func_00112c28(void) asm("func_00112c28");
-float func_00112c38(void) asm("func_00112c38");
+int friend_get_global_3417d0(u32) asm("friend_get_global_3417d0");
+float friend_get_global_3417c8(void) asm("friend_get_global_3417c8");
+float friend_get_global_3417cc(void) asm("friend_get_global_3417cc");
 int func_00119f48(u32 a) asm("func_00119f48");
 int func_00119f48(u32 a) {
-    int r = func_00112c48(a);
+    int r = friend_get_global_3417d0(a);
     a &= 0x200;
     if (r >= 0) {
         if (a == 0) {
-            float t = func_00112c28() + 8.0f;
-            float u = func_00112c38();
+            float t = friend_get_global_3417c8() + 8.0f;
+            float u = friend_get_global_3417cc();
             if (u <= t) return 1;
         }
     }

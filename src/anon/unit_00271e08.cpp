@@ -1391,8 +1391,8 @@ s32 func_00273e88(s32 k)
 // order; the f20c/f21c objects are real new-expressions (their address highs are evaluated before the allocation calls).
 namespace n00273fa0 {
 struct Sys;
-void func_0014b920(void*) asm("func_0014b920");
-struct T32 { u8 d[32]; T32() { func_0014b920(this); } ~T32() {} } __attribute__((aligned(16)));
+void scis_init_packet(void*) asm("scis_init_packet");
+struct T32 { u8 d[32]; T32() { scis_init_packet(this); } ~T32() {} } __attribute__((aligned(16)));
 void* operator new[](unsigned int, Sys*) asm("_Znaj");
 struct Hp;
 struct HpVt { void* (*alloc)(Hp*, u32, void*); void (*free)(Hp*, void*); };

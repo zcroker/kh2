@@ -20,10 +20,10 @@ extern u8 D_00349dd8 asm("D_00349dd8");
 /*TARGET 0014b638*/
 // 0x0013ee88: definition moved into src/anon/unit_0013dfb8.cpp
 
-u32 func_0014b638(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014b638jjjj");
+u32 rect_ctor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z9rect_ctorjjjj");
 // 0x0013ee88: definition moved into src/anon/unit_0013dfb8.cpp
 
-u32 func_0014b638(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 rect_ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = dk__RectBase__createPacket(r4, r5, r6, r7);
@@ -38,8 +38,8 @@ namespace n0014b668 {
 u32 dk__RectBase__createPacket(u32, u32, u32, u32) asm("_Z26dk__RectBase__createPacketjjjj");
 extern u8 D_00349dd8 asm("D_00349dd8");
 /*TARGET 0014b668*/
-u32 func_0014b668(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014b668jjjj");
-u32 func_0014b668(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 rect_ctor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14rect_ctor_basejjjj");
+u32 rect_ctor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = dk__RectBase__createPacket(r4, r5, r6, r7);
@@ -68,9 +68,9 @@ struct W1820Pkt {
     W1820u128* p;
     W1820Pkt() { p = 0; b = 0; a = 0; }
 };
-void func_001b7e68(W1820Pkt*, s32) asm("func_001b7e68");
+void qwbuf_alloc(W1820Pkt*, s32) asm("qwbuf_alloc");
 void func_001b80d8(W1820Pkt*) asm("func_001b80d8");
-void func_001b7f30(W1820Pkt*) asm("func_001b7f30");
+void cache_buff_handle_release(W1820Pkt*) asm("cache_buff_handle_release");
 /*TARGET 0014b698*/
 // 0x0013e940: definition moved into src/anon/unit_0013dfb8.cpp
 
@@ -83,12 +83,12 @@ void dk__Rect__drawPacket(W1820Gs* p)
     ((u64*)p)[27] = (s32)((p->x << 4) + 0x7000) | ((u64)(s32)((p->y << 4) + 0x7300) << 16) | ((u64)p->z << 32);
     ((u64*)p)[29] = (s32)(((p->x + p->w) << 4) + 0x7000) | ((u64)(s32)(((p->y + p->h) << 4) + 0x7300) << 16) | ((u64)p->z << 32);
     W1820Pkt pkt;
-    func_001b7e68(&pkt, 0xd0);
+    qwbuf_alloc(&pkt, 0xd0);
     W1820Pkt* pp = &pkt;
     W1820u128* s = (W1820u128*)p->g;
     for (s32 i = 12; i >= 0; i--) { *pp->p = *s; s++; pp->p++; }
     func_001b80d8(&pkt);
-    func_001b7f30(&pkt);
+    cache_buff_handle_release(&pkt);
 }
 }  // namespace n0014b698
 

@@ -10,22 +10,22 @@ u8 Tz__Config__isCameraVRev(void);
 u32 Tz__Config__isCameraHRev(void);
 u32 isCameraAuto(void) asm("_ZN2Tz6Config12isCameraAutoEv");
 
-s32 func_00158450(u64* p) {
+s32 cameraconfig_is_pitch_inc(u64* p) {
     s32 i = Tz__Config__isCameraVRev();
     return (*p & D_0034a970[i]) != 0;
 }
 
-s32 func_001584a0(u64* p) {
+s32 cameraconfig_is_pitch_dec(u64* p) {
     u8 b = Tz__Config__isCameraVRev();
     return (*p & D_0034a970[(u8)(b ^ 1)]) != 0;
 }
 
-s32 func_001584f8(u64* p) {
+s32 cameraconfig_is_yaw_dec(u64* p) {
     u32 i = Tz__Config__isCameraHRev();
     return (*p & D_0034a970[i + 2]) != 0;
 }
 
-s32 func_00158548(u64* p) {
+s32 cameraconfig_is_yaw_inc(u64* p) {
     u8 i = Tz__Config__isCameraHRev() ^ 1;
     return (*p & D_0034a970[i + 2]) != 0;
 }

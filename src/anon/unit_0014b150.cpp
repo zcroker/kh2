@@ -111,19 +111,19 @@ u8 func_0014b288(u32 a0) { return *(u8*)(a0 + 19); }
 // 14b290, 14b2c8: filled rectangle constructor (C1, C2)
 namespace k2 {
 void obj_init_fields_14b150(void*) asm("obj_init_fields_14b150");
-void func_0014b300(void*) asm("func_0014b300");
+void rectbase_init_packet(void*) asm("rectbase_init_packet");
 extern u8 D_00349b40[] asm("D_00349b40");
 void dk__RectBase__createPacket(u32* self, u32, u32, u32) asm("_Z26dk__RectBase__createPacketjjjj");
 void dk__RectBase__createPacket(u32* self, u32, u32, u32) {
     obj_init_fields_14b150(self);
     *self = (u32)D_00349b40;
-    func_0014b300(self);
+    rectbase_init_packet(self);
 }
-void func_0014b2c8(u32* self) asm("func_0014b2c8");
-void func_0014b2c8(u32* self) {
+void rectbase_ctor_default(u32* self) asm("rectbase_ctor_default");
+void rectbase_ctor_default(u32* self) {
     obj_init_fields_14b150(self);
     *self = (u32)D_00349b40;
-    func_0014b300(self);
+    rectbase_init_packet(self);
 }
 }  // namespace k2
 
@@ -132,8 +132,8 @@ namespace k3 {
 #define RGBAQ(r, g, b, a, q) ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
 #define XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
 struct Rect14b { u8 pad0[4]; u16 w; u16 h; s16 x; s16 y; u8 pad1[4]; u8 r, g, b, a; u8 pad2[12]; u64 pk[26]; };
-void func_0014b300(Rect14b* p) asm("func_0014b300");
-void func_0014b300(Rect14b* p) {
+void rectbase_init_packet(Rect14b* p) asm("rectbase_init_packet");
+void rectbase_init_packet(Rect14b* p) {
     p->pk[0] = 0x8000000000000001ULL;
     p->pk[1] = 0xEEEEEEEEULL;
     p->pk[2] = 0;
@@ -168,15 +168,15 @@ void func_0014b300(Rect14b* p) {
 // 14b468, 14b4b0: UV helpers
 namespace k4 {
 void func_0014b5e8(u32, u32, u64) asm("_ZN2dk8RectBase7setGsUVEyy");
-void func_0014b468(u32 a, u16 x, u16 y) asm("func_0014b468");
-void func_0014b468(u32 a, u16 x, u16 y) {
+void rectbase_set_uv_point(u32 a, u16 x, u16 y) asm("rectbase_set_uv_point");
+void rectbase_set_uv_point(u32 a, u16 x, u16 y) {
     func_0014b5e8(a, 0x80008, (u64)(s32)(x * 16 + 8) | ((u64)(s32)(y * 16 + 8) << 16));
 }
 }  // namespace k4
 namespace k5 {
 void func_0014b5e8(u32, u64, u64) asm("_ZN2dk8RectBase7setGsUVEyy");
-void func_0014b4b0(u32 a, u16 x0, u16 y0, u16 x1, u16 y1) asm("func_0014b4b0");
-void func_0014b4b0(u32 a, u16 x0, u16 y0, u16 x1, u16 y1) {
+void rectbase_set_uv_rect(u32 a, u16 x0, u16 y0, u16 x1, u16 y1) asm("rectbase_set_uv_rect");
+void rectbase_set_uv_rect(u32 a, u16 x0, u16 y0, u16 x1, u16 y1) {
     func_0014b5e8(a, (u64)(s32)(x0 * 16 + 8) | ((u64)(s32)(x1 * 16 + 8) << 16),
                      (u64)(s32)(y0 * 16 + 8) | ((u64)(s32)(y1 * 16 + 8) << 16));
 }

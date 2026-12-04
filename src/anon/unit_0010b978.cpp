@@ -50,7 +50,7 @@ extern u8 D_00345c08[] asm("D_00345c08");
 extern const Pair10b978 D_0036a440 asm("D_0036a440");
 extern const Pair10b978 D_0036a448 asm("D_0036a448");
 extern const Pair10b978 D_0036a450 asm("D_0036a450");
-void func_0017d968__10b978(Pl10b978*) asm("func_0017d968");
+void YS__FRIEND__ctor_base__10b978(Pl10b978*) asm("YS__FRIEND__ctor_base");
 void func_00190128__10b978(void*) asm("func_00190128");
 void func_0017bf40__10b978(void*) asm("YS__COMMAND__clear");
 void func_0010eee8__10b978(Pl10b978*) asm("func_0010eee8");
@@ -64,7 +64,7 @@ extern s32 D_00341800[] asm("D_00341800");
 #define CTL10b978(fn) void fn##__10b978(void*, Pl10b978*, void*) asm(#fn);
 CTL10b978(kn__FriendPersonality__FriendPersonality) CTL10b978(kn__Goofy__Goofy) CTL10b978(kn__Donald__Donald) CTL10b978(kn__Beast__Beast_2)
 CTL10b978(kn__Sparrow__Sparrow_2) CTL10b978(kn__Mulan__Mulan) CTL10b978(kn__Aladdin__Aladdin_2) CTL10b978(kn__Auron__Auron_2)
-CTL10b978(kn__Riku__Riku) CTL10b978(func_001154c8) CTL10b978(func_00115620) CTL10b978(kn__Genie__Genie)
+CTL10b978(kn__Riku__Riku) CTL10b978(kn__Simba__Simba_2) CTL10b978(kn__Tron__Tron_2) CTL10b978(kn__Genie__Genie)
 CTL10b978(kn__Stitch__Stitch) CTL10b978(kn__ChickenLittle__ChickenLittle) CTL10b978(kn__Tink__Tink_2) CTL10b978(kn__Peterpan__Peterpan)
 CTL10b978(kn__Pin__Pin_2) CTL10b978(kn__Jack__Jack_2)
 static inline void* Tab10b978(s32 k) { return (u8*)D_00341800 + D_00341800[k]; }
@@ -75,7 +75,7 @@ static inline void CtorM10b978(u8* m) { func_00190128__10b978(m + 8); func_0017b
 void func_0010b978(Pl10b978* p) asm("func_0010b978");
 void func_0010b978(Pl10b978* p)
 {
-    func_0017d968__10b978(p);
+    YS__FRIEND__ctor_base__10b978(p);
     p->vt = (u32)D_00345c08;
     CtorM10b978(p->m3120);
     p->f2896 = 0;
@@ -117,8 +117,8 @@ void func_0010b978(Pl10b978* p)
     case 8: p->kind = 6; NEW10b978(20, kn__Sparrow__Sparrow_2) break;
     case 9: p->kind = 7; NEW10b978(20, kn__Beast__Beast_2) break;
     case 10: p->kind = 8; NEW10b978(20, kn__Jack__Jack_2) break;
-    case 11: p->kind = 9; NEW10b978(20, func_001154c8) break;
-    case 12: p->kind = 10; NEW10b978(20, func_00115620) break;
+    case 11: p->kind = 9; NEW10b978(20, kn__Simba__Simba_2) break;
+    case 12: p->kind = 10; NEW10b978(20, kn__Tron__Tron_2) break;
     case 13: p->kind = 11; NEW10b978(20, kn__Riku__Riku) break;
     case 15: p->kind = 3; NEW10b978(20, kn__Pin__Pin_2) break;
     case 200: {
@@ -185,7 +185,7 @@ extern u8 D_00345c08[] asm("D_00345c08");
 extern const Pair10c078 D_0036a440_x11763 asm("D_0036a440");
 extern const Pair10c078 D_0036a448_x11764 asm("D_0036a448");
 extern const Pair10c078 D_0036a450_x11765 asm("D_0036a450");
-void func_0017d968__10c078(Pl10c078*) asm("func_0017d968");
+void YS__FRIEND__ctor_base__10c078(Pl10c078*) asm("YS__FRIEND__ctor_base");
 void func_00190128__10c078(void*) asm("func_00190128");
 void func_0017bf40__10c078(void*) asm("YS__COMMAND__clear");
 void func_0010eee8__10c078(Pl10c078*) asm("func_0010eee8");
@@ -199,7 +199,7 @@ extern s32 D_00341800[] asm("D_00341800");
 #define CTL10c078(fn) void fn##__10c078(void*, Pl10c078*, void*) asm(#fn);
 CTL10c078(kn__FriendPersonality__FriendPersonality) CTL10c078(kn__Goofy__Goofy) CTL10c078(kn__Donald__Donald) CTL10c078(kn__Beast__Beast_2)
 CTL10c078(kn__Sparrow__Sparrow_2) CTL10c078(kn__Mulan__Mulan) CTL10c078(kn__Aladdin__Aladdin_2) CTL10c078(kn__Auron__Auron_2)
-CTL10c078(kn__Riku__Riku) CTL10c078(func_001154c8) CTL10c078(func_00115620) CTL10c078(kn__Genie__Genie)
+CTL10c078(kn__Riku__Riku) CTL10c078(kn__Simba__Simba_2) CTL10c078(kn__Tron__Tron_2) CTL10c078(kn__Genie__Genie)
 CTL10c078(kn__Stitch__Stitch) CTL10c078(kn__ChickenLittle__ChickenLittle) CTL10c078(kn__Tink__Tink_2) CTL10c078(kn__Peterpan__Peterpan)
 CTL10c078(kn__Pin__Pin_2) CTL10c078(kn__Jack__Jack_2)
 static inline void* Tab10c078(s32 k) { return (u8*)D_00341800 + D_00341800[k]; }
@@ -209,7 +209,7 @@ static inline void CtorM10c078(u8* m) { func_00190128__10c078(m + 8); func_0017b
 void kn__Friend__Friend(Pl10c078* p) asm("kn__Friend__Friend");
 void kn__Friend__Friend(Pl10c078* p)
 {
-    func_0017d968__10c078(p);
+    YS__FRIEND__ctor_base__10c078(p);
     p->vt = (u32)D_00345c08;
     CtorM10c078(p->m3120);
     p->f2896 = 0;
@@ -251,8 +251,8 @@ void kn__Friend__Friend(Pl10c078* p)
     case 8: p->kind = 6; NEW10c078(20, kn__Sparrow__Sparrow_2) break;
     case 9: p->kind = 7; NEW10c078(20, kn__Beast__Beast_2) break;
     case 10: p->kind = 8; NEW10c078(20, kn__Jack__Jack_2) break;
-    case 11: p->kind = 9; NEW10c078(20, func_001154c8) break;
-    case 12: p->kind = 10; NEW10c078(20, func_00115620) break;
+    case 11: p->kind = 9; NEW10c078(20, kn__Simba__Simba_2) break;
+    case 12: p->kind = 10; NEW10c078(20, kn__Tron__Tron_2) break;
     case 13: p->kind = 11; NEW10c078(20, kn__Riku__Riku) break;
     case 15: p->kind = 3; NEW10c078(20, kn__Pin__Pin_2) break;
     case 200: {

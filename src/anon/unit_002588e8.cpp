@@ -3188,13 +3188,13 @@ void cmsave_map_jump_when_faded() {
 namespace n0025cd40 {
 void* func_0014aba8(void) asm("func_0014aba8");
 void func_0014aa58(void*, s32, s32) asm("func_0014aa58");
-void func_002bd760(s32) asm("func_002bd760");
+void sound_stream_fade(s32) asm("sound_stream_fade");
 void func_00287cc0(s32) asm("func_00287cc0");
 /*TARGET 0025cd40*/
 void func_0025cd40(void) asm("func_0025cd40");
 void func_0025cd40(void) {
     func_0014aa58(func_0014aba8(), 15, 0);
-    func_002bd760(60);
+    sound_stream_fade(60);
     func_00287cc0(0);
 }
 }  // namespace n0025cd40

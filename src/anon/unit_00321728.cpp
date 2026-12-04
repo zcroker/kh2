@@ -57,8 +57,8 @@ u32 func_003217a0(u32 a, u8* b) { a -= *b; return a; }
 // 003217b0 (was src/anon/auto80_199_queue.cpp)
 namespace n003217b0 {
 /*TARGET 003217b0*/
-void func_003217b0(u32 self) asm("_Z13func_003217b0j");
-void func_003217b0(u32 self) {
+void YS__CROWD_N_MU060__dtor(u32 self) asm("_Z23YS__CROWD_N_MU060__dtorj");
+void YS__CROWD_N_MU060__dtor(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_003503e0();
 
@@ -85,8 +85,8 @@ void func_003217b0(u32 self) {
 // 00321830 (was src/anon/auto80_199_queue.cpp)
 namespace n00321830 {
 /*TARGET 00321830*/
-void func_00321830(u32 self) asm("_Z13func_00321830j");
-void func_00321830(u32 self) {
+void YS__CROWD_N_MU060__dtor_delete(u32 self) asm("_Z30YS__CROWD_N_MU060__dtor_deletej");
+void YS__CROWD_N_MU060__dtor_delete(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_003503e0();
 
@@ -162,8 +162,8 @@ void func_00321910(void** p) {
 // 00321958 (was src/anon/auto80_199_queue.cpp)
 namespace n00321958 {
 /*TARGET 00321958*/
-void func_00321958(u32 self) asm("_Z13func_00321958j");
-void func_00321958(u32 self) {
+void YS__JIGSAWPIECE__dtor(u32 self) asm("_Z21YS__JIGSAWPIECE__dtorj");
+void YS__JIGSAWPIECE__dtor(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_003503e0();
 
@@ -190,8 +190,8 @@ void func_00321958(u32 self) {
 // 003219d8 (was src/anon/auto80_199_queue.cpp)
 namespace n003219d8 {
 /*TARGET 003219d8*/
-void func_003219d8(u32 self) asm("_Z13func_003219d8j");
-void func_003219d8(u32 self) {
+void YS__JIGSAWPIECE__dtor_delete(u32 self) asm("_Z28YS__JIGSAWPIECE__dtor_deletej");
+void YS__JIGSAWPIECE__dtor_delete(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_003503e0();
 
@@ -357,8 +357,8 @@ s64 func_00321b40(s64 param0, s64 param1, s64 param2, s64 param3) {
 // 00321b48 (was src/anon/auto80_199_queue.cpp)
 namespace n00321b48 {
 /*TARGET 00321b48*/
-void func_00321b48(u32 self) asm("_Z13func_00321b48j");
-void func_00321b48(u32 self) {
+void YS__CROWDOBJ__dtor(u32 self) asm("_Z18YS__CROWDOBJ__dtorj");
+void YS__CROWDOBJ__dtor(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_003503e0();
 
@@ -385,8 +385,8 @@ void func_00321b48(u32 self) {
 // 00321bc8 (was src/anon/auto80_199_queue.cpp)
 namespace n00321bc8 {
 /*TARGET 00321bc8*/
-void func_00321bc8(u32 self) asm("_Z13func_00321bc8j");
-void func_00321bc8(u32 self) {
+void YS__CROWDOBJ__dtor_delete(u32 self) asm("_Z25YS__CROWDOBJ__dtor_deletej");
+void YS__CROWDOBJ__dtor_delete(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_003503e0();
 
@@ -604,8 +604,8 @@ void func_00321e60(u32 self) {
 // 00321ef8 (was src/anon/auto80_199_queue.cpp)
 namespace n00321ef8 {
 /*TARGET 00321ef8*/
-void func_00321ef8(u32 self) asm("_Z13func_00321ef8j");
-void func_00321ef8(u32 self) {
+void sa__MUSICAL_GAUGE3__dtor(u32 self) asm("_Z24sa__MUSICAL_GAUGE3__dtorj");
+void sa__MUSICAL_GAUGE3__dtor(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_0035e050();
 
@@ -629,8 +629,8 @@ void func_00321ef8(u32 self) {
 // 00321f70 (was src/anon/auto80_199_queue.cpp)
 namespace n00321f70 {
 /*TARGET 00321f70*/
-void func_00321f70(u32 self) asm("_Z13func_00321f70j");
-void func_00321f70(u32 self) {
+void sa__MUSICAL_GAUGE3__dtor_delete(u32 self) asm("_Z31sa__MUSICAL_GAUGE3__dtor_deletej");
+void sa__MUSICAL_GAUGE3__dtor_delete(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_0035e050();
 
@@ -658,8 +658,8 @@ void func_00321f70(u32 self) {
 // 00322008 (was src/anon/auto80_199_queue.cpp)
 namespace n00322008 {
 /*TARGET 00322008*/
-void func_00322008(u32 self) asm("_Z13func_00322008j");
-void func_00322008(u32 self) {
+void sa__MUSICAL_SCORE1__dtor(u32 self) asm("_Z24sa__MUSICAL_SCORE1__dtorj");
+void sa__MUSICAL_SCORE1__dtor(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_0035e168();
 
@@ -683,8 +683,8 @@ void func_00322008(u32 self) {
 // 00322080 (was src/anon/auto80_199_queue.cpp)
 namespace n00322080 {
 /*TARGET 00322080*/
-void func_00322080(u32 self) asm("_Z13func_00322080j");
-void func_00322080(u32 self) {
+void sa__MUSICAL_SCORE1__dtor_delete(u32 self) asm("_Z31sa__MUSICAL_SCORE1__dtor_deletej");
+void sa__MUSICAL_SCORE1__dtor_delete(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_0035e168();
 
@@ -712,8 +712,8 @@ void func_00322080(u32 self) {
 // 00322118 (was src/anon/auto80_199_queue.cpp)
 namespace n00322118 {
 /*TARGET 00322118*/
-void func_00322118(u32 self) asm("_Z13func_00322118j");
-void func_00322118(u32 self) {
+void sa__MUSICAL_SCORE__dtor_delete(u32 self) asm("_Z30sa__MUSICAL_SCORE__dtor_deletej");
+void sa__MUSICAL_SCORE__dtor_delete(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_0035e190();
 
@@ -741,8 +741,8 @@ void func_00322118(u32 self) {
 // 003221b0 (was src/anon/auto80_199_queue.cpp)
 namespace n003221b0 {
 /*TARGET 003221b0*/
-void func_003221b0(u32 self) asm("_Z13func_003221b0j");
-void func_003221b0(u32 self) {
+void sa__MUSICAL_SCORE__dtor(u32 self) asm("_Z23sa__MUSICAL_SCORE__dtorj");
+void sa__MUSICAL_SCORE__dtor(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_0035e190();
 
@@ -934,8 +934,8 @@ extern u8 D_0035e1b8[] asm("D_0035e1b8");
 extern u8 D_0034a958[] asm("D_0034a958");
 extern u8 D_0035e280[] asm("D_0035e280");
 void func_0031a838(void*) asm("func_0031a838");
-void func_0013ee88(void*) asm("func_0013ee88");
-void func_0014b668(void*) asm("func_0014b668");
+void dk__Ft4__Ft4_2(void*) asm("dk__Ft4__Ft4_2");
+void rect_ctor_base(void*) asm("rect_ctor_base");
 /*TARGET 00322418*/
 void func_00322418(u8* t) asm("func_00322418");
 void func_00322418(u8* t) {
@@ -949,8 +949,8 @@ void func_00322418(u8* t) {
   u8* e = t + 864;
   for (s32 i = 1; i != -1; i--, e += 848) {
     ((VObj321*)e)->vt = (u32)D_00347f98; func_0031a838(e + 12);
-    ((VObj321*)e)->vt = (u32)D_0035e280; func_0013ee88(e + 32);
-    func_0014b668(e + 320); func_0014b668(e + 576);
+    ((VObj321*)e)->vt = (u32)D_0035e280; dk__Ft4__Ft4_2(e + 32);
+    rect_ctor_base(e + 320); rect_ctor_base(e + 576);
   }
   ((Musical35e1b8_321*)t)->field_a0c = 0; ((Musical35e1b8_321*)t)->sub_vt_a00 = (u32)D_00347e60; func_00239700(t + 2584);
 }
@@ -1016,11 +1016,11 @@ void dk__Obj2D__dtor_base(void*) asm("dk__Obj2D__dtor_base");
 // 0x002b6138: definition moved into src/anon/unit_002b60e8.cpp
 
 // Deleting destructor: tears down the member arrays, then frees through the allocator.
-void func_00322608(u8* p) asm("func_00322608");
+void sa__MUSICAL_INPUT__dtor_delete(u8* p) asm("sa__MUSICAL_INPUT__dtor_delete");
 // 0x002b6138: definition moved into src/anon/unit_002b60e8.cpp
 
 // Deleting destructor: tears down the member arrays, then frees through the allocator.
-void func_00322608(u8* p) {
+void sa__MUSICAL_INPUT__dtor_delete(u8* p) {
     u8* q;
     u8* a;
     ((VObj321*)p)->vt = (u32)D_0035e238;
@@ -1124,11 +1124,11 @@ extern u8 D_0034a958[] asm("D_0034a958");
 extern u8 D_0035e280[] asm("D_0035e280");
 void func_0031a838(void*) asm("func_0031a838");
 void func_00239700(void*) asm("func_00239700");
-void func_0013ee88(void*) asm("func_0013ee88");
-void func_0014b668(void*) asm("func_0014b668");
+void dk__Ft4__Ft4_2(void*) asm("dk__Ft4__Ft4_2");
+void rect_ctor_base(void*) asm("rect_ctor_base");
 /*TARGET 00322790*/
-void func_00322790(u8* t) asm("func_00322790");
-void func_00322790(u8* t) {
+void sa__MUSICAL_INPUT__ctor(u8* t) asm("sa__MUSICAL_INPUT__ctor");
+void sa__MUSICAL_INPUT__ctor(u8* t) {
     u8* p;
     s32 i;
     *(u8**)t = D_00347f98;
@@ -1155,9 +1155,9 @@ void func_00322790(u8* t) {
         *(u8**)p = D_00347f98;
         func_0031a838(p + 12);
         *(u8**)p = D_0035e280;
-        func_0013ee88(p + 32);
-        func_0014b668(p + 320);
-        func_0014b668(p + 576);
+        dk__Ft4__Ft4_2(p + 32);
+        rect_ctor_base(p + 320);
+        rect_ctor_base(p + 576);
         i--;
         p += 848;
     } while (i != -1);
@@ -1289,8 +1289,8 @@ void sa__COUNTDOWN__dtor_delete(u32 self) {
 // 00322a98 (was src/anon/auto80_199_queue.cpp)
 namespace n00322a98 {
 /*TARGET 00322a98*/
-void func_00322a98(u32 self) asm("_Z13func_00322a98j");
-void func_00322a98(u32 self) {
+void sa__ROUND_NUMBER__dtor(u32 self) asm("_Z22sa__ROUND_NUMBER__dtorj");
+void sa__ROUND_NUMBER__dtor(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_0035e320();
 
@@ -1314,8 +1314,8 @@ void func_00322a98(u32 self) {
 // 00322b10 (was src/anon/auto80_199_queue.cpp)
 namespace n00322b10 {
 /*TARGET 00322b10*/
-void func_00322b10(u32 self) asm("_Z13func_00322b10j");
-void func_00322b10(u32 self) {
+void sa__ROUND_NUMBER__dtor_delete(u32 self) asm("_Z29sa__ROUND_NUMBER__dtor_deletej");
+void sa__ROUND_NUMBER__dtor_delete(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_0035e320();
 

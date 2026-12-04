@@ -293,7 +293,7 @@ void func_00139688(void *) asm("func_00139688");
 void func_00139620(void *) asm("func_00139620");
 void func_001395f8(void *) asm("func_001395f8");
 s32 func_00257140(s32) asm("func_00257140");
-void func_001398d0(s32) asm("func_001398d0");
+void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
 /*TARGET 00279cd8*/
 void Tz__CmAbility__CreateTopList(void) asm("Tz__CmAbility__CreateTopList");
 void Tz__CmAbility__CreateTopList(void)
@@ -332,11 +332,11 @@ void Tz__CmAbility__CreateTopList(void)
   while (i < 20);
   if (p || D_0035f03c)
   {
-    func_001398d0(100);
+    dk__Obj2D__hideGroup(100);
   }
   else
   {
-    func_001398d0(100);
+    dk__Obj2D__hideGroup(100);
   }
 }
 }  // namespace n00279cd8
@@ -346,7 +346,7 @@ void Tz__CmAbility__CreateTopList(void)
 namespace n00279ec8 {
 u8* func_00257770(void) asm("func_00257770");
 void Tz__CmAbility__GetAbilityInfo(void) asm("Tz__CmAbility__GetAbilityInfo");
-void func_001398d0(s32) asm("func_001398d0");
+void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
 void func_00139858(s32) asm("func_00139858");
 void func_00138c10(s32, s32) asm("func_00138c10");
 s32 func_00259618(u16, s32, s32) asm("func_00259618");
@@ -368,7 +368,7 @@ void Tz__CmAbility__UpdateTopList(void) {
     s32 r = 0;
     u8* b = func_00257770();
     Tz__CmAbility__GetAbilityInfo();
-    if (D_0035f230->n == 0) func_001398d0(100);
+    if (D_0035f230->n == 0) dk__Obj2D__hideGroup(100);
     else func_00139858(100);
     for (s32 j = 0; j < 20; j++) {
         o = (s32)(b + j * 0x1B4 + 0x3610);
@@ -401,6 +401,6 @@ void Tz__CmAbility__UpdateTopList(void) {
             cnt++;
         }
     }
-    if (cnt == 0) func_001398d0(100);
+    if (cnt == 0) dk__Obj2D__hideGroup(100);
 }
 }  // namespace n00279ec8

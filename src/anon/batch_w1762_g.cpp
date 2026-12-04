@@ -5,8 +5,8 @@ void dk__Clock__iupdatePlayTime(void);
 void func_003058d0(s32);
 
 extern "C" {
-void func_0014ca48(void);
-void func_0014d4e8(void);
+void timer_tick(void);
+void worker_isignal_main(void);
 extern volatile s32 D_00349e04;
 extern volatile s32 D_00349e08;
 

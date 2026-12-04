@@ -58,18 +58,18 @@ extern s32 D_00350438;
 void SHOP__StartMenu(s32);
 void func_002430b0(s32);
 s32 YS__OBJ__SearchBySerial(s32);
-void func_00196b28(s32, s32);
+void unitscript_signal_callback(s32, s32);
 void func_0016bb38(s32, s32);
-s32 func_00198cb8(s32, s32);
+s32 signal_hook_call(s32, s32);
 s32 YS__OBJ__is_exist(u32) asm("_Z17YS__OBJ__is_existjjjj");
 void func_00102c18(s32, s32, void*);
 
-void func_001993a0(s32 event);
+void event_watch_cancel(s32 event);
 void func_00199280(void);
 
 s32 YS__SIGNAL__Call(s32 n, s32 a) {
     s32 r = 1;
-    func_001993a0(n);
+    event_watch_cancel(n);
     switch (n) {
     case 19:
     case 102: case 103: case 104: case 105: case 106: case 107: case 108: case 109:
@@ -83,9 +83,9 @@ s32 YS__SIGNAL__Call(s32 n, s32 a) {
         break;
     default:
         if ((n == 8 || n == 130) && a != 0) D_00350438 = YS__OBJ__SearchBySerial(a);
-        func_00196b28(n, a);
+        unitscript_signal_callback(n, a);
         func_0016bb38(n, a);
-        r = func_00198cb8(n, a);
+        r = signal_hook_call(n, a);
         break;
     }
     return r;
@@ -137,7 +137,7 @@ static inline __attribute__((always_inline)) void watch_remove(WATCH* n) {
 }
 
 // Removes every watch for this event.
-void func_001993a0(s32 event) {
+void event_watch_cancel(s32 event) {
     WATCH* c;
     WATCH* n;
     for (c = s_list.next(0); c != 0; c = n) {
@@ -146,7 +146,7 @@ void func_001993a0(s32 event) {
     }
 }
 
-void func_00199468(u32 obj, s32 event, s32 arg, f32 rate) {
+void event_watch_add_hp_ratio(u32 obj, s32 event, s32 arg, f32 rate) {
     WATCH* e = s_pool.alloc();
     e->event = event;
     e->arg = arg;
@@ -156,7 +156,7 @@ void func_00199468(u32 obj, s32 event, s32 arg, f32 rate) {
     s_list.push_front(e);
 }
 
-void func_001994d8(u32 obj, s32 event, s32 arg) {
+void event_watch_add_gauge_full(u32 obj, s32 event, s32 arg) {
     WATCH* e = s_pool.alloc();
     e->type = 1;
     e->event = event;

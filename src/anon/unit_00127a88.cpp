@@ -36,8 +36,8 @@ struct Src12 {
     u8 pad[12]; u32 flags; u8 pad2[4]; Src12Sub* shape; Src12Sub* sub; V12* pos; V12* scl; u8 pad3[4]; union { M12* mtx; f32 fx; };
 };
 struct Dst12 { V12* pos; union { M12* mtx; f32 fx; }; u8 pad[4]; union { s32 f12; Src12Sub* f12p; }; void* tbl; Src12Sub* shape; u8 b24; u8 b25; };
-void func_00124828(Dst12*) asm("func_00124828");
-void* func_00124c48(Src12Sub*, s32) asm("func_00124c48");
+void skeleton_matrices_invalidate(Dst12*) asm("skeleton_matrices_invalidate");
+void* motion_find_entry_by_id(Src12Sub*, s32) asm("motion_find_entry_by_id");
 void memcpy(void*, void*, s32) asm("memcpy");
 Dst12* kn__Motion__duplicateMotionContext(Src12* o, Heap12* heap) asm("_Z34kn__Motion__duplicateMotionContextPv");
 typedef s32 (*CountFn12)(Src12Sub*);
@@ -48,7 +48,7 @@ Dst12* kn__Motion__duplicateMotionContext(Src12* o, Heap12* heap)
 {
     s32 n = ((CountFn12)o->shape->vt[7])(o->shape);
     Dst12* r = (Dst12*)((AllocFn12)heap->vt[0])(heap, n * 80 + 32, __builtin_return_address(0));
-    func_00124828(r);
+    skeleton_matrices_invalidate(r);
     r->f12 = 0;
     V12* p = (V12*)((u8*)r + 32);
     r->pos = p;
@@ -65,7 +65,7 @@ Dst12* kn__Motion__duplicateMotionContext(Src12* o, Heap12* heap)
         r->f12 = ((SubFn12)o->sub->vt[4])(o->sub, o, heap);
         s32 k = o->sub->info->kind;
         if (k == 1) r->b24 = k; else r->b24 = 0;
-        Src12Tbl* t = (Src12Tbl*)func_00124c48(o->sub, 0);
+        Src12Tbl* t = (Src12Tbl*)motion_find_entry_by_id(o->sub, 0);
         if (t) {
             s32 sz = t->n * 4;
             r->tbl = ((AllocFn12)heap->vt[0])(heap, sz + 4, 0);

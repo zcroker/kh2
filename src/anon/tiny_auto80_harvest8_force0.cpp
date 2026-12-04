@@ -68,6 +68,6 @@ u32 func_0031bc08(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 u32 func_0031bc38(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0031bc38: definition moved into src/anon/unit_0031b9e0.cpp
 
-u32 func_003256c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x003256c0: definition moved into src/anon/unit_00324808.cpp
+u32 Ts__ACTION_TT_BALL_BLOW__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x003256c0: definition moved into src/anon/unit_00324808.cpp
 
-u32 func_00325818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00325818: definition moved into src/anon/unit_00324808.cpp
+u32 menu__Widget__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00325818: definition moved into src/anon/unit_00324808.cpp

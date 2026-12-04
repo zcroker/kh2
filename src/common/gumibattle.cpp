@@ -38,7 +38,7 @@ u8 D_0032ba88 = 0;
 
 extern "C" {
 void pad_set_button_map(s32);
-void func_00168548(const char*, s32, s32);
+void YS__FILE__ReadBackReserved(const char*, s32, s32);
 void func_00170888(TASK*);
 void func_003058a0(u32);  // FlushCache
 void YS__FILE__LoadGumiIndex(void);
@@ -62,7 +62,7 @@ namespace GUMIBATTLE {
 
 void Setup(TASK* t) {
     pad_set_button_map(2);
-    func_00168548("ovl_gumibattle.x", 0, 0);
+    YS__FILE__ReadBackReserved("ovl_gumibattle.x", 0, 0);
     func_00170888(t);
     func_003058a0(2);
     YS__FILE__LoadGumiIndex();

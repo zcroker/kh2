@@ -339,7 +339,7 @@ s32 kn__ObjObserver__getIndex(void*, s32) asm("kn__ObjObserver__getIndex");
 s32 kn__ObjObserver__getEntry(void*, s32) asm("kn__ObjObserver__getEntry");
 void kn__ObjObserver__addEntry(void*, s32) asm("kn__ObjObserver__addEntry");
 void dk__LockOn__end(W1650Lock*) asm("dk__LockOn__end");
-W1650Lock* func_0013e610(s32) asm("func_0013e610");
+W1650Lock* lockon_pool_start(s32) asm("lockon_pool_start");
 W1650QW YS__TARGET__get_pos(W1650Tgt*) asm("YS__TARGET__get_pos");
 W1650QW kn__ChickenLittle__calc_center(W1650Fps*) asm("kn__ChickenLittle__calc_center");
 static inline s32 W1650_next(void* obs, s32 prev) {
@@ -417,7 +417,7 @@ void kn__ChickenLittle__update_lockon(W1650Fps* self) {
         if (self->lock == 0 || self->kind != kind) {
             if (self->lock) dk__LockOn__end(self->lock);
             self->kind = kind;
-            self->lock = func_0013e610(kind);
+            self->lock = lockon_pool_start(kind);
             self->lock->vt->setPos(self->lock, self->pos);
             W1650_LockOn_show();
         }
@@ -498,7 +498,7 @@ void func_00198860(Ch_b0a8*, s32) asm("func_00198860");
 void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 void func_00190128(u8*) asm("func_00190128");
 void func_0019ca90(void*, s32, s32) asm("func_0019ca90");
-Fx_b0a8* func_0013e610(s32) asm("func_0013e610");
+Fx_b0a8* lockon_pool_start(s32) asm("lockon_pool_start");
 void func_0013e890(void) asm("func_0013e890");
 void func_0016bd60(Ch_b0a8*, s32) asm("func_0016bd60");
 void dk__FPSCamera__create(Ch_b0a8*, QV_b0a8*, f32) asm("dk__FPSCamera__create");
@@ -521,7 +521,7 @@ void kn__ChickenLittle__start_limit(Ob_b0a8* o) {
   func_00190128(o->x4->x9f4);
   if (c->xb40) func_0019ca90(c->xb40, 3, 0);
   o->x2c = 3;
-  o->x30 = func_0013e610(3);
+  o->x30 = lockon_pool_start(3);
   o->x30->vt->f7(o->x30, o->x40);
   func_0013e890();
   func_0016bd60(c, 62);

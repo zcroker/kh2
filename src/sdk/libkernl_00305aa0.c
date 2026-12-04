@@ -11,7 +11,7 @@ extern int DIntr(void);
 extern int EIntr(void);
 extern int D_003660c8;
 
-void func_00305aa0(void) { D_003660c8 = 0; }
+void tty_ready_flag_reset(void) { D_003660c8 = 0; }
 
 void func_00305ab0(void)
 {

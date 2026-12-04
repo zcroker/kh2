@@ -163,14 +163,14 @@ u32 func_001b6ca8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001b6cc8 (was gap, never written)
 namespace n001b6cc8 {
-void func_001b6518(u8*) asm("func_001b6518");
+void YS__CHANGEFORM__cleanup(u8*) asm("YS__CHANGEFORM__cleanup");
 void area_free(u8*) asm("_ZN4AREA4FreeEPv");
 void func_001b6cc8(u8* o) asm("func_001b6cc8");
 void func_001b6cc8(u8* o) {
     struct NoTail { ~NoTail() {} } nt;
     u8* p = *(u8**)(o + 4);
     if (p) {
-        func_001b6518(p);
+        YS__CHANGEFORM__cleanup(p);
         area_free(p);
     }
 }
@@ -326,11 +326,11 @@ void YS__ACTION_FLYJUMP__control(u32 a0, u32 a1) {
 
 // 001b6f48 (was src/anon/batch_w207.cpp)
 namespace n001b6f48 {
-void func_0017c870(f32, f32) asm("func_0017c870");
+void action_jump_calc_movement_limit(f32, f32) asm("action_jump_calc_movement_limit");
 /*TARGET 001b6f48*/
 u32 YS__ACTION_FLYJUMP__calc_movement(u32 a) asm("YS__ACTION_FLYJUMP__calc_movement");
 u32 YS__ACTION_FLYJUMP__calc_movement(u32 a) {
-    func_0017c870(0.9f, 0.95f);
+    action_jump_calc_movement_limit(0.9f, 0.95f);
     return a;
 }
 }  // namespace n001b6f48
@@ -613,7 +613,7 @@ void func_001b7538(u32 a0, u32 a1) {
         u32 s0 = *(u32*)(s1 + 8);
         u32 base = s1 + (s0 << 5) + 12;
         u32 out_index = (s0 << 2) + s1;
-        v0 = func_00192e50(v0, base, 32, (u32)stack_buf);
+        v0 = message_format(v0, base, 32, (u32)stack_buf);
 
         u32 next = *(u32*)(s1 + 8);
         *(u32*)(out_index + 0) = v0;
@@ -691,7 +691,7 @@ void func_001b76c8(u32 a0, u32 a1, u32 a2) {
         out = func_00192048(*(u16*)(v0 + 8));
     }
 
-    func_00153350(out, *(u32*)(s0 + 0), *(u32*)(s0 + 4), s2, s1);
+    dk__LEVELUP_INFO__pushRequest(out, *(u32*)(s0 + 0), *(u32*)(s0 + 4), s2, s1);
 }
 }  // namespace n001b76c8
 
@@ -1037,21 +1037,21 @@ void func_001b7df0(u8* p, u32 b) {
 // 001b7e68 (was src/anon/batch_w8031_nsa.c)
 namespace n001b7e68 {
 s32 YS__CACHE_BUFF__FixAlloc(s32) asm("YS__CACHE_BUFF__FixAlloc");
-void func_001b7f30(void) asm("func_001b7f30");
-void func_001b7f88(s32) asm("func_001b7f88");
+void cache_buff_handle_release(void) asm("cache_buff_handle_release");
+void qwbuf_sync_reset(s32) asm("qwbuf_sync_reset");
 extern u32 D_003511bc asm("D_003511bc");
 extern u8 D_003511c3 asm("D_003511c3");
 extern u32 D_01d48cb8 asm("D_01d48cb8");
 typedef struct { u32 start; u32 end; u32 data; } Buf;
 /*TARGET 001b7e68*/
-void func_001b7e68(Buf* b, s32 n) asm("func_001b7e68");
-void func_001b7e68(Buf* b, s32 n) {
-    func_001b7f30();
+void qwbuf_alloc(Buf* b, s32 n) asm("qwbuf_alloc");
+void qwbuf_alloc(Buf* b, s32 n) {
+    cache_buff_handle_release();
     if (n != 0) {
         n++;
         if ((u32)n < 1024) {
             D_003511c3 = 0;
-            if (D_003511bc < D_01d48cb8 + n * 16) func_001b7f88(n * 16);
+            if (D_003511bc < D_01d48cb8 + n * 16) qwbuf_sync_reset(n * 16);
             b->start = D_01d48cb8;
             D_01d48cb8 += n * 16;
         } else {
@@ -1067,15 +1067,15 @@ void func_001b7e68(Buf* b, s32 n) {
 // 001b7f30 (was src/anon/batch_w57.cpp)
 namespace n001b7f30 {
 extern void (**D_0032b914)() asm("D_0032b914");
-void func_001b7f88(void) asm("func_001b7f88");
+void qwbuf_sync_reset(void) asm("qwbuf_sync_reset");
 void func_00170c00(void*) asm("func_00170c00");
 extern u8 D_003511c3 asm("D_003511c3");
 /*TARGET 001b7f30*/
-void func_001b7f30(u32* t) asm("func_001b7f30");
-void func_001b7f30(u32* t) {
+void cache_buff_handle_release(u32* t) asm("cache_buff_handle_release");
+void cache_buff_handle_release(u32* t) {
     if (t[0]) {
         if (D_003511c3 == 1) {
-            func_001b7f88();
+            qwbuf_sync_reset();
             func_00170c00((void*)t[0]);
         }
     }
@@ -1096,8 +1096,8 @@ extern u32 D_003511b8 asm("D_003511b8");
 extern u32 D_01d48cb8 asm("D_01d48cb8");
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 /*TARGET 001b7f88*/
-void func_001b7f88(void) asm("func_001b7f88");
-void func_001b7f88(void) {
+void qwbuf_sync_reset(void) asm("qwbuf_sync_reset");
+void qwbuf_sync_reset(void) {
     if (D_003511c0) {
         sceGsSyncPath(0, 0);
         D_01d48cb8 = D_003511b8;
@@ -1201,7 +1201,7 @@ void func_001b80d8(Pkt15* p)
 
 // 001b81e8 (was src/anon/batch_w10.cpp)
 namespace n001b81e8 {
-void func_001b7f88(void) asm("func_001b7f88");
+void qwbuf_sync_reset(void) asm("qwbuf_sync_reset");
 extern s32 D_003511b8 asm("D_003511b8");
 extern u8 D_003511c1 asm("D_003511c1");
 /*TARGET 001b81e8*/
@@ -1219,7 +1219,7 @@ s32 func_001b81e8(void) asm("func_001b81e8");
 // 001b26e0: moved to src/anon/unit_001b1d20.cpp
 
 s32 func_001b81e8(void) {
-    func_001b7f88();
+    qwbuf_sync_reset();
     D_003511c1 = 1;
     return D_003511b8;
 }
@@ -1244,8 +1244,8 @@ extern u8* D_003511bc asm("D_003511bc");
 extern u8* D_003511b8 asm("D_003511b8");
 extern u8 D_003511c2 asm("D_003511c2");
 /*TARGET 001b8228*/
-void func_001b8228(void) asm("func_001b8228");
-void func_001b8228(void) {
+void qwbuf_use_ram(void) asm("qwbuf_use_ram");
+void qwbuf_use_ram(void) {
     u8* p = D_003a99f0;
     D_003511c2 = 0;
     D_003511bc = p + 16384;
@@ -1261,8 +1261,8 @@ extern u8 D_003511c2 asm("D_003511c2");
 extern u32 D_003511b8 asm("D_003511b8");
 extern u32 D_01d48cb8 asm("D_01d48cb8");
 /*TARGET 001b8258*/
-void func_001b8258(void) asm("func_001b8258");
-void func_001b8258(void) {
+void qwbuf_use_scratchpad(void) asm("qwbuf_use_scratchpad");
+void qwbuf_use_scratchpad(void) {
     D_003511c2 = 1;
     D_003511bc = 0x70004000;
     D_003511b8 = 0x70000000;

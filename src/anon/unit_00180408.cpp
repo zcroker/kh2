@@ -175,7 +175,7 @@ u32 YS__MOTION__is_loop_motion(u32 a0) {
 
 // 001805a8 (src/anon/batch_w14.cpp)
 namespace gX {
-void func_0014d358(void*, s32, void (*)(void), s32) asm("func_0014d358");
+void worker_start(void*, s32, void (*)(void), s32) asm("worker_start");
 s32 YS__MOTION__id_to_num(void*, s32) asm("YS__MOTION__id_to_num");
 s32 YS__MOTION__start_id(void*, s32) asm("YS__MOTION__start_id");
 s32 func_00180408(void*, s32) asm("func_00180408");
@@ -239,7 +239,7 @@ void func_0017bef8(void) asm("func_0017bef8");
 void func_002fd188(void (*)(void)) asm("func_002fd188");  // pool_alloc_block
 s32 func_00180cd0(u8*) asm("func_00180cd0");
 void kn__Friend__disableInertia(u32, u32, u32, u32) asm("_Z26kn__Friend__disableInertiajjjj");
-void wtarget_0016c5b8(u32, u32, u32, u32) asm("_Z16wtarget_0016c5b8jjjj");
+void YS__OBJ__StopAllByType(u32, u32, u32, u32) asm("_Z22YS__OBJ__StopAllByTypejjjj");
 Q16* YS__ACTION__calc_movement(Q16*) asm("_Z25YS__ACTION__calc_movementjjjj");
 u32 YS__MOTION__is_in_loop(u8*) asm("_Z22YS__MOTION__is_in_loopjjjj");
 void AddDeadEffect(void*) asm("_ZN2YS6EFFECT13AddDeadEffectEPN3ryj6EFFECTE");
@@ -630,7 +630,7 @@ s32 YS__OBJ__is_stop(s32);
 void SOUND__setPosSe(void*, Vec*);
 void SOUND__setVolume0(void*, Vec*);
 s32 SOUND__isPlaySe(void*);
-void func_00180b98(Obj6* o) {
+void motion_update_se(Obj6* o) {
     Vec v;
     v = *YS__OBJ__get_pos(o->id);
     Grp* g = &o->g;
@@ -695,7 +695,7 @@ void Layout_setNum(void*, s32, s32) asm("_ZN2Tz6Layout6setNumEii");
 void Ti__MG_EHSidecar__PlayPath(u32, u32, u32, u32) asm("_Z26Ti__MG_EHSidecar__PlayPathjjjj");
 void func_001802d8(u32, u32, u32, u32, u32, u32) asm("func_001802d8");
 
-void func_00180c88(u8* p, u32 a, f32 x) {
+void motion_start_or_capture(u8* p, u32 a, f32 x) {
     YsMotion180* m = (YsMotion180*)p;
     u32 t = m->field_100;
     if (!t) f17f488((s32)p, a, x, 0.0f);
@@ -714,10 +714,10 @@ u32 MOTION::is_no_motion() {
 // 00180ce0 (src/anon/batch_w38.cpp)
 namespace g61 {
 void func_00180c38(void*) asm("func_00180c38");
-void func_00180ef0(void*) asm("func_00180ef0");
+void motion_unlink_effects(void*) asm("motion_unlink_effects");
 typedef void (*Fn1)(void*);
 
-void func_00180ce0(u8* p) {
+void motion_release(u8* p) {
     YsMotion180* m = (YsMotion180*)p;
     s32* r = m->ref;
     if (r) {
@@ -725,7 +725,7 @@ void func_00180ce0(u8* p) {
         *(s32*)&m->ref = 0;
     }
     func_00180c38(p);
-    func_00180ef0(p);
+    motion_unlink_effects(p);
     Fn1 f = m->on_end;
     if (f) {
         f(m->obj);
@@ -739,7 +739,7 @@ namespace g62 {
 void* create_task(void* self, int a, int b, void* fn) asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
 void setHideGroup(u32 g) asm("_ZN2dk3Map12setHideGroupEj");
 void wtarget_00180d40(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_00180d40jjjj");
-void wtarget_002eda40(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002eda40jjjj");
+void timer_countdown_signal151(u32 a, u32 b, u32 c, u32 d) asm("_Z25timer_countdown_signal151jjjj");
 typedef void (*VFn)(void);
 void func_001022c0(void*, void*, int, int, void*) asm("func_001022c0");
 void TASK_MANAGER__insertTask(void*, void*) asm("TASK_MANAGER__insertTask");
@@ -857,7 +857,7 @@ void YS__MOTION__exec_effect(LOwner* p) {
 namespace g66 {
 struct Node2c { u32 _0; u32 _4; u32 flags; u8 _c[32]; Node2c* next; };
 
-void func_00180ef0(u8* p) {
+void motion_unlink_effects(u8* p) {
     Node2c* n = 0;
     YsMotion180* m = (YsMotion180*)p;
     while ((n = !n ? (Node2c*)m->effect_head : n->next) != 0) {

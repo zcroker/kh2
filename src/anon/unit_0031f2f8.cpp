@@ -67,8 +67,8 @@ void func_0031f340(u8* p) {
 // 0031f388 (was src/anon/auto80_199_queue.cpp)
 namespace n0031f388 {
 /*TARGET 0031f388*/
-void func_0031f388(u32 self) asm("_Z13func_0031f388j");
-void func_0031f388(u32 self) {
+void YS__TREASURE_BOX__dtor(u32 self) asm("_Z22YS__TREASURE_BOX__dtorj");
+void YS__TREASURE_BOX__dtor(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_003503e0();
 
@@ -95,8 +95,8 @@ void func_0031f388(u32 self) {
 // 0031f408 (was src/anon/auto80_199_queue.cpp)
 namespace n0031f408 {
 /*TARGET 0031f408*/
-void func_0031f408(u32 self) asm("_Z13func_0031f408j");
-void func_0031f408(u32 self) {
+void YS__TREASURE_BOX__dtor_delete(u32 self) asm("_Z29YS__TREASURE_BOX__dtor_deletej");
+void YS__TREASURE_BOX__dtor_delete(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_003503e0();
 
@@ -535,9 +535,9 @@ void YS__WINDOW__dtor_base(u8*) asm("YS__WINDOW__dtor_base");
 void func_00105110(u8*) asm("func_00105110");
 /*TARGET 0031fa18*/
 // same shape as 0031f820
-void func_0031fa18(u8* p) asm("func_0031fa18");
+void YS__WINDOW_BASE__dtor_delete(u8* p) asm("YS__WINDOW_BASE__dtor_delete");
 // same shape as 0031f820
-void func_0031fa18(u8* p)
+void YS__WINDOW_BASE__dtor_delete(u8* p)
 {
     *(void**)&((Win590*)p)->vt = D_00350bb0;
     if (p != (u8*)-offsetof(Win590, items)) {
@@ -597,11 +597,11 @@ done:
 
 // 0031fb60 (was src/anon/tiny_wrappers_more.cpp)
 namespace n0031fb60 {
-u32 func_001abd10(u32, u32, u32, u32) asm("_Z13func_001abd10jjjj");
+u32 YS__CURSOR__set_pos(u32, u32, u32, u32) asm("_Z19YS__CURSOR__set_posjjjj");
 /*TARGET 0031fb60*/
 u32 YS__WINDOW_BASE__set_select(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YS__WINDOW_BASE__set_selectjjjj");
 u32 YS__WINDOW_BASE__set_select(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001abd10((a0 + offsetof(WinBaseMembers, select)), a1, a2, a3);
+    return YS__CURSOR__set_pos((a0 + offsetof(WinBaseMembers, select)), a1, a2, a3);
 }
 }  // namespace n0031fb60
 
@@ -628,9 +628,9 @@ void YI__SEQUENCE__dtor_base(void*) asm("YI__SEQUENCE__dtor_base");
 void YS__WINDOW__dtor_base(void*) asm("YS__WINDOW__dtor_base");
 /*TARGET 0031fb90*/
 // Deleting destructor.
-void func_0031fb90(u8* p) asm("func_0031fb90");
+void YS__WINDOW_TUTORIAL__dtor_delete(u8* p) asm("YS__WINDOW_TUTORIAL__dtor_delete");
 // Deleting destructor.
-void func_0031fb90(u8* p) {
+void YS__WINDOW_TUTORIAL__dtor_delete(u8* p) {
     ((Win590*)p)->vt = (u32)D_00350ab0;
     if (p + offsetof(Win398Inner, items2)) {
         E344* e = (E344*)(p + sizeof(Win398Inner));
@@ -674,8 +674,8 @@ void YI__SEQUENCE__dtor_base(void*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(void*) asm("YS__WINDOW__dtor_base");
 /*TARGET 0031fc78*/
-void func_0031fc78(u8* p) asm("func_0031fc78");
-void func_0031fc78(u8* p) {
+void YS__WINDOW_TUTORIAL__dtor_complete(u8* p) asm("YS__WINDOW_TUTORIAL__dtor_complete");
+void YS__WINDOW_TUTORIAL__dtor_complete(u8* p) {
     NoTail nt;
     *(void**)&((Win590*)p)->vt = D_00350ab0;
     if (p + offsetof(Win398Inner, items2) != 0) {
@@ -709,11 +709,11 @@ void func_0031fc78(u8* p) {
 
 // 0031fd60 (was src/anon/tiny_wrappers_more.cpp)
 namespace n0031fd60 {
-u32 func_001ac2a8(u32, u32, u32, u32) asm("_Z13func_001ac2a8jjjj");
+u32 ys_window_tutorial_part_set(u32, u32, u32, u32) asm("_Z27ys_window_tutorial_part_setjjjj");
 /*TARGET 0031fd60*/
 u32 func_0031fd60(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031fd60jjjj");
 u32 func_0031fd60(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001ac2a8((a0 + offsetof(WinBaseMembers, field_b6c)), a1, a2, a3);
+    return ys_window_tutorial_part_set((a0 + offsetof(WinBaseMembers, field_b6c)), a1, a2, a3);
 }
 }  // namespace n0031fd60
 
@@ -1121,10 +1121,10 @@ extern u8 D_0034ee08[] asm("D_0034ee08");
 /*TARGET 00320290*/
 // 0x00314190: definition moved into src/libgcc/_div_df.c
 
-void func_00320290(u8* p) asm("func_00320290");
+void YS__BTLNPC__dtor_delete(u8* p) asm("YS__BTLNPC__dtor_delete");
 // 0x00314190: definition moved into src/libgcc/_div_df.c
 
-void func_00320290(u8* p) {
+void YS__BTLNPC__dtor_delete(u8* p) {
     *(void**)&((SeOwner*)p)->vt = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + offsetof(SeOwner, attack_slots));  // array8_free_slots
     func_001c0248(p + offsetof(SeOwner, field_a50));

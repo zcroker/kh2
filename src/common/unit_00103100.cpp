@@ -17,7 +17,7 @@ u32 func_001031b0(void) asm("_ZN4MENU17CreateTaskManagerEv");
 s32 func_001033d8(s32) asm("func_001033d8");
 void Tz__CampMenu__Init(s32) asm("Tz__CampMenu__Init");
 void Tz__SubMenu__Init(s32) asm("Tz__SubMenu__Init");
-void func_001ddc08(void) asm("func_001ddc08");
+void ryj__EFFECT__set_all_flag_4000000(void) asm("ryj__EFFECT__set_all_flag_4000000");
 void func_001e0310(s32) asm("func_001e0310");
 }
 void func_00103100(void) asm("func_00103100");
@@ -39,7 +39,7 @@ void func_00103100(void)
     } else {
         Tz__SubMenu__Init(func_001033d8(cur));
     }
-    func_001ddc08();
+    ryj__EFFECT__set_all_flag_4000000();
     func_001e0310(3);
 }
 }  // namespace g00103100

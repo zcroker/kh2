@@ -102,9 +102,9 @@ void kn__MotionPrototype0__getTimeIndex(u8* p, f32 x, s32* lo, s32* hi) {
 namespace n001286d0 {
 /*TARGET 001286d0*/
 // Cubic Hermite interpolation between (t0, p0, m0) and (t1, p1, m1).
-f32 func_001286d0(f32 t, f32 t0, f32 p0, f32 m0, f32 t1, f32 p1, f32 m1) asm("func_001286d0");
+f32 hermite_interpolate(f32 t, f32 t0, f32 p0, f32 m0, f32 t1, f32 p1, f32 m1) asm("hermite_interpolate");
 // Cubic Hermite interpolation between (t0, p0, m0) and (t1, p1, m1).
-f32 func_001286d0(f32 t, f32 t0, f32 p0, f32 m0, f32 t1, f32 p1, f32 m1) {
+f32 hermite_interpolate(f32 t, f32 t0, f32 p0, f32 m0, f32 t1, f32 p1, f32 m1) {
     f32 inv = t1 - t0;
     t = t - t0;
     inv = 1.0f / inv;
@@ -128,7 +128,7 @@ struct MHdr { u8 pad[64]; s32 keyOff; s32 timeOff; s32 valOff; s32 tanOff; };
 struct MObj { u32 x; MHdr* h; };
 struct MCh { u16 idx; u16 ch:4; u16 pre:2; u16 post:2; u16 cnt:8; u16 start; };
 void kn__MotionPrototype0__getTimeIndex(MObj*, f32, s32*, s32*) asm("kn__MotionPrototype0__getTimeIndex");
-f32 func_001286d0(f32 t, f32 t0, f32 p0, f32 m0, f32 t1, f32 p1, f32 m1) asm("func_001286d0");
+f32 hermite_interpolate(f32 t, f32 t0, f32 p0, f32 m0, f32 t1, f32 p1, f32 m1) asm("hermite_interpolate");
 /*TARGET 00128750*/
 /* Evaluate one animation curve channel at time t (lo/hi: bracketing time-table indices). */
 f32 kn__MotionPrototype0__calcFcurveValue(MObj* o, MCh* k, s32 lo, s32 hi, f32 t) asm("kn__MotionPrototype0__calcFcurveValue");
@@ -196,7 +196,7 @@ f32 kn__MotionPrototype0__calcFcurveValue(MObj* o, MCh* k, s32 lo, s32 hi, f32 t
     f32 m1 = tans[last->tin];
     switch (type) {
     case 1: return p0 + (p1 - p0) * (time - t0) / (t1 - t0);
-    case 2: return func_001286d0(time, t0, p0, m0, t1, p1, m1);
+    case 2: return hermite_interpolate(time, t0, p0, m0, t1, p1, m1);
     }
     return 0.0f;
 }
@@ -468,11 +468,11 @@ static inline MotMtx* motWorld(MotCtx* ctx, MotPose* pose, s32 i) {
 extern f32 D_00347b70 asm("D_00347b70");
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
-f32 func_002f8a18(f32) asm("func_002f8a18");
+f32 tanf(f32) asm("tanf");
 f32 to_2f9268(f32) asm("to_2f9268");
 f32 acos_2f8aa0(f32) asm("_ZN3Axa15InnerProductXYZERKNS_8FVECTOR4ES2_");
 f32 atanf(f32) asm("atanf");
-f32 func_002f8b18(f32) asm("func_002f8b18");
+f32 logf(f32) asm("logf");
 f32 to_2f97c8(f32) asm("to_2f97c8");
 f32 fabsf(f32) asm("fabsf");
 f32 f_powf(f32, f32) asm("f_powf");
@@ -492,11 +492,11 @@ f32 kn__MotionPrototype0__evalExpression(MotCtx* ctx, MotPose* pose, u16 idx) {
         switch (n->op) {
         case 0: return sinf(kn__MotionPrototype0__evalExpression(ctx, pose, n->a) * 0.017453292f);
         case 1: return cosf(kn__MotionPrototype0__evalExpression(ctx, pose, n->a) * 0.017453292f);
-        case 2: return func_002f8a18(kn__MotionPrototype0__evalExpression(ctx, pose, n->a) * 0.017453292f);
+        case 2: return tanf(kn__MotionPrototype0__evalExpression(ctx, pose, n->a) * 0.017453292f);
         case 3: return to_2f9268(kn__MotionPrototype0__evalExpression(ctx, pose, n->a)) * 57.295776f;
         case 4: return acos_2f8aa0(kn__MotionPrototype0__evalExpression(ctx, pose, n->a)) * 57.295776f;
         case 5: return atanf(kn__MotionPrototype0__evalExpression(ctx, pose, n->a)) * 57.295776f;
-        case 6: return func_002f8b18(kn__MotionPrototype0__evalExpression(ctx, pose, n->a));
+        case 6: return logf(kn__MotionPrototype0__evalExpression(ctx, pose, n->a));
         case 7: return to_2f97c8(kn__MotionPrototype0__evalExpression(ctx, pose, n->a));
         case 8: return fabsf(kn__MotionPrototype0__evalExpression(ctx, pose, n->a));
         case 9: {

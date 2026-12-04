@@ -296,7 +296,7 @@ u64 iscol_1971(void) asm("_ZNK2YS13MISSION_TABLE12is_colosseumEv");
 s32 mission_flag_test(u8);
 void mission_flag_set(u8);
 void YS__MISSION__ShowHelp(u1baa58_start::Obj838*);
-void func_001bbe18(s32);
+void YS__MISSION__play_se_if(s32);
 void YS__MISSION_CAMERA__start(void*, void*, s32);
 void YS__MISSION__OptionStart(s32);
 void* createtask_1971(s32, s32, void (*)(void*)) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
@@ -328,7 +328,7 @@ void YS__MISSION__activate(u1baa58_start::Obj838* o)
             YS__MISSION__ShowHelp(o);
         }
     }
-    func_001bbe18(o->data->x10);
+    YS__MISSION__play_se_if(o->data->x10);
     YS__MISSION_CAMERA__start(&o->sub3, o->sub2, 0);
     YS__MISSION__OptionStart(o->x0);
     createtask_1971(1, 14000, func_001bb220);
@@ -384,7 +384,7 @@ f32 func_00197b98(void);
 s32 YS__OBJ__is_exist(u1baa58_exit::VObj_w1568*);
 void func_001bb630(s32, s32);
 void mission_set_state_4(u1baa58_exit::O_w1568_bb*);
-void func_001d21c0(void*);
+void YS__COMBOCOUNTER__tick_timer(void*);
 void func_001d5518_x(u1baa58_exit::Q_w1568*, void*, s32) asm("YS__MISSION_CAMERA__start");
 void YS__MISSION__activate_2d(u1baa58_exit::O_w1568_bb*);
 void func_002bc788(void);
@@ -392,7 +392,7 @@ void func_002bc798(void);
 s32 YS__MISSION__exec(u1baa58_exit::O_w1568_bb* o)
 {
     using namespace u1baa58_exit;
-    func_001d21c0(o->x260);
+    YS__COMBOCOUNTER__tick_timer(o->x260);
     switch (o->state) {
     case 0: {
         VObj_w1568* v = D_0034e948;
@@ -411,7 +411,7 @@ s32 YS__MISSION__exec(u1baa58_exit::O_w1568_bb* o)
             else {
                 if (o->p0 == 156) {
                     func_002bc798();
-                    func_001bbe18(7016);
+                    YS__MISSION__play_se_if(7016);
                     func_002bc788();
                 }
                 a = 1;

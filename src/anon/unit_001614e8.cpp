@@ -144,13 +144,13 @@ Res* bar_find_nth(void*, s32, s32) asm("bar_find_nth");
 // 00192450: moved to src/yasui/libys/message.cpp
 
 // Looks up entry n (kind 9) in the holder's table and returns its value, 0 if none.
-s32 func_00161548(Holder* h, s32 n) asm("func_00161548");
+s32 dk__Motion__getMotionData(Holder* h, s32 n) asm("dk__Motion__getMotionData");
 // 0x0016ac38: definition moved into src/anon/unit_00169f98.cpp
 
 // 00192450: moved to src/yasui/libys/message.cpp
 
 // Looks up entry n (kind 9) in the holder's table and returns its value, 0 if none.
-s32 func_00161548(Holder* h, s32 n) {
+s32 dk__Motion__getMotionData(Holder* h, s32 n) {
     Res* r;
     if (n < 0 || !h->tbl) return 0;
     r = bar_find_nth(h->tbl, 9, n);
@@ -161,8 +161,8 @@ s32 func_00161548(Holder* h, s32 n) {
 
 // 00161598 (was src/anon/batch_w34.cpp)
 namespace n00161598 {
-void func_0011c4e8(u32, void*, u32, u32, u32, u32, f32) asm("func_0011c4e8");
-void func_0011c4b0(u32, void*) asm("func_0011c4b0");
+void kn__ModelObj__calcWithMatrix(u32, void*, u32, u32, u32, u32, f32) asm("kn__ModelObj__calcWithMatrix");
+void kn__ModelObj__calc(u32, void*) asm("kn__ModelObj__calc");
 /*TARGET 00161598*/
 // 0x0015c450: definition moved into src/anon/unit_0015bab8.cpp
 
@@ -174,8 +174,8 @@ void dk__Motion__calc(u8* p) {
     DkMotionOwner1614* o = (DkMotionOwner1614*)m->owner;
     u32 t = (u32)m->anim;
     u32 h = o->field_1c0;
-    if (t) func_0011c4e8(h, o->field_200, t, 0, 0, 0, m->time);
-    else func_0011c4b0(h, o->field_200);
+    if (t) kn__ModelObj__calcWithMatrix(h, o->field_200, t, 0, 0, 0, m->time);
+    else kn__ModelObj__calc(h, o->field_200);
 }
 }  // namespace n00161598
 
@@ -187,13 +187,13 @@ union FU { f32 f; void* p; u32 u; };
 struct VObj { s32 (**vt)(...); };
 // 0x0015aa98: definition moved into src/anon/unit_0015a810.cpp
 
-void* func_00161548(void*) asm("func_00161548");
+void* dk__Motion__getMotionData(void*) asm("dk__Motion__getMotionData");
 void dk__Motion__setBoundingBox(void*) asm("dk__Motion__setBoundingBox");
 void func_001616d8(void*) asm("func_001616d8");
 /*TARGET 001615e8*/
 void dk__Motion__start(u8* p, f32 f) asm("dk__Motion__start");
 void dk__Motion__start(u8* p, f32 f) {
-    VObj* v = (VObj*)func_00161548(p);
+    VObj* v = (VObj*)dk__Motion__getMotionData(p);
     DkMotion1614* m = (DkMotion1614*)p;
     *(VObj**)&m->anim = v;
     if (v) {
@@ -493,16 +493,16 @@ void func_001619e8(void) {
 namespace n00161a10 {
 void setCameraNumber(s32) asm("_ZN2kn15setCameraNumberEi");
 /*TARGET 00161a10*/
-void func_00161a10(BD_VALUE* bd) asm("_Z13func_00161a10P8BD_VALUE");
-void func_00161a10(BD_VALUE* bd) { setCameraNumber(0); }
+void camera_set_number0_task(BD_VALUE* bd) asm("_Z23camera_set_number0_taskP8BD_VALUE");
+void camera_set_number0_task(BD_VALUE* bd) { setCameraNumber(0); }
 }  // namespace n00161a10
 
 // 00161a28 (was src/anon/tiny.cpp)
 namespace n00161a28 {
 void setCameraNumber(s32) asm("_ZN2kn15setCameraNumberEi");
 /*TARGET 00161a28*/
-void func_00161a28(BD_VALUE* bd) asm("_Z13func_00161a28P8BD_VALUE");
-void func_00161a28(BD_VALUE* bd) { setCameraNumber(1); }
+void camera_set_number1_task(BD_VALUE* bd) asm("_Z23camera_set_number1_taskP8BD_VALUE");
+void camera_set_number1_task(BD_VALUE* bd) { setCameraNumber(1); }
 }  // namespace n00161a28
 
 // 00161a40 (was src/harata/libdk/camera.cpp)
@@ -584,7 +584,7 @@ void func_0014b208(u8* s, u16 w, u16 h) asm("func_0014b208");
 void func_0014b5e8(u8* s, u64 uv0, u64 uv1) asm("func_0014b5e8");
 void func_0014b628(u8* s, u64 a) asm("func_0014b628");
 void func_0014b220(u8* s, u8 r, u8 g, u8 b, u8 a) asm("func_0014b220");
-void func_0014c350(u8* s) asm("func_0014c350");
+void rect_sprite_draw_packet_2(u8* s) asm("rect_sprite_draw_packet_2");
 void func_0014e098(s32 a) asm("func_0014e098");
 void draw2Camera_161aa8(void) asm("_ZN2dk6Camera11draw2CameraEv");
 /*TARGET 00161aa8*/
@@ -611,7 +611,7 @@ void draw2Camera_161aa8(void)
     func_0014b5e8(s0, 0x80008, 0x1a082008);
     func_0014b628(s0, 0x2000000264121b00ULL);
     func_0014b220(s0, 128, 128, 128, D_0034c76c);
-    func_0014c350(s0);
+    rect_sprite_draw_packet_2(s0);
     func_0014e098(320);
     func_0014b5e0(s1, 342);
     func_0014b630(s1, 0);
@@ -619,7 +619,7 @@ void draw2Camera_161aa8(void)
     func_0014b5e8(s1, 0x80008, 0x1a082008);
     func_0014b628(s1, 0x2000000264122800ULL);
     func_0014b220(s1, 128, 128, 128, D_0034c768);
-    func_0014c350(s1);
+    rect_sprite_draw_packet_2(s1);
 }
 }  // namespace n00161aa8
 
@@ -849,8 +849,8 @@ void to_161f48_arg1(BD_VALUE* bd) { dk__Camera__crossFadeStart(1); }
 namespace n00162070 {
 void dk__Camera__crossFadeStart(s32) asm("_Z26dk__Camera__crossFadeStarti");
 /*TARGET 00162070*/
-void func_00162070(BD_VALUE* bd) asm("_Z13func_00162070P8BD_VALUE");
-void func_00162070(BD_VALUE* bd) { dk__Camera__crossFadeStart(0); }
+void camera_crossfade_start_task(BD_VALUE* bd) asm("_Z27camera_crossfade_start_taskP8BD_VALUE");
+void camera_crossfade_start_task(BD_VALUE* bd) { dk__Camera__crossFadeStart(0); }
 }  // namespace n00162070
 
 // 00162088 (was src/anon/tiny.cpp)
@@ -869,8 +869,8 @@ u32 dk__Camera__isMultiCrossFade(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00162098 (was src/anon/tiny.cpp)
 namespace n00162098 {
 /*TARGET 00162098*/
-u32 func_00162098(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00162098jjjj");
-u32 func_00162098(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__Camera__isCrossFade(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23dk__Camera__isCrossFadejjjj");
+u32 dk__Camera__isCrossFade(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -892,8 +892,8 @@ void func_0015de18(void) asm("func_0015de18");
 void dk__Camera__packet_kick(void) asm("dk__Camera__packet_kick");
 void dk__Camera__draw_queue_flush(void) asm("dk__Camera__draw_queue_flush");
 void func_001618a0(void) asm("func_001618a0");
-void func_00161a10(void) asm("func_00161a10");
-void func_00161a28(void) asm("func_00161a28");
+void camera_set_number0_task(void) asm("camera_set_number0_task");
+void camera_set_number1_task(void) asm("camera_set_number1_task");
 void func_00161a40(void) asm("func_00161a40");
 void func_00161c70(void) asm("func_00161c70");
 void func_00167228(void) asm("func_00167228");
@@ -908,31 +908,31 @@ void dk__Camera__createMultiCameraTask(void)
     func_00106998(1);
     func_00102c18(5, 6000, dk__Camera__packet_kick);
     func_00102c18(5, 6001, func_001433e8);
-    func_00102c18(5, 6002, func_00161a10);
-    func_00102c18(5, 29999, func_00161a28);
+    func_00102c18(5, 6002, camera_set_number0_task);
+    func_00102c18(5, 29999, camera_set_number1_task);
     func_00102c18(5, 30000, kn__camera_task);
-    func_00102c18(5, 40999, func_00161a10);
+    func_00102c18(5, 40999, camera_set_number0_task);
     func_00102c18(5, 41000, ryj__EFFECT__CalcTask);
-    func_00102c18(5, 42999, func_00161a28);
+    func_00102c18(5, 42999, camera_set_number1_task);
     func_00102c18(5, 43000, func_00144250);
     func_00102c18(5, 49999, dk__Camera__draw_queue_flush);
     func_00102c18(5, 50000, func_001618a0);
-    func_00102c18(5, 60000, func_00161a10);
+    func_00102c18(5, 60000, camera_set_number0_task);
     func_00102c18(5, 60001, ryj__EFFECT__DrawTask);
     func_00102c18(5, 71000, func_00167228)[4] = 0;
     func_00102c18(5, 65000, func_0015de18);
     func_00102c18(5, 90000, func_00161a40);
     func_00102c18(5, 90005, func_0014df48);
     func_00102c18(5, 90010, dk__Camera__packet_kick);
-    func_00102c18(5, 90020, func_00161a10);
+    func_00102c18(5, 90020, camera_set_number0_task);
     func_00102c18(5, 90030, kn__camera_task);
-    func_00102c18(5, 90039, func_00161a28);
+    func_00102c18(5, 90039, camera_set_number1_task);
     func_00102c18(5, 90040, ryj__EFFECT__CalcTask);
-    func_00102c18(5, 90049, func_00161a10);
+    func_00102c18(5, 90049, camera_set_number0_task);
     func_00102c18(5, 90050, func_00144250);
     func_00102c18(5, 90060, dk__Camera__draw_queue_flush);
     func_00102c18(5, 90070, func_001618a0);
-    func_00102c18(5, 90079, func_00161a28);
+    func_00102c18(5, 90079, camera_set_number1_task);
     func_00102c18(5, 90080, ryj__EFFECT__DrawTask);
     func_00102c18(5, 90100, func_00167228)[4] = 0;
     func_00102c18(5, 90110, func_0015de18);
@@ -1003,8 +1003,8 @@ struct Poly_w271 { QW_w271* v[4]; s32 n; };
 extern s32 D_0034c780[] asm("D_0034c780");
 extern s32 D_0034c790[] asm("D_0034c790");
 /*TARGET 00162408*/
-s32 func_00162408(Poly_w271* o, QW_w271* pt) asm("func_00162408");
-s32 func_00162408(Poly_w271* o, QW_w271* pt) {
+s32 polygon_contains_point_xz(Poly_w271* o, QW_w271* pt) asm("polygon_contains_point_xz");
+s32 polygon_contains_point_xz(Poly_w271* o, QW_w271* pt) {
     s32 n = o->n;
     s32* idx = (n == 3) ? D_0034c780 : D_0034c790;
     QW_w271 e[2];
@@ -1052,8 +1052,8 @@ struct Poly1941 { V1941* v[4]; s32 n; };
 extern s32 D_0034c780[] asm("D_0034c780");
 extern s32 D_0034c790[] asm("D_0034c790");
 /*TARGET 00162560*/
-s32 func_00162560(Poly1941* o, V1941* p, V1941* nrm) asm("func_00162560");
-s32 func_00162560(Poly1941* o, V1941* p, V1941* nrm) {
+s32 polygon_contains_point(Poly1941* o, V1941* p, V1941* nrm) asm("polygon_contains_point");
+s32 polygon_contains_point(Poly1941* o, V1941* p, V1941* nrm) {
     s32 n = o->n;
     s32* tbl = (n == 3) ? D_0034c780 : D_0034c790;
     V1941 e[2];
@@ -1178,10 +1178,10 @@ static inline V1628 add(const V1628& a, const V1628& b) {
         : : "r"(&r), "r"(&a), "r"(&b) : "memory");
     return r;
 }
-s32 func_00162560(V1628**, V1628*) asm("func_00162560");
+s32 polygon_contains_point(V1628**, V1628*) asm("polygon_contains_point");
 /*TARGET 001628d8*/
-s32 func_001628d8(Ray1628* ray, V1628** pp, V1628* n, V1628* out) asm("func_001628d8");
-s32 func_001628d8(Ray1628* ray, V1628** pp, V1628* n, V1628* out)
+s32 segment_polygon_intersect(Ray1628* ray, V1628** pp, V1628* n, V1628* out) asm("segment_polygon_intersect");
+s32 segment_polygon_intersect(Ray1628* ray, V1628** pp, V1628* n, V1628* out)
 {
     f32 d = dot(n, &ray->dir);
     if (0.0f <= d) return 0;
@@ -1193,7 +1193,7 @@ s32 func_001628d8(Ray1628* ray, V1628** pp, V1628* n, V1628* out)
     *out = mul(ray->dir, t);
     *out = add(*out, ray->pos);
     out->w = 1.0f;
-    return func_00162560(pp, out) != 0;
+    return polygon_contains_point(pp, out) != 0;
 }
 }  // namespace n001628d8
 
@@ -1215,8 +1215,8 @@ void f(u32 a0, u32 a1) {
 // 00162a20 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00162a20 {
 /*TARGET 00162a20*/
-void func_00162a20(u32 a0, u32 a1) asm("_Z13func_00162a20jj");
-void func_00162a20(u32 a0, u32 a1) {
+void vec3pair_to_vec4pair(u32 a0, u32 a1) asm("_Z20vec3pair_to_vec4pairjj");
+void vec3pair_to_vec4pair(u32 a0, u32 a1) {
     Vec4Pair1614* d = (Vec4Pair1614*)a0;
     Vec3Pair1614* s = (Vec3Pair1614*)a1;
     d->a[0] = s->a[0];
@@ -1249,14 +1249,14 @@ namespace n00162a88 {
 // 0x001da2b8: definition moved into src/anon/unit_001d9d00.cpp
 
 struct V4w1672 { f32 v[4]; } __attribute__((aligned(16)));
-void func_00162a20(V4w1672*) asm("func_00162a20");
+void vec3pair_to_vec4pair(V4w1672*) asm("vec3pair_to_vec4pair");
 void dk__Aabbox__getCenter(u32, u8*) asm("dk__Aabbox__getCenter");
 /*TARGET 00162a88*/
 void func_00162a88(u8* p, u32 b) asm("func_00162a88");
 void func_00162a88(u8* p, u32 b) {
     V4w1672 buf[2];
     V4w1672 d;
-    func_00162a20(buf);
+    vec3pair_to_vec4pair(buf);
     asm volatile("lqc2 $vf1,0(%1)\n lqc2 $vf2,0(%2)\n vsub.xyzw $vf1,$vf1,$vf2\n sqc2 $vf1,0(%0)" : : "r"(&d), "r"(&buf[1]), "r"(&buf[0]) : "memory");
     f32 len;
     asm volatile("lqc2 $vf1,0(%1)\n vmul.xyz $vf1,$vf1,$vf1\n vaddy.x $vf1,$vf1,$vf1y\n vaddz.x $vf1,$vf1,$vf1z\n vsqrt Q,$vf1x\n vwaitq\n cfc2 $8,$vi22\n mtc1 $8,%0" : "=f"(len) : "r"(&d) : "$8", "memory");
@@ -1301,11 +1301,11 @@ namespace n00162b68 {
 // 0x0014f528: definition moved into src/anon/unit_0014ecb8.cpp
 
 // dot(a.xyz, b.xyz) + b.w -> *out; returns 1 when it is <= a[4].
-s32 func_00162b68(f32* a, f32* b, f32* out) asm("func_00162b68");
+s32 sphere_plane_distance(f32* a, f32* b, f32* out) asm("sphere_plane_distance");
 // 0x0014f528: definition moved into src/anon/unit_0014ecb8.cpp
 
 // dot(a.xyz, b.xyz) + b.w -> *out; returns 1 when it is <= a[4].
-s32 func_00162b68(f32* a, f32* b, f32* out) {
+s32 sphere_plane_distance(f32* a, f32* b, f32* out) {
     f32 d;
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvmul.xyz $vf1, $vf1, $vf2\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tqmfc2 $8, $vf1\n\tmtc1 $8, %0"
         : "=f"(d) : "r"(a), "r"(b) : "$8", "memory");
@@ -1337,14 +1337,14 @@ static inline Vq vsub162(const Vq& a, const Vq& b) {
                  : : "r"(&r), "r"(&a), "r"(&b) : "memory");
     return r;
 }
-s32 func_00162560(void*, Vq*) asm("func_00162560");
+s32 polygon_contains_point(void*, Vq*) asm("polygon_contains_point");
 /*TARGET 00162bb0*/
-s32 func_00162bb0(const Vq* a, void* b, const Vq* c, const f32* s, Vq* out) asm("func_00162bb0");
-s32 func_00162bb0(const Vq* a, void* b, const Vq* c, const f32* s, Vq* out) {
+s32 sphere_polygon_contact_point(const Vq* a, void* b, const Vq* c, const f32* s, Vq* out) asm("sphere_polygon_contact_point");
+s32 sphere_polygon_contact_point(const Vq* a, void* b, const Vq* c, const f32* s, Vq* out) {
     Vq t;
     t = vscale162(*c, *s);
     *out = vsub162(*a, t);
-    return func_00162560(b, out) != 0;
+    return polygon_contains_point(b, out) != 0;
 }
 }  // namespace n00162bb0
 
@@ -1410,8 +1410,8 @@ yes:
     o = 1; return o;
 }
 /*TARGET 00162c28*/
-s32 func_00162c28(W3846Sphere* s, W3846Poly* p, W3846V* out) asm("func_00162c28");
-s32 func_00162c28(W3846Sphere* s, W3846Poly* p, W3846V* out) {
+s32 sphere_polygon_collide(W3846Sphere* s, W3846Poly* p, W3846V* out) asm("sphere_polygon_collide");
+s32 sphere_polygon_collide(W3846Sphere* s, W3846Poly* p, W3846V* out) {
     if (!D_004f4180) {
         new (&D_004f4190) W3846V(0.008f, 0.008f, 0.008f, 1.0f);
         D_004f4180 = 1;
@@ -1490,9 +1490,9 @@ struct Sphere { Vec4 c; f32 r; };
 struct PointList { Vec4* v[4]; s32 n; };
 /*TARGET 00163168*/
 // 00163168: the list point nearest to the sphere centre, if inside it
-s32 func_00163168(Sphere* s, PointList* l, Vec4* out) asm("func_00163168");
+s32 sphere_find_nearest_point(Sphere* s, PointList* l, Vec4* out) asm("sphere_find_nearest_point");
 // 00163168: the list point nearest to the sphere centre, if inside it
-s32 func_00163168(Sphere* s, PointList* l, Vec4* out)
+s32 sphere_find_nearest_point(Sphere* s, PointList* l, Vec4* out)
 {
     f32 best = s->r * s->r;
     s32 idx = 4;
@@ -1516,13 +1516,13 @@ namespace n00163210 {
 
 // ---------------------------------------------------------------------------
 // Sphere overlap: |a - b| <= a.r + b.r (radius in word 4).
-s32 func_00163210(f32* a, f32* b) asm("func_00163210");
+s32 sphere_sphere_overlap(f32* a, f32* b) asm("sphere_sphere_overlap");
 // Applies dk__BgObj__setColor to every node of the list.
 // 001611a8: moved to src/anon/unit_001611a8.cpp
 
 // ---------------------------------------------------------------------------
 // Sphere overlap: |a - b| <= a.r + b.r (radius in word 4).
-s32 func_00163210(f32* a, f32* b) {
+s32 sphere_sphere_overlap(f32* a, f32* b) {
     u32 t[4] __attribute__((aligned(16)));
     f32 d;
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(t), "r"(a), "r"(b) : "memory");
@@ -1589,8 +1589,8 @@ struct V2404g {
 struct Sphere2404g { V2404g c; f32 r; };
 struct Seg2404g { V2404g a, b; };
 /*TARGET 001632c0*/
-s32 func_001632c0(Sphere2404g* s, Seg2404g* l, V2404g* out) asm("func_001632c0");
-s32 func_001632c0(Sphere2404g* s, Seg2404g* l, V2404g* out)
+s32 sphere_segment_collide(Sphere2404g* s, Seg2404g* l, V2404g* out) asm("sphere_segment_collide");
+s32 sphere_segment_collide(Sphere2404g* s, Seg2404g* l, V2404g* out)
 {
     s32 ret = 0;
     f32 t;
@@ -1682,9 +1682,9 @@ static inline f32 Dot(const QWord& a, const QWord& b)
 struct Plane { f32 x, y, z, d; };
 /*TARGET 00163568*/
 // Plane through three points: unit normal and signed distance.
-void func_00163568(Plane* out, const QWord& p0, const QWord& p1, const QWord& p2) asm("func_00163568");
+void plane_from_points(Plane* out, const QWord& p0, const QWord& p1, const QWord& p2) asm("plane_from_points");
 // Plane through three points: unit normal and signed distance.
-void func_00163568(Plane* out, const QWord& p0, const QWord& p1, const QWord& p2) {
+void plane_from_points(Plane* out, const QWord& p0, const QWord& p1, const QWord& p2) {
     QWord e1, e2, n;
     e1 = p1 - p0;
     e2 = p2 - p0;
@@ -1745,9 +1745,9 @@ static inline f32 Dot(const FV* a, const FV* b)
 }
 /*TARGET 00163650*/
 // 00163650: plane (normal, -d) through three points.
-void func_00163650(f32* out, FV* p0, FV* p1, FV* p2) asm("func_00163650");
+void plane_from_points_2(f32* out, FV* p0, FV* p1, FV* p2) asm("plane_from_points_2");
 // 00163650: plane (normal, -d) through three points.
-void func_00163650(f32* out, FV* p0, FV* p1, FV* p2)
+void plane_from_points_2(f32* out, FV* p0, FV* p1, FV* p2)
 {
     FV e1, e2, n;
     e1 = Sub(p1, p0);

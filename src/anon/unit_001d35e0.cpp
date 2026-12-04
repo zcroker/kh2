@@ -142,7 +142,7 @@ void YS__VACUUM__add_movement(ATTRACT* f, VEC* vel, u8* t) {
 static inline ATTRACT* NextAttract(ATTRACT* n) { if (!n) return D_01d5ba20.head; return n->next; }
 
 // The sum of every field's pull on object b, per frame.
-VEC* func_001d3ac0(VEC* out, u8* b) {
+VEC* YS__VACUUM__sum_movement(VEC* out, u8* b) {
     VEC acc;
     acc.w = acc.z = acc.y = acc.x = 0.0f;
     ATTRACT* n = 0;

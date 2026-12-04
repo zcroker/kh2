@@ -33,7 +33,7 @@ extern f32 D_004573f0 asm("D_004573f0");
 extern f32 D_004573f4 asm("D_004573f4");
 extern f32 D_004573f8[4][6] asm("D_004573f8");
 extern u8 D_00348710[] asm("D_00348710");
-void func_0013f538(u8*) asm("func_0013f538");
+void dk__ObjCamera__clearState(u8*) asm("dk__ObjCamera__clearState");
 #define W1625_INIT(var, val) if (id == 0xffff && kind == 1) var = val
 void func_00141100_ii(s32 kind, s32 id) asm("_Z13func_00141100ii");
 void func_00141100_ii(s32 kind, s32 id)
@@ -75,7 +75,7 @@ void func_00141100_ii(s32 kind, s32 id)
         D_004573f8[3][4] = 700.0f;
         D_004573f8[3][5] = 0.005f;
     }
-    if (id == 0xffff && kind == 1) func_0013f538(D_00348710);
+    if (id == 0xffff && kind == 1) dk__ObjCamera__clearState(D_00348710);
 }
 }  // namespace n00141100
 #undef W1625_INIT

@@ -33,8 +33,8 @@ void collision_to_map_from_obj(u8* p) {
 // 001c71b8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001c71b8 {
 extern f32 D_00349e10 asm("D_00349e10");
-s32 func_001c71b8(u8* a0) asm("func_001c71b8");
-s32 func_001c71b8(u8* a0) {
+s32 YS__PRIZEEFFECT__tick_timer(u8* a0) asm("YS__PRIZEEFFECT__tick_timer");
+s32 YS__PRIZEEFFECT__tick_timer(u8* a0) {
     if ((*(u32*)(a0 + 40) & 4) != 0) {
         return 1;
     }
@@ -146,7 +146,7 @@ u32 func_001c7420(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c7440 {
 struct VObj { void** vt; };
 void collision_to_map_from_obj(void*) asm("collision_to_map_from_obj");
-void func_001c71b8(void*) asm("func_001c71b8");
+void YS__PRIZEEFFECT__tick_timer(void*) asm("YS__PRIZEEFFECT__tick_timer");
 void func_001c7420(void) asm("func_001c7420");
 extern u64 D_01d49940 asm("D_01d49940");
 void func_001c7440(u8* self, u8 flag) asm("func_001c7440");
@@ -168,7 +168,7 @@ void func_001c7440(u8* self, u8 flag)
         VObj* o = *(VObj**)(self + 80);
         ((void (*)(void*, void*))o->vt[22])(o, self);
     }
-    func_001c71b8(self);
+    YS__PRIZEEFFECT__tick_timer(self);
 }
 } // n001c7440
 
@@ -447,30 +447,30 @@ namespace n001c7ab8 {
 extern f32 D_01d498c0 asm("D_01d498c0");
 extern f32 D_01d498c4 asm("D_01d498c4");
 extern u8 D_01d498d0 asm("D_01d498d0");
-void func_0031b9e0(u8*) asm("func_0031b9e0");
-void wtarget_001c7ab8(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001c7ab8jjjj");
-void wtarget_001c7ab8(u32 a, u32 b, u32, u32) {
+void obj_reset_state_vectors(u8*) asm("obj_reset_state_vectors");
+void YS__PRIZEEFFECT__static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z37YS__PRIZEEFFECT__static_init_destructjjjj");
+void YS__PRIZEEFFECT__static_init_destruct(u32 a, u32 b, u32, u32) {
     NoTail nt;
     if (b == 0xffff) { if (a == 1) D_01d498c0 = 0.52359873f; }
     if (b == 0xffff) { if (a == 1) D_01d498c4 = 0.5934119f; }
-    if (b == 0xffff) { if (a == 1) func_0031b9e0(&D_01d498d0); }
+    if (b == 0xffff) { if (a == 1) obj_reset_state_vectors(&D_01d498d0); }
 }
 } // n001c7ab8
 
 // 001c7b48 _GLOBAL__I_ stub (from src/anon/tiny_wrappers_more.cpp)
 namespace n001c7b48 {
-u32 func_001c7ab8(u32, u32, u32, u32) asm("_Z16wtarget_001c7ab8jjjj");
+u32 YS__PRIZEEFFECT__static_init_destruct(u32, u32, u32, u32) asm("_Z37YS__PRIZEEFFECT__static_init_destructjjjj");
 u32 YS__PRIZEEFFECT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZEEFFECT__static_init");
 u32 YS__PRIZEEFFECT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001c7ab8(0x00000001u, 0x0000ffffu, a2, a3);
+    return YS__PRIZEEFFECT__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 } // n001c7b48
 
 // 001c7b68 _GLOBAL__D_ stub (gap, never written before)
 namespace n001c7b68 {
-u32 func_001c7ab8(u32, u32, u32, u32) asm("_Z16wtarget_001c7ab8jjjj");
+u32 YS__PRIZEEFFECT__static_init_destruct(u32, u32, u32, u32) asm("_Z37YS__PRIZEEFFECT__static_init_destructjjjj");
 u32 func_001c7b68(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001c7b68");
 u32 func_001c7b68(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001c7ab8(0x00000000u, 0x0000ffffu, a2, a3);
+    return YS__PRIZEEFFECT__static_init_destruct(0x00000000u, 0x0000ffffu, a2, a3);
 }
 } // n001c7b68

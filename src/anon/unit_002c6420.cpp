@@ -163,8 +163,8 @@ extern u8 D_00361dc8[] asm("D_00361dc8");
 extern UA_002c6780 D_00361db8 asm("D_00361db8");
 extern u8 D_01e2bdd0[] asm("D_01e2bdd0");
 extern u8 D_01e2bdc0[] asm("D_01e2bdc0");
-void func_002c6780(u8* p, u32 a1, u32 a2) asm("func_002c6780");
-void func_002c6780(u8* p, u32 a1, u32 a2) {
+void worldmap__ObjCamera__ctor_2(u8* p, u32 a1, u32 a2) asm("worldmap__ObjCamera__ctor_2");
+void worldmap__ObjCamera__ctor_2(u8* p, u32 a1, u32 a2) {
     *(u32*)p = (u32)D_00361da8;
     func_0031cc28(p + 84);
     ((UA_002c6780*)(p + 92))->i = 0;
@@ -314,14 +314,14 @@ namespace n002c6c60 {
 u32 func_001050d8(...) asm("func_001050d8");
 u32 func_002c6218() asm("func_002c6218");
 u32 worldmap__CameraManager__append(...) asm("worldmap__CameraManager__append");
-void func_002c6780(u32, u32, u32) asm("func_002c6780");
+void worldmap__ObjCamera__ctor_2(u32, u32, u32) asm("worldmap__ObjCamera__ctor_2");
 void func_002c6c60(u32 a0, u32 a1) asm("func_002c6c60");
 void func_002c6c60(u32 a0, u32 a1) {
     u32 s1 = a0;
     u32 s2 = a1;
 
     u32 s0 = func_001050d8(160);
-    func_002c6780(s0, s1, s2);
+    worldmap__ObjCamera__ctor_2(s0, s1, s2);
 
     u32 v0 = func_002c6218();
     worldmap__CameraManager__append(v0, 0, s0);

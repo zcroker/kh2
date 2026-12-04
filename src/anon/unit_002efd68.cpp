@@ -312,7 +312,7 @@ extern "C" void kn__ACTION_CHICKENLITTLE_FPS__party_jump(void* self, u8* obj, u8
     *(u32*)(obj + 260) = 5;
 }
 
-extern "C" void func_002f06b0(void* self, void* o, W1634Vec* q) {
+extern "C" void kn__ACTION_CHICKENLITTLE_FPS_JUMP__jump(void* self, void* o, W1634Vec* q) {
     wtarget_002f0598(o, q);
 }
 
@@ -320,6 +320,6 @@ void ctl_2f06d0(void* self, void* o) {
     func_002f05d8(o);
 }
 
-extern "C" void func_002f06e8(void* self, void* o) {
+extern "C" void kn__ACTION_CHICKENLITTLE_FPS_JUMP__land(void* self, void* o) {
     YS__ACTION_JUMP___land(self, o, 62);
 }

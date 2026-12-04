@@ -22,24 +22,24 @@ void DIntr(void);
 void EIntr(void);
 void func_003058a0(s32);         // FlushCache
 u32 func_001ae1e0(const char*);
-u32 func_001adf00(const char*, void*);
-u32 func_001ae0a0(const char*, void*, u32, u32);
+u32 idx_read_file(const char*, void*);
+u32 idx_read_sectors(const char*, void*, u32, u32);
 u32 func_001ae4b8(void);
 void bar_relocate(void*);
 void memset(void*, s32, u32);  // memset
 void func_01f1801c(void);
-void func_0014d358(void*, u32, void (*)(void), u32);
-void func_0014d430(void);
+void worker_start(void*, u32, void (*)(void), u32);
+void worker_wait_all(void);
 void func_00102788(ALLOC*, u32, u32, void (*)(TASK*));
-void func_001adcf8(s32);
-void func_001adea8(void*);
+void idx_load(s32);
+void idx_load_gumi(void*);
 u32 func_001ae1b0(const char*);
 u32 func_002ff3fc(const char*);       // strlen
 void strcpy(char*, const char*);  // strcpy
-void* func_001ae6a8(void);
-void func_001ae788(void*);
-u32 func_001ae7d0(void*, void*, u32);
-void func_001ae8d8(void*, u32, u32, u32, u32);
+void* idx_stream_open(void);
+void idx_stream_close(void*);
+u32 idx_read_sync(void*, void*, u32);
+void idx_read_async(void*, u32, u32, u32, u32);
 }
 
 typedef void (*REQ_CB)(void*, u32, u32);
@@ -80,7 +80,7 @@ static u8 s_stack[0x1000] __attribute__((aligned(16)));
 extern "C" {
 
 // The waiting request with the lowest disc position.
-REQ* func_00168218(void) {
+REQ* file_queue_pick_nearest(void) {
     REQ* best = 0;
     REQ* n = 0;
     u32 bestv = -1;
@@ -95,13 +95,13 @@ REQ* func_00168218(void) {
 }
 
 u32 YS__FILE__Read(const char* name, void* buf) {
-    u32 r = func_001adf00(name, buf);
+    u32 r = idx_read_file(name, buf);
     func_003058a0(0);
     return r;
 }
 
-u32 func_001682f0(const char* name, void* buf, u32 ofs, u16 n) {
-    u32 r = func_001ae0a0(name, buf, ofs, n);
+u32 YS__FILE__ReadPart(const char* name, void* buf, u32 ofs, u16 n) {
+    u32 r = idx_read_sectors(name, buf, ofs, n);
     func_003058a0(0);
     return r;
 }
@@ -147,7 +147,7 @@ void YS__FILE__ReadBarBack(const char* name, void* buf, REQ_CB cb, u32 arg) {
     r->arg = arg;
 }
 
-void func_00168548(const char* name, REQ_CB cb, u32 arg) {
+void YS__FILE__ReadBackReserved(const char* name, REQ_CB cb, u32 arg) {
     memset(D_01f18000, 0, D_01fc0000 - D_01f18000);
     REQ* r = new (__builtin_return_address(0)) REQ(2, name);
     r->buf = D_01f18000;
@@ -160,13 +160,13 @@ void YS__FILE__ReadThread(void) {
     for (;;) {
         func_003058a0(0);
         REQ* j;
-        while ((j = func_00168218()) != 0) {
+        while ((j = file_queue_pick_nearest()) != 0) {
             j->state = 1;
-            if (j->n) j->size = func_001682f0(j->name, j->buf, j->ofs, j->n);
+            if (j->n) j->size = YS__FILE__ReadPart(j->name, j->buf, j->ofs, j->n);
             else j->size = YS__FILE__Read(j->name, j->buf);
             j->state = 2;
         }
-        func_0014d430();
+        worker_wait_all();
     }
 }
 
@@ -211,15 +211,15 @@ void func_00168678(TASK*) {
 
 void YS__FILE__Init(s32 a) {
     if (a == -1) {
-        func_0014d358(s_stack, 4096, YS__FILE__ReadThread, 0);
+        worker_start(s_stack, 4096, YS__FILE__ReadThread, 0);
         func_00102788(D_0032b91c, 0, 0x61a80, func_00168678);
         for (s32 i = 0; i < 4; i++) D_0034d800[i].c = 0;
     }
-    func_001adcf8(a);
+    idx_load(a);
 }
 
 void YS__FILE__LoadGumiIndex(void* bd) {
-    func_001adea8(bd);
+    idx_load_gumi(bd);
 }
 
 }  // extern "C"
@@ -255,10 +255,10 @@ REQ::REQ(u32 m, const char* s) {
 
 extern "C" {
 
-void* func_001689d0(void) { return func_001ae6a8(); }
-void func_001689e8(void* p) { func_001ae788(p); }
-u32 func_00168a00(void* p, void* buf, u32 size) { return func_001ae7d0(p, buf, size); }
-void func_00168a18(void* p, u32 buf, u32 size, u32 a, u32 e) { func_001ae8d8(p, buf, size, a, e); }
+void* func_001689d0(void) { return idx_stream_open(); }
+void func_001689e8(void* p) { idx_stream_close(p); }
+u32 func_00168a00(void* p, void* buf, u32 size) { return idx_read_sync(p, buf, size); }
+void func_00168a18(void* p, u32 buf, u32 size, u32 a, u32 e) { idx_read_async(p, buf, size, a, e); }
 
 void func_00168a30(void) {
     for (REQ* p = 0; (p = s_list.Next(p)); ) {

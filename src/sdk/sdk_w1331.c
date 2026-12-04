@@ -87,9 +87,9 @@ int sceMcChdir(int port, int slot, const char *name, void *endp);  // 0x002fc868
 typedef union { struct { unsigned long a:14; unsigned long b:2; unsigned long c:8; unsigned long d:8; } s; int i; } PadCmd;
 typedef struct { int x0; int active; char pad[812]; } PadEnt;
 extern PadEnt D_01e2fe48[];
-extern int func_002f62b8(int);
-extern int func_002f63e0(int);
-extern unsigned char *func_002f6378(int);
-extern void func_002f6240(int);
+extern int pad2_update_dep_number(int);
+extern int pad2_has_new_data(int);
+extern unsigned char *pad2_newer_read_buffer_256(int);
+extern void pad2_clear_read_buffers(int);
 extern int sceDbcReceiveData(int, int, int *, unsigned char *);
-int func_002f6020(int port);  // 0x002f6020: definition moved into src/sdk/libpad2.c
+int scePad2GetState(int port);  // 0x002f6020: definition moved into src/sdk/libpad2.c

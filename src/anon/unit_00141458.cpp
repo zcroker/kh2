@@ -56,10 +56,10 @@ struct Mdl5 {
     u8 b208, b209, b210, b211;
     u32 f212, f216, f220;
 };
-void func_00141850(Mdl5*, u32) asm("func_00141850");
+void dk__OctCollFile__setGroupMask(Mdl5*, u32) asm("dk__OctCollFile__setGroupMask");
 void fmatrix_set_identity(Mtx5*) asm("fmatrix_set_identity");
-void func_00142940(Mdl5*, Mtx5*) asm("func_00142940");
-void func_00141808(Mdl5*) asm("func_00141808");
+void dk__OctCollFile__setMatrix(Mdl5*, Mtx5*) asm("dk__OctCollFile__setMatrix");
+void dk__OctCollFile__checkAttrKind5(Mdl5*) asm("dk__OctCollFile__checkAttrKind5");
 void func_00141458(Mdl5* m, u32 hp, u32 a2) asm("func_00141458");
 void func_00141458(Mdl5* m, u32 hp, u32 a2)
 {
@@ -85,15 +85,15 @@ void func_00141458(Mdl5* m, u32 hp, u32 a2)
     m->n52 = h->n60 / 16;
     m->n56 = h->n68 / 12;
     m->n48 = h->n76 / 4;
-    func_00141850(m, a2);
+    dk__OctCollFile__setGroupMask(m, a2);
     Mtx5 a;
     fmatrix_set_identity(&a);
     Mtx5 b;
 
     asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\tsq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
                  : : "r"(&b), "r"(&a) : "$8", "$9", "$10", "$11", "memory");
-    func_00142940(m, &b);
-    func_00141808(m);
+    dk__OctCollFile__setMatrix(m, &b);
+    dk__OctCollFile__checkAttrKind5(m);
 }
 }  // namespace n00141458
 
@@ -135,12 +135,12 @@ struct Mdl5 {
     u8 b208, b209, b210, b211;
     u32 f212, f216, f220;
 };
-void func_00141850(Mdl5*, u32) asm("func_00141850");
+void dk__OctCollFile__setGroupMask(Mdl5*, u32) asm("dk__OctCollFile__setGroupMask");
 void fmatrix_set_identity(Mtx5*) asm("fmatrix_set_identity");
-void func_00142940(Mdl5*, Mtx5*) asm("func_00142940");
-void func_00141808(Mdl5*) asm("func_00141808");
-void func_001415e8(Mdl5* m, u32 hp, u32 a2) asm("func_001415e8");
-void func_001415e8(Mdl5* m, u32 hp, u32 a2)
+void dk__OctCollFile__setMatrix(Mdl5*, Mtx5*) asm("dk__OctCollFile__setMatrix");
+void dk__OctCollFile__checkAttrKind5(Mdl5*) asm("dk__OctCollFile__checkAttrKind5");
+void dk__OctCollFile__setup(Mdl5* m, u32 hp, u32 a2) asm("dk__OctCollFile__setup");
+void dk__OctCollFile__setup(Mdl5* m, u32 hp, u32 a2)
 {
     Hdr5* h = (Hdr5*)hp;
     m->p4 = 0;
@@ -164,15 +164,15 @@ void func_001415e8(Mdl5* m, u32 hp, u32 a2)
     m->n52 = h->n60 / 16;
     m->n56 = h->n68 / 12;
     m->n48 = h->n76 / 4;
-    func_00141850(m, a2);
+    dk__OctCollFile__setGroupMask(m, a2);
     Mtx5 a;
     fmatrix_set_identity(&a);
     Mtx5 b;
 
     asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\tsq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
                  : : "r"(&b), "r"(&a) : "$8", "$9", "$10", "$11", "memory");
-    func_00142940(m, &b);
-    func_00141808(m);
+    dk__OctCollFile__setMatrix(m, &b);
+    dk__OctCollFile__checkAttrKind5(m);
 }
 }  // namespace n001415e8
 
@@ -235,8 +235,8 @@ s32 dk__OctCollFile__isExistPolygon(T *t, u16 v)
 
 // ---- 00141808 from src/anon/tiny_auto80_queue.cpp
 namespace n00141808 {
-void func_00141808(u32 a0) asm("_Z13func_00141808j");
-void func_00141808(u32 a0) {
+void dk__OctCollFile__checkAttrKind5(u32 a0) asm("_Z31dk__OctCollFile__checkAttrKind5j");
+void dk__OctCollFile__checkAttrKind5(u32 a0) {
     OctCollObj* o = (OctCollObj*)a0;
     s32 n = o->n_attrs;
     s32 i = 0;
@@ -260,8 +260,8 @@ void func_00141808(u32 a0) {
 namespace n00141850 {
 void mark_records_by_index(u8*, u8) asm("mark_records_by_index");
 struct E141 { u8 pad[16]; u8 f; u8 p2[3]; };
-void func_00141850(u8* p, u64 mask) asm("func_00141850");
-void func_00141850(u8* p, u64 mask) {
+void dk__OctCollFile__setGroupMask(u8* p, u64 mask) asm("dk__OctCollFile__setGroupMask");
+void dk__OctCollFile__setGroupMask(u8* p, u64 mask) {
     s32 j;
     s32 n = ((OctCollObj*)p)->n_groups;
     for (j = 0; j < n; j++) ((E141*)((OctCollObj*)p)->groups)[j].f = 0;
@@ -525,7 +525,7 @@ struct Tri6 { VB6 v[2]; };
 struct Face6 { u8 pad[10]; u16 n; u8 pad2[4]; };
 struct Mesh6 { u8 pad[12]; Face6* faces; u8 pad2[8]; VB6* norms; u8 pad3[32]; u16* list; };
 void dk__OctCollFile__createPolygon(Mesh6*, Face6*, Tri6*) asm("dk__OctCollFile__createPolygon");
-s32 func_001628d8(VB6*, Tri6*, VB6*, VB6*) asm("func_001628d8");
+s32 segment_polygon_intersect(VB6*, Tri6*, VB6*, VB6*) asm("segment_polygon_intersect");
 static inline f32 Dist2_6(const VB6& b, const VB6& a)
 {
     f32 r;
@@ -546,7 +546,7 @@ u32 dk__OctCollFile__getLineCrossPolygon(Mesh6* m, VB6* ray, s32 n, VB6* out)
         Face6* f = &m->faces[k];
         dk__OctCollFile__createPolygon(m, f, &tri);
         VB6 nrm(m->norms[f->n]);
-        if (func_001628d8(ray, &tri, &nrm, &hit)) {
+        if (segment_polygon_intersect(ray, &tri, &nrm, &hit)) {
             VB6 a, b;
             a = *ray;
             b = hit;
@@ -593,7 +593,7 @@ struct ObjN { u8 pad[80]; M4n m80; M4n m144; u8 pad2[1]; u8 b209; };
 void func_00144618(BoxN*, SegN*) asm("func_00144618");
 void zero_6_halfwords(V4n*) asm("zero_6_halfwords");
 u32 vtable_get12(ObjN*) asm("vtable_get12");
-void func_00144e50(V4n*, BoxN*, u32) asm("func_00144e50");
+void aabbox_quantize(V4n*, BoxN*, u32) asm("aabbox_quantize");
 void func_00141980(ObjN*, u8*) asm("func_00141980");
 void dk__OctCollFile__selectPolygon(ObjN*, s32, V4n*, u16*, s32) asm("dk__OctCollFile__selectPolygon");
 u16 dk__OctCollFile__getLineCrossPolygon(ObjN*, SegN*, s32, V4n*) asm("dk__OctCollFile__getLineCrossPolygon");
@@ -613,7 +613,7 @@ s32 dk__OctCollFile__intersectLine(ObjN* o, SegN* ray, V4n* out, u16* id, s32 ma
     func_00144618(&box, &s);
     V4n b;
     zero_6_halfwords(&b);
-    func_00144e50(&b, &box, vtable_get12(o));
+    aabbox_quantize(&b, &box, vtable_get12(o));
     u16 r = 0;
     u8 buf[2048];
     func_00141980(o, buf);
@@ -643,8 +643,8 @@ u32 dk__OctCollFile__getPolygon(u32 a0, u32 a1, u32, u32) {
 
 // ---- 00142278 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00142278 {
-u32 func_00142278(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00142278jjjj");
-u32 func_00142278(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__OctCollFile__getPlane(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25dk__OctCollFile__getPlanejjjj");
+u32 dk__OctCollFile__getPlane(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
     r14 = ((OctCollObj*)r4)->polys;
     r5 = (u32)(r5 & 0xffffu);
@@ -786,8 +786,8 @@ f32 fabsf(f32) asm("fabsf");
 void func_00141c18(void*, s32, s32, s32, s32) asm("func_00141c18");
 s32 dk__OctCollFile__intersectLine(void*, Seg142*, QV142*, s16*, s32) asm("dk__OctCollFile__intersectLine");
 void func_001419f8(void*, u16, Obj142*, QV142) asm("func_001419f8");
-s32 func_001424c0(void* self, Obj142* o) asm("func_001424c0");
-s32 func_001424c0(void* self, Obj142* o)
+s32 dk__OctCollFile__probeFloor(void* self, Obj142* o) asm("dk__OctCollFile__probeFloor");
+s32 dk__OctCollFile__probeFloor(void* self, Obj142* o)
 {
     QV142 p(o->pos);
     QV142 q(o->pos);
@@ -837,7 +837,7 @@ struct W1957Map {
 };
 struct W1957Who { u8 pad[48]; W1957V pos; u8 pad40[44]; f32 height; };
 void dk__OctCollFile__createPolygon(W1957Map*, W1957Face*, W1957Hit*) asm("dk__OctCollFile__createPolygon");
-s32 func_00162408(W1957Hit*, W1957V*) asm("func_00162408");
+s32 polygon_contains_point_xz(W1957Hit*, W1957V*) asm("polygon_contains_point_xz");
 f32 fabsf(f32) asm("fabsf");
 static inline f32 w1957_dot(const W1957V& a, const W1957V& b) {
     f32 r;
@@ -860,7 +860,7 @@ s32 dk__OctCollFile__getOnPolygon(W1957Map* map, f32* out, s32 n, W1957Who* who)
         if (w1957_dot(t, *pl) + pl->w < 0.0f) continue;
         W1957Hit hit;
         dk__OctCollFile__createPolygon(map, f, &hit);
-        if (!func_00162408(&hit, &v)) continue;
+        if (!polygon_contains_point_xz(&hit, &v)) continue;
         f32 y = (-pl->w - (pl->x * v.x + pl->z * v.z)) / pl->y;
         f32 a = fabsf(t.y - y);
         if (a < best) {
@@ -880,7 +880,7 @@ struct Seg { V4 a, b; };
 void func_00144490(Seg*, f32, f32, f32, f32, f32, f32) asm("func_00144490");
 void zero_6_halfwords(V4*) asm("zero_6_halfwords");
 u32 vtable_get12(u8*) asm("vtable_get12");
-void func_00144e50(V4*, Seg*, u32) asm("func_00144e50");
+void aabbox_quantize(V4*, Seg*, u32) asm("aabbox_quantize");
 void func_00141c18(u8*, s32, s32, s32, s32) asm("func_00141c18");
 void dk__OctCollFile__selectPolygon(u8*, s32, V4*, u16*, s32) asm("dk__OctCollFile__selectPolygon");
 u16 dk__OctCollFile__selectDownAllPolygon(u8* o, u8* p) asm("dk__OctCollFile__selectDownAllPolygon");
@@ -891,7 +891,7 @@ u16 dk__OctCollFile__selectDownAllPolygon(u8* o, u8* p)
     n001424c0::Obj142* ob = (n001424c0::Obj142*)p;
     func_00144490(&a, ob->pos.x, ob->pos.y - ob->h, ob->pos.z, ob->pos.x, ob->pos.y + 320000.0f, ob->pos.z);
     zero_6_halfwords(&b);
-    func_00144e50(&b, &a, vtable_get12(o));
+    aabbox_quantize(&b, &a, vtable_get12(o));
     u16 r = 0;
     func_00141c18(o, 0, 0, 0, 0);
     dk__OctCollFile__selectPolygon(o, 0, &b, &r, 15);
@@ -902,12 +902,12 @@ u16 dk__OctCollFile__selectDownAllPolygon(u8* o, u8* p)
 // ---- 00142900 from src/anon/batch_w15.cpp
 namespace n00142900 {
 int vtable_get12(void*, u32) asm("vtable_get12");
-void func_001450e8(void*, int, u32) asm("func_001450e8");
-void func_00142900(u8* p, u32 a, u32 b) asm("func_00142900");
-void func_00142900(u8* p, u32 a, u32 b) {
+void aabbox_dequantize(void*, int, u32) asm("aabbox_dequantize");
+void dk__OctCollFile__getBoundingBox(u8* p, u32 a, u32 b) asm("dk__OctCollFile__getBoundingBox");
+void dk__OctCollFile__getBoundingBox(u8* p, u32 a, u32 b) {
     u8* q = (u8*)((OctCollObj*)p)->field_4;
     int r = vtable_get12(p, a);
-    func_001450e8(q + 16, r, b);
+    aabbox_dequantize(q + 16, r, b);
 }
 }  // namespace n00142900
 
@@ -940,8 +940,8 @@ static inline void MtxInverse(Mtx* m) {
         : : "r"(m) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
 }
 struct Xf { u8 pad[80]; Mtx world; Mtx inv; u8 pad3[1]; u8 identity; };
-void func_00142940(Xf* o, Mtx* m) asm("func_00142940");
-void func_00142940(Xf* o, Mtx* m) {
+void dk__OctCollFile__setMatrix(Xf* o, Mtx* m) asm("dk__OctCollFile__setMatrix");
+void dk__OctCollFile__setMatrix(Xf* o, Mtx* m) {
     o->identity = 0;
     if (m->m[0] == 1.0f && m->m[1] == 0.0f && m->m[2] == 0.0f && m->m[3] == 0.0f &&
         m->m[4] == 0.0f && m->m[5] == 1.0f && m->m[6] == 0.0f && m->m[7] == 0.0f &&
@@ -984,10 +984,10 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-void func_00134668(void* p) asm("func_00134668");
+void LIGHTSET__init(void* p) asm("LIGHTSET__init");
 struct PoolI {
     u8 d[112];
-    PoolI() { func_00134668(this); }
+    PoolI() { LIGHTSET__init(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
 void dk__POLYGONSE__createSe(u32, s32) asm("dk__POLYGONSE__createSe");

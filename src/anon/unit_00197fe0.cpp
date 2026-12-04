@@ -29,7 +29,7 @@ s32 func_00180cd0(u8*);
 s32 func_001805a8(u8*, u32);
 void YS__MOTION__start_2(u8*, u32, f32, f32);
 void YS__OBJ___OVR_initialize(u8*);
-void func_00180ce0(u8*);
+void motion_release(u8*);
 void ryj__PAX__kill_all(u8*);
 void ryj__PAX__ensure(u8*);
 s32 YS__OBJ___OVR__destroy(u8*);
@@ -47,7 +47,7 @@ void YS__EVENT__set_camera_target(u8*, u32);
 s32 YS__EVENT__start(u8*);
 void dk__Layout__create(s32, s32);
 void YS__PLAYER_COMMAND__set_special_command(u8*, s32, u32, u32, u8*);
-void func_0019d720(u8*);
+void recom_release_and_init(u8*);
 void dk__COMMAND_DRAW__setCommandImage(u32, u32);
 void dk__COMMAND_DRAW__resetCommandImage(void);
 s32 bitset_test(u8*, u32);  // test_bit_by_index
@@ -151,7 +151,7 @@ void YS__STDOBJ___OVR_initialize(u8* p) {
 
 s32 YS__STDOBJ___OVR__destroy(u8* s0) {
     u8* s1 = (u8*)&((StdObj*)s0)->pax;
-    func_00180ce0(((StdObj*)s0)->motion);
+    motion_release(((StdObj*)s0)->motion);
     if (((StdObj*)s0)->pax != 0) {
         ryj__PAX__kill_all(s1);
         ryj__PAX__ensure(s1);
@@ -224,7 +224,7 @@ void YS__STDOBJ___OVR_post_exec(u8* a, u32, u32, u32) {
 extern "C" {
 struct Obj198 { u8 pad[1416]; u32 active : 1; };
 Obj198* YS__OBJ__Each(Obj198*);
-Obj198* func_00198700(Obj198* p) {
+Obj198* obj_each_active(Obj198* p) {
     do {
         p = YS__OBJ__Each(p);
     } while (p != 0 && (u8)p->active == 0);
@@ -280,7 +280,7 @@ void YS::STDOBJ::set_special_command(int cmd)
     StdBarEntry* r2 = (StdBarEntry*)bar_find_named(h, 25, ID4(D_0036d0c8), 0);
     u8* o = D_0034e948->field_b44;
     YS__PLAYER_COMMAND__set_special_command(o, cmd, a, r2->data, self);
-    func_0019d720(o + 2552);
+    recom_release_and_init(o + 2552);
     ((StdObj*)self)->flags_10c |= 0x800;
     ((StdObj*)self)->special_cmd_count += 1;
 }
