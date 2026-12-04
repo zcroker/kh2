@@ -146,7 +146,7 @@ void PauseTaskSetup(...);  // 0x0026ec70: definition moved into src/anon/unit_00
 extern void* D_0035f574;
 void func_00290940(void*);
 u32 func_00293db8(u32, u32);
-void func_00290960(void*, u32, u32);
+void Tz__MenuFile__buildData(void*, u32, u32);
 void Tz__JmInfo__SetLeadData(void);  // 0x00293fc0: definition moved into src/anon/unit_00292e60.cpp
 
 u8* func_002766d0(void);

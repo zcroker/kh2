@@ -55,7 +55,7 @@ void func_0028cdb8(s32);  // record408_alloc_init
 void func_0024f2d0(void);
 s32 func_002891e8(u8*);
 s32 func_00287cd0(void);
-s32 func_0028d008(s32);
+s32 Tz__MenuCursor__isExist(s32);
 void Tz__MenuCursor__Create(s32, s32, s32, u8*, s32, s32);
 s32 func_0024efc0(s32);  // to_28dbf8_entry6
 void func_0028cf98(s32, s32);

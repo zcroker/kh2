@@ -53,8 +53,8 @@ s32 func_002595e0(void) asm("func_002595e0");
 u32 func_00192048(u32) asm("func_00192048");
 void func_002595e8(void*, u32) asm("func_002595e8");
 /*TARGET 00282cb8*/
-void func_00282cb8(u8* p, s32 n) asm("func_00282cb8");
-void func_00282cb8(u8* p, s32 n) {
+void Tz__ItemInfo__MakeEmptyMsg(u8* p, s32 n) asm("Tz__ItemInfo__MakeEmptyMsg");
+void Tz__ItemInfo__MakeEmptyMsg(u8* p, s32 n) {
     if (n < 0) {
         func_002595e8(p + 4132, func_00192048(0x8448));
         return;
@@ -259,8 +259,8 @@ namespace n002831b0 {
 void func_002835d8(...) asm("func_002835d8");
 u32 func_00287bc0(...) asm("func_00287bc0");
 /*TARGET 002831b0*/
-void func_002831b0() asm("_Z13func_002831b0v");
-void func_002831b0() {
+void Tz__CmTutorial__FadeOutAll() asm("_Z26Tz__CmTutorial__FadeOutAllv");
+void Tz__CmTutorial__FadeOutAll() {
     if (func_00287bc0() == 37u) {
         func_002835d8();
     }
@@ -273,16 +273,16 @@ namespace n002831e0 {
 
 void func_00257708(s32) asm("func_00257708");
 extern s32* D_0035f2b4 asm("D_0035f2b4");
-void func_00283d00(void*) asm("func_00283d00");
-void func_00283f50(void) asm("func_00283f50");
+void Tz__CmTutorial__GetDrawList(void*) asm("Tz__CmTutorial__GetDrawList");
+void Tz__CmTutorial__Setup(void) asm("Tz__CmTutorial__Setup");
 void Tz__CmTutorial__CreateList(void) asm("Tz__CmTutorial__CreateList");
 /*TARGET 002831e0*/
 void func_002831e0(void* a, s32 b) asm("func_002831e0");
 void func_002831e0(void* a, s32 b) {
     func_00257708(1);
     *D_0035f2b4 = b;
-    func_00283d00(a);
-    func_00283f50();
+    Tz__CmTutorial__GetDrawList(a);
+    Tz__CmTutorial__Setup();
     Tz__CmTutorial__CreateList();
 }
 }  // namespace n002831e0
@@ -301,11 +301,11 @@ s32 func_00287cd0() asm("func_00287cd0");
 s32 func_002839f0(s32) asm("func_002839f0");
 s32 func_00283618() asm("func_00283618");
 void func_00284048() asm("func_00284048");
-void func_00283f50() asm("func_00283f50");
+void Tz__CmTutorial__Setup() asm("Tz__CmTutorial__Setup");
 void Tz__CmTutorial__CreateList() asm("Tz__CmTutorial__CreateList");
 void func_00287cc0(s32) asm("func_00287cc0");
 void func_00257708(s32) asm("func_00257708");
-void func_00283c50() asm("func_00283c50");
+void Tz__CmTutorial__UpdateSram() asm("Tz__CmTutorial__UpdateSram");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_002937c0(s32) asm("func_002937c0");
 s32 YS__CACHE_BUFF__IsFlushing() asm("YS__CACHE_BUFF__IsFlushing");
@@ -333,7 +333,7 @@ void Tz__CmTutorial__Ctrl()
         D_0035f2b4->b14++;
         if (D_0035f2b4->b14 >= D_0035f2b4->b13) {
             func_00257708(0);
-            func_00283c50();
+            Tz__CmTutorial__UpdateSram();
             func_00287bd0(D_0035f2b4->x0, 0);
             if (D_0035f2b4->x0 == 0) {
                 func_002937c0(1);
@@ -342,7 +342,7 @@ void Tz__CmTutorial__Ctrl()
             func_00287cc0(1);
             return;
         }
-        func_00283f50();
+        Tz__CmTutorial__Setup();
         Tz__CmTutorial__CreateList();
         func_00287cc0(0);
         return;
@@ -647,8 +647,8 @@ s32 func_00181500(u16) asm("func_00181500");
 struct W1595Rec { s32 a; u16 id; u16 b; };
 extern W1595Rec D_003742c8[] asm("D_003742c8");
 /*TARGET 00283b78*/
-s32 func_00283b78(void) asm("func_00283b78");
-s32 func_00283b78(void) {
+s32 Tz__CmTutorial__isNewGet(void) asm("Tz__CmTutorial__isNewGet");
+s32 Tz__CmTutorial__isNewGet(void) {
     s32 r = 0;
     u8* st = (u8*)func_00258048();
     if (!func_00283ab8(-1)) return 0;
@@ -668,8 +668,8 @@ s32 func_00181500(u16) asm("func_00181500");
 struct Sv283c50 { u8 pad[200]; u32 bits[1]; };
 Sv283c50* func_00258048() asm("func_00258048");
 /*TARGET 00283c50*/
-void func_00283c50(void) asm("func_00283c50");
-void func_00283c50(void) {
+void Tz__CmTutorial__UpdateSram(void) asm("Tz__CmTutorial__UpdateSram");
+void Tz__CmTutorial__UpdateSram(void) {
     u32 i = 0;
     Sv283c50* sv = func_00258048();
     while (D_003742c8[i].id) {
@@ -706,8 +706,8 @@ inline u8 *inline_fn(u8 *arg0)
   return arg0 + 200;
 }
 /*TARGET 00283d00*/
-void func_00283d00(s32 kind) asm("func_00283d00");
-void func_00283d00(s32 kind)
+void Tz__CmTutorial__GetDrawList(s32 kind) asm("Tz__CmTutorial__GetDrawList");
+void Tz__CmTutorial__GetDrawList(s32 kind)
 {
   u32 i = 0;
   s32 n = 0;

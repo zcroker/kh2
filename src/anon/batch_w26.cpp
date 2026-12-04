@@ -201,7 +201,7 @@ void ctrl_sel(void);  // 0x00250748: definition moved into src/anon/unit_0024fbd
 
 bool func_0027f2b0(void);  // 0x0027f2b0: definition moved into src/anon/unit_0027f2b0.cpp
 
-s32 func_0028dd90(s32 x);  // 0028dd90: moved to src/anon/unit_0028c878.cpp
+s32 Tz__MenuUtil__GetAlignType(s32 x);  // 0028dd90: moved to src/anon/unit_0028c878.cpp
 
 u8 func_0028e6c0(u8* o, s32 i);  // 0028e6c0: moved to src/anon/unit_0028c878.cpp
 

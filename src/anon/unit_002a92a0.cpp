@@ -114,12 +114,12 @@ void func_002a94f8(void) {
 namespace n002a9570 {
 s32 func_00289310(void) asm("func_00289310");
 void Tz__JmQuest__UpdateNewMark(void) asm("Tz__JmQuest__UpdateNewMark");
-void func_002a95a8(void) asm("func_002a95a8");
-void func_002a9570(void) asm("func_002a9570");
-void func_002a9570(void) {
+void Tz__JmQuest__UpdateList(void) asm("Tz__JmQuest__UpdateList");
+void Tz__JmQuest__DrawUpdate(void) asm("Tz__JmQuest__DrawUpdate");
+void Tz__JmQuest__DrawUpdate(void) {
     if (func_00289310()) {
         Tz__JmQuest__UpdateNewMark();
-        func_002a95a8();
+        Tz__JmQuest__UpdateList();
     }
 }
 }  // namespace n002a9570
@@ -174,13 +174,13 @@ s32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldNa
 s32 func_002954e0(s32) asm("_ZN2Tz10JmWorldSel11isWorldOpenEi");
 s32 func_00192048(s32) asm("_Z16u_tail4_00192048jjjj");
 s32 Tz__MenuUtil__MakeQuestionStr(s32, void *, s32) asm("Tz__MenuUtil__MakeQuestionStr");
-s32 func_002a9c40(s32) asm("func_002a9c40");
+s32 Tz__JmNewInfo__CheckQuest(s32) asm("Tz__JmNewInfo__CheckQuest");
 W1610Rec *func_002a92a0(s32) asm("func_002a92a0");
 s32 Tz__JmQuest__GetQuestStat(W1610Rec *) asm("Tz__JmQuest__GetQuestStat");
 s32 func_002aacd8(s32) asm("func_002aacd8");
 s32 func_002aad58(s32) asm("func_002aad58");
-void func_002a95a8(void) asm("func_002a95a8");
-void func_002a95a8(void)
+void Tz__JmQuest__UpdateList(void) asm("Tz__JmQuest__UpdateList");
+void Tz__JmQuest__UpdateList(void)
 {
   W1610Base *base = func_002766d0();
   int new_var2;
@@ -226,7 +226,7 @@ void func_002a95a8(void)
     {
       func_00138c10(s, 104);
       h = D_0035f608->e[idx + i].c;
-      if (func_002a9c40(h))
+      if (Tz__JmNewInfo__CheckQuest(h))
       {
         s->h = func_00192048(h);
       }

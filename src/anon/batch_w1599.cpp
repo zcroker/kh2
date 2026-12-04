@@ -23,7 +23,7 @@ void func_00106420(void*);
 void func_0031acc0(void*);
 void func_00239870(void*);
 
-void func_002a2010(void);  // 0x002a2010: definition moved into src/anon/unit_002a1d38.cpp
+void Tz__JmTreasure__Exit(void);  // 0x002a2010: definition moved into src/anon/unit_002a1d38.cpp
 }
 }
 

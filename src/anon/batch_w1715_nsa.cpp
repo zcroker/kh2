@@ -66,7 +66,7 @@ s32 func_00192b30(char*);
 s32 func_00276fd0(void);
 f32 func_001e09d0(u8*);
 s32 func_002887c8(void);
-void func_00284650(void);
+void Tz__Ending__LoopAll(void);
 void func_00288750(void (*)(void));
 
 static inline void W1715_SetFlag(W1715_Sub* s) { s->flags |= 8; }

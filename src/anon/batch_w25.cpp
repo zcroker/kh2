@@ -136,7 +136,7 @@ void Tz__Ending__SoundBufferFree(void);  // 0x00284ea8: definition moved into sr
 
 s32 func_00181500(u16);
 s32 func_001a3570(u16);
-s32 func_00294480(u16* o);  // 0x00294480: definition moved into src/anon/unit_00292e60.cpp
+s32 Tz__JmInfo__isEnableDiagramChara(u16* o);  // 0x00294480: definition moved into src/anon/unit_00292e60.cpp
 
 extern u8 D_0035f5a2;
 extern u32 D_0035f59c;

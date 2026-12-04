@@ -18,7 +18,7 @@ void func_00287cc0(s32);
 s32 func_0028ae28(s32, s32);
 void func_0028ab20(s32);
 void func_00287c90(s32);
-void func_00287df0(s32, s32, s32, s32, s32);
+void Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 void func_0028aa40(s32);
 void func_00287b08(s32);
 void func_00287da0(void);
@@ -58,6 +58,6 @@ void func_00239eb8(f32, Ent*);
 void YI__SEQUENCE__Control(Ent*);
 s32 func_00239d30(Ent*, s32);
 s32 func_00239d10e(Ent*) asm("func_00239d10");
-void func_0028e438(Obj*, s32, s32, s32);
-void func_0028ebf8(Obj* o);  // 0028ebf8: moved to src/anon/unit_0028c878.cpp
+void Tz__MultiSeq__setNum(Obj*, s32, s32, s32);
+void Tz__MultiSeq__update(Obj* o);  // 0028ebf8: moved to src/anon/unit_0028c878.cpp
 }

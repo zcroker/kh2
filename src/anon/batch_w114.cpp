@@ -131,7 +131,7 @@ extern s8 D_0035f5a0;
 extern List12* D_0035f598;
 u32 func_002983d8(s32);
 s32 func_00294348(u32);
-void func_00299290(void);
+void Tz__JmAlbum__UpdateNewMark(void);
 }
 static inline s32 usable12(s32 i) { return func_00294348(func_002983d8(D_0035f598->items[i])); }
 // Moves the list cursor to the next/previous usable entry (dir -10 = forward), wrapping around.
@@ -151,7 +151,7 @@ extern s16 D_00373a60[];
 u8* func_00257770(void);
 s32 func_00139d78(u8*);
 s32 func_00287bc0(void);
-s32 func_0028d008(u8*);
+s32 Tz__MenuCursor__isExist(u8*);
 void func_00139510(u8*);
 void func_00256c40(void);
 u32 func_002570a0(s32);

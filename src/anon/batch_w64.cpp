@@ -296,7 +296,7 @@ void Tz__CmItem__isExistUseList(void);  // 0x002630d8: definition moved into src
 u8* func_00167f18(s32);
 extern u8* D_0035f2cc;
 void func_00242618(s32, s32);
-void func_002854d8(s32, s32);
+void Tz__Ending__CreateWin(s32, s32);
 void func_00287bd0(s32, s32);
 void func_00287cc0(s32);
 

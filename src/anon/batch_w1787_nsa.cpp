@@ -24,7 +24,7 @@ extern E8b283c50 D_003742c8[];
 s32 func_00181500(u16);
 struct Sv283c50 { u8 pad[200]; u32 bits[1]; };
 Sv283c50* func_00258048();
-void func_00283c50(void);  // 0x00283c50: definition moved into src/anon/unit_00282c68.cpp
+void Tz__CmTutorial__UpdateSram(void);  // 0x00283c50: definition moved into src/anon/unit_00282c68.cpp
 
 /* 002dbad8 */
 extern f32 D_00349e10;

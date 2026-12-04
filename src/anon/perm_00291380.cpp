@@ -26,6 +26,6 @@ inline int inline_fn(u8 *arg0, int arg1)
   return arg0[2] == arg1;
 }
 
-u32 func_00291380(u32 a, u32 id);  // 00291380: moved to src/anon/unit_00290f78.cpp
+u32 Tz__ItemStat__CheckParam(u32 a, u32 id);  // 00291380: moved to src/anon/unit_00290f78.cpp
 
 }

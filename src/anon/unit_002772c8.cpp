@@ -30,7 +30,7 @@ extern u8* D_0035f230 asm("D_0035f230");
 extern s32 D_00373dfc asm("D_00373dfc");
 extern s32 D_00373e00 asm("D_00373e00");
 u8* func_00257770(void) asm("func_00257770");
-void func_0028f4d8(s32, s32, s32) asm("func_0028f4d8");
+void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 s32 func_00257100(s32) asm("func_00257100");
 void Tz__Select__SetItem(u32, s32, u32, u32, u32, s32, s32, s32) asm("Tz__Select__SetItem");
 void Tz__Select__SetExOffset(u32, s32, s32, s32) asm("Tz__Select__SetExOffset");
@@ -53,7 +53,7 @@ s32 Tz__CmNewFlg__isAbilityNewMember(s32, s32) asm("Tz__CmNewFlg__isAbilityNewMe
 s32 Tz__CmNewFlg__isAbilityHistMember(s32, s32) asm("Tz__CmNewFlg__isAbilityHistMember");
 s32 func_0027ae78(s32) asm("func_0027ae78");
 s32 Tz__CmNewFlg__isAbilityNewForm(s32, s32) asm("Tz__CmNewFlg__isAbilityNewForm");
-s32 func_00287218(s32, s32) asm("func_00287218");
+s32 Tz__CmNewFlg__isAbilityHistForm(s32, s32) asm("Tz__CmNewFlg__isAbilityHistForm");
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32) asm("func_0028d8c0");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 s32 func_0023aa18(u8*) asm("func_0023aa18");
@@ -83,7 +83,7 @@ void Tz__CmAbility__SetupTop(s32 arg)
     s32 saved;
     s32 i = 1;
     u8* base = func_00257770();
-    func_0028f4d8(0, -1, 0);
+    Tz__SelHist__Create(0, -1, 0);
     saved = D_0035f3d4;
     D_0035f3d4 = 0x7541;
     s32 a = func_00257100(0);
@@ -145,7 +145,7 @@ void Tz__CmAbility__SetupTop(s32 arg)
                 r = Tz__CmNewFlg__isAbilityHistMember(id, -1);
             } else {
                 if (!Tz__CmNewFlg__isAbilityNewForm(func_0027ae78(id), -1)) goto skip;
-                r = func_00287218(func_0027ae78(id), -1);
+                r = Tz__CmNewFlg__isAbilityHistForm(func_0027ae78(id), -1);
             }
             c = r ? D_00373e00 : D_00373dfc;
         skip:

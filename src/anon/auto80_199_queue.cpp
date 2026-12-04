@@ -1318,10 +1318,10 @@ void duplicate_unplaced_002759e8(u32 a0) {
         if (*(u32*)(p + 396) == s0) {
             return;
         }
-        func_0028d660(p, s0);  // record_set_value_refresh
+        Tz__LightCur__setParent(p, s0);  // record_set_value_refresh
         return;
     }
-    func_0028d660(D_0035f218, s0);  // record_set_value_refresh
+    Tz__LightCur__setParent(D_0035f218, s0);  // record_set_value_refresh
 }
 
 void duplicate_unplaced_00275a80() {
@@ -1397,7 +1397,7 @@ extern "C" void func_00280458(void) asm("_ZN2Tz9GumiPause14ChkLoadRequestEv");
 
 void func_002809d8(u32 a0);  // 0x002809d8: definition moved into src/anon/unit_0027f2b0.cpp
 
-void func_00281058(u32 a0, s32 a1);  // 0x00281058: definition moved into src/anon/unit_0027f2b0.cpp
+void Tz__PartyInfo__Reload(u32 a0, s32 a1);  // 0x00281058: definition moved into src/anon/unit_0027f2b0.cpp
 
 u32 func_00282ec0(u32 a0);  // 0x00282ec0: definition moved into src/anon/unit_00282c68.cpp
 
@@ -1411,7 +1411,7 @@ u32 func_002839f0(u32 a0);  // 0x002839f0: definition moved into src/anon/unit_0
 
 u32 func_00283a58(void);  // 0x00283a58: definition moved into src/anon/unit_00282c68.cpp
 
-void func_00283f50(void);  // 0x00283f50: definition moved into src/anon/unit_00283f50.cpp
+void Tz__CmTutorial__Setup(void);  // 0x00283f50: definition moved into src/anon/unit_00283f50.cpp
 
 void func_00283fb0(void);  // 0x00283fb0: definition moved into src/anon/unit_00283f50.cpp
 
@@ -1442,7 +1442,7 @@ void func_0028b8e0(Obj_0028b8e0* self);  // 0x0028b8e0: definition moved into sr
 
 void func_0028ba20(Obj_0028ba20* self);  // 0x0028ba20: definition moved into src/anon/unit_00288b00.cpp
 
-void func_0028ba80(Obj_0028ba80* self);  // 0x0028ba80: definition moved into src/anon/unit_00288b00.cpp
+void Tz__ScrollBar__dtor(Obj_0028ba80* self);  // 0x0028ba80: definition moved into src/anon/unit_00288b00.cpp
 
 void func_0028bd60(Obj_0028bd60* self);  // 0x0028bd60: definition moved into src/anon/unit_00288b00.cpp
 
@@ -1472,9 +1472,9 @@ void func_0028ea30(Obj_0028ea30* self, u32 idx, u32* p0, u32* p1);  // 0028ea30:
 
 void func_0028fa98(s32 which);  // 0028fa98: moved to src/anon/unit_0028f1e0.cpp
 
-void func_0028fd68(Obj_0028fd68* self);  // 0028fd68: moved to src/anon/unit_0028f1e0.cpp
+void Tz__MunnyDraw__Leave(Obj_0028fd68* self);  // 0028fd68: moved to src/anon/unit_0028f1e0.cpp
 
-void func_0028fdd0(Obj_0028fdd0* self);  // 0028fdd0: moved to src/anon/unit_0028f1e0.cpp
+void Tz__MunnyDraw__dtor(Obj_0028fdd0* self);  // 0028fdd0: moved to src/anon/unit_0028f1e0.cpp
 
 void func_0028ffe8(Obj_0028ffe8* self, u32 idx);  // 0028ffe8: moved to src/anon/unit_0028f1e0.cpp
 
@@ -1511,24 +1511,24 @@ void duplicate_unplaced_00291068(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5)
 
     Tz__ItemStat__CreateSeq(s16, a3);
     func_00290f78(s16);
-    u32 s18 = func_00291380(s16, s17);
+    u32 s18 = Tz__ItemStat__CheckParam(s16, s17);
     Tz__ItemStat__Update(s16, s19, s17, s18);
     func_00291ba8(s16, s19, s17, s20, s21, s18);
 }
 
-void func_002911f8(u32 self);  // 002911f8: moved to src/anon/unit_00290f78.cpp
+void Tz__ItemStat__isExist(u32 self);  // 002911f8: moved to src/anon/unit_00290f78.cpp
 
-void func_002931a8(u32 a0);  // 0x002931a8: definition moved into src/anon/unit_00292e60.cpp
+void Tz__UnitLoad__SetFname(u32 a0);  // 0x002931a8: definition moved into src/anon/unit_00292e60.cpp
 
-void func_002932f8(void);  // 0x002932f8: definition moved into src/anon/unit_00292e60.cpp
+void Tz__ChgWeapon__Exit(void);  // 0x002932f8: definition moved into src/anon/unit_00292e60.cpp
 
 void func_00293bd0(u32 a0, u32 a1, u32 a2);  // 0x00293bd0: definition moved into src/anon/unit_00292e60.cpp
 
-void func_00294ea8(void);  // 0x00294ea8: definition moved into src/anon/unit_00292e60.cpp
+void Tz__JmWorldSel__LeaveAll(void);  // 0x00294ea8: definition moved into src/anon/unit_00292e60.cpp
 
 void Tz__JmReport__LeaveAll(void);  // 0x00296ab0: definition moved into src/anon/unit_00295d28.cpp
 
-void func_00297d78(void);  // 0x00297d78: definition moved into src/anon/unit_00295d28.cpp
+void Tz__JmAlbum__Exit(void);  // 0x00297d78: definition moved into src/anon/unit_00295d28.cpp
 
 void Tz__JmAlbum__LeaveAll(u32 a0);  // 0x00297e00: definition moved into src/anon/unit_00295d28.cpp
 
@@ -1590,13 +1590,13 @@ void func_0029e9d0(void) {
 
 extern "C" void func_002a0780(void) asm("_ZN2Tz9JmDiagram10FadeOutAllEv");
 
-void func_002a07f0(u32 a0);  // 0x002a07f0: definition moved into src/anon/unit_0029f938.cpp
+void Tz__JmDiagram__LeaveAll(u32 a0);  // 0x002a07f0: definition moved into src/anon/unit_0029f938.cpp
 
 void func_002a45a0(void);  // 0x002a45a0: definition moved into src/anon/unit_002a40c8.cpp
 
-u32 func_002a7530(void);  // 0x002a7530: definition moved into src/anon/unit_002a7308.cpp
+u32 Tz__JmSynthe__isEnable(void);  // 0x002a7530: definition moved into src/anon/unit_002a7308.cpp
 
-void func_002a8a00(void);  // 0x002a8a00: definition moved into src/anon/unit_002a8748.cpp
+void Tz__JmQuest__Exit(void);  // 0x002a8a00: definition moved into src/anon/unit_002a8748.cpp
 
 
 u32 func_002aecf0(u32 a0);  // 0x002aecf0: definition moved into src/anon/unit_002aeba0.cpp

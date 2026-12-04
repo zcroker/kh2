@@ -18,7 +18,7 @@ void func_0028ce38(void);
 void func_00288018(void);
 void func_00276438(void);
 s32 func_00287cd0(void);
-s32 func_0028d008(s32);
+s32 Tz__MenuCursor__isExist(s32);
 s32 func_002891d0(void*);
 void Tz__Jiminy__CreateCursor(s32, s32);
 void func_002759e8(s32);

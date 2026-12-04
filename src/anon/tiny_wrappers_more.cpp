@@ -811,7 +811,7 @@ u32 duplicate_unplaced_00276fd0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 u32 func_00280eb0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00280eb0: definition moved into src/anon/unit_0027f2b0.cpp
 
-u32 func_00281f48(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00281f48: definition moved into src/anon/unit_00281cf0.cpp
+u32 Tz__ItemInfo__SetItemInfo(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00281f48: definition moved into src/anon/unit_00281cf0.cpp
 
 u32 func_00281f70(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00281f70: definition moved into src/anon/unit_00281cf0.cpp
 
@@ -825,7 +825,7 @@ u32 func_002909f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 002909f0: moved to src/an
 
 u32 func_00292550(u32 a0, u32 a1, u32 a2, u32 a3);  // 00292550: moved to src/anon/unit_00290f78.cpp
 
-u32 func_002933b8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002933b8: definition moved into src/anon/unit_00292e60.cpp
+u32 Tz__ChgWeapon__LoadWeaponThread(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002933b8: definition moved into src/anon/unit_00292e60.cpp
 
 extern "C" u32 func_00293da0(u32, u32, u32, u32) asm("_ZN2Tz6JMData7DestroyEi");
 

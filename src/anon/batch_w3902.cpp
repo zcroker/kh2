@@ -32,7 +32,7 @@ void Tz__Select__SetItem(void *, s32, s32, s32, u8 *, s32, Ent36 *, u8 *);
 u8 *func_002891b8(void *, s32);
 s32 func_0023aa98(u8 *);
 s32 func_0023aa78(u8 *);
-s32 func_0028dd90(s32);
+s32 Tz__MenuUtil__GetAlignType(s32);
 s32 func_0028ddd8(s32);
 void func_001395f8(u8 *);
 void func_00139620(u8 *);

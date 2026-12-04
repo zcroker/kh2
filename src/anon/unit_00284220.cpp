@@ -40,7 +40,7 @@ void func_0023f800(void*) asm("func_0023f800");
 void func_00323978(void*) asm("func_00323978");
 void func_0028d140(void*) asm("func_0028d140");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
-void* func_00288be8(u32) asm("func_00288be8");
+void* Tz__Select__Alloc(u32) asm("Tz__Select__Alloc");
 void func_002889f0(void*, s32, s32) asm("func_002889f0");
 void func_00239700(void*) asm("func_00239700");
 s32 func_00103570(void) asm("func_00103570");
@@ -63,7 +63,7 @@ struct Seq436 : Seq408 {
     s32 f408; u8 pad412[24];
     Seq436() { f408 = 0; vt = D_00347e40; }
 };
-struct Obj56 { u8 b[56]; Obj56(s32 a, s32 c) { func_002889f0(this, a, c); } static void* operator new(u32 n) { return func_00288be8(n); } };
+struct Obj56 { u8 b[56]; Obj56(s32 a, s32 c) { func_002889f0(this, a, c); } static void* operator new(u32 n) { return Tz__Select__Alloc(n); } };
 struct Obj444 : MenuObj { u8 b[444]; Obj444() { func_0028d140(this); } };
 
 extern s32 D_0035f2c0 asm("D_0035f2c0");
@@ -124,7 +124,7 @@ void func_00239870(void *) asm("func_00239870");
 void func_0031a840(void *) asm("func_0031a840");
 void func_00106420(void *) asm("func_00106420");
 void func_00288b00(s32) asm("func_00288b00");
-void func_00288c20(s32) asm("func_00288c20");
+void Tz__Select__Free(s32) asm("Tz__Select__Free");
 /*TARGET 00284220*/
 void func_00284220(void) asm("func_00284220");
 void func_00284220(void)
@@ -204,7 +204,7 @@ void func_00284220(void)
   if (h)
   {
     func_00288b00(h);
-    func_00288c20(h);
+    Tz__Select__Free(h);
     D_0035f2dc = 0;
   }
   if (D_0035f2e0)
@@ -300,8 +300,8 @@ s32 func_002854c0(void) asm("func_002854c0");
 void func_0023f070(void*, s32, s32) asm("func_0023f070");
 void func_00138c10(void*, s32) asm("func_00138c10");
 /*TARGET 00284650*/
-void func_00284650(void) asm("func_00284650");
-void func_00284650(void)
+void Tz__Ending__LoopAll(void) asm("Tz__Ending__LoopAll");
+void Tz__Ending__LoopAll(void)
 {
     func_00139d78(D_0035f2c8);
     func_0023f070(D_0035f2c8, D_00374360[func_002854c0()].anim, -1);
@@ -416,7 +416,7 @@ s32 func_00192b30(char*) asm("func_00192b30");
 s32 func_00276fd0(void) asm("func_00276fd0");
 f32 func_001e09d0(u8*) asm("func_001e09d0");
 s32 func_002887c8(void) asm("func_002887c8");
-void func_00284650(void) asm("func_00284650");
+void Tz__Ending__LoopAll(void) asm("Tz__Ending__LoopAll");
 void func_00288750(void (*)(void)) asm("func_00288750");
 static inline void W1715_SetFlag(W1715_Sub* s) { s->flags |= 8; }
 /*TARGET 002847e0*/
@@ -535,7 +535,7 @@ void Tz__Ending__Setup(void)
     func_00192c90(func_00192048(0xcc20), p + n);
 
     if (func_002887c8()) {
-        func_00284650();
+        Tz__Ending__LoopAll();
         D_0035f2d0 = 1;
         func_00288750(func_002854b0);
     }
@@ -594,7 +594,7 @@ u8* func_0014aba8(void) asm("func_0014aba8");
 void Tz__Ending__LeaveAll(void) asm("Tz__Ending__LeaveAll");
 void func_001039f8(void) asm("func_001039f8");
 s32 func_00287bc0(void) asm("func_00287bc0");
-void func_00285070(void) asm("func_00285070");
+void Tz__Ending__CtrlInfo(void) asm("Tz__Ending__CtrlInfo");
 void func_00284fd8(void) asm("func_00284fd8");
 /*TARGET 00284ef0*/
 s32 Tz__Ending__Control(void) asm("Tz__Ending__Control");
@@ -612,7 +612,7 @@ s32 Tz__Ending__Control(void) {
     if (D_0035f2d0) return 0;
     switch (func_00287bc0()) {
     case 0: func_00284fd8(); break;
-    case 1: case 2: func_00285070(); break;
+    case 1: case 2: Tz__Ending__CtrlInfo(); break;
     }
     return 0;
 }
@@ -626,7 +626,7 @@ namespace n00284fd8 {
 u8* func_00167f18(s32) asm("func_00167f18");
 extern u8* D_0035f2cc asm("D_0035f2cc");
 void func_00242618(s32, s32) asm("func_00242618");
-void func_002854d8(s32, s32) asm("func_002854d8");
+void Tz__Ending__CreateWin(s32, s32) asm("Tz__Ending__CreateWin");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_00287cc0(s32) asm("func_00287cc0");
 /*TARGET 00284fd8*/
@@ -637,12 +637,12 @@ void func_00284fd8(void) {
     u64 fl = *(u64*)(v + 8);
     if (fl & 4) {
         func_00242618(8, 1);
-        func_002854d8(0xceca, 0);
+        Tz__Ending__CreateWin(0xceca, 0);
         func_00287bd0(1, 0);
         func_00287cc0(0);
     } else if (fl & 8) {
         func_00242618(8, 1);
-        func_002854d8(0xcecb, 1);
+        Tz__Ending__CreateWin(0xcecb, 1);
         func_00287bd0(2, 0);
         func_00287cc0(0);
     }

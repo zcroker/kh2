@@ -54,7 +54,7 @@ struct P28c2c8 { u8 pad[14080]; s32 free[32]; s32 n; };
 extern P28c2c8* D_0035f3c4;
 union C28c2c8 { s32 i; u32 u; };
 extern C28c2c8 D_0035f3cc;
-void func_0028c0a0(W28c2c8*, u32, u32, u8*, u32, u32);
+void Tz__MenuItem__start_2(W28c2c8*, u32, u32, u8*, u32, u32);
 W28c2c8* func_0028c2c8(u32 h, u8* z, u32 id, u32 c, u32 d);  // 0x0028c2c8: definition moved into src/anon/unit_0028bfc0.cpp
 
 } // extern "C"

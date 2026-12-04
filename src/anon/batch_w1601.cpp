@@ -25,7 +25,7 @@ extern u16 D_0035f090;
 extern u16 D_0035f092;
 extern u16 D_0035f096;
 void func_0014cbe0(u32*, u32*, u32*, u32*);
-void func_0028e560(s32, u16*, s32, s32);
+void Tz__MultiSeq__setMultiNum(s32, u16*, s32, s32);
 void func_00258eb8_i(s32 a) asm("_Z23Tz__CmComm__SetDrawTimei");
 void func_00258eb8_i(s32 a);  // 0x00258eb8: definition moved into src/anon/unit_002588e8.cpp
 

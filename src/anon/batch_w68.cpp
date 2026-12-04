@@ -225,7 +225,7 @@ s32 func_002595e0(void);
 u32 func_00192048(u32);
 void func_002595e8(void*, u32);
 
-void func_00282cb8(u8* p, s32 n);  // 0x00282cb8: definition moved into src/anon/unit_00282c68.cpp
+void Tz__ItemInfo__MakeEmptyMsg(u8* p, s32 n);  // 0x00282cb8: definition moved into src/anon/unit_00282c68.cpp
 
 /* ---- 00287a28 ---- */
 void func_0028c4f8(void);
@@ -233,7 +233,7 @@ void func_0023ede8(void);
 void func_00288b78(void);
 void func_0023ed38(void);
 void func_00287c20(void);  // clear_global_flag_return_m1
-void func_00287f30(void);
+void Tz__MenuBase__SavePadExit(void);
 struct VObj { void (**vt)(VObj*); };
 extern s32 D_0035f2ec;
 extern s32 D_0035f318;
@@ -251,7 +251,7 @@ struct T18 { s32 n; E18 e[1]; };
 extern T18* D_0035f608;
 extern void* D_0035f200;
 s32 func_0028afa8(void*);
-void func_0028afd0(void*, s32);  // obj_set_signed18
+void Tz__Select__SetSelectTop(void*, s32);  // obj_set_signed18
 
 void Tz__JmQuest__AdjustPos(void);  // 0x002a9048: definition moved into src/anon/unit_002a8ac8.cpp
 

@@ -45,7 +45,7 @@ void dk_setOffsetPos(void*, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii");
 void dk_getSeqPraramXYOff(void*) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void tz_SetMsgId(s32, s32) asm("_ZN2Tz7SelHist8SetMsgIdEii");
 void Tz__LightCur__Create(void*, s32, s32, s32, void*, void*, s32);
-void func_0028d660(void*, void*);  // record_set_value_refresh
+void Tz__LightCur__setParent(void*, void*);  // record_set_value_refresh
 struct Ent884 { u8 p[436]; u8 sub[444]; u32 f880; };
-void func_0028f4d8(s32 idx, s32 msg, u8 sel);  // 0028f4d8: moved to src/anon/unit_0028f1e0.cpp
+void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel);  // 0028f4d8: moved to src/anon/unit_0028f1e0.cpp
 }

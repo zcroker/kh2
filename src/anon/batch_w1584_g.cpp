@@ -17,7 +17,7 @@ void func_002925c0();
 s32 func_00276358();
 void Tz__Jiminy__SetParentSeqNum(s32, s32);
 void Tz__JmReport__Setup();
-void func_002995e8();
+void Tz__JmCollection__Setup();
 void func_00294f00();
 s32 func_00289310(s32);
 s32 func_00276398();
@@ -25,7 +25,7 @@ void Tz__Jiminy__SetLoopMainFrame();
 void func_00287c90(s32);
 void func_00295508();
 void func_002956a0();
-s32 func_00287df0(s32, s32, s32, void*, s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, void*, s32);
 s32 func_00242848(s32);
 void func_00287da0();
 s32 func_00288040();
@@ -51,6 +51,6 @@ s32 func_002983d8(s32);
 s32 func_002a9d68();
 u32 func_002aa5b8(s32, s32);
 void func_002aa8e0(s32, s32);
-void func_00299290(void);  // 0x00299290: definition moved into src/anon/unit_002982f0.cpp
-void func_00294b80(void);  // 0x00294b80: definition moved into src/anon/unit_00292e60.cpp
+void Tz__JmAlbum__UpdateNewMark(void);  // 0x00299290: definition moved into src/anon/unit_002982f0.cpp
+void Tz__JmWorldSel__Control(void);  // 0x00294b80: definition moved into src/anon/unit_00292e60.cpp
 }

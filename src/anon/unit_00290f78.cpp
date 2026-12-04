@@ -24,7 +24,7 @@ void dk_Sprite_setNum_raw_is(u32, u32) asm("_ZN2dk6Sprite6setNumEi");
 u32 wtarget_002fde18_is(u32, u32, u32) asm("_Z16wtarget_002fde18jjjj");
 void func_00290d68_is(...) asm("Tz__ItemStat__CreateSeq");
 void func_00290f78_is(...) asm("_ZN2Tz8ItemStat8ClearSeqEv");
-u32 func_00291380_is(...) asm("func_00291380");
+u32 func_00291380_is(...) asm("Tz__ItemStat__CheckParam");
 void func_00291510_is(...) asm("Tz__ItemStat__Update");
 void func_00291ba8_is(...) asm("func_00291ba8");
 void* ItemStat::ClearSeq() {
@@ -73,7 +73,7 @@ void dk_Sprite_setNum_raw_is(u32, u32) asm("_ZN2dk6Sprite6setNumEi");
 u32 wtarget_002fde18_is(u32, u32, u32) asm("_Z16wtarget_002fde18jjjj");
 void func_00290d68_is(...) asm("Tz__ItemStat__CreateSeq");
 void func_00290f78_is(...) asm("_ZN2Tz8ItemStat8ClearSeqEv");
-u32 func_00291380_is(...) asm("func_00291380");
+u32 func_00291380_is(...) asm("Tz__ItemStat__CheckParam");
 void func_00291510_is(...) asm("Tz__ItemStat__Update");
 void func_00291ba8_is(...) asm("func_00291ba8");
 void ItemStat::UpdateNowStat(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
@@ -95,15 +95,15 @@ void ItemStat::UpdateNowStat(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
 namespace n00291110 {
 void Tz__ItemStat__CreateSeq(u32, u32) asm("Tz__ItemStat__CreateSeq");
 void func_00290f78(u32) asm("func_00290f78");
-u32 func_00291380(u32, u32) asm("func_00291380");
+u32 Tz__ItemStat__CheckParam(u32, u32) asm("Tz__ItemStat__CheckParam");
 void Tz__ItemStat__Update(u32, u32, u32, u32) asm("Tz__ItemStat__Update");
 void Tz__ItemStat__UpdateNewItem(u32, u32, u32, u32, u32) asm("Tz__ItemStat__UpdateNewItem");
 void Tz__ItemStat__UpdateNextStat(u32, u32, u32, u32, u32, u32, u32) asm("Tz__ItemStat__UpdateNextStat");
-void func_00291110(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) asm("func_00291110");
-void func_00291110(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) {
+void Tz__ItemStat__CreateEquip(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) asm("Tz__ItemStat__CreateEquip");
+void Tz__ItemStat__CreateEquip(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) {
     Tz__ItemStat__CreateSeq(a, e);
     func_00290f78(a);
-    u32 m = (func_00291380(a, c) | func_00291380(a, d)) & ~0x100;
+    u32 m = (Tz__ItemStat__CheckParam(a, c) | Tz__ItemStat__CheckParam(a, d)) & ~0x100;
     Tz__ItemStat__Update(a, b, c, m);
     Tz__ItemStat__UpdateNewItem(a, b, c, d, m);
     Tz__ItemStat__UpdateNextStat(a, b, c, d, f, g, m);
@@ -113,8 +113,8 @@ void func_00291110(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) {
 // 002911f8 (from src/anon/auto80_199_queue.cpp)
 namespace n002911f8 {
 u32 func_00139d78(...) asm("func_00139d78");
-void func_002911f8(u32 self) asm("func_002911f8");
-void func_002911f8(u32 self) {
+void Tz__ItemStat__isExist(u32 self) asm("Tz__ItemStat__isExist");
+void Tz__ItemStat__isExist(u32 self) {
     u32 s16 = self;
     s32 s17 = 0;
     u32 s18 = self;
@@ -205,8 +205,8 @@ inline int inline_fn(u8 *arg0, int arg1)
 {
   return arg0[2] == arg1;
 }
-u32 func_00291380(u32 a, u32 id) asm("func_00291380");
-u32 func_00291380(u32 a, u32 id)
+u32 Tz__ItemStat__CheckParam(u32 a, u32 id) asm("Tz__ItemStat__CheckParam");
+u32 Tz__ItemStat__CheckParam(u32 a, u32 id)
 {
   u32 r;
   u8 *p;

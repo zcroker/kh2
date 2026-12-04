@@ -418,8 +418,8 @@ s32 Tz__TTPT__Control(void);  // 0x0024d6c8: definition moved into src/anon/unit
 namespace n0028b520 {
 extern "C" {
 void func_0028d980(u8*, u32, u32, u32, u32, u32, s32, u32, s32);
-void func_0028b6f0(u8*, u32);
-void func_0028b720(u8*, u32);
+void Tz__LaySeqMess__SetLayNum(u8*, u32);
+void Tz__LaySeqMess__SetSeqNum(u8*, u32);
 u8* func_0023f1b0(u32);
 u32 YI__LAYOUT__SearchSequence(u8*, s32, s32);
 void func_0028dd28(u8*, u32);
@@ -435,7 +435,7 @@ extern const char* D_0035f500;
 extern const char* D_0035f504;
 void func_00253b30(char*, const char*);
 void func_002feee8(char*, const char*);
-void func_00293cb8(char* buf, s32 k, const char* s);  // 0x00293cb8: definition moved into src/anon/unit_00292e60.cpp
+void Tz__JMData__MakeFname(char* buf, s32 k, const char* s);  // 0x00293cb8: definition moved into src/anon/unit_00292e60.cpp
 }
 }
 
@@ -454,7 +454,7 @@ u32 func_00296f90(void);  // get_global_36f598
 u32 func_00296f80(void);  // get_global_36f594
 u32 func_00293db8(s32, u32);
 void func_0023fa08(u32, u32);
-void func_002969e0(void);  // 0x002969e0: definition moved into src/anon/unit_00295d28.cpp
+void Tz__JmReport__FileAlloc(void);  // 0x002969e0: definition moved into src/anon/unit_00295d28.cpp
 }
 }
 
@@ -468,7 +468,7 @@ s32 func_0028b040(u32);
 s32 func_0028afa8(u32);
 void func_00139570(u8*);
 void func_00139580(u8*);
-void func_0029daa0(void);  // 0x0029daa0: definition moved into src/anon/unit_0029d008.cpp
+void Tz__JmDic__ChkScrollMark(void);  // 0x0029daa0: definition moved into src/anon/unit_0029d008.cpp
 }
 }
 
@@ -544,7 +544,7 @@ namespace n002c3280 {
 extern "C" void func_00288b00(void*);
 struct Obj {
     ~Obj() { func_00288b00(this); }
-    static void operator delete(void*) asm("func_00288c20");
+    static void operator delete(void*) asm("Tz__Select__Free");
 };
 struct Self;
 typedef void (*DelFn)(Self*);

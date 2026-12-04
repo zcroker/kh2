@@ -79,6 +79,6 @@ extern s32 D_0035f3d4;
 extern s32 D_0035f59c;
 extern s8 D_0035f5a1;
 extern u8 D_0035f5a3;
-void func_00299090(void);  // 0x00299090: definition moved into src/anon/unit_002982f0.cpp
+void Tz__JmAlbum__UpdateGra(void);  // 0x00299090: definition moved into src/anon/unit_002982f0.cpp
 
 }

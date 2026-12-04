@@ -44,7 +44,7 @@ extern Z* D_0035ee7c;
 extern Z* D_0035ee80;
 struct R { u8 pad[4]; s32 f4; };
 void func_00287b18(s32, s32);
-void* func_00288be8(s32);
+void* Tz__Select__Alloc(s32);
 void func_002889f0(void*, s32, s32);
 void func_00288f48(void*, s32, s32, s32, s32);
 R* func_00103eb0(void);

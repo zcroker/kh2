@@ -145,10 +145,10 @@ void func_0023f740(u8* p, u32 a);  // 0x0023f740: definition moved into src/anon
 struct Pair16 { s32 x : 16; s32 y : 16; };
 void func_00242980(s32* a, s32* b);  // 0x00242980: definition moved into src/anon/unit_00242478.cpp
 
-void func_0027ead0(void);  // 0x0027ead0: definition moved into src/anon/unit_0027e920.cpp
+void Tz__SimpleStat__Loop(void);  // 0x0027ead0: definition moved into src/anon/unit_0027e920.cpp
 
 // Dispatches through slot 0 of the object at D_0035f34c, passing the caller's return address.
-u32 func_00288be8(u32 a);  // 0x00288be8: definition moved into src/anon/unit_00288b00.cpp
+u32 Tz__Select__Alloc(u32 a);  // 0x00288be8: definition moved into src/anon/unit_00288b00.cpp
 
 void func_002a1f40(void);  // 0x002a1f40: definition moved into src/anon/unit_002a1d38.cpp
 

@@ -275,7 +275,7 @@ extern T2a7* D_0035f600;
 extern u32 D_0035f200;
 s8* func_00276568(void);
 s32 func_0028afa8(u32);
-void func_0028afd0(u32, s32);  // obj_set_signed18
+void Tz__Select__SetSelectTop(u32, s32);  // obj_set_signed18
 void Tz__JmMiniGame__AdjustPos(void);  // 0x002a7d10: definition moved into src/anon/unit_002a7308.cpp
 // ---- 002a8258
 struct VObj436 { void** vt; u8 pad[432]; };

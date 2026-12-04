@@ -24,7 +24,7 @@ void sa__MUSICAL_INPUT__updateGauge(void*);
 void dk__Sprite3D__update(void*);
 void func_00234348(u32, u32, u32, u32, u32, u32);
 void OvlShop__ItemShop__SetupConfirm(void);
-void func_0028f4d8(u32, u32, u32);
+void Tz__SelHist__Create(u32, u32, u32);
 void func_00240be0(void);
 u8* func_00257770(void);
 void func_0028da70(void*, u32);

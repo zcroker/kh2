@@ -669,7 +669,7 @@ extern s32 D_0035ece0 asm("D_0035ece0");
 extern s32 D_003718d0[] asm("D_003718d0");
 void Tz__MenuCommon__SetOneInter(s32) asm("Tz__MenuCommon__SetOneInter");
 void Tz__MenuSound__SetPause(s32) asm("Tz__MenuSound__SetPause");
-void func_00287910(s32, s32, s32) asm("func_00287910");
+void Tz__MenuBase__Init(s32, s32, s32) asm("Tz__MenuBase__Init");
 s32 func_00103570() asm("func_00103570");
 void Tz__MenuCursor__Init(s32, s32) asm("Tz__MenuCursor__Init");
 void Tz__MenuSound__SetCommonSE(s32) asm("Tz__MenuSound__SetCommonSE");
@@ -681,7 +681,7 @@ void func_00242f00(s32 n) asm("func_00242f00");
 void func_00242f00(s32 n) {
     Tz__MenuCommon__SetOneInter(n);
     Tz__MenuSound__SetPause(-1);
-    func_00287910(n, 2, 0);
+    Tz__MenuBase__Init(n, 2, 0);
     Tz__MenuCursor__Init(func_00103570(), 2);
     Tz__MenuSound__SetCommonSE(2);
     func_00242fa0();
@@ -692,7 +692,7 @@ void func_00242f00(s32 n) {
 
 // 00242fa0 (was src/anon/tiny_wrappers_imp.cpp)
 namespace n00242fa0 {
-u32 func_0028d068(u32, u32, u32, u32) asm("_Z13func_0028d068jjjj");
+u32 Tz__MenuCursor__SetPri(u32, u32, u32, u32) asm("_Z22Tz__MenuCursor__SetPrijjjj");
 /*TARGET 00242fa0*/
 // 0022b948: moved to src/sasa/musical_2d.cpp (linked unit)
 
@@ -714,7 +714,7 @@ u32 func_00242fa0(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_0035f3d4 = r14;
     r4 = (u32)((s32)0u + (30026));
     r5 = (u32)((s32)0u + (-1));
-    return func_0028d068(r4, r5, r6, r7);
+    return Tz__MenuCursor__SetPri(r4, r5, r6, r7);
 }
 }  // namespace n00242fa0
 
@@ -907,7 +907,7 @@ extern s32 D_0035ed10 asm("D_0035ed10");
 extern u8* D_0035ed04 asm("D_0035ed04");
 extern s8 D_0035ed14 asm("D_0035ed14");
 void func_00287b18(s32, s32) asm("func_00287b18");
-s32 func_00288be8(s32) asm("func_00288be8");
+s32 Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
 void func_002889f0(s32, s32, s32) asm("func_002889f0");
 void func_00288f48(s32, s32, s32, s32, s32) asm("func_00288f48");
 void func_002b3df8(s32) asm("func_002b3df8");
@@ -916,7 +916,7 @@ s32 func_001063f0(s32, s32) asm("func_001063f0");
 void func_002fde18(s32, s32, s32) asm("func_002fde18");
 void func_00239700(void*) asm("func_00239700");
 void func_0031a838(void*) asm("func_0031a838");
-void func_0028d068(s32, s32) asm("func_0028d068");
+void Tz__MenuCursor__SetPri(s32, s32) asm("Tz__MenuCursor__SetPri");
 s32* func_00103eb0(void) asm("func_00103eb0");
 void TASK_MANAGER__create_thread(s32, s32, s32, void*, s32) asm("TASK_MANAGER__create_thread");
 void PauseThread_243(void*) asm("_ZN2Tz4HEFT11PauseThreadEP4TASK");
@@ -934,10 +934,10 @@ void Tz__HEFT__Init(void) {
     void* e40 = &D_00347e40;
     s32& g1 = D_0035ed08;
     func_00287b18(2, 3);
-    v = func_00288be8(0x38);
+    v = Tz__Select__Alloc(0x38);
     func_002889f0(v, 2, 1);
     D_0035ece8 = v;
-    v = func_00288be8(0x38);
+    v = Tz__Select__Alloc(0x38);
     func_002889f0(v, 2, 0);
     D_0035ecec = v;
     func_00288f48(v, 0x40, 0x80, 0, 0);
@@ -994,7 +994,7 @@ void Tz__HEFT__Init(void) {
         // Same call in both arms: the arms merge after reload, but until then the argument
         // loads sit in their own blocks, so the two stores stay next to each other in the
         // first scheduling pass and their address halves get two registers (t7, t6).
-        if (base) func_0028d068(30026, -1); else func_0028d068(30026, -1);
+        if (base) Tz__MenuCursor__SetPri(30026, -1); else Tz__MenuCursor__SetPri(30026, -1);
     }
     TASK_MANAGER__create_thread(func_00103eb0()[1], 0, 2000, (void*)PauseThread_243, 0x1000);
 }
@@ -1028,14 +1028,14 @@ extern void* D_0035ed08 asm("D_0035ed08");
 extern void* D_0035ed10 asm("D_0035ed10");
 extern AO* D_0032ba14 asm("D_0032ba14");
 void func_00288b00(void*) asm("func_00288b00");
-void func_00288c20(void*) asm("func_00288c20");
+void Tz__Select__Free(void*) asm("Tz__Select__Free");
 void func_002b3fb0(void*) asm("func_002b3fb0");
 void func_00106450(void*) asm("func_00106450");
 void func_00243500(void) asm("func_00243500");
 void func_00243500(void) {
     void* p;
-    if ((p = D_0035ece8) != 0) { func_00288b00(p); func_00288c20(p); D_0035ece8 = 0; }
-    if ((p = D_0035ecec) != 0) { func_00288b00(p); func_00288c20(p); D_0035ecec = 0; }
+    if ((p = D_0035ece8) != 0) { func_00288b00(p); Tz__Select__Free(p); D_0035ece8 = 0; }
+    if ((p = D_0035ecec) != 0) { func_00288b00(p); Tz__Select__Free(p); D_0035ecec = 0; }
     if (D_0035ecf0) { D_0035ecf0->vt->del(D_0035ecf0); D_0035ecf0 = 0; }
     if (D_0035ecf4) { D_0035ecf4->vt->del(D_0035ecf4); D_0035ecf4 = 0; }
     if (D_0035ecf8) { D_0035ecf8->vt->del(D_0035ecf8); D_0035ecf8 = 0; }
@@ -1108,7 +1108,7 @@ void Tz__Select__SetItem(void *, s32, s32, s32, u8 *, s32, Ent36 *, u8 *) asm("T
 u8 *func_002891b8(void *, s32) asm("func_002891b8");
 s32 func_0023aa98(u8 *) asm("func_0023aa98");
 s32 func_0023aa78(u8 *) asm("func_0023aa78");
-s32 func_0028dd90(s32) asm("func_0028dd90");
+s32 Tz__MenuUtil__GetAlignType(s32) asm("Tz__MenuUtil__GetAlignType");
 s32 func_0028ddd8(s32) asm("func_0028ddd8");
 void func_001395f8(u8 *) asm("func_001395f8");
 void func_00139620(u8 *) asm("func_00139620");
@@ -1207,7 +1207,7 @@ void Tz__HEFT__Setup(void)
       Tz__Select__SetItem(D_0035ece8, k, 0, 0, D_0035ecf0, D_003719a0[i].f12, &D_003719a0[i], D_003719a0[i].name);
       o = func_002891b8(D_0035ece8, k++);
       p = (VObj *) func_0023aa98(o + 24);
-      *((s32 *) (o + 432)) = func_0028dd90((s32) p);
+      *((s32 *) (o + 432)) = Tz__MenuUtil__GetAlignType((s32) p);
       *((s32 *) (o + 428)) = func_0028ddd8((s32) p);
       func_001395f8(o);
     }
@@ -1282,7 +1282,7 @@ extern u32 D_0035ed08 asm("D_0035ed08");
 void Tz__Select__SetItem(u32, s32, u32, u32, u32, u32, Item36_w96*, u8*) asm("Tz__Select__SetItem");
 u8* func_002891b8(u32, s32) asm("func_002891b8");
 void Tz__Select__SetExOffset(u32, s32, s32, u32) asm("Tz__Select__SetExOffset");
-u32 func_0028dd90(s32) asm("func_0028dd90");
+u32 Tz__MenuUtil__GetAlignType(s32) asm("Tz__MenuUtil__GetAlignType");
 // mod10_classify_012
 u32 func_0028ddd8(s32) asm("func_0028ddd8");
 void func_001395f8(u8*) asm("func_001395f8");
@@ -1311,7 +1311,7 @@ void Tz__HEFT__SetupSel(void) {
         w = func_002891b8(D_0035ecec, i);
         Tz__Select__SetExOffset(D_0035ecec, i, func_0023aa78((u32)w + 24), 0);
         h = func_0023aa98((u32)w + 24);
-        *(u32*)(w + 432) = func_0028dd90(h);
+        *(u32*)(w + 432) = Tz__MenuUtil__GetAlignType(h);
         *(u32*)(w + 428) = func_0028ddd8(h);
         func_001395f8(w);
     }
@@ -1456,12 +1456,12 @@ s32 func_0028ae28_x8669(s32, s32) asm("func_0028ae28");
 void Tz__HEFT__LoopAll() asm("Tz__HEFT__LoopAll");
 void func_00287c90(s32) asm("func_00287c90");
 void Tz__HEFT__CreateNewMark() asm("Tz__HEFT__CreateNewMark");
-void func_00287df0_x8673(s32, s32, s32, s32, s32) asm("func_00287df0");
+void func_00287df0_x8673(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 void func_00244988() asm("func_00244988");
 void func_002535b0(s32) asm("func_002535b0");
 void func_00288658(s32, s32) asm("func_00288658");
 void Tz__HEFT__LeaveAll() asm("Tz__HEFT__LeaveAll");
-void func_00288670(void (*)()) asm("func_00288670");
+void Tz__MenuBasic__StartFade(void (*)()) asm("Tz__MenuBasic__StartFade");
 void func_00287da0() asm("func_00287da0");
 void Tz__HEFT__SetupSel() asm("Tz__HEFT__SetupSel");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
@@ -1485,7 +1485,7 @@ void Tz__HEFT__CtrlTop() {
         func_00244988();
         func_002535b0(3);
         func_00288658(2, 100);
-        func_00288670(Tz__HEFT__LeaveAll);
+        Tz__MenuBasic__StartFade(Tz__HEFT__LeaveAll);
     case -4: case -2:
         func_00287da0();
         break;
@@ -1521,7 +1521,7 @@ void func_00287cc0(s32) asm("func_00287cc0");
 s32 func_0028ae28(u32, s32) asm("func_0028ae28");
 void func_0028ab20(u32) asm("func_0028ab20");
 void func_00287c90(s32) asm("func_00287c90");
-s32 func_00287df0(s32, s32, s32, s32, s32) asm("func_00287df0");
+s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 void func_0028aa40(u32) asm("func_0028aa40");
 void func_00287b08(s16) asm("func_00287b08");
 void func_00287da0(void) asm("func_00287da0");
@@ -1553,7 +1553,7 @@ void func_002442b8(void) {
     if (m == 0) {
         if (func_0028ae28(D_0035ecec, 0)) func_00287c90(1);
     }
-    func_00287df0(r, func_00289310(D_0035ecec), 0, 0, 1);
+    Tz__MenuBase__PadSE(r, func_00289310(D_0035ecec), 0, 0, 1);
     switch (r) {
     case -4:
     case -3:
@@ -1599,7 +1599,7 @@ void func_0028dac8(s32, s32) asm("func_0028dac8");
 void func_0028ce38(void) asm("func_0028ce38");
 void func_00244db8(void) asm("func_00244db8");
 void func_00244888(void) asm("func_00244888");
-s32 func_0028d008(s32) asm("func_0028d008");
+s32 Tz__MenuCursor__isExist(s32) asm("Tz__MenuCursor__isExist");
 void Tz__MenuCursor__Create(s32, s32, s32, s32, s32, s32) asm("Tz__MenuCursor__Create");
 s32 func_002891d0(s32) asm("func_002891d0");
 void Tz__MenuCursor__SetParent(s32, s32) asm("Tz__MenuCursor__SetParent");
@@ -1639,14 +1639,14 @@ void Tz__HEFT__Draw(void) {
         s32 obj = mode == 0 ? D_0035ece8 : D_0035ecec;
         s32 side = mode != 0;
         if (func_0028acc8(obj) != 0 && sub == 1) {
-            if (func_0028d008(side) == 0) {
+            if (Tz__MenuCursor__isExist(side) == 0) {
                 Tz__MenuCursor__Create(side, 0, 0, D_0035ecf0, 15, 14);
                 Tz__MenuCursor__SetParent(side, func_002891d0(obj));
             }
-        } else if (sub == 2 && func_0028d008(side) != 0) {
+        } else if (sub == 2 && Tz__MenuCursor__isExist(side) != 0) {
             func_0028cdb8(side);
         }
-        if (func_00287c50() != 0 && func_0028d008(0) != 0) {
+        if (func_00287c50() != 0 && Tz__MenuCursor__isExist(0) != 0) {
             Tz__MenuCursor__SetType(0, side);
         }
         Tz__HEFT__DrawSelector(obj, mode, side);
@@ -1661,10 +1661,10 @@ s32 func_00287cd0(void*) asm("func_00287cd0");
 s32 func_00289310(void*) asm("func_00289310");
 s32 func_002891e8(void*) asm("func_002891e8");
 void func_002890e0(void*, s32, s32, s32, s32) asm("func_002890e0");
-void func_00289038(void*, s32, s32, s32, s32, s32, s32) asm("func_00289038");
+void Tz__Select__SetSeqNum(void*, s32, s32, s32, s32, s32, s32) asm("Tz__Select__SetSeqNum");
 s32 func_00244ee8(s32) asm("func_00244ee8");
 void func_0023f070(void*, s32, s32) asm("func_0023f070");
-s32 func_0028d008(void*) asm("func_0028d008");
+s32 Tz__MenuCursor__isExist(void*) asm("Tz__MenuCursor__isExist");
 s32 func_002891d0(void*) asm("func_002891d0");
 void Tz__MenuCursor__SetParent(void*, s32) asm("Tz__MenuCursor__SetParent");
 // record408_set_and_refresh
@@ -1685,11 +1685,11 @@ void Tz__HEFT__DrawSelector(void* a0, s32 a1, void* a2) {
   if (!func_00289310(a0)) return;
   s32 s3 = func_002891e8(a0);
   func_002890e0(a0, 1, 2, 0, -1);
-  func_00289038(a0, s3, 1, 1, 2, 0, -1);
+  Tz__Select__SetSeqNum(a0, s3, 1, 1, 2, 0, -1);
   if (a1 == 0) {
     func_0023f070(D_0035ecf8, D_00371968[func_00244ee8(s3)].c, -1);
   }
-  if (func_0028d008(a2)) {
+  if (Tz__MenuCursor__isExist(a2)) {
     Tz__MenuCursor__SetParent(a2, func_002891d0(a0));  // record408_set_and_refresh
   }
   if (a1 == 0) {
@@ -1994,7 +1994,7 @@ extern s8 D_0035ed3c asm("D_0035ed3c");
 extern s32 D_0035ed40 asm("D_0035ed40");
 extern s8 D_0035ed44 asm("D_0035ed44");
 void func_00287b18(s32, s32) asm("func_00287b18");
-s32 func_00288be8(s32) asm("func_00288be8");
+s32 Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
 void func_002889f0(s32, s32, s32) asm("func_002889f0");
 void func_00288f48(s32, s32, s32, s32, s32) asm("func_00288f48");
 void func_002b3df8(s32) asm("func_002b3df8");
@@ -2014,10 +2014,10 @@ void Tz__HECO__Init(void) asm("Tz__HECO__Init");
 void Tz__HECO__Init(void) {
     s32 v;
     func_00287b18(4, 3);
-    v = func_00288be8(0x38);
+    v = Tz__Select__Alloc(0x38);
     func_002889f0(v, 4, 1);
     D_0035ed20 = v;
-    v = func_00288be8(0x38);
+    v = Tz__Select__Alloc(0x38);
     func_002889f0(v, 2, 0);
     D_0035ed24 = v;
     func_00288f48(v, 0x40, 0x80, 0, 0);
@@ -2107,7 +2107,7 @@ extern void* D_0035ed38 asm("D_0035ed38");
 extern Big* D_0035ed40 asm("D_0035ed40");
 extern AO* D_0032ba14 asm("D_0032ba14");
 void func_00288b00(void*) asm("func_00288b00");
-void func_00288c20(void*) asm("func_00288c20");
+void Tz__Select__Free(void*) asm("Tz__Select__Free");
 void func_002b3fb0(void*) asm("func_002b3fb0");
 /*TARGET 002450c8*/
 // Frees the module's globals; the big object's destructor and the array delete are inlined.
@@ -2115,8 +2115,8 @@ void Tz__HECO__Exit(void) asm("Tz__HECO__Exit");
 // Frees the module's globals; the big object's destructor and the array delete are inlined.
 void Tz__HECO__Exit(void) {
     void* p;
-    if ((p = D_0035ed20) != 0) { func_00288b00(p); func_00288c20(p); D_0035ed20 = 0; }
-    if ((p = D_0035ed24) != 0) { func_00288b00(p); func_00288c20(p); D_0035ed24 = 0; }
+    if ((p = D_0035ed20) != 0) { func_00288b00(p); Tz__Select__Free(p); D_0035ed20 = 0; }
+    if ((p = D_0035ed24) != 0) { func_00288b00(p); Tz__Select__Free(p); D_0035ed24 = 0; }
     if (D_0035ed28) { D_0035ed28->vt->del(D_0035ed28); D_0035ed28 = 0; }
     if (D_0035ed2c) { D_0035ed2c->vt->del(D_0035ed2c); D_0035ed2c = 0; }
     if (D_0035ed30) { D_0035ed30->vt->del(D_0035ed30); D_0035ed30 = 0; }
@@ -2187,7 +2187,7 @@ void func_00288d80_b(void*, s32, s32, s32, u8*, s32, Ent36*, u8*) asm("Tz__Selec
 u8* func_002891b8_b(void*, s32) asm("func_002891b8");
 s32 func_0023aa98(u8*) asm("func_0023aa98");
 s32 func_0023aa78(u8*) asm("func_0023aa78");
-s32 func_0028dd90(s32) asm("func_0028dd90");
+s32 Tz__MenuUtil__GetAlignType(s32) asm("Tz__MenuUtil__GetAlignType");
 s32 func_0028ddd8(s32) asm("func_0028ddd8");
 s32 func_002892f8(void*) asm("func_002892f8");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
@@ -2265,7 +2265,7 @@ void Tz__HECO__Setup(void) {
             func_00288d80_b(D_0035ed20, k, 0, 0, D_0035ed28, tbl[i].f12, &tbl[i], tbl[i].name);
             o = func_002891b8_b(D_0035ed20, k++);
             p = (u8*)func_0023aa98(o + 24);
-            *(s32*)(o + 432) = func_0028dd90((s32)p);
+            *(s32*)(o + 432) = Tz__MenuUtil__GetAlignType((s32)p);
             *(s32*)(o + 428) = func_0028ddd8((s32)p);
             func_001395f8(o);
         }
@@ -2389,7 +2389,7 @@ u8* func_002891b8(u32, s32) asm("func_002891b8");
 u32 func_0023aa78(u8*) asm("func_0023aa78");
 void Tz__Select__SetExOffset(u32, s32, u32, s32) asm("Tz__Select__SetExOffset");
 u32 func_0023aa98(u8*) asm("func_0023aa98");
-u32 func_0028dd90(u32) asm("func_0028dd90");
+u32 Tz__MenuUtil__GetAlignType(u32) asm("Tz__MenuUtil__GetAlignType");
 // mod10_classify_012
 u32 func_0028ddd8(u32) asm("func_0028ddd8");
 void func_001395f8(u8*) asm("func_001395f8");
@@ -2408,7 +2408,7 @@ void Tz__HECO__SetupSel(void) {
         u8* m = func_002891b8(D_0035ed24, i);
         Tz__Select__SetExOffset(D_0035ed24, i, func_0023aa78(m + 24), 0);
         u32 h = func_0023aa98(m + 24);
-        *(u32*)(m + 432) = func_0028dd90(h);
+        *(u32*)(m + 432) = Tz__MenuUtil__GetAlignType(h);
         *(u32*)(m + 428) = func_0028ddd8(h);
         func_001395f8(m);
     }
@@ -2548,7 +2548,7 @@ s32 func_0028ae28_x9403(s32, s32) asm("func_0028ae28");
 void Tz__HECO__LoopAll() asm("Tz__HECO__LoopAll");
 void func_00287c90(s32) asm("func_00287c90");
 void Tz__HECO__CreateNewMark() asm("Tz__HECO__CreateNewMark");
-void func_00287df0_x9407(s32, s32, s32, s32, s32) asm("func_00287df0");
+void func_00287df0_x9407(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 s32 Tz__HECO__MoveMaker(s32) asm("Tz__HECO__MoveMaker");
 void func_00242618(s32, s32) asm("func_00242618");
 void Tz__HECO__UpdateMaker(s32) asm("Tz__HECO__UpdateMaker");
@@ -2556,7 +2556,7 @@ void func_002467b8() asm("func_002467b8");
 void func_002535b0(s32) asm("func_002535b0");
 void func_00288658(s32, s32) asm("func_00288658");
 void Tz__HECO__LeaveAll() asm("Tz__HECO__LeaveAll");
-void func_00288670(void (*)()) asm("func_00288670");
+void Tz__MenuBasic__StartFade(void (*)()) asm("Tz__MenuBasic__StartFade");
 void func_00287da0() asm("func_00287da0");
 void Tz__HECO__SetupSel() asm("Tz__HECO__SetupSel");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
@@ -2580,7 +2580,7 @@ void Tz__HECO__CtrlTop() {
         func_002467b8();
         func_002535b0(3);
         func_00288658(2, 101);
-        func_00288670(Tz__HECO__LeaveAll);
+        Tz__MenuBasic__StartFade(Tz__HECO__LeaveAll);
     case -4: case -2:
         func_00287da0();
         break;
@@ -2640,7 +2640,7 @@ void func_00287cc0(s32) asm("func_00287cc0");
 s32 func_0028ae28_x10630(s32, s32) asm("func_0028ae28");
 void func_0028ab20_x10631(s32) asm("func_0028ab20");
 void func_00287c90(s32) asm("func_00287c90");
-void func_00287df0_x10633(s32, s32, s32, s32, s32) asm("func_00287df0");
+void func_00287df0_x10633(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 void func_0028aa40(s32) asm("func_0028aa40");
 void func_002468e8(s32, s32) asm("func_002468e8");
 void YS__HE_COLOSSEUM__Start() asm("YS__HE_COLOSSEUM__Start");
@@ -2758,7 +2758,7 @@ s32 func_00287cd0(s32) asm("func_00287cd0");
 s32 func_00289310(s32) asm("func_00289310");
 s32 func_002891e8(s32) asm("func_002891e8");
 void func_002890e0(s32, s32, s32, s32, s32) asm("func_002890e0");
-void func_00289038(s32, s32, s32, s32, s32, s32, s32) asm("func_00289038");
+void Tz__Select__SetSeqNum(s32, s32, s32, s32, s32, s32, s32) asm("Tz__Select__SetSeqNum");
 s32 func_002469a0(s32) asm("func_002469a0");
 Ent246* func_002468a0(s32) asm("func_002468a0");
 void func_0023f070(s32, s32, s32) asm("func_0023f070");
@@ -2778,7 +2778,7 @@ void Tz__HECO__DrawSelector(s32 a, s32 b) {
     if (func_00289310(a) == 0) return;
     sel = func_002891e8(a);
     func_002890e0(a, 1, 2, 0, -1);
-    func_00289038(a, sel, 1, 1, 2, 0, -1);
+    Tz__Select__SetSeqNum(a, sel, 1, 1, 2, 0, -1);
     s32 nb = b == 0;
     if (nb) {
         func_0023f070(D_0035ed30, func_002468a0(func_002469a0(sel))->f4, -1);

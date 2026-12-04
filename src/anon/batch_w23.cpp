@@ -134,9 +134,9 @@ void func_00275dd0(void);
 void func_00275c78(void);  // 0x00275c78: definition moved into src/anon/unit_002748a0.cpp
 
 void func_00281f40(void*, s32);
-void func_00281f48(void*);  // memset_1920
+void Tz__ItemInfo__SetItemInfo(void*);  // memset_1920
 void func_00281f70(void*);
-void func_00281f90(void*);
+void Tz__ItemInfo__ItemInfo(void*);
 void func_00281e88(void* p);  // 0x00281e88: definition moved into src/anon/unit_00281cf0.cpp
 
 extern u32 D_0035f3a0;

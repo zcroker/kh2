@@ -18,6 +18,6 @@ void func_00242618(s32, s32);
 void func_00280240(void);
 void func_002800d0(void);
 
-void func_0027f9d8(void);  // 0x0027f9d8: definition moved into src/anon/unit_0027f2b0.cpp
+void Tz__GumiPause__CtrlAdvice(void);  // 0x0027f9d8: definition moved into src/anon/unit_0027f2b0.cpp
 
 }

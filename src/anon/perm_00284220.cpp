@@ -39,7 +39,7 @@ void func_00239870(void *);
 void func_0031a840(void *);
 void func_00106420(void *);
 void func_00288b00(s32);
-void func_00288c20(s32);
+void Tz__Select__Free(s32);
 void func_00284220(void);  // 0x00284220: definition moved into src/anon/unit_00284220.cpp
 
 }

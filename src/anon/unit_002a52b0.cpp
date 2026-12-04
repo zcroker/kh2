@@ -19,13 +19,13 @@ void Tz__Jiminy__SetParentSeqNum(s32, s32) asm("Tz__Jiminy__SetParentSeqNum");
 void Tz__Jiminy__LoadData(s32) asm("Tz__Jiminy__LoadData");
 // state_dispatch_0_1_2
 void func_002925c0(void) asm("func_002925c0");
-void func_002995e8(void) asm("func_002995e8");
+void Tz__JmCollection__Setup(void) asm("Tz__JmCollection__Setup");
 s32 func_00289310(u32) asm("func_00289310");
 s32 func_00276398(void) asm("func_00276398");
 // state_is_150
 void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32) asm("func_00287c90");
-s32 func_00287df0(s32, s32, s32, s32, s32) asm("func_00287df0");
+s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(s32) asm("func_00242848");
 void func_00287da0(void) asm("func_00287da0");
 s32 func_00288040(void) asm("func_00288040");
@@ -45,9 +45,9 @@ s32 func_002a6718(void) asm("func_002a6718");
 void func_002a67a8(void) asm("func_002a67a8");
 void func_002a4df8(void) asm("func_002a4df8");
 void func_002766b0(s32) asm("func_002766b0");
-void func_002a5590(void) asm("func_002a5590");
-void func_002a6878(void) asm("func_002a6878");
-void func_002a4df0(void) asm("func_002a4df0");
+void Tz__JmBattle__SetupInfo(void) asm("Tz__JmBattle__SetupInfo");
+void Tz__JmBattle__SelCheck(void) asm("Tz__JmBattle__SelCheck");
+void Tz__JmBattle__FadeOutAll(void) asm("Tz__JmBattle__FadeOutAll");
 /*TARGET 002a52b0*/
 void Tz__JmBattle__CtrlTop(void) asm("Tz__JmBattle__CtrlTop");
 void Tz__JmBattle__CtrlTop(void)
@@ -73,10 +73,10 @@ void Tz__JmBattle__CtrlTop(void)
             Tz__Jiminy__LoadData(13);  // state_dispatch_0_1_2
             func_002925c0();
             func_002766b0(0);
-            func_002995e8();
+            Tz__JmCollection__Setup();
             return;
         }
-        if (k == 38) func_002a5590();
+        if (k == 38) Tz__JmBattle__SetupInfo();
         return;
     }
     if ((sel != -1 || func_00289310(D_0035f200)) && !func_00276398()) {
@@ -84,7 +84,7 @@ void Tz__JmBattle__CtrlTop(void)
         Tz__Jiminy__SetLoopMainFrame();
     }
     if (st == 0 && func_00276398()) func_00287c90(1);  // state_is_150
-    if (func_00242848(func_00287df0(sel, func_00289310(D_0035f200), 1, (s32)func_002a6878, 1)) == 0) {
+    if (func_00242848(Tz__MenuBase__PadSE(sel, func_00289310(D_0035f200), 1, (s32)Tz__JmBattle__SelCheck, 1)) == 0) {
         switch (sel) {
         case -1: break;
         case -4: {
@@ -96,7 +96,7 @@ void Tz__JmBattle__CtrlTop(void)
         }
         case -2: {
             Tz__SelHist__FadeOut(0);  // record884_refresh_by_index
-            func_002a4df0();
+            Tz__JmBattle__FadeOutAll();
             Tz__Jiminy__FadeOutHelp();
             Tz__Jiminy__SetParentSeqNum(1, 1);
             func_00287c00(13);
@@ -107,7 +107,7 @@ void Tz__JmBattle__CtrlTop(void)
             break;
         }
         default: {
-            func_002a4df0();
+            Tz__JmBattle__FadeOutAll();
             Tz__Jiminy__FadeOutHelp();
             Tz__Jiminy__SetParentSeqNum(0, 1);
             func_00287c00(38);

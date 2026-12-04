@@ -13,5 +13,5 @@ s32 func_002a43f0(void);
 
 // Redraws a 9-row list of 8 cells: clears every cell, finds the group holding the selected item,
 // then draws the items from that group onwards, highlighted ones with a second style.
-void func_002a3648(void);  // 0x002a3648: definition moved into src/anon/unit_002a3648.cpp
+void Tz__JmTreasure__UpdateGraList(void);  // 0x002a3648: definition moved into src/anon/unit_002a3648.cpp
 }

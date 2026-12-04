@@ -148,7 +148,7 @@ u8* func_00227d10(u32);
 u8* func_001058e8(void);
 void func_002fde18(void*, s32, s32);
 extern u8 D_0035ecd8[];
-u32 func_00288be8(s32);
+u32 Tz__Select__Alloc(s32);
 s32 func_002954e0(s32);
 s32 func_00276c18(void);
 extern u32* D_0035f5ac;

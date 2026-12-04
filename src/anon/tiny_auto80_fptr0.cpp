@@ -118,7 +118,7 @@ u32 func_00236478(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00236478: definition mo
 
 u32 func_0023fdc0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023fdc0: definition moved into src/anon/unit_0023f5b8.cpp
 
-u32 func_002859c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002859c0: definition moved into src/anon/unit_002853b8.cpp
+u32 Tz__CmNewFlg__Init(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002859c0: definition moved into src/anon/unit_002853b8.cpp
 
 u32 func_00287ad0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00287ad0: definition moved into src/anon/unit_00286d28.cpp
 

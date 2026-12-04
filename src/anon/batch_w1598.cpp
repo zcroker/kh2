@@ -15,14 +15,14 @@ s32 func_00287cd0(void);
 s32 func_00289310(u32);
 void func_002890e0(u32, s32, s32, s32, s32);
 u32 func_002891e8(u32);
-void func_00289038(u32, u32, s32, s32, s32, s32, s32);
+void Tz__Select__SetSeqNum(u32, u32, s32, s32, s32, s32, s32);
 s32 func_00289358(u32);
 void Tz__CmSLBase__UpdateListMess(s32);
-s32 func_0028d008(u32);
+s32 Tz__MenuCursor__isExist(u32);
 u32 func_002891d0(u32);
 void Tz__MenuCursor__SetParent(u32, u32);
 s32 func_0028d6e8(u32);
-void func_0028d660(u32, u32);
+void Tz__LightCur__setParent(u32, u32);
 void func_0025d560(void);
 void func_0025f588(void);
 extern u32 D_0035f67c;
@@ -38,7 +38,7 @@ union UP6 { P6* p; s16 h; };
 extern UP6 D_0035f4ec_ asm("D_0035f4ec");
 #define D_0035f4ec D_0035f4ec_.p
 
-void func_002933d8(s32 a0, s32 a1, s32 a2, P6* a3);  // 0x002933d8: definition moved into src/anon/unit_00292e60.cpp
+void Tz__ChgWeapon__Set(s32 a0, s32 a1, s32 a2, P6* a3);  // 0x002933d8: definition moved into src/anon/unit_00292e60.cpp
 
 union UN { s32 n; u16 h; };
 struct T9 { u8 pad[8]; UN n; };

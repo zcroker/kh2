@@ -33,7 +33,7 @@ void Tz__Selector__CreateSeq(s32, s32, s32);
 void gspxy_x(void*) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void SetDisableButton_x(void*, u32) asm("_ZN2Tz6Select16SetDisableButtonEj");
 u8* Tz__MenuItem__start(s32, s32, s32, u32, u32, u32);
-void func_00288ce0(void*, void*, s32, s16*, s16*);
+void Tz__Select__Set(void*, void*, s32, s16*, s16*);
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32);
 void Tz__Selector__SetupSelector(void);  // 0x0026df30: definition moved into src/anon/unit_0026c450.cpp
 

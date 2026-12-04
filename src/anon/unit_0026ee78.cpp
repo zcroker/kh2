@@ -3,7 +3,7 @@
 #include "../common/types.h"
 extern "C" {
 u8* func_00257770(void);
-void func_0028f4d8(s32, s32, s32);
+void Tz__SelHist__Create(s32, s32, s32);
 s32 func_00281180(s32, s32);
 s32 func_00281140(s32, s32);
 s32 func_00257100(s32);
@@ -13,8 +13,8 @@ u8* func_002891b8(s32, s32);
 void func_00288e08(s32, s32, s32, s32);
 void func_00139620(u8*);
 void func_001395f8(u8*);
-s32 func_00286068(s32);
-s32 func_00286160(s32);
+s32 Tz__CmNewFlg__isMagicNew(s32);
+s32 Tz__CmNewFlg__isMagicHist(s32);
 void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32);
 void func_0028dcc0(u8*, u8*);
 s32 func_0023aa18(u8*);
@@ -39,7 +39,7 @@ void Tz__CmCustom__SetupTop(void)
     s32 i = 0;
     s32 n = 0;
     u8* base = func_00257770();
-    func_0028f4d8(0, -1, 0);
+    Tz__SelHist__Create(0, -1, 0);
     u8* w = base;
     s32 save = D_0035f3d4;
     D_0035f3d4 = 30017;
@@ -56,8 +56,8 @@ void Tz__CmCustom__SetupTop(void)
             func_001395f8(o);
             if (i == 0) {
                 s32 id = D_0035f3d4 + 1;
-                if (func_00286068(-1)) {
-                    s32 r = func_00286160(-1);
+                if (Tz__CmNewFlg__isMagicNew(-1)) {
+                    s32 r = Tz__CmNewFlg__isMagicHist(-1);
                     u8* p;
                     s32 off;
                     off = 0x87d0;

@@ -26,7 +26,7 @@ s32 func_002535d0(s32) asm("func_002535d0");
 void Tz__MenuSound__SetPause(s32) asm("Tz__MenuSound__SetPause");
 s32 func_0028cbf8() asm("func_0028cbf8");
 s16 func_0028d0c8(s32) asm("func_0028d0c8");
-void func_00287910(s32, s32, s32) asm("func_00287910");
+void Tz__MenuBase__Init(s32, s32, s32) asm("Tz__MenuBase__Init");
 s32 func_00103570() asm("func_00103570");
 void Tz__MenuCursor__Init(s32, s32) asm("Tz__MenuCursor__Init");
 void Tz__CampMenu__InitPriority() asm("Tz__CampMenu__InitPriority");
@@ -45,7 +45,7 @@ void Tz__CampMenu__Init(s32 id) {
     if (k != 9 && k != 15 && k != 8) Tz__MenuSound__SetPause(func_002535d0(k));
     D_01dae6a8.a = D_0035f3d4v;
     D_01dae6a8.b = !func_0028cbf8() ? -1 : func_0028d0c8(0);
-    func_00287910(id, 4, 0);
+    Tz__MenuBase__Init(id, 4, 0);
     Tz__MenuCursor__Init(func_00103570(), 3);
     Tz__CampMenu__InitPriority();
     Tz__MenuSound__SetCommonSE(1);

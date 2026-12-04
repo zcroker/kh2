@@ -14,7 +14,7 @@ F* func_001040f8(void);
 void func_001039f8(void);
 s32 func_00289380(u32);
 s32 func_00289310(u32);
-s32 func_00287df0(s32, s32, s32, s32, s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 s32 func_00242848(s32);
 void func_00287da0(void);
 s32 Tz__GumiGameOver__Control(void);  // 0x00280c38: definition moved into src/anon/unit_0027f2b0.cpp

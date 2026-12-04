@@ -358,7 +358,7 @@ s32 func_0028be58(u32);
 void func_0028be18(u32);
 void Tz__Jiminy__LeaveSeqTbl(void);
 void func_00287b18(u32, u32);
-void* func_00288be8(u32);
+void* Tz__Select__Alloc(u32);
 void func_002889f0(void*, u32, u32);
 void func_00288f48(void*, u32, u32, u32, u32);
 void func_00287bd0(u32, u32);

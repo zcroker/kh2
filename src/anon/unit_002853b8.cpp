@@ -128,8 +128,8 @@ void func_00138c68(void*, s32, s32) asm("func_00138c68");
 void func_00288f48(void*, s32, s32, s32, s32) asm("func_00288f48");
 void func_0028af28(void*, s32) asm("func_0028af28");
 /*TARGET 002854d8*/
-void func_002854d8(void* p, u8 flag) asm("func_002854d8");
-void func_002854d8(void* p, u8 flag) {
+void Tz__Ending__CreateWin(void* p, u8 flag) asm("Tz__Ending__CreateWin");
+void Tz__Ending__CreateWin(void* p, u8 flag) {
     func_00139d78(D_0035f2d8.p);
     func_0028d980(D_0035f2d8.p, 30013, 0, 0, D_0035f2c8, 4, 5, -1, 0);
     func_00139620(D_0035f2d8.p);
@@ -201,7 +201,7 @@ s32 func_00289310(void*) asm("func_00289310");
 s32 func_0028ae28(void*, s32) asm("func_0028ae28");
 void func_00138c10(void*, s32) asm("func_00138c10");
 void func_0028ab20(void*) asm("func_0028ab20");
-void func_00287df0(s32, s32, s32, s32, s32) asm("func_00287df0");
+void Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 extern void* D_0035f2dc asm("D_0035f2dc");
 extern void* D_0035f2d8 asm("D_0035f2d8");
 /*TARGET 00285760*/
@@ -215,7 +215,7 @@ s32 Tz__Ending__SelCtrl(void)
             func_0028ab20(D_0035f2dc);
         }
     }
-    func_00287df0(r, func_00289310(D_0035f2dc), 0, 0, 1);
+    Tz__MenuBase__PadSE(r, func_00289310(D_0035f2dc), 0, 0, 1);
     switch (r) {
     case 0: case -2: return 0;
     case 1: return 1;
@@ -233,7 +233,7 @@ s32 func_00103570() asm("func_00103570");
 O285828* func_001063c0(s32, s32) asm("func_001063c0");
 void func_00323ad0(void*) asm("func_00323ad0");
 void func_002fde18(void*, s32, s32) asm("func_002fde18");
-void func_002859c0() asm("func_002859c0");
+void Tz__CmNewFlg__Init() asm("Tz__CmNewFlg__Init");
 /*TARGET 00285828*/
 void func_00285828() asm("func_00285828");
 void func_00285828() {
@@ -247,7 +247,7 @@ void func_00285828() {
     func_00323ad0(o->f);
     D_0035f2e4 = o;
     func_002fde18(D_0035f2e4, 0, 0x11c);
-    func_002859c0();
+    Tz__CmNewFlg__Init();
 }
 }  // namespace n00285828
 
@@ -296,8 +296,8 @@ u32 func_00285fa0() asm("_Z13func_00285fa0v");
 u32 func_00286298() asm("_Z13func_00286298v");
 u32 func_00286628() asm("_Z13func_00286628v");
 /*TARGET 002859c0*/
-u32 func_002859c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002859c0jjjj");
-u32 func_002859c0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Tz__CmNewFlg__Init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18Tz__CmNewFlg__Initjjjj");
+u32 Tz__CmNewFlg__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call0_002859f0)() = func_002859f0;
     r2 = fp_call0_002859f0();
@@ -408,8 +408,8 @@ Rec* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 s32 func_00285d18(u8) asm("func_00285d18");
 /*TARGET 00285d58*/
-s32 func_00285d58(s32 id) asm("func_00285d58");
-s32 func_00285d58(s32 id)
+s32 Tz__CmNewFlg__isItemNew(s32 id) asm("Tz__CmNewFlg__isItemNew");
+s32 Tz__CmNewFlg__isItemNew(s32 id)
 {
     s32 r = 0;
     if (id >= 0) {
@@ -434,9 +434,9 @@ s32 func_00285d18(u8) asm("func_00285d18");
 static inline u32 Bit285(u32* a, s32 i) { return a[(u32)i >> 5] & (1 << (i & 31)); }
 /*TARGET 00285e30*/
 // True when the id (or, for id < 0, every enabled id that qualifies) is also set in the obtained mask.
-s32 func_00285e30(s32 id) asm("func_00285e30");
+s32 Tz__CmNewFlg__isItemHist(s32 id) asm("Tz__CmNewFlg__isItemHist");
 // True when the id (or, for id < 0, every enabled id that qualifies) is also set in the obtained mask.
-s32 func_00285e30(s32 id) {
+s32 Tz__CmNewFlg__isItemHist(s32 id) {
     s32 ok = 1;
     u32* got = func_002859a0();
     if (id >= 0) {
@@ -523,9 +523,9 @@ s32 func_00286058(u8) asm("func_00286058");
 static inline s32 Bit0028(s32 i) { return (D_0035f2e4[(u32)i >> 5] & (1 << (i & 31))) != 0; }
 /*TARGET 00286068*/
 // id >= 0: whether item id is flagged and usable; id < 0: whether any of the 640 is.
-s32 func_00286068(s32 id) asm("func_00286068");
+s32 Tz__CmNewFlg__isMagicNew(s32 id) asm("Tz__CmNewFlg__isMagicNew");
 // id >= 0: whether item id is flagged and usable; id < 0: whether any of the 640 is.
-s32 func_00286068(s32 id)
+s32 Tz__CmNewFlg__isMagicNew(s32 id)
 {
     s32 r = 0;
     if (id >= 0) {
@@ -557,8 +557,8 @@ static inline s32 Check286(u32* got, u32 i)
     return (got[i >> 5] & m) != 0;
 }
 /*TARGET 00286160*/
-s32 func_00286160(s32 id) asm("func_00286160");
-s32 func_00286160(s32 id)
+s32 Tz__CmNewFlg__isMagicHist(s32 id) asm("Tz__CmNewFlg__isMagicHist");
+s32 Tz__CmNewFlg__isMagicHist(s32 id)
 {
     s32 r = 1;
     u32* got = func_002859a0();
@@ -581,8 +581,8 @@ s32 func_00286160(s32 id)
 namespace n00286280 {
 void func_00285f50(void*) asm("_Z13func_00285f50Pv");
 /*TARGET 00286280*/
-void func_00286280(BD_VALUE* bd) asm("_Z13func_00286280P8BD_VALUE");
-void func_00286280(BD_VALUE* bd) { func_00285f50(bd); }
+void Tz__CmNewFlg__SetMagicFlg(BD_VALUE* bd) asm("_Z25Tz__CmNewFlg__SetMagicFlgP8BD_VALUE");
+void Tz__CmNewFlg__SetMagicFlg(BD_VALUE* bd) { func_00285f50(bd); }
 }  // namespace n00286280
 
 // 00286298 (was src/anon/batch_w8004.cpp)
@@ -626,7 +626,7 @@ namespace n00286418 {
 // ---- 0x286418 / 0x2864f8: flag-bit queries ----
 struct Flags { u8 pad[200]; u32 bits[2]; };
 extern Flags* D_0035f2e4 asm("D_0035f2e4");
-s32 func_002812e0(void) asm("func_002812e0");
+s32 Tz__PartyInfo__isIllegalWorld(void) asm("Tz__PartyInfo__isIllegalWorld");
 /*TARGET 00286418*/
 s32 Tz__CmNewFlg__isStatNew(s32 n) asm("Tz__CmNewFlg__isStatNew");
 s32 Tz__CmNewFlg__isStatNew(s32 n) {
@@ -634,12 +634,12 @@ s32 Tz__CmNewFlg__isStatNew(s32 n) {
     if (n >= 0) {
         u32* w = &D_0035f2e4->bits[(u32)n >> 5];
         r = (*w & (1 << (n & 31))) != 0;
-        if (func_002812e0() && n < 5) r = 0;
+        if (Tz__PartyInfo__isIllegalWorld() && n < 5) r = 0;
     } else {
         for (s32 i = 0; i < 9; i++) {
             u32* w = &D_0035f2e4->bits[(u32)i >> 5];
             r = (*w & (1 << (i & 31))) != 0;
-            if (func_002812e0() && i < 5) r = 0;
+            if (Tz__PartyInfo__isIllegalWorld() && i < 5) r = 0;
             if (r) break;
         }
     }

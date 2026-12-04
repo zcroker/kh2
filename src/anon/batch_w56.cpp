@@ -191,7 +191,7 @@ extern s16 D_01dae6a8[];
 void Tz__CmComm__ResetMunnyAndTime(void);
 void func_0028ca78(void);
 void Tz__MenuBase__Exit(void);
-void func_0028d068(s32, s32);
+void Tz__MenuCursor__SetPri(s32, s32);
 void func_00242790(void);
 void func_0023d368(void);
 void Tz__CampMenu__Exit(s32 a);  // 0x002530f0: definition moved into src/anon/unit_002530c8.cpp

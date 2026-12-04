@@ -202,7 +202,7 @@ void func_0027aed8(s32 a, s32* o1, s32* o2);  // 0x0027aed8: definition moved in
 
 s32 bar_count_type(u32, u32);
 u8* bar_find_nth(u32, u32, s32);  // entry_array_find_nth
-void func_00290960(u8* p, u32 a, u32 b);  // 00290960: moved to src/anon/unit_0028f1e0.cpp
+void Tz__MenuFile__buildData(u8* p, u32 a, u32 b);  // 00290960: moved to src/anon/unit_0028f1e0.cpp
 
 void func_002b7fbc(s32);
 void func_002bced8(void*);

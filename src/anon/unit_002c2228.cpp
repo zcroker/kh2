@@ -307,7 +307,7 @@ void YI__LAYOUT__LAYOUT(void*) asm("YI__LAYOUT__LAYOUT");
 void func_0028d140(void*) asm("func_0028d140");
 void func_00239700(void*) asm("func_00239700");
 void func_002361a0(void*) asm("func_002361a0");
-void func_0028b9b0(void*) asm("func_0028b9b0");
+void Tz__ScrollBar__ctor(void*) asm("Tz__ScrollBar__ctor");
 void func_00190128(void*) asm("func_00190128");
 void pad_set_button_map(s32) asm("pad_set_button_map");
 void func_002c5f48(void) asm("func_002c5f48");
@@ -362,7 +362,7 @@ void func_002c26f8(u8* t)
     *(u32*)m1 = (u32)D_00347f98; func_0031a838(m1 + 12);
     *(u32*)m1 = (u32)D_00347e60; func_00239700(m1 + 24);
     *(u32*)(m1 + 408) = 0; *(void**)m1 = D_00347e40;
-    func_0028b9b0(t + 12308);
+    Tz__ScrollBar__ctor(t + 12308);
     *(u32*)(t + 12360) = 0;
     u32* s2 = (u32*)(t + 12384);
     for (s32 i = 2; i != -1; i--) {
@@ -400,7 +400,7 @@ void YI__LAYOUT__LAYOUT(void*) asm("YI__LAYOUT__LAYOUT");
 void func_0028d140(void*) asm("func_0028d140");
 void func_00239700(void*) asm("func_00239700");
 void func_002361a0(void*) asm("func_002361a0");
-void func_0028b9b0(void*) asm("func_0028b9b0");
+void Tz__ScrollBar__ctor(void*) asm("Tz__ScrollBar__ctor");
 void func_00190128(void*) asm("func_00190128");
 void pad_set_button_map(s32) asm("pad_set_button_map");
 void func_002c5f48(void) asm("func_002c5f48");
@@ -455,7 +455,7 @@ void dk__WM_LANDING__WM_LANDING(u8* t)
     *(u32*)m1 = (u32)D_00347f98; func_0031a838(m1 + 12);
     *(u32*)m1 = (u32)D_00347e60; func_00239700(m1 + 24);
     *(u32*)(m1 + 408) = 0; *(void**)m1 = D_00347e40;
-    func_0028b9b0(t + 12308);
+    Tz__ScrollBar__ctor(t + 12308);
     *(u32*)(t + 12360) = 0;
     u32* s2 = (u32*)(t + 12384);
     for (s32 i = 2; i != -1; i--) {
@@ -489,7 +489,7 @@ extern u8* D_00347f80 asm("D_00347f80");
 void func_002c1750() asm("func_002c1750");
 void YI_SEQUENCE_D1(u8*) asm("_ZN2YI8SEQUENCED1Ev");
 void YI_IMAGE_D1(u8*) asm("_ZN2YI5IMAGED1Ev");
-void func_0028ba80(u8*) asm("func_0028ba80");
+void Tz__ScrollBar__dtor(u8*) asm("Tz__ScrollBar__dtor");
 void func_0023c098(u8*) asm("func_0023c098");
 void func_002369f0(u8*) asm("func_002369f0");
 typedef void (*VF)(u8*);
@@ -515,7 +515,7 @@ static inline void body(u8* t)
         done1:;
         }
     }
-    func_0028ba80(t + 12308);
+    Tz__ScrollBar__dtor(t + 12308);
     *(u8**)(t + 11872) = D_00347e60;
     YI_SEQUENCE_D1(t + 11896);
     *(u8**)(t + 11872) = D_00347f98;
@@ -622,7 +622,7 @@ struct Obj;
 void func_00288b00(void*) asm("func_00288b00");
 struct Obj {
     ~Obj() { func_00288b00(this); }
-    static void operator delete(void*) asm("func_00288c20");
+    static void operator delete(void*) asm("Tz__Select__Free");
 };
 struct Self;
 typedef void (*DelFn)(Self*);
@@ -693,7 +693,7 @@ extern Prm54 D_00375638[] asm("D_00375638");
 extern u8 D_01e2bd40[] asm("D_01e2bd40");
 u32 func_002c3268(Obj54*) asm("func_002c3268");
 void func_0028b4c0(Ent54*, u32) asm("func_0028b4c0");
-void func_0028b4f0(Ent54*, u8*) asm("func_0028b4f0");
+void Tz__LaySeq__SetLayNum(Ent54*, u8*) asm("Tz__LaySeq__SetLayNum");
 void Tz__LayMsg__SetLayNum__84943(Lyt54*, u32) asm("Tz__LayMsg__SetLayNum");
 void Tz__LayMsg__SetSeqNum__84943(Lyt54*, Prm54*) asm("Tz__LayMsg__SetSeqNum");
 s32 func_00139d78(void*) asm("func_00139d78");
@@ -705,11 +705,11 @@ void func_002c3368(Obj54* o)
     if (o->st != 2) o->st = 2;
     for (s32 i = 0; i < o->na; i++) {
         func_0028b4c0(&o->a[i], func_002c3268(o));
-        func_0028b4f0(&o->a[i], D_003755b0);
+        Tz__LaySeq__SetLayNum(&o->a[i], D_003755b0);
     }
     for (s32 i = 0; i < o->nb; i++) {
         func_0028b4c0(&o->b[i], func_002c3268(o));
-        func_0028b4f0(&o->b[i], D_003755b8);
+        Tz__LaySeq__SetLayNum(&o->b[i], D_003755b8);
     }
     for (s32 i = 0; i < 9; i++) {
         Tz__LayMsg__SetLayNum__84943(&o->lyt[i], func_002c3268(o));
@@ -766,7 +766,7 @@ extern Prm80 D_00375640[] asm("D_00375640");
 extern u8 D_01e2bd30[] asm("D_01e2bd30");
 u32 func_002c3268__99908(Obj80*) asm("func_002c3268");
 void func_0028b4c0__99908(Ent80*, u32) asm("func_0028b4c0");
-void func_0028b4f0__99908(Ent80*, u8*) asm("func_0028b4f0");
+void Tz__LaySeq__SetLayNum__99908(Ent80*, u8*) asm("Tz__LaySeq__SetLayNum");
 void Tz__LayMsg__SetLayNum__99908(Lyt80*, u32) asm("Tz__LayMsg__SetLayNum");
 void Tz__LayMsg__SetSeqNum__99908(Lyt80*, Prm80*) asm("Tz__LayMsg__SetSeqNum");
 s32 func_00139d78(void*) asm("func_00139d78");
@@ -778,11 +778,11 @@ void func_002c34d0(Obj80* o)
     if (o->st != 3) o->st = 3;
     for (s32 i = 0; i < o->na; i++) {
         func_0028b4c0__99908(&o->a[i], func_002c3268__99908(o));
-        func_0028b4f0__99908(&o->a[i], D_003755a0);
+        Tz__LaySeq__SetLayNum__99908(&o->a[i], D_003755a0);
     }
     for (s32 i = 0; i < o->nb; i++) {
         func_0028b4c0__99908(&o->b[i], func_002c3268__99908(o));
-        func_0028b4f0__99908(&o->b[i], D_003755a8);
+        Tz__LaySeq__SetLayNum__99908(&o->b[i], D_003755a8);
     }
     for (s32 i = 0; i < 9; i++) {
         Tz__LayMsg__SetLayNum__99908(&o->lyt[i], func_002c3268__99908(o));

@@ -1,7 +1,7 @@
 # Whole-function assembly (last step of the README match ladder, w3950 2026-11-10).
 # Transcribed from the retail disassembly; calls and globals with a func_/D_ symbol are referenced
 # through it. Replace with C/C++ after 100%.
-#   func_002a5590: Jiminy menu init: two fade objects and cursors (D_0035f3d4-1), the list (Tz__Select__SetItem),
+#   Tz__JmBattle__SetupInfo: Jiminy menu init: two fade objects and cursors (D_0035f3d4-1), the list (Tz__Select__SetItem),
 #     cursor/limit objects (D_0035f5f0), limit entry text into D_0035f5ec+31 (YS__MESSAGE__Sprintf with D_00374ba8),
 #     then list/scroll bar setup (Tz__Select__SetSelectMax ... Tz__ScrollBar__SetPos) and selector enable bits.
 #     Closest C: ~/re/kh2/tmp.w3950/best_002a5590_g.cpp (= best/002a5590_w3945_g.cpp, _g, about 257 lines off):
@@ -11,10 +11,10 @@
 	.set noat
 	.set nomacro
 	.section .text.func_002a5590,"ax",@progbits
-	.globl func_002a5590
-	.type func_002a5590, @function
-	.ent func_002a5590
-func_002a5590:
+	.globl Tz__JmBattle__SetupInfo
+	.type Tz__JmBattle__SetupInfo, @function
+	.ent Tz__JmBattle__SetupInfo
+Tz__JmBattle__SetupInfo:
 	addiu	$29,$29,-128	# 2a5590
 	sd	$31,120($29)	# 2a5594
 	sd	$23,104($29)	# 2a5598
@@ -255,7 +255,7 @@ func_002a5590:
 	move	$5,$0	# 2a593c
 	lui	$15,%hi(D_0035f200)	# 2a5940
 	move	$5,$0	# 2a5944
-	jal	func_0028afd0	# 2a5948
+	jal	Tz__Select__SetSelectTop	# 2a5948
 	lw	$4, %lo(D_0035f200)($15)	# 2a594c
 	lui	$15,%hi(D_0035f210)	# 2a5950
 	lui	$14,%hi(D_0035f3d4)	# 2a5954
@@ -286,7 +286,7 @@ func_002a5590:
 	move	$11,$20	# 2a59b8
 	sw	$0,0($29)	# 2a59bc
 	li	$10,9	# 2a59c0
-	jal	func_0028bae0	# 2a59c4
+	jal	Tz__ScrollBar__Create	# 2a59c4
 	move	$5,$18	# 2a59c8
 	lui	$15,%hi(D_0035f214)	# 2a59cc
 	move	$5,$0	# 2a59d0
@@ -295,7 +295,7 @@ func_002a5590:
 	lui	$14,%hi(D_0035f200)	# 2a59dc
 	jal	func_0028af88	# 2a59e0
 	lw	$4, %lo(D_0035f200)($14)	# 2a59e4
-	jal	func_002a6290	# 2a59e8
+	jal	Tz__JmBattle__GetEnableCnt	# 2a59e8
 	move	$16,$2	# 2a59ec
 	slti	$2,$2,2	# 2a59f0
 	ori	$15,$16,0xc000	# 2a59f4
@@ -337,6 +337,6 @@ func_002a5590:
 	ld	$31,120($29)	# 2a5a80
 	jr	$31	# 2a5a84
 	addiu	$29,$29,128	# 2a5a88
-	.end func_002a5590
-	.size func_002a5590, 1276
+	.end Tz__JmBattle__SetupInfo
+	.size Tz__JmBattle__SetupInfo, 1276
 

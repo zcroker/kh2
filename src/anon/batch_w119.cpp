@@ -21,7 +21,7 @@ s32 func_0023aa18(u8*);
 s32 func_0023aa38(u8*);
 void func_0028dcc0(u8*, u8*);
 void func_00138c68(u8*, s32, s32);
-void func_002817d8(s32, u32, u32, u32, s32, s32, u8*);  // store_globals_quad
+void Tz__ItemPicDraw__SetData(s32, u32, u32, u32, s32, s32, u8*);  // store_globals_quad
 void func_00281e70(u8*);  // store_global_and_clear_flag
 void func_00281e20(void);
 void func_00242618(s32, s32);
@@ -41,7 +41,7 @@ struct Gauge {
 };
 void func_0028be58(Gauge*);
 void func_0028e0d8(u8*, s32, s32, s32, u16*, s32, s32);
-void func_0028e5e0(u8*, u16*, s32);
+void Tz__MultiSeq__setMultiNextNum(u8*, u16*, s32);
 u8* func_0028e798(u8*, s32);
 s32 func_0023aa58(u8*);
 double fptodp(f32);  // float_to_double
@@ -49,12 +49,12 @@ s32 dpcmp(double, double);  // double_compare
 void func_0028e748(u8*, s32, u8*);
 s32 func_0023aa18(u8*);
 s32 func_0023aa38(u8*);
-void func_0028e710(u8*, u8*);
-void func_0028e870(u8*, s32, s32);
+void Tz__MultiSeq__setParent(u8*, u8*);
+void Tz__MultiSeq__setOffsetPos(u8*, s32, s32);
 void func_00139660(u8*);
 void func_00139688(u8*);
 void func_0028eb88(u8*, s32, f32, f32);
 void func_0028e8b8(u8*, s32, s32, s32);
 // Gauge layout setup: copies the frame table, links the bar and scales it by cur/total (clamped to 1).
-void func_0028bae0(Gauge* g, s32 a, s32 b, s32 c, u16 (*src)[4], s32 total, s32 cur, u8* link);  // 0x0028bae0: definition moved into src/anon/unit_00288b00.cpp
+void Tz__ScrollBar__Create(Gauge* g, s32 a, s32 b, s32 c, u16 (*src)[4], s32 total, s32 cur, u8* link);  // 0x0028bae0: definition moved into src/anon/unit_00288b00.cpp
 }

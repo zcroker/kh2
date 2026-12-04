@@ -7,7 +7,7 @@ struct Dst { s8 count; u8 p1; s8 sel; u8 pad[77]; Item items[1]; };
 extern "C" {
 s8* func_00276568(void);
 Tab* func_00294000(s32);
-s32 func_00294408(Grp*);
+s32 Tz__JmInfo__isEnableDiagram(Grp*);
 extern Dst* D_0035f5d4;
 }
 extern "C" {

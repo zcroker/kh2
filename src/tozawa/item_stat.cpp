@@ -12,7 +12,7 @@ extern "C" u32 wtarget_002fde18(u32, u32, u32) asm("_Z16wtarget_002fde18jjjj");
 
 extern "C" void Tz__ItemStat__CreateSeq(...);
 extern "C" void func_00290f78(...);
-extern "C" u32 func_00291380(...);
+extern "C" u32 Tz__ItemStat__CheckParam(...);
 extern "C" void Tz__ItemStat__Update(...);
 extern "C" void func_00291ba8(...);
 

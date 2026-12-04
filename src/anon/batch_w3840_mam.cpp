@@ -1,4 +1,4 @@
-// func_0029fcb0: -fmove-all-movables (hoists the 0x10000/0x110a0 constants to the stack like the original).
+// Tz__JmAnsem__UpdateTopList: -fmove-all-movables (hoists the 0x10000/0x110a0 constants to the stack like the original).
 // One counter i is reused for both loops; the empty asm reading cnt at the loop bottom raises cnt's
 // register-allocation priority (s3) like the original.
 #include "../common/types.h"
@@ -30,7 +30,7 @@ extern s32 D_00374b1c;
 extern s32 D_00374b20;
 
 // Rebuilds the menu entry list from D_0035f5d0 (up to 10 entries) and their highlight colours.
-void func_0029fcb0(void);  // 0x0029fcb0: definition moved into src/anon/unit_0029f938.cpp
+void Tz__JmAnsem__UpdateTopList(void);  // 0x0029fcb0: definition moved into src/anon/unit_0029f938.cpp
 
 
 }

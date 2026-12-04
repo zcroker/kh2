@@ -481,7 +481,7 @@ void lmmu_clear_select_items(void);  // 0x00250698: definition moved into src/an
 
 extern u8* D_0035f01c;
 extern u8* D_0035f024;
-u32 func_0028b1b8(u8*);
+u32 Tz__Select__GetSelectDisable(u8*);
 void func_0028b1b0(u8*, u32);
 s32 func_0028b1c0(u8*, s32);  // test_bit_field32
 void Tz__Select__SetCurrent(u8*, s32, s32, s32, s32);
@@ -513,7 +513,7 @@ extern GP D_0035f4e8;
 extern GP D_0035f4ec;
 u32 func_00103570(void);
 s16* func_001063f0(s32, u32);
-void func_002936e8(void);
+void Tz__ChgWeapon__ResetPause(void);
 void Tz__ChgWeapon__Init(void);  // 0x00293240: definition moved into src/anon/unit_00292e60.cpp
 
 u32 func_00287bc0(void);
@@ -815,7 +815,7 @@ void func_002fd160(void) __attribute__((noreturn));
 // libgcc unwind-pe.h base_of_encoded_value
 u32 base_of_encoded_value(u8 enc, u32 ctx);  // 0x00316e88: definition moved into src/libgcc/unwind-dw2.c
 extern u8* D_0035f5e4;
-s32 func_002a4990(u8*);
+s32 Tz__JmTreasure__Cur2WorldId(u8*);
 s32 func_002a4ad8(s32 a);  // 0x002a4ad8: definition moved into src/anon/unit_002a40c8.cpp
 }
 
@@ -1138,7 +1138,7 @@ extern s32 D_0035ece0;
 extern s32 D_003718d0[];
 void Tz__MenuCommon__SetOneInter(s32);
 void Tz__MenuSound__SetPause(s32);
-void func_00287910(s32, s32, s32);
+void Tz__MenuBase__Init(s32, s32, s32);
 u32 func_00103570(void);
 void Tz__MenuCursor__Init(u32, s32);
 void Tz__MenuSound__SetCommonSE(s32);
@@ -1174,7 +1174,7 @@ void func_0028d5d0(u8*);
 s32 func_0028d6e8(u8*);
 union GPi { u8* p; s32 i; };
 extern GPi D_0035f480u asm("D_0035f480");
-s32 func_0028f930(s32 k);  // 0028f930: moved to src/anon/unit_0028f1e0.cpp
+s32 Tz__SelHist__isExist(s32 k);  // 0028f930: moved to src/anon/unit_0028f1e0.cpp
 struct E16c { s8 id; u8 pad[3]; u16 a, b; u8 pad2[2]; u16 c, d; u8 pad3[2]; };
 u8* func_00294000(s32);
 s32 func_002941d8(E16c*);
@@ -1750,7 +1750,7 @@ void Tz__JmSynthe__GetMixData(void);  // 0x002a75c0: definition moved into src/a
 extern u32* D_0035f610;
 s32 Tz__JmNewInfo__isCharaNew(s32);
 u8* func_00294000(s32);
-s32 func_002aa098(s32 id);  // 0x002aa098: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmNewInfo__isWorldCharaNew(s32 id);  // 0x002aa098: definition moved into src/anon/unit_002a99c8.cpp
 }
 
 }

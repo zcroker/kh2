@@ -61,7 +61,7 @@ void __fixunssfsi(f32);
 void func_00325498(Obj325498* p);  // 0x00325498: definition moved into src/anon/unit_00324808.cpp
 
 extern Obj287f30* D_0035f324;
-void func_00287f30(void);  // 0x00287f30: definition moved into src/anon/unit_00286d28.cpp
+void Tz__MenuBase__SavePadExit(void);  // 0x00287f30: definition moved into src/anon/unit_00286d28.cpp
 
 }
 

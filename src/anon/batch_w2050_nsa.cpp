@@ -55,7 +55,7 @@ s32 func_00281be0(void);
 s32 func_00139d78(s32);
 void func_0028d8c0(s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_001b1e70(void);
-s32 func_00293148(s32);
+s32 Tz__UnitLoad__GetAddr(s32);
 void YI__IMAGE__Init(u8*, s32);
 void dk__Sprite__create(u8*, s32, s32, u8*, s32, s32);
 s32 func_0023aa98(s32);

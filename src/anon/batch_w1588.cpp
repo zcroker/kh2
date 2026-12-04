@@ -4,7 +4,7 @@ s32 func_00289310(void);
 void Tz__JmMiniGame__UpdateNewMark(void);
 void Tz__JmMiniGame__UpdateList(void);
 void Tz__JmQuest__UpdateNewMark(void);
-void func_002a95a8(void);
+void Tz__JmQuest__UpdateList(void);
 void func_00106420(void*);
 void* func_00103570(void);
 void* func_001063c0(u32, void*);
@@ -20,11 +20,11 @@ extern s32 D_003616e0;
 extern u32 D_01e2a400[];
 extern s8 D_003743c0[];
 
-void func_002a82f8(void);  // 0x002a82f8: definition moved into src/anon/unit_002a7308.cpp
+void Tz__JmMiniGame__DrawUpdate(void);  // 0x002a82f8: definition moved into src/anon/unit_002a7308.cpp
 
-void func_002a9570(void);  // 0x002a9570: definition moved into src/anon/unit_002a92a0.cpp
+void Tz__JmQuest__DrawUpdate(void);  // 0x002a9570: definition moved into src/anon/unit_002a92a0.cpp
 
-void func_0029edf8(void);  // 0x0029edf8: definition moved into src/anon/unit_0029d008.cpp
+void Tz__JmAnsem__Exit(void);  // 0x0029edf8: definition moved into src/anon/unit_0029d008.cpp
 
 void Tz__JmAnsem__Init(void);  // 0x0029edb8: definition moved into src/anon/unit_0029d008.cpp
 

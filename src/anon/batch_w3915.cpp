@@ -33,7 +33,7 @@ extern s32 D_0035f3d4;
 extern s8 D_0035f5a0;
 extern Cnt* D_0035f598;
 
-void func_002986e0(void);  // 0x002986e0: definition moved into src/anon/unit_002982f0.cpp
+void Tz__JmAlbum__PhotoSetup(void);  // 0x002986e0: definition moved into src/anon/unit_002982f0.cpp
 }
 
 extern "C" {
@@ -52,7 +52,7 @@ void func_00288d80_b(void*, s32, s32, s32, u8*, s32, Ent36*, u8*) asm("Tz__Selec
 u8* func_002891b8_b(void*, s32) asm("func_002891b8");
 s32 func_0023aa98(u8*);
 s32 func_0023aa78(u8*);
-s32 func_0028dd90(s32);
+s32 Tz__MenuUtil__GetAlignType(s32);
 s32 func_0028ddd8(s32);
 s32 func_002892f8(void*);
 void func_00138c68(u8*, s32, s32);

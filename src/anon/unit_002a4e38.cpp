@@ -6,8 +6,8 @@ u8* jm_parent(void) asm("_ZN2Tz6Jiminy9GetParentEv");
 u8* jm_seqtbl(void) asm("_ZN2Tz6Jiminy9GetSeqTblEv");
 u8* jm_scrbar(void) asm("_ZN2Tz6Jiminy15GetScrBarSeqTblEv");
 void Tz__JmBattle__GetEnableLimit(void) asm("Tz__JmBattle__GetEnableLimit");
-s32 func_0028f930(s32) asm("func_0028f930");
-void func_0028f4d8(s32, s32, s32) asm("func_0028f4d8");
+s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
+void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 void Tz__Jiminy__CreateCover(void) asm("Tz__Jiminy__CreateCover");
 void pz_cfo(void*, s32, s32, s32, s32, s32, s32, s32) asm("_ZN2Tz5Pause16CreateFadeObjectEz");
 void obj_xyoff(void*) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
@@ -18,7 +18,7 @@ s32 yi_y(void*) asm("_ZN2YI8SEQUENCE9GetParamYEv");
 void* lay_get(s32) asm("_ZN2Tz6Layout9getLayoutEv");
 s32 yi_unit(void*, s32) asm("_ZN2YI6LAYOUT15GetSequenceUnitEi");
 s32 yi_img(void*, s32) asm("_ZN2YI12IMAGE_FREEZE8GetImageEi");
-void func_0028bae0(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("func_0028bae0");
+void Tz__ScrollBar__Create(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void sel_set(s32) asm("_ZN2Tz8Selector8SetStateEi");
 s32 mb_mode(void) asm("_ZN2Tz8MenuBase7GetModeEv");
 s32 jm_curpos(s32) asm("_ZN2Tz6Jiminy9GetCurPosEi");
@@ -40,11 +40,11 @@ void set_off(Obj*, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii");
 void mc_create(Obj*, s32, s32, s32, s32, s32, s32, s32, s32) asm("_ZN2Tz10MenuCursor6CreateEz");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
-void func_0028afd0(s32, s32) asm("func_0028afd0");
+void Tz__Select__SetSelectTop(s32, s32) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
 void func_0028b248(s32, s32) asm("func_0028b248");
-void func_002a5df0(void) asm("func_002a5df0");
-void func_002a65d0(void) asm("func_002a65d0");
+void Tz__JmBattle__UpdateTopList(void) asm("Tz__JmBattle__UpdateTopList");
+void Tz__JmBattle__UpdateNewMark(void) asm("Tz__JmBattle__UpdateNewMark");
 void func_002a65a0(void) asm("func_002a65a0");
 extern u8* D_0035f5ec asm("D_0035f5ec");
 extern Obj* D_0035f5f0 asm("D_0035f5f0");
@@ -55,12 +55,12 @@ extern Obj* D_0035f5f0 asm("D_0035f5f0");
 // variable takes the fresh value for the scroll bar at the end. The row offset is `i * cr` and the fade object
 // `base + i` (the loop pass makes the stepping registers). The cursor address is taken at the top of the row
 // and again after the item is done: the first one only fixes the order in which the stepping registers are set up.
-void func_002a4e38(void) asm("func_002a4e38");
-void func_002a4e38(void) {
+void Tz__JmBattle__SetupTop(void) asm("Tz__JmBattle__SetupTop");
+void Tz__JmBattle__SetupTop(void) {
     u8* par = jm_parent();
     u8* seq = jm_seqtbl();
     Tz__JmBattle__GetEnableLimit();
-    if (!func_0028f930(0)) func_0028f4d8(0, -1, 0);
+    if (!Tz__SelHist__isExist(0)) Tz__SelHist__Create(0, -1, 0);
     s16 h[2][4];
     s32 i;
     s32 cr, cnt, x, y;
@@ -108,7 +108,7 @@ void func_002a4e38(void) {
     s32 num = *(s8*)D_0035f5ec;
     Tz__Select__SetCurrent(D_0035f200, jm_curpos(mb_mode()), 0, -1, -1);
     Tz__Select__SetSelectMax(D_0035f200, num);
-    func_0028afd0(D_0035f200, jm_curtop(mb_mode()));
+    Tz__Select__SetSelectTop(D_0035f200, jm_curtop(mb_mode()));
     if (num >= 2) {
         Tz__Select__SetPageMode(D_0035f200, 1);
         func_0028b248(D_0035f200, 10);
@@ -117,9 +117,9 @@ void func_002a4e38(void) {
     if (num > 10) cnt = num; else cnt = 10;
     s32 u = yi_unit(lay_get(D_0035f210), D_0035f14c);
     s32 im = yi_img(((Lay*)lay_get(D_0035f210))->img, D_0035f148);
-    func_0028bae0(D_0035f214, n, u, im, jm_scrbar(), cnt, 10, seq2, 0);
-    func_002a5df0();
-    func_002a65d0();
+    Tz__ScrollBar__Create(D_0035f214, n, u, im, jm_scrbar(), cnt, 10, seq2, 0);
+    Tz__JmBattle__UpdateTopList();
+    Tz__JmBattle__UpdateNewMark();
     func_002a65a0();
     jm_hidel(1);
     sel_set(0);

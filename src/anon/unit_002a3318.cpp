@@ -38,11 +38,11 @@ s32 func_002954e0(s32) asm("func_002954e0");
 void* func_00192048(u32) asm("func_00192048");
 void* Tz__MenuUtil__MakeQuestionStr(u32, void*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 s32 func_002a43f0(void) asm("func_002a43f0");
-void func_002a3648(void) asm("func_002a3648");
-void func_002a3950(void) asm("func_002a3950");
+void Tz__JmTreasure__UpdateGraList(void) asm("Tz__JmTreasure__UpdateGraList");
+void Tz__JmTreasure__UpdateItemMess(void) asm("Tz__JmTreasure__UpdateItemMess");
 /*TARGET 002a3318*/
-void func_002a3318(void) asm("func_002a3318");
-void func_002a3318(void) {
+void Tz__JmTreasure__UpdateList(void) asm("Tz__JmTreasure__UpdateList");
+void Tz__JmTreasure__UpdateList(void) {
     s32 i, k, sum;
     u32 t;
     u8* o;
@@ -96,8 +96,8 @@ void func_002a3318(void) {
             k = j;
         }
     }
-    func_002a3648();
-    func_002a3950();
+    Tz__JmTreasure__UpdateGraList();
+    Tz__JmTreasure__UpdateItemMess();
 }
 }  // namespace n002a3318
 

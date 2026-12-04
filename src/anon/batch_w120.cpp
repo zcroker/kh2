@@ -37,18 +37,18 @@ s32 func_00276358(void);
 void Tz__Jiminy__SetParentSeqNum(s32, s32);
 void Tz__Jiminy__LoadData(s32);  // state_dispatch_0_1_2
 void func_002925c0(void);
-void func_002995e8(void);
+void Tz__JmCollection__Setup(void);
 s32 func_00289310(u32);
 s32 func_00276398(void);  // state_is_150
 void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
-s32 func_00287df0(s32, s32, s32, s32, s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 s32 func_00242848(s32);
 void func_00287da0(void);
 s32 func_00288040(void);
 void func_00288018(void);  // global_zero_4dwords
 void Tz__SelHist__FadeOut(s32);  // record884_refresh_by_index
-void func_002a6a10(void);
+void Tz__JmSynthe__FadeOutAll(void);
 void Tz__Jiminy__FadeOutHelp(void);
 void func_00287c00(s32);
 void func_00287cc0(s32);
@@ -69,7 +69,7 @@ void Tz__CmParty__SetupPartyObj(void);
 s32 func_00287dc0(void);
 s32 Tz__CmParty__isExistList(void);
 s32 func_00139d78(s32);
-s32 func_0028f930(s32);
+s32 Tz__SelHist__isExist(s32);
 void func_0026cc30(void);
 void func_0028b1e8(u32, s32);
 void func_0028f7e8(s32);
@@ -95,9 +95,9 @@ s32 func_002a6718(void);
 void func_002a67a8(void);
 void func_002a4df8(void);
 void func_002766b0(s32);
-void func_002a5590(void);
-void func_002a6878(void);
-void func_002a4df0(void);
+void Tz__JmBattle__SetupInfo(void);
+void Tz__JmBattle__SelCheck(void);
+void Tz__JmBattle__FadeOutAll(void);
 
 void Tz__JmBattle__CtrlTop(void);  // 0x002a52b0: definition moved into src/anon/unit_002a52b0.cpp
 
@@ -105,15 +105,15 @@ void Tz__JmBattle__CtrlTop(void);  // 0x002a52b0: definition moved into src/anon
 struct SelState { u32 f0; s8 cur; };
 extern SelState* D_0035f5ac;
 s32 func_00287c10(void);
-void func_0029aac0(s32);
-void func_0029b698(void);
-void func_0029ecf0(void);
+void Tz__JmDic__LeaveAll(s32);
+void Tz__JmDic__SetupCharaSel(void);
+void Tz__JmDic__SelCheck(void);
 void func_0029aa30(void);
 s8 Tz__JmDic__GetCur2World(s32);
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32);
 void func_0028fb28(s32, s32);
 
-void func_0029b378(void);  // 0x0029b378: definition moved into src/anon/unit_0029b378.cpp
+void Tz__JmDic__CtrlWorldSel(void);  // 0x0029b378: definition moved into src/anon/unit_0029b378.cpp
 
 
 extern u32 D_0035f64c;

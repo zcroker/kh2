@@ -15,7 +15,7 @@ extern "C" u32 func_0016e920(...);
 extern "C" u32 YS__OBJENTRY__make_mdlx_path(...);
 extern "C" void YS__CACHE_BUFF__remove_by_name(...);
 extern "C" void YS__OBJENTRY__ReadRequest(...);
-extern "C" void func_00293cb8(...);
+extern "C" void Tz__JMData__MakeFname(...);
 extern "C" u32 func_002926a8(...);
 extern u8 D_0035f4b8 asm("D_0035f4b8");
 

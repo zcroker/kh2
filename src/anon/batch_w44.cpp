@@ -84,7 +84,7 @@ void func_00139570(void*);
 u8* func_00103eb0(void);
 s32 TASK_MANAGER__hasTask(void*, void*);  // list_contains_id
 void func_00292608(void);
-void func_002933b8(void);
+void Tz__ChgWeapon__LoadWeaponThread(void);
 s32 YS__CACHE_BUFF__IsFlushing(void);
 s32 func_0023f900(void*);
 void func_0023fad0(void*);
@@ -228,7 +228,7 @@ extern u8 D_0035f4b8;
 // 00292630: moved to src/anon/unit_00292620.cpp
 
 extern s16* D_0035f4e8;
-s32 func_00293668(void);  // 0x00293668: definition moved into src/anon/unit_00292e60.cpp
+s32 Tz__ChgWeapon__isExist(void);  // 0x00293668: definition moved into src/anon/unit_00292e60.cpp
 
 extern u8 D_0035f5e0;
 extern u8 D_0035f5e1;

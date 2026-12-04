@@ -67,7 +67,7 @@ u8* func_001058e8(void);
 void Tz__MenuUtil__GetLaySeq(u32, void*, void*);
 void OvlShop__ItemShop__SetupConfirm(void);
 void func_00240be0(void);
-void func_0028f4d8(u32, u32, u32);
+void Tz__SelHist__Create(u32, u32, u32);
 void func_002908f0(void*);
 u8* func_002766d0(s32);
 void func_0028dac8(void*, u32);

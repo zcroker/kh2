@@ -21,5 +21,5 @@ void func_00138c10(Ent *, s32);
 static inline __attribute__((always_inline)) Ent* at(Seq* b, s32 sz, s32 i) { return (Ent*)((u8*)b + i*sz + 0xa998); }
 static inline __attribute__((always_inline)) Ent* at2(Seq* b, s32 i, s32 sz) { return (Ent*)((u8*)b + i*sz + 0xa998); }
 
-void func_002a65d0(void);  // 0x002a65d0: definition moved into src/anon/unit_002a5a90.cpp
+void Tz__JmBattle__UpdateNewMark(void);  // 0x002a65d0: definition moved into src/anon/unit_002a5a90.cpp
 }

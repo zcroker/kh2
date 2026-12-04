@@ -10,15 +10,15 @@ void Tz__CmCustom__DrawUpdate(s32, s32, s32);
 void Tz__CmAbility__DrawUpdate(s32, s32, s32);
 void func_0027d598(s32, s32, s32);
 s32 func_00287cd0(void);
-void func_00289038(s32, s32, s32, s32, s32, s32, s32);
+void Tz__Select__SetSeqNum(s32, s32, s32, s32, s32, s32, s32);
 void func_002890e0(s32, s32, s32, s32, s32);
 void* func_002891d0(s32);
 s32 func_002891e8(s32);
 s32 func_00289310(s32);
 s32 func_00289358(s32);
 void Tz__MenuCursor__SetParent(s32, void*);
-s32 func_0028d008(s32);
-void func_0028d660(s32, void*);
+s32 Tz__MenuCursor__isExist(s32);
+void Tz__LightCur__setParent(s32, void*);
 s32 func_0028d6e8(s32);
 extern s32 D_0035f050;
 
@@ -42,7 +42,7 @@ void func_00287c30(void);
 void func_00287c90(s32);
 void func_00287cc0(s32);
 void func_00287da0(void);
-s32 func_00287df0(s32, s32, s32, s32, s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 void func_00287f90(s32);
 void func_00288018(void);
 s32 func_00288040(void);
@@ -56,7 +56,7 @@ s32 func_00292630(void);
 void Tz__UnitLoad__Init(s32);
 void Tz__UnitLoad__Exit(void);
 void func_00292870(void);
-void func_002995e8(void);
+void Tz__JmCollection__Setup(void);
 void Tz__JmTreasure__SetupPieceInfo(void);
 void func_002aece8(void);
 void func_002aecf0(s32);
@@ -114,7 +114,7 @@ s32 func_002ae0c0(s32);
 s32 func_002aa668(s32, s32);
 s32 func_002aa788(s32, s32);
 s32 Tz__JmComplete__isAlbumComp(s32);
-s32 func_002a4380(s32);
+s32 Tz__JmTreasure__isNoneTreasureWorld(s32);
 s32 Tz__JmNewInfo__isTreasureNew(s32);
 s32 func_002ab620(s32);
 s32 Tz__JmComplete__isTreasureComp(s32);
@@ -138,6 +138,6 @@ extern s32 D_00374750;
 extern s32 D_00374754;
 extern u16 D_00374758[];
 
-void func_00295d28(void);  // 0x00295d28: definition moved into src/anon/unit_00295d28.cpp
+void Tz__JmReport__SetupSelMess(void);  // 0x00295d28: definition moved into src/anon/unit_00295d28.cpp
 
 }

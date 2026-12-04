@@ -16,7 +16,7 @@ u8* func_00281f20(s32);
 s32 func_00287bc0(void);
 s32 func_0028b040(s32);
 void func_00291068(s32, s32, u16, u8*, s32, s32);
-void func_00291110(s32, s32, s32, u16, u8*, s32, s32);
+void Tz__ItemStat__CreateEquip(s32, s32, s32, u16, u8*, s32, s32);
 void func_00291358(s32);
 extern s32 D_0035f010;
 extern s32 D_0035f018;

@@ -185,7 +185,7 @@ u32 func_00288400(u32 a0) {
     }
 
     D_0035f328 = 1;
-    func_00288478(a0);
+    Tz__MenuBasic__MenuThread(a0);
     D_0035f328 = 0;
     return 0;
 }
@@ -216,8 +216,8 @@ extern s16 D_0035f32e asm("D_0035f32e");
 extern u8 D_0035f330 asm("D_0035f330");
 extern u8 D_0035f3a8 asm("D_0035f3a8");
 /*TARGET 00288478*/
-void func_00288478(void* ctx) asm("func_00288478");
-void func_00288478(void* ctx) {
+void Tz__MenuBasic__MenuThread(void* ctx) asm("Tz__MenuBasic__MenuThread");
+void Tz__MenuBasic__MenuThread(void* ctx) {
     func_002883f8(ctx);
     func_00102448(ctx, 1);
     s32 id = func_00103398(D_0035f32a);
@@ -321,8 +321,8 @@ extern void* D_0035f33c asm("D_0035f33c");
 extern void* D_0035f340 asm("D_0035f340");
 extern void (*D_0035f344)() asm("D_0035f344");
 /*TARGET 00288670*/
-void func_00288670(void (*cb)()) asm("func_00288670");
-void func_00288670(void (*cb)()) {
+void Tz__MenuBasic__StartFade(void (*cb)()) asm("Tz__MenuBasic__StartFade");
+void Tz__MenuBasic__StartFade(void (*cb)()) {
     if (isPause()) {
         StartFade(cb);
         return;

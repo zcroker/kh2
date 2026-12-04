@@ -28,7 +28,7 @@ u32 func_0026ae20(s32, u32);
 u32 func_0026aea8(s32, u32);
 u32 func_0026af30(s32, u32);
 s32 func_00257070(s32);
-void func_00281058(u32, s32);
+void Tz__PartyInfo__Reload(u32, s32);
 void func_0026ab18(u32 a0);  // 0x0026ab18: definition moved into src/anon/unit_0026a900.cpp
 extern u32 D_0035f654;
 s32 Tz__MenuUtil__SprtIsLoop(u32);

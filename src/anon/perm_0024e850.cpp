@@ -47,7 +47,7 @@ u8 *func_0023ee30(s32);
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8 *);
 void YI__LAYOUT__LAYOUT(u8 *);
 void Tz__MenuUtil__CreateLay(u8 *, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_00288ce0(u32, s32, s32, s32, s32);
+void Tz__Select__Set(u32, s32, s32, s32, s32);
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32);
 s32 func_002891e8(u32) asm("_ZN2Tz6Select10GetCurrentEv");
 void ttmy_pop_cursor_pos(void);

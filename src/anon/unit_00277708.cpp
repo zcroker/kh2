@@ -82,7 +82,7 @@ s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287c10(void) asm("func_00287c10");
 s32 func_00256ef0(void) asm("func_00256ef0");
 s32 func_0027a1c8(void) asm("func_0027a1c8");
-s32 func_0028f930(s32) asm("func_0028f930");
+s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 s32 func_00257970(void) asm("func_00257970");
 s32 func_00289310(s32) asm("func_00289310");
 void func_00287f90(s32) asm("func_00287f90");
@@ -106,7 +106,7 @@ void Tz__CmAbility__UpdateHelpMess(void) asm("Tz__CmAbility__UpdateHelpMess");
 void func_00287c90(s32) asm("func_00287c90");
 s32 func_0028afa8(s32) asm("func_0028afa8");
 void Tz__CmAbility__SelCheck(void) asm("Tz__CmAbility__SelCheck");
-s32 func_00287df0(s32, s32, s32, void (*)(void), s32) asm("func_00287df0");
+s32 Tz__MenuBase__PadSE(s32, s32, s32, void (*)(void), s32) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(s32) asm("func_00242848");
 void func_00287da0(void) asm("func_00287da0");
 void Tz__CMenuHelp__FadeOut(void) asm("Tz__CMenuHelp__FadeOut");
@@ -137,7 +137,7 @@ void Tz__CmAbility__CtrlSel(void)
         s32 h2 = 0;
         s32 m = func_00287c10();
         if (m == 0) h2 = func_00256ef0();
-        if (func_0027a1c8() || h2 || (m < 2u && func_0028f930(0)) || func_00257970()) {
+        if (func_0027a1c8() || h2 || (m < 2u && Tz__SelHist__isExist(0)) || func_00257970()) {
             if (r != -1 || func_00289310(D_0035f01c)) {
                 func_00287f90(0);
                 func_0027a180();
@@ -171,7 +171,7 @@ void Tz__CmAbility__CtrlSel(void)
         func_00287c90(1);
     }
     s32 n = func_0028afa8(D_0035f01c);
-    if (func_00242848(func_00287df0(r, func_00289310(D_0035f01c), 1, Tz__CmAbility__SelCheck, 1)) == 0) {
+    if (func_00242848(Tz__MenuBase__PadSE(r, func_00289310(D_0035f01c), 1, Tz__CmAbility__SelCheck, 1)) == 0) {
         switch (r) {
         case -4:
             func_00287da0();
@@ -257,8 +257,8 @@ extern W1713Save* D_0035f230 asm("D_0035f230");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s16 D_01e21ee0[2][4] asm("D_01e21ee0");
 W1713Menu* func_00257770(void) asm("func_00257770");
-s32 func_0028f930(s32) asm("func_0028f930");
-void func_0028f4d8(s32, s32, s32) asm("func_0028f4d8");
+s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
+void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 void func_0028d980(void*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 s32 func_002570a0(s32) asm("func_002570a0");
@@ -280,7 +280,7 @@ s32 func_0023c4b8(W1713Tex*, s32) asm("func_0023c4b8");
 s32 func_00236ca8(s32, s32) asm("func_00236ca8");
 void func_00257708(s32) asm("func_00257708");
 s32 func_002570f0(void) asm("func_002570f0");
-void func_0028bae0(s32, s32, s32, s32, s32, s32, s32, W1713Menu*, s32) asm("func_0028bae0");
+void Tz__ScrollBar__Create(s32, s32, s32, s32, s32, s32, s32, W1713Menu*, s32) asm("Tz__ScrollBar__Create");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 void Tz__CmAbility__AdjustInitCurPos(void) asm("Tz__CmAbility__AdjustInitCurPos");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
@@ -320,11 +320,11 @@ void Tz__CmAbility__SetupSel(void) {
     s32 slot;
     s32 val;      /* selected count, then menu flags, then the second sound id */
 
-    if (func_0028f930(0) == 0) {
-        func_0028f4d8(0, -1, 0);
+    if (Tz__SelHist__isExist(0) == 0) {
+        Tz__SelHist__Create(0, -1, 0);
     }
-    if (func_0028f930(1) == 0) {
-        func_0028f4d8(1, -1, 0);
+    if (Tz__SelHist__isExist(1) == 0) {
+        Tz__SelHist__Create(1, -1, 0);
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
@@ -388,7 +388,7 @@ void Tz__CmAbility__SetupSel(void) {
         func_00257708(1);
         val = n;
     }
-    func_0028bae0(D_0035f04c, base, a, b, func_002570f0(), val, n, menu, 0);
+    Tz__ScrollBar__Create(D_0035f04c, base, a, b, func_002570f0(), val, n, menu, 0);
     n = D_0035f230->count;
     if (n == 0) n = 1;
     Tz__Select__SetSelectMax(D_0035f01c, n);
@@ -435,7 +435,7 @@ u8* func_00257770(void) asm("func_00257770");
 s32 func_00289380(s32) asm("func_00289380");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287c10(void) asm("func_00287c10");
-s32 func_0028f930(s32) asm("func_0028f930");
+s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 s32 func_00256ef0(void) asm("func_00256ef0");
 s32 func_00257970(void) asm("func_00257970");
 s32 func_0027a908(s32) asm("func_0027a908");
@@ -464,7 +464,7 @@ void func_00256e30(void) asm("func_00256e30");
 void Tz__CmAbility__UpdateHelpMess(void) asm("Tz__CmAbility__UpdateHelpMess");
 void func_00287c90(s32) asm("func_00287c90");
 s32 func_0028afa8(s32) asm("func_0028afa8");
-s32 func_00287df0(s32, s32, s32, void (*)(void), s32) asm("func_00287df0");
+s32 Tz__MenuBase__PadSE(s32, s32, s32, void (*)(void), s32) asm("Tz__MenuBase__PadSE");
 void Tz__CmAbility__SelCheck(void) asm("Tz__CmAbility__SelCheck");
 s32 func_00242848(s32) asm("func_00242848");
 void func_00287da0(void) asm("func_00287da0");
@@ -510,11 +510,11 @@ void Tz__CmAbility__CtrlTop(void) {
             if (m == 15 || m == 16) k = 1;
             else if (m == 2) k = -1;
             else break;
-            c = func_0028f930(k);
+            c = Tz__SelHist__isExist(k);
         } while (0);
         if (m >= 17 && m <= 19) c = c || func_00256ef0();
         s32 ok = c || func_00257970();
-        if (ok || func_0027a908(notA) || (m == 15 && func_0028f930(1)) || (m == 2 && func_0028f930(-1))) {
+        if (ok || func_0027a908(notA) || (m == 15 && Tz__SelHist__isExist(1)) || (m == 2 && Tz__SelHist__isExist(-1))) {
             if (r != -1 || func_00289310(D_0035f01c)) {
                 func_00287f90(0);
                 if (m >= 17 && m <= 19) func_00256ea8();
@@ -557,7 +557,7 @@ void Tz__CmAbility__CtrlTop(void) {
         func_00287c90(1);
     }
     s32 n = func_0028afa8(D_0035f01c);
-    if (func_00242848(func_00287df0(r, func_00289310(D_0035f01c), 1, Tz__CmAbility__SelCheck, 1)) == 0) {
+    if (func_00242848(Tz__MenuBase__PadSE(r, func_00289310(D_0035f01c), 1, Tz__CmAbility__SelCheck, 1)) == 0) {
         switch (r) {
         case -4:
             func_00287da0();

@@ -188,18 +188,18 @@ void func_00275f08(s32 i);  // 0x00275f08: definition moved into src/anon/unit_0
 
 u8* func_00294000(s32);
 u8 func_002941d8(u8*);
-s32 func_00294208(s32 id);  // 0x00294208: definition moved into src/anon/unit_00292e60.cpp
+s32 Tz__JmInfo__GetStoryLog(s32 id);  // 0x00294208: definition moved into src/anon/unit_00292e60.cpp
 
 struct E2953 { s8 id; u8 pad[15]; };
 E2953* Tz__JmWorldSel__GetId2Info(s32 id);  // 0x002953c8: definition moved into src/anon/unit_00292e60.cpp
 
-void func_0029fcb0(void*);
+void Tz__JmAnsem__UpdateTopList(void*);
 void Tz__JmAnsem__UpdateNewMark(void);
 s32 func_0028b038(void*);
 void Tz__ScrollBar__SetPos(void*, s32);
 extern void* D_0035f200;
 extern void* D_0035f214;
-void func_002a0168(void* o, s32 msg);  // 0x002a0168: definition moved into src/anon/unit_0029f938.cpp
+void Tz__JmAnsem__DrawUpdate(void* o, s32 msg);  // 0x002a0168: definition moved into src/anon/unit_0029f938.cpp
 
 struct T2a1 { s16 a; s16 b; s16 c; };
 extern T2a1 D_00374b60[2];

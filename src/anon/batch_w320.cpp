@@ -236,7 +236,7 @@ void func_00138c10(u8*, s32);
 void func_001396b0(u8*);
 void func_0031a260(u8*, s32);
 u8* func_002891d0(u32);
-void func_0028d660(u8*, s32);  // record_set_value_refresh
+void Tz__LightCur__setParent(u8*, s32);  // record_set_value_refresh
 void Tz__CmConfig__UpdateActive(void);  // 0x0027d5d8: definition moved into src/anon/unit_0027d2e8.cpp
 }
 struct Heap2bd310;

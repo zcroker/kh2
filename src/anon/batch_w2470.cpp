@@ -1,9 +1,9 @@
 #include "../common/types.h"
 extern "C" {
 u8* func_00257770(void);
-void func_0028d068(s32, s32);
-s32 func_0028f930(s32);
-void func_0028f4d8(s32, s32, s32);
+void Tz__MenuCursor__SetPri(s32, s32);
+s32 Tz__SelHist__isExist(s32);
+void Tz__SelHist__Create(s32, s32, s32);
 void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32);
 void Tz__Select__SetItem(s32, s32, s32, s32, s32, s32, u16*, u16*);
 u8* func_002891b8(s32, s32);
@@ -22,8 +22,8 @@ s32 func_00236ca8(s32, s32);
 s32 func_00257130(void);
 s32 func_00281f18(s32);
 s32 func_002570f0(void);
-void func_0028bae0(s32, s32, s32, s32, s32, s32, s32, u8*, s32);
-void func_002817d8(s32, s32, s32, s32, s32, s32, s32);
+void Tz__ScrollBar__Create(s32, s32, s32, s32, s32, s32, s32, u8*, s32);
+void Tz__ItemPicDraw__SetData(s32, s32, s32, s32, s32, s32, s32);
 void func_00281e70(u8*);
 void func_002677d8(void);
 s32 func_00257070(s32);
@@ -33,7 +33,7 @@ void Tz__ItemInfo__MakeMsgTbl(s32, s32, s32);
 void Tz__Select__SetSelectMax(s32, s32);
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32);
 s32 func_00257088(s32);
-void func_0028afd0(s32, s32);
+void Tz__Select__SetSelectTop(s32, s32);
 s32 func_0028b040(s32);
 s32 func_00269508(s32);
 s32 func_0028af88(s32);

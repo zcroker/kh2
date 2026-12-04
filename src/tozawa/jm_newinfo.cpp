@@ -6,7 +6,7 @@ extern "C" u32 getSaveRam() asm("_Z10getSaveRamv");
 
 extern "C" void func_00106420(u32);
 extern "C" void func_002a9df0(...);
-extern "C" void func_002aa220(...);
+extern "C" void Tz__JmNewInfo__CheckAnsem(...);
 extern "C" void func_002aa4a8(...);
 extern "C" void func_002aa960(...);
 extern "C" void func_002aabe8(...);

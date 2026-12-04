@@ -52,7 +52,7 @@ extern void* D_0035ed38;
 extern Big* D_0035ed40;
 extern AO* D_0032ba14;
 void func_00288b00(void*);
-void func_00288c20(void*);
+void Tz__Select__Free(void*);
 void func_002b3fb0(void*);
 // Frees the module's globals; the big object's destructor and the array delete are inlined.
 void Tz__HECO__Exit(void);  // 0x002450c8: definition moved into src/anon/unit_00242478.cpp
@@ -88,7 +88,7 @@ s32 func_00192048(u16);
 void func_0028af28(void*, s32);
 s32 func_001041c0(void);
 void func_0028b1b0(void*, s32);
-void func_0027fd38(void);
+void Tz__GumiPause__UpdateSubSelector(void);
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32);
 void func_00287bd0(s32, s32);
 
@@ -110,7 +110,7 @@ extern s32 D_0035f03c;
 extern s32 D_0037327c;
 extern s32 D_00373278;
 Base* func_00257770(void);
-void func_0028f4d8(s32, s32, s32);
+void Tz__SelHist__Create(s32, s32, s32);
 s32 func_00281180(void*, s32);
 s32 func_00281140(void*, s32);
 s32 func_00257100(s32);
@@ -120,8 +120,8 @@ E* func_002891b8(void*, s32);
 void func_00139620(void*);
 void func_001395f8(void*);
 s32 func_00192048(s32);
-s32 func_00285d58(s32);
-s32 func_00285e30(s32);
+s32 Tz__CmNewFlg__isItemNew(s32);
+s32 Tz__CmNewFlg__isItemHist(s32);
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32);
 void func_0028dcc0(void*, void*);
 s32 func_0023aa18(void*);

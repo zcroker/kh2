@@ -167,7 +167,7 @@ extern KV D_00372be0[];
 int Tz__CmComm__GetItemIconMsgId(int k);  // 0x002594b8: definition moved into src/anon/unit_002588e8.cpp
 
 void* memset_(void*, int, u32) asm("func_002fde18");
-void func_00281f90(u8* p);  // 0x00281f90: definition moved into src/anon/unit_00281cf0.cpp
+void Tz__ItemInfo__ItemInfo(u8* p);  // 0x00281f90: definition moved into src/anon/unit_00281cf0.cpp
 
 s8 func_00295228(u32 x);  // 0x00295228: definition moved into src/anon/unit_00292e60.cpp
 

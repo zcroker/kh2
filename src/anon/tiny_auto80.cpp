@@ -701,18 +701,18 @@ u32 func_0027d810(u32, u32, u32, u32);
 extern "C" u32 func_002800d0(u32, u32, u32, u32) asm("_ZN2Tz9GumiPause12UpdateAdviceEv");
 u32 Tz__GumiPause__CreateAdvice(u32, u32, u32, u32);
 u32 func_00280ef8(u32, u32, u32, u32);
-u32 func_00281008(u32, u32, u32, u32);
+u32 Tz__PartyInfo__dtor(u32, u32, u32, u32);
 u32 func_00281238(u32, u32, u32, u32);
 u32 func_00281f40(u32, u32, u32, u32);
-u32 func_00281f48(u32, u32, u32, u32);  // memset_1920
+u32 Tz__ItemInfo__SetItemInfo(u32, u32, u32, u32);  // memset_1920
 u32 func_00281f70(u32, u32, u32, u32);
-u32 func_00281f90(u32, u32, u32, u32);
+u32 Tz__ItemInfo__ItemInfo(u32, u32, u32, u32);
 u32 Tz__CmTutorial__CreateList(u32, u32, u32, u32);
 u32 func_00283900(u32, u32, u32, u32);
-u32 func_00283d00(u32, u32, u32, u32);
-u32 func_00283f50(u32, u32, u32, u32);
+u32 Tz__CmTutorial__GetDrawList(u32, u32, u32, u32);
+u32 Tz__CmTutorial__Setup(u32, u32, u32, u32);
 u32 Tz__Mg2DTron__Mg2DTron(u32, u32, u32, u32);
-u32 func_002878c8(u32, u32, u32, u32);
+u32 Tz__Mg2DTron__Leave(u32, u32, u32, u32);
 u32 func_00287bc0(u32, u32, u32, u32);
 u32 func_00287bd0(u32, u32, u32, u32);
 u32 func_00287c20(u32, u32, u32, u32);  // clear_global_flag_return_m1
@@ -721,8 +721,8 @@ u32 func_00287cc0(u32, u32, u32, u32);
 u32 func_00287dc0(u32, u32, u32, u32);
 u32 func_00288648(u32, u32, u32, u32);
 u32 func_00288b78(u32, u32, u32, u32);
-u32 func_00288be8(u32, u32, u32, u32);
-void func_00288c20(u32, u32, u32, u32);
+u32 Tz__Select__Alloc(u32, u32, u32, u32);
+void Tz__Select__Free(u32, u32, u32, u32);
 u32 func_002891e8(u32, u32, u32, u32);
 u32 func_0028af18(u32, u32, u32, u32);
 u32 func_0028b040(u32, u32, u32, u32);
@@ -735,11 +735,11 @@ u32 func_0028d188(u32, u32, u32, u32);
 u32 func_0028da70(u32, u32, u32, u32);
 u32 func_0028dac8(u32, u32, u32, u32);
 u32 Tz__MenuUtil__GetLaySeq(u32, u32, u32, u32);
-u32 func_0028f4d8(u32, u32, u32, u32);
+u32 Tz__SelHist__Create(u32, u32, u32, u32);
 void func_0028fb68(u32, u32, u32, u32);
 u32 func_002908f0(u32, u32, u32, u32);
 u32 func_00290940(u32, u32, u32, u32);
-u32 func_00290960(u32, u32, u32, u32);
+u32 Tz__MenuFile__buildData(u32, u32, u32, u32);
 u32 func_002925c0(u32, u32, u32, u32);
 u32 func_00292630(u32, u32, u32, u32);
 u32 func_00292998(u32, u32, u32, u32);
@@ -752,7 +752,7 @@ extern "C" u32 func_002941a8(...) asm("_ZN2Tz6JmInfo11isWorldOpenEPKNS_15JmWorld
 u32 Tz__JmWorldSel__GetCur2Idx(u32, u32, u32, u32);
 u32 Tz__JmWorldSel__GetId2Info(u32, u32, u32, u32);
 u32 Tz__JmCollection__Cur2SelNum(u32, u32, u32, u32);
-u32 func_0029e430(u32, u32, u32, u32);
+u32 Tz__JmDic__CrearCharaObj(u32, u32, u32, u32);
 u32 func_002ac678(u32, u32, u32, u32);
 u32 Tz__JmPuzzle__GetImageInfo(u32, u32, u32, u32);  // list_entry_by_index_checked
 u32 OvlShop__ItemShop__SetupConfirm(u32, u32, u32, u32);

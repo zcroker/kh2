@@ -12,8 +12,8 @@ static inline bool chk(Y* y) { bool r = false; if (func_0019c090(y) || chk2(y)) 
 static inline bool nchk(Y* y) { return !chk(y); }
 extern "C" {
 void func_00281f70(u8*, s32, s32);
-void func_00282858(u8*, s32, s32);
-void func_00282b00(u8*, s32, s32);
+void Tz__ItemInfo__MakeStockMsg(u8*, s32, s32);
+void Tz__ItemInfo__MakeEquipMsg(u8*, s32, s32);
 
 // Runs 00281f70, then one of two handlers depending on the flag at +4104.
 // Register pins only (no asm): this in s2 and the call arguments set up before the branch,

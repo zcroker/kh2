@@ -382,13 +382,13 @@ void func_00259020(u32, u32, u32, u32, u32, u16*, s32, s32);
 void func_0028ff00(u8*);
 struct W78Mot { u32 obj; u32 x4; s16 a8; s16 pad; s16 a12; s16 pad2; u16 a16; };
 
-s32 func_002a4990(s32);
+s32 Tz__JmTreasure__Cur2WorldId(s32);
 s32 func_002a4430(void);
 s32 func_002a43f0(void);
 void func_002ac8e0(s32);
 void func_002ab728(s32);
 void func_002abac8(s32);
-void func_002a3318(void);
+void Tz__JmTreasure__UpdateList(void);
 extern u8* D_0035f5e4;
 struct W78Slot8 { u8 a, b, on, done; u8 pad[4]; };
 struct W78Tbl { u8 pad[4096]; W78Slot8 e[1]; };

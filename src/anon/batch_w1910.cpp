@@ -18,7 +18,7 @@ void Tz__Select__SetCurrent(s32, s32, s32, s32, s32);
 
 static inline void setf8(u8* p) { *(u32*)(p + 184) |= 8; }
 static inline void set432(u8* p, s32 v) { *(s32*)(p + 432) = v; }
-void func_00280a50(void);  // 0x00280a50: definition moved into src/anon/unit_0027f2b0.cpp
+void Tz__GumiGameOver__Setup(void);  // 0x00280a50: definition moved into src/anon/unit_0027f2b0.cpp
 
 }
 
@@ -43,7 +43,7 @@ u8 Tz__Jiminy__AreaWorld2JmWorld(u8);
 void Tz__JmTreasure__SortList(void);
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32);
 s32 func_002ac800(s32);
-void func_002a2de8(void);  // 0x002a2de8: definition moved into src/anon/unit_002a1d38.cpp
+void Tz__JmTreasure__GetPieceList(void);  // 0x002a2de8: definition moved into src/anon/unit_002a1d38.cpp
 }
 }
 

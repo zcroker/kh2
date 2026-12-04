@@ -1,4 +1,4 @@
-// func_0029c5c8: register pins + empty asm (live-range keepers); see asm_review.tsv.
+// Tz__JmDic__CtrlZoom: register pins + empty asm (live-range keepers); see asm_review.tsv.
 #include "../common/types.h"
 extern "C" {
 struct S29c { u8 p0[5]; s8 b5; };
@@ -8,9 +8,9 @@ s32 func_00289380(s32);
 s32 func_00287cd0(void);
 s32 func_00287bc0(void);
 s32 func_0029e2f8(s32);
-void func_0029e4c8(s32);
+void Tz__JmDic__CreateCharaObj(s32);
 s32 func_00292630(void);
-void func_0029e430(void);
+void Tz__JmDic__CrearCharaObj(void);
 void func_00287c30(void);
 void func_0028af18(s32, s32);
 void func_0028af28(s32, s32);
@@ -31,10 +31,10 @@ void func_00242618(s32, s32);
 void func_0029e050(void);
 void func_0029e258(s32);
 void func_00287c00(s32);
-void func_0029e808(s32);
+void Tz__JmDic__ZoomYrot(s32);
 s32 func_00288040(void);
 void func_00288018(void);
-void func_0029c5c8(void);  // 0x0029c5c8: definition moved into src/anon/unit_0029ba88.cpp
+void Tz__JmDic__CtrlZoom(void);  // 0x0029c5c8: definition moved into src/anon/unit_0029ba88.cpp
 }
 
 // func_0020e198: empty asm keeps the shifted value live so the srl is not tied to a1; see asm_review.tsv.

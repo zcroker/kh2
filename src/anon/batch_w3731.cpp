@@ -26,16 +26,16 @@ void func_002aed60(void);
 void Tz__JmTreasure__Setup(void);
 void Tz__JmQuest__Setup(void);
 void Tz__JmMiniGame__Setup(void);
-void func_002a4e38(void);
+void Tz__JmBattle__SetupTop(void);
 void Tz__JmSynthe__Setup(void);
-void func_002a0908(s32);
+void Tz__JmDiagram__Setup(s32);
 void func_0029a368(void);
 s32 func_00289310(s32);
 s32 func_00276398(void);
 void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
 void Tz__JmCollection__SelCheck(void);
-s32 func_00287df0(s32, s32, s32, void (*)(void), s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, void (*)(void), s32);
 s32 func_00242848(s32);
 void func_00287da0(void);
 void func_00276150(s32, s32*, s32*);
@@ -48,5 +48,5 @@ void func_00275dd0(void);
 void func_002765e8(s32, s32, s32);
 s32 func_00288040(void);
 void func_00288018(void);
-void func_00299e70(void);  // 0x00299e70: definition moved into src/anon/unit_00299920.cpp
+void Tz__JmCollection__Control(void);  // 0x00299e70: definition moved into src/anon/unit_00299920.cpp
 }

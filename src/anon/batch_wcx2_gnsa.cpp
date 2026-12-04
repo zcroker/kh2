@@ -2,7 +2,7 @@
 extern "C" {
 u32 func_00257770();
 u32 func_00139d78(u32);
-void func_0028f4d8(s32, s32, s32);
+void Tz__SelHist__Create(s32, s32, s32);
 u32 func_00257070(s32);
 void func_00266df8(u32);
 void func_0028d8c0(u32, s32, u32, u32, u32, u32, s32, s32);

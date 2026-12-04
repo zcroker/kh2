@@ -137,8 +137,8 @@ void Tz__JmQuest__Init(void)
 // 002a8a00 (was src/anon/auto80_199_queue.cpp)
 namespace n002a8a00 {
 /*TARGET 002a8a00*/
-void func_002a8a00(void) asm("_Z13func_002a8a00v");
-void func_002a8a00(void) {
+void Tz__JmQuest__Exit(void) asm("_Z17Tz__JmQuest__Exitv");
+void Tz__JmQuest__Exit(void) {
     u32 s0;
     u32 s1;
 
@@ -175,8 +175,8 @@ L_done:
 // 002a8a80 (was src/anon/misc_2.cpp)
 namespace n002a8a80 {
 /*TARGET 002a8a80*/
-void func_002a8a80(void* self) asm("_Z13func_002a8a80Pv");
-void func_002a8a80(void* self) {}
+void Tz__JmQuest__FadeOutAll(void* self) asm("_Z23Tz__JmQuest__FadeOutAllPv");
+void Tz__JmQuest__FadeOutAll(void* self) {}
 }  // namespace n002a8a80
 
 // 002a8a88 (was src/anon/tiny_auto80_queue.cpp)

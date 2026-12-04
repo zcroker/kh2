@@ -138,22 +138,22 @@ extern s8* D_0035f5ac;
 extern char* D_0035f5c8;
 extern char* D_0035f5cc;
 u32 func_00293de8(s32);
-void func_00293cb8(char*, s32, u32);
+void Tz__JMData__MakeFname(char*, s32, u32);
 char* func_002ff918(char*, const char*);
-void func_002931a8(char*);
+void Tz__UnitLoad__SetFname(char*);
 void func_0029dd00(void);  // 0x0029dd00: definition moved into src/anon/unit_0029d008.cpp
 
 extern s8* D_0035f5ec;
 u32 func_002a6368(s32);
 s32 func_002944d0(u32);
-s32 func_002a6290(void);  // 0x002a6290: definition moved into src/anon/unit_002a5a90.cpp
+s32 Tz__JmBattle__GetEnableCnt(void);  // 0x002a6290: definition moved into src/anon/unit_002a5a90.cpp
 
 extern u32 D_0035f200, D_0035f214;
 u32 func_0028b038(u32);
 void Tz__ScrollBar__SetPos(u32, u32);
-void func_002a5df0(void);
-void func_002a65d0(void);
-void func_002a6308(u32, s32 m);  // 0x002a6308: definition moved into src/anon/unit_002a5a90.cpp
+void Tz__JmBattle__UpdateTopList(void);
+void Tz__JmBattle__UpdateNewMark(void);
+void Tz__JmBattle__DrawUpdate(u32, s32 m);  // 0x002a6308: definition moved into src/anon/unit_002a5a90.cpp
 
 extern u8* D_0035f654;
 extern u32 D_0035f650;

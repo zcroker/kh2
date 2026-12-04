@@ -32,7 +32,7 @@ extern s32 D_0035ed20; extern s32 D_0035ed24; extern s32 D_0035ed28; extern s32 
 extern s32 D_0035ed30; extern void* D_0035ed34; extern s32 D_0035ed38; extern s8 D_0035ed3c;
 extern s32 D_0035ed40; extern s8 D_0035ed44;
 void func_00287b18(s32, s32);
-s32 func_00288be8(s32);
+s32 Tz__Select__Alloc(s32);
 void func_002889f0(s32, s32, s32);
 void func_00288f48(s32, s32, s32, s32, s32);
 void func_002b3df8(s32);

@@ -18,8 +18,8 @@ s32 func_002954e0(s32);
 void* func_00192048(u32);
 void* Tz__MenuUtil__MakeQuestionStr(u32, void*, s32);
 s32 func_002a43f0(void);
-void func_002a3648(void);
-void func_002a3950(void);
+void Tz__JmTreasure__UpdateGraList(void);
+void Tz__JmTreasure__UpdateItemMess(void);
 
-void func_002a3318(void);  // 0x002a3318: definition moved into src/anon/unit_002a3318.cpp
+void Tz__JmTreasure__UpdateList(void);  // 0x002a3318: definition moved into src/anon/unit_002a3318.cpp
 }

@@ -62,8 +62,8 @@ s32 func_00287bc0(void);
 void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32);
 void func_0028d980(u8*, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_0028dcc0(u8*, u8*);
-void func_0028f4d8(s32, s32, s32);
-s32 func_0028f930(s32);
+void Tz__SelHist__Create(s32, s32, s32);
+s32 Tz__SelHist__isExist(s32);
 void Tz__JmDiagram__SetCharaName(void);
 void Tz__JmDiagram__GetCharaIdx(s32, s32);
 u8* func_002a1bc0(u16);
@@ -89,5 +89,5 @@ struct It8 { u16 id; s16 x; s16 y; s16 pad; };
 struct Sel5d4 { s8 n; u8 sel; s8 kind; u8 pad[77]; It8 it[1]; };
 // Builds the selection menu items. Register pins: loop index i in s7, the loop-end
 // count pointer/value in t5/t7 and the 408 stride constant in a1 (gcc swaps s6/s7 otherwise).
-void func_002a0908(s32 sel);  // 0x002a0908: definition moved into src/anon/unit_002a0908.cpp
+void Tz__JmDiagram__Setup(s32 sel);  // 0x002a0908: definition moved into src/anon/unit_002a0908.cpp
 }

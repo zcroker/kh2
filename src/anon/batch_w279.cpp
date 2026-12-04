@@ -12,10 +12,10 @@ s32 func_00287cd0(void*);
 s32 func_00289310(void*);
 s32 func_002891e8(void*);
 void func_002890e0(void*, s32, s32, s32, s32);
-void func_00289038(void*, s32, s32, s32, s32, s32, s32);
+void Tz__Select__SetSeqNum(void*, s32, s32, s32, s32, s32, s32);
 s32 func_00244ee8(s32);
 void func_0023f070(void*, s32, s32);
-s32 func_0028d008(void*);
+s32 Tz__MenuCursor__isExist(void*);
 s32 func_002891d0(void*);
 void Tz__MenuCursor__SetParent(void*, s32);  // record408_set_and_refresh
 void func_002b4388(void*, void*, s32);

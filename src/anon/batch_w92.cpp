@@ -474,7 +474,7 @@ s32 func_00281f18(u32);
 u32 func_00257130(void);
 E268* func_00281f20(u32);
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32);
-void func_0028afd0(u32, s32);  // obj_set_signed18
+void Tz__Select__SetSelectTop(u32, s32);  // obj_set_signed18
 void Tz__ScrollBar__SetPos(u32, s32);
 extern u32 D_0035f0ec;
 extern u32 D_0035f01c;
@@ -508,13 +508,13 @@ void Tz__Jiminy__SetLoopMainFrame(void);  // 0x00275b60: definition moved into s
 // ---- 27c5a0 ----
 extern "C" {
 u32 func_00257770(void);
-void func_0028f4d8(s32, s32, s32);
+void Tz__SelHist__Create(s32, s32, s32);
 void Tz__CmConfig__GetConfig(void);
 void Tz__CmConfig__CreateList(void);
 s32 func_00257070(s32);
 s32 func_00257088(s32);
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32);
-void func_0028afd0(u32, s32);  // obj_set_signed18
+void Tz__Select__SetSelectTop(u32, s32);  // obj_set_signed18
 void Tz__Select__SetSelectMax(u32, s32);  // obj_set_field22_from_arg
 void Tz__Select__SetPageMode(u32, s32);  // obj_set_flag39_bits3000
 void func_0028b248(u32, s32);  // set_field28_half
@@ -522,7 +522,7 @@ u8* func_0023f1b0(u32);
 u32 func_0023c4b8(u8*, u32);
 u32 func_00236ca8(u32, u32);
 u32 func_002570f0(void);
-void func_0028bae0(u32, u32, u32, u32, u32, s32, s32, u32, s32);
+void Tz__ScrollBar__Create(u32, u32, u32, u32, u32, s32, s32, u32, s32);
 void func_0028af28(u32, s32);
 u32 func_0028b040(u32);
 void func_0027d810(u32);
@@ -560,7 +560,7 @@ extern s16 D_0035f32e;
 extern u8 D_0035f330;
 extern u8 D_0035f3a8;
 
-void func_00288478(void* ctx);  // 0x00288478: definition moved into src/anon/unit_002880b8.cpp
+void Tz__MenuBasic__MenuThread(void* ctx);  // 0x00288478: definition moved into src/anon/unit_002880b8.cpp
 }
 
 // ---- 2a10e0 ----
@@ -584,7 +584,7 @@ extern u32 D_0035f148;
 extern u32 D_0035f210;
 static inline Sub2a1* sub2a1(u8* p) { return (Sub2a1*)(p + 840); }
 
-void func_002a10e0(void);  // 0x002a10e0: definition moved into src/anon/unit_002a0908.cpp
+void Tz__JmDiagram__CreateCursor(void);  // 0x002a10e0: definition moved into src/anon/unit_002a0908.cpp
 }
 
 // ---- 2ac538 ----

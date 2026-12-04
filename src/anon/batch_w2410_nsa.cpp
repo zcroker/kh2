@@ -24,5 +24,5 @@ double fptodp(f32);
 s32 dpcmp(double, double);
 f32 func_0028f1e0(f32*, f32*, f32);
 void YI__SEQUENCE__Draw(Sub28d*);
-void func_0028d320(Obj28d* o);  // 0028d320: moved to src/anon/unit_0028c878.cpp
+void Tz__LightCur__draw(Obj28d* o);  // 0028d320: moved to src/anon/unit_0028c878.cpp
 }

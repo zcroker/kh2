@@ -149,7 +149,7 @@ void func_00287b98(void);  // 0x00287b98: definition moved into src/anon/unit_00
 
 void Tz__MenuBase__SaveMode(void);  // 0x00287d68: definition moved into src/anon/unit_00286d28.cpp
 
-s32 func_002a0360(void);  // 0x002a0360: definition moved into src/anon/unit_0029f938.cpp
+s32 Tz__JmAnsem__isEnableAnsemReport(void);  // 0x002a0360: definition moved into src/anon/unit_0029f938.cpp
 
 u8* func_002a6368(s32 i);  // 0x002a6368: definition moved into src/anon/unit_002a5a90.cpp
 

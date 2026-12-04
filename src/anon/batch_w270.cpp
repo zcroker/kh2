@@ -72,7 +72,7 @@ extern u8* D_0035f5e8;
 extern "C" {
 f32 func_0018a970(W270Sh* s, const W270V* q);  // 0x0018a970: definition moved into src/anon/unit_00189d38.cpp
 void W270_SelDtor(W270Sel*) asm("_ZN2Tz6SelectD1Ev");
-void func_00288c20(W270Sel*);
+void Tz__Select__Free(W270Sel*);
 void W270_dela(void*) asm("_ZdaPv");
 u32 W270_SelExitImpl(...) asm("_ZN2Tz8Selector11SelExitImplEz");
 u32 W270_SelExitImpl(...);  // 0x0026db60: definition moved into src/anon/unit_0026c450.cpp
@@ -88,7 +88,7 @@ void func_002e7568(W270Ys*, s32, void*, f32);
 void func_002e7340(void*, W270Ys*, s32, void*, f32, f32);
 void func_002d6600(W270Ys* o, W270V* dir);  // 0x002d6600: definition moved into src/anon/unit_002d62d0.cpp
 void func_00323978(u8* p);  // 0x00323978: definition moved into src/anon/unit_00323978.cpp
-s32 func_002a4990(s32);
+s32 Tz__JmTreasure__Cur2WorldId(s32);
 s32 func_002a4ad8(s32);
 s32 func_002a4430(void);
 s32 func_002a43f0(void);
@@ -98,5 +98,5 @@ void* W270_tail4(u32) asm("_Z16u_tail4_00192048jjjj");
 void W270_dup(void*, u8*) asm("_ZNK2YS7MESSAGE3dupEPc");
 void W270_ctarget2(u8*, u32, s32) asm("_Z21YS__ITEM__MakeMessagejjjj");
 void W270_wtarget(u8*, u32, u32) asm("_Z16wtarget_002fde18jjjj");
-void func_002a3950(void);  // 0x002a3950: definition moved into src/anon/unit_002a3648.cpp
+void Tz__JmTreasure__UpdateItemMess(void);  // 0x002a3950: definition moved into src/anon/unit_002a3648.cpp
 }

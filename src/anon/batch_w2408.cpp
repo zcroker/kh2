@@ -47,5 +47,5 @@ extern u32 D_00374ba8;
 extern s32 D_00374bd8;
 extern s32 D_00374bdc;
 
-void func_002a5df0(void);  // 0x002a5df0: definition moved into src/anon/unit_002a5a90.cpp
+void Tz__JmBattle__UpdateTopList(void);  // 0x002a5df0: definition moved into src/anon/unit_002a5a90.cpp
 }

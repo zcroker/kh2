@@ -27,5 +27,5 @@ extern u8 D_0035f4e2;
 void strlen(void*);  // strlen
 void func_00168410(void*, s32, s32, u16, void*, void*);
 void func_00292e60(void);
-s32 func_00292fe8(void);  // 0x00292fe8: definition moved into src/anon/unit_00292e60.cpp
+s32 Tz__UnitLoad__BackReadFace(void);  // 0x00292fe8: definition moved into src/anon/unit_00292e60.cpp
 }

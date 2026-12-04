@@ -65,7 +65,7 @@ u8* func_00294000(u32);
 s32 Tz__JmWorldSel__GetCur2Idx(s32);
 u8 func_002941a8(u8*);
 void func_00292630(void);
-void func_0029e430(void);
+void Tz__JmDic__CrearCharaObj(void);
 void func_00293c40(s32, u32);
 void func_002925c0(void);
 u8* func_002a9d68(void);

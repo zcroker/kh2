@@ -31,10 +31,10 @@ s32 func_002a43f0(void) asm("func_002a43f0");
 /*TARGET 002a3648*/
 // Redraws a 9-row list of 8 cells: clears every cell, finds the group holding the selected item,
 // then draws the items from that group onwards, highlighted ones with a second style.
-void func_002a3648(void) asm("func_002a3648");
+void Tz__JmTreasure__UpdateGraList(void) asm("Tz__JmTreasure__UpdateGraList");
 // Redraws a 9-row list of 8 cells: clears every cell, finds the group holding the selected item,
 // then draws the items from that group onwards, highlighted ones with a second style.
-void func_002a3648(void)
+void Tz__JmTreasure__UpdateGraList(void)
 {
     s32 i, j;
     s32 on, off;
@@ -131,7 +131,7 @@ struct W270Lt { u8 pad[4096]; W270Ls ent[1]; };
 struct W270It { u8 pad[8]; u16 h8; };
 extern W270Lt* D_0035f5e4 asm("D_0035f5e4");
 extern u8* D_0035f5e8 asm("D_0035f5e8");
-s32 func_002a4990(s32) asm("func_002a4990");
+s32 Tz__JmTreasure__Cur2WorldId(s32) asm("Tz__JmTreasure__Cur2WorldId");
 s32 func_002a4ad8(s32) asm("func_002a4ad8");
 s32 func_002a4430(void) asm("func_002a4430");
 s32 func_002a43f0(void) asm("func_002a43f0");
@@ -143,9 +143,9 @@ void W270_dup(void*, u8*) asm("_ZNK2YS7MESSAGE3dupEPc");
 void W270_ctarget2(u8*, u32, s32) asm("_Z21YS__ITEM__MakeMessagejjjj");
 void W270_wtarget(u8*, u32, u32) asm("_Z16wtarget_002fde18jjjj");
 /*TARGET 002a3950*/
-void func_002a3950(void) asm("func_002a3950");
-void func_002a3950(void) {
-    s32 a = func_002a4990(-1);
+void Tz__JmTreasure__UpdateItemMess(void) asm("Tz__JmTreasure__UpdateItemMess");
+void Tz__JmTreasure__UpdateItemMess(void) {
+    s32 a = Tz__JmTreasure__Cur2WorldId(-1);
     if (!D_0035f5e4->ent[a].flag) {
         W270_wtarget(D_0035f5e8 + 0x982c, 0, 32);
         return;
@@ -181,19 +181,19 @@ static inline void vsub(W78Vec* d, const W78Vec* a, const W78Vec* b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 static inline W78Vec operator-(const W78Vec& a, const W78Vec& b) { W78Vec r; vsub(&r, &a, &b); return r; }
-s32 func_002a4990(s32) asm("func_002a4990");
+s32 Tz__JmTreasure__Cur2WorldId(s32) asm("Tz__JmTreasure__Cur2WorldId");
 s32 func_002a4430(void) asm("func_002a4430");
 s32 func_002a43f0(void) asm("func_002a43f0");
 void func_002ac8e0(s32) asm("func_002ac8e0");
 void func_002ab728(s32) asm("func_002ab728");
 void func_002abac8(s32) asm("func_002abac8");
-void func_002a3318(void) asm("func_002a3318");
+void Tz__JmTreasure__UpdateList(void) asm("Tz__JmTreasure__UpdateList");
 extern u8* D_0035f5e4 asm("D_0035f5e4");
 struct W78Slot8 { u8 a, b, on, done; u8 pad[4]; };
 /*TARGET 002a3aa8*/
 void Tz__JmTreasure__UpdateNewMark(void) asm("Tz__JmTreasure__UpdateNewMark");
 void Tz__JmTreasure__UpdateNewMark(void) {
-    s32 id = func_002a4990(-1);
+    s32 id = Tz__JmTreasure__Cur2WorldId(-1);
     if (func_002a4430()) {
         W78Slot8* e = (W78Slot8*)(id * 8 + (u32)D_0035f5e4 + 4096);
         if (e->on && !e->done) {
@@ -213,7 +213,7 @@ void Tz__JmTreasure__UpdateNewMark(void) {
             ((W78Slot8*)(id * 8 + (u32)D_0035f5e4 + 4096))->done = 1;
         }
     }
-    func_002a3318();
+    Tz__JmTreasure__UpdateList();
 }
 }  // namespace n002a3aa8
 

@@ -188,15 +188,15 @@ struct V86 {
     V86& operator=(const V86& o) { if (this != &o) QCOPY(this, &o); return *this; }
 } __attribute__((aligned(16)));
 struct Obj98 { u8 pad[28]; u8 pos[844]; u32 lst; u8 m[4]; };
-s32 func_0028d008_116312(s32) asm("func_0028d008");
+s32 func_0028d008_116312(s32) asm("Tz__MenuCursor__isExist");
 void Tz__MenuCursor__Create(s32, s32, s32, u8*, s32, s32) asm("Tz__MenuCursor__Create");
 u32 func_002891d0(u32) asm("func_002891d0");
 void Tz__MenuCursor__SetParent(s32, u32) asm("Tz__MenuCursor__SetParent");
 s32 func_00289310(u32) asm("func_00289310");
 s32 func_002891e8(u32) asm("func_002891e8");
 void func_002890e0(u32, s32, s32, s32, s32) asm("func_002890e0");
-void func_00289038(u32, s32, s32, s32, s32, s32, s32) asm("func_00289038");
-void func_0028d660(u8*, u32) asm("func_0028d660");
+void Tz__Select__SetSeqNum(u32, s32, s32, s32, s32, s32, s32) asm("Tz__Select__SetSeqNum");
+void Tz__LightCur__setParent(u8*, u32) asm("Tz__LightCur__setParent");
 void func_001396b0_116312(u8*) asm("func_001396b0");
 void dk__WM_LANDING__drawList(Obj98* o) asm("dk__WM_LANDING__drawList");
 void dk__WM_LANDING__drawList(Obj98* o)
@@ -213,10 +213,10 @@ void dk__WM_LANDING__drawList(Obj98* o)
     if (!func_00289310(lst)) return;
     s32 k = func_002891e8(lst);
     func_002890e0(lst, 1, 2, 0, -1);
-    func_00289038(lst, k, 1, 1, 2, 0, -1);
+    Tz__Select__SetSeqNum(lst, k, 1, 1, 2, 0, -1);
     Tz__MenuCursor__SetParent(0, func_002891d0(lst));                              
     Tz__MenuCursor__SetParent(1, func_002891d0(lst));                              
-    func_0028d660(o->m, func_002891d0(lst));                             
+    Tz__LightCur__setParent(o->m, func_002891d0(lst));                             
     func_001396b0_116312(o->m);
 }
 }  // namespace n002c40d8
@@ -233,9 +233,9 @@ void func_002c4240(u8* self) {
 
     u32 s0 = func_002891e8(s1);
     func_002890e0(s1, 1, 2, 0, -1);
-    func_00289038(s1, s0, 1, 1, 2, 0, -1);
+    Tz__Select__SetSeqNum(s1, s0, 1, 1, 2, 0, -1);
     u32 v0 = func_002891d0(s1);
-    func_0028d660(s2, v0);                             
+    Tz__LightCur__setParent(s2, v0);                             
     func_001396b0(s2);
 }
 }  // namespace n002c4240

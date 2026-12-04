@@ -101,7 +101,7 @@ s32 func_00287bc0(void);
 u32 func_00139d78(u8*);
 void func_00239bf8(u32, u32);
 u32 func_001708f8(u32, s32);
-void func_00290960(u8*, u32, u32);
+void Tz__MenuFile__buildData(u8*, u32, u32);
 u32 func_002cab58(u32);
 void func_002c9f20(u8*);
 void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(void*, u32);
@@ -174,7 +174,7 @@ void func_00252618(void);  // 0x00252618: definition moved into src/anon/unit_00
 // Look the current id up in a -1 terminated table.
 void func_00258080(s32* a, s32* b);  // 0x00258080: definition moved into src/anon/unit_00254020.cpp
 
-void func_0028e438(u8* p, s32 i, u32 v, u32 w);  // 0028e438: moved to src/anon/unit_0028c878.cpp
+void Tz__MultiSeq__setNum(u8* p, s32 i, u32 v, u32 w);  // 0028e438: moved to src/anon/unit_0028c878.cpp
 
 void Tz__MenuFile__alloc(u8* p, u32 a, u32 b);  // 00290a10: moved to src/anon/unit_0028f1e0.cpp
 

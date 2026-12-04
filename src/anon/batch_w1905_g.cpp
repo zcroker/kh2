@@ -1,17 +1,17 @@
 #include "../common/types.h"
 extern "C" {
-void func_00294b80(void);
+void Tz__JmWorldSel__Control(void);
 void Tz__JmReport__ControlRoxas(void);
-void func_00296168(void);
-void func_00297630(void);
+void Tz__JmReport__Control(void);
+void Tz__JmStory__Control(void);
 void Tz__JmAlbum__Control(void);
 void Tz__JmAlbum__PhotoControl(void);
 void Tz__JmTreasure__CtrlPieceInfo(void);
-void func_00299e70(void);
-void func_0029b378(void);
+void Tz__JmCollection__Control(void);
+void Tz__JmDic__CtrlWorldSel(void);
 void Tz__JmDic__CtrlCharaSel(void);
-void func_0029c098(void);
-void func_0029c5c8(void);
+void Tz__JmDic__CtrlCharaInfo(void);
+void Tz__JmDic__CtrlZoom(void);
 void Tz__JmAnsem__CtrlTop(void);
 void Tz__JmAnsem__CtrlInfo(void);
 void func_002af010(void);
@@ -19,9 +19,9 @@ void Tz__JmTreasure__Control(void);
 void Tz__JmQuest__Control(void);
 void Tz__JmMiniGame__Control(void);
 void Tz__JmBattle__CtrlTop(void);
-void func_002a5a90(void);
+void Tz__JmBattle__CtrlInfo(void);
 void Tz__JmSynthe__Control(void);
-void func_002a0cb8(void);
+void Tz__JmDiagram__CtrlSel(void);
 u8* func_00276fa8(void);
 void Tz__MenuBase__SaveMode(void);
 void func_00276438(void);

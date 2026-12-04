@@ -305,7 +305,7 @@ u32 func_0023f9c8(u8*, s32);
 void dk__Sprite__create(u32, s32, u32, u32, s32, s32);
 void func_0028d8c0(u8*, u32, u32, u32, u32, u32, s32, s32);
 void func_0028b4c0(u8*, u32);  // copy_3halfwords_416
-void func_0028b4f0(u8*, u32);  // copy_3halfwords_422
+void Tz__LaySeq__SetLayNum(u8*, u32);  // copy_3halfwords_422
 u8* func_0023f1b0(u32);
 u32 YI__LAYOUT__SearchSequence(u8*, s16, s32);
 void func_0028dd28(u8*, u32);
@@ -313,7 +313,7 @@ void func_0028dd28(u8*, u32);
 static inline s32 Bit0028(s32 i) { return (D_0035f2e4[(u32)i >> 5] & (1 << (i & 31))) != 0; }
 
 // id >= 0: whether item id is flagged and usable; id < 0: whether any of the 640 is.
-s32 func_00286068(s32 id);  // 0x00286068: definition moved into src/anon/unit_002853b8.cpp
+s32 Tz__CmNewFlg__isMagicNew(s32 id);  // 0x00286068: definition moved into src/anon/unit_002853b8.cpp
 void Tz__Mg2DTron__CreateSeq(u8* a0, s32 a1, s32 a2);  // 0x002877a0: definition moved into src/anon/unit_00286d28.cpp
 
 
@@ -329,7 +329,7 @@ void func_00258d40(u32, u32);
 
 static inline void* Alloc82(u32 n) { Alloc0014* h = D_00347f80->heap; return h->vt->alloc(h, n, 0); }
 
-void func_0028fc78(Mgr0014** a0, u32 a1, u32 a2, u16* a3);  // 0028fc78: moved to src/anon/unit_0028f1e0.cpp
+void Tz__MunnyDraw__MunnyDraw(Mgr0014** a0, u32 a1, u32 a2, u16* a3);  // 0028fc78: moved to src/anon/unit_0028f1e0.cpp
 
 }
 

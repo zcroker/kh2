@@ -175,7 +175,7 @@ void Tz__MenuCursor__SetParent(s32 i, s32 v);  // 0028cf28: moved to src/anon/un
 
 // 0028d008: entry i is active and not masked
 extern s32 D_0035f410;
-u8 func_0028d008(s32 i);  // 0028d008: moved to src/anon/unit_0028c878.cpp
+u8 Tz__MenuCursor__isExist(s32 i);  // 0028d008: moved to src/anon/unit_0028c878.cpp
 
 // 002930d8: drop the first element of a global list
 union Count293 { s16 n; u32 w; };
@@ -187,7 +187,7 @@ void func_002930d8(void);  // 0x002930d8: definition moved into src/anon/unit_00
 // 00296b08
 extern u8 D_0035f590;
 extern u8 D_0035f591;
-void func_002969e0(void);
+void Tz__JmReport__FileAlloc(void);
 void Tz__JmReport__CreateGra(s32);
 void func_00296b08(void);  // 0x00296b08: definition moved into src/anon/unit_00295d28.cpp
 

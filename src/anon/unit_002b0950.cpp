@@ -288,7 +288,7 @@ s32 func_0023aa18(u8*) asm("func_0023aa18");
 s32 func_0023aa38(u8*) asm("func_0023aa38");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
-void func_002817d8(s32, u32, u32, u32, s32, s32, u8*) asm("func_002817d8");
+void Tz__ItemPicDraw__SetData(s32, u32, u32, u32, s32, s32, u8*) asm("Tz__ItemPicDraw__SetData");
 // store_globals_quad
 void func_00281e70(u8*) asm("func_00281e70");
 // store_global_and_clear_flag
@@ -328,7 +328,7 @@ void func_002b12a0(void)
     func_00138c68(o, x, y);
     func_00139688(o);
     *(u32*)(o + 408) = func_00192048(*(u16*)(info + 10));
-    func_002817d8(30062, D_0035f14c, D_0035f148, D_0035f210, 0, 0, D_00374ce8);  // store_globals_quad
+    Tz__ItemPicDraw__SetData(30062, D_0035f14c, D_0035f148, D_0035f210, 0, 0, D_00374ce8);  // store_globals_quad
     func_00281e70((u8*)D_0035f634 + 21624);  // store_global_and_clear_flag
     func_00281e20();
     func_00242618(19, 1);
@@ -344,7 +344,7 @@ struct Pad53 { u8 pad[8]; u64 trg; };
 extern u8* D_0035f634__83558 asm("D_0035f634");
 Pad53* func_00167f18(s32) asm("func_00167f18");
 s32 func_00287cd0(void) asm("func_00287cd0");
-void func_00281d48(void) asm("func_00281d48");
+void Tz__ItemPicDraw__ChkLoadEntry(void) asm("Tz__ItemPicDraw__ChkLoadEntry");
 s32 func_002b1660(void) asm("func_002b1660");
 u16* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 // list_entry_by_index_checked
@@ -370,7 +370,7 @@ void func_002b14f0(void)
 {
     Pad53* pad = func_00167f18(0);
     s32 st = func_00287cd0();
-    func_00281d48();
+    Tz__ItemPicDraw__ChkLoadEntry();
     if (st == 2) {
         if (func_002b1660()) return;
         YS__ITEM__Get(*Tz__JmPuzzle__GetImageInfo(-1), 100, 0);

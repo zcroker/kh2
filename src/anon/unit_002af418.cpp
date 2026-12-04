@@ -6,8 +6,8 @@
 extern "C" {
 s32 func_00276348(void);
 s32 func_002766d0(void);
-s32 func_0028f930(s32);
-void func_0028f4d8(s32, s32, s32);
+s32 Tz__SelHist__isExist(s32);
+void Tz__SelHist__Create(s32, s32, s32);
 s32 func_002b3b60(s32);
 void func_002b1db8(void);
 void func_002b1850(void);
@@ -26,7 +26,7 @@ s32 func_00287bc0(void);
 s32 func_00276608(s32);
 void func_002891f0(s32, s32, s32, s32, s32);
 void func_0028af90(s32, s32);
-void func_0028afd0(s32, s32);
+void Tz__Select__SetSelectTop(s32, s32);
 void func_0028b218(s32, s32);
 void func_0028b248(s32, s32);
 void func_002b1a00(void);
@@ -42,8 +42,8 @@ void func_002af418(void) {
     a = func_00276348();
     b = func_002766d0();
     func_002b1db8();
-    if (!func_0028f930(1)) {
-        func_0028f4d8(1, func_002b3b60(0), 0);
+    if (!Tz__SelHist__isExist(1)) {
+        Tz__SelHist__Create(1, func_002b3b60(0), 0);
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) arr[i][j] = 2;
@@ -82,7 +82,7 @@ void func_002af418(void) {
     }
     func_002891f0(D_0035f200, func_00276608(func_00287bc0()), 0, -1, -1);
     func_0028af90(D_0035f200, cnt);
-    func_0028afd0(D_0035f200, 0);
+    Tz__Select__SetSelectTop(D_0035f200, 0);
     if (cnt >= 2) {
         func_0028b218(D_0035f200, 1);
         func_0028b248(D_0035f200, 10);

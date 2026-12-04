@@ -5,10 +5,10 @@ extern s32 func_00287cd0(void*);
 extern s32 func_00289310(void*);
 extern s32 func_002891e8(void*);
 extern void func_002890e0(void*, s32, s32, s32, s32);
-extern void func_00289038(void*, s32, s32, s32, s32, s32, s32);
+extern void Tz__Select__SetSeqNum(void*, s32, s32, s32, s32, s32, s32);
 extern void func_0023f070(void*, s32, s32);
 extern void hbte_mark_current_seen(void);
-extern s32 func_0028d008(s32);
+extern s32 Tz__MenuCursor__isExist(s32);
 extern s32 func_002891d0(void*);
 extern void Tz__MenuCursor__SetParent(s32, s32);  // record408_set_and_refresh
 extern void func_002b4388(void*, void*, s32);
@@ -88,7 +88,7 @@ void func_00106450(void*);
 void func_0031acc0(void*);
 void func_0031abd8(void*);
 void func_00239870(void*);
-void func_002816f0(void);
+void Tz__ItemPicDraw__Exit(void);
 void Tz__JmPuzzle__Exit(void);  // 0x002aeba0: definition moved into src/anon/unit_002aeba0.cpp
 
 struct W268Vm;

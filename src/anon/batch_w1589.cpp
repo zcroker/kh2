@@ -6,7 +6,7 @@ s32 func_00103570(void);
 void* func_001063c0(s32, s32);
 void func_002fde18(void*, s32, s32);
 void func_0029dfc0(void);
-void func_0029e4c8(s32);
+void Tz__JmDic__CreateCharaObj(s32);
 void func_00276690(s32);
 u32 func_0028af88(s32);
 void func_0028af18(s32, u32);

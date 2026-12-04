@@ -179,7 +179,7 @@ void func_0028b940(u32* p);  // 0x0028b940: definition moved into src/anon/unit_
 
 s32 func_0028be58(u32);
 s16 func_0028e4c8(u32, u32);
-void func_0028e560(u32, void*, u32, s32);
+void Tz__MultiSeq__setMultiNum(u32, void*, u32, s32);
 void lead_data_leave(u32 a) asm("_ZN2Tz13LeadDataLeaveEj");
 void lead_data_leave(u32 a);  // 0x0028bdb8: definition moved into src/anon/unit_00288b00.cpp
 
@@ -190,7 +190,7 @@ s32 func_002914a8(u32 a0, u32 a1);  // 002914a8: moved to src/anon/unit_00290f78
 
 s32 func_00181500(u16);
 s32 func_001a3570(u16);
-s32 func_00294408(u16* p);  // 0x00294408: definition moved into src/anon/unit_00292e60.cpp
+s32 Tz__JmInfo__isEnableDiagram(u16* p);  // 0x00294408: definition moved into src/anon/unit_00292e60.cpp
 
 s32 func_00105c30(void);
 void func_002fee78(u32*, const char*, const char*, u32);

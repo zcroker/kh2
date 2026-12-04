@@ -284,7 +284,7 @@ extern u32 D_0035f024;
 extern u8* D_0035f0f4;
 s32 func_00281180(u32, s32);
 u32 func_002891b8(u32, s32);
-void func_00288ce0(u32, u32, s32, u8*, u8*);
+void Tz__Select__Set(u32, u32, s32, u8*, u8*);
 void Tz__Select__SetSelectMax(u32, s32);  // obj_set_field22_from_arg
 void func_0028b1e8(u32, u32);
 void func_00257708(u32);

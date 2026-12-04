@@ -314,8 +314,8 @@ s32 func_00242a00(void);
 void YI__VIBRATION__Enable(void);  // set_global_word1
 void YI__VIBRATION__Disable(void);  // zero_global_d
 void func_001039f8(void);
-void func_0027f7f0(void);
-void func_0027f9d8(void);
+void Tz__GumiPause__CtrlTop(void);
+void Tz__GumiPause__CtrlAdvice(void);
 s32 Tz__GumiPause__Control(void);  // 0x0027f3d8: definition moved into src/anon/unit_0027f2b0.cpp
 }
 }
@@ -501,7 +501,7 @@ struct A4 { u8 pad[4096]; Slot8 s[1]; };
 struct A4h { u8 pad[4228]; s32 base; s32 bits; };
 extern "C" {
 extern u8* D_0035f5e4;
-s32 func_002a4990(s32);
-s32 func_002a4a00(s32 i);  // 0x002a4a00: definition moved into src/anon/unit_002a40c8.cpp
+s32 Tz__JmTreasure__Cur2WorldId(s32);
+s32 Tz__JmTreasure__GetCurXMax(s32 i);  // 0x002a4a00: definition moved into src/anon/unit_002a40c8.cpp
 }
 }

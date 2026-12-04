@@ -8,7 +8,7 @@ s32 func_00181500(u16);
 struct W1595Rec { s32 a; u16 id; u16 b; };
 extern W1595Rec D_003742c8[];
 
-s32 func_00283b78(void);  // 0x00283b78: definition moved into src/anon/unit_00282c68.cpp
+s32 Tz__CmTutorial__isNewGet(void);  // 0x00283b78: definition moved into src/anon/unit_00282c68.cpp
 
 void func_001039f8();
 s32 func_00139d78(void*);
@@ -38,7 +38,7 @@ s32 func_00281100(s32);
 s32 func_002811b0(s32, s32);
 s32 func_001058e8();
 u16* YS__SAVERAM_BATTLE__get_partram(s32, s32);
-void func_00293500(s32, s32, u32);
+void Tz__ChgWeapon__SetOrg(s32, s32, u32);
 s32 func_00281480(s32, s32);
 s32 func_002815b8();
 s32 func_00281388(s32);

@@ -226,19 +226,19 @@ void func_00276300(void);
 void func_0028f7a0(void);
 void func_0028d5d0(u8*);
 void Tz__Jiminy__FadeOutHelp(void);
-void func_002945a0(void);
-void func_00295860(void);
-void func_00297008(void);
-void func_00297df8(void);
-void func_002995a0(void);
+void Tz__JmWorldSel__FadeOutAll(void);
+void Tz__JmReport__FadeOutAll(void);
+void Tz__JmStory__FadeOutAll(void);
+void Tz__JmAlbum__FadeOutAll(void);
+void Tz__JmCollection__FadeOutAll(void);
 void func_0029aa30(void);
-void func_0029ee30(void);
+void Tz__JmAnsem__FadeOutAll(void);
 void func_002a0780(void);
-void func_002a2148(void);
-void func_002a4df0(void);
-void func_002a6a10(void);
-void func_002a7758(void);
-void func_002a8a80(void);
+void Tz__JmTreasure__FadeOutAll(void);
+void Tz__JmBattle__FadeOutAll(void);
+void Tz__JmSynthe__FadeOutAll(void);
+void Tz__JmMiniGame__FadeOutAll(void);
+void Tz__JmQuest__FadeOutAll(void);
 void func_002aece8(void);
 void func_00275c78(void);
 
@@ -253,7 +253,7 @@ extern u32 D_0035ef64;
 extern u32 D_0035f03c;
 u8* func_00257770(u32);
 s32 func_00287bc0(void);
-s32 func_0028d008(u32);
+s32 Tz__MenuCursor__isExist(u32);
 u8* func_0028d0e0(u32);
 void func_0028d8c0(u8*, u32, u32, u32, u32, s32, s32, s32);
 void func_0028dcc0(u8*, u32);
@@ -270,7 +270,7 @@ void Tz__Select__SetItem(u8*, s32, s32, s32, u32, u16, E248*, u8*);
 u32 func_0023aa78(u8*);
 u32 func_0023aa98(u8*);
 void Tz__Select__SetExOffset(u8*, s32, u32, s32);
-u32 func_0028dd90(u32);  // mod10_classify_012
+u32 Tz__MenuUtil__GetAlignType(u32);  // mod10_classify_012
 u32 func_0028ddd8(u32);
 void func_001395f8(u8*);
 void Tz__Select__SetCurrent(u8*, s32, s32, s32, s32);
@@ -285,7 +285,7 @@ u8* YS__ITEM_TABLE__Get(s32);  // table24_find_by_id
 s32 func_00285d18(u8);
 static inline u32 Bit285(u32* a, s32 i) { return a[(u32)i >> 5] & (1 << (i & 31)); }
 // True when the id (or, for id < 0, every enabled id that qualifies) is also set in the obtained mask.
-s32 func_00285e30(s32 id);  // 0x00285e30: definition moved into src/anon/unit_002853b8.cpp
+s32 Tz__CmNewFlg__isItemHist(s32 id);  // 0x00285e30: definition moved into src/anon/unit_002853b8.cpp
 
 struct W280 { void** vt; u8 pad[432]; };
 extern u8* D_0035f250;
@@ -297,7 +297,7 @@ void func_0028abe0(u8*);
 s32 func_00289310(u8*);
 s32 func_002891e8(u8*);
 void func_002890e0(u8*, s32, s32, s32, s32);
-void func_00289038(u8*, s32, s32, s32, s32, s32, s32);
+void Tz__Select__SetSeqNum(u8*, s32, s32, s32, s32, s32, s32);
 
 
 // Closes the open sub-windows and resets the list cursor.

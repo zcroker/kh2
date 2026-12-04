@@ -49,8 +49,8 @@ void Tz__CmSave__CtrlCheckSys();  // 0x0025b050: definition moved into src/anon/
 extern W291P28* D_0035f2b4;
 extern W291T28 D_003742c8[];
 W291Q28* func_00167f18(s32); s32 func_00287cd0(); s32 func_002839f0(s32); s32 func_00283618();
-void func_00284048(); void func_00283f50(); void Tz__CmTutorial__CreateList(); void func_00287cc0(s32);
-void func_00257708(s32); void func_00283c50(); void func_00287bd0(s32, s32); void func_002937c0(s32);
+void func_00284048(); void Tz__CmTutorial__Setup(); void Tz__CmTutorial__CreateList(); void func_00287cc0(s32);
+void func_00257708(s32); void Tz__CmTutorial__UpdateSram(); void func_00287bd0(s32, s32); void func_002937c0(s32);
 s32 YS__CACHE_BUFF__IsFlushing(); void func_00283fb0(); void Tz__CmTutorial__CreateGra(); s32 func_00283668();
 void func_00242618(s32, s32); void func_00283e48();
 void Tz__CmTutorial__Ctrl();  // 0x00283230: definition moved into src/anon/unit_00282c68.cpp

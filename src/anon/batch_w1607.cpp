@@ -27,13 +27,13 @@ void Tz__SelHist__FadeOut(s32);
 void func_002925c0(void);
 s32 func_00292630(void);
 void Tz__JmReport__Setup(void);
-void func_002995e8(void);
-void func_002a2148(void);
+void Tz__JmCollection__Setup(void);
+void Tz__JmTreasure__FadeOutAll(void);
 void func_002a2150(void);
-s32 func_002a40c8(void);
-void func_002a4470(void);
+s32 Tz__JmTreasure__isExistList(void);
+void Tz__JmTreasure__CreateCursor(void);
 void func_002a45a0(void);
-void func_002a4620(Pad2a23a0*);
+void Tz__JmTreasure__MoveCurcor(Pad2a23a0*);
 void Tz__JmTreasure__Control(void);  // 0x002a23a0: definition moved into src/anon/unit_002a1d38.cpp
 void func_002aed60(void);
 void Tz__JmTreasure__CtrlPieceInfo(void);  // 0x002a2818: definition moved into src/anon/unit_002a1d38.cpp
@@ -42,7 +42,7 @@ void Tz__CmAbility__SelCheck(void);
 s32 func_00289380(s32);
 s32 func_00287c10(void);
 s32 func_0027ad80(void);
-s32 func_0028f930(s32);
+s32 Tz__SelHist__isExist(s32);
 s32 func_00256ef0(void);
 s32 func_00289310(s32);
 void func_0027acf8(void);
@@ -54,7 +54,7 @@ void func_0028fa98(s32);
 void Tz__CmAbility__UpdateHelpMess(void);
 void func_00287c90(s32);
 s32 func_0028afa8(s32);
-s32 func_00287df0(s32, s32, s32, void (*)(void), s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, void (*)(void), s32);
 s32 func_00242848(s32);
 void Tz__CmAbility__ChgEquipAbility(void);
 void Tz__CMenuHelp__FadeOut(void);
@@ -72,7 +72,7 @@ s32 func_00281f18(s32);
 L270* func_00281f20(s32);
 R270* Tz__CmCustom__GetFriendInfo(s32, s32);
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32);
-void func_0028afd0(s32, s32);
+void Tz__Select__SetSelectTop(s32, s32);
 void Tz__ScrollBar__SetPos(s32, s32);
 void Tz__CmCustom__SetIndiCustomDefaultPos(void);  // 0x00270648: definition moved into src/anon/unit_0026f0a0.cpp
 }

@@ -21,6 +21,6 @@ union BD_VALUE
 void func_00138d60(void *, s32, s32, s32, s32, s32, s32);
 s32 func_00192048(s32);
 extern s32 D_0035f3d4;
-void func_0028c0a0(u8 *p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1);  // 0x0028c0a0: definition moved into src/anon/unit_0028bfc0.cpp
+void Tz__MenuItem__start_2(u8 *p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1);  // 0x0028c0a0: definition moved into src/anon/unit_0028bfc0.cpp
 
 }

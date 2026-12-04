@@ -192,8 +192,8 @@ s32 func_00263660(u32);
 u8* func_001058e8(void);
 extern s8 D_00374188[];
 void func_00281f70(u8*, u32, u32);
-void func_00282858(u8*, u32, u32);
-void func_00282b00(u8*, u32, u32);
+void Tz__ItemInfo__MakeStockMsg(u8*, u32, u32);
+void Tz__ItemInfo__MakeEquipMsg(u8*, u32, u32);
 u32 func_00103570(void);
 u32 func_001063c0(u32, u32);
 void func_00324448(u32);
@@ -241,7 +241,7 @@ s32 func_00262290(void);  // 0x00262290: definition moved into src/anon/unit_002
 s32 func_002637e8(s32 a);  // 0x002637e8: definition moved into src/anon/unit_002632d0.cpp
 
 // Is the current id in the -1-terminated table?
-s32 func_002812e0(void);  // 0x002812e0: definition moved into src/anon/unit_0027f2b0.cpp
+s32 Tz__PartyInfo__isIllegalWorld(void);  // 0x002812e0: definition moved into src/anon/unit_0027f2b0.cpp
 
 void func_002abdc8(void);  // 0x002abdc8: definition moved into src/anon/unit_002a99c8.cpp
 

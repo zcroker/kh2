@@ -8,7 +8,7 @@ void func_0028abe0(u32);
 s32 func_00289310(u32);
 void func_002890e0(u32, s32, s32, s32, s32);
 u32 func_002891e8(u32);
-void func_00289038(u32, u32, s32, s32, s32, s32, s32);
+void Tz__Select__SetSeqNum(u32, u32, s32, s32, s32, s32, s32);
 void func_0027fcc0(void);
 extern VObj* D_0035f250;
 extern VObj* D_0035f258;

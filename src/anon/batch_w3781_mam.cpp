@@ -13,5 +13,5 @@ u32 func_00192048(u32);
 u32 func_00259618(u16, char*, s32);
 void func_00192b30(u32);
 
-void func_00282b00(Obj282b00* obj);  // 0x00282b00: definition moved into src/anon/unit_00282b00.cpp
+void Tz__ItemInfo__MakeEquipMsg(Obj282b00* obj);  // 0x00282b00: definition moved into src/anon/unit_00282b00.cpp
 }

@@ -121,8 +121,8 @@ void Tz__SelHist__Exit(void) {
 // 0028f4a0 (from src/anon/batch_w15.cpp)
 namespace n0028f4a0 {
 extern u16 D_0035f470[3] asm("D_0035f470");
-void func_0028f4a0(u16* src) asm("func_0028f4a0");
-void func_0028f4a0(u16* src) {
+void Tz__SelHist__SetSeqList2(u16* src) asm("Tz__SelHist__SetSeqList2");
+void Tz__SelHist__SetSeqList2(u16* src) {
     for (int i = 0; i < 3; i++) D_0035f470[i] = src[i];
 }
 }  // namespace n0028f4a0
@@ -150,11 +150,11 @@ void dk_setOffsetPos(void*, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii");
 void dk_getSeqPraramXYOff(void*) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void tz_SetMsgId(s32, s32) asm("_ZN2Tz7SelHist8SetMsgIdEii");
 void Tz__LightCur__Create(void*, s32, s32, s32, void*, void*, s32) asm("Tz__LightCur__Create");
-void func_0028d660(void*, void*) asm("func_0028d660");
+void Tz__LightCur__setParent(void*, void*) asm("Tz__LightCur__setParent");
 // record_set_value_refresh
 struct Ent884 { u8 p[436]; u8 sub[444]; u32 f880; };
-void func_0028f4d8(s32 idx, s32 msg, u8 sel) asm("func_0028f4d8");
-void func_0028f4d8(s32 idx, s32 msg, u8 sel) {
+void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) asm("Tz__SelHist__Create");
+void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) {
     u8* e = BASE + idx * 884;
     if (u_call4_00139d78(e)) return;
     void* unit = yi_GetSequenceUnit(tz_getLayout((void*)D_0035f460), D_0035f45c);
@@ -170,7 +170,7 @@ void func_0028f4d8(s32 idx, s32 msg, u8 sel) {
     s32 off = idx * 884;
     *(u32*)(e + 408) = ((Ent884*)D_0035f480)[idx].f880;
     Tz__LightCur__Create(BASE + off + 436, D_0035f3d4 + 1, D_0035f45c, D_0035f458, (void*)D_0035f460, D_0035f478, 0);
-    func_0028d660(BASE + off + 436, e);  // record_set_value_refresh
+    Tz__LightCur__setParent(BASE + off + 436, e);  // record_set_value_refresh
 }
 }  // namespace n0028f4d8
 
@@ -286,8 +286,8 @@ u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 extern u8* D_0035f480 asm("D_0035f480");
 s32 func_0028d6e8(u8*) asm("func_0028d6e8");
-s32 func_0028f930(s32 k) asm("func_0028f930");
-s32 func_0028f930(s32 k)
+s32 Tz__SelHist__isExist(s32 k) asm("Tz__SelHist__isExist");
+s32 Tz__SelHist__isExist(s32 k)
 {
     s32 r = 0;
     for (s32 i = 0; i < 4; i++) {
@@ -409,8 +409,8 @@ void func_00239700(u8*) asm("func_00239700");
 void func_0028dfe8(void*) asm("func_0028dfe8");
 void func_00258d40(u32, u32) asm("func_00258d40");
 static inline void* Alloc82(u32 n) { Alloc0014* h = D_00347f80->heap; return h->vt->alloc(h, n, 0); }
-void func_0028fc78(Mgr0014** a0, u32 a1, u32 a2, u16* a3) asm("func_0028fc78");
-void func_0028fc78(Mgr0014** a0, u32 a1, u32 a2, u16* a3)
+void Tz__MunnyDraw__MunnyDraw(Mgr0014** a0, u32 a1, u32 a2, u16* a3) asm("Tz__MunnyDraw__MunnyDraw");
+void Tz__MunnyDraw__MunnyDraw(Mgr0014** a0, u32 a1, u32 a2, u16* a3)
 {
     u8* o = (u8*)Alloc82(408);
     s32 i;
@@ -436,8 +436,8 @@ struct Obj_0028fd68 {
 u32 p1;
 
 };
-void func_0028fd68(Obj_0028fd68* self) asm("func_0028fd68");
-void func_0028fd68(Obj_0028fd68* self) {
+void Tz__MunnyDraw__Leave(Obj_0028fd68* self) asm("Tz__MunnyDraw__Leave");
+void Tz__MunnyDraw__Leave(Obj_0028fd68* self) {
     func_0028ff68((u32)self);
     if (self->p0 != 0) {
         u32 p = self->p0;
@@ -461,8 +461,8 @@ struct Obj_0028fdd0 {
 u32 p1;
 
 };
-void func_0028fdd0(Obj_0028fdd0* self) asm("func_0028fdd0");
-void func_0028fdd0(Obj_0028fdd0* self) {
+void Tz__MunnyDraw__dtor(Obj_0028fdd0* self) asm("Tz__MunnyDraw__dtor");
+void Tz__MunnyDraw__dtor(Obj_0028fdd0* self) {
     func_0028ff68((u32)self);
     if (self->p0 != 0) {
         u32 p = self->p0;
@@ -499,7 +499,7 @@ void func_001386e0_fe38(u32, u32, u32, u32, s32, u32) asm("dk__Sprite__create");
 void func_00259020(u32, u32, u32, u32, u32, u16*, u32, u32) asm("func_00259020");
 void func_0028ff00(u8*) asm("func_0028ff00");
 union UH28f { u16 h; s32 i; };
-void func_0028fe38_fe38(u8* p, u32 a1, u32 a2, u32 a3) asm("func_0028fe38");
+void func_0028fe38_fe38(u8* p, u32 a1, u32 a2, u32 a3) asm("Tz__MunnyDraw__Create");
 void func_0028fe38_fe38(u8* p, u32 a1, u32 a2, u32 a3) {
     func_00290060(p, a1, a2, a3);
     func_001386e0_fe38(*(u32*)p, a1, a2, a3, *(s16*)(p + 8), 0);
@@ -653,8 +653,8 @@ void func_00239700(u8*) asm("func_00239700");
 void func_0028dfe8(u8*) asm("func_0028dfe8");
 void func_00258d58(u32, u32, u32) asm("func_00258d58");
 typedef u8* (*AllocFn91)(u8*, u32, u32);
-void func_00290198(u8* self, u32 a, u32 b, u32 c, u16* arr) asm("func_00290198");
-void func_00290198(u8* self, u32 a, u32 b, u32 c, u16* arr) {
+void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) asm("Tz__TimeDraw__TimeDraw");
+void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) {
     u8* h = *(u8**)(D_00347f80 + 20);
     u8* o = (**(AllocFn91**)h)(h, 408, 0);
     *(u32*)(o + 12) = 0;
@@ -729,7 +729,7 @@ u32 func_00139610(...) asm("func_00139610");
 u32 func_001396b0(...) asm("func_001396b0");
 void func_0028e0d8(u32, u32, u32, u32, u32, u32, u32) asm("func_0028e0d8");
 void Tz__MultiSeq__setParamXYToOffset(u32, u32) asm("Tz__MultiSeq__setParamXYToOffset");
-void func_0028e710(u32, u32) asm("func_0028e710");
+void Tz__MultiSeq__setParent(u32, u32) asm("Tz__MultiSeq__setParent");
 void func_00139660(u32) asm("func_00139660");
 void func_00139688(u32) asm("func_00139688");
 void func_0028ebf0(u32, s32) asm("func_0028ebf0");
@@ -1109,8 +1109,8 @@ namespace n00290960 {
 s32 bar_count_type(u32, u32) asm("bar_count_type");
 u8* bar_find_nth(u32, u32, s32) asm("bar_find_nth");
 // entry_array_find_nth
-void func_00290960(u8* p, u32 a, u32 b) asm("func_00290960");
-void func_00290960(u8* p, u32 a, u32 b) {
+void Tz__MenuFile__buildData(u8* p, u32 a, u32 b) asm("Tz__MenuFile__buildData");
+void Tz__MenuFile__buildData(u8* p, u32 a, u32 b) {
     *(u32*)(p + 4) = a;
     *(s32*)(p + 8) = bar_count_type(a, b);
     for (s32 i = 0; i < *(s32*)(p + 8); i++)
@@ -1130,12 +1130,12 @@ u32 func_002909f0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00290a10 (from src/anon/batch_w53.cpp)
 namespace n00290a10 {
 u32 func_001708f8(u32, s32) asm("func_001708f8");
-void func_00290960(u8*, u32, u32) asm("func_00290960");
+void Tz__MenuFile__buildData(u8*, u32, u32) asm("Tz__MenuFile__buildData");
 // 0028e438: moved to src/anon/unit_0028c878.cpp
 
 void Tz__MenuFile__alloc(u8* p, u32 a, u32 b) asm("Tz__MenuFile__alloc");
 void Tz__MenuFile__alloc(u8* p, u32 a, u32 b) {
-    func_00290960(p, func_001708f8(a, -1), b);
+    Tz__MenuFile__buildData(p, func_001708f8(a, -1), b);
     p[16] = 1;
 }
 }  // namespace n00290a10

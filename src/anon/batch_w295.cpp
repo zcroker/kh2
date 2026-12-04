@@ -27,7 +27,7 @@ u8* cm_glb(void) asm("_ZN2Tz5CmTop13GetListBufferEv");
 s32 mb_gm(void) asm("_ZN2Tz8MenuBase7GetModeEv");
 s32 cm_gsp(s32) asm("_ZN2Tz5CmTop12GetSelectPosEi");
 void func_0027aed8(s32, s32*, s32*);
-s32 func_0028d008(void*);
+s32 Tz__MenuCursor__isExist(void*);
 s32 Tz__CmAbility__Cur2AbiltyType(void);  // check_state16_then_loop
 void pz_cfo(void*, s32, s32, s32, s32, s32, s32, s32) asm("_ZN2Tz5Pause16CreateFadeObjectEz");
 void mc_as(void*, void*) asm("_ZN2Tz10MenuCursor12AttachSpriteEz");

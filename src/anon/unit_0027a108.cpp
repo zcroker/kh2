@@ -99,7 +99,7 @@ s32 Tz__CmNewFlg__isAbilityNewMember(s32, s32) asm("Tz__CmNewFlg__isAbilityNewMe
 s32 Tz__CmNewFlg__isAbilityHistMember(s32, s32) asm("Tz__CmNewFlg__isAbilityHistMember");
 s32 func_0027ae78(s32) asm("func_0027ae78");
 s32 Tz__CmNewFlg__isAbilityNewForm(s32, s32) asm("Tz__CmNewFlg__isAbilityNewForm");
-s32 func_00287218(s32, s32) asm("func_00287218");
+s32 Tz__CmNewFlg__isAbilityHistForm(s32, s32) asm("Tz__CmNewFlg__isAbilityHistForm");
 extern void* D_0035f01c asm("D_0035f01c");
 extern s32 D_0035ef6c asm("D_0035ef6c");
 extern Tbl* D_0035f230 asm("D_0035f230");
@@ -193,7 +193,7 @@ void Tz__CmAbility__UpdateSelList(void) {
                 qq = D_0035f230->e[k + 1].b3 & 0x7f;
                 if ((s8)D_0035f230->e[k + 1].b3 & 0x80) {
                     if (!Tz__CmNewFlg__isAbilityNewForm(func_0027ae78(id), qq)) continue;
-                    v = func_00287218(func_0027ae78(id), qq) ? D_00373e00 : D_00373dfc;
+                    v = Tz__CmNewFlg__isAbilityHistForm(func_0027ae78(id), qq) ? D_00373e00 : D_00373dfc;
                 } else {
                     if (!Tz__CmNewFlg__isAbilityNewMember(0, qq)) continue;
                     v = Tz__CmNewFlg__isAbilityHistMember(0, qq) ? D_00373e00 : D_00373dfc;

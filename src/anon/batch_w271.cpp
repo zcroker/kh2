@@ -71,7 +71,7 @@ u8* func_002891b8(void*, s32);
 u32 func_0023aa78(void*);
 u32 func_0023aa98(void*);
 void Tz__Select__SetExOffset(void*, s32, u32, s32);
-u32 func_0028dd90(u32);  // mod10_classify_012
+u32 Tz__MenuUtil__GetAlignType(u32);  // mod10_classify_012
 u32 func_0028ddd8(u32);
 void func_001395f8(u8*);
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32);

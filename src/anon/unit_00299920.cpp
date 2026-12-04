@@ -27,12 +27,12 @@ s32 func_00192048(s32) asm("func_00192048");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 s32 jm_isFullOpen(void) asm("_ZN2Tz6Jiminy10isFullOpenEv");
-s32 func_002a0360(void) asm("func_002a0360");
+s32 Tz__JmAnsem__isEnableAnsemReport(void) asm("Tz__JmAnsem__isEnableAnsemReport");
 s32 func_002aa2f8(s32) asm("func_002aa2f8");
 s32 func_002aa378(s32) asm("func_002aa378");
 s32 func_002ad338(void) asm("func_002ad338");
-s32 func_002aa098(s32) asm("func_002aa098");
-s32 func_002aa148(s32) asm("func_002aa148");
+s32 Tz__JmNewInfo__isWorldCharaNew(s32) asm("Tz__JmNewInfo__isWorldCharaNew");
+s32 Tz__JmNewInfo__isWorldCharaHist(s32) asm("Tz__JmNewInfo__isWorldCharaHist");
 s32 func_002ad1b0(s32) asm("func_002ad1b0");
 s32 Tz__JmNewInfo__isTreasureNew(s32) asm("Tz__JmNewInfo__isTreasureNew");
 s32 func_002ab620(s32) asm("func_002ab620");
@@ -56,11 +56,11 @@ s32 Tz__JmMiniGame__isEnable(s32) asm("Tz__JmMiniGame__isEnable");
 s32 func_002ab100(s32) asm("func_002ab100");
 s32 func_002ab180(s32) asm("func_002ab180");
 s32 func_002ad950(s32) asm("func_002ad950");
-s32 func_002a6500(void) asm("func_002a6500");
+s32 Tz__JmBattle__isEnableBattleReport(void) asm("Tz__JmBattle__isEnableBattleReport");
 s32 func_002aaa38(s32) asm("func_002aaa38");
 s32 func_002aaab8(s32) asm("func_002aaab8");
 s32 func_002ad660(void) asm("func_002ad660");
-s32 func_002a7530(void) asm("func_002a7530");
+s32 Tz__JmSynthe__isEnable(void) asm("Tz__JmSynthe__isEnable");
 s32 func_002abc60(s32) asm("func_002abc60");
 s32 func_002abce8(s32) asm("func_002abce8");
 s32 func_002adf60(s32) asm("func_002adf60");
@@ -87,7 +87,7 @@ void Tz__JmCollection__SetupSelMess(void) {
         s32 a = 0;
         switch (i) {
         case 0:
-            if (!func_002a0360()) {
+            if (!Tz__JmAnsem__isEnableAnsemReport()) {
                 if (!jm_isFullOpen()) continue;
                 show = 0;
             }
@@ -97,17 +97,17 @@ void Tz__JmCollection__SetupSelMess(void) {
             break;
         case 1:
             for (j = 0; j < 15; j++) {
-                a = func_002aa098(j);
+                a = Tz__JmNewInfo__isWorldCharaNew(j);
                 if (a) goto found;
             }
-            a = func_002aa098(16);
+            a = Tz__JmNewInfo__isWorldCharaNew(16);
             if (a) {
             found:
                 for (j = 0; j < 15; j++) {
-                    b = func_002aa148(j);
+                    b = Tz__JmNewInfo__isWorldCharaHist(j);
                     if (!b) goto cpart;
                 }
-                b = func_002aa148(16);
+                b = Tz__JmNewInfo__isWorldCharaHist(16);
             }
         cpart:
             for (j = 0; j < 15; j++) {
@@ -118,13 +118,13 @@ void Tz__JmCollection__SetupSelMess(void) {
         done:
             break;
         case 2:
-            a = func_002aa098(17);
-            b = func_002aa148(17);
+            a = Tz__JmNewInfo__isWorldCharaNew(17);
+            b = Tz__JmNewInfo__isWorldCharaHist(17);
             c = func_002ad1b0(17);
             break;
         case 3:
-            a = func_002aa098(18);
-            b = func_002aa148(18);
+            a = Tz__JmNewInfo__isWorldCharaNew(18);
+            b = Tz__JmNewInfo__isWorldCharaHist(18);
             c = func_002ad1b0(18);
             break;
         case 4:
@@ -176,7 +176,7 @@ void Tz__JmCollection__SetupSelMess(void) {
             c = func_002ad950(-1);
             break;
         case 9:
-            if (!func_002a6500()) {
+            if (!Tz__JmBattle__isEnableBattleReport()) {
                 if (!jm_isFullOpen()) continue;
                 show = 0;
             }
@@ -185,7 +185,7 @@ void Tz__JmCollection__SetupSelMess(void) {
             c = func_002ad660();
             break;
         case 10:
-            if (!func_002a7530()) {
+            if (!Tz__JmSynthe__isEnable()) {
                 if (!jm_isFullOpen()) continue;
                 show = 0;
             }
@@ -248,16 +248,16 @@ void func_002aed60(void) asm("func_002aed60");
 void Tz__JmTreasure__Setup(void) asm("Tz__JmTreasure__Setup");
 void Tz__JmQuest__Setup(void) asm("Tz__JmQuest__Setup");
 void Tz__JmMiniGame__Setup(void) asm("Tz__JmMiniGame__Setup");
-void func_002a4e38(void) asm("func_002a4e38");
+void Tz__JmBattle__SetupTop(void) asm("Tz__JmBattle__SetupTop");
 void Tz__JmSynthe__Setup(void) asm("Tz__JmSynthe__Setup");
-void func_002a0908(s32) asm("func_002a0908");
+void Tz__JmDiagram__Setup(s32) asm("Tz__JmDiagram__Setup");
 void func_0029a368(void) asm("func_0029a368");
 s32 func_00289310(s32) asm("func_00289310");
 s32 func_00276398(void) asm("func_00276398");
 void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32) asm("func_00287c90");
 void Tz__JmCollection__SelCheck(void) asm("Tz__JmCollection__SelCheck");
-s32 func_00287df0(s32, s32, s32, void (*)(void), s32) asm("func_00287df0");
+s32 Tz__MenuBase__PadSE(s32, s32, s32, void (*)(void), s32) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(s32) asm("func_00242848");
 void func_00287da0(void) asm("func_00287da0");
 void func_00276150(s32, s32*, s32*) asm("func_00276150");
@@ -271,8 +271,8 @@ void func_002765e8(s32, s32, s32) asm("func_002765e8");
 s32 func_00288040(void) asm("func_00288040");
 void func_00288018(void) asm("func_00288018");
 /*TARGET 00299e70*/
-void func_00299e70(void) asm("func_00299e70");
-void func_00299e70(void)
+void Tz__JmCollection__Control(void) asm("Tz__JmCollection__Control");
+void Tz__JmCollection__Control(void)
 {
     s32 r = func_00289380(D_0035f200);
     s32 mode = func_00287cd0();
@@ -302,9 +302,9 @@ void func_00299e70(void)
         case 26: case 34: Tz__JmTreasure__Setup(); break;
         case 35: Tz__JmQuest__Setup(); break;
         case 36: Tz__JmMiniGame__Setup(); break;
-        case 37: func_002a4e38(); break;
+        case 37: Tz__JmBattle__SetupTop(); break;
         case 39: Tz__JmSynthe__Setup(); break;
-        case 40: func_002a0908(-1); break;
+        case 40: Tz__JmDiagram__Setup(-1); break;
         }
         return;
     }
@@ -315,7 +315,7 @@ void func_00299e70(void)
         Tz__Jiminy__SetLoopMainFrame();
     }
     if (mode == 0 && func_00276398()) func_00287c90(1);
-    if (!func_00242848(func_00287df0(r, func_00289310(D_0035f200), 1, Tz__JmCollection__SelCheck, 1))) {
+    if (!func_00242848(Tz__MenuBase__PadSE(r, func_00289310(D_0035f200), 1, Tz__JmCollection__SelCheck, 1))) {
         switch (r) {
         case -4:
             func_00287da0();
@@ -510,24 +510,24 @@ void Tz__JmCollection__CreateGra(u8 flag) {
 
 // 0029a5f0 (was src/anon/batch_w259.cpp)
 namespace n0029a5f0 {
-s32 func_002a0360(void) asm("func_002a0360");
+s32 Tz__JmAnsem__isEnableAnsemReport(void) asm("Tz__JmAnsem__isEnableAnsemReport");
 s32 Tz__JmQuest__isEnable(s32) asm("Tz__JmQuest__isEnable");
 s32 Tz__JmMiniGame__isEnable(s32) asm("Tz__JmMiniGame__isEnable");
 s32 Tz__JmPuzzle__isEnable(void) asm("Tz__JmPuzzle__isEnable");
-s32 func_002a6500(void) asm("func_002a6500");
-s32 func_002a7530(void) asm("func_002a7530");
+s32 Tz__JmBattle__isEnableBattleReport(void) asm("Tz__JmBattle__isEnableBattleReport");
+s32 Tz__JmSynthe__isEnable(void) asm("Tz__JmSynthe__isEnable");
 /*TARGET 0029a5f0*/
 s32 Tz__JmCollection__Cur2SelNum(s32 idx) asm("Tz__JmCollection__Cur2SelNum");
 s32 Tz__JmCollection__Cur2SelNum(s32 idx) {
     s32 tbl[12];
     s32* p = tbl;
     for (s32 i = 0; i < 12; i++) {
-        if (i == 0 && !func_002a0360()) continue;
+        if (i == 0 && !Tz__JmAnsem__isEnableAnsemReport()) continue;
         if (i == 7 && !Tz__JmQuest__isEnable(-1)) continue;
         if (i == 8 && !Tz__JmMiniGame__isEnable(-1)) continue;
         if (i == 5 && !Tz__JmPuzzle__isEnable()) continue;
-        if (i == 9 && !func_002a6500()) continue;
-        if (i == 10 && !func_002a7530()) continue;
+        if (i == 9 && !Tz__JmBattle__isEnableBattleReport()) continue;
+        if (i == 10 && !Tz__JmSynthe__isEnable()) continue;
         *p++ = i;
     }
     return tbl[idx];
@@ -650,8 +650,8 @@ void func_0031acc0(u8*) asm("func_0031acc0");
 void func_00239870(u8*) asm("func_00239870");
 void func_0031a840(u8*) asm("func_0031a840");
 /*TARGET 0029a8e0*/
-void func_0029a8e0(void) asm("func_0029a8e0");
-void func_0029a8e0(void) {
+void Tz__JmDic__Exit(void) asm("Tz__JmDic__Exit");
+void Tz__JmDic__Exit(void) {
     if (D_0035f5ac) {
         func_00106420(D_0035f5ac);
         D_0035f5ac = 0;
@@ -737,8 +737,8 @@ s32 func_00139d78(void*) asm("func_00139d78");
 void Tz__MenuObj__DestroyObj(u8*) asm("Tz__MenuObj__DestroyObj");
 void func_0029e9d0(void) asm("func_0029e9d0");
 /*TARGET 0029aac0*/
-void func_0029aac0(s32 k) asm("func_0029aac0");
-void func_0029aac0(s32 k)
+void Tz__JmDic__LeaveAll(s32 k) asm("Tz__JmDic__LeaveAll");
+void Tz__JmDic__LeaveAll(s32 k)
 {
     s32 v = func_00287bc0();
     if (!((u32)(v - 14) < 2 || v == 18 || v == 21 || v == 16 || v == 19 || v == 22 || v == 17 || v == 20 || v == 23)) return;
@@ -848,29 +848,29 @@ extern u8 D_00374ad8[] asm("D_00374ad8");
 extern s8 D_0035f5c4 asm("D_0035f5c4");
 void func_00288e88(s32) asm("func_00288e88");
 s32 func_00287bc0() asm("func_00287bc0");
-void func_0028f4a0(void*) asm("func_0028f4a0");
+void Tz__SelHist__SetSeqList2(void*) asm("Tz__SelHist__SetSeqList2");
 void func_0029ae30() asm("func_0029ae30");
-void func_0029af20() asm("func_0029af20");
+void Tz__JmDic__SetupWorldSel() asm("Tz__JmDic__SetupWorldSel");
 void func_0029e950(s32) asm("func_0029e950");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
-void func_0029b698() asm("func_0029b698");
+void Tz__JmDic__SetupCharaSel() asm("Tz__JmDic__SetupCharaSel");
 void func_0029be08() asm("func_0029be08");
 /*TARGET 0029ae40*/
 void Tz__JmDic__Setup() asm("Tz__JmDic__Setup");
 void Tz__JmDic__Setup() {
     func_00288e88(D_0035f200_x9084);
     s32 n = func_00287bc0();
-    func_0028f4a0(D_00374ad8);
+    Tz__SelHist__SetSeqList2(D_00374ad8);
     func_0029ae30();
     switch (n) {
     case 14:
-        func_0029af20();
+        Tz__JmDic__SetupWorldSel();
         break;
     case 15: case 18: case 21:
         if (n == 18) func_0029e950(17);
         else if (n == 21) func_0029e950(18);
         func_002765e8(15, 0, 0);
-        func_0029b698();
+        Tz__JmDic__SetupCharaSel();
         break;
     case 16: case 19: case 22:
         D_0035f5c4 = -1;

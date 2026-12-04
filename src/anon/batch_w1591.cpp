@@ -1,10 +1,10 @@
 #include "../common/types.h"
 extern "C" {
 s32 func_00289310(s32);
-void func_0029cdf8();
-void func_0029d008();
+void Tz__JmDic__UpdateWorldSel();
+void Tz__JmDic__UpdateCharaSel();
 void Tz__JmDic__UpdateNewMark();
-void func_0029daa0();
+void Tz__JmDic__ChkScrollMark();
 void func_0029cd70(s32 a0, s32 a1);  // 0x0029cd70: definition moved into src/anon/unit_0029ba88.cpp
 s32 func_00287bc0();
 void Tz__JmPuzzle__CtrlTop(); void Tz__JmPuzzle__CtrlSel(); void func_002afe18(); void Tz__JmPuzzle__CtrlTutorial(); void func_002b14f0(); void Tz__JmTreasure__CtrlPieceInfo();

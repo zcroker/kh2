@@ -40,12 +40,12 @@ void YS__PLAYER___OVR_add_hp(u8*, u32, s32, s32);
 void func_001a1a50(Sub1cf*, s32);
 void YS__INTERVAL_INFO__start(u8*, s32, f32);  // clear_fields_0_4_32
 void func_001c8d80(u8*, s32);
-s32 func_002a0360(void);
+s32 Tz__JmAnsem__isEnableAnsemReport(void);
 s32 Tz__JmQuest__isEnable(s32);
 s32 Tz__JmMiniGame__isEnable(s32);
 s32 Tz__JmPuzzle__isEnable(void);
-s32 func_002a6500(void);
-s32 func_002a7530(void);
+s32 Tz__JmBattle__isEnableBattleReport(void);
+s32 Tz__JmSynthe__isEnable(void);
 s32 Tz__JmCollection__Cur2SelNum(s32 idx);  // 0x0029a5f0: definition moved into src/anon/unit_00299920.cpp
 void func_001cfbd8(u8* p, u32 a1, u32 a2, u32 a3);  // 0x001cfbd8: definition moved into src/anon/unit_001cf0b0.cpp
 

@@ -25,7 +25,7 @@ s32 func_00289310(void*);
 s32 func_00276398(void);
 void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
-s32 func_00287df0(s32, s32, s32, void*, s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, void*, s32);
 void func_002b3b78(void);
 s32 func_00242848(s32);
 s32 func_0028b038(void*);

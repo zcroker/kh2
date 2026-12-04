@@ -133,8 +133,8 @@ void Tz__JmAlbum__Init(void) {
 // 00297d78 (was src/anon/auto80_199_queue.cpp)
 namespace n00297d78 {
 /*TARGET 00297d78*/
-void func_00297d78(void) asm("_Z13func_00297d78v");
-void func_00297d78(void) {
+void Tz__JmAlbum__Exit(void) asm("_Z17Tz__JmAlbum__Exitv");
+void Tz__JmAlbum__Exit(void) {
     if (D_0035f598 != 0) {
         func_00106420(D_0035f598);
         D_0035f598 = 0;
@@ -154,8 +154,8 @@ void func_00297d78(void) {
 // 00297df8 (was src/anon/misc_2.cpp)
 namespace n00297df8 {
 /*TARGET 00297df8*/
-void func_00297df8(void* self) asm("_Z13func_00297df8Pv");
-void func_00297df8(void* self) {}
+void Tz__JmAlbum__FadeOutAll(void* self) asm("_Z23Tz__JmAlbum__FadeOutAllPv");
+void Tz__JmAlbum__FadeOutAll(void* self) {}
 }  // namespace n00297df8
 
 // 00297e00 (was src/anon/auto80_199_queue.cpp)

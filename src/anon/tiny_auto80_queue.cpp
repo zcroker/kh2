@@ -508,18 +508,18 @@ extern "C" void func_0027acf8(...);
 extern "C" void Tz__ItemPicDraw__Create(...);
 extern "C" u32 func_00281c30(...);
 extern "C" void func_00281f40(...);
-extern "C" void func_00281f48(...);  // memset_1920
+extern "C" void Tz__ItemInfo__SetItemInfo(...);  // memset_1920
 extern "C" void func_00281f70(...);
-extern "C" void func_00281f90(...);
+extern "C" void Tz__ItemInfo__ItemInfo(...);
 extern "C" u32 Tz__CmTutorial__CreateList(...);
 extern "C" void func_002835a8(...);
 extern "C" void func_002835d8(...);
-extern "C" void func_00283d00(...);
-extern "C" void func_00283f50(...);
+extern "C" void Tz__CmTutorial__GetDrawList(...);
+extern "C" void Tz__CmTutorial__Setup(...);
 extern "C" void func_00287c20(...);  // clear_global_flag_return_m1
 extern "C" void func_00287c78(...);
 extern "C" void func_00287da0(...) asm("_ZN2Tz8MenuBase7SetExitEv");
-extern "C" u32 func_00288be8(...);
+extern "C" u32 Tz__Select__Alloc(...);
 extern "C" u32 func_002891e8(...);
 extern "C" void Tz__Select__SetCurrent(...);
 extern "C" void func_0028abe0(...);
@@ -528,17 +528,17 @@ extern "C" u32 func_0028be58(...);
 extern "C" void func_0028ce38(...);
 extern "C" u32 func_0028d6e8(...) asm("_ZN2Tz8LightCur7isExistEv");
 extern "C" void func_00256ea8(...) asm("_ZN2Tz5CmTop12LeavePadHelpEv");
-extern "C" void func_0028f4d8(...);
+extern "C" void Tz__SelHist__Create(...);
 extern "C" void Tz__SelHist__FadeOut(...);  // record884_refresh_by_index
 extern "C" void func_0028f7e8(...);
 extern "C" u32 func_00290940(...);
-extern "C" u32 func_00290960(...);
+extern "C" u32 Tz__MenuFile__buildData(...);
 extern "C" void func_00290a60(...);
-extern "C" u32 func_00292a90(...);
+extern "C" u32 Tz__UnitLoad__isLoad(...);
 extern "C" void func_002926a8(...) asm("_ZN2Tz8LoadData10CacheAllocEPKc");
 extern "C" void func_00292b40(...);
 extern "C" void func_00293bd0(...);
-extern "C" void func_00293cb8(...);
+extern "C" void Tz__JMData__MakeFname(...);
 extern "C" void func_00294288(...);
 extern "C" void func_00295508(...);
 extern "C" void Tz__JmWorldSel__DrawUpdate(...);
@@ -1948,13 +1948,13 @@ u32 duplicate_unplaced_002806c8(u32 a0, u32 a1) {
 }
 
 extern "C" u32 func_00280ef8(...);
-extern "C" u32 func_00281008(...);
+extern "C" u32 Tz__PartyInfo__dtor(...);
 
 u32 duplicate_unplaced_002810c8(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r16, r17;
     r16 = r4;
     r17 = r5;
-    r2 = ((u32(*)(u32,u32))func_00281008)(r4, r5);
+    r2 = ((u32(*)(u32,u32))Tz__PartyInfo__dtor)(r4, r5);
     r4 = r16;
     r5 = r17;
     return ((u32(*)(u32,u32))func_00280ef8)(r4, r5);
@@ -1972,7 +1972,7 @@ u32 duplicate_unplaced_00281108(u32 a0) {
 
 extern "C" u32 func_001a3570(...);
 extern "C" u32 func_001a36e0(...);
-extern "C" u32 func_002812e0(...);
+extern "C" u32 Tz__PartyInfo__isIllegalWorld(...);
 
 u32 func_00281340(u32 a0);  // 0x00281340: definition moved into src/anon/unit_0027f2b0.cpp
 
@@ -2210,7 +2210,7 @@ extern "C" u32 func_001d4550(...);
 
 extern "C" u32 func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 extern "C" u32 func_00287bc0(...);
-extern "C" u32 func_00294ea8(...);
+extern "C" u32 Tz__JmWorldSel__LeaveAll(...);
 
 u32 func_002945a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002945a8: definition moved into src/anon/unit_00292e60.cpp
 
@@ -2268,7 +2268,7 @@ u32 duplicate_unplaced_00296fa0(u32 a0, u32 a1) {
 
 extern "C" u32 func_00106420(...);
 
-void func_00296fd0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00296fd0: definition moved into src/anon/unit_00295d28.cpp
+void Tz__JmStory__Exit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00296fd0: definition moved into src/anon/unit_00295d28.cpp
 
 
 
@@ -10666,7 +10666,7 @@ void duplicate_unplaced_00259570(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 void duplicate_unplaced_0025a1d0() {
     OvlShop__ItemShop__SetupConfirm();
-    func_0028f4d8(0, (u32)D_00372eea, 0);
+    Tz__SelHist__Create(0, (u32)D_00372eea, 0);
     func_00240be0();
 }
 
@@ -10688,7 +10688,7 @@ void duplicate_unplaced_0025cd40() {
 void duplicate_unplaced_0025dba8() {
     OvlShop__ItemShop__SetupConfirm();
     func_00240be0();
-    func_0028f4d8(0, 0x8A7F, 0);
+    Tz__SelHist__Create(0, 0x8A7F, 0);
 }
 
 void func_00262118();  // 0x00262118: definition moved into src/anon/unit_0025f6b8.cpp
@@ -10801,17 +10801,17 @@ void duplicate_unplaced_00281e70(u32 a0) {
 void duplicate_unplaced_00281e88(u32 a0) {
     u32 s0 = a0;
     func_00281f40(s0, 0u);
-    func_00281f48(s0);  // memset_1920
+    Tz__ItemInfo__SetItemInfo(s0);  // memset_1920
     func_00281f70(s0);
-    func_00281f90(s0);
+    Tz__ItemInfo__ItemInfo(s0);
 }
 
 void duplicate_unplaced_00281ec8(u32 a0) {
     u32 s0 = a0;
     func_00281f40(s0, 0u);
-    func_00281f48(s0);  // memset_1920
+    Tz__ItemInfo__SetItemInfo(s0);  // memset_1920
     func_00281f70(s0);
-    func_00281f90(s0);
+    Tz__ItemInfo__ItemInfo(s0);
 }
 
 u32 duplicate_unplaced_00282228(u32 a0, u32 a1, u32 a2) {
@@ -10822,15 +10822,15 @@ u32 duplicate_unplaced_00282228(u32 a0, u32 a1, u32 a2) {
 
 void func_00283180();  // 0x00283180: definition moved into src/anon/unit_00282c68.cpp
 
-void func_002831b0();  // 0x002831b0: definition moved into src/anon/unit_00282c68.cpp
+void Tz__CmTutorial__FadeOutAll();  // 0x002831b0: definition moved into src/anon/unit_00282c68.cpp
 
 u32 duplicate_unplaced_002831e0(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s1 = a1;
     func_00257708(1u);
     *(u32*)(*(u32*)(u32)&D_0035f2b4) = s1;
-    func_00283d00(s0);
-    func_00283f50();
+    Tz__CmTutorial__GetDrawList(s0);
+    Tz__CmTutorial__Setup();
     return Tz__CmTutorial__CreateList();
 }
 
@@ -10856,7 +10856,7 @@ u32 func_00285728();  // 0x00285728: definition moved into src/anon/unit_002853b
 
 void func_00287880(void* a0, u32 a1);  // 0x00287880: definition moved into src/anon/unit_00286d28.cpp
 
-void func_002878c8(void* a0);  // 0x002878c8: definition moved into src/anon/unit_00286d28.cpp
+void Tz__Mg2DTron__Leave(void* a0);  // 0x002878c8: definition moved into src/anon/unit_00286d28.cpp
 
 void duplicate_unplaced_00287b30() {
     D_0035f2f0 = 0;
@@ -10895,9 +10895,9 @@ void duplicate_unplaced_00288c20(void* a0) {
 void duplicate_unplaced_00288c58(void* a0, u32 a1) {
     u8* s1 = (u8*)a0;
     u32 s0 = a1 << 3;
-    *(u32*)(s1 + 40) = func_00288be8(a1 << 2);
-    *(u32*)(s1 + 44) = func_00288be8(s0);
-    *(u32*)(s1 + 48) = func_00288be8(s0);
+    *(u32*)(s1 + 40) = Tz__Select__Alloc(a1 << 2);
+    *(u32*)(s1 + 44) = Tz__Select__Alloc(s0);
+    *(u32*)(s1 + 48) = Tz__Select__Alloc(s0);
 }
 
 
@@ -10917,11 +10917,11 @@ done:
 
 void func_0028b4c0(void* a0, void* a1);  // 0x0028b4c0: definition moved into src/anon/unit_00288b00.cpp
 
-void func_0028b4f0(void* a0, void* a1);  // 0x0028b4f0: definition moved into src/anon/unit_00288b00.cpp
+void Tz__LaySeq__SetLayNum(void* a0, void* a1);  // 0x0028b4f0: definition moved into src/anon/unit_00288b00.cpp
 
-void func_0028b6f0(void* a0, void* a1);  // 0x0028b6f0: definition moved into src/anon/unit_00288b00.cpp
+void Tz__LaySeqMess__SetLayNum(void* a0, void* a1);  // 0x0028b6f0: definition moved into src/anon/unit_00288b00.cpp
 
-void func_0028b720(void* a0, void* a1);  // 0x0028b720: definition moved into src/anon/unit_00288b00.cpp
+void Tz__LaySeqMess__SetSeqNum(void* a0, void* a1);  // 0x0028b720: definition moved into src/anon/unit_00288b00.cpp
 
 void duplicate_unplaced_0028cc40(void* a0) {
     if (a0 != (void*)0) {
@@ -10962,7 +10962,7 @@ void duplicate_unplaced_00290a10(void* a0, void* a1, void* a2) {
     u8* s1 = (u8*)a0;
     void* s0 = a2;
     u32 v0 = func_001708f8(a1, (u32)-1);
-    func_00290960((u32)s1, v0, (u32)s0);
+    Tz__MenuFile__buildData((u32)s1, v0, (u32)s0);
     *(u8*)(s1 + 16) = 1;
 }
 
@@ -10974,7 +10974,7 @@ u32 duplicate_unplaced_002925c0() {
     return v0;
 }
 
-void func_00293780();  // 0x00293780: definition moved into src/anon/unit_00292e60.cpp
+void Tz__ChgMember__Exit();  // 0x00293780: definition moved into src/anon/unit_00292e60.cpp
 
 u32 func_00293f40(u32 a0);  // 0x00293f40: definition moved into src/anon/unit_00292e60.cpp
 
@@ -10992,7 +10992,7 @@ u32 duplicate_unplaced_00293fc0() {
     u32 base = 0x00360000u;
     func_00290940(*(u32*)(base + (s32)-2700));
     u32 v0 = func_00293db8(0, 0);
-    return func_00290960(*(u32*)(base + (s32)-2700), v0, 43);
+    return Tz__MenuFile__buildData(*(u32*)(base + (s32)-2700), v0, 43);
 }
 
 u32 duplicate_unplaced_002943b0(void* a0) {

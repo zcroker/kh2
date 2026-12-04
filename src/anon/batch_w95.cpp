@@ -389,14 +389,14 @@ void func_0023d4f8(void*, u32);
 void func_00287c20(void);  // clear_global_flag_return_m1
 void Tz__MenuItem__init(u32);
 void Tz__MenuBase__SavePadInit(u32);
-void func_00287910(u32 a, u32 b, u8 c);  // 0x00287910: definition moved into src/anon/unit_00286d28.cpp
+void Tz__MenuBase__Init(u32 a, u32 b, u8 c);  // 0x00287910: definition moved into src/anon/unit_00286d28.cpp
 
 extern u8 D_0035f4f0;
 union SeReqRef { SeReq* p; s16 h; };
 extern SeReqRef D_0035f4e8;
 TaskInfo* func_00103eb0(void);
 s32 TASK_MANAGER__hasTask(u32, void (*)(void));  // list_contains_id
-void func_002933b8(void);
+void Tz__ChgWeapon__LoadWeaponThread(void);
 u32* func_001a8bd0(s32);
 u32 func_001a8c10(u32*, s32);
 void func_00293350(s16, s16, s16);
@@ -410,7 +410,7 @@ s32 func_00289310(u32);
 s32 func_00276398(void);  // state_is_150
 void Tz__Jiminy__SetParentSeqNum(u32, u32);
 void func_00287c90(u32);
-u32 func_00287df0(s32, s32, u32, u32, u32);
+u32 Tz__MenuBase__PadSE(s32, s32, u32, u32, u32);
 s32 func_00242848(u32);
 void func_00287da0(void);
 void Tz__JmReport__ControlRoxas(void);  // 0x002968d8: definition moved into src/anon/unit_00295d28.cpp

@@ -4436,3 +4436,209 @@ addr	name	source	confidence	reason
 001af7c0	YS__GAMEOVER__get_motion	opus-helper	likely	E3 symbol YS::GAMEOVER::get_motion(unsigned int) (tier med); class agrees with named neighbours
 001af9e8	YS__GAMEOVER__IsExec	opus-helper	likely	E3 symbol YS::GAMEOVER::IsExec() (tier med); class agrees with named neighbours
 001af9f8	YS__GAMEOVER__Abort	opus-helper	likely	E3 symbol YS::GAMEOVER::Abort() (tier med); class agrees with named neighbours
+0027ead0	Tz__SimpleStat__Loop	opus-helper	likely	E3 symbol Tz::SimpleStat::Loop() (tier med); class agrees with named neighbours
+0027f7f0	Tz__GumiPause__CtrlTop	opus-helper	likely	E3 symbol Tz::GumiPause::CtrlTop() (tier med); class agrees with named neighbours
+0027f9d8	Tz__GumiPause__CtrlAdvice	opus-helper	likely	E3 symbol Tz::GumiPause::CtrlAdvice() (tier med); class agrees with named neighbours
+0027fd38	Tz__GumiPause__UpdateSubSelector	opus-helper	likely	E3 symbol Tz::GumiPause::UpdateSubSelector() (tier med); class agrees with named neighbours
+0027ff00	Tz__GumiPause__GetAdviceInfo	opus-helper	likely	E3 symbol Tz::GumiPause::GetAdviceInfo() (tier sim-med); class agrees with named neighbours
+00280a50	Tz__GumiGameOver__Setup	opus-helper	likely	E3 symbol Tz::GumiGameOver::Setup() (tier med); class agrees with named neighbours
+00281058	Tz__PartyInfo__Reload	opus-helper	likely	E3 symbol Tz::PartyInfo::Reload(int) (tier med); class agrees with named neighbours
+00281158	Tz__PartyInfo__GetNameId	opus-helper	likely	E3 symbol Tz::PartyInfo::GetNameId(int) (tier sim-sandwich); class agrees with named neighbours
+002812e0	Tz__PartyInfo__isIllegalWorld	opus-helper	likely	E3 symbol Tz::PartyInfo::isIllegalWorld() (tier sim-med); class agrees with named neighbours
+002816f0	Tz__ItemPicDraw__Exit	opus-helper	likely	E3 symbol Tz::ItemPicDraw::Exit() (tier sim-rerun-high); class agrees with named neighbours
+002817d8	Tz__ItemPicDraw__SetData	opus-helper	likely	E3 symbol Tz::ItemPicDraw::SetData(int, int, int, Tz::Layout*, int, short const*, short const*) (tier sim-sib-med); class agrees with named neighbours
+00281d48	Tz__ItemPicDraw__ChkLoadEntry	opus-helper	likely	E3 symbol Tz::ItemPicDraw::ChkLoadEntry() (tier sim-med); class agrees with named neighbours
+00281f48	Tz__ItemInfo__SetItemInfo	opus-helper	likely	E3 symbol Tz::ItemInfo::SetItemInfo(int, int) (tier sim-sib-med); class agrees with named neighbours
+00281f90	Tz__ItemInfo__ItemInfo	opus-helper	likely	E3 symbol Tz::ItemInfo::ItemInfo() (tier sim-med); class agrees with named neighbours
+00282620	Tz__ItemInfo__AddKnowItemInfo	opus-helper	likely	E3 symbol Tz::ItemInfo::AddKnowItemInfo() (tier med); class agrees with named neighbours
+00282858	Tz__ItemInfo__MakeStockMsg	opus-helper	likely	E3 symbol Tz::ItemInfo::MakeStockMsg(int, int) (tier med); class agrees with named neighbours
+00282940	Tz__ItemInfo__MakeCommandMsg	opus-helper	likely	E3 symbol Tz::ItemInfo::MakeCommandMsg(int, int) (tier med); class agrees with named neighbours
+00282b00	Tz__ItemInfo__MakeEquipMsg	opus-helper	likely	E3 symbol Tz::ItemInfo::MakeEquipMsg() (tier med); class agrees with named neighbours
+00282cb8	Tz__ItemInfo__MakeEmptyMsg	opus-helper	likely	E3 symbol Tz::ItemInfo::MakeEmptyMsg(int) (tier med); class agrees with named neighbours
+002831b0	Tz__CmTutorial__FadeOutAll	opus-helper	likely	E3 symbol Tz::CmTutorial::FadeOutAll() (tier sim-med); class agrees with named neighbours
+00284650	Tz__Ending__LoopAll	opus-helper	likely	E3 symbol Tz::Ending::LoopAll() (tier med); class agrees with named neighbours
+00285070	Tz__Ending__CtrlInfo	opus-helper	likely	E3 symbol Tz::Ending::CtrlInfo() (tier med); class agrees with named neighbours
+002854d8	Tz__Ending__CreateWin	opus-helper	likely	E3 symbol Tz::Ending::CreateWin(int, bool) (tier med); class agrees with named neighbours
+002859c0	Tz__CmNewFlg__Init	opus-helper	likely	E3 symbol Tz::CmNewFlg::Init() (tier med); class agrees with named neighbours
+00287218	Tz__CmNewFlg__isAbilityHistForm	opus-helper	likely	E3 symbol Tz::CmNewFlg::isAbilityHistForm(int, int) (tier sim-med); class agrees with named neighbours
+002878c8	Tz__Mg2DTron__Leave	opus-helper	likely	E3 symbol Tz::Mg2DTron::Leave(int) (tier sim-sib-med); class agrees with named neighbours
+00287910	Tz__MenuBase__Init	opus-helper	likely	E3 symbol Tz::MenuBase::Init(int, int, bool) (tier med); class agrees with named neighbours
+00287df0	Tz__MenuBase__PadSE	opus-helper	likely	E3 symbol Tz::MenuBase::PadSE(int, bool, bool, bool (*)(int), bool) (tier sim-med); class agrees with named neighbours
+00287eb8	Tz__MenuBase__SetLoadImage	opus-helper	likely	E3 symbol Tz::MenuBase::SetLoadImage(bool) (tier med); class agrees with named neighbours
+00287ec8	Tz__MenuBase__GetLoadImage	opus-helper	likely	E3 symbol Tz::MenuBase::GetLoadImage() (tier med); class agrees with named neighbours
+00287f30	Tz__MenuBase__SavePadExit	opus-helper	likely	E3 symbol Tz::MenuBase::SavePadExit() (tier med); class agrees with named neighbours
+00288478	Tz__MenuBasic__MenuThread	opus-helper	likely	E3 symbol Tz::MenuBasic::MenuThread(TASK*) (tier sim-rerun-med); class agrees with named neighbours
+00288670	Tz__MenuBasic__StartFade	opus-helper	likely	E3 symbol Tz::MenuBasic::StartFade(void (*)()) (tier med); class agrees with named neighbours
+00288be8	Tz__Select__Alloc	opus-helper	likely	E3 symbol Tz::Select::Alloc(unsigned int) (tier sim-sib-high); class agrees with named neighbours
+00288c20	Tz__Select__Free	opus-helper	likely	E3 symbol Tz::Select::Free(void*) (tier sim-sib-high); class agrees with named neighbours
+00288ce0	Tz__Select__Set	opus-helper	likely	E3 symbol Tz::Select::Set(Tz::MenuItem*, int, short const*, short const*) (tier sim-med); class agrees with named neighbours
+00289038	Tz__Select__SetSeqNum	opus-helper	likely	E3 symbol Tz::Select::SetSeqNum(int, bool, bool, int, bool, int) (tier sim-med); class agrees with named neighbours
+0028afd0	Tz__Select__SetSelectTop	opus-helper	likely	E3 symbol Tz::Select::SetSelectTop(int) (tier sim-med); class agrees with named neighbours
+0028b1b8	Tz__Select__GetSelectDisable	opus-helper	likely	E3 symbol Tz::Select::GetSelectDisable() (tier sim-low); class agrees with named neighbours
+0028b200	Tz__Select__Set2DMode	opus-helper	likely	E3 symbol Tz::Select::Set2DMode(int, int) (tier sim-low); class agrees with named neighbours
+0028b258	Tz__Select__PressAnyKey	opus-helper	likely	E3 symbol Tz::Select::PressAnyKey(unsigned int) (tier sim-sib-med); class agrees with named neighbours
+0028b4f0	Tz__LaySeq__SetLayNum	opus-helper	likely	E3 symbol Tz::LaySeq::SetLayNum(short const*) (tier sim-med); class agrees with named neighbours
+0028b6f0	Tz__LaySeqMess__SetLayNum	opus-helper	likely	E3 symbol Tz::LaySeqMess::SetLayNum(short const*) (tier sim-rerun-med); class agrees with named neighbours
+0028b720	Tz__LaySeqMess__SetSeqNum	opus-helper	likely	E3 symbol Tz::LaySeqMess::SetSeqNum(short const*) (tier sim-rerun-med); class agrees with named neighbours
+0028bfc0	Tz__ScrollBar__SetMax	opus-helper	likely	E3 symbol Tz::ScrollBar::SetMax(int) (tier med); class agrees with named neighbours
+0028c0a0	Tz__MenuItem__start_2	opus-helper	likely	E3 symbol Tz::MenuItem::start(void*, YI::IMAGE*, int, int, int) (tier sim-med); class agrees with named neighbours
+0028d008	Tz__MenuCursor__isExist	opus-helper	likely	E3 symbol Tz::MenuCursor::isExist(int) (tier sim-sandwich); class agrees with named neighbours
+0028d068	Tz__MenuCursor__SetPri	opus-helper	likely	E3 symbol Tz::MenuCursor::SetPri(int, int) (tier sim-sandwich); class agrees with named neighbours
+0028d2a0	Tz__LightCur__update	opus-helper	likely	E3 symbol Tz::LightCur::update() (tier sim-low); class agrees with named neighbours
+0028d320	Tz__LightCur__draw	opus-helper	likely	E3 symbol Tz::LightCur::draw() (tier med); class agrees with named neighbours
+0028d660	Tz__LightCur__setParent	opus-helper	likely	E3 symbol Tz::LightCur::setParent(dk::Sprite*) (tier sim-med); class agrees with named neighbours
+0028dd90	Tz__MenuUtil__GetAlignType	opus-helper	likely	E3 symbol Tz::MenuUtil::GetAlignType(int) (tier sim-sandwich); class agrees with named neighbours
+0028e438	Tz__MultiSeq__setNum	opus-helper	likely	E3 symbol Tz::MultiSeq::setNum(int, int, int) (tier sim-med); class agrees with named neighbours
+0028e560	Tz__MultiSeq__setMultiNum	opus-helper	likely	E3 symbol Tz::MultiSeq::setMultiNum(short*, int, int) (tier sim-low); class agrees with named neighbours
+0028e5e0	Tz__MultiSeq__setMultiNextNum	opus-helper	likely	E3 symbol Tz::MultiSeq::setMultiNextNum(short*, int) (tier sim-sib-med); class agrees with named neighbours
+0028e710	Tz__MultiSeq__setParent	opus-helper	likely	E3 symbol Tz::MultiSeq::setParent(dk::Sprite*) (tier sim-low); class agrees with named neighbours
+0028e870	Tz__MultiSeq__setOffsetPos	opus-helper	likely	E3 symbol Tz::MultiSeq::setOffsetPos(int, int) (tier sim-low); class agrees with named neighbours
+0028ebf8	Tz__MultiSeq__update	opus-helper	likely	E3 symbol Tz::MultiSeq::update() (tier med); class agrees with named neighbours
+0028f4a0	Tz__SelHist__SetSeqList2	opus-helper	likely	E3 symbol Tz::SelHist::SetSeqList2(short const*) (tier sim-low); class agrees with named neighbours
+0028f4d8	Tz__SelHist__Create	opus-helper	likely	E3 symbol Tz::SelHist::Create(int, int, bool) (tier med); class agrees with named neighbours
+0028f930	Tz__SelHist__isExist	opus-helper	likely	E3 symbol Tz::SelHist::isExist(int) (tier sim-med); class agrees with named neighbours
+0028fc78	Tz__MunnyDraw__MunnyDraw	opus-helper	likely	E3 symbol Tz::MunnyDraw::MunnyDraw(int, int, short const*) (tier sim-med); class agrees with named neighbours
+0028fd68	Tz__MunnyDraw__Leave	opus-helper	likely	E3 symbol Tz::MunnyDraw::Leave() (tier sim-sib-med); class agrees with named neighbours
+0028fe38	Tz__MunnyDraw__Create	opus-helper	likely	E3 symbol Tz::MunnyDraw::Create(int, void*, YI::IMAGE*, int) (tier sim-med); class agrees with named neighbours
+00290198	Tz__TimeDraw__TimeDraw	opus-helper	likely	E3 symbol Tz::TimeDraw::TimeDraw(int, int, int, short const*) (tier sim-med); class agrees with named neighbours
+00290960	Tz__MenuFile__buildData	opus-helper	likely	E3 symbol Tz::MenuFile::buildData(void*, int) (tier sim-sib-med); class agrees with named neighbours
+00291110	Tz__ItemStat__CreateEquip	opus-helper	likely	E3 symbol Tz::ItemStat::CreateEquip(int, int, int, dk::Sprite*, int, int) (tier med); class agrees with named neighbours
+002911f8	Tz__ItemStat__isExist	opus-helper	likely	E3 symbol Tz::ItemStat::isExist() (tier sim-low); class agrees with named neighbours
+00291380	Tz__ItemStat__CheckParam	opus-helper	likely	E3 symbol Tz::ItemStat::CheckParam(int) (tier med); class agrees with named neighbours
+00292a90	Tz__UnitLoad__isLoad	opus-helper	likely	E3 symbol Tz::UnitLoad::isLoad(int) (tier sim-sib-med); class agrees with named neighbours
+00292eb0	Tz__UnitLoad__ReadCallback	opus-helper	likely	E3 symbol Tz::UnitLoad::ReadCallback(void*, unsigned int, void*) (tier sim-low); class agrees with named neighbours
+00292f18	Tz__UnitLoad__BackReadItem	opus-helper	likely	E3 symbol Tz::UnitLoad::BackReadItem() (tier med); class agrees with named neighbours
+00292fe8	Tz__UnitLoad__BackReadFace	opus-helper	likely	E3 symbol Tz::UnitLoad::BackReadFace() (tier sim-med); class agrees with named neighbours
+00293148	Tz__UnitLoad__GetAddr	opus-helper	likely	E3 symbol Tz::UnitLoad::GetAddr(int) (tier med); class agrees with named neighbours
+002931a8	Tz__UnitLoad__SetFname	opus-helper	likely	E3 symbol Tz::UnitLoad::SetFname(char const*) (tier sim-sib-med); class agrees with named neighbours
+002932f8	Tz__ChgWeapon__Exit	opus-helper	likely	E3 symbol Tz::ChgWeapon::Exit() (tier sim-med); class agrees with named neighbours
+002933b8	Tz__ChgWeapon__LoadWeaponThread	opus-helper	likely	E3 symbol Tz::ChgWeapon::LoadWeaponThread(TASK*) (tier med); class agrees with named neighbours
+002933d8	Tz__ChgWeapon__Set	opus-helper	likely	E3 symbol Tz::ChgWeapon::Set(int, int, int, Tz::ChgWeapon::Info*) (tier sim-low); class agrees with named neighbours
+00293500	Tz__ChgWeapon__SetOrg	opus-helper	likely	E3 symbol Tz::ChgWeapon::SetOrg(int, int, int) (tier med); class agrees with named neighbours
+00293668	Tz__ChgWeapon__isExist	opus-helper	likely	E3 symbol Tz::ChgWeapon::isExist() (tier med); class agrees with named neighbours
+002936d8	Tz__ChgWeapon__SetPause	opus-helper	likely	E3 symbol Tz::ChgWeapon::SetPause() (tier sim-sib-med); class agrees with named neighbours
+002936e8	Tz__ChgWeapon__ResetPause	opus-helper	likely	E3 symbol Tz::ChgWeapon::ResetPause() (tier med); class agrees with named neighbours
+002936f8	Tz__ChgWeapon__isPause	opus-helper	likely	E3 symbol Tz::ChgWeapon::isPause() (tier med); class agrees with named neighbours
+00293708	Tz__ChgMember__Init	opus-helper	likely	E3 symbol Tz::ChgMember::Init() (tier med); class agrees with named neighbours
+00293780	Tz__ChgMember__Exit	opus-helper	likely	E3 symbol Tz::ChgMember::Exit() (tier sim-med); class agrees with named neighbours
+00293948	Tz__ChgMember__ChkChangeMember	opus-helper	likely	E3 symbol Tz::ChgMember::ChkChangeMember() (tier med); class agrees with named neighbours
+00293ba0	Tz__ChgMember__isInitInfo	opus-helper	likely	E3 symbol Tz::ChgMember::isInitInfo() (tier med); class agrees with named neighbours
+00293bb0	Tz__ChgMember__SetInitInfo	opus-helper	likely	E3 symbol Tz::ChgMember::SetInitInfo() (tier med); class agrees with named neighbours
+00293cb8	Tz__JMData__MakeFname	opus-helper	likely	E3 symbol Tz::JMData::MakeFname(char*, int, char const*) (tier sim-rerun2-high); class agrees with named neighbours
+00294208	Tz__JmInfo__GetStoryLog	opus-helper	likely	E3 symbol Tz::JmInfo::GetStoryLog(int, int&, int&) (tier sim-med); class agrees with named neighbours
+00294408	Tz__JmInfo__isEnableDiagram	opus-helper	likely	E3 symbol Tz::JmInfo::isEnableDiagram(Tz::JmDiagramDataInfo const*) (tier sim-rerun-med); class agrees with named neighbours
+00294480	Tz__JmInfo__isEnableDiagramChara	opus-helper	likely	E3 symbol Tz::JmInfo::isEnableDiagramChara(Tz::JmDiagramDataInfo const*) (tier sim-rerun-med); class agrees with named neighbours
+002945a0	Tz__JmWorldSel__FadeOutAll	opus-helper	likely	E3 symbol Tz::JmWorldSel::FadeOutAll() (tier med); class agrees with named neighbours
+00294998	Tz__JmWorldSel__AdjustSelectorPos	opus-helper	likely	E3 symbol Tz::JmWorldSel::AdjustSelectorPos() (tier med); class agrees with named neighbours
+00294b80	Tz__JmWorldSel__Control	opus-helper	likely	E3 symbol Tz::JmWorldSel::Control() (tier med); class agrees with named neighbours
+00294ea8	Tz__JmWorldSel__LeaveAll	opus-helper	likely	E3 symbol Tz::JmWorldSel::LeaveAll() (tier sim-med); class agrees with named neighbours
+00294f78	Tz__JmWorldSel__CreateGra	opus-helper	likely	E3 symbol Tz::JmWorldSel::CreateGra(bool) (tier med); class agrees with named neighbours
+00295270	Tz__JmWorldSel__UpdateWorldName	opus-helper	likely	E3 symbol Tz::JmWorldSel::UpdateWorldName() (tier sim-med); class agrees with named neighbours
+002952f8	Tz__JmWorldSel__GetId2CurPos	opus-helper	likely	E3 symbol Tz::JmWorldSel::GetId2CurPos(int) (tier med); class agrees with named neighbours
+00295860	Tz__JmReport__FadeOutAll	opus-helper	likely	E3 symbol Tz::JmReport::FadeOutAll() (tier med); class agrees with named neighbours
+00295d28	Tz__JmReport__SetupSelMess	opus-helper	likely	E3 symbol Tz::JmReport::SetupSelMess() (tier med); class agrees with named neighbours
+00296168	Tz__JmReport__Control	opus-helper	likely	E3 symbol Tz::JmReport::Control() (tier med); class agrees with named neighbours
+00296588	Tz__JmReport__SetupRoxas	opus-helper	likely	E3 symbol Tz::JmReport::SetupRoxas() (tier med); class agrees with named neighbours
+002969e0	Tz__JmReport__FileAlloc	opus-helper	likely	E3 symbol Tz::JmReport::FileAlloc() (tier med); class agrees with named neighbours
+00296fd0	Tz__JmStory__Exit	opus-helper	likely	E3 symbol Tz::JmStory::Exit() (tier sim-med); class agrees with named neighbours
+00297008	Tz__JmStory__FadeOutAll	opus-helper	likely	E3 symbol Tz::JmStory::FadeOutAll() (tier med); class agrees with named neighbours
+00297050	Tz__JmStory__Setup	opus-helper	likely	E3 symbol Tz::JmStory::Setup() (tier med); class agrees with named neighbours
+00297478	Tz__JmStory__GetStoryInfo	opus-helper	likely	E3 symbol Tz::JmStory::GetStoryInfo() (tier med); class agrees with named neighbours
+00297630	Tz__JmStory__Control	opus-helper	likely	E3 symbol Tz::JmStory::Control() (tier med); class agrees with named neighbours
+00297d78	Tz__JmAlbum__Exit	opus-helper	likely	E3 symbol Tz::JmAlbum::Exit() (tier sim-sandwich); class agrees with named neighbours
+00297df8	Tz__JmAlbum__FadeOutAll	opus-helper	likely	E3 symbol Tz::JmAlbum::FadeOutAll() (tier med); class agrees with named neighbours
+00297e68	Tz__JmAlbum__Setup	opus-helper	likely	E3 symbol Tz::JmAlbum::Setup() (tier med); class agrees with named neighbours
+002986e0	Tz__JmAlbum__PhotoSetup	opus-helper	likely	E3 symbol Tz::JmAlbum::PhotoSetup() (tier med); class agrees with named neighbours
+00298e20	Tz__JmAlbum__DrawUpdate	opus-helper	likely	E3 symbol Tz::JmAlbum::DrawUpdate(Tz::Select*, int, int) (tier sim-med); class agrees with named neighbours
+00299090	Tz__JmAlbum__UpdateGra	opus-helper	likely	E3 symbol Tz::JmAlbum::UpdateGra() (tier med); class agrees with named neighbours
+00299290	Tz__JmAlbum__UpdateNewMark	opus-helper	likely	E3 symbol Tz::JmAlbum::UpdateNewMark() (tier med); class agrees with named neighbours
+00299550	Tz__JmCollection__Exit	opus-helper	likely	E3 symbol Tz::JmCollection::Exit() (tier sim-sandwich); class agrees with named neighbours
+002995a0	Tz__JmCollection__FadeOutAll	opus-helper	likely	E3 symbol Tz::JmCollection::FadeOutAll() (tier med); class agrees with named neighbours
+002995e8	Tz__JmCollection__Setup	opus-helper	likely	E3 symbol Tz::JmCollection::Setup() (tier med); class agrees with named neighbours
+00299e70	Tz__JmCollection__Control	opus-helper	likely	E3 symbol Tz::JmCollection::Control() (tier med); class agrees with named neighbours
+0029a8e0	Tz__JmDic__Exit	opus-helper	likely	E3 symbol Tz::JmDic::Exit() (tier sim-med); class agrees with named neighbours
+0029aac0	Tz__JmDic__LeaveAll	opus-helper	likely	E3 symbol Tz::JmDic::LeaveAll(int) (tier med); class agrees with named neighbours
+0029af20	Tz__JmDic__SetupWorldSel	opus-helper	likely	E3 symbol Tz::JmDic::SetupWorldSel() (tier med); class agrees with named neighbours
+0029b378	Tz__JmDic__CtrlWorldSel	opus-helper	likely	E3 symbol Tz::JmDic::CtrlWorldSel() (tier med); class agrees with named neighbours
+0029b698	Tz__JmDic__SetupCharaSel	opus-helper	likely	E3 symbol Tz::JmDic::SetupCharaSel() (tier med); class agrees with named neighbours
+0029c098	Tz__JmDic__CtrlCharaInfo	opus-helper	likely	E3 symbol Tz::JmDic::CtrlCharaInfo() (tier med); class agrees with named neighbours
+0029c5c8	Tz__JmDic__CtrlZoom	opus-helper	likely	E3 symbol Tz::JmDic::CtrlZoom() (tier med); class agrees with named neighbours
+0029cb28	Tz__JmDic__MovePage	opus-helper	likely	E3 symbol Tz::JmDic::MovePage(int) (tier med); class agrees with named neighbours
+0029cdf8	Tz__JmDic__UpdateWorldSel	opus-helper	likely	E3 symbol Tz::JmDic::UpdateWorldSel() (tier med); class agrees with named neighbours
+0029d008	Tz__JmDic__UpdateCharaSel	opus-helper	likely	E3 symbol Tz::JmDic::UpdateCharaSel() (tier med); class agrees with named neighbours
+0029d318	Tz__JmDic__CreateCharaInfo	opus-helper	likely	E3 symbol Tz::JmDic::CreateCharaInfo() (tier med); class agrees with named neighbours
+0029daa0	Tz__JmDic__ChkScrollMark	opus-helper	likely	E3 symbol Tz::JmDic::ChkScrollMark() (tier med); class agrees with named neighbours
+0029dda8	Tz__JmDic__ChkGraLoad	opus-helper	likely	E3 symbol Tz::JmDic::ChkGraLoad() (tier med); class agrees with named neighbours
+0029de18	Tz__JmDic__UpdateGra	opus-helper	likely	E3 symbol Tz::JmDic::UpdateGra() (tier med); class agrees with named neighbours
+0029e170	Tz__JmDic__CreateCharaBase	opus-helper	likely	E3 symbol Tz::JmDic::CreateCharaBase(int) (tier med); class agrees with named neighbours
+0029e430	Tz__JmDic__CrearCharaObj	opus-helper	likely	E3 symbol Tz::JmDic::CrearCharaObj() (tier med); class agrees with named neighbours
+0029e4c8	Tz__JmDic__CreateCharaObj	opus-helper	likely	E3 symbol Tz::JmDic::CreateCharaObj(int) (tier med); class agrees with named neighbours
+0029e808	Tz__JmDic__ZoomYrot	opus-helper	likely	E3 symbol Tz::JmDic::ZoomYrot(int) (tier med); class agrees with named neighbours
+0029ecf0	Tz__JmDic__SelCheck	opus-helper	likely	E3 symbol Tz::JmDic::SelCheck(int) (tier med); class agrees with named neighbours
+0029edf8	Tz__JmAnsem__Exit	opus-helper	likely	E3 symbol Tz::JmAnsem::Exit() (tier sim-med); class agrees with named neighbours
+0029ee30	Tz__JmAnsem__FadeOutAll	opus-helper	likely	E3 symbol Tz::JmAnsem::FadeOutAll() (tier med); class agrees with named neighbours
+0029f520	Tz__JmAnsem__SetupInfo	opus-helper	likely	E3 symbol Tz::JmAnsem::SetupInfo() (tier med); class agrees with named neighbours
+0029fcb0	Tz__JmAnsem__UpdateTopList	opus-helper	likely	E3 symbol Tz::JmAnsem::UpdateTopList() (tier med); class agrees with named neighbours
+0029fee8	Tz__JmAnsem__MovePage	opus-helper	likely	E3 symbol Tz::JmAnsem::MovePage(int) (tier med); class agrees with named neighbours
+002a00f0	Tz__JmAnsem__GetEnableCnt	opus-helper	likely	E3 symbol Tz::JmAnsem::GetEnableCnt() (tier sim-low); class agrees with named neighbours
+002a0168	Tz__JmAnsem__DrawUpdate	opus-helper	likely	E3 symbol Tz::JmAnsem::DrawUpdate(Tz::Select*, int, int) (tier med); class agrees with named neighbours
+002a0360	Tz__JmAnsem__isEnableAnsemReport	opus-helper	likely	E3 symbol Tz::JmAnsem::isEnableAnsemReport() (tier med); class agrees with named neighbours
+002a07f0	Tz__JmDiagram__LeaveAll	opus-helper	likely	E3 symbol Tz::JmDiagram::LeaveAll(int) (tier sim-med); class agrees with named neighbours
+002a0908	Tz__JmDiagram__Setup	opus-helper	likely	E3 symbol Tz::JmDiagram::Setup(int) (tier med); class agrees with named neighbours
+002a0cb8	Tz__JmDiagram__CtrlSel	opus-helper	likely	E3 symbol Tz::JmDiagram::CtrlSel() (tier med); class agrees with named neighbours
+002a10e0	Tz__JmDiagram__CreateCursor	opus-helper	likely	E3 symbol Tz::JmDiagram::CreateCursor() (tier med); class agrees with named neighbours
+002a13e0	Tz__JmDiagram__MoveCursor	opus-helper	likely	E3 symbol Tz::JmDiagram::MoveCursor(YS::PAD*) (tier med); class agrees with named neighbours
+002a2010	Tz__JmTreasure__Exit	opus-helper	likely	E3 symbol Tz::JmTreasure::Exit() (tier sim-sandwich); class agrees with named neighbours
+002a2148	Tz__JmTreasure__FadeOutAll	opus-helper	likely	E3 symbol Tz::JmTreasure::FadeOutAll() (tier med); class agrees with named neighbours
+002a2a80	Tz__JmTreasure__GetTreasureList	opus-helper	likely	E3 symbol Tz::JmTreasure::GetTreasureList() (tier med); class agrees with named neighbours
+002a2c40	Tz__JmTreasure__GetNaviList	opus-helper	likely	E3 symbol Tz::JmTreasure::GetNaviList() (tier med); class agrees with named neighbours
+002a2de8	Tz__JmTreasure__GetPieceList	opus-helper	likely	E3 symbol Tz::JmTreasure::GetPieceList() (tier med); class agrees with named neighbours
+002a3318	Tz__JmTreasure__UpdateList	opus-helper	likely	E3 symbol Tz::JmTreasure::UpdateList() (tier med); class agrees with named neighbours
+002a3648	Tz__JmTreasure__UpdateGraList	opus-helper	likely	E3 symbol Tz::JmTreasure::UpdateGraList() (tier med); class agrees with named neighbours
+002a3950	Tz__JmTreasure__UpdateItemMess	opus-helper	likely	E3 symbol Tz::JmTreasure::UpdateItemMess() (tier med); class agrees with named neighbours
+002a3ba8	Tz__JmTreasure__CreateList	opus-helper	likely	E3 symbol Tz::JmTreasure::CreateList() (tier med); class agrees with named neighbours
+002a40c8	Tz__JmTreasure__isExistList	opus-helper	likely	E3 symbol Tz::JmTreasure::isExistList() (tier sim-sandwich); class agrees with named neighbours
+002a4380	Tz__JmTreasure__isNoneTreasureWorld	opus-helper	likely	E3 symbol Tz::JmTreasure::isNoneTreasureWorld(int) (tier med); class agrees with named neighbours
+002a4470	Tz__JmTreasure__CreateCursor	opus-helper	likely	E3 symbol Tz::JmTreasure::CreateCursor() (tier med); class agrees with named neighbours
+002a4620	Tz__JmTreasure__MoveCurcor	opus-helper	likely	E3 symbol Tz::JmTreasure::MoveCurcor(YS::PAD*) (tier med); class agrees with named neighbours
+002a4990	Tz__JmTreasure__Cur2WorldId	opus-helper	likely	E3 symbol Tz::JmTreasure::Cur2WorldId(int) (tier sim-med); class agrees with named neighbours
+002a4a00	Tz__JmTreasure__GetCurXMax	opus-helper	likely	E3 symbol Tz::JmTreasure::GetCurXMax(int) (tier med); class agrees with named neighbours
+002a4df0	Tz__JmBattle__FadeOutAll	opus-helper	likely	E3 symbol Tz::JmBattle::FadeOutAll() (tier med); class agrees with named neighbours
+002a4e38	Tz__JmBattle__SetupTop	opus-helper	likely	E3 symbol Tz::JmBattle::SetupTop() (tier med); class agrees with named neighbours
+002a5590	Tz__JmBattle__SetupInfo	opus-helper	likely	E3 symbol Tz::JmBattle::SetupInfo() (tier med); class agrees with named neighbours
+002a5a90	Tz__JmBattle__CtrlInfo	opus-helper	likely	E3 symbol Tz::JmBattle::CtrlInfo() (tier med); class agrees with named neighbours
+002a5df0	Tz__JmBattle__UpdateTopList	opus-helper	likely	E3 symbol Tz::JmBattle::UpdateTopList() (tier med); class agrees with named neighbours
+002a6088	Tz__JmBattle__MovePage	opus-helper	likely	E3 symbol Tz::JmBattle::MovePage(int) (tier med); class agrees with named neighbours
+002a6290	Tz__JmBattle__GetEnableCnt	opus-helper	likely	E3 symbol Tz::JmBattle::GetEnableCnt() (tier sim-low); class agrees with named neighbours
+002a6308	Tz__JmBattle__DrawUpdate	opus-helper	likely	E3 symbol Tz::JmBattle::DrawUpdate(Tz::Select*, int, int) (tier med); class agrees with named neighbours
+002a6500	Tz__JmBattle__isEnableBattleReport	opus-helper	likely	E3 symbol Tz::JmBattle::isEnableBattleReport() (tier med); class agrees with named neighbours
+002a65d0	Tz__JmBattle__UpdateNewMark	opus-helper	likely	E3 symbol Tz::JmBattle::UpdateNewMark() (tier med); class agrees with named neighbours
+002a6878	Tz__JmBattle__SelCheck	opus-helper	likely	E3 symbol Tz::JmBattle::SelCheck(int) (tier med); class agrees with named neighbours
+002a6a10	Tz__JmSynthe__FadeOutAll	opus-helper	likely	E3 symbol Tz::JmSynthe::FadeOutAll() (tier med); class agrees with named neighbours
+002a6e50	Tz__JmSynthe__CreateList	opus-helper	likely	E3 symbol Tz::JmSynthe::CreateList() (tier med); class agrees with named neighbours
+002a7530	Tz__JmSynthe__isEnable	opus-helper	likely	E3 symbol Tz::JmSynthe::isEnable() (tier med); class agrees with named neighbours
+002a7758	Tz__JmMiniGame__FadeOutAll	opus-helper	likely	E3 symbol Tz::JmMiniGame::FadeOutAll() (tier med); class agrees with named neighbours
+002a82f8	Tz__JmMiniGame__DrawUpdate	opus-helper	likely	E3 symbol Tz::JmMiniGame::DrawUpdate(Tz::Select*, int, int) (tier med); class agrees with named neighbours
+002a8a00	Tz__JmQuest__Exit	opus-helper	likely	E3 symbol Tz::JmQuest::Exit() (tier sim-med); class agrees with named neighbours
+002a8a80	Tz__JmQuest__FadeOutAll	opus-helper	likely	E3 symbol Tz::JmQuest::FadeOutAll() (tier med); class agrees with named neighbours
+002a9570	Tz__JmQuest__DrawUpdate	opus-helper	likely	E3 symbol Tz::JmQuest::DrawUpdate(Tz::Select*, int, int) (tier med); class agrees with named neighbours
+002a95a8	Tz__JmQuest__UpdateList	opus-helper	likely	E3 symbol Tz::JmQuest::UpdateList() (tier med); class agrees with named neighbours
+002a9c40	Tz__JmNewInfo__CheckQuest	opus-helper	likely	E3 symbol Tz::JmNewInfo::CheckQuest() (tier med); class agrees with named neighbours
+002aa098	Tz__JmNewInfo__isWorldCharaNew	opus-helper	likely	E3 symbol Tz::JmNewInfo::isWorldCharaNew(int) (tier med); class agrees with named neighbours
+002aa148	Tz__JmNewInfo__isWorldCharaHist	opus-helper	likely	E3 symbol Tz::JmNewInfo::isWorldCharaHist(int) (tier sim-sib-med); class agrees with named neighbours
+002aa220	Tz__JmNewInfo__CheckAnsem	opus-helper	likely	E3 symbol Tz::JmNewInfo::CheckAnsem() (tier sim-med); class agrees with named neighbours
+00281008	Tz__PartyInfo__dtor	opus-helper	likely	E3 symbol Tz::PartyInfo::~PartyInfo() (tier sim-high); both neighbours PartyInfo
+0028e350	Tz__MultiSeq__dtor	opus-helper	likely	E3 symbol Tz::MultiSeq::~MultiSeq() (tier sim-high); both neighbours MultiSeq
+0028fdd0	Tz__MunnyDraw__dtor	opus-helper	likely	E3 symbol Tz::MunnyDraw::~MunnyDraw() (tier sim-sib-med); next to MunnyDraw methods
+0028b9b0	Tz__ScrollBar__ctor	opus-helper	likely	E3 symbol Tz::ScrollBar::ScrollBar() (tier sim-med); called on embedded member from owner ctors
+0028ba80	Tz__ScrollBar__dtor	opus-helper	likely	E3 symbol Tz::ScrollBar::~ScrollBar() (tier sim-low); called on same member from owner dtors
+0028bae0	Tz__ScrollBar__Create	opus-helper	likely	E3 symbol Tz::ScrollBar::Create(int, void*, YI::IMAGE*, short const*, int, int, dk::Sprite*, int) (tier med); follows ScrollBar ctor/dtor
+00285d58	Tz__CmNewFlg__isItemNew	opus-helper	likely	E3 symbol Tz::CmNewFlg::isItemNew(int) (tier sim-rerun2-high); CmNewFlg block after seed CmNewFlg::GetSram; caller pairs it with isItemHist for colour
+00285e30	Tz__CmNewFlg__isItemHist	opus-helper	likely	E3 symbol Tz::CmNewFlg::isItemHist(int) (tier sim-sib-med); CmNewFlg block; caller pairs with isItemNew
+00286068	Tz__CmNewFlg__isMagicNew	opus-helper	likely	E3 symbol Tz::CmNewFlg::isMagicNew(int) (tier sim-rerun2-high); CmNewFlg block
+00286160	Tz__CmNewFlg__isMagicHist	opus-helper	likely	E3 symbol Tz::CmNewFlg::isMagicHist(int) (tier sim-sib-med); CmNewFlg block
+00286280	Tz__CmNewFlg__SetMagicFlg	opus-helper	likely	E3 symbol Tz::CmNewFlg::SetMagicFlg(int) (tier sim-sib-med); CmNewFlg block
+00283b78	Tz__CmTutorial__isNewGet	opus-helper	likely	E3 symbol Tz::CmTutorial::isNewGet() (tier sim-rerun2-med); inside CmTutorial block
+00283c50	Tz__CmTutorial__UpdateSram	opus-helper	likely	E3 symbol Tz::CmTutorial::UpdateSram() (tier sim-sib-high); inside CmTutorial block
+00283d00	Tz__CmTutorial__GetDrawList	opus-helper	likely	E3 symbol Tz::CmTutorial::GetDrawList(int) (tier sim-sib-high); inside CmTutorial block
+00283f50	Tz__CmTutorial__Setup	opus-helper	likely	E3 symbol Tz::CmTutorial::Setup(int, int) (tier sim-med); inside CmTutorial block

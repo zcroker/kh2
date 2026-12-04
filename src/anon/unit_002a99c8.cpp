@@ -111,8 +111,8 @@ struct E2a9c40 { u16 a; u16 id; u8 pad[12]; };
 struct T2a9c40 { u8 pad[8]; s32 n; u8 pad2[4]; E2a9c40 e[1]; };
 T2a9c40* func_00294000_2a9c40(s32) asm("func_00294000");
 s32 Tz__JmQuest__GetQuestStat(E2a9c40*) asm("Tz__JmQuest__GetQuestStat");
-s32 func_002a9c40(u32 id) asm("func_002a9c40");
-s32 func_002a9c40(u32 id)
+s32 Tz__JmNewInfo__CheckQuest(u32 id) asm("Tz__JmNewInfo__CheckQuest");
+s32 Tz__JmNewInfo__CheckQuest(u32 id)
 {
     s32 i = 0;
     s32 r = 0;
@@ -170,7 +170,7 @@ u32 JmNewInfo::GetSram() {
 // 002a9d88 (was src/tozawa/jm_newinfo.cpp)
 namespace Tz { // method 002a9d88
 void func_002a9df0(...) asm("func_002a9df0");
-void func_002aa220(...) asm("func_002aa220");
+void Tz__JmNewInfo__CheckAnsem(...) asm("Tz__JmNewInfo__CheckAnsem");
 void func_002aa4a8(...) asm("func_002aa4a8");
 void func_002aa960(...) asm("func_002aa960");
 void func_002aabe8(...) asm("func_002aabe8");
@@ -182,7 +182,7 @@ void func_002abe28(...) asm("func_002abe28");
 void func_002ac2e8(...) asm("func_002ac2e8");
 void JmNewInfo::CheckAll() {
     func_002a9df0();
-    func_002aa220();
+    Tz__JmNewInfo__CheckAnsem();
     func_002aa4a8();
     func_002aa960();
     func_002aabe8();
@@ -291,8 +291,8 @@ namespace n002aa098 {
 extern u32* D_0035f610 asm("D_0035f610");
 s32 Tz__JmNewInfo__isCharaNew(s32) asm("Tz__JmNewInfo__isCharaNew");
 u8* func_00294000(s32) asm("func_00294000");
-s32 func_002aa098(s32 id) asm("func_002aa098");
-s32 func_002aa098(s32 id)
+s32 Tz__JmNewInfo__isWorldCharaNew(s32 id) asm("Tz__JmNewInfo__isWorldCharaNew");
+s32 Tz__JmNewInfo__isWorldCharaNew(s32 id)
 {
     s32 r = 0;
     if (id < 0) {
@@ -320,8 +320,8 @@ Flags* func_002a9d68(void) asm("func_002a9d68");
 s32 func_002a9f50(s32) asm("func_002a9f50");
 u8* func_00294000(s32) asm("func_00294000");
 extern Flags* D_0035f610 asm("D_0035f610");
-s32 func_002aa148(s32 id) asm("func_002aa148");
-s32 func_002aa148(s32 id)
+s32 Tz__JmNewInfo__isWorldCharaHist(s32 id) asm("Tz__JmNewInfo__isWorldCharaHist");
+s32 Tz__JmNewInfo__isWorldCharaHist(s32 id)
 {
     s32 r = 1;
     Flags* bits = func_002a9d68();
@@ -355,8 +355,8 @@ T2aa220* func_00294000_2aa220(s32) asm("func_00294000");
 u8* func_002a9d68_2aa220() asm("func_002a9d68");
 s32 func_002943e8_2aa220(E2aa220*) asm("func_002943e8");
 extern u8* D_0035f610_2aa220 asm("D_0035f610");
-void func_002aa220() asm("func_002aa220");
-void func_002aa220()
+void Tz__JmNewInfo__CheckAnsem() asm("Tz__JmNewInfo__CheckAnsem");
+void Tz__JmNewInfo__CheckAnsem()
 {
     s32 i = 0;
     u8* save = func_002a9d68_2aa220();
@@ -1757,7 +1757,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-s32 func_002aa098(s32) asm("func_002aa098");
+s32 Tz__JmNewInfo__isWorldCharaNew(s32) asm("Tz__JmNewInfo__isWorldCharaNew");
 s32 func_002aa2f8(s32) asm("func_002aa2f8");
 // test_bit_global_b
 s32 func_002aaa38(s32) asm("func_002aaa38");
@@ -1776,7 +1776,7 @@ s32 Tz__JmNewInfo__isWorldNew(s32 a) asm("Tz__JmNewInfo__isWorldNew");
 s32 Tz__JmNewInfo__isWorldNew(s32 a)
 {
     if (a == 15) {
-        if (func_002aa098(-1)) return 1;
+        if (Tz__JmNewInfo__isWorldCharaNew(-1)) return 1;
         if (func_002aa2f8(-1)) return 1;
         if (func_002aaa38(-1)) return 1;
         if (func_002aae88(-1)) return 1;
@@ -1861,7 +1861,7 @@ s32 func_002acb20(s32 a)
 // 002acc98 (was src/anon/batch_w1586_g.cpp)
 namespace n002acc98 {
 void func_002a9d88(void) asm("func_002a9d88");
-s32 func_002aa098(s32) asm("func_002aa098");
+s32 Tz__JmNewInfo__isWorldCharaNew(s32) asm("Tz__JmNewInfo__isWorldCharaNew");
 s32 func_002aa2f8(s32) asm("func_002aa2f8");
 s32 func_002aa668(s32, s32) asm("func_002aa668");
 s32 func_002aaa38(s32) asm("func_002aaa38");
@@ -1877,7 +1877,7 @@ u8 Tz__JmNewInfo__isAnyNew(void) asm("Tz__JmNewInfo__isAnyNew");
 u8 Tz__JmNewInfo__isAnyNew(void) {
     s32 i;
     func_002a9d88();
-    if (func_002aa098(-1)) return 1;
+    if (Tz__JmNewInfo__isWorldCharaNew(-1)) return 1;
     if (func_002aa2f8(-1)) return 1;
     if (func_002aaa38(-1)) return 1;
     if (func_002aae88(-1)) return 1;
@@ -2622,7 +2622,7 @@ int func_002ae0c0(int id)
 namespace n002ae1b0 {
 struct E12 { u32 a; s8 k; u8 pad[7]; };
 u8* func_00294000(s32) asm("func_00294000");
-s32 func_00294480(void*) asm("func_00294480");
+s32 Tz__JmInfo__isEnableDiagramChara(void*) asm("Tz__JmInfo__isEnableDiagramChara");
 // record_lookup_success
 s32 func_002ae1b0(s32 a, s32 b) asm("func_002ae1b0");
 // record_lookup_success
@@ -2637,7 +2637,7 @@ s32 func_002ae1b0(s32 a, s32 b) {
             if (found) break;
         } else {
             if (!found) found = 1;
-            if (!func_00294480(&e[i])) {  // record_lookup_success
+            if (!Tz__JmInfo__isEnableDiagramChara(&e[i])) {  // record_lookup_success
                 r = 0;
                 break;
             }
@@ -2653,7 +2653,7 @@ namespace n002ae280 {
 struct E2ae280 { u8 b[12]; };
 struct T2ae280 { u8 pad[8]; s32 n; u8 pad2[4]; E2ae280 e[1]; };
 T2ae280* func_00294000_2ae280(s32) asm("func_00294000");
-s32 func_00294480(E2ae280*) asm("func_00294480");
+s32 Tz__JmInfo__isEnableDiagramChara(E2ae280*) asm("Tz__JmInfo__isEnableDiagramChara");
 void func_002ae280(s32* cnt, s32* total) asm("func_002ae280");
 void func_002ae280(s32* cnt, s32* total)
 {
@@ -2662,7 +2662,7 @@ void func_002ae280(s32* cnt, s32* total)
     *total += t->n;
     E2ae280* e = t->e;
     for (; i < t->n; i++) {
-        if (func_00294480(&e[i])) (*cnt)++;
+        if (Tz__JmInfo__isEnableDiagramChara(&e[i])) (*cnt)++;
     }
 }
 }  // namespace n002ae280

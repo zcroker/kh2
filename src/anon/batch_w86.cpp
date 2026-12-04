@@ -514,7 +514,7 @@ extern u8 D_0035f299;
 extern u16 D_0035f2a0[3];
 extern u16 D_0035f2a8[2];
 extern u16 D_003741a8[];
-void func_002817d8(s32 a, s32 b, s32 c, s32 d, s32 e, u16* f, u16* g);  // 0x002817d8: definition moved into src/anon/unit_0027f2b0.cpp
+void Tz__ItemPicDraw__SetData(s32 a, s32 b, s32 c, s32 d, s32 e, u16* f, u16* g);  // 0x002817d8: definition moved into src/anon/unit_0027f2b0.cpp
 }
 }
 
@@ -530,7 +530,7 @@ s32 func_00139d78(void*);
 s32 func_002854c0(void);
 void func_0023f070(void*, s32, s32);
 void func_00138c10(void*, s32);
-void func_00284650(void);  // 0x00284650: definition moved into src/anon/unit_00284220.cpp
+void Tz__Ending__LoopAll(void);  // 0x00284650: definition moved into src/anon/unit_00284220.cpp
 }
 }
 
@@ -541,7 +541,7 @@ extern "C" {
 extern u32* D_0035f2e4;
 Rec* YS__ITEM_TABLE__Get(s32);  // table24_find_by_id
 s32 func_00285d18(u8);
-s32 func_00285d58(s32 id);  // 0x00285d58: definition moved into src/anon/unit_002853b8.cpp
+s32 Tz__CmNewFlg__isItemNew(s32 id);  // 0x00285d58: definition moved into src/anon/unit_002853b8.cpp
 }
 }
 

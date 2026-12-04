@@ -86,7 +86,7 @@ func_00268460:
 	li	$15,9
 	bne	$14,$15,.L00268578
 	lw	$15,48($29)
-	jal	func_00282620
+	jal	Tz__ItemInfo__AddKnowItemInfo
 	lw	$4,%lo(D_0035f0ec)($16)
 	jal	Tz__ItemInfo__SortItemInfo
 	lw	$4,%lo(D_0035f0ec)($16)
@@ -95,7 +95,7 @@ func_00268460:
 	lw	$4,%lo(D_0035f0ec)($16)
 	addiu	$15,$15,-5
 	lw	$5,36($29)
-	jal	func_00282cb8
+	jal	Tz__ItemInfo__MakeEmptyMsg
 	sw	$15,60($29)
 	jal	func_00281f18
 	lw	$4,%lo(D_0035f0ec)($16)
@@ -112,7 +112,7 @@ func_00268460:
 .L002685b8:
 	li	$5,-1
 	move	$6,$0
-	jal	func_0028f4d8
+	jal	Tz__SelHist__Create
 	li	$16,6
 	lui	$30,%hi(D_0035ef68)
 	lw	$15,36($29)
@@ -370,7 +370,7 @@ func_00268460:
 	move	$6,$20
 	lw	$11,52($29)
 	move	$10,$23
-	jal	func_0028bae0
+	jal	Tz__ScrollBar__Create
 	li	$16,0xb350
 	lw	$15,36($29)
 	li	$11,-1
@@ -398,7 +398,7 @@ func_00268460:
 	move	$9,$0
 	lw	$7,%lo(D_0035f03c)($17)
 	move	$10,$0
-	jal	func_002817d8
+	jal	Tz__ItemPicDraw__SetData
 	li	$4,30015
 	jal	func_00281e70
 	move	$4,$16

@@ -40,7 +40,7 @@ s64 func_00286058(s64 param0, s64 param1, s64 param2, s64 param3);  // 0x0028605
 
 void func_002883f8(void* self);  // 0x002883f8: definition moved into src/anon/unit_002880b8.cpp
 
-s32 func_0028b1b8(void* self);  // 0x0028b1b8: definition moved into src/anon/unit_00288b00.cpp
+s32 Tz__Select__GetSelectDisable(void* self);  // 0x0028b1b8: definition moved into src/anon/unit_00288b00.cpp
 
 u8 func_0028b210(void* self);  // 0x0028b210: definition moved into src/anon/unit_00288b00.cpp
 
@@ -48,31 +48,31 @@ s32 func_0028b8d0(void* self);  // 0x0028b8d0: definition moved into src/anon/un
 
 s32 func_0028b8d8(void* self);  // 0x0028b8d8: definition moved into src/anon/unit_00288b00.cpp
 
-void func_002945a0(void* self);  // 0x002945a0: definition moved into src/anon/unit_00292e60.cpp
+void Tz__JmWorldSel__FadeOutAll(void* self);  // 0x002945a0: definition moved into src/anon/unit_00292e60.cpp
 
-void func_00295860(void* self);  // 0x00295860: definition moved into src/anon/unit_00292e60.cpp
+void Tz__JmReport__FadeOutAll(void* self);  // 0x00295860: definition moved into src/anon/unit_00292e60.cpp
 
-void func_00297008(void* self);  // 0x00297008: definition moved into src/anon/unit_00295d28.cpp
+void Tz__JmStory__FadeOutAll(void* self);  // 0x00297008: definition moved into src/anon/unit_00295d28.cpp
 
-void func_00297df8(void* self);  // 0x00297df8: definition moved into src/anon/unit_00295d28.cpp
+void Tz__JmAlbum__FadeOutAll(void* self);  // 0x00297df8: definition moved into src/anon/unit_00295d28.cpp
 
-void func_002995a0(void* self);  // 0x002995a0: definition moved into src/anon/unit_002982f0.cpp
+void Tz__JmCollection__FadeOutAll(void* self);  // 0x002995a0: definition moved into src/anon/unit_002982f0.cpp
 
-void func_0029ee30(void* self);  // 0x0029ee30: definition moved into src/anon/unit_0029d008.cpp
+void Tz__JmAnsem__FadeOutAll(void* self);  // 0x0029ee30: definition moved into src/anon/unit_0029d008.cpp
 
-void func_002a2148(void* self);  // 0x002a2148: definition moved into src/anon/unit_002a1d38.cpp
+void Tz__JmTreasure__FadeOutAll(void* self);  // 0x002a2148: definition moved into src/anon/unit_002a1d38.cpp
 
 typedef s64 (*Func4)(s64, s64, s64, s64);
 
-s64 func_002a4380(s64 param0, s64 param1, s64 param2, s64 param3);  // 0x002a4380: definition moved into src/anon/unit_002a40c8.cpp
+s64 Tz__JmTreasure__isNoneTreasureWorld(s64 param0, s64 param1, s64 param2, s64 param3);  // 0x002a4380: definition moved into src/anon/unit_002a40c8.cpp
 
-void func_002a4df0(void* self);  // 0x002a4df0: definition moved into src/anon/unit_002a40c8.cpp
+void Tz__JmBattle__FadeOutAll(void* self);  // 0x002a4df0: definition moved into src/anon/unit_002a40c8.cpp
 
-void func_002a6a10(void* self);  // 0x002a6a10: definition moved into src/anon/unit_002a5a90.cpp
+void Tz__JmSynthe__FadeOutAll(void* self);  // 0x002a6a10: definition moved into src/anon/unit_002a5a90.cpp
 
-void func_002a7758(void* self);  // 0x002a7758: definition moved into src/anon/unit_002a7308.cpp
+void Tz__JmMiniGame__FadeOutAll(void* self);  // 0x002a7758: definition moved into src/anon/unit_002a7308.cpp
 
-void func_002a8a80(void* self);  // 0x002a8a80: definition moved into src/anon/unit_002a8748.cpp
+void Tz__JmQuest__FadeOutAll(void* self);  // 0x002a8a80: definition moved into src/anon/unit_002a8748.cpp
 
 void func_002aece8(void* self);  // 0x002aece8: definition moved into src/anon/unit_002aeba0.cpp
 

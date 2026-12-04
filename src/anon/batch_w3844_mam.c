@@ -17,11 +17,11 @@ s32 func_00192048(s32);
 void func_00192c90(s32, char*);
 void Tz__MenuUtil__MakeQuestionStr(s32, char*, s32);
 Ent9cd* func_002891b8(u32, s32);
-s32 func_002aa098(s32);
-s32 func_002aa148(s32);
+s32 Tz__JmNewInfo__isWorldCharaNew(s32);
+s32 Tz__JmNewInfo__isWorldCharaHist(s32);
 extern u32 D_0035f200;
 extern u32 D_0035f214;
 extern Lst9cd* D_0035f5ac;
 extern u32 D_00374ad0;
 extern u32 D_00374ad4;
-void func_0029cdf8(void);  // 0x0029cdf8: definition moved into src/anon/unit_0029cdf8.c
+void Tz__JmDic__UpdateWorldSel(void);  // 0x0029cdf8: definition moved into src/anon/unit_0029cdf8.c

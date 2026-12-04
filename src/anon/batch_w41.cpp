@@ -225,7 +225,7 @@ struct W41VA { u32 (**vt)(W41VA*, u32, u32); };
 struct W41SysA { u8 pad[0x14]; W41VA* alloc; };
 extern W41SysA* D_00347f80_sys asm("D_00347f80");
 void func_0028dfe8(u32);  // obj_ctor_36f440
-void func_0028b9b0(u32* p);  // 0x0028b9b0: definition moved into src/anon/unit_00288b00.cpp
+void Tz__ScrollBar__ctor(u32* p);  // 0x0028b9b0: definition moved into src/anon/unit_00288b00.cpp
 
 }
 
@@ -239,7 +239,7 @@ void func_0028cdb8(s32);  // record408_alloc_init
 
 u8* func_00103eb0(void);
 u32* TASK_MANAGER__create_thread(u32, u32, u32, void (*)(void), u32);
-void func_002933b8(void);
+void Tz__ChgWeapon__LoadWeaponThread(void);
 void func_00293350(u32 a, u32 b, u32 c);  // 0x00293350: definition moved into src/anon/unit_00292e60.cpp
 
 }

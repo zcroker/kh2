@@ -13,7 +13,7 @@ void func_00287cc0(s32);
 s32 func_0028ae28(s32, s32);
 void func_0028ab20(s32);
 void func_00287c90(s32);
-void func_00287df0(s32, s32, s32, s32, s32);
+void Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 void func_0028aa40(s32);
 void func_00287b08(s32);
 void func_00287da0(void);

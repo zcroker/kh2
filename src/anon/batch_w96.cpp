@@ -104,7 +104,7 @@ extern u32 D_0035ed08;
 void Tz__Select__SetItem(u32, s32, u32, u32, u32, u32, Item36_w96*, u8*);
 u8* func_002891b8(u32, s32);
 void Tz__Select__SetExOffset(u32, s32, s32, u32);
-u32 func_0028dd90(s32);  // mod10_classify_012
+u32 Tz__MenuUtil__GetAlignType(s32);  // mod10_classify_012
 u32 func_0028ddd8(s32);
 void func_001395f8(u8*);
 void Tz__Select__SetCurrent(u32, s32, u32, u32, u32);
@@ -124,7 +124,7 @@ static inline u8* heap_alloc_w96(u32 size) {
     void* h = *(void**)(D_00347f80 + 20);
     return (**(AllocFn_w96**)h)(h, size, 0);
 }
-void func_0028e710(u8*, u32);
+void Tz__MultiSeq__setParent(u8*, u32);
 void func_0028ebf0(u8*, u32);
 void func_0028e748(u8*, s32, u32);
 struct Ch_w96 {
@@ -231,7 +231,7 @@ void func_002874b0(u8* self);  // 0x002874b0: definition moved into src/anon/uni
 void func_0028e190(u8* self, s32 n);  // 0028e190: moved to src/anon/unit_0028c878.cpp
 
 // Returns nonzero if any of the screen's widgets is still busy.
-s32 func_002a40c8(void);  // 0x002a40c8: definition moved into src/anon/unit_002a40c8.cpp
+s32 Tz__JmTreasure__isExistList(void);  // 0x002a40c8: definition moved into src/anon/unit_002a40c8.cpp
 
 void func_002acda8(void);  // 0x002acda8: definition moved into src/anon/unit_002a99c8.cpp
 

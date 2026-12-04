@@ -1358,7 +1358,7 @@ void dk__COMMAND_DRAW__on(u32, u32, u32, u32) asm("_Z20dk__COMMAND_DRAW__onjjjj"
 void YS__OBJ__create_active_path(u32, u32, u32, u32) asm("_Z27YS__OBJ__create_active_pathjjjj");
 void wtarget_001d7a08(u32, u32, u32, u32) asm("_Z16wtarget_001d7a08jjjj");
 void trap_camera_at(void**) asm("_ZN2YS14trap_camera_atEP8BD_VALUE");
-void func_00281008_impl(void*) asm("_Z13func_00281008Pv");
+void func_00281008_impl(void*) asm("_Z19Tz__PartyInfo__dtorPv");
 void dk__COMMAND_DRAW__on(u32, u32, u32, u32) asm("dk__COMMAND_DRAW__on");
 
 // Lazily creates the object at +0x508, otherwise forwards to it.
@@ -1379,7 +1379,7 @@ void u_call0_0018d790(void) asm("_Z16u_call0_0018d790v");
 void YS__STDOBJ___OVR_post_exec(u32, u32, u32, u32) asm("_Z26YS__STDOBJ___OVR_post_execjjjj");
 u32 YS__LIBRETTO__exec(u32, u32, u32, u32) asm("_Z18YS__LIBRETTO__execjjjj");
 void pppMemClear(u32, u32, u32, u32) asm("_Z11pppMemClearjjjj");
-void wtarget_0028d068(u32, u32, u32, u32) asm("_Z16wtarget_0028d068jjjj");
+void Tz__MenuCursor__SetPri(u32, u32, u32, u32) asm("_Z22Tz__MenuCursor__SetPrijjjj");
 Vec4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 extern u8 D_00347c88[] asm("D_00347c88");
 void func_00133570(void*) asm("func_00133570");

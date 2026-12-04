@@ -169,7 +169,7 @@ void func_0031abd8(u8*);
 void func_0031acc0(u8*);
 void func_00239870(u8*);
 void func_0031a840(u8*);
-void func_0029a8e0(void);  // 0x0029a8e0: definition moved into src/anon/unit_00299920.cpp
+void Tz__JmDic__Exit(void);  // 0x0029a8e0: definition moved into src/anon/unit_00299920.cpp
 
 void Ti__MGObj__set_matrix_2(LO269*, const LM269*);
 void func_002da520(LO269* a0, const LM269* a1);  // 0x002da520: definition moved into src/anon/unit_002da040.cpp

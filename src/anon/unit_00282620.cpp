@@ -29,9 +29,9 @@ struct List282 { union { s32 n; u16 h; } u; Item282 e[1]; };
 u8* func_001058e8(void) asm("func_001058e8");
 /*TARGET 00282620*/
 // appends each nonzero id from the 8-entry table that is not already listed
-void func_00282620(List282* l) asm("func_00282620");
+void Tz__ItemInfo__AddKnowItemInfo(List282* l) asm("Tz__ItemInfo__AddKnowItemInfo");
 // appends each nonzero id from the 8-entry table that is not already listed
-void func_00282620(List282* l) {
+void Tz__ItemInfo__AddKnowItemInfo(List282* l) {
     s32 i, j;
     for (i = 0; i < 8; i++) {
         u16 id = ((u16*)(func_001058e8() + 14056))[i];
@@ -99,8 +99,8 @@ u32 func_002827e0(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_indexed_word
 // 002827f0 (was src/anon/batch_w3735.cpp)
 namespace n002827f0 {
 void func_00281f70(u8*, s32, s32) asm("func_00281f70");
-void func_00282858(u8*, s32, s32) asm("func_00282858");
-void func_00282b00(u8*, s32, s32) asm("func_00282b00");
+void Tz__ItemInfo__MakeStockMsg(u8*, s32, s32) asm("Tz__ItemInfo__MakeStockMsg");
+void Tz__ItemInfo__MakeEquipMsg(u8*, s32, s32) asm("Tz__ItemInfo__MakeEquipMsg");
 /*TARGET 002827f0*/
 // Runs 00281f70, then one of two handlers depending on the flag at +4104.
 // Register pins only (no asm): this in s2 and the call arguments set up before the branch,
@@ -116,8 +116,8 @@ void Tz__ItemInfo__MakeMsgTbl(u8* a, s32 b, s32 c) {
     u8* r4 = p;
     register s32 r5 asm("$5") = b;
     register s32 r6 asm("$6") = c;
-    if (t == 0) { func_00282858(r4, r5, r6); return; }
-    func_00282b00(r4, r5, r6);
+    if (t == 0) { Tz__ItemInfo__MakeStockMsg(r4, r5, r6); return; }
+    Tz__ItemInfo__MakeEquipMsg(r4, r5, r6);
 }
 }  // namespace n002827f0
 
@@ -130,8 +130,8 @@ u32 func_00259618(u16, u8*, s32) asm("func_00259618");
 void func_00192b30(u32) asm("func_00192b30");
 void YS__MESSAGE__Sprintf(u8*, u8*, u8) asm("YS__MESSAGE__Sprintf");
 /*TARGET 00282858*/
-void func_00282858(List282* l, s32 first, s32 count) asm("func_00282858");
-void func_00282858(List282* l, s32 first, s32 count) {
+void Tz__ItemInfo__MakeStockMsg(List282* l, s32 first, s32 count) asm("Tz__ItemInfo__MakeStockMsg");
+void Tz__ItemInfo__MakeStockMsg(List282* l, s32 first, s32 count) {
     s32 i;
     for (i = 0; i < count; i++) {
         Item282* e;
@@ -167,8 +167,8 @@ void YS__MESSAGE__Sprintf(char*, char*) asm("YS__MESSAGE__Sprintf");
 u32 func_00259618(u32, char*, s32) asm("func_00259618");
 void func_00192b30(u32) asm("func_00192b30");
 /*TARGET 00282940*/
-void func_00282940(GObj* obj, s32 start, s32 n) asm("func_00282940");
-void func_00282940(GObj* obj, s32 start, s32 n) {
+void Tz__ItemInfo__MakeCommandMsg(GObj* obj, s32 start, s32 n) asm("Tz__ItemInfo__MakeCommandMsg");
+void Tz__ItemInfo__MakeCommandMsg(GObj* obj, s32 start, s32 n) {
     for (s32 i = 0; i < n; i++) {
         s32 idx = i + start;
         s32 arg;

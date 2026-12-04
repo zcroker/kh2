@@ -4,7 +4,7 @@ extern "C" {
 s32 func_00289380(u32);
 void func_002892f8(u32);
 s32 func_00289310(u32);
-s32 func_00287df0(s32, s32, s32, s32, s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 void func_00258af0(s32);
 void YS__MISSION__Quit(s32);
 void func_00242790(void);
@@ -34,5 +34,5 @@ s32 func_002943e8(s32);
 extern List29f* D_0035f5d0;
 void func_002765e8(s32, s32, s32);
 void Tz__JmAnsem__UpdateNewMark(void);
-void func_0029fee8(s32 dir);  // 0x0029fee8: definition moved into src/anon/unit_0029f938.cpp
+void Tz__JmAnsem__MovePage(s32 dir);  // 0x0029fee8: definition moved into src/anon/unit_0029f938.cpp
 }

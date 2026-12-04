@@ -5,7 +5,7 @@ namespace n002788c0 {
 struct Spr { u8 pad[24]; u8 sub[384]; void* link; u8 pad2[20]; s32 flag; };
 struct Menu { u8 pad[1632]; Spr spr[60]; };
 u8* func_00257770(void) asm("func_00257770");
-void func_0028f4d8(s32, s32, s32) asm("func_0028f4d8");
+void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 s32 Tz__CmAbility__Cur2AbiltyType(void) asm("Tz__CmAbility__Cur2AbiltyType");
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 s32 func_002570a0(s32) asm("func_002570a0");
@@ -28,7 +28,7 @@ u8* func_0023f1b0(s32) asm("func_0023f1b0");
 s32 func_0023c4b8(void*, s32) asm("func_0023c4b8");
 s32 func_00236ca8(s32, s32) asm("func_00236ca8");
 s32 func_002570f0(void) asm("func_002570f0");
-void func_0028bae0(s32, s32, s32, s32, s32, s32, s32, u8*, s32) asm("func_0028bae0");
+void Tz__ScrollBar__Create(s32, s32, s32, s32, s32, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void Tz__CmAbility__SetIndiAbilityDefaultPos(void) asm("Tz__CmAbility__SetIndiAbilityDefaultPos");
 void Tz__CmAbility__UpdateIndiAbilityList(void) asm("Tz__CmAbility__UpdateIndiAbilityList");
 s32 func_00283ab8(s32) asm("func_00283ab8");
@@ -65,7 +65,7 @@ void Tz__CmAbility__SetupAbility(void) {
     i = 0;
     m = func_00257770();
     Menu* M = (Menu*)m;
-    func_0028f4d8(2, -1, 0);
+    Tz__SelHist__Create(2, -1, 0);
     v = Tz__CmAbility__Cur2AbiltyType();
     for (; i < 2; i++) {
         for (j = 0; j < 4; j++) D_01e21ee0[i][j] = D_00373e50[v];
@@ -119,7 +119,7 @@ done:
     lay = func_0023c4b8(func_0023f1b0(D_0035f03c), D_0035ef68);
     img = func_00236ca8(*(s32*)(func_0023f1b0(D_0035f03c) + 40), D_0035ef64);
     s32 t = func_002570f0();
-    func_0028bae0(D_0035f04c, id, lay, img, t, cnt, cnt, m, 0);
+    Tz__ScrollBar__Create(D_0035f04c, id, lay, img, t, cnt, cnt, m, 0);
     Tz__CmAbility__SetIndiAbilityDefaultPos();
     Tz__CmAbility__UpdateIndiAbilityList();
     if (func_00283ab8(2)) {

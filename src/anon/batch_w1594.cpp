@@ -19,7 +19,7 @@ extern u16 D_00372f40[];
 u32 func_0025d560(void);  // 0x0025d560: definition moved into src/anon/unit_002588e8.cpp
 
 u32 func_002424a0(void);
-void func_0028e560(s32, u16*, s32, s32);
+void Tz__MultiSeq__setMultiNum(s32, u16*, s32, s32);
 extern u16 D_0035f090;
 extern u16 D_0035f094;
 

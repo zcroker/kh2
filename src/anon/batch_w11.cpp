@@ -149,14 +149,14 @@ extern u8* D_0035f20c;
 void func_00139d78(void*);
 void func_00275ec8(u32 v);  // 0x00275ec8: definition moved into src/anon/unit_002748a0.cpp
 
-void func_00281008(void*, void*);
+void Tz__PartyInfo__dtor(void*, void*);
 void func_00280ef8(void*, void*);
 void func_002810c8(void* a, void* b);  // 0x002810c8: definition moved into src/anon/unit_0027f2b0.cpp
 
 void func_00281f40(void*, s32);
-void func_00281f48(void*);  // memset_1920
+void Tz__ItemInfo__SetItemInfo(void*);  // memset_1920
 void func_00281f70(void*);
-void func_00281f90(void*);
+void Tz__ItemInfo__ItemInfo(void*);
 void func_00281ec8(void* p);  // 0x00281ec8: definition moved into src/anon/unit_00281cf0.cpp
 
 typedef s32 (*VFn3)(void*, void*, void*);

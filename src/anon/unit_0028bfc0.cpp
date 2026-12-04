@@ -25,8 +25,8 @@ void func_0028eb88(u32, s32, f32, f32) asm("func_0028eb88");
 void func_0028e8b8(u32, s32, s32, s32) asm("func_0028e8b8");
 struct Bar28b { u32 h; u8 p4[28]; s32 cur; s32 max; u8 p40[4]; s32 a; s32 b; };
 /*TARGET 0028bfc0*/
-void func_0028bfc0(Bar28b* o, s32 v) asm("func_0028bfc0");
-void func_0028bfc0(Bar28b* o, s32 v) {  // int_to_float_clamp
+void Tz__ScrollBar__SetMax(Bar28b* o, s32 v) asm("Tz__ScrollBar__SetMax");
+void Tz__ScrollBar__SetMax(Bar28b* o, s32 v) {  // int_to_float_clamp
     f32 r, s;
     o->cur = v < o->max ? o->max : v;
     r = (f32)o->max / (f32)v;
@@ -47,8 +47,8 @@ void func_00138d60(void *, s32, s32, s32, s32, s32, s32) asm("func_00138d60");
 s32 func_00192048(s32) asm("func_00192048");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 /*TARGET 0028c0a0*/
-void func_0028c0a0(u8 *p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) asm("func_0028c0a0");
-void func_0028c0a0(u8 *p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1)
+void Tz__MenuItem__start_2(u8 *p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) asm("Tz__MenuItem__start_2");
+void Tz__MenuItem__start_2(u8 *p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1)
 {
   int new_var;
   func_00138d60(p, D_0035f3d4, a2, a3, a1, 0, t1);
@@ -109,7 +109,7 @@ union C28c198 { s32 i; u32 u; };
 extern C28c198 D_0035f3cc asm("D_0035f3cc");
 u32 func_0023c4b8_28c198(u8*, u32) asm("func_0023c4b8");
 u8* func_00236ca8_28c198(u32, u32) asm("func_00236ca8");
-void func_0028c0a0(W28c198*, u32, u32, u8*, u32, u32) asm("func_0028c0a0");
+void Tz__MenuItem__start_2(W28c198*, u32, u32, u8*, u32, u32) asm("Tz__MenuItem__start_2");
 /*TARGET 0028c198*/
 W28c198* Tz__MenuItem__start(u32 id, u32 a, u32 b, u32 bank, u32 c, u32 d) asm("Tz__MenuItem__start");
 W28c198* Tz__MenuItem__start(u32 id, u32 a, u32 b, u32 bank, u32 c, u32 d)
@@ -119,7 +119,7 @@ W28c198* Tz__MenuItem__start(u32 id, u32 a, u32 b, u32 bank, u32 c, u32 d)
     W28c198* w = (W28c198*)((u8*)p + p->free[p->n] * 440);
     u32 h = func_0023c4b8_28c198(func_0023f1b0(bank), a);
     u8* z = func_00236ca8_28c198(*(u32*)(func_0023f1b0(bank) + 40), b);
-    func_0028c0a0(w, id, h, z, c, d);
+    Tz__MenuItem__start_2(w, id, h, z, c, d);
     if (z[400]) w->sub.Set();
     else w->sub.Clr();
     w->f436 = 0;
@@ -137,7 +137,7 @@ struct P28c2c8 { u8 pad[14080]; s32 free[32]; s32 n; };
 extern P28c2c8* D_0035f3c4 asm("D_0035f3c4");
 union C28c2c8 { s32 i; u32 u; };
 extern C28c2c8 D_0035f3cc asm("D_0035f3cc");
-void func_0028c0a0(W28c2c8*, u32, u32, u8*, u32, u32) asm("func_0028c0a0");
+void Tz__MenuItem__start_2(W28c2c8*, u32, u32, u8*, u32, u32) asm("Tz__MenuItem__start_2");
 /*TARGET 0028c2c8*/
 W28c2c8* func_0028c2c8(u32 h, u8* z, u32 id, u32 c, u32 d) asm("func_0028c2c8");
 W28c2c8* func_0028c2c8(u32 h, u8* z, u32 id, u32 c, u32 d)
@@ -145,7 +145,7 @@ W28c2c8* func_0028c2c8(u32 h, u8* z, u32 id, u32 c, u32 d)
     P28c2c8* p = D_0035f3c4;
     p->n--;
     W28c2c8* w = (W28c2c8*)((u8*)p + p->free[p->n] * 440);
-    func_0028c0a0(w, id, h, z, c, d);
+    Tz__MenuItem__start_2(w, id, h, z, c, d);
     if (z[400]) w->sub.Set();
     else w->sub.Clr();
     w->f436 = 0;
@@ -295,8 +295,8 @@ extern MP* D_0035f3c4 asm("D_0035f3c4");
 extern s32 D_0035f3cc asm("D_0035f3cc");
 s32 func_00139d78(void*) asm("func_00139d78");
 s32 func_00239d10(void*) asm("func_00239d10");
-s32 func_00287ec8(void) asm("func_00287ec8");
-void func_00287eb8(s32) asm("func_00287eb8");
+s32 Tz__MenuBase__GetLoadImage(void) asm("Tz__MenuBase__GetLoadImage");
+void Tz__MenuBase__SetLoadImage(s32) asm("Tz__MenuBase__SetLoadImage");
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
 void dk__Sprite__draw(void*) asm("dk__Sprite__draw");
 s32 dk__SpriteMessage__drawMessage(void*) asm("dk__SpriteMessage__drawMessage");
@@ -308,7 +308,7 @@ void func_0028c678(MI* o) {
     MSub* s = &o->sub;
     if (o->f400 && !func_00239d10(o->f400)) return;
     u8 b = (s->flags >> 3) & 1;
-    if (func_00287ec8()) {
+    if (Tz__MenuBase__GetLoadImage()) {
         YI__IMAGE_CACHE__Clear();
         if (!b) s->flags |= 8;
     }
@@ -322,9 +322,9 @@ void func_0028c678(MI* o) {
         else if (o->f400) v = func_0023a918(o->f400);
         o->f436(x, y, r, v, o);
     }
-    if (func_00287ec8()) {
+    if (Tz__MenuBase__GetLoadImage()) {
         if (!b) s->flags &= ~8;
-        func_00287eb8(0);
+        Tz__MenuBase__SetLoadImage(0);
     }
 }
 }  // namespace n0028c678

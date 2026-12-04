@@ -66,7 +66,7 @@ u32 func_00192048(u32);
 void YS__MESSAGE__Sprintf(char*, char*);
 u32 func_00259618(u32, char*, s32);
 void func_00192b30(u32);
-void func_00282940(GObj* obj, s32 start, s32 n);  // 0x00282940: definition moved into src/anon/unit_00282620.cpp
+void Tz__ItemInfo__MakeCommandMsg(GObj* obj, s32 start, s32 n);  // 0x00282940: definition moved into src/anon/unit_00282620.cpp
 }
 namespace w289_n {
 #define QCOPY289(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")

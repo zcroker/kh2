@@ -6,7 +6,7 @@ struct W2418P2b4 { u8 pad[0x14]; u16 h[4]; };
 void Tz__LayMsg__create(W2418M2b4*, s32, s32, s32, s32, s32, s32, s32);
 s32 func_0023f7d8(W2418M2b4*);
 s32 func_0023aa98(s32);
-s32 func_0028dd90(s32);
+s32 Tz__MenuUtil__GetAlignType(s32);
 s32 func_0028ddd8(s32);
 void func_0023f6c0(W2418M2b4*, s32);
 void func_0023f688(W2418M2b4*, s32);

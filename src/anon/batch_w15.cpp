@@ -144,12 +144,12 @@ u8 func_0028acc8(u32);
 int func_002519d0(void);  // 0x002519d0: definition moved into src/anon/unit_00250fb8.cpp
 
 typedef void (*VFn)(void*);
-void func_002878c8(void*);
+void Tz__Mg2DTron__Leave(void*);
 u8 func_0023f848(void*);
 u8 func_00287760(u8* p);  // 0x00287760: definition moved into src/anon/unit_00286d28.cpp
 
 extern u16 D_0035f470[3];
-void func_0028f4a0(u16* src);  // 0028f4a0: moved to src/anon/unit_0028f1e0.cpp
+void Tz__SelHist__SetSeqList2(u16* src);  // 0028f4a0: moved to src/anon/unit_0028f1e0.cpp
 
 void SetMsgId_impl(void* self, int id, int) asm("_ZN2Tz7SelHist8SetMsgIdEii");
 u32 get_msg_00192048(int) asm("_Z16u_tail4_00192048jjjj");

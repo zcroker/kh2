@@ -17,13 +17,13 @@ void func_00138c68(void*, s32, s32);
 void Tz__JmDiagram__CalcSelIdx(void);
 void Tz__JmDiagram__SetCharaName(void);
 void Tz__JmDiagram__CreateActive(void);
-void func_002a13e0(W1610Pad* p);  // 0x002a13e0: definition moved into src/anon/unit_002a0908.cpp
+void Tz__JmDiagram__MoveCursor(W1610Pad* p);  // 0x002a13e0: definition moved into src/anon/unit_002a0908.cpp
 extern s32 D_0035f01c;
 s32 func_00289380(s32);
 s32 func_00287cd0(void);
 s32 func_00287c10(void);
 s32 func_00271ec8(void);
-s32 func_0028f930(s32);
+s32 Tz__SelHist__isExist(s32);
 s32 func_00257970(void);
 s32 func_00289310(s32);
 void func_00287f90(s32);
@@ -39,7 +39,7 @@ void Tz__CmCustom__UpdateHelpMess(s32);
 void func_00287c90(s32);
 s32 func_0028afa8(s32);
 void func_00273e88(void);
-s32 func_00287df0(s32, s32, s32, void (*)(void), s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, void (*)(void), s32);
 s32 func_00242848(s32);
 W1610Ob* func_002891b8(s32, s32);
 void func_0028fb68(s32, s32);
@@ -104,7 +104,7 @@ s32 func_00293200(void);
 s32 func_00276638(s32);
 W1610Fx* func_0029da68(s32);
 void func_0029e3e0(u16);
-void func_0029e170(s32);
+void Tz__JmDic__CreateCharaBase(s32);
 W1610Mdl* func_00287dc0(void);
 void func_0023d808(W1610Mdl*, s32);
 s32 func_0029ec98(u16);
@@ -116,5 +116,5 @@ void Tz__MenuObj__SetCopyDrawBuff(W1610Mdl*, s32);
 void Tz__MenuObj__SetHidePart(W1610Mdl*, s32, s32);
 s32 func_0029e7b0(u16);
 void func_0023e660(W1610Mdl*, s32, s32);
-void func_0029e4c8(s32 n);  // 0x0029e4c8: definition moved into src/anon/unit_0029d008.cpp
+void Tz__JmDic__CreateCharaObj(s32 n);  // 0x0029e4c8: definition moved into src/anon/unit_0029d008.cpp
 }

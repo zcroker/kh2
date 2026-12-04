@@ -90,7 +90,7 @@ void YS__OBJ__create_active_path(u32, u32, u32, u32) asm("_Z27YS__OBJ__create_ac
 void wtarget_001d7a08(u32, u32, u32, u32) asm("_Z16wtarget_001d7a08jjjj");
 // YS::trap_camera_at(BD_VALUE*)
 void trap_camera_at(void**) asm("_ZN2YS14trap_camera_atEP8BD_VALUE");
-void func_00281008_impl(void*) asm("_Z13func_00281008Pv");
+void func_00281008_impl(void*) asm("_Z19Tz__PartyInfo__dtorPv");
 }
 
 void dk__COMMAND_DRAW__on(u32, u32, u32, u32);  // 0x0013b4b0: definition moved into src/anon/unit_0013a8b8.cpp

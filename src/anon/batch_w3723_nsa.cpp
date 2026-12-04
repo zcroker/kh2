@@ -13,7 +13,7 @@ extern s32 D_0035ece8; extern s32 D_0035ecec; extern s32 D_0035ecf0; extern s32 
 extern s32 D_0035ecf8; extern void* D_0035ecfc; extern void* D_0035ed00; extern void* D_0035ed04;
 extern s32 D_0035ed08; extern s8 D_0035ed0c; extern s32 D_0035ed10; extern s8 D_0035ed14;
 void func_00287b18(s32, s32);
-s32 func_00288be8(s32);
+s32 Tz__Select__Alloc(s32);
 void func_002889f0(s32, s32, s32);
 void func_00288f48(s32, s32, s32, s32, s32);
 void func_002b3df8(s32);
@@ -22,7 +22,7 @@ s32 func_001063f0(s32, s32);
 void func_002fde18(s32, s32, s32);
 void func_00239700(void*);
 void func_0031a838(void*);
-void func_0028d068(s32, s32);
+void Tz__MenuCursor__SetPri(s32, s32);
 s32* func_00103eb0(void);
 void TASK_MANAGER__create_thread(s32, s32, s32, void*, s32);
 void PauseThread_243(void*) asm("_ZN2Tz4HEFT11PauseThreadEP4TASK");

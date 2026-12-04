@@ -1,4 +1,4 @@
-// func_00296588: builds a menu page (two 816-byte items, two pairs of 436-byte sprites, one list row).
+// Tz__JmReport__SetupRoxas: builds a menu page (two 816-byte items, two pairs of 436-byte sprites, one list row).
 // Built with -g (_g). Register pin: one variable in s0 holds the second item, then the constant 1.
 #include "../common/types.h"
 extern "C" {
@@ -21,8 +21,8 @@ void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32);
 void func_0028d980(u8*, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_0028dcc0(u8*, u8*);
 void func_002960d0();
-void func_002969e0();
+void Tz__JmReport__FileAlloc();
 void Tz__JmReport__CreateGra(s32);
 struct Sub { u8 pad[0xb8]; u32 fl; };
-void func_00296588(void);  // 0x00296588: definition moved into src/anon/unit_00295d28.cpp
+void Tz__JmReport__SetupRoxas(void);  // 0x00296588: definition moved into src/anon/unit_00295d28.cpp
 }

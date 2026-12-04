@@ -60,17 +60,17 @@ double fptodp(f32) asm("fptodp");
 s32 dpcmp(double, double) asm("dpcmp");
 // double_compare
 s32 func_001688b8(void) asm("func_001688b8");
-s32 func_00292a90(s16) asm("func_00292a90");
+s32 Tz__UnitLoad__isLoad(s16) asm("Tz__UnitLoad__isLoad");
 void func_00292b40(Snd281*, s32) asm("func_00292b40");
 /*TARGET 00281d48*/
-void func_00281d48(void) asm("func_00281d48");
-void func_00281d48(void) {
+void Tz__ItemPicDraw__ChkLoadEntry(void) asm("Tz__ItemPicDraw__ChkLoadEntry");
+void Tz__ItemPicDraw__ChkLoadEntry(void) {
     if (D_0035f294 <= 0.0f) return;
     if (0.0f < D_0035f294) D_0035f294 = D_0035f294 - D_00349e10;
     if (dpcmp(fptodp(D_0035f294), 0.0) < 0) D_0035f294 = 0.0f;
     if (dpcmp(fptodp(D_0035f294), 0.0) > 0) return;
     if (func_001688b8()) return;
-    if (!func_00292a90(D_0035f280.id)) func_00292b40(&D_0035f280, 1);
+    if (!Tz__UnitLoad__isLoad(D_0035f280.id)) func_00292b40(&D_0035f280, 1);
     D_0035f298 = 1;
 }
 }  // namespace n00281d48
@@ -80,12 +80,12 @@ namespace n00281e20 {
 extern u16 D_0035f280 asm("D_0035f280");
 extern u8  D_0035f298 asm("D_0035f298");
 void Tz__ItemPicDraw__Create(...) asm("Tz__ItemPicDraw__Create");
-u32 func_00292a90(...) asm("func_00292a90");
+u32 Tz__UnitLoad__isLoad(...) asm("Tz__UnitLoad__isLoad");
 /*TARGET 00281e20*/
 void func_00281e20() asm("_Z13func_00281e20v");
 void func_00281e20() {
     if (*(u8*)(u32)&D_0035f298 != 0u) {
-        if (func_00292a90((u32)(s32)(*(s16*)(u32)&D_0035f280)) != 0u) {
+        if (Tz__UnitLoad__isLoad((u32)(s32)(*(s16*)(u32)&D_0035f280)) != 0u) {
             Tz__ItemPicDraw__Create((u32)(s32)(*(s16*)(u32)&D_0035f280));
             *(u8*)(u32)&D_0035f298 = 0u;
         }
@@ -108,34 +108,34 @@ void func_00281e70(u32 a) {  // store_global_and_clear_flag
 // 00281e88 (was src/anon/batch_w23.cpp)
 namespace n00281e88 {
 void func_00281f40(void*, s32) asm("func_00281f40");
-void func_00281f48(void*) asm("func_00281f48");
+void Tz__ItemInfo__SetItemInfo(void*) asm("Tz__ItemInfo__SetItemInfo");
 // memset_1920
 void func_00281f70(void*) asm("func_00281f70");
-void func_00281f90(void*) asm("func_00281f90");
+void Tz__ItemInfo__ItemInfo(void*) asm("Tz__ItemInfo__ItemInfo");
 /*TARGET 00281e88*/
 void func_00281e88(void* p) asm("func_00281e88");
 void func_00281e88(void* p) {
     func_00281f40(p, 0);
-    func_00281f48(p);  // memset_1920
+    Tz__ItemInfo__SetItemInfo(p);  // memset_1920
     func_00281f70(p);
-    func_00281f90(p);
+    Tz__ItemInfo__ItemInfo(p);
 }
 }  // namespace n00281e88
 
 // 00281ec8 (was src/anon/batch_w11.cpp)
 namespace n00281ec8 {
 void func_00281f40(void*, s32) asm("func_00281f40");
-void func_00281f48(void*) asm("func_00281f48");
+void Tz__ItemInfo__SetItemInfo(void*) asm("Tz__ItemInfo__SetItemInfo");
 // memset_1920
 void func_00281f70(void*) asm("func_00281f70");
-void func_00281f90(void*) asm("func_00281f90");
+void Tz__ItemInfo__ItemInfo(void*) asm("Tz__ItemInfo__ItemInfo");
 /*TARGET 00281ec8*/
 void func_00281ec8(void* p) asm("func_00281ec8");
 void func_00281ec8(void* p) {
     func_00281f40(p, 0);
-    func_00281f48(p);  // memset_1920
+    Tz__ItemInfo__SetItemInfo(p);  // memset_1920
     func_00281f70(p);
-    func_00281f90(p);
+    Tz__ItemInfo__ItemInfo(p);
 }
 }  // namespace n00281ec8
 
@@ -187,8 +187,8 @@ void ItemInfo::SetPartyInfo(PartyInfo* v) {
 namespace n00281f48 {
 u32 func_002fde18(u32, u32, u32, u32) asm("_Z13func_002fde18jjjj");
 /*TARGET 00281f48*/
-u32 func_00281f48(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00281f48jjjj");
-u32 func_00281f48(u32 a0, u32 a1, u32 a2, u32 a3) {  // memset_1920
+u32 Tz__ItemInfo__SetItemInfo(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Tz__ItemInfo__SetItemInfojjjj");
+u32 Tz__ItemInfo__SetItemInfo(u32 a0, u32 a1, u32 a2, u32 a3) {  // memset_1920
     *(u32*)((u32)(a0) + 0u) = (u32)(0x00000000u);
     return func_002fde18(((u32)(a0) + 4u), 0x00000000u, 0x00000780u, a3);
 }
@@ -210,8 +210,8 @@ namespace n00281f90 {
 
 void* memset_(void*, int, u32) asm("func_002fde18");
 /*TARGET 00281f90*/
-void func_00281f90(u8* p) asm("func_00281f90");
-void func_00281f90(u8* p) {
+void Tz__ItemInfo__ItemInfo(u8* p) asm("Tz__ItemInfo__ItemInfo");
+void Tz__ItemInfo__ItemInfo(u8* p) {
     *(s32*)(p + 4104) = -1;
     *(s32*)(p + 4108) = -1;
     u32* q = (u32*)(p + 4112);
@@ -272,7 +272,7 @@ u32 func_00282228(u32 a0, u32 a1, u32 a2) {  // bit_test_idx
 
 // 00282240 (was src/anon/batch_w1590.cpp)
 namespace n00282240 {
-void func_00281f48(s32, s32, s32) asm("func_00281f48");
+void Tz__ItemInfo__SetItemInfo(s32, s32, s32) asm("Tz__ItemInfo__SetItemInfo");
 s32 Tz__ItemInfo__GetItemTypeMask(s32, s32, s32) asm("Tz__ItemInfo__GetItemTypeMask");
 void func_002822c0(s32, s32, s32) asm("func_002822c0");
 void Tz__ItemInfo__SetEquip(s32, s32, s32) asm("Tz__ItemInfo__SetEquip");
@@ -284,7 +284,7 @@ void func_00282240(s32 a, s32 b, s32 c) asm("func_00282240");
 
 void func_00282240(s32 a, s32 b, s32 c) {
     s32 r;
-    func_00281f48(a, b, c);
+    Tz__ItemInfo__SetItemInfo(a, b, c);
     r = Tz__ItemInfo__GetItemTypeMask(a, b, c);
     if (b < 5) {
         func_002822c0(a, b, r);
@@ -301,7 +301,7 @@ namespace n002822c0 {
 // ---- 002822c0
 struct E2822c0 { u16 id; u8 kind; u8 z; s16 v; };
 struct L2822c0 { union { s32 n; s16 nh; }; E2822c0 e[682]; s32 pad; s32 h; s32 m; s32 sel; };
-void func_00281f90(L2822c0*) asm("func_00281f90");
+void Tz__ItemInfo__ItemInfo(L2822c0*) asm("Tz__ItemInfo__ItemInfo");
 s32 func_002811f8(s32, s32) asm("func_002811f8");
 u16* func_001a8110(u16*) asm("func_001a8110");
 s32 func_00282228(L2822c0*, u8, s32) asm("func_00282228");
@@ -312,7 +312,7 @@ void func_002822c0(L2822c0* l, s32 a1, s32 a2) asm("func_002822c0");
 void func_002822c0(L2822c0* l, s32 a1, s32 a2) {
     u16* it = 0;
     E2822c0* e = l->e;
-    func_00281f90(l);
+    Tz__ItemInfo__ItemInfo(l);
     l->m = 0;
     if (a1) l->sel = func_002811f8(l->h, a1 - 1);
     l->n = 0;

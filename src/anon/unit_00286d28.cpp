@@ -71,7 +71,7 @@ namespace n00286ec8 {
 extern u8* D_0035f2e4 asm("D_0035f2e4");
 s32 func_002813b8(void) asm("func_002813b8");
 s32 func_0027aa78(void) asm("func_0027aa78");
-s32 func_002812e0(void) asm("func_002812e0");
+s32 Tz__PartyInfo__isIllegalWorld(void) asm("Tz__PartyInfo__isIllegalWorld");
 static inline bool TestBit(u32* a, u32 b) { return (a[b >> 5] & (1 << (b & 31))) != 0; }
 static inline s32 IsOffI(s32 f, s32 i) { return (u8)!((f >> i) & 1); }
 /*TARGET 00286ec8*/
@@ -84,7 +84,7 @@ s32 Tz__CmNewFlg__isAbilityNewForm(s32 sel, s32 n) {
     for (s32 i = 1; i < 8; i++, k++) {
         if (i == 6) { k--; continue; }
         if (sel >= 0 && i != sel) continue;
-        if (func_002812e0() && i != 7) continue;
+        if (Tz__PartyInfo__isIllegalWorld() && i != 7) continue;
         if (IsOffI(flags, i)) continue;
         for (s32 j = 0; j < 48; j++) {
             if (n >= 0 && j != n) continue;
@@ -167,10 +167,10 @@ s32 func_0027aa78(void) asm("func_0027aa78");
 /*TARGET 00287218*/
 // Returns 0 if any bit that is set in D_0035f2e4's 48-bit-per-slot table (slots 1..7, 6 skipped,
 // filtered by a0/a1 when >= 0) is clear in func_002859a0()'s table; 1 otherwise.
-s32 func_00287218(s32 a0, s32 a1) asm("func_00287218");
+s32 Tz__CmNewFlg__isAbilityHistForm(s32 a0, s32 a1) asm("Tz__CmNewFlg__isAbilityHistForm");
 // Returns 0 if any bit that is set in D_0035f2e4's 48-bit-per-slot table (slots 1..7, 6 skipped,
 // filtered by a0/a1 when >= 0) is clear in func_002859a0()'s table; 1 otherwise.
-s32 func_00287218(s32 a0, s32 a1) {
+s32 Tz__CmNewFlg__isAbilityHistForm(s32 a0, s32 a1) {
     u8* p = func_002859a0();
     s32 bits = func_002813b8();
     s32 ret = 1;
@@ -342,7 +342,7 @@ void Tz__Mg2DTron__Mg2DTron(u8** o) {
 
 // 00287720 (was src/anon/batch_w14.cpp)
 namespace n00287720 {
-void func_002878c8(void*) asm("func_002878c8");
+void Tz__Mg2DTron__Leave(void*) asm("Tz__Mg2DTron__Leave");
 u8 func_0023f848(void*) asm("func_0023f848");
 /*TARGET 00287720*/
 // 00242368: moved to src/tozawa/crc.cpp (linked unit)
@@ -351,7 +351,7 @@ s32 func_00287720(u8* p) asm("func_00287720");
 // 00242368: moved to src/tozawa/crc.cpp (linked unit)
 
 s32 func_00287720(u8* p) {
-    func_002878c8(p);
+    Tz__Mg2DTron__Leave(p);
     void** o = *(void***)p;
     (*(void (**)(void*))(*(u8**)o + 20))(o);
     return func_0023f848(p + 12);
@@ -361,12 +361,12 @@ s32 func_00287720(u8* p) {
 // 00287760 (was src/anon/batch_w15.cpp)
 namespace n00287760 {
 typedef void (*VFn)(void*);
-void func_002878c8(void*) asm("func_002878c8");
+void Tz__Mg2DTron__Leave(void*) asm("Tz__Mg2DTron__Leave");
 u8 func_0023f848(void*) asm("func_0023f848");
 /*TARGET 00287760*/
 u8 func_00287760(u8* p) asm("func_00287760");
 u8 func_00287760(u8* p) {
-    func_002878c8(p);
+    Tz__Mg2DTron__Leave(p);
     void** o = *(void***)p;
     (*(VFn*)((*(u8**)o) + 20))(o);
     return func_0023f848(p + 12);
@@ -412,8 +412,8 @@ void func_00287880(void* a0, u32 a1) {
 namespace n002878c8 {
 void func_00287880(void* a0, u32 a1) asm("_Z13func_00287880Pvj");
 /*TARGET 002878c8*/
-void func_002878c8(void* a0) asm("_Z13func_002878c8Pv");
-void func_002878c8(void* a0) {
+void Tz__Mg2DTron__Leave(void* a0) asm("_Z19Tz__Mg2DTron__LeavePv");
+void Tz__Mg2DTron__Leave(void* a0) {
     s32 s0 = 0;
     do {
         func_00287880(a0, (u32)s0);
@@ -463,8 +463,8 @@ void func_00287c20(void) asm("func_00287c20");
 void Tz__MenuItem__init(u32) asm("Tz__MenuItem__init");
 void Tz__MenuBase__SavePadInit(u32) asm("Tz__MenuBase__SavePadInit");
 /*TARGET 00287910*/
-void func_00287910(u32 a, u32 b, u8 c) asm("func_00287910");
-void func_00287910(u32 a, u32 b, u8 c) {
+void Tz__MenuBase__Init(u32 a, u32 b, u8 c) asm("Tz__MenuBase__Init");
+void Tz__MenuBase__Init(u32 a, u32 b, u8 c) {
     dk__Obj2D__menuInit(func_00103570(), c);
     func_0023edb0(func_00103570());
     func_00288b18(func_00103570());
@@ -499,7 +499,7 @@ void func_00288b78(void) asm("func_00288b78");
 void func_0023ed38(void) asm("func_0023ed38");
 void func_00287c20(void) asm("func_00287c20");
 // clear_global_flag_return_m1
-void func_00287f30(void) asm("func_00287f30");
+void Tz__MenuBase__SavePadExit(void) asm("Tz__MenuBase__SavePadExit");
 struct VObj { void (**vt)(VObj*); };
 extern s32 D_0035f2ec asm("D_0035f2ec");
 extern s32 D_0035f318 asm("D_0035f318");
@@ -523,7 +523,7 @@ void Tz__MenuBase__Exit(void) {
         D_0035f31c->vt[4](D_0035f31c);
         D_0035f31c = 0;
     }
-    func_00287f30();
+    Tz__MenuBase__SavePadExit();
     if (D_0035f2e8) func_001991a8((u32)D_0035f2e8, 0);
     D_0035f2e8 = 0;
 }
@@ -861,10 +861,10 @@ s32 func_00242618(s32, u8) asm("func_00242618");
 /*TARGET 00287df0*/
 // Picks a mode for a selection value a and passes it to func_00242618 with e.
 // k is pinned to t5 (the original keeps it there; unpinned gcc puts it in t6).
-s32 func_00287df0(s32 a, u8 b, u8 c, s32 (*d)(void), u8 e) asm("func_00287df0");
+s32 Tz__MenuBase__PadSE(s32 a, u8 b, u8 c, s32 (*d)(void), u8 e) asm("Tz__MenuBase__PadSE");
 // Picks a mode for a selection value a and passes it to func_00242618 with e.
 // k is pinned to t5 (the original keeps it there; unpinned gcc puts it in t6).
-s32 func_00287df0(s32 a, u8 b, u8 c, s32 (*d)(void), u8 e) {
+s32 Tz__MenuBase__PadSE(s32 a, u8 b, u8 c, s32 (*d)(void), u8 e) {
     register s32 k asm("$13");
     if (b != 0) k = 1;
     else if (a == -2) k = 3;
@@ -887,8 +887,8 @@ s32 func_00287df0(s32 a, u8 b, u8 c, s32 (*d)(void), u8 e) {
 namespace n00287eb8 {
 extern u32 D_0035f320 asm("D_0035f320");
 /*TARGET 00287eb8*/
-void func_00287eb8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00287eb8jjjj");
-void func_00287eb8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void Tz__MenuBase__SetLoadImage(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26Tz__MenuBase__SetLoadImagejjjj");
+void Tz__MenuBase__SetLoadImage(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -900,9 +900,9 @@ void func_00287eb8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00287ec8 (was src/anon/tiny.cpp)
 namespace n00287ec8 {
 /*TARGET 00287ec8*/
-u32 func_00287ec8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00287ec8jjjj");
+u32 Tz__MenuBase__GetLoadImage(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26Tz__MenuBase__GetLoadImagejjjj");
 extern u8 D_0035f320 asm("D_0035f320");
-u32 func_00287ec8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_byte_36f320
+u32 Tz__MenuBase__GetLoadImage(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_byte_36f320
     (void)a0;
     (void)a1;
     (void)a2;
@@ -942,8 +942,8 @@ struct Obj287f30 {
 };
 extern Obj287f30* D_0035f324 asm("D_0035f324");
 /*TARGET 00287f30*/
-void func_00287f30(void) asm("func_00287f30");
-void func_00287f30(void) {
+void Tz__MenuBase__SavePadExit(void) asm("Tz__MenuBase__SavePadExit");
+void Tz__MenuBase__SavePadExit(void) {
     if (D_0035f324) {
         delete D_0035f324;
         D_0035f324 = 0;

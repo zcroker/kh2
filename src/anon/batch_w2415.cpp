@@ -12,7 +12,7 @@ void YI__LAYOUT__LAYOUT(void*);
 void func_0028d140(void*);
 void func_00239700(void*);
 void func_002361a0(void*);
-void func_0028b9b0(void*);
+void Tz__ScrollBar__ctor(void*);
 void func_00190128(void*);
 void pad_set_button_map(s32);
 void func_002c5f48(void);

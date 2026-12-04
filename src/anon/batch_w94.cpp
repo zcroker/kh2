@@ -375,7 +375,7 @@ void func_0023e8d8(u32, s32, f32);
 extern s16* D_0035f5ac;
 extern u32 D_0035f5bc;
 
-void func_0029e808(s32 dir);  // 0x0029e808: definition moved into src/anon/unit_0029d008.cpp
+void Tz__JmDic__ZoomYrot(s32 dir);  // 0x0029e808: definition moved into src/anon/unit_0029d008.cpp
 }
 // ---- 002a4470
 extern "C" {
@@ -387,7 +387,7 @@ void func_0028dcc0(u8*, u8*);
 void func_00138c68(u8*, u32, u32);
 void Tz__Jiminy__CreateCursor(s32, u8*);
 void func_002759e8(u8*);
-s32 func_002a4990(s32);
+s32 Tz__JmTreasure__Cur2WorldId(s32);
 void func_00138c10(u8*, u32);
 extern u8* D_0035f5e4;
 extern u8* D_0035f5e8;
@@ -396,7 +396,7 @@ extern u32 D_0035f148;
 extern u32 D_0035f14c;
 extern u32 D_0035f210;
 
-void func_002a4470(void);  // 0x002a4470: definition moved into src/anon/unit_002a40c8.cpp
+void Tz__JmTreasure__CreateCursor(void);  // 0x002a4470: definition moved into src/anon/unit_002a40c8.cpp
 }
 // ---- 002eaf48
 extern "C" {

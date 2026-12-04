@@ -89,7 +89,7 @@ extern Ent8 D_0035f468[];
 s32 func_00276638(s32);
 extern u8* D_0035f5ac;
 u8* func_0029da68(s32);
-s32 func_00292a90(s32);
+s32 Tz__UnitLoad__isLoad(s32);
 s32 func_00292af0(s32);
 void func_002bd998(void*, u32);
 u8* FIELD__CreateThread(s32, s32, void*, s32);
@@ -191,11 +191,11 @@ s32 func_002671e8(s32 n);  // 0x002671e8: definition moved into src/anon/unit_00
 
 s32 func_00269f58(void);  // 0x00269f58: definition moved into src/anon/unit_00269a60.cpp
 
-void func_0028e5e0(void* a, s16* l, s32 n);  // 0028e5e0: moved to src/anon/unit_0028c878.cpp
+void Tz__MultiSeq__setMultiNextNum(void* a, s16* l, s32 n);  // 0028e5e0: moved to src/anon/unit_0028c878.cpp
 
 Ent8* func_0028f690(s32 i);  // 0028f690: moved to src/anon/unit_0028f1e0.cpp
 
-void func_0029dda8(void);  // 0x0029dda8: definition moved into src/anon/unit_0029d008.cpp
+void Tz__JmDic__ChkGraLoad(void);  // 0x0029dda8: definition moved into src/anon/unit_0029d008.cpp
 
 void func_002be340(u32 a);  // 0x002be340: definition moved into src/anon/unit_002be020.cpp
 

@@ -69,8 +69,8 @@ void Tz__MenuUtil__MakeQuestionStr_2(char *, void *) asm("Tz__MenuUtil__MakeQues
 s32 Tz__JmNewInfo__isCharaNew(u32) asm("Tz__JmNewInfo__isCharaNew");
 s32 func_002a9f50(u32) asm("func_002a9f50");
 /*TARGET 0029d008*/
-void func_0029d008(void) asm("func_0029d008");
-void func_0029d008(void)
+void Tz__JmDic__UpdateCharaSel(void) asm("Tz__JmDic__UpdateCharaSel");
+void Tz__JmDic__UpdateCharaSel(void)
 {
   char buf[64];
   s32 i;
@@ -211,7 +211,7 @@ void func_00138c68(void*, s32, s32) asm("func_00138c68");
 s32 func_00192b80(s32) asm("func_00192b80");
 void Tz__Select__SetSelectMax(void*, s32) asm("Tz__Select__SetSelectMax");
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
-void func_0028afd0(void*, s32) asm("func_0028afd0");
+void Tz__Select__SetSelectTop(void*, s32) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetPageMode(void*, s32) asm("Tz__Select__SetPageMode");
 void func_0028b248(void*, s32) asm("func_0028b248");
 void func_002fde18(void*, s32, s32) asm("func_002fde18");
@@ -232,8 +232,8 @@ extern void* D_0035f200 asm("D_0035f200");
 extern s16 D_00374ae0[] asm("D_00374ae0");
 extern char D_003749e8[] asm("D_003749e8");
 /*TARGET 0029d318*/
-void func_0029d318(void) asm("func_0029d318");
-void func_0029d318(void)
+void Tz__JmDic__CreateCharaInfo(void) asm("Tz__JmDic__CreateCharaInfo");
+void Tz__JmDic__CreateCharaInfo(void)
 {
     s32 a;
     s32 b;
@@ -327,7 +327,7 @@ void func_0029d318(void)
         s32 n = (lv < 8) ? 1 : lv - 6;
         Tz__Select__SetSelectMax(D_0035f200, n);
         Tz__Select__SetCurrent(D_0035f200, 0, 0, -1, -1);
-        func_0028afd0(D_0035f200, 0);
+        Tz__Select__SetSelectTop(D_0035f200, 0);
         if (n >= 2) {
             Tz__Select__SetPageMode(D_0035f200, 1);
             func_0028b248(D_0035f200, 7);
@@ -413,8 +413,8 @@ s32 func_0028afa8(u32) asm("func_0028afa8");
 void func_00139570(u8*) asm("func_00139570");
 void func_00139580(u8*) asm("func_00139580");
 /*TARGET 0029daa0*/
-void func_0029daa0(void) asm("func_0029daa0");
-void func_0029daa0(void)
+void Tz__JmDic__ChkScrollMark(void) asm("Tz__JmDic__ChkScrollMark");
+void Tz__JmDic__ChkScrollMark(void)
 {
     if (!func_00139d78(D_0035f5b0 + 6104)) return;
     if (!func_00139d78(D_0035f5b0 + 6512)) return;
@@ -521,17 +521,17 @@ extern s8* D_0035f5ac asm("D_0035f5ac");
 extern char* D_0035f5c8 asm("D_0035f5c8");
 extern char* D_0035f5cc asm("D_0035f5cc");
 u32 func_00293de8(s32) asm("func_00293de8");
-void func_00293cb8(char*, s32, u32) asm("func_00293cb8");
+void Tz__JMData__MakeFname(char*, s32, u32) asm("Tz__JMData__MakeFname");
 char* func_002ff918(char*, const char*) asm("func_002ff918");
-void func_002931a8(char*) asm("func_002931a8");
+void Tz__UnitLoad__SetFname(char*) asm("Tz__UnitLoad__SetFname");
 /*TARGET 0029dd00*/
 void func_0029dd00(void) asm("func_0029dd00");
 void func_0029dd00(void) {
     char buf[128];
-    func_00293cb8(buf, 4, func_00293de8(D_0035f5ac[4]));
+    Tz__JMData__MakeFname(buf, 4, func_00293de8(D_0035f5ac[4]));
     char* r = func_002ff918(buf, D_0035f5c8);
     if (r) func_002ff2e8(r, D_0035f5cc);
-    func_002931a8(buf);
+    Tz__UnitLoad__SetFname(buf);
 }
 }  // namespace n0029dd00
 
@@ -558,20 +558,20 @@ namespace n0029dda8 {
 s32 func_00276638(s32) asm("func_00276638");
 extern u8* D_0035f5ac asm("D_0035f5ac");
 u8* func_0029da68(s32) asm("func_0029da68");
-s32 func_00292a90(s32) asm("func_00292a90");
+s32 Tz__UnitLoad__isLoad(s32) asm("Tz__UnitLoad__isLoad");
 s32 func_00292af0(s32) asm("func_00292af0");
 void func_0029dd60(void) asm("func_0029dd60");
 /*TARGET 0029dda8*/
 // 0028f690: moved to src/anon/unit_0028f1e0.cpp
 
-void func_0029dda8(void) asm("func_0029dda8");
+void Tz__JmDic__ChkGraLoad(void) asm("Tz__JmDic__ChkGraLoad");
 // 0028f690: moved to src/anon/unit_0028f1e0.cpp
 
-void func_0029dda8(void) {
+void Tz__JmDic__ChkGraLoad(void) {
     s32 i = func_00276638(15);
     u8* e = func_0029da68(*(s16*)(D_0035f5ac + i * 2 + 8));
     s32 s = *(s8*)(e + 1);
-    if (func_00292a90(s)) return;
+    if (Tz__UnitLoad__isLoad(s)) return;
     if (func_00292af0(s)) return;
     func_0029dd60();
 }
@@ -595,25 +595,25 @@ s32 func_0023f1b0(s32) asm("func_0023f1b0");
 s32 func_00276638(s32) asm("func_00276638");
 u8* func_002766d0() asm("func_002766d0");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
-s32 func_00292a90(s32) asm("func_00292a90");
-s32 func_00293148(s32) asm("func_00293148");
+s32 Tz__UnitLoad__isLoad(s32) asm("Tz__UnitLoad__isLoad");
+s32 Tz__UnitLoad__GetAddr(s32) asm("Tz__UnitLoad__GetAddr");
 s8* func_0029da68(s32) asm("func_0029da68");
-void func_0029dda8() asm("func_0029dda8");
+void Tz__JmDic__ChkGraLoad() asm("Tz__JmDic__ChkGraLoad");
 static inline __attribute__((always_inline)) void w1944_set8(u8* p, s32 v) { *p = v; }
 /*TARGET 0029de18*/
-void func_0029de18(void) asm("func_0029de18");
-void func_0029de18(void) {
+void Tz__JmDic__UpdateGra(void) asm("Tz__JmDic__UpdateGra");
+void Tz__JmDic__UpdateGra(void) {
     u8* w = func_002766d0();
-    func_0029dda8();
+    Tz__JmDic__ChkGraLoad();
     u8* obj = w + 0x4398;
     s32 kind = func_0029da68(D_0035f5ac[func_00276638(0xF) + 4])[1];
-    if (func_00292a90(kind) == 0) return;
+    if (Tz__UnitLoad__isLoad(kind) == 0) return;
     if (func_00139d78(obj) != 0) return;
     u8* s3 = w + 0x18;
     s32 s1 = D_0035f3d4 + 2;
     s32 s2 = func_0023c4b8(func_0023f1b0(D_0035f210), 0);
     u8* e = w + 0xDCA0;
-    YI__IMAGE__Init(e, func_00293148(kind));
+    YI__IMAGE__Init(e, Tz__UnitLoad__GetAddr(kind));
     w1944_set8(e + 0x190, 1);
     dk__Sprite__create(obj, s1, s2, e, 1, 0);
     *(s32*)(obj + 0x188) = 2;
@@ -751,8 +751,8 @@ extern u32 D_0035f148 asm("D_0035f148");
 extern u32 D_0035f14c asm("D_0035f14c");
 extern u32 D_0035f210 asm("D_0035f210");
 /*TARGET 0029e170*/
-void func_0029e170(s32 a0) asm("func_0029e170");
-void func_0029e170(s32 a0)
+void Tz__JmDic__CreateCharaBase(s32 a0) asm("Tz__JmDic__CreateCharaBase");
+void Tz__JmDic__CreateCharaBase(s32 a0)
 {
     u8* w = func_002766d0();
     s32 n = a0 + 1;
@@ -855,7 +855,7 @@ void func_0029e3a0(s32 i) {
 // 0029e3e0 (was src/anon/batch_w29.cpp)
 namespace n0029e3e0 {
 void func_00292630(void) asm("func_00292630");
-void func_0029e430(void) asm("func_0029e430");
+void Tz__JmDic__CrearCharaObj(void) asm("Tz__JmDic__CrearCharaObj");
 void func_00293c40(s32, u32) asm("func_00293c40");
 void func_002925c0(void) asm("func_002925c0");
 extern s8 D_0035f228 asm("D_0035f228");
@@ -868,7 +868,7 @@ void func_0029e3e0(u32 a) asm("func_0029e3e0");
 
 void func_0029e3e0(u32 a) {
     func_00292630();
-    func_0029e430();
+    Tz__JmDic__CrearCharaObj();
     D_0035f5b6 = a;
     func_00293c40((s16)a, D_0035f228 == 1);
     func_002925c0();
@@ -888,8 +888,8 @@ extern void* D_0035f5bc asm("D_0035f5bc");
 extern s16 D_0035f5b6 asm("D_0035f5b6");
 extern s8 D_0035f228 asm("D_0035f228");
 /*TARGET 0029e430*/
-void func_0029e430(void) asm("func_0029e430");
-void func_0029e430(void) {
+void Tz__JmDic__CrearCharaObj(void) asm("Tz__JmDic__CrearCharaObj");
+void Tz__JmDic__CrearCharaObj(void) {
     Tz_LoadDataIsFlushing();
     void* o = Tz_MenuBase_GetMenuObj();
     if (u_call4_00139d78(o)) Tz__MenuObj__DestroyObj(o);
@@ -920,7 +920,7 @@ s32 func_00293200(void) asm("func_00293200");
 s32 func_00276638(s32) asm("func_00276638");
 W1610Fx* func_0029da68(s32) asm("func_0029da68");
 void func_0029e3e0(u16) asm("func_0029e3e0");
-void func_0029e170(s32) asm("func_0029e170");
+void Tz__JmDic__CreateCharaBase(s32) asm("Tz__JmDic__CreateCharaBase");
 W1610Mdl* func_00287dc0(void) asm("func_00287dc0");
 void func_0023d808(W1610Mdl*, s32) asm("func_0023d808");
 s32 func_0029ec98(u16) asm("func_0029ec98");
@@ -933,8 +933,8 @@ void Tz__MenuObj__SetHidePart(W1610Mdl*, s32, s32) asm("Tz__MenuObj__SetHidePart
 s32 func_0029e7b0(u16) asm("func_0029e7b0");
 void func_0023e660(W1610Mdl*, s32, s32) asm("func_0023e660");
 /*TARGET 0029e4c8*/
-void func_0029e4c8(s32 n) asm("func_0029e4c8");
-void func_0029e4c8(s32 n) {
+void Tz__JmDic__CreateCharaObj(s32 n) asm("Tz__JmDic__CreateCharaObj");
+void Tz__JmDic__CreateCharaObj(s32 n) {
     u8* base = func_002766d0();
     if (func_0029e2f8(n)) return;
     if (func_00292630()) return;
@@ -945,7 +945,7 @@ void func_0029e4c8(s32 n) {
         func_0029e3e0(fx->id);
         return;
     }
-    func_0029e170(n);
+    Tz__JmDic__CreateCharaBase(n);
     W1610Mdl* m;
     if (n == 0) {
         m = func_00287dc0();
@@ -1028,8 +1028,8 @@ void func_0023e8d8(u32, s32, f32) asm("func_0023e8d8");
 extern s16* D_0035f5ac asm("D_0035f5ac");
 extern u32 D_0035f5bc asm("D_0035f5bc");
 /*TARGET 0029e808*/
-void func_0029e808(s32 dir) asm("func_0029e808");
-void func_0029e808(s32 dir) {
+void Tz__JmDic__ZoomYrot(s32 dir) asm("Tz__JmDic__ZoomYrot");
+void Tz__JmDic__ZoomYrot(s32 dir) {
     u8* e = func_0029da68(D_0035f5ac[func_00276638(15) + 4]);
     f32 v[4] __attribute__((aligned(16)));
     Tz__MenuObj__GetRot(v, D_0035f5bc, 0);
@@ -1246,8 +1246,8 @@ s32 Tz__JmDic__GetCur2World(s32) asm("Tz__JmDic__GetCur2World");
 s32 func_002954e0(s32) asm("func_002954e0");
 s32 func_002943b0(u8*) asm("func_002943b0");
 /*TARGET 0029ecf0*/
-s32 func_0029ecf0(s32 a) asm("func_0029ecf0");
-s32 func_0029ecf0(s32 a) {
+s32 Tz__JmDic__SelCheck(s32 a) asm("Tz__JmDic__SelCheck");
+s32 Tz__JmDic__SelCheck(s32 a) {
     s32 n = func_00287bc0();
     u8* base = func_00294000_x9122(3) + 16;
     switch (n) {
@@ -1286,10 +1286,10 @@ extern void* D_0035f5d0 asm("D_0035f5d0");
 /*TARGET 0029edf8*/
 // 0x002a9570: definition moved into src/anon/unit_002a92a0.cpp
 
-void func_0029edf8(void) asm("func_0029edf8");
+void Tz__JmAnsem__Exit(void) asm("Tz__JmAnsem__Exit");
 // 0x002a9570: definition moved into src/anon/unit_002a92a0.cpp
 
-void func_0029edf8(void) {  // release_global_obj
+void Tz__JmAnsem__Exit(void) {  // release_global_obj
     if (D_0035f5d0) {
         func_00106420(D_0035f5d0);
         D_0035f5d0 = 0;
@@ -1300,8 +1300,8 @@ void func_0029edf8(void) {  // release_global_obj
 // 0029ee30 (was src/anon/misc_2.cpp)
 namespace n0029ee30 {
 /*TARGET 0029ee30*/
-void func_0029ee30(void* self) asm("_Z13func_0029ee30Pv");
-void func_0029ee30(void* self) {}
+void Tz__JmAnsem__FadeOutAll(void* self) asm("_Z23Tz__JmAnsem__FadeOutAllPv");
+void Tz__JmAnsem__FadeOutAll(void* self) {}
 }  // namespace n0029ee30
 
 // 0029ee38 (was src/anon/tiny_auto80_queue.cpp)
@@ -1353,16 +1353,16 @@ void Tz__Select__SetItem(s32, s32, s32, s32, s32, s32, s16*, s16*) asm("Tz__Sele
 Obj* sel_item(s32, s32) asm("func_002891b8");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
-void func_0028afd0(s32, s32) asm("func_0028afd0");
+void Tz__Select__SetSelectTop(s32, s32) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
 void func_0028b248(s32, s32) asm("func_0028b248");
-void func_0028bae0(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("func_0028bae0");
+void Tz__ScrollBar__Create(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void pz_cfo(void*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 void mc_as(void*, void*) asm("func_0028dcc0");
-s32 func_0028f930(s32) asm("func_0028f930");
-void func_0028f4d8(s32, s32, s32) asm("func_0028f4d8");
+s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
+void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 void Tz__JmAnsem__GetHaveReport() asm("Tz__JmAnsem__GetHaveReport");
-void func_0029fcb0() asm("func_0029fcb0");
+void Tz__JmAnsem__UpdateTopList() asm("Tz__JmAnsem__UpdateTopList");
 void func_002a03a0() asm("func_002a03a0");
 void Tz__JmAnsem__UpdateNewMark() asm("Tz__JmAnsem__UpdateNewMark");
 /*TARGET 0029ee68*/
@@ -1378,8 +1378,8 @@ void Tz__JmAnsem__SetupTop(void) {
     u8* cam = jm_parent();
     u8* w = jm_seqtbl();
     Tz__JmAnsem__GetHaveReport();
-    if (func_0028f930(0) == 0) {
-        func_0028f4d8(0, -1, 0);
+    if (Tz__SelHist__isExist(0) == 0) {
+        Tz__SelHist__Create(0, -1, 0);
     }
     for (i = 0; i < 2; i++) {
         for (s32 j = 0; j < 4; j++) {
@@ -1418,7 +1418,7 @@ void Tz__JmAnsem__SetupTop(void) {
     s32 cnt = D_0035f5d0->x0;
     Tz__Select__SetCurrent(D_0035f200, jm_curpos(mb_mode()), 0, -1, -1);
     Tz__Select__SetSelectMax(D_0035f200, cnt);
-    func_0028afd0(D_0035f200, jm_curtop(mb_mode()));
+    Tz__Select__SetSelectTop(D_0035f200, jm_curtop(mb_mode()));
     if (cnt >= 2) {
         Tz__Select__SetPageMode(D_0035f200, 1);
         func_0028b248(D_0035f200, 10);
@@ -1427,8 +1427,8 @@ void Tz__JmAnsem__SetupTop(void) {
     if (cnt > 10) n = cnt; else n = 10;
     s32 a = yi_unit(lay_get(D_0035f210), D_0035f14c);
     s32 b = yi_img(lay_get(D_0035f210)->img, D_0035f148);
-    func_0028bae0(D_0035f214, id, a, b, jm_scrbar(), n, 10, w2, 0);
-    func_0029fcb0();
+    Tz__ScrollBar__Create(D_0035f214, id, a, b, jm_scrbar(), n, 10, w2, 0);
+    Tz__JmAnsem__UpdateTopList();
     Tz__JmAnsem__UpdateNewMark();
     func_002a03a0();
     jm_hide(1);

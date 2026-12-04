@@ -61,7 +61,7 @@ void Tz__CmTop__LeaveListSubWin(void*);
 void func_00267690(void*);
 void func_002817b8(void*);
 void Tz__CmAbility__Exit(void*);
-void func_00281008(void*);
+void Tz__PartyInfo__dtor(void*);
 void func_00285f50(void*);
 void func_0028da70(void*);
 void func_002b6b84(void*);
@@ -187,7 +187,7 @@ void func_00277008(BD_VALUE* bd);  // 0x00277008: definition moved into src/anon
 void func_0027b510(BD_VALUE* bd);  // 0x0027b510: definition moved into src/anon/unit_0027a6d8.cpp
 void func_00280ec8(BD_VALUE* bd);  // 0x00280ec8: definition moved into src/anon/unit_0027f2b0.cpp
 void func_00280ee0(BD_VALUE* bd);  // 0x00280ee0: definition moved into src/anon/unit_0027f2b0.cpp
-void func_00286280(BD_VALUE* bd);  // 0x00286280: definition moved into src/anon/unit_002853b8.cpp
+void Tz__CmNewFlg__SetMagicFlg(BD_VALUE* bd);  // 0x00286280: definition moved into src/anon/unit_002853b8.cpp
 void func_0028dac8(BD_VALUE* bd);  // 0028dac8: moved to src/anon/unit_0028c878.cpp
 void func_00290708(BD_VALUE* bd);  // 00290708: moved to src/anon/unit_0028f1e0.cpp
 void func_002b9ab8(BD_VALUE* bd);  // 0x002b9ab8: definition moved into src/anon/unit_002b9ab8.cpp
@@ -593,7 +593,7 @@ void Tz__IShopInfo__SetDataPtr(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00264318: 
 
 void func_0026d808(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0026d808: definition moved into src/anon/unit_0026c450.cpp
 
-u32 func_00287ec8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00287ec8: definition moved into src/anon/unit_00286d28.cpp
+u32 Tz__MenuBase__GetLoadImage(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00287ec8: definition moved into src/anon/unit_00286d28.cpp
 
 u32 func_00288008(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00288008: definition moved into src/anon/unit_00286d28.cpp
 
@@ -601,11 +601,11 @@ void func_00288648(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00288648: definition m
 
 void func_0028b248(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0028b248: definition moved into src/anon/unit_00288b00.cpp
 
-void func_002936e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002936e8: definition moved into src/anon/unit_00292e60.cpp
+void Tz__ChgWeapon__ResetPause(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002936e8: definition moved into src/anon/unit_00292e60.cpp
 
-u32 func_002936f8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002936f8: definition moved into src/anon/unit_00292e60.cpp
+u32 Tz__ChgWeapon__isPause(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002936f8: definition moved into src/anon/unit_00292e60.cpp
 
-u32 func_00293ba0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00293ba0: definition moved into src/anon/unit_00292e60.cpp
+u32 Tz__ChgMember__isInitInfo(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00293ba0: definition moved into src/anon/unit_00292e60.cpp
 
 u32 func_00296f80(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00296f80: definition moved into src/anon/unit_00295d28.cpp
 
@@ -900,7 +900,7 @@ extern "C" void func_00257718(u32, u32, u32, u32) asm("_ZN2Tz5CmTop12SetDelCurso
 
 extern "C" u32 func_00282d58(u32, u32, u32, u32) asm("_ZN2Tz8ItemInfo15GetItemEmptyMsgEi");
 
-void func_00287eb8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00287eb8: definition moved into src/anon/unit_00286d28.cpp
+void Tz__MenuBase__SetLoadImage(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00287eb8: definition moved into src/anon/unit_00286d28.cpp
 
 
 // 002baf38: moved to src/anon/unit_002bac78.cpp
@@ -1235,9 +1235,9 @@ u32 func_00281128(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00281128: definition mo
 void func_00287c20(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00287c20: definition moved into src/anon/unit_00286d28.cpp
 
 
-void func_0028b200(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0028b200: definition moved into src/anon/unit_00288b00.cpp
+void Tz__Select__Set2DMode(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0028b200: definition moved into src/anon/unit_00288b00.cpp
 
-void func_00293bb0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00293bb0: definition moved into src/anon/unit_00292e60.cpp
+void Tz__ChgMember__SetInitInfo(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00293bb0: definition moved into src/anon/unit_00292e60.cpp
 
 void func_0029ae30(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0029ae30: definition moved into src/anon/unit_00299920.cpp
 

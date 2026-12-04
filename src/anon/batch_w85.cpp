@@ -201,21 +201,21 @@ extern Snd281 D_0035f280;
 double fptodp(f32);  // float_to_double
 s32 dpcmp(double, double);  // double_compare
 s32 func_001688b8(void);
-s32 func_00292a90(s16);
+s32 Tz__UnitLoad__isLoad(s16);
 void func_00292b40(Snd281*, s32);
-void func_00281d48(void);  // 0x00281d48: definition moved into src/anon/unit_00281cf0.cpp
+void Tz__ItemPicDraw__ChkLoadEntry(void);  // 0x00281d48: definition moved into src/anon/unit_00281cf0.cpp
 
 struct Item282 { u16 id; u8 a, b; u16 pad; };
 struct List282 { union { s32 n; u16 h; } u; Item282 e[1]; };
 u8* func_001058e8(void);
 // appends each nonzero id from the 8-entry table that is not already listed
-void func_00282620(List282* l);  // 0x00282620: definition moved into src/anon/unit_00282620.cpp
+void Tz__ItemInfo__AddKnowItemInfo(List282* l);  // 0x00282620: definition moved into src/anon/unit_00282620.cpp
 
 extern u8 D_003741e8[];
 u32 func_00259618(u16, u8*, s32);
 void func_00192b30(u32);
 void YS__MESSAGE__Sprintf(u8*, u8*, u8);
-void func_00282858(List282* l, s32 first, s32 count);  // 0x00282858: definition moved into src/anon/unit_00282620.cpp
+void Tz__ItemInfo__MakeStockMsg(List282* l, s32 first, s32 count);  // 0x00282858: definition moved into src/anon/unit_00282620.cpp
 void func_0028af18(void*, s32);
 void func_0028b1b0(void*, s32);
 void Tz__Select__SetPageMode(void*, s32);  // obj_set_flag39_bits3000
@@ -228,7 +228,7 @@ void func_00288e88(Obj288* o);  // 0x00288e88: definition moved into src/anon/un
 void func_0028eb88(u32, s32, f32, f32);
 void func_0028e8b8(u32, s32, s32, s32);
 struct Bar28b { u32 h; u8 p4[28]; s32 cur; s32 max; u8 p40[4]; s32 a; s32 b; };
-void func_0028bfc0(Bar28b* o, s32 v);  // 0x0028bfc0: definition moved into src/anon/unit_0028bfc0.cpp
+void Tz__ScrollBar__SetMax(Bar28b* o, s32 v);  // 0x0028bfc0: definition moved into src/anon/unit_0028bfc0.cpp
 
 extern s32 D_0035f4c4;
 extern s32 D_0035f4bc;

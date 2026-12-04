@@ -26,7 +26,7 @@ s32 func_00289310(void*);
 s32 func_00276398(void);
 void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
-s32 func_00287df0(s32, s32, s32, void*, s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, void*, s32);
 void func_002b3b78(void);
 s32 func_00242848(s32);
 s32 func_0028b038(void*);
@@ -77,7 +77,7 @@ void Tz__JmPuzzle__CtrlTutorial(void) {
         }
     }
     if (st == 0 && func_00276398()) func_00287c90(1);
-    if (!func_00242848(func_00287df0(r, func_00289310(D_0035f200), 1, (void*)func_002b3b78, 1))) {
+    if (!func_00242848(Tz__MenuBase__PadSE(r, func_00289310(D_0035f200), 1, (void*)func_002b3b78, 1))) {
         if (func_00289310(D_0035f200)) Tz__ScrollBar__SetPos(D_0035f214, func_0028b038(D_0035f200));
         switch (r) {
         case -4:

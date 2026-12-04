@@ -26,7 +26,7 @@ void func_00106450(void*) asm("func_00106450");
 void func_0031acc0(void*) asm("func_0031acc0");
 void func_0031abd8(void*) asm("func_0031abd8");
 void func_00239870(void*) asm("func_00239870");
-void func_002816f0(void) asm("func_002816f0");
+void Tz__ItemPicDraw__Exit(void) asm("Tz__ItemPicDraw__Exit");
 void Tz__JmPuzzle__Exit(void) asm("Tz__JmPuzzle__Exit");
 void Tz__JmPuzzle__Exit(void)
 {
@@ -76,7 +76,7 @@ void Tz__JmPuzzle__Exit(void)
         func_00106450(D_0035f630);
         D_0035f630 = 0;
     }
-    func_002816f0();
+    Tz__ItemPicDraw__Exit();
 }
 }  // namespace n002aeba0
 
@@ -112,8 +112,8 @@ void Tz__UnitLoad__Init(s32) asm("Tz__UnitLoad__Init");
 void func_00292870(void) asm("func_00292870");
 s32 func_00276348(void) asm("func_00276348");
 s32 func_002766d0(void) asm("func_002766d0");
-s32 func_0028f930(s32) asm("func_0028f930");
-void func_0028f4d8(s32, s32, s32) asm("func_0028f4d8");
+s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
+void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 void func_002aeb28(void) asm("func_002aeb28");
 void Tz__Jiminy__CreateCover(void) asm("Tz__Jiminy__CreateCover");
 void func_0028d8c0(s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
@@ -128,7 +128,7 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_00276608(s32) asm("func_00276608");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
-void func_0028afd0(s32, s32) asm("func_0028afd0");
+void Tz__Select__SetSelectTop(s32, s32) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
 void func_0028b248(s32, s32) asm("func_0028b248");
 void Tz__JmPuzzle__UpdateTopList(void) asm("Tz__JmPuzzle__UpdateTopList");
@@ -149,8 +149,8 @@ void func_002aed60(void) {
     func_00292870();
     a = func_00276348();
     b = func_002766d0();
-    if (!func_0028f930(0)) {
-        func_0028f4d8(0, -1, 0);
+    if (!Tz__SelHist__isExist(0)) {
+        Tz__SelHist__Create(0, -1, 0);
         func_002aeb28();
     }
     for (i = 0; i < 2; i++) {
@@ -183,7 +183,7 @@ void func_002aed60(void) {
     }
     Tz__Select__SetCurrent(D_0035f200, func_00276608(func_00287bc0()), 0, -1, -1);
     Tz__Select__SetSelectMax(D_0035f200, 3);
-    func_0028afd0(D_0035f200, 0);
+    Tz__Select__SetSelectTop(D_0035f200, 0);
     Tz__Select__SetPageMode(D_0035f200, 1);
     func_0028b248(D_0035f200, 10);
     Tz__JmPuzzle__UpdateTopList();
@@ -237,7 +237,7 @@ void func_00287c30(void) asm("func_00287c30");
 void func_00287c90(s32) asm("func_00287c90");
 void func_00287cc0(s32) asm("func_00287cc0");
 void func_00287da0(void) asm("func_00287da0");
-s32 func_00287df0(s32, s32, s32, s32, s32) asm("func_00287df0");
+s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 void func_00287f90(s32) asm("func_00287f90");
 void func_00288018(void) asm("func_00288018");
 s32 func_00288040(void) asm("func_00288040");
@@ -251,7 +251,7 @@ s32 func_00292630(void) asm("func_00292630");
 void Tz__UnitLoad__Init(s32) asm("Tz__UnitLoad__Init");
 void Tz__UnitLoad__Exit(void) asm("Tz__UnitLoad__Exit");
 void func_00292870(void) asm("func_00292870");
-void func_002995e8(void) asm("func_002995e8");
+void Tz__JmCollection__Setup(void) asm("Tz__JmCollection__Setup");
 void Tz__JmTreasure__SetupPieceInfo(void) asm("Tz__JmTreasure__SetupPieceInfo");
 void func_002aece8(void) asm("func_002aece8");
 void func_002aecf0(s32) asm("func_002aecf0");
@@ -289,7 +289,7 @@ void Tz__JmPuzzle__CtrlTop(void)
             Tz__UnitLoad__Exit();
             Tz__UnitLoad__Init(1);
             func_00292870();
-            func_002995e8();
+            Tz__JmCollection__Setup();
             return;
         case 33: Tz__JmTreasure__SetupPieceInfo(); return;
         case 31: func_002b01d8(); return;
@@ -302,7 +302,7 @@ void Tz__JmPuzzle__CtrlTop(void)
         Tz__Jiminy__SetLoopMainFrame();
     }
     if (st == 0 && func_00276398()) func_00287c90(1);
-    if (func_00242848(func_00287df0(sel, func_00289310(D_0035f200), 1, (s32)func_002b3b78, 1)) == 0) {
+    if (func_00242848(Tz__MenuBase__PadSE(sel, func_00289310(D_0035f200), 1, (s32)func_002b3b78, 1)) == 0) {
         switch (sel) {
         case -1: break;
         case -4: {

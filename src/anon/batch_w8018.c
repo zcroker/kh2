@@ -19,4 +19,4 @@ s32 func_00276c18(void);
 
 void Tz__CmAbility__GetFriendAbilityAI(void);  // 0x00279860: definition moved into src/anon/unit_002793b0.cpp
 
-s32 func_002a6500(void);  // 0x002a6500: definition moved into src/anon/unit_002a5a90.cpp
+s32 Tz__JmBattle__isEnableBattleReport(void);  // 0x002a6500: definition moved into src/anon/unit_002a5a90.cpp

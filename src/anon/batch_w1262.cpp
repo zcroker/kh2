@@ -9,11 +9,11 @@ s32 func_00287cd0_a(s32) asm("func_00287cd0");
 s32 func_00289310_a(s32) asm("func_00289310");
 s32 func_002891e8_a(s32) asm("func_002891e8");
 void func_002890e0(s32, s32, s32, s32, s32);
-void func_00289038(s32, s32, s32, s32, s32, s32, s32);
+void Tz__Select__SetSeqNum(s32, s32, s32, s32, s32, s32, s32);
 s16* func_0024e008(s32);
 void func_0023f070(s32, s32, s32);
 void ttpt_mark_current_seen(void);
-s32 func_0028d008(s32);
+s32 Tz__MenuCursor__isExist(s32);
 s32 func_002891d0(s32);
 void Tz__MenuCursor__SetParent(s32, s32);
 u8* func_0024e058(void);
@@ -53,7 +53,7 @@ inline u8 *inline_fn(u8 *arg0)
   return arg0 + 200;
 }
 
-void func_00283d00(s32 kind);  // 0x00283d00: definition moved into src/anon/unit_00282c68.cpp
+void Tz__CmTutorial__GetDrawList(s32 kind);  // 0x00283d00: definition moved into src/anon/unit_00282c68.cpp
 
 
 
@@ -70,7 +70,7 @@ s32 func_00276358(void);
 void Tz__Jiminy__SetParentSeqNum(s32 a, s32 b);
 void Tz__Jiminy__LoadData(s32 a);
 void func_002925c0(void);
-void func_002995e8(void);
+void Tz__JmCollection__Setup(void);
 s32 func_00276398(void);
 void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32 a);
@@ -88,11 +88,11 @@ extern void *D_0035f200;
 s32 func_0028acc8(void *s);
 int func_0028af18(void *s, u32 a);
 s32 func_00289310(void *s);
-s32 func_00287df0(s32 a, s32 b, s32 c, void (*d)(void), s32 e);
+s32 Tz__MenuBase__PadSE(s32 a, s32 b, s32 c, void (*d)(void), s32 e);
 s32 func_002891e8(void *s);
 void Tz__JmReport__Setup(void);
 void Tz__JmMiniGame__LeaveAll(void);
-void func_002a7758(void);
+void Tz__JmMiniGame__FadeOutAll(void);
 void Tz__JmMiniGame__Control(void);  // 0x002a7a60: definition moved into src/anon/unit_002a7308.cpp
 
 
@@ -110,7 +110,7 @@ s32 func_00276358(void);
 void Tz__Jiminy__SetParentSeqNum(s32 a, s32 b);
 void Tz__Jiminy__LoadData(s32 a);
 void func_002925c0(void);
-void func_002995e8(void);
+void Tz__JmCollection__Setup(void);
 s32 func_00276398(void);
 void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32 a);
@@ -128,11 +128,11 @@ extern void *D_0035f200;
 s32 func_0028acc8(void *s);
 volatile unsigned int func_0028af18_b(void *s, u32 a) asm("func_0028af18");
 s32 func_00289310(void *s);
-s32 func_00287df0(s32 a, s32 b, s32 c, void (*d)(void), s32 e);
+s32 Tz__MenuBase__PadSE(s32 a, s32 b, s32 c, void (*d)(void), s32 e);
 s32 func_002891e8(void *s);
 void Tz__JmReport__Setup(void);
 void Tz__JmQuest__LeaveAll(void);
-void func_002a8a80(void);
+void Tz__JmQuest__FadeOutAll(void);
 void Tz__JmQuest__Control(void);  // 0x002a8d98: definition moved into src/anon/unit_002a8ac8.cpp
 
 }

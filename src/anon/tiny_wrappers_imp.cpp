@@ -35,7 +35,7 @@ u32 Tz__CampMenu__Start(u32, u32, u32, u32);
 u32 func_00267620(u32, u32, u32, u32);
 u32 func_002766b0(u32, u32, u32, u32);
 u32 func_00287bd0(u32, u32, u32, u32);
-u32 func_0028d068(u32, u32, u32, u32);
+u32 Tz__MenuCursor__SetPri(u32, u32, u32, u32);
 u32 func_0028dac8(u32, u32, u32, u32);
 u32 func_00290948(u32, u32, u32, u32);
 u32 func_002ba2e8(u32, u32, u32, u32);

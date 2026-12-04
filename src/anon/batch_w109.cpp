@@ -145,7 +145,7 @@ void func_002fde18(void*, s32, s32);
 s32 func_002f1ab8(void);
 Ent27ff00* func_002f1ac8(s32);
 s32 func_002f1ae0(s32);
-void func_0027ff00(void);  // 0x0027ff00: definition moved into src/anon/unit_0027f2b0.cpp
+void Tz__GumiPause__GetAdviceInfo(void);  // 0x0027ff00: definition moved into src/anon/unit_0027f2b0.cpp
 
 // ---- f14.cpp
 extern s32 D_0035f200;
@@ -171,17 +171,17 @@ s32 func_00289310(s32);
 s32 func_00276398(void);  // state_is_150
 void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
-s32 func_00287df0(s32, s32, s32, s32, s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 s32 func_00242848(s32);
 void func_00287da0(void);
 s32 func_00288040(void);
 void func_00288018(void);  // global_zero_4dwords
 void Tz__SelHist__FadeOut(s32);  // record884_refresh_by_index
-void func_00297008(void);
+void Tz__JmStory__FadeOutAll(void);
 void Tz__Jiminy__FadeOutHelp(void);
 void func_00287c00(s32);
 void func_00287cc0(s32);
-void func_00297630(void);  // 0x00297630: definition moved into src/anon/unit_00295d28.cpp
+void Tz__JmStory__Control(void);  // 0x00297630: definition moved into src/anon/unit_00295d28.cpp
 
 // ---- f17.cpp
 struct G139f38 { s32 x0; s32 x4; s32 x8; u8 pad[8]; G139f38* x20; };
@@ -240,8 +240,8 @@ u8* func_00281f30(s32);
 struct E262820 { u16 id; u16 pad[2]; };
 E262820* func_00281f20(s32);
 void Tz__ScrollBar__SetPos(s32, s32);
-s32 func_00285d58(u16);
-s32 func_00285e30(u16);
+s32 Tz__CmNewFlg__isItemNew(u16);
+s32 Tz__CmNewFlg__isItemHist(u16);
 void Tz__CmItem__UpdateListMess(void);  // 0x00262820: definition moved into src/anon/unit_0025f6b8.cpp
 
 // ---- f20.cpp

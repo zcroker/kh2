@@ -183,11 +183,11 @@ void func_0028b078(u8* a0, s32 a1, s32 a2);  // 0x0028b078: definition moved int
 
 void Tz__MenuCursor__SetType(s32 i, u32 v);  // 0028ce98: moved to src/anon/unit_0028c878.cpp
 
-s32 func_00292a90(s32 id);  // 00292a90: moved to src/anon/unit_00292998.cpp
+s32 Tz__UnitLoad__isLoad(s32 id);  // 00292a90: moved to src/anon/unit_00292998.cpp
 
-s32 func_002a4990(s32 a0);  // 0x002a4990: definition moved into src/anon/unit_002a40c8.cpp
+s32 Tz__JmTreasure__Cur2WorldId(s32 a0);  // 0x002a4990: definition moved into src/anon/unit_002a40c8.cpp
 
-s32 func_002a6878(s32 a0);  // 0x002a6878: definition moved into src/anon/unit_002a5a90.cpp
+s32 Tz__JmBattle__SelCheck(s32 a0);  // 0x002a6878: definition moved into src/anon/unit_002a5a90.cpp
 
 void func_002a94f8(void);  // 0x002a94f8: definition moved into src/anon/unit_002a92a0.cpp
 

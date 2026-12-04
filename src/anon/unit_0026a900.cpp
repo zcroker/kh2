@@ -27,9 +27,9 @@ u8* func_00257770(void) asm("func_00257770");
 u8* func_00281f20(u32) asm("func_00281f20");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_0028b040(u32) asm("func_0028b040");
-s32 func_00285d58(u16) asm("func_00285d58");
+s32 Tz__CmNewFlg__isItemNew(u16) asm("Tz__CmNewFlg__isItemNew");
 void func_00285f50(u16) asm("func_00285f50");
-s32 func_00285e30(u16) asm("func_00285e30");
+s32 Tz__CmNewFlg__isItemHist(u16) asm("Tz__CmNewFlg__isItemHist");
 s32 func_002891e8(u32) asm("func_002891e8");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 extern u32 D_0035f01c asm("D_0035f01c");
@@ -51,9 +51,9 @@ void func_0026a900(void) {
         idx--;
     }
     e = (u16*)(idx * 6 + (u32)tbl);
-    if (func_00285d58(*e)) {
+    if (Tz__CmNewFlg__isItemNew(*e)) {
         func_00285f50(*e);
-        if (func_00285e30(*e)) v = D_00373734;
+        if (Tz__CmNewFlg__isItemHist(*e)) v = D_00373734;
         else v = D_00373730;
         func_00138c10(p + func_002891e8(D_0035f01c) * 0x198 + 0x87d0, v);
     }
@@ -128,7 +128,7 @@ u32 func_0026ae20(s32, u32) asm("func_0026ae20");
 u32 func_0026aea8(s32, u32) asm("func_0026aea8");
 u32 func_0026af30(s32, u32) asm("func_0026af30");
 s32 func_00257070(s32) asm("func_00257070");
-void func_00281058(u32, s32) asm("func_00281058");
+void Tz__PartyInfo__Reload(u32, s32) asm("Tz__PartyInfo__Reload");
 /*TARGET 0026ab18*/
 void func_0026ab18(u32 a0) asm("func_0026ab18");
 void func_0026ab18(u32 a0) {
@@ -146,7 +146,7 @@ void func_0026ab18(u32 a0) {
     case 3: s = n[0] + n[1]; s += n[2]; r = func_0026aea8(c - s, a0); break;
     case 4: s = n[0] + n[1]; s += n[2] + n[3]; r = func_0026af30(c - s, a0); break;
     }
-    if (r) func_00281058(D_0035f010, func_00257070(1));
+    if (r) Tz__PartyInfo__Reload(D_0035f010, func_00257070(1));
 }
 }  // namespace n0026ab18
 
@@ -180,7 +180,7 @@ u32 func_0026acb8(u32 a0) {
     func_001a3458(s1, hundred);
 
     u32 h = func_002811b0(D_0035f010, s2);
-    func_002933d8(h, 0, s1, 0);
+    Tz__ChgWeapon__Set(h, 0, s1, 0);
     return 1;
 }
 }  // namespace n0026acb8
@@ -210,7 +210,7 @@ u32 func_0026ad68(u32 a0, u32 a1) {
 
     if (func_002815b8() == s0) {
         u32 h = func_002811b0(D_0035f010, s2);
-        func_002933d8(h, 1, s1, 0);
+        Tz__ChgWeapon__Set(h, 1, s1, 0);
     }
 
     return 1;
@@ -920,7 +920,7 @@ extern s32 D_00373830 asm("D_00373830");
 B4* func_00293bc0(void) asm("func_00293bc0");
 void func_002937c0(void) asm("func_002937c0");
 void func_00288f48(u32, s32, s32, s32, s32) asm("func_00288f48");
-void func_0028f4d8(s32, s32, s32) asm("func_0028f4d8");
+void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 s32 func_00256b68(s32) asm("func_00256b68");
 void func_0028d8c0(s32, s32, u32, u32, u32, s32, s32, s32) asm("func_0028d8c0");
 s32 func_00281100(u32) asm("func_00281100");
@@ -960,7 +960,7 @@ void Tz__CmParty__Setup(void)
     func_002937c0();
     func_00288f48(D_0035f01c, 64, 128, 0, 0);
     func_00288f48(D_0035f024, 64, 128, 0, 0);
-    func_0028f4d8(0, -1, 0);
+    Tz__SelHist__Create(0, -1, 0);
     s32 h = func_00256b68(1);
     func_0028d8c0(h, 0x753d, D_0035ef68, D_0035ef64, D_0035f03c, 312, 313, 0);
     for (i = 0; i < func_00281100(D_0035f010); i++) {
@@ -1029,7 +1029,7 @@ extern u32 D_0035f024 asm("D_0035f024");
 extern u8* D_0035f0f4 asm("D_0035f0f4");
 s32 func_00281180(u32, s32) asm("func_00281180");
 u32 func_002891b8(u32, s32) asm("func_002891b8");
-void func_00288ce0(u32, u32, s32, u8*, u8*) asm("func_00288ce0");
+void Tz__Select__Set(u32, u32, s32, u8*, u8*) asm("Tz__Select__Set");
 void Tz__Select__SetSelectMax(u32, s32) asm("Tz__Select__SetSelectMax");
 // obj_set_field22_from_arg
 void func_0028b1e8(u32, u32) asm("func_0028b1e8");
@@ -1042,7 +1042,7 @@ void func_0026c048(void) {
     for (i = 0; i < 4; i++) {
         if (func_00281180(D_0035f010, i)) {
             u32 v = func_002891b8(D_0035f01c, n);
-            func_00288ce0(D_0035f024, v, n, D_0035f0f4 + n * 8 + 3784, D_0035f0f4 + n * 8 + 3784);
+            Tz__Select__Set(D_0035f024, v, n, D_0035f0f4 + n * 8 + 3784, D_0035f0f4 + n * 8 + 3784);
             n++;
         }
     }

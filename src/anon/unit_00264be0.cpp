@@ -22,7 +22,7 @@
 namespace n00264be0 {
 u32 func_00257770() asm("func_00257770");
 u32 func_00139d78(u32) asm("func_00139d78");
-void func_0028f4d8(s32, s32, s32) asm("func_0028f4d8");
+void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 u32 func_00257070(s32) asm("func_00257070");
 void func_00266df8(u32) asm("func_00266df8");
 void func_0028d8c0(u32, s32, u32, u32, u32, u32, s32, s32) asm("func_0028d8c0");
@@ -69,7 +69,7 @@ void Tz__CmStat__SetupHelp(void) {
     Num nums[4];
     u32 base = func_00257770();
     func_00139d78(base);
-    func_0028f4d8(1, -1, 0);
+    Tz__SelHist__Create(1, -1, 0);
     func_00266df8(func_00257070(0x17));
     { s16* p = &nums[0].n; while (i >= 0) { *p++ = D_0035ef6c_h; i--; } }
     s32 top = D_0035f3d4;
@@ -143,7 +143,7 @@ void func_00287c30() asm("func_00287c30");
 void func_0028af18(s32, s32) asm("func_0028af18");
 s32 func_00289310(s32) asm("func_00289310");
 void func_00287c90(s32) asm("func_00287c90");
-s32 func_00287df0(s32, s32, s32, void*, s32) asm("func_00287df0");
+s32 Tz__MenuBase__PadSE(s32, s32, s32, void*, s32) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(s32) asm("func_00242848");
 void func_00287da0() asm("func_00287da0");
 s32 func_00288040() asm("func_00288040");
@@ -153,7 +153,7 @@ void func_00287cc0(s32) asm("func_00287cc0");
 u32 func_00267248() asm("func_00267248");
 s32 func_00287c10() asm("func_00287c10");
 s32 func_00265b88() asm("func_00265b88");
-s32 func_0028f930(s32) asm("func_0028f930");
+s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 s32 func_00257970() asm("func_00257970");
 s32 func_00256ef0() asm("func_00256ef0");
 void func_00265ab8() asm("func_00265ab8");
@@ -188,7 +188,7 @@ void Tz__CmStat__CtrlHelp(void) {
     if (mode == 2) {
         s32 f = 0;
         s32 cur = func_00287c10();
-        if (func_00265b88() || func_0028f930(1) || func_00257970()) f = 1;
+        if (func_00265b88() || Tz__SelHist__isExist(1) || func_00257970()) f = 1;
         if (cur == 23) f = f || func_00256ef0();
         if (f) {
             if (st != -1 || func_00289310(sel)) {
@@ -227,7 +227,7 @@ void Tz__CmStat__CtrlHelp(void) {
             }
         }
         if (mode == 0 && func_0028ae28(sel, 0) && func_00265c10()) func_00287cc0(1);
-        if (!func_00242848(func_00287df0(st, func_00289310(sel), 1, D_00267590, 1))) {
+        if (!func_00242848(Tz__MenuBase__PadSE(st, func_00289310(sel), 1, D_00267590, 1))) {
             switch (st) {
             case -4:
                 func_00267398();

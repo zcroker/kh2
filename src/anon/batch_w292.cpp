@@ -68,7 +68,7 @@ void func_0025d560(void);
 s32 func_0028ae28(s32, s32);
 void func_0028ab20(s32);
 void func_00287cc0(s32);
-s32 func_00287df0(s32, s32, s32, s32, s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 s32 func_00242848(s32);
 void func_0028aa40(s32);
 void func_00287c00(s32);

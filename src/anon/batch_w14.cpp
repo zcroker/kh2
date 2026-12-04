@@ -41,7 +41,7 @@ void func_002fde18(void*, s32, s32);
 void Tz__Config__Init(void);
 void func_0023d410(void);
 void Tz__CmTop__ResetCurPos(void);
-void func_002878c8(void*);
+void Tz__Mg2DTron__Leave(void*);
 u8 func_0023f848(void*);
 void func_0028b8a0(void*);
 void func_0023f820(void*);
@@ -178,7 +178,7 @@ s32 func_00287720(u8* p);  // 0x00287720: definition moved into src/anon/unit_00
 
 void func_0028b830(u8* p);  // 0x0028b830: definition moved into src/anon/unit_00288b00.cpp
 
-void func_0028e710(u32 p, u32 a);  // 0028e710: moved to src/anon/unit_0028c878.cpp
+void Tz__MultiSeq__setParent(u32 p, u32 a);  // 0028e710: moved to src/anon/unit_0028c878.cpp
 
 void func_00292a58(void);  // 00292a58: moved to src/anon/unit_00292998.cpp
 

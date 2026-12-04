@@ -11,7 +11,7 @@ s32 func_00287cd0(s32);
 s32 func_00289310(s32);
 s32 func_002891e8(s32);
 void func_002890e0(s32, s32, s32, s32, s32);
-void func_00289038(s32, s32, s32, s32, s32, s32, s32);
+void Tz__Select__SetSeqNum(s32, s32, s32, s32, s32, s32, s32);
 s32 func_002469a0(s32);
 Ent246* func_002468a0(s32);
 void func_0023f070(s32, s32, s32);

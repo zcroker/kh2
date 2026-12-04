@@ -7,16 +7,16 @@ extern u8 D_00374168[];
 s32 func_00289380(s32);
 s32 func_00289310(s32);
 void func_002806f0(void);
-s32 func_00287df0(s32, s32, s32, void (*)(void), s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, void (*)(void), s32);
 s32 func_00242848(s32);
 PauseParam1577* func_001040f8(void);
 void func_00287da0(void);
 s32 func_0028b040(s32);
-void func_0027fd38(void);
+void Tz__GumiPause__UpdateSubSelector(void);
 bool func_00242a00(void);
 void Tz__Config__SetVibration(u8);
 void func_0027f9b0(void);
 void func_00287bd0(s32, s32);
 
-void func_0027f7f0(void);  // 0x0027f7f0: definition moved into src/anon/unit_0027f2b0.cpp
+void Tz__GumiPause__CtrlTop(void);  // 0x0027f7f0: definition moved into src/anon/unit_0027f2b0.cpp
 }

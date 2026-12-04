@@ -215,12 +215,12 @@ void pppRyjDrawDrawMatrixWorldDttFr(u8* a, u32, u8* c);  // 0x00209ed0: definiti
 s32 func_00289310(u32);
 u32 func_002891e8(u32);
 void func_002890e0(u32, s32, s32, s32, s32);
-void func_00289038(u32, u32, s32, s32, s32, s32, s32);
-s32 func_0028d008(u32);
+void Tz__Select__SetSeqNum(u32, u32, s32, s32, s32, s32, s32);
+s32 Tz__MenuCursor__isExist(u32);
 u32 func_002891d0(u32);
 void Tz__MenuCursor__SetParent(u32, u32);  // record408_set_and_refresh
 s32 func_0028d6e8(u32);
-void func_0028d660(u32, u32);  // record_set_value_refresh
+void Tz__LightCur__setParent(u32, u32);  // record_set_value_refresh
 extern u32 D_0035f110;
 void Title__BootMcChk__SelDraw(u32 a);  // 0x0026eae8: definition moved into src/anon/unit_0026c450.cpp
 
@@ -307,7 +307,7 @@ void Tz__IShopInfo__AddItemData(Lst* p, u16* list, s32 n, u16 mask);  // 0x00264
 
 struct E12 { u32 a; s8 k; u8 pad[7]; };
 u8* func_00294000(s32);
-s32 func_00294480(void*);  // record_lookup_success
+s32 Tz__JmInfo__isEnableDiagramChara(void*);  // record_lookup_success
 s32 func_002ae1b0(s32 a, s32 b);  // 0x002ae1b0: definition moved into src/anon/unit_002a99c8.cpp
 
 union GP { struct E16* p; u32 u; s16 h; };

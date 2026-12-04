@@ -29,8 +29,8 @@ namespace n00283f50 {
 void func_00170888(u32 a0) asm("_Z13func_00170888j");
 u32 func_00253b30(u32 a0, u32 a1) asm("_Z13func_00253b30jj");
 /*TARGET 00283f50*/
-void func_00283f50(void) asm("_Z13func_00283f50v");
-void func_00283f50(void) {
+void Tz__CmTutorial__Setup(void) asm("_Z21Tz__CmTutorial__Setupv");
+void Tz__CmTutorial__Setup(void) {
     u8 work0[128];
     u8 work1[32];
     u8* p = (u8*)D_0035f2b4;

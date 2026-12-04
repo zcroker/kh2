@@ -281,7 +281,7 @@ void memcpy(u8*, char*, s32);
 u8* Tz__MenuUtil__MakeQuestionStr(u32 id, u8* buf);  // 0028de08: moved to src/anon/unit_0028c878.cpp
 
 s8* func_00276568(void);
-s32 func_002a4380(s8);
+s32 Tz__JmTreasure__isNoneTreasureWorld(s8);
 s32 Tz__JmPuzzle__isEnable(void);
 s32 Tz__JmQuest__isEnable(s8);
 s32 Tz__JmMiniGame__isEnable(s8);

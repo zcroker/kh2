@@ -240,7 +240,7 @@ s32 func_00289310(void*);
 s32 func_0028ae28(void*, s32);
 void func_00138c10(void*, s32);
 void func_0028ab20(void*);
-void func_00287df0(s32, s32, s32, s32, s32);
+void Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 extern void* D_0035f2dc;
 extern void* D_0035f2d8;
 s32 Tz__Ending__SelCtrl(void);  // 0x00285760: definition moved into src/anon/unit_002853b8.cpp
@@ -270,7 +270,7 @@ extern u8* D_0035f3d4;
 extern u32 D_0035f148;
 extern u32 D_0035f14c;
 extern u32 D_0035f210;
-void func_0029e170(s32 a0);  // 0x0029e170: definition moved into src/anon/unit_0029d008.cpp
+void Tz__JmDic__CreateCharaBase(s32 a0);  // 0x0029e170: definition moved into src/anon/unit_0029d008.cpp
 
 // 002aa148 / 002aa378 / 002ab368: test unlock bits against the "available" mask.
 struct Flags { u8 pad[136]; u32 a136[41]; u32 a300[4]; u32 a316[8]; };
@@ -280,7 +280,7 @@ u8* func_00294000(s32);
 s32 func_002ab180(s32);
 extern Flags* D_0035f610;
 static inline u32 Bit(u32* a, u32 i) { return a[i >> 5] & (1 << (i & 31)); }
-s32 func_002aa148(s32 id);  // 0x002aa148: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmNewInfo__isWorldCharaHist(s32 id);  // 0x002aa148: definition moved into src/anon/unit_002a99c8.cpp
 
 s32 func_002aa378(s32 id);  // 0x002aa378: definition moved into src/anon/unit_002a99c8.cpp
 

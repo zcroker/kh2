@@ -47,7 +47,7 @@ s32 func_00192048(u16);
 s16 func_00192b80(s32);
 
 
-void func_00297478(void);  // 0x00297478: definition moved into src/anon/unit_00295d28.cpp
+void Tz__JmStory__GetStoryInfo(void);  // 0x00297478: definition moved into src/anon/unit_00295d28.cpp
 
 
 

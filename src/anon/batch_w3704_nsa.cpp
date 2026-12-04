@@ -50,7 +50,7 @@ void func_00138c68(void*, s32, s32);
 s32 func_00192b80(s32);
 void Tz__Select__SetSelectMax(void*, s32);
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32);
-void func_0028afd0(void*, s32);
+void Tz__Select__SetSelectTop(void*, s32);
 void Tz__Select__SetPageMode(void*, s32);
 void func_0028b248(void*, s32);
 void func_002fde18(void*, s32, s32);
@@ -71,5 +71,5 @@ extern void* D_0035f200;
 extern s16 D_00374ae0[];
 extern char D_003749e8[];
 
-void func_0029d318(void);  // 0x0029d318: definition moved into src/anon/unit_0029d008.cpp
+void Tz__JmDic__CreateCharaInfo(void);  // 0x0029d318: definition moved into src/anon/unit_0029d008.cpp
 }

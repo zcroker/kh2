@@ -238,7 +238,7 @@ void dk__Sprite__update(void);
 double fptodp(f32);  // float_to_double
 s32 dpcmp(double, double);  // double_compare
 extern f32 D_00349e10;
-void func_0028d2a0(u8* p);  // 0028d2a0: moved to src/anon/unit_0028c878.cpp
+void Tz__LightCur__update(u8* p);  // 0028d2a0: moved to src/anon/unit_0028c878.cpp
 
 struct VObj2b { void (**vt)(VObj2b*); u8 pad[28]; VObj2b* next; };
 void func_002be148(u8*);

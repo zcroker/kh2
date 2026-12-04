@@ -43,7 +43,7 @@ extern "C" void Tz__JmInfo__SetLeadData();
 extern "C" void func_00294020(u32);
 extern "C" u32 func_0028d6e8(...);
 extern "C" void Tz__LightCur__Create(...);
-extern "C" void func_0028d660(...);  // record_set_value_refresh
+extern "C" void Tz__LightCur__setParent(...);  // record_set_value_refresh
 extern "C" void func_00293eb0() asm("_ZN2Tz6JmInfo4ExitEv");
 extern "C" u32 func_00293d80(...);
 

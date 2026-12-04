@@ -9,7 +9,7 @@ void u_call0_0018d790(void) asm("_Z16u_call0_0018d790v");
 void YS__STDOBJ___OVR_post_exec(u32, u32, u32, u32) asm("_Z26YS__STDOBJ___OVR_post_execjjjj");
 u32 YS__LIBRETTO__exec(u32, u32, u32, u32) asm("_Z18YS__LIBRETTO__execjjjj");
 void pppMemClear(u32, u32, u32, u32) asm("_Z11pppMemClearjjjj");
-void wtarget_0028d068(u32, u32, u32, u32) asm("_Z16wtarget_0028d068jjjj");
+void Tz__MenuCursor__SetPri(u32, u32, u32, u32) asm("_Z22Tz__MenuCursor__SetPrijjjj");
 
 s32 func_00139d78(void*);
 Vec4* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
@@ -156,14 +156,14 @@ extern u32 D_0035f40c;
 s32 func_00293200(void);
 extern s16 D_0035f4e0;
 extern s32 D_0035f4c4;
-u8 func_00292f18(void);
-u8 func_00292fe8(void);
-s32 func_00292eb0(void);  // 0x00292eb0: definition moved into src/anon/unit_00292e60.cpp
+u8 Tz__UnitLoad__BackReadItem(void);
+u8 Tz__UnitLoad__BackReadFace(void);
+s32 Tz__UnitLoad__ReadCallback(void);  // 0x00292eb0: definition moved into src/anon/unit_00292e60.cpp
 
 extern s8* D_0035f5d0;
 s32 func_002a01c8(s32);  // obj4_entry_by_index
 s32 func_002943e8(s32);
-s32 func_002a00f0(void);  // 0x002a00f0: definition moved into src/anon/unit_0029f938.cpp
+s32 Tz__JmAnsem__GetEnableCnt(void);  // 0x002a00f0: definition moved into src/anon/unit_0029f938.cpp
 
 // 1 if bit a (or every bit 0..3 when a < 0) is set in the mask at +320.
 extern u8* D_0035f620;

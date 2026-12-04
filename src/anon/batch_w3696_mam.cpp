@@ -24,7 +24,7 @@ extern s32 D_00373830;
 B4* func_00293bc0(void);
 void func_002937c0(void);
 void func_00288f48(u32, s32, s32, s32, s32);
-void func_0028f4d8(s32, s32, s32);
+void Tz__SelHist__Create(s32, s32, s32);
 s32 func_00256b68(s32);
 void func_0028d8c0(s32, s32, u32, u32, u32, s32, s32, s32);
 s32 func_00281100(u32);

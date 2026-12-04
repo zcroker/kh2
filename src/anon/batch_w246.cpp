@@ -22,7 +22,7 @@ extern void* D_0035f33c;
 extern void* D_0035f340;
 extern void (*D_0035f344)();
 
-void func_00288670(void (*cb)());  // 0x00288670: definition moved into src/anon/unit_002880b8.cpp
+void Tz__MenuBasic__StartFade(void (*cb)());  // 0x00288670: definition moved into src/anon/unit_002880b8.cpp
 
 W246Sram* GetSram(void) asm("_ZN2Tz9JmNewInfo7GetSramEv");
 u8* JmInfo_GetData(s32) asm("_ZN2Tz6JmInfo7GetDataEi");

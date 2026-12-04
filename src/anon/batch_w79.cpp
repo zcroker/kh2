@@ -179,7 +179,7 @@ s32 func_00257088(s32);
 s32 func_0028afa8(u32);
 s32 func_002892f8(u32);
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32);
-void func_0028afd0(u32, s32);  // obj_set_signed18
+void Tz__Select__SetSelectTop(u32, s32);  // obj_set_signed18
 extern u32 D_0035f01c;
 void YS__PLAYER__move_stop(void*, void*);  // clear_vecs_three
 void func_00178cf8_1(void*) asm("YS__PLAYER__move_stop");
@@ -350,7 +350,7 @@ void func_00170018(u8* p);  // 0x00170018: definition moved into src/anon/unit_0
 
 s32 YS__ANTI_FORM__CheckForm(void* a, s32 b);  // 0x001d61b8: definition moved into src/anon/unit_001d4f40.cpp
 
-s32 func_002952f8(s32 id);  // 0x002952f8: definition moved into src/anon/unit_00292e60.cpp
+s32 Tz__JmWorldSel__GetId2CurPos(s32 id);  // 0x002952f8: definition moved into src/anon/unit_00292e60.cpp
 
 // 001b0798: moved to src/yasui/libys/lookat.cpp
 

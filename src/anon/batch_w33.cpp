@@ -123,8 +123,8 @@ s32 func_002670f8(s32 n);  // 0x002670f8: definition moved into src/anon/unit_00
 
 void func_00257708(s32);
 extern s32* D_0035f2b4;
-void func_00283d00(void*);
-void func_00283f50(void);
+void Tz__CmTutorial__GetDrawList(void*);
+void Tz__CmTutorial__Setup(void);
 void Tz__CmTutorial__CreateList(void);
 void func_002831e0(void* a, s32 b);  // 0x002831e0: definition moved into src/anon/unit_00282c68.cpp
 

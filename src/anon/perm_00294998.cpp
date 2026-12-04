@@ -29,6 +29,6 @@ inline int inline_fn(s32 arg0, int arg1)
   return arg0 + arg1;
 }
 
-void func_00294998(void);  // 0x00294998: definition moved into src/anon/unit_00292e60.cpp
+void Tz__JmWorldSel__AdjustSelectorPos(void);  // 0x00294998: definition moved into src/anon/unit_00292e60.cpp
 
 }

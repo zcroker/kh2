@@ -57,7 +57,7 @@ void func_0028abe0(u32);
 s32 func_0028be58(u32);
 void func_0028be18(u32);
 u8* func_002859a0(void);
-void func_0028e438(void*, s32, s32, u32);
+void Tz__MultiSeq__setNum(void*, s32, s32, u32);
 s32 func_00287bc0(void);
 u8* func_002766d0(void);
 u8* func_002983d8(s32);
@@ -202,7 +202,7 @@ void cmitem_leave(void);  // 0x00262208: definition moved into src/anon/unit_002
 // Sets a bit in the flag array at +204 if not already set.
 void func_002865d0(u32 bit);  // 0x002865d0: definition moved into src/anon/unit_002853b8.cpp
 
-void func_0028e560(void* p, s16* a, s32 n, u32 a3);  // 0028e560: moved to src/anon/unit_0028c878.cpp
+void Tz__MultiSeq__setMultiNum(void* p, s16* a, s32 n, u32 a3);  // 0028e560: moved to src/anon/unit_0028c878.cpp
 
 void Tz__JmAlbum__UpdateMess(void);  // 0x00298e48: definition moved into src/anon/unit_002982f0.cpp
 

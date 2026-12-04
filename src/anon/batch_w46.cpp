@@ -55,7 +55,7 @@ void kn__ModelObj__setStealth(u8* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__se
 void wtarget_00160de0(u32 id, u32, u32, u32) asm("_Z16wtarget_00160de0jjjj");
 u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) asm("_Z17YS__AREAINFO__Getjjjj");
 void wtarget_001e0750(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001e0750jjjj");
-void ctarget_0028e350(u8* p, u32, u32, u32) asm("_Z16ctarget_0028e350jjjj");
+void Tz__MultiSeq__dtor(u8* p, u32, u32, u32) asm("_Z18Tz__MultiSeq__dtorjjjj");
 void func_001397d8_i(s32 id) asm("_Z21dk__Obj2D__leaveGroupi");
 f32 FixRadian46(f32 x) asm("_ZN2YS4MATH9FixRadianEf");
 void Activate46(char*) asm("_ZN2YS4UNIT8ActivateEPc");
@@ -252,13 +252,13 @@ extern u8* D_0035f0dc;
 void Tz__CMenuHelp__FadeOut(void);  // 0x00263c60: definition moved into src/anon/unit_002632d0.cpp
 
 // ---- 0028e350
-void ctarget_0028e350(u8* p, u32, u32, u32);  // 0028e350: moved to src/anon/unit_0028c878.cpp
+void Tz__MultiSeq__dtor(u8* p, u32, u32, u32);  // 0028e350: moved to src/anon/unit_0028c878.cpp
 
 // ---- 00293148
 struct E293 { s32 id; u32 on : 1; u32 pad; u32 val; };
 extern s32 D_0035f4d0;
 extern E293* D_0035f4d4;
-u32 func_00293148(s32 id);  // 0x00293148: definition moved into src/anon/unit_00292e60.cpp
+u32 Tz__UnitLoad__GetAddr(s32 id);  // 0x00293148: definition moved into src/anon/unit_00292e60.cpp
 
 // ---- 0029c9d8
 s32 func_0028b040(u32);

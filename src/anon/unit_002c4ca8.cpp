@@ -26,7 +26,7 @@ extern u16 D_00375608[] asm("D_00375608");
 extern u16 D_003755d0[] asm("D_003755d0");
 extern u16 D_003755d8[] asm("D_003755d8");
 extern u16 D_00375598[] asm("D_00375598");
-void* func_00288be8(s32) asm("func_00288be8");
+void* Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
 void func_002889f0(void*, s32, s32) asm("func_002889f0");
 u8* func_0028c2c8(s32, s32, s32, s32, s32) asm("func_0028c2c8");
 s32 func_0023aa98(void*) asm("func_0023aa98");
@@ -34,21 +34,21 @@ void func_00138c68(void*, s32, s32) asm("func_00138c68");
 void func_00324bc0(void*, void*) asm("func_00324bc0");
 s32 func_0023aa18(void*) asm("func_0023aa18");
 s32 func_0023aa38(void*) asm("func_0023aa38");
-void func_00288ce0(void*, void*, s32, void*, void*) asm("func_00288ce0");
+void Tz__Select__Set(void*, void*, s32, void*, void*) asm("Tz__Select__Set");
 void func_00239870(void*) asm("func_00239870");
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void func_0028b078(void*, s32, s32) asm("func_0028b078");
 void Tz__Select__SetSelectMax(void*, s32) asm("Tz__Select__SetSelectMax");
 void func_00288f48(void*, s32, s32, s32, s32) asm("func_00288f48");
-void func_0028d068(s32, s32) asm("func_0028d068");
+void Tz__MenuCursor__SetPri(s32, s32) asm("Tz__MenuCursor__SetPri");
 void Tz__LightCur__Create(void*, s32, s32, s32, void*, void*, s32) asm("Tz__LightCur__Create");
 s32 func_002891d0(void*) asm("func_002891d0");
-void func_0028d660(void*, s32) asm("func_0028d660");
+void Tz__LightCur__setParent(void*, s32) asm("Tz__LightCur__setParent");
 void func_001396b0(void*) asm("func_001396b0");
 void func_002c4ca8(u8* p) asm("func_002c4ca8");
 void func_002c4ca8(u8* p) {
     D_0035f3d4 = 30020;
-    void* g = func_00288be8(56);
+    void* g = Tz__Select__Alloc(56);
     func_002889f0(g, 2, 1);
     *(void**)(p + 872) = g;
     for (s32 i = 0; i < 2; i++) {
@@ -64,16 +64,16 @@ void func_002c4ca8(u8* p) {
         s32 h = -func_0023aa38(buf);
         *(s32*)(o + 412) = w;
         *(s32*)(o + 416) = h;
-        func_00288ce0(g, o, i, D_003755d0, D_003755d8);
+        Tz__Select__Set(g, o, i, D_003755d0, D_003755d8);
         func_00239870(buf);
     }
     Tz__Select__SetCurrent(g, 0, 1, 0, 2);
     { s32 b = 2; func_0028b078(g, 1, b); }
     Tz__Select__SetSelectMax(g, 2);                             
     func_00288f48(g, 16, 32, 64, 128);
-    func_0028d068(30040, -1);
+    Tz__MenuCursor__SetPri(30040, -1);
     Tz__LightCur__Create(p + 876, 30050, 1, 1, p + 28, D_00375598, 0);
-    func_0028d660(p + 876, func_002891d0(g));                             
+    Tz__LightCur__setParent(p + 876, func_002891d0(g));                             
     func_001396b0(p + 876);
 }
 }  // namespace n002c4ca8

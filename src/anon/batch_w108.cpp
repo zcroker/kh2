@@ -59,11 +59,11 @@ extern Msg24a D_00371f58[];
 s32 func_00289310(void*);
 s32 func_002891e8(void*);
 void func_002890e0(void*, s32, s32, s32, s32);
-void func_00289038(void*, s32, s32, s32, s32, s32, s32);
+void Tz__Select__SetSeqNum(void*, s32, s32, s32, s32, s32, s32);
 Ent24a* func_0024b1a0(s32);
 void func_0023f070(u32, s32, s32);
 void trte_mark_current_seen(void);
-s32 func_0028d008(void*);
+s32 Tz__MenuCursor__isExist(void*);
 s32 func_002891d0(void*);
 void Tz__MenuCursor__SetParent(void*, s32);  // record408_set_and_refresh
 s32 Tz__TRTE__GetSeqInfo(void);
@@ -132,7 +132,7 @@ extern s16 D_003737e8[];
 u8* func_00257770(void);
 s32 func_00139d78(void*);
 s32 func_00287bc0(void);
-s32 func_0028d008(void*);
+s32 Tz__MenuCursor__isExist(void*);
 void func_00139510(void*);
 void func_00256c40(void);
 s32 func_002570a0(s32);
@@ -193,10 +193,10 @@ s32 func_00276638(s32);
 s32 func_002a6368(s32);
 s32 func_002944d0(s32);
 void func_002765e8(s32, s32, s32);
-void func_002a65d0(void);
+void Tz__JmBattle__UpdateNewMark(void);
 
 // Moves the list cursor to the next/previous selectable entry (wrapping) and scrolls the 10-row window.
-void func_002a6088(s32 dir);  // 0x002a6088: definition moved into src/anon/unit_002a5a90.cpp
+void Tz__JmBattle__MovePage(s32 dir);  // 0x002a6088: definition moved into src/anon/unit_002a5a90.cpp
 }
 
 extern "C" {
@@ -227,7 +227,7 @@ void YI__LAYOUT__LAYOUT(u8*);  // obj_ctor_36eae8
 void Tz__MenuUtil__CreateLay(u8*, s32, s32, s32, s32, s32, s32, s32, s32);
 void Tz__Layout__SetImageCache(u8*);
 s32 func_00252098(s32);
-void func_00288ce0(u32, s32, s32, s32, s32);
+void Tz__Select__Set(u32, s32, s32, s32, s32);
 void Tz__LayMsg__create(u8*, s32, u8*, void*, void*, s32, s32, s32);
 void func_0023f6c0(u8*, s32);
 void func_00252180(void);

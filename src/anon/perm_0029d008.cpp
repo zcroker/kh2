@@ -65,6 +65,6 @@ void *YS__MESSAGE__get_line_length(void *);
 void Tz__MenuUtil__MakeQuestionStr_2(char *, void *);
 s32 Tz__JmNewInfo__isCharaNew(u32);
 s32 func_002a9f50(u32);
-void func_0029d008(void);  // 0x0029d008: definition moved into src/anon/unit_0029d008.cpp
+void Tz__JmDic__UpdateCharaSel(void);  // 0x0029d008: definition moved into src/anon/unit_0029d008.cpp
 
 }

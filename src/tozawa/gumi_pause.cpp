@@ -18,7 +18,7 @@ extern "C" u32 func_00192c40(u32, u32);
 extern "C" void YS__MESSAGE__Sprintf(u32, u32, s32);
 extern "C" void Tz__MenuUtil__CreateLay(u32, u32, u32, u32, u32, s32, u32, u32, u32);
 extern "C" void Tz__Layout__SetImageCache(u32);
-extern "C" void func_0027ff00();
+extern "C" void Tz__GumiPause__GetAdviceInfo();
 extern "C" void func_00287bd0(u32, u32);
 extern "C" void func_0027f4a8();
 extern "C" u32 func_00253918();

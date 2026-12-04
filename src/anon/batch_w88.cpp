@@ -101,17 +101,17 @@ s32 func_0028acc8p(u8*) asm("func_0028acc8");
 s32 func_00239d30i(u8*, u32) asm("func_00239d30");
 void Tz__ItemStat__CreateSeq(u32, u32);
 void func_00290f78(u32);
-u32 func_00291380(u32, u32);
+u32 Tz__ItemStat__CheckParam(u32, u32);
 void Tz__ItemStat__Update(u32, u32, u32, u32);
 void Tz__ItemStat__UpdateNewItem(u32, u32, u32, u32, u32);
 void Tz__ItemStat__UpdateNextStat(u32, u32, u32, u32, u32, u32, u32);
 s32 func_00287cd0(void);
 s32 func_00289310(u32);
 void func_002890e0(u32, u32, u32, u32, s32);
-void func_00289038(u32, u32, u32, u32, u32, u32, s32);
+void Tz__Select__SetSeqNum(u32, u32, u32, u32, u32, u32, s32);
 s32 func_00289358(u32);
 void Tz__CmSLBase__UpdateListMess(u32);
-s32 func_0028d008(u32);
+s32 Tz__MenuCursor__isExist(u32);
 u32 func_002891d0(u32);
 void Tz__MenuCursor__SetParent(u32, u32);  // record408_set_and_refresh
 u32 func_001708f8(u32, s32);
@@ -219,7 +219,7 @@ void func_002830b8(void);  // 0x002830b8: definition moved into src/anon/unit_00
 
 s32 func_0028ad50(u8* p);  // 0x0028ad50: definition moved into src/anon/unit_00288b00.cpp
 
-void func_00291110(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);  // 00291110: moved to src/anon/unit_00290f78.cpp
+void Tz__ItemStat__CreateEquip(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);  // 00291110: moved to src/anon/unit_00290f78.cpp
 
 void Tz__CmSave__DrawSelector(u32 a, s32 b, u32 c);  // 0x002b5b38: definition moved into src/anon/unit_002b3ac8.cpp
 

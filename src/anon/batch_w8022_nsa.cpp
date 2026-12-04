@@ -12,11 +12,11 @@ struct W8022_T {
 };
 extern "C" {
 void func_00287b18(s32, s32);
-void* func_00288be8(s32);
+void* Tz__Select__Alloc(s32);
 void func_002889f0(void*, s32, s32);
 void func_00288f48(void*, s32, s32, s32, s32);
 void func_002b3df8(void*);
-void func_0028d068(s32, s32);
+void Tz__MenuCursor__SetPri(s32, s32);
 u8* func_00103eb0(void);
 void TASK_MANAGER__create_thread(u32, s32, s32, void*, s32);
 void func_0024f698(void);

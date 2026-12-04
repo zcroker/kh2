@@ -269,7 +269,7 @@ void func_00239700(u8*);
 void func_0028dfe8(u8*);  // obj_ctor_36f440
 void func_00258d58(u32, u32, u32);
 typedef u8* (*AllocFn91)(u8*, u32, u32);
-void func_00290198(u8* self, u32 a, u32 b, u32 c, u16* arr);  // 00290198: moved to src/anon/unit_0028f1e0.cpp
+void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr);  // 00290198: moved to src/anon/unit_0028f1e0.cpp
 
 // --- 00292f18
 struct E16 { u32 a; u32 b; u32 c; u32 d; };
@@ -285,7 +285,7 @@ extern char D_00374578[];
 extern u8 D_00292e60[];
 void func_002fee78(char*, char*, ...);
 void YS__FILE__ReadBack(char*, u32, u8*, E16*);
-u32 func_00292f18(void);  // 0x00292f18: definition moved into src/anon/unit_00292e60.cpp
+u32 Tz__UnitLoad__BackReadItem(void);  // 0x00292f18: definition moved into src/anon/unit_00292e60.cpp
 
 // --- 0029ad40
 // Returns early as soon as any of the menu's sprites is still alive.

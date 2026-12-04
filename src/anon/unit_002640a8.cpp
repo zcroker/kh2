@@ -256,7 +256,7 @@ extern s32 D_003734f8 asm("D_003734f8");
 extern s32 D_003734fc asm("D_003734fc");
 u8* func_00257770(void) asm("func_00257770");
 void Tz__CmStat__AllocPlayerSheet(void) asm("Tz__CmStat__AllocPlayerSheet");
-void func_0028f4d8(s32, s32, s32) asm("func_0028f4d8");
+void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 void Tz__CmStat__GetTopSelector(void) asm("Tz__CmStat__GetTopSelector");
 s32 func_00257100(s32) asm("func_00257100");
 s32 func_00257118(s32) asm("func_00257118");
@@ -292,7 +292,7 @@ void Tz__CmStat__SetupTop(u8 flag)
     s32 saved;
     u8* base = func_00257770();
     if (flag) Tz__CmStat__AllocPlayerSheet();
-    func_0028f4d8(0, -1, 0);
+    Tz__SelHist__Create(0, -1, 0);
     s32 y = 0;
     s32 n = 0;
     s32 f;
@@ -410,7 +410,7 @@ s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00289380(void* s) asm("func_00289380");
 s32 func_00289310_48b8(void* s) asm("func_00289310");
 s32 func_00287c10(void) asm("func_00287c10");
-s32 func_0028f930(s32 a) asm("func_0028f930");
+s32 Tz__SelHist__isExist(s32 a) asm("Tz__SelHist__isExist");
 s32 func_002656c0(void) asm("func_002656c0");
 s32 func_00257970(void) asm("func_00257970");
 void func_00287f90(s32 a) asm("func_00287f90");
@@ -427,7 +427,7 @@ void func_0028ab20(void* s) asm("func_0028ab20");
 void func_00265780(void) asm("func_00265780");
 void func_0028fa98(s32 a) asm("func_0028fa98");
 void func_00287cc0(s32 s) asm("func_00287cc0");
-s32 func_00287df0_48b8(s32 a, s32 b, s32 c, void (*d)(void), s32 e) asm("func_00287df0");
+s32 func_00287df0_48b8(s32 a, s32 b, s32 c, void (*d)(void), s32 e) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(s32 a) asm("func_00242848");
 void Tz__CMenuHelp__FadeOut(void) asm("Tz__CMenuHelp__FadeOut");
 // sync_global_index_if_changed
@@ -458,7 +458,7 @@ void Tz__CmStat__CtrlTop(void) {
     if (st == 2) {
         s32 r = 0;
         s32 next = func_00287c10();
-        if (next == 0) r = func_0028f930(0);
+        if (next == 0) r = Tz__SelHist__isExist(0);
         if (func_002656c0() || r || func_00257970()) {
             if (cur == -1 && !func_00289310_48b8(D_0035f01c_48b8)) return;
             func_00287f90(0);

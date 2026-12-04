@@ -17,14 +17,14 @@ s32 func_00192048(s32);
 void func_00192c90(s32, char*);
 void Tz__MenuUtil__MakeQuestionStr(s32, char*, s32);
 Ent9cd* func_002891b8(u32, s32);
-s32 func_002aa098(s32);
-s32 func_002aa148(s32);
+s32 Tz__JmNewInfo__isWorldCharaNew(s32);
+s32 Tz__JmNewInfo__isWorldCharaHist(s32);
 extern u32 D_0035f200;
 extern u32 D_0035f214;
 extern Lst9cd* D_0035f5ac;
 extern u32 D_00374ad0;
 extern u32 D_00374ad4;
-void func_0029cdf8(void) {
+void Tz__JmDic__UpdateWorldSel(void) {
     Big9cd* b = func_002766d0();
     s32 n = func_0028b038(D_0035f200);
     s32 i, k, cnt, v;
@@ -46,8 +46,8 @@ void func_0029cdf8(void) {
             if (v) func_00192c90(func_00192048(h), D_0035f5ac->names[k]);
             else Tz__MenuUtil__MakeQuestionStr(h, D_0035f5ac->names[k], 64);
             func_002891b8(D_0035f200, k)->name = D_0035f5ac->names[k];
-            if (v && func_002aa098(id)) {
-                s32 r = func_002aa148(id);
+            if (v && Tz__JmNewInfo__isWorldCharaNew(id)) {
+                s32 r = Tz__JmNewInfo__isWorldCharaHist(id);
                 func_00138c10(sp, r ? D_00374ad4 : D_00374ad0);
                 asm("" :: "r"(v)); /* no code: one more use of v so it outranks n for a saved register (v s7, n s8) */
             }

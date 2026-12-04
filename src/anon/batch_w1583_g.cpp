@@ -36,7 +36,7 @@ s32 func_00285728(void);
 s32 func_00287c10(void);
 void func_00287da0(void);
 void func_00288658(s32, s32);
-void func_00288670(void (*)(void));
+void Tz__MenuBasic__StartFade(void (*)(void));
 void Tz__Ending__LeaveAll(void);
 void func_00103c80(s32);
 s32 func_0014aba8(void);
@@ -51,18 +51,18 @@ void func_002856c8(void);
 extern s32 D_0035f2d4;
 extern s32 D_0035f2dc;
 
-void func_00285070(void);  // 0x00285070: definition moved into src/anon/unit_00285070.cpp
-s32 func_0028d008(s32);
+void Tz__Ending__CtrlInfo(void);  // 0x00285070: definition moved into src/anon/unit_00285070.cpp
+s32 Tz__MenuCursor__isExist(s32);
 void Tz__MenuCursor__Create(s32, s32, s32, s32, s32, s32);
 s32 func_002891d0(s32);
 void Tz__MenuCursor__SetParent(s32, s32);
 s32 func_0028d6e8(s32);
 void Tz__LightCur__Create(s32, s32, s32, s32, s32, void*, s32);
-void func_0028d660(s32, s32);
+void Tz__LightCur__setParent(s32, s32);
 s32 func_00289310(s32);
 s32 func_002891e8(s32);
 void func_002890e0(s32, s32, s32, s32, s32);
-void func_00289038(s32, s32, s32, s32, s32, s32, s32);
+void Tz__Select__SetSeqNum(s32, s32, s32, s32, s32, s32, s32);
 void func_0028ce38(void);
 void func_0028d5d0(s32);
 extern s32 D_0035f2c8;

@@ -44,8 +44,8 @@ extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f210 asm("D_0035f210");
 extern u32 D_00374b90 asm("D_00374b90");
 /*TARGET 002a3ba8*/
-void func_002a3ba8(void) asm("func_002a3ba8");
-void func_002a3ba8(void)
+void Tz__JmTreasure__CreateList(void) asm("Tz__JmTreasure__CreateList");
+void Tz__JmTreasure__CreateList(void)
 {
     s32 off = 0;
     s32 i;
@@ -156,11 +156,11 @@ extern u8* D_0035f5e8 asm("D_0035f5e8");
 // 0028e190: moved to src/anon/unit_0028c878.cpp
 
 // Returns nonzero if any of the screen's widgets is still busy.
-s32 func_002a40c8(void) asm("func_002a40c8");
+s32 Tz__JmTreasure__isExistList(void) asm("Tz__JmTreasure__isExistList");
 // 0028e190: moved to src/anon/unit_0028c878.cpp
 
 // Returns nonzero if any of the screen's widgets is still busy.
-s32 func_002a40c8(void) {
+s32 Tz__JmTreasure__isExistList(void) {
     s32 r;
     s32 i, j;
     if ((r = func_00139d78(D_0035f5e8 + 29376)) != 0) return r;
@@ -237,8 +237,8 @@ void Tz__JmTreasure__LeaveList(void)
 // 002a4380 (was src/anon/misc_2.cpp)
 namespace n002a4380 {
 /*TARGET 002a4380*/
-s64 func_002a4380(s64 param0, s64 param1, s64 param2, s64 param3) asm("_Z13func_002a4380xxxx");
-s64 func_002a4380(s64 param0, s64 param1, s64 param2, s64 param3) {
+s64 Tz__JmTreasure__isNoneTreasureWorld(s64 param0, s64 param1, s64 param2, s64 param3) asm("_Z35Tz__JmTreasure__isNoneTreasureWorldxxxx");
+s64 Tz__JmTreasure__isNoneTreasureWorld(s64 param0, s64 param1, s64 param2, s64 param3) {
     s64 result = 0, arg0 = param0, arg1 = param1, arg2 = param2, arg3 = param3, returnAddr = 0;
     arg0 = (s64)((u64)arg0 ^ 0x0008);
     arg0 = ((u64)arg0 < (u64)((s64)1)) ? 1 : 0;
@@ -332,7 +332,7 @@ void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c68(u8*, u32, u32) asm("func_00138c68");
 void Tz__Jiminy__CreateCursor(s32, u8*) asm("Tz__Jiminy__CreateCursor");
 void func_002759e8(u8*) asm("func_002759e8");
-s32 func_002a4990(s32) asm("func_002a4990");
+s32 Tz__JmTreasure__Cur2WorldId(s32) asm("Tz__JmTreasure__Cur2WorldId");
 void func_00138c10(u8*, u32) asm("func_00138c10");
 extern u8* D_0035f5e4 asm("D_0035f5e4");
 extern u8* D_0035f5e8 asm("D_0035f5e8");
@@ -341,8 +341,8 @@ extern u32 D_0035f148 asm("D_0035f148");
 extern u32 D_0035f14c asm("D_0035f14c");
 extern u32 D_0035f210 asm("D_0035f210");
 /*TARGET 002a4470*/
-void func_002a4470(void) asm("func_002a4470");
-void func_002a4470(void) {
+void Tz__JmTreasure__CreateCursor(void) asm("Tz__JmTreasure__CreateCursor");
+void Tz__JmTreasure__CreateCursor(void) {
     u8* x = func_002766d0();
     s32 n = *(s32*)(D_0035f5e4 + 4232);
     s32 r = n % 8;
@@ -357,7 +357,7 @@ void func_002a4470(void) {
     Tz__Jiminy__CreateCursor(0, o);
     func_002759e8(o);
     u8* g = D_0035f5e4;
-    if (!g[func_002a4990(-1) * 8 + 4096]) func_00138c10(o, 66);
+    if (!g[Tz__JmTreasure__Cur2WorldId(-1) * 8 + 4096]) func_00138c10(o, 66);
 }
 }  // namespace n002a4470
 
@@ -375,7 +375,7 @@ void func_002a45a0(void) {
         func_00139510(*s0 + 29376);
     }
 
-    if (func_0028d008(0) != 0) {
+    if (Tz__MenuCursor__isExist(0) != 0) {
         func_0028cdb8(0);  // record408_alloc_init
     }
 
@@ -393,14 +393,14 @@ void func_00138c68(u8*, u32, u32) asm("func_00138c68");
 void func_00138c78(u8*, u32*, u32*) asm("func_00138c78");
 void func_00242618(s32, s32) asm("func_00242618");
 void Tz__JmTreasure__UpdateNewMark(void) asm("Tz__JmTreasure__UpdateNewMark");
-s32 func_002a4990(s32) asm("func_002a4990");
-s32 func_002a4a00(s32) asm("func_002a4a00");
+s32 Tz__JmTreasure__Cur2WorldId(s32) asm("Tz__JmTreasure__Cur2WorldId");
+s32 Tz__JmTreasure__GetCurXMax(s32) asm("Tz__JmTreasure__GetCurXMax");
 extern u8* D_0035f5e4 asm("D_0035f5e4");
 extern u8* D_0035f5e8 asm("D_0035f5e8");
 struct Pad2a { u8 p0[8]; u64 trig; u8 p1[8]; u64 rep; };
 /*TARGET 002a4620*/
-void func_002a4620(Pad2a* pad) asm("func_002a4620");
-void func_002a4620(Pad2a* pad) {
+void Tz__JmTreasure__MoveCurcor(Pad2a* pad) asm("Tz__JmTreasure__MoveCurcor");
+void Tz__JmTreasure__MoveCurcor(Pad2a* pad) {
     s32 sel = *(s32*)(D_0035f5e4 + 4232);
     s32 top = *(s32*)(D_0035f5e4 + 4228);
     s32 total = *(s32*)(D_0035f5e4 + 4224);
@@ -408,7 +408,7 @@ void func_002a4620(Pad2a* pad) {
     s32 col = sel % 8;
     s32 row = sel / 8;
     s32 idx = row + top;
-    s32 n = func_002a4a00(idx);
+    s32 n = Tz__JmTreasure__GetCurXMax(idx);
     if (vis >= 10) vis = 9;
     if (pad->rep & 0x10) {
         if (row != 0) { row--; goto calc; }
@@ -426,13 +426,13 @@ void func_002a4620(Pad2a* pad) {
         if (col != 0) { col = 0; goto recount; }
         if (pad->trig & 0x8000) {
             top = total - vis; row = vis - 1; idx = row + top;
-            col = func_002a4a00(idx) - 1;
+            col = Tz__JmTreasure__GetCurXMax(idx) - 1;
         }
         goto recount;
     calc:
         idx = row + top;
     recount:
-        n = func_002a4a00(idx);
+        n = Tz__JmTreasure__GetCurXMax(idx);
         if (col >= n) col = n - 1;
     } else if (pad->rep & 0x4000) {
         s32 lim = total - vis;
@@ -445,7 +445,7 @@ void func_002a4620(Pad2a* pad) {
     calc2:
         idx = row + top;
     recount2:
-        n = func_002a4a00(idx);
+        n = Tz__JmTreasure__GetCurXMax(idx);
         if (col >= n) col = n - 1;
     }
     if (pad->rep & 0x40) col = col == 0 ? n - 1 : col - 1;
@@ -458,7 +458,7 @@ void func_002a4620(Pad2a* pad) {
         func_00138c78(o, &t0, &t1);
         o = D_0035f5e8 + 29376;
         func_00138c68(o, t0, t1);
-        s32 k = func_002a4990(idx);
+        s32 k = Tz__JmTreasure__Cur2WorldId(idx);
         if (!D_0035f5e4[k * 8 + 4096] && *(s32*)(o + 388) != 66) func_00138c10(o, 66);
         else if (D_0035f5e4[k * 8 + 4096] && *(s32*)(o + 388) == 66) func_00138c10(o, 65);
         *(s32*)(D_0035f5e4 + 4228) = top;
@@ -474,10 +474,10 @@ extern u8* D_0035f5e4 asm("D_0035f5e4");
 /*TARGET 002a4990*/
 // 00292a90: moved to src/anon/unit_00292998.cpp
 
-s32 func_002a4990(s32 a0) asm("func_002a4990");
+s32 Tz__JmTreasure__Cur2WorldId(s32 a0) asm("Tz__JmTreasure__Cur2WorldId");
 // 00292a90: moved to src/anon/unit_00292998.cpp
 
-s32 func_002a4990(s32 a0) {
+s32 Tz__JmTreasure__Cur2WorldId(s32 a0) {
     if (a0 < 0) a0 = *(s32*)(D_0035f5e4 + 4228) + *(s32*)(D_0035f5e4 + 4232) / 8;
     s32 sum = 0;
     s32 i;
@@ -498,12 +498,12 @@ struct Slot8 { u8 b0, b1; u8 pad[6]; };
 struct A4 { u8 pad[4096]; Slot8 s[1]; };
 struct A4h { u8 pad[4228]; s32 base; s32 bits; };
 extern u8* D_0035f5e4 asm("D_0035f5e4");
-s32 func_002a4990(s32) asm("func_002a4990");
+s32 Tz__JmTreasure__Cur2WorldId(s32) asm("Tz__JmTreasure__Cur2WorldId");
 /*TARGET 002a4a00*/
-s32 func_002a4a00(s32 i) asm("func_002a4a00");
-s32 func_002a4a00(s32 i) {
+s32 Tz__JmTreasure__GetCurXMax(s32 i) asm("Tz__JmTreasure__GetCurXMax");
+s32 Tz__JmTreasure__GetCurXMax(s32 i) {
     if (i < 0) i = ((A4h*)D_0035f5e4)->base + ((A4h*)D_0035f5e4)->bits / 8;
-    s32 n = func_002a4990(i);
+    s32 n = Tz__JmTreasure__Cur2WorldId(i);
     s32 sum = 0;
     for (s32 j = 0; j < n; j++) sum += ((A4*)D_0035f5e4)->s[j].b1;
     Slot8* e = (Slot8*)((u32)n * 8 + (u32)D_0035f5e4 + 4096);
@@ -520,13 +520,13 @@ s32 func_002a4a00(s32 i) {
 // 002a4ad8 (was src/anon/batch_wcx.cpp)
 namespace n002a4ad8 {
 extern u8* D_0035f5e4 asm("D_0035f5e4");
-s32 func_002a4990(u8*) asm("func_002a4990");
+s32 Tz__JmTreasure__Cur2WorldId(u8*) asm("Tz__JmTreasure__Cur2WorldId");
 /*TARGET 002a4ad8*/
 s32 func_002a4ad8(s32 a) asm("func_002a4ad8");
 s32 func_002a4ad8(s32 a)
 {
     if (a < 0) a = *(s32*)(D_0035f5e4 + 4232);
-    s32 n = func_002a4990(*(u8**)(D_0035f5e4 + 4228) + a / 8);
+    s32 n = Tz__JmTreasure__Cur2WorldId(*(u8**)(D_0035f5e4 + 4228) + a / 8);
     s32 sum = 0;
     if (n > 0) {
         u8* q = D_0035f5e4 + 4097;
@@ -651,8 +651,8 @@ void func_002a4d48(void) {
 // 002a4df0 (was src/anon/misc_2.cpp)
 namespace n002a4df0 {
 /*TARGET 002a4df0*/
-void func_002a4df0(void* self) asm("_Z13func_002a4df0Pv");
-void func_002a4df0(void* self) {}
+void Tz__JmBattle__FadeOutAll(void* self) asm("_Z24Tz__JmBattle__FadeOutAllPv");
+void Tz__JmBattle__FadeOutAll(void* self) {}
 }  // namespace n002a4df0
 
 // 002a4df8 (was src/tozawa/jm_battle.cpp)

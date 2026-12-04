@@ -11,6 +11,6 @@ void Tz_JMData_Destroy(s32) asm("_ZN2Tz6JMData7DestroyEi");
 extern void* D_0035f5bc;
 extern s16 D_0035f5b6;
 extern s8 D_0035f228;
-void func_0029e430(void);  // 0x0029e430: definition moved into src/anon/unit_0029d008.cpp
+void Tz__JmDic__CrearCharaObj(void);  // 0x0029e430: definition moved into src/anon/unit_0029d008.cpp
 
 }

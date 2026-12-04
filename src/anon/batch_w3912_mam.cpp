@@ -40,6 +40,6 @@ void func_0028af18(void*, s32);
 void func_0029a740(void);
 void func_00287cc0(s32);
 
-void func_002995e8(void);  // 0x002995e8: definition moved into src/anon/unit_002982f0.cpp
+void Tz__JmCollection__Setup(void);  // 0x002995e8: definition moved into src/anon/unit_002982f0.cpp
 }
 }

@@ -24,7 +24,7 @@ extern u16 D_00375850[];
 extern u8 D_00375840[];
 extern u8 D_00375848[];
 extern u8 D_00375838[];
-u32 func_00288be8(...);
+u32 Tz__Select__Alloc(...);
 u8* func_0023f1b0(...);
 u32 func_0023c4b8(...);
 u32 func_00236ca8(...);
@@ -34,16 +34,16 @@ u32 func_00138c68(...);
 u32 func_00324bc0(...);
 s32 func_0023aa18(...);
 s32 func_0023aa38(...);
-u32 func_00288ce0(...);
+u32 Tz__Select__Set(...);
 u32 func_00239870(...);
 u32 Tz__Select__SetCurrent(...);
 u32 func_0028b078(...);  // obj_setup_from_args
 u32 Tz__Select__SetSelectMax(...);  // obj_set_field22_from_arg
 u32 func_00288f48(...);
-u32 func_0028d068(...);
+u32 Tz__MenuCursor__SetPri(...);
 u32 Tz__LightCur__Create(...);
 u32 func_002891d0(...);
-u32 func_0028d660(...);  // record_set_value_refresh
+u32 Tz__LightCur__setParent(...);  // record_set_value_refresh
 u32 func_001396b0(...);
 
 struct W319C { void f(s32, s32) asm("func_002889f0"); };

@@ -15,7 +15,7 @@ void func_00287cc0(s32);
 s32 func_0028ae28(u32, s32);
 void func_0028ab20(u32);
 void func_00287c90(s32);
-s32 func_00287df0(s32, s32, s32, s32, s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 void func_0028aa40(u32);
 void func_00287b08(s16);
 void func_00287da0(void);
@@ -46,8 +46,8 @@ extern s8 D_0035f120;
 extern void* D_0035f124;
 void func_00287b18(s32, s32);
 void func_00242618(s32, s32);
-void func_0028d068(s32, s32);
-void* func_00288be8(s32);
+void Tz__MenuCursor__SetPri(s32, s32);
+void* Tz__Select__Alloc(s32);
 void func_00239700(void*);
 s32 func_00103570(void);
 s16* func_001063f0(s32, s32);
@@ -68,6 +68,6 @@ void func_00290610(void*);
 void func_002889f0(void*, s32, s32);
 struct W1934X444 { u8 d[444]; W1934X444() { func_0028d140(this); } static void* operator new(unsigned int n) { return W1934Alloc(n); } };
 struct W1934X832 { u8 d[832]; W1934X832() { func_00290610(this); } static void* operator new(unsigned int n) { return W1934Alloc(n); } };
-struct W1934X56 { u8 d[56]; W1934X56(s32 a, s32 b) { func_002889f0(this, a, b); } static void* operator new(unsigned int n) { return func_00288be8(n); } };
+struct W1934X56 { u8 d[56]; W1934X56(s32 a, s32 b) { func_002889f0(this, a, b); } static void* operator new(unsigned int n) { return Tz__Select__Alloc(n); } };
 void Tz__Selector__Init(void);  // 0x0026d968: definition moved into src/anon/unit_0026c450.cpp
 }

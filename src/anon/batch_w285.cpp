@@ -45,13 +45,13 @@ s32 func_00139d78(void*);
 void func_0028ce38(void);
 void func_0026ebc0(void);
 s32 func_0028acc8(void*);
-s32 func_0028d008(s32);
+s32 Tz__MenuCursor__isExist(s32);
 void Tz__MenuCursor__Create(s32, s32, s32, void*, s32, s32);
 s32 func_002891d0(void*);
 void Tz__MenuCursor__SetParent(s32, s32);  // record408_set_and_refresh
 s32 func_0028d6e8(void*);
 void Tz__LightCur__Create(void*, s32, s32, s32, void*, void*, s32);
-void func_0028d660(void*, s32);  // record_set_value_refresh
+void Tz__LightCur__setParent(void*, s32);  // record_set_value_refresh
 s32 func_00287bc0(void);
 void Title__BootMcChk__SelDraw(void*, s32);
 void func_0028cdb8(s32);  // record408_alloc_init

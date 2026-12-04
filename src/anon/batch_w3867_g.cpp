@@ -18,25 +18,25 @@ void func_0023fd40(s32);
 void func_00240b90(s32);
 void YI__MCARD__Init(void);
 void func_00287b18(s32, s32);
-void func_0028d068(s32, s32);
-void* func_00288be8(u32);
+void Tz__MenuCursor__SetPri(s32, s32);
+void* Tz__Select__Alloc(u32);
 void func_002889f0(void*, s32, s32);
 void func_00288f48(void*, s32, s32, s32, s32);
 void func_00239700(void*);
 void* func_001063f0(s32, s32);
-void func_0028b9b0(void*);
+void Tz__ScrollBar__ctor(void*);
 void func_0028d140(void*);
 void func_0031a838(void*);
 void func_002fde18(void*, s32, s32);
 }
 struct List { u8 pad[56];
     List(s32 a, s32 b) { func_002889f0(this, a, b); }
-    static void* operator new(unsigned int n) { return func_00288be8(n); } };
+    static void* operator new(unsigned int n) { return Tz__Select__Alloc(n); } };
 struct HeapObj { static void* operator new(unsigned int n) { u32 h = *(u32*)(D_00347f80 + 20); return (*(AllocFn*)*(u32*)h)(h, n, 0); } };
 struct Work : HeapObj { u32 vt; u8 p4[8]; s32 f0c; u8 p10[8]; u8 m18[384];
     Work() { *(u32*)this = (u32)D_00347e60; f0c = 0; func_00239700(m18); } };
 struct WorkEx : Work { s32 f198; u8 pad[24]; WorkEx() { f198 = 0; *(u32*)this = (u32)D_00347e40; } };
-struct Obj52 { u8 pad[52]; Obj52() { func_0028b9b0(this); }
+struct Obj52 { u8 pad[52]; Obj52() { Tz__ScrollBar__ctor(this); }
     static void* operator new(unsigned int n) { return D_0032ba14->Alloc(n, __builtin_return_address(0)); } };
 struct Obj444 : HeapObj { u8 pad[444]; Obj444() { func_0028d140(this); } };
 struct Obj460 : HeapObj { u32 vt; u8 p4[8]; s32 f0c; u8 p10[8]; u8 m18[384]; s32 f198; u8 pad[48];

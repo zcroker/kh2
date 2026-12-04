@@ -204,7 +204,7 @@ void func_00138c10(u8*, s32) asm("func_00138c10");
 void func_001396b0(u8*) asm("func_001396b0");
 void func_0031a260(u8*, s32) asm("func_0031a260");
 u8* func_002891d0(u32) asm("func_002891d0");
-void func_0028d660(u8*, s32) asm("func_0028d660");
+void Tz__LightCur__setParent(u8*, s32) asm("Tz__LightCur__setParent");
 /*TARGET 0027d5d8*/
 // record_set_value_refresh
 void Tz__CmConfig__UpdateActive(void) asm("Tz__CmConfig__UpdateActive");
@@ -237,7 +237,7 @@ void Tz__CmConfig__UpdateActive(void)
         if (!func_00139d78(D_0035f050)) return;
         s32 v = *(s32*)(D_0035f050 + 396);
         if (v == *(s32*)(func_002891d0(D_0035f01c) + 396)) return;
-        func_0028d660(D_0035f050, *(s32*)(func_002891d0(D_0035f01c) + 396));  // record_set_value_refresh
+        Tz__LightCur__setParent(D_0035f050, *(s32*)(func_002891d0(D_0035f01c) + 396));  // record_set_value_refresh
     } else {
         u8* w = base + 816;
         if (func_00139d78(w)) func_00139510(w);

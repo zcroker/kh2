@@ -186,7 +186,7 @@ extern s32 D_0035f284;
 extern void* D_0035f288;
 extern void* D_0035f290;
 extern void* D_0035f29c;
-void func_002816f0(void);  // 0x002816f0: definition moved into src/anon/unit_0027f2b0.cpp
+void Tz__ItemPicDraw__Exit(void);  // 0x002816f0: definition moved into src/anon/unit_0027f2b0.cpp
 // ---- 0x284ef0 ----
 void Tz__MenuBase__SaveMode(void);  // copy_globals_3words
 s32 func_00287db0(void);
@@ -197,14 +197,14 @@ u8* func_0014aba8(void);
 void Tz__Ending__LeaveAll(void);
 void func_001039f8(void);
 s32 func_00287bc0(void);
-void func_00285070(void);
+void Tz__Ending__CtrlInfo(void);
 void func_00284fd8(void);
 s32 Tz__Ending__Control(void);  // 0x00284ef0: definition moved into src/anon/unit_00284220.cpp
 // ---- 0x286418 / 0x2864f8: flag-bit queries ----
 struct Flags { u8 pad[200]; u32 bits[2]; };
 struct Flags2 { u8 pad[204]; u32 bits[2]; };
 extern Flags* D_0035f2e4;
-s32 func_002812e0(void);
+s32 Tz__PartyInfo__isIllegalWorld(void);
 s32 Tz__CmNewFlg__isStatNew(s32 n);  // 0x00286418: definition moved into src/anon/unit_002853b8.cpp
 Flags2* func_002859a0(void);
 s32 func_002864f8(s32 n);  // 0x002864f8: definition moved into src/anon/unit_002853b8.cpp
@@ -271,7 +271,7 @@ void func_0031e398(u8* p);  // 0x0031e398: definition moved into src/anon/unit_0
 // ---- 0x2ca4c0 ----
 s32 func_00289380(void*);
 s32 func_00289310(void*);
-void func_00287df0(s32, s32, s32, s32, s32);
+void Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 void func_002cac40(s32);
 void func_002ca5b8(void*);
 void func_002ca0a8(void);

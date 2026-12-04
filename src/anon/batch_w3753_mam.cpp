@@ -16,7 +16,7 @@ extern s32 D_003734f8;
 extern s32 D_003734fc;
 u8* func_00257770(void);
 void Tz__CmStat__AllocPlayerSheet(void);
-void func_0028f4d8(s32, s32, s32);
+void Tz__SelHist__Create(s32, s32, s32);
 void Tz__CmStat__GetTopSelector(void);
 s32 func_00257100(s32);
 s32 func_00257118(s32);

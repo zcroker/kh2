@@ -6,7 +6,7 @@ s32 func_002535d0(s32);
 void Tz__MenuSound__SetPause(s32);
 s32 func_0028cbf8();
 s16 func_0028d0c8(s32);
-void func_00287910(s32, s32, s32);
+void Tz__MenuBase__Init(s32, s32, s32);
 s32 func_00103570();
 void Tz__MenuCursor__Init(s32, s32);
 void Tz__CampMenu__InitPriority();

@@ -11,7 +11,7 @@ void func_0028af18(s32, s32);
 s32 Tz__CmTop__isLoopWarningWin(s32);
 void func_00287c90(s32);
 s32 func_00289310(s32);
-s32 func_00287df0(s32, s32, s32, s32, s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);
 s32 func_00242848(s32);
 void func_0026d168(void);
 void func_00287c00(s32);

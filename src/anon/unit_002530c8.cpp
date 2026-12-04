@@ -21,7 +21,7 @@
 // 002530c8 (was src/anon/tiny_wrappers_imp.cpp)
 namespace n002530c8 {
 extern u32 D_0035f3d4 asm("D_0035f3d4");
-u32 func_0028d068(u32, u32, u32, u32) asm("_Z13func_0028d068jjjj");
+u32 Tz__MenuCursor__SetPri(u32, u32, u32, u32) asm("_Z22Tz__MenuCursor__SetPrijjjj");
 /*TARGET 002530c8*/
 u32 Tz__CampMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26Tz__CampMenu__InitPriorityjjjj");
 u32 Tz__CampMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_state_30012
@@ -30,7 +30,7 @@ u32 Tz__CampMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_state_3
     D_0035f3d4 = r14;
     r4 = (u32)((s32)0u + (30026));
     r5 = (u32)((s32)0u + (-1));
-    return func_0028d068(r4, r5, r6, r7);
+    return Tz__MenuCursor__SetPri(r4, r5, r6, r7);
 }
 }  // namespace n002530c8
 
@@ -47,7 +47,7 @@ extern s16 D_01dae6a8[] asm("D_01dae6a8");
 void Tz__CmComm__ResetMunnyAndTime(void) asm("Tz__CmComm__ResetMunnyAndTime");
 void func_0028ca78(void) asm("func_0028ca78");
 void Tz__MenuBase__Exit(void) asm("Tz__MenuBase__Exit");
-void func_0028d068(s32, s32) asm("func_0028d068");
+void Tz__MenuCursor__SetPri(s32, s32) asm("Tz__MenuCursor__SetPri");
 void func_00242790(void) asm("func_00242790");
 void func_0023d368(void) asm("func_0023d368");
 /*TARGET 002530f0*/
@@ -61,7 +61,7 @@ void Tz__CampMenu__Exit(s32 a)
     Tz__MenuBase__Exit();
     D_0035f3d4 = D_01dae6a8[0];
     s32 v = D_01dae6a8[1];
-    if (v >= 0) func_0028d068(v, -1);
+    if (v >= 0) Tz__MenuCursor__SetPri(v, -1);
     if (a != 9) func_00242790();
     func_0023d368();
 }

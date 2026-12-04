@@ -412,10 +412,10 @@ s32 func_00287cd0(void);
 s32 func_00289310(u32);
 s32 func_002891e8(u32);
 void func_002890e0(u32, s32, s32, s32, s32);
-void func_00289038(u32, s32, s32, s32, s32, s32, s32);
+void Tz__Select__SetSeqNum(u32, s32, s32, s32, s32, s32, s32);
 void func_0023f070(u32, s16, s32);
 void mumi_mark_current_seen(void);
-s32 func_0028d008(u32);
+s32 Tz__MenuCursor__isExist(u32);
 u32 func_002891d0(u32);
 void Tz__MenuCursor__SetParent(u32, u32);  // record408_set_and_refresh
 void func_002b4388(u32, S36_248*, s32);
@@ -435,7 +435,7 @@ u8* func_002891b8(u32, s32);
 u32 func_0023aa78(void*);
 u32 func_0023aa98(void*);
 void Tz__Select__SetExOffset(u32, s32, u32, s32);
-u32 func_0028dd90(u32);  // mod10_classify_012
+u32 Tz__MenuUtil__GetAlignType(u32);  // mod10_classify_012
 u32 func_0028ddd8(u32);
 void func_001395f8(u8*);
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32);
@@ -461,12 +461,12 @@ void func_00274f50(void);
 void func_00102448(u32, s32);
 void Tz__CmTop__Setup(void);
 void func_00242618(s32, s32);
-s32 func_00293ba0(void);
+s32 Tz__ChgMember__isInitInfo(void);
 s32 func_002938e0(void);
 s32 func_002938f0(void);
 u32 func_00293bc0(void);
 void func_002810c8(u32, u32);
-void func_00293bb0(void);
+void Tz__ChgMember__SetInitInfo(void);
 void YI__IMAGE_CACHE__Clear(void);  // clear_64_entries_24
 void Tz__ChgWeapon__Update(void);
 s32 Tz__CmTop__Control(void);
@@ -489,7 +489,7 @@ static inline s32 Check286(u32* got, u32 i)
     return (got[i >> 5] & m) != 0;
 }
 
-s32 func_00286160(s32 id);  // 0x00286160: definition moved into src/anon/unit_002853b8.cpp
+s32 Tz__CmNewFlg__isMagicHist(s32 id);  // 0x00286160: definition moved into src/anon/unit_002853b8.cpp
 }
 
 // ---- 002a7dc8

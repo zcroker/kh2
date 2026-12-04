@@ -1062,7 +1062,7 @@ void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32);
 s32* func_0023f1b0(s32);
 s32 func_0023c4b8(s32*, s32);
 s32 func_00236ca8(s32, s32);
-void func_0028bae0(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void Tz__ScrollBar__Create(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void Tz__Select__SetItem(s32, s32, s32, s32, s32, s32, s32, s32);
 void* func_002891b8(s32, s32);
 void func_001395f8(void*);

@@ -2957,7 +2957,7 @@ void func_0028e0d8(u32, u32, u32, u32, u32, u32, u32);
 
 void Tz__MultiSeq__setParamXYToOffset(u32, u32);
 
-void func_0028e710(u32, u32);
+void Tz__MultiSeq__setParent(u32, u32);
 
 void func_00139660(u32);
 
@@ -3262,9 +3262,9 @@ extern Obj_002639f8* D_0035f0dc;
 
 u32 func_00263cc0(void);
 
-void func_0028b6f0(u32 a0, u32 a1);
+void Tz__LaySeqMess__SetLayNum(u32 a0, u32 a1);
 
-void func_0028b720(u32 a0, u32 a1);
+void Tz__LaySeqMess__SetSeqNum(u32 a0, u32 a1);
 
 extern u16 D_0035f0c8[3];
 
@@ -3356,7 +3356,7 @@ u32 func_00281180(...);
 
 u32 func_001a3458(u32 a0, u32 a1);
 
-u32 func_002933d8(u32 a0, u32 a1, u32 a2, u32 a3);
+u32 Tz__ChgWeapon__Set(u32 a0, u32 a1, u32 a2, u32 a3);
 
 u32 func_002814b0(u32 a0);
 
@@ -3460,7 +3460,7 @@ extern u32 D_0035f148;
 
 extern u32 D_0035f210;
 
-u32 func_0028d008(...);
+u32 Tz__MenuCursor__isExist(...);
 
 void Tz__MenuCursor__Create(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);
 
@@ -3474,7 +3474,7 @@ extern "C" u32 func_0028d6e8(...) asm("_ZN2Tz8LightCur7isExistEv");
 
 void Tz__LightCur__Create(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6);
 
-u32 func_0028d660(...);
+u32 Tz__LightCur__setParent(...);
 
 extern u32 D_0035f20c;
 
@@ -3547,7 +3547,7 @@ void Tz__MenuUtil__CreateLay(u32, u32, u32, u32, u32, s32, u32, u32, u32);
 
 void Tz__Layout__SetImageCache(u32);
 
-void func_0027ff00(void);
+void Tz__GumiPause__GetAdviceInfo(void);
 
 void func_0027f4a8(void);
 
@@ -3589,7 +3589,7 @@ void func_00280420(void*, s32);
 
 void Tz__CMData__BackRead(u32, void*);
 
-void func_00280a50(void);
+void Tz__GumiGameOver__Setup(void);
 
 u32 Tz__GumiGameOver__Control(void);
 
@@ -3712,7 +3712,7 @@ void func_0023ed38(void);
 
 void func_00287c20(void);
 
-void func_00287f30(void);
+void Tz__MenuBase__SavePadExit(void);
 
 extern u32 D_0035f334;
 
@@ -3730,7 +3730,7 @@ extern s16 D_0035f32a;
 
 void func_00287ad0(void);
 
-void func_00288478(u32);
+void Tz__MenuBasic__MenuThread(u32);
 
 extern u32 D_0035f338;
 
@@ -3759,7 +3759,7 @@ s16 count;
 
 };
 
-u32 func_00289038(...);
+u32 Tz__Select__SetSeqNum(...);
 
 struct Obj_0028b8e0 {
     u8 pad0[4];
@@ -3797,7 +3797,7 @@ s16 field26;
 
 u32 func_0028e4c8(u32,u32);
 
-void func_0028e560(u32,u32,u32,s32);
+void Tz__MultiSeq__setMultiNum(u32,u32,u32,s32);
 
 struct Obj_0028bdb8 {
     u32 field0;
@@ -3875,7 +3875,7 @@ u32 field400;
 
 };
 
-void func_0028e350(u32);
+void Tz__MultiSeq__dtor(u32);
 
 extern u32 D_0035f440;
 
@@ -3908,7 +3908,7 @@ u32 field56;
 
 u32 YI__SEQUENCE__Init(...);
 
-void func_0028e438(u32, u32, u32, s32);
+void Tz__MultiSeq__setNum(u32, u32, u32, s32);
 
 struct Obj_0028e8b8 {
     u8 pad0[56];
@@ -4063,7 +4063,7 @@ void Tz__ItemStat__CreateSeq(u32, u32);
 
 void func_00290f78(u32);
 
-u32 func_00291380(u32, u32);
+u32 Tz__ItemStat__CheckParam(u32, u32);
 
 void Tz__ItemStat__Update(u32, u32, u32, u32);
 
@@ -4073,7 +4073,7 @@ void func_00292a58(void);
 
 extern u32 D_0035f4e4;
 
-void func_002936e8(void);
+void Tz__ChgWeapon__ResetPause(void);
 
 extern u32 D_0035f4e8;
 
@@ -4085,7 +4085,7 @@ extern u8 D_0035f4f9;
 
 extern u8 D_00293848;
 
-void func_00293cb8(void*, u32, u32);
+void Tz__JMData__MakeFname(void*, u32, u32);
 
 void func_00292568(void*, u32, u32);
 
@@ -4204,7 +4204,7 @@ extern void* D_0035f60c;
 
 void func_002a9df0(void);
 
-void func_002aa220(void);
+void Tz__JmNewInfo__CheckAnsem(void);
 
 void func_002aa4a8(void);
 
@@ -4474,7 +4474,7 @@ void pad_set_button_map(u32);
 
 void func_00288b00(u32);
 
-void func_00288c20(u32);
+void Tz__Select__Free(u32);
 
 void func_0014f2b0();
 

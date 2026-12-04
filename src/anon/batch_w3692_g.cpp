@@ -20,12 +20,12 @@ void func_002925c0();
 s32 func_00276358();
 void Tz__Jiminy__SetParentSeqNum(s32, s32);
 void Tz__JmWorldSel__Setup();
-void func_002995e8();
-void func_00297050();
-void func_00297e68();
+void Tz__JmCollection__Setup();
+void Tz__JmStory__Setup();
+void Tz__JmAlbum__Setup();
 void Tz__JmTreasure__Setup();
 void Tz__JmTreasure__SetupPieceInfo();
-void func_002a0908(s32);
+void Tz__JmDiagram__Setup(s32);
 void Tz__JmMiniGame__Setup();
 void Tz__JmQuest__Setup();
 void func_00296b08();
@@ -33,7 +33,7 @@ s32 func_00289310(s32);
 s32 func_00276398();
 void Tz__Jiminy__SetLoopMainFrame();
 void func_00287c90(s32);
-s32 func_00287df0(s32, s32, s32, void*, s32);
+s32 Tz__MenuBase__PadSE(s32, s32, s32, void*, s32);
 s32 func_00242848(s32);
 void func_00287da0();
 s32 func_00288040();
@@ -49,7 +49,7 @@ void func_002765e8(s32, s32, s32);
 u32 func_00267248();
 s32 func_00287c10();
 s32 func_00265b88();
-s32 func_0028f930(s32);
+s32 Tz__SelHist__isExist(s32);
 s32 func_00257970();
 s32 func_00256ef0();
 void func_00265ab8();
@@ -77,6 +77,6 @@ extern u8 D_0035f0e8;
 
 void Tz__CmStat__CtrlHelp(void);  // 0x00265018: definition moved into src/anon/unit_00264be0.cpp
 
-void func_00296168(void);  // 0x00296168: definition moved into src/anon/unit_00295d28.cpp
+void Tz__JmReport__Control(void);  // 0x00296168: definition moved into src/anon/unit_00295d28.cpp
 
 }

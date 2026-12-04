@@ -35,8 +35,8 @@ u32 func_00192048(u32) asm("func_00192048");
 u32 func_00259618(u16, char*, s32) asm("func_00259618");
 void func_00192b30(u32) asm("func_00192b30");
 /*TARGET 00282b00*/
-void func_00282b00(Obj282b00* obj) asm("func_00282b00");
-void func_00282b00(Obj282b00* obj)
+void Tz__ItemInfo__MakeEquipMsg(Obj282b00* obj) asm("Tz__ItemInfo__MakeEquipMsg");
+void Tz__ItemInfo__MakeEquipMsg(Obj282b00* obj)
 {
     s32 base = 0;
     for (s32 k = 0; k < 5; k++) {

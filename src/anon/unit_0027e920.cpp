@@ -80,8 +80,8 @@ extern s8 D_0035f24c asm("D_0035f24c");
 struct E374050 { u8 pad[4]; s16 v; };
 extern E374050 D_00374050[] asm("D_00374050");
 /*TARGET 0027ead0*/
-void func_0027ead0(void) asm("func_0027ead0");
-void func_0027ead0(void) {
+void Tz__SimpleStat__Loop(void) asm("Tz__SimpleStat__Loop");
+void Tz__SimpleStat__Loop(void) {
     func_0028da70(D_0035f244, D_00374050[D_0035f24c].v);
 }
 }  // namespace n0027ead0

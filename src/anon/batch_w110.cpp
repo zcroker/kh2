@@ -252,7 +252,7 @@ void Tz__JmTreasure__SortList(void);
 s32 Tz__JmNewInfo__isNaviNew(s32);
 s32 func_002ab9c8(s32);
 // Rebuilds the item list table (entries of type 22) and refreshes the 15 slot flags.
-void func_002a2c40(void);  // 0x002a2c40: definition moved into src/anon/unit_002a1d38.cpp
+void Tz__JmTreasure__GetNaviList(void);  // 0x002a2c40: definition moved into src/anon/unit_002a1d38.cpp
 }
 
 struct ReqObj { u32 f0; u32 f4; u32 f8; u32 f12; };
@@ -272,7 +272,7 @@ u32 func_001a8c10(void*, s32);
 u32 func_0017e668(u32);
 void func_00293b08(void);
 // Starts the party-change request once (flag D_0035f4f8) when the slot setup differs.
-u8 func_00293948(void);  // 0x00293948: definition moved into src/anon/unit_00292e60.cpp
+u8 Tz__ChgMember__ChkChangeMember(void);  // 0x00293948: definition moved into src/anon/unit_00292e60.cpp
 }
 
 struct IdList { u8 pad[5]; s8 count; u8 pad6[2]; s16 ids[1]; };
@@ -285,7 +285,7 @@ s32 func_002943b0(u8*);  // test_bit_global_array
 void func_002765e8(s32, s32, s32);
 void Tz__JmDic__UpdateNewMark(void);
 // Moves the list cursor to the next/previous usable entry (wrapping) and scrolls the 10-row window.
-void func_0029cb28(s32 dir);  // 0x0029cb28: definition moved into src/anon/unit_0029ba88.cpp
+void Tz__JmDic__MovePage(s32 dir);  // 0x0029cb28: definition moved into src/anon/unit_0029ba88.cpp
 // Moves the list cursor to the next/previous usable entry (wrapping) and scrolls the 10-row window.
 }
 
