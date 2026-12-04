@@ -1,4 +1,5 @@
 #include "summon.hpp"
+#include "summon_obj.h"
 
 // YS::SUMMON (0x1c7f10-0x1c8d80): the summon object (C2/C1 ctor, D2/D1/D0 dtors; its vtable
 // D_00351e18 stays retail .data), the summon start / appear / leave threads and the summon
@@ -23,14 +24,14 @@ extern "C" {
 extern u8 D_00351e18[];
 extern u8 D_00345c08[];
 extern u8 D_0034ebc8[];
-extern u8* D_01d49960[2];
+extern YsSumObj* D_01d49960[2];
 extern s32 D_01d49968;
 extern u32 D_01d49970[];
-extern u8 D_0032bb30[];
+extern YsSumGlobal D_0032bb30;
 extern u32 D_00351214;
 extern u8* D_00351e08;
-extern u8* D_00352130;
-extern u8* D_0034e948;
+extern YsSumParam* D_00352130;
+extern YsSumObj* D_0034e948;
 extern f32 D_00349e10;
 extern u32 D_003638d0;
 extern u8 D_00351eb8;
@@ -45,7 +46,7 @@ void YS__SHEET__add_drive_time(u32, f32);
 u8 func_001d6d00(s32);
 void func_001c8d80(void*, s32);
 void func_001c8d98(void*, s32);
-u8* TASK_MANAGER__create_thread(u32, s32, s32, void*, s32);
+YsSumTask* TASK_MANAGER__create_thread(u32, s32, s32, void*, s32);
 void func_001c98f0(f32);
 void YS__BATTLE_REPORT__IncrementSummonCount(u8);
 void func_0014c9d8(s32);
@@ -55,31 +56,31 @@ void func_001bbe78(s32);
 void func_0016c5b8(s32, u32);
 void YS__OBJ__StopEndAll(s32);
 s32 Tz__Config__GetSummonEffect(u32);
-u8* func_001d6d88(void);
-void YS__SUMMON_TABLE__read(u8*);
+YsSumEntry* func_001d6d88(void);
+void YS__SUMMON_TABLE__read(YsSumEntry*);
 void func_001d4078(u16);
 u8* func_001050d8(s32);
 u32 func_0016e920(u32);
 void func_00188120(u8*, const char*);
 void func_001880b0(u8*, const char*);
-s32 YS__OBJ__is_exist(u8*);
+s32 YS__OBJ__is_exist(YsSumObj*);
 void func_00102448(u32, s32);
 void YS__SACRIFICE__WaitStable(u32);
 void func_001c9b90(void);
-u32 func_0016a070(u8*);
+u32 func_0016a070(YsSumObj*);
 void YS__STDOBJ___OVR_voice(void*);
 u32 func_001a36e0(s32);
 s32 func_001a3570(u32);
 u64 __udivdi3(u64, u64);
-void func_00102670(u32, u8*);
-u8* YS__SUMMON_TABLE__Get(u8);
-u8* func_001d14a0(void);
+void func_00102670(u32, YsSumTask*);
+YsSumEntry* YS__SUMMON_TABLE__Get(u8);
+YsSumObj* func_001d14a0(void);
 s32 YS__CACHE_BUFF__IsFlushing(void);
 void func_00170320(s32);
 void func_00170888(s32);
 s32 func_0017e6d8(void);
 void func_001a1c90(u8*, s32, s32);
-const Vq* YS__OBJ__get_pos(u8*);
+const Vq* YS__OBJ__get_pos(YsSumObj*);
 void func_001dc920(u32);
 void func_001dc840(u32);
 void dk__LAYER_MISSION__off(void);
@@ -88,12 +89,12 @@ s32 func_00197920(void);
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
 Vq func_001a7888(const Vq*, u32, f32, f32);
-void func_0016ace0(u8*, Vq*);
+void func_0016ace0(YsSumObj*, Vq*);
 }
 
 extern "C" {
-void YS__SUMMON__SUMMON(u8* o, u32 model, void* pos, f32 ang);
-s32 YS__SUMMON__IsPlayEvent(u32 id, u8* o);
+void YS__SUMMON__SUMMON(YsSumObj* o, u32 model, void* pos, f32 ang);
+s32 YS__SUMMON__IsPlayEvent(u32 id, YsSumObj* o);
 void YS__SUMMON__Start(void);
 void YS__SUMMON__StartThreadFinalizer(void);
 s8 func_001c8c38(void);
@@ -108,33 +109,33 @@ void SUMMON_Read(bool) asm("_ZN2YS6SUMMON4ReadEb");
 extern "C" {
 
 // 0x1c7f10 / 0x1c7fb8: C2 / C1 constructors of the summon object.
-void func_001c7f10(u8* o, u32 model, void* pos, f32 ang)
+void func_001c7f10(YsSumObj* o, u32 model, void* pos, f32 ang)
 {
     func_0010b978(o);
-    *(u32*)o = (u32)D_00351e18;
-    *(u32*)(o + 1416) |= 0x400000;
-    *(u32*)(o + 1896) &= ~0x10;
+    o->vt = (u32)D_00351e18;
+    o->flags_588 |= 0x400000;
+    o->flags_768 &= ~0x10;
     s32 i;
     for (i = 0; i < 2; i++) {
         if (!D_01d49960[i]) { D_01d49960[i] = o; break; }
     }
-    if (i > 0) func_001e02a0(o + 128, D_01d49960[0] + 128);
-    *(s32*)(o + 152) = 1;
+    if (i > 0) func_001e02a0(o->field_80, D_01d49960[0]->field_80);
+    o->field_98 = 1;
     kn__Friend___OVR_initialize(o);
 }
 
-void YS__SUMMON__SUMMON(u8* o, u32 model, void* pos, f32 ang)
+void YS__SUMMON__SUMMON(YsSumObj* o, u32 model, void* pos, f32 ang)
 {
     func_0010b978(o);
-    *(u32*)o = (u32)D_00351e18;
-    *(u32*)(o + 1416) |= 0x400000;
-    *(u32*)(o + 1896) &= ~0x10;
+    o->vt = (u32)D_00351e18;
+    o->flags_588 |= 0x400000;
+    o->flags_768 &= ~0x10;
     s32 i;
     for (i = 0; i < 2; i++) {
         if (!D_01d49960[i]) { D_01d49960[i] = o; break; }
     }
-    if (i > 0) func_001e02a0(o + 128, D_01d49960[0] + 128);
-    *(s32*)(o + 152) = 1;
+    if (i > 0) func_001e02a0(o->field_80, D_01d49960[0]->field_80);
+    o->field_98 = 1;
     kn__Friend___OVR_initialize(o);
 }
 
@@ -143,23 +144,23 @@ void YS__SUMMON__SUMMON(u8* o, u32 model, void* pos, f32 ang)
 // Destructor chain: summon object -> 0x345c08 class (6 vectors at +3184) -> 0x34ebc8 base.
 struct SumBase0 { u32 vt; };
 struct SumBase1 : SumBase0 {
-    ~SumBase1() { *(u32*)this = (u32)D_0034ebc8; func_00320fa8(this); }
+    ~SumBase1() { vt = (u32)D_0034ebc8; func_00320fa8(this); }
 };
 struct SumVec { u8 d[16]; ~SumVec() {} };
 struct SumBase2 : SumBase1 {
     u8 pad[3180];
     SumVec arr[6];
-    ~SumBase2() { *(u32*)this = (u32)D_00345c08; }
+    ~SumBase2() { vt = (u32)D_00345c08; }
 };
 struct SumObj : SumBase2 {
     __attribute__((always_inline)) ~SumObj()
     {
         s32 i, n;
-        *(u32*)this = (u32)D_00351e18;
+        vt = (u32)D_00351e18;
         n = 0;
         for (i = 0; i < 2; i++) {
             if (D_01d49960[i]) {
-                if (D_01d49960[i] == (u8*)this) D_01d49960[i] = 0;
+                if (D_01d49960[i] == (YsSumObj*)this) D_01d49960[i] = 0;
                 else n++;
             }
         }
@@ -190,32 +191,32 @@ u32 YS__BTLOBJ__VTABLE_SUMMON__add_hp(u8* a0, s32 a1)
 {
     if (a1 < 0) {
         f32 f1 = (f32)a1;
-        u8* obj = *(u8**)(a0 + 1164);
-        f32 f12 = *(f32*)(D_00352130 + 104);
-        f32 f0 = (f32)*(s32*)(obj + 4);
+        YsSumSheet* obj = (YsSumSheet*)((YsSumObj*)a0)->sheet;
+        f32 f12 = D_00352130->field_68;
+        f32 f0 = (f32)obj->field_4;
         f12 = f12 * f1;
         f12 = f12 / f0;
-        YS__SHEET__add_drive_time(*(u32*)(D_0034e948 + 1164), f12);
+        YS__SHEET__add_drive_time((u32)D_0034e948->sheet, f12);
     }
-    return *(u32*)(*(u8**)(a0 + 1164) + 4);
+    return ((YsSumSheet*)((YsSumObj*)a0)->sheet)->field_4;
 }
 
 // 0x1c8300: start a summon (id), runs the appear thread 0x1c83f8.
-void func_001c8300(u8* o, s32 id)
+void func_001c8300(YsSumObj* o, s32 id)
 {
     u8 v = func_001d6d00(id);
     func_001c8d80(&D_00351eb8, 0);
-    D_0032bb30[13605] = v;
+    D_0032bb30.summon_id = v;
     D_01d49968 = 2;
     if (id != 89) {
-        if (id == 306) D_0032bb30[13607] = 1;
+        if (id == 306) D_0032bb30.field_3527 = 1;
     } else {
-        D_0032bb30[13607] = func_001c8c38();
+        D_0032bb30.field_3527 = func_001c8c38();
     }
-    *(u32*)(o + 264) |= 0x104;
-    u8* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)func_001c83f8, 0x2000);
-    D_00351e08 = t;
-    *(u8**)(t + 48) = (u8*)func_001c86e8;
+    *(u32*)&o->flags_108 |= 0x104;
+    YsSumTask* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)func_001c83f8, 0x2000);
+    D_00351e08 = (u8*)t;
+    *(u8**)&t->end_hook = (u8*)func_001c86e8;
     func_001c98f0(15.0f);
     YS__SUMMON__Start();
     YS__BATTLE_REPORT__IncrementSummonCount(v);
@@ -224,13 +225,13 @@ void func_001c8300(u8* o, s32 id)
 // 0x1c83f8: summon appear thread.
 void func_001c83f8(u32 th)
 {
-    u8 id = D_0032bb30[13605];
-    u8* e = YS__SUMMON_TABLE__Get(id);
-    u8* pl = func_001d14a0();
+    u8 id = D_0032bb30.summon_id;
+    YsSumEntry* e = YS__SUMMON_TABLE__Get(id);
+    YsSumObj* pl = func_001d14a0();
     s32 first = YS__SUMMON__IsPlayEvent(id, pl);
     f32 t;
-    if (first) t = *(f32*)(D_00352130 + 132);
-    else t = *(f32*)(D_00352130 + 136);
+    if (first) t = D_00352130->wait_event;
+    else t = D_00352130->wait_skip;
     while (YS__CACHE_BUFF__IsFlushing()) {
         t -= D_00349e10;
         func_00102448(th, 0);
@@ -242,34 +243,34 @@ void func_001c83f8(u32 th)
         t -= D_00349e10;
         func_00102448(th, 0);
     }
-    *(u32*)(pl + 264) |= 1;
-    func_001a1c90(*(u8**)(pl + 1164), 3, D_0032bb30[13606]);
+    *(u32*)&pl->flags_108 |= 1;
+    func_001a1c90(pl->sheet, 3, D_0032bb30.field_3526);
     Vq pos = *YS__OBJ__get_pos(D_0034e948);
-    u8* o = func_001050d8(3328);
-    YS__SUMMON__SUMMON(o, func_0016e920(*(u32*)(e + 4)), &pos, 0.0f);
+    YsSumObj* o = (YsSumObj*)func_001050d8(3328);
+    YS__SUMMON__SUMMON(o, func_0016e920(e->model), &pos, 0.0f);
     if (first) {
-        func_001dc920(*(u32*)(pl + 2920));
-        *(u32*)(pl + 2920) = 0;
-        func_00188120(o + 768, "appear");
+        func_001dc920(pl->field_b68);
+        pl->field_b68 = 0;
+        func_00188120(o->field_300, "appear");
         D_01d49968 = 1;
         dk__LAYER_MISSION__off();
         while (func_00197920()) func_00102448(th, 0);
         dk__LAYER_MISSION__on();
     } else {
-        func_001dc840(*(u32*)(pl + 2920));
-        *(u32*)(pl + 2920) = 0;
-        YS__MOTION__start_2(pl + 320, 130, 0.0f, 0.0f);
-        func_0017f5e0(pl + 320, 0, 0, 0.0f, 0.0f);
+        func_001dc840(pl->field_b68);
+        pl->field_b68 = 0;
+        YS__MOTION__start_2(pl->motion_140, 130, 0.0f, 0.0f);
+        func_0017f5e0(pl->motion_140, 0, 0, 0.0f, 0.0f);
         pos = func_001a7888(&pos, 0x10000, 200.0f, 300.0f);
         func_0016ace0(o, &pos);
-        func_00188120(o + 768, "appear_skip");
+        func_00188120(o->field_300, "appear_skip");
     }
     D_01d49968 = 2;
-    *(u32*)(pl + 264) &= ~1;
-    *(u32*)(pl + 264) &= ~0x100;
-    *(u32*)(pl + 264) &= ~4;
+    *(u32*)&pl->flags_108 &= ~1;
+    *(u32*)&pl->flags_108 &= ~0x100;
+    *(u32*)&pl->flags_108 &= ~4;
     for (s32 i = 0; i < 2; i++) {
-        if (D_01d49960[i]) *(u32*)(D_01d49960[i] + 264) &= ~1;
+        if (D_01d49960[i]) D_01d49960[i]->flags_108 &= ~1;
     }
 }
 
@@ -296,9 +297,9 @@ void YS__SUMMON__StartThreadFinalizer(void)
     YS__OBJ__StopEndAll(2);
 }
 
-s32 YS__SUMMON__IsPlayEvent(u32 id, u8* o)
+s32 YS__SUMMON__IsPlayEvent(u32 id, YsSumObj* o)
 {
-    if (*(u32*)(o + 2064)) return 0;
+    if (o->field_810) return 0;
     s32 r = 0;
     switch (Tz__Config__GetSummonEffect(id)) {
     case 1: r = 1; break;
@@ -312,24 +313,24 @@ s32 YS__SUMMON__IsPlayEvent(u32 id, u8* o)
 
 void SUMMON_Read(bool lock)
 {
-    u8* s = func_001d6d88();
+    YsSumEntry* s = func_001d6d88();
     if (s != 0) {
         YS__SUMMON_TABLE__read(s);
-        func_001d4078(*(u16*)(s + 12));
+        func_001d4078(s->field_c);
         if (lock) func_001c8d80(&D_00351eb8, 0);
     }
 }
 
 extern "C" {
 
-u8* YS__SUMMON__Appear(V4* pos, f32 ang)
+YsSumObj* YS__SUMMON__Appear(V4* pos, f32 ang)
 {
-    u8* e = func_001d6d88();
+    YsSumEntry* e = func_001d6d88();
     if (D_01d49960[0]) return 0;
     D_01d49968 = 2;
-    u8* o = func_001050d8(3328);
-    YS__SUMMON__SUMMON(o, func_0016e920(*(u32*)(e + 4)), pos, ang);
-    func_00188120(o + 768, "appear_area_start");
+    YsSumObj* o = (YsSumObj*)func_001050d8(3328);
+    YS__SUMMON__SUMMON(o, func_0016e920(e->model), pos, ang);
+    func_00188120(o->field_300, "appear_area_start");
     return o;
 }
 
@@ -340,9 +341,9 @@ void ctarget_001c8948(u32, u32, u32, u32)
 {
     if (SUMMON_GetMode()) {
         D_01d49968 = 3;
-        D_0032bb30[13605] = 0;
-        u8* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)YS__SUMMON__EndThread, 8192);
-        *(void**)(t + 48) = (void*)func_001c8a70;
+        D_0032bb30.summon_id = 0;
+        YsSumTask* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)YS__SUMMON__EndThread, 8192);
+        t->end_hook = (void*)func_001c8a70;
     }
 }
 
@@ -353,7 +354,7 @@ void YS__SUMMON__EndThread(u32 t)
 {
     if (YS__OBJ__is_exist(D_01d49960[0])) {
         s32 i;
-        func_001880b0(D_01d49960[0] + 768, "leave");
+        func_001880b0(D_01d49960[0]->field_300, "leave");
         for (i = 0; i < 2; i++) {
             while (D_01d49960[i]) func_00102448(t, 0);
         }
@@ -416,13 +417,13 @@ u8 SUMMON::IsTinkExist()
 {
     u8 r = 0;
     u32 id = func_001d6d00(306);
-    if (SUMMON_GetMode() && D_0032bb30[13605] == id) r = D_0032bb30[13607] != 0;
+    if (SUMMON_GetMode() && D_0032bb30.summon_id == id) r = D_0032bb30.field_3527 != 0;
     return r;
 }
 
 void SUMMON::LeaveTink()
 {
-    D_0032bb30[13607] = 0;
+    D_0032bb30.field_3527 = 0;
 }
 
 s32 SUMMON::MakeGenieFormList(char* list)
@@ -457,17 +458,17 @@ u32 func_001c8cc0(u32 i)
 
 u32 func_001c8cd8(void)
 {
-    return func_001c8cc0(D_0032bb30[13607]);
+    return func_001c8cc0(D_0032bb30.field_3527);
 }
 
 void func_001c8cf8(u32 v)
 {
-    D_0032bb30[13607] = v;
+    D_0032bb30.field_3527 = v;
 }
 
 void YS__SUMMON__Stop(void)
 {
-    u8* t = D_00351e08;
+    YsSumTask* t = (YsSumTask*)D_00351e08;
     if (t) func_00102670(D_00351214, t);
 }
 

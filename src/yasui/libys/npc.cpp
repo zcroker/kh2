@@ -16,35 +16,36 @@
 #include "../../tozawa/cmenu_top.hpp"
 #include "../../tozawa/help_gra.hpp"
 #include "npc.hpp"
+#include "npc_obj.h"
 
 // ---- 0018aac0 gap: C2 copy of the YS::NPC constructor 0x18aba0 (never written before)
 namespace n0018aac0 {
 void YS__STDOBJ__STDOBJ_base(void*) asm("YS__STDOBJ__STDOBJ_base");
 void func_0018c420(void*) asm("func_0018c420");
 extern void* D_0034ee90[] asm("D_0034ee90");
-void func_0018aac0(u8* p) asm("func_0018aac0");
-void func_0018aac0(u8* p) {
+void func_0018aac0(YsNpc* p) asm("func_0018aac0");
+void func_0018aac0(YsNpc* p) {
     YS__STDOBJ__STDOBJ_base(p);
-    *(void**)p = D_0034ee90;
-    *(f32*)(p + 2596) = *(f32*)(p + 2592) = 0.0f;
-    *(u32*)(p + 2608) = 0;
-    func_0018c420(p + 2624);
-    func_0018c420(p + 2720);
-    *(f32*)(p + 2816) = 0.0f;
-    *(u32*)(p + 1416) |= 8;
-    *(u32*)(p + 1536) = (*(u32*)(p + 1536) & ~0x78) | 0x18;
-    *(u32*)(p + 2824) = 0;
-    *(u32*)(p + 2820) = 0;
-    *(u32*)(p + 2828) = 0;
-    *(f32*)(p + 2832) = 360.0f;
-    *(f32*)(p + 2836) = 720.0f;
-    *(f32*)(p + 2840) = 60.0f;
-    *(f32*)(p + 2844) = 360.0f;
-    *(f32*)(p + 2848) = 720.0f;
-    *(f32*)(p + 2852) = 180.0f;
-    *(f32*)(p + 2856) = 360.0f;
-    *(f32*)(p + 2860) = 720.0f;
-    *(f32*)(p + 2864) = 180.0f;
+    p->vtable = D_0034ee90;
+    p->field_a20.field_4 = p->field_a20.field_0 = 0.0f;
+    p->field_a30 = 0;
+    func_0018c420(&p->rtn_action);
+    func_0018c420(&p->field_aa0);
+    p->field_b00 = 0.0f;
+    p->field_588 |= 8;
+    p->field_600 = (p->field_600 & ~0x78) | 0x18;
+    p->field_b08 = 0;
+    p->option_flags[0] = 0;
+    p->field_b0c = 0;
+    p->time_param[0] = 360.0f;
+    p->time_param[1] = 720.0f;
+    p->time_param[2] = 60.0f;
+    p->time_param[3] = 360.0f;
+    p->time_param[4] = 720.0f;
+    p->time_param[5] = 180.0f;
+    p->time_param[6] = 360.0f;
+    p->time_param[7] = 720.0f;
+    p->time_param[8] = 180.0f;
 }
 }  // namespace n0018aac0
 
@@ -53,29 +54,29 @@ namespace n0018aba0 {
 void YS__STDOBJ__STDOBJ_base(void*) asm("YS__STDOBJ__STDOBJ_base");
 void func_0018c420(void*) asm("func_0018c420");
 extern void* D_0034ee90[] asm("D_0034ee90");
-void YS__NPC__NPC(u8* p) asm("YS__NPC__NPC");
-void YS__NPC__NPC(u8* p) {
+void YS__NPC__NPC(YsNpc* p) asm("YS__NPC__NPC");
+void YS__NPC__NPC(YsNpc* p) {
     YS__STDOBJ__STDOBJ_base(p);
-    *(void**)p = D_0034ee90;
-    *(f32*)(p + 2596) = *(f32*)(p + 2592) = 0.0f;
-    *(u32*)(p + 2608) = 0;
-    func_0018c420(p + 2624);
-    func_0018c420(p + 2720);
-    *(f32*)(p + 2816) = 0.0f;
-    *(u32*)(p + 1416) |= 8;
-    *(u32*)(p + 1536) = (*(u32*)(p + 1536) & ~0x78) | 0x18;
-    *(u32*)(p + 2824) = 0;
-    *(u32*)(p + 2820) = 0;
-    *(u32*)(p + 2828) = 0;
-    *(f32*)(p + 2832) = 360.0f;
-    *(f32*)(p + 2836) = 720.0f;
-    *(f32*)(p + 2840) = 60.0f;
-    *(f32*)(p + 2844) = 360.0f;
-    *(f32*)(p + 2848) = 720.0f;
-    *(f32*)(p + 2852) = 180.0f;
-    *(f32*)(p + 2856) = 360.0f;
-    *(f32*)(p + 2860) = 720.0f;
-    *(f32*)(p + 2864) = 180.0f;
+    p->vtable = D_0034ee90;
+    p->field_a20.field_4 = p->field_a20.field_0 = 0.0f;
+    p->field_a30 = 0;
+    func_0018c420(&p->rtn_action);
+    func_0018c420(&p->field_aa0);
+    p->field_b00 = 0.0f;
+    p->field_588 |= 8;
+    p->field_600 = (p->field_600 & ~0x78) | 0x18;
+    p->field_b08 = 0;
+    p->option_flags[0] = 0;
+    p->field_b0c = 0;
+    p->time_param[0] = 360.0f;
+    p->time_param[1] = 720.0f;
+    p->time_param[2] = 60.0f;
+    p->time_param[3] = 360.0f;
+    p->time_param[4] = 720.0f;
+    p->time_param[5] = 180.0f;
+    p->time_param[6] = 360.0f;
+    p->time_param[7] = 720.0f;
+    p->time_param[8] = 180.0f;
 }
 }  // namespace n0018aba0
 
@@ -90,7 +91,7 @@ u32 func_0018ac80(u32 a0, u32 a1, u32 a2, u32 a3) {
     r5 = (u32)(r5 & 0x001fu);
     r4 = (u32)(r4 + r15);
     r14 = (u32)(r14 << (r5 & 31));
-    r2 = *(u32*)((u32)r4 + (s32)(2820));
+    r2 = ((YsNpc*)r4)->option_flags[0];
     r2 = (u32)(r2 & r14);
     r2 = ((u32)0u < (u32)r2);
     return r2;
@@ -103,7 +104,7 @@ void YS__NPC__set_option_flag(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z24Y
 void YS__NPC__set_option_flag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z24YS__NPC__set_option_flagjjjjjjjj");
 void YS__NPC__set_option_flag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = a1 >> 5;
-    a0 += 2820;
+    a0 = (u32)((YsNpc*)a0)->option_flags;
     idx <<= 2;
     a1 &= 31;
     a0 += idx;
@@ -118,7 +119,7 @@ void YS__NPC__set_option_flag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 namespace n0018acd8 {
 void YS__NPC__set_time_param(u32 a0, u32 a1) asm("_Z23YS__NPC__set_time_paramjj");
 void YS__NPC__set_time_param(u32 a0, u32 a1) {
-    a0 = (u32)((s32)a0 + (2832));
+    a0 = (u32)((YsNpc*)a0)->time_param;
     u32 end = (u32)((s32)a1 + (32));
     do {
         *(Pair_0018acd8*)((u32)a0 + (s32)(0)) = *(Pair_0018acd8*)((u32)a1 + (s32)(0));
@@ -173,32 +174,32 @@ void YS__NPC___OVR_initialize(W22P* p)
 
 // ---- 0018ae30 gap: YS::NPC vtable slot (0x34ee9c), per-frame update (never written before)
 namespace n0018ae30 {
-void func_0018b110(u8*) asm("func_0018b110");
-void YS__NPC__check_run_action(u8*) asm("YS__NPC__check_run_action");
+void func_0018b110(void*) asm("func_0018b110");
+void YS__NPC__check_run_action(void*) asm("YS__NPC__check_run_action");
 s32 YS__STATUS__IsDisableZone() asm("YS__STATUS__IsDisableZone");
-void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
-void YS__OBJ___OVR_pre_exec(u8*) asm("YS__OBJ___OVR_pre_exec");
+void YS__FADE__start(void*, f32, f32, f32) asm("YS__FADE__start");
+void YS__OBJ___OVR_pre_exec(void*) asm("YS__OBJ___OVR_pre_exec");
 static inline u8 nz(f32 v) { return v != 0.0f; }
-void func_0018ae30(u8* p) asm("func_0018ae30");
-void func_0018ae30(u8* p) {
-    if ((*(u32*)(p + 2820) & 1) == 1) *(u32*)(p + 264) |= 4;
+void func_0018ae30(YsNpc* p) asm("func_0018ae30");
+void func_0018ae30(YsNpc* p) {
+    if ((p->option_flags[0] & 1) == 1) p->field_108 |= 4;
     else YS__NPC__check_run_action(p);
     func_0018b110(p);
-    u8* t = *(u8**)(p + 2076);
+    u8* t = p->field_81c;
     if (t && t[28] == 2) {
-        u8* s = p + 2092;
-        if (!nz(*(f32*)(s + 4)) && !YS__STATUS__IsDisableZone() && !(*(u32*)(*(u8**)(p + 2072) + 4) & 8)) {
-            if (++*(s32*)(p + 2828) >= 5) {
-                if (!(*(u32*)(p + 2040) & 0x10)) {
+        YsNpcFade* s = &p->field_82c;
+        if (!nz(s->field_4) && !YS__STATUS__IsDisableZone() && !(*(u32*)(p->field_818 + 4) & 8)) {
+            if (++p->field_b0c >= 5) {
+                if (!(p->field_7f8 & 0x10)) {
                     f32 c = 10.0f;
                     YS__FADE__start(s, 1.0f, 0.0f, c);
                 }
-                *(u32*)(p + 2040) |= 0x10;
+                p->field_7f8 |= 0x10;
             }
-        } else *(s32*)(p + 2828) = 0;
+        } else p->field_b0c = 0;
     }
-    if (*(s32*)(p + 2828) || nz(*(f32*)(p + 2096))) *(u32*)(p + 264) |= 0x40;
-    else *(u32*)(p + 264) &= ~0x40;
+    if (p->field_b0c || nz(p->field_82c.field_4)) p->field_108 |= 0x40;
+    else p->field_108 &= ~0x40;
     YS__OBJ___OVR_pre_exec(p);
 }
 }  // namespace n0018ae30
@@ -212,14 +213,13 @@ void func_0018af98(u8* p) { YS__STDOBJ___OVR_post_exec(p); }
 
 // ---- 0018afb0 gap: YS::NPC vtable slot (0x34eebc) (never written before)
 namespace n0018afb0 {
-struct VO { void** vt; };
-void func_0018afb0(u8* p) asm("func_0018afb0");
-void func_0018afb0(u8* p) {
-    VO* o = *(VO**)(p + 12);
-    ((void (*)(VO*, u8*, f32))o->vt[3])(o, p, 0.0f);
-    *(u32*)(p + 264) |= 0x4000000;
-    *(s32*)(p + 256) = -1;
-    *(s32*)(p + 260) = -1;
+void func_0018afb0(YsNpc* p) asm("func_0018afb0");
+void func_0018afb0(YsNpc* p) {
+    YsNpcVObj* o = p->field_c;
+    ((void (*)(YsNpcVObj*, YsNpc*, f32))o->vt[3])(o, p, 0.0f);
+    p->field_108 |= 0x4000000;
+    p->field_100 = -1;
+    p->field_104 = -1;
 }
 }  // namespace n0018afb0
 
@@ -282,15 +282,15 @@ s32 func_0018b198(void*) asm("func_0018b198");
 void YS__FADE__exec(void*) asm("YS__FADE__exec");
 void func_0016aeb8(void*, f32) asm("func_0016aeb8");
 void YS__LOOKAT__start(void*, void*, s32, f32) asm("YS__LOOKAT__start");
-void func_0018b110(u8* p) asm("func_0018b110");
-void func_0018b110(u8* p) {
+void func_0018b110(YsNpc* p) asm("func_0018b110");
+void func_0018b110(YsNpc* p) {
     if (!func_0018b198(p)) return;
-    YS__FADE__exec(p + 2592);                             
-    func_0016aeb8(p, *(f32*)(p + 2564) + *(f32*)(p + 2568) * *(f32*)(p + 2592));
+    YS__FADE__exec(&p->field_a20);
+    func_0016aeb8(p, p->field_a04 + p->field_a08 * p->field_a20.field_0);
     if (func_0018b198(p)) return;
-    if (*(u8*)(p + 2560)) {
-        YS__LOOKAT__start(p + 1184, p + 2576, 0, 20.0f);
-        *(u8*)(p + 2560) = 0;
+    if (p->field_a00) {
+        YS__LOOKAT__start(p->field_4a0, p->field_a10, 0, 20.0f);
+        p->field_a00 = 0;
     }
 }
 }  // namespace n0018b110
@@ -300,7 +300,7 @@ namespace n0018b198 {
 u32 func_0018b198(u32 a0) asm("_Z13func_0018b198j");
 u32 func_0018b198(u32 a0) {
     u32 r = 1u;
-    if (*(f32*)((u32)a0 + (s32)(2596)) == 0.0f) {
+    if (((YsNpc*)a0)->field_a20.field_4 == 0.0f) {
         r = 0u;
     }
     return (u32)(r & 0xffu);
@@ -314,7 +314,7 @@ u32 func_0018b1b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0018b1b8jjjj");
 u32 func_0018b1b8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r5 = r4;
-    r4 = (u32)((s32)r4 + (2624));
+    r4 = (u32)&((YsNpc*)r4)->rtn_action;
     u32 (*fp_call4_0018c598)(u32, u32, u32, u32) = func_0018c598;
     r2 = fp_call4_0018c598(r4, r5, r6, r7);
     return r2;
@@ -325,7 +325,7 @@ u32 func_0018b1b8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0018b1d8 {
 u32 YS__NPC__talk_eye(u32 a0) asm("_Z17YS__NPC__talk_eyej");
 u32 YS__NPC__talk_eye(u32 a0) {
-    u32 t7 = *(u32*)((u32)a0 + (s32)(2820));
+    u32 t7 = ((YsNpc*)a0)->option_flags[0];
     u32 t6 = (u32)(t7 & 0x0040u);
     t7 = (u32)(t7 & 0x0010u);
     u32 v0;
@@ -343,10 +343,10 @@ L2:
 namespace n0018b200 {
 s32 func_001883d8(u8*, void*) asm("func_001883d8");
 void func_001880b0(u8*, void*) asm("func_001880b0");
-void YS__NPC__before_check(u8* p) asm("YS__NPC__before_check");
-void YS__NPC__before_check(u8* p) {
-    u8* s = p + 768;
-    if (*(u8*)(*(u8**)(p + 8) + 4) == 15) {
+void YS__NPC__before_check(YsNpc* p) asm("YS__NPC__before_check");
+void YS__NPC__before_check(YsNpc* p) {
+    u8* s = p->field_300;
+    if (p->field_8[4] == 15) {
         if (func_001883d8(s, (u8*)"before_check")) func_001880b0(s, (u8*)"before_check");
     }
 }
@@ -364,21 +364,21 @@ void func_0018b270(void) {
 // ---- 0018b288 from src/anon/batch_wcx.cpp
 namespace n0018b288 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
-V4* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
-void func_0016aef0(u8*, V4*) asm("func_0016aef0");
+V4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
+void func_0016aef0(void*, V4*) asm("func_0016aef0");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-void YS__NPC__before_talk(u8* p, V4* v, f32 x) asm("YS__NPC__before_talk");
-void YS__NPC__before_talk(u8* p, V4* v, f32 x)
+void YS__NPC__before_talk(YsNpc* p, V4* v, f32 x) asm("YS__NPC__before_talk");
+void YS__NPC__before_talk(YsNpc* p, V4* v, f32 x)
 {
-    if (!(*(u32*)(p + 2820) & 0x10)) {
+    if (!(p->option_flags[0] & 0x10)) {
         V4 d;
         asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&d), "r"(v), "r"(YS__OBJ__get_pos(p)) : "memory");                          
         func_0016aef0(p, &d);
     }
-    if ((*(u8**)(p + 8))[4] != 15) return;
-    u8* o = *(u8**)(p + 2824);
-    if (o && YS__OBJ__is_exist(o)) YS__MOTION__start_2(*(u8**)(p + 2824) + 320, 50, x, 0.0f);
+    if (p->field_8[4] != 15) return;
+    u8* o = p->field_b08;
+    if (o && YS__OBJ__is_exist(o)) YS__MOTION__start_2(p->field_b08 + 320, 50, x, 0.0f);
 }
 }  // namespace n0018b288
 
@@ -403,9 +403,9 @@ void YS__NPC__after_talk(Q265g* p, f32 x) {
     if (!p->b0) {
         q = (u8*)p + 1184;
         if (YS__LOOKAT__is_exec(q)) func_001b0700(q, 0.0f);                          
-        *(s32*)((u8*)p + 2720) = 4;
-        func_0018c438((u8*)p + 2624);
-        p->f2816 = *(f32*)((u8*)p + 2840) + 60.0f;
+        ((YsNpc*)p)->field_aa0.field_0 = 4;
+        func_0018c438((u8*)&((YsNpc*)p)->rtn_action);
+        p->f2816 = ((YsNpc*)p)->time_param[2] + 60.0f;
     }
     p = (Q265g*)((u8*)p + 768);
     if (func_001883d8((u8*)p, "after_talk")) func_001880b0((u8*)p, "after_talk");
@@ -538,29 +538,29 @@ s32 func_0019b3d0(void*, Q16*) asm("func_0019b3d0");
 void func_0018c438(void*) asm("func_0018c438");
 s32 func_0019b308(void*) asm("func_0019b308");
 void YS__NPC__RTN_ACTION__lot(void*, Q16*, u32, s32, s32, f32, f32) asm("YS__NPC__RTN_ACTION__lot");
-void YS__NPC__check_in_zone(u8* p) asm("YS__NPC__check_in_zone");
-void YS__NPC__check_in_zone(u8* p) {
+void YS__NPC__check_in_zone(YsNpc* p) asm("YS__NPC__check_in_zone");
+void YS__NPC__check_in_zone(YsNpc* p) {
     Q16 pos = *YS__OBJ__get_pos(p);                          
     void* t;
     s32 id;
     ((f32*)&pos)[1] -= 10.0f;
-    t = *(void**)(p + 2072);
+    t = p->field_818;
     if (t == 0) return;
     id = func_0019b3d0(t, &pos);
-    if (id == *(s32*)(p + 2608)) return;
+    if (id == p->field_a30) return;
     {
-        u8* q = p + 2624;
-        if (q[48] == 0) {
+        YsNpcRtnAction* q = &p->rtn_action;
+        if (q->field_30 == 0) {
             func_0018c438(q);
             if (id != 0) {
                 Q16* v = YS__OBJ__get_pos(p);                          
-                void* tt = *(void**)(p + 2072);
+                void* tt = p->field_818;
                 u32 k = *(u16*)(*(u8**)((u8*)tt + 8) + 10);
-                YS__NPC__RTN_ACTION__lot(q, v, k, func_0019b308(tt), id, *(f32*)(p + 2856), *(f32*)(p + 2860));
+                YS__NPC__RTN_ACTION__lot(q, v, k, func_0019b308(tt), id, p->time_param[6], p->time_param[7]);
             }
         }
     }
-    *(s32*)(p + 2608) = id;
+    p->field_a30 = id;
 }
 }  // namespace n0018b7f8
 
@@ -592,11 +592,11 @@ namespace n0018b988 {
 void func_0018b988(u32 a0) asm("_Z13func_0018b988j");
 void func_0018b988(u32 a0) {
     u32 s1 = a0;
-    if (*(u8*)(a0 + 2672) != 0) return;
+    if (((YsNpc*)a0)->rtn_action.field_30 != 0) return;
 
     u32 s2 = func_0018be00(a0, 0);
     if (s2 == 0) return;
-    if ((*(u32*)(s2 + 1416) & 8) == 0) return;
+    if ((((YsNpc*)s2)->field_588 & 8) == 0) return;
 
     u32 s0 = YS__NPC__check_friendship(s1, s2);
     u32 v0 = YS__NPC__check_friendship(s2, s1);
@@ -608,30 +608,30 @@ void func_0018b988(u32 a0) {
 
 // ---- 0018ba28 from src/anon/batch_w77.cpp
 namespace n0018ba28 {
-void func_0018c438(u8*) asm("func_0018c438");
-void func_0018bfa0(u8*, u8*, f32) asm("func_0018bfa0");
-void func_0018ba28(u8* a, u8* b) asm("func_0018ba28");
-void func_0018ba28(u8* a, u8* b)
+void func_0018c438(void*) asm("func_0018c438");
+void func_0018bfa0(void*, void*, f32) asm("func_0018bfa0");
+void func_0018ba28(YsNpc* a, YsNpc* b) asm("func_0018ba28");
+void func_0018ba28(YsNpc* a, YsNpc* b)
 {
-    u8* hi = a;
-    u8* lo = b;
-    if (!(*(f32*)(a + 28) > *(f32*)(b + 28))) {
+    YsNpc* hi = a;
+    YsNpc* lo = b;
+    if (!(a->field_1c > b->field_1c)) {
         hi = b;
         lo = a;
     }
     f32 k = 120.0f;
-    func_0018c438(hi + 2624);
-    *(f32*)(hi + 2704) = k;
-    hi[2673] = 1;
-    *(u32*)(hi + 2628) = 1;
-    *(u8**)(hi + 2636) = lo;
-    hi[2660] = 0;
-    *(u32*)(hi + 2624) = 3;
+    func_0018c438(&hi->rtn_action);
+    hi->rtn_action.field_50 = k;
+    hi->rtn_action.field_31 = 1;
+    hi->rtn_action.field_4 = 1;
+    hi->rtn_action.field_c = (u8*)lo;
+    hi->rtn_action.field_24 = 0;
+    hi->rtn_action.field_0 = 3;
     func_0018bfa0(hi, lo, 200.0f);
-    func_0018c438(lo + 2624);
-    *(f32*)(lo + 2704) = k;
-    lo[2673] = 1;
-    *(u32*)(lo + 2624) = 7;
+    func_0018c438(&lo->rtn_action);
+    lo->rtn_action.field_50 = k;
+    lo->rtn_action.field_31 = 1;
+    lo->rtn_action.field_0 = 7;
 }
 }  // namespace n0018ba28
 
@@ -664,14 +664,14 @@ void func_0018bb70(u32 a0, u32 a1, u32 a2, u32 a3, float f12) {
     u32 s2 = a2;
     u32 s3 = a1;
 
-    func_0018c438(s0 + 2624);
-    *(float*)(s0 + 2704) = f12;
-    *(u8*)(s0 + 2673) = 1;
-    *(u32*)(s0 + 2624) = 5;
-    *(u32*)(s0 + 2636) = s2;
-    *(u32*)(s0 + 2628) = 1;
-    *(u8*)(s0 + 2660) = (u8)s1;
-    *(u32*)(s0 + 2632) = func_0018c528(*(u8*)(s3 + 1));
+    func_0018c438((u32)&((YsNpc*)s0)->rtn_action);
+    ((YsNpc*)s0)->rtn_action.field_50 = f12;
+    ((YsNpc*)s0)->rtn_action.field_31 = 1;
+    ((YsNpc*)s0)->rtn_action.field_0 = 5;
+    ((YsNpc*)s0)->rtn_action.field_c = (u8*)s2;
+    ((YsNpc*)s0)->rtn_action.field_4 = 1;
+    ((YsNpc*)s0)->rtn_action.field_24 = (u8)s1;
+    ((YsNpc*)s0)->rtn_action.field_8 = func_0018c528(*(u8*)(s3 + 1));
 }
 }  // namespace n0018bb70
 
@@ -679,11 +679,11 @@ void func_0018bb70(u32 a0, u32 a1, u32 a2, u32 a3, float f12) {
 namespace n0018bbf8 {
 u32 YS__NPC__get_start_rtn_action(u32, u32, u32, u32) asm("_Z29YS__NPC__get_start_rtn_actionjjjj");
 u32 YS__OBJ__get_pos(void) asm("YS__OBJ__get_pos");
-u32 func_0018c490(u8*, u32) asm("func_0018c490");
-void func_0018c480(u8*, u32) asm("func_0018c480");
+u32 func_0018c490(void*, u32) asm("func_0018c490");
+void func_0018c480(void*, u32) asm("func_0018c480");
 u32 YS__NPC__get_start_rtn_action(u32 a0, u32, u32, u32) {
-    u8* q = (u8*)a0 + 2624;
-    if (q[48]) return 0;
+    YsNpcRtnAction* q = &((YsNpc*)a0)->rtn_action;
+    if (q->field_30) return 0;
     u32 r = func_0018c490(q, YS__OBJ__get_pos());
     if (r) func_0018c480(q, 1);
     return r;
@@ -877,27 +877,27 @@ struct W78St {
 };
 void func_0018c480(W78St*, s32) asm("func_0018c480");
 void func_0018c438(W78St*) asm("func_0018c438");
-void YS__NPC__end_rtn_action(u8* p) asm("YS__NPC__end_rtn_action");
-void YS__NPC__end_rtn_action(u8* p) {
-    W78St* s = (W78St*)(p + 2624);
-    *(W78St*)(p + 2720) = *s;
+void YS__NPC__end_rtn_action(YsNpc* p) asm("YS__NPC__end_rtn_action");
+void YS__NPC__end_rtn_action(YsNpc* p) {
+    W78St* s = (W78St*)&p->rtn_action;
+    *(W78St*)&p->field_aa0 = *s;
     func_0018c480(s, 0);
     func_0018c438(s);
-    s32 m = *(s32*)(p + 2624);
+    s32 m = p->rtn_action.field_0;
     f32 f;
     switch (m) {
-    case 4: f = *(f32*)(p + 2840); break;
-    case 5: f = *(f32*)(p + 2852); break;
-    default: f = *(f32*)(p + 2864); break;
+    case 4: f = p->time_param[2]; break;
+    case 5: f = p->time_param[5]; break;
+    default: f = p->time_param[8]; break;
     }
-    *(f32*)(p + 2816) = f;
+    p->field_b00 = f;
 }
 }  // namespace n0018c150
 
 // ---- 0018c240 from src/anon/batch_w1665.cpp
 namespace n0018c240 {
 u8* YS__NPC__get_rtn_action(u8* p) asm("YS__NPC__get_rtn_action");
-u8* YS__NPC__get_rtn_action(u8* p) { return p + 2624; }
+u8* YS__NPC__get_rtn_action(YsNpc* p) { return (u8*)&p->rtn_action; }
 }  // namespace n0018c240
 
 // ---- 0018c250 from src/yasui/libys/npc.cpp
@@ -992,14 +992,14 @@ void func_0018c420(BD_VALUE* bd) { func_0018c438(bd); }
 
 // ---- 0018c438 (RTN_ACTION clear; store order written rotated to get the retail schedule under -g)
 namespace n0018c438 {
-void func_0018c438(u8* p) asm("_Z13func_0018c438jjjj");
-void func_0018c438(u8* p) {
-    p[48] = 0;
-    *(u32*)(p + 0) = 0;
-    *(u32*)(p + 4) = 0;
-    *(u32*)(p + 12) = 0;
-    *(u32*)(p + 32) = 0;
-    p[49] = 0;
+void func_0018c438(YsNpcRtnAction* p) asm("_Z13func_0018c438jjjj");
+void func_0018c438(YsNpcRtnAction* p) {
+    p->field_30 = 0;
+    p->field_0 = 0;
+    p->field_4 = 0;
+    p->field_c = 0;
+    p->field_20 = 0;
+    p->field_31 = 0;
 }
 }  // namespace n0018c438
 
@@ -1008,8 +1008,8 @@ namespace n0018c458 {
 u32 func_0018c458(u32 a0) asm("_Z13func_0018c458j");
 u32 func_0018c458(u32 a0) {
     u32 v0 = 0u;
-    if (*(u8*)((u32)a0 + (s32)(49)) != 0u) goto L1;
-    if (*(u32*)((u32)a0 + (s32)(32)) == 0u) goto L2;
+    if (((YsNpcRtnAction*)a0)->field_31 != 0u) goto L1;
+    if (((YsNpcRtnAction*)a0)->field_20 == 0) goto L2;
 L1:
     v0 = 1u;
 L2:
@@ -1024,27 +1024,27 @@ void func_0018c480(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a2;
     (void)a3;
     u32 v = a1 & 0x00ffu;
-    *(u8*)((u32)a0 + (48)) = (u8)v;
+    ((YsNpcRtnAction*)a0)->field_30 = (u8)v;
 }
 }  // namespace n0018c480
 
 // ---- 0018c490 from src/anon/batch_w54.cpp
 namespace n0018c490 {
 f32 func_001db510(void*) asm("func_001db510");
-s32 func_0018c490(u8* p) asm("func_0018c490");
-s32 func_0018c490(u8* p) {
+s32 func_0018c490(YsNpcRtnAction* p) asm("func_0018c490");
+s32 func_0018c490(YsNpcRtnAction* p) {
     s32 r = 1;
-    if (!*(u8*)(p + 49)) {
-        void* q = *(void**)(p + 32);
+    if (!p->field_31) {
+        void* q = p->field_20;
         r = 0;
         if (q) {
-            bool lt = *(f32*)(p + 44) < 0.5f;
+            bool lt = p->field_2c < 0.5f;
             f32 v = func_001db510(q);
             r = 1;
             if (lt) {
-                if (!(*(f32*)(p + 40) <= v)) r = 0;
+                if (!(p->field_28 <= v)) r = 0;
             } else {
-                if (!(v <= *(f32*)(p + 40))) r = 0;
+                if (!(v <= p->field_28)) r = 0;
             }
         }
     }
@@ -1073,11 +1073,11 @@ namespace n0018c570 {
 extern f32 D_00349e10 asm("D_00349e10");
 void func_0018c570(u32 a0) asm("_Z13func_0018c570j");
 void func_0018c570(u32 a0) {
-    f32 f1 = *(f32*)((u32)a0 + (s32)(80));
+    f32 f1 = ((YsNpcRtnAction*)a0)->field_50;
     if (0.0f < f1) {
         f32 f0 = *(f32*)((u32)&D_00349e10 + (s32)(0));
         f0 = (f32)(f1 - f0);
-        *(f32*)((u32)a0 + (s32)(80)) = f0;
+        ((YsNpcRtnAction*)a0)->field_50 = f0;
     }
 }
 }  // namespace n0018c570
