@@ -30,7 +30,7 @@ kn__ModelBG__drawCommon:
 	sw	$6,52($29)
 	sw	$7,56($29)
 	sw	$8,60($29)
-	jal	0x10ae90
+	jal	func_0010ae90
 	sw	$9,64($29)
 	sw	$2,68($29)
 	lui	$15,0x1
@@ -103,17 +103,17 @@ kn__ModelBG__drawCommon:
 	lw	$10,80($29)
 	beqz	$10,.L001202f8
 	sltiu	$2,$15,1
-	jal	0x1344f8
+	jal	_Z13func_001344f8jjjj
 	nop
 	sw	$2,96($29)
 	li	$5,1
 	lw	$12,52($29)
 	lw	$4,96($29)
 	lw	$12,36($12)
-	jal	0x109360
+	jal	func_00109360
 	sw	$12,100($29)
 	lw	$4,52($29)
-	jal	0x108730
+	jal	func_00108730
 	lw	$5,96($29)
 	addiu	$15,$2,80
 	beq	$15,$17,.L0011f950
@@ -134,7 +134,7 @@ kn__ModelBG__drawCommon:
 	lui	$7,0x6c04
 	li	$5,4
 	ori	$6,$6,0x101
-	jal	0x133bb8
+	jal	_Z13func_00133bb8jjjj
 	ori	$7,$7,0x400a
 	lw	$14,88($29)
 	beql	$2,$14,.L0011f9a4
@@ -171,11 +171,11 @@ kn__ModelBG__drawCommon:
 	lui	$7,0x6c04
 	li	$5,4
 	ori	$6,$6,0x101
-	jal	0x133bb8
+	jal	_Z13func_00133bb8jjjj
 	ori	$7,$7,0x400a
-	lui	$10,0x37
+	lui	$10,%hi(D_0036a950)
 	addiu	$15,$29,16
-	addiu	$10,$10,-22192
+	addiu	$10,$10,%lo(D_0036a950)
 	lwc1	$f0,0($10)
 	swc1	$f0,28($29)
 	swc1	$f0,16($29)
@@ -216,15 +216,15 @@ kn__ModelBG__drawCommon:
 	lw	$4,96($29)
 	addu	$15,$10,$15
 	sw	$15,104($29)
-	jal	0x109788
+	jal	func_00109788
 	lw	$5,104($29)
 	beqz	$2,.L0011fab4
 	lw	$4,100($29)
-	jal	0x109708
+	jal	func_00109708
 	lw	$4,96($29)
 	lw	$4,100($29)
 .L0011fab4:
-	jal	0x132018
+	jal	func_00132018
 	sw	$0,76($29)
 	lw	$12,72($29)
 	lui	$15,0x3b
@@ -233,7 +233,7 @@ kn__ModelBG__drawCommon:
 	lhu	$7,20($12)
 	move	$8,$2
 	move	$5,$16
-	jal	0x133078
+	jal	func_00133078
 	li	$6,0xf000
 	lw	$13,100($29)
 	lw	$10,12($13)
@@ -281,7 +281,7 @@ kn__ModelBG__drawCommon:
 .L0011fb84:
 	lw	$22,0($23)
 	move	$5,$0
-	jal	0x132d90
+	jal	func_00132d90
 	move	$4,$22
 	move	$4,$22
 	beqz	$2,.L001204d8
@@ -290,23 +290,23 @@ kn__ModelBG__drawCommon:
 	lw	$10,108($29)
 	lw	$16,24($15)
 	addu	$16,$16,$10
-	jal	0x132c98
+	jal	_Z13func_00132c98jjjjjjjj
 	addu	$16,$15,$16
 	move	$18,$2
-	jal	0x132cd0
+	jal	_Z13func_00132cd0jjjjjjjj
 	move	$4,$22
 	move	$17,$2
-	jal	0x132d00
+	jal	_Z13func_00132d00jjjjjjjj
 	move	$4,$22
 	move	$21,$2
-	jal	0x132d30
+	jal	_Z13func_00132d30jjjjjjjj
 	move	$4,$22
 	move	$20,$2
-	jal	0x132d60
+	jal	_Z13func_00132d60jjjjjjjj
 	move	$4,$22
 	move	$19,$2
 	move	$4,$22
-	jal	0x132d90
+	jal	func_00132d90
 	move	$5,$0
 	ld	$6,112($16)
 	lui	$13,0x3f0
@@ -329,7 +329,7 @@ kn__ModelBG__drawCommon:
 	dsra32	$11,$11,0x0
 	move	$8,$21
 	move	$9,$20
-	jal	0x1097e8
+	jal	func_001097e8
 	move	$10,$19
 .L0011fc54:
 	addiu	$30,$30,-1
@@ -349,12 +349,12 @@ kn__ModelBG__drawCommon:
 	li	$21,-1
 	lw	$15,4($14)
 	sw	$0,76($29)
-	jal	0x10aba8
+	jal	func_0010aba8
 	lw	$16,4($15)
 	lw	$15,52($29)
 	move	$4,$2
 	move	$5,$16
-	jal	0x109f58
+	jal	func_00109f58
 	lbu	$6,7($15)
 	sw	$21,32($29)
 	lw	$10,72($29)
@@ -394,7 +394,7 @@ kn__ModelBG__drawCommon:
 .L0011fd2c:
 	move	$5,$0
 	lui	$6,0x1100
-	jal	0x133bb8
+	jal	_Z13func_00133bb8jjjj
 	lui	$7,0x1300
 	xori	$15,$16,0x1
 	sw	$0,28($29)
@@ -438,7 +438,7 @@ kn__ModelBG__drawCommon:
 	addiu	$8,$8,-1
 	move	$5,$0
 	li	$6,2
-	jal	0x132390
+	jal	func_00132390
 	li	$7,-1
 	beqz	$2,.L0011fea8
 	move	$17,$2
@@ -463,7 +463,7 @@ kn__ModelBG__drawCommon:
 	dsrl	$4,$4,0x1a
 	andi	$4,$4,0xf
 	dsll32	$4,$4,0x0
-	jal	0x10aed8
+	jal	func_0010aed8
 	dsra32	$4,$4,0x0
 	ld	$5,128($16)
 	move	$6,$2
@@ -472,14 +472,14 @@ kn__ModelBG__drawCommon:
 	andi	$5,$5,0x3ff
 	dsll32	$5,$5,0x0
 	dsra32	$5,$5,0x0
-	jal	0x1333f8
+	jal	func_001333f8
 	addiu	$5,$5,1
 	sw	$2,24($29)
 	ld	$4,112($16)
 	dsrl	$4,$4,0x1e
 	andi	$4,$4,0xf
 	dsll32	$4,$4,0x0
-	jal	0x10aed8
+	jal	func_0010aed8
 	dsra32	$4,$4,0x0
 	ld	$5,128($16)
 	move	$6,$2
@@ -488,7 +488,7 @@ kn__ModelBG__drawCommon:
 	andi	$5,$5,0x3ff
 	dsll32	$5,$5,0x0
 	dsra32	$5,$5,0x0
-	jal	0x1334a8
+	jal	func_001334a8
 	addiu	$5,$5,1
 	sw	$2,28($29)
 .L0011fea8:
@@ -525,7 +525,7 @@ kn__ModelBG__drawCommon:
 	lw	$4,96($29)
 	lw	$7,20($29)
 	lw	$8,24($29)
-	jal	0x1093c8
+	jal	func_001093c8
 	lw	$9,28($29)
 	lw	$15,16($29)
 	andi	$15,$15,0x20
@@ -546,14 +546,14 @@ kn__ModelBG__drawCommon:
 	dsrl	$4,$4,0x1a
 	andi	$4,$4,0xf
 	dsll32	$4,$4,0x0
-	jal	0x10aed8
+	jal	func_0010aed8
 	dsra32	$4,$4,0x0
 	ld	$4,112($16)
 	move	$18,$2
 	dsrl	$4,$4,0x1e
 	andi	$4,$4,0xf
 	dsll32	$4,$4,0x0
-	jal	0x10aed8
+	jal	func_0010aed8
 	dsra32	$4,$4,0x0
 	ld	$13,128($16)
 	andi	$14,$13,0x3
@@ -583,15 +583,15 @@ kn__ModelBG__drawCommon:
 	addiu	$17,$14,1
 	li	$5,1
 	ori	$6,$6,0x101
-	jal	0x133bb8
+	jal	_Z13func_00133bb8jjjj
 	ori	$7,$7,0x400a
 	bltzl	$16,.L0012046c
 	andi	$15,$16,0x1
 	mtc1	$16,$f1
 	cvt.s.w	$f1,$f1
 .L00120010:
-	lui	$13,0x37
-	addiu	$13,$13,-22192
+	lui	$13,%hi(D_0036a950)
+	addiu	$13,$13,%lo(D_0036a950)
 	lwc1	$f0,0($13)
 	bltz	$18,.L00120450
 	mul.s	$f1,$f1,$f0
@@ -607,8 +607,8 @@ kn__ModelBG__drawCommon:
 	mtc1	$17,$f1
 	cvt.s.w	$f1,$f1
 .L0012004c:
-	lui	$14,0x37
-	addiu	$14,$14,-22192
+	lui	$14,%hi(D_0036a950)
+	addiu	$14,$14,%lo(D_0036a950)
 	lwc1	$f0,0($14)
 	bltz	$20,.L00120418
 	mul.s	$f1,$f1,$f0
@@ -624,16 +624,16 @@ kn__ModelBG__drawCommon:
 	mtc1	$22,$f1
 	cvt.s.w	$f1,$f1
 .L00120088:
-	lui	$15,0x37
-	addiu	$15,$15,-22188
+	lui	$15,%hi(D_0036a954)
+	addiu	$15,$15,%lo(D_0036a954)
 	lwc1	$f0,0($15)
 	bltz	$16,.L001203e0
 	mul.s	$f2,$f1,$f0
 	mtc1	$16,$f1
 	cvt.s.w	$f1,$f1
 .L001200a4:
-	lui	$10,0x37
-	addiu	$10,$10,-22192
+	lui	$10,%hi(D_0036a950)
+	addiu	$10,$10,%lo(D_0036a950)
 	lwc1	$f0,0($10)
 	mul.s	$f0,$f1,$f0
 	bltz	$18,.L001203c4
@@ -650,16 +650,16 @@ kn__ModelBG__drawCommon:
 	mtc1	$23,$f1
 	cvt.s.w	$f1,$f1
 .L001200e4:
-	lui	$12,0x37
-	addiu	$12,$12,-22188
+	lui	$12,%hi(D_0036a954)
+	addiu	$12,$12,%lo(D_0036a954)
 	lwc1	$f0,0($12)
 	bltz	$17,.L0012038c
 	mul.s	$f2,$f1,$f0
 	mtc1	$17,$f1
 	cvt.s.w	$f1,$f1
 .L00120100:
-	lui	$13,0x37
-	addiu	$13,$13,-22192
+	lui	$13,%hi(D_0036a950)
+	addiu	$13,$13,%lo(D_0036a950)
 	lwc1	$f0,0($13)
 	mul.s	$f0,$f1,$f0
 	bltz	$20,.L00120370
@@ -698,7 +698,7 @@ kn__ModelBG__drawCommon:
 	addiu	$15,$15,144
 	addu	$12,$12,$15
 	addu	$18,$10,$12
-	jal	0x109788
+	jal	func_00109788
 	move	$5,$18
 	lhu	$14,4($16)
 	lui	$15,0x3b
@@ -720,19 +720,19 @@ kn__ModelBG__drawCommon:
 	li	$20,1
 	lw	$4,0($16)
 .L001201e0:
-	jal	0x132c98
+	jal	_Z13func_00132c98jjjjjjjj
 	addiu	$17,$17,-1
 	lw	$4,96($29)
 	move	$5,$2
 	move	$6,$0
 	move	$7,$0
-	jal	0x133c60
+	jal	_Z13func_00133c60jjjj
 	move	$8,$0
-	jal	0x132c98
+	jal	_Z13func_00132c98jjjjjjjj
 	lw	$4,0($16)
 	addiu	$16,$16,4
 	move	$5,$2
-	jal	0x1094e0
+	jal	func_001094e0
 	move	$4,$18
 	bgtzl	$17,.L001201e0
 	lw	$4,0($16)
@@ -752,7 +752,7 @@ kn__ModelBG__drawCommon:
 	move	$7,$0
 	move	$8,$0
 	addu	$5,$5,$15
-	jal	0x133c60
+	jal	_Z13func_00133c60jjjj
 	addu	$5,$13,$5
 	lhu	$21,4($16)
 .L00120264:
@@ -770,9 +770,9 @@ kn__ModelBG__drawCommon:
 	dsll32	$5,$5,0x7
 	ori	$5,$5,0x48
 .L00120294:
-	jal	0x108eb8
+	jal	func_00108eb8
 	nop
-	jal	0x109008
+	jal	func_00109008
 	lw	$4,68($29)
 .L001202a4:
 	lw	$10,72($29)
@@ -782,7 +782,7 @@ kn__ModelBG__drawCommon:
 	addu	$15,$19,$10
 	move	$8,$0
 	lw	$5,32($15)
-	jal	0x133c60
+	jal	_Z13func_00133c60jjjj
 	addu	$5,$10,$5
 	lw	$12,72($29)
 	lhu	$13,16($12)
@@ -827,7 +827,7 @@ kn__ModelBG__drawCommon:
 .L00120350:
 	beqzl	$20,.L00120268
 	lw	$14,64($29)
-	jal	0x109690
+	jal	func_00109690
 	lw	$4,96($29)
 	b	.L00120268
 	lw	$14,64($29)

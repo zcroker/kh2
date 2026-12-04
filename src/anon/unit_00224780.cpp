@@ -15,6 +15,20 @@
 #include "tiny_auto80_solver_structs.hpp"
 #include "../sasa/event.hpp"
 #include "../tozawa/menu_sound.hpp"
+extern u8 D_0035da80[] asm("D_0035da80");
+extern u8 D_0035dac4[] asm("D_0035dac4");
+extern u8 D_0035dacc[] asm("D_0035dacc");
+extern u8 D_0035dad0[] asm("D_0035dad0");
+extern u8 D_0035dad4[] asm("D_0035dad4");
+extern u8 D_0035dadc[] asm("D_0035dadc");
+extern u8 D_0035dadd[] asm("D_0035dadd");
+extern u8 D_0035dade[] asm("D_0035dade");
+extern u8 D_0035daec[] asm("D_0035daec");
+extern u8 D_0035daed[] asm("D_0035daed");
+extern u8 D_0035daf0[] asm("D_0035daf0");
+extern u8 D_0035de09[] asm("D_0035de09");
+extern u8 D_0035de18[] asm("D_0035de18");
+extern u8 D_0035de25[] asm("D_0035de25");
 
 // 00224780 (was src/anon/batch_w32.cpp)
 namespace n00224780 {
@@ -56,8 +70,7 @@ u32 func_002247d8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36dad0
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u32*)((u32)b + (-9520)));
+    return (u32)(*(u32*)((u32)&D_0035dad0));
 }
 }  // namespace n002247d8
 
@@ -109,8 +122,7 @@ u32 func_00224860(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36daf4
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u32*)((u32)b + (-9516)));
+    return (u32)(*(u32*)((u32)&D_0035dad4));
 }
 }  // namespace n00224860
 
@@ -167,8 +179,7 @@ namespace n002248c0 {
 /*TARGET 002248c0*/
 void func_002248c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002248c0jjjj");
 void func_002248c0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u32*)((u32)b + (-9524)) = (u32)0;
+    *(u32*)((u32)&D_0035dacc) = (u32)0;
 }
 }  // namespace n002248c0
 
@@ -205,8 +216,7 @@ u32 func_00224910(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36dac4
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u32*)((u32)b + (-9532)));
+    return (u32)(*(u32*)((u32)&D_0035dac4));
 }
 }  // namespace n00224910
 
@@ -215,8 +225,7 @@ namespace n00224920 {
 /*TARGET 00224920*/
 void func_00224920(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00224920jjjj");
 void func_00224920(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u32*)((u32)b + (-9532)) = (u32)a0;
+    *(u32*)((u32)&D_0035dac4) = (u32)a0;
 }
 }  // namespace n00224920
 
@@ -239,8 +248,7 @@ namespace n00224940 {
 /*TARGET 00224940*/
 void func_00224940(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00224940jjjj");
 void func_00224940(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u8*)((u32)b + (-9508)) = (u8)0;
+    *(u8*)((u32)&D_0035dadc) = (u8)0;
 }
 }  // namespace n00224940
 
@@ -265,8 +273,7 @@ u32 func_00224968(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u8*)((u32)b + (-9508)));
+    return (u32)(*(u8*)((u32)&D_0035dadc));
 }
 }  // namespace n00224968
 
@@ -279,8 +286,7 @@ u32 func_00224978(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u32*)((u32)b + (-9504)));
+    return (u32)(*(u32*)((u32)&D_0035dade + 2));
 }
 }  // namespace n00224978
 
@@ -293,8 +299,7 @@ u32 func_00224988(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_byte_36dad5
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u8*)((u32)b + (-9507)));
+    return (u32)(*(u8*)((u32)&D_0035dadd));
 }
 }  // namespace n00224988
 
@@ -321,8 +326,7 @@ namespace n002249a8 {
 /*TARGET 002249a8*/
 void func_002249a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002249a8jjjj");
 void func_002249a8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u32*)((u32)b + (-9536)) = (u32)a0;
+    *(u32*)((u32)&D_0035da80 + 64) = (u32)a0;
 }
 }  // namespace n002249a8
 
@@ -335,8 +339,7 @@ u32 func_002249b8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36dac0
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u32*)((u32)b + (-9536)));
+    return (u32)(*(u32*)((u32)&D_0035da80 + 64));
 }
 }  // namespace n002249b8
 
@@ -359,8 +362,7 @@ namespace n002249d8 {
 /*TARGET 002249d8*/
 void func_002249d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002249d8jjjj");
 void func_002249d8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u8*)((u32)b + (-9506)) = (u8)0;
+    *(u8*)((u32)&D_0035dade) = (u8)0;
 }
 }  // namespace n002249d8
 
@@ -373,8 +375,7 @@ u32 func_002249e8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_byte_36dad6
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u8*)((u32)b + (-9506)));
+    return (u32)(*(u8*)((u32)&D_0035dade));
 }
 }  // namespace n002249e8
 
@@ -458,8 +459,8 @@ u32 func_00224b60(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00224b60jjjj");
 u32 func_00224b60(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
     r14 = (u32)((s32)0u + (1));
-    r15 = (u32)(0x0036u << 16);
-    *(u8*)((u32)r15 + (s32)(-8667)) = (u8)r14;
+    r15 = (u32)&D_0035de25;
+    *(u8*)((u32)r15) = (u8)r14;
     r4 = (u32)(s32)(*(s16*)((u32)r4 + (s32)(4)));
     r2 = func_00224780(r4, r5, r6, r7);
     return sa__MUSICAL_2D__read();
@@ -628,8 +629,7 @@ u32 func_00224e90(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u8*)((u32)b + (-8667)));
+    return (u32)(*(u8*)((u32)&D_0035de25));
 }
 }  // namespace n00224e90
 
@@ -951,8 +951,7 @@ u32 func_00225540(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_byte_36de29
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u8*)((u32)b + (-8695)));
+    return (u32)(*(u8*)((u32)&D_0035de09));
 }
 }  // namespace n00225540
 
@@ -1161,8 +1160,7 @@ namespace n00225a00 {
 /*TARGET 00225a00*/
 void func_00225a00(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00225a00jjjj");
 void func_00225a00(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_byte_e
-    u32 b = (0x0036u << 16);
-    *(u8*)((u32)b + (-9492)) = (u8)0;
+    *(u8*)((u32)&D_0035daec) = (u8)0;
 }
 }  // namespace n00225a00
 
@@ -1185,8 +1183,7 @@ namespace n00225a20 {
 /*TARGET 00225a20*/
 void func_00225a20(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00225a20jjjj");
 void func_00225a20(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u8*)((u32)b + (-9491)) = (u8)0;
+    *(u8*)((u32)&D_0035daed) = (u8)0;
 }
 }  // namespace n00225a20
 
@@ -1387,8 +1384,8 @@ u32 func_00225e28(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00225e28jjjj");
 u32 func_00225e28(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r14 = (u32)((s32)0u + (1));
-    r15 = (u32)(0x0036u << 16);
-    *(u8*)((u32)r15 + (s32)(-8696)) = (u8)r14;
+    r15 = (u32)&D_0035de08;
+    *(u8*)((u32)r15) = (u8)r14;
     return func_001d5a38(r4, r5, r6, r7);
 }
 }  // namespace n00225e28
@@ -1402,8 +1399,7 @@ u32 func_00225e48(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u8*)((u32)b + (-8696)));
+    return (u32)(*(u8*)((u32)&D_0035de08));
 }
 }  // namespace n00225e48
 
@@ -1941,8 +1937,7 @@ namespace n00226968 {
 /*TARGET 00226968*/
 void func_00226968(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00226968jjjj");
 void func_00226968(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u32*)((u32)b + (-8680)) = (u32)0;
+    *(u32*)((u32)&D_0035de18) = (u32)0;
 }
 }  // namespace n00226968
 
@@ -2282,9 +2277,9 @@ namespace sa { // method 00226ed0
 void EVENT_readWaitInit() asm("_ZN2sa5EVENT12readWaitInitEv");
 void EVENT_readWaitInit() {
     u32 r15 = (u32)(0x004cu << 16);
-    u32 r14 = (u32)(0x0036u << 16);
+    u32 r14 = (u32)&D_0035daf0;
     r15 = (u32)(r15 | 0x4b40u);
-    *(u32*)((u32)r14 + (s32)(-9488)) = r15;
+    *(u32*)((u32)r14) = r15;
 }
 }  // sa
 
@@ -2359,8 +2354,8 @@ u32 func_00225298(u32, u32, u32, u32) asm("_Z13func_00225298jjjj");
 u32 func_00226fa8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00226fa8jjjj");
 u32 func_00226fa8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    r15 = (u32)(0x0036u << 16);
-    *(u8*)((u32)r15 + (s32)(-8695)) = (u8)0u;
+    r15 = (u32)&D_0035de09;
+    *(u8*)((u32)r15) = (u8)0u;
     return func_00225298(r4, r5, r6, r7);
 }
 }  // namespace n00226fa8
@@ -2437,8 +2432,7 @@ namespace n00227108 {
 /*TARGET 00227108*/
 void func_00227108(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00227108jjjj");
 void func_00227108(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u32*)((u32)b + (-9460)) = (u32)a0;
+    *(u32*)((u32)&D_0035db00 + 12) = (u32)a0;
 }
 }  // namespace n00227108
 

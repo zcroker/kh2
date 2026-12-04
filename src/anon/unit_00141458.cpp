@@ -995,7 +995,10 @@ void func_00142bf8(u8* p) {
 
 // 0x36aefc: jump table of the switch in the out-of-line inline flag test at 0x31b940
 // (called from 0x141c38). It sits at the end of this file's .rodata.
-extern "C" const u32 D_0036aefc[16] __attribute__((aligned(4))) = {
-    0x0031b9c0, 0x0031b964, 0x0031b978, 0x0031b984, 0x0031b9a8, 0x0031b9b4, 0x0031b9c0, 0x0031b9cc,
-    0x0031b9cc, 0x0031b9cc, 0x0031b9cc, 0x0031b9cc, 0x0031b9cc, 0x0031b9cc, 0x0031b9cc, 0x0031b9d4,
+extern "C" char func_0031b940_code[] asm("func_0031b940");
+#define L(o) (func_0031b940_code + (o))
+extern "C" char* const D_0036aefc[16] __attribute__((aligned(4))) = {
+    L(0x80), L(0x24), L(0x38), L(0x44), L(0x68), L(0x74), L(0x80), L(0x8c),
+    L(0x8c), L(0x8c), L(0x8c), L(0x8c), L(0x8c), L(0x8c), L(0x8c), L(0x94),
 };
+#undef L
