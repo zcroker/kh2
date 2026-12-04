@@ -934,6 +934,9 @@ def ordered_section_lines(sections: list[LinkSection], sizes_elf: Path, grow: tu
         prev_overlap = gap < 0
         # The pads go between the output sections, so each section keeps its own size.
         lines.append(f"  {s.name} {hdr} : {{\n{s.body}  }}\n{extra}")
+    if seq:  # where .ctors starts (the shift test pastes ctors_dtors.ld with `. = __kh2_ordered_end;`)
+        tail = ORDERED_HI - (seq[-1].addr + sizes[seq[-1].name])
+        lines.append(f"  {'. += %d;  /* retail gap */ ' % tail if tail > 0 else ''}__kh2_ordered_end = .;\n")
     lines += [f"  {s.name} 0x{s.addr:08x} : {{\n{s.body}  }}\n" for s in sections if s.name not in seq_names]
     return lines
 

@@ -117,24 +117,42 @@ What still breaks after that, and why:
   starting in 0x10001c-0x37a4b4 follow each other (only the first has an address); retail gaps and
   the grow are `. += N` between the output sections (sizes from `out/linked.tmp.elf`, so it needs a
   full link first). Overlaps (crtend `.init` inside `gcc_crt_init.s`) keep the retail distance.
-- `make shift-test` (`SHIFT_GROW=0x00100228:16`, `SHIFT_SYMS=rel|abs`) links into `out/shift/`:
-  ordered with nothing grown (0 of 1,756 sections moved, 0 broken references), then grown, and runs
-  `tools/refcheck.py`. The full list (kind, object, section, offset, target) is
-  `out/shift/refcheck.tsv`; it is the work list for steps 3-8. The normal build is not touched.
+- `make shift-test` (`SHIFT_GROW=0x00100228:16`, `SHIFT_SYMS=rel|abs`) links into `out/shift/`
+  (with `-Map`): ordered with nothing grown (must be 0 of 1,805 sections moved, 0 broken), then
+  grown, and runs `tools/refcheck.py`. The normal build is not touched. `.ctors`/`.dtors` are pasted
+  from `src/data/ctors_dtors.ld` with their fixed `. =` lines replaced by `__kh2_ordered_end` (the end
+  of the ordered range, written by `link-sections --ordered`), so they follow the ordered sections.
+  Before this (2026-12-04) the shift test did not paste them at all: ld placed them as orphans, which
+  moved 2 sections and broke 1 reference in the ungrown run.
+- `refcheck.py` decides by relocations: the `-Map` file gives each input section's place, the objects
+  give the relocations. A place with a relocation must resolve to the same (section, offset) in both
+  links, else `reloc-broken`. A place without a relocation is `hardcoded` when it holds an address the
+  shift moved: `jal`/`j` in `.text`; `lui` + `addiu`/load/store (`lui` + `ori` is a number, e.g. the VU
+  clip mask 0x0028514a); a data word equal to a relocation target or a function start. Data words
+  equal only to some `D_` label go to `out/shift/refcheck_maybe.tsv` (mostly short pairs and round
+  numbers); the rest are counted as numbers. `out/shift/refcheck.tsv` (hardcoded + reloc-broken, sorted
+  by object) is the work list for step 5. `refcheck.py --values --ld X` is the old value heuristic.
 
-shift-test, unit 0x100228 grown by 16 bytes (1,682 sections move):
+shift-test, unit 0x100228 grown by 16 bytes (1,733 of 1,805 sections move), 2026-12-04:
 
-| kind (refs)            | `SHIFT_SYMS=abs` (before step 1) | relative symbols (after step 1) |
-|------------------------|---------------------------------:|--------------------------------:|
-| `jal` (39,001)         | 20,763                           | 81                              |
-| `j` (4,226)            | 1,994                            | 4                               |
-| `lui` pairs (21,650)   | 991 stale + 21 wrong             | 600 stale + 21 wrong            |
-| data -> code (9,819)   | 343                              | 308 (mostly numbers that look like addresses) |
-| data -> data (1,038)   | 77                               | 70                              |
-| total                  | 24,189 in 614 objects            | 1,084 in 234 objects            |
+| kind                   | old value heuristic | by relocations: hardcoded | reloc-broken | maybe | numbers (not listed) |
+|------------------------|--------------------:|--------------------------:|-------------:|------:|---------------------:|
+| `jal`                  | 41                  | 41                        | 0            | 0     | 3                    |
+| `j`                    | 4                   | 4                         | 0            | 0     | 0                    |
+| `lui` pairs            | 557 stale + 20 wrong | 366                      | 3            | 0     | 1,888                |
+| data -> code           | 292                 | 12                        | 0            | 0     | 283                  |
+| data -> data           | 70                  | 0                         | 0            | 63    | 7                    |
+| total                  | 984 in 235 objects  | 423 + 3 in 137 objects    |              |       |                      |
 
-Top objects after step 1: the data files `data_00372140` (94), `data_00367418` (77), `data_00327400`
-(46), `data_00325bd0` (45), then `asm_0011f7a8.s` (47) and `unit_00224780` (25).
+103,744 relocations checked. The 3 `reloc-broken` are relocations against `D_0037a6e4` (crtend, end of
+`.ctors`) and `D_0037a800` (end of `.dtors`; `unit_0014d298`, `libkernl_00306058`): `.ctors`/`.dtors`
+are not placed sections for `write_symbols_link_ld`, so names inside them stay numbers. The
+branch-likely delay-slot `lui`s (`unit_00141458` 0xc94, `unit_00224780` 0x2c68) and the 0x0028514a
+constants (`unit_00213ea8`, `batch_w3905`) are no longer listed. Top objects: `sdk_asm_00311530` (16),
+`batch_w3958` (15), `batch_w3960`, `asm_001f25d0` (14), `batch_w3957` (12), `unit_00292e60` (11).
+
+Before (old heuristic, relative symbols after step 1): `jal` 81, `j` 4, `lui` 600 stale + 21 wrong,
+data -> code 308, data -> data 70; 1,084 in 234 objects (`SHIFT_SYMS=abs`: 24,189 in 614 objects).
 
 ## Plan
 
@@ -146,7 +164,7 @@ Rule for every step: `make` still prints `MATCHED!` and `cmp kh2.elf SLPM_666.75
 | 2 | **Done 2026-12-04.** Optional ordered mode in `link-sections` (as in `shift_exp.py`): the first section has an address, the rest follow, retail gaps as explicit pads. Add a `make shift-test` that grows one unit by 16 bytes and runs `refcheck`. | 1 day | no |
 | 3 | `.bss` as one moving block: one NOLOAD output section of retail size after the data, names as `ADDR + offset`. Later split it into per-unit `.bss`. | 0.5 day, later split 3+ days | the split: yes, by address range |
 | 4 | crt0 and `$gp`: `_gp`, `_fbss`, `_end`, stack and heap as linker symbols in `sdk_asm_0010001c.s`. Fix the 14 `$28` reads and 8 C pins. | 0.5-1 day | no |
-| 5 | Remove hardcoded addresses: about 1,200 references in 217 objects. `refcheck` gives the exact list per object. One object per job, it must still match. | 3-5 helper-days | yes, very well suited |
+| 5 | Remove hardcoded addresses: 423 hardcoded references in 137 objects (2026-12-04, by relocations). `out/shift/refcheck.tsv` gives the exact list per object. One object per job, it must still match. | 3-5 helper-days | yes, very well suited |
 | 6 | Take the last bytes off SLPM: write the 4 gap functions as asm units, move the 15 function-path functions into units (end `retarget_local_data_refs`), fix the typeinfo `:nocopy` sections. | 1-2 days | yes, small jobs |
 | 7 | `.ctors`/`.dtors`: add the 111 missing entries and keep retail order (list the objects in order in `kh2.ld`). | 1 day | no |
 | 8 | Alignment: record the real alignment of every section. VU/DMA data and `lq` targets need 16. Make the ordered script honour it. Test shifts of 4, 8, 16 and 64 bytes at several places. Also fix the 70 data words that point to data. | 1-2 days | partly (checking ranges) |

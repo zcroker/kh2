@@ -248,19 +248,21 @@ shift-test: $(TARGET)
 
 inner-shift-test:
 	@mkdir -p $(SHIFT_DIR)
+	@sed -e 's/^  \. = 0x0037A4B4;/  . = __kh2_ordered_end;/' -e '/^  \. = 0x0037A6E8;/d' $(CTORS_LD) > $(SHIFT_DIR)/ctors_dtors.ld
 	@set -e; for v in ordered grown; do \
 		if [ $$v = grown ]; then grow="--grow $(SHIFT_GROW)"; else grow=; fi; \
 		python3 $(TOOLS)/build_elf.py link-sections --ordered $$grow $(if $(filter abs,$(SHIFT_SYMS)),--abs-symbols) \
 		    --out $(SHIFT_DIR)/$$v.sections.ld --symbols-out $(SHIFT_DIR)/$$v.symbols.ld; \
 		sed -e '/\/\* @CXX_SECTIONS@ \*\//r $(SHIFT_DIR)/'$$v'.sections.ld' -e '/\/\* @CXX_SECTIONS@ \*\//d' \
+		    -e '/\/\* @CTORS_DTORS@/r $(SHIFT_DIR)/ctors_dtors.ld' -e '/\/\* @CTORS_DTORS@/d' \
 		    -e 's|^INCLUDE out/generated/symbols_link.ld|INCLUDE $(SHIFT_DIR)/'$$v'.symbols.ld|' $(ROOT)/kh2.ld > $(SHIFT_DIR)/$$v.ld; \
-		/opt/ps2/gcc/bin/ee-ld -T $(SHIFT_DIR)/$$v.ld -T $(LINK_RSP) -o $(SHIFT_DIR)/$$v.elf $(SHIFT_LD_FLAGS); \
+		/opt/ps2/gcc/bin/ee-ld -T $(SHIFT_DIR)/$$v.ld -T $(LINK_RSP) -o $(SHIFT_DIR)/$$v.elf -Map $(SHIFT_DIR)/$$v.map $(SHIFT_LD_FLAGS); \
 	done
 	@echo "== ordered, nothing grown (must be: 0 sections moved, 0 broken)"
-	@python3 $(TOOLS)/refcheck.py $(TMP_LINK_ELF) $(SHIFT_DIR)/ordered.elf --top 0 | grep -E "^(sections|broken)"
+	@python3 $(TOOLS)/refcheck.py $(TMP_LINK_ELF) $(SHIFT_DIR)/ordered.elf --map $(SHIFT_DIR)/ordered.map --top 0 | grep -E "^(sections|broken)"
 	@echo "== ordered, $(SHIFT_GROW) grown, symbols: $(SHIFT_SYMS)"
-	@python3 $(TOOLS)/refcheck.py $(TMP_LINK_ELF) $(SHIFT_DIR)/grown.elf --ld $(SHIFT_DIR)/grown.ld --list $(SHIFT_DIR)/refcheck.tsv
-	@echo "full list: $(SHIFT_DIR)/refcheck.tsv"
+	@python3 $(TOOLS)/refcheck.py $(TMP_LINK_ELF) $(SHIFT_DIR)/grown.elf --map $(SHIFT_DIR)/grown.map --list $(SHIFT_DIR)/refcheck.tsv
+	@echo "full list: $(SHIFT_DIR)/refcheck.tsv (unsure data words: refcheck_maybe.tsv; old value mode: refcheck.py --values)"
 
 clean:
 	rm -rf $(OUT)/build
