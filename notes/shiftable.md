@@ -154,6 +154,56 @@ constants (`unit_00213ea8`, `batch_w3905`) are no longer listed. Top objects: `s
 Before (old heuristic, relative symbols after step 1): `jal` 81, `j` 4, `lui` 600 stale + 21 wrong,
 data -> code 308, data -> data 70; 1,084 in 234 objects (`SHIFT_SYMS=abs`: 24,189 in 614 objects).
 
+## Steps 3-4 (done 2026-12-04)
+
+- **.bss is one block.** `link-sections` also writes `out/generated/bss_section.ld`: one NOLOAD output
+  section `.kh2bss` of the retail size (0x37a880-0x1e4c868). The 61 units' `.bss` sections and 4 unit
+  `.data` sections that retail keeps in .bss sit inside it at their offsets (`. = off; KEEP(...)`; ld stops
+  on an overlap or if it gets too big). `kh2.ld` pastes it at `@BSS_SECTION@`, after `.dtors`. In the
+  default build it is at 0x37a880; in ordered mode it follows `.dtors` (`. += 0x18` for the `.reginfo`
+  slot, then `ALIGN(0x80)`; ee-ld refuses `ADDR()` or `& ~` in a section address). normalize skips unit
+  sections inside it (not in the file image).
+- `symbols_link.ld`: every `.bss` name is `ADDR(.kh2bss) + off` (973), `D_0037a6e4` (`__CTOR_END__`) is
+  `ADDR(.ctors) + 0x230`, `D_0037a800` is `_gp`. 62 names stay numbers (overlay 0x1f18000, kernel,
+  hardware, low 0x74xxx).
+- shift-test pastes `out/shift/<v>.bss.ld` too. Because .bss is 128-byte aligned, a 16-byte grow does
+  not move it; use `SHIFT_GROW=...:128` to move .bss.
+- **crt0 and $gp.** `kh2.ld` defines `_gp = ADDR(.dtors) + SIZEOF(.dtors)` (was 0x37a800), `_fbss = _gp +
+  0x18`, `_args = ADDR(.kh2bss)`, `_end = ADDR(.kh2bss) + SIZEOF(.kh2bss)`, and fixed `_stack`,
+  `_stack_size`, `_stack_end`, `_heap`, `_heap_size`, `_heap_end` (top of RAM). `.cxx_bss`'s own markers are
+  now `_cxx_fbss`/`_cxx_end_bss`. `sdk_asm_0010001c.s` has no number left: `%hi/%lo` of those symbols,
+  `func_001002a8` (root thread), `func_00319788`/`func_003197ac` (_init/_fini), `jal`/`j` by name.
+- sifrpc: `sifrpc_002f1b48.c` and `sifrpc_002f1da0.c` are now `-G8` rows like their two siblings; the
+  semaphore is `extern int D_00378ae0` (5 GPREL16 relocations), the `register asm("$28")` variables and
+  the `lw -7456($28)` inline asm are gone. Still matching.
+- **Left:** `unit_002b6678.cpp` (9 fixed `$28` reads, 3 `register asm("$28")` pins: two globals at
+  gp-7464/gp-7460 and the two `.sdata` strings at gp-7480/gp-7472). A real fix needs the unit built `-G8`
+  with its `.sdata` strings placed at 0x378ac8 (cut out of `data_00378a80`), `D_0032b920` declared as an
+  unsized array so it stays `lui`-addressed, and the gas delay-slot problem noted in the file solved. The
+  function path's `.cxx_sdata` stays at fixed 0x382000 (step 6).
+- refcheck: targets in `.kh2bss` are the kinds `lui->bss` / `data->bss`; `.ctors`/`.dtors` input sections
+  are scanned; an address at or just past a section end (`_gp`, `_fbss`, `_end`) counts as that section.
+  The 3 `reloc-broken` of steps 1-2 (`D_0037a6e4`, `D_0037a800`) are gone.
+
+shift-test after steps 3-4 (by relocations: hardcoded / reloc-broken; maybe and numbers as listed by
+refcheck). Ordered with nothing grown: 0 of 1,741 sections moved, 0 broken, every time.
+
+| kind       | 0x100228 +16 | 0x100228 +128 | 0x367418 (data) +16 | 0x367418 +128 |
+|------------|-------------:|--------------:|--------------------:|--------------:|
+| `jal`      | 29 / 0       | 29 / 0        | 0 / 0               | 0 / 0         |
+| `j`        | 3 / 0        | 3 / 0         | 0 / 0               | 0 / 0         |
+| `lui` pair | 233 / 0      | 233 / 0       | 63 / 0              | 63 / 0        |
+| `lui->bss` | 0 / 0        | 139 / 0       | 0 / 0               | 139 / 0       |
+| data->code | 11 / 0       | 11 / 0        | 0 / 0               | 0 / 0         |
+| data->data | 0 / 0 (63 maybe) | 0 / 0 (63 maybe) | 0 / 0 (11 maybe) | 0 / 0 (11 maybe) |
+| data->bss  | 0            | 0 (1,314 numbers) | 0               | 0 (1,314 numbers) |
+| total      | 276 in 88 objects | 415 in 129 objects | 63 in 11 objects | 202 in 61 objects |
+
+The +128 grows are the first test where .bss moves: 139 `lui` pairs into .bss are hardcoded (step 5
+work, listed in `out/shift/refcheck.tsv`). The 1,314 data words that look like .bss addresses have no
+relocation and are not relocation targets or symbols, so refcheck counts them as numbers; most are
+probably real pointers in the gen_data `.word` files and need a check (step 8).
+
 ## Plan
 
 Rule for every step: `make` still prints `MATCHED!` and `cmp kh2.elf SLPM_666.75` is silent.
@@ -162,8 +212,8 @@ Rule for every step: `make` still prints `MATCHED!` and `cmp kh2.elf SLPM_666.75
 |---|------|--------|-------------------|
 | 1 | **Done 2026-12-04.** `write_symbols_ld`: write every name inside a placed section as `ADDR(section) + offset`, INCLUDE at the end of the script. | 0.5 day | no (one tool) |
 | 2 | **Done 2026-12-04.** Optional ordered mode in `link-sections` (as in `shift_exp.py`): the first section has an address, the rest follow, retail gaps as explicit pads. Add a `make shift-test` that grows one unit by 16 bytes and runs `refcheck`. | 1 day | no |
-| 3 | `.bss` as one moving block: one NOLOAD output section of retail size after the data, names as `ADDR + offset`. Later split it into per-unit `.bss`. | 0.5 day, later split 3+ days | the split: yes, by address range |
-| 4 | crt0 and `$gp`: `_gp`, `_fbss`, `_end`, stack and heap as linker symbols in `sdk_asm_0010001c.s`. Fix the 14 `$28` reads and 8 C pins. | 0.5-1 day | no |
+| 3 | **Done 2026-12-04** (one block; the split is open). `.bss` as one moving block: one NOLOAD output section of retail size after the data, names as `ADDR + offset`. Later split it into per-unit `.bss`. | 0.5 day, later split 3+ days | the split: yes, by address range |
+| 4 | **Done 2026-12-04** except `unit_002b6678.cpp`. crt0 and `$gp`: `_gp`, `_fbss`, `_end`, stack and heap as linker symbols in `sdk_asm_0010001c.s`. Fix the 14 `$28` reads and 8 C pins. | 0.5-1 day | no |
 | 5 | Remove hardcoded addresses: 423 hardcoded references in 137 objects (2026-12-04, by relocations). `out/shift/refcheck.tsv` gives the exact list per object. One object per job, it must still match. | 3-5 helper-days | yes, very well suited |
 | 6 | Take the last bytes off SLPM: write the 4 gap functions as asm units, move the 15 function-path functions into units (end `retarget_local_data_refs`), fix the typeinfo `:nocopy` sections. | 1-2 days | yes, small jobs |
 | 7 | `.ctors`/`.dtors`: add the 111 missing entries and keep retail order (list the objects in order in `kh2.ld`). | 1 day | no |

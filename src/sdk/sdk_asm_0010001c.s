@@ -1,5 +1,8 @@
 # Third-party code notice: this file is a routine from Sony Computer Entertainment's PlayStation 2
 # Runtime Library that the game links. It is kept as assembly; it is not covered by this project's MIT License.
+# crt0 (_start): every address is a symbol. _gp, _fbss, _end, _args, _stack(_size/_end) and
+# _heap(_size/_end) come from kh2.ld (_gp/_fbss/_args/_end follow .dtors and .kh2bss when code or data
+# grows); func_001002a8 is the root thread, func_00319788/func_003197ac are _init/_fini.
 	.set noreorder
 	.set noat
 	.set nomacro
@@ -78,69 +81,69 @@ func_0010001c:
 	adda.s	$f0,$f1
 	sync.p
 	ctc1	$0,$31
-	lui	$2,0x1fe
-	lui	$3,0x200
-	addiu	$2,$2,0
-	addiu	$3,$3,0
-	jal	0x100228
+	lui	$2,%hi(_stack)
+	lui	$3,%hi(_stack_end)
+	addiu	$2,$2,%lo(_stack)
+	addiu	$3,$3,%lo(_stack_end)
+	jal	func_00100228
 	nop
-	lui	$2,0x1fc
-	lui	$3,0x1fe
-	addiu	$2,$2,0
-	addiu	$3,$3,0
-	jal	0x100228
+	lui	$2,%hi(_heap)
+	lui	$3,%hi(_heap_end)
+	addiu	$2,$2,%lo(_heap)
+	addiu	$3,$3,%lo(_heap_end)
+	jal	func_00100228
 	nop
-	lui	$2,0x38
-	lui	$3,0x1e5
-	addiu	$2,$2,-22504
-	addiu	$3,$3,-14232
-	jal	0x100228
+	lui	$2,%hi(_fbss)
+	lui	$3,%hi(_end)
+	addiu	$2,$2,%lo(_fbss)
+	addiu	$3,$3,%lo(_end)
+	jal	func_00100228
 	nop
-	lui	$4,0x38
-	lui	$5,0x1fe
-	lui	$6,0x2
-	lui	$7,0x38
-	lui	$8,0x10
-	addiu	$4,$4,-22528
-	addiu	$5,$5,0
-	addiu	$6,$6,0
-	addiu	$7,$7,-22400
-	addiu	$8,$8,680
+	lui	$4,%hi(_gp)
+	lui	$5,%hi(_stack)
+	lui	$6,%hi(_stack_size)
+	lui	$7,%hi(_args)
+	lui	$8,%hi(func_001002a8)
+	addiu	$4,$4,%lo(_gp)
+	addiu	$5,$5,%lo(_stack)
+	addiu	$6,$6,%lo(_stack_size)
+	addiu	$7,$7,%lo(_args)
+	addiu	$8,$8,%lo(func_001002a8)
 	move	$28,$4
 	li	$3,60
 	syscall
 	move	$29,$2
-	lui	$4,0x1fc
-	lui	$5,0x2
-	addiu	$4,$4,0
-	addiu	$5,$5,0
+	lui	$4,%hi(_heap)
+	lui	$5,%hi(_heap_size)
+	addiu	$4,$4,%lo(_heap)
+	addiu	$5,$5,%lo(_heap_size)
 	li	$3,61
 	syscall
-	jal	0x30f068
+	jal	func_0030f068
 	nop
-	jal	0x3058a0
+	jal	FlushCache
 	move	$4,$0
-	lui	$16,0x32
-	addiu	$16,$16,-26744
+	lui	$16,%hi(func_00319788)
+	addiu	$16,$16,%lo(func_00319788)
 	beqz	$16,.L001001f0
 	nop
 	jalr	$16
 	nop
 .L001001f0:
-	lui	$4,0x32
-	addiu	$4,$4,-26708
+	lui	$4,%hi(func_003197ac)
+	addiu	$4,$4,%lo(func_003197ac)
 	beqz	$4,.L00100208
 	nop
-	jal	0x2fd188
+	jal	func_002fd188
 	nop
 .L00100208:
 	ei
-	lui	$2,0x38
-	addiu	$2,$2,-22400
+	lui	$2,%hi(_args)
+	addiu	$2,$2,%lo(_args)
 	lw	$4,0($2)
-	jal	0x101d68
+	jal	func_00101d68
 	addiu	$5,$2,4
-	j	0x2fd348
+	j	func_002fd348
 	move	$4,$2
 	.end func_0010001c
 	.size func_0010001c, 524

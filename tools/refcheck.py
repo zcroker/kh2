@@ -16,6 +16,8 @@ objects' relocations (the grown link's -Map file says where each input section w
                            VU clip mask 0x0028514a
                 data       a word in a non-.text input section that equals a symbol address of BASE
                            (4-aligned if it points into code)
+  Targets in .kh2bss (the game's .bss, one moving block) count as lui->bss / data->bss; .ctors/.dtors
+  are scanned as data; an address just past a section (_gp, _fbss, _end) counts as that section.
   numbers     no relocation and not address-like by the rules above (short pairs, GS packets,
               microcode, strings, constants): counted, not listed.
 
@@ -38,7 +40,9 @@ CODE_RE = re.compile(r"\.kh2(unit|cxx)_[0-9a-f]{8}")
 PAIR_OPS = {0x09, 0x0D, 0x20, 0x21, 0x23, 0x24, 0x25, 0x27, 0x28, 0x29, 0x2B, 0x31, 0x39, 0x37, 0x3F, 0x1E, 0x1F}
 LO_ADDR, HI_ADDR = 0x100000, 0x1F20000
 R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16 = 2, 4, 5, 6
-KINDS = ("jal", "j", "lui-pair", "data->code", "data->data")
+KINDS = ("jal", "j", "lui-pair", "lui->bss", "data->code", "data->data", "data->bss")
+# .kh2bss: the game's .bss as one NOLOAD block (link-sections); .ctors/.dtors: the constructor tables.
+BSS_SEC, TABLE_SECS = ".kh2bss", (".ctors", ".dtors")
 
 
 def elf_headers(d: bytes):
@@ -66,12 +70,19 @@ def load(path: str):
                         funcs.add(value)
     order = sorted((v[0], v[1], k) for k, v in secs.items())
     starts = [x[0] for x in order]
+    big = [x for x in order if x[1] - x[0] >= 0x100000]
 
     def where(a: int):
         i = bisect.bisect_right(starts, a) - 1
         for j in range(i, max(i - 4, -1), -1):  # nested sections: innermost first
             if order[j][0] <= a < order[j][1]:
                 return order[j][2], a - order[j][0]
+        for s0, s1, name in big:  # .kh2bss holds the function path's .cxx_* sections (fixed addresses)
+            if s0 <= a <= s1:  # (a == s1: _end)
+                return name, a - s0
+        if i >= 0 and a < order[i][1] + 0x80:
+            # Just past a section: _gp/_fbss after .dtors, _end at the end of .kh2bss.
+            return order[i][2], a - order[i][0]
         return "ABS", a
 
     return d, secs, where, funcs, syms
@@ -193,7 +204,7 @@ def run_relocs(args, bd, bsecs, wb, bfuncs, bsyms, gd, gsecs, wg):
     targets, cands, maybe = set(), [], []  # addresses some relocation points to; data words to decide at the end
     for outsec, insec, obj, gaddr, size in parse_map(args.map):
         if (outsec not in bsecs or outsec not in gsecs or bsecs[outsec][3] == 8
-                or not PLACED_RE.fullmatch(outsec) or size < 4):
+                or not (PLACED_RE.fullmatch(outsec) or outsec in TABLE_SECS) or size < 4):
             continue
         b0, g0 = bsecs[outsec][0], gsecs[outsec][0]
         o0 = gaddr - g0  # input section offset inside the output section (grown link)
@@ -206,6 +217,8 @@ def run_relocs(args, bd, bsecs, wb, bfuncs, bsyms, gd, gsecs, wg):
 
         def note(kind, tag, o, ab, ag):
             x, y = wb(ab), wg(ag)
+            if x[0] == BSS_SEC and kind in ("lui-pair", "data->data"):
+                kind = "lui->bss" if kind == "lui-pair" else "data->bss"
             if tag == "reloc":
                 targets.add(ab)
                 if x == y:
@@ -268,14 +281,14 @@ def run_relocs(args, bd, bsecs, wb, bfuncs, bsyms, gd, gsecs, wg):
             elif (b0 + o0 + o) % 4 == 0 and LO_ADDR <= w < HI_ADDR:
                 t = wb(w)[0]
                 code = bool(CODE_RE.fullmatch(t))
-                if not (code or PLACED_RE.fullmatch(t)) or wb(w) == wg(gw(o)):
+                if not (code or PLACED_RE.fullmatch(t) or t in TABLE_SECS or t == BSS_SEC) or wb(w) == wg(gw(o)):
                     continue
                 cands.append((code, obj, outsec, o0 + o, w, gw(o)))
 
     # A data word without a relocation is an address when it is one some relocation also points to,
     # or the start of a function (4-aligned for code).
     for code, obj, outsec, off, w, v in cands:
-        kind = "data->code" if code else "data->data"
+        kind = "data->code" if code else "data->bss" if wb(w)[0] == BSS_SEC else "data->data"
         if (w in targets or w in bfuncs) and (not code or w % 4 == 0):
             x = wb(w)
             hard[(kind, "hardcoded")] += 1

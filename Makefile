@@ -90,12 +90,14 @@ $(BUILD_INPUTS_STAMP): FORCE $(TOOLS)/build_elf.py
 
 regen-layout: $(GEN)/objects.mk
 
-$(TMP_LD): $(ROOT)/kh2.ld $(CTORS_LD) $(GEN)/cxx_sections.ld
+$(TMP_LD): $(ROOT)/kh2.ld $(CTORS_LD) $(GEN)/cxx_sections.ld $(GEN)/bss_section.ld
 	@mkdir -p $(GEN)
 	@sed -e '/\/\* @CXX_SECTIONS@ \*\//r $(GEN)/cxx_sections.ld' \
 	     -e '/\/\* @CXX_SECTIONS@ \*\//d' \
 	     -e '/\/\* @CTORS_DTORS@/r $(CTORS_LD)' \
-	     -e '/\/\* @CTORS_DTORS@/d' $(ROOT)/kh2.ld > $@
+	     -e '/\/\* @CTORS_DTORS@/d' \
+	     -e '/\/\* @BSS_SECTION@/r $(GEN)/bss_section.ld' \
+	     -e '/\/\* @BSS_SECTION@/d' $(ROOT)/kh2.ld > $@
 
 $(TARGET): $(SLPM) $(BOUNDARIES) $(ROOT)/linked_units.tsv $(ROOT)/data_units.tsv $(GEN)/objects.mk $(GEN)/layout_status.tsv $(GEN)/symbols.ld $(ROOT)/functions.tsv $(ROOT)/kh2.ld $(CTORS_LD) \
            $(TOOLS)/build_elf.py $(TOOLS)/common.py $(BUILD_INPUTS_STAMP)
@@ -113,7 +115,9 @@ inner-all: $(GEN)/objects.mk $(ORDERED_OBJS)
 		sed -e '/\/\* @CXX_SECTIONS@ \*\//r $(GEN)/cxx_sections.ld' \
 		    -e '/\/\* @CXX_SECTIONS@ \*\//d' \
 		    -e '/\/\* @CTORS_DTORS@/r $(CTORS_LD)' \
-		    -e '/\/\* @CTORS_DTORS@/d' $(ROOT)/kh2.ld > $(TMP_LD); \
+		    -e '/\/\* @CTORS_DTORS@/d' \
+		    -e '/\/\* @BSS_SECTION@/r $(GEN)/bss_section.ld' \
+		    -e '/\/\* @BSS_SECTION@/d' $(ROOT)/kh2.ld > $(TMP_LD); \
 		/opt/ps2/gcc/bin/ee-ld --no-check-sections -T $(TMP_LD) -T $(LINK_RSP) -o $(TMP_LINK_ELF) -L/opt/ps2/gcc/lib/gcc-lib/ee/3.2-ee-040921 -lgcc; \
 		python3 $(TOOLS)/build_elf.py normalize --linked-elf $(TMP_LINK_ELF) --out-elf $(TARGET); \
 	fi
@@ -252,9 +256,10 @@ inner-shift-test:
 	@set -e; for v in ordered grown; do \
 		if [ $$v = grown ]; then grow="--grow $(SHIFT_GROW)"; else grow=; fi; \
 		python3 $(TOOLS)/build_elf.py link-sections --ordered $$grow $(if $(filter abs,$(SHIFT_SYMS)),--abs-symbols) \
-		    --out $(SHIFT_DIR)/$$v.sections.ld --symbols-out $(SHIFT_DIR)/$$v.symbols.ld; \
+		    --out $(SHIFT_DIR)/$$v.sections.ld --symbols-out $(SHIFT_DIR)/$$v.symbols.ld --bss-out $(SHIFT_DIR)/$$v.bss.ld; \
 		sed -e '/\/\* @CXX_SECTIONS@ \*\//r $(SHIFT_DIR)/'$$v'.sections.ld' -e '/\/\* @CXX_SECTIONS@ \*\//d' \
 		    -e '/\/\* @CTORS_DTORS@/r $(SHIFT_DIR)/ctors_dtors.ld' -e '/\/\* @CTORS_DTORS@/d' \
+		    -e '/\/\* @BSS_SECTION@/r $(SHIFT_DIR)/'$$v'.bss.ld' -e '/\/\* @BSS_SECTION@/d' \
 		    -e 's|^INCLUDE out/generated/symbols_link.ld|INCLUDE $(SHIFT_DIR)/'$$v'.symbols.ld|' $(ROOT)/kh2.ld > $(SHIFT_DIR)/$$v.ld; \
 		/opt/ps2/gcc/bin/ee-ld -T $(SHIFT_DIR)/$$v.ld -T $(LINK_RSP) -o $(SHIFT_DIR)/$$v.elf -Map $(SHIFT_DIR)/$$v.map $(SHIFT_LD_FLAGS); \
 	done
