@@ -220,8 +220,8 @@ extern u8 D_0035eb98[];
 extern u8* D_00347f80;
 void func_002c1750(u8*);
 void func_00239870(u8*);
-void func_0023c098(u8*);  // set_vtbl_36eae8_then_call
-void func_002369f0(u8*);  // set_vtbl_36eac8_then_call
+void YI__LAYOUT__dtor(u8*);  // set_vtbl_36eae8_then_call
+void YI__IMAGE_FREEZE__dtor(u8*);  // set_vtbl_36eac8_then_call
 
 
 void func_002ca320(u8* o);  // 0x2ca320: moved to src/anon/unit_002ca0e0.cpp
@@ -262,7 +262,7 @@ void func_0031da48(u8* o);  // 0x0031da48: definition moved into src/anon/unit_0
 
 extern u8 D_00350bb0[];
 extern u8 D_0034e8a8[];
-void func_00239848(u8*);  // set_vtbl_36eb28_then_call
+void YI__SEQUENCE__dtor_base(u8*);  // set_vtbl_36eb28_then_call
 void func_001ac5b8(u8*);
 void func_00105110(u8*);
 

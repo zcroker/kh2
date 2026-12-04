@@ -196,7 +196,7 @@ struct S239 {
     u8 pad2[308 - 188];
     f32 x, y, z;
 };
-void func_00239eb8(S239* p, f32 v);  // 0x00239eb8: definition moved into src/anon/unit_00239988.cpp
+void YI__SEQUENCE__SetScaleXAxis(S239* p, f32 v);  // 0x00239eb8: definition moved into src/anon/unit_00239988.cpp
 
 // --- 0023fcd0
 // Pops the top entry of a stack and makes its first word current.

@@ -56,8 +56,8 @@ extern u8 D_00347f98[];
 extern u8 D_0035eb98[];
 void CACHE_BUFF_Free(void*) asm("_ZN2YS10CACHE_BUFF4FreeEPv");
 void SEQUENCE_dtor(u8*) asm("_ZN2YI8SEQUENCED1Ev");
-void func_0023c098(u8*);  // set_vtbl_36eae8_then_call
-void func_002369f0(u8*);  // set_vtbl_36eac8_then_call
+void YI__LAYOUT__dtor(u8*);  // set_vtbl_36eae8_then_call
+void YI__IMAGE_FREEZE__dtor(u8*);  // set_vtbl_36eac8_then_call
 typedef void (*VF12)(u8*);
 void func_002c1200(u8* p);  // 0x002c1200: definition moved into src/anon/unit_002c10e0.cpp
 

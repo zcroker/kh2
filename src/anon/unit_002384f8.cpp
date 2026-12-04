@@ -873,11 +873,11 @@ void func_00239700(S239* p) {
 // 00239848 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00239848 {
 u32 func_00237238(u32, u32, u32, u32) asm("_Z13func_00237238jjjj");
-u32 func_00239848(u32, u32, u32, u32) asm("_Z13func_00239848jjjj");
+u32 YI__SEQUENCE__dtor_base(u32, u32, u32, u32) asm("_Z23YI__SEQUENCE__dtor_basejjjj");
 extern u8 D_0035eaf8 asm("D_0035eaf8");
 /*TARGET 00239848*/
-u32 func_00239848(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00239848jjjj");
-u32 func_00239848(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eb28_then_call
+u32 YI__SEQUENCE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YI__SEQUENCE__dtor_basejjjj");
+u32 YI__SEQUENCE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eb28_then_call
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_0035eaf8;
     *(u32*)((u32)r4 + (s32)(0)) = r15;

@@ -1411,17 +1411,17 @@ void func_003259a0(u8* o) {
 namespace n00325aa0 {
 extern u8 D_003637e0[] asm("D_003637e0");
 extern u8 D_00363880[] asm("D_00363880");
-void func_0023c098(void*) asm("func_0023c098");
+void YI__LAYOUT__dtor(void*) asm("YI__LAYOUT__dtor");
 // set_vtbl_36eae8_then_call
-void func_002369f0(void*) asm("func_002369f0");
+void YI__IMAGE_FREEZE__dtor(void*) asm("YI__IMAGE_FREEZE__dtor");
 /*TARGET 00325aa0*/
 // set_vtbl_36eac8_then_call
 void func_00325aa0(u8* p) asm("func_00325aa0");
 // set_vtbl_36eac8_then_call
 void func_00325aa0(u8* p) {
     *(void**)p = D_00363880;
-    func_0023c098(p + 64);  // set_vtbl_36eae8_then_call
-    func_002369f0(p + 40);  // set_vtbl_36eac8_then_call
+    YI__LAYOUT__dtor(p + 64);  // set_vtbl_36eae8_then_call
+    YI__IMAGE_FREEZE__dtor(p + 40);  // set_vtbl_36eac8_then_call
     *(void**)p = D_003637e0;
 }
 }  // namespace n00325aa0
@@ -1432,15 +1432,15 @@ void func_00106420(void*) asm("func_00106420");
 // big_obj_dtor
 extern void* D_00363880[] asm("D_00363880");
 extern void* D_003637e0[] asm("D_003637e0");
-void func_0023c098(void*) asm("func_0023c098");
+void YI__LAYOUT__dtor(void*) asm("YI__LAYOUT__dtor");
 // set_vtbl_36eae8_then_call
-void func_002369f0(void*) asm("func_002369f0");
+void YI__IMAGE_FREEZE__dtor(void*) asm("YI__IMAGE_FREEZE__dtor");
 /*TARGET 00325ae8*/
 void func_00325ae8(void** p) asm("func_00325ae8");
 void func_00325ae8(void** p) {
     *p = D_00363880;
-    func_0023c098((u8*)p + 64);  // set_vtbl_36eae8_then_call
-    func_002369f0((u8*)p + 40);  // set_vtbl_36eac8_then_call
+    YI__LAYOUT__dtor((u8*)p + 64);  // set_vtbl_36eae8_then_call
+    YI__IMAGE_FREEZE__dtor((u8*)p + 40);  // set_vtbl_36eac8_then_call
     *p = D_003637e0;
     func_00106420(p);
 }

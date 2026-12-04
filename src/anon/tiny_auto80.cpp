@@ -598,27 +598,27 @@ u32 sa__MUSICAL_INPUT__updateGauge(u32, u32, u32, u32);
 u32 sa__EVENT__getLayoutFileName(u32, u32, u32, u32);
 u32 func_002344c0(u32, u32, u32, u32);
 u32 YI__MCARD__EntryInfoRoot(u32, u32, u32, u32);
-u32 func_00234670(u32, u32, u32, u32);
-u32 func_002346a0(u32, u32, u32, u32);
+u32 YI__MCARD__EntryMakeFile(u32, u32, u32, u32);
+u32 YI__MCARD__EntryDelete(u32, u32, u32, u32);
 u32 func_002361d0(u32, u32, u32, u32);
 u32 YI__IMAGE__Init(u32, u32, u32, u32);
 u32 func_00236560(u32, u32, u32, u32);
 u32 YI__IMAGE__InitLoadImage(u32, u32, u32, u32);  // obj_dispatch_bitfield64
-u32 func_002369f0(u32, u32, u32, u32);  // set_vtbl_36eac8_then_call
+u32 YI__IMAGE_FREEZE__dtor(u32, u32, u32, u32);  // set_vtbl_36eac8_then_call
 u32 func_00236c38(u32, u32, u32, u32);
 u32 func_00237238(u32, u32, u32, u32);
 u32 func_00239700(u32, u32, u32, u32);
-u32 func_00239848(u32, u32, u32, u32);  // set_vtbl_36eb28_then_call
+u32 YI__SEQUENCE__dtor_base(u32, u32, u32, u32);  // set_vtbl_36eb28_then_call
 u32 func_00239870(u32, u32, u32, u32);
 u32 YI__SEQUENCE__Init(u32, u32, u32, u32);
-u32 func_00239bf8(u32, u32, u32, u32);
+u32 YI__SEQUENCE__SetNumber(u32, u32, u32, u32);
 u32 func_00239d30(u32, u32, u32, u32);
 u32 func_0023a918(u32, u32, u32, u32);
 u32 func_0023aa18(u32, u32, u32, u32);
 u32 func_0023aa38(u32, u32, u32, u32);
 u32 YI__SEQUENCE__Control(u32, u32, u32, u32);
 u32 YI__SEQUENCE__Draw(u32, u32, u32, u32);
-u32 func_0023c098(u32, u32, u32, u32);  // set_vtbl_36eae8_then_call
+u32 YI__LAYOUT__dtor(u32, u32, u32, u32);  // set_vtbl_36eae8_then_call
 u32 func_0023c300(u32, u32, u32, u32);
 u32 func_0023c598(u32, u32, u32, u32);
 u32 YI__LAYOUT__ChangeNumber(u32, u32, u32, u32);
@@ -631,7 +631,7 @@ u32 func_0023edb0(u32, u32, u32, u32);
 void func_0023ee68(u32, u32, u32, u32);
 u32 Tz__Layout__setNextNum(u32, u32, u32, u32);
 u32 func_0023f7e0(u32, u32, u32, u32);
-u32 func_0023f820(u32, u32, u32, u32);
+u32 Tz__LayFile__dtor_base(u32, u32, u32, u32);
 u32 func_0023f848(u32, u32, u32, u32);
 void Tz__LayFile__Init(u32, u32, u32, u32);
 u32 func_0023f8c8(u32, u32, u32, u32);
@@ -643,7 +643,7 @@ u32 func_0023fc08(u32, u32, u32, u32);
 u32 Tz__MCard__MakeFname(u32, u32, u32, u32);
 u32 func_00240be0(u32, u32, u32, u32);
 u32 Tz__MCard__SetFileInfo(u32, u32, u32, u32);
-u32 func_00242088(u32, u32, u32, u32);
+u32 Tz__McSys__randomize_buffer(u32, u32, u32, u32);
 u32 Tz__Crc__MakeTable(u32, u32, u32, u32);
 u32 func_00242408(u32, u32, u32, u32);  // set_global_crc_m1
 u32 func_00242418(u32, u32, u32, u32);  // crc_byte_update

@@ -296,7 +296,7 @@ extern void* D_00350ab0[];
 extern void* D_00350bb0[];
 extern void* D_0034e8a8[];
 void func_00239870(void*);
-void func_00239848(void*);  // set_vtbl_36eb28_then_call
+void YI__SEQUENCE__dtor_base(void*);  // set_vtbl_36eb28_then_call
 void func_001ac5b8(void*);
 void func_0031fc78(u8* p);  // 0x0031fc78: definition moved into src/anon/unit_0031f2f8.cpp
 

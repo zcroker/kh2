@@ -45,7 +45,7 @@ u32 func_001bb4a0(void);
 u8* func_001bbcb0(void);
 u32 func_00321cb0(void*, void*);
 void ryj__PAX__ensure(void*);
-u32 func_0022b688(u32);
+u32 sa__MUSICAL_TARGET__create(u32);
 void dk__Sprite3D__setPos(u32, Q16*);  // vec_copy_at416_if_diff
 void func_002251c8(u32);
 u32 func_001058e8(void);
@@ -64,8 +64,8 @@ void func_00106420(void*);
 u8 func_002cea28(void*);
 void func_0016c2b0(Q16*, u32);
 s32 func_002ffd00(void*, u32, u32);  // fprintf_stream_va
-void func_0023c098(void*);  // set_vtbl_36eae8_then_call
-void func_002369f0(void*);  // set_vtbl_36eac8_then_call
+void YI__LAYOUT__dtor(void*);  // set_vtbl_36eae8_then_call
+void YI__IMAGE_FREEZE__dtor(void*);  // set_vtbl_36eac8_then_call
 void func_0023ee68(void*);
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);

@@ -42,8 +42,8 @@ struct Z2c10e0 { u32 vt; u8 pad[20]; u8 m24[24]; u8 m48[112]; u32 f160; };
 struct O2c10e0 { u32 vt; u8 pad[24]; Z2c10e0 z; X2c10e0 y; u8 p2[368]; E2c10e0 b[3]; X2c10e0 x; u8 p3[368]; E2c10e0 a[2]; u8 p4[188 - 188]; };
 extern struct O2c10e0* D_00361a90 asm("D_00361a90");
 void func_00170950(u32) asm("func_00170950");
-void func_0023c098(u8*) asm("func_0023c098");
-void func_002369f0(u8*) asm("func_002369f0");
+void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
+void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 void func_002c10e0(O2c10e0* o) asm("func_002c10e0");
 void func_002c10e0(O2c10e0* o)
 {
@@ -68,8 +68,8 @@ void func_002c10e0(O2c10e0* o)
     func_00239870(o->y.y);
     o->y.vt = (u32)D_00347f98_2c10e0;
     o->z.vt = (u32)D_0035eb98_2c10e0;
-    func_0023c098(o->z.m48);
-    func_002369f0(o->z.m24);
+    YI__LAYOUT__dtor(o->z.m48);
+    YI__IMAGE_FREEZE__dtor(o->z.m24);
     o->z.vt = (u32)D_00347f98_2c10e0;
     o->vt = (u32)D_00347f98_2c10e0;
 }
@@ -84,8 +84,8 @@ extern u8 D_00347f98[] asm("D_00347f98");
 extern u8 D_0035eb98[] asm("D_0035eb98");
 void CACHE_BUFF_Free(void*) asm("_ZN2YS10CACHE_BUFF4FreeEPv");
 void SEQUENCE_dtor(u8*) asm("_ZN2YI8SEQUENCED1Ev");
-void func_0023c098(u8*) asm("func_0023c098");
-void func_002369f0(u8*) asm("func_002369f0");
+void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
+void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 typedef void (*VF12)(u8*);
 void func_002c1200(u8* p) asm("func_002c1200");
 void func_002c1200(u8* p) {
@@ -118,8 +118,8 @@ void func_002c1200(u8* p) {
     SEQUENCE_dtor(p + 216);
     *(u8**)(p + 192) = D_00347f98;
     *(u8**)(p + 28) = D_0035eb98;
-    func_0023c098(p + 76);
-    func_002369f0(p + 52);
+    YI__LAYOUT__dtor(p + 76);
+    YI__IMAGE_FREEZE__dtor(p + 52);
     *(u8**)(p + 28) = D_00347f98;
     *(u8**)(p + 0) = D_00347f98;
 }
@@ -135,8 +135,8 @@ extern u8 D_0035eb98[] asm("D_0035eb98");
 extern void* D_00347f80 asm("D_00347f80");
 void func_00170950(u32) asm("func_00170950");
 void func_00239870(u8*) asm("func_00239870");
-void func_0023c098(u8*) asm("func_0023c098");
-void func_002369f0(u8*) asm("func_002369f0");
+void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
+void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 typedef void (*VF265)(u8*);
 typedef void (*VF265b)(u8*, u8*);
 void func_002c1320(u8* p) asm("func_002c1320");
@@ -171,8 +171,8 @@ void func_002c1320(u8* p) {
     func_00239870(p + 216);
     *(void**)(p + 192) = D_00347f98;
     *(void**)(p + 28) = D_0035eb98;
-    func_0023c098(p + 76);
-    func_002369f0(p + 52);
+    YI__LAYOUT__dtor(p + 76);
+    YI__IMAGE_FREEZE__dtor(p + 52);
     *(void**)(p + 28) = D_00347f98;
     *(void**)p = D_00347f98;
     {

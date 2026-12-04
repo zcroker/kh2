@@ -168,7 +168,7 @@ void sa__MUSICAL__setSuccessNg(void);  // 0x002247e8: definition moved into src/
 
 // --- 00227a28
 extern u8* D_0035dcf0;
-u8* func_00227a28(void);  // 0x00227a28: definition moved into src/anon/unit_00224780.cpp
+u8* sa__EVENT__get_free_read_wk(void);  // 0x00227a28: definition moved into src/anon/unit_00224780.cpp
 
 // --- 0022be28
 void func_00226e60(u32);

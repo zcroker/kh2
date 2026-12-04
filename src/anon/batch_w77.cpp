@@ -390,7 +390,7 @@ extern "C" {
 struct Ent { u32 type; s32 state; u8 pad[24]; char name[16]; char sub[16]; u8 pad2[20]; };
 extern Ent* D_0035dcf0;
 s32 strcmp(const char*, const char*);  // strcmp
-Ent* func_00227b00(const char* name, u32 type, const char* sub);  // 0x00227b00: definition moved into src/anon/unit_00224780.cpp
+Ent* sa__EVENT__get_read_wk_by_name_sub(const char* name, u32 type, const char* sub);  // 0x00227b00: definition moved into src/anon/unit_00224780.cpp
 }
 }
 

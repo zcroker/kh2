@@ -1219,9 +1219,9 @@ extern u16 D_00373d70[3] asm("D_00373d70");
 extern u8* D_0035f1fc asm("D_0035f1fc");
 /*TARGET 00276088*/
 /* Picks the previous/next entries of a 3-slot ring (index from mode a) out of the u16 table D_00373d70. */
-void func_00276088(s32 a, s32* l, s32* r) asm("func_00276088");
+void Tz__Jiminy__GetMainFrameLRMess(s32 a, s32* l, s32* r) asm("Tz__Jiminy__GetMainFrameLRMess");
 /* Picks the previous/next entries of a 3-slot ring (index from mode a) out of the u16 table D_00373d70. */
-void func_00276088(s32 a, s32* l, s32* r) {
+void Tz__Jiminy__GetMainFrameLRMess(s32 a, s32* l, s32* r) {
     s32 next, prev, c;
     u16* T;
     s32 i = 0;
@@ -1262,14 +1262,14 @@ done:;
 
 // 00276150 (was src/anon/batch_w76.cpp)
 namespace n00276150 {
-void func_00276088(u32, s32*, s32*) asm("func_00276088");
+void Tz__Jiminy__GetMainFrameLRMess(u32, s32*, s32*) asm("Tz__Jiminy__GetMainFrameLRMess");
 extern u16 D_00373d70[3] asm("D_00373d70");
 /*TARGET 00276150*/
-void func_00276150(u32 a, s32* out0, s32* out1) asm("func_00276150");
-void func_00276150(u32 a, s32* out0, s32* out1)
+void Tz__Jiminy__GetMainFrameLRMode(u32 a, s32* out0, s32* out1) asm("Tz__Jiminy__GetMainFrameLRMode");
+void Tz__Jiminy__GetMainFrameLRMode(u32 a, s32* out0, s32* out1)
 {
     s32 v0, v1;
-    func_00276088(a, &v0, &v1);
+    Tz__Jiminy__GetMainFrameLRMess(a, &v0, &v1);
     for (s32 k = 0; k < 2; k++) {
         s32 x;
         if (k == 0) x = v0; else x = v1;

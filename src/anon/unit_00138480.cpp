@@ -274,7 +274,7 @@ struct Obj3 {
 };
 s32 func_00139d78(void*) asm("func_00139d78");
 s32 func_00239d10(void*) asm("func_00239d10");
-void func_00239eb8(Anm3*, f32) asm("func_00239eb8");
+void YI__SEQUENCE__SetScaleXAxis(Anm3*, f32) asm("YI__SEQUENCE__SetScaleXAxis");
 s32 func_00239d30(Anm3*, s32) asm("func_00239d30");
 void func_00138c10(Obj3*, s32) asm("func_00138c10");
 void func_00139570(Obj3*) asm("func_00139570");
@@ -295,7 +295,7 @@ fin:
     return;
 update:
     Anm3* a = &p->anm;
-    func_00239eb8(a, p->speed);
+    YI__SEQUENCE__SetScaleXAxis(a, p->speed);
     YI__SEQUENCE__Control((u8*)a);
     if (p->dirty) p->dirty = 0;
     if ((u8)func_00239d30(a, a->cur)) return;
@@ -476,10 +476,10 @@ void Sprite::getSeqActiveXYAddOffset(s32& x, s32& y) { using namespace ::n00138c
 
 // ---- 00138d30 from src/anon/tiny_wrappers_more.cpp
 namespace n00138d30 {
-u32 func_00239df0(u32, u32, u32, u32) asm("_Z13func_00239df0jjjj");
+u32 YI__SEQUENCE__SetZRotate(u32, u32, u32, u32) asm("_Z24YI__SEQUENCE__SetZRotatejjjj");
 u32 func_00138d30(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00138d30jjjj");
 u32 func_00138d30(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00239df0(((u32)(a0) + 24u), a1, a2, a3);
+    return YI__SEQUENCE__SetZRotate(((u32)(a0) + 24u), a1, a2, a3);
 }
 }  // namespace n00138d30
 

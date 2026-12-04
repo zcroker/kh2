@@ -45,7 +45,7 @@ u32 YS__JIGSAW__is_get(u32, u32, u32, u32);
 extern "C" u32 func_00228378(u32, u32, u32, u32) asm("_ZN2sa5EVENT16isSceneEventExecEv");
 u32 func_00236c38(u32, u32, u32, u32);
 u32 func_00237238(u32, u32, u32, u32);
-u32 func_00239848(u32, u32, u32, u32);  // set_vtbl_36eb28_then_call
+u32 YI__SEQUENCE__dtor_base(u32, u32, u32, u32);  // set_vtbl_36eb28_then_call
 u32 func_0023aa98(u32, u32, u32, u32);
 u32 func_0023c300(u32, u32, u32, u32);
 u32 func_0023f8c8(u32, u32, u32, u32);
@@ -55,7 +55,7 @@ u32 func_00252098(u32, u32, u32, u32);
 u32 func_00257780(u32, u32, u32, u32);
 u32 func_00257910(u32, u32, u32, u32);
 u32 func_00281340(u32, u32, u32, u32);
-u32 func_00287760(u32, u32, u32, u32);
+u32 Tz__Mg2DTron__dtor(u32, u32, u32, u32);
 u32 func_002908f0(u32, u32, u32, u32);
 u32 transfer_is_busy(u32, u32, u32, u32);
 u32 func_002cea28(u32, u32, u32, u32);
@@ -480,21 +480,21 @@ u32 func_00225260(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00225260: definition mo
 
 u32 func_00232328(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00232328: definition moved into src/anon/unit_00231500.cpp
 
-u32 func_002369c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002369c8: definition moved into src/anon/unit_00236180.cpp
+u32 YI__IMAGE_FREEZE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002369c8: definition moved into src/anon/unit_00236180.cpp
 
-u32 func_002369f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002369f0: definition moved into src/anon/unit_00236180.cpp
+u32 YI__IMAGE_FREEZE__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002369f0: definition moved into src/anon/unit_00236180.cpp
 
-u32 func_00239848(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00239848: definition moved into src/anon/unit_002384f8.cpp
+u32 YI__SEQUENCE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00239848: definition moved into src/anon/unit_002384f8.cpp
 
 u32 func_00239870(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00239870: definition moved into src/anon/unit_002384f8.cpp
 
-u32 func_0023c070(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023c070: definition moved into src/anon/unit_0023bc58.cpp
+u32 YI__LAYOUT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023c070: definition moved into src/anon/unit_0023bc58.cpp
 
-u32 func_0023c098(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023c098: definition moved into src/anon/unit_0023bc58.cpp
+u32 YI__LAYOUT__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023c098: definition moved into src/anon/unit_0023bc58.cpp
 
 void func_0023f618(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f618: definition moved into src/anon/unit_0023f5b8.cpp
 
-u32 func_0023f820(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f820: definition moved into src/anon/unit_0023f5b8.cpp
+u32 Tz__LayFile__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f820: definition moved into src/anon/unit_0023f5b8.cpp
 
 u32 func_0023f848(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f848: definition moved into src/anon/unit_0023f5b8.cpp
 
@@ -547,7 +547,7 @@ u32 func_00290740(u32 a0, u32 a1, u32 a2, u32 a3);  // 00290740: moved to src/an
 
 u32 func_00290820(u32 a0, u32 a1, u32 a2, u32 a3);  // 00290820: moved to src/anon/unit_0028f1e0.cpp
 
-u32 func_00290848(u32 a0, u32 a1, u32 a2, u32 a3);  // 00290848: moved to src/anon/unit_0028f1e0.cpp
+u32 Tz__MenuFile__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 00290848: moved to src/anon/unit_0028f1e0.cpp
 
 
 u32 func_002a4390(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002a4390: definition moved into src/anon/unit_002a40c8.cpp

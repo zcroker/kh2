@@ -615,8 +615,8 @@ extern u8  D_0035eb84 asm("D_0035eb84");
 extern u32 D_0035eb88 asm("D_0035eb88");
 extern u32 D_0035eb8c asm("D_0035eb8c");
 /*TARGET 0023ede8*/
-void func_0023ede8() asm("_Z13func_0023ede8v");
-void func_0023ede8() {
+void Tz__Layout__End() asm("_Z15Tz__Layout__Endv");
+void Tz__Layout__End() {
     u32 t7 = D_0035eb84;
     u32 t6 = t7 - 1;
     t7 = (u32)((s32)(t7 << 24) >> 24);
@@ -709,7 +709,7 @@ void Tz__Layout__SetImageCache(T_0023ef50* a0) {  // list_enable_all
 namespace n0023efb8 {
 void Tz__Layout__update(u8*) asm("Tz__Layout__update");
 void YI__LAYOUT__Control(u8*) asm("YI__LAYOUT__Control");
-s32 func_0023c900(u8*) asm("func_0023c900");
+s32 YI__LAYOUT__isPlaying(u8*) asm("YI__LAYOUT__isPlaying");
 void func_0023f108(u8*) asm("func_0023f108");
 typedef void (*VFn)(u8*);
 /*TARGET 0023efb8*/
@@ -720,7 +720,7 @@ void func_0023efb8(u8* p)
     u8* q = p + 48;
     YI__LAYOUT__Control(q);
     if (p[148]) p[148] = 0;
-    if (func_0023c900(q)) return;
+    if (YI__LAYOUT__isPlaying(q)) return;
     if (*(s32*)(p + 144) != -1) {
         func_0023f108(p);
         Tz__Layout__update(p);

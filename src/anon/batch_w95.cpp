@@ -163,7 +163,7 @@ void func_001396b0(u8*);
 void func_0031a260(u8*, u32);
 void func_00138c40(u8*, u32, u32);
 void YI__SEQUENCE__Init(u8*, u32, u32);
-void func_00239bf8(u8*, u32);
+void YI__SEQUENCE__SetNumber(u8*, u32);
 void dk__GET_MUNNY__initNumber(u8*);
 u32 func_0023aa78(u8*);
 void dk__INFO_BASE__create(u8*, u32, u32, u32, u32, u32);
@@ -405,7 +405,7 @@ void Tz__ChgWeapon__Update(void);  // 0x00293520: definition moved into src/anon
 extern u32 D_0035f200;
 s32 func_00289380(u32);
 s32 func_00287cd0(void);
-void func_00296b08(void);
+void Tz__JmReport__UpdateLoad(void);
 s32 func_00289310(u32);
 s32 func_00276398(void);  // state_is_150
 void Tz__Jiminy__SetParentSeqNum(u32, u32);

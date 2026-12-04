@@ -347,10 +347,10 @@ u8 func_0023f848(void*) asm("func_0023f848");
 /*TARGET 00287720*/
 // 00242368: moved to src/tozawa/crc.cpp (linked unit)
 
-s32 func_00287720(u8* p) asm("func_00287720");
+s32 Tz__Mg2DTron__dtor_base(u8* p) asm("Tz__Mg2DTron__dtor_base");
 // 00242368: moved to src/tozawa/crc.cpp (linked unit)
 
-s32 func_00287720(u8* p) {
+s32 Tz__Mg2DTron__dtor_base(u8* p) {
     Tz__Mg2DTron__Leave(p);
     void** o = *(void***)p;
     (*(void (**)(void*))(*(u8**)o + 20))(o);
@@ -364,8 +364,8 @@ typedef void (*VFn)(void*);
 void Tz__Mg2DTron__Leave(void*) asm("Tz__Mg2DTron__Leave");
 u8 func_0023f848(void*) asm("func_0023f848");
 /*TARGET 00287760*/
-u8 func_00287760(u8* p) asm("func_00287760");
-u8 func_00287760(u8* p) {
+u8 Tz__Mg2DTron__dtor(u8* p) asm("Tz__Mg2DTron__dtor");
+u8 Tz__Mg2DTron__dtor(u8* p) {
     Tz__Mg2DTron__Leave(p);
     void** o = *(void***)p;
     (*(VFn*)((*(u8**)o) + 20))(o);
@@ -494,7 +494,7 @@ namespace n00287a28 {
 s32 func_001991a8(u32, u32) asm("func_001991a8");
 /* ---- 00287a28 ---- */
 void func_0028c4f8(void) asm("func_0028c4f8");
-void func_0023ede8(void) asm("func_0023ede8");
+void Tz__Layout__End(void) asm("Tz__Layout__End");
 void func_00288b78(void) asm("func_00288b78");
 void func_0023ed38(void) asm("func_0023ed38");
 void func_00287c20(void) asm("func_00287c20");
@@ -511,7 +511,7 @@ extern void* D_0035f2e8 asm("D_0035f2e8");
 void Tz__MenuBase__Exit(void) asm("Tz__MenuBase__Exit");
 void Tz__MenuBase__Exit(void) {
     func_0028c4f8();
-    func_0023ede8();
+    Tz__Layout__End();
     func_00288b78();
     func_0023ed38();
     D_0035f2ec = -1;

@@ -250,7 +250,7 @@ union HeapRef { u8* p; u32 w; };
 extern HeapRef D_00347f80;
 extern u8 D_00347e60[];
 void func_00239700(void*);
-void func_0028dfe8(void*);  // obj_ctor_36f440
+void Tz__MultiSeq__MultiSeq(void*);  // obj_ctor_36f440
 void func_00258d58(u32, u32, u32);
 typedef u8* (*AllocFn)(void*, u32, u32);
 static inline u8* HeapAlloc(u32 n) { VObj* al = *(VObj**)(D_00347f80.p + 20); return ((AllocFn)al->vt[0])(al, n, 0); }

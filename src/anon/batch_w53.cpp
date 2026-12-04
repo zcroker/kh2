@@ -91,7 +91,7 @@ void func_0017f540(u8*, u32, f32, f32);
 void YS__ACTION_GLIDEHOVER___control(u8*, u8*);
 void func_001c6320(void);
 void sa__MUSICAL__setSuccess(s32);
-void func_0022afe8(s32);
+void sa__MUSICAL_INPUT__GoodScore(s32);
 s32 func_001319d8(s32, f32);
 s32 func_00105c30(void);
 u32 func_002891e8(u32);
@@ -99,7 +99,7 @@ s32 func_00252110(u32);
 void func_0028dac8(u32, s32);
 s32 func_00287bc0(void);
 u32 func_00139d78(u8*);
-void func_00239bf8(u32, u32);
+void YI__SEQUENCE__SetNumber(u32, u32);
 u32 func_001708f8(u32, s32);
 void Tz__MenuFile__buildData(u8*, u32, u32);
 u32 func_002cab58(u32);
@@ -163,7 +163,7 @@ void YS__ACTION_GLIDEHOVER__control(u8* a, u8* b);  // 0x001c3aa0: definition mo
 // VU0 vector scale (v * 30) into p+64.
 void func_001c6400(u8* p, Q16* v);  // 0x001c6400: definition moved into src/anon/unit_001c5b90.cpp
 
-void func_0022afa0(s32 a);  // 0022afa0: moved to src/sasa/musical_input.cpp (linked unit)
+void sa__MUSICAL_INPUT__ExcellentScore(s32 a);  // 0022afa0: moved to src/sasa/musical_input.cpp (linked unit)
 
 void YI__IMAGE__ClutGray(u8* p, f32 x);  // 0x002368e8: definition moved into src/anon/unit_00236180.cpp
 

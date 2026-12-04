@@ -282,7 +282,7 @@ struct VObjP81 { VFnP81* vt; };
 extern u8* D_00347f80;
 extern u8 D_00347e60[];
 void func_00239700(u8*);
-void func_0028dfe8(u8*);  // obj_ctor_36f440
+void Tz__MultiSeq__MultiSeq(u8*);  // obj_ctor_36f440
 void func_00258d40(u32, u32);
 void func_0028fb88(u8** o, u32 a, u32 b, u16* c);  // 0028fb88: moved to src/anon/unit_0028f1e0.cpp
 

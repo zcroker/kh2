@@ -2229,7 +2229,7 @@ u32 func_0022bbc8();
 
 u32 func_00225e48(...);
 
-u32 func_00226bd0(u32);
+u32 sa__EVENT__event_end_sub(u32);
 
 u32 func_00228240();
 
@@ -2596,7 +2596,7 @@ u32 Tz__McSys__isGameClearKH2(u32 a0);
 
 void func_002efb60(u32 a0);
 
-void func_00242258(u32 a0);
+void Tz__McSys__randomize_tail(u32 a0);
 
 void func_002efa88(u32 a0);
 
@@ -3529,7 +3529,7 @@ u32 func_0027db58(void);
 void func_0027dbd8(void);
 
 
-u32 func_00290610(u32);
+u32 Tz__HelpGra__HelpGra(u32);
 
 void func_0014acd8(void);
 
@@ -3704,7 +3704,7 @@ extern u32 D_0035f31c;
 
 void func_0028c4f8(void);
 
-void func_0023ede8(void);
+void Tz__Layout__End(void);
 
 void func_00288b78(void);
 
@@ -4378,9 +4378,9 @@ void func_002be720();
 
 extern u8 D_00361898;
 
-void func_0023c098(void*);
+void YI__LAYOUT__dtor(void*);
 
-void func_002369f0(void*);
+void YI__IMAGE_FREEZE__dtor(void*);
 
 extern u8 D_003619a8;
 

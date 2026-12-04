@@ -29,7 +29,7 @@ s32 YS__OBJ__is_exist(void*);
 void* YS__ATTACK__Each(void*);
 s32 func_001a15d0(s32);
 s32 func_001a1540(s32);
-void func_00239bf8(void*, s32);
+void YI__SEQUENCE__SetNumber(void*, s32);
 void func_001abb78(void*, s32);
 void func_001ad280(void*);
 void YS__SELECTOR__SetPauseMode(s32);  // copy_record_block_to_table
@@ -79,8 +79,8 @@ extern void* D_00363748;
 extern void* D_00347f98[];
 extern void* D_00347f80;
 extern u8 D_0035eb98[];
-void func_0023c098(void*);  // set_vtbl_36eae8_then_call
-void func_002369f0(void*);  // set_vtbl_36eac8_then_call
+void YI__LAYOUT__dtor(void*);  // set_vtbl_36eae8_then_call
+void YI__IMAGE_FREEZE__dtor(void*);  // set_vtbl_36eac8_then_call
 extern u8 D_0034ee08[];
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);

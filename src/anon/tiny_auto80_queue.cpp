@@ -53,7 +53,7 @@ u32 func_00276638(u32);
 u32 func_002cff98(u32);
 extern "C" u32 func_00138c10(...);
 extern "C" u32 func_0023f7e0(...);
-extern "C" u32 func_00239848(...);  // set_vtbl_36eb28_then_call
+extern "C" u32 YI__SEQUENCE__dtor_base(...);  // set_vtbl_36eb28_then_call
 extern "C" u32 func_00239870(...);
 extern "C" u32 func_00246840(...);
 extern "C" u32 func_00294000(...) asm("_ZN2Tz6JmInfo7GetDataEi");
@@ -448,8 +448,8 @@ extern "C" void sa__MUSICAL_GAUGE3__calcCursorPos(...);
 extern "C" s32 func_0022ab80(...);
 extern "C" u32 func_002325f0(...);
 extern "C" void YI__MCARD__EntryInfoRoot(...);
-extern "C" void func_00234670(...);
-extern "C" void func_002346a0(...);
+extern "C" void YI__MCARD__EntryMakeFile(...);
+extern "C" void YI__MCARD__EntryDelete(...);
 extern "C" void YI__SEQUENCE__Init(...);
 extern "C" s32 YI__SEQUENCE__GetAllFrame(...);  // find_entry_in_group
 extern "C" u32 YI__LAYOUT__GetAllFrame(...);
@@ -1424,10 +1424,10 @@ extern "C" u32 Tz__Mg2DTron__Mg2DTron(...);
 extern "C" u32 Tz__Mg2DTron__Mg2DTron(...);
 
 
-extern "C" u32 func_00287760(...);
+extern "C" u32 Tz__Mg2DTron__dtor(...);
 
 
-extern "C" u32 func_00287760(...);
+extern "C" u32 Tz__Mg2DTron__dtor(...);
 
 
 void YS__MISSION2D__disable(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001d1878: definition moved into src/anon/unit_001d14e0.cpp
@@ -1623,9 +1623,9 @@ extern "C" u32 func_00237238(...);
 extern u8 D_0035eaf8;
 
 
-extern "C" u32 func_00239c68(...);
+extern "C" u32 YI__SEQUENCE__ChangeNumber(...);
 
-void func_00239bf8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00239bf8: definition moved into src/anon/unit_00239988.cpp
+void YI__SEQUENCE__SetNumber(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00239bf8: definition moved into src/anon/unit_00239988.cpp
 
 extern "C" u32 func_00236cc0(...);
 
@@ -2027,7 +2027,7 @@ u32 duplicate_unplaced_0028b788(u32 a0) {
     return ((u32(*)(u32))func_0028b870)(r4);
 }
 
-extern "C" u32 func_0023f820(...);
+extern "C" u32 Tz__LayFile__dtor_base(...);
 extern "C" u32 func_0028b8a0(...);
 extern u8 D_0035f3a0;
 
@@ -2039,13 +2039,13 @@ u32 duplicate_unplaced_0028b7f8(u32 a0) {
     u32 (*fp_call4_0028b8a0)(u32) = (u32(*)(u32))func_0028b8a0;
     r2 = fp_call4_0028b8a0(r4);
     r4 = r16;
-    u32 (*fp_call4_0023f820)(u32) = (u32(*)(u32))func_0023f820;
+    u32 (*fp_call4_0023f820)(u32) = (u32(*)(u32))Tz__LayFile__dtor_base;
     r2 = fp_call4_0023f820(r4);
     return r2;
 }
 
 extern "C" u32 func_00106420(...);
-extern "C" u32 func_0023f820(...);
+extern "C" u32 Tz__LayFile__dtor_base(...);
 extern "C" u32 func_0028b8a0(...);
 extern u8 D_0035f3a0;
 
@@ -2056,7 +2056,7 @@ u32 duplicate_unplaced_0028b830(u32 a0) {
     r16 = r4;
     r2 = ((u32(*)(u32))func_0028b8a0)(r4);
     r4 = r16;
-    r2 = ((u32(*)(u32))func_0023f820)(r4);
+    r2 = ((u32(*)(u32))Tz__LayFile__dtor_base)(r4);
     r4 = r16;
     return ((u32(*)(u32))func_00106420)(r4);
 }
@@ -3842,8 +3842,8 @@ extern "C" u32 func_0031cd50(...);
 extern u8 D_00347e40;
 
 
-extern "C" u32 func_002369f0(...);  // set_vtbl_36eac8_then_call
-extern "C" u32 func_0023c098(...);  // set_vtbl_36eae8_then_call
+extern "C" u32 YI__IMAGE_FREEZE__dtor(...);  // set_vtbl_36eac8_then_call
+extern "C" u32 YI__LAYOUT__dtor(...);  // set_vtbl_36eae8_then_call
 extern u8 D_00347f98;
 extern u8 D_0035eb98;
 
@@ -3853,16 +3853,16 @@ u32 duplicate_unplaced_0031cd90(u32 a0) {
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (48));
-    r2 = ((u32(*)(u32))func_0023c098)(r4);
+    r2 = ((u32(*)(u32))YI__LAYOUT__dtor)(r4);
     r4 = (u32)((s32)r16 + (24));
-    r2 = ((u32(*)(u32))func_002369f0)(r4);
+    r2 = ((u32(*)(u32))YI__IMAGE_FREEZE__dtor)(r4);
     r15 = (u32)&D_00347f98;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
-extern "C" u32 func_002369f0(...);  // set_vtbl_36eac8_then_call
-extern "C" u32 func_0023c098(...);  // set_vtbl_36eae8_then_call
+extern "C" u32 YI__IMAGE_FREEZE__dtor(...);  // set_vtbl_36eac8_then_call
+extern "C" u32 YI__LAYOUT__dtor(...);  // set_vtbl_36eae8_then_call
 extern "C" u32 func_0023ee68(...);
 extern u8 D_00347f98;
 extern u8 D_0035eb98;
@@ -3873,17 +3873,17 @@ u32 duplicate_unplaced_0031cdd8(u32 a0) {
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (48));
-    r2 = ((u32(*)(u32))func_0023c098)(r4);
+    r2 = ((u32(*)(u32))YI__LAYOUT__dtor)(r4);
     r4 = (u32)((s32)r16 + (24));
-    r2 = ((u32(*)(u32))func_002369f0)(r4);
+    r2 = ((u32(*)(u32))YI__IMAGE_FREEZE__dtor)(r4);
     r15 = (u32)&D_00347f98;
     r4 = r16;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return ((u32(*)(u32))func_0023ee68)(r4);
 }
 
-extern "C" u32 func_002369f0(...);  // set_vtbl_36eac8_then_call
-extern "C" u32 func_0023c098(...);  // set_vtbl_36eae8_then_call
+extern "C" u32 YI__IMAGE_FREEZE__dtor(...);  // set_vtbl_36eac8_then_call
+extern "C" u32 YI__LAYOUT__dtor(...);  // set_vtbl_36eae8_then_call
 extern "C" u32 func_0023ee68(...);
 extern u8 D_00347f98;
 extern u8 D_0035eb98;
@@ -3894,9 +3894,9 @@ u32 duplicate_unplaced_0031ce70(u32 a0) {
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (48));
-    r2 = ((u32(*)(u32))func_0023c098)(r4);
+    r2 = ((u32(*)(u32))YI__LAYOUT__dtor)(r4);
     r4 = (u32)((s32)r16 + (24));
-    r2 = ((u32(*)(u32))func_002369f0)(r4);
+    r2 = ((u32(*)(u32))YI__IMAGE_FREEZE__dtor)(r4);
     r15 = (u32)&D_00347f98;
     r4 = r16;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
@@ -3919,7 +3919,7 @@ u32 duplicate_unplaced_0031e630(u32 a0) {
     r15 = (u32)&D_0034e8a8;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    r2 = ((u32(*)(u32))func_00239848)(r4);
+    r2 = ((u32(*)(u32))YI__SEQUENCE__dtor_base)(r4);
     r4 = r16;
     return ((u32(*)(u32))func_00106420)(r4);
 }
@@ -4308,8 +4308,8 @@ u32 duplicate_unplaced_00322ba8(u32 a0) {
     return r2;
 }
 
-extern "C" u32 func_002369f0(...);  // set_vtbl_36eac8_then_call
-extern "C" u32 func_0023c098(...);  // set_vtbl_36eae8_then_call
+extern "C" u32 YI__IMAGE_FREEZE__dtor(...);  // set_vtbl_36eac8_then_call
+extern "C" u32 YI__LAYOUT__dtor(...);  // set_vtbl_36eae8_then_call
 extern u8 D_00347f98;
 extern u8 D_0035eb98;
 
@@ -4319,16 +4319,16 @@ u32 duplicate_unplaced_00322d70(u32 a0) {
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (48));
-    r2 = ((u32(*)(u32))func_0023c098)(r4);
+    r2 = ((u32(*)(u32))YI__LAYOUT__dtor)(r4);
     r4 = (u32)((s32)r16 + (24));
-    r2 = ((u32(*)(u32))func_002369f0)(r4);
+    r2 = ((u32(*)(u32))YI__IMAGE_FREEZE__dtor)(r4);
     r15 = (u32)&D_00347f98;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
-extern "C" u32 func_002369f0(...);  // set_vtbl_36eac8_then_call
-extern "C" u32 func_0023c098(...);  // set_vtbl_36eae8_then_call
+extern "C" u32 YI__IMAGE_FREEZE__dtor(...);  // set_vtbl_36eac8_then_call
+extern "C" u32 YI__LAYOUT__dtor(...);  // set_vtbl_36eae8_then_call
 extern "C" u32 func_0023ee68(...);
 extern u8 D_00347f98;
 extern u8 D_0035eb98;
@@ -4339,9 +4339,9 @@ u32 duplicate_unplaced_00322db8(u32 a0) {
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (48));
-    r2 = ((u32(*)(u32))func_0023c098)(r4);
+    r2 = ((u32(*)(u32))YI__LAYOUT__dtor)(r4);
     r4 = (u32)((s32)r16 + (24));
-    r2 = ((u32(*)(u32))func_002369f0)(r4);
+    r2 = ((u32(*)(u32))YI__IMAGE_FREEZE__dtor)(r4);
     r15 = (u32)&D_00347f98;
     r4 = r16;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
@@ -4520,8 +4520,8 @@ u32 duplicate_unplaced_00325678(u32 a0) {
     return ((u32(*)(u32))func_00106420)(r4);
 }
 
-extern "C" u32 func_002369f0(...);  // set_vtbl_36eac8_then_call
-extern "C" u32 func_0023c098(...);  // set_vtbl_36eae8_then_call
+extern "C" u32 YI__IMAGE_FREEZE__dtor(...);  // set_vtbl_36eac8_then_call
+extern "C" u32 YI__LAYOUT__dtor(...);  // set_vtbl_36eae8_then_call
 extern u8 D_003637e0;
 extern u8 D_00363880;
 
@@ -4531,17 +4531,17 @@ u32 duplicate_unplaced_00325aa0(u32 a0) {
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (64));
-    r2 = ((u32(*)(u32))func_0023c098)(r4);
+    r2 = ((u32(*)(u32))YI__LAYOUT__dtor)(r4);
     r4 = (u32)((s32)r16 + (40));
-    r2 = ((u32(*)(u32))func_002369f0)(r4);
+    r2 = ((u32(*)(u32))YI__IMAGE_FREEZE__dtor)(r4);
     r15 = (u32)&D_003637e0;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 extern "C" u32 func_00106420(...);
-extern "C" u32 func_002369f0(...);  // set_vtbl_36eac8_then_call
-extern "C" u32 func_0023c098(...);  // set_vtbl_36eae8_then_call
+extern "C" u32 YI__IMAGE_FREEZE__dtor(...);  // set_vtbl_36eac8_then_call
+extern "C" u32 YI__LAYOUT__dtor(...);  // set_vtbl_36eae8_then_call
 extern u8 D_003637e0;
 extern u8 D_00363880;
 
@@ -4551,9 +4551,9 @@ u32 duplicate_unplaced_00325ae8(u32 a0) {
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (64));
-    r2 = ((u32(*)(u32))func_0023c098)(r4);
+    r2 = ((u32(*)(u32))YI__LAYOUT__dtor)(r4);
     r4 = (u32)((s32)r16 + (40));
-    r2 = ((u32(*)(u32))func_002369f0)(r4);
+    r2 = ((u32(*)(u32))YI__IMAGE_FREEZE__dtor)(r4);
     r15 = (u32)&D_003637e0;
     r4 = r16;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
@@ -7276,8 +7276,8 @@ u32 duplicate_unplaced_0022acd0(u32 a0) {
 }
 
 extern "C" u32 func_00105110(...);
-extern "C" u32 func_002369f0(...);  // set_vtbl_36eac8_then_call
-extern "C" u32 func_0023c098(...);  // set_vtbl_36eae8_then_call
+extern "C" u32 YI__IMAGE_FREEZE__dtor(...);  // set_vtbl_36eac8_then_call
+extern "C" u32 YI__LAYOUT__dtor(...);  // set_vtbl_36eae8_then_call
 extern "C" u32 func_0023f848(...);
 
 // 0022b968: moved to src/sasa/musical_2d.cpp (linked unit)
@@ -7427,13 +7427,13 @@ u32 duplicate_unplaced_0023fa90(u32 a0, u32 a1) {
     return r2;
 }
 
-extern "C" u32 func_00242088(...);
+extern "C" u32 Tz__McSys__randomize_buffer(...);
 extern "C" u32 func_002ef938(...);
 
 u32 duplicate_unplaced_002421c0(u32 a0) {
     u32 r4 = a0, r2, r16;
     r16 = *(volatile u32*)((u32)r4 + (s32)(4));
-    r2 = ((u32(*)(u32))func_00242088)(r4);
+    r2 = ((u32(*)(u32))Tz__McSys__randomize_buffer)(r4);
     r4 = r16;
     return ((u32(*)(u32))func_002ef938)(r4);
 }
@@ -10113,7 +10113,7 @@ void func_00224b88(u32 a0);  // 0x00224b88: definition moved into src/anon/unit_
 
 void func_00224bd0();  // 0x00224bd0: definition moved into src/anon/unit_00224780.cpp
 
-void func_00224f08(u8* a0);  // 0x00224f08: definition moved into src/anon/unit_00224780.cpp
+void sa__printTaskFinalizer(u8* a0);  // 0x00224f08: definition moved into src/anon/unit_00224780.cpp
 
 void func_002255f0();  // 0x002255f0: definition moved into src/anon/unit_00224780.cpp
 
@@ -10184,7 +10184,7 @@ void sa__MUSICAL_SCORE_BASE__updateInit(u32 a0);  // 00229448: moved to src/sasa
 
 void sa__MUSICAL_INPUT__initFace(u8* a0);  // 0022ab90: moved to src/sasa/musical_input.cpp (linked unit)
 
-s32 func_0022afe8(s32 a0);  // 0022afe8: moved to src/sasa/musical_input.cpp (linked unit)
+s32 sa__MUSICAL_INPUT__GoodScore(s32 a0);  // 0022afe8: moved to src/sasa/musical_input.cpp (linked unit)
 
 void sa__MUSICAL_TARGET__update(u8* a0);  // 0022b5f0: moved to src/sasa/musical_target.cpp (linked unit)
 
@@ -10220,7 +10220,7 @@ void sa__EVENT__set_bin_seq_glow(u8* a0);  // 0022ce50: moved to src/sasa/event_
 
 void sa__EVENT__blackFogTaskFinalizer(u32* a0);  // 0022d068: moved to src/sasa/event_layout.cpp (linked unit)
 
-void func_0022d238(u8* a0);  // 0022d238: moved to src/sasa/event_layout.cpp (linked unit)
+void sa__EVENT__set_bin_sky_off(u8* a0);  // 0022d238: moved to src/sasa/event_layout.cpp (linked unit)
 
 extern "C" u32 YS__EVENT__IsExecPreEvent(...);
 void func_0022d358(u32 a0);  // 0x0022d358: definition moved into src/anon/unit_0022d358.cpp
@@ -10242,11 +10242,11 @@ void duplicate_unplaced_0022e160(u32 a0, u32 a1, u32 a2) {
     ryj__PAX__Setup(*(u32*)(s0 + 20));
 }
 
-void func_0022e7e8(u32* a0);  // 0x0022e7e8: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__objScaleTaskFinalizer(u32* a0);  // 0x0022e7e8: definition moved into src/anon/unit_0022d358.cpp
 
-void func_0022e9f8(u32* a0);  // 0x0022e9f8: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__objTurnTaskFinalizer(u32* a0);  // 0x0022e9f8: definition moved into src/anon/unit_0022d358.cpp
 
-void func_0022ee00(u32* a0);  // 0x0022ee00: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__shadowAlphaTaskFinalizer(u32* a0);  // 0x0022ee00: definition moved into src/anon/unit_0022d358.cpp
 
 void duplicate_unplaced_0022f5a0(u32 a0, u32 a1, u32 a2) {
     (void)a0;
@@ -10291,11 +10291,11 @@ u32 duplicate_unplaced_00239cf0(u8* a0) {
     return (v0 < 1);
 }
 
-void func_00239d50(u8* a0, f32 a1);  // 0x00239d50: definition moved into src/anon/unit_00239988.cpp
+void YI__SEQUENCE__SetXRotate(u8* a0, f32 a1);  // 0x00239d50: definition moved into src/anon/unit_00239988.cpp
 
-void func_00239da0(u8* a0, f32 a1);  // 0x00239da0: definition moved into src/anon/unit_00239988.cpp
+void YI__SEQUENCE__SetYRotate(u8* a0, f32 a1);  // 0x00239da0: definition moved into src/anon/unit_00239988.cpp
 
-void func_00239df0(u8* a0, f32 a1);  // 0x00239df0: definition moved into src/anon/unit_00239988.cpp
+void YI__SEQUENCE__SetZRotate(u8* a0, f32 a1);  // 0x00239df0: definition moved into src/anon/unit_00239988.cpp
 
 f32 func_0023a8e0(u8* a0);  // 0x0023a8e0: definition moved into src/anon/unit_00239988.cpp
 
@@ -10304,7 +10304,7 @@ u32 func_0023c5a0(u32 a0);  // 0x0023c5a0: definition moved into src/anon/unit_0
 
 f32 func_0023c6b8(u32 a0);  // 0x0023c6b8: definition moved into src/anon/unit_0023bc58.cpp
 
-u32 func_0023c900(u32 a0);  // 0x0023c900: definition moved into src/anon/unit_0023bc58.cpp
+u32 YI__LAYOUT__isPlaying(u32 a0);  // 0x0023c900: definition moved into src/anon/unit_0023bc58.cpp
 
 void duplicate_unplaced_0023cdb8() {
     D_0035eb34 = 1;
@@ -10335,7 +10335,7 @@ void func_0023ed00();  // 0x0023ed00: definition moved into src/anon/unit_0023e5
 
 void func_0023ed38();  // 0x0023ed38: definition moved into src/anon/unit_0023e5d0.cpp
 
-void func_0023ede8();  // 0x0023ede8: definition moved into src/anon/unit_0023e5d0.cpp
+void Tz__Layout__End();  // 0x0023ede8: definition moved into src/anon/unit_0023e5d0.cpp
 
 u32 func_0023ee30(u32 a0);  // 0x0023ee30: definition moved into src/anon/unit_0023e5d0.cpp
 
@@ -10441,14 +10441,14 @@ void duplicate_unplaced_00241528() {
     u32 a1 = D_0035ec88;
     u32 t6 = D_0035ec94;
     u32 a0 = (u32)*(s8*)t6;
-    func_002346a0(a0, a1, 0);
+    YI__MCARD__EntryDelete(a0, a1, 0);
 }
 
 void duplicate_unplaced_00241568() {
     u32 t6 = D_0035ec94;
     u32 a0 = (u32)*(s8*)t6;
     u32 a1 = D_0035ec88;
-    func_00234670(a0, a1, 0, 0, 0);
+    YI__MCARD__EntryMakeFile(a0, a1, 0, 0, 0);
 }
 
 void duplicate_unplaced_00241740(s32 a0) {
@@ -10475,7 +10475,7 @@ u32 duplicate_unplaced_00241770(s32 a0) {
 
 void Tz__McSys__SetGameClear(u32 a0, u32 a1);  // 0x002420d8: definition moved into src/anon/unit_00241fd0.cpp
 
-void func_00242258(u32 a0);  // 0x00242258: definition moved into src/anon/unit_00241fd0.cpp
+void Tz__McSys__randomize_tail(u32 a0);  // 0x00242258: definition moved into src/anon/unit_00241fd0.cpp
 
 
 void func_002422f0();  // 002422f0: moved to src/tozawa/crc.cpp (linked unit)
@@ -10915,7 +10915,7 @@ done:
     *(u16*)((u8*)a0 + 22) = (u16)t7;
 }
 
-void func_0028b4c0(void* a0, void* a1);  // 0x0028b4c0: definition moved into src/anon/unit_00288b00.cpp
+void Tz__LaySeq__SetSeqNum(void* a0, void* a1);  // 0x0028b4c0: definition moved into src/anon/unit_00288b00.cpp
 
 void Tz__LaySeq__SetLayNum(void* a0, void* a1);  // 0x0028b4f0: definition moved into src/anon/unit_00288b00.cpp
 
@@ -12080,7 +12080,7 @@ void duplicate_unplaced_001abb28(u32* a0) {
     YI__SEQUENCE__Init(p, x, y);
 }
 
-extern "C" void func_00239bf8(...);
+extern "C" void YI__SEQUENCE__SetNumber(...);
 
 // 001abe48: moved to src/anon/unit_001abb28.cpp
 

@@ -5408,3 +5408,83 @@ addr	name	source	confidence	reason
 001940a0	YS__OBJ__texanm_set	opus-helper	likely	E3 symbol YS::OBJ::texanm_set(int) (tier sim-sandwich); class/body checked against neighbours
 00196170	YS__VMCOMMON__Init	opus-helper	likely	E3 symbol YS::VMCOMMON::Init() (tier sim-low); class/body checked against neighbours
 00196300	YS__WORLDPOINT__SysInit	opus-helper	likely	E3 symbol YS::WORLDPOINT::SysInit() (tier sim-low); class/body checked against neighbours
+00224f08	sa__printTaskFinalizer	opus-helper	likely	finalizer installed as t->f30 next to sa__MUSICAL_COMBO__printTask in set_bin_musical_target; frees task at +4; E3 sim-med sa::printTaskFinalizer
+00226bd0	sa__EVENT__event_end_sub	opus-helper	likely	ends event camera, mute/silent bg se off, leaveAllObj, treasure info; E3 med sa::EVENT::event_end_sub
+002283e0	sa__EVENT__isTT	opus-helper	sure	returns world id == 2 (Twilight Town), sibling of isLM (0xb) and isLK (0xa); E3 med
+0022d238	sa__EVENT__set_bin_sky_off	opus-helper	likely	bin cmd: checkStart then dk::Map hideSky/showSky; between set_bin_fog and set_bin_hide_fobj; E3 sim-sandwich
+0022e7e8	sa__EVENT__objScaleTaskFinalizer	opus-helper	sure	task finalizer installed by set_scale_seq at task+48; E3 sim-rerun-med
+0022e9f8	sa__EVENT__objTurnTaskFinalizer	opus-helper	sure	task finalizer installed by set_turn_seq at task+48; E3 med
+0022ee00	sa__EVENT__shadowAlphaTaskFinalizer	opus-helper	sure	task finalizer installed by set_shadow_alpha_seq at task+48; E3 sim-rerun-med
+00227a60	sa__EVENT__get_read_wk_by_name	opus-helper	likely	scans 128 READ_WK (84 bytes) for used entry with name+type; E3 sim-sib-med get_read_wk(char*,READ_TYPE)
+00227b00	sa__EVENT__get_read_wk_by_name_sub	opus-helper	likely	scans 128 READ_WK for type+state 3+name+sub name; E3 get_read_wk(char*,READ_TYPE,char*)
+00227a28	sa__EVENT__get_free_read_wk	opus-helper	likely	returns first unused entry of the 128 READ_WK array (same table as get_read_wk)
+002361e0	YI__IMAGE__dtor_delete	opus-helper	sure	vtable D_0035ead8 slot 1 after _ZN2YI5IMAGED1Ev; stores vtable then operator delete
+00237258	YI__SPRITE__dtor_delete	opus-helper	sure	vtable D_0035eae8 slot 1 (deleting dtor); SEQUENCE D2 chains to SPRITE D2 00237238
+00239848	YI__SEQUENCE__dtor_base	opus-helper	sure	stores SEQUENCE vtable D_0035eaf8 (slots D1 00239870, D0 00239898) then calls SPRITE D2
+002369c8	YI__IMAGE_FREEZE__dtor_base	opus-helper	sure	stores IMAGE_FREEZE vtable D_0035eac8 (set by YI__IMAGE_FREEZE__IMAGE_FREEZE) then calls cleanup 00236c38
+002369f0	YI__IMAGE_FREEZE__dtor	opus-helper	sure	vtable D_0035eac8 slot 0
+00236a18	YI__IMAGE_FREEZE__dtor_delete	opus-helper	sure	vtable D_0035eac8 slot 1: vtable, cleanup, operator delete
+0023c070	YI__LAYOUT__dtor_base	opus-helper	sure	stores LAYOUT vtable D_0035eb08 then calls cleanup 0023c300
+0023c098	YI__LAYOUT__dtor	opus-helper	sure	vtable D_0035eb08 slot 0; E3 med ~LAYOUT
+0023c0c0	YI__LAYOUT__dtor_delete	opus-helper	sure	vtable D_0035eb08 slot 1: vtable, cleanup, operator delete; E3 sim-high
+0023cd98	YI__VIBRATION__dtor_delete	opus-helper	sure	vtable D_0035eb40 slot 1 (VIBRATION ctor 0023cd68 neighbour); E3 sim-high
+0023f820	Tz__LayFile__dtor_base	opus-helper	sure	stores LayFile vtable D_0035ebd8 (slot 0 is _ZN2Tz7LayFileD1Ev) then cleanup 0023f8c8
+0023f870	Tz__LayFile__dtor_delete	opus-helper	sure	vtable D_0035ebd8 slot 1; E3 sim-med
+0028b7f8	Tz__SaveFile__dtor	opus-helper	likely	vtable D_0035f3a0 slot 0; chains to LayFile D2; E3 sim-med SaveFile
+0028b830	Tz__SaveFile__dtor_delete	opus-helper	likely	vtable D_0035f3a0 slot 1: chains to LayFile D2 then operator delete; E3 sim-med ~SaveFile
+0022afe8	sa__MUSICAL_INPUT__GoodScore	opus-helper	sure	called with GoodPrint on a hit; adds score (clamped >=0 in stage 5); sibling of BadScore; E3 sim-med
+0022afa0	sa__MUSICAL_INPUT__ExcellentScore	opus-helper	sure	called with ExcellentPrint; setSuccess then GoodScore(x*1.5); E3 sim-med
+00239bf8	YI__SEQUENCE__SetNumber	opus-helper	likely	if current number (+276) differs calls ChangeNumber then resets frame state; between GetAllFrame and SetNumberForce; E3 med
+00239c68	YI__SEQUENCE__ChangeNumber	opus-helper	likely	sets number +276 and table entry fields, recomputes frame count; called by SetNumber; E3 sim-med
+00239d50	YI__SEQUENCE__SetXRotate	opus-helper	sure	stores rotate x (+296) and sets the rotated flag bit 0 of +184 if any of x/y/z rotate non-zero; sibling of SetZRotate
+00239da0	YI__SEQUENCE__SetYRotate	opus-helper	sure	stores rotate y (+300), same flag logic as SetXRotate/SetZRotate
+00239df0	YI__SEQUENCE__SetZRotate	opus-helper	sure	stores rotate z (+304), same flag logic; E3 med SetZRotate
+00239eb8	YI__SEQUENCE__SetScaleXAxis	opus-helper	sure	stores scale x (+308, first arg slot of SetScale(x,y,z)) and the not-unit-scale flag bit
+00239f78	YI__SEQUENCE__SetScaleZ	opus-helper	sure	stores scale z (+316, third slot of SetScale(x,y,z)) and the not-unit-scale flag bit
+00241a70	Tz__MCard__SetFindSystem	opus-helper	sure	sets D_0035ec94->[5]=1; ResetFindSystem (00241a60) clears the same byte; E3 med
+00241fd0	Tz__McSys__McSys	opus-helper	likely	stores allocator arg, allocates 0x400 work buffer, calls init 00242088; first McSys method; E3 med McSys(ALLOCATOR*)
+00276088	Tz__Jiminy__GetMainFrameLRMess	opus-helper	likely	maps a mode to its left/right neighbour message ids from table D_00373d70 into two out params; sibling of SetMainFrameLRMess; E3 sim-sib-med
+00276150	Tz__Jiminy__GetMainFrameLRMode	opus-helper	likely	calls GetMainFrameLRMess then maps both message ids back to mode indices via D_00373d70; E3 sim-sib-med
+0028b4c0	Tz__LaySeq__SetSeqNum	opus-helper	likely	copies three s16 sequence numbers into +416; next to LaySeq update/SetLayNum; E3 sim-sandwich SetSeqNum(short const*)
+00242f00	Tz__SubMenu__Init	opus-helper	likely	menu init: MenuCommon SetOneInter, MenuBase Init, MenuCursor Init, InitPriority, default cursor from table; before SubMenu Exit; E3 med
+00242fa0	Tz__SubMenu__InitPriority	opus-helper	likely	sets the sub-menu draw priority 30012 and MenuCursor SetPri(30026); called from SubMenu Init; E3 sim-med
+00242088	Tz__McSys__randomize_buffer	opus-helper	sure	fills the 256-word (0x400) McSys work buffer at +4 with kn::vrand; called from the McSys ctor 00241fd0
+00242258	Tz__McSys__randomize_tail	opus-helper	sure	fills the last 99 words of the McSys work buffer (+628..+1024) with kn::vrand; called next to isGameClearKH2
+00287720	Tz__Mg2DTron__dtor_base	opus-helper	likely	same body as 00287760: Mg2DTron Leave, virtual release of member, LayFile D1 on +12; first of the pair
+00287760	Tz__Mg2DTron__dtor	opus-helper	likely	Mg2DTron Leave, virtual release of member, LayFile D1 on +12; E3 sim-med ~Mg2DTron
+00290848	Tz__MenuFile__dtor	opus-helper	sure	vtable D_0035f4b0 slot 0 (vtable stored by _ZN2Tz8MenuFileC1EP9ALLOCATORi); stores vtable then cleanup 002908f0
+00290870	Tz__MenuFile__dtor_delete	opus-helper	sure	vtable D_0035f4b0 slot 1: vtable, cleanup 002908f0, operator delete
+00290610	Tz__HelpGra__HelpGra	opus-helper	likely	stores vtable D_0035f490 and constructs IMAGE/SEQUENCE members; next to Tz::Selector::CreateHelpGra; E3 sim-med HelpGra()
+00290708	Tz__HelpGra__update	opus-helper	likely	vtable D_0035f490 slot 1 (update slot of the dk::Obj2D layout); calls dk::Sprite::update; E3 sim-low
+0028dfe8	Tz__MultiSeq__MultiSeq	opus-helper	sure	stores vtable D_0035f440 (slot 1 Tz__MultiSeq__update) and clears fields
+0028e000	Tz__MultiSeq__dtor_base	opus-helper	sure	stores vtable D_0035f440, calls MultiSeq release (0028e350), then the dk::Obj2D base vtable D_00347f98
+0028e040	Tz__MultiSeq__dtor_complete	opus-helper	sure	vtable D_0035f440 slot 3 (destructor slot of the dk::Obj2D layout); same body as dtor_base
+0028e080	Tz__MultiSeq__dtor_delete	opus-helper	sure	vtable D_0035f440 slot 4: destructor body then frees self through the allocator vtable
+0022b688	sa__MUSICAL_TARGET__create	opus-helper	likely	allocates a 448-byte object, sets MUSICAL_TARGET vtable D_0035e2a8 and calls sa__MUSICAL_TARGET__start; same pattern as the other sa MUSICAL create fu
+0023ede8	Tz__Layout__End	opus-helper	likely	decrements the layout nesting count D_0035eb84 and restores the saved layout pointer at zero; called by dk__Layout__exit; E3 med Tz::Layout::End
+00294f00	Tz__JmWorldSel__UpdateLoad	opus-helper	likely	load step: FileAlloc if the file flag D_0035f580 is clear, then CreateGra(1) once loaded; returns early when both flags are set
+00296b08	Tz__JmReport__UpdateLoad	opus-helper	likely	load step: JmReport FileAlloc if flag D_0035f590 clear, then JmReport CreateGra(1); same shape as the JmWorldSel one
+0029a368	Tz__JmCollection__UpdateLoad	opus-helper	likely	load step: JmCollection FileAlloc (0029a2a0) if flag D_0035f5a8 clear, then JmCollection CreateGra(1)
+00295228	Tz__JmWorldSel__GetCur2Id	opus-helper	likely	returns the s8 id byte of the world table entry (16-byte rows) at GetCur2Idx(cursor)
+00234098	YI__MCARD__queue_get_info	opus-helper	sure	pushes command type 1 onto the 64-entry MCARD command ring (D_01dadc00); EntryInfoMCard wraps it; handler 00234f60 calls sceMcGetInfo
+002340f0	YI__MCARD__queue_get_dir_root	opus-helper	sure	pushes command type 2; EntryInfoRoot wraps it; handler 002351f8 calls sceMcGetDir and fills GetResultInfoRoot
+00234188	YI__MCARD__queue_get_dir	opus-helper	sure	pushes command type 3; handler 00235398 calls sceMcGetDir (result D_01dae440)
+002341e8	YI__MCARD__queue_format	opus-helper	sure	pushes command type 4; EntryFormat wraps it; handler 00235528 calls sceMcFormat
+00234240	YI__MCARD__queue_unformat	opus-helper	sure	pushes command type 5; handler 00235638 calls sceMcUnformat
+00234298	YI__MCARD__queue_chdir	opus-helper	sure	pushes command type 6; EntryChangedir wraps it; handler 00235748 calls sceMcChdir
+002342f0	YI__MCARD__queue_mkdir	opus-helper	sure	pushes command type 7; EntryMakeDir wraps it; handler 00235850 calls sceMcMkdir
+00234348	YI__MCARD__queue_make_file	opus-helper	sure	pushes command type 8; handler 00235958 does sceMcOpen/Write/Close and sets GetResultMakeFile's slot
+002343a8	YI__MCARD__queue_delete	opus-helper	sure	pushes command type 9; handler 00235b40 calls sceMcDelete and sets GetResultDelete's slot
+00234400	YI__MCARD__queue_read	opus-helper	sure	pushes command type 10; handler 00235c50 does sceMcOpen/Read/Close and sets GetResultRead's slot
+00234460	YI__MCARD__queue_write	opus-helper	sure	pushes command type 11; handler 00235e28 does sceMcOpen/Write/Close and sets GetResultWrite's slot
+002345c0	YI__MCARD__EntryGetDir	opus-helper	sure	calls queue_get_dir (type 3) with slot 0, same wrapper shape as EntryInfoRoot
+00234670	YI__MCARD__EntryMakeFile	opus-helper	sure	calls queue_make_file (type 8) with slot 0, same wrapper shape as EntryMakeDir
+002346a0	YI__MCARD__EntryDelete	opus-helper	sure	calls queue_delete (type 9) with slot 0
+002346c0	YI__MCARD__EntryRead	opus-helper	sure	calls queue_read (type 10) with slot 0
+002346f0	YI__MCARD__EntryWrite	opus-helper	sure	calls queue_write (type 11) with slot 0
+00234778	YI__MCARD__GetResultFormat	opus-helper	sure	returns D_01dae444, the result word the sceMcFormat handler 00235528 writes; between GetResultInfoRoot and GetResultChangeDir
+00234848	YI__MCARD__GetCardType	opus-helper	sure	returns slot word +0 of D_01dae480[port][slot], the type out-param of sceMcGetInfo; sibling of GetFreeCluster (+8)
+00234868	YI__MCARD__GetFormat	opus-helper	sure	returns slot word +4 of D_01dae480[port][slot], the format out-param of sceMcGetInfo
+00234f60	YI__MCARD__command_get_info	opus-helper	likely	command handler (table D_0035e380 slot 1): sceMcGetInfo/sceMcSync and fills the per-slot info
+00236148	YI__MCARD__Control	opus-helper	likely	calls the command handler D_0035e380[current command]; E3 sim-sib-med MCARD::Control
+0023c900	YI__LAYOUT__isPlaying	opus-helper	likely	returns 1 while play mode is 1 or 2 and (looping or frame +64 < end +68); Tz::Layout update chains to the next layout when it returns 0

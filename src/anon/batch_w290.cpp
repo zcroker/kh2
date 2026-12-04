@@ -62,15 +62,15 @@ extern u8 D_0035eb98[];
 extern u32 D_00361dd8;
 void func_00170950(u32);
 void func_00239870(void*);
-void func_0023c098(void*);  // set_vtbl_36eae8_then_call
-void func_002369f0(void*);  // set_vtbl_36eac8_then_call
+void YI__LAYOUT__dtor(void*);  // set_vtbl_36eae8_then_call
+void YI__IMAGE_FREEZE__dtor(void*);  // set_vtbl_36eac8_then_call
 void func_00105110(void*);
 struct W290VE { virtual void f0(); virtual void f1(); virtual void f2(); virtual ~W290VE(); u8 pad[404]; };
 struct W290B0 { u32 vt; ~W290B0() { vt = (u32)D_00347f98; } };
 struct W290S24 { u8 d[384]; ~W290S24() { func_00239870(this); } };
 struct W290E1 : W290B0 { u8 p[20]; W290S24 s; ~W290E1() { vt = (u32)D_00347e60; } };
-struct W290S52 { u8 d[24]; ~W290S52() { func_002369f0(this); } };
-struct W290S76 { u8 d[120]; ~W290S76() { func_0023c098(this); } };
+struct W290S52 { u8 d[24]; ~W290S52() { YI__IMAGE_FREEZE__dtor(this); } };
+struct W290S76 { u8 d[120]; ~W290S76() { YI__LAYOUT__dtor(this); } };
 struct W290M28 : W290B0 { u8 p[20]; W290S52 a; W290S76 b; ~W290M28() { vt = (u32)D_0035eb98; } };
 struct W290Big : W290B0 {
     u8 p4[24];

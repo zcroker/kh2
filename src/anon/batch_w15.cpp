@@ -119,8 +119,8 @@ extern u32 D_003591c8;
 extern u8 D_00359910;
 u8 func_0020f150(void);  // 0x0020f150: definition moved into src/anon/unit_0020f118.cpp
 
-void func_00234460(u32, u32, u32, u32, u32, u32);
-void func_002346f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);  // 0x002346f0: definition moved into src/anon/unit_002335e8.cpp
+void YI__MCARD__queue_write(u32, u32, u32, u32, u32, u32);
+void YI__MCARD__EntryWrite(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);  // 0x002346f0: definition moved into src/anon/unit_002335e8.cpp
 
 struct Ent20 { u32 _0; u32 b; u32 _8; u32 c; u32 _10; };
 struct Tbl { u32 _0; u32 _4; Ent20* ents; u32* idx; };
@@ -132,7 +132,7 @@ extern u8 D_0035eb84;
 void func_0023edb0(u32 x);  // 0x0023edb0: definition moved into src/anon/unit_0023e5d0.cpp
 
 void strlen(u32);  // strlen
-void func_002346a0(s32, u32, u32);
+void YI__MCARD__EntryDelete(s32, u32, u32);
 extern u32 D_0035ec88;
 extern s8* D_0035ec94;
 void func_00241528(void);  // 0x00241528: definition moved into src/anon/unit_0023f5b8.cpp
@@ -146,7 +146,7 @@ int func_002519d0(void);  // 0x002519d0: definition moved into src/anon/unit_002
 typedef void (*VFn)(void*);
 void Tz__Mg2DTron__Leave(void*);
 u8 func_0023f848(void*);
-u8 func_00287760(u8* p);  // 0x00287760: definition moved into src/anon/unit_00286d28.cpp
+u8 Tz__Mg2DTron__dtor(u8* p);  // 0x00287760: definition moved into src/anon/unit_00286d28.cpp
 
 extern u16 D_0035f470[3];
 void Tz__SelHist__SetSeqList2(u16* src);  // 0028f4a0: moved to src/anon/unit_0028f1e0.cpp

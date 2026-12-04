@@ -4,7 +4,7 @@ u32 func_00105110(u32, u32, u32, u32);
 u32 func_00138480(u32, u32, u32, u32);
 u32 func_001391c8(u32, u32, u32, u32);
 u32 func_00224890(u32, u32, u32, u32);
-u32 func_00226bd0(u32, u32, u32, u32);
+u32 sa__EVENT__event_end_sub(u32, u32, u32, u32);
 
 extern u8 D_00350c30;
 extern u8 D_00360000;

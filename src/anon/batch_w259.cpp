@@ -72,7 +72,7 @@ void* func_001050c8(void);
 W22e* func_001063c0(s32, void*);
 void func_0014f030(W22e*, f32, f32, f32);  // obj_set_lerp_params
 void func_0022ed70(void);
-void func_0022ee00(void);
+void sa__EVENT__shadowAlphaTaskFinalizer(void);
 void sa__EVENT__set_shadow_alpha_seq(A22e* a);  // 0x0022ee30: definition moved into src/anon/unit_0022d358.cpp
 
 W259V4 YS__PLAYER__PadToMovement(void*);

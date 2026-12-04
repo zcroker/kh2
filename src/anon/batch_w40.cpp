@@ -144,7 +144,7 @@ static inline bool e241_off(E241* e) { return !(e->f.b & 1); }
 s32 Tz__MCard__GetLoadPos(void);  // 0x002413f0: definition moved into src/anon/unit_0023f5b8.cpp
 
 u32 func_002416d8(u32);
-void func_002346c0(s32, u32, u32, u32, u32);
+void YI__MCARD__EntryRead(s32, u32, u32, u32, u32);
 extern u32 D_0035ec88;
 extern u32 D_0035ec90;
 void func_002415a0(u32 a, u32 b, u32 c);  // 0x002415a0: definition moved into src/anon/unit_0023f5b8.cpp
@@ -174,7 +174,7 @@ void func_00272a70(void);  // 0x00272a70: definition moved into src/anon/unit_00
 struct VObj28 { struct VT { u32 (*f0)(VObj28*, u32, u32); }* vt; };
 struct G28 { u8 pad[20]; VObj28* o; };
 extern G28* D_00347f80;
-void func_0028dfe8(u32);  // obj_ctor_36f440
+void Tz__MultiSeq__MultiSeq(u32);  // obj_ctor_36f440
 void func_0028b940(u32* p);  // 0x0028b940: definition moved into src/anon/unit_00288b00.cpp
 
 s32 func_0028be58(u32);

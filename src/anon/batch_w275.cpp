@@ -99,9 +99,9 @@ void func_00228618(void);  // 00228618: moved to src/anon/unit_00228618.cpp (lin
 void func_00237280(void*, void*);
 void func_002373a8(void*);
 void func_00239fd0(void*, f32, f32, f32, f32);
-void func_00239d50(void*, f32);
-void func_00239da0(void*, f32);
-void func_00239df0(void*, f32);
+void YI__SEQUENCE__SetXRotate(void*, f32);
+void YI__SEQUENCE__SetYRotate(void*, f32);
+void YI__SEQUENCE__SetZRotate(void*, f32);
 void YI__SEQUENCE__SetScale(void*, f32, f32, f32);
 union U9 { u32 u; s32 s; u8 c; };
 #define R(o) (((U9*)(d + (o)))->s)

@@ -113,7 +113,7 @@ u32 func_00226fa8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00226fa8: definition mo
 
 // 0022b9e0: moved to src/sasa/musical_2d.cpp (linked unit)
 
-u32 func_00242fa0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242fa0: definition moved into src/anon/unit_00242478.cpp
+u32 Tz__SubMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242fa0: definition moved into src/anon/unit_00242478.cpp
 
 u32 func_002519b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002519b0: definition moved into src/anon/unit_00250fb8.cpp
 

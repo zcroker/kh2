@@ -2397,7 +2397,7 @@ void func_001396b0(u8*) asm("func_001396b0");
 void func_0031a260(u8*, u32) asm("func_0031a260");
 void func_00138c40(u8*, u32, u32) asm("func_00138c40");
 void YI__SEQUENCE__Init(u8*, u32, u32) asm("YI__SEQUENCE__Init");
-void func_00239bf8(u8*, u32) asm("func_00239bf8");
+void YI__SEQUENCE__SetNumber(u8*, u32) asm("YI__SEQUENCE__SetNumber");
 void dk__GET_MUNNY__initNumber(u8*) asm("dk__GET_MUNNY__initNumber");
 u32 func_0023aa78(u8*) asm("func_0023aa78");
 void dk__INFO_BASE__create(u8*, u32, u32, u32, u32, u32) asm("dk__INFO_BASE__create");
@@ -2425,7 +2425,7 @@ void dk__GET_MUNNY__create(u32 a, u32 b, u32, u32) {
     u8* r = p + 456;
     for (s32 i = 0; i < 7; i++) {
         YI__SEQUENCE__Init(r, m, w);
-        func_00239bf8(r, 28);
+        YI__SEQUENCE__SetNumber(r, 28);
         r += 344;
     }
     dk__GET_MUNNY__initNumber(p);
@@ -2541,7 +2541,7 @@ void func_001396b0(u32) asm("func_001396b0");
 void func_0031a260(u32, u32) asm("func_0031a260");
 void func_00138c40(u32, u32, u32) asm("func_00138c40");
 void YI__SEQUENCE__Init(u32, u32, u32) asm("YI__SEQUENCE__Init");
-void func_00239bf8(u32, u32) asm("func_00239bf8");
+void YI__SEQUENCE__SetNumber(u32, u32) asm("YI__SEQUENCE__SetNumber");
 void dk__NEXT_EXP__initNumber(u32) asm("dk__NEXT_EXP__initNumber");
 u32 func_0023aa78(u32) asm("func_0023aa78");
 void dk__INFO_BASE__create(u32, u32, u32, u32, u32, u32) asm("dk__INFO_BASE__create");
@@ -2576,7 +2576,7 @@ void dk__NEXT_EXP__create(u32 self, u32 id, u32, u32) {
     p = self + 456;
     for (i = 6; i >= 0; i--) {
         YI__SEQUENCE__Init(p, s3, s4);
-        func_00239bf8(p, 38);
+        YI__SEQUENCE__SetNumber(p, 38);
         p += 344;
     }
     dk__NEXT_EXP__initNumber(self);

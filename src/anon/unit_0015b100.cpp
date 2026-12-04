@@ -99,7 +99,7 @@ namespace n0015b368 {
 u32 func_0013a7e8(u32) asm("func_0013a7e8");
 void dk__Sprite__create(u32, u32, u32, u32, u32, u32) asm("dk__Sprite__create");
 void YI__SEQUENCE__Init(u32, u32, u32) asm("YI__SEQUENCE__Init");
-void func_00239bf8(u32, u32) asm("func_00239bf8");
+void YI__SEQUENCE__SetNumber(u32, u32) asm("YI__SEQUENCE__SetNumber");
 s32 dk__Exp__getSeqNumber(void*, u32, s32*) asm("dk__Exp__getSeqNumber");
 s32 func_0023aa98(u32) asm("func_0023aa98");
 extern u8 D_0034ab50[] asm("D_0034ab50");
@@ -115,7 +115,7 @@ void dk__Exp__create(u32 self, u32 a1, u32 a2, u32 a3) {
     for (; i < *(s32*)(self + 436); i++) {
         u32 p = self + 440 + i * 344;
         YI__SEQUENCE__Init(p, s5, a2);
-        func_00239bf8(p, ids[i]);
+        YI__SEQUENCE__SetNumber(p, ids[i]);
         sum += func_0023aa98(p);
     }
     v = func_0023aa98(self + 24);

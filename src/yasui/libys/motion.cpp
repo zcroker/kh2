@@ -549,7 +549,7 @@ void u_tail0_0014d008(void) asm("_Z16u_tail0_0014d008v");
 void f17f488(s32, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void MISSION_Activate2d(void*) asm("_ZN2YS7MISSION10Activate2dEv");
 void EFFECT_kill(void*) asm("_ZN3ryj6EFFECT4killEv");
-u32 wtarget_002342f0(u32, u32, u32, u32) asm("_Z16wtarget_002342f0jjjj");
+u32 YI__MCARD__queue_mkdir(u32, u32, u32, u32) asm("_Z22YI__MCARD__queue_mkdirjjjj");
 void Layout_setNum(void*, s32, s32) asm("_ZN2Tz6Layout6setNumEii");
 void Ti__MG_EHSidecar__PlayPath(u32, u32, u32, u32) asm("_Z26Ti__MG_EHSidecar__PlayPathjjjj");
 void func_0014cfc8(void) asm("func_0014cfc8");

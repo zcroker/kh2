@@ -249,7 +249,7 @@ struct Obj3 {
 };
 s32 func_00139d78(void*);
 s32 func_00239d10(void*);
-void func_00239eb8(Anm3*, f32);
+void YI__SEQUENCE__SetScaleXAxis(Anm3*, f32);
 s32 func_00239d30(Anm3*, s32);
 void func_00138c10(Obj3*, s32);
 void func_00139570(Obj3*);
@@ -724,7 +724,7 @@ void func_00233280(u8*);
 u32 func_00232e60(void);
 u32 func_00232e18(s16);
 u32 func_0022f4f0(u32);
-u8* func_00227b00(u32, s32, u8*);
+u8* sa__EVENT__get_read_wk_by_name_sub(u32, s32, u8*);
 u8* func_00102c18(s32, s32, void (*)());
 void func_00227950();
 void sa__EVENT__setDeleteMarkTask();
@@ -775,7 +775,7 @@ s32 func_002b4ff8(void);
 void func_00287cc0(s32);
 s32 func_00287d30(void);
 s32 YI__MCARD__Sync(s32);
-s32 func_00234778(void);
+s32 YI__MCARD__GetResultFormat(void);
 void func_002419d0(s32);  // store_global_bool_converted
 void func_00234570(u32, s32);
 void func_00287d20(s32);
@@ -949,7 +949,7 @@ void YI__SEQUENCE__Draw(u8*);
 void func_001ac108(u8*, u32, u32, u32, u32);
 void YS__WINDOW__draw(Obj41*);
 void YS__TURNPAGE__draw(u8*, u32, u32);
-void func_00239bf8(u8*, s32);
+void YI__SEQUENCE__SetNumber(u8*, s32);
 // 001acdc0: moved to src/anon/unit_001abb28.cpp
 
 extern u32 D_003638d0;
@@ -1113,7 +1113,7 @@ extern u8 D_003755b8[];
 extern Prm54 D_00375638[];
 extern u8 D_01e2bd40[];
 u32 func_002c3268(Obj54*);
-void func_0028b4c0(Ent54*, u32);  // copy_3halfwords_416
+void Tz__LaySeq__SetSeqNum(Ent54*, u32);  // copy_3halfwords_416
 void Tz__LaySeq__SetLayNum(Ent54*, u8*);  // copy_3halfwords_422
 void Tz__LayMsg__SetLayNum__84943(Lyt54*, u32) asm("Tz__LayMsg__SetLayNum");
 void Tz__LayMsg__SetSeqNum__84943(Lyt54*, Prm54*) asm("Tz__LayMsg__SetSeqNum");
@@ -1332,7 +1332,7 @@ extern u8 D_003755a8[];
 extern Prm80 D_00375640[];
 extern u8 D_01e2bd30[];
 u32 func_002c3268__99908(Obj80*) asm("func_002c3268");
-void func_0028b4c0__99908(Ent80*, u32) asm("func_0028b4c0");
+void Tz__LaySeq__SetSeqNum__99908(Ent80*, u32) asm("Tz__LaySeq__SetSeqNum");
 void Tz__LaySeq__SetLayNum__99908(Ent80*, u8*) asm("Tz__LaySeq__SetLayNum");
 void Tz__LayMsg__SetLayNum__99908(Lyt80*, u32) asm("Tz__LayMsg__SetLayNum");
 void Tz__LayMsg__SetSeqNum__99908(Lyt80*, Prm80*) asm("Tz__LayMsg__SetSeqNum");
@@ -2876,14 +2876,14 @@ extern bool D_0035f580;
 extern bool D_0035f581;
 void Tz__JmWorldSel__FileAlloc();
 void Tz__JmWorldSel__CreateGra(u32);
-void func_00294f00();  // 0x00294f00: definition moved into src/anon/unit_00292e60.cpp
+void Tz__JmWorldSel__UpdateLoad();  // 0x00294f00: definition moved into src/anon/unit_00292e60.cpp
 
 // ---- 0029a368
 extern bool D_0035f5a8;
 extern bool D_0035f5a9;
 void func_0029a2a0();
 void Tz__JmCollection__CreateGra(u32);
-void func_0029a368();  // 0x0029a368: definition moved into src/anon/unit_00299920.cpp
+void Tz__JmCollection__UpdateLoad();  // 0x0029a368: definition moved into src/anon/unit_00299920.cpp
 
 // ---- 00123c98
 void func_00106420_3c98(u32*) asm("func_00106420");
@@ -4383,10 +4383,10 @@ void Tz__MenuBase__Init(s32, s32, s32);
 s32 func_00103570();
 void Tz__MenuCursor__Init(s32, s32);
 void Tz__MenuSound__SetCommonSE(s32);
-void func_00242fa0();
+void Tz__SubMenu__InitPriority();
 struct VT242f00 { void* a; void (*b)(); };
 VT242f00* func_00243150(s32);
-void func_00242f00(s32 n);  // 0x00242f00: definition moved into src/anon/unit_00242478.cpp
+void Tz__SubMenu__Init(s32 n);  // 0x00242f00: definition moved into src/anon/unit_00242478.cpp
 
 // --------------------
 struct V15a098 {
@@ -6811,8 +6811,8 @@ struct Z2c10e0 { u32 vt; u8 pad[20]; u8 m24[24]; u8 m48[112]; u32 f160; };
 struct O2c10e0 { u32 vt; u8 pad[24]; Z2c10e0 z; X2c10e0 y; u8 p2[368]; E2c10e0 b[3]; X2c10e0 x; u8 p3[368]; E2c10e0 a[2]; u8 p4[188 - 188]; };
 extern struct O2c10e0* D_00361a90;
 void func_00170950(u32);
-void func_0023c098(u8*);
-void func_002369f0(u8*);
+void YI__LAYOUT__dtor(u8*);
+void YI__IMAGE_FREEZE__dtor(u8*);
 void func_002c10e0(O2c10e0* o);  // 0x002c10e0: definition moved into src/anon/unit_002c10e0.cpp
 
 // --------------------

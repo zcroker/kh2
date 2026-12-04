@@ -124,7 +124,7 @@ extern u8 D_01d5b9e0[];
 void YS__CROWDOBJ__inc_child(u32);
 u8* YS__SUMMON_TABLE__Each(u8*);
 s32 func_001a3570(u16);
-s32 func_002283e0(void);
+s32 sa__EVENT__isTT(void);
 u32 sa__EVENT__getProjectName(void);  // get_data_1dbd8f8
 s32 strncmp(u32, const char*, u32);
 extern const char D_003712f0[];
@@ -157,7 +157,7 @@ void func_001e7878(Mgr* p);  // 0x001e7878: definition moved into src/anon/unit_
 void sa__EVENT__set_audio_data(void);  // 0x00232590: definition moved into src/anon/unit_00231500.cpp
 
 // Queues an event record in a 64-entry ring; returns its serial number.
-s32 func_00234348(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);  // 0x00234348: definition moved into src/anon/unit_002335e8.cpp
+s32 YI__MCARD__queue_make_file(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);  // 0x00234348: definition moved into src/anon/unit_002335e8.cpp
 
 struct Key44 { u8 pad[20]; f32 x, y; u8 pad2[16]; };
 struct Ref20 { u8 pad[16]; s32 idx; };

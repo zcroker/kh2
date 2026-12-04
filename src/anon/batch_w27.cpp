@@ -206,8 +206,8 @@ char* func_002ff918(char* s, char* sub);  // 0x002ff918: definition moved into s
 
 extern u32 D_0035eb98;
 extern u32 D_00347f98;
-void func_0023c098(void*);  // set_vtbl_36eae8_then_call
-void func_002369f0(void*);  // set_vtbl_36eac8_then_call
+void YI__LAYOUT__dtor(void*);  // set_vtbl_36eae8_then_call
+void YI__IMAGE_FREEZE__dtor(void*);  // set_vtbl_36eac8_then_call
 void func_0023ee68(void*);
 void func_0031cdd8(u8* p);  // 0x0031cdd8: definition moved into src/anon/unit_0031b9e0.cpp
 

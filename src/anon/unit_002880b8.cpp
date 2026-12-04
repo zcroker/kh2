@@ -198,7 +198,7 @@ void func_002883f8(void*) asm("func_002883f8");
 void func_00102448(void*, s32) asm("func_00102448");
 s32 func_00103398(s16) asm("func_00103398");
 s32 func_001033b0(s16) asm("func_001033b0");
-void func_00242fa0(void) asm("func_00242fa0");
+void Tz__SubMenu__InitPriority(void) asm("Tz__SubMenu__InitPriority");
 VT288* func_00243150(s32) asm("func_00243150");
 void Tz__CampMenu__InitPriority(void) asm("Tz__CampMenu__InitPriority");
 // set_state_30012
@@ -226,7 +226,7 @@ void Tz__MenuBasic__MenuThread(void* ctx) {
         Tz__CampMenu__InitPriority();  // set_state_30012
         func_00253330(id)->f4();
     } else {
-        func_00242fa0();
+        Tz__SubMenu__InitPriority();
         func_00243150(id)->f4();
     }
     D_0035f330 = 0;

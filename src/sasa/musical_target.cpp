@@ -50,7 +50,7 @@ void func_0022b638(u8* p, u32 a) {
     }
 }
 
-u8* func_0022b688(u32 a) {
+u8* sa__MUSICAL_TARGET__create(u32 a) {
     u8* h = *(u8**)(*(u8**)(D_00340000 + 32640) + 20);
     u8* o = (**(AllocFn**)h)(h, 448, 0);
     *(u32*)(o + 12) = 0;

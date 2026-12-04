@@ -111,7 +111,7 @@ void func_0023eac0(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0023eac0: definition move
 
 u32 func_002419e8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002419e8: definition moved into src/anon/unit_0023f5b8.cpp
 
-void func_00241a70(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00241a70: definition moved into src/anon/unit_0023f5b8.cpp
+void Tz__MCard__SetFindSystem(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00241a70: definition moved into src/anon/unit_0023f5b8.cpp
 
 extern "C" u32 func_00242ee8(u32,u32,u32,u32) asm("_ZN2Tz6Config12isChapterAllEv");
 

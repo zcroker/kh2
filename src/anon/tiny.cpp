@@ -23,7 +23,7 @@ void dk__INFORMATION__exit(void*);
 void dk__INFORMATION__on(void*);
 void dk__INFORMATION__off(void*);
 void dk__COUNTER__releaseAlert(void*);
-void func_0023ede8(void*);
+void Tz__Layout__End(void*);
 void func_00154b18(void*);
 void dk__GAUGE_FRIEND__cure(void*);
 void func_00143318(void*);
@@ -189,7 +189,7 @@ void func_00280ec8(BD_VALUE* bd);  // 0x00280ec8: definition moved into src/anon
 void func_00280ee0(BD_VALUE* bd);  // 0x00280ee0: definition moved into src/anon/unit_0027f2b0.cpp
 void Tz__CmNewFlg__SetMagicFlg(BD_VALUE* bd);  // 0x00286280: definition moved into src/anon/unit_002853b8.cpp
 void func_0028dac8(BD_VALUE* bd);  // 0028dac8: moved to src/anon/unit_0028c878.cpp
-void func_00290708(BD_VALUE* bd);  // 00290708: moved to src/anon/unit_0028f1e0.cpp
+void Tz__HelpGra__update(BD_VALUE* bd);  // 00290708: moved to src/anon/unit_0028f1e0.cpp
 void func_002b9ab8(BD_VALUE* bd);  // 0x002b9ab8: definition moved into src/anon/unit_002b9ab8.cpp
 void sound_bgm_transfer(BD_VALUE* bd);  // 0x002ba1a0: definition moved into src/anon/unit_002b9ab8.cpp
 void func_002ba2d0(BD_VALUE* bd);  // 0x002ba2d0: definition moved into src/anon/unit_002b9ab8.cpp
@@ -558,7 +558,7 @@ void sa__EVENT__initWide(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0022d7c8: defini
 
 u32 sa__EVENT__isWide(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0022d7d8: definition moved into src/anon/unit_0022d358.cpp
 
-u32 func_00234778(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00234778: definition moved into src/anon/unit_002335e8.cpp
+u32 YI__MCARD__GetResultFormat(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00234778: definition moved into src/anon/unit_002335e8.cpp
 
 u32 YI__MCARD__GetResultMakeDir(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002347a8: definition moved into src/anon/unit_002335e8.cpp
 

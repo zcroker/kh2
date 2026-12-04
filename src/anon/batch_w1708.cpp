@@ -51,7 +51,7 @@ void func_002415a0(s32, s32, s32);
 void func_00241608(s32, s32, s32);
 s32 func_00241670(s32);
 s32 func_00241a48(void);
-void func_00241a70(void);
+void Tz__MCard__SetFindSystem(void);
 s32 func_002420d0(s32);
 void func_00242110(s32);
 s32 Tz__McSys__isEnableDataKH2(s32);

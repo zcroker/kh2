@@ -16,7 +16,7 @@ s32 sa__EVENT__checkStart(s32);
 s32 sa__EVENT__getEventPriority(void);
 s32 func_002247d8(void);
 void func_00224f38(s32, Task_f**, Obj_f**, s32);
-void func_00224f08(Task_f*);
+void sa__printTaskFinalizer(Task_f*);
 void sa__MUSICAL_COMBO__printTask(Task_f*);
 
 // Spawns a task for a grid cell: picks the task kind from p->type, then fills its data block

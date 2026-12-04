@@ -79,8 +79,8 @@ namespace n002361e0 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
 extern u8 D_0035ead8 asm("D_0035ead8");
 /*TARGET 002361e0*/
-u32 func_002361e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002361e0jjjjjjjj");
-u32 func_002361e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YI__IMAGE__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22YI__IMAGE__dtor_deletejjjjjjjj");
+u32 YI__IMAGE__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_0035ead8;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -497,10 +497,10 @@ extern u8 D_0035eac8 asm("D_0035eac8");
 /*TARGET 002369c8*/
 // 0x00232328: definition moved into src/anon/unit_00231500.cpp
 
-u32 func_002369c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002369c8jjjj");
+u32 YI__IMAGE_FREEZE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YI__IMAGE_FREEZE__dtor_basejjjj");
 // 0x00232328: definition moved into src/anon/unit_00231500.cpp
 
-u32 func_002369c8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YI__IMAGE_FREEZE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_0035eac8;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -515,8 +515,8 @@ namespace n002369f0 {
 u32 func_00236c38(u32, u32, u32, u32) asm("_Z13func_00236c38jjjj");
 extern u8 D_0035eac8 asm("D_0035eac8");
 /*TARGET 002369f0*/
-u32 func_002369f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002369f0jjjj");
-u32 func_002369f0(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eac8_then_call
+u32 YI__IMAGE_FREEZE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YI__IMAGE_FREEZE__dtorjjjj");
+u32 YI__IMAGE_FREEZE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eac8_then_call
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_0035eac8;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -532,8 +532,8 @@ void func_00236c38(void*) asm("func_00236c38");
 void func_00106420(void*) asm("func_00106420");
 extern void* D_0035eac8[] asm("D_0035eac8");
 /*TARGET 00236a18*/
-void func_00236a18(void** p) asm("func_00236a18");
-void func_00236a18(void** p) {
+void YI__IMAGE_FREEZE__dtor_delete(void** p) asm("YI__IMAGE_FREEZE__dtor_delete");
+void YI__IMAGE_FREEZE__dtor_delete(void** p) {
     *p = D_0035eac8;
     func_00236c38(p);
     func_00106420(p);

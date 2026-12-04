@@ -44,7 +44,7 @@ void Tz__CmTop__ResetCurPos(void);
 void Tz__Mg2DTron__Leave(void*);
 u8 func_0023f848(void*);
 void func_0028b8a0(void*);
-void func_0023f820(void*);
+void Tz__LayFile__dtor_base(void*);
 void func_00292998(void);
 s32 func_001b6d70(u8);  // table_entry_ptr_b
 void worldmap__Symbol__setState(void*, s32);
@@ -168,15 +168,15 @@ void func_002368b0(u8* p);  // 0x002368b0: definition moved into src/anon/unit_0
 
 void YI__SPRITE__SetGroupX(u8* p, u32 i, s32 j, s32 v);  // 0x00237458: definition moved into src/anon/unit_00237068.cpp
 
-void func_0023c0c0(u8* p);  // 0x0023c0c0: definition moved into src/anon/unit_0023bc58.cpp
+void YI__LAYOUT__dtor_delete(u8* p);  // 0x0023c0c0: definition moved into src/anon/unit_0023bc58.cpp
 
 void Tz__MenuCommon__NewGame(void);  // 0x0023d3d0: definition moved into src/anon/unit_0023d260.cpp
 
 void func_00242368(void* a);  // 00242368: moved to src/tozawa/crc.cpp (linked unit)
 
-s32 func_00287720(u8* p);  // 0x00287720: definition moved into src/anon/unit_00286d28.cpp
+s32 Tz__Mg2DTron__dtor_base(u8* p);  // 0x00287720: definition moved into src/anon/unit_00286d28.cpp
 
-void func_0028b830(u8* p);  // 0x0028b830: definition moved into src/anon/unit_00288b00.cpp
+void Tz__SaveFile__dtor_delete(u8* p);  // 0x0028b830: definition moved into src/anon/unit_00288b00.cpp
 
 void Tz__MultiSeq__setParent(u32 p, u32 a);  // 0028e710: moved to src/anon/unit_0028c878.cpp
 

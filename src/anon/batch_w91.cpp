@@ -266,7 +266,7 @@ u32 Tz__CmAbility__GetTopSelMessage(void);  // 0x0027b5d0: definition moved into
 extern u8* D_00347f80;
 extern u8 D_00347e60[];
 void func_00239700(u8*);
-void func_0028dfe8(u8*);  // obj_ctor_36f440
+void Tz__MultiSeq__MultiSeq(u8*);  // obj_ctor_36f440
 void func_00258d58(u32, u32, u32);
 typedef u8* (*AllocFn91)(u8*, u32, u32);
 void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr);  // 00290198: moved to src/anon/unit_0028f1e0.cpp

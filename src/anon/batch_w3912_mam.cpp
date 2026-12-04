@@ -19,7 +19,7 @@ void Tz__JmAnsem__GetHaveReport(void);
 void func_0029a2a0(void);
 void func_00275a80(void);
 s32 func_00287bc0(void);
-void func_00276088(s32, s32*, s32*);
+void Tz__Jiminy__GetMainFrameLRMess(s32, s32*, s32*);
 void Tz__Jiminy__SetMainFrameLRMess(s32, s32);
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32);
 void func_00275e68(s32);

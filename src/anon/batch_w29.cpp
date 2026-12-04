@@ -55,7 +55,7 @@ u32 func_001bb4a0(void);
 u8* func_001bbcb0(void);
 void func_001c23a8(u8*, u32, u32, u32, u32, u32, u32);
 void func_00223e98(u32, u8*, u32, u32, f32, f32, u32);
-u32 func_0022b688(u32);
+u32 sa__MUSICAL_TARGET__create(u32);
 void dk__Sprite3D__setPos(u32, Q16*);  // vec_copy_at416_if_diff
 void func_002251c8(u32);
 u32 func_00139d78(u32);

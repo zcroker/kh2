@@ -389,7 +389,7 @@ struct R225 { K225 kind; u32 pad[4]; u32 f20; u32 pad2[6]; char name[16]; };
 struct S225 { u32 f0; u16 f4; s16 h6; };
 void sa__EVENT__initBgmMemory(S225*);
 void func_00136cc8(void*, s16);
-R225* func_00227a28(void);
+R225* sa__EVENT__get_free_read_wk(void);
 u32 SOUND__getBgmFileName(s16);
 u32 sound_get_bgm_wave_filename_from_header(u32, u32*);
 char* func_002ff2e8(char*, u32);
@@ -545,7 +545,7 @@ void func_002883f8(void*);
 void func_00102448(void*, s32);
 s32 func_00103398(s16);
 s32 func_001033b0(s16);
-void func_00242fa0(void);
+void Tz__SubMenu__InitPriority(void);
 VT288* func_00243150(s32);
 void Tz__CampMenu__InitPriority(void);  // set_state_30012
 VT288* func_00253330(s32);

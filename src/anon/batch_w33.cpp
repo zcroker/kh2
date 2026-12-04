@@ -57,7 +57,7 @@ struct Tbl1a8 { u16 pad; u16 count; Ent1a8 e[1]; };
 extern Tbl1a8* D_01c6cb98;
 // 001a8258: moved to src/anon/unit_001a8098.cpp
 
-void func_00239bf8(u8*, u32);
+void YI__SEQUENCE__SetNumber(u8*, u32);
 void wtarget_001ac078(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_001ac078jjjj");
 // 001ac078: moved to src/anon/unit_001abb28.cpp
 
@@ -98,8 +98,8 @@ struct Ev234 { s32 type; s32 id; u32 a, b, c, d; u32 pad[2]; };
 extern Ev234 D_01dadc00[];
 extern s32 D_0035e360;
 extern s32 D_0035e368;
-u32 wtarget_00234298(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_00234298jjjj");
-u32 wtarget_00234298(u32 a, u32 b, u32 c, u32 d);  // 0x00234298: definition moved into src/anon/unit_002335e8.cpp
+u32 YI__MCARD__queue_chdir(u32 a, u32 b, u32 c, u32 d) asm("_Z22YI__MCARD__queue_chdirjjjj");
+u32 YI__MCARD__queue_chdir(u32 a, u32 b, u32 c, u32 d);  // 0x00234298: definition moved into src/anon/unit_002335e8.cpp
 
 struct Slot236 { u8 used; u8 pad[3]; s32 a; s32 b; s32 pad2; s32 x; s32 y; };
 extern Slot236 D_0035e440[];

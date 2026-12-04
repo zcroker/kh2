@@ -49,7 +49,7 @@ void func_002ee730(void*);
 s32 func_002bc1e8(s32);
 u32 func_0010c7e8(u32);
 void kn__Stitch__shotEffect(u32, u32);
-void func_00239848(void*);  // set_vtbl_36eb28_then_call
+void YI__SEQUENCE__dtor_base(void*);  // set_vtbl_36eb28_then_call
 void func_00106420(void*);
 void func_001d48b0(void*);
 u8 kn__DrawParam__DrawParam(void*);

@@ -296,8 +296,8 @@ extern u32 D_00361998 asm("D_00361998");
 extern u8 D_00363880 asm("D_00363880");
 extern u8 D_003637e0 asm("D_003637e0");
 void func_00170950(u32) asm("_ZN2YS10CACHE_BUFF4FreeEPv");
-void func_0023c098(void*) asm("func_0023c098");
-void func_002369f0(void*) asm("func_002369f0");
+void YI__LAYOUT__dtor(void*) asm("YI__LAYOUT__dtor");
+void YI__IMAGE_FREEZE__dtor(void*) asm("YI__IMAGE_FREEZE__dtor");
 void func_002bf170(u8* self) asm("func_002bf170");
 void func_002bf170(u8* self) {
     *(u32*)(self + 0) = (u32)&D_003619a8;
@@ -311,8 +311,8 @@ void func_002bf170(u8* self) {
 
     func_00170950(*(u32*)(self + 156));
     *(u32*)(self + 0) = (u32)&D_00363880;
-    func_0023c098((void*)(self + 64));
-    func_002369f0((void*)(self + 40));
+    YI__LAYOUT__dtor((void*)(self + 64));
+    YI__IMAGE_FREEZE__dtor((void*)(self + 40));
     *(u32*)(self + 0) = (u32)&D_003637e0;
 }
 }  // namespace n002bf170
@@ -332,8 +332,8 @@ void func_002bf1f0(u8* self) {
 
     func_00170950(*(u32*)(self + 156));
     *(u32*)(self + 0) = (u32)&D_00363880;
-    func_0023c098((void*)(self + 64));                              
-    func_002369f0((void*)(self + 40));                              
+    YI__LAYOUT__dtor((void*)(self + 64));                              
+    YI__IMAGE_FREEZE__dtor((void*)(self + 40));                              
     *(u32*)(self + 0) = (u32)&D_003637e0;
 }
 }  // namespace n002bf1f0
@@ -353,8 +353,8 @@ u32 func_002bf270(u8* self) {
 
     func_00170950(*(u32*)(self + 156));
     *(u32*)(self + 0) = (u32)&D_00363880;
-    func_0023c098((void*)(self + 64));                              
-    func_002369f0((void*)(self + 40));                              
+    YI__LAYOUT__dtor((void*)(self + 64));                              
+    YI__IMAGE_FREEZE__dtor((void*)(self + 40));                              
     *(u32*)(self + 0) = (u32)&D_003637e0;
     return func_00105110(self);
 }

@@ -262,7 +262,7 @@ void func_0021e9d0(f32* m, u32 a);  // 0x0021e9d0: definition moved into src/ano
 struct Bits239f78 { u32 b0 : 1; u32 b1 : 1; u32 rest : 30; };
 
 // Sets the scale z and flags whether the scale differs from (1,1,1).
-void func_00239f78(u8* p, f32 f);  // 0x00239f78: definition moved into src/anon/unit_00239988.cpp
+void YI__SEQUENCE__SetScaleZ(u8* p, f32 f);  // 0x00239f78: definition moved into src/anon/unit_00239988.cpp
 
 // ---------------------------------------------------------------------------
 void func_0023d2b0(void);

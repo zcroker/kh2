@@ -29,6 +29,6 @@ s32 sceMcGetSlotMax(s32);
 s32 sceMcSync(s32, s32, s32*);
 void sceMcGetInfo(s32, s32, s32*, s32*, s32*);
 
-void func_00234f60(void);  // 0x00234f60: definition moved into src/anon/unit_00234f60.cpp
+void YI__MCARD__command_get_info(void);  // 0x00234f60: definition moved into src/anon/unit_00234f60.cpp
 
 }

@@ -213,8 +213,8 @@ struct S239 {
     f32 f104; f32 f108; s32 f10c; u8 pad3[4]; u32 f114; u8 pad4[40]; u32 f140; u32 f144;
 };
 s32 func_00239af8(S239*, u32);
-void ctarget_00239c68(S239* p, u32 a1, u32 a2, u32 a3) asm("_Z16ctarget_00239c68jjjj");
-void ctarget_00239c68(S239* p, u32 a1, u32 a2, u32 a3);  // 0x00239c68: definition moved into src/anon/unit_00239988.cpp
+void YI__SEQUENCE__ChangeNumber(S239* p, u32 a1, u32 a2, u32 a3) asm("_Z26YI__SEQUENCE__ChangeNumberjjjj");
+void YI__SEQUENCE__ChangeNumber(S239* p, u32 a1, u32 a2, u32 a3);  // 0x00239c68: definition moved into src/anon/unit_00239988.cpp
 
 s32 func_00287bc0(void);
 u8* func_00257770(void);

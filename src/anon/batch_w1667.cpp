@@ -3,7 +3,7 @@
 extern "C" {
 void dk__COMMAND_DRAW__resetCommandImage(void);
 void __ieee754_sqrt(void);
-void wtarget_00239bf8(u8*) asm("_Z16wtarget_00239bf8jjjj");
+void YI__SEQUENCE__SetNumber(u8*) asm("_Z23YI__SEQUENCE__SetNumberjjjj");
 void func_00303698(u32, void*);
 void fflush(void);
 void YS__PRIORITYTARGET__search(void*, u32, u32);

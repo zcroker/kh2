@@ -254,14 +254,14 @@ u32 func_0021efa8(u32, u32, u32, u32);
 u32 KeThResHd_Init(u32, u32, u32, u32);
 u32 func_00228420(u32, u32, u32, u32);
 u32 func_0022d2e0(u32, u32, u32, u32);
-u32 func_00234098(u32, u32, u32, u32);
-u32 func_002341e8(u32, u32, u32, u32);
-u32 func_00234298(u32, u32, u32, u32);
-u32 func_002342f0(u32, u32, u32, u32);
-u32 func_002343a8(u32, u32, u32, u32);
+u32 YI__MCARD__queue_get_info(u32, u32, u32, u32);
+u32 YI__MCARD__queue_format(u32, u32, u32, u32);
+u32 YI__MCARD__queue_chdir(u32, u32, u32, u32);
+u32 YI__MCARD__queue_mkdir(u32, u32, u32, u32);
+u32 YI__MCARD__queue_delete(u32, u32, u32, u32);
 u32 func_00236cc0(u32, u32, u32, u32);
-u32 func_00239bf8(u32, u32, u32, u32);
-u32 func_00239df0(u32, u32, u32, u32);
+u32 YI__SEQUENCE__SetNumber(u32, u32, u32, u32);
+u32 YI__SEQUENCE__SetZRotate(u32, u32, u32, u32);
 u32 func_00239fd0(u32, u32, u32, u32);
 u32 func_0023a9c0(u32, u32, u32, u32);
 u32 YI__LAYOUT__Control(u32, u32, u32, u32);
@@ -789,7 +789,7 @@ u32 YI__MCARD__EntryChangedir(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00234630: d
 
 u32 func_00234650(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00234650: definition moved into src/anon/unit_002335e8.cpp
 
-u32 func_002346a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002346a0: definition moved into src/anon/unit_002335e8.cpp
+u32 YI__MCARD__EntryDelete(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002346a0: definition moved into src/anon/unit_002335e8.cpp
 
 u32 YI__LAYOUT__GetImageUnit(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023c4d8: definition moved into src/anon/unit_0023bc58.cpp
 

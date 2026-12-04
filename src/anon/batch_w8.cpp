@@ -107,8 +107,8 @@ void sa__MUSICAL_COMBO__updateGauge(void*);
 void dk__Sprite3D__update(void*);
 void sa__MUSICAL_COMBO__update(void* p);  // 00229d68: moved to src/sasa/musical_combo.cpp (linked unit)
 
-void func_00234188(u32, u32, u32, u32, u32, u32);
-void func_002345c0(u32 a, u32 b, u32 c, u32 d, u32 e);  // 0x002345c0: definition moved into src/anon/unit_002335e8.cpp
+void YI__MCARD__queue_get_dir(u32, u32, u32, u32, u32, u32);
+void YI__MCARD__EntryGetDir(u32 a, u32 b, u32 c, u32 d, u32 e);  // 0x002345c0: definition moved into src/anon/unit_002335e8.cpp
 
 struct P23 { s16 a; s16 pad[3]; s16 b; };
 void Tz__MenuObj__SetAdjustPos(u8* p, u32 i, s16 a, s16 b);  // 0x0023e738: definition moved into src/anon/unit_0023e5d0.cpp

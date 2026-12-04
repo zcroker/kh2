@@ -209,7 +209,7 @@ void func_00239700(u8*);
 u32 YS__FONT__GetSequence(void);  // get_global_1c7cec0
 u32 func_001ab800(void);
 void YI__SEQUENCE__Init(u8*, u32, u32);
-void func_00239bf8(u8*, u8);
+void YI__SEQUENCE__SetNumber(u8*, u8);
 void func_001aa668(u8*, u8*);
 // 001aca98: moved to src/anon/unit_001abb28.cpp
 
@@ -286,8 +286,8 @@ s32 YS__TREASURE__IsInfoEmpty(void);  // compare_two_globals
 u32 YS__TREASURE__GetInfoNum(void);  // mod8_of_difference
 void func_001382b8(u32);
 void func_001978f0(f32);
-void wtarget_00226bd0(u32 a0, u32, u32, u32) asm("_Z16wtarget_00226bd0jjjj");
-void wtarget_00226bd0(u32 a0, u32, u32, u32);  // 0x00226bd0: definition moved into src/anon/unit_00224780.cpp
+void sa__EVENT__event_end_sub(u32 a0, u32, u32, u32) asm("_Z24sa__EVENT__event_end_subjjjj");
+void sa__EVENT__event_end_sub(u32 a0, u32, u32, u32);  // 0x00226bd0: definition moved into src/anon/unit_00224780.cpp
 
 // ---- 002309c8
 union FP230 { f32* p; f32 f; };

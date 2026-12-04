@@ -265,9 +265,9 @@ extern u32 D_0035f210;
 void func_0028d980(u8*, s32, u32, u32, u32, s32, s32, s32, s32);
 void Tz__Jiminy__SetupMainFrameLR(void);  // 0x00275d10: definition moved into src/anon/unit_002748a0.cpp
 
-void func_00276088(u32, s32*, s32*);
+void Tz__Jiminy__GetMainFrameLRMess(u32, s32*, s32*);
 extern u16 D_00373d70[3];
-void func_00276150(u32 a, s32* out0, s32* out1);  // 0x00276150: definition moved into src/anon/unit_002748a0.cpp
+void Tz__Jiminy__GetMainFrameLRMode(u32 a, s32* out0, s32* out1);  // 0x00276150: definition moved into src/anon/unit_002748a0.cpp
 u8* func_0023f1b0(void*);
 u32 YI__LAYOUT__SearchSequence(u8*, s32, s32);
 u32 Tz__MenuUtil__GetLaySeq(void* a, s16* keys, s16* vals);  // 0028dbf8: moved to src/anon/unit_0028c878.cpp

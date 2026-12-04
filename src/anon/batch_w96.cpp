@@ -13,7 +13,7 @@ void func_001396b0(u32);
 void func_0031a260(u32, u32);
 void func_00138c40(u32, u32, u32);
 void YI__SEQUENCE__Init(u32, u32, u32);
-void func_00239bf8(u32, u32);
+void YI__SEQUENCE__SetNumber(u32, u32);
 void dk__NEXT_EXP__initNumber(u32);
 u32 func_0023aa78(u32);
 void dk__INFO_BASE__create(u32, u32, u32, u32, u32, u32);

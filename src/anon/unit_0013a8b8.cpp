@@ -193,7 +193,7 @@ void dk__COMMAND_ONE__draw(W1790Obj* o) {
 // 0013ac60 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0013ac60 {
 extern u8 D_00348000 asm("D_00348000");
-u32 func_00239bf8(...) asm("func_00239bf8");
+u32 YI__SEQUENCE__SetNumber(...) asm("YI__SEQUENCE__SetNumber");
 u32 func_0013ac60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0013ac60");
 u32 func_0013ac60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
@@ -206,7 +206,7 @@ u32 func_0013ac60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     r6 = (u32)(r6 << 2);
     r6 = (u32)(r6 + r15);
     r5 = *(u32*)((u32)r6 + (s32)(0));
-    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239bf8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__SEQUENCE__SetNumber)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 } // n0013ac60
 

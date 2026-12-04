@@ -138,9 +138,9 @@ u32 func_001d7458(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d7458: definition mo
 
 u32 func_001da1d8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001da1d8: definition moved into src/anon/unit_001d9d00.cpp
 
-u32 func_0028e000(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028e000: moved to src/anon/unit_0028c878.cpp
+u32 Tz__MultiSeq__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028e000: moved to src/anon/unit_0028c878.cpp
 
-u32 func_0028e040(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028e040: moved to src/anon/unit_0028c878.cpp
+u32 Tz__MultiSeq__dtor_complete(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028e040: moved to src/anon/unit_0028c878.cpp
 
 u32 func_002c9ed8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x2c9ed8: moved to src/anon/unit_002c9998.cpp
 

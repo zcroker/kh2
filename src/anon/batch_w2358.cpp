@@ -69,7 +69,7 @@ void sa__EVENT__set_bin_seq_pos_move(Cmd*, void*);
 void sa__EVENT__set_bin_black_fog(Cmd*, void*);
 void sa__EVENT__set_bin_fog(Cmd*, void*);
 void sa__EVENT__set_player_offset_camera(Cmd*, void*);
-void func_0022d238(Cmd*, void*);
+void sa__EVENT__set_bin_sky_off(Cmd*, void*);
 void sa__EVENT__set_bin_hide_fobj(Cmd*, void*);
 void sa__EVENT__set_seq_mob(Cmd*, void*);
 void sa__EVENT__set_bin_countdown(Cmd*, void*);

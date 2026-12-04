@@ -19,7 +19,7 @@ struct Obj {
 };
 extern "C" {
 u8* GetImage294(void*, s32) asm("_ZN2YI12IMAGE_FREEZE8GetImageEi");
-void wtarget294_00239bf8(void*, s32) asm("_Z16wtarget_00239bf8jjjj");
+void wtarget294_00239bf8(void*, s32) asm("_Z23YI__SEQUENCE__SetNumberjjjj");
 s32 func_0023c5a0(Obj*, s32);
 void YI__SEQUENCE__Init(Item*, u8*, u8*);
 u8 YI__LAYOUT__GetLoopMode(Obj*);

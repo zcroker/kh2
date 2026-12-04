@@ -969,7 +969,7 @@ void Tz__JmAnsem__GetHaveReport(void) asm("Tz__JmAnsem__GetHaveReport");
 void func_0029a2a0(void) asm("func_0029a2a0");
 void func_00275a80(void) asm("func_00275a80");
 s32 func_00287bc0(void) asm("func_00287bc0");
-void func_00276088(s32, s32*, s32*) asm("func_00276088");
+void Tz__Jiminy__GetMainFrameLRMess(s32, s32*, s32*) asm("Tz__Jiminy__GetMainFrameLRMess");
 void Tz__Jiminy__SetMainFrameLRMess(s32, s32) asm("Tz__Jiminy__SetMainFrameLRMess");
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
 void func_00275e68(s32) asm("func_00275e68");
@@ -1005,7 +1005,7 @@ void Tz__JmCollection__Setup(void) {
     Tz__JmAnsem__GetHaveReport();
     func_0029a2a0();
     func_00275a80();
-    func_00276088(func_00287bc0(), &x, &y);
+    Tz__Jiminy__GetMainFrameLRMess(func_00287bc0(), &x, &y);
     Tz__Jiminy__SetMainFrameLRMess(x, y);
     func_00275e68(Tz__JmWorldSel__GetId2WorldName(15, 0));
     for (; i < 2; i++) {

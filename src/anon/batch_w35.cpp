@@ -126,8 +126,8 @@ struct REnt { u32 type, id, a, b, c, d; u32 pad[2]; };
 extern s32 D_0035e360;
 extern u32 D_0035e368;
 extern REnt D_01dadc00[];
-u32 wtarget_002343a8(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002343a8jjjj");
-u32 wtarget_002343a8(u32 a, u32 b, u32 c, u32 d);  // 0x002343a8: definition moved into src/anon/unit_002335e8.cpp
+u32 YI__MCARD__queue_delete(u32 a, u32 b, u32 c, u32 d) asm("_Z23YI__MCARD__queue_deletejjjj");
+u32 YI__MCARD__queue_delete(u32 a, u32 b, u32 c, u32 d);  // 0x002343a8: definition moved into src/anon/unit_002335e8.cpp
 
 extern u8* D_0035ec90;
 void func_00242408(void);  // set_global_crc_m1
@@ -191,8 +191,8 @@ typedef void (*VFn2)(void*, void*);
 void func_00322e18(u8* p);  // 0x00322e18: definition moved into src/anon/unit_00321728.cpp
 
 extern u8 D_00363880[];
-void func_0023c098(void*);  // set_vtbl_36eae8_then_call
-void func_002369f0(void*);  // set_vtbl_36eac8_then_call
+void YI__LAYOUT__dtor(void*);  // set_vtbl_36eae8_then_call
+void YI__IMAGE_FREEZE__dtor(void*);  // set_vtbl_36eac8_then_call
 void func_00325aa0(u8* p);  // 0x00325aa0: definition moved into src/anon/unit_00324808.cpp
 }
 

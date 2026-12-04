@@ -77,7 +77,7 @@ f32* tz_load_data_alloc(u32, void*) asm("_ZN2Tz13LoadDataAllocEjj");
 f32 sa_get_float(void*) asm("_ZN2sa5EVENT9get_floatEPv");
 void func_0014f030(f32*, f32, f32, f32);  // obj_set_lerp_params
 void sa__EVENT__setScale(s32, u32, f32);
-void func_0022e7e8(void*);
+void sa__EVENT__objScaleTaskFinalizer(void*);
 void func_0022e728(void*);
 union W279H { s16 h; u8 c; };
 union W279P { f32* p; u8 c; };

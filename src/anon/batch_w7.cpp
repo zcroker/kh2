@@ -33,7 +33,7 @@ u32 pppPartMngGetPos(u32);
 void ryj__EFFECT__Init(void);
 void ryj__PAX__TaskStart(void);
 void sa__MUSICAL_COMBO__createCircle(u32, u32, u32, u32, f32);
-void func_002340f0(u32, u32, u32, u32, u32, u32);
+void YI__MCARD__queue_get_dir_root(u32, u32, u32, u32, u32, u32);
 u32 sceDmaGetChan(u32);
 void sceDmaSend(u32, void*);
 u32 func_002537c8(u32);

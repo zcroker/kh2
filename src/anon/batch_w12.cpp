@@ -36,7 +36,7 @@ s32 pppPartMngIsWaiting(u32);
 void ryj__LAST_XEMNUS_LASER__init(void*);
 s32 func_00197920(void);
 void func_00226dc8(void);
-void func_00234670(s32, u32, s32, s32, s32);
+void YI__MCARD__EntryMakeFile(s32, u32, s32, s32, s32);
 void Tz__CmConfig__UpdateList(void*);
 void func_0027d540(void);
 void Tz__CmConfig__UpdateActive(void);

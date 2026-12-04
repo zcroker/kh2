@@ -49,7 +49,7 @@ void func_00139510(void*);
 void Tz__CmTutorial__LeaveList(s32);
 void func_00287c78(s32);
 void func_0028b8a0(void*);
-u8 func_0023f820(void*);
+u8 Tz__LayFile__dtor_base(void*);
 u32 func_002b823c(void);
 Q128* func_002cb890(void*, void*);  // hash_bucket_get
 void func_002cd878(void*, u32, s32, f32);
@@ -166,7 +166,7 @@ void sa__EVENT__set_bin_effect_delete(u8* p);  // 0x0022dd40: definition moved i
 
 u32* func_00232e60(void);  // 0x00232e60: definition moved into src/anon/unit_00231500.cpp
 
-void func_00236148(void);  // 0x00236148: definition moved into src/anon/unit_00234f60.cpp
+void YI__MCARD__Control(void);  // 0x00236148: definition moved into src/anon/unit_00234f60.cpp
 
 void SEQUENCE_D0(void* self);  // 0x00239898: definition moved into src/anon/unit_002384f8.cpp
 
@@ -175,7 +175,7 @@ void func_002835d8(void);  // 0x002835d8: definition moved into src/anon/unit_00
 
 void func_00287b30(void);  // 0x00287b30: definition moved into src/anon/unit_00286d28.cpp
 
-u8 func_0028b7f8(void** p);  // 0x0028b7f8: definition moved into src/anon/unit_00288b00.cpp
+u8 Tz__SaveFile__dtor(void** p);  // 0x0028b7f8: definition moved into src/anon/unit_00288b00.cpp
 
 
 void func_002bd538(void);  // 0x002bd538: definition moved into src/anon/unit_002bc978.cpp

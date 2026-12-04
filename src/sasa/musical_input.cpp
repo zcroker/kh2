@@ -133,7 +133,7 @@ void func_0031a838(void*);
 void func_00239700(void*);
 void sa__MUSICAL_SCORE__create(void*, u32, s32*, u8*);
 void func_00229678(void*, u32, s32);
-u32 func_0022b688(s32);
+u32 sa__MUSICAL_TARGET__create(s32);
 void func_002251c8(s32);
 void sa__MUSICAL__setSuccess(s32);
 void sa__MUSICAL__addScore(s32);
@@ -142,9 +142,9 @@ void sa__MUSICAL__clearCombo(s32);
 
 void* sa__MUSICAL_INPUT__BadPrint(void*);
 void sa__MUSICAL_INPUT__BadScore(s32);
-void func_0022afe8(s32);
+void sa__MUSICAL_INPUT__GoodScore(s32);
 u32 sa__MUSICAL_INPUT__GoodPrint(void*);
-void func_0022afa0(s32);
+void sa__MUSICAL_INPUT__ExcellentScore(s32);
 u32 sa__MUSICAL_INPUT__ExcellentPrint(void*);
 void sa__MUSICAL_INPUT__create(W1636Score* s, s32 type);
 }
@@ -185,10 +185,10 @@ void sa__MUSICAL_COMBO__printTask(W1636Task* t)
         s32 before = now < start;
         if (!before && now <= end && (func_00167f18(0)->bits & 4)) {
             if (*pcount < max) {
-                func_0022afe8(se);
+                sa__MUSICAL_INPUT__GoodScore(se);
                 sa__MUSICAL_INPUT__GoodPrint(&pos);
             } else {
-                func_0022afa0(se);
+                sa__MUSICAL_INPUT__ExcellentScore(se);
                 sa__MUSICAL_INPUT__ExcellentPrint(&pos);
             }
             func_00224950(sound);
@@ -542,7 +542,7 @@ void sa__MUSICAL_INPUT__scorePrint(s32 n, u32 b) {
 }
 
 u32 sa__MUSICAL_INPUT__ExcellentPrint(void* v) {
-    u32 r = func_0022b688(142);
+    u32 r = sa__MUSICAL_TARGET__create(142);
     Q16 t;
     QCOPY(&t, v);
     dk__Sprite3D__setPos((void*)r, &t);
@@ -551,7 +551,7 @@ u32 sa__MUSICAL_INPUT__ExcellentPrint(void* v) {
 }
 
 u32 sa__MUSICAL_INPUT__GoodPrint(void* q) {
-    u32 v = func_0022b688(141);
+    u32 v = sa__MUSICAL_TARGET__create(141);
     Q16 t;
     QCOPY(&t, q);
     dk__Sprite3D__setPos((void*)v, &t);
@@ -561,19 +561,19 @@ u32 sa__MUSICAL_INPUT__GoodPrint(void* q) {
 
 void* sa__MUSICAL_INPUT__BadPrint(void* p) {
     u8 tmp[16] __attribute__((aligned(16)));
-    void* v = (void*)func_0022b688(140);
+    void* v = (void*)sa__MUSICAL_TARGET__create(140);
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(tmp), "r"(p) : "$8", "memory");
     dk__Sprite3D__setPos(v, tmp);
     func_002251c8(12103);
     return v;
 }
 
-void func_0022afa0(s32 a) {
+void sa__MUSICAL_INPUT__ExcellentScore(s32 a) {
     sa__MUSICAL__setSuccess(a);
-    func_0022afe8((s32)((f32)a * 1.5f));
+    sa__MUSICAL_INPUT__GoodScore((s32)((f32)a * 1.5f));
 }
 
-s32 func_0022afe8_impl(s32 a0) asm("func_0022afe8");
+s32 func_0022afe8_impl(s32 a0) asm("sa__MUSICAL_INPUT__GoodScore");
 s32 func_0022afe8_impl(s32 a0) {
     s32 s0 = a0;
     s32 v = sa__MUSICAL__getStage();
@@ -620,8 +620,8 @@ W1636Pad* func_00167bf0(s32);
 s32 isMusicalInputAllOk(void) asm("_ZN2sa6VIEWER19isMusicalInputAllOkEv");
 void func_002248d0(void);
 void func_002248c0_v(void) asm("sa__MUSICAL__clearCombo");
-s32 func_0022afa0_r(s32) asm("func_0022afa0");
-s32 func_0022afe8_r(s32) asm("func_0022afe8");
+s32 func_0022afa0_r(s32) asm("sa__MUSICAL_INPUT__ExcellentScore");
+s32 func_0022afe8_r(s32) asm("sa__MUSICAL_INPUT__GoodScore");
 }
 void func_0022b108(W1636Task* t) asm("func_0022b108");
 void func_0022b108(W1636Task* t)

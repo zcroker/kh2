@@ -689,7 +689,7 @@ s32 has_ansem_entry(u32) asm("_ZN2Tz6JmInfo13HasAnsemEntryEj");
 u8* item_each(void*) asm("_ZN2YS10ITEM_TABLE4EachEPKS0_");
 void command_menu_clear(void*) asm("_ZN2YS12COMMAND_MENU5clearEv");
 void mission_add_count(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
-void wtarget_00239bf8(void*, s32) asm("_Z16wtarget_00239bf8jjjj");
+void YI__SEQUENCE__SetNumber(void*, s32) asm("_Z23YI__SEQUENCE__SetNumberjjjj");
 void menu_help_leave(void) asm("_ZN2Tz9CMenuHelp5LeaveEv");
 void ssl_bgm_stop(void) asm("_Z12ssl_bgm_stopjjjj");
 u8* oarashi_config(void*) asm("_ZN2Ti9MGOarashi6configEv");

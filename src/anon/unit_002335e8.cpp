@@ -361,7 +361,7 @@ extern s32 D_0035e360 asm("D_0035e360");
 extern s32 D_0035e364 asm("D_0035e364");
 extern s32 D_0035e36c asm("D_0035e36c");
 extern s32 D_0035e370 asm("D_0035e370");
-void func_00236148(void) asm("func_00236148");
+void YI__MCARD__Control(void) asm("YI__MCARD__Control");
 void func_002f2508(s32) asm("func_002f2508");
 void func_00233f18(s32 id) asm("func_00233f18");
 void func_00233f18(s32 id) {
@@ -372,20 +372,20 @@ void func_00233f18(s32 id) {
             i++;
             i &= 0x3f;
             if (D_01dadc00[c].b == id) {
-                func_00236148();
+                YI__MCARD__Control();
                 func_002f2508(0);
                 goto retry;
             }
         }
         if (D_0035e370 != 0 && D_0035e36c == id) {
             do {
-                func_00236148();
+                YI__MCARD__Control();
                 func_002f2508(0);
             } while (D_0035e370 != 0);
         }
     } else {
         while (D_0035e360 != D_0035e364 || D_0035e370 != 0) {
-            func_00236148();
+            YI__MCARD__Control();
             func_002f2508(0);
         }
     }
@@ -413,8 +413,8 @@ extern u32 D_0035e368 asm("D_0035e368");
 struct TargetEv { u32 active, serial, a, b, c, pad[3]; };
 extern TargetEv D_01dadc00[] asm("D_01dadc00");
 /*TARGET 00234098*/
-u32 wtarget_00234098(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_00234098jjjj");
-u32 wtarget_00234098(u32 a, u32 b, u32 c, u32 d) {
+u32 YI__MCARD__queue_get_info(u32 a, u32 b, u32 c, u32 d) asm("_Z25YI__MCARD__queue_get_infojjjj");
+u32 YI__MCARD__queue_get_info(u32 a, u32 b, u32 c, u32 d) {
     u32 idx = D_0035e360;
     u32 serial = D_0035e368;
     TargetEv* e = &D_01dadc00[idx];
@@ -439,9 +439,9 @@ extern s32 D_0035e368 asm("D_0035e368");
 extern s32 D_0035e378 asm("D_0035e378");
 /*TARGET 002340f0*/
 /* Queue push: fills the next ring entry (64 slots) and returns its id. */
-s32 func_002340f0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) asm("func_002340f0");
+s32 YI__MCARD__queue_get_dir_root(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) asm("YI__MCARD__queue_get_dir_root");
 /* Queue push: fills the next ring entry (64 slots) and returns its id. */
-s32 func_002340f0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+s32 YI__MCARD__queue_get_dir_root(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
 
     Ent* p = &D_01dadc00[D_0035e360];
     Sub* q = &p->s;
@@ -467,8 +467,8 @@ extern s32 D_0035e360 asm("D_0035e360");
 extern s32 D_0035e368 asm("D_0035e368");
 extern W1761Ev D_01dadc00[64] asm("D_01dadc00");
 /*TARGET 00234188*/
-s32 func_00234188(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) asm("func_00234188");
-s32 func_00234188(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
+s32 YI__MCARD__queue_get_dir(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) asm("YI__MCARD__queue_get_dir");
+s32 YI__MCARD__queue_get_dir(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     W1761Ev* e = &D_01dadc00[D_0035e360];
     s32 id = D_0035e368;
     e->type = 3;
@@ -491,10 +491,10 @@ struct WTarget_w1756 { u32 type; u32 id; u32 a; u32 b; u32 c; u32 pad[3]; };
 extern s32 D_0035e360 asm("D_0035e360");
 extern s32 D_0035e368 asm("D_0035e368");
 extern WTarget_w1756 D_01dadc00[] asm("D_01dadc00");
-u32 wtarget_002341e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_002341e8jjjj");
+u32 YI__MCARD__queue_format(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YI__MCARD__queue_formatjjjj");
 /*TARGET 002341e8*/
-u32 wtarget_002341e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_002341e8jjjj");
-u32 wtarget_002341e8(u32 a0, u32 a1, u32 a2, u32 a3)
+u32 YI__MCARD__queue_format(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YI__MCARD__queue_formatjjjj");
+u32 YI__MCARD__queue_format(u32 a0, u32 a1, u32 a2, u32 a3)
 {
     s32 i = D_0035e360;
     u32 id = D_0035e368;
@@ -517,8 +517,8 @@ extern s32 D_0035e360 asm("D_0035e360");
 extern s32 D_0035e368 asm("D_0035e368");
 extern RE_w1671 D_01dadc00[] asm("D_01dadc00");
 /*TARGET 00234240*/
-s32 func_00234240(s32 a0, s32 a1, s32 a2) asm("func_00234240");
-s32 func_00234240(s32 a0, s32 a1, s32 a2) {
+s32 YI__MCARD__queue_unformat(s32 a0, s32 a1, s32 a2) asm("YI__MCARD__queue_unformat");
+s32 YI__MCARD__queue_unformat(s32 a0, s32 a1, s32 a2) {
     s32 i = D_0035e360;
     s32 id = D_0035e368;
     RE_w1671* e = &D_01dadc00[i];
@@ -539,10 +539,10 @@ struct Ev234 { s32 type; s32 id; u32 a, b, c, d; u32 pad[2]; };
 extern Ev234 D_01dadc00[] asm("D_01dadc00");
 extern s32 D_0035e360 asm("D_0035e360");
 extern s32 D_0035e368 asm("D_0035e368");
-u32 wtarget_00234298(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_00234298jjjj");
+u32 YI__MCARD__queue_chdir(u32 a, u32 b, u32 c, u32 d) asm("_Z22YI__MCARD__queue_chdirjjjj");
 /*TARGET 00234298*/
-u32 wtarget_00234298(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_00234298jjjj");
-u32 wtarget_00234298(u32 a, u32 b, u32 c, u32 d) {
+u32 YI__MCARD__queue_chdir(u32 a, u32 b, u32 c, u32 d) asm("_Z22YI__MCARD__queue_chdirjjjj");
+u32 YI__MCARD__queue_chdir(u32 a, u32 b, u32 c, u32 d) {
     s32 i = D_0035e360;
     s32 id = D_0035e368;
     Ev234* e = &D_01dadc00[i];
@@ -560,7 +560,7 @@ u32 wtarget_00234298(u32 a, u32 b, u32 c, u32 d) {
 
 // 002342f0 (was src/anon/batch_w34.cpp)
 namespace n002342f0 {
-u32 wtarget_002342f0(u32, u32, u32, u32) asm("_Z16wtarget_002342f0jjjj");
+u32 YI__MCARD__queue_mkdir(u32, u32, u32, u32) asm("_Z22YI__MCARD__queue_mkdirjjjj");
 extern s32 D_0035e360 asm("D_0035e360");
 extern s32 D_0035e368 asm("D_0035e368");
 struct Event32 {
@@ -573,10 +573,10 @@ extern Event32 D_01dadc00[] asm("D_01dadc00");
 /*TARGET 002342f0*/
 // 0x001dc920: definition moved into src/anon/unit_001dbfd8.cpp
 
-u32 wtarget_002342f0(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002342f0jjjj");
+u32 YI__MCARD__queue_mkdir(u32 a, u32 b, u32 c, u32 d) asm("_Z22YI__MCARD__queue_mkdirjjjj");
 // 0x001dc920: definition moved into src/anon/unit_001dbfd8.cpp
 
-u32 wtarget_002342f0(u32 a, u32 b, u32 c, u32 d) {
+u32 YI__MCARD__queue_mkdir(u32 a, u32 b, u32 c, u32 d) {
     s32 i = D_0035e360;
     s32 id = D_0035e368;
     Event32* e = &D_01dadc00[i];
@@ -602,11 +602,11 @@ extern Ev32 D_01dadc00[] asm("D_01dadc00");
 // 0x00232590: definition moved into src/anon/unit_00231500.cpp
 
 // Queues an event record in a 64-entry ring; returns its serial number.
-s32 func_00234348(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) asm("func_00234348");
+s32 YI__MCARD__queue_make_file(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) asm("YI__MCARD__queue_make_file");
 // 0x00232590: definition moved into src/anon/unit_00231500.cpp
 
 // Queues an event record in a 64-entry ring; returns its serial number.
-s32 func_00234348(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+s32 YI__MCARD__queue_make_file(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     s32 idx = D_0035e360;
     s32 id = D_0035e368;
     Ev32* ev = &D_01dadc00[idx];
@@ -633,10 +633,10 @@ struct REnt { u32 type, id, a, b, c, d; u32 pad[2]; };
 extern s32 D_0035e360 asm("D_0035e360");
 extern u32 D_0035e368 asm("D_0035e368");
 extern REnt D_01dadc00[] asm("D_01dadc00");
-u32 wtarget_002343a8(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002343a8jjjj");
+u32 YI__MCARD__queue_delete(u32 a, u32 b, u32 c, u32 d) asm("_Z23YI__MCARD__queue_deletejjjj");
 /*TARGET 002343a8*/
-u32 wtarget_002343a8(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002343a8jjjj");
-u32 wtarget_002343a8(u32 a, u32 b, u32 c, u32 d) {
+u32 YI__MCARD__queue_delete(u32 a, u32 b, u32 c, u32 d) asm("_Z23YI__MCARD__queue_deletejjjj");
+u32 YI__MCARD__queue_delete(u32 a, u32 b, u32 c, u32 d) {
     s32 i = D_0035e360;
     u32 id = D_0035e368;
     REnt* e = &D_01dadc00[i];
@@ -659,8 +659,8 @@ extern Ev234 D_01dadc00[64] asm("D_01dadc00");
 extern s32 D_0035e360 asm("D_0035e360");
 extern s32 D_0035e368 asm("D_0035e368");
 /*TARGET 00234400*/
-s32 func_00234400(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("func_00234400");
-s32 func_00234400(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
+s32 YI__MCARD__queue_read(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("YI__MCARD__queue_read");
+s32 YI__MCARD__queue_read(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
     s32 i = D_0035e360;
     s32 seq = D_0035e368;
     Ev234* ev = &D_01dadc00[i];
@@ -684,8 +684,8 @@ extern s32 D_0035e360 asm("D_0035e360");
 extern s32 D_0035e368 asm("D_0035e368");
 extern Q234460 D_01dadc00[64] asm("D_01dadc00");
 /*TARGET 00234460*/
-s32 func_00234460(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("func_00234460");
-s32 func_00234460(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
+s32 YI__MCARD__queue_write(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("YI__MCARD__queue_write");
+s32 YI__MCARD__queue_write(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
     s32 i = D_0035e360;
     s32 id = D_0035e368;
     Q234460* q = &D_01dadc00[i];
@@ -753,7 +753,7 @@ u32 func_00234520(u32 a) {
 
 // 00234570 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00234570 {
-u32 func_00234098(u32, u32, u32, u32) asm("_Z13func_00234098jjjj");
+u32 YI__MCARD__queue_get_info(u32, u32, u32, u32) asm("_Z25YI__MCARD__queue_get_infojjjj");
 /*TARGET 00234570*/
 // 0022d318: moved to src/sasa/event_layout.cpp (linked unit)
 
@@ -761,13 +761,13 @@ u32 func_00234570(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00234570jjjj");
 // 0022d318: moved to src/sasa/event_layout.cpp (linked unit)
 
 u32 func_00234570(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00234098(a0, 0x00000000u, a1, a3);
+    return YI__MCARD__queue_get_info(a0, 0x00000000u, a1, a3);
 }
 }  // namespace n00234570
 
 // 00234590 (was src/anon/batch_w7.cpp)
 namespace n00234590 {
-void func_002340f0(u32, u32, u32, u32, u32, u32) asm("func_002340f0");
+void YI__MCARD__queue_get_dir_root(u32, u32, u32, u32, u32, u32) asm("YI__MCARD__queue_get_dir_root");
 /*TARGET 00234590*/
 // 00229d40: moved to src/sasa/musical_combo.cpp (linked unit)
 
@@ -775,7 +775,7 @@ void YI__MCARD__EntryInfoRoot(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0) asm("YI__M
 // 00229d40: moved to src/sasa/musical_combo.cpp (linked unit)
 
 void YI__MCARD__EntryInfoRoot(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0) {
-    func_002340f0(a0, 0, a1, a2, a3, t0);
+    YI__MCARD__queue_get_dir_root(a0, 0, a1, a2, a3, t0);
 }
 }  // namespace n00234590
 
@@ -783,96 +783,96 @@ void YI__MCARD__EntryInfoRoot(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0) {
 namespace n002345c0 {
 // 00229d68: moved to src/sasa/musical_combo.cpp (linked unit)
 
-void func_00234188(u32, u32, u32, u32, u32, u32) asm("func_00234188");
+void YI__MCARD__queue_get_dir(u32, u32, u32, u32, u32, u32) asm("YI__MCARD__queue_get_dir");
 /*TARGET 002345c0*/
-void func_002345c0(u32 a, u32 b, u32 c, u32 d, u32 e) asm("func_002345c0");
-void func_002345c0(u32 a, u32 b, u32 c, u32 d, u32 e) {
-    func_00234188(a, 0, b, c, d, e);
+void YI__MCARD__EntryGetDir(u32 a, u32 b, u32 c, u32 d, u32 e) asm("YI__MCARD__EntryGetDir");
+void YI__MCARD__EntryGetDir(u32 a, u32 b, u32 c, u32 d, u32 e) {
+    YI__MCARD__queue_get_dir(a, 0, b, c, d, e);
 }
 }  // namespace n002345c0
 
 // 002345f0 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002345f0 {
-u32 func_002341e8(u32, u32, u32, u32) asm("_Z13func_002341e8jjjj");
+u32 YI__MCARD__queue_format(u32, u32, u32, u32) asm("_Z23YI__MCARD__queue_formatjjjj");
 /*TARGET 002345f0*/
 u32 YI__MCARD__EntryFormat(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YI__MCARD__EntryFormatjjjj");
 u32 YI__MCARD__EntryFormat(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002341e8(a0, 0x00000000u, a1, a3);
+    return YI__MCARD__queue_format(a0, 0x00000000u, a1, a3);
 }
 }  // namespace n002345f0
 
 // 00234610 (was gap)
 namespace n00234610 {
-u32 func_00234240(u32, u32, u32) asm("func_00234240");
+u32 YI__MCARD__queue_unformat(u32, u32, u32) asm("YI__MCARD__queue_unformat");
 u32 func_00234610(u32 a0, u32 a1) asm("func_00234610");
-u32 func_00234610(u32 a0, u32 a1) { return func_00234240(a0, 0, a1); }
+u32 func_00234610(u32 a0, u32 a1) { return YI__MCARD__queue_unformat(a0, 0, a1); }
 }  // namespace n00234610
 
 // 00234630 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00234630 {
-u32 func_00234298(u32, u32, u32, u32) asm("_Z13func_00234298jjjj");
+u32 YI__MCARD__queue_chdir(u32, u32, u32, u32) asm("_Z22YI__MCARD__queue_chdirjjjj");
 /*TARGET 00234630*/
 u32 YI__MCARD__EntryChangedir(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25YI__MCARD__EntryChangedirjjjj");
 u32 YI__MCARD__EntryChangedir(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00234298(a0, 0x00000000u, a1, a2);
+    return YI__MCARD__queue_chdir(a0, 0x00000000u, a1, a2);
 }
 }  // namespace n00234630
 
 // 00234650 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00234650 {
-u32 func_002342f0(u32, u32, u32, u32) asm("_Z13func_002342f0jjjj");
+u32 YI__MCARD__queue_mkdir(u32, u32, u32, u32) asm("_Z22YI__MCARD__queue_mkdirjjjj");
 /*TARGET 00234650*/
 u32 func_00234650(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00234650jjjj");
 u32 func_00234650(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002342f0(a0, 0x00000000u, a1, a2);
+    return YI__MCARD__queue_mkdir(a0, 0x00000000u, a1, a2);
 }
 }  // namespace n00234650
 
 // 00234670 (was src/anon/batch_w9.cpp)
 namespace n00234670 {
-void func_00234348(u32, u32, u32, u32, u32, u32) asm("func_00234348");
+void YI__MCARD__queue_make_file(u32, u32, u32, u32, u32, u32) asm("YI__MCARD__queue_make_file");
 /*TARGET 00234670*/
 // 0022acd0: moved to src/sasa/musical_input.cpp (linked unit)
 
-void func_00234670(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0) asm("func_00234670");
+void YI__MCARD__EntryMakeFile(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0) asm("YI__MCARD__EntryMakeFile");
 // 0022acd0: moved to src/sasa/musical_input.cpp (linked unit)
 
-void func_00234670(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0) {
-    func_00234348(a0, 0, a1, a2, a3, t0);
+void YI__MCARD__EntryMakeFile(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0) {
+    YI__MCARD__queue_make_file(a0, 0, a1, a2, a3, t0);
 }
 }  // namespace n00234670
 
 // 002346a0 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002346a0 {
-u32 func_002343a8(u32, u32, u32, u32) asm("_Z13func_002343a8jjjj");
+u32 YI__MCARD__queue_delete(u32, u32, u32, u32) asm("_Z23YI__MCARD__queue_deletejjjj");
 /*TARGET 002346a0*/
-u32 func_002346a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002346a0jjjj");
-u32 func_002346a0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002343a8(a0, 0x00000000u, a1, a2);
+u32 YI__MCARD__EntryDelete(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YI__MCARD__EntryDeletejjjj");
+u32 YI__MCARD__EntryDelete(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return YI__MCARD__queue_delete(a0, 0x00000000u, a1, a2);
 }
 }  // namespace n002346a0
 
 // 002346c0 (was src/anon/batch_w10.cpp)
 namespace n002346c0 {
-void func_00234400(void*, s32, void*, void*, void*, void*) asm("func_00234400");
+void YI__MCARD__queue_read(void*, s32, void*, void*, void*, void*) asm("YI__MCARD__queue_read");
 /*TARGET 002346c0*/
 // 0022c508: moved to src/sasa/event_layout.cpp (linked unit)
 
-void func_002346c0(void* a, void* b, void* c, void* d, void* e) asm("func_002346c0");
+void YI__MCARD__EntryRead(void* a, void* b, void* c, void* d, void* e) asm("YI__MCARD__EntryRead");
 // 0022c508: moved to src/sasa/event_layout.cpp (linked unit)
 
-void func_002346c0(void* a, void* b, void* c, void* d, void* e) {
-    func_00234400(a, 0, b, c, d, e);
+void YI__MCARD__EntryRead(void* a, void* b, void* c, void* d, void* e) {
+    YI__MCARD__queue_read(a, 0, b, c, d, e);
 }
 }  // namespace n002346c0
 
 // 002346f0 (was src/anon/batch_w15.cpp)
 namespace n002346f0 {
-void func_00234460(u32, u32, u32, u32, u32, u32) asm("func_00234460");
+void YI__MCARD__queue_write(u32, u32, u32, u32, u32, u32) asm("YI__MCARD__queue_write");
 /*TARGET 002346f0*/
-void func_002346f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("func_002346f0");
-void func_002346f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
-    func_00234460(a0, 0, a1, a2, a3, a4);
+void YI__MCARD__EntryWrite(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("YI__MCARD__EntryWrite");
+void YI__MCARD__EntryWrite(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
+    YI__MCARD__queue_write(a0, 0, a1, a2, a3, a4);
 }
 }  // namespace n002346f0
 
@@ -917,10 +917,10 @@ extern u32 D_01dae444 asm("D_01dae444");
 /*TARGET 00234778*/
 // 0x0022d7d8: definition moved into src/anon/unit_0022d358.cpp
 
-u32 func_00234778(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00234778jjjj");
+u32 YI__MCARD__GetResultFormat(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26YI__MCARD__GetResultFormatjjjj");
 // 0x0022d7d8: definition moved into src/anon/unit_0022d358.cpp
 
-u32 func_00234778(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YI__MCARD__GetResultFormat(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -1047,8 +1047,8 @@ u32 func_00234830(s32 i) { return D_01dae588[i]; }
 namespace n00234848 {
 extern u8 D_01dae480 asm("D_01dae480");
 /*TARGET 00234848*/
-u32 func_00234848(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00234848jjjjjjjj");
-u32 func_00234848(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YI__MCARD__GetCardType(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22YI__MCARD__GetCardTypejjjjjjjj");
+u32 YI__MCARD__GetCardType(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r4 = (u32)(r4 << 2);
     r15 = (u32)&D_01dae480;
@@ -1063,8 +1063,8 @@ u32 func_00234848(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n00234868 {
 extern u8 D_01dae480 asm("D_01dae480");
 /*TARGET 00234868*/
-u32 func_00234868(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00234868jjjjjjjj");
-u32 func_00234868(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YI__MCARD__GetFormat(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20YI__MCARD__GetFormatjjjjjjjj");
+u32 YI__MCARD__GetFormat(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r4 = (u32)(r4 << 2);
     r15 = (u32)&D_01dae480;

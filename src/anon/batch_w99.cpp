@@ -250,7 +250,7 @@ extern "C" {
 struct S1abb { s32 state; s32 cur; u32 w8; u8 pad[8]; u8 sub[4]; };
 struct Pad1abb { u64 d0; u64 trig; };
 void func_002ba2e8(s32, s32);
-void func_00239bf8(u8*, s32);
+void YI__SEQUENCE__SetNumber(u8*, s32);
 s32 func_00239d10(u8*);
 void func_001991a8(u32, s32);
 void func_001ac728(u8*);

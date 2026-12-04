@@ -229,7 +229,7 @@ void Tz__ItemInfo__MakeEmptyMsg(u8* p, s32 n);  // 0x00282cb8: definition moved 
 
 /* ---- 00287a28 ---- */
 void func_0028c4f8(void);
-void func_0023ede8(void);
+void Tz__Layout__End(void);
 void func_00288b78(void);
 void func_0023ed38(void);
 void func_00287c20(void);  // clear_global_flag_return_m1
@@ -327,7 +327,7 @@ struct Path29 { u32 f0; s32 n; u32 f8; s32 idx; f32 radius; Vec128* pts; };
 /* ---- 0031f6d8: destructor body ---- */
 extern void* D_00350bb0;
 extern void* D_0034e8a8;
-void func_00239848(void*);  // set_vtbl_36eb28_then_call
+void YI__SEQUENCE__dtor_base(void*);  // set_vtbl_36eb28_then_call
 void func_001ac5b8(void*);
 void func_00105110(void*);
 void func_0031f6d8(u8* o);  // 0x0031f6d8: definition moved into src/anon/unit_0031f2f8.cpp

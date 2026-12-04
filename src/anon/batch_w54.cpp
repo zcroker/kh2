@@ -210,7 +210,7 @@ struct Obj232 {
     u8 pad2[24];
     char name[16];
 };
-Obj232* func_00227a60(void*, s32);
+Obj232* sa__EVENT__get_read_wk_by_name(void*, s32);
 char* sa__EVENT__getAudioFileName(void*);
 char* func_002ff2e8(char*, const char*);
 u32 func_00227870(char*, void*, void*);

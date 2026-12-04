@@ -32,7 +32,7 @@ u8 sceDmaSend(u32, void*);
 extern u8 D_0035de54;
 extern s32 D_0035de20;
 extern s32 D_0035de5c;
-void* func_0022b688(u32);
+void* sa__MUSICAL_TARGET__create(u32);
 void dk__Sprite3D__setPos(void*, void*);  // vec_copy_at416_if_diff
 void func_002251c8(u32);
 u32 kn__vrand(s32);  // int_to_float_scaled
@@ -79,8 +79,8 @@ void func_00195858(void*, u32);
 extern void* D_00347f98[];
 extern void** D_00347f80;
 extern u8 D_0035eb98[];
-void func_0023c098(void*);  // set_vtbl_36eae8_then_call
-void func_002369f0(void*);  // set_vtbl_36eac8_then_call
+void YI__LAYOUT__dtor(void*);  // set_vtbl_36eae8_then_call
+void YI__IMAGE_FREEZE__dtor(void*);  // set_vtbl_36eac8_then_call
 void func_0023ee68(void*);
 }
 
@@ -161,7 +161,7 @@ u8 sa__EVENT__isJumpMode(s32 n);  // 0x00225b00: definition moved into src/anon/
 
 void* sa__MUSICAL_INPUT__BadPrint(u8* p);  // 0022af48: moved to src/sasa/musical_input.cpp (linked unit)
 
-void func_00242088(u8* p);  // 0x00242088: definition moved into src/anon/unit_00241fd0.cpp
+void Tz__McSys__randomize_buffer(u8* p);  // 0x00242088: definition moved into src/anon/unit_00241fd0.cpp
 
 void Tz__CmComm__InitConfirmMess(u16* a);  // 0x00258ce8: definition moved into src/anon/unit_002588e8.cpp
 

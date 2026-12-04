@@ -156,7 +156,7 @@ struct Ev234 { s32 type; s32 seq; u32 a, b, c, d, e, f; };
 extern Ev234 D_01dadc00[64];
 extern s32 D_0035e360;
 extern s32 D_0035e368;
-s32 func_00234400(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);  // 0x00234400: definition moved into src/anon/unit_002335e8.cpp
+s32 YI__MCARD__queue_read(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);  // 0x00234400: definition moved into src/anon/unit_002335e8.cpp
 
 u8* func_00236ca8(void*, s32);
 

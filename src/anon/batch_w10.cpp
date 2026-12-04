@@ -33,7 +33,7 @@ void pppPartMngGetCol(void*);
 s32 func_001e2c78(void*);
 void* sa__EVENT__getLayoutFileName(void);
 void func_00170518(void*, s32, s32);
-void func_00234400(void*, s32, void*, void*, void*, void*);
+void YI__MCARD__queue_read(void*, s32, void*, void*, void*, void*);
 void func_0023fbc8(void);
 void func_00288648(void);
 s16* func_00253330(s32);
@@ -156,7 +156,7 @@ void wtarget_00228420(u32 a, u32 b, u32, u32);  // 0x00228420: definition moved 
 
 void sa__EVENT__layout_read_set(void);  // 0022c508: moved to src/sasa/event_layout.cpp (linked unit)
 
-void func_002346c0(void* a, void* b, void* c, void* d, void* e);  // 0x002346c0: definition moved into src/anon/unit_002335e8.cpp
+void YI__MCARD__EntryRead(void* a, void* b, void* c, void* d, void* e);  // 0x002346c0: definition moved into src/anon/unit_002335e8.cpp
 
 void func_0023fb00(s32 a);  // 0x0023fb00: definition moved into src/anon/unit_0023f5b8.cpp
 

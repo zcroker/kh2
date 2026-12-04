@@ -240,10 +240,10 @@ void Layout_init(Layout* self) {
 
 // 00153c80 (was src/anon/tiny.cpp)
 namespace n00153c80 {
-void func_0023ede8(void*) asm("_Z13func_0023ede8Pv");
+void Tz__Layout__End(void*) asm("_Z15Tz__Layout__EndPv");
 /*TARGET 00153c80*/
 void dk__Layout__exit(BD_VALUE* bd) asm("_Z16dk__Layout__exitP8BD_VALUE");
-void dk__Layout__exit(BD_VALUE* bd) { func_0023ede8(bd); }
+void dk__Layout__exit(BD_VALUE* bd) { Tz__Layout__End(bd); }
 }  // namespace n00153c80
 
 // 00153c98 (was src/anon/batch_w1669.cpp)

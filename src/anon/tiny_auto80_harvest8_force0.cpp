@@ -30,11 +30,11 @@ u32 kn__Motion__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 
 u32 kn__AnimationWork__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00132310: definition moved into src/anon/unit_00131418.cpp
 
-u32 func_002361e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002361e0: definition moved into src/anon/unit_00236180.cpp
+u32 YI__IMAGE__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002361e0: definition moved into src/anon/unit_00236180.cpp
 
-u32 func_00237258(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00237258: definition moved into src/anon/unit_00237068.cpp
+u32 YI__SPRITE__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00237258: definition moved into src/anon/unit_00237068.cpp
 
-u32 func_0023cd98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0023cd98: definition moved into src/anon/unit_0023c968.cpp
+u32 YI__VIBRATION__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0023cd98: definition moved into src/anon/unit_0023c968.cpp
 
 u32 func_00252110(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00252110: definition moved into src/anon/unit_00250fb8.cpp
 

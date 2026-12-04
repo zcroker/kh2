@@ -403,7 +403,7 @@ void func_0027a180();  // 0x0027a180: definition moved into src/anon/unit_0027a1
 
 void func_002723e0();  // 0x002723e0: definition moved into src/anon/unit_00271e08.cpp
 
-void func_00290610(u32 self);  // 00290610: moved to src/anon/unit_0028f1e0.cpp
+void Tz__HelpGra__HelpGra(u32 self);  // 00290610: moved to src/anon/unit_0028f1e0.cpp
 
 u32 Ti__MGObj__MGObj(u32 a0);  // 0x002cff00: definition moved into src/anon/unit_002cf260.cpp
 

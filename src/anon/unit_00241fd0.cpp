@@ -23,7 +23,7 @@
 // 00241f98 (was unwritten gap: C2 twin of 0x241fd0)
 namespace n00241f98 {
 struct W1587_S { u32 a; u8* b; };
-void func_00242088(void*) asm("func_00242088");
+void Tz__McSys__randomize_buffer(void*) asm("Tz__McSys__randomize_buffer");
 u8* func_001063f0_n(u32) asm("func_001063f0");
 void func_00241f98(W1587_S* p, u32 a1) asm("func_00241f98");
 void func_00241f98(W1587_S* p, u32 a1) {
@@ -31,7 +31,7 @@ void func_00241f98(W1587_S* p, u32 a1) {
     asm("" : "=r"(s) : "0"(p));  /* keeps p in its own pseudo, as the original stores via s0 */
     s->a = a1;
     s->b = func_001063f0_n(0x400);
-    func_00242088(s);
+    Tz__McSys__randomize_buffer(s);
 }
 }  // namespace n00241f98
 
@@ -40,16 +40,16 @@ namespace n00241fd0 {
 // 0x0027c4d8: definition moved into src/anon/unit_0027a6d8.cpp
 
 struct W1587_S { u32 a; u8* b; };
-void func_00242088(void*) asm("func_00242088");
+void Tz__McSys__randomize_buffer(void*) asm("Tz__McSys__randomize_buffer");
 u8* func_001063f0_n(u32) asm("func_001063f0");
 /*TARGET 00241fd0*/
-void func_00241fd0(W1587_S* p, u32 a1) asm("func_00241fd0");
-void func_00241fd0(W1587_S* p, u32 a1) {
+void Tz__McSys__McSys(W1587_S* p, u32 a1) asm("Tz__McSys__McSys");
+void Tz__McSys__McSys(W1587_S* p, u32 a1) {
     W1587_S* s;
     asm("" : "=r"(s) : "0"(p));  /* keeps p in its own pseudo, as the original stores via s0 */
     s->a = a1;
     s->b = func_001063f0_n(0x400);
-    func_00242088(s);
+    Tz__McSys__randomize_buffer(s);
 }
 }  // namespace n00241fd0
 
@@ -92,10 +92,10 @@ u32 kn__vrand(s32) asm("kn__vrand");
 /*TARGET 00242088*/
 // 0022af48: moved to src/sasa/musical_input.cpp (linked unit)
 
-void func_00242088(u8* p) asm("func_00242088");
+void Tz__McSys__randomize_buffer(u8* p) asm("Tz__McSys__randomize_buffer");
 // 0022af48: moved to src/sasa/musical_input.cpp (linked unit)
 
-void func_00242088(u8* p) {
+void Tz__McSys__randomize_buffer(u8* p) {
     u32* d = *(u32**)(p + 4);
     s32 i;
     for (i = 255; i >= 0; i--) {
@@ -139,7 +139,7 @@ void func_00242110(u32 a0) {
     u32 s18 = Tz__McSys__isGameClearKH2(a0);
     u32 s17 = *(u32*)(a0 + 4);
     func_002efb60(s17);
-    func_00242258(a0);
+    Tz__McSys__randomize_tail(a0);
     if (s18 != 0) {
         func_002efa88(s17);
     }
@@ -176,13 +176,13 @@ u32 func_002421a0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002421c0 (was src/anon/batch_w17.cpp)
 namespace n002421c0 {
-void func_00242088(void*) asm("func_00242088");
+void Tz__McSys__randomize_buffer(void*) asm("Tz__McSys__randomize_buffer");
 void func_002ef938(u32) asm("func_002ef938");
 /*TARGET 002421c0*/
 void func_002421c0(u8* p) asm("func_002421c0");
 void func_002421c0(u8* p) {
     u32 s = *(u32*)(p + 4);
-    func_00242088(p);
+    Tz__McSys__randomize_buffer(p);
     func_002ef938(s);
 }
 }  // namespace n002421c0
@@ -218,8 +218,8 @@ u32 func_00242238(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00242258 {
 u32 kn__vrand(...) asm("kn__vrand");
 /*TARGET 00242258*/
-void func_00242258(u32 a0) asm("_Z13func_00242258j");
-void func_00242258(u32 a0) {
+void Tz__McSys__randomize_tail(u32 a0) asm("_Z25Tz__McSys__randomize_tailj");
+void Tz__McSys__randomize_tail(u32 a0) {
     s32 s1 = 98;
     u32 t7 = *(u32*)(a0 + 4);
     u32 s0 = t7 + 628;

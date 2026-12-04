@@ -673,18 +673,18 @@ void Tz__MenuBase__Init(s32, s32, s32) asm("Tz__MenuBase__Init");
 s32 func_00103570() asm("func_00103570");
 void Tz__MenuCursor__Init(s32, s32) asm("Tz__MenuCursor__Init");
 void Tz__MenuSound__SetCommonSE(s32) asm("Tz__MenuSound__SetCommonSE");
-void func_00242fa0() asm("func_00242fa0");
+void Tz__SubMenu__InitPriority() asm("Tz__SubMenu__InitPriority");
 struct VT242f00 { void* a; void (*b)(); };
 VT242f00* func_00243150(s32) asm("func_00243150");
 /*TARGET 00242f00*/
-void func_00242f00(s32 n) asm("func_00242f00");
-void func_00242f00(s32 n) {
+void Tz__SubMenu__Init(s32 n) asm("Tz__SubMenu__Init");
+void Tz__SubMenu__Init(s32 n) {
     Tz__MenuCommon__SetOneInter(n);
     Tz__MenuSound__SetPause(-1);
     Tz__MenuBase__Init(n, 2, 0);
     Tz__MenuCursor__Init(func_00103570(), 2);
     Tz__MenuSound__SetCommonSE(2);
-    func_00242fa0();
+    Tz__SubMenu__InitPriority();
     if (D_0035ece0 < 0) D_0035ece0 = D_003718d0[n];
     func_00243150(n)->b();
 }
@@ -700,7 +700,7 @@ u32 Tz__MenuCursor__SetPri(u32, u32, u32, u32) asm("_Z22Tz__MenuCursor__SetPrijj
 
 // 0022b9e0: moved to src/sasa/musical_2d.cpp (linked unit)
 
-u32 func_00242fa0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00242fa0jjjj");
+u32 Tz__SubMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Tz__SubMenu__InitPriorityjjjj");
 // 0022b948: moved to src/sasa/musical_2d.cpp (linked unit)
 
 // 0022b9b8: moved to src/sasa/musical_2d.cpp (linked unit)
@@ -708,7 +708,7 @@ u32 func_00242fa0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00242fa0jjjj");
 // 0022b9e0: moved to src/sasa/musical_2d.cpp (linked unit)
 
 extern u32 D_0035f3d4 asm("D_0035f3d4");
-u32 func_00242fa0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Tz__SubMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u;
     r14 = (u32)((s32)0u + (30012));
     D_0035f3d4 = r14;

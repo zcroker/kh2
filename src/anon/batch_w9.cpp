@@ -22,7 +22,7 @@ void pppPartMngGetAng(u32);
 void func_001e72a8(void*);
 void sa__MUSICAL_INPUT__updateGauge(void*);
 void dk__Sprite3D__update(void*);
-void func_00234348(u32, u32, u32, u32, u32, u32);
+void YI__MCARD__queue_make_file(u32, u32, u32, u32, u32, u32);
 void OvlShop__ItemShop__SetupConfirm(void);
 void Tz__SelHist__Create(u32, u32, u32);
 void func_00240be0(void);
@@ -126,7 +126,7 @@ void func_0021cda0(s32 a);  // 0x0021cda0: definition moved into src/anon/unit_0
 
 void sa__MUSICAL_INPUT__update(void* p);  // 0022acd0: moved to src/sasa/musical_input.cpp (linked unit)
 
-void func_00234670(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0);  // 0x00234670: definition moved into src/anon/unit_002335e8.cpp
+void YI__MCARD__EntryMakeFile(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0);  // 0x00234670: definition moved into src/anon/unit_002335e8.cpp
 
 u8* Tz__MenuObj__GetRot(u8* d, u8* p, s32 i);  // 0x0023e788: definition moved into src/anon/unit_0023e5d0.cpp
 

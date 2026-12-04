@@ -9,8 +9,8 @@ struct WTarget_w1756 { u32 type; u32 id; u32 a; u32 b; u32 c; u32 pad[3]; };
 extern s32 D_0035e360;
 extern s32 D_0035e368;
 extern WTarget_w1756 D_01dadc00[];
-u32 wtarget_002341e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_002341e8jjjj");
-u32 wtarget_002341e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002341e8: definition moved into src/anon/unit_002335e8.cpp
+u32 YI__MCARD__queue_format(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YI__MCARD__queue_formatjjjj");
+u32 YI__MCARD__queue_format(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002341e8: definition moved into src/anon/unit_002335e8.cpp
 
 struct E6_w1756 { s16 id; s16 a; s16 b; };
 extern E6_w1756 D_00372b50[];

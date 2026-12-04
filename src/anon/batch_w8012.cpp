@@ -8,8 +8,8 @@ extern u8 D_00347e60, D_00347f98, D_0035eb98, D_00361e10;
 extern u8* D_00361e00;
 void func_00170950(s32);
 void func_00239870(u8*);
-void func_0023c098(u8*);
-void func_002369f0(u8*);
+void YI__LAYOUT__dtor(u8*);
+void YI__IMAGE_FREEZE__dtor(u8*);
 
 
 static inline void Free(void* p) { Alloc* al = ((Holder*)D_00347f80)->al; al->vt[1](al, p); }

@@ -28,9 +28,9 @@ namespace n00239988 {
 void func_00237280(void*, void*) asm("func_00237280");
 void func_002373a8(void*) asm("func_002373a8");
 void func_00239fd0(void*, f32, f32, f32, f32) asm("func_00239fd0");
-void func_00239d50(void*, f32) asm("func_00239d50");
-void func_00239da0(void*, f32) asm("func_00239da0");
-void func_00239df0(void*, f32) asm("func_00239df0");
+void YI__SEQUENCE__SetXRotate(void*, f32) asm("YI__SEQUENCE__SetXRotate");
+void YI__SEQUENCE__SetYRotate(void*, f32) asm("YI__SEQUENCE__SetYRotate");
+void YI__SEQUENCE__SetZRotate(void*, f32) asm("YI__SEQUENCE__SetZRotate");
 void YI__SEQUENCE__SetScale(void*, f32, f32, f32) asm("YI__SEQUENCE__SetScale");
 union U9 { u32 u; s32 s; u8 c; };
 #define R(o) (((U9*)(d + (o)))->s)
@@ -68,9 +68,9 @@ s32 YI__SEQUENCE__Init(u8* p, u8* d) {
     *(f32*)(p + 68) = 1.0f;
     *(f32*)(p + 260) = 0.0f;
     func_00239fd0(p, 1.0f, 1.0f, 1.0f, 1.0f);
-    func_00239d50(p, 0.0f);
-    func_00239da0(p, 0.0f);
-    func_00239df0(p, 0.0f);
+    YI__SEQUENCE__SetXRotate(p, 0.0f);
+    YI__SEQUENCE__SetYRotate(p, 0.0f);
+    YI__SEQUENCE__SetZRotate(p, 0.0f);
     YI__SEQUENCE__SetScale(p, 1.0f, 1.0f, 1.0f);
     W(328) = 0;
     W(332) = 0;
@@ -159,15 +159,15 @@ f32 func_00239bb8(u8* a0) {
 
 // 00239bf8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00239bf8 {
-u32 func_00239c68(...) asm("func_00239c68");
+u32 YI__SEQUENCE__ChangeNumber(...) asm("YI__SEQUENCE__ChangeNumber");
 /*TARGET 00239bf8*/
-void func_00239bf8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00239bf8jjjjjjjj");
-void func_00239bf8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void YI__SEQUENCE__SetNumber(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23YI__SEQUENCE__SetNumberjjjjjjjj");
+void YI__SEQUENCE__SetNumber(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
     r15 = ((u32*)(u32)r4)[69];
     r16 = r4;
     if (r15 != r5) {
-        ((void(*)())func_00239c68)();
+        ((void(*)())YI__SEQUENCE__ChangeNumber)();
         r15 = (u32)((s32)0u + (1));
         ((u32*)(u32)r16)[65] = 0u;
         ((u32*)(u32)r16)[63] = r15;
@@ -178,7 +178,7 @@ void func_00239bf8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 // 00239c38 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00239c38 {
 u32 func_00239c38(u32, u32, u32, u32) asm("_Z13func_00239c38jjjj");
-u32 func_00239c68(u32, u32, u32, u32) asm("_Z13func_00239c68jjjj");
+u32 YI__SEQUENCE__ChangeNumber(u32, u32, u32, u32) asm("_Z26YI__SEQUENCE__ChangeNumberjjjj");
 /*TARGET 00239c38*/
 // 0x001e51f0: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -188,7 +188,7 @@ u32 func_00239c38(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00239c38jjjj");
 u32 func_00239c38(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_00239c68(r4, r5, r6, r7);
+    r2 = YI__SEQUENCE__ChangeNumber(r4, r5, r6, r7);
     r15 = (u32)((s32)0u + (1));
     *(u32*)((u32)r16 + (s32)(260)) = 0u;
     *(u32*)((u32)r16 + (s32)(252)) = r15;
@@ -206,10 +206,10 @@ struct S239 {
     f32 f104; f32 f108; s32 f10c; u8 pad3[4]; u32 f114; u8 pad4[40]; u32 f140; u32 f144;
 };
 s32 func_00239af8(S239*, u32) asm("func_00239af8");
-void ctarget_00239c68(S239* p, u32 a1, u32 a2, u32 a3) asm("_Z16ctarget_00239c68jjjj");
+void YI__SEQUENCE__ChangeNumber(S239* p, u32 a1, u32 a2, u32 a3) asm("_Z26YI__SEQUENCE__ChangeNumberjjjj");
 /*TARGET 00239c68*/
-void ctarget_00239c68(S239* p, u32 a1, u32 a2, u32 a3) asm("_Z16ctarget_00239c68jjjj");
-void ctarget_00239c68(S239* p, u32 a1, u32 a2, u32 a3) {
+void YI__SEQUENCE__ChangeNumber(S239* p, u32 a1, u32 a2, u32 a3) asm("_Z26YI__SEQUENCE__ChangeNumberjjjj");
+void YI__SEQUENCE__ChangeNumber(S239* p, u32 a1, u32 a2, u32 a3) {
     p->bc = 0;
     E239* e = &p->tbl[a1];
     p->f114 = a1;
@@ -279,8 +279,8 @@ u32 func_00239d30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 00239d50 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00239d50 {
 /*TARGET 00239d50*/
-void func_00239d50(u8* a0, f32 a1) asm("_Z13func_00239d50Phf");
-void func_00239d50(u8* a0, f32 a1) {
+void YI__SEQUENCE__SetXRotate(u8* a0, f32 a1) asm("_Z24YI__SEQUENCE__SetXRotatePhf");
+void YI__SEQUENCE__SetXRotate(u8* a0, f32 a1) {
     u32 t5 = 0;
     *(f32*)(a0 + 296) = a1;
     if (a1 != 0.0f) {
@@ -307,8 +307,8 @@ patch_flags:
 // 00239da0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00239da0 {
 /*TARGET 00239da0*/
-void func_00239da0(u8* a0, f32 a1) asm("_Z13func_00239da0Phf");
-void func_00239da0(u8* a0, f32 a1) {
+void YI__SEQUENCE__SetYRotate(u8* a0, f32 a1) asm("_Z24YI__SEQUENCE__SetYRotatePhf");
+void YI__SEQUENCE__SetYRotate(u8* a0, f32 a1) {
     u32 t5 = 0;
     f32 f0 = *(f32*)(a0 + 296);
     *(f32*)(a0 + 300) = a1;
@@ -336,8 +336,8 @@ patch_flags:
 // 00239df0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00239df0 {
 /*TARGET 00239df0*/
-void func_00239df0(u8* a0, f32 a1) asm("_Z13func_00239df0Phf");
-void func_00239df0(u8* a0, f32 a1) {
+void YI__SEQUENCE__SetZRotate(u8* a0, f32 a1) asm("_Z24YI__SEQUENCE__SetZRotatePhf");
+void YI__SEQUENCE__SetZRotate(u8* a0, f32 a1) {
     u32 t5 = 0;
     f32 f0 = *(f32*)(a0 + 296);
     *(f32*)(a0 + 304) = a1;
@@ -401,8 +401,8 @@ struct S239 {
     f32 x, y, z;
 };
 /*TARGET 00239eb8*/
-void func_00239eb8(S239* p, f32 v) asm("func_00239eb8");
-void func_00239eb8(S239* p, f32 v) {
+void YI__SEQUENCE__SetScaleXAxis(S239* p, f32 v) asm("YI__SEQUENCE__SetScaleXAxis");
+void YI__SEQUENCE__SetScaleXAxis(S239* p, f32 v) {
     p->x = v;
     p->scaled = !(v == 1.0f && p->y == 1.0f && p->z == 1.0f);
 }
@@ -425,9 +425,9 @@ namespace n00239f78 {
 struct Bits239f78 { u32 b0 : 1; u32 b1 : 1; u32 rest : 30; };
 /*TARGET 00239f78*/
 // Sets the scale z and flags whether the scale differs from (1,1,1).
-void func_00239f78(u8* p, f32 f) asm("func_00239f78");
+void YI__SEQUENCE__SetScaleZ(u8* p, f32 f) asm("YI__SEQUENCE__SetScaleZ");
 // Sets the scale z and flags whether the scale differs from (1,1,1).
-void func_00239f78(u8* p, f32 f) {
+void YI__SEQUENCE__SetScaleZ(u8* p, f32 f) {
     *(f32*)(p + 316) = f;
     s32 b = 0;
     if (!(*(f32*)(p + 308) == 1.0f && *(f32*)(p + 312) == 1.0f && f == 1.0f)) b = 1;

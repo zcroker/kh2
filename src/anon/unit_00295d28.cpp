@@ -189,7 +189,7 @@ void Tz__JmTreasure__SetupPieceInfo() asm("Tz__JmTreasure__SetupPieceInfo");
 void Tz__JmDiagram__Setup(s32) asm("Tz__JmDiagram__Setup");
 void Tz__JmMiniGame__Setup() asm("Tz__JmMiniGame__Setup");
 void Tz__JmQuest__Setup() asm("Tz__JmQuest__Setup");
-void func_00296b08() asm("func_00296b08");
+void Tz__JmReport__UpdateLoad() asm("Tz__JmReport__UpdateLoad");
 s32 func_00289310(s32) asm("func_00289310");
 s32 func_00276398() asm("func_00276398");
 void Tz__Jiminy__SetLoopMainFrame() asm("Tz__Jiminy__SetLoopMainFrame");
@@ -199,7 +199,7 @@ s32 func_00242848(s32) asm("func_00242848");
 void func_00287da0() asm("func_00287da0");
 s32 func_00288040() asm("func_00288040");
 void func_00288018() asm("func_00288018");
-void func_00276150(s32, s32*, s32*) asm("func_00276150");
+void Tz__Jiminy__GetMainFrameLRMode(s32, s32*, s32*) asm("Tz__Jiminy__GetMainFrameLRMode");
 void Tz__Jiminy__FadeOutHelp() asm("Tz__Jiminy__FadeOutHelp");
 void func_00287c00(s32) asm("func_00287c00");
 void func_00287cc0(s32) asm("func_00287cc0");
@@ -263,7 +263,7 @@ void Tz__JmReport__Control(void) {
         }
         return;
     }
-    func_00296b08();
+    Tz__JmReport__UpdateLoad();
     if ((r != -1 || func_00289310(D_0035f200) != 0) && func_00276398() == 0) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
         Tz__Jiminy__SetLoopMainFrame();
@@ -283,7 +283,7 @@ void Tz__JmReport__Control(void) {
             break;
         case -9:
         case -8:
-            func_00276150(m, &b0, &b1);
+            Tz__Jiminy__GetMainFrameLRMode(m, &b0, &b1);
             if (r == -8) {
                 x = b1;
                 a = 0;
@@ -426,7 +426,7 @@ namespace n002968d8 {
 extern u32 D_0035f200 asm("D_0035f200");
 s32 func_00289380(u32) asm("func_00289380");
 s32 func_00287cd0(void) asm("func_00287cd0");
-void func_00296b08(void) asm("func_00296b08");
+void Tz__JmReport__UpdateLoad(void) asm("Tz__JmReport__UpdateLoad");
 s32 func_00289310(u32) asm("func_00289310");
 s32 func_00276398(void) asm("func_00276398");
 // state_is_150
@@ -440,7 +440,7 @@ void Tz__JmReport__ControlRoxas(void) asm("Tz__JmReport__ControlRoxas");
 void Tz__JmReport__ControlRoxas(void) {
     s32 sel = func_00289380(D_0035f200);
     s32 busy = func_00287cd0();
-    func_00296b08();
+    Tz__JmReport__UpdateLoad();
     if (sel != -1 || func_00289310(D_0035f200)) {
         if (!func_00276398()) Tz__Jiminy__SetParentSeqNum(0, 2);  // state_is_150
     }
@@ -518,8 +518,8 @@ extern u8 D_0035f591 asm("D_0035f591");
 void Tz__JmReport__FileAlloc(void) asm("Tz__JmReport__FileAlloc");
 void Tz__JmReport__CreateGra(s32) asm("Tz__JmReport__CreateGra");
 /*TARGET 00296b08*/
-void func_00296b08(void) asm("func_00296b08");
-void func_00296b08(void)
+void Tz__JmReport__UpdateLoad(void) asm("Tz__JmReport__UpdateLoad");
+void Tz__JmReport__UpdateLoad(void)
 {
     if (!(D_0035f590 && D_0035f591)) {
         if (!D_0035f590) Tz__JmReport__FileAlloc();
@@ -672,14 +672,14 @@ call:
 // 00296f28 (gap: report draw-update callback)
 namespace g00296f28 {
 s32 func_00287bc0(void) asm("func_00287bc0");
-void func_00276150(s32, s32*, s32*) asm("func_00276150");
+void Tz__Jiminy__GetMainFrameLRMode(s32, s32*, s32*) asm("Tz__Jiminy__GetMainFrameLRMode");
 u32 func_00296da8(s32) asm("func_00296da8");
 s32 cb(s32 a0) asm("D_00296f28");
 s32 cb(s32 a0) {
     s32 x, y;
     s32 r = func_00287bc0();
     if ((u32)(a0 + 9) < 2) {
-        func_00276150(r, &x, &y);
+        Tz__Jiminy__GetMainFrameLRMode(r, &x, &y);
         return 1;
     }
     return func_00296da8(a0) < 9;

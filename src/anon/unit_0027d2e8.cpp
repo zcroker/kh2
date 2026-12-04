@@ -320,7 +320,7 @@ void func_0027d9f0(void) {
     u32 obj = *(u32*)(root + 20);
     u32 fn = *(u32*)(*(u32*)obj + 0);
     u32 s0 = ((u32 (*)(u32, u32, u32))fn)(obj, 832, 0);
-    u32 v = func_00290610(s0);
+    u32 v = Tz__HelpGra__HelpGra(s0);
     D_0035f238 = s0;
     v = func_00103eb0();
     TASK_MANAGER__create_thread(*(u32*)(v + 4), 0, 2000, (u32)Tz__CmGra__PauseThread, 4096);

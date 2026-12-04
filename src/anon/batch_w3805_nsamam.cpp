@@ -6,7 +6,7 @@ void func_00138c10(u8*, s32);
 void func_00139620(u8*);
 void func_00275a80(void);
 void Tz__Jiminy__SetMainFrameLRMess(s32, s32);
-void func_00276088(s32, s32*, s32*);
+void Tz__Jiminy__GetMainFrameLRMess(s32, s32*, s32*);
 u8* func_00276348(void);
 s8* func_00276568(void);
 void func_00276588(s32);

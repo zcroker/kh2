@@ -32,7 +32,7 @@ void func_0025ee58(void);  // 0x0025ee58: definition moved into src/anon/unit_00
 void Tz__CmConfig__Init(void);  // 0x0027c4d8: definition moved into src/anon/unit_0027a6d8.cpp
 
 struct W1587_S { u32 a; u8* b; };
-void func_00242088(void*);
+void Tz__McSys__randomize_buffer(void*);
 u8* func_001063f0_n(u32) asm("func_001063f0");
-void func_00241fd0(W1587_S* p, u32 a1);  // 0x00241fd0: definition moved into src/anon/unit_00241fd0.cpp
+void Tz__McSys__McSys(W1587_S* p, u32 a1);  // 0x00241fd0: definition moved into src/anon/unit_00241fd0.cpp
 }

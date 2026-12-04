@@ -7,7 +7,7 @@ s32 func_001688b8(void);
 s32 func_001688c8(char*);
 s32 func_00227870(char*, void*, s32);
 void func_002278e0(void*);
-void* func_00227a28(void);
+void* sa__EVENT__get_free_read_wk(void);
 void SOUND__setSeEventBank(s32, s32, s32, s32);
 void sound_wait_transfer(void*);
 s32 func_002fee78(char*, const char*, ...);

@@ -259,10 +259,10 @@ extern u8 D_0035eb40 asm("D_0035eb40");
 /*TARGET 0023cd98*/
 // 0x00237258: definition moved into src/anon/unit_00237068.cpp
 
-u32 func_0023cd98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023cd98jjjjjjjj");
+u32 YI__VIBRATION__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26YI__VIBRATION__dtor_deletejjjjjjjj");
 // 0x00237258: definition moved into src/anon/unit_00237068.cpp
 
-u32 func_0023cd98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YI__VIBRATION__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_0035eb40;
     *(u32*)((u32)r4 + (s32)(0)) = r15;

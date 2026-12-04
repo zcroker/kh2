@@ -1381,7 +1381,7 @@ s32 Tz__Select__PressAnyKey(u32 m) {
 // 0028b300 (was src/anon/batch_w82.cpp)
 namespace n0028b300 {
 void func_0028d8c0(u8*, u32, u32, u32, u32, u32, s32, s32) asm("func_0028d8c0");
-void func_0028b4c0(u8*, u32) asm("func_0028b4c0");
+void Tz__LaySeq__SetSeqNum(u8*, u32) asm("Tz__LaySeq__SetSeqNum");
 // copy_3halfwords_416
 void Tz__LaySeq__SetLayNum(u8*, u32) asm("Tz__LaySeq__SetLayNum");
 // copy_3halfwords_422
@@ -1396,7 +1396,7 @@ void Tz__LaySeq__create(u8* a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, 
     s32 i;
     *(u32*)(a0 + 408) = t0;
     func_0028d8c0(a0, a1, a2, a3, t0, t3, -1, 0);
-    func_0028b4c0(a0, t1);  // copy_3halfwords_416
+    Tz__LaySeq__SetSeqNum(a0, t1);  // copy_3halfwords_416
     Tz__LaySeq__SetLayNum(a0, t2);  // copy_3halfwords_422
     cur = *(s32*)(func_0023f1b0(*(u32*)(a0 + 408)) + 76);
     {
@@ -1453,8 +1453,8 @@ void Tz__LaySeq__update(u8* o) {
 // 0028b4c0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0028b4c0 {
 /*TARGET 0028b4c0*/
-void func_0028b4c0(void* a0, void* a1) asm("_Z13func_0028b4c0PvS_");
-void func_0028b4c0(void* a0, void* a1) {  // copy_3halfwords_416
+void Tz__LaySeq__SetSeqNum(void* a0, void* a1) asm("_Z21Tz__LaySeq__SetSeqNumPvS_");
+void Tz__LaySeq__SetSeqNum(void* a0, void* a1) {  // copy_3halfwords_416
     s32 i = 0;
     do {
         s32 off = i << 1;
@@ -1631,28 +1631,28 @@ void LeadDataInit(void* p) {
 // 0028b7c0 (was gap, written for the unit)
 namespace n0028b7c0 {
 void func_0028b8a0(void*) asm("func_0028b8a0");
-u8 func_0023f820(void*) asm("func_0023f820");
+u8 Tz__LayFile__dtor_base(void*) asm("Tz__LayFile__dtor_base");
 extern u8 D_0035f3a0 asm("D_0035f3a0");
 u8 func_0028b7c0(void** p) asm("func_0028b7c0");
 u8 func_0028b7c0(void** p) {
     *p = &D_0035f3a0;
     func_0028b8a0(p);
-    return func_0023f820(p);
+    return Tz__LayFile__dtor_base(p);
 }
 }  // namespace n0028b7c0
 
 // 0028b7f8 (was src/anon/batch_w13.cpp)
 namespace n0028b7f8 {
 void func_0028b8a0(void*) asm("func_0028b8a0");
-u8 func_0023f820(void*) asm("func_0023f820");
+u8 Tz__LayFile__dtor_base(void*) asm("Tz__LayFile__dtor_base");
 extern void (*D_0035e380[])(void) asm("D_0035e380");
 extern u8 D_0035f3a0 asm("D_0035f3a0");
 /*TARGET 0028b7f8*/
-u8 func_0028b7f8(void** p) asm("func_0028b7f8");
-u8 func_0028b7f8(void** p) {
+u8 Tz__SaveFile__dtor(void** p) asm("Tz__SaveFile__dtor");
+u8 Tz__SaveFile__dtor(void** p) {
     *p = &D_0035f3a0;
     func_0028b8a0(p);
-    return func_0023f820(p);
+    return Tz__LayFile__dtor_base(p);
 }
 }  // namespace n0028b7f8
 
@@ -1661,14 +1661,14 @@ namespace n0028b830 {
 // set_vtbl_347b88
 void func_00106420(void*) asm("func_00106420");
 void func_0028b8a0(void*) asm("func_0028b8a0");
-void func_0023f820(void*) asm("func_0023f820");
+void Tz__LayFile__dtor_base(void*) asm("Tz__LayFile__dtor_base");
 extern u8 D_0035f3a0[] asm("D_0035f3a0");
 /*TARGET 0028b830*/
-void func_0028b830(u8* p) asm("func_0028b830");
-void func_0028b830(u8* p) {
+void Tz__SaveFile__dtor_delete(u8* p) asm("Tz__SaveFile__dtor_delete");
+void Tz__SaveFile__dtor_delete(u8* p) {
     *(u8**)p = D_0035f3a0;
     func_0028b8a0(p);
-    func_0023f820(p);
+    Tz__LayFile__dtor_base(p);
     func_00106420(p);
 }
 }  // namespace n0028b830
@@ -1740,7 +1740,7 @@ namespace n0028b940 {
 struct VObj28 { struct VT { u32 (*f0)(VObj28*, u32, u32); }* vt; };
 struct G28 { u8 pad[20]; VObj28* o; };
 extern G28* D_00347f80 asm("D_00347f80");
-void func_0028dfe8(u32) asm("func_0028dfe8");
+void Tz__MultiSeq__MultiSeq(u32) asm("Tz__MultiSeq__MultiSeq");
 /*TARGET 0028b940*/
 // obj_ctor_36f440
 void func_0028b940(u32* p) asm("func_0028b940");
@@ -1748,7 +1748,7 @@ void func_0028b940(u32* p) asm("func_0028b940");
 void func_0028b940(u32* p) {
     VObj28* o = D_00347f80->o;
     u32 v = o->vt->f0(o, 60, 0);
-    func_0028dfe8(v);  // obj_ctor_36f440
+    Tz__MultiSeq__MultiSeq(v);  // obj_ctor_36f440
     p[0] = v;
     p[1] = 0;
     p[8] = 0;
@@ -1764,7 +1764,7 @@ namespace n0028b9b0 {
 struct W41VA { u32 (**vt)(W41VA*, u32, u32); };
 struct W41SysA { u8 pad[0x14]; W41VA* alloc; };
 extern W41SysA* D_00347f80_sys asm("D_00347f80");
-void func_0028dfe8(u32) asm("func_0028dfe8");
+void Tz__MultiSeq__MultiSeq(u32) asm("Tz__MultiSeq__MultiSeq");
 /*TARGET 0028b9b0*/
 // obj_ctor_36f440
 void Tz__ScrollBar__ctor(u32* p) asm("Tz__ScrollBar__ctor");
@@ -1772,7 +1772,7 @@ void Tz__ScrollBar__ctor(u32* p) asm("Tz__ScrollBar__ctor");
 void Tz__ScrollBar__ctor(u32* p) {
     W41VA* a = D_00347f80_sys->alloc;
     u32 v = a->vt[0](a, 60, 0);
-    func_0028dfe8(v);  // obj_ctor_36f440
+    Tz__MultiSeq__MultiSeq(v);  // obj_ctor_36f440
     p[0] = v;
     p[1] = 0;
     p[8] = 0;

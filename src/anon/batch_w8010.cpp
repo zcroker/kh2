@@ -2,7 +2,7 @@
 extern "C" {
 // ---- 002331a0
 struct Wk { s32 a; s32 b; u8 c; u8 pad[3]; s32 d; s32 e; s32 f; u8 pad2[8]; char n1[16]; char n2[16]; };
-Wk* func_00227a28();
+Wk* sa__EVENT__get_free_read_wk();
 char* func_0022f4f0(s32);
 char* func_002ff2e8(char*, const char*);
 char* sa__EVENT__getMotionFileName(char*, char*);

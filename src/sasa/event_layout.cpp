@@ -412,7 +412,7 @@ void sa__EVENT__set_bin_fog(u8* p) {
     dk__MapColor__setFog(v, c->u.b[0], c->u.b[1], c->u.b[2], c->field_6, c->field_7);
 }
 
-void func_0022d238(u8* a0) {
+void sa__EVENT__set_bin_sky_off(u8* a0) {
     EvCmdH* c = (EvCmdH*)a0;
     if (sa__EVENT__checkStart(c->start) != 0) {
         return;

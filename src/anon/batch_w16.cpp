@@ -189,7 +189,7 @@ void func_00251e90(s32 i);  // 0x00251e90: definition moved into src/anon/unit_0
 
 void func_0025dba8(void);  // 0x0025dba8: definition moved into src/anon/unit_0025da20.cpp
 
-void func_00290870(void* p);  // 00290870: moved to src/anon/unit_0028f1e0.cpp
+void Tz__MenuFile__dtor_delete(void* p);  // 00290870: moved to src/anon/unit_0028f1e0.cpp
 
 void func_0029e258(s32 i);  // 0x0029e258: definition moved into src/anon/unit_0029d008.cpp
 

@@ -199,7 +199,7 @@ extern "C" {
 extern u8 D_00350bb0[];
 extern u8 D_0034e8a8[];
 void func_00239870(u8*);
-void func_00239848(u8*);  // set_vtbl_36eb28_then_call
+void YI__SEQUENCE__dtor_base(u8*);  // set_vtbl_36eb28_then_call
 void func_001ac5b8(u8*);
 void func_00105110(u8*);
 void func_0031f820(u8* p);  // 0x0031f820: definition moved into src/anon/unit_0031f2f8.cpp
@@ -444,7 +444,7 @@ extern u8* D_0035dcf0;
 s32 strcmp(u8*, u32);  // strcmp
 struct E84 { s32 id; u32 used; u8 pad[40]; u8 name[36]; };
 extern E84* D_0035dcf0b asm("D_0035dcf0");
-E84* func_00227a60(u32 name, s32 id);  // 0x00227a60: definition moved into src/anon/unit_00224780.cpp
+E84* sa__EVENT__get_read_wk_by_name(u32 name, s32 id);  // 0x00227a60: definition moved into src/anon/unit_00224780.cpp
 }
 
 }
@@ -517,7 +517,7 @@ void Tz__ChgWeapon__ResetPause(void);
 void Tz__ChgWeapon__Init(void);  // 0x00293240: definition moved into src/anon/unit_00292e60.cpp
 
 u32 func_00287bc0(void);
-void func_00276150(u32, s32*, s32*);
+void Tz__Jiminy__GetMainFrameLRMode(u32, s32*, s32*);
 s8* func_00276568(void);
 s32 Tz__JmCollection__Cur2SelNum(s32);
 s32 Tz__JmCollection__SelCheck(s32 a);  // 0x0029a780: definition moved into src/anon/unit_00299920.cpp
@@ -572,7 +572,7 @@ typedef void (*VFn)(void*);
 extern u8 D_00350bb0[];
 extern u8 D_0034e8a8[];
 void func_00239870(u8*);
-void func_00239848(u8*);  // set_vtbl_36eb28_then_call
+void YI__SEQUENCE__dtor_base(u8*);  // set_vtbl_36eb28_then_call
 void func_001ac5b8(u8*);
 void func_00105110(u8*);
 // same shape as 0031f820
@@ -720,7 +720,7 @@ namespace w71_b7 {
 extern "C" {
 void Tz__Layout__update(u8*);
 void YI__LAYOUT__Control(u8*);
-s32 func_0023c900(u8*);
+s32 YI__LAYOUT__isPlaying(u8*);
 void func_0023f108(u8*);
 typedef void (*VFn)(u8*);
 void func_0023efb8(u8* p);  // 0x0023efb8: definition moved into src/anon/unit_0023e5d0.cpp
@@ -943,7 +943,7 @@ typedef void (*VFn)(void*);
 extern u8 D_00350bb0[];
 extern u8 D_0034e8a8[];
 void func_00239870(u8*);
-void func_00239848(u8*);  // set_vtbl_36eb28_then_call
+void YI__SEQUENCE__dtor_base(u8*);  // set_vtbl_36eb28_then_call
 void func_001ac5b8(u8*);
 struct NoTail { ~NoTail() {} };
 void func_0031e590(u8* p);  // 0x0031e590: definition moved into src/anon/unit_0031e268.cpp
@@ -1142,7 +1142,7 @@ void Tz__MenuBase__Init(s32, s32, s32);
 u32 func_00103570(void);
 void Tz__MenuCursor__Init(u32, s32);
 void Tz__MenuSound__SetCommonSE(s32);
-void func_00242fa0(void);
+void Tz__SubMenu__InitPriority(void);
 typedef void (*KFn)(s32);
 u8* func_00243150(void);
 extern u8* D_0035eea4;
@@ -1425,7 +1425,7 @@ extern u8* D_0035f574;
 extern u32* D_0035f578;
 u8* func_001063c0(s32, u32);
 void func_002907c0(u8*, u32, s32);
-void func_00276150(u32, s32*, s32*);
+void Tz__Jiminy__GetMainFrameLRMode(u32, s32*, s32*);
 s32 func_00276568(void);
 s32 func_002956c0(s32);
 s32 func_00295710(s32 a);  // 0x00295710: definition moved into src/anon/unit_00292e60.cpp

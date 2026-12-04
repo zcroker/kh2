@@ -133,7 +133,7 @@ u8 func_00276f38(void);  // 0x00276f38: definition moved into src/anon/unit_0027
 
 Entry8* func_0028ac98(Table8* t, s32 id);  // 0x0028ac98: definition moved into src/anon/unit_00288b00.cpp
 
-void func_0028dfe8(u32* p);  // 0028dfe8: moved to src/anon/unit_0028c878.cpp
+void Tz__MultiSeq__MultiSeq(u32* p);  // 0028dfe8: moved to src/anon/unit_0028c878.cpp
 
 void func_0029df98(void);  // 0x0029df98: definition moved into src/anon/unit_0029d008.cpp
 

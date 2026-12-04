@@ -194,8 +194,8 @@ s32 func_00287d30(void) asm("func_00287d30");
 s32 YI__MCARD__Sync(s32) asm("YI__MCARD__Sync");
 s32 YI__MCARD__GetFreeCluster(s32, s32) asm("YI__MCARD__GetFreeCluster");
 s32 func_002348a8(s32, s32) asm("func_002348a8");
-s32 func_00234848(s32, s32) asm("func_00234848");
-s32 func_00234868(s32, s32) asm("func_00234868");
+s32 YI__MCARD__GetCardType(s32, s32) asm("YI__MCARD__GetCardType");
+s32 YI__MCARD__GetFormat(s32, s32) asm("YI__MCARD__GetFormat");
 void func_002b5108(s32, s32) asm("func_002b5108");
 void func_00287d20(s32) asm("func_00287d20");
 void Tz__MCard__SetFreeSize(s32) asm("Tz__MCard__SetFreeSize");
@@ -223,7 +223,7 @@ void Tz__CmLoad__CtrlSlotCheck(void) {
                 m = 6;
                 break;
             default:
-                if (func_00234848(slot, 0) == 2) goto ok;
+                if (YI__MCARD__GetCardType(slot, 0) == 2) goto ok;
             case 3:
                 func_002b5108(0xb85d, slot);
                 n = -1;
@@ -231,7 +231,7 @@ void Tz__CmLoad__CtrlSlotCheck(void) {
                 break;
             ok:
                 m = 5;
-                if (func_00234868(slot, 0)) {
+                if (YI__MCARD__GetFormat(slot, 0)) {
                     func_002b5108(0x8a89, slot);
                     m = 1;
                 }
@@ -1162,7 +1162,7 @@ void func_00102448(u32, s32) asm("func_00102448");
 void Tz__CmSave__Setup() asm("Tz__CmSave__Setup");
 void func_00242618(s32, s32) asm("func_00242618");
 void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
-void func_00236148() asm("func_00236148");
+void YI__MCARD__Control() asm("YI__MCARD__Control");
 s32 Tz__CmSave__Control() asm("Tz__CmSave__Control");
 void Tz__CmSave__Draw() asm("Tz__CmSave__Draw");
 void func_002b6298(u32) asm("func_002b6298");

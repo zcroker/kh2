@@ -68,7 +68,7 @@ struct T
 extern Ent3 D_00350a38[];
 s32 func_00167f18(s32);
 s32 func_00239d10(void *);
-void func_00239bf8(void *, u32);
+void YI__SEQUENCE__SetNumber(void *, u32);
 void YS__MESSAGEDRAW__check_open_window(void *);
 void YS__TURNPAGE__set(void *, s32);
 void YS__TURNPAGE__exec(void *, T *, s32);

@@ -140,7 +140,7 @@ char* sa__EVENT__getMotionFileName(const char* path, const char* name)
 namespace n002331a0 {
 // ---- 002331a0
 struct Wk { s32 a; s32 b; u8 c; u8 pad[3]; s32 d; s32 e; s32 f; u8 pad2[8]; char n1[16]; char n2[16]; };
-Wk* func_00227a28() asm("func_00227a28");
+Wk* sa__EVENT__get_free_read_wk() asm("sa__EVENT__get_free_read_wk");
 char* func_0022f4f0(s32) asm("func_0022f4f0");
 char* func_002ff2e8(char*, const char*) asm("func_002ff2e8");
 char* sa__EVENT__getMotionFileName(char*, char*) asm("sa__EVENT__getMotionFileName");
@@ -150,7 +150,7 @@ void YS__FILE__ReadBarBack(char*, s32, void (*)(), Wk*) asm("YS__FILE__ReadBarBa
 /*TARGET 002331a0*/
 void sa__EVENT__motion_read_set(char* name, s32 type, s32 id, s32 d, s32 flag) asm("sa__EVENT__motion_read_set");
 void sa__EVENT__motion_read_set(char* name, s32 type, s32 id, s32 d, s32 flag) {
-    Wk* w = func_00227a28();
+    Wk* w = sa__EVENT__get_free_read_wk();
     w->d = d;
     w->a = w->b = 1;
     w->c = flag != 0;
@@ -197,7 +197,7 @@ void func_00233280(u8*) asm("func_00233280");
 u32 func_00232e60(void) asm("func_00232e60");
 u32 func_00232e18(s16) asm("func_00232e18");
 u32 func_0022f4f0(u32) asm("func_0022f4f0");
-u8* func_00227b00(u32, s32, u8*) asm("func_00227b00");
+u8* sa__EVENT__get_read_wk_by_name_sub(u32, s32, u8*) asm("sa__EVENT__get_read_wk_by_name_sub");
 u8* func_00102c18(s32, s32, void (*)()) asm("func_00102c18");
 void func_00227950() asm("func_00227950");
 void sa__EVENT__setDeleteMarkTask() asm("sa__EVENT__setDeleteMarkTask");
@@ -220,7 +220,7 @@ void sa__EVENT__set_seq_blend_motion(Sn18* p)
     } else {
         h = func_00232e18(p->kind);
     }
-    u8* s = func_00227b00(func_0022f4f0(e->res), 1, p->arg);
+    u8* s = sa__EVENT__get_read_wk_by_name_sub(func_0022f4f0(e->res), 1, p->arg);
     *(s32*)(func_00102c18(1, 0xa7ee, func_00227950) + 4) = p->kind;
     if (!s[8]) *(u8**)(func_00102c18(1, 0xa7f3, sa__EVENT__setDeleteMarkTask) + 4) = s;
     u8* o = e->obj;

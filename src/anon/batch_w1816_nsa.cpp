@@ -43,7 +43,7 @@ void func_0011b7b0(W1816Mx*, void*);
 
 extern W1816M* D_0035de4c;
 void sa__EVENT__set_audio_data(void);
-W1816O* func_00227a28(void);
+W1816O* sa__EVENT__get_free_read_wk(void);
 void func_002feee8(char*, const char*);
 void func_00232398(W1816M* m);  // 0x00232398: definition moved into src/anon/unit_00231500.cpp
 }

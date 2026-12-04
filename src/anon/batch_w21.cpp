@@ -146,7 +146,7 @@ void func_001d7e00(u8* p);  // 0x001d7e00: definition moved into src/anon/unit_0
 // Fill the index table with 0..n-1 and reset the count.
 void func_001db850(u8* p);  // 0x001db850: definition moved into src/anon/unit_001d9d00.cpp
 
-void func_0023f870(void** p);  // 0x0023f870: definition moved into src/anon/unit_0023f5b8.cpp
+void Tz__LayFile__dtor_delete(void** p);  // 0x0023f870: definition moved into src/anon/unit_0023f5b8.cpp
 
 struct Flags { u32 a; u32 on : 1; };
 void Tz__Config__SetVibration(u8 on);  // 0x00242a28: definition moved into src/anon/unit_00242478.cpp

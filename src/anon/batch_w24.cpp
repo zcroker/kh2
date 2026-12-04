@@ -202,8 +202,8 @@ extern void* D_00347f98[];
 void func_0031b070(u8* p);  // 0x0031b070: definition moved into src/anon/unit_003197d0.cpp
 
 extern void* D_0035eb98[];
-void func_0023c098(u8*);  // set_vtbl_36eae8_then_call
-void func_002369f0(u8*);  // set_vtbl_36eac8_then_call
+void YI__LAYOUT__dtor(u8*);  // set_vtbl_36eae8_then_call
+void YI__IMAGE_FREEZE__dtor(u8*);  // set_vtbl_36eac8_then_call
 void func_0031cd90(u8* p);  // 0x0031cd90: definition moved into src/anon/unit_0031b9e0.cpp
 
 }

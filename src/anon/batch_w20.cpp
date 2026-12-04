@@ -137,7 +137,7 @@ void func_001ddc48(void);  // 0x001ddc48: definition moved into src/anon/unit_00
 
 void pppKeLnsClmTCon(u8* a, u8* b);  // 0x001fb870: definition moved into src/anon/unit_001fb350.cpp
 
-void func_00236a18(void** p);  // 0x00236a18: definition moved into src/anon/unit_00236180.cpp
+void YI__IMAGE_FREEZE__dtor_delete(void** p);  // 0x00236a18: definition moved into src/anon/unit_00236180.cpp
 
 void func_0023f740(u8* p, u32 a);  // 0x0023f740: definition moved into src/anon/unit_0023f5b8.cpp
 

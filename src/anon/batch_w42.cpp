@@ -16,7 +16,7 @@ u8* item_each(void*) asm("_ZN2YS10ITEM_TABLE4EachEPKS0_");
 void command_menu_clear(void*) asm("_ZN2YS12COMMAND_MENU5clearEv");
 void mission_add_count(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
 u128* effect_color(void*) asm("_ZN3ryj6EFFECT5colorEv");
-void wtarget_00239bf8(void*, s32) asm("_Z16wtarget_00239bf8jjjj");
+void YI__SEQUENCE__SetNumber(void*, s32) asm("_Z23YI__SEQUENCE__SetNumberjjjj");
 void menu_help_leave(void) asm("_ZN2Tz9CMenuHelp5LeaveEv");
 void ssl_bgm_stop(void) asm("_Z12ssl_bgm_stopjjjj");
 u8* oarashi_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
@@ -189,7 +189,7 @@ extern u8 D_0035f590;
 extern u8 D_0035f591;
 void Tz__JmReport__FileAlloc(void);
 void Tz__JmReport__CreateGra(s32);
-void func_00296b08(void);  // 0x00296b08: definition moved into src/anon/unit_00295d28.cpp
+void Tz__JmReport__UpdateLoad(void);  // 0x00296b08: definition moved into src/anon/unit_00295d28.cpp
 
 // 002ba220
 s32 ssl_bgm_play(u32, u32, u32, u32, u32, u32);

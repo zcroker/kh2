@@ -251,7 +251,7 @@ void Tz__JmMiniGame__Setup(void) asm("Tz__JmMiniGame__Setup");
 void Tz__JmBattle__SetupTop(void) asm("Tz__JmBattle__SetupTop");
 void Tz__JmSynthe__Setup(void) asm("Tz__JmSynthe__Setup");
 void Tz__JmDiagram__Setup(s32) asm("Tz__JmDiagram__Setup");
-void func_0029a368(void) asm("func_0029a368");
+void Tz__JmCollection__UpdateLoad(void) asm("Tz__JmCollection__UpdateLoad");
 s32 func_00289310(s32) asm("func_00289310");
 s32 func_00276398(void) asm("func_00276398");
 void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
@@ -260,7 +260,7 @@ void Tz__JmCollection__SelCheck(void) asm("Tz__JmCollection__SelCheck");
 s32 Tz__MenuBase__PadSE(s32, s32, s32, void (*)(void), s32) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(s32) asm("func_00242848");
 void func_00287da0(void) asm("func_00287da0");
-void func_00276150(s32, s32*, s32*) asm("func_00276150");
+void Tz__Jiminy__GetMainFrameLRMode(s32, s32*, s32*) asm("Tz__Jiminy__GetMainFrameLRMode");
 void Tz__Jiminy__FadeOutHelp(void) asm("Tz__Jiminy__FadeOutHelp");
 void func_00287c00(s32) asm("func_00287c00");
 void func_00287cc0(s32) asm("func_00287cc0");
@@ -308,7 +308,7 @@ void Tz__JmCollection__Control(void)
         }
         return;
     }
-    func_0029a368();
+    Tz__JmCollection__UpdateLoad();
     s32 k;  // also holds the func_00289310 test below (the original reuses it; this keeps k out of mode's register)
     if ((r != -1 || (k = func_00289310(D_0035f200))) && !func_00276398()) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
@@ -325,7 +325,7 @@ void Tz__JmCollection__Control(void)
         case -9:
         case -8: {
             s32 a, b;
-            func_00276150(m, &a, &b);
+            Tz__Jiminy__GetMainFrameLRMode(m, &a, &b);
             if (r == -8) {
                 mode = b;
                 r = 0;
@@ -424,8 +424,8 @@ extern bool D_0035f5a9 asm("D_0035f5a9");
 void func_0029a2a0() asm("func_0029a2a0");
 void Tz__JmCollection__CreateGra(u32) asm("Tz__JmCollection__CreateGra");
 /*TARGET 0029a368*/
-void func_0029a368() asm("func_0029a368");
-void func_0029a368() {
+void Tz__JmCollection__UpdateLoad() asm("Tz__JmCollection__UpdateLoad");
+void Tz__JmCollection__UpdateLoad() {
     if (D_0035f5a8 && D_0035f5a9) return;
     if (!D_0035f5a8) func_0029a2a0();
     if (D_0035f5a8 && !D_0035f5a9) Tz__JmCollection__CreateGra(1);
@@ -569,7 +569,7 @@ namespace n0029a780 {
 // 0x00293240: definition moved into src/anon/unit_00292e60.cpp
 
 u32 func_00287bc0(void) asm("func_00287bc0");
-void func_00276150(u32, s32*, s32*) asm("func_00276150");
+void Tz__Jiminy__GetMainFrameLRMode(u32, s32*, s32*) asm("Tz__Jiminy__GetMainFrameLRMode");
 s8* func_00276568(void) asm("func_00276568");
 s32 Tz__JmCollection__Cur2SelNum(s32) asm("Tz__JmCollection__Cur2SelNum");
 /*TARGET 0029a780*/
@@ -580,7 +580,7 @@ s32 Tz__JmCollection__SelCheck(s32 a)
     u32 o = func_00287bc0();
     if ((u32)(a + 9) < 2) {
         s32 x, y;
-        func_00276150(o, &x, &y);
+        Tz__Jiminy__GetMainFrameLRMode(o, &x, &y);
         s32 v = a == -8 ? y : x;
         s32 c = *func_00276568();
         if (v != 2) r = 1;

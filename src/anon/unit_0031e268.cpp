@@ -244,7 +244,7 @@ typedef void (*VFn)(void*);
 extern u8 D_00350bb0[] asm("D_00350bb0");
 extern u8 D_0034e8a8[] asm("D_0034e8a8");
 void func_00239870(u8*) asm("func_00239870");
-void func_00239848(u8*) asm("func_00239848");
+void YI__SEQUENCE__dtor_base(u8*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void func_001ac5b8(u8*) asm("func_001ac5b8");
 struct NoTail { ~NoTail() {} };
@@ -268,14 +268,14 @@ done:
     func_00239870(p + 848);
     func_00239870(p + 484);
     *(void**)(p + 132) = D_0034e8a8;
-    func_00239848(p + 132);  // set_vtbl_36eb28_then_call
+    YI__SEQUENCE__dtor_base(p + 132);  // set_vtbl_36eb28_then_call
     func_001ac5b8(p);
 }
 }  // namespace n0031e590
 
 // 0031e630 (was src/anon/batch_w19.cpp)
 namespace n0031e630 {
-void func_00239848(void*) asm("func_00239848");
+void YI__SEQUENCE__dtor_base(void*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void func_00106420(void*) asm("func_00106420");
 extern u8 D_0034e8a8[] asm("D_0034e8a8");
@@ -301,7 +301,7 @@ void func_0031e630(void** p) asm("func_0031e630");
 
 void func_0031e630(void** p) {
     *p = D_0034e8a8;
-    func_00239848(p);  // set_vtbl_36eb28_then_call
+    YI__SEQUENCE__dtor_base(p);  // set_vtbl_36eb28_then_call
     func_00106420(p);
 }
 }  // namespace n0031e630
@@ -311,14 +311,14 @@ namespace n0031e668 {
 extern u8 D_0034e8a8 asm("D_0034e8a8");
 // 0x002369f0: definition moved into src/anon/unit_00236180.cpp
 
-u32 func_00239848(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00239848jjjj");
+u32 YI__SEQUENCE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YI__SEQUENCE__dtor_basejjjj");
 /*TARGET 0031e668*/
 u32 func_0031e668(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031e668jjjj");
 u32 func_0031e668(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_0034e8a8;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_00239848)(u32, u32, u32, u32) = func_00239848;
+    u32 (*fp_call4_00239848)(u32, u32, u32, u32) = YI__SEQUENCE__dtor_base;
     r2 = fp_call4_00239848(r4, r5, r6, r7);
     return r2;
 }

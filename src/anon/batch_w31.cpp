@@ -76,7 +76,7 @@ extern u32 D_0035e368;
 struct TargetEv { u32 active, serial, a, b, c, pad[3]; };
 extern TargetEv D_01dadc00[];
 }
-u32 wtarget_00234098(u32 a, u32 b, u32 c, u32 d);  // 0x00234098: definition moved into src/anon/unit_002335e8.cpp
+u32 YI__MCARD__queue_get_info(u32 a, u32 b, u32 c, u32 d);  // 0x00234098: definition moved into src/anon/unit_002335e8.cpp
 
 extern "C" {
 u8* func_00294000(int);
@@ -109,8 +109,8 @@ void func_001c0248(void*);
 void func_00319fb0(void*);  // big_obj_dtor
 extern void* D_00363880[];
 extern void* D_003637e0[];
-void func_0023c098(void*);  // set_vtbl_36eae8_then_call
-void func_002369f0(void*);  // set_vtbl_36eac8_then_call
+void YI__LAYOUT__dtor(void*);  // set_vtbl_36eae8_then_call
+void YI__IMAGE_FREEZE__dtor(void*);  // set_vtbl_36eac8_then_call
 
 
 // dk Field: start the title task.
@@ -169,7 +169,7 @@ int Tz__CmComm__GetItemIconMsgId(int k);  // 0x002594b8: definition moved into s
 void* memset_(void*, int, u32) asm("func_002fde18");
 void Tz__ItemInfo__ItemInfo(u8* p);  // 0x00281f90: definition moved into src/anon/unit_00281cf0.cpp
 
-s8 func_00295228(u32 x);  // 0x00295228: definition moved into src/anon/unit_00292e60.cpp
+s8 Tz__JmWorldSel__GetCur2Id(u32 x);  // 0x00295228: definition moved into src/anon/unit_00292e60.cpp
 
 u32 func_002b1aa0(void);  // 0x002b1aa0: definition moved into src/anon/unit_002b0950.cpp
 

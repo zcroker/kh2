@@ -388,7 +388,7 @@ void func_0031d0f8(u8* p);  // 0x0031d0f8: definition moved into src/anon/unit_0
 extern u32 D_00350ab0[];
 extern u32 D_00350bb0[];
 extern u32 D_0034e8a8[];
-void func_00239848(void*);  // set_vtbl_36eb28_then_call
+void YI__SEQUENCE__dtor_base(void*);  // set_vtbl_36eb28_then_call
 void func_001ac5b8(void*);
 
 // Deleting destructor.

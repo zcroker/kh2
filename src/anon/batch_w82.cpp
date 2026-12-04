@@ -304,7 +304,7 @@ s32 func_00286058(u8);
 u32 func_0023f9c8(u8*, s32);
 void dk__Sprite__create(u32, s32, u32, u32, s32, s32);
 void func_0028d8c0(u8*, u32, u32, u32, u32, u32, s32, s32);
-void func_0028b4c0(u8*, u32);  // copy_3halfwords_416
+void Tz__LaySeq__SetSeqNum(u8*, u32);  // copy_3halfwords_416
 void Tz__LaySeq__SetLayNum(u8*, u32);  // copy_3halfwords_422
 u8* func_0023f1b0(u32);
 u32 YI__LAYOUT__SearchSequence(u8*, s16, s32);
@@ -324,7 +324,7 @@ extern u8 D_00347e60[];
 
 extern "C" {
 void func_00239700(u8*);
-void func_0028dfe8(void*);  // obj_ctor_36f440
+void Tz__MultiSeq__MultiSeq(void*);  // obj_ctor_36f440
 void func_00258d40(u32, u32);
 
 static inline void* Alloc82(u32 n) { Alloc0014* h = D_00347f80->heap; return h->vt->alloc(h, n, 0); }

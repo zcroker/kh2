@@ -33,8 +33,8 @@ extern u8 D_0035eb98[];
 extern void* D_00347f80;
 void func_00170950(u32);
 void func_00239870(u8*);
-void func_0023c098(u8*);  // set_vtbl_36eae8_then_call
-void func_002369f0(u8*);  // set_vtbl_36eac8_then_call
+void YI__LAYOUT__dtor(u8*);  // set_vtbl_36eae8_then_call
+void YI__IMAGE_FREEZE__dtor(u8*);  // set_vtbl_36eac8_then_call
 typedef void (*VF265)(u8*);
 typedef void (*VF265b)(u8*, u8*);
 void func_002c1320(u8* p);  // 0x002c1320: definition moved into src/anon/unit_002c10e0.cpp

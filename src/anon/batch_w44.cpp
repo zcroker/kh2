@@ -45,7 +45,7 @@ void func_0019d228(void*);
 void func_0019cbe8(void*);
 void func_0019d480(void*);
 void func_00190128(void*);
-s32 func_00239bf8(void*, u32);
+s32 YI__SEQUENCE__SetNumber(void*, u32);
 void func_001ac970(void*, u32, u32, u32, u32, u32, u32, u32);
 void func_001ac078(void*, u32, u32, u32);
 void YS__MESSAGEDRAW__set_page(void*, u32);

@@ -74,7 +74,7 @@ u32 YS__MISSION__GetMaxComboCounter(u32, u32, u32, u32);
 u32 YS__MISSION__GetComboCounter(u32, u32, u32, u32);
 u32 func_001e4f40(u32, u32, u32, u32);
 u32 func_00239c38(u32, u32, u32, u32);
-u32 func_00239c68(u32, u32, u32, u32);
+u32 YI__SEQUENCE__ChangeNumber(u32, u32, u32, u32);
 extern "C" u32 YI_SEQUENCE_GetActiveXY(u32, u32, u32, u32) asm("_ZN2YI8SEQUENCE11GetActiveXYEPiS1_");
 extern "C" u32 Tz_Layout_setNum(u32, u32, u32, u32) asm("_ZN2Tz6Layout6setNumEii");
 u32 se3d_node_stop(u32, u32, u32, u32);

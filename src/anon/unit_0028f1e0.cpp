@@ -378,7 +378,7 @@ struct VObjP81 { VFnP81* vt; };
 extern u8* D_00347f80 asm("D_00347f80");
 extern u8 D_00347e60[] asm("D_00347e60");
 void func_00239700(u8*) asm("func_00239700");
-void func_0028dfe8(u8*) asm("func_0028dfe8");
+void Tz__MultiSeq__MultiSeq(u8*) asm("Tz__MultiSeq__MultiSeq");
 void func_00258d40(u32, u32) asm("func_00258d40");
 void func_0028fb88(u8** o, u32 a, u32 b, u16* c) asm("func_0028fb88");
 void func_0028fb88(u8** o, u32 a, u32 b, u16* c) {
@@ -390,7 +390,7 @@ void func_0028fb88(u8** o, u32 a, u32 b, u16* c) {
     o[0] = p;
     al = *(VObjP81**)(D_00347f80 + 20);
     u8* q = al->vt[0](al, 60, 0);
-    func_0028dfe8(q);  // obj_ctor_36f440
+    Tz__MultiSeq__MultiSeq(q);  // obj_ctor_36f440
     o[1] = q;
     s32 i;
     for (i = 0; i < 3; i++) ((u16*)(o + 2))[i] = c[i];
@@ -406,7 +406,7 @@ struct Mgr0014 { u8 pad[20]; Alloc0014* heap; };
 extern Mgr0014* D_00347f80 asm("D_00347f80");
 extern u8 D_00347e60[] asm("D_00347e60");
 void func_00239700(u8*) asm("func_00239700");
-void func_0028dfe8(void*) asm("func_0028dfe8");
+void Tz__MultiSeq__MultiSeq(void*) asm("Tz__MultiSeq__MultiSeq");
 void func_00258d40(u32, u32) asm("func_00258d40");
 static inline void* Alloc82(u32 n) { Alloc0014* h = D_00347f80->heap; return h->vt->alloc(h, n, 0); }
 void Tz__MunnyDraw__MunnyDraw(Mgr0014** a0, u32 a1, u32 a2, u16* a3) asm("Tz__MunnyDraw__MunnyDraw");
@@ -419,7 +419,7 @@ void Tz__MunnyDraw__MunnyDraw(Mgr0014** a0, u32 a1, u32 a2, u16* a3)
     func_00239700(o + 24);
     a0[0] = (Mgr0014*)o;
     o = (u8*)Alloc82(60);
-    func_0028dfe8(o);  // obj_ctor_36f440
+    Tz__MultiSeq__MultiSeq(o);  // obj_ctor_36f440
     a0[1] = (Mgr0014*)o;
     for (i = 0; i < 3; i++) ((u16*)(a0 + 2))[i] = a3[i];
     *(u32*)(a0 + 4) = a1;
@@ -623,7 +623,7 @@ union HeapRef { u8* p; u32 w; };
 extern HeapRef D_00347f80 asm("D_00347f80");
 extern u8 D_00347e60[] asm("D_00347e60");
 void func_00239700(void*) asm("func_00239700");
-void func_0028dfe8(void*) asm("func_0028dfe8");
+void Tz__MultiSeq__MultiSeq(void*) asm("Tz__MultiSeq__MultiSeq");
 void func_00258d58(u32, u32, u32) asm("func_00258d58");
 typedef u8* (*AllocFn)(void*, u32, u32);
 static inline u8* HeapAlloc(u32 n) { VObj* al = *(VObj**)(D_00347f80.p + 20); return ((AllocFn)al->vt[0])(al, n, 0); }
@@ -637,7 +637,7 @@ void func_00290098(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src)
     func_00239700(a + 24);
     self->a = a;
     u8* b = HeapAlloc(60);
-    func_0028dfe8(b);  // obj_ctor_36f440
+    Tz__MultiSeq__MultiSeq(b);  // obj_ctor_36f440
     self->b = b;
     for (s32 i = 0; i < 3; i++) self->v[i] = src[i];
     self->x = a1;
@@ -650,7 +650,7 @@ namespace n00290198 {
 extern u8* D_00347f80 asm("D_00347f80");
 extern u8 D_00347e60[] asm("D_00347e60");
 void func_00239700(u8*) asm("func_00239700");
-void func_0028dfe8(u8*) asm("func_0028dfe8");
+void Tz__MultiSeq__MultiSeq(u8*) asm("Tz__MultiSeq__MultiSeq");
 void func_00258d58(u32, u32, u32) asm("func_00258d58");
 typedef u8* (*AllocFn91)(u8*, u32, u32);
 void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) asm("Tz__TimeDraw__TimeDraw");
@@ -663,7 +663,7 @@ void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) {
     *(u8**)self = o;
     u8* h2 = *(u8**)(D_00347f80 + 20);
     u8* o2 = (**(AllocFn91**)h2)(h2, 60, 0);
-    func_0028dfe8(o2);  // obj_ctor_36f440
+    Tz__MultiSeq__MultiSeq(o2);  // obj_ctor_36f440
     *(u8**)(self + 4) = o2;
     for (s32 i = 0; i < 3; i++) ((u16*)(self + 8))[i] = arr[i];
     *(u32*)(self + 16) = a;
@@ -906,8 +906,8 @@ u32 func_00239700(...) asm("func_00239700");
 u32 func_00290738(...) asm("func_00290738");
 extern u8 D_00347e60 asm("D_00347e60");
 extern u32 D_0035f490 asm("D_0035f490");
-void func_00290610(u32 self) asm("func_00290610");
-void func_00290610(u32 self) {
+void Tz__HelpGra__HelpGra(u32 self) asm("Tz__HelpGra__HelpGra");
+void Tz__HelpGra__HelpGra(u32 self) {
     *(u32 *)(self + 12) = 0;
     *(u32 *)self = (u32)&D_00347e60;
     func_00239700(self + 24);
@@ -943,8 +943,8 @@ void Selector_CreateHelpGra(u8* t, u32 a1, u32 a2, u32 a3) {
 namespace n00290708 {
 void dk__Sprite__update(void*) asm("dk__Sprite__update");
 // 0028dac8: moved to src/anon/unit_0028c878.cpp
-void func_00290708(BD_VALUE* bd) asm("func_00290708");
-void func_00290708(BD_VALUE* bd) { dk__Sprite__update(bd); }
+void Tz__HelpGra__update(BD_VALUE* bd) asm("Tz__HelpGra__update");
+void Tz__HelpGra__update(BD_VALUE* bd) { dk__Sprite__update(bd); }
 }  // namespace n00290708
 
 // 00290720 (gap: unwritten in the old code)
@@ -1027,8 +1027,8 @@ u32 func_00290820(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00290848 {
 u32 func_002908f0(u32, u32, u32, u32) asm("func_002908f0");
 extern u8 D_0035f4b0 asm("D_0035f4b0");
-u32 func_00290848(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00290848");
-u32 func_00290848(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Tz__MenuFile__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__MenuFile__dtor");
+u32 Tz__MenuFile__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_0035f4b0;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -1043,8 +1043,8 @@ namespace n00290870 {
 u8 func_00106420(void*) asm("func_00106420");
 void func_002908f0(void*) asm("func_002908f0");
 extern u8 D_0035f4b0 asm("D_0035f4b0");
-void func_00290870(void* p) asm("func_00290870");
-void func_00290870(void* p) {
+void Tz__MenuFile__dtor_delete(void* p) asm("Tz__MenuFile__dtor_delete");
+void Tz__MenuFile__dtor_delete(void* p) {
     *(void**)p = &D_0035f4b0;
     func_002908f0(p);
     func_00106420(p);

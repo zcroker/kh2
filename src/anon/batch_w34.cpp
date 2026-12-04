@@ -7,7 +7,7 @@ void u_tail0_0014d008(void) asm("_Z16u_tail0_0014d008v");
 void f17f488(s32, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void MISSION_Activate2d(void*) asm("_ZN2YS7MISSION10Activate2dEv");
 void EFFECT_kill(void*) asm("_ZN3ryj6EFFECT4killEv");
-u32 wtarget_002342f0(u32, u32, u32, u32) asm("_Z16wtarget_002342f0jjjj");
+u32 YI__MCARD__queue_mkdir(u32, u32, u32, u32) asm("_Z22YI__MCARD__queue_mkdirjjjj");
 void Layout_setNum(void*, s32, s32) asm("_ZN2Tz6Layout6setNumEii");
 void Ti__MG_EHSidecar__PlayPath(u32, u32, u32, u32) asm("_Z26Ti__MG_EHSidecar__PlayPathjjjj");
 
@@ -263,7 +263,7 @@ void u_tail0_0014d008(void);  // 0x0014d008: definition moved into src/anon/unit
 
 void EFFECT_kill(void* e);  // 0x001dc920: definition moved into src/anon/unit_001dbfd8.cpp
 
-u32 wtarget_002342f0(u32 a, u32 b, u32 c, u32 d);  // 0x002342f0: definition moved into src/anon/unit_002335e8.cpp
+u32 YI__MCARD__queue_mkdir(u32 a, u32 b, u32 c, u32 d);  // 0x002342f0: definition moved into src/anon/unit_002335e8.cpp
 
 void Layout_setNum(void* l, s32 n, s32 m);  // 0x0023f070: definition moved into src/anon/unit_0023e5d0.cpp
 

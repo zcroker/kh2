@@ -31,8 +31,8 @@ s32 sceMcGetSlotMax(s32) asm("sceMcGetSlotMax");
 s32 sceMcSync(s32, s32, s32*) asm("sceMcSync");
 void sceMcGetInfo(s32, s32, s32*, s32*, s32*) asm("sceMcGetInfo");
 /*TARGET 00234f60*/
-void func_00234f60(void) asm("func_00234f60");
-void func_00234f60(void) {
+void YI__MCARD__command_get_info(void) asm("YI__MCARD__command_get_info");
+void YI__MCARD__command_get_info(void) {
     switch (D_0035e374) {
     case 0: {
         s32 i;
@@ -523,10 +523,10 @@ extern void (*D_0035e380[])(void) asm("D_0035e380");
 /*TARGET 00236148*/
 // 0x00232e60: definition moved into src/anon/unit_00231500.cpp
 
-void func_00236148(void) asm("func_00236148");
+void YI__MCARD__Control(void) asm("YI__MCARD__Control");
 // 0x00232e60: definition moved into src/anon/unit_00231500.cpp
 
-void func_00236148(void) {
+void YI__MCARD__Control(void) {
     D_0035e380[D_0035e370]();
 }
 }  // namespace n00236148

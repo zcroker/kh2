@@ -227,7 +227,7 @@ s32 sa__EVENT__checkStart(s32);
 s32 ssl_bgm_play_pending_count(s32);
 void SOUND__bgmStop(s32);
 u32 SOUND__getBgmFileName(s16);
-u8* func_00227a60(u32, s32);
+u8* sa__EVENT__get_read_wk_by_name(u32, s32);
 u32 sound_get_bgm_wave_filename_from_header(u32, u32*);
 void func_002bd230(u32, s16);
 void bgm_slot_set_id(s32, s16);  // entry16_set_word0
@@ -269,7 +269,7 @@ u8* func_00227d10(s16);
 void YS__OBJ__is_valid(u32);  // list_contains_ptr
 s32 sa__EVENT__isJumpMode(s16);  // flag_query_by_index
 void func_0022e998(void);
-void func_0022e9f8(void);
+void sa__EVENT__objTurnTaskFinalizer(void);
 u8* func_00102c18(s32, u32, void (*)(void));
 u32 func_001050c8(void);
 u8* func_001063c0(s32, u32);

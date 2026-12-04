@@ -497,7 +497,7 @@ struct W1816O { s32 a; s32 b; s32 c; s32 d; s32 e; u8 pad[28]; char name[16]; };
 
 extern W1816M* D_0035de4c asm("D_0035de4c");
 void sa__EVENT__set_audio_data(void) asm("sa__EVENT__set_audio_data");
-W1816O* func_00227a28(void) asm("func_00227a28");
+W1816O* sa__EVENT__get_free_read_wk(void) asm("sa__EVENT__get_free_read_wk");
 void func_002feee8(char*, const char*) asm("func_002feee8");
 /*TARGET 00232398*/
 void func_00232398(W1816M* m) asm("func_00232398");
@@ -507,7 +507,7 @@ void func_00232398(W1816M* m) {
     D_0035de4c = m;
     for (i = 0; i < m->count; i++) { m->e[i].p = 0; m->e[i].flag = 0; }
     for (i = 0; i < m->count; i++) {
-        W1816O* o = func_00227a28();
+        W1816O* o = sa__EVENT__get_free_read_wk();
         o->a = 3; o->b = 1; o->d = -1; o->e = -1;
         o->name[0] = 0;
         func_002feee8(o->name, m->e[i].name);
@@ -551,7 +551,7 @@ struct Obj232 {
     u8 pad2[24];
     char name[16];
 };
-Obj232* func_00227a60(void*, s32) asm("func_00227a60");
+Obj232* sa__EVENT__get_read_wk_by_name(void*, s32) asm("sa__EVENT__get_read_wk_by_name");
 char* sa__EVENT__getAudioFileName(void*) asm("sa__EVENT__getAudioFileName");
 char* func_002ff2e8(char*, const char*) asm("func_002ff2e8");
 u32 func_00227870(char*, void*, void*) asm("func_00227870");
@@ -560,7 +560,7 @@ void YS__FILE__ReadBack(char*, u32, void*, void*) asm("YS__FILE__ReadBack");
 /*TARGET 00232510*/
 void sa__EVENT__audio_read_set(void* a0, void* a1) asm("sa__EVENT__audio_read_set");
 void sa__EVENT__audio_read_set(void* a0, void* a1) {
-    Obj232* s = func_00227a60(a0, 3);
+    Obj232* s = sa__EVENT__get_read_wk_by_name(a0, 3);
     func_002ff2e8(s->name, sa__EVENT__getAudioFileName(a0));
     s->id = func_00227870(s->name, s, a1);
     YS__FILE__ReadBack(s->name, s->id, (void*)func_00226030, s);
@@ -569,7 +569,7 @@ void sa__EVENT__audio_read_set(void* a0, void* a1) {
 
 // 00232590 (was src/anon/batch_w36.cpp)
 namespace n00232590 {
-s32 func_002283e0(void) asm("func_002283e0");
+s32 sa__EVENT__isTT(void) asm("sa__EVENT__isTT");
 u32 sa__EVENT__getProjectName(void) asm("sa__EVENT__getProjectName");
 // get_data_1dbd8f8
 s32 strncmp(u32, const char*, u32) asm("strncmp");
@@ -583,7 +583,7 @@ void sa__EVENT__set_audio_data(void) asm("sa__EVENT__set_audio_data");
 
 void sa__EVENT__set_audio_data(void) {
     D_0035e359 = 0;
-    if (func_002283e0()) {
+    if (sa__EVENT__isTT()) {
         if (strncmp(sa__EVENT__getProjectName(), D_003712f0, 12) == 0) D_0035e359 = 1;
     }
 }
@@ -793,7 +793,7 @@ s32 func_001688b8(void) asm("func_001688b8");
 s32 func_001688c8(char*) asm("func_001688c8");
 s32 func_00227870(char*, void*, s32) asm("func_00227870");
 void func_002278e0(void*) asm("func_002278e0");
-void* func_00227a28(void) asm("func_00227a28");
+void* sa__EVENT__get_free_read_wk(void) asm("sa__EVENT__get_free_read_wk");
 void SOUND__setSeEventBank(s32, s32, s32, s32) asm("SOUND__setSeEventBank");
 void sound_wait_transfer(void*) asm("sound_wait_transfer");
 s32 func_002fee78(char*, const char*, ...) asm("func_002fee78");
@@ -817,7 +817,7 @@ void sa__EVENT__read_se_data(W2045_Arg* p, void* q) {
     W2045_Ent* e2 = 0;
     D_0035e35c = p->a;
     if (p->a) {
-        e1 = (W2045_Ent*)func_00227a28();
+        e1 = (W2045_Ent*)sa__EVENT__get_free_read_wk();
         e1->type = 4;
         func_002fee78(e1->name, D_00371340, p->a);
         func_002fee78(buf, D_00371350, e1->name);
@@ -826,7 +826,7 @@ void sa__EVENT__read_se_data(W2045_Arg* p, void* q) {
         e1->h = func_00227870(buf, e1, 0);
         YS__FILE__ReadBack(buf, e1->h, func_00226030, e1);
         if (p->b) {
-            e2 = (W2045_Ent*)func_00227a28();
+            e2 = (W2045_Ent*)sa__EVENT__get_free_read_wk();
             e1->type = 5;
             func_002fee78(e2->name, D_00371358, p->b);
             func_002fee78(buf2, D_00371350, e2->name);

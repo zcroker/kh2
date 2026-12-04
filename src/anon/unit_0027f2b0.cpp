@@ -153,7 +153,7 @@ void func_0031abd8(u8*) asm("func_0031abd8");
 void func_0031acc0(u8*) asm("func_0031acc0");
 void func_00239870(u8*) asm("func_00239870");
 void func_0031a840(u8*) asm("func_0031a840");
-void func_002369f0(u8*) asm("func_002369f0");
+void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 void func_00106420(void*) asm("func_00106420");
 void func_00288b00(void*) asm("func_00288b00");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
@@ -169,7 +169,7 @@ void func_0027f110(void) {
         *(u8**)b = D_00347e60;
         func_00239870(p + 48);
         func_0031a840(b);
-        func_002369f0(p);
+        YI__IMAGE_FREEZE__dtor(p);
         func_00106420(p);
         D_0035f264 = 0;
     }

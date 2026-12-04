@@ -736,7 +736,7 @@ char* sa__EVENT__getPaxFileName(const char* s) {
 
 // 0022e1f8 (was src/anon/batch_w51.cpp)
 namespace n0022e1f8 {
-u32* func_00227a28(u32) asm("func_00227a28");
+u32* sa__EVENT__get_free_read_wk(u32) asm("sa__EVENT__get_free_read_wk");
 void func_002ff2e8(void*, u32) asm("func_002ff2e8");
 u32 sa__EVENT__getPaxFileName(u32) asm("sa__EVENT__getPaxFileName");
 u32 func_00227870(u32, void*, u32) asm("func_00227870");
@@ -745,7 +745,7 @@ void func_0022e160(void) asm("func_0022e160");
 /*TARGET 0022e1f8*/
 void sa__EVENT__effect_read_set(u32 a0, u32 a1) asm("sa__EVENT__effect_read_set");
 void sa__EVENT__effect_read_set(u32 a0, u32 a1) {
-    u32* o = func_00227a28(a0);
+    u32* o = sa__EVENT__get_free_read_wk(a0);
     o[3] = a1;
     o[0] = 2;
     o[4] = (u32)-1;
@@ -1000,8 +1000,8 @@ void func_0022e728(u8* t) {
 namespace n0022e7e8 {
 u32 func_00106420(...) asm("func_00106420");
 /*TARGET 0022e7e8*/
-void func_0022e7e8(u32* a0) asm("_Z13func_0022e7e8Pj");
-void func_0022e7e8(u32* a0) {
+void sa__EVENT__objScaleTaskFinalizer(u32* a0) asm("_Z32sa__EVENT__objScaleTaskFinalizerPj");
+void sa__EVENT__objScaleTaskFinalizer(u32* a0) {
     u32 t7 = a0[2];
     if (t7 == 0) {
         return;
@@ -1030,7 +1030,7 @@ f32 sa_get_float(void*) asm("_ZN2sa5EVENT9get_floatEPv");
 void func_0014f030(f32*, f32, f32, f32) asm("func_0014f030");
 // obj_set_lerp_params
 void sa__EVENT__setScale(s32, u32, f32) asm("sa__EVENT__setScale");
-void func_0022e7e8(void*) asm("func_0022e7e8");
+void sa__EVENT__objScaleTaskFinalizer(void*) asm("sa__EVENT__objScaleTaskFinalizer");
 void func_0022e728(void*) asm("func_0022e728");
 union W279H { s16 h; u8 c; };
 union W279P { f32* p; u8 c; };
@@ -1043,7 +1043,7 @@ void sa__EVENT__set_scale_seq(u8* s) {
     YS__OBJ__is_valid(*(u32*)(b + 8));  // list_contains_ptr
     if (!sa__EVENT__isJumpMode(*(s16*)(s + 4))) {  // flag_query_by_index
         u8* t = field_create_task(1, a, func_0022e728);
-        *(u32*)(t + 48) = (u32)func_0022e7e8;
+        *(u32*)(t + 48) = (u32)sa__EVENT__objScaleTaskFinalizer;
         *(u32*)(t + 4) = *(u32*)(b + 8);
         f32* v = tz_load_data_alloc(12, area_get_allocator());
         v[0] = 0.0f;
@@ -1083,8 +1083,8 @@ void func_0022e998(u32 a0) {
 namespace n0022e9f8 {
 u32 func_00106420(...) asm("func_00106420");
 /*TARGET 0022e9f8*/
-void func_0022e9f8(u32* a0) asm("_Z13func_0022e9f8Pj");
-void func_0022e9f8(u32* a0) {
+void sa__EVENT__objTurnTaskFinalizer(u32* a0) asm("_Z31sa__EVENT__objTurnTaskFinalizerPj");
+void sa__EVENT__objTurnTaskFinalizer(u32* a0) {
     u32 t7 = a0[2];
     if (t7 == 0) {
         return;
@@ -1104,7 +1104,7 @@ void YS__OBJ__is_valid(u32) asm("YS__OBJ__is_valid");
 s32 sa__EVENT__isJumpMode(s16) asm("sa__EVENT__isJumpMode");
 // flag_query_by_index
 void func_0022e998(void) asm("func_0022e998");
-void func_0022e9f8(void) asm("func_0022e9f8");
+void sa__EVENT__objTurnTaskFinalizer(void) asm("sa__EVENT__objTurnTaskFinalizer");
 u8* func_00102c18(s32, u32, void (*)(void)) asm("func_00102c18");
 u32 func_001050c8(void) asm("func_001050c8");
 u8* func_001063c0(s32, u32) asm("func_001063c0");
@@ -1121,7 +1121,7 @@ void sa__EVENT__set_turn_seq(u8* p) {
     YS__OBJ__is_valid(*(u32*)(m + 8));  // list_contains_ptr
     if (sa__EVENT__isJumpMode(*(s16*)(p + 4)) == 0) {  // flag_query_by_index
         u8* o = func_00102c18(1, parent, func_0022e998);
-        *(void (**)(void))(o + 48) = func_0022e9f8;
+        *(void (**)(void))(o + 48) = sa__EVENT__objTurnTaskFinalizer;
         u8* n = func_001063c0(24, func_001050c8());
         ((Slot*)(o + 8))->p = n;
         dk__Turn__start(n, *(u32*)(m + 8), *(s16*)(p + 8), func_00227c78(p + 12), *(s16*)(p + 10) * 2.0f);
@@ -1249,8 +1249,8 @@ void func_0022ed70(u8* t) {
 namespace n0022ee00 {
 u32 func_00106420(...) asm("func_00106420");
 /*TARGET 0022ee00*/
-void func_0022ee00(u32* a0) asm("_Z13func_0022ee00Pj");
-void func_0022ee00(u32* a0) {
+void sa__EVENT__shadowAlphaTaskFinalizer(u32* a0) asm("_Z35sa__EVENT__shadowAlphaTaskFinalizerPj");
+void sa__EVENT__shadowAlphaTaskFinalizer(u32* a0) {
     u32 t7 = a0[2];
     if (t7 == 0) {
         return;
@@ -1282,7 +1282,7 @@ W22e* func_001063c0(s32, void*) asm("func_001063c0");
 void func_0014f030(W22e*, f32, f32, f32) asm("func_0014f030");
 // obj_set_lerp_params
 void func_0022ed70(void) asm("func_0022ed70");
-void func_0022ee00(void) asm("func_0022ee00");
+void sa__EVENT__shadowAlphaTaskFinalizer(void) asm("sa__EVENT__shadowAlphaTaskFinalizer");
 /*TARGET 0022ee30*/
 void sa__EVENT__set_shadow_alpha_seq(A22e* a) asm("sa__EVENT__set_shadow_alpha_seq");
 void sa__EVENT__set_shadow_alpha_seq(A22e* a) {
@@ -1292,7 +1292,7 @@ void sa__EVENT__set_shadow_alpha_seq(A22e* a) {
     YS__OBJ__is_valid(c->f8);  // list_contains_ptr
     if (!sa__EVENT__isJumpMode(a->h4)) {  // flag_query_by_index
     V22e* v = func_00102c18(1, s, (void*)func_0022ed70);
-    v->f48 = (B22e*)func_0022ee00;
+    v->f48 = (B22e*)sa__EVENT__shadowAlphaTaskFinalizer;
     v->f4 = c->f8;
     W22e* w = func_001063c0(12, func_001050c8());
     w->f0 = 0;

@@ -185,7 +185,7 @@ struct Q234460 { s32 type; s32 id; u32 a[6]; };
 extern s32 D_0035e360;
 extern s32 D_0035e368;
 extern Q234460 D_01dadc00[64];
-s32 func_00234460(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);  // 0x00234460: definition moved into src/anon/unit_002335e8.cpp
+s32 YI__MCARD__queue_write(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);  // 0x00234460: definition moved into src/anon/unit_002335e8.cpp
 
 s32 func_002344c0(u32 a, u32 b, u32 c, u32 d, u32 e);  // 0x002344c0: definition moved into src/anon/unit_002335e8.cpp
 

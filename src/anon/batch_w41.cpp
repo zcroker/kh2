@@ -197,7 +197,7 @@ void dk__Sprite__create(u8*, u32, u32, u32, u32, u32);
 void sa__MUSICAL_TARGET__start(u8* p, u32 a, u32 b);  // 0022b558: moved to src/sasa/musical_target.cpp (linked unit)
 
 u32 func_002416d8(u32, u32, u32);
-void func_002346f0(s32, u32, u32, u32, u32);
+void YI__MCARD__EntryWrite(s32, u32, u32, u32, u32);
 extern s8* D_0035ec94;
 extern u32 D_0035ec88;
 extern u32 D_0035ec90;
@@ -224,7 +224,7 @@ void Tz__CmAbility__FadeOutSelList(void);  // 0x0027a108: definition moved into 
 struct W41VA { u32 (**vt)(W41VA*, u32, u32); };
 struct W41SysA { u8 pad[0x14]; W41VA* alloc; };
 extern W41SysA* D_00347f80_sys asm("D_00347f80");
-void func_0028dfe8(u32);  // obj_ctor_36f440
+void Tz__MultiSeq__MultiSeq(u32);  // obj_ctor_36f440
 void Tz__ScrollBar__ctor(u32* p);  // 0x0028b9b0: definition moved into src/anon/unit_00288b00.cpp
 
 }

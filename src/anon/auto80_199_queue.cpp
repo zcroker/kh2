@@ -995,7 +995,7 @@ u32 func_0022acf8(u32 a0);  // 0022acf8: moved to src/sasa/musical_input.cpp (li
 
 u32 func_0022b0a0(u32 a0, u32 a1);  // 0022b0a0: moved to src/sasa/musical_input.cpp (linked unit)
 
-u32 func_0022b688(u32 a0);  // 0022b688: moved to src/sasa/musical_target.cpp (linked unit)
+u32 sa__MUSICAL_TARGET__create(u32 a0);  // 0022b688: moved to src/sasa/musical_target.cpp (linked unit)
 
 u32 sa__MUSICAL_2D__read();  // 0022b838: moved to src/sasa/musical_2d.cpp (linked unit)
 
@@ -1458,7 +1458,7 @@ u32 func_0028dba0(u32 self);  // 0028dba0: moved to src/anon/unit_0028c878.cpp
 
 void func_0028dd28(Obj_0028dd28* self, u32 value);  // 0028dd28: moved to src/anon/unit_0028c878.cpp
 
-void func_0028e080(u32 self);  // 0028e080: moved to src/anon/unit_0028c878.cpp
+void Tz__MultiSeq__dtor_delete(u32 self);  // 0028e080: moved to src/anon/unit_0028c878.cpp
 
 void func_0028e3b8(Obj_0028e3b8* self, u32 idx, u32 a2, u32 a3, u32 a4);  // 0028e3b8: moved to src/anon/unit_0028c878.cpp
 

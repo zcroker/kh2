@@ -16,7 +16,7 @@ void c8006_clear(void) asm("_ZN2dk20clearDrawFrameEnableEv");
 s32 c8006_getAllFade(void) asm("_ZN2dk10getAllFadeEv");
 s32 c8006_getImd(int) asm("_ZN2dk8Field2DD6getImdEi");
 s32 c8006_getSqd(int) asm("_ZN2dk8Field2DD6getSqdEi");
-void c8006_239bf8(void*, u32) asm("_Z16wtarget_00239bf8jjjj");
+void c8006_239bf8(void*, u32) asm("_Z23YI__SEQUENCE__SetNumberjjjj");
 void func_0015d4e8(void);
 void dk__KeyHoleJumpEffect__jumpEffectIn_task(void);
 void func_0014aa80(s32, s32, s32);

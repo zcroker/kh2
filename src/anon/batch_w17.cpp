@@ -138,7 +138,7 @@ void Tz__MenuObj__SetScale(u8* p, s32 i, f32 x, f32 y, f32 z);  // 0x0023e918: d
 
 void func_0023f628(u8* p, u32 a);  // 0x0023f628: definition moved into src/anon/unit_0023f5b8.cpp
 
-void func_00242088(void*);
+void Tz__McSys__randomize_buffer(void*);
 void func_002ef938(u32);
 void func_002421c0(u8* p);  // 0x002421c0: definition moved into src/anon/unit_00241fd0.cpp
 

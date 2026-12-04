@@ -127,10 +127,10 @@ extern u8 D_0035eb08 asm("D_0035eb08");
 /*TARGET 0023c070*/
 // 0x00239870: definition moved into src/anon/unit_002384f8.cpp
 
-u32 func_0023c070(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023c070jjjj");
+u32 YI__LAYOUT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YI__LAYOUT__dtor_basejjjj");
 // 0x00239870: definition moved into src/anon/unit_002384f8.cpp
 
-u32 func_0023c070(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YI__LAYOUT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_0035eb08;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -145,8 +145,8 @@ namespace n0023c098 {
 u32 func_0023c300(u32, u32, u32, u32) asm("_Z13func_0023c300jjjj");
 extern u8 D_0035eb08 asm("D_0035eb08");
 /*TARGET 0023c098*/
-u32 func_0023c098(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023c098jjjj");
-u32 func_0023c098(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eae8_then_call
+u32 YI__LAYOUT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16YI__LAYOUT__dtorjjjj");
+u32 YI__LAYOUT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eae8_then_call
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_0035eb08;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -165,10 +165,10 @@ extern u8 D_0035eb08[] asm("D_0035eb08");
 /*TARGET 0023c0c0*/
 // 0x00237458: definition moved into src/anon/unit_00237068.cpp
 
-void func_0023c0c0(u8* p) asm("func_0023c0c0");
+void YI__LAYOUT__dtor_delete(u8* p) asm("YI__LAYOUT__dtor_delete");
 // 0x00237458: definition moved into src/anon/unit_00237068.cpp
 
-void func_0023c0c0(u8* p) {
+void YI__LAYOUT__dtor_delete(u8* p) {
     *(u8**)p = D_0035eb08;
     func_0023c300(p);
     func_00106420(p);
@@ -478,7 +478,7 @@ struct Obj {
     void* f40; u8 pad2[4]; Item* f48; union { s32 f52; u8 c52; }; u8 pad3[8]; f32 f64; f32 f68; f32 f72; s32 f76; u8 f80;
 };
 u8* GetImage294(void*, s32) asm("_ZN2YI12IMAGE_FREEZE8GetImageEi");
-void wtarget294_00239bf8(void*, s32) asm("_Z16wtarget_00239bf8jjjj");
+void wtarget294_00239bf8(void*, s32) asm("_Z23YI__SEQUENCE__SetNumberjjjj");
 s32 func_0023c5a0(Obj*, s32) asm("func_0023c5a0");
 void YI__SEQUENCE__Init(Item*, u8*, u8*) asm("YI__SEQUENCE__Init");
 u8 YI__LAYOUT__GetLoopMode(Obj*) asm("YI__LAYOUT__GetLoopMode");
@@ -510,8 +510,8 @@ void YI__LAYOUT__ChangeNumber(Obj* o, s32 idx) {
 namespace n0023c900 {
 /*TARGET 0023c900*/
 struct L { u8 pad[56]; s32 f56; u8 pad2[4]; f32 f64; f32 f68; u8 pad3[8]; u8 f80; };
-u32 func_0023c900(u32 a0) asm("_Z13func_0023c900j");
-u32 func_0023c900(u32 a0) {
+u32 YI__LAYOUT__isPlaying(u32 a0) asm("_Z21YI__LAYOUT__isPlayingj");
+u32 YI__LAYOUT__isPlaying(u32 a0) {
     L* o = (L*)a0;
     if ((u32)(o->f56 - 1) < 2) {
         if (o->f80 == 0) {
