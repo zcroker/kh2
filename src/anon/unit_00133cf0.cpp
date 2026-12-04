@@ -176,12 +176,12 @@ s32 func_00133f80(void) {
 
 // 00134020 (was src/anon/tiny_auto80.cpp)
 namespace n00134020 {
+extern volatile u8 D_00347cb4 asm("D_00347cb4");
 /*TARGET 00134020*/
 u32 func_00134020(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00134020jjjj");
 u32 func_00134020(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)(0x0034u << 16);
-    r2 = (u32)(*(volatile u8*)((u32)r15 + (s32)(31924)));
+    r2 = (u32)D_00347cb4;
     r2 = (u32)(r2 & 0x00ffu);
     return r2;
 }
@@ -257,13 +257,13 @@ void func_001341a0(void) {
 namespace n001341e8 {
 /*TARGET 001341e8*/
 u32 func_001341e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001341e8jjjj");
+extern u32 D_00347cb0 asm("D_00347cb0");
 u32 func_001341e8(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0034u << 16);
-    return (u32)(*(u32*)((u32)b + (31920)));
+    return (u32)(D_00347cb0);
 }
 }  // namespace n001341e8
 

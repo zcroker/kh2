@@ -659,9 +659,9 @@ namespace n002b4ae0 {
 void func_002b4ae0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002b4ae0jjjj");
 // 0x00296f90: definition moved into src/anon/unit_00295d28.cpp
 
+extern u32 D_0035f648 asm("D_0035f648");
 void func_002b4ae0(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_global_word_b
-    u32 b = (0x0036u << 16);
-    *(u32*)((u32)b + (-2488)) = (u32)a0;
+    D_0035f648 = (u32)a0;
 }
 }  // namespace n002b4ae0
 
@@ -669,9 +669,9 @@ void func_002b4ae0(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_global_word_b
 namespace n002b4af0 {
 /*TARGET 002b4af0*/
 void func_002b4af0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002b4af0jjjj");
+extern u32 D_0035f6cc asm("D_0035f6cc");
 void func_002b4af0(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_global_word
-    u32 b = (0x0036u << 16);
-    *(u32*)((u32)b + (-2356)) = (u32)a0;
+    D_0035f6cc = (u32)a0;
 }
 }  // namespace n002b4af0
 
@@ -981,9 +981,9 @@ u32 func_002b50e8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (
 namespace n002b50f8 {
 /*TARGET 002b50f8*/
 void func_002b50f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002b50f8jjjj");
+extern u8 D_0035f6d0 asm("D_0035f6d0");
 void func_002b50f8(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_byte_c
-    u32 b = (0x0036u << 16);
-    *(u8*)((u32)b + (-2352)) = (u8)0;
+    D_0035f6d0 = (u8)0;
 }
 }  // namespace n002b50f8
 

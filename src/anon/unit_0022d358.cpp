@@ -269,9 +269,9 @@ namespace n0022d7c8 {
 void func_0022d7c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0022d7c8jjjj");
 // 0022c9f0: moved to src/sasa/event_layout.cpp (linked unit)
 
+extern u8 D_0035e358 asm("D_0035e358");
 void func_0022d7c8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u8*)((u32)b + (-7336)) = (u8)0;
+    D_0035e358 = (u8)0;
 }
 }  // namespace n0022d7c8
 
@@ -279,13 +279,13 @@ void func_0022d7c8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0022d7d8 {
 /*TARGET 0022d7d8*/
 u32 func_0022d7d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0022d7d8jjjj");
+extern u8 D_0035e358 asm("D_0035e358");
 u32 func_0022d7d8(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u8*)((u32)b + (-7336)));
+    return (u32)(D_0035e358);
 }
 }  // namespace n0022d7d8
 

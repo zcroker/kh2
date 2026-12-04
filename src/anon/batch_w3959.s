@@ -168,9 +168,9 @@ func_00163898:
 	jal	func_00162bb0
 	move	$8,$29
 	beqz	$2,.L00163c5c
-	lui	$13,0x37
+	lui	$13,%hi(D_0036b4bc)
 	lwc1	$f0,2144($29)
-	addiu	$13,$13,-19268
+	addiu	$13,$13,%lo(D_0036b4bc)
 	lw	$14,2256($29)
 	lwc1	$f1,0($13)
 	addiu	$15,$29,2112
@@ -315,9 +315,9 @@ func_00163898:
 	move	$4,$17
 	jal	func_0031e208
 	move	$8,$29
-	lui	$14,0x37
+	lui	$14,%hi(D_0036b4bc)
 	lwc1	$f0,16($19)
-	addiu	$14,$14,-19268
+	addiu	$14,$14,%lo(D_0036b4bc)
 	addiu	$13,$29,2112
 	lwc1	$f1,0($14)
 	addiu	$15,$29,2160
@@ -406,9 +406,9 @@ func_00163898:
 	andi	$15,$15,0x1
 	beqz	$15,.L0016410c
 	li	$15,2
-	lui	$13,0x37
+	lui	$13,%hi(D_0036b4c4)
 	lwc1	$f1,36($12)
-	addiu	$13,$13,-19260
+	addiu	$13,$13,%lo(D_0036b4c4)
 	lwc1	$f2,108($12)
 	lwc1	$f0,0($13)
 	addiu	$22,$29,2128
@@ -492,9 +492,9 @@ func_00163898:
 	vwaitq
 	vmulq.xyz	$vf1,$vf1,Q
 	sqc2	$vf1,0($15)
-	lui	$13,0x37
+	lui	$13,%hi(D_0036b4bc)
 	lwc1	$f0,2144($29)
-	addiu	$13,$13,-19268
+	addiu	$13,$13,%lo(D_0036b4bc)
 	addiu	$14,$29,2176
 	lwc1	$f1,0($13)
 	add.s	$f0,$f0,$f1
@@ -638,9 +638,9 @@ func_00163898:
 	vwaitq
 	vmulq.xyz	$vf1,$vf1,Q
 	sqc2	$vf1,0($14)
-	lui	$12,0x37
+	lui	$12,%hi(D_0036b4bc)
 	lwc1	$f1,16($19)
-	addiu	$12,$12,-19268
+	addiu	$12,$12,%lo(D_0036b4bc)
 	addiu	$13,$29,2144
 	lwc1	$f0,0($12)
 	add.s	$f1,$f1,$f0
@@ -717,8 +717,8 @@ func_00163898:
 	b	.L00163d9c
 	sw	$15,2244($29)
 .L001642d0:
-	lui	$12,0x37
-	addiu	$12,$12,-19264
+	lui	$12,%hi(D_0036b4c0)
+	addiu	$12,$12,%lo(D_0036b4c0)
 	addiu	$16,$29,2128
 	lwc1	$f1,36($15)
 	lwc1	$f0,0($12)
@@ -801,9 +801,9 @@ func_00163898:
 	jal	func_00162bb0
 	move	$8,$29
 	beqz	$2,.L00163c5c
-	lui	$12,0x37
+	lui	$12,%hi(D_0036b4bc)
 	lwc1	$f0,2144($29)
-	addiu	$12,$12,-19268
+	addiu	$12,$12,%lo(D_0036b4bc)
 	lw	$13,2280($29)
 	lwc1	$f1,0($12)
 	addiu	$15,$29,2112

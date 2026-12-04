@@ -72,9 +72,9 @@ kn__Motion__calc:
 	sq	$9,16($13)
 	sq	$10,32($13)
 	sq	$11,48($13)
-	lui	$15,0x37
+	lui	$15,%hi(D_0036a9d4)
 	addiu	$14,$29,48
-	addiu	$15,$15,-22060
+	addiu	$15,$15,%lo(D_0036a9d4)
 	lwc1	$f0,0($15)
 	lqc2	$vf1,0($14)
 	mfc1	$8,$f0
@@ -107,9 +107,9 @@ kn__Motion__calc:
 	lw	$30,16($8)
 	blez	$6,.L00126174
 	move	$22,$0
-	lui	$14,0x37
+	lui	$14,%hi(D_0036a9d8)
 	lui	$19,0x3c
-	addiu	$14,$14,-22056
+	addiu	$14,$14,%lo(D_0036a9d8)
 	lui	$17,0x3c
 	lwc1	$f20,0($14)
 	addiu	$16,$19,-30208
@@ -121,9 +121,9 @@ kn__Motion__calc:
 	swc1	$f20,4($16)
 	li	$6,1
 	swc1	$f20,8($16)
-	lui	$15,0x12
+	lui	$15,%hi(func_00127e80)
 	sw	$0,12($16)
-	addiu	$4,$15,32384
+	addiu	$4,$15,%lo(func_00127e80)
 	swc1	$f20,-30208($19)
 	jal	func_002fd188
 	sb	$6,-30224($17)
@@ -154,8 +154,8 @@ kn__Motion__calc:
 .L00126178:
 	blez	$13,.L0012719c
 	move	$22,$0
-	lui	$14,0x37
-	addiu	$14,$14,-22056
+	lui	$14,%hi(D_0036a9d8)
+	addiu	$14,$14,%lo(D_0036a9d8)
 	lwc1	$f20,0($14)
 .L0012618c:
 	beqz	$23,.L001261ac

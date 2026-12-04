@@ -971,11 +971,11 @@ namespace n00280678 {
 u32 func_0028dac8(u32, u32, u32, u32) asm("_Z13func_0028dac8jjjj");
 /*TARGET 00280678*/
 u32 func_00280678(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00280678jjjj");
+extern u32 D_0035f264 asm("D_0035f264");
 u32 func_00280678(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    r15 = (u32)(0x0036u << 16);
     r5 = (u32)((s32)0u + (3));
-    r4 = *(u32*)((u32)r15 + (s32)(-3484));
+    r4 = D_0035f264;
     r4 = (u32)((s32)r4 + (896));
     return func_0028dac8(r4, r5, r6, r7);
 }
@@ -2004,10 +2004,10 @@ namespace n00281c30 {
 u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
 /*TARGET 00281c30*/
 u32 func_00281c30(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00281c30jjjj");
+extern u32 D_0035f290 asm("D_0035f290");
 u32 func_00281c30(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)(0x0036u << 16);
-    r4 = *(u32*)((u32)r15 + (s32)(-3440));
+    r4 = D_0035f290;
     u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = func_00139d78;
     r2 = fp_call4_00139d78(r4, r5, r6, r7);
     return r2;

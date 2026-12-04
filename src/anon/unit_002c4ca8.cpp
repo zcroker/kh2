@@ -214,9 +214,9 @@ u32 func_002c5140(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002c5150 {
 u32 func_002c5140(...) asm("func_002c5140");
 u32 func_002c5150() asm("_Z13func_002c5150v");
+extern u32 D_00361c10 asm("D_00361c10");
 u32 func_002c5150() {
-    u32* base = (u32*)0x00360000;
-    u32 v = *(u32*)((u8*)base + 0x1c10);
+    u32 v = D_00361c10;
     if (v != 0) {
         if (func_002c5140(v) != 0) {
             return 1;

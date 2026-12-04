@@ -141,11 +141,11 @@ namespace n00231928 {
 void func_00231928(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00231928jjjj");
 // 00229830: moved to src/sasa/musical_score.cpp (linked unit)
 
+extern u32 D_0035dce0 asm("D_0035dce0");
 void func_00231928(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13 = 0u, r14 = 0u, r15 = 0u;
     r15 = (u32)(s32)(*(s16*)((u32)r4 + (s32)(4)));
-    r14 = (u32)(0x0036u << 16);
-    r13 = *(u32*)((u32)r14 + (s32)(-8992));
+    r13 = D_0035dce0;
     r15 = (u32)(r15 << 2);
     r15 = (u32)(r15 + r13);
     *(u32*)((u32)r15 + (s32)(0)) = r4;

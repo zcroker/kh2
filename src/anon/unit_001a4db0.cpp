@@ -13,17 +13,17 @@ namespace n001a4db0 {
 u32 func_001c6e58(u32, u32, u32, u32) asm("func_001c6e58");
 extern u8 D_003507a0 asm("D_003507a0");
 u32 func_001a4db0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a4db0");
+extern u32 D_00350790 asm("D_00350790");
 u32 func_001a4db0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14, r15, r16;
     r16 = r4;
     u32 (*fp_call4_001c6e58)(u32, u32, u32, u32) = func_001c6e58;
     r2 = fp_call4_001c6e58(r4, r5, r6, r7);
     r14 = (u32)&D_003507a0;
-    r13 = (u32)(0x0035u << 16);
     *(u32*)((u32)r16 + (s32)(0)) = r14;
-    r15 = *(u32*)((u32)r13 + (s32)(1936));
+    r15 = D_00350790;
     if (r15 == 0u) r15 = r16;
-    *(u32*)((u32)r13 + (s32)(1936)) = r15;
+    D_00350790 = r15;
     return r2;
 }
 }  // namespace n001a4db0
@@ -33,17 +33,17 @@ namespace n001a4df0 {
 u32 func_001c6e58(u32, u32, u32, u32) asm("func_001c6e58");
 extern u8 D_003507a0 asm("D_003507a0");
 u32 func_001a4df0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a4df0");
+extern u32 D_00350790 asm("D_00350790");
 u32 func_001a4df0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14, r15, r16;
     r16 = r4;
     u32 (*fp_call4_001c6e58)(u32, u32, u32, u32) = func_001c6e58;
     r2 = fp_call4_001c6e58(r4, r5, r6, r7);
     r14 = (u32)&D_003507a0;
-    r13 = (u32)(0x0035u << 16);
     *(u32*)((u32)r16 + (s32)(0)) = r14;
-    r15 = *(u32*)((u32)r13 + (s32)(1936));
+    r15 = D_00350790;
     if (r15 == 0u) r15 = r16;
-    *(u32*)((u32)r13 + (s32)(1936)) = r15;
+    D_00350790 = r15;
     return r2;
 }
 }  // namespace n001a4df0
@@ -352,10 +352,10 @@ namespace n001a58f8 {
 extern u32 func_001c1708(...) asm("func_001c1708");
 extern u32 YS__PRIZE_MU__ClearAll(...) asm("YS__PRIZE_MU__ClearAll");
 u32 YS__PRIZE__ClearAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__PRIZE__ClearAll");
+extern u32 D_00350790 asm("D_00350790");
 u32 YS__PRIZE__ClearAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)(0x0035u << 16);
-    r15 = ((u32*)(u32)r15)[484];
+    r15 = D_00350790;
     if (r15 != 0u) {
         r4 = ((u32*)(u32)r15)[637];
         r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_001c1708)(r4, r5, r6, r7, r8, r9, r10, r11);

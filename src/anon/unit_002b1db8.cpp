@@ -149,11 +149,11 @@ void func_002b2220(void) {
 namespace n002b2338 {
 /*TARGET 002b2338*/
 u32 func_002b2338(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002b2338jjjjjjjj");
+extern u32 D_0035f630 asm("D_0035f630");
 u32 func_002b2338(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r12, r13, r14, r15;
-    r15 = (u32)(0x0036u << 16);
     r13 = 0u;
-    r14 = *(u32*)((u32)r15 + (s32)(-2512));
+    r14 = D_0035f630;
     r2 = 0u;
     r12 = (u32)(0x0100u << 16);
     while (1) {

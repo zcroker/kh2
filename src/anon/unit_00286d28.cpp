@@ -537,6 +537,7 @@ u32 func_00287c20() asm("_Z13func_00287c20v");
 u32 func_00287d08() asm("_Z13func_00287d08v");
 /*TARGET 00287ad0*/
 u32 func_00287ad0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00287ad0jjjj");
+extern u8 D_0035f314 asm("D_0035f314");
 u32 func_00287ad0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     u32 (*fp_call0_00287b30)() = func_00287b30;
@@ -545,8 +546,7 @@ u32 func_00287ad0(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call0_00287d08();
     u32 (*fp_call0_00287c20)() = func_00287c20;
     r2 = fp_call0_00287c20();
-    r15 = (u32)(0x0036u << 16);
-    *(u8*)((u32)r15 + (s32)(-3308)) = (u8)0u;
+    D_0035f314 = (u8)0u;
     return r2;
 }
 }  // namespace n00287ad0
@@ -674,10 +674,10 @@ void func_00287c20(u32 a0, u32 a1, u32 a2, u32 a3) {  // clear_global_flag_retur
 namespace Tz { // method 00287c30
 u32 func_00287bd0(...) asm("func_00287bd0");
 /*TARGET 00287c30*/
+extern u32 D_0035f300 asm("D_0035f300");
 u32 MenuBase::NextMode2Mode() {
-    u32 r15 = (u32)(0x0036u << 16);
     u32 r5 = 0u;
-    u32 r4 = *(u32*)((u32)r15 + (s32)(-3328));
+    u32 r4 = D_0035f300;
     return func_00287bd0(r4, r5);
 }
 }  // Tz
@@ -823,10 +823,10 @@ void MenuBase::SetExit() {
 namespace Tz { // method 00287db0
 extern u8 D_0035f314 asm("D_0035f314");
 /*TARGET 00287db0*/
+extern u8 D_0035f314 asm("D_0035f314");
 u32 CmItem::isPadHelpVisible() {
     (void)D_0035f314;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u8*)((u32)b + (-3308)));
+    return (u32)(D_0035f314);
 }
 }  // Tz
 
@@ -901,13 +901,13 @@ void func_00287eb8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00287ec8 {
 /*TARGET 00287ec8*/
 u32 func_00287ec8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00287ec8jjjj");
+extern u8 D_0035f320 asm("D_0035f320");
 u32 func_00287ec8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_byte_36f320
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u8*)((u32)b + (-3296)));
+    return (u32)(D_0035f320);
 }
 }  // namespace n00287ec8
 
@@ -984,13 +984,13 @@ void func_00287f90(u64 *s)
 namespace n00288008 {
 /*TARGET 00288008*/
 u32 func_00288008(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00288008jjjj");
+extern u32 D_0035f324 asm("D_0035f324");
 u32 func_00288008(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36f7d4
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u32*)((u32)b + (-3292)));
+    return (u32)(D_0035f324);
 }
 }  // namespace n00288008
 

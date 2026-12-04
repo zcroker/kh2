@@ -550,11 +550,11 @@ f32 func_0013b2e8(void) {
 namespace n0013b2f8 {
 u32 dk__COMMAND_DRAW__on(u32, u32, u32, u32) asm("dk__COMMAND_DRAW__on");
 u32 func_0013b2f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0013b2f8");
+extern u32 D_003484a0 asm("D_003484a0");
 u32 func_0013b2f8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13 = 0u, r14 = 0u, r15 = 0u;
-    r15 = (u32)(0x0035u << 16);
     r14 = (u32)((s32)0u + (1));
-    r13 = *(u32*)((u32)r15 + (s32)(-31584));
+    r13 = D_003484a0;
     *(u8*)((u32)r13 + (s32)(680)) = (u8)r14;
     return dk__COMMAND_DRAW__on(r4, r5, r6, r7);
 }
@@ -564,11 +564,11 @@ u32 func_0013b2f8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0013b320 {
 u32 func_0013b508(u32, u32, u32, u32) asm("func_0013b508");
 u32 func_0013b320(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0013b320");
+extern u32 D_003484a0 asm("D_003484a0");
 u32 func_0013b320(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
     r2 = func_0013b508(r4, r5, r6, r7);
-    r15 = (u32)(0x0035u << 16);
-    r14 = *(u32*)((u32)r15 + (s32)(-31584));
+    r14 = D_003484a0;
     *(u8*)((u32)r14 + (s32)(680)) = (u8)0u;
     return r2;
 }
@@ -1432,21 +1432,20 @@ u32 COMMAND_DRAW::getSqd() {
 // 0013cb80 (from src/anon/tiny.cpp)
 namespace n0013cb80 {
 u32 func_0013cb80(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0013cb80");
+extern u32 D_00348050 asm("D_00348050");
 u32 func_0013cb80(u32 a0, u32 a1, u32 a2, u32 a3) {                      
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0035u << 16);
-    return (u32)(*(u32*)((u32)b + (-32688)));
+    return (u32)(D_00348050);
 }
 } // n0013cb80
 
 // 0013cb90
 namespace dk {
 u32 COMMAND_DRAW::getShortCutType() {
-    u32 r15 = (u32)(0x0035u << 16);
-    u32 r4 = *(u32*)((u32)r15 + (s32)(-31584));
+    u32 r4 = *(u32*)&D_003484a0;
     u32 r2 = func_0013cb08(r4);
     r2 = ((u32)0u < (u32)r2);
     return r2;
@@ -1921,9 +1920,9 @@ void func_0013d7c0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0013d7d0 (from src/anon/tiny.cpp)
 namespace n0013d7d0 {
 void func_0013d7d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0013d7d0");
+extern u8 D_003484a4 asm("D_003484a4");
 void func_0013d7d0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0035u << 16);
-    *(u8*)((u32)b + (-31580)) = (u8)0;
+    D_003484a4 = (u8)0;
 }
 } // n0013d7d0
 
@@ -1952,13 +1951,13 @@ u32 func_0013d800() { return D_003485f4; }
 // 0013d810 (from src/anon/tiny.cpp)
 namespace n0013d810 {
 u32 func_0013d810(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0013d810");
+extern u32 D_003485f8 asm("D_003485f8");
 u32 func_0013d810(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0035u << 16);
-    return (u32)(*(u32*)((u32)b + (-31240)));
+    return (u32)(D_003485f8);
 }
 } // n0013d810
 
@@ -2046,11 +2045,11 @@ void u_call0_0013d9e0(void) {
 namespace n0013dab0 {
 u32 dk__GAUGE_DRAW__on(u32, u32, u32, u32) asm("dk__GAUGE_DRAW__on");
 u32 func_0013dab0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0013dab0");
+extern u8 D_003485fc asm("D_003485fc");
 u32 func_0013dab0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r14 = (u32)((s32)0u + (1));
-    r15 = (u32)(0x0035u << 16);
-    *(u8*)((u32)r15 + (s32)(-31236)) = (u8)r14;
+    D_003485fc = (u8)r14;
     return dk__GAUGE_DRAW__on(r4, r5, r6, r7);
 }
 } // n0013dab0
@@ -2059,11 +2058,11 @@ u32 func_0013dab0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0013dad0 {
 u32 func_0013db60(u32, u32, u32, u32) asm("func_0013db60");
 u32 func_0013dad0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0013dad0");
+extern u8 D_003485fc asm("D_003485fc");
 u32 func_0013dad0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     r2 = func_0013db60(r4, r5, r6, r7);
-    r15 = (u32)(0x0035u << 16);
-    *(u8*)((u32)r15 + (s32)(-31236)) = (u8)0u;
+    D_003485fc = (u8)0u;
     return r2;
 }
 } // n0013dad0

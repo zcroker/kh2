@@ -187,12 +187,12 @@ u8* func_001b1ff0(s32 a) {
 // 001b2028 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001b2028 {
 void func_001b2028() asm("func_001b2028");
+extern u32 D_00350f18 asm("D_00350f18");
 void func_001b2028() {
     u32* c = (u32*)0x01D40000;
     u32 v = c[4352] - 1;
     if (((c[4352] = v), v) == 0) {
-        u32* g = (u32*)0x00350000;
-        g[966] = 0;
+        D_00350f18 = 0;
     }
 }
 }  // namespace n001b2028

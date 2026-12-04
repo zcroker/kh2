@@ -252,10 +252,10 @@ void func_0015c1b0(void) {
 // ---- 0x0015c1f0 (src/anon/tiny_auto80_queue.cpp)
 namespace n0015c1f0 {
 void func_0015c1f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16u_tail0_0015c1f0v");
+extern u32 D_0034ae80 asm("D_0034ae80");
 void func_0015c1f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
-    r15 = (u32)(0x0035u << 16);
-    r14 = *(u32*)((u32)r15 + (s32)(-20864));
+    r14 = D_0034ae80;
     r15 = (u32)((s32)0u + (1));
     if (r14 != 0u) {
         *(u8*)((u32)r14 + (s32)(3024)) = (u8)r15;
