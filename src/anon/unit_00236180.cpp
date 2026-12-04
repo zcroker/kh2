@@ -366,8 +366,8 @@ void func_00236788(BD_VALUE* bd) { func_00236830(bd); }
 
 // 002367a0 (was src/anon/batch_w7.cpp)
 namespace n002367a0 {
-u32 func_002f35e8(u32) asm("func_002f35e8");
-void func_002f3918(u32, void*) asm("func_002f3918");
+u32 sceDmaGetChan(u32) asm("sceDmaGetChan");
+void sceDmaSend(u32, void*) asm("sceDmaSend");
 extern char D_0035e3f0[] asm("D_0035e3f0");
 /*TARGET 002367a0*/
 // 0x00234590: definition moved into src/anon/unit_002335e8.cpp
@@ -376,7 +376,7 @@ void func_002367a0(void) asm("func_002367a0");
 // 0x00234590: definition moved into src/anon/unit_002335e8.cpp
 
 void func_002367a0(void) {
-    func_002f3918(func_002f35e8(2), D_0035e3f0);
+    sceDmaSend(sceDmaGetChan(2), D_0035e3f0);
 }
 }  // namespace n002367a0
 

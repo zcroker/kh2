@@ -2,7 +2,7 @@
  * Third-party code notice: these functions were rebuilt to match Sony Computer Entertainment's
  * PS2 runtime libraries that the game links. That code is not covered by this project's MIT License.
  * Linked unit (linked_units.tsv). Output goes to the SIO port, the Deci2 console (a 128-byte line
- * buffer) or a string; func_003071d0 is the formatter, func_00306ff8 its %e/%f helper. */
+ * buffer) or a string; kprintf_vformat is the formatter, kprintf_put_double its %e/%f helper. */
 typedef char *va_list;
 /* gcc 2.9 EABI va-mips.h va_start: register save area starts below the incoming args */
 #define va_start(v,l) (v = (va_list)__builtin_next_arg(l) - (__builtin_args_info(2) < 8 ? (8 - __builtin_args_info(2)) * 8 : 0))
@@ -12,9 +12,9 @@ extern int DIntr(void);
 extern int EIntr(void);
 
 /* kprintf_00306e48.c */
-extern void func_00306e80(int c);
-extern void func_00306f30(int c);
-extern int func_00306f68(int);
+extern void kprintf_deci2_putc(int c);
+extern void kprintf_sio_putc(int c);
+extern int kprintf_double_to_int(int);
 
 /* %e-style double output (soft-float helpers called directly) */
 extern int func_003142e0(double, double);
@@ -22,8 +22,8 @@ extern double __subdf3(double, double);
 extern double func_00313f40(double, double);
 extern double func_00314190(double, double);
 extern int __fixunsdfdi(double);
-int func_00307f90(void *a, void *b, int *n, const char *fmt, ...);
-int func_00306ff8(int (*out)(void *, int *, int), void *arg, int *n, double d)
+int kprintf_sub_format(void *a, void *b, int *n, const char *fmt, ...);
+int kprintf_put_double(int (*out)(void *, int *, int), void *arg, int *n, double d)
 {
     int len = 0;
     int e = 0;
@@ -47,12 +47,12 @@ int func_00306ff8(int (*out)(void *, int *, int), void *arg, int *n, double d)
             e++;
         }
     }
-    x = func_00306f68(__fixunsdfdi(func_00313f40(d, 1000000.0)));
-    len += func_00307f90(out, arg, n, "0.%d", x);
+    x = kprintf_double_to_int(__fixunsdfdi(func_00313f40(d, 1000000.0)));
+    len += kprintf_sub_format(out, arg, n, "0.%d", x);
     if (e >= 0)
-        len += func_00307f90(out, arg, n, "e+%d", e);
+        len += kprintf_sub_format(out, arg, n, "e+%d", e);
     else
-        len += func_00307f90(out, arg, n, "e%d", e);
+        len += kprintf_sub_format(out, arg, n, "e%d", e);
     return len;
 }
 
@@ -62,7 +62,7 @@ extern unsigned long __umoddi3(unsigned long, unsigned long);
 extern unsigned long func_00312db8(unsigned long, unsigned long);
 extern float __truncdfsf2(double);
 extern double func_00313b80(float);
-int func_003071d0(OutFn fn, void *arg, int size, const char *fmt, va_list ap)
+int kprintf_vformat(OutFn fn, void *arg, int size, const char *fmt, va_list ap)
 {
     char buf[32];
     char pre[32];
@@ -259,7 +259,7 @@ int func_003071d0(OutFn fn, void *arg, int size, const char *fmt, va_list ap)
                 count += fn(arg, &size, '0');
                 goto next;
             }
-            count += func_00306ff8(fn, arg, &size, func_00313b80(f));
+            count += kprintf_put_double(fn, arg, &size, func_00313b80(f));
             goto next;
         case 's':
             q = *(char **)((ap += 8) - 8);
@@ -412,12 +412,12 @@ int func_00307ee8(char **buf, int *n, int c)
     return 0;
 }
 
-int func_00307f40(int a, int b, int c) { if (c) func_00306e80(c); return 1; }
+int kprintf_out_deci2(int a, int b, int c) { if (c) kprintf_deci2_putc(c); return 1; }
 
-int func_00307f68(int a, int b, int c) { if (c) func_00306f30(c); return 1; }
+int kprintf_out_sio(int a, int b, int c) { if (c) kprintf_sio_putc(c); return 1; }
 
-extern int func_003071d0_v(void *, void *, int, const char *, va_list) asm("func_003071d0");
-int func_00307f90(void *a, void *b, int *n, const char *fmt, ...)
+extern int func_003071d0_v(void *, void *, int, const char *, va_list) asm("kprintf_vformat");
+int kprintf_sub_format(void *a, void *b, int *n, const char *fmt, ...)
 {
     va_list ap; int r;
     va_start(ap, fmt);
@@ -426,14 +426,14 @@ int func_00307f90(void *a, void *b, int *n, const char *fmt, ...)
     return r;
 }
 
-extern int func_003071d0_i(void *, void *, int, int, int) asm("func_003071d0");
-int func_00307fe0(int a, int b, int c, int d)
+extern int func_003071d0_i(void *, void *, int, int, int) asm("kprintf_vformat");
+int sceVsnprintf(int a, int b, int c, int d)
 {
     int x = a;
     return func_003071d0_i(func_00307ee8, &x, b, c, d);
 }
 
-int func_00308018(char *buf, int n, const char *fmt, ...)
+int sceSnprintf(char *buf, int n, const char *fmt, ...)
 {
     va_list ap; int r;
     va_start(ap, fmt);
@@ -442,35 +442,35 @@ int func_00308018(char *buf, int n, const char *fmt, ...)
 }
 
 typedef struct { int x; int pad[3]; } Arg;
-extern int func_003071d0_a(void *, void *, unsigned int, int, int) asm("func_003071d0");
-void func_00308060(int a, int b)
+extern int func_003071d0_a(void *, void *, unsigned int, int, int) asm("kprintf_vformat");
+void sceVprintf(int a, int b)
 {
     Arg s;
     int st;
     s.x = 0;
     st = DIntr();
-    func_003071d0_a(func_00307f40, &s, 0xffffffff, a, b);
+    func_003071d0_a(kprintf_out_deci2, &s, 0xffffffff, a, b);
     if (st)
         EIntr();
 }
 
-extern int func_003071d0_u(void *, void *, unsigned int, const char *, va_list) asm("func_003071d0");
-void func_003080d0(const char *fmt, ...)
+extern int func_003071d0_u(void *, void *, unsigned int, const char *, va_list) asm("kprintf_vformat");
+void scePrintf(const char *fmt, ...)
 {
     va_list ap; int buf; int s;
     buf = 0;
     s = DIntr();
     va_start(ap, fmt);
-    func_003071d0_u(func_00307f40, &buf, 0xffffffff, fmt, ap);
+    func_003071d0_u(kprintf_out_deci2, &buf, 0xffffffff, fmt, ap);
     if (s) EIntr();
 }
 
-void func_00308150(const char *fmt, ...)
+void sio_printf(const char *fmt, ...)
 {
     va_list ap; int buf; int s;
     buf = 0;
     s = DIntr();
     va_start(ap, fmt);
-    func_003071d0_u(func_00307f68, &buf, 0xffffffff, fmt, ap);
+    func_003071d0_u(kprintf_out_sio, &buf, 0xffffffff, fmt, ap);
     if (s) EIntr();
 }

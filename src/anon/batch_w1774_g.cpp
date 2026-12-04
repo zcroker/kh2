@@ -6,7 +6,7 @@ s32 func_00133d38(void);
 void func_003058a0(s32);
 s32 func_00133f60(void);
 u32 func_001336f8(void*);
-void func_002f3918(s32, u32);
+void sceDmaSend(s32, u32);
 extern s32 D_00347cac;
 extern volatile u8 D_00347cb4;
 extern u8 D_00347c88[];

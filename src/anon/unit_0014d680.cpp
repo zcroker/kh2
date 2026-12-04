@@ -99,12 +99,12 @@ void func_0014d6b0(void) {
 // --- 0014d8a8
 namespace n0014d8a8 {
 extern u8 D_00349ef8 asm("D_00349ef8");
-u32 func_002f35e8(u32, u32, u32, u32) asm("func_002f35e8");
+u32 sceDmaGetChan(u32, u32, u32, u32) asm("sceDmaGetChan");
 u32 func_0014d8a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014d8a8jjjj");
 u32 func_0014d8a8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     r4 = (u32)((s32)0u + (2));
-    r2 = func_002f35e8(r4, r5, r6, r7);
+    r2 = sceDmaGetChan(r4, r5, r6, r7);
     *(u32*)((u32)&D_00349ef8) = r2;
     return r2;
 }
@@ -116,11 +116,11 @@ extern "C" {
 extern void* D_00349ef8;
 void func_003058a0(u32);
 void sceGsSyncPath(u32, u32);
-void func_002f3918(void*, void*);
+void sceDmaSend(void*, void*);
 void func_0014d8d0(void* p) {
     func_003058a0(0);
     sceGsSyncPath(0, 0);
-    func_002f3918(D_00349ef8, p);
+    sceDmaSend(D_00349ef8, p);
 }
 }
 }  // namespace n0014d8d0
@@ -130,10 +130,10 @@ namespace n0014d910 {
 extern "C" {
 extern u32 D_00349ef8;
 void sceGsSyncPath(u32, u32);
-void func_002f3918(u32, u32);
+void sceDmaSend(u32, u32);
 void func_0014d910(u32 a) {
     sceGsSyncPath(0, 0);
-    func_002f3918(D_00349ef8, a);
+    sceDmaSend(D_00349ef8, a);
 }
 }
 }  // namespace n0014d910

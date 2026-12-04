@@ -178,7 +178,7 @@ void kn__VU1DrawContext__setPacket(void*, s32, u64, u64, s32, s32, u64, u64);
 void func_00108a10(void*);
 void func_001342a8();
 s32 func_00133d38();
-void func_002f3918(s32, s32);
+void sceDmaSend(s32, s32);
 // two-pass model draw (sibling of 0011ca20)
 void func_0011cdf0(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0* desc, u32 idx);  // 0x0011cdf0: definition moved into src/anon/unit_0011c128.cpp
 }

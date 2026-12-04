@@ -28,7 +28,7 @@ extern u64 D_01da8bb0[];
 extern u64 D_00359940[];
 extern u32 D_003591c8;
 void sceGsSyncPath(u32, u32);
-u8 func_002f3918(u32, void*);
+u8 sceDmaSend(u32, void*);
 extern u8 D_0035de54;
 extern s32 D_0035de20;
 extern s32 D_0035de5c;

@@ -7,12 +7,12 @@ typedef struct SD_w3766 {
     void *receive; int rsize; int rmode; unsigned int rid;
 } SD_w3766;
 extern char D_01e37200[];
-extern Rend_w3766 *func_00308df0(void *, int);
-extern Rend_w3766 *func_00308dc0(void *);
+extern Rend_w3766 *sifrpc_get_fpacket2(void *, int);
+extern Rend_w3766 *sifrpc_get_fpacket(void *);
 extern int DIntr(void);
 extern int EIntr(void);
-extern void func_00308a80(void *, int);
+extern void sceSifWriteBackDCache(void *, int);
 extern int sceSifSendCmd(int, void *, int, void *, void *, int);
-extern int func_00308310(DmaData_w3766 *, int);
+extern int sifcmd_set_dma(DmaData_w3766 *, int);
 /* sceSifExecRequest: run an RPC server function, write back its buffers, then send the reply packet (and receive data) to the IOP by DMA. */
 void sceSifExecRequest(SD_w3766 *sd);  // 0x003099e0: definition moved into src/sdk/libkernl_00309860.c

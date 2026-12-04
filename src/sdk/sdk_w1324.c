@@ -20,11 +20,11 @@ int func_002f7e60(void);  // 0x002f7e60: definition moved into src/sdk/libcdvd_0
 /* libkernl */
 extern int func_00305320(int, int);
 extern void DisableIntc(int);
-extern void func_0030f6a0(int);
-extern void func_0030f690(int);
+extern void SetT2_MODE(int);
+extern void SetT2_COUNT(int);
 struct S1324 { long long a; int b; int pad; volatile int c; };
 extern struct S1324 D_00367118;
-int func_0030f818(void);  // 0x0030f818: definition moved into src/sdk/libkernl_0030f688.c
+int EndTimer(void);  // 0x0030f818: definition moved into src/sdk/libkernl_0030f688.c
 
 struct E1324 { int a; int b; int gp; int pad; };
 extern struct E1324 *D_00367138;
@@ -49,21 +49,21 @@ extern int D_00365948;
 extern int D_00365950;
 extern int D_01e33500[];
 extern int D_01e34a40[];
-extern void func_002fbba8(void *);
-int func_002fbe98(int x);  // 0x002fbe98: definition moved into src/sdk/libmc.c
+extern void mc_rpc_end_callback(void *);
+int sceMcClose(int x);  // 0x002fbe98: definition moved into src/sdk/libmc.c
 
-int func_002fcb98(int x);  // 0x002fcb98: definition moved into src/sdk/libmc.c
+int sceMcFlush(int x);  // 0x002fcb98: definition moved into src/sdk/libmc.c
 
-int func_002fbc78(int x);  // 0x002fbc78: definition moved into src/sdk/libmc.c
+int sceMcGetSlotMax(int x);  // 0x002fbc78: definition moved into src/sdk/libmc.c
 
-int func_002fc378(int mode, int *cmd, int *result);  // 0x002fc378: definition moved into src/sdk/libmc.c
+int sceMcSync(int mode, int *cmd, int *result);  // 0x002fc378: definition moved into src/sdk/libmc.c
 
 /* libvu0 */
 typedef float VEC1324[4] __attribute__((aligned(16)));
 extern void sceVu0ScaleVector(float *, float *, float);
 extern void sceVu0Normalize(float *, float *);
 extern void sceVu0TransposeMatrix(VEC1324 *, VEC1324 *);
-void func_002f43c0(VEC1324 *m, float *a, float *b, float *c);  // 0x002f43c0: definition moved into src/sdk/libvu0_002f4310.c
+void sceVu0NormalLightMatrix(VEC1324 *m, float *a, float *b, float *c);  // 0x002f43c0: definition moved into src/sdk/libvu0_002f4310.c
 
 /* libgraph */
 struct GP1324 { short a, b, c, mode; };

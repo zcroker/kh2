@@ -57,8 +57,8 @@ struct SprAnim {
 };
 
 void YI_IMAGE_LoadImage(void*) asm("_ZN2YI5IMAGE9LoadImageEv");
-u32 func_002f35e8(s32);
-void func_002f3918(u32, void*);
+u32 sceDmaGetChan(s32);
+void sceDmaSend(u32, void*);
 void func_002376d8(SprAnim*, s32);
 void func_00237740(SprAnim*, f32, f32, f32);
 void func_00237a68(SprAnim*, f32, f32, f32);

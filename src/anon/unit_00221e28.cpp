@@ -302,14 +302,14 @@ union UL2222b8 { N2222b8* p; u64 v; };
 struct C2222b8 { s32 a; N2222b8* n; u8* p; s32 d; s32 c; U2222b8* flag; u64 e; u64 f; };
 s32 func_00220da0(C2222b8*) asm("func_00220da0");
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
-s32 func_002f35e8(s32) asm("func_002f35e8");
-void func_002f3918(s32, u8*) asm("func_002f3918");
+s32 sceDmaGetChan(s32) asm("sceDmaGetChan");
+void sceDmaSend(s32, u8*) asm("sceDmaSend");
 void func_003058a0(s32) asm("func_003058a0");
 /*TARGET 002222b8*/
 void func_002222b8(N2222b8** list, s32 a1, s32 a2, s32 a3, U2222b8* pp, u64 e, u64 f) asm("func_002222b8");
 void func_002222b8(N2222b8** list, s32 a1, s32 a2, s32 a3, U2222b8* pp, u64 e, u64 f) {
     C2222b8 c;
-    s32 id = func_002f35e8(2);
+    s32 id = sceDmaGetChan(2);
     c.d = a3;
     c.a = a1;
     c.c = a2;
@@ -327,7 +327,7 @@ void func_002222b8(N2222b8** list, s32 a1, s32 a2, s32 a3, U2222b8* pp, u64 e, u
             c.flag->v |= 0x8000;
             *(u16*)q = ((u32)(c.p - pp->p) >> 4) - 1;
             func_003058a0(0);
-            func_002f3918(id, q);
+            sceDmaSend(id, q);
             sceGsSyncPath(0, 0);
         }
     }

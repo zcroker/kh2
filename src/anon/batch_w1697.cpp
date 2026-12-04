@@ -1,7 +1,7 @@
 #include "../common/types.h"
 
 /* 00234f60: small state machine (D_0035e374 = step) that sets up a 2-entry table,
-   waits on func_002fc378, then updates the current slot of a [N][4] slot grid
+   waits on sceMcSync, then updates the current slot of a [N][4] slot grid
    from the result code in D_01dae470. */
 struct W1697Slot {
     s32 state;   /* 0x00 */
@@ -25,9 +25,9 @@ extern W1697Slot D_01dae480[][4];
 extern s32 D_01dae580[2];
 extern s32 D_01dae588[2];
 void func_002349e8(void);
-s32 func_002fbc78(s32);
-s32 func_002fc378(s32, s32, s32*);
-void func_002fc498(s32, s32, s32*, s32*, s32*);
+s32 sceMcGetSlotMax(s32);
+s32 sceMcSync(s32, s32, s32*);
+void sceMcGetInfo(s32, s32, s32*, s32*, s32*);
 
 void func_00234f60(void);  // 0x00234f60: definition moved into src/anon/unit_00234f60.cpp
 

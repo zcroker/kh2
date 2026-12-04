@@ -27,7 +27,7 @@ func_00311530:
 	move	$8,$7
 	addiu	$5,$5,-1
 	addiu	$9,$9,-1
-	jal	func_00308150
+	jal	sio_printf
 	addiu	$7,$7,-1
 	mtc0	$0,$6
 	sync.p
@@ -36,7 +36,7 @@ func_00311530:
 	bnez	$2,.L003115ac
 	move	$25,$0
 	lui	$4,%hi(D_00378450)
-	jal	func_00308150
+	jal	sio_printf
 	addiu	$4,$4,%lo(D_00378450)
 	jal	func_0030f468
 	li	$4,1
@@ -65,7 +65,7 @@ func_00311530:
 	bnez	$3,.L00311618
 	slt	$2,$25,$17
 	lui	$4,%hi(D_00378468)
-	jal	func_00308150
+	jal	sio_printf
 	addiu	$4,$4,%lo(D_00378468)
 	jal	func_0030f468
 	li	$4,1
@@ -99,7 +99,7 @@ func_00311530:
 	bnez	$2,.L00311694
 	slt	$2,$25,$17
 	lui	$4,%hi(D_00378480)
-	jal	func_00308150
+	jal	sio_printf
 	addiu	$4,$4,%lo(D_00378480)
 	jal	func_0030f468
 	li	$4,1

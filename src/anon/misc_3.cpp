@@ -2,13 +2,13 @@
 
 typedef s64 (*Func4)(s64, s64, s64, s64);
 
-s64 func_00305d08(s64 param0, s64 param1, s64 param2, s64 param3);  // 0x00305d08: definition moved into src/sdk/glue.c
+s64 glue_close(s64 param0, s64 param1, s64 param2, s64 param3);  // 0x00305d08: definition moved into src/sdk/glue.c
 
-s64 func_00305d18(s64 param0, s64 param1, s64 param2, s64 param3);  // 0x00305d18: definition moved into src/sdk/glue.c
+s64 glue_lseek(s64 param0, s64 param1, s64 param2, s64 param3);  // 0x00305d18: definition moved into src/sdk/glue.c
 
 typedef s64 (*Func4)(s64, s64, s64, s64);
 
-s64 func_00305dd0(s64 param0, s64 param1, s64 param2, s64 param3);  // 0x00305dd0: definition moved into src/sdk/glue.c
+s64 glue_isatty(s64 param0, s64 param1, s64 param2, s64 param3);  // 0x00305dd0: definition moved into src/sdk/glue.c
 
 s32 func_00317120(void* self);  // 0x00317120: definition moved into src/libgcc/unwind-dw2.c
 

@@ -22,7 +22,7 @@ typedef struct {
 extern Mgr_w30ffd8 D_00367118_c asm("D_00367118");
 
 /* ---- 0x30ffd8 */
-int func_0030ffd8(void)
+int iAllocTimerCounter(void)
 {
     Blk_w30ffd8 *b = D_00367118_c.free;
     int n;

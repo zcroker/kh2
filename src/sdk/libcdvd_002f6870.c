@@ -15,7 +15,7 @@ typedef struct { int x[9]; int serve; int pad[32]; } CdRpc;
 
 extern int DIntr(void);
 extern int EIntr(void);
-extern int scePrintf(const char *fmt, ...) asm("func_003080d0");
+extern int scePrintf(const char *fmt, ...) asm("scePrintf");
 extern int sceSifBindRpc(void *cd, unsigned int rpc, int mode);
 extern int sceSifCallRpc(void *cd, int fno, int mode, void *sb, int ss, void *rb, int rs, void *ef, void *ea);
 extern int func_00305630(int s);
@@ -23,10 +23,10 @@ extern int func_00305640(int s);
 extern void func_00305640_v(int s) asm("func_00305640");
 extern int func_00305670(int s);
 extern void func_00306698(int);
-extern int func_003096b8(void *);
-extern void func_00308730(int);
-extern void func_00308b30(int m);
-extern int func_00308a80(void *p, int n);
+extern int sceSifCheckStatRpc(void *);
+extern void sceSifRemoveCmdHandler(int);
+extern void sceSifInitRpc(int m);
+extern int sceSifWriteBackDCache(void *p, int n);
 extern int func_002f6700(void *);
 
 extern int D_00363d90;
@@ -138,7 +138,7 @@ void func_002f6ab0(void)
     func_00305630(D_00363db0);
     func_00305630(D_00363da0);
     s = DIntr();
-    func_00308730(0x80000012);
+    sceSifRemoveCmdHandler(0x80000012);
     if (s != 0)
         EIntr();
 }
@@ -174,14 +174,14 @@ void func_002f6bd0(void)
 }
 
 /* ---- Registers func_002f6bd0 as the interrupt-time callback handler. */
-extern void func_003086b8(int n, void *fn, void *arg);
+extern void sceSifAddCmdHandler(int n, void *fn, void *arg);
 extern void EIntr_v(void) asm("EIntr");
 int func_002f6c28(void)
 {
     int st;
     D_00363da4 = 1;
     st = DIntr();
-    func_003086b8(0x80000012, func_002f6bd0, 0);
+    sceSifAddCmdHandler(0x80000012, func_002f6bd0, 0);
     if (st)
         EIntr_v();
     D_00363da4 = 0;
@@ -192,7 +192,7 @@ int func_002f6c28(void)
 /* ---- sceCdSearchFile */
 typedef struct { unsigned int lsn; unsigned int size; char name[16]; unsigned char date[8]; unsigned int flag; } CdlFILE;
 typedef struct { int pad[9]; char name[256]; void *buf; int x128; } SearchArg;
-extern void scePrintf_v(const char *fmt, ...) asm("func_003080d0");
+extern void scePrintf_v(const char *fmt, ...) asm("scePrintf");
 extern void func_002f69c8_v(void) asm("func_002f69c8");
 extern int func_002f71b0(int m);
 extern volatile int D_00363da8_s asm("D_00363da8");
@@ -213,7 +213,7 @@ int sceCdSearchFile(CdlFILE *fp, const char *name, int x)
         func_00305640(D_00363da8_s);
         return 0;
     }
-    func_00308b30(0);
+    sceSifInitRpc(0);
     if (D_00363dcc < 0) {
         while (1) {
             if (sceSifBindRpc(&D_01e333c0, 0x80000597, 0) < 0) {
@@ -242,7 +242,7 @@ int sceCdSearchFile(CdlFILE *fp, const char *name, int x)
         scePrintf_v("ee call cmd search %s\n", D_01e33240.name);
     D_01e33240.x128 = x;
     D_01e33240.buf = &D_01e33240;
-    func_00308a80(&D_01e33240, 300);
+    sceSifWriteBackDCache(&D_01e33240, 300);
     if (sceSifCallRpc(&D_01e333c0, 0, 0, &D_01e33240, 300, D_01e33380, 4, 0, 0) < 0) {
         func_00305640(D_00363da8_s);
         return 0;
@@ -281,7 +281,7 @@ int func_002f6fc0(int cmd)
         func_00305640_v(D_00363da8_n);
         return 0;
     }
-    func_00308b30(0);
+    sceSifInitRpc(0);
     if (D_00363dbc < 0) {
         while (1) {
             if (sceSifBindRpc(&D_00364f50_r, 0x80000595, 0) < 0) {
@@ -314,25 +314,25 @@ int func_002f7118(void)
 }
 
 /* ---- N command busy check / wait. */
-extern void scePrintf_p(void *) asm("func_003080d0");
+extern void scePrintf_p(void *) asm("scePrintf");
 int func_002f71b0(int mode)
 {
     if (mode == 0) {
         if (D_00363d90 > 0)
             scePrintf_p("N cmd wait\n");
-        while (D_00363db4 != 0 || func_003096b8(D_00364f50) != 0)
+        while (D_00363db4 != 0 || sceSifCheckStatRpc(D_00364f50) != 0)
             func_00306698(4000);
         return 0;
     }
-    if (D_00363db4 || func_003096b8(D_00364f50))
+    if (D_00363db4 || sceSifCheckStatRpc(D_00364f50))
         return 1;
     return 0;
 }
 
 /* ---- S command busy check / wait. */
 extern int D_00365900_i asm("D_00365900");
-extern void scePrintf_i(const char *) asm("func_003080d0");
-extern int func_003096b8_i(int *) asm("func_003096b8");
+extern void scePrintf_i(const char *) asm("scePrintf");
+extern int func_003096b8_i(int *) asm("sceSifCheckStatRpc");
 int func_002f7250(int a)
 {
     if (a == 0) {
@@ -362,7 +362,7 @@ int func_002f72c0(int cmd)
         func_00305640_v(D_00363dac_n);
         return 0;
     }
-    func_00308b30(0);
+    sceSifInitRpc(0);
     if (D_00363dd4 < 0) {
         while (1) {
             if (sceSifBindRpc(&D_00365900_r, 0x80000593, 0) < 0) {
@@ -427,7 +427,7 @@ int sceCdInit(int mode)
     int ret;
     if (func_002f7250(1))
         return 0;
-    func_00308b30(0);
+    sceSifInitRpc(0);
     D_00363da4_ci = 1;
     D_00363dcc_ci = -1;
     D_00363dbc_ci = -1;
@@ -449,7 +449,7 @@ int sceCdInit(int mode)
         if (D_01e333e8_ci.serve != 0) {
             D_00363dd8_ci = 0;
             D_01e33440_ci[0] = mode;
-            func_00308a80(D_01e33440_ci, 4);
+            sceSifWriteBackDCache(D_01e33440_ci, 4);
             r = sceSifCallRpc(&D_01e333e8_ci, 0, 0, D_01e33440_ci, 4, D_00364f80_ci, 16, 0, 0);
             break;
         }

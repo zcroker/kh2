@@ -33,7 +33,7 @@ void func_002fdfc8(const char*, ...);
 s32 sceSifBindRpc(void*, u32, s32);
 s32 sceSifCallRpc(void*, u32, u32, void*, s32, void*, s32, void*, void*);
 }
-u32 sceSifSetDma(void*, s32) asm("func_00308310");
+u32 sceSifSetDma(void*, s32) asm("sifcmd_set_dma");
 void w_002fde18(void*, u32, u32) asm("_Z16wtarget_002fde18jjjj");
 struct DmaT { void* src; void* dst; s32 size; s32 attr; };
 extern DmaT D_0035f6e0[] asm("D_0035f6e0");

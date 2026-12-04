@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_0030fc60,"ax",@progbits
 	.align 2
-	.globl func_0030fc60
-	.type func_0030fc60, @function
-	.ent func_0030fc60
-func_0030fc60:
+	.globl timer_intc_handler
+	.type timer_intc_handler, @function
+	.ent timer_intc_handler
+timer_intc_handler:
 	addiu	$29,$29,-144
 	lui	$3,0x1000
 	sd	$22,96($29)
@@ -51,7 +51,7 @@ func_0030fc60:
 	ori	$4,$4,0xfbff
 	daddiu	$2,$2,1
 	and	$4,$17,$4
-	jal	func_0030f6a0
+	jal	SetT2_MODE
 	sd	$2,%lo(D_00367118)($20)
 	lui	$6,0x1000
 	lw	$6,4096($6)
@@ -67,7 +67,7 @@ func_0030fc60:
 	sltu	$2,$17,$19
 	bnez	$2,.L0030fe10
 	addiu	$18,$20,%lo(D_00367118)
-	jal	func_0030fc28
+	jal	timer_alarm_unlink
 	move	$4,$16
 	move	$19,$2
 	ld	$6,24($16)
@@ -114,7 +114,7 @@ func_0030fc60:
 	move	$4,$16
 	movz	$5,$23,$2
 	daddu	$3,$3,$5
-	jal	func_0030fba0
+	jal	timer_alarm_insert
 	sd	$3,32($16)
 .L0030fdfc:
 	move	$16,$19
@@ -142,7 +142,7 @@ func_0030fc60:
 	ori	$4,$4,0xfbff
 	daddiu	$2,$2,1
 	and	$4,$16,$4
-	jal	func_0030f6a0
+	jal	SetT2_MODE
 	sd	$2,%lo(D_00367118)($21)
 	lui	$4,0x1000
 	lw	$4,4096($4)
@@ -154,7 +154,7 @@ func_0030fc60:
 	dsll	$2,$2,0x10
 	sll	$4,$4,0x2
 	or	$2,$2,$3
-	jal	func_0030fa10
+	jal	timer_set_next_compare
 	dsllv	$4,$2,$4
 	lui	$2,0x1000
 	lw	$2,4096($2)
@@ -168,7 +168,7 @@ func_0030fc60:
 	ori	$4,$4,0xfbff
 	daddiu	$2,$2,1
 	and	$4,$3,$4
-	jal	func_0030f6a0
+	jal	SetT2_MODE
 	sd	$2,%lo(D_00367118)($21)
 	lui	$2,0x1000
 	lw	$2,4096($2)
@@ -188,5 +188,5 @@ func_0030fc60:
 	ld	$16,0($29)
 	jr	$31
 	addiu	$29,$29,144
-	.end func_0030fc60
-	.size func_0030fc60, 676
+	.end timer_intc_handler
+	.size timer_intc_handler, 676

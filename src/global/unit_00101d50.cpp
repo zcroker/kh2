@@ -16,7 +16,7 @@ void func_002b9bd0(void);
 void func_00105a10(void);
 TASK_MANAGER* func_00102508(void*, u32);
 void func_0016f970(void);
-void func_002f3610(u32);
+void sceDmaReset(u32);
 void func_002f49c0(void);
 void func_00106490(u32);
 void func_001674c8(void);
@@ -128,7 +128,7 @@ void func_00101d68(void) {
     func_00105a10();
     D_0032b91c = func_00102508(s_heap, sizeof(s_heap));
     func_0016f970();
-    func_002f3610(1);
+    sceDmaReset(1);
     func_002f49c0();
     func_00106490(0x00875b2f);
     func_001674c8();

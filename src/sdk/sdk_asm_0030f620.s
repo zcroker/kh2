@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_0030f620,"ax",@progbits
 	.align 2
-	.globl func_0030f620
-	.type func_0030f620, @function
-	.ent func_0030f620
-func_0030f620:
+	.globl SetT2
+	.type SetT2, @function
+	.ent SetT2
+SetT2:
 	mfc0	$3,$12
 	lui	$2,0x1
 	and	$3,$3,$2
@@ -37,5 +37,5 @@ func_0030f620:
 	mtc0	$31,$30
 	sync.p
 	eret
-	.end func_0030f620
-	.size func_0030f620, 104
+	.end SetT2
+	.size SetT2, 104

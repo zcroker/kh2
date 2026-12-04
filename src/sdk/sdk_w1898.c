@@ -4,4 +4,4 @@ typedef struct { int seq; Ent_w1898 *ents; int n; } Pool_w1898;
 extern int DIntr(void);
 extern int EIntr(void);
 
-Ent_w1898* func_00308cf8(Pool_w1898 *p);  // 0x00308cf8: definition moved into src/sdk/libkernl_00308b30.c
+Ent_w1898* sifrpc_get_packet(Pool_w1898 *p);  // 0x00308cf8: definition moved into src/sdk/libkernl_00308b30.c

@@ -21,7 +21,7 @@ extern void sceVu0OuterProduct(float *, float *, float *);
 extern void sceVu0Normalize(float *, float *);
 extern void sceVu0TransMatrix(V4 *, V4 *, float *);
 extern void sceVu0InversMatrix(V4 *, V4 *);
-void func_002f4310(V4 *m, float *p, float *zd, float *yd);  // 0x002f4310: definition moved into src/sdk/libvu0_002f4310.c
+void sceVu0CameraMatrix(V4 *m, float *p, float *zd, float *yd);  // 0x002f4310: definition moved into src/sdk/libvu0_002f4310.c
 
 typedef struct { int a, b; } P;
 extern P D_00366950[];
@@ -36,15 +36,15 @@ void func_0030f190(void);  // 0x0030f190: definition moved into src/sdk/libkernl
 typedef struct { int x0, x4, x8, xc; long x10; } T;
 typedef struct { char pad[0x1c]; int x1c; } G;
 extern G D_00367118;
-extern long func_0030ff08(void);
-extern void func_0030fba0(T *);
-extern void func_0030fa10(long);
-int func_00310230(int id);  // 0x00310230: definition moved into src/sdk/libkernl_00310048.c
+extern long iGetTimerSystemTime(void);
+extern void timer_alarm_insert(T *);
+extern void timer_set_next_compare(long);
+int iStartTimerCounter(int id);  // 0x00310230: definition moved into src/sdk/libkernl_00310048.c
 
 extern int D_003660d4;
 extern char D_01e35680[];
 extern void func_003111f0(char *);
-void func_00306e80(int c);  // 0x00306e80: definition moved into src/sdk/kprintf.c
+void kprintf_deci2_putc(int c);  // 0x00306e80: definition moved into src/sdk/kprintf.c
 
 extern char *D_003660cc;
 extern unsigned int func_00305600(void);

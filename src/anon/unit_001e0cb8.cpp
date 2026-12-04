@@ -3363,7 +3363,7 @@ void func_001e5610(u32) asm("func_001e5610");
 void func_001e5898(u32) asm("func_001e5898");
 void sceGsSyncPath(u32, u32) asm("sceGsSyncPath");
 void FlushCache(s32) asm("FlushCache");
-void func_002f3918(u32, void*) asm("func_002f3918");
+void sceDmaSend(u32, void*) asm("sceDmaSend");
 /*TARGET 001e65d0*/
 void func_001e65d0(void) asm("func_001e65d0");
 void func_001e65d0(void)
@@ -3373,7 +3373,7 @@ void func_001e65d0(void)
     func_001e5898(D_00354648);
     sceGsSyncPath(0, 0);
     FlushCache(0);
-    func_002f3918(D_003591c8, D_00354650);
+    sceDmaSend(D_003591c8, D_00354650);
 }
 }  // namespace n001e65d0
 
@@ -3480,7 +3480,7 @@ void func_001e5458(s32, u8*, s32) asm("func_001e5458");
 void func_001e5718(s32, u8*, s32) asm("func_001e5718");
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 void func_003058a0(s32) asm("func_003058a0");
-void func_002f3918(s32, u8*) asm("func_002f3918");
+void sceDmaSend(s32, u8*) asm("sceDmaSend");
 void func_001e3c18(Part1e66e8*) asm("func_001e3c18");
 void func_001e2b90() asm("func_001e2b90");
 static inline void timeEnd1e66e8(PartTime1e66e8* t)
@@ -3550,7 +3550,7 @@ s32 pppPartDraw(Part1e66e8* p)
             if (p->u.gs & 0xffffffff00000000ULL) {
                 sceGsSyncPath(0, 0);
                 func_003058a0(0);
-                func_002f3918(D_003591c8, D_00354650);
+                sceDmaSend(D_003591c8, D_00354650);
             }
         } else {
             p->u.h.h156 = 0;
@@ -4115,8 +4115,8 @@ void func_001e74d8(u32 a0) {
     while ((*st & 3) != 0) {
     }
 
-    func_002f3bb8(0x10009000, 0, 0);
-    func_002f3918(0x10009000, s0);
+    sceDmaSync(0x10009000, 0, 0);
+    sceDmaSend(0x10009000, s0);
 }
 }  // namespace n001e74d8
 

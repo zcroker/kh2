@@ -31,7 +31,7 @@ u32 func_0020dde8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0020de08 (was src/anon/tiny_jal_wrappers.cpp)
 namespace n0020de08 {
 extern u32 D_003591c8 asm("D_003591c8");
-u32 func_002f35e8(u32, u32, u32, u32) asm("_Z13func_002f35e8jjjj");
+u32 sceDmaGetChan(u32, u32, u32, u32) asm("_Z13sceDmaGetChanjjjj");
 /*TARGET 0020de08*/
 // 0x001d76c8: definition moved into src/anon/unit_001d7458.cpp
 
@@ -41,7 +41,7 @@ u32 func_0020de08(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0020de08jjjj");
 u32 func_0020de08(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     r4 = (u32)((s32)0u + (2));
-    r2 = func_002f35e8(r4, r5, r6, r7);
+    r2 = sceDmaGetChan(r4, r5, r6, r7);
     D_003591c8 = r2;
     return r2;
 }
@@ -148,7 +148,7 @@ namespace n0020dff0 {
 
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 void func_003058a0(s32) asm("func_003058a0");
-void func_002f3918(void*, void*) asm("func_002f3918");
+void sceDmaSend(void*, void*) asm("sceDmaSend");
 struct Pkt20 { u128 tag; u8 pad[112]; u64 rgb; u64 reg; };
 extern Pkt20 D_01da8c40 asm("D_01da8c40");
 extern u8 D_00359150[] asm("D_00359150");
@@ -163,7 +163,7 @@ void func_0020dff0(void*)
     D_01da8c40.reg = 61;
     sceGsSyncPath(0, 0);
     func_003058a0(0);
-    func_002f3918(D_003591c8, &D_01da8c40);
+    sceDmaSend(D_003591c8, &D_01da8c40);
     sceGsSyncPath(0, 0);
     D_01da8c40.tag = save;
 }
@@ -173,7 +173,7 @@ void func_0020dff0(void*)
 namespace n0020e0a0 {
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 void FlushCache(s32) asm("FlushCache");
-void func_002f3918(s32, void*) asm("func_002f3918");
+void sceDmaSend(s32, void*) asm("sceDmaSend");
 extern s32 D_003591c8 asm("D_003591c8");
 extern u64 D_01da8c40[] asm("D_01da8c40");
 // GIF packet: 128-bit tag, GIFtag (NLOOP=1, EOP, NREG=2, REGS=A+D,A+D), two A+D pairs.
@@ -193,7 +193,7 @@ void func_0020e0a0(void) {
     p[5] = s[7];
     sceGsSyncPath(0, 0);
     FlushCache(0);
-    func_002f3918(D_003591c8, &k);
+    sceDmaSend(D_003591c8, &k);
     sceGsSyncPath(0, 0);
 }
 }  // namespace n0020e0a0

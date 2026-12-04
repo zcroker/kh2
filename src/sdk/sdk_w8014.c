@@ -3,9 +3,9 @@ typedef unsigned int u_int;
 typedef struct { int x0; int p0[3]; int x10; int p1[7]; int x30; int p2[3]; int x40; int p3[3]; int x50; int p4[11]; int x80; } Ch1328;
 extern Ch1328 *D_00363c90[];
 extern int D_003767e8[];
-extern void func_002f35b0(void *, int);
-extern int func_002f36f0(void *);
-int func_002f3610(int mode);  // 0x002f3610: definition moved into src/sdk/libdma.c
+extern void dma_bzero(void *, int);
+extern int sceDmaPutEnv(void *);
+int sceDmaReset(int mode);  // 0x002f3610: definition moved into src/sdk/libdma.c
 
 typedef struct { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam1328;
 extern int func_00305620(SemaParam1328 *);
@@ -25,9 +25,9 @@ extern void func_002f69c8(void);
 extern int func_00305670(int);
 extern void func_00305640(int);
 extern int func_002f5c48(const char *, ...);
-extern int func_003080d0(const char *, ...);
+extern int scePrintf(const char *, ...);
 extern int func_002f71b0(int);
-extern void func_00308b30(int);
+extern void sceSifInitRpc(int);
 extern int sceSifBindRpc(CdRpc *, unsigned int, int);
 
 int func_002f6fc0(int cmd);  // 0x002f6fc0: definition moved into src/sdk/libcdvd_002f6870.c

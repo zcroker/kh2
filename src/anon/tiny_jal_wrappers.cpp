@@ -44,7 +44,7 @@ u32 func_002b99a0(u32, u32, u32, u32);
 u32 func_002bc1e8(u32, u32, u32, u32);
 u32 func_002cec08(u32, u32, u32, u32);
 u32 func_002ef7a0(u32, u32, u32, u32);
-u32 func_002f35e8(u32, u32, u32, u32);
+u32 sceDmaGetChan(u32, u32, u32, u32);
 u32 func_002f79c8(u32, u32, u32, u32);
 u32 func_003058a0(u32, u32, u32, u32);
 

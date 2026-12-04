@@ -6,7 +6,7 @@
 extern int DIntr(void);
 extern void EIntr(void);
 extern unsigned long D_00367118;
-unsigned long func_0030ff58(void)
+unsigned long GetTimerSystemTime(void)
 {
     int s;
     unsigned long r;

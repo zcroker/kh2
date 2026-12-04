@@ -3,7 +3,7 @@
  * MIT License. Reentrant system call wrapper, written by Cygnus Support for newlib. */
 #include "newlib.h"
 asm("errno = D_00378ae4");
-asm("fstat = func_00305dd8");
+asm("fstat = glue_fstat");
 extern int errno;
 struct stat;
 int fstat(int, struct stat *);

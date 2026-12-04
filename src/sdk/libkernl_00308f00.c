@@ -10,11 +10,11 @@ extern int func_00305620(SemaParam *);
 extern int func_00305630(int);
 extern int func_00305660(int);
 extern char D_01e37200[];
-extern void func_00308da0(void *);
+extern void sifrpc_free_packet(void *);
 
 /* ---- 0x308f00 */
 typedef struct { char pad[0x24]; int x, y, z; } Arg;
-int func_00308f00(int a, int b, int c, Arg *d)
+int sifrpc_retry_end_alarm(int a, int b, int c, Arg *d)
 {
     if (isceSifSendCmd(0x80000008, d, 64, d->x, d->y, d->z)) return 0;
     return 0x800;
@@ -23,11 +23,11 @@ int func_00308f00(int a, int b, int c, Arg *d)
 /* ---- 0x308f40 */
 typedef struct { int pad[4]; unsigned int x10; int x14; int x18; int x1c; int x20; int x24; int x28; } R1328;
 typedef struct { int pad[5]; int x14; int x18; int x1c; int x20; int x24; int x28; int x2c; } P1328;
-extern P1328 *func_00308df0_p(int, unsigned int) asm("func_00308df0");
-extern P1328 *func_00308dc0_p(int) asm("func_00308dc0");
-extern void func_00310b70_p(int, void *, P1328 *) asm("func_00310b70");
+extern P1328 *func_00308df0_p(int, unsigned int) asm("sifrpc_get_fpacket2");
+extern P1328 *func_00308dc0_p(int) asm("sifrpc_get_fpacket");
+extern void func_00310b70_p(int, void *, P1328 *) asm("iSetTimerAlarm");
 extern void D_00308f00(void);
-void func_00308f40(R1328 *r, int a)
+void sifrpc_request_rdata(R1328 *r, int a)
 {
     P1328 *p;
     if (r->x10 & 4)
@@ -48,7 +48,7 @@ void func_00308f40(R1328 *r, int a)
 /* ---- 0x309010: sceSifGetOtherData */
 typedef struct { int x0, x4, x8, xc, x10; void *pkt_addr; int rec_id; void *paddr; int a, b, c; } RpcPkt;
 typedef struct { RpcPkt *pkt; int rec_id; int sema; } RpcCmd;
-extern RpcPkt *func_00308cf8_r(void *) asm("func_00308cf8");
+extern RpcPkt *func_00308cf8_r(void *) asm("sifrpc_get_packet");
 int sceSifGetOtherData(RpcCmd *cd, int a, int b, int c, int mode)
 {
     SemaParam sp;
@@ -68,11 +68,11 @@ int sceSifGetOtherData(RpcCmd *cd, int a, int b, int c, int mode)
         sp.option = (unsigned int)"SceSifrpcGod";
         cd->sema = func_00305620(&sp);
         if (cd->sema < 0) {
-            func_00308da0(p);
+            sifrpc_free_packet(p);
             return -3;
         }
         if (sceSifSendCmd(0x8000000c, p, 64, 0, 0, 0) == 0) {
-            func_00308da0(p);
+            sifrpc_free_packet(p);
             func_00305630(cd->sema);
             return -2;
         }
@@ -82,7 +82,7 @@ int sceSifGetOtherData(RpcCmd *cd, int a, int b, int c, int mode)
     }
     cd->sema = -1;
     if (sceSifSendCmd(0x8000000c, p, 64, 0, 0, 0) == 0) {
-        func_00308da0(p);
+        sifrpc_free_packet(p);
         return -2;
     }
     return 0;
@@ -91,7 +91,7 @@ int sceSifGetOtherData(RpcCmd *cd, int a, int b, int c, int mode)
 /* ---- 0x309178 */
 typedef struct N { int k; char pad[0x34]; struct N *next; } Nd;
 typedef struct L { int p0, p4; Nd *head; int pc, p10; struct L *next; char pad[0x10]; struct L *sub; } Ls;
-Nd* func_00309178(int k, Ls *l)
+Nd* sifrpc_search_server(int k, Ls *l)
 {
     Nd *n;
     for (l = l->sub; l; l = l->next)
@@ -101,7 +101,7 @@ Nd* func_00309178(int k, Ls *l)
 }
 
 /* ---- 0x3091c8 */
-int func_003091c8(int a, int b, int c, int d)
+int sifrpc_retry_bind_alarm(int a, int b, int c, int d)
 {
     if (isceSifSendCmd(0x80000008, (void *)d, 64, 0, 0, 0)) return 0;
     return 0x800;
@@ -109,11 +109,11 @@ int func_003091c8(int a, int b, int c, int d)
 
 /* ---- 0x309208 */
 typedef struct { int x0, x4, x8, xc, x10, x14, x18, x1c, x20, x24, x28; } Pk;
-extern Pk *func_00308dc0_k(int) asm("func_00308dc0");
-extern Pk *func_00309178_k(int, int) asm("func_00309178");
-extern int func_00310b70_k(int, void (*)(void), Pk *) asm("func_00310b70");
-extern void func_003091c8_v(void) asm("func_003091c8");
-void func_00309208(Pk *r, int a)
+extern Pk *func_00308dc0_k(int) asm("sifrpc_get_fpacket");
+extern Pk *func_00309178_k(int, int) asm("sifrpc_search_server");
+extern int func_00310b70_k(int, void (*)(void), Pk *) asm("iSetTimerAlarm");
+extern void func_003091c8_v(void) asm("sifrpc_retry_bind_alarm");
+void sifrpc_request_bind(Pk *r, int a)
 {
     Pk *p = func_00308dc0_k(a);
     Pk *q;
@@ -136,7 +136,7 @@ void func_00309208(Pk *r, int a)
 /* ---- 0x3092d8: sceSifBindRpc */
 typedef struct { void *pkt_addr; int rpc_id; int sema_id; int mode; int command; int buf; int cbuf; int end_func; int end_param; int server; } RpcClient;
 typedef struct { int hdr[4]; int rec_id; int pkt_addr; int rpc_id; int client; int fno; } BindPkt;
-extern BindPkt *func_00308cf8_b(void *) asm("func_00308cf8");
+extern BindPkt *func_00308cf8_b(void *) asm("sifrpc_get_packet");
 int sceSifBindRpc(RpcClient *cd, int sid, int mode)
 {
     SemaParam sp;
@@ -157,11 +157,11 @@ int sceSifBindRpc(RpcClient *cd, int sid, int mode)
         sp.option = (unsigned int)"SceSifrpcBind";
         cd->sema_id = func_00305620(&sp);
         if (cd->sema_id < 0) {
-            func_00308da0(bind);
+            sifrpc_free_packet(bind);
             return -3;
         }
         if (sceSifSendCmd(0x80000009, bind, 64, 0, 0, 0) == 0) {
-            func_00308da0(bind);
+            sifrpc_free_packet(bind);
             func_00305630(cd->sema_id);
             return -2;
         }
@@ -171,7 +171,7 @@ int sceSifBindRpc(RpcClient *cd, int sid, int mode)
     }
     cd->sema_id = -1;
     if (sceSifSendCmd(0x80000009, bind, 64, 0, 0, 0) == 0) {
-        func_00308da0(bind);
+        sifrpc_free_packet(bind);
         return -2;
     }
     return 0;

@@ -15,9 +15,9 @@ int func_003669c8(int arg0, int arg1) {
     return i;
 }
 
-extern void func_003080d0(const char *, ...);
-extern void func_00308b30(int);
-extern void func_00308cd0(void);
+extern void scePrintf(const char *, ...);
+extern void sceSifInitRpc(int);
+extern void sceSifExitRpc(void);
 extern int func_0030ead0(char *, int);
 int func_0030eca0(char *img);  // 0x0030eca0: definition moved into src/sdk/iopreset.c
 
@@ -31,10 +31,10 @@ extern int D_0036594c;
 extern int D_00365948;
 extern int func_00305670(int);
 extern int func_00305640(int);
-extern void func_00308a80(void *, int);
+extern void sceSifWriteBackDCache(void *, int);
 extern int sceSifCallRpc(void *cd, unsigned int fno, unsigned int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp);
-extern void func_002fc038(void *);
-int func_002fc0e8(int a, void *buf, int size);  // 0x002fc0e8: definition moved into src/sdk/libmc.c
+extern void mc_read_end_callback(void *);
+int sceMcRead(int a, void *buf, int size);  // 0x002fc0e8: definition moved into src/sdk/libmc.c
 
 extern int D_003674b8;
 extern int D_00366968[2];
@@ -46,10 +46,10 @@ int func_0030f290(const char *name, int argc, char **argv);  // 0x0030f290: defi
 typedef struct { int port; int slot; int c; int d; int e; char name[1024]; } SendDir;
 extern SendDir D_01e33530;
 extern char *strncpy(char *, const char *, int);
-extern void func_002fbba8(void *);
-int func_002fca78(int port, int slot, const char *name);  // 0x002fca78: definition moved into src/sdk/libmc.c
+extern void mc_rpc_end_callback(void *);
+int sceMcDelete(int port, int slot, const char *name);  // 0x002fca78: definition moved into src/sdk/libmc.c
 
-int func_002fbd38(int port, int slot, const char *name, int mode);  // 0x002fbd38: definition moved into src/sdk/libmc.c
+int sceMcOpen(int port, int slot, const char *name, int mode);  // 0x002fbd38: definition moved into src/sdk/libmc.c
 
 /* libdbc */
 typedef struct { int a; int b; int size; unsigned char data[128]; int result; } DbcRecv;

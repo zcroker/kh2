@@ -17,7 +17,7 @@ extern int func_00305650(int);
  * frees its slot. The compare value is pinned to a1 (one register asm) to reproduce the original's
  * negu v0 + move a1,v0 copy; the slot table is read through a volatile pointer, which keeps its
  * stores out of the branch delay slots like the original. */
-void func_00309ec0(int *arg);  // 0x00309ec0: definition moved into src/sdk/libkernl_00309860.c
+void fileio_rpc_end_callback(int *arg);  // 0x00309ec0: definition moved into src/sdk/libkernl_00309860.c
 
 
 

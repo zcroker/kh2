@@ -3,7 +3,7 @@
  * MIT License. Reentrant system call wrapper, written by Cygnus Support for newlib. */
 #include "newlib.h"
 asm("errno = D_00378ae4");
-asm("lseek = func_00305d18");
+asm("lseek = glue_lseek");
 extern int errno;
 typedef long _off_t;
 _off_t lseek(int, _off_t, int);

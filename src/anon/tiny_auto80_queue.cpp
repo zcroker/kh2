@@ -613,7 +613,7 @@ extern "C" u32 func_002fee78(...);
 extern "C" void strlen(...);  // strlen
 extern "C" u32 func_002ffd00(...);  // fprintf_stream_va
 extern "C" u32 _vfprintf_r(...);
-extern "C" s32 func_00305d08(...);
+extern "C" s32 glue_close(...);
 extern "C" s32 func_00305d20(...);
 extern "C" void func_0030df38(...);
 extern "C" void func_003134b8(...);
@@ -3602,7 +3602,7 @@ extern "C" u32 _free_r(...);
 
 u32 func_00304b60(u32 a0, u32 a1);  // 0x00304b60: definition moved into src/newlib/libc/reent.c
 
-extern "C" u32 func_0030e548(...);
+extern "C" u32 loadfile_load_module(...);
 
 
 extern "C" u32 func_003167f8(...);  // set_vtbl_367910
@@ -5676,7 +5676,7 @@ extern u8 D_00349e48;
 
 
 extern "C" u32 sceGsSyncPath(...);
-extern "C" u32 func_002f3918(...);
+extern "C" u32 sceDmaSend(...);
 extern "C" u32 func_003058a0(...);
 
 u32 duplicate_unplaced_0014d8d0(u32 a0, u32 a1) {
@@ -5690,11 +5690,11 @@ u32 duplicate_unplaced_0014d8d0(u32 a0, u32 a1) {
     r5 = r16;
     r15 = (u32)(0x0035u << 16);
     r4 = *(volatile u32*)((u32)r15 + (s32)(-24840));
-    return ((u32(*)(u32,u32))func_002f3918)(r4, r5);
+    return ((u32(*)(u32,u32))sceDmaSend)(r4, r5);
 }
 
 extern "C" u32 sceGsSyncPath(...);
-extern "C" u32 func_002f3918(...);
+extern "C" u32 sceDmaSend(...);
 
 u32 duplicate_unplaced_0014d910(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r15, r16;
@@ -5705,7 +5705,7 @@ u32 duplicate_unplaced_0014d910(u32 a0, u32 a1) {
     r5 = r16;
     r15 = (u32)(0x0035u << 16);
     r4 = *(volatile u32*)((u32)r15 + (s32)(-24840));
-    return ((u32(*)(u32,u32))func_002f3918)(r4, r5);
+    return ((u32(*)(u32,u32))sceDmaSend)(r4, r5);
 }
 
 extern "C" u32 func_00140df0(...);
@@ -7208,7 +7208,7 @@ u32 duplicate_unplaced_001e0f90(u32 a0, u32 a1) {
 }
 
 extern "C" u32 sceGsSyncPath(...);
-extern "C" u32 func_002f3918(...);
+extern "C" u32 sceDmaSend(...);
 extern u8 D_003598e0;
 
 u32 duplicate_unplaced_0020f118(u32 a0, u32 a1) {
@@ -7220,13 +7220,13 @@ u32 duplicate_unplaced_0020f118(u32 a0, u32 a1) {
     r15 = (u32)(0x0036u << 16);
     r5 = (u32)&D_003598e0;
     r4 = *(volatile u32*)((u32)r15 + (s32)(-28216));
-    u32 (*fp_call4_002f3918)(u32, u32) = (u32(*)(u32,u32))func_002f3918;
+    u32 (*fp_call4_002f3918)(u32, u32) = (u32(*)(u32,u32))sceDmaSend;
     r2 = fp_call4_002f3918(r4, r5);
     return r2;
 }
 
 extern "C" u32 sceGsSyncPath(...);
-extern "C" u32 func_002f3918(...);
+extern "C" u32 sceDmaSend(...);
 extern u8 D_00359910;
 
 u32 duplicate_unplaced_0020f150(u32 a0, u32 a1) {
@@ -7238,7 +7238,7 @@ u32 duplicate_unplaced_0020f150(u32 a0, u32 a1) {
     r15 = (u32)(0x0036u << 16);
     r5 = (u32)&D_00359910;
     r4 = *(volatile u32*)((u32)r15 + (s32)(-28216));
-    u32 (*fp_call4_002f3918)(u32, u32) = (u32(*)(u32,u32))func_002f3918;
+    u32 (*fp_call4_002f3918)(u32, u32) = (u32(*)(u32,u32))sceDmaSend;
     r2 = fp_call4_002f3918(r4, r5);
     return r2;
 }
@@ -7294,17 +7294,17 @@ u32 duplicate_unplaced_0022be28(u32 a0) {
     return ((u32(*)(u32))func_001024a8)(r4);
 }
 
-extern "C" u32 func_002f35e8(...);
-extern "C" u32 func_002f3918(...);
+extern "C" u32 sceDmaGetChan(...);
+extern "C" u32 sceDmaSend(...);
 extern u8 D_0035e3f0;
 
 u32 duplicate_unplaced_002367a0(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2;
     r4 = (u32)((s32)0u + (2));
-    r2 = ((u32(*)(u32,u32))func_002f35e8)(r4, r5);
+    r2 = ((u32(*)(u32,u32))sceDmaGetChan)(r4, r5);
     r5 = (u32)&D_0035e3f0;
     r4 = r2;
-    return ((u32(*)(u32,u32))func_002f3918)(r4, r5);
+    return ((u32(*)(u32,u32))sceDmaSend)(r4, r5);
 }
 
 extern "C" u32 sceGsExecLoadImage(...);
@@ -8701,7 +8701,7 @@ extern u8 D_004f4240;
 
 u32 func_00167228(u32 a0);  // 0x00167228: definition moved into src/anon/unit_001664c0.cpp
 
-extern "C" u32 func_002f65a8(...);
+extern "C" u32 sceVibSetActParam(...);
 extern u8 D_0034d7f0;
 
 // 00167c90: moved to src/anon/unit_00167358.cpp
@@ -11636,9 +11636,9 @@ s32 func_00303958(u32 a0, u32* a1, u8* a2, u32 a3);  // 0x00303958: definition m
 
 void func_00305068(s32* a0, u32 a1);  // 0x00305068: definition moved into src/newlib/libc/closer.c
 
-void func_0030e508(u32 a0, u32 a1, u32 a2);  // 0x0030e508: definition moved into src/sdk/eeloadfile.c
+void sceSifLoadModuleBuffer(u32 a0, u32 a1, u32 a2);  // 0x0030e508: definition moved into src/sdk/eeloadfile.c
 
-void func_0030e770(u32 a0, u32 a1, u32 a2);  // 0x0030e770: definition moved into src/sdk/eeloadfile.c
+void sceSifLoadModule(u32 a0, u32 a1, u32 a2);  // 0x0030e770: definition moved into src/sdk/eeloadfile.c
 
 extern "C" u32 func_00305a50(...);
 u32 func_00311028(u32 a0);  // 0x00311028: definition moved into src/sdk/libkernl_00310fe0.c

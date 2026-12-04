@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_0030ff08,"ax",@progbits
 	.align 2
-	.globl func_0030ff08
-	.type func_0030ff08, @function
-	.ent func_0030ff08
-func_0030ff08:
+	.globl iGetTimerSystemTime
+	.type iGetTimerSystemTime, @function
+	.ent iGetTimerSystemTime
+iGetTimerSystemTime:
 	lui	$3,0x1000
 	lui	$4,%hi(D_00367118)
 	ori	$3,$3,0x1000
@@ -29,5 +29,5 @@ func_0030ff08:
 	dsllv	$2,$2,$9
 	jr	$31
 	nop
-	.end func_0030ff08
-	.size func_0030ff08, 76
+	.end iGetTimerSystemTime
+	.size iGetTimerSystemTime, 76

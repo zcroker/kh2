@@ -1,5 +1,5 @@
 /* libkernl / sifrpc / libmc / libcdvd / deci2 misc (Sony PS2 Runtime Library 3.0.0) */
-extern int func_0030dd70(void);
+extern int loadfile_bind(void);
 
 struct ThreadParam { int status; void (*entry)(void*); void *stack; int stackSize; void *gpReg; int initPriority; int currentPriority; unsigned int attr; unsigned int option; int waitType; int waitId; int wakeupCount; };
 struct SemaParam { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; };
@@ -19,17 +19,17 @@ int func_003063f8(void);  // 0x003063f8: definition moved into src/sdk/libkernl_
 
 extern int sceSifCallRpc(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp);
 extern int func_00306698(int);
-int func_00309d60(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry);  // 0x00309d60: definition moved into src/sdk/libkernl_00309860.c
+int fileio_call_rpc_retry(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry);  // 0x00309d60: definition moved into src/sdk/libkernl_00309860.c
 
 extern unsigned int D_01e38c40_u[] asm("D_01e38c40");
 extern char D_01e38e40[];
-int func_0030e900(unsigned int addr, void *data, unsigned int size);  // 0x0030e900: definition moved into src/sdk/eeloadfile.c
+int loadfile_iop_read(unsigned int addr, void *data, unsigned int size);  // 0x0030e900: definition moved into src/sdk/eeloadfile.c
 
-extern int func_00309c58(void);
-extern int func_0030a2d0(int);
-extern void func_0030a300(void);
-extern void func_0030a3f8(void);
-extern int func_0030a600(void);
+extern int iob_count_used(void);
+extern int fileio_lock(int);
+extern void fileio_unlock(void);
+extern void fileio_init(void);
+extern int fileio_check_version(void);
 extern int D_00366164;
 extern int D_01e37280[];
 extern char D_01e37ec0[];
@@ -41,21 +41,21 @@ extern char D_01e38a80[];
 extern int D_01e38ac0[];
 struct E { int arg; char name[252]; };
 extern struct E D_01e38b40;
-int func_0030da30(const char *name, int arg);  // 0x0030da30: definition moved into src/sdk/iopheap.c
+int sceSifLoadIopHeap(const char *name, int arg);  // 0x0030da30: definition moved into src/sdk/iopheap.c
 
 struct AL { int pad0[2]; int id; unsigned int flags; int pad1[4]; long long time; void (*handler)(); void *gp; void *arg; };
-extern int func_0030fa10(int);
-extern void func_0030fba0(struct AL *);
-extern void func_0030fc28(struct AL *);
-extern int func_0030ff08(void);
+extern int timer_set_next_compare(int);
+extern void timer_alarm_insert(struct AL *);
+extern void timer_alarm_unlink(struct AL *);
+extern int iGetTimerSystemTime(void);
 struct KS { int pad[7]; int cur; };
 extern struct KS D_00367118;
-int func_00310670(int id, long long time, void (*handler)(), void *arg);  // 0x00310670: definition moved into src/sdk/libkernl_00310048.c
+int iSetTimerHandler(int id, long long time, void (*handler)(), void *arg);  // 0x00310670: definition moved into src/sdk/libkernl_00310048.c
 
 struct MC { struct MC *next; volatile int id; int a; int b; };
-extern int func_0030ffd8(void);
-extern int func_00310230(int);
-extern void func_003109e0(void);
+extern int iAllocTimerCounter(void);
+extern int iStartTimerCounter(int);
+extern void timer_alarm_callback(void);
 extern struct MC *D_01e3b300;
 static __inline__ struct MC *mc_alloc(void)
 {
@@ -71,7 +71,7 @@ static __inline__ void mc_free(struct MC *p)
     p->next = h;
     p->id = 0;
 }
-int func_00310b70(int a0, int a1, int a2);  // 0x00310b70: definition moved into src/sdk/libkernl_00310048.c
+int iSetTimerAlarm(int a0, int a1, int a2);  // 0x00310b70: definition moved into src/sdk/libkernl_00310048.c
 
 struct B64 { unsigned char b[64]; };
 extern void func_00305f18(void *, void *);
@@ -96,9 +96,9 @@ extern int D_00366180;
 extern struct CD D_01e38e40_cd asm("D_01e38e40");
 extern struct B4 D_01e38c40_b4 asm("D_01e38c40");
 extern struct B4 D_01e38e68;
-int func_0030dd70(void);  // 0x0030dd70: definition moved into src/sdk/eeloadfile.c
+int loadfile_bind(void);  // 0x0030dd70: definition moved into src/sdk/eeloadfile.c
 
-extern int func_0030de70(void);
+extern int loadfile_check_version(void);
 extern char *strncpy(char *d, const char *s, int n);
 struct FB { int r0; int r1; char a[252]; char b[252]; };
 extern struct FB D_01e38c40_fb asm("D_01e38c40");

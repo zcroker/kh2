@@ -9,7 +9,7 @@ extern int EIntr(void);
 /* ---- 0x3096b8 */
 typedef struct { int p0, p4, p8, pc; unsigned int flags; int p14; int id; } Sem2;
 typedef struct { Sem2 *s; int id; } Ref;
-int func_003096b8(Ref *r)
+int sceSifCheckStatRpc(Ref *r)
 {
     Sem2 *s = r->s;
     if (s == 0 || r->id != s->id || !(s->flags & 1)) return 0;
@@ -20,7 +20,7 @@ int func_003096b8(Ref *r)
 typedef struct L { int f0, f4, f8, fc, f10; struct L *next; } L;
 typedef struct { char pad[0x28]; L *head; } LH;
 extern LH D_01e37200_l asm("D_01e37200");
-void func_003096f8(L *a, int b)
+void sceSifSetRpcQueue(L *a, int b)
 {
     L *p;
     DIntr();

@@ -10,10 +10,10 @@ extern int D_0036594c;
 extern int D_00365948;
 extern int func_00305670(int);
 extern int func_00305640(int);
-extern void func_00308a80(void *, int);
+extern void sceSifWriteBackDCache(void *, int);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
 extern char D_002fc440[];
-int func_002fc498(int a0, int a1, int a2, int a3, int a4);  // 0x002fc498: definition moved into src/sdk/libmc.c
+int sceMcGetInfo(int a0, int a1, int a2, int a3, int a4);  // 0x002fc498: definition moved into src/sdk/libmc.c
 
 typedef struct { int a; int b; int n1; int n2; char s[128]; char r[128]; int res; } Pk;
 extern Pk D_01e2da80;
@@ -38,7 +38,7 @@ void func_002f1e18(short mode, short inter, short omode, short ffmode);  // 0x00
 typedef struct { int size; int count; int pad8; char *wp; char buf[1]; } Ring;
 typedef struct { int sock; volatile int wlen; volatile int rlen; volatile int busy; char *wbuf; char *rbuf; Ring *ring; } TI;
 extern void func_00306928(Ring *r);
-extern void func_00308150(const char *fmt, ...);
+extern void sio_printf(const char *fmt, ...);
 extern int func_00311100(int, char *, unsigned short);
 extern int func_00311138(int, char *, unsigned short);
 void func_003069a8(int ev, int param, TI *ti);  // 0x003069a8: definition moved into src/sdk/libkernl_00306698.c
@@ -51,14 +51,14 @@ extern char D_00308e30[], D_00309208[], D_00309428[], D_00308f40[];
 extern int D_003660dc;
 extern int DIntr(void);
 extern int EIntr(void);
-extern void func_003083d0(void);
-extern int func_003086b8(int, void *, void *);
+extern void sceSifInitCmd(void);
+extern int sceSifAddCmdHandler(int, void *, void *);
 extern int func_00305a30(int);
 extern int func_00305a20(int, int);
 extern int sceSifSendCmd(int, void *, int, void *, void *, int);
-extern int func_00308200(int);
+extern int sceSifGetSreg(int);
 #define UC(p) ((void *)((unsigned int)(p) | 0x20000000))
-void func_00308b30(void);  // 0x00308b30: definition moved into src/sdk/libkernl_00308b30.c
+void sceSifInitRpc(void);  // 0x00308b30: definition moved into src/sdk/libkernl_00308b30.c
 
 typedef struct { int count, max_count, init_count, wait_threads; unsigned int attr; unsigned int option; } SemaParam;
 typedef struct { int sema; int *res; int rsize; int pad; int mode; char name[1024]; } OpenPk;
@@ -66,13 +66,13 @@ extern OpenPk D_01e37280;
 extern char D_01e38980[];
 extern char D_01e37ec0[];
 extern int D_00366164;
-extern int func_0030a2d0(int);
-extern int func_0030a300(void);
-extern int func_0030a3f8(void);
+extern int fileio_lock(int);
+extern int fileio_unlock(void);
+extern int fileio_init(void);
 extern int func_00305620(SemaParam *);
 extern int func_00305630(int);
 extern int func_00305660(int);
-extern int func_00309d60(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry);
+extern int fileio_call_rpc_retry(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry);
 typedef struct { int sema; int *res; int rsize; char name[1024]; } NamePk;
 typedef struct { int sema; int *res; int rsize; int mode; unsigned char name[1024]; } ModePk;
 typedef struct { int sema; int *res; int rsize; int mode; char name[1024]; } ModePk2;

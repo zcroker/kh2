@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_00308e30,"ax",@progbits
 	.align 2
-	.globl func_00308e30
-	.type func_00308e30, @function
-	.ent func_00308e30
-func_00308e30:
+	.globl sifrpc_request_end
+	.type sifrpc_request_end, @function
+	.ent sifrpc_request_end
+sifrpc_request_end:
 	addiu	$29,$29,-64
 	lui	$2,0x8000
 	sd	$18,32($29)
@@ -56,7 +56,7 @@ func_00308e30:
 	jal	func_00305650
 	nop
 .L00308ed8:
-	jal	func_00308da0
+	jal	sifrpc_free_packet
 	lw	$4,0($17)
 	sw	$0,0($17)
 	ld	$31,48($29)
@@ -65,5 +65,5 @@ func_00308e30:
 	ld	$16,0($29)
 	jr	$31
 	addiu	$29,$29,64
-	.end func_00308e30
-	.size func_00308e30, 204
+	.end sifrpc_request_end
+	.size sifrpc_request_end, 204

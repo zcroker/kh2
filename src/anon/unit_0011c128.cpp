@@ -725,7 +725,7 @@ void kn__VU1DrawContext__setPacket(void*, s32, u64, u64, s32, s32, u64, u64) asm
 void func_00108a10(void*) asm("func_00108a10");
 void func_001342a8() asm("func_001342a8");
 s32 func_00133d38() asm("func_00133d38");
-void func_002f3918(s32, s32) asm("func_002f3918");
+void sceDmaSend(s32, s32) asm("sceDmaSend");
 /*TARGET 0011cdf0*/
 // two-pass model draw (sibling of 0011ca20)
 void func_0011cdf0(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0* desc, u32 idx) asm("func_0011cdf0");
@@ -795,7 +795,7 @@ void func_0011cdf0(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0
     func_00108a10(pk);
     func_001342a8();
     func_0010abb8(old);
-    func_002f3918(func_00133d38(), saved);
+    sceDmaSend(func_00133d38(), saved);
     sceGsSyncPath(0, 0);
 }
 }  // namespace n0011cdf0

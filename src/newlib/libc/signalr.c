@@ -3,8 +3,8 @@
  * MIT License. Reentrant system call wrapper, written by Cygnus Support for newlib. */
 #include "newlib.h"
 asm("errno = D_00378ae4");
-asm("kill = func_00305df8");
-asm("getpid = func_00305df0");
+asm("kill = glue_kill");
+asm("getpid = glue_getpid");
 extern int errno;
 int kill(int, int);
 int getpid(void);

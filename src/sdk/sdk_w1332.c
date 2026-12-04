@@ -14,7 +14,7 @@ extern int DIntr(void);
 extern void EIntr(void);
 
 /* libdbc: sceDbcSendData3 */
-extern int func_003096b8(void *);
+extern int sceSifCheckStatRpc(void *);
 extern char D_01e2d9d0[];
 extern int D_01e2fe40;
 typedef struct { int a; int b; int size; unsigned char data[8324]; } DbcSend3;
@@ -33,18 +33,18 @@ extern u8 D_01e34a40[];
 extern int D_00365948;
 extern int D_0036594c;
 extern char *strncpy(char *, const char *, unsigned int);
-extern void func_002fbba8(void *);
-int func_002fc200(int a, u8 *buf, int size);  // 0x002fc200: definition moved into src/sdk/libmc.c
+extern void mc_rpc_end_callback(void *);
+int sceMcWrite(int a, u8 *buf, int size);  // 0x002fc200: definition moved into src/sdk/libmc.c
 
-int func_002fce28(int a, int b, const char *name, const char *name2);  // 0x002fce28: definition moved into src/sdk/libmc.c
+int sceMcRename(int a, int b, const char *name, const char *name2);  // 0x002fce28: definition moved into src/sdk/libmc.c
 
 /* libkernl: sif rpc packet send (sceSifGetOtherData-style) */
 typedef struct { int x0, x4, x8, xc, x10; void *pkt_addr; int rec_id; void *paddr; int a, b, c; } RpcPkt;
 typedef struct { RpcPkt *pkt; int rec_id; int sema; } RpcCmd;
 extern char D_01e37200[];
 extern char D_003780d0[];
-extern RpcPkt *func_00308cf8(void *);
-extern void func_00308da0(void *);
+extern RpcPkt *sifrpc_get_packet(void *);
+extern void sifrpc_free_packet(void *);
 extern int sceSifSendCmd(unsigned int, void *, int, void *, int, void *);
 int sceSifGetOtherData(RpcCmd *cd, int a, int b, int c, int mode);  // 0x00309010: definition moved into src/sdk/libkernl_00308f00.c
 
@@ -58,17 +58,17 @@ extern char D_01e37ec0[];
 extern char D_01e38980[];
 extern char D_003782a8[];
 extern char D_003781b8[];
-extern FdEnt *func_00309e50(int);
-extern int func_0030a2d0(int);
-extern void func_0030a300(void);
-extern int func_00309d60(void *, int, int, void *, int, void *, int, void *, void *, int);
+extern FdEnt *iob_get(int);
+extern int fileio_lock(int);
+extern void fileio_unlock(void);
+extern int fileio_call_rpc_retry(void *, int, int, void *, int, void *, int, void *, void *, int);
 int sceDclose(int fd);  // 0x0030c220: definition moved into src/sdk/filestub.c
 
 int sceClose(int fd);  // 0x0030ab88: definition moved into src/sdk/filestub.c
 
 /* libgraph: sceGsExecLoadImage */
 typedef unsigned long u64 __attribute__((mode(DI)));
-extern int func_003080d0(const char *, ...);
+extern int scePrintf(const char *, ...);
 typedef struct { u64 w[10]; u64 giftag1; u64 x58; } GsLoadImage;
 #define D2_CHCR ((volatile unsigned int *)0x1000a000)
 #define D2_MADR ((volatile unsigned int *)0x1000a010)

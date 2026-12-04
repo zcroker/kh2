@@ -236,7 +236,7 @@ namespace n00233ce0 {
 /* 00233ce0 */
 typedef struct W8022_S420 { u8 b; s32 x4; s32 x8; s32 xc; s32 x10; } W8022_S420;
 typedef struct W8022_E480 { s32 a, b, c, d, e, f, g, h; } W8022_E480;
-s32 func_002fbc78(s32) asm("func_002fbc78");
+s32 sceMcGetSlotMax(s32) asm("sceMcGetSlotMax");
 extern s32 D_01dae580[2] asm("D_01dae580");
 extern s32 D_01dae588[2] asm("D_01dae588");
 extern s32 D_0035e360 asm("D_0035e360");
@@ -257,7 +257,7 @@ void func_00233ce0(void) {
     s32 i, j;
     for (i = 0; i < 2; i++) {
         D_01dae580[i] = 1;
-        D_01dae588[i] = func_002fbc78(i);
+        D_01dae588[i] = sceMcGetSlotMax(i);
     }
     D_0035e370 = 0;
     D_0035e374 = 0;

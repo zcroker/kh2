@@ -1167,8 +1167,8 @@ extern u8 D_003511c2 asm("D_003511c2");
 extern u8 D_003511c0 asm("D_003511c0");
 struct Pkt15 { u64* start; u32 pad; u8* cur; };
 s32 func_001b7fd0(Pkt15*) asm("func_001b7fd0");
-u32 func_002f35e8(s32) asm("func_002f35e8");
-void func_002f3918(u32, u64*) asm("func_002f3918");
+u32 sceDmaGetChan(s32) asm("sceDmaGetChan");
+void sceDmaSend(u32, u64*) asm("sceDmaSend");
 void func_003058a0(s32) asm("func_003058a0");
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 static inline u64 Tag15(s32 qwc, s32 irq)
@@ -1189,11 +1189,11 @@ void func_001b80d8(Pkt15* p)
         *s = Tag15(((e - (u8*)s) >> 4) - 1, 0);
     }
     if (func_001b7fd0(p)) {
-        func_002f3918(func_002f35e8(2), p->start);
+        sceDmaSend(sceDmaGetChan(2), p->start);
         D_003511c0 = 1;
     } else {
         func_003058a0(0);
-        func_002f3918(func_002f35e8(2), p->start);
+        sceDmaSend(sceDmaGetChan(2), p->start);
         sceGsSyncPath(0, 0);
     }
 }

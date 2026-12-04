@@ -93,7 +93,7 @@ struct Rd { u32 a; u32 obj; u32 buf; u32 size; u32 e; };
 extern Rd D_00350cb0;
 extern u8 D_00350ca8[];
 s32 func_002f79c8(s32);
-s32 func_002f7be8(u32, u32, u32, u8*);
+s32 sceCdRead(u32, u32, u32, u8*);
 void func_001ae678(void);  // to_306698_arg10
 
 // 001ae8d8: record a read request and retry until the drive accepts it
@@ -1574,7 +1574,7 @@ void func_00194108(u32, s16);
 void func_001940f0(u32, s16);
 void func_001c8cf8(s32);
 void kn__Genie__changeForm(u8* p, s32 v);  // 0x00119e60: definition moved into src/anon/unit_00119bf8.cpp
-u32* func_002f35e8(s32);
+u32* sceDmaGetChan(s32);
 void func_003058a0(s32);
 extern u8* D_00347d64;
 void func_00192c90(u8*, u8*);

@@ -10,13 +10,13 @@ typedef struct { int pad[9]; void *serve; int pad2[6]; } CdClient;
 typedef struct { unsigned char trycount, spindlctrl, datapattern, pad; } RMode;
 typedef struct { unsigned int lsn, sec; void *buf; unsigned char t, s, d, p; void *ee; void *rd; } RArg;
 
-extern int scePrintf(const char *fmt, ...) asm("func_003080d0");
+extern int scePrintf(const char *fmt, ...) asm("scePrintf");
 extern int DIntr(void);
 extern int EIntr(void);
 extern int sceSifBindRpc(CdClient *cd, unsigned int rpc, int mode);
 extern int sceSifCallRpc(void *cd, int fno, int mode, void *sb, int ss, void *rb, int rs, void *ef, void *ea);
-extern void func_00308a80(void *p, int n);
-extern void func_00308b30(int m);
+extern void sceSifWriteBackDCache(void *p, int n);
+extern void sceSifInitRpc(int m);
 extern int func_00305670(int s);
 extern int func_00305640(int s);
 extern int func_002f69c8(void);
@@ -69,7 +69,7 @@ int func_002f77b0(int mode)
             return -1;
         return 6;
     }
-    func_00308b30(0);
+    sceSifInitRpc(0);
     if (D_00363dd0 < 0) {
         while (1) {
             if (sceSifBindRpc(&D_01e33410, 0x8000059a, 0) < 0) {
@@ -90,7 +90,7 @@ int func_002f77b0(int mode)
         }
     }
     D_01e33450[0] = mode;
-    func_00308a80(D_01e33450, 4);
+    sceSifWriteBackDCache(D_01e33450, 4);
     if (sceSifCallRpc(&D_01e33410, 0, 0, D_01e33450, 4, D_00364f80, 4, 0, 0) < 0) {
         func_00305640(D_00363dac);
         if (mode == 8)
@@ -118,7 +118,7 @@ int ctarget_002f79c8(int mode)
             return -1;
         return 6;
     }
-    func_00308b30(0);
+    sceSifInitRpc(0);
     cnt = 0;
     if (D_00363dd0 < 0) {
         while (1) {
@@ -149,7 +149,7 @@ int ctarget_002f79c8(int mode)
     if (i)
         EIntr();
     D_01e33450[0] = mode;
-    func_00308a80(D_01e33450, 4);
+    sceSifWriteBackDCache(D_01e33450, 4);
     if (sceSifCallRpc(&D_01e33410, 0, 0, D_01e33450, 4, D_00365800, 4, 0, 0) < 0) {
         func_00305640(D_00363db0);
         if (mode == 8)
@@ -165,7 +165,7 @@ int ctarget_002f79c8(int mode)
 
 /* sceCdRead. The semaphore id D_00363da8 is volatile like the flags around it: its load on the failure path stays
  * after both flag stores, and the assembler (as=ee-as row) moves it into the SignalSema jal delay slot. */
-int func_002f7be8(unsigned int lsn, unsigned int sec, void *buf, RMode *mode)
+int sceCdRead(unsigned int lsn, unsigned int sec, void *buf, RMode *mode)
 {
     int size;
     RArg *p = &D_00363e80;
@@ -188,10 +188,10 @@ int func_002f7be8(unsigned int lsn, unsigned int sec, void *buf, RMode *mode)
     }
     D_00364f40 = 0;
     if (!((*(volatile int*)&D_00363db8) & 2))
-        func_00308a80(buf, size);
-    func_00308a80(D_00364e80, 144);
-    func_00308a80(p, 24);
-    func_00308a80(&D_00364f40, 4);
+        sceSifWriteBackDCache(buf, size);
+    sceSifWriteBackDCache(D_00364e80, 144);
+    sceSifWriteBackDCache(p, 24);
+    sceSifWriteBackDCache(&D_00364f40, 4);
     if (D_00363d90 > 0)
         scePrintf("call cdread cmd\n");
     (*(volatile int*)&D_00363de0) = 1;
@@ -247,7 +247,7 @@ int func_002f7f18(int a)
     int *p = D_003653c0;
     if (!func_002f72c0(34)) return 0;
     *p = a;
-    func_00308a80(p, 4);
+    sceSifWriteBackDCache(p, 4);
     if (sceSifCallRpc(D_00365900, D_00365928, 0, p, D_0036592c, D_00364f80, D_00365930, 0, 0) < 0) {
         func_00305640(D_00363dac_nv);
         return 0;

@@ -114,7 +114,7 @@ void ryj__LAST_XEMNUS_LASER__setup(void*);
 void func_001e1ce0(u8* p);  // 0x001e1ce0: definition moved into src/anon/unit_001e0cb8.cpp
 
 void sceGsSyncPath(u32, u32);
-u8 func_002f3918(u32, void*);
+u8 sceDmaSend(u32, void*);
 extern u32 D_003591c8;
 extern u8 D_00359910;
 u8 func_0020f150(void);  // 0x0020f150: definition moved into src/anon/unit_0020f118.cpp

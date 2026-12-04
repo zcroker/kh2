@@ -9,18 +9,18 @@ typedef unsigned int u_int;
 
 extern int DIntr(void);
 extern void EIntr(void);
-extern int func_003080d0(const char *, ...);
+extern int scePrintf(const char *, ...);
 
-extern void func_002f3c28_v(void *) asm("func_002f3c28");
-extern void func_002f3490_2(void *, int) asm("func_002f3490");
+extern void func_002f3c28_v(void *) asm("sceDmaPause");
+extern void func_002f3490_2(void *, int) asm("dma_wait_channel_stop");
 
 /* 0x2f3490 wait until the channel stops (CHCR.STR), reset it on timeout */
-void func_002f3490(volatile int *d)
+void dma_wait_channel_stop(volatile int *d)
 {
     int i = 0x1000000;
     while (*d & 0x100) {
         if (--i < 0) {
-            func_003080d0("libdma: sync timeout\n");
+            scePrintf("libdma: sync timeout\n");
             func_002f3c28_v(d);
         }
     }
@@ -28,20 +28,20 @@ void func_002f3490(volatile int *d)
 
 /* 0x2f3500 wait until the channel's QWC is at least n */
 typedef struct { int p0, p4, p8, pc; volatile unsigned int p10; } Q_3500;
-void func_002f3500(Q_3500 *q, unsigned int n, int t)
+void dma_wait_qwc(Q_3500 *q, unsigned int n, int t)
 {
     int c = 0x01000000;
     if (t) c = t;
     while (q->p10 < n) {
         if (--c < 0) {
-            func_003080d0("libdma: sync timeout\n");
+            scePrintf("libdma: sync timeout\n");
             func_002f3c28_v(q);
         }
     }
 }
 
 /* 0x2f3588 map a scratchpad address (0x7xxxxxxx) to its DMA form */
-unsigned int func_002f3588(unsigned int a)
+unsigned int dma_spr_addr(unsigned int a)
 {
     if ((a >> 28) == 7) {
         a &= 0x0fffffff;
@@ -51,7 +51,7 @@ unsigned int func_002f3588(unsigned int a)
 }
 
 /* 0x2f35b0 */
-void func_002f35b0(char *p, int n)
+void dma_bzero(char *p, int n)
 {
     while (n--)
         *p++ = 0;
@@ -59,8 +59,8 @@ void func_002f35b0(char *p, int n)
 
 /* 0x2f35e8 sceDmaGetChan */
 extern int D_00363c90[];
-int func_002f35e8(unsigned int a) asm("_Z16ctarget_002f35e8jjjj");
-int func_002f35e8(unsigned int a)
+int sceDmaGetChan(unsigned int a) asm("_Z13sceDmaGetChanjjjj");
+int sceDmaGetChan(unsigned int a)
 {
     if (a < 10)
         return D_00363c90[a];
@@ -73,8 +73,8 @@ const int D_003767e8[10] = { 1, 1, 1, 1, 1, 0, 0, 0, 1, 1 };
 /* 0x2f3610 sceDmaReset */
 typedef struct { int x0; int p0[3]; int x10; int p1[7]; int x30; int p2[3]; int x40; int p3[3]; int x50; int p4[11]; int x80; } Ch_3610;
 extern Ch_3610 *D_00363c90_c[] asm("D_00363c90");
-extern int func_002f36f0_v(void *) asm("func_002f36f0");
-int func_002f3610(int mode)
+extern int func_002f36f0_v(void *) asm("sceDmaPutEnv");
+int sceDmaReset(int mode)
 {
     int buf[8];
     int r;
@@ -92,7 +92,7 @@ int func_002f3610(int mode)
     }
     *(u_int *)0x1000e010 = 0xff1f;
     *(u_int *)0x1000e010 = *(volatile u_int *)0x1000e010 & 0xff1f0000;
-    func_002f35b0((char *)buf, 20);
+    dma_bzero((char *)buf, 20);
     func_002f36f0_v(buf);
     if (mode == 1)
         *(u_int *)0x1000e000 = *(u_int *)0x1000e000 | 1;
@@ -113,7 +113,7 @@ const unsigned char D_00376820[10] = { 0, 1, 2, 0, 0, 0, 3, 0, 0, 0 };
 const unsigned char D_00376830[10] = { 0, 2, 3, 0, 0, 0, 0, 0, 0, 0 };
 extern DmaEnv D_01e2d960;
 
-int func_002f36f0(DmaEnv *env)
+int sceDmaPutEnv(DmaEnv *env)
 {
     unsigned int ctrl = *(volatile unsigned int *)0x1000e000;
     unsigned int pcr = *(volatile unsigned int *)0x1000e020;
@@ -155,7 +155,7 @@ DmaEnv *func_002f38c8(DmaEnv *env)
 }
 
 /* 0x2f3900 (gap) sceDmaPutStallAddr: set D_STADR, return the old value */
-u_int func_002f3900(u_int addr)
+u_int sceDmaPutStallAddr(u_int addr)
 {
     u_int *p = (u_int *)0x1000e060;
     u_int old = *p;
@@ -164,10 +164,10 @@ u_int func_002f3900(u_int addr)
 }
 
 /* 0x2f3918 sceDmaSend (normal mode) */
-void func_002f3918(int *p, int b)
+void sceDmaSend(int *p, int b)
 {
-    int r = func_002f3588(b);
-    func_002f3490(p);
+    int r = dma_spr_addr(b);
+    dma_wait_channel_stop(p);
     if ((unsigned int)p[12] != 0xffffffff)
         p[12] = r;
     p[8] = 0;
@@ -176,20 +176,20 @@ void func_002f3918(int *p, int b)
 
 /* 0x2f3980 / 0x2f39f8 */
 typedef struct { int flags; int pad[3]; unsigned int x10; int pad2[3]; int x20; } Ch_w1055;
-void func_002f3980(Ch_w1055 *c, int a, int b)
+void sceDmaSendN(Ch_w1055 *c, int a, int b)
 {
-    int v = func_002f3588(a);
-    func_002f3490((int *)c);
+    int v = dma_spr_addr(a);
+    dma_wait_channel_stop((int *)c);
     if (c->x10 != 0xffffffff)
         c->x10 = v;
     c->x20 = b;
     c->flags = (c->flags & ~0xc) | 0x101;
 }
 
-void func_002f39f8(Ch_w1055 *c, int a, int b)
+void sceDmaSendI(Ch_w1055 *c, int a, int b)
 {
-    int v = func_002f3588(a);
-    func_002f3490((int *)c);
+    int v = dma_spr_addr(a);
+    dma_wait_channel_stop((int *)c);
     if (c->x10 != 0xffffffff)
         c->x10 = v;
     c->x20 = b;
@@ -198,19 +198,19 @@ void func_002f39f8(Ch_w1055 *c, int a, int b)
 
 /* 0x2f3a70 */
 typedef struct { int f0; int f4, f8, fc, f10, f14, f18, f1c, f20; } Q_3a70;
-void func_002f3a70(Q_3a70 *q)
+void sceDmaRecv(Q_3a70 *q)
 {
-    func_002f3490((int *)q);
+    dma_wait_channel_stop((int *)q);
     q->f20 = 0;
     q->f0 = (((q->f0 & ~0xc) | 4) & ~1) | 0x100;
 }
 
 /* 0x2f3ab8 */
-void func_002f3ab8(Ch_w1055 *c, int a, int b)
+void sceDmaRecvN(Ch_w1055 *c, int a, int b)
 {
-    int v = func_002f3588(a);
+    int v = dma_spr_addr(a);
     unsigned int f;
-    func_002f3490((int *)c);
+    dma_wait_channel_stop((int *)c);
     if (c->x10 != 0xffffffff)
         c->x10 = v;
     c->x20 = b;
@@ -221,10 +221,10 @@ void func_002f3ab8(Ch_w1055 *c, int a, int b)
 
 /* 0x2f3b38 */
 typedef struct { int flags; int p4, p8, pc; u32 x10; int p14, p18, p1c; int x20; } Fd;
-void func_002f3b38(Fd *f, int a, int b)
+void sceDmaRecvI(Fd *f, int a, int b)
 {
-    int r = func_002f3588(a);
-    func_002f3490((int *)f);
+    int r = dma_spr_addr(a);
+    dma_wait_channel_stop((int *)f);
     if (f->x10 != 0xffffffff)
         f->x10 = r;
     f->x20 = b;
@@ -232,7 +232,7 @@ void func_002f3b38(Fd *f, int a, int b)
 }
 
 /* 0x2f3bb8 sceDmaSync */
-int func_002f3bb8(unsigned int *p, int a)
+int sceDmaSync(unsigned int *p, int a)
 {
     if (a == 1)
         return (*p >> 8) & 1;
@@ -241,16 +241,16 @@ int func_002f3bb8(unsigned int *p, int a)
 }
 
 /* 0x2f3bf0 sceDmaSyncN */
-int func_002f3bf0(int *p, unsigned int a, int b, int c)
+int sceDmaSyncN(int *p, unsigned int a, int b, int c)
 {
     if (b == 1)
         return (unsigned int)p[4] < a;
-    func_002f3500((Q_3500 *)p, a, c);
+    dma_wait_qwc((Q_3500 *)p, a, c);
     return 0;
 }
 
 /* 0x2f3c28 stop a channel (CHCR.STR off) with the DMA suspended */
-int func_002f3c28(volatile u32 *p)
+int sceDmaPause(volatile u32 *p)
 {
     int st; u32 v, old, c, m;
     st = DIntr();
@@ -266,7 +266,7 @@ int func_002f3c28(volatile u32 *p)
 }
 
 /* 0x2f3cc0 (gap) write CHCR, return the old STR bit */
-int func_002f3cc0(u32 *chcr, u32 v)
+int sceDmaRestart(u32 *chcr, u32 v)
 {
     u32 old = *chcr;
     *chcr = v;

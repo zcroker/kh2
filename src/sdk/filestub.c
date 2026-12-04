@@ -10,7 +10,7 @@
 #define va_start(v,l) (v = (char *)__builtin_next_arg(l) - (__builtin_args_info(2) < 8 ? (8 - __builtin_args_info(2)) * 8 : 0))
 #define UC(p) ((void *)((unsigned int)(p) | 0x20000000))
 
-/* 0030a3f8 func_0030a3f8 (was src/sdk/sdk_w3707.c) */
+/* 0030a3f8 fileio_init (was src/sdk/sdk_w3707.c) */
 typedef struct { int fd; int busy; int x8; int xc; } FdEnt_0a3f8;
 typedef struct { int a; void *b; } Pair_0a3f8; /* b is a pointer: its store must not alias the int store of a */
 typedef struct { void *a; void *b; } PPair_0a3f8;
@@ -27,16 +27,16 @@ extern int D_00366168_0a3f8 asm("D_00366168");
 extern int D_00366170_0a3f8 asm("D_00366170");
 extern char D_00309ec0_0a3f8[] asm("D_00309ec0");
 extern char D_0030a3b0_0a3f8[] asm("D_0030a3b0");
-extern void func_00308b30_0a3f8(int) asm("func_00308b30");
+extern void func_00308b30_0a3f8(int) asm("sceSifInitRpc");
 extern int DIntr_0a3f8(void) asm("DIntr");
 extern int EIntr_0a3f8(void) asm("EIntr");
-extern void func_003086b8_0a3f8(unsigned int, void *, void *) asm("func_003086b8");
+extern void func_003086b8_0a3f8(unsigned int, void *, void *) asm("sceSifAddCmdHandler");
 extern int sceSifBindRpc_0a3f8(void *, unsigned int, int) asm("sceSifBindRpc");
-extern void func_00309be8_0a3f8(void) asm("func_00309be8");
+extern void func_00309be8_0a3f8(void) asm("stdio_init_semas");
 extern int func_00305640_0a3f8(int) asm("func_00305640");
 extern int func_00305660_0a3f8(int) asm("func_00305660");
-extern int func_00309d60_0a3f8(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
-int func_0030a3f8(void)
+extern int func_00309d60_0a3f8(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
+int fileio_init(void)
 {
     int s, i;
     FdEnt_0a3f8 *p;
@@ -75,12 +75,12 @@ int func_0030a3f8(void)
     return 0;
 }
 
-/* 0030a600 func_0030a600 (was src/sdk/sdk_w1057.c) */
+/* 0030a600 fileio_check_version (was src/sdk/sdk_w1057.c) */
 extern int memcmp_0a600(void *, void *, int) asm("memcmp");
 extern char D_003660c4_0a600[] asm("D_003660c4");
 extern char *D_00366178_0a600 asm("D_00366178");
 extern char D_01e389a8_0a600[] asm("D_01e389a8");
-int func_0030a600(void)
+int fileio_check_version(void)
 {
     int r = 0;
     char *q = D_003660c4_0a600; char *p = D_01e389a8_0a600;
@@ -89,11 +89,11 @@ int func_0030a600(void)
     return r;
 }
 
-/* 0030a690 func_0030a690 (was src/sdk/sdk_w509.c) */
+/* 0030a690 sceFsReset (was src/sdk/sdk_w509.c) */
 extern int D_00366164_0a690 asm("D_00366164");
 extern char D_01e389a8_0a690[] asm("D_01e389a8");
 extern void func_002fde18_0a690(void *, int, int) asm("func_002fde18");
-int func_0030a690(void)
+int sceFsReset(void)
 {
     D_00366164_0a690 = 0;
     func_002fde18_0a690(D_01e389a8_0a690, 0, 4);
@@ -101,12 +101,12 @@ int func_0030a690(void)
 }
 
 /* 0030a6c8 func_0030a6c8 (was src/sdk/sdk_w1331.c) */
-extern int func_00309c58_0a6c8(void) asm("func_00309c58");
-extern int func_0030a2d0_0a6c8(int) asm("func_0030a2d0");
-extern void func_0030a300_0a6c8(void) asm("func_0030a300");
-extern void func_0030a3f8_0a6c8(void) asm("func_0030a3f8");
-extern int func_0030a600_0a6c8(void) asm("func_0030a600");
-extern int func_00309d60_0a6c8(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
+extern int func_00309c58_0a6c8(void) asm("iob_count_used");
+extern int func_0030a2d0_0a6c8(int) asm("fileio_lock");
+extern void func_0030a300_0a6c8(void) asm("fileio_unlock");
+extern void func_0030a3f8_0a6c8(void) asm("fileio_init");
+extern int func_0030a600_0a6c8(void) asm("fileio_check_version");
+extern int func_00309d60_0a6c8(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 extern int D_00366164_0a6c8 asm("D_00366164");
 extern int D_01e37280_0a6c8[] asm("D_01e37280");
 extern char D_01e37ec0_0a6c8[] asm("D_01e37ec0");
@@ -141,12 +141,12 @@ int func_0030a6c8(unsigned int addr, unsigned int size)
 }
 
 /* 0030a808 func_0030a808 (was src/sdk/sdk_w1329.c) */
-int func_00309d60_0a808(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
-extern int func_00309c58_0a808(void) asm("func_00309c58");
-extern int func_0030a2d0_0a808(int) asm("func_0030a2d0");
-extern void func_0030a300_0a808(void) asm("func_0030a300");
-extern void func_0030a3f8_0a808(void) asm("func_0030a3f8");
-extern int func_0030a600_0a808(void) asm("func_0030a600");
+int func_00309d60_0a808(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
+extern int func_00309c58_0a808(void) asm("iob_count_used");
+extern int func_0030a2d0_0a808(int) asm("fileio_lock");
+extern void func_0030a300_0a808(void) asm("fileio_unlock");
+extern void func_0030a3f8_0a808(void) asm("fileio_init");
+extern int func_0030a600_0a808(void) asm("fileio_check_version");
 extern int D_00366164_0a808 asm("D_00366164");
 extern int D_01e37280_0a808[] asm("D_01e37280");
 extern char D_01e37ec0_0a808[] asm("D_01e37ec0");
@@ -186,16 +186,16 @@ extern char D_01e37ec0_0a8f8[] asm("D_01e37ec0");
 extern char D_01e38980_0a8f8[] asm("D_01e38980");
 extern int D_00366164_0a8f8 asm("D_00366164");
 extern int D_00366170_0a8f8 asm("D_00366170");
-extern int func_0030a2d0_0a8f8(int) asm("func_0030a2d0");
-extern void func_0030a300_0a8f8(void) asm("func_0030a300");
-extern int func_0030a3f8_0a8f8(void) asm("func_0030a3f8");
-extern int func_0030a600_0a8f8(void) asm("func_0030a600");
-extern FdEnt_0a8f8 *func_00309cd8_0a8f8(void) asm("func_00309cd8");
+extern int func_0030a2d0_0a8f8(int) asm("fileio_lock");
+extern void func_0030a300_0a8f8(void) asm("fileio_unlock");
+extern int func_0030a3f8_0a8f8(void) asm("fileio_init");
+extern int func_0030a600_0a8f8(void) asm("fileio_check_version");
+extern FdEnt_0a8f8 *func_00309cd8_0a8f8(void) asm("iob_alloc");
 extern int func_00305620_0a8f8(SemaParam_0a8f8 *) asm("func_00305620");
 extern int func_00305630_0a8f8(int) asm("func_00305630");
 extern int func_00305640_0a8f8(int) asm("func_00305640");
 extern int func_00305660_0a8f8(int) asm("func_00305660");
-extern int func_00309d60_0a8f8(void *, int, int, void *, int, void *, int, void *, void *, int) asm("func_00309d60");
+extern int func_00309d60_0a8f8(void *, int, int, void *, int, void *, int, void *, void *, int) asm("fileio_call_rpc_retry");
 int sceOpen(const char *name, int flags, ...)
 {
     OpenPk_0a8f8 *p = &D_01e37280_0a8f8;
@@ -273,10 +273,10 @@ extern int D_00366164_0ab88 asm("D_00366164");
 extern Req10_0ab88 D_01e37280_0ab88 asm("D_01e37280");
 extern char D_01e37ec0_0ab88[] asm("D_01e37ec0");
 extern char D_01e38980_0ab88[] asm("D_01e38980");
-extern FdEnt_0ab88 *func_00309e50_0ab88(int) asm("func_00309e50");
-extern int func_0030a2d0_0ab88(int) asm("func_0030a2d0");
-extern void func_0030a300_0ab88(void) asm("func_0030a300");
-extern int func_00309d60_0ab88(void *, int, int, void *, int, void *, int, void *, void *, int) asm("func_00309d60");
+extern FdEnt_0ab88 *func_00309e50_0ab88(int) asm("iob_get");
+extern int func_0030a2d0_0ab88(int) asm("fileio_lock");
+extern void func_0030a300_0ab88(void) asm("fileio_unlock");
+extern int func_00309d60_0ab88(void *, int, int, void *, int, void *, int, void *, void *, int) asm("fileio_call_rpc_retry");
 int sceClose(int fd)
 {
     SemaParam_0ab88 sp;
@@ -328,14 +328,14 @@ extern char D_01e37ec0_0ad00[] asm("D_01e37ec0");
 extern int D_00366164_0ad00 asm("D_00366164");
 extern int D_00366174_0ad00 asm("D_00366174");
 extern int D_003660e0_0ad00[] asm("D_003660e0");
-extern int func_0030a2d0_0ad00(int) asm("func_0030a2d0");
-extern int func_0030a300_0ad00(void) asm("func_0030a300");
+extern int func_0030a2d0_0ad00(int) asm("fileio_lock");
+extern int func_0030a300_0ad00(void) asm("fileio_unlock");
 extern int func_00305620_0ad00(SemaParam_0ad00 *) asm("func_00305620");
 extern int func_00305630_0ad00(int) asm("func_00305630");
 extern int func_00305640_0ad00(int) asm("func_00305640");
 extern int func_00305660_0ad00(int) asm("func_00305660");
-extern FdEnt_0ad00 *func_00309e50_0ad00(int) asm("func_00309e50");
-extern int func_00309d60_0ad00(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
+extern FdEnt_0ad00 *func_00309e50_0ad00(int) asm("iob_get");
+extern int func_00309d60_0ad00(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 int sceLseek(int fd, int off, int whence)
 {
     LsPk_0ad00 *q = &D_01e37280_0ad00;
@@ -406,15 +406,15 @@ extern char D_01e38980_0af40[] asm("D_01e38980");
 extern int D_00366164_0af40 asm("D_00366164");
 extern int D_00366174_0af40 asm("D_00366174");
 extern int D_003660e0_0af40[32] asm("D_003660e0");
-extern FdEnt_0af40 *func_00309e50_0af40(int) asm("func_00309e50");
-extern int func_0030a2d0_0af40(int) asm("func_0030a2d0");
-extern void func_0030a300_0af40(void) asm("func_0030a300");
+extern FdEnt_0af40 *func_00309e50_0af40(int) asm("iob_get");
+extern int func_0030a2d0_0af40(int) asm("fileio_lock");
+extern void func_0030a300_0af40(void) asm("fileio_unlock");
 extern int func_00305620_0af40(SemaParam_0af40 *) asm("func_00305620");
 extern int func_00305630_0af40(int) asm("func_00305630");
 extern int func_00305640_0af40(int) asm("func_00305640");
 extern int func_00305660_0af40(int) asm("func_00305660");
-extern void func_00308a80_0af40(void *, int) asm("func_00308a80");
-extern int func_00309d60_0af40(void *, int, int, void *, int, void *, int, void *, void *, int) asm("func_00309d60");
+extern void func_00308a80_0af40(void *, int) asm("sceSifWriteBackDCache");
+extern int func_00309d60_0af40(void *, int, int, void *, int, void *, int, void *, void *, int) asm("fileio_call_rpc_retry");
 int sceRead(int fd, void *buf, int len)
 {
     SemaParam_0af40 sp;
@@ -492,15 +492,15 @@ extern char D_01e38980_0b1b0[] asm("D_01e38980");
 extern int D_00366164_0b1b0 asm("D_00366164");
 extern int D_00366174_0b1b0 asm("D_00366174");
 extern int D_003660e0_0b1b0[32] asm("D_003660e0");
-extern FdEnt_0b1b0 *func_00309e50_0b1b0(int) asm("func_00309e50");
-extern int func_0030a2d0_0b1b0(int) asm("func_0030a2d0");
-extern void func_0030a300_0b1b0(void) asm("func_0030a300");
+extern FdEnt_0b1b0 *func_00309e50_0b1b0(int) asm("iob_get");
+extern int func_0030a2d0_0b1b0(int) asm("fileio_lock");
+extern void func_0030a300_0b1b0(void) asm("fileio_unlock");
 extern int func_00305620_0b1b0(SemaParam_0b1b0 *) asm("func_00305620");
 extern int func_00305630_0b1b0(int) asm("func_00305630");
 extern int func_00305640_0b1b0(int) asm("func_00305640");
 extern int func_00305660_0b1b0(int) asm("func_00305660");
-extern void func_00308a80_0b1b0(void *, int) asm("func_00308a80");
-extern int func_00309d60_0b1b0(void *, int, int, void *, int, void *, int, void *, void *, int) asm("func_00309d60");
+extern void func_00308a80_0b1b0(void *, int) asm("sceSifWriteBackDCache");
+extern int func_00309d60_0b1b0(void *, int, int, void *, int, void *, int, void *, void *, int) asm("fileio_call_rpc_retry");
 int sceWrite(int fd, void *buf, int len)
 {
     SemaParam_0b1b0 sp;
@@ -592,16 +592,16 @@ extern char D_01e38980_0b470[] asm("D_01e38980");
 extern int D_00366164_0b470 asm("D_00366164");
 extern int D_00366174_0b470 asm("D_00366174");
 extern int D_003660e0_0b470[32] asm("D_003660e0");
-extern FdEnt_0b470 *func_00309e50_0b470(int) asm("func_00309e50");
-extern int func_0030a2d0_0b470(int) asm("func_0030a2d0");
-extern void func_0030a300_0b470(void) asm("func_0030a300");
-extern int func_0030a3f8_0b470(void) asm("func_0030a3f8");
+extern FdEnt_0b470 *func_00309e50_0b470(int) asm("iob_get");
+extern int func_0030a2d0_0b470(int) asm("fileio_lock");
+extern void func_0030a300_0b470(void) asm("fileio_unlock");
+extern int func_0030a3f8_0b470(void) asm("fileio_init");
 extern int func_00305620_0b470(SemaParam_0b470 *) asm("func_00305620");
 extern int func_00305630_0b470(int) asm("func_00305630");
 extern int func_00305640_0b470(int) asm("func_00305640");
 extern int func_00305660_0b470(int) asm("func_00305660");
-extern void func_00308a80_0b470(void *, int) asm("func_00308a80");
-extern int func_00309d60_0b470(void *, int, int, void *, int, void *, int, void *, void *, int) asm("func_00309d60");
+extern void func_00308a80_0b470(void *, int) asm("sceSifWriteBackDCache");
+extern int func_00309d60_0b470(void *, int, int, void *, int, void *, int, void *, void *, int) asm("fileio_call_rpc_retry");
 int sceIoctl(int fd, int req, void *arg)
 {
     IoctlPk_0b470 *p = &D_01e37280_0b470;
@@ -685,16 +685,16 @@ extern SymPk_0b7f8 D_01e37280_0b7f8 asm("D_01e37280");
 extern char D_01e38980_0b7f8[] asm("D_01e38980");
 extern char D_01e37ec0_0b7f8[] asm("D_01e37ec0");
 extern int D_00366164_0b7f8 asm("D_00366164");
-extern int func_0030a2d0_0b7f8(int) asm("func_0030a2d0");
-extern int func_0030a300_0b7f8(void) asm("func_0030a300");
-extern int func_0030a3f8_0b7f8(void) asm("func_0030a3f8");
+extern int func_0030a2d0_0b7f8(int) asm("fileio_lock");
+extern int func_0030a300_0b7f8(void) asm("fileio_unlock");
+extern int func_0030a3f8_0b7f8(void) asm("fileio_init");
 extern int func_00305620_0b7f8(SemaParam_0b7f8 *) asm("func_00305620");
 extern int func_00305630_0b7f8(int) asm("func_00305630");
 extern int func_00305660_0b7f8(int) asm("func_00305660");
-extern void func_00308a80_0b7f8(void *, int) asm("func_00308a80");
+extern void func_00308a80_0b7f8(void *, int) asm("sceSifWriteBackDCache");
 extern void *memcpy_0b7f8(void *, const void *, int) asm("memcpy");
-extern Fdd_0b7f8 *func_00309e50_0b7f8(int) asm("func_00309e50");
-extern int func_00309d60_0b7f8(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
+extern Fdd_0b7f8 *func_00309e50_0b7f8(int) asm("iob_get");
+extern int func_00309d60_0b7f8(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 int sceIoctl2(int fd, int req, void *arg, unsigned int arglen, void *buf, unsigned int buflen)
 {
     IoPk_0b7f8 *p = (IoPk_0b7f8 *)&D_01e37280_0b7f8;
@@ -753,13 +753,13 @@ extern OpenPk_0b9e0 D_01e37280_0b9e0 asm("D_01e37280");
 extern char D_01e38980_0b9e0[] asm("D_01e38980");
 extern char D_01e37ec0_0b9e0[] asm("D_01e37ec0");
 extern int D_00366164_0b9e0 asm("D_00366164");
-extern int func_0030a2d0_0b9e0(int) asm("func_0030a2d0");
-extern int func_0030a300_0b9e0(void) asm("func_0030a300");
-extern int func_0030a3f8_0b9e0(void) asm("func_0030a3f8");
+extern int func_0030a2d0_0b9e0(int) asm("fileio_lock");
+extern int func_0030a300_0b9e0(void) asm("fileio_unlock");
+extern int func_0030a3f8_0b9e0(void) asm("fileio_init");
 extern int func_00305620_0b9e0(SemaParam_0b9e0 *) asm("func_00305620");
 extern int func_00305630_0b9e0(int) asm("func_00305630");
 extern int func_00305660_0b9e0(int) asm("func_00305660");
-extern int func_00309d60_0b9e0(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
+extern int func_00309d60_0b9e0(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 typedef struct { int sema; int *res; int rsize; char name[1024]; } NamePk_0b9e0;
 int u_call4_0030b9e0(const char *name, int fno) asm("_Z16u_call4_0030b9e0jjjj");
 int u_call4_0030b9e0(const char *name, int fno)
@@ -801,9 +801,9 @@ int u_call4_0030b9e0(const char *name, int fno)
     return res;
 }
 
-/* 0030bb90 func_0030bb90 (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
+/* 0030bb90 sceRemove (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
 extern int u_call4_0030b9e0_0bb90(const char *name, int fno) asm("_Z16u_call4_0030b9e0jjjj");
-int func_0030bb90(const char *name)
+int sceRemove(const char *name)
 {
     return u_call4_0030b9e0_0bb90(name, 6);
 }
@@ -815,13 +815,13 @@ extern OpenPk_0bbb0 D_01e37280_0bbb0 asm("D_01e37280");
 extern char D_01e38980_0bbb0[] asm("D_01e38980");
 extern char D_01e37ec0_0bbb0[] asm("D_01e37ec0");
 extern int D_00366164_0bbb0 asm("D_00366164");
-extern int func_0030a2d0_0bbb0(int) asm("func_0030a2d0");
-extern int func_0030a300_0bbb0(void) asm("func_0030a300");
-extern int func_0030a3f8_0bbb0(void) asm("func_0030a3f8");
+extern int func_0030a2d0_0bbb0(int) asm("fileio_lock");
+extern int func_0030a300_0bbb0(void) asm("fileio_unlock");
+extern int func_0030a3f8_0bbb0(void) asm("fileio_init");
 extern int func_00305620_0bbb0(SemaParam_0bbb0 *) asm("func_00305620");
 extern int func_00305630_0bbb0(int) asm("func_00305630");
 extern int func_00305660_0bbb0(int) asm("func_00305660");
-extern int func_00309d60_0bbb0(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
+extern int func_00309d60_0bbb0(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 typedef struct { int sema; int *res; int rsize; int mode; char name[1024]; } ModePk2_0bbb0;
 int sceMkdir(const char *name, int mode)
 {
@@ -863,9 +863,9 @@ int sceMkdir(const char *name, int mode)
     return res;
 }
 
-/* 0030bd68 func_0030bd68 (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
+/* 0030bd68 sceRmdir (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
 extern int u_call4_0030b9e0_0bd68(const char *name, int fno) asm("_Z16u_call4_0030b9e0jjjj");
-int func_0030bd68(const char *name)
+int sceRmdir(const char *name)
 {
     return u_call4_0030b9e0_0bd68(name, 8);
 }
@@ -880,14 +880,14 @@ extern StdioPk_0bd88 D_01e37280_0bd88 asm("D_01e37280");
 extern char D_01e37ec0_0bd88[] asm("D_01e37ec0");
 extern char D_01e38980_0bd88[] asm("D_01e38980");
 extern int D_00366164_0bd88 asm("D_00366164");
-extern int func_0030a2d0_0bd88(int) asm("func_0030a2d0");
-extern void func_0030a300_0bd88(void) asm("func_0030a300");
-extern int func_0030a3f8_0bd88(void) asm("func_0030a3f8");
+extern int func_0030a2d0_0bd88(int) asm("fileio_lock");
+extern void func_0030a300_0bd88(void) asm("fileio_unlock");
+extern int func_0030a3f8_0bd88(void) asm("fileio_init");
 extern int func_00305620_0bd88(SemaParam_0bd88 *) asm("func_00305620");
 extern int func_00305630_0bd88(int) asm("func_00305630");
 extern int func_00305660_0bd88(int) asm("func_00305660");
-extern void func_00308a80_0bd88(void *, int) asm("func_00308a80");
-extern int func_00309d60_0bd88(void *, int, int, void *, int, void *, int, void *, void *, int) asm("func_00309d60");
+extern void func_00308a80_0bd88(void *, int) asm("sceSifWriteBackDCache");
+extern int func_00309d60_0bd88(void *, int, int, void *, int, void *, int, void *, void *, int) asm("fileio_call_rpc_retry");
 int sceFormat(const char *name, const char *name2, const char *arg, int arglen)
 {
     DevPk_0bd88 *p = &D_01e37280_0bd88.dev;
@@ -948,14 +948,14 @@ typedef struct { int sema; int *ret; int size; int arg; } AddDrvSend_0c008;
 extern int func_00305620_0c008(SemaParam_0c008 *) asm("func_00305620");
 extern int func_00305630_0c008(int) asm("func_00305630");
 extern int func_00305660_0c008(int) asm("func_00305660");
-extern int func_0030a2d0_0c008(int) asm("func_0030a2d0");
-extern void func_0030a300_0c008(void) asm("func_0030a300");
-extern void func_0030a3f8_0c008(void) asm("func_0030a3f8");
+extern int func_0030a2d0_0c008(int) asm("fileio_lock");
+extern void func_0030a300_0c008(void) asm("fileio_unlock");
+extern void func_0030a3f8_0c008(void) asm("fileio_init");
 extern int D_00366164_0c008 asm("D_00366164");
 extern AddDrvSend_0c008 D_01e37280_0c008 asm("D_01e37280");
 extern int D_01e37ec0_0c008 asm("D_01e37ec0");
 extern char D_01e38980_0c008[] asm("D_01e38980");
-extern int func_00309d60_0c008(void *cd, unsigned int fno, unsigned int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int x) asm("func_00309d60");
+extern int func_00309d60_0c008(void *cd, unsigned int fno, unsigned int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int x) asm("fileio_call_rpc_retry");
 int sceAddDrv(int arg)
 {
     SemaParam_0c008 p;
@@ -990,26 +990,26 @@ int sceAddDrv(int arg)
     return ret;
 }
 
-/* 0030c138 func_0030c138 (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
+/* 0030c138 sceDelDrv (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
 extern int u_call4_0030b9e0_0c138(const char *name, int fno) asm("_Z16u_call4_0030b9e0jjjj");
-int func_0030c138(const char *name)
+int sceDelDrv(const char *name)
 {
     return u_call4_0030b9e0_0c138(name, 16);
 }
 
-/* 0030c158 func_0030c158 (was src/sdk/sdk_w3759.c) */
+/* 0030c158 sceDopen (was src/sdk/sdk_w3759.c) */
 typedef struct { int x0, x4, x8, xc; } E_0c158;
 extern E_0c158 D_01e38780_0c158[] asm("D_01e38780");
 extern int D_00366164_0c158 asm("D_00366164");
 extern int D_00366170_0c158 asm("D_00366170");
-extern int func_0030a2d0_0c158(int) asm("func_0030a2d0");
-extern void func_0030a3f8_0c158(void) asm("func_0030a3f8");
-extern void func_0030a300_0c158(void) asm("func_0030a300");
-extern E_0c158 *func_00309cd8_0c158(void) asm("func_00309cd8");
+extern int func_0030a2d0_0c158(int) asm("fileio_lock");
+extern void func_0030a3f8_0c158(void) asm("fileio_init");
+extern void func_0030a300_0c158(void) asm("fileio_unlock");
+extern E_0c158 *func_00309cd8_0c158(void) asm("iob_alloc");
 extern int func_0030b9e0_0c158(int, int) asm("func_0030b9e0");
 extern int func_00305660_0c158(int) asm("func_00305660");
 extern int func_00305640_0c158(int) asm("func_00305640");
-int func_0030c158(int a)
+int sceDopen(int a)
 {
     int r;
     E_0c158 *p;
@@ -1045,10 +1045,10 @@ extern int D_00366164_0c220 asm("D_00366164");
 extern Req10_0c220 D_01e37280_0c220 asm("D_01e37280");
 extern char D_01e37ec0_0c220[] asm("D_01e37ec0");
 extern char D_01e38980_0c220[] asm("D_01e38980");
-extern FdEnt_0c220 *func_00309e50_0c220(int) asm("func_00309e50");
-extern int func_0030a2d0_0c220(int) asm("func_0030a2d0");
-extern void func_0030a300_0c220(void) asm("func_0030a300");
-extern int func_00309d60_0c220(void *, int, int, void *, int, void *, int, void *, void *, int) asm("func_00309d60");
+extern FdEnt_0c220 *func_00309e50_0c220(int) asm("iob_get");
+extern int func_0030a2d0_0c220(int) asm("fileio_lock");
+extern void func_0030a300_0c220(void) asm("fileio_unlock");
+extern int func_00309d60_0c220(void *, int, int, void *, int, void *, int, void *, void *, int) asm("fileio_call_rpc_retry");
 int sceDclose(int fd)
 {
     SemaParam_0c220 sp;
@@ -1093,15 +1093,15 @@ typedef struct { int count; int max_count; int init_count; int wait_threads; uns
 extern int func_00305630_0c388(int) asm("func_00305630");
 extern int func_00305660_0c388(int) asm("func_00305660");
 extern int func_00305620_0c388(SemaParam_0c388 *) asm("func_00305620");
-extern int func_0030a2d0_0c388(int) asm("func_0030a2d0");
-extern void func_0030a300_0c388(void) asm("func_0030a300");
-extern int func_00309d60_0c388(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
+extern int func_0030a2d0_0c388(int) asm("fileio_lock");
+extern void func_0030a300_0c388(void) asm("fileio_unlock");
+extern int func_00309d60_0c388(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 extern int D_00366164_0c388 asm("D_00366164");
 extern int D_01e37280_0c388[] asm("D_01e37280");
 extern char D_01e37ec0_0c388[] asm("D_01e37ec0");
 extern char D_01e38980_0c388[] asm("D_01e38980");
 typedef struct { int fd; int valid; } FioFile_0c388;
-extern FioFile_0c388 *func_00309e50_0c388(int) asm("func_00309e50");
+extern FioFile_0c388 *func_00309e50_0c388(int) asm("iob_get");
 int sceDread(int fd, void *buf)
 {
     SemaParam_0c388 sp;
@@ -1149,13 +1149,13 @@ extern OpenPk_0c4e0 D_01e37280_0c4e0 asm("D_01e37280");
 extern char D_01e38980_0c4e0[] asm("D_01e38980");
 extern char D_01e37ec0_0c4e0[] asm("D_01e37ec0");
 extern int D_00366164_0c4e0 asm("D_00366164");
-extern int func_0030a2d0_0c4e0(int) asm("func_0030a2d0");
-extern int func_0030a300_0c4e0(void) asm("func_0030a300");
-extern int func_0030a3f8_0c4e0(void) asm("func_0030a3f8");
+extern int func_0030a2d0_0c4e0(int) asm("fileio_lock");
+extern int func_0030a300_0c4e0(void) asm("fileio_unlock");
+extern int func_0030a3f8_0c4e0(void) asm("fileio_init");
 extern int func_00305620_0c4e0(SemaParam_0c4e0 *) asm("func_00305620");
 extern int func_00305630_0c4e0(int) asm("func_00305630");
 extern int func_00305660_0c4e0(int) asm("func_00305660");
-extern int func_00309d60_0c4e0(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
+extern int func_00309d60_0c4e0(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 typedef struct { int sema; int *res; int rsize; int mode; unsigned char name[1024]; } ModePk_0c4e0;
 int sceGetstat(const unsigned char *name, int mode)
 {
@@ -1204,14 +1204,14 @@ extern SymPk_0c698 D_01e37280_0c698 asm("D_01e37280");
 extern char D_01e38980_0c698[] asm("D_01e38980");
 extern char D_01e37ec0_0c698[] asm("D_01e37ec0");
 extern int D_00366164_0c698 asm("D_00366164");
-extern int func_0030a2d0_0c698(int) asm("func_0030a2d0");
-extern int func_0030a300_0c698(void) asm("func_0030a300");
-extern int func_0030a3f8_0c698(void) asm("func_0030a3f8");
+extern int func_0030a2d0_0c698(int) asm("fileio_lock");
+extern int func_0030a300_0c698(void) asm("fileio_unlock");
+extern int func_0030a3f8_0c698(void) asm("fileio_init");
 extern int func_00305620_0c698(SemaParam_0c698 *) asm("func_00305620");
 extern int func_00305630_0c698(int) asm("func_00305630");
 extern int func_00305660_0c698(int) asm("func_00305660");
-extern void func_00308a80_0c698(void *, int) asm("func_00308a80");
-extern int func_00309d60_0c698(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
+extern void func_00308a80_0c698(void *, int) asm("sceSifWriteBackDCache");
+extern int func_00309d60_0c698(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 typedef struct { unsigned int w[16]; } Stat64_0c698;
 typedef struct { int sema; int *res; int rsize; int cbit; Stat64_0c698 st; unsigned char name[1024]; } ChPk_0c698;
 int sceChstat(const unsigned char *name, Stat64_0c698 *st, int cbit)
@@ -1263,14 +1263,14 @@ extern SymPk_0c8e8 D_01e37280_0c8e8 asm("D_01e37280");
 extern char D_01e38980_0c8e8[] asm("D_01e38980");
 extern char D_01e37ec0_0c8e8[] asm("D_01e37ec0");
 extern int D_00366164_0c8e8 asm("D_00366164");
-extern int func_0030a2d0_0c8e8(int) asm("func_0030a2d0");
-extern int func_0030a300_0c8e8(void) asm("func_0030a300");
-extern int func_0030a3f8_0c8e8(void) asm("func_0030a3f8");
+extern int func_0030a2d0_0c8e8(int) asm("fileio_lock");
+extern int func_0030a300_0c8e8(void) asm("fileio_unlock");
+extern int func_0030a3f8_0c8e8(void) asm("fileio_init");
 extern int func_00305620_0c8e8(SemaParam_0c8e8 *) asm("func_00305620");
 extern int func_00305630_0c8e8(int) asm("func_00305630");
 extern int func_00305660_0c8e8(int) asm("func_00305660");
-extern void func_00308a80_0c8e8(void *, int) asm("func_00308a80");
-extern int func_00309d60_0c8e8(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
+extern void func_00308a80_0c8e8(void *, int) asm("sceSifWriteBackDCache");
+extern int func_00309d60_0c8e8(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 int sceRename(const char *a, const char *b)
 {
     SymPk_0c8e8 *p = &D_01e37280_0c8e8;
@@ -1314,9 +1314,9 @@ int sceRename(const char *a, const char *b)
     return res;
 }
 
-/* 0030caf0 func_0030caf0 (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
+/* 0030caf0 sceChdir (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
 extern int u_call4_0030b9e0_0caf0(const char *name, int fno) asm("_Z16u_call4_0030b9e0jjjj");
-int func_0030caf0(const char *name)
+int sceChdir(const char *name)
 {
     return u_call4_0030b9e0_0caf0(name, 18);
 }
@@ -1328,13 +1328,13 @@ extern OpenPk_0cb10 D_01e37280_0cb10 asm("D_01e37280");
 extern char D_01e38980_0cb10[] asm("D_01e38980");
 extern char D_01e37ec0_0cb10[] asm("D_01e37ec0");
 extern int D_00366164_0cb10 asm("D_00366164");
-extern int func_0030a2d0_0cb10(int) asm("func_0030a2d0");
-extern int func_0030a300_0cb10(void) asm("func_0030a300");
-extern int func_0030a3f8_0cb10(void) asm("func_0030a3f8");
+extern int func_0030a2d0_0cb10(int) asm("fileio_lock");
+extern int func_0030a300_0cb10(void) asm("fileio_unlock");
+extern int func_0030a3f8_0cb10(void) asm("fileio_init");
 extern int func_00305620_0cb10(SemaParam_0cb10 *) asm("func_00305620");
 extern int func_00305630_0cb10(int) asm("func_00305630");
 extern int func_00305660_0cb10(int) asm("func_00305660");
-extern int func_00309d60_0cb10(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
+extern int func_00309d60_0cb10(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 int sceSync(const char *name, int mode)
 {
     OpenPk_0cb10 *p = &D_01e37280_0cb10;
@@ -1383,14 +1383,14 @@ extern StdioPk_0ccc0 D_01e37280_0ccc0 asm("D_01e37280");
 extern char D_01e37ec0_0ccc0[] asm("D_01e37ec0");
 extern char D_01e38980_0ccc0[] asm("D_01e38980");
 extern int D_00366164_0ccc0 asm("D_00366164");
-extern int func_0030a2d0_0ccc0(int) asm("func_0030a2d0");
-extern void func_0030a300_0ccc0(void) asm("func_0030a300");
-extern int func_0030a3f8_0ccc0(void) asm("func_0030a3f8");
+extern int func_0030a2d0_0ccc0(int) asm("fileio_lock");
+extern void func_0030a300_0ccc0(void) asm("fileio_unlock");
+extern int func_0030a3f8_0ccc0(void) asm("fileio_init");
 extern int func_00305620_0ccc0(SemaParam_0ccc0 *) asm("func_00305620");
 extern int func_00305630_0ccc0(int) asm("func_00305630");
 extern int func_00305660_0ccc0(int) asm("func_00305660");
-extern void func_00308a80_0ccc0(void *, int) asm("func_00308a80");
-extern int func_00309d60_0ccc0(void *, int, int, void *, int, void *, int, void *, void *, int) asm("func_00309d60");
+extern void func_00308a80_0ccc0(void *, int) asm("sceSifWriteBackDCache");
+extern int func_00309d60_0ccc0(void *, int, int, void *, int, void *, int, void *, void *, int) asm("fileio_call_rpc_retry");
 int sceMount(const char *name, const char *name2, int flag, const char *arg, int arglen)
 {
     MntPk_0ccc0 *p = &D_01e37280_0ccc0.mnt;
@@ -1442,9 +1442,9 @@ int sceMount(const char *name, const char *name2, int flag, const char *arg, int
     return res;
 }
 
-/* 0030cf40 func_0030cf40 (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
+/* 0030cf40 sceUmount (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
 extern int u_call4_0030b9e0_0cf40(const char *name, int fno) asm("_Z16u_call4_0030b9e0jjjj");
-int func_0030cf40(const char *name)
+int sceUmount(const char *name)
 {
     return u_call4_0030b9e0_0cf40(name, 21);
 }
@@ -1462,14 +1462,14 @@ extern char D_01e37ec0_0cf60[] asm("D_01e37ec0");
 extern int D_00366164_0cf60 asm("D_00366164");
 extern int D_00366174_0cf60 asm("D_00366174");
 extern int D_003660e0_0cf60[] asm("D_003660e0");
-extern int func_0030a2d0_0cf60(int) asm("func_0030a2d0");
-extern int func_0030a300_0cf60(void) asm("func_0030a300");
+extern int func_0030a2d0_0cf60(int) asm("fileio_lock");
+extern int func_0030a300_0cf60(void) asm("fileio_unlock");
 extern int func_00305620_0cf60(SemaParam_0cf60 *) asm("func_00305620");
 extern int func_00305630_0cf60(int) asm("func_00305630");
 extern int func_00305640_0cf60(int) asm("func_00305640");
 extern int func_00305660_0cf60(int) asm("func_00305660");
-extern FdEnt_0cf60 *func_00309e50_0cf60(int) asm("func_00309e50");
-extern int func_00309d60_0cf60(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
+extern FdEnt_0cf60 *func_00309e50_0cf60(int) asm("iob_get");
+extern int func_00309d60_0cf60(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 s64_0cf60 sceLseek64(int fd, s64_0cf60 off, int whence)
 {
     Ls64Pk_0cf60 *q = (Ls64Pk_0cf60 *)&D_01e37280_0cf60;
@@ -1539,14 +1539,14 @@ extern StdioPk_0d1a0 D_01e37280_0d1a0 asm("D_01e37280");
 extern char D_01e37ec0_0d1a0[] asm("D_01e37ec0");
 extern char D_01e38980_0d1a0[] asm("D_01e38980");
 extern int D_00366164_0d1a0 asm("D_00366164");
-extern int func_0030a2d0_0d1a0(int) asm("func_0030a2d0");
-extern void func_0030a300_0d1a0(void) asm("func_0030a300");
-extern int func_0030a3f8_0d1a0(void) asm("func_0030a3f8");
+extern int func_0030a2d0_0d1a0(int) asm("fileio_lock");
+extern void func_0030a300_0d1a0(void) asm("fileio_unlock");
+extern int func_0030a3f8_0d1a0(void) asm("fileio_init");
 extern int func_00305620_0d1a0(SemaParam_0d1a0 *) asm("func_00305620");
 extern int func_00305630_0d1a0(int) asm("func_00305630");
 extern int func_00305660_0d1a0(int) asm("func_00305660");
-extern void func_00308a80_0d1a0(void *, int) asm("func_00308a80");
-extern int func_00309d60_0d1a0(void *, int, int, void *, int, void *, int, void *, void *, int) asm("func_00309d60");
+extern void func_00308a80_0d1a0(void *, int) asm("sceSifWriteBackDCache");
+extern int func_00309d60_0d1a0(void *, int, int, void *, int, void *, int, void *, void *, int) asm("fileio_call_rpc_retry");
 int sceDevctl(const char *name, int cmd, void *arg, unsigned int arglen, void *buf, unsigned int buflen)
 {
     DctlPk_0d1a0 *p = &D_01e37280_0d1a0.dctl;
@@ -1618,13 +1618,13 @@ extern SymPk_0d448 D_01e37280_0d448 asm("D_01e37280");
 extern char D_01e38980_0d448[] asm("D_01e38980");
 extern char D_01e37ec0_0d448[] asm("D_01e37ec0");
 extern int D_00366164_0d448 asm("D_00366164");
-extern int func_0030a2d0_0d448(int) asm("func_0030a2d0");
-extern int func_0030a300_0d448(void) asm("func_0030a300");
-extern int func_0030a3f8_0d448(void) asm("func_0030a3f8");
+extern int func_0030a2d0_0d448(int) asm("fileio_lock");
+extern int func_0030a300_0d448(void) asm("fileio_unlock");
+extern int func_0030a3f8_0d448(void) asm("fileio_init");
 extern int func_00305620_0d448(SemaParam_0d448 *) asm("func_00305620");
 extern int func_00305630_0d448(int) asm("func_00305630");
 extern int func_00305660_0d448(int) asm("func_00305660");
-extern int func_00309d60_0d448(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
+extern int func_00309d60_0d448(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 int sceSymlink(const char *a, const char *b)
 {
     SymPk_0d448 *p = &D_01e37280_0d448;
@@ -1675,14 +1675,14 @@ extern SymPk_0d640 D_01e37280_0d640 asm("D_01e37280");
 extern char D_01e38980_0d640[] asm("D_01e38980");
 extern char D_01e37ec0_0d640[] asm("D_01e37ec0");
 extern int D_00366164_0d640 asm("D_00366164");
-extern int func_0030a2d0_0d640(int) asm("func_0030a2d0");
-extern int func_0030a300_0d640(void) asm("func_0030a300");
-extern int func_0030a3f8_0d640(void) asm("func_0030a3f8");
+extern int func_0030a2d0_0d640(int) asm("fileio_lock");
+extern int func_0030a300_0d640(void) asm("fileio_unlock");
+extern int func_0030a3f8_0d640(void) asm("fileio_init");
 extern int func_00305620_0d640(SemaParam_0d640 *) asm("func_00305620");
 extern int func_00305630_0d640(int) asm("func_00305630");
 extern int func_00305660_0d640(int) asm("func_00305660");
-extern void func_00308a80_0d640(void *, int) asm("func_00308a80");
-extern int func_00309d60_0d640(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("func_00309d60");
+extern void func_00308a80_0d640(void *, int) asm("sceSifWriteBackDCache");
+extern int func_00309d60_0d640(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 int sceReadlink(const char *a, void *buf, unsigned int len)
 {
     RlPk_0d640 *p = (RlPk_0d640 *)&D_01e37280_0d640;

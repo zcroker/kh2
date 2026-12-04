@@ -43,7 +43,7 @@ u32 func_00133d18(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00133d38 (was src/anon/batch_w1784_g.cpp)
 namespace n00133d38 {
-u32* ctarget_002f35e8_w1784(u32) asm("_Z13func_002f35e8j");
+u32* ctarget_002f35e8_w1784(u32) asm("_Z13sceDmaGetChanj");
 // absolute alias: the C definition in sdk_w507.c links elsewhere
 void FlushCache(s32) asm("FlushCache");
 /*TARGET 00133d38*/
@@ -76,7 +76,7 @@ void func_00133de8(void) {
     u32 v0 = func_00133d38();
     D_00347cac = v0;
 
-    func_002f3918(v0, (u32)&D_0032a780);
+    sceDmaSend(v0, (u32)&D_0032a780);
     func_00134030();  // poll_timer_status
 
     D_00347cb4 = 0;
@@ -151,7 +151,7 @@ s32 func_00133d38(void) asm("func_00133d38");
 void func_003058a0(s32) asm("func_003058a0");
 s32 func_00133f60(void) asm("func_00133f60");
 u32 func_001336f8(void*) asm("func_001336f8");
-void func_002f3918(s32, u32) asm("func_002f3918");
+void sceDmaSend(s32, u32) asm("sceDmaSend");
 extern s32 D_00347cac asm("D_00347cac");
 extern volatile u8 D_00347cb4 asm("D_00347cb4");
 extern u8 D_00347c88[] asm("D_00347c88");
@@ -168,7 +168,7 @@ s32 func_00133f80(void) {
     D_00347cb4 = 1;
     s32 r = func_00133f60();
     asm volatile("sync.p");
-    func_002f3918(D_00347cac, func_001336f8(D_00347c88) & 0xcfffffff);
+    sceDmaSend(D_00347cac, func_001336f8(D_00347c88) & 0xcfffffff);
     asm volatile("sync.p");
     return r;
 }

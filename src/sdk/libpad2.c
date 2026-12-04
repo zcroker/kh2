@@ -21,7 +21,7 @@ extern char *strcpy(char *, const char *);
 asm("strcpy = func_002ff2e8");
 extern void func_002fde18(void *, int, int);
 extern void func_00305f18(void *, void *);
-extern int func_003080d0(const char *, ...);
+extern int scePrintf(const char *, ...);
 extern int sceDbcCreateSocket(void *, unsigned int, unsigned int);
 extern int sceDbcDeleteSocket(int);
 extern int sceDbcGetDepNumber(int);
@@ -81,7 +81,7 @@ int func_002f5d18(P1_5d18 *p, unsigned int buf)
     P2_5d18 q;
     int r;
     if (buf & 0x3f) {
-        func_003080d0("libpad2: buffer addr is not 64 byte align. %08x\n", buf);
+        scePrintf("libpad2: buffer addr is not 64 byte align. %08x\n", buf);
         return -1;
     }
     if (p) {

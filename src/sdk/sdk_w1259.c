@@ -2,22 +2,22 @@
 typedef unsigned int u32;
 extern int DIntr(void);
 extern void EIntr(void);
-extern void func_0030f6a0(int);
-extern int func_0030ff08(void);
-extern void func_0030fa10(int);
+extern void SetT2_MODE(int);
+extern int iGetTimerSystemTime(void);
+extern void timer_set_next_compare(int);
 
-int func_0030f900(void);  // 0x0030f900: definition moved into src/sdk/libkernl_0030f688.c
+int StartTimerSystemTime(void);  // 0x0030f900: definition moved into src/sdk/libkernl_0030f688.c
 
-int func_002f3c28(volatile u32 *p);  // 0x002f3c28: definition moved into src/sdk/libdma.c
+int sceDmaPause(volatile u32 *p);  // 0x002f3c28: definition moved into src/sdk/libdma.c
 
 typedef struct L { int f0, f4, f8, fc, f10; struct L *next; } L;
 typedef struct { char pad[0x28]; L *head; } LH;
 extern LH D_01e37200;
-void func_003096f8(L *a, int b);  // 0x003096f8: definition moved into src/sdk/libkernl_003096b8.c
+void sceSifSetRpcQueue(L *a, int b);  // 0x003096f8: definition moved into src/sdk/libkernl_003096b8.c
 
 typedef struct M { char pad[0x38]; struct M *next; } M;
 typedef struct { int a, b; M *head; } MH;
-M* func_00309860(M *a, MH *l);  // 0x00309860: definition moved into src/sdk/libkernl_00309860.c
+M* sceSifRemoveRpc(M *a, MH *l);  // 0x00309860: definition moved into src/sdk/libkernl_00309860.c
 
 typedef struct { short s0; short s2; int f4; int f8; int fc; } P;
 extern P* sceGsGetGParam(void);

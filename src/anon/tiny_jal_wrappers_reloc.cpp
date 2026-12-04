@@ -26,7 +26,7 @@ u32 func_002cfeb0(u32, u32, u32, u32);  // obj_init_field1416_bit800
 u32 func_002d0ea8(u32, u32, u32, u32);
 u32 func_002db4b0(u32, u32, u32, u32);
 u32 func_002f5d18(u32, u32, u32, u32);
-u32 func_003080d0(u32, u32, u32, u32);
+u32 scePrintf(u32, u32, u32, u32);
 
 extern u8 D_0032e020;
 extern u8 D_00347848;

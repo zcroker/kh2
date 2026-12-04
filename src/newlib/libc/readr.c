@@ -3,7 +3,7 @@
  * MIT License. Reentrant system call wrapper, written by Cygnus Support for newlib. */
 #include "newlib.h"
 asm("errno = D_00378ae4");
-asm("read = func_00305c68");
+asm("read = glue_read");
 extern int errno;
 typedef long _ssize_t;
 int read(int, void *, size_t);

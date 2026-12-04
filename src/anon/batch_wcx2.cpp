@@ -147,7 +147,7 @@ extern s32 D_00350c88;
 u8* func_001ae460(u32);
 s32 func_001ae010(u32);
 s32 func_002f79c8(s32);
-s32 func_002f7be8(u32, u32, u32, u8*);
+s32 sceCdRead(u32, u32, u32, u8*);
 void func_001ae620(void);
 void func_001ae650(void);
 void func_001ae678(void);  // to_306698_arg10
@@ -322,8 +322,8 @@ extern u8 D_003511c2;
 extern u8 D_003511c0;
 struct Pkt15 { u64* start; u32 pad; u8* cur; };
 s32 func_001b7fd0(Pkt15*);
-u32 func_002f35e8(s32);
-void func_002f3918(u32, u64*);
+u32 sceDmaGetChan(s32);
+void sceDmaSend(u32, u64*);
 void func_003058a0(s32);
 void sceGsSyncPath(s32, s32);
 static inline u64 Tag15(s32 qwc, s32 irq)
@@ -2841,7 +2841,7 @@ u8* ct_001b9bc8(u8* p);  // 0x001b9bc8: definition moved into src/anon/unit_001b
 // ---- 00304f50
 struct Reent_00304f50 { s32 _errno; };
 extern s32 D_00378ae4;
-s32 func_00305be8(u32, u32, u32);
+s32 glue_write(u32, u32, u32);
 long func_00304f50(Reent_00304f50* ptr, u32 a, u32 b, u32 c);  // 0x00304f50: definition moved into src/newlib/libc/writer.c
 
 } // extern "C"

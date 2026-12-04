@@ -5,7 +5,7 @@ char* func_002ff2e8(char*, const char*);
 char* func_002feee8(char*, const char*);
 s32 strlen(const char*);  // strlen
 s32 toupper(s32 c);
-s32 func_0030e770(char*, u32, u32);
+s32 sceSifLoadModule(char*, u32, u32);
 void wtarget_00167358(u32 a0, u32 a1, u32 a2, u32) asm("_Z16wtarget_00167358jjjj");
 // 00167358: moved to src/anon/unit_00167358.cpp
 

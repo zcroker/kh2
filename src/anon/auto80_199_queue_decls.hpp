@@ -268,7 +268,7 @@ u32 sceGsSyncPath(...);
 
 u32 func_00133d38(void);
 
-void func_002f3918(u32 a0, u32 a1);
+void sceDmaSend(u32 a0, u32 a1);
 
 void func_00134030(void);
 
@@ -2116,7 +2116,7 @@ void func_001e2298(u32 a0);
 
 void func_001e5970(u32 a0);
 
-void func_002f3bb8(u32 a0, u32 a1, u32 a2);
+void sceDmaSync(u32 a0, u32 a1, u32 a2);
 
 void func_0021ead0(void* a0, u32 a1);
 
@@ -4644,7 +4644,7 @@ s64 __muldi3(s64 a0, s64 a1);
 
 u32 _malloc_r(u32 a0, u32 a1);
 
-s32 func_00305df8(u32 a0, u32 a1);
+s32 glue_kill(u32 a0, u32 a1);
 
 void func_00302c28(u32 a0, u32 a1, u32 a2, u32 a3);
 
@@ -4652,9 +4652,9 @@ void func_00302dd0();
 
 extern u32 D_00378ae4;
 
-s32 func_00305dd8(u32 a0, u32 a1);
+s32 glue_fstat(u32 a0, u32 a1);
 
-s32 func_00305d18(u32 a0, u32 a1, u32 a2);
+s32 glue_lseek(u32 a0, u32 a1, u32 a2);
 
 void func_0030ee18();
 
@@ -4662,9 +4662,9 @@ void func_0030ef58();
 
 void func_0030f548();
 
-void func_0030f6c0(u32);
+void InitTimer(u32);
 
-void func_0030f900();
+void StartTimerSystemTime();
 
 void func_003063f8();
 

@@ -10,7 +10,7 @@ typedef struct { unsigned int src; unsigned int dest; int size; unsigned int att
 typedef struct { unsigned int psize:8; unsigned int dsize:24; unsigned int dest; unsigned int cid; unsigned int opt; } RHdr_0ead0;
 typedef struct { RHdr_0ead0 hdr; int arglen; int mode; char arg[80]; } ResetPkt_0ead0;
 extern ResetPkt_0ead0 D_01e38e80_0ead0 asm("D_01e38e80") __attribute__((aligned(64)));
-extern void func_00308a80_0ead0(void *, int) asm("func_00308a80");
+extern void func_00308a80_0ead0(void *, int) asm("sceSifWriteBackDCache");
 extern int func_003059e0_0ead0(Dma_0ead0 *, int) asm("func_003059e0");
 extern void func_00310f38_0ead0(int, int) asm("func_00310f38");
 extern void func_003058f0_0ead0(void) asm("func_003058f0");
@@ -68,9 +68,9 @@ int func_0030ec50(void)
 }
 
 /* 0030eca0 func_0030eca0 (was src/sdk/sdk_w1330.c) */
-extern void func_003080d0_0eca0(const char *, ...) asm("func_003080d0");
-extern void func_00308b30_0eca0(int) asm("func_00308b30");
-extern void func_00308cd0_0eca0(void) asm("func_00308cd0");
+extern void func_003080d0_0eca0(const char *, ...) asm("scePrintf");
+extern void func_00308b30_0eca0(int) asm("sceSifInitRpc");
+extern void func_00308cd0_0eca0(void) asm("sceSifExitRpc");
 extern int func_0030ead0_0eca0(char *, int) asm("func_0030ead0");
 int func_0030eca0(char *img)
 {

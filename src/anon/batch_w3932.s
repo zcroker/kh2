@@ -235,7 +235,7 @@ sceGsSetDefDispEnv:
 	b	.L002f2418
 	sd	$3,24($19)
 .L002f2410:
-	jal	func_003080d0
+	jal	scePrintf
 	addiu	$4,$4,%lo(D_003762c8+16)
 .L002f2418:
 	sd	$0,32($19)

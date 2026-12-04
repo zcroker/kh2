@@ -151,7 +151,7 @@ f32 sceVu0InnerProduct(void* a, void* b);  // 0x002f3d70: definition moved into 
 void sceVu0ScaleVector(void* d, void* a, f32 s);  // 0x002f3f40: definition moved into src/sdk/libvu0_002f3cd8.s
 
 // Library code: the original compiler allocated v0 for the temporary.
-s32 func_00305dd8(u32 a, u8* p);  // 0x00305dd8: definition moved into src/sdk/glue.c
+s32 glue_fstat(u32 a, u8* p);  // 0x00305dd8: definition moved into src/sdk/glue.c
 
 void iEnableDmac(void);  // 0x003062e0: definition moved into src/sdk/libkernl_00306058.c
 

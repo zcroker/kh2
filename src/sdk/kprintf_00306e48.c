@@ -4,14 +4,14 @@
  * Third-party code notice: rebuilt to match Sony Computer Entertainment's PS2 runtime library code that
  * the game links. It is not covered by this project's MIT License.
  * Linked unit (linked_units.tsv, as=ee-as), kept apart from kprintf.c: here the assembler moves the instruction
- * before a `jr ra` into its delay slot, as in the original (the volatile TX FIFO store in func_00306e48, the
- * second half of the 64-to-32-bit truncation in func_00306f68), while the rest of kprintf.o needs the 2.9
+ * before a `jr ra` into its delay slot, as in the original (the volatile TX FIFO store in sio_putc, the
+ * second half of the 64-to-32-bit truncation in kprintf_double_to_int), while the rest of kprintf.o needs the 2.9
  * toolchain's own assembler (it keeps the nop after c.eq.s). */
 
 extern void func_003111f0(char *);
 
 /* SIO putc: wait while the TX FIFO is full, then write the byte. */
-int func_00306e48(int c)
+int sio_putc(int c)
 {
     while (*(volatile int *)0x1000f130 & 0x8000)
         ;
@@ -21,7 +21,7 @@ int func_00306e48(int c)
 
 int D_003660d4 = 0;
 extern char D_01e35680[];
-void func_00306e80(int c)
+void kprintf_deci2_putc(int c)
 {
     int n = D_003660d4;
     if (n >= 126) {
@@ -41,18 +41,18 @@ void func_00306e80(int c)
     }
 }
 
-void func_00306f30(int c)
+void kprintf_sio_putc(int c)
 {
     if (c == '\n') {
-        func_00306e48('\r');
-        func_00306e48('\n');
+        sio_putc('\r');
+        sio_putc('\n');
     } else
-        func_00306e48(c);
+        sio_putc(c);
 }
 
 /* double bits -> int, clamped to [0, 9999], rounded. */
 typedef unsigned long u64;
-int func_00306f68(u64 a)
+int kprintf_double_to_int(u64 a)
 {
     long e;
     e = (a << 1) >> 53;

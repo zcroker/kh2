@@ -38,7 +38,7 @@ typedef struct { u_long pmode, smode2, dispfb, display, bgcolor; } sceGsDispEnv;
 typedef struct { short s0; short s2; short s4; short mode; int f8; int fc; } sceGsGParam;
 extern sceGsGParam *sceGsGetGParam(void);
 
-extern void func_003080d0(const char *, ...);         /* scePrintf */
+extern void scePrintf(const char *, ...);         /* scePrintf */
 extern void func_00305ab0(void);
 extern long func_00305b40(void);
 extern int func_00305940(void);                       /* GsGetIMR */
@@ -108,7 +108,7 @@ STR8 s_gif[] = "sceGsSyncPath: GIF does not terminate\r\n";
 /* printf(f, *a): the volatile register read ends up in the jal delay slot (moved there by the assembler,
  * see the `as=ee-as` token in notes/linking.md). scePrintf is declared void here: with an int result the
  * address would go to v1 instead of v0. */
-#define PR(f, a) func_003080d0((f), REG(a))
+#define PR(f, a) scePrintf((f), REG(a))
 
 #define DUMP() { \
     PR(s_d1chcr, 0x10009000); \
@@ -122,7 +122,7 @@ STR8 s_gif[] = "sceGsSyncPath: GIF does not terminate\r\n";
     PR(s_vif1stat, 0x10003c00); \
     PR(s_gifstat, 0x10003020); \
 }
-#define ERR(s) { func_003080d0(s); DUMP(); return -1; }
+#define ERR(s) { scePrintf(s); DUMP(); return -1; }
 
 /* 0x2f25a0 */
 int sceGsSyncPath(int mode, unsigned short timeout)
@@ -167,7 +167,7 @@ int sceGsSetDefLoadImage(sceGsLoadImage *lp, short dbp, short dbw, short dpsm, s
     case 20: case 36: case 44: qwc = (w * h) >> 5; break;
     }
     if (qwc > 32767) {
-        func_003080d0("sceGsSetDefLoadImage: too big size\r\n");
+        scePrintf("sceGsSetDefLoadImage: too big size\r\n");
         return 0;
     }
     *(u_long128 *)&lp->giftag0 = 0;
@@ -243,7 +243,7 @@ int sceGsExecLoadImage(sceGsLoadImage *lp, void *src)
     *D2_MADR = ((unsigned int)src & 0x0fffffff) | 0x80000000;
     goto done;
 err:
-    func_003080d0("sceGsExecLoadImage: DMA Ch.2 does not terminate\r\n");
+    scePrintf("sceGsExecLoadImage: DMA Ch.2 does not terminate\r\n");
     return -1;
 els:
     *D2_MADR = (unsigned int)src & 0x0fffffff;

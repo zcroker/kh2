@@ -13,7 +13,7 @@ extern int sceDbcReceiveData(int, VibCmd, int *, u8 *);
 extern int sceDbcSendData2(int, VibCmd, int *, VibPkt *);
 
 /* 0x2f6528 (gap) sceVibGetProfile: reads the actuator profile of a socket, returns its size */
-int func_002f6528(int socket, u8 *profile)
+int sceVibGetProfile(int socket, u8 *profile)
 {
     VibCmd cmd;
     int size;
@@ -29,7 +29,7 @@ int func_002f6528(int socket, u8 *profile)
 }
 
 /* 0x2f65a8 sceVibSetActParam */
-int func_002f65a8(int a, int n1, void *d1, int n2, void *d2)
+int sceVibSetActParam(int a, int n1, void *d1, int n2, void *d2)
 {
     VibPkt p;
     VibCmd t;

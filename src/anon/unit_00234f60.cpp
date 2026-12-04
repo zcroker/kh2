@@ -4,7 +4,7 @@
 // 00234f60 (was src/anon/batch_w1697.cpp)
 namespace n00234f60 {
 /* 00234f60: small state machine (D_0035e374 = step) that sets up a 2-entry table,
-   waits on func_002fc378, then updates the current slot of a [N][4] slot grid
+   waits on sceMcSync, then updates the current slot of a [N][4] slot grid
    from the result code in D_01dae470. */
 struct W1697Slot {
     s32 state;   /* 0x00 */
@@ -27,9 +27,9 @@ extern W1697Slot D_01dae480[][4] asm("D_01dae480");
 extern s32 D_01dae580[2] asm("D_01dae580");
 extern s32 D_01dae588[2] asm("D_01dae588");
 void func_002349e8(void) asm("func_002349e8");
-s32 func_002fbc78(s32) asm("func_002fbc78");
-s32 func_002fc378(s32, s32, s32*) asm("func_002fc378");
-void func_002fc498(s32, s32, s32*, s32*, s32*) asm("func_002fc498");
+s32 sceMcGetSlotMax(s32) asm("sceMcGetSlotMax");
+s32 sceMcSync(s32, s32, s32*) asm("sceMcSync");
+void sceMcGetInfo(s32, s32, s32*, s32*, s32*) asm("sceMcGetInfo");
 /*TARGET 00234f60*/
 void func_00234f60(void) asm("func_00234f60");
 void func_00234f60(void) {
@@ -38,15 +38,15 @@ void func_00234f60(void) {
         s32 i;
         for (i = 0; i < 2; i++) {
             D_01dae580[i] = 1;
-            D_01dae588[i] = func_002fbc78(i);
+            D_01dae588[i] = sceMcGetSlotMax(i);
         }
-        func_002fc498(D_01dae478, D_01dae47c, &D_01dae480[D_01dae478][D_01dae47c].state,
+        sceMcGetInfo(D_01dae478, D_01dae47c, &D_01dae480[D_01dae478][D_01dae47c].state,
                       &D_01dae480[D_01dae478][D_01dae47c].c, &D_01dae480[D_01dae478][D_01dae47c].b);
         D_0035e374++;
         break;
     }
     case 1:
-        if (func_002fc378(1, 0, &D_01dae470)) {
+        if (sceMcSync(1, 0, &D_01dae470)) {
             D_0035e374++;
         }
         break;
@@ -134,29 +134,29 @@ extern s32 D_01dae478 asm("D_01dae478");
 extern s32 D_01dae47c asm("D_01dae47c");
 extern McSlotS D_01dae480[][4] asm("D_01dae480");
 void func_002349e8(void) asm("func_002349e8");
-s32 func_002fc378(s32, s32, s32*) asm("func_002fc378");
-void func_002fc688(s32, s32, s32, s32, s32, s32) asm("func_002fc688");
-void func_002fc9a8(s32, s32) asm("func_002fc9a8");
-void func_002fcf80(s32, s32) asm("func_002fcf80");
-void func_002fc868(s32, s32, s32, s32) asm("func_002fc868");
-void func_002fbe60(s32, s32, s32) asm("func_002fbe60");
-void func_002fca78(s32, s32, s32) asm("func_002fca78");
-void func_002fce28(s32, s32, s32, s32) asm("func_002fce28");
+s32 sceMcSync(s32, s32, s32*) asm("sceMcSync");
+void sceMcGetDir(s32, s32, s32, s32, s32, s32) asm("sceMcGetDir");
+void sceMcFormat(s32, s32) asm("sceMcFormat");
+void sceMcUnformat(s32, s32) asm("sceMcUnformat");
+void sceMcChdir(s32, s32, s32, s32) asm("sceMcChdir");
+void sceMcMkdir(s32, s32, s32) asm("sceMcMkdir");
+void sceMcDelete(s32, s32, s32) asm("sceMcDelete");
+void sceMcRename(s32, s32, s32, s32) asm("sceMcRename");
 struct McResults { void* p; s32 a[12]; };
 extern McResults D_01dae438 asm("D_01dae438");
-void func_002fbd38(s32, s32, s32, s32) asm("func_002fbd38");
-void func_002fc200(s32, s32, s32) asm("func_002fc200");
-void func_002fbe98(s32) asm("func_002fbe98");
-void func_002fc0e8(s32, s32, s32) asm("func_002fc0e8");
+void sceMcOpen(s32, s32, s32, s32) asm("sceMcOpen");
+void sceMcWrite(s32, s32, s32) asm("sceMcWrite");
+void sceMcClose(s32) asm("sceMcClose");
+void sceMcRead(s32, s32, s32) asm("sceMcRead");
 void func_002351f8(void) asm("func_002351f8");
 void func_002351f8(void) {
     switch (D_0035e374) {
     case 0:
-        func_002fc688(D_01dae478, D_01dae47c, D_01dae408, 0, D_01dae418, D_01dae46c);
+        sceMcGetDir(D_01dae478, D_01dae47c, D_01dae408, 0, D_01dae418, D_01dae46c);
         D_0035e374++;
         break;
     case 1:
-        if (func_002fc378(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
         break;
     case 2:
         if (D_01dae470 >= 0) {
@@ -180,11 +180,11 @@ void func_00235398(void) asm("func_00235398");
 void func_00235398(void) {
     switch (D_0035e374) {
     case 0:
-        func_002fc688(D_01dae478, D_01dae47c, D_01dae408, 0, D_01dae418, D_01dae46c);
+        sceMcGetDir(D_01dae478, D_01dae47c, D_01dae408, 0, D_01dae418, D_01dae46c);
         D_0035e374++;
         break;
     case 1:
-        if (func_002fc378(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
         break;
     case 2:
         if (D_01dae470 >= 0) {
@@ -208,11 +208,11 @@ void func_00235528(void) asm("func_00235528");
 void func_00235528(void) {
     switch (D_0035e374) {
     case 0:
-        func_002fc9a8(D_01dae478, D_01dae47c);
+        sceMcFormat(D_01dae478, D_01dae47c);
         D_0035e374++;
         break;
     case 1:
-        if (func_002fc378(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
         break;
     case 2:
         if (D_01dae470 != 0) {
@@ -239,11 +239,11 @@ void func_00235638(void) asm("func_00235638");
 void func_00235638(void) {
     switch (D_0035e374) {
     case 0:
-        func_002fcf80(D_01dae478, D_01dae47c);
+        sceMcUnformat(D_01dae478, D_01dae47c);
         D_0035e374++;
         break;
     case 1:
-        if (func_002fc378(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
         break;
     case 2:
         if (D_01dae470 != 0) {
@@ -270,11 +270,11 @@ void func_00235748(void) asm("func_00235748");
 void func_00235748(void) {
     switch (D_0035e374) {
     case 0:
-        func_002fc868(D_01dae478, D_01dae47c, D_01dae408, 0);
+        sceMcChdir(D_01dae478, D_01dae47c, D_01dae408, 0);
         D_0035e374++;
         break;
     case 1:
-        if (func_002fc378(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
         break;
     case 2:
         switch (D_01dae470) {
@@ -292,11 +292,11 @@ void func_00235850(void) asm("func_00235850");
 void func_00235850(void) {
     switch (D_0035e374) {
     case 0:
-        func_002fbe60(D_01dae478, D_01dae47c, D_01dae408);
+        sceMcMkdir(D_01dae478, D_01dae47c, D_01dae408);
         D_0035e374++;
         break;
     case 1:
-        if (func_002fc378(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
         break;
     case 2:
         switch (D_01dae470) {
@@ -314,12 +314,12 @@ void func_00235958(void) asm("func_00235958");
 void func_00235958(void) {
     switch (D_0035e374) {
     case 0:
-        func_002fbd38(D_01dae478, D_01dae47c, D_01dae408, 515);
+        sceMcOpen(D_01dae478, D_01dae47c, D_01dae408, 515);
         D_0035e374++;
         break;
     case 1:
     case 4:
-        if (func_002fc378(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
         break;
     case 2:
         if (D_01dae470 >= 0) {
@@ -336,7 +336,7 @@ void func_00235958(void) {
         }
         break;
     case 3:
-        func_002fc200(D_01dae474, D_01dae410, D_01dae414);
+        sceMcWrite(D_01dae474, D_01dae410, D_01dae414);
         D_0035e374++;
         break;
     case 5:
@@ -354,11 +354,11 @@ void func_00235958(void) {
         D_0035e374++;
         break;
     case 6:
-        func_002fbe98(D_01dae474);
+        sceMcClose(D_01dae474);
         D_0035e374++;
         break;
     case 7:
-        if (func_002fc378(1, 0, &D_01dae470)) func_002349e8();
+        if (sceMcSync(1, 0, &D_01dae470)) func_002349e8();
         break;
     }
 }
@@ -366,11 +366,11 @@ void func_00235b40(void) asm("func_00235b40");
 void func_00235b40(void) {
     switch (D_0035e374) {
     case 0:
-        func_002fca78(D_01dae478, D_01dae47c, D_01dae408);
+        sceMcDelete(D_01dae478, D_01dae47c, D_01dae408);
         D_0035e374++;
         break;
     case 1:
-        if (func_002fc378(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
         break;
     case 2:
         switch (D_01dae470) {
@@ -389,12 +389,12 @@ void func_00235c50(void) asm("func_00235c50");
 void func_00235c50(void) {
     switch (D_0035e374) {
     case 0:
-        func_002fbd38(D_01dae478, D_01dae47c, D_01dae408, 1);
+        sceMcOpen(D_01dae478, D_01dae47c, D_01dae408, 1);
         D_0035e374++;
         break;
     case 1:
     case 4:
-        if (func_002fc378(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
         break;
     case 2:
         if (D_01dae470 >= 0) {
@@ -411,7 +411,7 @@ void func_00235c50(void) {
         }
         break;
     case 3:
-        func_002fc0e8(D_01dae474, D_01dae410, D_01dae414);
+        sceMcRead(D_01dae474, D_01dae410, D_01dae414);
         D_0035e374++;
         break;
     case 5:
@@ -428,11 +428,11 @@ void func_00235c50(void) {
         D_0035e374++;
         break;
     case 6:
-        func_002fbe98(D_01dae474);
+        sceMcClose(D_01dae474);
         D_0035e374++;
         break;
     case 7:
-        if (func_002fc378(1, 0, &D_01dae470)) func_002349e8();
+        if (sceMcSync(1, 0, &D_01dae470)) func_002349e8();
         break;
     }
 }
@@ -440,12 +440,12 @@ void func_00235e28(void) asm("func_00235e28");
 void func_00235e28(void) {
     switch (D_0035e374) {
     case 0:
-        func_002fbd38(D_01dae478, D_01dae47c, D_01dae408, 2);
+        sceMcOpen(D_01dae478, D_01dae47c, D_01dae408, 2);
         D_0035e374++;
         break;
     case 1:
     case 4:
-        if (func_002fc378(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
         break;
     case 2:
         if (D_01dae470 >= 0) {
@@ -462,7 +462,7 @@ void func_00235e28(void) {
         }
         break;
     case 3:
-        func_002fc200(D_01dae474, D_01dae410, D_01dae414);
+        sceMcWrite(D_01dae474, D_01dae410, D_01dae414);
         D_0035e374++;
         break;
     case 5:
@@ -480,11 +480,11 @@ void func_00235e28(void) {
         D_0035e374++;
         break;
     case 6:
-        func_002fbe98(D_01dae474);
+        sceMcClose(D_01dae474);
         D_0035e374++;
         break;
     case 7:
-        if (func_002fc378(1, 0, &D_01dae470)) func_002349e8();
+        if (sceMcSync(1, 0, &D_01dae470)) func_002349e8();
         break;
     }
 }
@@ -492,11 +492,11 @@ void func_00236010(void) asm("func_00236010");
 void func_00236010(void) {
     switch (D_0035e374) {
     case 0:
-        func_002fce28(D_01dae478, D_01dae47c, D_01dae408, D_01dae40c);
+        sceMcRename(D_01dae478, D_01dae47c, D_01dae408, D_01dae40c);
         D_0035e374++;
         break;
     case 1:
-        if (func_002fc378(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
         break;
     case 2:
         switch (D_01dae470) {

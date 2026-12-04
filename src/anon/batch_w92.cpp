@@ -248,7 +248,7 @@ void wt_001a9ae8(S1a9* self, s32 x, s32 y, u32 z);  // 0x001a9ae8: definition mo
 extern "C" {
 struct S1ae { u32 pos; u32 f4; u8* f8; };
 s32 func_002f79c8(s32);
-s32 func_002f7be8(u32, u32, u8*, void*);
+s32 sceCdRead(u32, u32, u8*, void*);
 void func_001ae678(void);  // to_306698_arg10
 void func_001ae620(void);
 s32 func_002f7dc8(void);

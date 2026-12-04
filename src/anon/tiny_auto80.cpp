@@ -52,11 +52,11 @@ u32 func_00242560(u32, u32, u32, u32);
 u32 func_002c23d8(u32, u32, u32, u32);
 u32 func_002dea80(u32, u32, u32, u32);  // set_vtbl_362d20
 u32 func_002f17e0(u32, u32, u32, u32);
-u32 func_002fbd38(u32, u32, u32, u32);
+u32 sceMcOpen(u32, u32, u32, u32);
 u32 memcpy(u32, u32, u32, u32);
 u32 func_002fee78(u32, u32, u32, u32);
-u32 func_00306e80(u32, u32, u32, u32);
-u32 func_00306f30(u32, u32, u32, u32);
+u32 kprintf_deci2_putc(u32, u32, u32, u32);
+u32 kprintf_sio_putc(u32, u32, u32, u32);
 
 extern u8 D_00362cc8;
 
@@ -845,14 +845,14 @@ u32 func_002efb08(u32, u32, u32, u32);
 u32 func_002f17e0(u32, u32, u32, u32);
 u32 sceGsSyncPath(u32, u32, u32, u32);
 u32 sceGsExecLoadImage(u32, u32, u32, u32);
-u32 func_002f3490(u32, u32, u32, u32);
-u32 func_002f35e8(u32, u32, u32, u32);
-u32 func_002f3918(u32, u32, u32, u32);
+u32 dma_wait_channel_stop(u32, u32, u32, u32);
+u32 sceDmaGetChan(u32, u32, u32, u32);
+u32 sceDmaSend(u32, u32, u32, u32);
 u32 sceVu0CopyVector(u32, u32, u32, u32);  // memcpy16
 u32 func_002f71b0(u32, u32, u32, u32);
 u32 func_002f79c8(u32, u32, u32, u32);
 u32 func_002f7e60(u32, u32, u32, u32);
-u32 func_002fbd38(u32, u32, u32, u32);
+u32 sceMcOpen(u32, u32, u32, u32);
 u32 func_002fd248(u32, u32, u32, u32);
 u32 memcpy(u32, u32, u32, u32);
 u32 func_002fde18(u32, u32, u32, u32);
@@ -872,16 +872,16 @@ u32 func_003058a0(u32, u32, u32, u32);
 u32 func_00305a30(u32, u32, u32, u32);
 u32 func_00305a40(u32, u32, u32, u32);
 u32 DisableDmac(u32, u32, u32, u32);
-u32 func_00306e80(u32, u32, u32, u32);
-u32 func_00306f30(u32, u32, u32, u32);
-u32 func_00308650(u32, u32, u32, u32);
+u32 kprintf_deci2_putc(u32, u32, u32, u32);
+u32 kprintf_sio_putc(u32, u32, u32, u32);
+u32 sceSifExitCmd(u32, u32, u32, u32);
 u32 isceSifSendCmd(u32, u32, u32, u32);
-u32 func_0030a278(u32, u32, u32, u32);
-u32 func_0030e548(u32, u32, u32, u32);
+u32 fileio_init_sema(u32, u32, u32, u32);
+u32 loadfile_load_module(u32, u32, u32, u32);
 u32 func_0030f290(u32, u32, u32, u32);
 u32 func_0030f3a8(u32, u32, u32, u32);
 u32 func_0030f468(u32, u32, u32, u32);
-u32 func_0030f620(u32, u32, u32, u32);
+u32 SetT2(u32, u32, u32, u32);
 u32 func_003114f0(u32, u32, u32, u32);
 u32 func_003155e8(u32, u32, u32, u32);  // set_vtbl_367878
 u32 func_00315768(u32, u32, u32, u32);

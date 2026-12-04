@@ -6,6 +6,6 @@ extern void func_00305660(int);
 extern void func_003054d0(int);
 extern void func_00305550(int);
 extern void func_00305590(int);
-extern void func_00308150(const char *);
+extern void sio_printf(const char *);
 
 void func_00306320(Queue_w3754 *s);  // 0x00306320: definition moved into src/sdk/libkernl_00306058.c

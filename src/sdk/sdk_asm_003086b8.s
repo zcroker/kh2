@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_003086b8,"ax",@progbits
 	.align 2
-	.globl func_003086b8
-	.type func_003086b8, @function
-	.ent func_003086b8
-func_003086b8:
+	.globl sceSifAddCmdHandler
+	.type sceSifAddCmdHandler, @function
+	.ent sceSifAddCmdHandler
+sceSifAddCmdHandler:
 	move	$2,$4
 	bgez	$2,.L003086fc
 	move	$7,$5
@@ -41,5 +41,5 @@ func_003086b8:
 	addu	$3,$3,$2
 	jr	$31
 	sw	$5,8($3)
-	.end func_003086b8
-	.size func_003086b8, 120
+	.end sceSifAddCmdHandler
+	.size sceSifAddCmdHandler, 120

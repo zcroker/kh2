@@ -11,4 +11,4 @@ void func_0030f3a8(void);  // 0x0030f3a8: definition moved into src/sdk/libkernl
 
 void func_00305aa0(void);  // 0x00305aa0: definition moved into src/sdk/libkernl_00305aa0.c
 
-void func_0030a300(void);  // 0x0030a300: definition moved into src/sdk/libkernl_00309860.c
+void fileio_unlock(void);  // 0x0030a300: definition moved into src/sdk/libkernl_00309860.c

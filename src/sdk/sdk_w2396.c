@@ -14,7 +14,7 @@ typedef struct {
     u_long trxdir; long trxdiraddr;
     sceGifTag giftag1;
 } sceGsLoadImage;
-extern int func_003080d0(const char *, ...);
+extern int scePrintf(const char *, ...);
 /* 0x002f28b8 sceGsSetDefLoadImage: definition moved into src/sdk/libgraph2.c */
 
 typedef struct {

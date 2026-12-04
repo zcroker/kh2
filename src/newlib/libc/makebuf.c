@@ -2,7 +2,7 @@
  * Linked unit 0x303808-0x303958. Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. newlib, Copyright (c) 1990 The Regents of the University of California (BSD license). */
 #include "local.h"
-asm("isatty = func_00305dd0");
+asm("isatty = glue_isatty");
 #define BUFSIZ 1024
 #define S_IFMT 0170000
 #define S_IFCHR 0020000

@@ -32,7 +32,7 @@ void func_001c6fa8(void*, void*, void*, void*, void*);
 void func_001a4e30(void*);
 void func_001d2710(void*);
 void sceGsSyncPath(s32, s32);
-u8 func_002f3918(void*, void*);
+u8 sceDmaSend(void*, void*);
 void func_00228918(void*);
 void sceGsExecLoadImage(void*, void*);
 void func_0023c300(void*);

@@ -174,7 +174,7 @@ s32 func_00105ee8(s32) asm("func_00105ee8");
 void YS__FILE__ReadBack(void*, u32, void (*)(void*, s32, void*), void*) asm("YS__FILE__ReadBack");
 void func_001ae4c0(s32, u32, void*) asm("func_001ae4c0");
 void func_001ae590(Info1ad*, s32) asm("func_001ae590");
-void func_002f6698(void (*)()) asm("func_002f6698");
+void sceCdCallback(void (*)()) asm("sceCdCallback");
 void func_002fee78(char*, const char*, s32) asm("func_002fee78");
 extern s32 D_00350c8c asm("D_00350c8c");
 extern s32 D_00350c90 asm("D_00350c90");
@@ -193,7 +193,7 @@ void func_001adcf8(s32 arg0) {
     if (arg0 == -1) {
         s32 sz;
         u32 n;
-        func_002f6698(func_001adc48);
+        sceCdCallback(func_001adc48);
         func_001ae590(&u.info, D_00350c94);
         D_01c6cfb0 = D_01c6cfc0;
         n = (u32)(u.info.size + 0x7ff) >> 11;
@@ -237,7 +237,7 @@ extern u8 D_00350ca0[] asm("D_00350ca0");
 extern u32 D_00350c88 asm("D_00350c88");
 Ent17* func_001ae460(u32) asm("func_001ae460");
 s32 func_002f79c8(s32) asm("func_002f79c8");
-s32 func_002f7be8(u32, s32, u32, u8*) asm("func_002f7be8");
+s32 sceCdRead(u32, s32, u32, u8*) asm("sceCdRead");
 void func_001ae620(void) asm("func_001ae620");
 void func_001ae650(void) asm("func_001ae650");
 void func_001ae678(void) asm("func_001ae678");
@@ -249,7 +249,7 @@ u32 func_001adf00(u32 key, u32 buf) {
     Ent17* e = func_001ae460(key);
     if (!e) return 0;
     for (;;) {
-        if (func_002f79c8(1) != 2 || func_002f7be8(e->id, (e->h6 & 0x3fff) + 1, buf, D_00350ca0) != 1) {
+        if (func_002f79c8(1) != 2 || sceCdRead(e->id, (e->h6 & 0x3fff) + 1, buf, D_00350ca0) != 1) {
             func_001ae678();
             continue;
         }
@@ -307,7 +307,7 @@ extern s32 D_00350c88 asm("D_00350c88");
 u8* func_001ae460(u32) asm("func_001ae460");
 s32 func_001ae010(u32) asm("func_001ae010");
 s32 func_002f79c8(s32) asm("func_002f79c8");
-s32 func_002f7be8(u32, u32, u32, u8*) asm("func_002f7be8");
+s32 sceCdRead(u32, u32, u32, u8*) asm("sceCdRead");
 void func_001ae620(void) asm("func_001ae620");
 void func_001ae650(void) asm("func_001ae650");
 void func_001ae678(void) asm("func_001ae678");
@@ -319,7 +319,7 @@ u32 func_001ae0a0(u32 a0, u32 a1, u32 a2, u16 a3)
     if (!h) return 0;
     u8* tbl = func_001ae010(a0) ? D_00350ca8 : D_00350ca0;
     for (;;) {
-        if (func_002f79c8(1) != 2 || func_002f7be8(*(u32*)(h + 8) + a2, a3, a1, tbl) != 1) {
+        if (func_002f79c8(1) != 2 || sceCdRead(*(u32*)(h + 8) + a2, a3, a1, tbl) != 1) {
             func_001ae678();
         } else {
             func_001ae620();
@@ -485,7 +485,7 @@ void func_001ae4b8(void) {}
 namespace n001ae4c0 {
 void func_001ae4c0(u32, u32, void*) asm("func_001ae4c0");
 s32 func_002f79c8(s32) asm("func_002f79c8");
-s32 func_002f7be8(u32, u32, void*, void*) asm("func_002f7be8");
+s32 sceCdRead(u32, u32, void*, void*) asm("sceCdRead");
 void func_001ae678(void) asm("func_001ae678");
 void func_001ae620(void) asm("func_001ae620");
 s32 func_002f7dc8(void) asm("func_002f7dc8");
@@ -495,7 +495,7 @@ extern s32 D_00350c88 asm("D_00350c88");
 void func_001ae4c0(u32 a, u32 b, void* c) asm("func_001ae4c0");
 void func_001ae4c0(u32 a, u32 b, void* c) {
     for (;;) {
-        if (func_002f79c8(1) != 2 || func_002f7be8(a, b, c, D_00350ca0) != 1) {
+        if (func_002f79c8(1) != 2 || sceCdRead(a, b, c, D_00350ca0) != 1) {
             func_001ae678();
             continue;
         }
@@ -615,7 +615,7 @@ namespace n001ae7d0 {
 inline void* operator new(unsigned int, void* p) { return p; }
 struct S1ae { u32 pos; u32 f4; u8* f8; };
 s32 func_002f79c8(s32) asm("func_002f79c8");
-s32 func_002f7be8(u32, u32, u8*, void*) asm("func_002f7be8");
+s32 sceCdRead(u32, u32, u8*, void*) asm("sceCdRead");
 void func_001ae678(void) asm("func_001ae678");
 void func_001ae620(void) asm("func_001ae620");
 s32 func_002f7dc8(void) asm("func_002f7dc8");
@@ -627,7 +627,7 @@ u32 func_001ae7d0(S1ae* s, u8* buf, u32 size) {
     u32 n = (size + 2047) >> 11;
     u32* sec = (u32*)(s->f8 + 8);
     for (;;) {
-        if (func_002f79c8(1) != 2 || func_002f7be8(*sec, n, buf, &D_00350ca8) != 1) {
+        if (func_002f79c8(1) != 2 || sceCdRead(*sec, n, buf, &D_00350ca8) != 1) {
             func_001ae678();
             continue;
         }
@@ -648,7 +648,7 @@ struct Rd { u32 a; u32 obj; u32 buf; u32 size; u32 e; };
 extern Rd D_00350cb0 asm("D_00350cb0");
 extern u8 D_00350ca8[] asm("D_00350ca8");
 s32 func_002f79c8(s32) asm("func_002f79c8");
-s32 func_002f7be8(u32, u32, u32, u8*) asm("func_002f7be8");
+s32 sceCdRead(u32, u32, u32, u8*) asm("sceCdRead");
 void func_001ae678(void) asm("func_001ae678");
 void func_001ae8d8(u8* p, u32 buf, u32 size, u32 a, u32 e) asm("func_001ae8d8");
 void func_001ae8d8(u8* p, u32 buf, u32 size, u32 a, u32 e)
@@ -661,7 +661,7 @@ void func_001ae8d8(u8* p, u32 buf, u32 size, u32 a, u32 e)
     D_00350cb0.e = e;
     u32 n = (size + 2047) >> 11;
     for (;;) {
-        if (func_002f79c8(1) == 2 && func_002f7be8(*f, n, buf, D_00350ca8) == 1) break;
+        if (func_002f79c8(1) == 2 && sceCdRead(*f, n, buf, D_00350ca8) == 1) break;
         func_001ae678();
     }
 }

@@ -53,8 +53,8 @@ struct C2222b8 { s32 a; N2222b8* n; u8* p; s32 d; s32 c; U2222b8* flag; u64 e; u
 extern "C" {
 s32 func_00220da0(C2222b8*);
 void sceGsSyncPath(s32, s32);
-s32 func_002f35e8(s32);
-void func_002f3918(s32, u8*);
+s32 sceDmaGetChan(s32);
+void sceDmaSend(s32, u8*);
 void func_003058a0(s32);
 void func_002222b8(N2222b8** list, s32 a1, s32 a2, s32 a3, U2222b8* pp, u64 e, u64 f);  // 0x002222b8: definition moved into src/anon/unit_00221e28.cpp
 }

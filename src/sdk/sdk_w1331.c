@@ -1,18 +1,18 @@
 /* libkernl (sifcmd) and misc Sony PS2 Runtime Library 3.0.0 */
 typedef struct { unsigned int src; unsigned int dest; int size; unsigned int attr; } Dma;
 typedef struct { unsigned int size; unsigned int dest; int cid; unsigned int opt; } Hdr;
-extern void func_00308a80(void *, int);
+extern void sceSifWriteBackDCache(void *, int);
 extern int func_003059f0(Dma *, int);
 extern int func_003059e0(Dma *, int);
 extern unsigned int D_01e357e0;
-unsigned int func_00308780(int cid, int mode, Hdr *pkt, unsigned int pktsize, void *src, void *dest, int size);  // 0x00308780: definition moved into src/sdk/libkernl_00308730.c
+unsigned int sif_send_cmd_common(int cid, int mode, Hdr *pkt, unsigned int pktsize, void *src, void *dest, int size);  // 0x00308780: definition moved into src/sdk/libkernl_00308730.c
 
 /* libkernl sifrpc: sceSifBindRpc */
 typedef struct { int count; int max_count; int init_count; int wait_threads; unsigned int attr; unsigned int option; } SemaParam;
 typedef struct { void *pkt_addr; int rpc_id; int sema_id; int mode; int command; int buf; int cbuf; int end_func; int end_param; int server; } RpcClient;
 typedef struct { int hdr[4]; int rec_id; int pkt_addr; int rpc_id; int client; int fno; } BindPkt;
-extern BindPkt *func_00308cf8(void *);
-extern void func_00308da0(void *);
+extern BindPkt *sifrpc_get_packet(void *);
+extern void sifrpc_free_packet(void *);
 extern int sceSifSendCmd(unsigned int, void *, int, void *, void *, int);
 extern int func_00305630(int);
 extern int func_00305660(int);
@@ -21,12 +21,12 @@ extern int func_00305620(SemaParam *);
 int sceSifBindRpc(RpcClient *cd, int sid, int mode);  // 0x003092d8: definition moved into src/sdk/libkernl_00308f00.c
 
 /* libkernl fileio (sif rpc client) */
-extern int func_00309c58(void);
-extern int func_0030a2d0(int);
-extern void func_0030a300(void);
-extern void func_0030a3f8(void);
-extern int func_0030a600(void);
-extern int func_00309d60(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry);
+extern int iob_count_used(void);
+extern int fileio_lock(int);
+extern void fileio_unlock(void);
+extern void fileio_init(void);
+extern int fileio_check_version(void);
+extern int fileio_call_rpc_retry(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry);
 extern int D_00366164;
 extern int D_01e37280[];
 extern char D_01e37ec0[];
@@ -34,7 +34,7 @@ extern char D_01e38980[];
 int func_0030a6c8(unsigned int addr, unsigned int size);  // 0x0030a6c8: definition moved into src/sdk/filestub.c
 
 typedef struct { int fd; int valid; } FioFile;
-extern FioFile *func_00309e50(int);
+extern FioFile *iob_get(int);
 int sceDread(int fd, void *buf);  // 0x0030c388: definition moved into src/sdk/filestub.c
 
 /* libkernl timer: InitTimer */
@@ -43,16 +43,16 @@ typedef struct { unsigned long long x0; int handler; int xc; int count; TBlk *fr
 extern TMgr D_00367118;
 extern TBlk D_01e38f00[128];
 extern void func_002fde18(void *, int, int);
-extern void func_00310990(void);
+extern void timer_alarm_init(void);
 extern int func_00305310(int, void *, int, void *);
-extern int func_0030fc60();
+extern int timer_intc_handler();
 extern int DIntr(void);
 extern void EIntr(void);
-extern void func_0030f690(int);
-extern void func_0030f6a0(int);
-extern void func_0030f6b0(int);
+extern void SetT2_COUNT(int);
+extern void SetT2_MODE(int);
+extern void SetT2_COMP(int);
 extern void EnableIntc(int);
-int func_0030f6c0(int mode);  // 0x0030f6c0: definition moved into src/sdk/libkernl_0030f688.c
+int InitTimer(int mode);  // 0x0030f6c0: definition moved into src/sdk/libkernl_0030f688.c
 
 /* libkernl sif: sceSifResetIop */
 typedef struct { unsigned int psize:8; unsigned int dsize:24; unsigned int dest; unsigned int cid; unsigned int opt; } RHdr;
@@ -77,11 +77,11 @@ extern int func_00305670(int);
 extern int func_00305640(int);
 extern char *strncpy(char *, const char *, int);
 extern int sceSifCallRpc(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp);
-extern void func_002fbba8(void *);
-extern void func_002fc7d8(void *);
-int func_002fc688(int port, int slot, const char *name, int mode, int maxent, void *table);  // 0x002fc688: definition moved into src/sdk/libmc.c
+extern void mc_rpc_end_callback(void *);
+extern void mc_chdir_end_callback(void *);
+int sceMcGetDir(int port, int slot, const char *name, int mode, int maxent, void *table);  // 0x002fc688: definition moved into src/sdk/libmc.c
 
-int func_002fc868(int port, int slot, const char *name, void *endp);  // 0x002fc868: definition moved into src/sdk/libmc.c
+int sceMcChdir(int port, int slot, const char *name, void *endp);  // 0x002fc868: definition moved into src/sdk/libmc.c
 
 /* libpad2 */
 typedef union { struct { unsigned long a:14; unsigned long b:2; unsigned long c:8; unsigned long d:8; } s; int i; } PadCmd;

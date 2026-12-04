@@ -12,14 +12,14 @@ extern RD D_01e37200;
 extern char D_01e35a00[], D_01e36200[], D_01e36a00[];
 extern char D_00308e30[], D_00309208[], D_00309428[], D_00308f40[];
 extern int D_003660dc;
-extern void func_003083d0(void);
-extern int func_003086b8(int, void *, void *);
+extern void sceSifInitCmd(void);
+extern int sceSifAddCmdHandler(int, void *, void *);
 extern int func_00305a30(int);
 extern int func_00305a20(int, int);
 extern int sceSifSendCmd(int, void *, int, void *, void *, int);
-extern int func_00308200(int);
+extern int sceSifGetSreg(int);
 #define UC(p) ((void *)((unsigned int)(p) | 0x20000000))
-void func_00308b30(void)
+void sceSifInitRpc(void)
 {
     int *cmd;
     DIntr();
@@ -29,7 +29,7 @@ void func_00308b30(void)
     }
     D_003660dc = 1;
     EIntr();
-    func_003083d0();
+    sceSifInitCmd();
     DIntr();
     D_01e37200.pkt = UC(D_01e35a00);
     D_01e37200.pktlen = 32;
@@ -41,29 +41,29 @@ void func_00308b30(void)
     D_01e37200.cllen = 32;
     D_01e37200.u24 = 0;
     D_01e37200.pid = 1;
-    func_003086b8(0x80000008, D_00308e30, &D_01e37200);
-    func_003086b8(0x80000009, D_00309208, &D_01e37200);
-    func_003086b8(0x8000000a, D_00309428, &D_01e37200);
-    func_003086b8(0x8000000c, D_00308f40, &D_01e37200);
+    sceSifAddCmdHandler(0x80000008, D_00308e30, &D_01e37200);
+    sceSifAddCmdHandler(0x80000009, D_00309208, &D_01e37200);
+    sceSifAddCmdHandler(0x8000000a, D_00309428, &D_01e37200);
+    sceSifAddCmdHandler(0x8000000c, D_00308f40, &D_01e37200);
     EIntr();
     if (func_00305a30(0x80000002))
         return;
     cmd = (int *)(D_01e35a00 + 64);
     cmd[3] = 1;
     sceSifSendCmd(0x80000002, cmd, 16, 0, 0, 0);
-    while (!func_00308200(0))
+    while (!sceSifGetSreg(0))
         ;
     func_00305a20(0x80000002, 1);
 }
 
 /* ---- 0x308cd0 */
-extern void func_00308650(void);
-void func_00308cd0(void) { func_00308650(); D_003660dc = 0; }
+extern void sceSifExitCmd(void);
+void sceSifExitRpc(void) { sceSifExitCmd(); D_003660dc = 0; }
 
 /* ---- 0x308cf8 */
 typedef struct { int x0, x4, x8, xc; int flags; void *self; int id; int pad[9]; } Ent_w1898;
 typedef struct { int seq; Ent_w1898 *ents; int n; } Pool_w1898;
-Ent_w1898* func_00308cf8(Pool_w1898 *p)
+Ent_w1898* sifrpc_get_packet(Pool_w1898 *p)
 {
     int i, n, v;
     Ent_w1898 *e;
@@ -91,17 +91,17 @@ Ent_w1898* func_00308cf8(Pool_w1898 *p)
 
 /* ---- 0x308da0 */
 typedef struct { int p0, p4, p8, pc; unsigned int flags; int p14; int p18; } Sem;
-void func_00308da0(Sem *s) { s->p18 = 0; s->flags &= ~1; }
+void sifrpc_free_packet(Sem *s) { s->p18 = 0; s->flags &= ~1; }
 
 /* ---- 0x308dc0 */
 typedef struct { char d[64]; } Entry;
 typedef struct { char pad0[0x14]; Entry *base; int n; char pad1[8]; int idx; } EntryRing;
-Entry* func_00308dc0(EntryRing *q) { int i = q->idx % q->n; Entry *e = &q->base[i]; q->idx = i + 1; return e; }
+Entry* sifrpc_get_fpacket(EntryRing *q) { int i = q->idx % q->n; Entry *e = &q->base[i]; q->idx = i + 1; return e; }
 
 /* ---- 0x308df0 */
 typedef struct { char pad[0x1c]; char *tab; int n; } Tbl;
-extern void* func_00308dc0_t(Tbl *, int) asm("func_00308dc0");
-void* func_00308df0(Tbl *t, int i)
+extern void* func_00308dc0_t(Tbl *, int) asm("sifrpc_get_fpacket");
+void* sifrpc_get_fpacket2(Tbl *t, int i)
 {
     if (i < 0 || i >= t->n) return func_00308dc0_t(t, i);
     return t->tab + i * 64;

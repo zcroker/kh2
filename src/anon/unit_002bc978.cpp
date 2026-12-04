@@ -774,7 +774,7 @@ namespace n002bd5f8 {
 struct SifDma { u32 data; u32 addr; u32 size; u32 mode; };
 extern u32 D_003617e0 asm("D_003617e0");
 void FlushCache(s32) asm("FlushCache");
-u32 sceSifSetDma(SifDma*, s32) asm("func_00308310");
+u32 sceSifSetDma(SifDma*, s32) asm("sifcmd_set_dma");
 s32 sceSifDmaStat(u32) asm("sceSifDmaStat");
 void func_002bd5f8(u32 data, u32 size, s32 slot) asm("func_002bd5f8");
 void func_002bd5f8(u32 data, u32 size, s32 slot) {

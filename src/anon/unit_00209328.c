@@ -45,8 +45,8 @@ void func_002f3d98(Vq*, Vq*);
 void func_002f3fc0(Vi*, Vq*);
 s32 func_002f4888(Vq*);
 void func_003058a0(s32);
-s32 func_002f35e8(s32);
-void func_002f3918(s32, u32);
+s32 sceDmaGetChan(s32);
+void sceDmaSend(s32, u32);
 void func_002f25a0(s32, s32);
 
 void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
@@ -241,7 +241,7 @@ void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
     pk->dma = 0;
     *(u32*)pk = ((s32)((u8*)w - (u8*)pk) >> 4) - 1 | 0x70000000;
     func_003058a0(0);
-    func_002f3918(func_002f35e8(2), up);
+    sceDmaSend(sceDmaGetChan(2), up);
     func_002f25a0(0, 0);
     D_00359780--;
 }

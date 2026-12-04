@@ -11,7 +11,7 @@ void YS__OBJ_ATTACK__OBJ_ATTACK(u8*, u8*);
 extern u8 D_0034ee08;
 void sceGsSyncPath(s32, s32);
 void FlushCache(s32);
-void func_002f3918(s32, void*);
+void sceDmaSend(s32, void*);
 extern s32 D_003591c8;
 extern u64 D_01da8c40[];
 

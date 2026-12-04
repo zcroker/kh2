@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_00308938,"ax",@progbits
 	.align 2
-	.globl func_00308938
-	.type func_00308938, @function
-	.ent func_00308938
-func_00308938:
+	.globl sifcmd_dmac_handler
+	.type sifcmd_dmac_handler, @function
+	.ent sifcmd_dmac_handler
+sifcmd_dmac_handler:
 	addiu	$29,$29,-160
 	lui	$3,0x1e3
 	sd	$17,128($29)
@@ -97,5 +97,5 @@ func_00308938:
 	ld	$16,112($29)
 	jr	$31
 	addiu	$29,$29,160
-	.end func_00308938
-	.size func_00308938, 328
+	.end sifcmd_dmac_handler
+	.size sifcmd_dmac_handler, 328

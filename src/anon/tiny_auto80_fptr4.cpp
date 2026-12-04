@@ -624,21 +624,21 @@ u32 func_002f6fa0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002f6fa0: definition mo
 
 void _Bfree(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00303c18: definition moved into src/newlib/libc/mprec.c
 
-u32 func_0030bb90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030bb90: definition moved into src/sdk/filestub.c
+u32 sceRemove(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030bb90: definition moved into src/sdk/filestub.c
 
-u32 func_0030bd68(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030bd68: definition moved into src/sdk/filestub.c
+u32 sceRmdir(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030bd68: definition moved into src/sdk/filestub.c
 
-u32 func_0030c138(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030c138: definition moved into src/sdk/filestub.c
+u32 sceDelDrv(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030c138: definition moved into src/sdk/filestub.c
 
-u32 func_0030caf0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030caf0: definition moved into src/sdk/filestub.c
+u32 sceChdir(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030caf0: definition moved into src/sdk/filestub.c
 
-u32 func_0030cf40(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030cf40: definition moved into src/sdk/filestub.c
+u32 sceUmount(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030cf40: definition moved into src/sdk/filestub.c
 
-u32 func_0030da10(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030da10: definition moved into src/sdk/iopheap.c
+u32 sceSifFreeSysMemory(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030da10: definition moved into src/sdk/iopheap.c
 
-u32 func_0030e528(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030e528: definition moved into src/sdk/eeloadfile.c
+u32 sceSifLoadStartModuleBuffer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030e528: definition moved into src/sdk/eeloadfile.c
 
-u32 func_0030e8b8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030e8b8: definition moved into src/sdk/eeloadfile.c
+u32 sceSifLoadElfPart(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030e8b8: definition moved into src/sdk/eeloadfile.c
 
 u32 func_00315628(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00315628: definition moved into src/libsupc++/tinfo.cpp
 
@@ -708,11 +708,11 @@ u32 func_00242418(u32, u32, u32, u32);  // crc_byte_update
 u32 func_002c23d8(u32, u32, u32, u32);
 u32 func_002dea80(u32, u32, u32, u32);  // set_vtbl_362d20
 u32 func_002f17e0(u32, u32, u32, u32);
-u32 func_002fbd38(u32, u32, u32, u32);
+u32 sceMcOpen(u32, u32, u32, u32);
 u32 memcpy(u32, u32, u32, u32);
 u32 func_002fee78(u32, u32, u32, u32);
-u32 func_00306e80(u32, u32, u32, u32);
-u32 func_00306f30(u32, u32, u32, u32);
+u32 kprintf_deci2_putc(u32, u32, u32, u32);
+u32 kprintf_sio_putc(u32, u32, u32, u32);
 
 extern u8 D_00362cc8;
 u32 func_00150bc0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00150bc0: definition moved into src/anon/unit_0014ecb8.cpp

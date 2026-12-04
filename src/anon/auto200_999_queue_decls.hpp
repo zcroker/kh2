@@ -10,7 +10,7 @@ u32 func_00102508(u32, u32);
 
 void func_0016f970(void);
 
-void func_002f3610(u32);
+void sceDmaReset(u32);
 
 void func_002f49c0(void);
 

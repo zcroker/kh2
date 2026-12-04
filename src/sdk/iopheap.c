@@ -5,12 +5,12 @@
  * Linked unit (linked_units.tsv). No .rodata; globals (0x36617c, 0x1e38a80-0x1e38c40) stay retail data.
  * Each function keeps the declarations its old matched file used, with a _ADDR suffix and an asm
  * label to the real symbol, so their types do not clash. */
-/* 0030d820 func_0030d820 (was src/sdk/sdk_w3698.c) */
+/* 0030d820 sceSifInitIopHeap (was src/sdk/sdk_w3698.c) */
 typedef struct { int pad[9]; int p24; } R0030d820_0d820;
 extern R0030d820_0d820 D_01e38a80_0d820 asm("D_01e38a80");
 extern int D_0036617c_0d820 asm("D_0036617c");
 extern int sceSifBindRpc_0d820(void *, int, int) asm("sceSifBindRpc");
-int func_0030d820(void)
+int sceSifInitIopHeap(void)
 {
     int i;
     while (1) {
@@ -28,12 +28,12 @@ int func_0030d820(void)
     return 0;
 }
 
-/* 0030d8a8 func_0030d8a8 (was src/sdk/sdk_w525.c) */
+/* 0030d8a8 sceSifAllocIopHeap (was src/sdk/sdk_w525.c) */
 extern int sceSifCallRpc_0d8a8(void *, int, int, void *, int, void *, int, void *, void *) asm("sceSifCallRpc");
 extern int D_0036617c_0d8a8 asm("D_0036617c");
 extern char D_01e38a80_0d8a8[] asm("D_01e38a80");
 extern int D_01e38ac0_0d8a8 asm("D_01e38ac0"), D_01e38b00_0d8a8 asm("D_01e38b00");
-int func_0030d8a8(int a)
+int sceSifAllocIopHeap(int a)
 {
     if (D_0036617c_0d8a8 < 0)
         return 0;
@@ -43,14 +43,14 @@ int func_0030d8a8(int a)
     return D_01e38ac0_0d8a8;
 }
 
-/* 0030d918 func_0030d918 (was src/sdk/sdk_w1056.c) */
+/* 0030d918 sceSifAllocSysMemory (was src/sdk/sdk_w1056.c) */
 extern int D_0036617c_0d918 asm("D_0036617c");
 extern char D_01e38a80_0d918[] asm("D_01e38a80");
 extern int D_01e38ac0_0d918 asm("D_01e38ac0");
 extern int sceSifCallRpc_0d918(void *, int, int, void *, int, void *, int, void *, void *) asm("sceSifCallRpc");
 typedef struct { int a, b, c; } Arg3_0d918;
 extern Arg3_0d918 D_01e38b00x_0d918 asm("D_01e38b00");
-int func_0030d918(int a, int b, int c)
+int sceSifAllocSysMemory(int a, int b, int c)
 {
     if (D_0036617c_0d918 < 0)
         return 0;
@@ -79,21 +79,21 @@ int u_call4_0030d998(int a)
     return D_01e38ac0_0d998[0];
 }
 
-/* 0030da10 func_0030da10 (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
+/* 0030da10 sceSifFreeSysMemory (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
 extern int u_call4_0030d998_0da10(int a) asm("_Z16u_call4_0030d998jjjj");
-int func_0030da10(int a)
+int sceSifFreeSysMemory(int a)
 {
     return u_call4_0030d998_0da10(a);
 }
 
-/* 0030da30 func_0030da30 (was src/sdk/sdk_w1329.c) */
+/* 0030da30 sceSifLoadIopHeap (was src/sdk/sdk_w1329.c) */
 extern int sceSifCallRpc_0da30(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp) asm("sceSifCallRpc");
 extern int D_0036617c_0da30 asm("D_0036617c");
 extern char D_01e38a80_0da30[] asm("D_01e38a80");
 extern int D_01e38ac0_0da30[] asm("D_01e38ac0");
 struct E_0da30 { int arg; char name[252]; };
 extern struct E_0da30 D_01e38b40_0da30 asm("D_01e38b40");
-int func_0030da30(const char *name, int arg)
+int sceSifLoadIopHeap(const char *name, int arg)
 {
     int i;
     if (D_0036617c_0da30 < 0)
@@ -113,12 +113,12 @@ int func_0030da30(const char *name, int arg)
     return D_01e38ac0_0da30[0];
 }
 
-/* 0030db20 func_0030db20 (was src/sdk/sdk_w525.c) */
+/* 0030db20 sceSifQueryMemSize (was src/sdk/sdk_w525.c) */
 extern int sceSifCallRpc_0db20(void *, int, int, void *, int, void *, int, void *, void *) asm("sceSifCallRpc");
 extern int D_0036617c_0db20 asm("D_0036617c");
 extern char D_01e38a80_0db20[] asm("D_01e38a80");
 extern int D_01e38ac0_0db20 asm("D_01e38ac0"), D_01e38b00_0db20 asm("D_01e38b00");
-unsigned int func_0030db20(void)
+unsigned int sceSifQueryMemSize(void)
 {
     if (D_0036617c_0db20 < 0)
         return 0;
@@ -127,12 +127,12 @@ unsigned int func_0030db20(void)
     return D_01e38ac0_0db20;
 }
 
-/* 0030db90 func_0030db90 (was src/sdk/sdk_w525.c) */
+/* 0030db90 sceSifQueryMaxFreeMemSize (was src/sdk/sdk_w525.c) */
 extern int sceSifCallRpc_0db90(void *, int, int, void *, int, void *, int, void *, void *) asm("sceSifCallRpc");
 extern int D_0036617c_0db90 asm("D_0036617c");
 extern char D_01e38a80_0db90[] asm("D_01e38a80");
 extern int D_01e38ac0_0db90 asm("D_01e38ac0"), D_01e38b00_0db90 asm("D_01e38b00");
-unsigned int func_0030db90(void)
+unsigned int sceSifQueryMaxFreeMemSize(void)
 {
     if (D_0036617c_0db90 < 0)
         return 0;
@@ -141,12 +141,12 @@ unsigned int func_0030db90(void)
     return D_01e38ac0_0db90;
 }
 
-/* 0030dc00 func_0030dc00 (was src/sdk/sdk_w525.c) */
+/* 0030dc00 sceSifQueryTotalFreeMemSize (was src/sdk/sdk_w525.c) */
 extern int sceSifCallRpc_0dc00(void *, int, int, void *, int, void *, int, void *, void *) asm("sceSifCallRpc");
 extern int D_0036617c_0dc00 asm("D_0036617c");
 extern char D_01e38a80_0dc00[] asm("D_01e38a80");
 extern int D_01e38ac0_0dc00 asm("D_01e38ac0"), D_01e38b00_0dc00 asm("D_01e38b00");
-unsigned int func_0030dc00(void)
+unsigned int sceSifQueryTotalFreeMemSize(void)
 {
     if (D_0036617c_0dc00 < 0)
         return 0;
@@ -155,14 +155,14 @@ unsigned int func_0030dc00(void)
     return D_01e38ac0_0dc00;
 }
 
-/* 0030dc70 func_0030dc70 (was src/sdk/sdk_w1056.c) */
+/* 0030dc70 sceSifQueryBlockTopAddress (was src/sdk/sdk_w1056.c) */
 typedef unsigned int u32_0dc70;
 extern int D_0036617c_0dc70 asm("D_0036617c");
 extern int D_01e38b00_0dc70 asm("D_01e38b00");
 extern char D_01e38a80_0dc70[] asm("D_01e38a80");
 extern int D_01e38ac0_0dc70 asm("D_01e38ac0");
 extern int sceSifCallRpc_0dc70(void *, int, int, void *, int, void *, int, void *, void *) asm("sceSifCallRpc");
-u32_0dc70 func_0030dc70(int a)
+u32_0dc70 sceSifQueryBlockTopAddress(int a)
 {
     if (D_0036617c_0dc70 < 0)
         return 0;
@@ -172,14 +172,14 @@ u32_0dc70 func_0030dc70(int a)
     return D_01e38ac0_0dc70;
 }
 
-/* 0030dcf0 func_0030dcf0 (was src/sdk/sdk_w1056.c) */
+/* 0030dcf0 sceSifQueryBlockSize (was src/sdk/sdk_w1056.c) */
 typedef unsigned int u32_0dcf0;
 extern int D_0036617c_0dcf0 asm("D_0036617c");
 extern int D_01e38b00_0dcf0 asm("D_01e38b00");
 extern char D_01e38a80_0dcf0[] asm("D_01e38a80");
 extern int D_01e38ac0_0dcf0 asm("D_01e38ac0");
 extern int sceSifCallRpc_0dcf0(void *, int, int, void *, int, void *, int, void *, void *) asm("sceSifCallRpc");
-u32_0dcf0 func_0030dcf0(int a)
+u32_0dcf0 sceSifQueryBlockSize(int a)
 {
     if (D_0036617c_0dcf0 < 0)
         return 0;

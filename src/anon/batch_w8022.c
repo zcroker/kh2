@@ -22,7 +22,7 @@ void func_0026d208(void);  // 0x0026d208: definition moved into src/anon/unit_00
 /* 00233ce0 */
 typedef struct W8022_S420 { u8 b; s32 x4; s32 x8; s32 xc; s32 x10; } W8022_S420;
 typedef struct W8022_E480 { s32 a, b, c, d, e, f, g, h; } W8022_E480;
-s32 func_002fbc78(s32);
+s32 sceMcGetSlotMax(s32);
 extern s32 D_01dae580[2];
 extern s32 D_01dae588[2];
 extern s32 D_0035e360, D_0035e364, D_0035e368, D_0035e36c, D_0035e370, D_0035e374;

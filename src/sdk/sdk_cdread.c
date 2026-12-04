@@ -14,9 +14,9 @@ extern char D_00376d78[];
 extern char D_00376d90[];
 extern int func_002f7118(void);
 extern int func_002f6fc0(int);
-extern void func_00308a80(void *, int);
-extern void func_003080d0(void *);
+extern void sceSifWriteBackDCache(void *, int);
+extern void scePrintf(void *);
 extern int func_00305640(int s);
 extern void func_002f6910(void *);
 extern int sceSifCallRpc(void *cd, unsigned int fno, unsigned int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp);
-int func_002f7be8(unsigned int lsn, unsigned int sec, void *buf, RMode *mode);  // 0x002f7be8: definition moved into src/sdk/libcdvd_002f77b0.c
+int sceCdRead(unsigned int lsn, unsigned int sec, void *buf, RMode *mode);  // 0x002f7be8: definition moved into src/sdk/libcdvd_002f77b0.c

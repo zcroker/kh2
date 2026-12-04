@@ -75,8 +75,8 @@ void func_001b7ff8(W1699Pkt*, s32) asm("func_001b7ff8");
 void func_001b80d8(W1699Pkt*) asm("func_001b80d8");
 u32 func_00233708(u32, s32) asm("func_00233708");
 u32 func_002338a8(f32, u32) asm("func_002338a8");
-s32 func_002f35e8(s32) asm("func_002f35e8");
-void func_002f3918(s32, void*) asm("func_002f3918");
+s32 sceDmaGetChan(s32) asm("sceDmaGetChan");
+void sceDmaSend(s32, void*) asm("sceDmaSend");
 extern u64 D_0035e3c0[6] asm("D_0035e3c0");
 extern u64 D_0035e3f0[10] asm("D_0035e3f0");
 void func_00237d38(W1699Obj* obj) asm("func_00237d38");
@@ -97,9 +97,9 @@ void func_00237d38(W1699Obj* obj)
     if (obj->a2 > 832) return;
     if (obj->B0()) {
         u8* p = (u8*)obj->tex + 256;
-        func_002f3918(func_002f35e8(2), p);
+        sceDmaSend(sceDmaGetChan(2), p);
     }
-    if (obj->B1()) func_002f3918(func_002f35e8(2), D_0035e3c0);
+    if (obj->B1()) sceDmaSend(sceDmaGetChan(2), D_0035e3c0);
     cx = (obj->a1 << 4) + 0x7000;
     cy = (obj->a2 << 4) + 0x7300;
     ox = obj->a3 << 4;
@@ -220,7 +220,7 @@ void func_00237d38(W1699Obj* obj)
     tag->regs = W1699Regs(0xE, 3, 0xE, 4, 3, 0xE, 4, 3, 0xE, 4, 3, 0xE, 4);
     func_001b7ff8(&pk, obj->count * 13 + 1);
     func_001b80d8(&pk);
-    if (obj->B2()) func_002f3918(func_002f35e8(2), D_0035e3f0);
+    if (obj->B2()) sceDmaSend(sceDmaGetChan(2), D_0035e3f0);
     func_001b7f30(&pk);
 }
 }  // namespace n00237d38

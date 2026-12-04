@@ -27,7 +27,7 @@ void func_003081f0(CmdPkt *pkt, CmdData *c)
 }
 
 /* ---- 0x308200 */
-int func_00308200(int i)
+int sceSifGetSreg(int i)
 {
     return D_01e35980[i];
 }
@@ -52,7 +52,7 @@ extern int func_003059f0(SifDmaData_w3695 *, int);
 extern int D_003780c0;
 /* const: the load carries no anti-dependences on the stack stores, which gives sched2 the original order. */
 extern const u_int D_01e357e0;
-int func_00308248(SifDmaData_w3695 *src, int n, int mode)
+int sifcmd_set_dma_with_tail(SifDmaData_w3695 *src, int n, int mode)
 {
     SifDmaData_w3695 d[32];
     if (n < 32) {
@@ -71,9 +71,9 @@ int func_00308248(SifDmaData_w3695 *src, int n, int mode)
 
 /* ---- 0x308310 */
 extern int D_003660d8;
-extern unsigned char func_00308248_u(int, int, int) asm("func_00308248");
+extern unsigned char func_00308248_u(int, int, int) asm("sifcmd_set_dma_with_tail");
 extern unsigned char func_003059e0_u(int, int) asm("func_003059e0");
-int func_00308310(int a, int b)
+int sifcmd_set_dma(int a, int b)
 {
     int s = DIntr();
     if (D_003660d8) {
@@ -86,9 +86,9 @@ int func_00308310(int a, int b)
 }
 
 /* ---- 0x308398 */
-extern int func_00308248_i(int, int, int) asm("func_00308248");
+extern int func_00308248_i(int, int, int) asm("sifcmd_set_dma_with_tail");
 extern int func_003059f0_i(int, int) asm("func_003059f0");
-int func_00308398(int a, int b)
+int isifcmd_set_dma(int a, int b)
 {
     if (D_003660d8)
         return func_00308248_i(a, b, 1);
@@ -103,7 +103,7 @@ extern char D_01e35700[];
 extern char D_01e35780[];
 extern CaPkt D_01e357c0;
 extern int D_01e357d4;
-extern int func_00308938(int);
+extern int sifcmd_dmac_handler(int);
 extern void func_003058a0(int);
 extern void func_00305a00(void);
 extern int func_00305330(int, void *, int);
@@ -111,7 +111,7 @@ extern int EnableDmac(int);
 extern unsigned int func_00305a30(unsigned int);
 extern void func_00305a20(unsigned int, unsigned int);
 extern int sceSifSendCmd(unsigned int, void *, int, void *, void *, int);
-void func_003083d0(void)
+void sceSifInitCmd(void)
 {
     int i;
     unsigned int r;
@@ -145,7 +145,7 @@ void func_003083d0(void)
         *(volatile unsigned int *)0x1000e010 = 0x20;
     if (!(*(volatile unsigned int *)0x1000c000 & 0x100))
         func_00305a00();
-    D_01e357d4 = func_00305330(5, func_00308938, 0);
+    D_01e357d4 = func_00305330(5, sifcmd_dmac_handler, 0);
     EnableDmac(5);
     r = func_00305a30(0x80000000);
     D_01e357d8.iopbuf = (void *)r;
@@ -172,7 +172,7 @@ void func_003083d0(void)
 /* ---- 0x308650 */
 extern int DisableDmac(int);
 extern int func_00305350(int, int);
-void func_00308650(void)
+void sceSifExitCmd(void)
 {
     DisableDmac(5);
     func_00305350(5, D_01e357d4);

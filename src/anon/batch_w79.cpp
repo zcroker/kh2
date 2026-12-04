@@ -152,7 +152,7 @@ void func_001d6110(u8, void*);
 void func_0014f668(u8);
 void func_00242500(u8);
 s32 func_002f79c8(s32);
-s32 func_002f7be8(u32, u32, void*, void*);
+s32 sceCdRead(u32, u32, void*, void*);
 void func_001ae678(void);  // to_306698_arg10
 void func_001ae620(void);
 s32 func_002f7dc8(void);

@@ -9,8 +9,8 @@ extern int CreateSema(SemaParam *);
 extern int DeleteSema(int);
 extern int WaitSema(int);
 extern char D_01e37200[];
-extern void func_00308da0(void *);
-extern void func_00308a80(void *, int);
+extern void sifrpc_free_packet(void *);
+extern void sceSifWriteBackDCache(void *, int);
 
 /* The packet and client words are plain 32-bit ints here: the loads of cd->buff and cd->serve then conflict with the
  * stores to the packet, which pins the retail schedule. The gp store is a asm in retail too (move v0,$28). */
@@ -40,7 +40,7 @@ typedef struct {
     unsigned int rmode;
     unsigned int server;
 } CallPkt;
-extern CallPkt *func_00308cf8(void *);
+extern CallPkt *sifrpc_get_packet(void *);
 
 static inline unsigned int get_gp(void)
 {
@@ -55,7 +55,7 @@ int sceSifCallRpc(ClientData *cd, unsigned int fno, unsigned int mode, void *sen
 {
     SemaParam sp;
     CallPkt *call;
-    call = func_00308cf8(D_01e37200);
+    call = sifrpc_get_packet(D_01e37200);
     if (call == 0)
         return -1;
     cd->para = endp;
@@ -72,12 +72,12 @@ int sceSifCallRpc(ClientData *cd, unsigned int fno, unsigned int mode, void *sen
     call->client = (unsigned int)cd;
     if (!(mode & 2)) {
         if (send == recv) {
-            func_00308a80(send, ssize < rsize ? rsize : ssize);
+            sceSifWriteBackDCache(send, ssize < rsize ? rsize : ssize);
         } else {
             if (ssize > 0)
-                func_00308a80(send, ssize);
+                sceSifWriteBackDCache(send, ssize);
             if (rsize > 0)
-                func_00308a80(recv, rsize);
+                sceSifWriteBackDCache(recv, rsize);
         }
     }
     if (mode & 1) {
@@ -88,7 +88,7 @@ int sceSifCallRpc(ClientData *cd, unsigned int fno, unsigned int mode, void *sen
         cd->tid = -1;
         if (sceSifSendCmd(0x8000000a, call, 64, send, (void *)cd->buff, ssize))
             return 0;
-        func_00308da0(call);
+        sifrpc_free_packet(call);
         return -2;
     }
     sp.init_count = 0;
@@ -96,13 +96,13 @@ int sceSifCallRpc(ClientData *cd, unsigned int fno, unsigned int mode, void *sen
     sp.max_count = 1;
     cd->tid = CreateSema(&sp);
     if (cd->tid < 0) {
-        func_00308da0(call);
+        sifrpc_free_packet(call);
         return -3;
     }
     call->rmode = 1;
     if (sceSifSendCmd(0x8000000a, call, 64, send, (void *)cd->buff, ssize) == 0) {
         DeleteSema(cd->tid);
-        func_00308da0(call);
+        sifrpc_free_packet(call);
         return -2;
     }
     WaitSema(cd->tid);

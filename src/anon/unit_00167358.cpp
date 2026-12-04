@@ -43,23 +43,23 @@ static f32 s_repeatRate asm("D_004f5270") __attribute__((used, aligned(4)));
 
 // 001672c8: first function of this file (buffer alloc + SIF DMA + free), never written before
 namespace p_1672c8 {
-void* func_0030d8a8(u32) asm("func_0030d8a8");
-s32 func_00308310(void*, s32) asm("func_00308310");
-void func_0030e508(void*, u32, u32) asm("func_0030e508");
-void func_0030da10(void*) asm("func_0030da10");
+void* sceSifAllocIopHeap(u32) asm("sceSifAllocIopHeap");
+s32 sifcmd_set_dma(void*, s32) asm("sifcmd_set_dma");
+void sceSifLoadModuleBuffer(void*, u32, u32) asm("sceSifLoadModuleBuffer");
+void sceSifFreeSysMemory(void*) asm("sceSifFreeSysMemory");
 struct DmaT { u32 src; void* dst; u32 size; u32 attr; };
 void func_001672c8(u32 src, s32 n, u32 a, u32 b) asm("func_001672c8");
 void func_001672c8(u32 src, s32 n, u32 a, u32 b) {
     u32 size = n << 4;
-    void* buf = func_0030d8a8(size);
+    void* buf = sceSifAllocIopHeap(size);
     DmaT d;
     d.src = src;
     d.dst = buf;
     d.size = size;
     d.attr = 0;
-    func_00308310(&d, 1);
-    func_0030e508(buf, a, b);
-    func_0030da10(buf);
+    sifcmd_set_dma(&d, 1);
+    sceSifLoadModuleBuffer(buf, a, b);
+    sceSifFreeSysMemory(buf);
 }
 }
 
@@ -68,7 +68,7 @@ namespace p0 {
 extern char D_0036b600[] asm("D_0036b600");
 char* func_002ff2e8(char*, const char*) asm("func_002ff2e8");
 char* func_002feee8(char*, const char*) asm("func_002feee8");
-s32 func_0030e770(char*, u32, u32) asm("func_0030e770");
+s32 sceSifLoadModule(char*, u32, u32) asm("sceSifLoadModule");
 void wtarget_00167358(u32 a0, u32 a1, u32 a2, u32) asm("_Z16wtarget_00167358jjjj");
 void wtarget_00167358(u32 a0, u32 a1, u32 a2, u32) {
   char buf[256];
@@ -81,7 +81,7 @@ void wtarget_00167358(u32 a0, u32 a1, u32 a2, u32) {
     if (*p == '/') *p = '\\';
     else *p = toupper(*p);
   }
-  while (func_0030e770(buf, a1, a2) < 0) {}
+  while (sceSifLoadModule(buf, a1, a2) < 0) {}
 }
 }  // namespace p0
 
@@ -95,15 +95,15 @@ u32 func_00167448(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00167468 (never written): read a file through the IOP file server.
 namespace p2 {
-s32 func_0030e3d8(const char*) asm("func_0030e3d8");
-void func_0030e140(s32, u32, u32, void*) asm("func_0030e140");
-void func_0030e348(s32) asm("func_0030e348");
+s32 sceSifSearchModuleByName(const char*) asm("sceSifSearchModuleByName");
+void sceSifStopModule(s32, u32, u32, void*) asm("sceSifStopModule");
+void sceSifUnloadModule(s32) asm("sceSifUnloadModule");
 void func_00167468(const char* path, u32 a1, u32 a2) {
     u8 st[16];
-    s32 fd = func_0030e3d8(path);
+    s32 fd = sceSifSearchModuleByName(path);
     if (fd >= 0) {
-        func_0030e140(fd, a1, a2, st);
-        func_0030e348(fd);
+        sceSifStopModule(fd, a1, a2, st);
+        sceSifUnloadModule(fd);
     }
 }
 }  // namespace p2
@@ -114,8 +114,8 @@ void func_00167448(const char*) asm("func_00167448");
 void sceCdInitEeCB(s32, void*, s32) asm("sceCdInitEeCB");
 void sceCdInit(s32) asm("sceCdInit");
 void func_002f7f18(s32) asm("func_002f7f18");
-void func_00308b30(s32) asm("func_00308b30");
-void func_0030a690() asm("func_0030a690");
+void sceSifInitRpc(s32) asm("sceSifInitRpc");
+void sceFsReset() asm("sceFsReset");
 s32 func_0030ec50() asm("func_0030ec50");
 s32 func_0030eca0(const char*) asm("func_0030eca0");
 extern u8 D_004f4250[] asm("D_004f4250");
@@ -123,13 +123,13 @@ extern u8 D_004f4250[] asm("D_004f4250");
 // IRX module load list. The two pad2/ds2o.irx loads are a 2-iteration loop:
 // gcc fully unrolls it and hoists only %hi of the string into s0.
 void func_001674c8(void) {
-    func_00308b30(0);
-    func_0030a690();
+    sceSifInitRpc(0);
+    sceFsReset();
     sceCdInit(0);
     func_002f7f18(2);
     while (func_0030eca0("cdrom0:\\IOPRP300.IMG") == 0) {}
     while (func_0030ec50() == 0) {}
-    func_00308b30(0);
+    sceSifInitRpc(0);
     sceCdInit(0);
     sceCdInitEeCB(10, D_004f4250, 0x1000);
     func_002f7f18(2);
@@ -533,11 +533,11 @@ done:
 
 // 00167ad0 (src/anon/tiny_auto80_queue.cpp)
 namespace p12 {
-u32 func_002f65a8(...) asm("func_002f65a8");
+u32 sceVibSetActParam(...) asm("sceVibSetActParam");
 extern u8 D_0034d7f0 asm("D_0034d7f0");
 u32 func_00167ad0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // sif_send_tag
     u32 p0 = a1;
-    return func_002f65a8(
+    return sceVibSetActParam(
         *(u32*)((u32)a0 + (s32)(76)),
         (u32)((s32)0u + (1)),
         (u32)&D_0034d7f0,

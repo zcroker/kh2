@@ -27,7 +27,7 @@ u64 func_00109ea8(u32 mode, s32 flag, u8 v);  // 00109ea8: moved to src/anon/uni
 
 void sceGsSyncPath(s32, s32);
 void func_003058a0(s32);
-void func_002f3918(void*, void*);
+void sceDmaSend(void*, void*);
 struct Pkt20 { u128 tag; u8 pad[112]; u64 rgb; u64 reg; };
 extern Pkt20 D_01da8c40;
 extern u8 D_00359150[];

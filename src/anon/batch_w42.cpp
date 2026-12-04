@@ -142,7 +142,7 @@ void func_001e5610(u32);
 void func_001e5898(u32);
 void sceGsSyncPath(u32, u32);
 void FlushCache(s32);
-void func_002f3918(u32, void*);
+void sceDmaSend(u32, void*);
 void func_001e65d0(void);  // 0x001e65d0: definition moved into src/anon/unit_001e0cb8.cpp
 
 // 002252b0

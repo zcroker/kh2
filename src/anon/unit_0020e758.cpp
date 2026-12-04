@@ -14,7 +14,7 @@ typedef unsigned int w3728_u128 __attribute__((mode(TI)));
 // 0020e758 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0020e758 {
 u32 sceGsSyncPath(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13sceGsSyncPathjjjjjjjj");
-u32 func_002f3918(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002f3918jjjjjjjj");
+u32 sceDmaSend(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z10sceDmaSendjjjjjjjj");
 u32 func_003058a0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_003058a0jjjjjjjj");
 extern u8 D_01dac450 asm("D_01dac450");
 extern u8 D_00360000 asm("D_00360000");
@@ -24,7 +24,7 @@ u32 func_0020e758(void) {
     ((u32(*)(u32, u32))sceGsSyncPath)(0, 0);
     ((u32(*)(u32))func_003058a0)(0);
     ((u32(*)(u32, u32))sceGsSyncPath)(0, 0);
-    ((u32(*)(u32, u32))func_002f3918)(*(u32*)((u8*)&D_00360000 - 28216), (u32)&D_01dac450);
+    ((u32(*)(u32, u32))sceDmaSend)(*(u32*)((u8*)&D_00360000 - 28216), (u32)&D_01dac450);
     return ((u32(*)(u32, u32))sceGsSyncPath)(0, 0);
 }
 }  // namespace n0020e758

@@ -953,8 +953,8 @@ struct SprAnim {
     s32 py;           // 0x14c
 };
 void YI_IMAGE_LoadImage(void*) asm("_ZN2YI5IMAGE9LoadImageEv");
-u32 func_002f35e8(s32) asm("func_002f35e8");
-void func_002f3918(u32, void*) asm("func_002f3918");
+u32 sceDmaGetChan(s32) asm("sceDmaGetChan");
+void sceDmaSend(u32, void*) asm("sceDmaSend");
 void func_002376d8(SprAnim*, s32) asm("func_002376d8");
 void func_00237740(SprAnim*, f32, f32, f32) asm("func_00237740");
 void func_00237a68(SprAnim*, f32, f32, f32) asm("func_00237a68");
@@ -981,8 +981,8 @@ void YI__SEQUENCE__Draw(SprAnim* o)
 
     if ((u8)((o->mode >> 3) & 1)) YI_IMAGE_LoadImage(o->image);
     u8* img = (u8*)o->image;
-    func_002f3918(func_002f35e8(2), img + 0x100);
-    if (((o->state >> 1) & 1) == 1) func_002f3918(func_002f35e8(2), D_0035e3c0);
+    sceDmaSend(sceDmaGetChan(2), img + 0x100);
+    if (((o->state >> 1) & 1) == 1) sceDmaSend(sceDmaGetChan(2), D_0035e3c0);
 
     s32 n = o->nkeys;
     SprKey* k = o->keys;
@@ -1000,12 +1000,12 @@ void YI__SEQUENCE__Draw(SprAnim* o)
         if (o->imageNo != k->image) func_002376d8(o, k->image);
 
         if (!(o->mode & 0x10)) {
-            func_002f3918(func_002f35e8(2), D_01dae590[(k->flags >> 2) & 1]);
+            sceDmaSend(sceDmaGetChan(2), D_01dae590[(k->flags >> 2) & 1]);
         } else if (o->mode & 0x2000) {
-            func_002f3918(func_002f35e8(2), D_01dae590[1]);
+            sceDmaSend(sceDmaGetChan(2), D_01dae590[1]);
         }
         if (!(o->mode & 0x20)) {
-            func_002f3918(func_002f35e8(2), D_01dae5f0[k->blend]);
+            sceDmaSend(sceDmaGetChan(2), D_01dae5f0[k->blend]);
         }
 
         f32 d = fr[1] - fr[0];
@@ -1200,8 +1200,8 @@ namespace n0023b8a8 {
 using n0023ade0::SprKey;
 using n0023ade0::SprAnim;
 using n0023ade0::YI_IMAGE_LoadImage;
-using n0023ade0::func_002f35e8;
-using n0023ade0::func_002f3918;
+using n0023ade0::sceDmaGetChan;
+using n0023ade0::sceDmaSend;
 using n0023ade0::func_002376d8;
 using n0023ade0::func_00237a68;
 using n0023ade0::D_0035e3c0;
@@ -1216,8 +1216,8 @@ void func_0023b8a8(SprAnim* o)
 
     if ((u8)((o->mode >> 3) & 1)) YI_IMAGE_LoadImage(o->image);
     u8* img = (u8*)o->image;
-    func_002f3918(func_002f35e8(2), img + 0x100);
-    if (((o->state >> 1) & 1) == 1) func_002f3918(func_002f35e8(2), D_0035e3c0);
+    sceDmaSend(sceDmaGetChan(2), img + 0x100);
+    if (((o->state >> 1) & 1) == 1) sceDmaSend(sceDmaGetChan(2), D_0035e3c0);
     SprKey* k = o->keys;
     o->state |= 8;
     s32 n = o->nkeys;

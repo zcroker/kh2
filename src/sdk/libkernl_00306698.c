@@ -9,8 +9,8 @@ typedef struct { int count, max_count, init_count, wait_threads; unsigned int at
 extern int func_00305620(SemaParam *);
 extern int func_00305630(int);
 extern int func_00305660(int);
-extern long func_00310890(int, int);
-extern int func_00310a40(long, void *, int);
+extern long TimerUSec2BusClock(int, int);
+extern int SetTimerAlarm(long, void *, int);
 extern void func_003068d8_v(void) asm("func_003068d8");
 
 int func_00306698(int usec) asm("_Z13func_00306698i");
@@ -27,7 +27,7 @@ int func_00306698(int usec)
     s = func_00305620(&p);
     if (s < 0)
         return 0x80008003;
-    r = func_00310a40(func_00310890(0, usec), func_003068d8_v, s);
+    r = SetTimerAlarm(TimerUSec2BusClock(0, usec), func_003068d8_v, s);
     if (r < 0) {
         func_00305630(s);
         return r;
@@ -164,7 +164,7 @@ void func_00306968(RingR *r)
 
 typedef struct { int sock; volatile int wlen; volatile int rlen; volatile int busy; char *wbuf; char *rbuf; Ring *ring; } TI;
 
-extern void func_00308150(const char *fmt, ...);
+extern void sio_printf(const char *fmt, ...);
 extern int func_00311100(int, char *, unsigned short);
 extern int func_00311138(int, char *, unsigned short);
 void func_003069a8(int ev, int param, TI *ti)
@@ -177,11 +177,11 @@ void func_003069a8(int ev, int param, TI *ti)
     case 2:
         if (param) {
             if ((unsigned)(ti->rlen + param) > 320)
-                func_00308150("TTY: packet size larger than expect\n");
+                sio_printf("TTY: packet size larger than expect\n");
             k = ti->rlen;
             i = func_00311100(ti->sock, ti->rbuf + k, param);
             if (i < 0)
-                func_00308150("TTY: receive error");
+                sio_printf("TTY: receive error");
             ti->rlen += i;
         } else {
             hdr = (unsigned short *)ti->rbuf;
@@ -195,7 +195,7 @@ void func_003069a8(int ev, int param, TI *ti)
     case 3:
         n = func_00311138(ti->sock, ti->wbuf, ti->wlen);
         if (n < 0) {
-            func_00308150("TTY: send err %d\n", n);
+            sio_printf("TTY: send err %d\n", n);
             ti->busy = 0;
         } else {
             ti->wbuf += n;
@@ -204,7 +204,7 @@ void func_003069a8(int ev, int param, TI *ti)
         break;
     case 4:
         if (ti->wlen)
-            func_00308150("TTY: err ti->wlen=%08x\n", ti->wlen);
+            sio_printf("TTY: err ti->wlen=%08x\n", ti->wlen);
         ti->busy = 0;
         break;
     }

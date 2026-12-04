@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_00308a80,"ax",@progbits
 	.align 2
-	.globl func_00308a80
-	.type func_00308a80, @function
-	.ent func_00308a80
-func_00308a80:
+	.globl sceSifWriteBackDCache
+	.type sceSifWriteBackDCache, @function
+	.ent sceSifWriteBackDCache
+sceSifWriteBackDCache:
 	lui	$25,0xffff
 	ori	$25,$25,0xffc0
 	blez	$5,.L00308b24
@@ -56,5 +56,5 @@ func_00308a80:
 .L00308b24:
 	jr	$31
 	nop
-	.end func_00308a80
-	.size func_00308a80, 172
+	.end sceSifWriteBackDCache
+	.size sceSifWriteBackDCache, 172

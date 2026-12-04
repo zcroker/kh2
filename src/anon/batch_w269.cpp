@@ -184,7 +184,7 @@ void wt269(NO269* a0, u32, u32, u32);  // 0x002e1288: definition moved into src/
 
 s32 func_003050b8(u8*, s32, SS269*);
 void* mal269(u8*, u32) asm("_Z9_malloc_rjjjj");
-s32 isatty269(s32) asm("_Z13func_00305dd0xxxx");
+s32 isatty269(s32) asm("_Z11glue_isattyxxxx");
 void func_00302dd0(void);
 s32 func_00304ec8(void*, s32, s32);
 void func_00303808(SF269* fp);  // 0x00303808: definition moved into src/newlib/libc/makebuf.c

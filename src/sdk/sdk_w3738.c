@@ -17,7 +17,7 @@ extern CaPkt D_01e357c0;
 extern int D_01e357d4;
 extern void func_003081f0(void *, void *);
 extern void func_003081d0(void *, void *);
-extern int func_00308938(int);
+extern int sifcmd_dmac_handler(int);
 extern void DIntr(void);
 extern void EIntr(void);
 extern void func_003058a0(int);
@@ -28,4 +28,4 @@ extern unsigned int func_00305a30(unsigned int);
 extern void func_00305a20(unsigned int, unsigned int);
 extern int sceSifSendCmd(unsigned int, void *, int, void *, void *, int);
 
-void func_003083d0(void);  // 0x003083d0: definition moved into src/sdk/libkernl_003081d0.c
+void sceSifInitCmd(void);  // 0x003083d0: definition moved into src/sdk/libkernl_003081d0.c

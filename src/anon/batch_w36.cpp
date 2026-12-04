@@ -217,11 +217,11 @@ void func_002e93a0(u8*);  // clear_fields_28_48_60
 extern f32 D_01e2c048;
 void func_001d14b0(u8*, u32);
 void YS__ACTION_JUMP__start(u32, u8*);
-u32 func_002f3588(u32);
-void func_002f3490(u32*);
+u32 dma_spr_addr(u32);
+void dma_wait_channel_stop(u32*);
 s32 DIntr(void);
 void EIntr(void);  // ee_intr_get_enable
-void func_003086b8(u32, void*, u32);
+void sceSifAddCmdHandler(u32, void*, u32);
 void func_002f6bd0(void);
 extern s32 D_00363da4;
 extern s32 D_00363dc8;

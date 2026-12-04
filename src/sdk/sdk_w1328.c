@@ -3,7 +3,7 @@ typedef unsigned int u32;
 
 extern int sceSifCallRpc(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp);
 extern int func_00305640(int);
-extern void func_00308a80(void *, int);
+extern void sceSifWriteBackDCache(void *, int);
 extern int func_002f72c0(int);
 extern int D_00363dac;
 extern char D_00365900[];
@@ -22,12 +22,12 @@ int func_00306cb8(char *buf, int n);  // 0x00306cb8: definition moved into src/s
 
 typedef struct { int pad[4]; unsigned int x10; int x14; int x18; int x1c; int x20; int x24; int x28; } R1328;
 typedef struct { int pad[5]; int x14; int x18; int x1c; int x20; int x24; int x28; int x2c; } P1328;
-extern P1328 *func_00308df0(int, unsigned int);
-extern P1328 *func_00308dc0(int);
+extern P1328 *sifrpc_get_fpacket2(int, unsigned int);
+extern P1328 *sifrpc_get_fpacket(int);
 extern int isceSifSendCmd(int, P1328 *, int, int, int, int);
-extern void func_00310b70(int, void *, P1328 *);
+extern void iSetTimerAlarm(int, void *, P1328 *);
 extern void D_00308f00(void);
-void func_00308f40(R1328 *r, int a);  // 0x00308f40: definition moved into src/sdk/libkernl_00308f00.c
+void sifrpc_request_rdata(R1328 *r, int a);  // 0x00308f40: definition moved into src/sdk/libkernl_00308f00.c
 
 typedef struct { int x0; int x4; int pad[3]; char x14[0x334 - 0x14]; } E1328;
 typedef struct { unsigned char x0, x1, x2, x3; int x4; int pad[5]; unsigned char x1c[1]; } F1328;
@@ -51,9 +51,9 @@ void func_0030f548(void);  // 0x0030f548: definition moved into src/sdk/libkernl
 typedef struct { int a; int type; union { unsigned char b; unsigned short h; int w; } v; } I1328;
 extern I1328 D_01e38c40;
 extern char D_01e38e40[];
-extern int func_0030dd70(void);
+extern int loadfile_bind(void);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
-int func_0030e9f0(int a, void *val, int type);  // 0x0030e9f0: definition moved into src/sdk/eeloadfile.c
+int loadfile_iop_set_val(int a, void *val, int type);  // 0x0030e9f0: definition moved into src/sdk/eeloadfile.c
 
 typedef struct { int pad[9]; int x24; } J1328;
 typedef struct { int x0; int pad[3]; int x10; int x14; } K1328;
@@ -66,4 +66,4 @@ extern void D_002fbba8(void *);
 extern int func_00305670(int);
 extern int func_00305640(int);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
-int func_002fbf58(int a, int b, int c);  // 0x002fbf58: definition moved into src/sdk/libmc.c
+int sceMcSeek(int a, int b, int c);  // 0x002fbf58: definition moved into src/sdk/libmc.c

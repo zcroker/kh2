@@ -29,14 +29,14 @@ struct B64 { unsigned char b[64]; };
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
 extern int sceSifBindRpc(DbcClient *, unsigned int, int);
 extern int func_002f5c48(const char *, ...);
-extern int func_003080d0(const char *, ...);
+extern int scePrintf(const char *, ...);
 extern int func_00305620(struct DbcSema *);
 extern int func_00305630(int);
 extern int func_00305640(int);
 extern int func_00305660(int);
 extern void func_00305f18(void *, void *);
-extern int func_00308b30(int);
-extern int func_003096b8(void *);
+extern int sceSifInitRpc(int);
+extern int sceSifCheckStatRpc(void *);
 extern int DIntr(void);
 extern int EIntr(void);
 extern int sceDbcSetWorkAddr(void *);
@@ -68,7 +68,7 @@ int sceDbcInit(void)
     if (D_00363d10 == 1)
         return 1;
     D_01e2fe40 = 0;
-    func_00308b30(0);
+    sceSifInitRpc(0);
     while (1) {
         if (sceSifBindRpc(&D_01e2d980_c, 0x80001300, 0) < 0)
             {
@@ -83,8 +83,8 @@ int sceDbcInit(void)
     }
     v = func_002f4a20();
     if ((v >> 4) != 0x31) {
-        func_003080d0("libdbc: Module version mismatch ");
-        func_003080d0("[libdbc.a = %d.%02x, dbcman.irx = %d.%02x]\n", 3, 0x10, v >> 8, v & 0xff);
+        scePrintf("libdbc: Module version mismatch ");
+        scePrintf("[libdbc.a = %d.%02x, dbcman.irx = %d.%02x]\n", 3, 0x10, v >> 8, v & 0xff);
         return 0;
     }
     while (1) {
@@ -380,7 +380,7 @@ int sceDbcSendData2(int a, int t, int *sz, char *data)
     p->n = *sz;
     for (i = 0; i < *sz; i++)
         p->buf[i] = data[i];
-    if (func_003096b8(D_01e2d9f8[D_00363d14]) == 1) {
+    if (sceSifCheckStatRpc(D_01e2d9f8[D_00363d14]) == 1) {
         func_002f5c48("dbcman : SendData2 BUSY\n");
         func_00305640(D_01e2fe40);
         return 0;
@@ -406,7 +406,7 @@ int sceDbcSendData3(int a, int b, int *size, unsigned char *buf, void *end)
         return 0;
     }
     func_00305660(D_01e2fe40);
-    if (func_003096b8(D_01e2d9d0) == 1) {
+    if (sceSifCheckStatRpc(D_01e2d9d0) == 1) {
         func_002f5c48("dbcman : SendData3 BUSY\n");
         func_00305640(D_01e2fe40);
         return 0;

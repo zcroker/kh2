@@ -5,14 +5,14 @@
  * this project's MIT License. */
 extern int DIntr(void);
 extern void EIntr(void);
-extern int func_0030ffd8(void);
+extern int iAllocTimerCounter(void);
 extern void func_002fde18(void *, int, int);
 
 /* ---- 0x310990 */
 typedef struct E { struct E *next; int a, b, c; } E;
 extern E D_01e3af00[64];
 extern E *D_01e3b300_e asm("D_01e3b300");
-int func_00310990(void)
+int timer_alarm_init(void)
 {
     int i;
     D_01e3b300_e = D_01e3af00;
@@ -27,7 +27,7 @@ typedef struct Node { struct Node *next; int x4; int (*fn)(unsigned int, int, in
 /* the free-list head is volatile here (alarm handler, runs in interrupt context): the second `ld ra` that the
  * original keeps after these accesses is only there because a volatile access sits between the two */
 extern volatile int D_01e3b300_i asm("D_01e3b300");
-int func_003109e0(unsigned int a, int b, int c, Node* n)
+int timer_alarm_callback(unsigned int a, int b, int c, Node* n)
 {
     int r = n->fn(((unsigned int)n << 4) | (a & 0xfe) | 1, b, c, n->arg);
     if (r == 0) {
@@ -42,8 +42,8 @@ int func_003109e0(unsigned int a, int b, int c, Node* n)
 /* ---- 0x310a40 */
 typedef struct Alarm { struct Alarm *next; volatile int id; void *handler; void *arg; } Alarm;
 extern Alarm *D_01e3b300_a asm("D_01e3b300");
-extern void func_00310768_v(int, long, void *, void *) asm("func_00310768");
-extern void func_003102e0_v(int) asm("func_003102e0");
+extern void func_00310768_v(int, long, void *, void *) asm("SetTimerHandler");
+extern void func_003102e0_v(int) asm("StartTimerCounter");
 static inline Alarm *alloc_alarm(void)
 {
     Alarm *a = D_01e3b300_a;
@@ -56,7 +56,7 @@ static inline void free_alarm(Alarm *a)
     a->next = D_01e3b300_a;
     D_01e3b300_a = a;
 }
-int func_00310a40(long time, void *handler, void *arg)
+int SetTimerAlarm(long time, void *handler, void *arg)
 {
     Alarm *a;
     int st;
@@ -70,7 +70,7 @@ int func_00310a40(long time, void *handler, void *arg)
             EIntr();
         return 0x80008005;
     }
-    id = func_00310048();
+    id = AllocTimerCounter();
     if (id < 0) {
         free_alarm(a);
         a->id = 0;
@@ -81,7 +81,7 @@ int func_00310a40(long time, void *handler, void *arg)
         a->handler = handler;
         a->arg = arg;
         a->id = id;
-        func_00310768_v(id, time, func_003109e0, a);
+        func_00310768_v(id, time, timer_alarm_callback, a);
         func_003102e0_v(id);
         if (st)
             EIntr();
@@ -92,7 +92,7 @@ int func_00310a40(long time, void *handler, void *arg)
 /* ---- 0x310b70 */
 struct MC { struct MC *next; volatile int id; int a; int b; };
 extern struct MC *D_01e3b300_m asm("D_01e3b300");
-extern int func_00310670_m(int, int, void *, void *) asm("func_00310670");
+extern int func_00310670_m(int, int, void *, void *) asm("iSetTimerHandler");
 static __inline__ struct MC *mc_alloc(void)
 {
     struct MC *p = D_01e3b300_m;
@@ -107,7 +107,7 @@ static __inline__ void mc_free(struct MC *p)
     p->next = h;
     p->id = 0;
 }
-int func_00310b70(int a0, int a1, int a2)
+int iSetTimerAlarm(int a0, int a1, int a2)
 {
     struct MC *p;
     int id;
@@ -116,7 +116,7 @@ int func_00310b70(int a0, int a1, int a2)
     p = mc_alloc();
     if (p == 0)
         return 0x80008005;
-    id = func_0030ffd8();
+    id = iAllocTimerCounter();
     if (id < 0) {
         mc_free(p);
         return id;
@@ -124,15 +124,15 @@ int func_00310b70(int a0, int a1, int a2)
     p->a = a1;
     p->b = a2;
     p->id = id;
-    func_00310670_m(id, a0, func_003109e0, p);
-    func_00310230(id);
+    func_00310670_m(id, a0, timer_alarm_callback, p);
+    iStartTimerCounter(id);
     return ((int)p << 4) | (id & 0xfe) | 1;
 }
 
 /* ---- 0x310c60 */
 typedef struct Sem_w8025 { struct Sem_w8025 *next; volatile int id; } Sem_w8025;
 extern Sem_w8025 *D_01e3b300_s asm("D_01e3b300");
-int func_00310c60(unsigned int id)
+int ReleaseTimerAlarm(unsigned int id)
 {
     int s, t;
     Sem_w8025 *p = (Sem_w8025 *)((id >> 8) << 4);
@@ -142,7 +142,7 @@ int func_00310c60(unsigned int id)
             EIntr();
         return 0x80008002;
     }
-    t = func_00310130(p->id);
+    t = FreeTimerCounter(p->id);
     p->next = D_01e3b300_s;
     D_01e3b300_s = p;
     p->id = 0;
@@ -153,13 +153,13 @@ int func_00310c60(unsigned int id)
 
 /* ---- 0x310d08 */
 typedef struct { int next; volatile int id; } Sem_w1055;
-int func_00310d08(unsigned int id)
+int iReleaseTimerAlarm(unsigned int id)
 {
     Sem_w1055 *s = (Sem_w1055 *)((id >> 8) << 4);
     int r, t;
     if ((int)id < 0 || ((id ^ s->id) & 0xff))
         return 0x80008002;
-    r = func_00310090(s->id);
+    r = iFreeTimerCounter(s->id);
     if (r == 0) {
         t = D_01e3b300_i;
         D_01e3b300_i = (int)s;

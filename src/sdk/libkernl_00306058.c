@@ -132,7 +132,7 @@ extern void func_00305660(int);
 extern void func_003054d0(int);
 extern void func_00305550(int);
 extern void func_00305590(int);
-extern void func_00308150(const char *);
+extern void sio_printf(const char *);
 void func_00306320(Queue_w3754 *s)
 {
     unsigned char *b = s->type;
@@ -156,13 +156,13 @@ void func_00306320(Queue_w3754 *s)
         case 0: func_00305550(a[i]); break;
         case 1: func_003054d0(a[i]); break;
         case 2: func_00305590(a[i]); break;
-        default: func_00308150(D_00377e28); break;
+        default: sio_printf(D_00377e28); break;
         }
     }
 }
 
 /* libkernl / sifrpc / libmc / libcdvd / deci2 misc (Sony PS2 Runtime Library 3.0.0) */
-extern int func_0030dd70(void);
+extern int loadfile_bind(void);
 
 struct ThreadParam { int status; void (*entry)(void*); void *stack; int stackSize; void *gpReg; int initPriority; int currentPriority; unsigned int attr; unsigned int option; int waitType; int waitId; int wakeupCount; };
 struct SemaParam { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; };

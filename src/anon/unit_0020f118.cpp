@@ -5,7 +5,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 // 0020f118 (was src/anon/batch_w14.cpp)
 namespace n0020f118 {
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
-u8 func_002f3918(void*, void*) asm("func_002f3918");
+u8 sceDmaSend(void*, void*) asm("sceDmaSend");
 extern void* D_003591c8 asm("D_003591c8");
 extern u8 D_003598e0[] asm("D_003598e0");
 /*TARGET 0020f118*/
@@ -16,7 +16,7 @@ s32 func_0020f118(void) asm("func_0020f118");
 
 s32 func_0020f118(void) {
     sceGsSyncPath(0, 0);
-    return func_002f3918(D_003591c8, D_003598e0);
+    return sceDmaSend(D_003591c8, D_003598e0);
 }
 }  // namespace n0020f118
 
@@ -25,14 +25,14 @@ namespace n0020f150 {
 // 0x001e1ce0: definition moved into src/anon/unit_001e0cb8.cpp
 
 void sceGsSyncPath(u32, u32) asm("sceGsSyncPath");
-u8 func_002f3918(u32, void*) asm("func_002f3918");
+u8 sceDmaSend(u32, void*) asm("sceDmaSend");
 extern u32 D_003591c8 asm("D_003591c8");
 extern u8 D_00359910 asm("D_00359910");
 /*TARGET 0020f150*/
 u8 func_0020f150(void) asm("func_0020f150");
 u8 func_0020f150(void) {
     sceGsSyncPath(0, 0);
-    return func_002f3918(D_003591c8, &D_00359910);
+    return sceDmaSend(D_003591c8, &D_00359910);
 }
 }  // namespace n0020f150
 
@@ -42,14 +42,14 @@ extern u64 D_01da8bb0[] asm("D_01da8bb0");
 extern u64 D_00359940[] asm("D_00359940");
 extern u32 D_003591c8 asm("D_003591c8");
 void sceGsSyncPath(u32, u32) asm("sceGsSyncPath");
-u8 func_002f3918(u32, void*) asm("func_002f3918");
+u8 sceDmaSend(u32, void*) asm("sceDmaSend");
 /*TARGET 0020f188*/
 s32 func_0020f188(void) asm("func_0020f188");
 s32 func_0020f188(void) {
     D_00359940[4] = D_01da8bb0[8];
     D_00359940[5] = D_01da8bb0[9];
     sceGsSyncPath(0, 0);
-    return func_002f3918(D_003591c8, D_00359940);
+    return sceDmaSend(D_003591c8, D_00359940);
 }
 }  // namespace n0020f188
 

@@ -6,4 +6,4 @@
  * The u64 -> float conversion calls libgcc's __floatdisf at 0x311af0 directly (gcc's own expansion
  * would link to a different copy). */
 extern float __floatdisf(long);
-float func_00310900(unsigned long x);  // 0x00310900: definition moved into src/sdk/libkernl_00310048.c
+float TimerBusClock2Freq(unsigned long x);  // 0x00310900: definition moved into src/sdk/libkernl_00310048.c

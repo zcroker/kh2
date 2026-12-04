@@ -289,7 +289,7 @@ extern u8 D_00350ca0[];
 extern u32 D_00350c88;
 Ent17* func_001ae460(u32);
 s32 func_002f79c8(s32);
-s32 func_002f7be8(u32, s32, u32, u8*);
+s32 sceCdRead(u32, s32, u32, u8*);
 void func_001ae620(void);
 void func_001ae650(void);
 void func_001ae678(void);  // to_306698_arg10

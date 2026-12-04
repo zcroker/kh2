@@ -8,7 +8,7 @@
 typedef struct { int a, b, c; } E;
 extern E *D_01e357e4;
 extern E *D_01e357ec;
-void func_00308730(int x)
+void sceSifRemoveCmdHandler(int x)
 {
     if (x < 0) D_01e357e4[x & 0x7fffffff].a = 0;
     else D_01e357ec[x].a = 0;
@@ -17,11 +17,11 @@ void func_00308730(int x)
 /* ---- 0x308780 */
 typedef struct { unsigned int src; unsigned int dest; int size; unsigned int attr; } Dma;
 typedef struct { unsigned int size; unsigned int dest; int cid; unsigned int opt; } Hdr;
-extern void func_00308a80(void *, int);
+extern void sceSifWriteBackDCache(void *, int);
 extern int func_003059f0(Dma *, int);
 extern int func_003059e0(Dma *, int);
 extern unsigned int D_01e357e0;
-unsigned int func_00308780(int cid, int mode, Hdr *pkt, unsigned int pktsize, void *src, void *dest, int size)
+unsigned int sif_send_cmd_common(int cid, int mode, Hdr *pkt, unsigned int pktsize, void *src, void *dest, int size)
 {
     Dma dma[2];
     int count;
@@ -37,7 +37,7 @@ unsigned int func_00308780(int cid, int mode, Hdr *pkt, unsigned int pktsize, vo
         pkt->dest = (unsigned int)dest;
         count++;
         if (mode & 4)
-            func_00308a80(src, size);
+            sceSifWriteBackDCache(src, size);
     } else {
         pkt->size = pkt->size & 0xff;
         pkt->dest = 0;
@@ -49,7 +49,7 @@ unsigned int func_00308780(int cid, int mode, Hdr *pkt, unsigned int pktsize, vo
     *(unsigned char *)pkt = pktsize;
     dma[count].attr = 0x44;
     count++;
-    func_00308a80(pkt, pktsize);
+    sceSifWriteBackDCache(pkt, pktsize);
     if (mode & 1)
         return func_003059f0(dma, count);
     else
@@ -57,7 +57,7 @@ unsigned int func_00308780(int cid, int mode, Hdr *pkt, unsigned int pktsize, vo
 }
 
 /* ---- 0x3088b8 */
-extern int func_00308780_i(int, int, int, int, int, int, int) asm("func_00308780");
+extern int func_00308780_i(int, int, int, int, int, int, int) asm("sif_send_cmd_common");
 int sceSifSendCmd(int a, int b, int c, int d, int e, int f)
 {
     return func_00308780_i(a, 0, b, c, d, e, f);

@@ -12,7 +12,7 @@ extern void func_0030f468(int);
 extern int D_003660c8;
 extern char *D_003660cc;
 
-int func_00305be8(int fd, int a, int b)
+int glue_write(int fd, int a, int b)
 {
     if (fd != 1 && fd != 2)
         goto fail;
@@ -26,7 +26,7 @@ fail:
     return -1;
 }
 
-int func_00305c68(int fd, int a, int b)
+int glue_read(int fd, int a, int b)
 {
     if (fd != 0)
         goto fail;
@@ -42,11 +42,11 @@ fail:
 
 int func_00305ce0(void) { *func_00316d08() = 5; return -1; }
 
-int func_00305d08(int fd) { return -1; }
+int glue_close(int fd) { return -1; }
 
 int func_00305d10(void) { return -1; }
 
-int func_00305d18(int fd, int off, int whence) { return -1; }
+int glue_lseek(int fd, int off, int whence) { return -1; }
 
 void *func_00305d20(int incr)
 {
@@ -75,19 +75,19 @@ void *func_00305d20(int incr)
     return old;
 }
 
-int func_00305dd0(int fd) { return 1; }
+int glue_isatty(int fd) { return 1; }
 
 struct stat_ { short st_dev; unsigned short st_ino; unsigned int st_mode; char pad[64]; long st_blksize; };
-int func_00305dd8(int fd, struct stat_ *st)
+int glue_fstat(int fd, struct stat_ *st)
 {
     st->st_mode = 0x2000;
     st->st_blksize = 0;
     return 0;
 }
 
-int func_00305df0(void) { return 1; }
+int glue_getpid(void) { return 1; }
 
-int func_00305df8(int a, int b)
+int glue_kill(int a, int b)
 {
     if (a == 1)
         func_0030f468(b);

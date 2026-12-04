@@ -6,7 +6,7 @@ typedef unsigned int u_int;
 /* SIO putc: wait while the TX FIFO is full, then write the byte.
  * The empty asm hides the FIFO address from gcc so the store is a plain sb through a
  * register (lui/ori) that gcc can put in the jr delay slot, like the original. */
-int func_00306e48(int c);  // 0x00306e48: definition moved into src/sdk/kprintf.c
+int sio_putc(int c);  // 0x00306e48: definition moved into src/sdk/kprintf.c
 
 typedef struct { u_int data, addr; int size, mode; } SifDmaData_w3695;
 extern void *memcpy(void *, const void *, int);
@@ -18,4 +18,4 @@ extern const u_int D_01e357e0;
 
 /* Copies n DMA entries, appends a 16-byte transfer of D_003780c0 to the IOP address in
  * D_01e357e0, then starts the list (mode 0: normal, else the interrupt-safe variant). */
-int func_00308248(SifDmaData_w3695 *src, int n, int mode);  // 0x00308248: definition moved into src/sdk/libkernl_003081d0.c
+int sifcmd_set_dma_with_tail(SifDmaData_w3695 *src, int n, int mode);  // 0x00308248: definition moved into src/sdk/libkernl_003081d0.c

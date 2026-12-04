@@ -9,7 +9,7 @@ typedef struct { int pad[9]; int serve; } ClientData;
 extern int SignalSema(int);
 extern int iSignalSema(int);
 extern int WaitSema(int);
-extern int func_003096b8(ClientData *);
+extern int sceSifCheckStatRpc(ClientData *);
 
 extern ClientData D_01e2d900;
 
@@ -23,7 +23,7 @@ int func_002f1da0(int mode)
         SignalSema(D_00378ae0);
         return 0;
     case 1:
-        return func_003096b8(&D_01e2d900);
+        return sceSifCheckStatRpc(&D_01e2d900);
     }
     return -1;
 }

@@ -156,7 +156,7 @@ s32 toupper(s32 c);  // 0x002ffbe0: definition moved into src/newlib/libc/touppe
 // EnableIntc followed by sync.l.
 void iEnableIntc(u32 n);  // 0x003062a0: definition moved into src/sdk/libkernl_00306058.c
 
-u32 func_00308200(s32 i);  // 0x00308200: definition moved into src/sdk/libkernl_003081d0.c
+u32 sceSifGetSreg(s32 i);  // 0x00308200: definition moved into src/sdk/libkernl_003081d0.c
 
 typedef void (*VFn1)(void*);
 void sa__MUSICAL_TARGET__close(void** o);  // 0x00322968: definition moved into src/anon/unit_00321728.cpp

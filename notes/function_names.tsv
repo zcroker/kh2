@@ -2078,3 +2078,186 @@ addr	name	source	confidence	reason
 00258d40	set_short_pair	deepseek-verified3	confirmed	stores two short arguments into global variables
 002467b8	queue_push_word	deepseek-verified3	corrected	pushes computed pointer into queue with size four
 00324bc0	obj_ctor_copy	deepseek-verified3	confirmed	sets vtable then copies object fields from source; copy constructor
+002fbb50	sceMcEnd	opus-helper	sure	libmc: closes the libmc semaphores after sceMcSync
+002fbba8	mc_rpc_end_callback	opus-helper	sure	libmc: RPC end callback that signals the sync semaphore
+002fbbb8	sceMcChangeThreadPriority	opus-helper	likely	libmc: mcserv RPC 0x14 (CHG_PRITY), one int argument
+002fbc78	sceMcGetSlotMax	opus-helper	likely	libmc: synchronous mcserv RPC 0x15 with a port argument, returns the count
+002fbd38	sceMcOpen	opus-helper	sure	libmc: mcserv RPC 2 (open) with port, slot, name, mode
+002fbe60	sceMcMkdir	opus-helper	sure	libmc: calls sceMcOpen with mode 0x40 (CREAT dir)
+002fbe98	sceMcClose	opus-helper	sure	libmc: mcserv RPC 3 (close)
+002fbf58	sceMcSeek	opus-helper	sure	libmc: mcserv RPC 4 (seek)
+002fc038	mc_read_end_callback	opus-helper	sure	libmc: sceMcRead end callback copying unaligned head/tail bytes
+002fc0e8	sceMcRead	opus-helper	sure	libmc: mcserv RPC 5 (read)
+002fc200	sceMcWrite	opus-helper	sure	libmc: mcserv RPC 6 (write)
+002fc378	sceMcSync	opus-helper	sure	libmc: waits on the end semaphore, returns command and result
+002fc440	mc_getinfo_end_callback	opus-helper	sure	libmc: sceMcGetInfo end callback storing type/free/format
+002fc498	sceMcGetInfo	opus-helper	sure	libmc: mcserv RPC 1 (get info)
+002fc688	sceMcGetDir	opus-helper	sure	libmc: mcserv RPC 13 (get dir) with maxent and table
+002fc7d8	mc_chdir_end_callback	opus-helper	sure	libmc: sceMcChdir end callback copying the path
+002fc868	sceMcChdir	opus-helper	sure	libmc: mcserv RPC 12 (chdir)
+002fc9a8	sceMcFormat	opus-helper	sure	libmc: mcserv RPC 16 (format)
+002fca78	sceMcDelete	opus-helper	sure	libmc: mcserv RPC 15 (delete)
+002fcb98	sceMcFlush	opus-helper	sure	libmc: mcserv RPC 10 (flush)
+002fcc58	sceMcSetFileInfo	opus-helper	sure	libmc: mcserv RPC 14 (set info) with info and flags
+002fce28	sceMcRename	opus-helper	sure	libmc: RPC 14 with a second name (rename via set info)
+002fcf80	sceMcUnformat	opus-helper	sure	libmc: mcserv RPC 17 (unformat)
+002fd050	sceMcGetEntSpace	opus-helper	sure	libmc: mcserv RPC 18 (get entry space)
+002f3490	dma_wait_channel_stop	opus-helper	likely	libdma: spins on CHCR.STR, prints libdma: sync timeout
+002f3500	dma_wait_qwc	opus-helper	likely	libdma: spins until channel QWC reaches n (sync timeout)
+002f3588	dma_spr_addr	opus-helper	sure	libdma: maps a 0x7xxxxxxx scratchpad address to its DMA form
+002f35b0	dma_bzero	opus-helper	likely	libdma: byte-zero loop used by sceDmaReset
+002f35e8	sceDmaGetChan	opus-helper	sure	libdma: returns channel table entry for id < 10
+002f3610	sceDmaReset	opus-helper	sure	libdma: clears all channels and D_CTRL/D_STAT, puts a zero env
+002f36f0	sceDmaPutEnv	opus-helper	sure	libdma: writes D_CTRL/D_PCR/D_SQWC/D_RBOR/D_RBSR from env
+002f3900	sceDmaPutStallAddr	opus-helper	sure	libdma: writes D_STADR, returns old value
+002f3918	sceDmaSend	opus-helper	sure	libdma: source-chain start (TADR, CHCR mod 1 dir 1)
+002f3980	sceDmaSendN	opus-helper	sure	libdma: normal-mode send (MADR, QWC, CHCR 0x101)
+002f39f8	sceDmaSendI	opus-helper	sure	libdma: interleave-mode send (CHCR 0x109)
+002f3a70	sceDmaRecv	opus-helper	sure	libdma: chain-mode receive (dir 0)
+002f3ab8	sceDmaRecvN	opus-helper	sure	libdma: normal-mode receive (MADR, QWC, dir 0)
+002f3b38	sceDmaRecvI	opus-helper	sure	libdma: interleave-mode receive (dir 0)
+002f3bb8	sceDmaSync	opus-helper	sure	libdma: mode 1 polls STR, else waits for channel stop
+002f3bf0	sceDmaSyncN	opus-helper	sure	libdma: mode 1 polls QWC, else waits for QWC
+002f3c28	sceDmaPause	opus-helper	likely	libdma: clears CHCR.STR with D_ENABLEW suspend, returns old CHCR
+002f3cc0	sceDmaRestart	opus-helper	likely	libdma: writes CHCR, returns old STR bit
+0030bb90	sceRemove	opus-helper	sure	filestub: fileio RPC 6 (remove), between sceIoctl2 and sceMkdir
+0030bd68	sceRmdir	opus-helper	sure	filestub: fileio RPC 8 (rmdir), between sceMkdir and sceFormat
+0030c138	sceDelDrv	opus-helper	sure	filestub: fileio RPC 16 (deldrv), after sceAddDrv
+0030c158	sceDopen	opus-helper	sure	filestub: fileio RPC 9 (dopen), allocates an iob, before sceDclose
+0030caf0	sceChdir	opus-helper	sure	filestub: fileio RPC 18 (chdir), between sceRename and sceSync
+0030cf40	sceUmount	opus-helper	sure	filestub: fileio RPC 21 (umount), between sceMount and sceLseek64
+0030a3f8	fileio_init	opus-helper	likely	filestub: binds RPC 0x80000001, registers cmd handlers, version RPC 255
+0030a600	fileio_check_version	opus-helper	likely	filestub: compares the server version word with the library one
+0030a690	sceFsReset	opus-helper	likely	filestub: clears the initialised flag and the version word
+00309be8	stdio_init_semas	opus-helper	sure	creates SceStdioIobSema and SceStdioQueSema
+00309c58	iob_count_used	opus-helper	likely	counts used entries of the 32-entry iob table under the iob semaphore
+00309cd8	iob_alloc	opus-helper	likely	takes a free iob entry under the iob semaphore
+00309d60	fileio_call_rpc_retry	opus-helper	sure	sceSifCallRpc with backoff retry (up to 100 tries)
+00309e50	iob_get	opus-helper	likely	returns iob entry n (< 32) under the iob semaphore
+00309ec0	fileio_rpc_end_callback	opus-helper	sure	fileio RPC end handler copying results by fno, signals sema
+0030a278	fileio_init_sema	opus-helper	sure	creates SceStdioFioSema
+0030a2d0	fileio_lock	opus-helper	sure	init sema then WaitSema(fio sema)
+0030a300	fileio_unlock	opus-helper	sure	SignalSema(fio sema)
+00308200	sceSifGetSreg	opus-helper	sure	sifcmd: returns software register i
+00308248	sifcmd_set_dma_with_tail	opus-helper	likely	sifcmd: copies the DMA list, appends a 16-byte tail transfer, starts SIF DMA
+00308310	sifcmd_set_dma	opus-helper	likely	sifcmd: SIF DMA through the cmd path when sifcmd is initialised (DIntr)
+00308398	isifcmd_set_dma	opus-helper	likely	sifcmd: interrupt-context version of sifcmd_set_dma
+003083d0	sceSifInitCmd	opus-helper	sure	sifcmd: sets up cmd data, system handlers, DMAC 5 handler, sends 0x80000002
+00308650	sceSifExitCmd	opus-helper	sure	sifcmd: disables DMAC 5, removes its handler, clears init flag
+003086b8	sceSifAddCmdHandler	opus-helper	sure	sifcmd: stores func/data in the sys or user handler table by cid sign
+00308730	sceSifRemoveCmdHandler	opus-helper	sure	sifcmd: clears the handler entry by cid sign
+00308780	sif_send_cmd_common	opus-helper	likely	sifcmd: common body of sceSifSendCmd/isceSifSendCmd
+00308938	sifcmd_dmac_handler	opus-helper	likely	sifcmd: DMAC channel 5 interrupt handler registered by sceSifInitCmd
+00308a80	sceSifWriteBackDCache	opus-helper	sure	sifcmd: data cache writeback loop (cache 0x18) before SIF DMA
+00308b30	sceSifInitRpc	opus-helper	sure	sifrpc: calls sceSifInitCmd, registers handlers 0x80000008..0c
+00308cd0	sceSifExitRpc	opus-helper	sure	sifrpc: sceSifExitCmd and clears the rpc init flag
+00308cf8	sifrpc_get_packet	opus-helper	likely	sifrpc: allocates a free packet from the pool with a new id
+00308da0	sifrpc_free_packet	opus-helper	likely	sifrpc: marks a packet free
+00308dc0	sifrpc_get_fpacket	opus-helper	likely	sifrpc: next packet from the ring buffer
+00308df0	sifrpc_get_fpacket2	opus-helper	likely	sifrpc: packet by index, else ring buffer
+00308e30	sifrpc_request_end	opus-helper	likely	sifrpc: cmd 0x80000008 handler registered by sceSifInitRpc
+00308f00	sifrpc_retry_end_alarm	opus-helper	likely	sifrpc: alarm callback resending cmd 0x80000008
+00308f40	sifrpc_request_rdata	opus-helper	likely	sifrpc: cmd 0x8000000c handler (GetOtherData on IOP request)
+00309178	sifrpc_search_server	opus-helper	likely	sifrpc: finds the server with sid k in the queue lists
+003091c8	sifrpc_retry_bind_alarm	opus-helper	likely	sifrpc: alarm callback resending the bind reply
+00309208	sifrpc_request_bind	opus-helper	likely	sifrpc: cmd 0x80000009 handler answering a bind
+003096b8	sceSifCheckStatRpc	opus-helper	sure	sifrpc: returns 1 while the client's packet is busy
+003096f8	sceSifSetRpcQueue	opus-helper	sure	sifrpc: initialises a queue and appends it to the queue list
+00309860	sceSifRemoveRpc	opus-helper	sure	sifrpc: unlinks a server from a queue
+003098f8	sceSifRemoveRpcQueue	opus-helper	sure	sifrpc: unlinks a queue from the queue list
+00309988	sceSifGetNextRequest	opus-helper	sure	sifrpc: pops the next request of a queue
+00309ba8	sceSifRpcLoop	opus-helper	sure	sifrpc: loop GetNextRequest/ExecRequest then SleepThread
+0030d820	sceSifInitIopHeap	opus-helper	sure	iopheap: binds RPC 0x80000003
+0030d8a8	sceSifAllocIopHeap	opus-helper	sure	iopheap: RPC 1 with a size
+0030d918	sceSifAllocSysMemory	opus-helper	likely	iopheap: RPC 4 with three ints (type, size, addr)
+0030da10	sceSifFreeSysMemory	opus-helper	likely	iopheap: one-arg wrapper of the RPC 2 free call
+0030da30	sceSifLoadIopHeap	opus-helper	sure	iopheap: RPC 3 with a file name and address
+0030db20	sceSifQueryMemSize	opus-helper	likely	iopheap: RPC 5 no args
+0030db90	sceSifQueryMaxFreeMemSize	opus-helper	likely	iopheap: RPC 6 no args
+0030dc00	sceSifQueryTotalFreeMemSize	opus-helper	likely	iopheap: RPC 7 no args
+0030dc70	sceSifQueryBlockTopAddress	opus-helper	likely	iopheap: RPC 8 with an address
+0030dcf0	sceSifQueryBlockSize	opus-helper	likely	iopheap: RPC 9 with an address
+0030dd70	loadfile_bind	opus-helper	likely	eeloadfile: binds RPC 0x80000006 and runs version RPC 255
+0030de70	loadfile_check_version	opus-helper	likely	eeloadfile: compares server version word with the library one
+0030df00	sceSifLoadFileReset	opus-helper	likely	eeloadfile: clears the bound flag and version word
+0030e140	sceSifStopModule	opus-helper	likely	eeloadfile: LOADFILE RPC 7 (module stop) with args and result
+0030e348	sceSifUnloadModule	opus-helper	likely	eeloadfile: LOADFILE RPC 8 (unload) with a module id
+0030e3d8	sceSifSearchModuleByName	opus-helper	sure	eeloadfile: LOADFILE RPC 9 with a name
+0030e478	sceSifSearchModuleByAddress	opus-helper	sure	eeloadfile: LOADFILE RPC 10 with an address
+0030e508	sceSifLoadModuleBuffer	opus-helper	likely	eeloadfile: buffer-load RPC 6 wrapper without result
+0030e528	sceSifLoadStartModuleBuffer	opus-helper	likely	eeloadfile: buffer-load RPC 6 wrapper with result
+0030e548	loadfile_load_module	opus-helper	sure	eeloadfile: common module load RPC body (fno parameter)
+0030e770	sceSifLoadModule	opus-helper	sure	eeloadfile: loadfile_load_module(fno 0) without result
+0030e790	sceSifLoadStartModule	opus-helper	sure	eeloadfile: loadfile_load_module(fno 0) with result
+0030e8b8	sceSifLoadElfPart	opus-helper	sure	eeloadfile: ELF load RPC with name and section
+0030e900	loadfile_iop_read	opus-helper	likely	eeloadfile: LOADFILE RPC 3 reads IOP memory (addr, data, size)
+0030e9f0	loadfile_iop_set_val	opus-helper	likely	eeloadfile: LOADFILE RPC 2 writes an IOP value by type
+0030f620	SetT2	opus-helper	likely	timer: interrupt-safe store to a timer-2 register address
+0030f690	SetT2_COUNT	opus-helper	likely	timer: SetT2(T2_COUNT 0xb0001000)
+0030f6a0	SetT2_MODE	opus-helper	likely	timer: SetT2(T2_MODE 0xb0001010)
+0030f6b0	SetT2_COMP	opus-helper	likely	timer: SetT2(T2_COMP 0xb0001020)
+0030f6c0	InitTimer	opus-helper	sure	timer: builds counter pool, AddIntcHandler(11), starts T2 in a mode
+0030f818	EndTimer	opus-helper	sure	timer: removes the INTC 11 handler, stops T2
+0030f900	StartTimerSystemTime	opus-helper	sure	timer: sets T2 CUE, schedules the next compare
+0030f990	StopTimerSystemTime	opus-helper	sure	timer: clears T2 CUE
+0030fa10	timer_set_next_compare	opus-helper	likely	timer: programs T2_COMP for the nearest alarm
+0030fba0	timer_alarm_insert	opus-helper	likely	timer: inserts a counter in the alarm list
+0030fc28	timer_alarm_unlink	opus-helper	likely	timer: unlinks a counter from the alarm list
+0030fc60	timer_intc_handler	opus-helper	likely	timer: INTC 11 handler registered by InitTimer
+0030ff08	iGetTimerSystemTime	opus-helper	sure	timer: reads T2 count with overflow word and prescale
+0030ff58	GetTimerSystemTime	opus-helper	sure	timer: same read with DIntr/EIntr
+0030ffd8	iAllocTimerCounter	opus-helper	sure	timer: takes a counter from the pool, returns its id
+00310048	AllocTimerCounter	opus-helper	sure	timer: DIntr wrapper of iAllocTimerCounter
+00310090	iFreeTimerCounter	opus-helper	sure	timer: returns a counter to the pool
+00310130	FreeTimerCounter	opus-helper	sure	timer: DIntr wrapper of iFreeTimerCounter
+00310180	iGetTimerUsedUnusedCounters	opus-helper	sure	timer: used count and 128 - used
+003101d0	GetTimerUsedUnusedCounters	opus-helper	sure	timer: DIntr wrapper
+00310230	iStartTimerCounter	opus-helper	sure	timer: sets counter start time and running flag
+003102e0	StartTimerCounter	opus-helper	sure	timer: DIntr wrapper of iStartTimerCounter
+00310330	iStopTimerCounter	opus-helper	sure	timer: accumulates elapsed time, clears running flag
+003103f8	StopTimerCounter	opus-helper	sure	timer: DIntr wrapper of iStopTimerCounter
+00310448	SetTimerCount	opus-helper	sure	timer: sets a counter's total, returns the old count
+00310518	iGetTimerBaseTime	opus-helper	sure	timer: start - total of a running counter
+00310560	GetTimerBaseTime	opus-helper	sure	timer: DIntr wrapper
+003105b0	iGetTimerCount	opus-helper	sure	timer: total plus elapsed time
+00310620	GetTimerCount	opus-helper	sure	timer: DIntr wrapper
+00310670	iSetTimerHandler	opus-helper	sure	timer: sets a counter's alarm time, handler and arg
+00310768	SetTimerHandler	opus-helper	sure	timer: DIntr wrapper
+003107e8	TimerBusClock2USec	opus-helper	sure	timer: bus clocks / 147456000 to sec and usec
+00310890	TimerUSec2BusClock	opus-helper	sure	timer: sec, usec to bus clocks (147456000 Hz)
+00310900	TimerBusClock2Freq	opus-helper	sure	timer: 147456000.0 / clocks
+00310990	timer_alarm_init	opus-helper	likely	alarm: builds the 64-entry alarm free list
+003109e0	timer_alarm_callback	opus-helper	likely	alarm: timer handler calling the alarm handler, frees on 0
+00310a40	SetTimerAlarm	opus-helper	sure	alarm: alloc alarm + AllocTimerCounter + SetTimerHandler + StartTimerCounter
+00310b70	iSetTimerAlarm	opus-helper	sure	alarm: interrupt-context version using the i* timer calls
+00310c60	ReleaseTimerAlarm	opus-helper	sure	alarm: FreeTimerCounter and frees the alarm (DIntr)
+00310d08	iReleaseTimerAlarm	opus-helper	sure	alarm: iFreeTimerCounter and frees the alarm
+00306e48	sio_putc	opus-helper	sure	kprintf: waits for SIO TX FIFO space, writes the byte
+00306e80	kprintf_deci2_putc	opus-helper	likely	kprintf: line-buffered output flushed through the Deci2 TTY
+00306f30	kprintf_sio_putc	opus-helper	sure	kprintf: sio_putc with \n to \r\n
+00306f68	kprintf_double_to_int	opus-helper	likely	kprintf: integer part of a double from its bits
+00306ff8	kprintf_put_double	opus-helper	likely	kprintf: %e/%f double output
+003071d0	kprintf_vformat	opus-helper	likely	kprintf: core formatter with an output callback
+00307f40	kprintf_out_deci2	opus-helper	sure	kprintf: output callback to kprintf_deci2_putc
+00307f68	kprintf_out_sio	opus-helper	sure	kprintf: output callback to kprintf_sio_putc
+00307f90	kprintf_sub_format	opus-helper	likely	kprintf: nested formatter that consumes the remaining size
+00307fe0	sceVsnprintf	opus-helper	likely	kprintf: vformat into a buffer with size
+00308018	sceSnprintf	opus-helper	likely	kprintf: varargs vformat into a buffer with size
+00308060	sceVprintf	opus-helper	likely	kprintf: vformat to Deci2 with DIntr
+003080d0	scePrintf	opus-helper	likely	kprintf: varargs vformat to Deci2 (libmc bind error messages)
+00308150	sio_printf	opus-helper	likely	kprintf: varargs vformat to the SIO
+00305be8	glue_write	opus-helper	sure	glue: newlib writer.c aliases write to it; Deci2 TTY for fd 1/2
+00305c68	glue_read	opus-helper	sure	glue: newlib readr.c aliases read to it; Deci2 TTY for fd 0
+00305d08	glue_close	opus-helper	sure	glue: newlib closer.c alias
+00305d18	glue_lseek	opus-helper	sure	glue: newlib lseekr.c alias
+00305dd0	glue_isatty	opus-helper	sure	glue: newlib makebuf.c alias
+00305dd8	glue_fstat	opus-helper	sure	glue: newlib fstatr.c alias
+00305df0	glue_getpid	opus-helper	sure	glue: newlib signalr.c alias
+00305df8	glue_kill	opus-helper	sure	glue: newlib signalr.c alias
+002f4310	sceVu0CameraMatrix	opus-helper	sure	libvu0: camera matrix from position, z and y directions
+002f43c0	sceVu0NormalLightMatrix	opus-helper	sure	libvu0: normal light matrix from three light vectors
+002f4480	sceVu0LightColorMatrix	opus-helper	sure	libvu0: light colour matrix from three colours and ambient
+002f6528	sceVibGetProfile	opus-helper	sure	libvib: reads a socket's actuator profile, returns its size
+002f65a8	sceVibSetActParam	opus-helper	sure	libvib: builds the actuator parameter packet
+002f6698	sceCdCallback	opus-helper	sure	libcdvd: installs the end-of-command callback, returns the old one
+002f7be8	sceCdRead	opus-helper	sure	libcdvd: read lsn, sectors, buffer, mode

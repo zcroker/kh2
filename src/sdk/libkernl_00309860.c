@@ -9,7 +9,7 @@ extern int EIntr(void);
 /* ---- 0x309860 */
 typedef struct M { char pad[0x38]; struct M *next; } M;
 typedef struct { int a, b; M *head; } MH;
-M* func_00309860(M *a, MH *l)
+M* sceSifRemoveRpc(M *a, MH *l)
 {
     M *p;
     DIntr();
@@ -30,7 +30,7 @@ M* func_00309860(M *a, MH *l)
 typedef struct L2 { int pad[5]; struct L2 *next; } L2;
 typedef struct { int pad[10]; L2 *head; } LH2;
 extern LH2 D_01e37200_m asm("D_01e37200");
-L2* func_003098f8(L2 *n)
+L2* sceSifRemoveRpcQueue(L2 *n)
 {
     L2 *p;
     DIntr();
@@ -50,7 +50,7 @@ L2* func_003098f8(L2 *n)
 /* ---- 0x309988 */
 typedef struct Node { char pad[60]; struct Node *next; } Node;
 typedef struct { int pad0; int ok; int pad8; Node *free; } Pool;
-Node* func_00309988(Pool *q)
+Node* sceSifGetNextRequest(Pool *q)
 {
     Node *p;
     DIntr();
@@ -74,11 +74,11 @@ typedef struct SD_w3766 {
     void *receive; int rsize; int rmode; unsigned int rid;
 } SD_w3766;
 extern char D_01e37200_c[] asm("D_01e37200");
-extern Rend_w3766 *func_00308df0_r(void *, int) asm("func_00308df0");
-extern Rend_w3766 *func_00308dc0_r(void *) asm("func_00308dc0");
-extern void func_00308a80(void *, int);
+extern Rend_w3766 *func_00308df0_r(void *, int) asm("sifrpc_get_fpacket2");
+extern Rend_w3766 *func_00308dc0_r(void *) asm("sifrpc_get_fpacket");
+extern void sceSifWriteBackDCache(void *, int);
 extern int sceSifSendCmd(int, void *, int, void *, void *, int);
-extern int func_00308310_d(DmaData_w3766 *, int) asm("func_00308310");
+extern int func_00308310_d(DmaData_w3766 *, int) asm("sifcmd_set_dma");
 /* sceSifExecRequest: run an RPC server function, write back its buffers, then send the reply packet (and receive data) to the IOP by DMA. */
 void sceSifExecRequest(SD_w3766 *sd)
 {
@@ -87,9 +87,9 @@ void sceSifExecRequest(SD_w3766 *sd)
     if (rec)
         size = sd->rsize;
     if (sd->size > 0)
-        func_00308a80(sd->buff, sd->size);
+        sceSifWriteBackDCache(sd->buff, sd->size);
     if (size > 0)
-        func_00308a80(rec, size);
+        sceSifWriteBackDCache(rec, size);
     DIntr();
     if (sd->rid & 4)
         rend = func_00308df0_r(D_01e37200_c, sd->rid >> 16);
@@ -122,10 +122,10 @@ void sceSifExecRequest(SD_w3766 *sd)
 }
 
 /* ---- 0x309ba8 */
-extern int func_00309988_i(int) asm("func_00309988");
+extern int func_00309988_i(int) asm("sceSifGetNextRequest");
 extern void sceSifExecRequest_i(int) asm("sceSifExecRequest");
 extern void func_00305540(void);
-void func_00309ba8(int a)
+void sceSifRpcLoop(int a)
 {
     int r;
     for (;;) {
@@ -138,7 +138,7 @@ void func_00309ba8(int a)
 typedef struct { int count, max_count, init_count, wait_threads; unsigned int attr, option; } SemaParam;
 extern int func_00305620(SemaParam *);
 extern int D_00366170, D_00366174;
-void func_00309be8(void)
+void stdio_init_semas(void)
 {
     SemaParam p;
     if (D_00366170 == -1) {
@@ -156,11 +156,11 @@ extern int func_00305660(int);
 extern int func_00305640(int);
 typedef struct { int a; int b; int c; int d; } Ent;
 extern Ent D_01e38780[];
-int func_00309c58(void)
+int iob_count_used(void)
 {
     int n = 0;
     Ent *p;
-    func_00309be8();
+    stdio_init_semas();
     func_00305660(D_00366170);
     for (p = D_01e38780; p < D_01e38780 + 32; p++)
         if (p->b) n++;
@@ -169,10 +169,10 @@ int func_00309c58(void)
 }
 
 /* ---- 0x309cd8 */
-Ent* func_00309cd8(void)
+Ent* iob_alloc(void)
 {
     Ent *e, *end;
-    func_00309be8();
+    stdio_init_semas();
     func_00305660(D_00366170);
     e = D_01e38780;
     end = e + 32;
@@ -190,7 +190,7 @@ Ent* func_00309cd8(void)
 /* ---- 0x309d60 */
 extern int sceSifCallRpc(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp);
 extern int func_00306698(int) asm("_Z13func_00306698i");
-int func_00309d60(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry)
+int fileio_call_rpc_retry(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry)
 {
     int i, d, r;
     i = 0;
@@ -210,8 +210,8 @@ int func_00309d60(void *cd, int fno, int mode, void *send, int ssize, void *recv
 }
 
 /* ---- 0x309e50 */
-extern int func_00309be8_i(void) asm("func_00309be8");
-Ent* func_00309e50(unsigned int n) {
+extern int func_00309be8_i(void) asm("stdio_init_semas");
+Ent* iob_get(unsigned int n) {
     Ent* p;
     int r;
     r = func_00309be8_i();
@@ -242,7 +242,7 @@ extern int func_00305650(int);
  * frees its slot. The compare value is pinned to a1 (one register asm) to reproduce the original's
  * negu v0 + move a1,v0 copy; the slot table is read through a pointer, which keeps its
  * stores out of the branch delay slots like the original. */
-void func_00309ec0(int *arg)
+void fileio_rpc_end_callback(int *arg)
 {
     EndHdr h;
     char *b;
@@ -315,7 +315,7 @@ void func_00309ec0(int *arg)
 
 /* ---- 0x30a278 */
 extern int D_0036616c;
-void func_0030a278(void)
+void fileio_init_sema(void)
 {
     SemaParam s;
     if (D_0036616c == -1) {
@@ -327,19 +327,19 @@ void func_0030a278(void)
 }
 
 /* ---- 0x30a2d0 */
-int func_0030a2d0(void) { func_0030a278(); func_00305660(D_0036616c); return 0; }
+int fileio_lock(void) { fileio_init_sema(); func_00305660(D_0036616c); return 0; }
 
 /* ---- 0x30a300 */
 extern int SignalSema(int sid);
-void func_0030a300(void) { SignalSema(D_0036616c); }
+void fileio_unlock(void) { SignalSema(D_0036616c); }
 
 /* ---- 0x30a310 (gap) */
 typedef struct { int func; int arg; } FioCb;
 extern FioCb D_01e38a00;
 extern int D_01e38a40;
 extern int D_00366164;
-extern void func_0030a3f8(void);
-extern int func_0030a2d0_i(int) asm("func_0030a2d0");
+extern void fileio_init(void);
+extern int func_0030a2d0_i(int) asm("fileio_lock");
 int func_0030a310(int func, int arg)
 {
     FioCb *cb = &D_01e38a00;
@@ -347,7 +347,7 @@ int func_0030a310(int func, int arg)
     int st, old;
     func_0030a2d0_i(27);
     if (D_00366164 == 0)
-        func_0030a3f8();
+        fileio_init();
     st = DIntr();
     old = D_01e38a00.func;
     cb->arg = arg;
@@ -355,6 +355,6 @@ int func_0030a310(int func, int arg)
     D_01e38a40 = gp;
     if (st)
         EIntr();
-    func_0030a300();
+    fileio_unlock();
     return old;
 }

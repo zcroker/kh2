@@ -38,7 +38,7 @@ void func_0013f608(f32* p);  // 0x0013f608: definition moved into src/anon/unit_
 // --- 0014d910
 extern u32 D_00349ef8;
 void sceGsSyncPath(u32, u32);
-void func_002f3918(u32, u32);
+void sceDmaSend(u32, u32);
 // 0014d910: moved to src/anon/unit_0014d680.cpp
 
 // --- 00153310

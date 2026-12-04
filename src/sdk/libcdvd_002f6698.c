@@ -21,10 +21,10 @@ extern int D_01e331d4;
 extern char D_00376b48[];
 extern int func_00305660(int);
 extern void func_00305460(void);
-extern void func_003080d0(const char *, ...);
+extern void scePrintf(const char *, ...);
 
 /* sceCdCallback: installs the end-of-command callback, returns the old one (0 while the drive is busy). */
-int func_002f6698(int a)
+int sceCdCallback(int a)
 {
     int old, s;
     if (func_002f71b0(1) != 0)
@@ -74,7 +74,7 @@ void func_002f67a0(void)
             func_00305460();
         }
         if (D_00363d90 > 0)
-            func_003080d0(D_00376b48, D_01e331c0, D_00363de4);
+            scePrintf(D_00376b48, D_01e331c0, D_00363de4);
         cb = (void (*)(int))D_01e331c0;
         if (cb && V(D_00363de4)) {
             asm volatile("move %0,$28\n\tlw $28,%1" : "=r"(old) : "m"(D_01e331c4) : "memory");

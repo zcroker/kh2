@@ -38,7 +38,7 @@ typedef struct { u_long pmode, smode2, dispfb, display, bgcolor; } sceGsDispEnv;
 typedef struct { short s0; short s2; short s4; short mode; int f8; int fc; } sceGsGParam;
 extern sceGsGParam *sceGsGetGParam(void);
 
-extern int func_003080d0(const char *, ...);          /* scePrintf */
+extern int scePrintf(const char *, ...);          /* scePrintf */
 extern void func_00305ab0(void);
 extern long func_00305b40(void);
 extern int func_00305940(void);                       /* GsGetIMR */
@@ -48,7 +48,7 @@ extern void EnableIntc(int);
 extern void func_00305320(int, int);                  /* RemoveIntcHandler */
 extern int func_00305300(int, int, int);              /* AddIntcHandler */
 extern u_long128 D_00363c70;
-extern void func_003080d0_v(const char *, ...) asm("func_003080d0");
+extern void func_003080d0_v(const char *, ...) asm("scePrintf");
 
 #define D1_CHCR ((volatile unsigned int *)0x10009000)
 #define D1_MADR ((volatile unsigned int *)0x10009010)

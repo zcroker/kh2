@@ -54,7 +54,7 @@ void func_001e5458(s32, u8*, s32);
 void func_001e5718(s32, u8*, s32);
 void sceGsSyncPath(s32, s32);
 void func_003058a0(s32);
-void func_002f3918(s32, u8*);
+void sceDmaSend(s32, u8*);
 void func_001e3c18(Part1e66e8*);
 void func_001e2b90();
 static inline void timeEnd1e66e8(PartTime1e66e8* t)

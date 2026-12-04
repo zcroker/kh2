@@ -6,8 +6,8 @@
 extern void func_0030ee18(void);
 extern void func_0030ef58(void);
 extern void func_0030f548(void);
-extern int func_0030f6c0(int);
-extern int func_0030f900(void);
+extern int InitTimer(int);
+extern int StartTimerSystemTime(void);
 extern void func_003063f8(void);
 extern void func_0030f190(void);
 extern void func_00311368(void);
@@ -17,8 +17,8 @@ void func_0030f068(void)
     func_0030ee18();
     func_0030ef58();
     func_0030f548();
-    func_0030f6c0(2);
-    func_0030f900();
+    InitTimer(2);
+    StartTimerSystemTime();
     func_003063f8();
     func_0030f190();
     func_00311368();

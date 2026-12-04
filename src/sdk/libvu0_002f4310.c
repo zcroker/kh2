@@ -14,7 +14,7 @@ extern void sceVu0TransposeMatrix(V4 *, V4 *);
 extern void sceVu0CopyVector(float *, float *);
 
 /* ---- 0x2f4310 (camera matrix) */
-void func_002f4310(V4 *m, float *p, float *zd, float *yd)
+void sceVu0CameraMatrix(V4 *m, float *p, float *zd, float *yd)
 {
     V4 m0[4];
     V4 xd;
@@ -28,7 +28,7 @@ void func_002f4310(V4 *m, float *p, float *zd, float *yd)
 }
 
 /* ---- 0x2f43c0 (normal light matrix) */
-void func_002f43c0(V4 *m, float *l0, float *l1, float *l2)
+void sceVu0NormalLightMatrix(V4 *m, float *l0, float *l1, float *l2)
 {
     V4 t;
     sceVu0ScaleVector(t, l0, -1.0f);
@@ -43,7 +43,7 @@ void func_002f43c0(V4 *m, float *l0, float *l1, float *l2)
 }
 
 /* ---- 0x2f4480 (light colour matrix) */
-void func_002f4480(V4 *m, float *c0, float *c1, float *c2, float *a)
+void sceVu0LightColorMatrix(V4 *m, float *c0, float *c1, float *c2, float *a)
 {
     sceVu0CopyVector(m[0], c0);
     sceVu0CopyVector(m[1], c1);

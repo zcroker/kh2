@@ -1,14 +1,14 @@
 /* Sony PS2 Runtime Library 3.0.0: libcdvd sceCdDiskReady (new RPC version; falls back to the old one). Built with ee-gcc 2.9-991111 -O2 -G0. */
 typedef struct { int pad[9]; void *serve; int pad2[6]; } CdClient;
-extern int func_003080d0(const char *fmt, ...);
+extern int scePrintf(const char *fmt, ...);
 extern int DIntr(void);
 extern int EIntr(void);
 extern int func_002f69c8(void);
 extern int func_00305670(int s);
 extern int func_00305640(int s);
 extern int func_002f77b0(int m);
-extern void func_00308b30(int m);
-extern void func_00308a80(void *p, int n);
+extern void sceSifInitRpc(int m);
+extern void sceSifWriteBackDCache(void *p, int n);
 extern int sceSifBindRpc(CdClient *cd, unsigned int rpc, int mode);
 extern int sceSifCallRpc(CdClient *cd, int fno, int mode, void *sb, int ss, void *rb, int rs, void *ef, void *ea);
 extern int D_00363d90;
