@@ -16,6 +16,7 @@
 #include "../tozawa/item_info.hpp"
 #include "../tozawa/multi_seq.hpp"
 #include "../tozawa/party_info.hpp"
+#include "unit_0028c878_structs.hpp"
 
 // 0028c878 (from src/anon/batch_w1900_nsa.cpp)
 namespace n0028c878 {
@@ -258,13 +259,13 @@ extern u8* D_0035f3fc asm("D_0035f3fc");
 void Tz__MenuCursor__SetParent(s32 i, s32 v) asm("Tz__MenuCursor__SetParent");
 void Tz__MenuCursor__SetParent(s32 i, s32 v)
 {
-    u8* e = D_0035f3fc + i * 408;
-    *(s32*)(e + 396) = v;
+    Spr878* e = (Spr878*)(D_0035f3fc + i * 408);
+    e->field_18c = v;
     select_begin_leave(e);
-    if (*(s32*)(e + 396)) {
-        *(s32*)(e + 400) = 0;
+    if ((s32)e->field_18c) {
+        e->field_190 = 0;
         select_begin_leave(e);
-        if (*(s32*)(e + 400)) select_set_flag(e, 0);
+        if ((s32)e->field_190) select_set_flag(e, 0);
     }
 }
 }  // namespace n0028cf28
@@ -277,12 +278,12 @@ extern u32 D_0035f40c_sel asm("D_0035f40c");
 void func_001396b0_sel(u32) asm("func_001396b0");
 void MenuCursor::SetParentSeq(s32 index, YI::SEQUENCE* seq) {
     u32 p = D_0035f3fc_sel + (u32)index * 408;
-    *(u32*)(p + 400) = (u32)seq;
+    ((Spr878*)p)->field_190 = (u32)seq;
         func_001396b0_sel(p);
-        if (*(u32*)(p + 400) != 0) {
-            *(u32*)(p + 396) = 0;
+        if (((Spr878*)p)->field_190 != 0) {
+            ((Spr878*)p)->field_18c = 0;
             func_001396b0_sel(p);
-            if (*(u32*)(p + 396) != 0) {
+            if (((Spr878*)p)->field_18c != 0) {
                 MenuCursor::SetFlag(p, 0);
             }
         }
@@ -347,9 +348,9 @@ extern u8 D_00347e60[] asm("D_00347e60");
 extern u8 D_0035f420[] asm("D_0035f420");
 void func_0028d0f8(u8* p) asm("func_0028d0f8");
 void func_0028d0f8(u8* p) {
-    *(u32*)(p + 12) = 0;
+    ((Spr878*)p)->flags = 0;
     *(void**)p = D_00347e60;
-    func_00239700(p + 24);
+    func_00239700(((Spr878*)p)->seq);
     *(void**)p = D_0035f420;
     func_0028d188(p);
 }
@@ -378,15 +379,16 @@ namespace n0028d188 {
 
 void func_0028d188(u8* p) asm("func_0028d188");
 void func_0028d188(u8* p) {
-    p[412] = 0;
-    p[413] = 0;
-    *(f32*)(p + 416) = 30.0f;
-    *(u32*)(p + 420) = 0;
-    *(u32*)(p + 424) = 0;
-    *(u32*)(p + 428) = 0;
-    *(u32*)(p + 432) = 0;
-    *(u32*)(p + 436) = 0;
-    *(u32*)(p + 440) = 0;
+    LightCur878* o = (LightCur878*)p;
+    o->field_19c = 0;
+    o->field_19d = 0;
+    o->field_1a0 = 30.0f;
+    o->field_1a4 = 0;
+    o->field_1a8 = 0;
+    o->field_1ac = 0;
+    o->field_1b0 = 0;
+    o->field_1b4 = 0;
+    o->field_1b8 = 0;
 }
 }  // namespace n0028d188
 
@@ -421,7 +423,7 @@ void Tz__LightCur__Create(O28d1c0* o, s32 id, u32 a, u32 b, u32 bank, s16* src)
 {
     func_0028d6e8(o);
     u32 h = func_0023c4b8(func_0023f1b0(bank), a);
-    u8* w = func_00236ca8_28d1c0(*(u32*)(func_0023f1b0(bank) + 40), b);
+    u8* w = func_00236ca8_28d1c0(((SprInfo878*)func_0023f1b0(bank))->field_28, b);
     func_0028d188(o);
     for (s32 i = 0; i < 3; i++) o->h[i] = src[i];
     func_001386e0_28d1c0(o, id, h, w, o->h[0], 0);
@@ -437,12 +439,13 @@ s32 dpcmp(double, double) asm("dpcmp");
 extern f32 D_00349e10 asm("D_00349e10");
 void Tz__LightCur__update(u8* p) asm("Tz__LightCur__update");
 void Tz__LightCur__update(u8* p) {
-    if (*(u32*)(p + 12) & 0x100) return;
+    LightCur878* o = (LightCur878*)p;
+    if (o->base.flags & 0x100) return;
     dk__Sprite__update();
-    if (dpcmp(0.0, fptodp(*(f32*)(p + 416))) > 0) return;
-    if (*(f32*)(p + 416) < 30.0f) {
-        *(f32*)(p + 416) += D_00349e10;
-        if (30.0f < *(f32*)(p + 416)) *(f32*)(p + 416) = 30.0f;
+    if (dpcmp(0.0, fptodp(o->field_1a0)) > 0) return;
+    if (o->field_1a0 < 30.0f) {
+        o->field_1a0 += D_00349e10;
+        if (30.0f < o->field_1a0) o->field_1a0 = 30.0f;
     }
 }
 }  // namespace n0028d2a0
@@ -554,8 +557,8 @@ u32 func_00139d78_lc(...) asm("func_00139d78");
 void LightCur::FadeOut() {
     u8* s0 = (u8*)this;
     if (((LightCur*)s0)->isExist() != 0u) {
-        s32 t6 = (s32)*(s16*)(s0 + 408);
-        s32 t7 = *(s32*)(s0 + 388);
+        s32 t6 = (s32)((LightCur878*)s0)->field_198;
+        s32 t7 = ((LightCur878*)s0)->base.field_184;
         if (t7 != t6) {
             u32 t6v = *(u32*)s0;
             ((void (*)(void*))(*(u32*)(t6v + 20u)))(s0);
@@ -679,9 +682,9 @@ void dk__Sprite__create(void*, s32, void*, void*, s32, s32) asm("dk__Sprite__cre
 void CreateFadeObject(u8*, s32, s32, s32, s32, s32, s32, s32) asm("_ZN2Tz5Pause16CreateFadeObjectEz");
 void CreateFadeObject(u8* p, s32 id, s32 a2, s32 a3, s32 t0, s32 t1, s32 t2, s32 t3) {
     void* h = func_0023c4b8(func_0023f1b0(t0), a2);
-    u8* v = func_00236ca8(*(void**)((u8*)func_0023f1b0(t0) + 40), a3);
+    u8* v = func_00236ca8((void*)((SprInfo878*)func_0023f1b0(t0))->field_28, a3);
     dk__Sprite__create(p, id, h, v, t1, t3);
-    *(s32*)(p + 392) = t2;
+    ((Spr878*)p)->field_188 = t2;
 }
 }  // namespace n0028d8c0
 
@@ -718,9 +721,9 @@ s32 func_00139d78(void*) asm("func_00139d78");
 void func_00138c10(void*, s32) asm("func_00138c10");
 void Sel_SetSequence(u8* p, s32 a) {
     if (!func_00139d78(p)) return;
-    if (*(s32*)(p + 388) != a) {
+    if (((Spr878*)p)->field_184 != a) {
         func_00138c10(p, a);
-        *(s32*)(p + 392) = -1;
+        ((Spr878*)p)->field_188 = -1;
     }
 }
 }  // namespace n0028da70
@@ -760,7 +763,7 @@ u32 Tz__MenuUtil__SprtIsLoop(u32 self) {
     if (self != 0) {
         if (func_00139d78(self) != 0) {
             u32 p = self + 24;
-            u32 v = func_00239d30(p, *(u32*)(p + 276));
+            u32 v = func_00239d30(p, ((Seq878*)p)->field_114);
             ret = ((v & 0xff) != 0);
         }
     }
@@ -794,7 +797,7 @@ u32 Tz__MenuUtil__GetLaySeq(void* a, s16* keys, s16* vals)
 {
     if (!func_00139d78(a)) return 0;
     s32 idx = -1;
-    s32 cur = *(s32*)(func_0023f1b0(a) + 76);
+    s32 cur = ((SprInfo878*)func_0023f1b0(a))->field_4c;
     for (s32 i = 0; i < 3; i++) {
         if (cur == keys[i]) { idx = vals[i]; break; }
     }
@@ -811,12 +814,12 @@ void func_00139660(void*) asm("func_00139660");
 void func_00139688(void*) asm("func_00139688");
 void func_0031a260(void*, s32) asm("func_0031a260");
 void MenuCursor_AttachSprite(u8* p, u32 s) {
-    *(u32*)(p + 396) = s;
+    ((Spr878*)p)->field_18c = s;
     func_001396b0(p);
-    if (*(u32*)(p + 396)) {
-        *(u32*)(p + 400) = 0;
+    if (((Spr878*)p)->field_18c) {
+        ((Spr878*)p)->field_190 = 0;
         func_001396b0(p);
-        if (*(u32*)(p + 400)) func_0031a260(p, 0);
+        if (((Spr878*)p)->field_190) func_0031a260(p, 0);
     }
     func_00139660(p);
     func_00139688(p);
@@ -1068,15 +1071,15 @@ union ChU_w96 { Ch_w96* p; u32 u; u16 h; };
 void func_0028e190(u8* self, s32 n) asm("func_0028e190");
 void func_0028e190(u8* self, s32 n) {
     s32 i;
-    *(s32*)(self + 28) = 0;
-    *(s32*)(self + 32) = 0;
-    *(s32*)(self + 36) = 0;
-    *(s32*)(self + 40) = 0;
-    *(f32*)(self + 44) = 1.0f;
+    ((MultiSeq878*)self)->field_1c = 0;
+    ((MultiSeq878*)self)->field_20 = 0;
+    ((MultiSeq878*)self)->offset_x = 0;
+    ((MultiSeq878*)self)->offset_y = 0;
+    ((MultiSeq878*)self)->field_2c = 1.0f;
     Tz__MultiSeq__setParent(self, 0);
     func_0028ebf0(self, 0);
     for (i = 0; i < n; i++) {
-        ChU_w96* arr = (ChU_w96*)(self + 56);
+        ChU_w96* arr = (ChU_w96*)&((MultiSeq878*)self)->seqs;
         arr->p[i].a = -1;
         arr->p[i].b = -1;
         arr->p[i].c = 0;
@@ -1114,8 +1117,9 @@ void func_00239700_e2a8(void*) asm("func_00239700");
 struct T380_0028e2a8 { T380_0028e2a8() { func_00239700_e2a8(this); } ~T380_0028e2a8() {} u8 pad[380]; };
 void Tz__MultiSeq__create(u8* p, s32 n) asm("Tz__MultiSeq__create");
 void Tz__MultiSeq__create(u8* p, s32 n) {
-    if (!*(u32*)(p + 56)) *(T380_0028e2a8**)(p + 56) = new (func_0013a1d8()) T380_0028e2a8[n];
-    *(s32*)(p + 24) = n;
+    MultiSeq878* m = (MultiSeq878*)p;
+    if (!m->seqs) m->seqs = (Seq878*)new (func_0013a1d8()) T380_0028e2a8[n];
+    m->num = n;
 }
 }  // namespace n0028e2a8
 
@@ -1132,9 +1136,10 @@ void Tz__MultiSeq__DeleteSeqArray(u8* p, u32, u32, u32) asm("_Z28Tz__MultiSeq__D
 // ---- 0028e350
 void Tz__MultiSeq__DeleteSeqArray(u8* p, u32, u32, u32) asm("_Z28Tz__MultiSeq__DeleteSeqArrayjjjj");
 void Tz__MultiSeq__DeleteSeqArray(u8* p, u32, u32, u32) {
-    if (*(Elem28e**)(p + 56)) {
-        delete[] *(Elem28e**)(p + 56);
-        *(Elem28e**)(p + 56) = 0;
+    MultiSeq878* m = (MultiSeq878*)p;
+    if (m->seqs) {
+        delete[] (Elem28e*)m->seqs;
+        m->seqs = 0;
     }
 }
 }  // namespace n0028e350
@@ -1166,13 +1171,13 @@ void Tz__MultiSeq__setNum(u8* p, s32 i, u32 v, u32 w) asm("Tz__MultiSeq__setNum"
 void Tz__MultiSeq__setNum(u8* p, s32 i, u32 v, u32 w) {
     func_00139d78(p);
     u32 off = i * 380;
-    u32 e = off + *(u32*)(p + 56);
-    if (*(u32*)(e + 344) != v) {
-        *(u32*)(e + 344) = v;
-        YI__SEQUENCE__SetNumber(*(u32*)(p + 56) + off, v);
+    u32 e = off + (u32)((MultiSeq878*)p)->seqs;
+    if (((Seq878*)e)->number != v) {
+        ((Seq878*)e)->number = v;
+        YI__SEQUENCE__SetNumber((u32)((MultiSeq878*)p)->seqs + off, v);
     }
-    *(u32*)(off + *(u32*)(p + 56) + 348) = w;
-    *(u8*)(off + *(u32*)(p + 56) + 352) = 0;
+    ((Seq878*)(off + (u32)((MultiSeq878*)p)->seqs))->field_15c = w;
+    ((Seq878*)(off + (u32)((MultiSeq878*)p)->seqs))->field_160 = 0;
 }
 }  // namespace n0028e438
 
@@ -1274,8 +1279,8 @@ extern void (*D_01dae41c)(u32) asm("void");
 u8 func_0028e6c0(u8* o, s32 i) asm("func_0028e6c0");
 u8 func_0028e6c0(u8* o, s32 i) {
     u_call4_00139d78(o);
-    u8* s = *(u8**)(o + 56) + i * 380;
-    return seq_get_loop_mode(s, *(s32*)(s + 276));
+    Seq878* s = &((MultiSeq878*)o)->seqs[i];
+    return seq_get_loop_mode(s, s->field_114);
 }
 }  // namespace n0028e6c0
 
@@ -1285,7 +1290,7 @@ void u_call4_00139d78(u32) asm("_Z16u_call4_00139d78jjjj");
 void Tz__MultiSeq__setParent(u32 p, u32 a) asm("Tz__MultiSeq__setParent");
 void Tz__MultiSeq__setParent(u32 p, u32 a) {
     u_call4_00139d78(p);
-    *(u32*)(p + 48) = a;
+    ((MultiSeq878*)p)->parent = a;
 }
 }  // namespace n0028e710
 
@@ -1390,9 +1395,9 @@ void func_0028e8b8(Obj_0028e8b8* self, u32 idx, u32 v2, u32 v3) {
     u32 stride = 380;
     u32 off = idx * stride;
     u32 base = self->field56;
-    *(u32*)((off + base) + 360) = v2;
+    ((Seq878*)(off + base))->field_168 = v2;
     u32 base2 = self->field56;
-    *(u32*)((off + base2) + 364) = v3;
+    ((Seq878*)(off + base2))->field_16c = v3;
 }
 }  // namespace n0028e8b8
 
@@ -1486,8 +1491,8 @@ u32 func_0023aa38(void*) asm("func_0023aa38");
 void Tz__MultiSeq__setParamXYToOffset(u8* d, u8* s) asm("Tz__MultiSeq__setParamXYToOffset");
 void Tz__MultiSeq__setParamXYToOffset(u8* d, u8* s) {
     u8* q = s + 24;
-    *(u32*)(d + 36) = func_0023aa18(q);
-    *(u32*)(d + 40) = func_0023aa38(q);
+    ((MultiSeq878*)d)->offset_x = func_0023aa18(q);
+    ((MultiSeq878*)d)->offset_y = func_0023aa38(q);
 }
 }  // namespace n0028eab8
 
@@ -1522,7 +1527,7 @@ void func_0028eb00(void* a0, f32 a1) {
     u8* s0 = (u8*)a0;
     f32 f20 = a1;
     func_00139d78(s0);
-    *(f32*)(s0 + 44) = f20;
+    ((MultiSeq878*)s0)->field_2c = f20;
 }
 }  // namespace n0028eb00
 
@@ -1559,8 +1564,8 @@ void func_0028eb38(void* a0, s32 a1, f32 a2) {
     f32 f20 = a2;
     func_00139d78(s1);
     s0 = s0 * 380;
-    s0 = s0 + *(s32*)(s1 + 56);
-    *(f32*)((u8*)s0 + 356) = f20;
+    s0 = s0 + (s32)((MultiSeq878*)s1)->seqs;
+    ((Seq878*)s0)->field_164 = f20;
 }
 }  // namespace n0028eb38
 

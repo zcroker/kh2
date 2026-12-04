@@ -16,6 +16,7 @@
 #include "../tozawa/item_stat.hpp"
 #include "../harata/libdk/obj2d.hpp"
 #include "../tozawa/load_data.hpp"
+#include "unit_0028f1e0.hpp"
 
 // 0028f1e0 (from src/anon/batch_wcx.cpp)
 namespace n0028f1e0 {
@@ -60,11 +61,11 @@ struct Rec0028f280 {
     ~Rec0028f280() {}
 };
 inline Rec0028f280::Rec0028f280() {
-        *(u32*)(a + 12) = 0;
-        *(u32*)a = (u32)D_00347e60;
-        func_00239700(a + 24);
-        *(u32*)a = (u32)D_00347e40;
-        *(u32*)(a + 408) = 0;
+        ((SpriteMsgData*)a)->obj.field_c = 0;
+        ((SpriteMsgData*)a)->obj.vtbl = (u32)D_00347e60;
+        func_00239700(((SpriteMsgData*)a)->obj.seq);
+        ((SpriteMsgData*)a)->obj.vtbl = (u32)D_00347e40;
+        ((SpriteMsgData*)a)->field_198 = 0;
         func_0028d140(b);
 }
 void Tz__SelHist__Init(u32 a, u32 b, u32 c, u16* d, u16* e) asm("Tz__SelHist__Init");
@@ -152,7 +153,6 @@ void tz_SetMsgId(s32, s32) asm("_ZN2Tz7SelHist8SetMsgIdEii");
 void Tz__LightCur__Create(void*, s32, s32, s32, void*, void*, s32) asm("Tz__LightCur__Create");
 void Tz__LightCur__setParent(void*, void*) asm("Tz__LightCur__setParent");
 // record_set_value_refresh
-struct Ent884 { u8 p[436]; u8 sub[444]; u32 f880; };
 void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) asm("Tz__SelHist__Create");
 void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) {
     u8* e = BASE + idx * 884;
@@ -162,13 +162,13 @@ void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) {
     s32 id = D_0035f3d4;
     s16* t = sel ? D_0035f470 : D_0035f468;
     dk_SpriteMessage_create(e, id, unit, img, t[0], 0, 0);
-    *(s32*)(e + 392) = t[2];
-    dk_setOffsetPos(e, yi_GetParamEx(e + 24) * idx, 0);
+    ((SelHistEntry*)e)->spr.obj.field_188 = t[2];
+    dk_setOffsetPos(e, yi_GetParamEx(((SelHistEntry*)e)->spr.obj.seq) * idx, 0);
     dk_getSeqPraramXYOff(e);
-    *(s32*)(e + 428) = 1;
+    ((SelHistEntry*)e)->spr.field_1ac = 1;
     if (msg >= 0) tz_SetMsgId(idx, msg);
     s32 off = idx * 884;
-    *(u32*)(e + 408) = ((Ent884*)D_0035f480)[idx].f880;
+    *(u32*)&((SelHistEntry*)e)->spr.field_198 = ((SelHistEntry*)D_0035f480)[idx].msg;
     Tz__LightCur__Create(BASE + off + 436, D_0035f3d4 + 1, D_0035f45c, D_0035f458, (void*)D_0035f460, D_0035f478, 0);
     Tz__LightCur__setParent(BASE + off + 436, e);  // record_set_value_refresh
 }
@@ -185,7 +185,7 @@ Ent8* func_0028f690(s32 i) asm("func_0028f690");
 Ent8* func_0028f690(s32 i) {  // record884_type_index
     u8* q = D_0035f480;
     q += i * 884;
-    s32 v = *(s32*)(q + 388);
+    s32 v = ((SelHistEntry*)q)->spr.obj.field_184;
     Ent8* r = 0;
     for (s32 k = 0; k < 3; k++)
         if (v == D_0035f468[0].ids[k]) r = &D_0035f468[0];
@@ -208,10 +208,10 @@ void Tz__SelHist__FadeOut(s32 i) {  // record884_refresh_by_index
     s32 off = i * 884;
     if (!func_00139d78_f6f0(D_0035f480.p + off)) return;
     s16* v = func_0028f690(i);  // record884_type_index
-    if (*(s32*)(D_0035f480.p + off + 388) == v[1]) return;
+    if (((SelHistEntry*)(D_0035f480.p + off))->spr.obj.field_184 == v[1]) return;
     func_00138c10_f6f0(D_0035f480.p + off, v[1]);
-    *(s32*)(D_0035f480.p + off + 392) = -1;
-    func_0028d5d0(D_0035f480.p + off + 436);
+    ((SelHistEntry*)(D_0035f480.p + off))->spr.obj.field_188 = -1;
+    func_0028d5d0(((SelHistEntry*)(D_0035f480.p + off))->light_cur);
 }
 }  // namespace n0028f6f0
 
@@ -247,7 +247,7 @@ void JmStory_LeaveAllPost(s32 i) {
     if (!D_0035f480) return;
     s32 off = i * 884;
     if (func_00139d78(D_0035f480 + off)) func_00139510(D_0035f480 + off);
-    if (func_0028d6e8(D_0035f480 + off + 436)) func_00139510(D_0035f480 + off + 436);
+    if (func_0028d6e8(((SelHistEntry*)(D_0035f480 + off))->light_cur)) func_00139510(((SelHistEntry*)(D_0035f480 + off))->light_cur);
 }
 }  // namespace n0028f7e8
 
@@ -267,7 +267,7 @@ void Tz__SelHist__LeaveAll(void*) {
     if (D_0035f480) {
         for (i = 0;;) {
             if (func_00139d78(D_0035f480 + i * 884)) func_00139510(D_0035f480 + i * 884);
-            *(u32*)(i * 884 + D_0035f480 + 880) = 0;
+            ((SelHistEntry*)D_0035f480)[i].msg = 0;
             if (func_0028d6e8(D_0035f480u_w8004.p + i * 884 + 436)) func_00139510(D_0035f480u_w8004.p + i * 884 + 436);
             i++;
             if (i >= 4) break;
@@ -312,8 +312,8 @@ s32 func_0028f9d8(s32 idx) {
         if (!f_139d78(D_0035f480 + off)) continue;
         u8* e = f_28f690(i);
         u8* o = D_0035f480 + off;
-        if (*(s32*)(o + 388) != *(s16*)(e + 4)) { r = 0; break; }
-        f_28d6e8(o + 436);
+        if (((SelHistEntry*)o)->spr.obj.field_184 != *(s16*)(e + 4)) { r = 0; break; }
+        f_28d6e8(((SelHistEntry*)o)->light_cur);
     }
     return r;
 }
@@ -366,7 +366,7 @@ void func_0028fb68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
     u32 stride = 884u;
     u32 base = D_0035f480;
     u32 p = (u32)(a0 * stride + base);
-    *(u32*)(p + 880) = a1;
+    ((SelHistEntry*)p)->msg = a1;
 }
 }  // namespace n0028fb68
 
@@ -384,9 +384,9 @@ void func_0028fb88(u8** o, u32 a, u32 b, u16* c) asm("func_0028fb88");
 void func_0028fb88(u8** o, u32 a, u32 b, u16* c) {
     VObjP81* al = *(VObjP81**)(D_00347f80 + 20);
     u8* p = al->vt[0](al, 408, 0);
-    *(u32*)(p + 12) = 0;
-    *(u32*)p = (u32)D_00347e60;
-    func_00239700(p + 24);
+    ((Obj2DData*)p)->field_c = 0;
+    ((Obj2DData*)p)->vtbl = (u32)D_00347e60;
+    func_00239700(((Obj2DData*)p)->seq);
     o[0] = p;
     al = *(VObjP81**)(D_00347f80 + 20);
     u8* q = al->vt[0](al, 60, 0);
@@ -414,9 +414,9 @@ void Tz__MunnyDraw__MunnyDraw(Mgr0014** a0, u32 a1, u32 a2, u16* a3)
 {
     u8* o = (u8*)Alloc82(408);
     s32 i;
-    *(u32*)(o + 12) = 0;
-    *(u32*)o = (u32)D_00347e60;
-    func_00239700(o + 24);
+    ((Obj2DData*)o)->field_c = 0;
+    ((Obj2DData*)o)->vtbl = (u32)D_00347e60;
+    func_00239700(((Obj2DData*)o)->seq);
     a0[0] = (Mgr0014*)o;
     o = (u8*)Alloc82(60);
     Tz__MultiSeq__MultiSeq(o);  // obj_ctor_36f440
@@ -503,7 +503,7 @@ void func_0028fe38_fe38(u8* p, u32 a1, u32 a2, u32 a3) asm("Tz__MunnyDraw__Creat
 void func_0028fe38_fe38(u8* p, u32 a1, u32 a2, u32 a3) {
     func_00290060(p, a1, a2, a3);
     func_001386e0_fe38(*(u32*)p, a1, a2, a3, *(s16*)(p + 8), 0);
-    *(s32*)(*(u8**)p + 392) = *(s16*)(p + 12);
+    (*(Obj2DData**)p)->field_188 = *(s16*)(p + 12);
     u16 buf[6];
     u16* d = buf;
     for (s32 i = 5; i >= 0; i--) *d++ = ((UH28f*)(p + 16))->h;
@@ -528,9 +528,9 @@ struct SprRef { u8* o; u32 pad[2]; s16 h12; };
 void func_0028ff18(SprRef* p) asm("func_0028ff18");
 void func_0028ff18(SprRef* p) {
     func_00290060(p);
-    if (*(s32*)(p->o + 388) != p->h12) {
+    if (((Obj2DData*)p->o)->field_184 != p->h12) {
         func_00138c10(p->o, p->h12);
-        *(s32*)(p->o + 392) = -1;
+        ((Obj2DData*)p->o)->field_188 = -1;
     }
 }
 }  // namespace n0028ff18
@@ -570,9 +570,9 @@ void func_0028ffe8(Obj_0028ffe8* self, u32 idx) {
     if (func_00139d78(self->field0) != 0) {
         s32 value = (s32)self->arr[idx];
         u32 base = self->field0;
-        if (*(s32*)(base + 388) != value) {
+        if (((Obj2DData*)base)->field_184 != value) {
             func_00138c10(base, (u32)value);
-            *(s32*)(self->field0 + 392) = -1;
+            ((Obj2DData*)self->field0)->field_188 = -1;
         }
     }
 }
@@ -632,9 +632,9 @@ void func_00290098(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src) asm("func_00
 void func_00290098(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src)
 {
     u8* a = HeapAlloc(408);
-    *(u32*)(a + 12) = 0;
+    ((Obj2DData*)a)->field_c = 0;
     *(void**)a = D_00347e60;
-    func_00239700(a + 24);
+    func_00239700(((Obj2DData*)a)->seq);
     self->a = a;
     u8* b = HeapAlloc(60);
     Tz__MultiSeq__MultiSeq(b);  // obj_ctor_36f440
@@ -657,9 +657,9 @@ void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) asm("Tz__Ti
 void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) {
     u8* h = *(u8**)(D_00347f80 + 20);
     u8* o = (**(AllocFn91**)h)(h, 408, 0);
-    *(u32*)(o + 12) = 0;
+    ((Obj2DData*)o)->field_c = 0;
     *(u8**)o = D_00347e60;
-    func_00239700(o + 24);
+    func_00239700(((Obj2DData*)o)->seq);
     *(u8**)self = o;
     u8* h2 = *(u8**)(D_00347f80 + 20);
     u8* o2 = (**(AllocFn91**)h2)(h2, 60, 0);
@@ -766,7 +766,7 @@ void func_00259020(
 void Tz__TimeDraw__Create(Obj_00290368* self, u32 a1, u32 a2, u32 a3) asm("Tz__TimeDraw__Create");
 void Tz__TimeDraw__Create(Obj_00290368* self, u32 a1, u32 a2, u32 a3) {
     dk__Sprite__create(self->field0, a1, a2, a3, (u32)(s32)self->field8, 0);
-    *(s32*)(self->field0 + 392) = (s32)self->field12;
+    ((Obj2DData*)self->field0)->field_188 = (s32)self->field12;
 
     u16 tmp[9];
     u16 v = self->field16;
@@ -795,9 +795,9 @@ void func_00290438(u8* p) {
     func_00290580(p);
     u8* o = *(u8**)p;
     s16 k = *(s16*)(p + 12);
-    if (*(s32*)(o + 388) != k) {
+    if (((Obj2DData*)o)->field_184 != k) {
         func_00138c10(o, k);
-        *(s32*)(*(u8**)p + 392) = -1;
+        (*(Obj2DData**)p)->field_188 = -1;
     }
 }
 }  // namespace n00290438
@@ -836,9 +836,9 @@ void func_00290508(Obj_00290508* self, u32 idx) {
     if (func_00139d78(self->field0) != 0) {
         s32 value = (s32)self->arr[idx];
         u32 base = self->field0;
-        if (*(s32*)(base + 388) != value) {
+        if (((Obj2DData*)base)->field_184 != value) {
             func_00138c10(base, (u32)value);
-            *(s32*)(self->field0 + 392) = -1;
+            ((Obj2DData*)self->field0)->field_188 = -1;
         }
     }
 }
@@ -1162,12 +1162,12 @@ void func_00290a90(u32 self) asm("func_00290a90");
 void func_00290a90(u32 self) {
     func_00323e98(self);
     s32 neg1 = -1;
-    *(u32*)(self + 11024) = 0;
-    *(s32*)(self + 11028) = neg1;
+    ((ItemStatData*)self)->layout = 0;
+    ((ItemStatData*)self)->field_2b14 = neg1;
     u32 p = self + 11068;
-    *(s32*)(self + 11032) = neg1;
+    ((ItemStatData*)self)->field_2b18 = neg1;
     u32 z = 0;
-    *(s32*)(self + 11036) = neg1;
+    ((ItemStatData*)self)->field_2b1c = neg1;
     memset(p, z, 16);
 
     self = self + 11076;
@@ -1189,12 +1189,12 @@ void func_00290b00(u32 self) asm("func_00290b00");
 void func_00290b00(u32 self) {
     func_00323e98(self);
     s32 neg1 = -1;
-    *(u32*)(self + 11024) = 0;
-    *(s32*)(self + 11028) = neg1;
+    ((ItemStatData*)self)->layout = 0;
+    ((ItemStatData*)self)->field_2b14 = neg1;
     u32 p = self + 11068;
-    *(s32*)(self + 11032) = neg1;
+    ((ItemStatData*)self)->field_2b18 = neg1;
     u32 z = 0;
-    *(s32*)(self + 11036) = neg1;
+    ((ItemStatData*)self)->field_2b1c = neg1;
     memset(p, z, 16);
 
     self = self + 11076;
@@ -1308,12 +1308,12 @@ void func_00290cf0(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
     s32 i;
     u32 dst;
 
-    *(u32*)(self + 11024) = a1;
+    ((ItemStatData*)self)->layout = a1;
     i = 0;
-    *(u32*)(self + 11028) = a2;
+    ((ItemStatData*)self)->field_2b14 = a2;
     dst = self + 11054;
-    *(u32*)(self + 11032) = a3;
-    *(u32*)(self + 11036) = a4;
+    ((ItemStatData*)self)->field_2b18 = a3;
+    ((ItemStatData*)self)->field_2b1c = a4;
 
     for (;;) {
         *(u16*)dst = *(u16*)a5;

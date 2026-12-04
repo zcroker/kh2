@@ -1,0 +1,93 @@
+#pragma once
+// Layouts seen through raw offsets in unit_002bebd0.cpp.
+#include "../common/types.h"
+#include <stddef.h>
+
+#define U2BEBD0_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
+
+// Message box object owned by worldmap::MessageWidget (made by func_001ad0f8 / func_001ad330).
+struct WmMsgBox {
+    void* vtbl;             // 0x00
+    s32 field_4;            // 0x04
+    s32 field_8;            // 0x08
+    u8 pad_0xc[0x64 - 0xc];
+    s32 field_64;           // 0x64
+    u8 pad_0x68[0x70 - 0x68];
+    u32 state;              // 0x70 (isEnd: == 7)
+};
+U2BEBD0_CHECK(WmMsgBox, field_4, 0x4);
+U2BEBD0_CHECK(WmMsgBox, field_64, 0x64);
+U2BEBD0_CHECK(WmMsgBox, state, 0x70);
+
+// worldmap::MessageWidget (derived from menu::Widget).
+struct WmMessageWidget {
+    void* vtbl;             // 0x00
+    u8 pad_0x4[0x24 - 0x4];
+    WmMsgBox* box;          // 0x24
+    u32 flags;              // 0x28
+};
+U2BEBD0_CHECK(WmMessageWidget, box, 0x24);
+U2BEBD0_CHECK(WmMessageWidget, flags, 0x28);
+
+// worldmap::RootWindow (derived from menu::Widget).
+struct WmRootWindow {
+    void* vtbl;             // 0x00
+    u32 flags;              // 0x04
+    void* child;            // 0x08 (deleted through its vtable in the dtor)
+    u8 pad_0xc[0x24 - 0xc];
+    u32 field_24;           // 0x24 (from func_001050c8)
+    u8 image_freeze[0x40 - 0x28];   // 0x28 YI::IMAGE_FREEZE
+    u8 layout[0x9c - 0x40];         // 0x40 YI::LAYOUT
+    u32 cache_buf;          // 0x9c (YS::CACHE_BUFF block)
+};
+U2BEBD0_CHECK(WmRootWindow, flags, 0x4);
+U2BEBD0_CHECK(WmRootWindow, child, 0x8);
+U2BEBD0_CHECK(WmRootWindow, field_24, 0x24);
+U2BEBD0_CHECK(WmRootWindow, image_freeze, 0x28);
+U2BEBD0_CHECK(WmRootWindow, layout, 0x40);
+U2BEBD0_CHECK(WmRootWindow, cache_buf, 0x9c);
+
+// worldmap::ActionShip
+struct WmActionShip {
+    u8 pad_0x0[0x1c];
+    f32 field_1c;           // 0x1c
+    u8 pad_0x20[0x108 - 0x20];
+    u32 flags;              // 0x108
+    u8 pad_0x10c[0x110 - 0x10c];
+    f32 field_110;          // 0x110
+    f32 field_114;          // 0x114
+    u8 pad_0x118[0x140 - 0x118];
+    u8 field_140[4];        // 0x140 (passed to func_0017f540)
+};
+U2BEBD0_CHECK(WmActionShip, field_1c, 0x1c);
+U2BEBD0_CHECK(WmActionShip, flags, 0x108);
+U2BEBD0_CHECK(WmActionShip, field_110, 0x110);
+U2BEBD0_CHECK(WmActionShip, field_140, 0x140);
+
+// worldmap::Symbol (YS::OBJ based)
+struct WmSymbol {
+    u8 pad_0x0[0x588];
+    u32 flags_588;          // 0x588 (bit 31: appear episode)
+    u8 pad_0x58c[0xae4 - 0x58c];
+    u8 field_ae4;           // 0xae4
+    u8 pad_0xae5[2];
+    u8 field_ae7;           // 0xae7
+    u8 pad_0xae8[0xaf8 - 0xae8];
+    u8* field_af8;          // 0xaf8
+};
+U2BEBD0_CHECK(WmSymbol, flags_588, 0x588);
+U2BEBD0_CHECK(WmSymbol, field_ae4, 0xae4);
+U2BEBD0_CHECK(WmSymbol, field_ae7, 0xae7);
+U2BEBD0_CHECK(WmSymbol, field_af8, 0xaf8);
+
+// Object behind D_0034e948 + 0xb40.
+struct WmLayerObj {
+    u8 pad_0x0[0x2c];
+    u32 flags;              // 0x2c
+};
+U2BEBD0_CHECK(WmLayerObj, flags, 0x2c);
+struct WmSys {
+    u8 pad_0x0[0xb40];
+    WmLayerObj* layer;      // 0xb40
+};
+U2BEBD0_CHECK(WmSys, layer, 0xb40);
