@@ -42,9 +42,9 @@ struct Arg { u8 pad[24]; Obj* owner; };
 union UF { f32 f; u8 c; };
 extern UF D_00347b70 asm("D_00347b70");
 void kn__Motion__clearIKAdjustResult(void*) asm("kn__Motion__clearIKAdjustResult");
-void func_00128480(Obj*, Arg*) asm("func_00128480");
+void kn__MotionPrototype0__setConstantValue(Obj*, Arg*) asm("kn__MotionPrototype0__setConstantValue");
 void kn__MotionPrototype0__setFcurveValue(Obj*, Arg*, f32) asm("kn__MotionPrototype0__setFcurveValue");
-void func_00130c18(Obj*, f32) asm("func_00130c18");
+void kn__MotionPrototype0__setConstraintActivation(Obj*, f32) asm("kn__MotionPrototype0__setConstraintActivation");
 void func_0012d728(Obj*, Arg*, Mtx*, void*, void*) asm("func_0012d728");
 void func_00129c38(Obj*, Arg*, Mtx*, void*, void*) asm("func_00129c38");
 /*TARGET 00130d28*/
@@ -53,9 +53,9 @@ void kn__MotionPrototype0__calc(Obj* o, Arg* a, const Mtx* mtx, void* p3, void* 
     kn__Motion__clearIKAdjustResult(p4);
     t += o->cam->a * 60.0f / o->cam->c;
     D_00347b70.f = o->cam->a + t * o->cam->c / 60.0f;
-    if (a->owner != o) func_00128480(o, a);
+    if (a->owner != o) kn__MotionPrototype0__setConstantValue(o, a);
     kn__MotionPrototype0__setFcurveValue(o, a, t);
-    func_00130c18(o, t);
+    kn__MotionPrototype0__setConstraintActivation(o, t);
     Mtx m;
     f32* r1 = m.m[1];
     f32* r2 = m.m[2];

@@ -80,7 +80,7 @@ struct W1825Obj {
 };
 struct W1825Oth { u8 pad0[16]; W1825Obj* owner; u8 pad1[37 - 20]; u8 b37; u8 b38; };
 extern "C" {
-s32 func_0018cae0(W1825Oth*);
+s32 YS__DAMAGE__is_killboss(W1825Oth*);
 // 00186ec0: moved to src/anon/unit_00185d10.cpp
 s32 YS__BTLOBJ___OVR_is_withstand(W1825Obj* o, W1825Oth* p);
 }

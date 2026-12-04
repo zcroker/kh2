@@ -1286,8 +1286,8 @@ void w1b8290(u32 a, u32 b, u32, u32) { if (b == 0xffff && a == 1) D_01d48cb8 = D
 namespace n001b82b8 {
 u32 func_001b8290(u32, u32, u32, u32) asm("_Z13func_001b8290jjjj");
 /*TARGET 001b82b8*/
-u32 func_001b82b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b82b8jjjj");
-u32 func_001b82b8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 unit_001b6a50__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_001b6a50__static_initjjjj");
+u32 unit_001b6a50__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001b8290(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001b82b8

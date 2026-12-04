@@ -149,8 +149,8 @@ void wtarget_0015ccf0(u32 a, u32 b, u32 c, u32 d) {
 // ---- 0x0015cd90 (src/anon/tiny_wrappers_more.cpp)
 namespace n0015cd90 {
 u32 func_0015ccf0(u32, u32, u32, u32) asm("func_0015ccf0");
-u32 func_0015cd90(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0015cd90");
-u32 func_0015cd90(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__MapColor__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__MapColor__static_init");
+u32 dk__MapColor__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_0015ccf0(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n0015cd90

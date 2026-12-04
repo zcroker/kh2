@@ -135,7 +135,7 @@ extern f32 D_00349e10;
 void func_00159d30(TCam_w2050c*, const V4_w2050c*, V4_w2050c*, f32);
 void func_00159ef8(TCam_w2050c*);
 V4_w2050c* YS__OBJ__get_pos(s32);
-s32 func_00159dc0(V4_w2050c, u32*);
+s32 dk__TargetCamera__checkVisibleObject(V4_w2050c, u32*);
 s32 func_00159f50(TCam_w2050c*, s32);
 s32 func_00159f90(TCam_w2050c*, s32);
 s32 obj_clamp_min(TCam_w2050c*);

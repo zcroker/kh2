@@ -150,7 +150,7 @@ void TalkCamera::update(ObjCamera* cam) {
 
 }  // namespace dk
 
-extern "C" void func_00159b40(YS::TARGET* t, u8 mode) {
+extern "C" void dk__TalkCamera__create(YS::TARGET* t, u8 mode) {
     dk__ObjCamera__cancelSubjective(30.0f);
     *(u32*)((u8*)dk::ObjCamera::getInstance() + 64) = 4;
     D_0034aa18 = *t;

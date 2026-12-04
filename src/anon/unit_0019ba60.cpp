@@ -781,13 +781,13 @@ void LOCKON_dtor(void* l) {
 
 // ---- 0019c9e0 from src/anon/tiny_auto80_queue.cpp
 namespace n0019c9e0 {
-u32 func_0015a638(...) asm("func_0015a638");
+u32 dk__TargetCamera__create(...) asm("dk__TargetCamera__create");
 void func_0019c9e0(u32 a0, u32 a1) asm("_Z13func_0019c9e0jj");
 void func_0019c9e0(u32 a0, u32 a1) {
     *(u32*)&YS_LOCKON(a0)->player = a1;
     u32 s0 = a0;
     if ((u32)YS_LOCKON(s0)->mode == 2u) {
-        func_0015a638((u32)((s32)a0 + (4)));
+        dk__TargetCamera__create((u32)((s32)a0 + (4)));
     }
     YS_LOCKON(s0)->field_2c = 0u;
 }
@@ -1239,13 +1239,13 @@ void YS__LOCKON__Cure(u32 a0, u32 a1, u32 a2) {
 namespace n0019d438 {
 s32 func_0019d4a8(void*) asm("func_0019d4a8");
 void func_002c0688(u32, void*) asm("func_002c0688");
-void func_0015a638(void*, void*) asm("func_0015a638");
+void dk__TargetCamera__create(void*, void*) asm("dk__TargetCamera__create");
 void func_0019d438(u8* p) asm("func_0019d438");
 void func_0019d438(u8* p) {
     if (func_0019d4a8(p)) {
         func_002c0688((u32)YS_LOCKON(p)->player, YS_LOCKON(p)->target);
     } else {
-        func_0015a638(YS_LOCKON(p)->target, YS_LOCKON(p)->target);
+        dk__TargetCamera__create(YS_LOCKON(p)->target, YS_LOCKON(p)->target);
     }
 }
 }  // namespace n0019d438
@@ -1998,13 +1998,13 @@ extern "C" const u16 D_0036d400[4] = { 0x19, 0x9f, 0xa0, 0x17f };
 // ---- 0019e6e8 from src/anon/batch_w37.cpp
 namespace n0019e6e8 {
 s32 count_div4_compare(void*) asm("count_div4_compare");
-u8 func_0019e848(void*, void*, void*, u32) asm("func_0019e848");
+u8 YS__RC_SEARCHER__check_auto(void*, void*, void*, u32) asm("YS__RC_SEARCHER__check_auto");
 extern u8 D_0036d3f0[] asm("D_0036d3f0");
 u8 func_0019e6e8(void* a, u8* b) asm("func_0019e6e8");
 u8 func_0019e6e8(void* a, u8* b) {
     void* t = YS_OBJ(b)->sheet;
     if (!t || !count_div4_compare(t)) return 0;
-    return func_0019e848(a, b, D_0036d3f0, 5);
+    return YS__RC_SEARCHER__check_auto(a, b, D_0036d3f0, 5);
 }
 }  // namespace n0019e6e8
 
@@ -2034,7 +2034,7 @@ struct V2e2350 {
 u8* func_00177860_19e758(u8*) asm("func_00177860");
 u8* func_0017df58_19e758(s32) asm("func_0017df58");
 s32 func_0019ba60_19e758(u8*) asm("YS__OBJ__is_exist");
-u8 func_0019e848_19e758(u8*, u8*, u8*, s32) asm("func_0019e848");
+u8 func_0019e848_19e758(u8*, u8*, u8*, s32) asm("YS__RC_SEARCHER__check_auto");
 extern u8 D_0036d400[] asm("D_0036d400");
 s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t) asm("YS__RC_SEARCHER__check_auto_summon");
 s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t)
@@ -2072,7 +2072,7 @@ extern u32 D_003638d0 asm("D_003638d0");
 struct Obj {
     Info* in;
     void Set(u16*, Rec*, s32, s32) asm("YS__RC_SEARCHER__set");
-    s32 Pick(s32 key, u16* ids, s32 cnt) asm("func_0019e848");
+    s32 Pick(s32 key, u16* ids, s32 cnt) asm("YS__RC_SEARCHER__check_auto");
 };
 // `this` is a const pointer: its spill slot is an unchanging MEM, so every register save has an output
 // dependence on the spill store (sw a0,32(s8)) and sched2 puts it after them and after the VLA sp save.

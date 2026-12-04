@@ -794,9 +794,9 @@ namespace n00225248 {
 void func_001398d0(s32) asm("_Z13func_001398d0i");
 /*TARGET 00225248*/
 // 0x001ae690: definition moved into src/anon/unit_001ada38.cpp
-void func_00225248(BD_VALUE* bd) asm("_Z13func_00225248P8BD_VALUE");
+void sa__VIEWER__hideAllTask(BD_VALUE* bd) asm("_Z23sa__VIEWER__hideAllTaskP8BD_VALUE");
 // 0x001ae690: definition moved into src/anon/unit_001ada38.cpp
-void func_00225248(BD_VALUE* bd) { func_001398d0(11); }
+void sa__VIEWER__hideAllTask(BD_VALUE* bd) { func_001398d0(11); }
 }  // namespace n00225248
 
 // 00225260 (was src/anon/tiny_auto80_fptr4.cpp)
@@ -2581,7 +2581,7 @@ void sa__EVENT__set_scale_seq(Cmd*, void*) asm("sa__EVENT__set_scale_seq");
 void sa__EVENT__set_turn_seq(Cmd*, void*) asm("sa__EVENT__set_turn_seq");
 void sa__EVENT__set_se_seq(Cmd*, void*) asm("sa__EVENT__set_se_seq");
 void sa__EVENT__set_seq_blend_motion(Cmd*, void*) asm("sa__EVENT__set_seq_blend_motion");
-void func_0022d9b0(Cmd*, void*) asm("func_0022d9b0");
+void sa__EVENT__set_bin_seq_wait_message(Cmd*, void*) asm("sa__EVENT__set_bin_seq_wait_message");
 void sa__EVENT__set_bgm_seq(Cmd*, void*) asm("sa__EVENT__set_bgm_seq");
 void sa__EVENT__set_bgm_send(Cmd*, void*) asm("sa__EVENT__set_bgm_send");
 void sa__EVENT__set_bin_seq_objcamera(Cmd*, void*) asm("sa__EVENT__set_bin_seq_objcamera");
@@ -2668,7 +2668,7 @@ void sa__EVENT__event_ctrl(void* th) {
         case 41: sa__EVENT__set_turn_seq(c, th); break;
         case 43: sa__EVENT__set_se_seq(c, th); break;
         case 44: sa__EVENT__set_seq_blend_motion(c, th); break;
-        case 45: func_0022d9b0(c, th); break;
+        case 45: sa__EVENT__set_bin_seq_wait_message(c, th); break;
         case 46: sa__EVENT__set_bgm_seq(c, th); break;
         case 48: sa__EVENT__set_bgm_send(c, th); break;
         case 49: sa__EVENT__set_bin_seq_objcamera(c, th); break;
@@ -3055,9 +3055,9 @@ void func_00170888(void*) asm("func_00170888");
 void sa__EVENT__musical_2d_init() asm("sa__EVENT__musical_2d_init");
 void func_00102448_x9334(void*, s32) asm("func_00102448");
 void sa__EVENT__set_chara(C227e30*, void*) asm("sa__EVENT__set_chara");
-void func_0022d3b8(C227e30*) asm("func_0022d3b8");
+void sa__EVENT__seq_event_end_frame(C227e30*) asm("sa__EVENT__seq_event_end_frame");
 void func_0022d358(void*) asm("func_0022d358");
-void func_0022d3a8(C227e30*, void*) asm("func_0022d3a8");
+void sa__EVENT__system_start(C227e30*, void*) asm("sa__EVENT__system_start");
 void func_00231928(C227e30*) asm("func_00231928");
 void func_00230838_x9340(C227e30*) asm("func_00230838");
 void func_00230878_x9341(C227e30*) asm("func_00230878");
@@ -3094,9 +3094,9 @@ void sa__EVENT__event_file(void* th) {
             }
             switch (c->type + 0) {
             case 1: sa__EVENT__set_chara(c, th); break;
-            case 8: func_0022d3b8(c); break;
+            case 8: sa__EVENT__seq_event_end_frame(c); break;
             case 15: func_0022d358(th); break;
-            case 16: func_0022d3a8(c, th); break;
+            case 16: sa__EVENT__system_start(c, th); break;
             case 19: func_00231928(c); D_0035de55 = 1; break;
             case 29: func_00230838_x9340(c); break;
             case 30: func_00230878_x9341(c); break;
@@ -3357,8 +3357,8 @@ void wtarget_00228420(u32 a, u32 b, u32, u32) {
 namespace n00228450 {
 u32 func_00228420(u32, u32, u32, u32) asm("_Z13func_00228420jjjj");
 /*TARGET 00228450*/
-u32 func_00228450(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00228450jjjj");
-u32 func_00228450(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 sa__EVENT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22sa__EVENT__static_initjjjj");
+u32 sa__EVENT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00228420(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n00228450

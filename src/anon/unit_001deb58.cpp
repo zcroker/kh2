@@ -1146,8 +1146,8 @@ void func_001e0370(void* self) {}
 namespace n001e0378 {
 u32 func_001e0348(u32, u32, u32, u32) asm("_Z13func_001e0348jjjj");
 /*TARGET 001e0378*/
-u32 func_001e0378(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e0378jjjj");
-u32 func_001e0378(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 ryj__PAX__MANAGER__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30ryj__PAX__MANAGER__static_initjjjj");
+u32 ryj__PAX__MANAGER__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001e0348(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001e0378

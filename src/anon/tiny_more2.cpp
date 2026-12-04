@@ -99,9 +99,9 @@ u32 ppp_spr_buffer_b(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0021e998: definition mo
 
 void sa__MUSICAL__addScore(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002248f8: definition moved into src/anon/unit_00224780.cpp
 
-void func_0022d3a8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0022d3a8: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__system_start(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0022d3a8: definition moved into src/anon/unit_0022d358.cpp
 
-void func_0022d3b8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0022d3b8: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__seq_event_end_frame(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0022d3b8: definition moved into src/anon/unit_0022d358.cpp
 
 void func_0023d2b0(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0023d2b0: definition moved into src/anon/unit_0023d260.cpp
 

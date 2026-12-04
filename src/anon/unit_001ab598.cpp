@@ -170,8 +170,8 @@ void wtarget_001ab890(u32 init, u32 prio, u32 a2, u32 a3)
 // 001aba98 (from src/anon/tiny_wrappers_more.cpp)
 namespace n001aba98 {
 u32 func_001ab890(u32, u32, u32, u32) asm("func_001ab890");
-u32 func_001aba98(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001aba98");
-u32 func_001aba98(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__FONT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__FONT__static_init");
+u32 YS__FONT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001ab890(0x00000001u, 0x0000ffffu, a2, a3);
 }
 } // n001aba98

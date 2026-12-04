@@ -294,7 +294,7 @@ void dk__BGM__typeChange(Pair36fd0* arg) {
     }
 }
 
-void func_001372d8(void);
+void dk__BGM__checkFieldBgm(void);
 void func_00137340(void);
 
 // Field task: switch between the field and battle music when the battle mode changes.
@@ -303,14 +303,14 @@ void func_00137250(TASK*) {
     s32 b = YS_STATUS_IsBattleMode();
     if (D_00347d55 == b) return;
     if (b == 1) {
-        if (D_00347d50 == 0) func_001372d8();
+        if (D_00347d50 == 0) dk__BGM__checkFieldBgm();
     } else {
         if (D_00347d50 == 1) func_00137340();
     }
     D_00347d55 = b;
 }
 
-void func_001372d8(void) {
+void dk__BGM__checkFieldBgm(void) {
     D_00347d50 = 1;
     if (D_00347d30_w != 0) {
         SOUND__bgmFadeOut(960, 0);

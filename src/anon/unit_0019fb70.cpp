@@ -2159,8 +2159,8 @@ void func_001a27f0(u32 a0, u32 a1) {
 // ---- 001a2898 from src/anon/tiny_wrappers_more.cpp
 namespace n001a2898 {
 u32 func_001a27f0(u32, u32, u32, u32) asm("_Z13func_001a27f0jjjj");
-u32 func_001a2898(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001a2898jjjj");
-u32 func_001a2898(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 unit_0019fb70__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_0019fb70__static_initjjjj");
+u32 unit_0019fb70__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001a27f0(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001a2898

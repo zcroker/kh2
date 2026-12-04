@@ -22,5 +22,5 @@ static inline void set(QWord* a, u16 b, s32 j, f32 v) { *(f32*)((u32)a + (b << 4
 extern "C" {
 // 00128480: copies the pose keys (scale/rotation/translation per bone) from the source, then applies
 // per-channel overrides (channel 0-2 scale, 3-5 rotation, 6-8 translation xyz).
-void func_00128480(Self* self, Pose* p);  // 0x00128480: definition moved into src/anon/unit_00128480.cpp
+void kn__MotionPrototype0__setConstantValue(Self* self, Pose* p);  // 0x00128480: definition moved into src/anon/unit_00128480.cpp
 }

@@ -2222,7 +2222,7 @@ void Tz__CmComm__InitConfirmMess(s32 a);
 void Tz__SelHist__Exit(void);
 void Tz__CMenuHelp__Exit(void);
 void func_0023fdc0(void);
-void func_00233e58(void);
+void YI__MCARD__End(void);
 void dk__SoftReset__enable(void);
 
 void ttarget_2b47a0(void) asm("_Z17ttarget0_002b47a0v");
@@ -2867,7 +2867,7 @@ struct NoTail_00123c20 { ~NoTail_00123c20() {} };
 void kn__ModelMulti__dtor(u32* p);  // 0x00123c20: definition moved into src/anon/unit_00123990.cpp
 
 // ---- 001fb720
-void func_001fa950(u8*, u8*, u8*);
+void pppKeLnsClm(u8*, u8*, u8*);
 union UH_001fb720 { u16 h; f32 f; };
 void pppKeLnsClmT(u8* a0, u8* a1, u8* a2);  // 0x001fb720: definition moved into src/anon/unit_001fb350.cpp
 
@@ -3678,9 +3678,9 @@ void func_00170888(void*);
 void sa__EVENT__musical_2d_init();
 void func_00102448_x9334(void*, s32) asm("func_00102448");
 void sa__EVENT__set_chara(C227e30*, void*);
-void func_0022d3b8(C227e30*);
+void sa__EVENT__seq_event_end_frame(C227e30*);
 void func_0022d358(void*);
-void func_0022d3a8(C227e30*, void*);
+void sa__EVENT__system_start(C227e30*, void*);
 void func_00231928(C227e30*);
 void func_00230838_x9340(C227e30*) asm("func_00230838");
 void func_00230878_x9341(C227e30*) asm("func_00230878");
@@ -6656,7 +6656,7 @@ void func_0031ca70(O31ca70* o);  // 0x0031ca70: definition moved into src/anon/u
 u8* func_00177860_19e758(u8*) asm("func_00177860");
 u8* func_0017df58_19e758(s32) asm("func_0017df58");
 s32 func_0019ba60_19e758(u8*) asm("YS__OBJ__is_exist");
-u8 func_0019e848_19e758(u8*, u8*, u8*, s32) asm("func_0019e848");
+u8 func_0019e848_19e758(u8*, u8*, u8*, s32) asm("YS__RC_SEARCHER__check_auto");
 extern u8 D_0036d400[];
 s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t);  // 0x0019e758: definition moved into src/anon/unit_0019ba60.cpp
 

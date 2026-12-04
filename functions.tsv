@@ -38,7 +38,7 @@ func_00102b68	00102b68
 _ZN5FIELD10CreateTaskEiiPFvP4TASKE	00102c18
 _Z12getFieldModev	00102c80
 field_static_init_destruct	00102c90
-func_00102cf0	00102cf0
+FIELD__static_init	00102cf0
 D_00102d10	00102d10
 D_00102dc0	00102dc0
 TITLE__Init	00102e18
@@ -72,7 +72,7 @@ func_00103e78	00103e78
 MENU__SetPauseExitCallBack	00103ea0
 _Z11getMenuModev	00103eb0
 menu_static_init_destruct	00103ec0
-func_00103f48	00103f48
+MENU__static_init	00103f48
 D_00103f68	00103f68
 _ZN10GUMIBATTLE6EnsureEP4TASK	00104018
 GUMIBATTLE__Init	00104080
@@ -209,7 +209,7 @@ get_and_set_global_34ed4	0010abb8
 kn__VU1Draw__getContext	0010ae90
 table_entry_word_34edc	0010aed8
 func_0010aef0(int,int)	0010aef0
-func_0010b418	0010b418
+unit_0010aef0__static_init	0010b418
 func_0010b450	0010b450
 kn__PositionBuffer__entry	0010b468
 kn__PositionBuffer__invalidate	0010b568
@@ -256,7 +256,7 @@ _Z16wtarget_00111d98jjjj	00111d98
 _ZN2kn6Friend10getPartnerEv	00111e20
 _ZN2kn6Friend13getPartyCharaEi	00111e38
 _Z16wtarget_001124e0jjjj	001124e0
-func_001124e8	001124e8
+kn__Friend__setWarpLevel	001124e8
 _Z16wtarget_001124f8jjjj	001124f8
 _ZN2kn6Friend16getFriendSaveRamEv	00112570
 func_001125b8	001125b8
@@ -280,7 +280,7 @@ func_001132d8	001132d8
 kn__Friend__disableFollowEnemy	001133f8
 func_00113450	00113450
 func_00113470(int,int)	00113470
-func_001135e8	001135e8
+kn__Friend__static_init	001135e8
 kn__FriendPersonality__FriendPersonality_base	00113628
 kn__FriendPersonality__FriendPersonality	00113648
 kn__FriendPersonality__dtor_base	00113668
@@ -382,7 +382,7 @@ entry64_set_bit10	00117b20
 func_00118328	00118328
 func_00118958	00118958
 _Z16wtarget_00119b10jjjj	00119b10
-func_00119bb8	00119bb8
+kn__Stitch__static_init	00119bb8
 kn__Genie__Genie	00119c40
 func_00119c88	00119c88
 kn__Genie__dtor	00119ce0
@@ -464,7 +464,7 @@ kn__Motion__clearIKAdjustResult	00127cf8
 _Z16wtarget_00127d40jjjj	00127d40
 func_00127dc8	00127dc8
 _Z16wtarget_00127de0jjjj	00127de0
-func_00127e88	00127e88
+kn__Motion__static_init	00127e88
 kn__MotionPrototype0__dtor_base	00127fb8
 kn__MotionPrototype0__dtor	00127fe0
 kn__MotionPrototype0__dtor_delete	00128008
@@ -569,7 +569,7 @@ func_00134490	00134490
 func_001344b8	001344b8
 kn__Vif1__getPacketBuffer	001344f8
 func_00134508(int,int)	00134508
-func_00134580	00134580
+kn__Vif1__static_init	00134580
 LIGHT__dtor	00134d58
 func_00134dd0	00134dd0
 func_00135640	00135640
@@ -610,7 +610,7 @@ bgm_slot_set_volume	00136b78
 bgm_slot_get_volume	00136b90
 func_00136cc8	00136cc8
 func_00136cf0	00136cf0
-func_001372d8	001372d8
+dk__BGM__checkFieldBgm	001372d8
 func_00137340	00137340
 dk__BGM__Continue	001373d8
 bgm_static_init	00137458
@@ -694,7 +694,7 @@ _ZN2dk5Obj2D12GetAllocatorEv	0013a1d8
 dk__Obj2D__pushManager	0013a1e8
 dk__Obj2D__destroyLoopExec	0013a218
 func_0013a240(int,int)	0013a240
-func_0013a328	0013a328
+dk__Obj2D__static_init	0013a328
 _ZN2dk8Field2DD17readConfigCommandEv	0013a460
 func_0013a4a8	0013a4a8
 dk__Field2DD__isReadConfigCommand	0013a4b8
@@ -791,7 +791,7 @@ func_0013de58	0013de58
 func_0013dea8	0013dea8
 dk__GAUGE__cure	0013def8
 _Z16wtarget_0013df48jjjj	0013df48
-func_0013df98	0013df98
+unit_0013a8b8__static_init	0013df98
 _ZN2dk11SECTOR_MASK6createEiii	0013dfb8
 dk__LockOn__update	0013e470
 _ZN2dk6LockOn9drawMedalEb	0013e520
@@ -860,7 +860,7 @@ func_00141080	00141080
 func_001410b8	001410b8
 func_001410c8	001410c8
 func_00141100(int,int)	00141100
-func_00141418	00141418
+unit_00141100__static_init	00141418
 func_00141808	00141808
 vtable_get12	00141970
 _ZN2dk11OctCollFile29sethitCollPolygonTableAddressEPt	00141980
@@ -897,7 +897,7 @@ _ZN2dk6Octree11getAttrKindEtb	00143f28
 dk__Octree__getVertex	00143f50
 _Z10pppGetBboxPv	00143f78
 _Z16wtarget_001443c0jjjj	001443c0
-func_00144410	00144410
+dk__Octree__static_init	00144410
 _ZN2dk6Aabbox4initEv	00144450
 _ZN2dk6AabboxC1Effffff	00144490
 func_001444b0	001444b0
@@ -938,7 +938,7 @@ func_00148a30	00148a30
 func_00148ac0	00148ac0
 func_00148bc8	00148bc8
 func_00149150(int,int)	00149150
-func_00149188	00149188
+unit_00148ef0__static_init	00149188
 func_001491c0	001491c0
 func_001491d8(void*)	001491d8
 dk__MapFile__getMapModelAddress	00149288
@@ -994,7 +994,7 @@ dk__Blur__setBlurType	0014a7e8
 _Z16u_tail4_0014a7f8jjjj	0014a7f8
 _ZN2dk4Blur9blur_taskEP4TASK	0014a830
 func_0014a868(int,int)	0014a868
-func_0014a8d8	0014a8d8
+unit_00149fa8__static_init	0014a8d8
 func_0014a950	0014a950
 clear_fields_244_260	0014a988
 _ZN2dk4Fade7fadeOutEjb	0014aa58
@@ -1067,7 +1067,7 @@ func_0014cfc8	0014cfc8
 _Z16u_tail0_0014d008v	0014d008
 _Z16u_tail0_0014d060v	0014d060
 _Z16wtarget_0014d240jjjj	0014d240
-func_0014d278	0014d278
+unit_0014c7f0__static_init	0014d278
 func_0014d2e8	0014d2e8
 func_0014d308	0014d308
 func_0014d430	0014d430
@@ -1091,7 +1091,7 @@ _ZN2dk9loadImageEj	0014e098
 _ZN2dk10storeImageEv	0014e0d8
 func_0014e118	0014e118
 func_0014e1f0(int,int)	0014e1f0
-func_0014e280	0014e280
+unit_0014d680__static_init	0014e280
 func_0014e5f0	0014e5f0
 dk__Dbuf__clearDrawFrame	0014e620
 func_0014e638	0014e638
@@ -1314,7 +1314,7 @@ func_0015cc50	0015cc50
 func_0015cc60	0015cc60
 _ZN2dk8MapColor13getFogDefaultEv	0015cc70
 _Z16wtarget_0015ccf0jjjj	0015ccf0
-func_0015cd90	0015cd90
+dk__MapColor__static_init	0015cd90
 _ZN2dk11EventCamera5startEv	0015cdb0
 func_0015ce80	0015ce80
 dk__EventCamera__resetEventInterpolation	0015ce90
@@ -1331,7 +1331,7 @@ dk__Glow__destroy	0015dfd8
 dk__Glow__on	0015e018
 _Z16u_tail0_0015e038v	0015e038
 _Z16wtarget_0015eaf8jjjj	0015eaf8
-func_0015eb68	0015eb68
+unit_0015e070__static_init	0015eb68
 _ZN2dk3Map12setHideGroupEj	0015ee10
 _ZN2dk3Map15setVisibleGroupEj	0015ee90
 _ZN2dk3Map10isPaxExistEv	0015ef18
@@ -1391,7 +1391,7 @@ func_00162a20	00162a20
 func_001656c0	001656c0
 dk__ObjOcc__disableWall	00165870
 _Z16wtarget_00165f28jjjj	00165f28
-func_00165f50	00165f50
+dk__ObjOcc__static_init	00165f50
 func_001665d8	001665d8
 zero_fields_0_4_6_8	001666a0
 vec3_set_shorts	001666d0
@@ -1407,7 +1407,7 @@ func_00166d70	00166d70
 func_00167218	00167218
 func_00167228	00167228
 _Z16wtarget_00167268jjjj	00167268
-func_00167288	00167288
+unit_001664c0__static_init	00167288
 _Z16wtarget_00167358jjjj	00167358
 iop_load_module	00167448
 pad_alarm_update	00167618
@@ -1425,7 +1425,7 @@ func_001681d8	001681d8
 func_001682f0	001682f0
 Tz::JmInfo::GetCharaData(unsigned int)	0016e920
 _ZN2YS4FILE7ReadBarEPKcPv	00168328
-func_00168370	00168370
+YS__FILE__Write	00168370
 YS__FILE__LoadGumiIndex	001688a0
 _ZN2YS4FILE9IsReadingEv	001688b8
 _ZN2YS4FILE7GetSizeEPKc	001688c8
@@ -1556,7 +1556,7 @@ _ZN2YS19trap_menuflag_checkEP8BD_VALUE	0016e7d0
 _ZN2YS13trap_item_getEP8BD_VALUE	0016e800
 _ZN2YS16trap_item_reduceEP8BD_VALUE	0016e838
 _Z16wtarget_0016e858jjjj	0016e858
-func_0016e8b8	0016e8b8
+YS__static_init	0016e8b8
 YS__OBJENTRY__Load	0016e8f8
 func_0016eb18	0016eb18
 YS__OBJENTRY__ReadRequestSub	0016eb48
@@ -1811,7 +1811,7 @@ YS__ACTION__jump_height	0017a938
 YS__ACTION__calc_movement	0017a968
 table_word_get	0017aab8
 _Z16wtarget_0017aad0jjjj	0017aad0
-func_0017bf00	0017bf00
+YS__ACTION__static_init	0017bf00
 YS__COMMAND__clear	0017bf40
 YS__COMMAND__set	0017bfa0
 YS__OBJ__set_prepare_jump	0017c400
@@ -1976,7 +1976,7 @@ YS__ACT__damage	001883f8
 YS__ACT__reflect	00188430
 YS__ACT__end	00188738
 _Z16wtarget_001887d8jjjj	001887d8
-func_00188828	00188828
+YS__ACT__static_init	00188828
 func_00188948	00188948
 _ZN2YS7PARTRAM11add_abilityEib	00188b68
 func_00188bf8	00188bf8
@@ -2015,7 +2015,7 @@ func_0018c480	0018c480
 func_0018c570	0018c570
 _Z16u_call4_0018c598jjjj	0018c598
 _Z16wtarget_0018c868jjjj	0018c868
-func_0018c898	0018c898
+YS__NPC__static_init	0018c898
 func_0018c8b8	0018c8b8
 YS__DAMAGE__Free	0018ca10
 YS__DAMAGE__set	0018c960
@@ -2023,7 +2023,7 @@ _ZN2YS6DAMAGE15GetReactionTypeEi	0018ca48
 _Z16u_call4_0018ca90jjjj	0018ca90
 _ZNK2YS6DAMAGE9is_finishEv	0018cac0
 YS__DAMAGE__get_hitback	0018cb30
-func_0018cae0	0018cae0
+YS__DAMAGE__is_killboss	0018cae0
 _ZNK2YS6DAMAGE9is_normalEv	0018caf8
 _ZNK2YS6DAMAGE14is_count_comboEv	0018cdd0
 _ZNK2YS6DAMAGE16is_player_attackEv	0018cef8
@@ -2091,7 +2091,7 @@ func_00190908	00190908
 _Z16wtarget_00190920jjjj	00190920
 _ZN2YS6TARGET17ClearBeforePlayerEv	001913b8
 _Z16wtarget_00191658jjjj	00191658
-func_00191738	00191738
+YS__TARGET__static_init	00191738
 _ZN2YS6STATUS7GetModeEv	001917b0
 _ZN2YS6STATUS12IsBattleModeEv	001917c0
 _Z16u_tail0_001917d0v	001917d0
@@ -2143,7 +2143,7 @@ YS__OBJ__detach_camera	00194668
 _ZN2YS3OBJ14get_fade_alphaEv	00194690
 _ZN2YS3OBJ14get_draw_colorEv	001946f0
 _Z16wtarget_00194710jjjj	00194710
-func_00194750	00194750
+YS__OBJ__static_init	00194750
 sys_table_set_arif	00194790
 _ZN2YS8AREAINFO4InitEv	001947a0
 YS__AREAINFO__Get	001947c0
@@ -2204,7 +2204,7 @@ YS__EVENT__IsScene	00197e40
 YS__EVENT__SetSkipFlag	00197e68
 _ZN2YS5EVENT18ContinueControlOffEv	00197e80
 _Z16wtarget_00197ea8jjjj	00197ea8
-func_00197f60	00197f60
+YS__EVENT__static_init	00197f60
 YS__STDOBJ___OVR_initialize	00198450
 YS__STDOBJ___OVR__destroy	001984b8
 YS__STDOBJ___OVR_check_leave	00198510
@@ -2250,7 +2250,7 @@ _ZN2YS10UNIT_GROUP13get_rtn_paramEv	0019b308
 func_0019b4d0	0019b4d0
 YS__UNIT_GROUP__activate	0019b5d8
 _Z16wtarget_0019b970jjjj	0019b970
-func_0019ba20	0019ba20
+YS__UNIT_GROUP__static_init	0019ba20
 YS__OBJ__is_exist	0019ba60
 _ZN2YS3OBJ8is_leaveEv	0019baa8
 obj_is_blocked	0019bb18
@@ -2300,7 +2300,7 @@ YS__BLUR__stop	0019ed48
 _ZN2YS4BLUR7fadeoutEf	0019ed78
 YS__BLUR__exec	0019eda0
 _Z16wtarget_0019ee28jjjj	0019ee28
-func_0019ee60	0019ee60
+YS__BLUR__static_init	0019ee60
 func_0019ee80	0019ee80
 func_0019ef30	0019ef30
 YS__JUMPER__FieldInit	0019ef60
@@ -2399,7 +2399,7 @@ YS__SHEET__is_defence_max	001a2798
 YS__SHEET__is_ap_max	001a27b8
 YS__SHEET__get_level	001a27d8
 _Z16wtarget_001a27f0jjjj	001a27f0
-func_001a2898	001a2898
+unit_0019fb70__static_init	001a2898
 YS__ACTION_FLYBLOW__end	001a28f8
 YS__ITEM__WhereGet	001a3018
 _ZN2YS4ITEM6CanGetEiii	001a3168
@@ -2419,7 +2419,7 @@ func_001a3bf0	001a3bf0
 YS__EFFECT__Exec	001a3c88
 _ZN2YS6EFFECT13AddDeadEffectEPN3ryj6EFFECTE	001a3ce0
 _Z16wtarget_001a3d70jjjj	001a3d70
-func_001a3e30	001a3e30
+unit_001a3d70__static_init	001a3e30
 _ZN2YS6ATTACKC2EPNS_6BTLOBJEPNS_6STDOBJEiiii	001a4530
 _ZN2YS12ATTACK_MAGIC3dupEi	001a4550
 YS__ATTACK_MAGIC__set_size	001a49d8
@@ -2437,7 +2437,7 @@ _Z17ctarget0_001a5a48v	001a5a48
 _ZN2YS5PRIZE12GetAppearNumEv	001a5ac8
 func_001a5af0	001a5af0
 _Z16wtarget_001a5b08jjjj	001a5b08
-func_001a5b38	001a5b38
+YS__PRIZE__static_init	001a5b38
 YS__PRIZETABLE__Init	001a5b58
 _ZN2YS10PRIZETABLE3GetEi	001a5b68
 _ZN2YS6STATUS13GetPrizeRatioEv	001a5bd0
@@ -2534,7 +2534,7 @@ _ZN2YS4FONT8GetImageEv	001ab800
 YS__FONT__GetSequence	001ab810
 YS__FONT__get_space_width	001ab820
 _Z16wtarget_001ab890jjjj	001ab890
-func_001aba98	001aba98
+YS__FONT__static_init	001aba98
 func_001abb28	001abb28
 func_001abb78	001abb78
 _Z16wtarget_001abd10jjjj	001abd10
@@ -2601,7 +2601,7 @@ YS__VOICE__is_play	001b0320
 _Z16u_call4_001b0330jjjj	001b0330
 YS__VOICE_IOP__play	001b0370
 _Z16wtarget_001b03b0jjjj	001b03b0
-func_001b0428	001b0428
+unit_001ada38__static_init	001b0428
 YS__LOOKAT__is_exec	001b0498
 _ZN2YS6LOOKAT4execEv	001b04d8
 _ZN2YS6LOOKAT7releaseEf	001b0700
@@ -2616,7 +2616,7 @@ _ZN2YS5LIGHT6CreateEi	001b1928
 func_001b1b58	001b1b58
 func_001b1c10	001b1c10
 _Z16wtarget_001b1c38jjjj	001b1c38
-func_001b1d00	001b1d00
+YS__LIGHT__static_init	001b1d00
 YS__ZAKO__ZAKO_base	001b1d20
 YS__ZAKO__ZAKO	001b1d60
 YS__ZAKO___OVR__dead	001b1da0
@@ -2628,7 +2628,7 @@ func_001b20a0	001b20a0
 YS__ACTION_HOP__start	001b20f0
 _Z13func_001b24c0Pv	001b24c0
 _Z16wtarget_001b26e0jjjj	001b26e0
-func_001b2708	001b2708
+YS__ITEMPIC__static_init	001b2708
 YS__ACTION_CARPET__jump_height	001b27c0
 YS__ACTION_CARPET__calc_movement	001b2b58
 YS__ACTION_CARPETJUMP__start	001b2b80
@@ -2707,7 +2707,7 @@ YS__OBJCLSN__free	001b78b8
 func_001b7f30	001b7f30
 zero_global_byte_f	001b8218
 _Z16wtarget_001b8290jjjj	001b8290
-func_001b82b8	001b82b8
+unit_001b6a50__static_init	001b82b8
 func_001b82d8(unsigned int)	001b82d8
 YS__LIBRETTO__Read	001b8318
 _ZN2YS8LIBRETTO4InitEv	001b8348
@@ -2782,7 +2782,7 @@ YS__MISSION__SetCountWarningSe	001bbf80
 _ZNK2YS13MISSION_TABLE12is_colosseumEv	001bc090
 func_001bc0d0	001bc0d0
 _Z16wtarget_001bc188jjjj	001bc188
-func_001bc268	001bc268
+YS__MISSION__static_init	001bc268
 _ZN2YS12COMMAND_SLOT5clearEv	001bc688
 _ZN2YS12COMMAND_SLOT8is_existEv	001bc700
 _ZNK2YS12COMMAND_SLOT7is_beepEv	001bc710
@@ -2823,7 +2823,7 @@ _ZN2YS12ATTACK_CHECK13NewComboGroupEv	001c0090
 func_001c0248	001c0248
 YS__ATTACK_CHECK__unhit	001c0458
 _Z16wtarget_001c05b0jjjj	001c05b0
-func_001c0618	001c0618
+YS__ATTACK_CHECK__static_init	001c0618
 sys_table_set_bons	001c0638
 _ZN2YS10BONUSLEVEL2UpEi	001c0890
 func_001c09c0	001c09c0
@@ -2848,7 +2848,7 @@ sys_table_set_patn	001c20d8
 _ZN2YS7MASSOBJ9_OVR_execEv	001c2578
 YS__MASSOBJ___OVR_leave_req	001c25a0
 _Z16wtarget_001c2ad8jjjj	001c2ad8
-func_001c2b18	001c2b18
+unit_001c0638__static_init	001c2b18
 _ZN2YS6COURSE3GetEi	001c2b58
 sys_table_set_sklt	001c2d38
 sys_table_set_plrp	001c2d78
@@ -2862,13 +2862,13 @@ func_001c3888	001c3888
 YS__ACTION_GLIDE__start	001c3ca8
 progress_table_set_wlds	001c3f48
 _Z16wtarget_001c4080jjjj	001c4080
-func_001c40c0	001c40c0
+unit_001c4050__static_init	001c40c0
 YS__LARGEZAKO__LARGEZAKO	001c4120
 get_global_byte_35d60c	001c4160
 global_pair_diff	001c4170
 func_001c42a0	001c42a0
 _Z16wtarget_001c5060jjjj	001c5060
-func_001c5128	001c5128
+unit_001c4dc8__static_init	001c5128
 func_001c51a0	001c51a0
 func_001c5c08	001c5c08
 func_001c5f78	001c5f78
@@ -2876,7 +2876,7 @@ D_001c6108	001c6108
 func_001c6310	001c6310
 func_001c6c60	001c6c60
 _Z16wtarget_001c6c78jjjj	001c6c78
-func_001c6e18	001c6e18
+unit_001c6c60__static_init	001c6e18
 YS__PRIZEOBJ__PRIZEOBJ	001c6e58
 func_001c6ea0	001c6ea0
 _ZN2YS10MASSEFFECT7MANAGER10exec_zsortEv	001c6ee8
@@ -2888,7 +2888,7 @@ func_001c7900	001c7900
 func_001c7930	001c7930
 YS__PRIZEEFFECT__can_get	001c7950
 _Z16wtarget_001c7ab8jjjj	001c7ab8
-func_001c7b48	001c7b48
+YS__PRIZEEFFECT__static_init	001c7b48
 func_001c7bc8	001c7bc8
 func_001c7c08	001c7c08
 func_001c7c38	001c7c38
@@ -2911,7 +2911,7 @@ func_001c8cd8	001c8cd8
 func_001c8cf8	001c8cf8
 YS__SUMMON__Stop	001c8d08
 _Z16wtarget_001c8d40jjjj	001c8d40
-func_001c8d60	001c8d60
+YS__SUMMON__static_init	001c8d60
 _ZN2YS5MUTEX4lockEi	001c8d80
 _ZN2YS5MUTEX6unlockEi	001c8d98
 YS__MUTEX__is_lock	001c8db8
@@ -2965,7 +2965,7 @@ func_001cce78	001cce78
 func_001ccea8	001ccea8
 func_001cced8	001cced8
 _Z16wtarget_001cd548jjjj	001cd548
-func_001cd620	001cd620
+unit_001cd548__static_init	001cd620
 YS__PRIORITYTARGET__clear	001cd660
 _Z16wtarget_001ce2a0jjjj	001ce2a0
 YS__PREF__Player	001ce2d8
@@ -2974,7 +2974,7 @@ YS__PREF__Party	001ce328
 func_001ce350	001ce350
 YS__CROWD_EVENT___OVR_leave_req	001ce458
 _Z16wtarget_001ce668jjjj	001ce668
-func_001ce6c8	001ce6c8
+unit_001cd660__static_init	001ce6c8
 YS__ACTION_LKDASH_JUMP__land	001ce820
 YS__ACTION_LKDASH_JUMP__jump	001ce838
 func_001ce880	001ce880
@@ -3044,7 +3044,7 @@ func_001d28f0	001d28f0
 _ZN2YS8PRIZE_TR6GetAllEPNS_6BTLOBJE	001d29c8
 YS__ACTION_LM_DOLPHIN__calc_movement	001d2e28
 _Z16wtarget_001d3060jjjj	001d3060
-func_001d3090	001d3090
+YS__ACTION_LM_DOLPHIN__static_init	001d3090
 sys_table_set_evtp	001d30b0
 func_001d30f8	001d30f8
 YS__EVENT_CAMERA__replace	001d32e8
@@ -3113,7 +3113,7 @@ YS__FORM_LEVEL__CheckBrave	001d6020
 _ZN2YS10FORM_LEVEL11CheckMasterEiPNS_6PLAYERE	001d6110
 YS__CROWD_N_MU060__Create	001d6578
 _Z16wtarget_001d6850jjjj	001d6850
-func_001d68c0	001d68c0
+YS__CROWD_N_MU060__static_init	001d68c0
 YS__INDICATION__init_field	001d68e0
 YS__INDICATION__init_area	001d68f8
 _ZN2dk5GAUGE7destroyEi	001d6a28
@@ -3227,7 +3227,7 @@ _Z16ctarget_001db8f8jjjj	001db8f8
 YS__CROWDOBJ__inc_child	001dba88
 YS__CROWDOBJ__dec_child	001dba98
 _Z16wtarget_001dbb98jjjj	001dbb98
-func_001dbba0	001dbba0
+unit_001d9d00__static_init	001dbba0
 func_001dbd38	001dbd38
 YS__CROWDEFFECT__is_culling	001dbd68
 crowdeffect_static_init_destruct	001dbf78
@@ -3305,7 +3305,7 @@ func_001e02f8	001e02f8
 func_001e0328	001e0328
 _Z16wtarget_001e0348jjjj	001e0348
 _Z13func_001e0370Pv	001e0370
-func_001e0378	001e0378
+ryj__PAX__MANAGER__static_init	001e0378
 shake_wave_set	001e0400
 ryj__SHAKE__Start	001e0428
 shake_wave_update	001e0448
@@ -3421,7 +3421,7 @@ pppKeThResCon	001f4fe0
 func_001fa7b0(void*)	001fa7b0
 pppKeLnsArnd	001fa830
 pppKeLnsArndCon	001fa928
-func_001fa950	001fa950
+pppKeLnsClm	001fa950
 pppKeLnsClmCon	001fab08
 func_001fab48(void*)	001fab48
 pppKeLnsCrn	001fabc8
@@ -3529,7 +3529,7 @@ sa__EVENT__set_bin_musical_scene	00224ea0
 sa__printTaskFinalizer	00224f08
 _ZN2sa6VIEWER13callMusicalSeEi	002251c8
 _ZN2sa6VIEWER19checkMusicalhideAllEv	00225208
-func_00225248	00225248
+sa__VIEWER__hideAllTask	00225248
 _ZN2sa6VIEWER19isMusicalInputAllOkEv	00225260
 func_00225280	00225280
 func_002252b0	002252b0
@@ -3593,7 +3593,7 @@ _ZN2sa5EVENT4isLKEv	002283c8
 sa__EVENT__isTT	002283e0
 sa__EVENT__getRestFrame	002283f8
 _Z16wtarget_00228420jjjj	00228420
-func_00228450	00228450
+sa__EVENT__static_init	00228450
 func_00228490	00228490
 sa__MUSICAL_CLEAR__destroy	002284e8
 func_00228518	00228518
@@ -3612,7 +3612,7 @@ _ZN2sa13MUSICAL_COMBO5startEi	00229840
 sa__MUSICAL_COMBO__create	002298a8
 sa__MUSICAL_COMBO__updateGauge	00229d40
 sa__MUSICAL_COMBO__update	00229d68
-func_00229d90	00229d90
+sa__MUSICAL_COMBO__close	00229d90
 _ZN2sa13MUSICAL_COMBO8showFaceEv	00229e28
 _ZN2sa13MUSICAL_COMBO8hideFaceEv	00229e40
 func_0022a368	0022a368
@@ -3671,8 +3671,8 @@ sa__EVENT__set_bin_hide_fobj	0022d288
 _Z16wtarget_0022d2e0jjjj	0022d2e0
 func_0022d318	0022d318
 _ZN2sa5EVENT15system_prestartEP4TASK	0022d358
-func_0022d3a8	0022d3a8
-func_0022d3b8	0022d3b8
+sa__EVENT__system_start	0022d3a8
+sa__EVENT__seq_event_end_frame	0022d3b8
 _ZN2sa5EVENT17system_game_speedERNS_25BIN_SEQ_SYSTEM_GAME_SPEEDEP4TASK	0022d3c8
 _ZN2sa5EVENT19set_bin_cache_clearERNS_15BIN_CACHE_CLEAREP4TASK	0022d598
 sa__EVENT__set_bin_bg_grupe	0022d618
@@ -3708,12 +3708,12 @@ func_002326d0	002326d0
 decrement_global_clamped	00232718
 sa__EVENT__set_bin_seq_bgse	00232d60
 func_00232e18	00232e18
-func_002330b0	002330b0
+sa__EVENT__motionCallback	002330b0
 _ZN2sa5EVENT13setActorParamEPN2YS3OBJE	00233280
 func_00233580	00233580
 func_00233a18	00233a18
 _Z16u_call0_00233c98v	00233c98
-_Z13func_00233e58Pv	00233e58
+YI__MCARD__End	00233e58
 _ZN2YI5MCARD6isIdleEv	00233e60
 YI__MCARD__queue_get_info	00234098
 YI__MCARD__queue_format	002341e8
@@ -3945,12 +3945,12 @@ _Z16wtarget_00241f20jjjj	00241f20
 func_00241f78	00241f78
 func_00242048	00242048
 Tz__McSys__randomize_buffer	00242088
-_Z13func_002420d0Pv	002420d0
+Tz__McSys__InitKH2	002420d0
 Tz__McSys__SetGameClear	002420d8
-func_00242110	00242110
+Tz__McSys__Update	00242110
 Tz__McSys__isEnableDataKH2	00242180
 func_002421a0	002421a0
-func_002421c0	002421c0
+Tz__McSys__InitKH2_2	002421c0
 func_00242238	00242238
 Tz__McSys__randomize_tail	00242258
 func_002422a0	002422a0
@@ -4133,7 +4133,7 @@ _ZN2Tz5CmTop7GetSramEv	00258048
 Tz__CmTop__isEnableSelector	00258068
 _ZN2Tz5CmTop12GetPartyInfoEv	00258108
 _Z16wtarget_00258120jjjj	00258120
-func_00258190	00258190
+Tz__CmTop__static_init	00258190
 func_00258a88	00258a88
 func_00258ac0	00258ac0
 _ZN2Tz5Pause11SetNextMenuEi	00258af0
@@ -4582,7 +4582,7 @@ Tz::LeadDataIsActive(unsigned int)	0028be58
 func_0028c170	0028c170
 _ZN2Tz8MenuItem6updateEv	0028c4f8
 _Z16wtarget_0028c7c0jjjj	0028c7c0
-func_0028c838	0028c838
+Tz__MenuItem__static_init	0028c838
 _ZN2Tz10MenuCursor4ExitEv	0028ca78
 _ZN2Tz10MenuCursor6isInitEv	0028cbf8
 func_0028cc40	0028cc40
@@ -5048,7 +5048,7 @@ worldmap__LockOnCamera__dtor_delete	002c0448
 _ZN8worldmap12LockOnCamera5startEPN2YS6PLAYERERNS1_6TARGETE	002c0688
 func_002c0700	002c0700
 _Z16wtarget_002c0738jjjj	002c0738
-func_002c0820	002c0820
+unit_002bebd0__static_init	002c0820
 dk__WM_TOTAL_INFO__WM_TOTAL_INFO	002c0ca0
 _ZN2dk13WM_TOTAL_INFO10getBaseNumEi	002c1460
 func_002c1478	002c1478
@@ -5087,7 +5087,7 @@ dk__WM_LANDING__get_jump_flag	002c5140
 dk__WM_LANDING__is_jump	002c5150
 _ZN2dk10WM_LANDING5startERKN2YS6TARGETE	002c5190
 _Z16wtarget_002c5298jjjj	002c5298
-func_002c5388	002c5388
+dk__WM_LANDING__static_init	002c5388
 dk__WM_EXIT__jumpGumiMenu	002c5418
 dk__WM_EXIT__jumpField	002c5460
 func_002c54c8	002c54c8
@@ -5116,7 +5116,7 @@ func_002c6400	002c6400
 func_002c65f8	002c65f8
 func_002c6c60	002c6c60
 _Z16wtarget_002c6cd8jjjj	002c6cd8
-func_002c6e78	002c6e78
+worldmap__Camera__static_init	002c6e78
 halfword_375540_b	002c83a8
 dk__WM_LANDING_INFO__update	002c83c0
 dk__WM_LANDING_INFO__leave_req	002c8490
@@ -5143,7 +5143,7 @@ worldmap__CloseUpCamera__dtor_delete	002cb0c0
 _ZN8worldmap13CloseUpCamera5startERKN2YS6TARGETERKN2kn7FVectorEf	002cb0e8
 _ZN8worldmap13CloseUpCamera3endEv	002cb160
 _Z16wtarget_002cb188jjjj	002cb188
-func_002cb1e0	002cb1e0
+worldmap__CloseUpCamera__static_init	002cb1e0
 func_002cb4a0	002cb4a0
 func_002cb530	002cb530
 func_002cb748	002cb748
@@ -5168,7 +5168,7 @@ func_002cdb00	002cdb00
 Ti__Path__calc_current_condition	002ce598
 _ZN2Ti4Path10init_slopeEv	002ce870
 _Z16wtarget_002ce910jjjj	002ce910
-func_002ce938	002ce938
+Ti__Path__static_init	002ce938
 Ti__MiniGame__dtor_base	002cea28
 Ti__MiniGame__dtor	002cea68
 Ti__MiniGame__dtor_delete	002ceaa8
@@ -5438,7 +5438,7 @@ timer_decrement	002e73d8
 Ti__IntervalVoice__stop	002e7458
 _Z16wtarget_002e7518jjjj	002e7518
 _Z16wtarget_002e7610jjjj	002e7610
-func_002e7638	002e7638
+unit_002e5f70__static_init	002e7638
 func_002e7670	002e7670
 func_002e7688	002e7688
 func_002e7698	002e7698
@@ -5478,7 +5478,7 @@ _ZN2Ts25trap_obj_is_damage_motionEP8BD_VALUE	002e86c0
 _ZN2Ts23trap_obj_set_scissoringEP8BD_VALUE	002e86f0
 _ZN2Ts19trap_obj_fadeout_seEP8BD_VALUE	002e8ae8
 _Z16wtarget_002e8b08jjjj	002e8b08
-func_002e8b10	002e8b10
+Ts__static_init	002e8b10
 _ZN2Ts24trap_attack_hit_mark_posEP8BD_VALUE	002e8b68
 _ZN2Ts31trap_attack_set_reaction_offsetEP8BD_VALUE	002e8bd0
 _ZN2Ts15trap_flare_freeEP8BD_VALUE	002e8c10
@@ -5515,7 +5515,7 @@ Ts__ACTION_DICEJUMP__land	002eacd0
 func_002eace8	002eace8
 func_002ead20	002ead20
 _Z16wtarget_002ead48jjjj	002ead48
-func_002ead78	002ead78
+Ts__ACTION_DICE__static_init	002ead78
 _Z16wtarget_002eaee8jjjj	002eaee8
 func_002eaf18	002eaf18
 _Z13func_002eaf38Pv	002eaf38
@@ -5561,12 +5561,12 @@ Ts__SKATEBOARDSCORE__Start	002edb38
 Ts__SKATEBOARDSCORE__ExecTask	002edb90
 Ts__SKATEBOARDSCORE__ExecFinalize	002edbb0
 Ts__XEMNAS__Get	002edbf8
-func_002edf68	002edf68
+menu__Widget__Widget_2	002edf68
 _ZN4menu6Widget4linkEPS0_	002edfa8
 menu__Widget__unlink	002edfd8
 _ZN4menu6Window7isExistEv	002ee530
 _Z16wtarget_002ee540jjjj	002ee540
-func_002ee568	002ee568
+unit_002ecdb0__static_init	002ee568
 _ZN4menu14TutorialWidgetC1Ei	002ee5d8
 menu__TutorialWidget__isClose	002ee6d8
 _ZN4menu4Mode5startEv	002ee778
@@ -7257,7 +7257,7 @@ YS__LANDING__Init	002f1808
 dk__FACE__dtor	0031cec0
 func_00322e18	00322e18
 func_0013b9e0	0013b9e0
-func_00149c40	00149c40
+dk__Area__initMap	00149c40
 func_00153610	00153610
 dk__FACE__reload	001542c8
 dk__BILLBOARD_BASE__update	0015aaf8
@@ -8007,7 +8007,7 @@ func_002f4888	002f4888
 __fixunssfsi	00313bc0
 dk__NEXT_EXP__dtor	0031c7a8
 MENU__isPauseMenu	00103428
-func_00111060	00111060
+kn__Friend__warpCntrl	00111060
 kn__Stitch__move_request	00118d10
 entry_ptr_from_header	00132018
 kn__EffectObserver__getIndex	001362a0
@@ -8073,8 +8073,8 @@ kn__DrawParam__DrawParam	00108698
 kn__ModelMulti__drawOnShadow	001246b8
 kn__TEXAnmWork__ctor_base	00132430
 func_0014e658	0014e658
-func_0015a528	0015a528
-func_0015a638	0015a638
+dk__TargetCamera__checkEyeCollision	0015a528
+dk__TargetCamera__create	0015a638
 dk__Map__destroy	0015edb8
 func_001616f0	001616f0
 func_00170f98	00170f98
@@ -8368,7 +8368,7 @@ func_0031fa18	0031fa18
 func_0010a4d0	0010a4d0
 dk__TREASURE_EVENT_INFO__destroy	00137930
 dk__Octree__getSkeltonType	001435a0
-func_00159b40	00159b40
+dk__TalkCamera__create	00159b40
 YS__PLAYER__start_player_camera	00178100
 YS__ACT__TABLE__add	00187a18
 func_0018bd50	0018bd50
@@ -8613,7 +8613,7 @@ func_001cd2b8	001cd2b8
 pppRyjMatrixWorldXZYCon	00200da8
 sa__MUSICAL_SCORE__update	00229728
 mumi_leave_all	00248828
-func_00252c20	00252c20
+Tz__ALCA__Control	00252c20
 Tz__CmTop__SetupWarningWin_2	00257458
 Tz__Pause__PauseThread	002584c8
 func_0025af70	0025af70
@@ -8759,7 +8759,7 @@ Ti__MGOarashiPlayer___OVR_attack	002d54a8
 __sfp	00302cf8
 TASK_MANAGER__insertTask	00102528
 kn__VecSet__set	0010b620
-func_001110e8	001110e8
+kn__Friend__warpCntrl_2	001110e8
 func_00117b38	00117b38
 kn__ModelMulti__ctor	00123ac0
 func_00139c90	00139c90
@@ -8800,7 +8800,7 @@ func_0031d030	0031d030
 kn__ModelSKL__showPart	001213c0
 func_00131f48	00131f48
 kn__TEXAnmWork__getActiveTEXAnmWork_2	00133078
-func_0013a6f8	0013a6f8
+dk__Field2DD__initArea	0013a6f8
 func_001589d0	001589d0
 dk__Exp__print	0015b680
 YS__BTLOBJ___OVR_is_star	00187920
@@ -8829,7 +8829,7 @@ func_0031cb58	0031cb58
 func_0031d1b8	0031d1b8
 fde_single_encoding_compare	00100aa0
 func_0011c6a8	0011c6a8
-func_00130c18	00130c18
+kn__MotionPrototype0__setConstraintActivation	00130c18
 dk__BGSE__playBackGroundSe	00136878
 func_0013d208	0013d208
 dk__CIRCLE_MASK__create	0013e0f8
@@ -8959,7 +8959,7 @@ SAVERAM__Init	00105748
 kn__EffectObserver__update	00136020
 dk__ObjCamera__subjective_control	00140618
 dk__GAUGE_PLAYER__summonStart	001571c0
-func_00159dc0	00159dc0
+dk__TargetCamera__checkVisibleObject	00159dc0
 YS__BTLOBJ___OVR_add_hp	00187520
 YS__EVENT__start	00196f00
 func_001ae7d0	001ae7d0
@@ -9164,7 +9164,7 @@ kn__Friend__checkLostTarget_near	0010cef0
 kn__FriendPersonality__linkActionParam	001136b8
 dk__TREASURE_INFO__createEventInfo	001382e0
 func_0013f6e8	0013f6e8
-func_0015a158	0015a158
+dk__TargetCamera__control	0015a158
 YS__PLAYER__ability_airslide_sub	001791e8
 YS__FRIEND__FRIEND	0017da90
 YS__MOTION___capture	00180058
@@ -9586,7 +9586,7 @@ kn__Friend__target2hitCollision	00112f88
 YS__ATTACK_WORK__is_reflect_range	0018e698
 YS__RECOM__start	0019d5f8
 pppRyjDrawMatrixWorldWoodCon	00200950
-func_00230de0	00230de0
+sa__EVENT__calcValue	00230de0
 clear_19_words	00321068
 YS__PLAYERPARAM__apply	001c2d88
 func_00323408	00323408
@@ -10665,7 +10665,7 @@ _b2d	00304710
 sa__EVENT__set_effect_seq	0022dd80
 func_0022fb98	0022fb98
 func_0022fe08	0022fe08
-func_00230f10	00230f10
+sa__EVENT__calcValue_2	00230f10
 sa__EVENT__set_objcamera_event_in	002319c0
 YI__MCARD__command_get_info	00234f60
 YI__SEQUENCE__UpdateActive	0023a0d8
@@ -10796,7 +10796,7 @@ sceVu0RotMatrixX	002f4148
 sceVu0RotMatrixY	002f41f0
 Ti__MGOarashiGimObj___OVR_exec_damage	002d3b78
 YS__PRIZEEFFECT__PRIZEEFFECT	001c6fa8
-func_001c7048	001c7048
+YS__PRIZEEFFECT__phase_land	001c7048
 Tz__MCard__GetFullPathFname	00240240
 YS__OBJOCC__RIDE__check	001b3388
 YS__LIMIT__ExecTask	001b4340
@@ -10881,7 +10881,7 @@ func_0019a1a0	0019a1a0
 Ti__MGOarashiPlayer__is_combine_ready	002d55b8
 func_00164c70	00164c70
 YS__PARTY__set_weapon	00176168
-func_0018ce08	0018ce08
+YS__DAMAGE__set_dir	0018ce08
 sceVibSetActParam	002f65a8
 func_001aaea8	001aaea8
 func_001c6760	001c6760
@@ -11153,7 +11153,7 @@ YS__CHOOSE_ATTACK__get_attack	001cde58
 func_001349a8	001349a8
 YS__ATTACK_WORK__hitmark	0018e420
 func_00134730	00134730
-func_0015a260	0015a260
+dk__TargetCamera__updateTargetCamera	0015a260
 Tz__ItemPicDraw__Create	002818b8
 func_001002a0	001002a0
 func_00305aa0	00305aa0
@@ -11341,7 +11341,7 @@ dk__Octree__calcSpotSize	001440e0
 func_00272758	00272758
 __cxa_get_globals	00316af8
 func_002e6930	002e6930
-func_00128480	00128480
+kn__MotionPrototype0__setConstantValue	00128480
 YS__VOICE__ReadEntryId	001afc00
 kernel_alarm_handler	00366df8
 func_002deda8	002deda8
@@ -11471,7 +11471,7 @@ YS__MOTION__id_to_num	0017ec98
 YS__ACT__exec	00187ca0
 YS__LIMIT_TABLE__is_enable	001d3c78
 func_001e0d08	001e0d08
-func_0022d9b0	0022d9b0
+sa__EVENT__set_bin_seq_wait_message	0022d9b0
 Tz__TTMY__Setup	0024e850
 Tz__CmTop__SetupWarningConfirm	002571e0
 func_002585a0	002585a0
@@ -11808,7 +11808,7 @@ YS__CROWD_M_EX660___OVR_exec	001c4918
 pppDrawMdlLoopDraw	001f0600
 dk__MapColor__setFog	0015c958
 Tz__ScrollBar__SetPos	0028be78
-func_0019e848	0019e848
+YS__RC_SEARCHER__check_auto	0019e848
 pppDrawMdlTs3Draw	001fded0
 func_00128040	00128040
 func_001ab598	001ab598

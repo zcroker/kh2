@@ -357,8 +357,8 @@ void wtarget_002c6cd8(u32 a, u32 b, u32, u32) {
 // ---- 002c6e78 / 002c6e98: _GLOBAL__I_ stub (from tiny_wrappers_more.cpp) and _GLOBAL__D_ stub (never written)
 namespace n002c6e78 {
 u32 func_002c6cd8(u32, u32, u32, u32) asm("_Z16wtarget_002c6cd8jjjj");
-u32 func_002c6e78(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002c6e78");
-u32 func_002c6e78(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 worldmap__Camera__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("worldmap__Camera__static_init");
+u32 worldmap__Camera__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_002c6cd8(0x00000001u, 0x0000ffffu, a2, a3);
 }
 u32 func_002c6e98(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002c6e98");

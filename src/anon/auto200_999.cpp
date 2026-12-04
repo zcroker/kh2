@@ -131,7 +131,7 @@ u32 func_001665d8(u32 a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 *a5,
 
 u32 func_00170e18();  // 0x00170e18: definition moved into src/anon/unit_0016e8f8.cpp
 
-void func_002edf68(u32 a0);  // 0x002edf68: definition moved into src/anon/unit_002ecdb0.cpp
+void menu__Widget__Widget_2(u32 a0);  // 0x002edf68: definition moved into src/anon/unit_002ecdb0.cpp
 
 void kn__IKAdjust__terminate(u32 a0);  // 0x0011c210: definition moved into src/anon/unit_0011c128.cpp
 

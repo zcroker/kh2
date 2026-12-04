@@ -564,7 +564,7 @@ void tcf0(void) {}
 u32 wt17aad0(u32, u32, u32, u32) asm("_Z16wtarget_0017aad0jjjj");
 
 // 0017bf00: _GLOBAL__I_ stub.
-u32 gi(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0017bf00");
+u32 gi(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ACTION__static_init");
 u32 gi(u32 a0, u32 a1, u32 a2, u32 a3) { return wt17aad0(1, 0xffff, a2, a3); }
 
 // 0017bf20: _GLOBAL__D_ stub (never written before).

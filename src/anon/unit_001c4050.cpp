@@ -30,8 +30,8 @@ void wtarget_001c4080(u32 a, u32 b, u32, u32) {
 // ---- 001c40c0 from src/anon/tiny_wrappers_more.cpp
 namespace n001c40c0 {
 u32 func_001c4080(u32, u32, u32, u32) asm("_Z16wtarget_001c4080jjjj");
-u32 func_001c40c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c40c0jjjj");
-u32 func_001c40c0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 unit_001c4050__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_001c4050__static_initjjjj");
+u32 unit_001c4050__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001c4080(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001c40c0

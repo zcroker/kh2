@@ -428,7 +428,7 @@ void sa__EVENT__set_bin_seq_posi(u8* s);  // 0x0022f7c0: definition moved into s
 
 // ---- 231390 ----
 extern "C" {
-f32 func_00230f10(u8*, s32, s32, f32);
+f32 sa__EVENT__calcValue_2(u8*, s32, s32, f32);
 
 void sa__EVENT__calcValue_objDefault(f32* out, u8* c, f32 t);  // 0x00231390: definition moved into src/anon/unit_002302c0.cpp
 }

@@ -275,6 +275,6 @@ void wtarget_001b1c38(u32 a, u32 b)
         func_003200c0(D_01d44108);
     }
 }
-void func_001b1d00(void) asm("func_001b1d00");
-void func_001b1d00(void) { wtarget_001b1c38(1, 0xffff); }
+void YS__LIGHT__static_init(void) asm("YS__LIGHT__static_init");
+void YS__LIGHT__static_init(void) { wtarget_001b1c38(1, 0xffff); }
 }  // namespace n001b1c38

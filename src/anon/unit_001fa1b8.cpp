@@ -375,8 +375,8 @@ void pppKeLnsArndCon(u8* p, PppPrgCtx* q) {
 namespace n001fa950 {
 extern u32 D_01d9e6e4 asm("D_01d9e6e4");
 /*TARGET 001fa950*/
-void func_001fa950(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z13func_001fa950jjj");
-void func_001fa950(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
+void pppKeLnsClm(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z11pppKeLnsClmjjj");
+void pppKeLnsClm(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
     PppPrmLnsShp* s0 = a1;
     s32* t3 = a2->off;
     u32 t5 = a1->id;
@@ -417,9 +417,9 @@ void func_001fa950(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
 
 // 001faa00 (gap, written for the unit)
 namespace n001faa00 {
-void func_001fa950(u8*, u8*, u8*) asm("_Z13func_001fa950jjj");
+void pppKeLnsClm(u8*, u8*, u8*) asm("_Z11pppKeLnsClmjjj");
 void func_001faa00(u8* a, u8* b, u8* c) asm("func_001faa00");
-void func_001faa00(u8* a, u8* b, u8* c) { func_001fa950(a, b, c); }
+void func_001faa00(u8* a, u8* b, u8* c) { pppKeLnsClm(a, b, c); }
 }  // namespace n001faa00
 
 // 001faa18 (gap, written for the unit)

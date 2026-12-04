@@ -17,7 +17,7 @@ void Tz__LMMU__CtrlTop();
 void lmmu_ctrl_sel();
 void func_00252ba8();
 void func_00252bf0();
-void func_00252c20();
+void Tz__ALCA__Control();
 s32 func_00287bc0();
 void Tz__MenuBase__SaveMode();
 s32 func_00287db0();

@@ -702,14 +702,14 @@ u32 func_0014d240(u32, u32, u32, u32) asm("_Z13func_0014d240jjjj");
 
 // 00149bd0: moved to src/harata/libdk/mapfile.cpp
 
-u32 func_0014d278(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014d278jjjj");
+u32 unit_0014c7f0__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_0014c7f0__static_initjjjj");
 // 0x001445e8: definition moved into src/anon/unit_00144450.cpp
 
 // 00149428: moved to src/harata/libdk/mapfile.cpp
 
 // 00149bd0: moved to src/harata/libdk/mapfile.cpp
 
-u32 func_0014d278(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 unit_0014c7f0__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_0014d240(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n0014d278

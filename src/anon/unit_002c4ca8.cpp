@@ -290,8 +290,8 @@ void func_002c5380() {}
 // ---- 002c5388 from src/anon/tiny_wrappers_more.cpp (_GLOBAL__I_ stub)
 namespace n002c5388 {
 u32 func_002c5298(u32, u32, u32, u32) asm("_Z16wtarget_002c5298jjjj");
-u32 func_002c5388(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002c5388jjjj");
-u32 func_002c5388(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__WM_LANDING__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27dk__WM_LANDING__static_initjjjj");
+u32 dk__WM_LANDING__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_002c5298(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n002c5388

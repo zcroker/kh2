@@ -2808,11 +2808,11 @@ u32 func_00258120(u32, u32, u32, u32) asm("_Z13func_00258120jjjj");
 // 0x002422a0: definition moved into src/anon/unit_00241fd0.cpp
 
 
-u32 func_00258190(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00258190jjjj");
+u32 Tz__CmTop__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Tz__CmTop__static_initjjjj");
 // 0x002422a0: definition moved into src/anon/unit_00241fd0.cpp
 
 
-u32 func_00258190(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Tz__CmTop__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00258120(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n00258190

@@ -965,7 +965,7 @@ void menu_static_init_destruct(u32 a, u32 b, u32, u32) {
 
 // 0x103f48: its _GLOBAL__I_ stub.
 u32 func_00103ec0_u(u32, u32, u32, u32) asm("_Z25menu_static_init_destructjjjj");
-extern "C" u32 func_00103f48(u32 a0, u32 a1, u32 a2, u32 a3) {
+extern "C" u32 MENU__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00103ec0_u(0x00000001u, 0x0000ffffu, a2, a3);
 }
 

@@ -120,7 +120,7 @@ u32 FILE::ReadBar(const char* name, void* buf) {
 
 extern "C" {
 
-u32 func_00168370(void) {
+u32 YS__FILE__Write(void) {
     return func_001ae4b8();
 }
 

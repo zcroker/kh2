@@ -1139,7 +1139,7 @@ void MENU__pauseExit() asm("MENU__pauseExit");
 s32 func_00139d78(void*) asm("func_00139d78");
 void func_00252ba8() asm("func_00252ba8");
 void func_00252bf0() asm("func_00252bf0");
-void func_00252c20() asm("func_00252c20");
+void Tz__ALCA__Control() asm("Tz__ALCA__Control");
 s32 func_00287bc0() asm("func_00287bc0");
 void Tz__MenuBase__SaveMode() asm("Tz__MenuBase__SaveMode");
 s32 func_00287db0() asm("func_00287db0");
@@ -1157,7 +1157,7 @@ s32 func_00252ad8(void) {
     }
     switch (s) {
     case 0: func_00252ba8(); break;
-    case 1: case 2: case 3: func_00252c20(); break;
+    case 1: case 2: case 3: Tz__ALCA__Control(); break;
     case 4: func_00252bf0(); break;
     }
     return 0;
@@ -1215,8 +1215,8 @@ u8* func_00167f18(u32) asm("func_00167f18");
 void func_00242618(u32, u32) asm("func_00242618");
 void func_0023f108(u32) asm("func_0023f108");
 /*TARGET 00252c20*/
-void func_00252c20(void) asm("func_00252c20");
-void func_00252c20(void) {
+void Tz__ALCA__Control(void) asm("Tz__ALCA__Control");
+void Tz__ALCA__Control(void) {
     s32 n = func_00287bc0();
     s16 id = *(s16*)(D_0035ee90[n - 1] + 4);
     if (func_0023f100(D_0035eea4) == -1) {

@@ -7,7 +7,7 @@ char* func_0022f4f0(s32);
 char* strcpy(char*, const char*);
 char* sa__EVENT__getMotionFileName(char*, char*);
 s32 readBuffAlloc_w8010(char*, Wk*, s32) asm("_ZN2sa5EVENT13readBuffAllocEPcPNS_7READ_WKENS_11EVENT_ALLOC10ALLOC_TYPEE");
-void func_002330b0();
+void sa__EVENT__motionCallback();
 void YS__FILE__ReadBarBack(char*, s32, void (*)(), Wk*);
 void sa__EVENT__motion_read_set(char* name, s32 type, s32 id, s32 d, s32 flag);  // 0x002331a0: definition moved into src/anon/unit_00232f08.cpp
 

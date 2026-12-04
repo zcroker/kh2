@@ -83,7 +83,7 @@ void func_0019c8d0(u32* p);  // 0x0019c8d0: definition moved into src/anon/unit_
 
 s32 func_0019d4a8(void*);
 void func_002c0688(u32, void*);
-void func_0015a638(void*, void*);
+void dk__TargetCamera__create(void*, void*);
 void func_0019d438(u8* p);  // 0x0019d438: definition moved into src/anon/unit_0019ba60.cpp
 
 u8* YS__ITEM_TABLE__Get(void);  // table24_find_by_id

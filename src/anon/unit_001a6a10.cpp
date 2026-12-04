@@ -257,7 +257,7 @@ void YS__SYSRC__talk(u32 a0, u32 a1, u32 a2) {
 u8* f_party_get(s32) asm("_ZN2YS5PARTY3GetEi");
 void f_member_face(u8*, f32, f32, f32) asm("_Z15YS__FADE__startjfff");
 u32 f_npc_check(void*) asm("YS__NPC__talk_eye");
-void f_tgt_lock(YS::TARGET*, u32) asm("func_00159b40");
+void f_tgt_lock(YS::TARGET*, u32) asm("dk__TalkCamera__create");
 void f_tgt_unlock(void) asm("func_00159c20");
 V4 f_obj_dir(void*) asm("YS__OBJ__get_dir");
 void f_npc_face(void*, V4*, f32) asm("YS__NPC__before_talk");

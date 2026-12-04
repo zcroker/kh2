@@ -230,8 +230,8 @@ void wtarget_002ead48(u32 a, u32 b, u32, u32) { if (b == 0xffff && a == 1) D_003
 // 002ead78 (from src/anon/tiny_wrappers_more.cpp)
 namespace n002ead78 {
 u32 func_002ead48(u32, u32, u32, u32) asm("func_002ead48");
-u32 func_002ead78(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002ead78");
-u32 func_002ead78(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ts__ACTION_DICE__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("Ts__ACTION_DICE__static_init");
+u32 Ts__ACTION_DICE__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_002ead48(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n002ead78

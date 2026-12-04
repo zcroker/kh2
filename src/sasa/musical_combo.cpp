@@ -192,7 +192,7 @@ static inline void call20(u8* a0) {
     (*(void (**)(u8*))(*(u8**)a0 + 20))(a0);
 }
 
-void func_00229d90(u8* a0) {
+void sa__MUSICAL_COMBO__close(u8* a0) {
     u8* s = a0;
     call20(a0);
     call20(a0 + 440);

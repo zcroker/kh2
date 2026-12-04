@@ -100,7 +100,7 @@ DamageRec* YS__DAMAGE__Alloc(DmgSrc* src, u8* prm, u32 target, u32 attr) {
     return d;
 }
 
-void func_0018ce08(DamageRec* o);
+void YS__DAMAGE__set_dir(DamageRec* o);
 
 void YS__DAMAGE__set(DamageRec* d, DmgSrc* src, u8* prm, u32 target, u32 attr) {
     d->src = src;
@@ -112,7 +112,7 @@ void YS__DAMAGE__set(DamageRec* d, DmgSrc* src, u8* prm, u32 target, u32 attr) {
     u8 v = prm[10];
     d->type = v;
     d->kind = v;
-    func_0018ce08(d);
+    YS__DAMAGE__set_dir(d);
     u32 s1 = *(u32*)(d->target + 1164);
     if (s1 != 0) {
         d->combo = YS__SHEET__calc_damage(s1, d->src, d->prm, d->attr);
@@ -164,7 +164,7 @@ u32 DAMAGE::is_finish() const {
 
 }  // namespace YS
 
-extern "C" u8 func_0018cae0(DamageRec* d) {
+extern "C" u8 YS__DAMAGE__is_killboss(DamageRec* d) {
     return (d->prm[18] >> 5) & 1;
 }
 
@@ -249,7 +249,7 @@ Lret:
 
 }  // namespace YS
 
-extern "C" void func_0018ce08(DamageRec* o) {
+extern "C" void YS__DAMAGE__set_dir(DamageRec* o) {
     if (o->kind == 5) {
         DmgVec* p = YS__OBJ__get_pos(o->target);
         o->dir = *p - o->src->get();

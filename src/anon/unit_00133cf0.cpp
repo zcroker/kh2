@@ -528,8 +528,8 @@ void func_00134508(s32 a, s32 b) {
 namespace n00134580 {
 void func_00134508(s32, s32) asm("_Z13func_00134508ii");
 /*TARGET 00134580*/
-void func_00134580(BD_VALUE* bd) asm("_Z13func_00134580P8BD_VALUE");
-void func_00134580(BD_VALUE* bd) { func_00134508(1, 0xffff); }
+void kn__Vif1__static_init(BD_VALUE* bd) asm("_Z21kn__Vif1__static_initP8BD_VALUE");
+void kn__Vif1__static_init(BD_VALUE* bd) { func_00134508(1, 0xffff); }
 }  // namespace n00134580
 
 // 001345a0 (was unwritten gap)

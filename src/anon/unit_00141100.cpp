@@ -83,8 +83,8 @@ void func_00141100_ii(s32 kind, s32 id)
 // ---- 00141418 from src/anon/tiny.cpp
 namespace n00141418 {
 void func_00141100(s32, s32) asm("_Z13func_00141100ii");
-void func_00141418(BD_VALUE* bd) asm("_Z13func_00141418P8BD_VALUE");
-void func_00141418(BD_VALUE* bd) { func_00141100(1, 0xffff); }
+void unit_00141100__static_init(BD_VALUE* bd) asm("_Z26unit_00141100__static_initP8BD_VALUE");
+void unit_00141100__static_init(BD_VALUE* bd) { func_00141100(1, 0xffff); }
 }  // namespace n00141418
 
 // ---- 00141438 gap (_GLOBAL__D_ stub)

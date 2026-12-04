@@ -21,7 +21,7 @@ void wtarget_001a3d70(u32 a0, u32 a1, u32, u32) {
 
 // 0x1a3e30: the _GLOBAL__I_ stub.
 u32 func_001a3d70(u32, u32, u32, u32);
-extern "C" u32 func_001a3e30(u32 a0, u32 a1, u32 a2, u32 a3) {
+extern "C" u32 unit_001a3d70__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001a3d70(0x00000001u, 0x0000ffffu, a2, a3);
 }
 

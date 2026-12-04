@@ -168,8 +168,8 @@ u32 func_001887d8(u32, u32, u32, u32) asm("func_001887d8");
 
 // 188828
 namespace src6 {
-u32 func_00188828(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00188828");
-u32 func_00188828(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__ACT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ACT__static_init");
+u32 YS__ACT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001887d8(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }

@@ -3303,7 +3303,7 @@ extern "C" u32 func_00190878(...);
 extern "C" u32 kn__Friend__forceWarp(...);
 
 
-extern "C" u32 func_001124e8(...);
+extern "C" u32 kn__Friend__setWarpLevel(...);
 
 
 extern "C" u32 func_00194648(...);
@@ -9668,7 +9668,7 @@ void duplicate_unplaced_0019c9a8(u32 a0) {
     *(u32*)((u32)&D_00350444 + (s32)(0)) = t7;
 }
 
-extern "C" u32 func_0015a638(...);
+extern "C" u32 dk__TargetCamera__create(...);
 
 void func_0019c9e0(u32 a0, u32 a1);  // 0x0019c9e0: definition moved into src/anon/unit_0019ba60.cpp
 

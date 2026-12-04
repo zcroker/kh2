@@ -12,7 +12,7 @@ void func_00226a70(void* self);  // 0x00226a70: definition moved into src/anon/u
 
 u8 func_00227118(void* self);  // 0x00227118: definition moved into src/anon/unit_00224780.cpp
 
-void func_00233e58(void* self);  // 0x00233e58: definition moved into src/anon/unit_002335e8.cpp
+void YI__MCARD__End(void* self);  // 0x00233e58: definition moved into src/anon/unit_002335e8.cpp
 
 void func_00236a50(void* self);  // 0x00236a50: definition moved into src/anon/unit_00236180.cpp
 
@@ -22,7 +22,7 @@ void func_0023c0f8(void* self);  // 0x0023c0f8: definition moved into src/anon/u
 
 void func_0023c598(void* self);  // 0x0023c598: definition moved into src/anon/unit_0023bc58.cpp
 
-s32 func_002420d0(void* self);  // 0x002420d0: definition moved into src/anon/unit_00241fd0.cpp
+s32 Tz__McSys__InitKH2(void* self);  // 0x002420d0: definition moved into src/anon/unit_00241fd0.cpp
 
 void func_0025f6b0(void* self);  // 0x0025f6b0: definition moved into src/anon/unit_0025da20.cpp
 

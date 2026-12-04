@@ -220,8 +220,8 @@ void wtarget_0019ee28(u32 a, u32 b, u32, u32) {
 // ---- 0019ee60 from src/anon/tiny_wrappers_more.cpp
 namespace n0019ee60 {
 u32 func_0019ee28(u32, u32, u32, u32) asm("_Z13func_0019ee28jjjj");
-u32 func_0019ee60(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0019ee60jjjj");
-u32 func_0019ee60(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__BLUR__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__BLUR__static_initjjjj");
+u32 YS__BLUR__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_0019ee28(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n0019ee60

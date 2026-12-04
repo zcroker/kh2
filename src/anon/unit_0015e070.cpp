@@ -326,8 +326,8 @@ void wtarget_0015eaf8(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 0) *(void***)D_004f3820 = D_00348698;
 }
 u32 func_0015eaf8(u32, u32, u32, u32) asm("_Z16wtarget_0015eaf8jjjj");
-u32 func_0015eb68(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0015eb68");
-u32 func_0015eb68(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 unit_0015e070__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("unit_0015e070__static_init");
+u32 unit_0015e070__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_0015eaf8(0x00000001u, 0x0000ffffu, a2, a3);
 }
 u32 func_0015eb88(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0015eb88");

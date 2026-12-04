@@ -42,14 +42,14 @@ void MANAGER_exec_zsort(u8* self) {
 // 001c6f10 (from src/anon/auto80_199_queue.cpp)
 namespace n001c6f10 {
 u32 YS__SIZEBLOCK__alloc(void*, u32, u32) asm("YS__SIZEBLOCK__alloc");
-u32 func_001c7048(u32, u32, u32, u32, u32) asm("func_001c7048");
+u32 YS__PRIZEEFFECT__phase_land(u32, u32, u32, u32, u32) asm("YS__PRIZEEFFECT__phase_land");
 u32 func_001c6f10(u8* a0, void* a1, void* a2, void* a3) asm("func_001c6f10");
 u32 func_001c6f10(u8* a0, void* a1, void* a2, void* a3) {
     u32 out = 0;
     u8* p = *(u8**)(a0 + 2548) + 20;
     if (*(u32*)(p + 8) != 0) {
         u32 ret = YS__SIZEBLOCK__alloc(p, 96, (u32)__builtin_return_address(0));  // record_index_calc
-        func_001c7048(ret, (u32)a0, (u32)a1, (u32)a2, (u32)a3);
+        YS__PRIZEEFFECT__phase_land(ret, (u32)a0, (u32)a1, (u32)a2, (u32)a3);
         out = ret;
     }
     return out;
@@ -82,8 +82,8 @@ void YS__PRIZEEFFECT__PRIZEEFFECT(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b)
     o->b16 = -1;
 }
 
-void func_001c7048(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) asm("func_001c7048");
-void func_001c7048(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) {
+void YS__PRIZEEFFECT__phase_land(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) asm("YS__PRIZEEFFECT__phase_land");
+void YS__PRIZEEFFECT__phase_land(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) {
     obj_init_from_src(o, s->f9f4, a, b);
     o->f28 = 0;
     W1776V4* v = &o->v30;

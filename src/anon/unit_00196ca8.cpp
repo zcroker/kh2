@@ -1014,8 +1014,8 @@ void func_00197ea8(s32 init, s32 prio) {
 // ---- 00197f60 from src/anon/tiny_wrappers_more.cpp
 namespace n00197f60 {
 u32 func_00197ea8(u32, u32, u32, u32) asm("_Z13func_00197ea8jjjj");
-u32 func_00197f60(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00197f60jjjj");
-u32 func_00197f60(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__EVENT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__EVENT__static_initjjjj");
+u32 YS__EVENT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00197ea8(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n00197f60

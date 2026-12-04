@@ -2808,10 +2808,10 @@ void func_00241608(s32, s32, s32) asm("func_00241608");
 s32 func_00241670(s32) asm("func_00241670");
 s32 func_00241a48(void) asm("func_00241a48");
 void Tz__MCard__SetFindSystem(void) asm("Tz__MCard__SetFindSystem");
-s32 func_002420d0(s32) asm("func_002420d0");
-void func_00242110(s32) asm("func_00242110");
+s32 Tz__McSys__InitKH2(s32) asm("Tz__McSys__InitKH2");
+void Tz__McSys__Update(s32) asm("Tz__McSys__Update");
 s32 Tz__McSys__isEnableDataKH2(s32) asm("Tz__McSys__isEnableDataKH2");
-void func_002421c0(s32) asm("func_002421c0");
+void Tz__McSys__InitKH2_2(s32) asm("Tz__McSys__InitKH2_2");
 s32 func_0028b8d0(s32) asm("func_0028b8d0");
 s32 func_0028b8d8(s32) asm("func_0028b8d8");
 /*TARGET 0025c3c0*/
@@ -2998,14 +2998,14 @@ void Tz__CmSave__CtrlSysSave(void) {
                 } else if (flags & 2) {
                     bool no = !(flags & 1);
                     if (no) {
-                        func_002421c0(D_0035eca4);
+                        Tz__McSys__InitKH2_2(D_0035eca4);
                         func_00287d20(0x53);
                     } else {
-                        func_002415a0(2, 0, func_002420d0(D_0035eca4));
+                        func_002415a0(2, 0, Tz__McSys__InitKH2(D_0035eca4));
                         func_00287d20(0x52);
                     }
                 } else {
-                    func_002421c0(D_0035eca4);
+                    Tz__McSys__InitKH2_2(D_0035eca4);
                     func_00287d20(0x53);
                 }
             }
@@ -3016,7 +3016,7 @@ void Tz__CmSave__CtrlSysSave(void) {
             if (YI__MCARD__GetResultMakeFile() != 0) {
                 fail = 1;
             } else {
-                func_002421c0(D_0035eca4);
+                Tz__McSys__InitKH2_2(D_0035eca4);
                 func_00287d20(0x53);
             }
         }
@@ -3028,14 +3028,14 @@ void Tz__CmSave__CtrlSysSave(void) {
             } else if (Tz__McSys__isEnableDataKH2(D_0035eca4) != 0) {
                 func_00287d20(0x53);
             } else {
-                func_002421c0(D_0035eca4);
+                Tz__McSys__InitKH2_2(D_0035eca4);
                 func_00287d20(0x53);
             }
         }
         break;
     case 0x53:
-        func_00242110(D_0035eca4);
-        func_00241608(2, 0, func_002420d0(D_0035eca4));
+        Tz__McSys__Update(D_0035eca4);
+        func_00241608(2, 0, Tz__McSys__InitKH2(D_0035eca4));
         func_00287d20(0x54);
         break;
     case 0x54:

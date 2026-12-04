@@ -175,7 +175,7 @@ void func_001e6630(BD_VALUE* bd);  // 0x001e6630: definition moved into src/anon
 void pppKeLnsArnd(BD_VALUE* bd);  // 0x001fa830: definition moved into src/anon/unit_001fa1b8.cpp
 void pppKeLnsCrn(BD_VALUE* bd);  // 0x001fabc8: definition moved into src/anon/unit_001fa1b8.cpp
 void pppKeLnsFls(BD_VALUE* bd);  // 0x001fad78: definition moved into src/anon/unit_001fa1b8.cpp
-void func_002330b0(BD_VALUE* bd);  // 0x002330b0: definition moved into src/anon/unit_00232f08.cpp
+void sa__EVENT__motionCallback(BD_VALUE* bd);  // 0x002330b0: definition moved into src/anon/unit_00232f08.cpp
 void to_236830(BD_VALUE* bd);  // 0x00236788: definition moved into src/anon/unit_00236180.cpp
 void func_00236ce0(BD_VALUE* bd);  // 0x00236ce0: definition moved into src/anon/unit_00236180.cpp
 void func_002539d0(BD_VALUE* bd);  // 0x002539d0: definition moved into src/anon/unit_002530c8.cpp
@@ -221,7 +221,7 @@ void to_161f48_arg1(BD_VALUE* bd);  // 0x00162058: definition moved into src/ano
 void func_00162070(BD_VALUE* bd);  // 0x00162070: definition moved into src/anon/unit_001614e8.cpp
 void to_306698_arg10(BD_VALUE* bd);  // 0x001ae678: definition moved into src/anon/unit_001ada38.cpp
 void func_001ae690(BD_VALUE* bd);  // 0x001ae690: definition moved into src/anon/unit_001ada38.cpp
-void func_00225248(BD_VALUE* bd);  // 0x00225248: definition moved into src/anon/unit_00224780.cpp
+void sa__VIEWER__hideAllTask(BD_VALUE* bd);  // 0x00225248: definition moved into src/anon/unit_00224780.cpp
 // 0022b930: moved to src/sasa/musical_2d.cpp (linked unit)
 void func_0025f698(BD_VALUE* bd);  // 0x0025f698: definition moved into src/anon/unit_0025da20.cpp
 void func_0026d168(BD_VALUE* bd);  // 0x0026d168: definition moved into src/anon/unit_0026c450.cpp
@@ -240,15 +240,15 @@ void func_002e1758(BD_VALUE* bd);  // 0x002e1758: definition moved into src/anon
 // 001059d0: _GLOBAL__I_ stub, now made by gcc in src/common/saveram.cpp
 // 001059f0: _GLOBAL__D_ stub, now made by gcc in src/common/saveram.cpp
 // 00108028: moved to src/naka/libkn/camera.cpp
-void func_0010b418(BD_VALUE* bd);  // 0010b418: moved to src/anon/unit_0010aef0.cpp
+void unit_0010aef0__static_init(BD_VALUE* bd);  // 0010b418: moved to src/anon/unit_0010aef0.cpp
 // 001135e8: moved to src/anon/unit_001117d8.cpp
-void func_00134580(BD_VALUE* bd);  // 0x00134580: definition moved into src/anon/unit_00133cf0.cpp
+void kn__Vif1__static_init(BD_VALUE* bd);  // 0x00134580: definition moved into src/anon/unit_00133cf0.cpp
 // 00135788: moved to src/anon/unit_00134668.cpp
-void func_0013a328(BD_VALUE* bd);  // 0x0013a328: definition moved into src/anon/unit_001393c8.cpp
-void func_00141418(BD_VALUE* bd);  // 0x00141418: definition moved into src/anon/unit_00141100.cpp
-void func_00149188(BD_VALUE* bd);  // 0x00149188: definition moved into src/anon/unit_00148ef0.cpp
+void dk__Obj2D__static_init(BD_VALUE* bd);  // 0x0013a328: definition moved into src/anon/unit_001393c8.cpp
+void unit_00141100__static_init(BD_VALUE* bd);  // 0x00141418: definition moved into src/anon/unit_00141100.cpp
+void unit_00148ef0__static_init(BD_VALUE* bd);  // 0x00149188: definition moved into src/anon/unit_00148ef0.cpp
 // 00149f68: _GLOBAL__I_ stub, now made by gcc in src/harata/libdk/area.cpp
-void func_0014a8d8(BD_VALUE* bd);  // 0014a8d8: moved to src/anon/unit_00149fa8.cpp
+void unit_00149fa8__static_init(BD_VALUE* bd);  // 0014a8d8: moved to src/anon/unit_00149fa8.cpp
 // 0014b110: _GLOBAL__I_ stub, now made by gcc in src/harata/libdk/fade.cpp
 // 0014e280: moved to src/anon/unit_0014d680.cpp
 // 00159220: _GLOBAL__I_ stub, now made by gcc in src/harata/libdk/lightcyclecamera.cpp

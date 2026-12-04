@@ -46,7 +46,7 @@ struct AnTrack { u8 pad0; u8 flag; u8 pad[6]; u16 count; u16 start; };
 struct AnData { u8 pad[80]; s32 trackOff; s32 nTracks; s32 keyOff; };
 extern "C" {
 // Samples every on/off track at time t (binary search over its keys).
-void func_00130c18(u8* o, f32 t);  // 0x00130c18: definition moved into src/anon/unit_00128480.cpp
+void kn__MotionPrototype0__setConstraintActivation(u8* o, f32 t);  // 0x00130c18: definition moved into src/anon/unit_00128480.cpp
 }
 }
 

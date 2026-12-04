@@ -36,10 +36,10 @@ static inline void set(QWord* a, u16 b, s32 j, f32 v) { *(f32*)((u32)a + (b << 4
 /*TARGET 00128480*/
 // 00128480: copies the pose keys (scale/rotation/translation per bone) from the source, then applies
 // per-channel overrides (channel 0-2 scale, 3-5 rotation, 6-8 translation xyz).
-void func_00128480(Self* self, Pose* p) asm("func_00128480");
+void kn__MotionPrototype0__setConstantValue(Self* self, Pose* p) asm("kn__MotionPrototype0__setConstantValue");
 // 00128480: copies the pose keys (scale/rotation/translation per bone) from the source, then applies
 // per-channel overrides (channel 0-2 scale, 3-5 rotation, 6-8 translation xyz).
-void func_00128480(Self* self, Pose* p) {
+void kn__MotionPrototype0__setConstantValue(Self* self, Pose* p) {
     Hdr* h = self->hdr;
     s32 n = h->n;
     Key* k = p->src->vt->get(p->src);
@@ -2008,9 +2008,9 @@ struct AnTrack { u8 pad0; u8 flag; u8 pad[6]; u16 count; u16 start; };
 struct AnData { u8 pad[80]; s32 trackOff; s32 nTracks; s32 keyOff; };
 /*TARGET 00130c18*/
 // Samples every on/off track at time t (binary search over its keys).
-void func_00130c18(u8* o, f32 t) asm("func_00130c18");
+void kn__MotionPrototype0__setConstraintActivation(u8* o, f32 t) asm("kn__MotionPrototype0__setConstraintActivation");
 // Samples every on/off track at time t (binary search over its keys).
-void func_00130c18(u8* o, f32 t) {
+void kn__MotionPrototype0__setConstraintActivation(u8* o, f32 t) {
     AnData* a = *(AnData**)(o + 4);
     AnTrack* tr = (AnTrack*)((u8*)a + a->trackOff);
     AnKey* keys = (AnKey*)((u8*)a + a->keyOff);

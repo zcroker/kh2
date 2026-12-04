@@ -494,11 +494,11 @@ void gap_002e8108(u32* v) { v[0] = func_0017df58(v[0]); }
 
 // 002e8138 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002e8138 {
-u32 func_001124e8(u32, u32, u32, u32) asm("_Z13func_001124e8jjjj");
+u32 kn__Friend__setWarpLevel(u32, u32, u32, u32) asm("_Z24kn__Friend__setWarpLeveljjjj");
 /*TARGET 002e8138*/
 u32 func_002e8138(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e8138jjjj");
 u32 func_002e8138(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001124e8(((u32)(*(u32*)((u32)(a0) + 0u))), a1, a2, a3);
+    return kn__Friend__setWarpLevel(((u32)(*(u32*)((u32)(a0) + 0u))), a1, a2, a3);
 }
 }  // namespace n002e8138
 
@@ -1047,8 +1047,8 @@ void wt_2e8b08(u32 a, u32 b, u32 c, u32 d) {}
 namespace n002e8b10 {
 u32 func_002e8b08(u32, u32, u32, u32) asm("_Z13func_002e8b08jjjj");
 /*TARGET 002e8b10*/
-u32 func_002e8b10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e8b10jjjj");
-u32 func_002e8b10(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ts__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15Ts__static_initjjjj");
+u32 Ts__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_002e8b08(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n002e8b10

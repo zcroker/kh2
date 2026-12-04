@@ -107,8 +107,8 @@ void Tz__McSys__randomize_buffer(u8* p) {
 // 002420d0 (was src/anon/misc_2.cpp)
 namespace n002420d0 {
 /*TARGET 002420d0*/
-s32 func_002420d0(void* self) asm("_Z13func_002420d0Pv");
-s32 func_002420d0(void* self) { return (s32)(*(s32*)((char*)self + 4)); }
+s32 Tz__McSys__InitKH2(void* self) asm("_Z18Tz__McSys__InitKH2Pv");
+s32 Tz__McSys__InitKH2(void* self) { return (s32)(*(s32*)((char*)self + 4)); }
 }  // namespace n002420d0
 
 // 002420d8 (was src/anon/tiny_auto80_queue.cpp)
@@ -134,8 +134,8 @@ void Tz__McSys__SetGameClear(u32 a0, u32 a1) {
 // 00242110 (was src/anon/auto80_199_queue.cpp)
 namespace n00242110 {
 /*TARGET 00242110*/
-void func_00242110(u32 a0) asm("_Z13func_00242110j");
-void func_00242110(u32 a0) {
+void Tz__McSys__Update(u32 a0) asm("_Z17Tz__McSys__Updatej");
+void Tz__McSys__Update(u32 a0) {
     u32 s18 = Tz__McSys__isGameClearKH2(a0);
     u32 s17 = *(u32*)(a0 + 4);
     func_002efb60(s17);
@@ -179,8 +179,8 @@ namespace n002421c0 {
 void Tz__McSys__randomize_buffer(void*) asm("Tz__McSys__randomize_buffer");
 void SysDataKH2__Init(u32) asm("SysDataKH2__Init");
 /*TARGET 002421c0*/
-void func_002421c0(u8* p) asm("func_002421c0");
-void func_002421c0(u8* p) {
+void Tz__McSys__InitKH2_2(u8* p) asm("Tz__McSys__InitKH2_2");
+void Tz__McSys__InitKH2_2(u8* p) {
     u32 s = *(u32*)(p + 4);
     Tz__McSys__randomize_buffer(p);
     SysDataKH2__Init(s);

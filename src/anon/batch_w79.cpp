@@ -78,7 +78,7 @@ char** REGION__GetProductCode(s32);  // entry12_34cae4
 s32 strncmp(const void*, const void*, u32);
 void REGION__Init(s32);
 extern u32 D_0033caf8;
-void func_0013a6f8(void);
+void dk__Field2DD__initArea(void);
 void func_00103bb0(s32);
 u32 func_001050c8(void);
 void dk__Obj2D__init(u32);

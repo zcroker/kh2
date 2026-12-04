@@ -85,7 +85,7 @@ extern u8 D_00351ec8[];
 // 00191a50: moved to src/yasui/libys/status.cpp
 
 s32 count_div4_compare(void*);  // count_div4_compare
-u8 func_0019e848(void*, void*, void*, u32);
+u8 YS__RC_SEARCHER__check_auto(void*, void*, void*, u32);
 extern u8 D_0036d3f0[];
 u8 func_0019e6e8(void* a, u8* b);  // 0x0019e6e8: definition moved into src/anon/unit_0019ba60.cpp
 
@@ -145,7 +145,7 @@ extern u8* D_01d9e6e0;
 extern u8* D_01d9e6e8;
 void pppChrSclXZMatrix(void* unused, f32* s);  // 0x001eb0c8: definition moved into src/anon/unit_001e8ac8.cpp
 
-void func_001fa950(void*, void*, void*);
+void pppKeLnsClm(void*, void*, void*);
 
 void __fixunssfsi(f32);
 // Local with a non-trivial destructor: keeps the call a jal instead of a sibling call.

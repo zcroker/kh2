@@ -907,7 +907,7 @@ void func_001f00f8(s32* a0);  // 0x001f00f8: definition moved into src/anon/unit
 
 void func_001fa7b0(u32 a0, u32 a1, u32 a2);  // 0x001fa7b0: definition moved into src/anon/unit_001fa1b8.cpp
 
-void func_001fa950(u32 a0, u32 a1, u32 a2);  // 0x001fa950: definition moved into src/anon/unit_001fa1b8.cpp
+void pppKeLnsClm(u32 a0, u32 a1, u32 a2);  // 0x001fa950: definition moved into src/anon/unit_001fa1b8.cpp
 
 void func_001facf8(u32 a0, u32 a1, u32 a2);  // 0x001facf8: definition moved into src/anon/unit_001fa1b8.cpp
 
@@ -983,7 +983,7 @@ void func_00229678(u32 a0, u32 a1, u32 a2);  // 00229678: moved to src/sasa/musi
 
 u32 func_00229840(u32 a0);  // 00229840: moved to src/sasa/musical_combo.cpp (linked unit)
 
-u32 func_00229d90(u32 a0);  // 00229d90: moved to src/sasa/musical_combo.cpp (linked unit)
+u32 sa__MUSICAL_COMBO__close(u32 a0);  // 00229d90: moved to src/sasa/musical_combo.cpp (linked unit)
 
 u32 func_0022a368(u32 a0);  // 0022a368: moved to src/sasa/musical_input.cpp (linked unit)
 
@@ -1077,7 +1077,7 @@ u32 func_002416d8(u32 a0);  // 0x002416d8: definition moved into src/anon/unit_0
 
 u32 func_00241e18(void);  // 0x00241e18: definition moved into src/anon/unit_00241e18.cpp
 
-void func_00242110(u32 a0);  // 0x00242110: definition moved into src/anon/unit_00241fd0.cpp
+void Tz__McSys__Update(u32 a0);  // 0x00242110: definition moved into src/anon/unit_00241fd0.cpp
 
 void Tz__Crc__MakeTable(void);  // 002423a0: moved to src/tozawa/crc.cpp (linked unit)
 

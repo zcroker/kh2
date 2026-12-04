@@ -1138,7 +1138,7 @@ u32 func_0018c490(u32 a0, u32 a1);
 
 void func_0018c480(u32 a0, u32 a1);
 
-void func_0018ce08(u32 a0);
+void YS__DAMAGE__set_dir(u32 a0);
 
 u32 YS__SHEET__calc_damage(u32 a0, u32 a1, u32 a2, u32 a3);
 
@@ -1695,7 +1695,7 @@ extern s32 D_01d498a4;
 
 u32 YS__SIZEBLOCK__alloc(void*, u32, u32);
 
-u32 func_001c7048(u32, u32, u32, u32, u32);
+u32 YS__PRIZEEFFECT__phase_land(u32, u32, u32, u32, u32);
 
 u32 YS__SHEET__add_drive_time(u32, f32);
 

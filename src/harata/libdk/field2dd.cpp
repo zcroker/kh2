@@ -149,7 +149,7 @@ void dk__Field2DD__initField(void) {
 }
 
 // Builds the field demo table from the (25, 24) resource entries of the field file.
-void func_0013a6f8(void) {
+void dk__Field2DD__initArea(void) {
     D_00347fb0.res = (u32)D_003b8bc0;
     D_00347fb0.count = bar_count_type(D_003b8bc0, 25);
     for (s32 i = 0; i < D_00347fb0.count; i++) {

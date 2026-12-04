@@ -45,16 +45,16 @@ void func_0022d358(u32 a0) {
 namespace n0022d3a8 {
 extern u32 D_0035de40 asm("D_0035de40");
 /*TARGET 0022d3a8*/
-void func_0022d3a8(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_0022d3a8jjjj");
-void func_0022d3a8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; s32 v=((EvCmd*)a0)->start_id; D_0035de40=(u32)v; }
+void sa__EVENT__system_start(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z23sa__EVENT__system_startjjjj");
+void sa__EVENT__system_start(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; s32 v=((EvCmd*)a0)->start_id; D_0035de40=(u32)v; }
 }  // namespace n0022d3a8
 
 // 0022d3b8 (was src/anon/tiny_more2.cpp)
 namespace n0022d3b8 {
 extern u32 D_0035de28 asm("D_0035de28");
 /*TARGET 0022d3b8*/
-void func_0022d3b8(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_0022d3b8jjjj");
-void func_0022d3b8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; s32 v=((EvCmd*)a0)->start_id; D_0035de28=(u32)v; }
+void sa__EVENT__seq_event_end_frame(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z30sa__EVENT__seq_event_end_framejjjj");
+void sa__EVENT__seq_event_end_frame(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; s32 v=((EvCmd*)a0)->start_id; D_0035de28=(u32)v; }
 }  // namespace n0022d3b8
 
 // 0022d3c8 (was src/anon/auto80_199_queue.cpp)
@@ -412,8 +412,8 @@ inline static bool W1688_busy(void **o)
   return (*((s32 *) (((u8 *) o) + 0x70))) != 3;
 }
 /*TARGET 0022d9b0*/
-void func_0022d9b0(WinReq *req, u32 task) asm("func_0022d9b0");
-void func_0022d9b0(WinReq *req, u32 task)
+void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task) asm("sa__EVENT__set_bin_seq_wait_message");
+void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task)
 {
   s32 i;
   if (sa__EVENT__checkStart(req->idx) != 0)

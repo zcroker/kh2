@@ -14,6 +14,7 @@
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
+#include "unit_001614e8_structs.hpp"
 
 // Globals reached by address (symbols for the shiftable build).
 extern u8 SR_0034c770 asm("D_0034c770");
@@ -29,12 +30,13 @@ void func_001616d8(void*) asm("func_001616d8");
 /*TARGET 001614e8*/
 void func_001614a8(u8* p, u32 v) asm("func_001614a8");
 void func_001614a8(u8* p, u32 v) {
-    *(u32*)(p + 68) = v;
-    *(u32*)(p + 64) = 0;
-    *(u32*)(p + 72) = 0;
-    *(u32*)(p + 76) = 0;
-    *(u32*)(p + 80) = 0;
-    func_00144450(p + 84);
+    DkMotion1614* m = (DkMotion1614*)p;
+    *(u32*)&m->owner = v;
+    m->field_40 = 0;
+    *(u32*)&m->anim = 0;
+    *(u32*)&m->time = 0;
+    *(u32*)&m->length = 0;
+    func_00144450(m->field_54);
     func_001616d8(p);
 }
 }  // namespace n001614a8
@@ -48,12 +50,13 @@ void func_001616d8(void*) asm("func_001616d8");
 /*TARGET 001614e8*/
 void dk__Motion__Motion(u8* p, u32 v) asm("dk__Motion__Motion");
 void dk__Motion__Motion(u8* p, u32 v) {
-    *(u32*)(p + 68) = v;
-    *(u32*)(p + 64) = 0;
-    *(u32*)(p + 72) = 0;
-    *(u32*)(p + 76) = 0;
-    *(u32*)(p + 80) = 0;
-    func_00144450(p + 84);
+    DkMotion1614* m = (DkMotion1614*)p;
+    *(u32*)&m->owner = v;
+    m->field_40 = 0;
+    *(u32*)&m->anim = 0;
+    *(u32*)&m->time = 0;
+    *(u32*)&m->length = 0;
+    func_00144450(m->field_54);
     func_001616d8(p);
 }
 }  // namespace n001614e8
@@ -115,7 +118,7 @@ void dk__Motion__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {  // noop_ret_b
 // 00161538 (was gap)
 namespace g00161538 {
 void f(u8* p) asm("func_00161538");
-void f(u8* p) { *(u32*)(p + 76) = 0; }
+void f(u8* p) { *(u32*)&((DkMotion1614*)p)->time = 0; }
 }  // namespace g00161538
 
 // 00161540 (was src/anon/misc_1.cpp)
@@ -126,7 +129,7 @@ namespace n00161540 {
 void func_00161540(void* self, s32 v) asm("_Z13func_00161540Pvi");
 // 0x0014f200: definition moved into src/anon/unit_0014ecb8.cpp
 
-void func_00161540(void* self, s32 v) { *(s32*)((char*)self + 64) = v; }
+void func_00161540(void* self, s32 v) { ((DkMotion1614*)self)->field_40 = v; }
 }  // namespace n00161540
 
 // 00161548 (was src/anon/batch_w2362.cpp)
@@ -167,11 +170,12 @@ void dk__Motion__calc(u8* p) asm("dk__Motion__calc");
 // 0x0015c450: definition moved into src/anon/unit_0015bab8.cpp
 
 void dk__Motion__calc(u8* p) {
-    u8* o = *(u8**)(p + 68);
-    u32 t = *(u32*)(p + 72);
-    u32 h = *(u32*)(o + 448);
-    if (t) func_0011c4e8(h, o + 512, t, 0, 0, 0, *(f32*)(p + 76));
-    else func_0011c4b0(h, o + 512);
+    DkMotion1614* m = (DkMotion1614*)p;
+    DkMotionOwner1614* o = (DkMotionOwner1614*)m->owner;
+    u32 t = (u32)m->anim;
+    u32 h = o->field_1c0;
+    if (t) func_0011c4e8(h, o->field_200, t, 0, 0, 0, m->time);
+    else func_0011c4b0(h, o->field_200);
 }
 }  // namespace n00161598
 
@@ -190,10 +194,11 @@ void func_001616d8(void*) asm("func_001616d8");
 void dk__Motion__start(u8* p, f32 f) asm("dk__Motion__start");
 void dk__Motion__start(u8* p, f32 f) {
     VObj* v = (VObj*)func_00161548(p);
-    *(VObj**)(p + 72) = v;
+    DkMotion1614* m = (DkMotion1614*)p;
+    *(VObj**)&m->anim = v;
     if (v) {
-        ((FU*)(p + 76))->f = f;
-        *(f32*)(p + 80) = (f32)((s32 (*)(VObj*))v->vt[2])(v);
+        ((FU*)&m->time)->f = f;
+        m->length = (f32)((s32 (*)(VObj*))v->vt[2])(v);
         func_00161770(p);
         func_001616d8(p);
     }
@@ -221,18 +226,19 @@ void dk__Motion__addTime(u8* a0, f32 a1) asm("_Z19dk__Motion__addTimePhf");
 // 00160960: moved to src/harata/libdk/bgobj.cpp
 
 void dk__Motion__addTime(u8* a0, f32 a1) {
-    if (*(u32*)(a0 + 72) == 0) {
+    DkMotion1614* m = (DkMotion1614*)a0;
+    if (m->anim == 0) {
         return;
     }
 
-    f32 f0 = *(f32*)(a0 + 76) + a1;
-    *(f32*)(a0 + 76) = f0;
+    f32 f0 = m->time + a1;
+    m->time = f0;
     func_001616f0((u32)a0, f0);
 
-    f32 f2 = *(f32*)(a0 + 80);
-    f32 f1 = *(f32*)(a0 + 76);
+    f32 f2 = m->length;
+    f32 f1 = m->time;
     if (f2 < f1) {
-        *(f32*)(a0 + 76) = f1 - f2;
+        m->time = f1 - f2;
         return func_001616f0((u32)a0, f2);
     }
 }
@@ -272,7 +278,7 @@ void func_001616d8(Blk64*) asm("func_001616d8");
 void func_001616f0(Blk64* p) asm("func_001616f0");
 void func_001616f0(Blk64* p) {
     Blk64 b;
-    VObj6* o = *(VObj6**)((u8*)p + 72);
+    VObj6* o = (VObj6*)((DkMotion1614*)p)->anim;
     if (!o) return;
     if (o->vt[6](o, &b)) {
         func_001616d8(p);
@@ -293,9 +299,10 @@ void func_00161770(u8* p) asm("func_00161770");
 void func_00161770(u8* p) {
     u8 a[16];
     u8 b[16];
-    u8* o = *(u8**)(p + 72);
+    DkMotion1614* m = (DkMotion1614*)p;
+    u8* o = m->anim;
     (*(VFn3*)(*(u8**)o + 20))(o, a, b);
-    func_001447e0(p + 84, a, b);
+    func_001447e0(m->field_54, a, b);
 }
 }  // namespace n00161770
 
@@ -1194,12 +1201,14 @@ s32 func_001628d8(Ray1628* ray, V1628** pp, V1628* n, V1628* out)
 namespace g001629e8 {
 void f(u32 a0, u32 a1) asm("func_001629e8");
 void f(u32 a0, u32 a1) {
-    *(f32*)(a0 + 0) = *(f32*)(a1 + 0);
-    *(f32*)(a0 + 4) = *(f32*)(a1 + 4);
-    *(f32*)(a0 + 8) = *(f32*)(a1 + 8);
-    *(f32*)(a0 + 16) = *(f32*)(a1 + 12);
-    *(f32*)(a0 + 20) = *(f32*)(a1 + 16);
-    *(f32*)(a0 + 24) = *(f32*)(a1 + 20);
+    Vec4Pair1614* d = (Vec4Pair1614*)a0;
+    Vec3Pair1614* s = (Vec3Pair1614*)a1;
+    d->a[0] = s->a[0];
+    d->a[1] = s->a[1];
+    d->a[2] = s->a[2];
+    d->b[0] = s->b[0];
+    d->b[1] = s->b[1];
+    d->b[2] = s->b[2];
 }
 }  // namespace g001629e8
 
@@ -1208,12 +1217,14 @@ namespace n00162a20 {
 /*TARGET 00162a20*/
 void func_00162a20(u32 a0, u32 a1) asm("_Z13func_00162a20jj");
 void func_00162a20(u32 a0, u32 a1) {
-    *(f32*)((u32)a0 + (s32)(0)) = *(f32*)((u32)a1 + (s32)(0));
-    *(f32*)((u32)a0 + (s32)(4)) = *(f32*)((u32)a1 + (s32)(4));
-    *(f32*)((u32)a0 + (s32)(8)) = *(f32*)((u32)a1 + (s32)(8));
-    *(f32*)((u32)a0 + (s32)(16)) = *(f32*)((u32)a1 + (s32)(12));
-    *(f32*)((u32)a0 + (s32)(20)) = *(f32*)((u32)a1 + (s32)(16));
-    *(f32*)((u32)a0 + (s32)(24)) = *(f32*)((u32)a1 + (s32)(20));
+    Vec4Pair1614* d = (Vec4Pair1614*)a0;
+    Vec3Pair1614* s = (Vec3Pair1614*)a1;
+    d->a[0] = s->a[0];
+    d->a[1] = s->a[1];
+    d->a[2] = s->a[2];
+    d->b[0] = s->b[0];
+    d->b[1] = s->b[1];
+    d->b[2] = s->b[2];
 }
 }  // namespace n00162a20
 
@@ -1249,7 +1260,7 @@ void func_00162a88(u8* p, u32 b) {
     asm volatile("lqc2 $vf1,0(%1)\n lqc2 $vf2,0(%2)\n vsub.xyzw $vf1,$vf1,$vf2\n sqc2 $vf1,0(%0)" : : "r"(&d), "r"(&buf[1]), "r"(&buf[0]) : "memory");
     f32 len;
     asm volatile("lqc2 $vf1,0(%1)\n vmul.xyz $vf1,$vf1,$vf1\n vaddy.x $vf1,$vf1,$vf1y\n vaddz.x $vf1,$vf1,$vf1z\n vsqrt Q,$vf1x\n vwaitq\n cfc2 $8,$vi22\n mtc1 $8,%0" : "=f"(len) : "r"(&d) : "$8", "memory");
-    *(f32*)(p + 16) = len * 0.5f;
+    ((Sphere1614*)p)->radius = len * 0.5f;
     dk__Aabbox__getCenter(b, p);
 }
 }  // namespace n00162a88

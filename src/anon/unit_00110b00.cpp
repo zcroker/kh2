@@ -290,11 +290,11 @@ void func_00176a60(void*, f32) asm("func_00176a60");
 // Is `id` in the -1-terminated id table?
 // 00103428: moved to src/common/unit_001031b0.cpp
 
-void func_00111060(u8* p, void* v) asm("func_00111060");
+void kn__Friend__warpCntrl(u8* p, void* v) asm("kn__Friend__warpCntrl");
 // Is `id` in the -1-terminated id table?
 // 00103428: moved to src/common/unit_001031b0.cpp
 
-void func_00111060(u8* p, void* v) {
+void kn__Friend__warpCntrl(u8* p, void* v) {
     u32 tmp[4] __attribute__((aligned(16)));
     QCOPY(tmp, v);
     func_0016adc8(p, tmp);
@@ -319,10 +319,10 @@ extern s32 D_00341780 asm("D_00341780");
 extern Ent D_003a9050[] asm("D_003a9050");
 s32 func_001917c0(void) asm("func_001917c0");
 s32 kn__Friend__searchWarpPoint(Obj*) asm("kn__Friend__searchWarpPoint");
-void func_00111060(Obj*, Ent*) asm("func_00111060");
+void kn__Friend__warpCntrl(Obj*, Ent*) asm("kn__Friend__warpCntrl");
 /*TARGET 001110e8*/
-void func_001110e8(Obj* o) asm("func_001110e8");
-void func_001110e8(Obj* o)
+void kn__Friend__warpCntrl_2(Obj* o) asm("kn__Friend__warpCntrl_2");
+void kn__Friend__warpCntrl_2(Obj* o)
 {
     if (IsB0(o)) {
         if (!o->vt[24](o)) {
@@ -340,7 +340,7 @@ void func_001110e8(Obj* o)
     } else if (func_001917c0()) return;
     s32 r = kn__Friend__searchWarpPoint(o);
     if (r < 0) return;
-    func_00111060(o, &D_003a9050[r]);
+    kn__Friend__warpCntrl(o, &D_003a9050[r]);
 }
 }  // namespace n001110e8
 
@@ -522,7 +522,7 @@ void func_0010eee8(Fr*) asm("func_0010eee8");
 void YS__OBJ__exec_vm(Fr*) asm("YS__OBJ__exec_vm");
 void YS__PARTY__exec_command(Fr*, u8*) asm("YS__PARTY__exec_command");
 void kn__Friend__jump(Fr*, f32, u32) asm("kn__Friend__jump");
-void func_001110e8(Fr*) asm("func_001110e8");
+void kn__Friend__warpCntrl_2(Fr*) asm("kn__Friend__warpCntrl_2");
 static inline bool AnyMoveFlag(u32 f) { u32 g = f, h = f; return (f & 4) || (g & 8) || (h & 0x10); }
 void func_00111520(Fr* o) asm("func_00111520");
 void func_00111520(Fr* o) {
@@ -560,7 +560,7 @@ void func_00111520(Fr* o) {
                 YS__PARTY__exec_command(o, o->cmd);
             } else {
                 if (*(u64*)o->cmd & (1ULL << 33)) kn__Friend__jump(o, *(f32*)(o->cmd + 0x1c), *(u32*)(o->cmd + 0x20));
-                else func_001110e8(o);
+                else kn__Friend__warpCntrl_2(o);
             }
         }
         if (o->flags & 0x4000) o->vel = o->dir * o->dir.w;

@@ -941,7 +941,7 @@ struct V4 {
     V4(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
 };
 void* func_001b8680(u32, void*) asm("func_001b8680");
-void func_002edf68(void*) asm("func_002edf68");
+void menu__Widget__Widget_2(void*) asm("menu__Widget__Widget_2");
 void func_002c20f8(void*) asm("func_002c20f8");
 void func_002c2168(void*) asm("func_002c2168");
 extern char D_002be408[] asm("D_002be408");
@@ -950,7 +950,7 @@ void func_002bd8f8(u32* p, u32 a1) asm("func_002bd8f8");
 void func_002bd8f8(u32* p, u32 a1) {
     p[0] = a1;
     p[1] = (u32)func_001b8680(a1, D_002be408);
-    func_002edf68(p + 2);
+    menu__Widget__Widget_2(p + 2);
     p[15] = 0;
     p[26] = 0;
     D_003617fc = (u32)p;
@@ -967,7 +967,7 @@ void func_002bd8f8(u32* p, u32 a1) {
 // ---- 002bd998 from src/anon/batch_w227.cpp
 namespace n002bd998 {
 void* func_001b8680(u32, const void*) asm("func_001b8680");
-void func_002edf68(void*) asm("func_002edf68");
+void menu__Widget__Widget_2(void*) asm("menu__Widget__Widget_2");
 void func_002c20f8(f32*) asm("func_002c20f8");
 void func_002c2168(f32*) asm("func_002c2168");
 extern const char D_002be408[] asm("D_002be408");
@@ -977,7 +977,7 @@ void worldmap__Libretto__ctor(U_002bd998* t, u32 a1) asm("worldmap__Libretto__ct
 void worldmap__Libretto__ctor(U_002bd998* t, u32 a1) {
     t->a = a1;
     t->b = func_001b8680(a1, D_002be408);
-    func_002edf68((u8*)t + 8);
+    menu__Widget__Widget_2((u8*)t + 8);
     t->c = 0;
     t->f = 0;
     *(u32*)&D_003617fc = (u32)t;

@@ -234,8 +234,8 @@ namespace n00149188 {
 void func_00149150(s32, s32) asm("_Z13func_00149150ii");
 /*TARGET 00149188*/
 // 0x00141418: definition moved into src/anon/unit_00141100.cpp
-void func_00149188(BD_VALUE* bd) asm("_Z13func_00149188P8BD_VALUE");
+void unit_00148ef0__static_init(BD_VALUE* bd) asm("_Z26unit_00148ef0__static_initP8BD_VALUE");
 // 0x00141418: definition moved into src/anon/unit_00141100.cpp
-void func_00149188(BD_VALUE* bd) { func_00149150(1, 0xffff); }
+void unit_00148ef0__static_init(BD_VALUE* bd) { func_00149150(1, 0xffff); }
 }  // namespace n00149188
 

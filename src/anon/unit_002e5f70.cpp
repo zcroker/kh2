@@ -912,7 +912,7 @@ u32 func_002e7610(u32, u32, u32, u32) asm("_Z13func_002e7610jjjj");
 
 // 002e3ef8: moved to src/anon/unit_002e2f08.cpp
 
-u32 func_002e7638(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e7638jjjj");
+u32 unit_002e5f70__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_002e5f70__static_initjjjj");
 // 0x002e18b8: definition moved into src/anon/unit_002de3c8.cpp
 
 // 002e2428: moved to src/anon/unit_002e1908.cpp
@@ -935,7 +935,7 @@ u32 func_002e7638(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e7638jjjj");
 
 // 002e3ef8: moved to src/anon/unit_002e2f08.cpp
 
-u32 func_002e7638(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 unit_002e5f70__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_002e7610(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n002e7638

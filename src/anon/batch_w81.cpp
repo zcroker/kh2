@@ -191,7 +191,7 @@ void Tz__ALCA__SetMess(void);
 u8* func_00167f18(u32);
 void func_00242618(u32, u32);
 void func_0023f108(u32);
-void func_00252c20(void);  // 0x00252c20: definition moved into src/anon/unit_00250fb8.cpp
+void Tz__ALCA__Control(void);  // 0x00252c20: definition moved into src/anon/unit_00250fb8.cpp
 
 // --- 00257458
 extern u32 D_0035f034;

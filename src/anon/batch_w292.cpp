@@ -80,7 +80,7 @@ void Tz__CmSave__CtrlWMapConfirm(void);  // 0x0025caf0: definition moved into sr
 struct K231 { u8 b[16]; };
 struct H231 { u8 pad[6]; struct { u16 start, count; } ch[8]; u8 pad2[40 - 38]; K231 keys[1]; };
 extern u8 D_0035de90[8][32];
-f32 func_00230f10(K231*, s32, void*, f32);
+f32 sa__EVENT__calcValue_2(K231*, s32, void*, f32);
 
 void sa__EVENT__calcValue_enc(f32* out, H231* h, f32 t);  // 0x002311c0: definition moved into src/anon/unit_002302c0.cpp
 

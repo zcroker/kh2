@@ -595,8 +595,8 @@ void wt(u32 a, u32 b) {
         w246_h3(&D_01d48de8);
     }
 }
-void func_001bc268(void) asm("func_001bc268");
-void func_001bc268(void) { wt(1, 0xffff); }
+void YS__MISSION__static_init(void) asm("YS__MISSION__static_init");
+void YS__MISSION__static_init(void) { wt(1, 0xffff); }
 void func_001bc288(void) asm("func_001bc288");
 void func_001bc288(void) { wt(0, 0xffff); }
 }  // namespace n001bc188

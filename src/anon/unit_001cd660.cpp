@@ -684,8 +684,8 @@ void wtarget_001ce668(u32 a, u32 b, u32, u32) {
 // ---- 0x1ce6c8
 namespace n001ce6c8 {
 u32 func_001ce668(u32, u32, u32, u32) asm("_Z13func_001ce668jjjj");
-u32 func_001ce6c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001ce6c8jjjj");
-u32 func_001ce6c8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 unit_001cd660__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_001cd660__static_initjjjj");
+u32 unit_001cd660__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001ce668(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001ce6c8

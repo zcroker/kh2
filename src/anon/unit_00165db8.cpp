@@ -78,8 +78,8 @@ void func_00165f28(u32 init, u32 prio) {
 // 00165f50 (from src/anon/tiny_wrappers_more.cpp)
 namespace n00165f50 {
 u32 func_00165f28(u32, u32, u32, u32) asm("_Z16wtarget_00165f28jjjj");
-u32 func_00165f50(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00165f50");
-u32 func_00165f50(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__ObjOcc__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__ObjOcc__static_init");
+u32 dk__ObjOcc__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00165f28(0x00000001u, 0x0000ffffu, a2, a3);
 }
 } // n00165f50

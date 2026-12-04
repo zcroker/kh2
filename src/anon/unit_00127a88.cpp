@@ -209,8 +209,8 @@ void func_00127e80(void) {}
 namespace n00127e88 {
 u32 func_00127de0(u32, u32, u32, u32) asm("_Z13func_00127de0jjjj");
 /*TARGET 00127e88*/
-u32 func_00127e88(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00127e88jjjj");
-u32 func_00127e88(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn__Motion__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23kn__Motion__static_initjjjj");
+u32 kn__Motion__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00127de0(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n00127e88

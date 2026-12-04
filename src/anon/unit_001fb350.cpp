@@ -212,13 +212,13 @@ namespace n001fb720 {
 // 0x00123c20: definition moved into src/anon/unit_00123990.cpp
 
 // ---- 001fb720
-void func_001fa950(u8*, u8*, u8*) asm("func_001fa950");
+void pppKeLnsClm(u8*, u8*, u8*) asm("pppKeLnsClm");
 union UH_001fb720 { u16 h; f32 f; };
 /*TARGET 001fb720*/
 void pppKeLnsClmT(u8* a0, u8* a1, u8* a2) asm("pppKeLnsClmT");
 void pppKeLnsClmT(u8* a0, u8* a1, u8* a2) {
     KeLnsClmWork* q = (KeLnsClmWork*)(a0 + *((PppCmd*)a2)->offs + 160);
-    func_001fa950(a0, a1, a2);
+    pppKeLnsClm(a0, a1, a2);
     if (((PppIn*)a1)->id == ((PppObj*)a0)->id) {
         q->field_44 = ((PppIn*)a1)->field_c;
         q->field_40 = ((UH_001fb720*)(a1 + 20))->h;

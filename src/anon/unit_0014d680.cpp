@@ -601,8 +601,8 @@ void func_0014e1f0(s32 a, s32 b) {
 namespace n0014e280 {
 struct BD_VALUE;
 void func_0014e1f0(s32, s32) asm("_Z13func_0014e1f0ii");
-void func_0014e280(BD_VALUE* bd) asm("_Z13func_0014e280P8BD_VALUE");
-void func_0014e280(BD_VALUE* bd) { func_0014e1f0(1, 0xffff); }
+void unit_0014d680__static_init(BD_VALUE* bd) asm("_Z26unit_0014d680__static_initP8BD_VALUE");
+void unit_0014d680__static_init(BD_VALUE* bd) { func_0014e1f0(1, 0xffff); }
 void func_0014e2a0(BD_VALUE* bd) asm("func_0014e2a0");
 void func_0014e2a0(BD_VALUE* bd) { func_0014e1f0(0, 0xffff); }
 }  // namespace n0014e280

@@ -45,7 +45,7 @@ void sa__EVENT__set_scale_seq(Cmd*, void*);
 void sa__EVENT__set_turn_seq(Cmd*, void*);
 void sa__EVENT__set_se_seq(Cmd*, void*);
 void sa__EVENT__set_seq_blend_motion(Cmd*, void*);
-void func_0022d9b0(Cmd*, void*);
+void sa__EVENT__set_bin_seq_wait_message(Cmd*, void*);
 void sa__EVENT__set_bgm_seq(Cmd*, void*);
 void sa__EVENT__set_bgm_send(Cmd*, void*);
 void sa__EVENT__set_bin_seq_objcamera(Cmd*, void*);

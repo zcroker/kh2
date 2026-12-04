@@ -92,7 +92,7 @@ static inline u32 ActFlags18d(u8* a) {
     u32* f = (u32*)(a + 2748);
     return (f[0] | f[1]) & ~f[2];
 }
-s32 func_0018cae0(u8*);
+s32 YS__DAMAGE__is_killboss(u8*);
 
 u8* YS__DAMAGE__Alloc(u8*, u8*, u8*);
 void YS__STDOBJ__call_se(u8*, s32);  // check_div1000_500

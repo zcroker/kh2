@@ -105,7 +105,7 @@ u32 func_0014aba8(void);
 void func_0014aa80(u32, s32, s32);
 void ryj__PAX__Init(void*, u32, u32);
 void ryj__SHAKE__Init(void);
-void func_00149c40(u64);
+void dk__Area__initMap(u64);
 void YS__AreaStart(void);
 void func_00108068(void);
 void func_00149cb8(void);
@@ -193,7 +193,7 @@ void AREA::start() {
     func_0014aa80(func_0014aba8(), 0, 0);
     ryj__PAX__Init(GetAllocator(), D_0034ecec, D_0034ecf0);
     ryj__SHAKE__Init();
-    func_00149c40(D_0034ecc0);
+    dk__Area__initMap(D_0034ecc0);
     YS__AreaStart();
     func_00108068();
     func_00149cb8();

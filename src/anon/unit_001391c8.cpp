@@ -1030,8 +1030,8 @@ void func_0013a240(int a, int b) {
 // ---- 0013a328 from src/anon/tiny.cpp
 namespace n0013a328 {
 void func_0013a240(s32, s32) asm("_Z13func_0013a240ii");
-void func_0013a328(BD_VALUE* bd) asm("_Z13func_0013a328P8BD_VALUE");
-void func_0013a328(BD_VALUE* bd) { func_0013a240(1, 0xffff); }
+void dk__Obj2D__static_init(BD_VALUE* bd) asm("_Z22dk__Obj2D__static_initP8BD_VALUE");
+void dk__Obj2D__static_init(BD_VALUE* bd) { func_0013a240(1, 0xffff); }
 }  // namespace n0013a328
 
 // ---- 0013a348 gap: _GLOBAL__D_ stub of the Obj2D file

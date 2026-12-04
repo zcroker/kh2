@@ -158,7 +158,7 @@ void YS__OBJ__is_valid(s32) asm("YS__OBJ__is_valid");
 void func_0016ace0(s32, V4*) asm("func_0016ace0");
 void func_0016aeb8(s32, f32) asm("func_0016aeb8");
 s32 func_002302c0(f32, s32, V4*, S2*) asm("func_002302c0");
-f32 func_00230f10(f32, void*, u32, s32) asm("func_00230f10");
+f32 sa__EVENT__calcValue_2(f32, void*, u32, s32) asm("sa__EVENT__calcValue_2");
 /*TARGET 002306a8*/
 void sa__EVENT__spline_ctrl(void) asm("sa__EVENT__spline_ctrl");
 void sa__EVENT__spline_ctrl(void) {
@@ -173,7 +173,7 @@ void sa__EVENT__spline_ctrl(void) {
                 } else if (D_0035de20 >= o->start) {
                     V4 v; S2 s;
                     Clip* c = D_0035dcec[i].r->clip;
-                    if (func_002302c0(func_00230f10(D_0035de1c * 0.5f - (f32)o->start, c->data, c->n, 0),
+                    if (func_002302c0(sa__EVENT__calcValue_2(D_0035de1c * 0.5f - (f32)o->start, c->data, c->n, 0),
                                       D_0035dcec[i].r->b, &v, &s) == 1) {
                         s32 w;
                         v.w = 1.0f;
@@ -465,8 +465,8 @@ void func_00230d78(S230* s) {
 namespace n00230de0 {
 struct W262Key { s32 t : 29; u32 type : 3; f32 v; f32 m1; f32 m0; };
 /*TARGET 00230de0*/
-f32 func_00230de0(s32 i, W262Key* keys, W262Key* out, f32 t) asm("func_00230de0");
-f32 func_00230de0(s32 i, W262Key* keys, W262Key* out, f32 t) {
+f32 sa__EVENT__calcValue(s32 i, W262Key* keys, W262Key* out, f32 t) asm("sa__EVENT__calcValue");
+f32 sa__EVENT__calcValue(s32 i, W262Key* keys, W262Key* out, f32 t) {
     W262Key* k = (W262Key*)((u32)(i << 4) + (u32)keys);
     W262Key* n;
     f32 p0 = k->v;
@@ -516,10 +516,10 @@ struct W1694Key {
     f32 slopeOut;
 };
 s32 func_00232328(void) asm("func_00232328");
-f32 func_00230de0(f32, s32, W1694Key*, s32) asm("func_00230de0");
+f32 sa__EVENT__calcValue(f32, s32, W1694Key*, s32) asm("sa__EVENT__calcValue");
 /*TARGET 00230f10*/
-f32 func_00230f10(f32 time, W1694Key* keys, s32 n, s32 arg) asm("func_00230f10");
-f32 func_00230f10(f32 time, W1694Key* keys, s32 n, s32 arg) {
+f32 sa__EVENT__calcValue_2(f32 time, W1694Key* keys, s32 n, s32 arg) asm("sa__EVENT__calcValue_2");
+f32 sa__EVENT__calcValue_2(f32 time, W1694Key* keys, s32 n, s32 arg) {
     f32 result = 0.0f;
     f32 t = time / 30.0f;
     s32 pre = 1;
@@ -568,7 +568,7 @@ f32 func_00230f10(f32 time, W1694Key* keys, s32 n, s32 arg) {
                         goto end;
                     }
                 }
-                return func_00230de0(t, hi - 1, keys, arg);
+                return sa__EVENT__calcValue(t, hi - 1, keys, arg);
             }
         }
     }
@@ -584,36 +584,36 @@ namespace n002311c0 {
 struct K231 { u8 b[16]; };
 struct H231 { u8 pad[6]; struct { u16 start, count; } ch[8]; u8 pad2[40 - 38]; K231 keys[1]; };
 extern u8 D_0035de90[8][32] asm("D_0035de90");
-f32 func_00230f10(K231*, s32, void*, f32) asm("func_00230f10");
+f32 sa__EVENT__calcValue_2(K231*, s32, void*, f32) asm("sa__EVENT__calcValue_2");
 /*TARGET 002311c0*/
 void sa__EVENT__calcValue_enc(f32* out, H231* h, f32 t) asm("sa__EVENT__calcValue_enc");
 void sa__EVENT__calcValue_enc(f32* out, H231* h, f32 t)
 {
-    if (h->ch[0].count) out[0] = func_00230f10(&h->keys[h->ch[0].start], h->ch[0].count, D_0035de90[0], t);
-    if (h->ch[1].count) out[1] = -func_00230f10(&h->keys[h->ch[1].start], h->ch[1].count, D_0035de90[1], t);
-    if (h->ch[2].count) out[2] = -func_00230f10(&h->keys[h->ch[2].start], h->ch[2].count, D_0035de90[2], t);
-    if (h->ch[3].count) out[3] = func_00230f10(&h->keys[h->ch[3].start], h->ch[3].count, D_0035de90[3], t);
-    if (h->ch[4].count) out[4] = -func_00230f10(&h->keys[h->ch[4].start], h->ch[4].count, D_0035de90[4], t);
-    if (h->ch[5].count) out[5] = -func_00230f10(&h->keys[h->ch[5].start], h->ch[5].count, D_0035de90[5], t);
-    if (h->ch[6].count) out[6] = func_00230f10(&h->keys[h->ch[6].start], h->ch[6].count, D_0035de90[6], t) * 3.14159274f / 180.0f;
-    if (h->ch[7].count) out[7] = func_00230f10(&h->keys[h->ch[7].start], h->ch[7].count, D_0035de90[7], t);
+    if (h->ch[0].count) out[0] = sa__EVENT__calcValue_2(&h->keys[h->ch[0].start], h->ch[0].count, D_0035de90[0], t);
+    if (h->ch[1].count) out[1] = -sa__EVENT__calcValue_2(&h->keys[h->ch[1].start], h->ch[1].count, D_0035de90[1], t);
+    if (h->ch[2].count) out[2] = -sa__EVENT__calcValue_2(&h->keys[h->ch[2].start], h->ch[2].count, D_0035de90[2], t);
+    if (h->ch[3].count) out[3] = sa__EVENT__calcValue_2(&h->keys[h->ch[3].start], h->ch[3].count, D_0035de90[3], t);
+    if (h->ch[4].count) out[4] = -sa__EVENT__calcValue_2(&h->keys[h->ch[4].start], h->ch[4].count, D_0035de90[4], t);
+    if (h->ch[5].count) out[5] = -sa__EVENT__calcValue_2(&h->keys[h->ch[5].start], h->ch[5].count, D_0035de90[5], t);
+    if (h->ch[6].count) out[6] = sa__EVENT__calcValue_2(&h->keys[h->ch[6].start], h->ch[6].count, D_0035de90[6], t) * 3.14159274f / 180.0f;
+    if (h->ch[7].count) out[7] = sa__EVENT__calcValue_2(&h->keys[h->ch[7].start], h->ch[7].count, D_0035de90[7], t);
 }
 }  // namespace n002311c0
 
 // 00231390 (was src/anon/batch_w92.cpp)
 namespace n00231390 {
-f32 func_00230f10(u8*, s32, s32, f32) asm("func_00230f10");
+f32 sa__EVENT__calcValue_2(u8*, s32, s32, f32) asm("sa__EVENT__calcValue_2");
 /*TARGET 00231390*/
 void sa__EVENT__calcValue_objDefault(f32* out, u8* c, f32 t) asm("sa__EVENT__calcValue_objDefault");
 void sa__EVENT__calcValue_objDefault(f32* out, u8* c, f32 t) {
-    out[0] = func_00230f10(c, 2, 0, t);
-    out[1] = -func_00230f10(c + 32, 2, 0, t);
-    out[2] = -func_00230f10(c + 64, 2, 0, t);
-    out[3] = func_00230f10(c + 96, 2, 0, t);
-    out[4] = -func_00230f10(c + 128, 2, 0, t);
-    out[5] = -func_00230f10(c + 160, 2, 0, t);
-    out[6] = func_00230f10(c + 192, 2, 0, t) * 3.14159274f / 180.0f;
-    out[7] = func_00230f10(c + 224, 2, 0, t);
+    out[0] = sa__EVENT__calcValue_2(c, 2, 0, t);
+    out[1] = -sa__EVENT__calcValue_2(c + 32, 2, 0, t);
+    out[2] = -sa__EVENT__calcValue_2(c + 64, 2, 0, t);
+    out[3] = sa__EVENT__calcValue_2(c + 96, 2, 0, t);
+    out[4] = -sa__EVENT__calcValue_2(c + 128, 2, 0, t);
+    out[5] = -sa__EVENT__calcValue_2(c + 160, 2, 0, t);
+    out[6] = sa__EVENT__calcValue_2(c + 192, 2, 0, t) * 3.14159274f / 180.0f;
+    out[7] = sa__EVENT__calcValue_2(c + 224, 2, 0, t);
 }
 }  // namespace n00231390
 

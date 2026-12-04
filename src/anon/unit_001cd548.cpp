@@ -55,7 +55,7 @@ void wt_001cd548(u32 init, u32 prio, u32, u32)
 
 // 0x1cd620: the _GLOBAL__I_ stub.
 u32 func_001cd548_u(u32, u32, u32, u32) asm("_Z16wtarget_001cd548jjjj");
-u32 func_001cd620(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 unit_001cd548__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001cd548_u(0x00000001u, 0x0000ffffu, a2, a3);
 }
 

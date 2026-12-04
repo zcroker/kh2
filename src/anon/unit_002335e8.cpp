@@ -298,8 +298,8 @@ void YI__MCARD__Init(void) {
 // 00233e58 (was src/anon/misc_2.cpp)
 namespace n00233e58 {
 /*TARGET 00233e58*/
-void func_00233e58(void* self) asm("_Z13func_00233e58Pv");
-void func_00233e58(void* self) {}
+void YI__MCARD__End(void* self) asm("_Z14YI__MCARD__EndPv");
+void YI__MCARD__End(void* self) {}
 }  // namespace n00233e58
 
 // 00233e60 (was src/ishi/mcard.cpp)

@@ -539,7 +539,7 @@ void Tz__CmComm__InitConfirmMess(s32 a) asm("Tz__CmComm__InitConfirmMess");
 void Tz__SelHist__Exit(void) asm("Tz__SelHist__Exit");
 void Tz__CMenuHelp__Exit(void) asm("Tz__CMenuHelp__Exit");
 void func_0023fdc0(void) asm("func_0023fdc0");
-void func_00233e58(void) asm("func_00233e58");
+void YI__MCARD__End(void) asm("YI__MCARD__End");
 void dk__SoftReset__enable(void) asm("dk__SoftReset__enable");
 void ttarget_2b47a0(void) asm("_Z17ttarget0_002b47a0v");
 /*TARGET 002b47a0*/
@@ -633,7 +633,7 @@ void ttarget_2b47a0(void) {
     Tz__SelHist__Exit();
     Tz__CMenuHelp__Exit();
     func_0023fdc0();
-    func_00233e58();
+    YI__MCARD__End();
     dk__SoftReset__enable();
 }
 }  // namespace n002b47a0

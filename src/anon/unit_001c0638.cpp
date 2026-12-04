@@ -1818,8 +1818,8 @@ void wtarget_001c2ad8(u32 a, u32 b, u32, u32) {
 // 001c2b18 (from src/anon/tiny_wrappers_more.cpp)
 namespace n001c2b18 {
 u32 func_001c2ad8(u32, u32, u32, u32) asm("_Z13func_001c2ad8jjjj");
-u32 func_001c2b18(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c2b18jjjj");
-u32 func_001c2b18(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 unit_001c0638__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_001c0638__static_initjjjj");
+u32 unit_001c0638__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001c2ad8(0x00000001u, 0x0000ffffu, a2, a3);
 }
 } // n001c2b18

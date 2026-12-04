@@ -113,7 +113,7 @@ void func_0010aef0(int a0, int a1) {
 namespace n0010b418 {
 void func_0010aef0(s32, s32) asm("func_0010aef0");
 // 00108028: moved to src/naka/libkn/camera.cpp
-void func_0010b418(BD_VALUE* bd) asm("func_0010b418");
-void func_0010b418(BD_VALUE* bd) { func_0010aef0(1, 0xffff); }
+void unit_0010aef0__static_init(BD_VALUE* bd) asm("unit_0010aef0__static_init");
+void unit_0010aef0__static_init(BD_VALUE* bd) { func_0010aef0(1, 0xffff); }
 }  // namespace n0010b418
 

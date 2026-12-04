@@ -16,6 +16,7 @@
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
 #include "../taito/mg_jump.hpp"
+#include "unit_002d96d8_structs.hpp"
 
 // 002d96d8 (was src/anon/batch_w26.cpp)
 namespace n002d96d8 {
@@ -24,20 +25,20 @@ extern u8 D_003625e0[] asm("D_003625e0");
 /*TARGET 002d96d8*/
 // 0x002d72e0: definition moved into src/anon/unit_002d6f70.cpp
 
-void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer(u8* o) asm("Ti__MGHachimitsuPlayer__MGHachimitsuPlayer");
+void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer(HachiPlayer* o) asm("Ti__MGHachimitsuPlayer__MGHachimitsuPlayer");
 // 0x002d72e0: definition moved into src/anon/unit_002d6f70.cpp
 
-void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer(u8* o) {
+void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer(HachiPlayer* o) {
     func_002d0ea8(o);
-    *(u8**)o = D_003625e0;
-    *(u32*)(o + 3056) = 0;
-    *(u32*)(o + 3060) = 0;
-    o[3068] = 1;
-    *(u32*)(o + 3072) = 0;
-    o[3076] = 1;
-    *(u32*)(o + 3216) = 0;
-    *(u32*)(o + 3220) = 0;
-    *(u32*)(o + 3224) = 0;
+    o->vtbl = D_003625e0;
+    o->pot = 0;
+    o->pooh = 0;
+    o->field_bfc = 1;
+    o->field_c00 = 0;
+    o->field_c04 = 1;
+    o->effect_target = 0;
+    o->effect_self = 0;
+    o->effect = 0;
 }
 }  // namespace n002d96d8
 
@@ -48,18 +49,18 @@ namespace n002d9730 {
 extern u32 D_003625e0 asm("D_003625e0");
 void func_002d0ea8(void*) asm("func_002d0ea8");
 /*TARGET 002d9730*/
-void func_002d9730(u8* p) asm("func_002d9730");
-void func_002d9730(u8* p) {
+void func_002d9730(HachiPlayer* p) asm("func_002d9730");
+void func_002d9730(HachiPlayer* p) {
     func_002d0ea8(p);
-    *(void**)p = &D_003625e0;
-    *(u32*)(p + 3056) = 0;
-    *(u32*)(p + 3060) = 0;
-    p[3068] = 1;
-    *(u32*)(p + 3072) = 0;
-    p[3076] = 1;
-    *(u32*)(p + 3216) = 0;
-    *(u32*)(p + 3220) = 0;
-    *(u32*)(p + 3224) = 0;
+    p->vtbl = &D_003625e0;
+    p->pot = 0;
+    p->pooh = 0;
+    p->field_bfc = 1;
+    p->field_c00 = 0;
+    p->field_c04 = 1;
+    p->effect_target = 0;
+    p->effect_self = 0;
+    p->effect = 0;
 }
 }  // namespace n002d9730
 
@@ -225,36 +226,36 @@ struct V {
     void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); }
 } __attribute__((aligned(16)));
 struct Snd { void** vt; };
-extern u8* D_00361f60 asm("D_00361f60");
+extern HachiGame* D_00361f60 asm("D_00361f60");
 extern f32 D_00349e10 asm("D_00349e10");
 s32 Ti__MGObj__get_prize_count(s32) asm("Ti__MGObj__get_prize_count");
 Snd* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_001d86a0(s32, s32) asm("func_001d86a0");
-u8* func_002d9210(u8*) asm("func_002d9210");
+u8* func_002d9210(HachiGame*) asm("func_002d9210");
 void Ti__MGHachimitsuGopher__combine(u8*) asm("Ti__MGHachimitsuGopher__combine");
 void Ti__MGHachimitsuPo__combine(u8*, s32) asm("Ti__MGHachimitsuPo__combine");
 void func_001dc920(u32) asm("func_001dc920");
-u32 func_0016abf8(u8*, s32, s32, s32) asm("func_0016abf8");
+u32 func_0016abf8(HachiPlayer*, s32, s32, s32) asm("func_0016abf8");
 V* func_001dc5f8(u32) asm("func_001dc5f8");
 V YS__OBJ__get_target_pos(u8*) asm("YS__OBJ__get_target_pos");
 u32 func_001dc9d0(u32) asm("func_001dc9d0");
-void YS__PLAYER___OVR_exec(u8*) asm("YS__PLAYER___OVR_exec");
-s32 is_field340_eq14(u8*) asm("is_field340_eq14");
+void YS__PLAYER___OVR_exec(HachiPlayer*) asm("YS__PLAYER___OVR_exec");
+s32 is_field340_eq14(HachiPlayer*) asm("is_field340_eq14");
 void func_0017f540(u8*, s32, f32, f32) asm("func_0017f540");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void Ti__MGPlayer___OVR_post_exec(u8*) asm("Ti__MGPlayer___OVR_post_exec");
-void func_0016ace0(u8*, V*) asm("func_0016ace0");
-void YS__OBJ__set_xyzrot(u8*, V*) asm("YS__OBJ__set_xyzrot");
-void Ti__MGHachimitsuPlayer__decide_pos_with_pooh(u8*) asm("Ti__MGHachimitsuPlayer__decide_pos_with_pooh");
-s32 Ti__MGHachimitsu__check_collision(u8*, u8*, u8*, u8*) asm("Ti__MGHachimitsu__check_collision");
-void Ti__MGHachimitsuPlayer__damage(u8*) asm("Ti__MGHachimitsuPlayer__damage");
-s32 Ti__MGHachimitsu__is_player_operation(u8*) asm("Ti__MGHachimitsu__is_player_operation");
-s32 Ti__MGHachimitsu__is_reverse_control(u8*) asm("Ti__MGHachimitsu__is_reverse_control");
-f32* func_002d73f0(u8*) asm("func_002d73f0");
+void Ti__MGPlayer___OVR_post_exec(HachiPlayer*) asm("Ti__MGPlayer___OVR_post_exec");
+void func_0016ace0(HachiPlayer*, V*) asm("func_0016ace0");
+void YS__OBJ__set_xyzrot(HachiPlayer*, V*) asm("YS__OBJ__set_xyzrot");
+void Ti__MGHachimitsuPlayer__decide_pos_with_pooh(HachiPlayer*) asm("Ti__MGHachimitsuPlayer__decide_pos_with_pooh");
+s32 Ti__MGHachimitsu__check_collision(HachiGame*, HachiPlayer*, u8*, u8*) asm("Ti__MGHachimitsu__check_collision");
+void Ti__MGHachimitsuPlayer__damage(HachiPlayer*) asm("Ti__MGHachimitsuPlayer__damage");
+s32 Ti__MGHachimitsu__is_player_operation(HachiGame*) asm("Ti__MGHachimitsu__is_player_operation");
+s32 Ti__MGHachimitsu__is_reverse_control(HachiGame*) asm("Ti__MGHachimitsu__is_reverse_control");
+f32* func_002d73f0(HachiGame*) asm("func_002d73f0");
 
 
-void func_002d9ad8(u8* o, u16* m) asm("func_002d9ad8");
-void func_002d9ad8(u8* o, u16* m)
+void func_002d9ad8(HachiPlayer* o, u16* m) asm("func_002d9ad8");
+void func_002d9ad8(HachiPlayer* o, u16* m)
 {
     u8* s = 0;
     if (*m == 498) {
@@ -263,19 +264,19 @@ void func_002d9ad8(u8* o, u16* m)
         Ti__MGHachimitsuGopher__combine(t);
         s = t;
     } else if (*m == 461) {
-        Ti__MGHachimitsuPo__combine(*(u8**)(o + 3056), 1);
-        s = *(u8**)(o + 3056);
+        Ti__MGHachimitsuPo__combine(o->pot, 1);
+        s = o->pot;
     }
     if (s) {
-        if (*(u32*)(o + 3224)) func_001dc920(*(u32*)(o + 3224));
-        *(u32*)(o + 3224) = func_0016abf8(o, 1, 0, 0);
-        if (*(u32*)(o + 3224)) {
-            *func_001dc5f8(*(u32*)(o + 3224)) = YS__OBJ__get_target_pos(s);
-            *(u8**)(o + 3216) = s;
+        if (o->effect) func_001dc920(o->effect);
+        o->effect = func_0016abf8(o, 1, 0, 0);
+        if (o->effect) {
+            *func_001dc5f8(o->effect) = YS__OBJ__get_target_pos(s);
+            o->effect_target = s;
         }
-        if (*(u32*)(o + 3220)) func_001dc920(*(u32*)(o + 3220));
-        *(u32*)(o + 3220) = func_0016abf8(o, 0, 0, 0);
-        if (*(u32*)(o + 3220)) *func_001dc5f8(*(u32*)(o + 3220)) = YS__OBJ__get_target_pos(o);
+        if (o->effect_self) func_001dc920(o->effect_self);
+        o->effect_self = func_0016abf8(o, 0, 0, 0);
+        if (o->effect_self) *func_001dc5f8(o->effect_self) = YS__OBJ__get_target_pos((u8*)o);
     }
 }
 }  // namespace n002d9ad8
@@ -297,62 +298,62 @@ struct V {
     void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); }
 } __attribute__((aligned(16)));
 struct Snd { void** vt; };
-extern u8* D_00361f60 asm("D_00361f60");
+extern HachiGame* D_00361f60 asm("D_00361f60");
 extern f32 D_00349e10 asm("D_00349e10");
 s32 Ti__MGObj__get_prize_count(s32) asm("Ti__MGObj__get_prize_count");
 Snd* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_001d86a0(s32, s32) asm("func_001d86a0");
-u8* func_002d9210(u8*) asm("func_002d9210");
+u8* func_002d9210(HachiGame*) asm("func_002d9210");
 void Ti__MGHachimitsuGopher__combine(u8*) asm("Ti__MGHachimitsuGopher__combine");
 void Ti__MGHachimitsuPo__combine(u8*, s32) asm("Ti__MGHachimitsuPo__combine");
 void func_001dc920(u32) asm("func_001dc920");
-u32 func_0016abf8(u8*, s32, s32, s32) asm("func_0016abf8");
+u32 func_0016abf8(HachiPlayer*, s32, s32, s32) asm("func_0016abf8");
 V* func_001dc5f8(u32) asm("func_001dc5f8");
 V YS__OBJ__get_target_pos(u8*) asm("YS__OBJ__get_target_pos");
 u32 func_001dc9d0(u32) asm("func_001dc9d0");
-void YS__PLAYER___OVR_exec(u8*) asm("YS__PLAYER___OVR_exec");
-s32 is_field340_eq14(u8*) asm("is_field340_eq14");
+void YS__PLAYER___OVR_exec(HachiPlayer*) asm("YS__PLAYER___OVR_exec");
+s32 is_field340_eq14(HachiPlayer*) asm("is_field340_eq14");
 void func_0017f540(u8*, s32, f32, f32) asm("func_0017f540");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void Ti__MGPlayer___OVR_post_exec(u8*) asm("Ti__MGPlayer___OVR_post_exec");
-void func_0016ace0(u8*, V*) asm("func_0016ace0");
-void YS__OBJ__set_xyzrot(u8*, V*) asm("YS__OBJ__set_xyzrot");
-void Ti__MGHachimitsuPlayer__decide_pos_with_pooh(u8*) asm("Ti__MGHachimitsuPlayer__decide_pos_with_pooh");
-s32 Ti__MGHachimitsu__check_collision(u8*, u8*, u8*, u8*) asm("Ti__MGHachimitsu__check_collision");
-void Ti__MGHachimitsuPlayer__damage(u8*) asm("Ti__MGHachimitsuPlayer__damage");
-s32 Ti__MGHachimitsu__is_player_operation(u8*) asm("Ti__MGHachimitsu__is_player_operation");
-s32 Ti__MGHachimitsu__is_reverse_control(u8*) asm("Ti__MGHachimitsu__is_reverse_control");
-f32* func_002d73f0(u8*) asm("func_002d73f0");
+void Ti__MGPlayer___OVR_post_exec(HachiPlayer*) asm("Ti__MGPlayer___OVR_post_exec");
+void func_0016ace0(HachiPlayer*, V*) asm("func_0016ace0");
+void YS__OBJ__set_xyzrot(HachiPlayer*, V*) asm("YS__OBJ__set_xyzrot");
+void Ti__MGHachimitsuPlayer__decide_pos_with_pooh(HachiPlayer*) asm("Ti__MGHachimitsuPlayer__decide_pos_with_pooh");
+s32 Ti__MGHachimitsu__check_collision(HachiGame*, HachiPlayer*, u8*, u8*) asm("Ti__MGHachimitsu__check_collision");
+void Ti__MGHachimitsuPlayer__damage(HachiPlayer*) asm("Ti__MGHachimitsuPlayer__damage");
+s32 Ti__MGHachimitsu__is_player_operation(HachiGame*) asm("Ti__MGHachimitsu__is_player_operation");
+s32 Ti__MGHachimitsu__is_reverse_control(HachiGame*) asm("Ti__MGHachimitsu__is_reverse_control");
+f32* func_002d73f0(HachiGame*) asm("func_002d73f0");
 
 
-void func_002d9c10(u8* o) asm("func_002d9c10");
-void func_002d9c10(u8* o)
+void func_002d9c10(HachiPlayer* o) asm("func_002d9c10");
+void func_002d9c10(HachiPlayer* o)
 {
     YS__PLAYER___OVR_exec(o);
-    u8* g = D_00361f60;
-    if (g[201] || g[480]) return;
-    if (!is_field340_eq14(o) || (is_field340_eq14(o) && (*(u32*)(o + 352) & 0x10) && *(f32*)(o + 16) != 0.0f)) {
+    HachiGame* g = D_00361f60;
+    if (g->over || g->field_1e0) return;
+    if (!is_field340_eq14(o) || (is_field340_eq14(o) && (o->flags & 0x10) && o->move_x != 0.0f)) {
         s32 a = 0, b = 0;
-        if (*(f32*)(o + 16) < 0.0f) { a = 152; b = 154; }
-        else if (0.0f < *(f32*)(o + 16)) { a = 153; b = 155; }
-        func_0017f540(o + 320, a, 8.0f, 0.0f);
-        if (*(u8**)(o + 3060)) func_0017f540(*(u8**)(o + 3060) + 320, a, 8.0f, 0.0f);
-        if (*(u8**)(o + 3056) && func_001c0cd8(*(u8**)(o + 3056))) func_0017f540(*(u8**)(o + 3056) + 320, b, 8.0f, 0.0f);
+        if (o->move_x < 0.0f) { a = 152; b = 154; }
+        else if (0.0f < o->move_x) { a = 153; b = 155; }
+        func_0017f540(o->motion, a, 8.0f, 0.0f);
+        if (o->pooh) func_0017f540(o->pooh + 320, a, 8.0f, 0.0f);
+        if (o->pot && func_001c0cd8(o->pot)) func_0017f540(o->pot + 320, b, 8.0f, 0.0f);
     }
-    if (*(u32*)(o + 3224)) {
-        if (func_001dc9d0(*(u32*)(o + 3224))) {
-            *func_001dc5f8(*(u32*)(o + 3224)) = YS__OBJ__get_target_pos(*(u8**)(o + 3216));
+    if (o->effect) {
+        if (func_001dc9d0(o->effect)) {
+            *func_001dc5f8(o->effect) = YS__OBJ__get_target_pos(o->effect_target);
         } else {
-            func_001dc920(*(u32*)(o + 3224));
-            *(u32*)(o + 3224) = 0;
+            func_001dc920(o->effect);
+            o->effect = 0;
         }
     }
-    if (*(u32*)(o + 3220)) {
-        if (func_001dc9d0(*(u32*)(o + 3220))) {
-            *func_001dc5f8(*(u32*)(o + 3220)) = YS__OBJ__get_target_pos(o);
+    if (o->effect_self) {
+        if (func_001dc9d0(o->effect_self)) {
+            *func_001dc5f8(o->effect_self) = YS__OBJ__get_target_pos((u8*)o);
         } else {
-            func_001dc920(*(u32*)(o + 3220));
-            *(u32*)(o + 3220) = 0;
+            func_001dc920(o->effect_self);
+            o->effect_self = 0;
         }
     }
 }
@@ -375,40 +376,40 @@ struct V {
     void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); }
 } __attribute__((aligned(16)));
 struct Snd { void** vt; };
-extern u8* D_00361f60 asm("D_00361f60");
+extern HachiGame* D_00361f60 asm("D_00361f60");
 extern f32 D_00349e10 asm("D_00349e10");
 s32 Ti__MGObj__get_prize_count(s32) asm("Ti__MGObj__get_prize_count");
 Snd* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_001d86a0(s32, s32) asm("func_001d86a0");
-u8* func_002d9210(u8*) asm("func_002d9210");
+u8* func_002d9210(HachiGame*) asm("func_002d9210");
 void Ti__MGHachimitsuGopher__combine(u8*) asm("Ti__MGHachimitsuGopher__combine");
 void Ti__MGHachimitsuPo__combine(u8*, s32) asm("Ti__MGHachimitsuPo__combine");
 void func_001dc920(u32) asm("func_001dc920");
-u32 func_0016abf8(u8*, s32, s32, s32) asm("func_0016abf8");
+u32 func_0016abf8(HachiPlayer*, s32, s32, s32) asm("func_0016abf8");
 V* func_001dc5f8(u32) asm("func_001dc5f8");
 V YS__OBJ__get_target_pos(u8*) asm("YS__OBJ__get_target_pos");
 u32 func_001dc9d0(u32) asm("func_001dc9d0");
-void YS__PLAYER___OVR_exec(u8*) asm("YS__PLAYER___OVR_exec");
-s32 is_field340_eq14(u8*) asm("is_field340_eq14");
+void YS__PLAYER___OVR_exec(HachiPlayer*) asm("YS__PLAYER___OVR_exec");
+s32 is_field340_eq14(HachiPlayer*) asm("is_field340_eq14");
 void func_0017f540(u8*, s32, f32, f32) asm("func_0017f540");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void Ti__MGPlayer___OVR_post_exec(u8*) asm("Ti__MGPlayer___OVR_post_exec");
-void func_0016ace0(u8*, V*) asm("func_0016ace0");
-void YS__OBJ__set_xyzrot(u8*, V*) asm("YS__OBJ__set_xyzrot");
-void Ti__MGHachimitsuPlayer__decide_pos_with_pooh(u8*) asm("Ti__MGHachimitsuPlayer__decide_pos_with_pooh");
-s32 Ti__MGHachimitsu__check_collision(u8*, u8*, u8*, u8*) asm("Ti__MGHachimitsu__check_collision");
-void Ti__MGHachimitsuPlayer__damage(u8*) asm("Ti__MGHachimitsuPlayer__damage");
-s32 Ti__MGHachimitsu__is_player_operation(u8*) asm("Ti__MGHachimitsu__is_player_operation");
-s32 Ti__MGHachimitsu__is_reverse_control(u8*) asm("Ti__MGHachimitsu__is_reverse_control");
-f32* func_002d73f0(u8*) asm("func_002d73f0");
+void Ti__MGPlayer___OVR_post_exec(HachiPlayer*) asm("Ti__MGPlayer___OVR_post_exec");
+void func_0016ace0(HachiPlayer*, V*) asm("func_0016ace0");
+void YS__OBJ__set_xyzrot(HachiPlayer*, V*) asm("YS__OBJ__set_xyzrot");
+void Ti__MGHachimitsuPlayer__decide_pos_with_pooh(HachiPlayer*) asm("Ti__MGHachimitsuPlayer__decide_pos_with_pooh");
+s32 Ti__MGHachimitsu__check_collision(HachiGame*, HachiPlayer*, u8*, u8*) asm("Ti__MGHachimitsu__check_collision");
+void Ti__MGHachimitsuPlayer__damage(HachiPlayer*) asm("Ti__MGHachimitsuPlayer__damage");
+s32 Ti__MGHachimitsu__is_player_operation(HachiGame*) asm("Ti__MGHachimitsu__is_player_operation");
+s32 Ti__MGHachimitsu__is_reverse_control(HachiGame*) asm("Ti__MGHachimitsu__is_reverse_control");
+f32* func_002d73f0(HachiGame*) asm("func_002d73f0");
 
 
-void func_002d9e00(u8* o) asm("func_002d9e00");
-void func_002d9e00(u8* o)
+void func_002d9e00(HachiPlayer* o) asm("func_002d9e00");
+void func_002d9e00(HachiPlayer* o)
 {
     Ti__MGPlayer___OVR_post_exec(o);
-    u8* g = D_00361f60;
-    if (g[201]) {
+    HachiGame* g = D_00361f60;
+    if (g->over) {
         V v;
         v.w = v.z = v.y = v.x = 0.0f;
         func_0016ace0(o, &v);
@@ -416,14 +417,14 @@ void func_002d9e00(u8* o)
         YS__OBJ__set_xyzrot(o, &v);
         return;
     }
-    *(f32*)(o + 3064) += *(f32*)(o + 16);
+    o->field_bf8 += o->move_x;
     Ti__MGHachimitsuPlayer__decide_pos_with_pooh(o);
-    if (!o[3068]) {
-        if (Ti__MGHachimitsu__check_collision(g, o, o + 3152, o + 3088) > 0 && !is_field340_eq14(o) &&
-            !((s32 (*)(u8*))(*(void***)o)[24])(o))
+    if (!o->field_bfc) {
+        if (Ti__MGHachimitsu__check_collision(g, o, o->field_c50, o->field_c10) > 0 && !is_field340_eq14(o) &&
+            !((s32 (*)(HachiPlayer*))((void**)o->vtbl)[24])(o))
             Ti__MGHachimitsuPlayer__damage(o);
     }
-    if (o[3068]) o[3068] = 0;
+    if (o->field_bfc) o->field_bfc = 0;
 }
 }  // namespace n002d9e00
 

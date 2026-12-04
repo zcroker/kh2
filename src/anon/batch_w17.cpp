@@ -140,7 +140,7 @@ void func_0023f628(u8* p, u32 a);  // 0x0023f628: definition moved into src/anon
 
 void Tz__McSys__randomize_buffer(void*);
 void SysDataKH2__Init(u32);
-void func_002421c0(u8* p);  // 0x002421c0: definition moved into src/anon/unit_00241fd0.cpp
+void Tz__McSys__InitKH2_2(u8* p);  // 0x002421c0: definition moved into src/anon/unit_00241fd0.cpp
 
 u8* func_001058e8(void);
 struct Pair16 { s16 a, b; };

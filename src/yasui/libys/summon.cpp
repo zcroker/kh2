@@ -482,7 +482,7 @@ void w1c8d40(u32 a, u32 b, u32, u32)
 }
 
 u32 w1c8d40_r(u32, u32, u32, u32) asm("_Z16wtarget_001c8d40jjjj");
-extern "C" u32 func_001c8d60(u32 a0, u32 a1, u32 a2, u32 a3)
+extern "C" u32 YS__SUMMON__static_init(u32 a0, u32 a1, u32 a2, u32 a3)
 {
     return w1c8d40_r(1, 0xffff, a2, a3);
 }

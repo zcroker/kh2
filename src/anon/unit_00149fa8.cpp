@@ -362,7 +362,7 @@ void func_0014a868(int a, int b) {
 }
 
 // 0014a8d8: _GLOBAL__I_ stub; 0014a8f8: _GLOBAL__D_ stub (never written before)
-void func_0014a8d8(void) asm("func_0014a8d8");
-void func_0014a8d8(void) { func_0014a868(1, 0xffff); }
+void unit_00149fa8__static_init(void) asm("unit_00149fa8__static_init");
+void unit_00149fa8__static_init(void) { func_0014a868(1, 0xffff); }
 void func_0014a8f8(void) asm("func_0014a8f8");
 void func_0014a8f8(void) { func_0014a868(0, 0xffff); }

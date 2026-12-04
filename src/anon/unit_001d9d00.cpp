@@ -1,5 +1,6 @@
 // Linked unit 0x001d9d00-0x001dbbe0.
 #include "../common/types.h"
+#include "unit_001d9d00_structs.hpp"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
@@ -141,10 +142,11 @@ void YS__STDOBJ__STDOBJ_base(void*, u32, u32, u32) asm("YS__STDOBJ__STDOBJ_base"
 /*TARGET 001d9eb0*/
 void func_001d9eb0(u8* p, u32 a, u32 b) asm("func_001d9eb0");
 void func_001d9eb0(u8* p, u32 a, u32 b) {
+    YsJigsawPiece1d9* o = (YsJigsawPiece1d9*)p;
     YS__STDOBJ__STDOBJ_base(p, a, 10, b);
-    *(u32*)(p + 2552) = 0;
-    *(u32*)(p + 2548) = 0;
-    *(void**)p = &D_00352908;
+    o->jigsaw_entry = 0;
+    o->effect = 0;
+    o->vtbl = (u8*)&D_00352908;
 }
 }  // namespace n001d9eb0
 
@@ -160,10 +162,11 @@ void YS__JIGSAWPIECE__JIGSAWPIECE(u8* p, u32 a, u32 b) asm("YS__JIGSAWPIECE__JIG
 // 0x001d5030: definition moved into src/anon/unit_001d4f40.cpp
 
 void YS__JIGSAWPIECE__JIGSAWPIECE(u8* p, u32 a, u32 b) {
+    YsJigsawPiece1d9* o = (YsJigsawPiece1d9*)p;
     YS__STDOBJ__STDOBJ_base(p, a, 10, b);
-    *(u32*)(p + 0x9f8) = 0;
-    *(u32*)(p + 0x9f4) = 0;
-    *(void**)p = D_00352908;
+    o->jigsaw_entry = 0;
+    o->effect = 0;
+    o->vtbl = D_00352908;
 }
 }  // namespace n001d9ef0
 
@@ -180,12 +183,13 @@ typedef void (*VFn)(u8*);
 void YS__JIGSAWPIECE___OVR_initialize(u8* p) asm("YS__JIGSAWPIECE___OVR_initialize");
 void YS__JIGSAWPIECE___OVR_initialize(u8* p)
 {
+    YsJigsawPiece1d9* o = (YsJigsawPiece1d9*)p;
     u8* k = D_0032bae0;
     YS__STDOBJ___OVR_initialize(p);
     u32 r = YS__JIGSAW__GetTable(k[0], k[1], func_0016c008(p, 1));
-    *(u32*)(p + 2552) = r;
-    if (!r || !YS__JIGSAW__is_get(r)) *(u32*)(p + 2548) = YS__OBJ__start_pax(p, 0, 1, 0, 0);
-    else (*(VFn*)(*(u8**)p + 32))(p);
+    o->jigsaw_entry = r;
+    if (!r || !YS__JIGSAW__is_get(r)) o->effect = YS__OBJ__start_pax(p, 0, 1, 0, 0);
+    else (*(VFn*)(o->vtbl + 32))(p);
 }
 }  // namespace n001d9f30
 
@@ -200,16 +204,17 @@ void fadeout_kill_9fd8(u32, f32) asm("_ZN3ryj6EFFECT12fadeout_killEf");
 u32 YS__OBJ__start_pax(void*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void gap_001d9fd8(u8* p) asm("gap_001d9fd8");
 void gap_001d9fd8(u8* p) {
+    YsJigsawPiece1d9* o = (YsJigsawPiece1d9*)p;
     if (!func_001da070(p)) return;
-    u32 t = *(u32*)(p + 2552);
+    u32 t = o->jigsaw_entry;
     if (t) {
         func_001d9d28_fd8(t);
-        dk__TREASURE_INFO__openPrizeInfo(u_tail4_00192048(*(u16*)(*(u32*)(p + 2552) + 2)));
+        dk__TREASURE_INFO__openPrizeInfo(u_tail4_00192048(*(u16*)(o->jigsaw_entry + 2)));
     }
-    fadeout_kill_9fd8(*(u32*)(p + 2548), 8.0f);
-    *(u32*)(p + 2548) = 0;
+    fadeout_kill_9fd8(o->effect, 8.0f);
+    o->effect = 0;
     YS__OBJ__start_pax(p, 1, 1, 0, 0);
-    (*(VFn9fd8*)(*(u8**)p + 32))(p);
+    (*(VFn9fd8*)(o->vtbl + 32))(p);
 }
 }  // namespace n001d9fd8
 
@@ -260,11 +265,11 @@ u32 YS__OBJ__VTABLE_JIGSAWPIECE__leave_req(u32 a0) asm("_Z38YS__OBJ__VTABLE_JIGS
 u32 YS__OBJ__VTABLE_JIGSAWPIECE__leave_req(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
     r16 = r4;
-    r15 = *(u32*)((u32)r4 + (s32)(2548));
+    r15 = ((YsJigsawPiece1d9*)r4)->effect;
     r4 = r15;
     if (r15 != 0u) {
         r2 = ((u32(*)(u32))func_001dc920)(r4);
-        *(u32*)((u32)r16 + (s32)(2548)) = 0u;
+        ((YsJigsawPiece1d9*)r16)->effect = 0u;
     }
     r4 = r16;
     return ((u32(*)(u32))YS__OBJ___OVR_leave_req)(r4);
@@ -967,6 +972,7 @@ s32 YS__ZONE_CYLINDER__is_in(u8* o, const Vec4* in) asm("YS__ZONE_CYLINDER__is_i
 
 // transforms a point into the volume's space and tests it against the ellipse/height bounds
 s32 YS__ZONE_CYLINDER__is_in(u8* o, const Vec4* in) {
+    YsZoneCylinder1d9* c = (YsZoneCylinder1d9*)o;
     Vec4 v;
     Vec4 t;
     f32 one;
@@ -974,13 +980,13 @@ s32 YS__ZONE_CYLINDER__is_in(u8* o, const Vec4* in) {
     v = *in;
     one = 1.0f;
     v.w = one;
-    vu_mulmv(&t, o + 16, &v);
+    vu_mulmv(&t, c->matrix, &v);
     v = t;
     r = 0;
-    if (!(v.y < -*(f32*)(o + 84)) && !(*(f32*)(o + 84) < v.y)) {
+    if (!(v.y < -c->ey) && !(c->ey < v.y)) {
         r = 1;
-        v.x = v.x / *(f32*)(o + 80);
-        v.z = v.z / *(f32*)(o + 88);
+        v.x = v.x / c->ex;
+        v.z = v.z / c->ez;
         if (!(v.x * v.x + v.z * v.z <= one)) r = 0;
     }
     return r;
@@ -1232,8 +1238,9 @@ void func_001db850(u8* p) asm("func_001db850");
 // Fill the index table with 0..n-1 and reset the count.
 void func_001db850(u8* p) {
     s32 i;
-    for (i = 0; i < *(s32*)(p + 24); i++) ((s32*)*(u32*)(p + 16))[i] = i;
-    *(s32*)(p + 8) = *(s32*)(p + 24);
+    IndexPool1d9* q = (IndexPool1d9*)p;
+    for (i = 0; i < q->capacity; i++) q->indices[i] = i;
+    q->count = q->capacity;
 }
 }  // namespace n001db850
 
@@ -1282,10 +1289,11 @@ void ctarget_001db8f8(u8* p, u32 a, u32 b, u32 c) asm("_Z16ctarget_001db8f8jjjj"
 // 0x001d9228: definition moved into src/anon/unit_001d7458.cpp
 
 void ctarget_001db8f8(u8* p, u32 a, u32 b, u32 c) {
+    YsCrowdObj1d9* o = (YsCrowdObj1d9*)p;
     func_001c23a8(p, a, b, 0, 0, 96, c);
-    *(u32*)(p + 1416) |= 0x10000000;
-    *(u32*)(p + 2552) = 0;
-    *(void**)p = D_00352a78;
+    o->flags_588 |= 0x10000000;
+    o->child_count = 0;
+    o->vtbl = D_00352a78;
 }
 }  // namespace n001db8f8
 
@@ -1300,10 +1308,11 @@ void YS__CROWDOBJ__CROWDOBJ(u8* p, u32 a, u32 b, u32 c) asm("YS__CROWDOBJ__CROWD
 // 0x001d4ef0: definition moved into src/anon/unit_001d3c08.cpp
 
 void YS__CROWDOBJ__CROWDOBJ(u8* p, u32 a, u32 b, u32 c) {
+    YsCrowdObj1d9* o = (YsCrowdObj1d9*)p;
     func_001c23a8(p, a, b, 0, 0, 96, c);
-    *(u32*)(p + 0x9f8) = 0;
-    *(u32*)(p + 0x588) |= 0x10000000;
-    *(void**)p = D_00352a78;
+    o->child_count = 0;
+    o->flags_588 |= 0x10000000;
+    o->vtbl = D_00352a78;
 }
 }  // namespace n001db950
 
@@ -1315,7 +1324,7 @@ u32 YS__CROWDOBJ__Search(u32, u32, u32) asm("YS__CROWDOBJ__Search");
 u32 func_001050d8(u32) asm("func_001050d8");
 void YS__CROWDOBJ__CROWDOBJ(u32, u32, u32, u32) asm("YS__CROWDOBJ__CROWDOBJ");
 static inline u32 w41Create(u32 a, u32 b, u32 c) {
-    u32 p = func_001050d8(2560);
+    u32 p = func_001050d8(sizeof(YsCrowdObj1d9));
     YS__CROWDOBJ__CROWDOBJ(p, a, b, c);
     return p;
 }
@@ -1340,8 +1349,8 @@ u8* YS__CROWDOBJ__Search(u32 id) asm("YS__CROWDOBJ__Search");
 u8* YS__CROWDOBJ__Search(u32 id) {
     u8* v = 0;
     while ((v = YS__OBJ__Each(v)) != 0) {
-        if (!(*(u32*)(v + 1416) & 0x10000000)) continue;
-        if (*(u32*)(v + 8) == id) return v;
+        if (!(((YsCrowdObj1d9*)v)->flags_588 & 0x10000000)) continue;
+        if (((YsCrowdObj1d9*)v)->id == id) return v;
     }
     return 0;
 }
@@ -1357,9 +1366,9 @@ void YS__CROWDOBJ__inc_child(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__CROWDO
 
 void YS__CROWDOBJ__inc_child(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    r15 = *(u32*)((u32)r4 + (s32)(2552));
+    r15 = ((YsCrowdObj1d9*)r4)->child_count;
     r15 = (u32)((s32)r15 + (1));
-    *(u32*)((u32)r4 + (s32)(2552)) = r15;
+    ((YsCrowdObj1d9*)r4)->child_count = r15;
 }
 }  // namespace n001dba88
 
@@ -1369,9 +1378,10 @@ typedef void (*VFn)(void*);
 /*TARGET 001dba98*/
 void YS__CROWDOBJ__dec_child(u8* p) asm("YS__CROWDOBJ__dec_child");
 void YS__CROWDOBJ__dec_child(u8* p) {
-    s32 n = *(s32*)(p + 2552) - 1;
-    *(s32*)(p + 2552) = n;
-    if (n == 0) (*(VFn*)((*(u8**)p) + 32))(p);
+    YsCrowdObj1d9* o = (YsCrowdObj1d9*)p;
+    s32 n = o->child_count - 1;
+    o->child_count = n;
+    if (n == 0) (*(VFn*)(o->vtbl + 32))(p);
 }
 }  // namespace n001dba98
 
@@ -1430,8 +1440,8 @@ void wtarget_001dbb98(u32, u32, u32, u32) {}
 namespace n001dbba0 {
 u32 func_001dbb98(u32, u32, u32, u32) asm("_Z13func_001dbb98jjjj");
 /*TARGET 001dbba0*/
-u32 func_001dbba0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001dbba0jjjj");
-u32 func_001dbba0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 unit_001d9d00__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_001d9d00__static_initjjjj");
+u32 unit_001d9d00__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001dbb98(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001dbba0

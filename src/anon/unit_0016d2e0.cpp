@@ -1174,8 +1174,8 @@ void func_0016e8b0(void) {}
 // 0016e8b8 (from anon/tiny_wrappers_more.cpp)
 namespace n0016e8b8 {
 u32 func_0016e858(u32, u32, u32, u32) asm("_Z16wtarget_0016e858jjjj");
-u32 func_0016e8b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0016e8b8");
-u32 func_0016e8b8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__static_init");
+u32 YS__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_0016e858(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n0016e8b8

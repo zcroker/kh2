@@ -3,7 +3,7 @@
 extern "C" {
 
 extern void* func_001b8680(u32, const void*);
-extern void func_002edf68(void*);
+extern void menu__Widget__Widget_2(void*);
 extern void func_002c20f8(f32*);
 extern void func_002c2168(f32*);
 extern const char D_002be408[];

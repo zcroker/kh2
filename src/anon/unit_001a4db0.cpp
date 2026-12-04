@@ -465,8 +465,8 @@ void wtarget_001a5b08(u32 a, u32 b, u32, u32) { if (b == 0xffff && a == 1) D_01c
 // 001a5b38 (from anon/tiny_wrappers_more.cpp)
 namespace n001a5b38 {
 u32 func_001a5b08(u32, u32, u32, u32) asm("_Z16wtarget_001a5b08jjjj");
-u32 func_001a5b38(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a5b38");
-u32 func_001a5b38(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE__static_init");
+u32 YS__PRIZE__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_001a5b08(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001a5b38

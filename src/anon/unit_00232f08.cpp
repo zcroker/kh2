@@ -92,8 +92,8 @@ extern const u32 R_00371380[2] asm("D_00371380") __attribute__((aligned(4))) = {
 namespace n002330b0 {
 void func_00226030(void*) asm("_Z13func_00226030Pv");
 /*TARGET 002330b0*/
-void func_002330b0(BD_VALUE* bd) asm("_Z13func_002330b0P8BD_VALUE");
-void func_002330b0(BD_VALUE* bd) { func_00226030(bd); }
+void sa__EVENT__motionCallback(BD_VALUE* bd) asm("_Z25sa__EVENT__motionCallbackP8BD_VALUE");
+void sa__EVENT__motionCallback(BD_VALUE* bd) { func_00226030(bd); }
 }  // namespace n002330b0
 
 // 002330c8 (was src/anon/batch_w86.cpp)
@@ -145,7 +145,7 @@ char* func_0022f4f0(s32) asm("func_0022f4f0");
 char* strcpy(char*, const char*) asm("strcpy");
 char* sa__EVENT__getMotionFileName(char*, char*) asm("sa__EVENT__getMotionFileName");
 s32 readBuffAlloc_w8010(char*, Wk*, s32) asm("_ZN2sa5EVENT13readBuffAllocEPcPNS_7READ_WKENS_11EVENT_ALLOC10ALLOC_TYPEE");
-void func_002330b0() asm("func_002330b0");
+void sa__EVENT__motionCallback() asm("sa__EVENT__motionCallback");
 void YS__FILE__ReadBarBack(char*, s32, void (*)(), Wk*) asm("YS__FILE__ReadBarBack");
 /*TARGET 002331a0*/
 void sa__EVENT__motion_read_set(char* name, s32 type, s32 id, s32 d, s32 flag) asm("sa__EVENT__motion_read_set");
@@ -163,7 +163,7 @@ void sa__EVENT__motion_read_set(char* name, s32 type, s32 id, s32 d, s32 flag) {
     char* p = sa__EVENT__getMotionFileName(name, s);
     s32 r = readBuffAlloc_w8010(p, w, type);
     w->f = r;
-    YS__FILE__ReadBarBack(p, r, func_002330b0, w);
+    YS__FILE__ReadBarBack(p, r, sa__EVENT__motionCallback, w);
 }
 }  // namespace n002331a0
 

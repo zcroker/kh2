@@ -126,7 +126,7 @@ void free(void*);
 // Is `id` in the -1-terminated id table?
 // 00103428: moved to src/common/unit_001031b0.cpp
 
-void func_00111060(u8* p, void* v);  // 0x00111060: definition moved into src/anon/unit_00110b00.cpp
+void kn__Friend__warpCntrl(u8* p, void* v);  // 0x00111060: definition moved into src/anon/unit_00110b00.cpp
 
 // 8-byte constant (a member-function pointer) passed by value.
 struct Pmf8 { u64 v; } __attribute__((packed));

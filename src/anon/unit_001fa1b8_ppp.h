@@ -61,7 +61,7 @@ struct PppWorkLnsLp {
     f32 field_a8;          // 0xa8
 };
 
-// Parameter of the Arnd / Crn / Fls set functions (func_001fa7b0, func_001fa950, func_001fab48, func_001facf8).
+// Parameter of the Arnd / Crn / Fls set functions (func_001fa7b0, pppKeLnsClm, func_001fab48, func_001facf8).
 struct PppPrmLnsShp {
     s32 id;                // 0x00
     u32 shp;               // 0x04 shape index into (D_01d9e6e4 + 0x14) (8 bytes each), 0xffff = none
@@ -81,7 +81,7 @@ struct PppWorkLnsShp {
     u8 field_a;            // 0x0a cleared when the shape changes
 };
 
-// Work area of func_001fa950 (obj + off[0] + 0xa0).
+// Work area of pppKeLnsClm (obj + off[0] + 0xa0).
 struct PppWorkLnsShp2 {
     u32 link;              // 0x00
     u32 shp;               // 0x04

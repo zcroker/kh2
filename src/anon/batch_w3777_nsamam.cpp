@@ -13,7 +13,7 @@ void YS__OBJ__is_valid(s32);
 void func_0016ace0(s32, V4*);
 void func_0016aeb8(s32, f32);
 s32 func_002302c0(f32, s32, V4*, S2*);
-f32 func_00230f10(f32, void*, u32, s32);
+f32 sa__EVENT__calcValue_2(f32, void*, u32, s32);
 }
 
 // Updates the 64 clip players: drops finished ones, samples active ones at the current time and applies the pose.

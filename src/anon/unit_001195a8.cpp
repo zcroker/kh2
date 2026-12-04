@@ -208,10 +208,10 @@ u32 func_00119b10(u32, u32, u32, u32) asm("_Z13func_00119b10jjjj");
 /*TARGET 00119bb8*/
 // 00109670: moved to src/anon/unit_001085a8.cpp
 
-u32 func_00119bb8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00119bb8jjjj");
+u32 kn__Stitch__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23kn__Stitch__static_initjjjj");
 // 00109670: moved to src/anon/unit_001085a8.cpp
 
-u32 func_00119bb8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn__Stitch__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00119b10(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n00119bb8

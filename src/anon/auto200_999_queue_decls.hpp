@@ -128,7 +128,7 @@ void ryj__PAX__Init(u32, u32, u32);
 
 void ryj__SHAKE__Init(void);
 
-void func_00149c40(u64);
+void dk__Area__initMap(u64);
 
 void YS__AreaStart(void);
 

@@ -1040,8 +1040,8 @@ namespace n002edf68 {
 extern u8 D_003637e0 asm("D_003637e0");
 struct C4 { u8 r, g, b, a; };
 struct O2ed { void* vt; u32 a, b, c, d, e; C4 col; u32 f; };
-void func_002edf68(O2ed* o) asm("_Z13func_002edf68j");
-void func_002edf68(O2ed* o) {
+void menu__Widget__Widget_2(O2ed* o) asm("_Z22menu__Widget__Widget_2j");
+void menu__Widget__Widget_2(O2ed* o) {
     o->a = 0;
     o->c = 0;
     o->vt = &D_003637e0;
@@ -1403,7 +1403,7 @@ u32 func_002ee540(u32, u32, u32, u32) asm("_Z13func_002ee540jjjj");
 
 // 002ecd58: moved to src/anon/unit_002ec5f8.cpp
 
-u32 func_002ee568(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002ee568jjjj");
+u32 unit_002ecdb0__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_002ecdb0__static_initjjjj");
 // 002ead78: moved to src/anon/unit_002eaa68.cpp
 
 // 002eaf18: _GLOBAL__I_ stub, now made by gcc in src/anon/unit_002eae08.cpp
@@ -1418,7 +1418,7 @@ u32 func_002ee568(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002ee568jjjj");
 
 // 002ecd58: moved to src/anon/unit_002ec5f8.cpp
 
-u32 func_002ee568(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 unit_002ecdb0__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_002ee540(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n002ee568

@@ -449,8 +449,8 @@ void wtarget_00194710(u32 a, u32 b, u32, u32) {
 // ---- 00194750 from src/anon/tiny_wrappers_more.cpp
 namespace n00194750 {
 u32 func_00194710(u32, u32, u32, u32) asm("_Z16wtarget_00194710jjjj");
-u32 func_00194750(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00194750jjjj");
-u32 func_00194750(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__OBJ__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__OBJ__static_initjjjj");
+u32 YS__OBJ__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00194710(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n00194750

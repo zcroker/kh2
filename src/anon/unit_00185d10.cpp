@@ -1213,7 +1213,7 @@ struct W1825Obj {
 };
 
 struct W1825Oth { u8 pad0[16]; W1825Obj* owner; u8 pad1[37 - 20]; u8 b37; u8 b38; };
-s32 func_0018cae0(W1825Oth*) asm("func_0018cae0");
+s32 YS__DAMAGE__is_killboss(W1825Oth*) asm("YS__DAMAGE__is_killboss");
 s32 YS__BTLOBJ___OVR_is_withstand(W1825Obj* o, W1825Oth* p) asm("YS__BTLOBJ___OVR_is_withstand");
 }
 #define W1825QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
@@ -1264,11 +1264,11 @@ s32 YS__BTLOBJ___OVR_is_withstand(W1825Obj* o, W1825Oth* p)
     if (m & 0x200) return 1;
     if (m & 0x400) {
         if ((m & 0x80000) || !p->b37) {
-            if (!func_0018cae0(p)) return 1;
+            if (!YS__DAMAGE__is_killboss(p)) return 1;
         }
     }
     if ((o->fl() & 0x800) || p->b37) {
-        if (!func_0018cae0(p) && !(p->owner->f1416 & 0x80)) return 1;
+        if (!YS__DAMAGE__is_killboss(p) && !(p->owner->f1416 & 0x80)) return 1;
     }
     if (!(o->f1416 & 0x80)) return 0;
     if ((o->f352 & 0x4000) && !p->b38) return 1;

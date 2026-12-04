@@ -50,6 +50,6 @@ inline static bool W1688_busy(void **o)
   return (*((s32 *) (((u8 *) o) + 0x70))) != 3;
 }
 
-void func_0022d9b0(WinReq *req, u32 task);  // 0x0022d9b0: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task);  // 0x0022d9b0: definition moved into src/anon/unit_0022d358.cpp
 
 }

@@ -65,8 +65,8 @@ extern s32 D_00341780;
 extern Ent D_003a9050[];
 s32 func_001917c0(void);
 s32 kn__Friend__searchWarpPoint(Obj*);
-void func_00111060(Obj*, Ent*);
-void func_001110e8(Obj* o);  // 0x001110e8: definition moved into src/anon/unit_00110b00.cpp
+void kn__Friend__warpCntrl(Obj*, Ent*);
+void kn__Friend__warpCntrl_2(Obj* o);  // 0x001110e8: definition moved into src/anon/unit_00110b00.cpp
 }
 }
 

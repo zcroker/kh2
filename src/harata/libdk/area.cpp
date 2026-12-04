@@ -14,7 +14,7 @@ void dk__ObjEntry__setup(u32);
 u32 func_001050c8(void);
 void dk__Map__create(dk::MapFile*, u32, u32, u32);
 void func_0013dd28(void);
-void func_0013a6f8(void);
+void dk__Field2DD__initArea(void);
 void func_00103bb0(s32);
 void dk__Obj2D__init(u32);
 void func_00153c60(void);
@@ -77,7 +77,7 @@ void Area::init(void) {
 }
 
 void Area::start(void) {
-    func_0013a6f8();
+    dk__Field2DD__initArea();
     func_00103bb0(-1);
     dk__Obj2D__init(func_001050c8());
     D_0034b278 = func_001050c8();

@@ -11,7 +11,7 @@ struct Hold { u32 pad[5]; Obj* o; };
 extern "C" {
 // externs
 void* func_001b8680(u32, void*);
-void func_002edf68(void*);
+void menu__Widget__Widget_2(void*);
 void func_002c20f8(void*);
 void func_002c2168(void*);
 extern char D_002be408[];

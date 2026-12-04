@@ -181,6 +181,6 @@ void field_static_init_destruct(u32 a, u32 b, u32, u32) {
 
 // 0x102cf0: its _GLOBAL__I_ stub.
 u32 func_00102c90_u(u32, u32, u32, u32) asm("_Z26field_static_init_destructjjjj");
-extern "C" u32 func_00102cf0(u32 a0, u32 a1, u32 a2, u32 a3) {
+extern "C" u32 FIELD__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00102c90_u(0x00000001u, 0x0000ffffu, a2, a3);
 }
