@@ -15,6 +15,7 @@
 #include "../yasui/libys/progress.hpp"
 #include "../tozawa/menu_sound.hpp"
 #include "../global/misc.hpp"
+#include "./unit_0031f2f8_structs.hpp"
 
 
 // 0031f2f8 (gap; copy of 0x002cff98, was src/anon/unit_002cf260.cpp)
@@ -35,9 +36,9 @@ u8 func_0031f2f8(u8* o) asm("func_0031f2f8");
 // 0x002beea8: definition moved into src/anon/unit_002bebd0.cpp
 
 u8 func_0031f2f8(u8* o) {
-    *(u8**)o = D_0034ee08;
-    YS__OBJ_ATTACK__clear(o + 2568);  // array8_free_slots
-    func_001c0248(o + 2640);
+    *(u8**)&((SeOwner*)o)->vt = D_0034ee08;
+    YS__OBJ_ATTACK__clear(o + offsetof(SeOwner, attack_slots));  // array8_free_slots
+    func_001c0248(o + offsetof(SeOwner, field_a50));
     return func_00319fb0(o);  // big_obj_dtor
 }
 }  // namespace n0031f2f8
@@ -55,9 +56,9 @@ void func_00319fb0(void*) asm("func_00319fb0");
 /*TARGET 0031f340*/
 void func_0031f340(u8* p) asm("func_0031f340");
 void func_0031f340(u8* p) {
-    *(void**)p = &D_0034ee08;
-    YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
-    func_001c0248(p + 2640);
+    *(void**)&((SeOwner*)p)->vt = &D_0034ee08;
+    YS__OBJ_ATTACK__clear(p + offsetof(SeOwner, attack_slots));  // array8_free_slots
+    func_001c0248(p + offsetof(SeOwner, field_a50));
     func_00319fb0(p);  // big_obj_dtor
     func_00105110(p);
 }
@@ -69,11 +70,11 @@ namespace n0031f388 {
 void func_0031f388(u32 self) asm("_Z13func_0031f388j");
 void func_0031f388(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_003503e0();
+    ((SeOwner*)s18)->vt = addr_D_003503e0();
 
-    if (s18 != (u32)-2524) {
-        u32 s16 = s18 + 2548;
-        u32 s17 = s18 + 2524;
+    if (s18 != (u32)-offsetof(SeOwner, se_nodes)) {
+        u32 s16 = s18 + offsetof(SeOwner, se_nodes[2]);
+        u32 s17 = s18 + offsetof(SeOwner, se_nodes);
         do {
             if (s17 == s16) {
                 break;
@@ -83,8 +84,8 @@ void func_0031f388(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s18 + 2492) = addr_D_00350e48();
-    YS__VOICE__dtor_base(s18 + 2492);
+    ((SeOwner*)s18)->voice_vt = addr_D_00350e48();
+    YS__VOICE__dtor_base(s18 + offsetof(SeOwner, voice_vt));
     func_0016a358(s18);
     u32 t = s18;
     (void)t;
@@ -97,11 +98,11 @@ namespace n0031f408 {
 void func_0031f408(u32 self) asm("_Z13func_0031f408j");
 void func_0031f408(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_003503e0();
+    ((SeOwner*)s18)->vt = addr_D_003503e0();
 
-    if (s18 != (u32)-2524) {
-        u32 s16 = s18 + 2548;
-        u32 s17 = s18 + 2524;
+    if (s18 != (u32)-offsetof(SeOwner, se_nodes)) {
+        u32 s16 = s18 + offsetof(SeOwner, se_nodes[2]);
+        u32 s17 = s18 + offsetof(SeOwner, se_nodes);
         do {
             if (s17 == s16) {
                 break;
@@ -111,8 +112,8 @@ void func_0031f408(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s18 + 2492) = addr_D_00350e48();
-    YS__VOICE__dtor_base(s18 + 2492);
+    ((SeOwner*)s18)->voice_vt = addr_D_00350e48();
+    YS__VOICE__dtor_base(s18 + offsetof(SeOwner, voice_vt));
     func_0016a358(s18);
     u32 t = s18;
     (void)t;
@@ -169,22 +170,22 @@ void func_0031f4f0(u8* p) asm("func_0031f4f0");
 void func_0031f4f0(u8* p)
 {
     NoTail g;
-    *(void**)p = D_00350bb0;
-    if (p != (u8*)-1544) {
-        u8* q = p + 2920;
-        u8* a = p + 1544;
+    *(void**)&((Win590*)p)->vt = D_00350bb0;
+    if (p != (u8*)-offsetof(Win590, items)) {
+        u8* q = p + sizeof(Win590);
+        u8* a = p + offsetof(Win590, items);
     loop:
         if (a == q) goto done;
-        q -= 344;
+        q -= sizeof(((Win590*)0)->items[0]);
         (**(VFn**)q)(q);
         goto loop;
     }
 done:
-    func_00239870(p + 1200);
-    func_00239870(p + 848);
-    func_00239870(p + 484);
-    *(void**)(p + 132) = D_0034e8a8;
-    YI__SEQUENCE__dtor_base(p + 132);  // set_vtbl_36eb28_then_call
+    func_00239870(((Win590*)p)->m4b0);
+    func_00239870(((Win590*)p)->m350);
+    func_00239870(((Win590*)p)->m1e4);
+    *(void**)&((Win590*)p)->seq_vt = D_0034e8a8;
+    YI__SEQUENCE__dtor_base(p + offsetof(Win590, seq_vt));  // set_vtbl_36eb28_then_call
     YS__WINDOW__dtor_base(p);
 }
 }  // namespace n0031f4f0
@@ -205,20 +206,20 @@ void YS__WINDOW_BALLOON__dtor_delete(u8* o) asm("YS__WINDOW_BALLOON__dtor_delete
 // 0031f590: destructor (four 344-byte members with virtual destructors)
 void YS__WINDOW_BALLOON__dtor_delete(u8* o)
 {
-    *(u8**)o = D_00350bb0;
-    if (o + 1544) {
-        u8* p = o + 2920;
+    *(u8**)&((Win590*)o)->vt = D_00350bb0;
+    if (o + offsetof(Win590, items)) {
+        u8* p = o + sizeof(Win590);
         for (;;) {
-            if (o + 1544 == p) break;
-            p -= 344;
+            if (o + offsetof(Win590, items) == p) break;
+            p -= sizeof(((Win590*)0)->items[0]);
             (**(VFn**)p)(p);
         }
     }
-    func_00239870(o + 1200);
-    func_00239870(o + 848);
-    func_00239870(o + 484);
-    *(u8**)(o + 132) = D_0034e8a8;
-    YI__SEQUENCE__dtor_base(o + 132);  // set_vtbl_36eb28_then_call
+    func_00239870(((Win590*)o)->m4b0);
+    func_00239870(((Win590*)o)->m350);
+    func_00239870(((Win590*)o)->m1e4);
+    *(u8**)&((Win590*)o)->seq_vt = D_0034e8a8;
+    YI__SEQUENCE__dtor_base(o + offsetof(Win590, seq_vt));  // set_vtbl_36eb28_then_call
     YS__WINDOW__dtor_base(o);
     func_00105110(o);
 }
@@ -239,22 +240,22 @@ void func_0031f638(u8* p) asm("func_0031f638");
 void func_0031f638(u8* p)
 {
     NoTail g;
-    *(void**)p = D_00350bb0;
-    if (p != (u8*)-1544) {
-        u8* q = p + 2920;
-        u8* a = p + 1544;
+    *(void**)&((Win590*)p)->vt = D_00350bb0;
+    if (p != (u8*)-offsetof(Win590, items)) {
+        u8* q = p + sizeof(Win590);
+        u8* a = p + offsetof(Win590, items);
     loop:
         if (a == q) goto done;
-        q -= 344;
+        q -= sizeof(((Win590*)0)->items[0]);
         (**(VFn**)q)(q);
         goto loop;
     }
 done:
-    func_00239870(p + 1200);
-    func_00239870(p + 848);
-    func_00239870(p + 484);
-    *(void**)(p + 132) = D_0034e8a8;
-    YI__SEQUENCE__dtor_base(p + 132);  // set_vtbl_36eb28_then_call
+    func_00239870(((Win590*)p)->m4b0);
+    func_00239870(((Win590*)p)->m350);
+    func_00239870(((Win590*)p)->m1e4);
+    *(void**)&((Win590*)p)->seq_vt = D_0034e8a8;
+    YI__SEQUENCE__dtor_base(p + offsetof(Win590, seq_vt));  // set_vtbl_36eb28_then_call
     YS__WINDOW__dtor_base(p);
 }
 }  // namespace n0031f638
@@ -275,22 +276,22 @@ void func_00105110(void*) asm("func_00105110");
 /*TARGET 0031f6d8*/
 void YS__WINDOW_TALK__dtor_delete(u8* o) asm("YS__WINDOW_TALK__dtor_delete");
 void YS__WINDOW_TALK__dtor_delete(u8* o) {
-    *(u32*)o = (u32)&D_00350bb0;
-    if (o + 1544) {
-        u8* p = o + 2920;
-        u8* end = o + 1544;
+    ((Win590*)o)->vt = (u32)&D_00350bb0;
+    if (o + offsetof(Win590, items)) {
+        u8* p = o + sizeof(Win590);
+        u8* end = o + offsetof(Win590, items);
     loop:
         if (end == p) goto done;
-        p -= 344;
+        p -= sizeof(((Win590*)0)->items[0]);
         ((VF*)*(void**)p)[0](p);
         goto loop;
     }
 done:
-    func_00239870(o + 1200);
-    func_00239870(o + 848);
-    func_00239870(o + 484);
-    *(void**)(o + 132) = &D_0034e8a8;
-    YI__SEQUENCE__dtor_base(o + 132);  // set_vtbl_36eb28_then_call
+    func_00239870(((Win590*)o)->m4b0);
+    func_00239870(((Win590*)o)->m350);
+    func_00239870(((Win590*)o)->m1e4);
+    *(void**)&((Win590*)o)->seq_vt = &D_0034e8a8;
+    YI__SEQUENCE__dtor_base(o + offsetof(Win590, seq_vt));  // set_vtbl_36eb28_then_call
     YS__WINDOW__dtor_base(o);
     func_00105110(o);
 }
@@ -311,22 +312,22 @@ void func_0031f780(u8* p) asm("func_0031f780");
 void func_0031f780(u8* p)
 {
     NoTail g;
-    *(void**)p = D_00350bb0;
-    if (p != (u8*)-1544) {
-        u8* q = p + 2920;
-        u8* a = p + 1544;
+    *(void**)&((Win590*)p)->vt = D_00350bb0;
+    if (p != (u8*)-offsetof(Win590, items)) {
+        u8* q = p + sizeof(Win590);
+        u8* a = p + offsetof(Win590, items);
     loop:
         if (a == q) goto done;
-        q -= 344;
+        q -= sizeof(((Win590*)0)->items[0]);
         (**(VFn**)q)(q);
         goto loop;
     }
 done:
-    func_00239870(p + 1200);
-    func_00239870(p + 848);
-    func_00239870(p + 484);
-    *(void**)(p + 132) = D_0034e8a8;
-    YI__SEQUENCE__dtor_base(p + 132);  // set_vtbl_36eb28_then_call
+    func_00239870(((Win590*)p)->m4b0);
+    func_00239870(((Win590*)p)->m350);
+    func_00239870(((Win590*)p)->m1e4);
+    *(void**)&((Win590*)p)->seq_vt = D_0034e8a8;
+    YI__SEQUENCE__dtor_base(p + offsetof(Win590, seq_vt));  // set_vtbl_36eb28_then_call
     YS__WINDOW__dtor_base(p);
 }
 }  // namespace n0031f780
@@ -346,22 +347,22 @@ void func_00105110(u8*) asm("func_00105110");
 void YS__WINDOW_CHECK__dtor_delete(u8* p) asm("YS__WINDOW_CHECK__dtor_delete");
 void YS__WINDOW_CHECK__dtor_delete(u8* p)
 {
-    *(void**)p = D_00350bb0;
-    if (p != (u8*)-1544) {
-        u8* q = p + 2920;
-        u8* a = p + 1544;
+    *(void**)&((Win590*)p)->vt = D_00350bb0;
+    if (p != (u8*)-offsetof(Win590, items)) {
+        u8* q = p + sizeof(Win590);
+        u8* a = p + offsetof(Win590, items);
     loop1544:
         if (a == q) goto done1544;
-        q -= 344;
+        q -= sizeof(((Win590*)0)->items[0]);
         (**(VFn**)q)(q);
         goto loop1544;
     }
 done1544:
-    func_00239870(p + 1200);
-    func_00239870(p + 848);
-    func_00239870(p + 484);
-    *(void**)(p + 132) = D_0034e8a8;
-    YI__SEQUENCE__dtor_base(p + 132);  // set_vtbl_36eb28_then_call
+    func_00239870(((Win590*)p)->m4b0);
+    func_00239870(((Win590*)p)->m350);
+    func_00239870(((Win590*)p)->m1e4);
+    *(void**)&((Win590*)p)->seq_vt = D_0034e8a8;
+    YI__SEQUENCE__dtor_base(p + offsetof(Win590, seq_vt));  // set_vtbl_36eb28_then_call
     YS__WINDOW__dtor_base(p);
     func_00105110(p);
 }
@@ -371,7 +372,7 @@ done1544:
 namespace n0031f8c8 {
 /*TARGET 0031f8c8*/
 void func_0031f8c8(u8* p) asm("func_0031f8c8");
-void func_0031f8c8(u8* p) { *(u32*)(p + 112) = 3; }
+void func_0031f8c8(u8* p) { ((Word70Obj*)p)->field_70 = 3; }
 }  // namespace n0031f8c8
 
 // 0031f8d8 (gap; copy of 0x00105a10, was src/common/unit_0031f8d8.cpp)
@@ -480,7 +481,7 @@ typedef void (*VFn)(void*);
 /*TARGET 0031f940*/
 void YS__WINDOW_OBJ2D__draw(u8* p) asm("YS__WINDOW_OBJ2D__draw");
 void YS__WINDOW_OBJ2D__draw(u8* p) {
-    void* o = *(void**)(p + 24);
+    void* o = *(void**)&((WinObj2d*)p)->child;
     (*(VFn*)((*(u8**)o) + 16))(o);
 }
 }  // namespace n0031f940
@@ -493,7 +494,7 @@ void YS__WINDOW_OBJ2D__dtor(u32 self) {
     *(u32*)self = addr_D_00350c30();
     u32 s16 = self;
 
-    u32 p = *(u32*)(self + 24);
+    u32 p = ((WinObj2d*)self)->child;
     if (p != 0) {
         Fn_0031f968 fn = (Fn_0031f968)*(u32*)(*(u32*)p + 8);
         fn(p);
@@ -511,7 +512,7 @@ void YS__WINDOW_OBJ2D__dtor_delete(u32 self) {
     *(u32*)self = addr_D_00350c30();
     u32 s16 = self;
 
-    u32 p = *(u32*)(self + 24);
+    u32 p = ((WinObj2d*)self)->child;
     if (p != 0) {
         Fn_0031f9c0 fn = (Fn_0031f9c0)*(u32*)(*(u32*)p + 8);
         fn(p);
@@ -538,22 +539,22 @@ void func_0031fa18(u8* p) asm("func_0031fa18");
 // same shape as 0031f820
 void func_0031fa18(u8* p)
 {
-    *(void**)p = D_00350bb0;
-    if (p != (u8*)-1544) {
-        u8* q = p + 2920;
-        u8* a = p + 1544;
+    *(void**)&((Win590*)p)->vt = D_00350bb0;
+    if (p != (u8*)-offsetof(Win590, items)) {
+        u8* q = p + sizeof(Win590);
+        u8* a = p + offsetof(Win590, items);
     loop:
         if (a == q) goto done;
-        q -= 344;
+        q -= sizeof(((Win590*)0)->items[0]);
         (**(VFn**)q)(q);
         goto loop;
     }
 done:
-    func_00239870(p + 1200);
-    func_00239870(p + 848);
-    func_00239870(p + 484);
-    *(void**)(p + 132) = D_0034e8a8;
-    YI__SEQUENCE__dtor_base(p + 132);  // set_vtbl_36eb28_then_call
+    func_00239870(((Win590*)p)->m4b0);
+    func_00239870(((Win590*)p)->m350);
+    func_00239870(((Win590*)p)->m1e4);
+    *(void**)&((Win590*)p)->seq_vt = D_0034e8a8;
+    YI__SEQUENCE__dtor_base(p + offsetof(Win590, seq_vt));  // set_vtbl_36eb28_then_call
     YS__WINDOW__dtor_base(p);
     func_00105110(p);
 }
@@ -574,22 +575,22 @@ void func_0031fac0(u8* p) asm("func_0031fac0");
 void func_0031fac0(u8* p)
 {
     NoTail g;
-    *(void**)p = D_00350bb0;
-    if (p != (u8*)-1544) {
-        u8* q = p + 2920;
-        u8* a = p + 1544;
+    *(void**)&((Win590*)p)->vt = D_00350bb0;
+    if (p != (u8*)-offsetof(Win590, items)) {
+        u8* q = p + sizeof(Win590);
+        u8* a = p + offsetof(Win590, items);
     loop:
         if (a == q) goto done;
-        q -= 344;
+        q -= sizeof(((Win590*)0)->items[0]);
         (**(VFn**)q)(q);
         goto loop;
     }
 done:
-    func_00239870(p + 1200);
-    func_00239870(p + 848);
-    func_00239870(p + 484);
-    *(void**)(p + 132) = D_0034e8a8;
-    YI__SEQUENCE__dtor_base(p + 132);  // set_vtbl_36eb28_then_call
+    func_00239870(((Win590*)p)->m4b0);
+    func_00239870(((Win590*)p)->m350);
+    func_00239870(((Win590*)p)->m1e4);
+    *(void**)&((Win590*)p)->seq_vt = D_0034e8a8;
+    YI__SEQUENCE__dtor_base(p + offsetof(Win590, seq_vt));  // set_vtbl_36eb28_then_call
     YS__WINDOW__dtor_base(p);
 }
 }  // namespace n0031fac0
@@ -600,7 +601,7 @@ u32 func_001abd10(u32, u32, u32, u32) asm("_Z13func_001abd10jjjj");
 /*TARGET 0031fb60*/
 u32 YS__WINDOW_BASE__set_select(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YS__WINDOW_BASE__set_selectjjjj");
 u32 YS__WINDOW_BASE__set_select(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001abd10(((u32)(a0) + 828u), a1, a2, a3);
+    return func_001abd10((a0 + offsetof(WinBaseMembers, select)), a1, a2, a3);
 }
 }  // namespace n0031fb60
 
@@ -610,7 +611,7 @@ u32 YS__WINDOW_BASE__set_tail(u32, u32, u32, u32) asm("_Z25YS__WINDOW_BASE__set_
 /*TARGET 0031fb78*/
 u32 func_0031fb78(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031fb78jjjj");
 u32 func_0031fb78(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__WINDOW_BASE__set_tail(((u32)(a0) + 1196u), a1, a2, a3);
+    return YS__WINDOW_BASE__set_tail((a0 + offsetof(WinBaseMembers, tail)), a1, a2, a3);
 }
 }  // namespace n0031fb78
 
@@ -630,30 +631,30 @@ void YS__WINDOW__dtor_base(void*) asm("YS__WINDOW__dtor_base");
 void func_0031fb90(u8* p) asm("func_0031fb90");
 // Deleting destructor.
 void func_0031fb90(u8* p) {
-    *(u32*)p = (u32)D_00350ab0;
-    if (p + 3280) {
-        E344* e = (E344*)(p + 4656);
+    ((Win590*)p)->vt = (u32)D_00350ab0;
+    if (p + offsetof(Win398Inner, items2)) {
+        E344* e = (E344*)(p + sizeof(Win398Inner));
         for (;;) {
-            if ((E344*)(p + 3280) == e) break;
+            if ((E344*)(p + offsetof(Win398Inner, items2)) == e) break;
             --e;
             e->f0();
         }
     }
-    func_00239870(p + 2936);
-    *(u32*)p = (u32)D_00350bb0;
-    if (p + 1544) {
-        E344* e = (E344*)(p + 2920);
+    func_00239870(((Win398Inner*)p)->mb78);
+    ((Win590*)p)->vt = (u32)D_00350bb0;
+    if (p + offsetof(Win590, items)) {
+        E344* e = (E344*)(p + sizeof(Win590));
         for (;;) {
-            if ((E344*)(p + 1544) == e) break;
+            if ((E344*)(p + offsetof(Win590, items)) == e) break;
             --e;
             e->f0();
         }
     }
-    func_00239870(p + 1200);
-    func_00239870(p + 848);
-    func_00239870(p + 484);
-    *(u32*)(p + 132) = (u32)D_0034e8a8;
-    YI__SEQUENCE__dtor_base(p + 132);  // set_vtbl_36eb28_then_call
+    func_00239870(((Win590*)p)->m4b0);
+    func_00239870(((Win590*)p)->m350);
+    func_00239870(((Win590*)p)->m1e4);
+    ((Win590*)p)->seq_vt = (u32)D_0034e8a8;
+    YI__SEQUENCE__dtor_base(p + offsetof(Win590, seq_vt));  // set_vtbl_36eb28_then_call
     YS__WINDOW__dtor_base(p);
     func_00105110(p);
 }
@@ -676,32 +677,32 @@ void YS__WINDOW__dtor_base(void*) asm("YS__WINDOW__dtor_base");
 void func_0031fc78(u8* p) asm("func_0031fc78");
 void func_0031fc78(u8* p) {
     NoTail nt;
-    *(void**)p = D_00350ab0;
-    if (p + 3280 != 0) {
-        E344* q = (E344*)(p + 4656);
-        E344* b = (E344*)(p + 3280);
+    *(void**)&((Win590*)p)->vt = D_00350ab0;
+    if (p + offsetof(Win398Inner, items2) != 0) {
+        E344* q = (E344*)(p + sizeof(Win398Inner));
+        E344* b = (E344*)(p + offsetof(Win398Inner, items2));
         while (1) {
             if (b == q) break;
             --q;
             q->vt[0](q);
         }
     }
-    func_00239870(p + 2936);
-    *(void**)p = D_00350bb0;
-    if (p + 1544 != 0) {
-        E344* q = (E344*)(p + 2920);
-        E344* b = (E344*)(p + 1544);
+    func_00239870(((Win398Inner*)p)->mb78);
+    *(void**)&((Win590*)p)->vt = D_00350bb0;
+    if (p + offsetof(Win590, items) != 0) {
+        E344* q = (E344*)(p + sizeof(Win590));
+        E344* b = (E344*)(p + offsetof(Win590, items));
         while (1) {
             if (b == q) break;
             --q;
             q->vt[0](q);
         }
     }
-    func_00239870(p + 1200);
-    func_00239870(p + 848);
-    func_00239870(p + 484);
-    *(void**)(p + 132) = D_0034e8a8;
-    YI__SEQUENCE__dtor_base(p + 132);  // set_vtbl_36eb28_then_call
+    func_00239870(((Win590*)p)->m4b0);
+    func_00239870(((Win590*)p)->m350);
+    func_00239870(((Win590*)p)->m1e4);
+    *(void**)&((Win590*)p)->seq_vt = D_0034e8a8;
+    YI__SEQUENCE__dtor_base(p + offsetof(Win590, seq_vt));  // set_vtbl_36eb28_then_call
     YS__WINDOW__dtor_base(p);
 }
 }  // namespace n0031fc78
@@ -712,7 +713,7 @@ u32 func_001ac2a8(u32, u32, u32, u32) asm("_Z13func_001ac2a8jjjj");
 /*TARGET 0031fd60*/
 u32 func_0031fd60(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031fd60jjjj");
 u32 func_0031fd60(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001ac2a8(((u32)(a0) + 2924u), a1, a2, a3);
+    return func_001ac2a8((a0 + offsetof(WinBaseMembers, field_b6c)), a1, a2, a3);
 }
 }  // namespace n0031fd60
 
@@ -822,14 +823,14 @@ namespace n0031fec0 {
 void func_0031fec0(u32 self) asm("_Z13func_0031fec0j");
 void func_0031fec0(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_0034ee08();
-    YS__OBJ_ATTACK__clear(s18 + 2568);  // array8_free_slots
-    func_001c0248(s18 + 2640);
+    ((SeOwner*)s18)->vt = addr_D_0034ee08();
+    YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
+    func_001c0248(s18 + offsetof(SeOwner, field_a50));
 
-    *(u32*)s18 = addr_D_003503e0();
-    if (s18 != (u32)-2524) {
-        u32 s16 = s18 + 2548;
-        u32 s17 = s18 + 2524;
+    ((SeOwner*)s18)->vt = addr_D_003503e0();
+    if (s18 != (u32)-offsetof(SeOwner, se_nodes)) {
+        u32 s16 = s18 + offsetof(SeOwner, se_nodes[2]);
+        u32 s17 = s18 + offsetof(SeOwner, se_nodes);
         do {
             if (s17 == s16) {
                 break;
@@ -839,8 +840,8 @@ void func_0031fec0(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s18 + 2492) = addr_D_00350e48();
-    YS__VOICE__dtor_base(s18 + 2492);
+    ((SeOwner*)s18)->voice_vt = addr_D_00350e48();
+    YS__VOICE__dtor_base(s18 + offsetof(SeOwner, voice_vt));
     func_0016a358(s18);
     u32 t = s18;
     (void)t;
@@ -885,14 +886,14 @@ namespace n0031ffc0 {
 void func_0031ffc0(u32 self) asm("_Z13func_0031ffc0j");
 void func_0031ffc0(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_0034ee08();
-    YS__OBJ_ATTACK__clear(s18 + 2568);  // array8_free_slots
-    func_001c0248(s18 + 2640);
+    ((SeOwner*)s18)->vt = addr_D_0034ee08();
+    YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
+    func_001c0248(s18 + offsetof(SeOwner, field_a50));
 
-    *(u32*)s18 = addr_D_003503e0();
-    if (s18 != (u32)-2524) {
-        u32 s16 = s18 + 2548;
-        u32 s17 = s18 + 2524;
+    ((SeOwner*)s18)->vt = addr_D_003503e0();
+    if (s18 != (u32)-offsetof(SeOwner, se_nodes)) {
+        u32 s16 = s18 + offsetof(SeOwner, se_nodes[2]);
+        u32 s17 = s18 + offsetof(SeOwner, se_nodes);
         do {
             if (s17 == s16) {
                 break;
@@ -902,7 +903,7 @@ void func_0031ffc0(u32 self) {
         } while (1);
     }
 
-    YS__VOICE_EE__dtor(s18 + 2492);
+    YS__VOICE_EE__dtor(s18 + offsetof(SeOwner, voice_vt));
     func_0016a358(s18);
     u32 t = s18;
     (void)t;
@@ -1008,9 +1009,9 @@ u8 func_00320150(u8* o) asm("func_00320150");
 // 0x002beea8: definition moved into src/anon/unit_002bebd0.cpp
 
 u8 func_00320150(u8* o) {
-    *(u8**)o = D_0034ee08;
-    YS__OBJ_ATTACK__clear(o + 2568);  // array8_free_slots
-    func_001c0248(o + 2640);
+    *(u8**)&((SeOwner*)o)->vt = D_0034ee08;
+    YS__OBJ_ATTACK__clear(o + offsetof(SeOwner, attack_slots));  // array8_free_slots
+    func_001c0248(o + offsetof(SeOwner, field_a50));
     return func_00319fb0(o);  // big_obj_dtor
 }
 }  // namespace n00320150
@@ -1027,9 +1028,9 @@ extern u8 D_0034ee08[] asm("D_0034ee08");
 /*TARGET 00320198*/
 void func_00320198(u8* p) asm("func_00320198");
 void func_00320198(u8* p) {
-    *(void**)p = D_0034ee08;
-    YS__OBJ_ATTACK__clear(p + 0xa08);  // array8_free_slots
-    func_001c0248(p + 0xa50);
+    *(void**)&((SeOwner*)p)->vt = D_0034ee08;
+    YS__OBJ_ATTACK__clear(p + offsetof(SeOwner, attack_slots));  // array8_free_slots
+    func_001c0248(p + offsetof(SeOwner, field_a50));
     func_00319fb0(p);  // big_obj_dtor
     func_00105110(p);
 }
@@ -1101,9 +1102,9 @@ u8 func_00320248(u8* o) asm("func_00320248");
 // 0x002beea8: definition moved into src/anon/unit_002bebd0.cpp
 
 u8 func_00320248(u8* o) {
-    *(u8**)o = D_0034ee08;
-    YS__OBJ_ATTACK__clear(o + 2568);  // array8_free_slots
-    func_001c0248(o + 2640);
+    *(u8**)&((SeOwner*)o)->vt = D_0034ee08;
+    YS__OBJ_ATTACK__clear(o + offsetof(SeOwner, attack_slots));  // array8_free_slots
+    func_001c0248(o + offsetof(SeOwner, field_a50));
     return func_00319fb0(o);  // big_obj_dtor
 }
 }  // namespace n00320248
@@ -1124,9 +1125,9 @@ void func_00320290(u8* p) asm("func_00320290");
 // 0x00314190: definition moved into src/libgcc/_div_df.c
 
 void func_00320290(u8* p) {
-    *(void**)p = D_0034ee08;
-    YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
-    func_001c0248(p + 2640);
+    *(void**)&((SeOwner*)p)->vt = D_0034ee08;
+    YS__OBJ_ATTACK__clear(p + offsetof(SeOwner, attack_slots));  // array8_free_slots
+    func_001c0248(p + offsetof(SeOwner, field_a50));
     func_00319fb0(p);  // big_obj_dtor
     func_00105110(p);
 }
@@ -1138,14 +1139,14 @@ namespace n003202d8 {
 void func_003202d8(u32 self) asm("_Z13func_003202d8j");
 void func_003202d8(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_0034ee08();
-    YS__OBJ_ATTACK__clear(s18 + 2568);  // array8_free_slots
-    func_001c0248(s18 + 2640);
+    ((SeOwner*)s18)->vt = addr_D_0034ee08();
+    YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
+    func_001c0248(s18 + offsetof(SeOwner, field_a50));
 
-    *(u32*)s18 = addr_D_003503e0();
-    if (s18 != (u32)-2524) {
-        u32 s16 = s18 + 2548;
-        u32 s17 = s18 + 2524;
+    ((SeOwner*)s18)->vt = addr_D_003503e0();
+    if (s18 != (u32)-offsetof(SeOwner, se_nodes)) {
+        u32 s16 = s18 + offsetof(SeOwner, se_nodes[2]);
+        u32 s17 = s18 + offsetof(SeOwner, se_nodes);
         do {
             if (s17 == s16) {
                 break;
@@ -1155,7 +1156,7 @@ void func_003202d8(u32 self) {
         } while (1);
     }
 
-    YS__VOICE_EE__dtor(s18 + 2492);
+    YS__VOICE_EE__dtor(s18 + offsetof(SeOwner, voice_vt));
     func_0016a358(s18);
     u32 t = s18;
     (void)t;
@@ -1168,14 +1169,14 @@ namespace n00320368 {
 void func_00320368(u32 self) asm("_Z13func_00320368j");
 void func_00320368(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_0034ee08();
-    YS__OBJ_ATTACK__clear(s18 + 2568);  // array8_free_slots
-    func_001c0248(s18 + 2640);
+    ((SeOwner*)s18)->vt = addr_D_0034ee08();
+    YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
+    func_001c0248(s18 + offsetof(SeOwner, field_a50));
 
-    *(u32*)s18 = addr_D_003503e0();
-    if (s18 != (u32)-2524) {
-        u32 s16 = s18 + 2548;
-        u32 s17 = s18 + 2524;
+    ((SeOwner*)s18)->vt = addr_D_003503e0();
+    if (s18 != (u32)-offsetof(SeOwner, se_nodes)) {
+        u32 s16 = s18 + offsetof(SeOwner, se_nodes[2]);
+        u32 s17 = s18 + offsetof(SeOwner, se_nodes);
         do {
             if (s17 == s16) {
                 break;
@@ -1185,7 +1186,7 @@ void func_00320368(u32 self) {
         } while (1);
     }
 
-    YS__VOICE_EE__dtor(s18 + 2492);
+    YS__VOICE_EE__dtor(s18 + offsetof(SeOwner, voice_vt));
     func_0016a358(s18);
     u32 t = s18;
     (void)t;

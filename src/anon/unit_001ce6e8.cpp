@@ -13,6 +13,7 @@
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
 #include "../yasui/libys/sora.hpp"
+#include "unit_001ce6e8_structs.hpp"
 
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 
@@ -21,7 +22,7 @@ namespace g001ce6e8 {
 u32 YS__ACTION_JUMP__start(u32, u8*) asm("YS__ACTION_JUMP__start");
 u32 func_001ce6e8(u32 a, u8* o) asm("func_001ce6e8");
 u32 func_001ce6e8(u32 a, u8* o) {
-    *(u32*)(o + 268) = (*(u32*)(o + 268) | 0x10) & ~0x80000;
+    ((YsObj*)o)->flags_10c = (((YsObj*)o)->flags_10c | 0x10) & ~0x80000;
     return YS__ACTION_JUMP__start(a, o);
 }
 }  // namespace g001ce6e8
@@ -31,7 +32,7 @@ namespace g001ce718 {
 u32 YS__ACTION_JUMP__end(u32, u8*) asm("YS__ACTION_JUMP__end");
 u32 func_001ce718(u32 a, u8* o) asm("func_001ce718");
 u32 func_001ce718(u32 a, u8* o) {
-    *(u32*)(o + 268) &= ~0x10;
+    ((YsObj*)o)->flags_10c &= ~0x10;
     return YS__ACTION_JUMP__end(a, o);
 }
 }  // namespace g001ce718
@@ -43,13 +44,14 @@ void YS__ACTION_JUMP__control(u32, u8*) asm("YS__ACTION_JUMP__control");
 Vq YS__OBJ__get_wish_dir() asm("YS__OBJ__get_wish_dir");
 void func_001ce740(u32 a, u8* o) asm("func_001ce740");
 void func_001ce740(u32 a, u8* o) {
-    u32 f = *(u32*)(o + 268);
+    YsObj* ob = (YsObj*)o;
+    u32 f = ob->flags_10c;
     if (f & 0x80000) {
-        *(f32*)(o + 28) = 0.0f;
+        ob->field_10[3] = 0.0f;
     } else {
-        if (f & 0x40000) *(u32*)(o + 268) = f | 0x80000;
-        if (*(f32*)(o + 28) == 0.0f) *(Vq*)(o + 16) = YS__OBJ__get_wish_dir();
-        *(f32*)(o + 28) = *(f32*)(*(u8**)(o + 300) + 36);
+        if (f & 0x40000) ob->flags_10c = f | 0x80000;
+        if (ob->field_10[3] == 0.0f) *(Vq*)ob->field_10 = YS__OBJ__get_wish_dir();
+        ob->field_10[3] = ob->param->field_24;
     }
     YS__ACTION_JUMP__control(a, o);
 }
@@ -61,8 +63,8 @@ struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm vol
 Vq func_0017c870(u32, u8*, f32, f32) asm("func_0017c870");
 Vq func_001ce7e8(u32 a, u8* o) asm("func_001ce7e8");
 Vq func_001ce7e8(u32 a, u8* o) {
-    u8* p = *(u8**)(o + 300);
-    return func_0017c870(a, o, *(f32*)(p + 40), *(f32*)(p + 44));
+    YsObjParam* p = ((YsObj*)o)->param;
+    return func_0017c870(a, o, p->field_28, p->field_2c);
 }
 }  // namespace g001ce7e8
 
@@ -99,13 +101,13 @@ u32 Tz__Mg2DTron__Mg2DTron(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22Tz__
 u32 func_001ce880(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001ce880jjjjjjjj");
 u32 func_001ce880(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
-    *(u32*)((u32)r4 + (s32)(0)) = 0u;
+    ((LightCycle*)r4)->state = 0;
     r16 = r4;
-    *(u32*)((u32)r16 + (s32)(8)) = 0u;
+    ((LightCycle*)r16)->req = 0u;
     r4 = (u32)((s32)r4 + (12));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Tz__Mg2DTron__Mg2DTron)(r4, r5, r6, r7, r8, r9, r10, r11);
-    *(u32*)((u32)r16 + (s32)(52)) = 0u;
-    *(u32*)((u32)r16 + (s32)(56)) = 0u;
+    ((LightCycle*)r16)->field_34 = 0u;
+    ((LightCycle*)r16)->field_38 = 0u;
     return r2;
 }
 }  // namespace n001ce880
@@ -116,13 +118,13 @@ u32 Tz__Mg2DTron__Mg2DTron(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22Tz__
 u32 func_001ce8b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001ce8b8jjjjjjjj");
 u32 func_001ce8b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
-    *(u32*)((u32)r4 + (s32)(0)) = 0u;
+    ((LightCycle*)r4)->state = 0;
     r16 = r4;
-    *(u32*)((u32)r16 + (s32)(8)) = 0u;
+    ((LightCycle*)r16)->req = 0u;
     r4 = (u32)((s32)r4 + (12));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Tz__Mg2DTron__Mg2DTron)(r4, r5, r6, r7, r8, r9, r10, r11);
-    *(u32*)((u32)r16 + (s32)(52)) = 0u;
-    *(u32*)((u32)r16 + (s32)(56)) = 0u;
+    ((LightCycle*)r16)->field_34 = 0u;
+    ((LightCycle*)r16)->field_38 = 0u;
     return r2;
 }
 }  // namespace n001ce8b8
@@ -175,7 +177,7 @@ void wt_001ce930(S1ce* s) {
             s->state = on;
             st = on;
         }
-        if (st == on && (!YS__BTLOBJ__is_damage_motion(t) || (*(u32*)(t + 352) & 0x10))) YS__LIGHTCYCLE__check_turn(s, t, v);
+        if (st == on && (!YS__BTLOBJ__is_damage_motion(t) || (((YsObj*)t)->flags_160 & 0x10))) YS__LIGHTCYCLE__check_turn(s, t, v);
     } else if (s->b.r0) {
         if (s->state <= 0) {
             func_001ceb40(s, 0);
@@ -219,12 +221,12 @@ void YS__LIGHTCYCLE__check_turn(Cea* o, u8* e, u64* pad) {
     if ((b & (1ULL << 34)) && (u8)o->b0) {
         Tz__Mg2DTron__CreateSeq((u8*)o + 12, 0, 3);
         if (o->b1) Tz__Mg2DTron__CreateSeq((u8*)o + 12, 1, 4);
-        *(s32*)(e + 2928) = 1;
+        ((YsObj*)e)->turn_state = 1;
         o->state = 3;
     } else if ((b & (1ULL << 35)) && o->b1) {
         Tz__Mg2DTron__CreateSeq((u8*)o + 12, 1, 3);
         if ((u8)o->b0) Tz__Mg2DTron__CreateSeq((u8*)o + 12, 0, 4);
-        *(s32*)(e + 2928) = 2;
+        ((YsObj*)e)->turn_state = 2;
         o->state = 3;
     }
 }
@@ -236,11 +238,11 @@ void func_001ceb40(u8* a0, u32 a1) asm("_Z13func_001ceb40Phj");
 void func_001ceb40(u8* a0, u32 a1) {
     s32 i = 0;
     while (i < 2) {
-        s32 x = *(s32*)(a0 + 4);
+        s32 x = ((LightCycle*)a0)->sides;
         s32 v = (x >> i) & 1;
         u8 b = (u8)v;
         if (b != 0) {
-            Tz__Mg2DTron__CreateSeq((u32)(a0 + 12), (u32)i, a1);
+            Tz__Mg2DTron__CreateSeq((u32)((LightCycle*)a0)->tron, (u32)i, a1);
         }
         i = i + 1;
     }
@@ -311,26 +313,26 @@ void func_001cec70(u32 a0, u32 a1, u32 a2) {
     }
 
     a2 = a2 & 0xffu;
-    *(u32*)(p + 4) = a1;
+    ((LightCycle*)p)->sides = a1;
 
     if (a2 != 0) {
         u32 p1 = D_003521d0;
-        u32 t = *(u32*)(p1 + 8);
+        u32 t = ((LightCycle*)p1)->req;
         t = t | 1u;
-        *(u32*)(p1 + 8) = t;
+        ((LightCycle*)p1)->req = t;
 
         u32 p2 = D_003521d0;
-        *(u32*)(p2 + 52) = a0;
+        ((LightCycle*)p2)->field_34 = a0;
         return;
     }
 
     u32 p1 = D_003521d0;
-    u32 t = *(u32*)(p1 + 8);
+    u32 t = ((LightCycle*)p1)->req;
     t = t | 2u;
-    *(u32*)(p1 + 8) = t;
+    ((LightCycle*)p1)->req = t;
 
     u32 p2 = D_003521d0;
-    *(u32*)(p2 + 56) = a0;
+    ((LightCycle*)p2)->field_38 = a0;
 }
 }  // namespace n001cec70
 
@@ -339,7 +341,7 @@ namespace n001cecc8 {
 extern u8  D_00350000 asm("D_00350000");
 u32 func_001cecc8() asm("_Z13func_001cecc8v");
 u32 func_001cecc8() {
-    u8* v0 = *(u8**)((u8*)&D_00350000 + 8656u);
+    LightCycle* v0 = *(LightCycle**)((u8*)&D_00350000 + 8656u);
     s32 t6;
     s32 t7;
 
@@ -347,7 +349,7 @@ u32 func_001cecc8() {
         goto ret0;
     }
 
-    t6 = *(s32*)(v0 + 0);
+    t6 = v0->state;
     if (t6 <= 0) {
         goto ret0;
     }
@@ -366,10 +368,10 @@ ret0:
     return 0;
 
 ret56:
-    return *(u32*)(v0 + 56);
+    return v0->field_38;
 
 ret52:
-    return *(u32*)(v0 + 52);
+    return v0->field_34;
 }
 }  // namespace n001cecc8
 
@@ -381,11 +383,11 @@ extern void* D_003521e0[] asm("D_003521e0");
 void func_001ced10(u8* p, u32 a, u32 b, u32 c) asm("func_001ced10");
 void func_001ced10(u8* p, u32 a, u32 b, u32 c) {
     func_00177dc8(p, a, 0, b, c);
-    *(u32*)(p + 2920) = 0;
-    *(u32*)(p + 2928) = 0;
-    *(void**)p = D_003521e0;
-    YS__SINGLETON_SE__SINGLETON_SE(p + 2932);
-    *(u32*)(p + 1420) |= 4;
+    ((YsObj*)p)->field_b68 = 0;
+    ((YsObj*)p)->turn_state = 0;
+    ((YsObj*)p)->vtable = D_003521e0;
+    YS__SINGLETON_SE__SINGLETON_SE(((YsObj*)p)->singleton_se);
+    ((YsObj*)p)->flags_58c |= 4;
 }
 }  // namespace n001ced10
 
@@ -397,11 +399,11 @@ extern u8 D_003521e0[] asm("D_003521e0");
 void YS__TRPLAYER__TRPLAYER(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__TRPLAYER__TRPLAYER");
 void YS__TRPLAYER__TRPLAYER(u8* p, u32 a1, u32 a2, u32 a3) {
     func_00177dc8(p, a1, 0, a2, a3);
-    *(u32*)(p + 2920) = 0;
-    *(u32*)(p + 2928) = 0;
-    *(void**)p = D_003521e0;
-    YS__SINGLETON_SE__SINGLETON_SE(p + 2932);
-    *(u32*)(p + 1420) |= 4;
+    ((YsObj*)p)->field_b68 = 0;
+    ((YsObj*)p)->turn_state = 0;
+    ((YsObj*)p)->vtable = D_003521e0;
+    YS__SINGLETON_SE__SINGLETON_SE(((YsObj*)p)->singleton_se);
+    ((YsObj*)p)->flags_58c |= 4;
 }
 }  // namespace n001ced68
 
@@ -439,14 +441,14 @@ void YS__OBJ__VTABLE_TRPLAYER__initialize(u8* p) asm("YS__OBJ__VTABLE_TRPLAYER__
 void YS__OBJ__VTABLE_TRPLAYER__initialize(u8* p) {
     func_001780d8(p);
     u8* r = func_0016b740_edc0(1620);
-    *(u8**)(p + 2924) = r;
+    ((YsObj*)p)->attached = (YsObj*)r;
     if (r) {
         YS__OBJ__attach(r, p, 16386, 0);
-        func_0017fd30(p + 320, *(u8**)(p + 2924) + 320);
+        func_0017fd30(((YsObj*)p)->motion, ((YsObj*)p)->attached->motion);
     }
     f32 z = 0.0f;
-    func_0017f488_edc0(p + 320, 44, z, z);
-    func_0017f5e0(p + 320, 0, 0, z, z);
+    func_0017f488_edc0(((YsObj*)p)->motion, 44, z, z);
+    func_0017f5e0(((YsObj*)p)->motion, 0, 0, z, z);
     func_0016bd60_edc0(p, 23);
     func_00198860(p, 9);
 }
@@ -457,15 +459,16 @@ namespace g001cee80 {
 struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory"); return *this; } } __attribute__((aligned(16)));
 void func_001cee80(u8* p) asm("func_001cee80");
 void func_001cee80(u8* p) {
-    u8* q = *(u8**)(p + 2884);
-    f32 v = *(f32*)(q + 2608) * *(f32*)(q + 2620);
+    YsObj* o = (YsObj*)p;
+    YsObj* q = o->field_b44;
+    f32 v = q->field_a30 * q->field_a3c;
     if (v != 0.0f) {
         f32 s;
         if (v > 0.0f) s = 1.0f; else s = -1.0f;
-        *(f32*)(p + 16) = s; *(f32*)(p + 20) = 0.0f; *(f32*)(p + 24) = 0.0f; *(f32*)(p + 28) = *(f32*)(p + 272);
+        o->field_10[0] = s; o->field_10[1] = 0.0f; o->field_10[2] = 0.0f; o->field_10[3] = o->field_110;
     } else {
-        *(Vq*)(p + 16) = *(Vq*)(p + 1360);
-        *(f32*)(p + 28) = 0.0f;
+        *(Vq*)o->field_10 = *(Vq*)o->field_550;
+        o->field_10[3] = 0.0f;
     }
 }
 }  // namespace g001cee80

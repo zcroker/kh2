@@ -15,6 +15,8 @@
 #include "../yasui/libys/progress.hpp"
 #include "../tozawa/menu_sound.hpp"
 #include "../global/misc.hpp"
+#include "./unit_00320528_structs.hpp"
+#include "./unit_00321728_structs.hpp"
 
 
 // 00320528 (was src/anon/batch_w3718.cpp)
@@ -29,40 +31,39 @@ extern u8 D_003525a8[] asm("D_003525a8");
 extern u8 D_00352588[] asm("D_00352588");
 extern u8 D_00352560[] asm("D_00352560");
 extern u8 D_00352858[] asm("D_00352858");
-static inline void c320528_B(u8* p) { *(u32*)(p + 4) = 0; *(u32*)(p + 8) = 0; *(void**)p = D_003525c8; func_00320400(p + 0xc); YS__MISSION2D__init(p, -1); }
+static inline void c320528_B(Mission2D320* p) { p->field_4 = 0; p->field_8 = 0; p->vt = D_003525c8; func_00320400(p->sub_c); YS__MISSION2D__init(p, -1); }
 /*TARGET 00320528*/
 // Constructor: zeroes fields, builds the embedded sub-objects at +0xbc, +0xe8 (x3), +0x190 (x3), +0x22c and +0x260.
 // The +0x5c/+0x78/+0x94/+0xb0 and +0x22c members are pointer-typed (their alias set fixes the store order).
-void __sti___11_mission_cpp_fcee223a(u8* p) asm("__sti___11_mission_cpp_fcee223a");
-// Constructor: zeroes fields, builds the embedded sub-objects at +0xbc, +0xe8 (x3), +0x190 (x3), +0x22c and +0x260.
-// The +0x5c/+0x78/+0x94/+0xb0 and +0x22c members are pointer-typed (their alias set fixes the store order).
-void __sti___11_mission_cpp_fcee223a(u8* p) {
-    *(u32*)(p + 4) = 0;
-    func_001ddd10(p + 0xc);
-    *(u32*)(p + 0x58) = 0;
-    *(u32*)(p + 0x74) = 0;
-    *(u32*)(p + 0x90) = 0;
-    *(u32*)(p + 0xac) = 0;
-    { u8* q = p + 0xbc;
-    *(void**)(p + 0x5c) = 0;
+// The +0xbc/+0x22c word stores through q stay raw: as struct fields they change the store order.
+void __sti___11_mission_cpp_fcee223a(MissionObj320* p) asm("__sti___11_mission_cpp_fcee223a");
+void __sti___11_mission_cpp_fcee223a(MissionObj320* p) {
+    p->field_4 = 0;
+    func_001ddd10(p->sub_c);
+    p->field_58 = 0;
+    p->field_74 = 0;
+    p->field_90 = 0;
+    p->field_ac = 0;
+    { u8* q = (u8*)&p->sub_bc;
+    p->field_5c = 0;
     *(u32*)(q + 4) = 0;
-    *(void**)(p + 0x78) = 0;
-    *(u32*)q = (u32)D_003525c8;
-    *(void**)(p + 0x94) = 0;
-    *(void**)(p + 0xb0) = 0;
-    *(u32*)(p + 0xc4) = 0;
-    func_00320400(q + 0xc); YS__MISSION2D__init(q, -1); }
-    *(void**)(p + 0xbc) = D_003525a8;
-    { u8* q = p + 0xe8; s32 i = 2; do { c320528_B(q); *(void**)q = D_00352588; *(u32*)(q + 0x30) = 0; i--; q += 0x38; } while (i != -1); }
-    { u8* q = p + 0x190; s32 i = 2; do { c320528_B(q); *(void**)q = D_00352560; *(u32*)(q + 0x30) = 0; i--; q += 0x34; } while (i != -1); }
+    p->field_78 = 0;
+    p->sub_bc.vt_word = (u32)D_003525c8;
+    p->field_94 = 0;
+    p->field_b0 = 0;
+    p->sub_bc.field_8 = 0;
+    func_00320400(p->sub_bc.sub_c); YS__MISSION2D__init(q, -1); }
+    p->sub_bc.vt = D_003525a8;
+    { Mission38_320* q = p->m_e8; s32 i = 2; do { c320528_B(&q->base); q->base.vt = D_00352588; q->field_30 = 0; i--; q++; } while (i != -1); }
+    { Mission34_320* q = p->m_190; s32 i = 2; do { c320528_B(&q->base); q->base.vt = D_00352560; q->field_30 = 0; i--; q++; } while (i != -1); }
     u8* q;
-    q = p + 0x22c;
-    *(u32*)(p + 0x234) = 0; *(void**)(q + 4) = 0; *(void**)q = D_003525c8; func_00320400(q + 0xc); YS__MISSION2D__init(q, -1); *(void**)(p + 0x22c) = D_00352858;
-    q = p + 0x260;
+    q = (u8*)&p->sub_22c;
+    p->sub_22c.field_8 = 0; *(void**)(q + 4) = 0; p->sub_22c.vt = D_003525c8; func_00320400(p->sub_22c.sub_c); YS__MISSION2D__init(q, -1); p->sub_22c.vt = D_00352858;
+    q = p->sub_260;
     func_001d1fa8(q);
-    *(u32*)(p + 0x2d0) = 0;
-    *(u32*)(p + 0x2d4) = 0;
-    func_001d4d28(p + 0x2e4);
+    p->field_2d0 = 0;
+    p->field_2d4 = 0;
+    func_001d4d28(p->sub_2e4);
 }
 }  // namespace n00320528
 
@@ -76,7 +77,7 @@ u32 YS__PLAYER_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24YS__PLAYER
 u32 YS__PLAYER_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
     r15 = (u32)&D_00351228;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((VObj321*)r4)->vt = r15;
     r14 = (u32)((s32)r4 + (2496));
     r4 = r14;
     u32 (*fp_call4_001d48b0)(u32, u32, u32, u32) = func_001d48b0;
@@ -95,7 +96,7 @@ void func_001d48b0(void*) asm("func_001d48b0");
 /*TARGET 003206f0*/
 void YS__PLAYER_COMMAND__dtor_delete(u8* p) asm("YS__PLAYER_COMMAND__dtor_delete");
 void YS__PLAYER_COMMAND__dtor_delete(u8* p) {
-    *(void**)p = &D_00351228;
+    ((VObjP320*)p)->vt = &D_00351228;
     func_001d48b0(p + 2496);
     func_00106420(p);
 }
@@ -119,7 +120,7 @@ namespace n00320730 {
 void func_00320730(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00320730jjjj");
 void func_00320730(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_halfword
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
-    *(u16*)((u32)r4 + (s32)(0)) = (u16)0u;
+    ((Half320*)r4)->value = (u16)0u;
 }
 }  // namespace n00320730
 
@@ -133,7 +134,7 @@ u32 YS__FIELD_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__FIELD_C
 u32 YS__FIELD_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
     r15 = (u32)&D_00351228;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((VObj321*)r4)->vt = r15;
     r14 = (u32)((s32)r4 + (2496));
     r4 = r14;
     u32 (*fp_call4_001d48b0)(u32, u32, u32, u32) = func_001d48b0;
@@ -151,7 +152,7 @@ extern u8 D_00351228[] asm("D_00351228");
 /*TARGET 00320768*/
 void YS__FIELD_COMMAND__dtor_delete(u8* p) asm("YS__FIELD_COMMAND__dtor_delete");
 void YS__FIELD_COMMAND__dtor_delete(u8* p) {
-    *(void**)p = D_00351228;
+    ((VObjP320*)p)->vt = D_00351228;
     func_001d48b0(p + 0x9c0);
     func_00106420(p);
 }
@@ -166,7 +167,7 @@ u32 func_003207a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_003207a0jjjj");
 u32 func_003207a0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_003512e8;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((VObj321*)r4)->vt = r15;
     u32 (*fp_call4_0016a358)(u32, u32, u32, u32) = func_0016a358;
     r2 = fp_call4_0016a358(r4, r5, r6, r7);
     return r2;
@@ -206,17 +207,17 @@ u32 func_00320800(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00320828 (was src/anon/auto200_999.cpp)
 namespace n00320828 {
 #define UNLINK_BODY(link_offset)                                               \
-    u32 t7 = *(u32 *)a0;                                                       \
+    u32 t7 = ((List321 *)a0)->head;                                             \
     u32 t5;                                                                    \
     if (a1 == t7) {                                                            \
-        u32 t7n = *(u32 *)(a1 + (link_offset));                                \
+        u32 t7n = ((Link320<link_offset> *)a1)->next;                                \
         t5 = 0;                                                                \
-        *(u32 *)a0 = t7n;                                                      \
+        ((List321 *)a0)->head = t7n;                                            \
     } else {                                                                   \
-        u32 t6 = *(u32 *)(t7 + (link_offset));                                 \
+        u32 t6 = ((Link320<link_offset> *)t7)->next;                                 \
         if (t6 != a1) {                                                        \
             do {                                                               \
-                u32 t7x = *(u32 *)(t6 + (link_offset));                        \
+                u32 t7x = ((Link320<link_offset> *)t6)->next;                        \
                 t5 = t6;                                                       \
                 if (t7x == a1) {                                               \
                     break;                                                     \
@@ -226,14 +227,14 @@ namespace n00320828 {
         } else {                                                               \
             t5 = t7;                                                           \
         }                                                                      \
-        u32 t7n = *(u32 *)(a1 + (link_offset));                                \
-        *(u32 *)(t5 + (link_offset)) = t7n;                                    \
+        u32 t7n = ((Link320<link_offset> *)a1)->next;                                \
+        ((Link320<link_offset> *)t5)->next = t7n;                                    \
     }                                                                          \
-    u32 t7c = *(u32 *)(a0 + 4);                                                \
+    u32 t7c = ((List321 *)a0)->tail;                                             \
     if (a1 == t7c) {                                                           \
-        *(u32 *)(a0 + 4) = t5;                                                 \
+        ((List321 *)a0)->tail = t5;                                         \
     }                                                                          \
-    *(u32 *)(a1 + (link_offset)) = 0;
+    ((Link320<link_offset> *)a1)->next = 0;
 /*TARGET 00320828*/
 // 003204c8: LIST<YS::ITEM_EFFECT>::Remove, now made by gcc in src/yasui/libys/itemeffectlist.cpp
 void wtarget_00320828(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_00320828jjjj");
@@ -258,17 +259,17 @@ u32 func_00320898(u32 a, u16* b) { a -= *b; return a; }
 // 003208a8 (was src/anon/auto200_999.cpp)
 namespace n003208a8 {
 #define UNLINK_BODY(link_offset)                                               \
-    u32 t7 = *(u32 *)a0;                                                       \
+    u32 t7 = ((List321 *)a0)->head;                                             \
     u32 t5;                                                                    \
     if (a1 == t7) {                                                            \
-        u32 t7n = *(u32 *)(a1 + (link_offset));                                \
+        u32 t7n = ((Link320<link_offset> *)a1)->next;                                \
         t5 = 0;                                                                \
-        *(u32 *)a0 = t7n;                                                      \
+        ((List321 *)a0)->head = t7n;                                            \
     } else {                                                                   \
-        u32 t6 = *(u32 *)(t7 + (link_offset));                                 \
+        u32 t6 = ((Link320<link_offset> *)t7)->next;                                 \
         if (t6 != a1) {                                                        \
             do {                                                               \
-                u32 t7x = *(u32 *)(t6 + (link_offset));                        \
+                u32 t7x = ((Link320<link_offset> *)t6)->next;                        \
                 t5 = t6;                                                       \
                 if (t7x == a1) {                                               \
                     break;                                                     \
@@ -278,14 +279,14 @@ namespace n003208a8 {
         } else {                                                               \
             t5 = t7;                                                           \
         }                                                                      \
-        u32 t7n = *(u32 *)(a1 + (link_offset));                                \
-        *(u32 *)(t5 + (link_offset)) = t7n;                                    \
+        u32 t7n = ((Link320<link_offset> *)a1)->next;                                \
+        ((Link320<link_offset> *)t5)->next = t7n;                                    \
     }                                                                          \
-    u32 t7c = *(u32 *)(a0 + 4);                                                \
+    u32 t7c = ((List321 *)a0)->tail;                                             \
     if (a1 == t7c) {                                                           \
-        *(u32 *)(a0 + 4) = t5;                                                 \
+        ((List321 *)a0)->tail = t5;                                         \
     }                                                                          \
-    *(u32 *)(a1 + (link_offset)) = 0;
+    ((Link320<link_offset> *)a1)->next = 0;
 /*TARGET 003208a8*/
 void func_003208a8(u32 a0, u32 a1) asm("_Z13func_003208a8jj");
 void func_003208a8(u32 a0, u32 a1) { UNLINK_BODY(36) }
@@ -327,7 +328,7 @@ namespace n00320968 {
 void func_00320968(u32 self) asm("_Z13func_00320968j");
 void func_00320968(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_003503e0();
+    ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
     if (s18 != (u32)-2524) {
         u32 s16 = s18 + 2548;
@@ -341,7 +342,7 @@ void func_00320968(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s18 + 2492) = addr_D_00350e48();
+    ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
     func_0016a358(s18);
     u32 t = s18;
@@ -355,7 +356,7 @@ namespace n003209e8 {
 void func_003209e8(u32 self) asm("_Z13func_003209e8j");
 void func_003209e8(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_003503e0();
+    ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
     if (s18 != (u32)-2524) {
         u32 s16 = s18 + 2548;
@@ -369,7 +370,7 @@ void func_003209e8(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s18 + 2492) = addr_D_00350e48();
+    ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
     func_0016a358(s18);
     u32 t = s18;
@@ -391,7 +392,7 @@ static inline u32 addr_D_00350e48() { return (u32)&D_00350e48; }
 void func_00320a70(u32 self) asm("func_00320a70");
 void func_00320a70(u32 self) {  // big_obj_dtor
     u32 s18 = self;
-    *(u32 *)s18 = addr_D_003503e0();
+    ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
     if (s18 != (u32)-2524) {
         u32 s16 = s18 + 2548;
@@ -405,7 +406,7 @@ void func_00320a70(u32 self) {  // big_obj_dtor
         } while (1);
     }
 
-    *(u32 *)(s18 + 2492) = addr_D_00350e48();
+    ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
     func_0016a358(s18);
     u32 t = s18;
@@ -419,7 +420,7 @@ namespace n00320af0 {
 void func_00320af0(u32 self) asm("_Z13func_00320af0j");
 void func_00320af0(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_003503e0();
+    ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
     if (s18 != (u32)-2524) {
         u32 s16 = s18 + 2548;
@@ -433,7 +434,7 @@ void func_00320af0(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s18 + 2492) = addr_D_00350e48();
+    ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
     func_0016a358(s18);
     u32 t = s18;
@@ -460,7 +461,7 @@ u8 func_00320b78(u8* o) asm("func_00320b78");
 // 0x002beea8: definition moved into src/anon/unit_002bebd0.cpp
 
 u8 func_00320b78(u8* o) {
-    *(u8**)o = D_0034ee08;
+    ((VObjP320*)o)->vt = D_0034ee08;
     YS__OBJ_ATTACK__clear(o + 2568);  // array8_free_slots
     func_001c0248(o + 2640);
     return func_00319fb0(o);  // big_obj_dtor
@@ -480,7 +481,7 @@ void func_00105110(void*) asm("func_00105110");
 /*TARGET 00320bc0*/
 void func_00320bc0(u8* p) asm("func_00320bc0");
 void func_00320bc0(u8* p) {
-    *(void**)p = D_0034ee08;
+    ((VObjP320*)p)->vt = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
     func_001c0248(p + 2640);
     func_00319fb0(p);  // big_obj_dtor
@@ -497,12 +498,11 @@ u32 func_00320c08(u32 a, u32* b) { a -= *b; return a; }
 
 // 00320c18 (was src/anon/batch_w15.cpp)
 namespace n00320c18 {
-struct Ent8 { u16 id; u16 _2; u32 _4; };
 /*TARGET 00320c18*/
-Ent8* func_00320c18(u8* p, u32 id) asm("func_00320c18");
-Ent8* func_00320c18(u8* p, u32 id) {  // table_find_short
-    int n = *(int*)(p + 4);
-    Ent8* e = (Ent8*)(p + 8);
+Ent8_320* func_00320c18(Table8_320* p, u32 id) asm("func_00320c18");
+Ent8_320* func_00320c18(Table8_320* p, u32 id) {  // table_find_short
+    int n = p->count;
+    Ent8_320* e = p->ents;
     for (int i = 0; i < n; i++, e++) {
         if (e->id == id) return e;
     }
@@ -519,7 +519,7 @@ u32 func_00320c58(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00320c58jjjj");
 u32 func_00320c58(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00352878;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((VObj321*)r4)->vt = r15;
     u32 (*fp_call4_0031ffc0)(u32, u32, u32, u32) = func_0031ffc0;
     r2 = fp_call4_0031ffc0(r4, r5, r6, r7);
     return r2;
@@ -539,7 +539,7 @@ void func_00320c80(void* p) asm("func_00320c80");
 // 0x003157b8: definition moved into src/libsupc++/tinfo.cpp
 
 void func_00320c80(void* p) {
-    *(void**)p = &D_00352878;
+    ((VObjP320*)p)->vt = &D_00352878;
     func_0031ffc0(p);
     func_00105110(p);
 }
@@ -551,7 +551,7 @@ namespace n00320cb8 {
 void func_00320cb8(u32 self) asm("func_00320cb8");
 void func_00320cb8(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_003503e0();
+    ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
     if (s18 != (u32)-2524) {
         u32 s16 = s18 + 2548;
@@ -578,7 +578,7 @@ namespace n00320d30 {
 void func_00320d30(u32 self) asm("_Z13func_00320d30j");
 void func_00320d30(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_003503e0();
+    ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
     if (s18 != (u32)-2524) {
         u32 s16 = s18 + 2548;
@@ -606,7 +606,7 @@ namespace n00320da8 {
 void func_00320da8(u32 self) asm("_Z13func_00320da8j");
 void func_00320da8(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_003503e0();
+    ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
     if (s18 != (u32)-2524) {
         u32 s16 = s18 + 2548;
@@ -633,7 +633,7 @@ namespace n00320e20 {
 void func_00320e20(u32 self) asm("_Z13func_00320e20j");
 void func_00320e20(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_003503e0();
+    ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
     if (s18 != (u32)-2524) {
         u32 s16 = s18 + 2548;
@@ -661,7 +661,7 @@ namespace n00320e98 {
 void func_00320e98(u32 self) asm("_Z13func_00320e98j");
 void func_00320e98(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_003503e0();
+    ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
     if (s18 != (u32)-2524) {
         u32 s16 = s18 + 2548;
@@ -675,7 +675,7 @@ void func_00320e98(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s18 + 2492) = addr_D_00350e48();
+    ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
     func_0016a358(s18);
     u32 t = s18;
@@ -689,7 +689,7 @@ namespace n00320f18 {
 void func_00320f18(u32 self) asm("_Z13func_00320f18j");
 void func_00320f18(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_003503e0();
+    ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
     if (s18 != (u32)-2524) {
         u32 s16 = s18 + 2548;
@@ -703,7 +703,7 @@ void func_00320f18(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s18 + 2492) = addr_D_00350e48();
+    ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
     func_0016a358(s18);
     u32 t = s18;
@@ -731,17 +731,17 @@ void func_00320fa8(u32 self) asm("_Z13func_00320fa8j");
 void func_00320fa8(u32 self) {
     u32 c0 = addr_D_0034e8b8();
     u32 c2824 = addr_D_00350e60();
-    *(u32*)(self + 2824) = c2824;
-    *(u32*)(self + 0) = c0;
+    ((Obj34e8b8_320*)self)->sub_vt = c2824;
+    ((Obj34e8b8_320*)self)->vt = c0;
 
     u32 s18 = self;
     YS__VOICE__dtor_base(s18 + 2824);
 
-    *(u32*)(s18 + 0) = addr_D_0034ee08();
+    ((Obj3503e0*)s18)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s18 + 2568);  // array8_free_slots
     func_001c0248(s18 + 2640);
 
-    *(u32*)(s18 + 0) = addr_D_003503e0();
+    ((Obj3503e0*)s18)->vt = addr_D_003503e0();
     if (s18 != (u32)-2524) {
         u32 s16 = s18 + 2548;
         u32 s17 = s18 + 2524;
@@ -836,7 +836,7 @@ namespace n003211c0 {
 void func_003211c0(u32 self) asm("_Z13func_003211c0j");
 void func_003211c0(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_003503e0();
+    ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
     if (s18 != (u32)-2524) {
         u32 s16 = s18 + 2548;
@@ -850,7 +850,7 @@ void func_003211c0(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s18 + 2492) = addr_D_00350e48();
+    ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
     func_0016a358(s18);
     u32 t = s18;
@@ -864,7 +864,7 @@ namespace n00321240 {
 void func_00321240(u32 self) asm("_Z13func_00321240j");
 void func_00321240(u32 self) {
     u32 s18 = self;
-    *(u32*)s18 = addr_D_003503e0();
+    ((Obj3503e0*)s18)->vt = addr_D_003503e0();
 
     if (s18 != (u32)-2524) {
         u32 s16 = s18 + 2548;
@@ -878,7 +878,7 @@ void func_00321240(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s18 + 2492) = addr_D_00350e48();
+    ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
     func_0016a358(s18);
     u32 t = s18;
@@ -902,11 +902,11 @@ void func_00319fb0(u32) asm("func_00319fb0");
 void func_003212c8(u32 self) asm("func_003212c8");
 void func_003212c8(u32 self) {
     u32 s16 = self;
-    *(u32*)s16 = (u32)&D_003521e0;
+    ((VObj321*)s16)->vt = (u32)&D_003521e0;
     YS__SINGLETON_SE__dtor(s16 + 2932);
-    *(u32*)s16 = (u32)&D_0034e8b8;
+    ((VObj321*)s16)->vt = (u32)&D_0034e8b8;
     YS__VOICE_IOP__dtor(s16 + 2824);
-    *(u32*)s16 = (u32)&D_0034ee08;
+    ((VObj321*)s16)->vt = (u32)&D_0034ee08;
     YS__OBJ_ATTACK__clear(s16 + 2568);
     func_001c0248(s16 + 2640);
     func_00319fb0(s16);
@@ -921,13 +921,13 @@ namespace n00321338 {
 void func_00321338(u32 self) asm("_Z13func_00321338j");
 void func_00321338(u32 self) {
     u32 s16 = self;
-    *(u32*)s16 = addr_D_003521e0();
+    ((VObj321*)s16)->vt = addr_D_003521e0();
     YS__SINGLETON_SE__dtor(s16 + 2932);  // list_free_nodes
 
-    *(u32*)s16 = addr_D_0034e8b8();
+    ((VObj321*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + 2824);
 
-    *(u32*)s16 = addr_D_0034ee08();
+    ((VObj321*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + 2568);  // array8_free_slots
     func_001c0248(s16 + 2640);
     func_00319fb0(s16);  // big_obj_dtor
@@ -943,9 +943,9 @@ namespace n003213a8 {
 void func_003213a8(u32 self) asm("_Z13func_003213a8j");
 void func_003213a8(u32 self) {
     u32 s16 = self;
-    *(u32*)s16 = addr_D_0034e8b8();
+    ((VObj321*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + 2824);
-    *(u32*)s16 = addr_D_0034ee08();
+    ((VObj321*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + 2568);  // array8_free_slots
     func_001c0248(s16 + 2640);
     func_00319fb0(s16);  // big_obj_dtor
@@ -960,9 +960,9 @@ namespace n00321400 {
 void func_00321400(u32 self) asm("_Z13func_00321400j");
 void func_00321400(u32 self) {
     u32 s16 = self;
-    *(u32*)s16 = addr_D_0034e8b8();
+    ((VObj321*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + 2824);
-    *(u32*)s16 = addr_D_0034ee08();
+    ((VObj321*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + 2568);  // array8_free_slots
     func_001c0248(s16 + 2640);
     func_00319fb0(s16);  // big_obj_dtor
@@ -1017,9 +1017,9 @@ namespace n00321498 {
 void func_00321498(u32 self) asm("_Z13func_00321498j");
 void func_00321498(u32 self) {
     u32 s16 = self;
-    *(u32*)s16 = addr_D_0034e8b8();
+    ((VObj321*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + 2824);
-    *(u32*)s16 = addr_D_0034ee08();
+    ((VObj321*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + 2568);  // array8_free_slots
     func_001c0248(s16 + 2640);
     func_00319fb0(s16);  // big_obj_dtor
@@ -1034,9 +1034,9 @@ namespace n003214f0 {
 void func_003214f0(u32 self) asm("_Z13func_003214f0j");
 void func_003214f0(u32 self) {
     u32 s16 = self;
-    *(u32*)s16 = addr_D_0034e8b8();
+    ((VObj321*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + 2824);
-    *(u32*)s16 = addr_D_0034ee08();
+    ((VObj321*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + 2568);  // array8_free_slots
     func_001c0248(s16 + 2640);
     func_00319fb0(s16);  // big_obj_dtor
@@ -1052,9 +1052,9 @@ namespace n00321550 {
 void func_00321550(u32 self) asm("func_00321550");
 void func_00321550(u32 self) {
     u32 s16 = self;
-    *(u32*)s16 = addr_D_0034e8b8();
+    ((VObj321*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + 2824);
-    *(u32*)s16 = addr_D_0034ee08();
+    ((VObj321*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + 2568);  // array8_free_slots
     func_001c0248(s16 + 2640);
     func_00319fb0(s16);  // big_obj_dtor
@@ -1069,9 +1069,9 @@ namespace n003215a8 {
 void func_003215a8(u32 self) asm("_Z13func_003215a8j");
 void func_003215a8(u32 self) {
     u32 s16 = self;
-    *(u32*)s16 = addr_D_0034e8b8();
+    ((VObj321*)s16)->vt = addr_D_0034e8b8();
     YS__VOICE_IOP__dtor(s16 + 2824);
-    *(u32*)s16 = addr_D_0034ee08();
+    ((VObj321*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + 2568);  // array8_free_slots
     func_001c0248(s16 + 2640);
     func_00319fb0(s16);  // big_obj_dtor
@@ -1100,7 +1100,7 @@ u32 func_00321620(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00321620jjjj");
 u32 func_00321620(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00352560;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((VObj321*)r4)->vt = r15;
     u32 (*fp_call4_001d1ed0)(u32, u32, u32, u32) = YS__MISSION_GAUGE__destroy;
     r2 = fp_call4_001d1ed0(r4, r5, r6, r7);
     return r2;
