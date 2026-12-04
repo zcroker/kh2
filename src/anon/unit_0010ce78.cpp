@@ -48,17 +48,17 @@ V10ce YS__TARGET__get_pos(u8*) asm("YS__TARGET__get_pos");
 // vec4_from_arg
 V10ce* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
-f32 func_001142d0(u32) asm("func_001142d0");
+f32 kn__FriendPersonality__getLostTargetDistance(u32) asm("kn__FriendPersonality__getLostTargetDistance");
 // get_float_at_ptr108
-f32 func_00114380(u32) asm("func_00114380");
-f32 func_00114390(u32) asm("func_00114390");
+f32 kn__FriendPersonality__getStayDistance(u32) asm("kn__FriendPersonality__getStayDistance");
+f32 kn__FriendPersonality__getAwayDistance(u32) asm("kn__FriendPersonality__getAwayDistance");
 s32 func_0010cdd8(u8* o) asm("func_0010cdd8");
 s32 func_0010cdd8(u8* o)
 {
     u32 t = *(u32*)(o + 3308);
     if (t && *(u32*)(o + 2548) != t) return 1;
     V10ce d = YS__TARGET__get_pos(o + 2548) - *YS__OBJ__get_pos(o);
-    f32 r = func_001142d0(*(u32*)(o + 2912));
+    f32 r = kn__FriendPersonality__getLostTargetDistance(*(u32*)(o + 2912));
     r = r * r;
     if (r < Dot10ce(d, d)) return 1;
     return 0;
@@ -76,8 +76,8 @@ static inline u8 h0_0010ce78(void) {
     return r;
 }
 /*TARGET 0010ce78*/
-s32 func_0010ce78(S0_0010ce78* p) asm("func_0010ce78");
-s32 func_0010ce78(S0_0010ce78* p) {
+s32 kn__Friend__checkLostTarget_together(S0_0010ce78* p) asm("kn__Friend__checkLostTarget_together");
+s32 kn__Friend__checkLostTarget_together(S0_0010ce78* p) {
     if (!h0_0010ce78()) return 0;
     s32 d = D_003417b0;
     if (d != 0 && p->f == d) return 0;
@@ -115,20 +115,20 @@ V10ce YS__TARGET__get_pos(u8*) asm("YS__TARGET__get_pos");
 // vec4_from_arg
 V10ce* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
-f32 func_001142d0(u32) asm("func_001142d0");
+f32 kn__FriendPersonality__getLostTargetDistance(u32) asm("kn__FriendPersonality__getLostTargetDistance");
 // get_float_at_ptr108
-f32 func_00114380(u32) asm("func_00114380");
-f32 func_00114390(u32) asm("func_00114390");
+f32 kn__FriendPersonality__getStayDistance(u32) asm("kn__FriendPersonality__getStayDistance");
+f32 kn__FriendPersonality__getAwayDistance(u32) asm("kn__FriendPersonality__getAwayDistance");
 /*TARGET 0010cef0*/
 s32 kn__Friend__checkLostTarget_near(u8* o) asm("kn__Friend__checkLostTarget_near");
 s32 kn__Friend__checkLostTarget_near(u8* o)
 {
     V10ce d = YS__TARGET__get_pos(o + 2548) - *YS__OBJ__get_pos(o);  // vec4_from_arg
-    f32 r = func_001142d0(*(u32*)(o + 2912));  // get_float_at_ptr108
+    f32 r = kn__FriendPersonality__getLostTargetDistance(*(u32*)(o + 2912));  // get_float_at_ptr108
     r = r * r;
     if (r < Dot10ce(d, d)) return 1;
-    r = func_00114380(*(u32*)(o + 2912));
-    r += func_00114390(*(u32*)(o + 2912));
+    r = kn__FriendPersonality__getStayDistance(*(u32*)(o + 2912));
+    r += kn__FriendPersonality__getAwayDistance(*(u32*)(o + 2912));
     r *= 0.5f;
     r = r * r;
     d = YS__TARGET__get_pos(o + 2548) - *YS__OBJ__get_pos(D_00341708);  // vec4_from_arg
@@ -166,9 +166,9 @@ Vq YS__TARGET__get_pos(const void*) asm("YS__TARGET__get_pos");
 // vec4_from_arg
 const Vq* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
-f32 func_001142d0(u32) asm("func_001142d0");
+f32 kn__FriendPersonality__getLostTargetDistance(u32) asm("kn__FriendPersonality__getLostTargetDistance");
 // get_float_at_ptr108
-f32 func_00114390(u32) asm("func_00114390");
+f32 kn__FriendPersonality__getAwayDistance(u32) asm("kn__FriendPersonality__getAwayDistance");
 extern u32 D_00341708 asm("D_00341708");
 /*TARGET 0010d038*/
 s32 kn__Friend__checkLostTarget_far(u8* o) asm("kn__Friend__checkLostTarget_far");
@@ -177,10 +177,10 @@ s32 kn__Friend__checkLostTarget_far(u8* o) {
     Lk* lock = *(Lk**)(o + 3168);
     if (lock && !lock->on) return 1;
     Vq d = vsubn(YS__TARGET__get_pos(o + 2548), *YS__OBJ__get_pos((u32)o));  // vec4_from_arg
-    f32 r = func_001142d0(*(u32*)(o + 2912));  // get_float_at_ptr108
+    f32 r = kn__FriendPersonality__getLostTargetDistance(*(u32*)(o + 2912));  // get_float_at_ptr108
     r = r * r;
     if (r < vdot(d, d)) return 1;
-    r = func_00114390(*(u32*)(o + 2912));
+    r = kn__FriendPersonality__getAwayDistance(*(u32*)(o + 2912));
     r = r * r;
     d = vsubn(YS__TARGET__get_pos(o + 2548), *YS__OBJ__get_pos(D_00341708));  // vec4_from_arg
     if (vdot(d, d) < r) return 1;
@@ -242,22 +242,22 @@ struct Tgt10d { s32 a, b, c, d, e; };
 struct Hit10d { s32 p0; f32 r; s32 p8; s32 z; QW10d v; Hit10d() { z = 0; } };
 struct Act10d { u8 pad[0xb60]; s32 b60; u8 pad2[0xcec - 0xb64]; s32 cec; };
 // 0x0015c2a0: definition moved into src/anon/unit_0015bab8.cpp
-f32 func_001142c0(s32) asm("func_001142c0");
+f32 kn__FriendPersonality__getSearchEnemyRange(s32) asm("kn__FriendPersonality__getSearchEnemyRange");
 void func_00190128(Tgt10d*) asm("func_00190128");
 QW10d* YS__OBJ__get_pos(Act10d*) asm("YS__OBJ__get_pos");
 void kn__Friend__setAttackTarget(s32, Tgt10d*, QW10d*, f32) asm("kn__Friend__setAttackTarget");
 s32 Tgt10d_is_exist(Tgt10d*) asm("_ZNK2YS6TARGET8is_existEv");
 s32 Tgt10d_can_attack(Tgt10d*) asm("_ZNK2YS6TARGET10can_attackEv");
 s32 YS__TARGET__each(Tgt10d*, s32) asm("YS__TARGET__each");
-s32 func_00112d90(Tgt10d*) asm("func_00112d90");
+s32 kn__Friend__is_active_enemy_target(Tgt10d*) asm("kn__Friend__is_active_enemy_target");
 void YS__COLLISION__set(Hit10d*, s32, s32) asm("YS__COLLISION__set");
-void func_0010d2b8_impl(Act10d* self, void* unused, Tgt10d* out) asm("_Z13func_0010d2b8Pv");
+void func_0010d2b8_impl(Act10d* self, void* unused, Tgt10d* out) asm("_Z28kn__Friend__searchEnemy_freePv");
 /*TARGET 0010d2b8*/
-void func_0010d2b8_impl(Act10d* self, void* unused, Tgt10d* out) asm("_Z13func_0010d2b8Pv");
+void func_0010d2b8_impl(Act10d* self, void* unused, Tgt10d* out) asm("_Z28kn__Friend__searchEnemy_freePv");
 void func_0010d2b8_impl(Act10d* self, void* unused, Tgt10d* out) {
     Hit10d hit;
     Tgt10d it;
-    f32 best = func_001142c0(self->b60);
+    f32 best = kn__FriendPersonality__getSearchEnemyRange(self->b60);
     func_00190128(&it);
     func_00190128(&it);
     if (self->cec) {
@@ -267,7 +267,7 @@ void func_0010d2b8_impl(Act10d* self, void* unused, Tgt10d* out) {
     }
     s32 k = 0;
     while ((k = YS__TARGET__each(&it, k)) != 0) {
-        if (!func_00112d90(&it)) continue;
+        if (!kn__Friend__is_active_enemy_target(&it)) continue;
         if (!Tgt10d_can_attack(&it)) continue;
         YS__COLLISION__set(&hit, it.a, k);
         QW10d* p = YS__OBJ__get_pos(self);
@@ -294,17 +294,17 @@ struct Hit { s32 p0; f32 r; s32 p8; s32 z; QW v; Hit() { z = 0; } };
 struct Act { u8 pad[0xb60]; s32 b60; };
 extern Tgt D_003417b0 asm("D_003417b0");
 extern Act* D_00341708 asm("D_00341708");
-f32 func_001142c0(s32) asm("func_001142c0");
-f32 func_00114380(s32) asm("func_00114380");
+f32 kn__FriendPersonality__getSearchEnemyRange(s32) asm("kn__FriendPersonality__getSearchEnemyRange");
+f32 kn__FriendPersonality__getStayDistance(s32) asm("kn__FriendPersonality__getStayDistance");
 void func_00190128(Tgt*) asm("func_00190128");
 QW* YS__OBJ__get_pos(Act*) asm("YS__OBJ__get_pos");
 void kn__Friend__setAttackTarget(s32, Tgt*, QW*, f32) asm("kn__Friend__setAttackTarget");
 s32 Tgt_is_exist(Tgt*) asm("_ZNK2YS6TARGET8is_existEv");
 s32 Tgt_can_attack(Tgt*) asm("_ZNK2YS6TARGET10can_attackEv");
 s32 YS__TARGET__each(Tgt*, s32) asm("YS__TARGET__each");
-s32 func_00112d90(Tgt*) asm("func_00112d90");
+s32 kn__Friend__is_active_enemy_target(Tgt*) asm("kn__Friend__is_active_enemy_target");
 void YS__COLLISION__set(Hit*, s32, s32) asm("YS__COLLISION__set");
-void func_0010da40(Act*, s32, Tgt*) asm("func_0010da40");
+void kn__Friend__searchEnemy_playerTarget(Act*, s32, Tgt*) asm("kn__Friend__searchEnemy_playerTarget");
 static inline f32 dist(QW* a, QW* b, QW* d) {
     f32 len;
     asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%2)" : : "r"(a), "r"(b), "r"(d) : "memory");
@@ -321,15 +321,15 @@ void func_0010d468(Act* self, s32 a1, Tgt* out) {
     Tgt it;
     func_00190128(&it);
     func_00190128(&it);
-    func_0010da40(self, a1, &it);
+    kn__Friend__searchEnemy_playerTarget(self, a1, &it);
     if (valid(&it) && Tgt_can_attack(&it)) {
         *out = it;
         return;
     }
-    if (func_00112d90(&D_003417b0)) {
+    if (kn__Friend__is_active_enemy_target(&D_003417b0)) {
         QW pos(*YS__OBJ__get_pos(self));
         s32 id = D_003417b0.a;
-        f32 r = func_001142c0(self->b60);
+        f32 r = kn__FriendPersonality__getSearchEnemyRange(self->b60);
         kn__Friend__setAttackTarget(id, out, &pos, r);
     }
 }
@@ -338,12 +338,12 @@ void func_0010d570(Act* self, s32, Tgt* out) {
     Hit hit;
     Tgt it;
     QW d1, d2;
-    f32 lim = func_00114380(self->b60);
-    f32 best = func_001142c0(self->b60);
+    f32 lim = kn__FriendPersonality__getStayDistance(self->b60);
+    f32 best = kn__FriendPersonality__getSearchEnemyRange(self->b60);
     s32 k = 0;
     func_00190128(&it);
     while ((k = YS__TARGET__each(&it, k)) != 0) {
-        if (!func_00112d90(&it)) continue;
+        if (!kn__Friend__is_active_enemy_target(&it)) continue;
         if (!Tgt_can_attack(&it)) continue;
         YS__COLLISION__set(&hit, it.a, k);
         f32 len = dist(&hit.v, YS__OBJ__get_pos(self), &d1) - hit.r;
@@ -366,12 +366,12 @@ void func_0010d730(Act* self, s32, Tgt* out) {
     Tgt it;
     QW d1, d2;
     f32 best = -1.0f;
-    f32 range = func_001142c0(self->b60);
+    f32 range = kn__FriendPersonality__getSearchEnemyRange(self->b60);
     range = range + range;
     s32 k = 0;
     func_00190128(&it);
     while ((k = YS__TARGET__each(&it, k)) != 0) {
-        if (!func_00112d90(&it)) continue;
+        if (!kn__Friend__is_active_enemy_target(&it)) continue;
         if (!Tgt_can_attack(&it)) continue;
         YS__COLLISION__set(&hit, it.a, k);
         f32 len = dist(&hit.v, YS__OBJ__get_pos(self), &d1) - hit.r;

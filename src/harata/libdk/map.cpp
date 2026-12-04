@@ -150,9 +150,9 @@ void func_0015c4b8(void) asm("func_0015c4b8");
 Fog* func_0015cc60(void) asm("func_0015cc60");
 Fog* func_0015cc50(void) asm("func_0015cc50");
 s32 func_0015cc80(Fog*) asm("func_0015cc80");
-void func_0010a8a8(f32, f32) asm("func_0010a8a8");
-void func_0010a828(f32, f32) asm("func_0010a828");
-void func_0010a7d8(u8, u8, u8) asm("func_0010a7d8");
+void kn__VU1Draw__setFogLimiter(f32, f32) asm("kn__VU1Draw__setFogLimiter");
+void kn__VU1Draw__setFogRange(f32, f32) asm("kn__VU1Draw__setFogRange");
+void kn__VU1Draw__setFogColor(u8, u8, u8) asm("kn__VU1Draw__setFogColor");
 void ryj__EFFECT__SetFogClamp(u8, u8) asm("ryj__EFFECT__SetFogClamp");
 void ryj__EFFECT__SetFogRange(f32, f32) asm("ryj__EFFECT__SetFogRange");
 void ryj__EFFECT__SetFogColor(u8, u8, u8) asm("ryj__EFFECT__SetFogColor");
@@ -169,9 +169,9 @@ static inline void SetRgba(Rgba* c, s32 r, s32 g, s32 b, s32 a) {
 }
 inline void Fog::update() {
     if (!func_0015cc80(this)) {
-        func_0010a8a8(min, max);
-        func_0010a828(near, far);
-        func_0010a7d8(r, g, b);
+        kn__VU1Draw__setFogLimiter(min, max);
+        kn__VU1Draw__setFogRange(near, far);
+        kn__VU1Draw__setFogColor(r, g, b);
     }
     ryj__EFFECT__SetFogClamp((s32)min, (s32)max);
     ryj__EFFECT__SetFogRange(near, far);

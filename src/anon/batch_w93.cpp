@@ -65,7 +65,7 @@ struct W93Task { u32 f0; void* owner; u8 pad[40]; void* fn; };
 struct W93G { u32 f0; u32 f4; u32 f8; u8 pad[8]; u32 f20; };
 extern W93G* D_00347f80;
 void dk__Obj2D__selectManager(s32);
-W93Task* func_00105d78(u32, u32, void*);
+W93Task* SHOP__CreateTask(u32, u32, void*);
 W93Task* MENU__CreateTask(u32, u32, void*);
 u32 TASK_MANAGER__allocTask(u32);
 W93Task* func_00102788(u32, u32, u32, void*);
@@ -204,7 +204,7 @@ void func_00205040(W93IF* idx, f32* key, s32 lo, s32 hi);  // 0x00205040: defini
 
 struct W93Ver { u32 a, b, c; };
 void* func_00105c30(void);
-W93Ver* func_00105c48(void*);  // entry12_34cae4
+W93Ver* REGION__GetProductCode(void*);  // entry12_34cae4
 u32 func_002402e0(void);
 void func_002fee78(char*, const char*, ...);
 extern char D_00371658[]; extern char D_00371668[]; extern char D_00371678[]; extern char D_00371680[];

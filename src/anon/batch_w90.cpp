@@ -6,12 +6,12 @@ typedef s32 (*VFn)(void*);
 extern "C" {
 
 // 00100b70: compare two FDEs by their decoded initial PC (mixed CIE encodings).
-s32 func_001009a0(u8*);
-u32 func_00100920(u8, void*);  // classify_subtype
-u8* func_001004c0(u8, u32, u8*, u32*);
+s32 get_cie_encoding(u8*);
+u32 base_from_object(u8, void*);  // classify_subtype
+u8* fde_read_encoded_value_with_base(u8, u32, u8*, u32*);
 struct Fde { u32 len; s32 cie; u8 pc[1]; };
 static inline u8* FdeCie(Fde* f) { return (u8*)&f->cie - f->cie; }
-s32 func_00100b70(void* ob, Fde* x, Fde* y);  // 0x00100b70: definition moved into src/libgcc/unwind-dw2-fde.c
+s32 fde_mixed_encoding_compare(void* ob, Fde* x, Fde* y);  // 0x00100b70: definition moved into src/libgcc/unwind-dw2-fde.c
 
 // 0011e260: attach a chunk list, then process element 0 and every (0, i) pair.
 void* kn__getTextureData(void*, s32);  // entry_get_by_index
@@ -185,7 +185,7 @@ void Tz__MenuBase__SaveMode(void);  // copy_globals_3words
 s32 func_00287db0(void);
 s32 func_0028acc8(void*);
 s32 func_00139d78(void*);
-void func_001039f8(void);
+void MENU__pauseExit(void);
 void mumi_ctrl_sel(void);
 void Tz__MUMI__CtrlTop(void);
 extern void* D_0035ed4c;

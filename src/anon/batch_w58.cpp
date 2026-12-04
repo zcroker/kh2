@@ -96,7 +96,7 @@ extern u32* D_01c60888;
 u8* YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 // 00185890: moved to src/anon/unit_001855e0.cpp
 
-void func_00114580(u8*);
+void kn__FriendSaveRam__FriendSaveRam(u8*);
 void YS__PARTRAM__PARTRAM(u8* p);  // 0x001888c8: definition moved into src/anon/unit_00188848.cpp
 
 // Puts id v into the first free slot of a, borrowing it from b if present.
@@ -191,7 +191,7 @@ s32 func_00241358(void);  // 0x00241358: definition moved into src/anon/unit_002
 // Tz::PauseTaskIsDone
 s32 func_00287bc0(void);
 s32 func_00287db0(void);
-void func_001039f8(void);
+void MENU__pauseExit(void);
 void Tz__Selector__CtrlSelector(void*);
 void func_0026e8a0(void);
 s32 PauseTaskIsDone(void* a) asm("_ZN2Tz15PauseTaskIsDoneEz");

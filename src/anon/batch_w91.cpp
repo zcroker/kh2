@@ -226,7 +226,7 @@ s32 func_00287bc0(void);
 void Tz__MenuBase__SaveMode(void);  // copy_globals_3words
 u32 func_00287db0(void);
 u32 func_0028acc8(u32);
-void func_001039f8(void);
+void MENU__pauseExit(void);
 void Tz__TRTE__CtrlTop(void);
 void trte_ctrl_sel(void);
 extern u32 D_0035ed70;

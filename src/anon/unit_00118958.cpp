@@ -9,7 +9,7 @@
 
 // 00118958 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00118958 {
-u32 func_0010f6f8(...) asm("func_0010f6f8");
+u32 kn__Friend__checkMpRatio(...) asm("kn__Friend__checkMpRatio");
 // count_reached_threshold_b
 extern "C" u32 func_00111e38(...) asm("func_00111e38");
 /*TARGET 00118958*/
@@ -18,7 +18,7 @@ u32 func_00118958(u32 a0) {
     u32 s0 = a0;
     u32 r2 = func_00111e38(0u);
     u32 t7 = *(u32*)((u32)s0 + (s32)(20));
-    u32 v0 = ((u32(*)(u32, f32))func_0010f6f8)(r2, *(f32*)((u32)t7 + (s32)(12)));
+    u32 v0 = ((u32(*)(u32, f32))kn__Friend__checkMpRatio)(r2, *(f32*)((u32)t7 + (s32)(12)));
     return (u32)(0u < v0);
 }
 }  // namespace n00118958
@@ -106,7 +106,7 @@ extern f32 D_00349e18 asm("D_00349e18");
 Lead118998* func_00111e38(s32) asm("func_00111e38");
 void func_00190878(Tgt118998*, s32, s32) asm("func_00190878");
 s32 func_001b58a8(void) asm("func_001b58a8");
-s32 func_0010f8c0(Model118998*) asm("func_0010f8c0");
+s32 kn__Friend__isContinueAction(Model118998*) asm("kn__Friend__isContinueAction");
 s32 func_00118958(Who118998*) asm("func_00118958");
 void kn__Stitch__calc_move_target(Who118998*, s32) asm("kn__Stitch__calc_move_target");
 void func_001168c0(Who118998*) asm("func_001168c0");
@@ -117,8 +117,8 @@ void func_001a1a50(void*, s32) asm("func_001a1a50");
 void YS__OBJ__start_pax(Model118998*, s32, s32, s32, Lead118998*) asm("YS__OBJ__start_pax");
 void* kn__Stitch__startEffect(Who118998*, s32, Model118998*, s32, s32, s32, s32, s32) asm("kn__Stitch__startEffect");
 /*TARGET 00118998*/
-s32 func_00118998(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 check) asm("func_00118998");
-s32 func_00118998(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 check)
+s32 kn__Stitch__lick(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 check) asm("kn__Stitch__lick");
+s32 kn__Stitch__lick(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 check)
 {
     Lead118998* lead = func_00111e38(0);
     if (check) {
@@ -129,7 +129,7 @@ s32 func_00118998(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 check
         if (func_001b58a8()) return 0;
         if (w->model->f268 & 0x800) return 0;
         if (w->model->f352 & 0x40000000) return 0;
-        if (!func_0010f8c0(w->model)) {
+        if (!kn__Friend__isContinueAction(w->model)) {
             if (!func_00118958(w)) return 0;
         ret1:
             return 1;
@@ -140,7 +140,7 @@ s32 func_00118998(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 check
         }
         goto ret1;
     }
-    if (!func_0010f8c0(w->model)) {
+    if (!kn__Friend__isContinueAction(w->model)) {
         w->state = 0;
         kn__Stitch__calc_move_target(w, 7);
     }
@@ -191,25 +191,25 @@ extern void* const R_0036a840[2] asm("D_0036a840") __attribute__((aligned(4))) =
 namespace n00118d10 {
 void kn__Stitch__calc_move_target(void*) asm("kn__Stitch__calc_move_target");
 void func_0017f540(void*, s32, f32, f32) asm("func_0017f540");
-void* func_001144e8(void*, u64) asm("func_001144e8");
+void* kn__FriendPersonality__proc2Action(void*, u64) asm("kn__FriendPersonality__proc2Action");
 void func_0010eed8(void*, void*, s32) asm("func_0010eed8");
 u32 kn__Friend__getFlag(void*) asm("kn__Friend__getFlag");
 // get_field2940
-void func_00112730(void*, u32) asm("func_00112730");
+void kn__Friend__setFlag(void*, u32) asm("kn__Friend__setFlag");
 // 0x00111060: definition moved into src/anon/unit_00110b00.cpp
 
 // 8-byte constant (a member-function pointer) passed by value.
 struct Pmf8 { u64 v; } __attribute__((packed));
 extern const Pmf8 D_0036a840 asm("D_0036a840");
 /*TARGET 00118d10*/
-void func_00118d10(u8* p) asm("func_00118d10");
-void func_00118d10(u8* p) {
+void kn__Stitch__move_request(u8* p) asm("kn__Stitch__move_request");
+void kn__Stitch__move_request(u8* p) {
     kn__Stitch__calc_move_target(p);
     func_0017f540(*(u8**)(p + 4) + 320, 161, 4.0f, 0.0f);
-    void* r = func_001144e8(p, D_0036a840.v);
+    void* r = kn__FriendPersonality__proc2Action(p, D_0036a840.v);
     if (r) {
         func_0010eed8(*(void**)(p + 4), r, 0);
-        func_00112730(*(void**)(p + 4), kn__Friend__getFlag(*(void**)(p + 4)) | 4);
+        kn__Friend__setFlag(*(void**)(p + 4), kn__Friend__getFlag(*(void**)(p + 4)) | 4);
     }
 }
 }  // namespace n00118d10
@@ -224,10 +224,10 @@ void func_00190128(W2404Tgt*) asm("func_00190128");
 s32 w2404_is_exist(W2404Tgt*) asm("_ZNK2YS6TARGET8is_existEv");
 s32 w2404_can_attack(W2404Tgt*) asm("_ZNK2YS6TARGET10can_attackEv");
 s32 YS__TARGET__each(W2404Tgt*, s32) asm("YS__TARGET__each");
-s32 func_00135c88(void*, W2404Obj*) asm("func_00135c88");
-void func_00135bd0(void*, W2404Obj*) asm("func_00135bd0");
+s32 kn__ObjObserver__getIndex(void*, W2404Obj*) asm("kn__ObjObserver__getIndex");
+void kn__ObjObserver__addEntry(void*, W2404Obj*) asm("kn__ObjObserver__addEntry");
 s32 w2404_entry_num(void*) asm("_ZN2kn11ObjObserver11getEntryNumEv");
-W2404Obj* func_00135d00(void*, s32) asm("func_00135d00");
+W2404Obj* kn__ObjObserver__getEntry(void*, s32) asm("kn__ObjObserver__getEntry");
 s32 w2404_is_culling(W2404Obj*) asm("_ZN2YS3OBJ10is_cullingEv");
 void kn__Friend__setAttackTarget(W2404Obj*, W2404Tgt*, s32, f32) asm("kn__Friend__setAttackTarget");
 struct W2404Party { u8 pad[0xb40]; struct W2404PC* pc; };
@@ -244,7 +244,7 @@ static inline bool w2404_valid(W2404Tgt* t) {
 static inline s32 w2404_first(void* obs, W2404Obj* cur) {
     s32 v = 0;
     if (cur) {
-        v = func_00135c88(obs, cur);
+        v = kn__ObjObserver__getIndex(obs, cur);
         if (v >= 0) v++; else v = 0;
     }
     return v;
@@ -267,8 +267,8 @@ void kn__Stitch__set_target(W2404Self* self) {
         src = &pc->tgt;
         t = *src;
         ok = w2404_valid(&t);
-        if (ok && (t.obj->flags & 0x10) && w2404_can_attack(&t) && func_00135c88(obs, t.obj) < 0) {
-            func_00135bd0(obs, t.obj);
+        if (ok && (t.obj->flags & 0x10) && w2404_can_attack(&t) && kn__ObjObserver__getIndex(obs, t.obj) < 0) {
+            kn__ObjObserver__addEntry(obs, t.obj);
         set:
             self->fr->tgt = t;
             return;
@@ -279,14 +279,14 @@ void kn__Stitch__set_target(W2404Self* self) {
         s32 i = 0;
         while ((i = YS__TARGET__each(&t, i)) != 0) {
             if (w2404_can_attack(&t) && !w2404_is_culling(t.obj)) {
-                if (func_00135c88(obs, t.obj) < 0) { func_00135bd0(obs, t.obj); self->fr->tgt = t; return; }
+                if (kn__ObjObserver__getIndex(obs, t.obj) < 0) { kn__ObjObserver__addEntry(obs, t.obj); self->fr->tgt = t; return; }
             }
         }
         func_00190128(&t);
         s32 n = w2404_entry_num(obs);
         s32 k = w2404_first(obs, cur);
         for (s32 j = k; j < k + n; j++) {
-            W2404Obj* o = func_00135d00(obs, j);
+            W2404Obj* o = kn__ObjObserver__getEntry(obs, j);
             if (!w2404_is_culling(o)) {
                 kn__Friend__setAttackTarget(o, &t, 0, 0.0f);
                 ok = w2404_valid(&t);
@@ -316,10 +316,10 @@ struct Who119000 {
 struct V119000 { f32 x, y, z, w; };
 extern V119000 D_003a99d0 asm("D_003a99d0");
 extern V119000 D_003a99e0 asm("D_003a99e0");
-s32 func_0010f8c0(Obj119000*) asm("func_0010f8c0");
+s32 kn__Friend__isContinueAction(Obj119000*) asm("kn__Friend__isContinueAction");
 void kn__Stitch__set_target(Who119000*) asm("kn__Stitch__set_target");
 Obj119000* func_00111e38(s32) asm("_ZN2kn6Friend13getPartyCharaEi");
-void func_00117808(Who119000*, V119000*) asm("func_00117808");
+void kn__Stitch__set_screen_position(Who119000*, V119000*) asm("kn__Stitch__set_screen_position");
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 s32 YS__MOTION__capture(void*, Obj119000*, s32, f32) asm("YS__MOTION__capture");
@@ -327,7 +327,7 @@ void YS__MOTION__cont_push(void*, s32, s32, f32, f32) asm("YS__MOTION__cont_push
 void YS__ENEMY__StopStartAll(s32) asm("YS__ENEMY__StopStartAll");
 void* kn__Stitch__startEffect(Who119000*, s32, Obj119000*, s32, s32, s32, s32, s32) asm("kn__Stitch__startEffect");
 void func_00117b20(Who119000*, void*) asm("func_00117b20");
-void func_00118378(Who119000*, s32) asm("func_00118378");
+void kn__Stitch__ukulele_strike(Who119000*, s32) asm("kn__Stitch__ukulele_strike");
 void* func_0010c778(Obj119000*) asm("_ZN2kn6Friend14getObjObserverEv");
 void func_00135aa0(void*) asm("_ZN2kn11ObjObserver5clearEv");
 void func_001143d8(Who119000*) asm("_ZN2kn17FriendPersonality11start_limitEv");
@@ -345,12 +345,12 @@ s32 func_00119000(Who119000* w, void* e, void* t, s32* score, u8 check) asm("fun
 s32 func_00119000(Who119000* w, void* e, void* t, s32* score, u8 check)
 {
     if (check) {
-        if (!func_0010f8c0(w->model)) return 0;
+        if (!kn__Friend__isContinueAction(w->model)) return 0;
         if (w->model->f340 != 201) return 0;
-    } else if (!func_0010f8c0(w->model)) {
+    } else if (!kn__Friend__isContinueAction(w->model)) {
         kn__Stitch__set_target(w);
         Obj119000* pc = func_00111e38(0);
-        func_00117808(w, &D_003a99d0);
+        kn__Stitch__set_screen_position(w, &D_003a99d0);
         YS__MOTION__start_2((u8*)w->model + 320, 201, 0.0f, 0.0f);
         func_0017f5e0((u8*)w->model + 320, 0, 0.0f, 0.0f, 0);
         YS__MOTION__capture((u8*)w->model + 320, pc, 257, 0.0f);
@@ -363,15 +363,15 @@ s32 func_00119108(Who119000* w, void* e, void* t, s32* score, u8 check) asm("fun
 s32 func_00119108(Who119000* w, void* e, void* t, s32* score, u8 check)
 {
     if (check) {
-        if (!func_0010f8c0(w->model)) return 0;
+        if (!kn__Friend__isContinueAction(w->model)) return 0;
         if (w->model->f340 != 205) {
             YS__ENEMY__StopStartAll(17);
             return 0;
         }
     } else {
-    if (!func_0010f8c0(w->model)) {
+    if (!kn__Friend__isContinueAction(w->model)) {
         Obj119000* pc = func_00111e38(0);
-        func_00117808(w, &D_003a99d0);
+        kn__Stitch__set_screen_position(w, &D_003a99d0);
         YS__MOTION__start_2((u8*)w->model + 320, 205, 0.0f, 0.0f);
         func_0017f5e0((u8*)w->model + 320, 0, 0.0f, 0.0f, 0);
         s32 r = YS__MOTION__capture((u8*)w->model + 320, pc, 255, 0.0f);
@@ -380,7 +380,7 @@ s32 func_00119108(Who119000* w, void* e, void* t, s32* score, u8 check)
         func_00117b20(w, kn__Stitch__startEffect(w, 4, w->model, 19, 205, 0, 1, 0));
         func_00117b20(w, kn__Stitch__startEffect(w, 4, pc, 65, -r, 0, 1, 0));
     }
-    func_00118378(w, 205);
+    kn__Stitch__ukulele_strike(w, 205);
     }
     return 1;
 }
@@ -389,19 +389,19 @@ s32 func_001192b0(Who119000* w, void* e, void* t, s32* score, u8 check) asm("fun
 s32 func_001192b0(Who119000* w, void* e, void* t, s32* score, u8 check)
 {
     if (check) {
-        if (!func_0010f8c0(w->model)) return 0;
+        if (!kn__Friend__isContinueAction(w->model)) return 0;
         if (w->model->f340 != 242) return 0;
     } else {
-        if (!func_0010f8c0(w->model)) {
+        if (!kn__Friend__isContinueAction(w->model)) {
             kn__Stitch__set_target(w);
             Obj119000* pc = func_00111e38(0);
-            func_00117808(w, &D_003a99e0);
+            kn__Stitch__set_screen_position(w, &D_003a99e0);
             YS__MOTION__start_2((u8*)w->model + 320, 242, 0.0f, 0.0f);
             s32 r = YS__MOTION__capture((u8*)w->model + 320, pc, 256, 0.0f);
             kn__Stitch__startEffect(w, 12, 0, -1, 242, 0, 1, 0);
             func_00117b20(w, kn__Stitch__startEffect(w, 13, pc, 65, -r, 0, 1, 0));
         }
-        func_00118378(w, 242);
+        kn__Stitch__ukulele_strike(w, 242);
     }
     return 1;
 }
@@ -412,7 +412,7 @@ void func_001193f0(Who119000* w)
     func_00135aa0(func_0010c778(w->model));
     func_001143d8(w);
     Obj119000* pc = func_00111e38(0);
-    func_00117808(w, &D_003a99d0);
+    kn__Stitch__set_screen_position(w, &D_003a99d0);
     YS__MOTION__start_2((u8*)w->model + 320, 0, 0.0f, 0.0f);
     YS__MOTION__capture((u8*)w->model + 320, pc, 254, 0.0f);
     func_00194648(pc, w->cam);

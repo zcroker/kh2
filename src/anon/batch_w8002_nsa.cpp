@@ -46,7 +46,7 @@ extern u8 D_001cad40;
 extern f32 D_00351fd8;
 extern void* D_00361f60;
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get();
-s32 func_001064a8(s32);
+s32 kn__vrand(s32);
 void** func_002d1260();
 bool func_001ca9c0(Obj1832*);
 void func_001ca910(Obj1832*);

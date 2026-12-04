@@ -21,8 +21,8 @@ struct Vec4 {
 void func_0011e350(u8*, u32);
 void func_0011c438(u8*);
 Obj* func_0011e7e0(u32, Obj*, u32, u32, u32);
-void func_00135c50(u8*, u32);
-void func_00135ad0(u8*);
+void kn__ObjObserver__removeEntry(u8*, u32);
+void kn__ObjObserver__update(u8*);
 void func_001391c8(u8*, u32, u32);
 void YI__IMAGE__Init(u8*, u32);
 void YI__IMAGE__InitLoadImage(u8*);  // obj_dispatch_bitfield64

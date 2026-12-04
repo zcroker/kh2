@@ -57,14 +57,14 @@ Pl10b978* func_0017df58__10b978(s32) asm("func_0017df58");
 s32 func_0016a070__10b978(Pl10b978*) asm("func_0016a070");
 void* func_001050d8__10b978(u32) asm("func_001050d8");
 s32 func_00112720__10b978(Pl10b978*) asm("func_00112720");
-void func_001136b8__10b978(void*) asm("func_001136b8");
-void func_001133f8__10b978(Pl10b978*) asm("func_001133f8");
+void kn__FriendPersonality__linkActionParam__10b978(void*) asm("kn__FriendPersonality__linkActionParam");
+void kn__Friend__disableFollowEnemy__10b978(Pl10b978*) asm("kn__Friend__disableFollowEnemy");
 extern s32 D_00341800[] asm("D_00341800");
 #define CTL10b978(fn) void fn##__10b978(void*, Pl10b978*, void*) asm(#fn);
 CTL10b978(kn__FriendPersonality__FriendPersonality) CTL10b978(kn__Goofy__Goofy) CTL10b978(kn__Donald__Donald) CTL10b978(func_001151f8)
-CTL10b978(func_00114ff8) CTL10b978(kn__Mulan__Mulan) CTL10b978(func_00114ea0) CTL10b978(func_00114af8)
-CTL10b978(func_00115738) CTL10b978(func_001154c8) CTL10b978(func_00115620) CTL10b978(func_00119c40)
-CTL10b978(func_00117c28) CTL10b978(kn__ChickenLittle__ChickenLittle) CTL10b978(func_0011a490) CTL10b978(func_0011a2a8)
+CTL10b978(func_00114ff8) CTL10b978(kn__Mulan__Mulan) CTL10b978(func_00114ea0) CTL10b978(kn__Aladdin__Aladdin_2)
+CTL10b978(func_00115738) CTL10b978(func_001154c8) CTL10b978(func_00115620) CTL10b978(kn__Genie__Genie)
+CTL10b978(kn__Stitch__Stitch) CTL10b978(kn__ChickenLittle__ChickenLittle) CTL10b978(kn__Tink__Tink_2) CTL10b978(kn__Peterpan__Peterpan)
 CTL10b978(func_00114c30) CTL10b978(func_00115350)
 static inline void* Tab10b978(s32 k) { return (u8*)D_00341800 + D_00341800[k]; }
 #define NEW10b978(sz, fn) { void* c = func_001050d8__10b978(sz); fn##__10b978(c, p, Tab10b978(p->kind)); p->ctl = c; }
@@ -110,7 +110,7 @@ void func_0010b978(Pl10b978* p)
         else p->kind = 1;
         NEW10b978(48, kn__Goofy__Goofy)
         break;
-    case 5: p->kind = 2; NEW10b978(20, func_00114af8) break;
+    case 5: p->kind = 2; NEW10b978(20, kn__Aladdin__Aladdin_2) break;
     case 6: p->kind = 4; NEW10b978(20, kn__Mulan__Mulan) break;
     case 7: p->kind = 5; NEW10b978(20, func_00114ea0) break;
     case 8: p->kind = 6; NEW10b978(20, func_00114ff8) break;
@@ -123,16 +123,16 @@ void func_0010b978(Pl10b978* p)
     case 200: {
         p->kind = 14;
         void* c = func_001050d8__10b978(1936);
-        func_00117c28__10b978(c, p, Tab10b978(p->kind));
+        kn__Stitch__Stitch__10b978(c, p, Tab10b978(p->kind));
         p->ctl = c;
         p->pair.a = D_0036a448.a;
         p->pair.b = D_0036a448.b;
         p->flags |= 2;
         break;
     }
-    case 201: p->kind = 15; { void* c = func_001050d8__10b978(24); func_00119c40__10b978(c, p, Tab10b978(p->kind)); p->ctl = c; p->flags |= 0x800; } break;
-    case 202: p->kind = 16; { void* c = func_001050d8__10b978(20); func_0011a2a8__10b978(c, p, Tab10b978(p->kind)); p->ctl = c; p->flags |= 0x800; } break;
-    case 203: p->kind = 17; { void* c = func_001050d8__10b978(20); func_0011a490__10b978(c, p, Tab10b978(p->kind)); p->ctl = c; p->flags |= 0x802; } break;
+    case 201: p->kind = 15; { void* c = func_001050d8__10b978(24); kn__Genie__Genie__10b978(c, p, Tab10b978(p->kind)); p->ctl = c; p->flags |= 0x800; } break;
+    case 202: p->kind = 16; { void* c = func_001050d8__10b978(20); kn__Peterpan__Peterpan__10b978(c, p, Tab10b978(p->kind)); p->ctl = c; p->flags |= 0x800; } break;
+    case 203: p->kind = 17; { void* c = func_001050d8__10b978(20); kn__Tink__Tink_2__10b978(c, p, Tab10b978(p->kind)); p->ctl = c; p->flags |= 0x802; } break;
     case 204: {
         p->kind = 18;
         void* c = func_001050d8__10b978(80);
@@ -140,7 +140,7 @@ void func_0010b978(Pl10b978* p)
         p->ctl = c;
         p->pair.a = D_0036a450.a;
         p->pair.b = D_0036a450.b;
-        func_001133f8__10b978(p);
+        kn__Friend__disableFollowEnemy__10b978(p);
         break;
     }
     default: {
@@ -151,7 +151,7 @@ void func_0010b978(Pl10b978* p)
     }
     }
     if (func_00112720__10b978(p)) p->flags2 |= 2;
-    func_001136b8__10b978(p->ctl);
+    kn__FriendPersonality__linkActionParam__10b978(p->ctl);
 }
 }  // namespace n0010b978
 
@@ -192,14 +192,14 @@ Pl10c078* func_0017df58__10c078(s32) asm("func_0017df58");
 s32 func_0016a070__10c078(Pl10c078*) asm("func_0016a070");
 void* func_001050d8__10c078(u32) asm("func_001050d8");
 s32 func_00112720__10c078(Pl10c078*) asm("func_00112720");
-void func_001136b8__10c078(void*) asm("func_001136b8");
-void func_001133f8__10c078(Pl10c078*) asm("func_001133f8");
+void kn__FriendPersonality__linkActionParam__10c078(void*) asm("kn__FriendPersonality__linkActionParam");
+void kn__Friend__disableFollowEnemy__10c078(Pl10c078*) asm("kn__Friend__disableFollowEnemy");
 extern s32 D_00341800[] asm("D_00341800");
 #define CTL10c078(fn) void fn##__10c078(void*, Pl10c078*, void*) asm(#fn);
 CTL10c078(kn__FriendPersonality__FriendPersonality) CTL10c078(kn__Goofy__Goofy) CTL10c078(kn__Donald__Donald) CTL10c078(func_001151f8)
-CTL10c078(func_00114ff8) CTL10c078(kn__Mulan__Mulan) CTL10c078(func_00114ea0) CTL10c078(func_00114af8)
-CTL10c078(func_00115738) CTL10c078(func_001154c8) CTL10c078(func_00115620) CTL10c078(func_00119c40)
-CTL10c078(func_00117c28) CTL10c078(kn__ChickenLittle__ChickenLittle) CTL10c078(func_0011a490) CTL10c078(func_0011a2a8)
+CTL10c078(func_00114ff8) CTL10c078(kn__Mulan__Mulan) CTL10c078(func_00114ea0) CTL10c078(kn__Aladdin__Aladdin_2)
+CTL10c078(func_00115738) CTL10c078(func_001154c8) CTL10c078(func_00115620) CTL10c078(kn__Genie__Genie)
+CTL10c078(kn__Stitch__Stitch) CTL10c078(kn__ChickenLittle__ChickenLittle) CTL10c078(kn__Tink__Tink_2) CTL10c078(kn__Peterpan__Peterpan)
 CTL10c078(func_00114c30) CTL10c078(func_00115350)
 static inline void* Tab10c078(s32 k) { return (u8*)D_00341800 + D_00341800[k]; }
 #define NEW10c078(sz, fn) { void* c = func_001050d8__10c078(sz); fn##__10c078(c, p, Tab10c078(p->kind)); p->ctl = c; }
@@ -244,7 +244,7 @@ void kn__Friend__Friend(Pl10c078* p)
         else p->kind = 1;
         NEW10c078(48, kn__Goofy__Goofy)
         break;
-    case 5: p->kind = 2; NEW10c078(20, func_00114af8) break;
+    case 5: p->kind = 2; NEW10c078(20, kn__Aladdin__Aladdin_2) break;
     case 6: p->kind = 4; NEW10c078(20, kn__Mulan__Mulan) break;
     case 7: p->kind = 5; NEW10c078(20, func_00114ea0) break;
     case 8: p->kind = 6; NEW10c078(20, func_00114ff8) break;
@@ -257,16 +257,16 @@ void kn__Friend__Friend(Pl10c078* p)
     case 200: {
         p->kind = 14;
         void* c = func_001050d8__10c078(1936);
-        func_00117c28__10c078(c, p, Tab10c078(p->kind));
+        kn__Stitch__Stitch__10c078(c, p, Tab10c078(p->kind));
         p->ctl = c;
         p->pair.a = D_0036a448_x11764.a;
         p->pair.b = D_0036a448_x11764.b;
         p->flags |= 2;
         break;
     }
-    case 201: p->kind = 15; { void* c = func_001050d8__10c078(24); func_00119c40__10c078(c, p, Tab10c078(p->kind)); p->ctl = c; p->flags |= 0x800; } break;
-    case 202: p->kind = 16; { void* c = func_001050d8__10c078(20); func_0011a2a8__10c078(c, p, Tab10c078(p->kind)); p->ctl = c; p->flags |= 0x800; } break;
-    case 203: p->kind = 17; { void* c = func_001050d8__10c078(20); func_0011a490__10c078(c, p, Tab10c078(p->kind)); p->ctl = c; p->flags |= 0x802; } break;
+    case 201: p->kind = 15; { void* c = func_001050d8__10c078(24); kn__Genie__Genie__10c078(c, p, Tab10c078(p->kind)); p->ctl = c; p->flags |= 0x800; } break;
+    case 202: p->kind = 16; { void* c = func_001050d8__10c078(20); kn__Peterpan__Peterpan__10c078(c, p, Tab10c078(p->kind)); p->ctl = c; p->flags |= 0x800; } break;
+    case 203: p->kind = 17; { void* c = func_001050d8__10c078(20); kn__Tink__Tink_2__10c078(c, p, Tab10c078(p->kind)); p->ctl = c; p->flags |= 0x802; } break;
     case 204: {
         p->kind = 18;
         void* c = func_001050d8__10c078(80);
@@ -274,7 +274,7 @@ void kn__Friend__Friend(Pl10c078* p)
         p->ctl = c;
         p->pair.a = D_0036a450_x11765.a;
         p->pair.b = D_0036a450_x11765.b;
-        func_001133f8__10c078(p);
+        kn__Friend__disableFollowEnemy__10c078(p);
         break;
     }
     default: {
@@ -285,7 +285,7 @@ void kn__Friend__Friend(Pl10c078* p)
     }
     }
     if (func_00112720__10c078(p)) p->flags2 |= 2;
-    func_001136b8__10c078(p->ctl);
+    kn__FriendPersonality__linkActionParam__10c078(p->ctl);
 }
 }  // namespace n0010c078
 
@@ -306,15 +306,15 @@ u32 Friend::getObjObserver() {
 
 // 0010c7b0 (was src/anon/batch_w21.cpp)
 namespace n0010c7b0 {
-void func_00135dc8(void*) asm("func_00135dc8");
+void kn__EffectObserver__Create(void*) asm("kn__EffectObserver__Create");
 /*TARGET 0010c7b0*/
 // 001050d8: moved to src/common/area.cpp
 
-u32 func_0010c7b0(u8* p) asm("func_0010c7b0");
+u32 kn__Friend__getEffectObserver(u8* p) asm("kn__Friend__getEffectObserver");
 // 001050d8: moved to src/common/area.cpp
 
-u32 func_0010c7b0(u8* p) {  // obj_get_sub_lazy
-    if (*(u32*)(p + 2908) == 0) func_00135dc8(p + 2908);
+u32 kn__Friend__getEffectObserver(u8* p) {  // obj_get_sub_lazy
+    if (*(u32*)(p + 2908) == 0) kn__EffectObserver__Create(p + 2908);
     return *(u32*)(p + 2908);
 }
 }  // namespace n0010c7b0
@@ -334,8 +334,8 @@ namespace n0010c7f0 {
 void YS__FRIEND___OVR_initialize(void*) asm("YS__FRIEND___OVR_initialize");
 typedef void (*VFn)(void*);
 /*TARGET 0010c7f0*/
-void func_0010c7f0(u8* p) asm("func_0010c7f0");
-void func_0010c7f0(u8* p) {
+void kn__Friend___OVR_initialize(u8* p) asm("kn__Friend___OVR_initialize");
+void kn__Friend___OVR_initialize(u8* p) {
     YS__FRIEND___OVR_initialize(p);
     void* o = *(void**)(p + 2912);
     (*(VFn*)((*(u8**)o) + 20))(o);
@@ -359,10 +359,10 @@ namespace n0010c850 {
 /*TARGET 0010c850*/
 // 0010a580: moved to src/anon/unit_00109c30.cpp
 
-void func_0010c850(u8* a0) asm("_Z13func_0010c850Ph");
+void kn__Friend___OVR__destroy(u8* a0) asm("_Z25kn__Friend___OVR__destroyPh");
 // 0010a580: moved to src/anon/unit_00109c30.cpp
 
-void func_0010c850(u8* a0) {
+void kn__Friend___OVR__destroy(u8* a0) {
     u8* s0 = a0;
 
     u32 p = *(u32*)(s0 + 2904);
@@ -496,8 +496,8 @@ void func_0010cac8(u8* a0, u32 a1, f32 f12) {  // set_bit_and_fields
 namespace n0010cae8 {
 struct W2031_V5 { s32 v[5]; };
 /*TARGET 0010cae8*/
-void func_0010cae8(u8* a0, u8* a1) asm("func_0010cae8");
-void func_0010cae8(u8* a0, u8* a1) {
+void kn__Friend__setCommandAttack(u8* a0, u8* a1) asm("kn__Friend__setCommandAttack");
+void kn__Friend__setCommandAttack(u8* a0, u8* a1) {
     *(u16*)(a0 + 0xc30) = 1;
     *(W2031_V5*)(a0 + 0xc38) = *(W2031_V5*)(a0 + 0x9f4);
     *(s32*)(a0 + 0xb78) = 0;
@@ -535,8 +535,8 @@ void YS_TARGET_set_obj(void* t, void* o, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OB
 void* YS_ITEM_GetCommandElem(s32) asm("_ZN2YS4ITEM14GetCommandElemEi");
 void YS__PARTY__exec_item(void*, void*, void*, s32) asm("YS__PARTY__exec_item");
 /*TARGET 0010cbc8*/
-void func_0010cbc8(u8* p, s32 item, void* obj, s32 d) asm("func_0010cbc8");
-void func_0010cbc8(u8* p, s32 item, void* obj, s32 d) {
+void kn__Friend__setCommandItem(u8* p, s32 item, void* obj, s32 d) asm("kn__Friend__setCommandItem");
+void kn__Friend__setCommandItem(u8* p, s32 item, void* obj, s32 d) {
     void* t = p + 0x9f4;
     if (obj == 0) return;
     *(s32*)(p + 0xb78) = 0;
@@ -556,10 +556,10 @@ namespace n0010cc70 {
 /*TARGET 0010cc70*/
 // 0010ae90: moved to src/anon/unit_0010a918.cpp
 
-u32 func_0010cc70(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0010cc70jjjj");
+u32 kn__Friend__getEnemyVec(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23kn__Friend__getEnemyVecjjjj");
 // 0010ae90: moved to src/anon/unit_0010a918.cpp
 
-u32 func_0010cc70(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn__Friend__getEnemyVec(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -576,7 +576,7 @@ u32 func_0010cc80(u8* a0) {
     u32 s1 = 0;
 
     if ((*(u32*)(a0 + 2940) & 0x40) == 0) {
-        if (func_00112d90(s0) != 0) {
+        if (kn__Friend__is_active_enemy_target(s0) != 0) {
             u32 v0 = func_001901c0(s0);
             s1 = (v0 != 0);
         }
@@ -593,12 +593,12 @@ namespace n0010cce0 {
 // --- 0010cce0
 // Advance the object iterator until an object passing the check is found.
 void* func_001b9bc8p(void*) asm("YS__OBJ__Each");
-bool func_00112d28(void*) asm("func_00112d28");
+bool kn__Friend__is_active_enemy_obj(void*) asm("kn__Friend__is_active_enemy_obj");
 /*TARGET 0010cce0*/
-void* func_0010cce0(void* p) asm("func_0010cce0");
-void* func_0010cce0(void* p) {
+void* kn__Friend__eachEnemy(void* p) asm("kn__Friend__eachEnemy");
+void* kn__Friend__eachEnemy(void* p) {
     while ((p = func_001b9bc8p(p)) != 0) {
-        if (func_00112d28(p)) break;
+        if (kn__Friend__is_active_enemy_obj(p)) break;
     }
     return p;
 }

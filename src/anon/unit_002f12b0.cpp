@@ -19,7 +19,7 @@ void sceVu0RotMatrixZ(void*, void*, f32);
 void func_00107330(s32, f32, f32, f32);
 void func_00102448(void*, u32);
 u8* func_00167f18(u32);
-void func_001039f8(void);
+void MENU__pauseExit(void);
 u8* func_00103eb0(void);
 void* TASK_MANAGER__create_thread(u32, u32, u32, void (*)(void*), u32);
 extern f32 D_00349e10;
@@ -158,11 +158,11 @@ void func_002f1670(u8* o) {
     func_002f1480(o, r);
 }
 
-// --- 002f1758: task: every frame, if pad flag bit 1 is set, call func_001039f8.
+// --- 002f1758: task: every frame, if pad flag bit 1 is set, call MENU__pauseExit.
 void func_002f1758(void* t) {
     func_00102448(t, 1);
     for (;;) {
-        if (*(u64*)(func_00167f18(0) + 8) & 2) func_001039f8();
+        if (*(u64*)(func_00167f18(0) + 8) & 2) MENU__pauseExit();
         func_00102448(t, 0);
     }
 }

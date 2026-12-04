@@ -13,14 +13,14 @@ struct VT53c8 { void (*f0)(void*); };
 struct M53c8 { VT53c8* vt; };
 void clearDrawFrameDisable() asm("_ZN2dk21clearDrawFrameDisableEv");
 void storeImage() asm("_ZN2dk10storeImageEv");
-void func_001041f0(u32) asm("func_001041f0");
+void setGumiBattleStageNo(u32) asm("setGumiBattleStageNo");
 M53c8* getGumiMenuMode() asm("_Z15getGumiMenuModev");
 void func_001024a8(u8*) asm("func_001024a8");
 void func_002c53c8(u8* t) asm("func_002c53c8");
 void func_002c53c8(u8* t) {
     clearDrawFrameDisable();
     storeImage();
-    func_001041f0(*(u32*)(t + 4));
+    setGumiBattleStageNo(*(u32*)(t + 4));
     M53c8* m = getGumiMenuMode();
     m->vt->f0(m);
     func_001024a8(t);

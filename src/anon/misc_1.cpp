@@ -4,7 +4,7 @@
 
 void func_00108990(void* self);  // 00108990: moved to src/anon/unit_001085a8.cpp
 
-s32 func_001137e0(void* self);  // 0x001137e0: definition moved into src/anon/unit_00113628.cpp
+s32 kn__FriendPersonality__getActionTblSize(void* self);  // 0x001137e0: definition moved into src/anon/unit_00113628.cpp
 
 s32 kn__FriendPersonality__getActionTable(void* self);  // 0x001137e8: definition moved into src/anon/unit_00113628.cpp
 

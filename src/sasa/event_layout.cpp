@@ -1,5 +1,6 @@
 // sa::EVENT layout, tag, treasure, light and screen commands. Linked unit 0x22c4b8-0x22cf18.
 #include "../common/types.h"
+#include "event_layout.hpp"
 
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Seg { V4 a, b; };
@@ -97,13 +98,14 @@ void sa__EVENT__layout_read_set(char* name) {
 }
 
 void sa__EVENT__set_bin_seq_layout_noname(u8* a0) {
-    if (sa__EVENT__checkStart(*(s16*)(a0 + 4)) != 0) {
+    EvCmdUH* c = (EvCmdUH*)a0;
+    if (sa__EVENT__checkStart(c->start) != 0) {
         return;
     }
-    if (sa__EVENT__isJumpMode(*(s16*)(a0 + 4)) != 0) {
+    if (sa__EVENT__isJumpMode(c->start) != 0) {
         return;
     }
-    func_00153f08(sa__EVENT__getLayoutFileName((char*)(a0 + 8)), *(u16*)(a0 + 6));
+    func_00153f08(sa__EVENT__getLayoutFileName(c->name), c->field_6);
 }
 
 s32 func_0022c758(void);
@@ -144,13 +146,14 @@ s32 func_0022c758(void) {
 void sa__EVENT__callTag(s32 a);
 
 void func_0022c7c0(u8* a0) {
-    if (sa__EVENT__checkStart(*(s16*)(a0 + 4)) != 0) {
+    EvCmdH* c = (EvCmdH*)a0;
+    if (sa__EVENT__checkStart(c->start) != 0) {
         return;
     }
-    if (sa__EVENT__isJumpMode(*(s16*)(a0 + 4)) != 0) {
+    if (sa__EVENT__isJumpMode(c->start) != 0) {
         return;
     }
-    s32 v0 = func_00227ca8(a0 + 8);
+    s32 v0 = func_00227ca8(c->data_8);
     if (v0 >= 100) {
         sa__EVENT__callTag(v0);
         return;
@@ -162,15 +165,16 @@ void func_0022c7c0(u8* a0) {
     ((void (*)(s32))fp)(v0);
 }
 
+// The casts through f32* keep the original load/store order (plain field access reschedules).
 void sa__mu060Task(u8* p) {
     Seg s;
     f32 z = 0.0f;
-    f32 y = *(f32*)(p + 8);
+    f32 y = *(f32*)&((EvTask*)p)->work;
     func_00144490(&s, -18000.0f, z, y - 187.5f, 18000.0f, z, y + 187.5f);
     YS__CROWD_N_MU060__MakeBow(&s);
-    *(f32*)(p + 8) -= 375.0f;
-    *(f32*)(p + 4) -= D_00349e10;
-    if (*(f32*)(p + 4) < z) func_001024a8(p);
+    *(f32*)&((EvTask*)p)->work -= 375.0f;
+    *(f32*)&((EvTask*)p)->field_4 -= D_00349e10;
+    if (*(f32*)&((EvTask*)p)->field_4 < z) func_001024a8(p);
 }
 
 void sa__EVENT__callTag(s32 a) {
@@ -178,23 +182,24 @@ void sa__EVENT__callTag(s32 a) {
     case 101: func_001991a8(135, 0); break;
     case 100: sa__MUSICAL__result(135); break;
     case 200: {
-        u8* o = func_00102c18(1, sa__EVENT__getEventPriority(), (void*)sa__mu060Task);
-        *(f32*)(o + 4) = 64.0f;
-        *(f32*)(o + 8) = -6850.0f;
+        EvTask* o = (EvTask*)func_00102c18(1, sa__EVENT__getEventPriority(), (void*)sa__mu060Task);
+        o->field_4 = 64.0f;
+        o->work.f = -6850.0f;
         break;
     }
     }
 }
 
 void func_0022c998(u8* a0) {
-    if (sa__EVENT__checkStart(*(s16*)(a0 + 4)) != 0) {
+    EvCmdUH* c = (EvCmdUH*)a0;
+    if (sa__EVENT__checkStart(c->start) != 0) {
         return;
     }
-    if (sa__EVENT__isJumpMode(*(s16*)(a0 + 4)) != 0) {
+    if (sa__EVENT__isJumpMode(c->start) != 0) {
         return;
     }
     YS__TREASURE__IsInfoEmpty();
-    dk::TREASURE_INFO::openEventInfo(*(u16*)(a0 + 6));
+    dk::TREASURE_INFO::openEventInfo(c->field_6);
 }
 
 void func_0022c9f0(u32 a0) { D_0035de50 = (Tbl*)a0; }
@@ -225,32 +230,34 @@ void sa__EVENT__vibTask(u8* a0);
 void sa__EVENT__vibTaskFinalizer(u8* a0);
 
 void sa__EVENT__set_bin_vib_data(u8* p) {
-    if (sa__EVENT__checkStart(*(s16*)(p + 4))) return;
-    if (sa__EVENT__isJumpMode(*(s16*)(p + 4))) return;
-    u8* o = func_00102c18(1, sa__EVENT__getEventPriority(), (void*)sa__EVENT__vibTask);
-    *(void**)(o + 48) = (void*)sa__EVENT__vibTaskFinalizer;
+    EvCmdH* c = (EvCmdH*)p;
+    if (sa__EVENT__checkStart(c->start)) return;
+    if (sa__EVENT__isJumpMode(c->start)) return;
+    EvTask* o = (EvTask*)func_00102c18(1, sa__EVENT__getEventPriority(), (void*)sa__EVENT__vibTask);
+    o->finalizer = (void*)sa__EVENT__vibTaskFinalizer;
     u8* z = func_001063c0(4, func_001050c8());
     func_0023cd68(z);
-    *(u8**)(o + 8) = z;
-    YI__VIBRATION__Create(p + 8);
+    o->work.p = z;
+    YI__VIBRATION__Create(c->data_8);
 }
 
 void sa__EVENT__vibTask(u8* a0) {
-    u8* p = *(u8**)(a0 + 8);
+    EvTask* t = (EvTask*)a0;
+    EvVObj* p = t->work.obj;
     if (YI__VIBRATION__IsBusy(a0) != 0) {
         return;
     }
     if (p != 0) {
-        (*(void (**)(u8*))(*(u8**)p + 4))(p);
+        p->vtbl[1](p);
     }
-    *(u32*)(a0 + 8) = 0;
+    t->work.p = 0;
     func_001024a8(a0);
 }
 
 void sa__EVENT__vibTaskFinalizer(u8* a0) {
-    u8* p = *(u8**)(a0 + 8);
+    EvVObj* p = ((EvTask*)a0)->work.obj;
     if (p != 0) {
-        (*(void (**)(u8*))(*(u8**)p + 4))(p);
+        p->vtbl[1](p);
     }
 }
 
@@ -269,12 +276,13 @@ void sa__EVENT__set_bin_seq_fade(C22cc38* c) {
 }
 
 void sa__EVENT__set_bin_seq_blur(u8* o) {
-    if (sa__EVENT__checkStart(*(s16*)(o + 4))) return;
+    EvCmdB* c = (EvCmdB*)o;
+    if (sa__EVENT__checkStart(c->start)) return;
     s32 a;
-    if (!o[6]) {
-        func_0014a768(o[7]);
-        func_0014a788(*(s16*)(o + 12) >> 1, *(s16*)(o + 14) >> 1);
-        if (func_00227c78(o + 8) != 0.0f) dk__Blur__setBlurRot(*(s16*)(o + 16), func_00227c78(o + 8));
+    if (!c->field_6) {
+        func_0014a768(c->field_7);
+        func_0014a788(c->u.h.field_c >> 1, c->u.h.field_e >> 1);
+        if (func_00227c78(c->data_8) != 0.0f) dk__Blur__setBlurRot(c->u.h.field_10, func_00227c78(c->data_8));
         dk__Blur__setBlurType(1);
         a = 1;
     } else a = 0;
@@ -282,10 +290,11 @@ void sa__EVENT__set_bin_seq_blur(u8* o) {
 }
 
 void sa__EVENT__set_bin_seq_obj_pause(u8* a0) {
-    if (sa__EVENT__checkStart(*(s16*)(a0 + 4)) != 0) {
+    EvCmdB* c = (EvCmdB*)a0;
+    if (sa__EVENT__checkStart(c->start) != 0) {
         return;
     }
-    if (*(u8*)(a0 + 6) == 0) {
+    if (c->field_6 == 0) {
         YS__STATUS__StopStart();
     } else {
         func_00191a38();
@@ -293,10 +302,11 @@ void sa__EVENT__set_bin_seq_obj_pause(u8* a0) {
 }
 
 void sa__EVENT__set_bin_seq_glow(u8* a0) {
-    if (sa__EVENT__checkStart(*(s16*)(a0 + 4)) != 0) {
+    EvCmdB* c = (EvCmdB*)a0;
+    if (sa__EVENT__checkStart(c->start) != 0) {
         return;
     }
-    if (*(u8*)(a0 + 6) == 0) {
+    if (c->field_6 == 0) {
         func_0015e018();
     } else {
         func_0015e038();
@@ -346,29 +356,31 @@ void sa__shakeTask(u8* a) {
 }
 
 void sa__EVENT__set_bin_shake(s16* p) {
-    if (sa__EVENT__checkStart(p[2])) return;
-    if (sa__EVENT__isJumpMode(p[2])) return;
-    f32 h = (f32)p[6];
-    func_002f1460(&D_01dad990, p[7], (f32)p[3], (f32)p[4], (f32)p[5], h + h);
+    EvCmdShake* c = (EvCmdShake*)p;
+    if (sa__EVENT__checkStart(c->start)) return;
+    if (sa__EVENT__isJumpMode(c->start)) return;
+    f32 h = (f32)c->field_c;
+    func_002f1460(&D_01dad990, c->field_e, (f32)c->field_6, (f32)c->field_8, (f32)c->field_a, h + h);
     func_00102c18(1, 29999, (void*)sa__shakeTask);
 }
 
 void sa__EVENT__blackFogTask(u8* a0) {
-    u8* s = *(u8**)(a0 + 8);
+    EvTask* t = (EvTask*)a0;
+    f32* s = t->work.fp;
     if (func_0014f0e0(s) != 0) {
         goto done;
     }
-    dk__MapColor__setFogFar(*(f32*)s);
+    dk__MapColor__setFogFar(*s);
     func_00106420(s);
-    *(u32*)(a0 + 8) = 0;
+    t->work.p = 0;
     func_001024a8(a0);
     return;
 done:
-    dk__MapColor__setFogFar(*(f32*)s);
+    dk__MapColor__setFogFar(*s);
 }
 
 void sa__EVENT__blackFogTaskFinalizer(u8* a0) {
-    void* p = *(void**)(a0 + 8);
+    void* p = ((EvTask*)a0)->work.p;
     if (p == 0) {
         return;
     }
@@ -379,11 +391,11 @@ void sa__EVENT__set_bin_black_fog(P22d098* p) {
     if (sa__EVENT__checkStart(p->h4)) return;
     s32 id = sa__EVENT__getEventPriority();
     if (!sa__EVENT__isJumpMode(p->h4)) {
-        u8* s1 = func_00102c18(1, id, (void*)sa__EVENT__blackFogTask);
-        *(void**)(s1 + 48) = (void*)sa__EVENT__blackFogTaskFinalizer;
+        EvTask* s1 = (EvTask*)func_00102c18(1, id, (void*)sa__EVENT__blackFogTask);
+        s1->finalizer = (void*)sa__EVENT__blackFogTaskFinalizer;
         f32* o = (f32*)func_001063c0(12, func_001050c8());
         ((UUd098*)o)[0].u = 0; ((UUd098*)o)[1].u = 0; o[2] = 1.0f;
-        ((UUd098*)(s1 + 8))->p = o;
+        ((UUd098*)&s1->work)->p = o;
         f32 a = ((UUd098*)&p->h6)->h;
         f32 x = func_00227c78(p->x8);
         a = a + a;
@@ -394,16 +406,18 @@ void sa__EVENT__set_bin_black_fog(P22d098* p) {
 }
 
 void sa__EVENT__set_bin_fog(u8* p) {
-    if (sa__EVENT__checkStart(*(s16*)(p + 4))) return;
-    u32 v = func_00227ca8(p + 8);
-    dk__MapColor__setFog(v, p[12], p[13], p[14], p[6], p[7]);
+    EvCmdB* c = (EvCmdB*)p;
+    if (sa__EVENT__checkStart(c->start)) return;
+    u32 v = func_00227ca8(c->data_8);
+    dk__MapColor__setFog(v, c->u.b[0], c->u.b[1], c->u.b[2], c->field_6, c->field_7);
 }
 
 void func_0022d238(u8* a0) {
-    if (sa__EVENT__checkStart(*(s16*)(a0 + 4)) != 0) {
+    EvCmdH* c = (EvCmdH*)a0;
+    if (sa__EVENT__checkStart(c->start) != 0) {
         return;
     }
-    if (*(s16*)(a0 + 6) == 0) {
+    if (c->field_6 == 0) {
         func_0015f700();
     } else {
         func_0015f6e8();
@@ -411,10 +425,11 @@ void func_0022d238(u8* a0) {
 }
 
 void sa__EVENT__set_bin_hide_fobj(u8* a0) {
-    if (sa__EVENT__checkStart(*(s16*)(a0 + 4)) != 0) {
+    EvCmdH* c = (EvCmdH*)a0;
+    if (sa__EVENT__checkStart(c->start) != 0) {
         return;
     }
-    if (*(s16*)(a0 + 6) == 0) {
+    if (c->field_6 == 0) {
         YS__OBJ__Hide(2000);
         return;
     }

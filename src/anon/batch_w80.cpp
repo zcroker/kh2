@@ -338,7 +338,7 @@ s32 func_00287db0(void);
 s32 func_0028acc8(u32);
 s32 func_00139d78(void*);
 void Tz__HEFT__LeaveAll(void);
-void func_001039f8(void);
+void MENU__pauseExit(void);
 void Tz__HEFT__CtrlTop(void);
 void func_002442b8(void);
 s32 func_001a6d08(u32);

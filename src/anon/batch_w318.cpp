@@ -29,15 +29,15 @@ int func_00190140(void*);
 int func_00190680(void*, T318*);
 int func_001b58a8(void);
 int func_00112720(void*);  // check_2924_lt14
-void func_0010df18(A318* p);  // 0x0010df18: definition moved into src/anon/unit_0010dee8.cpp
+void kn__Friend__searchEnemy(A318* p);  // 0x0010df18: definition moved into src/anon/unit_0010dee8.cpp
 
-u32 func_001064a8(int);  // int_to_float_scaled
+u32 kn__vrand(int);  // int_to_float_scaled
 void func_0018c438(R318c*);
 int func_0018c528(int);
 int YS__OBJ__SearchByEntry(s32);
-f32 func_00106558(f32);
+f32 kn__vrandf(f32);
 f32 func_001db510(O318*, Q318);
-f32 func_001065a8(f32, f32);
+f32 kn__vrandf_range(f32, f32);
 int YS__NPC__RTN_ACTION__lot(R318c* o, Q318* v, int n, E318c* tab, O318* obj, f32 fa, f32 fb);  // 0x0018c650: definition moved into src/yasui/libys/npc.cpp
 
 s32 func_0013dda0(int);

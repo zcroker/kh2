@@ -810,7 +810,7 @@ static inline __attribute__((always_inline)) W93Vec operator*(const W93Vec& a, f
 { W93Vec r; asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(&a), "f"(k) : "$8", "memory"); return r; }
 struct W93Ver { u32 a, b, c; };
 void* func_00105c30(void) asm("func_00105c30");
-W93Ver* func_00105c48(void*) asm("func_00105c48");
+W93Ver* REGION__GetProductCode(void*) asm("REGION__GetProductCode");
 // entry12_34cae4
 u32 func_002402e0(void) asm("func_002402e0");
 void func_002fee78(char*, const char*, ...) asm("func_002fee78");
@@ -825,7 +825,7 @@ void Tz__MCard__GetFname(char* buf, s32 a, s32 mode) asm("Tz__MCard__GetFname");
 // Formats the version/build string for the given mode.
 void Tz__MCard__GetFname(char* buf, s32 a, s32 mode)
 {
-    W93Ver* v = func_00105c48(func_00105c30());  // entry12_34cae4
+    W93Ver* v = REGION__GetProductCode(func_00105c30());  // entry12_34cae4
     if (a < 0) {
         func_002fee78(buf, D_00371658, func_002402e0(), v->a, v->b, v->c);
     } else if (mode == 1) {

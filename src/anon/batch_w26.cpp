@@ -30,7 +30,7 @@ struct W26Blk {
 inline void* operator new(unsigned int, void* p) { return p; }
 
 extern "C" {
-void* func_0010cce0(void*);
+void* kn__Friend__eachEnemy(void*);
 s32 obj_is_culling(void*) asm("_ZN2YS3OBJ10is_cullingEv");
 void* kn__ModelMulti__getModel(void*, s32);  // list_nth_node_rel
 void loadImage(u32) asm("_ZN2dk9loadImageEj");

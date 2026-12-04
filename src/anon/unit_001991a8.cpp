@@ -55,7 +55,7 @@ static WATCH_LIST s_list;
 
 extern "C" {
 extern s32 D_00350438;
-void func_00105de0(s32);
+void SHOP__StartMenu(s32);
 void func_002430b0(s32);
 s32 YS__OBJ__SearchBySerial(s32);
 void func_00196b28(s32, s32);
@@ -75,7 +75,7 @@ s32 func_001991a8(s32 n, s32 a) {
     case 102: case 103: case 104: case 105: case 106: case 107: case 108: case 109:
     case 110: case 111: case 112: case 113: case 114: case 115: case 116: case 117:
     case 131: case 132: case 133: case 138:
-        func_00105de0(n);
+        SHOP__StartMenu(n);
         break;
     case 22: case 70: case 79: case 87: case 88: case 89: case 98: case 100: case 101:
     case 118: case 129:

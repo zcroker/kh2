@@ -13,7 +13,7 @@ extern u8 D_0037aa08;
 
 extern u8 D_0037a4b0;
 
-void func_00100690(void*, u32);
+void __register_frame_info(void*, u32);
 
 void func_00000000(void*) __attribute__((weak));
 
@@ -31,7 +31,7 @@ u32 func_00104190(void);
 
 u32 func_001045f0(void);
 
-void func_00102180(void*);
+void GAME_MODE__getExecMode(void*);
 
 extern u8 D_0032ba48;
 
@@ -57,7 +57,7 @@ u32 func_002ee530();
 
 void YS__RECOV__Exec(u32);
 
-void func_00104e18();
+void AREA__Exit();
 
 void YS__CONTINUE__Load();
 
@@ -134,7 +134,7 @@ void YS__FRIEND___OVR__destroy(void*);
 
 u32 func_00190878(...);
 
-u32 func_00112d90(void*);
+u32 kn__Friend__is_active_enemy_target(void*);
 
 u32 func_001901c0(void*);
 
@@ -158,19 +158,19 @@ u32 func_00190140(...);
 
 u32 func_00112c80(u32 a0);
 
-u32 func_00112d28(u32 a0);
+u32 kn__Friend__is_active_enemy_obj(u32 a0);
 
-void func_001130b0(void* a0, u32 a1, u32 a2, u32 a3);
+void kn__Friend__strike(void* a0, u32 a1, u32 a2, u32 a3);
 
-u32 func_0010f8c0(u32 a0);
+u32 kn__Friend__isContinueAction(u32 a0);
 
-void func_0010f880(f32 a0, f32 a1, u32 a2);
+void kn__Friend__setActionTimer(f32 a0, f32 a1, u32 a2);
 
 void func_00110630(u32 a0);
 
 u32 func_0010f8e0(u32 a0);
 
-f32 func_0010f8a8(u32 a0);
+f32 kn__Friend__getActionTimer(u32 a0);
 
 u32 func_0010ef48(u32 a0);
 
@@ -214,7 +214,7 @@ f32 kn__FMatrix__determinant33(void* a0);
 
 extern u32 D_00347930;
 
-u32 func_0011eea8(u32 a0, u32 a1);
+u32 slist_remove_node(u32 a0, u32 a1);
 
 u32 func_00132350(u32 a0);
 
@@ -290,7 +290,7 @@ extern u32 D_0032a870;
 
 extern u32 D_0032a850;
 
-void func_00135cc8(u32 a0, u32 a1, u32 a2);
+void kn__ObjObserver__replaceEntry(u32 a0, u32 a1, u32 a2);
 
 extern u32 D_00347cf0;
 
@@ -316,7 +316,7 @@ extern u32 D_00347d40;
 
 extern u32 D_00347d50;
 
-void func_00136b78(u32 a0, u32 a1);
+void bgm_slot_set_volume(u32 a0, u32 a1);
 
 void func_00136a50(void);
 
@@ -3551,7 +3551,7 @@ void Tz__GumiPause__GetAdviceInfo(void);
 
 void func_0027f4a8(void);
 
-void func_001039f8(void);
+void MENU__pauseExit(void);
 
 void Tz__CmComm__DataLoadWait(u32, u32);
 
@@ -4522,9 +4522,9 @@ f32 floorf(u32);
 
 u32 Ti__Path__calc_curve_pos_2(u32, u32, s32, f32);
 
-f32 func_00106558(f32);
+f32 kn__vrandf(f32);
 
-u32 func_001064a8(...);
+u32 kn__vrand(...);
 
 void func_002cd878(void*, u32, s32, f32);
 

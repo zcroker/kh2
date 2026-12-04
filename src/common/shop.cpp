@@ -50,7 +50,7 @@ void func_0014df98(void);
 void func_0014c9f0(s32);
 void pad_unlock_all(void);
 s32 func_00103b38(s32);
-void func_00102080(void*);
+void PROC__start(void*);
 u32 func_00102788(u32, u32, u32, u32);
 void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32);
 }
@@ -95,7 +95,7 @@ void StartMenu(s32 a) {
     if (func_00103b38(a) == 0 && (D_0032b984 ^ 2) != 0) {
         D_0033cbb0 = 1;
         D_0033cbac = a;
-        func_00102080(&D_0033cb80);
+        PROC__start(&D_0033cb80);
     }
 }
 

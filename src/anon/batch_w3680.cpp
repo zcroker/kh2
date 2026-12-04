@@ -14,6 +14,6 @@ extern s32 D_003417a8;
 void func_00190878(Tgt*, u32, s32);
 s32 YS__TARGET__each(Tgt*, s32);
 s32 func_001901c0(Tgt*);
-s32 func_00112d28(u32, s32);
-void func_0010d918(s32 a0, s32 a1, Tgt* out);  // 0x0010d918: definition moved into src/anon/unit_0010d900.cpp
+s32 kn__Friend__is_active_enemy_obj(u32, s32);
+void kn__Friend__searchEnemy_playerAttacker(s32 a0, s32 a1, Tgt* out);  // 0x0010d918: definition moved into src/anon/unit_0010d900.cpp
 }

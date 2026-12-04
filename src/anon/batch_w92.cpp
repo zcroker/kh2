@@ -19,7 +19,7 @@ extern u32 D_0037aa2c;
 extern Obj100* D_0037aa30;
 extern Obj100* D_0037aa34;
 
-void* f_001007c0(void* begin) asm("_Z13func_001007c0Pv");
+void* f_001007c0(void* begin) asm("_Z29__deregister_frame_info_basesPv");
 // libgcc __deregister_frame_info_bases: unlinks the object registered for this .eh_frame
 void* f_001007c0(void* begin);  // 0x001007c0: definition moved into src/libgcc/unwind-dw2-fde.c
 }
@@ -549,7 +549,7 @@ void func_00242fa0(void);
 VT288* func_00243150(s32);
 void Tz__CampMenu__InitPriority(void);  // set_state_30012
 VT288* func_00253330(s32);
-void func_00103ea0(void (*)(void));  // set_hook_ptr
+void MENU__SetPauseExitCallBack(void (*)(void));  // set_hook_ptr
 void func_00288638(void);
 void YI__IMAGE_CACHE__Clear(void);  // clear_64_entries_24
 void func_00288870(void);

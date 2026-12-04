@@ -616,7 +616,7 @@ struct W1705Owner {
     s32 handleA[4];             // 0x14b0
     s32 handleB[4];             // 0x14c0
 };
-s32 func_001064a8(s32) asm("func_001064a8");
+s32 kn__vrand(s32) asm("kn__vrand");
 void fmatrix_set_identity(W1705Mtx*) asm("fmatrix_set_identity");
 void func_0011b7b0(W1705Mtx*, W1705Vec*) asm("func_0011b7b0");
 void func_0011c4e8(f32, s32, W1705Mtx*, W1705Motion*, s32, s32, s32) asm("func_0011c4e8");
@@ -650,7 +650,7 @@ void Tz__MenuObj__update(W1705Owner* o)
             if (p->state == 0) {
                 p->wait += dt;
                 if (p->wait >= p->waitMax && p->act1) {
-                    p->state = func_001064a8(2) + 1;
+                    p->state = kn__vrand(2) + 1;
                     if (p->state == 2 && !p->act2) p->state = 1;
                     p->time = p->idle->GetStart();
                 } else if ((f32)p->idle->GetEnd() < p->time) {

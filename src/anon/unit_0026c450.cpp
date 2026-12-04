@@ -1220,7 +1220,7 @@ namespace n0026e5b8 {
 // Tz::PauseTaskIsDone
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_00287db0(void) asm("func_00287db0");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__Selector__CtrlSelector(void*) asm("Tz__Selector__CtrlSelector");
 void func_0026e8a0(void) asm("func_0026e8a0");
 s32 PauseTaskIsDone(void* a) asm("_ZN2Tz15PauseTaskIsDoneEz");
@@ -1229,7 +1229,7 @@ s32 PauseTaskIsDone(void* a) asm("_ZN2Tz15PauseTaskIsDoneEz");
 s32 PauseTaskIsDone(void* a) {
     s32 m = func_00287bc0();
     if (func_00287db0()) {
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     }
     switch (m) {

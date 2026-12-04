@@ -5,7 +5,7 @@ extern "C" {
 void YS_TARGET_set_obj(void* t, void* o, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 void* YS_ITEM_GetCommandElem(s32) asm("_ZN2YS4ITEM14GetCommandElemEi");
 void YS__PARTY__exec_item(void*, void*, void*, s32);
-void func_0010cbc8(u8* p, s32 item, void* obj, s32 d);  // 0x0010cbc8: definition moved into src/anon/unit_0010b978.cpp
+void kn__Friend__setCommandItem(u8* p, s32 item, void* obj, s32 d);  // 0x0010cbc8: definition moved into src/anon/unit_0010b978.cpp
 
 /* 00187e58 */
 struct W1773Tgt { u8 pad[0x154]; s32 kind; u8 pad2[0x588 - 0x158]; u32 flags; };

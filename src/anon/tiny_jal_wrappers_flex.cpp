@@ -1,7 +1,7 @@
 #include "../common/types.h"
 
 extern "C" u32 getSaveRam(u32, u32, u32, u32) asm("_Z10getSaveRamv");
-u32 func_001064a8(u32, u32, u32, u32);  // int_to_float_scaled
+u32 kn__vrand(u32, u32, u32, u32);  // int_to_float_scaled
 u32 kn__Friend__updateTarget(u32, u32, u32, u32);
 u32 kn__Friend__equipedAbility(u32, u32, u32, u32);
 extern "C" u32 kn_Friend_getToScript(u32, u32, u32, u32) asm("_ZN2kn6Friend11getToScriptEv");

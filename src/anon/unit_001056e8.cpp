@@ -8,10 +8,10 @@ static u32 D_003a7b60[4];
 
 extern "C" {
 
-void func_001056e8(u32 value) { D_003a7b60[--D_0032bb28] = value; }
+void u32_stack_push(u32 value) { D_003a7b60[--D_0032bb28] = value; }
 
-void func_00105710(void) { D_0032bb28++; }
+void u32_stack_pop(void) { D_0032bb28++; }
 
-u32 func_00105728(void) { return D_003a7b60[D_0032bb28]; }
+u32 u32_stack_top(void) { return D_003a7b60[D_0032bb28]; }
 
 }

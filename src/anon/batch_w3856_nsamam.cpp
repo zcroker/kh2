@@ -87,15 +87,15 @@ struct Item11d740 {
     u8 pad56[8];
     M11d740 m;
 };
-s32 func_0010ae90();
-void func_0010a918(s32);
-void func_00108698(Pkt11d740*);
+s32 kn__VU1Draw__getContext();
+void kn__VU1Draw__shadowEnv(s32);
+void kn__DrawParam__DrawParam(Pkt11d740*);
 Mdl11d740* kn__ModelMulti__getModel(Mdl11d740*, u32);
-void func_0010ab08(s32);
+void kn__VU1Draw__shadowTextureSoft(s32);
 void kn__Vif1__openGsRegisterPacket();
 void kn__Vif1__setGsRegisterPacket(s32, u64);
 void kn__Vif1__closeGsRegisterPacket(s32);
-void func_00108998(s32);
+void kn__VU1DrawContext__setVU1DrawDefaultEnv(s32);
 void kn__Model__pushDisplayFlag(Mdl11d740*, s32);
 void kn__Model__popDisplayFlag(Mdl11d740*, s32);
 // draw a null-terminated list of child models under a parent matrix, then the owner's own model

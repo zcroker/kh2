@@ -52,6 +52,6 @@ void func_001021d0(void);
 
 static inline PN* pnB(PN* p) { if (!p) return D_0038aa40; return p->next; }
 
-void func_00102080(PN* self);  // 0x00102080: definition moved into src/global/unit_00101d50.cpp
+void PROC__start(PN* self);  // 0x00102080: definition moved into src/global/unit_00101d50.cpp
 
 }

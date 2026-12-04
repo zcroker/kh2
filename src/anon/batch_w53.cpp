@@ -116,7 +116,7 @@ void Ti__ACTION_PO_JUMP__decide_way(u8*, u32, f32, f32);
 void func_001002a0(s32) __attribute__((noreturn));
 
 // Find the first free slot whose key matches the current key and clear it.
-Slot88* func_00109c30(void);  // 00109c30: moved to src/anon/unit_00109c30.cpp
+Slot88* kn__VU1Draw__getDrawQueue(void);  // 00109c30: moved to src/anon/unit_00109c30.cpp
 
 // Release the pending entry and every node of the list through the owner's vtable slot 1.
 void func_0011c3b0(u8* p);  // 0x0011c3b0: definition moved into src/anon/unit_0011c128.cpp

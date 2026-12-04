@@ -41,7 +41,7 @@ extern W1677Model* D_00348818 asm("D_00348818");
 extern u8 D_0034881c asm("D_0034881c");
 extern u8 D_0034881d asm("D_0034881d");
 void* func_001063c0(s32 size, s32 heap) asm("func_001063c0");
-void func_00108698(void*) asm("func_00108698");
+void kn__DrawParam__DrawParam(void*) asm("kn__DrawParam__DrawParam");
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
 void func_0011e260(s32, void*) asm("func_0011e260");
 void func_0011e880(s32, s32, s32, s32) asm("func_0011e880");
@@ -81,7 +81,7 @@ void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) {
     u8* work = m->work;
     void* tex = func_00149290(setup);
     m->res = res;
-    func_00108698(m->sub50);
+    kn__DrawParam__DrawParam(m->sub50);
     m->heap = heap;
     m->handle = ((s32 (*)(W1677Res*, s32))m->res->vt->fn[9])(m->res, heap);
     if (tex) {

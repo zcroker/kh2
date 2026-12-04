@@ -182,7 +182,7 @@ void Tz__MenuBase__SaveMode(void) asm("Tz__MenuBase__SaveMode");
 void cana_clear_select_items(void) asm("cana_clear_select_items");
 s32 func_00287db0(void) asm("func_00287db0");
 s32 func_00250fb8(void) asm("func_00250fb8");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__CANA__ControlSel(void) asm("Tz__CANA__ControlSel");
 void Tz__CANA__ControlMenu(void) asm("Tz__CANA__ControlMenu");
 /*TARGET 00251318*/
@@ -194,7 +194,7 @@ u32 Tz__CANA__Control(void) {
     if (func_00287db0() != 0) {
         if (func_00250fb8() == 0) {
             cana_clear_select_items();
-            func_001039f8();
+            MENU__pauseExit();
             return 1;
         }
         return 0;
@@ -1135,7 +1135,7 @@ void Tz__ALCA__SetLayList(void) {
 namespace n00252ad8 {
 // 0x00283b78: definition moved into src/anon/unit_00282c68.cpp
 
-void func_001039f8() asm("func_001039f8");
+void MENU__pauseExit() asm("MENU__pauseExit");
 s32 func_00139d78(void*) asm("func_00139d78");
 void func_00252ba8() asm("func_00252ba8");
 void func_00252bf0() asm("func_00252bf0");
@@ -1152,7 +1152,7 @@ s32 func_00252ad8(void) {
     Tz__MenuBase__SaveMode();
     if (func_00287db0()) {
         if ((D_0035eea4 && func_00139d78(D_0035eea4)) || func_00139d78(D_0035eea8)) return 0;
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     }
     switch (s) {

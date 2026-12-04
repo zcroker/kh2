@@ -63,7 +63,7 @@ void YS__ATTACK__Replace(W1624Obj*, W1624Obj*);
 void YS__EVENT__Replace(W1624Obj*, W1624Obj*);
 void YS__LOOKAT__Replace(W1624Obj*, W1624Obj*);
 void func_002edca0(W1624Obj*, W1624Obj*);
-void func_00111e50(void);
+void kn__Friend__setPartyCharaAddress(void);
 s32 YS__OBJ__is_valid(long);
 void YS__SACRIFICE__WaitStable(void*);
 
@@ -152,7 +152,7 @@ void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y)
     YS__EVENT__Replace(c->obj, n);
     YS__LOOKAT__Replace(c->obj, n);
     func_002edca0(c->obj, n);
-    func_00111e50();
+    kn__Friend__setPartyCharaAddress();
     c->flags |= 4;
     while (YS__OBJ__is_valid((long)c->obj)) func_00102448(task, 0);
     func_00102448(task, 2);

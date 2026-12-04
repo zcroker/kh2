@@ -11,7 +11,7 @@ s32 func_00287db0(void);
 s32 func_00139d78(u32);
 s32 func_0028acc8(u32);
 F* func_001040f8(void);
-void func_001039f8(void);
+void MENU__pauseExit(void);
 s32 func_00289380(u32);
 s32 func_00289310(u32);
 s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32);

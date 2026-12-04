@@ -12,7 +12,7 @@ struct W1677Model {
     W1677Res* res;       // 0x04
     u8 pad08[8];
     u8 work[0x40];       // 0x10: filled by fmatrix_set_identity
-    u8 sub50[0x24];      // 0x50: initialised by func_00108698
+    u8 sub50[0x24];      // 0x50: initialised by kn__DrawParam__DrawParam
     void* tex;           // 0x74
     u8 pad78[0x10];
     s32 heap;            // 0x88
@@ -30,7 +30,7 @@ extern W1677Model* D_00348818;
 extern u8 D_0034881c;
 extern u8 D_0034881d;
 void* func_001063c0(s32 size, s32 heap);
-void func_00108698(void*);
+void kn__DrawParam__DrawParam(void*);
 void fmatrix_set_identity(void*);
 void func_0011e260(s32, void*);
 void func_0011e880(s32, s32, s32, s32);

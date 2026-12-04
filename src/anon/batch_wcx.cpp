@@ -164,8 +164,8 @@ extern u8* D_0035f690[3][4];
 void CmSLBase_GetCurrentListItem(void) asm("_ZN2Tz8CmSLBase18GetCurrentListItemEv");
 void CmSLBase_GetCurrentListItem(void);  // 0x002b5a50: definition moved into src/anon/unit_002b3ac8.cpp
 
-f32 func_00106558(f32);
-s32 func_001064a8(s32);  // int_to_float_scaled
+f32 kn__vrandf(f32);
+s32 kn__vrand(s32);  // int_to_float_scaled
 typedef void (*Fn84)(u8*, s32, s32);
 
 // 002e7568: with probability x pick a random entry of the table and apply it
@@ -577,8 +577,8 @@ void func_001ac5b8(u8*);
 void func_00105110(u8*);
 // same shape as 0031f820
 void func_0031fa18(u8* p);  // 0x0031fa18: definition moved into src/anon/unit_0031f2f8.cpp
-f32 func_001142a0(u32);
-f32 func_0010f660(void);  // cvt_20001_scaled
+f32 kn__FriendPersonality__getMagicRatio(u32);
+f32 kn__Friend__getFRand(void);  // cvt_20001_scaled
 void func_001111c8(u8* p);  // 0x001111c8: definition moved into src/anon/unit_00110b00.cpp
 }
 
@@ -1240,8 +1240,8 @@ extern f32 D_00349e10;
 f32 func_0017ce10(f32);
 f32 fabsf(f32);  // fabsf
 s32 func_00116d08(u8* p);  // 0x00116d08: definition moved into src/anon/unit_00114a90.cpp
-void func_00136200(u8*, u32);
-void func_00136020(u8*);
+void kn__EffectObserver__removeEntry(u8*, u32);
+void kn__EffectObserver__update(u8*);
 u32 func_001dc5f0(u32);
 // 00136158: moved to src/naka/libkn/effect_observer.cpp
 extern u8 D_003495c0[];
@@ -1366,7 +1366,7 @@ void func_001dc878(u8*);
 void ryj__EFFECT__fade(u8* p);  // 0x001dcae0: definition moved into src/anon/unit_001dbfd8.cpp
 u8* func_00102c80(void);
 u8* func_00104190(void);
-void func_00102180(u8**);
+void GAME_MODE__getExecMode(u8**);
 void func_001e02f8(s32);
 void func_001de8a8(u32, s32, s32, s32);
 extern f32 D_00354be0[3];

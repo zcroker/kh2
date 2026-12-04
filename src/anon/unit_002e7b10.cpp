@@ -477,11 +477,11 @@ void gap_002e80d8(u32* v) { v[0] = *(u32*)(v[0] + 4); }
 
 // 002e80e8 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002e80e8 {
-u32 func_00111040(u32, u32, u32, u32) asm("_Z13func_00111040jjjj");
+u32 kn__Friend__forceWarp(u32, u32, u32, u32) asm("_Z21kn__Friend__forceWarpjjjj");
 /*TARGET 002e80e8*/
 u32 func_002e80e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e80e8jjjj");
 u32 func_002e80e8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00111040(((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 0u)))) + 4u))), a1, a2, a3);
+    return kn__Friend__forceWarp(((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 0u)))) + 4u))), a1, a2, a3);
 }
 }  // namespace n002e80e8
 

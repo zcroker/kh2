@@ -21,9 +21,9 @@ void sa__EVENT__audio_ctrl(void);  // 0x00232738: definition moved into src/anon
 struct S4f3694 { u8 r, g, b, a; f32 x, y, z, w; };
 extern u8 D_00340eb0;
 extern struct S4f3694 D_004f3694;
-void func_0010a8a8(f32, f32);
-void func_0010a828(f32, f32);
-void func_0010a7d8(u8, u8, u8);
+void kn__VU1Draw__setFogLimiter(f32, f32);
+void kn__VU1Draw__setFogRange(f32, f32);
+void kn__VU1Draw__setFogColor(u8, u8, u8);
 void ryj__EFFECT__SetFogClamp(u8, u8);
 void ryj__EFFECT__SetFogRange(f32, f32);
 void ryj__EFFECT__SetFogColor(u8, u8, u8);
@@ -40,7 +40,7 @@ static inline __attribute__((always_inline)) void init_4f3694(f32 z, f32 w, f32 
     asm("" : "+r"(t) : "m"(D_004f3694.x), "m"(D_004f3694.y), "m"(D_004f3694.z), "m"(D_004f3694.w));
     D_004f3694.a = t;
     D_004f3694.b = 0;
-    func_0010a8a8(z, w);
+    kn__VU1Draw__setFogLimiter(z, w);
 }
 void dk__MapColor__setFogFar(f32 arg0);  // 0x0015c880: definition moved into src/anon/unit_0015bab8.cpp
 }

@@ -50,8 +50,8 @@ struct O6a0 {
 };
 
 extern "C" {
-f32 func_0010e7e0(O6a0*, s32);
+f32 kn__Friend__getMoveSpeed(O6a0*, s32);
 
 /* 001106a0: smooth the look direction over the last six frames, then snap the zoom value (dir.w) to a level. */
-void func_001106a0(O6a0* o);  // 0x001106a0: definition moved into src/anon/unit_0010fea0.cpp
+void kn__Friend__adjustSpeed(O6a0* o);  // 0x001106a0: definition moved into src/anon/unit_0010fea0.cpp
 }

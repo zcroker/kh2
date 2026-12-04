@@ -48,10 +48,10 @@ void func_0016adc8(void*, void*);
 void func_00176a60(void*, f32);
 void kn__Stitch__calc_move_target(void*);
 void func_0017f540(void*, s32, f32, f32);
-void* func_001144e8(void*, u64);
+void* kn__FriendPersonality__proc2Action(void*, u64);
 void func_0010eed8(void*, void*, s32);
 u32 kn__Friend__getFlag(void*);  // get_field2940
-void func_00112730(void*, u32);
+void kn__Friend__setFlag(void*, u32);
 s32 func_001dc5f0(s32);
 void func_0013f608(void*);
 s32 func_001466b0(void*);  // mat4_transform_vecs
@@ -131,7 +131,7 @@ void func_00111060(u8* p, void* v);  // 0x00111060: definition moved into src/an
 // 8-byte constant (a member-function pointer) passed by value.
 struct Pmf8 { u64 v; } __attribute__((packed));
 extern const Pmf8 D_0036a840;
-void func_00118d10(u8* p);  // 0x00118d10: definition moved into src/anon/unit_00118958.cpp
+void kn__Stitch__move_request(u8* p);  // 0x00118d10: definition moved into src/anon/unit_00118958.cpp
 
 // Follows redirect nodes (type -1) and returns the entry of a type-0 node.
 u8* func_00132018(u8* p);  // 0x00132018: definition moved into src/anon/unit_00131418.cpp

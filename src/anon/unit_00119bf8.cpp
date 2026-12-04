@@ -40,9 +40,9 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00347728 asm("D_00347728");
 extern u8 D_003477a0 asm("D_003477a0");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
-u32 func_00119c40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00119c40jjjjjjjj");
+u32 kn__Genie__Genie(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16kn__Genie__Geniejjjjjjjj");
 struct Obj { void* vt; u32 x4, x8, xc; void* vt2; };
-u32 func_00119c40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 kn__Genie__Genie(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     Obj* o = (Obj*)a0;
     o->vt = &D_003477a0;
@@ -81,8 +81,8 @@ u32 func_00119cb8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00119ce0 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 D_003477a0 asm("D_003477a0");
-u32 func_00119ce0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00119ce0jjjj");
-u32 func_00119ce0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn__Genie__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15kn__Genie__dtorjjjj");
+u32 kn__Genie__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_003477a0;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -97,8 +97,8 @@ namespace n00119d08 {
 extern u32 D_003477a0 asm("D_003477a0");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
-void func_00119d08(void** p) asm("func_00119d08");
-void func_00119d08(void** p) {
+void kn__Genie__deletingDtor(void** p) asm("kn__Genie__deletingDtor");
+void kn__Genie__deletingDtor(void** p) {
     *p = &D_003477a0;
     kn__FriendPersonality__dtor_base(p);
     func_00105110(p);
@@ -119,28 +119,28 @@ u32 func_00119d40(u32* a0, u32 a1, u32* a2, u32* a3, u8 t0) {
 namespace n00119d70 {
 void func_00190128(u32*) asm("func_00190128");
 void* func_00111e38(s32) asm("func_00111e38");
-s32 func_0010f6b8(void*, f32) asm("func_0010f6b8");
+s32 kn__Friend__checkHpRatio(void*, f32) asm("kn__Friend__checkHpRatio");
 u32 func_00190140(u32*) asm("func_00190140");
 void func_00190878(u32*, void*, s32) asm("func_00190878");
-void func_0010cbc8(u32, s32, void*, s32) asm("func_0010cbc8");
+void kn__Friend__setCommandItem(u32, s32, void*, s32) asm("kn__Friend__setCommandItem");
 static inline __attribute__((always_inline)) u8 valid(u32* t) {
     u8 ok = 0;
     if (func_00190140(t)) ok = *t != 0;
     return ok;
 }
-u32 func_00119d70(u32* a0, u32 a1, u32* a2, u32* a3, u8 t0) asm("func_00119d70");
-u32 func_00119d70(u32* a0, u32 a1, u32* a2, u32* a3, u8 t0) {
+u32 kn__Genie__potion(u32* a0, u32 a1, u32* a2, u32* a3, u8 t0) asm("kn__Genie__potion");
+u32 kn__Genie__potion(u32* a0, u32 a1, u32* a2, u32* a3, u8 t0) {
     if (t0) {
         *a3 = 0;
         func_00190128(a2);
         void* p = func_00111e38(0);
-        if (func_0010f6b8(p, 0.25f)) {
+        if (kn__Friend__checkHpRatio(p, 0.25f)) {
             if (!valid(a2)) func_00190878(a2, p, 0);
         }
         if (valid(a2)) goto one;
         return 0;
     } else {
-        func_0010cbc8(a0[1], 1, func_00111e38(0), 0);
+        kn__Friend__setCommandItem(a0[1], 1, func_00111e38(0), 0);
         goto one;
     }
 one:
@@ -171,8 +171,8 @@ void kn__Genie__changeForm(u8* p, s32 v)
 namespace n00119f08 {
 struct E6_347770 { s16 key; s16 val; s16 pad; };
 extern E6_347770 D_00347770[6] asm("D_00347770");
-s32 func_00119f08(u8* p) asm("func_00119f08");
-s32 func_00119f08(u8* p) {
+s32 kn__Genie__getLimitCommand(u8* p) asm("kn__Genie__getLimitCommand");
+s32 kn__Genie__getLimitCommand(u8* p) {
     E6_347770* e = D_00347770;
     do {
         if (*(s32*)(p + 0x14) == e->key) return e->val;

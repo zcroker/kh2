@@ -11,7 +11,7 @@ u32 TASK_MANAGER__create_thread(void*, u32, u32, u32, u32);
 struct Obj109 { u8 pad[16]; u32 f16; };
 extern Obj109* D_0033cc90[];
 extern u32 D_0033cc78[];
-void func_00109cc0(s32 i, u32 v);  // 00109cc0: moved to src/anon/unit_00109c30.cpp
+void kn__VU1Draw__linkDrawQueue(s32 i, u32 v);  // 00109cc0: moved to src/anon/unit_00109c30.cpp
 
 extern u32 D_00347050;
 void kn__FriendPersonality__dtor_base(void*);

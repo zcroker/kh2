@@ -71,7 +71,7 @@ union S16c {
 
 extern "C" {
 
-void func_00103ea0(s32);  // set_hook_ptr
+void MENU__SetPauseExitCallBack(s32);  // set_hook_ptr
 extern void (*D_0032ba34)(void);
 extern s32 D_0032ba04;
 // run the registered hook if any, otherwise set the state to 3
@@ -105,7 +105,7 @@ struct Obj132 {
     f32 len;
     u32 pos;
 };
-u32 func_00106520(u32, u32);
+u32 kn__vrand_range(u32, u32);
 void func_00132720(Obj132* p, Snd132* s);  // 0x00132720: definition moved into src/anon/unit_00131418.cpp
 
 s32 dk__Octree__intersectLineCamera(Q16Pair*, Q16*, void*, s32*);

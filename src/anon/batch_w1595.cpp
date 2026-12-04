@@ -10,7 +10,7 @@ extern W1595Rec D_003742c8[];
 
 s32 Tz__CmTutorial__isNewGet(void);  // 0x00283b78: definition moved into src/anon/unit_00282c68.cpp
 
-void func_001039f8();
+void MENU__pauseExit();
 s32 func_00139d78(void*);
 s32 func_0028acc8(void*);
 void Tz__LMMU__CtrlTop();

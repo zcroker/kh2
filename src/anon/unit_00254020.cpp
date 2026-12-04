@@ -1099,7 +1099,7 @@ struct W1580Word4 { u8 b[4]; };
 extern void* D_0035f03c asm("D_0035f03c");
 extern void* D_0035f048 asm("D_0035f048");
 extern W1580Word4 D_0035f060 asm("D_0035f060");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 void dk__Field2DD__restartCommand(void) asm("dk__Field2DD__restartCommand");
 s32 dk__Field2DD__isReadConfigCommand(void) asm("dk__Field2DD__isReadConfigCommand");
 s32 func_001688b8(void) asm("func_001688b8");
@@ -1169,7 +1169,7 @@ s32 Tz__CmTop__Control(void) {
         func_00256aa0();
         Tz__CmTop__LeaveAll();
         D_0035f060 = *func_001a8bd0(-1);
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     }
     if (func_00290580(D_0035f048)) func_00290420(D_0035f048);

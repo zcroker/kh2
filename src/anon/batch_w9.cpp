@@ -2,8 +2,8 @@
 
 
 extern "C" {
-void func_00135cc8(void*, u32, u32);
-void func_00135ad0(void*);
+void kn__ObjObserver__replaceEntry(void*, u32, u32);
+void kn__ObjObserver__update(void*);
 u32 YS__OBJ__collect_collisions18(u32, u32);
 void func_00185278(u32, f32, u32);
 u32 YS__OBJ__SearchByPart(u32);

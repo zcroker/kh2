@@ -374,31 +374,31 @@ namespace g00161818 {
 extern u8 D_0034c772 asm("D_0034c772");
 u8* func_00102c18(s32, s32, void (*)(void*)) asm("func_00102c18");
 void Camera_onceCover(void*) asm("_ZN2dk6Camera9onceCoverEP4TASK");
-void func_00109e30(s32) asm("_Z13func_00109e30i");
+void kn__VU1Draw__kick(s32) asm("_Z17kn__VU1Draw__kicki");
 void func_001617c8(void) asm("func_001617c8");
 // Camera kick task: queue the cover task unless kicking is off, then hand the flag on.
 void f(void) asm("func_00161818");
 void f(void) {
     if (!D_0034c772) func_00102c18(3, 0x16184, Camera_onceCover);
-    func_00109e30(D_0034c772);
+    kn__VU1Draw__kick(D_0034c772);
     func_001617c8();
 }
 }  // namespace g00161818
 
 // 00161868 (was src/anon/tiny.cpp)
 namespace n00161868 {
-void func_00109e30(s32) asm("_Z13func_00109e30i");
+void kn__VU1Draw__kick(s32) asm("_Z17kn__VU1Draw__kicki");
 /*TARGET 00161868*/
 // 0x00153140: definition moved into src/anon/unit_0014ecb8.cpp
 void func_00161868(BD_VALUE* bd) asm("_Z13func_00161868P8BD_VALUE");
 // 0x00153140: definition moved into src/anon/unit_0014ecb8.cpp
-void func_00161868(BD_VALUE* bd) { func_00109e30(1); }
+void func_00161868(BD_VALUE* bd) { kn__VU1Draw__kick(1); }
 }  // namespace n00161868
 
 // 00161880 (was src/anon/tiny_jal_tail_wrappers.cpp)
 namespace n00161880 {
 u32 func_0010a618() asm("_Z13func_0010a618v");
-u32 func_00109e18() asm("_Z13func_00109e18v");
+u32 kn__VU1Draw__close() asm("_Z18kn__VU1Draw__closev");
 /*TARGET 00161880*/
 // 0x0014f268: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -408,15 +408,15 @@ u32 func_00161880(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00161880jjjj");
 u32 func_00161880(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = func_0010a618();
-    return func_00109e18();
+    return kn__VU1Draw__close();
 }
 }  // namespace n00161880
 
 // 001618a0 (was gap)
 namespace g001618a0 {
-void func_00109e90(void) asm("func_00109e90");
+void kn__VU1Draw__wait(void) asm("kn__VU1Draw__wait");
 void f(void) asm("func_001618a0");
-void f(void) { func_00109e90(); }
+void f(void) { kn__VU1Draw__wait(); }
 }  // namespace g001618a0
 
 // 001618b8 (was src/anon/batch_w17.cpp)

@@ -29,7 +29,7 @@ extern u32 D_0032b930;
 // 00102c90: static init of the field mode object, moved to src/common/unit_00102a70.cpp
 
 struct Entry108930 { u32 mask; u32 data; };
-void* func_00108930(u8* p, s32 bit);  // 00108930: moved to src/anon/unit_001085a8.cpp
+void* kn__DrawParam__getPartsColor(u8* p, s32 bit);  // 00108930: moved to src/anon/unit_001085a8.cpp
 
 
 

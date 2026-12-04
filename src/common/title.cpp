@@ -98,7 +98,7 @@ void TITLE__Init(void) {
     D_0032b9a0.ensure = (void*)TITLE::Ensure;
 }
 
-void func_00102e40(void) {
+void TITLE__BootInit(void) {
     D_0032b9d8.w |= 1;
     D_0032b9d8.w &= ~4;
     D_0032b9d8.w &= ~8;
@@ -130,7 +130,7 @@ s32 func_00102f98(void) { return 1; }
 s32 func_00102fa0(void) { return D_0032b9dc != 0; }
 void func_00102fb0(TitleSave* p) { D_0032b9d0 = *p; }
 void func_00102fd0(TitleSave* p) { *p = D_0032b9d0; }
-void func_00102ff0(u8 on) { D_0032b9d8.b.bit2 = on != 0; }
+void TITLE__SetFindClearKH2(u8 on) { D_0032b9d8.b.bit2 = on != 0; }
 void func_00103018(u8 on) { D_0032b9d8.b.bit3 = on != 0; }
 u32 func_00103040(void) { return (D_0032b9d8.w >> 2) & 1; }
 u32 func_00103058(void) { return (D_0032b9d8.w >> 3) & 1; }

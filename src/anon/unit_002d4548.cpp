@@ -61,7 +61,7 @@ extern u8* D_00361f60 asm("D_00361f60");
 QV323& YS__OBJ__get_pos(void) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
 QV323 Ti__MGOarashi__to_screen_ratio_pos(u8*, const QV323&) asm("Ti__MGOarashi__to_screen_ratio_pos");
-f32 rnd2d4548(f32, f32) asm("_Z13func_001065a8jjjjjjjj");
+f32 rnd2d4548(f32, f32) asm("_Z16kn__vrandf_rangejjjjjjjj");
 f32 fabsf(f32) asm("fabsf");
 /*TARGET 002d4548*/
 // fabsf

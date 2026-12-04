@@ -156,7 +156,7 @@ s32 func_002570a0(s32) asm("func_002570a0");
 void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
 u8* func_00281180(s32, s32) asm("func_00281180");
 u8* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
-s32 func_001145b0(u16) asm("func_001145b0");
+s32 kn__FriendSaveRam__item2index(u16) asm("kn__FriendSaveRam__item2index");
 /*TARGET 00279860*/
 void Tz__CmAbility__GetFriendAbilityAI(void) asm("Tz__CmAbility__GetFriendAbilityAI");
 void Tz__CmAbility__GetFriendAbilityAI(void) {
@@ -180,7 +180,7 @@ void Tz__CmAbility__GetFriendAbilityAI(void) {
         s32 base = *(s32*)(func_00281180(D_0035f010, k) + 0x244);
         for (i = 0; i < (s8)D_0035f230[7]; i++) {
             if (YS__ITEM_TABLE__Get(*(u16*)(D_0035f230 + i * 8 + 0xc))[6] == 2) {
-                v = func_001145b0(*(u16*)(D_0035f230 + i * 8 + 0xc));
+                v = kn__FriendSaveRam__item2index(*(u16*)(D_0035f230 + i * 8 + 0xc));
                 D_0035f230[i * 8 + 0x12] = *(u8*)(v + base + 0xf5);
             }
         }

@@ -2,7 +2,7 @@
 
 extern "C" {
 
-void func_00103ea0(s32);  // set_hook_ptr
+void MENU__SetPauseExitCallBack(s32);  // set_hook_ptr
 void func_00103500(s32);
 void MENU__ClearMapJump(void);  // clear_hook_ptr
 void func_00103e78(void);

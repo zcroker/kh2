@@ -11,8 +11,8 @@ void func_001ad330(void*, s32);
 void YS__WINDOW_BASE__update(void*);
 void YS__WINDOW_BASE__close(void*);
 void YS__WINDOW_TUTORIAL__draw(void*);
-u32 func_00102210(void*);
-void func_00102080(void*);
+u32 GAME_MODE__getCurrent(void*);
+void PROC__start(void*);
 u32 func_001031b0(void);
 void func_0014c9d8(s32, void*);
 void func_0014df88(void);
@@ -107,8 +107,8 @@ extern "C" menu::Mode* func_002ee840(void);
 namespace menu {
 
 void Mode::start() {
-    task = func_00102210(this);
-    func_00102080(this);
+    task = GAME_MODE__getCurrent(this);
+    PROC__start(this);
     func_002ee840()->f4 = func_001031b0();
 }
 

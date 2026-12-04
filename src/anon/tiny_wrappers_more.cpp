@@ -1,30 +1,30 @@
 #include "../common/types.h"
 
-u32 func_00100618(u32, u32, u32, u32);
-u32 func_00100700(u32, u32, u32, u32);
-u32 func_00102250(u32, u32, u32, u32);
+u32 __register_frame_info_bases(u32, u32, u32, u32);
+u32 __register_frame_info_table_bases(u32, u32, u32, u32);
+u32 gamemode_static_init(u32, u32, u32, u32);
 u32 func_001024a8(u32, u32, u32, u32);
 u32 TASK_MANAGER__killTasks(u32, u32, u32, u32);
 u32 TASK_MANAGER__execTasks(u32, u32, u32, u32);
 u32 field_static_init_destruct(u32, u32, u32, u32);
-u32 func_00103080(u32, u32, u32, u32);
+u32 title_static_init(u32, u32, u32, u32);
 u32 menu_static_init_destruct(u32, u32, u32, u32);
-u32 func_00104298(u32, u32, u32, u32);
-u32 func_00104640(u32, u32, u32, u32);
+u32 gumibattle_static_init(u32, u32, u32, u32);
+u32 gumimenu_static_init(u32, u32, u32, u32);
 u32 func_00105620(u32, u32, u32, u32);
-u32 func_00105e68(u32, u32, u32, u32);
+u32 shop_static_init(u32, u32, u32, u32);
 u32 func_00109450(u32, u32, u32, u32);
 u32 func_0010e810(u32, u32, u32, u32);
 extern "C" u32 kn_Friend_setLastAction(u32, u32, u32, u32) asm("_ZN2kn6Friend13setLastActionEPNS_12FriendActionEPv");
-u32 func_0010f8f0(u32, u32, u32, u32);
+u32 kn__Friend__disableSystemWishDir(u32, u32, u32, u32);
 u32 kn__Friend__disableInertia(u32, u32, u32, u32);
-u32 func_00111040(u32, u32, u32, u32);
+u32 kn__Friend__forceWarp(u32, u32, u32, u32);
 u32 func_00111d98(u32, u32, u32, u32);
 u32 func_001124e0(u32, u32, u32, u32);
 u32 func_001124e8(u32, u32, u32, u32);
 u32 func_001124f8(u32, u32, u32, u32);
 u32 func_00112c58(u32, u32, u32, u32);
-u32 func_001133f8(u32, u32, u32, u32);
+u32 kn__Friend__disableFollowEnemy(u32, u32, u32, u32);
 u32 func_00117588(u32, u32, u32, u32);
 u32 func_00119b10(u32, u32, u32, u32);
 u32 kn__ModelObj__showPart(u32, u32, u32, u32);
@@ -45,13 +45,13 @@ u32 func_001338e8(u32, u32, u32, u32);
 u32 func_00133938(u32, u32, u32, u32);
 u32 func_00133980(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__addRefPacket_2(u32, u32, u32, u32);
-u32 func_00137458(u32, u32, u32, u32);
+u32 bgm_static_init(u32, u32, u32, u32);
 extern "C" u32 dk_Obj2D_create(u32, u32, u32, u32) asm("_ZN2dk5Obj2D6createEii");
 extern "C" u32 dk_Obj2D_hide(u32, u32, u32, u32) asm("_ZN2dk5Obj2D4hideEv");
 extern "C" u32 dk_Obj2D_show(u32, u32, u32, u32) asm("_ZN2dk5Obj2D4showEv");
 extern "C" u32 dk_Obj2D_localHide(u32, u32, u32, u32) asm("_ZN2dk5Obj2D9localHideEv");
 u32 func_00139858(u32, u32, u32, u32);
-u32 func_0013a820(u32, u32, u32, u32);
+u32 field2dd_static_init(u32, u32, u32, u32);
 u32 func_0013dd28(u32, u32, u32, u32);
 u32 func_0013df48(u32, u32, u32, u32);
 u32 func_00140e30(u32, u32, u32, u32);
@@ -364,13 +364,13 @@ u32 srand(u32, u32, u32, u32);
 u32 func_00324750(u32, u32, u32, u32);
 u32 func_01f18014(u32, u32, u32, u32);
 
-u32 func_00100690(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00100690: definition moved into src/libgcc/unwind-dw2-fde.c
+u32 __register_frame_info(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00100690: definition moved into src/libgcc/unwind-dw2-fde.c
 
-u32 func_00100770(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00100770: definition moved into src/libgcc/unwind-dw2-fde.c
+u32 __register_frame_info_table(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00100770: definition moved into src/libgcc/unwind-dw2-fde.c
 
 u32 func_00101d50(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00101d50: definition moved into src/global/unit_00101d50.cpp
 
-u32 func_00102278(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00102278: definition moved into src/global/unit_00101d50.cpp
+u32 gamemode_global_ctors(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00102278: definition moved into src/global/unit_00101d50.cpp
 
 // 00102448: Tz::TaskYield, moved to src/global/unit_001022c0.cpp
 

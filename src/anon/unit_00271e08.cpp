@@ -1073,7 +1073,7 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_0028b040(u32) asm("func_0028b040");
 s32 func_002570a0(s32) asm("func_002570a0");
 H818* func_00281180(u32, s32) asm("func_00281180");
-s32 func_001145b0(s32) asm("func_001145b0");
+s32 kn__FriendSaveRam__item2index(s32) asm("kn__FriendSaveRam__item2index");
 void Tz__CmEquip__SortItem(s32) asm("Tz__CmEquip__SortItem");
 void func_00270c70(s32) asm("func_00270c70");
 void func_002713c8(void) asm("func_002713c8");
@@ -1116,7 +1116,7 @@ void Tz__CmCustom__ChangeAutoReplenishment(void) {
         if (o->a[i] == id || o->b[i] == id) o->b[i] = flag ? id : 0;
     }
     if (v) {
-        r = func_001145b0(D_0035f12c->e[idx].id);
+        r = kn__FriendSaveRam__item2index(D_0035f12c->e[idx].id);
         o->c[r] = D_0035f12c->e[idx].b;
     }
     Tz__CmEquip__SortItem(25);
@@ -1265,7 +1265,7 @@ ColEnt* Tz__CmCustom__GetFriendInfo(u32, s32) asm("Tz__CmCustom__GetFriendInfo")
 u32 func_002570a0(u32) asm("func_002570a0");
 u8* func_00281180(u32, u32) asm("func_00281180");
 s32 func_0028b040(u32) asm("func_0028b040");
-u8* func_001145b0(u32) asm("func_001145b0");
+u8* kn__FriendSaveRam__item2index(u32) asm("kn__FriendSaveRam__item2index");
 /*TARGET 00273cb8*/
 void Tz__CmCustom__ChageAbility(s32 sel) asm("Tz__CmCustom__ChageAbility");
 void Tz__CmCustom__ChageAbility(s32 sel) {
@@ -1276,7 +1276,7 @@ void Tz__CmCustom__ChageAbility(s32 sel) {
     s32 idx;
     if (alt) idx = func_0028b040(D_0035f01c);
     else idx = func_002570a0(26);
-    u8* r = func_001145b0(D_0035f12c[idx].id);
+    u8* r = kn__FriendSaveRam__item2index(D_0035f12c[idx].id);
     if (sel < 0) {
         for (s32 j = 0; j < 3; j++) {
             if (D_0035f12c[idx].col == tbl[j].col) {

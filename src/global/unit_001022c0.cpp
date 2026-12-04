@@ -61,11 +61,11 @@ struct C102350 { u8 pad[240]; u8 started; u8 pad2[3]; s32 wait; f32 timer; s32 s
 struct T102350;
 struct T102350 { void (*fn)(T102350*); u8 pad[32]; u8* q; u8 pad2[12]; C102350* co; };
 extern f32 D_00349e10;
-void func_001056e8__102350(u8*) asm("func_001056e8");
-s32 func_00105550__102350(u8*) asm("func_00105550");
-void func_00105710__102350(void) asm("func_00105710");
-void func_001055b8__102350(C102350*) asm("_Z13func_001055b8Pv");
-C102350* func_00105728__102350(void) asm("func_00105728");
+void u32_stack_push__102350(u8*) asm("u32_stack_push");
+s32 setjmp_qregs__102350(u8*) asm("setjmp_qregs");
+void u32_stack_pop__102350(void) asm("u32_stack_pop");
+void longjmp_qregs__102350(C102350*) asm("_Z13longjmp_qregsPv");
+C102350* u32_stack_top__102350(void) asm("u32_stack_top");
 void TASK__exec(T102350* t)
 {
     C102350* c;
@@ -74,8 +74,8 @@ void TASK__exec(T102350* t)
         t->fn(t);
         return;
     }
-    func_001056e8__102350(t->q + 32);
-    r = func_00105550__102350(t->q + 32);
+    u32_stack_push__102350(t->q + 32);
+    r = setjmp_qregs__102350(t->q + 32);
     if (r != 0) {
         if (r == 1) t->fn = 0;
     } else {
@@ -85,16 +85,16 @@ void TASK__exec(T102350* t)
             // Switch to the coroutine's own stack (hand-written stack swap).
             asm volatile("move $sp,%0" : : "r"((u8*)t->co + t->co->size + 256));
             t->fn(t);
-            func_001055b8__102350(func_00105728__102350());
+            longjmp_qregs__102350(u32_stack_top__102350());
         } else if (c->wait > 0) {
             c->wait--;
         } else if (c->timer > 0.0f) {
             c->timer -= D_00349e10;
         } else {
-            func_001055b8__102350(c);
+            longjmp_qregs__102350(c);
         }
     }
-    func_00105710__102350();
+    u32_stack_pop__102350();
 }
 
 // 0x102448: Tz::TaskYield: waits a1 frames, then yields back to the manager.

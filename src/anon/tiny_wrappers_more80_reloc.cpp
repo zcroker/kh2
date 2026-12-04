@@ -4,8 +4,8 @@ u32 func_00102508(u32, u32, u32, u32);
 u32 func_00102788(u32, u32, u32, u32);
 u32 func_00105110(u32, u32, u32, u32);
 u32 func_00106420(u32, u32, u32, u32);
-u32 func_0010b468(u32, u32, u32, u32);
-u32 func_0010b568(u32, u32, u32, u32);
+u32 kn__PositionBuffer__entry(u32, u32, u32, u32);
+u32 kn__PositionBuffer__invalidate(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__setPacketBuffer(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__releasePacketBuffer(u32, u32, u32, u32);
 u32 func_001336d8(u32, u32, u32, u32);
@@ -129,9 +129,9 @@ u32 func_0010a5f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0010a5f0: moved to src/an
 
 u32 func_0010ab80(u32 a0, u32 a1, u32 a2, u32 a3);  // 0010ab80: moved to src/anon/unit_0010a918.cpp
 
-u32 func_00111000(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00111000: definition moved into src/anon/unit_00110b00.cpp
+u32 kn__Friend__invalidateWarpPoint(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00111000: definition moved into src/anon/unit_00110b00.cpp
 
-u32 func_00111020(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00111020: definition moved into src/anon/unit_00110b00.cpp
+u32 kn__Friend__addWarpPoint(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00111020: definition moved into src/anon/unit_00110b00.cpp
 
 u32 kn__FriendPersonality__deletingDtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00113688: definition moved into src/anon/unit_00113628.cpp
 

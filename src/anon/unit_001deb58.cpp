@@ -475,7 +475,7 @@ struct W1df2c0Mtx {
 struct Src1df2c0 { u8 pad[28]; f32 a[3], b[3], c[3]; };
 struct Cam1df2c0 { s32 v; u8 pad[12]; };
 struct O1df2c0 { u8 pad[64]; void* h; Src1df2c0* src; };
-void func_00102180(Cam1df2c0*) asm("func_00102180");
+void GAME_MODE__getExecMode(Cam1df2c0*) asm("GAME_MODE__getExecMode");
 s32 func_00104190(void) asm("func_00104190");
 u8* kn__getCamera(s32) asm("kn__getCamera");
 void fmatrix_set_identity(W1df2c0Mtx*) asm("fmatrix_set_identity");
@@ -509,7 +509,7 @@ void ryj__PAX__MANAGER__bind_camera(O1df2c0* oo)
     rot.w = 0.0f;
     scale.w = 0.0f;
     Cam1df2c0 cam;
-    func_00102180(&cam);
+    GAME_MODE__getExecMode(&cam);
     u8* p;
     if (cam.v == func_00104190()) p = kn__getCamera(0);
     else p = kn__getCamera(1);

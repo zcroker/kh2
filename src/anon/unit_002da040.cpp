@@ -991,7 +991,7 @@ void o2db210_change(void*, s32, f32, f32) asm("_ZN2YS6MOTION6changeEiff");
 W2db210Mtx* o2db210_002d8110(void*) asm("Ti__MGHachimitsu__get_current_center_matrix");
 W2db210Vec* o2db210_0016c028(O2db210*) asm("YS__OBJ__get_pos");
 W2db210Vec* o2db210_get_xyzrot(void*) asm("_ZN2YS3OBJ10get_xyzrotEv");
-s32 func_001064a8(s32) asm("func_001064a8");
+s32 kn__vrand(s32) asm("kn__vrand");
 Cfg2db210* o2db210_002d73f0(void*) asm("func_002d73f0");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
@@ -1017,7 +1017,7 @@ void Ti__MGHachimitsuGopher__separate(O2db210* o)
         o->pos = *o2db210_0016c028(o);
     }
     f32 ang;
-    if (func_001064a8(2)) ang = o2db210_002d73f0(g)->angle;
+    if (kn__vrand(2)) ang = o2db210_002d73f0(g)->angle;
     else ang = 3.1415927f - o2db210_002d73f0(g)->f44;
     o->vel = o2db210_002d73f0(g)->speed * W2db210Vec(cosf(ang), sinf(ang), 0.0f, 0.0f);
     o->acc.Zero();

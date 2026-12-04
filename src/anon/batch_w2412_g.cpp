@@ -2,7 +2,7 @@
 extern "C" {
 extern s32 D_0035f650;
 extern s32 D_0035f664;
-void func_001039f8(void);
+void MENU__pauseExit(void);
 s32 func_00139d78(s32);
 s32 func_00233e60(void);
 void YI__MCARD__Sync(s32);

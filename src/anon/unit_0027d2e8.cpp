@@ -386,7 +386,7 @@ namespace n0027db58 {
 u8* func_00167f18(u32) asm("func_00167f18");
 u32 func_00287db0(void) asm("func_00287db0");
 u32 func_00290740(u32) asm("func_00290740");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 void func_00242618(u32, u32) asm("func_00242618");
 void func_00287da0(void) asm("func_00287da0");
 extern u32 D_0035f238 asm("D_0035f238");
@@ -396,7 +396,7 @@ u32 func_0027db58(void) {
     u8* o = func_00167f18(0);
     if (func_00287db0()) {
         if (func_00290740(D_0035f238)) return 0;
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     }
     if (*(u64*)(o + 8) & 0xc) {

@@ -3,7 +3,7 @@ extern "C" {
 void draw_reset_bound_texture(void);  // set_global_3756_return
 void func_00109340(void);  // to_109450_zero
 void func_001344b8(u32);
-void func_00108998(void*);
+void kn__VU1DrawContext__setVU1DrawDefaultEnv(void*);
 void kn__VU1DrawContext__setFogcol(void*, u64);
 void kn__VU1DrawContext__flush(void*);
 void func_00109fe8(void*);
@@ -13,7 +13,7 @@ u64 kn__VU1DrawContext__getTest(void*);  // get_field16_64
 void kn__VU1DrawContext__setPacketForce(void*, u32, u64, u64, u64, u64, u64, u64);
 void func_0010a580(void*);
 void func_0010a4d0(void);
-void func_00108a10(void*);
+void kn__VU1DrawContext__setSystemDefaultEnv(void*);
 void draw_buffers_reset(void);
 }
 extern void* D_0033cc78[5];

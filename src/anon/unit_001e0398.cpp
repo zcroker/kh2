@@ -111,7 +111,7 @@ struct T6b8 { u32 x0; s32 x4; };
 struct O6b8 { u8 pad[0x30]; void* x30; };
 T6b8* func_00102c80(void);  // getFieldMode
 T6b8* getGumiBattleMode_6b8(void) asm("_Z17getGumiBattleModev");
-s32 func_00102180(T6b8**);
+s32 GAME_MODE__getExecMode(T6b8**);
 O6b8* func_00102788(s32, s32, s32, void*);  // TASK_MANAGER::create_task
 
 void func_001e0670(void) {
@@ -127,7 +127,7 @@ void ryj__SHAKE__Init(void) {
     T6b8* m0 = func_00102c80();
     T6b8* m1 = getGumiBattleMode_6b8();
     T6b8* list[4];
-    func_00102180(list);
+    GAME_MODE__getExecMode(list);
     if (list[0] == m0) {
         func_00102788(list[0]->x4, 1, 0x1fbd0, (void*)func_001e0670)->x30 = (void*)func_001e0690;
     } else if (list[0] == m1) {

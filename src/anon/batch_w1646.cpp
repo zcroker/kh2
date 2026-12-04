@@ -47,7 +47,7 @@ s32 func_001c0cd8(W1646Npc*);
 void func_0018c570(W1646Act*);
 s32 func_0018bd50(W1646Npc*, s32);
 void func_0018c438(W1646Act*);
-f32 w1646_angle(f32, f32) asm("_Z13func_001065a8jjjjjjjj");
+f32 w1646_angle(f32, f32) asm("_Z16kn__vrandf_rangejjjjjjjj");
 W1646Npc* func_0018b8e0(W1646Npc*, s32*);
 void YS__OBJ__get_dir(W1646Vec*, W1646Npc*);
 void func_0018bb70(W1646Npc*, s32, W1646Npc*, u8, f32);

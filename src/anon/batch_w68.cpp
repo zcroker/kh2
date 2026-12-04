@@ -21,7 +21,7 @@ extern void* D_0032b91c;
 /* ---- 00113338 ---- */
 void* func_001050d8(u32);
 void YS__ATTACK__ATTACK_2(void*, u32, u32, u32, u32, s32, u32);
-s32 func_001130b0(u128*, u32, void*, u32);
+s32 kn__Friend__strike(u128*, u32, void*, u32);
 void func_0018f028(void*);
 
 s32 kn__Friend__strike_2(u32 a0, u128* a1, u32 a2, u32 a3, u32 a4, u32 a5);  // 0x00113338: definition moved into src/anon/unit_001117d8.cpp
@@ -152,7 +152,7 @@ extern void* D_00351e18[];
 extern u8* D_01d49960[2];
 void func_0010b978(void*);
 void func_001e02a0(void*, void*);
-void func_0010c7f0(void*);
+void kn__Friend___OVR_initialize(void*);
 
 // 0x1c7fb8: moved to src/yasui/libys/summon.cpp
 

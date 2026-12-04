@@ -8,7 +8,7 @@ void func_002edf28(u8*);  // obj_ctor_3637e0
 void YS__OBJDATA__clear(u8*);  // obj_init_24bytes
 void YS__OBJDATA__set(u8*, u32, s32);
 void kn__Projection__Projection(u8*);  // noop_ret
-void func_00108698(u8*);
+void kn__DrawParam__DrawParam(u8*);
 void func_002eeee8(u8*, u8*);
 struct VObj { void** vt; };
 VObj* func_001a93e8(u8*);

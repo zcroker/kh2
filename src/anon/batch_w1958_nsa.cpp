@@ -50,7 +50,7 @@ extern V58a D_01e2bc70;
 extern V58a D_01e2bc80;
 extern V58a D_01e2bc90;
 void Ti__MGJump__get_move_range(s32, f32*, f32*);
-f32 func_00106558(f32);
+f32 kn__vrandf(f32);
 extern s32 D_00361f60;
 extern void* D_0034e948;
 s32 YS__OBJ__is_exist(s32);

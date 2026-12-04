@@ -84,13 +84,13 @@ extern "C" {
 // 0x102b90 (not in the layout): field clean-up.
 void dk__BGSE__fieldExit(void);
 void func_00136b00(void);
-void func_00104e18(void);
+void AREA__Exit(void);
 void func_002b9e80_v(void) asm("SOUND__fieldInit");
 void func_00102448(TASK*, s32);  // Tz::TaskYield
 void func_00102b90(TASK* t) {
     dk__BGSE__fieldExit();
     func_00136b00();
-    func_00104e18();
+    AREA__Exit();
     func_002b9e80_v();
     func_00102448(t, 1);
 }
@@ -114,7 +114,7 @@ extern "C" {
 extern W2039Hooks D_0032b968_h asm("D_0032b968");
 extern W2039Flag D_0032b994_f asm("D_0032b994");
 
-void func_00102bd8(void) {
+void FIELD__Init(void) {
     D_0032b968_h.Set();
     D_0032b994_f.Clear();
     func_00102b58_v();

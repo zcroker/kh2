@@ -6,6 +6,7 @@
 // Each matched function keeps the struct view it was matched with (one namespace per view);
 // every symbol is bound by asm label. The vtables (0x34c718, 0x34c748) stay retail data.
 #include "../../common/types.h"
+#include "bgobj_data.h"
 
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 #define MCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\tsq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)" : : "r"(d), "r"(s) : "$8", "$9", "$10", "$11", "memory")
@@ -31,41 +32,41 @@ struct QWord {
 // ---- derived object ctor (C2 0x15f7f0, C1 0x15f8d8)
 namespace n0015f8d8 {
 extern u8 D_0034c720[] asm("D_0034c720");
-void dk__BgObj__ctor_a(u8*, u32, u32, QWord, QWord, QWord, u32, s32, u32, u32, u32) asm("dk__BgObj__ctor_a");
-void func_001433c0(u8*, u32) asm("func_001433c0");
-void func_0015f7f0(u8* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("func_0015f7f0");
-void func_0015f8d8(u8* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("func_0015f8d8");
-void func_0015f7f0(u8* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) {
+void dk__BgObj__ctor_a(BgObjData*, u32, u32, QWord, QWord, QWord, u32, s32, u32, u32, u32) asm("dk__BgObj__ctor_a");
+void func_001433c0(void*, u32) asm("func_001433c0");
+void func_0015f7f0(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("func_0015f7f0");
+void func_0015f8d8(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("func_0015f8d8");
+void func_0015f7f0(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) {
     dk__BgObj__ctor_a(o, 0, a1, a, b, c, t1, -1, 0, 0, 0);
-    *(u32*)o = (u32)D_0034c720;
+    o->vt = D_0034c720;
     if (!t2) {
-        *(u32*)(o + 456) |= 2;
-        o[466] = 0x80;
-        o[465] = 0x80;
-        o[464] = 0x80;
-        o[467] = 0xff;
+        o->field_1c8 |= 2;
+        o->field_1d0[2] = 0x80;
+        o->field_1d0[1] = 0x80;
+        o->field_1d0[0] = 0x80;
+        o->field_1d0[3] = 0xff;
     }
-    func_001433c0(o + 448, t2);
-    *(u32*)(o + 500) = 0;
-    *(u32*)(o + 432) = 1;
-    *(u32*)(o + 696) &= ~0x80;
-    *(u32*)(o + 696) &= ~0x100;
+    func_001433c0(&o->gfx, t2);
+    o->ents = 0;
+    o->field_1b0 = 1;
+    o->flags &= ~0x80;
+    o->flags &= ~0x100;
 }
-void func_0015f8d8(u8* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) {
+void func_0015f8d8(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) {
     dk__BgObj__ctor_a(o, 0, a1, a, b, c, t1, -1, 0, 0, 0);
-    *(u32*)o = (u32)D_0034c720;
+    o->vt = D_0034c720;
     if (!t2) {
-        *(u32*)(o + 456) |= 2;
-        o[466] = 0x80;
-        o[465] = 0x80;
-        o[464] = 0x80;
-        o[467] = 0xff;
+        o->field_1c8 |= 2;
+        o->field_1d0[2] = 0x80;
+        o->field_1d0[1] = 0x80;
+        o->field_1d0[0] = 0x80;
+        o->field_1d0[3] = 0xff;
     }
-    func_001433c0(o + 448, t2);
-    *(u32*)(o + 500) = 0;
-    *(u32*)(o + 432) = 1;
-    *(u32*)(o + 696) &= ~0x80;
-    *(u32*)(o + 696) &= ~0x100;
+    func_001433c0(&o->gfx, t2);
+    o->ents = 0;
+    o->field_1b0 = 1;
+    o->flags &= ~0x80;
+    o->flags &= ~0x100;
 }
 // The derived class's draw: nothing.
 void func_0015f9c0(void) asm("func_0015f9c0");
@@ -117,17 +118,17 @@ struct Obj {
     u8 pad132[12];
     u8 bound[128];          // 144
     u8 sub[112];            // 272
-    u32 f384;               // 384
+    u32 state;               // 384
     Ent ent[4];             // 388
     u8 pad420[0];
     struct Col { u32 r:8; u32 g:8; u32 b:8; u32 a:8; } color; // 420
-    u32 f424, f428, f432;   // 424
+    u32 group, field_1ac, field_1b0; // 424 (group: BgObjData::group)
     u8 pad436[12];
     void* gfx;              // 448
     u8 pad452[4];
-    u32 f456;               // 456
+    u32 field_1c8;               // 456
     u8 pad460[32];
-    u32 f492;               // 492
+    u32 field_1ec;               // 492
     u8 pad496[4];
     Ent* ents;              // 500
     u8 pad504[8];
@@ -138,7 +139,7 @@ struct Obj {
     u32 flags;              // 696
     void* pbound;           // 700
     u8 pad704[20];
-    u32 f724;               // 724
+    u32 bop;               // 724
 };
 
 extern u8 D_0034c750[] asm("D_0034c750");
@@ -179,21 +180,21 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     QCOPY(&o->rot, &rot);
     QCOPY(&o->scale, &scale);
     func_001614e8(o->sub, o);
-    o->f384 = 0;
+    o->state = 0;
     {
         // Pinned to t6 so cse2 cannot share this 128 with the light alpha below (the original keeps two SImode li 128).
         register u32 c asm("$14") = 128;
         Obj::Col& k = o->color;
         k.r = c; k.g = c; k.b = c; k.a = c;
     }
-    o->f424 = a9;
-    o->f428 = a10;
-    o->f432 = 0;
+    o->group = a9;
+    o->field_1ac = a10;
+    o->field_1b0 = 0;
     func_0031e158(&o->gfx);
     o->model = func_00149308(D_0034c73c, kind);
     o->gfx = ((void* (*)(Model*, void*))o->model->vt->f[9])(o->model, D_0034c738);
     func_0011e260(o->gfx, func_00149320(D_0034c73c, kind));
-    o->f492 = func_00149320(D_0034c73c, kind);
+    o->field_1ec = func_00149320(D_0034c73c, kind);
     func_001604f8(o);
     o->mtx2 = o->mtx;
     o->pos2 = o->pos;
@@ -220,23 +221,23 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
         SetColor(o->color, l.rgb[0], l.rgb[1], l.rgb[2], 128);
         func_00160488(o, 128, 128, 128);
     }
-    if (o->scale.f[0] * o->scale.f[1] * o->scale.f[2] < 0.0f) o->f456 |= 8;
+    if (o->scale.f[0] * o->scale.f[1] * o->scale.f[2] < 0.0f) o->field_1c8 |= 8;
     if (t3 != -1) {
         void* e = func_00149338(D_0034c73c, kind);
         if (e) {
-            o->f384 |= 2;
+            o->state |= 2;
             func_00161540(o->sub, e);
             func_001615e8(o->sub, t3, (f32)a8 * 2.0f);
         }
     }
     Model* m = o->model;
     if (*m->p4 == -1) {
-        o->f724 = a1;
+        o->bop = a1;
         o->flags |= 0x80;
     }
     o->ents = 0;
     if (((u32 (*)(Model*))m->vt->f[14])(m) & ~1) {
-        o->f724 = a1;
+        o->bop = a1;
         o->flags |= 0x100;
         o->ents = o->ent;
         for (s32 i = 0; i < 4; i++) {
@@ -268,20 +269,20 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     QCOPY(&o->rot, &rot);
     QCOPY(&o->scale, &scale);
     func_001614e8(o->sub, o);
-    o->f384 = 0;
+    o->state = 0;
     {
         register u32 c asm("$14") = 128;
         Obj::Col& k = o->color;
         k.r = c; k.g = c; k.b = c; k.a = c;
     }
-    o->f424 = a9;
-    o->f428 = a10;
-    o->f432 = 0;
+    o->group = a9;
+    o->field_1ac = a10;
+    o->field_1b0 = 0;
     func_0031e158(&o->gfx);
     o->model = func_00149308(D_0034c73c, kind);
     o->gfx = ((void* (*)(Model*, void*))o->model->vt->f[9])(o->model, D_0034c738);
     func_0011e260(o->gfx, func_00149320(D_0034c73c, kind));
-    o->f492 = func_00149320(D_0034c73c, kind);
+    o->field_1ec = func_00149320(D_0034c73c, kind);
     func_001604f8(o);
     o->mtx2 = o->mtx;
     o->pos2 = o->pos;
@@ -308,23 +309,23 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
         SetColor(o->color, l.rgb[0], l.rgb[1], l.rgb[2], 128);
         func_00160488(o, 128, 128, 128);
     }
-    if (o->scale.f[0] * o->scale.f[1] * o->scale.f[2] < 0.0f) o->f456 |= 8;
+    if (o->scale.f[0] * o->scale.f[1] * o->scale.f[2] < 0.0f) o->field_1c8 |= 8;
     if (t3 != -1) {
         void* e = func_00149338(D_0034c73c, kind);
         if (e) {
-            o->f384 |= 2;
+            o->state |= 2;
             func_00161540(o->sub, e);
             func_001615e8(o->sub, t3, (f32)a8 * 2.0f);
         }
     }
     Model* m = o->model;
     if (*m->p4 == -1) {
-        o->f724 = a1;
+        o->bop = a1;
         o->flags |= 0x80;
     }
     o->ents = 0;
     if (((u32 (*)(Model*))m->vt->f[14])(m) & ~1) {
-        o->f724 = a1;
+        o->bop = a1;
         o->flags |= 0x100;
         o->ents = o->ent;
         for (s32 i = 0; i < 4; i++) {
@@ -362,7 +363,7 @@ struct C160 {
     void* vt; void** owner; u8 p[0x88]; E16 arr[8]; M272 m;
     ~C160() {
         vt = &D_0034c750;
-        (*(VF160*)((u8*)*owner + 40))(owner, *(void**)&D_0034c738, *(u32*)((u8*)this + 448));
+        ((VF160*)*owner)[10](owner, *(void**)&D_0034c738, ((BgObjData*)this)->gfx);
     }
 };
 void func_00160268(C160* t) asm("func_00160268");
@@ -419,35 +420,35 @@ void func_00161668(void*, f32) asm("func_00161668");
 void kn__ModelObj__playAnimation(f32, u32) asm("kn__ModelObj__playAnimation");
 extern f32 D_00349e10 asm("D_00349e10");
 
-void dk__BgObj__updateAnimation(u8* p) asm("dk__BgObj__updateAnimation");
-void dk__BgObj__updateAnimation(u8* p) {
-    func_00161598(p + 0x110);
-    func_00161668(p + 0x110, D_00349e10);
-    kn__ModelObj__playAnimation(D_00349e10, *(u32*)(p + 0x1c0));
+void dk__BgObj__updateAnimation(BgObjData* p) asm("dk__BgObj__updateAnimation");
+void dk__BgObj__updateAnimation(BgObjData* p) {
+    func_00161598(p->motion);
+    func_00161668(p->motion, D_00349e10);
+    kn__ModelObj__playAnimation(D_00349e10, p->gfx);
 }
 }
 
 namespace w35 {
-// Scales the base colour at +420 by (r, g, b)/128 into +680.
-void func_00160488(u8* p, u8 r, u8 g, u8 b) asm("func_00160488");
-void func_00160488(u8* p, u8 r, u8 g, u8 b) {
+// Scales the base colour by (r, g, b)/128 into color2.
+void func_00160488(BgObjData* p, u8 r, u8 g, u8 b) asm("func_00160488");
+void func_00160488(BgObjData* p, u8 r, u8 g, u8 b) {
     u8 out[3];
-    u8* c = p + 420;
+    u8* c = p->color;
     out[0] = (r * c[0]) >> 7;
     out[1] = (g * c[1]) >> 7;
     out[2] = (b * c[2]) >> 7;
-    p[680] = out[0];
-    p[681] = out[1];
-    p[682] = out[2];
+    p->color2[0] = out[0];
+    p->color2[1] = out[1];
+    p->color2[2] = out[2];
 }
 }
 
 namespace tw {
 u32 func_00161538(u32, u32, u32, u32) asm("func_00161538");
 u32 kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32) asm("kn__ModelObj__setAnimationSpeedRatio");
-u32 func_001604d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001604d8");
-u32 func_001604d8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00161538(((u32)(a0) + 272u), a1, a2, a3);
+u32 func_001604d8(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("func_001604d8");
+u32 func_001604d8(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
+    return func_00161538((u32)a0->motion, a1, a2, a3);
 }
 void func_001604f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001604f0");
 void func_001604f0(u32 a0, u32 a1, u32 a2, u32 a3) {}
@@ -462,14 +463,14 @@ static inline void VCopyM(M4* d, M4* s)
 }
 void fmatrix_set_identity(M4*) asm("fmatrix_set_identity");
 M4* func_0011b7b0(M4*, u8*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
-void func_001604f8(u8* p) asm("func_001604f8");
-void func_001604f8(u8* p)
+void func_001604f8(BgObjData* p) asm("func_001604f8");
+void func_001604f8(BgObjData* p)
 {
-    M4* m = (M4*)(p + 16);
+    M4* m = (M4*)p->mtx;
     fmatrix_set_identity(m);
-    VCopyM(m, func_0011b7b0(m, p + 96));
-    asm volatile("lqc2 $vf1, 48(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 48(%0)" : : "r"(m), "r"(p + 80) : "memory");
-    asm volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 16(%0)\n\tlqc2 $vf3, 32(%0)\n\tvmulx.wxyz $vf1, $vf1, $vf4x\n\tvmuly.wxyz $vf2, $vf2, $vf4y\n\tvmulz.wxyz $vf3, $vf3, $vf4z\n\tsqc2 $vf1, 0(%0)\n\tsqc2 $vf2, 16(%0)\n\tsqc2 $vf3, 32(%0)" : : "r"(m), "r"(p + 112) : "memory");
+    VCopyM(m, func_0011b7b0(m, (u8*)p->rot));
+    asm volatile("lqc2 $vf1, 48(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 48(%0)" : : "r"(m), "r"(p->pos) : "memory");
+    asm volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 16(%0)\n\tlqc2 $vf3, 32(%0)\n\tvmulx.wxyz $vf1, $vf1, $vf4x\n\tvmuly.wxyz $vf2, $vf2, $vf4y\n\tvmulz.wxyz $vf3, $vf3, $vf4z\n\tsqc2 $vf1, 0(%0)\n\tsqc2 $vf2, 16(%0)\n\tsqc2 $vf3, 32(%0)" : : "r"(m), "r"(p->scale) : "memory");
 }
 }
 
@@ -575,24 +576,24 @@ namespace w60 {
 void func_00144908(void*, void*) asm("func_00144908");
 void* func_0016b0d0(void) asm("func_0016b0d0");
 f32* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-void dk__BgObj__draw(u8* p) asm("dk__BgObj__draw");
-void dk__BgObj__draw(u8* p) {
+void dk__BgObj__draw(BgObjData* p) asm("dk__BgObj__draw");
+void dk__BgObj__draw(BgObjData* p) {
     u32 tmp[4] __attribute__((aligned(16)));
-    func_00144908(p + 656, tmp);
-    if (p + 640 != (u8*)tmp) QCOPY(p + 640, tmp);
+    func_00144908(p->box, tmp);
+    if ((u8*)p->pos2 != (u8*)tmp) QCOPY(p->pos2, tmp);
     void* r = func_0016b0d0();
     if (r) {
         f32 y = YS__OBJ__get_pos(r)[1];
-        if (*(f32*)(p + 660) <= y && y <= *(f32*)(p + 672)) *(f32*)(p + 644) = y;
+        if (p->box[1] <= y && y <= p->box[4]) p->pos2[1] = y;
     }
 }
 }
 
 namespace tw2 {
 u32 kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32) asm("kn__ModelObj__setAnimationSpeedRatio");
-u32 func_00160940(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00160940");
-u32 func_00160940(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return kn__ModelObj__setAnimationSpeedRatio(((u32)(*(u32*)((u32)(a0) + 448u))), a1, 0x00000000u, 0x00000000u);
+u32 func_00160940(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("func_00160940");
+u32 func_00160940(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
+    return kn__ModelObj__setAnimationSpeedRatio(a0->gfx, a1, 0x00000000u, 0x00000000u);
 }
 }
 
@@ -601,22 +602,22 @@ void dk__BgObj__calcMotionBoundingBox(void*) asm("dk__BgObj__calcMotionBoundingB
 void dk__BgObj__draw(void*) asm("dk__BgObj__draw");
 void dk__Octree__insertDrawObject(void*) asm("dk__Octree__insertDrawObject");
 void func_00143328(void*) asm("func_00143328");
-void func_00160960(u8* a0) asm("func_00160960");
-void func_00160960(u8* a0) {
-    if ((*(u32*)(a0 + 384) & 2u) != 0u) {
+void func_00160960(BgObjData* a0) asm("func_00160960");
+void func_00160960(BgObjData* a0) {
+    if ((a0->state & 2u) != 0u) {
         dk__BgObj__calcMotionBoundingBox(a0);
-        u32 t = *(u32*)(a0 + 696) & 1u;
+        u32 t = a0->flags & 1u;
         if (t != 0u) {
             dk__BgObj__draw(a0);
         }
-        return dk__Octree__insertDrawObject(a0 + 448);
+        return dk__Octree__insertDrawObject(&a0->gfx);
     }
 
-    u32 t = *(u32*)(a0 + 696) & 1u;
+    u32 t = a0->flags & 1u;
     if (t != 0u) {
         dk__BgObj__draw(a0);
     }
-    return func_00143328(a0 + 448);
+    return func_00143328(&a0->gfx);
 }
 }
 
@@ -671,11 +672,14 @@ void* func_00102788(void*, s32, u32, void*) asm("func_00102788");
 void func_001609e0(void) asm("func_001609e0");
 void func_00160a90(void) asm("func_00160a90");
 extern void* D_004f3b30 asm("D_004f3b30");
+// The task made by func_00102788: the object at +4, the finalizer at +0x30.
+struct TaskData { u8 pad_0x0[4]; u32 obj; u8 pad_0x8[40]; void* fin; };
+typedef char check_TaskData_fin[((u32)&((TaskData*)0)->fin == 0x30) ? 1 : -1];
 void dk__BgObj__startTask(u32 a, u32 b) asm("dk__BgObj__startTask");
 void dk__BgObj__startTask(u32 a, u32 b) {
-    u8* v = (u8*)func_00102788(D_004f3b30, 0, b, (void*)func_001609e0);
-    *(u32*)(v + 4) = a;
-    *(void**)(v + 48) = (void*)func_00160a90;
+    TaskData* v = (TaskData*)func_00102788(D_004f3b30, 0, b, (void*)func_001609e0);
+    v->obj = a;
+    v->fin = (void*)func_00160a90;
 }
 }
 
@@ -768,39 +772,39 @@ void func_00160cf0(void* t) {
 }
 
 namespace tiny {
-void dk__BgObj__stop(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__stop");
-void dk__BgObj__stop(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 t = *(u32*)((u32)a0 + (384));
+void dk__BgObj__stop(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__stop");
+void dk__BgObj__stop(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
+    u32 t = a0->state;
     t |= 0x0001u;
-    *(u32*)((u32)a0 + (384)) = t;
+    a0->state = t;
 }
-void dk__BgObj__hide(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__hide");
-void dk__BgObj__hide(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 t = *(u32*)((u32)a0 + (384));
+void dk__BgObj__hide(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__hide");
+void dk__BgObj__hide(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
+    u32 t = a0->state;
     t |= 0x0004u;
-    *(u32*)((u32)a0 + (384)) = t;
+    a0->state = t;
 }
-void dk__BgObj__show(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__show");
-void dk__BgObj__show(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 v = *(u32*)((u32)a0 + (384));
+void dk__BgObj__show(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__show");
+void dk__BgObj__show(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
+    u32 v = a0->state;
     v &= (u32)((s32)-5);
-    *(u32*)((u32)a0 + (384)) = v;
+    a0->state = v;
 }
-bool isModelLod(u8* p) asm("_ZN2dk5BgObj10isModelLodEv");
-bool isModelLod(u8* p) { u32 f = *(u32*)(p + 696) & 0x80; return f; }
-bool isPartsLod(u8* p) asm("_ZN2dk5BgObj10isPartsLodEv");
-bool isPartsLod(u8* p) { u32 f = *(u32*)(p + 696) & 0x100; return f; }
+bool isModelLod(BgObjData* p) asm("_ZN2dk5BgObj10isModelLodEv");
+bool isModelLod(BgObjData* p) { u32 f = p->flags & 0x80; return f; }
+bool isPartsLod(BgObjData* p) asm("_ZN2dk5BgObj10isPartsLodEv");
+bool isPartsLod(BgObjData* p) { u32 f = p->flags & 0x100; return f; }
 }
 
 namespace w1562 {
-extern u8* D_004f3b38 asm("D_004f3b38");
-void dk__BgObj__stop(u8*) asm("dk__BgObj__stop");
-static inline u8* w1562_next(u8* p) { if (!p) return D_004f3b38; return *(u8**)(p + 0x80); }
+extern BgObjData* D_004f3b38 asm("D_004f3b38");
+void dk__BgObj__stop(BgObjData*) asm("dk__BgObj__stop");
+static inline BgObjData* w1562_next(BgObjData* p) { if (!p) return D_004f3b38; return p->next; }
 void dk__BgObj__stopGroup(s32 k) asm("dk__BgObj__stopGroup");
 void dk__BgObj__stopGroup(s32 k) {
-    u8* p = 0;
+    BgObjData* p = 0;
     while ((p = w1562_next(p)) != 0) {
-        if (*(s32*)(p + 0x1a8) == k) dk__BgObj__stop(p);
+        if (p->group == k) dk__BgObj__stop(p);
     }
 }
 }
@@ -850,17 +854,17 @@ void func_00160ec0(void) {
 }
 
 namespace w48 {
-extern u8* D_004f3b38 asm("D_004f3b38");
-void func_001604d8(u8*) asm("func_001604d8");
-static inline u8* next160(u8* p) {
+extern BgObjData* D_004f3b38 asm("D_004f3b38");
+void func_001604d8(BgObjData*) asm("func_001604d8");
+static inline BgObjData* next160(BgObjData* p) {
     if (!p) return D_004f3b38;
-    return *(u8**)(p + 128);
+    return p->next;
 }
 void func_00160f10(s32 id) asm("func_00160f10");
 void func_00160f10(s32 id) {
-    u8* p = 0;
+    BgObjData* p = 0;
     while ((p = next160(p))) {
-        if (*(s32*)(p + 424) == id) func_001604d8(p);
+        if (p->group == id) func_001604d8(p);
     }
 }
 }

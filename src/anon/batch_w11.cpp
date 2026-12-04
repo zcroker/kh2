@@ -5,7 +5,7 @@ extern "C" {
 struct HasF4 { s32 limit; s32 base; };
 struct P10f6b8 { u8 pad[1164]; HasF4* lim; };
 // Is base*scale over the limit?
-s32 func_0010f6b8(P10f6b8* p, f32 scale);  // 0x0010f6b8: definition moved into src/anon/unit_0010f338.cpp
+s32 kn__Friend__checkHpRatio(P10f6b8* p, f32 scale);  // 0x0010f6b8: definition moved into src/anon/unit_0010f338.cpp
 
 extern u32 D_003464b0;
 void kn__FriendPersonality__dtor_base(void*);
@@ -13,7 +13,7 @@ void func_00105110(void*);
 void kn__Goofy__deletingDtor(void** p);  // 0x00114968: definition moved into src/anon/unit_001142a0.cpp
 
 extern u32 D_00347848;
-void func_0011a510(void** p);  // 0x0011a510: definition moved into src/anon/unit_0011a260.cpp
+void kn__Tink__deletingDtor(void** p);  // 0x0011a510: definition moved into src/anon/unit_0011a260.cpp
 
 typedef u8* (*GetFn)(void*);
 s16 func_0011f238(void* o, s32 i);  // 0x0011f238: definition moved into src/anon/unit_0011c128.cpp

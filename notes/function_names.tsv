@@ -4982,3 +4982,242 @@ addr	name	source	confidence	reason
 002eb778	Ts__skateboard_motion_change	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
 002eb7f0	Ts__ACTION_SKATEBOARD__TrickMotionPush	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
 002eb868	Ts__ACTION_SKATEBOARD__Ride	opus-helper	likely	E3 med; neighbours same class; callees/callers fit
+00102180	GAME_MODE__getExecMode	opus-helper	likely	E3 med GAME_MODE::getExecMode(GAME_MODE**); collects procs with state 1 into out array, returns count; next to GAME_MODE::enable/disable
+00102210	GAME_MODE__getCurrent	opus-helper	likely	E3 sim-sib-med GAME_MODE::getCurrent(); returns first proc with state 1; GAME_MODE neighbours
+00102bd8	FIELD__Init	opus-helper	likely	E3 med FIELD::Init(); short init in field unit
+00102e40	TITLE__BootInit	opus-helper	likely	E3 sim-sandwich TITLE::BootInit(); sets title flag bits and clears title state struct, title.cpp
+00102ff0	TITLE__SetFindClearKH2	opus-helper	likely	E3 sim-sib-med TITLE::SetFindClearKH2(bool); sets bit 2 of title flags from a bool, title.cpp
+00103428	MENU__isPauseMenu	opus-helper	likely	E3 med MENU::isPauseMenu(int); scans -1-terminated id table for id
+001039f8	MENU__pauseExit	opus-helper	likely	E3 sim-sib-high MENU::pauseExit(); calls pause-exit hook then clears it via SetPauseExitCallBack(0)
+00103ea0	MENU__SetPauseExitCallBack	opus-helper	likely	E3 MENU::SetPauseExitCallBack(void(*)()); stores hook pointer that pauseExit calls
+00104108	GUMIBATTLE__ChangeGameModeFromPause	opus-helper	likely	E3 med; switches on GUMIBATTLE::GetPauseParam() result
+001041a0	getGumiBattleStageNo	opus-helper	likely	E3 sim-rerun2-med getGumiBattleStageNo(); returns D_0032ba7c; WORLDMAP::getGumiStageEntrance indexes a table with it
+001041f0	setGumiBattleStageNo	opus-helper	likely	setter of the D_0032ba7c that getGumiBattleStageNo returns
+00105f98	WORLDMAP__getGumiStageEntrance	opus-helper	likely	E3 sim-sib-med; returns table[getGumiBattleStageNo()]
+00104e18	AREA__Exit	opus-helper	likely	E3 med AREA::Exit(); locks pads, kills tasks, area teardown
+00105550	setjmp_qregs	opus-helper	sure	hand-written setjmp saving 128-bit gp/sp/fp/ra/s0-s7 (sq) and f20-f31
+001055b8	longjmp_qregs	opus-helper	sure	hand-written longjmp restoring the registers setjmp_qregs saved (lq/lwc1)
+001056e8	u32_stack_push	opus-helper	sure	pre-decrement push of a word onto the D_003a7b60 stack
+00105710	u32_stack_pop	opus-helper	sure	increments the D_0032bb28 stack index (drops top)
+00105728	u32_stack_top	opus-helper	sure	returns D_003a7b60[D_0032bb28]
+0010c7b0	kn__Friend__getEffectObserver	opus-helper	likely	E3 sim-low; lazily creates obj at +2908 via EffectObserver::Create (0x135dc8)
+0010c7f0	kn__Friend___OVR_initialize	opus-helper	likely	E3; calls YS::FRIEND::_OVR_initialize then personality vcall
+0010c850	kn__Friend___OVR__destroy	opus-helper	likely	E3 sim-med; releases sub objects of the friend
+0010cae8	kn__Friend__setCommandAttack	opus-helper	likely	E3 sim-low; sets command type 1, copies target, stores FriendActionParam*
+0010cbc8	kn__Friend__setCommandItem	opus-helper	likely	E3 med; sets target obj and calls YS::PARTY::exec_item
+0010cc70	kn__Friend__getEnemyVec	opus-helper	likely	E3 med; returns this+2992
+0010cce0	kn__Friend__eachEnemy	opus-helper	likely	E3 med; iterates objs until is_active_enemy
+0010ce78	kn__Friend__checkLostTarget_together	opus-helper	likely	E3 sim-med; sibling of named checkLostTarget_near/far
+0010d2b8	kn__Friend__searchEnemy_free	opus-helper	likely	E3 med; searchEnemy_* family, called by searchEnemy_lockon
+0010d900	kn__Friend__searchEnemy_lockon	opus-helper	likely	E3 med; thunk to searchEnemy_free
+0010d918	kn__Friend__searchEnemy_playerAttacker	opus-helper	likely	E3 med; walks player attacker list D_00341788
+0010da40	kn__Friend__searchEnemy_playerTarget	opus-helper	likely	E3 med; uses player target D_003417c4
+0010dee8	kn__Friend__searchEnemy_limit	opus-helper	likely	E3 sim-low; copies TARGET to out, in searchEnemy_* group
+0010df18	kn__Friend__searchEnemy	opus-helper	likely	E3 med; dispatches through searchEnemy_* method table D_00345b28
+0010e368	kn__Friend__restrictedMove	opus-helper	likely	E3 med restrictedMove(VecSet const*); just before followMove(VecSet const*)
+0010e7e0	kn__Friend__getMoveSpeed	opus-helper	likely	E3 sim-rerun-med getMoveSpeed(MOVE_MODE); returns speed float per mode
+0010f660	kn__Friend__getFRand	opus-helper	likely	E3 med; vrand(20001)*0.00005
+0010f6b8	kn__Friend__checkHpRatio	opus-helper	likely	E3 med; hp < maxhp*ratio
+0010f6f8	kn__Friend__checkMpRatio	opus-helper	likely	E3 sim-med; mp < maxmp*ratio
+0010f880	kn__Friend__setActionTimer	opus-helper	likely	E3 med setActionTimer(float,float); random in range stored at +3284
+0010f8a8	kn__Friend__getActionTimer	opus-helper	likely	E3; returns +3284 written by setActionTimer
+0010f8c0	kn__Friend__isContinueAction	opus-helper	likely	E3 med; flag bit 2 of +2940
+0010f8f0	kn__Friend__disableSystemWishDir	opus-helper	likely	E3 med; clears flag 0x400
+0010f908	kn__Friend__enableSystemWishDir	opus-helper	likely	sets flag 0x400 that disableSystemWishDir clears
+0010f9e0	kn__Friend__isSameAction	opus-helper	likely	E3 sim-low isSameAction(FriendAction*); compares last action +3168 with arg
+0010f9f0	kn__Friend__setMovement	opus-helper	likely	E3 med setMovement(FVector const&, bool); copies vec to +3072, flag 0x80 from bool
+0010fa28	kn__Friend__getMovement	opus-helper	likely	E3 med; returns +3072
+0010fb08	kn__Friend__getEmergencyTarget	opus-helper	likely	E3 sim-rerun-high; returns +3300 which emergencyAction tests
+0010fb10	kn__Friend__emergencyAction	opus-helper	likely	E3 sim-med; uses emergency target +3300
+0010ff08	kn__Friend__battleAction	opus-helper	likely	E3 sim-low; tries emergencyAction then picks from personality action table
+001106a0	kn__Friend__adjustSpeed	opus-helper	likely	E3 sim-rerun-med
+00110960	kn__Friend___OVR_attack_callback	opus-helper	likely	E3 med
+00110b00	kn__Friend__canWarp	opus-helper	likely	E3 sim-low; warp checks next to named searchWarpPoint
+00111000	kn__Friend__invalidateWarpPoint	opus-helper	likely	E3 med; calls PositionBuffer op on warp buffer D_003a9040
+00111020	kn__Friend__addWarpPoint	opus-helper	likely	calls PositionBuffer::entry (0x10b468) on warp buffer D_003a9040, pair of invalidateWarpPoint
+00111040	kn__Friend__forceWarp	opus-helper	likely	E3 med; sets warp counter 1000 and flag 0x8000
+001112a8	kn__Friend__normal_exec	opus-helper	likely	E3 med
+001118a8	kn__Friend__calc_formation	opus-helper	likely	E3 sim-low; builds formation offsets (+-0.86,0,0.51)
+00111e50	kn__Friend__setPartyCharaAddress	opus-helper	likely	E3 med; rebuilds party chara table D_00341708
+00111f50	kn__Friend__pre_friend_proc	opus-helper	likely	E3 med pre_friend_proc(TASK*)
+00112388	kn__Friend__effect_observer_proc	opus-helper	likely	E3 med; updates effect observers of party members
+001125d8	kn__Friend__setTarget	opus-helper	likely	E3 med setTarget(SET_TARGET_MODE, TARGET*); switch on mode
+00112730	kn__Friend__setFlag	opus-helper	likely	E3 med; ors arg into flags +2940; pair of named getFlag
+00112d28	kn__Friend__is_active_enemy_obj	opus-helper	likely	E3 med is_active_enemy(YS::OBJ const*)
+00112d90	kn__Friend__is_active_enemy_target	opus-helper	likely	E3 med is_active_enemy(YS::TARGET const*); calls the OBJ overload
+00112f88	kn__Friend__target2hitCollision	opus-helper	likely	E3 med
+001130b0	kn__Friend__strike	opus-helper	likely	E3 med; uses YS::ATTACK::is_strike; strike_2 named next
+001133f8	kn__Friend__disableFollowEnemy	opus-helper	likely	E3 med; sets flag 0x1000
+00113408	kn__Friend__enableFollowEnemy	opus-helper	likely	clears flag 0x1000 set by disableFollowEnemy
+001136b8	kn__FriendPersonality__linkActionParam	opus-helper	likely	E3 med
+001137e0	kn__FriendPersonality__getActionTblSize	opus-helper	likely	E3 sim-med; used with getActionTable
+001137f0	kn__FriendPersonality__getHopParamNum	opus-helper	likely	E3 sandwich; count at data+0xa8 that getHopParam bounds-checks
+00113808	kn__FriendPersonality__getHopParam	opus-helper	likely	E3 sim-med; data+0xac + i*32
+00113848	kn__FriendPersonality__idle	opus-helper	likely	E3 med
+00113fb0	kn__FriendPersonality__execScriptAction	opus-helper	likely	E3 med
+001142a0	kn__FriendPersonality__getMagicRatio	opus-helper	likely	E3 sandwich; float +96, scaled by MP ratio in caller
+001142b0	kn__FriendPersonality__getHopRatio	opus-helper	likely	E3 sandwich; float +100
+001142c0	kn__FriendPersonality__getSearchEnemyRange	opus-helper	likely	E3 med; float +104
+001142d0	kn__FriendPersonality__getLostTargetDistance	opus-helper	likely	E3 sim-med; float +108
+001142e0	kn__FriendPersonality__getMoveRangeLow	opus-helper	likely	E3 sandwich getMoveRangeLow(MOVE_MODE,bool,bool)
+00114328	kn__FriendPersonality__getMoveRangeHi	opus-helper	likely	E3 sandwich getMoveRangeHi(MOVE_MODE,bool,bool)
+00114380	kn__FriendPersonality__getStayDistance	opus-helper	likely	E3 sandwich; float +132
+00114390	kn__FriendPersonality__getAwayDistance	opus-helper	likely	E3 sim-med; float +136
+00114438	kn__FriendPersonality__getActionParam	opus-helper	likely	E3 med; searches action param table by id
+00114490	kn__FriendPersonality__getSpecialParam	opus-helper	likely	E3 sim-med; searches second table by id
+001144e8	kn__FriendPersonality__proc2Action	opus-helper	likely	E3 med
+00114580	kn__FriendSaveRam__FriendSaveRam	opus-helper	likely	E3 sim-med; zero-fills the save ram struct
+001145b0	kn__FriendSaveRam__item2index	opus-helper	likely	E3 med
+00114af8	kn__Aladdin__Aladdin_2	opus-helper	likely	second ctor storing the vtable D_00346658 of named kn__Aladdin__Aladdin
+00114b40	kn__Aladdin__dtor_base	opus-helper	likely	dtor storing Aladdin vtable D_00346658 (same pattern as kn__Mulan__dtor_base)
+00114b68	kn__Aladdin__dtor	opus-helper	likely	dtor storing Aladdin vtable D_00346658
+00114b90	kn__Aladdin__deletingDtor	opus-helper	likely	deleting dtor for Aladdin vtable D_00346658
+00115848	kn__Friend__stitch_exec	opus-helper	likely	E3 med; calls Stitch set_screen_position/clamp_position
+00115c08	kn__Stitch__stitch2world	opus-helper	likely	E3 med
+001161c8	kn__Stitch__player2world	opus-helper	likely	E3 med; uses party chara 0
+00116798	kn__Stitch__clamp_position	opus-helper	likely	E3 med; wraps screen position by 800
+00117808	kn__Stitch__set_screen_position	opus-helper	likely	E3 med
+00117c28	kn__Stitch__Stitch	opus-helper	likely	ctor storing vtable D_003476f0 in the Stitch unit
+00117dd8	kn__Stitch__dtor	opus-helper	sure	E3 sim-high ~Stitch(); stores D_003476f0 and frees slots
+00117e98	kn__Stitch__dtor_2	opus-helper	likely	second ~Stitch variant, same vtable D_003476f0
+00118378	kn__Stitch__ukulele_strike	opus-helper	likely	E3 med
+00118998	kn__Stitch__lick	opus-helper	likely	E3 med
+00118d10	kn__Stitch__move_request	opus-helper	likely	E3 med; calls kn__Stitch__calc_move_target
+001195a8	kn__Stitch__end_limit	opus-helper	likely	E3 med
+00119c40	kn__Genie__Genie	opus-helper	likely	E3 sim-vt-med; vtable D_003477a0 shared with the high-tier Genie dtors
+00119ce0	kn__Genie__dtor	opus-helper	likely	E3 high ~Genie()
+00119d08	kn__Genie__deletingDtor	opus-helper	likely	E3 high ~Genie() deleting form (calls delete)
+00119d70	kn__Genie__potion	opus-helper	likely	E3 med; checks party hp ratio 0.25
+00119f08	kn__Genie__getLimitCommand	opus-helper	likely	E3 sim-rerun-med; table lookup D_00347770
+0011a2a8	kn__Peterpan__Peterpan	opus-helper	likely	E3 sim-vt-med; vtable D_00347808, Peterpan methods follow
+0011a2f0	kn__Peterpan__dtor_base	opus-helper	likely	dtor storing Peterpan vtable D_00347808
+0011a318	kn__Peterpan__dtor	opus-helper	likely	E3 sim-vt-med ~Peterpan()
+0011a340	kn__Peterpan__deletingDtor	opus-helper	likely	E3 sim-vt-med ~Peterpan() deleting form
+0011a460	kn__Tink__Tink	opus-helper	likely	ctor storing Tink vtable D_00347848
+0011a490	kn__Tink__Tink_2	opus-helper	likely	E3 sim-vt-med Tink ctor
+0011a4c0	kn__Tink__dtor_base	opus-helper	likely	dtor storing Tink vtable D_00347848
+0011a4e8	kn__Tink__dtor	opus-helper	likely	E3 sim-vt-med ~Tink()
+0011a510	kn__Tink__deletingDtor	opus-helper	likely	E3 sim-vt-med ~Tink() deleting form
+0011a700	kn__ChickenLittle__dtor_base	opus-helper	likely	dtor storing ChickenLittle vtable D_003478b0
+0011a750	kn__ChickenLittle__dtor	opus-helper	likely	E3 high ~ChickenLittle()
+0011a7f0	kn__ChickenLittle__execScriptAttack	opus-helper	likely	E3 med
+0011a858	kn__ChickenLittle__calc_center	opus-helper	likely	E3 sim-med; uses camera eye and direction
+0011a900	kn__ChickenLittle__get_shoot_target	opus-helper	likely	E3 sim-low; copies vec +0x40, pair of set_shoot_target
+0011a918	kn__ChickenLittle__set_shoot_target	opus-helper	sure	E3 med; stores vec at +64
+0011a938	kn__ChickenLittle__get_nearest_target	opus-helper	likely	E3 med get_nearest_target(TARGET*, float, float); screen-space nearest target
+0011ac10	kn__ChickenLittle__update_lockon	opus-helper	likely	E3 med; called from exec_fps
+0011b038	kn__ChickenLittle__exec_fps	opus-helper	likely	E3 med; calls update_lockon and the camera
+00106490	rand_seed	opus-helper	sure	thunk to srand
+001064a8	kn__vrand	opus-helper	likely	E3 sim-rerun2-high kn::vrand(unsigned int); random int below n, used as vrand(20001) by getFRand
+00106520	kn__vrand_range	opus-helper	likely	vrand(b-a)+a
+00106558	kn__vrandf	opus-helper	likely	E3 sim-rerun2-high kn::vrandf(float); x*rand()/2^31
+001065a8	kn__vrandf_range	opus-helper	likely	E3 sim-sib-high kn::vrandf(float,float); used by Friend::setActionTimer(float,float)
+001085a8	kn__PartsColor__setPacket	opus-helper	likely	E3 sim-med; writes color bytes into a Vif1 packet
+00108698	kn__DrawParam__DrawParam	opus-helper	likely	E3 sim-med; initializes colour 0x80 defaults
+00108730	kn__DrawParam__setPacket	opus-helper	likely	E3 sim-med; builds Vif1 packet
+00108930	kn__DrawParam__getPartsColor	opus-helper	likely	E3 sim-med getPartsColor(int); finds entry whose mask has the bit
+00108998	kn__VU1DrawContext__setVU1DrawDefaultEnv	opus-helper	likely	E3 sim-rerun-med; adds GS direct env packet
+00108a10	kn__VU1DrawContext__setSystemDefaultEnv	opus-helper	likely	E3 sim-rerun-med; adds GS direct env packet
+001093c8	kn__VU1Draw__setModePacket	opus-helper	likely	E3 sim-med
+001094e0	kn__VU1Draw__checkVRAM	opus-helper	likely	E3 sim-low; scans image packets for VRAM range, used by entryImage
+00109788	kn__VU1Draw__entryImage	opus-helper	likely	E3 sim-med; checkVRAM then adds image packet
+001097e8	kn__VU1Draw__makeSendImagePacket	opus-helper	likely	E3 sim-low; args dbp,dbw,dsax,dsay,w,h,psm,data build an image transfer
+00109c30	kn__VU1Draw__getDrawQueue	opus-helper	likely	E3 sim-med; finds a free draw queue slot
+00109cc0	kn__VU1Draw__linkDrawQueue	opus-helper	likely	E3 sim-low linkDrawQueue(type, DrawQueue*); appends to per-type list tail
+00109e18	kn__VU1Draw__close	opus-helper	likely	E3 sim-rerun-med; adds the end packet
+00109e30	kn__VU1Draw__kick	opus-helper	likely	E3 sim-rerun-med kick(bool)
+00109e90	kn__VU1Draw__wait	opus-helper	likely	E3 sim-rerun-med
+0010a7d8	kn__VU1Draw__setFogColor	opus-helper	sure	E3 sim-rerun-high; stores 3 bytes D_00340ed0
+0010a800	kn__VU1Draw__getFogColor	opus-helper	likely	E3 sim-rerun-med; reads the 3 bytes setFogColor stores
+0010a828	kn__VU1Draw__setFogRange	opus-helper	likely	E3 sim-rerun-high setFogRange(float,float); computes fog slope
+0010a8a8	kn__VU1Draw__setFogLimiter	opus-helper	likely	E3 sim-rerun-high setFogLimiter(float,float)
+0010a8e0	kn__VU1Draw__getFogParam	opus-helper	likely	copies fog slope/offset and limiter pair set by setFogRange/setFogLimiter
+0010a918	kn__VU1Draw__shadowEnv	opus-helper	likely	E3 sim-sib-high shadowEnv(SHADOW_SIZE); GS env per size
+0010ab08	kn__VU1Draw__shadowTextureSoft	opus-helper	likely	E3 sim-sib-med shadowTextureSoft(SHADOW_SIZE); packet per size 0..2
+0010abc8	draw_bump_alloc	opus-helper	sure	word-aligned bump allocator on D_00340ea8
+0010ae90	kn__VU1Draw__getContext	opus-helper	likely	E3 sim-rerun-high; returns &D_00340ed8
+0010b468	kn__PositionBuffer__entry	opus-helper	sure	E3 sim-low; records point in 32-entry trail once moved 45 units
+0010b568	kn__PositionBuffer__invalidate	opus-helper	likely	entry() then resets points farther than radius; called by Friend::invalidateWarpPoint(FVector, float)
+0010b620	kn__VecSet__set	opus-helper	likely	E3 med VecSet::set(FVector const&, FVector const&); stores difference, length, flattened copy
+001003c8	fde_size_of_encoded_value	opus-helper	sure	libgcc unwind-dw2-fde.c static size_of_encoded_value at object offset 0 (unit base 0x1003c8); unwind-dw2.c copy already holds the plain name
+00100430	fde_read_uleb128	opus-helper	sure	libgcc unwind-dw2-fde.c static read_uleb128, object offset 0x68
+00100468	fde_read_sleb128	opus-helper	sure	libgcc unwind-dw2-fde.c static read_sleb128, object offset 0xa0
+001004c0	fde_read_encoded_value_with_base	opus-helper	sure	libgcc unwind-dw2-fde.c static read_encoded_value_with_base, object offset 0xf8
+00100690	__register_frame_info	opus-helper	sure	libgcc unwind-dw2-fde.c, object offset 0x2c8
+00100700	__register_frame_info_table_bases	opus-helper	sure	libgcc unwind-dw2-fde.c, object offset 0x338
+00100770	__register_frame_info_table	opus-helper	sure	libgcc unwind-dw2-fde.c, object offset 0x3a8
+001007c0	__deregister_frame_info_bases	opus-helper	sure	libgcc unwind-dw2-fde.c, object offset 0x3f8
+001008d0	__deregister_frame_info	opus-helper	sure	libgcc unwind-dw2-fde.c, object offset 0x508
+00100920	base_from_object	opus-helper	sure	libgcc unwind-dw2-fde.c static, object offset 0x558
+001009a0	get_cie_encoding	opus-helper	sure	libgcc unwind-dw2-fde.c static, object offset 0x5d8
+00100aa0	fde_single_encoding_compare	opus-helper	sure	libgcc unwind-dw2-fde.c static, object offset 0x6d8
+00100b70	fde_mixed_encoding_compare	opus-helper	sure	libgcc unwind-dw2-fde.c static, object offset 0x7a8
+00100c40	frame_heapsort	opus-helper	sure	libgcc unwind-dw2-fde.c static, object offset 0x878
+00100ec8	classify_object_over_fdes	opus-helper	sure	libgcc unwind-dw2-fde.c static, object offset 0xb00
+00101050	add_fdes	opus-helper	sure	libgcc unwind-dw2-fde.c static, object offset 0xc88
+001011e0	linear_search_fdes	opus-helper	sure	libgcc unwind-dw2-fde.c static, object offset 0xe18
+00101388	search_object	opus-helper	sure	libgcc unwind-dw2-fde.c static, object offset 0xfc0
+00101698	_Unwind_Find_FDE	opus-helper	sure	libgcc unwind-dw2-fde.c, object offset 0x12d0
+00101848	init_object	opus-helper	sure	libgcc unwind-dw2-fde.c static, object offset 0x1480
+00101b98	fde_split	opus-helper	sure	libgcc unwind-dw2-fde.c static, object offset 0x17d0
+00105d50	SHOP__Init	opus-helper	sure	source names it SHOP::Init (src/common/shop.cpp object symbol _ZN4SHOP4InitEv); E3 med agrees
+00105d78	SHOP__CreateTask	opus-helper	sure	source SHOP::CreateTask (shop.cpp); E3 med agrees
+00105da8	SHOP__CreateTaskThread	opus-helper	sure	source SHOP::CreateTaskThread (shop.cpp); calls TASK_MANAGER::create_thread
+00105de0	SHOP__StartMenu	opus-helper	sure	source SHOP::StartMenu(int) (shop.cpp); E3 sim-med agrees
+00105e68	shop_static_init	opus-helper	sure	__static_initialization_and_destruction_0 of shop.cpp (object symbol)
+00105ec8	shop_global_ctors	opus-helper	sure	_GLOBAL__I_D_0033cb80 of shop.cpp (object symbol)
+001357c8	kn__ObjObserver__Init	opus-helper	sure	source kn::ObjObserver::Init (obj_observer.cpp); E3 med agrees
+001357d8	kn__ObjObserver__Update	opus-helper	sure	source kn::ObjObserver::Update; E3 med agrees
+00135818	kn__ObjObserver__Replace	opus-helper	sure	source kn::ObjObserver::Replace; E3 med agrees
+001358c0	kn__ObjObserver__ObjObserver_base	opus-helper	sure	source ctor, C2 symbol _ZN2kn11ObjObserverC2Ev
+00135900	kn__ObjObserver__ObjObserver	opus-helper	sure	source ctor, C1 symbol _ZN2kn11ObjObserverC1Ev
+00135ad0	kn__ObjObserver__update	opus-helper	sure	source kn::ObjObserver::update (E3 said removeEntry; source code is the per-frame entry scan)
+00135bd0	kn__ObjObserver__addEntry	opus-helper	sure	source kn::ObjObserver::addEntry; E3 sim-low agrees
+00135c50	kn__ObjObserver__removeEntry	opus-helper	sure	source kn::ObjObserver::removeEntry
+00135c88	kn__ObjObserver__getIndex	opus-helper	sure	source kn::ObjObserver::getIndex; E3 med agrees
+00135cc8	kn__ObjObserver__replaceEntry	opus-helper	sure	source kn::ObjObserver::replaceEntry
+00135d00	kn__ObjObserver__getEntry	opus-helper	sure	source kn::ObjObserver::getEntry(int) (E3 operator[](int))
+00135d78	kn__EffectObserver__Init	opus-helper	sure	source kn::EffectObserver::Init (effect_observer.cpp); E3 agrees
+00135d88	kn__EffectObserver__Update	opus-helper	sure	source kn::EffectObserver::Update
+00135dc8	kn__EffectObserver__Create	opus-helper	sure	source kn::EffectObserver::Create(EffectObserver**); E3 sim-med agrees
+00135e10	kn__EffectObserver__EffectObserver_base	opus-helper	sure	source ctor, C2 symbol
+00135e50	kn__EffectObserver__EffectObserver	opus-helper	sure	source ctor, C1 symbol
+00135ff0	kn__EffectObserver__clear	opus-helper	sure	source kn::EffectObserver::clear
+00136020	kn__EffectObserver__update	opus-helper	sure	source kn::EffectObserver::update
+00136158	kn__EffectObserver__addEntry	opus-helper	sure	source kn::EffectObserver::addEntry(EFFECT*)
+00136200	kn__EffectObserver__removeEntry	opus-helper	sure	source kn::EffectObserver::removeEntry(EFFECT*)
+001362a0	kn__EffectObserver__getIndex	opus-helper	sure	source kn::EffectObserver::getIndex(EFFECT*)
+00103080	title_static_init	opus-helper	sure	__static_initialization_and_destruction_0 of title.cpp (object symbol)
+001030e0	title_global_ctors	opus-helper	sure	_GLOBAL__I_D_0032b9a0 of title.cpp
+00105400	area_static_init	opus-helper	sure	__static_initialization_and_destruction_0 of area.cpp
+00105530	area_global_ctors	opus-helper	sure	_GLOBAL__I_D_0032bad8 of area.cpp
+00104298	gumibattle_static_init	opus-helper	sure	__static_initialization_and_destruction_0 of gumibattle.cpp
+001042f8	gumibattle_global_ctors	opus-helper	sure	_GLOBAL__I_D_0032ba48 of gumibattle.cpp
+00104640	gumimenu_static_init	opus-helper	sure	__static_initialization_and_destruction_0 of gumimenu.cpp
+001048d0	gumimenu_global_ctors	opus-helper	sure	_GLOBAL__I_D_0032ba90 of gumimenu.cpp
+001048f0	gumimenu_global_dtors	opus-helper	sure	_GLOBAL__D_D_0032ba90 of gumimenu.cpp
+001058f8	saveram_static_init	opus-helper	sure	__static_initialization_and_destruction_0 of saveram.cpp
+001059d0	saveram_global_ctors	opus-helper	sure	_GLOBAL__I_SAVERAM__Init of saveram.cpp
+001059f0	saveram_global_dtors	opus-helper	sure	_GLOBAL__D_SAVERAM__Init of saveram.cpp
+00105af8	REGION__Init	opus-helper	sure	source REGION::Init(int) (region.cpp)
+00105b58	REGION__Detect	opus-helper	sure	source REGION::Detect()
+00105c48	REGION__GetProductCode	opus-helper	sure	source REGION::GetProductCode(int)
+0013a820	field2dd_static_init	opus-helper	sure	__static_initialization_and_destruction_0 of field2dd.cpp
+0013a898	field2dd_global_ctors	opus-helper	sure	_GLOBAL__I_D_00347fb0 of field2dd.cpp
+00102080	PROC__start	opus-helper	sure	source PROC::start() (unit_00101d50.cpp object symbol _ZN4PROC5startEv)
+00102158	PROC__end	opus-helper	sure	source PROC::end(TASK*)
+00102250	gamemode_static_init	opus-helper	sure	__static_initialization_and_destruction_0 of unit_00101d50.cpp
+00102278	gamemode_global_ctors	opus-helper	sure	_GLOBAL__I_D_0032b91c of unit_00101d50.cpp
+00134d10	LIGHT__LIGHT	opus-helper	sure	source ctor LIGHT::LIGHT() (unit_00134668.cpp object symbol _ZN5LIGHTC1Ev)
+00134d58	LIGHT__dtor	opus-helper	sure	source dtor LIGHT::~LIGHT() (object symbol _ZN5LIGHTD1Ev)
+00135690	light_static_init	opus-helper	sure	__static_initialization_and_destruction_0 of unit_00134668.cpp
+00135788	light_global_ctors	opus-helper	sure	_GLOBAL__I_D_00347cc0 of unit_00134668.cpp
+00137458	bgm_static_init	opus-helper	sure	__static_initialization_and_destruction_0 of bgm.cpp
+001374a8	bgm_global_ctors	opus-helper	sure	_GLOBAL__I_D_00347d30 of bgm.cpp
+00100618	__register_frame_info_bases	opus-helper	sure	libgcc unwind-dw2-fde.c, object offset 0x250
+00136778	se_make_id	opus-helper	sure	returns a*1000+b (bgse.cpp sound id from bank and index)
+00136b48	bgm_slot_set_id	opus-helper	sure	stores id of BGM slot i (D_00347d30[i].id), bgm.cpp
+00136b60	bgm_slot_set_cur	opus-helper	sure	stores cur field of BGM slot i, bgm.cpp
+00136b78	bgm_slot_set_volume	opus-helper	sure	stores vol field of BGM slot i, bgm.cpp
+00136b90	bgm_slot_get_volume	opus-helper	sure	returns vol field of BGM slot i, bgm.cpp
+0011eea8	slist_remove_node	opus-helper	sure	removes node x from a singly linked list (head update or unlink after predecessor)

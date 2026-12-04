@@ -185,7 +185,7 @@ void func_0016bd60(void*, u32);
 // 002eb4b0: moved to src/anon/unit_002eaf38.cpp
 
 u32 func_0010c7e8(u32);
-void func_00117808(u32, u32);
+void kn__Stitch__set_screen_position(u32, u32);
 void trap_empty_func(u32** p) asm("_ZN2kn15trap_empty_funcEP8BD_VALUE");
 // 002f0708: moved to src/naka/libkn/trapfunctions.cpp
 

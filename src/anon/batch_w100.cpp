@@ -18,7 +18,7 @@ extern "C" {
 extern S20 D_003417b0;
 void func_00190128(S20*);
 s32 func_00190140(S20*);
-void func_0010d918(Obj*, S20*, S20*);
+void kn__Friend__searchEnemy_playerAttacker(Obj*, S20*, S20*);
 }
 static inline bool IsValid(S20* s) {
     bool ok = false;
@@ -26,7 +26,7 @@ static inline bool IsValid(S20* s) {
     return ok;
 }
 extern "C" {
-void func_001125d8(Obj* o, s32 mode, S20* src);  // 0x001125d8: definition moved into src/anon/unit_001117d8.cpp
+void kn__Friend__setTarget(Obj* o, s32 mode, S20* src);  // 0x001125d8: definition moved into src/anon/unit_001117d8.cpp
 }
 
 }
@@ -45,7 +45,7 @@ void func_0016bd60(u8*, u32);
 void YS__STDOBJ__reset_special_command(u32);
 void func_00112778(u32, u32);
 
-void func_001195a8(u8* w);  // 0x001195a8: definition moved into src/anon/unit_001195a8.cpp
+void kn__Stitch__end_limit(u8* w);  // 0x001195a8: definition moved into src/anon/unit_001195a8.cpp
 }
 
 }

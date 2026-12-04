@@ -48,8 +48,8 @@ void YS__COLLISION__set(HIT*, void*, void*);
 f32 func_0010f338(void*);
 s32 func_00112760(void*, s32);
 s32 kn__Friend__callFromScript(void*, s32);
-void func_0010f8f0(void*);
-void func_0010f908(void*);
+void kn__Friend__disableSystemWishDir(void*);
+void kn__Friend__enableSystemWishDir(void*);
 s32 YS__LIMIT__GetExecCommand(void);
 s32 func_002ed4b8(void*, s32, VEC, VEC);
 double func_002f8a88(double);  // sqrt
@@ -247,13 +247,13 @@ extern "C" void func_002e9098(BD_VALUE* bd) {
 namespace Ts {
 
 void trap_friend_disable_system_wishdir(BD_VALUE* bd) {
-    func_0010f8f0(((OBJ*)bd[0].p)->f4);
+    kn__Friend__disableSystemWishDir(((OBJ*)bd[0].p)->f4);
 }
 
 }  // namespace Ts
 
 extern "C" void func_002e90c8(BD_VALUE* bd) {
-    func_0010f908(((OBJ*)bd[0].p)->f4);
+    kn__Friend__enableSystemWishDir(((OBJ*)bd[0].p)->f4);
 }
 
 extern "C" void func_002e90e8(BD_VALUE* bd) {

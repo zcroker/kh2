@@ -19,8 +19,8 @@ u32 func_00133bb8(u32, u32, u32, u32) asm("func_00133bb8");
 
 // 00106358: moved to src/naka/libkn/memoryallocator.cpp
 
-u32 func_001085a8(u32 a0, const u8* a1) asm("func_001085a8");
-u32 func_001085a8(u32 a0, const u8* a1) {
+u32 kn__PartsColor__setPacket(u32 a0, const u8* a1) asm("kn__PartsColor__setPacket");
+u32 kn__PartsColor__setPacket(u32 a0, const u8* a1) {
     const u8* s0 = a1;
     u32 v0 = func_00133bb8(a0, 1, 0x01000101, 0x6c010001);  // forward_sub24_to_133848
 
@@ -34,13 +34,13 @@ u32 func_001085a8(u32 a0, const u8* a1) {
 
 // 00108600 (from src/anon/batch_w61.cpp)
 namespace n00108600 {
-void func_0010a800(u8*, u8*, u8*) asm("func_0010a800");
+void kn__VU1Draw__getFogColor(u8*, u8*, u8*) asm("kn__VU1Draw__getFogColor");
 // copy_global_3bytes
 void func_00108600(u8* p) asm("func_00108600");
 void func_00108600(u8* p) {
     *(u32*)p = 0;
     p[4] = p[5] = p[6] = p[7] = 0x80;
-    func_0010a800(p + 8, p + 9, p + 10);  // copy_global_3bytes
+    kn__VU1Draw__getFogColor(p + 8, p + 9, p + 10);  // copy_global_3bytes
     p[11] = 0xff;
     p[43] = 0x80;
     p[42] = 0x80;
@@ -58,16 +58,16 @@ void func_00108600(u8* p) {
 
 // 00108698 (from src/anon/batch_w62.cpp)
 namespace n00108698 {
-void func_0010a800(u8*, u8*, u8*) asm("func_0010a800");
+void kn__VU1Draw__getFogColor(u8*, u8*, u8*) asm("kn__VU1Draw__getFogColor");
 // copy_global_3bytes
-void func_00108698(u8* p) asm("func_00108698");
-void func_00108698(u8* p) {
+void kn__DrawParam__DrawParam(u8* p) asm("kn__DrawParam__DrawParam");
+void kn__DrawParam__DrawParam(u8* p) {
     *(u32*)p = 0;
     p[7] = 0x80;
     p[6] = 0x80;
     p[5] = 0x80;
     p[4] = 0x80;
-    func_0010a800(p + 8, p + 9, p + 10);  // copy_global_3bytes
+    kn__VU1Draw__getFogColor(p + 8, p + 9, p + 10);  // copy_global_3bytes
     p[11] = 0xff;
     p[43] = 0x80;
     p[42] = 0x80;
@@ -112,11 +112,11 @@ extern u128 D_00340f20 asm("D_00340f20");
 extern u8 D_00340eb0 asm("D_00340eb0");
 u32* func_00133bb8(void*, s32, u32, u32) asm("func_00133bb8");
 s32 func_0010aba8(void) asm("func_0010aba8");
-void func_0010a8e0(void*) asm("func_0010a8e0");
+void kn__VU1Draw__getFogParam(void*) asm("kn__VU1Draw__getFogParam");
 s32 kn__getProjection(s32) asm("kn__getProjection");
 f32 kn__Projection__getNearZ(s32) asm("kn__Projection__getNearZ");
-W1986Pkt* func_00108730(W1986Src* p, void* q) asm("func_00108730");
-W1986Pkt* func_00108730(W1986Src* p, void* q)
+W1986Pkt* kn__DrawParam__setPacket(W1986Src* p, void* q) asm("kn__DrawParam__setPacket");
+W1986Pkt* kn__DrawParam__setPacket(W1986Src* p, void* q)
 {
     u32* d = func_00133bb8(q, 12, 0x11000000, 0x13000000);
     d[0] = 0;
@@ -151,7 +151,7 @@ W1986Pkt* func_00108730(W1986Src* p, void* q)
         k->st[2] = 0;
         k->st[3] = 255.0f;
     } else {
-        func_0010a8e0(k->st);
+        kn__VU1Draw__getFogParam(k->st);
     }
     f32 c = 2048.0f;
     s32 r = kn__getProjection(1);
@@ -172,8 +172,8 @@ namespace n00108930 {
 // 00102c90: static init of the field mode object, moved to src/common/unit_00102a70.cpp
 
 struct Entry108930 { u32 mask; u32 data; };
-void* func_00108930(u8* p, s32 bit) asm("func_00108930");
-void* func_00108930(u8* p, s32 bit) {  // test_bit_of_field44
+void* kn__DrawParam__getPartsColor(u8* p, s32 bit) asm("kn__DrawParam__getPartsColor");
+void* kn__DrawParam__getPartsColor(u8* p, s32 bit) {  // test_bit_of_field44
     Entry108930* e = *(Entry108930**)(p + 44);
     if (e != 0 && bit >= 0 && bit < 32) {
         u32 m = 1 << bit;
@@ -200,8 +200,8 @@ void func_00108990(void* self) {}
 namespace n00108998 {
 void kn__Vif1__addGsDirectPacket(u32, u32, u32) asm("kn__Vif1__addGsDirectPacket");
 extern u8 D_003b0000 asm("D_003b0000");
-void func_00108998(u8* a0) asm("func_00108998");
-void func_00108998(u8* a0) {
+void kn__VU1DrawContext__setVU1DrawDefaultEnv(u8* a0) asm("kn__VU1DrawContext__setVU1DrawDefaultEnv");
+void kn__VU1DrawContext__setVU1DrawDefaultEnv(u8* a0) {
     u8* s1 = a0;
     u8* s0 = (u8*)((s32)&D_003b0000 - 29264);
 
@@ -221,8 +221,8 @@ void func_00108998(u8* a0) {
 namespace n00108a10 {
 void kn__Vif1__addGsDirectPacket(u32, u32, u32) asm("kn__Vif1__addGsDirectPacket");
 extern u8 D_003b0000 asm("D_003b0000");
-void func_00108a10(u8* a0) asm("func_00108a10");
-void func_00108a10(u8* a0) {
+void kn__VU1DrawContext__setSystemDefaultEnv(u8* a0) asm("kn__VU1DrawContext__setSystemDefaultEnv");
+void kn__VU1DrawContext__setSystemDefaultEnv(u8* a0) {
     u8* s1 = a0;
     u8* s0 = (u8*)((s32)&D_003b0000 - 29488);
 
@@ -621,9 +621,9 @@ void* create_task(void* self, int a, int b, void* fn) asm("_ZN12TASK_MANAGER11cr
 void func_00133de8(void) asm("func_00133de8");
 void draw_reset_bound_texture(void) asm("draw_reset_bound_texture");
 void func_00109340(void) asm("func_00109340");
-void func_0010a7d8(int, int, int) asm("func_0010a7d8");
-void func_0010a828(f32, f32) asm("func_0010a828");
-void func_0010a8a8(f32, f32) asm("func_0010a8a8");
+void kn__VU1Draw__setFogColor(int, int, int) asm("kn__VU1Draw__setFogColor");
+void kn__VU1Draw__setFogRange(f32, f32) asm("kn__VU1Draw__setFogRange");
+void kn__VU1Draw__setFogLimiter(f32, f32) asm("kn__VU1Draw__setFogLimiter");
 extern u64 D_003a8e10 asm("D_003a8e10");
 extern u8 D_00340eb0 asm("D_00340eb0");
 void func_00109140(void) asm("func_00109140");
@@ -633,9 +633,9 @@ void func_00109140(void) {
     func_00109340();  // to_109450_zero
     D_003a8e10 = 0x4000000001300000ULL;
     D_00340eb0 = 1;
-    func_0010a7d8(128, 128, 128);  // store_triple_bytes
-    func_0010a828(5000.0f, 1000000.0f);
-    func_0010a8a8(0.0f, 255.0f);  // store_global_float_pair
+    kn__VU1Draw__setFogColor(128, 128, 128);  // store_triple_bytes
+    kn__VU1Draw__setFogRange(5000.0f, 1000000.0f);
+    kn__VU1Draw__setFogLimiter(0.0f, 255.0f);  // store_global_float_pair
 }
 }  // namespace n00109140
 
@@ -766,8 +766,8 @@ void draw_bind_texture(u32 a0, s32 id)
 // 001093c8 (from src/anon/auto80_199_queue.cpp)
 namespace n001093c8 {
 u32 func_00133bb8(u32, u32, u32, u32) asm("func_00133bb8");
-u32 func_001093c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) asm("func_001093c8");
-u32 func_001093c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
+u32 kn__VU1Draw__setModePacket(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) asm("kn__VU1Draw__setModePacket");
+u32 kn__VU1Draw__setModePacket(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
     u32 s3 = a1;
     u32 s0 = a3;
     u32 s1 = a4;
@@ -819,8 +819,8 @@ struct DTag_w { u16 qwc; u8 mark; u8 id; u32 addr; u32 pad[2]; };
 struct Pkt_w { u8 pad[0x20]; BBuf_w bb; u64 p1; u8 pad2[0x10]; TReg_w tr; u64 p2; u8 pad3[0x30]; DTag_w tag; };
 struct NoTail_w { ~NoTail_w() {} };
 void func_00109450(s32, s32, s32) asm("func_00109450");
-void func_001094e0(Pkt_w* p, s32 arg) asm("func_001094e0");
-void func_001094e0(Pkt_w* p, s32 arg)
+void kn__VU1Draw__checkVRAM(Pkt_w* p, s32 arg) asm("kn__VU1Draw__checkVRAM");
+void kn__VU1Draw__checkVRAM(Pkt_w* p, s32 arg)
 {
     s32 lo = 0x4000;
     s32 hi = 0;

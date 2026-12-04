@@ -14,7 +14,7 @@ void sceDmaReset(u32);
 
 void func_002f49c0(void);
 
-void func_00106490(u32);
+void rand_seed(u32);
 
 void iop_reboot_and_load_modules(void);
 
@@ -22,9 +22,9 @@ void func_001385f8(void);
 
 void YS__CACHE_BUFF__start_thread(void);
 
-void func_00105b58(void);
+void REGION__Detect(void);
 
-void func_00102e40(void);
+void TITLE__BootInit(void);
 
 void func_00168f18(void);
 
@@ -42,11 +42,11 @@ void func_0011b3e0(void);
 
 void TITLE__Init(void);
 
-void func_00102bd8(void);
+void FIELD__Init(void);
 
 void MENU__initialize(void);
 
-void func_00105d50(void);
+void SHOP__Init(void);
 
 void Tz__MenuCommon__BootInit(void);
 
@@ -58,7 +58,7 @@ void func_002cb530(void);
 
 void SAVERAM__Init(u32);
 
-void func_00102080(u32);
+void PROC__start(u32);
 
 void TASK_MANAGER__execAllTasks(u32);
 

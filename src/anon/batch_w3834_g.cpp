@@ -1,4 +1,4 @@
-// func_00111f50: per-frame party update (matrix setup, leader target copy, party member targets).
+// kn__Friend__pre_friend_proc: per-frame party update (matrix setup, leader target copy, party member targets).
 // Built with -g (file suffix _g).
 #include "../common/types.h"
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
@@ -46,25 +46,25 @@ struct Chara {
     u8 p6[0xcec - 0xce4]; u32 xcec;
 };
 extern "C" {
-void func_00111e50(void);
+void kn__Friend__setPartyCharaAddress(void);
 void* kn__getProjection(s32);
 FMat* func_00106ad0(void*);
 u8* kn__getCamera(s32);
 void func_00146680(void*, FMat*);
 void* YS__OBJ__get_pos(Chara*);
-s32 wtarget_0010b468(void*, void*) asm("_Z16wtarget_0010b468jjjj");
-s32 func_00112d90(Tgt*);
+s32 kn__PositionBuffer__entry(void*, void*) asm("_Z25kn__PositionBuffer__entryjjjj");
+s32 kn__Friend__is_active_enemy_target(Tgt*);
 void func_00190128(Tgt*);
 s32 Friend_is_party(Tgt*) asm("_ZN2kn6Friend8is_partyEPKN2YS6TARGETE");
 QWord YS__TARGET__get_pos(Tgt*);
 s32 YS__OBJ__is_exist(u32) asm("_Z17YS__OBJ__is_existjjjj");
 void friend_obj_list_compact(void);
-void func_001118a8(void);
+void kn__Friend__calc_formation(void);
 extern Chara* D_00341708[3];
 extern Tgt D_003417b0;
 extern u32 D_003417c4;
 extern u8 D_003a9250[];
 extern u8 D_003a9040[];
 
-void func_00111f50(void);  // 0x00111f50: definition moved into src/anon/unit_001117d8.cpp
+void kn__Friend__pre_friend_proc(void);  // 0x00111f50: definition moved into src/anon/unit_001117d8.cpp
 }

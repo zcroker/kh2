@@ -1,6 +1,6 @@
 #include "../common/types.h"
 
-u32 func_001041a0(u32, u32, u32, u32);
+u32 getGumiBattleStageNo(u32, u32, u32, u32);
 u32 kn__FriendPersonality__FriendPersonality_base(u32, u32, u32, u32);
 u32 kn__Motion__ctor(u32, u32, u32, u32);  // obj_ctor_347b88
 u32 func_00138c10(u32, u32, u32, u32);
@@ -67,9 +67,9 @@ extern u8 D_01d5ba10;
 
 // 00105f98: moved to src/common/world.cpp
 
-u32 func_0011a460(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011a460: definition moved into src/anon/unit_0011a260.cpp
+u32 kn__Tink__Tink(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011a460: definition moved into src/anon/unit_0011a260.cpp
 
-u32 func_0011a490(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011a490: definition moved into src/anon/unit_0011a260.cpp
+u32 kn__Tink__Tink_2(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011a490: definition moved into src/anon/unit_0011a260.cpp
 
 u32 kn__MotionRAW__ctor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001316c0: definition moved into src/anon/unit_00131418.cpp
 

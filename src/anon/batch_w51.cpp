@@ -10,7 +10,7 @@ void wtarget_002e1878(u32, u32, u32, u32) asm("_Z16wtarget_002e1878jjjj");
 
 extern "C" {
 
-f32 func_001142e0(u32, u32, u32, u32);  // entry8_float_by_flags
+f32 kn__FriendPersonality__getMoveRangeLow(u32, u32, u32, u32);  // entry8_float_by_flags
 s32 func_001917c0(void);
 
 typedef s32 (*VFnI)(void*);
@@ -216,7 +216,7 @@ void YI__SPRITE__SetDirextUV(u8* p, u16* a, u16* b);  // 0x00239558: definition 
 extern u8 D_0032bad8;
 s32 func_00103b38(void);
 u32 func_00103550(void);
-s32 func_00103428(u32);
+s32 MENU__isPauseMenu(u32);
 u8* func_00243150(u32);
 void func_00103500(s16);
 void func_00253538(s16);

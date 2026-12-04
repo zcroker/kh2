@@ -350,7 +350,7 @@ ColEnt* Tz__CmCustom__GetFriendInfo(u32, s32);  // state_dispatch_2_3
 u32 func_002570a0(u32);
 u8* func_00281180(u32, u32);
 s32 func_0028b040(u32);
-u8* func_001145b0(u32);
+u8* kn__FriendSaveRam__item2index(u32);
 void Tz__CmCustom__ChageAbility(s32 sel);  // 0x00273cb8: definition moved into src/anon/unit_00271e08.cpp
 
 extern u32 D_0035f010;
@@ -363,7 +363,7 @@ s32 Tz__CmAbility__Cur2AbiltyType(void);  // check_state16_then_loop
 void func_0027aed8(u32, s32*, s32*);
 s32 func_0027c3b8(u32);
 ColEnt* Tz__CmCustom__GetFriendInfo(u32, s32);  // state_dispatch_2_3
-u8* func_001145b0(u32);
+u8* kn__FriendSaveRam__item2index(u32);
 u8* func_00281180(u32, u32);
 void Tz__CmAbility__ChgEquipAbility(void);  // 0x0027c1c0: definition moved into src/anon/unit_0027a6d8.cpp
 

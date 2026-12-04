@@ -169,7 +169,7 @@ void func_00197c90(void) asm("func_00197c90");
 Ent253* func_00253330(u32) asm("func_00253330");
 s32 func_00103550(void) asm("func_00103550");
 s32 func_00103b38(void) asm("func_00103b38");
-u8 func_00103428(s32) asm("func_00103428");
+u8 MENU__isPauseMenu(s32) asm("MENU__isPauseMenu");
 s32 func_00103560(void) asm("func_00103560");
 void func_00103500(s32) asm("func_00103500");
 s32 func_00253380(u32) asm("func_00253380");

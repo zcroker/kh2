@@ -75,7 +75,7 @@ void func_00197c90(void) asm("func_00197c90");
 Ent253* func_00253330(u32) asm("func_00253330");
 s32 func_00103550(void) asm("func_00103550");
 s32 func_00103b38(void) asm("func_00103b38");
-u8 func_00103428(s32) asm("func_00103428");
+u8 MENU__isPauseMenu(s32) asm("MENU__isPauseMenu");
 s32 func_00103560(void) asm("func_00103560");
 void func_00103500(s32) asm("func_00103500");
 s32 func_00253380(u32) asm("func_00253380");
@@ -92,12 +92,12 @@ void Tz__CampMenu__Start(u32 a0, u32 a1, u32 a2, u32 a3) {
     Ent253* e = func_00253330(a0);
     s32 cur = func_00103550();
     if (func_00103b38() || cur != -1) {
-        if (func_00103428(cur) && !func_00103428(e->id)) {
+        if (MENU__isPauseMenu(cur) && !MENU__isPauseMenu(e->id)) {
             func_00103500(e->id);
-        } else if (!func_00103428(e->id)) {
+        } else if (!MENU__isPauseMenu(e->id)) {
             if (func_00103560() == -1) func_00103500(e->id);
-        } else if (func_00103428(cur)) {
-            u32 v = func_00103428(e->id);
+        } else if (MENU__isPauseMenu(cur)) {
+            u32 v = MENU__isPauseMenu(e->id);
             if (e->id == 50 && (u8)(v & 1)) func_00103500(e->id);
         }
         flag = 1;

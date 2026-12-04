@@ -173,7 +173,7 @@ void func_00170320(s32);
 
 void func_00104cc0(TASK* task);
 void func_00104da0(AREA* a);
-void func_00104e18(void);
+void AREA__Exit(void);
 void func_001050b8(void);
 void AREA__setCurrent(AREA* a);
 s32 func_00105310(AREA* a, Jumper* j);
@@ -304,7 +304,7 @@ void func_00104de0(u32 world, u32 area, u32 entrance) {
     func_00104da0((AREA*)&s);
 }
 
-void func_00104e18(void) {
+void AREA__Exit(void) {
     D_0032bad8 = 0;
     pad_lock_all();
     func_00169308();
@@ -333,7 +333,7 @@ void AREA::MapJumpTask(TASK* t) {
     if (func_00103b38() != 0) return;
     if (func_002ee530() != 0) return;
     if (self->snd != 0) YS__RECOV__Exec(self->snd);
-    func_00104e18();
+    AREA__Exit();
     if (self->flag8 != 0) {
         YS__CONTINUE__Load();
         D_0032bb10.world = 0xff;

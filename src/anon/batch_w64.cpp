@@ -33,7 +33,7 @@ extern u32 D_0033cbb8[];
 // 00105f00: moved to src/common/world.cpp
 
 // ---------------------------------------------------------------------------
-s32 func_0010f6f8(u8* p, f32 f);  // 0x0010f6f8: definition moved into src/anon/unit_0010f338.cpp
+s32 kn__Friend__checkMpRatio(u8* p, f32 f);  // 0x0010f6f8: definition moved into src/anon/unit_0010f338.cpp
 
 // ---------------------------------------------------------------------------
 void kn__Model__ctor(void*);  // obj_ctor_347940

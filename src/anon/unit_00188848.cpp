@@ -23,7 +23,7 @@ extern u16 SR_0032fb1a asm("D_0032fb1a");
 
 // ---- 00188848 gap: C2 copy of the constructor body at 0x1888c8 (same code, never written before)
 namespace n00188848 {
-void func_00114580(u8*) asm("func_00114580");
+void kn__FriendSaveRam__FriendSaveRam(u8*) asm("kn__FriendSaveRam__FriendSaveRam");
 void func_00188848(u8* p) asm("func_00188848");
 void func_00188848(u8* p) {
     p[4] = 100;
@@ -42,13 +42,13 @@ void func_00188848(u8* p) {
     p[18] = 0;
     u16* h = (u16*)(p + 84);
     for (s32 i = 79; i != -1; i--) *h++ = 0;
-    func_00114580(p + 244);
+    kn__FriendSaveRam__FriendSaveRam(p + 244);
 }
 }  // namespace n00188848
 
 // ---- 001888c8 from src/anon/batch_w58.cpp
 namespace n001888c8 {
-void func_00114580(u8*) asm("func_00114580");
+void kn__FriendSaveRam__FriendSaveRam(u8*) asm("kn__FriendSaveRam__FriendSaveRam");
 void YS__PARTRAM__PARTRAM(u8* p) asm("YS__PARTRAM__PARTRAM");
 void YS__PARTRAM__PARTRAM(u8* p) {
     p[4] = 100;
@@ -67,7 +67,7 @@ void YS__PARTRAM__PARTRAM(u8* p) {
     p[18] = 0;
     u16* h = (u16*)(p + 84);
     for (s32 i = 79; i != -1; i--) *h++ = 0;
-    func_00114580(p + 244);
+    kn__FriendSaveRam__FriendSaveRam(p + 244);
 }
 }  // namespace n001888c8
 

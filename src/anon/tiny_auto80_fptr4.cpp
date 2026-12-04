@@ -201,9 +201,9 @@ u32 kn__Goofy__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114918: defini
 
 u32 kn__Goofy__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114940: definition moved into src/anon/unit_001142a0.cpp
 
-u32 func_00114b40(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114b40: definition moved into src/anon/unit_00114a90.cpp
+u32 kn__Aladdin__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114b40: definition moved into src/anon/unit_00114a90.cpp
 
-u32 func_00114b68(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114b68: definition moved into src/anon/unit_00114a90.cpp
+u32 kn__Aladdin__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114b68: definition moved into src/anon/unit_00114a90.cpp
 
 u32 func_00114c78(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114c78: definition moved into src/anon/unit_00114a90.cpp
 
@@ -243,15 +243,15 @@ u32 func_001157a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001157a8: definition mo
 
 void func_00117910(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00117910: definition moved into src/anon/unit_001178b8.cpp
 
-u32 func_00119ce0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00119ce0: definition moved into src/anon/unit_00119bf8.cpp
+u32 kn__Genie__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00119ce0: definition moved into src/anon/unit_00119bf8.cpp
 
-u32 func_0011a2f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011a2f0: definition moved into src/anon/unit_0011a260.cpp
+u32 kn__Peterpan__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011a2f0: definition moved into src/anon/unit_0011a260.cpp
 
-u32 func_0011a318(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011a318: definition moved into src/anon/unit_0011a260.cpp
+u32 kn__Peterpan__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011a318: definition moved into src/anon/unit_0011a260.cpp
 
-u32 func_0011a4c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011a4c0: definition moved into src/anon/unit_0011a260.cpp
+u32 kn__Tink__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011a4c0: definition moved into src/anon/unit_0011a260.cpp
 
-u32 func_0011a4e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011a4e8: definition moved into src/anon/unit_0011a260.cpp
+u32 kn__Tink__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011a4e8: definition moved into src/anon/unit_0011a260.cpp
 
 u32 func_0011ec00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011ec00: definition moved into src/anon/unit_0011c128.cpp
 

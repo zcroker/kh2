@@ -51,7 +51,7 @@ void* W1578_YS_CACHE_BUFF_Clear(s32) asm("_ZN2YS10CACHE_BUFF5ClearEi");
 void W1578_wtarget_0016ed50(void*, u32, u32) asm("_Z25YS__OBJENTRY__ReadRequestjjjj");
 W1578Mode* W1578_getFieldMode(void) asm("_Z12getFieldModev");
 W1578Mode* W1578_getGumiBattleMode(void) asm("_Z17getGumiBattleModev");
-void func_00102180(W1578Mode**);
+void GAME_MODE__getExecMode(W1578Mode**);
 void func_001e02f8(s32);
 void func_001de8a8(s32, s32, s32, s32);
 void W1578_YS_SUMMON_LeaveTink(void) asm("_ZN2YS6SUMMON9LeaveTinkEv");

@@ -88,7 +88,7 @@ void func_00242048(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // 00242088 (was src/anon/batch_w30.cpp)
 namespace n00242088 {
-u32 func_001064a8(s32) asm("func_001064a8");
+u32 kn__vrand(s32) asm("kn__vrand");
 /*TARGET 00242088*/
 // 0022af48: moved to src/sasa/musical_input.cpp (linked unit)
 
@@ -99,7 +99,7 @@ void func_00242088(u8* p) {
     u32* d = *(u32**)(p + 4);
     s32 i;
     for (i = 255; i >= 0; i--) {
-        *d++ = func_001064a8(-1);
+        *d++ = kn__vrand(-1);
     }
 }
 }  // namespace n00242088
@@ -216,7 +216,7 @@ u32 func_00242238(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00242258 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00242258 {
-u32 func_001064a8(...) asm("func_001064a8");
+u32 kn__vrand(...) asm("kn__vrand");
 /*TARGET 00242258*/
 void func_00242258(u32 a0) asm("_Z13func_00242258j");
 void func_00242258(u32 a0) {
@@ -224,7 +224,7 @@ void func_00242258(u32 a0) {
     u32 t7 = *(u32*)(a0 + 4);
     u32 s0 = t7 + 628;
     do {
-        *(u32*)s0 = func_001064a8((u32)-1);
+        *(u32*)s0 = kn__vrand((u32)-1);
         s1 -= 1;
         s0 += 4;
     } while (s1 >= 0);

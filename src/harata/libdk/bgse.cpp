@@ -48,7 +48,7 @@ public:
 extern "C" {
 void dk__BGSE__readFileThread(u32 p, u32 a, u32 b);
 void func_00136840(void);
-u32 func_00136778(s32 a, s32 b);
+u32 se_make_id(s32 a, s32 b);
 void func_001369d0(void);
 void func_001369f0(void);
 void func_00136a40(void);
@@ -122,7 +122,7 @@ void dk__BGSE__areaRead(u32 a) {
     func_00136560(a);
 }
 
-u32 func_00136778(s32 a, s32 b) { return a * 1000 + b; }
+u32 se_make_id(s32 a, s32 b) { return a * 1000 + b; }
 }
 
 u32 dk::BGSE::alloc(char* name, u32& size) {
@@ -152,7 +152,7 @@ void dk__BGSE__playBackGroundSe(void) {
     else if (p->f8 == D_003b8b20.f8 && p->f4 == D_003b8b20.f4 && p->f6 == D_003b8b20.f6) {}
     else {
         func_00136840();
-        D_00347d24 = SOUND__createBgLoopSe(func_00136778(p->f6, p->f8), D_003b8b38);
+        D_00347d24 = SOUND__createBgLoopSe(se_make_id(p->f6, p->f8), D_003b8b38);
     }
     D_003b8b20 = *p;
 }

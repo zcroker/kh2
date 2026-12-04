@@ -35,9 +35,9 @@ static inline f32 vlength(const W78Vec* v) {
 // ---- c1
 extern "C" {
 u32 strlen(const u8*);  // strlen
-u8* func_00100430(u8*, u64*);  // varint64_decode_c
-u8* func_00100468(u8*, s64*);
-u8* func_001004c0(u8, u32, u8*, u32*);
+u8* fde_read_uleb128(u8*, u64*);  // varint64_decode_c
+u8* fde_read_sleb128(u8*, s64*);
+u8* fde_read_encoded_value_with_base(u8, u32, u8*, u32*);
 W78Vec* func_00133bb8(u32, s32, u32, u32);  // forward_sub24_to_133848
 void func_0015cb78(void*, u32);
 void func_00141c18(void*, u32, u32, u32, u32);
@@ -59,7 +59,7 @@ extern u32 D_0032b984;
 extern u8 D_0032bae0[];
 
 // Reads a CIE's augmentation data and returns its FDE pointer encoding.
-s32 func_001009a0(u8* cie);  // 0x001009a0: definition moved into src/libgcc/unwind-dw2-fde.c
+s32 get_cie_encoding(u8* cie);  // 0x001009a0: definition moved into src/libgcc/unwind-dw2-fde.c
 
 // 00134c00: moved to src/anon/unit_00134668.cpp
 

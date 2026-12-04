@@ -18,10 +18,10 @@ namespace n00100aa0 {
 struct EhObj { u32 pc_begin, tbase, dbase, u; u64 sorted : 1, from_array : 1, mixed : 1, encoding : 8, count : 21; };
 struct EhFde { u32 length; s32 cie; u8 pc_begin[4]; };
 extern "C" {
-u32 func_00100920(u8, EhObj*);  // classify_subtype
-u8* func_001004c0(u8, u32, u8*, u32*);
+u32 base_from_object(u8, EhObj*);  // classify_subtype
+u8* fde_read_encoded_value_with_base(u8, u32, u8*, u32*);
 // fde_single_encoding_compare: orders two FDEs by their decoded pc_begin.
-s32 func_00100aa0(EhObj* ob, EhFde* x, EhFde* y);  // 0x00100aa0: definition moved into src/libgcc/unwind-dw2-fde.c
+s32 fde_single_encoding_compare(EhObj* ob, EhFde* x, EhFde* y);  // 0x00100aa0: definition moved into src/libgcc/unwind-dw2-fde.c
 }
 }
 
@@ -59,7 +59,7 @@ extern u32 D_003b8b38;
 extern u32 D_00347d24;
 Pos24* func_001aec40(void);  // get_global_1c9408c
 void func_00136840(void);
-u32 func_00136778(s32, s32);
+u32 se_make_id(s32, s32);
 u32 SOUND__createBgLoopSe(u32, u32);
 // Tracks the current position record; reloads when the area/map changes.
 // 00136878: moved to src/harata/libdk/bgse.cpp
@@ -313,7 +313,7 @@ FnHolder* func_001040f8(void);
 s32 func_00242a00(void);
 void YI__VIBRATION__Enable(void);  // set_global_word1
 void YI__VIBRATION__Disable(void);  // zero_global_d
-void func_001039f8(void);
+void MENU__pauseExit(void);
 void Tz__GumiPause__CtrlTop(void);
 void Tz__GumiPause__CtrlAdvice(void);
 s32 Tz__GumiPause__Control(void);  // 0x0027f3d8: definition moved into src/anon/unit_0027f2b0.cpp

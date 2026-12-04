@@ -21,7 +21,7 @@ V17 YS__MOTION__get_trans(V17*);
 
 // Sets the object's target position, refreshes its sub-object when needed, then
 // subtracts the sub-object's height from the target's w.
-void func_00117808(Obj17* o, const V17* p)
+void kn__Stitch__set_screen_position(Obj17* o, const V17* p)
 {
     o->flags |= 1;
     o->v = *p;

@@ -3,7 +3,7 @@
 extern "C" {
 
 f32 func_0010f338(u8* p);  // 0x0010f338: definition moved into src/anon/unit_0010f338.cpp
-u32 func_0010fb08(u8* p);  // 0x0010fb08: definition moved into src/anon/unit_0010f338.cpp
+u32 kn__Friend__getEmergencyTarget(u8* p);  // 0x0010fb08: definition moved into src/anon/unit_0010f338.cpp
 void wtarget_001124e0(u32, u32, u32, u32) asm("_Z16wtarget_001124e0jjjj");
 void wtarget_001124e0(u32, u32, u32, u32);  // 0x001124e0: definition moved into src/anon/unit_001117d8.cpp
 void func_00112568(void);  // 0x00112568: definition moved into src/anon/unit_001117d8.cpp

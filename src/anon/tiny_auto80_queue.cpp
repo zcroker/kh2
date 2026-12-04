@@ -301,8 +301,8 @@ extern "C" u32 func_00103580(...);
 extern "C" void func_00103c80(...);
 extern "C" u32 func_00105ee8(...);
 extern "C" u32 func_001063f0(...);
-extern "C" u32 func_001064a8(...);  // int_to_float_scaled
-void func_00111000(u32, f32);
+extern "C" u32 kn__vrand(...);  // int_to_float_scaled
+void kn__Friend__invalidateWarpPoint(u32, f32);
 extern "C" void func_001374c8(...);
 extern "C" void dk__TREASURE_INFO__openBoxInfo(...);
 extern "C" void dk__Obj2D__update(...);
@@ -633,7 +633,7 @@ extern "C" u32 YS__FRIEND___OVR_initialize(...);
 extern "C" u32 func_00227d10(...);
 
 
-extern "C" u32 func_001041a0(...);
+extern "C" u32 getGumiBattleStageNo(...);
 extern u8 D_0036a070;
 
 
@@ -654,7 +654,7 @@ extern "C" u32 func_00105110(...);
 extern u8 D_00345cf8;
 
 
-u32 func_001137f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001137f0: definition moved into src/anon/unit_00113628.cpp
+u32 kn__FriendPersonality__getHopParamNum(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001137f0: definition moved into src/anon/unit_00113628.cpp
 
 extern "C" u32 kn__FriendPersonality__dtor_base(...);
 extern u8 D_003461e8;
@@ -696,7 +696,7 @@ extern "C" u32 kn__FriendPersonality__dtor_base(...);
 extern u8 D_00346960;
 
 
-extern "C" u32 func_00113fb0(...);
+extern "C" u32 kn__FriendPersonality__execScriptAction(...);
 
 
 extern "C" u32 kn__FriendPersonality__dtor_base(...);
@@ -707,7 +707,7 @@ extern "C" u32 kn__FriendPersonality__dtor_base(...);
 extern u8 D_00346b08;
 
 
-extern "C" u32 func_00113fb0(...);
+extern "C" u32 kn__FriendPersonality__execScriptAction(...);
 
 
 extern "C" u32 kn__FriendPersonality__dtor_base(...);
@@ -718,21 +718,21 @@ extern "C" u32 kn__FriendPersonality__dtor_base(...);
 extern u8 D_00346cd8;
 
 
-extern "C" u32 func_00113fb0(...);
+extern "C" u32 kn__FriendPersonality__execScriptAction(...);
 
 
-extern "C" u32 func_00113fb0(...);
-
-
-extern "C" u32 kn__FriendPersonality__dtor_base(...);
-extern u8 D_00346e80;
+extern "C" u32 kn__FriendPersonality__execScriptAction(...);
 
 
 extern "C" u32 kn__FriendPersonality__dtor_base(...);
 extern u8 D_00346e80;
 
 
-extern "C" u32 func_00113fb0(...);
+extern "C" u32 kn__FriendPersonality__dtor_base(...);
+extern u8 D_00346e80;
+
+
+extern "C" u32 kn__FriendPersonality__execScriptAction(...);
 
 
 extern "C" u32 kn__FriendPersonality__dtor_base(...);
@@ -743,21 +743,21 @@ extern "C" u32 kn__FriendPersonality__dtor_base(...);
 extern u8 D_00347050;
 
 
-extern "C" u32 func_00113fb0(...);
+extern "C" u32 kn__FriendPersonality__execScriptAction(...);
 
 
-extern "C" u32 func_00113fb0(...);
-
-
-extern "C" u32 kn__FriendPersonality__dtor_base(...);
-extern u8 D_00347220;
+extern "C" u32 kn__FriendPersonality__execScriptAction(...);
 
 
 extern "C" u32 kn__FriendPersonality__dtor_base(...);
 extern u8 D_00347220;
 
 
-extern "C" u32 func_00113fb0(...);
+extern "C" u32 kn__FriendPersonality__dtor_base(...);
+extern u8 D_00347220;
+
+
+extern "C" u32 kn__FriendPersonality__execScriptAction(...);
 
 
 extern "C" u32 kn__FriendPersonality__dtor_base(...);
@@ -3300,7 +3300,7 @@ extern "C" u32 func_0016c5a0(...);
 extern "C" u32 func_00190878(...);
 
 
-extern "C" u32 func_00111040(...);
+extern "C" u32 kn__Friend__forceWarp(...);
 
 
 extern "C" u32 func_001124e8(...);
@@ -3331,7 +3331,7 @@ extern "C" u32 func_002e98b0(...);
 extern "C" u32 func_00112760(...);
 
 
-extern "C" u32 func_0010f8f0(...);
+extern "C" u32 kn__Friend__disableSystemWishDir(...);
 
 
 extern "C" u32 func_0016bd60(...);
@@ -3383,18 +3383,18 @@ u32 duplicate_unplaced_002ee5d8(u32 a0, u32 a1) {
     return ((u32(*)(u32,u32))func_001ad330)(r4, r5);
 }
 
-extern "C" u32 func_00102080(...);
-extern "C" u32 func_00102210(...);
+extern "C" u32 PROC__start(...);
+extern "C" u32 GAME_MODE__getCurrent(...);
 extern "C" u32 func_001031b0(...);
 extern "C" u32 func_002ee840(...);  // get_data_1e2c088
 
 u32 duplicate_unplaced_002ee778(u32 a0) {
     u32 r4 = a0, r2, r16;
     r16 = r4;
-    r2 = ((u32(*)(u32))func_00102210)(r4);
+    r2 = ((u32(*)(u32))GAME_MODE__getCurrent)(r4);
     *(volatile u32*)((u32)r16 + (s32)(44)) = r2;
     r4 = r16;
-    r2 = ((u32(*)(u32))func_00102080)(r4);
+    r2 = ((u32(*)(u32))PROC__start)(r4);
     r2 = ((u32(*)())func_002ee840)();
     r16 = r2;
     r2 = ((u32(*)())func_001031b0)();
@@ -3439,7 +3439,7 @@ u32 duplicate_unplaced_002f05d8(u32 a0, u32 a1) {
 }
 
 extern "C" u32 func_0010c7e8(...);
-extern "C" u32 func_00117808(...);
+extern "C" u32 kn__Stitch__set_screen_position(...);
 
 u32 duplicate_unplaced_002f0708(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r15, r16;
@@ -3449,7 +3449,7 @@ u32 duplicate_unplaced_002f0708(u32 a0, u32 a1) {
     r2 = ((u32(*)(u32,u32))func_0010c7e8)(r4, r5);
     r5 = *(volatile u32*)((u32)r16 + (s32)(4));
     r4 = r2;
-    return ((u32(*)(u32,u32))func_00117808)(r4, r5);
+    return ((u32(*)(u32,u32))kn__Stitch__set_screen_position)(r4, r5);
 }
 
 extern "C" u32 func_0010c7e8(...);
@@ -3510,7 +3510,7 @@ u32 duplicate_unplaced_002f0c58(u32 a0) {
 }
 
 extern "C" u32 func_0010c7e8(...);
-extern "C" u32 func_00118d10(...);
+extern "C" u32 kn__Stitch__move_request(...);
 
 u32 duplicate_unplaced_002f0da8(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r15, r16;
@@ -3520,11 +3520,11 @@ u32 duplicate_unplaced_002f0da8(u32 a0, u32 a1) {
     r2 = ((u32(*)(u32,u32))func_0010c7e8)(r4, r5);
     r5 = *(volatile u32*)((u32)r16 + (s32)(4));
     r4 = r2;
-    return ((u32(*)(u32,u32))func_00118d10)(r4, r5);
+    return ((u32(*)(u32,u32))kn__Stitch__move_request)(r4, r5);
 }
 
 extern "C" u32 func_0010c7e8(...);
-extern "C" u32 func_00114438(...);
+extern "C" u32 kn__FriendPersonality__getActionParam(...);
 
 u32 duplicate_unplaced_002f0e60(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r15, r16;
@@ -3534,7 +3534,7 @@ u32 duplicate_unplaced_002f0e60(u32 a0, u32 a1) {
     r2 = ((u32(*)(u32,u32))func_0010c7e8)(r4, r5);
     r5 = *(volatile u32*)((u32)r16 + (s32)(4));
     r4 = r2;
-    r2 = ((u32(*)(u32,u32))func_00114438)(r4, r5);
+    r2 = ((u32(*)(u32,u32))kn__FriendPersonality__getActionParam)(r4, r5);
     *(volatile u32*)((u32)r16 + (s32)(0)) = r2;
     return r2;
 }
@@ -3545,28 +3545,28 @@ extern "C" u32 func_0010eed8(...);
 extern "C" u32 func_00112c58(...);
 
 
-extern "C" u32 func_001133f8(...);
+extern "C" u32 kn__Friend__disableFollowEnemy(...);
 
 
-extern "C" u32 func_0010c7b0(...);
-extern "C" u32 func_00136158(...);
+extern "C" u32 kn__Friend__getEffectObserver(...);
+extern "C" u32 kn__EffectObserver__addEntry(...);
 
 u32 duplicate_unplaced_002f1130(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r15, r16;
     r16 = r4;
     r15 = *(volatile u32*)((u32)r4 + (s32)(0));
     r4 = *(volatile u32*)((u32)r15 + (s32)(4));
-    r2 = ((u32(*)(u32,u32))func_0010c7b0)(r4, r5);
+    r2 = ((u32(*)(u32,u32))kn__Friend__getEffectObserver)(r4, r5);
     r5 = *(volatile u32*)((u32)r16 + (s32)(4));
     r4 = r2;
-    return ((u32(*)(u32,u32))func_00136158)(r4, r5);
+    return ((u32(*)(u32,u32))kn__EffectObserver__addEntry)(r4, r5);
 }
 
 extern "C" u32 Ts__TARGET_SEARCHER__set_check_hide_from_friend(...);
 
 
 extern "C" u32 func_0010c7e8(...);
-extern "C" u32 func_0011a918(...);
+extern "C" u32 kn__ChickenLittle__set_shoot_target(...);
 
 u32 duplicate_unplaced_002f1230(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r15, r16;
@@ -3576,7 +3576,7 @@ u32 duplicate_unplaced_002f1230(u32 a0, u32 a1) {
     r2 = ((u32(*)(u32,u32))func_0010c7e8)(r4, r5);
     r5 = *(volatile u32*)((u32)r16 + (s32)(4));
     r4 = r2;
-    return ((u32(*)(u32,u32))func_0011a918)(r4, r5);
+    return ((u32(*)(u32,u32))kn__ChickenLittle__set_shoot_target)(r4, r5);
 }
 
 extern "C" u32 func_00170950(...);
@@ -4292,7 +4292,7 @@ extern u8 D_00347e60;
 extern u8 D_00347f98;
 
 
-extern "C" u32 func_00108698(...);
+extern "C" u32 kn__DrawParam__DrawParam(...);
 extern "C" u32 func_001ddd10(...);
 
 u32 duplicate_unplaced_00322ba8(u32 a0) {
@@ -4300,7 +4300,7 @@ u32 duplicate_unplaced_00322ba8(u32 a0) {
     r16 = r4;
     r4 = (u32)((s32)r4 + (56));
     r16 = (u32)((s32)r16 + (192));
-    u32 (*fp_call4_00108698)(u32) = (u32(*)(u32))func_00108698;
+    u32 (*fp_call4_00108698)(u32) = (u32(*)(u32))kn__DrawParam__DrawParam;
     r2 = fp_call4_00108698(r4);
     r4 = r16;
     u32 (*fp_call4_001ddd10)(u32) = (u32(*)(u32))func_001ddd10;
@@ -4695,9 +4695,9 @@ extern u8 D_003a8ed0;
 
 extern "C" u32 func_00135878(...);
 
-f32 func_001065a8(u32,u32,u32,u32,u32,u32,u32,u32);
+f32 kn__vrandf_range(u32,u32,u32,u32,u32,u32,u32,u32);
 
-void func_0010f880(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0010f880: definition moved into src/anon/unit_0010f338.cpp
+void kn__Friend__setActionTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0010f880: definition moved into src/anon/unit_0010f338.cpp
 
 f32 duplicate_unplaced_0010f8a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     return *(volatile f32*)((u32)a0 + (s32)(3284));
@@ -4720,7 +4720,7 @@ extern "C" u32 func_0010eed8(...);
 extern "C" u32 func_001c0cd8(...);
 extern "C" u32 func_001c0e60(...);
 
-void func_00114580(u32 a0);  // 0x00114580: definition moved into src/anon/unit_001142a0.cpp
+void kn__FriendSaveRam__FriendSaveRam(u32 a0);  // 0x00114580: definition moved into src/anon/unit_001142a0.cpp
 
 extern "C" u32 func_00105110(...);
 extern "C" u32 kn__FriendPersonality__dtor_base(...);
@@ -4982,7 +4982,7 @@ u32 duplicate_unplaced_0011a340(u32 a0) {
     return ((u32(*)(u32))func_00105110)(r4);
 }
 
-extern "C" u32 func_00112730(...);
+extern "C" u32 kn__Friend__setFlag(...);
 extern "C" u32 kn__Friend__getFlag(...);  // get_field2940
 
 u32 duplicate_unplaced_0011a430(u32 a0, u32 a1) {
@@ -4992,7 +4992,7 @@ u32 duplicate_unplaced_0011a430(u32 a0, u32 a1) {
     r2 = ((u32(*)(u32,u32))kn__Friend__getFlag)(r4, r5);
     r4 = *(volatile u32*)((u32)r16 + (s32)(4));
     r5 = (u32)(r2 | 0x0200u);
-    return ((u32(*)(u32,u32))func_00112730)(r4, r5);
+    return ((u32(*)(u32,u32))kn__Friend__setFlag)(r4, r5);
 }
 
 extern "C" u32 func_00105110(...);
@@ -5013,23 +5013,23 @@ extern "C" u32 kn__FriendPersonality__dtor_base(...);
 extern "C" u32 dk__LockOn__end(...);
 extern u8 D_003478b0;
 
-u32 func_0011a700(u32 a0);  // 0x0011a700: definition moved into src/anon/unit_0011a660.cpp
+u32 kn__ChickenLittle__dtor_base(u32 a0);  // 0x0011a700: definition moved into src/anon/unit_0011a660.cpp
 
 extern "C" u32 kn__FriendPersonality__dtor_base(...);
 extern "C" u32 dk__LockOn__end(...);
 extern u8 D_003478b0;
 
-u32 func_0011a750(u32 a0);  // 0x0011a750: definition moved into src/anon/unit_0011a660.cpp
+u32 kn__ChickenLittle__dtor(u32 a0);  // 0x0011a750: definition moved into src/anon/unit_0011a660.cpp
 
 u32 func_001178d0(u32 a0);  // 0x001178d0: definition moved into src/anon/unit_001178b8.cpp
 
-extern "C" u32 func_0010f6b8(...);  // count_reached_threshold
+extern "C" u32 kn__Friend__checkHpRatio(...);  // count_reached_threshold
 extern "C" u32 func_00111e38(...);
 extern "C" u32 func_001182d0(...);
 
 u32 func_00118328(u32 a0);  // 0x00118328: definition moved into src/anon/unit_001182d0.cpp
 
-extern "C" u32 func_0010f6f8(...);  // count_reached_threshold_b
+extern "C" u32 kn__Friend__checkMpRatio(...);  // count_reached_threshold_b
 extern "C" u32 func_00111e38(...);
 
 u32 func_00118958(u32 a0);  // 0x00118958: definition moved into src/anon/unit_00118958.cpp
@@ -5266,7 +5266,7 @@ u32 duplicate_unplaced_00133228(u32 a0) {
 
 u32 func_001336f8(u32 a0);  // 0x001336f8: definition moved into src/anon/unit_00131418.cpp
 
-extern "C" u32 func_00135ad0(...);
+extern "C" u32 kn__ObjObserver__update(...);
 extern u8 D_00347cf0;
 
 // 001357d8: moved to src/naka/libkn/obj_observer.cpp
@@ -5301,22 +5301,22 @@ void duplicate_unplaced_00135900(u32 a0) {
     *(volatile u32*)((u32)t6 + (s32)(0)) = s0;
 }
 
-extern "C" u32 func_00135ad0(...);
-extern "C" u32 func_00135cc8(...);
+extern "C" u32 kn__ObjObserver__update(...);
+extern "C" u32 kn__ObjObserver__replaceEntry(...);
 
 void duplicate_unplaced_00135c50(u32 a0, u32 a1) {
     u32 s0 = a0;
-    func_00135cc8(a0, a1, 0u);
-    func_00135ad0(s0);
+    kn__ObjObserver__replaceEntry(a0, a1, 0u);
+    kn__ObjObserver__update(s0);
 }
 
-extern "C" u32 func_00136020(...);
+extern "C" u32 kn__EffectObserver__update(...);
 extern u8 D_00347d08;
 
 // 00135d88: moved to src/naka/libkn/effect_observer.cpp
 
 extern "C" u32 func_001050d8(...);
-extern "C" u32 func_00135e50(...);
+extern "C" u32 kn__EffectObserver__EffectObserver(...);
 
 u32 duplicate_unplaced_00135dc8(u32 a0) {
     u32 r4 = a0, r2, r16, r17;
@@ -5325,13 +5325,13 @@ u32 duplicate_unplaced_00135dc8(u32 a0) {
     r2 = ((u32(*)(u32))func_001050d8)(r4);
     r16 = r2;
     r4 = r2;
-    r2 = ((u32(*)(u32))func_00135e50)(r4);
+    r2 = ((u32(*)(u32))kn__EffectObserver__EffectObserver)(r4);
     *(volatile u32*)((u32)r16 + (s32)(4)) = r17;
     *(volatile u32*)((u32)r17 + (s32)(0)) = r16;
     return r2;
 }
 
-extern "C" u32 func_00135ff0(...);
+extern "C" u32 kn__EffectObserver__clear(...);
 extern u8 D_00347d08;
 extern u8 D_00347d18;
 
@@ -5339,7 +5339,7 @@ void duplicate_unplaced_00135e10(u32 a0) {
     u32 s0 = a0;
     u32 t7 = (u32)&D_00347d18;
     *(volatile u32*)((u32)a0 + (s32)(0)) = t7;
-    func_00135ff0(a0);
+    kn__EffectObserver__clear(a0);
     u32 t6 = (u32)&D_00347d08;
     u32 t7b = *(volatile u32*)((u32)t6 + (s32)(0));
     *(volatile u32*)((u32)s0 + (s32)(8)) = t7b;
@@ -5388,7 +5388,7 @@ extern "C" u32 func_00136ba8(...);
 
 // 00136cc8: moved to src/harata/libdk/bgm.cpp
 
-extern "C" u32 func_00136b78(...);  // entry16_set_field8
+extern "C" u32 bgm_slot_set_volume(...);  // entry16_set_field8
 extern "C" u32 ssl_bgm_play_pending_count(...);
 extern "C" u32 SOUND__bgmFadeOut(...);
 extern u8 D_00347d40;
@@ -8101,7 +8101,7 @@ extern u8 D_003a99f0;
 
 void func_00148a30(u32 a0);  // 0x00148a30: definition moved into src/anon/unit_00147140.cpp
 
-extern "C" u32 func_00108698(...);
+extern "C" u32 kn__DrawParam__DrawParam(...);
 extern u8 D_00457480;
 
 void func_00149150(u32 a0, u32 a1);  // 0x00149150: definition moved into src/anon/unit_00148ef0.cpp
@@ -11678,7 +11678,7 @@ void func_00320418(u32* a0);  // 0x00320418: definition moved into src/anon/unit
 
 void func_00321198(u32* a0);  // 0x00321198: definition moved into src/anon/unit_00320528.cpp
 
-void func_00102158(u32* a0, u32 a1);  // 0x00102158: definition moved into src/global/unit_00101d50.cpp
+void PROC__end(u32* a0, u32 a1);  // 0x00102158: definition moved into src/global/unit_00101d50.cpp
 
 // 001033b0: Tz::MenuBase::Reset, moved to src/common/unit_001031b0.cpp
 
@@ -11688,9 +11688,9 @@ void duplicate_unplaced_0010a800(u8* a0, u8* a1, u8* a2) {
     *a2 = D_00340ed0[2];
 }
 
-void func_0010a8a8(f32 f12, f32 f13);  // 0010a8a8: moved to src/anon/unit_00109c30.cpp
+void kn__VU1Draw__setFogLimiter(f32 f12, f32 f13);  // 0010a8a8: moved to src/anon/unit_00109c30.cpp
 
-void func_0010a8e0(f32* a0);  // 0010a8e0: moved to src/anon/unit_00109c30.cpp
+void kn__VU1Draw__getFogParam(f32* a0);  // 0010a8e0: moved to src/anon/unit_00109c30.cpp
 
 void duplicate_unplaced_0010c7f0(C7F0_State* a0) {
     C7F0_State* s0 = a0;
@@ -11715,7 +11715,7 @@ void duplicate_unplaced_0010dee8(u32 a0, u32* a1, u32* a2) {
     a2[4] = a1[4];
 }
 
-f32 func_0010e7e0(u8* a0, u32 a1);  // 0x0010e7e0: definition moved into src/anon/unit_0010dee8.cpp
+f32 kn__Friend__getMoveSpeed(u8* a0, u32 a1);  // 0x0010e7e0: definition moved into src/anon/unit_0010dee8.cpp
 
 void func_0010eee8(u8* a0);  // 0x0010eee8: definition moved into src/anon/unit_0010dee8.cpp
 

@@ -10,7 +10,7 @@ void func_00102448(s32, s32);
 void SOUND__bgmPlay(u8, s32, s32, s32, s32, s32);
 void func_002ba830(u8, s32, s32);
 s32 ssl_bgm_play_pending_count(s32);
-void func_00136b78(u8, s32);  // entry16_set_field8
+void bgm_slot_set_volume(u8, s32);  // entry16_set_field8
 extern s32 D_00370d88[];
 extern s32 D_00370d78[];
 void sa__EVENT__set_bgm_seq(u8* p, s32 arg);  // 0x002253a0: definition moved into src/anon/unit_00224780.cpp
@@ -192,7 +192,7 @@ void dk__Obj2D__selectManager(s32);
 s32 func_00102c80(void);
 s32 func_00103070(void);
 s32 func_001045f0(void);
-void func_00102180(s32*);
+void GAME_MODE__getExecMode(s32*);
 T139f38* func_00102c18(s32, s32, void*);
 T139f38* TITLE__CreateTask(s32, s32, void*);
 T139f38* GUMIMENU__CreateTask(s32, s32, void*);

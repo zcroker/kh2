@@ -41,13 +41,13 @@ void func_001618f0(void);  // 0x001618f0: definition moved into src/anon/unit_00
 
 void func_00102788(u32, s32, s32, void (*)(void));
 u8* func_00102c80(void);
-void func_00111f50(void);
+void kn__Friend__pre_friend_proc(void);
 void func_001122a0(void);
-void func_00112388(void);
+void kn__Friend__effect_observer_proc(void);
 void func_001127b0(void);
 void func_00190128(void*);
-void func_001357c8(void);
-void func_00135d78(void);
+void kn__ObjObserver__Init(void);
+void kn__EffectObserver__Init(void);
 extern u32 D_00351214;
 extern u32 D_00341708[3];
 extern Vec4 D_00341720[3];
@@ -63,7 +63,7 @@ void func_0018f028(void*);
 void kn__FriendPersonality__dtor_base(void*);
 extern u8 D_003476f0[];
 // destructor body: release the 24 slots, then the base part
-void func_00117dd8(Obj117* o);  // 0x00117dd8: definition moved into src/anon/unit_001178b8.cpp
+void kn__Stitch__dtor(Obj117* o);  // 0x00117dd8: definition moved into src/anon/unit_001178b8.cpp
 
 void kn__Model__ctor(void*);  // obj_ctor_347940
 void kn__modelSetup(void*);
@@ -349,7 +349,7 @@ static inline f32 vu_dot(const void* a, const void* b) {
 
 // position trail: records a new point once it moved 45 units from the last one
 struct Trail10b { u8 moved; u8 changed; u8 p2[2]; s32 cur; u8 p8[8]; Vec4 pts[32]; };
-u8 wtarget_0010b468(u32 a0, u32 a1, u32, u32);  // 0x0010b468: definition moved into src/anon/unit_0010b450.cpp
+u8 kn__PositionBuffer__entry(u32 a0, u32 a1, u32, u32);  // 0x0010b468: definition moved into src/anon/unit_0010b450.cpp
 
 extern "C" {
 

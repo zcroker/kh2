@@ -94,7 +94,7 @@ void ScisSpriteMessage_draw(u8*) asm("_ZN2dk17ScisSpriteMessage4drawEv");
 
 
 // Deleting destructor: reset vtable, run base dtor, free.
-void func_00114b90(void** p);  // 0x00114b90: definition moved into src/anon/unit_00114a90.cpp
+void kn__Aladdin__deletingDtor(void** p);  // 0x00114b90: definition moved into src/anon/unit_00114a90.cpp
 
 void kn__modelShift(void* p);  // 0x0011f3e0: definition moved into src/anon/unit_0011c128.cpp
 

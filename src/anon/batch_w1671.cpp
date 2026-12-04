@@ -43,7 +43,7 @@ void func_001e1638(u8* a0);  // 0x001e1638: definition moved into src/anon/unit_
 struct C105_w1671 { void* vt; s32 f4; u8 f8; u8 p9[0xb]; s32 f14; s32 f18; s32 f1c; s32 f20; s32 f24; s32 f28; };
 extern C105_w1671 D_0033cb80;
 extern u8 D_0032b930;
-void wt_00105e68(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_00105e68jjjj");
+void wt_00105e68(u32 a0, u32 a1, u32, u32) asm("_Z16shop_static_initjjjj");
 // 00105e68: static initialiser, now made by gcc in src/common/shop.cpp
 
 extern s32 D_003417a8;

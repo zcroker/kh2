@@ -16,7 +16,7 @@ f32 func_00166d70(u32);
 void func_00154de8(u8*, f32);
 void func_001bc688(void*) asm("_ZN2YS12COMMAND_SLOT5clearEv");
 void func_00190128(void*);
-f32 func_001065a8(f32, f32) asm("_Z13func_001065a8jjjjjjjj");
+f32 kn__vrandf_range(f32, f32) asm("_Z16kn__vrandf_rangejjjjjjjj");
 
 void wtarget_002ce910(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_002ce910jjjj");
 void wtarget_002ce910(u32 a0, u32 a1, u32, u32);  // 0x002ce910: definition moved into src/taito/path.cpp

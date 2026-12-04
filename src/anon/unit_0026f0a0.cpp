@@ -1001,7 +1001,7 @@ void func_002713a0(s32, s8**, s32*) asm("func_002713a0");
 s16 Tz__CmCustom__Command2Item(u16) asm("Tz__CmCustom__Command2Item");
 s32 func_001a36f8(s32) asm("func_001a36f8");
 W1712Rec* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
-s32 func_001145b0(s16, s32) asm("func_001145b0");
+s32 kn__FriendSaveRam__item2index(s16, s32) asm("kn__FriendSaveRam__item2index");
 u8* W1712_getSaveRam(void) asm("_Z10getSaveRamv");
 void W1712_memset(void*, s32, u32) asm("_Z16wtarget_002fde18jjjj");
 u8* W1712_GetSheet(void*, s32) asm("_ZN2Tz9PartyInfo8GetSheetEi");
@@ -1092,7 +1092,7 @@ void W1712_func(s32 arg0)
             for (i = 0; i < cnt; i++) {
                 D_0035f12c->e[n].id = buf[i];
                 if (arg0 != 0) {
-                    u8 lv = sheet->xf5[func_001145b0(D_0035f12c->e[n].id, arg0)];
+                    u8 lv = sheet->xf5[kn__FriendSaveRam__item2index(D_0035f12c->e[n].id, arg0)];
                     D_0035f12c->e[n].level = lv;
                 }
                 if (buf[i] & 0x80000000) {
@@ -1119,7 +1119,7 @@ void W1712_func(s32 arg0)
                 D_0035f12c->e[n].id = buf[i];
                 D_0035f12c->e[n].flag = 1;
                 if (arg0 != 0) {
-                    u8 lv = sheet->xf5[func_001145b0(D_0035f12c->e[n].id, arg0)];
+                    u8 lv = sheet->xf5[kn__FriendSaveRam__item2index(D_0035f12c->e[n].id, arg0)];
                     D_0035f12c->e[n].level = lv;
                 }
                 n++;

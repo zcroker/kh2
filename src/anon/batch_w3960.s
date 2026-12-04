@@ -36,7 +36,7 @@ kn__ModelSKL__drawNormal:
 	sw	$6,180($29)
 	sw	$8,184($29)
 	sw	$9,188($29)
-	jal	func_0010ae90
+	jal	kn__VU1Draw__getContext
 	sw	$10,192($29)
 	sw	$2,196($29)
 	lui	$14,0x1
@@ -73,7 +73,7 @@ kn__ModelSKL__drawNormal:
 	lw	$16,276($29)
 .L00121d98:
 	move	$5,$23
-	jal	func_00108930
+	jal	kn__DrawParam__getPartsColor
 	move	$4,$20
 	addiu	$23,$23,1
 	sw	$2,0($16)
@@ -151,7 +151,7 @@ kn__ModelSKL__drawNormal:
 	jal	draw_bind_texture
 	li	$5,2
 	lw	$5,220($29)
-	jal	func_00108730
+	jal	kn__DrawParam__setPacket
 	move	$4,$20
 	lw	$14,224($29)
 	bnez	$14,.L00122fd8
@@ -189,7 +189,7 @@ kn__ModelSKL__drawNormal:
 	lw	$4,220($29)
 	addu	$15,$14,$15
 	sw	$15,236($29)
-	jal	func_00109788
+	jal	kn__VU1Draw__entryImage
 	lw	$5,236($29)
 	beqz	$2,.L00121f60
 	lw	$4,224($29)
@@ -299,7 +299,7 @@ kn__ModelSKL__drawNormal:
 	dsra32	$5,$5,0x0
 	dsra32	$6,$6,0x0
 	dsra32	$11,$11,0x0
-	jal	func_001097e8
+	jal	kn__VU1Draw__makeSendImagePacket
 	move	$10,$19
 .L001220f4:
 	addiu	$21,$21,-1
@@ -488,7 +488,7 @@ kn__ModelSKL__drawNormal:
 .L0012237c:
 	beq	$13,$17,.L0012248c
 	lw	$4,220($29)
-	jal	func_001085a8
+	jal	kn__PartsColor__setPacket
 	move	$5,$17
 	sw	$17,256($29)
 	lw	$15,144($29)
@@ -659,7 +659,7 @@ kn__ModelSKL__drawNormal:
 	lw	$4,220($29)
 	lw	$7,148($29)
 	lw	$8,152($29)
-	jal	func_001093c8
+	jal	kn__VU1Draw__setModePacket
 	lw	$9,156($29)
 	lw	$14,144($29)
 	andi	$15,$14,0x20
@@ -913,7 +913,7 @@ kn__ModelSKL__drawNormal:
 	addiu	$15,$15,144
 	addu	$12,$12,$15
 	addu	$21,$13,$12
-	jal	func_00109788
+	jal	kn__VU1Draw__entryImage
 	move	$5,$21
 	lw	$14,36($16)
 	lui	$15,%hi(D_003a99f0)
@@ -947,7 +947,7 @@ kn__ModelSKL__drawNormal:
 	lw	$4,0($16)
 	addiu	$16,$16,4
 	move	$5,$2
-	jal	func_001094e0
+	jal	kn__VU1Draw__checkVRAM
 	move	$4,$21
 	bgtzl	$17,.L001229e8
 	lw	$4,0($16)

@@ -2,14 +2,14 @@
 #include "../tozawa/cmenu_top.hpp"
 
 // merged from: jtraps_wrappers.cpp
-void func_001007c0(void*);
+void __deregister_frame_info_bases(void*);
 void TASK_MANAGER__removeTask(void*);
 void func_001033d8(void*);
 void func_00133e50(void*);
 void func_001340e8(void*);
 void func_0010b550(void*);
-void func_0010d2b8(void*);
-void func_001064a8(void*);  // int_to_float_scaled
+void kn__Friend__searchEnemy_free(void*);
+void kn__vrand(void*);  // int_to_float_scaled
 void func_00127a88(void*);
 void func_00136840(void*);
 void dk__Sprite__update(void*);
@@ -83,7 +83,7 @@ void func_00139858(s32);
 void dk__Obj2D__selectManager(s32);
 void dk__Obj2D__DestroyLoop(s32);
 void func_001398d0(s32);
-void func_00109e30(s32);
+void kn__VU1Draw__kick(s32);
 void func_001069f8(s32);
 void func_00161f48(s32);
 void func_00306698(s32);
@@ -104,12 +104,12 @@ void Ti__MGJump__pre_exec(s32);
 void Ti__MGJump__draw(s32);
 void Ti__MGJump__update_camera(s32);
 void func_002e13d8(s32);
-void func_001058f8(s32, s32);
+void saveram_static_init(s32, s32);
 void camera_static_init_destruct(s32, s32);
 void func_0010aef0(s32, s32);
 void func_00113470(s32, s32);
 void func_00134508(s32, s32);
-void func_00135690(s32, s32);
+void light_static_init(s32, s32);
 void func_0013a240(s32, s32);
 void func_00141100(s32, s32);
 void func_00149150(s32, s32);
@@ -121,13 +121,13 @@ void func_001591e8(s32, s32);
 void func_00159c58(s32, s32);
 void func_0015a768(s32, s32);
 
-void func_001008d0(BD_VALUE* bd);  // 0x001008d0: definition moved into src/libgcc/unwind-dw2-fde.c
+void __deregister_frame_info(BD_VALUE* bd);  // 0x001008d0: definition moved into src/libgcc/unwind-dw2-fde.c
 // 00102670: moved to src/global/unit_001022c0.cpp
 // 00103398: Tz::MenuBasic::GetMenuNameId, moved to src/common/unit_001031b0.cpp
-void func_00109e18(BD_VALUE* bd);  // 00109e18: moved to src/anon/unit_00109c30.cpp
-void func_00109e90(BD_VALUE* bd);  // 00109e90: moved to src/anon/unit_00109c30.cpp
+void kn__VU1Draw__close(BD_VALUE* bd);  // 00109e18: moved to src/anon/unit_00109c30.cpp
+void kn__VU1Draw__wait(BD_VALUE* bd);  // 00109e90: moved to src/anon/unit_00109c30.cpp
 void func_0010b450(BD_VALUE* bd);  // 0x0010b450: definition moved into src/anon/unit_0010b450.cpp
-void func_0010d900(BD_VALUE* bd);  // 0x0010d900: definition moved into src/anon/unit_0010d900.cpp
+void kn__Friend__searchEnemy_lockon(BD_VALUE* bd);  // 0x0010d900: definition moved into src/anon/unit_0010d900.cpp
 void func_0010f648(BD_VALUE* bd);  // 0x0010f648: definition moved into src/anon/unit_0010f338.cpp
 void func_0011d710(BD_VALUE* bd);  // 0x0011d710: definition moved into src/anon/unit_0011c128.cpp
 // 001369b8: moved to src/harata/libdk/bgse.cpp
@@ -304,7 +304,7 @@ void func_001127b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001127b0: definition m
 
 u32 func_00112c48(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00112c48: definition moved into src/anon/unit_001117d8.cpp
 
-void func_001133f8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001133f8: definition moved into src/anon/unit_001117d8.cpp
+void kn__Friend__disableFollowEnemy(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001133f8: definition moved into src/anon/unit_001117d8.cpp
 
 u32 kn__AnimationWork__getType(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00132338: definition moved into src/anon/unit_00131418.cpp
 
@@ -763,15 +763,15 @@ extern u32 D_00348698;
 
 // 001070c8: moved to src/naka/libkn/camera.cpp
 
-u32 func_0010ae90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0010ae90: moved to src/anon/unit_0010a918.cpp
+u32 kn__VU1Draw__getContext(u32 a0, u32 a1, u32 a2, u32 a3);  // 0010ae90: moved to src/anon/unit_0010a918.cpp
 
-u32 func_0010cc70(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010cc70: definition moved into src/anon/unit_0010b978.cpp
+u32 kn__Friend__getEnemyVec(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010cc70: definition moved into src/anon/unit_0010b978.cpp
 
 void func_0010eed8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010eed8: definition moved into src/anon/unit_0010dee8.cpp
 
 u32 func_0010f8d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010f8d0: definition moved into src/anon/unit_0010f338.cpp
 
-u32 func_0010fa28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010fa28: definition moved into src/anon/unit_0010f338.cpp
+u32 kn__Friend__getMovement(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010fa28: definition moved into src/anon/unit_0010f338.cpp
 
 u32 kn__Friend__getInertia(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010fa58: definition moved into src/anon/unit_0010f338.cpp
 
@@ -1059,23 +1059,23 @@ u64 kn__VU1DrawContext__getRgbaq(u32 a0, u32 a1, u32 a2, u32 a3);  // 00109068: 
 
 void draw_reset_bound_texture(u32 a0, u32 a1, u32 a2, u32 a3);  // 00109330: moved to src/anon/unit_001085a8.cpp
 
-void func_0010f8f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010f8f0: definition moved into src/anon/unit_0010f338.cpp
+void kn__Friend__disableSystemWishDir(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010f8f0: definition moved into src/anon/unit_0010f338.cpp
 
 f32 func_00112c28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00112c28: definition moved into src/anon/unit_001117d8.cpp
 
 f32 func_00112c38(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00112c38: definition moved into src/anon/unit_001117d8.cpp
 
-f32 func_001142a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001142a0: definition moved into src/anon/unit_001142a0.cpp
+f32 kn__FriendPersonality__getMagicRatio(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001142a0: definition moved into src/anon/unit_001142a0.cpp
 
-f32 func_001142b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001142b0: definition moved into src/anon/unit_001142a0.cpp
+f32 kn__FriendPersonality__getHopRatio(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001142b0: definition moved into src/anon/unit_001142a0.cpp
 
-f32 func_001142c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001142c0: definition moved into src/anon/unit_001142a0.cpp
+f32 kn__FriendPersonality__getSearchEnemyRange(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001142c0: definition moved into src/anon/unit_001142a0.cpp
 
-f32 func_001142d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001142d0: definition moved into src/anon/unit_001142a0.cpp
+f32 kn__FriendPersonality__getLostTargetDistance(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001142d0: definition moved into src/anon/unit_001142a0.cpp
 
-f32 func_00114380(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114380: definition moved into src/anon/unit_001142a0.cpp
+f32 kn__FriendPersonality__getStayDistance(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114380: definition moved into src/anon/unit_001142a0.cpp
 
-f32 func_00114390(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114390: definition moved into src/anon/unit_001142a0.cpp
+f32 kn__FriendPersonality__getAwayDistance(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00114390: definition moved into src/anon/unit_001142a0.cpp
 
 // 00136b48: moved to src/harata/libdk/bgm.cpp
 

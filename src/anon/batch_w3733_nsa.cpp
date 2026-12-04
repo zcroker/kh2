@@ -46,7 +46,7 @@ extern u8 D_003a9250[];
 extern O110c90* D_00341708;
 s32 func_00146730(u8*, Box110c90*);
 V110c90* f110c90_attach(O110c90*) asm("YS__OBJ__get_pos");
-s32 func_00110b00(O110c90*, V110c90*, Box110c90*);
+s32 kn__Friend__canWarp(O110c90*, V110c90*, Box110c90*);
 s32 f110c90_rand(s32) asm("func_0010f648");
 // Picks a free warp point near o (pb pins &b to s7; gcc swaps it with best otherwise).
 s32 kn__Friend__searchWarpPoint(O110c90* o);  // 0x00110c90: definition moved into src/anon/unit_00110b00.cpp

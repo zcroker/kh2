@@ -64,9 +64,9 @@ extern E10a* D_0033cc70;
 void func_0011d740(u32, void*, void*, u32, void*, void*, u32, u32);
 void func_0010a4d0(void);  // 0010a4d0: moved to src/anon/unit_00109c30.cpp
 // ---- 0010b568
-void func_0010b468(u8*, Vq*);
-void wtarget_0010b568(u8* a, Vq* b, f32 r) asm("_Z16wtarget_0010b568jjjj");
-void wtarget_0010b568(u8* a, Vq* b, f32 r);  // 0x0010b568: definition moved into src/anon/unit_0010b450.cpp
+void kn__PositionBuffer__entry(u8*, Vq*);
+void kn__PositionBuffer__invalidate(u8* a, Vq* b, f32 r) asm("_Z30kn__PositionBuffer__invalidatejjjj");
+void kn__PositionBuffer__invalidate(u8* a, Vq* b, f32 r);  // 0x0010b568: definition moved into src/anon/unit_0010b450.cpp
 // ---- 0013793c
 s32 func_00139d78(u8*);
 void func_00139510(u8*);
@@ -307,8 +307,8 @@ void Ts__trap_obj_tt_ball_blow(u8** p);  // 0x002e7e58: definition moved into sr
 struct E16 { u8 d[16]; ~E16() {} };
 
 extern "C" {
-void func_00134d10(void*);
-void func_00134d58(void*);
+void LIGHT__LIGHT(void*);
+void LIGHT__dtor(void*);
 extern u8 D_00347cc0[];
 struct V4 { f32 x, y, z, w; };
 extern V4 D_00347ce0;
@@ -323,7 +323,7 @@ extern void* D_0035eb60[];
 extern void* D_00348698[];
 }
 
-void func_00135690(int a, int b) asm("_Z13func_00135690ii");
+void light_static_init(int a, int b) asm("_Z17light_static_initii");
 // 00135690: moved to src/anon/unit_00134668.cpp
 
 struct Obj1e2 {

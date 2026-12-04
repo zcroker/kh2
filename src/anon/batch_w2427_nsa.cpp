@@ -72,14 +72,14 @@ extern f32 D_00349e10;
 extern const Pick115848 D_0036a760;
 extern const Pick115848 D_0036a768;
 void func_0016bd60(Fr115848*, s32);
-void func_00117808(Who115848*, V115848*);
-void func_00116798(Who115848*);
+void kn__Stitch__set_screen_position(Who115848*, V115848*);
+void kn__Stitch__clamp_position(Who115848*);
 s32 func_001917c0(void);
 s32 func_001b58a8(void);
-f32 func_0010f660(void);
-Ent115848* func_001144e8(Who115848*, Pick115848);
+f32 kn__Friend__getFRand(void);
+Ent115848* kn__FriendPersonality__proc2Action(Who115848*, Pick115848);
 void func_0010eed8(Fr115848*, Ent115848*, s32);
-void func_0010ff08(Fr115848*);
+void kn__Friend__battleAction(Fr115848*);
 f32 YS__MATH__TurnRadian(f32, f32, f32);
-void func_00115848(Fr115848* o);  // 0x00115848: definition moved into src/anon/unit_00114a90.cpp
+void kn__Friend__stitch_exec(Fr115848* o);  // 0x00115848: definition moved into src/anon/unit_00114a90.cpp
 }

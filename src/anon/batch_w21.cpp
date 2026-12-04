@@ -2,7 +2,7 @@
 
 struct u128 { u32 w[4]; } __attribute__((aligned(16)));
 extern "C" {
-void func_00135dc8(void*);
+void kn__EffectObserver__Create(void*);
 void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
 void func_0011e350(void*, u32);
@@ -48,8 +48,8 @@ u8* func_00294000(s32);
 void func_002cff98(void*);
 void func_002e7328(void*);  // to_2e7458
 void* func_0010c7e8(u32);
-void func_00118d10(void*, u32);
-u32 func_00114438(void*, u32);
+void kn__Stitch__move_request(void*, u32);
+u32 kn__FriendPersonality__getActionParam(void*, u32);
 void func_0018d420(void*);
 void func_002eec58(void*);
 
@@ -87,7 +87,7 @@ void worldmap_ObjWidget_D0(void**) asm("_ZN8worldmap9ObjWidgetD0Ev");
 typedef void* (*AllocFn)(void*, u32, void*);
 // 001050d8: moved to src/common/area.cpp
 
-u32 func_0010c7b0(u8* p);  // 0x0010c7b0: definition moved into src/anon/unit_0010b978.cpp
+u32 kn__Friend__getEffectObserver(u8* p);  // 0x0010c7b0: definition moved into src/anon/unit_0010b978.cpp
 
 void func_001157d0(void** p);  // 0x001157d0: definition moved into src/anon/unit_00114a90.cpp
 

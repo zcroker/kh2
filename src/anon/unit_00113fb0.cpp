@@ -28,9 +28,9 @@ s32 func_0010f448(Inner*, Req*, s32, s32) asm("func_0010f448");
 void func_00188170(void*, s32) asm("func_00188170");
 /*TARGET 00113fb0*/
 // mode != 0: save the state block into *st and run the checks; mode == 0: restore it.
-s32 func_00113fb0(Owner* o, Req* a, St5* st, s32* out, u8 mode) asm("func_00113fb0");
+s32 kn__FriendPersonality__execScriptAction(Owner* o, Req* a, St5* st, s32* out, u8 mode) asm("kn__FriendPersonality__execScriptAction");
 // mode != 0: save the state block into *st and run the checks; mode == 0: restore it.
-s32 func_00113fb0(Owner* o, Req* a, St5* st, s32* out, u8 mode) {
+s32 kn__FriendPersonality__execScriptAction(Owner* o, Req* a, St5* st, s32* out, u8 mode) {
     if (mode) {
         *out = 0;
         *st = o->in->st;
@@ -52,12 +52,12 @@ struct Tgt { u32 w[5]; };
 struct Q { u8 pad[60]; f32 range; };
 struct Req { u8 pad[0x10]; Q* q; };
 struct Owner { u32 x0; void* in; };
-u8 func_00113fb0(Owner*, Req*, Tgt*, s32*, u8) asm("func_00113fb0");
-void* func_0010fb08(void*) asm("func_0010fb08");
+u8 kn__FriendPersonality__execScriptAction(Owner*, Req*, Tgt*, s32*, u8) asm("kn__FriendPersonality__execScriptAction");
+void* kn__Friend__getEmergencyTarget(void*) asm("kn__Friend__getEmergencyTarget");
 void func_00190128(Tgt*) asm("func_00190128");
 s32 func_00190140(Tgt*) asm("func_00190140");
 void func_00190878(Tgt*, void*, s32) asm("func_00190878");
-s32 func_0010f6b8(void*, f32) asm("func_0010f6b8");
+s32 kn__Friend__checkHpRatio(void*, f32) asm("kn__Friend__checkHpRatio");
 void* func_00111e38(s32) asm("func_00111e38");
 void* func_00111e20(void*) asm("func_00111e20");
 static inline bool IsValid(Tgt* s) {
@@ -70,21 +70,21 @@ u8 func_001140d0(Owner* o, Req* a, Tgt* t, s32* out, u8 mode) {
     u8 res;
     if (mode) {
         if (!a || !a->q) return 0;
-        if (!func_00113fb0(o, a, t, out, mode)) return 0;
+        if (!kn__FriendPersonality__execScriptAction(o, a, t, out, mode)) return 0;
     f32 r = a->q->range;
-    void* p = func_0010fb08(o->in);
+    void* p = kn__Friend__getEmergencyTarget(o->in);
     *out = 0;
     func_00190128(t);
     func_00190878(t, p, 0);
-    if (func_0010f6b8(o->in, r) && !IsValid(t)) func_00190878(t, o->in, 0);
+    if (kn__Friend__checkHpRatio(o->in, r) && !IsValid(t)) func_00190878(t, o->in, 0);
     p = func_00111e38(0);
-    if (func_0010f6b8(p, r) && !IsValid(t)) func_00190878(t, p, 0);
+    if (kn__Friend__checkHpRatio(p, r) && !IsValid(t)) func_00190878(t, p, 0);
     p = func_00111e20(o->in);
-    if (p && func_0010f6b8(p, r) && !IsValid(t)) func_00190878(t, p, 0);
+    if (p && kn__Friend__checkHpRatio(p, r) && !IsValid(t)) func_00190878(t, p, 0);
         res = 0;
         if (func_00190140(t)) res = t->w[0] != 0;
     } else {
-        return func_00113fb0(o, a, t, out, 0);
+        return kn__FriendPersonality__execScriptAction(o, a, t, out, 0);
     }
     return res;
 }
@@ -96,10 +96,10 @@ namespace n001142a0 {
 /*TARGET 001142a0*/
 // 0x00112c38: definition moved into src/anon/unit_001117d8.cpp
 
-f32 func_001142a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001142a0jjjj");
+f32 kn__FriendPersonality__getMagicRatio(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z36kn__FriendPersonality__getMagicRatiojjjj");
 // 0x00112c38: definition moved into src/anon/unit_001117d8.cpp
 
-f32 func_001142a0(u32 a0, u32 a1, u32 a2, u32 a3) {
+f32 kn__FriendPersonality__getMagicRatio(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -111,8 +111,8 @@ f32 func_001142a0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001142b0 (was src/anon/tiny.cpp)
 namespace n001142b0 {
 /*TARGET 001142b0*/
-f32 func_001142b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001142b0jjjj");
-f32 func_001142b0(u32 a0, u32 a1, u32 a2, u32 a3) {
+f32 kn__FriendPersonality__getHopRatio(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z34kn__FriendPersonality__getHopRatiojjjj");
+f32 kn__FriendPersonality__getHopRatio(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -124,8 +124,8 @@ f32 func_001142b0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001142c0 (was src/anon/tiny.cpp)
 namespace n001142c0 {
 /*TARGET 001142c0*/
-f32 func_001142c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001142c0jjjj");
-f32 func_001142c0(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_float_104
+f32 kn__FriendPersonality__getSearchEnemyRange(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z42kn__FriendPersonality__getSearchEnemyRangejjjj");
+f32 kn__FriendPersonality__getSearchEnemyRange(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_float_104
     (void)a1;
     (void)a2;
     (void)a3;
@@ -137,8 +137,8 @@ f32 func_001142c0(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_float_104
 // 001142d0 (was src/anon/tiny.cpp)
 namespace n001142d0 {
 /*TARGET 001142d0*/
-f32 func_001142d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001142d0jjjj");
-f32 func_001142d0(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_float_at_ptr108
+f32 kn__FriendPersonality__getLostTargetDistance(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z44kn__FriendPersonality__getLostTargetDistancejjjj");
+f32 kn__FriendPersonality__getLostTargetDistance(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_float_at_ptr108
     (void)a1;
     (void)a2;
     (void)a3;
@@ -153,11 +153,11 @@ namespace n001142e0 {
 // Allocates a heap of `size` bytes and installs it.
 // 00105370: moved to src/common/area.cpp
 
-f32 func_001142e0(u8* p, s32 i, u8 a, u8 b) asm("func_001142e0");
+f32 kn__FriendPersonality__getMoveRangeLow(u8* p, s32 i, u8 a, u8 b) asm("kn__FriendPersonality__getMoveRangeLow");
 // Allocates a heap of `size` bytes and installs it.
 // 00105370: moved to src/common/area.cpp
 
-f32 func_001142e0(u8* p, s32 i, u8 a, u8 b) {  // entry8_float_by_flags
+f32 kn__FriendPersonality__getMoveRangeLow(u8* p, s32 i, u8 a, u8 b) {  // entry8_float_by_flags
     if (a) {
         if (b) return *(f32*)(*(u8**)(p + 8) + i * 8 + 32);
         return *(f32*)(*(u8**)(p + 8) + i * 8 + 64);
@@ -173,10 +173,10 @@ struct Tbl { u32 f0; u32 f4; E8* e; };
 /*TARGET 00114328*/
 // 00108398: moved to src/anon/unit_00108068.cpp
 
-f32 func_00114328(Tbl* t, s32 i, u8 a, u8 b) asm("func_00114328");
+f32 kn__FriendPersonality__getMoveRangeHi(Tbl* t, s32 i, u8 a, u8 b) asm("kn__FriendPersonality__getMoveRangeHi");
 // 00108398: moved to src/anon/unit_00108068.cpp
 
-f32 func_00114328(Tbl* t, s32 i, u8 a, u8 b) {
+f32 kn__FriendPersonality__getMoveRangeHi(Tbl* t, s32 i, u8 a, u8 b) {
     if (a) {
         if (b) return t->e[i + 4].v;
         return t->e[i + 8].v;
@@ -197,8 +197,8 @@ f32 FriendPersonality::getBattleCancelDistance() const {
 // 00114380 (was src/anon/tiny.cpp)
 namespace n00114380 {
 /*TARGET 00114380*/
-f32 func_00114380(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00114380jjjj");
-f32 func_00114380(u32 a0, u32 a1, u32 a2, u32 a3) {
+f32 kn__FriendPersonality__getStayDistance(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z38kn__FriendPersonality__getStayDistancejjjj");
+f32 kn__FriendPersonality__getStayDistance(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -210,8 +210,8 @@ f32 func_00114380(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00114390 (was src/anon/tiny.cpp)
 namespace n00114390 {
 /*TARGET 00114390*/
-f32 func_00114390(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00114390jjjj");
-f32 func_00114390(u32 a0, u32 a1, u32 a2, u32 a3) {
+f32 kn__FriendPersonality__getAwayDistance(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z38kn__FriendPersonality__getAwayDistancejjjj");
+f32 kn__FriendPersonality__getAwayDistance(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -305,9 +305,9 @@ struct Tbl2364 {
 struct Own2364 { u8 pad[8]; Tbl2364* t; };
 /*TARGET 00114438*/
 // Finds the entry with this id in the first list (0 if none).
-Ent2364* func_00114438(Own2364* o, s32 id) asm("func_00114438");
+Ent2364* kn__FriendPersonality__getActionParam(Own2364* o, s32 id) asm("kn__FriendPersonality__getActionParam");
 // Finds the entry with this id in the first list (0 if none).
-Ent2364* func_00114438(Own2364* o, s32 id) {
+Ent2364* kn__FriendPersonality__getActionParam(Own2364* o, s32 id) {
     Ent2364* r = 0;
     Tbl2364* t = o->t;
     if (t) {
@@ -335,9 +335,9 @@ struct Tbl2364 {
 struct Own2364 { u8 pad[8]; Tbl2364* t; };
 /*TARGET 00114490*/
 // Finds the entry with this id in the second list (0 if none).
-Ent2364* func_00114490(Own2364* o, s32 id) asm("func_00114490");
+Ent2364* kn__FriendPersonality__getSpecialParam(Own2364* o, s32 id) asm("kn__FriendPersonality__getSpecialParam");
 // Finds the entry with this id in the second list (0 if none).
-Ent2364* func_00114490(Own2364* o, s32 id) {
+Ent2364* kn__FriendPersonality__getSpecialParam(Own2364* o, s32 id) {
     Ent2364* r = 0;
     Tbl2364* t = o->t;
     if (t) {
@@ -356,8 +356,8 @@ typedef struct Key1762 { s32 a; s32 b; } Key1762;
 typedef struct E1762 { s32 x; s32 a; s32 b; u8 pad[24]; } E1762;
 typedef struct T1762 { u8 pad[12]; s32 n; E1762* e; } T1762;
 /*TARGET 001144e8*/
-E1762* func_001144e8(T1762* p, Key1762 k) asm("func_001144e8");
-E1762* func_001144e8(T1762* p, Key1762 k) {
+E1762* kn__FriendPersonality__proc2Action(T1762* p, Key1762 k) asm("kn__FriendPersonality__proc2Action");
+E1762* kn__FriendPersonality__proc2Action(T1762* p, Key1762 k) {
     s32 i;
     if (p->e == 0) return 0;
     for (i = 0; i < p->n; i++) {
@@ -381,8 +381,8 @@ void func_00114550(u8* p) {
 // 00114580 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00114580 {
 /*TARGET 00114580*/
-void func_00114580(u32 a0) asm("_Z13func_00114580j");
-void func_00114580(u32 a0) {
+void kn__FriendSaveRam__FriendSaveRam(u32 a0) asm("_Z32kn__FriendSaveRam__FriendSaveRamj");
+void kn__FriendSaveRam__FriendSaveRam(u32 a0) {
     *(u8*)((u32)a0 + (s32)(0)) = (u8)0u;
     u32 i = 0u;
     do {
@@ -398,8 +398,8 @@ namespace n001145b0 {
 extern s16 D_00345d30[] asm("D_00345d30");
 s32 func_00114738(s32) asm("func_00114738");
 /*TARGET 001145b0*/
-s32 func_001145b0(s32 x) asm("func_001145b0");
-s32 func_001145b0(s32 x) {
+s32 kn__FriendSaveRam__item2index(s32 x) asm("kn__FriendSaveRam__item2index");
+s32 kn__FriendSaveRam__item2index(s32 x) {
     s32 i;
     for (i = 0; i < 7; i++)
         if (D_00345d30[i] == x) return i;

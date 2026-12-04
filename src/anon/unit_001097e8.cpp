@@ -26,8 +26,8 @@ void func_00133898(PkCtx97e8*, s32, u32, u32) asm("func_00133898");
 // between its conversion and the call arguments, else the scheduler moves the data argument one
 // packet store early: the second call gets it from its last argument written as z + 1 - n (folded
 // to 0 only after CSE, so a pseudo copy sits in that slot); the first call still uses an empty asm.
-void func_001097e8(u32 buf, u32 dbp, u32 dbw, u32 dsax, u32 dsay, u32 w, u32 h, u32 psm, u8* data) asm("func_001097e8");
-void func_001097e8(u32 buf, u32 dbp, u32 dbw, u32 dsax, u32 dsay, u32 w, u32 h, u32 psm, u8* data)
+void kn__VU1Draw__makeSendImagePacket(u32 buf, u32 dbp, u32 dbw, u32 dsax, u32 dsay, u32 w, u32 h, u32 psm, u8* data) asm("kn__VU1Draw__makeSendImagePacket");
+void kn__VU1Draw__makeSendImagePacket(u32 buf, u32 dbp, u32 dbw, u32 dsax, u32 dsay, u32 w, u32 h, u32 psm, u8* data)
 {
     PkCtx97e8 pk;
     u32 dbp2 = dbp;

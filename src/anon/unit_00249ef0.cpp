@@ -126,7 +126,7 @@ void Tz__MenuBase__SaveMode(void) asm("Tz__MenuBase__SaveMode");
 // copy_globals_3words
 u32 func_00287db0(void) asm("func_00287db0");
 u32 func_0028acc8(u32) asm("func_0028acc8");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__TRTE__CtrlTop(void) asm("Tz__TRTE__CtrlTop");
 void trte_ctrl_sel(void) asm("trte_ctrl_sel");
 extern u32 D_0035ed70 asm("D_0035ed70");
@@ -141,7 +141,7 @@ u32 Tz__TRTE__Control(void) {
     Tz__MenuBase__SaveMode();  // copy_globals_3words
     if (func_00287db0()) {
         if (!func_0028acc8(D_0035ed70) && !func_0028acc8(D_0035ed74) && !u_call4_00139d78(D_0035ed78) && !u_call4_00139d78(D_0035ed7c) && !u_call4_00139d78(D_0035ed80)) {
-            func_001039f8();
+            MENU__pauseExit();
             return 1;
         }
     } else switch (s) {

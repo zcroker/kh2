@@ -32,11 +32,11 @@ s32 func_00190140(W2043a_Hdl*);
 W2043a_Vq YS__TARGET__get_pos(W2043a_Hdl*);
 f32 YS__TARGET__get_dist(W2043a_Hdl*, W2043a_Vq*);
 void func_00190878(W2043a_Hdl*, u32, s32);
-void func_0010b620(void*, W2043a_Vq*, W2043a_Vq*);
+void kn__VecSet__set(void*, W2043a_Vq*, W2043a_Vq*);
 s32 func_001917c0(void);
 f32 func_00114370(void*);
 s32 func_0010f8d0(W2043a_Obj*);
-void func_0010df18(W2043a_Obj*);
+void kn__Friend__searchEnemy(W2043a_Obj*);
 s32 func_0010d188(W2043a_Obj*);
 extern u32 D_00341708;
 
@@ -76,17 +76,17 @@ void* func_001050d8(u32);
 void YS__ATTACK__ATTACK_2(void*, u32, u32, u32, u32, s32, s32);
 void func_00190128(void*);
 void* YS__TARGET__each(W2043b_Hdl*, void*);
-s32 func_00112d90(W2043b_Hdl*);
+s32 kn__Friend__is_active_enemy_target(W2043b_Hdl*);
 s32 func_001901c0(W2043b_Hdl*);
 s32 YS__ATTACK__is_strike(void*, W2043b_Tg*);
 s32 func_0019c410(W2043b_Tg*);
-void* func_00112f88(W2043b_Hdl*);
+void* kn__Friend__target2hitCollision(W2043b_Hdl*);
 void YS__COLLISION__set(W2043b_Res*, W2043b_Tg*, void*);
 W2043b_Ent* YS__ATTACK__strike(void*, W2043b_Tg*, u32, u32);
 void YS__DAMAGE__Free(W2043b_Ent*);
 void YS__PRIZE__Appear(W2043b_Vq*, s32);
 
-void func_00118378(W2043b_Obj* o, s32 a1);  // 0x00118378: definition moved into src/anon/unit_001182d0.cpp
+void kn__Stitch__ukulele_strike(W2043b_Obj* o, s32 a1);  // 0x00118378: definition moved into src/anon/unit_001182d0.cpp
 
 
 struct W2043c_Vq { f32 x, y, z, w; W2043c_Vq() {} W2043c_Vq(f32 a, f32 b, f32 c, f32 e) { x = a; y = b; z = c; w = e; } } __attribute__((aligned(16)));

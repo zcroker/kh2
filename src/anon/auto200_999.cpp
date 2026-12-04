@@ -4,7 +4,7 @@
 u32 dk__Ft4Base__createPacket(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_00149350(u32, u32, u32, u32);
 void func_0014b150(u32, u32, u32, u32, u32, u32, u32, u32);  // obj_init_fields_14b150
-u32 func_00135ff0(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 kn__EffectObserver__clear(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_00177dc8(...);
 u32 YS__UNIT__SetPlayer(...);  // store_global_35ed04
 u32 func_00185ed8(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -135,13 +135,13 @@ void func_002edf68(u32 a0);  // 0x002edf68: definition moved into src/anon/unit_
 
 void kn__IKAdjust__terminate(u32 a0);  // 0x0011c210: definition moved into src/anon/unit_0011c128.cpp
 
-void func_0010dee8(u32 a0, u32 *a1, u32 *a2);  // 0x0010dee8: definition moved into src/anon/unit_0010dee8.cpp
+void kn__Friend__searchEnemy_limit(u32 a0, u32 *a1, u32 *a2);  // 0x0010dee8: definition moved into src/anon/unit_0010dee8.cpp
 
-u8* func_00100430(u8* a0, u64* a1);  // 0x00100430: definition moved into src/libgcc/unwind-dw2-fde.c
+u8* fde_read_uleb128(u8* a0, u64* a1);  // 0x00100430: definition moved into src/libgcc/unwind-dw2-fde.c
 
 u8* read_uleb128(u8 *a0, u64 *a1);  // 0x00316f38: definition moved into src/libgcc/unwind-dw2.c
 
-void func_0010a800(u8 *a0, u8 *a1, u8 *a2);  // 0010a800: moved to src/anon/unit_00109c30.cpp
+void kn__VU1Draw__getFogColor(u8 *a0, u8 *a1, u8 *a2);  // 0010a800: moved to src/anon/unit_00109c30.cpp
 
 void func_0010ef28(u32 a0, u32 a1);  // 0x0010ef28: definition moved into src/anon/unit_0010dee8.cpp
 

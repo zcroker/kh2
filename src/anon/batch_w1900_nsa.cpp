@@ -37,7 +37,7 @@ s32 func_00287bc0(void);
 s32 func_0028b040(u32);
 s32 func_002570a0(s32);
 H818* func_00281180(u32, s32);
-s32 func_001145b0(s32);
+s32 kn__FriendSaveRam__item2index(s32);
 void Tz__CmEquip__SortItem(s32);
 void func_00270c70(s32);
 void func_002713c8(void);

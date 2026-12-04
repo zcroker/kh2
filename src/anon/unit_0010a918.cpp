@@ -26,8 +26,8 @@ extern u8 D_00340fd0 asm("D_00340fd0");
 extern u8 D_00341000 asm("D_00341000");
 extern u8 D_00341030 asm("D_00341030");
 extern u64 D_00340ed8[4] asm("D_00340ed8");
-void func_0010a918(s32 mode) asm("func_0010a918");
-void func_0010a918(s32 mode) {
+void kn__VU1Draw__shadowEnv(s32 mode) asm("kn__VU1Draw__shadowEnv");
+void kn__VU1Draw__shadowEnv(s32 mode) {
     u64 scis = 0;
     u64 zbuf = 0;
     u64 frame = 0;
@@ -77,8 +77,8 @@ extern u8 D_00341060[] asm("D_00341060");
 extern u8 D_00341270[] asm("D_00341270");
 extern u8 D_00341480[] asm("D_00341480");
 void kn__Vif1__addGsDirectPacket(void*, int, u32) asm("kn__Vif1__addGsDirectPacket");
-void func_0010ab08(int n) asm("func_0010ab08");
-void func_0010ab08(int n) {
+void kn__VU1Draw__shadowTextureSoft(int n) asm("kn__VU1Draw__shadowTextureSoft");
+void kn__VU1Draw__shadowTextureSoft(int n) {
     switch (n) {
     case 0: kn__Vif1__addGsDirectPacket(D_00341060, 33, 0x13000000); break;
     case 1: kn__Vif1__addGsDirectPacket(D_00341270, 33, 0x13000000); break;
@@ -167,8 +167,8 @@ u32 func_0010abb8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u
 // 0010abc8 (from src/anon/batch_w3.cpp)
 namespace n0010abc8 {
 extern u32 D_00340ea8 asm("D_00340ea8");
-u32 func_0010abc8(u32 size) asm("func_0010abc8");
-u32 func_0010abc8(u32 size) {  // bump_alloc
+u32 draw_bump_alloc(u32 size) asm("draw_bump_alloc");
+u32 draw_bump_alloc(u32 size) {  // bump_alloc
     u32 p = D_00340ea8;
     D_00340ea8 = p + ((size + 3) & ~3);
     return p;
@@ -223,7 +223,7 @@ struct Ent10abf0 {
 };
 extern u32 D_0033cc68_x13907 asm("D_0033cc68");
 extern Ent10abf0* D_0033cc70_x13908 asm("D_0033cc70");
-void* func_0010abc8(u32 size) asm("func_0010abc8");
+void* draw_bump_alloc(u32 size) asm("draw_bump_alloc");
 void func_0010abf0(void* key, Mtx10abf0* m1, BlkU10abf0* blk, Id10abf0* ids, Mtx10abf0* m2, Mtx10abf0* m3, u32* list, u32 v) asm("func_0010abf0");
 void func_0010abf0(void* key, Mtx10abf0* m1, BlkU10abf0* blk, Id10abf0* ids, Mtx10abf0* m2, Mtx10abf0* m3, u32* list, u32 v)
 {
@@ -241,14 +241,14 @@ void func_0010abf0(void* key, Mtx10abf0* m1, BlkU10abf0* blk, Id10abf0* ids, Mtx
         do n++; while (list[n] != 0);
     }
     if (n == 0) return;
-    e->list.p = (u32*)func_0010abc8(n * 4 + 4);
+    e->list.p = (u32*)draw_bump_alloc(n * 4 + 4);
     for (k = 0; k < n; k++) e->list.p[k] = list[k];
     e->list.p[k] = 0;
     n = 0;
     if (ids[0].v != -1) {
         do n++; while (ids[n].v != -1);
     }
-    e->ids.p = (Id10abf0*)func_0010abc8(n * 2 + 2);
+    e->ids.p = (Id10abf0*)draw_bump_alloc(n * 2 + 2);
     for (k = 0; k < n; k++) e->ids.p[k].v = ids[k].v;
     e->ids.p[k].v = -1;
     e->blk = blk->b;
@@ -265,8 +265,8 @@ namespace n0010ae90 {
 extern u32 D_00340ed8 asm("D_00340ed8");
 // 001070c8: moved to src/naka/libkn/camera.cpp
 
-u32 func_0010ae90(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0010ae90");
-u32 func_0010ae90(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_table_34ed8
+u32 kn__VU1Draw__getContext(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__VU1Draw__getContext");
+u32 kn__VU1Draw__getContext(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_table_34ed8
     (void)a0;
     (void)a1;
     (void)a2;

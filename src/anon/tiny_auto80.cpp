@@ -60,8 +60,8 @@ u32 kprintf_sio_putc(u32, u32, u32, u32);
 
 extern u8 D_00362cc8;
 
-u32 func_00102080(u32, u32, u32, u32);
-u32 func_00102210(u32, u32, u32, u32);
+u32 PROC__start(u32, u32, u32, u32);
+u32 GAME_MODE__getCurrent(u32, u32, u32, u32);
 u32 func_00102448(u32, u32, u32, u32);
 u32 func_001024a8(u32, u32, u32, u32);
 u32 TASK_MANAGER__allocTask(u32, u32, u32, u32);
@@ -101,25 +101,25 @@ void kn__pushCameraNumber(u32, u32, u32, u32);  // swap_global_word
 u32 kn__getCamera(u32, u32, u32, u32);  // buffer_get_by_index
 u32 kn__Camera__getReference(u32, u32, u32, u32);  // vec_copy_at96_if_diff
 u32 func_00108398(u32, u32, u32, u32);  // clear_quads_set_flags
-u32 func_00108698(u32, u32, u32, u32);
+u32 kn__DrawParam__DrawParam(u32, u32, u32, u32);
 u32 draw_buffers_alloc(u32, u32, u32, u32);
 u32 draw_buffers_free(u32, u32, u32, u32);
-u32 func_0010c7b0(u32, u32, u32, u32);
+u32 kn__Friend__getEffectObserver(u32, u32, u32, u32);
 u32 func_0010c7e8(u32, u32, u32, u32);
-u32 func_00112730(u32, u32, u32, u32);
+u32 kn__Friend__setFlag(u32, u32, u32, u32);
 u32 kn__Friend__getFlag(u32, u32, u32, u32);  // get_field2940
 u32 func_00112ab8(u32, u32, u32, u32);
 void kn__FriendPersonality__FriendPersonality_base(u32, u32, u32, u32);
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32);
-u32 func_00114438(u32, u32, u32, u32);
-u32 func_00117808(u32, u32, u32, u32);
+u32 kn__FriendPersonality__getActionParam(u32, u32, u32, u32);
+u32 kn__Stitch__set_screen_position(u32, u32, u32, u32);
 u32 func_00117aa8(u32, u32, u32, u32);
-u32 func_00118d10(u32, u32, u32, u32);
+u32 kn__Stitch__move_request(u32, u32, u32, u32);
 u32 kn__Stitch__shotEffect(u32, u32, u32, u32);
 u32 kn__Genie__changeForm(u32, u32, u32, u32);
 u32 func_00119f48(u32, u32, u32, u32);
 u32 func_0011a408(u32, u32, u32, u32);
-u32 func_0011a918(u32, u32, u32, u32);
+u32 kn__ChickenLittle__set_shoot_target(u32, u32, u32, u32);
 u32 func_0011c3b0(u32, u32, u32, u32);
 u32 func_0011cdf0(u32, u32, u32, u32);
 void func_0011d440(u32, u32, u32, u32);
@@ -147,13 +147,13 @@ u32 kn__Vif1__openGsRegisterPacket(u32, u32, u32, u32);
 u32 kn__Vif1__setGsRegisterPacket(u32, u32, u32, u32);
 u32 kn__Vif1__closeGsRegisterPacket(u32, u32, u32, u32);
 u32 func_00134730(u32, u32, u32, u32);
-u32 func_00135900(u32, u32, u32, u32);
+u32 kn__ObjObserver__ObjObserver(u32, u32, u32, u32);
 u32 func_00135aa0(u32, u32, u32, u32);
-u32 func_00135ad0(u32, u32, u32, u32);
-u32 func_00135cc8(u32, u32, u32, u32);
-u32 func_00135e50(u32, u32, u32, u32);
-u32 func_00135ff0(u32, u32, u32, u32);
-u32 func_00136158(u32, u32, u32, u32);
+u32 kn__ObjObserver__update(u32, u32, u32, u32);
+u32 kn__ObjObserver__replaceEntry(u32, u32, u32, u32);
+u32 kn__EffectObserver__EffectObserver(u32, u32, u32, u32);
+u32 kn__EffectObserver__clear(u32, u32, u32, u32);
+u32 kn__EffectObserver__addEntry(u32, u32, u32, u32);
 void func_001369d0(u32, u32, u32, u32);
 void func_001369f0(u32, u32, u32, u32);
 u32 dk__BGSE__terminate(u32, u32, u32, u32);

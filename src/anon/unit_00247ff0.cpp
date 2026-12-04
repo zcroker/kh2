@@ -302,7 +302,7 @@ void Tz__MenuBase__SaveMode(void) asm("Tz__MenuBase__SaveMode");
 s32 func_00287db0(void) asm("func_00287db0");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 s32 func_00139d78(void*) asm("func_00139d78");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 void mumi_ctrl_sel(void) asm("mumi_ctrl_sel");
 void Tz__MUMI__CtrlTop(void) asm("Tz__MUMI__CtrlTop");
 extern void* D_0035ed4c asm("D_0035ed4c");
@@ -319,7 +319,7 @@ s32 Tz__MUMI__Control(void)
     if (func_00287db0()) {
         if (func_0028acc8(D_0035ed4c) || func_0028acc8(D_0035ed50) || func_00139d78(D_0035ed54)
             || func_00139d78(D_0035ed58) || func_00139d78(D_0035ed5c)) return 0;
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     }
     switch (m) {

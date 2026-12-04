@@ -4,25 +4,25 @@ struct EhFde { u32 length; s32 CIE_delta; u32 pc_begin[1]; };
 struct EhFdeVec { void* orig; u32 count; EhFde* array[1]; };
 struct EhAccu { EhFdeVec* linear; };
 struct EhObj { u32 pc_begin; u32 tbase; u32 dbase; u32 u; union { struct { unsigned long sorted:1; unsigned long from_array:1; unsigned long mixed_encoding:1; unsigned long encoding:8; unsigned long count:21; } b; u32 i; } s; EhObj* next; };
-u32 func_00100920(u8, EhObj*);  // classify_subtype
-s32 func_001009a0(u8*);
-u8* func_001004c0(u8, u32, u32*, u32*);
-u32 func_001003c8(u8);  // classify_arg_masked3
+u32 base_from_object(u8, EhObj*);  // classify_subtype
+s32 get_cie_encoding(u8*);
+u8* fde_read_encoded_value_with_base(u8, u32, u32*, u32*);
+u32 fde_size_of_encoded_value(u8);  // classify_arg_masked3
 // add_fdes: insert every live FDE of an object into the accumulator.
-void func_00101050(EhObj* ob, EhAccu* accu, EhFde* this_fde);  // 0x00101050: definition moved into src/libgcc/unwind-dw2-fde.c
+void add_fdes(EhObj* ob, EhAccu* accu, EhFde* this_fde);  // 0x00101050: definition moved into src/libgcc/unwind-dw2-fde.c
 struct EhObj2 { u32 pc_begin; u32 tbase; u32 dbase; u32 u; union { struct { unsigned long sorted:1; unsigned long from_array:1; unsigned long mixed_encoding:1; unsigned long encoding:8; unsigned long count:21; } b; u32 i; } s; EhObj* next; };
 struct EhBases { u32 tbase; u32 dbase; u32 func; };
-EhFde* func_00101388(EhObj*, void*);
+EhFde* search_object(EhObj*, void*);
 s32 DIntr(void);
 void EIntr(void);  // ee_intr_get_enable
 extern s32 D_0037aa2c;
 extern EhObj* D_0037aa30;
 extern EhObj* D_0037aa34;
 // _Unwind_Find_FDE: find the FDE covering pc, classifying unseen objects on the way.
-EhFde* func_00101698(void* pc, EhBases* bases);  // 0x00101698: definition moved into src/libgcc/unwind-dw2-fde.c
+EhFde* _Unwind_Find_FDE(void* pc, EhBases* bases);  // 0x00101698: definition moved into src/libgcc/unwind-dw2-fde.c
 
 
-void func_00103ea0(s32);  // set_hook_ptr
+void MENU__SetPauseExitCallBack(s32);  // set_hook_ptr
 void func_0014c9d8(s32);
 void func_0014df88(void);
 void func_0014e0d8(void);
@@ -34,7 +34,7 @@ s32 TITLE__GetAllocator(void);
 void func_0023fb00(s32);
 void MENU__ClearMapJump(void);  // clear_hook_ptr
 void func_00103e78(void);
-void func_00102080(void*);
+void PROC__start(void*);
 void pad_lock_all(void);
 void func_001024a8(void*);
 extern s32 D_0032ba24;

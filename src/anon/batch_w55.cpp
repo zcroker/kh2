@@ -143,7 +143,7 @@ extern void* D_0035ee08;
 extern void* D_0035ee10;
 void func_0024eb50(void);
 void func_0024f2d0(void);
-void func_001039f8(void);
+void MENU__pauseExit(void);
 u32 Tz__CmComm__GetItemIcon(u32, u8);
 void func_002595b8(u32, u32, u8);
 s32 func_00287bc0(void);
@@ -171,7 +171,7 @@ void func_002edf28(u8*);  // obj_ctor_3637e0
 void func_001ad330(u8*, s32);
 extern u8 D_00363828[];
 u32 func_0010c7e8(u32);
-void func_0011a900(Q16*, u32);
+void kn__ChickenLittle__get_shoot_target(Q16*, u32);
 extern Q16 D_01e2c0c0;
 s32 strcmp(const char*, const char*);  // strcmp
 extern char D_00377cf8[];

@@ -200,7 +200,7 @@ extern void* D_0035ee08 asm("D_0035ee08");
 extern void* D_0035ee10 asm("D_0035ee10");
 void func_0024eb50(void) asm("func_0024eb50");
 void func_0024f2d0(void) asm("func_0024f2d0");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 s32 Select_isCreated(u8*) asm("_ZN2Tz6Select9isCreatedEz");
 /*TARGET 0024ebc0*/
 // 0x001eeb90: definition moved into src/anon/unit_001ec098.cpp
@@ -214,7 +214,7 @@ s32 Tz__TTMY__Control(void) {
         if (!Select_isCreated(D_0035ee04) && !func_00139d78(D_0035ee08) && !func_00139d78(D_0035ee10)) {
             func_0024eb50();
             func_0024f2d0();
-            func_001039f8();
+            MENU__pauseExit();
             return 1;
         }
         return 0;

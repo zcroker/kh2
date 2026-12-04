@@ -56,11 +56,11 @@ extern s32 D_00341708 asm("D_00341708");
 s32 W1648_is_exist(W1648Tgt*) asm("_ZNK2YS6TARGET8is_existEv");
 s32 W1648_can_attack(W1648Tgt*) asm("_ZNK2YS6TARGET10can_attackEv");
 s32 YS__TARGET__each(W1648Tgt*, s32) asm("YS__TARGET__each");
-s32 func_00112d90(W1648Tgt*) asm("func_00112d90");
+s32 kn__Friend__is_active_enemy_target(W1648Tgt*) asm("kn__Friend__is_active_enemy_target");
 void YS__COLLISION__set(W1648Hit*, W1648Obj*, s32) asm("YS__COLLISION__set");
 W1648QW* YS__OBJ__get_pos(W1648Act*) asm("YS__OBJ__get_pos");
 s32 func_00119f48(u32) asm("func_00119f48");
-void func_0010da40(W1648Act*, W1648Tgt*, W1648Tgt*) asm("func_0010da40");
+void kn__Friend__searchEnemy_playerTarget(W1648Act*, W1648Tgt*, W1648Tgt*) asm("kn__Friend__searchEnemy_playerTarget");
 static inline bool W1648_valid(W1648Tgt* t) { return W1648_is_exist(t) && t->a != 0; }
 void kn__Friend__searchEnemy_peterpan(W1648Act* self, W1648Tgt* src, W1648Tgt* out) asm("kn__Friend__searchEnemy_peterpan");
 void kn__Friend__searchEnemy_peterpan(W1648Act* self, W1648Tgt* src, W1648Tgt* out) {
@@ -71,7 +71,7 @@ void kn__Friend__searchEnemy_peterpan(W1648Act* self, W1648Tgt* src, W1648Tgt* o
     f32 best = 0.0f;
     s32 k = 0;
     while ((k = YS__TARGET__each(&it, k)) != 0) {
-        if (!func_00112d90(&it)) continue;
+        if (!kn__Friend__is_active_enemy_target(&it)) continue;
         if (!W1648_can_attack(&it)) continue;
         W1648Obj* o = (W1648Obj*)it.a;
         if (o->kind == 0) continue;
@@ -88,7 +88,7 @@ void kn__Friend__searchEnemy_peterpan(W1648Act* self, W1648Tgt* src, W1648Tgt* o
         if (best == 0.0f || len < best) { best = len; cur = it; }
     }
     if (!W1648_valid(&cur)) {
-        if (func_00119f48(self->b7c)) func_0010da40(self, src, &cur);
+        if (func_00119f48(self->b7c)) kn__Friend__searchEnemy_playerTarget(self, src, &cur);
     }
     if (!W1648_valid(&cur)) cur = *src;
     if (W1648_valid(&cur)) *out = cur;

@@ -16,7 +16,7 @@ s32 func_00112c48(void);
 f32 func_00112c28(void);
 f32 func_00112c38(void);
 s32 func_00111e38(s32);
-void func_0011ac10(s32);
+void kn__ChickenLittle__update_lockon(s32);
 u8* kn__getCamera(s32);  // buffer_get_by_index
 void func_0016aef0(s32, f32*);
 void dk__Sprite3D__setPos(void*, Vq);  // vec_copy_at416_if_diff
@@ -32,7 +32,7 @@ extern u8 D_0034881f;
 /* wrap a signed index into [0, n) and fetch that slot */
 // 00135d00: moved to src/naka/libkn/obj_observer.cpp
 
-void func_0011b038(s32 a);  // 0x0011b038: definition moved into src/anon/unit_0011a660.cpp
+void kn__ChickenLittle__exec_fps(s32 a);  // 0x0011b038: definition moved into src/anon/unit_0011a660.cpp
 
 void dk__LockOn__setPos(u8* o, Vq* v);  // 0x0013e3b0: definition moved into src/anon/unit_0013dfb8.cpp
 

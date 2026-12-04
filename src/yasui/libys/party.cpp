@@ -1619,7 +1619,7 @@ extern W1669Pair D_01e2c080 asm("D_01e2c080");
 extern W1669Tri D_004574b8 asm("D_004574b8");
 void func_001a1460(u32) asm("_ZN2YS5SHEET6reloadEv");
 void func_001bc688(void*) asm("_ZN2YS12COMMAND_SLOT5clearEv");
-f32 func_001065a8(f32, f32) asm("_Z13func_001065a8jjjjjjjj");
+f32 kn__vrandf_range(f32, f32) asm("_Z16kn__vrandf_rangejjjjjjjj");
 void wtarget_002ce910(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_002ce910jjjj");
 void wtarget_002e7610(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_002e7610jjjj");
 void wtarget_002ee540(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_002ee540jjjj");

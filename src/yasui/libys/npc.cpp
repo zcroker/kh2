@@ -461,7 +461,7 @@ s32 func_001c0cd8(W1646Npc*) asm("func_001c0cd8");
 void func_0018c570(W1646Act*) asm("func_0018c570");
 s32 func_0018bd50(W1646Npc*, s32) asm("func_0018bd50");
 void func_0018c438(W1646Act*) asm("func_0018c438");
-f32 w1646_angle(f32, f32) asm("_Z13func_001065a8jjjjjjjj");
+f32 w1646_angle(f32, f32) asm("_Z16kn__vrandf_rangejjjjjjjj");
 W1646Npc* func_0018b8e0(W1646Npc*, s32*) asm("func_0018b8e0");
 void YS__OBJ__get_dir(W1646Vec*, W1646Npc*) asm("YS__OBJ__get_dir");
 void func_0018bb70(W1646Npc*, s32, W1646Npc*, u8, f32) asm("func_0018bb70");
@@ -1116,19 +1116,19 @@ struct E318c { u8 b0, b1, b2, b3; union { f32 x; s32 ix; }; f32 y, z; };
 struct H318 { u16 h0, h2; };
 struct O318 { u8 pad[108]; H318* h; };
 struct R318c { s32 a; s32 b; s32 c; s32 d; Q318 q; O318* obj; u8 b36; u8 pad[3]; f32 f40; f32 f44; u8 pad2[32]; f32 f80; };
-u32 func_001064a8(int) asm("func_001064a8");
+u32 kn__vrand(int) asm("kn__vrand");
 void func_0018c438(R318c*) asm("func_0018c438");
 int func_0018c528(int) asm("func_0018c528");
 int YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
-f32 func_00106558(f32) asm("func_00106558");
+f32 kn__vrandf(f32) asm("kn__vrandf");
 f32 func_001db510(O318*, Q318) asm("func_001db510");
-f32 func_001065a8(f32, f32) asm("func_001065a8");
+f32 kn__vrandf_range(f32, f32) asm("kn__vrandf_range");
 int YS__NPC__RTN_ACTION__lot(R318c* o, Q318* v, int n, E318c* tab, O318* obj, f32 fa, f32 fb) asm("YS__NPC__RTN_ACTION__lot");
 int YS__NPC__RTN_ACTION__lot(R318c* o, Q318* v, int n, E318c* tab, O318* obj, f32 fa, f32 fb) {
     E318c* sel = 0;
     int acc = 0;
     E318c* sp5 = 0;
-    int r = (int)func_001064a8(100);                        
+    int r = (int)kn__vrand(100);                        
     for (int i = 0; i < n; i++) {
         if (tab[i].b0 == obj->h->h2) {
             if (tab[i].b1 == 3) sp5 = &tab[i];
@@ -1161,11 +1161,11 @@ int YS__NPC__RTN_ACTION__lot(R318c* o, Q318* v, int n, E318c* tab, O318* obj, f3
         o->b = 0;
     }
     o->b36 = 0;
-    if (sp5 && func_001064a8(100) < sp5->b2) o->b36 = 1;
+    if (sp5 && kn__vrand(100) < sp5->b2) o->b36 = 1;
     o->obj = obj;
-    o->f40 = func_00106558(1.0f);
+    o->f40 = kn__vrandf(1.0f);
     o->f44 = func_001db510(o->obj, *v);
-    o->f80 = func_001065a8(fa, fb);
+    o->f80 = kn__vrandf_range(fa, fb);
     return 1;
     }
     return 0;

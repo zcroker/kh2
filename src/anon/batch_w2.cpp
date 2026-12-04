@@ -76,7 +76,7 @@ void func_0023edb0(void*);
 void func_00100338(void);  // 0x00100338: definition moved into src/anon/unit_001002b0.cpp
 
 // Set the current RGB colour.
-void func_0010a7d8(u8 r, u8 g, u8 b);  // 0010a7d8: moved to src/anon/unit_00109c30.cpp
+void kn__VU1Draw__setFogColor(u8 r, u8 g, u8 b);  // 0010a7d8: moved to src/anon/unit_00109c30.cpp
 
 // 00134db0: moved to src/anon/unit_00134668.cpp
 

@@ -50,17 +50,17 @@ struct Cam10ff08 {
 };
 extern s8 D_003a9618;
 extern Cand10ff08 D_003a9620[32];
-s32 func_0010fb10(Cam10ff08*);
+s32 kn__Friend__emergencyAction(Cam10ff08*);
 s32 func_0010f8d0(Cam10ff08*);
-s32 func_001137e0(Who10ff08*);
+s32 kn__FriendPersonality__getActionTblSize(Who10ff08*);
 Ent10ff08* kn__FriendPersonality__getActionTable(Who10ff08*);
 s32 YS__SHEET__is_mpdrive(Other10ff08*);
 s32 func_0010f648(s32);
 s32 func_0010f600(Cam10ff08*);
-f32 func_0010f660(void);
-f32 func_001142b0(Who10ff08*);
-s32 func_001137f0(Who10ff08*);
-Pt10ff08* func_00113808(Who10ff08*, s32);
+f32 kn__Friend__getFRand(void);
+f32 kn__FriendPersonality__getHopRatio(Who10ff08*);
+s32 kn__FriendPersonality__getHopParamNum(Who10ff08*);
+Pt10ff08* kn__FriendPersonality__getHopParam(Who10ff08*, s32);
 void func_0010c9f8(Cam10ff08*, f32, f32, f32, f32, f32);
 void func_0010ef28(Cam10ff08*, Ent10ff08*);
 void func_0010eed8(Cam10ff08*, Ent10ff08*, s32);
@@ -68,7 +68,7 @@ void func_00110630(Cam10ff08*);
 Ent10ff08* func_0010fea0(Cam10ff08*);
 u8* func_00112570(Cam10ff08*);
 void YS__OBJ__set_wish_dir(Cam10ff08*, V10ff08*);
-// func_0010ff08: camera target choice. Collects candidate entities whose pick callback accepts them
+// kn__Friend__battleAction: camera target choice. Collects candidate entities whose pick callback accepts them
 // (pass 0 skips kind 2 and entities refused by YS__SHEET__is_mpdrive, pass 1 takes only kind 2), then picks one at random.
-void func_0010ff08(Cam10ff08* c);  // 0x0010ff08: definition moved into src/anon/unit_0010fea0.cpp
+void kn__Friend__battleAction(Cam10ff08* c);  // 0x0010ff08: definition moved into src/anon/unit_0010fea0.cpp
 }

@@ -33,7 +33,7 @@ static inline __attribute__((always_inline)) s32 tableSize(u8* p) {
 s32 kn__ModelSKL__getDMATagBufferSize(void* a0);  // 0x001208f8: definition moved into src/anon/unit_00120520.cpp
 
 struct PadState { s32 a; s32 b; s32 c; u32 f; };
-void func_00136b78(s32, s32);
+void bgm_slot_set_volume(s32, s32);
 s32 ssl_bgm_play_pending_count(s32);
 void SOUND__bgmFadeOut(s32, s32);
 s32 func_002bd250();

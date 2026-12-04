@@ -10,7 +10,7 @@ extern "C" {
 // 00107478: moved to src/naka/libkn/camera.cpp
 
 // Copy the quadword at src+0x40 to dst; returns dst.
-void* func_0011a900(void* dst, u8* src);  // 0x0011a900: definition moved into src/anon/unit_0011a660.cpp
+void* kn__ChickenLittle__get_shoot_target(void* dst, u8* src);  // 0x0011a900: definition moved into src/anon/unit_0011a660.cpp
 
 // Call the object's first virtual function.
 typedef void (*VFn)(void*);

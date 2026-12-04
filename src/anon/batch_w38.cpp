@@ -41,7 +41,7 @@ struct Obj287f30 {
     static void operator delete(void* p) { func_00106420(p); }
 };
 
-void func_001064a8(void*) asm("_Z13func_001064a8Pv");  // int_to_float_scaled
+void kn__vrand(void*) asm("_Z9kn__vrandPv");  // int_to_float_scaled
 
 extern "C" {
 
@@ -233,7 +233,7 @@ struct Ring2cb828 { u32 f0; s32 head; s32 cnt; s32 cap; u8 pad[112]; Ent2cb828* 
 Ent2cb828* func_002cb828(Ring2cb828* r, Q128* src);  // 0x002cb828: definition moved into src/taito/path.cpp
 
 void kn__Friend__followPlayer(u8*);
-Q128* func_0010fa28(u8*);  // ptr_add3072
+Q128* kn__Friend__getMovement(u8*);  // ptr_add3072
 Q128* kn__Friend__getInertia(u8*);
 // 002f0af0: moved to src/naka/libkn/trapfunctions.cpp
 

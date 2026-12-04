@@ -29,7 +29,7 @@ void kn__Vif1__closeGsRegisterPacket(u32);
 void wtarget_0022d2e0(u32 a, u32 b, u32, u32) asm("_Z16wtarget_0022d2e0jjjj");
 void wtarget_0022d2e0(u32 a, u32 b, u32, u32);  // 0022d2e0: moved to src/sasa/event_layout.cpp (linked unit)
 
-s32 func_00119f08(u8* p);  // 0x00119f08: definition moved into src/anon/unit_00119bf8.cpp
+s32 kn__Genie__getLimitCommand(u8* p);  // 0x00119f08: definition moved into src/anon/unit_00119bf8.cpp
 
 // 00188490: moved to src/anon/unit_00185d10.cpp
 void func_00188490(s32 a, s32 b, f32 c);

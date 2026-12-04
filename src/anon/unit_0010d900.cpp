@@ -20,10 +20,10 @@ extern "C" float fabsf(float);
 
 // 0010d900 (was src/anon/tiny.cpp)
 namespace n0010d900 {
-void func_0010d2b8(void*) asm("_Z13func_0010d2b8Pv");
+void kn__Friend__searchEnemy_free(void*) asm("_Z28kn__Friend__searchEnemy_freePv");
 /*TARGET 0010d900*/
-void func_0010d900(BD_VALUE* bd) asm("_Z13func_0010d900P8BD_VALUE");
-void func_0010d900(BD_VALUE* bd) { func_0010d2b8(bd); }
+void kn__Friend__searchEnemy_lockon(BD_VALUE* bd) asm("_Z30kn__Friend__searchEnemy_lockonP8BD_VALUE");
+void kn__Friend__searchEnemy_lockon(BD_VALUE* bd) { kn__Friend__searchEnemy_free(bd); }
 }  // namespace n0010d900
 
 // 0010d918 (was src/anon/batch_w3680.cpp)
@@ -40,10 +40,10 @@ extern s32 D_003417a8 asm("D_003417a8");
 void func_00190878(Tgt*, u32, s32) asm("func_00190878");
 s32 YS__TARGET__each(Tgt*, s32) asm("YS__TARGET__each");
 s32 func_001901c0(Tgt*) asm("func_001901c0");
-s32 func_00112d28(u32) asm("func_00112d28");
+s32 kn__Friend__is_active_enemy_obj(u32) asm("kn__Friend__is_active_enemy_obj");
 /*TARGET 0010d918*/
-void func_0010d918(s32 a0, s32 a1, Tgt* out) asm("func_0010d918");
-void func_0010d918(s32 a0, s32 a1, Tgt* out) {
+void kn__Friend__searchEnemy_playerAttacker(s32 a0, s32 a1, Tgt* out) asm("kn__Friend__searchEnemy_playerAttacker");
+void kn__Friend__searchEnemy_playerAttacker(s32 a0, s32 a1, Tgt* out) {
     s32 i;
     for (i = D_003417a8 - 1; i >= 0; i--) {
         Hit hit;
@@ -54,7 +54,7 @@ void func_0010d918(s32 a0, s32 a1, Tgt* out) {
         while ((k = YS__TARGET__each(&it, k)) != 0) {
             if (it.a != D_00341788[i]) break;
             if (!func_001901c0(&it)) continue;
-            if (!func_00112d28(D_00341788[i])) continue;
+            if (!kn__Friend__is_active_enemy_obj(D_00341788[i])) continue;
             *out = it;
             break;
         }
@@ -87,8 +87,8 @@ static inline f32 vlen10da40(const Vec10da40* a) {
 }
 static inline bool valid10da40(Hnd10da40* h) { return func_00190140(h) && h->id != 0; }
 /*TARGET 0010da40*/
-void func_0010da40(void* self, s32 unused, Hnd10da40* out) asm("func_0010da40");
-void func_0010da40(void* self, s32 unused, Hnd10da40* out) {
+void kn__Friend__searchEnemy_playerTarget(void* self, s32 unused, Hnd10da40* out) asm("kn__Friend__searchEnemy_playerTarget");
+void kn__Friend__searchEnemy_playerTarget(void* self, s32 unused, Hnd10da40* out) {
     if (D_003417c4 == 0) return;
     if (valid10da40(&D_003417b0) && D_003417b0.id == D_003417c4) {
         *out = D_003417b0;
@@ -124,7 +124,7 @@ struct Kind { u8 pad[8]; u32 flags; };
 struct Obj { u8 pad[12]; Kind* kind; };
 void tgt_ctor(Tgt*) asm("_ZN2YS6TARGETC1Ev");
 u32 YS__TARGET__each(Tgt*, u32) asm("YS__TARGET__each");
-s32 func_00112d90(Tgt*) asm("func_00112d90");
+s32 kn__Friend__is_active_enemy_target(Tgt*) asm("kn__Friend__is_active_enemy_target");
 s32 can_attack(Tgt*) asm("_ZNK2YS6TARGET10can_attackEv");
 s32 YS__BTLOBJ__is_damage_motion(u32) asm("_Z28YS__BTLOBJ__is_damage_motionjjjj");
 s32 YS__BTLOBJ__is_reflect_motion(u32) asm("YS__BTLOBJ__is_reflect_motion");
@@ -141,7 +141,7 @@ void func_0010dc08(u8* self, u32, Tgt* out)
     ti.f12 = 0;
     tgt_ctor(&t);
     while ((cur = YS__TARGET__each(&t, cur)) != 0) {
-        if (!func_00112d90(&t)) continue;
+        if (!kn__Friend__is_active_enemy_target(&t)) continue;
         if (!can_attack(&t)) continue;
         u32 o = t.obj;
         if (!YS__BTLOBJ__is_damage_motion(o) && !YS__BTLOBJ__is_reflect_motion(o)) continue;
@@ -167,7 +167,7 @@ void func_0010dd80(u8* self, u32, Tgt* out)
     ti.f12 = 0;
     tgt_ctor(&t);
     while ((cur = YS__TARGET__each(&t, cur)) != 0) {
-        if (!func_00112d90(&t)) continue;
+        if (!kn__Friend__is_active_enemy_target(&t)) continue;
         if (!can_attack(&t)) continue;
         Obj* o = (Obj*)t.obj;
         if (!o->kind) continue;

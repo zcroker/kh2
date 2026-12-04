@@ -225,7 +225,7 @@ extern u8 D_003476f0[] asm("D_003476f0");
 extern u8 D_00347588[] asm("D_00347588");
 void kn__FriendPersonality__FriendPersonality_base(Obj*) asm("kn__FriendPersonality__FriendPersonality_base");
 void func_0031a060(void*) asm("func_0031a060");
-FU* func_00114490(Obj*, s32) asm("func_00114490");
+FU* kn__FriendPersonality__getSpecialParam(Obj*, s32) asm("kn__FriendPersonality__getSpecialParam");
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
 void func_00117910(Obj*, s32) asm("func_00117910");
 /*TARGET 00117b38*/
@@ -239,7 +239,7 @@ void func_00117b38(Obj* o)
     func_0031a060(o->sub32);
     o->f12 = 7;
     o->f16 = D_00347588;
-    o->f20 = func_00114490(o, 128);
+    o->f20 = kn__FriendPersonality__getSpecialParam(o, 128);
     o->f1584 = 0;
     o->f1648 = 0;
     o->f1652 = o->f20[1].f;
@@ -264,21 +264,21 @@ namespace n00117c28 {
 union FU { f32 f; s32 i; };
 void kn__FriendPersonality__FriendPersonality_base(void*) asm("kn__FriendPersonality__FriendPersonality_base");
 void func_0031a060(void*) asm("func_0031a060");
-void* func_00114490(void*, s32) asm("func_00114490");
+void* kn__FriendPersonality__getSpecialParam(void*, s32) asm("kn__FriendPersonality__getSpecialParam");
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
 void func_00117910(void*, s32) asm("func_00117910");
 // entry64_clear_fields
 extern u8 D_003476f0[] asm("D_003476f0");
 extern u8 D_00347588 asm("D_00347588");
 /*TARGET 00117c28*/
-void func_00117c28(u8* p) asm("func_00117c28");
-void func_00117c28(u8* p) {
+void kn__Stitch__Stitch(u8* p) asm("kn__Stitch__Stitch");
+void kn__Stitch__Stitch(u8* p) {
     kn__FriendPersonality__FriendPersonality_base(p);
     *(u32*)p = (u32)D_003476f0;
     func_0031a060(p + 32);
     *(s32*)(p + 12) = 7;
     *(void**)(p + 16) = &D_00347588;
-    FU* v = (FU*)func_00114490(p, 128);
+    FU* v = (FU*)kn__FriendPersonality__getSpecialParam(p, 128);
     *(FU**)(p + 20) = v;
     ((FU*)(p + 1584))->i = 0;
     ((FU*)(p + 1648))->i = 0;
@@ -354,9 +354,9 @@ void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_ba
 extern u8 D_003476f0[] asm("D_003476f0");
 /*TARGET 00117dd8*/
 // destructor body: release the 24 slots, then the base part
-void func_00117dd8(Obj117* o) asm("func_00117dd8");
+void kn__Stitch__dtor(Obj117* o) asm("kn__Stitch__dtor");
 // destructor body: release the 24 slots, then the base part
-void func_00117dd8(Obj117* o) {
+void kn__Stitch__dtor(Obj117* o) {
     NoTail g;
     s32 i;
     o->vtbl = D_003476f0;
@@ -385,8 +385,8 @@ void func_0018f028(void*) asm("func_0018f028");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
 /*TARGET 00117e98*/
-void func_00117e98(u8* p) asm("func_00117e98");
-void func_00117e98(u8* p) {
+void kn__Stitch__dtor_2(u8* p) asm("kn__Stitch__dtor_2");
+void kn__Stitch__dtor_2(u8* p) {
     *(u32*)p = (u32)D_003476f0;
     s32 i = 0;
     do {
@@ -460,10 +460,10 @@ extern f32 D_00349e18 asm("D_00349e18");
 void func_00190878(Tgt117f60*, s32, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 s32 func_001b58a8(void) asm("_ZN2YS5LIMIT6IsExecEv");
 s32 func_0010ef48(Model117f60*) asm("func_0010ef48");
-s32 func_0010f8c0(Model117f60*) asm("func_0010f8c0");
-f32 func_0010f8a8(Model117f60*) asm("func_0010f8a8");
-void func_0010f880(Model117f60*, f32, f32) asm("func_0010f880");
-s32 func_0010f9e0(Model117f60*, s32) asm("func_0010f9e0");
+s32 kn__Friend__isContinueAction(Model117f60*) asm("kn__Friend__isContinueAction");
+f32 kn__Friend__getActionTimer(Model117f60*) asm("kn__Friend__getActionTimer");
+void kn__Friend__setActionTimer(Model117f60*, f32, f32) asm("kn__Friend__setActionTimer");
+s32 kn__Friend__isSameAction(Model117f60*, s32) asm("kn__Friend__isSameAction");
 s32 func_001917c0(void) asm("_ZN2YS6STATUS12IsBattleModeEv");
 f32 func_0017ce10(f32) asm("_ZN2YS4MATH9FixRadianEf");
 f32 func_002f8870(f32) asm("fabsf");
@@ -483,11 +483,11 @@ s32 func_00117f60(Who117f60* w, void* e, Tgt117f60* t, s32* score, u8 check)
         if (func_001b58a8()) return 0;
         if (w->model->f268 & 0x800) return 0;
         if (func_0010ef48(w->model)) return 0;
-        if (!func_0010f8c0(w->model)) return 1;
-        if (func_0010f8a8(w->model) <= 0.0f) return 0;
+        if (!kn__Friend__isContinueAction(w->model)) return 1;
+        if (kn__Friend__getActionTimer(w->model) <= 0.0f) return 0;
         return 1;
     }
-    if (!func_0010f8c0(w->model)) {
+    if (!kn__Friend__isContinueAction(w->model)) {
         f32 x = w->cam->x;
         f32 y = w->cam->y;
         if (func_001917c0()) {
@@ -498,7 +498,7 @@ s32 func_00117f60(Who117f60* w, void* e, Tgt117f60* t, s32* score, u8 check)
             x *= 0.3f;
             y *= 0.3f;
         }
-        func_0010f880(w->model, x, y);
+        kn__Friend__setActionTimer(w->model, x, y);
     }
     func_0017f540((u8*)w->model + 320, 0, 4.0f, 0.0f);
     w->dir.zero();
@@ -516,14 +516,14 @@ s32 func_00118108(Who117f60* w, s32 a1, Tgt117f60* t, s32* score, u8 check)
         if (func_001b58a8()) return 0;
         if (w->model->f268 & 0x800) return 0;
         if (func_0010ef48(w->model)) return 0;
-        if (func_0010f8c0(w->model)) {
+        if (kn__Friend__isContinueAction(w->model)) {
             if (func_00116d08(w)) goto no;
-        } else if (func_0010f9e0(w->model, a1)) goto no;
+        } else if (kn__Friend__isSameAction(w->model, a1)) goto no;
         return 1;
     no:
         return 0;
     }
-    if (!func_0010f8c0(w->model)) {
+    if (!kn__Friend__isContinueAction(w->model)) {
         kn__Stitch__calc_move_target(w, -1);
         func_0017f540((u8*)w->model + 320, 161, 4.0f, 0.0f);
     }

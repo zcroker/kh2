@@ -1104,7 +1104,7 @@ namespace n00259c60 {
 extern s32 D_0035f650 asm("D_0035f650");
 extern s32 D_0035f664 asm("D_0035f664");
 extern s32 D_0035f670 asm("D_0035f670");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 s32 func_00139d78(s32) asm("func_00139d78");
 s32 func_00233e60(void) asm("func_00233e60");
 void YI__MCARD__Sync(s32) asm("YI__MCARD__Sync");
@@ -1147,7 +1147,7 @@ s32 Tz__CmSave__Control(void) {
         if (func_00139d78(D_0035f664) || func_002b55e0() || func_0028acc8(D_0035f650)) return 0;
         func_002b5af0();
         func_0025d4e8();
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     } else {
         if (func_00290580(D_0035f670)) func_00290420(D_0035f670);

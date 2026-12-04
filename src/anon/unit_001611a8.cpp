@@ -110,7 +110,7 @@ struct W1578Task { u8 pad[0x30]; s32 fn; };
 typedef void (*W1578TaskFn)(W1578Task*);
 W1578Mode* W1578_getFieldMode(void) asm("_Z12getFieldModev");
 W1578Mode* W1578_getGumiBattleMode(void) asm("_Z17getGumiBattleModev");
-void func_00102180(W1578Mode**) asm("func_00102180");
+void GAME_MODE__getExecMode(W1578Mode**) asm("GAME_MODE__getExecMode");
 void func_00161228(void) asm("func_00161228");
 W1578Task* W1578_FIELD_CreateTask(s32, s32, W1578TaskFn) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 W1578Task* W1578_TM_create_task(s32, s32, s32, W1578TaskFn) asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
@@ -132,7 +132,7 @@ void dk__BgObj__init(s32 a0, s32 a1) {
     W1578Mode* f = W1578_getFieldMode();
     W1578Mode* g = W1578_getGumiBattleMode();
     W1578Mode* cur;
-    func_00102180(&cur);
+    GAME_MODE__getExecMode(&cur);
     W1578Mode* c = cur;
     if (c == f) {
         *(s32*)((u8*)W1578_FIELD_CreateTask(1, 28000, func_00160b88) + 0x30) = (s32)func_00160bb8;

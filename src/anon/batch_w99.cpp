@@ -31,9 +31,9 @@ extern "C" {
 extern u8* D_00341708;
 V10ce YS__TARGET__get_pos(u8*);  // vec4_from_arg
 V10ce* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
-f32 func_001142d0(u32);  // get_float_at_ptr108
-f32 func_00114380(u32);
-f32 func_00114390(u32);
+f32 kn__FriendPersonality__getLostTargetDistance(u32);  // get_float_at_ptr108
+f32 kn__FriendPersonality__getStayDistance(u32);
+f32 kn__FriendPersonality__getAwayDistance(u32);
 
 s32 kn__Friend__checkLostTarget_near(u8* o);  // 0x0010cef0: definition moved into src/anon/unit_0010ce78.cpp
 }
@@ -45,13 +45,13 @@ struct E1136 { u8 pad[12]; u32 id; u32 res; u32 a; u32 b; u32 c; u32 pad2; };
 struct D1136 { u8 pad[160]; s32 count; u32 off; };
 struct S1136 { u32 pad[2]; u32 data; s32 count; u32 ents; };
 u32 func_00114620(u32);
-u32 func_001145b0(u32);
+u32 kn__FriendSaveRam__item2index(u32);
 
 #define DATA ((D1136*)s->data)
 #define ENTS ((E1136*)s->ents)
 
 // Links each entry to the resource record with the same id and resolves its handles.
-void func_001136b8(S1136* s);  // 0x001136b8: definition moved into src/anon/unit_00113628.cpp
+void kn__FriendPersonality__linkActionParam(S1136* s);  // 0x001136b8: definition moved into src/anon/unit_00113628.cpp
 #undef DATA
 #undef ENTS
 }

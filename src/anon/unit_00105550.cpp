@@ -7,10 +7,10 @@ namespace n00105550 {
 /*TARGET 00105550*/
 // --- 00105550
 // setjmp: saves gp/sp/fp/ra/s0-s7 (128-bit) and f20-f31. Hand-written assembly.
-int func_00105550(void* jb) asm("func_00105550");
+int setjmp_qregs(void* jb) asm("setjmp_qregs");
 // --- 00105550
 // setjmp: saves gp/sp/fp/ra/s0-s7 (128-bit) and f20-f31. Hand-written assembly.
-int func_00105550(void* jb) {
+int setjmp_qregs(void* jb) {
     asm volatile(
         "sq $28, 0(%0)\n\t"
         "sq $29, 16(%0)\n\t"
@@ -45,9 +45,9 @@ int func_00105550(void* jb) {
 namespace n001055b8 {
 /*TARGET 001055b8*/
 // ---- 001055b8
-s32 func_001055b8(void* a0) asm("func_001055b8");
+s32 longjmp_qregs(void* a0) asm("longjmp_qregs");
 // ---- 001055b8
-s32 func_001055b8(void* a0) {
+s32 longjmp_qregs(void* a0) {
     // Hand-written longjmp in the original.
     asm volatile(
         "lq $28, 0(%0)\n\tlq $29, 16(%0)\n\tlq $30, 32(%0)\n\tlq $31, 48(%0)\n\t"

@@ -167,9 +167,9 @@ struct Tex2e6210 {
     void* clut;
     u64 tex0 __attribute__((aligned(4)));
 };
-void func_001097e8(void*, s32, s32, s32, s32, s32, s32, s32, void*) asm("func_001097e8");
+void kn__VU1Draw__makeSendImagePacket(void*, s32, s32, s32, s32, s32, s32, s32, void*) asm("kn__VU1Draw__makeSendImagePacket");
 void func_00133c60(void*, void*, s32, s32, s32) asm("func_00133c60");
-static inline void ld1(void* co, void* pkt, s32 cbp, s32 h, void* data) { func_001097e8(co, cbp, 64, 0, 0, 16, h, 0, data); func_00133c60(pkt, co, 0, 0, 0); }
+static inline void ld1(void* co, void* pkt, s32 cbp, s32 h, void* data) { kn__VU1Draw__makeSendImagePacket(co, cbp, 64, 0, 0, 16, h, 0, data); func_00133c60(pkt, co, 0, 0, 0); }
 /*TARGET 002e6210*/
 void func_002e6210(Tex2e6210* t, void* pkt, s32 tbp) asm("func_002e6210");
 void func_002e6210(Tex2e6210* t, void* pkt, s32 tbp)
@@ -194,7 +194,7 @@ void func_002e6210(Tex2e6210* t, void* pkt, s32 tbp)
         psm = 19;
         break;
     }
-    func_001097e8(t, tbp, t->img->w >> 6, 0, 0, t->img->w, t->img->h, psm, t->pixels);
+    kn__VU1Draw__makeSendImagePacket(t, tbp, t->img->w >> 6, 0, 0, t->img->w, t->img->h, psm, t->pixels);
     func_00133c60(pkt, t, 0, 0, 0);
     s32 cbp = tbp + t->img->size / 256;
     s32 tw = 0;
@@ -756,13 +756,13 @@ void Ti__IntervalVoice__start(Node1762* n, s32 a, s32 b, u8* p, f32 x, f32 y) {
 
 // 002e73a8 (was src/anon/batch_w1669.cpp)
 namespace n002e73a8 {
-f32 func_001065a8(f32, f32) asm("_Z13func_001065a8jjjjjjjj");
+f32 kn__vrandf_range(f32, f32) asm("_Z16kn__vrandf_rangejjjjjjjj");
 /*TARGET 002e73a8*/
 // 0x001a9160: definition moved into src/anon/unit_001a9130.cpp
 void func_002e73a8(u8* p) asm("func_002e73a8");
 // 0x001a9160: definition moved into src/anon/unit_001a9130.cpp
 void func_002e73a8(u8* p) {
-    *(f32*)(p + 0x1c) = func_001065a8(*(f32*)(p + 0x10), *(f32*)(p + 0x14));
+    *(f32*)(p + 0x1c) = kn__vrandf_range(*(f32*)(p + 0x10), *(f32*)(p + 0x14));
 }
 }  // namespace n002e73a8
 
@@ -774,7 +774,7 @@ void func_002e73d8(u32 a0) {  // timer_decrement
     f32 t = *(f32*)(a0 + 28) - D_00349e10;
     *(f32*)(a0 + 28) = t;
     if (t <= 0.0f) {
-        u32 v0 = func_001064a8(*(u32*)(a0 + 8));  // int_to_float_scaled
+        u32 v0 = kn__vrand(*(u32*)(a0 + 8));  // int_to_float_scaled
         u32 obj = *(u32*)(a0 + 4);
         u32 t7 = *(u32*)(a0 + 12) + v0;
         u32 vt = *(u32*)obj;
@@ -854,8 +854,8 @@ void wt_002e7518() {
 namespace n002e7568 {
 // 0x002b5a50: definition moved into src/anon/unit_002b3ac8.cpp
 
-f32 func_00106558(f32) asm("func_00106558");
-s32 func_001064a8(s32) asm("func_001064a8");
+f32 kn__vrandf(f32) asm("kn__vrandf");
+s32 kn__vrand(s32) asm("kn__vrand");
 // int_to_float_scaled
 typedef void (*Fn84)(u8*, s32, s32);
 /*TARGET 002e7568*/
@@ -865,9 +865,9 @@ s32 Ti__play_voice_rand(u8* obj, s32 n, u8* tbl, f32 x) asm("Ti__play_voice_rand
 s32 Ti__play_voice_rand(u8* obj, s32 n, u8* tbl, f32 x)
 {
     s32 m = n - 1;
-    if (x < 1.0f && x < func_00106558(1.0f)) return -1;
+    if (x < 1.0f && x < kn__vrandf(1.0f)) return -1;
     s32 a = tbl[0];
-    s32 b = tbl[func_001064a8(m) + 1];
+    s32 b = tbl[kn__vrand(m) + 1];
     (*(Fn84*)(*(u8**)obj + 84))(obj, b, a);
     return b;
 }

@@ -75,12 +75,12 @@ struct W3721bHdr {
 };
 extern "C" {
 extern W3721bu128 D_00347a10;
-s32 func_0010ae90(void);
+s32 kn__VU1Draw__getContext(void);
 W3721bMdl* kn__ModelSKL__getShadowData(W3721bObj*);
-W3721bTex* func_00108930(W3721bDesc*, s32);
+W3721bTex* kn__DrawParam__getPartsColor(W3721bDesc*, s32);
 s32 kn__Vif1__getPacketBuffer(void);
 void draw_bind_texture(s32, s32);
-W3721bHdr* func_00108730(W3721bDesc*, s32);
+W3721bHdr* kn__DrawParam__setPacket(W3721bDesc*, s32);
 void func_00133bb8(s32, s32, u32, u32);
 void kn__VU1DrawContext__setRgbaq(s32, u64);
 void kn__VU1DrawContext__flush(s32);

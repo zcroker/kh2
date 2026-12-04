@@ -52,7 +52,7 @@ void kn__Stitch__shotEffect(u32, u32);
 void func_00239848(void*);  // set_vtbl_36eb28_then_call
 void func_00106420(void*);
 void func_001d48b0(void*);
-u8 func_00108698(void*);
+u8 kn__DrawParam__DrawParam(void*);
 u8 func_001ddd10(void*);
 
 extern u32 D_0032ba94;

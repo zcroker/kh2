@@ -36,7 +36,7 @@ void func_00197c90(void);
 Ent253* func_00253330(u32);
 s32 func_00103550(void);
 s32 func_00103b38(void);
-u8 func_00103428(s32);
+u8 MENU__isPauseMenu(s32);
 s32 func_00103560(void);
 void func_00103500(s32);
 s32 func_00253380(u32);
@@ -56,7 +56,7 @@ s32 Tz__CmAbility__Cur2AbiltyType(void);  // check_state16_then_loop
 s32 func_0028b040(s32);
 s32 func_0027c3b8(s32);
 E27* Tz__CmCustom__GetFriendInfo(s32, s32);  // state_dispatch_2_3
-u8* func_001145b0(u16);
+u8* kn__FriendSaveRam__item2index(u16);
 u8* func_00281180(s32, s32);
 void Tz__CmAbility__SetEquip(s32, s32);
 #define REC(i) (D_0035f230 + (i) * 8)
@@ -71,9 +71,9 @@ extern S15 D_004f3700;
 extern T15 D_004f3744;
 void func_0015c4b8(void);
 s32 func_0015cc80(T15*);  // test_float12_zero_and_bits
-void func_0010a8a8(f32, f32);  // store_global_float_pair
-void func_0010a828(f32, f32);
-void func_0010a7d8(u8, u8, u8);  // store_triple_bytes
+void kn__VU1Draw__setFogLimiter(f32, f32);  // store_global_float_pair
+void kn__VU1Draw__setFogRange(f32, f32);
+void kn__VU1Draw__setFogColor(u8, u8, u8);  // store_triple_bytes
 void ryj__EFFECT__SetFogClamp(u8, u8);
 void ryj__EFFECT__SetFogRange(f32, f32);  // to_1e7018
 void ryj__EFFECT__SetFogColor(u8, u8, u8);  // to_1e7030_masked

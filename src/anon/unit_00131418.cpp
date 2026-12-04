@@ -1015,14 +1015,14 @@ struct Obj132 {
     f32 len;
     u32 pos;
 };
-u32 func_00106520(u32, u32) asm("func_00106520");
+u32 kn__vrand_range(u32, u32) asm("kn__vrand_range");
 /*TARGET 00132720*/
 void func_00132720(Obj132* p, Snd132* s) asm("func_00132720");
 void func_00132720(Obj132* p, Snd132* s) {
     if (p->cur != s) {
         if (s) {
             p->flags.v |= 1;
-            p->len = (f32)func_00106520(s->a, s->b + 1);
+            p->len = (f32)kn__vrand_range(s->a, s->b + 1);
             p->pos = 0;
         }
         p->last = s;
@@ -1058,7 +1058,7 @@ struct Obj850 {
 };
 Anim850* func_00132c68(Obj850*) asm("func_00132c68");
 void func_00132720(Obj850*, s32) asm("func_00132720");
-u32 func_00106520(u16, s32) asm("func_00106520");
+u32 kn__vrand_range(u16, s32) asm("kn__vrand_range");
 /*TARGET 00132850*/
 // Advance an object's key-frame cursor by dt * speed. A linked object copies
 // the cursor and timing of its link. Type-2 keys jump, type-3 keys stop.
@@ -1123,7 +1123,7 @@ top:
         } else if (p->type == 3) return;
         u16* q = (u16*)o->cur;
         f32 nd;
-        nd = (f32)func_00106520(q[1], q[2] + 1);
+        nd = (f32)kn__vrand_range(q[1], q[2] + 1);
         asm("" : "+f"(nd));
         register f32 nt asm("$f0");
         nt = o->time;

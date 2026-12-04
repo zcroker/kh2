@@ -50,12 +50,12 @@ u32 func_00105f80(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; r
 
 // ---- 00105f98 (from src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n00105f98 {
-u32 func_001041a0(u32, u32, u32, u32) asm("func_001041a0");
+u32 getGumiBattleStageNo(u32, u32, u32, u32) asm("getGumiBattleStageNo");
 extern u8 D_0036a070 asm("D_0036a070");
-u32 func_00105f98(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00105f98");
-u32 func_00105f98(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 WORLDMAP__getGumiStageEntrance(u32 a0, u32 a1, u32 a2, u32 a3) asm("WORLDMAP__getGumiStageEntrance");
+u32 WORLDMAP__getGumiStageEntrance(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
-    r2 = func_001041a0(r4, r5, r6, r7);
+    r2 = getGumiBattleStageNo(r4, r5, r6, r7);
     r15 = (u32)&D_0036a070;
     r2 = (u32)(r2 << 2);
     r2 = (u32)(r2 + r15);
@@ -67,7 +67,7 @@ u32 func_00105f98(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00105fc8 (from src/anon/batch_w41.cpp)
 namespace n00105fc8 {
 u8* func_001058e8(void) asm("func_001058e8");
-u8 func_00105f98(void) asm("func_00105f98");
+u8 WORLDMAP__getGumiStageEntrance(void) asm("WORLDMAP__getGumiStageEntrance");
 struct W41VObj { void (**vt)(W41VObj*); };
 W41VObj* func_00102c80(void) asm("func_00102c80");
 struct W41S10 { u8 a, b, c; u16 d, e, f; };
@@ -81,7 +81,7 @@ void WORLDMAP__gumiToWorldMap(void) {
     func_001058e8()[13] = 0;
     s.b = 0;
     u8* p = func_001058e8();
-    u8 v = func_00105f98();
+    u8 v = WORLDMAP__getGumiStageEntrance();
     p[14] = v;
     s.c = v;
     W41VObj* o = func_00102c80();

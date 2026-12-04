@@ -74,9 +74,9 @@ struct KG { u8 pad[16]; struct K36* f16; u8 pad20[4]; struct KE* f24; };
 extern "C" {
 void func_001ae590(void*, u32);
 void func_001ae4c0(u32, u32, void*);
-char** func_00105c48(s32);  // entry12_34cae4
+char** REGION__GetProductCode(s32);  // entry12_34cae4
 s32 strncmp(const void*, const void*, u32);
-void func_00105af8(s32);
+void REGION__Init(s32);
 extern u32 D_0033caf8;
 void func_0013a6f8(void);
 void func_00103bb0(s32);
@@ -85,7 +85,7 @@ void dk__Obj2D__init(u32);
 extern u32 D_0034b278;
 void func_00153c60(void);
 void dk__Pause__init(void);
-void func_00109e18(void);
+void kn__VU1Draw__close(void);
 void func_0015df68(void);
 void func_00140ce8(void);
 void func_00161ee8(void);

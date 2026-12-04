@@ -12,6 +12,6 @@ static inline u8 h0_0010ce78(void) {
 }
 
 /* empty asm barrier keeps gcc from folding the last test into xor/sltu */
-s32 func_0010ce78(S0_0010ce78* p);  // 0x0010ce78: definition moved into src/anon/unit_0010ce78.cpp
+s32 kn__Friend__checkLostTarget_together(S0_0010ce78* p);  // 0x0010ce78: definition moved into src/anon/unit_0010ce78.cpp
 
 }

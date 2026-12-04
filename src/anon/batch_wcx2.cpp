@@ -14,19 +14,19 @@ void* operator new[](unsigned int, HeapE*) asm("func_001063f0");
 extern "C" {
 
 struct Rec20 { u32 w[5]; };
-u32 func_0010f8c0(u32 a0);  // test_field2940_bit2
-void func_0010f880(f32 a0, f32 a1, u32 a2);
+u32 kn__Friend__isContinueAction(u32 a0);  // test_field2940_bit2
+void kn__Friend__setActionTimer(f32 a0, f32 a1, u32 a2);
 u32 func_0010f8e0(u32 a0);  // get_bit3_of_field2940
-f32 func_0010f8a8(u32 a0);  // get_float_3284
+f32 kn__Friend__getActionTimer(u32 a0);  // get_float_3284
 u32 func_0010ef48(u32 a0);
-u32 func_0010f9e0(u32 a0, u32 a1);
+u32 kn__Friend__isSameAction(u32 a0, u32 a1);
 u32 func_0010cc80(u32 a0);
-u8* func_0010cc70(u32 a0);
+u8* kn__Friend__getEnemyVec(u32 a0);
 void YS__OBJ__set_wish_dir(u32, Vec4*);  // obj_set_float1644_from_pair
 void YS__OBJ__get_dir(Vec4*, u8*);
-void func_0010f9f0(u32, Vec4*, s32);
+void kn__Friend__setMovement(u32, Vec4*, s32);
 
-u8 func_00113848(u32 param_1, u32 param_2, Rec20* param_3, u32* param_4, u8 param_5);  // 0x00113848: definition moved into src/anon/unit_00113628.cpp
+u8 kn__FriendPersonality__idle(u32 param_1, u32 param_2, Rec20* param_3, u32* param_4, u8 param_5);  // 0x00113848: definition moved into src/anon/unit_00113628.cpp
 
 typedef s32 (*Fn5)(void*, void*, u32, void*, u32, u32, u8, u32);
 struct Obj5 { void** vt; };
@@ -230,7 +230,7 @@ struct Cam1 {
     bool On() { return on; }
 };
 // 00116798: keep the two (x, y) pairs inside their wrap ranges
-void func_00116798(Cam1* p);  // 0x00116798: definition moved into src/anon/unit_00114a90.cpp
+void kn__Stitch__clamp_position(Cam1* p);  // 0x00116798: definition moved into src/anon/unit_00114a90.cpp
 
 struct Anm3 { u8 pad[276]; s32 cur; };
 struct Obj3 {
@@ -1004,7 +1004,7 @@ extern s32 D_0035eb30;
 extern s32 D_01dae680;
 s32 func_00102c80(void);
 Th49* func_00104190(void);
-void func_00102180(s32*);
+void GAME_MODE__getExecMode(s32*);
 Thr49* func_00102c18__79184(s32, s32, void*) asm("func_00102c18");
 Thr49* func_00102788(u32, s32, s32, void*);
 void func_0023cf60(void);
@@ -2710,7 +2710,7 @@ void kn__Vif1__setGsRegisterPacket(s32, u64);
 void kn__Vif1__closeGsRegisterPacket(s32);
 u32 func_00109f58(s32, u32, u8);
 u32 func_00109ea8(s32, u32, u8);
-u32 func_0010ae90(void);  // get_table_34ed8
+u32 kn__VU1Draw__getContext(void);  // get_table_34ed8
 void kn__VU1DrawContext__setPacketForce(u32, s32, u64, u64, u32, u32, s32, s32);
 void func_00109670(void);
 void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32 a6, u32 a7);  // 0x001219b8: definition moved into src/anon/unit_00120520.cpp
@@ -2857,7 +2857,7 @@ struct OBJOCC { OTab_001b3208* tab; OObj_001b3208* objs; void disable(int); };
 extern "C" {
 
 // ---- 001055b8
-s32 func_001055b8(void* a0);  // 0x001055b8: definition moved into src/anon/unit_00105550.cpp
+s32 longjmp_qregs(void* a0);  // 0x001055b8: definition moved into src/anon/unit_00105550.cpp
 
 // ---- 00123c20
 extern u8 D_00347a90[];
@@ -3196,11 +3196,11 @@ union unaligned {
     s32 s4;
     s64 s8;
 } __attribute__((__packed__));
-const u8* func_00100430(const u8* p, u64* val);
-const u8* func_00100468(const u8* p, s64* val);
+const u8* fde_read_uleb128(const u8* p, u64* val);
+const u8* fde_read_sleb128(const u8* p, s64* val);
 void func_002fd160(void) __attribute__((noreturn));
 
-const u8* func_001004c0(u8 encoding, u32 base, const u8* p, u32* val);  // 0x001004c0: definition moved into src/libgcc/unwind-dw2-fde.c
+const u8* fde_read_encoded_value_with_base(u8 encoding, u32 base, const u8* p, u32* val);  // 0x001004c0: definition moved into src/libgcc/unwind-dw2-fde.c
 
 // --------------------
 u32 func_001069e8(void);
@@ -3309,7 +3309,7 @@ s32 YS__EVENT__exec(T197028* p);  // 0x00197028: definition moved into src/anon/
 // --------------------
 extern s32 D_00350438;
 void func_001993a0(s32, s32);
-void func_00105de0(s32);
+void SHOP__StartMenu(s32);
 void func_002430b0(s32);
 s32 YS__OBJ__SearchBySerial(s32);
 void func_00196b28(s32, s32);
@@ -4597,11 +4597,11 @@ struct C102350 { u8 pad[240]; u8 started; u8 pad2[3]; s32 wait; f32 timer; s32 s
 struct T102350;
 struct T102350 { void (*fn)(T102350*); u8 pad[32]; u8* q; u8 pad2[12]; C102350* co; };
 extern f32 D_00349e10;
-void func_001056e8__102350(u8*) asm("func_001056e8");
-s32 func_00105550__102350(u8*) asm("func_00105550");
-void func_00105710__102350(void) asm("func_00105710");
-void func_001055b8__102350(C102350*) asm("_Z13func_001055b8Pv");
-C102350* func_00105728__102350(void) asm("func_00105728");
+void u32_stack_push__102350(u8*) asm("u32_stack_push");
+s32 setjmp_qregs__102350(u8*) asm("setjmp_qregs");
+void u32_stack_pop__102350(void) asm("u32_stack_pop");
+void longjmp_qregs__102350(C102350*) asm("_Z13longjmp_qregsPv");
+C102350* u32_stack_top__102350(void) asm("u32_stack_top");
 // 00102350: moved to src/global/unit_001022c0.cpp
 
 // --------------------
@@ -4625,7 +4625,7 @@ extern f32 D_003a6aec;
 extern C104640 D_0032ba90;
 extern u8 D_0032b930[];
 static inline void Set104640(V104640* v, f32 a, f32 b, f32 c, f32 d) { v->x = a; v->y = b; v->z = c; v->w = d; }
-void wtarget_00104640(s32 init, s32 prio, u32, u32) asm("_Z16wtarget_00104640jjjj");
+void gumimenu_static_init(s32 init, s32 prio, u32, u32) asm("_Z20gumimenu_static_initjjjj");
 // 00104640: static initialiser, now made by gcc in src/common/gumimenu.cpp
 
 // --------------------
@@ -4725,13 +4725,13 @@ Pl10b978* func_0017df58__10b978(s32) asm("func_0017df58");
 s32 func_0016a070__10b978(Pl10b978*) asm("func_0016a070");
 void* func_001050d8__10b978(u32) asm("func_001050d8");
 s32 func_00112720__10b978(Pl10b978*) asm("func_00112720");
-void func_001136b8__10b978(void*) asm("func_001136b8");
-void func_001133f8__10b978(Pl10b978*) asm("func_001133f8");
+void kn__FriendPersonality__linkActionParam__10b978(void*) asm("kn__FriendPersonality__linkActionParam");
+void kn__Friend__disableFollowEnemy__10b978(Pl10b978*) asm("kn__Friend__disableFollowEnemy");
 #define CTL10b978(fn) void fn##__10b978(void*, Pl10b978*, void*) asm(#fn);
 CTL10b978(kn__FriendPersonality__FriendPersonality) CTL10b978(kn__Goofy__Goofy) CTL10b978(kn__Donald__Donald) CTL10b978(func_001151f8)
-CTL10b978(func_00114ff8) CTL10b978(kn__Mulan__Mulan) CTL10b978(func_00114ea0) CTL10b978(func_00114af8)
-CTL10b978(func_00115738) CTL10b978(func_001154c8) CTL10b978(func_00115620) CTL10b978(func_00119c40)
-CTL10b978(func_00117c28) CTL10b978(kn__ChickenLittle__ChickenLittle) CTL10b978(func_0011a490) CTL10b978(func_0011a2a8)
+CTL10b978(func_00114ff8) CTL10b978(kn__Mulan__Mulan) CTL10b978(func_00114ea0) CTL10b978(kn__Aladdin__Aladdin_2)
+CTL10b978(func_00115738) CTL10b978(func_001154c8) CTL10b978(func_00115620) CTL10b978(kn__Genie__Genie)
+CTL10b978(kn__Stitch__Stitch) CTL10b978(kn__ChickenLittle__ChickenLittle) CTL10b978(kn__Tink__Tink_2) CTL10b978(kn__Peterpan__Peterpan)
 CTL10b978(func_00114c30) CTL10b978(func_00115350)
 static inline void* Tab10b978(s32 k) { return (u8*)D_00341800 + D_00341800[k]; }
 #define NEW10b978(sz, fn) { void* c = func_001050d8__10b978(sz); fn##__10b978(c, p, Tab10b978(p->kind)); p->ctl = c; }
@@ -4761,13 +4761,13 @@ Pl10c078* func_0017df58__10c078(s32) asm("func_0017df58");
 s32 func_0016a070__10c078(Pl10c078*) asm("func_0016a070");
 void* func_001050d8__10c078(u32) asm("func_001050d8");
 s32 func_00112720__10c078(Pl10c078*) asm("func_00112720");
-void func_001136b8__10c078(void*) asm("func_001136b8");
-void func_001133f8__10c078(Pl10c078*) asm("func_001133f8");
+void kn__FriendPersonality__linkActionParam__10c078(void*) asm("kn__FriendPersonality__linkActionParam");
+void kn__Friend__disableFollowEnemy__10c078(Pl10c078*) asm("kn__Friend__disableFollowEnemy");
 #define CTL10c078(fn) void fn##__10c078(void*, Pl10c078*, void*) asm(#fn);
 CTL10c078(kn__FriendPersonality__FriendPersonality) CTL10c078(kn__Goofy__Goofy) CTL10c078(kn__Donald__Donald) CTL10c078(func_001151f8)
-CTL10c078(func_00114ff8) CTL10c078(kn__Mulan__Mulan) CTL10c078(func_00114ea0) CTL10c078(func_00114af8)
-CTL10c078(func_00115738) CTL10c078(func_001154c8) CTL10c078(func_00115620) CTL10c078(func_00119c40)
-CTL10c078(func_00117c28) CTL10c078(kn__ChickenLittle__ChickenLittle) CTL10c078(func_0011a490) CTL10c078(func_0011a2a8)
+CTL10c078(func_00114ff8) CTL10c078(kn__Mulan__Mulan) CTL10c078(func_00114ea0) CTL10c078(kn__Aladdin__Aladdin_2)
+CTL10c078(func_00115738) CTL10c078(func_001154c8) CTL10c078(func_00115620) CTL10c078(kn__Genie__Genie)
+CTL10c078(kn__Stitch__Stitch) CTL10c078(kn__ChickenLittle__ChickenLittle) CTL10c078(kn__Tink__Tink_2) CTL10c078(kn__Peterpan__Peterpan)
 CTL10c078(func_00114c30) CTL10c078(func_00115350)
 static inline void* Tab10c078(s32 k) { return (u8*)D_00341800 + D_00341800[k]; }
 #define NEW10c078(sz, fn) { void* c = func_001050d8__10c078(sz); fn##__10c078(c, p, Tab10c078(p->kind)); p->ctl = c; }
@@ -5238,7 +5238,7 @@ void func_00292b40(s16* list, s32 n);  // 00292b40: moved to src/anon/unit_00292
 struct Obj1169e8 { u8 pad[1600]; f32 dir; u8 pad2[12]; f32 x; f32 y; f32 z; };
 void func_00116938(Obj1169e8* p, f32* px, f32* py);
 void func_00116990(Obj1169e8* p, f32* px, f32* py);
-f32 func_0010f660(void);
+f32 kn__Friend__getFRand(void);
 u32 func_0010f648(s32 n);
 void kn__Stitch__calc_move_target(Obj1169e8* p, s32 mode);  // 0x001169e8: definition moved into src/anon/unit_00114a90.cpp
 
@@ -5452,7 +5452,7 @@ struct Ent10abf0 {
 };
 extern u32 D_0033cc68_x13907 asm("D_0033cc68");
 extern Ent10abf0* D_0033cc70_x13908 asm("D_0033cc70");
-void* func_0010abc8(u32 size);
+void* draw_bump_alloc(u32 size);
 void func_0010abf0(void* key, Mtx10abf0* m1, BlkU10abf0* blk, Id10abf0* ids, Mtx10abf0* m2, Mtx10abf0* m3, u32* list, u32 v);  // 0010abf0: moved to src/anon/unit_0010a918.cpp
 
 // --------------------
@@ -5961,7 +5961,7 @@ struct UExc317d80 { u64 exception_class; void (*cleanup)(int, UExc317d80*); UWor
 struct Fde317d80 { u32 length; s32 CIE_delta; unsigned char pc_begin[1]; };
 struct Cie317d80 { u32 length; s32 CIE_id; u8 version; unsigned char augmentation[1]; };
 void* func_002fde18__317d80(void* p, s32 c, u32 n) asm("func_002fde18");
-Fde317d80* func_00101698(void* pc, UBases317d80* bases);
+Fde317d80* _Unwind_Find_FDE(void* pc, UBases317d80* bases);
 const unsigned char* extract_cie_info(Cie317d80* cie, UCtx317d80* context, FState317d80* fs);
 void execute_cfa_program__317d80(const unsigned char* insn, const unsigned char* end, UCtx317d80* context, FState317d80* fs) asm("execute_cfa_program");
 u32 size_of_encoded_value(unsigned char encoding);
@@ -7096,10 +7096,10 @@ struct O10e368 {
 extern V10e368 D_00341720[];
 void func_0010cac8(O10e368*, s32, f32);
 V10e368* f10e368_attach(O10e368*) asm("YS__OBJ__get_pos");
-f32 func_00114328(s32, s32, s32, s32);
-f32 func_001142e0(s32, s32, s32, s32);
-f32 func_0010e7e0(O10e368*, s32);
-s32 func_0010e368(O10e368* o, Msg10e368* m);  // 0x0010e368: definition moved into src/anon/unit_0010dee8.cpp
+f32 kn__FriendPersonality__getMoveRangeHi(s32, s32, s32, s32);
+f32 kn__FriendPersonality__getMoveRangeLow(s32, s32, s32, s32);
+f32 kn__Friend__getMoveSpeed(O10e368*, s32);
+s32 kn__Friend__restrictedMove(O10e368* o, Msg10e368* m);  // 0x0010e368: definition moved into src/anon/unit_0010dee8.cpp
 
 
 // --------------------
@@ -7151,12 +7151,12 @@ f32 fabsf(f32);
 s32 func_001917c0(void);
 void func_001111c8(Fr1112a8*);
 void func_0010fa68(Fr1112a8*);
-s32 func_0010fb10(Fr1112a8*);
-void func_0010ff08(Fr1112a8*);
+s32 kn__Friend__emergencyAction(Fr1112a8*);
+void kn__Friend__battleAction(Fr1112a8*);
 void kn__Friend__followPlayer(Fr1112a8*);
-void func_001106a0(Fr1112a8*);
+void kn__Friend__adjustSpeed(Fr1112a8*);
 void func_00140dc0(void);
-void func_001112a8(Fr1112a8* o);  // 0x001112a8: definition moved into src/anon/unit_00110b00.cpp
+void kn__Friend__normal_exec(Fr1112a8* o);  // 0x001112a8: definition moved into src/anon/unit_00110b00.cpp
 
 
 // --------------------
@@ -7318,7 +7318,7 @@ f32 func_001070a0(s32);
 u8* kn__getCamera(u8);
 void f115c08_euler(W115c08Mtx*, W115c08Vec*) asm("fmatrix_to_euler_nearest");
 f32 func_0017ce10(f32);
-void func_00115c08(O115c08* o, W115c08Mtx* m, W115c08Vec* scaleOut, W115c08Vec* rotOut, W115c08Vec* posOut, u8 cam);  // 0x00115c08: definition moved into src/anon/unit_00114a90.cpp
+void kn__Stitch__stitch2world(O115c08* o, W115c08Mtx* m, W115c08Vec* scaleOut, W115c08Vec* rotOut, W115c08Vec* posOut, u8 cam);  // 0x00115c08: definition moved into src/anon/unit_00114a90.cpp
 
 
 // --------------------
@@ -7415,7 +7415,7 @@ struct O1161c8 { u8 pad0[1792]; W1161c8Mtx view; };
 void* func_00111e38(s32);
 void f1161c8_node(void*, s32, W1161c8Mtx*) asm("YS__OBJ__get_bone_matrix");
 void f1161c8_euler(W1161c8Mtx*, W1161c8Vec*) asm("fmatrix_to_euler_nearest");
-void func_001161c8(O1161c8* o, W1161c8Mtx* m, W1161c8Vec* scaleOut, W1161c8Vec* rotOut, W1161c8Vec* posOut, u8 cam);  // 0x001161c8: definition moved into src/anon/unit_00114a90.cpp
+void kn__Stitch__player2world(O1161c8* o, W1161c8Mtx* m, W1161c8Vec* scaleOut, W1161c8Vec* rotOut, W1161c8Vec* posOut, u8 cam);  // 0x001161c8: definition moved into src/anon/unit_00114a90.cpp
 
 
 // --------------------
@@ -7445,7 +7445,7 @@ void func_00117b20(Who119830*, void*);
 void kn__Stitch__set_target(Who119830*);
 void* f119830_cam(s32) asm("kn__getCamera");
 void kn__Camera__getPosition(void*, V119830*);
-f32 func_0010f660(void);
+f32 kn__Friend__getFRand(void);
 void kn__Friend__strike_2(Model119830*, V119830*, Handle119830*, s32, s32, s32);
 void kn__Stitch__shotEffect(Who119830* w, s32 kind);  // 0x00119830: definition moved into src/anon/unit_001195a8.cpp
 

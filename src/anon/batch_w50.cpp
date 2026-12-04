@@ -63,7 +63,7 @@ struct Ent { u8 pad[40]; u32 on : 1; };
 
 extern "C" {
 u32 func_001dc5f0(s32);
-void func_00136020(void*);
+void kn__EffectObserver__update(void*);
 u32 func_0013a800(void);
 void dk__SpriteImage__create(void*, s32, u32, s32);
 s32 func_00242c70(void);
@@ -177,7 +177,7 @@ extern u8* D_01e2bfa0;
 // Clears a 3-quadword GS packet and fills in its GIFtags and A+D register ids.
 void func_00108398(Pkt* p);  // 00108398: moved to src/anon/unit_00108068.cpp
 
-f32 func_00114328(Tbl* t, s32 i, u8 a, u8 b);  // 0x00114328: definition moved into src/anon/unit_001142a0.cpp
+f32 kn__FriendPersonality__getMoveRangeHi(Tbl* t, s32 i, u8 a, u8 b);  // 0x00114328: definition moved into src/anon/unit_001142a0.cpp
 
 // Walks up the bone hierarchy past bones with flag bit 32 set.
 s32 func_0011f270(void* o, s32 n);  // 0x0011f270: definition moved into src/anon/unit_0011c128.cpp

@@ -67,6 +67,6 @@ W260Q YS__TARGET__get_pos(W260Tg*);  // vec4_from_arg
 int func_0016bba8(u8*, int, int);
 void YS__COLLISION__set(W260Col*, u8*, int);
 
-int func_00112f88(W260Tg* t);  // 0x00112f88: definition moved into src/anon/unit_001117d8.cpp
+int kn__Friend__target2hitCollision(W260Tg* t);  // 0x00112f88: definition moved into src/anon/unit_001117d8.cpp
 
 }

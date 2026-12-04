@@ -182,7 +182,7 @@ struct MenuMode1593 { u32 a; u32 list; };
 MenuMode1593* getMenuMode1593() asm("_Z11getMenuModev");
 s32 TASK_MANAGER__hasTask(u32, u32) asm("TASK_MANAGER__hasTask");
 void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32) asm("TASK_MANAGER__create_thread");
-void func_001039f8() asm("func_001039f8");
+void MENU__pauseExit() asm("MENU__pauseExit");
 void Tz__CampMenu__InitPriority() asm("Tz__CampMenu__InitPriority");
 void func_00258a30() asm("func_00258a30");
 void func_00287ad0() asm("func_00287ad0");
@@ -197,7 +197,7 @@ s32 func_00258630(void) {
     if (TASK_MANAGER__hasTask(list, key)) return 0;
     if (D_0035f06c < 0) {
         func_00258a30();
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     }
     if (func_00287db0()) func_00287ad0();
@@ -225,7 +225,7 @@ void func_00274ee8(u32) asm("func_00274ee8");
 void func_002535b0(s32) asm("func_002535b0");
 void Tz__CampMenu__SetWorldMapType(s32) asm("Tz__CampMenu__SetWorldMapType");
 MenuFn* func_00253330(s32) asm("func_00253330");
-void func_00103ea0(void (*)()) asm("func_00103ea0");
+void MENU__SetPauseExitCallBack(void (*)()) asm("MENU__SetPauseExitCallBack");
 void func_00258ab0() asm("func_00258ab0");
 void func_00258c80() asm("_Z13func_00258c80v");
 s32 func_0025f568() asm("func_0025f568");
@@ -247,7 +247,7 @@ void func_002586e0(u32 key) {
     }
     func_00253330(D_0035f06c)->f4();
     D_0035f070 = 0;
-    func_00103ea0(func_00258ab0);
+    MENU__SetPauseExitCallBack(func_00258ab0);
     for (;;) {
         func_00258c80();
         if (!D_0035f070) goto W;

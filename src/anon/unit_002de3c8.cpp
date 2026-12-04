@@ -557,13 +557,13 @@ u32 func_002deaa0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n002deac0 {
 // 0x0019fb70: definition moved into src/anon/unit_0019fb70.cpp
 
-f32 func_001065a8(f32, f32) asm("func_001065a8");
+f32 kn__vrandf_range(f32, f32) asm("kn__vrandf_range");
 struct W214O { u8 pad[24]; f32 f; };
 /*TARGET 002deac0*/
 void func_002deac0(W214O* o, f32 a, f32 b) asm("func_002deac0");
 void func_002deac0(W214O* o, f32 a, f32 b) {  // set_float24_scaled
     if (a == b) o->f = a;
-    else o->f = func_001065a8(a, b);
+    else o->f = kn__vrandf_range(a, b);
     o->f = o->f * 0.01f;
 }
 }  // namespace n002deac0
@@ -616,7 +616,7 @@ static inline V58e operator+(const V58e& a, const V58e& b) {
 }
 void* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void Ti__MGJump__get_move_range(s32, f32*, f32*) asm("Ti__MGJump__get_move_range");
-f32 func_00106558(f32) asm("func_00106558");
+f32 kn__vrandf(f32) asm("kn__vrandf");
 extern s32 D_00361f60 asm("D_00361f60");
 extern void* D_0034e948 asm("D_0034e948");
 /*TARGET 002deba0*/
@@ -634,7 +634,7 @@ void Ti__ACTION_PO_JUMP__decide_way(O58b* o, A58b* act, f32 a, f32 b) {
     f32* p = (f32*)YS__OBJ__get_pos(act);
     if (o->x38 != 0) {
         o->x38 = -1;
-        f32 v = func_00106558(1.0f);
+        f32 v = kn__vrandf(1.0f);
         s32 s;
         if (v < a) {
             if (o->x34 <= 0) o->x34 = 1;

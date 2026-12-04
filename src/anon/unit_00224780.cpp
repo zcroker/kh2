@@ -842,7 +842,7 @@ namespace n002252b0 {
 extern s32 D_01dad910[2] asm("D_01dad910");
 s32 func_00225540(void) asm("func_00225540");
 // get_global_byte_36de29
-void func_00136b78(s32, s32) asm("func_00136b78");
+void bgm_slot_set_volume(s32, s32) asm("bgm_slot_set_volume");
 /*TARGET 002252b0*/
 // entry16_set_field8
 void func_002252b0(void) asm("func_002252b0");
@@ -850,8 +850,8 @@ void func_002252b0(void) asm("func_002252b0");
 void func_002252b0(void)
 {
     if (!func_00225540()) return;
-    if (D_01dad910[0] != -1) func_00136b78(0, D_01dad910[0]);  // entry16_set_field8
-    if (D_01dad910[1] != -1) func_00136b78(1, D_01dad910[1]);  // entry16_set_field8
+    if (D_01dad910[0] != -1) bgm_slot_set_volume(0, D_01dad910[0]);  // entry16_set_field8
+    if (D_01dad910[1] != -1) bgm_slot_set_volume(1, D_01dad910[1]);  // entry16_set_field8
 }
 }  // namespace n002252b0
 
@@ -893,7 +893,7 @@ void func_00102448(s32, s32) asm("func_00102448");
 void SOUND__bgmPlay(u8, s32, s32, s32, s32, s32) asm("SOUND__bgmPlay");
 void func_002ba830(u8, s32, s32) asm("func_002ba830");
 s32 ssl_bgm_play_pending_count(s32) asm("ssl_bgm_play_pending_count");
-void func_00136b78(u8, s32) asm("func_00136b78");
+void bgm_slot_set_volume(u8, s32) asm("bgm_slot_set_volume");
 // entry16_set_field8
 extern s32 D_00370d88[] asm("D_00370d88");
 extern s32 D_00370d78[] asm("D_00370d78");
@@ -910,7 +910,7 @@ void sa__EVENT__set_bgm_seq(u8* p, s32 arg) {
         }
         sa__EVENT__waitSoundOff();  // zero_global_byte_e
         SOUND__bgmPlay(p[11], 12288, 12288, 0, 0, 0);
-        func_00136b78(p[11], 12288);  // entry16_set_field8
+        bgm_slot_set_volume(p[11], 12288);  // entry16_set_field8
     } else if (m == 257) {
         while (func_002ba200()) {
             sa__EVENT__waitSoundOn();
@@ -919,11 +919,11 @@ void sa__EVENT__set_bgm_seq(u8* p, s32 arg) {
         sa__EVENT__waitSoundOff();  // zero_global_byte_e
         if (ssl_bgm_play_pending_count(0)) func_002ba830(p[11], 6144, 6144);
         else SOUND__bgmPlay(p[11], 6144, 6144, 0, 0, 0);
-        func_00136b78(p[11], 6144);  // entry16_set_field8
+        bgm_slot_set_volume(p[11], 6144);  // entry16_set_field8
     } else {
         s32 a = D_00370d88[p[9]];
         func_002ba830(p[11], a, D_00370d78[p[10]]);
-        func_00136b78(p[11], a);  // entry16_set_field8
+        bgm_slot_set_volume(p[11], a);  // entry16_set_field8
     }
 }
 }  // namespace n002253a0
@@ -1107,10 +1107,10 @@ u32 SOUND__getBgmFileName(s16) asm("SOUND__getBgmFileName");
 u8* func_00227a60(u32, s32) asm("func_00227a60");
 u32 sound_get_bgm_wave_filename_from_header(u32, u32*) asm("sound_get_bgm_wave_filename_from_header");
 void func_002bd230(u32, s16) asm("func_002bd230");
-void func_00136b48(s32, s16) asm("func_00136b48");
+void bgm_slot_set_id(s32, s16) asm("bgm_slot_set_id");
 // entry16_set_word0
-void func_00136b60(s32, s16) asm("func_00136b60");
-void func_00136b78(s32, s32) asm("func_00136b78");
+void bgm_slot_set_cur(s32, s16) asm("bgm_slot_set_cur");
+void bgm_slot_set_volume(s32, s32) asm("bgm_slot_set_volume");
 // entry16_set_field8
 void func_00225738(void) asm("func_00225738");
 void transfer_request(s32, s32, u32, u32, void (*)(void), u8*) asm("transfer_request");
@@ -1127,15 +1127,15 @@ void sa__EVENT__set_bgm_send(u8* p) {
     s32 m = *(s16*)(p + 6);
     if (m == 2) {
         m = 0;
-        func_00136b48(0, *(s16*)(p + 8));  // entry16_set_word0
-        func_00136b48(1, *(s16*)(p + 8));  // entry16_set_word0
-        func_00136b60(0, *(s16*)(p + 8));
-        func_00136b60(1, *(s16*)(p + 8));
+        bgm_slot_set_id(0, *(s16*)(p + 8));  // entry16_set_word0
+        bgm_slot_set_id(1, *(s16*)(p + 8));  // entry16_set_word0
+        bgm_slot_set_cur(0, *(s16*)(p + 8));
+        bgm_slot_set_cur(1, *(s16*)(p + 8));
     } else {
-        func_00136b48(m, *(s16*)(p + 8));  // entry16_set_word0
-        func_00136b60(m, *(s16*)(p + 8));
+        bgm_slot_set_id(m, *(s16*)(p + 8));  // entry16_set_word0
+        bgm_slot_set_cur(m, *(s16*)(p + 8));
     }
-    func_00136b78(m, 0);  // entry16_set_field8
+    bgm_slot_set_volume(m, 0);  // entry16_set_field8
     transfer_request(m, 2, *(u32*)(a + 20), *(u32*)(a + 28), func_00225738, a);
     transfer_request(0, 1, *(u32*)(b + 20), *(u32*)(b + 28), func_00225738, b);
 }

@@ -39,7 +39,7 @@ void func_00243020__b1(s32) asm("func_00243020");
 void func_0014c9f0__b1(s32) asm("func_0014c9f0");
 void pad_unlock_all__b1(void) asm("pad_unlock_all");
 void func_001384a0__b1(s32) asm("func_001384a0");
-void func_00104108__b1(void) asm("func_00104108");
+void GUMIBATTLE__ChangeGameModeFromPause__b1(void) asm("GUMIBATTLE__ChangeGameModeFromPause");
 #define D_003a6a50 D_003a6a50__b1
 #define D_0032ba30 D_0032ba30__b1
 #define D_0032ba28 D_0032ba28__b1
@@ -59,7 +59,7 @@ void func_00104108__b1(void) asm("func_00104108");
 #define func_0014c9f0 func_0014c9f0__b1
 #define pad_unlock_all pad_unlock_all__b1
 #define func_001384a0 func_001384a0__b1
-#define func_00104108 func_00104108__b1
+#define GUMIBATTLE__ChangeGameModeFromPause GUMIBATTLE__ChangeGameModeFromPause__b1
 // 0x1031d0: menu per-frame step: dispatches the pending map/scene id and runs post-frame hooks.
 void MENU__exec(void)
 {
@@ -114,7 +114,7 @@ void MENU__exec(void)
             if (D_0032ba1c == 0) {
                 func_001384a0(0);
             }
-            func_00104108();
+            GUMIBATTLE__ChangeGameModeFromPause();
             return;
         }
         D_003a6a50 = -1;
@@ -145,7 +145,7 @@ void MENU__exec(void)
 #undef func_0014c9f0
 #undef pad_unlock_all
 #undef func_001384a0
-#undef func_00104108
+#undef GUMIBATTLE__ChangeGameModeFromPause
 
 void func_001033d8__b2(BD_VALUE*) asm("func_001033d8");
 #define func_001033d8 func_001033d8__b2
@@ -187,7 +187,7 @@ extern "C" {
 extern s16 D_00369d98__b5[] asm("D_00369d98");
 #define D_00369d98 D_00369d98__b5
 // 0x103428: is `id` in the -1-terminated id table?
-s32 func_00103428(s32 id) {
+s32 MENU__isPauseMenu(s32 id) {
     s32 i;
     s32 r = 0;
     for (i = 0; D_00369d98[i] >= 0; i++) {
@@ -202,7 +202,7 @@ s32 func_00103428(s32 id) {
 #undef D_00369d98
 
 extern "C" {
-void func_00103ea0__b6(s32) asm("func_00103ea0");
+void MENU__SetPauseExitCallBack__b6(s32) asm("MENU__SetPauseExitCallBack");
 void func_00103500__b6(s32) asm("func_00103500");
 void MENU__ClearMapJump__b6(void) asm("MENU__ClearMapJump");
 void func_00103e78__b6(void) asm("func_00103e78");
@@ -215,7 +215,7 @@ extern S32b9e8 D_0032b9e8__b6 asm("D_0032b9e8");
 extern u8 D_0032ba28__b6 asm("D_0032ba28");
 extern s32 D_0032ba20__b6 asm("D_0032ba20");
 extern u8 D_0032ba1c__b6 asm("D_0032ba1c");
-#define func_00103ea0 func_00103ea0__b6
+#define MENU__SetPauseExitCallBack MENU__SetPauseExitCallBack__b6
 #define func_00103500 func_00103500__b6
 #define MENU__ClearMapJump MENU__ClearMapJump__b6
 #define func_00103e78 func_00103e78__b6
@@ -230,7 +230,7 @@ extern u8 D_0032ba1c__b6 asm("D_0032ba1c");
 // 0x103480: menu mode init: installs the set-up and step hooks.
 void MENU__initialize(void) {
     D_0032ba28 = 0;
-    func_00103ea0(0);  // set_hook_ptr
+    MENU__SetPauseExitCallBack(0);  // set_hook_ptr
     D_0032b9e8.f20 = (void*)func_00103100;
     D_0032b9e8.f24 = (void*)MENU__exec;
     func_00103500(-1);
@@ -241,7 +241,7 @@ void MENU__initialize(void) {
     D_0032ba1c = dk__Pause__isDisable();  // get_global_347e08
 }
 }
-#undef func_00103ea0
+#undef MENU__SetPauseExitCallBack
 #undef func_00103500
 #undef MENU__ClearMapJump
 #undef func_00103e78
@@ -475,7 +475,7 @@ void MENU__startPauseTask(void) {
 #undef MENU__pauseExecTask
 
 extern "C" {
-void func_00103ea0__b13(s32) asm("func_00103ea0");
+void MENU__SetPauseExitCallBack__b13(s32) asm("MENU__SetPauseExitCallBack");
 void func_0014c9d8__b13(s32) asm("func_0014c9d8");
 void func_0014df88__b13(void) asm("func_0014df88");
 void func_0014e0d8__b13(void) asm("func_0014e0d8");
@@ -487,7 +487,7 @@ s32 TITLE__GetAllocator__b13(void) asm("TITLE__GetAllocator");
 void func_0023fb00__b13(s32) asm("func_0023fb00");
 void MENU__ClearMapJump__b13(void) asm("MENU__ClearMapJump");
 void func_00103e78__b13(void) asm("func_00103e78");
-void func_00102080__b13(void*) asm("func_00102080");
+void PROC__start__b13(void*) asm("PROC__start");
 void pad_lock_all__b13(void) asm("pad_lock_all");
 void func_001024a8__b13(void*) asm("func_001024a8");
 extern s32 D_0032ba24__b13 asm("D_0032ba24");
@@ -499,7 +499,7 @@ struct St32 { u8 pad[28]; s32 f28; };
 extern St32 D_0032b968__b13 asm("D_0032b968");
 extern St32 D_0032ba48__b13 asm("D_0032ba48");
 extern u8 D_0032b9e8__b13[] asm("D_0032b9e8");
-#define func_00103ea0 func_00103ea0__b13
+#define MENU__SetPauseExitCallBack MENU__SetPauseExitCallBack__b13
 #define func_0014c9d8 func_0014c9d8__b13
 #define func_0014df88 func_0014df88__b13
 #define func_0014e0d8 func_0014e0d8__b13
@@ -511,7 +511,7 @@ extern u8 D_0032b9e8__b13[] asm("D_0032b9e8");
 #define func_0023fb00 func_0023fb00__b13
 #define MENU__ClearMapJump MENU__ClearMapJump__b13
 #define func_00103e78 func_00103e78__b13
-#define func_00102080 func_00102080__b13
+#define PROC__start PROC__start__b13
 #define pad_lock_all pad_lock_all__b13
 #define func_001024a8 func_001024a8__b13
 #define D_0032ba24 D_0032ba24__b13
@@ -530,7 +530,7 @@ static inline bool Isa64Two() { return D_0032ba64 == 2; }
 void MENU__pauseExecTask(void* a0)
 {
     s32 skip = 0;
-    func_00103ea0(0);  // set_hook_ptr
+    MENU__SetPauseExitCallBack(0);  // set_hook_ptr
     if (IsMode156(D_0032ba24) && Is984Two()) skip = 1;
     else if (D_0032ba24 == 4 && Is9bcTwo()) skip = 1;
     else if (D_0032ba24 == 2) skip = Isa64Two();
@@ -553,13 +553,13 @@ void MENU__pauseExecTask(void* a0)
         MENU__ClearMapJump();  // clear_hook_ptr
         func_00103e78();
     }
-    func_00102080(D_0032b9e8);
+    PROC__start(D_0032b9e8);
     pad_lock_all();
     func_001024a8(a0);
 }
 #undef IsMode156
 }
-#undef func_00103ea0
+#undef MENU__SetPauseExitCallBack
 #undef func_0014c9d8
 #undef func_0014df88
 #undef func_0014e0d8
@@ -571,7 +571,7 @@ void MENU__pauseExecTask(void* a0)
 #undef func_0023fb00
 #undef MENU__ClearMapJump
 #undef func_00103e78
-#undef func_00102080
+#undef PROC__start
 #undef pad_lock_all
 #undef func_001024a8
 #undef D_0032ba24
@@ -586,15 +586,15 @@ void MENU__pauseExecTask(void* a0)
 extern "C" {
 extern void (*D_0032ba34__b14)(void) asm("D_0032ba34");
 extern s32 D_0032ba04__b14 asm("D_0032ba04");
-void func_00103ea0__b14(s32) asm("func_00103ea0");
+void MENU__SetPauseExitCallBack__b14(s32) asm("MENU__SetPauseExitCallBack");
 #define D_0032ba34 D_0032ba34__b14
 #define D_0032ba04 D_0032ba04__b14
-#define func_00103ea0 func_00103ea0__b14
+#define MENU__SetPauseExitCallBack MENU__SetPauseExitCallBack__b14
 // 0x1039f8: runs the registered hook if any, otherwise sets the state to 3.
-void func_001039f8(void) {
+void MENU__pauseExit(void) {
     if (D_0032ba34) {
         D_0032ba34();
-        func_00103ea0(0);  // set_hook_ptr
+        MENU__SetPauseExitCallBack(0);  // set_hook_ptr
         return;
     }
     D_0032ba04 = 3;
@@ -602,7 +602,7 @@ void func_001039f8(void) {
 }
 #undef D_0032ba34
 #undef D_0032ba04
-#undef func_00103ea0
+#undef MENU__SetPauseExitCallBack
 
 u32 func_00105300__b15(void) asm("func_00105300");
 u32 MENU__IsMapJump__b15(void) asm("MENU__IsMapJump");
@@ -727,13 +727,13 @@ u32 func_00102c80__b18(void) asm("func_00102c80");
 u32 func_00103070__b18(void) asm("func_00103070");
 u32 func_00104190__b18(void) asm("func_00104190");
 u32 func_001045f0__b18(void) asm("func_001045f0");
-void func_00102180__b18(void*) asm("func_00102180");
+void GAME_MODE__getExecMode__b18(void*) asm("GAME_MODE__getExecMode");
 #define D_0032ba24 D_0032ba24__b18
 #define func_00102c80 func_00102c80__b18
 #define func_00103070 func_00103070__b18
 #define func_00104190 func_00104190__b18
 #define func_001045f0 func_001045f0__b18
-#define func_00102180 func_00102180__b18
+#define GAME_MODE__getExecMode GAME_MODE__getExecMode__b18
 // 0x103bb0: MENU::SetGameMode(int): an explicit mode, or the one of the current game mode object.
 void func_00103bb0(s32 a0) asm("_ZN4MENU11SetGameModeEi");
 void func_00103bb0(s32 a0) {
@@ -743,7 +743,7 @@ void func_00103bb0(s32 a0) {
     u32 v17 = func_001045f0();
 
     u32 out;
-    func_00102180((void*)&out);
+    GAME_MODE__getExecMode((void*)&out);
 
     if (a0 != -1) {
         D_0032ba24 = (u32)a0;
@@ -778,7 +778,7 @@ u32 func_00103c60(void) {
 #undef func_00103070
 #undef func_00104190
 #undef func_001045f0
-#undef func_00102180
+#undef GAME_MODE__getExecMode
 
 extern u32 D_0032ba2c__b19 asm("D_0032ba2c");
 #define D_0032ba2c D_0032ba2c__b19
@@ -915,7 +915,7 @@ u32 func_00103e78(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 extern u32 D_0032b9e8__b22 asm("D_0032b9e8");
 #define D_0032b9e8 D_0032b9e8__b22
-void func_00103ea0(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_hook_ptr
+void MENU__SetPauseExitCallBack(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_hook_ptr
     SR_0032ba34 = (u32)a0;
 }
 

@@ -747,7 +747,7 @@ namespace n00243020 {
 extern u8 D_0032bad8 asm("D_0032bad8");
 s32 func_00103b38(void) asm("func_00103b38");
 u32 func_00103550(void) asm("func_00103550");
-s32 func_00103428(u32) asm("func_00103428");
+s32 MENU__isPauseMenu(u32) asm("MENU__isPauseMenu");
 u8* func_00243150(u32) asm("func_00243150");
 void func_00103500(s16) asm("func_00103500");
 void func_00253538(s16) asm("func_00253538");
@@ -756,7 +756,7 @@ void func_00243020(u32 a0) asm("func_00243020");
 void func_00243020(u32 a0) {
     if (!D_0032bad8) return;
     if (func_00103b38()) {
-        if (func_00103428(func_00103550())) func_00103500(*(s16*)(func_00243150(a0) + 2));
+        if (MENU__isPauseMenu(func_00103550())) func_00103500(*(s16*)(func_00243150(a0) + 2));
     } else {
         func_00253538(*(s16*)(func_00243150(a0) + 2));
     }
@@ -1407,7 +1407,7 @@ s32 func_00287db0(void) asm("func_00287db0");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 s32 func_00139d78(void*) asm("func_00139d78");
 void Tz__HEFT__LeaveAll(void) asm("Tz__HEFT__LeaveAll");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__HEFT__CtrlTop(void) asm("Tz__HEFT__CtrlTop");
 void func_002442b8(void) asm("func_002442b8");
 /*TARGET 00244068*/
@@ -1418,7 +1418,7 @@ s32 Tz__HEFT__Control(void) {
     if (func_00287db0()) {
         if (func_0028acc8(D_0035ece8) || func_0028acc8(D_0035ecec) || func_00139d78((void*)D_0035ecf0) || func_00139d78((void*)D_0035ecf4) || func_00139d78((void*)D_0035ecf8)) return 0;
         Tz__HEFT__LeaveAll();
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     }
     switch (m) {
@@ -2496,7 +2496,7 @@ s32 func_00287db0(void) asm("func_00287db0");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 func_00139d78(s32) asm("func_00139d78");
 void func_00246f80(void) asm("func_00246f80");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__HECO__CtrlSel(void) asm("Tz__HECO__CtrlSel");
 void Tz__HECO__CtrlTop(void) asm("Tz__HECO__CtrlTop");
 /*TARGET 00245dd0*/
@@ -2510,7 +2510,7 @@ u32 Tz__HECO__Control(void) {
             func_00139d78(D_0035ed28) == 0 && func_00139d78(D_0035ed2c) == 0 &&
             func_00139d78(D_0035ed30) == 0) {
             func_00246f80();
-            func_001039f8();
+            MENU__pauseExit();
             return 1;
         }
         return 0;

@@ -72,7 +72,7 @@ struct W2045_V4b { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct W2045_Self { u8 pad[2848]; W2045_V4b dir; };
 extern "C" {
 W2045_V4b* YS__OBJ__get_pos(void);
-f32 func_001065a8(f32, f32);
+f32 kn__vrandf_range(f32, f32);
 void Ti__MGOarashi__to_screen_ratio_pos(W2045_V4b*, void*, W2045_V4b*);
 f32 fabsf(f32);
 extern void* D_00361f60;

@@ -59,10 +59,10 @@ struct Self11de88 { u8 pad0[20]; Res11de88* res; u8 pad1[64 - 24]; M11de88 m64; 
 struct Desc11de88 { u32 flags; };
 struct Out11de88 { R11de88 v[4]; };
 struct Mat11de88 { M11de88 m; R11de88 e[2]; };
-void cam11de88_dtor(void*) asm("_Z13func_00134d58Pv");
+void cam11de88_dtor(void*) asm("_Z11LIGHT__dtorPv");
 extern "C" {
 void kn__mergeBoundingBox(V11de88*, void*);
-void func_00134d10(void*);
+void LIGHT__LIGHT(void*);
 void func_00134d60(void*, V11de88*);
 void gm__CONVERT__CreateModel(void*, V11de88*, Out11de88*, Mat11de88*, void*);
 void* func_00135640(void);
@@ -72,7 +72,7 @@ void func_0010abf0(Self11de88*, M11de88*, Desc11de88*, void*, Mat11de88*, Out11d
 struct Cam11de88 {
     V11de88 pos;
     f32 f[4];
-    Cam11de88() { func_00134d10(this); }
+    Cam11de88() { LIGHT__LIGHT(this); }
     ~Cam11de88() { cam11de88_dtor(this); }
 };
 extern "C" {

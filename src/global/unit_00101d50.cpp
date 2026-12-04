@@ -18,12 +18,12 @@ TASK_MANAGER* func_00102508(void*, u32);
 void YS__CACHE_BUFF__init_heap(void);
 void sceDmaReset(u32);
 void func_002f49c0(void);
-void func_00106490(u32);
+void rand_seed(u32);
 void iop_reboot_and_load_modules(void);
 void func_001385f8(void);
 void YS__CACHE_BUFF__start_thread(void);
-void func_00105b58(void);
-void func_00102e40(void);
+void REGION__Detect(void);
+void TITLE__BootInit(void);
 void func_00168f18(void);
 void func_00138620(void);
 void func_001dcd50(void);
@@ -31,9 +31,9 @@ void func_00226978(void);
 void func_00233580(void);
 void func_0011b3e0(void);
 void TITLE__Init(void);
-void func_00102bd8(void);
+void FIELD__Init(void);
 void MENU__initialize(void);
-void func_00105d50(void);
+void SHOP__Init(void);
 void Tz__MenuCommon__BootInit(void);
 void GUMIBATTLE__Init(void);
 void GUMIMENU__Init(void);
@@ -130,12 +130,12 @@ void func_00101d68(void) {
     YS__CACHE_BUFF__init_heap();
     sceDmaReset(1);
     func_002f49c0();
-    func_00106490(0x00875b2f);
+    rand_seed(0x00875b2f);
     iop_reboot_and_load_modules();
     func_001385f8();
     YS__CACHE_BUFF__start_thread();
-    func_00105b58();
-    func_00102e40();
+    REGION__Detect();
+    TITLE__BootInit();
     func_00168f18();
     func_00101d50();
     func_00138620();
@@ -144,9 +144,9 @@ void func_00101d68(void) {
     func_00233580();
     func_0011b3e0();
     TITLE__Init();
-    func_00102bd8();
+    FIELD__Init();
     MENU__initialize();
-    func_00105d50();
+    SHOP__Init();
     Tz__MenuCommon__BootInit();
     GUMIBATTLE__Init();
     GUMIMENU__Init();
@@ -210,7 +210,7 @@ void PROC::end(TASK* t) {
 }
 
 // Collects every running process; returns the count.
-extern "C" s32 func_00102180(PROC** out) {
+extern "C" s32 GAME_MODE__getExecMode(PROC** out) {
     PROC* p = 0;
     s32 count = 0;
     while ((p = s_procs.next(p)) != 0) {
@@ -233,7 +233,7 @@ void GAME_MODE__enable(void) {
 }
 
 // First running process, or 0.
-extern "C" PROC* func_00102210(void) {
+extern "C" PROC* GAME_MODE__getCurrent(void) {
     PROC* p = 0;
     while ((p = s_procs.next(p)) != 0) {
         if (p->state == 1) return p;

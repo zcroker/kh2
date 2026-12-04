@@ -23,7 +23,7 @@ struct MenuMode1593 { u32 a; u32 list; };
 MenuMode1593* getMenuMode1593() asm("_Z11getMenuModev");
 s32 TASK_MANAGER__hasTask(u32, u32);
 void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32);
-void func_001039f8();
+void MENU__pauseExit();
 void Tz__CampMenu__InitPriority();
 void func_00258a30();
 void func_00287ad0();

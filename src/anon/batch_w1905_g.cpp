@@ -32,7 +32,7 @@ void Tz__Jiminy__LeaveAll(void);
 s32 func_002887c8(void);
 void func_002766c0(void);
 void func_00288750(void (*)(void));
-void func_001039f8(void);
+void MENU__pauseExit(void);
 s32 func_0023f0c0(u32);
 s32 Tz__MenuBase__isPressAnyKey(void);
 void func_0023f070(u32, s32, s32);

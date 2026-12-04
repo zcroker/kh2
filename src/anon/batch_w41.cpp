@@ -14,14 +14,14 @@ extern "C" {
 
 // ---- externs ----
 s32 func_00103b38(u32);
-void func_00102080(void*);
+void PROC__start(void*);
 extern u32 D_0032b984;
 extern u8 D_0033cb80[];
 extern u8 D_0033cbb0;
 extern u32 D_0033cbac;
 
 u8* func_001058e8(void);
-u8 func_00105f98(void);
+u8 WORLDMAP__getGumiStageEntrance(void);
 struct W41VObj { void (**vt)(W41VObj*); };
 W41VObj* func_00102c80(void);
 

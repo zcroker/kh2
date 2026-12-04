@@ -16,10 +16,10 @@ extern u32 D_00341708[3];
 extern u32 D_0034e948;
 u8* func_0017df58(s32);
 void func_001136b0(u32, u8*);
-void func_00135818(u32, u32);
-void func_001357d8(void);
+void kn__ObjObserver__Replace(u32, u32);
+void kn__ObjObserver__Update(void);
 
-void func_00111e50(void);  // 0x00111e50: definition moved into src/anon/unit_001117d8.cpp
+void kn__Friend__setPartyCharaAddress(void);  // 0x00111e50: definition moved into src/anon/unit_001117d8.cpp
 
 s32 dk__Pause__isDisable(void);  // get_global_347e08
 extern u8 D_0032bad8;
@@ -248,7 +248,7 @@ void Tz__MenuBase__SaveMode(void);  // copy_globals_3words
 s32 func_00287db0(void);
 s32 func_0028acc8(u32);
 s32 func_00139d78(void*);
-void func_001039f8(void);
+void MENU__pauseExit(void);
 void Tz__HBTE__CtrlTop(void);
 void Tz__HBTE__CtrlSel(void);
 extern u32 D_0035eda8;

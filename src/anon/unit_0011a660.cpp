@@ -55,8 +55,8 @@ namespace n0011a700 {
 u32 kn__FriendPersonality__dtor_base(...) asm("kn__FriendPersonality__dtor_base");
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
 extern u8 D_003478b0 asm("D_003478b0");
-u32 func_0011a700(u32 a0) asm("_Z13func_0011a700j");
-u32 func_0011a700(u32 a0) {
+u32 kn__ChickenLittle__dtor_base(u32 a0) asm("_Z28kn__ChickenLittle__dtor_basej");
+u32 kn__ChickenLittle__dtor_base(u32 a0) {
     u32 r4 = a0, r2, r14, r15, r16;
     r15 = (u32)&D_003478b0;
     ((u32*)(u32)r4)[0] = r15;
@@ -80,8 +80,8 @@ namespace n0011a750 {
 u32 kn__FriendPersonality__dtor_base(...) asm("kn__FriendPersonality__dtor_base");
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
 extern u8 D_003478b0 asm("D_003478b0");
-u32 func_0011a750(u32 a0) asm("_Z13func_0011a750j");
-u32 func_0011a750(u32 a0) {
+u32 kn__ChickenLittle__dtor(u32 a0) asm("_Z23kn__ChickenLittle__dtorj");
+u32 kn__ChickenLittle__dtor(u32 a0) {
     u32 r4 = a0, r2, r14, r15, r16;
     r15 = (u32)&D_003478b0;
     ((u32*)(u32)r4)[0] = r15;
@@ -124,8 +124,8 @@ u32 func_0011a7a0(u32 a0) {
 
 // ---- 0011a7f0 from src/anon/auto80_199_queue.cpp
 namespace n0011a7f0 {
-u32 func_0011a7f0(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) asm("_Z13func_0011a7f0PhS_PjS0_j");
-u32 func_0011a7f0(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) {
+u32 kn__ChickenLittle__execScriptAttack(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) asm("_Z35kn__ChickenLittle__execScriptAttackPhS_PjS0_j");
+u32 kn__ChickenLittle__execScriptAttack(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) {
     if ((a4 & 0xff) != 0) {
         *a3 = 0;
         u8* t5 = *(u8**)(a0 + 4);
@@ -172,8 +172,8 @@ struct Q134668 {
 } __attribute__((aligned(16)));
 u8* kn__getCamera(s32) asm("kn__getCamera");
 V11a858 kn__Camera__getEyeFromMatrix(u8*) asm("kn__Camera__getEyeFromMatrix");
-V11a858 func_0011a858(void) asm("func_0011a858");
-V11a858 func_0011a858(void) {
+V11a858 kn__ChickenLittle__calc_center(void) asm("kn__ChickenLittle__calc_center");
+V11a858 kn__ChickenLittle__calc_center(void) {
     u8* c = kn__getCamera(1);
     V11a858 p = kn__Camera__getEyeFromMatrix(c);
     f32 x = *(f32*)(c + 0x18);
@@ -189,8 +189,8 @@ V11a858 func_0011a858(void) {
 
 // ---- 0011a900 from src/anon/batch_w5.cpp
 namespace n0011a900 {
-void* func_0011a900(void* dst, u8* src) asm("func_0011a900");
-void* func_0011a900(void* dst, u8* src) {
+void* kn__ChickenLittle__get_shoot_target(void* dst, u8* src) asm("kn__ChickenLittle__get_shoot_target");
+void* kn__ChickenLittle__get_shoot_target(void* dst, u8* src) {
     src += 0x40;
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(dst), "r"(src) : "$8", "memory");
     return dst;
@@ -199,8 +199,8 @@ void* func_0011a900(void* dst, u8* src) {
 
 // ---- 0011a918 from src/anon/batch_w1.cpp
 namespace n0011a918 {
-void func_0011a918(u8* d, u8* s) asm("func_0011a918");
-void func_0011a918(u8* d, u8* s) {
+void kn__ChickenLittle__set_shoot_target(u8* d, u8* s) asm("kn__ChickenLittle__set_shoot_target");
+void kn__ChickenLittle__set_shoot_target(u8* d, u8* s) {
     d += 64;
     if (d != s) {
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
@@ -255,15 +255,15 @@ s32 W1680_can_attack(W1680Tgt*) asm("_ZNK2YS6TARGET10can_attackEv");
 s32 W1680_is_culling(s32) asm("_ZN2YS3OBJ10is_cullingEv");
 f32 W1680_getScreenZ(void*) asm("_ZNK2kn10Projection10getScreenZEv");
 s32 YS__TARGET__each(W1680Tgt*, s32) asm("YS__TARGET__each");
-s32 func_00112d90(W1680Tgt*) asm("func_00112d90");
+s32 kn__Friend__is_active_enemy_target(W1680Tgt*) asm("kn__Friend__is_active_enemy_target");
 void* kn__getProjection(s32) asm("kn__getProjection");
 W1680Cam* kn__getCamera(s32) asm("kn__getCamera");
 W1680QW YS__TARGET__get_pos(W1680Tgt*) asm("YS__TARGET__get_pos");
 f32 fabsf(f32) asm("fabsf");
 // The camera's matrix (null camera reads address 0, as retail does).
 static inline W1680Mtx& W1680_camMtx(W1680Cam* c) { return c ? c->m : *(W1680Mtx*)0; }
-void func_0011a938(W1680Self2* self, W1680Tgt* out, f32 fx, f32 fy) asm("func_0011a938");
-void func_0011a938(W1680Self2* self, W1680Tgt* out, f32 fx, f32 fy) {
+void kn__ChickenLittle__get_nearest_target(W1680Self2* self, W1680Tgt* out, f32 fx, f32 fy) asm("kn__ChickenLittle__get_nearest_target");
+void kn__ChickenLittle__get_nearest_target(W1680Self2* self, W1680Tgt* out, f32 fx, f32 fy) {
     out->clear();
     f32 sz = W1680_getScreenZ(kn__getProjection(0));
     // The call sits inside the constructor's argument: the copy constructor's `this` is live across it,
@@ -279,7 +279,7 @@ void func_0011a938(W1680Self2* self, W1680Tgt* out, f32 fx, f32 fy) {
     s32 k = 0;
     W1680Mtx* pm = &m;
     while ((k = YS__TARGET__each(&it, k)) != 0) {
-        if (!func_00112d90(&it)) continue;
+        if (!kn__Friend__is_active_enemy_target(&it)) continue;
         if (!W1680_can_attack(&it)) continue;
         if (W1680_is_culling(it.a)) continue;
         W1680QW p2;
@@ -335,24 +335,24 @@ s32 W1650_IsExec() asm("_ZN2YS5EVENT6IsExecEv");
 void W1650_LockOn_show() asm("_ZN2dk6LockOn4showEv");
 void W1650_FPSCamera_adjust() asm("_ZN2dk9FPSCamera6adjustEv");
 s32 YS__TARGET__each(W1650Tgt*, s32) asm("YS__TARGET__each");
-s32 func_00135c88(void*, s32) asm("func_00135c88");
-s32 func_00135d00(void*, s32) asm("func_00135d00");
-void func_00135bd0(void*, s32) asm("func_00135bd0");
+s32 kn__ObjObserver__getIndex(void*, s32) asm("kn__ObjObserver__getIndex");
+s32 kn__ObjObserver__getEntry(void*, s32) asm("kn__ObjObserver__getEntry");
+void kn__ObjObserver__addEntry(void*, s32) asm("kn__ObjObserver__addEntry");
 void dk__LockOn__end(W1650Lock*) asm("dk__LockOn__end");
 W1650Lock* func_0013e610(s32) asm("func_0013e610");
 W1650QW YS__TARGET__get_pos(W1650Tgt*) asm("YS__TARGET__get_pos");
-W1650QW func_0011a858(W1650Fps*) asm("func_0011a858");
+W1650QW kn__ChickenLittle__calc_center(W1650Fps*) asm("kn__ChickenLittle__calc_center");
 static inline s32 W1650_next(void* obs, s32 prev) {
     s32 i = 0;
     if (prev != 0) {
-        i = func_00135c88(obs, prev);
+        i = kn__ObjObserver__getIndex(obs, prev);
         i = i < 0 ? 0 : i + 1;
     }
     return i;
 }
 static inline bool W1650_valid(W1650Tgt* t) { return W1650_is_exist(t) && t->a != 0; }
-void func_0011ac10(W1650Fps* self) asm("func_0011ac10");
-void func_0011ac10(W1650Fps* self) {
+void kn__ChickenLittle__update_lockon(W1650Fps* self) asm("kn__ChickenLittle__update_lockon");
+void kn__ChickenLittle__update_lockon(W1650Fps* self) {
     bool fps = false;
     void* obs = W1650_getObjObserver(self->fr);
     W1650Party* pc = W1650_getPartyChara(0);
@@ -370,10 +370,10 @@ void func_0011ac10(W1650Fps* self) {
         while ((k = YS__TARGET__each(&it, k)) != 0) {
             if (!W1650_can_attack(&it)) continue;
             if (W1650_is_culling(it.a)) continue;
-            if (func_00135c88(obs, it.a) >= 0) continue;
+            if (kn__ObjObserver__getIndex(obs, it.a) >= 0) continue;
             o = it.a;
             self->fr->target = it;
-            func_00135bd0(obs, o);
+            kn__ObjObserver__addEntry(obs, o);
             break;
         }
         }
@@ -381,7 +381,7 @@ void func_0011ac10(W1650Fps* self) {
             s32 n = W1650_getEntryNum(obs);
             s32 start = W1650_next(obs, prev);
             for (s32 i = start; i < start + n; i++) {
-                o = func_00135d00(obs, i);
+                o = kn__ObjObserver__getEntry(obs, i);
                 it.clear();
                 W1650_set_obj(&it, o, 0);
                 s32 j = 0;
@@ -410,7 +410,7 @@ void func_0011ac10(W1650Fps* self) {
     if (W1650_can_attack(&self->fr->target)) {
         self->pos = YS__TARGET__get_pos(&self->fr->target);
     } else {
-        self->pos = func_0011a858(self);
+        self->pos = kn__ChickenLittle__calc_center(self);
         kind = 3;
     }
     if (!W1650_IsExec()) {
@@ -433,13 +433,13 @@ void func_0011ac10(W1650Fps* self) {
 // ---- 0011b038 from src/anon/batch_w48.cpp
 namespace n0011b038 {
 s32 func_00111e38(s32) asm("func_00111e38");
-void func_0011ac10(s32) asm("func_0011ac10");
+void kn__ChickenLittle__update_lockon(s32) asm("kn__ChickenLittle__update_lockon");
 u8* kn__getCamera(s32) asm("kn__getCamera");
 void func_0016aef0(s32, f32*) asm("func_0016aef0");
-void func_0011b038(s32 a) asm("func_0011b038");
-void func_0011b038(s32 a) {
+void kn__ChickenLittle__exec_fps(s32 a) asm("kn__ChickenLittle__exec_fps");
+void kn__ChickenLittle__exec_fps(s32 a) {
     s32 h = func_00111e38(0);
-    func_0011ac10(a);
+    kn__ChickenLittle__update_lockon(a);
     u8* p = kn__getCamera(1);
     f32 v[4];
     f32 x = *(f32*)(p + 24);

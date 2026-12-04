@@ -93,17 +93,17 @@ struct Cam10ff08 {
 };
 extern s8 D_003a9618 asm("D_003a9618");
 extern Cand10ff08 D_003a9620[32] asm("D_003a9620");
-s32 func_0010fb10(Cam10ff08*) asm("func_0010fb10");
+s32 kn__Friend__emergencyAction(Cam10ff08*) asm("kn__Friend__emergencyAction");
 s32 func_0010f8d0(Cam10ff08*) asm("func_0010f8d0");
-s32 func_001137e0(Who10ff08*) asm("func_001137e0");
+s32 kn__FriendPersonality__getActionTblSize(Who10ff08*) asm("kn__FriendPersonality__getActionTblSize");
 Ent10ff08* kn__FriendPersonality__getActionTable(Who10ff08*) asm("kn__FriendPersonality__getActionTable");
 s32 YS__SHEET__is_mpdrive(Other10ff08*) asm("YS__SHEET__is_mpdrive");
 s32 func_0010f648(s32) asm("func_0010f648");
 s32 func_0010f600(Cam10ff08*) asm("func_0010f600");
-f32 func_0010f660(void) asm("func_0010f660");
-f32 func_001142b0(Who10ff08*) asm("func_001142b0");
-s32 func_001137f0(Who10ff08*) asm("func_001137f0");
-Pt10ff08* func_00113808(Who10ff08*, s32) asm("func_00113808");
+f32 kn__Friend__getFRand(void) asm("kn__Friend__getFRand");
+f32 kn__FriendPersonality__getHopRatio(Who10ff08*) asm("kn__FriendPersonality__getHopRatio");
+s32 kn__FriendPersonality__getHopParamNum(Who10ff08*) asm("kn__FriendPersonality__getHopParamNum");
+Pt10ff08* kn__FriendPersonality__getHopParam(Who10ff08*, s32) asm("kn__FriendPersonality__getHopParam");
 void func_0010c9f8(Cam10ff08*, f32, f32, f32, f32, f32) asm("func_0010c9f8");
 void func_0010ef28(Cam10ff08*, Ent10ff08*) asm("func_0010ef28");
 void func_0010eed8(Cam10ff08*, Ent10ff08*, s32) asm("func_0010eed8");
@@ -112,16 +112,16 @@ Ent10ff08* func_0010fea0(Cam10ff08*) asm("func_0010fea0");
 u8* func_00112570(Cam10ff08*) asm("func_00112570");
 void YS__OBJ__set_wish_dir(Cam10ff08*, V10ff08*) asm("YS__OBJ__set_wish_dir");
 /*TARGET 0010ff08*/
-// func_0010ff08: camera target choice. Collects candidate entities whose pick callback accepts them
+// kn__Friend__battleAction: camera target choice. Collects candidate entities whose pick callback accepts them
 // (pass 0 skips kind 2 and entities refused by YS__SHEET__is_mpdrive, pass 1 takes only kind 2), then picks one at random.
-void func_0010ff08(Cam10ff08* c) asm("func_0010ff08");
-// func_0010ff08: camera target choice. Collects candidate entities whose pick callback accepts them
+void kn__Friend__battleAction(Cam10ff08* c) asm("kn__Friend__battleAction");
+// kn__Friend__battleAction: camera target choice. Collects candidate entities whose pick callback accepts them
 // (pass 0 skips kind 2 and entities refused by YS__SHEET__is_mpdrive, pass 1 takes only kind 2), then picks one at random.
-void func_0010ff08(Cam10ff08* c)
+void kn__Friend__battleAction(Cam10ff08* c)
 {
-    if (func_0010fb10(c)) return;
+    if (kn__Friend__emergencyAction(c)) return;
     if (func_0010f8d0(c)) return;
-    s32 n = func_001137e0(c->who);
+    s32 n = kn__FriendPersonality__getActionTblSize(c->who);
     Ent10ff08* ents = kn__FriendPersonality__getActionTable(c->who);
     if (!D_003a9618) {
         Cand10ff08* p = D_003a9620;
@@ -146,10 +146,10 @@ void func_0010ff08(Cam10ff08* c)
             }
         }
     }
-    if (c->cur && (c->cur->flags & 2) && func_0010f600(c) && func_0010f660() < func_001142b0(c->who)) {
-        cnt = func_001137f0(c->who);
+    if (c->cur && (c->cur->flags & 2) && func_0010f600(c) && kn__Friend__getFRand() < kn__FriendPersonality__getHopRatio(c->who)) {
+        cnt = kn__FriendPersonality__getHopParamNum(c->who);
         if (cnt > 0) {
-            Pt10ff08* v = func_00113808(c->who, func_0010f648(cnt));
+            Pt10ff08* v = kn__FriendPersonality__getHopParam(c->who, func_0010f648(cnt));
             func_0010c9f8(c, v->x, v->y, v->z, v->w, v->r);
             c->count = 0;
             func_0010eed8(c, 0, 0);
@@ -231,7 +231,7 @@ found:
 // 00110500 (was src/anon/batch_w94.cpp)
 namespace n00110500 {
 void func_0010e810(u8*, u8*) asm("func_0010e810");
-f32 func_0010e7e0(u8*, s32) asm("func_0010e7e0");
+f32 kn__Friend__getMoveSpeed(u8*, s32) asm("kn__Friend__getMoveSpeed");
 // float2_get_by_index
 extern u8* D_00341708 asm("D_00341708");
 static inline f32 vlen(void* v) {
@@ -249,13 +249,13 @@ void kn__Friend__followPlayer(u8* p) {
     case 12:
     case 15:
     case 16:
-        if (func_0010e7e0(p, 1) < *(f32*)(p + 3084)) {  // float2_get_by_index
+        if (kn__Friend__getMoveSpeed(p, 1) < *(f32*)(p + 3084)) {  // float2_get_by_index
             f32 l = vlen(D_00341708 + 0x860);
             if (*(f32*)(p + 3084) < l) *(f32*)(p + 3084) = l + 2.0f;
         }
         break;
     case 13:
-        if (func_0010e7e0(p, 1) < *(f32*)(p + 3084)) {  // float2_get_by_index
+        if (kn__Friend__getMoveSpeed(p, 1) < *(f32*)(p + 3084)) {  // float2_get_by_index
             f32 l = vlen(D_00341708 + 0x860);
             if (*(f32*)(p + 3084) < l) *(f32*)(p + 3084) = l;
         }
@@ -347,12 +347,12 @@ struct O6a0 {
     V6a0 hist[6];       /* 3184: ring of recent directions */
     s32 hist_pos;       /* 3280 */
 };
-f32 func_0010e7e0(O6a0*, s32) asm("func_0010e7e0");
+f32 kn__Friend__getMoveSpeed(O6a0*, s32) asm("kn__Friend__getMoveSpeed");
 /*TARGET 001106a0*/
 /* 001106a0: smooth the look direction over the last six frames, then snap the zoom value (dir.w) to a level. */
-void func_001106a0(O6a0* o) asm("func_001106a0");
+void kn__Friend__adjustSpeed(O6a0* o) asm("kn__Friend__adjustSpeed");
 /* 001106a0: smooth the look direction over the last six frames, then snap the zoom value (dir.w) to a level. */
-void func_001106a0(O6a0* o)
+void kn__Friend__adjustSpeed(O6a0* o)
 {
     V6a0 v;
     s32 i;
@@ -370,15 +370,15 @@ void func_001106a0(O6a0* o)
     v.w = v.normalize() / 6.0f;
     o->dir = (o->dir + v) * 0.5f;
     {
-        f32 a = func_0010e7e0(o, 1);
-        f32 b = func_0010e7e0(o, 2);
+        f32 a = kn__Friend__getMoveSpeed(o, 1);
+        f32 b = kn__Friend__getMoveSpeed(o, 2);
         if (o->dir.w < b) {
             if (o->dir.w < a * 0.5f) o->dir.w = 0.0f;
             else if (o->dir.w < (a + b) * 0.5f) o->dir.w = a;
             else o->dir.w = b;
         }
     }
-    if (o->flags & 0x10) o->dir.w = func_0010e7e0(o, 1);
+    if (o->flags & 0x10) o->dir.w = kn__Friend__getMoveSpeed(o, 1);
 }
 }  // namespace n001106a0
 
@@ -387,21 +387,21 @@ namespace n001108f0 {
 struct C; struct CVt { void* f0; void* f4; void* f8; void (*f12)(C*); };
 struct C { CVt* vt; };
 void YS__FRIEND___OVR_exec_damage(u8*, u8*) asm("YS__FRIEND___OVR_exec_damage");
-s32 func_00112d28(u32) asm("func_00112d28");
+s32 kn__Friend__is_active_enemy_obj(u32) asm("kn__Friend__is_active_enemy_obj");
 void func_001108f0(u8* p, u8* m) asm("func_001108f0");
 void func_001108f0(u8* p, u8* m) {
     C* c = *(C**)(p + 2912);
     c->vt->f12(c);
     YS__FRIEND___OVR_exec_damage(p, m);
-    if (*(u32*)(m + 16) && func_00112d28(*(u32*)(m + 16))) *(u32*)(p + 3308) = *(u32*)(m + 16);
+    if (*(u32*)(m + 16) && kn__Friend__is_active_enemy_obj(*(u32*)(m + 16))) *(u32*)(p + 3308) = *(u32*)(m + 16);
 }
 }
 
 // 00110960 (was src/anon/auto80_199_queue.cpp)
 namespace n00110960 {
 /*TARGET 00110960*/
-void func_00110960(u8* a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00110960Phjjj");
-void func_00110960(u8* a0, u32 a1, u32 a2, u32 a3) {
+void kn__Friend___OVR_attack_callback(u8* a0, u32 a1, u32 a2, u32 a3) asm("_Z32kn__Friend___OVR_attack_callbackPhjjj");
+void kn__Friend___OVR_attack_callback(u8* a0, u32 a1, u32 a2, u32 a3) {
     u8* s0 = a0;
     u32 s3 = a1;
     u32 s1 = a2;

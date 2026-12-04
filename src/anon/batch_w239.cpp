@@ -15,7 +15,7 @@ extern u32 D_01d49980[];
 void YS__SACRIFICE__StartPart(void* a, f32 f) asm("_Z24YS__SACRIFICE__StartPartPvf");
 void YS__SACRIFICE__StartPart(void* a, f32 f);  // 0x001c97b0: definition moved into src/yasui/libys/sacrifice.cpp
 
-void func_00108698(void*);
+void kn__DrawParam__DrawParam(void*);
 void func_00144450(void*);
 void fmatrix_set_identity(void*);
 void func_0031e158(u32* a);  // 0x0031e158: definition moved into src/anon/unit_0031b9e0.cpp

@@ -30,7 +30,7 @@ kn__ModelBG__drawCommon:
 	sw	$6,52($29)
 	sw	$7,56($29)
 	sw	$8,60($29)
-	jal	func_0010ae90
+	jal	kn__VU1Draw__getContext
 	sw	$9,64($29)
 	sw	$2,68($29)
 	lui	$15,0x1
@@ -113,7 +113,7 @@ kn__ModelBG__drawCommon:
 	jal	draw_bind_texture
 	sw	$12,100($29)
 	lw	$4,52($29)
-	jal	func_00108730
+	jal	kn__DrawParam__setPacket
 	lw	$5,96($29)
 	addiu	$15,$2,80
 	beq	$15,$17,.L0011f950
@@ -216,7 +216,7 @@ kn__ModelBG__drawCommon:
 	lw	$4,96($29)
 	addu	$15,$10,$15
 	sw	$15,104($29)
-	jal	func_00109788
+	jal	kn__VU1Draw__entryImage
 	lw	$5,104($29)
 	beqz	$2,.L0011fab4
 	lw	$4,100($29)
@@ -329,7 +329,7 @@ kn__ModelBG__drawCommon:
 	dsra32	$11,$11,0x0
 	move	$8,$21
 	move	$9,$20
-	jal	func_001097e8
+	jal	kn__VU1Draw__makeSendImagePacket
 	move	$10,$19
 .L0011fc54:
 	addiu	$30,$30,-1
@@ -525,7 +525,7 @@ kn__ModelBG__drawCommon:
 	lw	$4,96($29)
 	lw	$7,20($29)
 	lw	$8,24($29)
-	jal	func_001093c8
+	jal	kn__VU1Draw__setModePacket
 	lw	$9,28($29)
 	lw	$15,16($29)
 	andi	$15,$15,0x20
@@ -698,7 +698,7 @@ kn__ModelBG__drawCommon:
 	addiu	$15,$15,144
 	addu	$12,$12,$15
 	addu	$18,$10,$12
-	jal	func_00109788
+	jal	kn__VU1Draw__entryImage
 	move	$5,$18
 	lhu	$14,4($16)
 	lui	$15,%hi(D_003a99f0)
@@ -732,7 +732,7 @@ kn__ModelBG__drawCommon:
 	lw	$4,0($16)
 	addiu	$16,$16,4
 	move	$5,$2
-	jal	func_001094e0
+	jal	kn__VU1Draw__checkVRAM
 	move	$4,$18
 	bgtzl	$17,.L001201e0
 	lw	$4,0($16)

@@ -65,7 +65,7 @@ extern "C" {
 struct Src1df2c0 { u8 pad[28]; f32 a[3], b[3], c[3]; };
 struct Cam1df2c0 { s32 v; u8 pad[12]; };
 struct O1df2c0 { u8 pad[64]; void* h; Src1df2c0* src; };
-void func_00102180(Cam1df2c0*);
+void GAME_MODE__getExecMode(Cam1df2c0*);
 s32 func_00104190(void);
 u8* kn__getCamera(s32);
 void fmatrix_set_identity(W1df2c0Mtx*);

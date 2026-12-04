@@ -11,24 +11,24 @@ struct W1657Obj {
 };
 struct W1657Accu { W1657FdeVec* linear; W1657FdeVec* erratic; };
 typedef int (*W1657FdeCmp)(W1657Obj*, W1657Fde*, W1657Fde*);
-u32 func_00100ec8(W1657Obj*, W1657Fde*);  // classify_object_over_fdes
-void func_00101050(W1657Obj*, W1657Accu*, W1657Fde*);  // add_fdes
-void func_00101b98(W1657Obj*, W1657FdeCmp, W1657FdeVec*, W1657FdeVec*);  // fde_split
+u32 classify_object_over_fdes(W1657Obj*, W1657Fde*);  // classify_object_over_fdes
+void add_fdes(W1657Obj*, W1657Accu*, W1657Fde*);  // add_fdes
+void fde_split(W1657Obj*, W1657FdeCmp, W1657FdeVec*, W1657FdeVec*);  // fde_split
 int func_00100a78(W1657Obj*, W1657Fde*, W1657Fde*);  // fde_unencoded_compare
-int func_00100aa0(W1657Obj*, W1657Fde*, W1657Fde*);  // fde_single_encoding_compare
-int func_00100b70(W1657Obj*, W1657Fde*, W1657Fde*);  // fde_mixed_encoding_compare
+int fde_single_encoding_compare(W1657Obj*, W1657Fde*, W1657Fde*);  // fde_single_encoding_compare
+int fde_mixed_encoding_compare(W1657Obj*, W1657Fde*, W1657Fde*);  // fde_mixed_encoding_compare
 void* malloc(u32);  // malloc
 void func_002fd408(void*);  // free
-u32 func_00100920(u8, W1657Obj*);  // base_from_object
-s32 func_001009a0(u8*);  // get_cie_encoding
-u8* func_001004c0(u8, u32, void*, u32*);  // read_encoded_value_with_base
-W1657Fde* func_001011e0(W1657Obj*, W1657Fde*, void*);  // linear_search_fdes
-void func_00101848(W1657Obj*);  // init_object
+u32 base_from_object(u8, W1657Obj*);  // base_from_object
+s32 get_cie_encoding(u8*);  // get_cie_encoding
+u8* fde_read_encoded_value_with_base(u8, u32, void*, u32*);  // read_encoded_value_with_base
+W1657Fde* linear_search_fdes(W1657Obj*, W1657Fde*, void*);  // linear_search_fdes
+void init_object(W1657Obj*);  // init_object
 __attribute__((noreturn)) void func_002fd160(void);  // abort
 
 #define SWAP(x, y) do { W1657Fde* tmp = x; x = y; y = tmp; } while (0)
 // frame_heapsort: heap-sort an FDE vector with the given compare function.
-void func_00100c40(W1657Obj* ob, W1657FdeCmp fde_compare, W1657FdeVec* erratic);  // 0x00100c40: definition moved into src/libgcc/unwind-dw2-fde.c
+void frame_heapsort(W1657Obj* ob, W1657FdeCmp fde_compare, W1657FdeVec* erratic);  // 0x00100c40: definition moved into src/libgcc/unwind-dw2-fde.c
 #undef SWAP
 
 static inline __attribute__((always_inline)) W1657Fde* binary_search_unencoded_fdes(W1657Obj* ob, void* pc)
@@ -51,15 +51,15 @@ static inline __attribute__((always_inline)) W1657Fde* binary_search_single_enco
 {
     W1657FdeVec* vec = ob->u.sort;
     int encoding = ob->s.b.encoding;
-    u32 base = func_00100920(encoding, ob);
+    u32 base = base_from_object(encoding, ob);
     u32 lo, hi;
     for (lo = 0, hi = vec->count; lo < hi;) {
         u32 i = (lo + hi) / 2;
         W1657Fde* f = vec->array[i];
         u32 pc_begin, pc_range;
         u8* p;
-        p = func_001004c0(encoding, base, f->pc_begin, &pc_begin);
-        func_001004c0(encoding & 0x0F, 0, p, &pc_range);
+        p = fde_read_encoded_value_with_base(encoding, base, f->pc_begin, &pc_begin);
+        fde_read_encoded_value_with_base(encoding & 0x0F, 0, p, &pc_range);
         if ((u32)pc < pc_begin) hi = i;
         else if ((u32)pc >= pc_begin + pc_range) lo = i + 1;
         else return f;
@@ -77,9 +77,9 @@ static inline __attribute__((always_inline)) W1657Fde* binary_search_mixed_encod
         u32 pc_begin, pc_range;
         u8* p;
         int encoding;
-        encoding = func_001009a0((u8*)&f->CIE_delta - f->CIE_delta);
-        p = func_001004c0(encoding, func_00100920(encoding, ob), f->pc_begin, &pc_begin);
-        func_001004c0(encoding & 0x0F, 0, p, &pc_range);
+        encoding = get_cie_encoding((u8*)&f->CIE_delta - f->CIE_delta);
+        p = fde_read_encoded_value_with_base(encoding, base_from_object(encoding, ob), f->pc_begin, &pc_begin);
+        fde_read_encoded_value_with_base(encoding & 0x0F, 0, p, &pc_range);
         if ((u32)pc < pc_begin) hi = i;
         else if ((u32)pc >= pc_begin + pc_range) lo = i + 1;
         else return f;
@@ -88,7 +88,7 @@ static inline __attribute__((always_inline)) W1657Fde* binary_search_mixed_encod
 }
 
 // search_object: find the FDE of ob that covers pc (sorting the object first if possible).
-W1657Fde* func_00101388(W1657Obj* ob, void* pc);  // 0x00101388: definition moved into src/libgcc/unwind-dw2-fde.c
+W1657Fde* search_object(W1657Obj* ob, void* pc);  // 0x00101388: definition moved into src/libgcc/unwind-dw2-fde.c
 
 static inline __attribute__((always_inline)) int start_fde_sort(W1657Accu* accu, u32 count)
 {
@@ -127,20 +127,20 @@ static inline __attribute__((always_inline)) void end_fde_sort(W1657Obj* ob, W16
 {
     W1657FdeCmp fde_compare;
     if (accu->linear && accu->linear->count != count) func_002fd160();  // abort
-    if ((int)ob->s.b.mixed_encoding) fde_compare = func_00100b70;
+    if ((int)ob->s.b.mixed_encoding) fde_compare = fde_mixed_encoding_compare;
     else if ((int)ob->s.b.encoding == 0) fde_compare = func_00100a78;
-    else fde_compare = func_00100aa0;
+    else fde_compare = fde_single_encoding_compare;
     if (accu->erratic) {
-        func_00101b98(ob, fde_compare, accu->linear, accu->erratic);  // fde_split
+        fde_split(ob, fde_compare, accu->linear, accu->erratic);  // fde_split
         if (accu->linear->count + accu->erratic->count != count) func_002fd160();  // abort
-        func_00100c40(ob, fde_compare, accu->erratic);  // frame_heapsort
+        frame_heapsort(ob, fde_compare, accu->erratic);  // frame_heapsort
         fde_merge(ob, fde_compare, accu->linear, accu->erratic);
         func_002fd408(accu->erratic);  // free
     } else {
-        func_00100c40(ob, fde_compare, accu->linear);  // frame_heapsort
+        frame_heapsort(ob, fde_compare, accu->linear);  // frame_heapsort
     }
 }
 
 // init_object: count, collect and sort the FDEs of an object.
-void func_00101848(W1657Obj* ob);  // 0x00101848: definition moved into src/libgcc/unwind-dw2-fde.c
+void init_object(W1657Obj* ob);  // 0x00101848: definition moved into src/libgcc/unwind-dw2-fde.c
 }

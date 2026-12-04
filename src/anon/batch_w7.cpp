@@ -1,7 +1,7 @@
 #include "../common/types.h"
 
 extern "C" {
-f32 func_00106558(f32);
+f32 kn__vrandf(f32);
 u32 func_001c8cd8(void);
 void kn__Genie__changeForm(u32, u32);
 void func_001391c8(u32, u32, u32);
@@ -70,7 +70,7 @@ struct VObj { void** vtbl; };
 struct Args { u32 a; u32 b; f32 c; u32 d; };
 
 // Symbol table names this with eight u32 params; the body takes floats in f12/f13.
-f32 func_001065a8(f32 a, f32 b) asm("_Z13func_001065a8jjjjjjjj");
+f32 kn__vrandf_range(f32 a, f32 b) asm("_Z16kn__vrandf_rangejjjjjjjj");
 // 001065a8: moved to src/anon/unit_00106490.cpp
 
 void func_00119c88(u32 a0);  // 0x00119c88: definition moved into src/anon/unit_00119bf8.cpp

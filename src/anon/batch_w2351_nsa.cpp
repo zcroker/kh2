@@ -37,7 +37,7 @@ typedef void (*EntFn2040)(Ent2040*, Res2040*);
 
 extern "C" {
 s32 YS__ATTACK__is_strike(Ctx2040*, Ent2040*);
-Info2040* func_00112f88(Ent2040**);
+Info2040* kn__Friend__target2hitCollision(Ent2040**);
 void YS__COLLISION__set(Q2040*, Ent2040*, Info2040*);
 f32 func_0018a970(Q2040*, V2040);
 Res2040* YS__ATTACK__strike(Ctx2040*, Ent2040*, u16, u8);
@@ -51,7 +51,7 @@ void YS__HITMARK__Add(void*);
 extern "C" {
 // Moves pos toward the target the query found, then runs the entity's hit callback and,
 // for id >= 0, spawns effect id at the new position facing dir.
-s32 func_001130b0(V2040* pos, Ent2040** pe, Ctx2040* ctx, s32 id);  // 0x001130b0: definition moved into src/anon/unit_001117d8.cpp
+s32 kn__Friend__strike(V2040* pos, Ent2040** pe, Ctx2040* ctx, s32 id);  // 0x001130b0: definition moved into src/anon/unit_001117d8.cpp
 }
 
 extern "C" {

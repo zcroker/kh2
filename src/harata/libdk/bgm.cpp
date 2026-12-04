@@ -113,10 +113,10 @@ void dk::BGM::fieldExit() {
 
 extern "C" {
 s32 func_00136b28(s32 i, s32 v) { return D_00347d30[i].id == v; }
-void func_00136b48(s32 i, s32 v) { D_00347d30[i].id = v; }
-void func_00136b60(s32 i, s32 v) { D_00347d30[i].cur = v; }
-void func_00136b78(s32 i, s32 v) { D_00347d30[i].vol = v; }
-s32 func_00136b90(s32 i) { return D_00347d30[i].vol; }
+void bgm_slot_set_id(s32 i, s32 v) { D_00347d30[i].id = v; }
+void bgm_slot_set_cur(s32 i, s32 v) { D_00347d30[i].cur = v; }
+void bgm_slot_set_volume(s32 i, s32 v) { D_00347d30[i].vol = v; }
+s32 bgm_slot_get_volume(s32 i) { return D_00347d30[i].vol; }
 
 // Load the music118 sound data into a temporary 64-byte aligned buffer, send it, free it.
 void func_00136ba8(u32 a) {
@@ -139,7 +139,7 @@ void func_00136cf0(void) {
     if (ssl_bgm_play_pending_count(1) != 0) {
         if (D_00347d40 != 0) {
             SOUND__bgmFadeOut(240, 1);
-            func_00136b78(1, 0);
+            bgm_slot_set_volume(1, 0);
         }
     }
 }
@@ -167,13 +167,13 @@ void dk__BGM__areaRead(W1618Req* r) {
     if (D_00347d30_bgm[0].flags & 2) {
         D_00347d50 = 0;
         SOUND__bgmPlay(0, 0x3000, 0x3000, 0, 0, 0);
-        func_00136b78(0, 0x3000);
+        bgm_slot_set_volume(0, 0x3000);
         return;
     }
-    if (func_00136b90(0) != 0x3000) {
+    if (bgm_slot_get_volume(0) != 0x3000) {
         if (D_00347d30_bgm[0].f0 == 0) return;
         if (func_00225540()) {
-            s32 v = func_00136b90(0);
+            s32 v = bgm_slot_get_volume(0);
             if (ssl_bgm_play_pending_count(0)) {
                 W1618_bgmFade(0, v, 20);
             } else {
@@ -181,14 +181,14 @@ void dk__BGM__areaRead(W1618Req* r) {
                 v = 0x3000;
                 D_00347d50 = 0;
             }
-            func_00136b78(0, v);
-        } else if (func_00136b90(0) == 0) {
+            bgm_slot_set_volume(0, v);
+        } else if (bgm_slot_get_volume(0) == 0) {
             D_00347d50 = 0;
             SOUND__bgmPlay(0, 0x3000, 0x3000, 0, 0, 0);
-            func_00136b78(0, 0x3000);
+            bgm_slot_set_volume(0, 0x3000);
         } else {
             W1618_bgmFade(0, 0x3000, 20);
-            func_00136b78(0, 0x3000);
+            bgm_slot_set_volume(0, 0x3000);
         }
         func_00136cf0();
     } else {
@@ -198,7 +198,7 @@ void dk__BGM__areaRead(W1618Req* r) {
         if (ssl_bgm_play_pending_count(0)) return;
         D_00347d50 = 0;
         SOUND__bgmPlay(0, 0, 0x3000, 20, 1, 0);
-        func_00136b78(0, 0x3000);
+        bgm_slot_set_volume(0, 0x3000);
         func_00136cf0();
     }
 }
@@ -254,7 +254,7 @@ void dk__BGM__typeHold(Pair36fd0* arg) {
                         d->f |= 1;
                     }
                 } else {
-                    func_00136b78(0, 0);
+                    bgm_slot_set_volume(0, 0);
                 }
             }
         }
@@ -289,7 +289,7 @@ void dk__BGM__typeChange(Pair36fd0* arg) {
                 p->flags = f | 3;
             }
         } else {
-            func_00136b78(i, 0);
+            bgm_slot_set_volume(i, 0);
         }
     }
 }
@@ -346,8 +346,8 @@ void dk__BGM__Continue(void) {
     D_00347d55 = 0;
     if (D_00347d30_w != 0) {
         SOUND__bgmPlay(0, 12288, 12288, 0, 0, 0);
-        func_00136b78(0, 12288);
-        func_00136b78(1, 0);
+        bgm_slot_set_volume(0, 12288);
+        bgm_slot_set_volume(1, 0);
     }
     BGSE_clearOff();
     dk__BGSE__playBackGroundSe();

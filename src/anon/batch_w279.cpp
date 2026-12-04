@@ -83,13 +83,13 @@ union W279H { s16 h; u8 c; };
 union W279P { f32* p; u8 c; };
 void sa__EVENT__set_scale_seq(u8* s);  // 0x0022e818: definition moved into src/anon/unit_0022d358.cpp
 
-// ---- func_00100ec8
-s32 func_001009a0(u8*);
-s32 func_00100920(u8, void*);  // classify_subtype
-void func_001004c0(u8, s32, u32*, u32*);
-u32 func_001003c8(u8);  // classify_arg_masked3
+// ---- classify_object_over_fdes
+s32 get_cie_encoding(u8*);
+s32 base_from_object(u8, void*);  // classify_subtype
+void fde_read_encoded_value_with_base(u8, s32, u32*, u32*);
+u32 fde_size_of_encoded_value(u8);  // classify_arg_masked3
 struct W279Obj { u32 min; u32 pad[3]; u64 lo : 2; u64 dirty : 1; u64 id : 8; u64 rest : 53; };
-s32 func_00100ec8(W279Obj* obj, u32* list);  // 0x00100ec8: definition moved into src/libgcc/unwind-dw2-fde.c
+s32 classify_object_over_fdes(W279Obj* obj, u32* list);  // 0x00100ec8: definition moved into src/libgcc/unwind-dw2-fde.c
 
 // ---- __d2b
 struct W279Big { W279Big* next; s32 k, maxwds, sign, wds; u32 x[1]; };

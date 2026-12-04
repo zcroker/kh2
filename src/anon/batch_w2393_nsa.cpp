@@ -26,7 +26,7 @@ static inline bool valid10da40(Hnd10da40* h) { return func_00190140(h) && h->id 
 /* 0010da40: copies into out the handle entry matching the current key (D_003417c4) that is
    nearest to self, or the cached handle D_003417b0 when it is valid and already matches. */
 extern "C" {
-void func_0010da40(void* self, s32 unused, Hnd10da40* out);  // 0x0010da40: definition moved into src/anon/unit_0010d900.cpp
+void kn__Friend__searchEnemy_playerTarget(void* self, s32 unused, Hnd10da40* out);  // 0x0010da40: definition moved into src/anon/unit_0010d900.cpp
 }
 
 #define W2393QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")

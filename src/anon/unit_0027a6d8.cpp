@@ -1064,7 +1064,7 @@ s32 func_0028b040(s32) asm("func_0028b040");
 s32 func_0027c3b8(s32) asm("func_0027c3b8");
 E27* Tz__CmCustom__GetFriendInfo(s32, s32) asm("Tz__CmCustom__GetFriendInfo");
 // state_dispatch_2_3
-u8* func_001145b0(u16) asm("func_001145b0");
+u8* kn__FriendSaveRam__item2index(u16) asm("kn__FriendSaveRam__item2index");
 u8* func_00281180(s32, s32) asm("func_00281180");
 void Tz__CmAbility__SetEquip(s32, s32) asm("Tz__CmAbility__SetEquip");
 #define REC(i) (D_0035f230 + (i) * 8)
@@ -1092,7 +1092,7 @@ void Tz__CmAbility__ChgEquip(void) {
     }
     if (i + 1 < 3) {
         REC(idx)[18] = v[i + 1].key;
-        sp_ = func_001145b0(*(u16*)(REC(idx) + 12));
+        sp_ = kn__FriendSaveRam__item2index(*(u16*)(REC(idx) + 12));
         w = func_00281180(D_0035f010, b);
         (sp_ + *(s32*)(w + 580))[245] = REC(idx)[18];
         ok = 1;
@@ -1148,7 +1148,7 @@ void func_0027aed8(u32, s32*, s32*) asm("func_0027aed8");
 s32 func_0027c3b8(u32) asm("func_0027c3b8");
 ColEnt* Tz__CmCustom__GetFriendInfo(u32, s32) asm("Tz__CmCustom__GetFriendInfo");
 // state_dispatch_2_3
-u8* func_001145b0(u32) asm("func_001145b0");
+u8* kn__FriendSaveRam__item2index(u32) asm("kn__FriendSaveRam__item2index");
 u8* func_00281180(u32, u32) asm("func_00281180");
 /*TARGET 0027c1c0*/
 void Tz__CmAbility__ChgEquipAbility(void) asm("Tz__CmAbility__ChgEquipAbility");
@@ -1167,7 +1167,7 @@ void Tz__CmAbility__ChgEquipAbility(void) {
     if (lock != 0) return;
     if (func_0027c3b8(x)) return;
     z = (u32)Tz__CmCustom__GetFriendInfo(4, -1);  // state_dispatch_2_3
-    y = (u32)func_001145b0(D_0035f230->s[x].id);
+    y = (u32)kn__FriendSaveRam__item2index(D_0035f230->s[x].id);
     x = func_0028b040(D_0035f01c);
     if (!x) return;
     u32 off = *(u32*)(func_00281180(D_0035f010, o1) + 580);

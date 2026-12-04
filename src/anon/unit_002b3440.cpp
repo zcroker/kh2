@@ -32,7 +32,7 @@ H3440* func_00294000(s32) asm("func_00294000");
 E3440* YS__JIGSAW__Each(E3440*) asm("YS__JIGSAW__Each");
 s32 YS__JIGSAW__is_get(E3440*) asm("YS__JIGSAW__is_get");
 s32 func_002b3ac8(s32) asm("func_002b3ac8");
-u32 func_001064a8(s32) asm("func_001064a8");
+u32 kn__vrand(s32) asm("kn__vrand");
 /*TARGET 002b3440*/
 void Tz__JmPuzzle__SetPiece(void) asm("Tz__JmPuzzle__SetPiece");
 void Tz__JmPuzzle__SetPiece(void) {
@@ -98,7 +98,7 @@ void Tz__JmPuzzle__SetPiece(void) {
         }
         lt2 = n < 2;
         for (j = 0; !lt2 && j < 256; j++) {
-            u32 a = func_001064a8(-1) % n;
+            u32 a = kn__vrand(-1) % n;
             s32 b = j % n;
             t = list[a];
             list[a] = list[b];
@@ -125,9 +125,9 @@ void Tz__JmPuzzle__SetPiece(void) {
             u8* s = (u8*)((i * 48 + list[j]) * 4 + (u32)data + 480);
             s[8] = ptrs[j]->b1;
             if (q[1] & ~0xf) {
-                u32 v = func_001064a8(8) & 3;
+                u32 v = kn__vrand(8) & 3;
                 s[9] = v;
-                if ((s8)s[8] == j && v == 0) s[9] = func_001064a8(8) % 3 + 1;
+                if ((s8)s[8] == j && v == 0) s[9] = kn__vrand(8) % 3 + 1;
             } else {
                 s[9] = 0;
             }
@@ -141,7 +141,7 @@ namespace n002b3908 {
 u8* func_00294000(s32) asm("func_00294000");
 u8* func_002a9d68(void) asm("func_002a9d68");
 u32 func_002b3ac8(s32) asm("_ZN2Tz8JmPuzzle12CalcMaxPieceEi");
-u32 func_001064a8(s32) asm("func_001064a8");
+u32 kn__vrand(s32) asm("kn__vrand");
 struct PzEnt { s8 id; u8 kind; u8 pad[14]; };
 struct PzTbl { u8 pad[8]; s32 count; u8 pad2[4]; PzEnt e[1]; };
 void func_002b3908(s32 sel) asm("func_002b3908");
@@ -166,7 +166,7 @@ void func_002b3908(s32 sel)
                 s32 n = func_002b3ac8(k);
                 for (j = 0; j < n; j++) arr[j] = n - 1 - j;
                 for (j = 0; j < 256; j++) {
-                    u32 a = func_001064a8(-1) % n;
+                    u32 a = kn__vrand(-1) % n;
                     s32 b = j % n;
                     s32 x = arr[a];
                     arr[a] = arr[b];
@@ -178,8 +178,8 @@ void func_002b3908(s32 sel)
                     u8* p = sv + 480 + jj * 4;
                     u8 r;
                     p[8] = arr[j];
-                    r = (p[9] = func_001064a8(8) & 3);
-                    if ((s8)p[8] == j && r == 0) p[9] = func_001064a8(8) % 3 + 1;
+                    r = (p[9] = kn__vrand(8) & 3);
+                    if ((s8)p[8] == j && r == 0) p[9] = kn__vrand(8) % 3 + 1;
                 }
             }
             i++;

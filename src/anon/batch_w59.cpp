@@ -39,9 +39,9 @@ void TASK_MANAGER__insertTask(void*, void*);
 void func_00133de8(void);
 void draw_reset_bound_texture(void);  // set_global_3756_return
 void func_00109340(void);  // to_109450_zero
-void func_0010a7d8(int, int, int);  // store_triple_bytes
-void func_0010a828(f32, f32);
-void func_0010a8a8(f32, f32);  // store_global_float_pair
+void kn__VU1Draw__setFogColor(int, int, int);  // store_triple_bytes
+void kn__VU1Draw__setFogRange(f32, f32);
+void kn__VU1Draw__setFogLimiter(f32, f32);  // store_global_float_pair
 extern u64 D_003a8e10;
 extern u8 D_00340eb0;
 void func_00109140(void);  // 00109140: moved to src/anon/unit_001085a8.cpp
@@ -49,8 +49,8 @@ void func_00109140(void);  // 00109140: moved to src/anon/unit_001085a8.cpp
 // --- 0010cce0
 // Advance the object iterator until an object passing the check is found.
 void* func_001b9bc8p(void*) asm("YS__OBJ__Each");
-bool func_00112d28(void*);
-void* func_0010cce0(void* p);  // 0x0010cce0: definition moved into src/anon/unit_0010b978.cpp
+bool kn__Friend__is_active_enemy_obj(void*);
+void* kn__Friend__eachEnemy(void* p);  // 0x0010cce0: definition moved into src/anon/unit_0010b978.cpp
 
 // --- 0013e2d8
 u32 func_0013a7e8(u32);
@@ -233,7 +233,7 @@ void Tz__CMenuHelp__Init(u32 a, u32 b, u32 c, u32 d, u32 e);  // 0x00263960: def
 u8* func_00167f18(u32);
 u32 func_00287db0(void);
 u32 func_00290740(u32);
-void func_001039f8(void);
+void MENU__pauseExit(void);
 void func_00242618(u32, u32);
 void func_00287da0(void);
 extern u32 D_0035f238;

@@ -51,7 +51,7 @@ extern f32 D_00363450;
 void func_0010c828(u8* p);  // 0x0010c828: definition moved into src/anon/unit_0010b978.cpp
 
 // 128-bit copy of *s into the quadword at d+0x40 (skipped on self-assignment).
-void func_0011a918(u8* d, u8* s);  // 0x0011a918: definition moved into src/anon/unit_0011a660.cpp
+void kn__ChickenLittle__set_shoot_target(u8* d, u8* s);  // 0x0011a918: definition moved into src/anon/unit_0011a660.cpp
 
 // Virtual call: slot 0.
 void func_00127da0(void** o);  // 0x00127da0: definition moved into src/anon/unit_00127a88.cpp

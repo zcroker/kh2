@@ -22,11 +22,11 @@ extern u32 D_00363c2c;
 
 // 001070a8: moved to src/naka/libkn/camera.cpp
 
-f32 func_0010f8a8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0010f8a8: definition moved into src/anon/unit_0010f338.cpp
+f32 kn__Friend__getActionTimer(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0010f8a8: definition moved into src/anon/unit_0010f338.cpp
 
-u32 func_0010f9e0(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0010f9e0: definition moved into src/anon/unit_0010f338.cpp
+u32 kn__Friend__isSameAction(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0010f9e0: definition moved into src/anon/unit_0010f338.cpp
 
-u32 func_00112730(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00112730: definition moved into src/anon/unit_001117d8.cpp
+u32 kn__Friend__setFlag(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00112730: definition moved into src/anon/unit_001117d8.cpp
 
 u32 func_00112760(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x00112760: definition moved into src/anon/unit_001117d8.cpp
 

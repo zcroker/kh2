@@ -29,16 +29,16 @@ extern U15c D_0034af30;
 extern Alloc15c* D_0034c738;
 void dk__BgObj__ctor_b(void*, E15c*, s32, V4w1574, V4w1574, V4w1574, s32, s32, s32, s32, s32);
 void func_0015c2a0(s32 base, u64 mask);  // 0x0015c2a0: definition moved into src/anon/unit_0015bab8.cpp
-f32 func_001142c0(s32);
+f32 kn__FriendPersonality__getSearchEnemyRange(s32);
 void func_00190128(Tgt10d*);
 QW10d* YS__OBJ__get_pos(Act10d*);
 void kn__Friend__setAttackTarget(s32, Tgt10d*, QW10d*, f32);
 s32 Tgt10d_is_exist(Tgt10d*) asm("_ZNK2YS6TARGET8is_existEv");
 s32 Tgt10d_can_attack(Tgt10d*) asm("_ZNK2YS6TARGET10can_attackEv");
 s32 YS__TARGET__each(Tgt10d*, s32);
-s32 func_00112d90(Tgt10d*);
+s32 kn__Friend__is_active_enemy_target(Tgt10d*);
 void YS__COLLISION__set(Hit10d*, s32, s32);
-void func_0010d2b8_impl(Act10d* self, void* unused, Tgt10d* out) asm("_Z13func_0010d2b8Pv");
+void func_0010d2b8_impl(Act10d* self, void* unused, Tgt10d* out) asm("_Z28kn__Friend__searchEnemy_freePv");
 void func_0010d2b8_impl(Act10d* self, void* unused, Tgt10d* out);  // 0x0010d2b8: definition moved into src/anon/unit_0010ce78.cpp
 void YS__TRPLAYER__ExecReflect(Obj187*, Ev187*, s32, s32, f32);
 s32 func_0019c090(Obj187*);

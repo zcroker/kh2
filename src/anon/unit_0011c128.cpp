@@ -256,7 +256,7 @@ namespace n0011c438 {
 void func_0011c438(u8* a0) asm("_Z13func_0011c438Ph");
 void func_0011c438(u8* a0) {
     u8* s0 = a0;
-    func_0011eea8(*(u32*)(a0 + 0x14), (u32)s0);
+    slist_remove_node(*(u32*)(a0 + 0x14), (u32)s0);
 
     u8* t7 = (u8*)D_00347930;
     u8* t5 = 0;
@@ -714,15 +714,15 @@ void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 s32 func_00134278() asm("func_00134278");
 void draw_reset_bound_texture() asm("draw_reset_bound_texture");
 void func_00109340() asm("func_00109340");
-void* func_0010ae90() asm("func_0010ae90");
+void* kn__VU1Draw__getContext() asm("kn__VU1Draw__getContext");
 void func_001344b8(s32) asm("func_001344b8");
-void func_0010a800(u8*, u8*, u8*) asm("func_0010a800");
-void func_00108998(void*) asm("func_00108998");
+void kn__VU1Draw__getFogColor(u8*, u8*, u8*) asm("kn__VU1Draw__getFogColor");
+void kn__VU1DrawContext__setVU1DrawDefaultEnv(void*) asm("kn__VU1DrawContext__setVU1DrawDefaultEnv");
 s32 func_0010abb8(s32) asm("func_0010abb8");
 s32 func_00109f58(s32, s32, u8) asm("func_00109f58");
 s32 func_00109ea8(s32, s32, u8) asm("func_00109ea8");
 void kn__VU1DrawContext__setPacket(void*, s32, u64, u64, s32, s32, u64, u64) asm("kn__VU1DrawContext__setPacket");
-void func_00108a10(void*) asm("func_00108a10");
+void kn__VU1DrawContext__setSystemDefaultEnv(void*) asm("kn__VU1DrawContext__setSystemDefaultEnv");
 void func_001342a8() asm("func_001342a8");
 s32 func_00133d38() asm("func_00133d38");
 void sceDmaSend(s32, s32) asm("sceDmaSend");
@@ -753,17 +753,17 @@ void func_0011cdf0(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0
     s32 saved = func_00134278();
     draw_reset_bound_texture();
     func_00109340();
-    void* pk = func_0010ae90();
+    void* pk = kn__VU1Draw__getContext();
     func_001344b8(64);
     u8 rgb[3];
     if (!(desc->flags & 2)) {
-        func_0010a800(&rgb[0], &rgb[1], &rgb[2]);
+        kn__VU1Draw__getFogColor(&rgb[0], &rgb[1], &rgb[2]);
     } else {
         rgb[0] = desc->r;
         rgb[1] = desc->g;
         rgb[2] = desc->b;
     }
-    func_00108998(pk);
+    kn__VU1DrawContext__setVU1DrawDefaultEnv(pk);
     s32 mode = 5;
     if (m->seq->id != 2) mode = 7;
     s32 old = func_0010abb8(mode);
@@ -792,7 +792,7 @@ void func_0011cdf0(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0
                       (u64)desc->b4 | ((u64)desc->b5 << 8) | ((u64)desc->b6 << 16) | ((u64)desc->b7 << 24) | ((u64)127 << 55));
         m->draw(&s->world, tbl, &d, s->base, s->p56, 1, xf);
     }
-    func_00108a10(pk);
+    kn__VU1DrawContext__setSystemDefaultEnv(pk);
     func_001342a8();
     func_0010abb8(old);
     sceDmaSend(func_00133d38(), saved);
@@ -1038,15 +1038,15 @@ struct Item11d740 {
     u8 pad56[8];
     M11d740 m;
 };
-s32 func_0010ae90() asm("func_0010ae90");
-void func_0010a918(s32) asm("func_0010a918");
-void func_00108698(Pkt11d740*) asm("func_00108698");
+s32 kn__VU1Draw__getContext() asm("kn__VU1Draw__getContext");
+void kn__VU1Draw__shadowEnv(s32) asm("kn__VU1Draw__shadowEnv");
+void kn__DrawParam__DrawParam(Pkt11d740*) asm("kn__DrawParam__DrawParam");
 Mdl11d740* kn__ModelMulti__getModel(Mdl11d740*, u32) asm("kn__ModelMulti__getModel");
-void func_0010ab08(s32) asm("func_0010ab08");
+void kn__VU1Draw__shadowTextureSoft(s32) asm("kn__VU1Draw__shadowTextureSoft");
 void kn__Vif1__openGsRegisterPacket() asm("kn__Vif1__openGsRegisterPacket");
 void kn__Vif1__setGsRegisterPacket(s32, u64) asm("kn__Vif1__setGsRegisterPacket");
 void kn__Vif1__closeGsRegisterPacket(s32) asm("kn__Vif1__closeGsRegisterPacket");
-void func_00108998(s32) asm("func_00108998");
+void kn__VU1DrawContext__setVU1DrawDefaultEnv(s32) asm("kn__VU1DrawContext__setVU1DrawDefaultEnv");
 void kn__Model__pushDisplayFlag(Mdl11d740*, s32) asm("kn__Model__pushDisplayFlag");
 void kn__Model__popDisplayFlag(Mdl11d740*, s32) asm("kn__Model__popDisplayFlag");
 /*TARGET 0011d740*/
@@ -1055,12 +1055,12 @@ void func_0011d740(Self11d740* s, s32 a1, Desc11d740* desc, s32 a3, M11d740* own
 // draw a null-terminated list of child models under a parent matrix, then the owner's own model
 void func_0011d740(Self11d740* s, s32 a1, Desc11d740* desc, s32 a3, M11d740* own, M11d740* parent, Item11d740** list, s32 mode)
 {
-    s32 pk = func_0010ae90();
+    s32 pk = kn__VU1Draw__getContext();
     if (list) {
-        func_0010a918(mode);
+        kn__VU1Draw__shadowEnv(mode);
         M11d740 local;
         Pkt11d740 pkt;
-        func_00108698(&pkt);
+        kn__DrawParam__DrawParam(&pkt);
         u64 v;
         switch (mode) {
         case 0: v = 0x10140; break;
@@ -1111,7 +1111,7 @@ void func_0011d740(Self11d740* s, s32 a1, Desc11d740* desc, s32 a3, M11d740* own
                     m->draw2(&local, o->tbl, &pkt, o->base, s->p56, 1, 0);
             }
         }
-        if (!(desc->lit())) func_0010ab08(mode);
+        if (!(desc->lit())) kn__VU1Draw__shadowTextureSoft(mode);
         kn__Vif1__openGsRegisterPacket();
         kn__Vif1__setGsRegisterPacket(76, 0x800d8);
         kn__Vif1__setGsRegisterPacket(78, 0x31000070);
@@ -1120,7 +1120,7 @@ void func_0011d740(Self11d740* s, s32 a1, Desc11d740* desc, s32 a3, M11d740* own
         kn__Vif1__setGsRegisterPacket(64, 0x019f000001ff0000ULL);
         kn__Vif1__closeGsRegisterPacket(1);
     }
-    func_00108998(pk);
+    kn__VU1DrawContext__setVU1DrawDefaultEnv(pk);
     kn__Vif1__openGsRegisterPacket();
     u64 t;
     if (!(desc->lit())) {
@@ -1258,9 +1258,9 @@ struct Self11de88 { u8 pad0[20]; Res11de88* res; u8 pad1[64 - 24]; M11de88 m64; 
 struct Desc11de88 { u32 flags; };
 struct Out11de88 { R11de88 v[4]; };
 struct Mat11de88 { M11de88 m; R11de88 e[2]; };
-void cam11de88_dtor(void*) asm("_Z13func_00134d58Pv");
+void cam11de88_dtor(void*) asm("_Z11LIGHT__dtorPv");
 void kn__mergeBoundingBox(V11de88*, void*) asm("kn__mergeBoundingBox");
-void func_00134d10(void*) asm("func_00134d10");
+void LIGHT__LIGHT(void*) asm("LIGHT__LIGHT");
 void func_00134d60(void*, V11de88*) asm("func_00134d60");
 void gm__CONVERT__CreateModel(void*, V11de88*, Out11de88*, Mat11de88*, void*) asm("gm__CONVERT__CreateModel");
 void* func_00135640(void) asm("func_00135640");
@@ -1269,7 +1269,7 @@ void func_0010abf0(Self11de88*, M11de88*, Desc11de88*, void*, Mat11de88*, Out11d
 struct Cam11de88 {
     V11de88 pos;
     f32 f[4];
-    Cam11de88() { func_00134d10(this); }
+    Cam11de88() { LIGHT__LIGHT(this); }
     ~Cam11de88() { cam11de88_dtor(this); }
 };
 /*TARGET 0011de88*/
@@ -1871,8 +1871,8 @@ namespace n0011eea8 {
 struct W211Node { W211Node* n0; W211Node* next; };
 struct W211List { u32 a; u32 b; W211Node* head; };
 /*TARGET 0011eea8*/
-void func_0011eea8(W211List* l, W211Node* x) asm("func_0011eea8");
-void func_0011eea8(W211List* l, W211Node* x) {
+void slist_remove_node(W211List* l, W211Node* x) asm("slist_remove_node");
+void slist_remove_node(W211List* l, W211Node* x) {
     W211Node* h = l->head;
     if (h == x) { l->head = x->next; return; }
     W211Node* c = h->next; W211Node* p = h;

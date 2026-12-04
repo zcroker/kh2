@@ -8,7 +8,7 @@ struct Obj850 {
 };
 Anim850* func_00132c68(Obj850*);
 void func_00132720(Obj850*, s32);
-u32 func_00106520(u16, s32);
+u32 kn__vrand_range(u16, s32);
 
 // Advance an object's key-frame cursor by dt * speed. A linked object copies
 // the cursor and timing of its link. Type-2 keys jump, type-3 keys stop.

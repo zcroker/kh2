@@ -407,7 +407,7 @@ void Tz__MenuBase__SaveMode(void);  // copy_globals_3words
 s32 func_00287db0(void);
 s32 func_0028acc8(u32);
 s32 func_00139d78(u32);
-void func_001039f8(void);
+void MENU__pauseExit(void);
 void ttpt_ctrl_sel(void);
 void Tz__TTPT__CtrlTop(void);
 s32 Tz__TTPT__Control(void);  // 0x0024d6c8: definition moved into src/anon/unit_0024cda8.cpp

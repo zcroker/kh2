@@ -45,10 +45,10 @@ s32 W1680_can_attack(W1680Tgt*) asm("_ZNK2YS6TARGET10can_attackEv");
 s32 W1680_is_culling(s32) asm("_ZN2YS3OBJ10is_cullingEv");
 f32 W1680_getScreenZ(void*) asm("_ZNK2kn10Projection10getScreenZEv");
 s32 YS__TARGET__each(W1680Tgt*, s32);
-s32 func_00112d90(W1680Tgt*);
+s32 kn__Friend__is_active_enemy_target(W1680Tgt*);
 void* kn__getProjection(s32);
 W1680Cam* kn__getCamera(s32);
 W1680QW YS__TARGET__get_pos(W1680Tgt*);
 f32 fabsf(f32);
-void func_0011a938(W1680Self2* self, W1680Tgt* out, f32 fx, f32 fy);  // 0x0011a938: definition moved into src/anon/unit_0011a660.cpp
+void kn__ChickenLittle__get_nearest_target(W1680Self2* self, W1680Tgt* out, f32 fx, f32 fy);  // 0x0011a938: definition moved into src/anon/unit_0011a660.cpp
 }

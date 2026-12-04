@@ -115,7 +115,7 @@ extern u8 D_001cad40 asm("D_001cad40");
 extern f32 D_00351fd8 asm("D_00351fd8");
 extern void* D_00361f60 asm("D_00361f60");
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get() asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
-s32 func_001064a8(s32) asm("func_001064a8");
+s32 kn__vrand(s32) asm("kn__vrand");
 void** func_002d1260() asm("func_002d1260");
 bool func_001ca9c0(Obj1832*) asm("func_001ca9c0");
 void func_001ca910(Obj1832*) asm("func_001ca910");
@@ -123,7 +123,7 @@ bool YS__PRIZEEFFECT_PO__phase_stop(Obj1832* self) asm("YS__PRIZEEFFECT_PO__phas
 bool YS__PRIZEEFFECT_PO__phase_stop(Obj1832* self) {
     if (YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get()) {
         QV1832* d = &self->dir;
-        self->b8 = func_001064a8(2);
+        self->b8 = kn__vrand(2);
         void** o = func_002d1260();
         QM1832* m = ((QM1832* (*)(void**))((void**)*o)[41])(o);
         *d = *m * self->pos;

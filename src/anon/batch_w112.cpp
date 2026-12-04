@@ -12,12 +12,12 @@ namespace n001011e0 {
 struct EhObj { u32 pc_begin, tbase, dbase, u; u64 sorted : 1, from_array : 1, mixed : 1, encoding : 8, count : 21; };
 struct EhFde { u32 length; s32 cie; u8 pc_begin[8]; };
 extern "C" {
-u32 func_00100920(u8, EhObj*);  // classify_subtype
-s32 func_001009a0(void*);
-u8* func_001004c0(u8, u32, u8*, u32*);
-u32 func_001003c8(u8);  // classify_arg_masked3
+u32 base_from_object(u8, EhObj*);  // classify_subtype
+s32 get_cie_encoding(void*);
+u8* fde_read_encoded_value_with_base(u8, u32, u8*, u32*);
+u32 fde_size_of_encoded_value(u8);  // classify_arg_masked3
 // linear_search_fdes: walks an FDE list for the entry covering pc.
-EhFde* func_001011e0(EhObj* ob, EhFde* fde, u32 pc);  // 0x001011e0: definition moved into src/libgcc/unwind-dw2-fde.c
+EhFde* linear_search_fdes(EhObj* ob, EhFde* fde, u32 pc);  // 0x001011e0: definition moved into src/libgcc/unwind-dw2-fde.c
 }
 }
 
@@ -42,7 +42,7 @@ static inline f32 vdot(const Vec4* a, const Vec4* b) {
 static inline void QvCopy(Vec4* d, Vec4* s) { if (d != s) QCOPY(d, s); }
 extern "C" {
 // Checks whether pos is in front of / reachable from the object with a ground ray test.
-s32 func_00110b00(u8* o, Vec4* pos, u32 a2);  // 0x00110b00: definition moved into src/anon/unit_00110b00.cpp
+s32 kn__Friend__canWarp(u8* o, Vec4* pos, u32 a2);  // 0x00110b00: definition moved into src/anon/unit_00110b00.cpp
 }
 }
 

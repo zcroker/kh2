@@ -19,7 +19,7 @@ extern u8 D_01f4a014[];
 // ---- 00110500
 extern "C" {
 void func_0010e810(u8*, u8*);
-f32 func_0010e7e0(u8*, s32);  // float2_get_by_index
+f32 kn__Friend__getMoveSpeed(u8*, s32);  // float2_get_by_index
 extern u8* D_00341708;
 
 static inline f32 vlen(void* v) {
@@ -230,9 +230,9 @@ u32 SOUND__getBgmFileName(s16);
 u8* func_00227a60(u32, s32);
 u32 sound_get_bgm_wave_filename_from_header(u32, u32*);
 void func_002bd230(u32, s16);
-void func_00136b48(s32, s16);  // entry16_set_word0
-void func_00136b60(s32, s16);
-void func_00136b78(s32, s32);  // entry16_set_field8
+void bgm_slot_set_id(s32, s16);  // entry16_set_word0
+void bgm_slot_set_cur(s32, s16);
+void bgm_slot_set_volume(s32, s32);  // entry16_set_field8
 void func_00225738(void);
 void transfer_request(s32, s32, u32, u32, void (*)(void), u8*);
 

@@ -176,7 +176,7 @@ namespace n00288400 {
 u32 func_00288400(u32 a0) asm("_Z13func_00288400j");
 u32 func_00288400(u32 a0) {
     if (D_0035f32a < 0) {
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     }
 
@@ -203,7 +203,7 @@ VT288* func_00243150(s32) asm("func_00243150");
 void Tz__CampMenu__InitPriority(void) asm("Tz__CampMenu__InitPriority");
 // set_state_30012
 VT288* func_00253330(s32) asm("func_00253330");
-void func_00103ea0(void (*)(void)) asm("func_00103ea0");
+void MENU__SetPauseExitCallBack(void (*)(void)) asm("MENU__SetPauseExitCallBack");
 // set_hook_ptr
 void func_00288638(void) asm("func_00288638");
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
@@ -230,7 +230,7 @@ void Tz__MenuBasic__MenuThread(void* ctx) {
         func_00243150(id)->f4();
     }
     D_0035f330 = 0;
-    func_00103ea0(func_00288638);  // set_hook_ptr
+    MENU__SetPauseExitCallBack(func_00288638);  // set_hook_ptr
     for (;;) {
         YI__IMAGE_CACHE__Clear();  // clear_64_entries_24
         func_00288870();

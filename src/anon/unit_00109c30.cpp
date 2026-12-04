@@ -20,8 +20,8 @@ extern u32 D_0033cc60 asm("D_0033cc60");
 extern u32 D_0033cc68 asm("D_0033cc68");
 extern Slot88* D_0033cc6c asm("D_0033cc6c");
 // Find the first free slot whose key matches the current key and clear it.
-Slot88* func_00109c30(void) asm("func_00109c30");
-Slot88* func_00109c30(void) {
+Slot88* kn__VU1Draw__getDrawQueue(void) asm("kn__VU1Draw__getDrawQueue");
+Slot88* kn__VU1Draw__getDrawQueue(void) {
     u32 i;
     Slot88* r = 0;
     for (i = 0; i < D_0033cc68; i++) {
@@ -46,8 +46,8 @@ namespace n00109cc0 {
 struct Obj109 { u8 pad[16]; u32 f16; };
 extern Obj109* D_0033cc90[] asm("D_0033cc90");
 extern u32 D_0033cc78[] asm("D_0033cc78");
-void func_00109cc0(s32 i, u32 v) asm("func_00109cc0");
-void func_00109cc0(s32 i, u32 v) {
+void kn__VU1Draw__linkDrawQueue(s32 i, u32 v) asm("kn__VU1Draw__linkDrawQueue");
+void kn__VU1Draw__linkDrawQueue(s32 i, u32 v) {
     if (!D_0033cc90[i]) D_0033cc78[i] = v;
     else D_0033cc90[i]->f16 = v;
     D_0033cc90[i] = (Obj109*)v;
@@ -60,12 +60,12 @@ struct W1821B38 { s64 d[7]; };
 struct W1821In { s32 a; s32 b; };
 struct W1821Ctx { s32 x; W1821In* in; };
 struct W1821N { s32 a0; W1821Ctx* ctx; s32 a3; s32 a4; u8 pad[8]; W1821B38 b; };
-W1821N* func_00109c30() asm("func_00109c30");
-void func_00109cc0(s32, W1821N*) asm("func_00109cc0");
+W1821N* kn__VU1Draw__getDrawQueue() asm("kn__VU1Draw__getDrawQueue");
+void kn__VU1Draw__linkDrawQueue(s32, W1821N*) asm("kn__VU1Draw__linkDrawQueue");
 extern s32 D_0033cca4 asm("D_0033cca4");
 W1821N* kn__VU1Draw__draw(s32 a0, W1821B38* b, W1821Ctx* c, s32 a3, s32 a4) asm("kn__VU1Draw__draw");
 W1821N* kn__VU1Draw__draw(s32 a0, W1821B38* b, W1821Ctx* c, s32 a3, s32 a4) {
-    W1821N* n = func_00109c30();
+    W1821N* n = kn__VU1Draw__getDrawQueue();
     s32 m = 4;
     n->a0 = a0;
     n->b = *b;
@@ -76,13 +76,13 @@ W1821N* kn__VU1Draw__draw(s32 a0, W1821B38* b, W1821Ctx* c, s32 a3, s32 a4) {
     if ((in->a ^ 2) == 0) {
         m = 2;
         if (in->b == 1) {
-            if (D_0033cca4 == 0) func_00109cc0(0, n);
-            else func_00109cc0(1, n);
+            if (D_0033cca4 == 0) kn__VU1Draw__linkDrawQueue(0, n);
+            else kn__VU1Draw__linkDrawQueue(1, n);
             D_0033cca4++;
             return n;
         }
     }
-    func_00109cc0(m, n);
+    kn__VU1Draw__linkDrawQueue(m, n);
     return n;
 }
 }  // namespace n00109d00
@@ -92,8 +92,8 @@ namespace n00109e18 {
 void func_00133e50(void*) asm("func_00133e50");
 // 00102670: moved to src/global/unit_001022c0.cpp
 // 00103398: Tz::MenuBasic::GetMenuNameId, moved to src/common/unit_001031b0.cpp
-void func_00109e18(BD_VALUE* bd) asm("func_00109e18");
-void func_00109e18(BD_VALUE* bd) { func_00133e50(bd); }
+void kn__VU1Draw__close(BD_VALUE* bd) asm("kn__VU1Draw__close");
+void kn__VU1Draw__close(BD_VALUE* bd) { func_00133e50(bd); }
 }  // namespace n00109e18
 
 // 00109e30 (from src/anon/batch_w1758_g.cpp)
@@ -103,8 +103,8 @@ s32 func_00133f60(void) asm("func_00133f60");
 void func_00133ea8(void) asm("func_00133ea8");
 void draw_reset_bound_texture(void) asm("draw_reset_bound_texture");
 void func_00109340(void) asm("func_00109340");
-s32 func_00109e30(int a) asm("func_00109e30");
-s32 func_00109e30(int a) {
+s32 kn__VU1Draw__kick(int a) asm("kn__VU1Draw__kick");
+s32 kn__VU1Draw__kick(int a) {
     s32 r;
     if ((u8)a) r = func_00133f80();
     else r = func_00133f60();
@@ -118,8 +118,8 @@ s32 func_00109e30(int a) {
 // 00109e90 (from src/anon/tiny.cpp)
 namespace n00109e90 {
 void func_001340e8(void*) asm("func_001340e8");
-void func_00109e90(BD_VALUE* bd) asm("func_00109e90");
-void func_00109e90(BD_VALUE* bd) { func_001340e8(bd); }
+void kn__VU1Draw__wait(BD_VALUE* bd) asm("kn__VU1Draw__wait");
+void kn__VU1Draw__wait(BD_VALUE* bd) { func_001340e8(bd); }
 }  // namespace n00109e90
 
 // 00109ea8 (from src/anon/batch_w1785.cpp)
@@ -377,7 +377,7 @@ namespace n0010a618 {
 void draw_reset_bound_texture(void) asm("draw_reset_bound_texture");
 void func_00109340(void) asm("func_00109340");
 void func_001344b8(u32) asm("func_001344b8");
-void func_00108998(void*) asm("func_00108998");
+void kn__VU1DrawContext__setVU1DrawDefaultEnv(void*) asm("kn__VU1DrawContext__setVU1DrawDefaultEnv");
 void kn__VU1DrawContext__setFogcol(void*, u64) asm("kn__VU1DrawContext__setFogcol");
 void kn__VU1DrawContext__flush(void*) asm("kn__VU1DrawContext__flush");
 void func_00109fe8(void*) asm("func_00109fe8");
@@ -387,7 +387,7 @@ u64 kn__VU1DrawContext__getTest(void*) asm("kn__VU1DrawContext__getTest");
 void kn__VU1DrawContext__setPacketForce(void*, u32, u64, u64, u64, u64, u64, u64) asm("kn__VU1DrawContext__setPacketForce");
 void func_0010a580(void*) asm("func_0010a580");
 void func_0010a4d0(void) asm("func_0010a4d0");
-void func_00108a10(void*) asm("func_00108a10");
+void kn__VU1DrawContext__setSystemDefaultEnv(void*) asm("kn__VU1DrawContext__setSystemDefaultEnv");
 void draw_buffers_reset(void) asm("draw_buffers_reset");
 extern void* D_0033cc78[5] asm("D_0033cc78");
 extern u8 D_00340ed0[3] asm("D_00340ed0");
@@ -399,7 +399,7 @@ void ctarget0_0010a618(void) {
     draw_reset_bound_texture();  // set_global_3756_return
     func_00109340();  // to_109450_zero
     func_001344b8(64);
-    func_00108998(D_00340ed8);
+    kn__VU1DrawContext__setVU1DrawDefaultEnv(D_00340ed8);
     kn__VU1DrawContext__setFogcol(D_00340ed8, (u64)D_00340ed0[0] | ((u64)D_00340ed0[1] << 8) | ((u64)D_00340ed0[2] << 16));
     kn__VU1DrawContext__flush(D_00340ed8);
     if (D_0033cc78[0]) {
@@ -430,7 +430,7 @@ void ctarget0_0010a618(void) {
     func_0010a4d0();
     D_00340ed4 = 11;
     func_0010a1d0(D_0033cc78[4]);
-    func_00108a10(D_00340ed8);
+    kn__VU1DrawContext__setSystemDefaultEnv(D_00340ed8);
     D_00340ed4 = 0;
     draw_buffers_reset();
 }
@@ -443,8 +443,8 @@ namespace n0010a7d8 {
 struct Rgb8 { u8 r, g, b; };
 extern Rgb8 D_00340ed0 asm("D_00340ed0");
 // Set the current RGB colour.
-void func_0010a7d8(u8 r, u8 g, u8 b) asm("func_0010a7d8");
-void func_0010a7d8(u8 r, u8 g, u8 b) {  // store_triple_bytes
+void kn__VU1Draw__setFogColor(u8 r, u8 g, u8 b) asm("kn__VU1Draw__setFogColor");
+void kn__VU1Draw__setFogColor(u8 r, u8 g, u8 b) {  // store_triple_bytes
     u8* c = (u8*)&D_00340ed0;
     c[0] = r;
     c[1] = g;
@@ -455,8 +455,8 @@ void func_0010a7d8(u8 r, u8 g, u8 b) {  // store_triple_bytes
 // 0010a800 (from src/anon/auto200_999.cpp)
 namespace n0010a800 {
 extern u8 D_00340ed0 asm("D_00340ed0");
-void func_0010a800(u8 *a0, u8 *a1, u8 *a2) asm("func_0010a800");
-void func_0010a800(u8 *a0, u8 *a1, u8 *a2) {  // copy_global_3bytes
+void kn__VU1Draw__getFogColor(u8 *a0, u8 *a1, u8 *a2) asm("kn__VU1Draw__getFogColor");
+void kn__VU1Draw__getFogColor(u8 *a0, u8 *a1, u8 *a2) {  // copy_global_3bytes
     u8 *p = &D_00340ed0;
     *a0 = p[0];
     *a1 = p[1];
@@ -467,8 +467,8 @@ void func_0010a800(u8 *a0, u8 *a1, u8 *a2) {  // copy_global_3bytes
 // 0010a828 (from src/anon/batch_w217.cpp)
 namespace n0010a828 {
 extern f32 D_00340eb4 asm("D_00340eb4"); extern f32 D_00340eb8 asm("D_00340eb8"); extern f32 D_00340ebc asm("D_00340ebc"); extern f32 D_00340ec0 asm("D_00340ec0");
-void func_0010a828(f32 a, f32 b) asm("func_0010a828");
-void func_0010a828(f32 a, f32 b) {
+void kn__VU1Draw__setFogRange(f32 a, f32 b) asm("kn__VU1Draw__setFogRange");
+void kn__VU1Draw__setFogRange(f32 a, f32 b) {
     D_00340eb8 = b;
     D_00340eb4 = a;
     f32 d = b - a;
@@ -490,8 +490,8 @@ void func_0010a888(f32* a, f32* b) {  // never written before
 // 0010a8a8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0010a8a8 {
 extern f32 D_00340ec8[] asm("D_00340ec8");
-void func_0010a8a8(f32 f12, f32 f13) asm("func_0010a8a8");
-void func_0010a8a8(f32 f12, f32 f13) {  // store_global_float_pair
+void kn__VU1Draw__setFogLimiter(f32 f12, f32 f13) asm("kn__VU1Draw__setFogLimiter");
+void kn__VU1Draw__setFogLimiter(f32 f12, f32 f13) {  // store_global_float_pair
     D_00340ec8[0] = f12;
     D_00340ec8[1] = f13;
 }
@@ -511,8 +511,8 @@ namespace n0010a8e0 {
 extern f32 D_00340ebc asm("D_00340ebc");
 extern f32 D_00340ec0 asm("D_00340ec0");
 extern f32 D_00340ec8[] asm("D_00340ec8");
-void func_0010a8e0(f32* a0) asm("func_0010a8e0");
-void func_0010a8e0(f32* a0) {
+void kn__VU1Draw__getFogParam(f32* a0) asm("kn__VU1Draw__getFogParam");
+void kn__VU1Draw__getFogParam(f32* a0) {
     a0[0] = D_00340ebc;
     a0[1] = D_00340ec0;
     a0[2] = D_00340ec8[0];

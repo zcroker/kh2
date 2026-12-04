@@ -2,16 +2,16 @@
 extern "C" {
 void func_00190128(u32*);
 void* func_00111e38(s32);
-s32 func_0010f6b8(void*, f32);  // count_reached_threshold
+s32 kn__Friend__checkHpRatio(void*, f32);  // count_reached_threshold
 u32 func_00190140(u32*);
 void func_00190878(u32*, void*, s32);
-void func_0010cbc8(u32, s32, void*, s32);
+void kn__Friend__setCommandItem(u32, s32, void*, s32);
 static inline __attribute__((always_inline)) u8 valid(u32* t) {
     u8 ok = 0;
     if (func_00190140(t)) ok = *t != 0;
     return ok;
 }
-u32 func_00119d70(u32* a0, u32 a1, u32* a2, u32* a3, u8 t0);  // 0x00119d70: definition moved into src/anon/unit_00119bf8.cpp
+u32 kn__Genie__potion(u32* a0, u32 a1, u32* a2, u32* a3, u8 t0);  // 0x00119d70: definition moved into src/anon/unit_00119bf8.cpp
 struct S24 { u32 w[6]; };
 struct P2 { u32 x, y; };
 void* func_00192868(void*, void*, S24*, P2*);

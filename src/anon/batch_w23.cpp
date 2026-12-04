@@ -20,7 +20,7 @@ void func_00105110(void*);
 void kn__Donald__deletingDtor(void** p);  // 0x00114850: definition moved into src/anon/unit_001142a0.cpp
 
 extern u32 D_00347808;
-void func_0011a340(void** p);  // 0x0011a340: definition moved into src/anon/unit_0011a260.cpp
+void kn__Peterpan__deletingDtor(void** p);  // 0x0011a340: definition moved into src/anon/unit_0011a260.cpp
 
 void func_0011d440(void*);
 void func_0011c4b0(u8* p);  // 0x0011c4b0: definition moved into src/anon/unit_0011c128.cpp
@@ -169,7 +169,7 @@ s32 func_002dc748(void** p);  // 0x002dc748: definition moved into src/anon/unit
 
 void* func_0010c7e8(u32);
 u32 func_0011a408(void*);
-void func_0011a918(void*, u32);
+void kn__ChickenLittle__set_shoot_target(void*, u32);
 // 002f0c58: moved to src/naka/libkn/trapfunctions.cpp
 
 // 002f1230: moved to src/naka/libkn/trapfunctions.cpp

@@ -1,4 +1,4 @@
-// Linked unit 0x0010fb10-0x0010fea0: func_0010fb10 (camera target pick), was whole asm (src/anon/asm_0010fb10.s).
+// Linked unit 0x0010fb10-0x0010fea0: kn__Friend__emergencyAction (camera target pick), was whole asm (src/anon/asm_0010fb10.s).
 // Byte-identical with -G0 -fno-strict-aliasing -fno-gcse. No asm, pins or volatile, but the source is a reconstruction of
 // what loop.c / reload did, not the original text (the sibling 0x10ff08 in unit_0010fea0.cpp is plain ents[i] / D[cnt] code):
 //  - elem(p, i, sz): the element size as an inline PARAMETER gives the `li 28` life 2, so loop.c hoists it at plain -O2
@@ -53,7 +53,7 @@ struct Cam10fb10 {
 
 s32 func_0010f8d0(Cam10fb10*);
 void func_0010eee8(Cam10fb10*);
-s32 func_001137e0(Who10fb10*);
+s32 kn__FriendPersonality__getActionTblSize(Who10fb10*);
 Ent10fb10* kn__FriendPersonality__getActionTable(Who10fb10*);
 s32 YS__SHEET__is_mpdrive(void*);
 s32 func_0010f648(s32);
@@ -69,7 +69,7 @@ static inline s32 pick10fb10(Cam10fb10* c, Ent10fb10* e, Tgt10fb10* t, s32* s, s
 
 typedef s32 (*PF10fb10)(void*, Ent10fb10*, Tgt10fb10*, s32*, s32);
 static inline void* elem10fb10(void* p, s32 i, s32 sz) { return (void*)(i * sz + (u32)p); }
-extern "C" s32 func_0010fb10(Cam10fb10* c)
+extern "C" s32 kn__Friend__emergencyAction(Cam10fb10* c)
 {
     if (!c->f3300) return 0;
     if (func_0010f8d0(c)) return 0;
@@ -78,7 +78,7 @@ extern "C" s32 func_0010fb10(Cam10fb10* c)
     c->flags |= 0x20;
     func_0010eee8(c);
     c->count = 0;
-    s32 n = func_001137e0(c->who);
+    s32 n = kn__FriendPersonality__getActionTblSize(c->who);
     Ent10fb10* ents = kn__FriendPersonality__getActionTable(c->who);
     static Cand10fb10 D_003a9298[32];
     Tgt10fb10 t;

@@ -35,7 +35,7 @@ s32 func_002887c8(void) asm("func_002887c8");
 void func_002ba848(s32) asm("func_002ba848");
 void dk__BGSE__terminate(void) asm("dk__BGSE__terminate");
 void set_flag(void) asm("_ZN2YS13TEST_PROGRESS8set_flagEi");
-void func_00102ff0(s32) asm("func_00102ff0");
+void TITLE__SetFindClearKH2(s32) asm("TITLE__SetFindClearKH2");
 void func_0023f800(void*) asm("func_0023f800");
 void func_00323978(void*) asm("func_00323978");
 void func_0028d140(void*) asm("func_0028d140");
@@ -84,7 +84,7 @@ void func_00284088(void) {
         dk__BGSE__terminate();
         D_0035f2c0 = 0;
         set_flag();
-        func_00102ff0(1);
+        TITLE__SetFindClearKH2(1);
     }
     D_0035f2c4 = new (func_00103570()) Lay28;
     D_0035f2c8 = 0;
@@ -592,7 +592,7 @@ extern u8 D_0035f2d0 asm("D_0035f2d0");
 s32 func_00284538(void) asm("func_00284538");
 u8* func_0014aba8(void) asm("func_0014aba8");
 void Tz__Ending__LeaveAll(void) asm("Tz__Ending__LeaveAll");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void Tz__Ending__CtrlInfo(void) asm("Tz__Ending__CtrlInfo");
 void func_00284fd8(void) asm("func_00284fd8");
@@ -606,7 +606,7 @@ s32 Tz__Ending__Control(void) {
             return 0;
         }
         if (func_00284538()) return 0;
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     }
     if (D_0035f2d0) return 0;

@@ -9,7 +9,7 @@ struct W211H { u8 c0, c1, c2, c3; f32 f; u32 z; u32 nx; };
 extern "C" {
 extern W211Q D_00359110;
 
-void func_0011eea8(W211List* l, W211Node* x);  // 0x0011eea8: definition moved into src/anon/unit_0011c128.cpp
+void slist_remove_node(W211List* l, W211Node* x);  // 0x0011eea8: definition moved into src/anon/unit_0011c128.cpp
 
 void func_001e1df8(u8* p);  // 0x001e1df8: definition moved into src/anon/unit_001e0cb8.cpp
 

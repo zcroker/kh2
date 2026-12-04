@@ -73,7 +73,7 @@ extern u8 D_00340fd0;
 extern u8 D_00341000;
 extern u8 D_00341030;
 extern u64 D_00340ed8[4];
-void func_0010a918(s32 mode);  // 0010a918: moved to src/anon/unit_0010a918.cpp
+void kn__VU1Draw__shadowEnv(s32 mode);  // 0010a918: moved to src/anon/unit_0010a918.cpp
 
 s32 W1980Eff80_is_active(void*) asm("_ZN3ryj6EFFECT9is_activeEv");
 W1980Obj80* func_002e97b8(W1980Obj80*);

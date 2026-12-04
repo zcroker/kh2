@@ -129,7 +129,7 @@ void func_0024fef8(void) { D_0035ee50 = 0; }
 namespace n0024ff08 {
 // 0x00283b78: definition moved into src/anon/unit_00282c68.cpp
 
-void func_001039f8() asm("func_001039f8");
+void MENU__pauseExit() asm("MENU__pauseExit");
 s32 func_00139d78(void*) asm("func_00139d78");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 void Tz__LMMU__CtrlTop() asm("Tz__LMMU__CtrlTop");
@@ -152,7 +152,7 @@ s32 Tz__LMMU__Control(void) {
     if (func_00287db0()) {
         if (func_0028acc8(D_0035ee34) || func_0028acc8(D_0035ee38) || func_00139d78(D_0035ee3c)
             || func_00139d78(D_0035ee40) || func_00139d78(D_0035ee44)) return 0;
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     }
     switch (s) {

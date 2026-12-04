@@ -142,7 +142,7 @@ struct W1654Mgr {
     s32 slot;           // 21356
 };
 struct W1654Pkt { u8 pad0[20]; u32 xy; u8 pad24[56]; void* cb0; void* cb1; };
-// Render/draw state block (56 bytes), set up by func_00108698.
+// Render/draw state block (56 bytes), set up by kn__DrawParam__DrawParam.
 struct W1654Gs {
     u32 flags;
     u8 col[4];
@@ -152,7 +152,7 @@ struct W1654Gs {
 extern "C" {
 extern W1654Gs D_00457480;
 extern W1654Ob** D_00457478;
-void func_00108698(W1654Gs*);
+void kn__DrawParam__DrawParam(W1654Gs*);
 void func_00144860(W1654Box*, W1654Box*, W1654Box*);
 s32 func_00146730(void*, W1654Box*);
 s32 dk__OctDrawFile__occlusionCulling(W1654Mgr*, W1654Box*);
@@ -167,7 +167,7 @@ void func_00148ef0(W1654Mgr* m, W1654Ob** list, s32 n)
     s16 idx[1024];
     s32 cnt;
     W1654Ob** p = list;
-    func_00108698(&g);
+    kn__DrawParam__DrawParam(&g);
     W1654Ob* o = list[0];
     if (!(g.col[3] = o->alpha)) return;
     W1654Box* src = &o->box;
@@ -210,7 +210,7 @@ void func_00148ef0(W1654Mgr* m, W1654Ob** list, s32 n)
 
 // 00149150 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00149150 {
-u32 func_00108698(...) asm("func_00108698");
+u32 kn__DrawParam__DrawParam(...) asm("kn__DrawParam__DrawParam");
 extern u8 D_00457480 asm("D_00457480");
 /*TARGET 00149150*/
 void func_00149150(u32 a0, u32 a1) asm("_Z13func_00149150jj");
@@ -225,7 +225,7 @@ void func_00149150(u32 a0, u32 a1) {
     }
     u32 t0 = (u32)&D_00457480;
     a0 = t0;
-    func_00108698(a0);
+    kn__DrawParam__DrawParam(a0);
 }
 }  // namespace n00149150
 

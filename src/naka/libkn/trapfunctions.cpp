@@ -19,38 +19,38 @@ struct FVector {
 }  // namespace kn
 
 extern "C" {
-void func_00117808(void*, s32);
+void kn__Stitch__set_screen_position(void*, s32);
 void func_001178b8(kn::FVector*, void*);
 s32 kn__Stitch__startEffect(void*, s32, s32, s32, s32, s32, s32, s32);
 void func_00117aa8(void*, s32);
-void func_00118d10(void*, s32);
+void kn__Stitch__move_request(void*, s32);
 void kn__Stitch__shotEffect(void*, s32);
 void kn__Genie__changeForm(void*, s32);
-s32 func_00119f08(void*);
-void func_0011a900(kn::FVector*, void*);
-void func_0011a918(void*, s32);
-void func_0011a938(void*, s32, f32, f32);
-void* func_0010c7b0(void*);
-void func_0010cbc8(void*, s32, s32, s32);
+s32 kn__Genie__getLimitCommand(void*);
+void kn__ChickenLittle__get_shoot_target(kn::FVector*, void*);
+void kn__ChickenLittle__set_shoot_target(void*, s32);
+void kn__ChickenLittle__get_nearest_target(void*, s32, f32, f32);
+void* kn__Friend__getEffectObserver(void*);
+void kn__Friend__setCommandItem(void*, s32, s32, s32);
 void kn__Friend__enableInertia(void*);
-kn::FVector* func_0010fa28(void*);
+kn::FVector* kn__Friend__getMovement(void*);
 kn::FVector* kn__Friend__getInertia(void*);
 void kn__Friend__followPlayer(void*);
-void func_00111000(void*, f32);
-void func_00111020(void*);
-void func_001125d8(void*, s32, s32);
+void kn__Friend__invalidateWarpPoint(void*, f32);
+void kn__Friend__addWarpPoint(void*);
+void kn__Friend__setTarget(void*, s32, s32);
 kn::FVector* func_001127a0(void*);
 void* friend_obj_list_get(s32);
 void func_00112c58(void*);
 s32 func_00112c70(void*);
-void func_001133f8(void*);
-void func_00113408(void*);
+void kn__Friend__disableFollowEnemy(void*);
+void kn__Friend__enableFollowEnemy(void*);
 void func_00113420(void*);
 void func_00113438(void*);
 void func_00113450(void*, s32, s32);
-s32 func_00114438(void*, s32);
-void func_00136158(void*, s32);
-s32 func_001362a0(void*, s32);
+s32 kn__FriendPersonality__getActionParam(void*, s32);
+void kn__EffectObserver__addEntry(void*, s32);
+s32 kn__EffectObserver__getIndex(void*, s32);
 void func_0016c568(void*, s32, f32);
 void YS__MOTION__cont_push(void*, s32, s32, f32, f32);
 s32 func_0017fdc0(void*, void*);
@@ -82,7 +82,7 @@ namespace kn {
 static void trap_2f0700(BD_VALUE* bd) {}
 
 void trap_empty_func(BD_VALUE* bd) {
-    func_00117808(Friend_getPersonality(OBJ(bd)), bd[1].i);
+    kn__Stitch__set_screen_position(Friend_getPersonality(OBJ(bd)), bd[1].i);
 }
 
 static void trap_2f0740(BD_VALUE* bd) {
@@ -108,7 +108,7 @@ void func_002f07c8(BD_VALUE* bd) {
 
 void kn__trap_chickenlittle_get_shoot_target(BD_VALUE* bd) {
     kn::FVector t;
-    func_0011a900(&t, Friend_getPersonality(OBJ(bd)));
+    kn__ChickenLittle__get_shoot_target(&t, Friend_getPersonality(OBJ(bd)));
     s_ret = t;
     bd[0].p = &s_ret;
 }
@@ -135,7 +135,7 @@ void trap_genie_change_form(BD_VALUE* bd) {
 }
 
 static void trap_2f0910(BD_VALUE* bd) {
-    bd[0].i = func_00119f08(Friend_getPersonality(OBJ(bd)));
+    bd[0].i = kn__Genie__getLimitCommand(Friend_getPersonality(OBJ(bd)));
 }
 
 }  // namespace kn
@@ -159,7 +159,7 @@ void trap_stitch_shot_effect(BD_VALUE* bd) {
 
 static void trap_2f0a10(BD_VALUE* bd) {
     u8* o = OBJ(bd);
-    func_001125d8(o, bd[1].i, bd[2].i);
+    kn__Friend__setTarget(o, bd[1].i, bd[2].i);
 }
 
 }  // namespace kn
@@ -193,14 +193,14 @@ extern "C" {
 void func_002f0af0(BD_VALUE* bd) {
     u8* o = OBJ(bd);
     kn__Friend__followPlayer(o);
-    *(kn::FVector*)(o + 16) = *func_0010fa28(o);
+    *(kn::FVector*)(o + 16) = *kn__Friend__getMovement(o);
     *(kn::FVector*)(o + 32) = *kn__Friend__getInertia(o);
 }
 
 void func_002f0b60(BD_VALUE* bd) {
     u8* o = OBJ(bd);
     Friend_followEnemy(o);
-    *(kn::FVector*)(o + 16) = *func_0010fa28(o);
+    *(kn::FVector*)(o + 16) = *kn__Friend__getMovement(o);
     *(kn::FVector*)(o + 32) = *kn__Friend__getInertia(o);
 }
 
@@ -242,7 +242,7 @@ static void trap_2f0d00(BD_VALUE* bd) {
 }
 
 static void trap_2f0d20(BD_VALUE* bd) {
-    func_0010cbc8(OBJ(bd), bd[1].i, *(s32*)((u8*)bd[2].p + 4), bd[3].i);
+    kn__Friend__setCommandItem(OBJ(bd), bd[1].i, *(s32*)((u8*)bd[2].p + 4), bd[3].i);
 }
 
 static void trap_2f0d50(BD_VALUE* bd) {
@@ -259,7 +259,7 @@ static void trap_2f0d88(BD_VALUE* bd) {
 }
 
 void trap_friend_get_player_attacker(BD_VALUE* bd) {
-    func_00118d10(Friend_getPersonality(OBJ(bd)), bd[1].i);
+    kn__Stitch__move_request(Friend_getPersonality(OBJ(bd)), bd[1].i);
 }
 
 static void trap_2f0de0(BD_VALUE* bd) {
@@ -275,7 +275,7 @@ void trap_friend_remove_player_attacker(BD_VALUE* bd) {
 }
 
 void trap_friend_get_action_param(BD_VALUE* bd) {
-    bd[0].i = func_00114438(Friend_getPersonality(OBJ(bd)), bd[1].i);
+    bd[0].i = kn__FriendPersonality__getActionParam(Friend_getPersonality(OBJ(bd)), bd[1].i);
 }
 
 static void trap_2f0ea0(BD_VALUE* bd) {
@@ -325,11 +325,11 @@ static void trap_2f1020(BD_VALUE* bd) {
 }
 
 void trap_friend_disable_follow_enemy(BD_VALUE* bd) {
-    func_001133f8(OBJ(bd));
+    kn__Friend__disableFollowEnemy(OBJ(bd));
 }
 
 static void trap_2f1050(BD_VALUE* bd) {
-    func_00113408(OBJ(bd));
+    kn__Friend__enableFollowEnemy(OBJ(bd));
 }
 
 static void trap_2f1070(BD_VALUE* bd) {
@@ -349,7 +349,7 @@ static void trap_2f10b0(BD_VALUE* bd) {
 extern "C" void func_002f10c0(BD_VALUE* bd) {
     void* p = Friend_getPersonality(OBJ(bd));
     s32 i = bd[1].i;
-    func_0011a938(p, i, bd[2].f, bd[3].f);
+    kn__ChickenLittle__get_nearest_target(p, i, bd[2].f, bd[3].f);
 }
 
 namespace kn {
@@ -359,11 +359,11 @@ static void trap_2f1100(BD_VALUE* bd) {
 }
 
 void trap_btlobj_is_reflect_motion(BD_VALUE* bd) {
-    func_00136158(func_0010c7b0(OBJ(bd)), bd[1].i);
+    kn__EffectObserver__addEntry(kn__Friend__getEffectObserver(OBJ(bd)), bd[1].i);
 }
 
 static void trap_2f1168(BD_VALUE* bd) {
-    bd[0].i = func_001362a0(func_0010c7b0(OBJ(bd)), bd[1].i) >= 0;
+    bd[0].i = kn__EffectObserver__getIndex(kn__Friend__getEffectObserver(OBJ(bd)), bd[1].i) >= 0;
 }
 
 void trap_target_searcher_set_check_hide_from_friend(BD_VALUE* bd) {
@@ -371,11 +371,11 @@ void trap_target_searcher_set_check_hide_from_friend(BD_VALUE* bd) {
 }
 
 void trap_friend_invalidate_warp_point(BD_VALUE* bd) {
-    func_00111000(bd[0].p, bd[1].f);
+    kn__Friend__invalidateWarpPoint(bd[0].p, bd[1].f);
 }
 
 static void trap_2f11f0(BD_VALUE* bd) {
-    func_00111020(bd[0].p);
+    kn__Friend__addWarpPoint(bd[0].p);
 }
 
 void trap_friend_add_warp_point(BD_VALUE* bd) {
@@ -384,7 +384,7 @@ void trap_friend_add_warp_point(BD_VALUE* bd) {
 }
 
 void trap_chickenlittle_set_shoot_target(BD_VALUE* bd) {
-    func_0011a918(Friend_getPersonality(OBJ(bd)), bd[1].i);
+    kn__ChickenLittle__set_shoot_target(Friend_getPersonality(OBJ(bd)), bd[1].i);
 }
 
 struct TRAP { void (*fn)(BD_VALUE*); u32 flags; };

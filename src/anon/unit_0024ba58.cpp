@@ -123,7 +123,7 @@ void Tz__MenuBase__SaveMode(void) asm("Tz__MenuBase__SaveMode");
 s32 func_00287db0(void) asm("func_00287db0");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 s32 func_00139d78(void*) asm("func_00139d78");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__HBTE__CtrlTop(void) asm("Tz__HBTE__CtrlTop");
 void Tz__HBTE__CtrlSel(void) asm("Tz__HBTE__CtrlSel");
 extern u32 D_0035eda8 asm("D_0035eda8");
@@ -141,7 +141,7 @@ s32 Tz__HBTE__Control(void)
         if (func_0028acc8(D_0035eda8) || func_0028acc8(D_0035edac) || func_00139d78(D_0035edb0)
             || func_00139d78(D_0035edb4) || func_00139d78(D_0035edb8))
             return 0;
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     } else {
         switch (mode) {

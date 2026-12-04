@@ -17,7 +17,7 @@ extern W2031_NL D_01d48de0;
 
 struct W2031_V5 { s32 v[5]; };
 
-void func_0010cae8(u8* a0, u8* a1);  // 0x0010cae8: definition moved into src/anon/unit_0010b978.cpp
+void kn__Friend__setCommandAttack(u8* a0, u8* a1);  // 0x0010cae8: definition moved into src/anon/unit_0010b978.cpp
 
 // 001994d8: moved to src/anon/unit_001991a8.cpp
 

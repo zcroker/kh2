@@ -31,7 +31,7 @@ void func_002fd160(void) __attribute__((noreturn));
 
 struct EhObject { u32 pc_begin; u32 tbase; u32 dbase; };
 // base_from_object: base address for a DWARF EH pointer encoding.
-u32 func_00100920(u8 encoding, EhObject* ob);  // 0x00100920: definition moved into src/libgcc/unwind-dw2-fde.c
+u32 base_from_object(u8 encoding, EhObject* ob);  // 0x00100920: definition moved into src/libgcc/unwind-dw2-fde.c
 
 struct Node2180 { u8 pad[12]; Node2180* next; u8 pad2[12]; s32 state; };
 extern Node2180* D_0038aa40;
@@ -40,10 +40,10 @@ static inline Node2180* Next2180(Node2180* n) {
     return n->next;
 }
 // Collects every list node whose state is 1; returns the count.
-s32 func_00102180(Node2180** out);  // 0x00102180: definition moved into src/global/unit_00101d50.cpp
+s32 GAME_MODE__getExecMode(Node2180** out);  // 0x00102180: definition moved into src/global/unit_00101d50.cpp
 
-void func_0010a800(u8*, u8*, u8*);  // copy_global_3bytes
-void func_00108698(u8* p);  // 00108698: moved to src/anon/unit_001085a8.cpp
+void kn__VU1Draw__getFogColor(u8*, u8*, u8*);  // copy_global_3bytes
+void kn__DrawParam__DrawParam(u8* p);  // 00108698: moved to src/anon/unit_001085a8.cpp
 
 struct VObj1246 { u32 (**vt)(...); };
 VObj1246* kn__ModelMulti__getModel(u32, u32);  // list_nth_node_rel

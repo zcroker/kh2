@@ -300,7 +300,7 @@ void Tz__GumiPause__UpdateAdviceGra(void);  // 0x00280528: definition moved into
 
 void func_0010b978(void*);
 void func_001e02a0(u8*, u8*);
-void func_0010c7f0(void*);
+void kn__Friend___OVR_initialize(void*);
 extern u8 D_00351e18[];
 extern u8* D_01d49960[2];
 

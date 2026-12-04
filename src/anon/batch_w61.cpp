@@ -34,7 +34,7 @@ extern u8 D_0032bb30[];
 
 // 001052a8: moved to src/common/area.cpp
 
-void func_0010a800(u8*, u8*, u8*);  // copy_global_3bytes
+void kn__VU1Draw__getFogColor(u8*, u8*, u8*);  // copy_global_3bytes
 void func_00108600(u8* p);  // 00108600: moved to src/anon/unit_001085a8.cpp
 
 struct VObj { s32 (**vt)(...); };

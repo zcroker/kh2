@@ -17,7 +17,7 @@ H3440* func_00294000(s32);
 E3440* YS__JIGSAW__Each(E3440*);
 s32 YS__JIGSAW__is_get(E3440*);
 s32 func_002b3ac8(s32);
-u32 func_001064a8(s32);
+u32 kn__vrand(s32);
 
 void Tz__JmPuzzle__SetPiece(void);  // 0x002b3440: definition moved into src/anon/unit_002b3440.cpp
 }

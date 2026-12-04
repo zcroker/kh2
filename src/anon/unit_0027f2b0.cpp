@@ -272,7 +272,7 @@ void YI__VIBRATION__Enable(void) asm("YI__VIBRATION__Enable");
 // set_global_word1
 void YI__VIBRATION__Disable(void) asm("YI__VIBRATION__Disable");
 // zero_global_d
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__GumiPause__CtrlTop(void) asm("Tz__GumiPause__CtrlTop");
 void Tz__GumiPause__CtrlAdvice(void) asm("Tz__GumiPause__CtrlAdvice");
 /*TARGET 0027f3d8*/
@@ -284,7 +284,7 @@ s32 Tz__GumiPause__Control(void) {
         func_001040f8()->fn();
         if (func_00242a00()) YI__VIBRATION__Enable();
         else YI__VIBRATION__Disable();  // zero_global_d
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     }
     s32 m = func_00287bc0();
@@ -1204,7 +1204,7 @@ s32 func_00287db0(void) asm("func_00287db0");
 s32 func_00139d78(u32) asm("func_00139d78");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 F* func_001040f8(void) asm("func_001040f8");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 s32 func_00289380(u32) asm("func_00289380");
 s32 func_00289310(u32) asm("func_00289310");
 s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
@@ -1220,7 +1220,7 @@ s32 Tz__GumiGameOver__Control(void)
         if (func_00139d78(D_0035f258)) { r = 0; goto out; }
         if (func_0028acc8(D_0035f254)) { r = 0; goto out; }
         func_001040f8()->fn();
-        func_001039f8();
+        MENU__pauseExit();
         r = 1;
     } else {
         s32 s = func_00289380(D_0035f254);

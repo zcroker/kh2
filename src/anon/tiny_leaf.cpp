@@ -2,11 +2,11 @@
 
 // 00105710: moved to src/anon/unit_001056e8.cpp
 
-u32 func_0010f8c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010f8c0: definition moved into src/anon/unit_0010f338.cpp
+u32 kn__Friend__isContinueAction(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010f8c0: definition moved into src/anon/unit_0010f338.cpp
 
 u32 func_0010f8e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0010f8e0: definition moved into src/anon/unit_0010f338.cpp
 
-void func_00111040(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00111040: definition moved into src/anon/unit_00110b00.cpp
+void kn__Friend__forceWarp(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00111040: definition moved into src/anon/unit_00110b00.cpp
 
 void func_00117aa8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00117aa8: definition moved into src/anon/unit_001178b8.cpp
 

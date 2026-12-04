@@ -134,8 +134,8 @@ extern "C" f32* func_001dc670(s32);
 extern "C" void YS__OBJ__get_bone_matrix(void*, s32, E116Mtx*);
 extern "C" void fmatrix_set_identity(E116Mtx*);
 extern "C" void func_0011b7b0(E116Mtx*, E116Vec*);
-extern "C" void func_00115c08(E116Obj*, E116Mtx*, E116Vec*, E116Vec*, E116Vec*, u8);
-extern "C" void func_001161c8(E116Obj*, E116Mtx*, E116Vec*, E116Vec*, E116Vec*, u8);
+extern "C" void kn__Stitch__stitch2world(E116Obj*, E116Mtx*, E116Vec*, E116Vec*, E116Vec*, u8);
+extern "C" void kn__Stitch__player2world(E116Obj*, E116Mtx*, E116Vec*, E116Vec*, E116Vec*, u8);
 extern "C" f32 func_00194690(E116Model*);
 extern "C" void func_0018f028(s32);
 

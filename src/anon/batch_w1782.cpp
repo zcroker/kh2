@@ -41,7 +41,7 @@ extern Q134668 D_00347ce0;
 void func_00144860(Box144860* __restrict o, Box144860* a, Box144860* b) asm("_Z13func_00144860Pv");
 void func_00144860(Box144860* __restrict o, Box144860* a, Box144860* b);  // 0x00144860: definition moved into src/anon/unit_00144450.cpp
 
-V11a858 func_0011a858(void);  // 0x0011a858: definition moved into src/anon/unit_0011a660.cpp
+V11a858 kn__ChickenLittle__calc_center(void);  // 0x0011a858: definition moved into src/anon/unit_0011a660.cpp
 
 // 00134668: moved to src/anon/unit_00134668.cpp
 }

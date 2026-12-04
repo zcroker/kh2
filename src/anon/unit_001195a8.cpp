@@ -21,8 +21,8 @@ void func_0016bd60(u8*, u32) asm("func_0016bd60");
 void YS__STDOBJ__reset_special_command(u32) asm("YS__STDOBJ__reset_special_command");
 void func_00112778(u32, u32) asm("func_00112778");
 /*TARGET 001195a8*/
-void func_001195a8(u8* w) asm("func_001195a8");
-void func_001195a8(u8* w) {
+void kn__Stitch__end_limit(u8* w) asm("kn__Stitch__end_limit");
+void kn__Stitch__end_limit(u8* w) {
     u8* pl;
     s32 i;
     func_00135aa0(func_0010c778(*(u32*)(w + 4)));
@@ -64,11 +64,11 @@ extern const Pmf8 K525 asm("D_0036a858");
 extern const Pmf8 K526 asm("D_0036a860");
 extern const Pmf8 K527 asm("D_0036a868");
 Pers* getPersonality(void*) asm("_ZN2kn6Friend14getPersonalityEv");
-Act* findAction(Pers*, u64) asm("func_001144e8");
+Act* findAction(Pers*, u64) asm("kn__FriendPersonality__proc2Action");
 void TargetCtor(void*) asm("_ZN2YS6TARGETC1Ev");
 void setLastAction(void*, Act*, void*) asm("_ZN2kn6Friend13setLastActionEPNS_12FriendActionEPv");
 u32 kn__Friend__getFlag(void*) asm("kn__Friend__getFlag");
-void func_00112730(void*, u32) asm("func_00112730");
+void kn__Friend__setFlag(void*, u32) asm("kn__Friend__setFlag");
 void update(Pers*) asm("_ZN2kn6Stitch14update_obj_posEv");
 struct Loc { u8 t[32]; u32 v; };
 // Message 525-527: look up the matching action and run its handler once right away.
@@ -88,7 +88,7 @@ s32 f(void* self, s32 msg) {
     setLastAction(self, 0, 0);
     (p->*(a->fn))(a, l.t, &l.v, 0);
     setLastAction(self, a, 0);
-    func_00112730(self, kn__Friend__getFlag(self) & ~4);
+    kn__Friend__setFlag(self, kn__Friend__getFlag(self) & ~4);
     update(p);
     return 0;
 }
@@ -126,7 +126,7 @@ void func_00117b20(Who119830*, void*) asm("func_00117b20");
 void kn__Stitch__set_target(Who119830*) asm("kn__Stitch__set_target");
 void* f119830_cam(s32) asm("kn__getCamera");
 void kn__Camera__getPosition(void*, V119830*) asm("kn__Camera__getPosition");
-f32 func_0010f660(void) asm("func_0010f660");
+f32 kn__Friend__getFRand(void) asm("kn__Friend__getFRand");
 void kn__Friend__strike_2(Model119830*, V119830*, Handle119830*, s32, s32, s32) asm("kn__Friend__strike_2");
 /*TARGET 00119830*/
 void kn__Stitch__shotEffect(Who119830* w, s32 kind) asm("kn__Stitch__shotEffect");
@@ -162,8 +162,8 @@ void kn__Stitch__shotEffect(Who119830* w, s32 kind)
             while (n-- > 0) {
                 V119830 p;
                 p = base;
-                p.x += (func_0010f660() - 0.5f) * 2.0f * 200.0f;
-                p.y += (func_0010f660() - 0.5f) * 2.0f * 200.0f;
+                p.x += (kn__Friend__getFRand() - 0.5f) * 2.0f * 200.0f;
+                p.y += (kn__Friend__getFRand() - 0.5f) * 2.0f * 200.0f;
                 V119830 q(p);
                 kn__Friend__strike_2(w->model, &q, &w->model->h, 883, -1, 2);
             }

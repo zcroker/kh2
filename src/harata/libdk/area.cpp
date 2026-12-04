@@ -19,7 +19,7 @@ void func_00103bb0(s32);
 void dk__Obj2D__init(u32);
 void func_00153c60(void);
 void dk__Pause__init(void);
-void func_00109e18(void);
+void kn__VU1Draw__close(void);
 void func_0015df68(void);
 void func_00140ce8(void);
 void func_00161ee8(void);
@@ -83,7 +83,7 @@ void Area::start(void) {
     D_0034b278 = func_001050c8();
     func_00153c60();
     dk__Pause__init();
-    func_00109e18();
+    kn__VU1Draw__close();
     func_0015df68();
     func_00140ce8();
     func_00161ee8();

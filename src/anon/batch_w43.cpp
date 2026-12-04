@@ -17,7 +17,7 @@ extern u32 D_0037aa2c;
 extern void* D_0037aa30;
 u8* func_0016a070(void);
 s32 YS__ITEM__GetNum(u32, u8*);
-void func_00135d88(void);
+void kn__EffectObserver__Update(void);
 extern u8* D_00341708[];
 void func_001128d0(u32, s32);
 extern s32 D_003417a8;
@@ -140,7 +140,7 @@ struct LsB { u8 pad[8]; u8 b8; u8 pad2[3]; LLB list; };
 
 s32 kn__Friend__canItemAction(u8* p, u32 b);  // 0x0010f748: definition moved into src/anon/unit_0010f338.cpp
 
-void func_00112388(void);  // 0x00112388: definition moved into src/anon/unit_001117d8.cpp
+void kn__Friend__effect_observer_proc(void);  // 0x00112388: definition moved into src/anon/unit_001117d8.cpp
 
 void friend_obj_list_push(u32 a);  // 0x001129d8: definition moved into src/anon/unit_001117d8.cpp
 
@@ -220,7 +220,7 @@ void ctarget_0011e350(u32 a, u32 b, u32, u32);  // 0x0011e350: definition moved 
 // 001a6ae8: moved to src/anon/unit_001a6a10.cpp
 
 // Queue a request node: interrupts off, push onto the pending list, restore.
-void wtarget_00100700(u32 a, u32 b, u32 c, u32 d);  // 0x00100700: definition moved into src/libgcc/unwind-dw2-fde.c
+void __register_frame_info_table_bases(u32 a, u32 b, u32 c, u32 d);  // 0x00100700: definition moved into src/libgcc/unwind-dw2-fde.c
 
 // 0015eaf8: moved to src/anon/unit_0015e070.cpp
 

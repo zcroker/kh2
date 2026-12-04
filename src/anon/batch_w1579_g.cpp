@@ -4,7 +4,7 @@ struct T6b8 { u32 x0; s32 x4; };
 struct O6b8 { u8 pad[0x30]; void* x30; };
 T6b8* func_00102c80(void);
 T6b8* func_00104190(void);
-s32 func_00102180(T6b8**);
+s32 GAME_MODE__getExecMode(T6b8**);
 O6b8* func_00102788(s32, s32, s32, void*);
 void func_001e0670(void);
 extern char D_001e0690[];
@@ -14,7 +14,7 @@ void Tz__MenuBase__SaveMode(void);
 void cana_clear_select_items(void);
 s32 func_00287db0(void);
 s32 func_00250fb8(void);
-void func_001039f8(void);
+void MENU__pauseExit(void);
 void Tz__CANA__ControlSel(void);
 void Tz__CANA__ControlMenu(void);
 u32 Tz__CANA__Control(void);  // 0x00251318: definition moved into src/anon/unit_00250fb8.cpp
@@ -78,7 +78,7 @@ s32 func_00287db0(void);
 s32 func_0028acc8(s32);
 s32 func_00139d78(s32);
 void func_00246f80(void);
-void func_001039f8(void);
+void MENU__pauseExit(void);
 void Tz__HECO__CtrlSel(void);
 void Tz__HECO__CtrlTop(void);
 u32 Tz__HECO__Control(void);  // 0x00245dd0: definition moved into src/anon/unit_00242478.cpp

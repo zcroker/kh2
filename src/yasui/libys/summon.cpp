@@ -38,7 +38,7 @@ extern u8 D_00351ec0;
 
 void func_0010b978(void*);
 void func_001e02a0(u8*, u8*);
-void func_0010c7f0(void*);
+void kn__Friend___OVR_initialize(void*);
 void func_00320fa8(void*);
 void func_00105110(void*);
 void YS__SHEET__add_drive_time(u32, f32);
@@ -120,7 +120,7 @@ void func_001c7f10(u8* o, u32 model, void* pos, f32 ang)
     }
     if (i > 0) func_001e02a0(o + 128, D_01d49960[0] + 128);
     *(s32*)(o + 152) = 1;
-    func_0010c7f0(o);
+    kn__Friend___OVR_initialize(o);
 }
 
 void YS__SUMMON__SUMMON(u8* o, u32 model, void* pos, f32 ang)
@@ -135,7 +135,7 @@ void YS__SUMMON__SUMMON(u8* o, u32 model, void* pos, f32 ang)
     }
     if (i > 0) func_001e02a0(o + 128, D_01d49960[0] + 128);
     *(s32*)(o + 152) = 1;
-    func_0010c7f0(o);
+    kn__Friend___OVR_initialize(o);
 }
 
 }  // extern "C"

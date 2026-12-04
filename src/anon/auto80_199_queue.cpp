@@ -14,7 +14,7 @@ extern "C" void RECOM_FLAG_clear_0019f578(u32) asm("_ZN2YS10RECOM_FLAG5clearEv")
 
 namespace Tz { class Select { public: u32 isCursorMove(); u32 isSelectTopMove(); }; }
 
-u32 func_001003c8(u32 a0);  // 0x001003c8: definition moved into src/libgcc/unwind-dw2-fde.c
+u32 fde_size_of_encoded_value(u32 a0);  // 0x001003c8: definition moved into src/libgcc/unwind-dw2-fde.c
 
 void func_00100350(void);  // 0x00100350: definition moved into src/anon/unit_001002b0.cpp
 
@@ -36,11 +36,11 @@ void func_00100350(void);  // 0x00100350: definition moved into src/anon/unit_00
 
 // 00106358: moved to src/naka/libkn/memoryallocator.cpp
 
-u32 func_001085a8(u32 a0, const u8* a1);  // 001085a8: moved to src/anon/unit_001085a8.cpp
+u32 kn__PartsColor__setPacket(u32 a0, const u8* a1);  // 001085a8: moved to src/anon/unit_001085a8.cpp
 
-void func_00108998(u8* a0);  // 00108998: moved to src/anon/unit_001085a8.cpp
+void kn__VU1DrawContext__setVU1DrawDefaultEnv(u8* a0);  // 00108998: moved to src/anon/unit_001085a8.cpp
 
-void func_00108a10(u8* a0);  // 00108a10: moved to src/anon/unit_001085a8.cpp
+void kn__VU1DrawContext__setSystemDefaultEnv(u8* a0);  // 00108a10: moved to src/anon/unit_001085a8.cpp
 
 u64 kn__VU1DrawContext__setFrame(u8* a0, u64 a1);  // 00108d68: moved to src/anon/unit_001085a8.cpp
 
@@ -56,11 +56,11 @@ u64 kn__VU1DrawContext__setRgbaq(u8* a0, u64 a1);  // 00108f98: moved to src/ano
 
 void draw_buffers_free(void* a0);  // 00109280: moved to src/anon/unit_001085a8.cpp
 
-u32 func_001093c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);  // 001093c8: moved to src/anon/unit_001085a8.cpp
+u32 kn__VU1Draw__setModePacket(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);  // 001093c8: moved to src/anon/unit_001085a8.cpp
 
 void func_0010a580(u32 a0);  // 0010a580: moved to src/anon/unit_00109c30.cpp
 
-void func_0010c850(u8* a0);  // 0x0010c850: definition moved into src/anon/unit_0010b978.cpp
+void kn__Friend___OVR__destroy(u8* a0);  // 0x0010c850: definition moved into src/anon/unit_0010b978.cpp
 
 void func_0010cb50(u8* a0, s32 a1, u32 a2);  // 0x0010cb50: definition moved into src/anon/unit_0010b978.cpp
 
@@ -70,7 +70,7 @@ void func_0010fa68(u8* a0);  // 0x0010fa68: definition moved into src/anon/unit_
 
 void func_00110630(u8* a0);  // 0x00110630: definition moved into src/anon/unit_0010fea0.cpp
 
-void func_00110960(u8* a0, u32 a1, u32 a2, u32 a3);  // 0x00110960: definition moved into src/anon/unit_0010fea0.cpp
+void kn__Friend___OVR_attack_callback(u8* a0, u32 a1, u32 a2, u32 a3);  // 0x00110960: definition moved into src/anon/unit_0010fea0.cpp
 
 u32 func_00112cc8(s32* a0);  // 0x00112cc8: definition moved into src/anon/unit_001117d8.cpp
 
@@ -84,7 +84,7 @@ void func_00116938(u32 param_1, f32* param_2, f32* param_3);  // 0x00116938: def
 
 void func_00116990(u32 param_1, f32* param_2, f32* param_3);  // 0x00116990: definition moved into src/anon/unit_00114a90.cpp
 
-u32 func_0011a7f0(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4);  // 0x0011a7f0: definition moved into src/anon/unit_0011a660.cpp
+u32 kn__ChickenLittle__execScriptAttack(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4);  // 0x0011a7f0: definition moved into src/anon/unit_0011a660.cpp
 
 u32 func_0011b7b0(u32 a0, f32* a1);  // 0x0011b7b0: definition moved into src/anon/unit_0011b3f8.cpp
 

@@ -680,7 +680,7 @@ namespace n001de808 {
 struct W1578Mode { s32 pad; s32 id; };
 W1578Mode* W1578_getFieldMode(void) asm("_Z12getFieldModev");
 W1578Mode* W1578_getGumiBattleMode(void) asm("_Z17getGumiBattleModev");
-void func_00102180(W1578Mode**) asm("func_00102180");
+void GAME_MODE__getExecMode(W1578Mode**) asm("GAME_MODE__getExecMode");
 void func_001e02f8(s32) asm("func_001e02f8");
 void func_001de8a8(s32, s32, s32, s32) asm("func_001de8a8");
 /*TARGET 001de808*/
@@ -693,7 +693,7 @@ void ryj__PAX__TaskStart(void) {
     W1578Mode* f = W1578_getFieldMode();
     W1578Mode* g = W1578_getGumiBattleMode();
     W1578Mode* cur;
-    func_00102180(&cur);
+    GAME_MODE__getExecMode(&cur);
     W1578Mode* c = cur;
     if (c == f) {
         func_001e02f8(1);

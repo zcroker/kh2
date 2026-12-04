@@ -578,7 +578,7 @@ void o2db210_change(void*, s32, f32, f32) asm("_ZN2YS6MOTION6changeEiff");
 W2db210Mtx* o2db210_002d8110(void*) asm("Ti__MGHachimitsu__get_current_center_matrix");
 W2db210Vec* o2db210_0016c028(O2db210*) asm("YS__OBJ__get_pos");
 W2db210Vec* o2db210_get_xyzrot(void*) asm("_ZN2YS3OBJ10get_xyzrotEv");
-s32 func_001064a8(s32);
+s32 kn__vrand(s32);
 Cfg2db210* o2db210_002d73f0(void*) asm("func_002d73f0");
 f32 cosf(f32);
 f32 sinf(f32);

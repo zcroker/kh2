@@ -45,7 +45,7 @@ void func_0031a838(void*);
 // Index of x in the 7-entry table, else 7 + secondary lookup.
 extern s16 D_00345d30[];
 s32 func_00114738(s32);
-s32 func_001145b0(s32 x);  // 0x001145b0: definition moved into src/anon/unit_001142a0.cpp
+s32 kn__FriendSaveRam__item2index(s32 x);  // 0x001145b0: definition moved into src/anon/unit_001142a0.cpp
 
 // Unlink the node with this key from the list at +292 and hand it to the owner's release method.
 struct Node { s32 key; u32 pad; Node* prev; Node* next; };

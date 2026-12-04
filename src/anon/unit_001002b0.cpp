@@ -11,7 +11,7 @@
 // 001002b0 (was src/anon/batch_w57.cpp)
 namespace n001002b0 {
 // 0x1008d0 is __deregister_frame_info (src/libgcc/unwind-dw2-fde.c); crtbegin references it weakly.
-void func_001008d0(BD_VALUE*) asm("__deregister_frame_info") __attribute__((weak));
+void __deregister_frame_info(BD_VALUE*) asm("__deregister_frame_info") __attribute__((weak));
 // Run the static constructors once (crt-style).
 extern u8 D_0037aa00 asm("D_0037aa00");
 extern void (**D_0032b914)() asm("D_0032b914");
@@ -27,8 +27,8 @@ void func_001002b0(void) {
             f();
         }
         u32 r = 1;
-        if (func_001008d0) {
-            func_001008d0(&D_00378ae8);
+        if (__deregister_frame_info) {
+            __deregister_frame_info(&D_00378ae8);
         }
         D_0037aa00 = r;
     }
@@ -55,8 +55,8 @@ void func_00100350(void) asm("_Z13func_00100350v");
 // 0x001003c8: definition moved into src/libgcc/unwind-dw2-fde.c
 
 void func_00100350(void) {
-    if (func_00100690 != 0) {
-        func_00100690(&D_00378ae8, (u32)&D_0037aa08);
+    if (__register_frame_info != 0) {
+        __register_frame_info(&D_00378ae8, (u32)&D_0037aa08);
     }
 
     if (*(u32*)&D_0037a4b0 != 0) {

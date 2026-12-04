@@ -49,8 +49,8 @@ static inline f32 Normalize(QWord* v)
 }
 struct Obj { f32 f0; u32 pad[3]; QWord a; QWord b; };
 #define F(q,i) (((f32*)&(q))[i])
-extern "C" void func_0010b620(Obj* o, const QWord* p, const QWord* q);
-void func_0010b620(Obj* o, const QWord* p, const QWord* q);  // 0x0010b620: definition moved into src/anon/unit_0010b450.cpp
+extern "C" void kn__VecSet__set(Obj* o, const QWord* p, const QWord* q);
+void kn__VecSet__set(Obj* o, const QWord* p, const QWord* q);  // 0x0010b620: definition moved into src/anon/unit_0010b450.cpp
 }
 
 // ---- 001110e8
@@ -85,7 +85,7 @@ extern u8 D_003476f0[];
 extern u8 D_00347588[];
 void kn__FriendPersonality__FriendPersonality_base(Obj*);
 void func_0031a060(void*);
-FU* func_00114490(Obj*, s32);
+FU* kn__FriendPersonality__getSpecialParam(Obj*, s32);
 void fmatrix_set_identity(void*);
 void func_00117910(Obj*, s32);  // entry64_clear_fields
 void func_00117b38(Obj* o);  // 0x00117b38: definition moved into src/anon/unit_001178b8.cpp

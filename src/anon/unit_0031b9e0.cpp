@@ -2286,7 +2286,7 @@ void func_0031e110(u32* o) {
 namespace n0031e158 {
 // 0x001c97b0: definition moved into src/yasui/libys/sacrifice.cpp
 
-void func_00108698(void*) asm("func_00108698");
+void kn__DrawParam__DrawParam(void*) asm("kn__DrawParam__DrawParam");
 void func_00144450(void*) asm("func_00144450");
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
 /*TARGET 0031e158*/
@@ -2294,7 +2294,7 @@ void func_0031e158(u32* a) asm("func_0031e158");
 void func_0031e158(u32* a) {  // obj_init_large
     u8* s = (u8*)a;
     a[0] = 0;
-    func_00108698(s + 8);
+    kn__DrawParam__DrawParam(s + 8);
     func_00144450(s + 208);
     *(u32*)(s + 244) = 0;
     *(u32*)(s + 240) = 0;

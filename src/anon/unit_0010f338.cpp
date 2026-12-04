@@ -173,22 +173,22 @@ s32 func_0010f600(u8* p) {
 
 // 0010f648 (was src/anon/tiny.cpp)
 namespace n0010f648 {
-void func_001064a8(void*) asm("_Z13func_001064a8Pv");
+void kn__vrand(void*) asm("_Z9kn__vrandPv");
 /*TARGET 0010f648*/
 void func_0010f648(BD_VALUE* bd) asm("_Z13func_0010f648P8BD_VALUE");
-void func_0010f648(BD_VALUE* bd) { func_001064a8(bd); }
+void func_0010f648(BD_VALUE* bd) { kn__vrand(bd); }
 }  // namespace n0010f648
 
 // 0010f660 (was src/anon/batch_w215.cpp)
 namespace n0010f660 {
-extern u32 func_001064a8(u32) asm("func_001064a8");
+extern u32 kn__vrand(u32) asm("kn__vrand");
 /*TARGET 0010f660*/
 // int_to_float_scaled
 
-float func_0010f660() asm("func_0010f660");
+float kn__Friend__getFRand() asm("kn__Friend__getFRand");
 // int_to_float_scaled
 
-float func_0010f660() { return (float)func_001064a8(20001) * 0.00005f; }
+float kn__Friend__getFRand() { return (float)kn__vrand(20001) * 0.00005f; }
 }  // namespace n0010f660
 
 // 0010f6b8 (was src/anon/batch_w11.cpp)
@@ -197,9 +197,9 @@ struct HasF4 { s32 limit; s32 base; };
 struct P10f6b8 { u8 pad[1164]; HasF4* lim; };
 /*TARGET 0010f6b8*/
 // Is base*scale over the limit?
-s32 func_0010f6b8(P10f6b8* p, f32 scale) asm("func_0010f6b8");
+s32 kn__Friend__checkHpRatio(P10f6b8* p, f32 scale) asm("kn__Friend__checkHpRatio");
 // Is base*scale over the limit?
-s32 func_0010f6b8(P10f6b8* p, f32 scale) {  // count_reached_threshold
+s32 kn__Friend__checkHpRatio(P10f6b8* p, f32 scale) {  // count_reached_threshold
     HasF4* l = p->lim;
     if (l != 0) {
         s32 n = (s32)((f32)l->base * scale);
@@ -216,12 +216,12 @@ namespace n0010f6f8 {
 // 00105f00: moved to src/common/world.cpp
 
 // ---------------------------------------------------------------------------
-s32 func_0010f6f8(u8* p, f32 f) asm("func_0010f6f8");
+s32 kn__Friend__checkMpRatio(u8* p, f32 f) asm("kn__Friend__checkMpRatio");
 // Returns the index of the first of 19 table entries the check rejects (0 if none).
 // 00105f00: moved to src/common/world.cpp
 
 // ---------------------------------------------------------------------------
-s32 func_0010f6f8(u8* p, f32 f) {  // count_reached_threshold_b
+s32 kn__Friend__checkMpRatio(u8* p, f32 f) {  // count_reached_threshold_b
     if (*(u32*)(p + 2040) & 4) return 0;
     u8* q = *(u8**)(p + 1164);
     if (q) {
@@ -279,12 +279,12 @@ u32 kn__Friend__equipedAbility(u32 a, u32 b, s32 id, u32 d)
 
 // 0010f880 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0010f880 {
-f32 func_001065a8(u32,u32,u32,u32,u32,u32,u32,u32) asm("_Z13func_001065a8jjjjjjjj");
+f32 kn__vrandf_range(u32,u32,u32,u32,u32,u32,u32,u32) asm("_Z16kn__vrandf_rangejjjjjjjj");
 /*TARGET 0010f880*/
-void func_0010f880(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0010f880jjjjjjjj");
-void func_0010f880(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void kn__Friend__setActionTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26kn__Friend__setActionTimerjjjjjjjj");
+void kn__Friend__setActionTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 s0 = a0;
-    f32 f0 = func_001065a8(a0, a1, a2, a3, a4, a5, a6, a7);
+    f32 f0 = kn__vrandf_range(a0, a1, a2, a3, a4, a5, a6, a7);
     *(f32*)((u32)s0 + (s32)(3284)) = f0;
 }
 }  // namespace n0010f880
@@ -296,12 +296,12 @@ namespace n0010f8a8 {
 
 // 001070a8: moved to src/naka/libkn/camera.cpp
 
-f32 func_0010f8a8(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_0010f8a8jjjj");
+f32 kn__Friend__getActionTimer(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z26kn__Friend__getActionTimerjjjj");
 // 00102f70: moved to src/common/title.cpp
 
 // 001070a8: moved to src/naka/libkn/camera.cpp
 
-f32 func_0010f8a8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(f32*)((u32)a0 + (3284)); }
+f32 kn__Friend__getActionTimer(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(f32*)((u32)a0 + (3284)); }
 }  // namespace n0010f8a8
 
 // 0010f8b0 (was gap, never written) / 0010f8b8
@@ -317,10 +317,10 @@ namespace n0010f8c0 {
 /*TARGET 0010f8c0*/
 // 00105710: moved to src/anon/unit_001056e8.cpp
 
-u32 func_0010f8c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0010f8c0jjjj");
+u32 kn__Friend__isContinueAction(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28kn__Friend__isContinueActionjjjj");
 // 00105710: moved to src/anon/unit_001056e8.cpp
 
-u32 func_0010f8c0(u32 a0, u32 a1, u32 a2, u32 a3) {  // test_field2940_bit2
+u32 kn__Friend__isContinueAction(u32 a0, u32 a1, u32 a2, u32 a3) {  // test_field2940_bit2
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = *(u32*)((u32)r4 + (s32)(2940));
     r2 = (u32)((s32)r2 >> 2);
@@ -359,10 +359,10 @@ namespace n0010f8f0 {
 /*TARGET 0010f8f0*/
 // 00109330: moved to src/anon/unit_001085a8.cpp
 
-void func_0010f8f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0010f8f0jjjj");
+void kn__Friend__disableSystemWishDir(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32kn__Friend__disableSystemWishDirjjjj");
 // 00109330: moved to src/anon/unit_001085a8.cpp
 
-void func_0010f8f0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void kn__Friend__disableSystemWishDir(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -376,9 +376,9 @@ void func_0010f8f0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0010f908 {
 /*TARGET 0010f908*/
 // 00292540: moved to src/anon/unit_00290f78.cpp
-void func_0010f908(u8* p) asm("func_0010f908");
+void kn__Friend__enableSystemWishDir(u8* p) asm("kn__Friend__enableSystemWishDir");
 // 00292540: moved to src/anon/unit_00290f78.cpp
-void func_0010f908(u8* p) { *(u32*)(p + 2940) |= 0x400; }
+void kn__Friend__enableSystemWishDir(u8* p) { *(u32*)(p + 2940) |= 0x400; }
 }  // namespace n0010f908
 
 // 0010f918 (was src/anon/batch_w55.cpp)
@@ -428,17 +428,17 @@ u32 func_0010f9c0(u8* p) { u32* q = *(u32**)(p + 3168); if (!q) return 0; u32 t 
 // 0010f9e0 (was src/anon/tiny_more.cpp)
 namespace n0010f9e0 {
 /*TARGET 0010f9e0*/
-u32 func_0010f9e0(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_0010f9e0jjjj");
-u32 func_0010f9e0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 v = *(u32*)((u32)a0 + (3168)); v ^= a1; return (v < (u32)1); }
+u32 kn__Friend__isSameAction(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z24kn__Friend__isSameActionjjjj");
+u32 kn__Friend__isSameAction(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 v = *(u32*)((u32)a0 + (3168)); v ^= a1; return (v < (u32)1); }
 }  // namespace n0010f9e0
 
 // 0010f9f0 (was src/anon/batch_w22.cpp)
 namespace n0010f9f0 {
 /*TARGET 0010f9f0*/
 // --- 0010f9f0
-void func_0010f9f0(u8* p, u8* src, u8 flag) asm("func_0010f9f0");
+void kn__Friend__setMovement(u8* p, u8* src, u8 flag) asm("kn__Friend__setMovement");
 // --- 0010f9f0
-void func_0010f9f0(u8* p, u8* src, u8 flag) {  // obj_set_vec_flag
+void kn__Friend__setMovement(u8* p, u8* src, u8 flag) {  // obj_set_vec_flag
     u8* dst = p + 3072;
     if (dst != src) {
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(dst), "r"(src) : "$8", "memory");
@@ -451,8 +451,8 @@ void func_0010f9f0(u8* p, u8* src, u8 flag) {  // obj_set_vec_flag
 // 0010fa28 (was src/anon/tiny.cpp)
 namespace n0010fa28 {
 /*TARGET 0010fa28*/
-u32 func_0010fa28(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0010fa28jjjj");
-u32 func_0010fa28(u32 a0, u32 a1, u32 a2, u32 a3) {  // ptr_add3072
+u32 kn__Friend__getMovement(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23kn__Friend__getMovementjjjj");
+u32 kn__Friend__getMovement(u32 a0, u32 a1, u32 a2, u32 a3) {  // ptr_add3072
     (void)a1;
     (void)a2;
     (void)a3;
@@ -524,7 +524,7 @@ set_zero:
 // 0010fb08 (was src/anon/batch_w1664.cpp)
 namespace n0010fb08 {
 /*TARGET 0010fb08*/
-u32 func_0010fb08(u8* p) asm("func_0010fb08");
-u32 func_0010fb08(u8* p) { return *(u32*)(p + 3300); }
+u32 kn__Friend__getEmergencyTarget(u8* p) asm("kn__Friend__getEmergencyTarget");
+u32 kn__Friend__getEmergencyTarget(u8* p) { return *(u32*)(p + 3300); }
 }  // namespace n0010fb08
 

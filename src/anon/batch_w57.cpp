@@ -3,7 +3,7 @@
 struct NoTail { ~NoTail() {} };
 
 // 0x1008d0 is __deregister_frame_info (src/libgcc/unwind-dw2-fde.c); crtbegin references it weakly.
-void func_001008d0(BD_VALUE*) asm("__deregister_frame_info") __attribute__((weak));
+void __deregister_frame_info(BD_VALUE*) asm("__deregister_frame_info") __attribute__((weak));
 
 extern "C" {
 
@@ -20,7 +20,7 @@ s32 kn__ModelMulti__getGroupNumOffset(u8* a);  // 0x00124788: definition moved i
 
 // Allocate and construct an object that points back at its owner slot.
 void* func_001050d8(u32);
-void func_00135e50(void*);
+void kn__EffectObserver__EffectObserver(void*);
 // 00135dc8: moved to src/naka/libkn/effect_observer.cpp
 
 u32 func_0013a7e8(u32);
@@ -144,7 +144,7 @@ u32 func_00138470(void);
 u32 func_00138440(void);
 void dk__TREASURE_INFO__createEventInfo(void);
 u32 func_00287db0(void);
-void func_001039f8(void);
+void MENU__pauseExit(void);
 void func_0017a798(void);
 void func_00287da0(void);
 u32 Tz__ItemGet__PauseThread(void);  // 0x00263e18: definition moved into src/anon/unit_002632d0.cpp

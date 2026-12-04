@@ -325,7 +325,7 @@ extern s32 D_0035eb30 asm("D_0035eb30");
 extern s32 D_01dae680 asm("D_01dae680");
 s32 func_00102c80(void) asm("func_00102c80");
 Th49* func_00104190(void) asm("func_00104190");
-void func_00102180(s32*) asm("func_00102180");
+void GAME_MODE__getExecMode(s32*) asm("GAME_MODE__getExecMode");
 Thr49* func_00102c18__79184(s32, s32, void*) asm("func_00102c18");
 Thr49* func_00102788(u32, s32, s32, void*) asm("func_00102788");
 void func_0023cf60(void) asm("func_0023cf60");
@@ -354,7 +354,7 @@ s32 YI__VIBRATION__Create(Hdr49* h)
     s32 a = func_00102c80();
     Th49* b = func_00104190();
     D_01dae680 = 1;
-    func_00102180(cur);
+    GAME_MODE__getExecMode(cur);
     if (cur[0] == a) t = func_00102c18__79184(0, 15000, (void*)func_0023cf60);
     else if (cur[0] == (s32)b) t = func_00102788(b->id, 0, 15000, (void*)func_0023cf60);
     t->fn = (void*)func_0023cdd8;

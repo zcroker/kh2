@@ -674,7 +674,7 @@ void Tz__Jiminy__LeaveAll(void) asm("Tz__Jiminy__LeaveAll");
 s32 func_002887c8(void) asm("func_002887c8");
 void func_002766c0(void) asm("func_002766c0");
 void func_00288750(void (*)(void)) asm("func_00288750");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 s32 func_0023f0c0(u32) asm("func_0023f0c0");
 s32 Tz__MenuBase__isPressAnyKey(void) asm("Tz__MenuBase__isPressAnyKey");
 void func_0023f070(u32, s32, s32) asm("func_0023f070");
@@ -700,7 +700,7 @@ s32 Tz__Jiminy__Control(void) {
             }
         }
         if (D_0035f222) goto out;
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     }
     goto other;

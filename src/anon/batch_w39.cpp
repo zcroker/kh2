@@ -28,14 +28,14 @@ void func_00100228(void);  // 0x00100228: definition moved into src/anon/unit_00
 
 // --- 00105550
 // setjmp: saves gp/sp/fp/ra/s0-s7 (128-bit) and f20-f31. Hand-written assembly.
-int func_00105550(void* jb);  // 0x00105550: definition moved into src/anon/unit_00105550.cpp
+int setjmp_qregs(void* jb);  // 0x00105550: definition moved into src/anon/unit_00105550.cpp
 
 // --- 0010ab08
 extern u8 D_00341060[];
 extern u8 D_00341270[];
 extern u8 D_00341480[];
 void kn__Vif1__addGsDirectPacket(void*, int, u32);
-void func_0010ab08(int n);  // 0010ab08: moved to src/anon/unit_0010a918.cpp
+void kn__VU1Draw__shadowTextureSoft(int n);  // 0010ab08: moved to src/anon/unit_0010a918.cpp
 
 // --- 0014ba20
 // Constructor: base ctor, vtable, then two GS register packets.
@@ -293,7 +293,7 @@ void func_002d4a30(u8* p, Vec4* v);  // 0x002d4a30: definition moved into src/an
 // --- 002f0b60
 struct S2f0 { u8 pad[16]; Vec4 a; Vec4 b; };
 void func_00110618(S2f0*);
-Vec4* func_0010fa28(S2f0*);  // ptr_add3072
+Vec4* kn__Friend__getMovement(S2f0*);  // ptr_add3072
 Vec4* kn__Friend__getInertia(S2f0*);
 // 002f0b60: moved to src/naka/libkn/trapfunctions.cpp
 

@@ -85,7 +85,7 @@ extern void* D_00362908[];
 // 00105da8: moved to src/common/shop.cpp
 
 // Returns the i-th 32-byte entry of the table hanging off p->f8, or 0 when out of range.
-u8* func_00113808(u8* p, s32 i);  // 0x00113808: definition moved into src/anon/unit_00113628.cpp
+u8* kn__FriendPersonality__getHopParam(u8* p, s32 i);  // 0x00113808: definition moved into src/anon/unit_00113628.cpp
 
 void func_001156b8(void** p);  // 0x001156b8: definition moved into src/anon/unit_00114a90.cpp
 

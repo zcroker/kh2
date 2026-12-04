@@ -17,13 +17,13 @@ extern s32 D_00341708;
 s32 W1648_is_exist(W1648Tgt*) asm("_ZNK2YS6TARGET8is_existEv");
 s32 W1648_can_attack(W1648Tgt*) asm("_ZNK2YS6TARGET10can_attackEv");
 s32 YS__TARGET__each(W1648Tgt*, s32);
-s32 func_00112d90(W1648Tgt*);
+s32 kn__Friend__is_active_enemy_target(W1648Tgt*);
 void YS__COLLISION__set(W1648Hit*, W1648Obj*, s32);
 W1648QW* YS__OBJ__get_pos(W1648Act*);
 s32 func_00119f48(u32);
-void func_0010da40(W1648Act*, W1648Tgt*, W1648Tgt*);
+void kn__Friend__searchEnemy_playerTarget(W1648Act*, W1648Tgt*, W1648Tgt*);
 static inline bool W1648_valid(W1648Tgt* t) { return W1648_is_exist(t) && t->a != 0; }
 // Pick the nearest attackable target (distance to its hit sphere surface); fall back to
-// func_0010da40, then to *src. Writes the result to *out when it is valid.
+// kn__Friend__searchEnemy_playerTarget, then to *src. Writes the result to *out when it is valid.
 void kn__Friend__searchEnemy_peterpan(W1648Act* self, W1648Tgt* src, W1648Tgt* out);  // 0x00119fc0: definition moved into src/anon/unit_00119f48.cpp
 }

@@ -1341,12 +1341,12 @@ void func_00322b10(u32 self) {
 
 // 00322ba8 (was src/anon/batch_w19.cpp)
 namespace n00322ba8 {
-u8 func_00108698(void*) asm("func_00108698");
+u8 kn__DrawParam__DrawParam(void*) asm("kn__DrawParam__DrawParam");
 u8 func_001ddd10(void*) asm("func_001ddd10");
 /*TARGET 00322ba8*/
 u32 func_00322ba8(u8* p) asm("func_00322ba8");
 u32 func_00322ba8(u8* p) {
-    func_00108698(p + 56);
+    kn__DrawParam__DrawParam(p + 56);
     return func_001ddd10(p + 192);
 }
 }  // namespace n00322ba8

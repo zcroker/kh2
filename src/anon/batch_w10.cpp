@@ -4,7 +4,7 @@ typedef void (*VFn)(void*);
 
 extern "C" {
 u32 kn__Friend__getFlag(void*);  // get_field2940
-void func_00112730(void*, u32);
+void kn__Friend__setFlag(void*, u32);
 void* kn__ModelMulti__getModel(void*, s32);  // list_nth_node_rel
 void* func_0016e920(void*, void*);
 void func_0016f6a0(void*, void*);

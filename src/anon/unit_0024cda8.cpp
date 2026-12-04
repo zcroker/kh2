@@ -304,7 +304,7 @@ void Tz__MenuBase__SaveMode(void) asm("Tz__MenuBase__SaveMode");
 s32 func_00287db0(void) asm("func_00287db0");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 s32 func_00139d78(u32) asm("func_00139d78");
-void func_001039f8(void) asm("func_001039f8");
+void MENU__pauseExit(void) asm("MENU__pauseExit");
 void ttpt_ctrl_sel(void) asm("ttpt_ctrl_sel");
 void Tz__TTPT__CtrlTop(void) asm("Tz__TTPT__CtrlTop");
 /*TARGET 0024d6c8*/
@@ -315,7 +315,7 @@ s32 Tz__TTPT__Control(void)
     Tz__MenuBase__SaveMode();  // copy_globals_3words
     if (func_00287db0()) {
         if (func_0028acc8(D_0035edcc) || func_0028acc8(D_0035edd0) || func_00139d78(D_0035edd4) || func_00139d78(D_0035edd8) || func_00139d78(D_0035eddc)) return 0;
-        func_001039f8();
+        MENU__pauseExit();
         return 1;
     }
     switch (st) {

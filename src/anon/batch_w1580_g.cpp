@@ -78,7 +78,7 @@ struct W1580Word4 { u8 b[4]; };
 extern void* D_0035f03c;
 extern void* D_0035f048;
 extern W1580Word4 D_0035f060;
-void func_001039f8(void);
+void MENU__pauseExit(void);
 void dk__Field2DD__restartCommand(void);
 s32 dk__Field2DD__isReadConfigCommand(void);
 s32 func_001688b8(void);

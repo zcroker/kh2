@@ -4,7 +4,7 @@ struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 
 extern "C" {
-void wtarget_00103080(u32, u32, u32, u32) asm("_Z16wtarget_00103080jjjj");
+void title_static_init(u32, u32, u32, u32) asm("_Z17title_static_initjjjj");
 u8* wtarget_001337f0(u32, u32, u32, u32) asm("_Z16wtarget_001337f0jjjj");
 void wtarget_00167658(u32, u64, u32, u32) asm("_Z16wtarget_00167658jjjj");
 u32 YS__MISSION__GetMaxComboCounter(u32, u32, u32, u32) asm("_Z31YS__MISSION__GetMaxComboCounterjjjj");

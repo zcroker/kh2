@@ -50,7 +50,7 @@ struct W1705Owner {
 };
 
 extern "C" {
-s32 func_001064a8(s32);
+s32 kn__vrand(s32);
 void fmatrix_set_identity(W1705Mtx*);
 void func_0011b7b0(W1705Mtx*, W1705Vec*);
 void func_0011c4e8(f32, s32, W1705Mtx*, W1705Motion*, s32, s32, s32);

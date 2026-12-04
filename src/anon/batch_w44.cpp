@@ -14,7 +14,7 @@ extern "C" {
 void MENU_DestoryAllocator(void) asm("_ZN4MENU16DestoryAllocatorEv");
 u32 wtarget_00127d40(u32, u32, u32, u32) asm("_Z16wtarget_00127d40jjjj");
 void f1340e8(void*) asm("_Z13func_001340e8Pv");
-void wtarget_0013a820(u32, u32, u32, u32) asm("_Z16wtarget_0013a820jjjj");
+void field2dd_static_init(u32, u32, u32, u32) asm("_Z20field2dd_static_initjjjj");
 void wtarget_001ac2a8(u32, u32, u32, u32) asm("_Z16wtarget_001ac2a8jjjj");
 u32 u_call4_002ed830(u32, u32, u32, u32) asm("_Z16u_call4_002ed830jjjj");
 s32 LoadDataIsFlushing(void) asm("_ZN2Tz18LoadDataIsFlushingEv");
@@ -115,7 +115,7 @@ extern u32 D_0032ba18;
 // Frees the menu allocator unless it is locked or the menu mode is 1, 2 or 6.
 // 00103748: MENU::DestoryAllocator, moved to src/common/unit_001031b0.cpp
 
-s32 func_00112d28(u8* p);  // 0x00112d28: definition moved into src/anon/unit_001117d8.cpp
+s32 kn__Friend__is_active_enemy_obj(u8* p);  // 0x00112d28: definition moved into src/anon/unit_001117d8.cpp
 
 // Any of the first count() flag bytes has bit 2 set.
 s32 func_0011f078(void** o, u8* flags);  // 0x0011f078: definition moved into src/anon/unit_0011c128.cpp

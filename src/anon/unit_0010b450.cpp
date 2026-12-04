@@ -58,8 +58,8 @@ static inline f32 vu_dot(const void* a, const void* b) {
 // position trail: records a new point once it moved 45 units from the last one
 struct Trail10b { u8 moved; u8 changed; u8 p2[2]; s32 cur; u8 p8[8]; Vec4 pts[32]; };
 /*TARGET 0010b468*/
-u8 wtarget_0010b468(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_0010b468jjjj");
-u8 wtarget_0010b468(u32 a0, u32 a1, u32, u32) {
+u8 kn__PositionBuffer__entry(u32 a0, u32 a1, u32, u32) asm("_Z25kn__PositionBuffer__entryjjjj");
+u8 kn__PositionBuffer__entry(u32 a0, u32 a1, u32, u32) {
     Trail10b* t = (Trail10b*)a0;
     const Vec4* v = (const Vec4*)a1;
     t->changed = 0;
@@ -118,13 +118,13 @@ static inline f32 vlen2(const Vq& a) {
 }
 // 0010a4d0: moved to src/anon/unit_00109c30.cpp
 // ---- 0010b568
-void func_0010b468(u8*, Vq*) asm("func_0010b468");
-void wtarget_0010b568(u8* a, Vq* b, f32 r) asm("_Z16wtarget_0010b568jjjj");
+void kn__PositionBuffer__entry(u8*, Vq*) asm("kn__PositionBuffer__entry");
+void kn__PositionBuffer__invalidate(u8* a, Vq* b, f32 r) asm("_Z30kn__PositionBuffer__invalidatejjjj");
 /*TARGET 0010b568*/
-void wtarget_0010b568(u8* a, Vq* b, f32 r) asm("_Z16wtarget_0010b568jjjj");
-void wtarget_0010b568(u8* a, Vq* b, f32 r) {
+void kn__PositionBuffer__invalidate(u8* a, Vq* b, f32 r) asm("_Z30kn__PositionBuffer__invalidatejjjj");
+void kn__PositionBuffer__invalidate(u8* a, Vq* b, f32 r) {
     f32 r2 = r * r;
-    func_0010b468(a, b);
+    kn__PositionBuffer__entry(a, b);
     Vq* p = (Vq*)(a + 16);
     for (s32 i = 0; i < 32; i++, p++) {
         Vq d;
@@ -161,10 +161,10 @@ static inline f32 Normalize(QWord* v)
 }
 struct Obj { f32 f0; u32 pad[3]; QWord a; QWord b; };
 #define F(q,i) (((f32*)&(q))[i])
-void func_0010b620(Obj* o, const QWord* p, const QWord* q) asm("func_0010b620");
+void kn__VecSet__set(Obj* o, const QWord* p, const QWord* q) asm("kn__VecSet__set");
 /*TARGET 0010b620*/
-/*NOSYM*/ void func_0010b620(Obj* o, const QWord* p, const QWord* q);
-void func_0010b620(Obj* o, const QWord* p, const QWord* q)
+/*NOSYM*/ void kn__VecSet__set(Obj* o, const QWord* p, const QWord* q);
+void kn__VecSet__set(Obj* o, const QWord* p, const QWord* q)
 {
     o->a = Sub(*p, *q);
     o->f0 = F(o->a, 1);

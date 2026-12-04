@@ -15,4 +15,4 @@ void func_00109340(void);
 // 001bb958: moved to src/yasui/libys/mission.cpp
 }
 
-s32 func_00109e30(int a);  // 00109e30: moved to src/anon/unit_00109c30.cpp
+s32 kn__VU1Draw__kick(int a);  // 00109e30: moved to src/anon/unit_00109c30.cpp

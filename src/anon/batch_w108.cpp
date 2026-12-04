@@ -19,7 +19,7 @@ void func_00243020(s32);
 void func_0014c9f0(s32);
 void pad_unlock_all(void);
 void func_001384a0(s32);
-void func_00104108(void);
+void GUMIBATTLE__ChangeGameModeFromPause(void);
 
 // Per-frame update: dispatches the pending map/scene id and runs post-frame hooks.
 // 001031d0: moved to src/common/unit_001031b0.cpp

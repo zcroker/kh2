@@ -35,7 +35,7 @@ extern s32 D_0035de5c;
 void* func_0022b688(u32);
 void dk__Sprite3D__setPos(void*, void*);  // vec_copy_at416_if_diff
 void func_002251c8(u32);
-u32 func_001064a8(s32);  // int_to_float_scaled
+u32 kn__vrand(s32);  // int_to_float_scaled
 extern u16 D_0035f0a8[3];
 void YS__SHEET__Free(u32);
 u8* func_00103eb0(void);

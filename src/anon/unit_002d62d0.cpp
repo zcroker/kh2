@@ -22,7 +22,7 @@ namespace n002d62d0 {
 struct W2045_V4b { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct W2045_Self { u8 pad[2848]; W2045_V4b dir; };
 W2045_V4b* YS__OBJ__get_pos(void) asm("YS__OBJ__get_pos");
-f32 func_001065a8(f32, f32) asm("func_001065a8");
+f32 kn__vrandf_range(f32, f32) asm("kn__vrandf_range");
 void Ti__MGOarashi__to_screen_ratio_pos(W2045_V4b*, void*, W2045_V4b*) asm("Ti__MGOarashi__to_screen_ratio_pos");
 f32 fabsf(f32) asm("fabsf");
 extern void* D_00361f60 asm("D_00361f60");
@@ -53,8 +53,8 @@ void Ti__Path__search_near_point_from_pre_point_nocycle(W2045_Self* self) {
         || (o.y > 0.8f && self->dir.y > 0.0f) || (o.y < -0.8f && self->dir.y < 0.0f)) {
         f32 a, b;
         do {
-            a = func_001065a8(-1.0f, 1.0f);
-            b = func_001065a8(-1.0f, 1.0f);
+            a = kn__vrandf_range(-1.0f, 1.0f);
+            b = kn__vrandf_range(-1.0f, 1.0f);
         } while (fabsf(a) < 0.001f && fabsf(b) < 0.001f);
         if (o.x > 0.7f) a = -fabsf(a);
         if (o.x < -0.7f) a = fabsf(a);

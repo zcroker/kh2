@@ -17,16 +17,16 @@ void GUMIMENU_CreateThread(int, int, void (*)(TASK*), int) asm("_ZN8GUMIMENU12Cr
 void YS__FRIEND___OVR_initialize(void*);
 struct VObj { void (**vt)(VObj*); };
 typedef void (*VFn)(void*);
-void func_0010c7f0(u8* p);  // 0x0010c7f0: definition moved into src/anon/unit_0010b978.cpp
+void kn__Friend___OVR_initialize(u8* p);  // 0x0010c7f0: definition moved into src/anon/unit_0010b978.cpp
 
 // --- 0010f9f0
-void func_0010f9f0(u8* p, u8* src, u8 flag);  // 0x0010f9f0: definition moved into src/anon/unit_0010f338.cpp
+void kn__Friend__setMovement(u8* p, u8* src, u8 flag);  // 0x0010f9f0: definition moved into src/anon/unit_0010f338.cpp
 
 // --- 00119d08
 extern u32 D_003477a0;
 void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
-void func_00119d08(void** p);  // 0x00119d08: definition moved into src/anon/unit_00119bf8.cpp
+void kn__Genie__deletingDtor(void** p);  // 0x00119d08: definition moved into src/anon/unit_00119bf8.cpp
 
 // --- 00124748
 u8* kn__ModelMulti__getModel(u8* a, s32 n);  // 0x00124748: definition moved into src/anon/unit_00123990.cpp
@@ -240,13 +240,13 @@ void func_002efa98(void*);
 
 // --- 002f10c0
 u32 func_0010c7e8(u32);
-void func_0011a938(u32, u32, f32, f32);
+void kn__ChickenLittle__get_nearest_target(u32, u32, f32, f32);
 struct P2f1 { u32* a; u32 b; f32 x; f32 y; };
 // 002f10c0: moved to src/naka/libkn/trapfunctions.cpp
 
 // --- 002f1130
-u32 func_0010c7b0(u32);
-u32 func_00136158(u32, u32);
+u32 kn__Friend__getEffectObserver(u32);
+u32 kn__EffectObserver__addEntry(u32, u32);
 u32 trap_btlobj_is_reflect_motion(u32**) asm("_ZN2kn29trap_btlobj_is_reflect_motionEP8BD_VALUE");
 // 002f1130: moved to src/naka/libkn/trapfunctions.cpp
 

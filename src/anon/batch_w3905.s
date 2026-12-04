@@ -1,4 +1,4 @@
-# Kept as assembly (last step of the match ladder): func_0010fb10 (camera target pick, _nsa C++ draft 13 lines off: loop
+# Kept as assembly (last step of the match ladder): kn__Friend__emergencyAction (camera target pick, _nsa C++ draft 13 lines off: loop
 # preheader giv copy, cand store base t6/t7, post-loop &tab[k].t remat) and func_00212338 (model draw, sibling of 00215f28/0021aee8,
 # _nsa C draft ~86% inline asm and still ~12 lines off). C drafts: best/0010fb10_w3905.cpp, best/00212338_w3905.c.
 	.set noreorder

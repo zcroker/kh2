@@ -116,8 +116,8 @@ void func_001c8d80(char*, s32);
 // ---- 0010d038
 Vq YS__TARGET__get_pos(const void*);  // vec4_from_arg
 const Vq* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
-f32 func_001142d0(u32);  // get_float_at_ptr108
-f32 func_00114390(u32);
+f32 kn__FriendPersonality__getLostTargetDistance(u32);  // get_float_at_ptr108
+f32 kn__FriendPersonality__getAwayDistance(u32);
 extern u32 D_00341708;
 s32 kn__Friend__checkLostTarget_far(u8* o);  // 0x0010d038: definition moved into src/anon/unit_0010ce78.cpp
 

@@ -724,7 +724,7 @@ struct W2024a_Obj { s32 f0; u8* ents; };
 struct W2024a_Bb { u8 pad[0x20]; u64 bitblt; };
 struct W2024a_Tx { u8 pad[0x70]; u64 tex0; };
 extern s32 D_003a99f0[] asm("D_003a99f0");
-void func_00109788(void*, void*) asm("func_00109788");
+void kn__VU1Draw__entryImage(void*, void*) asm("kn__VU1Draw__entryImage");
 void func_00109708(void*) asm("func_00109708");
 s32 func_00132018(W2024a_Hdr*) asm("func_00132018");
 s32 kn__TEXAnmWork__getActiveTEXAnmWork(void*, s32, s32*, s32, s32) asm("kn__TEXAnmWork__getActiveTEXAnmWork");
@@ -734,9 +734,9 @@ s32 func_00132cd0(s32) asm("func_00132cd0");
 s32 func_00132d00(s32) asm("func_00132d00");
 s32 func_00132d30(s32) asm("func_00132d30");
 s32 func_00132d60(s32) asm("func_00132d60");
-void func_001097e8(s32, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_001097e8");
+void kn__VU1Draw__makeSendImagePacket(s32, s32, s32, s32, s32, s32, s32, s32, s32) asm("kn__VU1Draw__makeSendImagePacket");
 void func_00133c60(void*, void*, s32, s32, s32) asm("func_00133c60");
-void func_001094e0(void*, s32) asm("func_001094e0");
+void kn__VU1Draw__checkVRAM(void*, s32) asm("kn__VU1Draw__checkVRAM");
 /*TARGET 001217a0*/
 void kn__ModelSKL__setTexture(W2024a_Obj* o, void* ctx, s32 n, void* a3, W2024a_Hdr* h) asm("kn__ModelSKL__setTexture");
 void kn__ModelSKL__setTexture(W2024a_Obj* o, void* ctx, s32 n, void* a3, W2024a_Hdr* h) {
@@ -751,9 +751,9 @@ void kn__ModelSKL__setTexture(W2024a_Obj* o, void* ctx, s32 n, void* a3, W2024a_
     s32 x = (base + h->off10)[k] * 0x90;
     x += 0x90;
     bb = (W2024a_Bb*)((u32)h + (h->off14 + x));
-    func_00109788(ctx, base + h->off14);
+    kn__VU1Draw__entryImage(ctx, base + h->off14);
     func_00109708(ctx);
-    func_00109788(ctx, bb);
+    kn__VU1Draw__entryImage(ctx, bb);
     cnt = kn__TEXAnmWork__getActiveTEXAnmWork(a3, e->idx, D_003a99f0, 0x3c00, func_00132018(h));
     if (cnt > 0) {
         p = D_003a99f0;
@@ -767,9 +767,9 @@ void kn__ModelSKL__setTexture(W2024a_Obj* o, void* ctx, s32 n, void* a3, W2024a_
                 s32 r3 = func_00132d30(s);
                 s32 r4 = func_00132d60(s);
                 s32 r5 = kn__TEXAnmWork__getPixelData(s, 0);
-                func_001097e8(r0, (s32)((bb->bitblt & 0x3fffULL << 32) >> 32), (s32)((tx->tex0 & 0xfc000ULL) >> 14), r1, r2, r3, r4, (s32)((tx->tex0 & 0x3f00000ULL) >> 20), r5);
+                kn__VU1Draw__makeSendImagePacket(r0, (s32)((bb->bitblt & 0x3fffULL << 32) >> 32), (s32)((tx->tex0 & 0xfc000ULL) >> 14), r1, r2, r3, r4, (s32)((tx->tex0 & 0x3f00000ULL) >> 20), r5);
                 func_00133c60(ctx, (void*)r0, 0, 0, 0);
-                func_001094e0(bb, r0);
+                kn__VU1Draw__checkVRAM(bb, r0);
             }
         } while (--c != 0);
     }
@@ -786,7 +786,7 @@ void kn__Vif1__setGsRegisterPacket(s32, u64) asm("kn__Vif1__setGsRegisterPacket"
 void kn__Vif1__closeGsRegisterPacket(s32) asm("kn__Vif1__closeGsRegisterPacket");
 u32 func_00109f58(s32, u32, u8) asm("func_00109f58");
 u32 func_00109ea8(s32, u32, u8) asm("func_00109ea8");
-u32 func_0010ae90(void) asm("func_0010ae90");
+u32 kn__VU1Draw__getContext(void) asm("kn__VU1Draw__getContext");
 // get_table_34ed8
 void kn__VU1DrawContext__setPacketForce(u32, s32, u64, u64, u32, u32, s32, s32) asm("kn__VU1DrawContext__setPacketForce");
 void func_00109670(void) asm("func_00109670");
@@ -827,11 +827,11 @@ void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32
     if (!flag) {
         u32 x = func_00109f58(7, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
         u32 y = func_00109ea8(7, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
-        kn__VU1DrawContext__setPacketForce(func_0010ae90(), 15, *(u64*)(q + 16), *(u64*)(q + 24) & ~(1ull << 32), y, x, 0, 0);
+        kn__VU1DrawContext__setPacketForce(kn__VU1Draw__getContext(), 15, *(u64*)(q + 16), *(u64*)(q + 24) & ~(1ull << 32), y, x, 0, 0);
     } else {
         u32 x = func_00109f58(11, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
         u32 y = func_00109ea8(11, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
-        kn__VU1DrawContext__setPacketForce(func_0010ae90(), 15, *(u64*)(q + 16) | (0xffull << 56), *(u64*)(q + 24) | (1ull << 32), y, x, 0, 0);
+        kn__VU1DrawContext__setPacketForce(kn__VU1Draw__getContext(), 15, *(u64*)(q + 16) | (0xffull << 56), *(u64*)(q + 24) | (1ull << 32), y, x, 0, 0);
     }
     func_00109670();
 }

@@ -16,7 +16,7 @@ u32 func_0020de08();
 u32 func_00257a00();
 u32 func_00270c70();
 u32 func_002b5a50();
-u32 func_00109e18();
+u32 kn__VU1Draw__close();
 u32 func_00133f40();
 u32 func_0013a4a8();
 u32 func_0013d820();

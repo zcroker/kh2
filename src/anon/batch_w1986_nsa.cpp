@@ -28,11 +28,11 @@ extern u128 D_00340f20;
 extern u8 D_00340eb0;
 u32* func_00133bb8(void*, s32, u32, u32);
 s32 func_0010aba8(void);
-void func_0010a8e0(void*);
+void kn__VU1Draw__getFogParam(void*);
 s32 kn__getProjection(s32);
 f32 kn__Projection__getNearZ(s32);
 
-W1986Pkt* func_00108730(W1986Src* p, void* q);  // 00108730: moved to src/anon/unit_001085a8.cpp
+W1986Pkt* kn__DrawParam__setPacket(W1986Src* p, void* q);  // 00108730: moved to src/anon/unit_001085a8.cpp
 
 // 002d36f0
 struct W1986V4 {

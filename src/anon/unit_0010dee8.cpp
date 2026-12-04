@@ -21,8 +21,8 @@ extern "C" float fabsf(float);
 // 0010dee8 (was src/anon/auto200_999.cpp)
 namespace n0010dee8 {
 /*TARGET 0010dee8*/
-void func_0010dee8(u32 a0, u32 *a1, u32 *a2) asm("_Z13func_0010dee8jPjS_");
-void func_0010dee8(u32 a0, u32 *a1, u32 *a2) {
+void kn__Friend__searchEnemy_limit(u32 a0, u32 *a1, u32 *a2) asm("_Z29kn__Friend__searchEnemy_limitjPjS_");
+void kn__Friend__searchEnemy_limit(u32 a0, u32 *a1, u32 *a2) {
     a2[0] = a1[0];
     a2[1] = a1[1];
     a2[2] = a1[2];
@@ -49,9 +49,9 @@ int func_001b58a8(void) asm("func_001b58a8");
 int func_00112720(void*) asm("func_00112720");
 /*TARGET 0010df18*/
 // check_2924_lt14
-void func_0010df18(A318* p) asm("func_0010df18");
+void kn__Friend__searchEnemy(A318* p) asm("kn__Friend__searchEnemy");
 // check_2924_lt14
-void func_0010df18(A318* p) {
+void kn__Friend__searchEnemy(A318* p) {
     T318* s = &p->t;
     T318 t = p->t;
     func_00190128(s);
@@ -109,11 +109,11 @@ s32 func_00190140(W2043a_Hdl*) asm("func_00190140");
 W2043a_Vq YS__TARGET__get_pos(W2043a_Hdl*) asm("YS__TARGET__get_pos");
 f32 YS__TARGET__get_dist(W2043a_Hdl*, W2043a_Vq*) asm("YS__TARGET__get_dist");
 void func_00190878(W2043a_Hdl*, u32, s32) asm("func_00190878");
-void func_0010b620(void*, W2043a_Vq*, W2043a_Vq*) asm("func_0010b620");
+void kn__VecSet__set(void*, W2043a_Vq*, W2043a_Vq*) asm("kn__VecSet__set");
 s32 func_001917c0(void) asm("func_001917c0");
 f32 func_00114370(void*) asm("func_00114370");
 s32 func_0010f8d0(W2043a_Obj*) asm("func_0010f8d0");
-void func_0010df18(W2043a_Obj*) asm("func_0010df18");
+void kn__Friend__searchEnemy(W2043a_Obj*) asm("kn__Friend__searchEnemy");
 s32 func_0010d188(W2043a_Obj*) asm("func_0010d188");
 extern u32 D_00341708 asm("D_00341708");
 s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) asm("_Z24kn__Friend__updateTargetjjjj");
@@ -127,7 +127,7 @@ s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) {
     func_00190128(&b);
     func_00190878(&b, D_00341708, 0);
     W2043a_Vq c = YS__TARGET__get_pos(&b);
-    func_0010b620(o->b80, &c, &a);
+    kn__VecSet__set(o->b80, &c, &a);
     }
     f32 d = func_00114370(o->b60);
     switch (o->vt->f98(o)) {
@@ -136,13 +136,13 @@ s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) {
     }
     if (!(o->flags & 0x20000) && d < *(f32*)((u8*)o + 0xbac)) o->flags |= 0x40;
     if (func_001917c0()) {
-        if (a1 || (!func_0010f8d0(o) && !(o->flags & 0x10000) && func_0010d188(o))) func_0010df18(o);
+        if (a1 || (!func_0010f8d0(o) && !(o->flags & 0x10000) && func_0010d188(o))) kn__Friend__searchEnemy(o);
         W2043a_Hdl* h = &o->h;
         s32 ok = 0;
         if (func_00190140(h)) ok = h->p != 0;
         if ((u8)ok && (h->p->f588 & 0x10)) {
             W2043a_Vq c = YS__TARGET__get_pos(h);
-            func_0010b620(o->bb0, &c, &a);
+            kn__VecSet__set(o->bb0, &c, &a);
             c = a;
             o->bf0 = o->bcc - YS__TARGET__get_dist(h, &c);
         }
@@ -222,12 +222,12 @@ struct O10e368 {
 extern V10e368 D_00341720[] asm("D_00341720");
 void func_0010cac8(O10e368*, s32, f32) asm("func_0010cac8");
 V10e368* f10e368_attach(O10e368*) asm("YS__OBJ__get_pos");
-f32 func_00114328(s32, s32, s32, s32) asm("func_00114328");
-f32 func_001142e0(s32, s32, s32, s32) asm("func_001142e0");
-f32 func_0010e7e0(O10e368*, s32) asm("func_0010e7e0");
+f32 kn__FriendPersonality__getMoveRangeHi(s32, s32, s32, s32) asm("kn__FriendPersonality__getMoveRangeHi");
+f32 kn__FriendPersonality__getMoveRangeLow(s32, s32, s32, s32) asm("kn__FriendPersonality__getMoveRangeLow");
+f32 kn__Friend__getMoveSpeed(O10e368*, s32) asm("kn__Friend__getMoveSpeed");
 /*TARGET 0010e368*/
-s32 func_0010e368(O10e368* o, Msg10e368* m) asm("func_0010e368");
-s32 func_0010e368(O10e368* o, Msg10e368* m)
+s32 kn__Friend__restrictedMove(O10e368* o, Msg10e368* m) asm("kn__Friend__restrictedMove");
+s32 kn__Friend__restrictedMove(O10e368* o, Msg10e368* m)
 {
     if (!o->st) return 0;
     switch (o->st->state) {
@@ -255,18 +255,18 @@ s32 func_0010e368(O10e368* o, Msg10e368* m)
             o->dir = m->dir;
         }
         V10e368* d = &m->dir;
-        if (func_00114328(o->f2912, o->level, mode, self) < d->w) {
+        if (kn__FriendPersonality__getMoveRangeHi(o->f2912, o->level, mode, self) < d->w) {
             if (o->level < 2) o->level++;
-        } else if (d->w < func_001142e0(o->f2912, o->level, mode, self)) {
+        } else if (d->w < kn__FriendPersonality__getMoveRangeLow(o->f2912, o->level, mode, self)) {
             if (o->level > 0) o->level--;
         }
-        f32 f = func_0010e7e0(o, o->level);
+        f32 f = kn__Friend__getMoveSpeed(o, o->level);
         o->dir.w = f;
         if (self && f == 0.0f) {
             if (o->flags & 0x10) {
                 o->dir += o->fwd * 0.8f;
                 o->dir.normalize();
-                o->dir.w = func_0010e7e0(o, 1) * 0.2f;
+                o->dir.w = kn__Friend__getMoveSpeed(o, 1) * 0.2f;
                 if (0.97f < o->fwd.dot(m->up)) o->flags &= ~0x10;
             } else {
                 if (o->fwd.dot(m->up) <= 0.5f) o->flags |= 0x10;
@@ -301,8 +301,8 @@ s32 func_0010e6e0(u8* p, s32 a, f32 x, f32 y, f32 z) {
 // 0010e7e0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0010e7e0 {
 /*TARGET 0010e7e0*/
-f32 func_0010e7e0(u8* a0, u32 a1) asm("_Z13func_0010e7e0Phj");
-f32 func_0010e7e0(u8* a0, u32 a1) {  // float2_get_by_index
+f32 kn__Friend__getMoveSpeed(u8* a0, u32 a1) asm("_Z24kn__Friend__getMoveSpeedPhj");
+f32 kn__Friend__getMoveSpeed(u8* a0, u32 a1) {  // float2_get_by_index
     switch (a1) {
     case 1:
         return *(f32*)(a0 + 0x110);
@@ -412,12 +412,12 @@ struct Fr10e810 {
 extern V10e810 D_00341720[] asm("D_00341720");
 extern Fr10e810* D_00341708 asm("D_00341708");
 extern u8 D_003a9040 asm("D_003a9040");
-s32 f10e810_update(Fr10e810*, const VecSet10e810*) asm("func_0010e368");
+s32 f10e810_update(Fr10e810*, const VecSet10e810*) asm("kn__Friend__restrictedMove");
 s32 func_001917c0(void) asm("func_001917c0");
 V10e810* f10e810_attach(Fr10e810*) asm("YS__OBJ__get_pos");
-f32 f10e810_hi(Who10e810*, s32, s32, s32) asm("func_00114328");
-f32 f10e810_lo(Who10e810*, s32, s32, s32) asm("func_001142e0");
-f32 f10e810_dist(Fr10e810*, s32) asm("func_0010e7e0");
+f32 f10e810_hi(Who10e810*, s32, s32, s32) asm("kn__FriendPersonality__getMoveRangeHi");
+f32 f10e810_lo(Who10e810*, s32, s32, s32) asm("kn__FriendPersonality__getMoveRangeLow");
+f32 f10e810_dist(Fr10e810*, s32) asm("kn__Friend__getMoveSpeed");
 s32 func_0010e6e0(Fr10e810*, V10e810*, f32, f32, f32) asm("func_0010e6e0");
 s32 func_00143f28(u16, s32) asm("func_00143f28");
 s32 dk__Octree__intersectLineMap_2(Seg10e810*, V10e810*, V10e810*, s32) asm("dk__Octree__intersectLineMap_2");

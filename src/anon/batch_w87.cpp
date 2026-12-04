@@ -29,12 +29,12 @@ s32 func_0010e6e0(u8* p, s32 a, f32 x, f32 y, f32 z);  // 0x0010e6e0: definition
 union FU { f32 f; s32 i; };
 void kn__FriendPersonality__FriendPersonality_base(void*);
 void func_0031a060(void*);
-void* func_00114490(void*, s32);
+void* kn__FriendPersonality__getSpecialParam(void*, s32);
 void fmatrix_set_identity(void*);
 void func_00117910(void*, s32);  // entry64_clear_fields
 extern u8 D_003476f0[];
 extern u8 D_00347588;
-void func_00117c28(u8* p);  // 0x00117c28: definition moved into src/anon/unit_001178b8.cpp
+void kn__Stitch__Stitch(u8* p);  // 0x00117c28: definition moved into src/anon/unit_001178b8.cpp
 
 // ---- 0x1285f8: binary search of x in a sorted float table -> bracketing indices ----
 struct Curve { u8 pad[32]; s32 count; u8 pad2[32]; s32 off; };
@@ -195,7 +195,7 @@ extern u8 D_0035f2d0;
 s32 func_00284538(void);
 u8* func_0014aba8(void);
 void Tz__Ending__LeaveAll(void);
-void func_001039f8(void);
+void MENU__pauseExit(void);
 s32 func_00287bc0(void);
 void Tz__Ending__CtrlInfo(void);
 void func_00284fd8(void);
@@ -239,7 +239,7 @@ void func_001dc920(void*);
 void func_0018f028(void*);
 void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
-void func_00117e98(u8* p);  // 0x00117e98: definition moved into src/anon/unit_001178b8.cpp
+void kn__Stitch__dtor_2(u8* p);  // 0x00117e98: definition moved into src/anon/unit_001178b8.cpp
 
 // ---- 0x1ad638: destructor body (two arrays of polymorphic 344-byte members) ----
 extern u8 D_00350a70[];

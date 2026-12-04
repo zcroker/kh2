@@ -10,10 +10,10 @@ void func_00190128(W2404Tgt*);
 s32 w2404_is_exist(W2404Tgt*) asm("_ZNK2YS6TARGET8is_existEv");
 s32 w2404_can_attack(W2404Tgt*) asm("_ZNK2YS6TARGET10can_attackEv");
 s32 YS__TARGET__each(W2404Tgt*, s32);
-s32 func_00135c88(void*, W2404Obj*);
-void func_00135bd0(void*, W2404Obj*);
+s32 kn__ObjObserver__getIndex(void*, W2404Obj*);
+void kn__ObjObserver__addEntry(void*, W2404Obj*);
 s32 w2404_entry_num(void*) asm("_ZN2kn11ObjObserver11getEntryNumEv");
-W2404Obj* func_00135d00(void*, s32);
+W2404Obj* kn__ObjObserver__getEntry(void*, s32);
 s32 w2404_is_culling(W2404Obj*) asm("_ZN2YS3OBJ10is_cullingEv");
 void kn__Friend__setAttackTarget(W2404Obj*, W2404Tgt*, s32, f32);
 struct W2404Party { u8 pad[0xb40]; struct W2404PC* pc; };
@@ -32,7 +32,7 @@ static inline bool w2404_valid(W2404Tgt* t) {
 static inline s32 w2404_first(void* obs, W2404Obj* cur) {
     s32 v = 0;
     if (cur) {
-        v = func_00135c88(obs, cur);
+        v = kn__ObjObserver__getIndex(obs, cur);
         if (v >= 0) v++; else v = 0;
     }
     return v;

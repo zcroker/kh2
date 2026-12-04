@@ -31,7 +31,7 @@ s32 func_001117d8(u8* p) {
 
 // 00111808 (was src/anon/batch_w51.cpp)
 namespace n00111808 {
-f32 func_001142e0(u32, u32, u32, u32) asm("func_001142e0");
+f32 kn__FriendPersonality__getMoveRangeLow(u32, u32, u32, u32) asm("kn__FriendPersonality__getMoveRangeLow");
 // entry8_float_by_flags
 s32 func_001917c0(void) asm("func_001917c0");
 typedef s32 (*VFnI)(void*);
@@ -40,7 +40,7 @@ typedef s32 (*VFnI)(void*);
 f32 func_00111808(u8* p) asm("func_00111808");
 // Scaled value: base minus half of a field, clamped to >= 1, doubled for state 3 in battle mode.
 f32 func_00111808(u8* p) {  // obj_update_sprite_floats
-    f32 r = func_001142e0(*(u32*)(p + 2912), 1, 0, 1) - *(f32*)(p + 1464) * 0.5f;
+    f32 r = kn__FriendPersonality__getMoveRangeLow(*(u32*)(p + 2912), 1, 0, 1) - *(f32*)(p + 1464) * 0.5f;
     if (r <= 1.0f) r = 1.0f;
     if (func_001917c0()) {
         if ((*(VFnI*)(*(u8**)p + 152))(p) == 3) r += r;
@@ -120,8 +120,8 @@ void func_001135b0(void) asm("func_001135b0");
 V1118a8* f1118a8_attach(Fr1118a8*) asm("YS__OBJ__get_pos");
 f32 func_00111808(Fr1118a8*) asm("func_00111808");
 /*TARGET 001118a8*/
-void func_001118a8(void) asm("func_001118a8");
-void func_001118a8(void)
+void kn__Friend__calc_formation(void) asm("kn__Friend__calc_formation");
+void kn__Friend__calc_formation(void)
 {
     if (!D_003a99a0) {
         new (&D_003a99b0[0]) V1118a8(0.86f, 0.0f, 0.51f, 1.0f);
@@ -241,11 +241,11 @@ extern u32 D_00341708[3] asm("D_00341708");
 extern u32 D_0034e948 asm("D_0034e948");
 u8* func_0017df58(s32) asm("func_0017df58");
 void func_001136b0(u32, u8*) asm("func_001136b0");
-void func_00135818(u32, u32) asm("func_00135818");
-void func_001357d8(void) asm("func_001357d8");
+void kn__ObjObserver__Replace(u32, u32) asm("kn__ObjObserver__Replace");
+void kn__ObjObserver__Update(void) asm("kn__ObjObserver__Update");
 /*TARGET 00111e50*/
-void func_00111e50(void) asm("func_00111e50");
-void func_00111e50(void)
+void kn__Friend__setPartyCharaAddress(void) asm("kn__Friend__setPartyCharaAddress");
+void kn__Friend__setPartyCharaAddress(void)
 {
     u32 old[3];
     s32 i, k;
@@ -262,9 +262,9 @@ void func_00111e50(void)
         }
     }
     for (i = 0; i < 3; i++) {
-        if (old[i] != D_00341708[i]) func_00135818(old[i], D_00341708[i]);
+        if (old[i] != D_00341708[i]) kn__ObjObserver__Replace(old[i], D_00341708[i]);
     }
-    func_001357d8();
+    kn__ObjObserver__Update();
 }
 }  // namespace n00111e50
 
@@ -311,29 +311,29 @@ struct Chara {
     u8 p5[0xce0 - 0xbf0]; u32 xce0;
     u8 p6[0xcec - 0xce4]; u32 xcec;
 };
-void func_00111e50(void) asm("func_00111e50");
+void kn__Friend__setPartyCharaAddress(void) asm("kn__Friend__setPartyCharaAddress");
 void* kn__getProjection(s32) asm("kn__getProjection");
 FMat* func_00106ad0(void*) asm("func_00106ad0");
 u8* kn__getCamera(s32) asm("kn__getCamera");
 void func_00146680(void*, FMat*) asm("func_00146680");
 void* YS__OBJ__get_pos(Chara*) asm("YS__OBJ__get_pos");
-s32 wtarget_0010b468(void*, void*) asm("_Z16wtarget_0010b468jjjj");
-s32 func_00112d90(Tgt*) asm("func_00112d90");
+s32 kn__PositionBuffer__entry(void*, void*) asm("_Z25kn__PositionBuffer__entryjjjj");
+s32 kn__Friend__is_active_enemy_target(Tgt*) asm("kn__Friend__is_active_enemy_target");
 void func_00190128(Tgt*) asm("func_00190128");
 s32 Friend_is_party(Tgt*) asm("_ZN2kn6Friend8is_partyEPKN2YS6TARGETE");
 QWord YS__TARGET__get_pos(Tgt*) asm("YS__TARGET__get_pos");
 s32 YS__OBJ__is_exist(u32) asm("_Z17YS__OBJ__is_existjjjj");
 void friend_obj_list_compact(void) asm("friend_obj_list_compact");
-void func_001118a8(void) asm("func_001118a8");
+void kn__Friend__calc_formation(void) asm("kn__Friend__calc_formation");
 extern Chara* D_00341708[3] asm("D_00341708");
 extern Tgt D_003417b0 asm("D_003417b0");
 extern u32 D_003417c4 asm("D_003417c4");
 extern u8 D_003a9250[] asm("D_003a9250");
 extern u8 D_003a9040[] asm("D_003a9040");
 /*TARGET 00111f50*/
-void func_00111f50(void) asm("func_00111f50");
-void func_00111f50(void) {
-    func_00111e50();
+void kn__Friend__pre_friend_proc(void) asm("kn__Friend__pre_friend_proc");
+void kn__Friend__pre_friend_proc(void) {
+    kn__Friend__setPartyCharaAddress();
     FMat* m = func_00106ad0(kn__getProjection(1));
     u8* p = kn__getCamera(1);
     FMat* q = p ? (FMat*)(p + 16) : 0;
@@ -349,11 +349,11 @@ void func_00111f50(void) {
             D_003417b0 = D_00341708[0]->tgt;
         }
         if (!(D_00341708[0]->x160 & 0x4000)) {
-            s6 = wtarget_0010b468(D_003a9040, YS__OBJ__get_pos(D_00341708[0]));
+            s6 = kn__PositionBuffer__entry(D_003a9040, YS__OBJ__get_pos(D_00341708[0]));
         }
     }
     Tgt* t = &D_003417b0;
-    if (t->w[2] || !TgtValid(t) || !func_00112d90(t)) func_00190128(t);
+    if (t->w[2] || !TgtValid(t) || !kn__Friend__is_active_enemy_target(t)) func_00190128(t);
     s32 i;
     for (i = 1; i < 3; i++) {
         // The slot is tested as an integer handle before it is used as a pointer: the zero test then has
@@ -363,7 +363,7 @@ void func_00111f50(void) {
         Chara* c = (Chara*)h;
         Tgt* tg = &c->tgt;
         if (!Friend_is_party(tg)) {
-            if (func_00112d90(tg)) {
+            if (kn__Friend__is_active_enemy_target(tg)) {
                 c->xbe0 = YS__TARGET__get_pos(tg);
             } else {
                 if (!(c->x10c & 0x10000) || !TgtValid(tg)) func_00190128(tg);
@@ -378,7 +378,7 @@ void func_00111f50(void) {
     if (D_003417c4) {
         D_003417c4 = YS__OBJ__is_exist(D_003417c4) ? D_003417c4 : 0;
     }
-    if (D_00341708[0] && (D_00341708[1] || D_00341708[2])) func_001118a8();
+    if (D_00341708[0] && (D_00341708[1] || D_00341708[2])) kn__Friend__calc_formation();
     for (i = 0; i < 2; i++) {
         Chara* c = D_00341708[i + 1];
         if (c) c->xb60->v7();
@@ -419,12 +419,12 @@ void func_001122a0() {
 
 // 00112388 (was src/anon/batch_w43.cpp)
 namespace n00112388 {
-void func_00135d88(void) asm("func_00135d88");
+void kn__EffectObserver__Update(void) asm("kn__EffectObserver__Update");
 extern u8* D_00341708[] asm("D_00341708");
 /*TARGET 00112388*/
-void func_00112388(void) asm("func_00112388");
-void func_00112388(void) {
-    func_00135d88();
+void kn__Friend__effect_observer_proc(void) asm("kn__Friend__effect_observer_proc");
+void kn__Friend__effect_observer_proc(void) {
+    kn__EffectObserver__Update();
     for (s32 i = 0; i < 2; i++) {
         u8* e = D_00341708[i + 1];
         if (e) {
@@ -447,13 +447,13 @@ struct Vec4 {
 } __attribute__((aligned(16)));
 void func_00102788(u32, s32, s32, void (*)(void)) asm("func_00102788");
 u8* func_00102c80(void) asm("func_00102c80");
-void func_00111f50(void) asm("func_00111f50");
+void kn__Friend__pre_friend_proc(void) asm("kn__Friend__pre_friend_proc");
 void func_001122a0(void) asm("func_001122a0");
-void func_00112388(void) asm("func_00112388");
+void kn__Friend__effect_observer_proc(void) asm("kn__Friend__effect_observer_proc");
 void func_001127b0(void) asm("func_001127b0");
 void func_00190128(void*) asm("func_00190128");
-void func_001357c8(void) asm("func_001357c8");
-void func_00135d78(void) asm("func_00135d78");
+void kn__ObjObserver__Init(void) asm("kn__ObjObserver__Init");
+void kn__EffectObserver__Init(void) asm("kn__EffectObserver__Init");
 extern u32 D_00351214 asm("D_00351214");
 extern u32 D_00341708[3] asm("D_00341708");
 extern Vec4 D_00341720[3] asm("D_00341720");
@@ -465,9 +465,9 @@ extern u8 D_003417b0[] asm("D_003417b0");
 void kn__Friend__Init(void) asm("kn__Friend__Init");
 void kn__Friend__Init(void) {
     s32 i;
-    func_00102788(D_00351214, 0, 4, func_00111f50);
+    func_00102788(D_00351214, 0, 4, kn__Friend__pre_friend_proc);
     func_00102788(D_00351214, 0, 6, func_001122a0);
-    func_00102788(*(u32*)(func_00102c80() + 4), 1, 20500, func_00112388);
+    func_00102788(*(u32*)(func_00102c80() + 4), 1, 20500, kn__Friend__effect_observer_proc);
     for (i = 0; i < 3; i++) {
         D_00341708[i] = 0;
         asm volatile("sqc2 $vf0, 0(%0)" : : "r"(&D_00341720[i]) : "memory");
@@ -477,8 +477,8 @@ void kn__Friend__Init(void) {
     D_00341780 = 2;
     func_001127b0();
     func_00190128(D_003417b0);
-    func_001357c8();
-    func_00135d78();
+    kn__ObjObserver__Init();
+    kn__EffectObserver__Init();
 }
 }  // namespace n001123f0
 
@@ -571,20 +571,20 @@ struct Obj { u8 pad[2548]; S20 s; u8 pad2[2940-2548-20]; u32 flags; };
 extern S20 D_003417b0 asm("D_003417b0");
 void func_00190128(S20*) asm("func_00190128");
 s32 func_00190140(S20*) asm("func_00190140");
-void func_0010d918(Obj*, S20*, S20*) asm("func_0010d918");
+void kn__Friend__searchEnemy_playerAttacker(Obj*, S20*, S20*) asm("kn__Friend__searchEnemy_playerAttacker");
 static inline bool IsValid(S20* s) {
     bool ok = false;
     if (func_00190140(s)) ok = s->w[0] != 0;
     return ok;
 }
 /*TARGET 001125d8*/
-void func_001125d8(Obj* o, s32 mode, S20* src) asm("func_001125d8");
-void func_001125d8(Obj* o, s32 mode, S20* src) {
+void kn__Friend__setTarget(Obj* o, s32 mode, S20* src) asm("kn__Friend__setTarget");
+void kn__Friend__setTarget(Obj* o, s32 mode, S20* src) {
     switch (mode) {
     case 0: break;
     case 1: o->s = *src; break;
     case 2: o->s = D_003417b0; break;
-    case 3: func_00190128(&o->s); func_0010d918(o, &o->s, &o->s); break;
+    case 3: func_00190128(&o->s); kn__Friend__searchEnemy_playerAttacker(o, &o->s, &o->s); break;
     }
     if (!IsValid(&o->s)) func_00190128(&o->s);
     if (!mode) o->flags &= ~0x10000;
@@ -611,8 +611,8 @@ u32 func_00112720(u32 a0, u32 a1, u32 a2, u32 a3) {  // check_2924_lt14
 // 00112730 (was src/anon/tiny_more.cpp)
 namespace n00112730 {
 /*TARGET 00112730*/
-u32 func_00112730(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_00112730jjjj");
-u32 func_00112730(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 old = *(u32*)((u32)a0 + (2940)); *(u32*)((u32)a0 + (2940)) = a1; return old; }
+u32 kn__Friend__setFlag(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z19kn__Friend__setFlagjjjj");
+u32 kn__Friend__setFlag(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 old = *(u32*)((u32)a0 + (2940)); *(u32*)((u32)a0 + (2940)) = a1; return old; }
 }  // namespace n00112730
 
 // 00112740 (was src/anon/tiny.cpp)
@@ -805,7 +805,7 @@ extern s32 D_003417c4 asm("D_003417c4");
 extern f32 D_003417c8 asm("D_003417c8");
 extern f32 D_003417cc asm("D_003417cc");
 extern s32 D_003417d0 asm("D_003417d0");
-s32 func_00112d90(W1886Arg*) asm("func_00112d90");
+s32 kn__Friend__is_active_enemy_target(W1886Arg*) asm("kn__Friend__is_active_enemy_target");
 f32 YS__MOTION__get_length(void*, s32) asm("YS__MOTION__get_length");
 void friend_obj_list_push(s32) asm("friend_obj_list_push");
 /*TARGET 00112ab8*/
@@ -826,7 +826,7 @@ void func_00112ab8(s32 mode, W1886Arg* arg)
         break;
     case 1: {
         D_003417c4 = 0;
-        if (arg && func_00112d90(arg)) D_003417c4 = arg->v0;
+        if (arg && kn__Friend__is_active_enemy_target(arg)) D_003417c4 = arg->v0;
         f32 f = YS__MOTION__get_length(D_00341708.p0->sub, -1);
         D_003417cc = D_003417c8 = f;
         D_003417d0 = D_00341708.p0->v154;
@@ -951,11 +951,11 @@ s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 // Frees the menu allocator unless it is locked or the menu mode is 1, 2 or 6.
 // 00103748: MENU::DestoryAllocator, moved to src/common/unit_001031b0.cpp
 
-s32 func_00112d28(u8* p) asm("func_00112d28");
+s32 kn__Friend__is_active_enemy_obj(u8* p) asm("kn__Friend__is_active_enemy_obj");
 // Frees the menu allocator unless it is locked or the menu mode is 1, 2 or 6.
 // 00103748: MENU::DestoryAllocator, moved to src/common/unit_001031b0.cpp
 
-s32 func_00112d28(u8* p) {
+s32 kn__Friend__is_active_enemy_obj(u8* p) {
     s32 r = 0;
     if (p == 0) return r;
     if (!YS__OBJ__is_exist(p)) return 0;
@@ -969,13 +969,13 @@ s32 func_00112d28(u8* p) {
 // 00112d90 (was src/anon/batch_w218.cpp)
 namespace n00112d90 {
 u32 func_00190140(void) asm("func_00190140");
-u32 func_00112d28(u32) asm("func_00112d28");
+u32 kn__Friend__is_active_enemy_obj(u32) asm("kn__Friend__is_active_enemy_obj");
 /*TARGET 00112d90*/
-u32 func_00112d90(u32* p) asm("func_00112d90");
-u32 func_00112d90(u32* p) {
+u32 kn__Friend__is_active_enemy_target(u32* p) asm("kn__Friend__is_active_enemy_target");
+u32 kn__Friend__is_active_enemy_target(u32* p) {
     u32 ok = 0; u32 r = 0;
     if (func_00190140()) ok = *p != 0;
-    if ((u8)ok) r = func_00112d28(*p);
+    if ((u8)ok) r = kn__Friend__is_active_enemy_obj(*p);
     return r;
 }
 }  // namespace n00112d90
@@ -1039,8 +1039,8 @@ W260Q YS__TARGET__get_pos(W260Tg*) asm("YS__TARGET__get_pos");
 int func_0016bba8(u8*, int, int) asm("func_0016bba8");
 void YS__COLLISION__set(W260Col*, u8*, int) asm("YS__COLLISION__set");
 /*TARGET 00112f88*/
-int func_00112f88(W260Tg* t) asm("func_00112f88");
-int func_00112f88(W260Tg* t)
+int kn__Friend__target2hitCollision(W260Tg* t) asm("kn__Friend__target2hitCollision");
+int kn__Friend__target2hitCollision(W260Tg* t)
 {
     int best = 0;
     if (W260Valid(t)) {
@@ -1099,7 +1099,7 @@ struct Ent2040 { void** vt; };
 struct Ctx2040 { u8 pad[8]; void* f8; };
 typedef void (*EntFn2040)(Ent2040*, Res2040*);
 s32 YS__ATTACK__is_strike(Ctx2040*, Ent2040*) asm("YS__ATTACK__is_strike");
-Info2040* func_00112f88(Ent2040**) asm("func_00112f88");
+Info2040* kn__Friend__target2hitCollision(Ent2040**) asm("kn__Friend__target2hitCollision");
 void YS__COLLISION__set(Q2040*, Ent2040*, Info2040*) asm("YS__COLLISION__set");
 f32 func_0018a970(Q2040*, V2040) asm("func_0018a970");
 Res2040* YS__ATTACK__strike(Ctx2040*, Ent2040*, u16, u8) asm("YS__ATTACK__strike");
@@ -1111,15 +1111,15 @@ void YS__HITMARK__Add(void*) asm("YS__HITMARK__Add");
 /*TARGET 001130b0*/
 // Moves pos toward the target the query found, then runs the entity's hit callback and,
 // for id >= 0, spawns effect id at the new position facing dir.
-s32 func_001130b0(V2040* pos, Ent2040** pe, Ctx2040* ctx, s32 id) asm("func_001130b0");
+s32 kn__Friend__strike(V2040* pos, Ent2040** pe, Ctx2040* ctx, s32 id) asm("kn__Friend__strike");
 // Moves pos toward the target the query found, then runs the entity's hit callback and,
 // for id >= 0, spawns effect id at the new position facing dir.
-s32 func_001130b0(V2040* pos, Ent2040** pe, Ctx2040* ctx, s32 id) {
+s32 kn__Friend__strike(V2040* pos, Ent2040** pe, Ctx2040* ctx, s32 id) {
     s32 r = 0;
     Res2040* res = 0;
     Ent2040* e = *pe;
     if (YS__ATTACK__is_strike(ctx, e) != 0) {
-        Info2040* info = func_00112f88(pe);
+        Info2040* info = kn__Friend__target2hitCollision(pe);
         if (info != 0) {
             Q2040 q;
             V2040 p;
@@ -1166,7 +1166,7 @@ void func_001132d8(u32 a0, u32 a1, u32 a2) {
     u32 vtbl = *(u32*)s0;
     u32 fn = *(u32*)(vtbl + 8);
     ((void (*)(void*))fn)(tmp);
-    func_001130b0(tmp, s1, s0, s2);
+    kn__Friend__strike(tmp, s1, s0, s2);
 }
 }  // namespace n001132d8
 
@@ -1176,7 +1176,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 /* ---- 00113338 ---- */
 void* func_001050d8(u32) asm("func_001050d8");
 void YS__ATTACK__ATTACK_2(void*, u32, u32, u32, u32, s32, u32) asm("YS__ATTACK__ATTACK_2");
-s32 func_001130b0(u128*, u32, void*, u32) asm("func_001130b0");
+s32 kn__Friend__strike(u128*, u32, void*, u32) asm("kn__Friend__strike");
 void func_0018f028(void*) asm("func_0018f028");
 /*TARGET 00113338*/
 s32 kn__Friend__strike_2(u32 a0, u128* a1, u32 a2, u32 a3, u32 a4, u32 a5) asm("kn__Friend__strike_2");
@@ -1185,7 +1185,7 @@ s32 kn__Friend__strike_2(u32 a0, u128* a1, u32 a2, u32 a3, u32 a4, u32 a5) {
     void* o = func_001050d8(208);
     YS__ATTACK__ATTACK_2(o, a0, 0, a3, 0, -1, a4);
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&tmp), "r"(a1) : "$8", "memory");
-    s32 r = func_001130b0(&tmp, a2, o, a5);
+    s32 r = kn__Friend__strike(&tmp, a2, o, a5);
     func_0018f028(o);
     return r;
 }
@@ -1194,8 +1194,8 @@ s32 kn__Friend__strike_2(u32 a0, u128* a1, u32 a2, u32 a3, u32 a4, u32 a5) {
 // 001133f8 (was src/anon/tiny.cpp)
 namespace n001133f8 {
 /*TARGET 001133f8*/
-void func_001133f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001133f8jjjj");
-void func_001133f8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void kn__Friend__disableFollowEnemy(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30kn__Friend__disableFollowEnemyjjjj");
+void kn__Friend__disableFollowEnemy(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t = *(u32*)((u32)a0 + (2940));
     t |= 0x1000u;
     *(u32*)((u32)a0 + (2940)) = t;
@@ -1206,9 +1206,9 @@ void func_001133f8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00113408 {
 /*TARGET 00113408*/
 // 0x002be750: definition moved into src/anon/unit_002be020.cpp
-void func_00113408(u8* p) asm("func_00113408");
+void kn__Friend__enableFollowEnemy(u8* p) asm("kn__Friend__enableFollowEnemy");
 // 0x002be750: definition moved into src/anon/unit_002be020.cpp
-void func_00113408(u8* p) { *(u32*)(p + 2940) &= ~0x1000; }
+void kn__Friend__enableFollowEnemy(u8* p) { *(u32*)(p + 2940) &= ~0x1000; }
 }  // namespace n00113408
 
 // 00113420 (was src/anon/batch_w1666.cpp)
