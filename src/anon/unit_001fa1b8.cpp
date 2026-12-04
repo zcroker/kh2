@@ -8,14 +8,15 @@ struct BD_VALUE;
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "./unit_001fa1b8_ppp.h"
 
 // 001fa1b8 (gap, written for the unit)
 namespace n001fa1b8 {
 struct S { u64 a, b, c, d, e, f; u8 pad[496 - 48]; s32 w; s16 h; u8 p2[2]; s16 r; u8 b6; };
 s32 func_002fea18(void) asm("func_002fea18");
-void func_001fa1b8(u8* self, u8* t) asm("func_001fa1b8");
-void func_001fa1b8(u8* self, u8* t) {
-    u8* b = self + **(s32**)(t + 12);
+void func_001fa1b8(u8* self, PppPrgCtx* t) asm("func_001fa1b8");
+void func_001fa1b8(u8* self, PppPrgCtx* t) {
+    u8* b = self + *t->off;
     S* s = (S*)(b + 0xa0);
     s->b6 = 0;
     s->h = 0;
@@ -33,9 +34,9 @@ void func_001fa1b8(u8* self, u8* t) {
 // 001fa218 (gap, written for the unit)
 namespace n001fa218 {
 struct S { u64 a, b, c, d, e, f; };
-void func_001fa218(u8* self, u8* t) asm("func_001fa218");
-void func_001fa218(u8* self, u8* t) {
-    u8* b = self + **(s32**)(t + 12);
+void func_001fa218(u8* self, PppPrgCtx* t) asm("func_001fa218");
+void func_001fa218(u8* self, PppPrgCtx* t) {
+    u8* b = self + *t->off;
     S* s = (S*)(b + 0xa0);
     *(u64*)(b + 160) = 0;
     s->b = 0;
@@ -85,9 +86,9 @@ void func_001fa270(void) {}
 // 001fa278 (gap, written for the unit)
 namespace n001fa278 {
 struct S { u8 a, b; s16 c, d; u8 p[2]; u8 e; };
-void func_001fa278(u8* self, u8* t) asm("func_001fa278");
-void func_001fa278(u8* self, u8* t) {
-    S* s = (S*)(self + **(s32**)(t + 12) + 0xa0);
+void func_001fa278(u8* self, PppPrgCtx* t) asm("func_001fa278");
+void func_001fa278(u8* self, PppPrgCtx* t) {
+    S* s = (S*)(self + *t->off + 0xa0);
     s->a = 31;
     s->c = 0;
     s->d = 0;
@@ -124,10 +125,9 @@ typedef struct {
     f32 f92;
 } Req1fa2b0;
 typedef struct { s32 f0; f32 f4, f8, f12, f16, f20; u8 b24; u8 b25; } Ent1fa2b0;
-typedef struct { u8 pad0[12]; s32* off; } Ctx1fa2b0;
-typedef struct { u8 pad0[168]; u64 flags; } Cur1fa2b0;
+typedef PppPrgCtx Ctx1fa2b0;
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern Cur1fa2b0* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMgr* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
 extern u32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u32 D_01d9eaa8 asm("D_01d9eaa8");
@@ -153,7 +153,7 @@ void pppKeShpDttDraw(u8* base, Ent1fa2b0* e, Ctx1fa2b0* c)
         f32 x = pos[0] + vx;
         pos[1] = vx;
         pos[0] = x;
-        if (*(s32*)(base + 12) == e->f0) {
+        if (((PppPObj*)base)->id == e->f0) {
             pos[0] = x + e->f4;
             pos[1] = vx + e->f8;
             pos[2] = ax + e->f12;
@@ -203,25 +203,25 @@ void pppKeShpDttDraw(u8* base, Ent1fa2b0* e, Ctx1fa2b0* c)
 
 // 001fa5f8 (gap, written for the unit)
 namespace n001fa5f8 {
-void func_001fa5f8(u8* self, u8* t) asm("func_001fa5f8");
-void func_001fa5f8(u8* self, u8* t) {
-    u8* b = self + **(s32**)(t + 12);
-    *(u64*)(b + 160) = 0;
-    *(u32*)(b + 168) = 0;
+void func_001fa5f8(u8* self, PppPrgCtx* t) asm("func_001fa5f8");
+void func_001fa5f8(u8* self, PppPrgCtx* t) {
+    PppWork1fa5f8* w = (PppWork1fa5f8*)(self + *t->off + 0xa0);
+    w->field_0 = 0;
+    w->field_8 = 0;
 }
 }  // namespace n001fa5f8
 
 // 001fa610 (was src/anon/batch_w1671.cpp)
 namespace n001fa610 {
 /*TARGET 001fa610*/
-void pppKeLnsLp(u8* a0, u8* a1, u8* a2) asm("pppKeLnsLp");
-void pppKeLnsLp(u8* a0, u8* a1, u8* a2) {
-    u8* p = a0 + **(s32**)(a2 + 0xc) + 160;
-    if (*(s32*)a1 == *(s32*)(a0 + 0xc)) {
-        *(f32*)(p + 0xa8) += *(f32*)(a1 + 8);
-        p[0x8e] = a1[0xc];
-        *(f32*)(p + 0x9c) += *(f32*)(a1 + 4);
-        p[0x8f] = a1[0xd];
+void pppKeLnsLp(u8* a0, PppPrmLnsLp* a1, PppPrgCtx* a2) asm("pppKeLnsLp");
+void pppKeLnsLp(u8* a0, PppPrmLnsLp* a1, PppPrgCtx* a2) {
+    PppWorkLnsLp* p = (PppWorkLnsLp*)(a0 + *a2->off + 160);
+    if (a1->id == ((PppPObj*)a0)->id) {
+        p->field_a8 += a1->field_8;
+        p->field_8e = a1->field_c;
+        p->field_9c += a1->field_4;
+        p->field_8f = a1->field_d;
     }
 }
 }  // namespace n001fa610
@@ -230,7 +230,7 @@ void pppKeLnsLp(u8* a0, u8* a1, u8* a2) {
 namespace n001fa668 {
 typedef unsigned int w1807_u128 __attribute__((mode(TI)));
 // ---- 001fa668
-extern u8* D_01d9e6e8 asm("D_01d9e6e8");
+extern PppMtxBlk* D_01d9e6e8 asm("D_01d9e6e8");
 extern u8 D_01d9e840[] asm("D_01d9e840");
 extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
@@ -239,22 +239,22 @@ void KeLnsLp_Update(void*) asm("KeLnsLp_Update");
 struct W1807V4 { f32 x, y, z, w; };
 struct W1807Arg { u8* s; u8* m; void* a; void* b; };
 /*TARGET 001fa668*/
-void pppKeLnsLpDraw(u8* a, u32 a1, u8* c) asm("pppKeLnsLpDraw");
-void pppKeLnsLpDraw(u8* a, u32 a1, u8* c) {
-    u8* d = a + **(u32**)(c + 12);
-    u8* s = d + 160;
+void pppKeLnsLpDraw(u8* a, u32 a1, PppPrgCtx* c) asm("pppKeLnsLpDraw");
+void pppKeLnsLpDraw(u8* a, u32 a1, PppPrgCtx* c) {
+    u8* d = a + (u32)*c->off;
+    PppWorkLnsLp* s = (PppWorkLnsLp*)(d + 160);
     W1807V4 v;
-    if (s[143]) {
+    if (s->field_8f) {
         *(w1807_u128*)&v = 0;
         v.w = v.z = 1.0f;
-        sceVu0ApplyMatrix(&v, D_01d9e6e8 + 16, &v);
+        sceVu0ApplyMatrix(&v, D_01d9e6e8->mtx, &v);
         KeVu0CopyVecXYZ(d + 304, &v);
     }
-    *(f32*)(s + 128) = *(f32*)(D_01d9e6e8 + 64);
-    *(f32*)(s + 132) = *(f32*)(D_01d9e6e8 + 68);
-    *(f32*)(s + 136) = *(f32*)(D_01d9e6e8 + 72);
+    s->field_80 = D_01d9e6e8->field_40;
+    s->field_84 = D_01d9e6e8->field_44;
+    s->field_88 = D_01d9e6e8->field_48;
     W1807Arg g;
-    g.a = D_01d9e840; g.m = D_01d9e6e8 + 64; g.b = D_01d9e8c0; g.s = s;
+    g.a = D_01d9e840; g.m = (u8*)&D_01d9e6e8->field_40; g.b = D_01d9e8c0; g.s = (u8*)s;
     KeLnsLp_Update(&g);
 }
 }  // namespace n001fa668
@@ -263,9 +263,9 @@ void pppKeLnsLpDraw(u8* a, u32 a1, u8* c) {
 namespace n001fa750 {
 struct S { u8 pad[156]; s32 a; u8 p2[8]; s32 b; };
 void KeLnsLp_Init(S*) asm("KeLnsLp_Init");
-void func_001fa750(u8* self, u8* t) asm("func_001fa750");
-void func_001fa750(u8* self, u8* t) {
-    S* s = (S*)(self + **(s32**)(t + 12) + 0xa0);
+void func_001fa750(u8* self, PppPrgCtx* t) asm("func_001fa750");
+void func_001fa750(u8* self, PppPrgCtx* t) {
+    S* s = (S*)(self + *t->off + 0xa0);
     KeLnsLp_Init(s);
     s->a = 0;
     s->b = 0;
@@ -275,9 +275,9 @@ void func_001fa750(u8* self, u8* t) {
 // 001fa790 (gap, written for the unit)
 namespace n001fa790 {
 struct S { u8 pad[156]; s32 a; u8 p2[8]; s32 b; };
-void func_001fa790(u8* self, u8* t) asm("func_001fa790");
-void func_001fa790(u8* self, u8* t) {
-    S* s = (S*)(self + **(s32**)(t + 12) + 0xa0);
+void func_001fa790(u8* self, PppPrgCtx* t) asm("func_001fa790");
+void func_001fa790(u8* self, PppPrgCtx* t) {
+    S* s = (S*)(self + *t->off + 0xa0);
     s->a = 0;
     s->b = 0;
 }
@@ -287,43 +287,43 @@ void func_001fa790(u8* self, u8* t) {
 namespace n001fa7b0 {
 extern u32 D_01d9e6e4 asm("D_01d9e6e4");
 /*TARGET 001fa7b0*/
-void func_001fa7b0(u32 a0, u32 a1, u32 a2) asm("_Z13func_001fa7b0jjj");
-void func_001fa7b0(u32 a0, u32 a1, u32 a2) {
-    u32 t3 = *(u32*)(a2 + 12);
-    u32 t5 = *(u32*)(a1 + 0);
-    u32 t7 = *(u32*)(t3 + 0);
-    u32 t6 = *(u32*)(a0 + 12);
-    u32 t4 = a0 + t7;
-    u32 t2 = t4 + 160;
+void func_001fa7b0(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z13func_001fa7b0jjj");
+void func_001fa7b0(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
+    s32* t3 = a2->off;
+    u32 t5 = a1->id;
+    u32 t7 = t3[0];
+    u32 t6 = a0->id;
+    u32 t4 = (u32)a0 + t7;
+    PppWorkLnsShp* t2 = (PppWorkLnsShp*)(t4 + 160);
 
     if (t5 != t6) {
         return;
     }
 
-    u32 t7b = *(u32*)(t3 + 4);
-    u32 t7p = a0 + t7b + 160;
-    *(u32*)(t4 + 160) = t7p;
+    u32 t7b = t3[1];
+    u32 t7p = (u32)a0 + t7b + 160;
+    ((PppWorkLnsShp*)(t4 + 160))->link = t7p;
 
-    u32 t6b = *(u32*)(a1 + 4);
+    u32 t6b = a1->shp;
     if (t6b == 0xFFFF) {
-        *(u32*)(t2 + 4) = 0;
+        t2->shp = 0;
         return;
     }
 
     u32 t3off = t6b << 3;
-    u32 t4p = *(u32*)(t2 + 4);
+    u32 t4p = t2->shp;
     u32 t6c = D_01d9e6e4;
-    u32 t5c = *(u32*)(t6c + 20);
+    u32 t5c = ((PppDataHdr*)t6c)->shp_tbl;
     u32 t5ptr = t5c + t3off;
     if (t5ptr == t4p) {
         return;
     }
 
-    *(u32*)(t2 + 4) = t5ptr;
-    u32 t7d = *(u32*)(t5ptr + 0);
-    u16 t6h = *(u16*)(t7d + 18);
-    *(u8*)(t2 + 10) = 0;
-    *(u16*)(t2 + 8) = t6h;
+    t2->shp = t5ptr;
+    u32 t7d = *(u32*)t5ptr;
+    u16 t6h = ((PppShpHdr*)t7d)->field_12;
+    t2->field_a = 0;
+    t2->field_8 = t6h;
 }
 }  // namespace n001fa7b0
 
@@ -339,18 +339,16 @@ void pppKeLnsArnd(BD_VALUE* bd) { func_001fa7b0(bd); }
 
 // 001fa848 (gap, written for the unit)
 namespace n001fa848 {
-struct Mgr { u8 pad[48]; f32 s[4]; };
 struct Prm { u8 pad[8]; u8 c[4]; f32 f; };
-struct Ctx { u8 pad[12]; s32* off; };
 struct Spr { u8* p; u8 c[4]; void* tex; f32 f; void* uv; };
-extern Mgr* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMgr* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
 extern u8 D_00354be0[] asm("D_00354be0");
 void KeLnsArnd_Draw(Spr*, s32) asm("KeLnsArnd_Draw");
-void func_001fa848(u8* o, Prm* prm, Ctx* c) asm("func_001fa848");
-void func_001fa848(u8* o, Prm* prm, Ctx* c) {
+void func_001fa848(u8* o, Prm* prm, PppPrgCtx* c) asm("func_001fa848");
+void func_001fa848(u8* o, Prm* prm, PppPrgCtx* c) {
     Spr s;
-    Mgr* m = D_01d9e6e0;
+    PppMgr* m = D_01d9e6e0;
     s.c[0] = (s32)((f32)prm->c[0] * m->s[0]);
     s.c[1] = (s32)((f32)prm->c[1] * m->s[1]);
     s.c[2] = (s32)((f32)prm->c[2] * m->s[2]);
@@ -367,9 +365,9 @@ void func_001fa848(u8* o, Prm* prm, Ctx* c) {
 namespace n001fa928 {
 void KeLnsArnd_Init(void*) asm("KeLnsArnd_Init");
 /*TARGET 001fa928*/
-void pppKeLnsArndCon(u8* p, u8* q) asm("pppKeLnsArndCon");
-void pppKeLnsArndCon(u8* p, u8* q) {
-    KeLnsArnd_Init(p + *(s32*)*(u32*)(q + 12) + 160);
+void pppKeLnsArndCon(u8* p, PppPrgCtx* q) asm("pppKeLnsArndCon");
+void pppKeLnsArndCon(u8* p, PppPrgCtx* q) {
+    KeLnsArnd_Init(p + *q->off + 160);
 }
 }  // namespace n001fa928
 
@@ -377,42 +375,42 @@ void pppKeLnsArndCon(u8* p, u8* q) {
 namespace n001fa950 {
 extern u32 D_01d9e6e4 asm("D_01d9e6e4");
 /*TARGET 001fa950*/
-void func_001fa950(u32 a0, u32 a1, u32 a2) asm("_Z13func_001fa950jjj");
-void func_001fa950(u32 a0, u32 a1, u32 a2) {
-    u32 s0 = a1;
-    u32 t3 = *(u32*)(a2 + 12);
-    u32 t5 = *(u32*)(a1 + 0);
-    u32 t7 = *(u32*)(t3 + 0);
-    u32 t6 = *(u32*)(a0 + 12);
-    u32 t4 = a0 + t7;
-    u32 s1 = t4 + 160;
+void func_001fa950(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z13func_001fa950jjj");
+void func_001fa950(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
+    PppPrmLnsShp* s0 = a1;
+    s32* t3 = a2->off;
+    u32 t5 = a1->id;
+    u32 t7 = t3[0];
+    u32 t6 = a0->id;
+    u32 t4 = (u32)a0 + t7;
+    PppWorkLnsShp2* s1 = (PppWorkLnsShp2*)(t4 + 160);
 
     if (t5 == t6) {
-        u32 t7b = *(u32*)(t3 + 4);
-        u32 t7p = a0 + t7b + 160;
-        *(u32*)(t4 + 160) = t7p;
+        u32 t7b = t3[1];
+        u32 t7p = (u32)a0 + t7b + 160;
+        ((PppWorkLnsShp*)(t4 + 160))->link = t7p;
 
-        u32 t6b = *(u32*)(a1 + 4);
+        u32 t6b = a1->shp;
         if (t6b == 0xFFFF) {
-            *(u32*)(s1 + 4) = 0;
+            s1->shp = 0;
         } else {
             u32 t3off = t6b << 3;
-            u32 oldp = *(u32*)(s1 + 4);
+            u32 oldp = s1->shp;
             u32 t6c = D_01d9e6e4;
-            u32 t5c = *(u32*)(t6c + 20);
+            u32 t5c = ((PppDataHdr*)t6c)->shp_tbl;
             u32 t7c = t5c + t3off;
             if (t7c != oldp) {
-                u32 a2c = *(u8*)(s0 + 22);
-                func_0021f908(s1, t7c, a2c);
+                u32 a2c = s0->field_16;
+                func_0021f908((u32)s1, t7c, a2c);
             }
         }
 
-        u16 t7h = *(u16*)(s0 + 18);
-        *(u16*)(s1 + 10) = t7h;
-        u16 t6h = *(u16*)(s0 + 16);
-        *(u16*)(s1 + 12) = t6h;
-        u8 t7u = *(u8*)(s0 + 23);
-        *(u8*)(s1 + 14) = t7u;
+        u16 t7h = s0->field_12;
+        s1->field_a = t7h;
+        u16 t6h = s0->field_10;
+        s1->field_c = t6h;
+        u8 t7u = s0->field_17;
+        s1->field_e = t7u;
     }
 }
 }  // namespace n001fa950
@@ -426,18 +424,16 @@ void func_001faa00(u8* a, u8* b, u8* c) { func_001fa950(a, b, c); }
 
 // 001faa18 (gap, written for the unit)
 namespace n001faa18 {
-struct Mgr { u8 pad[48]; f32 s[4]; };
 struct Prm { u8 pad[8]; u8 c[4]; f32 f; u8 p2[4]; u16 h; };
-struct Ctx { u8 pad[12]; s32* off; };
 struct Spr { u8* p; u8 c[4]; void* tex; f32 f; f32 h; void* uv; };
-extern Mgr* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMgr* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
 extern u8 D_00354be0[] asm("D_00354be0");
 void func_0021f620(Spr*, s32) asm("func_0021f620");
-void func_001faa18(u8* o, Prm* prm, Ctx* c) asm("func_001faa18");
-void func_001faa18(u8* o, Prm* prm, Ctx* c) {
+void func_001faa18(u8* o, Prm* prm, PppPrgCtx* c) asm("func_001faa18");
+void func_001faa18(u8* o, Prm* prm, PppPrgCtx* c) {
     Spr s;
-    Mgr* m = D_01d9e6e0;
+    PppMgr* m = D_01d9e6e0;
     s.h = prm->h;
     s.c[0] = (s32)((f32)prm->c[0] * m->s[0]);
     s.c[1] = (s32)((f32)prm->c[1] * m->s[1]);
@@ -455,9 +451,9 @@ void func_001faa18(u8* o, Prm* prm, Ctx* c) {
 namespace n001fab08 {
 void KeLnsClm_Init(void*) asm("KeLnsClm_Init");
 /*TARGET 001fab08*/
-void pppKeLnsClmCon(u8* p, u8* q) asm("pppKeLnsClmCon");
-void pppKeLnsClmCon(u8* p, u8* q) {
-    u8* s = p + **(s32**)(q + 12) + 160;
+void pppKeLnsClmCon(u8* p, PppPrgCtx* q) asm("pppKeLnsClmCon");
+void pppKeLnsClmCon(u8* p, PppPrgCtx* q) {
+    u8* s = p + *q->off + 160;
     KeLnsClm_Init(s);
     s[8] = 4;
 }
@@ -465,26 +461,26 @@ void pppKeLnsClmCon(u8* p, u8* q) {
 
 // 001fab48 (was src/anon/batch_w60.cpp)
 namespace n001fab48 {
-extern u8* D_01d9e6e4 asm("D_01d9e6e4");
+extern PppDataHdr* D_01d9e6e4 asm("D_01d9e6e4");
 // vec4_normalize
 void KeLnsCrn_SetShp(void*, u32) asm("KeLnsCrn_SetShp");
 // 0x001e7d20: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_001fab48(u8* a, u32* b, u8* c) asm("_Z13func_001fab48Pv");
+void func_001fab48(u8* a, PppPrmLnsShp* b, PppPrgCtx* c) asm("_Z13func_001fab48Pv");
 /*TARGET 001fab48*/
-void func_001fab48(u8* a, u32* b, u8* c) asm("_Z13func_001fab48Pv");
-void func_001fab48(u8* a, u32* b, u8* c) {
-    u32* offs = *(u32**)(c + 12);
+void func_001fab48(u8* a, PppPrmLnsShp* b, PppPrgCtx* c) asm("_Z13func_001fab48Pv");
+void func_001fab48(u8* a, PppPrmLnsShp* b, PppPrgCtx* c) {
+    u32* offs = (u32*)c->off;
     u8* t = a + offs[0];
-    u8* q = t + 160;
-    if (b[0] != *(u32*)(a + 12)) return;
-    *(u32*)(t + 160) = (u32)(a + offs[1] + 160);
-    if (b[1] == 0xffff) {
-        *(u32*)(q + 4) = 0;
+    PppWorkLnsShp* q = (PppWorkLnsShp*)(t + 160);
+    if ((u32)b->id != (u32)((PppPObj*)a)->id) return;
+    ((PppWorkLnsShp*)(t + 160))->link = (u32)(a + offs[1] + 160);
+    if (b->shp == 0xffff) {
+        q->shp = 0;
         return;
     }
-    u32 x = *(u32*)(D_01d9e6e4 + 20) + b[1] * 8;
-    if (x != *(u32*)(q + 4)) KeLnsCrn_SetShp(q, x);
+    u32 x = D_01d9e6e4->shp_tbl + b->shp * 8;
+    if (x != q->shp) KeLnsCrn_SetShp(q, x);
 }
 }  // namespace n001fab48
 
@@ -498,18 +494,16 @@ void pppKeLnsCrn(BD_VALUE* bd) { func_001fab48(bd); }
 
 // 001fabe0 (gap, written for the unit)
 namespace n001fabe0 {
-struct Mgr { u8 pad[48]; f32 s[4]; };
 struct Prm { u8 pad[8]; u8 c[4]; f32 f; u16 h0, h1; };
-struct Ctx { u8 pad[12]; s32* off; };
 struct Spr { u8* p; u8 c[4]; void* tex; f32 f; u16 h0, h1; void* uv; };
-extern Mgr* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMgr* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
 extern u8 D_00354be0[] asm("D_00354be0");
 void KeLnsCrn_Draw(Spr*, s32) asm("KeLnsCrn_Draw");
-void func_001fabe0(u8* o, Prm* prm, Ctx* c) asm("func_001fabe0");
-void func_001fabe0(u8* o, Prm* prm, Ctx* c) {
+void func_001fabe0(u8* o, Prm* prm, PppPrgCtx* c) asm("func_001fabe0");
+void func_001fabe0(u8* o, Prm* prm, PppPrgCtx* c) {
     Spr s;
-    Mgr* m = D_01d9e6e0;
+    PppMgr* m = D_01d9e6e0;
     s.c[0] = (s32)((f32)prm->c[0] * m->s[0]);
     s.c[1] = (s32)((f32)prm->c[1] * m->s[1]);
     s.c[2] = (s32)((f32)prm->c[2] * m->s[2]);
@@ -530,9 +524,9 @@ namespace n001facd0 {
 
 void KeLnsCrn_Init(u8*) asm("KeLnsCrn_Init");
 /*TARGET 001facd0*/
-void pppKeLnsCrnCon(u8* base, u8* o) asm("pppKeLnsCrnCon");
-void pppKeLnsCrnCon(u8* base, u8* o) {
-    KeLnsCrn_Init(base + **(s32**)(o + 12) + 160);
+void pppKeLnsCrnCon(u8* base, PppPrgCtx* o) asm("pppKeLnsCrnCon");
+void pppKeLnsCrnCon(u8* base, PppPrgCtx* o) {
+    KeLnsCrn_Init(base + *o->off + 160);
 }
 }  // namespace n001facd0
 
@@ -540,43 +534,43 @@ void pppKeLnsCrnCon(u8* base, u8* o) {
 namespace n001facf8 {
 extern u32 D_01d9e6e4 asm("D_01d9e6e4");
 /*TARGET 001facf8*/
-void func_001facf8(u32 a0, u32 a1, u32 a2) asm("_Z13func_001facf8jjj");
-void func_001facf8(u32 a0, u32 a1, u32 a2) {
-    u32 t3 = *(u32*)(a2 + 12);
-    u32 t5 = *(u32*)(a1 + 0);
-    u32 t7 = *(u32*)(t3 + 0);
-    u32 t6 = *(u32*)(a0 + 12);
-    u32 t4 = a0 + t7;
-    u32 t2 = t4 + 160;
+void func_001facf8(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z13func_001facf8jjj");
+void func_001facf8(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
+    s32* t3 = a2->off;
+    u32 t5 = a1->id;
+    u32 t7 = t3[0];
+    u32 t6 = a0->id;
+    u32 t4 = (u32)a0 + t7;
+    PppWorkLnsShp* t2 = (PppWorkLnsShp*)(t4 + 160);
 
     if (t5 != t6) {
         return;
     }
 
-    u32 t7b = *(u32*)(t3 + 4);
-    u32 t7p = a0 + t7b + 160;
-    *(u32*)(t4 + 160) = t7p;
+    u32 t7b = t3[1];
+    u32 t7p = (u32)a0 + t7b + 160;
+    ((PppWorkLnsShp*)(t4 + 160))->link = t7p;
 
-    u32 t6b = *(u32*)(a1 + 4);
+    u32 t6b = a1->shp;
     if (t6b == 0xFFFF) {
-        *(u32*)(t2 + 4) = 0;
+        t2->shp = 0;
         return;
     }
 
     u32 t3off = t6b << 3;
-    u32 oldp = *(u32*)(t2 + 4);
+    u32 oldp = t2->shp;
     u32 t6c = D_01d9e6e4;
-    u32 t5c = *(u32*)(t6c + 20);
+    u32 t5c = ((PppDataHdr*)t6c)->shp_tbl;
     u32 t5ptr = t5c + t3off;
     if (t5ptr == oldp) {
         return;
     }
 
-    *(u32*)(t2 + 4) = t5ptr;
-    u32 t7d = *(u32*)(t5ptr + 0);
-    u16 t6h = *(u16*)(t7d + 18);
-    *(u8*)(t2 + 10) = 0;
-    *(u16*)(t2 + 8) = t6h;
+    t2->shp = t5ptr;
+    u32 t7d = *(u32*)t5ptr;
+    u16 t6h = ((PppShpHdr*)t7d)->field_12;
+    t2->field_a = 0;
+    t2->field_8 = t6h;
 }
 }  // namespace n001facf8
 
@@ -590,18 +584,16 @@ void pppKeLnsFls(BD_VALUE* bd) { func_001facf8(bd); }
 
 // 001fad90 (gap, written for the unit)
 namespace n001fad90 {
-struct Mgr { u8 pad[48]; f32 s[4]; };
 struct Prm { u8 pad[8]; u8 c[4]; f32 f; u16 h0, h1; };
-struct Ctx { u8 pad[12]; s32* off; };
 struct Spr { u8* p; u8 c[4]; void* tex; f32 f; u16 h0, h1; void* uv; };
-extern Mgr* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMgr* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
 extern u8 D_00354be0[] asm("D_00354be0");
 void KeLnsFls_Draw(Spr*, s32) asm("KeLnsFls_Draw");
-void func_001fad90(u8* o, Prm* prm, Ctx* c) asm("func_001fad90");
-void func_001fad90(u8* o, Prm* prm, Ctx* c) {
+void func_001fad90(u8* o, Prm* prm, PppPrgCtx* c) asm("func_001fad90");
+void func_001fad90(u8* o, Prm* prm, PppPrgCtx* c) {
     Spr s;
-    Mgr* m = D_01d9e6e0;
+    PppMgr* m = D_01d9e6e0;
     s.c[0] = (s32)((f32)prm->c[0] * m->s[0]);
     s.c[1] = (s32)((f32)prm->c[1] * m->s[1]);
     s.c[2] = (s32)((f32)prm->c[2] * m->s[2]);
@@ -628,7 +620,7 @@ void KeLnsFls_Init(void*) asm("KeLnsFls_Init");
 
 // 001c8de0 YS__MUTEX__Init: moved to src/yasui/libys/mutex.cpp (linked unit).
 
-void pppKeLnsFlsCon(u8* p, u8* q) asm("pppKeLnsFlsCon");
+void pppKeLnsFlsCon(u8* p, PppPrgCtx* q) asm("pppKeLnsFlsCon");
 // 0x0018f2d0: definition moved into src/anon/unit_0018f140.cpp
 
 // 001a8548: moved to src/anon/unit_001a82f0.cpp
@@ -637,8 +629,8 @@ void pppKeLnsFlsCon(u8* p, u8* q) asm("pppKeLnsFlsCon");
 
 // 001c8de0 YS__MUTEX__Init: moved to src/yasui/libys/mutex.cpp (linked unit).
 
-void pppKeLnsFlsCon(u8* p, u8* q) {
-    KeLnsFls_Init(p + **(s32**)(q + 12) + 160);
+void pppKeLnsFlsCon(u8* p, PppPrgCtx* q) {
+    KeLnsFls_Init(p + *q->off + 160);
 }
 }  // namespace n001fae80
 

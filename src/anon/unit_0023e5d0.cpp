@@ -21,6 +21,7 @@
 #include "../tozawa/layfile.hpp"
 #include "../tozawa/file_address_layout.hpp"
 #include "../tozawa/mcard.hpp"
+#include "unit_0023e5d0_structs.hpp"
 
 // 0023e5d0 (was src/anon/auto80_199_queue.cpp)
 namespace n0023e5d0 {
@@ -30,34 +31,28 @@ void kn__ModelObj__setDefaultTexanm(u32 a0, u32 a1) asm("_Z30kn__ModelObj__setDe
 /*TARGET 0023e5d0*/
 void func_0023e5d0(void* a0, u32 a1, void* a2) asm("_Z13func_0023e5d0PvjS_");
 void func_0023e5d0(void* a0, u32 a1, void* a2) {
-    u8* s1;
-    u8* s0;
-    u8 idx;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)a0;
+    Tz::MenuObjSlot* s0 = &o->slots[o->slot_idx[a1]];
 
-    s1 = (u8*)a0;
-    a1 += (u32)a0;
-    idx = *(u8*)(a1 + 0xb64);
-    s0 = s1 + ((u32)idx * 0x140) + 0x660;
-
-    *(u32*)(s0 + 0x74) = (u32)a2;
+    s0->field_74 = (u32)a2;
     {
         f32 (*vf)(void*);
         vf = *(f32 (**)(void*))(*(u32*)a2 + 0x1c);
-        *(f32*)(s0 + 0x12c) = vf(a2);
+        s0->field_12c = vf(a2);
     }
     {
         void* obj;
         f32 (*vf)(void*);
-        obj = (void*)*(u32*)(s0 + 0x74);
+        obj = (void*)s0->field_74;
         vf = *(f32 (**)(void*))(*(u32*)obj + 0x1c);
-        *(f32*)(s0 + 0x130) = vf(obj);
+        s0->field_130 = vf(obj);
     }
 
-    *(f32*)(s0 + 0x134) = func_0023e700(s1);
-    *(u8*)(s0 + 0x13c) = 1;
-    *(u32*)(s0 + 0x128) = 0;
+    s0->field_134 = func_0023e700(o);
+    s0->active = 1;
+    s0->field_128 = 0;
 
-    return kn__ModelObj__setDefaultTexanm(*(u32*)(s0 + 0x30), 10);
+    return kn__ModelObj__setDefaultTexanm(s0->model, 10);
 }
 }  // namespace n0023e5d0
 
@@ -68,12 +63,12 @@ u32 kn__ModelObj__setDefaultTexanm(u32, u32, u32, u32, u32, u32, u32, u32) asm("
 u32 func_0023e660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023e660jjjjjjjj");
 u32 func_0023e660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     a1 += a0;
-    u32 stride = 320;
-    u32 idx = *(u8*)(a1 + 2916);
+    u32 stride = sizeof(Tz::MenuObjSlot);
+    u32 idx = ((Tz::MenuObjLayout*)a1)->slot_idx[0];
     idx *= stride;
     a1 = a2;
     a0 += idx;
-    a0 = *(u32*)(a0 + 1680);
+    a0 = ((Tz::MenuObjLayout*)a0)->slots[0].model;
     return kn__ModelObj__setDefaultTexanm(a0, a1, a2, a3, a4, a5, a6, a7);
 }
 }  // namespace n0023e660
@@ -83,16 +78,12 @@ namespace Tz { // method 0023e690
 u32 YS__OBJDATA__get_kna(...) asm("YS__OBJDATA__get_kna");
 /*TARGET 0023e690*/
 void MenuObj::SetAction(s32 a1, s32 a2, s32 a3) {
-    u8* s1;
-    u8 idx;
+    MenuObjLayout* o = (MenuObjLayout*)this;
+    MenuObjSlot* s1 = &o->slots[o->slot_idx[a1]];
 
-    a1 += (s32)(u32)this;
-    idx = *(u8*)((u32)a1 + 0xb64);
-    s1 = (u8*)this + ((u32)idx * 0x140) + 0x660;
-
-    *(u32*)(s1 + 0x78) = YS__OBJDATA__get_kna(*(u32*)(s1 + 0x70), (u32)a2, *(u32*)(s1 + 0x124));
+    s1->field_78 = YS__OBJDATA__get_kna(s1->objdata, (u32)a2, s1->field_124);
     if (a3 >= 0) {
-        *(u32*)(s1 + 0x7c) = YS__OBJDATA__get_kna(*(u32*)(s1 + 0x70), (u32)a3, *(u32*)(s1 + 0x124));
+        s1->field_7c = YS__OBJDATA__get_kna(s1->objdata, (u32)a3, s1->field_124);
     }
 }
 }  // Tz
@@ -118,10 +109,9 @@ struct P23 { s16 a; s16 pad[3]; s16 b; };
 /*TARGET 0023e738*/
 void Tz__MenuObj__SetAdjustPos(u8* p, u32 i, s16 a, s16 b) asm("Tz__MenuObj__SetAdjustPos");
 void Tz__MenuObj__SetAdjustPos(u8* p, u32 i, s16 a, s16 b) {  // store_2halfwords_2928
-    u8* q = (u8*)(i * 2) + (u32)p;
-    P23* r = (P23*)(q + 2928);
-    r->a = a;
-    r->b = b;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)p;
+    o->adjust_x[i] = a;
+    o->adjust_y[i] = b;
 }
 }  // namespace n0023e738
 
@@ -130,7 +120,8 @@ namespace n0023e760 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 u8* func_0023e760(u8* d, u8* p, s32 i) asm("func_0023e760");
 u8* func_0023e760(u8* d, u8* p, s32 i) {
-    u8* s = p + *(u8*)(i + (u32)p + 2916) * 320 + 1648;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)p;
+    u8* s = (u8*)o->slots[o->slot_idx[i]].trans;
     QCOPY(d, s);
     return d;
 }
@@ -146,7 +137,8 @@ u8* Tz__MenuObj__GetRot(u8* d, u8* p, s32 i) asm("Tz__MenuObj__GetRot");
 // 0x00234670: definition moved into src/anon/unit_002335e8.cpp
 
 u8* Tz__MenuObj__GetRot(u8* d, u8* p, s32 i) {
-    u8* s = p + *(u8*)(i + (u32)p + 2916) * 320 + 1632;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)p;
+    u8* s = (u8*)o->slots[o->slot_idx[i]].rot;
     QCOPY(d, s);
     return d;
 }
@@ -157,7 +149,8 @@ namespace n0023e7b0 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 u8* func_0023e7b0(u8* d, u8* p, s32 i) asm("func_0023e7b0");
 u8* func_0023e7b0(u8* d, u8* p, s32 i) {
-    u8* s = p + *(u8*)(i + (u32)p + 2916) * 320 + 1664;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)p;
+    u8* s = (u8*)o->slots[o->slot_idx[i]].scale;
     QCOPY(d, s);
     return d;
 }
@@ -170,7 +163,8 @@ struct __attribute__((aligned(16))) FV { f32 x, y, z; u32 w;
 };
 void func_0023e7d8(u8* p, s32 i, f32 x, f32 y, f32 z) asm("func_0023e7d8");
 void func_0023e7d8(u8* p, s32 i, f32 x, f32 y, f32 z) {
-    FV* d = (FV*)(p + *(u8*)(i + (u32)p + 2916) * 320 + 1648);
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)p;
+    FV* d = (FV*)o->slots[o->slot_idx[i]].trans;
     FV v;
     v.x = x; v.y = y; v.z = z; v.w = 0;
     *d = v;
@@ -178,20 +172,14 @@ void func_0023e7d8(u8* p, s32 i, f32 x, f32 y, f32 z) {
 void func_0023e818(u8* p, s32 a1, f32 a2) asm("func_0023e818");
 void func_0023e818(u8* p, s32 a1, f32 a2) {
     u32 a0 = (u32)p;
-    a1 += (s32)a0;
-    u32 t7 = *(u8*)((u32)a1 + 2916);
-    t7 = t7 * 320;
-    t7 += a0;
-    *(f32*)(t7 + 1648) = a2;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)a0;
+    o->slots[o->slot_idx[a1]].trans[0] = a2;
 }
 void func_0023e838(u8* p, s32 a1, f32 a2) asm("func_0023e838");
 void func_0023e838(u8* p, s32 a1, f32 a2) {
     u32 a0 = (u32)p;
-    a1 += (s32)a0;
-    u32 t7 = *(u8*)((u32)a1 + 2916);
-    t7 = t7 * 320;
-    t7 += a0;
-    *(f32*)(t7 + 1652) = a2;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)a0;
+    o->slots[o->slot_idx[a1]].trans[1] = a2;
 }
 }  // namespace n0023e7b0
 
@@ -200,11 +188,8 @@ namespace Tz { // method 0023e858
 /*TARGET 0023e858*/
 void MenuObj::SetTransZ(s32 a1, f32 a2) {
     u32 a0 = (u32)this;
-    a1 += (s32)a0;
-    u32 t7 = *(u8*)((u32)a1 + 2916);
-    t7 = t7 * 320;
-    t7 += a0;
-    *(f32*)(t7 + 1656) = a2;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)a0;
+    o->slots[o->slot_idx[a1]].trans[2] = a2;
 }
 }  // Tz
 
@@ -219,7 +204,8 @@ struct __attribute__((aligned(16))) FV { f32 x, y, z; u32 w;
 };
 void func_0023e878(u8* p, s32 i, f32 x, f32 y, f32 z) asm("func_0023e878");
 void func_0023e878(u8* p, s32 i, f32 x, f32 y, f32 z) {
-    FV* d = (FV*)(p + *(u8*)(i + (u32)p + 2916) * 320 + 1632);
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)p;
+    FV* d = (FV*)o->slots[o->slot_idx[i]].rot;
     FV v;
     v.x = x; v.y = y; v.z = z; v.w = 0;
     *d = v;
@@ -231,11 +217,8 @@ namespace Tz { // method 0023e8b8
 /*TARGET 0023e8b8*/
 void MenuObj::SetRotX(s32 a1, f32 a2) {
     u32 a0 = (u32)this;
-    a1 += (s32)a0;
-    u32 t7 = *(u8*)((u32)a1 + 2916);
-    t7 = t7 * 320;
-    t7 += a0;
-    *(f32*)(t7 + 1632) = a2;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)a0;
+    o->slots[o->slot_idx[a1]].rot[0] = a2;
 }
 }  // Tz
 
@@ -244,11 +227,8 @@ namespace Tz { // method 0023e8d8
 /*TARGET 0023e8d8*/
 void MenuObj::SetRotY(s32 a1, f32 a2) {
     u32 a0 = (u32)this;
-    a1 += (s32)a0;
-    u32 t7 = *(u8*)((u32)a1 + 2916);
-    t7 = t7 * 320;
-    t7 += a0;
-    *(f32*)(t7 + 1636) = a2;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)a0;
+    o->slots[o->slot_idx[a1]].rot[1] = a2;
 }
 }  // Tz
 
@@ -257,11 +237,8 @@ namespace n0023e8f8 {
 void func_0023e8f8(u8* p, s32 a1, f32 a2) asm("func_0023e8f8");
 void func_0023e8f8(u8* p, s32 a1, f32 a2) {
     u32 a0 = (u32)p;
-    a1 += (s32)a0;
-    u32 t7 = *(u8*)((u32)a1 + 2916);
-    t7 = t7 * 320;
-    t7 += a0;
-    *(f32*)(t7 + 1640) = a2;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)a0;
+    o->slots[o->slot_idx[a1]].rot[2] = a2;
 }
 }  // namespace n0023e8f8
 
@@ -276,7 +253,8 @@ void Tz__MenuObj__SetScale(u8* p, s32 i, f32 x, f32 y, f32 z) asm("Tz__MenuObj__
 
 // Store the vector (x, y, z, 0) into slot p[2916 + i] of the 320-byte table at p + 1664.
 void Tz__MenuObj__SetScale(u8* p, s32 i, f32 x, f32 y, f32 z) {
-    u8* d = p + *(u8*)(i + (u32)p + 2916) * 320 + 1664;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)p;
+    u8* d = (u8*)o->slots[o->slot_idx[i]].scale;
     struct { f32 f[3]; u32 w; } __attribute__((aligned(16))) v;
     v.f[0] = x; v.f[1] = y; v.f[2] = z; v.w = 0;
     if (d != (u8*)&v) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(&v) : "$8", "memory");
@@ -288,17 +266,13 @@ namespace n0023e958 {
 /*TARGET 0023e958*/
 void Tz__MenuObj__SetColor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21Tz__MenuObj__SetColorjjjjjjjj");
 void Tz__MenuObj__SetColor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    a1 += a0;
-    u32 stride = 320;
-    u32 idx = *(u8*)(a1 + 2916);
-    idx *= stride;
-    a0 += idx;
-    a0 += 1632;
-    *(u8*)(a0 + 312) = a2;
-    *(u8*)(a0 + 313) = a3;
-    *(u8*)(a0 + 314) = a4;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)a0;
+    Tz::MenuObjSlot* s = &o->slots[o->slot_idx[a1]];
+    s->color[0] = a2;
+    s->color[1] = a3;
+    s->color[2] = a4;
     if ((s32)a5 >= 0) {
-        *(u8*)(a0 + 315) = a5;
+        s->color[3] = a5;
     }
 }
 }  // namespace n0023e958
@@ -309,12 +283,12 @@ namespace n0023e990 {
 void func_0023e990(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023e990jjjjjjjj");
 void func_0023e990(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     a1 += a0;
-    u32 stride = 320;
-    u32 idx = *(u8*)(a1 + 2916);
+    u32 stride = sizeof(Tz::MenuObjSlot);
+    u32 idx = ((Tz::MenuObjLayout*)a1)->slot_idx[0];
     idx *= stride;
     idx += a0;
-    idx += 1632;
-    *(u8*)(idx + 315) = a2;
+    idx += offsetof(Tz::MenuObjLayout, slots);
+    ((Tz::MenuObjSlot*)idx)->color[3] = a2;
 }
 }  // namespace n0023e990
 
@@ -322,11 +296,9 @@ void func_0023e990(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 namespace Tz { // method 0023e9b0
 /*TARGET 0023e9b0*/
 void MenuObj::SetSyncLayMsg(s32 a1, LayMsg* a2) {
-    u32 a0 = (u32)this;
-    a1 = (s32)((u32)a1 << 2);
-    a1 = (s32)((u32)a1 + a0);
-    *(u32*)((u32)a1 + 5296) = (u32)a2;
-    *(u32*)((u32)a1 + 5312) = 0u;
+    MenuObjLayout* o = (MenuObjLayout*)this;
+    o->sync_laymsg[a1] = (u32)a2;
+    o->sync_sprite[a1] = 0u;
 }
 }  // Tz
 
@@ -334,11 +306,9 @@ void MenuObj::SetSyncLayMsg(s32 a1, LayMsg* a2) {
 namespace Tz { // method 0023e9c8
 /*TARGET 0023e9c8*/
 void MenuObj::SetSyncSprite(s32 a1, dk::Sprite* a2) {
-    u32 a0 = (u32)this;
-    a1 = (s32)((u32)a1 << 2);
-    a1 = (s32)((u32)a1 + a0);
-    *(u32*)((u32)a1 + 5312) = (u32)a2;
-    *(u32*)((u32)a1 + 5296) = 0u;
+    MenuObjLayout* o = (MenuObjLayout*)this;
+    o->sync_sprite[a1] = (u32)a2;
+    o->sync_laymsg[a1] = 0u;
 }
 }  // Tz
 
@@ -347,10 +317,7 @@ namespace n0023e9e0 {
 /*TARGET 0023e9e0*/
 void Tz__MenuObj__SetDelaySprite(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27Tz__MenuObj__SetDelaySpritejjjj");
 void Tz__MenuObj__SetDelaySprite(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
-    r5 = (u32)(r5 << 2);
-    r5 = (u32)(r5 + r4);
-    *(u32*)((u32)r5 + (s32)(5328)) = r6;
+    ((Tz::MenuObjLayout*)a0)->delay_sprite[a1] = a2;
 }
 }  // namespace n0023e9e0
 
@@ -382,13 +349,13 @@ void Tz__MenuObj__SyncAlpha(Obj* o)
 namespace n0023eac0 {
 /*TARGET 0023eac0*/
 void func_0023eac0(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_0023eac0jjjj");
-void func_0023eac0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 p=a1+a0; *(u8*)((u32)p + (2912))=(u8)a2; }
+void func_0023eac0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; ((Tz::MenuObjLayout*)a0)->field_b60[a1]=(u8)a2; }
 }  // namespace n0023eac0
 
 // 0023ead0 (was gap)
 namespace n0023ead0 {
 u8 func_0023ead0(u8* p, s32 i) asm("func_0023ead0");
-u8 func_0023ead0(u8* p, s32 i) { return *(u8*)(i + (u32)p + 2912); }
+u8 func_0023ead0(u8* p, s32 i) { return ((Tz::MenuObjLayout*)p)->field_b60[i]; }
 }  // namespace n0023ead0
 
 // 0023eae0 (was src/anon/auto80_199_queue.cpp)
@@ -396,21 +363,14 @@ namespace n0023eae0 {
 /*TARGET 0023eae0*/
 void Tz__MenuObj__SetHidePartAll(void* a0, u32 a1, s32 a2, s32 a3) asm("_Z27Tz__MenuObj__SetHidePartAllPvjii");
 void Tz__MenuObj__SetHidePartAll(void* a0, u32 a1, s32 a2, s32 a3) {
-    u8* s1;
-    u8 idx;
-    s32 s0;
-    s32 s2;
-
-    a1 += (u32)a0;
-    s0 = a2;
-    s2 = a3;
-
-    idx = *(u8*)(a1 + 0xb64);
-    s1 = (u8*)a0 + ((u32)idx * 0x140) + 0x660;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)a0;
+    Tz::MenuObjSlot* s1 = &o->slots[o->slot_idx[a1]];
+    s32 s0 = a2;
+    s32 s2 = a3;
 
     if (a2 < a3) {
         do {
-            kn__ModelObj__hidePart(*(u32*)(s1 + 0x30), s0);
+            kn__ModelObj__hidePart(s1->model, s0);
             s0 += 1;
         } while (s0 < s2);
     }
@@ -422,22 +382,19 @@ namespace n0023eb50 {
 /*TARGET 0023eb50*/
 void Tz__MenuObj__SetHidePart(void* a0, u32 a1, s32 a2) asm("_Z24Tz__MenuObj__SetHidePartPvji");
 void Tz__MenuObj__SetHidePart(void* a0, u32 a1, s32 a2) {
-    u8* s2;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)a0;
+    Tz::MenuObjSlot* s2 = &o->slots[o->slot_idx[a1]];
     s32 s0;
-    s32 s1;
+    s32 s1 = a2;
     u32 t7;
 
-    a1 += (u32)a0;
-    s1 = a2;
-
-    s2 = (u8*)a0 + ((u32)*(u8*)(a1 + 0xb64) * 0x140) + 0x660;
     if (a2 != 0) {
         s0 = 0;
         do {
             t7 = (u32)(s1 >> s0);
             t7 &= 1u;
             if ((u8)t7 != 0) {
-                kn__ModelObj__hidePart(*(u32*)(s2 + 0x30), s0);
+                kn__ModelObj__hidePart(s2->model, s0);
             }
             s0 += 1;
         } while (s0 < 32);
@@ -453,7 +410,7 @@ void Tz__MenuObj__SetSyncPos(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a2;
     (void)a3;
     u32 v = a1 & 0x00ffu;
-    *(u8*)((u32)a0 + (5345)) = (u8)v;
+    ((Tz::MenuObjLayout*)a0)->sync_pos = (u8)v;
 }
 }  // namespace n0023ebd0
 
@@ -462,19 +419,14 @@ namespace n0023ebe0 {
 /*TARGET 0023ebe0*/
 void func_0023ebe0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023ebe0jjjj");
 void func_0023ebe0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r11 = 0u, r12 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
-    r5 = (u32)(r5 + r4);
-    r6 = (u32)(r6 + r4);
-    r14 = (u32)((s32)r5 + (2912));
-    r12 = (u32)(*(u8*)((u32)r6 + (s32)(2912)));
-    r13 = (u32)((s32)r6 + (2912));
-    r11 = (u32)(*(u8*)((u32)r14 + (s32)(4)));
-    r15 = (u32)(*(u8*)((u32)r13 + (s32)(4)));
-    *(u8*)((u32)r14 + (s32)(4)) = (u8)r15;
-    *(u8*)((u32)r13 + (s32)(4)) = (u8)r11;
-    r11 = (u32)(*(u8*)((u32)r5 + (s32)(2912)));
-    *(u8*)((u32)r5 + (s32)(2912)) = (u8)r12;
-    *(u8*)((u32)r6 + (s32)(2912)) = (u8)r11;
+    Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)a0;
+    u8 r12 = o->field_b60[a2];
+    u8 r11 = o->slot_idx[a1];
+    o->slot_idx[a1] = o->slot_idx[a2];
+    o->slot_idx[a2] = r11;
+    r11 = o->field_b60[a1];
+    o->field_b60[a1] = r12;
+    o->field_b60[a2] = r11;
 }
 }  // namespace n0023ebe0
 
@@ -484,11 +436,11 @@ namespace n0023ec18 {
 u32 Tz__MenuObj__isActive(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21Tz__MenuObj__isActivejjjjjjjj");
 u32 Tz__MenuObj__isActive(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     a1 = (u32)(a1 + a0);
-    u32 stride = 320u;
-    u32 idx = *(u8*)((u32)a1 + 2916);
+    u32 stride = sizeof(Tz::MenuObjSlot);
+    u32 idx = ((Tz::MenuObjLayout*)a1)->slot_idx[0];
     idx = (u32)(idx * stride);
     a0 = (u32)(a0 + idx);
-    return *(u8*)((u32)a0 + 1948);
+    return ((Tz::MenuObjLayout*)a0)->slots[0].active;
 }
 }  // namespace n0023ec18
 
@@ -497,9 +449,7 @@ namespace n0023ec38 {
 /*TARGET 0023ec38*/
 void Tz__MenuObj__SetCopyDrawBuff(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Tz__MenuObj__SetCopyDrawBuffjjjj");
 void Tz__MenuObj__SetCopyDrawBuff(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
-    r5 = ((u32)0u < (u32)r5);
-    *(u8*)((u32)r4 + (s32)(5346)) = (u8)r5;
+    ((Tz::MenuObjLayout*)a0)->copy_draw_buff = (a1 != 0);
 }
 }  // namespace n0023ec38
 
@@ -513,8 +463,8 @@ void kn__ModelObj__getPartMatrix(u32, u32, f32*) asm("kn__ModelObj__getPartMatri
 f32* func_0023ec48(f32* out, u8* obj, u32 a2) asm("func_0023ec48");
 f32* func_0023ec48(f32* out, u8* obj, u32 a2) {
     f32 m[16] __attribute__((aligned(16)));
-    u8* w = obj + 128;
-    kn__ModelObj__getPartMatrix(*(u32*)(obj + 48), a2, m);
+    u8* w = (u8*)((Tz::MenuObjSlot*)obj)->mtx;
+    kn__ModelObj__getPartMatrix(((Tz::MenuObjSlot*)obj)->model, a2, m);
     asm volatile(
         "lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\t"
         "lqc2 $vf5, 0(%2)\n\tlqc2 $vf6, 16(%2)\n\tlqc2 $vf7, 32(%2)\n\tlqc2 $vf8, 48(%2)\n\t"
@@ -682,10 +632,10 @@ void Tz__Layout__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e)
     u8* q = p + 24;
     func_00236a58(q, c, D_0035eb88);
     func_0023c100(p + 48, b, q, D_0035eb88);
-    *(s32*)(p + 152) = -10;
-    *(s32*)(p + 156) = -10;
+    ((Tz::LayoutFull*)p)->shown_num = -10;
+    ((Tz::LayoutFull*)p)->field_9c = -10;
     func_0023f070(p, d, -1);
-    p[148] = 0;
+    ((Tz::LayoutFull*)p)->changed = 0;
     Tz__Layout__update(p);
 }
 }  // namespace n0023eea0
@@ -719,13 +669,14 @@ void func_0023efb8(u8* p)
     Tz__Layout__update(p);
     u8* q = p + 48;
     YI__LAYOUT__Control(q);
-    if (p[148]) p[148] = 0;
+    Tz::LayoutFull* l = (Tz::LayoutFull*)p;
+    if (l->changed) l->changed = 0;
     if (YI__LAYOUT__isPlaying(q)) return;
-    if (*(s32*)(p + 144) != -1) {
+    if (l->nextNum != -1) {
         func_0023f108(p);
         Tz__Layout__update(p);
         YI__LAYOUT__Control(q);
-        p[148] = 1;
+        l->changed = 1;
     } else {
         (*(VFn*)(*(u8**)p + 20))(p);
     }
@@ -753,8 +704,8 @@ void Layout_setNum(void* l, s32 n, s32 m) asm("_ZN2Tz6Layout6setNumEii");
 
 void Layout_setNum(void* l, s32 n, s32 m) {
     func_00139d78(l);
-    *(s32*)((u8*)l + 140) = n;
-    *(s32*)((u8*)l + 152) = n;
+    ((Tz::LayoutFull*)l)->num = n;
+    ((Tz::LayoutFull*)l)->shown_num = n;
     Tz__Layout__setNextNum(l, m);
 }
 }  // namespace n0023f070
@@ -776,7 +727,7 @@ void Tz__Layout__setNextNum(u8* p, u32 v) asm("Tz__Layout__setNextNum");
 
 void Tz__Layout__setNextNum(u8* p, u32 v) {
     func_00139d78(p);
-    *(u32*)(p + 144) = v;
+    ((Tz::LayoutFull*)p)->nextNum = v;
 }
 }  // namespace n0023f0c8
 
@@ -795,10 +746,10 @@ u32 func_0023f108(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (-1));
     r16 = r4;
-    r5 = *(u32*)((u32)r4 + (s32)(144));
+    r5 = ((Tz::LayoutFull*)r4)->nextNum;
     r2 = Tz_Layout_setNum(r4, r5, r6, r7);
     r15 = (u32)((s32)0u + (1));
-    *(u8*)((u32)r16 + (s32)(148)) = (u8)r15;
+    ((Tz::LayoutFull*)r16)->changed = (u8)r15;
     return r2;
 }
 }  // namespace n0023f108
@@ -812,7 +763,7 @@ u32 Tz__Layout__isChgNext(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
     r2 = func_00139d78(r4, r5, r6, r7);
-    r2 = (u32)(*(u8*)((u32)r16 + (s32)(148)));
+    r2 = ((Tz::LayoutFull*)r16)->changed;
     return r2;
 }
 }  // namespace n0023f140
@@ -824,10 +775,11 @@ u32 YI__LAYOUT__SetNumber(...) asm("YI__LAYOUT__SetNumber");
 void Tz__Layout__update(u32 a0) asm("_Z18Tz__Layout__updatej");
 void Tz__Layout__update(u32 a0) {
     s32 s1 = -10;
-    if (*(s32*)(a0 + 152) != s1) {
-        YI__LAYOUT__SetNumber(a0 + 48, *(u32*)(a0 + 140));
-        *(s32*)(a0 + 152) = s1;
-        *(u8*)(a0 + 148) = 0;
+    Tz::LayoutFull* l = (Tz::LayoutFull*)a0;
+    if (l->shown_num != s1) {
+        YI__LAYOUT__SetNumber(l->layout, l->num);
+        l->shown_num = s1;
+        l->changed = 0;
     }
 }
 }  // namespace n0023f168
