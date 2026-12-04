@@ -8,6 +8,7 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "../harata/libdk/octfile.hpp"
+#include "unit_00141458_structs.hpp"
 #include "tiny_auto80_solver_structs.hpp"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
@@ -236,16 +237,17 @@ s32 dk__OctCollFile__isExistPolygon(T *t, u16 v)
 namespace n00141808 {
 void func_00141808(u32 a0) asm("_Z13func_00141808j");
 void func_00141808(u32 a0) {
-    s32 n = *(s32*)((u32)a0 + (s32)(48));
+    OctCollObj* o = (OctCollObj*)a0;
+    s32 n = o->n_attrs;
     s32 i = 0;
     if (n <= 0) {
         return;
     }
-    u32 p = *(u32*)((u32)a0 + (s32)(20));
+    u32 p = o->attrs;
     while (i < n) {
-        u32 v = *(u32*)((u32)p + (s32)(0));
+        u32 v = *(u32*)p;
         if ((v & 15u) == 5u) {
-            *(u8*)((u32)a0 + (s32)(210)) = (u8)1u;
+            o->field_d2 = (u8)1u;
             return;
         }
         p = (u32)((s32)p + (4));
@@ -261,8 +263,8 @@ struct E141 { u8 pad[16]; u8 f; u8 p2[3]; };
 void func_00141850(u8* p, u64 mask) asm("func_00141850");
 void func_00141850(u8* p, u64 mask) {
     s32 j;
-    s32 n = *(s32*)(p + 36);
-    for (j = 0; j < n; j++) (*(E141**)(p + 8))[j].f = 0;
+    s32 n = ((OctCollObj*)p)->n_groups;
+    for (j = 0; j < n; j++) ((E141*)((OctCollObj*)p)->groups)[j].f = 0;
     s32 i;
     for (i = 0; i < 64; i++) {
         u64 one = 1;
@@ -276,10 +278,11 @@ namespace n001418e8 {
 struct Entry20 { u8 pad[16]; u8 on; u8 id; u8 pad2[2]; };
 void clear_records_by_index(u8* p, u8 id) asm("clear_records_by_index");
 void clear_records_by_index(u8* p, u8 id) {
-    s32 n = *(s32*)(p + 36);
+    OctCollObj* o = (OctCollObj*)p;
+    s32 n = o->n_groups;
     s32 i;
     for (i = 0; i < n; i++) {
-        if ((*(Entry20**)(p + 8))[i].id == id) (*(Entry20**)(p + 8))[i].on = 0;
+        if (((OctCollGroup*)o->groups)[i].id == id) ((OctCollGroup*)o->groups)[i].on = 0;
     }
 }
 }  // namespace n001418e8
@@ -289,10 +292,10 @@ namespace n00141928 {
 struct E20 { u8 pad[16]; u8 flag; u8 id; u8 pad2[2]; };
 void mark_records_by_index(u8* o, u8 id) asm("mark_records_by_index");
 void mark_records_by_index(u8* o, u8 id) {
-    s32 n = *(s32*)(o + 36);
+    s32 n = ((OctCollObj*)o)->n_groups;
     s32 i;
     for (i = 0; i < n; i++) {
-        E20* e = (E20*)(i * 20 + *(u32*)(o + 8));
+        E20* e = (E20*)(i * 20 + ((OctCollObj*)o)->groups);
         if (e->id == id) e->flag = 1;
     }
 }
@@ -301,7 +304,8 @@ void mark_records_by_index(u8* o, u8 id) {
 // ---- 00141970 from src/anon/tiny_more.cpp
 namespace n00141970 {
 u32 vtable_get12(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z12vtable_get12jjjj");
-u32 vtable_get12(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 p = *(u32*)((u32)a0 + (0)); return *(u32*)((u32)p + (12)); }
+struct VtObj { u32* vtbl; };
+u32 vtable_get12(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32* p = ((VtObj*)a0)->vtbl; return p[3]; }
 }  // namespace n00141970
 
 // ---- 00141980 from src/harata/libdk/octfile.cpp
@@ -318,11 +322,11 @@ struct Idx141988 { u16 f0; u16 a, b, c, d; };
 struct Out141988 { U141988 v[4]; U141988 n; };
 void dk__OctCollFile__createPolygon(u8* o, Idx141988* ix, Out141988* out) asm("dk__OctCollFile__createPolygon");
 void dk__OctCollFile__createPolygon(u8* o, Idx141988* ix, Out141988* out) {
-    out->v[0].v = *(u32*)(o + 16) + ix->a * 16;
-    out->v[1].v = *(u32*)(o + 16) + ix->b * 16;
-    out->v[2].v = *(u32*)(o + 16) + ix->c * 16;
+    out->v[0].v = ((OctCollObj*)o)->verts + ix->a * 16;
+    out->v[1].v = ((OctCollObj*)o)->verts + ix->b * 16;
+    out->v[2].v = ((OctCollObj*)o)->verts + ix->c * 16;
     if (ix->d != 0xffff) {
-        out->v[3].v = *(u32*)(o + 16) + ix->d * 16;
+        out->v[3].v = ((OctCollObj*)o)->verts + ix->d * 16;
         out->n.v = 4;
     } else {
         out->n.v = 3;
@@ -427,11 +431,12 @@ namespace n00141c18 {
 void func_00141c18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00141c18jjjjjjjj");
 void func_00141c18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 v3 = a3 & 0xffu;
-    *(u32*)(a0 + 64) = a1;
+    OctCollObj* o = (OctCollObj*)a0;
+    o->field_40 = a1;
     u32 v4 = a4 & 0xffu;
-    *(u32*)(a0 + 68) = a2;
-    *(u8*)(a0 + 208) = (u8)v3;
-    *(u8*)(a0 + 211) = (u8)v4;
+    o->field_44 = a2;
+    o->field_d0 = (u8)v3;
+    o->field_d3 = (u8)v4;
 }
 }  // namespace n00141c18
 
@@ -631,7 +636,7 @@ u32 dk__OctCollFile__getPolygon(u32 a0, u32 a1, u32, u32) {
     u8* p = (u8*)a0;
     u16 i = a1;
     static Out00142208 s_out;
-    dk__OctCollFile__createPolygon(p, *(u32*)(p + 12) + i * 16, (u8*)&s_out);
+    dk__OctCollFile__createPolygon(p, ((OctCollObj*)p)->polys + i * 16, (u8*)&s_out);
     return (u32)&s_out;
 }
 }  // namespace n00142208
@@ -641,12 +646,12 @@ namespace n00142278 {
 u32 func_00142278(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00142278jjjj");
 u32 func_00142278(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
-    r14 = *(u32*)((u32)r4 + (s32)(12));
+    r14 = ((OctCollObj*)r4)->polys;
     r5 = (u32)(r5 & 0xffffu);
     r5 = (u32)(r5 << 4);
-    r2 = *(u32*)((u32)r4 + (s32)(24));
+    r2 = ((OctCollObj*)r4)->normals;
     r14 = (u32)(r14 + r5);
-    r15 = (u32)(*(u16*)((u32)r14 + (s32)(10)));
+    r15 = (u32)(((OctCollPoly*)r14)->normal);
     r15 = (u32)(r15 << 4);
     r2 = (u32)(r2 + r15);
     return r2;
@@ -669,11 +674,12 @@ struct Mc {
 } __attribute__((aligned(16)));
 Vq* dk__OctCollFile__getNormal(Vq* out, u8* obj, u16 idx) asm("dk__OctCollFile__getNormal");
 Vq* dk__OctCollFile__getNormal(Vq* out, u8* obj, u16 idx) {
-    u8* e = *(u8**)(obj + 12) + idx * 16;
-    *out = *(Vq*)(*(u8**)(obj + 24) + *(u16*)(e + 10) * 16);
+    OctCollObj* o = (OctCollObj*)obj;
+    OctCollPoly* e = (OctCollPoly*)(o->polys + idx * 16);
+    *out = *(Vq*)(o->normals + e->normal * 16);
     out->w = 1.0f;
-    if (!obj[209]) {
-        Mc m(*(Mc*)(obj + 80));
+    if (!o->no_xform) {
+        Mc m(*(Mc*)o->mtx);
         asm volatile("sqc2 $vf0, 0(%0)" : : "r"(&m.r[3]) : "memory");
         Vq t;
         asm volatile(".set noreorder\n\tlqc2 $vf5, 0(%1)\n\tlqc2 $vf1, 0(%2)\n\tlqc2 $vf2, 16(%2)\n\tlqc2 $vf3, 32(%2)\n\tlqc2 $vf4, 48(%2)\n\t"
@@ -691,11 +697,12 @@ Vq* dk__OctCollFile__getNormal(Vq* out, u8* obj, u16 idx) {
 // ---- 00142398 from src/harata/libdk/octfile.cpp
 namespace dk {
 u32 OctCollFile::getAttr(u16 idx) {
-    u32 r14 = *(u32*)((u32)this + 12);
+    OctCollObj* o = (OctCollObj*)this;
+    u32 r14 = o->polys;
     u32 r5 = ((u32)idx & 0xffffu) << 4;
-    u32 r2 = *(u32*)((u32)this + 20);
+    u32 r2 = o->attrs;
     r14 = r14 + r5;
-    u32 r15 = (u32)(*(u16*)((u32)r14 + 14));
+    u32 r15 = (u32)(((OctCollPoly*)r14)->attr);
     r15 = r15 << 2;
     r2 = r2 + r15;
     return r2;
@@ -739,12 +746,13 @@ u32 dk__OctCollFile__getVertex(u8* self, u32 a1, FV* out, u32)
     u16 i = a1;
     if (i == 0xffff) return 0;
     PtrList l;
-    dk__OctCollFile__createPolygon(self, *(u8**)(self + 12) + i * 16, &l);
+    OctCollObj* o = (OctCollObj*)self;
+    dk__OctCollFile__createPolygon(self, (u8*)o->polys + i * 16, &l);
     s32 n = l.n;
-    if (self[209]) {
+    if (o->no_xform) {
         for (s32 k = 0; k < n; k++) *out++ = *l.p[k];
     } else {
-        for (s32 k = 0; k < n; k++) *out++ = MulMV((M44*)(self + 80), l.p[k]);
+        for (s32 k = 0; k < n; k++) *out++ = MulMV((M44*)o->mtx, l.p[k]);
     }
     return n;
 }
@@ -769,7 +777,10 @@ struct Seg142 {
 static inline f32 clamp142(f32 v, f32 lo, f32 hi) { if (v < lo) return lo; if (hi < v) return hi; return v; }
 struct Obj142 {
     u8 pad[20]; f32 rad; u8 pad2[48 - 24]; QV142 pos; u8 pad3[104 - 64]; f32 f104; f32 h;
-    u64 lo : 3; u64 kind : 4; u64 mid : 26; u64 miss : 1; u64 hi : 30;
+    union {
+        struct { u64 lo : 3; u64 kind : 4; u64 mid : 26; u64 miss : 1; u64 hi : 30; };
+        u64 bits_70;
+    };
 };
 f32 fabsf(f32) asm("fabsf");
 void func_00141c18(void*, s32, s32, s32, s32) asm("func_00141c18");
@@ -788,7 +799,7 @@ s32 func_001424c0(void* self, Obj142* o)
     QV142 out;
     s16 hit = -1;
     func_00141c18(self, 15, 4, 1, 0);
-    if (dk__OctCollFile__intersectLine(self, &seg, &out, &hit, (s32)(*(u64*)((u8*)o + 112) >> 3) & 0xf)) {
+    if (dk__OctCollFile__intersectLine(self, &seg, &out, &hit, (s32)(o->bits_70 >> 3) & 0xf)) {
         o->miss = 0;
         o->f104 = out.y;
         func_001419f8(self, hit, o, out);
@@ -877,7 +888,8 @@ u16 dk__OctCollFile__selectDownAllPolygon(u8* o, u8* p)
 {
     Seg a;
     V4 b;
-    func_00144490(&a, *(f32*)(p + 48), *(f32*)(p + 52) - *(f32*)(p + 108), *(f32*)(p + 56), *(f32*)(p + 48), *(f32*)(p + 52) + 320000.0f, *(f32*)(p + 56));
+    n001424c0::Obj142* ob = (n001424c0::Obj142*)p;
+    func_00144490(&a, ob->pos.x, ob->pos.y - ob->h, ob->pos.z, ob->pos.x, ob->pos.y + 320000.0f, ob->pos.z);
     zero_6_halfwords(&b);
     func_00144e50(&b, &a, vtable_get12(o));
     u16 r = 0;
@@ -893,7 +905,7 @@ int vtable_get12(void*, u32) asm("vtable_get12");
 void func_001450e8(void*, int, u32) asm("func_001450e8");
 void func_00142900(u8* p, u32 a, u32 b) asm("func_00142900");
 void func_00142900(u8* p, u32 a, u32 b) {
-    u8* q = *(u8**)(p + 4);
+    u8* q = (u8*)((OctCollObj*)p)->field_4;
     int r = vtable_get12(p, a);
     func_001450e8(q + 16, r, b);
 }
@@ -981,11 +993,12 @@ struct PoolI {
 void dk__POLYGONSE__createSe(u32, s32) asm("dk__POLYGONSE__createSe");
 void dk__OctCollFile__createPolygonSe(u8* p) asm("dk__OctCollFile__createPolygonSe");
 void dk__OctCollFile__createPolygonSe(u8* p) {
-    for (s32 i = 0; i < *(s32*)(p + 40); i++) {
-        u8* e = *(u8**)(p + 12);
-        e += i * 16;
-        u32* t = *(u32**)(p + 20);
-        t += *(u16*)(e + 14);
+    OctCollObj* o = (OctCollObj*)p;
+    for (s32 i = 0; i < o->n_polys; i++) {
+        OctCollPoly* e = (OctCollPoly*)o->polys;
+        e += i;
+        u32* t = (u32*)o->attrs;
+        t += e->attr;
         u32 w = *t;
         if (w & 0x60000) dk__POLYGONSE__createSe((w >> 17) & 3, i);
     }
