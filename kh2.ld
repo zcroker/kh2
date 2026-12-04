@@ -1,6 +1,5 @@
 _start = 0x0010001C;
 ENTRY(_start);
-INCLUDE out/generated/symbols.ld
 
 SECTIONS {
   /* @CXX_SECTIONS@ */
@@ -63,3 +62,8 @@ SECTIONS {
     *(.gnu.attributes)
   }
 }
+
+/* Names (tools/build_elf.py link-sections, from out/generated/symbols.ld). A name inside a placed
+   section is ADDR(section) + offset, so it must come after SECTIONS (ld refuses ADDR forward
+   references); the rest are numbers. */
+INCLUDE out/generated/symbols_link.ld

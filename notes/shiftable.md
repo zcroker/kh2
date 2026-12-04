@@ -106,14 +106,44 @@ What still breaks after that, and why:
     `fast-link`, the objdiff config. They must work from names and link output, not from fixed
     ranges.
 
+## Steps 1-2 (done 2026-12-04)
+
+- `out/generated/symbols.ld` stays all numbers (`gen_data.py` and `fast-link` read it). `build_elf.py
+  link-sections` now also writes `out/generated/symbols_link.ld`: every name inside a placed section
+  (unit text, unit data sections incl. owned `.bss`, data units/chunks, `.kh2cxx_` functions; sizes from
+  the objects) is `ADDR(<section>) + offset`, 51,920 of 52,605 names. The other 685 (`.bss` without
+  owner, hardware/kernel addresses) stay numbers. `kh2.ld` INCLUDEs it after `SECTIONS`.
+- `link-sections --ordered [--grow ADDR:BYTES] [--abs-symbols] --out X --symbols-out Y`: the sections
+  starting in 0x10001c-0x37a4b4 follow each other (only the first has an address); retail gaps and
+  the grow are `. += N` between the output sections (sizes from `out/linked.tmp.elf`, so it needs a
+  full link first). Overlaps (crtend `.init` inside `gcc_crt_init.s`) keep the retail distance.
+- `make shift-test` (`SHIFT_GROW=0x00100228:16`, `SHIFT_SYMS=rel|abs`) links into `out/shift/`:
+  ordered with nothing grown (0 of 1,756 sections moved, 0 broken references), then grown, and runs
+  `tools/refcheck.py`. The full list (kind, object, section, offset, target) is
+  `out/shift/refcheck.tsv`; it is the work list for steps 3-8. The normal build is not touched.
+
+shift-test, unit 0x100228 grown by 16 bytes (1,682 sections move):
+
+| kind (refs)            | `SHIFT_SYMS=abs` (before step 1) | relative symbols (after step 1) |
+|------------------------|---------------------------------:|--------------------------------:|
+| `jal` (39,001)         | 20,763                           | 81                              |
+| `j` (4,226)            | 1,994                            | 4                               |
+| `lui` pairs (21,650)   | 991 stale + 21 wrong             | 600 stale + 21 wrong            |
+| data -> code (9,819)   | 343                              | 308 (mostly numbers that look like addresses) |
+| data -> data (1,038)   | 77                               | 70                              |
+| total                  | 24,189 in 614 objects            | 1,084 in 234 objects            |
+
+Top objects after step 1: the data files `data_00372140` (94), `data_00367418` (77), `data_00327400`
+(46), `data_00325bd0` (45), then `asm_0011f7a8.s` (47) and `unit_00224780` (25).
+
 ## Plan
 
 Rule for every step: `make` still prints `MATCHED!` and `cmp kh2.elf SLPM_666.75` is silent.
 
 | # | Step | Effort | Parallel helpers? |
 |---|------|--------|-------------------|
-| 1 | `write_symbols_ld`: write every name inside a placed section as `ADDR(section) + offset`, INCLUDE at the end of the script. | 0.5 day | no (one tool) |
-| 2 | Optional ordered mode in `link-sections` (as in `shift_exp.py`): the first section has an address, the rest follow, retail gaps as explicit pads. Add a `make shift-test` that grows one unit by 16 bytes and runs `refcheck`. | 1 day | no |
+| 1 | **Done 2026-12-04.** `write_symbols_ld`: write every name inside a placed section as `ADDR(section) + offset`, INCLUDE at the end of the script. | 0.5 day | no (one tool) |
+| 2 | **Done 2026-12-04.** Optional ordered mode in `link-sections` (as in `shift_exp.py`): the first section has an address, the rest follow, retail gaps as explicit pads. Add a `make shift-test` that grows one unit by 16 bytes and runs `refcheck`. | 1 day | no |
 | 3 | `.bss` as one moving block: one NOLOAD output section of retail size after the data, names as `ADDR + offset`. Later split it into per-unit `.bss`. | 0.5 day, later split 3+ days | the split: yes, by address range |
 | 4 | crt0 and `$gp`: `_gp`, `_fbss`, `_end`, stack and heap as linker symbols in `sdk_asm_0010001c.s`. Fix the 14 `$28` reads and 8 C pins. | 0.5-1 day | no |
 | 5 | Remove hardcoded addresses: about 1,200 references in 217 objects. `refcheck` gives the exact list per object. One object per job, it must still match. | 3-5 helper-days | yes, very well suited |

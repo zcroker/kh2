@@ -53,7 +53,7 @@ define require_slpm
 endef
 
 .PHONY: all build verify clean distclean preflight ps2-docker toolchain-check \
-        regen-layout progress inner-all objdiff-config objdiff-report FORCE
+        regen-layout progress inner-all shift-test inner-shift-test objdiff-config objdiff-report FORCE
 
 all: build
 
@@ -232,6 +232,35 @@ objdiff-report: $(OBJDIFF_CONFIG_PATH)
 		fi; \
 	}
 	@python3 $(TOOLS)/objdiff.py report --elf $(TARGET)
+
+# Shift test (notes/shiftable.md): link the same objects in ordered mode (link-sections --ordered: only
+# the first section has an address), once as is and once with SHIFT_GROW extra bytes after one unit,
+# then tools/refcheck.py lists the references that no longer point where they did. The normal build
+# is not touched; the outputs go to out/shift/. SHIFT_SYMS=abs writes every name as a number (the
+# old symbols.ld) for comparison.
+SHIFT_DIR := $(OUT)/shift
+SHIFT_GROW ?= 0x00100228:16
+SHIFT_SYMS ?= rel
+SHIFT_LD_FLAGS = --no-check-sections -L/opt/ps2/gcc/lib/gcc-lib/ee/3.2-ee-040921 -lgcc
+
+shift-test: $(TARGET)
+	@$(DOCKER_RUN_PS2) bash -lc '/usr/bin/make --no-print-directory inner-shift-test SHIFT_GROW=$(SHIFT_GROW) SHIFT_SYMS=$(SHIFT_SYMS)'
+
+inner-shift-test:
+	@mkdir -p $(SHIFT_DIR)
+	@set -e; for v in ordered grown; do \
+		if [ $$v = grown ]; then grow="--grow $(SHIFT_GROW)"; else grow=; fi; \
+		python3 $(TOOLS)/build_elf.py link-sections --ordered $$grow $(if $(filter abs,$(SHIFT_SYMS)),--abs-symbols) \
+		    --out $(SHIFT_DIR)/$$v.sections.ld --symbols-out $(SHIFT_DIR)/$$v.symbols.ld; \
+		sed -e '/\/\* @CXX_SECTIONS@ \*\//r $(SHIFT_DIR)/'$$v'.sections.ld' -e '/\/\* @CXX_SECTIONS@ \*\//d' \
+		    -e 's|^INCLUDE out/generated/symbols_link.ld|INCLUDE $(SHIFT_DIR)/'$$v'.symbols.ld|' $(ROOT)/kh2.ld > $(SHIFT_DIR)/$$v.ld; \
+		/opt/ps2/gcc/bin/ee-ld -T $(SHIFT_DIR)/$$v.ld -T $(LINK_RSP) -o $(SHIFT_DIR)/$$v.elf $(SHIFT_LD_FLAGS); \
+	done
+	@echo "== ordered, nothing grown (must be: 0 sections moved, 0 broken)"
+	@python3 $(TOOLS)/refcheck.py $(TMP_LINK_ELF) $(SHIFT_DIR)/ordered.elf --top 0 | grep -E "^(sections|broken)"
+	@echo "== ordered, $(SHIFT_GROW) grown, symbols: $(SHIFT_SYMS)"
+	@python3 $(TOOLS)/refcheck.py $(TMP_LINK_ELF) $(SHIFT_DIR)/grown.elf --ld $(SHIFT_DIR)/grown.ld --list $(SHIFT_DIR)/refcheck.tsv
+	@echo "full list: $(SHIFT_DIR)/refcheck.tsv"
 
 clean:
 	rm -rf $(OUT)/build
