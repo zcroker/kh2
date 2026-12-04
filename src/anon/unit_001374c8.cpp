@@ -14,6 +14,7 @@
 #include "../harata/libdk/ft4.hpp"
 #include "../tozawa/help_gra.hpp"
 #include "../harata/libdk/obj2d.hpp"
+#include "treasure_info_obj.hpp"
 
 // ---- 001374c8 from src/anon/batch_w57.cpp
 namespace n001374c8 {
@@ -25,9 +26,9 @@ void func_001374c8(u8* t, f32 f, u32 a, u32 b, u32 c) {
     u32 x = func_0013a7e8(1);
     u32 y = func_0013d7e0();
     func_00138d60(t, 11100, x, y, a, b, 13);
-    *(u32*)(t + 424) = 16;
-    *(f32*)(t + 436) = f;
-    *(u32*)(t + 440) = c;
+    ((TreasureObj*)t)->field_1a8 = 16;
+    ((TreasureObj*)t)->timer = f;
+    ((TreasureObj*)t)->item_id = c;
 }
 }  // namespace n001374c8
 
@@ -40,15 +41,15 @@ void dk__Sprite__update(u8*) asm("dk__Sprite__update");
 extern f32 D_00349e14 asm("D_00349e14");
 void dk__TREASURE_INFO_BASE__update(u8* p) asm("dk__TREASURE_INFO_BASE__update");
 void dk__TREASURE_INFO_BASE__update(u8* p) {
-    if (0.0f < *(f32*)(p + 436)) {
-        *(f32*)(p + 436) = *(f32*)(p + 436) - D_00349e14;
+    if (0.0f < ((TreasureObj*)p)->timer) {
+        ((TreasureObj*)p)->timer = ((TreasureObj*)p)->timer - D_00349e14;
         func_00139598(p);
         return;
     }
     f32 lim = -20000.0f;
-    if (lim < *(f32*)(p + 436)) {
+    if (lim < ((TreasureObj*)p)->timer) {
         func_002ba2e8(10, 0);
-        *(f32*)(p + 436) = lim;
+        ((TreasureObj*)p)->timer = lim;
     }
     func_001395a8(p);
     dk__Sprite__update(p);
@@ -61,7 +62,7 @@ void func_001374c8(u8* p, s32 n, u32 a, u32 b, f32 f) asm("func_001374c8");
 void func_001375f0(u8* p, u32 a, u32 b) asm("func_001375f0");
 void func_001375f0(u8* p, u32 a, u32 b) {
     func_001374c8(p, 79, a, b, 60.0f);
-    *(u32*)(p + 1304) = 0;
+    ((TreasureObj*)p)->image_data = 0;
 }
 }  // namespace n001375f0
 
@@ -73,10 +74,10 @@ void YS__ITEMPIC__FreeImageData(u32) asm("YS__ITEMPIC__FreeImageData");
 void func_001991a8(s32, s32) asm("func_001991a8");
 void dk__TREASURE_BOX_INFO__destroy(u8* p) asm("dk__TREASURE_BOX_INFO__destroy");
 void dk__TREASURE_BOX_INFO__destroy(u8* p) {
-    if (*(u32*)(p + 1304)) {
+    if (((TreasureObj*)p)->image_data) {
         if (func_00139d78(p + 448)) func_00139510(p + 448);
         if (func_00139d78(p + 896)) func_00139510(p + 896);
-        YS__ITEMPIC__FreeImageData(*(u32*)(p + 1304));
+        YS__ITEMPIC__FreeImageData(((TreasureObj*)p)->image_data);
     }
     func_001991a8(36, 0);
 }
@@ -128,20 +129,20 @@ void func_00138840__43679(u8*) asm("dk__Sprite__update");
 void dk__TREASURE_BOX_INFO__update(u8* p) asm("dk__TREASURE_BOX_INFO__update");
 void dk__TREASURE_BOX_INFO__update(u8* p)
 {
-    if (0.0f < *(f32*)(p + 436)) {
-        *(f32*)(p + 436) -= D_00349e14;
+    if (0.0f < ((TreasureObj*)p)->timer) {
+        ((TreasureObj*)p)->timer -= D_00349e14;
         func_00139598(p);
         return;
     }
-    if (*(s32*)(p + 440) != -1 && !*(u32*)(p + 1304)) {
-        if (!YS__ITEMPIC__CanGetImageData(*(s32*)(p + 440))) {
+    if (((TreasureObj*)p)->item_id != -1 && !((TreasureObj*)p)->image_data) {
+        if (!YS__ITEMPIC__CanGetImageData(((TreasureObj*)p)->item_id)) {
             func_00139598(p);
             return;
         }
         u8* w = p + 480;
-        *(u32*)(p + 1304) = YS__ITEMPIC__GetImageData(*(s32*)(p + 440));
+        ((TreasureObj*)p)->image_data = YS__ITEMPIC__GetImageData(((TreasureObj*)p)->item_id);
         u32 h = func_001b1e70();
-        dk__SpriteImage__create(p + 448, 11100, *(u32*)(p + 1304), 0);
+        dk__SpriteImage__create(p + 448, 11100, ((TreasureObj*)p)->image_data, 0);
         dk__Sprite__create((Sub4*)(p + 896), 11100, h, w, 6, 0);
         YI__IMAGE__SetTexBP(w, 14080);
         YI__IMAGE__SetClutBP(w, 10752);
@@ -155,9 +156,9 @@ void dk__TREASURE_BOX_INFO__update(u8* p)
             if (s->f400) func_0031a260(s, 0);
         }
     }
-    if (-20000.0f < *(f32*)(p + 436)) {
+    if (-20000.0f < ((TreasureObj*)p)->timer) {
         func_002ba2e8(10, 0);
-        *(f32*)(p + 436) = -20000.0f;
+        ((TreasureObj*)p)->timer = -20000.0f;
     }
     func_001395a8(p);
     func_00138840__43679(p);
@@ -175,7 +176,7 @@ void func_00137840(u32 a0, u32 a1) {
     ((void(*)(u32, u32, u32, u32, f32))func_001374c8)(a0, 76, a1, 0xFFFFFFFFu, f12);
     u32 v0 = func_0023aa98(s0 + 24);
     if (v0 == 1) {
-        *(u32*)(s0 + 432) = 2;
+        ((TreasureObj*)s0)->field_1b0 = 2;
     }
 }
 }  // namespace n00137840
@@ -190,12 +191,12 @@ void func_00137890(u8* p, u32 a1, u32 a2, u32 a3) {
     u8* base = D_00347d5c + 32;
     u32 r = func_0013a7e8(1);
     func_00138d60(p, 11100, r, base, 77, a1, 0);
-    *(u32*)(p + 1308) = a3;
-    *(u32*)(p + 440) = a2;
-    *(u32*)(p + 424) = 16;
-    *(u32*)(p + 432) = 2;
-    *(u32*)(p + 1304) = 0;
-    *(u32*)(p + 436) = 0;
+    ((TreasureObj*)p)->msg_id = a3;
+    ((TreasureObj*)p)->item_id = a2;
+    ((TreasureObj*)p)->field_1a8 = 16;
+    ((TreasureObj*)p)->field_1b0 = 2;
+    ((TreasureObj*)p)->image_data = 0;
+    ((TreasureObj*)p)->timer_bits = 0;
 }
 }  // namespace n00137890
 
@@ -212,11 +213,11 @@ void dk__TREASURE_EVENT_INFO__destroy(u8* p) asm("dk__TREASURE_EVENT_INFO__destr
 void dk__TREASURE_EVENT_INFO__destroy(u8* p) {
     u8* b = p + 896;
     u8* a = p + 448;
-    if (*(u32*)(p + 1304)) {
+    if (((TreasureObj*)p)->image_data) {
         if (func_00139d78(a)) func_00139510(a);
         if (func_00139d78(b)) func_00139510(b);
         (*(void (**)(VObj*))((u8*)D_00347d5c->vt + 20))(D_00347d5c);
-        YS__ITEMPIC__FreeImageData(*(u32*)(p + 1304));
+        YS__ITEMPIC__FreeImageData(((TreasureObj*)p)->image_data);
     }
     D_00347d58--;
     D_00347d60 = 0;
@@ -227,10 +228,10 @@ void dk__TREASURE_EVENT_INFO__destroy(u8* p) {
 namespace n001379e0 {
 static inline void settle(u8* m) {
     func_001396b0(m);
-    if (*(u32*)(m + 396)) {
-        *(u32*)(m + 400) = 0;
+    if (((TreasureSpriteBase*)m)->owner) {
+        ((TreasureSpriteBase*)m)->field_190 = 0;
         func_001396b0(m);
-        if (*(u32*)(m + 400)) func_0031a260(m, 0);
+        if (((TreasureSpriteBase*)m)->field_190) func_0031a260(m, 0);
     }
 }
 extern f32 D_00349e14 asm("D_00349e14");
@@ -253,30 +254,30 @@ void func_00138c10(u8*, u32) asm("func_00138c10");
 void dk__TREASURE_EVENT_INFO__update(u8* p) asm("dk__TREASURE_EVENT_INFO__update");
 void dk__TREASURE_EVENT_INFO__update(u8* p) asm("dk__TREASURE_EVENT_INFO__update");
 void dk__TREASURE_EVENT_INFO__update(u8* p) {
-    if (*(s32*)(p + 440) != -1) {
-        if (*(u32*)(p + 1304) == 0) {
-            if (YS__ITEMPIC__CanGetImageData(*(s32*)(p + 440)) == 0) {
+    if (((TreasureObj*)p)->item_id != -1) {
+        if (((TreasureObj*)p)->image_data == 0) {
+            if (YS__ITEMPIC__CanGetImageData(((TreasureObj*)p)->item_id) == 0) {
                 func_00139598(p);
                 return;
             }
             u8* m = p + 480;
-            *(u32*)(p + 1304) = YS__ITEMPIC__GetImageData(*(s32*)(p + 440));
+            ((TreasureObj*)p)->image_data = YS__ITEMPIC__GetImageData(((TreasureObj*)p)->item_id);
             u32 t = func_001b1e70();
-            dk__SpriteImage__create(p + 448, 11100, *(u32*)(p + 1304), 0);
+            dk__SpriteImage__create(p + 448, 11100, ((TreasureObj*)p)->image_data, 0);
             u8* q = p + 896;
             dk__Sprite__create(q, 11100, t, m, 2, 0);
             YI__IMAGE__SetTexBP(m, 14080);
             YI__IMAGE__SetClutBP(m, 10752);
             YI__IMAGE__InitLoadImage(m);
-            *(u8**)(q + 396) = p;
+            ((TreasureSpriteBase*)q)->owner = p;
             settle(q);
         } else {
-            f32 f = *(f32*)(p + 436);
+            f32 f = ((TreasureObj*)p)->timer;
             if (0.0f < f) {
-                *(f32*)(p + 436) = f - D_00349e14;
+                ((TreasureObj*)p)->timer = f - D_00349e14;
             } else {
                 u8* v = func_00167f18(0);
-                if (*(s32*)(p + 388) != 78 && (*(u64*)(v + 8) & 0x40c)) {
+                if (((TreasureObj*)p)->sp.field_184 != 78 && (*(u64*)(v + 8) & 0x40c)) {
                     func_002ba2e8(24, 0);
                     func_001395a8(p);
                     func_00138c10(p, 78);
@@ -312,7 +313,7 @@ void func_00137b88(u8* p) {
     y += GetParamY137(seq);
     y += GetParamEx137(seq);
     Printer137 pr;
-    func_001a98e8_137(&pr, 0, *(u32*)(p + 1308), 16, 2);
+    func_001a98e8_137(&pr, 0, ((TreasureObj*)p)->msg_id, 16, 2);
     print137(&pr, x, y, color);
 }
 }  // namespace n00137b88
@@ -322,12 +323,12 @@ namespace n00137c50 {
 void func_001391c8(void*, s32, s32) asm("func_001391c8");
 void dk__TREASURE_INFO__create(u8* p) asm("dk__TREASURE_INFO__create");
 void dk__TREASURE_INFO__create(u8* p) {
-    *(s32*)(p + 10696) = 0;
-    *(s32*)(p + 32) = 1;
-    *(s32*)(p + 48) = 0;
-    *(s32*)(p + 52) = 0;
-    *(s32*)(p + 10692) = 0;
-    *(s32*)(p + 10688) = 1;
+    ((TreasureInfoMgr*)p)->prize_tail = 0;
+    ((TreasureInfoMgr*)p)->field_20 = 1;
+    ((TreasureInfoMgr*)p)->field_30 = 0;
+    ((TreasureInfoMgr*)p)->field_34 = 0;
+    ((TreasureInfoMgr*)p)->prize_head = 0;
+    ((TreasureInfoMgr*)p)->field_29c0 = 1;
     func_001391c8(p, 11100, 0);
 }
 }  // namespace n00137c50
@@ -441,26 +442,26 @@ void u_call0_00137fb8(void) asm("_Z16u_call0_00137fb8v");
 void u_call0_00137fb8(void) {
     void** a = *(void***)(D_00347f80 + 20);
     u8* p = (*(AllocFn*)*a)(a, 18320, 0);
-    *(u32*)(p + 12) = 0;
-    *(u32**)p = D_00347d70;
-    u32* r = (u32*)(p + 48);
-    func_0031a830(p + 32);
-    u8* q = p + 64;
+    ((TreasureInfoMgr*)p)->field_c = 0;
+    ((TreasureInfoMgr*)p)->vtable = D_00347d70;
+    u32* r = (u32*)&((TreasureInfoMgr*)p)->field_30;
+    func_0031a830(&((TreasureInfoMgr*)p)->field_20);
+    u8* q = (u8*)((TreasureInfoMgr*)p)->box_infos;
     for (s32 i = 7; i != -1; i--) {
         func_0031a350(q);
         q += 1328;
     }
     r[0] = 0;
     r[1] = 0;
-    u8** r2 = (u8**)(p + 10692);
-    func_0031a830(p + 10688);
-    q = p + 10700;
+    u8** r2 = (u8**)&((TreasureInfoMgr*)p)->prize_head;
+    func_0031a830(&((TreasureInfoMgr*)p)->field_29c0);
+    q = (u8*)((TreasureInfoMgr*)p)->prizes;
     for (s32 i = 15; i != -1; i--) {
         *(u32**)q = D_00347f98;
         func_0031a838(q + 12);
         *(u32**)q = D_00347e60;
         func_00239700(q + 24);
-        *(u32*)(q + 408) = 0;
+        ((TreasurePrizeEntry*)q)->field_198 = 0;
         *(u32**)q = D_00347db0;
         q += 476;
     }
@@ -630,19 +631,19 @@ void dk__TREASURE_INFO__createEventInfo(void)
     D_00347d5c = a;
     dk__SpriteImage__create(D_00347d5c, 6000, func_0013a7d0(1), 0);
     u8* b = Alloc1382n(1312);
-    *(u8**)b = D_00347f98;
+    ((TreasureObj*)b)->sp.vtable = D_00347f98;
     func_0031a838(b + 12);
-    *(u8**)b = D_00347e60;
+    ((TreasureObj*)b)->sp.vtable = D_00347e60;
     func_00239700(b + 24);
-    *(u8**)(b + 448) = D_00347f98;
-    *(u32*)(b + 408) = 0;
-    *(u8**)b = D_00347d90;
+    ((TreasureObj*)b)->sub_image.vtable = D_00347f98;
+    ((TreasureObj*)b)->field_198 = 0;
+    ((TreasureObj*)b)->sp.vtable = D_00347d90;
     func_0031a838(b + 460);
-    *(u8**)(b + 448) = D_00347e80;
+    ((TreasureObj*)b)->sub_image.vtable = D_00347e80;
     func_002361a0(b + 480);
-    *(u8**)(b + 896) = D_00347f98;
+    ((TreasureObj*)b)->sprite2.vtable = D_00347f98;
     func_0031a838(b + 908);
-    *(u8**)(b + 896) = D_00347e60;
+    ((TreasureObj*)b)->sprite2.vtable = D_00347e60;
     func_00239700(b + 920);
     D_00347d60 = b;
     func_00137890(b, cfg[0], cfg[2], cfg[1]);

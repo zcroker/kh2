@@ -13,6 +13,7 @@
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
+#include "unit_00236180_image.hpp"
 
 // 00236180 (was gap)
 namespace n00236180 {
@@ -22,11 +23,11 @@ void func_00236180(u32 a0) asm("func_00236180");
 void func_00236180(u32 a0) {
     u32 r4 = a0, r15;
     r15 = (u32)&D_0035ead8;
-    *(u32*)(r4 + 408) = 0u;
-    *(u32*)(r4 + 56) = 0u;
-    *(volatile u32*)(r4 + 0) = r15;
-    *(u32*)(r4 + 60) = 0u;
-    *(volatile u32*)(r4 + 404) = 0u;
+    ((YiImageRaw*)r4)->gray_done = 0;
+    ((YiImageRaw*)r4)->tex_data = 0u;
+    ((volatile YiImageRaw*)r4)->vtbl = r15;
+    ((YiImageRaw*)r4)->clut_data = 0u;
+    ((volatile YiImageRaw*)r4)->field_194 = 0u;
 }
 }  // namespace n00236180
 
@@ -38,11 +39,11 @@ void func_002361a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 void func_002361a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r15;
     r15 = (u32)&D_0035ead8;
-    *(u32*)(r4 + 408) = 0u;
-    *(u32*)(r4 + 56) = 0u;
-    *(u32*)(r4 + 60) = 0u;
-    *(u32*)(r4 + 404) = 0u;
-    *(u32*)(r4 + 0) = r15;
+    ((YiImageRaw*)r4)->gray_done = 0;
+    ((YiImageRaw*)r4)->tex_data = 0u;
+    ((YiImageRaw*)r4)->clut_data = 0u;
+    ((YiImageRaw*)r4)->field_194 = 0u;
+    ((YiImageRaw*)r4)->vtbl = r15;
 }
 }  // namespace n002361a0
 
@@ -52,7 +53,7 @@ extern u32 D_0035ead8 asm("D_0035ead8");
 // YI::IMAGE::~IMAGE (D2 copy)
 void func_002361c0(u32 a0) asm("func_002361c0");
 void func_002361c0(u32 a0) {
-    *(u32*)((u32)a0 + (0)) = (u32)&D_0035ead8;
+    ((YiImageRaw*)a0)->vtbl = (u32)&D_0035ead8;
 }
 }  // namespace n002361c0
 
@@ -70,7 +71,7 @@ void func_002361d0(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    *(u32*)((u32)a0 + (0)) = (u32)&D_0035ead8;
+    ((YiImageRaw*)a0)->vtbl = (u32)&D_0035ead8;
 }
 }  // namespace n002361d0
 
@@ -83,7 +84,7 @@ u32 YI__IMAGE__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 u32 YI__IMAGE__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_0035ead8;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((YiImageRaw*)r4)->vtbl = r15;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n002361e0
@@ -173,7 +174,7 @@ u32 YI__IMAGE__SetTexBP(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YI__IMAGE__SetT
 
 u32 YI__IMAGE__SetTexBP(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_set4_then_call
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
-    *(u32*)((u32)r4 + (s32)(4)) = r5;
+    ((YiImageRaw*)r4)->tex_bp = r5;
     return func_00236560();
 }
 }  // namespace n00236410
@@ -185,7 +186,7 @@ u32 func_00236560() asm("_Z13func_00236560v");
 u32 YI__IMAGE__SetClutBP(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YI__IMAGE__SetClutBPjjjj");
 u32 YI__IMAGE__SetClutBP(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_set32_then_call
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
-    *(u32*)((u32)r4 + (s32)(32)) = r5;
+    ((YiImageRaw*)r4)->clut_bp = r5;
     return func_00236560();
 }
 }  // namespace n00236428
@@ -197,8 +198,8 @@ u32 func_00236560(u32, u32, u32, u32) asm("_Z13func_00236560jjjj");
 u32 func_00236440(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00236440jjjj");
 u32 func_00236440(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
-    *(u32*)((u32)r4 + (s32)(4)) = r5;
-    *(u32*)((u32)r4 + (s32)(32)) = r6;
+    ((YiImageRaw*)r4)->tex_bp = r5;
+    ((YiImageRaw*)r4)->clut_bp = r6;
     return ((u32(*)(u32))func_00236560)(r4);
 }
 }  // namespace n00236440
@@ -208,7 +209,7 @@ namespace n00236460 {
 void u_tail0_00236560(u8* p) asm("_Z16u_tail0_00236560v");
 void func_00236460(u8* p, s32 v) asm("func_00236460");
 void func_00236460(u8* p, s32 v) {
-    *(s32*)(p + 28) = v;
+    ((YiImageRaw*)p)->tex_psm = v;
     u_tail0_00236560(p);
 }
 }  // namespace n00236460
@@ -220,7 +221,7 @@ u32 func_00236560() asm("_Z13func_00236560v");
 u32 func_00236478(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00236478jjjj");
 u32 func_00236478(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
-    *(u32*)((u32)r4 + (s32)(48)) = r5;
+    ((YiImageRaw*)r4)->u30.w.clut_psm = r5;
     return func_00236560();
 }
 }  // namespace n00236478
@@ -238,14 +239,14 @@ u32 YI__IMAGE__GetTexSize(void* a0) {
     s32 i;
     DivEntry* p;
 
-    key = *(s32*)((u8*)a0 + 0x1c);
+    key = ((YiImageRaw*)a0)->tex_psm;
     i = 0;
     p = &D_0035ea48[0];
 
     while (i < 14) {
         if (p->key == key) {
-            s32 t6 = *(s32*)((u8*)a0 + 0xc);
-            s32 t7 = *(s32*)((u8*)a0 + 0x8);
+            s32 t6 = ((YiImageRaw*)a0)->tex_h;
+            s32 t7 = ((YiImageRaw*)a0)->tex_w;
             s32 d = p->div;
             s32 n = t7 * t6;
             if (n < 0) {
@@ -271,14 +272,14 @@ u32 YI__IMAGE__GetClutSize(void* a0) {
     s32 i;
     DivEntry* p;
 
-    key = *(s32*)((u8*)a0 + 0x30);
+    key = (s32)((YiImageRaw*)a0)->u30.w.clut_psm;
     i = 0;
     p = &D_0035ea48[0];
 
     while (i < 14) {
         if (p->key == key) {
-            s32 t6 = *(s32*)((u8*)a0 + 0x28);
-            s32 t7 = *(s32*)((u8*)a0 + 0x24);
+            s32 t6 = ((YiImageRaw*)a0)->clut_h;
+            s32 t7 = ((YiImageRaw*)a0)->clut_w;
             s32 d = p->div;
             s32 n = t7 * t6;
             if (n < 0) {
@@ -388,8 +389,9 @@ void sceGsExecLoadImage(u8*, u32) asm("sceGsExecLoadImage");
 /*TARGET 002367c8*/
 void YI__IMAGE__InitLoadImage(u8* p) asm("YI__IMAGE__InitLoadImage");
 void YI__IMAGE__InitLoadImage(u8* p) {  // obj_dispatch_bitfield64
-    if (((s32)(*(s64*)(p + 48) >> 32) & 1) == 0) sceGsExecLoadImage(p + 64, *(u32*)(p + 56));
-    if (((*(u64*)(p + 48) >> 33) & 1) == 0) sceGsExecLoadImage(p + 160, *(u32*)(p + 60));
+    YiImageRaw* o = (YiImageRaw*)p;
+    if (((s32)((s64)o->u30.q >> 32) & 1) == 0) sceGsExecLoadImage(o->tex_xfer, o->tex_data);
+    if (((o->u30.q >> 33) & 1) == 0) sceGsExecLoadImage(o->clut_xfer, o->clut_data);
 }
 }  // namespace n002367c8
 
@@ -401,21 +403,21 @@ void func_00236830(void* a0) {
     u64 t6;
     s32 t7;
 
-    if (*(u8*)((u8*)a0 + 0x190) != 0) {
+    if (((YiImageRaw*)a0)->field_190 != 0) {
         func_00236d98(a0);
         return;
     }
 
-    t6 = *(u64*)((u8*)a0 + 0x30);
+    t6 = ((YiImageRaw*)a0)->u30.q;
     t7 = ((s32)(t6 >> 32)) & 1;
     if (t7 != 0) {
-        sceGsExecLoadImage((u8*)a0 + 0x40, *(u32*)((u8*)a0 + 0x38));
-        t6 = *(u64*)((u8*)a0 + 0x30);
+        sceGsExecLoadImage(((YiImageRaw*)a0)->tex_xfer, ((YiImageRaw*)a0)->tex_data);
+        t6 = ((YiImageRaw*)a0)->u30.q;
     }
 
     t7 = ((s32)(t6 >> 33)) & 1;
     if (t7 != 0) {
-        sceGsExecLoadImage((u8*)a0 + 0xa0, *(u32*)((u8*)a0 + 0x3c));
+        sceGsExecLoadImage(((YiImageRaw*)a0)->clut_xfer, ((YiImageRaw*)a0)->clut_data);
     }
 }
 }  // namespace n00236830
@@ -430,8 +432,9 @@ void func_002368b0(u8* p) asm("func_002368b0");
 // 002289c0: moved to src/anon/unit_00228618.cpp (linked unit)
 
 void func_002368b0(u8* p) {
-    sceGsExecLoadImage(p + 64, *(void**)(p + 56));
-    sceGsExecLoadImage(p + 160, *(void**)(p + 60));
+    YiImageRaw* o = (YiImageRaw*)p;
+    sceGsExecLoadImage(o->tex_xfer, (void*)o->tex_data);
+    sceGsExecLoadImage(o->clut_xfer, (void*)o->clut_data);
 }
 }  // namespace n002368b0
 
@@ -445,14 +448,14 @@ void YI__IMAGE__ClutGray(u8* p, f32 x) asm("YI__IMAGE__ClutGray");
 // 0022afa0: moved to src/sasa/musical_input.cpp (linked unit)
 
 void YI__IMAGE__ClutGray(u8* p, f32 x) {
-    if (**(s8**)(p + 408) == 0 && *(u32*)(p + 48) == 0) {
-        s32 n = *(s32*)(p + 36) * *(s32*)(p + 40);
-        s32* a = *(s32**)(p + 60);
+    if (*((YiImageRaw*)p)->gray_done == 0 && ((YiImageRaw*)p)->u30.w.clut_psm == 0) {
+        s32 n = ((YiImageRaw*)p)->clut_w * ((YiImageRaw*)p)->clut_h;
+        s32* a = (s32*)((YiImageRaw*)p)->clut_data;
         for (; n > 0; n--) {
             *a = func_001319d8(*a, x);
             a++;
         }
-        **(s8**)(p + 408) = 1;
+        *((YiImageRaw*)p)->gray_done = 1;
     }
 }
 }  // namespace n002368e8
@@ -464,12 +467,12 @@ void func_00236978(u32 a0) asm("func_00236978");
 void func_00236978(u32 a0) {
     u32 r4 = a0, r15;
     r15 = (u32)&D_0035eac8;
-    *(u32*)(r4 + 20) = 0u;
-    *(u32*)(r4 + 4) = 0u;
-    *(volatile u32*)(r4 + 0) = r15;
-    *(u32*)(r4 + 8) = 0u;
-    *(volatile u32*)(r4 + 12) = 0u;
-    *(volatile u32*)(r4 + 16) = 0u;
+    ((YiImageFreezeRaw*)r4)->images = 0u;
+    ((YiImageFreezeRaw*)r4)->field_4 = 0u;
+    ((volatile YiImageFreezeRaw*)r4)->vtbl = r15;
+    ((YiImageFreezeRaw*)r4)->field_8 = 0u;
+    ((volatile YiImageFreezeRaw*)r4)->field_c = 0u;
+    ((volatile YiImageFreezeRaw*)r4)->image_count = 0;
 }
 }  // namespace n00236978
 
@@ -481,12 +484,12 @@ void YI__IMAGE_FREEZE__IMAGE_FREEZE(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // obj_ctor_36eac8
     u32 r4 = a0, r15;
     r15 = (u32)&D_0035eac8;
-    *(u32*)(r4 + 20) = 0u;
-    *(u32*)(r4 + 4) = 0u;
-    *(u32*)(r4 + 8) = 0u;
-    *(u32*)(r4 + 12) = 0u;
-    *(u32*)(r4 + 16) = 0u;
-    *(u32*)(r4 + 0) = r15;
+    ((YiImageFreezeRaw*)r4)->images = 0u;
+    ((YiImageFreezeRaw*)r4)->field_4 = 0u;
+    ((YiImageFreezeRaw*)r4)->field_8 = 0u;
+    ((YiImageFreezeRaw*)r4)->field_c = 0u;
+    ((YiImageFreezeRaw*)r4)->image_count = 0;
+    ((YiImageFreezeRaw*)r4)->vtbl = r15;
 }
 }  // namespace n002369a0
 
@@ -503,7 +506,7 @@ u32 YI__IMAGE_FREEZE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YI__IMA
 u32 YI__IMAGE_FREEZE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_0035eac8;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((YiImageFreezeRaw*)r4)->vtbl = r15;
     u32 (*fp_call4_00236c38)(u32, u32, u32, u32) = func_00236c38;
     r2 = fp_call4_00236c38(r4, r5, r6, r7);
     return r2;
@@ -519,7 +522,7 @@ u32 YI__IMAGE_FREEZE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YI__IMAGE_FR
 u32 YI__IMAGE_FREEZE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eac8_then_call
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_0035eac8;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((YiImageFreezeRaw*)r4)->vtbl = r15;
     u32 (*fp_call4_00236c38)(u32, u32, u32, u32) = func_00236c38;
     r2 = fp_call4_00236c38(r4, r5, r6, r7);
     return r2;
@@ -609,9 +612,9 @@ void YI__IMAGE__ClutGray(u8*, f32) asm("YI__IMAGE__ClutGray");
 void func_00236bb8(u8* p, f32 f) asm("func_00236bb8");
 void func_00236bb8(u8* p, f32 f) {
     s32 i;
-    for (i = 0; i < *(s32*)(p + 16); i++) {
-        YI__IMAGE__ClutGray(*(u8**)(p + 20) + i * 416, f);
-        YI__IMAGE__InitLoadImage(*(u8**)(p + 20) + i * 416);  // obj_dispatch_bitfield64
+    for (i = 0; i < ((YiImageFreezeRaw*)p)->image_count; i++) {
+        YI__IMAGE__ClutGray((u8*)((YiImageRaw*)((YiImageFreezeRaw*)p)->images + i), f);
+        YI__IMAGE__InitLoadImage((u8*)((YiImageRaw*)((YiImageFreezeRaw*)p)->images + i));  // obj_dispatch_bitfield64
     }
 }
 }  // namespace n00236bb8
@@ -624,7 +627,7 @@ void func_00236c38(void* a0) {
     u8* base;
     u8* end;
 
-    base = (u8*)*(u32*)((u8*)a0 + 0x14);
+    base = (u8*)((YiImageFreezeRaw*)a0)->images;
     if (base == 0) {
         return;
     }
@@ -636,11 +639,11 @@ void func_00236c38(void* a0) {
         }
         end -= 0x1a0;
         ((void(**)(void*))(*(u32*)end))[0]((void*)end);
-        base = (u8*)*(u32*)((u8*)a0 + 0x14);
+        base = (u8*)((YiImageFreezeRaw*)a0)->images;
     }
 
     func_00106450((void*)(base - 0x10));
-    *(u32*)((u8*)a0 + 0x14) = 0;
+    ((YiImageFreezeRaw*)a0)->images = 0;
 }
 }  // namespace n00236c38
 
@@ -652,7 +655,7 @@ u32 func_00236ca8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)((s32)0u + (416));
     r5 = (u32)(r5 * r15);
-    r2 = *(u32*)((u32)r4 + (s32)(20));
+    r2 = ((YiImageFreezeRaw*)r4)->images;
     r2 = (u32)(r2 + r5);
     return r2;
 }
@@ -668,9 +671,9 @@ u32 func_00236cc0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00236cc0jjjj");
 
 u32 func_00236cc0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
-    r14 = *(u32*)((u32)r4 + (s32)(12));
+    r14 = ((YiImageFreezeRaw*)r4)->field_c;
     r5 = (u32)(r5 << 3);
-    r2 = *(u32*)((u32)r4 + (s32)(8));
+    r2 = ((YiImageFreezeRaw*)r4)->field_8;
     r5 = (u32)(r5 + r14);
     r15 = *(u32*)((u32)r5 + (s32)(0));
     r2 = (u32)(r2 + r15);
