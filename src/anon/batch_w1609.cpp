@@ -30,9 +30,9 @@ void func_00287d20(s32);
 s32 func_00287d30(void);
 void Tz__CmSLBase__SetupWarningConfirm(s32);
 void func_002b4ee0(void);
-s32 func_002b4fb8(void);
+s32 Tz__CmSLBase__isExistWarningWin(void);
 s32 func_002b4ff8(void);
-void func_002b5108(s32, s32);
+void Tz__CmSLBase__SetWarningMess(s32, s32);
 void Tz__CmSLBase__UpdateListMess(s32);
 void Tz__CmLoad__CtrlDataLoad(void);  // 0x0025ebb0: definition moved into src/anon/unit_0025da20.cpp
 struct AllocVt259 { void* (*alloc)(void* self, u32 size, void* ra); };

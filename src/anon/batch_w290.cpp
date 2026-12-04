@@ -44,12 +44,12 @@ static inline W290V Lerp(const W290V& a, const W290V& b, f32 t) {
 struct W290Fx { W290V pos; u8 p16[5]; s8 f21; u8 p22[26]; W290V v48; u8 p64[16]; u8 cnt; u8 idx; };
 extern "C" {
 void* func_001050d8(u32);
-void func_002cb5d8(void*, f32);
+void Ti__Path__ctor(void*, f32);
 s32 func_0018ac80(void*, s32);
-void func_002cb828(void*, f32*);  // ring_advance_index
+void Ti__Path__calc_curve_speed(void*, f32*);  // ring_advance_index
 void func_002cc7d0(void*);
 void func_002ce870(void*, void*);
-void func_002ce598(void*, void*);
+void Ti__Path__calc_current_condition(void*, void*);
 struct W290Ent { f32 a; f32 b; f32 c; };
 struct W290Dat { u16 h0; u16 n; u8 b4; u8 p5[3]; W290Ent e[1]; };
 struct W290Cd {  u8 p0[12]; u32 n; u8 b16; u8 p17[15]; f32 f32_; u8 p36[92]; u32 buf; u8 p132; u8 b133; u8 b134; u8 p135[9]; W290Dat* dat; };
@@ -115,6 +115,6 @@ extern W290V D_01d49590[];
 extern W290M D_01d49610;
 extern W290V D_00352a60;
 s32 func_001c4160(W290Fx*);  // get_global_byte_35d60c
-void func_001c4188(W290Fx*, f32);
+void YS__DEADREQUEST__Add(W290Fx*, f32);
 void YS__CROWD_M_EX660__ActionIdle(W290Fx* o);  // 0x001c4e30: definition moved into src/anon/unit_001c4dc8.cpp
 }

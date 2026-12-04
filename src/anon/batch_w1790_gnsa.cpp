@@ -47,9 +47,9 @@ extern s32 D_0034805c;
 void func_00148a68(W1790Mgr*, W1790Node*);
 void dk__OctDrawFile__drawModelBase(W1790Mgr*, W1790Node*);
 
-void func_002abba8(void);  // 0x002abba8: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmNewInfo__CheckSynthesis(void);  // 0x002abba8: definition moved into src/anon/unit_002a99c8.cpp
 
-void func_002be630(void);  // 0x002be630: definition moved into src/anon/unit_002be020.cpp
+void worldmap__Libretto__gotoHb(void);  // 0x002be630: definition moved into src/anon/unit_002be020.cpp
 
 void dk__COMMAND_ONE__draw(W1790Obj* o);  // 0x0013aba8: definition moved into src/anon/unit_0013a8b8.cpp
 

@@ -523,7 +523,7 @@ extern char D_01dadbb0[] asm("D_01dadbb0");
 extern char D_003712d8[] asm("D_003712d8");
 extern char D_003712e8[] asm("D_003712e8");
 u32 func_00232348(char*) asm("func_00232348");
-void func_002fee78(char*, char*, u32) asm("func_002fee78");
+void sprintf(char*, char*, u32) asm("sprintf");
 void func_002feee8(char*, char*) asm("func_002feee8");
 void strlen(char*) asm("strlen");
 /*TARGET 00232498*/
@@ -533,7 +533,7 @@ char* sa__EVENT__getAudioFileName(char* name) asm("sa__EVENT__getAudioFileName")
 char* sa__EVENT__getAudioFileName(char* name) {
     D_01dadbb0[0] = 0;
     u32 v = func_00232348(name);
-    func_002fee78(D_01dadbb0, D_003712d8, v);
+    sprintf(D_01dadbb0, D_003712d8, v);
     func_002feee8(D_01dadbb0, name);
     func_002feee8(D_01dadbb0, D_003712e8);
     strlen(D_01dadbb0);  // strlen
@@ -595,7 +595,7 @@ extern u8 D_0035e359 asm("D_0035e359");
 extern char D_00371300[] asm("D_00371300");
 extern char D_00371320[] asm("D_00371320");
 u32 func_00232348(void) asm("func_00232348");
-void func_002fee78(char*, const char*, ...) asm("func_002fee78");
+void sprintf(char*, const char*, ...) asm("sprintf");
 s32 strncmp(const char*, const char*, s32) asm("strncmp");
 void SOUND__voicePlay(u32, u32, s32, s32) asm("SOUND__voicePlay");
 /*TARGET 002325f0*/
@@ -606,12 +606,12 @@ s32 func_002325f0(u8* o) {
     char buf[64];
     s32 r = 0;
     if (D_0035e359 == 1) {
-    func_002fee78(buf, D_00371300, func_00232348());
+    sprintf(buf, D_00371300, func_00232348());
     if (!strncmp((char*)(o + 48), buf, 24)) {
         r = 1;
         SOUND__voicePlay(*(u32*)(o + 20), *(u32*)(o + 28), 16383, 0);
     }
-    func_002fee78(buf, D_00371320, func_00232348());
+    sprintf(buf, D_00371320, func_00232348());
     if (!strncmp((char*)(o + 48), buf, 24)) {
         r = 1;
         SOUND__voicePlay(*(u32*)(o + 20), *(u32*)(o + 28), 16383, 127);
@@ -796,7 +796,7 @@ void func_002278e0(void*) asm("func_002278e0");
 void* sa__EVENT__get_free_read_wk(void) asm("sa__EVENT__get_free_read_wk");
 void SOUND__setSeEventBank(s32, s32, s32, s32) asm("SOUND__setSeEventBank");
 void sound_wait_transfer(void*) asm("sound_wait_transfer");
-s32 func_002fee78(char*, const char*, ...) asm("func_002fee78");
+s32 sprintf(char*, const char*, ...) asm("sprintf");
 void strlen(char*) asm("strlen");
 extern s32 D_0035e35c asm("D_0035e35c");
 extern char D_00371340[] asm("D_00371340");
@@ -819,8 +819,8 @@ void sa__EVENT__read_se_data(W2045_Arg* p, void* q) {
     if (p->a) {
         e1 = (W2045_Ent*)sa__EVENT__get_free_read_wk();
         e1->type = 4;
-        func_002fee78(e1->name, D_00371340, p->a);
-        func_002fee78(buf, D_00371350, e1->name);
+        sprintf(e1->name, D_00371340, p->a);
+        sprintf(buf, D_00371350, e1->name);
         strlen(buf);
         r1 = func_001688c8(buf);
         e1->h = func_00227870(buf, e1, 0);
@@ -828,8 +828,8 @@ void sa__EVENT__read_se_data(W2045_Arg* p, void* q) {
         if (p->b) {
             e2 = (W2045_Ent*)sa__EVENT__get_free_read_wk();
             e1->type = 5;
-            func_002fee78(e2->name, D_00371358, p->b);
-            func_002fee78(buf2, D_00371350, e2->name);
+            sprintf(e2->name, D_00371358, p->b);
+            sprintf(buf2, D_00371350, e2->name);
             strlen(buf2);
             r2 = func_001688c8(buf2);
             e2->h = func_00227870(buf2, e2, 0);

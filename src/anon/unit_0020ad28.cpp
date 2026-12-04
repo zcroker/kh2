@@ -88,8 +88,8 @@ void sceVu0CopyVector(f32*, u8*) asm("sceVu0CopyVector");
 void sceVu0ApplyMatrix(f32*, u8*, f32*) asm("sceVu0ApplyMatrix");
 void sceVu0MulMatrix(f32 (*)[4], u8*, f32 (*)[4]) asm("sceVu0MulMatrix");
 /*TARGET 0020aec8*/
-f32 func_0020aec8(u32 a0, f32 (*m)[4], u8* a2, u32 a3, u8* s) asm("func_0020aec8");
-f32 func_0020aec8(u32 a0, f32 (*m)[4], u8* a2, u32 a3, u8* s)
+f32 megabirth_filter_set_matrix(u32 a0, f32 (*m)[4], u8* a2, u32 a3, u8* s) asm("megabirth_filter_set_matrix");
+f32 megabirth_filter_set_matrix(u32 a0, f32 (*m)[4], u8* a2, u32 a3, u8* s)
 {
     sceVu0UnitMatrix(m);  // vu_store_w_splat
     m[0][0] = *(f32*)(s + 56) * D_00354be0[0];
@@ -122,7 +122,7 @@ extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 s32 func_0021d048(u8*, W2418Pk*, s32) asm("func_0021d048");
 s32 func_0020a060(W2418Q*, W2418A1*) asm("func_0020a060");
 void func_0020aec0(void*, W2418A1*, W2418Q*) asm("func_0020aec0");
-f32 func_0020aec8(void*, f32 (*)[4], W2418A1*, W2418Q*, W2418It*) asm("func_0020aec8");
+f32 megabirth_filter_set_matrix(void*, f32 (*)[4], W2418A1*, W2418Q*, W2418It*) asm("megabirth_filter_set_matrix");
 /*TARGET 0020aff8*/
 void pppRyjDrawMegaBirth(u8* a0, W2418A1* a1, W2418A2* a2) asm("pppRyjDrawMegaBirth");
 void pppRyjDrawMegaBirth(u8* a0, W2418A1* a1, W2418A2* a2) {
@@ -156,7 +156,7 @@ void pppRyjDrawMegaBirth(u8* a0, W2418A1* a1, W2418A2* a2) {
             ca = col[11];
             for (i = 0; i < n; i++) {
                 if (it->f26 != 0 && !(it->f58 & 0x100)) {
-                    f32 d = func_0020aec8(bufA, m, a1, q, it);
+                    f32 d = megabirth_filter_set_matrix(bufA, m, a1, q, it);
                     f32 nr = a1->f94;
                     f32 w = a1->f98;
                     s32 r, g, b, al;

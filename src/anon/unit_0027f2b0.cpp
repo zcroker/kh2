@@ -149,10 +149,10 @@ extern s8 D_0035f268 asm("D_0035f268");
 extern Sys* D_00347f80 asm("D_00347f80");
 extern u8 D_00347e60[] asm("D_00347e60");
 void func_002804f0(void) asm("func_002804f0");
-void func_0031abd8(u8*) asm("func_0031abd8");
+void dk__Sprite__dtor(u8*) asm("dk__Sprite__dtor");
 void func_0031acc0(u8*) asm("func_0031acc0");
 void func_00239870(u8*) asm("func_00239870");
-void func_0031a840(u8*) asm("func_0031a840");
+void dk__Obj2D__dtor_base(u8*) asm("dk__Obj2D__dtor_base");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 void func_00106420(void*) asm("func_00106420");
 void func_00288b00(void*) asm("func_00288b00");
@@ -164,11 +164,11 @@ void func_0027f110(void) {
     u8* p = D_0035f264;
     if (p) {
         u8* b = p + 24;
-        func_0031abd8(p + 896);
+        dk__Sprite__dtor(p + 896);
         func_0031acc0(p + 460);
         *(u8**)b = D_00347e60;
         func_00239870(p + 48);
-        func_0031a840(b);
+        dk__Obj2D__dtor_base(b);
         YI__IMAGE_FREEZE__dtor(p);
         func_00106420(p);
         D_0035f264 = 0;
@@ -841,14 +841,14 @@ void func_002803e0(void) {
 
 // 00280420 (was src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n00280420 {
-u32 func_002fee78(u32, u32, u32, u32) asm("_Z13func_002fee78jjjj");
+u32 sprintf(u32, u32, u32, u32) asm("_Z7sprintfjjjj");
 extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00360000 asm("D_00360000");
 extern u8 D_003740c8 asm("D_003740c8");
 /*TARGET 00280420*/
 u32 func_00280420(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00280420jjjj");
 u32 func_00280420(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002fee78(a0, (u32)&D_003740c8, ((u32)(*(u32*)((u32)((u32)&D_00340000) - 13580u))), ((u32)(*(s8*)((u32)(((u32)(((u32)(*(u32*)((u32)((u32)&D_00360000) - 3488u)))) + (u32)(a1))) + 8u))));
+    return sprintf(a0, (u32)&D_003740c8, ((u32)(*(u32*)((u32)((u32)&D_00340000) - 13580u))), ((u32)(*(s8*)((u32)(((u32)(((u32)(*(u32*)((u32)((u32)&D_00360000) - 3488u)))) + (u32)(a1))) + 8u))));
 }
 }  // namespace n00280420
 

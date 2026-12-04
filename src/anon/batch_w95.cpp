@@ -246,7 +246,7 @@ extern SaveMid D_0034f250;
 extern SaveMid D_01d5b1a4;
 extern SaveMid D_0034fa78;
 void YS__RECOV__Exec(u32);
-void func_001ba138(void);  // to_2fd310_block
+void YS__WORLDWORK__Clear(void);  // to_2fd310_block
 void func_00242908(void);
 void YS__FieldInit(void);
 // Restore the saved copies of the game-state blocks.

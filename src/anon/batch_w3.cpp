@@ -119,7 +119,7 @@ f32 func_002229d8(void* v);  // 0x002229d8: definition moved into src/anon/unit_
 
 extern u8 D_0035dadc;
 extern u32 D_0035dae0;
-void func_00224950(u32 a);  // 0x00224950: definition moved into src/anon/unit_00224780.cpp
+void musical_combo_pending_set(u32 a);  // 0x00224950: definition moved into src/anon/unit_00224780.cpp
 
 // Writes the current id (0 when unset, -1) and returns whether it was set.
 extern s32 D_0035eb4c;
@@ -146,11 +146,11 @@ void Tz__JmNewInfo__SetPuzzlePieceFlg(u8);
 void func_002b3420();  // 0x002b3420: definition moved into src/anon/unit_002b2a18.cpp
 
 u32 func_002c6218();
-void func_002c6280(u32, u32);
+void worldmap__CameraManager__remove(u32, u32);
 void func_002c0700();  // 0x002c0700: definition moved into src/anon/unit_002bebd0.cpp
 
-void func_002eac70(f32, f32, f32, f32);
-void func_002e7b88(f32* v);  // 0x002e7b88: definition moved into src/anon/unit_002e7b10.cpp
+void Ts__ACTION_DICE__SetSpec(f32, f32, f32, f32);
+void Ts__trap_dice_set_spec(f32* v);  // 0x002e7b88: definition moved into src/anon/unit_002e7b10.cpp
 
 void func_002e9a00(s32, s32);
 void Ts__trap_target_searcher_init(BD_VALUE* bd);  // 0x002e7be0: definition moved into src/anon/unit_002e7b10.cpp

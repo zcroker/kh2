@@ -165,10 +165,10 @@ extern u8* D_0035f5bc;
 extern s8 D_0035f5c4;
 extern u8 D_00347e60[];
 void func_00106420(void*);
-void func_0031abd8(u8*);
+void dk__Sprite__dtor(u8*);
 void func_0031acc0(u8*);
 void func_00239870(u8*);
-void func_0031a840(u8*);
+void dk__Obj2D__dtor_base(u8*);
 void Tz__JmDic__Exit(void);  // 0x0029a8e0: definition moved into src/anon/unit_00299920.cpp
 
 void Ti__MGObj__set_matrix_2(LO269*, const LM269*);
@@ -182,10 +182,10 @@ NM269 func_002e71a0(s32, u8, s32);
 void wt269(NO269* a0, u32, u32, u32) asm("_Z26Ti__MG_ALEscape__post_execjjjj");
 void wt269(NO269* a0, u32, u32, u32);  // 0x002e1288: definition moved into src/anon/unit_002de3c8.cpp
 
-s32 func_003050b8(u8*, s32, SS269*);
+s32 _fstat_r(u8*, s32, SS269*);
 void* mal269(u8*, u32) asm("_Z9_malloc_rjjjj");
 s32 isatty269(s32) asm("_Z11glue_isattyxxxx");
-void func_00302dd0(void);
-s32 func_00304ec8(void*, s32, s32);
-void func_00303808(SF269* fp);  // 0x00303808: definition moved into src/newlib/libc/makebuf.c
+void _cleanup_r(void);
+s32 __sseek(void*, s32, s32);
+void __smakebuf(SF269* fp);  // 0x00303808: definition moved into src/newlib/libc/makebuf.c
 }

@@ -19,7 +19,7 @@ extern u32 D_003617fc;
 extern char D_0034a568[], D_00347e60[], D_00347f98[];
 extern Hold* D_00347f80;
 void func_00239870(void*);
-void func_0031a840(void*);
+void dk__Obj2D__dtor_base(void*);
 s32 func_001805a8(u8*, s32);
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
@@ -32,13 +32,13 @@ void func_002b740c(u32, u32, u32, u32);
 
 void func_002bd8f8(u32* p, u32 a1);  // 0x002bd8f8: definition moved into src/anon/unit_002bc978.cpp
 
-void func_0031c2c8(u32* p);  // 0x0031c2c8: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__INFORMATION_WINDOW__dtor_delete(u32* p);  // 0x0031c2c8: definition moved into src/anon/unit_0031b9e0.cpp
 
 // 001843d8: moved to src/anon/unit_00183088.cpp
 
 void Selector_CreateHelpGra(u8* t, u32 a1, u32 a2, u32 a3) asm("_ZN2Tz8Selector13CreateHelpGraEz");
 // 00290668: moved to src/anon/unit_0028f1e0.cpp
 
-s32 func_002bb8b0(u8* p);  // 0x002bb8b0: definition moved into src/anon/unit_002bb8b0.cpp
+s32 SE3D__checkVolume(u8* p);  // 0x002bb8b0: definition moved into src/anon/unit_002bb8b0.cpp
 }
 }

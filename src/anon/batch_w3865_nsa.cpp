@@ -3,7 +3,7 @@
 extern "C" {
 typedef struct V2cdfb0 { f32 x, y, z, w; } __attribute__((aligned(16))) V2cdfb0;
 typedef struct Path2cdfb0 { u8 pad0[8]; s32 count; u8 pad1[4]; u8 loop; u8 pad1b[7]; f32 pos; u8 pad2[132 - 28]; u8 forward; } Path2cdfb0;
-V2cdfb0* func_002cb890(Path2cdfb0*, s32);
+V2cdfb0* Ti__Path__calc_curve_pos(Path2cdfb0*, s32);
 f32 func_002cdb60(Path2cdfb0*, f32*, V2cdfb0*, V2cdfb0*, V2cdfb0*, f32, f32);
 f32 func_002cdcd8(Path2cdfb0*, s32*, f32*, V2cdfb0*, f32);
 /* Nearest point on a looping path: like func_002cdcd8 but indices wrap. Searches the

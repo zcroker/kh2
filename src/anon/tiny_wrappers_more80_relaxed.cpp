@@ -18,7 +18,7 @@ u32 func_00226ea0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00226ea0: definition mo
 
 u32 func_00258b00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00258b00: definition moved into src/anon/unit_002588e8.cpp
 
-u32 func_002c0448(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c0448: definition moved into src/anon/unit_002bebd0.cpp
+u32 worldmap__LockOnCamera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c0448: definition moved into src/anon/unit_002bebd0.cpp
 
-u32 func_002cb0c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x2cb0c0: moved to src/anon/unit_002cac58.cpp
+u32 worldmap__CloseUpCamera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x2cb0c0: moved to src/anon/unit_002cac58.cpp
 

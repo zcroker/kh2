@@ -6,7 +6,7 @@ T6b8* func_00102c80(void);
 T6b8* func_00104190(void);
 s32 GAME_MODE__getExecMode(T6b8**);
 O6b8* func_00102788(s32, s32, s32, void*);
-void func_001e0670(void);
+void ryj__SHAKE__Exec(void);
 extern char D_001e0690[];
 // 001e06b8: moved to src/anon/unit_001e0398.cpp
 s32 func_00287bc0(void);

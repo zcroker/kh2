@@ -132,8 +132,8 @@ extern u8 D_01e2bdc0[] asm("D_01e2bdc0");
 extern PU82 D_00361db8 asm("D_00361db8");
 static inline void QCopy82(void* d, const void* s) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory"); }
 void worldmap__Camera__initialize(u8*) asm("worldmap__Camera__initialize");
-void func_002c66b8(u8* a0, u32 a1, u32 a2) asm("func_002c66b8");
-void func_002c66b8(u8* a0, u32 a1, u32 a2)
+void worldmap__ObjCamera__ctor(u8* a0, u32 a1, u32 a2) asm("worldmap__ObjCamera__ctor");
+void worldmap__ObjCamera__ctor(u8* a0, u32 a1, u32 a2)
 {
     *(u32*)(a0 + 84) = 0;
     *(u32*)a0 = (u32)D_00361da8;
@@ -313,7 +313,7 @@ s32 worldmap__ObjCamera__update(W1636Cam* pp)
 namespace n002c6c60 {
 u32 func_001050d8(...) asm("func_001050d8");
 u32 func_002c6218() asm("func_002c6218");
-u32 func_002c6228(...) asm("func_002c6228");
+u32 worldmap__CameraManager__append(...) asm("worldmap__CameraManager__append");
 void func_002c6780(u32, u32, u32) asm("func_002c6780");
 void func_002c6c60(u32 a0, u32 a1) asm("func_002c6c60");
 void func_002c6c60(u32 a0, u32 a1) {
@@ -324,7 +324,7 @@ void func_002c6c60(u32 a0, u32 a1) {
     func_002c6780(s0, s1, s2);
 
     u32 v0 = func_002c6218();
-    func_002c6228(v0, 0, s0);
+    worldmap__CameraManager__append(v0, 0, s0);
 }
 }
 

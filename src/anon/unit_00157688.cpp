@@ -243,7 +243,7 @@ namespace g7 {
 struct Cfg { u8 pad[384]; u32 f384, f388; };
 struct Wk { u8 pad[1164]; Cfg* cfg; };
 s32 YS__SHEET__is_mpdrive(Cfg*) asm("_Z21YS__SHEET__is_mpdrivejjjj");
-f32 func_001a1e00(Cfg*) asm("func_001a1e00");
+f32 YS__SHEET__mpdrive_ratio(Cfg*) asm("YS__SHEET__mpdrive_ratio");
 s32 func_00158250(u8*) asm("func_00158250");
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8*) asm("dk__GAUGE_PLAYER__getDriveLoopSqNum");
 void func_00138c10(u8*, s32) asm("func_00138c10");
@@ -285,7 +285,7 @@ void dk__GAUGE_PLAYER__updateMP(u8* o) {
             *(u32*)(s + 392) = 111;
             func_00156540(o);
         } else if (dk__GAUGE_PLAYER__getDriveLoopSqNum(o) == 26) func_001395a8(o + 1324);
-        v = func_001a1e00((*(Wk**)(o + 52))->cfg);
+        v = YS__SHEET__mpdrive_ratio((*(Wk**)(o + 52))->cfg);
         func_00155b58(o, 9, 1.0f);
         func_00155b58(o, 10, v);
     }

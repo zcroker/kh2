@@ -10,7 +10,7 @@ void func_002278e0(void*);
 void* sa__EVENT__get_free_read_wk(void);
 void SOUND__setSeEventBank(s32, s32, s32, s32);
 void sound_wait_transfer(void*);
-s32 func_002fee78(char*, const char*, ...);
+s32 sprintf(char*, const char*, ...);
 void strlen(char*);
 extern s32 D_0035e35c;
 extern char D_00371340[];

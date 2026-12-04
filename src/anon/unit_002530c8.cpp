@@ -655,11 +655,11 @@ u32 func_00253b30(u32 a0, u32 a1) {
     u32 s1 = a1;
 
     if (strcmp(D_0035eed4) == 0) {  // strcmp
-        func_002fee78(s0, &D_00372858, D_0033caf4, s1);
+        sprintf(s0, &D_00372858, D_0033caf4, s1);
         return s0;
     }
 
-    func_002fee78(s0, &D_00372868, D_0033caf0, s1);
+    sprintf(s0, &D_00372868, D_0033caf0, s1);
     return s0;
 }
 }  // namespace n00253b30

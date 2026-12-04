@@ -64,7 +64,7 @@ s32 func_00192c40(s32, char*);
 char* YS__MESSAGE__Sprintf(char*, const char*, s32);
 s32 func_00192b30(char*);
 s32 func_00276fd0(void);
-f32 func_001e09d0(u8*);
+f32 ryj__SAVERAM_GUMIBATTLE__get_all_treasure_complete(u8*);
 s32 func_002887c8(void);
 void Tz__Ending__LoopAll(void);
 void func_00288750(void (*)(void));

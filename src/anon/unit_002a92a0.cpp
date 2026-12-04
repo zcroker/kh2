@@ -177,8 +177,8 @@ s32 Tz__MenuUtil__MakeQuestionStr(s32, void *, s32) asm("Tz__MenuUtil__MakeQuest
 s32 Tz__JmNewInfo__CheckQuest(s32) asm("Tz__JmNewInfo__CheckQuest");
 W1610Rec *func_002a92a0(s32) asm("func_002a92a0");
 s32 Tz__JmQuest__GetQuestStat(W1610Rec *) asm("Tz__JmQuest__GetQuestStat");
-s32 func_002aacd8(s32) asm("func_002aacd8");
-s32 func_002aad58(s32) asm("func_002aad58");
+s32 Tz__JmNewInfo__isQuestNew(s32) asm("Tz__JmNewInfo__isQuestNew");
+s32 Tz__JmNewInfo__isQuestHist(s32) asm("Tz__JmNewInfo__isQuestHist");
 void Tz__JmQuest__UpdateList(void) asm("Tz__JmQuest__UpdateList");
 void Tz__JmQuest__UpdateList(void)
 {
@@ -264,9 +264,9 @@ void Tz__JmQuest__UpdateList(void)
       {
         s->h = Tz__MenuUtil__MakeQuestionStr(h, buf, 64);
       }
-      if (func_002aacd8(D_0035f608->e[idx + i].b))
+      if (Tz__JmNewInfo__isQuestNew(D_0035f608->e[idx + i].b))
       {
-        if (func_002aad58(D_0035f608->e[idx + i].b))
+        if (Tz__JmNewInfo__isQuestHist(D_0035f608->e[idx + i].b))
         {
           h = D_00374c3c;
         }

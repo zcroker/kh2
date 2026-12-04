@@ -64,13 +64,13 @@ extern W290V D_01d49590[] asm("D_01d49590");
 extern W290M D_01d49610 asm("D_01d49610");
 extern W290V D_00352a60 asm("D_00352a60");
 s32 func_001c4160(W290Fx*) asm("func_001c4160");
-void func_001c4188(W290Fx*, f32) asm("func_001c4188");
+void YS__DEADREQUEST__Add(W290Fx*, f32) asm("YS__DEADREQUEST__Add");
 void YS__CROWD_M_EX660__ActionIdle(W290Fx* o) asm("YS__CROWD_M_EX660__ActionIdle");
 void YS__CROWD_M_EX660__ActionIdle(W290Fx* o) {
     W290V l;
     o->pos = o->v48 + D_01d49590[o->idx];
     l = D_01d49610 * o->v48;
-    if (func_001c4160(o)) func_001c4188(o, (o->pos - D_00352a60).LengthSq());                           
+    if (func_001c4160(o)) YS__DEADREQUEST__Add(o, (o->pos - D_00352a60).LengthSq());                           
     if (o->cnt) { o->cnt--; return; }
     if (l.z < 300.0f) { o->f21 = 0; return; }
     l = o->pos - D_00352a60;

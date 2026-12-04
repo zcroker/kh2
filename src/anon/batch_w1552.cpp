@@ -35,7 +35,7 @@ void __unpack_d(u64* src, Fpn_3147a0* dst);  // 0x003147a0: definition moved int
 extern u32 D_00361d00;
 extern u32 D_0034e8b8;
 extern u32 D_0034ee08;
-void func_00319f88(void*);
+void YS__VOICE_IOP__dtor(void*);
 void YS__OBJ_ATTACK__clear(void*);
 void func_001c0248(void*);
 void func_00319fb0(void*);

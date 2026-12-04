@@ -32,8 +32,8 @@ struct Registry {
 };
 
 extern "C" {
-u8 func_002fd248_u8(u32, void*, u32, u32, void*) asm("func_002fd248");  // bsearch
-u32 func_002fd248(u32, u8*, u32, u32, void*);
+u8 func_002fd248_u8(u32, void*, u32, u32, void*) asm("bsearch");  // bsearch
+u32 bsearch(u32, u8*, u32, u32, void*);
 extern u32 D_003216a8;
 extern u8 D_003216b8[];
 extern u8* D_00350cc8;
@@ -49,7 +49,7 @@ static Registry D_01d5ba10 __attribute__((aligned(4)));
 
 extern "C" {
 
-void func_001d30b0(u8* d) { D_01d5ba0c = d; }
+void sys_table_set_evtp(u8* d) { D_01d5ba0c = d; }
 
 u8 func_001d30c0(u32 a) {
     u8* d = D_01d5ba0c;
@@ -142,7 +142,7 @@ u32 func_001d3408(u32 key) {
     for (s32 i = 0; i < 3; i++) {
         u8* e = *pp++;
         if (e) {
-            u32 v = func_002fd248(key, e + 8, *(u32*)(e + 4), 96, D_003216b8);
+            u32 v = bsearch(key, e + 8, *(u32*)(e + 4), 96, D_003216b8);
             if (v) return v;
         }
     }

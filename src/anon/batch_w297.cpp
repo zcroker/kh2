@@ -44,5 +44,5 @@ void Tz__LightCur__Create(void*, s32, s32, s32, void*, void*, s32);
 s32 func_002891d0(void*);
 void Tz__LightCur__setParent(void*, s32);  // record_set_value_refresh
 void func_001396b0(void*);
-void func_002c4ca8(u8* p);  // 0x002c4ca8: definition moved into src/anon/unit_002c4ca8.cpp
+void dk__WM_LANDING__createSelectDeparture(u8* p);  // 0x002c4ca8: definition moved into src/anon/unit_002c4ca8.cpp
 }

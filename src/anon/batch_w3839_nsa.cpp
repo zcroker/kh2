@@ -72,7 +72,7 @@ struct W1712Rec {
 extern "C" {
 void func_002713a0(s32, s8**, s32*);
 s16 Tz__CmCustom__Command2Item(u16);
-s32 func_001a36f8(s32);
+s32 YS__ITEM__MagicToItem(s32);
 W1712Rec* YS__ITEM_TABLE__Get(s32);
 s32 kn__FriendSaveRam__item2index(s16, s32);
 u8* W1712_getSaveRam(void) asm("_Z10getSaveRamv");

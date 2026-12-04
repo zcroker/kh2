@@ -141,8 +141,8 @@ void sceVu0ScaleVector(f32* o, f32* a, f32 s) asm("sceVu0ScaleVector");
 void func_002f3f88_x15406(f32* o, Src20c860* a) asm("sceVu0CopyVector");
 void func_002f3cd8_x15407(f32* o, void* a, f32* b) asm("sceVu0ApplyMatrix");
 /*TARGET 0020c860*/
-f32 func_0020c860(void* self, f32* m, Par20c860* par, void* a3, Src20c860* src) asm("func_0020c860");
-f32 func_0020c860(void* self, f32* m, Par20c860* par, void* a3, Src20c860* src)
+f32 megabirth_model_filter_set_matrix(void* self, f32* m, Par20c860* par, void* a3, Src20c860* src) asm("megabirth_model_filter_set_matrix");
+f32 megabirth_model_filter_set_matrix(void* self, f32* m, Par20c860* par, void* a3, Src20c860* src)
 {
     f32 rm[16];
     f32 ang[4];
@@ -229,7 +229,7 @@ extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 s32 func_0020b4b8(Grp20c9d0*, Par20c9d0*) asm("func_0020b4b8");
 void func_0020c858(Obj20c9d0*, Par20c9d0*, Grp20c9d0*) asm("func_0020c858");
-f32 func_0020c860(Obj20c9d0*, f32*, Par20c9d0*, Grp20c9d0*, Elem20c9d0*) asm("func_0020c860");
+f32 megabirth_model_filter_set_matrix(Obj20c9d0*, f32*, Par20c9d0*, Grp20c9d0*, Elem20c9d0*) asm("megabirth_model_filter_set_matrix");
 s32 func_0020f1e0(u16*, Param20c9d0*, s32) asm("func_0020f1e0");
 /*TARGET 0020c9d0*/
 void pppRyjDrawMegaBirthModelFilter(u8* base, Par20c9d0* par, Arg20c9d0* arg) asm("pppRyjDrawMegaBirthModelFilter");
@@ -277,7 +277,7 @@ void pppRyjDrawMegaBirthModelFilter(u8* base, Par20c9d0* par, Arg20c9d0* arg)
         s32 i = n;
         do {
             if (e->on && !(e->flags & 0x100)) {
-                f32 z = func_0020c860(&o, m, par, g, e);
+                f32 z = megabirth_model_filter_set_matrix(&o, m, par, g, e);
                 if (z < par->dist - par->range) {
                     e->fade = 0.0f;
                 } else if (z < par->dist) {

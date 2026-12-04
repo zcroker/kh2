@@ -65,7 +65,7 @@ void func_0031bc58(void*);
 void dk__COUNTER__create(void*, u32, u32, u32, u32, u32, u32, u32, u32);
 void YS__SHEET__Free(u32);
 void YS__OBJCLSN__free(u32);  // to_105110
-void func_002cb708(u32);
+void Ti__Path__dtor_delete(u32);
 void func_00105110(u32);
 void func_001b3098(void*);
 void func_001a9350(void*);
@@ -220,7 +220,7 @@ void sceVu0ScaleVector(u8*, u8*, f32);  // vec_scale_by_f12
 void sceVu0ApplyMatrix(u8*, u8*, u8*);
 void sceVu0CopyMatrix(u8*, u8*);
 void sceVu0MulMatrix(u8*, u8*, u8*);
-void func_0021ec80(u8*, s32*);
+void ppp_rot_matrix_yxz(u8*, s32*);
 
 void pppKeDMatFr(u8* a0, u32, u8* a2);  // 0x001fcb90: definition moved into src/anon/unit_001fcaf8.cpp
 
@@ -245,7 +245,7 @@ void func_0028abe0(u8*);
 void hbte_leave_new_marks(void);
 void func_0028ce38(void);
 s32 func_00287cd0(void);
-s32 func_002b4fb8(void);
+s32 Tz__CmSLBase__isExistWarningWin(void);
 s32 func_00287c10(void);
 void YI__MCARD__Sync(s32);
 s32 func_00233e60(void);
@@ -391,6 +391,6 @@ typedef s32 (*Cmp82)(const void*, const void*);
 f32 floorf(f32 x);  // 0x002f8888: definition moved into src/newlib/libm/sf_floor.c
 
 // bsearch
-void* func_002fd248(const void* key, const u8* base, u32 n, u32 size, Cmp82 cmp);  // 0x002fd248: definition moved into src/newlib/libc/bsearch.c
+void* bsearch(const void* key, const u8* base, u32 n, u32 size, Cmp82 cmp);  // 0x002fd248: definition moved into src/newlib/libc/bsearch.c
 
 }

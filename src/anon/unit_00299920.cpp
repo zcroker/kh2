@@ -28,20 +28,20 @@ void func_00138c10(u8*, s32) asm("func_00138c10");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 s32 jm_isFullOpen(void) asm("_ZN2Tz6Jiminy10isFullOpenEv");
 s32 Tz__JmAnsem__isEnableAnsemReport(void) asm("Tz__JmAnsem__isEnableAnsemReport");
-s32 func_002aa2f8(s32) asm("func_002aa2f8");
-s32 func_002aa378(s32) asm("func_002aa378");
-s32 func_002ad338(void) asm("func_002ad338");
+s32 Tz__JmNewInfo__isAnsemNew(s32) asm("Tz__JmNewInfo__isAnsemNew");
+s32 Tz__JmNewInfo__isAnsemHist(s32) asm("Tz__JmNewInfo__isAnsemHist");
+s32 Tz__JmComplete__isAnsemComp(void) asm("Tz__JmComplete__isAnsemComp");
 s32 Tz__JmNewInfo__isWorldCharaNew(s32) asm("Tz__JmNewInfo__isWorldCharaNew");
 s32 Tz__JmNewInfo__isWorldCharaHist(s32) asm("Tz__JmNewInfo__isWorldCharaHist");
 s32 Tz__JmComplete__isCharaComp(s32) asm("Tz__JmComplete__isCharaComp");
 s32 Tz__JmNewInfo__isTreasureNew(s32) asm("Tz__JmNewInfo__isTreasureNew");
-s32 func_002ab620(s32) asm("func_002ab620");
+s32 Tz__JmNewInfo__isTreasureHist(s32) asm("Tz__JmNewInfo__isTreasureHist");
 s32 Tz__JmComplete__isTreasureComp(s32) asm("Tz__JmComplete__isTreasureComp");
 s32 Tz__JmPuzzle__isEnable(void) asm("Tz__JmPuzzle__isEnable");
 s32 Tz__JmNewInfo__isPuzzlePieceNew(s32) asm("Tz__JmNewInfo__isPuzzlePieceNew");
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32) asm("Tz__JmNewInfo__isPuzzleInfoNew");
-s32 func_002ac538(s32) asm("func_002ac538");
-s32 func_002ac800(s32) asm("func_002ac800");
+s32 Tz__JmNewInfo__isPuzzlePieceHist(s32) asm("Tz__JmNewInfo__isPuzzlePieceHist");
+s32 Tz__JmNewInfo__isPuzzleInfoHist(s32) asm("Tz__JmNewInfo__isPuzzleInfoHist");
 s32 Tz__JmComplete__isPuzzlePieceComp(s32) asm("Tz__JmComplete__isPuzzlePieceComp");
 s32 Tz__JmComplete__isPuzzleGameComp(s32) asm("Tz__JmComplete__isPuzzleGameComp");
 s32 jmc_isPuzzleInfoComp(s32) asm("_ZN2Tz10JmComplete16isPuzzleInfoCompEi");
@@ -49,21 +49,21 @@ s32 Tz__JmNewInfo__isNaviNew(s32) asm("Tz__JmNewInfo__isNaviNew");
 s32 Tz__JmNewInfo__isNaviHist(s32) asm("Tz__JmNewInfo__isNaviHist");
 s32 Tz__JmComplete__isNaviComp(s32) asm("Tz__JmComplete__isNaviComp");
 s32 Tz__JmQuest__isEnable(s32) asm("Tz__JmQuest__isEnable");
-s32 func_002aacd8(s32) asm("func_002aacd8");
-s32 func_002aad58(s32) asm("func_002aad58");
+s32 Tz__JmNewInfo__isQuestNew(s32) asm("Tz__JmNewInfo__isQuestNew");
+s32 Tz__JmNewInfo__isQuestHist(s32) asm("Tz__JmNewInfo__isQuestHist");
 s32 Tz__JmComplete__isQuestComp(s32) asm("Tz__JmComplete__isQuestComp");
 s32 Tz__JmMiniGame__isEnable(s32) asm("Tz__JmMiniGame__isEnable");
-s32 func_002ab100(s32) asm("func_002ab100");
-s32 func_002ab180(s32) asm("func_002ab180");
+s32 Tz__JmNewInfo__isMiniGameNew(s32) asm("Tz__JmNewInfo__isMiniGameNew");
+s32 Tz__JmNewInfo__isMiniGameHist(s32) asm("Tz__JmNewInfo__isMiniGameHist");
 s32 Tz__JmComplete__isMiniGameComp(s32) asm("Tz__JmComplete__isMiniGameComp");
 s32 Tz__JmBattle__isEnableBattleReport(void) asm("Tz__JmBattle__isEnableBattleReport");
-s32 func_002aaa38(s32) asm("func_002aaa38");
-s32 func_002aaab8(s32) asm("func_002aaab8");
+s32 Tz__JmNewInfo__isBattleNew(s32) asm("Tz__JmNewInfo__isBattleNew");
+s32 Tz__JmNewInfo__isBattleHist(s32) asm("Tz__JmNewInfo__isBattleHist");
 s32 Tz__JmComplete__isBattleComp(void) asm("Tz__JmComplete__isBattleComp");
 s32 Tz__JmSynthe__isEnable(void) asm("Tz__JmSynthe__isEnable");
 s32 Tz__JmNewInfo__isSynthesisNew(s32) asm("Tz__JmNewInfo__isSynthesisNew");
-s32 func_002abce8(s32) asm("func_002abce8");
-s32 func_002adf60(s32) asm("func_002adf60");
+s32 Tz__JmNewInfo__isSynthesisHist(s32) asm("Tz__JmNewInfo__isSynthesisHist");
+s32 Tz__JmComplete__isSynthesisComp(s32) asm("Tz__JmComplete__isSynthesisComp");
 s32 Tz__JmDiagram__GetNewInfo(s32, s32) asm("Tz__JmDiagram__GetNewInfo");
 s32 Tz__JmComplete__isDiagramComp(s32, s32) asm("Tz__JmComplete__isDiagramComp");
 extern s32 D_0035f200 asm("D_0035f200");
@@ -91,9 +91,9 @@ void Tz__JmCollection__SetupSelMess(void) {
                 if (!jm_isFullOpen()) continue;
                 show = 0;
             }
-            a = func_002aa2f8(-1);
-            b = func_002aa378(-1);
-            c = func_002ad338();
+            a = Tz__JmNewInfo__isAnsemNew(-1);
+            b = Tz__JmNewInfo__isAnsemHist(-1);
+            c = Tz__JmComplete__isAnsemComp();
             break;
         case 1:
             for (j = 0; j < 15; j++) {
@@ -129,7 +129,7 @@ void Tz__JmCollection__SetupSelMess(void) {
             break;
         case 4:
             a = Tz__JmNewInfo__isTreasureNew(-1);
-            b = func_002ab620(-1);
+            b = Tz__JmNewInfo__isTreasureHist(-1);
             c = Tz__JmComplete__isTreasureComp(-1);
             break;
         case 5:
@@ -140,12 +140,12 @@ void Tz__JmCollection__SetupSelMess(void) {
             a = 0;
             if (Tz__JmNewInfo__isPuzzlePieceNew(-1) || Tz__JmNewInfo__isPuzzleInfoNew(-1)) a = 1;
             if (Tz__JmNewInfo__isPuzzlePieceNew(-1) && !Tz__JmNewInfo__isPuzzleInfoNew(-1)) {
-                b = func_002ac538(-1);
+                b = Tz__JmNewInfo__isPuzzlePieceHist(-1);
             } else if (!Tz__JmNewInfo__isPuzzlePieceNew(-1) && Tz__JmNewInfo__isPuzzleInfoNew(-1)) {
-                b = func_002ac800(-1);
+                b = Tz__JmNewInfo__isPuzzleInfoHist(-1);
             } else if (Tz__JmNewInfo__isPuzzlePieceNew(-1) && Tz__JmNewInfo__isPuzzleInfoNew(-1)) {
                 b = 0;
-                if (func_002ac538(-1) && func_002ac800(-1)) b = 1;
+                if (Tz__JmNewInfo__isPuzzlePieceHist(-1) && Tz__JmNewInfo__isPuzzleInfoHist(-1)) b = 1;
             } else {
                 b = 0;
             }
@@ -162,8 +162,8 @@ void Tz__JmCollection__SetupSelMess(void) {
                 if (!jm_isFullOpen()) continue;
                 show = 0;
             }
-            a = func_002aacd8(-1);
-            b = func_002aad58(-1);
+            a = Tz__JmNewInfo__isQuestNew(-1);
+            b = Tz__JmNewInfo__isQuestHist(-1);
             c = Tz__JmComplete__isQuestComp(-1);
             break;
         case 8:
@@ -171,8 +171,8 @@ void Tz__JmCollection__SetupSelMess(void) {
                 if (!jm_isFullOpen()) continue;
                 show = 0;
             }
-            a = func_002ab100(-1);
-            b = func_002ab180(-1);
+            a = Tz__JmNewInfo__isMiniGameNew(-1);
+            b = Tz__JmNewInfo__isMiniGameHist(-1);
             c = Tz__JmComplete__isMiniGameComp(-1);
             break;
         case 9:
@@ -180,8 +180,8 @@ void Tz__JmCollection__SetupSelMess(void) {
                 if (!jm_isFullOpen()) continue;
                 show = 0;
             }
-            a = func_002aaa38(-1);
-            b = func_002aaab8(-1);
+            a = Tz__JmNewInfo__isBattleNew(-1);
+            b = Tz__JmNewInfo__isBattleHist(-1);
             c = Tz__JmComplete__isBattleComp();
             break;
         case 10:
@@ -191,10 +191,10 @@ void Tz__JmCollection__SetupSelMess(void) {
             }
             {
                 s32 x = Tz__JmNewInfo__isSynthesisNew(-1);  // temp: original sets a0 before copying a
-                b = func_002abce8(-1);
+                b = Tz__JmNewInfo__isSynthesisHist(-1);
                 a = x;
             }
-            c = func_002adf60(-1);
+            c = Tz__JmComplete__isSynthesisComp(-1);
             break;
         case 11: {
             s32 r = Tz__JmDiagram__GetNewInfo(1, -1);
@@ -645,10 +645,10 @@ extern u8* D_0035f5bc asm("D_0035f5bc");
 extern s8 D_0035f5c4 asm("D_0035f5c4");
 extern u8 D_00347e60[] asm("D_00347e60");
 void func_00106420(void*) asm("func_00106420");
-void func_0031abd8(u8*) asm("func_0031abd8");
+void dk__Sprite__dtor(u8*) asm("dk__Sprite__dtor");
 void func_0031acc0(u8*) asm("func_0031acc0");
 void func_00239870(u8*) asm("func_00239870");
-void func_0031a840(u8*) asm("func_0031a840");
+void dk__Obj2D__dtor_base(u8*) asm("dk__Obj2D__dtor_base");
 /*TARGET 0029a8e0*/
 void Tz__JmDic__Exit(void) asm("Tz__JmDic__Exit");
 void Tz__JmDic__Exit(void) {
@@ -659,9 +659,9 @@ void Tz__JmDic__Exit(void) {
     u8* o = D_0035f5b0;
     if (o) {
         u8* p;
-        func_0031abd8(o + 6512);
+        dk__Sprite__dtor(o + 6512);
         p = o + 6104;
-        func_0031abd8(p);
+        dk__Sprite__dtor(p);
         if (o + 3924 != 0) {
             u8* e1 = o + 3924;
         top1:
@@ -686,7 +686,7 @@ void Tz__JmDic__Exit(void) {
         func_0031acc0(o + 436);
         *(u32*)o = (u32)D_00347e60;
         func_00239870(o + 24);
-        func_0031a840(o);
+        dk__Obj2D__dtor_base(o);
         func_00106420(o);
         D_0035f5b0 = 0;
     }

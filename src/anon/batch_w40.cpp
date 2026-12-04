@@ -98,9 +98,9 @@ void YS__GAMEOVER__Abort(void);
 void YS__FORM_LEVEL__AddExp(u8*, u32);
 void YS__FORM_LEVEL__CheckLimit(u8* p, s32 id);  // 0x001d6148: definition moved into src/anon/unit_001d4f40.cpp
 
-u8* func_001d7980(u32);
+u8* YS__STOP__get_kind_data(u32);
 // ORs together the flags of up to four referenced entries.
-void func_001d7b10(u16* p);  // 0x001d7b10: definition moved into src/anon/unit_001d7458.cpp
+void YS__STOP__update_flags(u16* p);  // 0x001d7b10: definition moved into src/anon/unit_001d7458.cpp
 
 s32 func_001bb4b0(void);
 s32 func_001bb4a0(void);
@@ -193,7 +193,7 @@ s32 func_001a3570(u16);
 s32 Tz__JmInfo__isEnableDiagram(u16* p);  // 0x00294408: definition moved into src/anon/unit_00292e60.cpp
 
 s32 func_00105c30(void);
-void func_002fee78(u32*, const char*, const char*, u32);
+void sprintf(u32*, const char*, const char*, u32);
 void func_00170518(u32*, s32, u32);
 void func_00170888(u32);
 extern char D_00375000[];
@@ -202,10 +202,10 @@ extern const char* D_0033caf4;
 void worldmap__Libretto__flush(u32* p);  // 0x002be4b0: definition moved into src/anon/unit_002be020.cpp
 
 // Splits n into count decimal digits (most significant first); returns digits used (min 1).
-s32 func_002c5238(s32 n, s32 count, s32* out);  // 0x002c5238: definition moved into src/anon/unit_002c4ca8.cpp
+s32 dk__WM_LANDING__makeNumber(s32 n, s32 count, s32* out);  // 0x002c5238: definition moved into src/anon/unit_002c4ca8.cpp
 
 void YS__UNIT__SetPlayer(u32);  // store_global_35ed04
-void func_00319f88(u8*);
+void YS__VOICE_IOP__dtor(u8*);
 void YS__OBJ_ATTACK__clear(u8*);  // array8_free_slots
 void func_001c0248(u8*);
 void func_00319fb0(u8*);  // big_obj_dtor

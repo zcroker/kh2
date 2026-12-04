@@ -86,7 +86,7 @@ u8 YS__OBJ__is_valid(L1b* o);  // 0x001ba028: definition moved into src/anon/uni
 
 extern u8* D_01d49360;
 extern u32 D_00320888;
-u8 func_002fd248(void*, void*, u32, s32, void*);
+u8 bsearch(void*, void*, u32, s32, void*);
 // 001c0c38: moved to src/anon/unit_001c0638.cpp
 s32 func_001c0c38(void* a);
 
@@ -152,7 +152,7 @@ L2b* func_002bbda0(s32 key);  // 0x002bbda0: definition moved into src/anon/unit
 extern u8 D_01e2bc40[];
 extern u8 D_00375400[];
 extern u32 D_0033caf4;
-void func_002fee78(void*, void*, u32);
+void sprintf(void*, void*, u32);
 void* worldmap__Manager__get2ldFile(void);  // 0x002beb90: definition moved into src/anon/unit_002be020.cpp
 
 void kn__MotionPrototype0__calcLimitValue(void*, void*, f32, f32);
@@ -164,7 +164,7 @@ void func_002db580(void** p);  // 0x002db580: definition moved into src/anon/uni
 
 extern u32 D_003629e8;
 u8 func_002e4a90(void*);  // in_even_range
-u8 func_002cea28(void*);
+u8 Ti__MiniGame__dtor_base(void*);
 s32 func_002dc748(void** p);  // 0x002dc748: definition moved into src/anon/unit_002da040.cpp
 
 void* func_0010c7e8(u32);

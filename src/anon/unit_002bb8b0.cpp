@@ -16,8 +16,8 @@
 // 002bb8b0 (from src/anon/batch_w228.cpp)
 namespace n002bb8b0 {
 void func_002b740c(u32, u32, u32, u32) asm("func_002b740c");
-s32 func_002bb8b0(u8* p) asm("func_002bb8b0");
-s32 func_002bb8b0(u8* p) {
+s32 SE3D__checkVolume(u8* p) asm("SE3D__checkVolume");
+s32 SE3D__checkVolume(u8* p) {
     if (p[49] == 3) return *(s16*)(p + 40);
     func_002b740c(*(u32*)(p + 24), *(u32*)(p + 16), *(u32*)(p + 20), 0);
     u32 fl = *(u32*)(p + 36);
@@ -70,7 +70,7 @@ void func_002b7334(s32, s32, s32, s32, s32) asm("func_002b7334");
 void func_002b73ac(s32, s32, s32, s32, s32) asm("func_002b73ac");
 s32 se3d_node_is_playing(Snd9b8*) asm("se3d_node_is_playing");
 void func_002bb5f8(Snd9b8*) asm("func_002bb5f8");
-s32 func_002bb8b0(Snd9b8*) asm("func_002bb8b0");
+s32 SE3D__checkVolume(Snd9b8*) asm("SE3D__checkVolume");
 void func_002bb950(Snd9b8*) asm("func_002bb950");
 void StopBg9b8(s32, s32) asm("_ZN2Tz9MenuSound14StopBgSeHandleEz");
 void SE3D__calcSe(Snd9b8* s) asm("SE3D__calcSe");
@@ -81,9 +81,9 @@ void SE3D__calcSe(Snd9b8* s) {
         return;
     case 1:
         switch (s->b31) {
-        case 1: case 2: case 3: ssl_se_play(s->f18, s->f10, s->f14, func_002bb8b0(s), s->f2c); s->b30 = 2; break;
-        case 4: func_002bb950(s); ssl_se_play(s->f18, s->f10, s->f14, func_002bb8b0(s), s->f2c); s->b30 = 2; break;
-        default: func_002bb5f8(s); ssl_se_play(s->f18, s->f10, s->f14, func_002bb8b0(s), s->f2c); s->b30 = 2; break;
+        case 1: case 2: case 3: ssl_se_play(s->f18, s->f10, s->f14, SE3D__checkVolume(s), s->f2c); s->b30 = 2; break;
+        case 4: func_002bb950(s); ssl_se_play(s->f18, s->f10, s->f14, SE3D__checkVolume(s), s->f2c); s->b30 = 2; break;
+        default: func_002bb5f8(s); ssl_se_play(s->f18, s->f10, s->f14, SE3D__checkVolume(s), s->f2c); s->b30 = 2; break;
         }
         break;
     case 2:
@@ -93,11 +93,11 @@ void SE3D__calcSe(Snd9b8* s) {
         }
         switch (s->b31) {
         case 2:
-            func_002b73ac(s->f18, s->f10, s->f14, func_002bb8b0(s), 30);
+            func_002b73ac(s->f18, s->f10, s->f14, SE3D__checkVolume(s), 30);
             return;
         case 4:
             func_002bb950(s);
-            r = func_002bb8b0(s);
+            r = SE3D__checkVolume(s);
             if (r == 0) {
                 if (se3d_node_is_playing(s)) wt72e4(s->f18, s->f10, s->f14);
                 return;
@@ -108,7 +108,7 @@ void SE3D__calcSe(Snd9b8* s) {
         default:
             func_002bb5f8(s);
         case 1: case 3:
-            r = func_002bb8b0(s);
+            r = SE3D__checkVolume(s);
             func_002b7334(s->f18, s->f10, s->f14, r, s->f2c);
             return;
         }
@@ -122,7 +122,7 @@ void SE3D__calcSe(Snd9b8* s) {
 // 002bbbc8 (from src/anon/batch_w79.cpp)
 namespace n002bbbc8 {
 struct S2bb { u8 pad0[16]; u32 f16; u32 f20; u32 f24; u8 pad28[12]; s16 h40; s16 pad42; s16 h44; u8 pad46[2]; u8 state; };
-void func_002bb8b0(void*) asm("func_002bb8b0");
+void SE3D__checkVolume(void*) asm("SE3D__checkVolume");
 void func_002b7c34(u32, u32, s16, s16) asm("func_002b7c34");
 s32 se3d_node_is_playing(void*) asm("se3d_node_is_playing");
 void func_002bb5f8(void*) asm("func_002bb5f8");
@@ -134,7 +134,7 @@ void func_002bbbc8(struct S2bb* p) {
     case 0:
         break;
     case 1:
-        func_002bb8b0(p);
+        SE3D__checkVolume(p);
         func_002b7c34(p->f24, p->f16, p->h40, p->h44);
         p->state = 2;
         break;
@@ -144,7 +144,7 @@ void func_002bbbc8(struct S2bb* p) {
             break;
         }
         func_002bb5f8(p);
-        func_002bb8b0(p);
+        SE3D__checkVolume(p);
         func_002b7cec(p->f24, p->f16, p->h40, p->h44);
         break;
     case 3:
@@ -159,7 +159,7 @@ namespace n002bbc90 {
 struct U20_Fade { u8 pad[16]; u32 f16; u32 f20; u32 f24; u8 pad2[12]; s16 f40; u8 pad3[2]; s16 f44; u8 pad4[2]; u8 state; };
 s32 se3d_node_is_playing(U20_Fade*) asm("se3d_node_is_playing");
 void func_002bb5f8(U20_Fade*) asm("func_002bb5f8");
-void func_002bb8b0(U20_Fade*) asm("func_002bb8b0");
+void SE3D__checkVolume(U20_Fade*) asm("SE3D__checkVolume");
 void func_002b9728(u32, u32, s32, s32) asm("func_002b9728");
 void func_002b95e8(u32, u32, s32, s32) asm("func_002b95e8");
 void func_002bc358(u32, u32) asm("func_002bc358");
@@ -169,7 +169,7 @@ void func_002bbc90(U20_Fade* f) {
     case 0:
         break;
     case 1:
-        func_002bb8b0(f);
+        SE3D__checkVolume(f);
         func_002b95e8(f->f24, f->f16, f->f40, f->f44);
         f->state = 2;
         break;
@@ -179,7 +179,7 @@ void func_002bbc90(U20_Fade* f) {
             break;
         }
         func_002bb5f8(f);
-        func_002bb8b0(f);
+        SE3D__checkVolume(f);
         func_002b9728(f->f24, f->f16, f->f40, f->f44);
         break;
     case 3:

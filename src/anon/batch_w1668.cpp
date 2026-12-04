@@ -16,15 +16,15 @@ void w2ef890(u32, u32, u32, u32) asm("_Z16wtarget_002ef890jjjj");
 struct W2 { u32 a; u32 b; };
 
 extern W2 D_01c6cba0;
-void w1a8570(u32, u32, u32, u32) asm("_Z16wtarget_001a8570jjjj");
+void w1a8570(u32, u32, u32, u32) asm("_Z35treasure_table_static_init_destructjjjj");
 // 001a8570: static initialiser, now made by gcc in src/anon/unit_001a82f0.cpp
 
 extern W2 D_01d48de0;
-void w1ba798(u32, u32, u32, u32) asm("_Z16wtarget_001ba798jjjj");
+void w1ba798(u32, u32, u32, u32) asm("_Z32item_effect_static_init_destructjjjj");
 // 001ba798: static initialiser, now made by gcc in src/yasui/libys/itemeffect.cpp
 
 extern W2 D_01d5ba20;
-void w1d3bc0(u32, u32, u32, u32) asm("_Z16wtarget_001d3bc0jjjj");
+void w1d3bc0(u32, u32, u32, u32) asm("_Z26bghit_static_init_destructjjjj");
 // 001d3bc0 (static init): moved to src/anon/unit_001d35e0.cpp
 
 extern u32 D_003511b8;
@@ -38,7 +38,7 @@ void func_00239230(u8* p);  // 0x00239230: definition moved into src/anon/unit_0
 void dkMap_setVisibleGroup(u32) asm("_ZN2dk3Map15setVisibleGroupEj");
 void dk__Map__showSky(void);
 void dk__Glow__on(void);
-void func_001e2a78(void);  // 0x001e2a78: definition moved into src/anon/unit_001e0cb8.cpp
+void ryj__LAST_XEMNUS_LASER__OptimizeEnd(void);  // 0x001e2a78: definition moved into src/anon/unit_001e0cb8.cpp
 
 extern u32 D_00363540;
 void Ts__skateboard_motion_change(void*, u32, u32);

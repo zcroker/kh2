@@ -68,12 +68,12 @@ void func_001b1be0(u8*);
 void func_001802d8(u32, u32, void*, u32, u32, void*);
 void YS__LIMIT__motion_start(u8* p, u32 a, u32 b);  // 0x001b50b0: definition moved into src/anon/unit_001b2780.cpp
 
-void func_001a3c88(void);
+void YS__EFFECT__Exec(void);
 u8 TASK_MANAGER__execAllTasks(u32);
 extern u32 D_00351214;
 u32 YS__OBJ__ExecAllTask(void);  // 0x001b92d0: definition moved into src/anon/unit_001b87a0.cpp
 
-void func_001ba598(void*);
+void YS__ITEM_EFFECT__use(void*);
 void func_003204c8(void*, void*);
 extern u8 D_01d48de0;
 void item_effect_dtor(void* self) asm("_ZN2YS11ITEM_EFFECTD1Ev");
@@ -156,7 +156,7 @@ void func_002ba5d0(u32 a, u32 b);  // 0x002ba5d0: definition moved into src/anon
 
 void sound_request_iop_voice_transfer(u32 a, u32 b, u32 c, u32 d, u32 e);  // 0x002bb070: definition moved into src/anon/unit_002bb070.cpp
 
-void func_002eda90(u32, u32, f32);
+void Ts__SKATEBOARDSCORE__add_count(u32, u32, f32);
 extern u32 D_003637d0;
 struct S2e8290 { u32 a; f32 f; };
 void Ts__trap_skateboardscore_add_count(S2e8290* p);  // 0x002e8290: definition moved into src/anon/unit_002e7b10.cpp

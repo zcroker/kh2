@@ -181,7 +181,7 @@ extern "C" u8* D_01d9e6e0;
 extern "C" s32 D_01d9e360[];
 union FU { f32 f; s32 i; };
 extern "C" {
-s32 func_001ed7d8(void*, f32);  // int_float_mul_m1_b
+s32 ppp_rand_up_iv_scale(void*, f32);  // int_float_mul_m1_b
 void pppRandUpIV(u8* o, S1* s, T1* t);  // 0x001ed7f0: definition moved into src/anon/unit_001ec098.cpp
 }
 }

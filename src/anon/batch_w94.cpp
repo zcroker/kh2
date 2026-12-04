@@ -121,7 +121,7 @@ void dk__RadarRect__updateRect(u8* p);  // 0x0015bab8: definition moved into src
 extern "C" {
 u32 func_00177860(u8*);
 s32 YS__ABILITY__get_level(u32, s32);
-s32 func_0019c090(u8*);  // obj_is_enabled
+s32 YS__OBJ__is_jump(u8*);  // obj_is_enabled
 s32 YS__OBJ__can_control(u8*);  // vtable_call_slot64_flags
 u8* func_001ce300(s32);  // to_1ce2a0_index_minus1
 f32 func_00184a90(u8*);

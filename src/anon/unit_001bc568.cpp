@@ -28,14 +28,14 @@ extern u8 D_00351eb8[] asm("D_00351eb8");
 extern u8 D_00351ec0[] asm("D_00351ec0");
 extern u32 D_0034f240 asm("D_0034f240");
 s32 elem_is_menu(E1bc*) asm("_ZNK2YS12COMMAND_ELEM7is_menuEv");
-s32 func_001c8db8(void*, s32) asm("func_001c8db8");
+s32 YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
 s32 YS__OBJ__is_exist(B1bc*) asm("YS__OBJ__is_exist");
 s32 YS__SACRIFICE__GetCommandStatus(E1bc*) asm("YS__SACRIFICE__GetCommandStatus");
 s32 func_001bbf40(void) asm("func_001bbf40");
 s32 YS__COMMAND_SLOT__CanDrive(E1bc* e, B1bc* b) asm("YS__COMMAND_SLOT__CanDrive");
 s32 YS__COMMAND_SLOT__CanDrive(E1bc* e, B1bc* b) {
     if (elem_is_menu(e)) return 1;
-    if (func_001c8db8(D_00351eb8, 0) || func_001c8db8(D_00351ec0, 0)) return 0;
+    if (YS__MUTEX__is_lock(D_00351eb8, 0) || YS__MUTEX__is_lock(D_00351ec0, 0)) return 0;
     if (YS__OBJ__is_exist(b) == 0 || (b->f588 & 0x1000000) == 0) return 0;
     if (YS__SACRIFICE__GetCommandStatus(e) || (b->t->f8 & 0x20)) return 0;
     switch (b->mode) { case 7: case 12: return 0; }
@@ -806,7 +806,7 @@ struct W1975Self {
 s32 W1975_Slot_is_exist(W1975Slot*) asm("_ZN2YS12COMMAND_SLOT8is_existEv");
 s32 W1975_Slot_is_beep(const W1975Slot*) asm("_ZNK2YS12COMMAND_SLOT7is_beepEv");
 s32 W1975_u_call4_001b8e88(u32) asm("_Z21YS__COMMAND_ELEM__Getjjjj");
-s32 W1975_ctarget_001c8db8(void*, u32) asm("_Z16ctarget_001c8db8jjjj");
+s32 W1975_ctarget_001c8db8(void*, u32) asm("_Z18YS__MUTEX__is_lockjjjj");
 void W1975_systemSePlay(s32, s32) asm("_ZN5SOUND12systemSePlayEii");
 typedef void (*W1975VFn)(W1975Self*);
 typedef s32 (*W1975AFn)(W1975Ai*);
@@ -1664,7 +1664,7 @@ struct Obj64 { u8 pad[32]; u32 fl; u8 pad2[348]; u8 m[2144]; u8* pl; };
 extern u8 D_00351ec0[] asm("D_00351ec0");
 extern u8 D_00351eb8[] asm("D_00351eb8");
 void func_001bc778(u8*) asm("func_001bc778");
-s32 func_001c8db8(u8*, s32) asm("func_001c8db8");
+s32 YS__MUTEX__is_lock(u8*, s32) asm("YS__MUTEX__is_lock");
 s32 func_001bbf40(void) asm("func_001bbf40");
 s32 func_001a36e0(s32) asm("func_001a36e0");
 s32 func_001a3570(s32) asm("func_001a3570");
@@ -1677,8 +1677,8 @@ void YS__FIELD_COMMAND__make_form(Obj64* o)
     if (o->fl & 0x20) return;
     u8* m = o->m;
     func_001bc778(m);
-    if (func_001c8db8(D_00351ec0, 1)) return;
-    if (func_001c8db8(D_00351eb8, 0)) return;
+    if (YS__MUTEX__is_lock(D_00351ec0, 1)) return;
+    if (YS__MUTEX__is_lock(D_00351eb8, 0)) return;
     if (*(u32*)(*(u8**)(o->pl + 12) + 8) & 0x20) return;
     if (func_001bbf40()) return;
     o->fl |= 0x20;
@@ -2278,8 +2278,8 @@ void YS__PRIZEBOX__DropNmPresent(u8* p, s32 n) {
 // ---- 001bfd60 from src/anon/batch_w1734.cpp
 namespace n001bfd60 {
 struct Slot_1bfd60 { int id; int pad[3]; };
-Slot_1bfd60* func_001bfd60(Slot_1bfd60* p, int v) asm("func_001bfd60");
-Slot_1bfd60* func_001bfd60(Slot_1bfd60* p, int v) {
+Slot_1bfd60* YS__PARTS_COLOR__get_work(Slot_1bfd60* p, int v) asm("YS__PARTS_COLOR__get_work");
+Slot_1bfd60* YS__PARTS_COLOR__get_work(Slot_1bfd60* p, int v) {
     Slot_1bfd60* empty = 0;
     for (int i = 0; i < 8; i++) {
         if (p[i].id == v) return &p[i];

@@ -54,7 +54,7 @@ extern "C" {
 void kn__ModelObj__setStealth(u8* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__setStealthjjjj");
 void dk__BgObj__hideGroup(u32 id, u32, u32, u32) asm("_Z20dk__BgObj__hideGroupjjjj");
 u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) asm("_Z17YS__AREAINFO__Getjjjj");
-void wtarget_001e0750(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001e0750jjjj");
+void shake_static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z26shake_static_init_destructjjjj");
 void Tz__MultiSeq__dtor(u8* p, u32, u32, u32) asm("_Z18Tz__MultiSeq__dtorjjjj");
 void func_001397d8_i(s32 id) asm("_Z21dk__Obj2D__leaveGroupi");
 f32 FixRadian46(f32 x) asm("_ZN2YS4MATH9FixRadianEf");
@@ -196,8 +196,8 @@ void ryj__PAX__MANAGER__system_delete(u8* p);  // 0x001df9c8: definition moved i
 
 // ---- 001e0750
 extern u8 D_00352b60[];
-void func_001e03b0(u8*);
-void func_001e03d0(u8*);
+void shake_wave_ctor(u8*);
+void shake_wave_dtor(u8*);
 // 001e0750: static initialiser, now made by gcc in src/anon/unit_001e0398.cpp
 
 // ---- 001fcb18
@@ -230,7 +230,7 @@ extern char D_01dadbb0[];
 extern char D_003712d8[];
 extern char D_003712e8[];
 u32 func_00232348(char*);
-void func_002fee78(char*, char*, u32);
+void sprintf(char*, char*, u32);
 void func_002feee8(char*, char*);
 void strlen(char*);  // strlen
 char* sa__EVENT__getAudioFileName(char* name);  // 0x00232498: definition moved into src/anon/unit_00231500.cpp
@@ -281,7 +281,7 @@ f32 func_00106f30(u8*, u32);
 struct Obj2ce { void (**vt)(Obj2ce*); u8 pad[92]; u32 f60; };
 extern Obj2ce* D_00361f60;
 void func_00170950(u32);
-void func_002ceb48(void);  // 002ceb48: moved to src/taito/minigame_base.cpp (linked unit)
+void Ti__MiniGame___finalizer(void);  // 002ceb48: moved to src/taito/minigame_base.cpp (linked unit)
 
 // ---- 002dd730
 void func_001780d8(u8*);
@@ -304,8 +304,8 @@ void func_001a9350(u8*);
 // 002eecd0: moved to src/anon/unit_002ee8a8.cpp
 
 // ---- 0031e520
-s32 func_002ee6d8(u8*);
-void func_002edfd8(VObj*, u8*);  // list_unlink_and_clear
+s32 menu__TutorialWidget__isClose(u8*);
+void menu__Widget__unlink(VObj*, u8*);  // list_unlink_and_clear
 s32 func_0031e520(VObj* p);  // 0x0031e520: definition moved into src/anon/unit_0031e268.cpp
 
 }

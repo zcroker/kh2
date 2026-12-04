@@ -85,17 +85,17 @@ void pppSetReferencePos(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001e7070: definition
 
 void pppSetReferenceMatrix(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001e7088: definition moved into src/anon/unit_001e0cb8.cpp
 
-f32 func_001ed130(f32 a0,f32 a1,u32 a2,u32 a3);  // 0x001ed130: definition moved into src/anon/unit_001ec098.cpp
+f32 ppp_rand_fv_scale(f32 a0,f32 a1,u32 a2,u32 a3);  // 0x001ed130: definition moved into src/anon/unit_001ec098.cpp
 
-u32 func_001ed7d8(u32 a0,f32 a1,u32 a2,u32 a3);  // 0x001ed7d8: definition moved into src/anon/unit_001ec098.cpp
+u32 ppp_rand_up_iv_scale(u32 a0,f32 a1,u32 a2,u32 a3);  // 0x001ed7d8: definition moved into src/anon/unit_001ec098.cpp
 
-u32 func_001ed978(u32 a0,f32 a1,u32 a2,u32 a3);  // 0x001ed978: definition moved into src/anon/unit_001ec098.cpp
+u32 ppp_rand_down_iv_scale(u32 a0,f32 a1,u32 a2,u32 a3);  // 0x001ed978: definition moved into src/anon/unit_001ec098.cpp
 
-f32 func_001ee5c8(f32 a0,f32 a1,u32 a2,u32 a3);  // 0x001ee5c8: definition moved into src/anon/unit_001ec098.cpp
+f32 ppp_srand_fv_scale(f32 a0,f32 a1,u32 a2,u32 a3);  // 0x001ee5c8: definition moved into src/anon/unit_001ec098.cpp
 
-u32 func_0021e988(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0021e988: definition moved into src/anon/unit_0021e988.cpp
+u32 ppp_spr_buffer_a(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0021e988: definition moved into src/anon/unit_0021e988.cpp
 
-u32 func_0021e998(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0021e998: definition moved into src/anon/unit_0021e988.cpp
+u32 ppp_spr_buffer_b(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0021e998: definition moved into src/anon/unit_0021e988.cpp
 
 void sa__MUSICAL__addScore(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002248f8: definition moved into src/anon/unit_00224780.cpp
 

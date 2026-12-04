@@ -22,7 +22,7 @@ extern "C" {
 Mgr1c4520* YS__CROWDOBJ__Search(void*);
 void YS__BG__GetGroundPos(Pos1c4520*, Pos1c4520*, s32, f32, f32);
 Obj1c4520* YS__SIZEBLOCK__alloc(void*, s32, void*);
-void func_001dbc58(Obj1c4520*, Mgr1c4520*, Pos1c4520*, Pos1c4520*);
+void YS__CROWDEFFECT__CROWDEFFECT(Obj1c4520*, Mgr1c4520*, Pos1c4520*, Pos1c4520*);
 void YS__CROWD_M_EX660__ActionIdle(void);
 
 // Game LCG (seed *= 69069); float in [0, max).

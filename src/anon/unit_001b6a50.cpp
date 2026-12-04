@@ -353,12 +353,12 @@ extern u32 D_01d48cb4 asm("D_01d48cb4");
 
 // 001b13f0: moved to src/yasui/libys/databuff.cpp
 
-void func_001b6fa0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b6fa0jjjj");
+void sys_table_set_lvup(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_lvupjjjj");
 // 0x001afae0: definition moved into src/anon/unit_001ada38.cpp
 
 // 001b13f0: moved to src/yasui/libys/databuff.cpp
 
-void func_001b6fa0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_lvup(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_01d48cb4 = (u32)a0;
 }
 }  // namespace n001b6fa0

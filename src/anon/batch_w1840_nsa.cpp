@@ -48,8 +48,8 @@ extern "C" {
 extern s32 D_01d9ea9c;
 extern u8* D_01d9e6e0;
 extern u8 D_01d9e360[];
-f32 func_001eef90(u8);
-s8 func_001eef68(s32, f32);
+f32 ppp_srand_down_cv_vrand2(u8);
+s8 ppp_srand_down_cv_scale(s32, f32);
 
 void pppSRandDownCV(u8* a0, W1840Arg8* a1, u8* a2);  // 0x001ef038: definition moved into src/anon/unit_001ec098.cpp
 extern f32 D_01e2c060;

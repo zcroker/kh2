@@ -999,7 +999,7 @@ struct W1712Rec {
 };
 void func_002713a0(s32, s8**, s32*) asm("func_002713a0");
 s16 Tz__CmCustom__Command2Item(u16) asm("Tz__CmCustom__Command2Item");
-s32 func_001a36f8(s32) asm("func_001a36f8");
+s32 YS__ITEM__MagicToItem(s32) asm("YS__ITEM__MagicToItem");
 W1712Rec* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 s32 kn__FriendSaveRam__item2index(s16, s32) asm("kn__FriendSaveRam__item2index");
 u8* W1712_getSaveRam(void) asm("_Z10getSaveRamv");
@@ -1042,7 +1042,7 @@ void W1712_func(s32 arg0)
         case 1: {
             s32 mask = 0;
             for (i = 0; i < 6; i++) {
-                buf[i] = func_001a36f8(i);
+                buf[i] = YS__ITEM__MagicToItem(i);
             }
             while ((item = W1712_ItemEach(item)) != 0) {
                 if (item->type == 0x12 && W1712_HasAnsemEntry(item->id) > 0) {

@@ -7,7 +7,7 @@ void func_002b7334(s32, s32, s32, s32, s32);
 void func_002b73ac(s32, s32, s32, s32, s32);
 s32 se3d_node_is_playing(Snd9b8*);
 void func_002bb5f8(Snd9b8*);
-s32 func_002bb8b0(Snd9b8*);
+s32 SE3D__checkVolume(Snd9b8*);
 void func_002bb950(Snd9b8*);
 void StopBg9b8(s32, s32) asm("_ZN2Tz9MenuSound14StopBgSeHandleEz");
 void SE3D__calcSe(Snd9b8* s);  // 0x002bb9b8: definition moved into src/anon/unit_002bb8b0.cpp

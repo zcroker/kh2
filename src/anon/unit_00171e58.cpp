@@ -317,12 +317,12 @@ void YS__trap_obj_flyjump(S172* s) {
 
 // ---- 00172368 from src/anon/batch_w22.cpp
 namespace n00172368 {
-void func_001a0710(u32, void*, f32) asm("func_001a0710");
+void YS__OBJ__hover(u32, void*, f32) asm("YS__OBJ__hover");
 void func_00172368(u32** p) asm("func_00172368");
 void func_00172368(u32** p) {
     u32 v[4] __attribute__((aligned(16)));
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(v), "r"(p[1]) : "$8", "memory");
-    func_001a0710(p[0][1], v, *(f32*)&p[2]);
+    YS__OBJ__hover(p[0][1], v, *(f32*)&p[2]);
 }
 }  // namespace n00172368
 
@@ -1310,12 +1310,12 @@ void func_001737e8(BD_VALUE* bd) { bd->i = *(u32*)(*(u8**)(*(u8**)((u8*)bd[0].p 
 namespace n00173808 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 struct P173 { u8** a; Q16* q; f32 f; };
-void func_0019fdc0(u8*, Q16*, f32) asm("func_0019fdc0");
+void YS__OBJ__fly(u8*, Q16*, f32) asm("YS__OBJ__fly");
 void YS__trap_obj_fly(P173* p) asm("YS__trap_obj_fly");
 void YS__trap_obj_fly(P173* p) {
     Q16 t;
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&t), "r"(p->q) : "$8", "memory");
-    func_0019fdc0(p->a[1], &t, p->f);
+    YS__OBJ__fly(p->a[1], &t, p->f);
 }
 }  // namespace n00173808
 
@@ -1335,9 +1335,9 @@ struct W1775Obj { u8 pad0[0xc]; W1775Ctl* ctl; u8 pad10[0x160 - 0x10]; u32 flags
 struct W1775Hold { u8 pad[4]; W1775Obj* obj; };
 struct W1775Self { W1775Hold* h; };
 void YS__OBJ__is_exist(W1775Obj*) asm("YS__OBJ__is_exist");
-s32 func_0019c090(W1775Obj*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(W1775Obj*) asm("YS__OBJ__is_jump");
 static inline bool W1775_CtlBusy(W1775Obj* o) { return (o->ctl->flags & 2) || (o->flags160 & 0x40); }
-static inline bool W1775_Busy(W1775Obj* o) { bool r = false; if (func_0019c090(o) || W1775_CtlBusy(o)) r = true; return r; }
+static inline bool W1775_Busy(W1775Obj* o) { bool r = false; if (YS__OBJ__is_jump(o) || W1775_CtlBusy(o)) r = true; return r; }
 void YS__trap_obj_is_air(W1775Self* s) asm("YS__trap_obj_is_air");
 void YS__trap_obj_is_air(W1775Self* s) {
     if (s->h) YS__OBJ__is_exist(s->h->obj);
@@ -2575,11 +2575,11 @@ void func_00175160(BD_VALUE* bd) { *((u8*)bd[0].p + 588) = bd[1].i; }
 
 // ---- 00175170 from src/ys/traps.cpp
 namespace n00175170 {
-u32 func_001a27d8(u32, u32, u32, u32) asm("func_001a27d8");
+u32 YS__SHEET__get_level(u32, u32, u32, u32) asm("YS__SHEET__get_level");
 u32 trap_sheet_attack_level(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS23trap_sheet_attack_levelEP8BD_VALUE");
 u32 trap_sheet_attack_level(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r16 = a0;
-    u32 r2 = func_001a27d8(*(u32*)(a0 + 0u), a1, a2, a3);
+    u32 r2 = YS__SHEET__get_level(*(u32*)(a0 + 0u), a1, a2, a3);
     *(u32*)(r16 + 0) = r2;
     return r2;
 }

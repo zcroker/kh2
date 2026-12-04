@@ -47,9 +47,9 @@ void Tz__JmNewInfo__Init(void);  // 0x002a9ce8: definition moved into src/anon/u
 
 void func_002a9d88(void);
 s32 Tz__JmNewInfo__isWorldCharaNew(s32);
-s32 func_002aa2f8(s32);
-s32 func_002aa668(s32, s32);
-s32 func_002aaa38(s32);
+s32 Tz__JmNewInfo__isAnsemNew(s32);
+s32 Tz__JmNewInfo__isAlbumNew(s32, s32);
+s32 Tz__JmNewInfo__isBattleNew(s32);
 s32 Tz__JmNewInfo__isWorldQuestNew(s32);
 s32 Tz__JmNewInfo__isWorldMiniGameNew(s32);
 s32 Tz__JmNewInfo__isTreasureNew(s32);
@@ -81,7 +81,7 @@ s32 func_00288018();
 s32 func_00288040();
 s32 func_002891e8(s32);
 s32 func_0028b038(s32);
-s32 func_002aece8();
+s32 Tz__JmPuzzle__FadeOutAll();
 s32 func_002aecf0(s32);
 void Tz__JmPuzzle__SetupSel(void);
 s32 Tz__JmPuzzle__SetupGame();

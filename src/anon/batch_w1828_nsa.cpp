@@ -56,7 +56,7 @@ extern u8 D_00351eb8[];
 extern u8 D_00351ec0[];
 extern u32 D_0034f240;
 s32 elem_is_menu(E1bc*) asm("_ZNK2YS12COMMAND_ELEM7is_menuEv");
-s32 func_001c8db8(void*, s32);
+s32 YS__MUTEX__is_lock(void*, s32);
 s32 YS__OBJ__is_exist(B1bc*);
 s32 YS__SACRIFICE__GetCommandStatus(E1bc*);
 s32 func_001bbf40(void);

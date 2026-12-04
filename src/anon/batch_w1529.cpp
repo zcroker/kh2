@@ -1,7 +1,7 @@
 #include "../common/types.h"
 
 extern "C" {
-void func_002ef028(f32, void*);
+void menu__Motion__update(f32, void*);
 void kn__ModelObj__playAnimation(s32, f32);
 void func_0011c4e8(s32, void*, s32, s32, s32, s32, f32);
 s32 YS__OBJ__is_exist(void*);

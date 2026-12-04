@@ -31,6 +31,6 @@ extern void* D_0035f6c8;
 char* func_00192048(s32);
 void func_002b6338(void*, s32, s32, s32);
 // Sets the current message: a non-negative b loads it into D_0035f6c8, otherwise a message string by id.
-void func_002b5108(s32 a, s32 b);  // 0x002b5108: definition moved into src/anon/unit_002b3ac8.cpp
+void Tz__CmSLBase__SetWarningMess(s32 a, s32 b);  // 0x002b5108: definition moved into src/anon/unit_002b3ac8.cpp
 
 }

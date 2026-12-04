@@ -301,7 +301,7 @@ void func_00168fd8(u32 a0) asm("_Z13func_00168fd8j");
 void func_00168fd8(u32 a0) {
     func_00195738();
     func_001afa50();
-    func_001ba138();  // to_2fd310_block
+    YS__WORLDWORK__Clear();  // to_2fd310_block
 
     s32 t5 = 13;
     if ((s32)a0 == t5) {
@@ -398,7 +398,7 @@ extern u8 D_0032bae0 asm("D_0032bae0");
 extern u32 D_0034f240 asm("D_0034f240");
 void func_00192260(u32, s32) asm("func_00192260");
 void YS__LIBRETTO__Read(void) asm("YS__LIBRETTO__Read");
-void func_001a3a50(void) asm("func_001a3a50");
+void YS__EFFECT__Read(void) asm("YS__EFFECT__Read");
 void func_001a64c0(void) asm("func_001a64c0");
 void YS__PRIZE__Read(void) asm("YS__PRIZE__Read");
 void YS__PRIZEBOX__Read(void) asm("YS__PRIZEBOX__Read");
@@ -410,7 +410,7 @@ void YS__AreaReadRequest(void) asm("YS__AreaReadRequest");
 void YS__AreaReadRequest(void) {
     func_00192260(D_0032bae0, 1040);
     YS__LIBRETTO__Read();
-    func_001a3a50();
+    YS__EFFECT__Read();
     if (!(D_0034f240 & 0x80000)) func_001a64c0();
     YS__PRIZE__Read();
     u32 v = D_0034f240;
@@ -451,8 +451,8 @@ void YS__PLAYER__AreaInit(void) asm("YS__PLAYER__AreaInit");
 void YS__SUMMON__Init(void) asm("YS__SUMMON__Init");
 void func_001d3b60(void) asm("func_001d3b60");
 void YS__EVENT_SKIP__ResetSkipFlag(void) asm("YS__EVENT_SKIP__ResetSkipFlag");
-void func_001a3a88(void) asm("func_001a3a88");
-void func_001ba718(void) asm("func_001ba718");
+void YS__EFFECT__Init(void) asm("YS__EFFECT__Init");
+void YS__ITEM_EFFECT__Init(void) asm("YS__ITEM_EFFECT__Init");
 void YS__PRIZE__Init(void) asm("YS__PRIZE__Init");
 void func_001b24c0(void) asm("func_001b24c0");
 void YS__UNIT__ActivateAll(void) asm("YS__UNIT__ActivateAll");
@@ -489,8 +489,8 @@ void YS__AreaStart(void) {
     YS__SUMMON__Init();
     func_001d3b60();
     YS__EVENT_SKIP__ResetSkipFlag();
-    func_001a3a88();
-    func_001ba718();
+    YS__EFFECT__Init();
+    YS__ITEM_EFFECT__Init();
     YS__PRIZE__Init();
     func_001b24c0();
     YS__UNIT__ActivateAll();
@@ -499,7 +499,7 @@ void YS__AreaStart(void) {
 
 // 00169308 (was src/anon/batch_w32.cpp)
 namespace n00169308 {
-void func_001a5e38(void) asm("func_001a5e38");
+void YS__MAGIC__ClearAll(void) asm("YS__MAGIC__ClearAll");
 void func_001ba740(void) asm("func_001ba740");
 void func_001b24c8(void) asm("func_001b24c8");
 void func_001bb468(void) asm("func_001bb468");
@@ -514,7 +514,7 @@ void AreaExit(void) asm("_ZN2YS8AreaExitEv");
 /*TARGET 00169308*/
 void AreaExit(void) asm("_ZN2YS8AreaExitEv");
 void AreaExit(void) {
-    func_001a5e38();
+    YS__MAGIC__ClearAll();
     func_001ba740();
     func_001b24c8();
     func_001bb468();

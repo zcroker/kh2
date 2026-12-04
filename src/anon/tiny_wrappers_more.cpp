@@ -155,8 +155,8 @@ u32 func_00197ea8(u32, u32, u32, u32);
 u32 YS__STDOBJ___OVR_post_exec(u32, u32, u32, u32);
 extern "C" u32 YS_STDOBJ_set_special_command(u32, u32, u32, u32) asm("_ZN2YS6STDOBJ19set_special_commandEi");
 u32 YS__STDOBJ__reset_special_command(u32, u32, u32, u32);
-u32 func_00199120(u32, u32, u32, u32);
-u32 func_001995f8(u32, u32, u32, u32);
+u32 event_slot_static_init_destruct(u32, u32, u32, u32);
+u32 event_watch_static_init_destruct(u32, u32, u32, u32);
 u32 func_0019b970(u32, u32, u32, u32);
 u32 func_0019eb60(u32, u32, u32, u32);
 u32 func_0019ec88(u32, u32, u32, u32);
@@ -168,18 +168,18 @@ u32 func_001a27f0(u32, u32, u32, u32);
 u32 func_001a3458(u32, u32, u32, u32);
 u32 func_001a3d70(u32, u32, u32, u32);
 u32 func_001a5b08(u32, u32, u32, u32);
-u32 func_001a68e0(u32, u32, u32, u32);
-u32 func_001a7530(u32, u32, u32, u32);
-u32 func_001a8020(u32, u32, u32, u32);
+u32 magic_static_init_destruct(u32, u32, u32, u32);
+u32 teamwork_static_init_destruct(u32, u32, u32, u32);
+u32 bg_static_init_destruct(u32, u32, u32, u32);
 u32 YS__TREASURE__TABLE___get(u32, u32, u32, u32);
-u32 func_001a8570(u32, u32, u32, u32);
+u32 treasure_table_static_init_destruct(u32, u32, u32, u32);
 u32 YS__MESSAGEDRAW__draw(u32, u32, u32, u32);
 u32 YS__MESSAGEDRAW__set_page(u32, u32, u32, u32);
 u32 func_001ab890(u32, u32, u32, u32);
 u32 func_001abd10(u32, u32, u32, u32);
-u32 func_001ac078(u32, u32, u32, u32);
+u32 YS__WINDOW_BASE__set_tail(u32, u32, u32, u32);
 u32 func_001ac2a8(u32, u32, u32, u32);
-u32 func_001ad948(u32, u32, u32, u32);
+u32 window_static_init_destruct(u32, u32, u32, u32);
 u32 func_001ae1b0(u32, u32, u32, u32);
 u32 func_001b03b0(u32, u32, u32, u32);
 u32 func_001b1c38(u32, u32, u32, u32);
@@ -190,11 +190,11 @@ u32 func_001b3330(u32, u32, u32, u32);
 u32 YS__PIERROT__dup_sheet(u32, u32, u32, u32);
 u32 YS__CHANGEFORM__exec(u32, u32, u32, u32);
 u32 func_001b8290(u32, u32, u32, u32);
-u32 func_001b8718(u32, u32, u32, u32);
+u32 libretto_static_init_destruct(u32, u32, u32, u32);
 extern "C" u32 YS_OBJ_ControlOff(u32, u32, u32, u32) asm("_ZN2YS3OBJ10ControlOffEi");
 extern "C" u32 YS_OBJ_ControlOn(u32, u32, u32, u32) asm("_ZN2YS3OBJ9ControlOnEi");
-u32 func_001ba060(u32, u32, u32, u32);
-u32 func_001ba798(u32, u32, u32, u32);
+u32 objlist_static_init_destruct(u32, u32, u32, u32);
+u32 item_effect_static_init_destruct(u32, u32, u32, u32);
 u32 YS__MISSION__SetCountWarningSe(u32, u32, u32, u32);
 u32 func_001bc188(u32, u32, u32, u32);
 u32 func_001c05b0(u32, u32, u32, u32);
@@ -205,39 +205,39 @@ u32 func_001c5060(u32, u32, u32, u32);
 u32 func_001c6c78(u32, u32, u32, u32);
 u32 func_001c7ab8(u32, u32, u32, u32);
 u32 func_001c8d40(u32, u32, u32, u32);
-u32 func_001c8e00(u32, u32, u32, u32);
+u32 mutex_static_init_destruct(u32, u32, u32, u32);
 u32 func_001cd548(u32, u32, u32, u32);
 u32 func_001ce668(u32, u32, u32, u32);
 u32 func_001cec70(u32, u32, u32, u32);
 u32 func_001d14b0(u32, u32, u32, u32);
 u32 YS__MISSION_COUNT__set(u32, u32, u32, u32);
 u32 func_001d3060(u32, u32, u32, u32);
-u32 func_001d3588(u32, u32, u32, u32);
-u32 func_001d3bc0(u32, u32, u32, u32);
+u32 entry_registry_static_init_destruct(u32, u32, u32, u32);
+u32 bghit_static_init_destruct(u32, u32, u32, u32);
 u32 YS__LIMIT_TABLE__MakeMenu(u32, u32, u32, u32);
 u32 func_001d4bb8(u32, u32, u32, u32);
 u32 YS__EVENT_SKIP__ResetSkipFlag(u32, u32, u32, u32);
 u32 func_001d6850(u32, u32, u32, u32);
-u32 func_001d7a08(u32, u32, u32, u32);
-u32 func_001d7a50(u32, u32, u32, u32);
+u32 YS__STOP__end(u32, u32, u32, u32);
+u32 YS__STOP__end_all(u32, u32, u32, u32);
 u32 YS__MISSION__SetGaugeParam(u32, u32, u32, u32);
 u32 func_001d9980(u32, u32, u32, u32);
 u32 func_001d9ca0(u32, u32, u32, u32);
 extern "C" u32 YS_JIGSAW_Get(u32, u32, u32, u32) asm("_ZN2YS6JIGSAW3GetEii");
 u32 func_001da420(u32, u32, u32, u32);
 u32 func_001dbb98(u32, u32, u32, u32);
-u32 func_001dbf78(u32, u32, u32, u32);
+u32 crowdeffect_static_init_destruct(u32, u32, u32, u32);
 u32 ryj__EFFECT_DATA__Setup(u32, u32, u32, u32);
 u32 ryj__EFFECT_DATA__Shift(u32, u32, u32, u32);
-u32 func_001ddc88(u32, u32, u32, u32);
+u32 ryj_effect_static_init_destruct(u32, u32, u32, u32);
 u32 ryj__PAX__init(u32, u32, u32, u32);
 u32 func_001de508(u32, u32, u32, u32);
 u32 func_001e0348(u32, u32, u32, u32);
-u32 func_001e0750(u32, u32, u32, u32);
-u32 func_001e0c50(u32, u32, u32, u32);
+u32 shake_static_init_destruct(u32, u32, u32, u32);
+u32 saveram_gumibattle_static_init_destruct(u32, u32, u32, u32);
 u32 func_001e2450(u32, u32, u32, u32);
-u32 func_001e34e0(u32, u32, u32, u32);
-u32 func_001e3538(u32, u32, u32, u32);
+u32 pppSetDrawFirst(u32, u32, u32, u32);
+u32 pppSetDrawLast(u32, u32, u32, u32);
 u32 func_001e6d28(u32, u32, u32, u32);
 u32 pppSetFogColor(u32, u32, u32, u32);
 u32 pppSetFogClamp(u32, u32, u32, u32);
@@ -304,7 +304,7 @@ u32 func_002c63c8(u32, u32, u32, u32);
 u32 func_002c6cd8(u32, u32, u32, u32);
 u32 func_002cb188(u32, u32, u32, u32);
 u32 Ti__Path__forward_pointer(u32, u32, u32, u32);
-u32 func_002ce598(u32, u32, u32, u32);
+u32 Ti__Path__calc_current_condition(u32, u32, u32, u32);
 u32 func_002ce910(u32, u32, u32, u32);
 u32 Ti__MiniGame__stop(u32, u32, u32, u32);
 u32 Ti__MiniGame___prepare_zone(u32, u32, u32, u32);
@@ -319,7 +319,7 @@ u32 func_002dcea8(u32, u32, u32, u32);
 u32 func_002dd968(u32, u32, u32, u32);
 u32 Ti__MG_ALEscape__task_update_camera(u32, u32, u32, u32);
 u32 Ti__MG_ALEscape__post_exec(u32, u32, u32, u32);
-u32 func_002e1878(u32, u32, u32, u32);
+u32 Ti__MG_ALEscape__exec(u32, u32, u32, u32);
 u32 Ti__MG_EHSidecar__exec(u32, u32, u32, u32);
 u32 Ti__MG_EHSidecar__post_exec(u32, u32, u32, u32);
 u32 Ti__MG_EHSidecar__update_camera(u32, u32, u32, u32);
@@ -342,18 +342,18 @@ u32 func_002eaee8(u32, u32, u32, u32);
 u32 func_002eb460(u32, u32, u32, u32);
 u32 func_002ec960(u32, u32, u32, u32);
 u32 func_002eccd0(u32, u32, u32, u32);
-u32 func_002ed268(u32, u32, u32, u32);
-u32 func_002ed478(u32, u32, u32, u32);
+u32 Ts__ACTION_LIMIT_HOVER__SetSpec(u32, u32, u32, u32);
+u32 Ts__TRINITY_SHOT_OBJ__Ensure(u32, u32, u32, u32);
 u32 func_002ee540(u32, u32, u32, u32);
 u32 func_002ee850(u32, u32, u32, u32);
-u32 func_002eefa8(u32, u32, u32, u32);
+u32 menu__Motion__start(u32, u32, u32, u32);
 u32 func_002eefc8(u32, u32, u32, u32);
 u32 func_002ef890(u32, u32, u32, u32);
 u32 func_002efb88(u32, u32, u32, u32);
 u32 func_002f0598(u32, u32, u32, u32);
 u32 func_002f1268(u32, u32, u32, u32);
-u32 func_002f1900(u32, u32, u32, u32);
-u32 func_002f1a38(u32, u32, u32, u32);
+u32 YS__SINGLETON_EFFECT__start_bind(u32, u32, u32, u32);
+u32 YS__SINGLETON_EFFECT__loop_end(u32, u32, u32, u32);
 u32 __ieee754_acosf(u32, u32, u32, u32);
 u32 __ieee754_atan2f(u32, u32, u32, u32);
 u32 __ieee754_expf(u32, u32, u32, u32);
@@ -633,7 +633,7 @@ u32 func_001a2898(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a2898: definition mo
 
 // 001a8598: _GLOBAL__I_ stub, now made by gcc in src/anon/unit_001a82f0.cpp
 
-u32 func_001aa668(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001aa668: definition moved into src/anon/unit_001a9130.cpp
+u32 YS__MESSAGEDRAW__set_window(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001aa668: definition moved into src/anon/unit_001a9130.cpp
 
 u32 YS__MESSAGEDRAW__set_line_space(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001aa6d0: definition moved into src/anon/unit_001a9130.cpp
 
@@ -729,7 +729,7 @@ u32 ryj__EFFECT__SetFogClamp(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dd1e8: de
 
 u32 ryj__EFFECT__Monochrome(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dd208: definition moved into src/anon/unit_001dbfd8.cpp
 
-u32 func_001ddcb0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ddcb0: definition moved into src/anon/unit_001dd920.cpp
+u32 ryj_effect_static_init(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ddcb0: definition moved into src/anon/unit_001dd920.cpp
 
 u32 ryj__PAX__Setup(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001de750: definition moved into src/anon/unit_001ddcf0.cpp
 
@@ -863,7 +863,7 @@ u32 sound_get_bgm_wave_filename_from_header(u32 a0, u32 a1, u32 a2, u32 a3);  //
 
 u32 func_002c0820(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c0820: definition moved into src/anon/unit_002bebd0.cpp
 
-u32 func_002c1990(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c1990: definition moved into src/anon/unit_002c10e0.cpp
+u32 worldmap__ActionDash__party_jump(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c1990: definition moved into src/anon/unit_002c10e0.cpp
 
 // 0x002c21e8: _GLOBAL__I_ stub, now made by gcc in src/anon/unit_002c1e80.cpp (file statics at 0x1e2bca0)
 
@@ -871,7 +871,7 @@ u32 func_002c23d8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c23d8: definition mo
 
 u32 func_002c5388(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c5388: definition moved into src/anon/unit_002c4ca8.cpp
 
-u32 func_002c55f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c55f0: definition moved into src/anon/unit_002c53c8.cpp
+u32 dk__WM_OBJ___OVR_post_exec(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c55f0: definition moved into src/anon/unit_002c53c8.cpp
 
 u32 func_002c5f48(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c5f48: definition moved into src/anon/unit_002c53c8.cpp
 
@@ -879,7 +879,7 @@ u32 func_002c5f60(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c5f60: definition mo
 
 u32 func_002c5f78(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c5f78: definition moved into src/anon/unit_002c53c8.cpp
 
-u32 func_002c5fa0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c5fa0: definition moved into src/anon/unit_002c53c8.cpp
+u32 worldmap__Player__endDash(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c5fa0: definition moved into src/anon/unit_002c53c8.cpp
 
 u32 func_002c6400(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c6400: definition moved into src/worldmap/cameramanager.cpp
 
@@ -913,11 +913,11 @@ u32 func_002d1f68(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d1f68: definition mo
 
 u32 func_002d2058(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d2058: definition moved into src/anon/unit_002cf260.cpp
 
-u32 func_002d2140(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d2140: definition moved into src/anon/unit_002cf260.cpp
+u32 Ti__MGOarashi___prepare_zone(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d2140: definition moved into src/anon/unit_002cf260.cpp
 
 u32 Ti__MGHachimitsu__stop(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d7408: definition moved into src/anon/unit_002d6f70.cpp
 
-u32 func_002d8d08(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d8d08: definition moved into src/anon/unit_002d6f70.cpp
+u32 Ti__MGHachimitsu__task_update_camera(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d8d08: definition moved into src/anon/unit_002d6f70.cpp
 
 u32 func_002dba28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002dba28: definition moved into src/anon/unit_002da040.cpp
 
@@ -933,9 +933,9 @@ u32 func_002e0858(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e0858: definition mo
 
 u32 func_002e1770(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e1770: definition moved into src/anon/unit_002de3c8.cpp
 
-u32 func_002e1788(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e1788: definition moved into src/anon/unit_002de3c8.cpp
+u32 Ti__MG_ALEscape__task_post_exec(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e1788: definition moved into src/anon/unit_002de3c8.cpp
 
-u32 func_002e18b8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e18b8: definition moved into src/anon/unit_002de3c8.cpp
+u32 Ti__MG_ALEscape__task_exec(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e18b8: definition moved into src/anon/unit_002de3c8.cpp
 
 // 002e2428: moved to src/anon/unit_002e1908.cpp
 

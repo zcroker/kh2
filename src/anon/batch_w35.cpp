@@ -67,7 +67,7 @@ void YS__SHEET__add_ap(u8* p, s32 n);  // 0x001a2668: definition moved into src/
 s32 YS__MEMBER__PartToMemberPart(s32 x);  // 0x001a8f10: definition moved into src/anon/unit_001a8618.cpp
 
 void func_001ac378(void*, u32, u32, u32, u32, u32, u32);
-void func_001aa668(void*, void*);
+void YS__MESSAGEDRAW__set_window(void*, void*);
 extern u8 D_00350bf0[];
 // 001ac8b0: moved to src/anon/unit_001abb28.cpp
 
@@ -117,7 +117,7 @@ u32 sa__EVENT__readBgmBuffAlloc(u32 a, u32 b, u32 c);  // 0x00225640: definition
 extern char D_01dad938[];
 extern char D_00371138[];
 extern u32 D_0033caf4;
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 void strlen(char*);  // strlen
 char* func_0022b7f0(void);  // 0022b7f0: moved to src/sasa/musical_2d.cpp (linked unit)
 
@@ -146,17 +146,17 @@ char* SOUND__getBgmFileName(u32 a);  // 0x002bd260: definition moved into src/an
 extern u8 D_00361980[];
 extern u8 D_003637e0[];
 typedef void (*VFn)(void*);
-void func_002bee58(u8* p);  // 0x002bee58: definition moved into src/anon/unit_002bebd0.cpp
+void worldmap__MessageWidget__dtor(u8* p);  // 0x002bee58: definition moved into src/anon/unit_002bebd0.cpp
 
 void func_00143e50(void*, u16, u32);
 void YS__BTLOBJ__set_hitback(void*, void*, f32);
-void func_002c5ff8(u8* p, u32 a);  // 0x002c5ff8: definition moved into src/anon/unit_002c53c8.cpp
+void worldmap__Player___OVR_touch_barrier(u8* p, u32 a);  // 0x002c5ff8: definition moved into src/anon/unit_002c53c8.cpp
 
 extern u8 D_003629e8[];
 void func_002e4a90(void*);  // in_even_range
-void func_002cea28(void*);
+void Ti__MiniGame__dtor_base(void*);
 void func_00105110(void*);
-void func_002dc788(u8* p);  // 0x002dc788: definition moved into src/anon/unit_002da040.cpp
+void Ti__MGJump__dtor_delete(u8* p);  // 0x002dc788: definition moved into src/anon/unit_002da040.cpp
 
 void func_00108398(void*);  // clear_quads_set_flags
 void Ti__Tim2__Tim2(u8* p);  // 0x002e5f70: definition moved into src/anon/unit_002e5f70.cpp
@@ -177,14 +177,14 @@ extern u32 D_00363c24;
 extern u32 D_01e2c0d0;
 u32 func_001708f8(u32, s32);
 u8* bar_find_nth(u32, u32, u32);  // entry_array_find_nth
-void func_002f1808(void);  // 0x002f1808: definition moved into src/anon/unit_002f17e0.cpp
+void YS__LANDING__Init(void);  // 0x002f1808: definition moved into src/anon/unit_002f17e0.cpp
 
 extern u8 D_0034a800[];
 extern u8 D_00347e60[];
 extern void* D_00347f98[];
 void func_002361d0(void*);
 void func_00239870(void*);
-void func_0031cec0(u8* p);  // 0x0031cec0: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__FACE__dtor(u8* p);  // 0x0031cec0: definition moved into src/anon/unit_0031b9e0.cpp
 
 extern void*** D_00347f80;
 typedef void (*VFn2)(void*, void*);
@@ -193,7 +193,7 @@ void func_00322e18(u8* p);  // 0x00322e18: definition moved into src/anon/unit_0
 extern u8 D_00363880[];
 void YI__LAYOUT__dtor(void*);  // set_vtbl_36eae8_then_call
 void YI__IMAGE_FREEZE__dtor(void*);  // set_vtbl_36eac8_then_call
-void func_00325aa0(u8* p);  // 0x00325aa0: definition moved into src/anon/unit_00324808.cpp
+void menu__LayoutWidget__dtor(u8* p);  // 0x00325aa0: definition moved into src/anon/unit_00324808.cpp
 }
 
 // Sets bit `i` in the bitset returned by func_002859a0 (if not already set).

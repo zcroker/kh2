@@ -40,9 +40,9 @@ s32 func_002766d0(void) asm("func_002766d0");
 void func_00138c10(s32, s32) asm("func_00138c10");
 s32 func_0028b040(s32) asm("func_0028b040");
 s8 *func_00276568(void) asm("func_00276568");
-void func_002ac268(s32, s32) asm("func_002ac268");
+void Tz__JmNewInfo__SetStoryFlg(s32, s32) asm("Tz__JmNewInfo__SetStoryFlg");
 s32 Tz__JmNewInfo__isStoryNew(s32, s32) asm("Tz__JmNewInfo__isStoryNew");
-s32 func_002ac110(s32, s32) asm("func_002ac110");
+s32 Tz__JmNewInfo__isStoryHist(s32, s32) asm("Tz__JmNewInfo__isStoryHist");
 extern s32 D_0035f200 asm("D_0035f200");
 extern Hdr *D_0035f594 asm("D_0035f594");
 extern s32 D_00374788 asm("D_00374788");
@@ -87,11 +87,11 @@ void Tz__JmStory__UpdateNewMark(void)
       u16 id = D_0035f594->e[i].id;
       if (off == 0)
       {
-        func_002ac268(c, id);
+        Tz__JmNewInfo__SetStoryFlg(c, id);
       }
       if (Tz__JmNewInfo__isStoryNew(c, id))
       {
-        func_00138c10((base + (off * 0x198)) + 0xa998, (func_002ac110(c, id)) ? (D_0037478c) : (D_00374788));
+        func_00138c10((base + (off * 0x198)) + 0xa998, (Tz__JmNewInfo__isStoryHist(c, id)) ? (D_0037478c) : (D_00374788));
       }
     }
     off += D_0035f594->e[i].n;

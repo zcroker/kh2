@@ -10,14 +10,14 @@ void* D_00350790 = 0;
 
 // 001a4db0 (from anon/tiny_auto80_fptr4.cpp)
 namespace n001a4db0 {
-u32 func_001c6e58(u32, u32, u32, u32) asm("func_001c6e58");
+u32 YS__PRIZEOBJ__PRIZEOBJ(u32, u32, u32, u32) asm("YS__PRIZEOBJ__PRIZEOBJ");
 extern u8 D_003507a0 asm("D_003507a0");
 u32 YS__PRIZE__PRIZE(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE__PRIZE");
 extern u32 D_00350790 asm("D_00350790");
 u32 YS__PRIZE__PRIZE(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14, r15, r16;
     r16 = r4;
-    u32 (*fp_call4_001c6e58)(u32, u32, u32, u32) = func_001c6e58;
+    u32 (*fp_call4_001c6e58)(u32, u32, u32, u32) = YS__PRIZEOBJ__PRIZEOBJ;
     r2 = fp_call4_001c6e58(r4, r5, r6, r7);
     r14 = (u32)&D_003507a0;
     *(u32*)((u32)r16 + (s32)(0)) = r14;
@@ -30,14 +30,14 @@ u32 YS__PRIZE__PRIZE(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001a4df0 (from anon/tiny_auto80_fptr4.cpp)
 namespace n001a4df0 {
-u32 func_001c6e58(u32, u32, u32, u32) asm("func_001c6e58");
+u32 YS__PRIZEOBJ__PRIZEOBJ(u32, u32, u32, u32) asm("YS__PRIZEOBJ__PRIZEOBJ");
 extern u8 D_003507a0 asm("D_003507a0");
 u32 func_001a4df0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a4df0");
 extern u32 D_00350790 asm("D_00350790");
 u32 func_001a4df0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14, r15, r16;
     r16 = r4;
-    u32 (*fp_call4_001c6e58)(u32, u32, u32, u32) = func_001c6e58;
+    u32 (*fp_call4_001c6e58)(u32, u32, u32, u32) = YS__PRIZEOBJ__PRIZEOBJ;
     r2 = fp_call4_001c6e58(r4, r5, r6, r7);
     r14 = (u32)&D_003507a0;
     *(u32*)((u32)r16 + (s32)(0)) = r14;
@@ -51,14 +51,14 @@ u32 func_001a4df0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001a4e30 (from anon/batch_w57.cpp)
 namespace n001a4e30 {
 void YS__SINGLETON_SE__dtor(void*) asm("YS__SINGLETON_SE__dtor");
-void func_0031e7f8(void*) asm("func_0031e7f8");
+void YS__VOICE_EE__dtor(void*) asm("YS__VOICE_EE__dtor");
 void func_0016a358(void*) asm("_Z16u_call4_0016a358jjjj");
 extern u8 D_003507a0 asm("D_003507a0");
 extern u8 D_003503e0 asm("D_003503e0");
 extern union DU { void* p; u8 c; } D_00350790 asm("D_00350790");
 void func_00105110(void*) asm("_ZN4AREA4FreeEPv");
 struct Base4 { void* vt; ~Base4() { func_0016a358(this); } };
-struct M2492 { u8 d[32]; ~M2492() { func_0031e7f8(this); } };
+struct M2492 { u8 d[32]; ~M2492() { YS__VOICE_EE__dtor(this); } };
 struct E12 { u8 d[12]; ~E12() { YS__SINGLETON_SE__dtor(this); } };
 struct C4 : Base4 {
     u8 p[2492 - 4]; M2492 m; E12 arr[2];
@@ -367,12 +367,12 @@ u32 YS__PRIZE__ClearAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, 
 // 001a5928 (from anon/batch_w1578_g.cpp)
 namespace n001a5928 {
 void* W1578_AREA_Alloc(u32) asm("_ZN4AREA5AllocEj");
-void func_001c70e8(void) asm("func_001c70e8");
+void YS__PRIZEEFFECT__Init(void) asm("YS__PRIZEEFFECT__Init");
 void* W1578_JmInfo_GetCharaData(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 void func_001a4df0(void*, void*, s32, s32) asm("func_001a4df0");
 void YS__PRIZE__Init(void) asm("YS__PRIZE__Init");
 void YS__PRIZE__Init(void) {
-    func_001c70e8();
+    YS__PRIZEEFFECT__Init();
     void* p = W1578_AREA_Alloc(0xa00);
     func_001a4df0(p, W1578_JmInfo_GetCharaData(0x5c3), 0x100, 0x60);
 }

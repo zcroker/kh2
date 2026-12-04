@@ -13,7 +13,7 @@ void func_0026e840(void);
 void func_00225e28(void);
 void dk__BGSE__terminate(void);
 void func_002427c0(void);
-void func_00197e68(void);
+void YS__EVENT__SetSkipFlag(void);
 void func_00287da0(void);
 void func_00242660(s32);
 extern u32 D_0035f10c;

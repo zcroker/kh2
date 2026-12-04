@@ -70,8 +70,8 @@ void BtlObj_pre_exec(void*) asm("_ZN2YS6BTLOBJ13_OVR_pre_execEv");
 s32 Obj_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
 void Obj_set_pos(void*, const QV1337*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 QV1337* YS__OBJ__get_pos(void*);
-QM1337* func_002d1f10(u8*);
-QM1337* func_002d1f00(u8*);
+QM1337* Ti__MGOarashi__pre_camera_matrix(u8*);
+QM1337* Ti__MGOarashi__camera_matrix(u8*);
 void YS__OBJ__set_wish_dir(void*, QV1337*);
 
 void Ti__MGOarashiPo___OVR_pre_exec(u8* self);  // 0x002d5f48: definition moved into src/anon/unit_002d4548.cpp

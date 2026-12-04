@@ -1,7 +1,6 @@
 /* fflush.c: newlib libc (libc/stdio/fflush.c), the copy the game links from the toolchain's libc.a.
  * Linked unit 0x302b18-0x302c28. Third-party code notice: rebuilt to match; not covered by this project's MIT License. newlib, Copyright (c) 1990 The Regents of the University of California (BSD license). */
 #include "local.h"
-asm("_fwalk = func_00303698");
 int _fwalk(struct _reent *, int (*)(FILE *));
 
 int fflush(register FILE *fp)

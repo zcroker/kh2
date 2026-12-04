@@ -66,7 +66,7 @@ extern f32 D_00362d88;
 s32 func_002ceb28(void);
 s32 func_002e0fe8(s32);
 Cam1998Mtx func_002e10d0(s32);
-Cam1998Mtx* func_002e10c0(s32);
+Cam1998Mtx* Ti__MG_ALEscape__pre_camera_matrix(s32);
 Cam1998Mtx34 func_002e1108(s32);
 Cam1998Vec* YS__OBJ__get_pos(Cam1998Act*);
 void func_0016ace0(Cam1998Act*, const Cam1998Vec&);

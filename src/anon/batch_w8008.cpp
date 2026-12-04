@@ -17,7 +17,7 @@ extern char D_0036e370[];
 extern char D_0036e378[];
 extern W8008Sys* D_00352130;
 W8008CD* w8008_GetCharaData(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
-s32 w8008_sprintf(char*, const char*, u32) asm("_Z16wtarget_002fee78jjjj");
+s32 w8008_sprintf(char*, const char*, u32) asm("_Z7sprintfjjjj");
 W8008Ent* bar_find_nth(void*, s32, s32);
 W8008Ent* bar_find_named(s32, s32, s32, s32);
 W8008Obj* w8008_StunEnd(void) asm("_ZN2YS6PLAYER7StunEndEv");

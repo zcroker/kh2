@@ -94,7 +94,7 @@ struct W1985Self {
 extern f32 D_00349e10;
 extern f32 D_00351fd8;
 extern W1985Mgr* D_00361f60;
-W1985Vec* func_002d1f30(W1985Mgr*);
+W1985Vec* Ti__MGOarashi__pre_camera_movement(W1985Mgr*);
 f32 func_001cbf50(f32);
 f32 cosf(f32);
 f32 sinf(f32);

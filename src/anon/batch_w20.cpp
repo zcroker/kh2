@@ -35,7 +35,7 @@ void func_001bc688(u8*);
 void func_00190128(u8*);
 void func_001ce378(void*);
 extern void* D_01d5ba78[];
-u8 func_002fd248(u32, u8*, u32, u32, void*);
+u8 bsearch(u32, u8*, u32, u32, void*);
 void KeLnsClm_Init(u8*);
 void func_00236c38(void*);
 void func_00106420(void*);
@@ -46,7 +46,7 @@ u32 func_00287bc0(void);
 void func_00276c50(u32, u32);
 u8* func_00294000(u32);
 void YS__ANMATR__each_trigger(u32, void*, void*);
-void func_002ef1b8(void);
+void menu__Motion__TriggerCallback(void);
 u32 func_0010c7e8(u32);
 void func_00117aa8(u32, u32);
 void func_0016a358(void*);
@@ -130,7 +130,7 @@ void YS__PLAYER_COMMAND__clear_override(u8* p);  // 0x001bde58: definition moved
 
 void func_001d6538(void** p);  // 0x001d6538: definition moved into src/anon/unit_001d63a8.cpp
 
-u8 func_001d7980(u32 a);  // 0x001d7980: definition moved into src/anon/unit_001d7458.cpp
+u8 YS__STOP__get_kind_data(u32 a);  // 0x001d7980: definition moved into src/anon/unit_001d7458.cpp
 
 // Clears flag 0x4000000 on every node of the list at D_00352ae0 (next at +0x28).
 void func_001ddc48(void);  // 0x001ddc48: definition moved into src/anon/unit_001dd920.cpp

@@ -47,7 +47,7 @@ void func_0019d480(void*);
 void func_00190128(void*);
 s32 YI__SEQUENCE__SetNumber(void*, u32);
 void func_001ac970(void*, u32, u32, u32, u32, u32, u32, u32);
-void func_001ac078(void*, u32, u32, u32);
+void YS__WINDOW_BASE__set_tail(void*, u32, u32, u32);
 void YS__MESSAGEDRAW__set_page(void*, u32);
 void YS__FADE__start(void*, f32, f32, f32);
 u8 func_00181500(u16);
@@ -93,7 +93,7 @@ void func_0017f540(void*, s32, f32, f32);
 void YS__MATH__MakeMatrix(void*, void*, void*);
 void YS__UNIT__InitMinigame(void);
 void YS__UNIT__SetPlayer(s32);  // store_global_35ed04
-void func_00319f88(void*);
+void YS__VOICE_IOP__dtor(void*);
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
 void func_00319fb0(void*);  // big_obj_dtor
@@ -102,7 +102,7 @@ void func_002cbed8(void*, void*);
 void YS__MOTION__cont_push(void*, s32, s32, f32, f32);
 u8* func_002eaf40(void*);
 void func_0017f5e0(void*, s32, s32, f32, f32);
-void func_002ed630(void*);
+void Ts__TRINITY_SHOT_EFFECT__exec_move(void*);
 void func_002ed720(void*);
 void func_001991a8(s32);
 void func_00239870(void*);
@@ -261,12 +261,12 @@ extern Q16 D_01e2be20;
 
 u32 u_call4_002ed830(u32 a, u32, u32, u32);  // 0x002ed830: definition moved into src/anon/unit_002ecdb0.cpp
 
-void func_002eda90(f32* p, f32 f);  // 0x002eda90: definition moved into src/anon/unit_002ecdb0.cpp
+void Ts__SKATEBOARDSCORE__add_count(f32* p, f32 f);  // 0x002eda90: definition moved into src/anon/unit_002ecdb0.cpp
 
 // Constructor: primary and secondary vtables, then registers with the manager.
 extern u8 D_00348590[];
 extern u8 D_00347e60[];
 extern u8 D_00347f98[];
 extern void* D_00347f80;
-void func_0031b0c0(u8* o);  // 0x0031b0c0: definition moved into src/anon/unit_003197d0.cpp
+void dk__COMMAND_DRAW__dtor_delete(u8* o);  // 0x0031b0c0: definition moved into src/anon/unit_003197d0.cpp
 }

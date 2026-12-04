@@ -51,7 +51,7 @@ extern "C" u32 YS_OBJ_can_capture_control(u32, u32, u32, u32) asm("_ZN2YS3OBJ19c
 u32 YS__OBJ__is_stop(u32, u32, u32, u32);
 u32 func_0019f670(u32, u32, u32, u32);
 extern "C" u32 YS_OBJ_is_hover(u32, u32, u32, u32) asm("_ZN2YS3OBJ8is_hoverEv");
-u32 func_001a27d8(u32, u32, u32, u32);
+u32 YS__SHEET__get_level(u32, u32, u32, u32);
 extern "C" u32 YS_EFFECT_GetSystemPax(u32, u32, u32, u32) asm("_ZN2YS6EFFECT12GetSystemPaxEv");
 u32 YS__MAGIC__Start(u32, u32, u32, u32);
 u32 func_001a8b28(u32, u32, u32, u32);  // get_data_1c7cc10
@@ -273,4 +273,4 @@ u32 func_0031eb18(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031eb18: definition mo
 
 u32 func_00320938(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00320938: definition moved into src/anon/unit_00320528.cpp
 
-u32 func_00321468(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321468: definition moved into src/anon/unit_00320528.cpp
+u32 YS__ACTION_NMGUN__calc_movement(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321468: definition moved into src/anon/unit_00320528.cpp

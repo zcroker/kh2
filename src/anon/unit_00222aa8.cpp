@@ -403,11 +403,11 @@ void func_002fdfc8(const char*, ...) asm("func_002fdfc8");
 // 0x001e2998: definition moved into src/anon/unit_001e0cb8.cpp
 
 // Print two messages and trap.
-void func_002233f0(u32 a, u32 b, u32 c) asm("func_002233f0");
+void ppp_assert_fail(u32 a, u32 b, u32 c) asm("ppp_assert_fail");
 // 0x001e2998: definition moved into src/anon/unit_001e0cb8.cpp
 
 // Print two messages and trap.
-void func_002233f0(u32 a, u32 b, u32 c) {
+void ppp_assert_fail(u32 a, u32 b, u32 c) {
     func_002fdfc8(D_00370bd8, a);  // device_vprintf_va
     func_002fdfc8(D_00370bf8, b, c);  // device_vprintf_va
     asm volatile("break");
@@ -424,8 +424,8 @@ extern char D_00370bd8[] asm("D_00370bd8");
 extern char D_00370bf8[] asm("D_00370bf8");
 extern char D_00370c10[] asm("D_00370c10");
 /*TARGET 00223448*/
-void func_00223448(u32 a, u32 b, u32 c, u32 d) asm("func_00223448");
-void func_00223448(u32 a, u32 b, u32 c, u32 d) {
+void ppp_assert_fail_msg(u32 a, u32 b, u32 c, u32 d) asm("ppp_assert_fail_msg");
+void ppp_assert_fail_msg(u32 a, u32 b, u32 c, u32 d) {
     func_002fdfc8(D_00370bd8, a);  // device_vprintf_va
     func_002fdfc8(D_00370bf8, b, c);  // device_vprintf_va
     func_002fdfc8(D_00370c10, d);  // device_vprintf_va
@@ -439,9 +439,9 @@ extern char D_00370c20[] asm("D_00370c20");
 s32 func_002fdfc8(const char*, ...) asm("func_002fdfc8");
 /*TARGET 002234c0*/
 // device_vprintf_va
-void func_002234c0(const char* name, f32* m) asm("func_002234c0");
+void ppp_print_matrix(const char* name, f32* m) asm("ppp_print_matrix");
 // device_vprintf_va
-void func_002234c0(const char* name, f32* m) {
+void ppp_print_matrix(const char* name, f32* m) {
     func_002fdfc8(D_00370c20, name, m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], m[9], m[10], m[11], m[12], m[13], m[14], m[15]);  // device_vprintf_va
 }
 }  // namespace n002234c0
@@ -455,9 +455,9 @@ void func_002fdfc8(const char*, u32, double, double, double, double) asm("func_0
 extern const char D_00370c68[] asm("D_00370c68");
 /*TARGET 00223608*/
 // Debug print of a vec4 (floats promoted through the soft-double helper).
-void func_00223608(u32 x, f32* v) asm("func_00223608");
+void ppp_print_vector(u32 x, f32* v) asm("ppp_print_vector");
 // Debug print of a vec4 (floats promoted through the soft-double helper).
-void func_00223608(u32 x, f32* v) {
+void ppp_print_vector(u32 x, f32* v) {
     func_002fdfc8(D_00370c68, x, fptodp(v[0]), fptodp(v[1]), fptodp(v[2]), fptodp(v[3]));  // device_vprintf_va
 }
 }  // namespace n00223608
@@ -498,9 +498,9 @@ extern f32 D_00359a20[] asm("D_00359a20");
 extern PrtEnt* D_00354680 asm("D_00354680");
 extern s32 D_00354684 asm("D_00354684");
 void func_0021cda0(s32) asm("func_0021cda0");
-PrtReq* func_0021e988(void) asm("func_0021e988");
-PrtReq* func_0021e998(void) asm("func_0021e998");
-PrtReq* func_0021e9a8(void) asm("func_0021e9a8");
+PrtReq* ppp_spr_buffer_a(void) asm("ppp_spr_buffer_a");
+PrtReq* ppp_spr_buffer_b(void) asm("ppp_spr_buffer_b");
+PrtReq* ppp_spr_buffer_flip(void) asm("ppp_spr_buffer_flip");
 void func_0021cdd0(u8*, PrtReq*) asm("func_0021cdd0");
 void func_001e7538(void) asm("func_001e7538");
 void func_0020e0a0(void) asm("func_0020e0a0");
@@ -512,8 +512,8 @@ void func_002236d0(u32 idx, u8* rgba, u8 mode) asm("func_002236d0");
 // and scaled by the entry's control bytes, then steps the entry's frame.
 void func_002236d0(u32 idx, u8* rgba, u8 mode) {
     func_0021cda0(mode);
-    PrtReq* r0 = func_0021e988();
-    PrtReq* r1 = func_0021e998();
+    PrtReq* r0 = ppp_spr_buffer_a();
+    PrtReq* r1 = ppp_spr_buffer_b();
     if (rgba[3] >= 255) r0->type = r1->type = 2;
     else r0->type = r1->type = 0;
     r0->f8 = r1->f8 = 0.0f;
@@ -532,7 +532,7 @@ void func_002236d0(u32 idx, u8* rgba, u8 mode) {
         u8* w = (u8*)&e->w;
         if (e->w != sc) ctl = w;
         if (ctl && !ctl[0]) continue;
-        PrtReq* r = func_0021e9a8();
+        PrtReq* r = ppp_spr_buffer_flip();
         if (ctl) {
             r->rgba[3] = ctl[0];
             sc = ctl[3];
@@ -619,9 +619,9 @@ struct PrtEnt64 { u8 pad0[48]; f32 pos[3]; f32 w; } __attribute__((aligned(16)))
 extern PrtEnt64* D_00354688 asm("D_00354688");
 extern s32 D_0035468c asm("D_0035468c");
 void func_0021cda0(s32) asm("func_0021cda0");
-PrtReq* func_0021e988(void) asm("func_0021e988");
-PrtReq* func_0021e998(void) asm("func_0021e998");
-PrtReq* func_0021e9a8(void) asm("func_0021e9a8");
+PrtReq* ppp_spr_buffer_a(void) asm("ppp_spr_buffer_a");
+PrtReq* ppp_spr_buffer_b(void) asm("ppp_spr_buffer_b");
+PrtReq* ppp_spr_buffer_flip(void) asm("ppp_spr_buffer_flip");
 void func_0021cdd0(u8*, PrtReq*) asm("func_0021cdd0");
 void func_001e7538(void) asm("func_001e7538");
 void func_0020e0a0(void) asm("func_0020e0a0");
@@ -629,8 +629,8 @@ void func_0020e0a0(void) asm("func_0020e0a0");
 void func_00223af8(u32 idx, u8* rgba, u8 mode) asm("func_00223af8");
 void func_00223af8(u32 idx, u8* rgba, u8 mode) {
     func_0021cda0(mode);
-    PrtReq* r0 = func_0021e988();
-    PrtReq* r1 = func_0021e998();
+    PrtReq* r0 = ppp_spr_buffer_a();
+    PrtReq* r1 = ppp_spr_buffer_b();
     if (rgba[3] >= 255) r0->type = r1->type = 2;
     else r0->type = r1->type = 0;
     r0->f8 = r1->f8 = 0.0f;
@@ -649,7 +649,7 @@ void func_00223af8(u32 idx, u8* rgba, u8 mode) {
         u8* w = (u8*)&e->w;
         if (e->w != sc) ctl = w;
         if (ctl && !ctl[0]) continue;
-        PrtReq* r = func_0021e9a8();
+        PrtReq* r = ppp_spr_buffer_flip();
         if (ctl) {
             r->rgba[3] = ctl[0];
             sc = ctl[3];
@@ -722,9 +722,9 @@ extern FMTX D_01d9e8c0 asm("D_01d9e8c0");
 extern PrtMtx* D_00354688 asm("D_00354688");
 extern s32 D_0035468c asm("D_0035468c");
 void func_0021cda0(s32) asm("func_0021cda0");
-PrtReq* func_0021e988(void) asm("func_0021e988");
-PrtReq* func_0021e998(void) asm("func_0021e998");
-PrtReq* func_0021e9a8(void) asm("func_0021e9a8");
+PrtReq* ppp_spr_buffer_a(void) asm("ppp_spr_buffer_a");
+PrtReq* ppp_spr_buffer_b(void) asm("ppp_spr_buffer_b");
+PrtReq* ppp_spr_buffer_flip(void) asm("ppp_spr_buffer_flip");
 void func_0021cdd0(u8*, PrtReq*) asm("func_0021cdd0");
 void func_001e7538(void) asm("func_001e7538");
 void func_0020e0a0(void) asm("func_0020e0a0");
@@ -736,8 +736,8 @@ void func_00223e98(u32 idx, u8* rgba, u8 mode, s32 unused, u32 n, f32 scale, f32
     PrtAnim* anim; PrtFrame* fr;
     f32 step = len / n;
     func_0021cda0(mode);
-    PrtReq* r0 = func_0021e988();
-    PrtReq* r1 = func_0021e998();
+    PrtReq* r0 = ppp_spr_buffer_a();
+    PrtReq* r1 = ppp_spr_buffer_b();
     if (rgba[3] >= 255) r0->type = r1->type = 2;
     else r0->type = r1->type = 0;
     r0->f8 = r1->f8 = 0.0f;
@@ -753,7 +753,7 @@ u8* ctl = 0; f32 sc = 1.0f; f32 off = -(n * 0.5f * step); u32 frame = 0;
         if (e->m[3][3] != 1.0f) ctl = w;
         if (ctl && !ctl[0]) continue;
         for (u32 j = 0; j < n; j++) {
-            PrtReq* r = func_0021e9a8();
+            PrtReq* r = ppp_spr_buffer_flip();
             if (ctl) {
                 r->rgba[3] = ctl[0];
                 sc = ctl[3];

@@ -1,4 +1,4 @@
-// Partial asm in func_00198290: three small asm statements only fix sched2 order of the member re-init (same as twin func_001980d0).
+// Partial asm in YS__STDOBJ__STDOBJ: three small asm statements only fix sched2 order of the member re-init (same as twin YS__STDOBJ__STDOBJ_base).
 // Partial asm in dk__WM_LANDING_INFO__setupKey: one hand-written li of the loop constant fixes preheader order; rest is plain C.
 #include "../common/types.h"
 extern "C" {
@@ -24,7 +24,7 @@ struct Self {
     Sub subs[1];      // 0x278 (overlaps 0x290)
 };
 extern "C" {
-s32 func_002c22f0(s32);
+s32 worldmap__Key__getOpenNum(s32);
 s32 func_002c2358(s32);
 void dk__Sprite__create(Sub*, s32, s32, s32, s32, s32);
 void func_001396b0(Sub*);

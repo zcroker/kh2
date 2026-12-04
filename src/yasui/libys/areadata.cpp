@@ -56,7 +56,7 @@ extern char D_0036c7b8[] asm("D_0036c7b8");
 s32 func_001051a0(void*, const char*) asm("func_001051a0");
 void func_00170c00(void*) asm("func_00170c00");
 s32 func_00105140(const char*, s32) asm("func_00105140");
-void func_002fee78(char*, const char*, ...) asm("func_002fee78");
+void sprintf(char*, const char*, ...) asm("sprintf");
 s32 func_001688c8(const char*) asm("func_001688c8");
 void* YS__CACHE_BUFF__FixAlloc(s32) asm("YS__CACHE_BUFF__FixAlloc");  // alloc_align128
 void YS__FILE__ReadBarBack(const char*, void*, s32, s32) asm("YS__FILE__ReadBarBack");
@@ -67,7 +67,7 @@ void YS__AREADATA__Init(const char* name) {
     char buf[48];
     if (func_001051a0(&D_01c60530, name)) return;
     if (D_0034ecf4) func_00170c00(D_0034ecf4);
-    func_002fee78(buf, D_0036c7b8, func_00105140(name, 0));
+    sprintf(buf, D_0036c7b8, func_00105140(name, 0));
     D_0034ecf4 = YS__CACHE_BUFF__FixAlloc((func_001688c8(buf) + 2047) & ~2047);  // alloc_align128
     YS__FILE__ReadBarBack(buf, D_0034ecf4, 0, 0);
     D_01c60530 = *(const Name10*)name;
@@ -248,7 +248,7 @@ void func_001a9110(s32*) asm("func_001a9110");
 void func_001bb288(s32, s32*) asm("func_001bb288");
 s32 strlen(const char*) asm("strlen");
 s32 strncmp(const char*, const char*, s32) asm("strncmp");
-void func_002fee78(char*, const char*, ...) asm("func_002fee78");
+void sprintf(char*, const char*, ...) asm("sprintf");
 void func_00170518(char*, s32, s32) asm("func_00170518");
 s32 W1639_CheckFlag(s32) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 void W1639_SetFlag(s32) asm("_ZN2YS8PROGRESS7SetFlagEi");
@@ -334,9 +334,9 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
     case 22: {
         const char* s = (const char*)code->arg;
         if (strncmp(s, D_0034ecf8, strlen(D_0034ecf8)) == 0)
-            func_002fee78(D_01c60560, s, D_0033caf0);
+            sprintf(D_01c60560, s, D_0033caf0);
         else
-            func_002fee78(D_01c60560, s, D_0033caf4);
+            sprintf(D_01c60560, s, D_0033caf4);
         func_00170518(D_01c60560, 950, 0);
         break;
     }

@@ -141,7 +141,7 @@ V1d65f8* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void func_001c2858(void*, V1d65f8*, void*, void*) asm("func_001c2858");
 s32 YS__MASSOBJ__APPEAR_ITER__exec(void*, V1d65f8*, s32) asm("YS__MASSOBJ__APPEAR_ITER__exec");
 O1d65f8* YS__SIZEBLOCK__alloc(void*, s32, void*) asm("YS__SIZEBLOCK__alloc");
-void func_001dbc58(O1d65f8*, T1d65f8*, V1d65f8*, V1d65f8*) asm("func_001dbc58");
+void YS__CROWDEFFECT__CROWDEFFECT(O1d65f8*, T1d65f8*, V1d65f8*, V1d65f8*) asm("YS__CROWDEFFECT__CROWDEFFECT");
 void func_001ce618(void) asm("func_001ce618");
 extern V1d65f8 D_01d5ba78 asm("D_01d5ba78");
 extern V1d65f8 D_01d5ba88 asm("D_01d5ba88");
@@ -156,7 +156,7 @@ void YS__CROWD_N_MU060___OVR_appear(T1d65f8* self, void* a, void* b) {
     YS__BG__GetGroundPos((u32)&v, (u32)&v, 4, 1000.0f, 200.0f);
     v.y -= sel->z;
     O1d65f8* o = YS__SIZEBLOCK__alloc((u8*)s + 20, 96, __builtin_return_address(0));
-    func_001dbc58(o, s, &v, sel);
+    YS__CROWDEFFECT__CROWDEFFECT(o, s, &v, sel);
     o->v40 = sub_1d65f8(v, *YS__OBJ__get_pos(self));
     o->v40.w = 1.0f;
     o->owner = self;

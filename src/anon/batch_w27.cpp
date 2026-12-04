@@ -73,8 +73,8 @@ struct Tbl196618 { u16 count; Pair196618 e[1]; };
 extern Tbl196618* D_01c61b08;
 s32 func_00196618(s32 a, s32 b);  // 0x00196618: definition moved into src/anon/unit_00195d00.cpp
 
-s32 func_0019c090(void*);  // obj_is_enabled
-s32 func_0019c0f8(u8* p);  // 0x0019c0f8: definition moved into src/anon/unit_0019ba60.cpp
+s32 YS__OBJ__is_jump(void*);  // obj_is_enabled
+s32 YS__OBJ__can_land(u8* p);  // 0x0019c0f8: definition moved into src/anon/unit_0019ba60.cpp
 
 void func_00190128(void*);
 void func_0019ca20(void*);
@@ -112,7 +112,7 @@ struct Lerp1d3000 { u8 pad[240]; f32 hiVal; f32 loVal; f32 hi; f32 lo; };
 extern Lerp1d3000* D_00352130;
 f32 func_001d3000(f32 x);  // 0x001d3000: definition moved into src/anon/unit_001d2810.cpp
 
-void func_001d3878(void*);
+void YS__VACUUM__dtor(void*);
 void func_00105110(void*);
 extern u8* D_01d5ba20;
 // 001d3b68: moved to src/anon/unit_001d35e0.cpp
@@ -158,7 +158,7 @@ extern void** D_0035f58c;
 void func_00295810(void);  // 0x00295810: definition moved into src/anon/unit_00292e60.cpp
 
 u8* func_002a9d68(void);
-void func_002aab90(u32 n);  // 0x002aab90: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmNewInfo__SetBattleFlg(u32 n);  // 0x002aab90: definition moved into src/anon/unit_002a99c8.cpp
 
 void func_00185ed8(void*, u32, u32, u32);
 extern u32 D_00361810;
@@ -170,23 +170,23 @@ void func_001c11a8(u32);
 void func_00197780(void);
 void YS__EVENT__LayerOn(void);
 void func_00139858(u32);
-void func_002bfaf0(void);  // 0x002bfaf0: definition moved into src/anon/unit_002bebd0.cpp
+void worldmap__Event__dtor(void);  // 0x002bfaf0: definition moved into src/anon/unit_002bebd0.cpp
 
 extern u32 D_00361f70;
 extern u32 D_00361f60;
 void Ti__MGObj__release_work(void*);
-void func_002ceaa8(u8* p);  // 002ceaa8: moved to src/taito/minigame_base.cpp (linked unit)
+void Ti__MiniGame__dtor_delete(u8* p);  // 002ceaa8: moved to src/taito/minigame_base.cpp (linked unit)
 
 extern u32 D_0034ee08;
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
 void func_00319fb0(void*);  // big_obj_dtor
-void func_002cffe0(u8* p);  // 0x002cffe0: definition moved into src/anon/unit_002cf260.cpp
+void Ti__MGObj__dtor(u8* p);  // 0x002cffe0: definition moved into src/anon/unit_002cf260.cpp
 
 extern u32 D_003625a8;
-void func_002e70b0(void*);
-void func_002cea28(void*);
-void func_002d7338(u8* p);  // 0x002d7338: definition moved into src/anon/unit_002d6f70.cpp
+void Ti__Afp__dtor(void*);
+void Ti__MiniGame__dtor_base(void*);
+void Ti__MGHachimitsu__dtor(u8* p);  // 0x002d7338: definition moved into src/anon/unit_002d6f70.cpp
 
 extern u32 D_003625e0;
 void func_002d0ea8(void*);
@@ -200,7 +200,7 @@ extern u32 D_01e2be20[4];
 void sceVu0TransposeMatrix(void* d, void* s);  // 0x002f3dd8: definition moved into src/sdk/libvu0_002f3cd8.s
 
 // strstr
-char* func_002ff918(char* s, char* sub);  // 0x002ff918: definition moved into src/newlib/libc/strstr.c
+char* strstr(char* s, char* sub);  // 0x002ff918: definition moved into src/newlib/libc/strstr.c
 
 
 
@@ -209,7 +209,7 @@ extern u32 D_00347f98;
 void YI__LAYOUT__dtor(void*);  // set_vtbl_36eae8_then_call
 void YI__IMAGE_FREEZE__dtor(void*);  // set_vtbl_36eac8_then_call
 void func_0023ee68(void*);
-void func_0031cdd8(u8* p);  // 0x0031cdd8: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__Layout__dtor_delete(u8* p);  // 0x0031cdd8: definition moved into src/anon/unit_0031b9e0.cpp
 
 void func_0031f340(u8* p);  // 0x0031f340: definition moved into src/anon/unit_0031f2f8.cpp
 

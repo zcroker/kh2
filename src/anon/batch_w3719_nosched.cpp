@@ -8,5 +8,5 @@ struct G { Vq a, b, c, res; u8 pad40[0x2c]; f32 v; u64 flags; };
 extern G D_01d498d0;
 extern u32 D_w asm("D_01d49940");
 extern "C" {
-void func_001c70e8(void);  // 0x001c70e8: definition moved into src/anon/unit_001c70e8.cpp
+void YS__PRIZEEFFECT__Init(void);  // 0x001c70e8: definition moved into src/anon/unit_001c70e8.cpp
 }

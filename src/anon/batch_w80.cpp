@@ -292,14 +292,14 @@ void func_00106420(void*);
 U0_Info* YS__COLLISION_DATA__select(u32, u32, U0_Info*);  // find_byte1_entry
 u32 func_001b7850(U0_Chr*, u32, u32);
 s32 YS__OBJENTRY__is_exist_mset(void);
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 s32 func_0016f7a0(u32);  // get_bit28
 s32 YS__OBJENTRY__AllocFriendPriority(u32);  // in_id_special_range
 s32 func_00170978(char*);
-char* func_002ff8b0(char*, s32);
+char* strrchr(char*, s32);
 void func_002ff2e8(char*, const char*);
 void YS__CACHE_BUFF__remove_header(U0_Blk*, u32);
-s32 func_0019c090(U0_Act*);  // obj_is_enabled
+s32 YS__OBJ__is_jump(U0_Act*);  // obj_is_enabled
 s32 YS__OBJ__can_control(U0_Act*);  // vtable_call_slot64_flags
 U0_Mot* func_00177860(U0_Act*);
 void func_0016bd60(U0_Act*, u32);
@@ -307,7 +307,7 @@ s32 func_0019c400(U1_Turn*);
 f32 func_002f8ad0(f32, f32);
 f32 func_0017ce10(f32);
 void func_0016aeb8(U1_Turn*, f32);
-void func_002cb708(void*);
+void Ti__Path__dtor_delete(void*);
 void func_00105110(void*);
 void* YS__UNIT_GROUP__get_path(void*, u32);
 void* YS__UNIT__GetPath(u32);
@@ -316,8 +316,8 @@ void* Ti__Path__Create(U1_Eff*, void*, HasF4*, f32);
 s32 func_001d96e8(s32, s32);
 void YS__MESSAGE__Sprintf(char*, const char*, s32);
 void func_00192e50(u32, char*, u32, char*, char*, char*, char*, char*, char*);
-s32 func_0019f528(u8*, s32);  // test_bit_by_index
-s32 func_0019f550(u8*, s32);  // test_bit_addressable
+s32 bitset_test(u8*, s32);  // test_bit_by_index
+s32 bitset_test_after_count(u8*, s32);  // test_bit_addressable
 U2_Lvl* YS__LEVELUP__Get(void*, u32);
 void YS__LEVELUP__exec(U2_Lvl*, void*, u32, u32);
 void YS__LEVELUP__ShowEffect(U2_GrowOwn*);
@@ -378,13 +378,13 @@ s32 func_002a43b0(U18_Evt*);
 void func_00139510(void*);
 s32 se3d_node_is_playing(U20_Fade*);
 void func_002bb5f8(U20_Fade*);
-void func_002bb8b0(U20_Fade*);
+void SE3D__checkVolume(U20_Fade*);
 void func_002b9728(u32, u32, s32, s32);
 void func_002b95e8(u32, u32, s32, s32);
 void func_002bc358(u32, u32);
 void func_00239870(u8*);
-void func_0031e668(u8*);
-void func_001ac5b8(u8*);
+void YI__WIN_SEQ__dtor(u8*);
+void YS__WINDOW__dtor_base(u8*);
 void func_001c11a8(u32);
 void func_0014c9f0(u32);
 void func_00320fa8(u8*);
@@ -396,7 +396,7 @@ s32 Ti__MiniGame__obj_is_visible_2(U23_Ai*, U23_AiTgt*);
 U24_W80Eff* YS__SIZEBLOCK__alloc(U24_W80Heap*, u32, void*);  // record_index_calc
 void func_002ed8a0(void);
 void func_002ed558(U24_W80Eff*, U24_W80Own*, u32, u32, void (*)(void));
-void func_002ed5a8(U24_W80Eff*);
+void Ts__TRINITY_SHOT_EFFECT__init(U24_W80Eff*);
 void func_00319d30(u8*);
 
 void w80_MenuCursor_Create(U11_CurObj* c, u32 a1, u32 a2, u32 a3, u32 sprA, u32 t1, u32 t2, s32 t3, u32 st) asm("_ZN2Tz10MenuCursor6CreateEz");
@@ -404,7 +404,7 @@ void w80_JmBattle_LeaveAllInner(void) asm("_ZN2Tz8JmBattle13LeaveAllInnerEv");
 
 static inline bool func_00170b30_locked(U0_Blk* b) { return b->f40 >= 10000; }
 static inline bool func_00179450_flag(U0_Act* a) { return (a->sub->f8 & 2) || (a->f352 & 0x40); }
-static inline bool func_00179450_busy(U0_Act* a) { bool b = func_0019c090(a) || func_00179450_flag(a); return b == false; }
+static inline bool func_00179450_busy(U0_Act* a) { bool b = YS__OBJ__is_jump(a) || func_00179450_flag(a); return b == false; }
 // clear the low two flag bits of every entry matching id (-1 = all)
 void kn__ModelSKL__hidePart(U0_Obj* p, u8* flags, s32 id);  // 0x001214c0: definition moved into src/anon/unit_00120520.cpp
 void func_00131da8(U0_Node* n);  // 0x00131da8: definition moved into src/anon/unit_00131418.cpp
@@ -505,11 +505,11 @@ void func_003259a0(u8* o);  // 0x003259a0: definition moved into src/anon/unit_0
 // 0x1c81d0: moved to src/yasui/libys/summon.cpp
 
 
-s32 func_002d8a78(U23_Ai* a, U23_AiTgt* t);  // 0x002d8a78: definition moved into src/anon/unit_002d6f70.cpp
+s32 Ti__MGHachimitsu__obj_leave_ok(U23_Ai* a, U23_AiTgt* t);  // 0x002d8a78: definition moved into src/anon/unit_002d6f70.cpp
 void Ti__MG_ALEscape___check_collision(U23_W80Obj* o, void* p, const U23_W80Vec* ofs, U23_W80Vec* acc);  // 0x002e1668: definition moved into src/anon/unit_002de3c8.cpp
 
 
-U24_W80Eff* func_002ed350(U24_W80Own* own, u32 a1, const U24_W80Param* prm, u32 a3, const U24_W80Vec* pos);  // 0x002ed350: definition moved into src/anon/unit_002ecdb0.cpp
+U24_W80Eff* Ts__TRINITY_SHOT_OBJ__start(U24_W80Own* own, u32 a1, const U24_W80Param* prm, u32 a3, const U24_W80Vec* pos);  // 0x002ed350: definition moved into src/anon/unit_002ecdb0.cpp
 
 
 void func_00319870(u8* p);  // 0x00319870: definition moved into src/anon/unit_003197d0.cpp

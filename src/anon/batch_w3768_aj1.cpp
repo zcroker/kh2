@@ -40,7 +40,7 @@ s32 func_001bc050(void);
 s32 YS__COMMAND_SLOT__CanDrive(BtlCmd*, BtlObj*);
 s32 func_001bf140(s32, u8);
 s32 func_001c8ab0(void);
-s32 func_001c8db8(void*, s32);
+s32 YS__MUTEX__is_lock(void*, s32);
 s32 func_001c9c00(void);
 
 s32 YS__COMMAND_SLOT__GetStatus(BtlCmd* cmd, BtlObj* obj);  // 0x001bc2a8: definition moved into src/anon/unit_001bc2a8.cpp

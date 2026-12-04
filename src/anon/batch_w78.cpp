@@ -228,8 +228,8 @@ extern u32 D_0034e948;
 void func_001d6f28(s32 n);  // 0x001d6f28: definition moved into src/anon/unit_001d68e0.cpp
 
 void func_002fdfc8(const char*, ...);  // device_vprintf_va
-u8* func_001e3650(void*);  // ptr_add4
-s32* func_001e3660(u8*, s32);
+u8* ppp_counted_list_items(void*);  // ptr_add4
+s32* ppp_counted_list_skip(u8*, s32);
 void func_001e5220(u32, s32);
 extern char D_0036e978[];
 extern char D_0036ed60[];
@@ -263,7 +263,7 @@ extern u32 D_01d9eaa4;
 u32 func_0021d048(u8*, W78Prm*, u32);
 
 extern u8* volatile D_01d9e6e8v asm("D_01d9e6e8");
-void func_0021eb50(u8*, u8*);
+void ppp_rot_matrix_xzy(u8*, u8*);
 static inline void w78_scale(u8* v, u32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(v), "r"(s) : "memory");
 }
@@ -311,7 +311,7 @@ extern u8 D_0035e359;
 extern char D_00371300[];
 extern char D_00371320[];
 u32 func_00232348(void);
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 s32 strncmp(const char*, const char*, s32);
 void SOUND__voicePlay(u32, u32, s32, s32);
 // Plays the title voice lines when the event name matches.
@@ -385,8 +385,8 @@ struct W78Mot { u32 obj; u32 x4; s16 a8; s16 pad; s16 a12; s16 pad2; u16 a16; };
 s32 Tz__JmTreasure__Cur2WorldId(s32);
 s32 func_002a4430(void);
 s32 func_002a43f0(void);
-void func_002ac8e0(s32);
-void func_002ab728(s32);
+void Tz__JmNewInfo__SetPuzzleInfoFlg(s32);
+void Tz__JmNewInfo__SetTreasureFlg(s32);
 void Tz__JmNewInfo__SetNaviFlg(s32);
 void Tz__JmTreasure__UpdateList(void);
 extern u8* D_0035f5e4;
@@ -400,7 +400,7 @@ static inline u32 w78_bit(u32* bits, u32 i) { return bits[i >> 5] & (1 << (i & 3
 
 u8* YS__TREASURE__TABLE__Each(u8*);
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8);
-void func_002ab728(s32 id);  // 0x002ab728: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmNewInfo__SetTreasureFlg(s32 id);  // 0x002ab728: definition moved into src/anon/unit_002a99c8.cpp
 
 extern s32 D_0035f62c;
 extern s32 D_0035f628;

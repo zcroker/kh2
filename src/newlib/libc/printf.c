@@ -3,7 +3,6 @@
  * MIT License. newlib, Copyright (c) 1990 The Regents of the University of California (BSD license). */
 #include "newlib.h"
 #include <stdarg.h>
-asm("vfprintf = func_002ffd00");
 int _vfprintf_r(struct _reent *, FILE *, const char *, va_list);
 int vfprintf(FILE *, const char *, va_list);
 

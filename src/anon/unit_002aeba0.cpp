@@ -24,7 +24,7 @@ void func_0023f848(void*) asm("func_0023f848");
 void func_00106420(void*) asm("func_00106420");
 void func_00106450(void*) asm("func_00106450");
 void func_0031acc0(void*) asm("func_0031acc0");
-void func_0031abd8(void*) asm("func_0031abd8");
+void dk__Sprite__dtor(void*) asm("dk__Sprite__dtor");
 void func_00239870(void*) asm("func_00239870");
 void Tz__ItemPicDraw__Exit(void) asm("Tz__ItemPicDraw__Exit");
 void Tz__JmPuzzle__Exit(void) asm("Tz__JmPuzzle__Exit");
@@ -44,9 +44,9 @@ void Tz__JmPuzzle__Exit(void)
         func_0031acc0(p + 22904);
         func_0031acc0(p + 22468);
         func_0031acc0(p + 22032);
-        func_0031abd8(p + 21624);
-        func_0031abd8(p + 21216);
-        func_0031abd8(p + 20808);
+        dk__Sprite__dtor(p + 21624);
+        dk__Sprite__dtor(p + 21216);
+        dk__Sprite__dtor(p + 20808);
         if (p + 19992) {
             u8* e = p + 20808;
         top1:
@@ -82,8 +82,8 @@ void Tz__JmPuzzle__Exit(void)
 
 // 002aece8 (was src/anon/misc_2.cpp)
 namespace n002aece8 {
-void func_002aece8(void* self) asm("_Z13func_002aece8Pv");
-void func_002aece8(void* self) {}
+void Tz__JmPuzzle__FadeOutAll(void* self) asm("_Z24Tz__JmPuzzle__FadeOutAllPv");
+void Tz__JmPuzzle__FadeOutAll(void* self) {}
 }  // namespace n002aece8
 
 // 002aecf0 (was src/anon/auto80_199_queue.cpp)
@@ -253,7 +253,7 @@ void Tz__UnitLoad__Exit(void) asm("Tz__UnitLoad__Exit");
 void func_00292870(void) asm("func_00292870");
 void Tz__JmCollection__Setup(void) asm("Tz__JmCollection__Setup");
 void Tz__JmTreasure__SetupPieceInfo(void) asm("Tz__JmTreasure__SetupPieceInfo");
-void func_002aece8(void) asm("func_002aece8");
+void Tz__JmPuzzle__FadeOutAll(void) asm("Tz__JmPuzzle__FadeOutAll");
 void func_002aecf0(s32) asm("func_002aecf0");
 void Tz__JmPuzzle__SetupSel(void) asm("Tz__JmPuzzle__SetupSel");
 void Tz__JmPuzzle__SetupTutorial(void) asm("Tz__JmPuzzle__SetupTutorial");
@@ -314,7 +314,7 @@ void Tz__JmPuzzle__CtrlTop(void)
         }
         case -2: {
             Tz__SelHist__FadeOut(0);
-            func_002aece8();
+            Tz__JmPuzzle__FadeOutAll();
             Tz__Jiminy__FadeOutHelp();
             Tz__Jiminy__SetParentSeqNum(1, 1);
             func_00287c00(13);
@@ -325,7 +325,7 @@ void Tz__JmPuzzle__CtrlTop(void)
             break;
         }
         default: {
-            func_002aece8();
+            Tz__JmPuzzle__FadeOutAll();
             Tz__Jiminy__FadeOutHelp();
             Tz__Jiminy__SetParentSeqNum(0, 1);
             func_00287c00(D_00374cb0[sel].b);

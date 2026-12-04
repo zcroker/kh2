@@ -101,7 +101,7 @@ extern f32 D_0036d5c0;
 
 W1626Ability* W1626_get_ability(W1626VObj*) asm("_ZN2YS5PARTY11get_abilityEv");
 void YS__PLAYER__lockon_magic(W1626VObj*);
-s32 func_0019c090(W1626VObj*);
+s32 YS__OBJ__is_jump(W1626VObj*);
 void W1626_motion_set(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void W1626_motion_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 W1626Task* W1626_area_alloc(u32) asm("_ZN4AREA5AllocEj");
@@ -301,7 +301,7 @@ W1626Task* YS__MAGIC__Cast(W1626VObj* obj, s32 id, u8 alt)
     se = d->seA;
     base = d->lenUnit * 2;
     len = base - 2;
-    if (func_0019c090(obj) != 0) {
+    if (YS__OBJ__is_jump(obj) != 0) {
         if ((obj->flags & 0x80) && obj->form == 7) {
             ((void (*)(W1626Sub*, W1626VObj*, f32))obj->sub->vt[3])(obj->sub, obj, D_00352130->blendSpecial);
         } else {

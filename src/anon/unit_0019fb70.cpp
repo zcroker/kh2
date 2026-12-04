@@ -170,8 +170,8 @@ static inline f32 w1545_vnorm(W1545V4* v) {
 }
 #define W1545_VSCALE "lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
-void func_0019fdc0(u8* self, W1545V4* v, f32 s) asm("func_0019fdc0");
-void func_0019fdc0(u8* self, W1545V4* v, f32 s) {                     
+void YS__OBJ__fly(u8* self, W1545V4* v, f32 s) asm("YS__OBJ__fly");
+void YS__OBJ__fly(u8* self, W1545V4* v, f32 s) {                     
     f32 w = v->w;
     w1545_vnorm(v);
     W1545V4* d = (W1545V4*)(self + 32);
@@ -196,9 +196,9 @@ u32 func_0019fe48(u32 a0, u32, u32 a2) {
 
 // ---- 0019fe80 from src/anon/tiny.cpp
 namespace n0019fe80 {
-void func_0019fe80(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0019fe80jjjj");
+void sys_table_set_atkp(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_atkpjjjj");
 extern u8 D_01c62fb0 asm("D_01c62fb0");
-void func_0019fe80(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_atkp(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)(((u32)&D_01c62fb0 + 4)) = (u32)a0;
 }
 }  // namespace n0019fe80
@@ -208,7 +208,7 @@ namespace n0019fe90 {
 u32 func_0019fe90(u32 a0, u32 a1, u32, u32, u32, u32, u32, u32) asm("_Z13func_0019fe90jjjjjjjj");
 u32 func_0019fe90(u32 a0, u32 a1, u32, u32, u32, u32, u32, u32) {
     u32* base = *(u32**)(&D_01c60000[0x2fb4]);
-    u32 v0 = func_002fd248((a0 << 16) | (a1 << 8), (u32)(base + 2), base[1], 48, (u32)&D_0031f158);
+    u32 v0 = bsearch((a0 << 16) | (a1 << 8), (u32)(base + 2), base[1], 48, (u32)&D_0031f158);
     if (*(u8*)(v0 + 37) == 2) {
         return v0 - 48;
     }
@@ -364,7 +364,7 @@ void trap_001a00d0(BD_VALUE* bd) { YS_MUTEX_lock(D_00351ec8, 0); }
 
 // ---- 001a00f0 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n001a00f0 {
-u32 func_001c8db8(u32, u32, u32, u32) asm("_Z13func_001c8db8jjjj");
+u32 YS__MUTEX__is_lock(u32, u32, u32, u32) asm("_Z18YS__MUTEX__is_lockjjjj");
 extern u8 D_00351ec8 asm("D_00351ec8");
 u32 func_001a00f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001a00f0jjjj");
 u32 func_001a00f0(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -372,7 +372,7 @@ u32 func_001a00f0(u32 a0, u32 a1, u32 a2, u32 a3) {
     r5 = 0u;
     r16 = r4;
     r4 = (u32)&D_00351ec8;
-    r2 = func_001c8db8(r4, r5, r6, r7);
+    r2 = YS__MUTEX__is_lock(r4, r5, r6, r7);
     *(u32*)((u32)r16 + (s32)(0)) = r2;
     return r2;
 }
@@ -724,8 +724,8 @@ static inline f32 w1545_vnorm(W1545V4* v) {
 }
 #define W1545_VSCALE "lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
-void func_001a0710(u8* self, W1545V4* v, f32 s) asm("func_001a0710");
-void func_001a0710(u8* self, W1545V4* v, f32 s) {
+void YS__OBJ__hover(u8* self, W1545V4* v, f32 s) asm("YS__OBJ__hover");
+void YS__OBJ__hover(u8* self, W1545V4* v, f32 s) {
     f32 w = v->w;
     w1545_vnorm(v);
     W1545V4* d = (W1545V4*)(self + 32);
@@ -791,12 +791,12 @@ struct BB_w2440 { u8 pad[0x1cc]; u32 bits[1]; };
 struct B_w2440 { u8 pad[0x48c]; BB_w2440* p; };
 s32 func_001778c0(B_w2440*, s8) asm("func_001778c0");
 s32 func_00177958(B_w2440*) asm("func_00177958");
-u32 func_0019c090(B_w2440*) asm("func_0019c090");
+u32 YS__OBJ__is_jump(B_w2440*) asm("YS__OBJ__is_jump");
 static inline __attribute__((always_inline)) s32 check_001a0920(A2_w2440* a, B_w2440* b) {
     if (a->h8 == 0) return 0;
     u32 f = a->h40;
     if (f != 0 && !(*(u32*)((u8*)b->p->bits + ((f >> 5) << 2)) & (1 << (f & 0x1f)))) return 0;
-    if (func_0019c090(b) != (u32)(a->fl & 1)) return 0;
+    if (YS__OBJ__is_jump(b) != (u32)(a->fl & 1)) return 0;
     if ((u8)((a->fl >> 2) & 1)) { if (!func_001778c0(b, a->id)) return 0; }
     else if (func_00177958(b)) return 0;
     return 1;
@@ -1042,8 +1042,8 @@ inline void* operator new(unsigned int, void* p) { return p; }
 void* sheet_ctor(void*) asm("_ZN2YS5SHEETC1Ev");
 void* YS__ENEMYPARAM__Get(void*) asm("YS__ENEMYPARAM__Get");
 void YS__SHEET__set(void*, void*) asm("YS__SHEET__set");
-void* func_001a1018(void* a) asm("func_001a1018");
-void* func_001a1018(void* a) {
+void* YS__SHEET__AllocEnemy(void* a) asm("YS__SHEET__AllocEnemy");
+void* YS__SHEET__AllocEnemy(void* a) {
     void* s = sheet_ctor(a);
     YS__SHEET__set(s, YS__ENEMYPARAM__Get(a));
     return s;
@@ -1056,7 +1056,7 @@ struct W447E1a1 { u8 p0[600]; s32 cnt; u8 p604[8]; s32 key; };
 struct W447P1a1 { W447E1a1 e[64]; s32 freel[64]; s32 nfree; };
 extern W447P1a1 D_01c62fb8 asm("D_01c62fb8");
 s32 YS__ENEMYPARAM__Get(u32) asm("YS__ENEMYPARAM__Get");
-W447E1a1* func_001a1018(u32) asm("func_001a1018");
+W447E1a1* YS__SHEET__AllocEnemy(u32) asm("YS__SHEET__AllocEnemy");
 static inline __attribute__((always_inline)) W447E1a1* w447_next1a1(W447E1a1* p)
 {
     W447E1a1* q = D_01c62fb8.e;
@@ -1083,7 +1083,7 @@ W447E1a1* func_001a1060(u32 a0)
             return p;
         }
     }
-    return func_001a1018(a0);
+    return YS__SHEET__AllocEnemy(a0);
 }
 }  // namespace n001a1060
 
@@ -1658,8 +1658,8 @@ u32 YS__SHEET__is_mpdrive(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001a1e00 from src/anon/tiny_auto80_queue.cpp
 namespace n001a1e00 {
-f32 func_001a1e00(u32 a0) asm("_Z13func_001a1e00j");
-f32 func_001a1e00(u32 a0) {
+f32 YS__SHEET__mpdrive_ratio(u32 a0) asm("_Z24YS__SHEET__mpdrive_ratioj");
+f32 YS__SHEET__mpdrive_ratio(u32 a0) {
     f32 f1 = *(volatile f32*)((u32)a0 + (s32)(448));
     f32 f0 = *(volatile f32*)((u32)a0 + (s32)(444));
     return (f32)(f0 / f1);
@@ -2121,8 +2121,8 @@ u32 YS__SHEET__is_ap_max(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 
 // ---- 001a27d8 from src/anon/tiny_auto80_queue.cpp
 namespace n001a27d8 {
-u32 func_001a27d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001a27d8jjjjjjjj");
-u32 func_001a27d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YS__SHEET__get_level(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20YS__SHEET__get_leveljjjjjjjj");
+u32 YS__SHEET__get_level(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = *(u32*)((u32)r4 + (s32)(580));
     r2 = 0u;

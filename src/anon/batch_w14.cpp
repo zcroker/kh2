@@ -28,7 +28,7 @@ void YS__LIMIT__ExecTask(void);
 void YS__LIMIT__Finalizer(void);
 void func_0016cfa0(void*, s32, void*, void*, void*);
 s32 func_001bb4a0(void);
-void func_001c6fa8(void*, void*, void*, void*, void*);
+void YS__PRIZEEFFECT__PRIZEEFFECT(void*, void*, void*, void*, void*);
 void func_001a4e30(void*);
 void func_001d2710(void*);
 void sceGsSyncPath(s32, s32);

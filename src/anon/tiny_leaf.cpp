@@ -52,9 +52,9 @@ void func_00188948(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00188948: definition m
 
 // 00192440: moved to src/yasui/libys/message.cpp
 
-void func_00197e68(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00197e68: definition moved into src/anon/unit_00195d00.cpp
+void YS__EVENT__SetSkipFlag(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00197e68: definition moved into src/anon/unit_00195d00.cpp
 
-u32 func_001aae80(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001aae80: definition moved into src/anon/unit_001aaa08.cpp
+u32 YS__FONT__get_width(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001aae80: definition moved into src/anon/unit_001aaa08.cpp
 
 u32 func_001aae90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001aae90: definition moved into src/anon/unit_001aaa08.cpp
 
@@ -64,7 +64,7 @@ u32 func_001d4808(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d4808: definition mo
 
 u32 func_001d5460(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d5460: definition moved into src/anon/unit_001d4f40.cpp
 
-u32 func_001d7b90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d7b90: definition moved into src/anon/unit_001d7458.cpp
+u32 YS__STOP__is_damage_reaction(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d7b90: definition moved into src/anon/unit_001d7458.cpp
 
 u32 func_001d96e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d96e8: definition moved into src/anon/unit_001d7458.cpp
 
@@ -116,9 +116,9 @@ u32 func_00291370(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
-void func_002c5608(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c5608: definition moved into src/anon/unit_002c53c8.cpp
+void dk__WM_OBJ__hide_obj(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c5608: definition moved into src/anon/unit_002c53c8.cpp
 
-u32 func_002d8898(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d8898: definition moved into src/anon/unit_002d6f70.cpp
+u32 Ti__MGHachimitsu__is_player_operation(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d8898: definition moved into src/anon/unit_002d6f70.cpp
 
 void func_002eda10(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002eda10: definition moved into src/anon/unit_002ecdb0.cpp
 

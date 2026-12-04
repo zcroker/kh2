@@ -55,7 +55,7 @@ s32 func_001bc050(void) asm("func_001bc050");
 s32 YS__COMMAND_SLOT__CanDrive(BtlCmd*, BtlObj*) asm("YS__COMMAND_SLOT__CanDrive");
 s32 func_001bf140(s32, u8) asm("func_001bf140");
 s32 func_001c8ab0(void) asm("func_001c8ab0");
-s32 func_001c8db8(void*, s32) asm("func_001c8db8");
+s32 YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
 s32 func_001c9c00(void) asm("func_001c9c00");
 s32 YS__COMMAND_SLOT__GetStatus(BtlCmd* cmd, BtlObj* obj) asm("YS__COMMAND_SLOT__GetStatus");
 s32 YS__COMMAND_SLOT__GetStatus(BtlCmd* cmd, BtlObj* obj) {
@@ -88,7 +88,7 @@ s32 YS__COMMAND_SLOT__GetStatus(BtlCmd* cmd, BtlObj* obj) {
         r = func_001c9c00() ? 0 : 5;
     case 0x37:
     case 0x7f:
-        if (func_001c8db8(&D_00351ec0, 0)) r = 5;
+        if (YS__MUTEX__is_lock(&D_00351ec0, 0)) r = 5;
         break;
     case 0x48:
         r = func_001bc050() ? 5 : 0;

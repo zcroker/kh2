@@ -26,7 +26,7 @@ static inline bool W1621Any(u8* p) { return W1621A(p) || W1621B(p) || W1621C(p);
 extern "C" {
 typedef struct V2cdcd8 { f32 x, y, z, w; } __attribute__((aligned(16))) V2cdcd8;
 typedef struct Path2cdcd8 { u8 pad0[8]; s32 count; u8 pad1[12]; f32 pos; u8 pad2[132 - 28]; u8 forward; } Path2cdcd8;
-V2cdcd8* func_002cb890(Path2cdcd8*, s32);
+V2cdcd8* Ti__Path__calc_curve_pos(Path2cdcd8*, s32);
 f32 func_002cdb60(Path2cdcd8*, f32*, V2cdcd8*, V2cdcd8*, V2cdcd8*, f32, f32);
 static inline f32 vdist(V2cdcd8* a, V2cdcd8* b)
 {

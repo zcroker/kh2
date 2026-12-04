@@ -12,7 +12,7 @@ extern u8 D_00351ec0[];
 void YS__CHANGEFORM__End(void);
 s32 YS__SHEET__AllocPart(s32, s32);
 s32 func_001d1438(s32);
-s32 func_0019c090(W8021Owner*);
+s32 YS__OBJ__is_jump(W8021Owner*);
 void func_001c8d80(void*, s32);
 W8021Obj* TASK_MANAGER__create_thread(u32, u32, u32, void*, s32);
 void func_00102788(u32, u32, u32, void*);

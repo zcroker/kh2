@@ -397,14 +397,14 @@ void kn__Friend___OVR__destroy(u8* a0) {
 namespace n0010c8d8 {
 struct C; struct CVt { void* f0; void* f4; void (*f8)(C*); void (*f12)(C*, u8*); };
 struct C { CVt* vt; };
-void func_001a67e0(u32) asm("func_001a67e0");
+void YS__MAGIC__Delete(u32) asm("YS__MAGIC__Delete");
 void area_free(u32) asm("_ZN4AREA4FreeEPv");
 void YS__FRIEND___OVR_force_destroy(u8*) asm("YS__FRIEND___OVR_force_destroy");
 void func_0010c8d8(u8* p) asm("func_0010c8d8");
 void func_0010c8d8(u8* p) {
     C* c = *(C**)(p + 2912);
     c->vt->f8(c);
-    if (*(u32*)(p + 2896)) { func_001a67e0(*(u32*)(p + 2896)); *(u32*)(p + 2896) = 0; }
+    if (*(u32*)(p + 2896)) { YS__MAGIC__Delete(*(u32*)(p + 2896)); *(u32*)(p + 2896) = 0; }
     if (*(u32*)(p + 2900)) { area_free(*(u32*)(p + 2900)); *(u32*)(p + 2900) = 0; }
     YS__FRIEND___OVR_force_destroy(p);
 }

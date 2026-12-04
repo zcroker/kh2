@@ -13,7 +13,7 @@ s32 func_0028b040(s32);
 s32 func_00276638(s32);
 s32 func_002a6368(s32);
 s32 func_002944d0(s32);
-void func_002aab90(s32);
+void Tz__JmNewInfo__SetBattleFlg(s32);
 s32 func_002891e8(s32);
 s32 func_00139d78(Ent *);
 void func_00138c10(Ent *, s32);

@@ -27,7 +27,7 @@ struct S4 {
 namespace dk { struct TREASURE_INFO { static void openEventInfo(int); }; }
 
 extern "C" {
-void func_002fee78(char*, const char*, ...);  // sprintf
+void sprintf(char*, const char*, ...);  // sprintf
 void func_002ff3fc(char*);
 void func_00170518(char*, s32, s32);
 s32 sa__EVENT__checkStart(s32);
@@ -88,7 +88,7 @@ extern f32 D_00349e10;
 static char D_01dad960[48] asm("D_01dad960");
 
 char* sa__EVENT__getLayoutFileName(char* name) {
-    func_002fee78(D_01dad960, "event/layout/%s/%s.2ld", D_0033caf4, name);
+    sprintf(D_01dad960, "event/layout/%s/%s.2ld", D_0033caf4, name);
     func_002ff3fc(D_01dad960);
     return D_01dad960;
 }
@@ -338,7 +338,7 @@ union UUd098 { f32* p; s16 h; u32 u; u8 c; };
 struct P22d098 { u8 pad[4]; s16 h4; s16 h6; u8 x8[4]; u8 x12[4]; };
 
 extern "C" {
-s32 func_002f1670(void*);
+s32 dk__Shake__exec(void*);
 void func_002f1460(void*, s32, f32, f32, f32, f32);
 s32 func_0014f0e0(void*);
 void dk__MapColor__setFogFar(f32);
@@ -352,7 +352,7 @@ void YS__OBJ__Show(s32);
 }
 
 void sa__shakeTask(u8* a) {
-    if (!func_002f1670(&D_01dad990)) func_001024a8(a);
+    if (!dk__Shake__exec(&D_01dad990)) func_001024a8(a);
 }
 
 void sa__EVENT__set_bin_shake(s16* p) {

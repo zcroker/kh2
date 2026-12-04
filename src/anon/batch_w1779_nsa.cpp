@@ -15,7 +15,7 @@ struct W1779Node {
 };
 struct W1779List { W1779Node* head; W1779Node* tail; };
 extern W1779List D_01e2be18;
-void func_002cb5d8(W1779Node* p, f32 f);  // 0x002cb5d8: definition moved into src/taito/path.cpp
+void Ti__Path__ctor(W1779Node* p, f32 f);  // 0x002cb5d8: definition moved into src/taito/path.cpp
 
 struct W1779V4 {
     f32 x, y, z, w;

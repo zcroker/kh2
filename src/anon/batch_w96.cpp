@@ -71,7 +71,7 @@ static inline f32 vlen_w96(const Vq_w96& a) {
 }
 u8* func_00177860(void);
 f32 fabsf(f32);  // fabsf
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 u32 YS__CACHE_BUFF__FixAlloc(u32);  // alloc_align128
 void func_00168328(char*, u32);
 u8* bar_find_nth(u32, u32, u32);  // entry_array_find_nth
@@ -86,7 +86,7 @@ void func_001ac028(u32);
 void func_00239700(u32);
 u32 YS__FONT__GetSequence(void);  // get_global_1c7cec0
 u32 func_001ab800(void);
-void func_001aa668(u32, u32);
+void YS__MESSAGEDRAW__set_window(u32, u32);
 extern u8 D_00350bb0[];
 extern u8 D_0034e8a8[];
 struct Rgb_w96 { u8 c[3]; };
@@ -179,8 +179,8 @@ struct Seq_w96 {
     SeqQ_w96 queue;
 };
 typedef f32 (*LenFn_w96)(u8*);
-void func_002ef180(Seq_w96*, f32, f32);
-void func_002eef08(Seq_w96*, u32, f32);
+void menu__Motion___start(Seq_w96*, f32, f32);
+void menu__Motion__push(Seq_w96*, u32, f32);
 void YS__ANMATR__each_range(u32, void (*)(void), u32, f32);
 void func_002ef148(void);
 struct Bigint_w96 { Bigint_w96* next; s32 k; s32 maxwds; s32 sign; s32 wds; u32 x[1]; };

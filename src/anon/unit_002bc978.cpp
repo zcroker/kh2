@@ -330,10 +330,10 @@ loop:
 
 // ---- 002bce40 from src/anon/tiny_auto80.cpp
 namespace n002bce40 {
-void func_002bce40(u32, u32, u32, u32) asm("_Z13func_002bce40jjjj");
-void func_002bce40(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002bce40jjjj");
+void SE_BANK__setFieldMode(u32, u32, u32, u32) asm("_Z21SE_BANK__setFieldModejjjj");
+void SE_BANK__setFieldMode(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21SE_BANK__setFieldModejjjj");
 struct Obj { u8 pad[324]; u32 x144; u8 pad148[336 - 328]; u8 b150; };
-void func_002bce40(u32 a0, u32 a1, u32 a2, u32 a3) {
+void SE_BANK__setFieldMode(u32 a0, u32 a1, u32 a2, u32 a3) {
     Obj* o = (Obj*)a0;
     o->x144 = 0;
     o->b150 = 0;
@@ -627,13 +627,13 @@ extern "C" const char D_00374fa8[] = "bgm/music%03d.bgm";
 
 // ---- 002bd260 from src/anon/batch_w35.cpp
 namespace n002bd260 {
-void func_002fee78(char*, const char*, ...) asm("func_002fee78");
+void sprintf(char*, const char*, ...) asm("sprintf");
 void strlen(char*) asm("strlen");
 extern char D_01e2bba0[] asm("D_01e2bba0");
 extern char D_00374fa8[] asm("D_00374fa8");
 char* SOUND__getBgmFileName(u32 a) asm("SOUND__getBgmFileName");
 char* SOUND__getBgmFileName(u32 a) {
-    func_002fee78(D_01e2bba0, D_00374fa8, a);
+    sprintf(D_01e2bba0, D_00374fa8, a);
     strlen(D_01e2bba0);
     return D_01e2bba0;
 }
@@ -644,14 +644,14 @@ extern "C" const char D_00374fc0[] = "bgm/wave%04d.wd";
 // ---- 002bd2a8 from src/anon/tiny_auto80_solver.cpp
 namespace n002bd2a8 {
 u32 sound_get_bgm_wave_filename(u32) asm("_Z27sound_get_bgm_wave_filenamej");
-u32 func_002fee78(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002fee78jjjjjjjj");
+u32 sprintf(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z7sprintfjjjjjjjj");
 u32 strlen(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z6strlenjjjjjjjj");
 extern u8 D_00374fc0 asm("D_00374fc0");
 extern u8 D_01e2bbe0 asm("D_01e2bbe0");
 u32 sound_get_bgm_wave_filename(u32 a0) asm("_Z27sound_get_bgm_wave_filenamej");
 u32 sound_get_bgm_wave_filename(u32 a0) {
     u32 s0 = (u32)&D_01e2bbe0;
-    ((u32(*)(u32, u32, u32))func_002fee78)(s0, (u32)&D_00374fc0, a0);
+    ((u32(*)(u32, u32, u32))sprintf)(s0, (u32)&D_00374fc0, a0);
     ((u32(*)(u32))strlen)(s0);
     return s0;
 }
@@ -973,8 +973,8 @@ void func_002c2168(f32*) asm("func_002c2168");
 extern const char D_002be408[] asm("D_002be408");
 extern void* D_003617fc asm("D_003617fc");
 struct U_002bd998 { u32 a; void* b; u8 p0[0x34]; u32 c; u8 p1[0x28]; u32 f; };
-void func_002bd998(U_002bd998* t, u32 a1) asm("func_002bd998");
-void func_002bd998(U_002bd998* t, u32 a1) {
+void worldmap__Libretto__ctor(U_002bd998* t, u32 a1) asm("worldmap__Libretto__ctor");
+void worldmap__Libretto__ctor(U_002bd998* t, u32 a1) {
     t->a = a1;
     t->b = func_001b8680(a1, D_002be408);
     func_002edf68((u8*)t + 8);
@@ -1028,8 +1028,8 @@ void func_00170320(s32) asm("func_00170320");
 union U003617fc { u32 v; u8 c; };
 extern U003617fc D_003617fc asm("D_003617fc");
 extern u8 D_003637e0[] asm("D_003637e0");
-void func_002bdac8(u8* p) asm("func_002bdac8");
-void func_002bdac8(u8* p) {
+void worldmap__Libretto__dtor(u8* p) asm("worldmap__Libretto__dtor");
+void worldmap__Libretto__dtor(u8* p) {
     func_002be148(p);
     u8* o = *(u8**)(p + 16);
     while (o) {
@@ -1048,7 +1048,7 @@ void func_002bdac8(u8* p) {
 // ---- 002bdb58 from src/anon/tiny.cpp
 namespace n002bdb58 {
 void YS__LIBRETTO__exec(s32) asm("_Z18YS__LIBRETTO__execi");
-void func_002bdb58(BD_VALUE* bd) asm("_Z13func_002bdb58P8BD_VALUE");
-void func_002bdb58(BD_VALUE* bd) { YS__LIBRETTO__exec(bd[1].i); }
+void worldmap__Libretto__exec(BD_VALUE* bd) asm("_Z24worldmap__Libretto__execP8BD_VALUE");
+void worldmap__Libretto__exec(BD_VALUE* bd) { YS__LIBRETTO__exec(bd[1].i); }
 }  // namespace n002bdb58
 

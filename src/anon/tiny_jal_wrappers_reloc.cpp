@@ -12,10 +12,10 @@ u32 YS__SAVERAM_BATTLE__get_formram(u32, u32, u32, u32);
 u32 YS__ITEM__MakeMessage(u32, u32, u32, u32);
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32);
 u32 func_001ae9a0(u32, u32, u32, u32);
-u32 func_001b1d20(u32, u32, u32, u32);
+u32 YS__ZAKO__ZAKO_base(u32, u32, u32, u32);
 u32 func_001baa58(u32, u32, u32, u32);
 u32 func_001c10f8(u32, u32, u32, u32);  // request_pool_block64
-u32 func_001c8db8(u32, u32, u32, u32);
+u32 YS__MUTEX__is_lock(u32, u32, u32, u32);
 u32 func_001d3350(u32, u32, u32, u32);
 u32 func_001db8f8(u32, u32, u32, u32);
 u32 func_002361d0(u32, u32, u32, u32);
@@ -110,7 +110,7 @@ u32 func_001aeb40(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001aeb40: definition mo
 // 001c11a8: moved to src/anon/unit_001c0638.cpp
 u32 func_001c11a8(u32 a0, u32 a1, u32 a2, u32 a3);
 
-u32 func_001c4120(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c4120: definition moved into src/anon/unit_001c4120.cpp
+u32 YS__LARGEZAKO__LARGEZAKO(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c4120: definition moved into src/anon/unit_001c4120.cpp
 
 u32 func_001c51a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c51a0: definition moved into src/anon/unit_001c5168.cpp
 
@@ -145,9 +145,9 @@ u32 Tz__MultiSeq__dtor_complete(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028e040: m
 u32 func_002c9ed8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x2c9ed8: moved to src/anon/unit_002c9998.cpp
 
 
-u32 func_002cea28(u32 a0, u32 a1, u32 a2, u32 a3);  // 002cea28: moved to src/taito/minigame_base.cpp (linked unit)
+u32 Ti__MiniGame__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 002cea28: moved to src/taito/minigame_base.cpp (linked unit)
 
-u32 func_002cea68(u32 a0, u32 a1, u32 a2, u32 a3);  // 002cea68: moved to src/taito/minigame_base.cpp (linked unit)
+u32 Ti__MiniGame__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 002cea68: moved to src/taito/minigame_base.cpp (linked unit)
 
 u32 func_002d6990(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d6990: definition moved into src/anon/unit_002d62d0.cpp
 
@@ -157,7 +157,7 @@ u32 func_002db680(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002db680: definition mo
 
 u32 func_002db6b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002db6b0: definition moved into src/anon/unit_002da040.cpp
 
-u32 func_002dd6d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002dd6d0: definition moved into src/anon/unit_002dd650.cpp
+u32 Ti__MGJumpPlayer__ctor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002dd6d0: definition moved into src/anon/unit_002dd650.cpp
 
 u32 Ti__MGJumpPooh__MGJumpPooh(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002dd700: definition moved into src/anon/unit_002dd650.cpp
 
@@ -167,29 +167,29 @@ u32 func_002de788(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002de788: definition mo
 
 u32 sceCdChgSys(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002f7fe8: definition moved into src/sdk/libcdvd_002f77b0.c
 
-u32 func_0031a2b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031a2b0: definition moved into src/anon/unit_003197d0.cpp
+u32 dk__SpriteMessage__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031a2b0: definition moved into src/anon/unit_003197d0.cpp
 
-u32 func_0031ab38(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031ab38: definition moved into src/anon/unit_003197d0.cpp
+u32 dk__SpriteImage__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031ab38: definition moved into src/anon/unit_003197d0.cpp
 
-u32 func_0031abd8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031abd8: definition moved into src/anon/unit_003197d0.cpp
+u32 dk__Sprite__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031abd8: definition moved into src/anon/unit_003197d0.cpp
 
 u32 func_0031acc0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031acc0: definition moved into src/anon/unit_003197d0.cpp
 
-u32 func_0031ad60(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031ad60: definition moved into src/anon/unit_003197d0.cpp
+u32 dk__Sprite3D__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031ad60: definition moved into src/anon/unit_003197d0.cpp
 
-u32 func_0031af68(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031af68: definition moved into src/anon/unit_003197d0.cpp
+u32 dk__ReactionDecideSprite__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031af68: definition moved into src/anon/unit_003197d0.cpp
 
-u32 func_0031c028(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031c028: definition moved into src/anon/unit_0031b9e0.cpp
+u32 dk__ScisSpriteMessage__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031c028: definition moved into src/anon/unit_0031b9e0.cpp
 
 u32 func_0031cd50(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031cd50: definition moved into src/anon/unit_0031b9e0.cpp
 
-u32 func_0031d6c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031d6c0: definition moved into src/anon/unit_0031b9e0.cpp
+u32 dk__GAUGE_ONE__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031d6c0: definition moved into src/anon/unit_0031b9e0.cpp
 
-u32 func_0031d800(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031d800: definition moved into src/anon/unit_0031b9e0.cpp
+u32 dk__BILLBOARD_DISABLE_REASON__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031d800: definition moved into src/anon/unit_0031b9e0.cpp
 
-u32 func_00321da8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321da8: definition moved into src/anon/unit_00321728.cpp
+u32 sa__MUSICAL_CLEAR__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321da8: definition moved into src/anon/unit_00321728.cpp
 
-u32 func_003228c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003228c8: definition moved into src/anon/unit_00321728.cpp
+u32 sa__MUSICAL_TARGET__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003228c8: definition moved into src/anon/unit_00321728.cpp
 
 u32 func_00323b50(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00323b50: definition moved into src/anon/unit_00323978.cpp
 

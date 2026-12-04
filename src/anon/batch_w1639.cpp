@@ -86,7 +86,7 @@ void func_001a9110(s32*);
 void func_001bb288(s32, s32*);
 s32 strlen(const char*);
 s32 strncmp(const char*, const char*, s32);
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 void func_00170518(char*, s32, s32);
 s32 W1639_CheckFlag(s32) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 void W1639_SetFlag(s32) asm("_ZN2YS8PROGRESS7SetFlagEi");

@@ -813,7 +813,7 @@ void* func_00105c30(void) asm("func_00105c30");
 W93Ver* REGION__GetProductCode(void*) asm("REGION__GetProductCode");
 // entry12_34cae4
 u32 func_002402e0(void) asm("func_002402e0");
-void func_002fee78(char*, const char*, ...) asm("func_002fee78");
+void sprintf(char*, const char*, ...) asm("sprintf");
 extern char D_00371658[] asm("D_00371658");
 extern char D_00371668[] asm("D_00371668");
 extern char D_00371678[] asm("D_00371678");
@@ -827,13 +827,13 @@ void Tz__MCard__GetFname(char* buf, s32 a, s32 mode)
 {
     W93Ver* v = REGION__GetProductCode(func_00105c30());  // entry12_34cae4
     if (a < 0) {
-        func_002fee78(buf, D_00371658, func_002402e0(), v->a, v->b, v->c);
+        sprintf(buf, D_00371658, func_002402e0(), v->a, v->b, v->c);
     } else if (mode == 1) {
-        func_002fee78(buf, D_00371668, func_002402e0(), v->a, v->b, v->c);
+        sprintf(buf, D_00371668, func_002402e0(), v->a, v->b, v->c);
     } else if (mode == 2) {
-        func_002fee78(buf, D_00371678, func_002402e0(), D_0035ec04);
+        sprintf(buf, D_00371678, func_002402e0(), D_0035ec04);
     } else {
-        func_002fee78(buf, D_00371680, func_002402e0(), v->a, v->b, v->c, a);
+        sprintf(buf, D_00371680, func_002402e0(), v->a, v->b, v->c, a);
     }
 }
 }  // namespace n00240118

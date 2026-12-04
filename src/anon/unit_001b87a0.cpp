@@ -19,8 +19,8 @@
 // 001b87a0 (was src/anon/tiny.cpp)
 namespace n001b87a0 {
 extern u32 D_01d48d90 asm("D_01d48d90");
-void func_001b87a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b87a0jjjj");
-void func_001b87a0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void progress_table_set_wldf(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23progress_table_set_wldfjjjj");
+void progress_table_set_wldf(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_01d48d90 = (u32)a0;
 }
 }  // namespace n001b87a0
@@ -50,13 +50,13 @@ void u_tail0_001b87b0(void) {
 // 001b8800 (was src/anon/batch_w16.cpp)
 namespace n001b8800 {
 // scan_list_by_half
-u8 func_002fd248(u32, void*, u32, u32, void*) asm("func_002fd248");
+u8 bsearch(u32, void*, u32, u32, void*) asm("bsearch");
 extern u32* D_01d48d90 asm("D_01d48d90");
 extern u8 D_00320448 asm("D_00320448");
 u8 YS__WORLDFLAG__Get(u32 a) asm("YS__WORLDFLAG__Get");
 u8 YS__WORLDFLAG__Get(u32 a) {
     u32* p = D_01d48d90;
-    return func_002fd248(a, p + 2, p[1], 16, &D_00320448);
+    return bsearch(a, p + 2, p[1], 16, &D_00320448);
 }
 }  // namespace n001b8800
 
@@ -327,8 +327,8 @@ void YS__WORLDFLAG__ClearGumiStage(s32 i) {
 // 001b8e78 (was src/anon/tiny.cpp)
 namespace n001b8e78 {
 extern u32 D_01d48d98 asm("D_01d48d98");
-void func_001b8e78(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b8e78jjjj");
-void func_001b8e78(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_cmd(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17sys_table_set_cmdjjjj");
+void sys_table_set_cmd(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_01d48d98 = (u32)a0;
 }
 }  // namespace n001b8e78
@@ -341,17 +341,17 @@ struct Tbl1d5 { u32 f0; u32 n; u8 data[1]; };
 extern Tbl1d5* D_01d48d98 asm("D_01d48d98");
 extern u8 D_00320458[] asm("D_00320458");
 struct R1b8 { u16 h0; u16 h2; s16 h4; };
-R1b8* func_002fd248(u32, u8*, u32, u32, u8*) asm("func_002fd248");
+R1b8* bsearch(u32, u8*, u32, u32, u8*) asm("bsearch");
 u32 func_001a67b0(s32) asm("func_001a67b0");
 void YS__COMMAND_ELEM__Get(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__COMMAND_ELEM__Getjjjj");
 void YS__COMMAND_ELEM__Get(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__COMMAND_ELEM__Getjjjj");
 void YS__COMMAND_ELEM__Get(u32 a0, u32 a1, u32 a2, u32 a3) {
     NoTail g;
-    R1b8* r = func_002fd248(a0, D_01d48d98->data, D_01d48d98->n, 48, D_00320458);
+    R1b8* r = bsearch(a0, D_01d48d98->data, D_01d48d98->n, 48, D_00320458);
     if (r->h2 != 2) return;
     if (r->h0 == r->h2) return;
     Tbl1d5* t = D_01d48d98;
-    func_002fd248(func_001a67b0(r->h4), t->data, t->n, 48, D_00320458);
+    bsearch(func_001a67b0(r->h4), t->data, t->n, 48, D_00320458);
 }
 }  // namespace n001b8e88
 
@@ -408,13 +408,13 @@ u32 func_001b8fd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n001b8ff8 {
 struct W1786Flags { u8 pad[0xc]; s32 fl;
   u8 bd(s32 n) { return fl >> n; } };
-s32 func_0019c090(s32) asm("func_0019c090");
+s32 YS__OBJ__is_jump(s32) asm("YS__OBJ__is_jump");
 s32 W1786_IsBattleMode() asm("_ZN2YS6STATUS12IsBattleModeEv");
 extern s32 D_0034f240 asm("D_0034f240");
 s32 YS__COMMAND_ELEM__is_invalid(W1786Flags* o, s32 a1) asm("YS__COMMAND_ELEM__is_invalid");
 s32 YS__COMMAND_ELEM__is_invalid(W1786Flags* o, s32 a1) {
     s32 r = 0;
-    if (((o->bd(1) & 1) && func_0019c090(a1)) || ((o->bd(16) & 1) && !W1786_IsBattleMode()) || ((o->bd(5) & 1) == 0 && (D_0034f240 & 2))) r = 1;
+    if (((o->bd(1) & 1) && YS__OBJ__is_jump(a1)) || ((o->bd(16) & 1) && !W1786_IsBattleMode()) || ((o->bd(5) & 1) == 0 && (D_0034f240 & 2))) r = 1;
     return r;
 }
 }  // namespace n001b8ff8
@@ -519,12 +519,12 @@ void func_001b9230() {
 
 // 001b92d0 (was src/anon/batch_w8.cpp)
 namespace n001b92d0 {
-void func_001a3c88(void) asm("func_001a3c88");
+void YS__EFFECT__Exec(void) asm("YS__EFFECT__Exec");
 u8 TASK_MANAGER__execAllTasks(u32) asm("TASK_MANAGER__execAllTasks");
 extern u32 D_00351214 asm("D_00351214");
 u32 YS__OBJ__ExecAllTask(void) asm("YS__OBJ__ExecAllTask");
 u32 YS__OBJ__ExecAllTask(void) {
-    func_001a3c88();
+    YS__EFFECT__Exec();
     return TASK_MANAGER__execAllTasks(D_00351214);
 }
 }  // namespace n001b92d0
@@ -603,7 +603,7 @@ extern List1d4 D_01d48db0 asm("D_01d48db0");
 s32 objIsLeave(void*) asm("_ZN2YS3OBJ8is_leaveEv");
 s32 objIsDummy(void*) asm("_ZN2YS3OBJ11is_dummyobjEv");
 s32 ctarget(void*) asm("_Z16YS__OBJ__is_stopjjjj");
-void func_001d7a88(void*) asm("func_001d7a88");
+void YS__STOP__exec(void*) asm("YS__STOP__exec");
 void func_00194010(void*) asm("func_00194010");
 void YS__MOTION__add_time(void*, f32) asm("YS__MOTION__add_time");
 void YS__MOTION__exec(void*) asm("YS__MOTION__exec");
@@ -619,7 +619,7 @@ void YS__OBJ__sys_exec(u8* self) {
         FLD(u32, 2040) |= 0x100;
     } else {
         if (!(FLD(u32, 2040) & 0x80)) VV(8);
-        func_001d7a88(self + 1304);
+        YS__STOP__exec(self + 1304);
         if (!ctarget(self) && !(D_0034f240 & 0x20)) {
             if (objIsDummy(self)) {
                 VV(20);
@@ -986,7 +986,7 @@ void func_001b5400(void) asm("func_001b5400");
 void YS__CHANGEIN__Stop(void) asm("YS__CHANGEIN__Stop");
 void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
 void YS__SUMMON__Stop(void) asm("YS__SUMMON__Stop");
-void func_001a5e38(void) asm("func_001a5e38");
+void YS__MAGIC__ClearAll(void) asm("YS__MAGIC__ClearAll");
 void func_001ba740(void) asm("func_001ba740");
 void func_0018d790(void) asm("func_0018d790");
 void func_001d6c58(void) asm("func_001d6c58");
@@ -1003,7 +1003,7 @@ void YS__OBJ__LeaveAll(s32 lim)
 {
     W93Ob* o = 0;
     YS__PRIZE__ClearAll(); YS__PRIZEBOX__ClearAll(); YS__OBJ__DetachAll(); func_001b5400();
-    YS__CHANGEIN__Stop(); YS__CHANGEFORM__End(); YS__SUMMON__Stop(); func_001a5e38();
+    YS__CHANGEIN__Stop(); YS__CHANGEFORM__End(); YS__SUMMON__Stop(); YS__MAGIC__ClearAll();
     func_001ba740(); func_0018d790(); func_001d6c58();
     while ((o = W93Next(o))) {
         if (o->flags & 0x80000) continue;

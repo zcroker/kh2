@@ -35,7 +35,7 @@ s32 func_00287bc0() asm("func_00287bc0");
 s32 func_0028b038(s32) asm("func_0028b038");
 Item* func_002a7f20(s32) asm("func_002a7f20");
 u8* func_001d56c8(u32) asm("func_001d56c8");
-void func_002ab258(s32) asm("func_002ab258");
+void Tz__JmNewInfo__SetMiniGameFlg(s32) asm("Tz__JmNewInfo__SetMiniGameFlg");
 /*TARGET 002a8768*/
 // Built with -fno-strength-reduce (_nsr).
 void Tz__JmMiniGame__UpdateNewMark(void) asm("Tz__JmMiniGame__UpdateNewMark");
@@ -54,7 +54,7 @@ void Tz__JmMiniGame__UpdateNewMark(void) {
             if (id >= 0 && *func_001d56c8(func_002a7f20(id)->k) != 0) {
                 u32* bits = (u32*)(w + 136);
                 if (!(bits[(u32)id >> 5] & (1 << (id & 31)))) {
-                    func_002ab258(id);
+                    Tz__JmNewInfo__SetMiniGameFlg(id);
                 }
             }
         } while (i < n);

@@ -25,10 +25,10 @@ void* TASK_MANAGER__create_thread(u32, u32, u32, void (*)(void*), u32);
 extern f32 D_00349e10;
 
 void dk__Turn__start(void* s, f32 deg, u32 h, f32 t, s32 flag);
-s32 func_002f13b0(void* o);
+s32 dk__Turn__exec(void* o);
 void func_002f1460(u32* a0, u32 a1, f32 f12, f32 f13, f32 f14, f32 f15);
-s32 func_002f1480(void* o, f32 s);
-void func_002f1670(u8* o);
+s32 dk__Shake__calc(void* o, f32 s);
+void dk__Shake__exec(u8* o);
 void func_002f1758(void* t);
 void func_002f17a8(void);
 }
@@ -56,7 +56,7 @@ void dk__Turn__start(void* sv, f32 deg, u32 h, f32 t, s32 flag) {
 union F25 { f32 f; u8 c; };
 struct O21 { u32 f0; u32 h; f32 time; f32 dflt; f32 speed; f32 val; };
 extern F25 D_00349e10_u asm("D_00349e10");
-s32 func_002f13b0(void* ov) {
+s32 dk__Turn__exec(void* ov) {
     O21* o = (O21*)ov;
     if (!YS__OBJ__is_valid(o->h)) return 0;
     o->val += o->speed * D_00349e10_u.f;
@@ -102,7 +102,7 @@ struct QM {
     }
 } __attribute__((aligned(16)));
 struct Obj { f32 sx, sy, sz, pad; f32 f10, f14, p18, p1c; QV pos; };
-s32 func_002f1480(void* ov, f32 s)
+s32 dk__Shake__calc(void* ov, f32 s)
 {
     Obj* o = (Obj*)ov;
     QV v;
@@ -136,7 +136,7 @@ s32 func_002f1480(void* ov, f32 s)
 // --- 002f1670: progress value for the current fade state
 // local with an empty destructor: keeps the final call a jal (no sibcall)
 struct NoTail81 { ~NoTail81() {} };
-void func_002f1670(u8* o) {
+void dk__Shake__exec(u8* o) {
     NoTail81 nt;
     f32 r = 0.0f;
     switch (*(s32*)(o + 12)) {
@@ -155,7 +155,7 @@ void func_002f1670(u8* o) {
         r = 1.0f - *(f32*)(o + 20) / *(f32*)(o + 16);
         break;
     }
-    func_002f1480(o, r);
+    dk__Shake__calc(o, r);
 }
 
 // --- 002f1758: task: every frame, if pad flag bit 1 is set, call MENU__pauseExit.

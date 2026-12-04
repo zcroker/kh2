@@ -45,10 +45,10 @@ void func_001ca910(u8* a0) {
 
 // ---- 001ca950 from src/anon/batch_w14.cpp
 namespace n001ca950 {
-void func_001c6fa8(void*, void*, void*, void*, void*) asm("func_001c6fa8");
+void YS__PRIZEEFFECT__PRIZEEFFECT(void*, void*, void*, void*, void*) asm("YS__PRIZEEFFECT__PRIZEEFFECT");
 void func_001ca950(u8* p, void* a, void* b, void* c, void* d, u32 e) asm("func_001ca950");
 void func_001ca950(u8* p, void* a, void* b, void* c, void* d, u32 e) {
-    func_001c6fa8(p, a, b, c, d);
+    YS__PRIZEEFFECT__PRIZEEFFECT(p, a, b, c, d);
     *(u32*)(p + 84) = e;
     *(u32*)(p + 88) = 0;
 }
@@ -56,10 +56,10 @@ void func_001ca950(u8* p, void* a, void* b, void* c, void* d, u32 e) {
 
 // ---- 001ca988 from src/anon/batch_w15.cpp
 namespace n001ca988 {
-void func_001c6fa8(u8*, u32, u32, u32, u32) asm("func_001c6fa8");
-void func_001ca988(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 x) asm("func_001ca988");
-void func_001ca988(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 x) {
-    func_001c6fa8(p, a1, a2, a3, a4);
+void YS__PRIZEEFFECT__PRIZEEFFECT(u8*, u32, u32, u32, u32) asm("YS__PRIZEEFFECT__PRIZEEFFECT");
+void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 x) asm("YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO");
+void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 x) {
+    YS__PRIZEEFFECT__PRIZEEFFECT(p, a1, a2, a3, a4);
     *(u32*)(p + 84) = x;
     *(u32*)(p + 88) = 0;
 }
@@ -422,7 +422,7 @@ struct B1a0Mgr { B1a0MgrVt* vt; };
 struct B1a0Obj { f32 pos[4]; void* fn; u8 pad[0x40 - 0x14]; f32 timer; u8 pad2[0x4c - 0x44]; s32* id; };
 extern B1a0Mgr* D_00361f60 asm("D_00361f60");
 extern f32 D_00349e10 asm("D_00349e10");
-f32* func_002d1f30(B1a0Mgr*) asm("func_002d1f30");
+f32* Ti__MGOarashi__pre_camera_movement(B1a0Mgr*) asm("Ti__MGOarashi__pre_camera_movement");
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(B1a0Obj*) asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 void func_001ca910(B1a0Obj*) asm("func_001ca910");
 bool func_001ca9c0(B1a0Obj*) asm("func_001ca9c0");
@@ -433,7 +433,7 @@ static inline __attribute__((always_inline)) void vadd(f32* d, f32* s) {
 bool func_001cb1a0(B1a0Obj* self) asm("func_001cb1a0");
 bool func_001cb1a0(B1a0Obj* self) {
     if (D_00361f60) {
-        vadd(self->pos, func_002d1f30(D_00361f60));
+        vadd(self->pos, Ti__MGOarashi__pre_camera_movement(D_00361f60));
     }
     if (self->timer <= 0.0f) {
         if (YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(self)) {
@@ -491,7 +491,7 @@ struct W1985Self {
 extern f32 D_00349e10 asm("D_00349e10");
 extern f32 D_00351fd8 asm("D_00351fd8");
 extern W1985Mgr* D_00361f60 asm("D_00361f60");
-W1985Vec* func_002d1f30(W1985Mgr*) asm("func_002d1f30");
+W1985Vec* Ti__MGOarashi__pre_camera_movement(W1985Mgr*) asm("Ti__MGOarashi__pre_camera_movement");
 f32 func_001cbf50(f32) asm("func_001cbf50");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
@@ -508,7 +508,7 @@ u32 YS__PRIZEEFFECT_PO__phase_move_po06_rot(W1985Self* self, u32, u32, u32)
         self->fa0 += self->fa8 * D_00349e10;
         self->fac += self->fb4 * D_00349e10;
     }
-    if (D_00361f60) w1985_vadd((W1985Vec*)self->v70, func_002d1f30(D_00361f60));
+    if (D_00361f60) w1985_vadd((W1985Vec*)self->v70, Ti__MGOarashi__pre_camera_movement(D_00361f60));
     a = func_001cbf50(self->fa0);
     self->pos.x = cosf(a);
     self->pos.y = sinf(a);
@@ -588,7 +588,7 @@ void func_001ca910(CB470*) asm("func_001ca910");
 bool func_001ca9c0(CB470*) asm("func_001ca9c0");
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(CB470*) asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 void* func_002d1260(void) asm("func_002d1260");
-QV* func_002d1f30(void*) asm("func_002d1f30");
+QV* Ti__MGOarashi__pre_camera_movement(void*) asm("Ti__MGOarashi__pre_camera_movement");
 typedef void* (*CB470Fa0)(void*);
 typedef void (*CB470F28)(void*, s32, s32);
 s32 u_call4_001cb470(CB470* o) asm("_Z16u_call4_001cb470jjjj");
@@ -602,7 +602,7 @@ s32 u_call4_001cb470(CB470* o) {
         o->vel = v;
     }
     if (D_00361f60) {
-        AddIn(&o->pos, *func_002d1f30(D_00361f60));
+        AddIn(&o->pos, *Ti__MGOarashi__pre_camera_movement(D_00361f60));
     }
     if (o->t > o->f68 && YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(o)) {
         {
@@ -948,14 +948,14 @@ s32 func_001cbc38(void* self, void* o) {
 // ---- 001cbc50 from src/anon/batch_w66.cpp
 namespace n001cbc50 {
 u8* YS__SIZEBLOCK__alloc(u8*, s32, void*) asm("YS__SIZEBLOCK__alloc");
-void func_001ca988(u8*, u8*, u32, u32, void*, u32) asm("func_001ca988");
+void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO(u8*, u8*, u32, u32, void*, u32) asm("YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO");
 void func_001cab08(void) asm("func_001cab08");
 u8* YS__PRIZE_PO__appear(u8* p, u32 a, u32 b, u32 c) asm("YS__PRIZE_PO__appear");
 u8* YS__PRIZE_PO__appear(u8* p, u32 a, u32 b, u32 c) {
     u8* q = *(u8**)(p + 2548) + 20;
     if (!*(u32*)(q + 8)) return 0;
     u8* v = YS__SIZEBLOCK__alloc(q, 192, __builtin_return_address(0));                      
-    func_001ca988(v, p, a, b, (void*)func_001cab08, c);
+    YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO(v, p, a, b, (void*)func_001cab08, c);
     return v;
 }
 }  // namespace n001cbc50

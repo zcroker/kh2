@@ -49,7 +49,7 @@ s32 YS__MASSOBJ__APPEAR_ITER__exec(Iter1c51d8*, V1c51d8*, s32);
 void YS__BG__GetGroundPos(V1c51d8*, V1c51d8*, s32, f32, f32);
 f32 func_002f8870(f32);
 Node1c51d8* YS__SIZEBLOCK__alloc(u8*, s32, void*);
-void func_001dbc58(Node1c51d8*, u8*, V1c51d8*, u8*);
+void YS__CROWDEFFECT__CROWDEFFECT(Node1c51d8*, u8*, V1c51d8*, u8*);
 void func_001c6310(Node1c51d8*);
 Grp1c51d8* YS__CROWD_M_EX760__Create(void* area, V1c51d8* pos)
 {
@@ -106,7 +106,7 @@ Grp1c51d8* YS__CROWD_M_EX760__Create(void* area, V1c51d8* pos)
                 tbl = D_01d497d0;
             }
             Node1c51d8* n = YS__SIZEBLOCK__alloc(pool + 20, 96, __builtin_return_address(0));
-            func_001dbc58(n, pool, &out, tbl);
+            YS__CROWDEFFECT__CROWDEFFECT(n, pool, &out, tbl);
             n->slot = D_00351cc0;
             D_01d498a4++;
             D_00351680[D_00351cc0].count++;

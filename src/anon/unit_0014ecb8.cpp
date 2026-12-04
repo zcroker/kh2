@@ -1208,7 +1208,7 @@ void func_00150260(u32 a0, u32 a1, s32 a2, u32 a3) {
     s32 s2 = a2;
     u32 s0 = a3;
 
-    func_002fee78((u32)buf, (u32)D_0036b228, a1);
+    sprintf((u32)buf, (u32)D_0036b228, a1);
 
     if (s2 > 0) {
         s32 n = s2;

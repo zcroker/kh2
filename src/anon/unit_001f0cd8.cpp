@@ -142,7 +142,7 @@ void func_001f0cd8(u8* base, u32 unused, u8* desc)
 namespace n001f0dc0 {
 union W248Cam { u8* p; f32 f; };
 extern W248Cam D_01d9e6e8 asm("D_01d9e6e8");
-void func_0021eb50(void*, void*) asm("func_0021eb50");
+void ppp_rot_matrix_xzy(void*, void*) asm("ppp_rot_matrix_xzy");
 static inline void W248Scale(void* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
 }
@@ -155,7 +155,7 @@ void pppMatrixLoopXZY(u8* o, u32 a1, u8* x) {
     f32* pos = (f32*)(o + off[0] + 160);
     f32* rot = (f32*)(o + off[1] + 160);
     f32* scl = (f32*)(o + off[2] + 160);
-    func_0021eb50(D_01d9e6e8.p + 16, rot);
+    ppp_rot_matrix_xzy(D_01d9e6e8.p + 16, rot);
     W248Scale(D_01d9e6e8.p + 16, scl[0]);
     W248Scale(D_01d9e6e8.p + 32, scl[1]);
     W248Scale(D_01d9e6e8.p + 48, scl[2]);
@@ -169,7 +169,7 @@ void pppMatrixLoopXZY(u8* o, u32 a1, u8* x) {
 namespace n001f0ea8 {
 union W248Cam { u8* p; f32 f; };
 extern W248Cam D_01d9e6e8 asm("D_01d9e6e8");
-void func_0021ec80(void*, void*) asm("func_0021ec80");
+void ppp_rot_matrix_yxz(void*, void*) asm("ppp_rot_matrix_yxz");
 static inline void W248Scale(void* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
 }
@@ -180,7 +180,7 @@ void pppMatrixLoopYXZ(u8* o, u32 a1, u8* x) {
     f32* pos = (f32*)(o + off[0] + 160);
     f32* rot = (f32*)(o + off[1] + 160);
     f32* scl = (f32*)(o + off[2] + 160);
-    func_0021ec80(D_01d9e6e8.p + 16, rot);
+    ppp_rot_matrix_yxz(D_01d9e6e8.p + 16, rot);
     W248Scale(D_01d9e6e8.p + 16, scl[0]);
     W248Scale(D_01d9e6e8.p + 32, scl[1]);
     W248Scale(D_01d9e6e8.p + 48, scl[2]);
@@ -194,7 +194,7 @@ void pppMatrixLoopYXZ(u8* o, u32 a1, u8* x) {
 namespace n001f0f90 {
 union PtrF247 { u8* p; f32 f; };
 extern PtrF247 D_01d9e6e8 asm("D_01d9e6e8");
-void func_0021ebe8(u8*, u8*) asm("func_0021ebe8");
+void ppp_rot_matrix_yzx(u8*, u8*) asm("ppp_rot_matrix_yzx");
 // VU0 macro: scale row xyz by k.
 static inline void ScaleRow247(u8* row, f32 k)
 {
@@ -215,7 +215,7 @@ void pppMatrixLoopYZX(u8* base, u32 unused, u8* desc)
     u8* p2 = base + d[2];
     f32* t = (f32*)(p0 + 160);
     f32* s = (f32*)(p2 + 160);
-    func_0021ebe8(D_01d9e6e8.p + 16, p1 + 160);
+    ppp_rot_matrix_yzx(D_01d9e6e8.p + 16, p1 + 160);
     ScaleRow247(D_01d9e6e8.p + 16, s[0]);
     ScaleRow247(D_01d9e6e8.p + 32, s[1]);
     ScaleRow247(D_01d9e6e8.p + 48, s[2]);
@@ -229,7 +229,7 @@ void pppMatrixLoopYZX(u8* base, u32 unused, u8* desc)
 namespace n001f1078 {
 union PtrF247 { u8* p; f32 f; };
 extern PtrF247 D_01d9e6e8 asm("D_01d9e6e8");
-void func_0021ed18(u8*, u8*) asm("func_0021ed18");
+void ppp_rot_matrix_zxy(u8*, u8*) asm("ppp_rot_matrix_zxy");
 // VU0 macro: scale row xyz by k.
 static inline void ScaleRow247(u8* row, f32 k)
 {
@@ -250,7 +250,7 @@ void pppMatrixLoopZXY(u8* base, u32 unused, u8* desc)
     u8* p2 = base + d[2];
     f32* t = (f32*)(p0 + 160);
     f32* s = (f32*)(p2 + 160);
-    func_0021ed18(D_01d9e6e8.p + 16, p1 + 160);
+    ppp_rot_matrix_zxy(D_01d9e6e8.p + 16, p1 + 160);
     ScaleRow247(D_01d9e6e8.p + 16, s[0]);
     ScaleRow247(D_01d9e6e8.p + 32, s[1]);
     ScaleRow247(D_01d9e6e8.p + 48, s[2]);
@@ -264,7 +264,7 @@ void pppMatrixLoopZXY(u8* base, u32 unused, u8* desc)
 namespace n001f1160 {
 union PtrF247 { u8* p; f32 f; };
 extern PtrF247 D_01d9e6e8 asm("D_01d9e6e8");
-void func_0021edb0(u8*, u8*) asm("func_0021edb0");
+void ppp_rot_matrix_zyx(u8*, u8*) asm("ppp_rot_matrix_zyx");
 // VU0 macro: scale row xyz by k.
 static inline void ScaleRow247(u8* row, f32 k)
 {
@@ -285,7 +285,7 @@ void pppMatrixLoopZYX(u8* base, u32 unused, u8* desc)
     u8* p2 = base + d[2];
     f32* t = (f32*)(p0 + 160);
     f32* s = (f32*)(p2 + 160);
-    func_0021edb0(D_01d9e6e8.p + 16, p1 + 160);
+    ppp_rot_matrix_zyx(D_01d9e6e8.p + 16, p1 + 160);
     ScaleRow247(D_01d9e6e8.p + 16, s[0]);
     ScaleRow247(D_01d9e6e8.p + 32, s[1]);
     ScaleRow247(D_01d9e6e8.p + 48, s[2]);

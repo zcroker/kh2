@@ -3,9 +3,9 @@
 union W248Cam { u8* p; f32 f; };
 extern "C" {
 extern W248Cam D_01d9e6e8;
-void func_0021eb50(void*, void*);
-void func_0021ebe8(void*, void*);
-void func_0021ec80(void*, void*);
+void ppp_rot_matrix_xzy(void*, void*);
+void ppp_rot_matrix_yzx(void*, void*);
+void ppp_rot_matrix_yxz(void*, void*);
 }
 static inline void W248Scale(void* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");

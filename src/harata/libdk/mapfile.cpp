@@ -9,7 +9,7 @@ extern "C" {
 extern AREA D_0032bae0;          // the current area
 extern const char* D_0033caf4;   // the voice language ("jp", "us", ...)
 const char* func_00105140(const AREA*, s32);  // AREA::GetName
-void func_002fee78(char*, const char*, ...);  // sprintf
+void sprintf(char*, const char*, ...);  // sprintf
 u32 func_002ff3fc(const char*);              // strlen
 void func_002ff2e8(char*, const char*);      // strcpy
 s32 bar_count_type(u32, s32);
@@ -84,7 +84,7 @@ void MapFile::setAreaName(char* buf) {
 }
 
 void MapFile::buildMapFileName(const AREA* area, char* buf) {
-    func_002fee78(buf, "map/%s/%s.map", D_0033caf4, func_00105140(area, 0));
+    sprintf(buf, "map/%s/%s.map", D_0033caf4, func_00105140(area, 0));
     func_002ff3fc(buf);
 }
 

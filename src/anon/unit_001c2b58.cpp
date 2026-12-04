@@ -99,30 +99,30 @@ void func_001c2ce8(u8* p) {
 
 // ---- 001c2d38 from src/anon/tiny.cpp
 namespace n001c2d38 {
-void func_001c2d38(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c2d38jjjj");
+void sys_table_set_sklt(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_skltjjjj");
 extern u8 D_01d49558 asm("D_01d49558");
-void func_001c2d38(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_sklt(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)&D_01d49558) = (u32)a0;
 }
 }  // namespace n001c2d38
 
 // ---- 001c2d48 from src/anon/batch_w6.cpp
 namespace n001c2d48 {
-void func_002fd248(u32, void*, u32, u32, void*) asm("func_002fd248");
+void bsearch(u32, void*, u32, u32, void*) asm("bsearch");
 extern u32* D_01d49558 asm("D_01d49558");
 extern u8 D_00320c08 asm("D_00320c08");
 void func_001c2d48(u32 a) asm("func_001c2d48");
 void func_001c2d48(u32 a) {
     u32* p = D_01d49558;
-    func_002fd248(a, p + 2, p[1], 8, &D_00320c08);
+    bsearch(a, p + 2, p[1], 8, &D_00320c08);
 }
 }  // namespace n001c2d48
 
 // ---- 001c2d78 from src/anon/tiny.cpp
 namespace n001c2d78 {
-void func_001c2d78(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c2d78jjjj");
+void sys_table_set_plrp(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_plrpjjjj");
 extern u8 D_01d4955c asm("D_01d4955c");
-void func_001c2d78(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_plrp(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)&D_01d4955c) = (u32)a0;
 }
 }  // namespace n001c2d78
@@ -416,9 +416,9 @@ u32 YS__ABILITY__get_level(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 
 // ---- 001c3660 from src/anon/tiny.cpp
 namespace n001c3660 {
-void func_001c3660(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c3660jjjj");
+void progress_table_set_epsd(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23progress_table_set_epsdjjjj");
 extern u8 D_01d49560 asm("D_01d49560");
-void func_001c3660(u32 a0, u32 a1, u32 a2, u32 a3) {
+void progress_table_set_epsd(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)&D_01d49560) = (u32)a0;
 }
 }  // namespace n001c3660

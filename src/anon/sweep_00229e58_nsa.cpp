@@ -51,7 +51,7 @@ void sa__MUSICAL_INPUT__GoodScore(s32);
 u32 sa__MUSICAL_INPUT__GoodPrint(W1636Vec*);
 void sa__MUSICAL_INPUT__ExcellentScore(s32);
 u32 sa__MUSICAL_INPUT__ExcellentPrint(W1636Vec*);
-void func_00224950(s32);
+void musical_combo_pending_set(s32);
 void dk__Sprite3D__setPos(W1636Sprite*, W1636Vec);  // vec_copy_at416_if_diff
 
 void sa__MUSICAL_COMBO__printTask(W1636Task* t);  // 00229e58: moved to src/sasa/musical_input.cpp (linked unit)

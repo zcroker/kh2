@@ -51,7 +51,7 @@ struct W41Tbl { u32 f0; s32 n; u32 f8, fc; W41Ent16 e[1]; };
 extern char D_004f63d8[];
 extern char D_0036c450[];
 extern u32 D_0033caf0;
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 
 extern s8 D_01c5f4f0;
 extern u128 D_01c5f500;
@@ -183,14 +183,14 @@ void func_001e01b8(void*);
 struct W41Own { u8 pad[0x58]; W41Outer* obj; u32 flags; };
 void ryj__PAX__MANAGER__dtor_delete(W41Own* p);  // 0x001ded98: definition moved into src/anon/unit_001deb58.cpp
 
-s32* func_001e3650(u32);  // ptr_add4
-void func_001e3898(u32 a, s32 d);  // 0x001e3898: definition moved into src/anon/unit_001e0cb8.cpp
+s32* ppp_counted_list_items(u32);  // ptr_add4
+void pppMoveDpd(u32 a, s32 d);  // 0x001e3898: definition moved into src/anon/unit_001e0cb8.cpp
 
 void func_002fdfc8(const char*, ...);  // device_vprintf_va
 extern char D_00370bd8[];
 extern char D_00370bf8[];
 extern char D_00370c10[];
-void func_00223448(u32 a, u32 b, u32 c, u32 d);  // 0x00223448: definition moved into src/anon/unit_00222aa8.cpp
+void ppp_assert_fail_msg(u32 a, u32 b, u32 c, u32 d);  // 0x00223448: definition moved into src/anon/unit_00222aa8.cpp
 
 u32 func_0022b9e0(u8*, u32, u32);
 void dk__Sprite__create(u8*, u32, u32, u32, u32, u32);
@@ -271,16 +271,16 @@ extern void* D_0034e8b8[];
 extern void* D_0034ee08[];
 extern void* D_00362050;
 void YS__UNIT__SetPlayer(u32);  // store_global_35ed04
-void func_00319f88(u8*);
+void YS__VOICE_IOP__dtor(u8*);
 void YS__OBJ_ATTACK__clear(u8*);  // array8_free_slots
 void func_001c0248(u8*);
 void func_00319fb0(u8*);  // big_obj_dtor
-void func_002d0fb0(u8* p);  // 0x002d0fb0: definition moved into src/anon/unit_002cf260.cpp
+void Ti__MGPlayer__dtor(u8* p);  // 0x002d0fb0: definition moved into src/anon/unit_002cf260.cpp
 
 u8* func_002dc7c8(u8*);
 f32 func_002dceb0(u8* p);  // 0x002dceb0: definition moved into src/anon/unit_002da040.cpp
 
-f32 func_002e4af0(u8*);
+f32 Ti__Cord__get_length(u8*);
 void Ti__MGJump__get_move_range(u8* p, f32* a, f32* b);  // 0x002dd2d8: definition moved into src/anon/unit_002da040.cpp
 
 extern void* D_00347e80[];
@@ -289,7 +289,7 @@ struct W41VS { void (**vt)(W41VS*, u8*); };
 struct W41SysS { u8 pad[0x14]; W41VS* s; };
 extern void* D_00347f80;
 void func_002361d0(u8*);
-void func_0031ab78(u8* p);  // 0x0031ab78: definition moved into src/anon/unit_003197d0.cpp
+void dk__SpriteImage__dtor_delete(u8* p);  // 0x0031ab78: definition moved into src/anon/unit_003197d0.cpp
 
 extern void* D_00347e60[];
 extern void* D_0034a440[];

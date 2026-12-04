@@ -126,8 +126,8 @@ void YS__PLAYER__AreaInit(void);
 void YS__SUMMON__Init(void);
 void func_001d3b60(void);
 void YS__EVENT_SKIP__ResetSkipFlag(void);
-void func_001a3a88(void);
-void func_001ba718(void);
+void YS__EFFECT__Init(void);
+void YS__ITEM_EFFECT__Init(void);
 void YS__PRIZE__Init(void);
 void func_001b24c0(void);
 void YS__UNIT__ActivateAll(void);
@@ -220,8 +220,8 @@ void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, u32, s32, u32);
 void YS__MESSAGEDRAW__draw(void*, s32, s32, s32);
 extern u8 D_0035e238[];
 void func_00239870(void*);
-void func_0031a840(void*);
-void func_002bb8b0(void*);
+void dk__Obj2D__dtor_base(void*);
+void SE3D__checkVolume(void*);
 void func_002b7c34(u32, u32, s16, s16);
 s32 se3d_node_is_playing(void*);
 void func_002bb5f8(void*);
@@ -319,7 +319,7 @@ void Tz__HEFT__UpdateScore(void);  // 0x00244b38: definition moved into src/anon
 
 void Tz__CmAbility__AdjustInitCurPos(void);  // 0x0027c2f8: definition moved into src/anon/unit_0027a6d8.cpp
 
-void func_002c5c50(void* a, u32* b);  // 0x002c5c50: definition moved into src/anon/unit_002c53c8.cpp
+void worldmap__Player__landingWorld(void* a, u32* b);  // 0x002c5c50: definition moved into src/anon/unit_002c53c8.cpp
 
 // Interpolates between two keys by the current time.
 f32 Ti__MGOarashiPo__get_separate_speed(u8* p);  // 0x002d60e8: definition moved into src/anon/unit_002d4548.cpp

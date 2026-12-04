@@ -52,7 +52,7 @@ void func_00162a88(u8* p, u32 b);  // 0x00162a88: definition moved into src/anon
 
 extern u32 D_00363544;
 extern u32 D_00363560;
-void func_002edb38(void);
+void Ts__SKATEBOARDSCORE__Start(void);
 void set_special_command_w1672(u32, s32) asm("_ZN2YS6STDOBJ19set_special_commandEi");
 void change_action_w1672(u8*, u32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 void Ts__ACTION_SKATEBOARD__Ride(u8*, f32);
@@ -65,8 +65,8 @@ void party_voice_part_w1672(u8*, u32) asm("_ZN2YS5PARTY10voice_partEi");
 void YS__CHANGEIN__Start(u32);
 void func_001d12e8(u8* p, u32 b);  // 0x001d12e8: definition moved into src/anon/unit_001d12e8.cpp
 
-s32 func_002feac0(u8*);
+s32 _init_signal_r(u8*);
 typedef void (*FnWw1672)(u32);
-s32 func_002fec78(u8* p, u32 i);  // 0x002fec78: definition moved into src/newlib/libc/signal.c
+s32 __sigtramp_r(u8* p, u32 i);  // 0x002fec78: definition moved into src/newlib/libc/signal.c
 
 }

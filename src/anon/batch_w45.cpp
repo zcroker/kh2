@@ -63,7 +63,7 @@ void func_001dbd38(void);
 void func_001dc010(u8*, u8*);
 extern LList2 D_01d9e348;
 u8* func_00102788(u32, u32, u32, void*);
-void func_001de690(void);
+void ryj__PAX__ExecTask(void);
 void func_001de6d0(void);
 void ryj__PAX__WatchTaskFinalizer(void);
 void sceVu0UnitMatrix(f32*);  // vu_store_w_splat
@@ -106,7 +106,7 @@ void kn__MotionPrototype0__calcLimitValue(void*, u32, f32, f32);
 void Ti__Path__get_current_dir(void*, u32);
 extern u8 D_01e2be20[];
 void func_00190128(void*);
-void func_002e9d08(u8*, void*, void*, void*, u32, u32, u32);
+void Ts__TARGET_SEARCHER__operator_call(u8*, void*, void*, void*, u32, u32, u32);
 extern void* D_003486b0[];
 extern void* D_00347e60[];
 extern void* D_00347f98[];
@@ -157,7 +157,7 @@ void YS__LOCALSET__SysInit(void);  // 0x001aeb80: definition moved into src/anon
 void ryj__PAX__init(u32, u32, u32, u32) asm("_Z14ryj__PAX__initjjjj");
 void ryj__PAX__init(u32 x0, u32 x1, u32, u32);  // 0x001dddd0: definition moved into src/anon/unit_001ddcf0.cpp
 
-void func_001de8a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001de8a8: definition moved into src/anon/unit_001ddcf0.cpp
+void ryj__PAX__create_tasks(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001de8a8: definition moved into src/anon/unit_001ddcf0.cpp
 
 // scale matrix (clamped) applied to the global transform
 void pppChrXSclXYZMatrix(u32 a0, f32* a1);  // 0x001eb228: definition moved into src/anon/unit_001e8ac8.cpp
@@ -192,7 +192,7 @@ s32 Tz__JmBattle__SelCheck(s32 a0);  // 0x002a6878: definition moved into src/an
 void func_002a94f8(void);  // 0x002a94f8: definition moved into src/anon/unit_002a92a0.cpp
 
 // count the nonzero ids (u16 at +4, +8, +12) accepted by func_00181500
-s32 func_002c22f0(u8* a0);  // 0x002c22f0: definition moved into src/anon/unit_002c2228.cpp
+s32 worldmap__Key__getOpenNum(u8* a0);  // 0x002c22f0: definition moved into src/anon/unit_002c2228.cpp
 
 // the a1-th element of an iteration
 u8 func_002c2688(u32 a0, s32 a1);  // 0x002c2688: definition moved into src/anon/unit_002c2228.cpp
@@ -209,5 +209,5 @@ void u_call4_002eec58(u32, u32, u32, u32) asm("_Z16u_call4_002eec58jjjj");
 // 002f0640: moved to src/anon/unit_002efd68.cpp
 
 // destructor chain: three vtables, two embedded members
-void func_0031b7e8(u8* a0);  // 0x0031b7e8: definition moved into src/anon/unit_003197d0.cpp
+void dk__LockOn__dtor(u8* a0);  // 0x0031b7e8: definition moved into src/anon/unit_003197d0.cpp
 }

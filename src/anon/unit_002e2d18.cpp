@@ -15,9 +15,9 @@ struct FV6 {
 extern "C" {
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362eb8[] asm("D_00362eb8");
-void func_002e70b0(void*);
+void Ti__Afp__dtor(void*);
 void func_00106420(void*);
-void func_002cea28(void*);
+void Ti__MiniGame__dtor_base(void*);
 void func_00105110(void*);
 void Ti__MiniGame__stop(void*);
 s32 Ti__MapPathOpt__get_course_count(void*);

@@ -15,7 +15,7 @@ extern char D_0036ea70[];
 extern char D_0036ea98[];
 extern char D_0036eaa0[];
 void func_002fdfc8(const char*, ...);
-void func_001e2ad8(const char*, const char*, s32, const char*);
+void ryj_assert_fail_msg(const char*, const char*, s32, const char*);
 static inline void ryj001e2c90(const char* e, const char* f, u32 l)
 {
     func_002fdfc8(D_0036e978, e);

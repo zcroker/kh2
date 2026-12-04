@@ -7,7 +7,7 @@ extern "C" {
 void YS__FADE__start(void* a, f32 b, f32 c, f32 d) asm("_Z15YS__FADE__startjfff");
 u32 SOUND__destroyIopVoiceBank(u32);
 void ssl_iop_voice_transfer(u32, u32, u32);
-void func_002eb9d8(u32, u32, u32, f32);
+void Ts__ACTION_SKATEBOARD__change_motion(u32, u32, u32, f32);
 extern u32 D_00363540;
 extern u32 D_00373970[];
 u32 u_tail4_00192048(u32) asm("_Z16u_tail4_00192048jjjj");

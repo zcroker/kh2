@@ -12,5 +12,5 @@ struct T10_1762 {
 };
 
 extern "C" {
-s32 func_0019c090(T10_1762* a0);  // 0x0019c090: definition moved into src/anon/unit_0019ba60.cpp
+s32 YS__OBJ__is_jump(T10_1762* a0);  // 0x0019c090: definition moved into src/anon/unit_0019ba60.cpp
 }

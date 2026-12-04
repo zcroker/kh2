@@ -15,7 +15,7 @@ void func_00188e08(void*);
 void func_00319870(void*);
 void func_00321068(void*);
 void func_002e7768(void*);
-void func_001e0868(void*);
+void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*);
 void f_002e77a0(void*) asm("_Z13func_002e77a0Pv");
 void wt_001cd548(u32 init, u32 prio, u32, u32) asm("_Z16wtarget_001cd548jjjj");
 void wt_001cd548(u32 init, u32 prio, u32, u32)
@@ -28,7 +28,7 @@ void wt_001cd548(u32 init, u32 prio, u32, u32)
         func_00319870(&g->c);
         func_00321068(&g->d);
         func_002e7768(&g->e);
-        func_001e0868(&g->f);
+        ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(&g->f);
         /* the two id structs' ctors fill a, b, c with 0xffff (prio); the store
            order (c, c, a, a, b, b) needs hand-written instructions */
         u32 t4;

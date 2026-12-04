@@ -83,7 +83,7 @@ void func_00139570(void*) asm("func_00139570");
 u8* func_0023f1b0(void*) asm("func_0023f1b0");
 s32 func_0023c4b8(u8*, s32) asm("func_0023c4b8");
 s32 func_00236ca8(s32, s32) asm("func_00236ca8");
-Rec2c90c8* func_001e09a0(u8*, s32, s32, s32) asm("func_001e09a0");
+Rec2c90c8* ryj__SAVERAM_GUMIBATTLE__get_record(u8*, s32, s32, s32) asm("ryj__SAVERAM_GUMIBATTLE__get_record");
 s32 func_002c1c88(s32) asm("func_002c1c88");
 void func_00138d60(WP2c90c8*, s32, s32, s32, s32, s32, s32) asm("func_00138d60");
 void func_00139620(WP2c90c8*) asm("func_00139620");
@@ -97,7 +97,7 @@ s32 func_0023aa18(void*) asm("func_0023aa18");
 s32 func_0023aa58(void*) asm("func_0023aa58");
 s32 func_0023aa78(void*) asm("func_0023aa78");
 s32 func_0023aa98(void*) asm("func_0023aa98");
-s32 func_002c5238(s32, s32, s32*) asm("func_002c5238");
+s32 dk__WM_LANDING__makeNumber(s32, s32, s32*) asm("dk__WM_LANDING__makeNumber");
 void func_001391c8(M2c90c8*, s32, s32) asm("func_001391c8");
 static inline void Attach2c90c8(W2c90c8* w, W2c90c8* parent)
 {
@@ -160,8 +160,8 @@ void func_002c87f8(M2c90c8* t, s32 course)
     t->img = func_00236ca8(*(s32*)(func_0023f1b0(t->lay) + 40), 1);
     Rec2c90c8* rec[3];
     Rec2c90c8* rec2[3];
-    for (s32 r = 0; r < 3; r++) rec[r] = func_001e09a0(D_0033bc10, cm1, r + 1, 0);
-    for (s32 r = 0; r < 3; r++) rec2[r] = func_001e09a0(D_0033bc10, cm1, r + 1, 1);
+    for (s32 r = 0; r < 3; r++) rec[r] = ryj__SAVERAM_GUMIBATTLE__get_record(D_0033bc10, cm1, r + 1, 0);
+    for (s32 r = 0; r < 3; r++) rec2[r] = ryj__SAVERAM_GUMIBATTLE__get_record(D_0033bc10, cm1, r + 1, 1);
     t->mode = 0;
     if (rec[0]->flag) t->mode = rec[2]->flag ? 2 : 1;
     func_00138d60(head, 0x7585, course, t->img, D_003757d8[t->mode], func_002c1c88(t->course), 201);
@@ -206,7 +206,7 @@ void func_002c87f8(M2c90c8* t, s32 course)
                 func_001396b0(&tt->c[k]);
             }
             s32 xs[3];
-            s32 cnt = func_002c5238((s32)rec[k]->f32_, 3, xs);
+            s32 cnt = dk__WM_LANDING__makeNumber((s32)rec[k]->f32_, 3, xs);
             dk__Sprite__create(&tt->e[k], 0x7588, course, tt->img, 144, 201);
             Attach2c90c8(&tt->e[k], &head->w);
             func_00139660(&tt->e[k]);
@@ -294,7 +294,7 @@ void func_00139570(void*) asm("func_00139570");
 u8* func_0023f1b0(void*) asm("func_0023f1b0");
 s32 func_0023c4b8(u8*, s32) asm("func_0023c4b8");
 s32 func_00236ca8(s32, s32) asm("func_00236ca8");
-Rec2c90c8* func_001e09a0(u8*, s32, s32, s32) asm("func_001e09a0");
+Rec2c90c8* ryj__SAVERAM_GUMIBATTLE__get_record(u8*, s32, s32, s32) asm("ryj__SAVERAM_GUMIBATTLE__get_record");
 s32 func_002c1c88(s32) asm("func_002c1c88");
 void func_00138d60(WP2c90c8*, s32, s32, s32, s32, s32, s32) asm("func_00138d60");
 void func_00139620(WP2c90c8*) asm("func_00139620");
@@ -308,7 +308,7 @@ s32 func_0023aa18(void*) asm("func_0023aa18");
 s32 func_0023aa58(void*) asm("func_0023aa58");
 s32 func_0023aa78(void*) asm("func_0023aa78");
 s32 func_0023aa98(void*) asm("func_0023aa98");
-s32 func_002c5238(s32, s32, s32*) asm("func_002c5238");
+s32 dk__WM_LANDING__makeNumber(s32, s32, s32*) asm("dk__WM_LANDING__makeNumber");
 void func_001391c8(M2c90c8*, s32, s32) asm("func_001391c8");
 static inline void Attach2c90c8(W2c90c8* w, W2c90c8* parent)
 {
@@ -371,8 +371,8 @@ void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(M2c90c8* t, s32 course)
     t->img = func_00236ca8(*(s32*)(func_0023f1b0(t->lay) + 40), 1);
     Rec2c90c8* rec[3];
     Rec2c90c8* rec2[3];
-    for (s32 r = 0; r < 3; r++) rec[r] = func_001e09a0(D_0033bc10, cm1, r + 1, 0);
-    for (s32 r = 0; r < 3; r++) rec2[r] = func_001e09a0(D_0033bc10, cm1, r + 1, 1);
+    for (s32 r = 0; r < 3; r++) rec[r] = ryj__SAVERAM_GUMIBATTLE__get_record(D_0033bc10, cm1, r + 1, 0);
+    for (s32 r = 0; r < 3; r++) rec2[r] = ryj__SAVERAM_GUMIBATTLE__get_record(D_0033bc10, cm1, r + 1, 1);
     t->mode = 0;
     if (rec[0]->flag) t->mode = rec[2]->flag ? 2 : 1;
     func_00138d60(head, 0x7585, course, t->img, D_003757d8[t->mode], func_002c1c88(t->course), 201);
@@ -417,7 +417,7 @@ void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(M2c90c8* t, s32 course)
                 func_001396b0(&tt->c[k]);
             }
             s32 xs[3];
-            s32 cnt = func_002c5238((s32)rec[k]->f32_, 3, xs);
+            s32 cnt = dk__WM_LANDING__makeNumber((s32)rec[k]->f32_, 3, xs);
             dk__Sprite__create(&tt->e[k], 0x7588, course, tt->img, 144, 201);
             Attach2c90c8(&tt->e[k], &head->w);
             func_00139660(&tt->e[k]);

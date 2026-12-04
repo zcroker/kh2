@@ -216,9 +216,9 @@ void func_001d6c88(void) {
 
 // 001d6cb8 (from src/anon/tiny.cpp)
 namespace n001d6cb8 {
-void func_001d6cb8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d6cb8");
+void sys_table_set_sumn(u32 a0, u32 a1, u32 a2, u32 a3) asm("sys_table_set_sumn");
 extern u8 D_01d5ba98 asm("D_01d5ba98");
-void func_001d6cb8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_sumn(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)&D_01d5ba98) = (u32)a0;
 }
 } // n001d6cb8
@@ -395,7 +395,7 @@ void func_001d7000(u32 a0, u32 a1) {
 // 001d7098 (from src/anon/batch_w92.cpp)
 namespace n001d7098 {
 void YS__RECOV__Exec(s32) asm("YS__RECOV__Exec");
-void func_002bea20(void) asm("func_002bea20");
+void worldmap__Manager__readPack(void) asm("worldmap__Manager__readPack");
 void* YS__SAVERAM_BATTLE__get_partram(void*, s32) asm("YS__SAVERAM_BATTLE__get_partram");
 void func_00188bf8(void*, s32) asm("func_00188bf8");
 void func_00189028(void*, s32, s32, s32) asm("func_00189028");
@@ -407,7 +407,7 @@ void YS__MISSION__OptionInit(s32 id) {
     case 12:
         YS__RECOV__Exec(1);
         D_0034ece8 = 4;
-        func_002bea20();
+        worldmap__Manager__readPack();
         break;
     case 50: case 51: case 52:
         D_0034ece8 = 3;
@@ -430,10 +430,10 @@ void YS__MISSION__OptionInit(s32 id) {
 
 // 001d71f0 (from src/anon/batch_w4.cpp)
 namespace n001d71f0 {
-void func_002bea60(void) asm("func_002bea60");
+void worldmap__Manager__read(void) asm("worldmap__Manager__read");
 void YS__MISSION__OptionRead(s32 a) asm("YS__MISSION__OptionRead");
 void YS__MISSION__OptionRead(s32 a) {
-    if (a == 12) func_002bea60();
+    if (a == 12) worldmap__Manager__read();
 }
 } // n001d71f0
 
@@ -442,7 +442,7 @@ namespace n001d7218 {
 void Ti__MGOarashi__init(s32, s32) asm("Ti__MGOarashi__init");
 void func_002d6f28(s32, s32) asm("func_002d6f28");
 void Ti__MGJump__init(s32, s32) asm("Ti__MGJump__init");
-void func_002bea88(void) asm("func_002bea88");
+void worldmap__Manager__initialize(void) asm("worldmap__Manager__initialize");
 void YS__LIGHTCYCLE__Init(void) asm("YS__LIGHTCYCLE__Init");
 void Ti__MG_ALEscape__init(s32) asm("Ti__MG_ALEscape__init");
 void Ti__MG_EHSidecar__init(s32) asm("Ti__MG_EHSidecar__init");
@@ -453,7 +453,7 @@ void YS__MISSION__OptionStart(s32 k)
     case 3: Ti__MGOarashi__init(1, 0); break;
     case 4: func_002d6f28(1, 0); break;
     case 5: Ti__MGJump__init(1, 0); break;
-    case 12: func_002bea88(); break;
+    case 12: worldmap__Manager__initialize(); break;
     case 50:
     case 51:
     case 52: YS__LIGHTCYCLE__Init(); break;
@@ -474,7 +474,7 @@ void YS__MISSION__OptionStart(s32 k)
 
 // 001d7380 (from src/anon/batch_w51.cpp)
 namespace n001d7380 {
-void func_002beb28(void) asm("func_002beb28");
+void worldmap__Manager__exit(void) asm("worldmap__Manager__exit");
 void YS__PARTRAM__pop_weapon(u32, u32) asm("YS__PARTRAM__pop_weapon");
 u32 YS__SAVERAM_BATTLE__get_partram(void*, u32) asm("YS__SAVERAM_BATTLE__get_partram");
 extern u8 D_0032e020[] asm("D_0032e020");
@@ -482,7 +482,7 @@ void YS__MISSION__OptionEnd(s32 a0) asm("YS__MISSION__OptionEnd");
 void YS__MISSION__OptionEnd(s32 a0) {
     switch (a0) {
     case 12:
-        func_002beb28();
+        worldmap__Manager__exit();
         break;
     case 176:
     case 181:

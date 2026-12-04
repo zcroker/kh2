@@ -163,15 +163,15 @@ s32 YS__OBJ__can_lockon(Obj_19bc38* p) {
 namespace n0019bd08 {
 struct U1_Lock { u8 pad[4]; u32 mask; };
 struct U1_Lk { u8 pad[1140]; u8 a[8]; u8 b[8]; u8 pad2[2264 - 1156]; U1_Lock* lock; };
-s32 func_0019f528(u8*, s32) asm("func_0019f528");
-s32 func_0019f550(u8*, s32) asm("func_0019f550");
+s32 bitset_test(u8*, s32) asm("bitset_test");
+s32 bitset_test_after_count(u8*, s32) asm("bitset_test_after_count");
 s32 YS__OBJ__is_enable_collision(U1_Lk* o, s32 n) asm("YS__OBJ__is_enable_collision");
 s32 YS__OBJ__is_enable_collision(U1_Lk* o, s32 n) {
     if (!o->lock) return 0;
-    if (func_0019f528(o->b, n)) return 1;
-    if (func_0019f550(o->b, n)) return 0;
-    if (func_0019f528(o->a, n)) return 1;
-    if (func_0019f550(o->a, n)) return 0;
+    if (bitset_test(o->b, n)) return 1;
+    if (bitset_test_after_count(o->b, n)) return 0;
+    if (bitset_test(o->a, n)) return 1;
+    if (bitset_test_after_count(o->a, n)) return 0;
     return (o->lock->mask & (1 << n)) != 0;
 }
 }  // namespace n0019bd08
@@ -314,8 +314,8 @@ struct T10_1762 {
                                                                                             
     bool A() { bool b = false; if (r5 || ((RB1762*)&p3[0x160 - 0x10c])->r24) b = true; return b; }
 };
-s32 func_0019c090(T10_1762* a0) asm("func_0019c090");
-s32 func_0019c090(T10_1762* a0) {
+s32 YS__OBJ__is_jump(T10_1762* a0) asm("YS__OBJ__is_jump");
+s32 YS__OBJ__is_jump(T10_1762* a0) {
     s32 r = 0;
     if (a0->p->F() || a0->A() || a0->q23) r = 1;
     return r;
@@ -324,11 +324,11 @@ s32 func_0019c090(T10_1762* a0) {
 
 // ---- 0019c0f8 from src/anon/batch_w27.cpp
 namespace n0019c0f8 {
-s32 func_0019c090(void*) asm("func_0019c090");
-s32 func_0019c0f8(u8* p) asm("func_0019c0f8");
-s32 func_0019c0f8(u8* p) {
+s32 YS__OBJ__is_jump(void*) asm("YS__OBJ__is_jump");
+s32 YS__OBJ__can_land(u8* p) asm("YS__OBJ__can_land");
+s32 YS__OBJ__can_land(u8* p) {
     s32 r = 0;
-    if (func_0019c090(p)) {                   
+    if (YS__OBJ__is_jump(p)) {                   
         if (!(*(u32*)(p + 352) & 0x20)) {
             u32 m = *(u32*)(*(u8**)(p + 12) + 8) & 0x200;
             r = m == 0;
@@ -376,7 +376,7 @@ s32 YS__OBJ__is_straddle(W235B* o) {
 namespace n0019c218 {
 struct A19 { u8 p0[0x140]; s32 f140; u8 p1[0x1c]; s32 f160; s32 p164; s32 f168; u8 p2[0x50c - 0x16c]; s32 f50c; u8 p3[0x9b0 - 0x510]; f32 f9b0; };
 struct B19 { u16 h0; u16 p2[5]; s32 f0c; u8 p10[0x12]; u16 h22; };
-s32 func_0019c090(A19*, B19*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(A19*, B19*) asm("YS__OBJ__is_jump");
 s32 func_001917c0(void) asm("func_001917c0");
 static inline __attribute__((always_inline)) bool anyf_0019c218(s32 f) {
     bool v = 0;
@@ -405,7 +405,7 @@ static inline __attribute__((always_inline)) s32 h2_0019c218(A19* a, B19* b) {
     return r;
 }
 static inline __attribute__((always_inline)) s32 h1_0019c218(A19* a, B19* b) {
-    if ((b->f0c & 2) && func_0019c090(a, b)) return 0;
+    if ((b->f0c & 2) && YS__OBJ__is_jump(a, b)) return 0;
     if ((a->f160 & 0x20000) && a->f50c == b->h0) return 1;
     if (b->h22 != 0 && (a->f160 & 0x200000) && a->f50c == b->h22) return 1;
     if (a->f160 & 0x40000000) return 0;
@@ -1728,7 +1728,7 @@ s32 func_00190680(W1721Target*, void*) asm("_ZNK2YS6TARGET7is_sameERKS0_");
 W1721V4 YS__TARGET__get_pos(W1721Target*) asm("YS__TARGET__get_pos");
 void YS__OBJ__get_dir(W1721V4*, W1721Obj*) asm("YS__OBJ__get_dir");
 W1721V4 YS__MATH__VectorRotY(f32, s32) asm("YS__MATH__VectorRotY");
-s32 func_0019c090(W1721Obj*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(W1721Obj*) asm("YS__OBJ__is_jump");
 s32 YS__RC_SEARCHER__get_dist(W1721Self* self, W1721Param* prm, W1721Target* tgt, s32 a3, s32 dmg) asm("YS__RC_SEARCHER__get_dist");
 s32 YS__RC_SEARCHER__get_dist(W1721Self* self, W1721Param* prm, W1721Target* tgt, s32 a3, s32 dmg)
 {
@@ -1753,7 +1753,7 @@ s32 YS__RC_SEARCHER__get_dist(W1721Self* self, W1721Param* prm, W1721Target* tgt
         if (d.dot(t2) < prm->range) dmg |= 0x40000000;
     }
     if ((prm->flags >> 1) & 1) {
-        if (func_0019c090(o)) dmg |= 0x40000000;
+        if (YS__OBJ__is_jump(o)) dmg |= 0x40000000;
     }
     return dmg;
 }

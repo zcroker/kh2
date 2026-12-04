@@ -62,7 +62,7 @@ void func_002cb0e8(u32*, QV257*, f32);
 u32 func_002c1b48(u32);
 void func_002cab98(u32);
 void func_002c17a0(void);
-void func_002c5dc0(u8* a0, u32* a1);  // 0x002c5dc0: definition moved into src/anon/unit_002c53c8.cpp
+void worldmap__Player__landingGumi(u8* a0, u32* a1);  // 0x002c5dc0: definition moved into src/anon/unit_002c53c8.cpp
 extern u8* D_00352130;
 struct S32bb { u8 pad[0x3db0]; u16 h; };
 extern S32bb D_0032bb30;

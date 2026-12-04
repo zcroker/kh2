@@ -101,7 +101,7 @@ struct Atk {
 };
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 YS__OBJ__is_stop(u8*) asm("YS__OBJ__is_stop");
-s32 func_0019f550(u8*, u32) asm("func_0019f550");
+s32 bitset_test_after_count(u8*, u32) asm("bitset_test_after_count");
 u8* func_0016bc98(u8*, s32, u8*) asm("func_0016bc98");
 void func_0018f028(Atk*) asm("_ZN2YS6ATTACK7destroyEv");
 void YS__COLLISION__set(Col*, u8*, u8*) asm("YS__COLLISION__set");
@@ -135,7 +135,7 @@ void func_001a40d0(Atk* self, void* mgr) {
     Work work;
     u8* e;
 
-    if (!YS__OBJ__is_exist(self->obj) || YS__OBJ__is_stop(self->obj) || func_0019f550(self->obj + 1148, self->id)) {
+    if (!YS__OBJ__is_exist(self->obj) || YS__OBJ__is_stop(self->obj) || bitset_test_after_count(self->obj + 1148, self->id)) {
         func_0018f028(self);
         return;
     }
@@ -210,8 +210,8 @@ void func_001a4420(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) {  // obj_ctor_deri
     func_001a4530(p->m110);
     p->flags |= 0x100;
 }
-void func_001a4498(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) asm("func_001a4498");
-void func_001a4498(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) {  // obj_ctor_derived
+void YS__ATTACK_MAGIC__ATTACK_MAGIC(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) asm("YS__ATTACK_MAGIC__ATTACK_MAGIC");
+void YS__ATTACK_MAGIC__ATTACK_MAGIC(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) {  // obj_ctor_derived
     V4* v;
     f32 f;
     func_0018d050(p, a, a, b, d, e, c);
@@ -255,11 +255,11 @@ void func_001a4530(u32 a0) {
 // 001a4550 (from anon/auto80_199_queue.cpp)
 namespace n001a4550 {
 u32 func_001050d8(...) asm("func_001050d8");
-void func_001a4498(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) asm("func_001a4498");
+void YS__ATTACK_MAGIC__ATTACK_MAGIC(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) asm("YS__ATTACK_MAGIC__ATTACK_MAGIC");
 u32 func_001a4550(u32 a0, u32 a1) asm("_ZN2YS12ATTACK_MAGIC3dupEi");
 u32 func_001a4550(u32 a0, u32 a1) {
     u32 s1 = func_001050d8(320);
-    func_001a4498(
+    YS__ATTACK_MAGIC__ATTACK_MAGIC(
         s1,
         *(u32*)(a0 + 12),
         a1,

@@ -17,8 +17,8 @@
 // 001d3c08 (from src/anon/tiny.cpp)
 namespace n001d3c08 {
 extern u32 D_01d5ba28 asm("D_01d5ba28");
-void func_001d3c08(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d3c08");
-void func_001d3c08(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_limt(u32 a0, u32 a1, u32 a2, u32 a3) asm("sys_table_set_limt");
+void sys_table_set_limt(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_01d5ba28 = (u32)a0;
 }
 } // n001d3c08
@@ -250,13 +250,13 @@ u32 func_001d3f80(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d3f98 (from src/anon/batch_w28.cpp)
 namespace n001d3f98 {
-void func_002fee78(void*, const char*, u32, void*) asm("func_002fee78");
+void sprintf(void*, const char*, u32, void*) asm("sprintf");
 extern u8 D_01d5ba30[] asm("D_01d5ba30");
 extern char D_0036e448[] asm("D_0036e448");
 extern u32 D_0033caf0 asm("D_0033caf0");
 u8* YS__LIMIT_TABLE__get_filename(u8* p) asm("YS__LIMIT_TABLE__get_filename");
 u8* YS__LIMIT_TABLE__get_filename(u8* p) {
-    func_002fee78(D_01d5ba30, D_0036e448, D_0033caf0, p + 4);
+    sprintf(D_01d5ba30, D_0036e448, D_0033caf0, p + 4);
     return D_01d5ba30;
 }
 } // n001d3f98
@@ -388,7 +388,7 @@ extern u8 D_00351eb8 asm("D_00351eb8");
 bool YS__OBJ__is_exist(O_w3727*) asm("YS__OBJ__is_exist");
 bool func_001b58a8() asm("func_001b58a8");
 s32 func_001c8ab0() asm("func_001c8ab0");
-bool func_001c8db8(void*, s32) asm("func_001c8db8");
+bool YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
 bool func_001410c8() asm("func_001410c8");
 bool func_001917c0() asm("func_001917c0");
 s32 YS__SHEET__is_mpdrive(s32) asm("YS__SHEET__is_mpdrive");
@@ -403,7 +403,7 @@ done:
     return r;
 body:
     if (func_001b58a8()) goto fail;
-    if (func_001c8ab0() != 2) { bool b = !func_001c8db8(&D_00351eb8, 0); if (!b) goto fail; }
+    if (func_001c8ab0() != 2) { bool b = !YS__MUTEX__is_lock(&D_00351eb8, 0); if (!b) goto fail; }
     if (func_001410c8()) goto fail;
     if (!func_001917c0()) { r = 0; goto done; }
     r = !YS__SHEET__is_mpdrive(o->x);

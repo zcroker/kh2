@@ -3,7 +3,6 @@
 #include "local.h"
 #include <stdarg.h>
 #define INT_MAX 0x7fffffff
-asm("vfprintf = func_002ffd00");
 int vfprintf(FILE *, const char *, va_list);
 int _vfprintf_r(struct _reent *, FILE *, const char *, va_list);
 

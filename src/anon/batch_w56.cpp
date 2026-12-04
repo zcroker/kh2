@@ -107,7 +107,7 @@ void func_001aa8f0(u8* p, u32 a1, u32 a2, u32 a3, u32 a4);  // 0x001aa8f0: defin
 // 001ae010: does the file name's extension match one of two known extensions?
 struct P1ae { const char* a[2]; };
 extern P1ae D_0036d850;
-char* func_002ff8b0(const char*, s32);
+char* strrchr(const char*, s32);
 s32 strcmp(const char*, const char*);  // strcmp
 s32 func_001ae010(const char* s);  // 0x001ae010: definition moved into src/anon/unit_001ada38.cpp
 
@@ -164,7 +164,7 @@ static inline f32 vu0_rand(void)
         "vitof0.x $vf2, $vf2\n\tvadd.x $vf1, $vf1, $vf2\n\tqmfc2 %0, $vf1" : "=r"(x) : : "$8");
     return x;
 }
-f32 func_001ef1a0(u8 a);  // 0x001ef1a0: definition moved into src/anon/unit_001ec098.cpp
+f32 ppp_srand_hcv_vrand2(u8 a);  // 0x001ef1a0: definition moved into src/anon/unit_001ec098.cpp
 
 // 00203ae8
 s32 func_00203ae8(u8* a, u8* b);  // 0x00203ae8: definition moved into src/anon/unit_002039c0.cpp
@@ -212,15 +212,15 @@ s32 Tz__CmAbility__Cur2AbiltyType(void);  // 0x0027af58: definition moved into s
 // 002ac268: set bit k in a per-index bit array (only if not already set)
 u8* func_002a9d68(s32, u32);
 u32 Tz__JmNewInfo__GetStoryWorldIdx(s32, u32);
-void func_002ac268(s32 a, u32 b);  // 0x002ac268: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmNewInfo__SetStoryFlg(s32 a, u32 b);  // 0x002ac268: definition moved into src/anon/unit_002a99c8.cpp
 
 // 002c85c8
-s32 func_002c5150(u32);
-void func_002c8490(u8*);
+s32 dk__WM_LANDING__is_jump(u32);
+void dk__WM_LANDING_INFO__leave_req(u8*);
 void* func_001050d8(u32);
 void func_002c77b8(void*, u32);
 extern u8* D_00361dd8;
-void func_002c85c8(u32 a);  // 0x2c85c8: moved to src/anon/unit_002c7e68.cpp
+void dk__WM_LANDING_INFO__start(u32 a);  // 0x2c85c8: moved to src/anon/unit_002c7e68.cpp
 
 
 // 002d3128
@@ -231,7 +231,7 @@ void Ti__MGOarashiGimObj__reserve_fall_prize(u8* p, s32 n);  // 0x002d3128: defi
 // 003015a8: vsprintf-style formatting into a string through a fake FILE
 struct StrFile { u8* p; s32 r; s32 w; s16 flags; s16 file; u8* base; s32 size; u8 pad[60]; void* data; u8 pad2[8]; };
 s32 _vfprintf_r(void*, StrFile*, const char*, void*);
-s32 func_003015a8(void* ptr, u8* str, const char* fmt, void* ap);  // 0x003015a8: definition moved into src/newlib/libc/vsprintf.c
+s32 _vsprintf_r(void* ptr, u8* str, const char* fmt, void* ap);  // 0x003015a8: definition moved into src/newlib/libc/vsprintf.c
 
 // 00313f40: soft-double helper (unpack both operands, combine, pack)
 struct FpNum { s32 cls; s32 sign; s32 exp; s32 pad; u64 frac; u8 pad2[8]; };
@@ -248,8 +248,8 @@ extern u8 D_00347e80[];
 extern u8 D_0034a568[];
 void func_00239870(void*);
 void func_002361d0(void*);
-void func_0031a840(void*);
-void func_0031a3d8(u8* p);  // 0x0031a3d8: definition moved into src/anon/unit_003197d0.cpp
-void func_0031c248(u8* p);  // 0x0031c248: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__Obj2D__dtor_base(void*);
+void dk__TREASURE_BOX_INFO__dtor(u8* p);  // 0x0031a3d8: definition moved into src/anon/unit_003197d0.cpp
+void dk__INFORMATION_WINDOW__dtor(u8* p);  // 0x0031c248: definition moved into src/anon/unit_0031b9e0.cpp
 
 }

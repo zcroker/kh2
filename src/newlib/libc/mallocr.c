@@ -3,7 +3,6 @@
  * (__malloc_av_ and the malloc statistics, defined here). Third-party code notice: rebuilt to match; not covered
  * by this project's MIT License. malloc was written by Doug Lea and released to the public domain. */
 #include "newlib.h"
-asm("_sbrk_r = func_002fea70");
 void *_sbrk_r(struct _reent *, int);
 void _free_r(struct _reent *, void *);
 void __malloc_lock(struct _reent *);

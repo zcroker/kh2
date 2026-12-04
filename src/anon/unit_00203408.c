@@ -19,7 +19,7 @@ extern char D_003703e0[];
 extern char D_00370398[];
 extern char D_00370378[];
 void* pppAlloc(Res203408*, s32);
-void func_002233f0(char*, char*, s32);
+void ppp_assert_fail(char*, char*, s32);
 void sceVu0CopyVector(V203408*, V203408*);
 s32 puts(char*);
 void func_00202ce0(Set203408*, Ent203408*, St203408*);
@@ -37,7 +37,7 @@ s32 func_00203408(u8* base, Ent203408* e, Ctx203408* c)
         u8 n = e->n;
         st->n = n;
         st->hist = pppAlloc(D_01d9e6e4, n * 32);
-        if (st->hist == 0) func_002233f0(D_003703e0, D_00370398, 551);
+        if (st->hist == 0) ppp_assert_fail(D_003703e0, D_00370398, 551);
         for (i = 0; i < st->n; i++) {
             sceVu0CopyVector(&st->hist[i * 2], &D_00354680[0]);
             sceVu0CopyVector(&st->hist[i * 2 + 1], &D_00354680[1]);

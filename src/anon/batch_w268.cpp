@@ -51,9 +51,9 @@ void func_002881c0(void);  // 0x002881c0: definition moved into src/anon/unit_00
 
 s32 func_002fdfc8(const char*, ...);  // device_vprintf_va
 extern char D_0036e978[], D_0036ed60[], D_0036e998[], D_0036e9d0[], D_0036ed78[], D_0036ed98[];
-void func_001e3898(void*, s32);
-s32* func_001e3650(void*);  // ptr_add4
-void func_001e8288(s32, s32);
+void pppMoveDpd(void*, s32);
+s32* ppp_counted_list_items(void*);  // ptr_add4
+void pppMovePdt(s32, s32);
 static inline void assert_fail_1e50a8(const char* e, const char* f, s32 l) {
     func_002fdfc8(D_0036e978, e);  // device_vprintf_va
     func_002fdfc8(D_0036e998, f, l);  // device_vprintf_va
@@ -86,7 +86,7 @@ void func_0023f848(void*);
 void func_00106420(void*);
 void func_00106450(void*);
 void func_0031acc0(void*);
-void func_0031abd8(void*);
+void dk__Sprite__dtor(void*);
 void func_00239870(void*);
 void Tz__ItemPicDraw__Exit(void);
 void Tz__JmPuzzle__Exit(void);  // 0x002aeba0: definition moved into src/anon/unit_002aeba0.cpp

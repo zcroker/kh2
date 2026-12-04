@@ -60,7 +60,7 @@ s32 func_00139d78(u8*);
 void func_00139510(u8*);
 s32 func_00139538(u8*);
 void func_0014cbe0(s32*, s32*, s32*, s32*);
-s32 func_002c5238(s32, s32, s32*);
+s32 dk__WM_LANDING__makeNumber(s32, s32, s32*);
 s32 func_0023aa98(u8*);
 s32 func_001396c0(u8*);
 void func_00138c10(u8*, s32);
@@ -71,7 +71,7 @@ void func_0023f0c0(u8*);
 void func_002c1460(u8*, s32);
 typedef void (*VFn2c14e8)(u8*);
 struct F2c14e8 { u32 f : 1; };
-void func_002c14e8(u8* self);  // 0x002c14e8: definition moved into src/anon/unit_002c10e0.cpp
+void dk__WM_TOTAL_INFO__update(u8* self);  // 0x002c14e8: definition moved into src/anon/unit_002c10e0.cpp
 
 // ---- f9.cpp
 extern void* D_0034a920[];
@@ -82,7 +82,7 @@ extern void* D_00347e60[];
 extern void* D_00348608[];
 void func_0031d6b0(u8*);  // set_vtbl_3486a8_c
 void func_00239870(u8*);
-void func_0031cec0(u8*);
+void dk__FACE__dtor(u8*);
 typedef void (*Dtor31d290)(u8*);
 #define DestroyArr31d290(B, E, SZ) \
     if ((B) != 0) { \
@@ -114,7 +114,7 @@ static inline __attribute__((always_inline)) void Body31d290(u8* p) {
     func_00239870(p + 940);
     *(void***)(p + 916) = D_00347f98;
     *(void***)p = D_00348608;
-    func_0031cec0(p + 64);
+    dk__FACE__dtor(p + 64);
     *(void***)p = D_00347f98;
 }
 // Destructor: resets vtables and destroys the member object arrays (last to first).

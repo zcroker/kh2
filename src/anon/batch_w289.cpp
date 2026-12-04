@@ -45,7 +45,7 @@ static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
 }
 void func_002c7e68(u8* p);  // 0x2c7e68: moved to src/anon/unit_002c7e68.cpp
 
-void func_002c8028(u8* p);  // 0x2c8028: moved to src/anon/unit_002c7e68.cpp
+void dk__WM_LANDING_INFO__dtor(u8* p);  // 0x2c8028: moved to src/anon/unit_002c7e68.cpp
 
 }
 extern "C" {

@@ -46,7 +46,7 @@ extern "C" {
 void kn__MotionPrototype0__getCnsPos(W1888eC* ctx, W1888eP* pose, s32 i, s32 j, W1888eV* out, W1888eM* m, W1888eV* out2);  // 0x00128e98: definition moved into src/anon/unit_00128480.cpp
 }
 
-// func_002c1f90: rotation matrix with translation, premultiplied by the global view matrix.
+// worldmap__ObjWidget__draw: rotation matrix with translation, premultiplied by the global view matrix.
 #define QCP(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 #define QCP4(d, s) asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\tsq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)" : : "r"(d), "r"(s) : "$8", "$9", "$10", "$11", "memory")
 struct W1888cV {
@@ -78,6 +78,6 @@ extern "C" {
 extern W1888cM D_01e2bcc0;
 void fmatrix_set_identity(W1888cM*);
 W1888cM* func_0011b7b0(W1888cM*, W1888cV*);
-void func_002eee68(W1888cO*, W1888cA, W1888cB);
-void func_002c1f90(W1888cO* o, W1888cA a, W1888cB b);  // 0x002c1f90: definition moved into src/anon/unit_002c1e80.cpp
+void menu__ObjWidget__draw(W1888cO*, W1888cA, W1888cB);
+void worldmap__ObjWidget__draw(W1888cO* o, W1888cA a, W1888cB b);  // 0x002c1f90: definition moved into src/anon/unit_002c1e80.cpp
 }

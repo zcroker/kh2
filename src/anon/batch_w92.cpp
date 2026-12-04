@@ -4,7 +4,7 @@
 extern "C" {
 u32 DIntr(void);
 void EIntr(void);  // ee_intr_get_enable
-void func_002fd160(void) __attribute__((noreturn));
+void abort(void) __attribute__((noreturn));
 void func_002fd408(void*);
 
 struct Obj100 {
@@ -26,7 +26,7 @@ void* f_001007c0(void* begin);  // 0x001007c0: definition moved into src/libgcc/
 
 // ---- 105748 ----
 extern "C" {
-void func_002fd310(void*, u32);
+void bzero(void*, u32);
 void func_00319bd0(void*);  // clear_18x64_entries
 void func_00188e08(void*);
 void func_00319870(void*);  // init_18x4_entries
@@ -34,7 +34,7 @@ void func_00319930(void*);
 void func_003199d0(void*);
 void func_00319a60(void*);  // clear_fixed_blocks
 void func_002e7768(void*);
-void func_001e0868(void*);
+void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*);
 u32 func_00105870(void);
 void YS__SAVERAM_BATTLE__new_game(void*);
 void func_002be760(void*);
@@ -264,7 +264,7 @@ extern "C" {
 struct C1b5 { u8 pad[384]; s32 f384; u8 pad2[48]; f32 f436; };
 void* YS__LIMIT_TABLE__Get(u16);
 s32 func_001b58a8(void);
-s32 func_001c8db8(void*, s32);
+s32 YS__MUTEX__is_lock(void*, s32);
 s32 func_001d3f80(void*);
 s32 func_001b5c60(u16*);  // to_1bbf80_field28
 s32 YS__SHEET__is_mpdrive(C1b5*);
@@ -360,7 +360,7 @@ s32 func_001d1070(u8* self);  // 0x001d1070: definition moved into src/anon/unit
 // ---- 1d7098 ----
 extern "C" {
 void YS__RECOV__Exec(s32);
-void func_002bea20(void);
+void worldmap__Manager__readPack(void);
 void* YS__SAVERAM_BATTLE__get_partram(void*, s32);
 void func_00188bf8(void*, s32);
 void func_00189028(void*, s32, s32, s32);
@@ -596,7 +596,7 @@ L2ac* func_00294000(s32);
 s32 func_002b3ac8(s8);
 extern u8* D_0035f610;
 
-s32 func_002ac538(s32 kind);  // 0x002ac538: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmNewInfo__isPuzzlePieceHist(s32 kind);  // 0x002ac538: definition moved into src/anon/unit_002a99c8.cpp
 }
 
 // ---- 2cf058 ----

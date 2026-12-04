@@ -27,9 +27,9 @@ extern s32 D_01d9ea9c;
 extern M205d60 D_01d9e730;
 extern M205d60 D_01d9e8c0;
 void func_0021cda0(s32);
-Pk205d60* func_0021e988(void);
-Pk205d60* func_0021e998(void);
-Pk205d60* func_0021e9a8(void);
+Pk205d60* ppp_spr_buffer_a(void);
+Pk205d60* ppp_spr_buffer_b(void);
+Pk205d60* ppp_spr_buffer_flip(void);
 void func_0021cdd0(u8*, Pk205d60*);
 void func_002f4000(M205d60*);
 void func_002f3f40(V205d60*, V205d60*, f32);
@@ -47,8 +47,8 @@ void pppRyjMegaBirthPrizeDraw(void* unused, Emit205d60* e)
     if (!D_00354680) return;
     if (D_00354684 <= 0) return;
     func_0021cda0(0);
-    pk = func_0021e988();
-    b = func_0021e998();
+    pk = ppp_spr_buffer_a();
+    b = ppp_spr_buffer_b();
     b->w0 = 0;
     pk->w0 = 0;
     for (i = 0; i < 10; i++) {
@@ -81,7 +81,7 @@ void pppRyjMegaBirthPrizeDraw(void* unused, Emit205d60* e)
         idx = p->ent;
         if (ents[idx].set == 0xffff) continue;
         en = &ents[idx];
-        pk = func_0021e9a8();
+        pk = ppp_spr_buffer_flip();
         se = (ShapeEnt205d60*)((u8*)D_01d9e6e4->shapes + en->set * 8);
         mm = &m[idx];
         pk->r = en->r;

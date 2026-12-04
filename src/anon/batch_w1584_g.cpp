@@ -50,7 +50,7 @@ s32 func_00294348(s32);
 s32 func_002983d8(s32);
 s32 func_002a9d68();
 u32 Tz__JmNewInfo__GetAlbumWorldIdx(s32, s32);
-void func_002aa8e0(s32, s32);
+void Tz__JmNewInfo__SetAlbumFlg(s32, s32);
 void Tz__JmAlbum__UpdateNewMark(void);  // 0x00299290: definition moved into src/anon/unit_002982f0.cpp
 void Tz__JmWorldSel__Control(void);  // 0x00294b80: definition moved into src/anon/unit_00292e60.cpp
 }

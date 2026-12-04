@@ -160,7 +160,7 @@ void YS__CONTINUE__Load(void);
 MAPJUMP_TASK* func_00102788(u32, u32, u32, void (*)(TASK*));
 void func_001c8d80(char*, s32);
 const char* func_00105ee8(u32);
-s32 func_002fee78(char*, const char*, ...);
+s32 sprintf(char*, const char*, ...);
 s32 strlen(const char*);
 s32 YS__CA_SHIP__IsSkipArea(AREA*, Jumper*);
 s32 YS__EVENT_SKIP__IsSkip(AREA*, Jumper*);
@@ -390,7 +390,7 @@ void AREA::Free(void* p) {
 char* AREA::get_area_name(char* buf) const {
     static char s_name[8];
     if (buf == 0) buf = s_name;
-    func_002fee78(buf, "%s%02d", func_00105ee8(world), area);
+    sprintf(buf, "%s%02d", func_00105ee8(world), area);
     return buf;
 }
 
@@ -402,11 +402,11 @@ extern "C" {
 
 char* AREA__getDebugString(AREA* p) {
     static char s_str[64];
-    func_002fee78(s_str, "%s(%d) ", p->get_area_name(0), p->entrance);
+    sprintf(s_str, "%s(%d) ", p->get_area_name(0), p->entrance);
     if (p->id.layout < 25 && p->id.event < 25 && p->id.btl < 25) {
-        func_002fee78(s_str + strlen(s_str), "%c/%c/%c", p->id.layout + 97, p->id.event + 97, p->id.btl + 97);
+        sprintf(s_str + strlen(s_str), "%c/%c/%c", p->id.layout + 97, p->id.event + 97, p->id.btl + 97);
     } else {
-        func_002fee78(s_str + strlen(s_str), "%d/%d/%d", p->id.layout, p->id.event, p->id.btl);
+        sprintf(s_str + strlen(s_str), "%d/%d/%d", p->id.layout, p->id.event, p->id.btl);
     }
     return s_str;
 }

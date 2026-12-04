@@ -218,7 +218,7 @@ static inline f32 RandR(f32 lo, f32 w) { return lo + Rand1() * w; }
 
 union PtrF { u8* p; f32 f; };
 extern PtrF D_01d9e6e8;
-void func_0021edb0(u8*, u8*);
+void ppp_rot_matrix_zyx(u8*, u8*);
 static inline void ScaleRow(u8* row, f32 k)
 {
     asm volatile(
@@ -298,7 +298,7 @@ extern u8* D_0035f620;
 u8* YS__TREASURE__TABLE__Each(u8*);
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8);
 bool Tz__JmComplete__isTreasureComp(s32 who);  // 0x002adaf0: definition moved into src/anon/unit_002a99c8.cpp
-void func_002edf28(u8*);  // obj_ctor_3637e0
+void menu__Widget__ctor(u8*);  // obj_ctor_3637e0
 u8* func_001050d8(u32);
 void func_001ad0f8(u8*, u32, s32);
 void func_001ad330(u8*, u32);
@@ -327,7 +327,7 @@ static inline void Set4(V4f* v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y
 void wtarget_002c0738(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002c0738jjjj");
 void wtarget_002c0738(u32 a, u32 b, u32 c, u32 d);  // 0x002c0738: definition moved into src/anon/unit_002bebd0.cpp
 /* sign + decimal digits of v after prefix char c; returns length */
-s32 func_00301480(char* buf, s32 v, s32 c);  // 0x00301480: definition moved into src/newlib/libc/vfprintf.c
+s32 exponent(char* buf, s32 v, s32 c);  // 0x00301480: definition moved into src/newlib/libc/vfprintf.c
 void func_001af638(void);
 void func_001af6f0(void);
 void func_001bb468(u8*);
@@ -354,5 +354,5 @@ void func_001e8ac8(u8* o);  // 0x001e8ac8: definition moved into src/anon/unit_0
 u8* YS__ITEM_TABLE__Get(u16);  // table24_find_by_id
 bool Tz__JmNewInfo__isNaviNew(s32 who);  // 0x002ab8e8: definition moved into src/anon/unit_002a99c8.cpp
 u8* func_002a9d68(s32);
-bool func_002aaab8(s32 id);  // 0x002aaab8: definition moved into src/anon/unit_002a99c8.cpp
+bool Tz__JmNewInfo__isBattleHist(s32 id);  // 0x002aaab8: definition moved into src/anon/unit_002a99c8.cpp
 }

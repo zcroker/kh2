@@ -192,6 +192,6 @@ void sceVu0UnitMatrix(void* m);  // 0x002f4000: definition moved into src/sdk/li
 // 64-byte (4 quadword) copy.
 void func_0031bae0(void* d, void* s);  // 0x0031bae0: definition moved into src/anon/unit_0031b9e0.cpp
 
-void func_0031e0b8(u8* p);  // 0x0031e0b8: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__ModelSprite__dtor_delete(u8* p);  // 0x0031e0b8: definition moved into src/anon/unit_0031b9e0.cpp
 
 }

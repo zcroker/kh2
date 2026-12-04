@@ -51,13 +51,13 @@ s32 kn__Friend__callFromScript(void*, s32);
 void kn__Friend__disableSystemWishDir(void*);
 void kn__Friend__enableSystemWishDir(void*);
 s32 YS__LIMIT__GetExecCommand(void);
-s32 func_002ed4b8(void*, s32, VEC, VEC);
+s32 Ts__TRINITY_SHOT_OBJ__Start(void*, s32, VEC, VEC);
 double func_002f8a88(double);  // sqrt
 }
 void* EachCollision(void*, s32, void*) asm("_ZN2YS3OBJ14each_collisionEiPKNS_14COLLISION_ELEME");
 void YS__OBJ__StopEndAll(void*) asm("_Z19YS__OBJ__StopEndAlljjjj");
-void wtarget_002ed268(void*) asm("_Z16wtarget_002ed268jjjj");
-void wtarget_002ed478(void) asm("_Z16wtarget_002ed478jjjj");
+void Ts__ACTION_LIMIT_HOVER__SetSpec(void*) asm("_Z31Ts__ACTION_LIMIT_HOVER__SetSpecjjjj");
+void Ts__TRINITY_SHOT_OBJ__Ensure(void) asm("_Z28Ts__TRINITY_SHOT_OBJ__Ensurejjjj");
 s32 kn__Friend__updateTarget(void*, s32) asm("_Z24kn__Friend__updateTargetjjjj");
 s32 Ts__SUMMON_ENEMY__Get(void*) asm("_Z21Ts__SUMMON_ENEMY__Getjjjj");
 s32 Friend_getToScript(void*) asm("_ZN2kn6Friend11getToScriptEv");
@@ -212,7 +212,7 @@ void trap_friend_update_target(BD_VALUE* bd) {
 }
 
 void trap_obj_limit_hover_set_spec(BD_VALUE* bd) {
-    wtarget_002ed268(bd[0].p);
+    Ts__ACTION_LIMIT_HOVER__SetSpec(bd[0].p);
 }
 
 void trap_trinity_shot_init(BD_VALUE*) {
@@ -222,13 +222,13 @@ void trap_trinity_shot_init(BD_VALUE*) {
 }  // namespace Ts
 
 extern "C" void func_002e9028(BD_VALUE* bd) {
-    bd[0].i = func_002ed4b8(((OBJ*)bd[0].p)->f4, bd[1].i, *(VEC*)bd[2].p, *(VEC*)bd[3].p);
+    bd[0].i = Ts__TRINITY_SHOT_OBJ__Start(((OBJ*)bd[0].p)->f4, bd[1].i, *(VEC*)bd[2].p, *(VEC*)bd[3].p);
 }
 
 namespace Ts {
 
 void trap_trinity_shot_ensure(BD_VALUE*) {
-    wtarget_002ed478();
+    Ts__TRINITY_SHOT_OBJ__Ensure();
 }
 
 }  // namespace Ts

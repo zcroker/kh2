@@ -128,7 +128,7 @@ struct W93Ob;
 struct W93ObVt { u8 pad[40]; void (*kill)(W93Ob*); u8 p2[60 - 44]; s32 (*prio)(W93Ob*); };
 struct W93Ob { W93ObVt* vt; u8 pad[264 - 4]; u32 flags; u8 p2[768 - 268]; u8 f768[2228 - 768]; W93Ob* next; };
 void YS__PRIZE__ClearAll(void); void YS__PRIZEBOX__ClearAll(void); void YS__OBJ__DetachAll(void); void func_001b5400(void);
-void YS__CHANGEIN__Stop(void); void YS__CHANGEFORM__End(void); void YS__SUMMON__Stop(void); void func_001a5e38(void);
+void YS__CHANGEIN__Stop(void); void YS__CHANGEFORM__End(void); void YS__SUMMON__Stop(void); void YS__MAGIC__ClearAll(void);
 void func_001ba740(void); void func_0018d790(void); void func_001d6c58(void);
 extern W93Ob* D_01d48da0;
 extern u8 D_0036dbd8[];
@@ -206,7 +206,7 @@ struct W93Ver { u32 a, b, c; };
 void* func_00105c30(void);
 W93Ver* REGION__GetProductCode(void*);  // entry12_34cae4
 u32 func_002402e0(void);
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 extern char D_00371658[]; extern char D_00371668[]; extern char D_00371678[]; extern char D_00371680[];
 extern u32 D_0035ec04;
 // Formats the version/build string for the given mode.

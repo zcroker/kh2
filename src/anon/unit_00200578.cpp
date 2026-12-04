@@ -358,7 +358,7 @@ struct Tbl200 { u8 pad[12]; s32* offs; };
 struct V3_81 { f32 x, y, z; };
 extern V3_81 D_00354bd0 asm("D_00354bd0");
 extern V3_81 D_00354bc0 asm("D_00354bc0");
-void func_0021eb50(u8*, s32*) asm("func_0021eb50");
+void ppp_rot_matrix_xzy(u8*, s32*) asm("ppp_rot_matrix_xzy");
 /*TARGET 00200da8*/
 void pppRyjMatrixWorldXZYCon(u8* o, Tbl200* t) asm("pppRyjMatrixWorldXZYCon");
 void pppRyjMatrixWorldXZYCon(u8* o, Tbl200* t) {
@@ -367,7 +367,7 @@ void pppRyjMatrixWorldXZYCon(u8* o, Tbl200* t) {
     v[0] = (s32)(D_00354bd0.x * 32768.0f / 3.1415927f);
     v[1] = (s32)(D_00354bd0.y * 32768.0f / 3.1415927f);
     v[2] = (s32)(D_00354bd0.z * 32768.0f / 3.1415927f);
-    func_0021eb50(p, v);
+    ppp_rot_matrix_xzy(p, v);
     *(f32*)(p + 48) = D_00354bc0.x;
     *(f32*)(p + 52) = D_00354bc0.y;
     *(f32*)(p + 56) = D_00354bc0.z;
@@ -382,7 +382,7 @@ union U200e { G200e* p; f32 f; };
 extern U200e D_01d9e6e8 asm("D_01d9e6e8");
 extern M200e D_00354bd0 asm("D_00354bd0");
 extern f32 D_00354bc0[3] asm("D_00354bc0");
-void func_0021eb50(M200e*, void*) asm("func_0021eb50");
+void ppp_rot_matrix_xzy(M200e*, void*) asm("ppp_rot_matrix_xzy");
 void sceVu0InversMatrix(M200e*, M200e*) asm("sceVu0InversMatrix");
 // convert_vectors_to_scalar
 void sceVu0MulMatrix(M200e*, M200e*, void*) asm("sceVu0MulMatrix");
@@ -401,11 +401,11 @@ void pppRyjMatrixWorldXZY(u8* p, u32, u8* a2)
     u8* m = p + offs[3] + 160;
     f32* scl = (f32*)(p + offs[2] + 160);
     M200e t;
-    func_0021eb50(&D_01d9e6e8.p->mtx, rot);
+    ppp_rot_matrix_xzy(&D_01d9e6e8.p->mtx, rot);
     D_01d9e6e8.p->mtx.m[12] = pos[0];
     D_01d9e6e8.p->mtx.m[13] = pos[1];
     D_01d9e6e8.p->mtx.m[14] = pos[2];
-    func_0021eb50(&t, &D_00354bd0);
+    ppp_rot_matrix_xzy(&t, &D_00354bd0);
     t.m[12] = D_00354bc0[0];
     t.m[13] = D_00354bc0[1];
     t.m[14] = D_00354bc0[2];
@@ -422,7 +422,7 @@ void pppRyjMatrixWorldXZY(u8* p, u32, u8* a2)
 namespace n00200fd8 {
 extern f32 D_00354bd0[3] asm("D_00354bd0");
 extern f32 D_00354bc0[3] asm("D_00354bc0");
-void func_0021ec80(u8*, s32*) asm("func_0021ec80");
+void ppp_rot_matrix_yxz(u8*, s32*) asm("ppp_rot_matrix_yxz");
 /*TARGET 00200fd8*/
 // 0x001fcb90: definition moved into src/anon/unit_001fcaf8.cpp
 
@@ -439,7 +439,7 @@ void pppRyjMatrixWorldYXZCon(u8* a0, u8* a1)
     v[0] = (s32)(D_00354bd0[0] * 32768.0f / 3.14159274f);
     v[1] = (s32)(D_00354bd0[1] * 32768.0f / 3.14159274f);
     v[2] = (s32)(D_00354bd0[2] * 32768.0f / 3.14159274f);
-    func_0021ec80(p, v);
+    ppp_rot_matrix_yxz(p, v);
     *(f32*)(p + 48) = D_00354bc0[0];
     *(f32*)(p + 52) = D_00354bc0[1];
     *(f32*)(p + 56) = D_00354bc0[2];
@@ -453,7 +453,7 @@ union Cam22 { u8* p; f32 f; };
 extern Cam22 D_01d9e6e8 asm("D_01d9e6e8");
 extern u8 D_00354bd0[] asm("D_00354bd0");
 extern f32 D_00354bc0[3] asm("D_00354bc0");
-void func_0021ec80(void*, void*) asm("func_0021ec80");
+void ppp_rot_matrix_yxz(void*, void*) asm("ppp_rot_matrix_yxz");
 void sceVu0InversMatrix(M22*, M22*) asm("sceVu0InversMatrix");
 // convert_vectors_to_scalar
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
@@ -468,11 +468,11 @@ void pppRyjMatrixWorldYXZ(u8* o, u32 a1, u8* x) {
     u8* mtx = o + off[3] + 160;
     f32* scl = (f32*)(o + off[2] + 160);
     f32* pos = (f32*)(o + off[0] + 160);
-    func_0021ec80(D_01d9e6e8.p + 16, o + off[1] + 160);
+    ppp_rot_matrix_yxz(D_01d9e6e8.p + 16, o + off[1] + 160);
     *(f32*)(D_01d9e6e8.p + 64) = pos[0];
     *(f32*)(D_01d9e6e8.p + 68) = pos[1];
     *(f32*)(D_01d9e6e8.p + 72) = pos[2];
-    func_0021ec80(&m, D_00354bd0);
+    ppp_rot_matrix_yxz(&m, D_00354bd0);
     m.t[0] = D_00354bc0[0];
     m.t[1] = D_00354bc0[1];
     m.t[2] = D_00354bc0[2];
@@ -491,7 +491,7 @@ namespace n00201208 {
 
 extern f32 D_00354bd0[3] asm("D_00354bd0");
 extern f32 D_00354bc0[3] asm("D_00354bc0");
-void func_0021ebe8(void*, s32*) asm("func_0021ebe8");
+void ppp_rot_matrix_yzx(void*, s32*) asm("ppp_rot_matrix_yzx");
 /*TARGET 00201208*/
 // Radians -> 16-bit angle units (32768 per pi).
 void pppRyjMatrixWorldYZXCon(u8* p, u8* c) asm("pppRyjMatrixWorldYZXCon");
@@ -502,7 +502,7 @@ void pppRyjMatrixWorldYZXCon(u8* p, u8* c) {
     a[0] = (s32)(D_00354bd0[0] * 32768.0f / 3.1415927f);
     a[1] = (s32)(D_00354bd0[1] * 32768.0f / 3.1415927f);
     a[2] = (s32)(D_00354bd0[2] * 32768.0f / 3.1415927f);
-    func_0021ebe8(s, a);
+    ppp_rot_matrix_yzx(s, a);
     *(f32*)(s + 48) = D_00354bc0[0];
     *(f32*)(s + 52) = D_00354bc0[1];
     *(f32*)(s + 56) = D_00354bc0[2];
@@ -516,7 +516,7 @@ union Cam_w271 { u8* p; f32 f; };
 extern Cam_w271 D_01d9e6e8 asm("D_01d9e6e8");
 extern u8 D_00354bd0[] asm("D_00354bd0");
 extern f32 D_00354bc0[3] asm("D_00354bc0");
-void func_0021ebe8(void*, void*) asm("func_0021ebe8");
+void ppp_rot_matrix_yzx(void*, void*) asm("ppp_rot_matrix_yzx");
 void sceVu0InversMatrix(M_w271*, M_w271*) asm("sceVu0InversMatrix");
 // convert_vectors_to_scalar
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
@@ -545,7 +545,7 @@ static inline void ScaleRow_w271(void* row, f32 s) {
     ScaleRow_w271(D_01d9e6e8.p + 48, scl[2]);
 /*TARGET 002012e0*/
 void pppRyjMatrixWorldYZX(u8* o, u32 a1, u8* x) asm("pppRyjMatrixWorldYZX");
-void pppRyjMatrixWorldYZX(u8* o, u32 a1, u8* x) { BODY_W271(func_0021ebe8) }
+void pppRyjMatrixWorldYZX(u8* o, u32 a1, u8* x) { BODY_W271(ppp_rot_matrix_yzx) }
 }  // namespace n002012e0
 
 // 00201438 (was src/anon/batch_w84.cpp)
@@ -554,7 +554,7 @@ namespace n00201438 {
 struct V3 { f32 x, y, z; };
 extern V3 D_00354bd0 asm("D_00354bd0");
 extern V3 D_00354bc0 asm("D_00354bc0");
-void func_0021ebe8(void*, s32*) asm("func_0021ebe8");
+void ppp_rot_matrix_yzx(void*, s32*) asm("ppp_rot_matrix_yzx");
 /*TARGET 00201438*/
 void pppRyjMatrixWorldZXYCon(u8* a, u8* c) asm("pppRyjMatrixWorldZXYCon");
 void pppRyjMatrixWorldZXYCon(u8* a, u8* c) {
@@ -563,7 +563,7 @@ void pppRyjMatrixWorldZXYCon(u8* a, u8* c) {
     r[0] = (s32)(D_00354bd0.x * 32768.0f / 3.1415927f);
     r[1] = (s32)(D_00354bd0.y * 32768.0f / 3.1415927f);
     r[2] = (s32)(D_00354bd0.z * 32768.0f / 3.1415927f);
-    func_0021ebe8(s, r);
+    ppp_rot_matrix_yzx(s, r);
     *(f32*)(s + 48) = D_00354bc0.x;
     *(f32*)(s + 52) = D_00354bc0.y;
     *(f32*)(s + 56) = D_00354bc0.z;
@@ -578,7 +578,7 @@ union U1885 { G1885* p; f32 f; };
 extern U1885 D_01d9e6e8 asm("D_01d9e6e8");
 extern M1885 D_00354bd0 asm("D_00354bd0");
 extern f32 D_00354bc0[3] asm("D_00354bc0");
-void func_0021ed18(M1885*, void*) asm("func_0021ed18");
+void ppp_rot_matrix_zxy(M1885*, void*) asm("ppp_rot_matrix_zxy");
 void sceVu0InversMatrix(M1885*, M1885*) asm("sceVu0InversMatrix");
 void sceVu0MulMatrix(M1885*, M1885*, void*) asm("sceVu0MulMatrix");
 static inline void ScaleRow1885(f32* row, f32 s)
@@ -598,11 +598,11 @@ void pppRyjMatrixWorldZXY(u8* p, u32, u8* a2)
     u8* m = p + offs[3] + 160;
     f32* scl = (f32*)(p + offs[2] + 160);
     M1885 t;
-    func_0021ed18(&D_01d9e6e8.p->mtx, rot);
+    ppp_rot_matrix_zxy(&D_01d9e6e8.p->mtx, rot);
     D_01d9e6e8.p->mtx.m[12] = pos[0];
     D_01d9e6e8.p->mtx.m[13] = pos[1];
     D_01d9e6e8.p->mtx.m[14] = pos[2];
-    func_0021ed18(&t, &D_00354bd0);
+    ppp_rot_matrix_zxy(&t, &D_00354bd0);
     t.m[12] = D_00354bc0[0];
     t.m[13] = D_00354bc0[1];
     t.m[14] = D_00354bc0[2];
@@ -624,7 +624,7 @@ namespace n00201668 {
 struct V3f { f32 x, y, z; };
 extern V3f D_00354bd0 asm("D_00354bd0");
 extern V3f D_00354bc0 asm("D_00354bc0");
-void func_0021ebe8(void*, s32*) asm("func_0021ebe8");
+void ppp_rot_matrix_yzx(void*, s32*) asm("ppp_rot_matrix_yzx");
 /*TARGET 00201668*/
 // converts the current rotation (radians) to fixed-point angles and applies it
 void pppRyjMatrixWorldZYXCon(u8* o, u8* a1) asm("pppRyjMatrixWorldZYXCon");
@@ -639,7 +639,7 @@ void pppRyjMatrixWorldZYXCon(u8* o, u8* a1) {
     r[0] = (s32)x;
     r[2] = (s32)z;
     r[1] = (s32)y;
-    func_0021ebe8(t, r);
+    ppp_rot_matrix_yzx(t, r);
     *(f32*)(t + 48) = D_00354bc0.x;
     *(f32*)(t + 52) = D_00354bc0.y;
     *(f32*)(t + 56) = D_00354bc0.z;
@@ -653,7 +653,7 @@ union Cam_w271 { u8* p; f32 f; };
 extern Cam_w271 D_01d9e6e8 asm("D_01d9e6e8");
 extern u8 D_00354bd0[] asm("D_00354bd0");
 extern f32 D_00354bc0[3] asm("D_00354bc0");
-void func_0021edb0(void*, void*) asm("func_0021edb0");
+void ppp_rot_matrix_zyx(void*, void*) asm("ppp_rot_matrix_zyx");
 void sceVu0InversMatrix(M_w271*, M_w271*) asm("sceVu0InversMatrix");
 // convert_vectors_to_scalar
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
@@ -682,7 +682,7 @@ static inline void ScaleRow_w271(void* row, f32 s) {
     ScaleRow_w271(D_01d9e6e8.p + 48, scl[2]);
 /*TARGET 00201740*/
 void pppRyjMatrixWorldZYX(u8* o, u32 a1, u8* x) asm("pppRyjMatrixWorldZYX");
-void pppRyjMatrixWorldZYX(u8* o, u32 a1, u8* x) { BODY_W271(func_0021edb0) }
+void pppRyjMatrixWorldZYX(u8* o, u32 a1, u8* x) { BODY_W271(ppp_rot_matrix_zyx) }
 }  // namespace n00201740
 
 // 00201898 (was src/anon/batch_w245.cpp)

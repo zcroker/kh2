@@ -121,7 +121,7 @@ void func_00285460(void) asm("func_00285460");
 void Tz__Ending__SoundBufferFree(void) asm("Tz__Ending__SoundBufferFree");
 void func_0031acc0(void *) asm("func_0031acc0");
 void func_00239870(void *) asm("func_00239870");
-void func_0031a840(void *) asm("func_0031a840");
+void dk__Obj2D__dtor_base(void *) asm("dk__Obj2D__dtor_base");
 void func_00106420(void *) asm("func_00106420");
 void func_00288b00(s32) asm("func_00288b00");
 void Tz__Select__Free(s32) asm("Tz__Select__Free");
@@ -191,7 +191,7 @@ void func_00284220(void)
 
     *((u32 *) o) = (u32) D_00347e60;
     func_00239870(o + 24);
-    func_0031a840(o);
+    dk__Obj2D__dtor_base(o);
     func_00106420(o);
     D_0035f2cc = 0;
   }
@@ -414,7 +414,7 @@ s32 func_00192c40(s32, char*) asm("func_00192c40");
 char* YS__MESSAGE__Sprintf(char*, const char*, s32) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(char*) asm("func_00192b30");
 s32 func_00276fd0(void) asm("func_00276fd0");
-f32 func_001e09d0(u8*) asm("func_001e09d0");
+f32 ryj__SAVERAM_GUMIBATTLE__get_all_treasure_complete(u8*) asm("ryj__SAVERAM_GUMIBATTLE__get_all_treasure_complete");
 s32 func_002887c8(void) asm("func_002887c8");
 void Tz__Ending__LoopAll(void) asm("Tz__Ending__LoopAll");
 void func_00288750(void (*)(void)) asm("func_00288750");
@@ -494,7 +494,7 @@ void Tz__Ending__Setup(void)
     p = D_0035f2cc->buf[1];
     YS__MESSAGE__Sprintf(p, D_00374330, func_00276fd0());
     p = D_0035f2cc->buf[2];
-    YS__MESSAGE__Sprintf(p, D_00374330, (s32)func_001e09d0(func_001058e8() + 0x100e0));
+    YS__MESSAGE__Sprintf(p, D_00374330, (s32)ryj__SAVERAM_GUMIBATTLE__get_all_treasure_complete(func_001058e8() + 0x100e0));
     p = D_0035f2cc->buf[3];
     n = func_00192b30(YS__MESSAGE__Sprintf(p, D_00374338, st[1]));
     func_00192c90(func_00192048(0xcc20), p + n);

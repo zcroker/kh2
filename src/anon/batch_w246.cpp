@@ -29,7 +29,7 @@ u8* JmInfo_GetData(s32) asm("_ZN2Tz6JmInfo7GetDataEi");
 W246Score* GetScore(s32) asm("_ZN2YS8MINIGAME8GetScoreEi");
 extern W246Sram* D_0035f610;
 
-void func_002ab020(void);  // 0x002ab020: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmNewInfo__CheckMiniGame(void);  // 0x002ab020: definition moved into src/anon/unit_002a99c8.cpp
 }
 
 typedef void (*W246Fn)(u8*);

@@ -161,5 +161,5 @@ struct W2023Q {
 } __attribute__((aligned(16)));
 s32 Ti__Path__get_next_pos(void* a, W2023Q* out, W2023Q* p, f32 t);
 
-W2023Q func_002cba88(void* a, const W2023Q& from, const W2023Q& other, f32 t, f32 k);  // 0x002cba88: definition moved into src/taito/path.cpp
+W2023Q Ti__Path__get_dir(void* a, const W2023Q& from, const W2023Q& other, f32 t, f32 k);  // 0x002cba88: definition moved into src/taito/path.cpp
 }

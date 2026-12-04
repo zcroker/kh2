@@ -87,8 +87,8 @@ int func_001bb4a0(void);
 u8* func_001bbcb0(void);
 // 001bbec0: moved to src/yasui/libys/mission.cpp
 
-void func_001c6fa8(u8*, u32, u32, u32, u32);
-void func_001ca988(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 x);  // 0x001ca988: definition moved into src/anon/unit_001ca8e0.cpp
+void YS__PRIZEEFFECT__PRIZEEFFECT(u8*, u32, u32, u32, u32);
+void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 x);  // 0x001ca988: definition moved into src/anon/unit_001ca8e0.cpp
 
 // Destructor: reset vtable, clear the global instance pointer, destroy base, free.
 extern u8 D_00352060;
@@ -96,7 +96,7 @@ extern void* D_00352050;
 void func_001a4e30(void*);
 // 001cc0e8: moved to src/anon/unit_001cc048.cpp
 
-u8 func_002fd248(u32, void*, u32, u32, void*);
+u8 bsearch(u32, void*, u32, u32, void*);
 extern u8* D_01d5ba00;
 extern u8 D_00321688;
 u8 func_001d22a8(u32 a);  // 0x001d22a8: definition moved into src/anon/unit_001d14e0.cpp
@@ -158,8 +158,8 @@ void set_msg_0028fb68(void*, u32) asm("_ZN2Tz7SelHist6SetMsgEiPKN2YS7MESSAGEE");
 
 u32 func_002c1b48(void*);
 u32 func_001c2b58(u32);
-void func_002c1b60(void*, u32);
-void func_002c1c50(void* p);  // 0x002c1c50: definition moved into src/anon/unit_002c10e0.cpp
+void worldmap__Gumi__setState(void*, u32);
+void worldmap__Gumi___OVR_applyState(void* p);  // 0x002c1c50: definition moved into src/anon/unit_002c10e0.cpp
 
 extern u8 D_003621a0;
 void func_002e7328(void*);  // to_2e7458

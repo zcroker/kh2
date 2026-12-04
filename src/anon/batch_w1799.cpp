@@ -1,7 +1,7 @@
 #include "../common/types.h"
 extern "C" {
 
-// ---- func_002ab818 ----
+// ---- Tz__JmNewInfo__CheckNavi ----
 struct W1799E { u8 a, b; u16 id; };
 struct W1799T { u8 a, b, type; };
 W1799T* YS__ITEM_TABLE__Get(u16);
@@ -10,7 +10,7 @@ s32 func_002a43b0(W1799E*);
 s32 func_002a9d68();
 extern s32 D_0035f610;
 
-void func_002ab818(void);  // 0x002ab818: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmNewInfo__CheckNavi(void);  // 0x002ab818: definition moved into src/anon/unit_002a99c8.cpp
 
 // ---- Ti__MGHachimitsu__demo_is_end ----
 s32 w1799_IsExec(void) asm("_ZN2YS5EVENT6IsExecEv");

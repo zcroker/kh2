@@ -54,8 +54,8 @@ extern "C" {
 extern s32 D_01d9ea9c;
 extern u8* D_01d9e6e0;
 extern u8 D_01d9e360[];
-u8 func_001edb18(s32, f32);  // fix8_mul_e
-u16 func_001ee070(s32, f32);  // fix16_mul_e
+u8 ppp_rand_cv_scale(s32, f32);  // fix8_mul_e
+u16 ppp_rand_hcv_scale(s32, f32);  // fix16_mul_e
 void pppRandCV(u8* a0, W283_Arg8* a1, u8* a2);  // 0x001edb48: definition moved into src/anon/unit_001ec098.cpp
 void pppRandHCV(u8* a0, W283_Arg16* a1, u8* a2);  // 0x001ee0a0: definition moved into src/anon/unit_001ec098.cpp
 
@@ -81,7 +81,7 @@ s32 Tz__MCard__CheckSystem(u8 a);  // 0x00241a88: definition moved into src/anon
 
 extern void* D_00361f60;
 W283_JCfg* W283_MGJump_config(void*) asm("_ZN2Ti6MGJump6configEv");
-W283_JTbl* func_002dd650(void*);
+W283_JTbl* Ti__MGJump__get_prize_data(void*);
 W283_JObj* YS__PRIZE_PO__AppearForPO08(W283_V4*, u32);
 void Ti__MGJumpGimObj__appear_prize(void* self, W283_V4* pos);  // 0x002de500: definition moved into src/anon/unit_002de3c8.cpp
 

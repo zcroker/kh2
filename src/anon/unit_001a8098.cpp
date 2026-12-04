@@ -71,7 +71,7 @@ void YS__ITEM__Get(u32, s32, u32);
 void YS__ITEMPIC__ReadImage(u32);
 void dk__TREASURE_INFO__openBoxInfo(u32, u32);
 
-void func_001a8098(ITEM_FILE* f) {
+void sys_table_set_item(ITEM_FILE* f) {
     s_item = f;
     func_001d2298(&f->e[f->n]);
 }
@@ -110,7 +110,7 @@ s32 YS__ITEM_TABLE__get_param(u8* p) {
     return 0;
 }
 
-void func_001a81e0(TBOX_FILE* f) {
+void sys_table_set_trsr(TBOX_FILE* f) {
     s_tbox = f;
 }
 

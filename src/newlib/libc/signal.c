@@ -2,8 +2,6 @@
  * Linked unit 0x2feac0-0x2fed98. Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. Simulated signals, written by Cygnus Support for newlib. */
 #include "newlib.h"
-asm("_kill_r = func_002fed98");
-asm("_getpid_r = func_002fedf0");
 #define NSIG 32
 #define EINVAL 22
 typedef void (*_sig_func_ptr)(int);

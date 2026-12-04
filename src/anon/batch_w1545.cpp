@@ -49,8 +49,8 @@ s32 func_00196768(s32 a, s32 b);  // 0x00196768: definition moved into src/anon/
 W1545V4 YS__OBJ__get_dir(W1545OK* o);  // 0x0016af58: definition moved into src/anon/unit_00169f98.cpp
 
 // Normalises *v, stores v * v.w at +32, s at +240, then state 5.
-void func_0019fdc0(u8* self, W1545V4* v, f32 s);  // 0x0019fdc0: definition moved into src/anon/unit_0019fb70.cpp
+void YS__OBJ__fly(u8* self, W1545V4* v, f32 s);  // 0x0019fdc0: definition moved into src/anon/unit_0019fb70.cpp
 
-// Same as func_0019fdc0 with state 6.
-void func_001a0710(u8* self, W1545V4* v, f32 s);  // 0x001a0710: definition moved into src/anon/unit_0019fb70.cpp
+// Same as YS__OBJ__fly with state 6.
+void YS__OBJ__hover(u8* self, W1545V4* v, f32 s);  // 0x001a0710: definition moved into src/anon/unit_0019fb70.cpp
 }

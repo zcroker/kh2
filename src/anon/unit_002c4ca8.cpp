@@ -45,8 +45,8 @@ void Tz__LightCur__Create(void*, s32, s32, s32, void*, void*, s32) asm("Tz__Ligh
 s32 func_002891d0(void*) asm("func_002891d0");
 void Tz__LightCur__setParent(void*, s32) asm("Tz__LightCur__setParent");
 void func_001396b0(void*) asm("func_001396b0");
-void func_002c4ca8(u8* p) asm("func_002c4ca8");
-void func_002c4ca8(u8* p) {
+void dk__WM_LANDING__createSelectDeparture(u8* p) asm("dk__WM_LANDING__createSelectDeparture");
+void dk__WM_LANDING__createSelectDeparture(u8* p) {
     D_0035f3d4 = 30020;
     void* g = Tz__Select__Alloc(56);
     func_002889f0(g, 2, 1);
@@ -121,8 +121,8 @@ u32 func_0023c4b8_4e98(u8*, s32) asm("func_0023c4b8");
 u32 func_00236ca8_4e98(u32, s32) asm("func_00236ca8");
 s32 func_002c5120(u8*) asm("func_002c5120");
 void func_002cb0e8_4e98(Init5_98*, u8*, f32) asm("func_002cb0e8");
-void func_002c44b8(u8*) asm("func_002c44b8");
-void func_002c4ca8(u8*) asm("func_002c4ca8");
+void dk__WM_LANDING__createSelect(u8*) asm("dk__WM_LANDING__createSelect");
+void dk__WM_LANDING__createSelectDeparture(u8*) asm("dk__WM_LANDING__createSelectDeparture");
 u32 func_002c3268_4e98(u8*) asm("func_002c3268");
 void func_0023f1e0_4e98(u8*, s32, u8*, u32, Ent98*, u32, s32, s32) asm("Tz__LayMsg__create");
 void func_00139620(u8*) asm("func_00139620");
@@ -157,10 +157,10 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
     *(u32*)(p + 13644) = func_00236ca8_4e98(*(u32*)(func_0023f1b0_4e98(lay) + 40), 1);
     if (func_002c5120(p)) {
         func_002cb0e8_4e98(arg, D_01e2bd30, 0.0f);
-        func_002c44b8(p);
+        dk__WM_LANDING__createSelect(p);
     } else {
         func_002cb0e8_4e98(arg, D_01e2bd20, 0.0f);
-        func_002c4ca8(p);
+        dk__WM_LANDING__createSelectDeparture(p);
     }
     if (func_002c5120(p)) {
         u8* o = p + 188;
@@ -199,8 +199,8 @@ bool WM_LANDING_isEpisodeType(u8* t) { return ((*(u32*)((u32)t + 8244) ^ 2u) == 
 
 // ---- 002c5140 from src/anon/tiny.cpp
 namespace n002c5140 {
-u32 func_002c5140(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002c5140jjjj");
-u32 func_002c5140(u32 a0, u32 a1, u32 a2, u32 a3) {                  
+u32 dk__WM_LANDING__get_jump_flag(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29dk__WM_LANDING__get_jump_flagjjjj");
+u32 dk__WM_LANDING__get_jump_flag(u32 a0, u32 a1, u32 a2, u32 a3) {                  
     (void)a1;
     (void)a2;
     (void)a3;
@@ -212,13 +212,13 @@ u32 func_002c5140(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 002c5150 from src/anon/tiny_auto80_queue.cpp
 namespace n002c5150 {
-u32 func_002c5140(...) asm("func_002c5140");
-u32 func_002c5150() asm("_Z13func_002c5150v");
+u32 dk__WM_LANDING__get_jump_flag(...) asm("dk__WM_LANDING__get_jump_flag");
+u32 dk__WM_LANDING__is_jump() asm("_Z23dk__WM_LANDING__is_jumpv");
 extern u32 D_00361c10 asm("D_00361c10");
-u32 func_002c5150() {
+u32 dk__WM_LANDING__is_jump() {
     u32 v = D_00361c10;
     if (v != 0) {
-        if (func_002c5140(v) != 0) {
+        if (dk__WM_LANDING__get_jump_flag(v) != 0) {
             return 1;
         }
     }
@@ -250,8 +250,8 @@ void func_002c5190(u32 a0) {
 
 // ---- 002c5238 from src/anon/batch_w40.cpp
 namespace n002c5238 {
-s32 func_002c5238(s32 n, s32 count, s32* out) asm("func_002c5238");
-s32 func_002c5238(s32 n, s32 count, s32* out) {
+s32 dk__WM_LANDING__makeNumber(s32 n, s32 count, s32* out) asm("dk__WM_LANDING__makeNumber");
+s32 dk__WM_LANDING__makeNumber(s32 n, s32 count, s32* out) {
     s32 nz = 0;
     s32 i = count - 1;
     do {

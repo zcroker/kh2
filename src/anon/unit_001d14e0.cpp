@@ -416,8 +416,8 @@ u32 YS__MISSION_COUNT__deactivate(u32 a0) {
 namespace n001d1b28 {
 u32 dk__INFORMATION__closeCounter(...) asm("dk__INFORMATION__closeCounter");
 u32 func_001d1708(...) asm("func_001d1708");
-u32 func_001d1b28(u32 a0) asm("_Z13func_001d1b28j");
-u32 func_001d1b28(u32 a0) {
+u32 YS__MISSION_COUNT__limit_deactivate(u32 a0) asm("_Z35YS__MISSION_COUNT__limit_deactivatej");
+u32 YS__MISSION_COUNT__limit_deactivate(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
     r16 = r4;
     r15 = *(u32*)((u32)r4 + (s32)(48));
@@ -890,13 +890,13 @@ void func_001d2298(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001d22a8 from src/anon/batch_w15.cpp
 namespace n001d22a8 {
-u8 func_002fd248(u32, void*, u32, u32, void*) asm("func_002fd248");
+u8 bsearch(u32, void*, u32, u32, void*) asm("bsearch");
 extern u8* D_01d5ba00 asm("D_01d5ba00");
 extern u8 D_00321688 asm("D_00321688");
 u8 func_001d22a8(u32 a) asm("func_001d22a8");
 u8 func_001d22a8(u32 a) {
     u8* t = D_01d5ba00;
-    return func_002fd248(a, t + 8, *(u32*)(t + 4), 16, &D_00321688);
+    return bsearch(a, t + 8, *(u32*)(t + 4), 16, &D_00321688);
 }
 }  // namespace n001d22a8
 
@@ -941,21 +941,21 @@ Vq func_001d2398(u32, u8* o) { u8* p = *(u8**)(o + 300); return kn__MotionProtot
 // ---- 001d23d0 from src/anon/tiny.cpp
 namespace n001d23d0 {
 extern u32 D_01d5ba04 asm("D_01d5ba04");
-void func_001d23d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d23d0jjjj");
-void func_001d23d0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_rcct(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_rcctjjjj");
+void sys_table_set_rcct(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_01d5ba04 = (u32)a0;
 }
 }  // namespace n001d23d0
 
 // ---- 001d23e0 from src/anon/batch_w16.cpp
 namespace n001d23e0 {
-u8 func_002fd248(u32, void*, u32, u32, void*) asm("func_002fd248");
+u8 bsearch(u32, void*, u32, u32, void*) asm("bsearch");
 extern u32* D_01d5ba04 asm("D_01d5ba04");
 extern u8 D_00321698 asm("D_00321698");
 u8 func_001d23e0(u32 a) asm("func_001d23e0");
 u8 func_001d23e0(u32 a) {
     u32* p = D_01d5ba04;
-    return func_002fd248(a, p + 2, p[1], 12, &D_00321698);
+    return bsearch(a, p + 2, p[1], 12, &D_00321698);
 }
 }  // namespace n001d23e0
 

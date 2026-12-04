@@ -41,7 +41,7 @@ void YS__COLLISION__set(Hit10d*, s32, s32);
 void func_0010d2b8_impl(Act10d* self, void* unused, Tgt10d* out) asm("_Z28kn__Friend__searchEnemy_freePv");
 void func_0010d2b8_impl(Act10d* self, void* unused, Tgt10d* out);  // 0x0010d2b8: definition moved into src/anon/unit_0010ce78.cpp
 void YS__TRPLAYER__ExecReflect(Obj187*, Ev187*, s32, s32, f32);
-s32 func_0019c090(Obj187*);
+s32 YS__OBJ__is_jump(Obj187*);
 void f17f488_187(void*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void push_187(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 void YS__OBJ__get_dir(QW187*, Obj187*);

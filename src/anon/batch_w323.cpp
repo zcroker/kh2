@@ -82,7 +82,7 @@ extern List1d4 D_01d48db0;
 s32 objIsLeave(void*) asm("_ZN2YS3OBJ8is_leaveEv");
 s32 objIsDummy(void*) asm("_ZN2YS3OBJ11is_dummyobjEv");
 s32 ctarget(void*) asm("_Z16YS__OBJ__is_stopjjjj");
-void func_001d7a88(void*);
+void YS__STOP__exec(void*);
 void func_00194010(void*);
 void YS__MOTION__add_time(void*, f32);
 void YS__MOTION__exec(void*);

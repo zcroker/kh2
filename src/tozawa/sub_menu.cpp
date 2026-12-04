@@ -9,7 +9,7 @@ extern "C" u32 func_0023fad0(...);
 extern "C" u32 Tz__MenuBase__Exit(...);
 extern "C" u32 func_00242790(...);
 extern "C" u32 func_0023d368(...);
-extern "C" u32 func_002fee78(...);
+extern "C" u32 sprintf(...);
 extern "C" u32 func_0023fa90(...);
 extern "C" u32 func_0023f900(...);
 extern s32 D_0035ece0 asm("D_0035ece0");

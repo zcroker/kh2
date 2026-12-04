@@ -97,7 +97,7 @@ extern s32 D_01d9eaa4;
 extern u8 D_01d9eac0[];
 s32 func_0020b4b8(Grp20c9d0*, Par20c9d0*);
 void func_0020c858(Obj20c9d0*, Par20c9d0*, Grp20c9d0*);
-f32 func_0020c860(Obj20c9d0*, f32*, Par20c9d0*, Grp20c9d0*, Elem20c9d0*);
+f32 megabirth_model_filter_set_matrix(Obj20c9d0*, f32*, Par20c9d0*, Grp20c9d0*, Elem20c9d0*);
 s32 func_0020f1e0(u16*, Param20c9d0*, s32);
 void pppRyjDrawMegaBirthModelFilter(u8* base, Par20c9d0* par, Arg20c9d0* arg);  // 0x0020c9d0: definition moved into src/anon/unit_0020c580.cpp
 }

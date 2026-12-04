@@ -29,7 +29,7 @@ s8 D_003638c8;
 Movie3638d0 D_003638d0;
 }
 
-extern "C" void func_002ef6b0(void) {
+extern "C" void MOVIE__init(void) {
     MENU_SetGameMode(5);
     void* h = createMemoryAllocator(YS__CACHE_BUFF__FixAlloc(0xa0000), 0xa0000);
     D_003638c4 = h;
@@ -38,7 +38,7 @@ extern "C" void func_002ef6b0(void) {
     D_003638c8 = 0;
 }
 
-extern "C" void func_002ef708(void) {
+extern "C" void MOVIE__ensure(void) {
     MENU_DestoryAllocator();
     CACHE_BUFF_FixFree(D_003638c4);
     D_003638c4 = 0;

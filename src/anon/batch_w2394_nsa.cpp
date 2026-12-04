@@ -14,7 +14,7 @@ VT* func_0016e920(u32);
 VO* YS__AREAINFO__Get(s32, s32);
 s32 func_00105c30(void);
 u32 func_00105ee8(u8);
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 void YS__FILE__ReadBack(char*, void*, void (*)(void), s32);
 void func_001afdd0(void);
 void func_00102448(u8*, s32);

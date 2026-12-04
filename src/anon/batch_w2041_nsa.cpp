@@ -25,6 +25,6 @@ void fabsf(f32);
 f32 sinf(f32);
 extern f32 D_00349e10;
 
-void w2041_wtarget(u32 arg0, u32, u32, u32) asm("_Z16wtarget_001e0448jjjj");
+void w2041_wtarget(u32 arg0, u32, u32, u32) asm("_Z17shake_wave_updatejjjj");
 // 001e0448 PadWave::update: moved to src/anon/unit_001e0398.cpp
 }

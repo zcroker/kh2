@@ -22,11 +22,11 @@ static u32 D_01e2c0d0;
 
 extern "C" {
 
-u32 func_002f17e0(void) {
+u32 YS__LANDING__ReadRequest(void) {
     return func_00170518(D_00363c20, 950, 0);
 }
 
-void func_002f1808(void) {
+void YS__LANDING__Init(void) {
     u32 v = func_001708f8(D_00363c20, -1);
     D_01e2c0d0 = v;
     D_00363c24 = *(u32*)(bar_find_nth(v, 2, 0) + 8);
@@ -39,11 +39,11 @@ void func_002f1850(void) {
     }
 }
 
-u32 func_002f1888(void) {
+u32 YS__LANDING__GetList(void) {
     return D_00363c24;
 }
 
-u32 func_002f1898(void) {
+u32 YS__LANDING__GetSqd(void) {
     return *(u32*)(bar_find_nth(D_01e2c0d0, 25, 0) + 8);
 }
 
@@ -54,7 +54,7 @@ u32 func_002f18c8(u8* a0) {
     return r;
 }
 
-void func_002f1900(u32* slot, u32 a1, u32 a2) {
+void YS__SINGLETON_EFFECT__start_bind(u32* slot, u32 a1, u32 a2) {
     if (*slot == 0) *slot = YS__OBJ__start_pax(a2, a1, 1, 0, 0);
 }
 
@@ -71,7 +71,7 @@ void func_002f1990(u32* slot) {
     }
 }
 
-void func_002f19c8(u32* slot) {
+void YS__SINGLETON_EFFECT__loop_end_kill(u32* slot) {
     if (*slot) {
         func_001dc840(*slot);
         *slot = 0;
@@ -85,7 +85,7 @@ void func_002f1a00(u32* slot) {
     }
 }
 
-void func_002f1a38(u32* slot) {
+void YS__SINGLETON_EFFECT__loop_end(u32* slot) {
     if (*slot) func_001dc818(*slot);
 }
 

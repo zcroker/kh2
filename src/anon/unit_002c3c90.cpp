@@ -28,8 +28,8 @@ u8* func_001c3f58(s32) asm("func_001c3f58");
 void func_002c3da0(u8*) asm("func_002c3da0");
 void func_002c8648(void) asm("func_002c8648");
 struct W254S10 { s16 h[5]; };
-void func_002c3c90(u8* a0) asm("func_002c3c90");
-void func_002c3c90(u8* a0) {
+void dk__WM_LANDING__select(u8* a0) asm("dk__WM_LANDING__select");
+void dk__WM_LANDING__select(u8* a0) {
     s32 r = func_00289380(*(void**)(a0 + 872));
     if (func_00289310(*(void**)(a0 + 872))) func_002cac40(1);
     switch (r) {
@@ -117,11 +117,11 @@ s32 func_0028acc8(u32) asm("func_0028acc8");
 void func_0028abe0(u32) asm("func_0028abe0");
 s32 func_002c5120(u8*) asm("func_002c5120");
 void func_00139510(u8*) asm("func_00139510");
-void func_002c85c8(u32) asm("func_002c85c8");
+void dk__WM_LANDING_INFO__start(u32) asm("dk__WM_LANDING_INFO__start");
 s32 func_0023f0c0_3e58(u8*) asm("func_0023f0c0");
 s32 func_002c3240(u8*, s32) asm("func_002c3240");
-void func_002c3638(u8*) asm("func_002c3638");
-void func_002c3c90(u8*) asm("func_002c3c90");
+void dk__WM_LANDING__selectList(u8*) asm("dk__WM_LANDING__selectList");
+void dk__WM_LANDING__select(u8*) asm("dk__WM_LANDING__select");
 void dk__WM_LANDING__update(u8* p) asm("dk__WM_LANDING__update");
 void dk__WM_LANDING__update(u8* p)
 {
@@ -159,10 +159,10 @@ void dk__WM_LANDING__update(u8* p)
         VCALL5_e58(p);
         return;
     }
-    func_002c85c8(*(u32*)(p + 8236));
+    dk__WM_LANDING_INFO__start(*(u32*)(p + 8236));
     if (func_0023f0c0_3e58(lay) != func_002c3240(p, 2)) return;
-    if (func_002c5120(p)) func_002c3638(p);
-    else func_002c3c90(p);
+    if (func_002c5120(p)) dk__WM_LANDING__selectList(p);
+    else dk__WM_LANDING__select(p);
 }
 }  // namespace n002c3e58
 

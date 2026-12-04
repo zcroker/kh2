@@ -211,7 +211,7 @@ extern char D_00351ec0[];
 void func_001c8d98(void*, s32);
 void func_001c9b90(void);
 void func_001d2710(u8*);
-void func_00319f88(u8*);
+void YS__VOICE_IOP__dtor(u8*);
 void YS__OBJ_ATTACK__clear(u8*);  // array8_free_slots
 void func_001c0248(u8*);
 void func_00319fb0(u8*);  // big_obj_dtor
@@ -256,7 +256,7 @@ void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, u8* r);  // 0x00209df0: definit
 extern f32 D_00359a20[];
 
 // Rotation matrix about X from a 16-bit angle (sine table lookup).
-void func_0021e9d0(f32* m, u32 a);  // 0x0021e9d0: definition moved into src/anon/unit_0021e988.cpp
+void ppp_rot_matrix_x(f32* m, u32 a);  // 0x0021e9d0: definition moved into src/anon/unit_0021e988.cpp
 
 // ---------------------------------------------------------------------------
 struct Bits239f78 { u32 b0 : 1; u32 b1 : 1; u32 rest : 30; };
@@ -329,7 +329,7 @@ void func_002ca0e0(u8* p);  // 0x2ca0e0: moved to src/anon/unit_002ca0e0.cpp
 
 // ---------------------------------------------------------------------------
 u8* func_001050d8(u32);
-void func_002cb5d8(u8*, f32);
+void Ti__Path__ctor(u8*, f32);
 void Ti__Path__reset_active_path(u8*, u32, u32);
 
 u8* Ti__Path__CreateActivePath(u32 a, u32 b);  // 0x002cd1d8: definition moved into src/taito/path.cpp
@@ -345,13 +345,13 @@ void func_002e10d0(V16*, u32);
 // ---------------------------------------------------------------------------
 struct Words9 { u32 w[9]; };
 extern Words9 D_00363630;
-void wt_002ed268(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002ed268jjjj");
+void wt_002ed268(u32 a, u32 b, u32 c, u32 d) asm("_Z31Ts__ACTION_LIMIT_HOVER__SetSpecjjjj");
 
 void wt_002ed268(u32 a, u32 b, u32 c, u32 d);  // 0x002ed268: definition moved into src/anon/unit_002ecdb0.cpp
 
 // ---------------------------------------------------------------------------
-s32 func_002feac0(u32*);
-u32 wt_002feb28(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002feb28jjjj");
+s32 _init_signal_r(u32*);
+u32 wt_002feb28(u32 a, u32 b, u32 c, u32 d) asm("_Z9_signal_rjjjj");
 
 // signal()-style handler install: returns the previous handler, -1 (errno 22) on bad signal.
 u32 wt_002feb28(u32 a, u32 sig, u32 h, u32 d);  // 0x002feb28: definition moved into src/newlib/libc/signal.c
@@ -363,6 +363,6 @@ void func_00239870(u8*);
 void func_002361d0(u8*);
 
 // Destructor: destroys the 13-element member array (408 bytes each) back to front.
-void func_0031c1b0(u8* p);  // 0x0031c1b0: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__COUNTER__dtor(u8* p);  // 0x0031c1b0: definition moved into src/anon/unit_0031b9e0.cpp
 
 }

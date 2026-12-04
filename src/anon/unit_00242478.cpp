@@ -781,7 +781,7 @@ void Tz_SubMenu_Start(s32 a) {
 
 // 002430d8 (was src/tozawa/sub_menu.cpp)
 namespace Tz { // method 002430d8
-u32 func_002fee78(...) asm("func_002fee78");
+u32 sprintf(...) asm("sprintf");
 u32 func_0023fa90(...) asm("func_0023fa90");
 u32 func_0023f900(...) asm("func_0023f900");
 extern u32 D_0033caf4 asm("D_0033caf4");
@@ -790,7 +790,7 @@ extern u8 D_0035f3a8 asm("D_0035f3a8");
 /*TARGET 002430d8*/
 void SubMenu::SetLeadData(const char* a0) {
     u8 spbuf[128];
-    ((void (*)(void*, const void*, u32, const char*))(u32)&func_002fee78)(spbuf, &D_00371830,
+    ((void (*)(void*, const void*, u32, const char*))(u32)&sprintf)(spbuf, &D_00371830,
                                                                            D_0033caf4, a0);
     ((void (*)(void*, const void*))(u32)&func_0023fa90)(&D_0035f3a8, spbuf);
     ((void (*)(void*))(u32)&func_0023f900)(&D_0035f3a8);
@@ -2087,8 +2087,8 @@ struct DO { DV* vt; };
 void func_0031acc0(void*) asm("func_0031acc0");
 void func_00239870(void*) asm("func_00239870");
 void func_00106420(void*) asm("func_00106420");
-void func_0031a840(void*) asm("func_0031a840");
-struct B0 { ~B0() { func_0031a840(this); } };
+void dk__Obj2D__dtor_base(void*) asm("dk__Obj2D__dtor_base");
+struct B0 { ~B0() { dk__Obj2D__dtor_base(this); } };
 extern u8 D_00347e60[] asm("D_00347e60");
 struct M24 { ~M24() { func_00239870(this); } };
 struct B : B0 { u8 pad[24]; M24 m; u8 pad2[411]; ~B() { *(u8**)this = D_00347e60; } };

@@ -1070,7 +1070,7 @@ void func_0022e998(u32 a0) {
     u32 s17 = a0;
     u32 s16v = *(u32*)(a0 + 8);
 
-    if (func_002f13b0(s16v) != 0) {
+    if (dk__Turn__exec(s16v) != 0) {
         return;
     }
     func_00106420(s16v);

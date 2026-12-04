@@ -25,8 +25,8 @@ namespace Tz { class Select { public: u32 isCursorMove(); u32 isSelectTopMove();
 // ---- 002c2228 from src/anon/tiny_auto80_queue.cpp
 namespace n002c2228 {
 void func_0015ee90(...) asm("func_0015ee90");
-void func_002c2228(u32 a0) asm("_Z13func_002c2228j");
-void func_002c2228(u32 a0) {
+void worldmap__BG__showGroup(u32 a0) asm("_Z23worldmap__BG__showGroupj");
+void worldmap__BG__showGroup(u32 a0) {
     if (a0 != 0) {
         func_0015ee90(a0);
     }
@@ -36,8 +36,8 @@ void func_002c2228(u32 a0) {
 // ---- 002c2248 from src/anon/tiny_auto80_queue.cpp
 namespace n002c2248 {
 void func_0015ee10(...) asm("func_0015ee10");
-void func_002c2248(u32 a0) asm("_Z13func_002c2248j");
-void func_002c2248(u32 a0) {
+void worldmap__BG__hideGroup(u32 a0) asm("_Z23worldmap__BG__hideGroupj");
+void worldmap__BG__hideGroup(u32 a0) {
     if (a0 != 0) {
         func_0015ee10(a0);
     }
@@ -47,8 +47,8 @@ void func_002c2248(u32 a0) {
 // ---- 002c2268 from src/anon/tiny_auto80_queue.cpp
 namespace n002c2268 {
 void dk__BgObj__showNth(...) asm("dk__BgObj__showNth");
-void func_002c2268(u32 a0) asm("_Z13func_002c2268j");
-void func_002c2268(u32 a0) {
+void worldmap__BG__showObj(u32 a0) asm("_Z21worldmap__BG__showObjj");
+void worldmap__BG__showObj(u32 a0) {
     if (a0 != 0) {
         dk__BgObj__showNth(a0);
     }
@@ -58,8 +58,8 @@ void func_002c2268(u32 a0) {
 // ---- 002c2288 from src/anon/tiny_auto80_queue.cpp
 namespace n002c2288 {
 void dk__BgObj__hideNth(...) asm("dk__BgObj__hideNth");
-void func_002c2288(u32 a0) asm("_Z13func_002c2288j");
-void func_002c2288(u32 a0) {
+void worldmap__BG__hideObj(u32 a0) asm("_Z21worldmap__BG__hideObjj");
+void worldmap__BG__hideObj(u32 a0) {
     if (a0 != 0) {
         dk__BgObj__hideNth(a0);
     }
@@ -77,21 +77,21 @@ void func_002c22a8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 002c22b8 from src/anon/batch_w16.cpp
 namespace n002c22b8 {
-u8 func_002fd248(u32, void*, u32, u32, void*) asm("func_002fd248");
+u8 bsearch(u32, void*, u32, u32, void*) asm("bsearch");
 extern u32* D_01e2bd00 asm("D_01e2bd00");
 extern u8 D_00324bb0 asm("D_00324bb0");
-u8 func_002c22b8(u32 a) asm("func_002c22b8");
-u8 func_002c22b8(u32 a) {
+u8 worldmap__Key__get(u32 a) asm("worldmap__Key__get");
+u8 worldmap__Key__get(u32 a) {
     u32* p = D_01e2bd00;
-    return func_002fd248(a, p + 2, p[1], 16, &D_00324bb0);
+    return bsearch(a, p + 2, p[1], 16, &D_00324bb0);
 }
 }  // namespace n002c22b8
 
 // ---- 002c22f0 from src/anon/batch_w45.cpp
 namespace n002c22f0 {
 s32 func_00181500(u32) asm("func_00181500");
-s32 func_002c22f0(u8* a0) asm("func_002c22f0");
-s32 func_002c22f0(u8* a0) {
+s32 worldmap__Key__getOpenNum(u8* a0) asm("worldmap__Key__getOpenNum");
+s32 worldmap__Key__getOpenNum(u8* a0) {
     s32 n = 0;
     u16* p = (u16*)(a0 + 4);
     for (s32 i = 2; i >= 0; i--) {
@@ -486,7 +486,7 @@ extern u8 D_00347e60[] asm("D_00347e60");
 extern u8 D_0035eb98[] asm("D_0035eb98");
 extern u8* D_00361c10 asm("D_00361c10");
 extern u8* D_00347f80 asm("D_00347f80");
-void func_002c1750() asm("func_002c1750");
+void dk__WM_TOTAL_INFO__start() asm("dk__WM_TOTAL_INFO__start");
 void YI_SEQUENCE_D1(u8*) asm("_ZN2YI8SEQUENCED1Ev");
 void YI_IMAGE_D1(u8*) asm("_ZN2YI5IMAGED1Ev");
 void Tz__ScrollBar__dtor(u8*) asm("Tz__ScrollBar__dtor");
@@ -500,7 +500,7 @@ static inline void body(u8* t)
 {
     *(u8**)t = D_00361c20;
     if (D_00361c10 == t) D_00361c10 = 0;
-    func_002c1750();
+    dk__WM_TOTAL_INFO__start();
     *(u8**)(t + 13648) = D_00347e60;
     YI_SEQUENCE_D1(t + 13672);
     *(u8**)(t + 13648) = D_00347f98;
@@ -630,21 +630,21 @@ struct Self { void** vt; };
 void func_00170950(u32) asm("func_00170950");
 void func_002c5f60(void) asm("func_002c5f60");
 u32 func_002c6218(void) asm("func_002c6218");
-void func_002c6280(u32, s32) asm("func_002c6280");
-void func_002c5460(u8*) asm("func_002c5460");
+void worldmap__CameraManager__remove(u32, s32) asm("worldmap__CameraManager__remove");
+void dk__WM_EXIT__jumpField(u8*) asm("dk__WM_EXIT__jumpField");
 void pad_set_button_map(s32) asm("pad_set_button_map");
 s32 func_002c5120(u8*) asm("func_002c5120");
 void func_001384a0(s32) asm("func_001384a0");
 void func_0014f2b0(void) asm("func_0014f2b0");
-void func_002c3280(u8* p) asm("func_002c3280");
-void func_002c3280(u8* p)
+void dk__WM_LANDING__destroy(u8* p) asm("dk__WM_LANDING__destroy");
+void dk__WM_LANDING__destroy(u8* p)
 {
     func_00170950(*(u32*)(p + 8232));
     func_002c5f60();
-    func_002c6280(func_002c6218(), 2);
+    worldmap__CameraManager__remove(func_002c6218(), 2);
     switch (*(s32*)(p + 8240)) {
     case 0: break;
-    case 1: func_002c5460(p + 13608); break;
+    case 1: dk__WM_EXIT__jumpField(p + 13608); break;
     }
     pad_set_button_map(1);
     if (func_002c5120(p) && *(u32*)(p + 12368)) delete *(Obj**)(p + 12360);

@@ -78,7 +78,7 @@ void MissionFailed(void) asm("_ZN2YS7MISSION6FailedEv");
 s32 Select_isCreated(u8*) asm("_ZN2Tz6Select9isCreatedEz");
 s32 wtarget_002e3418(u32, u32, u32, u32) asm("_Z16wtarget_002e3418jjjj");
 void TutorialWidgetCtor(u8*, s32) asm("_ZN4menu14TutorialWidgetC1Ei");
-const char* wtarget_00303728(u32, u32, u32, u32) asm("_Z16wtarget_00303728jjjj");
+const char* _setlocale_r(u32, u32, u32, u32) asm("_Z12_setlocale_rjjjj");
 void kn__Friend__disableInertia(u32 a, u32, u32, u32) asm("kn__Friend__disableInertia");
 void wtarget_0016c5b8(u32 a, u32 b, u32, u32) asm("func_0016c5b8");
 

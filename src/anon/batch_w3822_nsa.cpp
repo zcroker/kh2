@@ -58,7 +58,7 @@ void func_00139570(void*);
 u8* func_0023f1b0(void*);
 s32 func_0023c4b8(u8*, s32);
 s32 func_00236ca8(s32, s32);
-Rec2c90c8* func_001e09a0(u8*, s32, s32, s32);
+Rec2c90c8* ryj__SAVERAM_GUMIBATTLE__get_record(u8*, s32, s32, s32);
 s32 func_002c1c88(s32);
 void func_00138d60(WP2c90c8*, s32, s32, s32, s32, s32, s32);
 void func_00139620(WP2c90c8*);
@@ -72,7 +72,7 @@ s32 func_0023aa18(void*);
 s32 func_0023aa58(void*);
 s32 func_0023aa78(void*);
 s32 func_0023aa98(void*);
-s32 func_002c5238(s32, s32, s32*);
+s32 dk__WM_LANDING__makeNumber(s32, s32, s32*);
 void func_001391c8(M2c90c8*, s32, s32);
 
 static inline void Attach2c90c8(W2c90c8* w, W2c90c8* parent)

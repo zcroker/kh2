@@ -1,7 +1,7 @@
 #include "../common/types.h"
 
-void* func_001e3650(void*);  // ptr_add4
-void* func_001e3660(void*, s32);
+void* ppp_counted_list_items(void*);  // ptr_add4
+void* ppp_counted_list_skip(void*, s32);
 void* func_001e3c98(void*, void*);
 void* func_001e3e48(void*, void*);
 u8 func_001e4028(void*, void*);

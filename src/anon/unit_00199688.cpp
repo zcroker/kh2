@@ -41,7 +41,7 @@ namespace n00199718 {
 extern u8 D_0032bae0 asm("D_0032bae0");
 extern u8* D_01c62148[] asm("D_01c62148");
 extern u8 D_0031f148[] asm("D_0031f148");
-u8* func_002fd248(u32, u8*, u32, s32, u8*) asm("func_002fd248");
+u8* bsearch(u32, u8*, u32, s32, u8*) asm("bsearch");
 struct Sub199b { u16 a, b, c; };
 struct S199b { u8 b0, b1, b2, b3; Sub199b s; };
 static inline void init199(Sub199b* s, u32 a, u32 m) { s->a = a; s->b = m; s->c = m; }
@@ -49,7 +49,7 @@ S199b* func_00199718(S199b* p, u32 a, s32 k) asm("func_00199718");
 S199b* func_00199718(S199b* p, u32 a, s32 k) {
     if (k < 0) k = D_0032bae0;
     u8* t = D_01c62148[k];
-    u8* v = func_002fd248(a, t + 8, *(u32*)(t + 4), 4, D_0031f148);
+    u8* v = bsearch(a, t + 8, *(u32*)(t + 4), 4, D_0031f148);
     u16 h = *(u16*)(v + 2);
     p->b0 = k;
     p->b1 = h;

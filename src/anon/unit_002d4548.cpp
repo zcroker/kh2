@@ -311,7 +311,7 @@ struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u32 D_00361f60 asm("D_00361f60");
 void func_001780d8(u8*) asm("func_001780d8");
 void func_00198860(u8*, s32) asm("func_00198860");
-u8* func_002d1f00(u32) asm("func_002d1f00");
+u8* Ti__MGOarashi__camera_matrix(u32) asm("Ti__MGOarashi__camera_matrix");
 // ptr_add160
 void func_0016ace0(u8*, V4*) asm("func_0016ace0");
 void func_0016aef0(u8*, V4*) asm("func_0016aef0");
@@ -323,7 +323,7 @@ void Ti__MGOarashiPlayer___OVR_initialize(u8* p)
     func_001780d8(p);
     func_00198860(p, 6);
     V4 a, b;
-    asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&a), "r"(func_002d1f00(D_00361f60) + 48) : "$8", "memory");  // ptr_add160
+    asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&a), "r"(Ti__MGOarashi__camera_matrix(D_00361f60) + 48) : "$8", "memory");  // ptr_add160
     *(u32*)&a.z = 0;
     func_0016ace0(p, &a);
     asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(p + 3104) : "memory");
@@ -386,8 +386,8 @@ struct O2d4b40 { u8 pad0[2884]; s32 f2884; u8 pad1[3092 - 2888]; void* h3092; vo
 extern void* D_00361f60 asm("D_00361f60");
 void Ti__MGPlayer___OVR_pre_exec(O2d4b40*) asm("Ti__MGPlayer___OVR_pre_exec");
 W2d4b40Vec* YS__OBJ__get_pos(O2d4b40*) asm("YS__OBJ__get_pos");
-W2d4b40Mtx* func_002d1f10(void*) asm("func_002d1f10");
-W2d4b40Mtx* func_002d1f00(void*) asm("func_002d1f00");
+W2d4b40Mtx* Ti__MGOarashi__pre_camera_matrix(void*) asm("Ti__MGOarashi__pre_camera_matrix");
+W2d4b40Mtx* Ti__MGOarashi__camera_matrix(void*) asm("Ti__MGOarashi__camera_matrix");
 void o2d4b40_set_pos(O2d4b40*, W2d4b40Vec*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 s32 func_002d5588(O2d4b40*) asm("func_002d5588");
@@ -411,12 +411,12 @@ void Ti__MGOarashiPlayer___OVR_pre_exec(O2d4b40* o)
     if (!g) return;
     {
     W2d4b40Vec p(*YS__OBJ__get_pos(o));
-    W2d4b40Mtx m(*func_002d1f10(g));
+    W2d4b40Mtx m(*Ti__MGOarashi__pre_camera_matrix(g));
     m.invOrtho();
     p.w = 1.0f;
     W2d4b40Vec a = m * p;
     a.z = 0.0f;
-    W2d4b40Vec b = *func_002d1f00(g) * a;
+    W2d4b40Vec b = *Ti__MGOarashi__camera_matrix(g) * a;
     b.z = 0.0f;
     o2d4b40_set_pos(o, &b);
     }
@@ -1327,8 +1327,8 @@ void BtlObj_pre_exec(void*) asm("_ZN2YS6BTLOBJ13_OVR_pre_execEv");
 s32 Obj_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
 void Obj_set_pos(void*, const QV1337*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 QV1337* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-QM1337* func_002d1f10(u8*) asm("func_002d1f10");
-QM1337* func_002d1f00(u8*) asm("func_002d1f00");
+QM1337* Ti__MGOarashi__pre_camera_matrix(u8*) asm("Ti__MGOarashi__pre_camera_matrix");
+QM1337* Ti__MGOarashi__camera_matrix(u8*) asm("Ti__MGOarashi__camera_matrix");
 void YS__OBJ__set_wish_dir(void*, QV1337*) asm("YS__OBJ__set_wish_dir");
 /*TARGET 002d5f48*/
 void Ti__MGOarashiPo___OVR_pre_exec(u8* self) asm("Ti__MGOarashiPo___OVR_pre_exec");
@@ -1339,12 +1339,12 @@ void Ti__MGOarashiPo___OVR_pre_exec(u8* self) {
     if (other == 0) return;
     if (Obj_is_attach(self) == 0) {
         QV1337 pos(*YS__OBJ__get_pos(self));
-        QM1337 m(*func_002d1f10(other));
+        QM1337 m(*Ti__MGOarashi__pre_camera_matrix(other));
         m.invOrtho();
         pos.w = 1.0f;
         QV1337 local = m * pos;
         local.z = 0.0f;
-        QV1337 world = *func_002d1f00(other) * local;
+        QV1337 world = *Ti__MGOarashi__camera_matrix(other) * local;
         world.z = 0.0f;
         Obj_set_pos(self, &world);
         QV1337 v(*(QV1337*)(self + 0xb20));

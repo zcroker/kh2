@@ -937,9 +937,9 @@ void YS__EVENT__Replace(s32 a, s32 b) {
 
 // ---- 00197e40 from src/anon/tiny_auto80_queue.cpp
 namespace n00197e40 {
-u32 func_00197e40(void) asm("_Z13func_00197e40v");
+u32 YS__EVENT__IsScene(void) asm("_Z18YS__EVENT__IsScenev");
 extern u32 D_0035037c asm("D_0035037c");
-u32 func_00197e40(void) {
+u32 YS__EVENT__IsScene(void) {
     u32 t6 = 0u;
     u32 t7 = D_0035037c;
     u32 v0 = 0u;
@@ -954,9 +954,9 @@ u32 func_00197e40(void) {
 
 // ---- 00197e68 from src/anon/tiny_leaf.cpp
 namespace n00197e68 {
-void func_00197e68(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00197e68jjjj");
+void YS__EVENT__SetSkipFlag(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__EVENT__SetSkipFlagjjjj");
 extern u32 D_0035037c asm("D_0035037c");
-void func_00197e68(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YS__EVENT__SetSkipFlag(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r13 = 0u, r14 = 0u;
     r13 = D_0035037c;
     r14 = *(u32*)((u32)r13 + (s32)(0));

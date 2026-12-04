@@ -230,7 +230,7 @@ extern f32 D_00349e10;
 s32 func_002d5cc8(void*);
 CamP* func_002d1878(void*);
 QV Ti__MGOarashiPlayer__get_attack_dir(void*);
-QV func_002d2740(void*, void*, f32, f32);
+QV Ti__MGOarashi__obj_calc_inertia(void*, void*, f32, f32);
 // Camera target: clamps the follow distance, refreshes the target vector and returns it scaled.
 QV Ti__ACTION_PO_OARASHI__calc_movement(CamIn* in, u8* o);  // 0x002d6b30: definition moved into src/anon/unit_002d62d0.cpp
 }

@@ -27,7 +27,7 @@ V1d65f8* YS__OBJ__get_pos(void*);
 void func_001c2858(void*, V1d65f8*, void*, void*);
 s32 YS__MASSOBJ__APPEAR_ITER__exec(void*, V1d65f8*, s32);
 O1d65f8* YS__SIZEBLOCK__alloc(void*, s32, void*);
-void func_001dbc58(O1d65f8*, T1d65f8*, V1d65f8*, V1d65f8*);
+void YS__CROWDEFFECT__CROWDEFFECT(O1d65f8*, T1d65f8*, V1d65f8*, V1d65f8*);
 void func_001ce618(void);
 extern V1d65f8 D_01d5ba78;
 extern V1d65f8 D_01d5ba88;
@@ -89,5 +89,5 @@ void func_0031cc28(void*) asm("_Z13func_0031cc28Pv");
 void worldmap__Camera__initialize(O2bff98*);
 extern u8 D_00361da8;
 extern u8 D_00361a60;
-void func_002bff98(O2bff98* self, V2bff98* p, V2bff98* q, f32 t);  // 0x002bff98: definition moved into src/anon/unit_002bebd0.cpp
+void worldmap__EventCamera__ctor(O2bff98* self, V2bff98* p, V2bff98* q, f32 t);  // 0x002bff98: definition moved into src/anon/unit_002bebd0.cpp
 }

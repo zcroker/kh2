@@ -23,7 +23,7 @@
 namespace n001a85b8 {
 void func_001a85b8(u32 a0, u32 a1, u32 a2) asm("func_001a85b8");
 void func_001a85b8(u32 a0, u32 a1, u32 a2) {
-    func_001980d0(a0, a1, 8, a2);
+    YS__STDOBJ__STDOBJ_base(a0, a1, 8, a2);
     *(u32*)a0 = (u32)&D_003509c0;
     u32 ok = YS__STDOBJ__get_camera_data(a0, D_003509b0);
     *(u8*)(a0 + 2548) = (ok != 0);
@@ -36,7 +36,7 @@ void func_001a85b8(u32 a0, u32 a1, u32 a2) {
 namespace n001a8618 {
 void YS__TREASURE_BOX__TREASURE_BOX(u32 a0, u32 a1, u32 a2) asm("YS__TREASURE_BOX__TREASURE_BOX");
 void YS__TREASURE_BOX__TREASURE_BOX(u32 a0, u32 a1, u32 a2) {
-    func_001980d0(a0, a1, 8, a2);
+    YS__STDOBJ__STDOBJ_base(a0, a1, 8, a2);
     *(u32*)a0 = (u32)&D_003509c0;
     u32 ok = YS__STDOBJ__get_camera_data(a0, D_003509b0);
     *(u8*)(a0 + 2548) = (ok != 0);
@@ -121,7 +121,7 @@ void wt_1987a8(Ob1a8778*, char*, Ob1a8778*) asm("_Z24YS__STDOBJ__start_camerajjj
 s32 YS__TREASURE__TABLE__Get(s32, s32, s32) asm("YS__TREASURE__TABLE__Get");
 void func_001a8418(s32) asm("func_001a8418");
 void func_001a8678(Ob1a8778*) asm("func_001a8678");
-void func_001a8548(void) asm("func_001a8548");
+void YS__TREASURE__ShowInfo(void) asm("YS__TREASURE__ShowInfo");
 void YS__TREASURE_BOX__open(Ob1a8778* a, Ob1a8778* b) asm("YS__TREASURE_BOX__open");
 void YS__TREASURE_BOX__open(Ob1a8778* a, Ob1a8778* b) {
     if (a->flag) {
@@ -142,16 +142,16 @@ void YS__TREASURE_BOX__open(Ob1a8778* a, Ob1a8778* b) {
         func_001a8418(YS__TREASURE__TABLE__Get(8, 0, 0));
         func_0017f5e0(a->sub, 151, 0, 0.0f, 0.0f);
     }
-    if (!a->flag) func_001a8548();
+    if (!a->flag) YS__TREASURE__ShowInfo();
 }
 } // n001a8778
 
 // 001a8908 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001a8908 {
-void func_001a8908(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001a8908");
+void sys_table_set_memt(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("sys_table_set_memt");
 extern u8 D_01c6cc08 asm("D_01c6cc08");
 extern u8 D_01c6cc0c asm("D_01c6cc0c");
-void func_001a8908(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void sys_table_set_memt(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
     *(u32*)((u32)&D_01c6cc08) = r4;
     r15 = *(u32*)((u32)r4 + (s32)(4));

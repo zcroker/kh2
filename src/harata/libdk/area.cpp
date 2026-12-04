@@ -39,7 +39,7 @@ u32 dk__Glow__destroy(void);
 s32 func_00242ea8(void);
 void func_001703a8(s32);
 void worldmap__Manager__readPackEnable(void);
-void func_002bea10(void);
+void worldmap__Manager__readPackDisable(void);
 void dk__BlindCollision__exit(void);
 void dk__Layout__exit(void);
 void dk__LAYER_ETC__finalizer(void);
@@ -123,7 +123,7 @@ void Area::cacheBuffDestroy(AREA* a) {
         func_001703a8(1040);
         func_001703a8(2500);
     } else {
-        func_002bea10();
+        worldmap__Manager__readPackDisable();
     }
 }
 

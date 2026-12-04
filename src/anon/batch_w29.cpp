@@ -69,16 +69,16 @@ void Tz__JmDic__CrearCharaObj(void);
 void func_00293c40(s32, u32);
 void func_002925c0(void);
 u8* func_002a9d68(void);
-void func_002be340(u32);
+void worldmap__Libretto__start(u32);
 u32 func_002be4a0(void);
 void func_00102448(u32, u32);
 void func_00106450(u32);
 void func_001d86a0(u32, u32);
 void func_002cfeb0(u32*, u32, u32, u32);  // obj_init_field1416_bit800
 void Ti__LFlag__set(void*, u32, u32);
-void func_002e70b0(void*);
+void Ti__Afp__dtor(void*);
 void func_00106420(void*);
-u8 func_002cea28(void*);
+u8 Ti__MiniGame__dtor_base(void*);
 void YS__OBJ__prepare_jump(void*, Q16*);
 void func_0016bd60(void*, s32);
 u32 __sfvwrite(u32, u32*);
@@ -181,13 +181,13 @@ s32 SelCheck(s32 i);  // 0x002956c0: definition moved into src/anon/unit_00292e6
 void func_0029e3e0(u32 a);  // 0x0029e3e0: definition moved into src/anon/unit_0029d008.cpp
 
 // Sets bit n in the bitset at +136 (only if not already set).
-void func_002ab258(u32 n);  // 0x002ab258: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmNewInfo__SetMiniGameFlg(u32 n);  // 0x002ab258: definition moved into src/anon/unit_002a99c8.cpp
 
 void worldmap__Event__execLibretto(u32* p, u32 a);  // 0x002bfd48: definition moved into src/anon/unit_002bebd0.cpp
 
 void Ti__MGObj__release_work(void);  // 0x002cf3f8: definition moved into src/anon/unit_002cf260.cpp
 
-void func_002d28f8(u32 x, u32 m, s32 i);  // 0x002d28f8: definition moved into src/anon/unit_002d2498.cpp
+void Ti__MGOarashi__on_get_prize(u32 x, u32 m, s32 i);  // 0x002d28f8: definition moved into src/anon/unit_002d2498.cpp
 
 void func_002daa50(u32* p, u32 a, u32 b);  // 0x002daa50: definition moved into src/anon/unit_002da040.cpp
 
@@ -195,7 +195,7 @@ u8 func_002e0ec8(u8* p);  // 0x002e0ec8: definition moved into src/anon/unit_002
 
 // 002eb460: moved to src/anon/unit_002eaf38.cpp
 
-u32 func_002ffc08(u32 a, u32* p);  // 0x002ffc08: definition moved into src/newlib/libc/vfprintf.c
+u32 __sprint(u32 a, u32* p);  // 0x002ffc08: definition moved into src/newlib/libc/vfprintf.c
 
 // Soft-float double binary op (libgcc dp-bit style): unpack both, combine, pack.
 u64 dpdiv(u64 a, u64 b);  // 0x00314190: definition moved into src/libgcc/_div_df.c

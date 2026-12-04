@@ -65,6 +65,6 @@ void YS__LIMIT__exec(W1886Obj* t, u8 flag);  // 0x001b5250: definition moved int
 
 const unsigned char* gxx_read_uleb128(const unsigned char*, W1886UnwindWord*); /* read_uleb128 */
 const unsigned char* gxx_read_sleb128(const unsigned char*, W1886UnwindSword*); /* read_sleb128 */
-void func_002fd160(void) __attribute__((noreturn)); /* abort */
+void abort(void) __attribute__((noreturn)); /* abort */
 const unsigned char* gxx_read_encoded_value_with_base(unsigned char encoding, W1886UnwindPtr base, const unsigned char* p, W1886UnwindPtr* val);  // 0x00314b90: definition moved into src/libsupc++/eh_personality.cpp
 }

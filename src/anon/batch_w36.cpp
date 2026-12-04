@@ -118,7 +118,7 @@ void func_001c9c00(void);
 void YS__SACRIFICE__Return(u32);
 extern s32 D_00351f30;
 extern u32 D_01d49980[];
-void func_001980d0(u8*, u32, u32);
+void YS__STDOBJ__STDOBJ_base(u8*, u32, u32);
 extern u8 D_00352140[];
 extern u8 D_01d5b9e0[];
 void YS__CROWDOBJ__inc_child(u32);
@@ -174,8 +174,8 @@ s32 YI__SEQUENCE__GetAllFrame(u8* p, s32 i);  // 0x00239b50: definition moved in
 
 
 extern "C" {
-s32 wtarget_002fee78(u8*, const char*, ...) asm("_Z16wtarget_002fee78jjjj");
-s32 func_002ffd00(u8*, const char*, va_list);  // fprintf_stream_va
+s32 sprintf(u8*, const char*, ...) asm("_Z7sprintfjjjj");
+s32 vfprintf(u8*, const char*, va_list);  // fprintf_stream_va
 
 extern u32 D_0035ee64;
 s32 func_00139d78(u32);
@@ -227,7 +227,7 @@ extern s32 D_00363da4;
 extern s32 D_00363dc8;
 extern u8* D_00365c48;
 s32 _vfprintf_r(u8*, u8*, const char*, va_list);
-void func_00302e10(u8*);
+void __sinit(u8*);
 union FLO;
 struct FPN;
 void __unpack_d(FLO*, FPN*);
@@ -243,7 +243,7 @@ s32 func_002637e8(s32 a);  // 0x002637e8: definition moved into src/anon/unit_00
 // Is the current id in the -1-terminated table?
 s32 Tz__PartyInfo__isIllegalWorld(void);  // 0x002812e0: definition moved into src/anon/unit_0027f2b0.cpp
 
-void func_002abdc8(void);  // 0x002abdc8: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmNewInfo__SetSynthesisFlg(void);  // 0x002abdc8: definition moved into src/anon/unit_002a99c8.cpp
 
 // The empty-destructor local keeps the final call from becoming a tail call.
 struct NoTail { ~NoTail() {} };
@@ -255,7 +255,7 @@ void func_002b6338(u32 a, u32 b, u32 c, u32 d);  // 0x002b6338: definition moved
 // 002baf48: moved to src/anon/unit_002bac78.cpp
 
 // dst = src * s (VU0), then kick a motion.
-void func_002c18e0(u32, u8* p);  // 0x002c18e0: definition moved into src/anon/unit_002c10e0.cpp
+void worldmap__ActionDash__start(u32, u8* p);  // 0x002c18e0: definition moved into src/anon/unit_002c10e0.cpp
 
 u32 func_002c2598(u32 a, s32 n);  // 0x002c2598: definition moved into src/anon/unit_002c2228.cpp
 
@@ -264,10 +264,10 @@ u32 func_002c2598(u32 a, s32 n);  // 0x002c2598: definition moved into src/anon/
 struct SFile { u8* p; s32 r; s32 w; s16 flags; s16 file; u8* base; s32 size; u8 pad[60]; u8* data; u8 pad2[8]; };
 
 // sprintf: formats into a string-backed stream.
-s32 wtarget_002fee78(u8* buf, const char* fmt, ...);  // 0x002fee78: definition moved into src/newlib/libc/sprintf.c
+s32 sprintf(u8* buf, const char* fmt, ...);  // 0x002fee78: definition moved into src/newlib/libc/sprintf.c
 
 // vfprintf: makes sure the stream has an initialised reentrancy struct.
-s32 func_002ffd00(u8* fp, const char* fmt, va_list ap);  // 0x002ffd00: definition moved into src/newlib/libc/vfprintf.c
+s32 vfprintf(u8* fp, const char* fmt, va_list ap);  // 0x002ffd00: definition moved into src/newlib/libc/vfprintf.c
 
 struct FPN { s32 cls; s32 sign; s32 exp; u64 frac; };
 union FLO { double v; u64 u; };

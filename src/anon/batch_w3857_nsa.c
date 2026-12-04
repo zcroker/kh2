@@ -17,7 +17,7 @@ extern Vq* D_00354680;
 extern s32 D_01d9ea9c;
 typedef struct { u8 pad[168]; u64 flags; } PCam;
 extern PCam* D_01d9e6e0;
-void func_002233f0(const char*, const char*, s32);
+void ppp_assert_fail(const char*, const char*, s32);
 extern char D_00370378[];
 extern char D_00370390[];
 extern char D_00370398[];
@@ -109,7 +109,7 @@ void func_00202ce0(TrObj* obj, u8* prm, TrSt* st)
             switch (rec->type) {
             case 0: case 1: case 2: case 3: case 5: case 7:
                 puts(D_00370378);
-                func_002233f0(D_00370390, D_00370398, 448);
+                ppp_assert_fail(D_00370390, D_00370398, 448);
                 return;
             case 4: {
                 u8* e = (u8*)(rec + 1);

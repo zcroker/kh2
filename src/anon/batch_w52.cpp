@@ -200,11 +200,11 @@ void func_00290438(u8* p);  // 00290438: moved to src/anon/unit_0028f1e0.cpp
 u8* func_002a9d68(u32, u32);
 u32 Tz__JmNewInfo__GetAlbumWorldIdx(u32, u32);
 // Sets bit `bit` in row a of the bitmap at +68.
-void func_002aa8e0(s32 a, u32 b);  // 0x002aa8e0: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmNewInfo__SetAlbumFlg(s32 a, u32 b);  // 0x002aa8e0: definition moved into src/anon/unit_002a99c8.cpp
 
 extern u8* D_0035f620;
 // True when flags 0..12 are all set.
-u32 func_002ad338(void);  // 0x002ad338: definition moved into src/anon/unit_002a99c8.cpp
+u32 Tz__JmComplete__isAnsemComp(void);  // 0x002ad338: definition moved into src/anon/unit_002a99c8.cpp
 
 extern u8* D_0035f680[4];
 u32 func_002b56e8(void);  // 0x002b56e8: definition moved into src/anon/unit_002b3ac8.cpp
@@ -231,7 +231,7 @@ void Ti__ACTION_PO_JUMP_TIGGER__on_land(u8* p, u32 b);  // 0x002df470: definitio
 extern Vec4 D_00362e70;
 // 002e2e50: moved to src/anon/unit_002e2d18.cpp
 
-void func_002ed5a8(u8* p);  // 0x002ed5a8: definition moved into src/anon/unit_002ecdb0.cpp
+void Ts__TRINITY_SHOT_EFFECT__init(u8* p);  // 0x002ed5a8: definition moved into src/anon/unit_002ecdb0.cpp
 
 extern u32 D_003a84d0[512];
 // Fills a run of the 512-entry table with val (val 0 clears it all); 1 if nothing changed.

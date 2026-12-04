@@ -12,7 +12,7 @@ s32 func_0028b040(s32);
 s32 func_00276638(s32);
 s32 func_002a01c8(s32);
 s32 func_002943e8(s32);
-void func_002aa450(s32);
+void Tz__JmNewInfo__SetAnsemFlg(s32);
 s32 func_002891e8(s32);
 s32 func_00139d78(Ent *);
 void func_00138c10(Ent *, s32);

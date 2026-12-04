@@ -28,7 +28,6 @@
 
 asm("dpsub = __subdf3");
 asm("_multadd = __multadd");
-asm("_hi0bits = func_00303e80");
 asm("_i2b = __i2b");
 asm("_multiply = __multiply");
 asm("_pow5mult = __pow5mult");

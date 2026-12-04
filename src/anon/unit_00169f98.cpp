@@ -351,7 +351,7 @@ extern u8 D_0034d850[] asm("D_0034d850");
 void YS__SHEET__Free(u32) asm("YS__SHEET__Free");
 void YS__OBJCLSN__free(u32) asm("YS__OBJCLSN__free");
 // to_105110
-void func_002cb708(u32) asm("func_002cb708");
+void Ti__Path__dtor_delete(u32) asm("Ti__Path__dtor_delete");
 void func_00105110(u32) asm("func_00105110");
 void func_001b3098(void*) asm("func_001b3098");
 void func_001a9350(void*) asm("func_001a9350");
@@ -381,7 +381,7 @@ void u_call4_0016a358(u32 a0, u32, u32, u32)
     if (*(u32*)(o + 1296)) YS__OBJCLSN__free(*(u32*)(o + 1296));  // to_105110
     p = *(u32*)(o + 1288);
     if (p) {
-        func_002cb708(p);
+        Ti__Path__dtor_delete(p);
         func_00105110(p);
     }
     func_001b3098(o + 2048);
@@ -402,7 +402,7 @@ extern u32 D_0034d850[] asm("D_0034d850");
 void YS__SHEET__Free(void*) asm("YS__SHEET__Free");
 void YS__OBJCLSN__free(void*) asm("YS__OBJCLSN__free");
 // to_105110
-void func_002cb708(void*) asm("func_002cb708");
+void Ti__Path__dtor_delete(void*) asm("Ti__Path__dtor_delete");
 void func_00105110(void*) asm("func_00105110");
 void func_001b3098(void*) asm("func_001b3098");
 void func_001a9350(void*) asm("func_001a9350");
@@ -422,7 +422,7 @@ void YS__OBJ__dtor(u8* p) {
     if (*(void**)(p + 1296)) YS__OBJCLSN__free(*(void**)(p + 1296));  // to_105110
     void* s = *(void**)(p + 1288);
     if (s) {
-        func_002cb708(s);
+        Ti__Path__dtor_delete(s);
         func_00105110(s);
     }
     func_001b3098(p + 2048);
@@ -444,7 +444,7 @@ extern u8 D_0034d850[] asm("D_0034d850");
 void YS__SHEET__Free(u32) asm("YS__SHEET__Free");
 void YS__OBJCLSN__free(u32) asm("YS__OBJCLSN__free");
 // to_105110
-void func_002cb708(u32) asm("func_002cb708");
+void Ti__Path__dtor_delete(u32) asm("Ti__Path__dtor_delete");
 void func_00105110(u32) asm("func_00105110");
 void func_001b3098(u8*) asm("func_001b3098");
 void func_001a9350(u8*) asm("func_001a9350");
@@ -460,7 +460,7 @@ void YS__OBJ__deleting_dtor(u8* o) {
     if (*(u32*)(o + 2088)) YS__OBJCLSN__free(*(u32*)(o + 2088));  // to_105110
     if (*(u32*)(o + 1296)) YS__OBJCLSN__free(*(u32*)(o + 1296));  // to_105110
     u32 p = *(u32*)(o + 1288);
-    if (p) { func_002cb708(p); func_00105110(p); }
+    if (p) { Ti__Path__dtor_delete(p); func_00105110(p); }
     func_001b3098(o + 2048);
     func_001a9350(o + 1952);
     YS__SYSRC__dtor(o + 1280);
@@ -2051,7 +2051,7 @@ Q16* YS__OBJ__get_subjective_camera_pos(Q16* out, u8* o) {
 
 // 0016c568 (was src/anon/auto200_999.cpp)
 namespace n0016c568 {
-void func_001d79b8(u32) asm("_Z13func_001d79b8j");
+void YS__STOP__start(u32) asm("_Z15YS__STOP__startj");
 /*TARGET 0016c568*/
 // 0016ced0: moved to src/anon/unit_0016c770.cpp
 
@@ -2060,7 +2060,7 @@ void YS__OBJ__stop(u32 a0) asm("_Z13YS__OBJ__stopj");
 
 void YS__OBJ__stop(u32 a0) {
     if ((*(u32 *)(a0 + 2040) & 4) == 0) {
-        func_001d79b8(a0 + 1304);
+        YS__STOP__start(a0 + 1304);
     }
 }
 }  // namespace n0016c568
@@ -2068,11 +2068,11 @@ void YS__OBJ__stop(u32 a0) {
 // 0016c5a0 (was src/anon/tiny_wrappers_more.cpp)
 namespace n0016c5a0 {
 u32 YS__OBJ__stop_end(u32, u32, u32, u32) asm("_Z17YS__OBJ__stop_endjjjj");
-u32 func_001d7a08(u32, u32, u32, u32) asm("_Z13func_001d7a08jjjj");
+u32 YS__STOP__end(u32, u32, u32, u32) asm("_Z13YS__STOP__endjjjj");
 /*TARGET 0016c5a0*/
 u32 YS__OBJ__stop_end(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17YS__OBJ__stop_endjjjj");
 u32 YS__OBJ__stop_end(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001d7a08(((u32)(a0) + 1304u), a1, a2, a3);
+    return YS__STOP__end(((u32)(a0) + 1304u), a1, a2, a3);
 }
 }  // namespace n0016c5a0
 

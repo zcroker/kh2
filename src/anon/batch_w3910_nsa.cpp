@@ -31,9 +31,9 @@ struct PrtEnt64 { u8 pad0[48]; f32 pos[3]; f32 w; } __attribute__((aligned(16)))
 extern PrtEnt64* D_00354688;
 extern s32 D_0035468c;
 void func_0021cda0(s32);
-PrtReq* func_0021e988(void);
-PrtReq* func_0021e998(void);
-PrtReq* func_0021e9a8(void);
+PrtReq* ppp_spr_buffer_a(void);
+PrtReq* ppp_spr_buffer_b(void);
+PrtReq* ppp_spr_buffer_flip(void);
 void func_0021cdd0(u8*, PrtReq*);
 void func_001e7538(void);
 void func_0020e0a0(void);

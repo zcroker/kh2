@@ -63,7 +63,7 @@ struct O;
 s32 func_0019c400(O*);
 s32 func_001c0cd8(O*);
 s32 YS__OBJ__is_hit_bg(O*);
-s32 func_0019c090(O*);
+s32 YS__OBJ__is_jump(O*);
 s32 func_0016a070(O*);
 V func_0017fe10(void*, f32);
 void func_0016b0e0(void*, u32, M*) asm("YS__OBJ__get_bone_matrix");
@@ -97,7 +97,7 @@ struct O {
     f32 f2256;
 };
 static inline bool IN(O* o){ return (o->p12->flags & 2)||(o->i352 & 0x40); }
-static inline bool PRED(O* o){ return func_0019c090(o) || IN(o); }
+static inline bool PRED(O* o){ return YS__OBJ__is_jump(o) || IN(o); }
 static inline bool NP(O* o){ return !PRED(o); }
 void func_00193608(O* o) asm("YS__OBJ__make_matrix");
 void func_00193608(O* o)

@@ -55,7 +55,7 @@ void func_001ca910(CB470*);
 bool func_001ca9c0(CB470*);
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(CB470*);
 void* func_002d1260(void);
-QV* func_002d1f30(void*);
+QV* Ti__MGOarashi__pre_camera_movement(void*);
 typedef void* (*CB470Fa0)(void*);
 typedef void (*CB470F28)(void*, s32, s32);
 

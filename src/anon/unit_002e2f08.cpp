@@ -319,16 +319,16 @@ void* YS__UNIT_GROUP__Search(s32);
 void func_002cb7a0(void*, s32, FV2e3*);
 void func_002cb7c0(void*, void*, s32);
 FV2e3 func_002cb7c8(void*, s32);
-s32 func_002cb800(void*, FV2e3*);
+s32 Ti__Path__reverse_way(void*, FV2e3*);
 FV2e3* func_002cb8b8(void*);
 FV2e3* func_002cb8e0(void*);
-FV2e3 func_002cba88(void*, FV2e3*, const FV2e3&, f32, f32);
+FV2e3 Ti__Path__get_dir(void*, FV2e3*, const FV2e3&, f32, f32);
 void func_002cbd08(void*, f32);
 void func_002cbec0(void*, FV2e3*);
 FV2e3 func_002cbed8(void*);
 FV2e3 Ti__Path__get_current_dir(void*);
 void Ti__Path__reset_leave_way(void*, void*, void*);
-void func_002cd260(void*);
+void Ti__Path__clear_active_path(void*);
 void Ti__Path__reset_active_path(void*, void*, s32);
 void func_002e2d50(void);
 void Ti__MG_EHSidecar__PlayPath(s32, s32);
@@ -354,18 +354,18 @@ static void trap_2e3540(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (PATH(o)) {
         FV2e3* pos = YS__OBJ__get_pos(o);
-        s_vec = func_002cba88(PATH(o), pos, YS__OBJ__get_dir(o), bd[1].f, 1.0f);
+        s_vec = Ti__Path__get_dir(PATH(o), pos, YS__OBJ__get_dir(o), bd[1].f, 1.0f);
         bd[0].p = &s_vec;
     }
 }
 
 }  // namespace Ti
 
-extern "C" void func_002e35e8(BD_VALUE* bd) {
+extern "C" void Ti__trap_get_path_dir_r(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (PATH(o)) {
         FV2e3* pos = YS__OBJ__get_pos(o);
-        s_vec = func_002cba88(PATH(o), pos, YS__OBJ__get_dir(o), bd[1].f, bd[2].f);
+        s_vec = Ti__Path__get_dir(PATH(o), pos, YS__OBJ__get_dir(o), bd[1].f, bd[2].f);
         bd[0].p = &s_vec;
     }
 }
@@ -387,7 +387,7 @@ void trap_reverse_path_way(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (PATH(o)) {
         FV2e3* pos = YS__OBJ__get_pos(o);
-        bd[0].i = func_002cb800(PATH(TOBJ(bd)), pos);
+        bd[0].i = Ti__Path__reverse_way(PATH(TOBJ(bd)), pos);
     } else {
         bd[0].i = 0;
     }
@@ -418,7 +418,7 @@ void trap_is_rtn_change_dir(BD_VALUE* bd) {
 
 }  // namespace Ti
 
-extern "C" void func_002e3840(BD_VALUE* bd) {
+extern "C" void Ti__trap_get_obj_head_pos(BD_VALUE* bd) {
     s_vec = func_0016c2b0(TOBJ(bd));
     bd[0].p = &s_vec;
 }
@@ -435,7 +435,7 @@ static void trap_2e38b8(BD_VALUE* bd) {
     if (o && PATH(o) && PATH(o)[135]) {
         u8* tgt = *(u8**)((u8*)bd[1].p + 4);
         FV2e3* pos = YS__OBJ__get_pos(tgt);
-        s_vec = func_002cba88(PATH(o), pos, YS__OBJ__get_dir(tgt), bd[2].f, 1.0f);
+        s_vec = Ti__Path__get_dir(PATH(o), pos, YS__OBJ__get_dir(tgt), bd[2].f, 1.0f);
         bd[0].p = &s_vec;
     }
 }
@@ -490,7 +490,7 @@ void trap_set_path_target_point(BD_VALUE* bd) {
 
 }  // namespace Ti
 
-extern "C" void func_002e3b88(BD_VALUE* bd) {
+extern "C" void Ti__trap_get_path_point_pos(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (o && PATH(o)) {
         s_vec = func_002cb7c8(PATH(o), bd[1].i);
@@ -503,7 +503,7 @@ namespace Ti {
 void trap_clear_active_path(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (o && PATH(o) && PATH(o)[135])
-        func_002cd260(PATH(o));
+        Ti__Path__clear_active_path(PATH(o));
 }
 
 }  // namespace Ti
@@ -605,7 +605,7 @@ Ti::TRAP D_00362f48[35] = {
     { Ti::trap_is_end_rtn_action, 0x40000001 },
     { Ti::trap_reset_active_path, 1 },
     { Ti::trap_set_path_target_point, 2 },
-    { func_002e3b88, 0x40000002 },
+    { Ti__trap_get_path_point_pos, 0x40000002 },
     { Ti::trap_clear_active_path, 1 },
     { Ti__trap_reset_leave_way, 2 },
     { Ti::trap_check_rtn_option_flag, 0x40000002 },
@@ -616,7 +616,7 @@ Ti::TRAP D_00362f48[35] = {
     { Ti__trap_get_path_last_point_pos, 0x40000001 },
     { Ti::trap_set_path_by_id, 0x40000002 },
     { Ti::trap_set_path_by_group, 0x40000002 },
-    { func_002e35e8, 0x40000003 },
+    { Ti__trap_get_path_dir_r, 0x40000003 },
     { Ti::trap_2e3e38, 2 },
     { Ti::trap_set_rtn_option_flag, 2 },
     { Ti::trap_eh22_path_move_before, 1 },
@@ -625,6 +625,6 @@ Ti::TRAP D_00362f48[35] = {
     { Ti::trap_eh22_path_get_point, 0x40000001 },
     { Ti::trap_eh22_path_play, 3 },
     { Ti::trap_set_rtn_time_param, 2 },
-    { func_002e3840, 0x40000001 },
+    { Ti__trap_get_obj_head_pos, 0x40000001 },
 };
 }

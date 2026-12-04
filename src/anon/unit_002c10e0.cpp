@@ -224,7 +224,7 @@ s32 func_00139d78(u8*) asm("func_00139d78");
 void func_00139510(u8*) asm("func_00139510");
 s32 func_00139538(u8*) asm("func_00139538");
 void func_0014cbe0(s32*, s32*, s32*, s32*) asm("func_0014cbe0");
-s32 func_002c5238(s32, s32, s32*) asm("func_002c5238");
+s32 dk__WM_LANDING__makeNumber(s32, s32, s32*) asm("dk__WM_LANDING__makeNumber");
 s32 func_0023aa98(u8*) asm("func_0023aa98");
 s32 func_001396c0(u8*) asm("func_001396c0");
 void func_00138c10(u8*, s32) asm("func_00138c10");
@@ -235,8 +235,8 @@ void func_0023f0c0(u8*) asm("func_0023f0c0");
 void func_002c1460(u8*, s32) asm("func_002c1460");
 typedef void (*VFn2c14e8)(u8*);
 struct F2c14e8 { u32 f : 1; };
-void func_002c14e8(u8* self) asm("func_002c14e8");
-void func_002c14e8(u8* self) {
+void dk__WM_TOTAL_INFO__update(u8* self) asm("dk__WM_TOTAL_INFO__update");
+void dk__WM_TOTAL_INFO__update(u8* self) {
     s32 ids[3];
     s32 ids2[2];
     s32 a, b, c, d;
@@ -252,7 +252,7 @@ void func_002c14e8(u8* self) {
     }
     func_0014cbe0(&a, &b, &c, &d);
     s32 pos = 0;
-    s32 n = func_002c5238(a, 3, ids);
+    s32 n = dk__WM_LANDING__makeNumber(a, 3, ids);
     s32 step = func_0023aa98(self + 624);
     if (!func_001396c0(self + 192)) {
         for (s32 i = 0; i < 3; i++) {
@@ -269,7 +269,7 @@ void func_002c14e8(u8* self) {
     }
     func_00138c68(self + 1824, pos, 0);
     pos += func_0023aa98(self + 1848);
-    func_002c5238(b, 2, ids2);
+    dk__WM_LANDING__makeNumber(b, 2, ids2);
     u8* o = self + 2232;
     for (s32 i = 0; i < 2; i++) {
         func_00138c10(o, ids2[i] + 39);
@@ -303,8 +303,8 @@ namespace n002c1750 {
 extern u32 func_00361a90 asm("func_00361a90");
 extern u32 D_00347f80 asm("D_00347f80");
 void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(...) asm("dk__WM_TOTAL_INFO__WM_TOTAL_INFO");
-void func_002c1750() asm("_Z13func_002c1750v");
-void func_002c1750() {
+void dk__WM_TOTAL_INFO__start() asm("_Z24dk__WM_TOTAL_INFO__startv");
+void dk__WM_TOTAL_INFO__start() {
     if (func_00361a90 != 0) {
         return;
     }
@@ -358,8 +358,8 @@ namespace n002c1860 {
 void change_action(void*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 void worldmap__Warp__exec(void*) asm("worldmap__Warp__exec");
 static inline bool positive(f32 x) { return 0.0f < x; }
-void func_002c1860(u32, u8* obj) asm("func_002c1860");
-void func_002c1860(u32, u8* obj)
+void worldmap__ActionWarp__control(u32, u8* obj) asm("worldmap__ActionWarp__control");
+void worldmap__ActionWarp__control(u32, u8* obj)
 {
     u8* s = obj + 2928;
     worldmap__Warp__exec(s);
@@ -381,8 +381,8 @@ namespace n002c18e0 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_002c5f78(u8*) asm("func_002c5f78");
-void func_002c18e0(u32, u8* p) asm("func_002c18e0");
-void func_002c18e0(u32, u8* p) {
+void worldmap__ActionDash__start(u32, u8* p) asm("worldmap__ActionDash__start");
+void worldmap__ActionDash__start(u32, u8* p) {
     Q16 tmp;
     Q16* d = (Q16*)(p + 32);
     f32 s = *(f32*)(*(u8**)(p + 300) + 36);
@@ -397,19 +397,19 @@ void func_002c18e0(u32, u8* p) {
 // ---- 002c1950 from src/anon/batch_w207.cpp
 namespace n002c1950 {
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
-u32 func_002c5fa0(u32) asm("func_002c5fa0");
+u32 worldmap__Player__endDash(u32) asm("worldmap__Player__endDash");
 u32 worldmap__ActionDash__end(u32 a, u32 b) asm("worldmap__ActionDash__end");
 u32 worldmap__ActionDash__end(u32 a, u32 b) {
     YS__MOTION__start_2((void*)(b + 320), 0, 8.0f, 0.0f);
-    return func_002c5fa0(b);
+    return worldmap__Player__endDash(b);
 }
 }  // namespace n002c1950
 
 // ---- 002c1990 from src/anon/tiny_wrappers_more.cpp
 namespace n002c1990 {
 extern "C" u32 YS_OBJ_change_action(u32, u32, u32, u32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
-u32 func_002c1990(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002c1990jjjj");
-u32 func_002c1990(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 worldmap__ActionDash__party_jump(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32worldmap__ActionDash__party_jumpjjjj");
+u32 worldmap__ActionDash__party_jump(u32 a0, u32 a1, u32 a2, u32 a3) {
     return YS_OBJ_change_action(a1, 0x0000003bu, a2, a3);
 }
 }  // namespace n002c1990
@@ -464,8 +464,8 @@ void func_002c1a58(u8* p) {
 namespace n002c1aa0 {
 void func_002be770(u8*) asm("func_002be770");
 extern u8 D_00361b20[] asm("D_00361b20");
-void func_002c1aa0(u8* p) asm("func_002c1aa0");
-void func_002c1aa0(u8* p) {
+void worldmap__Gumi__ctor(u8* p) asm("worldmap__Gumi__ctor");
+void worldmap__Gumi__ctor(u8* p) {
     func_002be770(p);
     *(u32*)p = (u32)D_00361b20;
     *(u32*)(p + 1420) |= 1;
@@ -480,12 +480,12 @@ s32 func_002c1b48(void*) asm("func_002c1b48");
 struct B3 { u8 b[3]; };
 extern B3 D_00375518[] asm("D_00375518");
 u32 func_001c2b58(s32) asm("func_001c2b58");
-void func_002c1b60(void*, u32) asm("func_002c1b60");
+void worldmap__Gumi__setState(void*, u32) asm("worldmap__Gumi__setState");
 void YS__STDOBJ___OVR_initialize(void*) asm("YS__STDOBJ___OVR_initialize");
 void worldmap__Gumi___OVR_initialize(u8* p) asm("worldmap__Gumi___OVR_initialize");
 void worldmap__Gumi___OVR_initialize(u8* p) {
     *(B3**)(p + 2788) = &D_00375518[func_002c1b48(p) - 1];
-    func_002c1b60(p, func_001c2b58(func_002c1b48(p)));
+    worldmap__Gumi__setState(p, func_001c2b58(func_002c1b48(p)));
     YS__STDOBJ___OVR_initialize(p);
 }
 }  // namespace n002c1ae8
@@ -502,8 +502,8 @@ u32 getCourse(void* self) {
 // ---- 002c1b60 from src/anon/batch_w61.cpp
 namespace n002c1b60 {
 void func_002c1cb0(u32, u8) asm("func_002c1cb0");
-void func_002c1b60(u8* p, u8* a) asm("func_002c1b60");
-void func_002c1b60(u8* p, u8* a) {
+void worldmap__Gumi__setState(u8* p, u8* a) asm("worldmap__Gumi__setState");
+void worldmap__Gumi__setState(u8* p, u8* a) {
     if (*a == 1) goto clr;
     if (*a != 2) goto set;
 clr:
@@ -535,10 +535,10 @@ void func_002c1be0(u8* p) {
 namespace n002c1c50 {
 u32 func_002c1b48(void*) asm("func_002c1b48");
 u32 func_001c2b58(u32) asm("func_001c2b58");
-void func_002c1b60(void*, u32) asm("func_002c1b60");
-void func_002c1c50(void* p) asm("func_002c1c50");
-void func_002c1c50(void* p) {
-    func_002c1b60(p, func_001c2b58(func_002c1b48(p)));
+void worldmap__Gumi__setState(void*, u32) asm("worldmap__Gumi__setState");
+void worldmap__Gumi___OVR_applyState(void* p) asm("worldmap__Gumi___OVR_applyState");
+void worldmap__Gumi___OVR_applyState(void* p) {
+    worldmap__Gumi__setState(p, func_001c2b58(func_002c1b48(p)));
 }
 }  // namespace n002c1c50
 
@@ -607,10 +607,10 @@ done:
 namespace n002c1dc0 {
 extern u8 D_00361ba8 asm("D_00361ba8");
 u8* func_001c2b58(...) asm("_ZN2YS6COURSE3GetEi");
-void func_002c2288(u32) asm("func_002c2288");
-void func_002c2248(u32) asm("func_002c2248");
-void func_002c2268(u32) asm("func_002c2268");
-void func_002c2228(u32) asm("func_002c2228");
+void worldmap__BG__hideObj(u32) asm("worldmap__BG__hideObj");
+void worldmap__BG__hideGroup(u32) asm("worldmap__BG__hideGroup");
+void worldmap__BG__showObj(u32) asm("worldmap__BG__showObj");
+void worldmap__BG__showGroup(u32) asm("worldmap__BG__showGroup");
 void func_002c1dc0() asm("_Z13func_002c1dc0v");
 void func_002c1dc0() {
     u8* s0 = &D_00361ba8;
@@ -619,19 +619,19 @@ void func_002c1dc0() {
         u8 t7 = func_001c2b58(s1)[0];
         switch (t7) {
         case 1:
-            func_002c2268(s0[1]);
-            func_002c2288(s0[0]);
-            func_002c2248(s0[2]);
+            worldmap__BG__showObj(s0[1]);
+            worldmap__BG__hideObj(s0[0]);
+            worldmap__BG__hideGroup(s0[2]);
             break;
         case 2:
-            func_002c2288(s0[1]);
-            func_002c2268(s0[0]);
-            func_002c2228(s0[2]);
+            worldmap__BG__hideObj(s0[1]);
+            worldmap__BG__showObj(s0[0]);
+            worldmap__BG__showGroup(s0[2]);
             break;
         default:
-            func_002c2288(s0[1]);
-            func_002c2288(s0[0]);
-            func_002c2248(s0[2]);
+            worldmap__BG__hideObj(s0[1]);
+            worldmap__BG__hideObj(s0[0]);
+            worldmap__BG__hideGroup(s0[2]);
             break;
         }
         s1 = s1 + 1;

@@ -49,8 +49,8 @@ void YS__PLAYER_COMMAND__set_special_command(u8*, s32, u32, u32, u8*);
 void func_0019d720(u8*);
 void dk__COMMAND_DRAW__setCommandImage(u32, u32);
 void dk__COMMAND_DRAW__resetCommandImage(void);
-s32 func_0019f528(u8*, u32);  // test_bit_by_index
-s32 func_0019f550(u8*, u32);  // test_bit_addressable
+s32 bitset_test(u8*, u32);  // test_bit_by_index
+s32 bitset_test_after_count(u8*, u32);  // test_bit_addressable
 void YS__COLLISION_FLAG__enable(u8*, u32);
 
 void func_00197fe0(u8* o, u32* a, u32 b, u32 c) {
@@ -326,7 +326,7 @@ typedef void (*Fn80)(u8*, u32, u32, u8*, u32);
 void YS__STDOBJ__motion_attack_on(u8* p, u32 a, u32 b, u32 c)
 {
     u8* q = p + 1148;
-    if (func_0019f528(q, b) || !func_0019f550(q, b)) {
+    if (bitset_test(q, b) || !bitset_test_after_count(q, b)) {
         YS__COLLISION_FLAG__enable(p + 1140, b);
         (*(Fn80*)(*(u8**)p + 80))(p, a, b, p, c);
     }

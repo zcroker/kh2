@@ -97,8 +97,8 @@ namespace n002e9b10 {
 
 // Advances a byte counter and wraps it into [0, max).
 struct WrapCtr { s32 max; u8 cur; };
-void func_002e9b10(WrapCtr* s) asm("func_002e9b10");
-void func_002e9b10(WrapCtr* s) {
+void Ts__TARGET_SEARCHER__ctor(WrapCtr* s) asm("Ts__TARGET_SEARCHER__ctor");
+void Ts__TARGET_SEARCHER__ctor(WrapCtr* s) {
     s->cur++;
     while (s->cur >= s->max) s->cur -= *(u8*)&s->max;
 }
@@ -109,7 +109,7 @@ namespace n002e9b58 {
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 s32 func_002e9a38(u8*, u32, s32) asm("func_002e9a38");
 u8* func_0016bba8(u32, s32, u8*) asm("func_0016bba8");
-void func_002e9b10(u8*) asm("func_002e9b10");
+void Ts__TARGET_SEARCHER__ctor(u8*) asm("Ts__TARGET_SEARCHER__ctor");
 void wt3_2e9b58(u32, u32, u32) asm("_Z24Ts__TARGET_SEARCHER__addjjjj");
 // Recursively registers o (or all its children when k < 0).
 void Ts__TARGET_SEARCHER__add(u32 a0, u32 o, u32 k, u32) asm("_Z24Ts__TARGET_SEARCHER__addjjjj");
@@ -126,7 +126,7 @@ void Ts__TARGET_SEARCHER__add(u32 a0, u32 o, u32 k, u32) {
     *(u32*)(p + p[4] * 8 + 28) = o;
     *(u32*)(p + p[4] * 8 + 32) = k;
     if (*(s32*)(p + 8) < *(s32*)p) *(s32*)(p + 8) += 1;
-    func_002e9b10(p);
+    Ts__TARGET_SEARCHER__ctor(p);
 }
 }  // namespace n002e9b58
 
@@ -233,8 +233,8 @@ s32 func_002e9c58(S2e9d08*, u8*) asm("func_002e9c58");
 void Ts__TARGET_SEARCHER__add_2(S2e9d08*, u32*) asm("Ts__TARGET_SEARCHER__add_2");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 f32 func_0017ce10(f32) asm("func_0017ce10");
-void func_002e9d08(S2e9d08* s, u32* res, V2e9d08* origin, V2e9d08* dir, u8 nearest, u8 flat, u8 check) asm("func_002e9d08");
-void func_002e9d08(S2e9d08* s, u32* res, V2e9d08* origin, V2e9d08* dir, u8 nearest, u8 flat, u8 check)
+void Ts__TARGET_SEARCHER__operator_call(S2e9d08* s, u32* res, V2e9d08* origin, V2e9d08* dir, u8 nearest, u8 flat, u8 check) asm("Ts__TARGET_SEARCHER__operator_call");
+void Ts__TARGET_SEARCHER__operator_call(S2e9d08* s, u32* res, V2e9d08* origin, V2e9d08* dir, u8 nearest, u8 flat, u8 check)
 {
     B2e9d08 b;
     V2e9d08 d;

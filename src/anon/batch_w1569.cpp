@@ -16,6 +16,6 @@ void wt_1987a8(Ob1a8778*, char*, Ob1a8778*) asm("_Z24YS__STDOBJ__start_camerajjj
 s32 YS__TREASURE__TABLE__Get(s32, s32, s32);
 void func_001a8418(s32);
 void func_001a8678(Ob1a8778*);
-void func_001a8548(void);
+void YS__TREASURE__ShowInfo(void);
 void YS__TREASURE_BOX__open(Ob1a8778* a, Ob1a8778* b);  // 0x001a8778: definition moved into src/anon/unit_001a8618.cpp
 }

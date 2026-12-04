@@ -57,13 +57,13 @@ void func_00188e08(void*);
 void func_00319870(void*);
 void func_00321068(void*);
 void func_002e7768(void*);
-void func_001e0868(void*);
+void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*);
 void f_002e77a0(void*) asm("_Z13func_002e77a0Pv");
 void wt_001cd548(u32 init, u32 prio, u32, u32) asm("_Z16wtarget_001cd548jjjj");
 // 001cd548: static init of the prize work object, moved to src/anon/unit_001cd548.cpp
 
-void* func_001e3650(void*);
-void* f_001e3660(void*, s32) asm("_Z13func_001e3660ji");
+void* ppp_counted_list_items(void*);
+void* f_001e3660(void*, s32) asm("_Z21ppp_counted_list_skipji");
 void* func_001e38f8(void*, void*, s32, s32);
 void* func_001e3a88(void*, void*, s32, s32);
 void func_001e3c18(E1e3c18* p);  // 0x001e3c18: definition moved into src/anon/unit_001e0cb8.cpp

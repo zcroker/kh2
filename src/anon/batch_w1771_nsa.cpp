@@ -22,7 +22,7 @@ extern "C" {
 extern Drw2bf3* D_00361998;
 void func_001024a8(void);
 void YI__IMAGE_CACHE__Clear(void);
-s32 func_002ee040(Drw2bf3*);
+s32 menu__Widget__updateAll(Drw2bf3*);
 
 /* Destructor body: needs -fno-strict-aliasing for the virtual call argument order. */
 // 001602f8: moved to src/harata/libdk/bgobj.cpp

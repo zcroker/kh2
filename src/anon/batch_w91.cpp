@@ -109,7 +109,7 @@ void YS__PARTY__reset_combo(u8*);  // set_bytes_2820_2821
 
 // --- 00184f90
 // Replaces the lock-on effect with one for the new target.
-void func_002cb708(u8*);
+void Ti__Path__dtor_delete(u8*);
 void func_00105110(u8*);
 u8* YS__UNIT_GROUP__get_path_by_id(u8*, u32);
 u8* YS__UNIT__GetPathByID(u32);
@@ -188,7 +188,7 @@ void ryj__LASER__strike(u32, u8* a);  // 0x001e1070: definition moved into src/a
 // Scales the work matrix rows by the bone's scale and copies its translation.
 union GP91 { u8* p; f32 f; };
 extern GP91 D_01d9e6e8;
-void func_0021ed18(u8*, u8*);
+void ppp_rot_matrix_zxy(u8*, u8*);
 static inline void vscl91(u8* m, u32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(m), "r"(s) : "memory");
 }
@@ -283,7 +283,7 @@ extern GS91 D_0035f4c0;
 extern u8 D_0035f4e2;
 extern char D_00374578[];
 extern u8 D_00292e60[];
-void func_002fee78(char*, char*, ...);
+void sprintf(char*, char*, ...);
 void YS__FILE__ReadBack(char*, u32, u8*, E16*);
 u32 Tz__UnitLoad__BackReadItem(void);  // 0x00292f18: definition moved into src/anon/unit_00292e60.cpp
 
@@ -313,7 +313,7 @@ u32 Tz__JmNewInfo__isTreasureNew(s32 who);  // 0x002ab540: definition moved into
 // --- 002ac800
 u8* func_002a9d68(void);
 u8* YS__JIGSAW__Each(u8*);  // record_range_check_or_first
-u32 func_002ac800(s32 who);  // 0x002ac800: definition moved into src/anon/unit_002a99c8.cpp
+u32 Tz__JmNewInfo__isPuzzleInfoHist(s32 who);  // 0x002ac800: definition moved into src/anon/unit_002a99c8.cpp
 
 // --- 002ba630
 extern u8 D_01e2a410[];

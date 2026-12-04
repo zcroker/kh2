@@ -69,7 +69,7 @@ void Ti__Path__get_next_movement(Vec4*, u32, Vec4*, u8*);
 extern u8* D_01c6088c;
 extern char D_01c60890[];
 extern char D_0036c8f0[];
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 // 00185920: moved to src/anon/unit_001855e0.cpp
 
 // Deletes every object in the list (virtual destructor, slot 1).
@@ -96,7 +96,7 @@ void YS__MESSAGEDRAW__Draw(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);  //
 s32 func_001b58a8(void);
 u32 func_001a8bd0(s32);
 s32 func_001a8bf8(u32, s32);  // get_bits5_at
-s32 func_001c8db8(void*, s32);
+s32 YS__MUTEX__is_lock(void*, s32);
 extern u8 D_00351ec0[];
 s32 YS__CHANGEIN__CanExec(void);  // 0x001b6070: definition moved into src/anon/unit_001b2780.cpp
 
@@ -124,7 +124,7 @@ extern char D_0036e978[];
 extern char D_0036e998[];
 extern char D_0036e9b0[];
 void func_002fdfc8(const char*, ...);  // device_vprintf_va
-void func_001e2ad8(u32 a, u32 b, u32 c, u32 d);  // 0x001e2ad8: definition moved into src/anon/unit_001e0cb8.cpp
+void ryj_assert_fail_msg(u32 a, u32 b, u32 c, u32 d);  // 0x001e2ad8: definition moved into src/anon/unit_001e0cb8.cpp
 
 // Zero-fill: words then bytes. The nops reproduce the R5900 short-loop padding.
 void pppMemClear(u32 a, u32 b, u32, u32);  // 0x001e7230: definition moved into src/anon/unit_001e0cb8.cpp
@@ -167,7 +167,7 @@ s32 Tz__JmAnsem__GetEnableCnt(void);  // 0x002a00f0: definition moved into src/a
 
 // 1 if bit a (or every bit 0..3 when a < 0) is set in the mask at +320.
 extern u8* D_0035f620;
-s32 func_002adf60(s32 a);  // 0x002adf60: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmComplete__isSynthesisComp(s32 a);  // 0x002adf60: definition moved into src/anon/unit_002a99c8.cpp
 
 void func_002bb100(u8*, s32, s32);  // next_global_id
 void se3d_node_set_pos(u8*, u32);
@@ -201,7 +201,7 @@ void func_00106420(u8*);
 
 // strrchr-style: last match of c in s (strchr is strchr).
 char* strchr(char*, s32);  // memset
-char* func_002ff8b0(char* s, s32 c);  // 0x002ff8b0: definition moved into src/newlib/libc/strrchr.c
+char* strrchr(char* s, s32 c);  // 0x002ff8b0: definition moved into src/newlib/libc/strrchr.c
 void wtarget_001124f8(u32, u32, u32, u32) asm("_Z16wtarget_001124f8jjjj");
 void wtarget_001ce668(u32, u32, u32, u32) asm("_Z16wtarget_001ce668jjjj");
 

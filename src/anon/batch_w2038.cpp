@@ -45,9 +45,9 @@ extern "C" {
 s32 Ts__CheckCancel(EActor*);
 EV* YS__OBJ__get_pos(EActor*);
 EVR YS__OBJ__get_dir(EActor*);
-EVR func_002cba88(s32, const EV&, const EVR&, f32, f32);
+EVR Ti__Path__get_dir(s32, const EV&, const EVR&, f32, f32);
 void e_set_dir(EActor*, const EV&) asm("_ZN2YS3OBJ7set_dirERKN2kn7FVectorE");
-void func_002eda90(f32, s32, s32);
+void Ts__SKATEBOARDSCORE__add_count(f32, s32, s32);
 u64 fptodp(f32) __attribute__((const));
 s32 dpcmp(u64, u64) __attribute__((const));
 extern u8 D_01e2c064;

@@ -672,7 +672,7 @@ void func_001775a8(u8*) asm("func_001775a8");
 void YS__LIMIT__PlayVoice(u16, u16, u8*) asm("YS__LIMIT__PlayVoice");
 void func_001d5068(u16) asm("func_001d5068");
 void YS__PLAYER__ability_airslide_sub(u8*, u8*) asm("YS__PLAYER__ability_airslide_sub");
-s32 func_0019c090(u8*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(u8*) asm("YS__OBJ__is_jump");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 #define W(o, n) (*(u32*)((o) + (n)))
 #define F(o, n) (*(f32*)((o) + (n)))
@@ -684,7 +684,7 @@ static inline bool Busy2(u8* o) {
     if ((W(*(u8**)(o + 12), 8) & 2) || (W(o, 352) & 0x40)) r = 1;
     return r;
 }
-static inline bool ShouldTurn(u8* o) { bool r = 0; if (func_0019c090(o) || Busy2(o)) r = 1; return r; }
+static inline bool ShouldTurn(u8* o) { bool r = 0; if (YS__OBJ__is_jump(o) || Busy2(o)) r = 1; return r; }
 static inline bool Ge(u8* o) { return F(o, 2800) >= F(o, 2804); }
 void func_00189740(Cmd* cmd, Ctx* ctx) asm("func_00189740");
 void func_00189740(Cmd* cmd, Ctx* ctx)

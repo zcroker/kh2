@@ -142,7 +142,7 @@ s32 YS__UNITSCRIPT__Start(u32 a);  // 0x00196908: definition moved into src/anon
 extern u8 D_0032bae0;
 extern u8* D_01c62148[];
 extern u8 D_0031f148[];
-u8* func_002fd248(u32, u8*, u32, s32, u8*);
+u8* bsearch(u32, u8*, u32, s32, u8*);
 struct Sub199b { u16 a, b, c; };
 struct S199b { u8 b0, b1, b2, b3; Sub199b s; };
 static inline void init199(Sub199b* s, u32 a, u32 m) { s->a = a; s->b = m; s->c = m; }
@@ -185,7 +185,7 @@ static inline void dec1c5(Sub1c5* s) { s->cnt--; }
 void YS__CROWD_M_EX760__ActionLeave(u8* p);  // 0x001c5e88: definition moved into src/anon/unit_001c5b90.cpp
 // ---- 001cbc50
 u8* YS__SIZEBLOCK__alloc(u8*, s32, void*);  // record_index_calc
-void func_001ca988(u8*, u8*, u32, u32, void*, u32);
+void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO(u8*, u8*, u32, u32, void*, u32);
 void func_001cab08(void);
 u8* YS__PRIZE_PO__appear(u8* p, u32 a, u32 b, u32 c);  // 0x001cbc50: definition moved into src/anon/unit_001ca8e0.cpp
 // ---- 001eed88
@@ -201,8 +201,8 @@ static inline f32 rnd01(void) {
                  : "=r"(r) : : "$8");
     return r;
 }
-f32 func_001eed88(u8 a);  // 0x001eed88: definition moved into src/anon/unit_001ec098.cpp
-f32 func_001eef90(u8 a);  // 0x001eef90: definition moved into src/anon/unit_001ec098.cpp
+f32 ppp_srand_up_cv_vrand2(u8 a);  // 0x001eed88: definition moved into src/anon/unit_001ec098.cpp
+f32 ppp_srand_down_cv_vrand2(u8 a);  // 0x001eef90: definition moved into src/anon/unit_001ec098.cpp
 // ---- 00229120
 void sa__MUSICAL_SCORE_BASE__create(u8*, s32);  // to_1391c8_arg11
 u32 sa__MUSICAL__getSuccessNg(void);  // get_global_36daf4
@@ -359,5 +359,5 @@ struct Obj322 : Base31 {
 extern "C" {
 void func_001e2898(Obj1e2* p);  // 0x001e2898: definition moved into src/anon/unit_001e0cb8.cpp
 void func_0031cf88(Obj31c* p);  // 0x0031cf88: definition moved into src/anon/unit_0031b9e0.cpp
-void func_00322be0(Obj322* p);  // 0x00322be0: definition moved into src/anon/unit_00321728.cpp
+void Tz__MenuObj__dtor(Obj322* p);  // 0x00322be0: definition moved into src/anon/unit_00321728.cpp
 }

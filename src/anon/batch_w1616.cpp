@@ -95,7 +95,7 @@ void func_00288b00(void*);
 void Tz__Select__Free(void*);
 void func_00258158(void*);
 void func_0031acc0(void*);
-void func_0031abd8(void*);
+void dk__Sprite__dtor(void*);
 void func_00239870(void*);
 void Tz__MunnyDraw__dtor(void*);
 void func_00290300(void*);

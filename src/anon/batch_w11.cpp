@@ -60,7 +60,7 @@ void trap_saveram_set_form_ability(u32*) asm("_ZN2YS29trap_saveram_set_form_abil
 
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 struct P173 { u8** a; Q16* q; f32 f; };
-void func_0019fdc0(u8*, Q16*, f32);
+void YS__OBJ__fly(u8*, Q16*, f32);
 void YS__trap_obj_fly(P173* p);  // 0x00173808: definition moved into src/anon/unit_00171e58.cpp
 
 void YS__OBJ__prepare_jump(void*, Q16*);
@@ -92,7 +92,7 @@ s32 YS__VOICE__GetBank(s32 key);  // 0x001afe30: definition moved into src/anon/
 extern u32 D_00350e78;
 void func_001b0330(void*);
 void func_00106420(void*);
-void func_001b01d8(void** p);  // 0x001b01d8: definition moved into src/anon/unit_001ada38.cpp
+void YS__VOICE__deletingDtor(void** p);  // 0x001b01d8: definition moved into src/anon/unit_001ada38.cpp
 
 void* func_001b77a8(s32);
 void dk__LEVELUP_INFO__openSummon(void*, u32, void*);
@@ -105,7 +105,7 @@ void YS__FIELD_COMMAND__set_minigame(P1be* p, u32 a, u32 b);  // 0x001befd8: def
 
 extern u8* D_01d49508;
 extern u32 D_00320898;
-u8 func_002fd248(void*, void*, u32, s32, void*);
+u8 bsearch(void*, void*, u32, s32, void*);
 // 001c10f8: moved to src/anon/unit_001c0638.cpp
 s32 func_001c10f8(void* a);
 
@@ -193,8 +193,8 @@ void func_002f1a80(void);  // 0x002f1a80: definition moved into src/anon/unit_00
 
 extern u32 D_00347e60;
 void func_00239870(void*);
-u8 func_0031a840(void*);
-s32 func_0031a508(u8* p);  // 0x0031a508: definition moved into src/anon/unit_003197d0.cpp
+u8 dk__Obj2D__dtor_base(void*);
+s32 dk__TREASURE_PRIZE_INFO__dtor(u8* p);  // 0x0031a508: definition moved into src/anon/unit_003197d0.cpp
 
 void YS__WINDOW_OBJ2D__draw(u8* p);  // 0x0031f940: definition moved into src/anon/unit_0031f2f8.cpp
 

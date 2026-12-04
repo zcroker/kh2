@@ -1,4 +1,4 @@
-// Partial asm in func_002ebf50: arg registers pinned and addiu a2 hand-written so it follows the other arg moves (sched2 order). lq/sq and VU0 asm are hand-written in the original.
+// Partial asm in Ts__ACTION_SKATEBOARD__party_jump: arg registers pinned and addiu a2 hand-written so it follows the other arg moves (sched2 order). lq/sq and VU0 asm are hand-written in the original.
 #include "../common/types.h"
 struct Vec {
     f32 x, y, z, w;
@@ -18,7 +18,7 @@ static inline f32 vnorm(Vec* v) {
 struct Obj { u8 pad[16]; Vec v16; Vec v32; u8 pad2[256 - 48]; s32 w256; s32 w260; u8 pad3[1300 - 264]; u8 b1300; };
 extern "C" {
 extern void* D_003637d0;
-void func_002eda90(void*, s32, f32);
+void Ts__SKATEBOARDSCORE__add_count(void*, s32, f32);
 Vec YS__ACTION_IDLE__Jump(Obj*, Vec*, u8);
 Vec func_0017c030b(Obj*, const Vec&, u8) asm("YS__ACTION_IDLE__Jump");
 void YS__OBJ__prepare_jump(Obj*, Vec);

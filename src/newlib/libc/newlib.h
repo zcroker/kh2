@@ -2,7 +2,7 @@
  * use, for the toolchain's EE build of libc.a (gcc 3.2-ee-040921: int and pointers 32-bit, long 64-bit). The
  * game links libc.a unchanged, so each original object is its own linked unit (one row each in linked_units.tsv),
  * built with ee-gcc 3.2 -O2 -G0 -fno-builtin. Callees outside these units are bound to their game addresses with
- * asm aliases (`asm("raise = func_002fed10");`), so the plain newlib names stay in the source.
+ * asm aliases (`asm("raise = raise");`), so the plain newlib names stay in the source.
  * Third-party code notice: newlib is not covered by this project's MIT License; see each file's notice. */
 #ifndef KH2_NEWLIB_H
 #define KH2_NEWLIB_H

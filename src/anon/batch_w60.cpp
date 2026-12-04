@@ -71,7 +71,7 @@ void pad_update_button_state(void*, u64);
 void YS__OBJ__prepare_hop(void*, void*, f32, f32);
 void YS__MOTION__start_2(void*, s32, f32, f32);
 s32 YS__BTLOBJ___OVR_is_star(void*);
-s32 func_00197e40(void);
+s32 YS__EVENT__IsScene(void);
 void* func_001a3a78(void);
 s32 ryj__PAX__start(void*, s32, s32, s32, s32, void*);  // scan_list_by_half
 s32 YS__OBJ__is_exist(void*);
@@ -220,7 +220,7 @@ static inline u8* nextNode2bc(u8* n) {
 }
 void SOUND__destroyVsbVoiceBank(s32 id);  // 0x002bc708: definition moved into src/anon/unit_002bb8b0.cpp
 
-void func_002c5418(u32 x);  // 0x002c5418: definition moved into src/anon/unit_002c53c8.cpp
+void dk__WM_EXIT__jumpGumiMenu(u32 x);  // 0x002c5418: definition moved into src/anon/unit_002c53c8.cpp
 
 void Ts__ACTION_DICE__party_jump(void* self, u8* o, u8 c);  // 002eabe8: moved to src/anon/unit_002eaa68.cpp
 

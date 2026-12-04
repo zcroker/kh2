@@ -10,7 +10,7 @@ typedef struct W327Item388 { f32 x, y, z, w; void* src; W327U h; s32 p18; u8 r, 
 typedef struct W327Src388 { s32 a; s32 id; u8 pad[0x1c]; W327UF x, y, z; u8 pad2[0x10]; u8 r, g, b; } W327Src388;
 typedef struct W327Mgr388 { s32 a, b; u32 n; s32 c, d; W327Item388* items; } W327Mgr388;
 
-s32 func_00206388(W327Mgr388* m, W327Src388* s) {
+s32 entry_megaplace_lamp(W327Mgr388* m, W327Src388* s) {
     u32 i;
     if (m->items == 0) return 0;
     for (i = 0; i < m->n; i++) {
@@ -33,20 +33,20 @@ typedef struct Buf470 { s32 n0, n1, n2; u8* p0; u8* p1; u8* p2; } Buf470;
 extern u8* D_01d9e6e4_470 asm("D_01d9e6e4");
 u8* pppAlloc(u8*, s32);
 void func_002fde18(u8*, s32, s32);
-void func_002233f0(char*, char*, s32);
+void ppp_assert_fail(char*, char*, s32);
 void func_00206470(u8* base, u8* d, u8* c)
 {
     Buf470* s = (Buf470*)(base + (*(s32**)(c + 12))[0] + 160);
     if (s->p0 == 0 && s->n0 != 0) {
-        if ((s->p0 = pppAlloc(D_01d9e6e4_470, s->n0 << 5)) == 0) func_002233f0("NULL != pVal->pvShape", "ryjProg/pppRyjMegaPlace.c", 184);
+        if ((s->p0 = pppAlloc(D_01d9e6e4_470, s->n0 << 5)) == 0) ppp_assert_fail("NULL != pVal->pvShape", "ryjProg/pppRyjMegaPlace.c", 184);
         func_002fde18(s->p0, 0, s->n0 << 5);
     }
     if (s->p1 == 0 && s->n1 != 0) {
-        if ((s->p1 = pppAlloc(D_01d9e6e4_470, s->n1 << 5)) == 0) func_002233f0("NULL != pVal->pvModel", "ryjProg/pppRyjMegaPlace.c", 190);
+        if ((s->p1 = pppAlloc(D_01d9e6e4_470, s->n1 << 5)) == 0) ppp_assert_fail("NULL != pVal->pvModel", "ryjProg/pppRyjMegaPlace.c", 190);
         func_002fde18(s->p1, 0, s->n1 << 5);
     }
     if (s->p2 == 0 && s->n2 != 0) {
-        if ((s->p2 = pppAlloc(D_01d9e6e4_470, s->n2 * 48)) == 0) func_002233f0("NULL != pVal->pvLamp", "ryjProg/pppRyjMegaPlace.c", 196);
+        if ((s->p2 = pppAlloc(D_01d9e6e4_470, s->n2 * 48)) == 0) ppp_assert_fail("NULL != pVal->pvLamp", "ryjProg/pppRyjMegaPlace.c", 196);
         func_002fde18(s->p2, 0, s->n2 * 48);
     }
 }

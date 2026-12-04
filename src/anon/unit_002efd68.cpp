@@ -45,7 +45,7 @@ f32 fabsf(f32);
 s32 func_002eff58(W1634MotObj*);
 void YS__OBJ__get_dir(W1634Vec*, W1634MotObj*);
 f32 func_002f8aa0(f32);
-f32 func_002efe18(O2efe18*, s32, f32);
+f32 kn__calc_motion_start_offset(O2efe18*, s32, f32);
 void YS__MOTION__start_2(void*, s32, f32, f32);
 f32 YS__MOTION__get_length(M2efe18*, s32);
 f32 YS__MOTION__get_loop_top(M2efe18*, s32);
@@ -129,7 +129,7 @@ void ctl_2efd68(void* self, W1634MotObj* obj) {
 
 extern "C" {
 
-f32 func_002efe18(O2efe18* o, s32 id, f32 dt) {
+f32 kn__calc_motion_start_offset(O2efe18* o, s32 id, f32 dt) {
     M2efe18* m = &o->mot;
     f32 t = m->time + D_00349e10 + dt;
     f32 s0 = YS__MOTION__get_length(m, -1);
@@ -203,14 +203,14 @@ void func_002eff90(void* self, W1634MotObj* obj) {
                 if (func_002eff58(obj)) {
                     if (tbl[1] >= 0) {
                         next = tbl[1];
-                        blend = func_002efe18((O2efe18*)obj, next, 16.0f);
+                        blend = kn__calc_motion_start_offset((O2efe18*)obj, next, 16.0f);
                     } else {
                         next = tbl[0];
                     }
                 } else {
                     if (tbl[0] >= 0) {
                         next = tbl[0];
-                        blend = func_002efe18((O2efe18*)obj, next, 16.0f);
+                        blend = kn__calc_motion_start_offset((O2efe18*)obj, next, 16.0f);
                     } else {
                         next = tbl[1];
                     }

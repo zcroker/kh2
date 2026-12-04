@@ -661,19 +661,19 @@ void ryj__EFFECT__set_color(void* fx, u8* rgba)
 
 // ---- 001dcc00 from src/anon/tiny_wrappers_more.cpp
 namespace n001dcc00 {
-u32 func_001e34e0(u32, u32, u32, u32) asm("_Z13func_001e34e0jjjj");
+u32 pppSetDrawFirst(u32, u32, u32, u32) asm("_Z15pppSetDrawFirstjjjj");
 u32 func_001dcc00(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001dcc00jjjj");
 u32 func_001dcc00(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001e34e0(((u32)(*(u32*)((u32)(a0) + 28u))), a1, a2, a3);
+    return pppSetDrawFirst(((u32)(*(u32*)((u32)(a0) + 28u))), a1, a2, a3);
 }
 }  // namespace n001dcc00
 
 // ---- 001dcc18 from src/anon/tiny_wrappers_more.cpp
 namespace n001dcc18 {
-u32 func_001e3538(u32, u32, u32, u32) asm("_Z13func_001e3538jjjj");
+u32 pppSetDrawLast(u32, u32, u32, u32) asm("_Z14pppSetDrawLastjjjj");
 u32 ryj__EFFECT__set_draw_first(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27ryj__EFFECT__set_draw_firstjjjj");
 u32 ryj__EFFECT__set_draw_first(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001e3538(((u32)(*(u32*)((u32)(a0) + 28u))), a1, a2, a3);
+    return pppSetDrawLast(((u32)(*(u32*)((u32)(a0) + 28u))), a1, a2, a3);
 }
 }  // namespace n001dcc18
 

@@ -51,12 +51,12 @@ u8 YS__OBJ__can_decide(u8*, u32);
 u8 func_001ab598(u32, void*, u32, u32, u32, u32);
 u32 func_001a3a78(void*);
 void ryj__PAX__start(u32, u32, u32, u32, u32, void*);  // scan_list_by_half
-u8 func_002fd248(u32, void*, u32, u32, void*);
+u8 bsearch(u32, void*, u32, u32, void*);
 u32 func_001bb4a0(void);
 void func_001a4e30(void*);
 u8* func_001bbcb0(void);
-void* func_001e3650(void);  // ptr_add4
-void* func_001e3660(void*, u32);
+void* ppp_counted_list_items(void);  // ptr_add4
+void* ppp_counted_list_skip(void*, u32);
 void* func_001e4248(void*);
 void* func_001e4e18(void*);
 void func_001e4320(void*);
@@ -193,7 +193,7 @@ void Tz__MenuFile__dtor_delete(void* p);  // 00290870: moved to src/anon/unit_00
 
 void func_0029e258(s32 i);  // 0x0029e258: definition moved into src/anon/unit_0029d008.cpp
 
-u8 func_002c22b8(u32 a);  // 0x002c22b8: definition moved into src/anon/unit_002c2228.cpp
+u8 worldmap__Key__get(u32 a);  // 0x002c22b8: definition moved into src/anon/unit_002c2228.cpp
 
 u8 func_002d47e8(u8* p);  // 0x002d47e8: definition moved into src/anon/unit_002d4548.cpp
 

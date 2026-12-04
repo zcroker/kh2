@@ -8,11 +8,7 @@
  * and binary forms, with or without modification, are permitted under the BSD license (see COPYING.NEWLIB). */
 #include "local.h"
 #include <stdarg.h>
-asm("localeconv = func_003037e8");
-asm("_mbtowc_r = func_00303958");
 asm("__mb_cur_max = D_003660b4");
-asm("isinf = func_00304d68");
-asm("isnan = func_00304db0");
 /* The soft-float double routines live in the game itself (libgcc's fp-bit copies). */
 asm("dpsub = __subdf3");
 

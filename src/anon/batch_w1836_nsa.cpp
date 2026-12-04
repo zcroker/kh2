@@ -7,7 +7,7 @@ struct W1836EbArg2 { u8 pad[12]; W1836EbOff* off; };
 struct W1836EbArg1 { s32 pad0; s32 idx; s32 ofs; u8 reset; u8 cnt; };
 struct W1836V3c { f32 x, y, z; };
 extern "C" {
-void func_001e7da8(void);
+void pppSetMatrix(void);
 void sceVu0MulMatrix(void*, void*, void*);
 void sceVu0OuterProduct(void*, void*, void*);
 void sceVu0Normalize(void*, void*);

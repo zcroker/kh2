@@ -249,8 +249,8 @@ W1830QW YS__ACTION_GLIDE__calc_movement(void* a1, W1830Obj2* o) {
 // ---- 001c3f48 from src/anon/tiny.cpp
 namespace n001c3f48 {
 extern u32 D_01d49568 asm("D_01d49568");
-void func_001c3f48(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c3f48jjjj");
-void func_001c3f48(u32 a0, u32 a1, u32 a2, u32 a3) {
+void progress_table_set_wlds(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23progress_table_set_wldsjjjj");
+void progress_table_set_wlds(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_01d49568 = (u32)a0;
 }
 }  // namespace n001c3f48

@@ -205,9 +205,9 @@ void Tz__CmTutorial__Init(void)
 namespace n002830b8 {
 void func_00239870(u8*) asm("func_00239870");
 void func_00106420(void*) asm("func_00106420");
-void func_0031abd8(u8*) asm("func_0031abd8");
+void dk__Sprite__dtor(u8*) asm("dk__Sprite__dtor");
 void func_0031acc0(u8*) asm("func_0031acc0");
-void func_0031a840(u8*) asm("func_0031a840");
+void dk__Obj2D__dtor_base(u8*) asm("dk__Obj2D__dtor_base");
 void func_002361d0(u8*) asm("func_002361d0");
 extern u8 D_00347e60[] asm("D_00347e60");
 extern u8* D_0035f2b0 asm("D_0035f2b0");
@@ -228,12 +228,12 @@ void func_002830b8(void) {
     u8* s = D_0035f2b8;
     u8* sub = s + 416;
     if (s) {
-        func_0031abd8(s + 1696);
-        func_0031abd8(s + 1288);
+        dk__Sprite__dtor(s + 1696);
+        dk__Sprite__dtor(s + 1288);
         func_0031acc0(s + 852);
         *(u32*)sub = (u32)D_00347e60;
         func_00239870(s + 440);
-        func_0031a840(sub);
+        dk__Obj2D__dtor_base(sub);
         func_002361d0(s);
         func_00106420(s);
         D_0035f2b8 = 0;

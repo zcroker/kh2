@@ -198,16 +198,16 @@ s32 SOUND__bgmPlay(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);  // 0x002ba220: de
 // 002bf978: run the handler for every flagged object
 u8* func_002be908(void*);
 void worldmap__Symbol__appearEpisode(void*);
-void func_002bf978(void);  // 0x002bf978: definition moved into src/anon/unit_002bebd0.cpp
+void worldmap__Symbol__appearEpisodeAll(void);  // 0x002bf978: definition moved into src/anon/unit_002bebd0.cpp
 
 // 002c1860
 void worldmap__Warp__exec(void*);
 static inline bool positive(f32 x) { return 0.0f < x; }
-void func_002c1860(u32, u8* obj);  // 0x002c1860: definition moved into src/anon/unit_002c10e0.cpp
+void worldmap__ActionWarp__control(u32, u8* obj);  // 0x002c1860: definition moved into src/anon/unit_002c10e0.cpp
 
 // 002d6d10
 extern void* D_00361f60;
-void func_002d2740(void*, void*, u32, f32, f32);
+void Ti__MGOarashi__obj_calc_inertia(void*, void*, u32, f32, f32);
 void* Ti__ACTION_PO_OARASHI_TORNADO_S__calc_movement(void* ret, u32, u32 a2);  // 0x002d6d10: definition moved into src/anon/unit_002d62d0.cpp
 
 // 002dd448: add score (10/5/1 per rank) to the mission counter

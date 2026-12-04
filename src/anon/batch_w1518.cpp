@@ -1,7 +1,7 @@
 #include "../common/types.h"
 
 extern "C" {
-u8* func_001bfd60(u8*, s32);
+u8* YS__PARTS_COLOR__get_work(u8*, s32);
 void YS__FADE__start(u8*, f32, f32, f32);
 
 struct Col1945 { u8 r, g, b, a; };

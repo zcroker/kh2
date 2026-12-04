@@ -141,7 +141,7 @@ void func_00242110(u32 a0) {
     func_002efb60(s17);
     Tz__McSys__randomize_tail(a0);
     if (s18 != 0) {
-        func_002efa88(s17);
+        SysDataKH2__SetGameClear(s17);
     }
 }
 }  // namespace n00242110
@@ -177,25 +177,25 @@ u32 func_002421a0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002421c0 (was src/anon/batch_w17.cpp)
 namespace n002421c0 {
 void Tz__McSys__randomize_buffer(void*) asm("Tz__McSys__randomize_buffer");
-void func_002ef938(u32) asm("func_002ef938");
+void SysDataKH2__Init(u32) asm("SysDataKH2__Init");
 /*TARGET 002421c0*/
 void func_002421c0(u8* p) asm("func_002421c0");
 void func_002421c0(u8* p) {
     u32 s = *(u32*)(p + 4);
     Tz__McSys__randomize_buffer(p);
-    func_002ef938(s);
+    SysDataKH2__Init(s);
 }
 }  // namespace n002421c0
 
 // 002421e8 (was src/anon/batch_w65.cpp)
 namespace n002421e8 {
-u32 func_002efa40(u32) asm("func_002efa40");
+u32 SysDataKH2__isGameClear(u32) asm("SysDataKH2__isGameClear");
 extern volatile u32 D_0035ecb8 asm("D_0035ecb8");
 /*TARGET 002421e8*/
 s32 Tz__McSys__isGameClearKH2(u8* p) asm("Tz__McSys__isGameClearKH2");
 s32 Tz__McSys__isGameClearKH2(u8* p) {
     s32 r = 0;
-    if (func_002efa40(*(u32*)(p + 4)) || (u8)(D_0035ecb8 & 1)) r = 1;
+    if (SysDataKH2__isGameClear(*(u32*)(p + 4)) || (u8)(D_0035ecb8 & 1)) r = 1;
     return r;
 }
 }  // namespace n002421e8

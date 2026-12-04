@@ -36,11 +36,11 @@ void* YS__DATABUFF__ReadBar(void*) asm("YS__DATABUFF__ReadBar");
 Res* bar_find_nth(void*, s32, s32) asm("bar_find_nth");  // entry_array_find_nth
 Res* bar_find_named(void*, s32, s32, s32) asm("bar_find_named");  // find_entry16_by_half_word
 void func_00196608(u32) asm("func_00196608");
-void func_001b87a0(u32) asm("func_001b87a0");
-void func_001c3660(u32) asm("func_001c3660");
-void func_001c3f48(u32) asm("func_001c3f48");
+void progress_table_set_wldf(u32) asm("progress_table_set_wldf");
+void progress_table_set_epsd(u32) asm("progress_table_set_epsd");
+void progress_table_set_wlds(u32) asm("progress_table_set_wlds");
 void func_001c8e80(u32) asm("func_001c8e80");
-void func_001d58e0(u32) asm("func_001d58e0");
+void progress_table_set_link(u32) asm("progress_table_set_link");
 void func_002c22a8(u32) asm("func_002c22a8");
 
 static inline u32 TAG(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
@@ -56,11 +56,11 @@ void YS__PROGRESS__Read(void)
         else D_0034ec70[i] = r->data;
     }
     func_00196608(bar_find_named(h, 2, TAG(D_0036c600), 0)->data);
-    func_001b87a0(bar_find_named(h, 2, TAG(D_0036c608), 0)->data);
-    func_001c3660(bar_find_named(h, 2, TAG(D_0036c610), 0)->data);
-    func_001c3f48(bar_find_named(h, 2, TAG(D_0036c618), 0)->data);
+    progress_table_set_wldf(bar_find_named(h, 2, TAG(D_0036c608), 0)->data);
+    progress_table_set_epsd(bar_find_named(h, 2, TAG(D_0036c610), 0)->data);
+    progress_table_set_wlds(bar_find_named(h, 2, TAG(D_0036c618), 0)->data);
     func_001c8e80(bar_find_nth(h, 44, 0)->data);
-    func_001d58e0(bar_find_named(h, 2, TAG(D_0036c620), 0)->data);
+    progress_table_set_link(bar_find_named(h, 2, TAG(D_0036c620), 0)->data);
     func_002c22a8(bar_find_named(h, 2, TAG(D_0036c628), 0)->data);
 }
 }  // namespace g0

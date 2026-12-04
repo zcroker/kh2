@@ -6,7 +6,7 @@ union U1885 { G1885* p; f32 f; };
 extern U1885 D_01d9e6e8;
 extern M1885 D_00354bd0;
 extern f32 D_00354bc0[3];
-void func_0021ed18(M1885*, void*);
+void ppp_rot_matrix_zxy(M1885*, void*);
 void sceVu0InversMatrix(M1885*, M1885*);
 void sceVu0MulMatrix(M1885*, M1885*, void*);
 

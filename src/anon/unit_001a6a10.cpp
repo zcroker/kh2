@@ -43,7 +43,7 @@ extern void* D_00350910[] asm("D_00350910");
 
 void* f_alloc(u32) asm("func_001050d8");
 void f_free(u32) asm("func_00105110");
-void f_memclr(void*, u32) asm("func_002fd310");
+void f_memclr(void*, u32) asm("bzero");
 void f_btlobj_ctor(u8*, u32, u32, u32) asm("func_001b3b70");
 void* f_get_serial(void*) asm("_ZN2YS3OBJ10get_serialEv");
 void f_history_set(void*, void*) asm("YS__HISTORY__set");

@@ -24,7 +24,7 @@ s32 get_cie_encoding(u8*);  // get_cie_encoding
 u8* fde_read_encoded_value_with_base(u8, u32, void*, u32*);  // read_encoded_value_with_base
 W1657Fde* linear_search_fdes(W1657Obj*, W1657Fde*, void*);  // linear_search_fdes
 void init_object(W1657Obj*);  // init_object
-__attribute__((noreturn)) void func_002fd160(void);  // abort
+__attribute__((noreturn)) void abort(void);  // abort
 
 #define SWAP(x, y) do { W1657Fde* tmp = x; x = y; y = tmp; } while (0)
 // frame_heapsort: heap-sort an FDE vector with the given compare function.
@@ -126,13 +126,13 @@ static inline __attribute__((always_inline)) void fde_merge(W1657Obj* ob, W1657F
 static inline __attribute__((always_inline)) void end_fde_sort(W1657Obj* ob, W1657Accu* accu, u32 count)
 {
     W1657FdeCmp fde_compare;
-    if (accu->linear && accu->linear->count != count) func_002fd160();  // abort
+    if (accu->linear && accu->linear->count != count) abort();  // abort
     if ((int)ob->s.b.mixed_encoding) fde_compare = fde_mixed_encoding_compare;
     else if ((int)ob->s.b.encoding == 0) fde_compare = func_00100a78;
     else fde_compare = fde_single_encoding_compare;
     if (accu->erratic) {
         fde_split(ob, fde_compare, accu->linear, accu->erratic);  // fde_split
-        if (accu->linear->count + accu->erratic->count != count) func_002fd160();  // abort
+        if (accu->linear->count + accu->erratic->count != count) abort();  // abort
         frame_heapsort(ob, fde_compare, accu->erratic);  // frame_heapsort
         fde_merge(ob, fde_compare, accu->linear, accu->erratic);
         func_002fd408(accu->erratic);  // free

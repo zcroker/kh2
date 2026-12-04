@@ -67,7 +67,7 @@ extern u8 D_00347e60[];
 extern u8 D_00347d90[];
 extern u8* D_00347d5c;
 extern u8* D_00347d60;
-u8** func_001a84b0(void);
+u8** YS__TREASURE__GetInfo(void);
 void YS__ITEMPIC__ReadImage(u8*);
 void func_002361a0(u8*);
 u32 func_0013a7d0(s32);
@@ -340,7 +340,7 @@ union U200e { G200e* p; f32 f; };
 extern U200e D_01d9e6e8;
 extern M200e D_00354bd0;
 extern f32 D_00354bc0[3];
-void func_0021eb50(M200e*, void*);
+void ppp_rot_matrix_xzy(M200e*, void*);
 void sceVu0InversMatrix(M200e*, M200e*);  // convert_vectors_to_scalar
 void sceVu0MulMatrix(M200e*, M200e*, void*);
 
@@ -605,7 +605,7 @@ struct P2dfb {
 };
 extern u32 D_00361f60;
 f32 func_002dd250(u32, s32);
-void func_002deb18(P2dfb*, u8*);
+void Ti__ACTION_PO_JUMP__start(P2dfb*, u8*);
 V2dfb* func_0016c028_2dfba8(u8*) asm("YS__OBJ__get_pos");
 f32* func_002dc7c8(u32);
 

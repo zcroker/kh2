@@ -243,7 +243,7 @@ void MissionFailed(void) asm("_ZN2YS7MISSION6FailedEv");
 s32 Select_isCreated(u8*) asm("_ZN2Tz6Select9isCreatedEz");
 s32 wtarget_002e3418(u32, u32, u32, u32) asm("_Z16wtarget_002e3418jjjj");
 void TutorialWidgetCtor(u8*, s32) asm("_ZN4menu14TutorialWidgetC1Ei");
-const char* wtarget_00303728(u32, u32, u32, u32) asm("_Z16wtarget_00303728jjjj");
+const char* _setlocale_r(u32, u32, u32, u32) asm("_Z12_setlocale_rjjjj");
 
 u32 YS__MOTION__is_in_loop(u8* p) {
     u32 r = 0;
@@ -473,7 +473,7 @@ u32 kn__Vif1PacketBuffer__addRefPacket_2(u32, u32, u32, u32, u32) asm("_Z36kn__V
 u32 wtarget_00180828(u32, u32, u32, u32) asm("_Z16wtarget_00180828jjjj");
 u32 wtarget_001d9980(u32, u32, u32, u32) asm("_Z16wtarget_001d9980jjjj");
 void wtarget_002cb188(u32, u32, u32, u32) asm("_Z16wtarget_002cb188jjjj");
-void wtarget_002e1878(u32, u32, u32, u32) asm("_Z16wtarget_002e1878jjjj");
+void Ti__MG_ALEscape__exec(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 typedef s32 (*VFnI)(void*);
 typedef void (*VFn)(void*);
 typedef void (*VFn1)(void*, u32);

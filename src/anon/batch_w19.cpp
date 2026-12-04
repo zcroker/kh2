@@ -28,7 +28,7 @@ u8 func_00239d10(void*);
 s32 func_001bb4a0(void);
 void* func_001bbcb0(void);
 void* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
-void func_001980d0(void*, u32, s32, u32);
+void YS__STDOBJ__STDOBJ_base(void*, u32, s32, u32);
 void KeLnsClm_Init(void*);
 void Tz__MCard__MakeFname(void);
 void YI__MCARD__EntryInfoRoot(s32, u32, s32, u32, s32);
@@ -133,7 +133,7 @@ struct Flags1bc { u16 a : 14; u16 b : 1; u16 c : 1; };
 
 void YS__MISSION_SCORE__open(u32* p, u32 a, u32 b, u32 c);  // 0x001d4dc0: definition moved into src/anon/unit_001d3c08.cpp
 
-void func_001d5030(u32 a);  // 0x001d5030: definition moved into src/anon/unit_001d4f40.cpp
+void sys_table_set_vbrt(u32 a);  // 0x001d5030: definition moved into src/anon/unit_001d4f40.cpp
 
 void YS__JIGSAWPIECE__JIGSAWPIECE(u8* p, u32 a, u32 b);  // 0x001d9ef0: definition moved into src/anon/unit_001d9d00.cpp
 
@@ -153,9 +153,9 @@ s32 Tz__JmAnsem__isEnableAnsemReport(void);  // 0x002a0360: definition moved int
 
 u8* func_002a6368(s32 i);  // 0x002a6368: definition moved into src/anon/unit_002a5a90.cpp
 
-u32 func_002b4fb8(void);  // 0x002b4fb8: definition moved into src/anon/unit_002b3ac8.cpp
+u32 Tz__CmSLBase__isExistWarningWin(void);  // 0x002b4fb8: definition moved into src/anon/unit_002b3ac8.cpp
 
-void func_002d2a58(void** p);  // 0x002d2a58: definition moved into src/anon/unit_002d2498.cpp
+void Ti__MGOarashi__dtor_delete(void** p);  // 0x002d2a58: definition moved into src/anon/unit_002d2498.cpp
 
 u32 Ti__MGOarashiPo__MGOarashiPo(u8* p);  // 0x002d5dd0: definition moved into src/anon/unit_002d4548.cpp
 
@@ -166,9 +166,9 @@ u32 Ti__MGOarashiPo__MGOarashiPo(u8* p);  // 0x002d5dd0: definition moved into s
 
 // 002f09d8: moved to src/naka/libkn/trapfunctions.cpp
 
-void func_0031e630(void** p);  // 0x0031e630: definition moved into src/anon/unit_0031e268.cpp
+void YI__WIN_SEQ__dtor_delete(void** p);  // 0x0031e630: definition moved into src/anon/unit_0031e268.cpp
 
-void func_00320768(u8* p);  // 0x00320768: definition moved into src/anon/unit_00320528.cpp
+void YS__FIELD_COMMAND__dtor_delete(u8* p);  // 0x00320768: definition moved into src/anon/unit_00320528.cpp
 
 u32 func_00322ba8(u8* p);  // 0x00322ba8: definition moved into src/anon/unit_00321728.cpp
 

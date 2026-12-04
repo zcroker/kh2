@@ -4,7 +4,7 @@
 struct BD_VALUE;
 
 extern "C" {
-void func_002fee78(char*, const char*, ...);  // sprintf
+void sprintf(char*, const char*, ...);  // sprintf
 void func_002ff3fc(char*);
 }
 
@@ -34,7 +34,7 @@ extern u32 D_0033caf4;
 u8* D_0035e2e8;
 
 char* func_0022b7f0(void) {
-    func_002fee78(D_01dad938, "file/%s/mg_lm_mu.2ld", D_0033caf4);
+    sprintf(D_01dad938, "file/%s/mg_lm_mu.2ld", D_0033caf4);
     func_002ff3fc(D_01dad938);
     return D_01dad938;
 }

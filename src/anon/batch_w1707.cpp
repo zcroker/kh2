@@ -5,7 +5,7 @@ extern u8 D_0035f0b2;
 extern s32 D_0035f674;
 s32 func_00240ba0(void);
 s32 func_00287cd0(void);
-s32 func_002b4fb8(void);
+s32 Tz__CmSLBase__isExistWarningWin(void);
 s32 func_00287c10(void);
 s32 YI__MCARD__Sync(s32);
 s32 func_00233e60(void);
@@ -54,7 +54,7 @@ void func_00242618(s32, s32);
 void func_002b4ee0(void);
 void func_00287c00(s32);
 void Tz__CmSLBase__SetupWarningConfirm(s32);
-void func_002b5108(s32, s32);
+void Tz__CmSLBase__SetWarningMess(s32, s32);
 void func_00287bd0(s32, s32);
 
 void Tz__CmSave__CtrlDataSave(void);  // 0x0025bd98: definition moved into src/anon/unit_002588e8.cpp

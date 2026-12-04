@@ -144,12 +144,12 @@ void func_0015b4c0(void* p) {
 
 // ---- 0x0015b4f8 (src/anon/batch_w63.cpp)
 namespace n0015b4f8 {
-void func_002fee78(char*, const char*, ...) asm("func_002fee78");
+void sprintf(char*, const char*, ...) asm("sprintf");
 extern char D_0036b3c0[] asm("D_0036b3c0");
 s32 dk__Exp__getSeqNumber(s32* tbl, s32 v, s32* out) asm("dk__Exp__getSeqNumber");
 s32 dk__Exp__getSeqNumber(s32* tbl, s32 v, s32* out) {
     char buf[16];
-    func_002fee78(buf, D_0036b3c0, v);
+    sprintf(buf, D_0036b3c0, v);
     s32 n = 0;
     for (s32 i = 0; i < 16; i++) {
         if (!buf[i]) break;

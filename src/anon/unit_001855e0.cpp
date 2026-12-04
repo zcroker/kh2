@@ -127,14 +127,14 @@ namespace r4 {
 extern u8* D_01c6088c asm("D_01c6088c");
 extern char D_01c60890[] asm("D_01c60890");
 extern char D_0036c8f0[] asm("D_0036c8f0");
-void _Z16wtarget_002fee78jjjj(char*, const char*, ...) asm("_Z16wtarget_002fee78jjjj");
+void _Z7sprintfjjjj(char*, const char*, ...) asm("_Z7sprintfjjjj");
 
 char* YS__WEAPON_MSET__GetFilename(s32 i, s32 j, char* buf) {
     u8* row = D_01c6088c + i * 64;
     char* s = (char*)(j * 32 + (u32)row);
     if (!*s) return 0;
     if (!buf) buf = D_01c60890;
-    _Z16wtarget_002fee78jjjj(buf, D_0036c8f0, s);
+    _Z7sprintfjjjj(buf, D_0036c8f0, s);
     return buf;
 }
 }  // namespace r4

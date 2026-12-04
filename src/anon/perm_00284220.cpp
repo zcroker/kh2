@@ -36,7 +36,7 @@ void func_00285460(void);
 void Tz__Ending__SoundBufferFree(void);
 void func_0031acc0(void *);
 void func_00239870(void *);
-void func_0031a840(void *);
+void dk__Obj2D__dtor_base(void *);
 void func_00106420(void *);
 void func_00288b00(s32);
 void Tz__Select__Free(s32);

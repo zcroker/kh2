@@ -174,8 +174,8 @@ void func_00192c90(s32, u8*) asm("func_00192c90");
 void Tz__MenuUtil__MakeQuestionStr(u16, u8*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 u8* func_002891b8(s32, s32) asm("func_002891b8");
 s32 func_00192b30(s32) asm("func_00192b30");
-s32 func_002aaa38(s32) asm("func_002aaa38");
-s32 func_002aaab8(s32) asm("func_002aaab8");
+s32 Tz__JmNewInfo__isBattleNew(s32) asm("Tz__JmNewInfo__isBattleNew");
+s32 Tz__JmNewInfo__isBattleHist(s32) asm("Tz__JmNewInfo__isBattleHist");
 extern s32 D_0035f200 asm("D_0035f200");
 extern s32 D_0035f214 asm("D_0035f214");
 extern u8* D_0035f5ec asm("D_0035f5ec");
@@ -213,8 +213,8 @@ void Tz__JmBattle__UpdateTopList(void) {
         *(u8**)(func_002891b8(D_0035f200, k) + 0x198) = w + k * 64 + 0x110a0;
         s32 len = func_00192b30(YS__MESSAGE__Sprintf(((W2408Name*)(D_0035f5ec + 0x1f))[k].c, &D_00374ba8, v));
         func_00192c90(func_00192048(19206), &((W2408Name*)(D_0035f5ec + 0x1f))[k].c[len]);
-        if (ok && func_002aaa38(((s8*)D_0035f5ec)[i + 6])) {
-            v = func_002aaab8(((s8*)D_0035f5ec)[i + 6]) ? D_00374bdc : D_00374bd8;
+        if (ok && Tz__JmNewInfo__isBattleNew(((s8*)D_0035f5ec)[i + 6])) {
+            v = Tz__JmNewInfo__isBattleHist(((s8*)D_0035f5ec)[i + 6]) ? D_00374bdc : D_00374bd8;
             func_00138c10(w + k * 408 + 0xa998, v);
         }
         k++;
@@ -449,7 +449,7 @@ s32 func_0028b040(s32) asm("func_0028b040");
 s32 func_00276638(s32) asm("func_00276638");
 s32 func_002a6368(s32) asm("func_002a6368");
 s32 func_002944d0(s32) asm("func_002944d0");
-void func_002aab90(s32) asm("func_002aab90");
+void Tz__JmNewInfo__SetBattleFlg(s32) asm("Tz__JmNewInfo__SetBattleFlg");
 s32 func_002891e8(s32) asm("func_002891e8");
 s32 func_00139d78(Ent *) asm("func_00139d78");
 void func_00138c10(Ent *, s32) asm("func_00138c10");
@@ -466,7 +466,7 @@ void Tz__JmBattle__UpdateNewMark(void)
   if (func_002944d0(func_002a6368(D_0035f5ec->items[idx]))) {
     s32 k = D_0035f5ec->items[idx];
     u32* q = &a->bits[(u32)k >> 5]; if (!(*q & (1 << (k & 31)))) {
-      func_002aab90(k);
+      Tz__JmNewInfo__SetBattleFlg(k);
       if (c == 37) {
         s32 sz = 408;
         s32 i = func_002891e8(D_0035f200);
@@ -806,8 +806,8 @@ u8* func_002766d0(void) asm("func_002766d0");
 s32 Tz__JmSynthe__isEnableRecipe(void) asm("Tz__JmSynthe__isEnableRecipe");
 s32 Tz__JmSynthe__isEnableMaterial(void) asm("Tz__JmSynthe__isEnableMaterial");
 s32 func_00276c18(void) asm("func_00276c18");
-void func_002abdc8(void) asm("func_002abdc8");
-s32 func_002adf60(s32) asm("func_002adf60");
+void Tz__JmNewInfo__SetSynthesisFlg(void) asm("Tz__JmNewInfo__SetSynthesisFlg");
+s32 Tz__JmComplete__isSynthesisComp(s32) asm("Tz__JmComplete__isSynthesisComp");
 s32 Tz__JmNewInfo__isSynthesisNew(s32) asm("Tz__JmNewInfo__isSynthesisNew");
 void func_0028d980(u8*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 s32 func_0023aa78(u8*) asm("func_0023aa78");
@@ -865,7 +865,7 @@ void Tz__JmSynthe__CreateList(void)
     for (; i < 59; i++)
         if (bp[(u32)i >> 5] & (1 << (i & 31))) c3++;
     i = 0;
-    func_002abdc8();
+    Tz__JmNewInfo__SetSynthesisFlg();
     row = 0;
     n = D_0035f3d4;
     do {
@@ -873,7 +873,7 @@ void Tz__JmSynthe__CreateList(void)
         else en = b;
         if (en || full) {
             o = Tb() + row * 872;
-            s32 col = func_002adf60(i) ? D_00374bf4 : D_00374bf0;
+            s32 col = Tz__JmComplete__isSynthesisComp(i) ? D_00374bf4 : D_00374bf0;
             u8* q = o + 24;
             func_0028d980(o, n, D_0035f14c, D_0035f148, D_0035f210, col, -1, -1, 0);
             cr = func_0023aa78(q);

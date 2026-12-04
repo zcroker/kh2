@@ -9,7 +9,7 @@ void YS__FILE__ReadBack(void*, u32, void (*)(void*, s32, void*), void*);
 void func_001ae4c0(s32, u32, void*);
 void func_001ae590(Info1ad*, s32);
 void sceCdCallback(void (*)());
-void func_002fee78(char*, const char*, s32);
+void sprintf(char*, const char*, s32);
 extern s32 D_00350c8c;
 extern s32 D_00350c90;
 extern s32 D_00350c94;

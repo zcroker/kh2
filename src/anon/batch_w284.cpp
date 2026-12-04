@@ -29,7 +29,7 @@ void func_00239870(u8*);
 void YI__LAYOUT__dtor(u8*);  // set_vtbl_36eae8_then_call
 void YI__IMAGE_FREEZE__dtor(u8*);  // set_vtbl_36eac8_then_call
 #define ARR(b, e) if (p + (b)) { E284* q = (E284*)(p + (e)); top##b: if ((E284*)(p + (b)) == q) goto out##b; q--; q->vt[3](q); goto top##b; } out##b:
-void func_002c9998(u8* p);  // 0x2c9998: moved to src/anon/unit_002c9998.cpp
+void dk__WM_GLANDING_INFO__dtor(u8* p);  // 0x2c9998: moved to src/anon/unit_002c9998.cpp
 
 
 void func_002c9b38(u8* p);  // 0x2c9b38: moved to src/anon/unit_002c9998.cpp

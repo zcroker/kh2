@@ -8,7 +8,7 @@
 /* Built with -fexceptions (Makefile rule for *_eh.cpp): libsupc++ itself was, and the catch(...)
  * landing pad (__cxa_begin_catch, then abort) only exists with exception support. */
 extern "C" {
-__attribute__((noreturn)) void func_002fd160(void) throw();   // abort
+__attribute__((noreturn)) void abort(void) throw();   // abort
 void* __cxa_begin_catch(void*) throw() asm("__cxa_begin_catch"); // the game's __cxa_begin_catch
 
 // libsupc++ eh_terminate.cc (gcc 3.2): __cxxabiv1::__terminate.

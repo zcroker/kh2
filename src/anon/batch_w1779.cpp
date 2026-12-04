@@ -22,5 +22,5 @@ static inline f32 w1779_vlen(const W1779Vec* v) {
         : "=f"(len) : "r"(v) : "$8", "memory");
     return len;
 }
-s32 func_002d8910(W1779A* a, W1779B* b);  // 0x002d8910: definition moved into src/anon/unit_002d6f70.cpp
+s32 Ti__MGHachimitsu__is_appear_mass_obj_ok(W1779A* a, W1779B* b);  // 0x002d8910: definition moved into src/anon/unit_002d6f70.cpp
 }

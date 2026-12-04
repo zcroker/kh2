@@ -30,8 +30,8 @@ void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 #define ARR(b, e) if (p + (b)) { E284* q = (E284*)(p + (e)); top##b: if ((E284*)(p + (b)) == q) goto out##b; q--; q->vt[3](q); goto top##b; } out##b:
 
-void func_002c9998(u8* p) asm("func_002c9998");
-void func_002c9998(u8* p) {
+void dk__WM_GLANDING_INFO__dtor(u8* p) asm("dk__WM_GLANDING_INFO__dtor");
+void dk__WM_GLANDING_INFO__dtor(u8* p) {
     *(void**)p = D_00361e10;
     u32 x = *(u32*)(p + 9604);
     func_00170950(x);

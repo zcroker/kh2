@@ -2,7 +2,7 @@
 // Flags: -G0 -g -fno-strict-aliasing. .rodata@00374c18: the two format strings.
 // Notes: (1) the format pointer is a local set before the v[] reads, so the %hi of the string lives 6 insns and
 // loop.c hoists it (rematerialised by reload in t6); (2) RowOff() does the same for %hi(D_0035f604) at the loop head;
-// (3) w reused for the func_002ab100 result at the tail (raises its global-alloc priority: o in s1, a in s2).
+// (3) w reused for the Tz__JmNewInfo__isMiniGameNew result at the tail (raises its global-alloc priority: o in s1, a in s2).
 #include "../common/types.h"
 extern "C" {
 struct LEnt { s16 a; s16 b; };
@@ -33,8 +33,8 @@ void dk__Clock__vCountToHMSMS(u32, s32*, s32*, s32*, s32*);
 s32 YS__MESSAGE__Sprintf(u8*, const void*, ...);
 s32 func_00105c30(void);
 s32 func_00192b30(s32);
-s32 func_002ab100(s32);
-s32 func_002ab180(s32);
+s32 Tz__JmNewInfo__isMiniGameNew(s32);
+s32 Tz__JmNewInfo__isMiniGameHist(s32);
 // Row offset in the 872-byte row table. The inline call keeps %hi(D_0035f604) live long enough
 // (loop.c counts the inline block notes) for loop.c to hoist it; reload then rematerialises it.
 static inline s32 RowOff(s32 i) { return i * 872; }
@@ -105,9 +105,9 @@ void Tz__JmMiniGame__UpdateList(void)
                 func_00192c90(func_00192048(it->h4), buf + w);
             }
         }
-        w = func_002ab100(D_0035f600->e[k].b);
+        w = Tz__JmNewInfo__isMiniGameNew(D_0035f600->e[k].b);
         if (w) {
-            if (func_002ab180(D_0035f600->e[k].b)) t = D_00374c30;
+            if (Tz__JmNewInfo__isMiniGameHist(D_0035f600->e[k].b)) t = D_00374c30;
             else t = D_00374c2c;
             func_00138c10(base + i * 408 + 0xa998, t);
         }

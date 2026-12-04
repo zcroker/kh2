@@ -62,7 +62,7 @@ void dk__GAUGE_ENEMY__damage(u8* p, s32 n);
 // ---- 0x1863a8 ----
 void func_001866f0(void*, s32, f32);
 void YS__BTLOBJ__exec_damage_small_tornado(void*, s32, f32);
-s32 func_0019c090(void*);  // obj_is_enabled
+s32 YS__OBJ__is_jump(void*);  // obj_is_enabled
 void YS__ACTION_FLYBLOW__Break(void*);
 void func_00186548(void*, s32, f32);
 static inline bool flags_2_and_40(u32 fl) {
@@ -249,8 +249,8 @@ extern u8 D_00350a56;
 void func_001c11a8(s32);
 void func_0014c9f0(s32);
 void func_00239870(void*);
-void func_0031e668(void*);
-void func_001ac5b8(void*);
+void YI__WIN_SEQ__dtor(void*);
+void YS__WINDOW__dtor_base(void*);
 struct NoTail { ~NoTail() {} };
 // 001ad638: moved to src/anon/unit_001abb28.cpp
 

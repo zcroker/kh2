@@ -6,7 +6,7 @@
 // elsewhere) are called out of line from the synthesized ctor and inlined in 0x105748.
 // 00105748: clears the whole block and builds it again (ctor work inlined), then sets it up.
 namespace n00105748 {
-void func_002fd310(void*, u32) asm("func_002fd310");
+void bzero(void*, u32) asm("bzero");
 void func_00319bd0(void*) asm("func_00319bd0");  // clear_18x64_entries
 void func_00188e08(void*) asm("func_00188e08");
 void func_00319870(void*) asm("func_00319870");  // init_18x4_entries
@@ -14,7 +14,7 @@ void func_00319930(void*) asm("func_00319930");
 void func_003199d0(void*) asm("func_003199d0");
 void func_00319a60(void*) asm("func_00319a60");  // clear_fixed_blocks
 void func_002e7768(void*) asm("func_002e7768");
-void func_001e0868(void*) asm("func_001e0868");
+void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*) asm("ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE");
 u32 func_00105870(void) asm("func_00105870");
 void YS__SAVERAM_BATTLE__new_game(void*) asm("YS__SAVERAM_BATTLE__new_game");
 void func_002be760(void*) asm("func_002be760");
@@ -27,7 +27,7 @@ struct Q { u32 w[4]; u8 b; };
 void SAVERAM__Init(u8* p) asm("SAVERAM__Init");
 void SAVERAM__Init(u8* p) {
     u8* a = p + 9456;
-    func_002fd310(p, 0x10fc0);
+    bzero(p, 0x10fc0);
     u8* d = p + 16796;
     u8* b = p + 16364;
     func_00319bd0(p + 12);
@@ -44,7 +44,7 @@ void SAVERAM__Init(u8* p) {
     func_00319a60(d + 2716);
     func_002e7768(p + 21920);
     u8* c = p + 0x100e0;
-    func_001e0868(c);
+    ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(c);
     *(u32*)(p + 0) = func_00105870();
     *(u32*)(p + 4) = 58;
     YS__SAVERAM_BATTLE__new_game(a);
@@ -122,7 +122,7 @@ void func_00319d58(void*) asm("func_00319d58");  // store_zero_byte
 void func_003199d0(void*) asm("func_003199d0");
 void func_00319a60(void*) asm("func_00319a60");
 void func_002e7768(void*) asm("func_002e7768");
-void func_001e0868(void*) asm("func_001e0868");
+void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*) asm("ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE");
 void func_002e77a0(void*) asm("_Z13func_002e77a0Pv");
 struct SaveBlock {
     u8 b[0x10fc0];
@@ -138,7 +138,7 @@ struct SaveBlock {
         func_003199d0(b + 18932);
         func_00319a60(b + 19512);
         func_002e7768(b + 21920);
-        func_001e0868(b + 0x100e0);
+        ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(b + 0x100e0);
     }
     ~SaveBlock()
     {

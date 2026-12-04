@@ -32,7 +32,7 @@ extern "C" {
 extern u32 D_0034d850[];
 void YS__SHEET__Free(void*);
 void YS__OBJCLSN__free(void*);  // to_105110
-void func_002cb708(void*);
+void Ti__Path__dtor_delete(void*);
 void func_00105110(void*);
 void func_001b3098(void*);
 void func_001a9350(void*);
@@ -79,7 +79,7 @@ extern char D_0036c7b8[];
 s32 func_001051a0(void*, const char*);
 void func_00170c00(void*);
 s32 func_00105140(const char*, s32);
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 s32 func_001688c8(const char*);
 void* YS__CACHE_BUFF__FixAlloc(s32);  // alloc_align128
 void YS__FILE__ReadBarBack(const char*, void*, s32, s32);
@@ -140,7 +140,7 @@ void YS__LIMIT__set_special_command(Obj1b5708* p, void* a);  // 0x001b5708: defi
 
 extern u8 D_01d49520[];
 extern u32 D_00351408[];
-void func_001980d0(void*, void*, s32, void*, f32);
+void YS__STDOBJ__STDOBJ_base(void*, void*, s32, void*, f32);
 void* func_001de168b(void*, void*, s32, s32, s32, s32) asm("ryj__PAX__start");
 void func_001dcc00(void*, void*);  // to_1e34e0_field28
 void* func_001050d8(u32);
@@ -200,7 +200,7 @@ void pppKeBornRnd3(u8* p, u8* e, u8* c);  // 0x001f6030: definition moved into s
 
 extern f32 D_00354bd0[3];
 extern f32 D_00354bc0[3];
-void func_0021ebe8(void*, s32*);
+void ppp_rot_matrix_yzx(void*, s32*);
 
 // Radians -> 16-bit angle units (32768 per pi).
 void pppRyjMatrixWorldYZXCon(u8* p, u8* c);  // 0x00201208: definition moved into src/anon/unit_00200578.cpp
@@ -356,10 +356,10 @@ Vec4 func_0017d0e8(f32);
 Vec4 func_002ea360(f32 lim, f32* cur, f32* tgt);  // 002ea360: moved to src/anon/unit_002ea2b8.cpp
 
 typedef s32 (*SigFn)(s32);
-s32 func_002feac0(void*);
-s32 func_002fedf0(void*);
-s32 func_002fed98(void*, s32, s32);
-s32 raise_r(u8*, u32, u32, u32) asm("_Z16wtarget_002febb0jjjj");
+s32 _init_signal_r(void*);
+s32 _getpid_r(void*);
+s32 _kill_r(void*, s32, s32);
+s32 raise_r(u8*, u32, u32, u32) asm("_Z8_raise_rjjjj");
 // newlib _raise_r(reent, sig): errno at +0, signal table at +468.
 s32 raise_r(u8* r, u32 sig, u32, u32);  // 0x002febb0: definition moved into src/newlib/libc/signal.c
 
@@ -377,11 +377,11 @@ extern RegPtr D_00347f80;
 void func_00239870(void*);
 void func_002361d0(void*);
 
-void func_0031c368(u8* p);  // 0x0031c368: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__TIMER__dtor_delete(u8* p);  // 0x0031c368: definition moved into src/anon/unit_0031b9e0.cpp
 
 extern u32 D_0034a848[];
 extern u32 D_00348608[];
-void func_0031cec0(void*);
+void dk__FACE__dtor(void*);
 
 void func_0031d0f8(u8* p);  // 0x0031d0f8: definition moved into src/anon/unit_0031b9e0.cpp
 
@@ -389,7 +389,7 @@ extern u32 D_00350ab0[];
 extern u32 D_00350bb0[];
 extern u32 D_0034e8a8[];
 void YI__SEQUENCE__dtor_base(void*);  // set_vtbl_36eb28_then_call
-void func_001ac5b8(void*);
+void YS__WINDOW__dtor_base(void*);
 
 // Deleting destructor.
 void func_0031fb90(u8* p);  // 0x0031fb90: definition moved into src/anon/unit_0031f2f8.cpp

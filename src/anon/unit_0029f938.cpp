@@ -184,8 +184,8 @@ s32 func_00192048(s32) asm("func_00192048");
 void func_00192c90(s32, E*) asm("func_00192c90");
 void Tz__MenuUtil__MakeQuestionStr(s32, E*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 u8* func_002891b8(s32, s32) asm("func_002891b8");
-s32 func_002aa2f8(s32) asm("func_002aa2f8");
-s32 func_002aa378(s32) asm("func_002aa378");
+s32 Tz__JmNewInfo__isAnsemNew(s32) asm("Tz__JmNewInfo__isAnsemNew");
+s32 Tz__JmNewInfo__isAnsemHist(s32) asm("Tz__JmNewInfo__isAnsemHist");
 extern s32 D_0035f200 asm("D_0035f200");
 extern s32 D_0035f214 asm("D_0035f214");
 extern L* D_0035f5d0 asm("D_0035f5d0");
@@ -219,8 +219,8 @@ void Tz__JmAnsem__UpdateTopList(void) {
             Tz__MenuUtil__MakeQuestionStr(id, &w->e[n], 64);
         }
         *(E**)(func_002891b8(D_0035f200, n) + 0x198) = &w->e[n]; n++;
-        if (f && func_002aa2f8(D_0035f5d0->id[i])) {
-            func_00138c10((u8*)w + 0xa998 + k * 0x198, func_002aa378(D_0035f5d0->id[i]) ? D_00374b20 : D_00374b1c);
+        if (f && Tz__JmNewInfo__isAnsemNew(D_0035f5d0->id[i])) {
+            func_00138c10((u8*)w + 0xa998 + k * 0x198, Tz__JmNewInfo__isAnsemHist(D_0035f5d0->id[i]) ? D_00374b20 : D_00374b1c);
         }
         k++;
     }
@@ -445,7 +445,7 @@ s32 func_0028b040(s32) asm("func_0028b040");
 s32 func_00276638(s32) asm("func_00276638");
 s32 func_002a01c8(s32) asm("func_002a01c8");
 s32 func_002943e8(s32) asm("func_002943e8");
-void func_002aa450(s32) asm("func_002aa450");
+void Tz__JmNewInfo__SetAnsemFlg(s32) asm("Tz__JmNewInfo__SetAnsemFlg");
 s32 func_002891e8(s32) asm("func_002891e8");
 s32 func_00139d78(Ent *) asm("func_00139d78");
 void func_00138c10(Ent *, s32) asm("func_00138c10");
@@ -464,7 +464,7 @@ void Tz__JmAnsem__UpdateNewMark(void)
   if (!func_002943e8(func_002a01c8(D_0035f5d0[idx + 6]))) return;
   s32 k = D_0035f5d0[idx + 6];
   u32* q = &a->bits[(u32)k >> 5]; if (*q & (1 << (k & 31))) return;
-  func_002aa450(k);
+  Tz__JmNewInfo__SetAnsemFlg(k);
   if (c != 24) return;
   s32 m = 408;
   m = func_002891e8(D_0035f200) * m;
@@ -561,7 +561,7 @@ struct V2a { u8 pad[4]; void (*f)(void*); };
 
 void func_00106420(void*) asm("func_00106420");
 void func_0031acc0(u8*) asm("func_0031acc0");
-void func_0031abd8(u8*) asm("func_0031abd8");
+void dk__Sprite__dtor(u8*) asm("dk__Sprite__dtor");
 void func_00239870(u8*) asm("func_00239870");
 extern u8 D_00347e60 asm("D_00347e60");
 extern u8 D_00347f98 asm("D_00347f98");
@@ -582,8 +582,8 @@ void Tz__JmDiagram__Exit(void) {
     u8* p = D_0035f5d8;
     if (p) {
         func_0031acc0(p + 1224);
-        func_0031abd8(p + 816);
-        func_0031abd8(p + 408);
+        dk__Sprite__dtor(p + 816);
+        dk__Sprite__dtor(p + 408);
         *(u32*)p = (u32)&D_00347e60;
         func_00239870(p + 24);
         *(u32*)p = (u32)&D_00347f98;

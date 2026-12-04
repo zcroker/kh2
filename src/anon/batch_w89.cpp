@@ -340,7 +340,7 @@ extern "C" {
 extern Bits148* D_0035f610;
 Bits148* func_002a9d68(void);
 Tbl* func_00294000(s32);
-s32 func_002aad58(s32);
+s32 Tz__JmNewInfo__isQuestHist(s32);
 s32 Tz__JmNewInfo__isWorldQuestHist(s32 id);  // 0x002aaf40: definition moved into src/anon/unit_002a99c8.cpp
 }
 }
@@ -450,7 +450,7 @@ extern u8 D_0034af08[];
 extern u8 D_00349b40[];
 extern u8 D_00347f98[];
 void func_0031bbc8(u8*);  // set_vtbl_348c08_b
-void func_0031b910(u8*);  // set_vtbl_3486a8_d
+void dk__Ft4__dtor(u8*);  // set_vtbl_3486a8_d
 void func_0031bb08(u8*);  // set_vtbl_3486a8
 // Destructor body: own vtable, inlined member destructor (two arrays, members, base), base vtable.
 void func_0031dc78(u8* o);  // 0x0031dc78: definition moved into src/anon/unit_0031b9e0.cpp

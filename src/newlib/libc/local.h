@@ -22,7 +22,6 @@
 #define _REENT _impure_ptr
 void __sinit(struct _reent *);
 #ifndef KH2_DEFINES_SINIT
-asm("__sinit = func_00302e10");
 #endif
 #define CHECK_INIT(fp) \
   do { \

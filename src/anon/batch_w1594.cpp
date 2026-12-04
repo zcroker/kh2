@@ -36,7 +36,7 @@ void Tz__Pause__CreateBg(s32 a);  // 0x002588e8: definition moved into src/anon/
 
 void func_00106420(void*);
 void func_0031acc0(u8*);
-void func_0031abd8(u8*);
+void dk__Sprite__dtor(u8*);
 void func_00239870(u8*);
 extern u8 D_00347e60;
 extern u8 D_00347f98;

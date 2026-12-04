@@ -88,7 +88,7 @@ s32 W1652_IsAttach(W1652Obj*) asm("_ZN2YS3OBJ9is_attachEv");
 W1652Vec YS__OBJ__calc_motion_movement(W1652Obj*);
 W1652Vec YS__BTLOBJ__exec_hitback(W1652Obj*);
 s32 YS__OBJ__is_hit_bg(W1652Obj*);
-s32 func_0019c090(W1652Obj*);
+s32 YS__OBJ__is_jump(W1652Obj*);
 W1652Vec YS__OBJ__get_belt_conveyor_movement(W1652Obj*);
 W1652Vec func_001d3ac0(W1652Obj*);
 W1652Vec YS__OBJOCC__RIDE__get_movement(s32*, W1652Obj*);
@@ -97,7 +97,7 @@ void YS__OBJ__move_at_bg(W1652Obj*, const W1652Vec&, const W1652Vec&, W1652Vec&)
 static inline __attribute__((always_inline)) void W1652_CopyTag(W1652Tag* d, W1652Tag* s) { __builtin_memcpy(d, s, 4); }
 
 static inline bool W1652_CtlBusy(W1652Obj* self) { return (self->ctl->flags & 2) || (self->flags160 & 0x40); }
-static inline bool W1652_CanPush(W1652Obj* self) { bool skip = false; if (func_0019c090(self) || W1652_CtlBusy(self)) skip = true; return !skip; }
+static inline bool W1652_CanPush(W1652Obj* self) { bool skip = false; if (YS__OBJ__is_jump(self) || W1652_CtlBusy(self)) skip = true; return !skip; }
 
 // 00183088: moved to src/anon/unit_00183088.cpp
 

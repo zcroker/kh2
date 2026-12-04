@@ -16,7 +16,7 @@ extern "C" {
 s32 YS__OBJ__is_exist(S5a48*);
 s32 func_002bfdf8();
 s32 func_002c1b48(S5a48*);
-void func_002c85c8(s32);
+void dk__WM_LANDING_INFO__start(s32);
 void func_002c8648();
 void dk__WM_GLANDING_INFO__start(s32);
 void func_002ca0a8();

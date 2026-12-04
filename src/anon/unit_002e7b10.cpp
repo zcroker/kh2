@@ -7,9 +7,9 @@
 
 // 002e7ae0 (was an unwritten gap)
 namespace g002e7ae0 {
-void func_001e0428(f32, f32, f32, f32, f32, f32, f32) asm("func_001e0428");
+void ryj__SHAKE__Start(f32, f32, f32, f32, f32, f32, f32) asm("ryj__SHAKE__Start");
 void gap_002e7ae0(f32* v) asm("gap_002e7ae0");
-void gap_002e7ae0(f32* v) { func_001e0428(v[0], v[1], v[2], v[3], v[4], v[5], v[6]); }
+void gap_002e7ae0(f32* v) { ryj__SHAKE__Start(v[0], v[1], v[2], v[3], v[4], v[5], v[6]); }
 }  // namespace g002e7ae0
 
 // 002e7b10 (was src/anon/batch_w2.cpp)
@@ -74,10 +74,10 @@ u32 func_002e7b68(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002e7b88 {
 // 0x002c0700: definition moved into src/anon/unit_002bebd0.cpp
 
-void func_002eac70(f32, f32, f32, f32) asm("func_002eac70");
+void Ts__ACTION_DICE__SetSpec(f32, f32, f32, f32) asm("Ts__ACTION_DICE__SetSpec");
 /*TARGET 002e7b88*/
-void func_002e7b88(f32* v) asm("func_002e7b88");
-void func_002e7b88(f32* v) { func_002eac70(v[0], v[1], v[2], v[3]); }
+void Ts__trap_dice_set_spec(f32* v) asm("Ts__trap_dice_set_spec");
+void Ts__trap_dice_set_spec(f32* v) { Ts__ACTION_DICE__SetSpec(v[0], v[1], v[2], v[3]); }
 }  // namespace n002e7b88
 
 // 002e7bb0 (was an unwritten gap)
@@ -125,7 +125,7 @@ struct Vq {
 } __attribute__((aligned(16)));
 // 002e3b88: moved to src/anon/unit_002e2f08.cpp
 
-void func_002e9d08(u32, u32, const Vq&, const Vq&, s32, s32, s32) asm("func_002e9d08");
+void Ts__TARGET_SEARCHER__operator_call(u32, u32, const Vq&, const Vq&, s32, s32, s32) asm("Ts__TARGET_SEARCHER__operator_call");
 /*TARGET 002e7c18*/
 void Ts__trap_target_seracher_search(u32* o) asm("Ts__trap_target_seracher_search");
 void Ts__trap_target_seracher_search(u32* o) {
@@ -135,7 +135,7 @@ void Ts__trap_target_seracher_search(u32* o) {
     s32 g = o[6] != 0;
     s32 e = o[4] != 0;
     s32 f = o[5] != 0;
-    func_002e9d08(a, o[1], c, d, e, f, g);
+    Ts__TARGET_SEARCHER__operator_call(a, o[1], c, d, e, f, g);
 }
 }  // namespace n002e7c18
 
@@ -347,10 +347,10 @@ struct QV {
         return *this;
     }
 } __attribute__((aligned(16)));
-void func_002ed1d8(u32, QV, f32, f32) asm("func_002ed1d8");
+void Ts__ACTION_LIMIT_HOVER__Start(u32, QV, f32, f32) asm("Ts__ACTION_LIMIT_HOVER__Start");
 void gap_002e7ef8(BD_VALUE* bd) asm("gap_002e7ef8");
 struct O { u8 pad[4]; u32 obj; };
-void gap_002e7ef8(BD_VALUE* bd) { BD_VALUE a = bd[0]; u32 o = ((O*)a.p)->obj; func_002ed1d8(o, *(QV*)bd[1].p, bd[2].f, bd[3].f); }
+void gap_002e7ef8(BD_VALUE* bd) { BD_VALUE a = bd[0]; u32 o = ((O*)a.p)->obj; Ts__ACTION_LIMIT_HOVER__Start(o, *(QV*)bd[1].p, bd[2].f, bd[3].f); }
 }  // namespace g002e7ef8
 
 // 002e7f38 (was src/anon/tiny_wrappers_more.cpp)
@@ -376,7 +376,7 @@ void gap_002e7f60(BD_VALUE* bd) {
 // 002e7f80 (was src/anon/batch_w45.cpp)
 namespace n002e7f80 {
 void func_00190128(void*) asm("func_00190128");
-void func_002e9d08(u8*, void*, void*, void*, u32, u32, u32) asm("func_002e9d08");
+void Ts__TARGET_SEARCHER__operator_call(u8*, void*, void*, void*, u32, u32, u32) asm("Ts__TARGET_SEARCHER__operator_call");
 /*TARGET 002e7f80*/
 // 0x002d6ec8: definition moved into src/anon/unit_002d62d0.cpp
 
@@ -395,7 +395,7 @@ void Ts__trap_target_searcher_get_target_num(u32* a0) {
     u8* s = (u8*)a0[0];
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(v1), "r"(a0[2]) : "$8", "memory");
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(v2), "r"(a0[1]) : "$8", "memory");
-    func_002e9d08(s, m, v2, v1, 1, a0[3] != 0, 0);
+    Ts__TARGET_SEARCHER__operator_call(s, m, v2, v1, 1, a0[3] != 0, 0);
     a0[0] = s[5];
 }
 }  // namespace n002e7f80
@@ -581,24 +581,24 @@ u32 func_002e8248(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002e8268 (was an unwritten gap)
 namespace g002e8268 {
-void func_002ec9d0(u32, u32, u32) asm("func_002ec9d0");
+void Ts__ACTION_SKATEBOARDEDGE__Jump(u32, u32, u32) asm("Ts__ACTION_SKATEBOARDEDGE__Jump");
 struct O { u8 pad[4]; u32 obj; };
 void gap_002e8268(BD_VALUE* bd) asm("gap_002e8268");
-void gap_002e8268(BD_VALUE* bd) { BD_VALUE a = bd[0]; u32 y = bd[1].u; u32 x = ((O*)a.p)->obj; func_002ec9d0(x, y, bd[2].u); }
+void gap_002e8268(BD_VALUE* bd) { BD_VALUE a = bd[0]; u32 y = bd[1].u; u32 x = ((O*)a.p)->obj; Ts__ACTION_SKATEBOARDEDGE__Jump(x, y, bd[2].u); }
 }  // namespace g002e8268
 
 // 002e8290 (was src/anon/batch_w8.cpp)
 namespace n002e8290 {
 // 0x002bb070: definition moved into src/anon/unit_002bb070.cpp
 
-void func_002eda90(u32, u32, f32) asm("func_002eda90");
+void Ts__SKATEBOARDSCORE__add_count(u32, u32, f32) asm("Ts__SKATEBOARDSCORE__add_count");
 extern u32 D_003637d0 asm("D_003637d0");
 struct S2e8290 { u32 a; f32 f; };
 /*TARGET 002e8290*/
 void Ts__trap_skateboardscore_add_count(S2e8290* p) asm("Ts__trap_skateboardscore_add_count");
 void Ts__trap_skateboardscore_add_count(S2e8290* p) {
     u32 g = D_003637d0;
-    func_002eda90(g, p->a, p->f);
+    Ts__SKATEBOARDSCORE__add_count(g, p->a, p->f);
 }
 }  // namespace n002e8290
 
@@ -798,7 +798,7 @@ void gap_002e85d8(u32* v) {
 
 // 002e8600 (was src/ys/traps.cpp)
 namespace n002e8600 {
-s32 func_001d36e8(s32) asm("func_001d36e8");
+s32 YS__BGHIT__get_kind(s32) asm("YS__BGHIT__get_kind");
 /*TARGET 002e8600*/
 // 002e8ce0: moved to src/anon/unit_002e8b50.cpp
 
@@ -809,7 +809,7 @@ void trap_bghit_get_cross_pos(BD_VALUE* bd) asm("_ZN2Ts24trap_bghit_get_cross_po
 
 // 002e9120: moved to src/anon/unit_002e8b50.cpp
 
-void trap_bghit_get_cross_pos(BD_VALUE* bd) { bd->i = func_001d36e8(bd->i); }
+void trap_bghit_get_cross_pos(BD_VALUE* bd) { bd->i = YS__BGHIT__get_kind(bd->i); }
 }  // namespace n002e8600
 
 // 002e8630 (was src/anon/tiny_jal_wrappers_flex.cpp)

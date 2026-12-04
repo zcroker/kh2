@@ -16,7 +16,7 @@ extern "C" {
 extern u8 D_0032bb30[];
 void func_00319bd0(void*); void func_00188e08(void*); void func_00319870(void*); void func_00319930(void*);
 void func_00319d20(void*); void func_00319d30(void*); void func_00319d58(void*); void func_003199d0(void*);
-void func_00319a60(void*); void func_002e7768(void*); void func_001e0868(void*); void func_002e77a0(void*);
+void func_00319a60(void*); void func_002e7768(void*); void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*); void func_002e77a0(void*);
 }
 struct NoTail { ~NoTail() {} };
 }
@@ -668,7 +668,7 @@ static inline f32 Length(const QWord& v)
 struct Pt { QWord pos; QWord dir; };
 struct Obj { u8 p0[8]; s32 f8; };
 extern "C" {
-QWord* func_002cb828(Obj*, QWord*);  // ring_advance_index
+QWord* Ti__Path__calc_curve_speed(Obj*, QWord*);  // ring_advance_index
 Pt* func_002cb8e0(Obj*);
 s32 func_002cb920(Obj*);  // get_sum_fields_minus1
 void func_002cd428(Obj* o, QWord* p);  // 0x002cd428: definition moved into src/taito/path.cpp
@@ -731,7 +731,7 @@ struct FS { u8 p0[2868]; Pers personality; u8 p2872[24]; };
 static inline u32 Identify(Ctx* c) { return c->ra; }
 extern "C" {
 s32 uw_frame_state_for(Ctx*, FS*);
-void func_002fd160(void) __attribute__((noreturn));
+void abort(void) __attribute__((noreturn));
 void uw_update_context(Ctx*, FS*);
 s32 _Unwind_RaiseException_Phase2(Exc* exc, Ctx* ctx);  // 0x00318908: definition moved into src/libgcc/unwind-dw2.c
 }

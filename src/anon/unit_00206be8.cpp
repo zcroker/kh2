@@ -297,7 +297,7 @@ void pppRyjMegaPlaceLamp(u32 a0, u32 a1, u32 a2) {
     }
     u32 t4 = *(u32*)(t6 + 0);
     u32 a0p = t5 + t4;
-    u32 v0 = func_00206388(a0p + 160, a1);
+    u32 v0 = entry_megaplace_lamp(a0p + 160, a1);
     if (v0 == 0) {
         return;
     }

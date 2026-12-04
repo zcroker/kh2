@@ -49,7 +49,7 @@ void YS__OBJ__set_movement(O*, QV*, f32);  // copy_quad_at16_and_len
 QV kn__MotionPrototype0__calcLimitValue(O*, f32, f32);
 void YS__OBJ__turn_to_dir(O*, QV*);
 QV func_002ede48(O*, QV*, f32, f32);
-QV func_002ed068(void* unused, O* o);  // 0x002ed068: definition moved into src/anon/unit_002ecdb0.cpp
+QV Ts__ACTION_LIMIT_HOVER__calc_movement(void* unused, O* o);  // 0x002ed068: definition moved into src/anon/unit_002ecdb0.cpp
 }
 
 struct O2 { u8 pad[64]; QM m64; u8 pad2[320 - 128]; QV v320; u8 pad3[496 - 336]; QV v496; u8 pad4[1372 - 512]; f32 f1372; };

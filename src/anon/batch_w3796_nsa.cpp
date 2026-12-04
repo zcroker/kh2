@@ -59,7 +59,7 @@ struct Seg2d7af0 {
 struct X2d7af0 { u8 pad[193]; u8 off; u8 pad2[14]; W2d7af0Mtx base; W2d7af0Mtx cur; u8 pad3[468 - 336]; f32 hi, lo; };
 s32 dk__Octree__intersectLineMapKind(Seg2d7af0*, W2d7af0Vec*, u16*, s32, s32);
 W2d7af0Vec func_00143e50(u16, s32);
-s32 func_002d8898(X2d7af0*);
+s32 Ti__MGHachimitsu__is_player_operation(X2d7af0*);
 
 // Ti minigame camera: drop the base matrix onto the ground (ray test from
 // y=-150 to y=+250), rebuild its axes from the hit triangle's normal, store it

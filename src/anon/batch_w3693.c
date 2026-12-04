@@ -2,7 +2,7 @@
 
 /* ---- YS__MESSAGE__GetFilename: formats a name string into the shared buffer D_01c61ab8 ---- */
 char* func_00105ee8(void);
-s32 func_002fee78(char*, const char*, ...);
+s32 sprintf(char*, const char*, ...);
 extern char D_01c61ab8[];
 extern char D_0036cd78[];
 extern char D_0036cd80[];

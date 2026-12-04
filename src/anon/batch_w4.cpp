@@ -21,7 +21,7 @@ void YS__PRIZE_CA__VacuumRange(u32, f32);
 void func_00153e28(u32, f32, f32);
 void func_001a6490(u32, f32);
 u32 YS__DATABUFF__Read(u32);
-void func_002bea60(void);
+void worldmap__Manager__read(void);
 void KeLnsArnd_Init(void*);
 void KeLnsFls_Init(void*);
 void* func_00257770(void);
@@ -133,7 +133,7 @@ u32 func_0029e0d0(void);  // 0x0029e0d0: definition moved into src/anon/unit_002
 // Stores the new value and reports whether it was unchanged.
 u32 func_002bd230(s32 a, s32 b);  // 0x002bd230: definition moved into src/anon/unit_002bc978.cpp
 
-void func_002c5460(u32 a);  // 0x002c5460: definition moved into src/anon/unit_002c53c8.cpp
+void dk__WM_EXIT__jumpField(u32 a);  // 0x002c5460: definition moved into src/anon/unit_002c53c8.cpp
 
 f32* func_002d5c20(f32* v);  // 0x002d5c20: definition moved into src/anon/unit_002d4548.cpp
 

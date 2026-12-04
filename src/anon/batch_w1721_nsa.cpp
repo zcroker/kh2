@@ -36,7 +36,7 @@ s32 func_00190680(W1721Target*, void*) asm("_ZNK2YS6TARGET7is_sameERKS0_");
 W1721V4 YS__TARGET__get_pos(W1721Target*);
 void YS__OBJ__get_dir(W1721V4*, W1721Obj*);
 W1721V4 YS__MATH__VectorRotY(f32, s32);
-s32 func_0019c090(W1721Obj*);
+s32 YS__OBJ__is_jump(W1721Obj*);
 
 /* 0019df08: scales damage when the attack target matches the owner (0.5) or the lock target (0.8),
    then sets bit 30 (0x40000000) when the hit falls inside the facing cone, the arc cone or the extra obj test. */

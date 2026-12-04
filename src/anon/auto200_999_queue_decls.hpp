@@ -176,7 +176,7 @@ void cosf(f32);
 
 void func_0016f448(u32);
 
-void func_002fd3d0(u32, u32);
+void index(u32, u32);
 
 u32 YS__CACHE_BUFF__FixAlloc(u32);
 

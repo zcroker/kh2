@@ -49,7 +49,7 @@ s32 func_00287df0_f748(s32 a, s32 b, s32 c, void (*d)(void), s32 e) asm("Tz__Men
 s32 func_00242848(s32 a) asm("func_00242848");
 void Tz__SelHist__FadeOut(s32 a) asm("Tz__SelHist__FadeOut");
 // record884_refresh_by_index
-void func_002aece8(void) asm("func_002aece8");
+void Tz__JmPuzzle__FadeOutAll(void) asm("Tz__JmPuzzle__FadeOutAll");
 void Tz__Jiminy__FadeOutHelp(void) asm("Tz__Jiminy__FadeOutHelp");
 void func_00287c00(s32 m) asm("func_00287c00");
 void func_00287cc0(s32 s) asm("func_00287cc0");
@@ -103,7 +103,7 @@ void Tz__JmPuzzle__CtrlSel(void) {
         switch (cur) {
         case -2: {
             Tz__SelHist__FadeOut(1);  // record884_refresh_by_index
-            func_002aece8();
+            Tz__JmPuzzle__FadeOutAll();
             Tz__Jiminy__FadeOutHelp();
             Tz__Jiminy__SetParentSeqNum(1, 1);
             func_00287c00(27);
@@ -123,7 +123,7 @@ void Tz__JmPuzzle__CtrlSel(void) {
         case -1:
             break;
         default: {
-            func_002aece8();
+            Tz__JmPuzzle__FadeOutAll();
             Tz__Jiminy__FadeOutHelp();
             Tz__Jiminy__SetParentSeqNum(0, 1);
             func_00287cc0(2);
@@ -259,7 +259,7 @@ s32 func_00288018() asm("func_00288018");
 s32 func_00288040() asm("func_00288040");
 s32 func_002891e8(s32) asm("func_002891e8");
 s32 func_0028b038(s32) asm("func_0028b038");
-s32 func_002aece8() asm("func_002aece8");
+s32 Tz__JmPuzzle__FadeOutAll() asm("Tz__JmPuzzle__FadeOutAll");
 s32 func_002aecf0(s32) asm("func_002aecf0");
 void Tz__JmPuzzle__SetupSel(void) asm("Tz__JmPuzzle__SetupSel");
 s32 Tz__JmPuzzle__SetupGame() asm("Tz__JmPuzzle__SetupGame");
@@ -331,7 +331,7 @@ void Tz__JmPuzzle__CtrlGame(void) {
             s32 e = f & 8;
             if (f & 0x30008) {
                 if (e && (*(u32*)(D_0035f638 + 0x34) & 0x800)) goto l48;
-                func_002aece8();
+                Tz__JmPuzzle__FadeOutAll();
                 func_002b2c80();
                 if (e) {
                     Tz__Jiminy__FadeOutHelp();
@@ -347,7 +347,7 @@ void Tz__JmPuzzle__CtrlGame(void) {
                 goto l49;
             }
             if (f & 0x2000) {
-                func_002aece8();
+                Tz__JmPuzzle__FadeOutAll();
                 func_002b2c80();
                 Tz__Jiminy__FadeOutHelp();
                 Tz__Jiminy__SetParentSeqNum(0, 1);

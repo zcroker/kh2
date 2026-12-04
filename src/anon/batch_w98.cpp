@@ -76,8 +76,8 @@ void kn__IKAdjust__terminate(Slot180*);
 // 001808c0: moved to src/anon/unit_00180408.cpp
 
 struct V185 { f32 x, y, z, w; };
-void func_001980d0(u8*, u32, s32, V185*, f32);
-void func_001a93b0(u8*, u32);
+void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, V185*, f32);
+void YS__OBJDATA__reset(u8*, u32);
 u8* YS__WEAPON_MSET__GetFilename(u32, u32, s32);
 u32 func_001708f8(u8*, s32);
 void func_0017ebe8(u8*, u32);
@@ -239,7 +239,7 @@ void Tz__JmBattle__FadeOutAll(void);
 void Tz__JmSynthe__FadeOutAll(void);
 void Tz__JmMiniGame__FadeOutAll(void);
 void Tz__JmQuest__FadeOutAll(void);
-void func_002aece8(void);
+void Tz__JmPuzzle__FadeOutAll(void);
 void func_00275c78(void);
 
 static inline bool Busy274(u8* m) { return *(u32*)(m + 400) || *(u32*)(m + 396); }
@@ -326,15 +326,15 @@ s32 func_002892f8(u8*);
 u32 func_00192048(u16);
 s32 Tz__JmNewInfo__isPuzzlePieceNew(s32);
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32);
-s32 func_002ac538(s32);
-s32 func_002ac800(s32);
+s32 Tz__JmNewInfo__isPuzzlePieceHist(s32);
+s32 Tz__JmNewInfo__isPuzzleInfoHist(s32);
 
 // Resets the item rows, then refreshes the three category rows and their availability marks.
 void Tz__JmPuzzle__UpdateTopList(void);  // 0x002b1708: definition moved into src/anon/unit_002b0950.cpp
 
 u8* func_001050d8(u32);
 void func_002bf468(u8*, u8*, u32, f32);
-void func_002c1aa0(u8*, u8*, u32, f32);
+void worldmap__Gumi__ctor(u8*, u8*, u32, f32);
 void func_002c54c8(u8*, u8*, u32, f32);
 u8* func_002c5ed8(u8*, u32, f32);
 

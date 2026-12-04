@@ -9,15 +9,15 @@ struct W324Obj {
 };
 extern "C" {
 extern u32 D_00375480[];
-void func_002c2228(u8);  // to_15ee90_if_nonzero
-void func_002c2248(u8);  // to_15ee10_if_nonzero
+void worldmap__BG__showGroup(u8);  // to_15ee90_if_nonzero
+void worldmap__BG__hideGroup(u8);  // to_15ee10_if_nonzero
 void func_0017f540(void*, s32, f32, f32);
 void* func_0016abf8(W324Obj*, s32, s32, s32);
 void* YS__OBJ__start_pax(W324Obj*, s32, s32, s32, s32);
 void func_001dc920(void*);
 void func_002f1990(void*);
 s32 func_00181500(s32);
-void func_002f1900(void*, s32, W324Obj*);
+void YS__SINGLETON_EFFECT__start_bind(void*, s32, W324Obj*);
 static inline bool cf(W324C4* p) { if (p->r < 2) return false; u32 m = p->a & 2; u32 r = m == 0; return r; }
 static inline bool big(W324C4* p) { return p->r >= 3; }
 void worldmap__Symbol__setState(W324Obj* o, W324C4* p);  // 0x002bf650: definition moved into src/anon/unit_002bebd0.cpp

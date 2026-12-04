@@ -124,7 +124,7 @@ void YS__TREASURE__Init(void) {
     s_ring.tail = 0;
 }
 
-RING_ENT* func_001a84b0(void) {
+RING_ENT* YS__TREASURE__GetInfo(void) {
     u32* p = (u32*)&s_ring;
     s32 idx = (s32)p[1];
     u32 off = (u32)(idx * 12);
@@ -140,8 +140,8 @@ s32 YS__TREASURE__GetInfoNum(void) {
     return (s_ring.head - s_ring.tail + 8) % 8;
 }
 
-void func_001a8548(void) {
-    RING_ENT* v = func_001a84b0();
+void YS__TREASURE__ShowInfo(void) {
+    RING_ENT* v = YS__TREASURE__GetInfo();
     dk__TREASURE_INFO__openBoxInfo(v->a, v->c);
 }
 }

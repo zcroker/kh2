@@ -4,12 +4,12 @@ inline void* operator new(unsigned int, void* p) { return p; }
 
 extern "C" {
 extern u8 D_00363860[];
-void func_002edf28(u8*);  // obj_ctor_3637e0
+void menu__Widget__ctor(u8*);  // obj_ctor_3637e0
 void YS__OBJDATA__clear(u8*);  // obj_init_24bytes
 void YS__OBJDATA__set(u8*, u32, s32);
 void kn__Projection__Projection(u8*);  // noop_ret
 void kn__DrawParam__DrawParam(u8*);
-void func_002eeee8(u8*, u8*);
+void menu__Motion__ctor(u8*, u8*);
 struct VObj { void** vt; };
 VObj* func_001a93e8(u8*);
 u32 func_001a9420(u8*);

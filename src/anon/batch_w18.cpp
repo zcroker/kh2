@@ -71,12 +71,12 @@ extern Node1995* D_01c62140;
 
 void func_001a9350(void*);
 void YS__OBJDATA___set(void*);
-void func_001a93b0(u32* p, u32 v);  // 0x001a93b0: definition moved into src/anon/unit_001a9130.cpp
+void YS__OBJDATA__reset(u32* p, u32 v);  // 0x001a93b0: definition moved into src/anon/unit_001a9130.cpp
 
 extern u8 D_01c6cd20[];
 void YI__IMAGE__Init(void*, u32);
 void YI__IMAGE__InitLoadImage(void*);  // obj_dispatch_bitfield64
-void func_001aadb0(u32 a);  // 0x001aadb0: definition moved into src/anon/unit_001aaa08.cpp
+void YS__FONT__SetImage(u32 a);  // 0x001aadb0: definition moved into src/anon/unit_001aaa08.cpp
 
 u32 YS__VOICE__is_play(u32, u32, u32, u32);  // is_field16_set
 void func_002bc358(u32, u32);
@@ -102,12 +102,12 @@ void func_001d28f0(void** p);  // 0x001d28f0: definition moved into src/anon/uni
 
 struct Ent1d7 { u32 a; u32 b; };
 struct Obj1d7 { u32 hdr; Ent1d7 e[4]; };
-void func_001d7b10(u32, u32, u32, u32);
-void wtarget_001d7a50(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_001d7a50jjjj");
-void wtarget_001d7a50(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d7a50: definition moved into src/anon/unit_001d7458.cpp
+void YS__STOP__update_flags(u32, u32, u32, u32);
+void YS__STOP__end_all(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17YS__STOP__end_alljjjj");
+void YS__STOP__end_all(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d7a50: definition moved into src/anon/unit_001d7458.cpp
 
 extern u32 D_00352908;
-void func_001980d0(void*, u32, u32, u32);
+void YS__STDOBJ__STDOBJ_base(void*, u32, u32, u32);
 void func_001d9eb0(u8* p, u32 a, u32 b);  // 0x001d9eb0: definition moved into src/anon/unit_001d9d00.cpp
 
 extern void* D_01d9e6e4;
@@ -158,7 +158,7 @@ u8* func_002a01c8(s32 i);  // 0x002a01c8: definition moved into src/anon/unit_00
 
 
 extern u32 D_00362158;
-void func_002cea28(void*);
+void Ti__MiniGame__dtor_base(void*);
 void func_002d1840(void** p);  // 0x002d1840: definition moved into src/anon/unit_002cf260.cpp
 
 extern u32 D_00362428;
@@ -189,7 +189,7 @@ void __vmi_class_type_info__deleting_dtor(void** p);  // 0x003158c8: definition 
 
 extern u32 D_00351228;
 void func_001d48b0(void*);
-void func_003206f0(u8* p);  // 0x003206f0: definition moved into src/anon/unit_00320528.cpp
+void YS__PLAYER_COMMAND__dtor_delete(u8* p);  // 0x003206f0: definition moved into src/anon/unit_00320528.cpp
 
 struct Node321 { u8 pad[20]; Node321* next; };
 u32 u_call4_00321cb0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16u_call4_00321cb0jjjj");

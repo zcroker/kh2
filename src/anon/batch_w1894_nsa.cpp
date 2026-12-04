@@ -19,5 +19,5 @@ struct Node2ee0 {
 
 extern "C" {
 /* Needs -fno-strict-aliasing for the colour byte stores and flag test order. */
-void func_002ee0b0(Node2ee0* n, Pos2ee0 pos, Col2ee0 col);  // 0x002ee0b0: definition moved into src/anon/unit_002ecdb0.cpp
+void menu__Widget__drawAll(Node2ee0* n, Pos2ee0 pos, Col2ee0 col);  // 0x002ee0b0: definition moved into src/anon/unit_002ecdb0.cpp
 }

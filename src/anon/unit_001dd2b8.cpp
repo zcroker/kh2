@@ -60,7 +60,7 @@ void func_001dca70(W2045_Obj*) asm("func_001dca70");
 void ryj__EFFECT__fade(W2045_Obj*) asm("ryj__EFFECT__fade");
 s32 ryj__EFFECT__is_draw(W2045_Obj*) asm("ryj__EFFECT__is_draw");
 s32 func_001dccc8(W2045_Obj*, u8) asm("func_001dccc8");
-void func_001e2c70(s32, s32) asm("func_001e2c70");
+void pppStopParticle(s32, s32) asm("pppStopParticle");
 void pppSetUp(s32) asm("pppSetUp");
 void func_001e6250(void) asm("func_001e6250");
 s32 pppPartCalc(s32, s32) asm("pppPartCalc");
@@ -102,7 +102,7 @@ void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2) {
         next = o->next;
         if (func_001dc9d0(o) && !w2045_flag26(o) && ryj__EFFECT__is_draw(o)) {
             if (o->h) {
-                func_001e2c70(o->h, func_001dc790(o));
+                pppStopParticle(o->h, func_001dc790(o));
                 func_001dca70(o);
                 pppSetUp(o->h);
                 if (!pppPartCalc(o->h, func_001dccc8(o, a2))) {

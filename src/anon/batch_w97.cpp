@@ -170,8 +170,8 @@ void YS__AreaInit(u32 a);  // 0x00169030: definition moved into src/anon/unit_00
 
 // ---- 00185330
 extern u8 D_0034ed18[];
-void func_001980d0(u8*, u32, s32, Vq*, f32);
-void func_001a93b0(u8*, u32);
+void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, Vq*, f32);
+void YS__OBJDATA__reset(u8*, u32);
 u32 YS__WEAPON_MSET__GetFilename(u32, u32, s32);
 u32 func_001708f8(u32, s32);
 void func_0017ebe8(u8*, u32);
@@ -210,7 +210,7 @@ u32 YS__FONT__GetSequence(void);  // get_global_1c7cec0
 u32 func_001ab800(void);
 void YI__SEQUENCE__Init(u8*, u32, u32);
 void YI__SEQUENCE__SetNumber(u8*, u8);
-void func_001aa668(u8*, u8*);
+void YS__MESSAGEDRAW__set_window(u8*, u8*);
 // 001aca98: moved to src/anon/unit_001abb28.cpp
 
 // ---- 001bb4f0
@@ -355,7 +355,7 @@ extern u32 D_0033caf4;
 void func_002361a0(u8*);
 void func_0023f800(u8*);
 void func_00239700(u8*);
-void func_002fee78(char*, char*, u32);
+void sprintf(char*, char*, u32);
 void func_0023fa90(u8*, char*);
 u32 func_0023f988(u8*, s32);
 void dk__SpriteImage__create(u8*, s32, u32, s32);
@@ -377,15 +377,15 @@ struct Rec2c5 { u32 a; Quad2c5 b; };
 struct Src2c5 { u32 f0; Rec2c5 r; };
 struct Obj2c5 { u8 pad[2548]; Rec2c5 r; };
 struct Msg2c5 { u16 f0; u16 id; };
-void func_002c5dc0(u8*, u8*);
-void func_002c5c50(u8*, u8*);
+void worldmap__Player__landingGumi(u8*, u8*);
+void worldmap__Player__landingWorld(u8*, u8*);
 void func_0016bd60(u8*, s32);
 s32 func_00190140(Rec2c5*);
 void func_002f1990(u8*);
 Vq YS__TARGET__get_pos(const void*);  // vec4_from_arg
 const Vq* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 void worldmap__Warp__start(u8*, u8*, Rec2c5*);
-void func_002c5b20(u8* o, Msg2c5* m);  // 0x002c5b20: definition moved into src/anon/unit_002c53c8.cpp
+void worldmap__Player___OVR_exec_command_player(u8* o, Msg2c5* m);  // 0x002c5b20: definition moved into src/anon/unit_002c53c8.cpp
 
 // ---- 002d4f60
 union W2d4 { u32 u; f32 f; };
@@ -414,8 +414,8 @@ struct Ctx304 {
 };
 extern Ctx304* D_00365c48;
 void _free_r(Ctx304*, void*);
-void func_00304b60(Ctx304*, u32);
-void func_00304ba8(Ctx304* c);  // 0x00304ba8: definition moved into src/newlib/libc/reent.c
+void cleanup_glue(Ctx304*, u32);
+void _reclaim_reent(Ctx304* c);  // 0x00304ba8: definition moved into src/newlib/libc/reent.c
 
 // ---- 00323e98
 extern u8 D_00347f98[];

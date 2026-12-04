@@ -522,14 +522,14 @@ extern char* D_0035f5c8 asm("D_0035f5c8");
 extern char* D_0035f5cc asm("D_0035f5cc");
 u32 func_00293de8(s32) asm("func_00293de8");
 void Tz__JMData__MakeFname(char*, s32, u32) asm("Tz__JMData__MakeFname");
-char* func_002ff918(char*, const char*) asm("func_002ff918");
+char* strstr(char*, const char*) asm("strstr");
 void Tz__UnitLoad__SetFname(char*) asm("Tz__UnitLoad__SetFname");
 /*TARGET 0029dd00*/
 void func_0029dd00(void) asm("func_0029dd00");
 void func_0029dd00(void) {
     char buf[128];
     Tz__JMData__MakeFname(buf, 4, func_00293de8(D_0035f5ac[4]));
-    char* r = func_002ff918(buf, D_0035f5c8);
+    char* r = strstr(buf, D_0035f5c8);
     if (r) func_002ff2e8(r, D_0035f5cc);
     Tz__UnitLoad__SetFname(buf);
 }

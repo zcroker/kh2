@@ -72,7 +72,7 @@ void pppKeDMatFr(u8* a0, u32, u8* a2)
 namespace n001fcc58 {
 extern f32* D_01d9e6e8 asm("D_01d9e6e8");
 extern f32 D_01dad8d0[] asm("D_01dad8d0");
-void func_0021edb0(f32*, u8*) asm("func_0021edb0");
+void ppp_rot_matrix_zyx(f32*, u8*) asm("ppp_rot_matrix_zyx");
 void sceVu0UnitMatrix(f32*) asm("sceVu0UnitMatrix");
 void sceVu0CopyVector(f32*, f32*) asm("sceVu0CopyVector");
 static inline void ScaleRow(f32* row, f32 s) {
@@ -87,7 +87,7 @@ void func_001fcc58(u8* o, u8* a1, u8* t) {
     u8* p2 = o + d[2];
     f32* tt = (f32*)(p0 + 160);
     f32* s = (f32*)(p2 + 160);
-    func_0021edb0(m, p1 + 160);
+    ppp_rot_matrix_zyx(m, p1 + 160);
     ScaleRow(m, s[0]);
     ScaleRow(m + 4, s[1]);
     ScaleRow(m + 8, s[2]);

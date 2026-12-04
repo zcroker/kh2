@@ -718,7 +718,7 @@ struct Tbl { E36* e; };
 extern Tbl* D_0035f6cc asm("D_0035f6cc");
 s32 func_00240ba0(void) asm("func_00240ba0");
 void Tz__CmSLBase__SetupWarningWin(s32) asm("Tz__CmSLBase__SetupWarningWin");
-void func_002b5108(s32, s32) asm("func_002b5108");
+void Tz__CmSLBase__SetWarningMess(s32, s32) asm("Tz__CmSLBase__SetWarningMess");
 void Tz__SelHist__Create(s32, u32, s32) asm("Tz__SelHist__Create");
 void func_00287d20(s32) asm("func_00287d20");
 void func_00234570(s32, s32) asm("func_00234570");
@@ -727,7 +727,7 @@ void Tz__CmSLBase__SetupSlotCheck(void) asm("Tz__CmSLBase__SetupSlotCheck");
 void Tz__CmSLBase__SetupSlotCheck(void) {
     s32 i = func_00240ba0();
     Tz__CmSLBase__SetupWarningWin(-1);
-    func_002b5108(0x8a89, i);
+    Tz__CmSLBase__SetWarningMess(0x8a89, i);
     Tz__SelHist__Create(1, D_0035f6cc->e[i].id, 0);
     func_00287d20(0);
     func_00234570(i, 0);
@@ -890,8 +890,8 @@ s32 func_0028acc8(u32) asm("func_0028acc8");
 void func_0028abe0(u32) asm("func_0028abe0");
 typedef void (*Fn2b4f50)(u8*);
 /*TARGET 002b4f50*/
-void func_002b4f50(void) asm("func_002b4f50");
-void func_002b4f50(void) {
+void Tz__CmSLBase__LeaveWarningWin(void) asm("Tz__CmSLBase__LeaveWarningWin");
+void Tz__CmSLBase__LeaveWarningWin(void) {
     if (func_00139d78(D_0035f654)) (*(Fn2b4f50*)(*(u8**)D_0035f654 + 20))(D_0035f654);
     if (func_0028acc8(D_0035f650)) func_0028abe0(D_0035f650);
     D_0035f6d0 = 0;
@@ -907,10 +907,10 @@ extern u32 D_0035f650 asm("D_0035f650");
 /*TARGET 002b4fb8*/
 // 0x002a6368: definition moved into src/anon/unit_002a5a90.cpp
 
-u32 func_002b4fb8(void) asm("func_002b4fb8");
+u32 Tz__CmSLBase__isExistWarningWin(void) asm("Tz__CmSLBase__isExistWarningWin");
 // 0x002a6368: definition moved into src/anon/unit_002a5a90.cpp
 
-u32 func_002b4fb8(void) {
+u32 Tz__CmSLBase__isExistWarningWin(void) {
     void* o = D_0035f654;
     u32 v = 0;
     if (o) v = func_00139d78(o);
@@ -999,9 +999,9 @@ char* func_00192048(s32) asm("func_00192048");
 void func_002b6338(void*, s32, s32, s32) asm("func_002b6338");
 /*TARGET 002b5108*/
 // Sets the current message: a non-negative b loads it into D_0035f6c8, otherwise a message string by id.
-void func_002b5108(s32 a, s32 b) asm("func_002b5108");
+void Tz__CmSLBase__SetWarningMess(s32 a, s32 b) asm("Tz__CmSLBase__SetWarningMess");
 // Sets the current message: a non-negative b loads it into D_0035f6c8, otherwise a message string by id.
-void func_002b5108(s32 a, s32 b) {
+void Tz__CmSLBase__SetWarningMess(s32 a, s32 b) {
     func_00139d78(D_0035f654);
     if (b >= 0) {
         func_002b6338(D_0035f6c8, 0x200, a, b);
@@ -1394,8 +1394,8 @@ void Tz__CmSLBase__SetupListGra(void)
 // 002b5978 (was src/anon/auto80_199_queue.cpp)
 namespace n002b5978 {
 /*TARGET 002b5978*/
-u32 func_002b5978(void) asm("_Z13func_002b5978v");
-u32 func_002b5978(void) {
+u32 Tz__CmSLBase__SetListMess(void) asm("_Z25Tz__CmSLBase__SetListMessv");
+u32 Tz__CmSLBase__SetListMess(void) {
     u32 s2 = 0;
     u32 s4 = 0;
 
@@ -1434,14 +1434,14 @@ u32 func_002b5978(void) {
 // 002b5a20 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002b5a20 {
 u32 func_002b56e8(...) asm("func_002b56e8");
-u32 func_002b5978(...) asm("func_002b5978");
+u32 Tz__CmSLBase__SetListMess(...) asm("Tz__CmSLBase__SetListMess");
 /*TARGET 002b5a20*/
 u32 func_002b5a20(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002b5a20jjjjjjjj");
 u32 func_002b5a20(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2;
     r2 = ((u32(*)())func_002b56e8)();
     if (r2 == 0u) {
-        r2 = ((u32(*)())func_002b5978)();
+        r2 = ((u32(*)())Tz__CmSLBase__SetListMess)();
     }
     return r2;
 }

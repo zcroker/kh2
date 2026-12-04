@@ -218,7 +218,7 @@ extern s16 D_0035f06e asm("D_0035f06e");
 extern u8 D_0035f070 asm("D_0035f070");
 void func_002585a0() asm("func_002585a0");
 void func_00102448(u32, s32) asm("func_00102448");
-s32 func_002be750() asm("func_002be750");
+s32 dk__WM_COMMON__isWorldMap() asm("dk__WM_COMMON__isWorldMap");
 s32 YS__CACHE_BUFF__IsFlushing() asm("YS__CACHE_BUFF__IsFlushing");
 u32 func_001050c8() asm("func_001050c8");
 void func_00274ee8(u32) asm("func_00274ee8");
@@ -238,7 +238,7 @@ void func_002586e0(u32 key) {
     D_0035f06a = 1;
     func_002585a0();
     func_00102448(key, 1);
-    if (D_0035f06c == 4 && func_002be750()) {
+    if (D_0035f06c == 4 && dk__WM_COMMON__isWorldMap()) {
         while (YS__CACHE_BUFF__IsFlushing()) func_00102448(key, 0);
         func_00274ee8(func_001050c8());
         func_002535b0(0);

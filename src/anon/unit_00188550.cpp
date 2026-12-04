@@ -77,7 +77,7 @@ void YS__ACT__Init(void) {
 // ==== from src/anon/batch_w48.cpp
 namespace src2 {
 s32 func_001c0cd8(void*) asm("func_001c0cd8");
-s32 func_0019c090(void*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(void*) asm("YS__OBJ__is_jump");
 
 }
 
@@ -86,7 +86,7 @@ namespace src2 {
 s32 func_001886d0(u8* o) asm("func_001886d0");
 s32 func_001886d0(u8* o) {
     s32 r = 0;
-    if (func_001c0cd8(*(void**)(*(u8**)(o + 136) + 4)) != 0 || func_0019c090(*(void**)(*(u8**)(o + 136) + 4)) == 0) {
+    if (func_001c0cd8(*(void**)(*(u8**)(o + 136) + 4)) != 0 || YS__OBJ__is_jump(*(void**)(*(u8**)(o + 136) + 4)) == 0) {
         u32 m = *(u32*)(*(u8**)(*(u8**)(o + 136) + 4) + 352) & 0x200;
         r = m == 0;
     }

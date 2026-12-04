@@ -3,9 +3,7 @@
 #define KH2_DEFINES_SINIT
 #include "local.h"
 asm("__swrite = func_00304e48");
-asm("__sseek = func_00304ec8");
 asm("__sclose = func_00304f30");
-asm("_fwalk = func_00303698");
 asm("memset = func_002fde18");
 #define NDYNAMIC 4
 #define ENOMEM 12

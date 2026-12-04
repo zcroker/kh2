@@ -113,7 +113,7 @@ extern u8 D_00361e38[] asm("D_00361e38");
 extern u8* D_00361e28 asm("D_00361e28");
 extern u8 D_00347f98[] asm("D_00347f98");
 extern u8 D_0035eb98[] asm("D_0035eb98");
-void func_002c1750(u8*) asm("func_002c1750");
+void dk__WM_TOTAL_INFO__start(u8*) asm("dk__WM_TOTAL_INFO__start");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
@@ -122,7 +122,7 @@ void func_002ca200(u8* o)
 {
     *(u8**)o = D_00361e38;
     D_00361e28 = D_00361e28 == o ? 0 : D_00361e28;
-    func_002c1750(o);
+    dk__WM_TOTAL_INFO__start(o);
     *(u8**)(o + 192) = D_00347e60;
     func_00239870(o + 216);
     *(u8**)(o + 192) = D_00347f98;
@@ -141,7 +141,7 @@ extern u8 D_00361e38[] asm("D_00361e38");
 extern u8* D_00361e28 asm("D_00361e28");
 extern u8 D_00347f98[] asm("D_00347f98");
 extern u8 D_0035eb98[] asm("D_0035eb98");
-void func_002c1750(u8*) asm("func_002c1750");
+void dk__WM_TOTAL_INFO__start(u8*) asm("dk__WM_TOTAL_INFO__start");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
@@ -150,7 +150,7 @@ void func_002ca290(u8* o)
 {
     *(u8**)o = D_00361e38;
     D_00361e28 = D_00361e28 == o ? 0 : D_00361e28;
-    func_002c1750(o);
+    dk__WM_TOTAL_INFO__start(o);
     *(u8**)(o + 192) = D_00347e60;
     func_00239870(o + 216);
     *(u8**)(o + 192) = D_00347f98;
@@ -171,7 +171,7 @@ extern u8* D_00361e28 asm("D_00361e28");
 extern u8 D_00347f98[] asm("D_00347f98");
 extern u8 D_0035eb98[] asm("D_0035eb98");
 extern u8* D_00347f80 asm("D_00347f80");
-void func_002c1750(u8*) asm("func_002c1750");
+void dk__WM_TOTAL_INFO__start(u8*) asm("dk__WM_TOTAL_INFO__start");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 // set_vtbl_36eae8_then_call
@@ -187,7 +187,7 @@ void func_002ca320(u8* o)
 {
     *(u8**)o = D_00361e38;
     D_00361e28 = D_00361e28 == o ? 0 : D_00361e28;
-    func_002c1750(o);
+    dk__WM_TOTAL_INFO__start(o);
     *(u8**)(o + 192) = D_00347e60;
     func_00239870(o + 216);
     *(u8**)(o + 192) = D_00347f98;
@@ -239,13 +239,13 @@ void func_002ca410(u8* a0) {
     func_002c5f60();
 
     u32 v0 = func_002c6218();
-    func_002c6280(v0, 2);
+    worldmap__CameraManager__remove(v0, 2);
 
     u32 t6 = *(u32*)(s1 + 644);
     if (t6 != 0) {
         if (t6 == 1) {
             u32 a = *(u32*)(s1 + 640);
-            func_002c5418(a - 1);
+            dk__WM_EXIT__jumpGumiMenu(a - 1);
         }
     }
 
@@ -398,8 +398,8 @@ namespace n002ca7b0 {
 void dk__WM_GLANDING__drawSelectDeparture(u8* a0) asm("dk__WM_GLANDING__drawSelectDeparture");
 
 
-void func_002ca7b0(u8* a0) asm("func_002ca7b0");
-void func_002ca7b0(u8* a0) {
+void dk__WM_GLANDING__draw(u8* a0) asm("dk__WM_GLANDING__draw");
+void dk__WM_GLANDING__draw(u8* a0) {
     u8* s0 = a0 + 28;
     u8* s1 = a0;
 
@@ -447,8 +447,8 @@ u32 Tz__LightCur__setParent(...) asm("Tz__LightCur__setParent");
 u32 func_001396b0(...) asm("func_001396b0");
 struct W319C { void f(s32, s32) asm("func_002889f0"); };
 
-void func_002ca828(u8* p) asm("func_002ca828");
-void func_002ca828(u8* p) {
+void dk__WM_GLANDING__createSelectDeparture(u8* p) asm("dk__WM_GLANDING__createSelectDeparture");
+void dk__WM_GLANDING__createSelectDeparture(u8* p) {
     u8 buf[352];
     s32 i;
     u32 s2;
@@ -496,7 +496,7 @@ u32 func_002ca3d0(u8*, u32) asm("func_002ca3d0");
 void Tz__Layout__create(u8*, u32, u32, u32, u32, u32) asm("Tz__Layout__create");
 void Tz__Layout__SetImageCache(u8*) asm("Tz__Layout__SetImageCache");
 void Tz__Layout__setNextNum(u8*, u32) asm("Tz__Layout__setNextNum");
-void func_002ca828(u8*) asm("func_002ca828");
+void dk__WM_GLANDING__createSelectDeparture(u8*) asm("dk__WM_GLANDING__createSelectDeparture");
 void func_001391c8(u8*, u32, u32) asm("func_001391c8");
 struct T2caa50 { u8 d[32]; };
 void func_0023f800(T2caa50*) asm("func_0023f800");
@@ -519,7 +519,7 @@ void dk__WM_GLANDING__create(u8* p, u32 a, u32 b) {
     Tz__Layout__create(p + 28, 30001, x, y, func_002ca3d0(p, 0), 0);
     Tz__Layout__SetImageCache(p + 28);
     Tz__Layout__setNextNum(p + 28, func_002ca3d0(p, 2));
-    func_002ca828(p);
+    dk__WM_GLANDING__createSelectDeparture(p);
     func_001391c8(p, 30002, 0);
     func_0023f848(&t);
 }

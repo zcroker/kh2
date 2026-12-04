@@ -202,7 +202,7 @@ extern u8* D_01d9e6e8;
 void pppChrSclXYZMatrix(void* a0, f32* s);  // 0x001eb030: definition moved into src/anon/unit_001e8ac8.cpp
 
 // VU0 random float in [0,1) (R register); one or two samples
-f32 func_001ee5d8(u8 two);  // 0x001ee5d8: definition moved into src/anon/unit_001ec098.cpp
+f32 ppp_srand_fv_vrand2(u8 two);  // 0x001ee5d8: definition moved into src/anon/unit_001ec098.cpp
 
 struct Obj232 {
     u8 pad[20];
@@ -250,7 +250,7 @@ static inline s32 bit_test(u32* b, u32 i) {
     return (b[i >> 5] & (1 << (i & 31))) != 0;
 }
 // test flag n; n < 0 tests whether any of the 192 flags is set
-s32 func_002aacd8(s32 n);  // 0x002aacd8: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmNewInfo__isQuestNew(s32 n);  // 0x002aacd8: definition moved into src/anon/unit_002a99c8.cpp
 
 void func_002cf2b0(void*, s32);
 void YS__MOTION__start_2(void*, s32, f32, f32);
@@ -284,7 +284,7 @@ struct Glob363 {
     f32 a, b;
 };
 extern Glob363 D_00363630;
-void func_002ed1d8(u8* p, Q16* v, f32 a, f32 b);  // 0x002ed1d8: definition moved into src/anon/unit_002ecdb0.cpp
+void Ts__ACTION_LIMIT_HOVER__Start(u8* p, Q16* v, f32 a, f32 b);  // 0x002ed1d8: definition moved into src/anon/unit_002ecdb0.cpp
 
 extern u8 D_01e2c080[];
 extern u8 D_00363808[];
@@ -292,7 +292,7 @@ extern u8 D_003637e0[];
 void func_00325840(void*, void*);
 void func_00106420(void*);
 // destructor: unregister from the list at D_01e2c080, then the base destructor
-void func_002ee448(void** p);  // 0x002ee448: definition moved into src/anon/unit_002ecdb0.cpp
+void menu__Window__dtor_delete(void** p);  // 0x002ee448: definition moved into src/anon/unit_002ecdb0.cpp
 
 void* func_00102788(void*, void*, void*, void*);
 void func_002ef928(void);

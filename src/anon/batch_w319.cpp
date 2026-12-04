@@ -47,6 +47,6 @@ u32 Tz__LightCur__setParent(...);  // record_set_value_refresh
 u32 func_001396b0(...);
 
 struct W319C { void f(s32, s32) asm("func_002889f0"); };
-void func_002ca828(u8* p);  // 0x2ca828: moved to src/anon/unit_002ca0e0.cpp
+void dk__WM_GLANDING__createSelectDeparture(u8* p);  // 0x2ca828: moved to src/anon/unit_002ca0e0.cpp
 
 }

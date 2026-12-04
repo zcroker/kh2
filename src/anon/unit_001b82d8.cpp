@@ -24,12 +24,12 @@ struct LibrettoPool {
 
 extern "C" {
 u32 func_00105ee8(u8);
-void func_002fee78(char*, const char*, u32);  // sprintf
+void sprintf(char*, const char*, u32);  // sprintf
 void func_00170518(char*, s32, s32);
 u32 func_001708f8(char*, s32);
 u8* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void func_00170950(u32);
-u8* func_002fd248(u32, u8*, u32, u32, void (*)(void));  // bsearch
+u8* bsearch(u32, u8*, u32, u32, void (*)(void));  // bsearch
 u32 func_001db610(u32, s32 (*)(void*, LibrettoSlot*), LibrettoSlot*);
 void func_00102470(f32, s32);
 s32 func_001991a8(s32, s32);
@@ -45,7 +45,7 @@ static u8* D_01d48cc4 __attribute__((aligned(4)));  // table data
 static LibrettoPool D_01d48cc8;
 
 void func_001b82d8(char* buf) {
-    func_002fee78(buf, D_003511c4, func_00105ee8(D_0032bae0));
+    sprintf(buf, D_003511c4, func_00105ee8(D_0032bae0));
 }
 
 void YS__LIBRETTO__Read(void) {
@@ -76,7 +76,7 @@ void Ensure() {
 extern "C" {
 
 u8* YS__LIBRETTO__init(u32 key) {
-    return func_002fd248(key, D_01d48cc4 + 8, *(u32*)(D_01d48cc4 + 4), 8, func_00320408);
+    return bsearch(key, D_01d48cc4 + 8, *(u32*)(D_01d48cc4 + 4), 8, func_00320408);
 }
 
 u32 func_001b8420(u32 key) {

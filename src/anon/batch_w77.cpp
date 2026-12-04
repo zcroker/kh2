@@ -46,7 +46,7 @@ s32 func_00242ea8(void);
 s32 func_001051a0(u8*, u8*);
 void func_001703a8(s32);
 void worldmap__Manager__readPackEnable(void);
-void func_002bea10(void);
+void worldmap__Manager__readPackDisable(void);
 // 00149de0: moved to src/harata/libdk/area.cpp
 }
 }
@@ -482,7 +482,7 @@ static inline s32 TestBit(u32* bits, u32 i)
 {
     return bits[i >> 5] & (1 << (i & 31));
 }
-s32 func_002aad58(s32 n);  // 0x002aad58: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmNewInfo__isQuestHist(s32 n);  // 0x002aad58: definition moved into src/anon/unit_002a99c8.cpp
 }
 }
 
@@ -511,7 +511,7 @@ void func_002b1af0(void);  // 0x002b1af0: definition moved into src/anon/unit_00
 namespace n002bed48 {
 extern "C" {
 extern u8 D_00361980[];
-void func_002edf28(u8*);  // obj_ctor_3637e0
+void menu__Widget__ctor(u8*);  // obj_ctor_3637e0
 u8* func_001050d8(s32);
 void func_001ad0f8(u8*, u32, s32);
 void func_001ad330(u8*, u32);
@@ -527,7 +527,7 @@ extern u8 D_003619a8[];
 extern u8* D_00361998;
 extern u8 D_002bf308;
 u32 func_001050c8(void);
-void func_002edf28(u8*);  // obj_ctor_3637e0
+void menu__Widget__ctor(u8*);  // obj_ctor_3637e0
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*);  // obj_ctor_36eac8
 void YI__LAYOUT__LAYOUT(u8*);  // obj_ctor_36eae8
 u32 worldmap__Manager__get2ldFile(void);
@@ -553,12 +553,12 @@ extern "C" {
 void func_00170950(u32);
 void func_002c5f60(void);
 u32 func_002c6218(void);
-void func_002c6280(u32, s32);
-void func_002c5460(u8*);
+void worldmap__CameraManager__remove(u32, s32);
+void dk__WM_EXIT__jumpField(u8*);
 void pad_set_button_map(s32);
 s32 func_002c5120(u8*);
 void func_001384a0(s32);
 void func_0014f2b0(void);
-void func_002c3280(u8* p);  // 0x002c3280: definition moved into src/anon/unit_002c2228.cpp
+void dk__WM_LANDING__destroy(u8* p);  // 0x002c3280: definition moved into src/anon/unit_002c2228.cpp
 }
 }

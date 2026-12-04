@@ -8,11 +8,11 @@ void* YS__DATABUFF__ReadBar(void*);
 Res* bar_find_nth(void*, s32, s32);  // entry_array_find_nth
 Res* bar_find_named(void*, s32, s32, s32);  // find_entry16_by_half_word
 void func_00196608(u32);
-void func_001b87a0(u32);
-void func_001c3660(u32);
-void func_001c3f48(u32);
+void progress_table_set_wldf(u32);
+void progress_table_set_epsd(u32);
+void progress_table_set_wlds(u32);
 void func_001c8e80(u32);
-void func_001d58e0(u32);
+void progress_table_set_link(u32);
 void func_002c22a8(u32);
 
 static inline u32 TAG(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
@@ -130,7 +130,7 @@ s32 func_002348a8(s32, s32);
 void func_00234570(s32, s32);
 void Tz__CmSLBase__SetupWarningWin(s32);
 void Tz__CmSLBase__SetupWarningConfirm(s32);
-void func_002b5108(s32, s32);
+void Tz__CmSLBase__SetWarningMess(s32, s32);
 void func_0025f610(void);
 void func_002b5558(void);
 void func_00240bc0(s32);

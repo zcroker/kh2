@@ -40,7 +40,7 @@ u32 func_0028dac8(u32, u32, u32, u32);
 u32 func_00290948(u32, u32, u32, u32);
 u32 func_002ba2e8(u32, u32, u32, u32);
 u32 func_002ba330(u32, u32, u32, u32);
-u32 func_002bdb58(u32, u32, u32, u32);
+u32 worldmap__Libretto__exec(u32, u32, u32, u32);
 u32 worldmap__Libretto__parse(u32, u32, u32, u32);
 u32 func_002dc7e8(u32, u32, u32, u32);
 u32 func_002dd348(u32, u32, u32, u32);
@@ -48,10 +48,10 @@ u32 func_002eda40(u32, u32, u32, u32);
 u32 sceVu0ApplyMatrix(u32, u32, u32, u32);
 u32 _malloc_r(u32, u32, u32, u32);
 u32 _puts_r(u32, u32, u32, u32);
-u32 func_002feac0(u32, u32, u32, u32);
-u32 func_002febb0(u32, u32, u32, u32);
+u32 _init_signal_r(u32, u32, u32, u32);
+u32 _raise_r(u32, u32, u32, u32);
 u32 _free_r(u32, u32, u32, u32);
-u32 func_003037b0(u32, u32, u32, u32);
+u32 _localeconv_r(u32, u32, u32, u32);
 
 u32 dk__Obj2D__destroyLoopExec(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013a218: definition moved into src/anon/unit_001393c8.cpp
 
@@ -87,7 +87,7 @@ u32 func_001744b8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001744b8: definition mo
 
 u32 func_0018f478(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0018f478: definition moved into src/anon/unit_0018f140.cpp
 
-u32 func_001afa30(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001afa30: definition moved into src/anon/unit_001ada38.cpp
+u32 sys_table_set_vtbl(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001afa30: definition moved into src/anon/unit_001ada38.cpp
 
 // 001b83d0 YS::LIBRETTO::Ensure: moved to src/anon/unit_001b82d8.cpp
 
@@ -136,7 +136,7 @@ u32 sound_se_alert_play_on(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba368: defi
 
 u32 func_002ba390(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba390: definition moved into src/anon/unit_002b9ab8.cpp
 
-u32 func_002be3a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002be3a8: definition moved into src/anon/unit_002be020.cpp
+u32 worldmap__Libretto__execThread(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002be3a8: definition moved into src/anon/unit_002be020.cpp
 
 u32 func_002be408(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002be408: definition moved into src/anon/unit_002be020.cpp
 
@@ -150,7 +150,7 @@ u32 func_002e7b48(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e7b48: definition mo
 
 u32 func_002e7b68(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e7b68: definition moved into src/anon/unit_002e7b10.cpp
 
-u32 func_002edb90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002edb90: definition moved into src/anon/unit_002ecdb0.cpp
+u32 Ts__SKATEBOARDSCORE__ExecTask(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002edb90: definition moved into src/anon/unit_002ecdb0.cpp
 
 u32 malloc(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fd3e8: definition moved into src/newlib/libc/malloc.c
 
@@ -158,8 +158,8 @@ u32 func_002fd408(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fd408: definition mo
 
 u32 puts(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fe0a0: definition moved into src/newlib/libc/puts.c
 
-u32 func_002fed10(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fed10: definition moved into src/newlib/libc/signal.c
+u32 raise(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fed10: definition moved into src/newlib/libc/signal.c
 
-u32 func_002fed58(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fed58: definition moved into src/newlib/libc/signal.c
+u32 _init_signal(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fed58: definition moved into src/newlib/libc/signal.c
 
-u32 func_003037e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003037e8: definition moved into src/newlib/libc/locale.c
+u32 localeconv(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003037e8: definition moved into src/newlib/libc/locale.c

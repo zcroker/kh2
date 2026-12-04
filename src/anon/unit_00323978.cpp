@@ -241,8 +241,8 @@ void func_00323d70(u32 self) {
 // 00323dd0 (was src/anon/auto80_199_queue.cpp)
 namespace n00323dd0 {
 /*TARGET 00323dd0*/
-void func_00323dd0(u32 self) asm("_Z13func_00323dd0j");
-void func_00323dd0(u32 self) {
+void Tz__HelpGra__dtor(u32 self) asm("_Z17Tz__HelpGra__dtorj");
+void Tz__HelpGra__dtor(u32 self) {
     u32 s0 = self;
     *(u32*)s0 = addr_D_0035f490();
     func_002361d0(s0 + 416);
@@ -255,8 +255,8 @@ void func_00323dd0(u32 self) {
 // 00323e28 (was src/anon/auto80_199_queue.cpp)
 namespace n00323e28 {
 /*TARGET 00323e28*/
-void func_00323e28(u32 self) asm("_Z13func_00323e28j");
-void func_00323e28(u32 self) {
+void Tz__HelpGra__dtor_delete(u32 self) asm("_Z24Tz__HelpGra__dtor_deletej");
+void Tz__HelpGra__dtor_delete(u32 self) {
     u32 s0 = self;
     *(u32*)s0 = addr_D_0035f490();
     func_002361d0(s0 + 416);

@@ -88,11 +88,11 @@ struct S1d49350 { u32 a, b; };
 extern S1d49350 D_01d49350;
 void wtarget_001c05b0(u32 a, u32 b, u32, u32);  // 0x001c05b0: definition moved into src/anon/unit_001bff88.cpp
 
-void func_001980d0(u8*, u32, s32, u32);
+void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32);
 s32 func_0016a020(u8*);
 extern u8 D_003513a8[];
 // 001c2338: moved to src/anon/unit_001c0638.cpp
-void func_001c2338(u8* p, u32 a, u32 b);
+void YS__SHOPPOINT__SHOPPOINT(u8* p, u32 a, u32 b);
 
 struct Vq {
     f32 x, y, z, w;
@@ -139,7 +139,7 @@ extern char* D_0035f5c8;
 extern char* D_0035f5cc;
 u32 func_00293de8(s32);
 void Tz__JMData__MakeFname(char*, s32, u32);
-char* func_002ff918(char*, const char*);
+char* strstr(char*, const char*);
 void Tz__UnitLoad__SetFname(char*);
 void func_0029dd00(void);  // 0x0029dd00: definition moved into src/anon/unit_0029d008.cpp
 
@@ -161,7 +161,7 @@ extern u8 D_0035f6d0;
 s32 func_0028acc8(u32);
 void func_0028abe0(u32);
 typedef void (*Fn2b4f50)(u8*);
-void func_002b4f50(void);  // 0x002b4f50: definition moved into src/anon/unit_002b3ac8.cpp
+void Tz__CmSLBase__LeaveWarningWin(void);  // 0x002b4f50: definition moved into src/anon/unit_002b3ac8.cpp
 
 extern u8* D_0035f6cc;
 void func_0028ab20(u32);
@@ -181,8 +181,8 @@ void Ts__skateboard_motion_change(u8*, u32, s32, f32);
 // 002ec170: moved to src/anon/unit_002eaf38.cpp
 
 struct F304ec8 { u8 pad[12]; u16 flags; s16 file; u8 pad2[64]; s32 offset; u32 data; };
-long func_00305110(u32, s32, long, s32);
-long func_00304ec8(F304ec8* fp, long off, s32 whence);  // 0x00304ec8: definition moved into src/newlib/libc/stdio.c
+long _lseek_r(u32, s32, long, s32);
+long __sseek(F304ec8* fp, long off, s32 whence);  // 0x00304ec8: definition moved into src/newlib/libc/stdio.c
 
 union U141988 { u32 v; u16 h; };
 struct Idx141988 { u16 f0; u16 a, b, c, d; };

@@ -13,10 +13,10 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 // 001b1d20 (from src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n001b1d20 {
 u32 func_00185b00(u32, u32, u32, u32) asm("func_00185b00");
-u32 func_001b1d20(u32, u32, u32, u32) asm("func_001b1d20");
+u32 YS__ZAKO__ZAKO_base(u32, u32, u32, u32) asm("YS__ZAKO__ZAKO_base");
 extern u8 D_00350e98 asm("D_00350e98");
-u32 func_001b1d20(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001b1d20");
-u32 func_001b1d20(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ZAKO__ZAKO_base");
+u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = func_00185b00(r4, r5, r6, r7);
@@ -33,8 +33,8 @@ u32 func_001b1d20(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001b1d60 {
 u32 func_00185b00(u32, u32, u32, u32) asm("func_00185b00");
 extern u8 D_00350e98 asm("D_00350e98");
-u32 func_001b1d60(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001b1d60");
-u32 func_001b1d60(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__ZAKO__ZAKO(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ZAKO__ZAKO");
+u32 YS__ZAKO__ZAKO(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = func_00185b00(r4, r5, r6, r7);
@@ -137,7 +137,7 @@ extern u8 D_01d44440[] asm("D_01d44440");
 extern u32 D_01d44400 asm("D_01d44400");
 extern u32 D_01d48c44 asm("D_01d48c44");
 void func_00102448(void*, s32) asm("func_00102448");
-void func_002fee78(char*, const char*, ...) asm("func_002fee78");
+void sprintf(char*, const char*, ...) asm("sprintf");
 void func_001688c8(char*) asm("func_001688c8");
 void YS__FILE__ReadBack(char*, void*, s32, s32) asm("YS__FILE__ReadBack");
 s32 func_001688b8(void) asm("func_001688b8");
@@ -148,7 +148,7 @@ void YS__ITEMPIC__ReadImageThread(u8* o) {
     while (D_00350f18) func_00102448(o, 0);
     D_00350f18 = 1;
     v = *(u32*)(o + 4);
-    func_002fee78(buf, D_0036d9a8, v);
+    sprintf(buf, D_0036d9a8, v);
     func_001688c8(buf);
     YS__FILE__ReadBack(buf, D_01d44440, 0, 0);
     while (func_001688b8()) func_00102448(o, 0);

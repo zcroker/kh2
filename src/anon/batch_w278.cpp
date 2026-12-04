@@ -96,6 +96,6 @@ extern "C" {
 extern s32 D_01d9ea9c;
 extern JSt278* D_01d9e6e0;
 extern s32 D_01d9e360[];
-s32 func_001ed638(f32, void*);  // int_float_mul_sub
+s32 ppp_rand_iv_scale(f32, void*);  // int_float_mul_sub
 void pppRandIV(u8* o, JEnt278* e, JRef278* r);  // 0x001ed658: definition moved into src/anon/unit_001ec098.cpp
 }

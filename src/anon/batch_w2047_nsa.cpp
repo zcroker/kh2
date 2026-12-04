@@ -44,7 +44,7 @@ extern "C" {
 void YS__CHOOSE_ATTACK__check_enemy(CDE58O*);
 void YS__CHOOSE_ATTACK__check_collision(CDE58O*, void*, s32);
 s32 YS__PARTYATTACK__is_active(CDE58Ent*, CDE58A*);
-s32 func_0019c090(CDE58A*);
+s32 YS__OBJ__is_jump(CDE58A*);
 QV YS__OBJ__calc_land_movement(CDE58A*, QV);
 s32 YS__OBJ__is_fall(CDE58A*, QV*);
 u32 func_001d7f40(CDE58Tab*, s32);

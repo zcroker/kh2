@@ -608,9 +608,9 @@ void func_001c0248(void*) asm("func_001c0248");
 void func_00319fb0(void*) asm("func_00319fb0");
 /*TARGET 002cffe0*/
 // big_obj_dtor
-void func_002cffe0(u8* p) asm("func_002cffe0");
+void Ti__MGObj__dtor(u8* p) asm("Ti__MGObj__dtor");
 // big_obj_dtor
-void func_002cffe0(u8* p) {
+void Ti__MGObj__dtor(u8* p) {
     NoTail g;
     *(void**)p = &D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
@@ -681,10 +681,10 @@ namespace n002d00d8 {
 /*TARGET 002d00d8*/
 // 0x002cb918: definition moved into src/taito/path.cpp
 
-void func_002d00d8(void* self) asm("_Z13func_002d00d8Pv");
+void Ti__MGObj___OVR_begin(void* self) asm("_Z21Ti__MGObj___OVR_beginPv");
 // 0x002cb918: definition moved into src/taito/path.cpp
 
-void func_002d00d8(void* self) { *(s32*)((char*)self + 2832) = 0; }
+void Ti__MGObj___OVR_begin(void* self) { *(s32*)((char*)self + 2832) = 0; }
 }  // namespace n002d00d8
 
 // 002d00e0 (was src/anon/batch_w92.cpp)
@@ -1208,7 +1208,7 @@ namespace n002d0f38 {
 
 void YS__UNIT__SetPlayer(u32) asm("YS__UNIT__SetPlayer");
 // store_global_35ed04
-void func_00319f88(u8*) asm("func_00319f88");
+void YS__VOICE_IOP__dtor(u8*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(u8*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void func_001c0248(u8*) asm("func_001c0248");
@@ -1232,7 +1232,7 @@ void u_call4_dtor(u32 a, u32, u32, u32) {
     YS__UNIT__SetPlayer(0);  // store_global_35ed04
     D_00362050.v = 0;
     *(void**)p = D_0034e8b8;
-    func_00319f88(p + 2824);
+    YS__VOICE_IOP__dtor(p + 2824);
     *(void**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
     func_001c0248(p + 2640);
@@ -1251,22 +1251,22 @@ extern void* D_0034ee08[] asm("D_0034ee08");
 extern void* D_00362050 asm("D_00362050");
 void YS__UNIT__SetPlayer(u32) asm("YS__UNIT__SetPlayer");
 // store_global_35ed04
-void func_00319f88(u8*) asm("func_00319f88");
+void YS__VOICE_IOP__dtor(u8*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(u8*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void func_001c0248(u8*) asm("func_001c0248");
 void func_00319fb0(u8*) asm("func_00319fb0");
 /*TARGET 002d0fb0*/
 // big_obj_dtor
-void func_002d0fb0(u8* p) asm("func_002d0fb0");
+void Ti__MGPlayer__dtor(u8* p) asm("Ti__MGPlayer__dtor");
 // big_obj_dtor
-void func_002d0fb0(u8* p) {
+void Ti__MGPlayer__dtor(u8* p) {
     NoTail nt;
     *(void**)p = D_00362060;
     YS__UNIT__SetPlayer(0);  // store_global_35ed04
     D_00362050 = 0;
     *(void**)p = D_0034e8b8;
-    func_00319f88(p + 2824);
+    YS__VOICE_IOP__dtor(p + 2824);
     *(void**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
     func_001c0248(p + 2640);
@@ -1278,7 +1278,7 @@ void func_002d0fb0(u8* p) {
 namespace n002d1028 {
 void YS__UNIT__SetPlayer(s32) asm("YS__UNIT__SetPlayer");
 // store_global_35ed04
-void func_00319f88(void*) asm("func_00319f88");
+void YS__VOICE_IOP__dtor(void*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void func_001c0248(void*) asm("func_001c0248");
@@ -1297,7 +1297,7 @@ void func_002d1028(u8* o) {
     YS__UNIT__SetPlayer(0);  // store_global_35ed04
     D_00362050 = 0;
     *(void**)o = D_0034e8b8;
-    func_00319f88(o + 2824);
+    YS__VOICE_IOP__dtor(o + 2824);
     *(void**)o = D_0034ee08;
     YS__OBJ_ATTACK__clear(o + 2568);  // array8_free_slots
     func_001c0248(o + 2640);
@@ -1675,7 +1675,7 @@ void Ti__MGOarashi__MGOarashi(G2d1550* g, s32 id, s32 arg)
 
 // 002d17f0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002d17f0 {
-u32 func_002cea28(u32, u32, u32, u32) asm("_Z13func_002cea28jjjj");
+u32 Ti__MiniGame__dtor_base(u32, u32, u32, u32) asm("_Z23Ti__MiniGame__dtor_basejjjj");
 extern u8 D_00362158 asm("D_00362158");
 /*TARGET 002d17f0*/
 // 0x2ca3d0: moved to src/anon/unit_002ca0e0.cpp
@@ -1689,7 +1689,7 @@ u32 func_002d17f0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00362158;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_002cea28)(u32, u32, u32, u32) = func_002cea28;
+    u32 (*fp_call4_002cea28)(u32, u32, u32, u32) = Ti__MiniGame__dtor_base;
     r2 = fp_call4_002cea28(r4, r5, r6, r7);
     return r2;
 }
@@ -1697,15 +1697,15 @@ u32 func_002d17f0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002d1818 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002d1818 {
-u32 func_002cea28(u32, u32, u32, u32) asm("_Z13func_002cea28jjjj");
+u32 Ti__MiniGame__dtor_base(u32, u32, u32, u32) asm("_Z23Ti__MiniGame__dtor_basejjjj");
 extern u8 D_00362158 asm("D_00362158");
 /*TARGET 002d1818*/
-u32 func_002d1818(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d1818jjjj");
-u32 func_002d1818(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGOarashi__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19Ti__MGOarashi__dtorjjjj");
+u32 Ti__MGOarashi__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00362158;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_002cea28)(u32, u32, u32, u32) = func_002cea28;
+    u32 (*fp_call4_002cea28)(u32, u32, u32, u32) = Ti__MiniGame__dtor_base;
     r2 = fp_call4_002cea28(r4, r5, r6, r7);
     return r2;
 }
@@ -1715,12 +1715,12 @@ u32 func_002d1818(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002d1840 {
 void func_00105110(void*) asm("func_00105110");
 extern u32 D_00362158 asm("D_00362158");
-void func_002cea28(void*) asm("func_002cea28");
+void Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
 /*TARGET 002d1840*/
 void func_002d1840(void** p) asm("func_002d1840");
 void func_002d1840(void** p) {
     *p = &D_00362158;
-    func_002cea28(p);
+    Ti__MiniGame__dtor_base(p);
     func_00105110(p);
 }
 }  // namespace n002d1840
@@ -2017,10 +2017,10 @@ namespace n002d1f00 {
 /*TARGET 002d1f00*/
 // 002cebb0: moved to src/taito/minigame_base.cpp (linked unit)
 
-u32 func_002d1f00(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d1f00jjjj");
+u32 Ti__MGOarashi__camera_matrix(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Ti__MGOarashi__camera_matrixjjjj");
 // 002cebb0: moved to src/taito/minigame_base.cpp (linked unit)
 
-u32 func_002d1f00(u32 a0, u32 a1, u32 a2, u32 a3) {  // ptr_add160
+u32 Ti__MGOarashi__camera_matrix(u32 a0, u32 a1, u32 a2, u32 a3) {  // ptr_add160
     (void)a1;
     (void)a2;
     (void)a3;
@@ -2031,8 +2031,8 @@ u32 func_002d1f00(u32 a0, u32 a1, u32 a2, u32 a3) {  // ptr_add160
 // 002d1f10 (was src/anon/tiny.cpp)
 namespace n002d1f10 {
 /*TARGET 002d1f10*/
-u32 func_002d1f10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d1f10jjjj");
-u32 func_002d1f10(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGOarashi__pre_camera_matrix(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32Ti__MGOarashi__pre_camera_matrixjjjj");
+u32 Ti__MGOarashi__pre_camera_matrix(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -2055,8 +2055,8 @@ u32 Ti__MGOarashi__get_camera_movement(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002d1f30 (was src/anon/tiny.cpp)
 namespace n002d1f30 {
 /*TARGET 002d1f30*/
-u32 func_002d1f30(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d1f30jjjj");
-u32 func_002d1f30(u32 a0, u32 a1, u32 a2, u32 a3) {  // ptr_add304
+u32 Ti__MGOarashi__pre_camera_movement(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z34Ti__MGOarashi__pre_camera_movementjjjj");
+u32 Ti__MGOarashi__pre_camera_movement(u32 a0, u32 a1, u32 a2, u32 a3) {  // ptr_add304
     (void)a1;
     (void)a2;
     (void)a3;
@@ -2198,8 +2198,8 @@ u32 func_002d2128(u8* self, u8* a, u8* b) { return (b ? *(u32*)(b + 104) : *(u32
 namespace n002d2140 {
 u32 Ti__MiniGame___prepare_zone(u32, u32, u32, u32) asm("_Z27Ti__MiniGame___prepare_zonejjjj");
 /*TARGET 002d2140*/
-u32 func_002d2140(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d2140jjjj");
-u32 func_002d2140(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGOarashi___prepare_zone(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Ti__MGOarashi___prepare_zonejjjj");
+u32 Ti__MGOarashi___prepare_zone(u32 a0, u32 a1, u32 a2, u32 a3) {
     return Ti__MiniGame___prepare_zone(a0, a1, a2, a3);
 }
 }  // namespace n002d2140

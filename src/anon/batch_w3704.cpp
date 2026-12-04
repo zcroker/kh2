@@ -1,4 +1,4 @@
-// Partial asm in func_001980d0: three small asm statements only fix sched2 order of the member re-init.
+// Partial asm in YS__STDOBJ__STDOBJ_base: three small asm statements only fix sched2 order of the member re-init.
 #include "../common/types.h"
 extern "C" {
 void func_00169398(void*, u32, void*, s32, s32, f32);

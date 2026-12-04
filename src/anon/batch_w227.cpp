@@ -11,7 +11,7 @@ extern void* D_003617fc;
 
 struct U_002bd998 { u32 a; void* b; u8 p0[0x34]; u32 c; u8 p1[0x28]; u32 f; };
 
-void func_002bd998(U_002bd998* t, u32 a1);  // 0x002bd998: definition moved into src/anon/unit_002bc978.cpp
+void worldmap__Libretto__ctor(U_002bd998* t, u32 a1);  // 0x002bd998: definition moved into src/anon/unit_002bc978.cpp
 
 extern void func_002361a0(void*);
 extern void func_00239700(void*);
@@ -24,6 +24,6 @@ extern u8 D_00347f98[];
 
 void func_0031bcf8(u32* t);  // 0x0031bcf8: definition moved into src/anon/unit_0031b9e0.cpp
 
-void func_0031c5d0(u32* t);  // 0x0031c5d0: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__MISSION_GAUGE__dtor(u32* t);  // 0x0031c5d0: definition moved into src/anon/unit_0031b9e0.cpp
 
 }

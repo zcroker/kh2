@@ -42,7 +42,7 @@ s32 func_002a43d0(Ent*);
 u8 Tz__Jiminy__AreaWorld2JmWorld(u8);
 void Tz__JmTreasure__SortList(void);
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32);
-s32 func_002ac800(s32);
+s32 Tz__JmNewInfo__isPuzzleInfoHist(s32);
 void Tz__JmTreasure__GetPieceList(void);  // 0x002a2de8: definition moved into src/anon/unit_002a1d38.cpp
 }
 }

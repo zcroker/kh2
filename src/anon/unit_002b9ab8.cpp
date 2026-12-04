@@ -35,7 +35,7 @@ void func_002b6bc4(s32) asm("func_002b6bc4");
 void func_002b9ab8(s32) asm("func_002b9ab8");
 void SOUND__bgmStop(s32) asm("SOUND__bgmStop");
 void func_002ba390(void) asm("func_002ba390");
-void func_002bce40(u8*) asm("func_002bce40");
+void SE_BANK__setFieldMode(u8*) asm("SE_BANK__setFieldMode");
 void SE_BANK__clearField(u8*) asm("SE_BANK__clearField");
 void func_002b9b78(void) asm("func_002b9b78");
 void func_002bd218(void) asm("func_002bd218");
@@ -50,7 +50,7 @@ void u_tail0_002b9ad0(void)
     SOUND__bgmStop(0);
     SOUND__bgmStop(1);
     func_002ba390();
-    func_002bce40(D_01e2a410);
+    SE_BANK__setFieldMode(D_01e2a410);
     SE_BANK__clearField(D_01e2a410);
     func_002b9b78();
     func_002bd218();
@@ -119,10 +119,10 @@ u32 func_002b9ad0() asm("_Z13func_002b9ad0v");
 /*TARGET 002b9c30*/
 // 0x00224b60: definition moved into src/anon/unit_00224780.cpp
 
-u32 func_002b9c30(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002b9c30jjjj");
+u32 SOUND__softResetInit(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20SOUND__softResetInitjjjj");
 // 0x00224b60: definition moved into src/anon/unit_00224780.cpp
 
-u32 func_002b9c30(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 SOUND__softResetInit(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)0u + (1));
     r2 = SslInit(r4, r5, r6, r7);
@@ -214,7 +214,7 @@ void SOUND__initCommonSe(void)
 // 002b9e80 (was src/anon/batch_w30.cpp)
 namespace n002b9e80 {
 void func_002b7fbc(u32) asm("func_002b7fbc");
-void func_002bce40(void*) asm("func_002bce40");
+void SE_BANK__setFieldMode(void*) asm("SE_BANK__setFieldMode");
 void SE_BANK__clearField(void*) asm("SE_BANK__clearField");
 void func_002b9b78(void) asm("func_002b9b78");
 void func_002ba390(void) asm("func_002ba390");
@@ -228,7 +228,7 @@ void SOUND__fieldInit(void) asm("SOUND__fieldInit");
 
 void SOUND__fieldInit(void) {
     func_002b7fbc(0);
-    func_002bce40(D_01e2a410);
+    SE_BANK__setFieldMode(D_01e2a410);
     SE_BANK__clearField(D_01e2a410);
     func_002b9b78();
     func_002ba390();
@@ -355,12 +355,12 @@ void SOUND__bgSeClear(void) {
 namespace n002ba0b0 {
 extern u8 D_01e2a568[] asm("D_01e2a568");
 extern u8 D_00374f70[] asm("D_00374f70");
-void func_002fee78(void*, void*, u32) asm("func_002fee78");
+void sprintf(void*, void*, u32) asm("sprintf");
 void strlen(void*) asm("strlen");
 /*TARGET 002ba0b0*/
 void* sound_get_seb_filename(u32 a) asm("sound_get_seb_filename");
 void* sound_get_seb_filename(u32 a) {
-    func_002fee78(D_01e2a568, D_00374f70, a);
+    sprintf(D_01e2a568, D_00374f70, a);
     strlen(D_01e2a568);  // strlen
     return D_01e2a568;
 }
@@ -368,7 +368,7 @@ void* sound_get_seb_filename(u32 a) {
 
 // 002ba0f8 (was src/anon/batch_w31.cpp)
 namespace n002ba0f8 {
-void func_002fee78(char*, const char*, ...) asm("func_002fee78");
+void sprintf(char*, const char*, ...) asm("sprintf");
 void strlen(char*) asm("strlen");
 extern char D_01e2a5a8[] asm("D_01e2a5a8");
 extern char D_00374f80[] asm("D_00374f80");
@@ -379,7 +379,7 @@ char* sound_get_wave_filename(u32 x) asm("sound_get_wave_filename");
 // 0x002b1aa0: definition moved into src/anon/unit_002b0950.cpp
 
 char* sound_get_wave_filename(u32 x) {
-    func_002fee78(D_01e2a5a8, D_00374f80, x);
+    sprintf(D_01e2a5a8, D_00374f80, x);
     strlen(D_01e2a5a8);  // strlen
     return D_01e2a5a8;
 }

@@ -254,7 +254,7 @@ void func_00287430(s32 a, s32 b) {
 // 002874b0 (was src/anon/batch_w96.cpp)
 namespace n002874b0 {
 // fabsf
-void func_002fee78(char*, const char*, ...) asm("func_002fee78");
+void sprintf(char*, const char*, ...) asm("sprintf");
 extern u32 D_0033caf4 asm("D_0033caf4");
 void func_00239700(u32) asm("func_00239700");
 typedef u8* (*AllocFn_w96)(void*, u32, u32);
@@ -290,7 +290,7 @@ void func_002874b0(u8* self) {
         func_00239700((u32)o + 24);
         ((u8**)(self + 4))[i] = o;
     }
-    func_002fee78(D_01e21ef8, D_003743f8, D_0033caf4);
+    sprintf(D_01e21ef8, D_003743f8, D_0033caf4);
     func_0023fa90((u32)self + 12, D_01e21ef8);
     dk__SpriteImage__create(*(u8**)self, 26000, func_0023f988((u32)self + 12, 0), 0);
 }
@@ -311,7 +311,7 @@ extern u32 D_0033caf4 asm("D_0033caf4");
 void func_002361a0(u8*) asm("func_002361a0");
 void func_0023f800(u8*) asm("func_0023f800");
 void func_00239700(u8*) asm("func_00239700");
-void func_002fee78(char*, char*, u32) asm("func_002fee78");
+void sprintf(char*, char*, u32) asm("sprintf");
 void func_0023fa90(u8*, char*) asm("func_0023fa90");
 u32 func_0023f988(u8*, s32) asm("func_0023f988");
 void dk__SpriteImage__create(u8*, s32, u32, s32) asm("dk__SpriteImage__create");
@@ -334,7 +334,7 @@ void Tz__Mg2DTron__Mg2DTron(u8** o) {
         func_00239700(v + 24);
         *slot++ = v;
     }
-    func_002fee78(D_01e21ef8, D_003743f8, D_0033caf4);
+    sprintf(D_01e21ef8, D_003743f8, D_0033caf4);
     func_0023fa90((u8*)(o + 3), D_01e21ef8);
     dk__SpriteImage__create(o[0], 26000, func_0023f988((u8*)(o + 3), 0), 0);
 }

@@ -121,7 +121,7 @@ struct Slot4 { void* obj; u32 val; };
 extern Slot4 D_01c61970[];
 struct Prop4 { u32 f0, f4, val; };
 Prop4* bar_find_nth(void*, u32, u32);  // entry_array_find_nth
-void func_001aadb0(u32);
+void YS__FONT__SetImage(u32);
 static inline bool has4(Prop4* p) { return p && p->val; }
 
 // 00191f78: moved to src/yasui/libys/message.cpp
@@ -296,7 +296,7 @@ s32 YS__OBJ__is_valid(u32);  // list_contains_ptr
 f32 func_0017ce10(f32);
 void func_0016aeb8(u32, f32);
 struct O21 { u32 f0; u32 h; f32 time; f32 dflt; f32 speed; f32 val; };
-s32 func_002f13b0(O21* o);  // 0x002f13b0: definition moved into src/anon/unit_002f12b0.cpp
+s32 dk__Turn__exec(O21* o);  // 0x002f13b0: definition moved into src/anon/unit_002f12b0.cpp
 
 /* ---- 0031c0f8: destructor body ---- */
 extern void* D_0034a548;
@@ -306,7 +306,7 @@ extern void* D_00347f80_v asm("D_00347f80");
 void func_00239870(void*);
 void func_002361d0(void*);
 
-void func_0031c0f8(u8* o);  // 0x0031c0f8: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__COUNTER__dtor_delete(u8* o);  // 0x0031c0f8: definition moved into src/anon/unit_0031b9e0.cpp
 
 /* ---- 00134030: wait for VIF1 / GIF / VU0 / IPU idle ---- */
 s32 func_00134030(void);  // 0x00134030: definition moved into src/anon/unit_00133cf0.cpp
@@ -328,7 +328,7 @@ struct Path29 { u32 f0; s32 n; u32 f8; s32 idx; f32 radius; Vec128* pts; };
 extern void* D_00350bb0;
 extern void* D_0034e8a8;
 void YI__SEQUENCE__dtor_base(void*);  // set_vtbl_36eb28_then_call
-void func_001ac5b8(void*);
+void YS__WINDOW__dtor_base(void*);
 void func_00105110(void*);
-void func_0031f6d8(u8* o);  // 0x0031f6d8: definition moved into src/anon/unit_0031f2f8.cpp
+void YS__WINDOW_TALK__dtor_delete(u8* o);  // 0x0031f6d8: definition moved into src/anon/unit_0031f2f8.cpp
 }

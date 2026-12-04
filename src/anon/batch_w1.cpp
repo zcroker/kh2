@@ -12,7 +12,7 @@ void func_00186378(void*, s32, f32);
 void func_001b0700(void*, f32);
 void YS__PARTRAM__set_item_max(s32, s32);
 void YS__ATTACK_MAGIC__set_pos(s32, s32);
-u32* func_001a84b0(void);
+u32* YS__TREASURE__GetInfo(void);
 void dk__TREASURE_INFO__openBoxInfo(u32, u32);
 void KeLnsFls_Init(void*);
 void* func_00257770(void);
@@ -107,7 +107,7 @@ void func_00281108(void);  // 0x00281108: definition moved into src/anon/unit_00
 
 void func_00299238(void);  // 0x00299238: definition moved into src/anon/unit_002982f0.cpp
 
-void func_002eac70(f32 a, f32 b, f32 c, f32 d);  // 002eac70: moved to src/anon/unit_002eaa68.cpp
+void Ts__ACTION_DICE__SetSpec(f32 a, f32 b, f32 c, f32 d);  // 002eac70: moved to src/anon/unit_002eaa68.cpp
 
 // VU0: d = a / s.
 void sceVu0DivVector(f32* d, f32* a, f32 s);  // 0x002f3e90: definition moved into src/sdk/libvu0_002f3cd8.s

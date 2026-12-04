@@ -32,13 +32,13 @@ namespace n001c8ec0 {
 struct Bits { u32 a, b; u64 on; u64 off; };
 extern u8* D_01d49978 asm("D_01d49978");
 extern u8 D_00321058[] asm("D_00321058");
-Bits* func_002fd248(u32, u8*, u32, s32, u8*) asm("func_002fd248");
+Bits* bsearch(u32, u8*, u32, s32, u8*) asm("bsearch");
 void func_0015ee90(s32) asm("func_0015ee90");
 void func_0015ee10(s32) asm("func_0015ee10");
 void YS__DARKNESS__Set(u32 a0) asm("YS__DARKNESS__Set");
 void YS__DARKNESS__Set(u32 a0)
 {
-    Bits* b = func_002fd248(a0, D_01d49978 + 8, *(u32*)(D_01d49978 + 4), 24, D_00321058);
+    Bits* b = bsearch(a0, D_01d49978 + 8, *(u32*)(D_01d49978 + 4), 24, D_00321058);
     for (s32 i = 0; i < 64; i++) {
         if ((u8)((b->on >> i) & 1)) func_0015ee90(i);
         else if ((u8)((b->off >> i) & 1)) func_0015ee10(i);
@@ -48,12 +48,12 @@ void YS__DARKNESS__Set(u32 a0)
 
 // ---- 001c8f68 gap: vtable 0x351ed0 slot 0
 namespace n001c8f68 {
-s32 func_0019c090(u8*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(u8*) asm("YS__OBJ__is_jump");
 u8* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void YS__ACTION_BLOW__start(void*, u8*) asm("YS__ACTION_BLOW__start");
 void func_001c8f68(void* self, u8* o) asm("func_001c8f68");
 void func_001c8f68(void* self, u8* o) {
-    if (func_0019c090(o) == 0) {
+    if (YS__OBJ__is_jump(o) == 0) {
         *(f32*)(o + 224) = *(f32*)(YS__OBJ__get_pos(o) + 4);
     }
     YS__ACTION_BLOW__start(self, o);

@@ -892,11 +892,11 @@ s32 YS__PLAYER___OVR_ability_2(u8* a0) {
 namespace q25 {
 struct W1775Ctl { u8 pad[8]; u32 flags; };
 struct W1775Obj { u8 pad0[0xc]; W1775Ctl* ctl; u8 pad10[0x160 - 0x10]; u32 flags160; };
-s32 func_0019c090(W1775Obj*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(W1775Obj*) asm("YS__OBJ__is_jump");
 s32 YS__OBJ__can_control(W1775Obj*) asm("YS__OBJ__can_control");
 u8 YS__PLAYER__ability_airslide_sub(W1775Obj*, void*) asm("YS__PLAYER__ability_airslide_sub");
 static inline bool W1775_CtlBusy(W1775Obj* o) { return (o->ctl->flags & 2) || (o->flags160 & 0x40); }
-static inline bool W1775_CanAct(W1775Obj* o) { bool r = false; if (func_0019c090(o) || W1775_CtlBusy(o)) r = true; return !r; }
+static inline bool W1775_CanAct(W1775Obj* o) { bool r = false; if (YS__OBJ__is_jump(o) || W1775_CtlBusy(o)) r = true; return !r; }
 
 s32 YS__PLAYER__ability_airslide(W1775Obj* o) {
     if (W1775_CanAct(o)) {
@@ -964,7 +964,7 @@ s32 YS__PLAYER__ability_airslide_sub(u8* o, V1791* v)
 namespace q27 {
 u32 func_00177860(u8*) asm("func_00177860");
 s32 YS__ABILITY__get_level(u32, s32) asm("YS__ABILITY__get_level");
-s32 func_0019c090(u8*) asm("func_0019c090");  // obj_is_enabled
+s32 YS__OBJ__is_jump(u8*) asm("YS__OBJ__is_jump");  // obj_is_enabled
 s32 YS__OBJ__can_control(u8*) asm("YS__OBJ__can_control");  // vtable_call_slot64_flags
 u8* func_001ce300(s32) asm("func_001ce300");  // to_1ce2a0_index_minus1
 f32 func_00184a90(u8*) asm("func_00184a90");
@@ -978,7 +978,7 @@ static inline u8 busy(u8* p) {
 
 s32 YS__PLAYER__ability_glide(u8* p) {
     s32 r = YS__ABILITY__get_level(func_00177860(p), 3);
-    if (r > 0 && !busy(p) && func_0019c090(p) && YS__OBJ__can_control(p)) {  // obj_is_enabled
+    if (r > 0 && !busy(p) && YS__OBJ__is_jump(p) && YS__OBJ__can_control(p)) {  // obj_is_enabled
         u8* e = func_001ce300(r);  // to_1ce2a0_index_minus1
         f32 d = func_00184a90(p) - *(f32*)(YS__OBJ__get_pos(p) + 4) > 0.0f
                     ? func_00184a90(p) - *(f32*)(YS__OBJ__get_pos(p) + 4) : 0.0f;
@@ -1043,7 +1043,7 @@ struct U24_W80Vec {
 struct U24_W80Param { u32 a, b, c, d, e; };
 struct U24_W80Eff { u8 pad[64]; U24_W80Vec pos; u8 pad2[100 - 80]; U24_W80Param prm; };
 struct U24_W80Own { u8 pad[2548]; u8* heap; };
-s32 func_0019c090(U0_Act*) asm("func_0019c090");  // obj_is_enabled
+s32 YS__OBJ__is_jump(U0_Act*) asm("YS__OBJ__is_jump");  // obj_is_enabled
 s32 YS__OBJ__can_control(U0_Act*) asm("YS__OBJ__can_control");  // vtable_call_slot64_flags
 U0_Mot* func_00177860(U0_Act*) asm("func_00177860");
 void func_0016bd60(U0_Act*, u32) asm("func_0016bd60");
@@ -1054,7 +1054,7 @@ void func_002ed558(U24_W80Eff*, U24_W80Own*, u32, u32, void (*)(void)) asm("func
 void w80_MenuCursor_Create(U11_CurObj* c, u32 a1, u32 a2, u32 a3, u32 sprA, u32 t1, u32 t2, s32 t3, u32 st) asm("_ZN2Tz10MenuCursor6CreateEz");
 void w80_JmBattle_LeaveAllInner(void) asm("_ZN2Tz8JmBattle13LeaveAllInnerEv");
 static inline bool func_00179450_flag(U0_Act* a) { return (a->sub->f8 & 2) || (a->f352 & 0x40); }
-static inline bool func_00179450_busy(U0_Act* a) { bool b = func_0019c090(a) || func_00179450_flag(a); return b == false; }
+static inline bool func_00179450_busy(U0_Act* a) { bool b = YS__OBJ__is_jump(a) || func_00179450_flag(a); return b == false; }
 
 s32 YS__PLAYER__ability_lkdash(U0_Act* a) {
     if (a->state == 7) {
@@ -1075,7 +1075,7 @@ s32 YS__PLAYER__ability_lkdash(U0_Act* a) {
 namespace q29 {
 u32 func_00177860(u8*) asm("func_00177860");
 s32 YS__ABILITY__get_level(u32, s32) asm("YS__ABILITY__get_level");
-s32 func_0019c090(u8*) asm("func_0019c090");  // obj_is_enabled
+s32 YS__OBJ__is_jump(u8*) asm("YS__OBJ__is_jump");  // obj_is_enabled
 s32 YS__OBJ__can_control(u8*) asm("YS__OBJ__can_control");  // vtable_call_slot64_flags
 void func_0016aef0(u8*, u8*) asm("func_0016aef0");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
@@ -1089,7 +1089,7 @@ static inline bool IsLocked(u8* o) {
 }
 static inline bool IsBusy(u8* o) {
     bool r = false;
-    if (func_0019c090(o) || IsLocked(o)) r = true;
+    if (YS__OBJ__is_jump(o) || IsLocked(o)) r = true;
     return r;
 }
 static inline bool CanAct3(u8* o) { return !IsBusy(o); }
@@ -2113,7 +2113,7 @@ struct Obj {
 typedef void (*VCall4)(Obj*, u32);
 u32 func_00177870(u32) asm("func_00177870");
 u32 func_00177860(...) asm("func_00177860");
-u32 func_0019c090(...) asm("func_0019c090");
+u32 YS__OBJ__is_jump(...) asm("YS__OBJ__is_jump");
 u32 func_001778c0(u32, u32) asm("func_001778c0");
 u32 YS__MAGIC__Cast(u32, u32, u32) asm("YS__MAGIC__Cast");
 typedef void (*FnA0)(u32);

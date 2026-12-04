@@ -66,7 +66,7 @@ void pad_set_button_map(u32);
 // 00168008: moved to src/anon/unit_00167358.cpp
 
 // --- 00172368
-void func_001a0710(u32, void*, f32);
+void YS__OBJ__hover(u32, void*, f32);
 void func_00172368(u32** p);  // 0x00172368: definition moved into src/anon/unit_00171e58.cpp
 
 // --- 00173518
@@ -230,12 +230,12 @@ void func_002dad40(void** p);  // 0x002dad40: definition moved into src/anon/uni
 // --- 002dc708
 extern u32 D_003629e8;
 void func_002e4a90(void*);  // in_even_range
-u8 func_002cea28(void*);
-u32 func_002dc708(void** p);  // 0x002dc708: definition moved into src/anon/unit_002da040.cpp
+u8 Ti__MiniGame__dtor_base(void*);
+u32 Ti__MGJump__dtor(void** p);  // 0x002dc708: definition moved into src/anon/unit_002da040.cpp
 
 // --- 002efb60
-void func_002efb08(void*);
-void func_002efa98(void*);
+void SysDataKH2__Update(void*);
+void SysDataKH2__MergeProgress(void*);
 // 002efb60: moved to src/anon/unit_002ef938.cpp
 
 // --- 002f10c0
@@ -252,8 +252,8 @@ u32 trap_btlobj_is_reflect_motion(u32**) asm("_ZN2kn29trap_btlobj_is_reflect_mot
 
 // --- 0031f4b8
 extern u32 D_00350bf0;
-void func_001ac5b8(void*);
-void func_0031f4b8(void** p);  // 0x0031f4b8: definition moved into src/anon/unit_0031f2f8.cpp
+void YS__WINDOW__dtor_base(void*);
+void YS__WINDOW_CREDIT__dtor(void** p);  // 0x0031f4b8: definition moved into src/anon/unit_0031f2f8.cpp
 
 // --- 00325408
 extern u32 D_003622c0;

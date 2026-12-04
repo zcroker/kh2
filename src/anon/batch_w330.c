@@ -38,8 +38,8 @@ static inline void ryjAssert5(const char* f1, const char* e, const char* f2, con
 }
 #define ASSERT(c, e, l) if (!(c)) ryjAssert(e, D_0036e9d0, l)
 #define ASSERT5(c, e, l) if (!(c)) ryjAssert5(D_0036e978, e, D_0036e998, D_0036e9d0, l)
-void* func_001e3650(void*);  // ptr_add4
-s32* func_001e3660(void*, s32) asm("_Z13func_001e3660ji");
+void* ppp_counted_list_items(void*);  // ptr_add4
+s32* ppp_counted_list_skip(void*, s32) asm("_Z21ppp_counted_list_skipji");
 
 /* func_001e5458 */
 extern char D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ed60[];

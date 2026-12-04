@@ -503,8 +503,8 @@ void func_002e4a90(C2e4a90* c) {  // in_even_range
 // 002e4af0 (was src/anon/misc_2.cpp)
 namespace n002e4af0 {
 /*TARGET 002e4af0*/
-f32 func_002e4af0(void* self) asm("_Z13func_002e4af0Pv");
-f32 func_002e4af0(void* self) { return (f32)(*(f32*)((char*)self + 0)); }
+f32 Ti__Cord__get_length(void* self) asm("_Z20Ti__Cord__get_lengthPv");
+f32 Ti__Cord__get_length(void* self) { return (f32)(*(f32*)((char*)self + 0)); }
 }  // namespace n002e4af0
 
 // 002e4af8 (was src/anon/batch_w2044_nsa.cpp)

@@ -383,7 +383,7 @@ void func_0018f6c0(u32 a0) {
     u32 a2 = *(u32*)(s0 + 4);
     u32 a3 = *(u32*)(s0 + 8);
     u32 t0 = *(u32*)(s0 + 12);
-    func_001a4498(s1, *(u32*)(t + 4), a2, a3, t0, 0xffffffffu);
+    YS__ATTACK_MAGIC__ATTACK_MAGIC(s1, *(u32*)(t + 4), a2, a3, t0, 0xffffffffu);
     *(u32*)s0 = s1;
 }
 }  // namespace n0018f6c0
@@ -933,12 +933,12 @@ void trap_summon_is_tink_exist(BD_VALUE* bd) { bd->i = YS_SUMMON_IsTinkExist(); 
 // ---- 0018ffb8 from src/anon/tiny_auto80_queue.cpp
 namespace n0018ffb8 {
 u32 func_001050d8(...) asm("func_001050d8");
-u32 func_001d37a0(...) asm("func_001d37a0");
+u32 YS__VACUUM__VACUUM(...) asm("YS__VACUUM__VACUUM");
 void func_0018ffb8(u32 a0) asm("_Z13func_0018ffb8j");
 void func_0018ffb8(u32 a0) {
     u32 s0 = a0;
     u32 s1 = func_001050d8(64u);
-    ((void(*)(u32, u32, f32))func_001d37a0)(s1, *(u32*)((u32)s0 + (s32)(0)), *(f32*)((u32)s0 + (s32)(4)));
+    ((void(*)(u32, u32, f32))YS__VACUUM__VACUUM)(s1, *(u32*)((u32)s0 + (s32)(0)), *(f32*)((u32)s0 + (s32)(4)));
     *(u32*)((u32)s0 + (s32)(0)) = s1;
 }
 }  // namespace n0018ffb8
@@ -946,14 +946,14 @@ void func_0018ffb8(u32 a0) {
 // ---- 00190000 from src/anon/tiny_auto80_queue.cpp
 namespace n00190000 {
 u32 func_00105110(...) asm("func_00105110");
-u32 func_001d3878(...) asm("func_001d3878");
+u32 YS__VACUUM__dtor(...) asm("YS__VACUUM__dtor");
 void func_00190000(u32 a0) asm("_Z13func_00190000j");
 void func_00190000(u32 a0) {
     u32 r4 = a0, r16;
     r16 = *(u32*)((u32)r4 + (s32)(0));
     r4 = r16;
     if (r16 != 0u) {
-    u32 (*fp_call4_001d3878)(u32) = (u32(*)(u32))func_001d3878;
+    u32 (*fp_call4_001d3878)(u32) = (u32(*)(u32))YS__VACUUM__dtor;
         ((void(*)(u32))fp_call4_001d3878)(r4);
         r4 = r16;
     u32 (*fp_call4_00105110)(u32) = (u32(*)(u32))func_00105110;

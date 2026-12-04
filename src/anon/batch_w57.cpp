@@ -84,7 +84,7 @@ void* YS__BGHIT__check_line(void*, void*, u32);
 // 001a7588: moved to src/yasui/libys/bg.cpp
 
 // Out-of-range test against the 0x7000/0x9000/0x7300/0x8d00 screen limits.
-u32 func_001aaf98(u32 z, s32 a, s32 b, s32 c, s32 d);  // 0x001aaf98: definition moved into src/anon/unit_001aaea8.cpp
+u32 YS__FONT__is_clip(u32 z, s32 a, s32 b, s32 c, s32 d);  // 0x001aaf98: definition moved into src/anon/unit_001aaea8.cpp
 
 // OBJOCC::disable_all(): flag every occupant entry as disabled.
 struct OccHdr { s32 f0; s32 count; };
@@ -117,12 +117,12 @@ struct C160 {
 
 // Destructor with a base chain and a 2-element array member.
 void YS__SINGLETON_SE__dtor(void*);  // list_free_nodes
-void func_0031e7f8(void*);
+void YS__VOICE_EE__dtor(void*);
 void func_0016a358(void*);
 extern u8 D_003507a0, D_003503e0;
 extern union DU { void* p; u8 c; } D_00350790;
 struct Base4 { void* vt; ~Base4() { func_0016a358(this); } };
-struct M2492 { u8 d[32]; ~M2492() { func_0031e7f8(this); } };
+struct M2492 { u8 d[32]; ~M2492() { YS__VOICE_EE__dtor(this); } };
 struct E12 { u8 d[12]; ~E12() { YS__SINGLETON_SE__dtor(this); } };
 struct C4 : Base4 {
     u8 p[2492 - 4]; M2492 m; E12 arr[2];
@@ -173,14 +173,14 @@ void func_002bd870(void);
 void func_002bd788(u32 a);  // 0x002bd788: definition moved into src/anon/unit_002bc978.cpp
 
 // Destructor: tear down the layered members and chain to the base.
-void func_00319f88(void*);
+void YS__VOICE_IOP__dtor(void*);
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
 void func_00319fb0(void*);  // big_obj_dtor
 extern u8 D_00345c08, D_0034e8b8, D_0034ee08;
 struct G0 { u8* t; ~G0() { func_00319fb0(t); } };
 struct G1 { u8* t; ~G1() { *(void**)t = &D_0034ee08; YS__OBJ_ATTACK__clear(t + 2568); func_001c0248(t + 2640); } };
-struct G2 { u8* t; ~G2() { *(void**)t = &D_0034e8b8; func_00319f88(t + 2824); } };
+struct G2 { u8* t; ~G2() { *(void**)t = &D_0034e8b8; YS__VOICE_IOP__dtor(t + 2824); } };
 struct B319 {
     void* vt;
     ~B319() {
@@ -198,9 +198,9 @@ void func_00319d68(C319* t);  // 0x00319d68: definition moved into src/anon/unit
 
 void func_00239870(void*);
 void func_002361d0(void*);
-void func_0031a840(void*);
+void dk__Obj2D__dtor_base(void*);
 extern u8 D_00347d90, D_00347e60, D_00347f98, D_00347e80;
-void func_0031a5a0(u8* t);  // 0x0031a5a0: definition moved into src/anon/unit_003197d0.cpp
+void dk__TREASURE_EVENT_INFO__dtor(u8* t);  // 0x0031a5a0: definition moved into src/anon/unit_003197d0.cpp
 
 
 // Notify every attached listener, then clear the busy flag.

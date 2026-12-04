@@ -217,8 +217,8 @@ static inline W1834Vec w1834_lerp(const W1834Vec& a, const W1834Vec& b, f32 t) {
     return r;
 }
 /*TARGET 002d2740*/
-W1834Vec func_002d2740(void* self, W1834VObj* o, f32 t0, f32 t1) asm("func_002d2740");
-W1834Vec func_002d2740(void* self, W1834VObj* o, f32 t0, f32 t1) {
+W1834Vec Ti__MGOarashi__obj_calc_inertia(void* self, W1834VObj* o, f32 t0, f32 t1) asm("Ti__MGOarashi__obj_calc_inertia");
+W1834Vec Ti__MGOarashi__obj_calc_inertia(void* self, W1834VObj* o, f32 t0, f32 t1) {
     W1834Vec x;
     W1834Vec d = o->b;
     d.w = w1834_norm(&d);
@@ -271,10 +271,10 @@ extern W3 D_00375a40 asm("D_00375a40");
 /*TARGET 002d28f8*/
 // 0x002cf3f8: definition moved into src/anon/unit_002cf260.cpp
 
-void func_002d28f8(u32 x, u32 m, s32 i) asm("func_002d28f8");
+void Ti__MGOarashi__on_get_prize(u32 x, u32 m, s32 i) asm("Ti__MGOarashi__on_get_prize");
 // 0x002cf3f8: definition moved into src/anon/unit_002cf260.cpp
 
-void func_002d28f8(u32 x, u32 m, s32 i) {
+void Ti__MGOarashi__on_get_prize(u32 x, u32 m, s32 i) {
     W3 t = D_00375a40;
     func_001d86a0(t.w[i] * m, 0);
 }
@@ -353,8 +353,8 @@ namespace n002d2a30 {
 u32 func_002cff98(u32, u32, u32, u32) asm("_Z13func_002cff98jjjj");
 extern u8 D_00362230 asm("D_00362230");
 /*TARGET 002d2a30*/
-u32 func_002d2a30(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d2a30jjjj");
-u32 func_002d2a30(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGOarashi__PadToMovement(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Ti__MGOarashi__PadToMovementjjjj");
+u32 Ti__MGOarashi__PadToMovement(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00362230;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -370,8 +370,8 @@ void func_00105110(void*) asm("func_00105110");
 u8 func_002cff98(void*) asm("func_002cff98");
 extern u8 D_00362230[] asm("D_00362230");
 /*TARGET 002d2a58*/
-void func_002d2a58(void** p) asm("func_002d2a58");
-void func_002d2a58(void** p) {
+void Ti__MGOarashi__dtor_delete(void** p) asm("Ti__MGOarashi__dtor_delete");
+void Ti__MGOarashi__dtor_delete(void** p) {
     *p = D_00362230;
     func_002cff98(p);
     func_00105110(p);

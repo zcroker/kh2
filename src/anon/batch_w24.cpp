@@ -125,7 +125,7 @@ s32 func_00143fc8(void*, u32);
 extern u8 D_00352b00;
 s32 func_001dccc8(u32* p, u8 flag);  // 0x001dccc8: definition moved into src/anon/unit_001dbfd8.cpp
 
-s32 func_002f1670(void*);
+s32 dk__Shake__exec(void*);
 void func_001024a8(u32);
 extern u8 D_01dad990;
 void sa__shakeTask(u32 a);  // 0022cf18: moved to src/sasa/event_layout.cpp (linked unit)
@@ -162,7 +162,7 @@ void sound_wait_transfer(u32 a);  // 0x002ba7c8: definition moved into src/anon/
 void func_002baa60(u8*);
 u32* bar_find_nth(u32, s32, u32);  // entry_array_find_nth
 void SOUND__voicePlay(u32, u32, s32, s32);
-void func_002be568(u8* p, u32 x);  // 0x002be568: definition moved into src/anon/unit_002be020.cpp
+void worldmap__Libretto__playVoice(u8* p, u32 x);  // 0x002be568: definition moved into src/anon/unit_002be020.cpp
 
 // dk::WM_TOTAL_INFO::fadeout
 void wm_total_info_fadeout(void*) asm("_ZN2dk13WM_TOTAL_INFO7fadeoutEv");
@@ -179,7 +179,7 @@ extern void* D_00362908[];
 s32 Ti__MGHachimitsuPo__MGHachimitsuPo(u8* p, u32 a, u32 b);  // 0x002db858: definition moved into src/anon/unit_002da040.cpp
 
 void func_00195858(u8*, s32);
-void func_002ece98(u32, u8* o);  // 0x002ece98: definition moved into src/anon/unit_002ecdb0.cpp
+void Ts__ACTION_LIMIT_PETERPAN__start(u32, u8* o);  // 0x002ece98: definition moved into src/anon/unit_002ecdb0.cpp
 
 // 002ee778 menu::Mode::start: moved to src/menu/tutorial_widget.cpp
 
@@ -194,16 +194,16 @@ struct Mgr20 { u8 _0[20]; VObj* o; };
 extern Mgr20* D_00347f80m asm("D_00347f80");
 extern void* D_00347e60[];
 void func_00239870(u8*);
-void func_0031a840(u8*);
-void func_0031a548(u8* p);  // 0x0031a548: definition moved into src/anon/unit_003197d0.cpp
+void dk__Obj2D__dtor_base(u8*);
+void dk__TREASURE_PRIZE_INFO__dtor_delete(u8* p);  // 0x0031a548: definition moved into src/anon/unit_003197d0.cpp
 
 extern void* D_00348590[];
 extern void* D_00347f98[];
-void func_0031b070(u8* p);  // 0x0031b070: definition moved into src/anon/unit_003197d0.cpp
+void dk__COMMAND_DRAW__dtor(u8* p);  // 0x0031b070: definition moved into src/anon/unit_003197d0.cpp
 
 extern void* D_0035eb98[];
 void YI__LAYOUT__dtor(u8*);  // set_vtbl_36eae8_then_call
 void YI__IMAGE_FREEZE__dtor(u8*);  // set_vtbl_36eac8_then_call
-void func_0031cd90(u8* p);  // 0x0031cd90: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__Layout__dtor(u8* p);  // 0x0031cd90: definition moved into src/anon/unit_0031b9e0.cpp
 
 }

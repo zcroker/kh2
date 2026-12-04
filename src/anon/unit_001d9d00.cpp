@@ -137,11 +137,11 @@ namespace n001d9eb0 {
 // 0x001d7a50: definition moved into src/anon/unit_001d7458.cpp
 
 extern u32 D_00352908 asm("D_00352908");
-void func_001980d0(void*, u32, u32, u32) asm("func_001980d0");
+void YS__STDOBJ__STDOBJ_base(void*, u32, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
 /*TARGET 001d9eb0*/
 void func_001d9eb0(u8* p, u32 a, u32 b) asm("func_001d9eb0");
 void func_001d9eb0(u8* p, u32 a, u32 b) {
-    func_001980d0(p, a, 10, b);
+    YS__STDOBJ__STDOBJ_base(p, a, 10, b);
     *(u32*)(p + 2552) = 0;
     *(u32*)(p + 2548) = 0;
     *(void**)p = &D_00352908;
@@ -151,7 +151,7 @@ void func_001d9eb0(u8* p, u32 a, u32 b) {
 // 001d9ef0 (was src/anon/batch_w19.cpp)
 namespace n001d9ef0 {
 // entry_array_find_nth
-void func_001980d0(void*, u32, s32, u32) asm("func_001980d0");
+void YS__STDOBJ__STDOBJ_base(void*, u32, s32, u32) asm("YS__STDOBJ__STDOBJ_base");
 extern u8 D_00352908[] asm("D_00352908");
 /*TARGET 001d9ef0*/
 // 0x001d5030: definition moved into src/anon/unit_001d4f40.cpp
@@ -160,7 +160,7 @@ void YS__JIGSAWPIECE__JIGSAWPIECE(u8* p, u32 a, u32 b) asm("YS__JIGSAWPIECE__JIG
 // 0x001d5030: definition moved into src/anon/unit_001d4f40.cpp
 
 void YS__JIGSAWPIECE__JIGSAWPIECE(u8* p, u32 a, u32 b) {
-    func_001980d0(p, a, 10, b);
+    YS__STDOBJ__STDOBJ_base(p, a, 10, b);
     *(u32*)(p + 0x9f8) = 0;
     *(u32*)(p + 0x9f4) = 0;
     *(void**)p = D_00352908;
@@ -1056,11 +1056,11 @@ namespace n001db598 {
 /*TARGET 001db598*/
 // 0x001d7eb8: definition moved into src/anon/unit_001d7458.cpp
 
-void func_001db598(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001db598jjjj");
+void sys_table_set_enmp(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_enmpjjjj");
 // 0x001d7eb8: definition moved into src/anon/unit_001d7458.cpp
 
 extern u8 D_01d5baac asm("D_01d5baac");
-void func_001db598(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_enmp(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)&D_01d5baac) = (u32)a0;
 }
 }  // namespace n001db598
@@ -1075,13 +1075,13 @@ struct NoTail { ~NoTail() {} };
 struct S1db { u32 a; u32 n; u8 data[1]; };
 extern S1db* D_01d5baac asm("D_01d5baac");
 extern char D_00321b28[] asm("D_00321b28");
-int func_002fd248(int, void*, u32, int, const char*) asm("func_002fd248");
+int bsearch(int, void*, u32, int, const char*) asm("bsearch");
 /*TARGET 001db5a8*/
 void YS__ENEMYPARAM__Get(int id) asm("YS__ENEMYPARAM__Get");
 void YS__ENEMYPARAM__Get(int id) {
     NoTail nt;
-    if (!func_002fd248(id, D_01d5baac->data, D_01d5baac->n, 92, D_00321b28))
-        func_002fd248(69, D_01d5baac->data, D_01d5baac->n, 92, D_00321b28);
+    if (!bsearch(id, D_01d5baac->data, D_01d5baac->n, 92, D_00321b28))
+        bsearch(69, D_01d5baac->data, D_01d5baac->n, 92, D_00321b28);
 }
 }  // namespace n001db5a8
 

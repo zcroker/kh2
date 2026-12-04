@@ -71,7 +71,7 @@ extern "C" const char D_0036d060[24] __attribute__((aligned(4))) = "00worldpoint
 namespace n00195e28 {
 extern u8 D_003502d8[] asm("D_003502d8");
 extern u8 D_0032bae0[] asm("D_0032bae0");
-void func_001980d0(u8*, u32, s32, u32) asm("func_001980d0");
+void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32) asm("YS__STDOBJ__STDOBJ_base");
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 s32 func_0016a020(u8*) asm("func_0016a020");
 s32 YS__WORLDPOINT__AreaToNum(u8, u8) asm("YS__WORLDPOINT__AreaToNum");
@@ -79,7 +79,7 @@ void func_001963c8(s32) asm("func_001963c8");
 void func_00195e28(u8* p, u32 a, u32 b) asm("func_00195e28");
 void func_00195e28(u8* p, u32 a, u32 b)
 {
-    func_001980d0(p, a, 7, b);
+    YS__STDOBJ__STDOBJ_base(p, a, 7, b);
     *(u32*)(p + 2552) = 0;
     *(void**)p = D_003502d8;
     p[2557] = 1;
@@ -97,7 +97,7 @@ void func_00195e28(u8* p, u32 a, u32 b)
 namespace n00195ed8 {
 extern u8 D_003502d8[] asm("D_003502d8");
 extern u8 D_0032bae0a[] asm("D_0032bae0");
-void func_001980d0(u8*, u32, s32, u32) asm("func_001980d0");
+void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32) asm("YS__STDOBJ__STDOBJ_base");
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 s32 func_0016a020(u8*) asm("func_0016a020");
 s32 YS__WORLDPOINT__AreaToNum(u8, u8) asm("YS__WORLDPOINT__AreaToNum");
@@ -105,7 +105,7 @@ void func_001963c8(s32) asm("func_001963c8");
 void YS__SAVEPOINT__SAVEPOINT(u8* p, u32 a, u32 b) asm("YS__SAVEPOINT__SAVEPOINT");
 void YS__SAVEPOINT__SAVEPOINT(u8* p, u32 a, u32 b)
 {
-    func_001980d0(p, a, 7, b);
+    YS__STDOBJ__STDOBJ_base(p, a, 7, b);
     *(u32*)(p + 2552) = 0;
     *(void**)p = D_003502d8;
     p[2557] = 1;

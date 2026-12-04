@@ -19,12 +19,12 @@
 
 // ---- 0018aac0 gap: C2 copy of the YS::NPC constructor 0x18aba0 (never written before)
 namespace n0018aac0 {
-void func_001980d0(void*) asm("func_001980d0");
+void YS__STDOBJ__STDOBJ_base(void*) asm("YS__STDOBJ__STDOBJ_base");
 void func_0018c420(void*) asm("func_0018c420");
 extern void* D_0034ee90[] asm("D_0034ee90");
 void func_0018aac0(u8* p) asm("func_0018aac0");
 void func_0018aac0(u8* p) {
-    func_001980d0(p);
+    YS__STDOBJ__STDOBJ_base(p);
     *(void**)p = D_0034ee90;
     *(f32*)(p + 2596) = *(f32*)(p + 2592) = 0.0f;
     *(u32*)(p + 2608) = 0;
@@ -50,12 +50,12 @@ void func_0018aac0(u8* p) {
 
 // ---- 0018aba0 from src/anon/batch_w84.cpp
 namespace n0018aba0 {
-void func_001980d0(void*) asm("func_001980d0");
+void YS__STDOBJ__STDOBJ_base(void*) asm("YS__STDOBJ__STDOBJ_base");
 void func_0018c420(void*) asm("func_0018c420");
 extern void* D_0034ee90[] asm("D_0034ee90");
 void YS__NPC__NPC(u8* p) asm("YS__NPC__NPC");
 void YS__NPC__NPC(u8* p) {
-    func_001980d0(p);
+    YS__STDOBJ__STDOBJ_base(p);
     *(void**)p = D_0034ee90;
     *(f32*)(p + 2596) = *(f32*)(p + 2592) = 0.0f;
     *(u32*)(p + 2608) = 0;

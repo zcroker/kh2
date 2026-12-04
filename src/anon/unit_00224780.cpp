@@ -40,7 +40,7 @@ extern u8 D_0035dadd asm("D_0035dadd");
 extern u32 D_0035dacc asm("D_0035dacc");
 extern u32 D_0035dac8 asm("D_0035dac8");
 extern u32 D_0035dad8 asm("D_0035dad8");
-void func_00224940(void) asm("func_00224940");
+void musical_combo_pending_clear(void) asm("musical_combo_pending_clear");
 void u_call4_00224780(u32, u32, u32, u32) asm("_Z16u_call4_00224780jjjj");
 /*TARGET 00224780*/
 void u_call4_00224780(u32 a0, u32, u32, u32) asm("_Z16u_call4_00224780jjjj");
@@ -53,7 +53,7 @@ void u_call4_00224780(u32 a0, u32, u32, u32) {
     D_0035dac8 = 0;
     D_0035dacc = 0;
     D_0035dad8 = 0;
-    func_00224940();
+    musical_combo_pending_clear();
 }
 }  // namespace n00224780
 
@@ -246,8 +246,8 @@ u32 func_00224930(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00224940 (was src/anon/tiny.cpp)
 namespace n00224940 {
 /*TARGET 00224940*/
-void func_00224940(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00224940jjjj");
-void func_00224940(u32 a0, u32 a1, u32 a2, u32 a3) {
+void musical_combo_pending_clear(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27musical_combo_pending_clearjjjj");
+void musical_combo_pending_clear(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u8*)((u32)&D_0035dadc) = (u8)0;
 }
 }  // namespace n00224940
@@ -257,8 +257,8 @@ namespace n00224950 {
 extern u8 D_0035dadc asm("D_0035dadc");
 extern u32 D_0035dae0 asm("D_0035dae0");
 /*TARGET 00224950*/
-void func_00224950(u32 a) asm("func_00224950");
-void func_00224950(u32 a) {
+void musical_combo_pending_set(u32 a) asm("musical_combo_pending_set");
+void musical_combo_pending_set(u32 a) {
     D_0035dadc = 1;
     D_0035dae0 = a;
 }
@@ -267,8 +267,8 @@ void func_00224950(u32 a) {
 // 00224968 (was src/anon/tiny.cpp)
 namespace n00224968 {
 /*TARGET 00224968*/
-u32 func_00224968(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00224968jjjj");
-u32 func_00224968(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 musical_combo_pending_is_set(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28musical_combo_pending_is_setjjjj");
+u32 musical_combo_pending_is_set(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -280,8 +280,8 @@ u32 func_00224968(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00224978 (was src/anon/tiny.cpp)
 namespace n00224978 {
 /*TARGET 00224978*/
-u32 func_00224978(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00224978jjjj");
-u32 func_00224978(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 musical_combo_pending_value(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27musical_combo_pending_valuejjjj");
+u32 musical_combo_pending_value(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -293,8 +293,8 @@ u32 func_00224978(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00224988 (was src/anon/tiny.cpp)
 namespace n00224988 {
 /*TARGET 00224988*/
-u32 func_00224988(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00224988jjjj");
-u32 func_00224988(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_byte_36dad5
+u32 musical_end_flag_get(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20musical_end_flag_getjjjj");
+u32 musical_end_flag_get(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_byte_36dad5
     (void)a0;
     (void)a1;
     (void)a2;
@@ -309,10 +309,10 @@ extern u32 D_0035dadd asm("D_0035dadd");
 /*TARGET 00224998*/
 // 0x001e7008: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_00224998(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00224998jjjj");
+void musical_end_flag_set(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20musical_end_flag_setjjjj");
 // 0x001e7008: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_00224998(u32 a0, u32 a1, u32 a2, u32 a3) {
+void musical_end_flag_set(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -347,8 +347,8 @@ u32 sa__MUSICAL__getStage(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36dac
 namespace n002249c8 {
 extern u32 D_0035dade asm("D_0035dade");
 /*TARGET 002249c8*/
-void func_002249c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002249c8jjjj");
-void func_002249c8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void musical_result_flag_set(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23musical_result_flag_setjjjj");
+void musical_result_flag_set(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -360,8 +360,8 @@ void func_002249c8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002249d8 (was src/anon/tiny.cpp)
 namespace n002249d8 {
 /*TARGET 002249d8*/
-void func_002249d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002249d8jjjj");
-void func_002249d8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void musical_result_flag_clear(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25musical_result_flag_clearjjjj");
+void musical_result_flag_clear(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u8*)((u32)&D_0035dade) = (u8)0;
 }
 }  // namespace n002249d8
@@ -369,8 +369,8 @@ void func_002249d8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002249e8 (was src/anon/tiny.cpp)
 namespace n002249e8 {
 /*TARGET 002249e8*/
-u32 func_002249e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002249e8jjjj");
-u32 func_002249e8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_byte_36dad6
+u32 musical_result_flag_get(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23musical_result_flag_getjjjj");
+u32 musical_result_flag_get(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_byte_36dad6
     (void)a0;
     (void)a1;
     (void)a2;
@@ -386,9 +386,9 @@ void func_001c11a8(s32) asm("func_001c11a8");
 s32 sa__MUSICAL__getSuccessNg() asm("sa__MUSICAL__getSuccessNg");
 s32 sa__MUSICAL__getScore() asm("sa__MUSICAL__getScore");
 u32 sa__MUSICAL__getStage() asm("sa__MUSICAL__getStage");
-void func_002249c8() asm("func_002249c8");
-void func_002249d8() asm("func_002249d8");
-s32 func_002249e8() asm("func_002249e8");
+void musical_result_flag_set() asm("musical_result_flag_set");
+void musical_result_flag_clear() asm("musical_result_flag_clear");
+s32 musical_result_flag_get() asm("musical_result_flag_get");
 s32 func_00225260() asm("func_00225260");
 void func_00228518() asm("func_00228518");
 void func_00228590() asm("func_00228590");
@@ -398,30 +398,30 @@ void sa__MUSICAL__result(void) asm("sa__MUSICAL__result");
 void sa__MUSICAL__result(void) {
     func_001c11a8(8);
     YS__SELECTOR__SetPauseMode(0xC);
-    func_002249c8();
+    musical_result_flag_set();
     if (func_00225260() == 0) {
         switch (sa__MUSICAL__getStage()) {
         case 1:
-            if (sa__MUSICAL__getSuccessNg() == 5) func_002249d8();
+            if (sa__MUSICAL__getSuccessNg() == 5) musical_result_flag_clear();
             break;
         case 2:
-            if (D_0035dac8 < 5) func_002249d8();
+            if (D_0035dac8 < 5) musical_result_flag_clear();
             break;
         case 3:
-            if (sa__MUSICAL__getScore() < 6000) func_002249d8();
+            if (sa__MUSICAL__getScore() < 6000) musical_result_flag_clear();
             break;
         case 4:
-            if (sa__MUSICAL__getScore() < 8000) func_002249d8();
+            if (sa__MUSICAL__getScore() < 8000) musical_result_flag_clear();
             break;
         case 5:
-            if (sa__MUSICAL__getScore() < 30000) func_002249d8();
+            if (sa__MUSICAL__getScore() < 30000) musical_result_flag_clear();
             break;
         default:
-            if (sa__MUSICAL__getScore() == 0) func_002249d8();
+            if (sa__MUSICAL__getScore() == 0) musical_result_flag_clear();
             break;
         }
     }
-    if (func_002249e8() == 1) {
+    if (musical_result_flag_get() == 1) {
         func_00228518();
         return;
     }
@@ -439,7 +439,7 @@ void func_00224b08(u32 a0) {
         return;
     }
 
-    func_00224998();
+    musical_end_flag_set();
     sa__MUSICAL_2D__leave();  // to_1397d8_arg11
     func_00102448(s0, 1);
     func_0022b948();
@@ -470,7 +470,7 @@ u32 func_00224b60(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00224b88 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00224b88 {
 // get_global_36dac0
-extern "C" s32 func_002249e8(...) asm("func_002249e8");
+extern "C" s32 musical_result_flag_get(...) asm("musical_result_flag_get");
 // 0x0013f1e8: definition moved into src/anon/unit_0013ef70.cpp
 
 extern "C" u32 func_001024a8(...) asm("func_001024a8");
@@ -481,7 +481,7 @@ extern "C" u32 func_001991a8(...) asm("func_001991a8");
 void func_00224b88(u32 a0) asm("_Z13func_00224b88j");
 void func_00224b88(u32 a0) {
     u32 s0 = a0;
-    s32 v = func_002249e8(a0);  // get_global_byte_36dad6
+    s32 v = musical_result_flag_get(a0);  // get_global_byte_36dad6
     if (v == 1) {
         func_001991a8(18, 0);
     } else {
@@ -494,7 +494,7 @@ void func_00224b88(u32 a0) {
 // 00224bd0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00224bd0 {
 extern u8  D_00220000 asm("D_00220000");
-u32 func_00224988(...) asm("func_00224988");
+u32 musical_end_flag_get(...) asm("musical_end_flag_get");
 u32 func_00224e90(...) asm("func_00224e90");
 // 001a7530: static initialiser, now made by gcc in src/anon/unit_001a6a10.cpp
 
@@ -505,7 +505,7 @@ void func_00224bd0() {
     if (func_00224e90() == 0) {
         return;
     }
-    if (func_00224988() != 0) {  // get_global_byte_36dad5
+    if (musical_end_flag_get() != 0) {  // get_global_byte_36dad5
         func_00102c18(1, 14990, (u32)((u8*)&D_00220000 + 19336u));
     }
 }
@@ -608,7 +608,7 @@ void func_00224e28() {
         return;
     }
 
-    if (func_00224988() == 0) {  // get_global_byte_36dad5
+    if (musical_end_flag_get() == 0) {  // get_global_byte_36dad5
         sa__MUSICAL_2D__leave();  // to_1397d8_arg11
         dk__Obj2D__destroyLoopExec();
         func_0022b948();
@@ -636,15 +636,15 @@ u32 func_00224e90(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00224ea0 (was src/anon/auto80_199_queue.cpp)
 namespace n00224ea0 {
 /*TARGET 00224ea0*/
-void func_00224ea0(u32 a0) asm("_Z13func_00224ea0j");
-void func_00224ea0(u32 a0) {
+void sa__EVENT__set_bin_musical_scene(u32 a0) asm("_Z32sa__EVENT__set_bin_musical_scenej");
+void sa__EVENT__set_bin_musical_scene(u32 a0) {
     u32 s0 = a0;
     if (sa__EVENT__checkStart(*(s16*)(a0 + 4)) != 0) {
         return;
     }
 
-    s32 v = func_00224968() ? func_00224978() : *(s16*)(s0 + 6);
-    func_00224940();
+    s32 v = musical_combo_pending_is_set() ? musical_combo_pending_value() : *(s16*)(s0 + 6);
+    musical_combo_pending_clear();
     sa__EVENT__setJumpMode(v);
 }
 }  // namespace n00224ea0
@@ -2584,7 +2584,7 @@ void sa__EVENT__set_bgm_seq(Cmd*, void*) asm("sa__EVENT__set_bgm_seq");
 void sa__EVENT__set_bgm_send(Cmd*, void*) asm("sa__EVENT__set_bgm_send");
 void sa__EVENT__set_bin_seq_objcamera(Cmd*, void*) asm("sa__EVENT__set_bin_seq_objcamera");
 void sa__EVENT__set_bin_musical_target(Cmd*, void*) asm("sa__EVENT__set_bin_musical_target");
-void func_00224ea0(Cmd*, void*) asm("func_00224ea0");
+void sa__EVENT__set_bin_musical_scene(Cmd*, void*) asm("sa__EVENT__set_bin_musical_scene");
 void sa__EVENT__set_bin_vib_data(Cmd*, void*) asm("sa__EVENT__set_bin_vib_data");
 void sa__EVENT__set_lookat_seq(Cmd*, void*) asm("sa__EVENT__set_lookat_seq");
 void sa__EVENT__set_shadow_alpha_seq(Cmd*, void*) asm("sa__EVENT__set_shadow_alpha_seq");
@@ -2671,7 +2671,7 @@ void sa__EVENT__event_ctrl(void* th) {
         case 48: sa__EVENT__set_bgm_send(c, th); break;
         case 49: sa__EVENT__set_bin_seq_objcamera(c, th); break;
         case 51: sa__EVENT__set_bin_musical_target(c, th); break;
-        case 52: func_00224ea0(c, th); break;
+        case 52: sa__EVENT__set_bin_musical_scene(c, th); break;
         case 53: sa__EVENT__set_bin_vib_data(c, th); break;
         case 54: sa__EVENT__set_lookat_seq(c, th); break;
         case 55: sa__EVENT__set_shadow_alpha_seq(c, th); break;

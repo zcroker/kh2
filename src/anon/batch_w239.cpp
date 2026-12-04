@@ -2,7 +2,7 @@
 
 extern "C" {
 void* func_00294000(s32);
-s32 func_002ab100(s32);  // test_bit_global_c
+s32 Tz__JmNewInfo__isMiniGameNew(s32);  // test_bit_global_c
 extern u8* D_0035f610;
 s32 Tz__JmNewInfo__isWorldMiniGameNew(s32 id);  // 0x002ab2b0: definition moved into src/anon/unit_002a99c8.cpp
 

@@ -39,7 +39,7 @@ void* YS__OBJ__Each(void*);
 u32 func_001c0cd8(void*);
 void func_001c0e60(void*);
 void func_001d7cd0(void*);
-void func_002fee78(void*, const char*, u32, void*);
+void sprintf(void*, const char*, u32, void*);
 void YS__OBJENTRY__ReadRequest(u32, s32, u32);
 u32 func_001bb4a0(void);
 u8* func_001bbcb0(void);
@@ -59,11 +59,11 @@ void func_001c11a8(u32);
 void func_00197780(void);
 void YS__EVENT__LayerOn(void);
 void func_00139858(u32);
-void func_002e70b0(void*);
+void Ti__Afp__dtor(void*);
 void func_00106420(void*);
-u8 func_002cea28(void*);
+u8 Ti__MiniGame__dtor_base(void*);
 void func_0016c2b0(Q16*, u32);
-s32 func_002ffd00(void*, u32, u32);  // fprintf_stream_va
+s32 vfprintf(void*, u32, u32);  // fprintf_stream_va
 void YI__LAYOUT__dtor(void*);  // set_vtbl_36eae8_then_call
 void YI__IMAGE_FREEZE__dtor(void*);  // set_vtbl_36eac8_then_call
 void func_0023ee68(void*);
@@ -181,15 +181,15 @@ u8* func_002924d0(u8* p, u32 a);  // 002924d0: moved to src/anon/unit_00290f78.c
 void Tz__JmCollection__Exit(void);  // 0x00299550: definition moved into src/anon/unit_002982f0.cpp
 
 // Set bit n in a bitset at +0x94 (stores only when it changes).
-void func_002aae30(u32 n);  // 0x002aae30: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmNewInfo__SetQuestFlg(u32 n);  // 0x002aae30: definition moved into src/anon/unit_002a99c8.cpp
 
-void func_002be7b8(u8* p, u32 a, u32 b);  // 0x002be7b8: definition moved into src/anon/unit_002be020.cpp
+void worldmap__Obj__ctor(u8* p, u32 a, u32 b);  // 0x002be7b8: definition moved into src/anon/unit_002be020.cpp
 
 void func_002bfb40(void);  // 0x002bfb40: definition moved into src/anon/unit_002bebd0.cpp
 
 u32 Ti__MiniGame__is_enable_unit(u32 a);  // 002cebc8: moved to src/taito/minigame_base.cpp (linked unit)
 
-u8 func_002e0e70(u8* p);  // 0x002e0e70: definition moved into src/anon/unit_002de3c8.cpp
+u8 Ti__MG_ALEscape__dtor(u8* p);  // 0x002e0e70: definition moved into src/anon/unit_002de3c8.cpp
 
 // 002e3840: moved to src/anon/unit_002e2f08.cpp
 
@@ -198,9 +198,9 @@ void func_002f47d8(void* d, void* m, void* v, u32 f);  // 0x002f47d8: definition
 
 // vsprintf-style: format into buf through a string FILE.
 struct StrFile { u8* p; u32 r; u32 w; u16 flags; u16 file; u8* base; u32 size; u32 pad[15]; u32 data; u32 pad2[2]; };
-s32 func_00301550(u8* buf, u32 fmt, u32 ap);  // 0x00301550: definition moved into src/newlib/libc/vsprintf.c
+s32 vsprintf(u8* buf, u32 fmt, u32 ap);  // 0x00301550: definition moved into src/newlib/libc/vsprintf.c
 
-void func_0031ce70(u8* p);  // 0x0031ce70: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__CacheBuffLayout__dtor_delete(u8* p);  // 0x0031ce70: definition moved into src/anon/unit_0031b9e0.cpp
 
 void func_00320198(u8* p);  // 0x00320198: definition moved into src/anon/unit_0031f2f8.cpp
 }

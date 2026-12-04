@@ -33,19 +33,19 @@ s8* func_00276568(void) asm("func_00276568");
 s32 Tz__JmDiagram__GetNewInfo(s32, s32) asm("Tz__JmDiagram__GetNewInfo");
 s32 Tz__JmComplete__isDiagramComp(s32, s32) asm("Tz__JmComplete__isDiagramComp");
 s32 Tz__JmNewInfo__isStoryNew(s32, s32) asm("Tz__JmNewInfo__isStoryNew");
-s32 func_002ac110(s32, s32) asm("func_002ac110");
+s32 Tz__JmNewInfo__isStoryHist(s32, s32) asm("Tz__JmNewInfo__isStoryHist");
 s32 Tz__JmComplete__isStoryComp(s32) asm("Tz__JmComplete__isStoryComp");
-s32 func_002aa668(s32, s32) asm("func_002aa668");
-s32 func_002aa788(s32, s32) asm("func_002aa788");
+s32 Tz__JmNewInfo__isAlbumNew(s32, s32) asm("Tz__JmNewInfo__isAlbumNew");
+s32 Tz__JmNewInfo__isAlbumHist(s32, s32) asm("Tz__JmNewInfo__isAlbumHist");
 s32 Tz__JmComplete__isAlbumComp(s32) asm("Tz__JmComplete__isAlbumComp");
 s32 Tz__JmTreasure__isNoneTreasureWorld(s32) asm("Tz__JmTreasure__isNoneTreasureWorld");
 s32 Tz__JmNewInfo__isTreasureNew(s32) asm("Tz__JmNewInfo__isTreasureNew");
-s32 func_002ab620(s32) asm("func_002ab620");
+s32 Tz__JmNewInfo__isTreasureHist(s32) asm("Tz__JmNewInfo__isTreasureHist");
 s32 Tz__JmComplete__isTreasureComp(s32) asm("Tz__JmComplete__isTreasureComp");
 s32 Tz__JmPuzzle__isEnable(void) asm("Tz__JmPuzzle__isEnable");
 s32 func_00276c18(void) asm("func_00276c18");
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32) asm("Tz__JmNewInfo__isPuzzleInfoNew");
-s32 func_002ac800(s32) asm("func_002ac800");
+s32 Tz__JmNewInfo__isPuzzleInfoHist(s32) asm("Tz__JmNewInfo__isPuzzleInfoHist");
 s32 func_002ae890(s32) asm("func_002ae890");
 s32 Tz__JmNewInfo__isNaviNew(s32) asm("Tz__JmNewInfo__isNaviNew");
 s32 Tz__JmNewInfo__isNaviHist(s32) asm("Tz__JmNewInfo__isNaviHist");
@@ -84,24 +84,24 @@ void Tz__JmReport__SetupSelMess(void)
             break;
         case 1:
             a = Tz__JmNewInfo__isStoryNew(*func_00276568(), -1);
-            b = func_002ac110(*func_00276568(), -1);
+            b = Tz__JmNewInfo__isStoryHist(*func_00276568(), -1);
             c = Tz__JmComplete__isStoryComp(*func_00276568());
             break;
         case 2:
-            a = func_002aa668(*func_00276568(), -1);
-            b = func_002aa788(*func_00276568(), -1);
+            a = Tz__JmNewInfo__isAlbumNew(*func_00276568(), -1);
+            b = Tz__JmNewInfo__isAlbumHist(*func_00276568(), -1);
             c = Tz__JmComplete__isAlbumComp(*func_00276568());
             break;
         case 3:
             if (Tz__JmTreasure__isNoneTreasureWorld(*func_00276568())) continue;
             a = Tz__JmNewInfo__isTreasureNew(*func_00276568());
-            b = func_002ab620(*func_00276568());
+            b = Tz__JmNewInfo__isTreasureHist(*func_00276568());
             c = Tz__JmComplete__isTreasureComp(*func_00276568());
             break;
         case 4:
             if (!Tz__JmPuzzle__isEnable() && !func_00276c18()) continue;
             a = Tz__JmNewInfo__isPuzzleInfoNew(*func_00276568());
-            b = func_002ac800(*func_00276568());
+            b = Tz__JmNewInfo__isPuzzleInfoHist(*func_00276568());
             c = func_002ae890(*func_00276568());
             break;
         case 5:

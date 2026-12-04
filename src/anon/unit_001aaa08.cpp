@@ -33,7 +33,7 @@ extern s8 D_0036d740[8] asm("D_0036d740");
 extern s8 D_0036d748[8] asm("D_0036d748");
 extern s8 D_0036d750[8] asm("D_0036d750");
 void YS__FONT__InitTexture(void) asm("YS__FONT__InitTexture");
-void func_002fee78(char*, const char*, ...) asm("func_002fee78");
+void sprintf(char*, const char*, ...) asm("sprintf");
 void* YS__DATABUFF__ReadBar(void*) asm("YS__DATABUFF__ReadBar");
 W1963Res* bar_find_nth(void*, s32, s32) asm("bar_find_nth");
 W1963Res* bar_find_named(void*, s32, s32, s32) asm("bar_find_named");
@@ -46,7 +46,7 @@ void YS__FONT__Init(void)
     W1963Ent* e = D_01c6cc60;
     YS__FONT__InitTexture();
     s32 f = 0;
-    func_002fee78(buf, D_00350a28, D_0033caf4);
+    sprintf(buf, D_00350a28, D_0033caf4);
     void* h = YS__DATABUFF__ReadBar(buf);
     u32 v = bar_find_named(h, 2, TAG(D_0036d740), 0)->data;
     e[5].d1c = v;
@@ -73,7 +73,7 @@ void YS__FONT__Init(void)
 
 // 001aabd8 (from src/anon/batch_w96.cpp)
 namespace n001aabd8 {
-void func_002fee78(char*, const char*, ...) asm("func_002fee78");
+void sprintf(char*, const char*, ...) asm("sprintf");
 u32 YS__CACHE_BUFF__FixAlloc(u32) asm("YS__CACHE_BUFF__FixAlloc");
 void func_00168328(char*, u32) asm("func_00168328");
 u8* bar_find_nth(u32, u32, u32) asm("bar_find_nth");
@@ -86,7 +86,7 @@ void YS__FONT__InitTexture(void) {
     char path[48];
     u32 h;
     u32 p;
-    func_002fee78(path, D_00350a2c, D_0033caf4);
+    sprintf(path, D_00350a2c, D_0033caf4);
     h = YS__CACHE_BUFF__FixAlloc(0x80000);                   
     func_00168328(path, h);
     p = *(u32*)(bar_find_nth(h, 36, 0) + 8);                         
@@ -119,8 +119,8 @@ namespace n001aadb0 {
 extern u8 D_01c6cd20[] asm("D_01c6cd20");
 void YI__IMAGE__Init(void*, u32) asm("YI__IMAGE__Init");
 void YI__IMAGE__InitLoadImage(void*) asm("YI__IMAGE__InitLoadImage");
-void func_001aadb0(u32 a) asm("func_001aadb0");
-void func_001aadb0(u32 a) {
+void YS__FONT__SetImage(u32 a) asm("YS__FONT__SetImage");
+void YS__FONT__SetImage(u32 a) {
     YI__IMAGE__Init(D_01c6cd20, a);
     YI__IMAGE__InitLoadImage(D_01c6cd20);                            
 }
@@ -176,8 +176,8 @@ u32 func_001aae68(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001aae80 (from src/anon/tiny_leaf.cpp)
 namespace n001aae80 {
-u32 func_001aae80(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001aae80");
-u32 func_001aae80(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__FONT__get_width(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__FONT__get_width");
+u32 YS__FONT__get_width(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     r15 = *(u32*)((u32)r4 + (s32)(28));
     r15 = (u32)(r15 + r5);

@@ -42,7 +42,7 @@ Ent* YS__JIGSAW__Each(Ent*);
 s32 YS__JIGSAW__is_get(Ent*);
 s32 func_00181500(u16);
 
-void func_002ac2e8(void);  // 0x002ac2e8: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmNewInfo__CheckPuzzle(void);  // 0x002ac2e8: definition moved into src/anon/unit_002a99c8.cpp
 }
 }
 

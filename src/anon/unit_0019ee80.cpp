@@ -334,16 +334,16 @@ void func_0019f4e8(u32* p, u32 n) {
 
 // ---- 0019f528 from src/anon/auto200_999.cpp
 namespace n0019f528 {
-u32 func_0019f528(u32 a0, u32 a1) asm("_Z13func_0019f528jj");
-u32 func_0019f528(u32 a0, u32 a1) {
+u32 bitset_test(u32 a0, u32 a1) asm("_Z11bitset_testjj");
+u32 bitset_test(u32 a0, u32 a1) {
     return (((u32 *)a0)[a1 >> 5] & (1 << (a1 & 0x1f))) != 0;
 }
 }  // namespace n0019f528
 
 // ---- 0019f550 from src/anon/tiny_leaf_more.cpp
 namespace n0019f550 {
-u32 func_0019f550(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0019f550jjjj");
-u32 func_0019f550(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 bitset_test_after_count(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23bitset_test_after_countjjjj");
+u32 bitset_test_after_count(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
     r15 = (u32)(r5 >> 5);
     r14 = (u32)((s32)0u + (1));
@@ -498,11 +498,11 @@ extern u32 D_0033caf4 asm("D_0033caf4");
 extern u32 D_00350470 asm("D_00350470");
 extern u32 D_01c62fb0 asm("D_01c62fb0");
 u32 YS__DATABUFF__ReadBar(...) asm("YS__DATABUFF__ReadBar");
-u32 func_002fee78(...) asm("func_002fee78");
+u32 sprintf(...) asm("sprintf");
 void func_0019f790() asm("_Z13func_0019f790v");
 void func_0019f790() {
     u8 sp[48];
-    func_002fee78(sp, D_00350470, D_0033caf4);
+    sprintf(sp, D_00350470, D_0033caf4);
     D_01c62fb0 = YS__DATABUFF__ReadBar(sp);
 }
 }  // namespace n0019f790

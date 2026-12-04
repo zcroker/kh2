@@ -32,24 +32,24 @@ extern u8 D_01d9e360;
 // Member-wise copy (skips the word at 0); the 16-byte rows copy as alias-set-0 block moves.
 W264Blk* func_0031a068(W264Blk* d, W264Blk* s);  // 0x0031a068: definition moved into src/anon/unit_003197d0.cpp
 
-f32 func_001eeb90(u8);
-s8 func_001eeb60(s8, f32);  // fix8_mul_sub
+f32 ppp_srand_cv_vrand2(u8);
+s8 ppp_srand_cv_scale(s8, f32);  // fix8_mul_sub
 void pppSRandCV(u8* base, const W264In8* in, u8* desc);  // 0x001eec28: definition moved into src/anon/unit_001ec098.cpp
 
-f32 func_001eed88(u8);
-s8 func_001eed60(s8, f32);  // fix8_mul_b
+f32 ppp_srand_up_cv_vrand2(u8);
+s8 ppp_srand_up_cv_scale(s8, f32);  // fix8_mul_b
 void pppSRandUpCV(u8* base, const W264In8* in, u8* desc);  // 0x001eee30: definition moved into src/anon/unit_001ec098.cpp
 
-f32 func_001ef1a0(u8);
-s16 func_001ef170(s16, f32);  // fix16_mul_sub
+f32 ppp_srand_hcv_vrand2(u8);
+s16 ppp_srand_hcv_scale(s16, f32);  // fix16_mul_sub
 void pppSRandHCV(u8* base, const W264In16* in, u8* desc);  // 0x001ef238: definition moved into src/anon/unit_001ec098.cpp
 
-f32 func_001ef398(u8);
-s8 func_001ef370(s16, f32);  // fix16_mul_b
+f32 ppp_srand_up_hcv_vrand2(u8);
+s8 ppp_srand_up_hcv_scale(s16, f32);  // fix16_mul_b
 void pppSRandUpHCV(u8* base, const W264In16* in, u8* desc);  // 0x001ef440: definition moved into src/anon/unit_001ec098.cpp
 
-f32 func_001ef5a0(u8);
-s8 func_001ef578(s16, f32);  // fix16_mul
+f32 ppp_srand_down_hcv_vrand2(u8);
+s8 ppp_srand_down_hcv_scale(s16, f32);  // fix16_mul
 void pppSRandDownHCV(u8* base, const W264In16* in, u8* desc);  // 0x001ef648: definition moved into src/anon/unit_001ec098.cpp
 
 }

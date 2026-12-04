@@ -51,13 +51,13 @@ void func_00287c78(s32);
 void func_0028b8a0(void*);
 u8 Tz__LayFile__dtor_base(void*);
 u32 func_002b823c(void);
-Q128* func_002cb890(void*, void*);  // hash_bucket_get
+Q128* Ti__Path__calc_curve_pos(void*, void*);  // hash_bucket_get
 void func_002cd878(void*, u32, s32, f32);
 void func_002cff98(void*);
 f32 YS__TARGET__get_dist(void*, void*);
 void func_00239870(void*);
-u8 func_0031a840(void*);
-void func_001b0188(void*);
+u8 dk__Obj2D__dtor_base(void*);
+void YS__VOICE__dtor_base(void*);
 void func_002dea80(void*);  // set_vtbl_362d20
 
 extern u8 D_003467b8;
@@ -188,16 +188,16 @@ void func_002de810(void** p);  // 0x002de810: definition moved into src/anon/uni
 
 void Ts__trap_target_dist(u32* p);  // 0x002e7ff8: definition moved into src/anon/unit_002e7b10.cpp
 
-u32 func_002f1898(void);  // 0x002f1898: definition moved into src/anon/unit_002f17e0.cpp
+u32 YS__LANDING__GetSqd(void);  // 0x002f1898: definition moved into src/anon/unit_002f17e0.cpp
 
 
 // fdlibm isnan(): 1 if x is NaN
 union DblBits { double d; u64 u; };
-s32 func_00304db0(double d);  // 0x00304db0: definition moved into src/newlib/libc/s_isnan.c
+s32 isnan(double d);  // 0x00304db0: definition moved into src/newlib/libc/s_isnan.c
 
 u8 func_0031c8e8(void** p);  // 0x0031c8e8: definition moved into src/anon/unit_0031b9e0.cpp
 
-void func_00320050(void** p);  // 0x00320050: definition moved into src/anon/unit_0031f2f8.cpp
+void YS__VOICE_IOP__dtor_delete(void** p);  // 0x00320050: definition moved into src/anon/unit_0031f2f8.cpp
 
 void func_00325678(void** p);  // 0x00325678: definition moved into src/anon/unit_00324808.cpp
 

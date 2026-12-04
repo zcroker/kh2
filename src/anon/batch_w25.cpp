@@ -52,7 +52,7 @@ void YS__trap_obj_get_move_to_space_pos(u32* p);  // 0x00171640: definition move
 
 // bsearch over 8-byte entries; returns p + entry offset.
 extern u8 D_0031eec8;
-u8* func_002fd248(u32, void*, u32, u32, void*);
+u8* bsearch(u32, void*, u32, u32, void*);
 // 00191f20: moved to src/yasui/libys/message.cpp
 
 u32* YS__AREAINFO__Get(u32, u32, u32, u32);
@@ -161,13 +161,13 @@ extern u8 D_003637e0;
 struct C4 { u8 r, g, b, a; };
 struct O2ed { void* vt; u32 a, b, c, d, e; C4 col; u32 f; };
 // Constructor: zeroed fields, colour 128/128/128/128.
-void func_002edf28(O2ed* o);  // 0x002edf28: definition moved into src/anon/unit_002ecdb0.cpp
+void menu__Widget__ctor(O2ed* o);  // 0x002edf28: definition moved into src/anon/unit_002ecdb0.cpp
 
 extern u8 D_00347e60;
 extern u8 D_00347e40;
 extern u8* D_00347f80;
 void func_00239870(void*);
-void func_0031a840(void*);
+void dk__Obj2D__dtor_base(void*);
 void func_0031cd50(void*);
 void func_0031c928(u32* o);  // 0x0031c928: definition moved into src/anon/unit_0031b9e0.cpp
 
@@ -176,5 +176,5 @@ void func_0031c9a8(u32* o);  // 0x0031c9a8: definition moved into src/anon/unit_
 extern u8 D_0034c720;
 extern VObj* D_0034c738;
 void func_00160268(void*);
-void func_0031e110(u32* o);  // 0x0031e110: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__Sky__dtor_delete(u32* o);  // 0x0031e110: definition moved into src/anon/unit_0031b9e0.cpp
 }

@@ -38,10 +38,10 @@ s32 YS__SPECIAL_COMMAND___check(S* p, void* a1, void* a2);  // 0x001d4940: defin
 extern s32 D_01d9ea9c;
 extern u8* D_01d9e6e0;
 extern u8 D_01d9e360[];
-u8 func_001edce0(s32, f32);
-u8 func_001edea8(s32, f32);
-u16 func_001ee238(s32, f32);
-u16 func_001ee400(s32, f32);
+u8 ppp_rand_up_cv_scale(s32, f32);
+u8 ppp_rand_down_cv_scale(s32, f32);
+u16 ppp_rand_up_hcv_scale(s32, f32);
+u16 ppp_rand_down_hcv_scale(s32, f32);
 void pppRandUpCV(u8* a0, W1572_Arg8* a1, u8* a2);  // 0x001edd08: definition moved into src/anon/unit_001ec098.cpp
 void pppRandDownCV(u8* a0, W1572_Arg8* a1, u8* a2);  // 0x001eded0: definition moved into src/anon/unit_001ec098.cpp
 void pppRandUpHCV(u8* a0, W1572_Arg16* a1, u8* a2);  // 0x001ee260: definition moved into src/anon/unit_001ec098.cpp

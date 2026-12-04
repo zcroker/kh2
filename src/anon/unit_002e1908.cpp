@@ -14,9 +14,9 @@ struct FV6 {
 extern "C" {
 extern u8* D_00361f60 asm("D_00361f60");
 extern u8 D_00362eb8[] asm("D_00362eb8");
-void func_002e70b0(void*);
+void Ti__Afp__dtor(void*);
 void func_00106420(void*);
-void func_002cea28(void*);
+void Ti__MiniGame__dtor_base(void*);
 void func_00105110(void*);
 void Ti__MiniGame__stop(void*);
 s32 Ti__MapPathOpt__get_course_count(void*);
@@ -119,7 +119,7 @@ extern f32 D_00362d88 asm("D_00362d88");
 s32 func_002ceb28(void) asm("func_002ceb28");
 s32 func_002e0fe8(s32) asm("func_002e0fe8");
 Cam1998Mtx func_002e10d0(s32) asm("func_002e10d0");
-Cam1998Mtx* func_002e10c0(s32) asm("func_002e10c0");
+Cam1998Mtx* Ti__MG_ALEscape__pre_camera_matrix(s32) asm("Ti__MG_ALEscape__pre_camera_matrix");
 Cam1998Mtx34 func_002e1108(s32) asm("func_002e1108");
 Cam1998Vec* YS__OBJ__get_pos(Cam1998Act*) asm("YS__OBJ__get_pos");
 void func_0016ace0(Cam1998Act*, const Cam1998Vec&) asm("func_0016ace0");
@@ -134,7 +134,7 @@ extern "C" void Ti__ACTION_AL_ESCAPE__control(void*, Cam1998Act* o)
     Cam1998Vec pos(0.0f, 0.0f, 0.0f, 1.0f);
     if (func_002e0fe8(cam) != 0) {
         Cam1998Mtx view = func_002e10d0(cam);
-        Cam1998Mtx inv = func_002e10c0(cam)->inverse();
+        Cam1998Mtx inv = Ti__MG_ALEscape__pre_camera_matrix(cam)->inverse();
         {
             Cam1998Vec p = inv * *YS__OBJ__get_pos(o);
             p.z = D_00362d88;
@@ -410,48 +410,48 @@ extern "C" void Ti__MG_EHSidecar__MG_EHSidecar(Obj83* o, u32 a)
 // ---- 2e2240 (src/anon/batch_w30.cpp)
 namespace n2e2240 {
 extern u8 D_00362eb8[] asm("D_00362eb8");
-void func_002e70b0(void*) asm("func_002e70b0");
+void Ti__Afp__dtor(void*) asm("Ti__Afp__dtor");
 void func_00106420(void*) asm("func_00106420");
-u8 func_002cea28(void*) asm("func_002cea28");
-extern "C" s32 func_002e2240(u8* p) {
+u8 Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
+extern "C" s32 Ti__MG_EHSidecar__dtor(u8* p) {
     *(void**)p = D_00362eb8;
     void* o = *(void**)(p + 0x6c);
     if (o) {
-        func_002e70b0(o);
+        Ti__Afp__dtor(o);
         func_00106420(o);
     }
-    return func_002cea28(p);
+    return Ti__MiniGame__dtor_base(p);
 }
 }
 
 // ---- 2e2298 (src/anon/batch_w31.cpp)
 namespace n2e2298 {
 extern void* D_00362eb8[] asm("D_00362eb8");
-void func_002e70b0(void*) asm("func_002e70b0");
+void Ti__Afp__dtor(void*) asm("Ti__Afp__dtor");
 void func_00106420(void*) asm("func_00106420");
-void func_002cea28(void*) asm("func_002cea28");
+void Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
 struct NoTail { ~NoTail() {} };
 extern "C" void func_002e2298(void** p) {
     NoTail g;
     *p = D_00362eb8;
     void* o = p[27];
     if (o) {
-        func_002e70b0(o);
+        Ti__Afp__dtor(o);
         func_00106420(o);
     }
-    func_002cea28(p);
+    Ti__MiniGame__dtor_base(p);
 }
 }
 
 // ---- 2e22f0
-extern "C" void func_002e22f0(u8* p) {
+extern "C" void Ti__MG_EHSidecar__dtor_delete(u8* p) {
     *(u8**)p = D_00362eb8;
     void* t = *(void**)(p + 108);
     if (t) {
-        func_002e70b0(t);
+        Ti__Afp__dtor(t);
         func_00106420(t);
     }
-    func_002cea28(p);
+    Ti__MiniGame__dtor_base(p);
     func_00105110(p);
 }
 
@@ -542,11 +542,11 @@ struct Mq {
     }
 };
 extern struct { u8 v; } D_01d48d94;
-void func_002e7108(u32, f32) asm("func_002e7108");
+void Ti__Afp__calc_all_matrix(u32, f32) asm("Ti__Afp__calc_all_matrix");
 Mq func_002e71a0(u32, u32, s32) asm("func_002e71a0");
 extern "C" void func_002e24e0(u8* p) {
     Mq* d = (Mq*)(p + 176);
-    func_002e7108(*(u32*)(p + 108), *(f32*)(p + 260));
+    Ti__Afp__calc_all_matrix(*(u32*)(p + 108), *(f32*)(p + 260));
     *d = func_002e71a0(*(u32*)(p + 108), *(u8*)(*(u32*)(p + 100) + 8), 1);
     asm volatile("lqc2 $vf1, 48(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 48(%0)" : : "r"(d), "r"(p + 240) : "memory");
 }
@@ -799,7 +799,7 @@ void MG_EHSidecar::task_update_camera(TASK* t) {
 extern "C" void func_002e2c68(TASK* t) {
     Ti__MG_EHSidecar__update_camera(*(void**)((u8*)t + 4));
 }
-extern "C" void func_002e2c80(TASK* t) {
+extern "C" void Ti__MG_EHSidecar__task_post_exec(TASK* t) {
     Ti__MG_EHSidecar__post_exec(*(void**)((u8*)t + 4));
 }
 

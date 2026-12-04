@@ -39,8 +39,8 @@ u64 func_001aaea8(W1811Tex* t, s32 n) {
 
 // 001aaf98 (from src/anon/batch_w57.cpp)
 namespace n001aaf98 {
-u32 func_001aaf98(u32 z, s32 a, s32 b, s32 c, s32 d) asm("func_001aaf98");
-u32 func_001aaf98(u32 z, s32 a, s32 b, s32 c, s32 d) {                        
+u32 YS__FONT__is_clip(u32 z, s32 a, s32 b, s32 c, s32 d) asm("YS__FONT__is_clip");
+u32 YS__FONT__is_clip(u32 z, s32 a, s32 b, s32 c, s32 d) {                        
     u32 r = 0;
     if (a + c < 0x7000 || a > 0x9000 || b < 0x7300 || b - d > 0x8d00) r = 1;
     return r;
@@ -68,7 +68,7 @@ static inline void ad1aafe8(Pkt1aafe8* p, u64 reg, u64 data)
     p->cur++;
 }
 extern s32 D_00350a30 asm("D_00350a30");
-s32 func_001aaf98(Tex1aafe8*, s32, s32, s32, s32) asm("func_001aaf98");
+s32 YS__FONT__is_clip(Tex1aafe8*, s32, s32, s32, s32) asm("YS__FONT__is_clip");
 u64 func_001aaea8(Tex1aafe8*, s32) asm("func_001aaea8");
 s32 YS__FONT__make_packet_italic(Tex1aafe8* t, Pkt1aafe8* p, s32 x, s32 y, u32 color, s32 code, f32 scale, f32 aspect) asm("YS__FONT__make_packet_italic");
 s32 YS__FONT__make_packet_italic(Tex1aafe8* t, Pkt1aafe8* p, s32 x, s32 y, u32 color, s32 code, f32 scale, f32 aspect)
@@ -76,7 +76,7 @@ s32 YS__FONT__make_packet_italic(Tex1aafe8* t, Pkt1aafe8* p, s32 x, s32 y, u32 c
     y += D_00350a30;
     s32 w = (s32)(t->cw * 16 * scale * aspect);
     s32 h = (s32)(t->ch * 16 * scale);
-    if (func_001aaf98(t, x, y, w, h)) return 0;
+    if (YS__FONT__is_clip(t, x, y, w, h)) return 0;
     s32 cols = (1 << t->tw) / t->cw;
     s32 rows = (1 << t->th) / t->ch;
     s32 u = code % cols * t->cw * 16 + 8;
@@ -114,7 +114,7 @@ static inline void ad1ab260(Pkt1ab260* p, u64 reg, u64 data)
     p->cur++;
 }
 extern s32 D_00350a30 asm("D_00350a30");
-s32 func_001aaf98(Tex1ab260*, s32, s32, s32, s32) asm("func_001aaf98");
+s32 YS__FONT__is_clip(Tex1ab260*, s32, s32, s32, s32) asm("YS__FONT__is_clip");
 u64 func_001aaea8(Tex1ab260*, s32) asm("func_001aaea8");
 // Slanted twin of 001aafe8: one glyph as a triangle strip (4 UV/XYZ pairs); returns 0 when clipped.
 // The glyph number is copied to a local and the parameter is then used as a scratch variable: cleared
@@ -131,7 +131,7 @@ s32 func_001ab260(Tex1ab260* t, Pkt1ab260* p, s32 x, s32 y, u32 color, s32 c, s3
     y += D_00350a30;
     s32 w = (s32)(t->cw * 16 * scale * aspect);
     s32 h = (s32)(t->ch * 16 * scale);
-    if (func_001aaf98(t, x, y, w + slant, h)) return 0;
+    if (YS__FONT__is_clip(t, x, y, w + slant, h)) return 0;
     s32 cols = (1 << t->tw) / t->cw;
     s32 rows = (1 << t->th) / t->ch;
     s32 v = code % (cols * rows) / cols * t->ch * 16 + 8;

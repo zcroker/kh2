@@ -4,7 +4,6 @@
 #include "local.h"
 #include <stdarg.h>
 #define INT_MAX 0x7fffffff
-asm("vfprintf = func_002ffd00");
 int vfprintf(FILE *, const char *, va_list);
 
 int _sprintf_r(struct _reent *ptr, char *str, const char *fmt, ...)

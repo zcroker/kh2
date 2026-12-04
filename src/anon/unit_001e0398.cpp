@@ -67,7 +67,7 @@ void PadWave::set(f32 at, f32 aper1, f32 aper2, f32 aa1, f32 aa2, f32 av1, f32 a
 
 PadWave D_00352b60;
 
-extern "C" void func_001e0428(f32 t, f32 per1, f32 per2, f32 a1, f32 a2, f32 v1, f32 v2) {
+extern "C" void ryj__SHAKE__Start(f32 t, f32 per1, f32 per2, f32 a1, f32 a2, f32 v1, f32 v2) {
     D_00352b60.set(t, per1, per2, a1, a2, v1, v2);
 }
 
@@ -114,7 +114,7 @@ T6b8* getGumiBattleMode_6b8(void) asm("_Z17getGumiBattleModev");
 s32 GAME_MODE__getExecMode(T6b8**);
 O6b8* func_00102788(s32, s32, s32, void*);  // TASK_MANAGER::create_task
 
-void func_001e0670(void) {
+void ryj__SHAKE__Exec(void) {
     D_00352b60.update();
 }
 
@@ -129,9 +129,9 @@ void ryj__SHAKE__Init(void) {
     T6b8* list[4];
     GAME_MODE__getExecMode(list);
     if (list[0] == m0) {
-        func_00102788(list[0]->x4, 1, 0x1fbd0, (void*)func_001e0670)->x30 = (void*)func_001e0690;
+        func_00102788(list[0]->x4, 1, 0x1fbd0, (void*)ryj__SHAKE__Exec)->x30 = (void*)func_001e0690;
     } else if (list[0] == m1) {
-        func_00102788(m1->x4, 0, 0x222e0, (void*)func_001e0670)->x30 = (void*)func_001e0690;
+        func_00102788(m1->x4, 0, 0x222e0, (void*)ryj__SHAKE__Exec)->x30 = (void*)func_001e0690;
     }
 }
 

@@ -21,7 +21,7 @@ extern "C" {
 
 u16 func_002ef988(void);
 
-void func_002ef938(SaveHeader2ef938* h) {
+void SysDataKH2__Init(SaveHeader2ef938* h) {
     h->magic = 0x5332484b;
     h->region = func_002ef988();
     h->version = 1;
@@ -45,7 +45,7 @@ s32 func_002ef9e0(SaveHeader2ef938* h) {
     return r;
 }
 
-s32 func_002efa40(SaveHeader2ef938* h) {
+s32 SysDataKH2__isGameClear(SaveHeader2ef938* h) {
     s32 r = 0;
     if (func_002ef9e0(h))
     {
@@ -55,11 +55,11 @@ s32 func_002efa40(SaveHeader2ef938* h) {
     return r;
 }
 
-void func_002efa88(SaveHeader2ef938* h) {
+void SysDataKH2__SetGameClear(SaveHeader2ef938* h) {
     h->flags |= 1;
 }
 
-void func_002efa98(SaveHeader2ef938* h) {
+void SysDataKH2__MergeProgress(SaveHeader2ef938* h) {
     u8* k = h->key;
     s32 i = 7;
     do {
@@ -71,7 +71,7 @@ void func_002efa98(SaveHeader2ef938* h) {
     h->flags = (h->flags & 1) | (v << 1);
 }
 
-void func_002efb08(SaveHeader2ef938* h) {
+void SysDataKH2__Update(SaveHeader2ef938* h) {
     u32* s = (u32*)(getSaveRam() + 7312);
     u32* d = h->data;
     u32 i;
@@ -80,8 +80,8 @@ void func_002efb08(SaveHeader2ef938* h) {
 }
 
 void func_002efb60(SaveHeader2ef938* h) {
-    func_002efb08(h);
-    func_002efa98(h);
+    SysDataKH2__Update(h);
+    SysDataKH2__MergeProgress(h);
 }
 
 void func_002efb88(SaveHeader2ef938* h, u32* out) {

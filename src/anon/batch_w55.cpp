@@ -167,7 +167,7 @@ s32 Ti__MGOarashiPlayer__get_current_attack_type(u32);
 void Ti__MGOarashiGimObj__vacuum_movement(Q16*, u32, u32);
 u32 func_002e64b0(u32);
 HeapW55* func_001050c8(void);
-void func_002edf28(u8*);  // obj_ctor_3637e0
+void menu__Widget__ctor(u8*);  // obj_ctor_3637e0
 void func_001ad330(u8*, s32);
 extern u8 D_00363828[];
 u32 func_0010c7e8(u32);
@@ -197,7 +197,7 @@ void MissionFailed(void) asm("_ZN2YS7MISSION6FailedEv");
 s32 Select_isCreated(u8*) asm("_ZN2Tz6Select9isCreatedEz");
 s32 wtarget_002e3418(u32, u32, u32, u32) asm("_Z16wtarget_002e3418jjjj");
 void TutorialWidgetCtor(u8*, s32) asm("_ZN4menu14TutorialWidgetC1Ei");
-const char* wtarget_00303728(u32, u32, u32, u32) asm("_Z16wtarget_00303728jjjj");
+const char* _setlocale_r(u32, u32, u32, u32) asm("_Z12_setlocale_rjjjj");
 
 // Clears bit 14 of the flags word unless the target kind is 32.
 void kn__Friend__disableInertia(u32 a, u32, u32, u32);  // 0x0010f918: definition moved into src/anon/unit_0010f338.cpp
@@ -283,7 +283,7 @@ void YS__INTERVAL_INFO__push(RingW55* r, u32 b, f32 f);  // 0x001d2690: definiti
 void pppDrawHookDraw(u8* a, u8* b, u8* c);  // 0x001e9078: definition moved into src/anon/unit_001e8ac8.cpp
 
 // Sum of two VU0 randoms, or twice one.
-f32 func_001eeb90(u8 a);  // 0x001eeb90: definition moved into src/anon/unit_001ec098.cpp
+f32 ppp_srand_cv_vrand2(u8 a);  // 0x001eeb90: definition moved into src/anon/unit_001ec098.cpp
 
 s32 Tz__TTMY__Control(void);  // 0x0024ebc0: definition moved into src/anon/unit_0024e7e8.cpp
 
@@ -304,9 +304,9 @@ extern "C" {
 void func_0029aa30(void);  // 0x0029aa30: definition moved into src/anon/unit_00299920.cpp
 
 // Tests flag n, or whether any of the 96 flags is set when n is negative.
-s32 func_002ab100(s32 n);  // 0x002ab100: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmNewInfo__isMiniGameNew(s32 n);  // 0x002ab100: definition moved into src/anon/unit_002a99c8.cpp
 
-void func_002c5900(u8* p);  // 0x002c5900: definition moved into src/anon/unit_002c53c8.cpp
+void worldmap__Player___OVR_control(u8* p);  // 0x002c5900: definition moved into src/anon/unit_002c53c8.cpp
 
 Q16* Ti__MGOarashi__get_vacuum_movement(Q16* out, u8* b, u32 c);  // 0x002d2870: definition moved into src/anon/unit_002d2498.cpp
 
@@ -328,17 +328,17 @@ extern "C" {
 // 002f07f8: moved to src/naka/libkn/trapfunctions.cpp
 
 // ORs fn() over every active item of every block in the chain.
-u32 func_00303698(u8* p, u32 (*fn)(ItemW55*));  // 0x00303698: definition moved into src/newlib/libc/fwalk.c
+u32 _fwalk(u8* p, u32 (*fn)(ItemW55*));  // 0x00303698: definition moved into src/newlib/libc/fwalk.c
 
 }
 
-const char* wtarget_00303728(u32 a, u32 b, u32 c, u32);  // 0x00303728: definition moved into src/newlib/libc/locale.c
+const char* _setlocale_r(u32 a, u32 b, u32 c, u32);  // 0x00303728: definition moved into src/newlib/libc/locale.c
 
 extern "C" {
 
 // Soft-float binary op: unpack both doubles, combine, pack.
 double dpadd(double a, double b);  // 0x00313e80: definition moved into src/libgcc/_addsub_df.c
 
-void func_0031b5c8(u8* p);  // 0x0031b5c8: definition moved into src/anon/unit_003197d0.cpp
+void dk__GAUGE_PARTY__dtor_delete(u8* p);  // 0x0031b5c8: definition moved into src/anon/unit_003197d0.cpp
 
 }

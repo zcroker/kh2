@@ -27,7 +27,7 @@ static inline f32 VRand_w1568(void)
 }
 
 /* 001ed990 */
-s32 func_001ed978(f32, s32);
+s32 ppp_rand_down_iv_scale(f32, s32);
 extern s32 D_01d9ea9c;
 extern u8* D_01d9e6e0;
 extern s32 D_01d9e360[];

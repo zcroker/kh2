@@ -64,7 +64,7 @@ void func_00287d20(s32);
 s32 Tz__MCard__ChkFileSize(s32);
 void func_00287bd0(s32, s32);
 void func_002400f8(s32);
-void func_002b5108(s32, s32);
+void Tz__CmSLBase__SetWarningMess(s32, s32);
 void Tz__CmSLBase__SetupWarningConfirm(s32);
 void Tz__MCard__GetDirInfo(s32);
 void func_00234570(s32, s32);

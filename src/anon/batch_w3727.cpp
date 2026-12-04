@@ -27,7 +27,7 @@ extern u8 D_00351eb8;
 bool YS__OBJ__is_exist(O_w3727*);
 bool func_001b58a8();
 s32 func_001c8ab0();
-bool func_001c8db8(void*, s32);
+bool YS__MUTEX__is_lock(void*, s32);
 bool func_001410c8();
 bool func_001917c0();
 s32 YS__SHEET__is_mpdrive(s32);

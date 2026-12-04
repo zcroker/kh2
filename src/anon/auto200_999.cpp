@@ -12,10 +12,10 @@ u32 func_001b3b70(u32, u32, u32, u32, u32, u32, u32, u32);
 void func_00192f78(void *);  // obj_init_float_const
 void YS__MESSAGEDRAW__set_font_size(void *, u32);
 u32 func_001aae68(u32);
-void func_001b0188(u32);
+void YS__VOICE__dtor_base(u32);
 void YS__VOICE__request(u32, u32, u32, u32);
 void YS__MISSION__prepare(u32);
-void func_001d79b8(u32);
+void YS__STOP__start(u32);
 void func_00102670(u32, u32);  // to_1025f8
 u32 func_00102788(u32, u32, u32, u32);
 void func_001c0248(u32);
@@ -34,9 +34,9 @@ u32 func_002cf268(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_002cff50(u32, u32, u32, u32, u32, u32, u32, u32);
 void func_0016a358(u32);
 void YS__OBJ_ATTACK__clear(u32);  // array8_free_slots
-void func_002fd160(void) __attribute__((noreturn));
+void abort(void) __attribute__((noreturn));
 u32 func_00290738(...);
-void func_0031e7f8(u32);
+void YS__VOICE_EE__dtor(u32);
 void func_0014c8e0();
 typedef void (*Fn_00322908)(u32, u32);
 extern u8 D_0014c7f0;
@@ -205,7 +205,7 @@ namespace Tz {
 
 // 0017d130: moved to src/anon/unit_0017c400.cpp
 
-u32 func_0019f528(u32 a0, u32 a1);  // 0x0019f528: definition moved into src/anon/unit_0019ee80.cpp
+u32 bitset_test(u32 a0, u32 a1);  // 0x0019f528: definition moved into src/anon/unit_0019ee80.cpp
 
 u32 func_0019f5a8(u32 a0);  // 0x0019f5a8: definition moved into src/anon/unit_0019ee80.cpp
 
@@ -270,7 +270,7 @@ u32 func_00282228(u32 a0, u32 a1, u32 a2);  // 0x00282228: definition moved into
 
 void func_00287d08();  // 0x00287d08: definition moved into src/anon/unit_00286d28.cpp
 
-void func_002c5628(u32 a0);  // 0x002c5628: definition moved into src/anon/unit_002c53c8.cpp
+void dk__WM_OBJ__show_obj(u32 a0);  // 0x002c5628: definition moved into src/anon/unit_002c53c8.cpp
 
 void _Unwind_SetGR(u32 a0, u32 a1, u64 a2);  // 0x003191d0: definition moved into src/libgcc/unwind-dw2.c
 
@@ -335,9 +335,9 @@ struct WORLDFLAG {
 // 001c09c0: moved to src/anon/unit_001c0638.cpp
 u32 func_001c09c0(u32 a0);
 
-u32 func_001d5668(u32 a0);  // 0x001d5668: definition moved into src/anon/unit_001d4f40.cpp
+u32 mission_flag_test(u32 a0);  // 0x001d5668: definition moved into src/anon/unit_001d4f40.cpp
 
-void func_001d5698(u32 a0);  // 0x001d5698: definition moved into src/anon/unit_001d4f40.cpp
+void mission_flag_set(u32 a0);  // 0x001d5698: definition moved into src/anon/unit_001d4f40.cpp
 
 void YS__CHANGEIN__Stop();  // 0x001b6038: definition moved into src/anon/unit_001b2780.cpp
 
@@ -409,19 +409,19 @@ u32 Ti__MGObj__MGObj(u32 a0);  // 0x002cff00: definition moved into src/anon/uni
 
 u32 Ti__MGPlayer__MGPlayer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d0ef0: definition moved into src/anon/unit_002cf260.cpp
 
-void func_0031a2f0(u32 self);  // 0x0031a2f0: definition moved into src/anon/unit_003197d0.cpp
+void dk__SpriteMessage__dtor_delete(u32 self);  // 0x0031a2f0: definition moved into src/anon/unit_003197d0.cpp
 
-void func_0031ac18(u32 self);  // 0x0031ac18: definition moved into src/anon/unit_003197d0.cpp
+void dk__Sprite__dtor_delete(u32 self);  // 0x0031ac18: definition moved into src/anon/unit_003197d0.cpp
 
 void func_0031ad00(u32 self);  // 0x0031ad00: definition moved into src/anon/unit_003197d0.cpp
 
-void func_0031ada0(u32 self);  // 0x0031ada0: definition moved into src/anon/unit_003197d0.cpp
+void dk__Sprite3D__dtor_delete(u32 self);  // 0x0031ada0: definition moved into src/anon/unit_003197d0.cpp
 
-void func_0031bfc8(u32 self);  // 0x0031bfc8: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__ScisSpriteMessage__dtor_delete(u32 self);  // 0x0031bfc8: definition moved into src/anon/unit_0031b9e0.cpp
 
-void func_0031d700(u32 self);  // 0x0031d700: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__GAUGE_ONE__dtor_delete(u32 self);  // 0x0031d700: definition moved into src/anon/unit_0031b9e0.cpp
 
-void func_0031d840(u32 self);  // 0x0031d840: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__BILLBOARD_DISABLE_REASON__dtor_delete(u32 self);  // 0x0031d840: definition moved into src/anon/unit_0031b9e0.cpp
 
 void func_00319fb0(u32 self);  // 0x00319fb0: definition moved into src/anon/unit_003197d0.cpp
 

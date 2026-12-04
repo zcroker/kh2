@@ -5488,3 +5488,601 @@ addr	name	source	confidence	reason
 00234f60	YI__MCARD__command_get_info	opus-helper	likely	command handler (table D_0035e380 slot 1): sceMcGetInfo/sceMcSync and fills the per-slot info
 00236148	YI__MCARD__Control	opus-helper	likely	calls the command handler D_0035e380[current command]; E3 sim-sib-med MCARD::Control
 0023c900	YI__LAYOUT__isPlaying	opus-helper	likely	returns 1 while play mode is 1 or 2 and (looping or frame +64 < end +68); Tz::Layout update chains to the next layout when it returns 0
+001980d0	YS__STDOBJ__STDOBJ_base	opus-helper	sure	C2 ctor of STDOBJ: stores vtable D_003503e0 (STDOBJ _OVR slots); called by WEAPON/BTLOBJ/NPC ctors
+00198290	YS__STDOBJ__STDOBJ	opus-helper	sure	C1 twin of 0x1980d0; E3 YS::STDOBJ::STDOBJ (high)
+00199120	event_slot_static_init_destruct	opus-helper	sure	compiler __static_initialization_and_destruction_0 of event slot unit 0x198e40
+001995f8	event_watch_static_init_destruct	opus-helper	sure	compiler __static_initialization_and_destruction_0 of event watch unit 0x1991a8
+001a3a50	YS__EFFECT__Read	opus-helper	sure	source YS::EFFECT::Read in effect.cpp; E3 med agrees
+001a3a88	YS__EFFECT__Init	opus-helper	sure	source YS::EFFECT::Init; E3 high agrees; called by YS::AreaStart
+001a3c88	YS__EFFECT__Exec	opus-helper	sure	source YS::EFFECT::Exec; E3 med agrees
+001a5b58	YS__PRIZETABLE__Init	opus-helper	likely	source YS::PRIZETABLE::Init in prizetable.cpp
+001a5c48	YS__MAGIC__MAGIC	opus-helper	sure	source YS::MAGIC ctor: appends to the magic list
+001a5c88	YS__MAGIC__dtor_base	opus-helper	likely	source ~MAGIC (D2): returns cost via AddCost(-cost), frees VM, unlinks; E3 set_cost rejected
+001a5e38	YS__MAGIC__ClearAll	opus-helper	sure	source + E3 high YS::MAGIC::ClearAll
+001a6510	YS__MAGIC__MpDriveEnable	opus-helper	likely	source + E3 sib-med
+001a6648	YS__MAGIC__SysInit	opus-helper	likely	source YS::MAGIC::SysInit
+001a67e0	YS__MAGIC__Delete	opus-helper	sure	source + E3 sim-high YS::MAGIC::Delete
+001a68e0	magic_static_init_destruct	opus-helper	sure	compiler static init/destruction of magic.cpp
+001a69d0	magic_static_init	opus-helper	sure	compiler _GLOBAL__I_ of magic.cpp
+001a7530	teamwork_static_init_destruct	opus-helper	sure	compiler static init/destruction of unit 0x1a6a10
+001a7568	teamwork_static_init	opus-helper	sure	compiler _GLOBAL__I_YS__TEAMWORK__Init
+001a7a48	YS__BG__RANDOM_POS__RANDOM_POS	opus-helper	likely	ctor beside YS__BG__RANDOM_POS__search, called by YS::BG::RandomPos/RandomPosAir; E3 sib-med
+001a8020	bg_static_init_destruct	opus-helper	sure	compiler static init/destruction of bg.cpp
+001a8058	bg_static_init	opus-helper	sure	compiler _GLOBAL__I_ of bg.cpp
+001a8570	treasure_table_static_init_destruct	opus-helper	sure	compiler static init/destruction of unit 0x1a82f0
+001a8598	treasure_table_static_init	opus-helper	sure	compiler _GLOBAL__I__Z25YS__TREASURE__TABLE___get
+001ad948	window_static_init_destruct	opus-helper	sure	compiler static init/destruction of YS window unit 0x1abb28
+001b8718	libretto_static_init_destruct	opus-helper	sure	compiler static init/destruction of YS::LIBRETTO unit
+001ba060	objlist_static_init_destruct	opus-helper	sure	compiler static init/destruction of YS object list unit 0x1b87a0
+001ba138	YS__WORLDWORK__Clear	opus-helper	sure	source worldwork.cpp + E3 rerun-med
+001ba168	YS__ITEM_EFFECT__ITEM_EFFECT_base	opus-helper	likely	source ITEM_EFFECT C2 ctor in itemeffect.cpp
+001ba1f8	YS__ITEM_EFFECT__ITEM_EFFECT	opus-helper	likely	source ITEM_EFFECT C1 ctor
+001ba598	YS__ITEM_EFFECT__use	opus-helper	likely	E3 med use(); calls YS__ITEM__Use, MICKEY recov_elixir; called by dtor and update
+001ba718	YS__ITEM_EFFECT__Init	opus-helper	sure	source + E3 med; called by YS__AreaStart
+001ba798	item_effect_static_init_destruct	opus-helper	sure	compiler static init/destruction of itemeffect.cpp
+001ba7c0	item_effect_static_init	opus-helper	sure	compiler _GLOBAL__I_ of itemeffect.cpp
+001c8db8	YS__MUTEX__is_lock	opus-helper	sure	source + E3 med YS::MUTEX::is_lock
+001c8e00	mutex_static_init_destruct	opus-helper	sure	compiler static init/destruction of mutex.cpp
+001c8e60	mutex_static_init	opus-helper	sure	compiler _GLOBAL__I_ of mutex.cpp
+001d3328	entry_registry_ctor	opus-helper	likely	ctor of the 3-table registry in unit 0x1d30b0
+001d3588	entry_registry_static_init_destruct	opus-helper	sure	compiler static init/destruction of unit 0x1d30b0
+001d37a0	YS__VACUUM__VACUUM	opus-helper	likely	called by YS::trap_vacuum_create; E3 rerun-med; next to YS__VACUUM__add_movement
+001d3878	YS__VACUUM__dtor	opus-helper	likely	unlinks from the vacuum list; called by YS::trap_vacuum_destroy
+001d3bc0	bghit_static_init_destruct	opus-helper	sure	compiler static init/destruction of BGHIT unit
+001d3be8	bghit_static_init	opus-helper	sure	compiler _GLOBAL__I_YS__BGHIT__check_line
+001dbc58	YS__CROWDEFFECT__CROWDEFFECT	opus-helper	likely	ctor called by CROWD_* Create/_OVR_appear; E3 sim-med
+001dbf78	crowdeffect_static_init_destruct	opus-helper	sure	compiler static init/destruction of unit 0x1dbbe0
+001dbf90	crowdeffect_static_init	opus-helper	sure	compiler _GLOBAL__I_ of unit 0x1dbbe0
+001ddc88	ryj_effect_static_init_destruct	opus-helper	sure	compiler static init/destruction of ryj effect unit
+001ddcb0	ryj_effect_static_init	opus-helper	sure	compiler _GLOBAL__I_ryj__EFFECT__DrawTask
+001e03b0	shake_wave_ctor	opus-helper	likely	pad vibration wave ctor (calls clear), constructed by shake static init
+001e03c8	shake_wave_dtor_base	opus-helper	likely	pad vibration wave dtor D2
+001e03d0	shake_wave_dtor	opus-helper	likely	pad vibration wave dtor D1
+001e03d8	shake_wave_clear	opus-helper	likely	zeroes the vibration wave state
+001e0400	shake_wave_set	opus-helper	likely	stores the 7 float wave parameters
+001e0428	ryj__SHAKE__Start	opus-helper	likely	7-float entry that sets the global wave; E3 SHAKE::Start(7 floats); beside ryj__SHAKE__Init
+001e0448	shake_wave_update	opus-helper	likely	advances the wave with sinf and drives the pad motors (0x166c80)
+001e0670	ryj__SHAKE__Exec	opus-helper	likely	task body registered by ryj__SHAKE__Init: updates the wave
+001e0750	shake_static_init_destruct	opus-helper	sure	compiler static init/destruction of shake unit
+001e07c8	shake_static_init	opus-helper	sure	compiler _GLOBAL__I_ of shake unit
+001e0868	ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE	opus-helper	likely	source SAVERAM_GUMIBATTLE C1 ctor in saveram_gumibattle.cpp
+001e09a0	ryj__SAVERAM_GUMIBATTLE__get_record	opus-helper	likely	source + E3 sim-low get_record
+001e09d0	ryj__SAVERAM_GUMIBATTLE__get_all_treasure_complete	opus-helper	sure	source + E3 sim-med
+001e0c50	saveram_gumibattle_static_init_destruct	opus-helper	sure	compiler static init/destruction of saveram_gumibattle.cpp
+001e0c58	saveram_gumibattle_static_init	opus-helper	sure	compiler _GLOBAL__I_ of saveram_gumibattle.cpp
+001d7980	YS__STOP__get_kind_data	opus-helper	likely	bsearch of a stop kind in the stop table; used by STOP flag rebuild
+001d79b8	YS__STOP__start	opus-helper	likely	E3 YS::STOP::start(int,float): stores (kind,time) in a free of 4 slots, rebuilds flags
+001d7a08	YS__STOP__end	opus-helper	likely	E3 med YS::STOP::end(int): clears the slot with that kind, rebuilds flags
+001d7a50	YS__STOP__end_all	opus-helper	likely	E3 sim-med: clears all 4 slots, rebuilds flags
+001d7a88	YS__STOP__exec	opus-helper	likely	E3 med YS::STOP::exec: counts slot timers down by frame time; called by YS__OBJ__sys_exec
+001d7b10	YS__STOP__update_flags	opus-helper	likely	ORs the flag words of the active stop kinds; called by start/end/exec
+001d7b90	YS__STOP__is_damage_reaction	opus-helper	likely	E3 sim-med; flag test beside STOP::is_stop/is_star
+001b1d20	YS__ZAKO__ZAKO_base	opus-helper	likely	E3 ZAKO ctor; sets vtable 0x350e98; called by LARGEZAKO ctor
+001b1d60	YS__ZAKO__ZAKO	opus-helper	likely	E3 ZAKO ctor (C1 twin of 0x1b1d20); called by OBJENTRY::Appear
+001c4120	YS__LARGEZAKO__LARGEZAKO	opus-helper	likely	E3 LARGEZAKO ctor; calls ZAKO base ctor; called by OBJENTRY::Appear
+001c2338	YS__SHOPPOINT__SHOPPOINT	opus-helper	likely	E3 SHOPPOINT ctor; calls STDOBJ base ctor, sets own vtable; called by OBJENTRY::Appear
+001c6e58	YS__PRIZEOBJ__PRIZEOBJ	opus-helper	likely	E3 PRIZEOBJ ctor; base ctor called by YS__PRIZE__PRIZE
+001c6fa8	YS__PRIZEEFFECT__PRIZEEFFECT	opus-helper	likely	E3 PRIZEEFFECT ctor; called by derived prize effect ctors
+001ca988	YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO	opus-helper	likely	calls PRIZEEFFECT ctor then sets 2 fields; called by YS__PRIZE_PO__appear
+001c70e8	YS__PRIZEEFFECT__Init	opus-helper	likely	E3 med; called by YS__PRIZE__Init
+001b0188	YS__VOICE__dtor_base	opus-helper	likely	E3 VOICE dtor; stores VOICE vtable 0x350e78 then base cleanup; called by LIMIT dtor
+001b01b0	YS__VOICE__dtor	opus-helper	likely	slot 0 of VOICE vtable 0x350e78; E3 VOICE dtor
+001b01d8	YS__VOICE__deletingDtor	opus-helper	likely	slot 1 of VOICE vtable: dtor then operator delete
+001ac5b8	YS__WINDOW__dtor_base	opus-helper	likely	E3 ~WINDOW: resets vtable, unlinks from the window list; called by WINDOW_* dtors
+001ad738	YS__WINDOW_BASE__dtor	opus-helper	likely	E3 vtable-paired ~WINDOW_BASE; calls WINDOW base dtor and SEQUENCE dtor
+001e2ad8	ryj_assert_fail_msg	opus-helper	sure	prints "RyjAssertion failed: %s", file/line and message, then break
+002233f0	ppp_assert_fail	opus-helper	sure	prints "pppAssertion failed: %s" and file/line, then break
+00223448	ppp_assert_fail_msg	opus-helper	sure	prints "pppAssertion failed: %s", file/line and message, then break
+002234c0	ppp_print_matrix	opus-helper	sure	prints a named 4x4 float matrix
+00223608	ppp_print_vector	opus-helper	sure	prints a named 4-float vector
+001e6100	ppp_format_performance	opus-helper	likely	formats the "A.%02d/%02d T.. C.. D.. O.. P..k M..k" particle stats string into a static buffer
+001e34e0	pppSetDrawFirst	opus-helper	sure	sets odd draw modes 1..11 that pppIsDrawFirst decodes; E3 pppSetDrawFirst
+001e3538	pppSetDrawLast	opus-helper	sure	sets even draw modes 2..12 that pppIsDrawLast decodes
+001e2c70	pppStopParticle	opus-helper	likely	E3 pppStopParticle(void*,int), sits before pppIsLoop/pppLoopEnd; sets a flag byte
+001e3650	ppp_counted_list_items	opus-helper	likely	returns the pointer past a 4-byte count word
+001e3660	ppp_counted_list_skip	opus-helper	likely	skips n count-prefixed word lists
+001e3898	pppMoveDpd	opus-helper	likely	E3 pppMoveDpd(char*,int): adds a delta to all pointers in 5 counted lists
+001e8180	pppInitPdt	opus-helper	likely	E3 pppInitPdt: turns offsets in the pdt into pointers
+001e8288	pppMovePdt	opus-helper	likely	E3 pppMovePdt(long long*,int): adds a delta to the pdt pointers
+001a1e00	YS__SHEET__mpdrive_ratio	opus-helper	likely	E3; returns ratio of two sheet values; used by GAUGE_PLAYER::updateMP
+001a27d8	YS__SHEET__get_level	opus-helper	likely	E3; reads level byte of the sheet entry; used by trap_sheet_attack_level
+001a84b0	YS__TREASURE__GetInfo	opus-helper	likely	E3; takes next of 8 ring entries; used by TREASURE_INFO::createEventInfo
+001a8548	YS__TREASURE__ShowInfo	opus-helper	likely	E3; takes a ring entry and calls TREASURE_INFO::openBoxInfo
+001aae80	YS__FONT__get_width	opus-helper	likely	E3; byte width table lookup by char; used by MESSAGEDRAW::draw_letter
+00197e40	YS__EVENT__IsScene	opus-helper	likely	E3; tests bit 0 of the current event header
+00197e68	YS__EVENT__SetSkipFlag	opus-helper	likely	E3; sets bit 0x10 in the event flags; called by Tz Selector
+001a36f8	YS__ITEM__MagicToItem	opus-helper	likely	E3; magic id to item id table lookup
+00194790	sys_table_set_arif	opus-helper	sure	YS__BATTLE__SysInit passes the "arif" entry of the system bar (bar_find_named) to it; stores the table pointer
+001a8098	sys_table_set_item	opus-helper	sure	YS__BATTLE__SysInit passes the "item" entry of the system bar (bar_find_named) to it; stores the table pointer
+001a81e0	sys_table_set_trsr	opus-helper	sure	YS__BATTLE__SysInit passes the "trsr" entry of the system bar (bar_find_named) to it; stores the table pointer
+001a8908	sys_table_set_memt	opus-helper	sure	YS__BATTLE__SysInit passes the "memt" entry of the system bar (bar_find_named) to it; stores the table pointer
+001a97e8	sys_table_set_ftst	opus-helper	sure	YS__BATTLE__SysInit passes the "ftst" entry of the system bar (bar_find_named) to it; stores the table pointer
+001b8e78	sys_table_set_cmd	opus-helper	sure	YS__BATTLE__SysInit passes the "cmd" entry of the system bar (bar_find_named) to it; stores the table pointer
+001c2d38	sys_table_set_sklt	opus-helper	sure	YS__BATTLE__SysInit passes the "sklt" entry of the system bar (bar_find_named) to it; stores the table pointer
+001d30b0	sys_table_set_evtp	opus-helper	sure	YS__BATTLE__SysInit passes the "evtp" entry of the system bar (bar_find_named) to it; stores the table pointer
+0019fe80	sys_table_set_atkp	opus-helper	sure	YS__BATTLE__SysInit passes the "atkp" entry of the system bar (bar_find_named) to it; stores the table pointer
+001d7eb8	sys_table_set_ptya	opus-helper	sure	YS__BATTLE__SysInit passes the "ptya" entry of the system bar (bar_find_named) to it; stores the table pointer
+001db598	sys_table_set_enmp	opus-helper	sure	YS__BATTLE__SysInit passes the "enmp" entry of the system bar (bar_find_named) to it; stores the table pointer
+001afa30	sys_table_set_vtbl	opus-helper	sure	YS__BATTLE__SysInit passes the "vtbl" entry of the system bar (bar_find_named) to it; stores the table pointer
+001b6fa0	sys_table_set_lvup	opus-helper	sure	YS__BATTLE__SysInit passes the "lvup" entry of the system bar (bar_find_named) to it; stores the table pointer
+001c0638	sys_table_set_bons	opus-helper	sure	YS__BATTLE__SysInit passes the "bons" entry of the system bar (bar_find_named) to it; stores the table pointer
+001c09f0	sys_table_set_btlv	opus-helper	sure	YS__BATTLE__SysInit passes the "btlv" entry of the system bar (bar_find_named) to it; stores the table pointer
+001c0c70	sys_table_set_lvpm	opus-helper	sure	YS__BATTLE__SysInit passes the "lvpm" entry of the system bar (bar_find_named) to it; stores the table pointer
+001c20d8	sys_table_set_patn	opus-helper	sure	YS__BATTLE__SysInit passes the "patn" entry of the system bar (bar_find_named) to it; stores the table pointer
+001c2d78	sys_table_set_plrp	opus-helper	sure	YS__BATTLE__SysInit passes the "plrp" entry of the system bar (bar_find_named) to it; stores the table pointer
+001d3c08	sys_table_set_limt	opus-helper	sure	YS__BATTLE__SysInit passes the "limt" entry of the system bar (bar_find_named) to it; stores the table pointer
+001d6cb8	sys_table_set_sumn	opus-helper	sure	YS__BATTLE__SysInit passes the "sumn" entry of the system bar (bar_find_named) to it; stores the table pointer
+001d5030	sys_table_set_vbrt	opus-helper	sure	YS__BATTLE__SysInit passes the "vbrt" entry of the system bar (bar_find_named) to it; stores the table pointer
+001d5b68	sys_table_set_fmlv	opus-helper	sure	YS__BATTLE__SysInit passes the "fmlv" entry of the system bar (bar_find_named) to it; stores the table pointer
+001d23d0	sys_table_set_rcct	opus-helper	sure	YS__BATTLE__SysInit passes the "rcct" entry of the system bar (bar_find_named) to it; stores the table pointer
+001b87a0	progress_table_set_wldf	opus-helper	sure	YS__PROGRESS__Read passes the "wldf" bar entry to it; stores the table pointer
+001c3660	progress_table_set_epsd	opus-helper	sure	YS__PROGRESS__Read passes the "epsd" bar entry to it; stores the table pointer
+001c3f48	progress_table_set_wlds	opus-helper	sure	YS__PROGRESS__Read passes the "wlds" bar entry to it; stores the table pointer
+001d58e0	progress_table_set_link	opus-helper	sure	YS__PROGRESS__Read passes the "link" bar entry to it; stores the table pointer
+001ed130	ppp_rand_fv_scale	opus-helper	likely	static helper of pppRandFV: returns v*r - v (signed spread) for a random factor r
+001ed2d8	ppp_rand_up_fv_scale	opus-helper	likely	static helper of pppRandUpFV: returns v*r for a random factor r
+001ed488	ppp_rand_down_fv_scale	opus-helper	likely	static helper of pppRandDownFV: returns v*r for a random factor r
+001ed638	ppp_rand_iv_scale	opus-helper	likely	static helper of pppRandIV: returns v*r - v (signed spread) for a random factor r
+001ed7d8	ppp_rand_up_iv_scale	opus-helper	likely	static helper of pppRandUpIV: returns v*r for a random factor r
+001ed978	ppp_rand_down_iv_scale	opus-helper	likely	static helper of pppRandDownIV: returns v*r for a random factor r
+001edb18	ppp_rand_cv_scale	opus-helper	likely	static helper of pppRandCV: returns v*r - v (signed spread) for a random factor r
+001edce0	ppp_rand_up_cv_scale	opus-helper	likely	static helper of pppRandUpCV: returns v*r for a random factor r
+001edea8	ppp_rand_down_cv_scale	opus-helper	likely	static helper of pppRandDownCV: returns v*r for a random factor r
+001ee070	ppp_rand_hcv_scale	opus-helper	likely	static helper of pppRandHCV: returns v*r - v (signed spread) for a random factor r
+001ee238	ppp_rand_up_hcv_scale	opus-helper	likely	static helper of pppRandUpHCV: returns v*r for a random factor r
+001ee400	ppp_rand_down_hcv_scale	opus-helper	likely	static helper of pppRandDownHCV: returns v*r for a random factor r
+001ee5c8	ppp_srand_fv_scale	opus-helper	likely	static helper of pppSRandFV: returns v*r - v (signed spread) for a random factor r
+001ee7a0	ppp_srand_up_fv_scale	opus-helper	likely	static helper of pppSRandUpFV: returns v*r for a random factor r
+001ee980	ppp_srand_down_fv_scale	opus-helper	likely	static helper of pppSRandDownFV: returns v*r for a random factor r
+001eeb60	ppp_srand_cv_scale	opus-helper	likely	static helper of pppSRandCV: returns v*r - v (signed spread) for a random factor r
+001eed60	ppp_srand_up_cv_scale	opus-helper	likely	static helper of pppSRandUpCV: returns v*r for a random factor r
+001eef68	ppp_srand_down_cv_scale	opus-helper	likely	static helper of pppSRandDownCV: returns v*r for a random factor r
+001ef170	ppp_srand_hcv_scale	opus-helper	likely	static helper of pppSRandHCV: returns v*r - v (signed spread) for a random factor r
+001ef370	ppp_srand_up_hcv_scale	opus-helper	likely	static helper of pppSRandUpHCV: returns v*r for a random factor r
+001ef578	ppp_srand_down_hcv_scale	opus-helper	likely	static helper of pppSRandDownHCV: returns v*r for a random factor r
+001ee5d8	ppp_srand_fv_vrand2	opus-helper	likely	static helper of pppSRandFV: VU0 random (R register), sum of two samples or twice one
+001ee7a8	ppp_srand_up_fv_vrand2	opus-helper	likely	static helper of pppSRandUpFV: VU0 random (R register), sum of two samples or twice one
+001ee988	ppp_srand_down_fv_vrand2	opus-helper	likely	static helper of pppSRandDownFV: VU0 random (R register), sum of two samples or twice one
+001eeb90	ppp_srand_cv_vrand2	opus-helper	likely	static helper of pppSRandCV: VU0 random (R register), sum of two samples or twice one
+001eed88	ppp_srand_up_cv_vrand2	opus-helper	likely	static helper of pppSRandUpCV: VU0 random (R register), sum of two samples or twice one
+001eef90	ppp_srand_down_cv_vrand2	opus-helper	likely	static helper of pppSRandDownCV: VU0 random (R register), sum of two samples or twice one
+001ef1a0	ppp_srand_hcv_vrand2	opus-helper	likely	static helper of pppSRandHCV: VU0 random (R register), sum of two samples or twice one
+001ef398	ppp_srand_up_hcv_vrand2	opus-helper	likely	static helper of pppSRandUpHCV: VU0 random (R register), sum of two samples or twice one
+001ef5a0	ppp_srand_down_hcv_vrand2	opus-helper	likely	static helper of pppSRandDownHCV: VU0 random (R register), sum of two samples or twice one
+0021e9d0	ppp_rot_matrix_x	opus-helper	sure	builds an X-axis rotation matrix from a 16-bit angle via the 4096-entry sin table
+0021ea50	ppp_rot_matrix_y	opus-helper	likely	Y-axis twin of ppp_rot_matrix_x; used for the Y angle by the pppMatrix order helpers
+0021ead0	ppp_rot_matrix_z	opus-helper	likely	Z-axis twin of ppp_rot_matrix_x; used for the Z angle by the pppMatrix order helpers
+0021eb50	ppp_rot_matrix_xzy	opus-helper	sure	multiplies the per-axis rotations; called by pppMatrixXZY/pppRyjMatrixWorldXZY
+0021ebe8	ppp_rot_matrix_yzx	opus-helper	sure	per-axis rotation product; called by pppMatrixYZX/pppRyjMatrixWorldYZX
+0021ec80	ppp_rot_matrix_yxz	opus-helper	sure	per-axis rotation product; called by pppMatrixYXZ/pppRyjMatrixWorldYXZ
+0021ed18	ppp_rot_matrix_zxy	opus-helper	sure	per-axis rotation product; called by pppMatrixZXY/pppRyjMatrixWorldZXY
+0021edb0	ppp_rot_matrix_zyx	opus-helper	sure	per-axis rotation product; called by pppMatrixZYX/pppRyjMatrixWorldZYX
+0021e988	ppp_spr_buffer_a	opus-helper	likely	returns scratchpad address 0x70001e00
+0021e998	ppp_spr_buffer_b	opus-helper	likely	returns scratchpad address 0x70002f00
+0021e9a8	ppp_spr_buffer_flip	opus-helper	likely	toggles a flag and returns scratchpad buffer 0x70001e00 or 0x70002f00
+0019c090	YS__OBJ__is_jump	opus-helper	likely	E3 YS::OBJ::is_jump; airborne test used by trap_obj_is_air and party attack code
+0019c0f8	YS__OBJ__can_land	opus-helper	likely	E3 YS::OBJ::can_land; calls is_jump plus flag checks; used by OBJ::move_at_bg
+0019fdc0	YS__OBJ__fly	opus-helper	likely	E3 YS::OBJ::fly(FVector,float); stores velocity, change_action(5); called by YS::trap_obj_fly
+001a0710	YS__OBJ__hover	opus-helper	likely	E3 YS::OBJ::hover(FVector,float); twin of OBJ::fly with change_action(6)
+001a1018	YS__SHEET__AllocEnemy	opus-helper	likely	E3; SHEET ctor + SHEET::set(ENEMYPARAM::Get(id)); called by PIERROT::set_sheet
+001a4498	YS__ATTACK_MAGIC__ATTACK_MAGIC	opus-helper	likely	E3 ATTACK_MAGIC ctor; base ctor then vtable 0x350778; called by trap_attack_new and ATTACK_MAGIC::dup
+001a93b0	YS__OBJDATA__reset	opus-helper	likely	E3 YS::OBJDATA::reset(int): frees then sets new data
+001aa668	YS__MESSAGEDRAW__set_window	opus-helper	likely	E3; stores window then MESSAGEDRAW::set_page
+001aadb0	YS__FONT__SetImage	opus-helper	likely	E3; YI IMAGE Init + InitLoadImage on the font image
+001aaf98	YS__FONT__is_clip	opus-helper	likely	E3; rectangle outside the GS draw area test; used by FONT::make_packet_italic
+001ac078	YS__WINDOW_BASE__set_tail	opus-helper	likely	E3 set_tail(int,int,int): stores 3 tail params; called by WINDOW_TALK ctor
+001ad5a8	YS__WINDOW_SYSTEM_TUTORIAL__WINDOW_SYSTEM_TUTORIAL	opus-helper	likely	E3 ctor; base ctor, own vtable, SELECTOR::SetPauseMode(12)
+001bfd60	YS__PARTS_COLOR__get_work	opus-helper	likely	E3 sib-high; find-or-allocate of 8 slots by id; used by OBJ set/reset_parts_color
+001c4188	YS__DEADREQUEST__Add	opus-helper	likely	E3 DEADREQUEST::Add(CROWDEFFECT*,float): inserts by float key; called by CROWD_M_EX660::ActionIdle
+001d1b28	YS__MISSION_COUNT__limit_deactivate	opus-helper	likely	E3; closes the dk INFORMATION counter; called by LIMIT::end
+001d36e8	YS__BGHIT__get_kind	opus-helper	likely	E3 med; returns attr&0xF of the hit polygon; used by trap_bghit_get_cross_pos
+001e2a78	ryj__LAST_XEMNUS_LASER__OptimizeEnd	opus-helper	likely	E3; restores map group visibility and sky, undoing LAST_XEMNUS_LASER::Optimize
+0019f528	bitset_test	opus-helper	sure	tests bit n of a u32 bit array
+0019f550	bitset_test_after_count	opus-helper	likely	tests bit n of the u32 bit array that follows a 4-byte header
+001e7da8	pppSetMatrix	opus-helper	likely	E3 pppSetMatrix(_pppMngSt*); builds the manager matrix from rotations/scale; called by pppSetUp
+0020aec8	megabirth_filter_set_matrix	opus-helper	likely	E3 set_matrix(...PRyjMegaBirthFilter...); called by pppRyjDrawMegaBirth
+0020c860	megabirth_model_filter_set_matrix	opus-helper	likely	E3 set_matrix(...PRyjMegaBirthModelFilter...); called by pppRyjDrawMegaBirthModelFilter
+00206388	entry_megaplace_lamp	opus-helper	likely	E3 sim-med; called only by pppRyjMegaPlaceLamp
+00224ea0	sa__EVENT__set_bin_musical_scene	opus-helper	likely	E3; called by sa::EVENT::event_ctrl, calls EVENT::checkStart
+00224950	musical_combo_pending_set	opus-helper	likely	sets flag 0x35dadc and stores its value 0x35dae0; called by sa::MUSICAL_COMBO::printTask
+00224940	musical_combo_pending_clear	opus-helper	likely	clears flag 0x35dadc; used by sa::EVENT::set_bin_musical_scene
+00224968	musical_combo_pending_is_set	opus-helper	likely	returns flag 0x35dadc; used by sa::EVENT::set_bin_musical_scene
+00224978	musical_combo_pending_value	opus-helper	likely	returns the value stored beside flag 0x35dadc
+00224998	musical_end_flag_set	opus-helper	likely	sets byte 0x35dadd; called by sa::EVENT::musical_end
+00224988	musical_end_flag_get	opus-helper	likely	returns byte 0x35dadd; used by sa::EVENT::musical_result/musical_2d_free
+002249c8	musical_result_flag_set	opus-helper	likely	sets byte 0x35dade; called by sa::MUSICAL::result
+002249d8	musical_result_flag_clear	opus-helper	likely	clears byte 0x35dade; called by sa::MUSICAL::result
+002249e8	musical_result_flag_get	opus-helper	likely	returns byte 0x35dade; used by sa::MUSICAL::result and EVENT::callSignalTask
+001de690	ryj__PAX__ExecTask	opus-helper	likely	task body created by 0x1de8a8 (under ryj::PAX::TaskStart): runs the per-PAX update over the PAX list
+001de8a8	ryj__PAX__create_tasks	opus-helper	likely	creates the PAX exec task and the watch task (finalizer ryj__PAX__WatchTaskFinalizer); called by ryj::PAX::TaskStart
+001d5668	mission_flag_test	opus-helper	likely	tests bit n of the mission bit array 0x32fae4; used by YS::MISSION::activate
+001d5698	mission_flag_set	opus-helper	likely	sets bit n of the mission bit array 0x32fae4; used by YS::MISSION::activate
+002aa2f8	Tz__JmNewInfo__isAnsemNew	opus-helper	likely	E3 symbol Tz::JmNewInfo::isAnsemNew(int) (tier sim-low); class agrees with named neighbours/callers
+002aa4a8	Tz__JmNewInfo__CheckAlbum	opus-helper	likely	E3 symbol Tz::JmNewInfo::CheckAlbum() (tier sim-med); class agrees with named neighbours/callers
+002aa960	Tz__JmNewInfo__CheckBattle	opus-helper	likely	E3 symbol Tz::JmNewInfo::CheckBattle() (tier sim-med); class agrees with named neighbours/callers
+002aaa38	Tz__JmNewInfo__isBattleNew	opus-helper	likely	E3 symbol Tz::JmNewInfo::isBattleNew(int) (tier sim-low); class agrees with named neighbours/callers
+002aacd8	Tz__JmNewInfo__isQuestNew	opus-helper	likely	E3 symbol Tz::JmNewInfo::isQuestNew(int) (tier sim-low); class agrees with named neighbours/callers
+002ab020	Tz__JmNewInfo__CheckMiniGame	opus-helper	likely	E3 symbol Tz::JmNewInfo::CheckMiniGame() (tier sim-med); class agrees with named neighbours/callers
+002ab100	Tz__JmNewInfo__isMiniGameNew	opus-helper	likely	E3 symbol Tz::JmNewInfo::isMiniGameNew(int) (tier sim-low); class agrees with named neighbours/callers
+002ab818	Tz__JmNewInfo__CheckNavi	opus-helper	likely	E3 symbol Tz::JmNewInfo::CheckNavi() (tier sim-med); class agrees with named neighbours/callers
+002abba8	Tz__JmNewInfo__CheckSynthesis	opus-helper	likely	E3 symbol Tz::JmNewInfo::CheckSynthesis() (tier sim-low); class agrees with named neighbours/callers
+002ac2e8	Tz__JmNewInfo__CheckPuzzle	opus-helper	likely	E3 symbol Tz::JmNewInfo::CheckPuzzle() (tier sim-med); class agrees with named neighbours/callers
+002ad338	Tz__JmComplete__isAnsemComp	opus-helper	likely	E3 symbol Tz::JmComplete::isAnsemComp() (tier sim-low); class agrees with named neighbours/callers
+002adf60	Tz__JmComplete__isSynthesisComp	opus-helper	likely	E3 symbol Tz::JmComplete::isSynthesisComp(int) (tier sim-sib-high); class agrees with named neighbours/callers
+002aece8	Tz__JmPuzzle__FadeOutAll	opus-helper	likely	E3 symbol Tz::JmPuzzle::FadeOutAll() (tier med); class agrees with named neighbours/callers
+002b4f50	Tz__CmSLBase__LeaveWarningWin	opus-helper	likely	E3 symbol Tz::CmSLBase::LeaveWarningWin() (tier sim-low); class agrees with named neighbours/callers
+002b4fb8	Tz__CmSLBase__isExistWarningWin	opus-helper	likely	E3 symbol Tz::CmSLBase::isExistWarningWin() (tier sim-low); class agrees with named neighbours/callers
+002b5108	Tz__CmSLBase__SetWarningMess	opus-helper	likely	E3 symbol Tz::CmSLBase::SetWarningMess(int, int) (tier sim-low); class agrees with named neighbours/callers
+002b5978	Tz__CmSLBase__SetListMess	opus-helper	likely	E3 symbol Tz::CmSLBase::SetListMess(int, int, int, YS::MESSAGE const*) (tier sim-low); class agrees with named neighbours/callers
+002b9c30	SOUND__softResetInit	opus-helper	likely	E3 symbol SOUND::softResetInit() (tier med); class agrees with named neighbours/callers
+002bb8b0	SE3D__checkVolume	opus-helper	likely	E3 symbol SE3D::checkVolume() (tier sim-med); class agrees with named neighbours/callers
+002bce40	SE_BANK__setFieldMode	opus-helper	likely	E3 symbol SE_BANK::setFieldMode() (tier sim-low); class agrees with named neighbours/callers
+002bd998	worldmap__Libretto__ctor	opus-helper	likely	E3 symbol worldmap::Libretto::Libretto(int) (tier sim-med); class agrees with named neighbours/callers
+002bdac8	worldmap__Libretto__dtor	opus-helper	likely	E3 symbol worldmap::Libretto::~Libretto() (tier sim-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002bdb58	worldmap__Libretto__exec	opus-helper	likely	E3 symbol worldmap::Libretto::exec(TASK*) (tier med); class agrees with named neighbours/callers
+002be190	worldmap__Libretto__startMotion	opus-helper	likely	E3 symbol worldmap::Libretto::startMotion(int, int*, int) (tier sim-sandwich); class agrees with named neighbours/callers
+002be258	worldmap__Libretto__pushMotion	opus-helper	likely	E3 symbol worldmap::Libretto::pushMotion(int, int*, int) (tier sim-med); class agrees with named neighbours/callers
+002be340	worldmap__Libretto__start	opus-helper	likely	E3 symbol worldmap::Libretto::start(int) (tier med); class agrees with named neighbours/callers
+002be3a8	worldmap__Libretto__execThread	opus-helper	likely	E3 symbol worldmap::Libretto::execThread(TASK*) (tier med); class agrees with named neighbours/callers
+002be428	worldmap__Libretto__widgetTask	opus-helper	likely	E3 symbol worldmap::Libretto::widgetTask(TASK*) (tier med); class agrees with named neighbours/callers
+002be568	worldmap__Libretto__playVoice	opus-helper	likely	E3 symbol worldmap::Libretto::playVoice(int) (tier sim-low); class agrees with named neighbours/callers
+002be630	worldmap__Libretto__gotoHb	opus-helper	likely	E3 symbol worldmap::Libretto::gotoHb() (tier med); class agrees with named neighbours/callers
+002be720	dk__WM_COMMON__exit	opus-helper	likely	E3 symbol dk::WM_COMMON::exit() (tier med); body/group checked
+002be750	dk__WM_COMMON__isWorldMap	opus-helper	likely	E3 symbol dk::WM_COMMON::isWorldMap() (tier sim-low); body/group checked
+002be7b8	worldmap__Obj__ctor	opus-helper	likely	E3 symbol worldmap::Obj::Obj(YS::OBJENTRY const*, kn::FVector const&, float) (tier sim-med); class agrees with named neighbours/callers
+002be9b0	worldmap__Obj__applyStateAll	opus-helper	likely	E3 symbol worldmap::Obj::applyStateAll() (tier sim-rerun-high); class agrees with named neighbours/callers
+002bea10	worldmap__Manager__readPackDisable	opus-helper	likely	E3 symbol worldmap::Manager::readPackDisable() (tier med); class agrees with named neighbours/callers
+002bea20	worldmap__Manager__readPack	opus-helper	likely	E3 symbol worldmap::Manager::readPack() (tier med); class agrees with named neighbours/callers
+002bea60	worldmap__Manager__read	opus-helper	likely	E3 symbol worldmap::Manager::read() (tier med); class agrees with named neighbours/callers
+002bea88	worldmap__Manager__initialize	opus-helper	likely	E3 symbol worldmap::Manager::initialize() (tier sim-med); class agrees with named neighbours/callers
+002beb28	worldmap__Manager__exit	opus-helper	likely	E3 symbol worldmap::Manager::exit() (tier med); class agrees with named neighbours/callers
+002bee58	worldmap__MessageWidget__dtor	opus-helper	likely	E3 symbol worldmap::MessageWidget::~MessageWidget() (tier sim-low); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002beea8	worldmap__MessageWidget__dtor_delete	opus-helper	likely	E3 symbol worldmap::MessageWidget::~MessageWidget() (tier sim-low); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002bf1f0	worldmap__RootWindow__dtor	opus-helper	likely	E3 symbol worldmap::RootWindow::~RootWindow() (tier sim-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002bf978	worldmap__Symbol__appearEpisodeAll	opus-helper	likely	E3 symbol worldmap::Symbol::appearEpisodeAll() (tier sim-low); class agrees with named neighbours/callers
+002bfaf0	worldmap__Event__dtor	opus-helper	likely	E3 symbol worldmap::Event::~Event() (tier sim-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002bff98	worldmap__EventCamera__ctor	opus-helper	likely	E3 symbol worldmap::EventCamera::EventCamera(kn::FVector const&, kn::FVector const&, float (tier sim-med); class agrees with named neighbours/callers
+002c0370	worldmap__LockOnCamera__ctor	opus-helper	likely	E3 symbol worldmap::LockOnCamera::LockOnCamera(YS::PLAYER*, YS::TARGET&) (tier sim-med); class agrees with named neighbours/callers
+002c0448	worldmap__LockOnCamera__dtor_delete	opus-helper	likely	E3 symbol worldmap::LockOnCamera::~LockOnCamera() (tier sim-sib-med); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002c0470	worldmap__LockOnCamera__update	opus-helper	likely	E3 symbol worldmap::LockOnCamera::update() (tier sim-med); class agrees with named neighbours/callers
+002c14e8	dk__WM_TOTAL_INFO__update	opus-helper	likely	E3 symbol dk::WM_TOTAL_INFO::update() (tier med); class agrees with named neighbours/callers
+002c1750	dk__WM_TOTAL_INFO__start	opus-helper	likely	E3 symbol dk::WM_TOTAL_INFO::start() (tier sim-low); class agrees with named neighbours/callers
+002c1860	worldmap__ActionWarp__control	opus-helper	likely	E3 symbol worldmap::ActionWarp::control(YS::OBJ*) (tier sim-med); class agrees with named neighbours/callers
+002c18e0	worldmap__ActionDash__start	opus-helper	likely	E3 symbol worldmap::ActionDash::start(YS::OBJ*) (tier sim-med); vtable slot agrees
+002c1990	worldmap__ActionDash__party_jump	opus-helper	likely	E3 symbol worldmap::ActionDash::party_jump(YS::OBJ*, bool) (tier sim-low); class agrees with named neighbours/callers
+002c1aa0	worldmap__Gumi__ctor	opus-helper	likely	E3 symbol worldmap::Gumi::Gumi(YS::OBJENTRY const*, kn::FVector const&, float) (tier sim-low); class agrees with named neighbours/callers
+002c1b60	worldmap__Gumi__setState	opus-helper	likely	E3 symbol worldmap::Gumi::setState(YS::COURSE const*) (tier sim-med); class agrees with named neighbours/callers
+002c1c50	worldmap__Gumi___OVR_applyState	opus-helper	likely	E3 symbol worldmap::Gumi::_OVR_applyState() (tier sim-sandwich); class agrees with named neighbours/callers
+002c1f90	worldmap__ObjWidget__draw	opus-helper	likely	E3 symbol worldmap::ObjWidget::draw(menu::Position, YS::COLOR) (tier sim-low); vtable slot agrees
+002c2228	worldmap__BG__showGroup	opus-helper	likely	E3 symbol worldmap::BG::showGroup(int) (tier sim-med); body/group checked
+002c2248	worldmap__BG__hideGroup	opus-helper	likely	E3 symbol worldmap::BG::hideGroup(int) (tier sim-med); body/group checked
+002c2268	worldmap__BG__showObj	opus-helper	likely	E3 symbol worldmap::BG::showObj(int) (tier sim-rerun-med); body/group checked
+002c2288	worldmap__BG__hideObj	opus-helper	likely	E3 symbol worldmap::BG::hideObj(int) (tier sim-rerun-high); body/group checked
+002c22b8	worldmap__Key__get	opus-helper	likely	E3 symbol worldmap::Key::get(int) (tier sim-low); body/group checked
+002c22f0	worldmap__Key__getOpenNum	opus-helper	likely	E3 symbol worldmap::Key::getOpenNum() const (tier sim-med); body/group checked
+002c3280	dk__WM_LANDING__destroy	opus-helper	likely	E3 symbol dk::WM_LANDING::destroy() (tier med); vtable slot agrees
+002c3638	dk__WM_LANDING__selectList	opus-helper	likely	E3 symbol dk::WM_LANDING::selectList() (tier med); class agrees with named neighbours/callers
+002c3c90	dk__WM_LANDING__select	opus-helper	likely	E3 symbol dk::WM_LANDING::select() (tier med); class agrees with named neighbours/callers
+002c44b8	dk__WM_LANDING__createSelect	opus-helper	likely	E3 symbol dk::WM_LANDING::createSelect() (tier med); class agrees with named neighbours/callers
+002c4ca8	dk__WM_LANDING__createSelectDeparture	opus-helper	likely	E3 symbol dk::WM_LANDING::createSelectDeparture() (tier med); class agrees with named neighbours/callers
+002c5140	dk__WM_LANDING__get_jump_flag	opus-helper	likely	E3 symbol dk::WM_LANDING::get_jump_flag() (tier med); class agrees with named neighbours/callers
+002c5150	dk__WM_LANDING__is_jump	opus-helper	likely	E3 symbol dk::WM_LANDING::is_jump() (tier med); class agrees with named neighbours/callers
+002c5238	dk__WM_LANDING__makeNumber	opus-helper	likely	E3 symbol dk::WM_LANDING::makeNumber(int, int, int*) (tier med); class agrees with named neighbours/callers
+002c5418	dk__WM_EXIT__jumpGumiMenu	opus-helper	likely	E3 symbol dk::WM_EXIT::jumpGumiMenu(int) (tier sim-med); body/group checked
+002c5460	dk__WM_EXIT__jumpField	opus-helper	likely	E3 symbol dk::WM_EXIT::jumpField(AREA&) (tier sim-low); body/group checked
+002c55f0	dk__WM_OBJ___OVR_post_exec	opus-helper	likely	E3 symbol dk::WM_OBJ::_OVR_post_exec() (tier sim-med); vtable slot agrees
+002c5608	dk__WM_OBJ__hide_obj	opus-helper	likely	E3 symbol dk::WM_OBJ::hide_obj() (tier sim-rerun-med); class agrees with named neighbours/callers
+002c5628	dk__WM_OBJ__show_obj	opus-helper	likely	E3 symbol dk::WM_OBJ::show_obj() (tier sim-rerun-med); class agrees with named neighbours/callers
+002c5850	worldmap__Player__ctor	opus-helper	likely	E3 symbol worldmap::Player::Player(YS::OBJENTRY const*, YS::PAD*, kn::FVector const&, floa (tier med); class agrees with named neighbours/callers
+002c5900	worldmap__Player___OVR_control	opus-helper	likely	E3 symbol worldmap::Player::_OVR_control() (tier med); class agrees with named neighbours/callers
+002c5b20	worldmap__Player___OVR_exec_command_player	opus-helper	likely	E3 symbol worldmap::Player::_OVR_exec_command_player(YS::COMMAND_ELEM const*) (tier med); class agrees with named neighbours/callers
+002c5c50	worldmap__Player__landingWorld	opus-helper	likely	E3 symbol worldmap::Player::landingWorld(YS::TARGET const&) (tier med); class agrees with named neighbours/callers
+002c5dc0	worldmap__Player__landingGumi	opus-helper	likely	E3 symbol worldmap::Player::landingGumi(YS::TARGET const&) (tier med); class agrees with named neighbours/callers
+002c5fa0	worldmap__Player__endDash	opus-helper	likely	E3 symbol worldmap::Player::endDash() (tier sim-low); class agrees with named neighbours/callers
+002c5fb8	worldmap__Player___OVR_get_lockon_pos	opus-helper	likely	E3 symbol worldmap::Player::_OVR_get_lockon_pos() (tier sim-med); class agrees with named neighbours/callers
+002c5ff8	worldmap__Player___OVR_touch_barrier	opus-helper	likely	E3 symbol worldmap::Player::_OVR_touch_barrier(int) (tier med); class agrees with named neighbours/callers
+002c60f8	worldmap__Player___OVR_post_exec	opus-helper	likely	E3 symbol worldmap::Player::_OVR_post_exec() (tier med); class agrees with named neighbours/callers
+002c6158	worldmap__CameraManager__ctor	opus-helper	likely	E3 symbol worldmap::CameraManager::CameraManager() (tier sim-med); class agrees with named neighbours/callers
+002c6190	worldmap__CameraManager__initialize	opus-helper	likely	E3 symbol worldmap::CameraManager::initialize() (tier sim-med); class agrees with named neighbours/callers
+002c6228	worldmap__CameraManager__append	opus-helper	likely	E3 symbol worldmap::CameraManager::append(int, worldmap::Camera*) (tier sim-med); class agrees with named neighbours/callers
+002c6280	worldmap__CameraManager__remove	opus-helper	likely	E3 symbol worldmap::CameraManager::remove(int) (tier sim-low); class agrees with named neighbours/callers
+002c66b8	worldmap__ObjCamera__ctor	opus-helper	likely	E3 symbol worldmap::ObjCamera::ObjCamera(worldmap::Player*, YS::PAD*) (tier sim-low); class agrees with named neighbours/callers
+002c8028	dk__WM_LANDING_INFO__dtor	opus-helper	likely	E3 symbol dk::WM_LANDING_INFO::~WM_LANDING_INFO() (tier sim-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+002c8490	dk__WM_LANDING_INFO__leave_req	opus-helper	likely	E3 symbol dk::WM_LANDING_INFO::leave_req() (tier med); class agrees with named neighbours/callers
+002c8520	dk__WM_LANDING_INFO__destroy	opus-helper	likely	E3 symbol dk::WM_LANDING_INFO::destroy() (tier sim-sib-med); vtable slot agrees
+002c85c8	dk__WM_LANDING_INFO__start	opus-helper	likely	E3 symbol dk::WM_LANDING_INFO::start(int) (tier med); class agrees with named neighbours/callers
+002c9998	dk__WM_GLANDING_INFO__dtor	opus-helper	likely	E3 symbol dk::WM_GLANDING_INFO::~WM_GLANDING_INFO() (tier sim-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002ca7b0	dk__WM_GLANDING__draw	opus-helper	likely	E3 symbol dk::WM_GLANDING::draw() (tier med); class agrees with named neighbours/callers
+002ca828	dk__WM_GLANDING__createSelectDeparture	opus-helper	likely	E3 symbol dk::WM_GLANDING::createSelectDeparture() (tier med); class agrees with named neighbours/callers
+002cb0c0	worldmap__CloseUpCamera__dtor_delete	opus-helper	likely	E3 symbol worldmap::CloseUpCamera::~CloseUpCamera() (tier sim-sib-med); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002cb5d8	Ti__Path__ctor	opus-helper	likely	E3 symbol Ti::Path::Path(float) (tier med); class agrees with named neighbours/callers
+002cb708	Ti__Path__dtor_delete	opus-helper	sure	E3 symbol Ti::Path::~Path() (tier high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002cb800	Ti__Path__reverse_way	opus-helper	likely	E3 symbol Ti::Path::reverse_way(kn::FVector const&) (tier med); class agrees with named neighbours/callers
+002cb828	Ti__Path__calc_curve_speed	opus-helper	likely	E3 symbol Ti::Path::calc_curve_speed(int, float) (tier sim-low); class agrees with named neighbours/callers
+002cb890	Ti__Path__calc_curve_pos	opus-helper	likely	E3 symbol Ti::Path::calc_curve_pos(float, Ti::Path::Point&, Ti::Path::Point&) (tier sim-rerun-med); class agrees with named neighbours/callers
+002cba88	Ti__Path__get_dir	opus-helper	likely	E3 symbol Ti::Path::get_dir(kn::FVector const&, kn::FVector const&, float, float) (tier med); class agrees with named neighbours/callers
+002cd260	Ti__Path__clear_active_path	opus-helper	likely	E3 symbol Ti::Path::clear_active_path() (tier sim-low); class agrees with named neighbours/callers
+002ce598	Ti__Path__calc_current_condition	opus-helper	likely	E3 symbol Ti::Path::calc_current_condition(kn::FVector&, float) (tier sim-low); class agrees with named neighbours/callers
+002cea28	Ti__MiniGame__dtor_base	opus-helper	likely	E3 symbol Ti::MiniGame::~MiniGame() (tier sim-rerun-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002cea68	Ti__MiniGame__dtor	opus-helper	likely	E3 symbol Ti::MiniGame::~MiniGame() (tier sim-rerun-med); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002ceaa8	Ti__MiniGame__dtor_delete	opus-helper	likely	E3 symbol Ti::MiniGame::~MiniGame() (tier sim-med); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002ceb48	Ti__MiniGame___finalizer	opus-helper	likely	E3 symbol Ti::MiniGame::_finalizer(TASK*) (tier sim-low); vtable slot agrees
+002cf1f8	Ti__MiniGame__check_obj_collision_ok	opus-helper	likely	E3 symbol Ti::MiniGame::check_obj_collision_ok(YS::OBJ*, YS::OBJ*) (tier sim-low); class agrees with named neighbours/callers
+002cffe0	Ti__MGObj__dtor	opus-helper	likely	E3 symbol Ti::MGObj::~MGObj() (tier sim-med); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002d00d8	Ti__MGObj___OVR_begin	opus-helper	likely	E3 symbol Ti::MGObj::_OVR_begin() (tier sim-low); class agrees with named neighbours/callers
+002d0fb0	Ti__MGPlayer__dtor	opus-helper	likely	E3 symbol Ti::MGPlayer::~MGPlayer() (tier sim-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002d1818	Ti__MGOarashi__dtor	opus-helper	likely	E3 symbol Ti::MGOarashi::~MGOarashi() (tier sim-med); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002d1f00	Ti__MGOarashi__camera_matrix	opus-helper	likely	E3 symbol Ti::MGOarashi::camera_matrix() (tier sim-low); class agrees with named neighbours/callers
+002d1f10	Ti__MGOarashi__pre_camera_matrix	opus-helper	likely	E3 symbol Ti::MGOarashi::pre_camera_matrix() (tier sim-low); class agrees with named neighbours/callers
+002d1f30	Ti__MGOarashi__pre_camera_movement	opus-helper	likely	E3 symbol Ti::MGOarashi::pre_camera_movement() (tier sim-low); class agrees with named neighbours/callers
+002d2140	Ti__MGOarashi___prepare_zone	opus-helper	likely	E3 symbol Ti::MGOarashi::_prepare_zone(YS::ZONE*) (tier sim-sandwich); class agrees with named neighbours/callers
+002d2740	Ti__MGOarashi__obj_calc_inertia	opus-helper	likely	E3 symbol Ti::MGOarashi::obj_calc_inertia(YS::OBJ*, float, float) (tier sim-sandwich); class agrees with named neighbours/callers
+002d28f8	Ti__MGOarashi__on_get_prize	opus-helper	likely	E3 symbol Ti::MGOarashi::on_get_prize(int, int) (tier sim-low); class agrees with named neighbours/callers
+002d2a30	Ti__MGOarashi__PadToMovement	opus-helper	likely	E3 symbol Ti::MGOarashi::PadToMovement(kn::FVector const&) (tier sim-low); class agrees with named neighbours/callers
+002d2a58	Ti__MGOarashi__dtor_delete	opus-helper	likely	E3 symbol Ti::MGOarashi::~MGOarashi() (tier sim-med); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002d7338	Ti__MGHachimitsu__dtor	opus-helper	likely	E3 symbol Ti::MGHachimitsu::~MGHachimitsu() (tier sim-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002d7390	Ti__MGHachimitsu__dtor_delete	opus-helper	likely	E3 symbol Ti::MGHachimitsu::~MGHachimitsu() (tier sim-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002d8898	Ti__MGHachimitsu__is_player_operation	opus-helper	likely	E3 symbol Ti::MGHachimitsu::is_player_operation() (tier sim-low); class agrees with named neighbours/callers
+002d8900	Ti__MGHachimitsu__is_reverse_control	opus-helper	likely	E3 symbol Ti::MGHachimitsu::is_reverse_control() (tier sim-low); class agrees with named neighbours/callers
+002d8910	Ti__MGHachimitsu__is_appear_mass_obj_ok	opus-helper	likely	E3 symbol Ti::MGHachimitsu::is_appear_mass_obj_ok(YS::ZONE*, YS::ZONE*) (tier sim-low); class agrees with named neighbours/callers
+002d8a78	Ti__MGHachimitsu__obj_leave_ok	opus-helper	likely	E3 symbol Ti::MGHachimitsu::obj_leave_ok(Ti::MGObj*) (tier sim-low); class agrees with named neighbours/callers
+002d8d08	Ti__MGHachimitsu__task_update_camera	opus-helper	likely	E3 symbol Ti::MGHachimitsu::task_update_camera(TASK*) (tier sim-low); class agrees with named neighbours/callers
+002dc708	Ti__MGJump__dtor	opus-helper	likely	E3 symbol Ti::MGJump::~MGJump() (tier sim-med); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002dc788	Ti__MGJump__dtor_delete	opus-helper	likely	E3 symbol Ti::MGJump::~MGJump() (tier sim-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002dd650	Ti__MGJump__get_prize_data	opus-helper	likely	E3 symbol Ti::MGJump::get_prize_data() (tier sim-low); class agrees with named neighbours/callers
+002dd6d0	Ti__MGJumpPlayer__ctor	opus-helper	likely	E3 symbol Ti::MGJumpPlayer::MGJumpPlayer(YS::OBJENTRY const*, YS::PAD*, kn::FVector const& (tier sim-low); class agrees with named neighbours/callers
+002de8e8	YS__OBJ__VTABLE_MGJumpPooh__post_exec	opus-helper	likely	E3 symbol YS::OBJ::VTABLE<Ti::MGJumpPooh>::post_exec(YS::OBJ*) (tier med); class agrees with named neighbours/callers
+002deb18	Ti__ACTION_PO_JUMP__start	opus-helper	likely	E3 symbol Ti::ACTION_PO_JUMP::start(YS::OBJ*) (tier sim-low); class agrees with named neighbours/callers
+002e0e70	Ti__MG_ALEscape__dtor	opus-helper	likely	E3 symbol Ti::MG_ALEscape::~MG_ALEscape() (tier sim-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002e0f20	Ti__MG_ALEscape__dtor_delete	opus-helper	likely	E3 symbol Ti::MG_ALEscape::~MG_ALEscape() (tier sim-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002e10c0	Ti__MG_ALEscape__pre_camera_matrix	opus-helper	likely	E3 symbol Ti::MG_ALEscape::pre_camera_matrix() (tier sim-low); class agrees with named neighbours/callers
+002e1788	Ti__MG_ALEscape__task_post_exec	opus-helper	likely	E3 symbol Ti::MG_ALEscape::task_post_exec(TASK*) (tier sim-low); class agrees with named neighbours/callers
+002e1878	Ti__MG_ALEscape__exec	opus-helper	likely	E3 symbol Ti::MG_ALEscape::exec() (tier sim-low); class agrees with named neighbours/callers
+002e18b8	Ti__MG_ALEscape__task_exec	opus-helper	likely	E3 symbol Ti::MG_ALEscape::task_exec(TASK*) (tier sim-low); class agrees with named neighbours/callers
+002e2240	Ti__MG_EHSidecar__dtor	opus-helper	likely	E3 symbol Ti::MG_EHSidecar::~MG_EHSidecar() (tier sim-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002e22f0	Ti__MG_EHSidecar__dtor_delete	opus-helper	likely	E3 symbol Ti::MG_EHSidecar::~MG_EHSidecar() (tier sim-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002e2c80	Ti__MG_EHSidecar__task_post_exec	opus-helper	likely	E3 symbol Ti::MG_EHSidecar::task_post_exec(TASK*) (tier sim-low); class agrees with named neighbours/callers
+002e3540	Ti__trap_get_path_dir	opus-helper	likely	E3 symbol Ti::trap_get_path_dir(BD_VALUE*) (tier sim-sandwich); class agrees with named neighbours/callers
+002e35e8	Ti__trap_get_path_dir_r	opus-helper	likely	E3 symbol Ti::trap_get_path_dir_r(BD_VALUE*) (tier sim-sandwich); class agrees with named neighbours/callers
+002e3840	Ti__trap_get_obj_head_pos	opus-helper	likely	E3 symbol Ti::trap_get_obj_head_pos(BD_VALUE*) (tier sim-sandwich); class agrees with named neighbours/callers
+002e3b88	Ti__trap_get_path_point_pos	opus-helper	likely	E3 symbol Ti::trap_get_path_point_pos(BD_VALUE*) (tier sim-low); class agrees with named neighbours/callers
+002e4af0	Ti__Cord__get_length	opus-helper	likely	E3 symbol Ti::Cord::get_length() (tier sim-low); class agrees with named neighbours/callers
+002e6210	Ti__Tim2__make_packet	opus-helper	likely	E3 symbol Ti::Tim2::make_packet(kn::Vif1PacketBuffer&, int) (tier sim-low); class agrees with named neighbours/callers
+002e70b0	Ti__Afp__dtor	opus-helper	likely	E3 symbol Ti::Afp::~Afp() (tier sim-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002e7108	Ti__Afp__calc_all_matrix	opus-helper	likely	E3 symbol Ti::Afp::calc_all_matrix(float) (tier sim-low); class agrees with named neighbours/callers
+002e7b88	Ts__trap_dice_set_spec	opus-helper	likely	E3 symbol Ts::trap_dice_set_spec(BD_VALUE*) (tier sim-sandwich); class agrees with named neighbours/callers
+002e9b10	Ts__TARGET_SEARCHER__ctor	opus-helper	likely	E3 symbol Ts::TARGET_SEARCHER::TARGET_SEARCHER(int) (tier sim-sandwich); class agrees with named neighbours/callers
+002e9d08	Ts__TARGET_SEARCHER__operator_call	opus-helper	likely	E3 symbol Ts::TARGET_SEARCHER::operator()(YS::TARGET*, kn::FVector const&, kn::FVector con (tier med); class agrees with named neighbours/callers
+002eac70	Ts__ACTION_DICE__SetSpec	opus-helper	likely	E3 symbol Ts::ACTION_DICE::SetSpec(float, float, float, float) (tier sim-low); class agrees with named neighbours/callers
+002eb9d8	Ts__ACTION_SKATEBOARD__change_motion	opus-helper	likely	E3 symbol Ts::ACTION_SKATEBOARD::change_motion(YS::OBJ*, int, float) (tier sim-high); class agrees with named neighbours/callers
+002ebc38	Ts__ACTION_SKATEBOARD__fall	opus-helper	likely	E3 symbol Ts::ACTION_SKATEBOARD::fall(YS::OBJ*) (tier sim-low); class agrees with named neighbours/callers
+002ebc80	Ts__ACTION_SKATEBOARD__control	opus-helper	likely	E3 symbol Ts::ACTION_SKATEBOARD::control(YS::OBJ*) (tier med); class agrees with named neighbours/callers
+002ebf50	Ts__ACTION_SKATEBOARD__party_jump	opus-helper	likely	E3 symbol Ts::ACTION_SKATEBOARD::party_jump(YS::OBJ*, bool) (tier med); class agrees with named neighbours/callers
+002ec088	Ts__ACTION_SKATEBOARDJUMP__start	opus-helper	likely	E3 symbol Ts::ACTION_SKATEBOARDJUMP::start(YS::OBJ*) (tier sim-med); class agrees with named neighbours/callers
+002ec170	Ts__ACTION_SKATEBOARDJUMP__fall	opus-helper	likely	E3 symbol Ts::ACTION_SKATEBOARDJUMP::fall(YS::OBJ*) (tier sim-high); class agrees with named neighbours/callers
+002ec4a8	Ts__ACTION_SKATEBOARDEDGE__start	opus-helper	likely	E3 symbol Ts::ACTION_SKATEBOARDEDGE::start(YS::OBJ*) (tier med); body/group checked
+002ec5b0	Ts__ACTION_SKATEBOARDEDGE__land	opus-helper	likely	E3 symbol Ts::ACTION_SKATEBOARDEDGE::land(YS::OBJ*) (tier sim-high); body/group checked
+002ec5f8	Ts__ACTION_SKATEBOARDEDGE__control	opus-helper	likely	E3 symbol Ts::ACTION_SKATEBOARDEDGE::control(YS::OBJ*) (tier med); body/group checked
+002ec850	Ts__ACTION_SKATEBOARDEDGE__party_jump	opus-helper	likely	E3 symbol Ts::ACTION_SKATEBOARDEDGE::party_jump(YS::OBJ*, bool) (tier sim-high); body/group checked
+002ec9d0	Ts__ACTION_SKATEBOARDEDGE__Jump	opus-helper	likely	E3 symbol Ts::ACTION_SKATEBOARDEDGE::Jump(YS::OBJ*, kn::FVector const&, int) (tier sim-high); body/group checked
+002eca38	Ts__ACTION_SKATEBOARDRIDEEDGE__start	opus-helper	likely	E3 symbol Ts::ACTION_SKATEBOARDRIDEEDGE::start(YS::OBJ*) (tier sim-high); body/group checked
+002ece98	Ts__ACTION_LIMIT_PETERPAN__start	opus-helper	likely	E3 symbol Ts::ACTION_LIMIT_PETERPAN::start(YS::OBJ*) (tier sim-med); class agrees with named neighbours/callers
+002ed068	Ts__ACTION_LIMIT_HOVER__calc_movement	opus-helper	likely	E3 symbol Ts::ACTION_LIMIT_HOVER::calc_movement(YS::OBJ*) (tier sim-med); body/group checked
+002ed1d8	Ts__ACTION_LIMIT_HOVER__Start	opus-helper	likely	E3 symbol Ts::ACTION_LIMIT_HOVER::Start(YS::OBJ*, kn::FVector const&, float, float) (tier sim-low); body/group checked
+002ed268	Ts__ACTION_LIMIT_HOVER__SetSpec	opus-helper	likely	E3 symbol Ts::ACTION_LIMIT_HOVER::SetSpec(Ts::ACTION_LIMIT_HOVER::SPEC*) (tier sim-rerun-med); body/group checked
+002ed350	Ts__TRINITY_SHOT_OBJ__start	opus-helper	likely	E3 symbol Ts::TRINITY_SHOT_OBJ::start(YS::OBJ*, YS::TARGET*, kn::FVector const&, kn::FVect (tier med); class agrees with named neighbours/callers
+002ed478	Ts__TRINITY_SHOT_OBJ__Ensure	opus-helper	likely	E3 symbol Ts::TRINITY_SHOT_OBJ::Ensure() (tier med); class agrees with named neighbours/callers
+002ed4b8	Ts__TRINITY_SHOT_OBJ__Start	opus-helper	likely	E3 symbol Ts::TRINITY_SHOT_OBJ::Start(YS::OBJ*, YS::TARGET*, kn::FVector const&, kn::FVect (tier med); class agrees with named neighbours/callers
+002ed5a8	Ts__TRINITY_SHOT_EFFECT__init	opus-helper	likely	E3 symbol Ts::TRINITY_SHOT_EFFECT::init() (tier med); class agrees with named neighbours/callers
+002ed630	Ts__TRINITY_SHOT_EFFECT__exec_move	opus-helper	likely	E3 symbol Ts::TRINITY_SHOT_EFFECT::exec_move() (tier sim-med); class agrees with named neighbours/callers
+002eda90	Ts__SKATEBOARDSCORE__add_count	opus-helper	likely	E3 symbol Ts::SKATEBOARDSCORE::add_count(int, float) (tier med); class agrees with named neighbours/callers
+002edb38	Ts__SKATEBOARDSCORE__Start	opus-helper	likely	E3 symbol Ts::SKATEBOARDSCORE::Start() (tier med); class agrees with named neighbours/callers
+002edb90	Ts__SKATEBOARDSCORE__ExecTask	opus-helper	likely	E3 symbol Ts::SKATEBOARDSCORE::ExecTask(TASK*) (tier sim-sandwich); class agrees with named neighbours/callers
+002edbb0	Ts__SKATEBOARDSCORE__ExecFinalize	opus-helper	likely	E3 symbol Ts::SKATEBOARDSCORE::ExecFinalize(TASK*) (tier med); class agrees with named neighbours/callers
+002edf28	menu__Widget__ctor	opus-helper	likely	E3 symbol menu::Widget::Widget() (tier med); class agrees with named neighbours/callers
+002edfd8	menu__Widget__unlink	opus-helper	likely	E3 symbol menu::Widget::unlink(menu::Widget*) (tier sim-low); class agrees with named neighbours/callers
+002ee040	menu__Widget__updateAll	opus-helper	likely	E3 symbol menu::Widget::updateAll() (tier sim-rerun-high); class agrees with named neighbours/callers
+002ee0b0	menu__Widget__drawAll	opus-helper	likely	E3 symbol menu::Widget::drawAll(menu::Position, YS::COLOR) (tier sim-rerun-high); class agrees with named neighbours/callers
+002ee448	menu__Window__dtor_delete	opus-helper	likely	E3 symbol menu::Window::~Window() (tier sim-low); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002ee6d8	menu__TutorialWidget__isClose	opus-helper	likely	E3 symbol menu::TutorialWidget::isClose() (tier sim-rerun-med); class agrees with named neighbours/callers
+002ee808	menu__Mode__finalize	opus-helper	likely	E3 symbol menu::Mode::finalize(TASK*) (tier sim-sib-med); class agrees with named neighbours/callers
+002ee840	menu__Mode__get	opus-helper	likely	E3 symbol menu::Mode::get() (tier sim-sib-med); class agrees with named neighbours/callers
+002eecd0	menu__ObjWidget__dtor	opus-helper	likely	E3 symbol menu::ObjWidget::~ObjWidget() (tier sim-rerun-med); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002eed48	menu__ObjWidget__dtor_delete	opus-helper	likely	E3 symbol menu::ObjWidget::~ObjWidget() (tier sim-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+002eedc0	menu__ObjWidget__startMotion	opus-helper	likely	E3 symbol menu::ObjWidget::startMotion(YS::BINARC*, float) (tier sim-med); class agrees with named neighbours/callers
+002eedd8	menu__ObjWidget__pushMotion	opus-helper	likely	E3 symbol menu::ObjWidget::pushMotion(YS::BINARC*, float) (tier sim-rerun-high); class agrees with named neighbours/callers
+002eedf0	menu__ObjWidget__update	opus-helper	likely	E3 symbol menu::ObjWidget::update() (tier sim-low); class agrees with named neighbours/callers
+002eee68	menu__ObjWidget__draw	opus-helper	likely	E3 symbol menu::ObjWidget::draw(menu::Position, YS::COLOR) (tier sim-med); class agrees with named neighbours/callers
+002eeee8	menu__Motion__ctor	opus-helper	likely	E3 symbol menu::Motion::Motion(menu::ObjWidget*) (tier sim-low); body/group checked
+002eef08	menu__Motion__push	opus-helper	likely	E3 symbol menu::Motion::push(YS::BINARC*, float) (tier sim-rerun-med); body/group checked
+002eefa8	menu__Motion__start	opus-helper	likely	E3 symbol menu::Motion::start(YS::BINARC*, float) (tier sim-med); body/group checked
+002ef028	menu__Motion__update	opus-helper	likely	E3 symbol menu::Motion::update(float) (tier sim-low); body/group checked
+002ef180	menu__Motion___start	opus-helper	likely	E3 symbol menu::Motion::_start(YS::BINARC*, float) (tier sim-low); body/group checked
+002ef1b8	menu__Motion__TriggerCallback	opus-helper	likely	E3 symbol menu::Motion::TriggerCallback(YS::ANMATR::TRIGGER const*, void*) (tier sim-high); body/group checked
+002ef328	menu__LayoutWidget__update	opus-helper	likely	E3 symbol menu::LayoutWidget::update() (tier sim-low); class agrees with named neighbours/callers
+002ef340	menu__LayoutWidget__draw	opus-helper	likely	E3 symbol menu::LayoutWidget::draw(menu::Position, YS::COLOR) (tier sim-med); class agrees with named neighbours/callers
+002ef6b0	MOVIE__init	opus-helper	sure	E3 symbol MOVIE::init() (tier high); class agrees with named neighbours/callers
+002ef708	MOVIE__ensure	opus-helper	sure	E3 symbol MOVIE::ensure() (tier high); class agrees with named neighbours/callers
+002ef938	SysDataKH2__Init	opus-helper	likely	E3 symbol SysDataKH2::Init() (tier sim-med); body/group checked
+002efa40	SysDataKH2__isGameClear	opus-helper	likely	E3 symbol SysDataKH2::isGameClear() (tier med); body/group checked
+002efa88	SysDataKH2__SetGameClear	opus-helper	likely	E3 symbol SysDataKH2::SetGameClear() (tier sim-med); body/group checked
+002efa98	SysDataKH2__MergeProgress	opus-helper	likely	E3 symbol SysDataKH2::MergeProgress(void*) (tier sim-low); body/group checked
+002efb08	SysDataKH2__Update	opus-helper	likely	E3 symbol SysDataKH2::Update() (tier sim-med); body/group checked
+002efe18	kn__calc_motion_start_offset	opus-helper	likely	E3 symbol kn::calc_motion_start_offset(YS::OBJ*, int, float) (tier sim-rerun-med); class agrees with named neighbours/callers
+002f0948	kn__trap_obj_set_stop_timer	opus-helper	likely	E3 symbol kn::trap_obj_set_stop_timer(BD_VALUE*) (tier med); class agrees with named neighbours/callers
+002f0a38	kn__trap_sysobj_motion_cont_push	opus-helper	likely	E3 symbol kn::trap_sysobj_motion_cont_push(BD_VALUE*) (tier med); class agrees with named neighbours/callers
+002f0af0	kn__trap_friend_follow_player	opus-helper	likely	E3 symbol kn::trap_friend_follow_player(BD_VALUE*) (tier med); class agrees with named neighbours/callers
+002f0b60	kn__trap_friend_follow_enemy	opus-helper	likely	E3 symbol kn::trap_friend_follow_enemy(BD_VALUE*) (tier med); class agrees with named neighbours/callers
+002f10c0	kn__trap_chickenlittle_get_nearest_target	opus-helper	likely	E3 symbol kn::trap_chickenlittle_get_nearest_target(BD_VALUE*) (tier med); class agrees with named neighbours/callers
+002f13b0	dk__Turn__exec	opus-helper	likely	E3 symbol dk::Turn::exec() (tier med); class agrees with named neighbours/callers
+002f1480	dk__Shake__calc	opus-helper	likely	E3 symbol dk::Shake::calc(float) (tier med); class agrees with named neighbours/callers
+002f1670	dk__Shake__exec	opus-helper	likely	E3 symbol dk::Shake::exec() (tier med); class agrees with named neighbours/callers
+002f17e0	YS__LANDING__ReadRequest	opus-helper	likely	E3 symbol YS::LANDING::ReadRequest() (tier med); class agrees with named neighbours/callers
+002f1808	YS__LANDING__Init	opus-helper	likely	E3 symbol YS::LANDING::Init() (tier sim-sib-med); class agrees with named neighbours/callers
+002f1888	YS__LANDING__GetList	opus-helper	likely	E3 symbol YS::LANDING::GetList() (tier sim-sandwich); class agrees with named neighbours/callers
+002f1898	YS__LANDING__GetSqd	opus-helper	likely	E3 symbol YS::LANDING::GetSqd() (tier sim-low); class agrees with named neighbours/callers
+002f1900	YS__SINGLETON_EFFECT__start_bind	opus-helper	likely	E3 symbol YS::SINGLETON_EFFECT::start_bind(int, YS::OBJ*) (tier med); class agrees with named neighbours/callers
+002f19c8	YS__SINGLETON_EFFECT__loop_end_kill	opus-helper	likely	E3 symbol YS::SINGLETON_EFFECT::loop_end_kill() (tier sim-med); class agrees with named neighbours/callers
+002f1a38	YS__SINGLETON_EFFECT__loop_end	opus-helper	likely	E3 symbol YS::SINGLETON_EFFECT::loop_end() (tier sim-low); class agrees with named neighbours/callers
+00319f88	YS__VOICE_IOP__dtor	opus-helper	likely	E3 symbol YS::VOICE_IOP::~VOICE_IOP() (tier sim-vt-med); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031a2b0	dk__SpriteMessage__dtor	opus-helper	sure	E3 symbol dk::SpriteMessage::~SpriteMessage() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031a2f0	dk__SpriteMessage__dtor_delete	opus-helper	sure	E3 symbol dk::SpriteMessage::~SpriteMessage() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031a3d8	dk__TREASURE_BOX_INFO__dtor	opus-helper	sure	E3 symbol dk::TREASURE_BOX_INFO::~TREASURE_BOX_INFO() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031a460	dk__TREASURE_BOX_INFO__dtor_delete	opus-helper	sure	E3 symbol dk::TREASURE_BOX_INFO::~TREASURE_BOX_INFO() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031a508	dk__TREASURE_PRIZE_INFO__dtor	opus-helper	likely	E3 symbol dk::TREASURE_PRIZE_INFO::~TREASURE_PRIZE_INFO() (tier sim-vt-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031a548	dk__TREASURE_PRIZE_INFO__dtor_delete	opus-helper	likely	E3 symbol dk::TREASURE_PRIZE_INFO::~TREASURE_PRIZE_INFO() (tier sim-vt-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031a5a0	dk__TREASURE_EVENT_INFO__dtor	opus-helper	sure	E3 symbol dk::TREASURE_EVENT_INFO::~TREASURE_EVENT_INFO() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031a628	dk__TREASURE_EVENT_INFO__dtor_delete	opus-helper	sure	E3 symbol dk::TREASURE_EVENT_INFO::~TREASURE_EVENT_INFO() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031ab38	dk__SpriteImage__dtor	opus-helper	likely	E3 symbol dk::SpriteImage::~SpriteImage() (tier high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031ab78	dk__SpriteImage__dtor_delete	opus-helper	likely	E3 symbol dk::SpriteImage::~SpriteImage() (tier sim-med); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031abd8	dk__Sprite__dtor	opus-helper	sure	E3 symbol dk::Sprite::~Sprite() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031ac18	dk__Sprite__dtor_delete	opus-helper	sure	E3 symbol dk::Sprite::~Sprite() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031ad60	dk__Sprite3D__dtor	opus-helper	sure	E3 symbol dk::Sprite3D::~Sprite3D() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031ada0	dk__Sprite3D__dtor_delete	opus-helper	sure	E3 symbol dk::Sprite3D::~Sprite3D() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031af68	dk__ReactionDecideSprite__dtor	opus-helper	likely	E3 symbol dk::ReactionDecideSprite::~ReactionDecideSprite() (tier sim-vt-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031afa8	dk__COMMAND_ONE__dtor	opus-helper	sure	E3 symbol dk::COMMAND_ONE::~COMMAND_ONE() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031b000	dk__COMMAND_ONE__dtor_delete	opus-helper	sure	E3 symbol dk::COMMAND_ONE::~COMMAND_ONE() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031b070	dk__COMMAND_DRAW__dtor	opus-helper	sure	E3 symbol dk::COMMAND_DRAW::~COMMAND_DRAW() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031b0c0	dk__COMMAND_DRAW__dtor_delete	opus-helper	sure	E3 symbol dk::COMMAND_DRAW::~COMMAND_DRAW() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031b5c8	dk__GAUGE_PARTY__dtor_delete	opus-helper	likely	E3 symbol dk::GAUGE_PARTY::~GAUGE_PARTY() (tier sim-vt-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031b648	dk__GAUGE_PARTY__dtor	opus-helper	likely	E3 symbol dk::GAUGE_PARTY::~GAUGE_PARTY() (tier sim-vt-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031b7e8	dk__LockOn__dtor	opus-helper	sure	E3 symbol dk::LockOn::~LockOn() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031b858	dk__LockOn__dtor_delete	opus-helper	sure	E3 symbol dk::LockOn::~LockOn() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031b910	dk__Ft4__dtor	opus-helper	likely	E3 symbol dk::Ft4::~Ft4() (tier sim-rerun-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031b920	dk__Ft4__dtor_delete	opus-helper	likely	E3 symbol dk::Ft4::~Ft4() (tier sim-rerun-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031bfc8	dk__ScisSpriteMessage__dtor_delete	opus-helper	sure	E3 symbol dk::ScisSpriteMessage::~ScisSpriteMessage() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031c028	dk__ScisSpriteMessage__dtor	opus-helper	sure	E3 symbol dk::ScisSpriteMessage::~ScisSpriteMessage() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031c0f8	dk__COUNTER__dtor_delete	opus-helper	sure	E3 symbol dk::COUNTER::~COUNTER() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031c1b0	dk__COUNTER__dtor	opus-helper	sure	E3 symbol dk::COUNTER::~COUNTER() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031c248	dk__INFORMATION_WINDOW__dtor	opus-helper	sure	E3 symbol dk::INFORMATION_WINDOW::~INFORMATION_WINDOW() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031c2c8	dk__INFORMATION_WINDOW__dtor_delete	opus-helper	sure	E3 symbol dk::INFORMATION_WINDOW::~INFORMATION_WINDOW() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031c368	dk__TIMER__dtor_delete	opus-helper	sure	E3 symbol dk::TIMER::~TIMER() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031c450	dk__TIMER__dtor	opus-helper	sure	E3 symbol dk::TIMER::~TIMER() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031c518	dk__MISSION_GAUGE__dtor_delete	opus-helper	sure	E3 symbol dk::MISSION_GAUGE::~MISSION_GAUGE() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031c5d0	dk__MISSION_GAUGE__dtor	opus-helper	sure	E3 symbol dk::MISSION_GAUGE::~MISSION_GAUGE() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031c668	dk__GET_MUNNY__dtor	opus-helper	sure	E3 symbol dk::GET_MUNNY::~GET_MUNNY() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031c6f8	dk__GET_MUNNY__dtor_delete	opus-helper	sure	E3 symbol dk::GET_MUNNY::~GET_MUNNY() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031c7a8	dk__NEXT_EXP__dtor	opus-helper	sure	E3 symbol dk::NEXT_EXP::~NEXT_EXP() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031c838	dk__NEXT_EXP__dtor_delete	opus-helper	sure	E3 symbol dk::NEXT_EXP::~NEXT_EXP() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031cd90	dk__Layout__dtor	opus-helper	sure	E3 symbol dk::Layout::~Layout() (tier high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031cdd8	dk__Layout__dtor_delete	opus-helper	sure	E3 symbol dk::Layout::~Layout() (tier high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031ce70	dk__CacheBuffLayout__dtor_delete	opus-helper	likely	E3 symbol dk::CacheBuffLayout::~CacheBuffLayout() (tier high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031cec0	dk__FACE__dtor	opus-helper	sure	E3 symbol dk::FACE::~FACE() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031cf18	dk__FACE__dtor_delete	opus-helper	sure	E3 symbol dk::FACE::~FACE() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031d6c0	dk__GAUGE_ONE__dtor	opus-helper	sure	E3 symbol dk::GAUGE_ONE::~GAUGE_ONE() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031d700	dk__GAUGE_ONE__dtor_delete	opus-helper	sure	E3 symbol dk::GAUGE_ONE::~GAUGE_ONE() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031d800	dk__BILLBOARD_DISABLE_REASON__dtor	opus-helper	sure	E3 symbol dk::BILLBOARD_DISABLE_REASON::~BILLBOARD_DISABLE_REASON() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031d840	dk__BILLBOARD_DISABLE_REASON__dtor_delete	opus-helper	sure	E3 symbol dk::BILLBOARD_DISABLE_REASON::~BILLBOARD_DISABLE_REASON() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031d8a0	dk__BILLBOARD_PLACE__dtor	opus-helper	sure	E3 symbol dk::BILLBOARD_PLACE::~BILLBOARD_PLACE() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031d8f8	dk__BILLBOARD_PLACE__dtor_delete	opus-helper	sure	E3 symbol dk::BILLBOARD_PLACE::~BILLBOARD_PLACE() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031d9b8	dk__Exp__dtor	opus-helper	sure	E3 symbol dk::Exp::~Exp() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031da48	dk__Exp__dtor_delete	opus-helper	sure	E3 symbol dk::Exp::~Exp() (tier sim-vt-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031e068	dk__SpotBlend__dtor_delete	opus-helper	likely	E3 symbol dk::SpotBlend::~SpotBlend() (tier sim-vt-med); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031e0b8	dk__ModelSprite__dtor_delete	opus-helper	likely	E3 symbol dk::ModelSprite::~ModelSprite() (tier sim-vt-med); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031e110	dk__Sky__dtor_delete	opus-helper	likely	E3 symbol dk::Sky::~Sky() (tier sim-rerun-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031e630	YI__WIN_SEQ__dtor_delete	opus-helper	likely	E3 symbol YI::WIN_SEQ::~WIN_SEQ() (tier sim-med); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031e668	YI__WIN_SEQ__dtor	opus-helper	likely	E3 symbol YI::WIN_SEQ::~WIN_SEQ() (tier sim-low); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031e7f8	YS__VOICE_EE__dtor	opus-helper	likely	E3 symbol YS::VOICE_EE::~VOICE_EE() (tier sim-vt-med); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031f4b8	YS__WINDOW_CREDIT__dtor	opus-helper	sure	E3 symbol YS::WINDOW_CREDIT::~WINDOW_CREDIT() (tier high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031f590	YS__WINDOW_BALLOON__dtor_delete	opus-helper	likely	E3 symbol YS::WINDOW_BALLOON::~WINDOW_BALLOON() (tier sim-vt-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031f6d8	YS__WINDOW_TALK__dtor_delete	opus-helper	likely	E3 symbol YS::WINDOW_TALK::~WINDOW_TALK() (tier sim-vt-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031f820	YS__WINDOW_CHECK__dtor_delete	opus-helper	likely	E3 symbol YS::WINDOW_CHECK::~WINDOW_CHECK() (tier sim-vt-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+0031f968	YS__WINDOW_OBJ2D__dtor	opus-helper	sure	E3 symbol YS::WINDOW_OBJ2D::~WINDOW_OBJ2D() (tier high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+0031f9c0	YS__WINDOW_OBJ2D__dtor_delete	opus-helper	sure	E3 symbol YS::WINDOW_OBJ2D::~WINDOW_OBJ2D() (tier high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+00320050	YS__VOICE_IOP__dtor_delete	opus-helper	likely	E3 symbol YS::VOICE_IOP::~VOICE_IOP() (tier sim-vt-med); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+003206c0	YS__PLAYER_COMMAND__dtor	opus-helper	likely	E3 symbol YS::PLAYER_COMMAND::~PLAYER_COMMAND() (tier high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+003206f0	YS__PLAYER_COMMAND__dtor_delete	opus-helper	sure	E3 symbol YS::PLAYER_COMMAND::~PLAYER_COMMAND() (tier high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+00320738	YS__FIELD_COMMAND__dtor	opus-helper	likely	E3 symbol YS::FIELD_COMMAND::~FIELD_COMMAND() (tier sim-med); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+00320768	YS__FIELD_COMMAND__dtor_delete	opus-helper	likely	E3 symbol YS::FIELD_COMMAND::~FIELD_COMMAND() (tier sim-high); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+00321468	YS__ACTION_NMGUN__calc_movement	opus-helper	likely	E3 symbol YS::ACTION_NMGUN::calc_movement(YS::OBJ*) (tier sim-med); vtable slot agrees
+00321a70	YS__ZONE_BOX__dtor	opus-helper	likely	E3 symbol YS::ZONE_BOX::~ZONE_BOX() (tier sim-vt-med); vtable slot agrees; dtor vs deleting dtor by vtable slot order / delete call in body
+00321aa0	YS__ZONE_INFINITY__dtor	opus-helper	likely	E3 symbol YS::ZONE_INFINITY::~ZONE_INFINITY() (tier sim-vt-med); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+00321ad0	YS__ZONE_CYLINDER__dtor	opus-helper	likely	E3 symbol YS::ZONE_CYLINDER::~ZONE_CYLINDER() (tier sim-vt-med); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+00321da8	sa__MUSICAL_CLEAR__dtor	opus-helper	likely	E3 symbol sa::MUSICAL_CLEAR::~MUSICAL_CLEAR() (tier sim-vt-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+00322228	sa__MUSICAL_COMBO__dtor	opus-helper	likely	E3 symbol sa::MUSICAL_COMBO::~MUSICAL_COMBO() (tier sim-vt-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+00322300	sa__MUSICAL_COMBO__dtor_delete	opus-helper	likely	E3 symbol sa::MUSICAL_COMBO::~MUSICAL_COMBO() (tier sim-vt-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+003228c8	sa__MUSICAL_TARGET__dtor	opus-helper	sure	E3 symbol sa::MUSICAL_TARGET::~MUSICAL_TARGET() (tier sim-vt-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+00322908	sa__MUSICAL_TARGET__dtor_delete	opus-helper	sure	E3 symbol sa::MUSICAL_TARGET::~MUSICAL_TARGET() (tier sim-vt-high); class agrees with named neighbours/callers; dtor vs deleting dtor by vtable slot order / delete call in body
+003229a0	sa__COUNTDOWN__dtor	opus-helper	likely	E3 symbol sa::COUNTDOWN::~COUNTDOWN() (tier sim-vt-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+00322a10	sa__COUNTDOWN__dtor_delete	opus-helper	likely	E3 symbol sa::COUNTDOWN::~COUNTDOWN() (tier sim-vt-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+00322be0	Tz__MenuObj__dtor	opus-helper	likely	E3 symbol Tz::MenuObj::~MenuObj() (tier high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+00322c98	Tz__MenuObj__dtor_delete	opus-helper	likely	E3 symbol Tz::MenuObj::~MenuObj() (tier high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+00322d70	Tz__Layout__dtor	opus-helper	likely	E3 symbol Tz::Layout::~Layout() (tier high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+00322db8	Tz__Layout__dtor_delete	opus-helper	likely	E3 symbol Tz::Layout::~Layout() (tier high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+00323dd0	Tz__HelpGra__dtor	opus-helper	likely	E3 symbol Tz::HelpGra::~HelpGra() (tier sim-sib-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+00323e28	Tz__HelpGra__dtor_delete	opus-helper	likely	E3 symbol Tz::HelpGra::~HelpGra() (tier sim-sib-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+00325aa0	menu__LayoutWidget__dtor	opus-helper	likely	E3 symbol menu::LayoutWidget::~LayoutWidget() (tier sim-med); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+00325ae8	menu__LayoutWidget__dtor_delete	opus-helper	likely	E3 symbol menu::LayoutWidget::~LayoutWidget() (tier sim-high); body/group checked; dtor vs deleting dtor by vtable slot order / delete call in body
+002fd160	abort	opus-helper	sure	newlib abort.c: symbol of the linked unit object at this address
+002fd248	bsearch	opus-helper	sure	newlib bsearch.c: symbol of the linked unit object at this address
+002fd310	bzero	opus-helper	sure	newlib bzero.c: symbol of the linked unit object at this address
+00304fb0	_calloc_r	opus-helper	sure	newlib callocr.c: symbol of the linked unit object at this address
+00305068	_close_r	opus-helper	sure	newlib closer.c: symbol of the linked unit object at this address
+00301708	quorem	opus-helper	sure	newlib dtoa.c: symbol of the linked unit object at this address
+00302c88	__sfmoreglue	opus-helper	sure	newlib findfp.c: symbol of the linked unit object at this address
+00302e10	__sinit	opus-helper	sure	newlib findfp.c: symbol of the linked unit object at this address
+00302dd0	_cleanup_r	opus-helper	sure	newlib findfp.c: symbol of the linked unit object at this address
+00302c28	findfp_std	opus-helper	sure	newlib findfp.c: symbol of the linked unit object at this address
+003050b8	_fstat_r	opus-helper	sure	newlib fstatr.c: symbol of the linked unit object at this address
+00303698	_fwalk	opus-helper	sure	newlib fwalk.c: symbol of the linked unit object at this address
+002fd3d0	index	opus-helper	sure	newlib index.c: symbol of the linked unit object at this address
+003037b0	_localeconv_r	opus-helper	sure	newlib locale.c: symbol of the linked unit object at this address
+00303728	_setlocale_r	opus-helper	sure	newlib locale.c: symbol of the linked unit object at this address
+003037e8	localeconv	opus-helper	sure	newlib locale.c: symbol of the linked unit object at this address
+003037c0	setlocale	opus-helper	sure	newlib locale.c: symbol of the linked unit object at this address
+00305110	_lseek_r	opus-helper	sure	newlib lseekr.c: symbol of the linked unit object at this address
+00303808	__smakebuf	opus-helper	sure	newlib makebuf.c: symbol of the linked unit object at this address
+002fd428	malloc_extend_top	opus-helper	sure	newlib mallocr.c: symbol of the linked unit object at this address
+00303958	_mbtowc_r	opus-helper	sure	newlib mbtowc_r.c: symbol of the linked unit object at this address
+00304710	_b2d	opus-helper	sure	newlib mprec.c: symbol of the linked unit object at this address
+00303e80	_hi0bits	opus-helper	sure	newlib mprec.c: symbol of the linked unit object at this address
+00303f00	_lo0bits	opus-helper	sure	newlib mprec.c: symbol of the linked unit object at this address
+002fdf88	_printf_r	opus-helper	sure	newlib printf.c: symbol of the linked unit object at this address
+00304ba8	_reclaim_reent	opus-helper	sure	newlib reent.c: symbol of the linked unit object at this address
+00304b60	cleanup_glue	opus-helper	sure	newlib reent.c: symbol of the linked unit object at this address
+00304d68	isinf	opus-helper	sure	newlib s_isinf.c: symbol of the linked unit object at this address
+00304db0	isnan	opus-helper	sure	newlib s_isnan.c: symbol of the linked unit object at this address
+002fea70	_sbrk_r	opus-helper	sure	newlib sbrkr.c: symbol of the linked unit object at this address
+002fec78	__sigtramp_r	opus-helper	sure	newlib signal.c: symbol of the linked unit object at this address
+002fed58	_init_signal	opus-helper	sure	newlib signal.c: symbol of the linked unit object at this address
+002feac0	_init_signal_r	opus-helper	sure	newlib signal.c: symbol of the linked unit object at this address
+002febb0	_raise_r	opus-helper	sure	newlib signal.c: symbol of the linked unit object at this address
+002feb28	_signal_r	opus-helper	sure	newlib signal.c: symbol of the linked unit object at this address
+002fed10	raise	opus-helper	sure	newlib signal.c: symbol of the linked unit object at this address
+002fed30	signal	opus-helper	sure	newlib signal.c: symbol of the linked unit object at this address
+002fedf0	_getpid_r	opus-helper	sure	newlib signalr.c: symbol of the linked unit object at this address
+002fed98	_kill_r	opus-helper	sure	newlib signalr.c: symbol of the linked unit object at this address
+002fee78	sprintf	opus-helper	sure	newlib sprintf.c: symbol of the linked unit object at this address
+00304ec8	__sseek	opus-helper	sure	newlib stdio.c: symbol of the linked unit object at this address
+002ff8b0	strrchr	opus-helper	sure	newlib strrchr.c: symbol of the linked unit object at this address
+002ff918	strstr	opus-helper	sure	newlib strstr.c: symbol of the linked unit object at this address
+002ffc50	__sbprintf	opus-helper	sure	newlib vfprintf.c: symbol of the linked unit object at this address
+002ffc08	__sprint	opus-helper	sure	newlib vfprintf.c: symbol of the linked unit object at this address
+003012d8	cvt	opus-helper	sure	newlib vfprintf.c: symbol of the linked unit object at this address
+00301480	exponent	opus-helper	sure	newlib vfprintf.c: symbol of the linked unit object at this address
+002ffd00	vfprintf	opus-helper	sure	newlib vfprintf.c: symbol of the linked unit object at this address
+003015a8	_vsprintf_r	opus-helper	sure	newlib vsprintf.c: symbol of the linked unit object at this address
+00301550	vsprintf	opus-helper	sure	newlib vsprintf.c: symbol of the linked unit object at this address
+00304f50	_write_r	opus-helper	sure	newlib writer.c: symbol of the linked unit object at this address
+002aa378	Tz__JmNewInfo__isAnsemHist	opus-helper	likely	JmNewInfo per-category run: compares global new-bits with the sram seen-bits like isNaviHist/isWorldQuestHist; called by isWorldHist/UpdateNewMark-side code
+002aa450	Tz__JmNewInfo__SetAnsemFlg	opus-helper	likely	JmNewInfo per-category run: sets the seen-bit in GetSram like SetNaviFlg/SetPuzzlePieceFlg; called by the category UpdateNewMark
+002aa668	Tz__JmNewInfo__isAlbumNew	opus-helper	likely	E3 symbol Tz::JmNewInfo::isAlbumNew (unplaced); sits in the JmNewInfo per-category run, same shape as its isXNew/isXHist siblings
+002aa788	Tz__JmNewInfo__isAlbumHist	opus-helper	likely	JmNewInfo per-category run: compares global new-bits with the sram seen-bits like isNaviHist/isWorldQuestHist; called by isWorldHist/UpdateNewMark-side code
+002aa8e0	Tz__JmNewInfo__SetAlbumFlg	opus-helper	likely	JmNewInfo per-category run: sets the seen-bit in GetSram like SetNaviFlg/SetPuzzlePieceFlg; called by the category UpdateNewMark
+002aaab8	Tz__JmNewInfo__isBattleHist	opus-helper	likely	JmNewInfo per-category run: compares global new-bits with the sram seen-bits like isNaviHist/isWorldQuestHist; called by isWorldHist/UpdateNewMark-side code
+002aab90	Tz__JmNewInfo__SetBattleFlg	opus-helper	likely	JmNewInfo per-category run: sets the seen-bit in GetSram like SetNaviFlg/SetPuzzlePieceFlg; called by the category UpdateNewMark
+002aad58	Tz__JmNewInfo__isQuestHist	opus-helper	likely	JmNewInfo per-category run: compares global new-bits with the sram seen-bits like isNaviHist/isWorldQuestHist; called by isWorldHist/UpdateNewMark-side code
+002aae30	Tz__JmNewInfo__SetQuestFlg	opus-helper	likely	JmNewInfo per-category run: sets the seen-bit in GetSram like SetNaviFlg/SetPuzzlePieceFlg; called by the category UpdateNewMark
+002ab180	Tz__JmNewInfo__isMiniGameHist	opus-helper	likely	JmNewInfo per-category run: compares global new-bits with the sram seen-bits like isNaviHist/isWorldQuestHist; called by isWorldHist/UpdateNewMark-side code
+002ab258	Tz__JmNewInfo__SetMiniGameFlg	opus-helper	likely	JmNewInfo per-category run: sets the seen-bit in GetSram like SetNaviFlg/SetPuzzlePieceFlg; called by the category UpdateNewMark
+002ab620	Tz__JmNewInfo__isTreasureHist	opus-helper	likely	JmNewInfo per-category run: compares global new-bits with the sram seen-bits like isNaviHist/isWorldQuestHist; called by isWorldHist/UpdateNewMark-side code
+002ab728	Tz__JmNewInfo__SetTreasureFlg	opus-helper	likely	JmNewInfo per-category run: sets the seen-bit in GetSram like SetNaviFlg/SetPuzzlePieceFlg; called by the category UpdateNewMark
+002abce8	Tz__JmNewInfo__isSynthesisHist	opus-helper	likely	JmNewInfo per-category run: compares global new-bits with the sram seen-bits like isNaviHist/isWorldQuestHist; called by isWorldHist/UpdateNewMark-side code
+002abdc8	Tz__JmNewInfo__SetSynthesisFlg	opus-helper	likely	JmNewInfo per-category run: sets the seen-bit in GetSram like SetNaviFlg/SetPuzzlePieceFlg; called by the category UpdateNewMark
+002ac110	Tz__JmNewInfo__isStoryHist	opus-helper	likely	JmNewInfo per-category run: compares global new-bits with the sram seen-bits like isNaviHist/isWorldQuestHist; called by isWorldHist/UpdateNewMark-side code
+002ac268	Tz__JmNewInfo__SetStoryFlg	opus-helper	likely	JmNewInfo per-category run: sets the seen-bit in GetSram like SetNaviFlg/SetPuzzlePieceFlg; called by the category UpdateNewMark
+002ac538	Tz__JmNewInfo__isPuzzlePieceHist	opus-helper	likely	E3 symbol Tz::JmNewInfo::isPuzzlePieceHist (unplaced); sits in the JmNewInfo per-category run, same shape as its isXNew/isXHist siblings
+002ac800	Tz__JmNewInfo__isPuzzleInfoHist	opus-helper	likely	JmNewInfo per-category run: compares global new-bits with the sram seen-bits like isNaviHist/isWorldQuestHist; called by isWorldHist/UpdateNewMark-side code
+002ac8e0	Tz__JmNewInfo__SetPuzzleInfoFlg	opus-helper	likely	JmNewInfo per-category run: sets the seen-bit in GetSram like SetNaviFlg/SetPuzzlePieceFlg; called by the category UpdateNewMark
+0031ae18	dk__Obj2D__dtor_delete	opus-helper	sure	dk::Obj2D vtable D_00347f98 slot 4 (after dtor slot 3): stores the Obj2D vtable and frees through the allocator
+0031a840	dk__Obj2D__dtor_base	opus-helper	likely	only stores the dk::Obj2D vtable D_00347f98; called as the last step of the Obj2D-derived dtors (TREASURE_*_INFO, MUSICAL_COMBO)

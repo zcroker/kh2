@@ -32,7 +32,7 @@ typedef struct W1624Change { W1624Obj* obj; s32 form; s32 id; u32 flags; W1624Ef
 typedef struct W1624Fade { u8 _00[0x0c]; s32 f0c; s32 f10; } W1624Fade;
 extern u8 D_00351eb8[];
 extern W1624Fade D_00350448;
-bool func_001c8db8(void*, s32);
+bool YS__MUTEX__is_lock(void*, s32);
 void func_001c8d80(void*, s32);
 W1624Eff* func_001b1928(s32);
 void YS__LIGHT__set_color(W1624Eff*, s32, s32, s32, s32, f32);
@@ -68,7 +68,7 @@ s32 YS__OBJ__is_valid(long);
 void YS__SACRIFICE__WaitStable(void*);
 
 static inline bool W1624IsForm(W1624Change* c) { if (c->form == 0) return 0; if (c->form < 7) return 1; return 0; }
-static inline bool W1624NoFlag(void* p, s32 i) { return !func_001c8db8(p, i); }
+static inline bool W1624NoFlag(void* p, s32 i) { return !YS__MUTEX__is_lock(p, i); }
 
 /*TARGET 001b65e0*/
 void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y) asm("_Z20YS__CHANGEFORM__execjjjj");

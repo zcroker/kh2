@@ -6,7 +6,7 @@ extern u8 D_00363828[];
 extern u8 D_00363848[];
 
 extern "C" {
-void func_002edf28(void*);  // obj_ctor_3637e0 (base class constructor)
+void menu__Widget__ctor(void*);  // obj_ctor_3637e0 (base class constructor)
 void func_001ad330(void*, s32);
 void YS__WINDOW_BASE__update(void*);
 void YS__WINDOW_BASE__close(void*);
@@ -37,7 +37,7 @@ struct TutorialWidget {
 };
 
 TutorialWidget::TutorialWidget(s32 a) {
-    func_002edf28(this);
+    menu__Widget__ctor(this);
     id = a;
     state = 0;
     *(u32*)this = (u32)D_00363828;
@@ -69,7 +69,7 @@ void TutorialWidget::draw(TutorialPos, TutorialArg) {
 
 }  // namespace menu
 
-extern "C" u32 func_002ee6d8(menu::TutorialWidget* w) {  // obj_state_is_2
+extern "C" u32 menu__TutorialWidget__isClose(menu::TutorialWidget* w) {  // obj_state_is_2
     return w->state == 2;
 }
 
@@ -102,14 +102,14 @@ Mode::Mode() {
 
 }  // namespace menu
 
-extern "C" menu::Mode* func_002ee840(void);
+extern "C" menu::Mode* menu__Mode__get(void);
 
 namespace menu {
 
 void Mode::start() {
     task = GAME_MODE__getCurrent(this);
     PROC__start(this);
-    func_002ee840()->f4 = func_001031b0();
+    menu__Mode__get()->f4 = func_001031b0();
 }
 
 void Mode::initialize(TASK* t) {
@@ -130,6 +130,6 @@ void Mode::finalize() {
 // _GLOBAL__I_D_01e2c088 (0x2ee888) is its .ctors entry.
 menu::Mode D_01e2c088;
 
-extern "C" menu::Mode* func_002ee840(void) {  // get_data_1e2c088
+extern "C" menu::Mode* menu__Mode__get(void) {  // get_data_1e2c088
     return &D_01e2c088;
 }

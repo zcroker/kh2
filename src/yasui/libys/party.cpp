@@ -747,11 +747,11 @@ struct W291C17 { u8 pad[19]; u8 b19; u8 b20; };
 struct W291B17 { u8 pad[4]; u32 f4; u8 pad8[32]; W291C17* p40; };
 struct W291D17 { u8 pad[8]; u32 f8; };
 struct W291A17 { u8 pad[12]; W291D17* p12; u8 pad16[248]; union { u32 f264; W291B17* f264p; }; u8 pad268[84]; u32 f352; u8 pad356[1060]; u32 f1416; };
-s32 func_001a3a78() asm("func_001a3a78"); void YS__ATTACK_WORK__draw_refmark(W291B17**, s32, s32, W291B17**) asm("YS__ATTACK_WORK__draw_refmark"); s32 func_0019c090() asm("func_0019c090");  // obj_is_enabled
+s32 func_001a3a78() asm("func_001a3a78"); void YS__ATTACK_WORK__draw_refmark(W291B17**, s32, s32, W291B17**) asm("YS__ATTACK_WORK__draw_refmark"); s32 YS__OBJ__is_jump() asm("YS__OBJ__is_jump");  // obj_is_enabled
 void YS__BTLOBJ__exec_reflect_default(W291A17*, W291B17*, W291B17*, s32, f32) asm("YS__BTLOBJ__exec_reflect_default"); void func_00177a58(W291A17*) asm("func_00177a58");
 void func_00176680(W291A17*, W291B17*, W291B17*) asm("func_00176680");
 static inline bool w291_h1(W291A17* s) { return (s->p12->f8 & 2) || (s->f352 & 0x40); }
-static inline bool w291_h2(W291A17* s) { return func_0019c090() || w291_h1(s); }
+static inline bool w291_h2(W291A17* s) { return YS__OBJ__is_jump() || w291_h1(s); }
 
 void YS__PARTY___OVR_exec_reflect(W291A17* s, W291B17** b, W291B17** c)
 {
@@ -1009,13 +1009,13 @@ void func_00176a68(u32 a0) {
 namespace p24 {
 extern u32 D_0034f240 asm("D_0034f240");
 s32 YS__BTLOBJ___OVR_is_star(void*) asm("YS__BTLOBJ___OVR_is_star");
-s32 func_00197e40(void) asm("func_00197e40");
+s32 YS__EVENT__IsScene(void) asm("YS__EVENT__IsScene");
 void TASK_MANAGER__create_thread(u32, s32, u32, void (*)(), s32) asm("TASK_MANAGER__create_thread");
 u8* func_00102788(u32, s32, u32, void (*)()) asm("func_00102788");
 
 s32 YS__PARTY___OVR_is_star(u8* p) {
     s32 r = 0;
-    if (YS__BTLOBJ___OVR_is_star(p) || (YS_PARTY(p)->flags_10c & 0x10000) || 0.0f < YS_PARTY(p)->field_b00 || (D_0034f240 & 2) || func_00197e40()) r = 1;
+    if (YS__BTLOBJ___OVR_is_star(p) || (YS_PARTY(p)->flags_10c & 0x10000) || 0.0f < YS_PARTY(p)->field_b00 || (D_0034f240 & 2) || YS__EVENT__IsScene()) r = 1;
     return r;
 }
 }  // namespace p24
@@ -1318,7 +1318,7 @@ f32 func_001773b8(u8*, W1621Rec20*, W1621V4*) asm("func_001773b8");
 void YS__PARTY__reset_combo(u8*) asm("YS__PARTY__reset_combo");
 f32 YS__MATH__JumpHeightToUpTime(f32) asm("YS__MATH__JumpHeightToUpTime");
 s32 func_00190140(W1621Rec20*) asm("func_00190140");
-s32 func_0019c090(u8*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(u8*) asm("YS__OBJ__is_jump");
 
 #define W1621CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((hi) < (x) ? (hi) : (x)))
 
@@ -1336,7 +1336,7 @@ void YS__PARTY__partyattack(u8* p, W1621Act* e, W1621Rec20* r)
     f32 a = 0.0f;
     YS__MOTION__start_2(mot, e->motion, a, a);
     if (a < e->speed) {
-        if (!func_0019c090(p)) YS__PARTY__reset_combo(p);
+        if (!YS__OBJ__is_jump(p)) YS__PARTY__reset_combo(p);
         f32 lo = e->lo;
         f32 hi = e->hi;
         f32 w;
@@ -1782,7 +1782,7 @@ struct Obj {
 };
 u32 func_00177870(u32) asm("func_00177870");
 u32 func_00177860(...) asm("func_00177860");
-u32 func_0019c090(...) asm("func_0019c090");
+u32 YS__OBJ__is_jump(...) asm("YS__OBJ__is_jump");
 u32 func_001778c0(u32, u32) asm("func_001778c0");
 typedef u32 (*Fn001c9110)(u32);
 struct Arg {
@@ -1808,7 +1808,7 @@ u32 func_001778c0(u32 a0, u32 a1) {
         return 1;
     }
 
-    if (func_0019c090(s17) != 0) {  // obj_is_enabled
+    if (YS__OBJ__is_jump(s17) != 0) {  // obj_is_enabled
         u32 s16 = YS_PARTY(s17)->field_b04;
         u32 v0 = func_00177860(s17);
         s16 += s18;

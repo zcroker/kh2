@@ -165,11 +165,11 @@ s32 func_00105f80(s32) asm("func_00105f80");
 s32 func_00192048(s32) asm("func_00192048");
 void func_00138d60(W1722Sprite*, s32, s32, s32, s32, s32, s32) asm("func_00138d60");
 void func_00139620(W1722Sprite*) asm("func_00139620");
-s32 func_002c22b8(s32) asm("func_002c22b8");
+s32 worldmap__Key__get(s32) asm("worldmap__Key__get");
 void dk__WM_LANDING_INFO__setupKey(W1722Menu*, s32) asm("dk__WM_LANDING_INFO__setupKey");
 void dk__Sprite__create(W1722Sprite*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
 u8* func_001c0c18(void) asm("func_001c0c18");
-s32 func_002c5238(s32, s32, s32*) asm("func_002c5238");
+s32 dk__WM_LANDING__makeNumber(s32, s32, s32*) asm("dk__WM_LANDING__makeNumber");
 void func_001396b0(W1722Sprite*) asm("func_001396b0");
 void func_0031a260(W1722Sprite*, s32) asm("func_0031a260");
 void func_00139660(W1722Sprite*) asm("func_00139660");
@@ -271,7 +271,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
     title->m1b0 = 2;
     func_00139620(&title->s);
     title->s.m188 = 0x99;
-    r = func_002c22b8(kind);
+    r = worldmap__Key__get(kind);
     if (r != 0) {
         dk__WM_LANDING_INFO__setupKey(self, r);
     }
@@ -280,7 +280,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
     dk__Sprite__create(base, 0x7585, self->unit, self->image, 0x41, 0xc9);
     base->m188 = 0x42;
 
-    func_002c5238(func_001c0c18()[kind], 2, digA);
+    dk__WM_LANDING__makeNumber(func_001c0c18()[kind], 2, digA);
     {
         s32 x = 0;
         s32 j;
@@ -297,7 +297,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
 
     func_0014cc40(&p0, &p1, &p2, &p3, kind);
     ofs = 0;
-    n = func_002c5238(p0, 3, digB);
+    n = dk__WM_LANDING__makeNumber(p0, 3, digB);
     for (s32 i = 0; i < n; i++) {
         dk__Sprite__create(&self->numB[i], 0x7585, self->unit, self->image, digB[3 - n + i] + 0x1c, 0xc9);
         W1722SetParent(&self->numB[i], frame);
@@ -317,7 +317,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
     m = self;
     ofs += func_0023aa98(m->sep.seq);
 
-    func_002c5238(p1, 2, digA);
+    dk__WM_LANDING__makeNumber(p1, 2, digA);
     for (s32 i = 0; i < 2; i++) {
         dk__Sprite__create(&m->numC[i], 0x7585, m->unit, m->image, digA[i] + 0x1c, 0xc9);
         W1722SetParent(&m->numC[i], frame);
@@ -410,11 +410,11 @@ s32 func_00105f80(s32) asm("func_00105f80");
 s32 func_00192048(s32) asm("func_00192048");
 void func_00138d60(W1722Sprite*, s32, s32, s32, s32, s32, s32) asm("func_00138d60");
 void func_00139620(W1722Sprite*) asm("func_00139620");
-s32 func_002c22b8(s32) asm("func_002c22b8");
+s32 worldmap__Key__get(s32) asm("worldmap__Key__get");
 void dk__WM_LANDING_INFO__setupKey(W1722Menu*, s32) asm("dk__WM_LANDING_INFO__setupKey");
 void dk__Sprite__create(W1722Sprite*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
 u8* func_001c0c18(void) asm("func_001c0c18");
-s32 func_002c5238(s32, s32, s32*) asm("func_002c5238");
+s32 dk__WM_LANDING__makeNumber(s32, s32, s32*) asm("dk__WM_LANDING__makeNumber");
 void func_001396b0(W1722Sprite*) asm("func_001396b0");
 void func_0031a260(W1722Sprite*, s32) asm("func_0031a260");
 void func_00139660(W1722Sprite*) asm("func_00139660");
@@ -516,7 +516,7 @@ void func_002c77b8(W1722Menu* self, s32 kind) {
     title->m1b0 = 2;
     func_00139620(&title->s);
     title->s.m188 = 0x99;
-    r = func_002c22b8(kind);
+    r = worldmap__Key__get(kind);
     if (r != 0) {
         dk__WM_LANDING_INFO__setupKey(self, r);
     }
@@ -525,7 +525,7 @@ void func_002c77b8(W1722Menu* self, s32 kind) {
     dk__Sprite__create(base, 0x7585, self->unit, self->image, 0x41, 0xc9);
     base->m188 = 0x42;
 
-    func_002c5238(func_001c0c18()[kind], 2, digA);
+    dk__WM_LANDING__makeNumber(func_001c0c18()[kind], 2, digA);
     {
         s32 x = 0;
         s32 j;
@@ -542,7 +542,7 @@ void func_002c77b8(W1722Menu* self, s32 kind) {
 
     func_0014cc40(&p0, &p1, &p2, &p3, kind);
     ofs = 0;
-    n = func_002c5238(p0, 3, digB);
+    n = dk__WM_LANDING__makeNumber(p0, 3, digB);
     for (s32 i = 0; i < n; i++) {
         dk__Sprite__create(&self->numB[i], 0x7585, self->unit, self->image, digB[3 - n + i] + 0x1c, 0xc9);
         W1722SetParent(&self->numB[i], frame);
@@ -562,7 +562,7 @@ void func_002c77b8(W1722Menu* self, s32 kind) {
     m = self;
     ofs += func_0023aa98(m->sep.seq);
 
-    func_002c5238(p1, 2, digA);
+    dk__WM_LANDING__makeNumber(p1, 2, digA);
     for (s32 i = 0; i < 2; i++) {
         dk__Sprite__create(&m->numC[i], 0x7585, m->unit, m->image, digA[i] + 0x1c, 0xc9);
         W1722SetParent(&m->numC[i], frame);

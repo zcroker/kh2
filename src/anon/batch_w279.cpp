@@ -94,8 +94,8 @@ s32 classify_object_over_fdes(W279Obj* obj, u32* list);  // 0x00100ec8: definiti
 // ---- __d2b
 struct W279Big { W279Big* next; s32 k, maxwds, sign, wds; u32 x[1]; };
 W279Big* w279_balloc(void*, s32) asm("_Z7_Ballocjjjj");
-s32 func_00303e80(u32);  // count_leading_zeros
-s32 func_00303f00(u32*);
+s32 _hi0bits(u32);  // count_leading_zeros
+s32 _lo0bits(u32*);
 union W279Dbl { double d; u32 w[2]; };
 W279Big* __d2b(void* ptr, double dd, s32* e, s32* bits);  // 0x003048b8: definition moved into src/newlib/libc/mprec.c
 }

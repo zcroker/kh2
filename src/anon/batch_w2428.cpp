@@ -28,7 +28,7 @@ void func_00288018(void);
 s32 func_00288040(void);
 void Tz__CmSLBase__SetupWarningConfirm(s32);
 s32 func_002b4ff8(void);
-void func_002b5108(s32, s32);
+void Tz__CmSLBase__SetWarningMess(s32, s32);
 extern s8 D_0035f0b0;
 
 void Tz__CmSave__CtrlLoadList(void);  // 0x0025b218: definition moved into src/anon/unit_002588e8.cpp

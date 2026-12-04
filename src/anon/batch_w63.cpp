@@ -26,7 +26,7 @@ void func_0031a838(void*);
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*);  // obj_ctor_36eac8
 void YI__LAYOUT__LAYOUT(void*);  // obj_ctor_36eae8
 void func_00153ea0(void*, u32, s32, u32, s32);
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 void func_001447e0(void*, void*, void*);
 void func_00167658(void*, s32);
 s32 func_00141080(u32);
@@ -81,7 +81,7 @@ u32 func_002d1260(void);
 void YS__OBJ__attach(void*, u32, s32, s32);
 void Ti__play_voice_rand(void*, s32, void*, f32);
 void Ti__Afp__calc_local_matrix(void*, s32);
-void func_002eb9d8(u32, u8*, s32, f32);
+void Ts__ACTION_SKATEBOARD__change_motion(u32, u8*, s32, f32);
 
 extern u8 D_0032bad8;
 extern u8 D_0032baf0;
@@ -208,7 +208,7 @@ void Tz__JmAlbum__UpdateMess(void);  // 0x00298e48: definition moved into src/an
 
 void SOUND__areaInit(u8 a);  // 0x002b9f28: definition moved into src/anon/unit_002b9ab8.cpp
 
-void func_002bdac8(u8* p);  // 0x002bdac8: definition moved into src/anon/unit_002bc978.cpp
+void worldmap__Libretto__dtor(u8* p);  // 0x002bdac8: definition moved into src/anon/unit_002bc978.cpp
 
 void Ti__MGHachimitsuPo__combine(u8* p, u8 flag);  // 0x002dbca0: definition moved into src/anon/unit_002da040.cpp
 

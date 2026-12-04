@@ -81,9 +81,9 @@ void area_free(void*) asm("_ZN4AREA4FreeEPv");
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
 u8 func_00319fb0(void*);  // big_obj_dtor
-void func_002e70b0(void*);
+void Ti__Afp__dtor(void*);
 void LoadDataFree(...) asm("_ZN2Tz12LoadDataFreeEz");
-u8 func_002cea28(void*);
+u8 Ti__MiniGame__dtor_base(void*);
 void func_002d0ea8(void*);
 s32 func_003060f0(void);  // ee_intr_disabled
 void EIntr(void);  // ee_intr_get_enable
@@ -165,7 +165,7 @@ void YS__UNIT_GROUP__levelup(u8* p);  // 0x0019ae60: definition moved into src/a
 
 s32 YS__OBJ__is_battle_mode(u8* o);  // 0x0019bf00: definition moved into src/anon/unit_0019ba60.cpp
 
-void* func_001a1018(void* a);  // 0x001a1018: definition moved into src/anon/unit_0019fb70.cpp
+void* YS__SHEET__AllocEnemy(void* a);  // 0x001a1018: definition moved into src/anon/unit_0019fb70.cpp
 
 // 001ac028: moved to src/anon/unit_001abb28.cpp
 
@@ -208,11 +208,11 @@ u8 func_0028e6c0(u8* o, s32 i);  // 0028e6c0: moved to src/anon/unit_0028c878.cp
 void func_00294550(void);  // 0x00294550: definition moved into src/anon/unit_00292e60.cpp
 
 // Sets bit i in the save-data bit array.
-void func_002aa450(u32 i);  // 0x002aa450: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmNewInfo__SetAnsemFlg(u32 i);  // 0x002aa450: definition moved into src/anon/unit_002a99c8.cpp
 
 s32 func_002bbd58(u8* o);  // 0x002bbd58: definition moved into src/anon/unit_002bb8b0.cpp
 
-void func_002beea8(u8* o);  // 0x002beea8: definition moved into src/anon/unit_002bebd0.cpp
+void worldmap__MessageWidget__dtor_delete(u8* o);  // 0x002beea8: definition moved into src/anon/unit_002bebd0.cpp
 
 u8 func_002cff98(u8* o);  // 0x002cff98: definition moved into src/anon/unit_002cf260.cpp
 

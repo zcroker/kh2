@@ -14,7 +14,7 @@ void YS__GAMEOVER__Reraise(void);
 void YS__PRIZE__ClearAll(void);
 void func_00197738(void);
 void func_001c8948(void);
-s32 func_001c8db8(void*, s32);
+s32 YS__MUTEX__is_lock(void*, s32);
 s32 YS__CACHE_BUFF__IsFlushing(void);
 void func_001c8d80(void*, s32);
 void func_001c98f0(f32);

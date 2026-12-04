@@ -45,7 +45,7 @@ s32 func_0014a1f0(void);
 s32 func_00242c70(void) asm("_ZN2Tz6Config12isCommandKH2Ev");
 s32 func_00194a08(void);
 u32 func_00105ee8(u32);
-void func_002fee78(char*, const char*, ...);  // sprintf
+void sprintf(char*, const char*, ...);  // sprintf
 void strlen(char*);  // strlen
 void func_001688c8(void*);
 void YS__FILE__ReadBarBack(void*, u8*, s32, s32);
@@ -100,14 +100,14 @@ s32 dk__Field2DD__readCommand(void) {
         if (!D_00347fec) return 0;
         D_00347fec = 0;
         D_00347ff0 = -1;
-        func_002fee78(D_003b8ba0, "field2d/%s/zz0command.2dd", D_0033caf4);
+        sprintf(D_003b8ba0, "field2d/%s/zz0command.2dd", D_0033caf4);
     } else {
         u32 room = D_0032bae0;
         s32 n = func_00194a08();
         if (room == D_00347fec && n == D_00347ff0) return 0;
         D_00347ff0 = n;
         D_00347fec = room;
-        func_002fee78(D_003b8ba0, "field2d/%s/%s%1dcommand.2dd", D_0033caf4, func_00105ee8(room), n);
+        sprintf(D_003b8ba0, "field2d/%s/%s%1dcommand.2dd", D_0033caf4, func_00105ee8(room), n);
     }
     strlen(D_003b8ba0);
     func_001688c8(D_003b8ba0);
@@ -120,7 +120,7 @@ void dk__Field2DD__read(void) {
     u32 v = D_0032bae0;
     if (v == D_00347fe8) return;
     D_00347fe8 = v;
-    func_002fee78((char*)D_003b8b80, "field2d/%s/%s0field.2dd", D_0033caf4, func_00105ee8(v));
+    sprintf((char*)D_003b8b80, "field2d/%s/%s0field.2dd", D_0033caf4, func_00105ee8(v));
     func_001688c8(D_003b8b80);
     YS__FILE__ReadBarBack(D_003b8b80, D_003b8bc0, 0, 0);
 }

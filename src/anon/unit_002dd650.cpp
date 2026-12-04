@@ -19,8 +19,8 @@ struct W1530_E { s16 h; u8 pad[30]; };
 struct W1530_T { u8 pad[8]; s32 n; u8 pad2[4]; W1530_E e[1]; };
 struct W1530_B { u8 pad[0x74]; W1530_T* t[3]; u8 pad2[0x8000 - 0x80]; u8 p6c[0x6c]; u8 c6c; u8 pad3[7]; s32 v74; u8 pad4[0x18]; u8 c90; };
 /*TARGET 002dd650*/
-W1530_E* func_002dd650(W1530_B* b) asm("func_002dd650");
-W1530_E* func_002dd650(W1530_B* b) {
+W1530_E* Ti__MGJump__get_prize_data(W1530_B* b) asm("Ti__MGJump__get_prize_data");
+W1530_E* Ti__MGJump__get_prize_data(W1530_B* b) {
     s32 idx;
     if (b->c90) idx = 2;
     else idx = b->c6c != 0;
@@ -41,10 +41,10 @@ extern u8 D_00362a20 asm("D_00362a20");
 /*TARGET 002dd6d0*/
 // 0x002db6b0: definition moved into src/anon/unit_002da040.cpp
 
-u32 func_002dd6d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002dd6d0jjjj");
+u32 Ti__MGJumpPlayer__ctor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Ti__MGJumpPlayer__ctorjjjj");
 // 0x002db6b0: definition moved into src/anon/unit_002da040.cpp
 
-u32 func_002dd6d0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGJumpPlayer__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = func_002d0ea8(r4, r5, r6, r7);
@@ -204,7 +204,7 @@ void Ti__MiniGame__stop(u8*) asm("Ti__MiniGame__stop");
 void func_00199718(u8*, s32, s32) asm("func_00199718");
 void func_00195750(void) asm("func_00195750");
 void AREA__MapJump(u8*, s32, s32, s32, s32) asm("AREA__MapJump");
-u32 init(u32, u32, u32, u32) asm("_Z16wtarget_002e1878jjjj");
+u32 init(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 
 struct C { void* vt; s32 f4; s32 f8; f32 f12; f32 f16; f32 f20; u8 pad[32]; s32 f56; };
 struct J { u8 pad[49]; u8 b49; u8 pad2[10]; f32 f60; f32 f64; f32 f68; };
@@ -246,7 +246,7 @@ void Ti__MiniGame__stop(u8*) asm("Ti__MiniGame__stop");
 void func_00199718(u8*, s32, s32) asm("func_00199718");
 void func_00195750(void) asm("func_00195750");
 void AREA__MapJump(u8*, s32, s32, s32, s32) asm("AREA__MapJump");
-u32 init(u32, u32, u32, u32) asm("_Z16wtarget_002e1878jjjj");
+u32 init(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 
 struct C { void* vt; s32 f4; s32 f8; f32 f12; f32 f16; f32 f20; u8 pad[32]; s32 f56; };
 struct J { u8 pad[49]; u8 b49; u8 pad2[10]; f32 f60; f32 f64; f32 f68; };
@@ -338,7 +338,7 @@ void Ti__MiniGame__stop(u8*) asm("Ti__MiniGame__stop");
 void func_00199718(u8*, s32, s32) asm("func_00199718");
 void func_00195750(void) asm("func_00195750");
 void AREA__MapJump(u8*, s32, s32, s32, s32) asm("AREA__MapJump");
-u32 init(u32, u32, u32, u32) asm("_Z16wtarget_002e1878jjjj");
+u32 init(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 
 struct C { void* vt; s32 f4; s32 f8; f32 f12; f32 f16; f32 f20; u8 pad[32]; s32 f56; };
 struct J { u8 pad[49]; u8 b49; u8 pad2[10]; f32 f60; f32 f64; f32 f68; };

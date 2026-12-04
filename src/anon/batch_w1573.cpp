@@ -28,8 +28,8 @@ extern u8 D_00351228[];
 extern s32 D_01d9ea9c;
 extern u8* D_01d9e6e0;
 extern f32 D_01d9e360[];
-f32 func_001ed2d8(f32, f32);
-f32 func_001ed488(f32, f32);
+f32 ppp_rand_up_fv_scale(f32, f32);
+f32 ppp_rand_down_fv_scale(f32, f32);
 
 void YS__PLAYER_COMMAND__PLAYER_COMMAND(u8* p);  // 0x001bcf80: definition moved into src/anon/unit_001bc568.cpp
 

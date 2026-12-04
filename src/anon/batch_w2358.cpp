@@ -50,7 +50,7 @@ void sa__EVENT__set_bgm_seq(Cmd*, void*);
 void sa__EVENT__set_bgm_send(Cmd*, void*);
 void sa__EVENT__set_bin_seq_objcamera(Cmd*, void*);
 void sa__EVENT__set_bin_musical_target(Cmd*, void*);
-void func_00224ea0(Cmd*, void*);
+void sa__EVENT__set_bin_musical_scene(Cmd*, void*);
 void sa__EVENT__set_bin_vib_data(Cmd*, void*);
 void sa__EVENT__set_lookat_seq(Cmd*, void*);
 void sa__EVENT__set_shadow_alpha_seq(Cmd*, void*);

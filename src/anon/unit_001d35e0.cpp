@@ -67,7 +67,7 @@ void* BGHIT_get_normal(void* a0, u8* a1) {
     return s0;
 }
 
-extern "C" u32 func_001d36e8(u8* a0) {
+extern "C" u32 YS__BGHIT__get_kind(u8* a0) {
     u32 t7 = *(u32*)(a0 + 16);
     if (t7 != 0) {
         u32 a5 = *(u16*)(a0 + 20);

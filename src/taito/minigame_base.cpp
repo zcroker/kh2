@@ -78,7 +78,7 @@ struct MGVt { void* f0; void (*dtor)(MG*); };
 struct MG { MGVt* vt; u8 drawn; u8 pad5[83]; u8 active; u8 pad89[7]; u32 f60; };
 
 extern "C" {
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 u32 Ti__MGObj__release_work(void*);
 void func_00105110(void*);
 void func_00170950(u32);
@@ -115,21 +115,21 @@ struct MiniGame {
 };
 }
 
-void func_002cea28(MG* p) {
+void Ti__MiniGame__dtor_base(MG* p) {
     p->vt = (MGVt*)D_00361f70;
     Ti__MGObj__release_work(p);
     D_00361f60 = 0;
     p->active = 0;
 }
 
-void func_002cea68(MG* p) {
+void Ti__MiniGame__dtor(MG* p) {
     p->vt = (MGVt*)D_00361f70;
     Ti__MGObj__release_work(p);
     D_00361f60 = 0;
     p->active = 0;
 }
 
-void func_002ceaa8(MG* p) {
+void Ti__MiniGame__dtor_delete(MG* p) {
     p->vt = (MGVt*)D_00361f70;
     Ti__MGObj__release_work(p);
     D_00361f60 = 0;
@@ -138,7 +138,7 @@ void func_002ceaa8(MG* p) {
 }
 
 void Ti::MiniGame::make_data_path(char* out, char* name) {
-    func_002fee78(out, "minigame/%s.bar", name);
+    sprintf(out, "minigame/%s.bar", name);
 }
 
 s32 Ti::MiniGame::type() {
@@ -154,7 +154,7 @@ u8 Ti::MiniGame::be_ready() {
     return g->active;
 }
 
-void func_002ceb48(void) {
+void Ti__MiniGame___finalizer(void) {
     if (!D_00361f60) return;
     if (D_00361f60->f60) {
         func_00170950(D_00361f60->f60);
@@ -301,7 +301,7 @@ u32 func_002cf1b8(u32 a0) {
     return 1;
 }
 
-s32 func_002cf1f8(u8* a, u8* b) {
+s32 Ti__MiniGame__check_obj_collision_ok(u8* a, u8* b) {
     if (D_00361f60 && (*(u32*)(a + 1416) & 0x8000000) && (*(u32*)(b + 1416) & 0x8000000))
         return *(u32*)(a + 2804) == *(u32*)(b + 2804);
     return 1;

@@ -423,8 +423,8 @@ u32 func_001a36e0(u32 a0, u32 a1, u32 a2, u32 a3) {
     return D_0036d458[a0];
 }
 
-u32 func_001a36f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a36f8");
-u32 func_001a36f8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__ITEM__MagicToItem(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ITEM__MagicToItem");
+u32 YS__ITEM__MagicToItem(u32 a0, u32 a1, u32 a2, u32 a3) {
     return D_0036d468[a0];
 }
 }  // namespace i12

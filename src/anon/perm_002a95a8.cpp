@@ -71,8 +71,8 @@ s32 Tz__MenuUtil__MakeQuestionStr(s32, void *, s32);
 s32 Tz__JmNewInfo__CheckQuest(s32);
 W1610Rec *func_002a92a0(s32);
 s32 Tz__JmQuest__GetQuestStat(W1610Rec *);
-s32 func_002aacd8(s32);
-s32 func_002aad58(s32);
+s32 Tz__JmNewInfo__isQuestNew(s32);
+s32 Tz__JmNewInfo__isQuestHist(s32);
 void Tz__JmQuest__UpdateList(void);  // 0x002a95a8: definition moved into src/anon/unit_002a92a0.cpp
 
 }

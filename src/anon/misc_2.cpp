@@ -74,13 +74,13 @@ void Tz__JmMiniGame__FadeOutAll(void* self);  // 0x002a7758: definition moved in
 
 void Tz__JmQuest__FadeOutAll(void* self);  // 0x002a8a80: definition moved into src/anon/unit_002a8748.cpp
 
-void func_002aece8(void* self);  // 0x002aece8: definition moved into src/anon/unit_002aeba0.cpp
+void Tz__JmPuzzle__FadeOutAll(void* self);  // 0x002aece8: definition moved into src/anon/unit_002aeba0.cpp
 
 s16 func_002bc988(void* self);  // 0x002bc988: definition moved into src/anon/unit_002bc978.cpp
 
 s32 func_002cb918(void* self);  // 0x002cb918: definition moved into src/taito/path.cpp
 
-void func_002d00d8(void* self);  // 0x002d00d8: definition moved into src/anon/unit_002cf260.cpp
+void Ti__MGObj___OVR_begin(void* self);  // 0x002d00d8: definition moved into src/anon/unit_002cf260.cpp
 
 void func_002d5950(void* self, s32 v);  // 0x002d5950: definition moved into src/anon/unit_002d4548.cpp
 
@@ -96,7 +96,7 @@ f32 func_002df1a0(void* self);  // 0x002df1a0: definition moved into src/anon/un
 
 void func_002e44b8(void* self);  // 0x002e44b8: definition moved into src/anon/unit_002e3f58.cpp
 
-f32 func_002e4af0(void* self);  // 0x002e4af0: definition moved into src/anon/unit_002e3f58.cpp
+f32 Ti__Cord__get_length(void* self);  // 0x002e4af0: definition moved into src/anon/unit_002e3f58.cpp
 
 void func_002e7308(void* self);  // 0x002e7308: definition moved into src/anon/unit_002e5f70.cpp
 

@@ -41,7 +41,7 @@ s32 YI__MCARD__GetFreeCluster(s32, s32);
 s32 func_002348a8(s32, s32);
 s32 YI__MCARD__GetCardType(s32, s32);
 s32 YI__MCARD__GetFormat(s32, s32);
-void func_002b5108(s32, s32);
+void Tz__CmSLBase__SetWarningMess(s32, s32);
 void func_00287d20(s32);
 void Tz__MCard__SetFreeSize(s32);
 s32 func_00288040(void);

@@ -5,7 +5,7 @@ struct W1938Mgr { W1938Slot slots[8]; s32 max; };
 struct W1938Entry { u8 id; u8 type; u8 slot; u8 pad; };
 struct W1938List { s32 x0; s32 count; W1938Entry e[1]; };
 extern "C" {
-W1938List* func_002f1888(void);
+W1938List* YS__LANDING__GetList(void);
 s32 func_00196430(u8);
 W1938Info func_00196328(u8);
 s32 func_0019f880(u8, s32);

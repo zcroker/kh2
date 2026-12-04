@@ -51,28 +51,28 @@ struct MsgSize {
 static MSGFILE s_files[3];
 
 extern "C" {
-u8* func_002fd248(u32, void*, u32, u32, void*);  // bsearch
+u8* bsearch(u32, void*, u32, u32, void*);  // bsearch
 extern u8 D_0031eec8;
 struct Prop4 { u32 f0, f4, val; };
 Prop4* bar_find_nth(void*, u32, u32);  // entry_array_find_nth
-void func_001aadb0(u32);
+void YS__FONT__SetImage(u32);
 s32 func_001d96e8(s32, s32);
 char* func_00105ee8(void);
-s32 func_002fee78(char*, const char*, ...);
+s32 sprintf(char*, const char*, ...);
 extern s32 D_0033caf4;
 void func_00170518(char*, s32, s32);
 u32 func_001708f8(char*, s32);
 void func_00170950(void*);
 void* YS__DATABUFF__ReadBar(const char*);
-s32 func_001aae80(MsgFont*, s32);       // glyph width
+s32 YS__FONT__get_width(MsgFont*, s32);       // glyph width
 s32 func_001aae90(u8);
 s32 YS__FONT__get_space_width(MsgFont*);
 u32 __fixunssfsi(f32);
 void* memcpy(void*, const void*, u32);
-s32 func_00301550(char*, const char*, va_list);
+s32 vsprintf(char*, const char*, va_list);
 
 u8* YS__STOP_TABLE__Get(u8* p, u32 key) {
-    u32* r = (u32*)func_002fd248(key & 0xffff7fff, p + 8, *(u32*)(p + 4), 8, &D_0031eec8);
+    u32* r = (u32*)bsearch(key & 0xffff7fff, p + 8, *(u32*)(p + 4), 8, &D_0031eec8);
     if (r == 0) return 0;
     return p + r[1];
 }
@@ -85,7 +85,7 @@ void YS__MESSAGE__Set(s32 idx, void* obj) {
     Prop4* p = bar_find_nth(obj, 2, 0);
     if (has4(p)) s->data = (u8*)p->val; else s->data = 0;
     p = bar_find_nth(obj, 24, 0);
-    if (has4(p)) func_001aadb0(p->val);
+    if (has4(p)) YS__FONT__SetImage(p->val);
 }
 
 void func_00192028(s32 idx) {
@@ -141,7 +141,7 @@ static inline const char* nm(s32 a) {
 }
 char* YS__MESSAGE__GetFilename(s32 a) {
     register const char* s asm("$7") = nm(a);
-    func_002fee78(s_path, "msg/%s/%s.bar", D_0033caf4, s);
+    sprintf(s_path, "msg/%s/%s.bar", D_0033caf4, s);
     return s_path;
 }
 }
@@ -170,7 +170,7 @@ void YS__MESSAGE__Exit(s32 i) {
 void YS__MESSAGE__SysInit(void) {
     char buf[48];
     for (s32 i = 0; i < 3; i++) s_files[i].file = 0;
-    func_002fee78(buf, "msg/%s/sys.bar", D_0033caf4);
+    sprintf(buf, "msg/%s/sys.bar", D_0033caf4);
     YS__MESSAGE__Set(1, YS__DATABUFF__ReadBar(buf));
 }
 
@@ -290,7 +290,7 @@ u8* func_00192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
             }
         } else {
             s32 c = func_00192450(p, 0);
-            u32 w = func_001aae80(font, c);
+            u32 w = YS__FONT__get_width(font, c);
             if (c == 0x46 && prev == c) {
                 w -= 2;
             } else {
@@ -436,7 +436,7 @@ extern "C" {
 char* YS__MESSAGE__Sprintf(char* buf, const char* fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
-    s32 n = func_00301550(buf, fmt, ap);
+    s32 n = vsprintf(buf, fmt, ap);
     s32 i;
     for (i = 0; i < n; i++) {
         s8 c = buf[i];

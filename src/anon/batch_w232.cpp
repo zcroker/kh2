@@ -1,8 +1,8 @@
 #include "../common/types.h"
 
-// func_002d8910: VU0 macro-mode distance test (whole body asm).
+// Ti__MGHachimitsu__is_appear_mass_obj_ok: VU0 macro-mode distance test (whole body asm).
 asm(".section .text.func_002d8910,\"ax\",@progbits\n"
-".align 3\n.globl func_002d8910\n.type func_002d8910,@function\nfunc_002d8910:\n"
+".align 3\n.globl Ti__MGHachimitsu__is_appear_mass_obj_ok\n.type Ti__MGHachimitsu__is_appear_mass_obj_ok,@function\nfunc_002d8910:\n"
 ".set noreorder\n.set noat\n"
 "addiu $29,$29,-64\n addiu $14,$4,448\n sd $16,32($29)\n addiu $13,$29,16\n sd $31,40($29)\n swc1 $f20,48($29)\n"
 "move $16,$5\n lw $15,108($5)\n lwc1 $f2,12($15)\n lwc1 $f0,4($15)\n lwc1 $f1,8($15)\n"
@@ -12,4 +12,4 @@ asm(".section .text.func_002d8910,\"ax\",@progbits\n"
 "mtc1 $8,$f20\n jal func_002d73f0\n nop\n lwc1 $f0,20($2)\n c.lt.s $f0,$f20\n bc1t 1f\n move $2,$0\n"
 "lw $15,104($16)\n andi $2,$15,1\n"
 "1: ld $16,32($29)\n ld $31,40($29)\n lwc1 $f20,48($29)\n jr $31\n addiu $29,$29,64\n"
-".set reorder\n.set at\n.size func_002d8910,.-func_002d8910\n.text\n");
+".set reorder\n.set at\n.size Ti__MGHachimitsu__is_appear_mass_obj_ok,.-Ti__MGHachimitsu__is_appear_mass_obj_ok\n.text\n");

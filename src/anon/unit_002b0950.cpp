@@ -452,8 +452,8 @@ s32 func_002892f8(u8*) asm("func_002892f8");
 u32 func_00192048(u16) asm("func_00192048");
 s32 Tz__JmNewInfo__isPuzzlePieceNew(s32) asm("Tz__JmNewInfo__isPuzzlePieceNew");
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32) asm("Tz__JmNewInfo__isPuzzleInfoNew");
-s32 func_002ac538(s32) asm("func_002ac538");
-s32 func_002ac800(s32) asm("func_002ac800");
+s32 Tz__JmNewInfo__isPuzzlePieceHist(s32) asm("Tz__JmNewInfo__isPuzzlePieceHist");
+s32 Tz__JmNewInfo__isPuzzleInfoHist(s32) asm("Tz__JmNewInfo__isPuzzleInfoHist");
 /*TARGET 002b1708*/
 // Resets the item rows, then refreshes the three category rows and their availability marks.
 void Tz__JmPuzzle__UpdateTopList(void) asm("Tz__JmPuzzle__UpdateTopList");
@@ -471,8 +471,8 @@ void Tz__JmPuzzle__UpdateTopList(void) {
         s32 a, b;
         if (i == 0) a = Tz__JmNewInfo__isPuzzlePieceNew(-1);
         else a = Tz__JmNewInfo__isPuzzleInfoNew(-1);
-        if (i == 0) b = func_002ac538(-1);
-        else b = func_002ac800(-1);
+        if (i == 0) b = Tz__JmNewInfo__isPuzzlePieceHist(-1);
+        else b = Tz__JmNewInfo__isPuzzleInfoHist(-1);
         if (a) func_00138c10(w, b == 0 ? D_00374c9c : D_00374ca0);
     }
 }
@@ -490,7 +490,7 @@ s32 func_0028afa8(s32) asm("func_0028afa8");
 Res2b1* func_002891b8(s32, s32) asm("func_002891b8");
 void func_00138c10(Item2b1*, s32) asm("func_00138c10");
 s32 Tz__JmNewInfo__isPuzzlePieceNew(u8) asm("Tz__JmNewInfo__isPuzzlePieceNew");
-s32 func_002ac538(u8) asm("func_002ac538");
+s32 Tz__JmNewInfo__isPuzzlePieceHist(u8) asm("Tz__JmNewInfo__isPuzzlePieceHist");
 extern s32 D_0035f200 asm("D_0035f200");
 extern Ent2b1* D_0035f630 asm("D_0035f630");
 extern s32 D_00374c9c asm("D_00374c9c");
@@ -517,7 +517,7 @@ void Tz__JmPuzzle__UpdateSelList(void) {
         if (found < 0) break;
         if ((D_0035f630[found].flags & 0x3000000) == 0x3000000 && Tz__JmNewInfo__isPuzzlePieceNew(((u8*)&D_0035f630[found])[2])) {
             s32 a;
-            if (func_002ac538(((u8*)&D_0035f630[found])[2])) a = D_00374ca0;
+            if (Tz__JmNewInfo__isPuzzlePieceHist(((u8*)&D_0035f630[found])[2])) a = D_00374ca0;
             else a = D_00374c9c;
             func_00138c10(&base->items[i], a);
         }

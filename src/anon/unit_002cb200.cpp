@@ -20,7 +20,7 @@ struct W1938Slot { s32 x0; s32 x4; s32 x8; u8 pad[0x1b0 - 12]; u32 flags; W1938I
 struct W1938Mgr { W1938Slot slots[8]; s32 max; };
 struct W1938Entry { u8 id; u8 type; u8 slot; u8 pad; };
 struct W1938List { s32 x0; s32 count; W1938Entry e[1]; };
-W1938List* func_002f1888(void) asm("func_002f1888");
+W1938List* YS__LANDING__GetList(void) asm("YS__LANDING__GetList");
 s32 func_00196430(u8) asm("func_00196430");
 W1938Info func_00196328(u8) asm("func_00196328");
 s32 func_0019f880(u8, s32) asm("func_0019f880");
@@ -30,7 +30,7 @@ s32 func_002cb200(W1938Mgr* m, s32 type, s32* out) asm("func_002cb200");
 s32 func_002cb200(W1938Mgr* m, s32 type, s32* out) {
     s32 n;
     s32 i;
-    W1938List* l = func_002f1888();
+    W1938List* l = YS__LANDING__GetList();
     n = 0;
     m->max = 0;
     for (i = 0; i < l->count; i++) {
@@ -122,10 +122,10 @@ void func_002cb4a0(u32 a0) {
         if (v0 == t7) {
             u8* obj = func_001b6d70(*(u32*)(p + 4));                      
             if (*(u8*)obj < 2) {
-                func_002c5608(s0);
+                dk__WM_OBJ__hide_obj(s0);
                 return;
             }
-            func_002c5628(s0);
+            dk__WM_OBJ__show_obj(s0);
             return;
         }
 

@@ -4,7 +4,7 @@ extern "C" {
 void dk__COMMAND_DRAW__resetCommandImage(void);
 void __ieee754_sqrt(void);
 void YI__SEQUENCE__SetNumber(u8*) asm("_Z23YI__SEQUENCE__SetNumberjjjj");
-void func_00303698(u32, void*);
+void _fwalk(u32, void*);
 void fflush(void);
 void YS__PRIORITYTARGET__search(void*, u32, u32);
 extern u32 D_00352bd0;
@@ -39,7 +39,7 @@ void func_001e2aa0(void);  // 0x001e2aa0: definition moved into src/anon/unit_00
 
 void func_002f4820(f32* d, f32* s);  // 0x002f4820: definition moved into src/sdk/libvu0_002f4820.c
 
-void func_00302dd0(u32 a);  // 0x00302dd0: definition moved into src/newlib/libc/findfp.c
+void _cleanup_r(u32 a);  // 0x00302dd0: definition moved into src/newlib/libc/findfp.c
 
 void wtarget_00167268(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_00167268jjjj");
 void wtarget_00167268(u32 a, u32 b, u32 c, u32 d);  // 0x00167268: definition moved into src/anon/unit_001664c0.cpp

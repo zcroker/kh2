@@ -161,8 +161,8 @@ extern f32 D_00363440 asm("D_00363440");
 extern f32 D_00363448 asm("D_00363448");
 extern f32 D_0036344c asm("D_0036344c");
 extern f32 D_00363450 asm("D_00363450");
-void func_002eac70(f32 a, f32 b, f32 c, f32 d) asm("func_002eac70");
-void func_002eac70(f32 a, f32 b, f32 c, f32 d) {
+void Ts__ACTION_DICE__SetSpec(f32 a, f32 b, f32 c, f32 d) asm("Ts__ACTION_DICE__SetSpec");
+void Ts__ACTION_DICE__SetSpec(f32 a, f32 b, f32 c, f32 d) {
     D_00363440 = a;
     D_00363448 = b;
     D_0036344c = c;

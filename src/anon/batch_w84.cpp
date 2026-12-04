@@ -60,7 +60,7 @@ extern char D_00369e58[];
 extern char D_00369e60[];
 extern char D_00369e70[];
 s32 func_00105140(void*, s32);
-s32 func_002fee78(char*, const char*, ...);
+s32 sprintf(char*, const char*, ...);
 s32 strlen(const char*);  // strlen
 struct Dt {
     u8 a, b, c, pad;
@@ -167,11 +167,11 @@ s32 func_001dc9d0(void*);
 u8* YS__OBJ__Each(u8*);
 s32 func_0019bb18(u8*);  // obj_is_blocked
 s32 dk__Aabbox__intersectInBox(u8*, u8*);
-s32 func_002cf1f8(u8*, u8*);
+s32 Ti__MiniGame__check_obj_collision_ok(u8*, u8*);
 void YS__OBJCLSN__check(u32, u32, u32);
 // 00183848: moved to src/anon/unit_00183088.cpp
 
-void func_001980d0(void*);
+void YS__STDOBJ__STDOBJ_base(void*);
 void func_0018c420(void*);
 extern void* D_0034ee90[];
 void YS__NPC__NPC(u8* p);  // 0x0018aba0: definition moved into src/yasui/libys/npc.cpp
@@ -185,7 +185,7 @@ static inline void SetBit(u32* bits, u32 k) {
 }
 u8* YS__ATTACK_CHECK__hit(u8* a, u8* b, u8* out);  // 0x001c0320: definition moved into src/anon/unit_001bff88.cpp
 
-void func_001980d0x(void*, u32, s32, void*, f32) asm("func_001980d0");
+void func_001980d0x(void*, u32, s32, void*, f32) asm("YS__STDOBJ__STDOBJ_base");
 extern u8 D_01d49520[];
 extern void* D_00351408[];
 u32 ryj__PAX__start(void*, u32, s32, s32, s32, s32);  // scan_list_by_half
@@ -199,7 +199,7 @@ void YS__MASSOBJ__MASSOBJ(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6)
 struct V3 { f32 x, y, z; };
 extern V3 D_00354bd0;
 extern V3 D_00354bc0;
-void func_0021ebe8(void*, s32*);
+void ppp_rot_matrix_yzx(void*, s32*);
 void pppRyjMatrixWorldZXYCon(u8* a, u8* c);  // 0x00201438: definition moved into src/anon/unit_00200578.cpp
 
 extern u8* D_01d9e6e8;
@@ -297,7 +297,7 @@ extern void* D_00350bb0[];
 extern void* D_0034e8a8[];
 void func_00239870(void*);
 void YI__SEQUENCE__dtor_base(void*);  // set_vtbl_36eb28_then_call
-void func_001ac5b8(void*);
+void YS__WINDOW__dtor_base(void*);
 void func_0031fc78(u8* p);  // 0x0031fc78: definition moved into src/anon/unit_0031f2f8.cpp
 
 // Adds each id from the list that is not present yet and passes the mask.
@@ -342,7 +342,7 @@ void YS__BTLOBJ__exec_damage_large(u8* p, Mv* m, f32 f);
 
 s32 func_002e9a38(u8*, u32, s32);
 u8* func_0016bba8(u32, s32, u8*);
-void func_002e9b10(u8*);
+void Ts__TARGET_SEARCHER__ctor(u8*);
 void wt3_2e9b58(u32, u32, u32) asm("_Z24Ts__TARGET_SEARCHER__addjjjj");
 extern u32 D_0035f620;
 extern u32 D_0035f62c;

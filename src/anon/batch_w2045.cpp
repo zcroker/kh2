@@ -54,7 +54,7 @@ void func_001dca70(W2045_Obj*);
 void ryj__EFFECT__fade(W2045_Obj*);
 s32 ryj__EFFECT__is_draw(W2045_Obj*);
 s32 func_001dccc8(W2045_Obj*, u8);
-void func_001e2c70(s32, s32);
+void pppStopParticle(s32, s32);
 void pppSetUp(s32);
 void func_001e6250(void);
 s32 pppPartCalc(s32, s32);

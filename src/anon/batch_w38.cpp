@@ -141,7 +141,7 @@ struct Pair192320 { u32 a; u32 b; };
 extern Pair192320 D_01c61970[3];
 extern u32 D_0033caf4;
 extern const char D_0036cda0[];
-void func_002fee78(char*, const char*, u32);
+void sprintf(char*, const char*, u32);
 u32 YS__DATABUFF__ReadBar(const char*);
 void YS__MESSAGE__Set(s32, u32);
 // 00192320: moved to src/yasui/libys/message.cpp
@@ -230,7 +230,7 @@ void func_002c5658(u8* p, u32 a, u32 b);  // 0x002c5658: definition moved into s
 // Pushes a 16-byte value into a ring buffer, overwriting the oldest when full.
 struct Ent2cb828 { Q128 v; u8 pad[16]; };
 struct Ring2cb828 { u32 f0; s32 head; s32 cnt; s32 cap; u8 pad[112]; Ent2cb828* buf; };
-Ent2cb828* func_002cb828(Ring2cb828* r, Q128* src);  // 0x002cb828: definition moved into src/taito/path.cpp
+Ent2cb828* Ti__Path__calc_curve_speed(Ring2cb828* r, Q128* src);  // 0x002cb828: definition moved into src/taito/path.cpp
 
 void kn__Friend__followPlayer(u8*);
 Q128* kn__Friend__getMovement(u8*);  // ptr_add3072
@@ -245,7 +245,7 @@ void func_00239870(void*);
 typedef void (*VFn2)(void*, void*);
 extern void* D_00347f80v asm("D_00347f80");
 // Destructor body: unwinds the vtables and unregisters from the manager.
-void func_0031cf18(u8* p);  // 0x0031cf18: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__FACE__dtor_delete(u8* p);  // 0x0031cf18: definition moved into src/anon/unit_0031b9e0.cpp
 
 
 // Bitfield members carry the struct's alias set, so these loads stay after

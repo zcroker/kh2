@@ -234,7 +234,7 @@ Vec4* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 f32 func_002df1a0(u32);
 void func_0016ace0(u32, Vec4*);
 extern f32 D_00375d40;
-void func_002deb18(u32 a0, u32 a1);  // 0x002deb18: definition moved into src/anon/unit_002de3c8.cpp
+void Ti__ACTION_PO_JUMP__start(u32 a0, u32 a1);  // 0x002deb18: definition moved into src/anon/unit_002de3c8.cpp
 
 s32 Ts__CheckCancel(u32);
 s32 Ts__ACTION_SKATEBOARDRIDEEDGE__calc_movement(u32);
@@ -244,21 +244,21 @@ extern f32 D_00349e10;
 // 002ecb10: moved to src/anon/unit_002ec5f8.cpp
 
 extern u32 D_00363748;
-u8* func_002ed350(u32, u32, u32, Vec4*, Vec4*);
-u8* func_002ed4b8(u32 a0, u32 a1, Vec4* a2, Vec4* a3);  // 0x002ed4b8: definition moved into src/anon/unit_002ecdb0.cpp
+u8* Ts__TRINITY_SHOT_OBJ__start(u32, u32, u32, Vec4*, Vec4*);
+u8* Ts__TRINITY_SHOT_OBJ__Start(u32 a0, u32 a1, Vec4* a2, Vec4* a3);  // 0x002ed4b8: definition moved into src/anon/unit_002ecdb0.cpp
 
 // Destructor chain: own vtable, members, base parts, then unregister.
 struct Mgr { u8 pad[20]; VObj* f20; };
 extern u8 D_003486b0[];
 extern union { Mgr* p; u8 c; } D_00347f80;
-void func_0031b858(u8* p);  // 0x0031b858: definition moved into src/anon/unit_003197d0.cpp
+void dk__LockOn__dtor_delete(u8* p);  // 0x0031b858: definition moved into src/anon/unit_003197d0.cpp
 
 // Destructor: 7 344-byte members destroyed in reverse through their vtables.
 extern u8 D_0034a618[];
-void func_0031c668(u8* p);  // 0x0031c668: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__GET_MUNNY__dtor(u8* p);  // 0x0031c668: definition moved into src/anon/unit_0031b9e0.cpp
 
 extern u8 D_0034aad8[];
 void func_002361d0(void*);
-void func_0031d8a0(u8* p);  // 0x0031d8a0: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__BILLBOARD_PLACE__dtor(u8* p);  // 0x0031d8a0: definition moved into src/anon/unit_0031b9e0.cpp
 
 }

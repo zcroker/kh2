@@ -72,7 +72,7 @@ extern u8 D_003b8bc0[];
 extern char D_0036acf0[];
 extern u32 D_0033caf4;
 u32 func_00105ee8(u32);
-void func_002fee78(void*, const char*, u32, u32);
+void sprintf(void*, const char*, u32, u32);
 void func_001688c8(void*);
 void YS__FILE__ReadBarBack(void*, void*, s32, s32);
 // 0013a600: moved to src/harata/libdk/field2dd.cpp
@@ -98,7 +98,7 @@ void gs_load_image(u32 a, s16 b, s16 c, s16 d, s16 e, s16 f, s32 i);  // 0x00166
 extern u32 D_0034f240;
 void func_00192260(u32, s32);
 void YS__LIBRETTO__Read(void);
-void func_001a3a50(void);
+void YS__EFFECT__Read(void);
 void func_001a64c0(void);
 void YS__PRIZE__Read(void);
 void YS__PRIZEBOX__Read(void);
@@ -196,7 +196,7 @@ void func_001d7cd0(u8* p, u8* q, u32 c);  // 0x001d7cd0: definition moved into s
 
 // Y-axis rotation matrix from the sine table (angle in 1/65536 turns).
 extern f32 D_00359a20[];
-void func_0021ea50(f32* m, u32 a);  // 0x0021ea50: definition moved into src/anon/unit_0021e988.cpp
+void ppp_rot_matrix_y(f32* m, u32 a);  // 0x0021ea50: definition moved into src/anon/unit_0021e988.cpp
 
 // Store a copy of the 40-byte record in the first free (-1) slot.
 struct Rec40 { s32 id; u8 b[36]; };
@@ -206,7 +206,7 @@ void func_00227da8(Rec40* src);  // 0x00227da8: definition moved into src/anon/u
 void YI__SEQUENCE__UpdateActive(void*);
 void SEQ_GetActiveXY(u8* p, s32* x, s32* y);  // 0x0023a9c0: definition moved into src/anon/unit_00239988.cpp
 
-u32 func_002efa40(u32);
+u32 SysDataKH2__isGameClear(u32);
 extern volatile u32 D_0035ecb8;
 s32 Tz__McSys__isGameClearKH2(u8* p);  // 0x002421e8: definition moved into src/anon/unit_00241fd0.cpp
 
@@ -244,7 +244,7 @@ void SOUND__destroySeBank(u32);
 struct Ent12b { u32 a; s32 b; u32 c; };
 void SE_BANK__clearField(u8* p);  // 0x002bce50: definition moved into src/anon/unit_002bc978.cpp
 
-void func_002e7108(u32, f32);
+void Ti__Afp__calc_all_matrix(u32, f32);
 Mq func_002e71a0(u32, u32, s32);
 // 002e24e0: moved to src/anon/unit_002e1908.cpp
 

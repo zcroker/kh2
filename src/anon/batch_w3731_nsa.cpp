@@ -50,11 +50,11 @@ struct Path2cbf70 {
 
 s32 func_002cb918(Path2cbf70*);
 s32 func_002cb920(Path2cbf70*);
-V2cbf70* func_002cb890(Path2cbf70*, s32);
+V2cbf70* Ti__Path__calc_curve_pos(Path2cbf70*, s32);
 V2cbf70 func_002cb938(Path2cbf70*, f32);
 V2cbf70 func_002cd910(Path2cbf70*, f32);
-f32 func_002ce598(Path2cbf70*, V2cbf70*);
-void func_002cb800(Path2cbf70*, V2cbf70*);
+f32 Ti__Path__calc_current_condition(Path2cbf70*, V2cbf70*);
+void Ti__Path__reverse_way(Path2cbf70*, V2cbf70*);
 void Ti__Path__reset_current(Path2cbf70*, V2cbf70*, f32);
 f32 fabsf(f32);
 

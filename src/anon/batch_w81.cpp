@@ -122,7 +122,7 @@ s32 dk__ObjOcc__collisionSphere(Me165* m);  // 0x00165a10: definition moved into
 extern u8 D_0034d850[];
 void YS__SHEET__Free(u32);
 void YS__OBJCLSN__free(u32);  // to_105110
-void func_002cb708(u32);
+void Ti__Path__dtor_delete(u32);
 void func_00105110(u32);
 void func_001b3098(u8*);
 void func_001a9350(u8*);
@@ -227,7 +227,7 @@ void Tz__Pause__PauseThread(void);  // 0x002584c8: definition moved into src/ano
 // --- 0025af70
 extern u8 D_00372ea0[];
 s32 func_00287cd0(void);
-s32 func_002b4fb8(void);
+s32 Tz__CmSLBase__isExistWarningWin(void);
 s32 func_00287c10(void);
 void YI__MCARD__Sync(u32);
 s32 func_00233e60(void);
@@ -316,14 +316,14 @@ struct Tbl200 { u8 pad[12]; s32* offs; };
 struct V3_81 { f32 x, y, z; };
 extern V3_81 D_00354bd0;
 extern V3_81 D_00354bc0;
-void func_0021eb50(u8*, s32*);
+void ppp_rot_matrix_xzy(u8*, s32*);
 void pppRyjMatrixWorldXZYCon(u8* o, Tbl200* t);  // 0x00200da8: definition moved into src/anon/unit_00200578.cpp
 
 // --- 002be190
 u8* bar_find_nth(u32, s32, u32);  // entry_array_find_nth
-void func_002eedc0(u32, u32, f32);
-void func_002eedd8(u32, u32, f32);  // to_2eefc8_sub456
-void func_002be190(u8* o, s32 idx, u32* list, s32 n);  // 0x002be190: definition moved into src/anon/unit_002be020.cpp
+void menu__ObjWidget__startMotion(u32, u32, f32);
+void menu__ObjWidget__pushMotion(u32, u32, f32);  // to_2eefc8_sub456
+void worldmap__Libretto__startMotion(u8* o, s32 idx, u32* list, s32 n);  // 0x002be190: definition moved into src/anon/unit_002be020.cpp
 
 // --- 002d0c28
 void func_001dc818(u32);
@@ -344,8 +344,8 @@ void Ti__MG_EHSidecar__post_exec(u8* o, u32, u32, u32) asm("_Z27Ti__MG_EHSidecar
 // 002e2570: moved to src/anon/unit_002e1908.cpp
 
 // --- 002f1670: progress value for the current fade state
-void func_002f1480(u8*, f32);
-void func_002f1670(u8* o);  // 0x002f1670: definition moved into src/anon/unit_002f12b0.cpp
+void dk__Shake__calc(u8*, f32);
+void dk__Shake__exec(u8* o);  // 0x002f1670: definition moved into src/anon/unit_002f12b0.cpp
 
 // --- 0031a1a0: assignment operator (base fields, member at 24 via its operator=, tail fields)
 struct Pr31a { u32 x, y; };

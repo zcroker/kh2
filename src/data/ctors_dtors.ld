@@ -103,7 +103,7 @@
     LONG(ABSOLUTE(func_001b2708))  /* src/anon/unit_001b1d20.cpp */
     LONG(ABSOLUTE(_Z13func_001b82b8jjjj))  /* src/anon/unit_001b6a50.cpp */
     KEEP(out/build/src/anon/unit_001b82d8.o(.ctors))  /* _GLOBAL__I__Z13func_001b82d8Pc */
-    KEEP(out/build/src/anon/unit_001b87a0.o(.ctors))  /* _GLOBAL__I__Z13func_001b87a0jjjj */
+    KEEP(out/build/src/anon/unit_001b87a0.o(.ctors))  /* _GLOBAL__I__Z23progress_table_set_wldfjjjj */
     KEEP(out/build/src/yasui/libys/itemeffect.o(.ctors))  /* _GLOBAL__I__ZN2YS11ITEM_EFFECTC2EP3OBJjj */
     LONG(ABSOLUTE(func_001bc268))  /* src/yasui/libys/mission.cpp */
     LONG(ABSOLUTE(_Z13func_001c0618jjjj))  /* src/anon/unit_001bff88.cpp */
@@ -143,7 +143,7 @@
     LONG(ABSOLUTE(func_002c6e78))  /* src/anon/unit_002c6420.cpp */
     LONG(ABSOLUTE(func_002cb1e0))  /* src/anon/unit_002cac58.cpp */
     LONG(ABSOLUTE(_Z13func_002ce938jjjj))  /* src/taito/path.cpp */
-    LONG(ABSOLUTE(_Z13func_002e18b8jjjj))  /* src/anon/unit_002de3c8.cpp */
+    LONG(ABSOLUTE(_Z26Ti__MG_ALEscape__task_execjjjj))  /* src/anon/unit_002de3c8.cpp */
     KEEP(out/build/src/anon/unit_002e2d18.o(.ctors))  /* _GLOBAL__I__ZN2Ti12MG_EHSidecar17MoveToBeforePointEv */
     KEEP(out/build/src/anon/unit_002e2f08.o(.ctors))  /* _GLOBAL__I_func_002e2ed0 */
     LONG(ABSOLUTE(_Z13func_002e7638jjjj))  /* src/anon/unit_002e5f70.cpp */
@@ -204,7 +204,7 @@
     KEEP(out/build/src/yasui/libys/magic.o(.dtors))  /* _GLOBAL__D_D_00350800 */
     KEEP(out/build/src/yasui/libys/bg.o(.dtors))  /* _GLOBAL__D_D_00350990 */
     LONG(ABSOLUTE(func_001abab8))  /* src/anon/unit_001ab598.cpp */
-    KEEP(out/build/src/anon/unit_001b87a0.o(.dtors))  /* _GLOBAL__D__Z13func_001b87a0jjjj */
+    KEEP(out/build/src/anon/unit_001b87a0.o(.dtors))  /* _GLOBAL__D__Z23progress_table_set_wldfjjjj */
     LONG(ABSOLUTE(func_001bc288))  /* src/yasui/libys/mission.cpp */
     LONG(ABSOLUTE(func_001c2b38))  /* src/anon/unit_001c0638.cpp */
     LONG(ABSOLUTE(func_001c5148))  /* src/anon/unit_001c4dc8.cpp */

@@ -33,5 +33,5 @@ extern f32 D_00349e10;
 static inline f32 rnd_h(f32 a) { return (f32)func_002fea18() / 2147483520.0f * a - a * 0.5f; }
 static inline f32 rnd_h2(f32 a, f32 s) { return ((f32)func_002fea18() / 2147483520.0f * a - a * 0.5f) * s; }
 
-s32 func_002f1480(Obj* o, f32 s);  // 0x002f1480: definition moved into src/anon/unit_002f12b0.cpp
+s32 dk__Shake__calc(Obj* o, f32 s);  // 0x002f1480: definition moved into src/anon/unit_002f12b0.cpp
 }

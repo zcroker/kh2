@@ -17,14 +17,14 @@ void dk__Aabbox__set_3(f32* out, BBSrc* s) asm("_Z17dk__Aabbox__set_3jjjj");
     else if (AT(mx) < AT(s->v[j])) AT(mx) = AT(s->v[j]);
 void dk__Aabbox__set_3(f32* out, BBSrc* s);  // 0x00144630: definition moved into src/anon/unit_00144450.cpp
 s32 Tz__JmComplete__isCharaComp(s32);
-s32 func_002ad338(void);
+s32 Tz__JmComplete__isAnsemComp(void);
 s32 Tz__JmComplete__isAlbumComp(void);
 s32 Tz__JmComplete__isBattleComp(void);
 s32 Tz__JmComplete__isQuestComp(s32);
 s32 Tz__JmComplete__isMiniGameComp(s32);
 s32 Tz__JmComplete__isTreasureComp(s32);
 s32 Tz__JmComplete__isNaviComp(s32);
-s32 func_002adf60(s32);
+s32 Tz__JmComplete__isSynthesisComp(s32);
 s32 Tz__JmComplete__isStoryComp(s32);
 s32 Tz__JmComplete__isDiagramComp(s32, s32);
 s32 Tz__JmComplete__isPuzzlePieceComp(s32);
@@ -33,13 +33,13 @@ s32 func_002ae890(s32);
 static inline __attribute__((always_inline)) s32 h_002ae908(s32 x) {
     if (x == 15) {
         if (!Tz__JmComplete__isCharaComp(-1)) return 0;
-        if (!func_002ad338()) return 0;
+        if (!Tz__JmComplete__isAnsemComp()) return 0;
         if (!Tz__JmComplete__isBattleComp()) return 0;
         if (!Tz__JmComplete__isQuestComp(-1)) return 0;
         if (!Tz__JmComplete__isMiniGameComp(-1)) return 0;
         if (!Tz__JmComplete__isTreasureComp(-1)) return 0;
         if (!Tz__JmComplete__isNaviComp(-1)) return 0;
-        if (!func_002adf60(-1)) return 0;
+        if (!Tz__JmComplete__isSynthesisComp(-1)) return 0;
         if (!Tz__JmComplete__isPuzzlePieceComp(-1)) return 0;
         if (!Tz__JmComplete__isPuzzleGameComp(-1)) return 0;
         if (!func_002ae890(-1)) return 0;
@@ -58,7 +58,7 @@ static inline __attribute__((always_inline)) s32 h_002ae908(s32 x) {
     return 1;
 }
 s32 Tz__JmComplete__isWorldComp(s32 x);  // 0x002ae908: definition moved into src/anon/unit_002a99c8.cpp
-s32 func_0019c090(A19*, B19*);
+s32 YS__OBJ__is_jump(A19*, B19*);
 s32 func_001917c0(void);
 static inline __attribute__((always_inline)) bool anyf_0019c218(s32 f) {
     bool v = 0;
@@ -87,7 +87,7 @@ static inline __attribute__((always_inline)) s32 h2_0019c218(A19* a, B19* b) {
     return r;
 }
 static inline __attribute__((always_inline)) s32 h1_0019c218(A19* a, B19* b) {
-    if ((b->f0c & 2) && func_0019c090(a, b)) return 0;
+    if ((b->f0c & 2) && YS__OBJ__is_jump(a, b)) return 0;
     if ((a->f160 & 0x20000) && a->f50c == b->h0) return 1;
     if (b->h22 != 0 && (a->f160 & 0x200000) && a->f50c == b->h22) return 1;
     if (a->f160 & 0x40000000) return 0;

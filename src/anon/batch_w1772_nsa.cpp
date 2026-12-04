@@ -5,7 +5,7 @@ inline void* operator new(unsigned int, void* p) { return p; }
 struct V3_w1772 { s32 a, b, c; V3_w1772() : a(0), b(0), c(0) {} };
 struct F4_w1772 { f32 x, y, z, w; F4_w1772() { x = w = z = y = 0.0f; } };
 extern "C" {
-void func_001980d0(u8*, u32, u32, u32);
+void YS__STDOBJ__STDOBJ_base(u8*, u32, u32, u32);
 void func_00190128(u8*);
 void YS__OBJ_ATTACK__OBJ_ATTACK(u8*, u8*);
 extern u8 D_0034ee08;

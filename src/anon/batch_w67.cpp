@@ -99,10 +99,10 @@ struct PointList { Vec4* v[4]; s32 n; };
 s32 func_00163168(Sphere* s, PointList* l, Vec4* out);  // 0x00163168: definition moved into src/anon/unit_001614e8.cpp
 
 // 001ef398: random float, averaged with a second one when asked
-f32 func_001ef398(u8 a);  // 0x001ef398: definition moved into src/anon/unit_001ec098.cpp
+f32 ppp_srand_up_hcv_vrand2(u8 a);  // 0x001ef398: definition moved into src/anon/unit_001ec098.cpp
 
 // 001ef5a0: negative random float, averaged with a second one when asked
-f32 func_001ef5a0(u8 a);  // 0x001ef5a0: definition moved into src/anon/unit_001ec098.cpp
+f32 ppp_srand_down_hcv_vrand2(u8 a);  // 0x001ef5a0: definition moved into src/anon/unit_001ec098.cpp
 
 s32 YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
 void sound_create_se_at_pos(s32, s32);
@@ -218,7 +218,7 @@ extern u8* D_00361e28;
 extern u8 D_00347f98[];
 extern u8 D_0035eb98[];
 extern u8* D_00347f80;
-void func_002c1750(u8*);
+void dk__WM_TOTAL_INFO__start(u8*);
 void func_00239870(u8*);
 void YI__LAYOUT__dtor(u8*);  // set_vtbl_36eae8_then_call
 void YI__IMAGE_FREEZE__dtor(u8*);  // set_vtbl_36eac8_then_call
@@ -258,16 +258,16 @@ void Tz__JmComplete__CheckChara(void);  // 0x002ad110: definition moved into src
 extern u8 D_0034ab80[];
 
 // 0031da48: destructor (seven 344-byte members with virtual destructors)
-void func_0031da48(u8* o);  // 0x0031da48: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__Exp__dtor_delete(u8* o);  // 0x0031da48: definition moved into src/anon/unit_0031b9e0.cpp
 
 extern u8 D_00350bb0[];
 extern u8 D_0034e8a8[];
 void YI__SEQUENCE__dtor_base(u8*);  // set_vtbl_36eb28_then_call
-void func_001ac5b8(u8*);
+void YS__WINDOW__dtor_base(u8*);
 void func_00105110(u8*);
 
 // 0031f590: destructor (four 344-byte members with virtual destructors)
-void func_0031f590(u8* o);  // 0x0031f590: definition moved into src/anon/unit_0031f2f8.cpp
+void YS__WINDOW_BALLOON__dtor_delete(u8* o);  // 0x0031f590: definition moved into src/anon/unit_0031f2f8.cpp
 
 void Ti__MGObj__get_bbox_for_appear_check(void*);
 void fmatrix_set_identity(Mtx*);
@@ -279,7 +279,7 @@ s32 func_002cec08(void*, void*);
 s32 Ti__MiniGame__obj_is_visible(void* a, u8* o);  // 002cee58: moved to src/taito/minigame_base.cpp (linked unit)
 
 Vec4 YS__OBJ__get_dir(u8*);
-Vec4 func_002cba88(u32, s32, const Vec4&, f32, f32);
+Vec4 Ti__Path__get_dir(u32, s32, const Vec4&, f32, f32);
 extern Vec4 D_01e2be20;
 
 // 002e3540

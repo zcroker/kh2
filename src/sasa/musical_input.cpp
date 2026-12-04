@@ -99,7 +99,7 @@ W1636Vec YS__OBJ__get_bone_pos(f32, u32, u32);
 void func_00105110(void*);
 void func_001024a8(void*);
 W1636Pad* func_00167f18(s32);
-void func_00224950(s32);
+void musical_combo_pending_set(s32);
 void dk__Sprite3D__setPos(void*, ...);
 void c_create(void*, s32, s32) asm("_ZN2dk5Obj2D6createEii");
 void c_setRot(void*, f32) asm("_ZN2dk7Ft4Base6setRotEf");
@@ -191,7 +191,7 @@ void sa__MUSICAL_COMBO__printTask(W1636Task* t)
                 sa__MUSICAL_INPUT__ExcellentScore(se);
                 sa__MUSICAL_INPUT__ExcellentPrint(&pos);
             }
-            func_00224950(sound);
+            musical_combo_pending_set(sound);
             (*pcount)++;
             n->hit = 1;
         }
@@ -710,14 +710,14 @@ void func_0022b108(W1636Task* t)
                         func_002248c0_v();
                         s32 v = func_0022afe8_r(se);
                         sa__MUSICAL_INPUT__scorePrint(v, v > 0 ? sa__MUSICAL_INPUT__GoodPrint(&pos) : (u32)sa__MUSICAL_INPUT__BadPrint(&pos));
-                        func_00224950(sound);
+                        musical_combo_pending_set(sound);
                         break;
                     }
                     case 2: {
                         func_002248d0();
                         s32 v = func_0022afa0_r(se);
                         sa__MUSICAL_INPUT__scorePrint(v, v > 0 ? sa__MUSICAL_INPUT__ExcellentPrint(&pos) : (u32)sa__MUSICAL_INPUT__BadPrint(&pos));
-                        func_00224950(sound);
+                        musical_combo_pending_set(sound);
                         break;
                     }
                     }

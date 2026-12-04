@@ -589,7 +589,7 @@ s32 func_002a4390(ItemRec*) asm("func_002a4390");
 u8 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void Tz__JmTreasure__SortList(void) asm("Tz__JmTreasure__SortList");
 s32 Tz__JmNewInfo__isTreasureNew(s32) asm("Tz__JmNewInfo__isTreasureNew");
-s32 func_002ab620(s32) asm("func_002ab620");
+s32 Tz__JmNewInfo__isTreasureHist(s32) asm("Tz__JmNewInfo__isTreasureHist");
 /*TARGET 002a2a80*/
 void Tz__JmTreasure__GetTreasureList(void) asm("Tz__JmTreasure__GetTreasureList");
 void Tz__JmTreasure__GetTreasureList(void) {
@@ -628,7 +628,7 @@ void Tz__JmTreasure__GetTreasureList(void) {
             D_0035f5e4.p->sub[i].f3 = 0;
         } else {
             e->f2 = Tz__JmNewInfo__isTreasureNew(i) != 0;
-            D_0035f5e4.p->sub[i].f3 = func_002ab620(i) != 0;
+            D_0035f5e4.p->sub[i].f3 = Tz__JmNewInfo__isTreasureHist(i) != 0;
         }
     }
 }
@@ -716,7 +716,7 @@ s32 func_002a43d0(Ent*) asm("func_002a43d0");
 u8 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void Tz__JmTreasure__SortList(void) asm("Tz__JmTreasure__SortList");
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32) asm("Tz__JmNewInfo__isPuzzleInfoNew");
-s32 func_002ac800(s32) asm("func_002ac800");
+s32 Tz__JmNewInfo__isPuzzleInfoHist(s32) asm("Tz__JmNewInfo__isPuzzleInfoHist");
 /*TARGET 002a2de8*/
 void Tz__JmTreasure__GetPieceList(void) asm("Tz__JmTreasure__GetPieceList");
 void Tz__JmTreasure__GetPieceList(void) {
@@ -755,7 +755,7 @@ out:
             D_0035f5e4.p->r[i + 512].c3 = 0;
         } else {
             D_0035f5e4.p->r[i + 512].c2 = Tz__JmNewInfo__isPuzzleInfoNew(i) != 0;
-            D_0035f5e4.p->r[i + 512].c3 = func_002ac800(i) != 0;
+            D_0035f5e4.p->r[i + 512].c3 = Tz__JmNewInfo__isPuzzleInfoHist(i) != 0;
         }
     }
 }

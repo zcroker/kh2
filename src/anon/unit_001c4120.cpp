@@ -5,12 +5,12 @@
 // ---- 001c40e0: C2 constructor copy (same body as 0x1c4120)
 namespace n001c40e0 {
 extern u8 D_00351580 asm("D_00351580");
-u32 func_001b1d20(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b1d20jjjj");
+u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YS__ZAKO__ZAKO_basejjjj");
 u32 func_001c40e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001c40e0");
 u32 func_001c40e0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_001b1d20(r4, r5, r6, r7);
+    r2 = YS__ZAKO__ZAKO_base(r4, r5, r6, r7);
     r14 = *(u32*)((u32)r16 + (s32)(2748));
     r15 = (u32)&D_00351580;
     r14 = (u32)(r14 | 0x0080u);
@@ -23,12 +23,12 @@ u32 func_001c40e0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001c4120 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n001c4120 {
 extern u8 D_00351580 asm("D_00351580");
-u32 func_001b1d20(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b1d20jjjj");
-u32 func_001c4120(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c4120jjjj");
-u32 func_001c4120(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YS__ZAKO__ZAKO_basejjjj");
+u32 YS__LARGEZAKO__LARGEZAKO(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24YS__LARGEZAKO__LARGEZAKOjjjj");
+u32 YS__LARGEZAKO__LARGEZAKO(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_001b1d20(r4, r5, r6, r7);
+    r2 = YS__ZAKO__ZAKO_base(r4, r5, r6, r7);
     r14 = *(u32*)((u32)r16 + (s32)(2748));
     r15 = (u32)&D_00351580;
     r14 = (u32)(r14 | 0x0080u);
@@ -67,8 +67,8 @@ struct W1765Ent { s32 a, b; f32 f; };
 extern s32 D_00351600 asm("D_00351600");
 extern W1765Ent D_01d49658[] asm("D_01d49658");
 void func_001c4200(void*, s32) asm("func_001c4200");
-void func_001c4188(void* p, f32 x) asm("func_001c4188");
-void func_001c4188(void* p, f32 x) {
+void YS__DEADREQUEST__Add(void* p, f32 x) asm("YS__DEADREQUEST__Add");
+void YS__DEADREQUEST__Add(void* p, f32 x) {
     s32 i;
     for (i = 0; i < D_00351600; i++) {
         if (D_01d49658[i].f < x) { func_001c4200(p, i); return; }
@@ -204,7 +204,7 @@ struct Mgr1c4520 {
 Mgr1c4520* YS__CROWDOBJ__Search(void*) asm("YS__CROWDOBJ__Search");
 void YS__BG__GetGroundPos(Pos1c4520*, Pos1c4520*, s32, f32, f32) asm("YS__BG__GetGroundPos");
 Obj1c4520* YS__SIZEBLOCK__alloc(void*, s32, void*) asm("YS__SIZEBLOCK__alloc");
-void func_001dbc58(Obj1c4520*, Mgr1c4520*, Pos1c4520*, Pos1c4520*) asm("func_001dbc58");
+void YS__CROWDEFFECT__CROWDEFFECT(Obj1c4520*, Mgr1c4520*, Pos1c4520*, Pos1c4520*) asm("YS__CROWDEFFECT__CROWDEFFECT");
 void YS__CROWD_M_EX660__ActionIdle(void) asm("YS__CROWD_M_EX660__ActionIdle");
 static inline f32 frand_1c4520(f32 max) {
     D_003638d0 = D_003638d0 * 0x10dcd;
@@ -241,7 +241,7 @@ Mgr1c4520* YS__CROWD_M_EX660__Create(void* parent, Pos1c4520* centre)
             p.w = 1.0f;
             p.y -= h + 64.0f;
             Obj1c4520* o = YS__SIZEBLOCK__alloc((u8*)owner + 20, 96, __builtin_return_address(0));
-            func_001dbc58(o, owner, &p, &D_01d49580);
+            YS__CROWDEFFECT__CROWDEFFECT(o, owner, &p, &D_01d49580);
             o->update = (void*)YS__CROWD_M_EX660__ActionIdle;
             o->height = (s32)h;
             o->variant = irand_1c4520(8);

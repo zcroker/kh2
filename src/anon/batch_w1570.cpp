@@ -18,7 +18,7 @@ static inline f32 vu0Rand_1ed140(void) {
 extern "C" {
 struct A1ed140 { s32 id; s32 idx; f32 a, b, c; u8 flag; };
 struct B1ed140 { u8 pad[12]; s32* off; };
-f32 func_001ed130(f32, f32);
+f32 ppp_rand_fv_scale(f32, f32);
 extern s32 D_01d9ea9c;
 extern u8* D_01d9e6e0;
 extern f32 D_01d9e360[];

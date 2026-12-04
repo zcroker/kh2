@@ -191,7 +191,7 @@ extern f32 D_00349e10 asm("D_00349e10");
 s32 func_001917b0(void) asm("func_001917b0");
 void func_0017de70(u8*) asm("func_0017de70");
 s32 YS__OBJ__can_control(u8*) asm("YS__OBJ__can_control");  // vtable_call_slot64_flags
-s32 func_0019c090(u8*) asm("func_0019c090");  // obj_is_enabled
+s32 YS__OBJ__is_jump(u8*) asm("YS__OBJ__is_jump");  // obj_is_enabled
 s32 func_001a3a78(void) asm("func_001a3a78");
 s32 ryj__PAX__start(s32, s32, s32, s32, s32, s32) asm("ryj__PAX__start");  // scan_list_by_half
 void func_0017f540(u8*, s32, f32, f32) asm("func_0017f540");
@@ -202,7 +202,7 @@ static inline bool l287_idle(u8* o) asm("l287_idle");
 static inline bool l287_flag(u8* o) { return (*(u32*)(*(u8**)(o + 12) + 8) & 2) || (*(u32*)(o + 352) & 0x40); }
 static inline bool l287_idle(u8* o) {
     bool b = false;
-    if (func_0019c090(o) || l287_flag(o)) b = true;
+    if (YS__OBJ__is_jump(o) || l287_flag(o)) b = true;
     return !b;
 }
 

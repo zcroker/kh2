@@ -71,8 +71,8 @@ namespace n001d5030 {
 void* bar_find_nth(u32, s32, s32) asm("bar_find_nth");
 extern u32 D_00352768 asm("D_00352768");
 extern u32 D_01d5ba68 asm("D_01d5ba68");
-void func_001d5030(u32 a) asm("func_001d5030");
-void func_001d5030(u32 a) {
+void sys_table_set_vbrt(u32 a) asm("sys_table_set_vbrt");
+void sys_table_set_vbrt(u32 a) {
     D_00352768 = a;
     D_01d5ba68 = *(u32*)((u8*)bar_find_nth(a, 2, 0) + 8);
 }
@@ -83,13 +83,13 @@ namespace n001d5068 {
 extern u8* D_01d5ba68 asm("D_01d5ba68");
 extern u8 D_00321790[] asm("D_00321790");
 extern u32 D_00352768 asm("D_00352768");
-u8* func_002fd248(u32, u8*, u32, u32, void*) asm("func_002fd248");
+u8* bsearch(u32, u8*, u32, u32, void*) asm("bsearch");
 u8* bar_find_nth(u32, u32, u8) asm("bar_find_nth");
 void YI__VIBRATION__Create(u32) asm("YI__VIBRATION__Create");
 void func_001d5068(u32 key) asm("func_001d5068");
 void func_001d5068(u32 key) {
     u8* t = D_01d5ba68;
-    u8* r = func_002fd248(key, t + 8, *(u32*)(t + 4), 2, D_00321790);
+    u8* r = bsearch(key, t + 8, *(u32*)(t + 4), 2, D_00321790);
     YI__VIBRATION__Create(*(u32*)(bar_find_nth(D_00352768, 47, r[1]) + 8));
 }
 } // n001d5068
@@ -292,8 +292,8 @@ void YS__MISSION_CAMERA__start(W93Spec* s, u32 a, u8 flag)
 // 001d5668 (from src/anon/auto200_999.cpp)
 namespace n001d5668 {
 extern u8 D_0032fae4 asm("D_0032fae4");
-u32 func_001d5668(u32 a0) asm("func_001d5668");
-u32 func_001d5668(u32 a0) {
+u32 mission_flag_test(u32 a0) asm("mission_flag_test");
+u32 mission_flag_test(u32 a0) {
     u32 idx = a0 >> 5;
     u32 *p = (u32 *)((u8 *)&D_0032fae4 + (idx << 2));
     u32 bit = a0 & 31;
@@ -306,8 +306,8 @@ u32 func_001d5668(u32 a0) {
 // 001d5698 (from src/anon/auto200_999.cpp)
 namespace n001d5698 {
 extern u8 D_0032fae4 asm("D_0032fae4");
-void func_001d5698(u32 a0) asm("func_001d5698");
-void func_001d5698(u32 a0) {
+void mission_flag_set(u32 a0) asm("mission_flag_set");
+void mission_flag_set(u32 a0) {
     u32 idx = a0 >> 5;
     u32 *p = (u32 *)((u8 *)&D_0032fae4 + (idx << 2));
     u32 bit = a0 & 31;
@@ -446,9 +446,9 @@ u8 YS__LINK_FLAG__is_ok(u16* p) {
 
 // 001d58e0 (from src/anon/tiny.cpp)
 namespace n001d58e0 {
-void func_001d58e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d58e0");
+void progress_table_set_link(u32 a0, u32 a1, u32 a2, u32 a3) asm("progress_table_set_link");
 extern u8 D_01d5ba6c asm("D_01d5ba6c");
-void func_001d58e0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void progress_table_set_link(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)&D_01d5ba6c) = (u32)a0;
 }
 } // n001d58e0
@@ -598,22 +598,22 @@ L_set:
 
 // 001d5b68 (from src/anon/tiny.cpp)
 namespace n001d5b68 {
-void func_001d5b68(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d5b68");
+void sys_table_set_fmlv(u32 a0, u32 a1, u32 a2, u32 a3) asm("sys_table_set_fmlv");
 extern u8 D_01d5ba70 asm("D_01d5ba70");
-void func_001d5b68(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_fmlv(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)&D_01d5ba70) = (u32)a0;
 }
 } // n001d5b68
 
 // 001d5b78 (from src/anon/batch_w15.cpp)
 namespace n001d5b78 {
-u8 func_002fd248(u32, void*, u32, u32, void*) asm("func_002fd248");
+u8 bsearch(u32, void*, u32, u32, void*) asm("bsearch");
 extern u8* D_01d5ba70 asm("D_01d5ba70");
 extern u8 D_003217a0 asm("D_003217a0");
 u8 func_001d5b78(u32 a, u32 b) asm("func_001d5b78");
 u8 func_001d5b78(u32 a, u32 b) {
     u8* t = D_01d5ba70;
-    return func_002fd248((a << 4) | b, t + 8, *(u32*)(t + 4), 8, &D_003217a0);
+    return bsearch((a << 4) | b, t + 8, *(u32*)(t + 4), 8, &D_003217a0);
 }
 } // n001d5b78
 

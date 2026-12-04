@@ -133,7 +133,7 @@ s32 YS__ACTION_CARPETJUMP__CheckLand(void*, Vq*);
 void func_001c8d98(void*, u32);
 void func_001c9b90(void);
 void func_001d2710(void*);
-void func_00319f88(void*);
+void YS__VOICE_IOP__dtor(void*);
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
 void func_00319fb0(void*);  // big_obj_dtor
@@ -145,7 +145,7 @@ extern u8 D_0034ee08[];
 struct NoTail { ~NoTail() {} };
 void func_001cfe18(u8* p);  // 0x001cfe18: definition moved into src/anon/unit_001cf0b0.cpp
 
-u32 func_002fd248(u32, u8*, u32, u32, void*);
+u32 bsearch(u32, u8*, u32, u32, void*);
 extern u8* D_01d5ba10[3];
 extern u8 D_003216b8[];
 // 001d3408: moved to src/anon/unit_001d30b0.cpp
@@ -214,9 +214,9 @@ extern u8* D_0035f620;
 s32 Tz__JmComplete__isBattleComp(void);  // 0x002ad660: definition moved into src/anon/unit_002a99c8.cpp
 
 void func_002c1cb0(u32, u8);
-void func_002c1b60(u8* p, u8* a);  // 0x002c1b60: definition moved into src/anon/unit_002c10e0.cpp
+void worldmap__Gumi__setState(u8* p, u8* a);  // 0x002c1b60: definition moved into src/anon/unit_002c10e0.cpp
 
-void func_002c6280(u8* p, s32 i);  // 0x002c6280: definition moved into src/worldmap/cameramanager.cpp
+void worldmap__CameraManager__remove(u8* p, s32 i);  // 0x002c6280: definition moved into src/worldmap/cameramanager.cpp
 
 s32 Ti__MGObj__IsInitAppear(u8* p);  // 0x002d0200: definition moved into src/anon/unit_002cf260.cpp
 
@@ -226,7 +226,7 @@ void sceVu0RotMatrixX(void*, void*, f32);
 
 union DW { double d; u64 u; struct { u32 lo; s32 hi; } w; };
 // fdlibm isinf
-s32 func_00304d68(double x);  // 0x00304d68: definition moved into src/newlib/libc/s_isinf.c
+s32 isinf(double x);  // 0x00304d68: definition moved into src/newlib/libc/s_isinf.c
 
 u64 litodp(s32);
 u64 dpmul(u64, u64);  // double_mul

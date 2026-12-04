@@ -383,7 +383,7 @@ extern f32 D_00349e10 asm("D_00349e10");
 s32 func_002d5cc8(void*) asm("func_002d5cc8");
 CamP* func_002d1878(void*) asm("func_002d1878");
 QV Ti__MGOarashiPlayer__get_attack_dir(void*) asm("Ti__MGOarashiPlayer__get_attack_dir");
-QV func_002d2740(void*, void*, f32, f32) asm("func_002d2740");
+QV Ti__MGOarashi__obj_calc_inertia(void*, void*, f32, f32) asm("Ti__MGOarashi__obj_calc_inertia");
 /*TARGET 002d6b30*/
 // Camera target: clamps the follow distance, refreshes the target vector and returns it scaled.
 QV Ti__ACTION_PO_OARASHI__calc_movement(CamIn* in, u8* o) asm("Ti__ACTION_PO_OARASHI__calc_movement");
@@ -407,7 +407,7 @@ QV Ti__ACTION_PO_OARASHI__calc_movement(CamIn* in, u8* o) {
     } else {
         CamP* a = func_002d1878(w);
         CamP* b = func_002d1878(w);
-        r = func_002d2740(w, o, a->f8, b->f12);
+        r = Ti__MGOarashi__obj_calc_inertia(w, o, a->f8, b->f12);
         in->f12 = 0.0f;
     }
     r.z = 0.0f;
@@ -440,7 +440,7 @@ u8* oarashi_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 
 // 002d6d10
 extern void* D_00361f60 asm("D_00361f60");
-void func_002d2740(void*, void*, u32, f32, f32) asm("func_002d2740");
+void Ti__MGOarashi__obj_calc_inertia(void*, void*, u32, f32, f32) asm("Ti__MGOarashi__obj_calc_inertia");
 /*TARGET 002d6d10*/
 void* Ti__ACTION_PO_OARASHI_TORNADO_S__calc_movement(void* ret, u32, u32 a2) asm("Ti__ACTION_PO_OARASHI_TORNADO_S__calc_movement");
 void* Ti__ACTION_PO_OARASHI_TORNADO_S__calc_movement(void* ret, u32, u32 a2)
@@ -448,7 +448,7 @@ void* Ti__ACTION_PO_OARASHI_TORNADO_S__calc_movement(void* ret, u32, u32 a2)
     void* c = D_00361f60;
     u8* x = oarashi_config(c);
     u8* y = oarashi_config(c);
-    func_002d2740(ret, c, a2, *(f32*)(x + 208), *(f32*)(y + 212));
+    Ti__MGOarashi__obj_calc_inertia(ret, c, a2, *(f32*)(x + 208), *(f32*)(y + 212));
     return ret;
 }
 }  // namespace n002d6d10

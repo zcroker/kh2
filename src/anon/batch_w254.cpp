@@ -38,8 +38,8 @@ struct W254File {
     u8* data;       /* 84 */
 };
 extern u8* D_00365c48;
-s32 func_00303698(u8*, s32 (*)(W254File*));
-void func_00302e10(u8*);
+s32 _fwalk(u8*, s32 (*)(W254File*));
+void __sinit(u8*);
 
 s32 func_001069e8(void);
 void func_0015cff0(void);
@@ -56,7 +56,7 @@ void kn__Projection__setFOV(u8*, u8*, f32);
 u8* YS__SACRIFICE__Return(s32 a0);  // 0x001c9c78: definition moved into src/yasui/libys/sacrifice.cpp
 
 // Landing-menu cursor update: switch on select result; confirm copies 10-byte entry then exits.
-void func_002c3c90(u8* a0);  // 0x002c3c90: definition moved into src/anon/unit_002c3c90.cpp
+void dk__WM_LANDING__select(u8* a0);  // 0x002c3c90: definition moved into src/anon/unit_002c3c90.cpp
 
 // Walk all objects; type 16 with sub-type 20/21/22/25/26/27 get virtual slot 10 called.
 void Ti__MGObj__leave_gimobj_all(void);  // 0x002d0a78: definition moved into src/anon/unit_002cf260.cpp

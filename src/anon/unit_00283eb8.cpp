@@ -29,7 +29,7 @@ extern E1 D_003742c8[] asm("D_003742c8");
 extern s8 D_00374268[] asm("D_00374268");
 extern char D_00374270[] asm("D_00374270");
 u32 func_00283a58(void) asm("func_00283a58");
-void func_002fee78(char*, const char*, ...) asm("func_002fee78");
+void sprintf(char*, const char*, ...) asm("sprintf");
 /*TARGET 00283eb8*/
 // Formats entry a1 of the D_003742c8 table into a0.
 void func_00283eb8(char* a0, s32 a1) asm("func_00283eb8");
@@ -50,7 +50,7 @@ T:;
     register char* r4 asm("$4") = a0; // pin: first argument
     // no code: one more reader of a0 so sched2 issues move a0 before the q address add
     asm("" : "+r"(p) : "r"(r4));
-    func_002fee78(r4, D_00374270, p, *q);
+    sprintf(r4, D_00374270, p, *q);
 }
 }  // namespace n00283eb8
 

@@ -124,7 +124,7 @@ struct Cfg { u8 pad[384]; u32 f384, f388; };
 struct Wk { u8 pad[1164]; Cfg* cfg; };
 extern "C" {
 s32 YS__SHEET__is_mpdrive(Cfg*);
-f32 func_001a1e00(Cfg*);
+f32 YS__SHEET__mpdrive_ratio(Cfg*);
 s32 func_00158250(u8*);
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8*);
 void func_00138c10(u8*, s32);

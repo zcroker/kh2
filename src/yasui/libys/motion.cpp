@@ -316,7 +316,7 @@ struct O6 {
     s32 f194;     // 194
 };
 s32 YS__OBJ__is_stop(C6*) asm("YS__OBJ__is_stop");
-void func_001d7a50(void*) asm("func_001d7a50");
+void YS__STOP__end_all(void*) asm("YS__STOP__end_all");
 void func_00180ce0(O6*) asm("func_00180ce0");
 void YS__ANMATR__Reset(O6*) asm("YS__ANMATR__Reset");
 R6* bar_find_nth(void*, s32, s32) asm("bar_find_nth");
@@ -327,7 +327,7 @@ void YS__MOTION__exec(O6*) asm("YS__MOTION__exec");
 void func_001807a0(O6*, f32, f32) asm("func_001807a0");
 
 s32 YS__MOTION__start_motion(O6* o, void* r, f32 a, f32 b) {
-    if (YS__OBJ__is_stop(o->p8)) func_001d7a50((u8*)o->p8 + 0x518);
+    if (YS__OBJ__is_stop(o->p8)) YS__STOP__end_all((u8*)o->p8 + 0x518);
     if (o->ref) {
         (*o->ref)--;
         o->ref = 0;
@@ -1266,7 +1266,7 @@ void operator delete[](void*) asm("func_00106450");
 void kn__ModelObj__setStealth(u8* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__setStealthjjjj");
 void dk__BgObj__hideGroup(u32 id, u32, u32, u32) asm("_Z20dk__BgObj__hideGroupjjjj");
 u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) asm("_Z17YS__AREAINFO__Getjjjj");
-void wtarget_001e0750(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001e0750jjjj");
+void shake_static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z26shake_static_init_destructjjjj");
 void Tz__MultiSeq__dtor(u8* p, u32, u32, u32) asm("_Z18Tz__MultiSeq__dtorjjjj");
 void func_001397d8_i(s32 id) asm("_Z21dk__Obj2D__leaveGroupi");
 f32 FixRadian46(f32 x) asm("_ZN2YS4MATH9FixRadianEf");
@@ -1315,7 +1315,7 @@ struct Vr {
     }
     void operator=(const Vr& o) { if (this != &o) QCOPY(this, &o); }
 };
-void func_002fd160(void) asm("func_002fd160") __attribute__((noreturn));
+void abort(void) asm("abort") __attribute__((noreturn));
 struct VObj1246 { u32 (**vt)(...); };
 typedef u32 (*Fn1246)(VObj1246*, u32, u32, u32, u32, u8, u32);
 void wtarget_0014ec40(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_0014ec40jjjj");
@@ -1460,14 +1460,14 @@ namespace g38 {
 extern char D_0036c5b0[] asm("D_0036c5b0");
 extern s32 D_0034ec60 asm("D_0034ec60");
 u32 func_0016a080(u8*) asm("func_0016a080");
-s32 func_002fee78(char*, const char*, ...) asm("func_002fee78");
+s32 sprintf(char*, const char*, ...) asm("sprintf");
 void YS__MOTION___capture(u8*, u32, char*, u32, u32, u32, f32) asm("YS__MOTION___capture");
 
 s32 YS__MOTION___Capture(u32 a, u32 b, u32 c, u8* o, u32 d, f32 k) {
     char name[16];
     u8** m;
     s32 i;
-    func_002fee78(name, D_0036c5b0, func_0016a080(o));
+    sprintf(name, D_0036c5b0, func_0016a080(o));
     YS__MOTION___capture(o + 320, b, name, c, a, d, k);
     if (*(u32*)(o + 1416) & 4) {
         m = (u8**)(o + 2808);

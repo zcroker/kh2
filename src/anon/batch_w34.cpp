@@ -27,7 +27,7 @@ void dk__ObjEntry__create(u32, u64);
 void func_0011c4e8(u32, void*, u32, u32, u32, u32, f32);
 void func_0011c4b0(u32, void*);
 f32 YS__MATH__VectorAngle(Vec4*, Vec4*);  // vec3_dot_clamped
-void func_002fee78(char*, const char*, void*);
+void sprintf(char*, const char*, void*);
 s32 func_0016a070(void*);
 void YS__MOTION__clear_queue(s32);  // obj_walk_children
 void func_0017f268(s32, s32, f32, f32);
@@ -81,7 +81,7 @@ void YS__SHEET__add_defence(u8* p, s32 n);  // 0x001a2618: definition moved into
 void func_00192800(u32, u32, Words6*);  // to_192528
 s32 YS__SACRIFICE__IsSacrifice(u32);
 void func_001ac378(void*, u32, u32, u32, u32, u32, u32);
-void func_001aa668(void*, void*);
+void YS__MESSAGEDRAW__set_window(void*, void*);
 u32 func_001b1400(u32);
 void YS__FILE__Read(u32, u32);
 s32 func_001b5cb8(u8*);
@@ -231,9 +231,9 @@ struct EvSub {
     s32 cur;
 };
 
-void func_002be9b0(void);  // 0x002be9b0: definition moved into src/anon/unit_002be020.cpp
+void worldmap__Obj__applyStateAll(void);  // 0x002be9b0: definition moved into src/anon/unit_002be020.cpp
 
-s32 func_002c0470(u8* p);  // 0x002c0470: definition moved into src/anon/unit_002bebd0.cpp
+s32 worldmap__LockOnCamera__update(u8* p);  // 0x002c0470: definition moved into src/anon/unit_002bebd0.cpp
 
 void Ti__MGJump__init(u32 a, u32 b);  // 0x002dc278: definition moved into src/anon/unit_002da040.cpp
 
@@ -248,7 +248,7 @@ void func_002ed508(u8* p, u8* q, u32 c, u32 d, u32 e);  // 0x002ed508: definitio
 // Region code: 'US', 'JP' or 'EU'.
 // 002efbb8: moved to src/anon/unit_002efbb8.cpp
 
-void func_0031afa8(void** p);  // 0x0031afa8: definition moved into src/anon/unit_003197d0.cpp
+void dk__COMMAND_ONE__dtor(void** p);  // 0x0031afa8: definition moved into src/anon/unit_003197d0.cpp
 
 void func_0031d978(void** p);  // 0x0031d978: definition moved into src/anon/unit_0031b9e0.cpp
 

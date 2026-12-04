@@ -101,7 +101,7 @@ extern u8 D_01d44440[];
 extern u32 D_01d44400;
 extern u32 D_01d48c44;
 void func_00102448(void*, s32);
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 void func_001688c8(char*);
 void YS__FILE__ReadBack(char*, void*, s32, s32);
 s32 func_001688b8(void);
@@ -120,7 +120,7 @@ void YS__MISSION__SetCountFigureNum(s32 digit, s32 val, s32 idx);  // 0x001d89e8
 struct V3f { f32 x, y, z; };
 extern V3f D_00354bd0;
 extern V3f D_00354bc0;
-void func_0021ebe8(void*, s32*);
+void ppp_rot_matrix_yzx(void*, s32*);
 // converts the current rotation (radians) to fixed-point angles and applies it
 void pppRyjMatrixWorldZYXCon(u8* o, u8* a1);  // 0x00201668: definition moved into src/anon/unit_00200578.cpp
 
@@ -277,8 +277,8 @@ struct File302 {
 };
 struct Glue302 { Glue302* next; s32 niobs; File302* iobs; };
 struct Ctx302 { s32 err; u8 p4[52]; s32 inited; u8 p60[412]; Glue302 glue; };
-void func_00302e10(Ctx302*);
-Glue302* func_00302c88(Ctx302*, s32);
+void __sinit(Ctx302*);
+Glue302* __sfmoreglue(Ctx302*, s32);
 // newlib __sfp: find (or make room for) a free FILE slot
 File302* __sfp(Ctx302* d);  // 0x00302cf8: definition moved into src/newlib/libc/findfp.c
 

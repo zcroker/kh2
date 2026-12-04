@@ -67,7 +67,7 @@ extern u8 D_003511c3;
 extern u8 D_003511c2;
 u32 func_001b7fd0(void);  // 0x001b7fd0: definition moved into src/anon/unit_001b6a50.cpp
 
-void func_002fd248(u32, void*, u32, u32, void*);
+void bsearch(u32, void*, u32, u32, void*);
 extern u32* D_01d48cc4;
 extern u8 D_00320408;
 // 001b83f0: moved to src/anon/unit_001b82d8.cpp
@@ -100,7 +100,7 @@ void func_001dcd68(void);
 void func_001dcd88(void);  // 0x001dcd88: definition moved into src/anon/unit_001dbfd8.cpp
 
 struct Pair { u32 a, b; };
-void func_001de690(u32);
+void ryj__PAX__ExecTask(u32);
 void func_001dced0(void);
 extern Pair D_01d9e348;
 void ryj__PAX__Ensure(void);  // 0x001de910: definition moved into src/anon/unit_001ddcf0.cpp

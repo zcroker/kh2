@@ -30,7 +30,7 @@ f32 fabsf(f32);            // fabsf
 s32 func_002eff58(W1634MotObj*);
 void YS__OBJ__get_dir(W1634Vec*, W1634MotObj*);
 f32 func_002f8aa0(f32);
-f32 func_002efe18(W1634MotObj*, s32, f32);
+f32 kn__calc_motion_start_offset(W1634MotObj*, s32, f32);
 void YS__MOTION__start_2(W1634Motion*, s32, f32, f32);
 }
 

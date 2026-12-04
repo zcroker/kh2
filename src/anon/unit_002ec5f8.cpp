@@ -38,7 +38,7 @@ void h_002eb6f8(void*, s32, f32) asm("Ts__skateboard_motion_start");
 void h_002eb778(void*, s32, s32, f32) asm("Ts__skateboard_motion_change");
 void h_002eb778_3(void*, s32, s32) asm("Ts__skateboard_motion_change");
 void h_002eb7f0(void*, s32, f32) asm("Ts__ACTION_SKATEBOARD__TrickMotionPush");
-void h_002eb9d8(void*, void*, s32, f32) asm("func_002eb9d8");
+void h_002eb9d8(void*, void*, s32, f32) asm("Ts__ACTION_SKATEBOARD__change_motion");
 void h_002eba78(void*, void*) asm("func_002eba78");
 void h_002ebac0(void*, void*) asm("func_002ebac0");
 extern s32 D_00363540 asm("D_00363540");
@@ -108,9 +108,9 @@ struct EObj { EObjVt* vt; };
 s32 Ts__CheckCancel(EActor*) asm("Ts__CheckCancel");
 EV* YS__OBJ__get_pos(EActor*) asm("YS__OBJ__get_pos");
 EVR YS__OBJ__get_dir(EActor*) asm("YS__OBJ__get_dir");
-EVR func_002cba88(s32, const EV&, const EVR&, f32, f32) asm("func_002cba88");
+EVR Ti__Path__get_dir(s32, const EV&, const EVR&, f32, f32) asm("Ti__Path__get_dir");
 void e_set_dir(EActor*, const EV&) asm("_ZN2YS3OBJ7set_dirERKN2kn7FVectorE");
-void func_002eda90(f32, s32, s32) asm("func_002eda90");
+void Ts__SKATEBOARDSCORE__add_count(f32, s32, s32) asm("Ts__SKATEBOARDSCORE__add_count");
 u64 fptodp(f32) asm("fptodp") __attribute__((const));
 s32 dpcmp(u64, u64) asm("dpcmp") __attribute__((const));
 extern u8 D_01e2c064 asm("D_01e2c064");
@@ -118,19 +118,19 @@ extern f32 D_0036354c asm("D_0036354c");
 extern s32 D_003637d0 asm("D_003637d0");
 extern f32 D_00349e10 asm("D_00349e10");
 extern EV D_01e2c050 asm("D_01e2c050");
-extern "C" void func_002ec5f8(EObj* self, EActor* a) {
+extern "C" void Ts__ACTION_SKATEBOARDEDGE__control(EObj* self, EActor* a) {
     EV t;
     s32 id = a->x508;
     if (Ts__CheckCancel(a)) return;
     t = *YS__OBJ__get_pos(a);
     f32 r = 24.0f;
-    a->dir = func_002cba88(id, t, YS__OBJ__get_dir(a), r, 0.5f);
+    a->dir = Ti__Path__get_dir(id, t, YS__OBJ__get_dir(a), r, 0.5f);
     a->dir.normalize();
     a->dir.w = r;
     e_set_dir(a, a->dir);
     if (D_01e2c064) {
         if (D_0036354c < 0.0f && a->x154 == 269) {
-            func_002eda90(60.0f, D_003637d0, 1);
+            Ts__SKATEBOARDSCORE__add_count(60.0f, D_003637d0, 1);
             D_0036354c = 12.0f;
         } else {
             D_0036354c -= D_00349e10;
@@ -171,7 +171,7 @@ static inline f32 w1821_norm(W1821Vec* v) {
 W1821Vec YS__ACTION_IDLE__Jump(W1821Obj*, s32*, u8) asm("YS__ACTION_IDLE__Jump");
 void YS__OBJ__prepare_jump(W1821Obj*, W1821Vec) asm("YS__OBJ__prepare_jump");
 void Ts__skateboard_motion_change(W1821Obj*, u32, s32, f32) asm("Ts__skateboard_motion_change");
-extern "C" void func_002ec850(void* unused, W1821Obj* p, u8 c) {
+extern "C" void Ts__ACTION_SKATEBOARDEDGE__party_jump(void* unused, W1821Obj* p, u8 c) {
     W1821Vec v = p->p20;
     s32 k;
     f32 len = w1821_norm(&v);
@@ -201,7 +201,7 @@ void wtarget_002ec960(u8* o) {
 namespace n2ec9d0 {
 void YS__OBJ__prepare_jump(void*, void*) asm("YS__OBJ__prepare_jump");
 void Ts__skateboard_motion_start(void*, s32, f32) asm("Ts__skateboard_motion_start");
-extern "C" void func_002ec9d0(u8* p, u128* v, s32 n)
+extern "C" void Ts__ACTION_SKATEBOARDEDGE__Jump(u8* p, u128* v, s32 n)
 {
     u128 tmp;
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&tmp), "r"(v) : "$8", "memory");
@@ -226,7 +226,7 @@ V4* func_0016c028_v(u32) asm("YS__OBJ__get_pos");
 static inline void cpq(void* d, const void* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
-extern "C" void func_002eca38(u32, u32 b) {
+extern "C" void Ts__ACTION_SKATEBOARDRIDEEDGE__start(u32, u32 b) {
     Ts__skateboard_motion_start(b, 269, 0.0f);
     D_01e2c060 = 0.0f;
     V4* v = func_0016c028_v(b);

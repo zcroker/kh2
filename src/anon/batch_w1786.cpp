@@ -11,7 +11,7 @@ struct W1786V4 { f32 x, y, z, w;
 struct W1786VC { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(void*); };
 
 extern "C" {
-s32 func_0019c090(s32);
+s32 YS__OBJ__is_jump(s32);
 s32 W1786_IsBattleMode() asm("_ZN2YS6STATUS12IsBattleModeEv");
 extern s32 D_0034f240;
 s32 YS__COMMAND_ELEM__is_invalid(W1786Flags* o, s32 a1);  // 0x001b8ff8: definition moved into src/anon/unit_001b87a0.cpp

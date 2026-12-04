@@ -169,7 +169,7 @@ class JmWorldSel { public: static u32 isWorldOpen(s32); };
 }  // namespace Tz
 
 extern "C" u32 func_002c6218(void);
-extern "C" void func_002c6280(u32, u32);
+extern "C" void worldmap__CameraManager__remove(u32, u32);
 // CloseUpCamera end() (worldmap), bound by asm label so the build does not also
 // assign that class's start() to this file (which defines Timer start()).
 extern "C" {

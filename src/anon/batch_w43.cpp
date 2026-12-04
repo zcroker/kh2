@@ -53,7 +53,7 @@ extern P8 D_01c6cb30[];
 void func_00105110(u32);
 void func_001ac970(void*, s32, s32, u32, s32, s32, s32, s32);
 extern void* D_00350b30[];
-void func_001ac078(void*, s32, s32, s32);
+void YS__WINDOW_BASE__set_tail(void*, s32, s32, s32);
 void YS__MESSAGEDRAW__set_page(void*, u32);
 extern f32 D_00349e10;
 void* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
@@ -91,17 +91,17 @@ extern u8* D_0035f5ac;
 u8* func_0029da68(s32);
 s32 Tz__UnitLoad__isLoad(s32);
 s32 func_00292af0(s32);
-void func_002bd998(void*, u32);
+void worldmap__Libretto__ctor(void*, u32);
 u8* FIELD__CreateThread(s32, s32, void*, s32);
-void func_002be3a8(void);
+void worldmap__Libretto__execThread(void);
 void task_end_002be3c8(void*) asm("_ZN8worldmap8Libretto14finalizeThreadEP4TASK");
-void func_002be428(void);
+void worldmap__Libretto__widgetTask(void);
 void func_00102c18(s32, s32, void*);
 s32 func_002c1b48(void*);
 struct B3 { u8 b[3]; };
 extern B3 D_00375518[];
 u32 func_001c2b58(s32);
-void func_002c1b60(void*, u32);
+void worldmap__Gumi__setState(void*, u32);
 void YS__STDOBJ___OVR_initialize(void*);
 extern V4 D_01e2bca0;
 extern V4 D_01e2bcb0;
@@ -197,13 +197,13 @@ Ent8* func_0028f690(s32 i);  // 0028f690: moved to src/anon/unit_0028f1e0.cpp
 
 void Tz__JmDic__ChkGraLoad(void);  // 0x0029dda8: definition moved into src/anon/unit_0029d008.cpp
 
-void func_002be340(u32 a);  // 0x002be340: definition moved into src/anon/unit_002be020.cpp
+void worldmap__Libretto__start(u32 a);  // 0x002be340: definition moved into src/anon/unit_002be020.cpp
 
 void worldmap__Gumi___OVR_initialize(u8* p);  // 0x002c1ae8: definition moved into src/anon/unit_002c10e0.cpp
 
 void func_002c20f8(V4* a);  // 0x002c20f8: definition moved into src/anon/unit_002c1e80.cpp
 
-void func_002c5850(u8* p, u32 a, u32 b, u32 c);  // 0x002c5850: definition moved into src/anon/unit_002c53c8.cpp
+void worldmap__Player__ctor(u8* p, u32 a, u32 b, u32 c);  // 0x002c5850: definition moved into src/anon/unit_002c53c8.cpp
 
 // 002e3260: moved to src/anon/unit_002e2f08.cpp
 

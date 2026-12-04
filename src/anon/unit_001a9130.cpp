@@ -195,8 +195,8 @@ void func_001a9350(u32* a0) {
 namespace n001a93b0 {
 void func_001a9350(void*) asm("func_001a9350");
 void YS__OBJDATA___set(void*) asm("YS__OBJDATA___set");
-void func_001a93b0(u32* p, u32 v) asm("func_001a93b0");
-void func_001a93b0(u32* p, u32 v) {
+void YS__OBJDATA__reset(u32* p, u32 v) asm("YS__OBJDATA__reset");
+void YS__OBJDATA__reset(u32* p, u32 v) {
     func_001a9350(p);
     *p = v;
     YS__OBJDATA___set(p);
@@ -401,9 +401,9 @@ u32 func_001a97b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 001a97e8 (from src/anon/tiny.cpp)
 namespace n001a97e8 {
-void func_001a97e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a97e8");
+void sys_table_set_ftst(u32 a0, u32 a1, u32 a2, u32 a3) asm("sys_table_set_ftst");
 extern u8 D_01c6cc50 asm("D_01c6cc50");
-void func_001a97e8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_ftst(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)&D_01c6cc50) = (u32)a0;
 }
 } // n001a97e8
@@ -429,7 +429,7 @@ u32 func_001a9808(u32 a0, s32 a1) {
     u32 a1v = D_01c6cc50[0];
     u32 a3v = 80;
     u32 a2v = *(u32*)(a1v + 4);
-    u32 v0 = func_002fd248(a0, a1v + 8, a2v, a3v, (u32)func_001a97f8);
+    u32 v0 = bsearch(a0, a1v + 8, a2v, a3v, (u32)func_001a97f8);
     return v0 + (s0 << 2) + 4;
 }
 } // n001a9808
@@ -786,7 +786,7 @@ extern s32 D_00350a18[4] asm("D_00350a18");
 s32 a0a8_001aa310(Win1aa0a8*, Ctx1aa0a8*, s32) asm("func_001aa310");
 s32 func_001aa8a8(Ctx1aa0a8*, s32, u32, u32, s32) asm("func_001aa8a8");
 s32 func_001aa8f0(Ctx1aa0a8*, s32, u32, u32, s32) asm("func_001aa8f0");
-u32 func_001aae80(Font1aa0a8*, s32) asm("func_001aae80");
+u32 YS__FONT__get_width(Font1aa0a8*, s32) asm("YS__FONT__get_width");
 f32 a0a8_00192fb8(Style1aa0a8*) asm("YS__MESSAGE__STYLE__get_h_scale");
 u32 __fixunssfsi(f32) asm("__fixunssfsi");
 s32 YS__MESSAGEDRAW__draw_letter(Win1a9c20* w_, Ctx1a9c20* c_, s32 x, u32 y, s32 ch) asm("YS__MESSAGEDRAW__draw_letter");
@@ -815,7 +815,7 @@ s32 YS__MESSAGEDRAW__draw_letter(Win1a9c20* w_, Ctx1a9c20* c_, s32 x, u32 y, s32
     if (font->IsRuby()) r = func_001aa8f0(c, x, y, color, ch);
     else r = func_001aa8a8(c, x, y, color, ch);
     if (r) c->lines++;
-    return x + (s32)(func_001aae80(c->font, ch) * a0a8_00192fb8(&c->style) + 0.5f) * 16;
+    return x + (s32)(YS__FONT__get_width(c->font, ch) * a0a8_00192fb8(&c->style) + 0.5f) * 16;
 }
 } // n001aa0a8
 
@@ -928,8 +928,8 @@ void YS__MESSAGEDRAW__check_open_window(u8* o) {
 // 001aa668 (from src/anon/tiny_wrappers_more.cpp)
 namespace n001aa668 {
 u32 YS__MESSAGEDRAW__set_page(u32, u32, u32, u32) asm("YS__MESSAGEDRAW__set_page");
-u32 func_001aa668(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001aa668");
-u32 func_001aa668(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__MESSAGEDRAW__set_window(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__MESSAGEDRAW__set_window");
+u32 YS__MESSAGEDRAW__set_window(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)(a0) + 24u) = (u32)(a1);
     return YS__MESSAGEDRAW__set_page(a0, ((u32)(*(u32*)((u32)(a0) + 12u))), a2, a3);
 }

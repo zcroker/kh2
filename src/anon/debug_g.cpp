@@ -17,7 +17,7 @@ extern Tbl* D_0035f6cc;
 extern "C" {
 s32 func_00240ba0(void);
 void Tz__CmSLBase__SetupWarningWin(s32);
-void func_002b5108(s32, s32);
+void Tz__CmSLBase__SetWarningMess(s32, s32);
 void Tz__SelHist__Create(s32, u32, s32);
 void func_00287d20(s32);
 void func_00234570(s32, s32);

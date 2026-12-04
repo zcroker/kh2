@@ -4,7 +4,7 @@ extern s32 D_01da8cd0[8];
 extern s32 D_00352c40, D_01d9e6c4;
 extern char D_01d9e5b0[], D_0036eef0[];
 u64 fptodp(f32);  // float_to_double
-s32 wsprintf_002fee78(char*, const char*, ...) asm("_Z16wtarget_002fee78jjjj");
+s32 wsprintf_002fee78(char*, const char*, ...) asm("_Z7sprintfjjjj");
 
 char* pppPrintPerformance(void);  // 0x001e6188: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -14,7 +14,7 @@ typedef union { u128 q; u64 d[2]; u32 w[4]; f32 f[4]; } Q128;
 Q128* func_0021c810(Q128* p, s32 a, s32 b);  // 0x0021c810: definition moved into src/anon/unit_0021aee8.cpp
 
 void func_002fdfc8(const char*, ...);  // device_vprintf_va
-void func_001e2ad8(const char*, const char*, s32, const char*);
+void ryj_assert_fail_msg(const char*, const char*, s32, const char*);
 extern char D_0036e978[], D_0036e998[], D_0036e9d0[];
 extern char D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ec80[], D_0036ec98[];
 typedef struct { u32 a; u32 b; } W325E8;

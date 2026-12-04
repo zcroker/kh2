@@ -108,6 +108,6 @@ void func_001e1df0(void* self);  // 0x001e1df0: definition moved into src/anon/u
 
 void func_001e21f0(void* self);  // 0x001e21f0: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_001e2c70(void* self, s32 v);  // 0x001e2c70: definition moved into src/anon/unit_001e0cb8.cpp
+void pppStopParticle(void* self, s32 v);  // 0x001e2c70: definition moved into src/anon/unit_001e0cb8.cpp
 
 void func_001e65c8(void* self);  // 0x001e65c8: definition moved into src/anon/unit_001e0cb8.cpp

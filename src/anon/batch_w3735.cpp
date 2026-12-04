@@ -6,9 +6,9 @@ struct C { u8 p[8]; u32 f; };
 struct Y { u8 p[0xc]; C* c; u8 q[0x160-0x10]; u32 fl; };
 struct Z { u8 p[0x588]; u32 f; };
 struct X { u8 p[0x10]; Z* a; u8 q[4]; u32 fl; u8 r[0x26-0x1c]; u8 o; u8 idx; };
-extern "C" s32 func_0019c090(void*);
+extern "C" s32 YS__OBJ__is_jump(void*);
 static inline bool chk2(Y* y) { bool r = false; if ((y->c->f & 2) || (y->fl & 0x40)) r = true; return r; }
-static inline bool chk(Y* y) { bool r = false; if (func_0019c090(y) || chk2(y)) r = true; return r; }
+static inline bool chk(Y* y) { bool r = false; if (YS__OBJ__is_jump(y) || chk2(y)) r = true; return r; }
 static inline bool nchk(Y* y) { return !chk(y); }
 extern "C" {
 void func_00281f70(u8*, s32, s32);

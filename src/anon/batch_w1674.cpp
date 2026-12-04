@@ -29,7 +29,7 @@ struct Msg186 { QV186 dir; u8 pad10[8]; u32 flags; u8 pad1c[0xa]; u8 action; u8 
 extern "C" {
 extern void* D_0034e948;
 QV186* YS__OBJ__get_pos(void*);
-s32 func_001d7b90(void*);
+s32 YS__STOP__is_damage_reaction(void*);
 void YS__TRPLAYER__ExecDamageReaction(Obj186*, Msg186*);
 u32 func_0018ca48(u8);
 s32 func_001c0cd8(Obj186*);

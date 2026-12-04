@@ -79,7 +79,7 @@ extern s32 D_01d9eaa4;
 s32 func_0021d048(u8*, W2418Pk*, s32);
 s32 func_0020a060(W2418Q*, W2418A1*);
 void func_0020aec0(void*, W2418A1*, W2418Q*);
-f32 func_0020aec8(void*, f32 (*)[4], W2418A1*, W2418Q*, W2418It*);
+f32 megabirth_filter_set_matrix(void*, f32 (*)[4], W2418A1*, W2418Q*, W2418It*);
 
 void pppRyjDrawMegaBirth(u8* a0, W2418A1* a1, W2418A2* a2);  // 0x0020aff8: definition moved into src/anon/unit_0020ad28.cpp
 }

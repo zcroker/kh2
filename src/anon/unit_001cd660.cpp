@@ -364,7 +364,7 @@ struct CDE58O {
 void YS__CHOOSE_ATTACK__check_enemy(CDE58O*) asm("YS__CHOOSE_ATTACK__check_enemy");
 void YS__CHOOSE_ATTACK__check_collision(CDE58O*, void*, s32) asm("YS__CHOOSE_ATTACK__check_collision");
 s32 YS__PARTYATTACK__is_active(CDE58Ent*, CDE58A*) asm("YS__PARTYATTACK__is_active");
-s32 func_0019c090(CDE58A*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(CDE58A*) asm("YS__OBJ__is_jump");
 QV YS__OBJ__calc_land_movement(CDE58A*, QV) asm("YS__OBJ__calc_land_movement");
 s32 YS__OBJ__is_fall(CDE58A*, QV*) asm("YS__OBJ__is_fall");
 u32 func_001d7f40(CDE58Tab*, s32) asm("func_001d7f40");
@@ -400,7 +400,7 @@ void YS__CHOOSE_ATTACK__get_attack(CDE58O* o) {
     QV v;
     v = ScaleQ(o->v30, o->f40->f5b0 + o->f40->f130->f2c);
     CDE58A* a = o->f40;
-    bool hit = func_0019c090(a) || cde58_chk(a);
+    bool hit = YS__OBJ__is_jump(a) || cde58_chk(a);
     bool ok = !hit;
     if (ok && o->f40->f810 == 0) {
         QV r = YS__OBJ__calc_land_movement(o->f40, v);
@@ -409,7 +409,7 @@ void YS__CHOOSE_ATTACK__get_attack(CDE58O* o) {
         }
     }
     if (!func_001ce0a8(o)) {
-        if (func_0019c090(o->f40)) cde58_set(o->bits, func_001d7f40(o->f44, 9));
+        if (YS__OBJ__is_jump(o->f40)) cde58_set(o->bits, func_001d7f40(o->f44, 9));
         else cde58_set(o->bits, func_001d7f40(o->f44, 5));
         func_001ce0a8(o);
     }
@@ -540,13 +540,13 @@ u32 func_001ce350(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0x1ce378
 namespace n001ce378 {
-void func_001980d0(u8*, u32, u32) asm("func_001980d0");
+void YS__STDOBJ__STDOBJ_base(u8*, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
 extern u8 D_00352140[] asm("D_00352140");
 extern u8 D_01d5b9e0[] asm("D_01d5b9e0");
 void YS__CROWDOBJ__inc_child(u32) asm("YS__CROWDOBJ__inc_child");
 void func_001ce378(u8* p, u32 a, u32 b) asm("func_001ce378");
 void func_001ce378(u8* p, u32 a, u32 b) {
-    func_001980d0(p, b, 4);
+    YS__STDOBJ__STDOBJ_base(p, b, 4);
     *(u32*)(p + 2548) = a;
     *(void**)p = D_00352140;
     YS__CROWDOBJ__inc_child(a);
@@ -557,13 +557,13 @@ void func_001ce378(u8* p, u32 a, u32 b) {
 
 // ---- 0x1ce3e8
 namespace n001ce3e8 {
-void func_001980d0(void*, u32, u32) asm("func_001980d0");
+void YS__STDOBJ__STDOBJ_base(void*, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
 void YS__CROWDOBJ__inc_child(void*) asm("YS__CROWDOBJ__inc_child");
 extern u8 D_00352140[] asm("D_00352140");
 extern u8 D_01d5b9e0[] asm("D_01d5b9e0");
 void YS__CROWD_EVENT__CROWD_EVENT(u8* p, void* a, u32 b) asm("YS__CROWD_EVENT__CROWD_EVENT");
 void YS__CROWD_EVENT__CROWD_EVENT(u8* p, void* a, u32 b) {
-    func_001980d0(p, b, 4);
+    YS__STDOBJ__STDOBJ_base(p, b, 4);
     *(void**)(p + 2548) = a;
     *(void**)p = D_00352140;
     YS__CROWDOBJ__inc_child(a);
@@ -618,7 +618,7 @@ Vec4* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void func_001c2858(It18*, Vec4*, u32, u32) asm("func_001c2858");
 s32 YS__MASSOBJ__APPEAR_ITER__exec(It18*, VB18*, s32) asm("YS__MASSOBJ__APPEAR_ITER__exec");
 Pt18* YS__SIZEBLOCK__alloc(u8*, s32, void*) asm("YS__SIZEBLOCK__alloc");
-void func_001dbc58(Pt18*, u8*, VB18*, u32) asm("func_001dbc58");
+void YS__CROWDEFFECT__CROWDEFFECT(Pt18*, u8*, VB18*, u32) asm("YS__CROWDEFFECT__CROWDEFFECT");
 void func_001ce618() asm("func_001ce618");
 void YS__CROWD_EVENT___OVR_appear(u8* p, u32 a1, u32 a2) asm("YS__CROWD_EVENT___OVR_appear");
 void YS__CROWD_EVENT___OVR_appear(u8* p, u32 a1, u32 a2) {
@@ -629,7 +629,7 @@ void YS__CROWD_EVENT___OVR_appear(u8* p, u32 a1, u32 a2) {
     u8* pool = *(u8**)(*(u8**)(p + 2548) + 2548);
     while (YS__MASSOBJ__APPEAR_ITER__exec(&it, &pos, 1)) {
         Pt18* o = YS__SIZEBLOCK__alloc(pool + 20, 96, __builtin_return_address(0));                      
-        func_001dbc58(o, pool, &pos, *(u32*)(p + 2552));
+        YS__CROWDEFFECT__CROWDEFFECT(o, pool, &pos, *(u32*)(p + 2552));
         o->rel = pos - *YS__OBJ__get_pos(p);                          
         o->rel.w = life;
         o->owner = p;

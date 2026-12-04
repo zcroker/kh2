@@ -134,7 +134,7 @@ namespace src6 {
 struct V3_w1772 { s32 a, b, c; V3_w1772() : a(0), b(0), c(0) {} };
 
 struct F4_w1772 { f32 x, y, z, w; F4_w1772() { x = w = z = y = 0.0f; } };
-void func_001980d0(u8*, u32, u32, u32) asm("func_001980d0");
+void YS__STDOBJ__STDOBJ_base(u8*, u32, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
 void _ZN2YS6TARGETC1Ev(u8*) asm("_ZN2YS6TARGETC1Ev");
 void YS__OBJ_ATTACK__OBJ_ATTACK(u8*, u8*) asm("YS__OBJ_ATTACK__OBJ_ATTACK");
 extern u8 D_0034ee08 asm("D_0034ee08");
@@ -146,7 +146,7 @@ void func_00185ed8(u8* p, u32 a1, u32 a2, u32 a3) asm("func_00185ed8");
 namespace src6 {
 void func_00185ed8(u8* p, u32 a1, u32 a2, u32 a3) asm("func_00185ed8");
 void func_00185ed8(u8* p, u32 a1, u32 a2, u32 a3) {
-    func_001980d0(p, a1, a2, a3);
+    YS__STDOBJ__STDOBJ_base(p, a1, a2, a3);
     *(u32*)p = (u32)&D_0034ee08;
     _ZN2YS6TARGETC1Ev(p + 2548);
     YS__OBJ_ATTACK__OBJ_ATTACK(p + 2568, p);
@@ -166,7 +166,7 @@ void func_00185ed8(u8* p, u32 a1, u32 a2, u32 a3) {
 namespace src6 {
 void YS__BTLOBJ__BTLOBJ(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__BTLOBJ__BTLOBJ");
 void YS__BTLOBJ__BTLOBJ(u8* p, u32 a1, u32 a2, u32 a3) {
-    func_001980d0(p, a1, a2, a3);
+    YS__STDOBJ__STDOBJ_base(p, a1, a2, a3);
     *(u32*)p = (u32)&D_0034ee08;
     _ZN2YS6TARGETC1Ev(p + 2548);
     YS__OBJ_ATTACK__OBJ_ATTACK(p + 2568, p);
@@ -282,7 +282,7 @@ s32 func_00186110(void*, u8* p) {
 namespace src10 {
 u32 _Z16wtarget_001887d8jjjj(u32, u32, u32, u32) asm("_Z16wtarget_001887d8jjjj");
 u32 _Z16wtarget_00196b58jjjj(u32, u32, u32, u32) asm("_Z16wtarget_00196b58jjjj");
-u32 _Z16wtarget_001d7a50jjjj(u32, u32, u32, u32) asm("_Z16wtarget_001d7a50jjjj");
+u32 _Z17YS__STOP__end_alljjjj(u32, u32, u32, u32) asm("_Z17YS__STOP__end_alljjjj");
 u32 _ZN2YS6BTLOBJ16_OVR_exec_damageEPNS_6DAMAGEE(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS6BTLOBJ16_OVR_exec_damageEPNS_6DAMAGEE");
 u32 func_00187868(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00187868");
 
@@ -327,7 +327,7 @@ struct Obj186 { u8 pad0[0xc]; Info186* info; u8 pad10[0x508]; u8 sub518[4]; };
 struct Msg186 { QV186 dir; u8 pad10[8]; u32 flags; u8 pad1c[0xa]; u8 action; u8 type; };
 extern void* D_0034e948 asm("D_0034e948");
 QV186* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-s32 func_001d7b90(void*) asm("func_001d7b90");
+s32 YS__STOP__is_damage_reaction(void*) asm("YS__STOP__is_damage_reaction");
 void YS__TRPLAYER__ExecDamageReaction(Obj186*, Msg186*) asm("YS__TRPLAYER__ExecDamageReaction");
 u32 _ZN2YS6DAMAGE15GetReactionTypeEi(u8) asm("_ZN2YS6DAMAGE15GetReactionTypeEi");
 s32 _ZN2YS3OBJ9is_attachEv(Obj186*) asm("_ZN2YS3OBJ9is_attachEv");
@@ -352,7 +352,7 @@ void func_00186160(Obj186* obj, Msg186* msg) asm("func_00186160");
 void func_00186160(Obj186* obj, Msg186* msg) {
     u32 fl = msg->flags & 1;
     if ((u8)fl) return;
-    if (!func_001d7b90(obj->sub518)) return;
+    if (!YS__STOP__is_damage_reaction(obj->sub518)) return;
     if (isType17(obj)) {
         YS__TRPLAYER__ExecDamageReaction(obj, msg);
         return;
@@ -419,7 +419,7 @@ u32 func_00186378(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace src13 {
 void func_001866f0(void*, s32, f32) asm("func_001866f0");
 void YS__BTLOBJ__exec_damage_small_tornado(void*, s32, f32) asm("YS__BTLOBJ__exec_damage_small_tornado");
-s32 func_0019c090(void*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(void*) asm("YS__OBJ__is_jump");
 void YS__ACTION_FLYBLOW__Break(void*) asm("YS__ACTION_FLYBLOW__Break");
 void func_00186548(void*, s32, f32) asm("func_00186548");
 
@@ -438,7 +438,7 @@ void YS__BTLOBJ__exec_damage_small(u8* p, s32 a, f32 x) {
         func_001866f0(p, a, x);
         return;
     }
-    s32 r = func_0019c090(p);  // obj_is_enabled
+    s32 r = YS__OBJ__is_jump(p);  // obj_is_enabled
     if (r) {
         YS__BTLOBJ__exec_damage_small_tornado(p, a, x);
         return;
@@ -1304,7 +1304,7 @@ struct Ev187 { s32 p0; u32 flags; };
 static inline void Scale187(QW187* r, QW187* a, f32 k) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(r), "r"(a), "f"(k) : "$8", "memory");
 }void YS__TRPLAYER__ExecReflect(Obj187*, Ev187*, s32, s32, f32) asm("YS__TRPLAYER__ExecReflect");
-s32 func_0019c090(Obj187*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(Obj187*) asm("YS__OBJ__is_jump");
 
 void f17f488_187(void*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void push_187(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");void YS__OBJ__get_dir(QW187*, Obj187*) asm("YS__OBJ__get_dir");
@@ -1322,7 +1322,7 @@ void YS__BTLOBJ__exec_reflect_default(Obj187* self, Ev187* ev, s32 a2, s32 mot, 
     if (ev->flags & 0x40) return;
     u32 d = self->kind->type ^ 0x17; if (d == 0) { YS__TRPLAYER__ExecReflect(self, ev, a2, mot, spd); return; }
     if (spd < 0.0f) spd = 50.0f;
-    if (func_0019c090(self)) {
+    if (YS__OBJ__is_jump(self)) {
         f17f488_187(self->mot, mot < 0 ? 43 : mot, 0.0f, 0.0f);
         push_187(self->mot, 4, 0.0f, 0.0f, 0);
         if (spd > 0.0f) {
@@ -1649,7 +1649,7 @@ namespace src10 {
 u32 func_00187868(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00187868");
 u32 func_00187868(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)(a0) + 2040u) = (u32)(((u32)(((u32)(*(u32*)((u32)(a0) + 2040u)))) | 0x4u));
-    return _Z16wtarget_001d7a50jjjj(((u32)(a0) + 1304u), a1, a2, a3);
+    return _Z17YS__STOP__end_alljjjj(((u32)(a0) + 1304u), a1, a2, a3);
 }
 }
 
@@ -1689,7 +1689,7 @@ void YS__BTLOBJ__reset_tornado(u32 a0, u32, u32, u32) {
 namespace src37 {
 s32 _ZN2YS4STOP7is_starEv(u8*) asm("_ZN2YS4STOP7is_starEv");
 s32 _ZN4AREA13IsMapJumpExecEv(void) asm("_ZN4AREA13IsMapJumpExecEv");
-s32 _Z16ctarget_001c8db8jjjj(u8*, u32) asm("_Z16ctarget_001c8db8jjjj");
+s32 _Z18YS__MUTEX__is_lockjjjj(u8*, u32) asm("_Z18YS__MUTEX__is_lockjjjj");
 extern u8 D_00351ec8[] asm("D_00351ec8");
 
 
@@ -1703,7 +1703,7 @@ s32 YS__BTLOBJ___OVR_is_star(u8* p) {
     s32 r = 0;
     if (Bit187920(*(u32*)(p + 264), 0x100) || Bit187920(*(u32*)(p + 352), 0x400000) || _ZN2YS4STOP7is_starEv(p + 1304) ||
         Bit187920(*(u32*)(p + 264), 0x10000000) || Bit187920(*(u32*)(p + 264), 0x80000) || Bit187920(*(u32*)(p + 2040), 0x10) ||
-        Bit187920(*(u32*)(p + 2040), 0x200) || _ZN4AREA13IsMapJumpExecEv() || _Z16ctarget_001c8db8jjjj(D_00351ec8, 0))
+        Bit187920(*(u32*)(p + 2040), 0x200) || _ZN4AREA13IsMapJumpExecEv() || _Z18YS__MUTEX__is_lockjjjj(D_00351ec8, 0))
         r = 1;
     return r;
 }

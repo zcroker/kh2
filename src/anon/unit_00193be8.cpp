@@ -293,15 +293,15 @@ void func_001942b8(u8* p) {
 
 // ---- 00194318 from src/anon/batch_w90.cpp
 namespace n00194318 {
-u8* func_001bfd60(void*, u32) asm("func_001bfd60");
+u8* YS__PARTS_COLOR__get_work(void*, u32) asm("YS__PARTS_COLOR__get_work");
 void YS__OBJ__exec_pirate(u8* self) asm("YS__OBJ__exec_pirate");
 void YS__OBJ__exec_pirate(u8* self)
 {
     s32 d = self[2268] == 1 ? -16 : 16;
     s32 v = self[2269] + d;
     self[2269] = v < 0 ? 0 : (v < 129 ? v : 128);
-    u8* a = func_001bfd60(self + 2272, 0xffc00);
-    u8* b = func_001bfd60(self + 2272, 0x3ff00000);
+    u8* a = YS__PARTS_COLOR__get_work(self + 2272, 0xffc00);
+    u8* b = YS__PARTS_COLOR__get_work(self + 2272, 0x3ff00000);
     *(u32*)(self + 1656) |= 0x10;
     u8 x = self[2269];
     if (x < 64) { a[7] = 0x80; b[7] = self[2269] * 2; }
@@ -351,12 +351,12 @@ void wtarget_00194468(Obj* p, u32, u32, u32) {
 
 // ---- 001945a0 from src/anon/batch_w1518.cpp
 namespace n001945a0 {
-u8* func_001bfd60(u8*, s32) asm("func_001bfd60");
+u8* YS__PARTS_COLOR__get_work(u8*, s32) asm("YS__PARTS_COLOR__get_work");
 void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 struct Col1945 { u8 r, g, b, a; };
 void YS__OBJ__set_parts_color(u8* a, f32 f, s32 b, u32 c) asm("YS__OBJ__set_parts_color");
 void YS__OBJ__set_parts_color(u8* a, f32 f, s32 b, u32 c) {
-    u8* r = func_001bfd60(a + 2272, b);
+    u8* r = YS__PARTS_COLOR__get_work(a + 2272, b);
     Col1945* q = (Col1945*)(r + 4);
     q->r = c; q->g = c >> 8; q->b = c >> 16; q->a = c >> 24;
     YS__FADE__start(r + 8, 0.0f, 1.0f, f);
@@ -366,11 +366,11 @@ void YS__OBJ__set_parts_color(u8* a, f32 f, s32 b, u32 c) {
 // ---- 00194610 from src/anon/tiny_auto80_queue.cpp
 namespace n00194610 {
 void YS__FADE__start(u32, f32, f32, f32) asm("_Z15YS__FADE__startjfff");
-u32 func_001bfd60(...) asm("func_001bfd60");
+u32 YS__PARTS_COLOR__get_work(...) asm("YS__PARTS_COLOR__get_work");
 void func_00194610(u32 a0, f32 a1) asm("_Z13func_00194610jf");
 void func_00194610(u32 a0, f32 a1) {
     f32 f20 = a1;
-    u32 v0 = ((u32(*)(u32, f32))func_001bfd60)((u32)((s32)a0 + (2272)), a1);
+    u32 v0 = ((u32(*)(u32, f32))YS__PARTS_COLOR__get_work)((u32)((s32)a0 + (2272)), a1);
     YS__FADE__start((u32)((s32)v0 + (8)), *(f32*)((u32)v0 + (s32)(8)), 0.0f, f20);
 }
 }  // namespace n00194610

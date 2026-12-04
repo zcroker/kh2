@@ -22,7 +22,7 @@ void func_00197fe0(void*, W1634CharaData*, s32, void*, f32);
 void* YS__PLAYER__Appear(W1634CharaData*, s32, void*, f32);
 void* YS__FRIEND__Appear(W1634CharaData*, void*, f32);
 void func_001aea00(void*, W1634CharaData*, void*, f32);
-void func_001b1d60(void*, W1634CharaData*, void*, f32);
+void YS__ZAKO__ZAKO(void*, W1634CharaData*, void*, f32);
 void YS__SAVEPOINT__SAVEPOINT(void*, W1634CharaData*, void*, f32);
 void YS__BTLNPC__BTLNPC(void*, W1634CharaData*, void*, f32);
 void YS__TREASURE_BOX__TREASURE_BOX(void*, W1634CharaData*, void*, f32);
@@ -34,8 +34,8 @@ void* Ti__MGObj__create(W1634CharaData*, void*, f32);
 void* worldmap__Obj__appear(W1634CharaData*, void*, f32);
 void YS__PRIZEBOX__PRIZEBOX(void*, W1634CharaData*, void*, s32, f32);
 void YS__SUMMON__SUMMON(void*, W1634CharaData*, void*, f32);
-void func_001c2338(void*, W1634CharaData*, void*, f32);
-void func_001c4120(void*, W1634CharaData*, void*, f32);
+void YS__SHOPPOINT__SHOPPOINT(void*, W1634CharaData*, void*, f32);
+void YS__LARGEZAKO__LARGEZAKO(void*, W1634CharaData*, void*, f32);
 void* YS__MASSOBJ__Create(W1634CharaData*, void*, f32);
 void func_001c2ce8(void*, W1634CharaData*, void*, f32);
 void YS__JIGSAWPIECE__JIGSAWPIECE(void*, W1634CharaData*, void*, f32);
@@ -61,7 +61,7 @@ static inline __attribute__((always_inline)) void* W1634Create(W1634CharaData* c
     case 3:
         return (void*)W1634New<func_001aea00, 0xb00>(cd, pos, rot);
     case 4:
-        return (void*)W1634New<func_001b1d60, 0xb00>(cd, pos, rot);
+        return (void*)W1634New<YS__ZAKO__ZAKO, 0xb00>(cd, pos, rot);
     case 7:
         return (void*)W1634New<YS__SAVEPOINT__SAVEPOINT, 0xa00>(cd, pos, rot);
     case 9:
@@ -85,9 +85,9 @@ static inline __attribute__((always_inline)) void* W1634Create(W1634CharaData* c
     case 19:
         return (void*)W1634New<YS__SUMMON__SUMMON, 0xd00>(cd, pos, rot);
     case 20:
-        return (void*)W1634New<func_001c2338, 0xa00>(cd, pos, rot);
+        return (void*)W1634New<YS__SHOPPOINT__SHOPPOINT, 0xa00>(cd, pos, rot);
     case 21:
-        return (void*)W1634New<func_001c4120, 0xb00>(cd, pos, rot);
+        return (void*)W1634New<YS__LARGEZAKO__LARGEZAKO, 0xb00>(cd, pos, rot);
     case 22:
         return (void*)YS__MASSOBJ__Create(cd, pos, rot);
     case 23:

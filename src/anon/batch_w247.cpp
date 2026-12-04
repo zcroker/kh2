@@ -5,10 +5,10 @@ extern "C" {
 union PtrF247 { u8* p; f32 f; };
 extern PtrF247 D_01d9e6e8;
 void pppGetRotMatrixXYZ(u8*, u8*);
-void func_0021ec80(u8*, u8*);
-void func_0021ebe8(u8*, u8*);
-void func_0021ed18(u8*, u8*);
-void func_0021edb0(u8*, u8*);
+void ppp_rot_matrix_yxz(u8*, u8*);
+void ppp_rot_matrix_yzx(u8*, u8*);
+void ppp_rot_matrix_zxy(u8*, u8*);
+void ppp_rot_matrix_zyx(u8*, u8*);
 // VU0 macro: scale row xyz by k.
 static inline void ScaleRow247(u8* row, f32 k)
 {

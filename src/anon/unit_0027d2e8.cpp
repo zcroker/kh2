@@ -499,8 +499,8 @@ void Tz__SimpleStat__Init(void) {
 namespace n0027dd18 {
 extern u8 D_00347e60[] asm("D_00347e60");
 void func_00239870(void*) asm("_ZN2YI8SEQUENCED1Ev");
-u8 func_0031a840(void*) asm("func_0031a840");
-void func_0031abd8(void*) asm("func_0031abd8");
+u8 dk__Obj2D__dtor_base(void*) asm("dk__Obj2D__dtor_base");
+void dk__Sprite__dtor(void*) asm("dk__Sprite__dtor");
 struct Poly {
     virtual void v0();
     virtual void v1();
@@ -511,11 +511,11 @@ struct X : Poly { u8 pad[432]; };
 struct Y : Poly { u8 pad[404]; };
 struct X0 {
     u8 pad[436];
-    ~X0() { *(void**)this = D_00347e60; func_00239870(pad + 24); func_0031a840(this); }
+    ~X0() { *(void**)this = D_00347e60; func_00239870(pad + 24); dk__Obj2D__dtor_base(this); }
 };
 struct Y0 {
     u8 pad[408];
-    ~Y0() { func_0031abd8(this); }
+    ~Y0() { dk__Sprite__dtor(this); }
 };
 struct Group {
     X0 m0;

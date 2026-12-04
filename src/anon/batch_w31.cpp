@@ -25,7 +25,7 @@ u64 pad_remap_port(void*);
 extern u8 D_01c5f480[];
 void func_001a7888(void*, u32, int, f32, f32);
 void* YS__BG__RandomPosAir(void*, u32, int, f32, f32, f32, f32);
-void func_001a7a48(void*, u32, int, f32, f32);
+void YS__BG__RANDOM_POS__RANDOM_POS(void*, u32, int, f32, f32);
 void func_001a7da8(void*, void*, f32, f32);
 
 void* func_0016a070(void*);
@@ -65,7 +65,7 @@ void func_002fdfc8(const char*, ...);  // device_vprintf_va
 extern u32 D_0033caf4;
 extern char D_01dad960[];
 extern char D_00371190[];
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 void strlen(char*);  // strlen
 }
 
@@ -94,9 +94,9 @@ extern void* D_003627c8[];
 void Ti__LFlag__set(void*, int, int);
 u8* func_002dc7c8(void*);
 extern void* D_00362eb8[];
-void func_002e70b0(void*);
+void Ti__Afp__dtor(void*);
 void func_00106420(void*);
-void func_002cea28(void*);
+void Ti__MiniGame__dtor_base(void*);
 void func_00106450(void*);
 void func_001d3698(void*, u32);
 extern u8 D_01e2bf80[];
@@ -157,7 +157,7 @@ bool ryj__EFFECT_DATA__no_search(u8** p, s32 key, u32* a, u32* b);  // 0x001dc01
 void func_001e2998(void);  // 0x001e2998: definition moved into src/anon/unit_001e0cb8.cpp
 
 // Print two messages and trap.
-void func_002233f0(u32 a, u32 b, u32 c);  // 0x002233f0: definition moved into src/anon/unit_00222aa8.cpp
+void ppp_assert_fail(u32 a, u32 b, u32 c);  // 0x002233f0: definition moved into src/anon/unit_00222aa8.cpp
 
 char* sa__EVENT__getLayoutFileName(u32 x);  // 0022c4b8: moved to src/sasa/event_layout.cpp (linked unit)
 
@@ -212,5 +212,5 @@ void func_003218c8(void** p);  // 0x003218c8: definition moved into src/anon/uni
 
 void func_00321910(void** p);  // 0x00321910: definition moved into src/anon/unit_00321728.cpp
 
-void func_00325ae8(void** p);  // 0x00325ae8: definition moved into src/anon/unit_00324808.cpp
+void menu__LayoutWidget__dtor_delete(void** p);  // 0x00325ae8: definition moved into src/anon/unit_00324808.cpp
 }

@@ -53,7 +53,7 @@ f32 func_001773b8(u8*, W1621Rec20*, W1621V4*);
 void YS__PARTY__reset_combo(u8*);
 f32 YS__MATH__JumpHeightToUpTime(f32);
 s32 func_00190140(W1621Rec20*);
-s32 func_0019c090(u8*);
+s32 YS__OBJ__is_jump(u8*);
 
 #define W1621CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((hi) < (x) ? (hi) : (x)))
 

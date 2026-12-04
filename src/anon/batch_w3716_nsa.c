@@ -37,4 +37,4 @@ static inline void scale1e7da8(V1e7da8* d, V1e7da8* v, f32 s)
 {
     asm volatile("qmtc2 %2, $vf9\n\tlqc2 $vf10, 0(%1)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(d), "r"(v), "r"(s) : "memory");
 }
-void func_001e7da8(Part1e7da8* p);  // 0x001e7da8: definition moved into src/anon/unit_001e0cb8.cpp
+void pppSetMatrix(Part1e7da8* p);  // 0x001e7da8: definition moved into src/anon/unit_001e0cb8.cpp

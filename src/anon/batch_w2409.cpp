@@ -20,5 +20,5 @@ struct Clut2e6210 { u8 b[276]; };
 static inline void ld1(void* co, void* pkt, s32 cbp, s32 h, void* data) { kn__VU1Draw__makeSendImagePacket(co, cbp, 64, 0, 0, 16, h, 0, data); func_00133c60(pkt, co, 0, 0, 0); }
 static inline void ld2(void* co, s32 cbp, s32 h, void* data) { kn__VU1Draw__makeSendImagePacket(co, cbp, 64, 0, 0, 16, h, 0, data); }
 static inline void ld3(void* pkt, void* co) { func_00133c60(pkt, co, 0, 0, 0); }
-void func_002e6210(Tex2e6210* t, void* pkt, s32 tbp);  // 0x002e6210: definition moved into src/anon/unit_002e5f70.cpp
+void Ti__Tim2__make_packet(Tex2e6210* t, void* pkt, s32 tbp);  // 0x002e6210: definition moved into src/anon/unit_002e5f70.cpp
 }

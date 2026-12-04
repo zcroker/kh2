@@ -58,7 +58,7 @@ extern Tbl1a8* D_01c6cb98;
 // 001a8258: moved to src/anon/unit_001a8098.cpp
 
 void YI__SEQUENCE__SetNumber(u8*, u32);
-void wtarget_001ac078(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_001ac078jjjj");
+void YS__WINDOW_BASE__set_tail(u32 a, u32 b, u32 c, u32 d) asm("_Z25YS__WINDOW_BASE__set_tailjjjj");
 // 001ac078: moved to src/anon/unit_001abb28.cpp
 
 struct St32 { u8 pad[13604]; u8 a; u8 b; };

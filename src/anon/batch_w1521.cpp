@@ -19,9 +19,9 @@ u32 func_001024a8(...);
 struct W1521Pos { s32 x, y; W1521Pos(s32 a, s32 b) : x(a), y(b) {} };
 struct W1521Col { u8 r, g, b, a; W1521Col(s32 a0, s32 a1, s32 a2, s32 a3) : r(a0), g(a1), b(a2), a(a3) {} };
 struct W1521Holder { s32 a, b; u8 sub[4]; };
-void func_002ee040(void*);
-void func_002ee0b0(void*, W1521Pos, W1521Col);
+void menu__Widget__updateAll(void*);
+void menu__Widget__drawAll(void*, W1521Pos, W1521Col);
 extern W1521Holder* D_003617fc;
-void func_002be428(void* a0);  // 0x002be428: definition moved into src/anon/unit_002be020.cpp
+void worldmap__Libretto__widgetTask(void* a0);  // 0x002be428: definition moved into src/anon/unit_002be020.cpp
 
 }

@@ -21,7 +21,7 @@ extern void* D_01c9408c;
 s32 YS__PRIZE__CanGet(void*, void*);
 u8* func_00321728(void*, s32, u32);
 void func_001d4f40(void*, u32, u32);
-void func_001d7b10(u32, u32);
+void YS__STOP__update_flags(u32, u32);
 void func_001c23a8(void*, u32, u32, u32, u32, u32, u32);
 extern u8 D_00352a78[];
 extern u64 D_01da8bb0[];
@@ -44,7 +44,7 @@ void func_00292608(void*) asm("_ZN2Tz8LoadData9FlushTaskEP4TASK");
 void func_00292620(void);
 u32* func_002a9d68(void);
 void func_002b7fbc(u32);
-void func_002bce40(void*);
+void SE_BANK__setFieldMode(void*);
 void SE_BANK__clearField(void*);
 void func_002b9b78(void);
 void func_002ba390(void);
@@ -59,7 +59,7 @@ void SE_BANK__weaponClear(void*);
 void SE_BANK__weaponDestroy(void*);
 extern u8 D_01e2a568[];
 extern u8 D_00374f70[];
-void func_002fee78(void*, void*, u32);
+void sprintf(void*, void*, u32);
 void strlen(void*);  // strlen
 extern u8 D_0034ee08[];
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
@@ -72,9 +72,9 @@ void func_002cfeb0(void*, u32, u32, u32);  // obj_init_field1416_bit800
 extern u8 D_00362858[];
 void Ti__LFlag__set(void*, u32, u32);
 extern u8 D_00362eb8[];
-void func_002e70b0(void*);
+void Ti__Afp__dtor(void*);
 void func_00106420(void*);
-u8 func_002cea28(void*);
+u8 Ti__MiniGame__dtor_base(void*);
 void func_00195858(void*, u32);
 extern void* D_00347f98[];
 extern void** D_00347f80;
@@ -87,7 +87,7 @@ void func_0023ee68(void*);
 extern "C" {
 void dk__COMMAND_DRAW__on(u32, u32, u32, u32) asm("_Z20dk__COMMAND_DRAW__onjjjj");
 void YS__OBJ__create_active_path(u32, u32, u32, u32) asm("_Z27YS__OBJ__create_active_pathjjjj");
-void wtarget_001d7a08(u32, u32, u32, u32) asm("_Z16wtarget_001d7a08jjjj");
+void YS__STOP__end(u32, u32, u32, u32) asm("_Z13YS__STOP__endjjjj");
 // YS::trap_camera_at(BD_VALUE*)
 void trap_camera_at(void**) asm("_ZN2YS14trap_camera_atEP8BD_VALUE");
 void func_00281008_impl(void*) asm("_Z19Tz__PartyInfo__dtorPv");
@@ -98,7 +98,7 @@ void dk__COMMAND_DRAW__on(u32, u32, u32, u32);  // 0x0013b4b0: definition moved 
 // 00185050: moved to src/anon/unit_00183088.cpp
 
 // Clears the first of four slots whose id matches.
-void wtarget_001d7a08(u32 a, u32 b, u32, u32);  // 0x001d7a08: definition moved into src/anon/unit_001d7458.cpp
+void YS__STOP__end(u32 a, u32 b, u32, u32);  // 0x001d7a08: definition moved into src/anon/unit_001d7458.cpp
 
 void trap_camera_at(void** v);  // 0x00174d98: definition moved into src/anon/unit_00171e58.cpp
 
@@ -197,12 +197,12 @@ f32 __make_fp(s32, u32, s32, u32);
 // Software double -> float (libgcc fp-bit __truncdfsf2).
 f32 __truncdfsf2(u64 a);  // 0x003144b0: definition moved into src/libgcc/_df_to_sf.c
 
-void func_0031ae18(void** p);  // 0x0031ae18: definition moved into src/anon/unit_003197d0.cpp
+void dk__Obj2D__dtor_delete(void** p);  // 0x0031ae18: definition moved into src/anon/unit_003197d0.cpp
 
 s32 func_0031eb68(u8* p);  // 0x0031eb68: definition moved into src/anon/unit_0031e268.cpp
 
 void func_00320bc0(u8* p);  // 0x00320bc0: definition moved into src/anon/unit_00320528.cpp
 
-void func_00322db8(u8* p);  // 0x00322db8: definition moved into src/anon/unit_00321728.cpp
+void Tz__Layout__dtor_delete(u8* p);  // 0x00322db8: definition moved into src/anon/unit_00321728.cpp
 
 }

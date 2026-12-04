@@ -58,25 +58,25 @@ void func_00102470(f32, u32) asm("func_00102470");
 MsgWidget* func_001050d8(s32) asm("func_001050d8");
 void worldmap__MessageWidget__MessageWidget(MsgWidget*, s32, u32) asm("worldmap__MessageWidget__MessageWidget");
 void func_002edfa8(void*, MsgWidget*) asm("func_002edfa8");
-void func_002edfd8(void*, MsgWidget*) asm("func_002edfd8");
+void menu__Widget__unlink(void*, MsgWidget*) asm("menu__Widget__unlink");
 s32 func_002befa8(MsgWidget*) asm("func_002befa8");
 void func_002be020(Libretto*, u32, u32) asm("func_002be020");
 void worldmap__Libretto__flush(Libretto*) asm("worldmap__Libretto__flush");
 void YS__OBJENTRY__ReadRequest(u32, s32, s32) asm("YS__OBJENTRY__ReadRequest");
 void func_002be960(Libretto*) asm("func_002be960");
-void func_002be9b0(void) asm("func_002be9b0");
+void worldmap__Obj__applyStateAll(void) asm("worldmap__Obj__applyStateAll");
 void func_002bc1e8(s32) asm("func_002bc1e8");
 void func_002c0130(f32, Vec4*, Vec4*) asm("func_002c0130");
 void func_002be520(Libretto*) asm("func_002be520");
-void func_002be568(Libretto*, u32) asm("func_002be568");
-void func_002be190(Libretto*, u32, u32*, s32) asm("func_002be190");
-void func_002be258(Libretto*, u32, u32*, s32) asm("func_002be258");
+void worldmap__Libretto__playVoice(Libretto*, u32) asm("worldmap__Libretto__playVoice");
+void worldmap__Libretto__startMotion(Libretto*, u32, u32*, s32) asm("worldmap__Libretto__startMotion");
+void worldmap__Libretto__pushMotion(Libretto*, u32, u32*, s32) asm("worldmap__Libretto__pushMotion");
 void worldmap__Libretto__leaveObj(Libretto*, u32) asm("worldmap__Libretto__leaveObj");
 void func_002c2168(Vec4*) asm("func_002c2168");
 void func_002c20f8(Vec4*) asm("func_002c20f8");
 void func_002be318(Libretto*, u32, Vec4*) asm("func_002be318");
 void func_002be2d8(Libretto*, u32, Vec4*) asm("func_002be2d8");
-void func_002be630(Libretto*) asm("func_002be630");
+void worldmap__Libretto__gotoHb(Libretto*) asm("worldmap__Libretto__gotoHb");
 void func_00199718(Area*, u32, u32) asm("func_00199718");
 void AREA__MapJump(Area*, u32, s32, s32, s32) asm("AREA__MapJump");
 void func_002be148(Libretto*) asm("func_002be148");
@@ -121,7 +121,7 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
         while (!func_002befa8(w)) {
             func_00102448(task, 0);
         }
-        func_002edfd8(self->widgets, w);
+        menu__Widget__unlink(self->widgets, w);
         if (w) {
             ((void (*)(MsgWidget*))w->vt[1])(w);
         }
@@ -147,7 +147,7 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
         break;
     }
     case 0x103:
-        func_002be190(self, cmd->args[0], &cmd->args[1], cmd->count - 1);
+        worldmap__Libretto__startMotion(self, cmd->args[0], &cmd->args[1], cmd->count - 1);
         break;
     case 0x104: {
         f32 t = cmd->f[6];
@@ -167,7 +167,7 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
     case 0x105:
         func_002be960(self);
         func_00102470(240.0f, task);
-        func_002be9b0();
+        worldmap__Obj__applyStateAll();
         func_002bc1e8(16008);
         func_00102470(90.0f, task);
         break;
@@ -178,7 +178,7 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
         self->flag = 1;
         break;
     case 0x108:
-        func_002be568(self, cmd->args[0]);
+        worldmap__Libretto__playVoice(self, cmd->args[0]);
         break;
     case 0x109: {
         u32 id;
@@ -224,16 +224,16 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
         break;
     }
     case 0x110:
-        func_002be630(self);
+        worldmap__Libretto__gotoHb(self);
         break;
     case 0x111:
-        func_002be258(self, cmd->args[0], &cmd->args[1], cmd->count - 1);
+        worldmap__Libretto__pushMotion(self, cmd->args[0], &cmd->args[1], cmd->count - 1);
         break;
     case 0x112:
         func_002be148(self);
         break;
     case 0x113:
-        func_002be9b0();
+        worldmap__Obj__applyStateAll();
         break;
     }
     return 1;

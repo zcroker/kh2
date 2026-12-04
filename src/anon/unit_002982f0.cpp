@@ -66,8 +66,8 @@ void func_002fde18(void*, s32, s32) asm("func_002fde18");
 void* func_00192048(s32) asm("func_00192048");
 void Tz__MenuUtil__MakeQuestionStr(s32, void*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 s32 func_002983d8(s32) asm("func_002983d8");
-s32 func_002aa668(s32, s32) asm("func_002aa668");
-s32 func_002aa788(s32, s32) asm("func_002aa788");
+s32 Tz__JmNewInfo__isAlbumNew(s32, s32) asm("Tz__JmNewInfo__isAlbumNew");
+s32 Tz__JmNewInfo__isAlbumHist(s32, s32) asm("Tz__JmNewInfo__isAlbumHist");
 struct Name { u8 b[64]; };
 struct Seq { u8 pad[0x110a0]; Name names[10]; };
 struct Album { u8 pad[8]; u16 msg; u8 pad2[2]; };
@@ -133,8 +133,8 @@ void Tz__JmAlbum__Setup(void) {
             Obj* it = sel_item(D_0035f200, i);
             it->x198 = &seq->names[i];
             Fade* cc = (Fade*)((u8*)seq + 0xa998) + i;
-            if (en && func_002aa668(*jm_info(), id))
-                spr_num(cc, func_002aa788(*jm_info(), id) ? D_003747c0 : D_bc);
+            if (en && Tz__JmNewInfo__isAlbumNew(*jm_info(), id))
+                spr_num(cc, Tz__JmNewInfo__isAlbumHist(*jm_info(), id) ? D_003747c0 : D_bc);
         }
     }
     Tz__Select__SetSelectMax(D_0035f200, pg);
@@ -803,7 +803,7 @@ s32 func_00294348(s32) asm("func_00294348");
 s32 func_002983d8(s32) asm("func_002983d8");
 s32 func_002a9d68() asm("func_002a9d68");
 u32 Tz__JmNewInfo__GetAlbumWorldIdx(s32, s32) asm("Tz__JmNewInfo__GetAlbumWorldIdx");
-void func_002aa8e0(s32, s32) asm("func_002aa8e0");
+void Tz__JmNewInfo__SetAlbumFlg(s32, s32) asm("Tz__JmNewInfo__SetAlbumFlg");
 /*TARGET 00299290*/
 void Tz__JmAlbum__UpdateNewMark(void) asm("Tz__JmAlbum__UpdateNewMark");
 void Tz__JmAlbum__UpdateNewMark(void) {
@@ -824,7 +824,7 @@ void Tz__JmAlbum__UpdateNewMark(void) {
     s32 q = s2 + c * 4;
     q += (bit >> 5) * 4;
     if (*(u32*)(q + 0x44) & (1 << (bit & 0x1f))) return;
-    func_002aa8e0(*func_00276568(), id);
+    Tz__JmNewInfo__SetAlbumFlg(*func_00276568(), id);
     if (mode != 4) return;
     s32 p = 0x198;
     p = func_002891e8(D_0035f200) * p;

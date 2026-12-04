@@ -103,7 +103,7 @@ namespace w100_a9 {
 extern "C" {
 u32 func_00177860(u8*);
 s32 YS__ABILITY__get_level(u32, s32);
-s32 func_0019c090(u8*);  // obj_is_enabled
+s32 YS__OBJ__is_jump(u8*);  // obj_is_enabled
 s32 YS__OBJ__can_control(u8*);  // vtable_call_slot64_flags
 void func_0016aef0(u8*, u8*);
 void YS__MOTION__start_2(u8*, s32, f32, f32);
@@ -118,16 +118,16 @@ static inline bool IsLocked(u8* o) {
 }
 static inline bool IsBusy(u8* o) {
     bool r = false;
-    if (func_0019c090(o) || IsLocked(o)) r = true;
+    if (YS__OBJ__is_jump(o) || IsLocked(o)) r = true;
     return r;
 }
 static inline bool IsBusy2(u8* o) {
-    if (func_0019c090(o)) return true;
+    if (YS__OBJ__is_jump(o)) return true;
     return IsLocked(o);
 }
 static inline bool IsBusy3(u8* o) {
     bool r = false;
-    if (func_0019c090(o)) r = true;
+    if (YS__OBJ__is_jump(o)) r = true;
     else if (IsLocked(o)) r = true;
     return r;
 }
@@ -146,7 +146,7 @@ extern "C" {
 extern char D_0036c5b0[];
 extern s32 D_0034ec60;
 u32 func_0016a080(u8*);
-s32 func_002fee78(char*, const char*, ...);
+s32 sprintf(char*, const char*, ...);
 void YS__MOTION___capture(u8*, u32, char*, u32, u32, u32, f32);
 
 // 001801b0: moved to src/yasui/libys/motion.cpp
@@ -337,7 +337,7 @@ namespace w100_a21b {
 extern "C" {
 extern char D_00370c20[];
 s32 func_002fdfc8(const char*, ...);  // device_vprintf_va
-void func_002234c0(const char* name, f32* m);  // 0x002234c0: definition moved into src/anon/unit_00222aa8.cpp
+void ppp_print_matrix(const char* name, f32* m);  // 0x002234c0: definition moved into src/anon/unit_00222aa8.cpp
 }
 
 }
@@ -349,7 +349,7 @@ union Cam22 { u8* p; f32 f; };
 extern Cam22 D_01d9e6e8;
 extern u8 D_00354bd0[];
 extern f32 D_00354bc0[3];
-void func_0021ec80(void*, void*);
+void ppp_rot_matrix_yxz(void*, void*);
 void sceVu0InversMatrix(M22*, M22*);  // convert_vectors_to_scalar
 void sceVu0MulMatrix(void*, void*, void*);
 }

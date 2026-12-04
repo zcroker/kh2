@@ -140,7 +140,7 @@ static void trap_2f0910(BD_VALUE* bd) {
 
 }  // namespace kn
 
-extern "C" void func_002f0948(BD_VALUE* bd) {
+extern "C" void kn__trap_obj_set_stop_timer(BD_VALUE* bd) {
     u8* o = OBJ(bd);
     YS__OBJ__stop(o, bd[1].i, bd[2].f);
 }
@@ -164,7 +164,7 @@ static void trap_2f0a10(BD_VALUE* bd) {
 
 }  // namespace kn
 
-extern "C" void func_002f0a38(BD_VALUE* bd) {
+extern "C" void kn__trap_sysobj_motion_cont_push(BD_VALUE* bd) {
     YS__MOTION__cont_push((u8*)bd[0].p + 320, bd[1].i, 0, bd[2].f, 0.0f);
 }
 
@@ -190,14 +190,14 @@ static void trap_2f0ad0(BD_VALUE* bd) {
 
 extern "C" {
 
-void func_002f0af0(BD_VALUE* bd) {
+void kn__trap_friend_follow_player(BD_VALUE* bd) {
     u8* o = OBJ(bd);
     kn__Friend__followPlayer(o);
     *(kn::FVector*)(o + 16) = *kn__Friend__getMovement(o);
     *(kn::FVector*)(o + 32) = *kn__Friend__getInertia(o);
 }
 
-void func_002f0b60(BD_VALUE* bd) {
+void kn__trap_friend_follow_enemy(BD_VALUE* bd) {
     u8* o = OBJ(bd);
     Friend_followEnemy(o);
     *(kn::FVector*)(o + 16) = *kn__Friend__getMovement(o);
@@ -346,7 +346,7 @@ static void trap_2f10b0(BD_VALUE* bd) {
 
 }  // namespace kn
 
-extern "C" void func_002f10c0(BD_VALUE* bd) {
+extern "C" void kn__trap_chickenlittle_get_nearest_target(BD_VALUE* bd) {
     void* p = Friend_getPersonality(OBJ(bd));
     s32 i = bd[1].i;
     kn__ChickenLittle__get_nearest_target(p, i, bd[2].f, bd[3].f);
@@ -404,17 +404,17 @@ kn::TRAP D_00363a40[60] = {
     { kn::trap_2f0890, 0x40000001 },
     { kn::trap_genie_change_form, 2 },
     { kn::trap_2f0910, 0x40000001 },
-    { func_002f0948, 3 },
+    { kn__trap_obj_set_stop_timer, 3 },
     { kn::trap_stitch_effect_start, 0x40000008 },
     { kn::trap_stitch_shot_effect, 2 },
     { kn::trap_2f0a10, 3 },
-    { func_002f0a38, 3 },
+    { kn__trap_sysobj_motion_cont_push, 3 },
     { kn::trap_stitch_effect_kill, 2 },
     { kn::trap_2f0aa0, 0x40000001 },
     { kn::trap_2f0ab8, 0x40000001 },
     { kn::trap_2f0ad0, 0x40000001 },
-    { func_002f0af0, 1 },
-    { func_002f0b60, 1 },
+    { kn__trap_friend_follow_player, 1 },
+    { kn__trap_friend_follow_enemy, 1 },
     { kn::trap_2f0bd0, 0x40000001 },
     { kn::trap_2f0bf8, 0x40000002 },
     { kn::tarp_friend_is_equiped_ability, 0x40000002 },
@@ -444,7 +444,7 @@ kn::TRAP D_00363a40[60] = {
     { kn::trap_2f1070, 1 },
     { kn::trap_2f1090, 1 },
     { kn::trap_2f10b0, 0x40000001 },
-    { func_002f10c0, 4 },
+    { kn__trap_chickenlittle_get_nearest_target, 4 },
     { kn::trap_2f1100, 0x40000001 },
     { kn::trap_btlobj_is_reflect_motion, 2 },
     { kn::trap_2f1168, 0x40000002 },

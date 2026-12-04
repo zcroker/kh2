@@ -162,10 +162,10 @@ extern u8* D_003617f0;
 extern u8 D_003617f8;
 void YS__FILE__ReadBack_2(u8*, u8*, u32, s32, void*, s32);
 void func_002bd838(void);
-void func_002c6280(u8*, s32, u32);
+void worldmap__CameraManager__remove(u8*, s32, u32);
 void func_002ef8d0(u8*, u32);
 extern u32 D_0032b96c;
-f32* func_002cba88(f32*, u8*, f32, f32);
+f32* Ti__Path__get_dir(f32*, u8*, f32, f32);
 s32 func_001c0cd8(u8*);
 void func_001dc818(u32);
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
@@ -238,10 +238,10 @@ union FU { u32 u; f32 f; };
 f32 func_00209fb8(void);  // 0x00209fb8: definition moved into src/anon/unit_00209d68.cpp
 
 // Rotation about Z from a 16-bit angle (4096-entry sine table).
-void func_0021ead0(f32* m, u32 ang);  // 0x0021ead0: definition moved into src/anon/unit_0021e988.cpp
+void ppp_rot_matrix_z(f32* m, u32 ang);  // 0x0021ead0: definition moved into src/anon/unit_0021e988.cpp
 
 // Debug print of a vec4 (floats promoted through the soft-double helper).
-void func_00223608(u32 x, f32* v);  // 0x00223608: definition moved into src/anon/unit_00222aa8.cpp
+void ppp_print_vector(u32 x, f32* v);  // 0x00223608: definition moved into src/anon/unit_00222aa8.cpp
 
 void sa__EVENT__chara_read_set(u32 a, u32 b, u32 c);  // 0x0022f5a0: definition moved into src/anon/unit_0022d358.cpp
 
@@ -258,7 +258,7 @@ void func_002a76d8(void);  // 0x002a76d8: definition moved into src/anon/unit_00
 
 void func_002bd870(void);  // 0x002bd870: definition moved into src/anon/unit_002bc978.cpp
 
-void func_002c6228(u8* o, s32 i, u32 v);  // 0x002c6228: definition moved into src/worldmap/cameramanager.cpp
+void worldmap__CameraManager__append(u8* o, s32 i, u32 v);  // 0x002c6228: definition moved into src/worldmap/cameramanager.cpp
 
 f32* Ti__Path__get_next_movement(f32* out, u8* p);  // 0x002cbca0: definition moved into src/taito/path.cpp
 
@@ -266,7 +266,7 @@ void Ti__MGHachimitsuPo__set_run_effect(u8* o, s32 id);  // 0x002dc1b8: definiti
 
 void func_002dea00(u8* o, f32 a, f32 b);  // 0x002dea00: definition moved into src/anon/unit_002de3c8.cpp
 
-void func_002e7108(List64* l, f32 x);  // 0x002e7108: definition moved into src/anon/unit_002e5f70.cpp
+void Ti__Afp__calc_all_matrix(List64* l, f32 x);  // 0x002e7108: definition moved into src/anon/unit_002e5f70.cpp
 
 // Next 64-byte slot after p (or the first) whose index is not in the in-use list.
 // 002e97b8: moved to src/sugi/flare.cpp

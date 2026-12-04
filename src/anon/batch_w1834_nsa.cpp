@@ -35,7 +35,7 @@ static inline W1834Vec w1834_lerp(const W1834Vec& a, const W1834Vec& b, f32 t) {
     return r;
 }
 
-W1834Vec func_002d2740(void* self, W1834VObj* o, f32 t0, f32 t1);  // 0x002d2740: definition moved into src/anon/unit_002d2498.cpp
+W1834Vec Ti__MGOarashi__obj_calc_inertia(void* self, W1834VObj* o, f32 t0, f32 t1);  // 0x002d2740: definition moved into src/anon/unit_002d2498.cpp
 
 struct W1834E12 { s32 a, b, c; };
 struct W1834H4 { s16 a, b, c, d; };

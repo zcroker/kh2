@@ -1047,14 +1047,14 @@ struct W1789Tbl { u32 a; s8 n; u8 pad[3]; W1789Ent e[1]; };
 struct W1789Rec { u32 a; u16 id; };
 extern W1789Tbl* D_0035f12c asm("D_0035f12c");
 W1789Rec* func_00273140() asm("func_00273140");
-void func_001a6510(s32) asm("func_001a6510");
+void YS__MAGIC__MpDriveEnable(s32) asm("YS__MAGIC__MpDriveEnable");
 void func_001a6548(s32) asm("func_001a6548");
 s32 func_001a6598(s32) asm("func_001a6598");
 /*TARGET 00273760*/
 void func_00273760(s32 idx, u8 on) asm("func_00273760");
 void func_00273760(s32 idx, u8 on) {
     s32 id = func_00273140()->id;
-    if (on) func_001a6510(id);
+    if (on) YS__MAGIC__MpDriveEnable(id);
     else func_001a6548(id);
     u8 v = func_001a6598(id) != 0;
     id = D_0035f12c->e[idx].id;

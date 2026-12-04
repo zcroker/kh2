@@ -86,13 +86,13 @@ s32 W1652_IsAttach(W1652Obj*) asm("_ZN2YS3OBJ9is_attachEv");
 W1652Vec YS__OBJ__calc_motion_movement(W1652Obj*) asm("YS__OBJ__calc_motion_movement");
 W1652Vec YS__BTLOBJ__exec_hitback(W1652Obj*) asm("YS__BTLOBJ__exec_hitback");
 s32 YS__OBJ__is_hit_bg(W1652Obj*) asm("YS__OBJ__is_hit_bg");
-s32 func_0019c090(W1652Obj*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(W1652Obj*) asm("YS__OBJ__is_jump");
 W1652Vec YS__OBJ__get_belt_conveyor_movement(W1652Obj*) asm("YS__OBJ__get_belt_conveyor_movement");
 W1652Vec func_001d3ac0(W1652Obj*) asm("func_001d3ac0");
 W1652Vec YS__OBJOCC__RIDE__get_movement(s32*, W1652Obj*) asm("YS__OBJOCC__RIDE__get_movement");
 void YS__OBJ__move_at_bg(W1652Obj*, const W1652Vec&, const W1652Vec&, W1652Vec&) asm("YS__OBJ__move_at_bg");
 static inline bool W1652_CtlBusy(W1652Obj* self) { return (self->ctl->flags & 2) || (self->flags160 & 0x40); }
-static inline bool W1652_CanPush(W1652Obj* self) { bool skip = false; if (func_0019c090(self) || W1652_CtlBusy(self)) skip = true; return !skip; }
+static inline bool W1652_CanPush(W1652Obj* self) { bool skip = false; if (YS__OBJ__is_jump(self) || W1652_CtlBusy(self)) skip = true; return !skip; }
 
 void YS__OBJ__move(W1652Obj* self)
 {
@@ -218,7 +218,7 @@ u32 kn__Vif1PacketBuffer__addRefPacket_2(u32, u32, u32, u32, u32) asm("_Z36kn__V
 u32 wtarget_00180828(u32, u32, u32, u32) asm("_Z16wtarget_00180828jjjj");
 u32 wtarget_001d9980(u32, u32, u32, u32) asm("_Z16wtarget_001d9980jjjj");
 void wtarget_002cb188(u32, u32, u32, u32) asm("_Z16wtarget_002cb188jjjj");
-void wtarget_002e1878(u32, u32, u32, u32) asm("_Z16wtarget_002e1878jjjj");
+void Ti__MG_ALEscape__exec(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 typedef s32 (*VFnI)(void*);
 typedef void (*VFn)(void*);
 typedef void (*VFn1)(void*, u32);
@@ -323,7 +323,7 @@ typedef void (*VFn)(void*);
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 s32 func_0019bb18(u8*) asm("func_0019bb18");  // obj_is_blocked
 s32 dk__Aabbox__intersectInBox(u8*, u8*) asm("dk__Aabbox__intersectInBox");
-s32 func_002cf1f8(u8*, u8*) asm("func_002cf1f8");
+s32 Ti__MiniGame__check_obj_collision_ok(u8*, u8*) asm("Ti__MiniGame__check_obj_collision_ok");
 void YS__OBJCLSN__check(u32, u32, u32) asm("YS__OBJCLSN__check");
 
 void func_00183848(u8* a, u32 b) {
@@ -336,7 +336,7 @@ void func_00183848(u8* a, u32 b) {
         if (*(u32*)(a + 2224) && *(u32*)(o + 2224)) {
             if (!dk__Aabbox__intersectInBox(a + 1856, o + 1856)) continue;
         }
-        if (!func_002cf1f8(a, o)) continue;
+        if (!Ti__MiniGame__check_obj_collision_ok(a, o)) continue;
         YS__OBJCLSN__check(*(u32*)(a + 2088), *(u32*)(o + 2088), b);
     }
 }
@@ -459,9 +459,9 @@ void func_002cf170(W1675Obj*, const W1675Vec&, const W1675Vec&) asm("func_002cf1
 s32 YS__OBJ__is_hit_bg(W1675Obj*) asm("YS__OBJ__is_hit_bg");
 void W1675_PrepareBg(W1675Obj*) asm("_ZN2YS3OBJ20prepare_bg_collisionEv");
 s32 W1675_IsAttach(W1675Obj*) asm("_ZN2YS3OBJ9is_attachEv");
-s32 func_0019c090(W1675Obj*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(W1675Obj*) asm("YS__OBJ__is_jump");
 void dk__Octree__collisionToMap(W1675Vec*) asm("dk__Octree__collisionToMap");
-s32 func_0019c0f8(W1675Obj*) asm("func_0019c0f8");
+s32 YS__OBJ__can_land(W1675Obj*) asm("YS__OBJ__can_land");
 void func_00184308(W1675Obj*) asm("func_00184308");
 void dk__Octree__getOnPolygonInfo(W1675Vec*, W1675Ground*) asm("dk__Octree__getOnPolygonInfo");
 void dk__Octree__getOnPolygonInfo_2(W1675Vec*, W1675Ground*) asm("dk__Octree__getOnPolygonInfo_2");
@@ -475,7 +475,7 @@ s32 YS__OBJ__is_straddle(W1675Obj*) asm("YS__OBJ__is_straddle");
 s32 YS__OBJ__is_fall(W1675Obj*, const W1675Vec&) asm("YS__OBJ__is_fall");
 static inline __attribute__((always_inline)) void W1675_CopyTag(W1675Tag* d, W1675Tag* s) { __builtin_memcpy(d, s, 4); }
 static inline bool W1675_CtlBusy(W1675Obj* self) { return (self->ctl->flags & 2) || (self->flags160 & 0x40); }
-static inline bool W1675_Blocked(W1675Obj* self) { bool skip = false; if (func_0019c090(self) || W1675_CtlBusy(self)) skip = true; return skip; }
+static inline bool W1675_Blocked(W1675Obj* self) { bool skip = false; if (YS__OBJ__is_jump(self) || W1675_CtlBusy(self)) skip = true; return skip; }
 static inline bool W1675_CtlHold(W1675Obj* self) { return self->ctl->hold; }
 static inline u32 W1675_F20(W1675Obj* self) { return self->flags160 & 0x20; }
 static inline u32 W1675_F1000000(W1675Obj* self) { return self->flags160 & 0x1000000; }
@@ -527,7 +527,7 @@ void YS__OBJ__move_at_bg(W1675Obj* self, W1675Vec acc, W1675Vec a, W1675Vec b)
         self->pos = self->hitPos;
         self->pos.w = 1.0f;
         if (W1675_CtlHold(self) || W1675_Frozen(self) || W1675_CtlBusy(self)) {
-            if (0.0f <= mv.y && func_0019c0f8(self) && !(self->flags600 & (1ULL << 32))) func_00184308(self);
+            if (0.0f <= mv.y && YS__OBJ__can_land(self) && !(self->flags600 & (1ULL << 32))) func_00184308(self);
         } else if ((self->flags600 & (1ULL << 32)) && !(self->flags160 & 0x800000)) {
             self->dir = acc;
             len = self->dir.normalize() / D_00349e10;
@@ -1288,7 +1288,7 @@ struct U24_W80Vec {
 struct U24_W80Param { u32 a, b, c, d, e; };
 struct U24_W80Eff { u8 pad[64]; U24_W80Vec pos; u8 pad2[100 - 80]; U24_W80Param prm; };
 struct U24_W80Own { u8 pad[2548]; u8* heap; };
-void func_002cb708(void*) asm("func_002cb708");
+void Ti__Path__dtor_delete(void*) asm("Ti__Path__dtor_delete");
 void func_00105110(void*) asm("func_00105110");
 void* YS__UNIT_GROUP__get_path(void*, u32) asm("YS__UNIT_GROUP__get_path");
 void* YS__UNIT__GetPath(u32) asm("YS__UNIT__GetPath");
@@ -1305,7 +1305,7 @@ s32 YS__OBJ__set_path(U1_Eff* o, u32 id, void* t) {
     if (!t) t = o->tgt;
     s = o->eff;
     if (s) {
-        func_002cb708(s);
+        Ti__Path__dtor_delete(s);
         func_00105110(s);
         o->eff = 0;
     }
@@ -1320,7 +1320,7 @@ s32 YS__OBJ__set_path(U1_Eff* o, u32 id, void* t) {
 
 // 00184f90 (src/anon/batch_w91.cpp)
 namespace o24 {
-void func_002cb708(u8*) asm("func_002cb708");
+void Ti__Path__dtor_delete(u8*) asm("Ti__Path__dtor_delete");
 void func_00105110(u8*) asm("func_00105110");
 u8* YS__UNIT_GROUP__get_path_by_id(u8*, u32) asm("YS__UNIT_GROUP__get_path_by_id");
 u8* YS__UNIT__GetPathByID(u32) asm("YS__UNIT__GetPathByID");
@@ -1331,7 +1331,7 @@ u32 YS__OBJ__set_path_by_id(u8* p, u32 a1, u32, u32) asm("_Z23YS__OBJ__set_path_
 u32 YS__OBJ__set_path_by_id(u8* p, u32 a1, u32, u32) {
     u8* h = *(u8**)(p + 1288);
     if (h) {
-        func_002cb708(h);
+        Ti__Path__dtor_delete(h);
         func_00105110(h);
         *(u8**)(p + 1288) = 0;
     }
@@ -1356,7 +1356,7 @@ void Ti__Path__reset_active_path(u32, void*, u32) asm("Ti__Path__reset_active_pa
 void func_00292608(void*) asm("_ZN2Tz8LoadData9FlushTaskEP4TASK");
 void dk__COMMAND_DRAW__on(u32, u32, u32, u32) asm("_Z20dk__COMMAND_DRAW__onjjjj");
 void YS__OBJ__create_active_path(u32, u32, u32, u32) asm("_Z27YS__OBJ__create_active_pathjjjj");
-void wtarget_001d7a08(u32, u32, u32, u32) asm("_Z16wtarget_001d7a08jjjj");
+void YS__STOP__end(u32, u32, u32, u32) asm("_Z13YS__STOP__endjjjj");
 void trap_camera_at(void**) asm("_ZN2YS14trap_camera_atEP8BD_VALUE");
 void func_00281008_impl(void*) asm("_Z19Tz__PartyInfo__dtorPv");
 void dk__COMMAND_DRAW__on(u32, u32, u32, u32) asm("dk__COMMAND_DRAW__on");
@@ -1551,8 +1551,8 @@ struct Menu158;
 typedef void (*Menu158Fn)(Menu158*);
 struct Menu158 { Menu158Fn* vt; u8 pad[40]; u32 f44; u32 f48; u32 f52; };
 extern u8 D_0034ed18[] asm("D_0034ed18");
-void func_001980d0(u8*, u32, s32, Vq*, f32) asm("func_001980d0");
-void func_001a93b0(u8*, u32) asm("func_001a93b0");
+void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, Vq*, f32) asm("YS__STDOBJ__STDOBJ_base");
+void YS__OBJDATA__reset(u8*, u32) asm("YS__OBJDATA__reset");
 u32 YS__WEAPON_MSET__GetFilename(u32, u32, s32) asm("YS__WEAPON_MSET__GetFilename");
 u32 func_001708f8(u32, s32) asm("func_001708f8");
 void func_0017ebe8(u8*, u32) asm("func_0017ebe8");
@@ -1563,7 +1563,7 @@ void YS__OBJ__attach(u8*, u8*, u32, s32) asm("YS__OBJ__attach");
 void func_00185330(u8* p, u32 a1, u8* owner, u32 a3, u32 a4, u32 a5) {
     Vq z;
     z.w = z.z = z.y = z.x = 0.0f;
-    func_001980d0(p, a1, 12, &z, 3.1415927f);
+    YS__STDOBJ__STDOBJ_base(p, a1, 12, &z, 3.1415927f);
     *(u32*)p = (u32)D_0034ed18;
     *(u32*)(p + 1416) |= 0x40;
     *(u32*)(p + 264) |= 2;
@@ -1572,7 +1572,7 @@ void func_00185330(u8* p, u32 a1, u8* owner, u32 a3, u32 a4, u32 a5) {
     *(u32*)(p + 2552) = 0;
     *(u32*)(p + 2556) = a4;
     *(u32*)(p + 2560) = a5;
-    func_001a93b0(p + 1952, a5);
+    YS__OBJDATA__reset(p + 1952, a5);
     u32 v = YS__WEAPON_MSET__GetFilename(a3, a4, 0);
     if (v) {
         func_0017ebe8(p + 320, func_001708f8(v, -1));
@@ -1586,8 +1586,8 @@ void func_00185330(u8* p, u32 a1, u8* owner, u32 a3, u32 a4, u32 a5) {
 // 00185468 (src/anon/batch_w98.cpp)
 namespace o32 {
 struct V185 { f32 x, y, z, w; };
-void func_001980d0(u8*, u32, s32, V185*, f32) asm("func_001980d0");
-void func_001a93b0(u8*, u32) asm("func_001a93b0");
+void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, V185*, f32) asm("YS__STDOBJ__STDOBJ_base");
+void YS__OBJDATA__reset(u8*, u32) asm("YS__OBJDATA__reset");
 u8* YS__WEAPON_MSET__GetFilename(u32, u32, s32) asm("YS__WEAPON_MSET__GetFilename");
 u32 func_001708f8(u8*, s32) asm("func_001708f8");
 void func_0017ebe8(u8*, u32) asm("func_0017ebe8");
@@ -1600,7 +1600,7 @@ extern u32 D_0034ed18[] asm("D_0034ed18");
 void YS__WEAPON__WEAPON(u8* p, u32 a1, u8* owner, u32 a3, u32 t0, u32 t1) {
     V185 v;
     v.w = v.z = v.y = v.x = 0.0f;
-    func_001980d0(p, a1, 12, &v, 3.1415927f);
+    YS__STDOBJ__STDOBJ_base(p, a1, 12, &v, 3.1415927f);
     *(u32*)p = (u32)D_0034ed18;
     *(u32*)(p + 1416) |= 0x40;
     *(u32*)(p + 264) |= 2;
@@ -1609,7 +1609,7 @@ void YS__WEAPON__WEAPON(u8* p, u32 a1, u8* owner, u32 a3, u32 t0, u32 t1) {
     *(u32*)(p + 2552) = 0;
     *(u32*)(p + 2556) = t0;
     *(u32*)(p + 2560) = t1;
-    func_001a93b0(p + 1952, t1);
+    YS__OBJDATA__reset(p + 1952, t1);
     u8* r = YS__WEAPON_MSET__GetFilename(a3, t0, 0);
     if (r) {
         func_0017ebe8(p + 320, func_001708f8(r, -1));

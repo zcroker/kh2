@@ -237,7 +237,7 @@ void func_00197fe0(void*, W1634CharaData*, s32, void*, f32) asm("func_00197fe0")
 void* YS__PLAYER__Appear(W1634CharaData*, s32, void*, f32) asm("YS__PLAYER__Appear");
 void* YS__FRIEND__Appear(W1634CharaData*, void*, f32) asm("YS__FRIEND__Appear");
 void func_001aea00(void*, W1634CharaData*, void*, f32) asm("func_001aea00");
-void func_001b1d60(void*, W1634CharaData*, void*, f32) asm("func_001b1d60");
+void YS__ZAKO__ZAKO(void*, W1634CharaData*, void*, f32) asm("YS__ZAKO__ZAKO");
 void YS__SAVEPOINT__SAVEPOINT(void*, W1634CharaData*, void*, f32) asm("YS__SAVEPOINT__SAVEPOINT");
 void YS__BTLNPC__BTLNPC(void*, W1634CharaData*, void*, f32) asm("YS__BTLNPC__BTLNPC");
 void YS__TREASURE_BOX__TREASURE_BOX(void*, W1634CharaData*, void*, f32) asm("YS__TREASURE_BOX__TREASURE_BOX");
@@ -249,8 +249,8 @@ void* Ti__MGObj__create(W1634CharaData*, void*, f32) asm("Ti__MGObj__create");
 void* worldmap__Obj__appear(W1634CharaData*, void*, f32) asm("worldmap__Obj__appear");
 void YS__PRIZEBOX__PRIZEBOX(void*, W1634CharaData*, void*, s32, f32) asm("YS__PRIZEBOX__PRIZEBOX");
 void YS__SUMMON__SUMMON(void*, W1634CharaData*, void*, f32) asm("YS__SUMMON__SUMMON");
-void func_001c2338(void*, W1634CharaData*, void*, f32) asm("func_001c2338");
-void func_001c4120(void*, W1634CharaData*, void*, f32) asm("func_001c4120");
+void YS__SHOPPOINT__SHOPPOINT(void*, W1634CharaData*, void*, f32) asm("YS__SHOPPOINT__SHOPPOINT");
+void YS__LARGEZAKO__LARGEZAKO(void*, W1634CharaData*, void*, f32) asm("YS__LARGEZAKO__LARGEZAKO");
 void* YS__MASSOBJ__Create(W1634CharaData*, void*, f32) asm("YS__MASSOBJ__Create");
 void func_001c2ce8(void*, W1634CharaData*, void*, f32) asm("func_001c2ce8");
 void YS__JIGSAWPIECE__JIGSAWPIECE(void*, W1634CharaData*, void*, f32) asm("YS__JIGSAWPIECE__JIGSAWPIECE");
@@ -270,7 +270,7 @@ static inline __attribute__((always_inline)) void* W1634Create(W1634CharaData* c
     case 3:
         return (void*)W1634New<func_001aea00, 0xb00>(cd, pos, rot);
     case 4:
-        return (void*)W1634New<func_001b1d60, 0xb00>(cd, pos, rot);
+        return (void*)W1634New<YS__ZAKO__ZAKO, 0xb00>(cd, pos, rot);
     case 7:
         return (void*)W1634New<YS__SAVEPOINT__SAVEPOINT, 0xa00>(cd, pos, rot);
     case 9:
@@ -294,9 +294,9 @@ static inline __attribute__((always_inline)) void* W1634Create(W1634CharaData* c
     case 19:
         return (void*)W1634New<YS__SUMMON__SUMMON, 0xd00>(cd, pos, rot);
     case 20:
-        return (void*)W1634New<func_001c2338, 0xa00>(cd, pos, rot);
+        return (void*)W1634New<YS__SHOPPOINT__SHOPPOINT, 0xa00>(cd, pos, rot);
     case 21:
-        return (void*)W1634New<func_001c4120, 0xb00>(cd, pos, rot);
+        return (void*)W1634New<YS__LARGEZAKO__LARGEZAKO, 0xb00>(cd, pos, rot);
     case 22:
         return (void*)YS__MASSOBJ__Create(cd, pos, rot);
     case 23:
@@ -365,13 +365,13 @@ u32 YS__OBJENTRY__is_exist_mset(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0016f470 (from src/anon/batch_w34.cpp)
 namespace n0016f470 {
-void func_002fee78(char*, const char*, void*) asm("func_002fee78");
+void sprintf(char*, const char*, void*) asm("sprintf");
 extern char D_004f63b0[] asm("D_004f63b0");
 extern const char D_0036c440[] asm("D_0036c440");
 char* YS__OBJENTRY__make_mdlx_path(u8* e, char* buf) asm("YS__OBJENTRY__make_mdlx_path");
 char* YS__OBJENTRY__make_mdlx_path(u8* e, char* buf) {
     if (!buf) buf = D_004f63b0;
-    func_002fee78(buf, D_0036c440, e + 8);
+    sprintf(buf, D_0036c440, e + 8);
     return buf;
 }
 } // n0016f470
@@ -381,14 +381,14 @@ namespace n0016f4b8 {
 extern char D_004f63d8[] asm("D_004f63d8");
 extern char D_0036c450[] asm("D_0036c450");
 extern u32 D_0033caf0 asm("D_0033caf0");
-void func_002fee78(char*, const char*, ...) asm("func_002fee78");
+void sprintf(char*, const char*, ...) asm("sprintf");
 struct W41SP { u8 pad[72]; u8 flag; };
 char* YS__OBJENTRY__make_apdx_path(W41SP* p, char* buf) asm("YS__OBJENTRY__make_apdx_path");
 char* YS__OBJENTRY__make_apdx_path(W41SP* p, char* buf) {
     s32 notSet = !(p->flag & 1);
     if (notSet) {
         if (!buf) buf = D_004f63d8;
-        func_002fee78(buf, D_0036c450, (u8*)p + 8, D_0033caf0);
+        sprintf(buf, D_0036c450, (u8*)p + 8, D_0033caf0);
         return buf;
     }
     return 0;
@@ -403,24 +403,24 @@ extern char D_0036c460[] asm("D_0036c460");
 extern char D_0036c468[] asm("D_0036c468");
 extern char D_0036c478[] asm("D_0036c478");
 s32 YS__OBJENTRY__is_exist_mset(void) asm("YS__OBJENTRY__is_exist_mset");
-void func_002fee78(char*, const char*, ...) asm("func_002fee78");
+void sprintf(char*, const char*, ...) asm("sprintf");
 s32 func_0016f7a0(u32) asm("func_0016f7a0");
 s32 YS__OBJENTRY__AllocFriendPriority(u32) asm("YS__OBJENTRY__AllocFriendPriority");
 s32 func_00170978(char*) asm("func_00170978");
-char* func_002ff8b0(char*, s32) asm("func_002ff8b0");
+char* strrchr(char*, s32) asm("strrchr");
 void func_002ff2e8(char*, const char*) asm("func_002ff2e8");
 char* YS__OBJENTRY__make_mset_path(U0_Res* r, u32 key, char* buf) asm("YS__OBJENTRY__make_mset_path");
 char* YS__OBJENTRY__make_mset_path(U0_Res* r, u32 key, char* buf) {
     if (!buf) buf = D_004f6400;
     if (YS__OBJENTRY__is_exist_mset()) {
-        func_002fee78(buf, D_0036c460, r->f40);
+        sprintf(buf, D_0036c460, r->f40);
         if (func_0016f7a0(key) || (YS__OBJENTRY__AllocFriendPriority(key) && r->f4 && func_00170978(buf) < 2)) {              
-            func_002ff2e8(func_002ff8b0(buf, '.'), D_0036c468);
+            func_002ff2e8(strrchr(buf, '.'), D_0036c468);
         }
         return buf;
     }
     if (func_0016f7a0(key)) {              
-        func_002fee78(buf, D_0036c478, r->f8);
+        sprintf(buf, D_0036c478, r->f8);
     } else buf = 0;
     return buf;
 }

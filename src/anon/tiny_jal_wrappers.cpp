@@ -130,7 +130,7 @@ u32 func_0026ed20(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0026ed20: definition mo
 
 u32 func_00276398(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00276398: definition moved into src/anon/unit_002748a0.cpp
 
-u32 func_002c60f8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c60f8: definition moved into src/anon/unit_002c53c8.cpp
+u32 worldmap__Player___OVR_post_exec(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002c60f8: definition moved into src/anon/unit_002c53c8.cpp
 
 u32 Ti__MGObj___OVR__destroy(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d0070: definition moved into src/anon/unit_002cf260.cpp
 

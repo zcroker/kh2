@@ -52,7 +52,7 @@ s32 func_001b5cb8(void*);
 void func_001c8d98(void*, s32);
 void YS__MISSION_GAUGE__destroy(void*);
 void YS__COMBOCOUNTER__dtor(void*);
-void func_001b0188(void*);
+void YS__VOICE__dtor_base(void*);
 void func_001ddd88(void*);
 
 void func_001b4f40(u8* p);  // 0x001b4f40: definition moved into src/anon/unit_001b2780.cpp

@@ -23,12 +23,12 @@ void func_001bc778(void*);
 W1835Res* YS__COMMAND_MENU__add(void*, u16, s32, s32);
 W1835Ent* YS__COMMAND_ELEM__Get(u16);
 W1835Ctx* func_00177850(W1835Mode*);
-f32 func_001ee5d8(u8);
-f32 func_001ee5c8(f32, f32);
-f32 func_001ee7a8(u8);
-f32 func_001ee7a0(f32, f32);
-f32 func_001ee988(u8);
-f32 func_001ee980(f32, f32);
+f32 ppp_srand_fv_vrand2(u8);
+f32 ppp_srand_fv_scale(f32, f32);
+f32 ppp_srand_up_fv_vrand2(u8);
+f32 ppp_srand_up_fv_scale(f32, f32);
+f32 ppp_srand_down_fv_vrand2(u8);
+f32 ppp_srand_down_fv_scale(f32, f32);
 
 void pppSRandFV(W1835Obj* self, W1835Src* p, W1835Idx* q);  // 0x001ee670: definition moved into src/anon/unit_001ec098.cpp
 

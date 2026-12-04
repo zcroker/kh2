@@ -172,7 +172,7 @@ void YS__OBJ__VTABLE_MICKEY__initialize(u8* p);  // 0x001cffe0: definition moved
 extern u8* D_01d5ba68;
 extern u8 D_00321790[];
 extern u32 D_00352768;
-u8* func_002fd248(u32, u8*, u32, u32, void*);
+u8* bsearch(u32, u8*, u32, u32, void*);
 u8* bar_find_nth(u32, u32, u8);  // entry_array_find_nth
 void YI__VIBRATION__Create(u32);
 void func_001d5068(u32 key);  // 0x001d5068: definition moved into src/anon/unit_001d4f40.cpp
@@ -261,7 +261,7 @@ void SOUND__destroyIopVoiceBank(u32 key);  // 0x002bc608: definition moved into 
 // Constructor: base init, then vtable and flags.
 void func_002be770(u8*);
 extern u8 D_00361b20[];
-void func_002c1aa0(u8* p);  // 0x002c1aa0: definition moved into src/anon/unit_002c10e0.cpp
+void worldmap__Gumi__ctor(u8* p);  // 0x002c1aa0: definition moved into src/anon/unit_002c10e0.cpp
 
 // --- 002eda40
 // Count the timer down by one; fire event 151 when it runs out.
@@ -295,6 +295,6 @@ u32 __fixunssfsi(f32 f);  // 0x00313bc0: definition moved into src/libgcc/_sf_to
 extern u8 D_0034a660[];
 extern u8 D_00347f98[];
 void func_00239870(u8*);
-void func_0031c7a8(u8* p);  // 0x0031c7a8: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__NEXT_EXP__dtor(u8* p);  // 0x0031c7a8: definition moved into src/anon/unit_0031b9e0.cpp
 
 }

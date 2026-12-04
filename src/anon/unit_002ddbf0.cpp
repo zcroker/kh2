@@ -72,7 +72,7 @@ struct P {
 };
 extern void* D_00361f60 asm("D_00361f60");
 extern f32 D_00349e10 asm("D_00349e10");
-void func_002d00d8(P*) asm("_Z13func_002d00d8Pv");
+void Ti__MGObj___OVR_begin(P*) asm("_Z21Ti__MGObj___OVR_beginPv");
 s32 lflag_check(u8*, u32) asm("_ZN2Ti5LFlag5checkEj");
 void lflag_zero(u8*) asm("_ZN2Ti5LFlag4zeroEv");
 void lflag_set(u8*, s32, s32) asm("_Z14Ti__LFlag__setjjjj");
@@ -92,7 +92,7 @@ void func_002ddbf0(P* o)
     void* g;
     f32 a, c, sn;
     s32 s1, s2;
-    func_002d00d8(o);
+    Ti__MGObj___OVR_begin(o);
     st = o->st;
     if (lflag_check(st, 4)) {
         o->f268 |= 0x80;

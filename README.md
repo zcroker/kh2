@@ -30,10 +30,10 @@ It builds the current executable:
 | Measure | Progress |
 |---|---|
 | Functions that compile to the original bytes | **11,509 / 11,509 (100%)** |
-| Game code built from C/C++ source | **96.7%** |
-| Game code still kept as hand-copied assembly (`.s` files) | 3.2% (130 files) |
+| Game code built from C/C++ source | **96.8%** |
+| Game code still kept as hand-copied assembly (`.s` files) | 3.2% (131 files) |
 | Game data (tables, strings, constants) built from source | **100%** (no code or data byte is copied from the original) |
-| Functions with a real name | about 6,800 of 11,500 (about 57%) |
+| Functions with a real name | about 7,600 of 11,500 (about 64%) |
 
 Every commit keeps the rebuilt `kh2.elf` byte-identical to the retail executable.
 

@@ -51,7 +51,7 @@ void func_001c11a8(s32);
 void YS__SELECTOR__SetPauseMode(s32);
 void func_001a3710(void);
 s32 func_00197920(void);
-s32 func_001c8db8(u8*, s32) asm("_Z16ctarget_001c8db8jjjj");
+s32 YS__MUTEX__is_lock(u8*, s32) asm("_Z18YS__MUTEX__is_lockjjjj");
 u8* func_00176b20(s32);
 s32 YS__WEAPON__is_equip(void*);
 u8* func_00177860(u8*);
@@ -159,7 +159,7 @@ s32 YS__STATUS__IsDisableZone(void) {
     if (f & 0x100) goto one;
     if (f & 2) { r = 1; goto out; }
     if (func_00197920()) goto one;
-    if (!func_001c8db8(D_00351ec8, 0)) goto out;
+    if (!YS__MUTEX__is_lock(D_00351ec8, 0)) goto out;
 one:
     r = 1;
 out:
@@ -260,7 +260,7 @@ void YS__STATUS__CheckEnemy(void) {
 }
 
 s32 YS__STATUS__IsDisableCampMenu() {
-    if (func_00191ab8() || func_001c8db8(D_00351ec0, 0) || !CanOpenCampMenu_191e40()) return 1;
+    if (func_00191ab8() || YS__MUTEX__is_lock(D_00351ec0, 0) || !CanOpenCampMenu_191e40()) return 1;
     P191e40* p = (P191e40*)D_0034e948;
     if (!YS__OBJ__is_exist((u8*)p) || p->state == 12 || (p->flags & 0x4000)) return 1;
     return YS__MAGIC__IsFriendCasting() != 0;

@@ -12,7 +12,7 @@ struct Elem64x30 {
 extern "C" {
 s32 Tz__Config__isCameraVRev(void);
 extern u64 D_0034a970[];
-void func_001a5e38(void);
+void YS__MAGIC__ClearAll(void);
 void func_001ba740(void);
 void func_001b24c8(void);
 void func_001bb468(void);
@@ -53,7 +53,7 @@ extern u8 D_0035dadd;
 extern u32 D_0035dacc;
 extern u32 D_0035dac8;
 extern u32 D_0035dad8;
-void func_00224940(void);
+void musical_combo_pending_clear(void);
 struct MaskCfg { u16 pad[14]; u16 mask; };
 extern MaskCfg* D_0035f0e4;
 struct KeyVal { s16 key, val; };
@@ -148,13 +148,13 @@ void func_002d5e10(void** p);  // 0x002d5e10: definition moved into src/anon/uni
 void Ti__MGHachimitsuGopher__MGHachimitsuGopher(u8* p, void* b, void* c);  // 0x002daca0: definition moved into src/anon/unit_002da040.cpp
 
 // delete[] of the 64-byte element array.
-void func_002e70b0(u8* o);  // 0x002e70b0: definition moved into src/anon/unit_002e5f70.cpp
+void Ti__Afp__dtor(u8* o);  // 0x002e70b0: definition moved into src/anon/unit_002e5f70.cpp
 
 // 002e9338: moved to src/sugi/flare.cpp
 
 // Advances a byte counter and wraps it into [0, max).
 struct WrapCtr { s32 max; u8 cur; };
-void func_002e9b10(WrapCtr* s);  // 002e9b10: moved to src/anon/unit_002e9a00.cpp
+void Ts__TARGET_SEARCHER__ctor(WrapCtr* s);  // 002e9b10: moved to src/anon/unit_002e9a00.cpp
 
 void func_002ed2b0(void** p, void* b, void* c);  // 0x002ed2b0: definition moved into src/anon/unit_002ecdb0.cpp
 
@@ -164,7 +164,7 @@ u8* gxx_read_sleb128(u8* p, s64* out);  // 0x00314b38: definition moved into src
 struct VObj { void** vt; };
 void func_0031d770(void** p);  // 0x0031d770: definition moved into src/anon/unit_0031b9e0.cpp
 
-void func_00322d70(void** p);  // 0x00322d70: definition moved into src/anon/unit_00321728.cpp
+void Tz__Layout__dtor(void** p);  // 0x00322d70: definition moved into src/anon/unit_00321728.cpp
 
 s32 func_00324938(void** p);  // 0x00324938: definition moved into src/anon/unit_00324808.cpp
 

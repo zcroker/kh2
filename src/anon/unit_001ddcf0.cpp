@@ -564,8 +564,8 @@ namespace n001de690 {
 extern u32 D_01d9e348 asm("D_01d9e348");
 void func_001de590(...) asm("func_001de590");
 /*TARGET 001de690*/
-void func_001de690(void) asm("_Z13func_001de690v");
-void func_001de690(void) {
+void ryj__PAX__ExecTask(void) asm("_Z18ryj__PAX__ExecTaskv");
+void ryj__PAX__ExecTask(void) {
     u32 s0 = D_01d9e348;
     while (s0 != 0u) {
         u32 next = *(u32*)(u32)(s0 + 20);
@@ -682,7 +682,7 @@ W1578Mode* W1578_getFieldMode(void) asm("_Z12getFieldModev");
 W1578Mode* W1578_getGumiBattleMode(void) asm("_Z17getGumiBattleModev");
 void GAME_MODE__getExecMode(W1578Mode**) asm("GAME_MODE__getExecMode");
 void func_001e02f8(s32) asm("func_001e02f8");
-void func_001de8a8(s32, s32, s32, s32) asm("func_001de8a8");
+void ryj__PAX__create_tasks(s32, s32, s32, s32) asm("ryj__PAX__create_tasks");
 /*TARGET 001de808*/
 // 0x001d0068: definition moved into src/anon/unit_001cf0b0.cpp
 
@@ -697,10 +697,10 @@ void ryj__PAX__TaskStart(void) {
     W1578Mode* c = cur;
     if (c == f) {
         func_001e02f8(1);
-        func_001de8a8(c->id, 9, 20300, 0x16760);
+        ryj__PAX__create_tasks(c->id, 9, 20300, 0x16760);
     } else if (c == g) {
         func_001e02f8(2);
-        func_001de8a8(g->id, 1, 31000, 0x11940);
+        ryj__PAX__create_tasks(g->id, 1, 31000, 0x11940);
     }
 }
 }  // namespace n001de808
@@ -708,13 +708,13 @@ void ryj__PAX__TaskStart(void) {
 // 001de8a8 (was src/anon/batch_w45.cpp)
 namespace n001de8a8 {
 u8* func_00102788(u32, u32, u32, void*) asm("func_00102788");
-void func_001de690(void) asm("func_001de690");
+void ryj__PAX__ExecTask(void) asm("ryj__PAX__ExecTask");
 void func_001de6d0(void) asm("func_001de6d0");
 void ryj__PAX__WatchTaskFinalizer(void) asm("ryj__PAX__WatchTaskFinalizer");
 /*TARGET 001de8a8*/
-void func_001de8a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001de8a8");
-void func_001de8a8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    func_00102788(a0, a1, a2, (void*)func_001de690);
+void ryj__PAX__create_tasks(u32 a0, u32 a1, u32 a2, u32 a3) asm("ryj__PAX__create_tasks");
+void ryj__PAX__create_tasks(u32 a0, u32 a1, u32 a2, u32 a3) {
+    func_00102788(a0, a1, a2, (void*)ryj__PAX__ExecTask);
     u8* t = func_00102788(a0, a1, a3, (void*)func_001de6d0);
     *(void**)(t + 48) = (void*)ryj__PAX__WatchTaskFinalizer;
 }
@@ -725,13 +725,13 @@ namespace n001de910 {
 // 0x001dcd88: definition moved into src/anon/unit_001dbfd8.cpp
 
 struct Pair { u32 a, b; };
-void func_001de690(u32) asm("func_001de690");
+void ryj__PAX__ExecTask(u32) asm("ryj__PAX__ExecTask");
 void func_001dced0(void) asm("func_001dced0");
 extern Pair D_01d9e348 asm("D_01d9e348");
 /*TARGET 001de910*/
 void ryj__PAX__Ensure(void) asm("ryj__PAX__Ensure");
 void ryj__PAX__Ensure(void) {
-    func_001de690(0);
+    ryj__PAX__ExecTask(0);
     D_01d9e348.a = 0;
     D_01d9e348.b = 0;
     func_001dced0();

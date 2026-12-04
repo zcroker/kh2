@@ -105,9 +105,9 @@ struct W1888cO { u8 pad[0x150]; W1888cM m150; u8 pad2[0x210 - 0x190]; W1888cV v2
 extern W1888cM D_01e2bcc0 asm("D_01e2bcc0");
 void fmatrix_set_identity(W1888cM*) asm("fmatrix_set_identity");
 W1888cM* func_0011b7b0(W1888cM*, W1888cV*) asm("func_0011b7b0");
-void func_002eee68(W1888cO*, W1888cA, W1888cB) asm("func_002eee68");
-void func_002c1f90(W1888cO* o, W1888cA a, W1888cB b) asm("func_002c1f90");
-void func_002c1f90(W1888cO* o, W1888cA a, W1888cB b)
+void menu__ObjWidget__draw(W1888cO*, W1888cA, W1888cB) asm("menu__ObjWidget__draw");
+void worldmap__ObjWidget__draw(W1888cO* o, W1888cA a, W1888cB b) asm("worldmap__ObjWidget__draw");
+void worldmap__ObjWidget__draw(W1888cO* o, W1888cA a, W1888cB b)
 {
     W1888cM m;
     W1888cV* t = &m.r[3];
@@ -118,7 +118,7 @@ void func_002c1f90(W1888cO* o, W1888cA a, W1888cB b)
         W1888cM r = D_01e2bcc0 * m;
         o->m150 = r;
     }
-    func_002eee68(o, a, b);
+    menu__ObjWidget__draw(o, a, b);
 }
 }  // namespace n002c1f90
 

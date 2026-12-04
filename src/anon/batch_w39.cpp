@@ -163,7 +163,7 @@ int func_001d6e60(void);  // 0x001d6e60: definition moved into src/anon/unit_001
 struct S1db { u32 a; u32 n; u8 data[1]; };
 extern S1db* D_01d5baac;
 extern char D_00321b28[];
-int func_002fd248(int, void*, u32, int, const char*);
+int bsearch(int, void*, u32, int, const char*);
 void YS__ENEMYPARAM__Get(int id);  // 0x001db5a8: definition moved into src/anon/unit_001d9d00.cpp
 
 // --- 00200638
@@ -306,7 +306,7 @@ int __sread(File304* fp, void* buf, int n);  // 0x00304de8: definition moved int
 // --- 00302c28
 // newlib std(): initialise a standard stream.
 int func_00304e48(void*, void*, int);
-int func_00304ec8(void*, int, int);
+int __sseek(void*, int, int);
 int func_00304f30(void*);
 struct File302 {
     u8* p; int r; int w;
@@ -320,7 +320,7 @@ struct File302 {
     u8 pad[84 - 48];
     void* data;
 };
-void func_00302c28(File302* f, int flags, int file, void* data);  // 0x00302c28: definition moved into src/newlib/libc/findfp.c
+void findfp_std(File302* f, int flags, int file, void* data);  // 0x00302c28: definition moved into src/newlib/libc/findfp.c
 
 // --- 0031bf50
 // Constructor: two vtables (multiple inheritance), a member and a member array[7].

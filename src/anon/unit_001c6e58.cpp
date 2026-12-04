@@ -10,8 +10,8 @@ struct NoTail { ~NoTail() {} };
 namespace n001c6e58 {
 void func_001c23a8(u32*, u32, s32, s32, s32, u32, u32) asm("func_001c23a8");
 extern void* D_00351d38[] asm("D_00351d38");
-void func_001c6e58(u32* p, u32 a, u32 b, u32 c) asm("func_001c6e58");
-void func_001c6e58(u32* p, u32 a, u32 b, u32 c) {
+void YS__PRIZEOBJ__PRIZEOBJ(u32* p, u32 a, u32 b, u32 c) asm("YS__PRIZEOBJ__PRIZEOBJ");
+void YS__PRIZEOBJ__PRIZEOBJ(u32* p, u32 a, u32 b, u32 c) {
     func_001c23a8(p, a, 0, 1, 0, c, b);
     *(void**)p = D_00351d38;
 }
@@ -66,8 +66,8 @@ struct W1776Obj {
 struct W1776Src { u8 pad[0x9f4]; u32 f9f4; };
 void func_001c1748(W1776Obj*, u32, u32, u32) asm("func_001c1748");
 
-void func_001c6fa8(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) asm("func_001c6fa8");
-void func_001c6fa8(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) {
+void YS__PRIZEEFFECT__PRIZEEFFECT(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) asm("YS__PRIZEEFFECT__PRIZEEFFECT");
+void YS__PRIZEEFFECT__PRIZEEFFECT(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) {
     func_001c1748(o, s->f9f4, a, b);
     o->f28 = 0;
     W1776V4* v = &o->v30;

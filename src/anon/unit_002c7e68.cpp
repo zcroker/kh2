@@ -113,8 +113,8 @@ static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
     *(void***)p = D_00347f98;
 }
 
-void func_002c8028(u8* p) asm("func_002c8028");
-void func_002c8028(u8* p) {
+void dk__WM_LANDING_INFO__dtor(u8* p) asm("dk__WM_LANDING_INFO__dtor");
+void dk__WM_LANDING_INFO__dtor(u8* p) {
     Body2c7e68(p);
 }
 #undef DestroyArr2c7e68
@@ -239,8 +239,8 @@ void func_002c8478(u8* p) { func_00236788(*(u32*)(p + 5936)); }
 namespace n002c8490 {
 
 
-void func_002c8490(u8* a0) asm("func_002c8490");
-void func_002c8490(u8* a0) {
+void dk__WM_LANDING_INFO__leave_req(u8* a0) asm("dk__WM_LANDING_INFO__leave_req");
+void dk__WM_LANDING_INFO__leave_req(u8* a0) {
     u8* s0 = a0 + 196;
     u8* s1 = a0 + 1856;
     u8* s2 = a0 + 2264;
@@ -263,8 +263,8 @@ void func_002c8490(u8* a0) {
 namespace n002c8520 {
 
 
-void func_002c8520(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002c8520");
-void func_002c8520(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__WM_LANDING_INFO__destroy(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__WM_LANDING_INFO__destroy");
+void dk__WM_LANDING_INFO__destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;
     if (r4 != 0u) {
         r15 = *(u32*)((u32)r4 + (s32)(0));
@@ -300,20 +300,20 @@ void func_002c8550(u8* a0) {
 // ---- 002c85c8 (from batch_w56.cpp)
 namespace n002c85c8 {
 // 002c85c8
-s32 func_002c5150(u32) asm("func_002c5150");
-void func_002c8490(u8*) asm("func_002c8490");
+s32 dk__WM_LANDING__is_jump(u32) asm("dk__WM_LANDING__is_jump");
+void dk__WM_LANDING_INFO__leave_req(u8*) asm("dk__WM_LANDING_INFO__leave_req");
 void* func_001050d8(u32) asm("func_001050d8");
 void func_002c77b8(void*, u32) asm("func_002c77b8");
 extern u8* D_00361dd8 asm("D_00361dd8");
 
-void func_002c85c8(u32 a) asm("func_002c85c8");
-void func_002c85c8(u32 a)
+void dk__WM_LANDING_INFO__start(u32 a) asm("dk__WM_LANDING_INFO__start");
+void dk__WM_LANDING_INFO__start(u32 a)
 {
-    if (func_002c5150(a)) return;
+    if (dk__WM_LANDING__is_jump(a)) return;
     u8* p = D_00361dd8;
     if (p) {
         if (*(u32*)(p + 192) == a) return;
-        func_002c8490(p);
+        dk__WM_LANDING_INFO__leave_req(p);
         D_00361dd8 = 0;
     }
     func_002c77b8(func_001050d8(5944), a);
@@ -344,7 +344,7 @@ struct Self {
     u8 pad1[0x278 - 0x268];
     Sub subs[1];      // 0x278 (overlaps 0x290)
 };
-s32 func_002c22f0(s32) asm("func_002c22f0");
+s32 worldmap__Key__getOpenNum(s32) asm("worldmap__Key__getOpenNum");
 s32 func_002c2358(s32) asm("func_002c2358");
 void dk__Sprite__create(Sub*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
 void func_001396b0(Sub*) asm("func_001396b0");
@@ -360,7 +360,7 @@ void dk__WM_LANDING_INFO__setupKey(Self* self, s32 arg) asm("dk__WM_LANDING_INFO
 // pointer a reduced giv whose start value is set after the hoisted 150, as in the original.
 static inline Sub* SubAt(Self* self, s32 i) { return &self->subs[i]; }
 void dk__WM_LANDING_INFO__setupKey(Self* self, s32 arg) {
-    s32 n = func_002c22f0(arg);
+    s32 n = worldmap__Key__getOpenNum(arg);
     if (n != 0) {
         s32 i = 0;
         s32 m = func_002c2358(arg);

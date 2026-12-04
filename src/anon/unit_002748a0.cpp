@@ -66,10 +66,10 @@ void Tz__JmPuzzle__Exit(void) asm("Tz__JmPuzzle__Exit");
 void SelectDtor(void*) asm("_ZN2Tz6SelectD1Ev");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
 void Tz__ScrollBar__dtor(void*) asm("Tz__ScrollBar__dtor");
-void func_0031abd8(u8*) asm("func_0031abd8");
+void dk__Sprite__dtor(u8*) asm("dk__Sprite__dtor");
 void func_0031acc0(u8*) asm("func_0031acc0");
 void SeqDtor(u8*) asm("_ZN2YI8SEQUENCED1Ev");
-void func_0031a840(u8*) asm("func_0031a840");
+void dk__Obj2D__dtor_base(u8*) asm("dk__Obj2D__dtor_base");
 void LoadDataFree(void*) asm("func_00106420");
 void Tz__MenuCursor__SetPri(s32, s32) asm("_Z22Tz__MenuCursor__SetPrijjjj");
 void Tz__SelHist__Exit(void) asm("Tz__SelHist__Exit");
@@ -131,7 +131,7 @@ void func_00274460(void) {
         func_0031acc0(q + 436);
         *(u32*)q = (u32)D_00347e60;
         SeqDtor(q + 24);
-        func_0031a840(q);
+        dk__Obj2D__dtor_base(q);
         LoadDataFree(q);
         D_0035f20c = 0;
     }
@@ -163,12 +163,12 @@ void func_00274460(void) {
         func_0031acc0(p + 2504);
         func_0031acc0(p + 2068);
         func_0031acc0(p + 1632);
-        func_0031abd8(p + 1224);
-        func_0031abd8(p + 816);
-        func_0031abd8(p + 408);
+        dk__Sprite__dtor(p + 1224);
+        dk__Sprite__dtor(p + 816);
+        dk__Sprite__dtor(p + 408);
         *(u32*)p = (u32)D_00347e60;
         SeqDtor(p + 24);
-        func_0031a840(p);
+        dk__Obj2D__dtor_base(p);
         LoadDataFree(p);
         D_0035f21c = 0;
     }
@@ -213,7 +213,7 @@ void Tz__JmBattle__FadeOutAll(void) asm("Tz__JmBattle__FadeOutAll");
 void Tz__JmSynthe__FadeOutAll(void) asm("Tz__JmSynthe__FadeOutAll");
 void Tz__JmMiniGame__FadeOutAll(void) asm("Tz__JmMiniGame__FadeOutAll");
 void Tz__JmQuest__FadeOutAll(void) asm("Tz__JmQuest__FadeOutAll");
-void func_002aece8(void) asm("func_002aece8");
+void Tz__JmPuzzle__FadeOutAll(void) asm("Tz__JmPuzzle__FadeOutAll");
 void func_00275c78(void) asm("func_00275c78");
 static inline bool Busy274(u8* m) { return *(u32*)(m + 400) || *(u32*)(m + 396); }
 /*TARGET 002748a0*/
@@ -242,7 +242,7 @@ void Tz__Jiminy__FadeOutAll(void) {
     Tz__JmSynthe__FadeOutAll();
     Tz__JmMiniGame__FadeOutAll();
     Tz__JmQuest__FadeOutAll();
-    func_002aece8();
+    Tz__JmPuzzle__FadeOutAll();
     Tz__Jiminy__FadeOutHelp();
     func_00275c78();
 }

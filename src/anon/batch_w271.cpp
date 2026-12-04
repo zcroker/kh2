@@ -10,7 +10,7 @@ struct Obj_w271 { VT_w271* vt; };
 extern u32 D_0034e948;
 extern "C" {
 u32 YS__OBJ__is_exist(u32);
-u32 func_0019c090(u32);  // obj_is_enabled
+u32 YS__OBJ__is_jump(u32);  // obj_is_enabled
 u32 func_0019c5d0(Obj_w271*);
 f32 YS__OBJ__get_shadow_height(u32);
 u32 c5d0f(Obj_w271*, f32) asm("func_0019c5d0");
@@ -28,8 +28,8 @@ union Cam_w271 { u8* p; f32 f; };
 extern Cam_w271 D_01d9e6e8;
 extern u8 D_00354bd0[];
 extern f32 D_00354bc0[3];
-void func_0021ebe8(void*, void*);
-void func_0021edb0(void*, void*);
+void ppp_rot_matrix_yzx(void*, void*);
+void ppp_rot_matrix_zyx(void*, void*);
 void sceVu0InversMatrix(M_w271*, M_w271*);  // convert_vectors_to_scalar
 void sceVu0MulMatrix(void*, void*, void*);
 }

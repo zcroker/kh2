@@ -35,7 +35,7 @@ extern char D_003703e0[];
 extern char D_00370398[];
 extern char D_00370378[];
 void* pppAlloc(Res203408*, s32);
-void func_002233f0(char*, char*, s32);
+void ppp_assert_fail(char*, char*, s32);
 void sceVu0CopyVector(V203408*, V203408*);
 s32 puts(char*);
 void func_00202ce0(Set203408*, Ent203408*, St203408*);

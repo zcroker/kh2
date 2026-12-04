@@ -1452,8 +1452,8 @@ void dkMap_setVisibleGroup(u32) asm("_ZN2dk3Map15setVisibleGroupEj");
 void dk__Map__showSky(void) asm("dk__Map__showSky");
 void dk__Glow__on(void) asm("dk__Glow__on");
 /*TARGET 001e2a78*/
-void func_001e2a78(void) asm("func_001e2a78");
-void func_001e2a78(void) { dkMap_setVisibleGroup(0); dk__Map__showSky(); dk__Glow__on(); }
+void ryj__LAST_XEMNUS_LASER__OptimizeEnd(void) asm("ryj__LAST_XEMNUS_LASER__OptimizeEnd");
+void ryj__LAST_XEMNUS_LASER__OptimizeEnd(void) { dkMap_setVisibleGroup(0); dk__Map__showSky(); dk__Glow__on(); }
 }  // namespace n001e2a78
 
 // 001e2aa0 (was src/anon/batch_w1667.cpp)
@@ -1496,9 +1496,9 @@ extern char D_0036e9b0[] asm("D_0036e9b0");
 void func_002fdfc8(const char*, ...) asm("func_002fdfc8");
 /*TARGET 001e2ad8*/
 // device_vprintf_va
-void func_001e2ad8(u32 a, u32 b, u32 c, u32 d) asm("func_001e2ad8");
+void ryj_assert_fail_msg(u32 a, u32 b, u32 c, u32 d) asm("ryj_assert_fail_msg");
 // device_vprintf_va
-void func_001e2ad8(u32 a, u32 b, u32 c, u32 d) {
+void ryj_assert_fail_msg(u32 a, u32 b, u32 c, u32 d) {
     func_002fdfc8(D_0036e978, a);  // device_vprintf_va
     func_002fdfc8(D_0036e998, b, c);  // device_vprintf_va
     func_002fdfc8(D_0036e9b0, d);  // device_vprintf_va
@@ -1622,8 +1622,8 @@ void func_001e2c60(u8* p) { p[169] ^= 1; }
 // 001e2c70 (was src/anon/misc_1.cpp)
 namespace n001e2c70 {
 /*TARGET 001e2c70*/
-void func_001e2c70(void* self, s32 v) asm("_Z13func_001e2c70Pvi");
-void func_001e2c70(void* self, s32 v) { *(u8*)((char*)self + 169) = (u8)v; }
+void pppStopParticle(void* self, s32 v) asm("_Z15pppStopParticlePvi");
+void pppStopParticle(void* self, s32 v) { *(u8*)((char*)self + 169) = (u8)v; }
 }  // namespace n001e2c70
 
 // 001e2c78 (was src/anon/tiny.cpp)
@@ -1680,7 +1680,7 @@ extern char D_0036ea70[] asm("D_0036ea70");
 extern char D_0036ea98[] asm("D_0036ea98");
 extern char D_0036eaa0[] asm("D_0036eaa0");
 void func_002fdfc8(const char*, ...) asm("func_002fdfc8");
-void func_001e2ad8(const char*, const char*, s32, const char*) asm("func_001e2ad8");
+void ryj_assert_fail_msg(const char*, const char*, s32, const char*) asm("ryj_assert_fail_msg");
 static inline void ryj001e2c90(const char* e, const char* f, u32 l)
 {
     func_002fdfc8(D_0036e978, e);
@@ -1737,7 +1737,7 @@ void func_001e2c90(u8* base, PartCur1e2c90* cur, s16 shTexpNew, s16 shClutpNew)
             sz = 48;
             break;
         default:
-            func_001e2ad8(D_0036ea98, D_0036e9d0, 464, D_0036eaa0);
+            ryj_assert_fail_msg(D_0036ea98, D_0036e9d0, 464, D_0036eaa0);
             break;
         }
         if (tex) {
@@ -1850,7 +1850,7 @@ void func_001e3040(PartHdr1e3040* h, PartCur1e3040* cur, s16 shTexpNew, s16 shCl
 // 001e3330 (was src/anon/batch_w1836_nsa.cpp)
 namespace n001e3330 {
 struct W1836Vec { float x, y, z, w; } __attribute__((aligned(16)));
-void func_001e7da8(void) asm("func_001e7da8");
+void pppSetMatrix(void) asm("pppSetMatrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 void sceVu0OuterProduct(void*, void*, void*) asm("sceVu0OuterProduct");
 void sceVu0Normalize(void*, void*) asm("sceVu0Normalize");
@@ -1873,7 +1873,7 @@ void pppSetUp(void)
     W1836Vec t;
     W1836Vec w;
 
-    func_001e7da8();
+    pppSetMatrix();
     sceVu0MulMatrix(D_01d9e840, D_01d9e730, D_01d9e6f0);
     sceVu0MulMatrix(D_01d9e900, D_01d9e8c0, D_01d9e840);
     t.x = D_01d9e840[4];
@@ -1916,9 +1916,9 @@ u8* func_001e3468(u8* o) {
 namespace n001e34e0 {
 /* Particle draw mode from a blend index (pppPart). Switch jump table at 0x36ead0 (first switch matched, 2026-10-11). */
 struct PartW { u8 pad[0xa8]; u8 mode; };
-void w_part_mode_odd(struct PartW* p, u32 k) asm("_Z16wtarget_001e34e0jjjj");
+void w_part_mode_odd(struct PartW* p, u32 k) asm("_Z15pppSetDrawFirstjjjj");
 /*TARGET 001e34e0*/
-void w_part_mode_odd(struct PartW* p, u32 k) asm("_Z16wtarget_001e34e0jjjj");
+void w_part_mode_odd(struct PartW* p, u32 k) asm("_Z15pppSetDrawFirstjjjj");
 void w_part_mode_odd(struct PartW* p, u32 k) {
     switch (k) {
     case 0: p->mode = 1; break;
@@ -1935,10 +1935,10 @@ void w_part_mode_odd(struct PartW* p, u32 k) {
 namespace n001e3538 {
 /* Particle draw mode from a blend index (pppPart). Switch jump table at 0x36ead0 (first switch matched, 2026-10-11). */
 struct PartW { u8 pad[0xa8]; u8 mode; };
-void w_part_mode_even(struct PartW* p, u32 k) asm("_Z16wtarget_001e3538jjjj");
+void w_part_mode_even(struct PartW* p, u32 k) asm("_Z14pppSetDrawLastjjjj");
 /*TARGET 001e3538*/
 /* Same with the even modes; jump table at 0x36eae4. */
-void w_part_mode_even(struct PartW* p, u32 k) asm("_Z16wtarget_001e3538jjjj");
+void w_part_mode_even(struct PartW* p, u32 k) asm("_Z14pppSetDrawLastjjjj");
 /* Same with the even modes; jump table at 0x36eae4. */
 void w_part_mode_even(struct PartW* p, u32 k) {
     switch (k) {
@@ -1995,8 +1995,8 @@ int pppIsDrawLast(S109* a0) {
 // 001e3650 (was src/anon/tiny.cpp)
 namespace n001e3650 {
 /*TARGET 001e3650*/
-u32 func_001e3650(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e3650jjjj");
-u32 func_001e3650(u32 a0, u32 a1, u32 a2, u32 a3) {  // ptr_add4
+u32 ppp_counted_list_items(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22ppp_counted_list_itemsjjjj");
+u32 ppp_counted_list_items(u32 a0, u32 a1, u32 a2, u32 a3) {  // ptr_add4
     (void)a1;
     (void)a2;
     (void)a3;
@@ -2009,10 +2009,10 @@ namespace n001e3660 {
 /*TARGET 001e3660*/
 // 0x0010f340: definition moved into src/anon/unit_0010f338.cpp
 
-u32 func_001e3660(u32 a0, s32 a1) asm("_Z13func_001e3660ji");
+u32 ppp_counted_list_skip(u32 a0, s32 a1) asm("_Z21ppp_counted_list_skipji");
 // 0x0010f340: definition moved into src/anon/unit_0010f338.cpp
 
-u32 func_001e3660(u32 a0, s32 a1) {
+u32 ppp_counted_list_skip(u32 a0, s32 a1) {
     if (a1 <= 0) {
         return a0;
     }
@@ -2041,9 +2041,9 @@ extern char D_0036ebf0[] asm("D_0036ebf0");
 extern char D_0036ec18[] asm("D_0036ec18");
 u32 func_002fdfc8(const char*, ...) asm("func_002fdfc8");
 // device_vprintf_va
-s32* func_001e3650(void*) asm("func_001e3650");
+s32* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
-s32* func_001e3660_x(s32*, s32) asm("_Z13func_001e3660ji");
+s32* func_001e3660_x(s32*, s32) asm("_Z21ppp_counted_list_skipji");
 static inline void assert_fail_1e3690(const char* e, const char* f, s32 l) {
     func_002fdfc8(D_0036e978, e);  // device_vprintf_va
     func_002fdfc8(D_0036e998, f, l);  // device_vprintf_va
@@ -2057,7 +2057,7 @@ s32 func_001e3690(u8* o) {
   u8 idx;
   p = (s32*)*(void**)(o + 136);
   idx = o[147];
-  p = func_001e3650(p);  // ptr_add4
+  p = ppp_counted_list_items(p);  // ptr_add4
   s32 n = *p++;
   s32 i;
   for (i = 0; i < n; i++, p++) {
@@ -2085,13 +2085,13 @@ none:
 
 // 001e3898 (was src/anon/batch_w41.cpp)
 namespace n001e3898 {
-s32* func_001e3650(u32) asm("func_001e3650");
+s32* ppp_counted_list_items(u32) asm("ppp_counted_list_items");
 /*TARGET 001e3898*/
 // ptr_add4
-void func_001e3898(u32 a, s32 d) asm("func_001e3898");
+void pppMoveDpd(u32 a, s32 d) asm("pppMoveDpd");
 // ptr_add4
-void func_001e3898(u32 a, s32 d) {
-    s32* v = func_001e3650(a);  // ptr_add4
+void pppMoveDpd(u32 a, s32 d) {
+    s32* v = ppp_counted_list_items(a);  // ptr_add4
     for (s32 k = 0; k < 5; k++) {
         s32 n = *v++;
         for (s32 j = 0; j < n; j++) {
@@ -2181,8 +2181,8 @@ struct E1e3c18 { u8 pad[0x88]; void* x88; u8* x8c; u8 pad2[0xc]; s16 x9c; s16 x9
 struct NoTail1e3c18 { ~NoTail1e3c18() {} };
 // 001cd548: static init of the prize work object, moved to src/anon/unit_001cd548.cpp
 
-void* func_001e3650(void*) asm("func_001e3650");
-void* f_001e3660(void*, s32) asm("_Z13func_001e3660ji");
+void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
+void* f_001e3660(void*, s32) asm("_Z21ppp_counted_list_skipji");
 void* func_001e38f8(void*, void*, s32, s32) asm("func_001e38f8");
 void* func_001e3a88(void*, void*, s32, s32) asm("func_001e3a88");
 /*TARGET 001e3c18*/
@@ -2196,7 +2196,7 @@ void func_001e3c18(E1e3c18* p) {
     asm("lh %0,156(%1)" : "=r"(a) : "r"(p));
     v = p->x88;
     asm("lh %0,158($16)" : "=r"(b) : "r"(p), "r"(v));
-    v = func_001e3650(v);
+    v = ppp_counted_list_items(v);
     v = f_001e3660(v, 2);
     v = func_001e38f8(v, p->x8c + 0xc0, a, b);
     func_001e3a88(v, p->x8c + 0xd0, a, b);
@@ -2207,7 +2207,7 @@ void func_001e3c18(E1e3c18* p) {
 namespace n001e3c98 {
 void func_002fdfc8(const char*, ...) asm("func_002fdfc8");
 // device_vprintf_va
-void func_001e2ad8(const char*, const char*, s32, const char*) asm("func_001e2ad8");
+void ryj_assert_fail_msg(const char*, const char*, s32, const char*) asm("ryj_assert_fail_msg");
 extern "C" char D_0036e978[], D_0036e998[], D_0036e9d0[];
 extern "C" char D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ec80[], D_0036ec98[];
 typedef struct { u32 a; u32 b; } W325E8;
@@ -2235,7 +2235,7 @@ u32* func_001e3c98(s32* p, u8* bits) {
         if (bit == 0) m = bits[byte];
         if (m & 1) {
             s32 id = *(s16*)e;
-            if (id >= 128) func_001e2ad8(D_0036ec80, D_0036e9d0, 1027, D_0036ec98);
+            if (id >= 128) ryj_assert_fail_msg(D_0036ec80, D_0036e9d0, 1027, D_0036ec98);
             D_00353e48[id].a = (u32)(e + 16);
             D_00353e48[id].b = *(u32*)(e + 8);
         }
@@ -2261,7 +2261,7 @@ static inline void ryjTail(const char* f, s32 l) {
 }
 #define ASSERTM(c, e, l) if (!(c)) { func_002fdfc8(D_0036e978, e); ryjTail(D_0036e9d0, l); }
 #define ASSERT(c, e, l) if (!(c)) ryjAssert(e, D_0036e9d0, l)
-void func_001e2ad8(const char*, const char*, s32, const char*) asm("func_001e2ad8");
+void ryj_assert_fail_msg(const char*, const char*, s32, const char*) asm("ryj_assert_fail_msg");
 typedef union { s32 a; u8* p; u8 c; } U;
 typedef struct { U a, b, c, d, e; U f; U g; U h; U k; } T;
 extern T D_00352c48[] asm("D_00352c48");
@@ -2290,7 +2290,7 @@ u32* func_001e3e48(s32* p, u8* bits) {
             s32 k = *(s16*)v;
             u8* d = (u8*)v + 16;
             T* t;
-            if (!(k < 128)) func_001e2ad8(D_0036ecb0, D_0036e9d0, 1068, D_0036ecc8);
+            if (!(k < 128)) ryj_assert_fail_msg(D_0036ecb0, D_0036e9d0, 1068, D_0036ecc8);
             t = &D_00352c48[k];
             t->h.p = d;
             t->a.a = *(s16*)(d + 18);
@@ -2310,7 +2310,7 @@ u32* func_001e3e48(s32* p, u8* bits) {
 namespace n001e4028 {
 void func_002fdfc8(const char*, ...) asm("func_002fdfc8");
 // device_vprintf_va
-void func_001e2ad8(const char*, const char*, s32, const char*) asm("func_001e2ad8");
+void ryj_assert_fail_msg(const char*, const char*, s32, const char*) asm("ryj_assert_fail_msg");
 extern "C" char D_0036e978[], D_0036e998[], D_0036e9d0[], D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ece0[], D_0036ecf0[];
 typedef union { u16 h; void* p; u8 c; } U2_331;
 typedef struct T331 { u16 a, b; void* p; } T331;
@@ -2335,7 +2335,7 @@ u32* func_001e4028(u32* p, u8* bits) {
         if ((u8)(m & 1)) {
             s32 id = *(s32*)v;
             T331* t;
-            if (id >= 128) func_001e2ad8(D_0036ece0, D_0036e9d0, 1111, D_0036ecf0);
+            if (id >= 128) ryj_assert_fail_msg(D_0036ece0, D_0036e9d0, 1111, D_0036ecf0);
             t = &D_00354248[id];
             t->a = *(u16*)(v + 4);
             t->b = *(u16*)(v + 8);
@@ -2349,9 +2349,9 @@ u32* func_001e4028(u32* p, u8* bits) {
 
 // 001e41e0 (was src/anon/batch_w326.c)
 namespace n001e41e0 {
-void* func_001e3650(void*) asm("func_001e3650");
+void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
-void* func_001e3660(void*, s32) asm("func_001e3660");
+void* ppp_counted_list_skip(void*, s32) asm("ppp_counted_list_skip");
 void* func_001e3c98(void*, void*) asm("func_001e3c98");
 void* func_001e3e48(void*, void*) asm("func_001e3e48");
 u8 func_001e4028(void*, void*) asm("func_001e4028");
@@ -2360,8 +2360,8 @@ s32 func_001e41e0(u8* p) asm("func_001e41e0");
 s32 func_001e41e0(u8* p) {
     void* q = *(void**)(p + 0x88);
     void* t;
-    q = func_001e3650(q);  // ptr_add4
-    t = func_001e3660(q, 2);
+    q = ppp_counted_list_items(q);  // ptr_add4
+    t = ppp_counted_list_skip(q, 2);
     t = func_001e3c98(t, *(u8**)(p + 0x8c) + 0xc0);
     t = func_001e3e48(t, *(u8**)(p + 0x8c) + 0xd0);
     return func_001e4028(t, *(u8**)(p + 0x8c) + 0xe0);
@@ -2427,7 +2427,7 @@ extern char D_0036ea98[] asm("D_0036ea98");
 extern char D_0036eaa0[] asm("D_0036eaa0");
 extern char D_0036ed10[] asm("D_0036ed10");
 void func_002fdfc8(const char*, ...) asm("func_002fdfc8");
-void func_001e2ad8(const char*, const char*, s32, const char*) asm("func_001e2ad8");
+void ryj_assert_fail_msg(const char*, const char*, s32, const char*) asm("ryj_assert_fail_msg");
 static inline void ryj001e5a00(const char* e, const char* f, u32 l)
 {
     func_002fdfc8(D_0036e978, e);
@@ -2474,7 +2474,7 @@ s32* func_001e4320(s32* pData)
             case 6: LOOP4(40)
             case 7: LOOP4(48)
             default:
-                func_001e2ad8(D_0036ea98, D_0036e9d0, 1332, D_0036eaa0);
+                ryj_assert_fail_msg(D_0036ea98, D_0036e9d0, 1332, D_0036eaa0);
                 break;
             }
             p = (PartPrim*)(top + nSize * nNum);
@@ -2509,9 +2509,9 @@ s32* func_001e4e18(s32* p) {
 
 // 001e4f00 (was src/anon/batch_w16.cpp)
 namespace n001e4f00 {
-void* func_001e3650(void) asm("func_001e3650");
+void* ppp_counted_list_items(void) asm("ppp_counted_list_items");
 // ptr_add4
-void* func_001e3660(void*, u32) asm("func_001e3660");
+void* ppp_counted_list_skip(void*, u32) asm("ppp_counted_list_skip");
 void* func_001e4248(void*) asm("func_001e4248");
 void* func_001e4e18(void*) asm("func_001e4e18");
 void func_001e4320(void*) asm("func_001e4320");
@@ -2522,7 +2522,7 @@ void func_001e4f00(void) asm("func_001e4f00");
 // 0x001d23e0: definition moved into src/anon/unit_001d14e0.cpp
 
 void func_001e4f00(void) {
-    func_001e4320(func_001e4e18(func_001e4248(func_001e3660(func_001e3650(), 1))));
+    func_001e4320(func_001e4e18(func_001e4248(ppp_counted_list_skip(ppp_counted_list_items(), 1))));
 }
 }  // namespace n001e4f00
 
@@ -2539,10 +2539,10 @@ extern s32 D_00352c38 asm("D_00352c38");
 #define ASSERT(c, s, l) if (!(c)) assert_fail_1e4f40(s, D_0036e9d0, l)
 s32 func_002fdfc8(const char*, ...) asm("func_002fdfc8");
 // device_vprintf_va
-void func_001e3898(void*, void*) asm("func_001e3898");
-s32* func_001e3650(void*) asm("func_001e3650");
+void pppMoveDpd(void*, void*) asm("pppMoveDpd");
+s32* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
-void func_001e8180(s32, void*) asm("func_001e8180");
+void pppInitPdt(s32, void*) asm("pppInitPdt");
 void func_001e4f00(void*) asm("func_001e4f00");
 static inline void assert_fail_1e4f40(const char* e, const char* f, s32 l) {
   func_002fdfc8(D_0036e978, e);  // device_vprintf_va
@@ -2556,15 +2556,15 @@ void func_001e4f40(void* p) {
   struct NoTail { ~NoTail(){} } nt;
   ASSERT(p, D_0036ed60, 1389);
   ASSERT(((u32)p & 0xf) == 0, D_0036ed78, 1390);
-  func_001e3898(p, p);
-  s32* q = func_001e3650(p);  // ptr_add4
+  pppMoveDpd(p, p);
+  s32* q = ppp_counted_list_items(p);  // ptr_add4
   s32 n = *q;
   s32 i;
   q++;
   for (i = 0; i < n; i++) {
     s32 x = *q++;
     ASSERT((x & 0xf) == 0, D_0036ed98, 1422);
-    func_001e8180(x, D_00354bf0);
+    pppInitPdt(x, D_00354bf0);
   }
   if (D_00352c38) func_001e4f00(p);
 }
@@ -2577,10 +2577,10 @@ namespace n001e50a8 {
 s32 func_002fdfc8(const char*, ...) asm("func_002fdfc8");
 /*AMBIG-MULTI*/ // device_vprintf_va
 extern "C" char D_0036e978[], D_0036ed60[], D_0036e998[], D_0036e9d0[], D_0036ed78[], D_0036ed98[];
-void func_001e3898(void*, s32) asm("func_001e3898");
-s32* func_001e3650(void*) asm("func_001e3650");
+void pppMoveDpd(void*, s32) asm("pppMoveDpd");
+s32* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
-void func_001e8288(s32, s32) asm("func_001e8288");
+void pppMovePdt(s32, s32) asm("pppMovePdt");
 static inline void assert_fail_1e50a8(const char* e, const char* f, s32 l) {
     func_002fdfc8(D_0036e978, e);  // device_vprintf_va
     func_002fdfc8(D_0036e998, f, l);  // device_vprintf_va
@@ -2592,13 +2592,13 @@ void func_001e50a8(s32* a0, s32 a1) {
     s32 v;
     if (!a0) assert_fail_1e50a8(D_0036ed60, D_0036e9d0, 1441);
     if ((u32)a0 & 0xf) assert_fail_1e50a8(D_0036ed78, D_0036e9d0, 1442);
-    func_001e3898(a0, a1);
-    a0 = func_001e3650(a0);  // ptr_add4
+    pppMoveDpd(a0, a1);
+    a0 = ppp_counted_list_items(a0);  // ptr_add4
     s32 n = *a0++;
     for (s32 i = 0; i < n; i++) {
         v = *a0++;
         if (v & 0xf) assert_fail_1e50a8(D_0036ed98, D_0036e9d0, 1460);
-        func_001e8288(v, a1);
+        pppMovePdt(v, a1);
     }
 }
 }  // namespace n001e50a8
@@ -2710,9 +2710,9 @@ static inline void ryjAssert5(const char* f1, const char* e, const char* f2, con
 }
 #define ASSERT(c, e, l) if (!(c)) ryjAssert(e, D_0036e9d0, l)
 #define ASSERT5(c, e, l) if (!(c)) ryjAssert5(D_0036e978, e, D_0036e998, D_0036e9d0, l)
-void* func_001e3650(void*) asm("func_001e3650");
+void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
-s32* func_001e3660(void*, s32) asm("_Z13func_001e3660ji");
+s32* ppp_counted_list_skip(void*, s32) asm("_Z21ppp_counted_list_skipji");
 /*AMBIG-MULTI*/ /* func_001e5458 */
 extern "C" char D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ed60[];
 void func_001e5220(u32, s32) asm("func_001e5220");
@@ -2722,7 +2722,7 @@ void func_001e5458(u32* p, u8* bits, s16 k) {
     s32 n, i;
     u32 m = 0;
     ASSERT(p != 0, D_0036ed60, 1565);
-    p = (u32*)func_001e3660(func_001e3650(p), 1);
+    p = (u32*)ppp_counted_list_skip(ppp_counted_list_items(p), 1);
     n = *p++;
     for (i = 0; i < n; i++) {
         u32 v = *p++;
@@ -2743,9 +2743,9 @@ namespace n001e5610 {
 s32 func_002fdfc8(const char*, ...) asm("func_002fdfc8");
 /*AMBIG-MULTI*/ // device_vprintf_va
 extern "C" char D_0036e978[], D_0036ed60[], D_0036e998[], D_0036e9d0[], D_0036ec40[];
-void* func_001e3650(void*) asm("func_001e3650");
+void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
-s32* func_001e3660(void*, s32) asm("func_001e3660");
+s32* ppp_counted_list_skip(void*, s32) asm("ppp_counted_list_skip");
 void func_001e5220(s32, s32) asm("func_001e5220");
 static inline void assert_fail_1e5610(const char* e, const char* f, s32 l) {
     func_002fdfc8(D_0036e978, e);  // device_vprintf_va
@@ -2757,7 +2757,7 @@ void func_001e5610(s32* p) asm("func_001e5610");
 void func_001e5610(s32* p) {
     s32 v;
     if (!p) assert_fail_1e5610(D_0036ed60, D_0036e9d0, 1596);
-    p = func_001e3660(func_001e3650(p), 1);
+    p = ppp_counted_list_skip(ppp_counted_list_items(p), 1);
     s32 n = *p++;
     for (s32 i = 0; i < n; i++) {
         v = *p++;
@@ -2779,9 +2779,9 @@ static inline void ryjAssert5(const char* f1, const char* e, const char* f2, con
     asm volatile("break");
 }
 #define ASSERT5(c, e, l) if (!(c)) ryjAssert5(D_0036e978, e, D_0036e998, D_0036e9d0, l)
-void* func_001e3650(void*) asm("func_001e3650");
+void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
-s32* func_001e3660(void*, s32) asm("_Z13func_001e3660ji");
+s32* ppp_counted_list_skip(void*, s32) asm("_Z21ppp_counted_list_skipji");
 /*AMBIG-MULTI*/ /* func_001e5458 */
 extern "C" char D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ed60[];
 /* func_001e5718 */
@@ -2792,8 +2792,8 @@ void func_001e5718(u32* p, u8* bits, s16 k) {
     s32 n, i;
     u32 m = 0;
     if (p) {
-        p = (u32*)func_001e3650(p);
-        p = (u32*)func_001e3660(p, 1);
+        p = (u32*)ppp_counted_list_items(p);
+        p = (u32*)ppp_counted_list_skip(p, 1);
         n = *p++;
         for (i = 0; i < n; i++) {
             u32 v = *p++;
@@ -2822,9 +2822,9 @@ static inline void ryjAssert(const char* e, const char* f, s32 l) {
     asm volatile("break");
 }
 #define ASSERT(c, e, l) if (!(c)) ryjAssert(e, D_0036e9d0, l)
-void* func_001e3650(void*) asm("func_001e3650");
+void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
-s32* func_001e3660(void*, s32) asm("_Z13func_001e3660ji");
+s32* ppp_counted_list_skip(void*, s32) asm("_Z21ppp_counted_list_skipji");
 /*AMBIG-MULTI*/ /* func_001e5458 */
 extern "C" char D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ed60[];
 /* func_001e5718 */
@@ -2836,8 +2836,8 @@ void func_001e5898(u32* p) asm("func_001e5898");
 void func_001e5898(u32* p) {
     s32 n, i;
     if (p) {
-        p = (u32*)func_001e3650(p);
-        p = (u32*)func_001e3660(p, 1);
+        p = (u32*)ppp_counted_list_items(p);
+        p = (u32*)ppp_counted_list_skip(p, 1);
         n = *p++;
         for (i = 0; i < n; i++) {
             u32 v = *p++;
@@ -2907,7 +2907,7 @@ extern char D_0036ee58[] asm("D_0036ee58");
 extern char D_0036ee80[] asm("D_0036ee80");
 extern char D_0036ee98[] asm("D_0036ee98");
 void func_002fdfc8(const char*, ...) asm("func_002fdfc8");
-void func_001e2ad8(const char*, const char*, s32, const char*) asm("func_001e2ad8");
+void ryj_assert_fail_msg(const char*, const char*, s32, const char*) asm("ryj_assert_fail_msg");
 void func_001e5970(VCache*) asm("func_001e5970");
 static inline void ryj001e5a00(const char* e, const char* f, u32 l)
 {
@@ -2977,7 +2977,7 @@ s32 func_001e5a00(VCache* pVcache, s32 nBlockMax, ParInfo* pPar, u8 nBlock)
                 return nStartBlock;
             }
         }
-        func_001e2ad8(D_0036ea98, D_0036e9d0, 1835, D_0036ee80);
+        ryj_assert_fail_msg(D_0036ea98, D_0036e9d0, 1835, D_0036ee80);
         pBest = 0;
     }
     nBest = -1;
@@ -3143,19 +3143,19 @@ void func_001e60b0(void) {
 
 // 001e6100 (was src/anon/batch_w3743.cpp)
 namespace n001e6100 {
-void func_002fee78(char*, char*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_002fee78");
+void sprintf(char*, char*, s32, s32, s32, s32, s32, s32, s32, s32) asm("sprintf");
 extern char D_0036eeb0[] asm("D_0036eeb0");
 extern char D_01d9e4b0[] asm("D_01d9e4b0");
 /*TARGET 001e6100*/
 /* Empty asm ties keep the two lo_sum addresses of the buffer apart and place the second one before the load. */
-char* func_001e6100(u8* p) asm("func_001e6100");
+char* ppp_format_performance(u8* p) asm("ppp_format_performance");
 /* Empty asm ties keep the two lo_sum addresses of the buffer apart and place the second one before the load. */
-char* func_001e6100(u8* p) {
+char* ppp_format_performance(u8* p) {
     char* a = D_01d9e4b0; asm("" : "+r"(a));
     char* r = D_01d9e4b0;
     u8* q = *(u8**)(p + 0x8c);
     asm("" : "+r"(r) : "r"(p));
-    func_002fee78(a, D_0036eeb0,
+    sprintf(a, D_0036eeb0,
         *(s32*)(p + 0x114) + *(s32*)(p + 0x104),
         *(s32*)(p + 0x118) + *(s32*)(p + 0x108),
         *(s32*)(p + 0xc4), *(s32*)(p + 0xd4), *(s32*)(p + 0xe4), *(s32*)(p + 0xf4),
@@ -3187,7 +3187,7 @@ extern "C" s32 D_00352c40, D_01d9e6c4;
 extern "C" char D_01d9e5b0[], D_0036eef0[];
 u64 fptodp(f32) asm("fptodp");
 // float_to_double
-s32 wsprintf_002fee78(char*, const char*, ...) asm("_Z16wtarget_002fee78jjjj");
+s32 wsprintf_002fee78(char*, const char*, ...) asm("_Z7sprintfjjjj");
 /*TARGET 001e6188*/
 char* pppPrintPerformance(void) asm("pppPrintPerformance");
 char* pppPrintPerformance(void) {
@@ -4557,8 +4557,8 @@ static inline void scale1e7da8(V1e7da8* d, V1e7da8* v, f32 s)
     asm volatile("qmtc2 %2, $vf9\n\tlqc2 $vf10, 0(%1)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(d), "r"(v), "r"(s) : "memory");
 }
 /*TARGET 001e7da8*/
-void func_001e7da8(Part1e7da8* p) asm("func_001e7da8");
-void func_001e7da8(Part1e7da8* p)
+void pppSetMatrix(Part1e7da8* p) asm("pppSetMatrix");
+void pppSetMatrix(Part1e7da8* p)
 {
     M1e7da8* m = &D_01d9e6f0;
     M1e7da8 o;
@@ -4674,8 +4674,8 @@ void pppStartPart(Obj* o, s32* d, s32 go) {
 namespace n001e8180 {
 typedef union { s32 w; u8* p; s16 h[2]; u8 c; } U331;
 /*TARGET 001e8180*/
-void func_001e8180(u8* p, u8* base) asm("func_001e8180");
-void func_001e8180(u8* p, u8* base) {
+void pppInitPdt(u8* p, u8* base) asm("pppInitPdt");
+void pppInitPdt(u8* p, u8* base) {
     s32* A;
     s32* B;
     u8* node;
@@ -4699,8 +4699,8 @@ namespace n001e8288 {
 typedef union W { s32 w; u8 c; } W;
 typedef struct E { s32 x, y; W a; W b; } E;
 /*TARGET 001e8288*/
-void func_001e8288(u8* p, s32 d) asm("func_001e8288");
-void func_001e8288(u8* p, s32 d) {
+void pppMovePdt(u8* p, s32 d) asm("pppMovePdt");
+void pppMovePdt(u8* p, s32 d) {
     u8* b;
     u32* q;
     s32* t;

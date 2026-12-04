@@ -6,7 +6,7 @@ u32 kn__Vif1PacketBuffer__addRefPacket_2(u32, u32, u32, u32, u32) asm("_Z36kn__V
 u32 wtarget_00180828(u32, u32, u32, u32) asm("_Z16wtarget_00180828jjjj");
 u32 wtarget_001d9980(u32, u32, u32, u32) asm("_Z16wtarget_001d9980jjjj");
 void wtarget_002cb188(u32, u32, u32, u32) asm("_Z16wtarget_002cb188jjjj");
-void wtarget_002e1878(u32, u32, u32, u32) asm("_Z16wtarget_002e1878jjjj");
+void Ti__MG_ALEscape__exec(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 
 extern "C" {
 
@@ -172,7 +172,7 @@ void func_001db8b8(void*, LItem*);
 // 001c1808: moved to src/anon/unit_001c0638.cpp
 void YS__MASSEFFECT__dtor(LItem* n);
 
-void func_002beb28(void);
+void worldmap__Manager__exit(void);
 void YS__PARTRAM__pop_weapon(u32, u32);
 u32 YS__SAVERAM_BATTLE__get_partram(void*, u32);
 extern u8 D_0032e020[];
@@ -253,7 +253,7 @@ static inline u32 flagTest(u32 n) {
 }
 
 // Test flag n, or any of flags 0..12 when n < 0.
-u32 func_002aa2f8(s32 n);  // 0x002aa2f8: definition moved into src/anon/unit_002a99c8.cpp
+u32 Tz__JmNewInfo__isAnsemNew(s32 n);  // 0x002aa2f8: definition moved into src/anon/unit_002a99c8.cpp
 
 extern u8 D_01e2aa80[];
 void func_00324718(void*, void*);
@@ -263,11 +263,11 @@ u32 func_002b7440(u32, u32, u32);
 
 u32 se3d_node_is_playing(u8* p);  // 0x002bb510: definition moved into src/anon/unit_002bb070.cpp
 
-void func_002edfd8(void*, void*);  // list_unlink_and_clear
+void menu__Widget__unlink(void*, void*);  // list_unlink_and_clear
 s32 func_002be5b8(void*);
 void dk__Map__drawAll(void);
 void YS__DARKNESS__Init(void);
-void func_002be9b0(void);
+void worldmap__Obj__applyStateAll(void);
 
 void worldmap__Libretto__leaveObj(u8* p, s32 i);  // 0x002be0b0: definition moved into src/anon/unit_002be020.cpp
 
@@ -283,14 +283,14 @@ extern "C" {
 
 extern u32 D_00361f60;
 
-s32 func_002cf1f8(u8* a, u8* b);  // 002cf1f8: moved to src/taito/minigame_base.cpp (linked unit)
+s32 Ti__MiniGame__check_obj_collision_ok(u8* a, u8* b);  // 002cf1f8: moved to src/taito/minigame_base.cpp (linked unit)
 
 struct Vec4f { f32 x, y, z, w; };
 extern Vec4f D_00362d80;
 
 }
 
-void wtarget_002e1878(u32 a, u32 b, u32, u32);  // 0x002e1878: definition moved into src/anon/unit_002de3c8.cpp
+void Ti__MG_ALEscape__exec(u32 a, u32 b, u32, u32);  // 0x002e1878: definition moved into src/anon/unit_002de3c8.cpp
 
 extern "C" {
 

@@ -3,8 +3,8 @@
 extern "C" {
 /* 0031a790 */
 extern char D_00347d70[]; extern char D_00347f98[];
-void func_0031a508(void*);
-void func_0031a3d8(void*);
+void dk__TREASURE_PRIZE_INFO__dtor(void*);
+void dk__TREASURE_BOX_INFO__dtor(void*);
 void func_0031a790(char* t);  // 0x0031a790: definition moved into src/anon/unit_003197d0.cpp
 
 /* 002bea88 */
@@ -14,15 +14,15 @@ extern W230Z* D_00352130;
 void func_002be6f0(void);
 void YS__DARKNESS__Init(void);
 void* func_002c6218(void);
-void func_002c6190(void*);
+void worldmap__CameraManager__initialize(void*);
 void* func_001050d8(int);
 void worldmap__RootWindow__RootWindow(void*);
 void func_00191bf0(f32);
 void func_00191c30(f32);
 void func_002c1dc0(void);
-void func_002c1750(void);
+void dk__WM_TOTAL_INFO__start(void);
 void worldmap__Event__Event(int);
-void func_002bea88(void);  // 0x002bea88: definition moved into src/anon/unit_002be020.cpp
+void worldmap__Manager__initialize(void);  // 0x002bea88: definition moved into src/anon/unit_002be020.cpp
 
 /* 00176dd8 */
 union W230U16 { u16 h; u8 c; };

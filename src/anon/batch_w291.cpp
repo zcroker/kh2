@@ -42,7 +42,7 @@ s32 func_00240ba0(); s32 func_00287cd0(); s32 func_002b4ff8(); void func_00287cc
 s32 func_00241a48(); void func_00287bd0(s32, s32); s32 func_00287d30();
 s32 Tz__MCard__GetFnameBuffer(); void Tz__MCard__GetFname(s32, s32, s32); void func_00241450(s32); void func_00287d20(s32);
 s32 YI__MCARD__Sync(s32); s32 func_00234798(); s32 func_00234758(); void Tz__MCard__GetDirInfo(s32);
-void func_002b5108(s32, s32); void Tz__CmSLBase__SetupWarningConfirm(s32); s32 Tz__MCard__CheckSystem(s32); void Tz__MCard__ResetFindSystem();
+void Tz__CmSLBase__SetWarningMess(s32, s32); void Tz__CmSLBase__SetupWarningConfirm(s32); s32 Tz__MCard__CheckSystem(s32); void Tz__MCard__ResetFindSystem();
 s32 func_00288040(); void func_00288018();  // global_zero_4dwords
 void Tz__CmSave__CtrlCheckSys();  // 0x0025b050: definition moved into src/anon/unit_002588e8.cpp
 
@@ -55,17 +55,17 @@ s32 YS__CACHE_BUFF__IsFlushing(); void func_00283fb0(); void Tz__CmTutorial__Cre
 void func_00242618(s32, s32); void func_00283e48();
 void Tz__CmTutorial__Ctrl();  // 0x00283230: definition moved into src/anon/unit_00282c68.cpp
 
-s32 func_001a3a78(); void YS__ATTACK_WORK__draw_refmark(W291B17**, s32, s32, W291B17**); s32 func_0019c090();  // obj_is_enabled
+s32 func_001a3a78(); void YS__ATTACK_WORK__draw_refmark(W291B17**, s32, s32, W291B17**); s32 YS__OBJ__is_jump();  // obj_is_enabled
 void YS__BTLOBJ__exec_reflect_default(W291A17*, W291B17*, W291B17*, s32, f32); void func_00177a58(W291A17*);
 void func_00176680(W291A17*, W291B17*, W291B17*);
 static inline bool w291_h1(W291A17* s) { return (s->p12->f8 & 2) || (s->f352 & 0x40); }
-static inline bool w291_h2(W291A17* s) { return func_0019c090() || w291_h1(s); }
+static inline bool w291_h2(W291A17* s) { return YS__OBJ__is_jump() || w291_h1(s); }
 // 00176458: moved to src/yasui/libys/party.cpp
 
 extern s32 D_0034e948;
 void func_002cf248(); void Ti__MGObj__exec_appear(); W291R2d* func_002d1260(); void Ti__MGHachimitsu__run_command(W291O2d*);
 void func_002da8f0(W291R2d*, s32); void Ti__MGHachimitsuPlayer__start_special_motion(s32); void func_002d9218(W291O2d*);
-void func_002e7108(s32, f32); W291Mtx2d func_002e71a0(s32, u8, s32); void Ti__MGHachimitsu__calc_player_center_matrix(W291O2d*);
+void Ti__Afp__calc_all_matrix(s32, f32); W291Mtx2d func_002e71a0(s32, u8, s32); void Ti__MGHachimitsu__calc_player_center_matrix(W291O2d*);
 void func_002d84a8_w(W291O2d* o) asm("_Z22Ti__MGHachimitsu__execi");
 void func_002d84a8_w(W291O2d* o);  // 0x002d84a8: definition moved into src/anon/unit_002d6f70.cpp
 }

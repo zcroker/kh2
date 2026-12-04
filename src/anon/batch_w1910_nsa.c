@@ -30,7 +30,7 @@ void Tz__JmPuzzle__SelCheck(void);
 s32 func_00242848(s32);
 s32 func_0028b038(void*);
 void Tz__ScrollBar__SetPos(void*, s32);
-void func_002aece8(void);
+void Tz__JmPuzzle__FadeOutAll(void);
 void Tz__Jiminy__FadeOutHelp(void);
 s32 func_00276608(s32);
 s32 func_002b2338(s32);

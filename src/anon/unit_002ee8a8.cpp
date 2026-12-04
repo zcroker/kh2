@@ -19,7 +19,7 @@ extern "C" {
 extern u8 D_00363860[];
 extern u8 D_003637e0[];
 extern f32 D_00349e10;
-void func_002edf28(u8*);
+void menu__Widget__ctor(u8*);
 void YS__OBJDATA__clear(u8*);
 void YS__OBJDATA__set(u8*, u32, s32);
 void kn__Projection__Projection(u8*);
@@ -62,13 +62,13 @@ struct Seq2ee8a8 {
 
 extern "C" {
 
-void func_002eeee8(Seq2ee8a8* s, u8* user);
-void func_002eef08(Seq2ee8a8* s, u32 id, f32 len);
-void func_002ef180(Seq2ee8a8* s, f32 from, f32 to);
-void func_002ef028(Seq2ee8a8* s, f32 dt);
+void menu__Motion__ctor(Seq2ee8a8* s, u8* user);
+void menu__Motion__push(Seq2ee8a8* s, u32 id, f32 len);
+void menu__Motion___start(Seq2ee8a8* s, f32 from, f32 to);
+void menu__Motion__update(Seq2ee8a8* s, f32 dt);
 
 static inline void ViewInit(u8* p, u32 a, u32 b) {
-    func_002edf28(p);
+    menu__Widget__ctor(p);
     *(u32*)(p + 40) = a;
     *(u32*)(p + 36) = 0;
     *(u32*)p = (u32)D_00363860;
@@ -76,7 +76,7 @@ static inline void ViewInit(u8* p, u32 a, u32 b) {
     YS__OBJDATA__set(p + 44, b, 0);
     kn__Projection__Projection(p + 80);
     kn__DrawParam__DrawParam(p + 400);
-    func_002eeee8((Seq2ee8a8*)(p + 456), p);
+    menu__Motion__ctor((Seq2ee8a8*)(p + 456), p);
     void** v = func_001a93e8(p + 44);
     *(u32*)(p + 68) = ((u32 (*)(void*, u32))(*(void***)v)[9])(v, *(u32*)(p + 40));
     u32 s = func_001a9420(p + 44);
@@ -115,30 +115,30 @@ void func_002eec58(u8* p) {
     ViewFini(p);
 }
 
-void func_002eecd0(u8* p) {
+void menu__ObjWidget__dtor(u8* p) {
     ViewFini(p);
 }
 
-void func_002eed48(u8* p) {
+void menu__ObjWidget__dtor_delete(u8* p) {
     ViewFini(p);
     func_00106420(p);
 }
 
-void func_002eefa8(Seq2ee8a8* s, u32 id, f32 len);
+void menu__Motion__start(Seq2ee8a8* s, u32 id, f32 len);
 void func_002eefc8(Seq2ee8a8* s, u32 id, f32 len);
 
-void func_002eedc0(u8* p, u32 id, f32 len) {
-    func_002eefa8((Seq2ee8a8*)(p + 456), id, len);
+void menu__ObjWidget__startMotion(u8* p, u32 id, f32 len) {
+    menu__Motion__start((Seq2ee8a8*)(p + 456), id, len);
 }
 
-void func_002eedd8(u8* p, u32 id, f32 len) {
+void menu__ObjWidget__pushMotion(u8* p, u32 id, f32 len) {
     func_002eefc8((Seq2ee8a8*)(p + 456), id, len);
 }
 
-s32 func_002eedf0(u8* p) {
+s32 menu__ObjWidget__update(u8* p) {
     f32 t = D_00349e10;
     Seq2ee8a8* s = (Seq2ee8a8*)(p + 456);
-    func_002ef028(s, t);
+    menu__Motion__update(s, t);
     kn__ModelObj__playAnimation(*(s32*)(p + 68), t);
     f32 y = s->t;
     s32 x = (s32)s->src;
@@ -146,7 +146,7 @@ s32 func_002eedf0(u8* p) {
     return 1;
 }
 
-void func_002eee68(u8* p, DrawArgX x, DrawArgY y) {
+void menu__ObjWidget__draw(u8* p, DrawArgX x, DrawArgY y) {
     func_0011cdf0(*(s32*)(p + 0x44), p + 0x50, p + 0x150, p + 0x190, 0);
     sceGsSyncPath(0, 0);
 }
@@ -169,29 +169,29 @@ void seq_2eeec8(Seq2ee8a8* s, u8* user) {
     SeqInit(s, user);
 }
 
-void func_002eeee8(Seq2ee8a8* s, u8* user) {
+void menu__Motion__ctor(Seq2ee8a8* s, u8* user) {
     SeqInit(s, user);
 }
 
-void func_002eef08(Seq2ee8a8* s, u32 id, f32 len) {
+void menu__Motion__push(Seq2ee8a8* s, u32 id, f32 len) {
     s->src = (VObj*)bar_find_nth(id, 9, 0)->v;
     s->target = bar_find_nth(id, 16, 0)->v;
     VObj* o = s->src;
     s->t = len;
     s->len = (f32)o->vt->get(o);
-    func_002ef180(s, len, -1.0f);
+    menu__Motion___start(s, len, -1.0f);
 }
 
-void func_002eefa8(Seq2ee8a8* s, u32 id, f32 len) {
+void menu__Motion__start(Seq2ee8a8* s, u32 id, f32 len) {
     s->queue.w[0] = 0;
     s->queue.w[1] = 0;
-    func_002eef08(s, id, len);
+    menu__Motion__push(s, id, len);
 }
 
 void func_002eefc8(Seq2ee8a8* s, u32 id, f32 len) {
     SeqQ2ee8a8* q = &s->queue;
     if (!s->src) {
-        func_002eef08(s, id, len);
+        menu__Motion__push(s, id, len);
         return;
     }
     s32 i = q->w[0];
@@ -203,23 +203,23 @@ void func_002eefc8(Seq2ee8a8* s, u32 id, f32 len) {
 
 void seq_2ef148(u8* ev, u8* user);
 
-void func_002ef028(Seq2ee8a8* s, f32 dt) {
+void menu__Motion__update(Seq2ee8a8* s, f32 dt) {
     if (!s->src) return;
     if (!s->busy) {
         f32 old = s->t;
         s->t = old + dt;
-        func_002ef180(s, old, s->t);
+        menu__Motion___start(s, old, s->t);
         if (s->t >= s->len) {
             SeqQ2ee8a8* q = &s->queue;
             s32 h = q->w[1];
             if (h != q->w[0]) {
                 q->w[1] = (h + 1) % 4;
                 QEnt2ee8a8* e = (QEnt2ee8a8*)((u8*)q + 8) + h;
-                func_002eef08(s, e->id, e->len);
+                menu__Motion__push(s, e->id, e->len);
             } else {
                 f32 l = ((f32 (*)(VObj*))((void**)s->src->vt)[7])(s->src);
                 s->t = s->t - s->len + l;
-                func_002ef180(s, l, s->t);
+                menu__Motion___start(s, l, s->t);
             }
         }
     }
@@ -234,7 +234,7 @@ void seq_2ef148(u8* ev, u8* user) {
 
 s32 seq_2ef1b8(u8* ev);
 
-void func_002ef180(Seq2ee8a8* s, f32 from, f32 to) {
+void menu__Motion___start(Seq2ee8a8* s, f32 from, f32 to) {
     if (s->target) YS__ANMATR__each_trigger(s->target, seq_2ef1b8, s, from, to);
 }
 

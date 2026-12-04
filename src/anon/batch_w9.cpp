@@ -161,7 +161,7 @@ void __make_dp(u32 a, u32 b, u32 c, u64 d);  // 0x00314480: definition moved int
 
 void func_003197f8(u8* p);  // 0x003197f8: definition moved into src/anon/unit_003197d0.cpp
 
-void func_0031e068(u8* p);  // 0x0031e068: definition moved into src/anon/unit_0031b9e0.cpp
+void dk__SpotBlend__dtor_delete(u8* p);  // 0x0031e068: definition moved into src/anon/unit_0031b9e0.cpp
 }
 
 void YS__OBJ__set_xyzrot(u32 a0, u32 a1, u32, u32);  // 0x0016b070: definition moved into src/anon/unit_00169f98.cpp

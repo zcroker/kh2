@@ -5,7 +5,7 @@ extern "C" {
 u32 SOUND__silentBgSeOn(u32);
 void func_0014a4b0(void);
 void func_0015e038(void);
-void func_002ef6b0(void);
+void MOVIE__init(void);
 void func_002ef750(void);
 s32 func_002ef7b8(void);
 s32 func_0014a1f0(void);
@@ -22,13 +22,13 @@ void func_00225e28(void);
 u32 func_0014abd8(void);
 void func_0014aa58(u32, s32, s32);
 void func_0014aa80(u32, s32, s32);
-void func_002ef708(void);
+void MOVIE__ensure(void);
 void dk__LoopDemo__reset(void);
 void ryj__EFFECT__StartTask(void);
 s32 sa__EVENT__checkStart(s32);
 s32 sa__EVENT__isJumpMode(s32);
 void func_00226ed0(void);
-void func_002fee78(char*, const char*, ...);  // sprintf
+void sprintf(char*, const char*, ...);  // sprintf
 s32 func_002ff538(const char*, const char*, s32);  // strncmp
 void func_002ff3fc(char*);
 void func_00102c18(s32, s32, void*);
@@ -44,7 +44,7 @@ void func_0022ba08(u32 a0, u32 a1) {
     SOUND__silentBgSeOn(a0);
     func_0014a4b0();
     func_0015e038();
-    func_002ef6b0();
+    MOVIE__init();
     func_002ef750();
     while (1) {
         if (func_002ef7b8() != 0) {
@@ -95,7 +95,7 @@ void sa__EVENT__movie_end(void* p) {
 
 void func_0022bbc8() {
     if (func_002ef7b8() != 0) {
-        func_002ef708();
+        MOVIE__ensure();
         dk__LoopDemo__reset();
         ryj__EFFECT__StartTask();
     }
@@ -110,7 +110,7 @@ void sa__EVENT__set_bin_seq_movie(Obj48* o, u32 w) {
     func_0014aa58(func_0014abd8(), 0, 0);
     func_00226ed0();
     char buf[48];
-    func_002fee78(buf, "zmovie/%s/%s.pss", D_0033caf0, name);
+    sprintf(buf, "zmovie/%s/%s.pss", D_0033caf0, name);
     func_0022bd80();
     if (!func_002ff538(name, "sec", 3) || !func_002ff538(name, "sec2", 4)) D_0035e2ec = 1;
     func_002ff3fc(buf);

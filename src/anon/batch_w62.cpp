@@ -27,7 +27,7 @@ struct NoTail { ~NoTail() {} };
 
 extern "C" {
 
-void func_002fd160(void) __attribute__((noreturn));
+void abort(void) __attribute__((noreturn));
 
 struct EhObject { u32 pc_begin; u32 tbase; u32 dbase; };
 // base_from_object: base address for a DWARF EH pointer encoding.
@@ -153,7 +153,7 @@ struct Tbl1d5 { u32 f0; u32 n; u8 data[1]; };
 extern Tbl1d5* D_01d48d98;
 extern u8 D_00320458[];
 struct R1b8 { u16 h0; u16 h2; s16 h4; };
-R1b8* func_002fd248(u32, u8*, u32, u32, u8*);
+R1b8* bsearch(u32, u8*, u32, u32, u8*);
 u32 func_001a67b0(s32);
 void YS__COMMAND_ELEM__Get(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__COMMAND_ELEM__Getjjjj");
 void YS__COMMAND_ELEM__Get(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b8e88: definition moved into src/anon/unit_001b87a0.cpp
@@ -169,7 +169,7 @@ f32 func_001cbf50(f32 a);  // 0x001cbf50: definition moved into src/anon/unit_00
 void func_001c8d98(u8*, u32);
 void func_001c9b90(void);
 void func_001d2710(u8*);
-void func_00319f88(u8*);
+void YS__VOICE_IOP__dtor(u8*);
 void YS__OBJ_ATTACK__clear(u8*);  // array8_free_slots
 void func_001c0248(u8*);
 void func_00319fb0(u8*);  // big_obj_dtor
@@ -258,10 +258,10 @@ void Ti__MGOarashiGimObj__force_destroy(u8* p);  // 0x002d3f18: definition moved
 void YS__STDOBJ___OVR_post_exec(u8*);
 void YS__OBJ__set_xyzrot(u8*, f32*);
 void func_0016ace0(u8*, f32*);
-void func_002de8e8(u8* p);  // 0x002de8e8: definition moved into src/anon/unit_002de3c8.cpp
+void YS__OBJ__VTABLE_MGJumpPooh__post_exec(u8* p);  // 0x002de8e8: definition moved into src/anon/unit_002de3c8.cpp
 
 extern f32 D_01e2c040;
-void func_002eb9d8(u8*, u8*, u32, f32);
+void Ts__ACTION_SKATEBOARD__change_motion(u8*, u8*, u32, f32);
 // 002eba78: moved to src/anon/unit_002eaf38.cpp
 
 void func_002fde18(void*, s32, u32);

@@ -7,7 +7,7 @@ struct W1789Rec { u32 a; u16 id; };
 extern "C" {
 extern W1789Tbl* D_0035f12c;
 W1789Rec* func_00273140();
-void func_001a6510(s32);
+void YS__MAGIC__MpDriveEnable(s32);
 void func_001a6548(s32);
 s32 func_001a6598(s32);
 

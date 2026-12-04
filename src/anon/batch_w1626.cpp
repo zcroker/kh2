@@ -64,12 +64,12 @@ extern f32 D_0036d5c0;
 
 W1626Ability* W1626_get_ability(W1626VObj*) asm("_ZN2YS5PARTY11get_abilityEv");
 void YS__PLAYER__lockon_magic(W1626VObj*);
-s32 func_0019c090(W1626VObj*);
+s32 YS__OBJ__is_jump(W1626VObj*);
 void W1626_motion_set(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void W1626_motion_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 W1626Task* W1626_area_alloc(u32) asm("_ZN4AREA5AllocEj");
 u32 W1626_vm_start(void*, W1626VObj*) asm("_ZN2YS2VM5StartEPvPNS_3OBJE");
-void func_001a5c48(W1626Task*, u32, W1626VObj*);
+void YS__MAGIC__MAGIC(W1626Task*, u32, W1626VObj*);
 u32 func_001ce350(s32);
 void W1626_vm_call(u32, s32, u32*, s32) asm("_ZN2YS2VM4callEiP8BD_VALUEi");
 

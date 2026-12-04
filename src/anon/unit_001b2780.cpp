@@ -277,7 +277,7 @@ u32 YS__ACTION_CARPETJUMP__start(u32 a0, u32 a1) {
     u32 s1 = a0;
     u32 s0 = a1;
 
-    if (func_0019c090(a1) == 0) {  // obj_is_enabled
+    if (YS__OBJ__is_jump(a1) == 0) {  // obj_is_enabled
         u32 v0 = YS__OBJ__get_pos(s0);  // obj_get_attach_or_alt
         *(f32*)(s0 + 224) = *(f32*)(v0 + 4);
     }
@@ -396,7 +396,7 @@ struct VT_w271 { void* f[32]; };
 struct Obj_w271 { VT_w271* vt; };
 extern u32 D_0034e948 asm("D_0034e948");
 u32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
-u32 func_0019c090(u32) asm("func_0019c090");
+u32 YS__OBJ__is_jump(u32) asm("YS__OBJ__is_jump");
 // obj_is_enabled
 u32 func_0019c5d0(Obj_w271*) asm("func_0019c5d0");
 f32 YS__OBJ__get_shadow_height(u32) asm("YS__OBJ__get_shadow_height");
@@ -413,7 +413,7 @@ void YS__ACTION_CARPETOBJ__control(u32 self, Obj_w271* o) asm("YS__ACTION_CARPET
 void YS__ACTION_CARPETOBJ__control(u32 self, Obj_w271* o) {
     u32 w = D_0034e948;
     if (YS__OBJ__is_exist(w)) {
-        if (func_0019c090(w)) {  // obj_is_enabled
+        if (YS__OBJ__is_jump(w)) {  // obj_is_enabled
             if (!c5d0f(o, 0.0f)) {
                 f32 a = YS__OBJ__get_shadow_height(w);
                 if (a < YS__OBJ__get_pos((u32)o)->y) ((void (*)(Obj_w271*))o->vt->f[17])(o);  // obj_get_attach_or_alt
@@ -962,7 +962,7 @@ void func_001b3c00(u32 a0, u32 a1) {
         YS__SHEET__Free(t7);
     }
 
-    u32 v0 = func_001a1018(s1);
+    u32 v0 = YS__SHEET__AllocEnemy(s1);
     *(u32*)(s0 + 1164) = v0;
     if (v0 != 0) {
         *(u32*)(v0 + 604) = s0;
@@ -1251,7 +1251,7 @@ extern s32 D_01d48cb0 asm("D_01d48cb0");
 extern u8 D_00351eb8[] asm("D_00351eb8");
 s32 YS__OBJ__is_exist(W1778Obj*) asm("YS__OBJ__is_exist");
 void YS__LIMIT__exec(s32, s32) asm("YS__LIMIT__exec");
-bool func_001c8db8(void*, s32) asm("func_001c8db8");
+bool YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
 void YS__LIMIT_TABLE__CheckRead(void) asm("YS__LIMIT_TABLE__CheckRead");
 /*TARGET 001b4340*/
 void YS__LIMIT__ExecTask(void) asm("YS__LIMIT__ExecTask");
@@ -1259,7 +1259,7 @@ void YS__LIMIT__ExecTask(void) {
     W1778Obj* o = D_0034e948;
     if (D_01d48cb0 == 0) {
         if (YS__OBJ__is_exist(o) && o->vt->isOk(o)) {
-            bool b = !func_001c8db8(D_00351eb8, 0);
+            bool b = !YS__MUTEX__is_lock(D_00351eb8, 0);
             if (b) YS__LIMIT_TABLE__CheckRead();
         }
     } else {
@@ -1778,7 +1778,7 @@ s32 func_001b5cb8(u8*) asm("func_001b5cb8");
 void func_001c8d98(u8*, s32) asm("func_001c8d98");
 void YS__MISSION_GAUGE__destroy(u8*) asm("YS__MISSION_GAUGE__destroy");
 void YS__COMBOCOUNTER__dtor(u8*) asm("YS__COMBOCOUNTER__dtor");
-void func_001b0188(u8*) asm("func_001b0188");
+void YS__VOICE__dtor_base(u8*) asm("YS__VOICE__dtor_base");
 void func_001ddd88(u8*) asm("func_001ddd88");
 struct NoTail14 { ~NoTail14() {} };
 /*TARGET 001b4dd0*/
@@ -1812,7 +1812,7 @@ void YS__LIMIT__dtor(u8* p)
     YS__MISSION_GAUGE__destroy(p + 168);
     YS__COMBOCOUNTER__dtor(w);
     *(u32*)(p + 72) = (u32)D_00350e48;
-    func_001b0188(p + 72);
+    YS__VOICE__dtor_base(p + 72);
     func_001ddd88(a);
 }
 }  // namespace n001b4dd0
@@ -1839,7 +1839,7 @@ s32 func_001b5cb8(void*) asm("func_001b5cb8");
 void func_001c8d98(void*, s32) asm("func_001c8d98");
 void YS__MISSION_GAUGE__destroy(void*) asm("YS__MISSION_GAUGE__destroy");
 void YS__COMBOCOUNTER__dtor(void*) asm("YS__COMBOCOUNTER__dtor");
-void func_001b0188(void*) asm("func_001b0188");
+void YS__VOICE__dtor_base(void*) asm("YS__VOICE__dtor_base");
 void func_001ddd88(void*) asm("func_001ddd88");
 /*TARGET 001b4f40*/
 void func_001b4f40(u8* p) asm("func_001b4f40");
@@ -1869,7 +1869,7 @@ void func_001b4f40(u8* p) {
     YS__MISSION_GAUGE__destroy(p + 168);
     YS__COMBOCOUNTER__dtor(m);
     *(void**)(p + 72) = &D_00350e48;
-    func_001b0188(p + 72);
+    YS__VOICE__dtor_base(p + 72);
     func_001ddd88(m24);
 }
 }  // namespace n001b4f40
@@ -2114,7 +2114,7 @@ void func_001b5588(u32 a0) {
     u32 a0p = a0 + 0x68;
     if ((t6 & 4) == 0) {
         if ((*(u32*)(s0 + 0x74) & 4) != 0) {
-            func_001d1b28((void*)a0p);
+            YS__MISSION_COUNT__limit_deactivate((void*)a0p);
         }
         func_001b5878(s0);
         t6 = *(u32*)(s0 + 0x40);
@@ -2450,7 +2450,7 @@ namespace n001b5b20 {
 struct C1b5 { u8 pad[384]; s32 f384; u8 pad2[48]; f32 f436; };
 void* YS__LIMIT_TABLE__Get(u16) asm("YS__LIMIT_TABLE__Get");
 s32 func_001b58a8(void) asm("func_001b58a8");
-s32 func_001c8db8(void*, s32) asm("func_001c8db8");
+s32 YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
 s32 func_001d3f80(void*) asm("func_001d3f80");
 s32 func_001b5c60(u16*) asm("func_001b5c60");
 // to_1bbf80_field28
@@ -2466,7 +2466,7 @@ s32 YS__LIMIT__GetCommandStatus(u8* self, u16* ev, s32 r) {
     if (!o) return r;
     if (func_001b58a8()) {
         r = 5;
-    } else if (ev[1] == 81 && func_001c8db8(&D_00351ec0, 0)) {
+    } else if (ev[1] == 81 && YS__MUTEX__is_lock(&D_00351ec0, 0)) {
         r = 5;
     } else if (func_001d3f80(o)) {
         if ((*(C1b5**)(self + 1164))->f436 == 0.0f) r = 5;
@@ -2719,14 +2719,14 @@ s32 func_001b58a8(void) asm("func_001b58a8");
 u32 func_001a8bd0(s32) asm("func_001a8bd0");
 s32 func_001a8bf8(u32, s32) asm("func_001a8bf8");
 // get_bits5_at
-s32 func_001c8db8(void*, s32) asm("func_001c8db8");
+s32 YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
 extern u8 D_00351ec0[] asm("D_00351ec0");
 /*TARGET 001b6070*/
 s32 YS__CHANGEIN__CanExec(void) asm("YS__CHANGEIN__CanExec");
 s32 YS__CHANGEIN__CanExec(void) {
     if (func_001b58a8()) return 0;
     s32 r = 0;
-    if (func_001a8bf8(func_001a8bd0(-1), 3) != 18) r = func_001c8db8(D_00351ec0, 0) == 0;
+    if (func_001a8bf8(func_001a8bd0(-1), 3) != 18) r = YS__MUTEX__is_lock(D_00351ec0, 0) == 0;
     return r;
 }
 }  // namespace n001b6070
@@ -2745,7 +2745,7 @@ extern u8 D_00351ec0[] asm("D_00351ec0");
 void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
 s32 YS__SHEET__AllocPart(s32, s32) asm("YS__SHEET__AllocPart");
 s32 func_001d1438(s32) asm("func_001d1438");
-s32 func_0019c090(W8021Owner*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(W8021Owner*) asm("YS__OBJ__is_jump");
 void func_001c8d80(void*, s32) asm("func_001c8d80");
 W8021Obj* TASK_MANAGER__create_thread(u32, u32, u32, void*, s32) asm("TASK_MANAGER__create_thread");
 void func_00102788(u32, u32, u32, void*) asm("func_00102788");
@@ -2783,7 +2783,7 @@ void func_001b60e0(W8021T* t, W8021Owner* o, s32 id, s32 x) {
     D_00351184 = t;
     if (ok(id)) t->f14 = YS__SHEET__AllocPart(1, -1);
     if (t->x == 0) t->x = func_001d1438(t->id);
-    if (func_0019c090(t->owner)) {
+    if (YS__OBJ__is_jump(t->owner)) {
         W8021Owner* ow = t->owner;
         t->flags |= 1;
         if (!isB(ow->f160)) {
@@ -2816,7 +2816,7 @@ extern u8 D_00351ec0[] asm("D_00351ec0");
 void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
 s32 YS__SHEET__AllocPart(s32, s32) asm("YS__SHEET__AllocPart");
 s32 func_001d1438(s32) asm("func_001d1438");
-s32 func_0019c090(W8021Owner*) asm("func_0019c090");
+s32 YS__OBJ__is_jump(W8021Owner*) asm("YS__OBJ__is_jump");
 void func_001c8d80(void*, s32) asm("func_001c8d80");
 W8021Obj* TASK_MANAGER__create_thread(u32, u32, u32, void*, s32) asm("TASK_MANAGER__create_thread");
 void func_00102788(u32, u32, u32, void*) asm("func_00102788");
@@ -2855,7 +2855,7 @@ void u_tail4_001b6298(W8021T* t, W8021Owner* o, s32 id, s32 x) {
     D_00351184 = t;
     if (ok(id)) t->f14 = YS__SHEET__AllocPart(1, -1);
     if (t->x == 0) t->x = func_001d1438(t->id);
-    if (func_0019c090(t->owner)) {
+    if (YS__OBJ__is_jump(t->owner)) {
         W8021Owner* ow = t->owner;
         t->flags |= 1;
         if (!isB(ow->f160)) {
@@ -2896,7 +2896,7 @@ void func_001b6450(u32 a0) {
 
     u32 s1 = (u32)&D_00351eb8;
     if ((*(u32*)(s0 + 0x0c) & 8) == 0) {
-        u32 v0 = func_001c8db8(s1, 0);
+        u32 v0 = YS__MUTEX__is_lock(s1, 0);
         if (v0 != 0) {
             func_001c8d98(s1, 0);
         }
@@ -2932,7 +2932,7 @@ void func_001b6518(u32 a0) {
 
     u32 s1 = (u32)&D_00351eb8;
     if ((*(u32*)(s0 + 0x0c) & 8) == 0) {
-        u32 v0 = func_001c8db8(s1, 0);
+        u32 v0 = YS__MUTEX__is_lock(s1, 0);
         if (v0 != 0) {
             func_001c8d98(s1, 0);
         }

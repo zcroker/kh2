@@ -44,19 +44,19 @@ u32 YS__INDICATION__init_field(u32, u32, u32, u32);
 u32 YS__INDICATION__init_area(u32, u32, u32, u32);
 u32 func_001d9688(u32, u32, u32, u32);
 u32 func_001d9a18(u32, u32, u32, u32);
-u32 func_001e0400(u32, u32, u32, u32);
-u32 func_001e0448(u32, u32, u32, u32);
+u32 shake_wave_set(u32, u32, u32, u32);
+u32 shake_wave_update(u32, u32, u32, u32);
 u32 Tz__LayFile__Init(u32, u32, u32, u32);
 u32 func_00290668(u32, u32, u32, u32);
 u32 func_002b89e4(u32, u32, u32, u32);
 u32 func_002bcd60(u32, u32, u32, u32);
 u32 sceVu0MulMatrix(u32, u32, u32, u32);
-u32 func_002fd310(u32, u32, u32, u32);
+u32 bzero(u32, u32, u32, u32);
 u32 func_002fde18(u32, u32, u32, u32);
-u32 func_002feb28(u32, u32, u32, u32);
-u32 func_002fee78(u32, u32, u32, u32);
+u32 _signal_r(u32, u32, u32, u32);
+u32 sprintf(u32, u32, u32, u32);
 u32 _strtol_r(u32, u32, u32, u32);
-u32 func_00303728(u32, u32, u32, u32);
+u32 _setlocale_r(u32, u32, u32, u32);
 u32 func_00320828(u32, u32, u32, u32);
 
 extern u8 D_0032ba38;
@@ -250,21 +250,21 @@ u32 func_002bd760(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bd760: definition mo
 
 u32 func_002ceae8(u32 a0, u32 a1, u32 a2, u32 a3);  // 002ceae8: moved to src/taito/minigame_base.cpp (linked unit)
 
-u32 func_002f17e0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__LANDING__ReadRequest(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00170518(((u32)(*(u32*)((u32)((u32)&D_00360000) + 15392u))), 0x000003b6u, 0x00000000u, a3);
 }
 
-u32 func_002fed30(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fed30: definition moved into src/newlib/libc/signal.c
+u32 signal(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fed30: definition moved into src/newlib/libc/signal.c
 
 u32 strtol(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ffbb0: definition moved into src/newlib/libc/strtol.c
 
-u32 func_003037c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003037c0: definition moved into src/newlib/libc/locale.c
+u32 setlocale(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003037c0: definition moved into src/newlib/libc/locale.c
 
-u32 func_00321a70(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321a70: definition moved into src/anon/unit_00321728.cpp
+u32 YS__ZONE_BOX__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321a70: definition moved into src/anon/unit_00321728.cpp
 
-u32 func_00321aa0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321aa0: definition moved into src/anon/unit_00321728.cpp
+u32 YS__ZONE_INFINITY__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321aa0: definition moved into src/anon/unit_00321728.cpp
 
-u32 func_00321ad0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321ad0: definition moved into src/anon/unit_00321728.cpp
+u32 YS__ZONE_CYLINDER__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321ad0: definition moved into src/anon/unit_00321728.cpp
 
 u32 func_00321b00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00321b00: definition moved into src/anon/unit_00321728.cpp
 

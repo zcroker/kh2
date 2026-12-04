@@ -605,7 +605,7 @@ extern u8 D_00347e60[] asm("D_00347e60");
 extern u8 D_00347d90[] asm("D_00347d90");
 extern u8* D_00347d5c asm("D_00347d5c");
 extern u8* D_00347d60 asm("D_00347d60");
-u8** func_001a84b0(void) asm("func_001a84b0");
+u8** YS__TREASURE__GetInfo(void) asm("YS__TREASURE__GetInfo");
 void YS__ITEMPIC__ReadImage(u8*) asm("YS__ITEMPIC__ReadImage");
 void func_002361a0(u8*) asm("func_002361a0");
 u32 func_0013a7d0(s32) asm("func_0013a7d0");
@@ -620,7 +620,7 @@ static inline u8* Alloc1382n(u32 n) { Alloc1382* h = D_00347f80->heap; return h-
 void dk__TREASURE_INFO__createEventInfo(void) asm("dk__TREASURE_INFO__createEventInfo");
 void dk__TREASURE_INFO__createEventInfo(void)
 {
-    u8** cfg = func_001a84b0();
+    u8** cfg = YS__TREASURE__GetInfo();
     YS__ITEMPIC__ReadImage(cfg[2]);
     u8* a = Alloc1382n(448);
     *(u8**)a = D_00347f98;

@@ -22,7 +22,7 @@ extern s32 D_00375590;
 void func_002c4390(void);
 void* Tz__Select__Alloc(s32);
 void func_002889f0(void*, s32, s32);
-s32 func_002f1898(void);
+s32 YS__LANDING__GetSqd(void);
 u32 func_002c3268(u8*);
 void Tz__LaySeq__create(u8*, s32, s32, s32, u8*, u32, u8*, s32, s32);
 void func_00139660(u8*);
@@ -104,7 +104,7 @@ struct P44b8 {
 };
 // Menu setup: lays out the item entries two per row (with optional second
 // panel entries), then the record line, the page tabs and their buttons.
-void func_002c44b8(P44b8* p)
+void dk__WM_LANDING__createSelect(P44b8* p)
 {
     void* g;
     s32 h;
@@ -122,7 +122,7 @@ void func_002c44b8(P44b8* p)
     row = 0;
     func_002889f0(g, 8, 1);
     p->grid = g;
-    h = func_002f1898();
+    h = YS__LANDING__GetSqd();
     s32 n = p->n;
     p->n1 = 0;
     p->n2 = 0;

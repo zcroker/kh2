@@ -3,7 +3,7 @@
 // YS::PRIZETABLE (0x1a5b58-0x1a5c08): the prize table, 24-byte entries sorted by id.
 
 extern "C" {
-void* func_002fd248(s32, void*, s32, s32, void*);  // bsearch
+void* bsearch(s32, void*, s32, s32, void*);  // bsearch
 f32 func_002f86f0(f32);
 extern char D_0031f288[];   // the id comparator (an out-of-line inline function)
 }
@@ -19,8 +19,8 @@ void PRIZETABLE::Init(void* t) {
 }
 
 void* PRIZETABLE::Get(s32 id) {
-    void* r = func_002fd248(id, s_table->e, s_table->n, 24, D_0031f288);
-    if (!r) r = func_002fd248(72, s_table->e, s_table->n, 24, D_0031f288);
+    void* r = bsearch(id, s_table->e, s_table->n, 24, D_0031f288);
+    if (!r) r = bsearch(72, s_table->e, s_table->n, 24, D_0031f288);
     return r;
 }
 

@@ -171,8 +171,8 @@ void kn__VU1Draw__makeSendImagePacket(void*, s32, s32, s32, s32, s32, s32, s32, 
 void func_00133c60(void*, void*, s32, s32, s32) asm("func_00133c60");
 static inline void ld1(void* co, void* pkt, s32 cbp, s32 h, void* data) { kn__VU1Draw__makeSendImagePacket(co, cbp, 64, 0, 0, 16, h, 0, data); func_00133c60(pkt, co, 0, 0, 0); }
 /*TARGET 002e6210*/
-void func_002e6210(Tex2e6210* t, void* pkt, s32 tbp) asm("func_002e6210");
-void func_002e6210(Tex2e6210* t, void* pkt, s32 tbp)
+void Ti__Tim2__make_packet(Tex2e6210* t, void* pkt, s32 tbp) asm("Ti__Tim2__make_packet");
+void Ti__Tim2__make_packet(Tex2e6210* t, void* pkt, s32 tbp)
 {
     s16 psm = 0;
     switch (t->img->format) {
@@ -612,11 +612,11 @@ struct Elem64 { u8 d[64] __attribute__((aligned(16))); ~Elem64() {} };
 // 0x002daca0: definition moved into src/anon/unit_002da040.cpp
 
 // delete[] of the 64-byte element array.
-void func_002e70b0(u8* o) asm("func_002e70b0");
+void Ti__Afp__dtor(u8* o) asm("Ti__Afp__dtor");
 // 0x002daca0: definition moved into src/anon/unit_002da040.cpp
 
 // delete[] of the 64-byte element array.
-void func_002e70b0(u8* o) {
+void Ti__Afp__dtor(u8* o) {
     delete[] *(Elem64**)(o + 4);
 }
 }  // namespace n002e70b0
@@ -630,10 +630,10 @@ void Ti__Afp__Data__calc_matrix(u32, u8*, f32) asm("Ti__Afp__Data__calc_matrix")
 /*TARGET 002e7108*/
 // 0x002dea00: definition moved into src/anon/unit_002de3c8.cpp
 
-void func_002e7108(List64* l, f32 x) asm("func_002e7108");
+void Ti__Afp__calc_all_matrix(List64* l, f32 x) asm("Ti__Afp__calc_all_matrix");
 // 0x002dea00: definition moved into src/anon/unit_002de3c8.cpp
 
-void func_002e7108(List64* l, f32 x) {
+void Ti__Afp__calc_all_matrix(List64* l, f32 x) {
     s32 n = l->n;
     for (s32 i = 0; i < n; i++) {
         u8* e = l->arr + i * 64;

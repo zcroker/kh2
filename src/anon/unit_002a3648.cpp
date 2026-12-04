@@ -184,8 +184,8 @@ static inline W78Vec operator-(const W78Vec& a, const W78Vec& b) { W78Vec r; vsu
 s32 Tz__JmTreasure__Cur2WorldId(s32) asm("Tz__JmTreasure__Cur2WorldId");
 s32 func_002a4430(void) asm("func_002a4430");
 s32 func_002a43f0(void) asm("func_002a43f0");
-void func_002ac8e0(s32) asm("func_002ac8e0");
-void func_002ab728(s32) asm("func_002ab728");
+void Tz__JmNewInfo__SetPuzzleInfoFlg(s32) asm("Tz__JmNewInfo__SetPuzzleInfoFlg");
+void Tz__JmNewInfo__SetTreasureFlg(s32) asm("Tz__JmNewInfo__SetTreasureFlg");
 void Tz__JmNewInfo__SetNaviFlg(s32) asm("Tz__JmNewInfo__SetNaviFlg");
 void Tz__JmTreasure__UpdateList(void) asm("Tz__JmTreasure__UpdateList");
 extern u8* D_0035f5e4 asm("D_0035f5e4");
@@ -197,13 +197,13 @@ void Tz__JmTreasure__UpdateNewMark(void) {
     if (func_002a4430()) {
         W78Slot8* e = (W78Slot8*)(id * 8 + (u32)D_0035f5e4 + 4096);
         if (e->on && !e->done) {
-            func_002ac8e0(id);
+            Tz__JmNewInfo__SetPuzzleInfoFlg(id);
             ((W78Slot8*)(id * 8 + (u32)D_0035f5e4 + 4096))->done = 1;
         }
     } else if (func_002a43f0()) {
         W78Slot8* e = (W78Slot8*)(id * 8 + (u32)D_0035f5e4 + 4096);
         if (e->on && !e->done) {
-            func_002ab728(id);
+            Tz__JmNewInfo__SetTreasureFlg(id);
             ((W78Slot8*)(id * 8 + (u32)D_0035f5e4 + 4096))->done = 1;
         }
     } else {

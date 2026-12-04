@@ -13,7 +13,7 @@ void func_00320400(u8*);
 void YS__MISSION2D__init(u8*, s32);
 void func_001d1fa8(u8*);
 void func_001d4d28(u8*);
-void func_002fee78(u8*, const char*, u32, u32);
+void sprintf(u8*, const char*, u32, u32);
 void func_00170518(u8*, s32, s32);
 u32 YS__MISSION__OptionInit(u32);
 extern u8 D_003525c8[];
@@ -153,7 +153,7 @@ extern "C" u32 func_001ba7e0(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a
     self->f528 = 0;
     self->f52c = 0;
     self->f530.f = 1.0f;
-    func_002fee78(self->res, D_0036dbf0, D_0033caf4[0], a2);
+    sprintf(self->res, D_0036dbf0, D_0033caf4[0], a2);
     func_00170518(self->res, 900, 0);
     return YS__MISSION__OptionInit(arg);
 }
@@ -212,7 +212,7 @@ extern "C" u32 ctarget_001baa58(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u3
     self->f528 = 0;
     self->f52c = 0;
     self->f530.f = 1.0f;
-    func_002fee78(self->res, D_0036dbf0, D_0033caf4[0], a2);
+    sprintf(self->res, D_0036dbf0, D_0033caf4[0], a2);
     func_00170518(self->res, 900, 0);
     return YS__MISSION__OptionInit(arg);
 }
@@ -293,8 +293,8 @@ s32 tail4_192048_1971(u16) asm("_Z16u_tail4_00192048jjjj");
 s32 func_001bbb50(void);
 void YS__RECOV__Exec(s32);
 u64 iscol_1971(void) asm("_ZNK2YS13MISSION_TABLE12is_colosseumEv");
-s32 func_001d5668(u8);
-void func_001d5698(u8);
+s32 mission_flag_test(u8);
+void mission_flag_set(u8);
 void YS__MISSION__ShowHelp(u1baa58_start::Obj838*);
 void func_001bbe18(s32);
 void YS__MISSION_CAMERA__start(void*, void*, s32);
@@ -323,8 +323,8 @@ void YS__MISSION__activate(u1baa58_start::Obj838* o)
         }
     }
     if (o->data->xc) {
-        if (!func_001d5668(o->data->x9)) {
-            func_001d5698(o->data->x9);
+        if (!mission_flag_test(o->data->x9)) {
+            mission_flag_set(o->data->x9);
             YS__MISSION__ShowHelp(o);
         }
     }

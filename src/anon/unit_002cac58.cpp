@@ -198,8 +198,8 @@ extern u8 D_00360000 asm("D_00360000");
 extern u8 D_00361da8 asm("D_00361da8");
 
 
-u32 func_002cb0c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002cb0c0");
-u32 func_002cb0c0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 worldmap__CloseUpCamera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) asm("worldmap__CloseUpCamera__dtor_delete");
+u32 worldmap__CloseUpCamera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)((u32)&D_00360000) + 7760u) = (u32)(0x00000000u);
     *(u32*)((u32)(a0) + 0u) = (u32)((u32)&D_00361da8);
     return func_00105110(a0, a1, a2, a3);
@@ -222,17 +222,17 @@ void func_002cb0e8(u32 a0, u32 a1, f32 a2) {
     worldmap__CloseUpCamera__CloseUpCamera(f20, s0, s1, s2);
 
     u32 v0 = func_002c6218();
-    func_002c6228(v0, 2, s0);
+    worldmap__CameraManager__append(v0, 2, s0);
 }
 }  // namespace n002cb0e8
 
 // ---- 002cb160: worldmap::CloseUpCamera::end (from batch_w5.cpp)
 namespace n002cb160 {
 u32 func_002c6218(void) asm("func_002c6218");
-void func_002c6280(u32, u32) asm("func_002c6280");
+void worldmap__CameraManager__remove(u32, u32) asm("worldmap__CameraManager__remove");
 void worldmap_closeup_end(void) asm("_ZN8worldmap13CloseUpCamera3endEv");
 void worldmap_closeup_end(void) {
-    func_002c6280(func_002c6218(), 2);
+    worldmap__CameraManager__remove(func_002c6218(), 2);
 }
 }  // namespace n002cb160
 

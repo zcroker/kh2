@@ -71,7 +71,7 @@ W2dc988Mtx* kn__getProjection(s32);
 void fmatrix_set_identity(W2dc988Mtx*);
 void o2dc988_rotateX(W2dc988Mtx*, f32) asm("_ZN2kn7FMatrix7rotateXEf");
 s32 kn__Vif1__getPacketBuffer(void);
-void func_002e6210(void*, s32, s32);
+void Ti__Tim2__make_packet(void*, s32, s32);
 void Ti__Cord__draw(void*, W2dc988Mtx*, s32, u64);
 }
 

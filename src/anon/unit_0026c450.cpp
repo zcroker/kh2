@@ -1258,7 +1258,7 @@ void func_0026e840(void) asm("func_0026e840");
 void func_00225e28(void) asm("func_00225e28");
 void dk__BGSE__terminate(void) asm("dk__BGSE__terminate");
 void func_002427c0(void) asm("func_002427c0");
-void func_00197e68(void) asm("func_00197e68");
+void YS__EVENT__SetSkipFlag(void) asm("YS__EVENT__SetSkipFlag");
 void func_00287da0(void) asm("func_00287da0");
 void func_00242660(s32) asm("func_00242660");
 extern u32 D_0035f10c asm("D_0035f10c");
@@ -1309,7 +1309,7 @@ void Tz__Selector__CtrlSelector(s32 a0) {
             dk__BGSE__terminate();
             func_00242790();
             func_002427c0();
-            func_00197e68();
+            YS__EVENT__SetSkipFlag();
             break;
         }
         D_0035f120 = r;

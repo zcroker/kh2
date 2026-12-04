@@ -66,7 +66,7 @@ extern E1817 D_0036c710[14];
 // 001817f0: moved to src/yasui/libys/progress.cpp
 
 s32 func_001c0cd8(void*);
-s32 func_0019c090(void*);  // obj_is_enabled
+s32 YS__OBJ__is_jump(void*);  // obj_is_enabled
 // 001886d0: moved to src/anon/unit_00188550.cpp
 s32 func_001886d0(u8* o);
 }
@@ -224,7 +224,7 @@ Vq func_002cb7c8(u32, u32);
 extern Vq D_01e2be20;
 // 002e3b88: moved to src/anon/unit_002e2f08.cpp
 
-void func_002e9d08(u32, u32, const Vq&, const Vq&, s32, s32, s32);
+void Ts__TARGET_SEARCHER__operator_call(u32, u32, const Vq&, const Vq&, s32, s32, s32);
 void Ts__trap_target_seracher_search(u32* o);  // 0x002e7c18: definition moved into src/anon/unit_002e7b10.cpp
 
 struct Bigint { void* next; s32 k; s32 maxwds; s32 sign; s32 wds; u32 x[1]; };

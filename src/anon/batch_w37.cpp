@@ -80,7 +80,7 @@ void YS__trap_enemy_count_damager(s32* out);  // 0x0018f3a8: definition moved in
 
 extern u32 D_0034f240;
 s32 func_00197920(void);
-s32 func_001c8db8(void*, u32);
+s32 YS__MUTEX__is_lock(void*, u32);
 extern u8 D_00351ec8[];
 // 00191a50: moved to src/yasui/libys/status.cpp
 
@@ -112,7 +112,7 @@ u8* YS__PRIZE_PO__appear(void*, void*, void*, u32);
 void func_001cba90(void);
 u8* YS__PRIZE_PO__AppearForPO08(void* a, s32 i);  // 0x001cbeb8: definition moved into src/anon/unit_001ca8e0.cpp
 
-void func_001980d0(void*, u32, u32);
+void YS__STDOBJ__STDOBJ_base(void*, u32, u32);
 void YS__CROWDOBJ__inc_child(void*);
 extern u8 D_00352140[];
 extern u8 D_01d5b9e0[];
@@ -227,7 +227,7 @@ void Ti__MGOarashi__set_current_tornado(void*, void*);
 void Ti__MGOarashi__task_pre_exec(void* a);  // 0x002d25f0: definition moved into src/anon/unit_002d2498.cpp
 
 typedef s32 (*VFnB)(void*);
-s32 func_002ee040(u8* p);  // 0x002ee040: definition moved into src/anon/unit_002ecdb0.cpp
+s32 menu__Widget__updateAll(u8* p);  // 0x002ee040: definition moved into src/anon/unit_002ecdb0.cpp
 
 void sceVu0CopyVector(void*, u32);  // memcpy16
 
@@ -241,12 +241,12 @@ extern u8 D_00347e60[];
 extern u8 D_00347f98[];
 extern u8* D_00347f80_p asm("D_00347f80");
 typedef void (*VFn2)(void*, void*);
-void func_0031b000(u8* p);  // 0x0031b000: definition moved into src/anon/unit_003197d0.cpp
+void dk__COMMAND_ONE__dtor_delete(u8* p);  // 0x0031b000: definition moved into src/anon/unit_003197d0.cpp
 
 void func_002361d0(void*);
 extern u8 D_0034a800[];
 extern u8 D_00348608[];
-void func_0031b648(u8* p);  // 0x0031b648: definition moved into src/anon/unit_003197d0.cpp
+void dk__GAUGE_PARTY__dtor(u8* p);  // 0x0031b648: definition moved into src/anon/unit_003197d0.cpp
 }
 
 extern "C" void func_0013ee88(void*);

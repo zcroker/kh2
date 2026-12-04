@@ -56,13 +56,13 @@ void func_002ef258(u8* d, LayoutRes2ef258* s) {
     *(LayoutRes2ef258*)(d + 64) = *s;
 }
 
-void func_002ef328(u8* p, void* a) {
+void menu__LayoutWidget__update(u8* p, void* a) {
     YI__LAYOUT__Control(p + 64, a);
 }
 
 void func_002ef618(void);
 
-void func_002ef340(u8* t, Pos2ef340 a, Rgba2ef340 b) {
+void menu__LayoutWidget__draw(u8* t, Pos2ef340 a, Rgba2ef340 b) {
     YI__LAYOUT__Draw(t + 64);
     func_002ef618();
 }

@@ -168,7 +168,7 @@ void func_0028cc40(void* a);  // 0028cc40: moved to src/anon/unit_0028c878.cpp
 
 void func_002bd188(u32 a, u32 b);  // 0x002bd188: definition moved into src/anon/unit_002bc978.cpp
 
-s32 func_002cb708(u8* p);  // 0x002cb708: definition moved into src/taito/path.cpp
+s32 Ti__Path__dtor_delete(u8* p);  // 0x002cb708: definition moved into src/taito/path.cpp
 
 // Deleting destructor: reset vtable, run base dtor, free.
 void func_002ddb80(void** p);  // 0x002ddb80: definition moved into src/anon/unit_002dd650.cpp

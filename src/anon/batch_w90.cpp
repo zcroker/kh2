@@ -93,7 +93,7 @@ extern u8* D_00352130;
 // 0017e138: moved to src/yasui/libys/friend.cpp
 
 // 00194318: step a fade level by +-16 (clamped 0..128) and apply it to two colour entries.
-u8* func_001bfd60(void*, u32);
+u8* YS__PARTS_COLOR__get_work(void*, u32);
 void YS__OBJ__exec_pirate(u8* self);  // 0x00194318: definition moved into src/anon/unit_00193be8.cpp
 
 // 001a2340: apply percentage bonuses gated by ability flags.
@@ -277,12 +277,12 @@ struct Flags { u8 pad[136]; u32 a136[41]; u32 a300[4]; u32 a316[8]; };
 Flags* func_002a9d68(void);
 s32 func_002a9f50(s32);
 u8* func_00294000(s32);
-s32 func_002ab180(s32);
+s32 Tz__JmNewInfo__isMiniGameHist(s32);
 extern Flags* D_0035f610;
 static inline u32 Bit(u32* a, u32 i) { return a[i >> 5] & (1 << (i & 31)); }
 s32 Tz__JmNewInfo__isWorldCharaHist(s32 id);  // 0x002aa148: definition moved into src/anon/unit_002a99c8.cpp
 
-s32 func_002aa378(s32 id);  // 0x002aa378: definition moved into src/anon/unit_002a99c8.cpp
+s32 Tz__JmNewInfo__isAnsemHist(s32 id);  // 0x002aa378: definition moved into src/anon/unit_002a99c8.cpp
 
 s32 Tz__JmNewInfo__isWorldMiniGameHist(s32 id);  // 0x002ab368: definition moved into src/anon/unit_002a99c8.cpp
 
@@ -304,7 +304,7 @@ s32 func_00190140(void*);
 f32 YS__TARGET__get_dist(void*, void*);
 double fptodp(f32);  // float_to_double
 s32 dpcmp(double, double);  // double_compare
-void func_002ed630(void*);
+void Ts__TRINITY_SHOT_EFFECT__exec_move(void*);
 void func_002ed720(void*);
 u32 func_002ed830(void*);
 void func_002ed8c0(void);
@@ -317,8 +317,8 @@ struct NoTail2 { ~NoTail2() {} };
 extern u8 D_0035e1b8[];
 extern u8 D_00347f98[];
 void func_00239870(void*);
-void func_0031a840(void*);
-void func_00322228(u8* self);  // 0x00322228: definition moved into src/anon/unit_00321728.cpp
+void dk__Obj2D__dtor_base(void*);
+void sa__MUSICAL_COMBO__dtor(u8* self);  // 0x00322228: definition moved into src/anon/unit_00321728.cpp
 
 }
 

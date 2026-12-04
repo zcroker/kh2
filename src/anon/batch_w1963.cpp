@@ -10,7 +10,7 @@ extern char* D_00350a28;
 extern s32 D_0033caf4;
 extern s8 D_0036d740[8], D_0036d748[8], D_0036d750[8];
 void YS__FONT__InitTexture(void);
-void func_002fee78(char*, const char*, ...);
+void sprintf(char*, const char*, ...);
 void* YS__DATABUFF__ReadBar(void*);
 W1963Res* bar_find_nth(void*, s32, s32);
 W1963Res* bar_find_named(void*, s32, s32, s32);

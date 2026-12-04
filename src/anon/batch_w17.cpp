@@ -111,7 +111,7 @@ void YS__OBJENTRY__ReadRequest(u32, u32, u32);
 
 
 extern u8* D_01d5ba0c;
-u8 func_002fd248_u8(u32, void*, u32, u32, void*) asm("func_002fd248");
+u8 func_002fd248_u8(u32, void*, u32, u32, void*) asm("bsearch");
 extern u32 D_003216a8;
 // 001d30c0: moved to src/anon/unit_001d30b0.cpp
 
@@ -139,7 +139,7 @@ void Tz__MenuObj__SetScale(u8* p, s32 i, f32 x, f32 y, f32 z);  // 0x0023e918: d
 void func_0023f628(u8* p, u32 a);  // 0x0023f628: definition moved into src/anon/unit_0023f5b8.cpp
 
 void Tz__McSys__randomize_buffer(void*);
-void func_002ef938(u32);
+void SysDataKH2__Init(u32);
 void func_002421c0(u8* p);  // 0x002421c0: definition moved into src/anon/unit_00241fd0.cpp
 
 u8* func_001058e8(void);
@@ -172,8 +172,8 @@ void func_00276c50(u32, u32);
 void func_002a03a0(void);  // 0x002a03a0: definition moved into src/anon/unit_0029f938.cpp
 
 void func_002c6380(void);
-void func_002c6190(void*);
-void func_002c6158(u32* p);  // 0x002c6158: definition moved into src/worldmap/cameramanager.cpp
+void worldmap__CameraManager__initialize(void*);
+void worldmap__CameraManager__ctor(u32* p);  // 0x002c6158: definition moved into src/worldmap/cameramanager.cpp
 
 extern u32 D_00362428;
 void func_002cfeb0(void*, u32, u32, u32);  // obj_init_field1416_bit800
