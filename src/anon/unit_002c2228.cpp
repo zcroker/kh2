@@ -200,14 +200,14 @@ void Menu_toJiminy(s32 index) {
 // ---- 002c24e0 from src/anon/tiny_auto80_queue.cpp
 namespace n002c24e0 {
 u32 Tz__Jiminy__AreaWorld2JmWorld(...) asm("Tz__Jiminy__AreaWorld2JmWorld");
-void func_00294288(...) asm("func_00294288");
+void jminfo_get_story_msg_ids(...) asm("jminfo_get_story_msg_ids");
 u32 func_00192048(...) asm("func_00192048");
 void func_002c24e0(u32 a0) asm("_Z13func_002c24e0j");
 void func_002c24e0(u32 a0) {
     u32 out0;
     u32 out1;
     u32 v0 = Tz__Jiminy__AreaWorld2JmWorld(a0);
-    func_00294288(v0, (u32)&out0, (u32)&out1);
+    jminfo_get_story_msg_ids(v0, (u32)&out0, (u32)&out1);
     func_00192048(out0);
 }
 }  // namespace n002c24e0
@@ -215,14 +215,14 @@ void func_002c24e0(u32 a0) {
 // ---- 002c2518 from src/anon/tiny_auto80_queue.cpp
 namespace n002c2518 {
 u32 Tz__Jiminy__AreaWorld2JmWorld(...) asm("Tz__Jiminy__AreaWorld2JmWorld");
-void func_00294288(...) asm("func_00294288");
+void jminfo_get_story_msg_ids(...) asm("jminfo_get_story_msg_ids");
 u32 func_00192048(...) asm("func_00192048");
 void func_002c2518(u32 a0) asm("_Z13func_002c2518j");
 void func_002c2518(u32 a0) {
     u32 out0;
     u32 out1;
     u32 v0 = Tz__Jiminy__AreaWorld2JmWorld(a0);
-    func_00294288(v0, (u32)&out0, (u32)&out1);
+    jminfo_get_story_msg_ids(v0, (u32)&out0, (u32)&out1);
     func_00192048(out1);
 }
 }  // namespace n002c2518

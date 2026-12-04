@@ -349,11 +349,11 @@ s32 check_global_blocks(void) asm("check_global_blocks");
 u16* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 // list_entry_by_index_checked
 void YS__ITEM__Get(u16, s32, s32) asm("YS__ITEM__Get");
-u32 func_002b1aa0(void) asm("func_002b1aa0");
+u32 jmpuzzle_get_image_help_msg(void) asm("jmpuzzle_get_image_help_msg");
 u32 func_00192048__83558(u32) asm("func_00192048");
 void func_002b1af0(void) asm("func_002b1af0");
 void func_00139580(u8*) asm("func_00139580");
-void func_002817b8(void) asm("func_002817b8");
+void itempicdraw_reset_state(void) asm("itempicdraw_reset_state");
 void func_00287c30(void) asm("func_00287c30");
 void func_00287cc0(s32) asm("func_00287cc0");
 void Tz__JmPuzzle__UpdateHelpMess(void) asm("Tz__JmPuzzle__UpdateHelpMess");
@@ -375,10 +375,10 @@ void Tz__JmPuzzle__CtrlItemGet(void)
         if (check_global_blocks()) return;
         YS__ITEM__Get(*Tz__JmPuzzle__GetImageInfo(-1), 100, 0);
         u8* o = D_0035f634__83558 + 22468;
-        *(u32*)(o + 408) = func_00192048__83558(func_002b1aa0());
+        *(u32*)(o + 408) = func_00192048__83558(jmpuzzle_get_image_help_msg());
         func_002b1af0();
         func_00139580(D_0035f634__83558 + 24212);
-        func_002817b8();
+        itempicdraw_reset_state();
         func_00287c30();
         func_00287cc0(1);
         Tz__JmPuzzle__UpdateHelpMess();
@@ -402,7 +402,7 @@ void Tz__JmPuzzle__CtrlItemGet(void)
 namespace n002b1660 {
 s32 func_00139d78(u32) asm("func_00139d78");
 extern u8* D_0035f634 asm("D_0035f634");
-u8 func_00281be0(void) asm("func_00281be0");
+u8 cmitem_is_exist_help(void) asm("cmitem_is_exist_help");
 // 0x002abdc8: definition moved into src/anon/unit_002a99c8.cpp
 
 // The empty-destructor local keeps the final call from becoming a tail call.
@@ -415,7 +415,7 @@ void check_global_blocks(void) {
     if (func_00139d78((u32)(D_0035f634 + 22904))) return;
     if (func_00139d78((u32)(D_0035f634 + 23340))) return;
     if (func_00139d78((u32)(D_0035f634 + 23776))) return;
-    func_00281be0();
+    cmitem_is_exist_help();
 }
 }  // namespace n002b1660
 
@@ -561,10 +561,10 @@ extern u32 D_00374ca8 asm("D_00374ca8");
 /*TARGET 002b1aa0*/
 // 0x00295228: definition moved into src/anon/unit_00292e60.cpp
 
-u32 func_002b1aa0(void) asm("func_002b1aa0");
+u32 jmpuzzle_get_image_help_msg(void) asm("jmpuzzle_get_image_help_msg");
 // 0x00295228: definition moved into src/anon/unit_00292e60.cpp
 
-u32 func_002b1aa0(void) {
+u32 jmpuzzle_get_image_help_msg(void) {
     u32 f = *Tz__JmPuzzle__GetImageInfo(-1);  // list_entry_by_index_checked
     if (f & 0x04000000) return 20690;
     if (f & 0x10000000) return D_00374ca4;

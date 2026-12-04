@@ -36,7 +36,7 @@ void Tz__CmTutorial__Setup(void) {
     u8* p = (u8*)D_0035f2b4;
     p += (s32)(s8)p[14];
 
-    func_00283eb8((u32)work1, (s32)(s8)p[4]);
+    cmtutorial_make_gra_name((u32)work1, (s32)(s8)p[4]);
     func_00253b30((u32)work0, (u32)work1);
     func_00170518((u32)work0, 5100, 0);
     func_00170888(0);
@@ -53,7 +53,7 @@ void func_00283fb0(void) {
     u8 work1[32];
     u8* p = (u8*)D_0035f2b4;
 
-    func_00283eb8((u32)work1, (s32)(s8)p[(s32)(s8)p[14] + 4]);
+    cmtutorial_make_gra_name((u32)work1, (s32)(s8)p[(s32)(s8)p[14] + 4]);
     func_00253b30((u32)work0, (u32)work1);
 
     Tz__MenuFile__alloc(D_0035f2b0, (u32)work0, 24);

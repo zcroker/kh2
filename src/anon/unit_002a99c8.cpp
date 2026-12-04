@@ -170,28 +170,28 @@ u32 JmNewInfo::GetSram() {
 
 // 002a9d88 (was src/tozawa/jm_newinfo.cpp)
 namespace Tz { // method 002a9d88
-void func_002a9df0(...) asm("func_002a9df0");
+void Tz__JmNewInfo__CheckChara(...) asm("Tz__JmNewInfo__CheckChara");
 void Tz__JmNewInfo__CheckAnsem(...) asm("Tz__JmNewInfo__CheckAnsem");
 void Tz__JmNewInfo__CheckAlbum(...) asm("Tz__JmNewInfo__CheckAlbum");
 void Tz__JmNewInfo__CheckBattle(...) asm("Tz__JmNewInfo__CheckBattle");
-void func_002aabe8(...) asm("func_002aabe8");
+void jmnewinfo_check_quest(...) asm("jmnewinfo_check_quest");
 void Tz__JmNewInfo__CheckMiniGame(...) asm("Tz__JmNewInfo__CheckMiniGame");
 void Tz__JmNewInfo__CheckTreasure(...) asm("Tz__JmNewInfo__CheckTreasure");
 void Tz__JmNewInfo__CheckNavi(...) asm("Tz__JmNewInfo__CheckNavi");
 void Tz__JmNewInfo__CheckSynthesis(...) asm("Tz__JmNewInfo__CheckSynthesis");
-void func_002abe28(...) asm("func_002abe28");
+void Tz__JmNewInfo__CheckStory(...) asm("Tz__JmNewInfo__CheckStory");
 void Tz__JmNewInfo__CheckPuzzle(...) asm("Tz__JmNewInfo__CheckPuzzle");
 void JmNewInfo::CheckAll() {
-    func_002a9df0();
+    Tz__JmNewInfo__CheckChara();
     Tz__JmNewInfo__CheckAnsem();
     Tz__JmNewInfo__CheckAlbum();
     Tz__JmNewInfo__CheckBattle();
-    func_002aabe8();
+    jmnewinfo_check_quest();
     Tz__JmNewInfo__CheckMiniGame();
     Tz__JmNewInfo__CheckTreasure();
     Tz__JmNewInfo__CheckNavi();
     Tz__JmNewInfo__CheckSynthesis();
-    func_002abe28();
+    Tz__JmNewInfo__CheckStory();
     Tz__JmNewInfo__CheckPuzzle();
 }
 }  // Tz
@@ -205,9 +205,9 @@ BitInfo* func_00294000(s32) asm("func_00294000");
 union PtrWord { u32* p; u32 u; };
 extern PtrWord D_0035f610 asm("D_0035f610");
 // 002a9df0: clear the bits that are also set in the other set
-void func_002a9df0(void) asm("func_002a9df0");
+void Tz__JmNewInfo__CheckChara(void) asm("Tz__JmNewInfo__CheckChara");
 // 002a9df0: clear the bits that are also set in the other set
-void func_002a9df0(void)
+void Tz__JmNewInfo__CheckChara(void)
 {
     u32* other = func_002a9d68();
     func_00294020(D_0035f610.p);
@@ -249,8 +249,8 @@ struct Lst { u8 p0[8]; s32 n; };
 extern u32* D_0035f610 asm("D_0035f610");
 u32* func_002a9d68(void) asm("func_002a9d68");
 Lst* func_00294000(s32) asm("func_00294000");
-s32 func_002a9f50(s32 id) asm("func_002a9f50");
-s32 func_002a9f50(s32 id)
+s32 Tz__JmNewInfo__isCharaHist(s32 id) asm("Tz__JmNewInfo__isCharaHist");
+s32 Tz__JmNewInfo__isCharaHist(s32 id)
 {
     s32 r = 1;
     u32* bits = func_002a9d68();
@@ -278,9 +278,9 @@ s32 func_002a9f50(s32 id)
 namespace n002aa048 {
 u32* func_002a9d68(void) asm("func_002a9d68");
 // Sets bit n in the bitmap returned by func_002a9d68.
-void func_002aa048(u32 n) asm("func_002aa048");
+void Tz__JmNewInfo__SetCharaFlg(u32 n) asm("Tz__JmNewInfo__SetCharaFlg");
 // Sets bit n in the bitmap returned by func_002a9d68.
-void func_002aa048(u32 n) {
+void Tz__JmNewInfo__SetCharaFlg(u32 n) {
     u32* b = func_002a9d68();
     u32 bit = 1 << (n & 31);
     if (!(b[n >> 5] & bit)) b[n >> 5] |= bit;
@@ -317,7 +317,7 @@ s32 Tz__JmNewInfo__isWorldCharaNew(s32 id)
 namespace n002aa148 {
 // 002aa148 / 002aa378 / 002ab368: test unlock bits against the "available" mask.
 JmSram* func_002a9d68(void) asm("func_002a9d68");
-s32 func_002a9f50(s32) asm("func_002a9f50");
+s32 Tz__JmNewInfo__isCharaHist(s32) asm("Tz__JmNewInfo__isCharaHist");
 u8* func_00294000(s32) asm("func_00294000");
 extern JmSram* D_0035f610 asm("D_0035f610");
 s32 Tz__JmNewInfo__isWorldCharaHist(s32 id) asm("Tz__JmNewInfo__isWorldCharaHist");
@@ -326,7 +326,7 @@ s32 Tz__JmNewInfo__isWorldCharaHist(s32 id)
     s32 r = 1;
     JmSram* bits = func_002a9d68();
     if (id < 0) {
-        r = func_002a9f50(-1);
+        r = Tz__JmNewInfo__isCharaHist(-1);
     } else {
         u8* tbl = func_00294000(3);
         s32 n = ((JmDataHdr*)tbl)->count;
@@ -713,8 +713,8 @@ T2aabe8* func_00294000_2aabe8(s32) asm("func_00294000");
 JmSram* func_002a9d68_2aabe8() asm("func_002a9d68");
 s32 func_002a99c8_2aabe8(E2aabe8*) asm("Tz__JmQuest__GetQuestStat");
 extern JmSram* D_0035f610_2aabe8 asm("D_0035f610");
-void func_002aabe8() asm("func_002aabe8");
-void func_002aabe8()
+void jmnewinfo_check_quest() asm("jmnewinfo_check_quest");
+void jmnewinfo_check_quest()
 {
     s32 i = 0;
     JmSram* save = func_002a9d68_2aabe8();
@@ -1385,8 +1385,8 @@ T2abe28* func_00294000_2abe28(s32) asm("func_00294000");
 s32 func_00294268_2abe28(E2abe28*) asm("func_00294268");
 extern JmSram* D_0035f610_2abe28 asm("D_0035f610");
 JmSram* func_002a9d68_2abe28() asm("func_002a9d68");
-void func_002abe28() asm("func_002abe28");
-void func_002abe28()
+void Tz__JmNewInfo__CheckStory() asm("Tz__JmNewInfo__CheckStory");
+void Tz__JmNewInfo__CheckStory()
 {
     s32 i = 0;
     s32 prev = -1;
@@ -1806,7 +1806,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-s32 func_002a9f50(s32) asm("func_002a9f50");
+s32 Tz__JmNewInfo__isCharaHist(s32) asm("Tz__JmNewInfo__isCharaHist");
 s32 Tz__JmNewInfo__isAnsemHist(s32) asm("Tz__JmNewInfo__isAnsemHist");
 s32 Tz__JmNewInfo__isBattleHist(s32) asm("Tz__JmNewInfo__isBattleHist");
 s32 Tz__JmNewInfo__isWorldQuestHist(s32) asm("Tz__JmNewInfo__isWorldQuestHist");
@@ -1823,7 +1823,7 @@ s32 Tz__JmNewInfo__isWorldHist(s32 a) asm("Tz__JmNewInfo__isWorldHist");
 s32 Tz__JmNewInfo__isWorldHist(s32 a)
 {
     if (a == 15) {
-        if (!func_002a9f50(-1)) return 0;
+        if (!Tz__JmNewInfo__isCharaHist(-1)) return 0;
         if (!Tz__JmNewInfo__isAnsemHist(-1)) return 0;
         if (!Tz__JmNewInfo__isBattleHist(-1)) return 0;
         if (!Tz__JmNewInfo__isWorldQuestHist(-1)) return 0;
@@ -2028,7 +2028,7 @@ extern u32 D_0035f62c asm("D_0035f62c");
 extern u32 D_0035f628 asm("D_0035f628");
 void Tz__JmComplete__Init(void) asm("Tz__JmComplete__Init");
 void Tz__JmComplete__CheckAll(void) asm("Tz__JmComplete__CheckAll");
-void func_002ae280(u32*, u32*) asm("func_002ae280");
+void Tz__JmComplete__CheckDiagram(u32*, u32*) asm("Tz__JmComplete__CheckDiagram");
 void func_002aceb0(void) asm("func_002aceb0");
 // 002e9b58: moved to src/anon/unit_002e9a00.cpp
 
@@ -2043,7 +2043,7 @@ s32 wtarget_002ad018(u32, u32, u32, u32) {
     u32 a, b;
     b = 0;
     a = 0;
-    func_002ae280(&a, &b);
+    Tz__JmComplete__CheckDiagram(&a, &b);
     D_0035f62c += a;
     D_0035f628 += b;
     func_002aceb0();
@@ -2642,8 +2642,8 @@ struct E2ae280 { u8 b[12]; };
 struct T2ae280 { u8 pad[8]; s32 n; u8 pad2[4]; E2ae280 e[1]; };
 T2ae280* func_00294000_2ae280(s32) asm("func_00294000");
 s32 Tz__JmInfo__isEnableDiagramChara(E2ae280*) asm("Tz__JmInfo__isEnableDiagramChara");
-void func_002ae280(s32* cnt, s32* total) asm("func_002ae280");
-void func_002ae280(s32* cnt, s32* total)
+void Tz__JmComplete__CheckDiagram(s32* cnt, s32* total) asm("Tz__JmComplete__CheckDiagram");
+void Tz__JmComplete__CheckDiagram(s32* cnt, s32* total)
 {
     s32 i = 0;
     T2ae280* t = func_00294000_2ae280(5);

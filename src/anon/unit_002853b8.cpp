@@ -181,8 +181,8 @@ extern u32 D_0035f2dc asm("D_0035f2dc");
 u32 func_0028acc8(...) asm("func_0028acc8");
 u32 func_00139d78(...) asm("func_00139d78");
 /*TARGET 00285728*/
-u32 func_00285728() asm("_Z13func_00285728v");
-u32 func_00285728() {
+u32 Tz__Ending__isExistWin() asm("_Z22Tz__Ending__isExistWinv");
+u32 Tz__Ending__isExistWin() {
     u32 v0 = func_00139d78((void*)(*(u32*)(u32)&D_0035f2d8));
     if (v0 == 0u) {
         v0 = func_0028acc8(*(u32*)(u32)&D_0035f2dc);
@@ -261,8 +261,8 @@ u32* func_002859a0(void) asm("func_002859a0");
 void func_00106420(void*) asm("func_00106420");
 extern union { u32* p; u8 c; } D_0035f2e4 asm("D_0035f2e4");
 /*TARGET 00285910*/
-void func_00285910(void) asm("func_00285910");
-void func_00285910(void) {
+void cmnewflg_commit_temp_flags(void) asm("cmnewflg_commit_temp_flags");
+void cmnewflg_commit_temp_flags(void) {
     u32* dst = func_002859a0();
     s32 i = 0;
     do {
@@ -458,8 +458,8 @@ namespace n00285f50 {
 // Sets bit `i` in the bitset returned by func_002859a0 (if not already set).
 extern "C" u32* func_002859a0(void) asm("func_002859a0");
 /*TARGET 00285f50*/
-void func_00285f50(void* a) asm("_Z13func_00285f50Pv");
-void func_00285f50(void* a) {
+void cmnewflg_set_sram_bit(void* a) asm("_Z21cmnewflg_set_sram_bitPv");
+void cmnewflg_set_sram_bit(void* a) {
     u32 i = (u32)a;
     u32* bits = func_002859a0();
     u32* w = (u32*)((i >> 5) * 4 + (u32)bits);
@@ -579,10 +579,10 @@ s32 Tz__CmNewFlg__isMagicHist(s32 id)
 
 // 00286280 (was src/anon/tiny.cpp)
 namespace n00286280 {
-void func_00285f50(void*) asm("_Z13func_00285f50Pv");
+void cmnewflg_set_sram_bit(void*) asm("_Z21cmnewflg_set_sram_bitPv");
 /*TARGET 00286280*/
 void Tz__CmNewFlg__SetMagicFlg(BD_VALUE* bd) asm("_Z25Tz__CmNewFlg__SetMagicFlgP8BD_VALUE");
-void Tz__CmNewFlg__SetMagicFlg(BD_VALUE* bd) { func_00285f50(bd); }
+void Tz__CmNewFlg__SetMagicFlg(BD_VALUE* bd) { cmnewflg_set_sram_bit(bd); }
 }  // namespace n00286280
 
 // 00286298 (was src/anon/batch_w8004.cpp)
@@ -687,11 +687,11 @@ u8* func_002859a0(void) asm("func_002859a0");
 // 0x00262208: definition moved into src/anon/unit_0025f6b8.cpp
 
 // Sets a bit in the flag array at +204 if not already set.
-void func_002865d0(u32 bit) asm("func_002865d0");
+void cmnewflg_set_sram_bit_204(u32 bit) asm("cmnewflg_set_sram_bit_204");
 // 0x00262208: definition moved into src/anon/unit_0025f6b8.cpp
 
 // Sets a bit in the flag array at +204 if not already set.
-void func_002865d0(u32 bit) {
+void cmnewflg_set_sram_bit_204(u32 bit) {
     u32* a = (u32*)(func_002859a0() + 204);
     u32 i = bit >> 5;
     u32 m = 1 << (bit & 31);

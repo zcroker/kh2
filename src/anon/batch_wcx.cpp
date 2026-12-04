@@ -143,7 +143,7 @@ extern u8* D_0035edcc;
 extern u8* D_0035edd0;
 s32 func_002892f8(u8*);
 s32 func_0028acc8(u8*);
-void func_00288e88(u8*);
+void select_clear_items(u8*);
 
 void func_0024dea8(void);  // 0x0024dea8: definition moved into src/anon/unit_0024cda8.cpp
 
@@ -476,7 +476,7 @@ extern u8* D_0035ee34;
 extern u8* D_0035ee38;
 s32 func_002892f8(u8*);
 s32 func_0028acc8(u8*);
-void func_00288e88(u8*);
+void select_clear_items(u8*);
 void lmmu_clear_select_items(void);  // 0x00250698: definition moved into src/anon/unit_0024fbd0.cpp
 
 extern u8* D_0035f01c;
@@ -486,8 +486,8 @@ void func_0028b1b0(u8*, u32);
 s32 test_bit_field32(u8*, s32);  // test_bit_field32
 void Tz__Select__SetCurrent(u8*, s32, s32, s32, s32);
 void func_00287cc0(s32);
-void func_0026cb38(void);
-void func_0026c760(void);  // 0x0026c760: definition moved into src/anon/unit_0026c450.cpp
+void cmparty_update_help_mess(void);
+void Tz__CmParty__Setup2ndSel(void);  // 0x0026c760: definition moved into src/anon/unit_0026c450.cpp
 
 // Tz::Jiminy::Init
 extern u8* D_0035f010;
@@ -560,7 +560,7 @@ extern "C" {
 s32 sa__MUSICAL__getScore(u8*);  // get_global_36dac4
 void YI__SEQUENCE__SetScaleY(u8*, f32);  // obj_set_float312_and_flags
 static inline f32 Clamp(f32 v, f32 lo, f32 hi) { return v < lo ? lo : (hi < v ? hi : v); }
-f32 func_0028f1e0(f32* a, f32* b, f32 x);  // 0028f1e0: moved to src/anon/unit_0028f1e0.cpp
+f32 hermite_key_interp(f32* a, f32* b, f32 x);  // 0028f1e0: moved to src/anon/unit_0028f1e0.cpp
 }
 extern "C" {
 }
@@ -737,7 +737,7 @@ extern u8* D_0035ee70;
 void Tz__CANA__SetNewFlag(s32 i);  // 0x00252660: definition moved into src/anon/unit_00250fb8.cpp
 extern u8* D_0035f264;
 extern u32 D_0035f250;
-void func_002806a0(void);
+void gumipause_is_exist_advice_gra(void);
 u32 func_0023f1b0(u32);
 u32 func_0023c4b8(u32, s32);
 u32 func_00236ca8(u8*, s32);
@@ -766,7 +766,7 @@ void Selector_CreateHelpGra(u8*, u32, u32, u32) asm("_ZN2Tz8Selector13CreateHelp
 extern s8* D_0035f5d4;
 void Tz__JmDiagram__GetCharaIdx(void);
 s32 Tz__JmNewInfo__isCharaNew(s32);
-s32 func_002a9f50(s32);
+s32 Tz__JmNewInfo__isCharaHist(s32);
 u8* func_00294000(s32);
 s32 Tz__JmNewInfo__isQuestNew(s32);  // test_bit_global_d
 extern u8* D_0035f610;
@@ -1166,7 +1166,7 @@ void func_001391c8(u8*, u32, u32);
 void Tz__MultiSeq__create(u8*, s32);
 void func_0028e190(u8*, s32);
 void func_0028e3b8(u8*, s32, u32, u32, s16);
-void func_0028e0d8(u8* p, u32 a1, u32 a2, u32 a3, s16* list, s32 n, u32 t2);  // 0028e0d8: moved to src/anon/unit_0028c878.cpp
+void multiseq_create_list(u8* p, u32 a1, u32 a2, u32 a3, s16* list, s32 n, u32 t2);  // 0028e0d8: moved to src/anon/unit_0028c878.cpp
 extern u8* D_0035f480;
 s16* record884_type_index(s32);  // record884_type_index
 void func_00138c10(u8*, s32);
@@ -1388,7 +1388,7 @@ extern u8* D_0035ece8;
 extern u8* D_0035ecec;
 s32 func_002892f8(u8*);
 s32 func_0028acc8(u8*);
-void func_00288e88(u8*);
+void select_clear_items(u8*);
 void func_00244888(void);  // 0x00244888: definition moved into src/anon/unit_00242478.cpp
 struct E6 { s16 a, b, c; };
 extern s32 D_0035ee2c;
@@ -1448,7 +1448,7 @@ extern s8 D_0035f5fc;
 extern s8 D_0035f5fd;
 void func_00106420(u8*);
 typedef void (*VFn)(u8*);
-void func_002a6970(void);  // 0x002a6970: definition moved into src/anon/unit_002a5a90.cpp
+void Tz__JmSynthe__Exit(void);  // 0x002a6970: definition moved into src/anon/unit_002a5a90.cpp
 }
 
 }
@@ -1708,7 +1708,7 @@ extern u8* D_0035ed20;
 extern u8* D_0035ed24;
 s32 func_002892f8(u8*);
 s32 func_0028acc8(u8*);
-void func_00288e88(u8*);
+void select_clear_items(u8*);
 void func_00246708(void);  // 0x00246708: definition moved into src/anon/unit_00242478.cpp
 extern u8 D_0035f0e8;
 extern u8* D_0035f0e4;
@@ -1723,7 +1723,7 @@ s32 func_00281420(void);
 extern u32 D_0035f0fc;
 u32 func_00293bc0(void);
 s32 get_bits5_at(u32, s32);  // get_bits5_at
-s32 func_0026d8c0(s32 x);  // 0x0026d8c0: definition moved into src/anon/unit_0026c450.cpp
+s32 cmparty_find_old_member_slot(s32 x);  // 0x0026d8c0: definition moved into src/anon/unit_0026c450.cpp
 extern u8 D_00373ab0[];
 extern u8 D_00373af8[];
 extern u8 D_00373ae0[];
@@ -1734,11 +1734,11 @@ void func_00139510(u8*);
 void Tz__JmDic__LeaveDicSeq(void);  // 0x002a0860: definition moved into src/anon/unit_0029f938.cpp
 extern u8* D_0035f5f4;
 typedef void (*VFn)(u8*);
-void func_00276a18(void);
-void func_00276b10(void);
+void jiminy_leave_list_rows(void);
+void jiminy_leave_list_rows2(void);
 extern u8* D_0035f604;
-s32 func_00276a90(void);
-void func_00276b90(void);
+s32 jiminy_is_exist_list_rows(void);
+void jiminy_is_exist_list_rows2(void);
 extern u8* D_0035f5f8;
 extern u8 D_0035f5fc;
 extern u8 D_0035f5fd;
@@ -1789,16 +1789,16 @@ extern "C" {
 extern u8* D_0035f5f4;
 typedef void (*VFn)(u8*);
 u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
-void func_00276a18(void);
-void func_00276b10(void);
+void jiminy_leave_list_rows(void);
+void jiminy_leave_list_rows2(void);
 struct E436 { u8 d[436]; };
 extern E436 (*D_0035f5f4b)[2] asm("D_0035f5f4");
 void func_002a73d0(void);  // 0x002a73d0: definition moved into src/anon/unit_002a7308.cpp
 }
 extern "C" {
 extern E436 (*D_0035f604b)[2] asm("D_0035f604");
-s32 func_00276a90(void);
-void func_00276b90(void);
+s32 jiminy_is_exist_list_rows(void);
+void jiminy_is_exist_list_rows2(void);
 s32 func_002a81a8(void);  // 0x002a81a8: definition moved into src/anon/unit_002a7308.cpp
 }
 

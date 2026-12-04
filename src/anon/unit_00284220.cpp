@@ -218,11 +218,11 @@ void func_00284220(void)
 // 002843c0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002843c0 {
 u32 Tz__Ending__LeaveAll(...) asm("Tz__Ending__LeaveAll");
-u32 func_00284538(...) asm("func_00284538");
+u32 Tz__Ending__isExistAll(...) asm("Tz__Ending__isExistAll");
 /*TARGET 002843c0*/
-void func_002843c0(void) asm("_Z13func_002843c0v");
-void func_002843c0(void) {
-    if (func_00284538() != 0u) {
+void ending_leave_all_if_exist(void) asm("_Z25ending_leave_all_if_existv");
+void ending_leave_all_if_exist(void) {
+    if (Tz__Ending__isExistAll() != 0u) {
         Tz__Ending__LeaveAll();
     }
 }
@@ -267,8 +267,8 @@ extern u8* D_0035f2dc asm("D_0035f2dc");
 typedef void (*VFn284)(u8*);
 #define VCALL20(o) (*(VFn284*)(*(u8**)(o) + 20))(o)
 /*TARGET 00284538*/
-s32 func_00284538(void) asm("func_00284538");
-s32 func_00284538(void) {
+s32 Tz__Ending__isExistAll(void) asm("Tz__Ending__isExistAll");
+s32 Tz__Ending__isExistAll(void) {
     s32 r = func_00139d78(D_0035f2c8);
     if (r) goto out;
     r = func_00139d78(D_0035f2cc);
@@ -589,7 +589,7 @@ void Tz__MenuBase__SaveMode(void) asm("Tz__MenuBase__SaveMode");
 s32 func_00287db0(void) asm("func_00287db0");
 extern s32 D_0035f2d4 asm("D_0035f2d4");
 extern u8 D_0035f2d0 asm("D_0035f2d0");
-s32 func_00284538(void) asm("func_00284538");
+s32 Tz__Ending__isExistAll(void) asm("Tz__Ending__isExistAll");
 u8* func_0014aba8(void) asm("func_0014aba8");
 void Tz__Ending__LeaveAll(void) asm("Tz__Ending__LeaveAll");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
@@ -601,11 +601,11 @@ s32 Tz__Ending__Control(void) asm("Tz__Ending__Control");
 s32 Tz__Ending__Control(void) {
     Tz__MenuBase__SaveMode();  // copy_globals_3words
     if (func_00287db0()) {
-        if (D_0035f2d4 == 2 && func_00284538()) {
+        if (D_0035f2d4 == 2 && Tz__Ending__isExistAll()) {
             if ((*(s32*)(func_0014aba8() + 252) ^ 4) == 0) Tz__Ending__LeaveAll();
             return 0;
         }
-        if (func_00284538()) return 0;
+        if (Tz__Ending__isExistAll()) return 0;
         MENU__pauseExit();
         return 1;
     }

@@ -284,8 +284,8 @@ u32 JmTreasure_isEnableNavi(const void* entry) {
 namespace n002a43d0 {
 u32 YS__JIGSAW__is_get(u32, u32, u32, u32) asm("_Z18YS__JIGSAW__is_getjjjj");
 /*TARGET 002a43d0*/
-u32 func_002a43d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002a43d0jjjj");
-u32 func_002a43d0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 jmtreasure_is_jigsaw_get(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24jmtreasure_is_jigsaw_getjjjj");
+u32 jmtreasure_is_jigsaw_get(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call4_001d9d48)(u32, u32, u32, u32) = YS__JIGSAW__is_get;
     r2 = fp_call4_001d9d48(r4, r5, r6, r7);
@@ -366,10 +366,10 @@ namespace n002a45a0 {
 /*TARGET 002a45a0*/
 // 0x002a07f0: definition moved into src/anon/unit_0029f938.cpp
 
-void func_002a45a0(void) asm("_Z13func_002a45a0v");
+void jmtreasure_leave_cursor(void) asm("_Z23jmtreasure_leave_cursorv");
 // 0x002a07f0: definition moved into src/anon/unit_0029f938.cpp
 
-void func_002a45a0(void) {
+void jmtreasure_leave_cursor(void) {
     u32* s0 = &D_0035f5e8;
     if (func_00139d78(*s0 + 29376) != 0) {
         func_00139510(*s0 + 29376);
@@ -594,12 +594,12 @@ struct Obj2a4c {
     void* vt; s32 f4, f8, f12; u8 pad[8]; u8 m24[384]; s32 f408; u8 pad2[24];
 };
 /*TARGET 002a4c68*/
-void func_002a4c68(void) asm("func_002a4c68");
+void Tz__JmBattle__Init(void) asm("Tz__JmBattle__Init");
 // Allocates a 192-byte buffer, then a counted array of 10 objects. This is g++'s own
 // `new (heap) T[10]` (count cookie, n = 9 .. -1 loop) with an inlined constructor:
 // base vtable, member init, derived vtable. The chained `D_0035f5ec = p = ...` fixes
 // sched1's slots so the loop bound -1 gets s4 and the array pointer s5, as in the original.
-void func_002a4c68(void) {
+void Tz__JmBattle__Init(void) {
     s32 n;
     Obj2a4c* q;
     void* p;

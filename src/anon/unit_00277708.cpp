@@ -81,12 +81,12 @@ s32 func_00289380(s32) asm("func_00289380");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287c10(void) asm("func_00287c10");
 s32 func_00256ef0(void) asm("func_00256ef0");
-s32 func_0027a1c8(void) asm("func_0027a1c8");
+s32 Tz__CmAbility__isExistSelList(void) asm("Tz__CmAbility__isExistSelList");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 s32 func_00257970(void) asm("func_00257970");
 s32 func_00289310(s32) asm("func_00289310");
 void func_00287f90(s32) asm("func_00287f90");
-void func_0027a180(void) asm("func_0027a180");
+void Tz__CmAbility__LeaveSelList(void) asm("Tz__CmAbility__LeaveSelList");
 void func_00256ea8(void) asm("func_00256ea8");
 void Tz__SelHist__LeaveAll(void) asm("Tz__SelHist__LeaveAll");
 void func_00287c30(void) asm("func_00287c30");
@@ -95,7 +95,7 @@ void func_0028f7e8(s32) asm("func_0028f7e8");
 void Tz__CmTop__SetupTop(void) asm("Tz__CmTop__SetupTop");
 void Tz__CmAbility__SetupSel(void) asm("Tz__CmAbility__SetupSel");
 s32 func_002570a0(s32) asm("func_002570a0");
-void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
+void cmability_split_type_index(s32, s32*, s32*) asm("cmability_split_type_index");
 void func_002677f0(s32, s32) asm("func_002677f0");
 s32 func_0028ae28(s32, s32) asm("func_0028ae28");
 void func_0028da70(s32, s32) asm("func_0028da70");
@@ -137,10 +137,10 @@ void Tz__CmAbility__CtrlSel(void)
         s32 h2 = 0;
         s32 m = func_00287c10();
         if (m == 0) h2 = func_00256ef0();
-        if (func_0027a1c8() || h2 || (m < 2u && Tz__SelHist__isExist(0)) || func_00257970()) {
+        if (Tz__CmAbility__isExistSelList() || h2 || (m < 2u && Tz__SelHist__isExist(0)) || func_00257970()) {
             if (r != -1 || func_00289310(D_0035f01c)) {
                 func_00287f90(0);
-                func_0027a180();
+                Tz__CmAbility__LeaveSelList();
                 if (m == 0) func_00256ea8();
                 if (m < 2u) Tz__SelHist__LeaveAll();
             }
@@ -154,7 +154,7 @@ void Tz__CmAbility__CtrlSel(void)
         } else if (m == 16) {
             Tz__CmAbility__SetupSel();
         } else if (m == 1) {
-            func_0027aed8(func_002570a0(15), &v, &w);
+            cmability_split_type_index(func_002570a0(15), &v, &w);
             if (v) w = 0;
             func_002677f0(1, w);
         }
@@ -262,7 +262,7 @@ void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 void func_0028d980(void*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 s32 func_002570a0(s32) asm("func_002570a0");
-void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
+void cmability_split_type_index(s32, s32*, s32*) asm("cmability_split_type_index");
 void Tz__Select__SetItem(s32, s32, s32, s32, s32, s32, s16*, s16*) asm("Tz__Select__SetItem");
 W1713Obj* func_002891b8(s32, s32) asm("func_002891b8");
 void func_00138c10(void*, s32) asm("func_00138c10");
@@ -335,7 +335,7 @@ void Tz__CmAbility__SetupSel(void) {
     func_0028d8c0(menu, base, D_0035ef68, D_0035ef64, D_0035f03c, 230, 231, 0);
     n = D_0035f230->count < 10 ? D_0035f230->count : 9;
     if (n == 0) n = 1;
-    func_0027aed8(func_002570a0(15), &noSave, &hasData);
+    cmability_split_type_index(func_002570a0(15), &noSave, &hasData);
     base = D_0035f3d4;
     for (i = 0; i < n; i++) {
         W1713Obj* obj;
@@ -453,7 +453,7 @@ void Tz__CmAbility__GetAbilityInfo(void) asm("Tz__CmAbility__GetAbilityInfo");
 void Tz__CmAbility__SetupSel(void) asm("Tz__CmAbility__SetupSel");
 void Tz__CmAbility__SetupAbility(void) asm("Tz__CmAbility__SetupAbility");
 s32 func_002570a0(s32) asm("func_002570a0");
-void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
+void cmability_split_type_index(s32, s32*, s32*) asm("cmability_split_type_index");
 void func_00257050(s32, s32, s32) asm("func_00257050");
 void func_002677f0(s32, s32) asm("func_002677f0");
 s32 func_0027a990(void) asm("func_0027a990");
@@ -479,7 +479,7 @@ void func_0027a7e0(s32) asm("func_0027a7e0");
 void func_00287c00(s32) asm("func_00287c00");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
-void func_002831e0(s32, s32) asm("func_002831e0");
+void cmtutorial_start(s32, s32) asm("cmtutorial_start");
 void Tz__CmAbility__ChgEquip(void) asm("Tz__CmAbility__ChgEquip");
 void Tz__CmAbility__CalcEquipAp(void) asm("Tz__CmAbility__CalcEquipAp");
 void Tz__CmAbility__UpdateNew(void) asm("Tz__CmAbility__UpdateNew");
@@ -535,7 +535,7 @@ void Tz__CmAbility__CtrlTop(void) {
             } else if (m >= 17 && m <= 19) {
                 Tz__CmAbility__SetupAbility();
             } else if (m == 2) {
-                func_0027aed8(func_002570a0(15), &a, &b);
+                cmability_split_type_index(func_002570a0(15), &a, &b);
                 if (a) {
                     b = 0;
                     func_00257050(15, 0, 0);
@@ -576,7 +576,7 @@ void Tz__CmAbility__CtrlTop(void) {
         case -7:
             a = func_00287bc0();
             func_00287bd0(37, 0);
-            func_002831e0(2, a);
+            cmtutorial_start(2, a);
             break;
         case -6:
             Tz__CmAbility__ChgEquip();

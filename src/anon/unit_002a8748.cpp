@@ -17,8 +17,8 @@
 namespace n002a8748 {
 u32 func_00276c50(u32, u32, u32, u32) asm("_Z13func_00276c50jjjj");
 /*TARGET 002a8748*/
-u32 func_002a8748(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002a8748jjjj");
-u32 func_002a8748(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 jmminigame_draw_help_mess(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25jmminigame_draw_help_messjjjj");
+u32 jmminigame_draw_help_mess(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00276c50(0x000048f7u, 0x00000000u, a2, a3);
 }
 }  // namespace n002a8748
@@ -33,7 +33,7 @@ extern s32 D_0035f200 asm("D_0035f200");
 u8* func_002a9d68() asm("func_002a9d68");
 s32 func_00287bc0() asm("func_00287bc0");
 s32 func_0028b038(s32) asm("func_0028b038");
-Item* func_002a7f20(s32) asm("func_002a7f20");
+Item* jmminigame_get_entry(s32) asm("jmminigame_get_entry");
 u8* func_001d56c8(u32) asm("func_001d56c8");
 void Tz__JmNewInfo__SetMiniGameFlg(s32) asm("Tz__JmNewInfo__SetMiniGameFlg");
 /*TARGET 002a8768*/
@@ -51,7 +51,7 @@ void Tz__JmMiniGame__UpdateNewMark(void) {
         do {
             s32 id = D_0035f600->e[base + i].b;
             i++;
-            if (id >= 0 && *func_001d56c8(func_002a7f20(id)->k) != 0) {
+            if (id >= 0 && *func_001d56c8(jmminigame_get_entry(id)->k) != 0) {
                 u32* bits = (u32*)(w + 136);
                 if (!(bits[(u32)id >> 5] & (1 << (id & 31)))) {
                     Tz__JmNewInfo__SetMiniGameFlg(id);

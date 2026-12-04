@@ -426,7 +426,7 @@ u32 Tz__Select__Alloc(...) asm("Tz__Select__Alloc");
 u8* func_0023f1b0(...) asm("func_0023f1b0");
 u32 func_0023c4b8(...) asm("func_0023c4b8");
 u32 func_00236ca8(...) asm("func_00236ca8");
-u8* func_0028c2c8(...) asm("func_0028c2c8");
+u8* menuitem_alloc_from_pool(...) asm("menuitem_alloc_from_pool");
 s32 func_0023aa98(...) asm("func_0023aa98");
 u32 func_00138c68(...) asm("func_00138c68");
 u32 obj_ctor_copy(...) asm("obj_ctor_copy");
@@ -465,7 +465,7 @@ void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) {
         GLandingItem* v;
         u8* o;
         s32 a, b;
-        v = (GLandingItem*)func_0028c2c8(s7, s6, 58, i ? 18564 : D_00375850[p->field_280 - 1], 0);
+        v = (GLandingItem*)menuitem_alloc_from_pool(s7, s6, 58, i ? 18564 : D_00375850[p->field_280 - 1], 0);
         v->field_188 = 59;
         o = v->field_18;
         func_00138c68(v, 0, func_0023aa98(o) * i);

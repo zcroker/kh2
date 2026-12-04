@@ -24,7 +24,7 @@
 namespace n00285070 {
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_00287cd0(void) asm("func_00287cd0");
-s32 func_00285728(void) asm("func_00285728");
+s32 Tz__Ending__isExistWin(void) asm("Tz__Ending__isExistWin");
 s32 func_00287c10(void) asm("func_00287c10");
 void func_00287da0(void) asm("func_00287da0");
 void func_00288658(s32, s32) asm("func_00288658");
@@ -48,7 +48,7 @@ void Tz__Ending__CtrlInfo(void) {
     s32 s2 = func_00287bc0();
     s32 s0 = func_00287cd0();
     if (s0 == 2) {
-        if (func_00285728()) return;
+        if (Tz__Ending__isExistWin()) return;
         if (func_00287c10()) {
             func_00287da0();
             if (s2 == 1) {

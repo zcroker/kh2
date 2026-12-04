@@ -474,7 +474,7 @@ s32 func_0023aa38(Sub28d*) asm("func_0023aa38");
 void func_0023a9c0(Sub28d*, s32*, s32*) asm("func_0023a9c0");
 double fptodp(f32) asm("fptodp");
 s32 dpcmp(double, double) asm("dpcmp");
-f32 func_0028f1e0(f32*, f32*, f32) asm("func_0028f1e0");
+f32 hermite_key_interp(f32*, f32*, f32) asm("hermite_key_interp");
 void YI__SEQUENCE__Draw(Sub28d*) asm("YI__SEQUENCE__Draw");
 void Tz__LightCur__draw(Obj28d* o) asm("Tz__LightCur__draw");
 void Tz__LightCur__draw(Obj28d* o)
@@ -532,7 +532,7 @@ void Tz__LightCur__draw(Obj28d* o)
         if (dpcmp(0.0, fptodp(dur - t)) <= 0) {
             f32 ex = o->dx - o->sx;
             f32 ey = o->dy - o->sy;
-            f32 f = func_0028f1e0(D_00374448, D_00374448 + 4, t / dur);
+            f32 f = hermite_key_interp(D_00374448, D_00374448 + 4, t / dur);
             o->x = o->sx + (s32)(ex * f);
             o->y = o->sy + (s32)(ey * f);
         }
@@ -1032,8 +1032,8 @@ void func_001391c8(u8*, u32, u32) asm("func_001391c8");
 void Tz__MultiSeq__create(u8*, s32) asm("Tz__MultiSeq__create");
 void func_0028e190(u8*, s32) asm("func_0028e190");
 void func_0028e3b8(u8*, s32, u32, u32, s16) asm("func_0028e3b8");
-void func_0028e0d8(u8* p, u32 a1, u32 a2, u32 a3, s16* list, s32 n, u32 t2) asm("func_0028e0d8");
-void func_0028e0d8(u8* p, u32 a1, u32 a2, u32 a3, s16* list, s32 n, u32 t2)
+void multiseq_create_list(u8* p, u32 a1, u32 a2, u32 a3, s16* list, s32 n, u32 t2) asm("multiseq_create_list");
+void multiseq_create_list(u8* p, u32 a1, u32 a2, u32 a3, s16* list, s32 n, u32 t2)
 {
     func_001391c8(p, a1, t2);
     Tz__MultiSeq__create(p, n);
@@ -1276,8 +1276,8 @@ namespace n0028e6c0 {
 bool u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 s32 seq_get_loop_mode(void*, s32) asm("_ZN2YI8SEQUENCE11GetLoopModeEi");
 extern void (*D_01dae41c)(u32) asm("void");
-u8 func_0028e6c0(u8* o, s32 i) asm("func_0028e6c0");
-u8 func_0028e6c0(u8* o, s32 i) {
+u8 multiseq_get_seq_loop_mode(u8* o, s32 i) asm("multiseq_get_seq_loop_mode");
+u8 multiseq_get_seq_loop_mode(u8* o, s32 i) {
     u_call4_00139d78(o);
     Seq878* s = &((MultiSeq878*)o)->seqs[i];
     return seq_get_loop_mode(s, s->field_114);
@@ -1333,8 +1333,8 @@ u32 func_0028e798(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 0028e7d8 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e7d8 {
 u32 func_00139d78(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00139d78");
-u32 func_0028e7d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0028e7d8");
-u32 func_0028e7d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 multiseq_set_pos(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("multiseq_set_pos");
+u32 multiseq_set_pos(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16, r17, r18;
     r16 = r4;
     r17 = r6;
@@ -1434,8 +1434,8 @@ u32 field36;
 u32 field40;
 
 };
-void func_0028e970(Obj_0028e970* self, u32* out1, u32* out2) asm("func_0028e970");
-void func_0028e970(Obj_0028e970* self, u32* out1, u32* out2) {
+void multiseq_get_pos(Obj_0028e970* self, u32* out1, u32* out2) asm("multiseq_get_pos");
+void multiseq_get_pos(Obj_0028e970* self, u32* out1, u32* out2) {
     func_00139d78((u32)self);
     *out1 = self->field28 + self->field36;
     *out2 = self->field32 + self->field40;
@@ -1452,8 +1452,8 @@ struct Obj_0028e9d0 {
 u32 field56;
 
 };
-void func_0028e9d0(Obj_0028e9d0* self, u32 idx, u32 a2, u32 a3) asm("func_0028e9d0");
-void func_0028e9d0(Obj_0028e9d0* self, u32 idx, u32 a2, u32 a3) {
+void multiseq_get_seq_active_xy(Obj_0028e9d0* self, u32 idx, u32 a2, u32 a3) asm("multiseq_get_seq_active_xy");
+void multiseq_get_seq_active_xy(Obj_0028e9d0* self, u32 idx, u32 a2, u32 a3) {
     func_00139d78((u32)self);
     func_0023a9c0(self->field56 + idx * 380, a2, a3);
 }
@@ -1475,8 +1475,8 @@ u8 pad1[12];
 u32 field56;
 
 };
-void func_0028ea30(Obj_0028ea30* self, u32 idx, u32* p0, u32* p1) asm("func_0028ea30");
-void func_0028ea30(Obj_0028ea30* self, u32 idx, u32* p0, u32* p1) {
+void multiseq_get_seq_active_xy_ofs(Obj_0028ea30* self, u32 idx, u32* p0, u32* p1) asm("multiseq_get_seq_active_xy_ofs");
+void multiseq_get_seq_active_xy_ofs(Obj_0028ea30* self, u32 idx, u32* p0, u32* p1) {
     func_00139d78((u32)self);
     func_0023a9c0(self->field56 + idx * 380, (u32)p0, (u32)p1);
     *p0 += self->field36;

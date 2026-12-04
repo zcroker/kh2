@@ -232,7 +232,7 @@ void func_00272a00(void);  // 0x00272a00: definition moved into src/anon/unit_00
 extern u32 D_0035f200;
 int func_002892f8(u32);
 int func_0028acc8(u32);
-void func_00288e88(u32);
+void select_clear_items(u32);
 void func_00276438(void);  // 0x00276438: definition moved into src/anon/unit_002748a0.cpp
 
 // --- 00288fd8

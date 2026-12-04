@@ -38,10 +38,10 @@ extern u32 D_0035f01c asm("D_0035f01c");
 /*TARGET 0027a180*/
 // 0x00271e80: definition moved into src/anon/unit_00271e08.cpp
 
-void func_0027a180() asm("_Z13func_0027a180v");
+void Tz__CmAbility__LeaveSelList() asm("_Z27Tz__CmAbility__LeaveSelListv");
 // 0x00271e80: definition moved into src/anon/unit_00271e08.cpp
 
-void func_0027a180() {
+void Tz__CmAbility__LeaveSelList() {
     func_002579e0();
     if (func_0028acc8(D_0035f01c) != 0) {
         func_0028abe0(D_0035f01c);
@@ -57,8 +57,8 @@ u32 func_0028acc8(...) asm("func_0028acc8");
 
 extern "C" u32 func_00257780(...) asm("func_00257780");
 /*TARGET 0027a1c8*/
-u32 func_0027a1c8() asm("_Z13func_0027a1c8v");
-u32 func_0027a1c8() {
+u32 Tz__CmAbility__isExistSelList() asm("_Z29Tz__CmAbility__isExistSelListv");
+u32 Tz__CmAbility__isExistSelList() {
     u32 v0 = func_00257780();
     if (v0 == 0u) {
         u32 a0 = *(u32*)(u32)&D_0035f01c;
@@ -88,7 +88,7 @@ s32 func_00192048(s32) asm("func_00192048");
 s32 func_0028b038(void*) asm("func_0028b038");
 void Tz__ScrollBar__SetPos(void*, s32) asm("Tz__ScrollBar__SetPos");
 s32 func_002570a0(s32) asm("func_002570a0");
-void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
+void cmability_split_type_index(s32, s32*, s32*) asm("cmability_split_type_index");
 void anim_store4(void*, s32, s32, s32) asm("anim_store4");
 s32 ability_entry_selectable(s32) asm("ability_entry_selectable");
 s32 func_00259618(u16, u8*, s32) asm("func_00259618");
@@ -97,7 +97,7 @@ u8* Tz__CmCustom__GetFriendInfo(s32, s32) asm("Tz__CmCustom__GetFriendInfo");
 s32 func_002595b8(s32, u8*, s32) asm("func_002595b8");
 s32 Tz__CmNewFlg__isAbilityNewMember(s32, s32) asm("Tz__CmNewFlg__isAbilityNewMember");
 s32 Tz__CmNewFlg__isAbilityHistMember(s32, s32) asm("Tz__CmNewFlg__isAbilityHistMember");
-s32 func_0027ae78(s32) asm("func_0027ae78");
+s32 cmability_nth_type_bit(s32) asm("cmability_nth_type_bit");
 s32 Tz__CmNewFlg__isAbilityNewForm(s32, s32) asm("Tz__CmNewFlg__isAbilityNewForm");
 s32 Tz__CmNewFlg__isAbilityHistForm(s32, s32) asm("Tz__CmNewFlg__isAbilityHistForm");
 extern void* D_0035f01c asm("D_0035f01c");
@@ -154,7 +154,7 @@ void Tz__CmAbility__UpdateSelList(void) {
     k = func_0028b038(D_0035f01c);
     Tz__ScrollBar__SetPos(D_0035f04c, k);
     v = func_002570a0(15);
-    func_0027aed8(v, &flag, &id);
+    cmability_split_type_index(v, &flag, &id);
     if (k != 0 && D_0035f230->e[k].b0 == D_0035f230->e[k + 1].b0) cur = D_0035f230->e[k].b0; else cur = -1;
     for (i = 0; i < n; i++, k++) {
         s8 c;
@@ -192,8 +192,8 @@ void Tz__CmAbility__UpdateSelList(void) {
             } else {
                 qq = D_0035f230->e[k + 1].b3 & 0x7f;
                 if ((s8)D_0035f230->e[k + 1].b3 & 0x80) {
-                    if (!Tz__CmNewFlg__isAbilityNewForm(func_0027ae78(id), qq)) continue;
-                    v = Tz__CmNewFlg__isAbilityHistForm(func_0027ae78(id), qq) ? D_00373e00 : D_00373dfc;
+                    if (!Tz__CmNewFlg__isAbilityNewForm(cmability_nth_type_bit(id), qq)) continue;
+                    v = Tz__CmNewFlg__isAbilityHistForm(cmability_nth_type_bit(id), qq) ? D_00373e00 : D_00373dfc;
                 } else {
                     if (!Tz__CmNewFlg__isAbilityNewMember(0, qq)) continue;
                     v = Tz__CmNewFlg__isAbilityHistMember(0, qq) ? D_00373e00 : D_00373dfc;

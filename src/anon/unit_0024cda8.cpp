@@ -626,18 +626,18 @@ extern u8* D_0035edcc asm("D_0035edcc");
 extern u8* D_0035edd0 asm("D_0035edd0");
 s32 func_002892f8(u8*) asm("func_002892f8");
 s32 func_0028acc8(u8*) asm("func_0028acc8");
-void func_00288e88(u8*) asm("func_00288e88");
+void select_clear_items(u8*) asm("select_clear_items");
 /*TARGET 0024dea8*/
 void func_0024dea8(void) asm("func_0024dea8");
 void func_0024dea8(void)
 {
     if (D_0035edcc) {
         s32 a = func_002892f8(D_0035edcc);
-        if (!func_0028acc8(D_0035edcc) && a) func_00288e88(D_0035edcc);
+        if (!func_0028acc8(D_0035edcc) && a) select_clear_items(D_0035edcc);
     }
     if (D_0035edd0) {
         s32 a = func_002892f8(D_0035edd0);
-        if (!func_0028acc8(D_0035edd0) && a) func_00288e88(D_0035edd0);
+        if (!func_0028acc8(D_0035edd0) && a) select_clear_items(D_0035edd0);
     }
 }
 }  // namespace n0024dea8

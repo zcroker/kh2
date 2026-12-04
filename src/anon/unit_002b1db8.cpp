@@ -88,7 +88,7 @@ struct Ob31;
 extern Ob31* D_0035f634 asm("D_0035f634");
 s32 func_00139d78(void*) asm("func_00139d78");
 void func_00139510(u8*) asm("func_00139510");
-s32 func_00281be0(void) asm("func_00281be0");
+s32 cmitem_is_exist_help(void) asm("cmitem_is_exist_help");
 void func_00281c50(void) asm("func_00281c50");
 void func_002b2c80(void) asm("func_002b2c80");
 struct Ob31 {
@@ -114,7 +114,7 @@ void Tz__JmPuzzle__LeaveSeqTbl(void)
     Kill31(23340);
     Kill31(23776);
     Kill31(22904);
-    if (func_00281be0()) func_00281c50();
+    if (cmitem_is_exist_help()) func_00281c50();
     func_002b2c80();
 }
 }  // namespace n002b20b8

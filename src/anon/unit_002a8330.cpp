@@ -24,7 +24,7 @@ s32 Tz__JmWorldSel__GetId2WorldName(s32, s32);
 s32 func_002954e0(s32);
 s32 func_00192048(s32);
 s32 Tz__MenuUtil__MakeQuestionStr(s32, u8*, s32);
-It* func_002a7f20(s32);
+It* jmminigame_get_entry(s32);
 Dat* func_001d56c8(u16);
 s32 Tz__JmMiniGame__isPlay(u16);
 void func_00192c90(s32, u8*);
@@ -72,7 +72,7 @@ void Tz__JmMiniGame__UpdateList(void)
             else *(s32*)(o + 408) = Tz__MenuUtil__MakeQuestionStr(t, buf, 64);
             continue;
         }
-        a = (s32)func_002a7f20(b);
+        a = (s32)jmminigame_get_entry(b);
         Dat* d = func_001d56c8(it->id);
         func_00138c10(o, 108);
         t = it->name;

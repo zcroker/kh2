@@ -22,11 +22,11 @@ extern s32 D_0035f01c asm("D_0035f01c");
 void Tz__CmAbility__SelCheck(void) asm("Tz__CmAbility__SelCheck");
 s32 func_00289380(s32) asm("func_00289380");
 s32 func_00287c10(void) asm("func_00287c10");
-s32 func_0027ad80(void) asm("func_0027ad80");
+s32 Tz__CmAbility__isExistAbilityList(void) asm("Tz__CmAbility__isExistAbilityList");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 s32 func_00256ef0(void) asm("func_00256ef0");
 s32 func_00289310(s32) asm("func_00289310");
-void func_0027acf8(void) asm("func_0027acf8");
+void Tz__CmAbility__LeaveAbilityList(void) asm("Tz__CmAbility__LeaveAbilityList");
 void Tz__CmAbility__GetAbilityInfo(void) asm("Tz__CmAbility__GetAbilityInfo");
 void Tz__CmAbility__SetupSel(void) asm("Tz__CmAbility__SetupSel");
 s32 func_0027a990(void) asm("func_0027a990");
@@ -42,7 +42,7 @@ void Tz__CMenuHelp__FadeOut(void) asm("Tz__CMenuHelp__FadeOut");
 void func_00256e80(void) asm("func_00256e80");
 void Tz__CmAbility__FadeOutAbilityList(void) asm("Tz__CmAbility__FadeOutAbilityList");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
-void func_002831e0(s32, s32) asm("func_002831e0");
+void cmtutorial_start(s32, s32) asm("cmtutorial_start");
 /*TARGET 00278dd0*/
 void Tz__CmAbility__CtrlAbility(void) asm("Tz__CmAbility__CtrlAbility");
 void Tz__CmAbility__CtrlAbility(void) {
@@ -50,10 +50,10 @@ void Tz__CmAbility__CtrlAbility(void) {
     s32 st = func_00287cd0();
     if (st == 2) {
         s32 m = func_00287c10();
-        if (func_0027ad80() || Tz__SelHist__isExist(2) || func_00256ef0()) {
+        if (Tz__CmAbility__isExistAbilityList() || Tz__SelHist__isExist(2) || func_00256ef0()) {
             if (r != -1 || func_00289310(D_0035f01c)) {
                 func_00287f90(0);
-                func_0027acf8();
+                Tz__CmAbility__LeaveAbilityList();
             }
         } else {
             func_00287c30();
@@ -92,7 +92,7 @@ void Tz__CmAbility__CtrlAbility(void) {
             case -7: {
                 s32 m = func_00287bc0();
                 func_00287bd0(37, 0);
-                func_002831e0(2, m);
+                cmtutorial_start(2, m);
                 break;
             }
             case -4:
@@ -113,7 +113,7 @@ u8* func_002859a0(void) asm("func_002859a0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_0028b040(u32) asm("func_0028b040");
 s32 func_002570a0(s32) asm("func_002570a0");
-void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
+void cmability_split_type_index(s32, s32*, s32*) asm("cmability_split_type_index");
 u8* func_00281180(u32, s32) asm("func_00281180");
 u8* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 s32 func_002811b0(u32, s32) asm("func_002811b0");
@@ -139,7 +139,7 @@ void Tz__CmAbility__GetAbilityInfo(void) {
     s32 i, n, k;
     if (func_00287bc0() == 15) v = func_0028b040(D_0035f01c);
     else v = func_002570a0(15);
-    func_0027aed8(v, &sp0, &sp4);
+    cmability_split_type_index(v, &sp0, &sp4);
     who = 0;
     if (sp0 == 0) who = sp4;
     n = 0;

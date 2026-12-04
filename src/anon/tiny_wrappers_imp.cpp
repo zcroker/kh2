@@ -32,7 +32,7 @@ u32 func_00236cc0(u32, u32, u32, u32);
 u32 func_0023c4b8(u32, u32, u32, u32);
 u32 func_0023fad0(u32, u32, u32, u32);
 u32 Tz__CampMenu__Start(u32, u32, u32, u32);
-u32 func_00267620(u32, u32, u32, u32);
+u32 cmequip_alloc_item_info(u32, u32, u32, u32);
 u32 func_002766b0(u32, u32, u32, u32);
 u32 func_00287bd0(u32, u32, u32, u32);
 u32 Tz__MenuCursor__SetPri(u32, u32, u32, u32);
@@ -121,7 +121,7 @@ u32 func_00251fe0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00251fe0: definition mo
 
 u32 Tz__CampMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002530c8: definition moved into src/anon/unit_002530c8.cpp
 
-u32 func_00280678(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00280678: definition moved into src/anon/unit_0027f2b0.cpp
+u32 gumipause_fade_out_advice_gra(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00280678: definition moved into src/anon/unit_0027f2b0.cpp
 
 
 u32 func_00294000(u32 a0, u32 a1, u32 a2, u32 a3) {

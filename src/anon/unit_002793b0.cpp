@@ -13,7 +13,7 @@ u8* func_002859a0(void) asm("func_002859a0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_0028b040(s32) asm("func_0028b040");
 s32 func_002570a0(s32) asm("func_002570a0");
-void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
+void cmability_split_type_index(s32, s32*, s32*) asm("cmability_split_type_index");
 s32 func_001058e8(void) asm("func_001058e8");
 u8* YS__SAVERAM_BATTLE__get_formram(s32, s32) asm("YS__SAVERAM_BATTLE__get_formram");
 u8* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
@@ -30,7 +30,7 @@ void Tz__CmAbility__GetFormAbilityInfo(void) {
     if (func_00287bc0() == 15) h = func_0028b040(D_0035f01c);
     else h = func_002570a0(15);
     s32 r0, r1;
-    func_0027aed8(h, &r0, &r1);
+    cmability_split_type_index(h, &r0, &r1);
     if (r0 != 1) return;
     s32 sel = -1;
     s32 c = 0;
@@ -85,7 +85,7 @@ struct Obj { u8 pad[580]; Sub* sub; };
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_0028b040(s32) asm("func_0028b040");
 s32 func_002570a0(s32) asm("func_002570a0");
-void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
+void cmability_split_type_index(s32, s32*, s32*) asm("cmability_split_type_index");
 Obj* func_00281180(s32, s32) asm("func_00281180");
 s32 YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 Item* YS__ITEM_TABLE__get_param(s32) asm("YS__ITEM_TABLE__get_param");
@@ -111,7 +111,7 @@ void Tz__CmAbility__GetWeaponAbilityInfo(void) {
     s32 c;
     if ((c = func_00287bc0()) == 15) h = func_0028b040(D_0035f01c);
     else h = func_002570a0(15);
-    func_0027aed8(h, &kind, &idx);
+    cmability_split_type_index(h, &kind, &idx);
     Obj* o = func_00281180(D_0035f010, kind ? 0 : idx);
     s32 n = D_0035f230.p->count;
     s32 it = YS__ITEM_TABLE__Get(o->sub->id);
@@ -153,7 +153,7 @@ extern s32 D_0035f010 asm("D_0035f010");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_0028b040(s32) asm("func_0028b040");
 s32 func_002570a0(s32) asm("func_002570a0");
-void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
+void cmability_split_type_index(s32, s32*, s32*) asm("cmability_split_type_index");
 u8* func_00281180(s32, s32) asm("func_00281180");
 u8* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 s32 kn__FriendSaveRam__item2index(u16) asm("kn__FriendSaveRam__item2index");
@@ -173,7 +173,7 @@ void Tz__CmAbility__GetFriendAbilityAI(void) {
     } else {
         v = func_002570a0(15);
     }
-    func_0027aed8(v, &a, &b);
+    cmability_split_type_index(v, &a, &b);
     k = 0;
     if (a == 0) k = b;
     if (k != 0) {

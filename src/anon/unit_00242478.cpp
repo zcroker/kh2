@@ -1713,18 +1713,18 @@ extern u8* D_0035ece8 asm("D_0035ece8");
 extern u8* D_0035ecec asm("D_0035ecec");
 s32 func_002892f8(u8*) asm("func_002892f8");
 s32 func_0028acc8(u8*) asm("func_0028acc8");
-void func_00288e88(u8*) asm("func_00288e88");
+void select_clear_items(u8*) asm("select_clear_items");
 /*TARGET 00244888*/
 void func_00244888(void) asm("func_00244888");
 void func_00244888(void)
 {
     if (D_0035ece8) {
         s32 a = func_002892f8(D_0035ece8);
-        if (!func_0028acc8(D_0035ece8) && a) func_00288e88(D_0035ece8);
+        if (!func_0028acc8(D_0035ece8) && a) select_clear_items(D_0035ece8);
     }
     if (D_0035ecec) {
         s32 a = func_002892f8(D_0035ecec);
-        if (!func_0028acc8(D_0035ecec) && a) func_00288e88(D_0035ecec);
+        if (!func_0028acc8(D_0035ecec) && a) select_clear_items(D_0035ecec);
     }
 }
 }  // namespace n00244888
@@ -2816,18 +2816,18 @@ extern u8* D_0035ed20 asm("D_0035ed20");
 extern u8* D_0035ed24 asm("D_0035ed24");
 s32 func_002892f8(u8*) asm("func_002892f8");
 s32 func_0028acc8(u8*) asm("func_0028acc8");
-void func_00288e88(u8*) asm("func_00288e88");
+void select_clear_items(u8*) asm("select_clear_items");
 /*TARGET 00246708*/
 void func_00246708(void) asm("func_00246708");
 void func_00246708(void)
 {
     if (D_0035ed20) {
         s32 a = func_002892f8(D_0035ed20);
-        if (!func_0028acc8(D_0035ed20) && a) func_00288e88(D_0035ed20);
+        if (!func_0028acc8(D_0035ed20) && a) select_clear_items(D_0035ed20);
     }
     if (D_0035ed24) {
         s32 a = func_002892f8(D_0035ed24);
-        if (!func_0028acc8(D_0035ed24) && a) func_00288e88(D_0035ed24);
+        if (!func_0028acc8(D_0035ed24) && a) select_clear_items(D_0035ed24);
     }
 }
 }  // namespace n00246708

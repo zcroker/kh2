@@ -112,7 +112,7 @@ namespace n00271710 {
 struct W1597It { u16 h0; u8 b2; u8 pad[5]; u16 h8; };
 struct W1597Rec { u8 pad[8]; s32 f8; };
 W1597It* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
-void func_00259570(u8, s32, u8, s32) asm("func_00259570");
+void cmcomm_item_font_icon(u8, s32, u8, s32) asm("cmcomm_item_font_icon");
 void func_002595b8(s32, s32, s32) asm("func_002595b8");
 s32 YS__ITEM__GetCommand(u16) asm("YS__ITEM__GetCommand");
 W1597Rec* YS__COMMAND_ELEM__Get(s32) asm("YS__COMMAND_ELEM__Get");
@@ -127,7 +127,7 @@ s32 Tz__CmCustom__MakeItemMess(s32 a0, u32 a1, u8 a2, u8 a3, s32 t0)
     if (a0) p = YS__ITEM_TABLE__Get(a0); else p = 0;
     u32 v = 0x8448;
     if (t0 < 0) {
-        if (p) func_00259570(p->b2, a1, a3, 1);
+        if (p) cmcomm_item_font_icon(p->b2, a1, a3, 1);
     } else {
         func_002595b8(t0, a1, 1);
     }

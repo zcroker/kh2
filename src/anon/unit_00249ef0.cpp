@@ -454,7 +454,7 @@ extern void* D_0035ed70 asm("D_0035ed70");
 extern void* D_0035ed74 asm("D_0035ed74");
 s32 func_002892f8(void*) asm("func_002892f8");
 s32 func_0028acc8(void*) asm("func_0028acc8");
-void func_00288e88(void*) asm("func_00288e88");
+void select_clear_items(void*) asm("select_clear_items");
 /*TARGET 0024ab00*/
 // 0024ab00
 void trte_clear_select_items(void) asm("trte_clear_select_items");
@@ -463,11 +463,11 @@ void trte_clear_select_items(void)
 {
     if (D_0035ed70) {
         s32 a = func_002892f8(D_0035ed70);
-        if (!func_0028acc8(D_0035ed70) && a) func_00288e88(D_0035ed70);
+        if (!func_0028acc8(D_0035ed70) && a) select_clear_items(D_0035ed70);
     }
     if (D_0035ed74) {
         s32 a = func_002892f8(D_0035ed74);
-        if (!func_0028acc8(D_0035ed74) && a) func_00288e88(D_0035ed74);
+        if (!func_0028acc8(D_0035ed74) && a) select_clear_items(D_0035ed74);
     }
 }
 }  // namespace n0024ab00

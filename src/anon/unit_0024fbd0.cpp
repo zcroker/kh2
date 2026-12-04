@@ -433,18 +433,18 @@ extern u8* D_0035ee34 asm("D_0035ee34");
 extern u8* D_0035ee38 asm("D_0035ee38");
 s32 func_002892f8(u8*) asm("func_002892f8");
 s32 func_0028acc8(u8*) asm("func_0028acc8");
-void func_00288e88(u8*) asm("func_00288e88");
+void select_clear_items(u8*) asm("select_clear_items");
 /*TARGET 00250698*/
 void lmmu_clear_select_items(void) asm("lmmu_clear_select_items");
 void lmmu_clear_select_items(void)
 {
     if (D_0035ee34) {
         s32 a = func_002892f8(D_0035ee34);
-        if (!func_0028acc8(D_0035ee34) && a) func_00288e88(D_0035ee34);
+        if (!func_0028acc8(D_0035ee34) && a) select_clear_items(D_0035ee34);
     }
     if (D_0035ee38) {
         s32 a = func_002892f8(D_0035ee38);
-        if (!func_0028acc8(D_0035ee38) && a) func_00288e88(D_0035ee38);
+        if (!func_0028acc8(D_0035ee38) && a) select_clear_items(D_0035ee38);
     }
 }
 }  // namespace n00250698

@@ -225,7 +225,7 @@ void Tz__Jiminy__LoadData(s32) asm("Tz__Jiminy__LoadData");
 void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void Tz__Jiminy__SetParentSeqNum(s32, s32) asm("Tz__Jiminy__SetParentSeqNum");
 s32 func_00276358(void) asm("func_00276358");
-s32 func_00276368(void) asm("func_00276368");
+s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 state_is_150(void) asm("state_is_150");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
 void func_002766b0(s32) asm("func_002766b0");
@@ -268,7 +268,7 @@ void Tz__JmPuzzle__CtrlTop(void)
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
+        if (Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (sel != -1) {
                 func_00287f90(0);
                 func_002aecf0(1);

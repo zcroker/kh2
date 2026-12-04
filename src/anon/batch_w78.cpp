@@ -376,7 +376,7 @@ void Tz__Layout__create(u32, u32, u32, u32, u32, u32);
 void Tz__Layout__setNextNum(u32, u32);
 void Tz__MenuUtil__CreateLay(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 x, u32 y, u32 z);  // 0028d7f0: moved to src/anon/unit_0028c878.cpp
 
-void func_00290060(u8*);
+void munnydraw_is_exist(u8*);
 void dk__Sprite__create(u32, u32, u32, u32, s32, s32);
 void func_00259020(u32, u32, u32, u32, u32, u16*, s32, s32);
 void func_0028ff00(u8*);

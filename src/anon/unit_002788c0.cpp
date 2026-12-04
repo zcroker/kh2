@@ -9,7 +9,7 @@ void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 s32 Tz__CmAbility__Cur2AbiltyType(void) asm("Tz__CmAbility__Cur2AbiltyType");
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 s32 func_002570a0(s32) asm("func_002570a0");
-void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
+void cmability_split_type_index(s32, s32*, s32*) asm("cmability_split_type_index");
 s32 func_0027c3b8(s32) asm("func_0027c3b8");
 void func_0028d980(void*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 void func_00139620(void*) asm("func_00139620");
@@ -73,7 +73,7 @@ void Tz__CmAbility__SetupAbility(void) {
     id = D_0035f3d4;
     func_0028d8c0(m, id, D_0035ef68, D_0035ef64, D_0035f03c, D_00373e30[v][0], D_00373e30[v][2], 0);
     id++;
-    func_0027aed8(func_002570a0(15), &a, &b);
+    cmability_split_type_index(func_002570a0(15), &a, &b);
     k = func_002570a0(16);
     f = *(s8*)(D_0035f230 + k * 8 + 16);
     if (a == 0 && b != 0 && v == 0 && f == 0) {

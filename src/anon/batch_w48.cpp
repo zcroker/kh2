@@ -205,7 +205,7 @@ struct T2a1 { s16 a; s16 b; s16 c; };
 extern T2a1 D_00374b60[2];
 extern s8* D_0035f5d4;
 void* func_002766d0(void);
-void func_002a1ec8(void);  // 0x002a1ec8: definition moved into src/anon/unit_002a1d38.cpp
+void jmdiagram_fade_out_list(void);  // 0x002a1ec8: definition moved into src/anon/unit_002a1d38.cpp
 
 extern u8* D_0035f638;
 s32 func_0023f900(void*);

@@ -36,9 +36,9 @@ void Tz__JmDiagram__SetCharaName(void) asm("Tz__JmDiagram__SetCharaName");
 void Tz__JmDiagram__GetCharaIdx(s32, s32) asm("Tz__JmDiagram__GetCharaIdx");
 u8* func_002a1bc0(u16) asm("func_002a1bc0");
 void func_002a1cd8(void) asm("func_002a1cd8");
-void func_002a1f40(void) asm("func_002a1f40");
+void jmdiagram_draw_help_mess(void) asm("jmdiagram_draw_help_mess");
 s32 Tz__JmNewInfo__isCharaNew(u16) asm("Tz__JmNewInfo__isCharaNew");
-s32 func_002a9f50(u16) asm("func_002a9f50");
+s32 Tz__JmNewInfo__isCharaHist(u16) asm("Tz__JmNewInfo__isCharaHist");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f210 asm("D_0035f210");
@@ -108,7 +108,7 @@ void Tz__JmDiagram__Setup(s32 sel)
             u8* o2 = q + 0xa998;
             u16 id = ((Sel5d4*)D_0035f5d4.p)->it[i].id;
             if (Tz__JmNewInfo__isCharaNew(id)) {
-                if (func_002a9f50(id)) {
+                if (Tz__JmNewInfo__isCharaHist(id)) {
                     if (flag) c = D_00374b58; else c = D_00374b50;
                 } else {
                     if (flag) c = D_00374b54; else c = D_00374b4c;
@@ -122,7 +122,7 @@ void Tz__JmDiagram__Setup(s32 sel)
         } while (i < nn);
     }
     Tz__JmDiagram__SetCharaName();
-    func_002a1f40();
+    jmdiagram_draw_help_mess();
 }
 }  // namespace n002a0908
 
@@ -158,13 +158,13 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 void func_002a1cd8(void) asm("func_002a1cd8");
 void func_002a1bf8(void) asm("func_002a1bf8");
 void Tz__JmDiagram__UpdateGra(void) asm("Tz__JmDiagram__UpdateGra");
-s32 func_00276368(void) asm("func_00276368");
+s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32 a) asm("func_00287f90");
 s32 func_00287c10(void) asm("func_00287c10");
 void Tz__JmDiagram__LeaveAll(s32 m) asm("Tz__JmDiagram__LeaveAll");
 s32 func_00292630(void) asm("func_00292630");
-void func_002a1c68(void) asm("func_002a1c68");
+void jmdiagram_file_free(void) asm("jmdiagram_file_free");
 void func_00287c30(void) asm("func_00287c30");
 s32 func_00276358(void) asm("func_00276358");
 void Tz__Jiminy__SetParentSeqNum(s32 a, s32 b) asm("Tz__Jiminy__SetParentSeqNum");
@@ -173,7 +173,7 @@ void Tz__Jiminy__LoadData(s32 a) asm("Tz__Jiminy__LoadData");
 void func_002925c0(void) asm("func_002925c0");
 void Tz__JmReport__Setup(void) asm("Tz__JmReport__Setup");
 void Tz__JmCollection__Setup(void) asm("Tz__JmCollection__Setup");
-void func_002aa048(u16 a) asm("func_002aa048");
+void Tz__JmNewInfo__SetCharaFlg(u16 a) asm("Tz__JmNewInfo__SetCharaFlg");
 void Tz__JmDic__SetupDiagramCharaInfo(Win2a0* w, s32 m) asm("Tz__JmDic__SetupDiagramCharaInfo");
 void func_00138cb8(u8* p, s32* x, s32* y) asm("func_00138cb8");
 s16 func_0023aa18_0cb8(u8* p) asm("func_0023aa18");
@@ -216,7 +216,7 @@ void Tz__JmDiagram__CtrlSel(void) {
         if (D_0035f5e0) Tz__JmDiagram__UpdateGra();
     }
     if (st == 2) {
-        if (func_00276368() || Tz__Jiminy__isExistSeqTbl()) {
+        if (Tz__Jiminy__isExistParent() || Tz__Jiminy__isExistSeqTbl()) {
             if (pad->rep & 0x1fc) {
                 func_00287f90(0);
                 Tz__JmDiagram__LeaveAll(func_00287c10());
@@ -224,7 +224,7 @@ void Tz__JmDiagram__CtrlSel(void) {
             return;
         }
         if (func_00292630()) return;
-        func_002a1c68();
+        jmdiagram_file_free();
         Tz__JmDiagram__LeaveAll(func_00287c10());
         s32 prev = func_00287bc0();
         func_00287c30();
@@ -239,7 +239,7 @@ void Tz__JmDiagram__CtrlSel(void) {
             func_002925c0();
             Tz__JmCollection__Setup();
         } else if (mode == 16) {
-            func_002aa048(D_0035f5d4_0cb8.p->ent[D_0035f5d4_0cb8.p->idx].a);
+            Tz__JmNewInfo__SetCharaFlg(D_0035f5d4_0cb8.p->ent[D_0035f5d4_0cb8.p->idx].a);
             Tz__JmDic__SetupDiagramCharaInfo(D_0035f5d4_0cb8.p, prev);
         }
         return;
@@ -615,7 +615,7 @@ struct T1592b { s8 n; u8 pad[0x4f]; E1592b e[1]; };
 extern T1592b* D_0035f5d4 asm("D_0035f5d4");
 void Tz__JmDiagram__GetCharaIdx(void) asm("Tz__JmDiagram__GetCharaIdx");
 s32 Tz__JmNewInfo__isCharaNew(u16) asm("Tz__JmNewInfo__isCharaNew");
-s32 func_002a9f50(u16) asm("func_002a9f50");
+s32 Tz__JmNewInfo__isCharaHist(u16) asm("Tz__JmNewInfo__isCharaHist");
 /*TARGET 002a1b18*/
 s32 Tz__JmDiagram__GetNewInfo(void) asm("Tz__JmDiagram__GetNewInfo");
 s32 Tz__JmDiagram__GetNewInfo(void) {
@@ -625,7 +625,7 @@ s32 Tz__JmDiagram__GetNewInfo(void) {
         u16 id = D_0035f5d4->e[i].id;
         if (Tz__JmNewInfo__isCharaNew(id)) {
             r = 1;
-            if (!func_002a9f50(id)) break;
+            if (!Tz__JmNewInfo__isCharaHist(id)) break;
             r = 2;
         }
     }
@@ -690,8 +690,8 @@ extern u8 D_0035f5e0 asm("D_0035f5e0");
 extern u8 D_0035f5e1 asm("D_0035f5e1");
 extern void* D_0035f5dc asm("D_0035f5dc");
 /*TARGET 002a1c68*/
-void func_002a1c68(void) asm("func_002a1c68");
-void func_002a1c68(void) {
+void jmdiagram_file_free(void) asm("jmdiagram_file_free");
+void jmdiagram_file_free(void) {
     if (LoadDataIsFlushing_at()) return;
     if (D_0035f5e0 && func_0023f900(D_0035f5dc)) func_0023fad0(D_0035f5dc);
     func_00293d80(5101);
@@ -703,7 +703,7 @@ void func_002a1c68(void) {
 // 002a1cd8 (was src/tozawa/layfile.cpp)
 namespace Tz { // method 002a1cd8
 u32 func_00292630() asm("func_00292630");
-void func_002a1c68() asm("func_002a1c68");
+void jmdiagram_file_free() asm("jmdiagram_file_free");
 extern u8* D_0035f5d4 asm("D_0035f5d4");
 u32 func_00293de8(u32) asm("func_00293de8");
 void func_00293bd0(u32, u32, u32) asm("func_00293bd0");
@@ -716,7 +716,7 @@ void LayFile_free(void) {
         return;
     }
 
-    func_002a1c68();
+    jmdiagram_file_free();
     u32 r = func_00293de8((s8)D_0035f5d4[2]);
     func_00293bd0(4, r, 0);
     func_002925c0();

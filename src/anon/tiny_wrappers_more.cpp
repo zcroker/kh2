@@ -275,9 +275,9 @@ u32 func_0026db60(u32, u32, u32, u32);
 extern "C" u32 Tz_Jiminy_WMRead(u32, u32, u32, u32) asm("_ZN2Tz6Jiminy6WMReadEv");
 u32 func_00276c50(u32, u32, u32, u32);
 u32 func_00280ef8(u32, u32, u32, u32);
-u32 func_002817b8(u32, u32, u32, u32);
-u32 func_00288ca8(u32, u32, u32, u32);
-u32 func_0028c7c0(u32, u32, u32, u32);
+u32 itempicdraw_reset_state(u32, u32, u32, u32);
+u32 select_free_tables(u32, u32, u32, u32);
+u32 lead_data_static_init_destruct(u32, u32, u32, u32);
 u32 func_00290f78(u32, u32, u32, u32);
 extern "C" u32 Tz_LoadData_Clear(u32, u32, u32, u32) asm("_ZN2Tz8LoadData5ClearEi");
 u32 func_002ad018(u32, u32, u32, u32);
@@ -813,7 +813,7 @@ u32 func_00280eb0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00280eb0: definition mo
 
 u32 Tz__ItemInfo__SetItemInfo(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00281f48: definition moved into src/anon/unit_00281cf0.cpp
 
-u32 func_00281f70(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00281f70: definition moved into src/anon/unit_00281cf0.cpp
+u32 item_info_clear_table(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00281f70: definition moved into src/anon/unit_00281cf0.cpp
 
 u32 func_002854c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002854c0: definition moved into src/anon/unit_002853b8.cpp
 
@@ -821,7 +821,7 @@ u32 func_00288b00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00288b00: definition mo
 
 u32 Tz__MenuItem__static_init(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0028c838: definition moved into src/anon/unit_0028bfc0.cpp
 
-u32 func_002909f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 002909f0: moved to src/anon/unit_0028f1e0.cpp
+u32 menufile_read_request(u32 a0, u32 a1, u32 a2, u32 a3);  // 002909f0: moved to src/anon/unit_0028f1e0.cpp
 
 u32 func_00292550(u32 a0, u32 a1, u32 a2, u32 a3);  // 00292550: moved to src/anon/unit_00290f78.cpp
 
@@ -833,11 +833,11 @@ u32 func_002956a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002956a0: definition mo
 
 u32 func_002978d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002978d0: definition moved into src/anon/unit_00295d28.cpp
 
-u32 func_002a7470(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002a7470: definition moved into src/anon/unit_002a7308.cpp
+u32 jmsynthe_draw_help_mess(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002a7470: definition moved into src/anon/unit_002a7308.cpp
 
-u32 func_002a8748(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002a8748: definition moved into src/anon/unit_002a8748.cpp
+u32 jmminigame_draw_help_mess(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002a8748: definition moved into src/anon/unit_002a8748.cpp
 
-u32 func_002a9888(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002a9888: definition moved into src/anon/unit_002a92a0.cpp
+u32 jmquest_draw_help_mess(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002a9888: definition moved into src/anon/unit_002a92a0.cpp
 
 u32 sound_wave_transfer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002ba188: definition moved into src/anon/unit_002b9ab8.cpp
 

@@ -240,8 +240,8 @@ void Tz__CmNewFlg__SetAbilityFlgMember(s32 mode, u32 id)
 namespace n00287430 {
 u8* func_002859a0(void) asm("func_002859a0");
 /*TARGET 00287430*/
-void func_00287430(s32 a, s32 b) asm("func_00287430");
-void func_00287430(s32 a, s32 b) {
+void Tz__CmNewFlg__SetAbilityFlgForm(s32 a, s32 b) asm("Tz__CmNewFlg__SetAbilityFlgForm");
+void Tz__CmNewFlg__SetAbilityFlgForm(s32 a, s32 b) {
     u32* bits = (u32*)(func_002859a0() + 164);
     if (a == 7) a--;
     a--;
@@ -397,8 +397,8 @@ void Tz__Mg2DTron__CreateSeq(u8* a0, s32 a1, s32 a2)
 namespace n00287880 {
 u32 func_00139d78(...) asm("func_00139d78");
 /*TARGET 00287880*/
-void func_00287880(void* a0, u32 a1) asm("_Z13func_00287880Pvj");
-void func_00287880(void* a0, u32 a1) {
+void mg2dtron_leave_entry(void* a0, u32 a1) asm("_Z20mg2dtron_leave_entryPvj");
+void mg2dtron_leave_entry(void* a0, u32 a1) {
     u8* s0 = (u8*)((a1 << 2) + (u32)a0);
     if (func_00139d78(*(void**)(s0 + 4)) == 0u) {
         return;
@@ -410,13 +410,13 @@ void func_00287880(void* a0, u32 a1) {
 
 // 002878c8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002878c8 {
-void func_00287880(void* a0, u32 a1) asm("_Z13func_00287880Pvj");
+void mg2dtron_leave_entry(void* a0, u32 a1) asm("_Z20mg2dtron_leave_entryPvj");
 /*TARGET 002878c8*/
 void Tz__Mg2DTron__Leave(void* a0) asm("_Z19Tz__Mg2DTron__LeavePv");
 void Tz__Mg2DTron__Leave(void* a0) {
     s32 s0 = 0;
     do {
-        func_00287880(a0, (u32)s0);
+        mg2dtron_leave_entry(a0, (u32)s0);
         s0 = s0 + 1;
     } while (s0 < 2);
 }
@@ -609,10 +609,10 @@ extern s32 D_0035f2f8 asm("D_0035f2f8");
 /*TARGET 00287b98*/
 // 0x0025cd40: definition moved into src/anon/unit_002588e8.cpp
 
-void func_00287b98(void) asm("func_00287b98");
+void menubase_prev_mode(void) asm("menubase_prev_mode");
 // 0x0025cd40: definition moved into src/anon/unit_002588e8.cpp
 
-void func_00287b98(void) {
+void menubase_prev_mode(void) {
     D_0035f2f8--;
     store_global_m1_pair();
     clear_global_flag_return_m1();  // clear_global_flag_return_m1

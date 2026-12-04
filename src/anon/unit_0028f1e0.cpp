@@ -20,8 +20,8 @@
 
 // 0028f1e0 (from src/anon/batch_wcx.cpp)
 namespace n0028f1e0 {
-f32 func_0028f1e0(f32* a, f32* b, f32 x) asm("func_0028f1e0");
-f32 func_0028f1e0(f32* a, f32* b, f32 x)
+f32 hermite_key_interp(f32* a, f32* b, f32 x) asm("hermite_key_interp");
+f32 hermite_key_interp(f32* a, f32* b, f32 x)
 {
     f32 dx = b[0] - a[0];
     f32 t = (x - a[0]) / dx;
@@ -380,8 +380,8 @@ extern u8 D_00347e60[] asm("D_00347e60");
 void func_00239700(u8*) asm("func_00239700");
 void Tz__MultiSeq__MultiSeq(u8*) asm("Tz__MultiSeq__MultiSeq");
 void set_short_pair(u32, u32) asm("set_short_pair");
-void func_0028fb88(u8** o, u32 a, u32 b, u16* c) asm("func_0028fb88");
-void func_0028fb88(u8** o, u32 a, u32 b, u16* c) {
+void munnydraw_construct_parts(u8** o, u32 a, u32 b, u16* c) asm("munnydraw_construct_parts");
+void munnydraw_construct_parts(u8** o, u32 a, u32 b, u16* c) {
     VObjP81* al = *(VObjP81**)(D_00347f80 + 20);
     u8* p = al->vt[0](al, 408, 0);
     ((Obj2DData*)p)->field_c = 0;
@@ -429,7 +429,7 @@ void Tz__MunnyDraw__MunnyDraw(Mgr0014** a0, u32 a1, u32 a2, u16* a3)
 
 // 0028fd68 (from src/anon/auto80_199_queue.cpp)
 namespace n0028fd68 {
-void func_0028ff68(u32) asm("func_0028ff68");
+void munnydraw_leave_parts(u32) asm("munnydraw_leave_parts");
 struct Obj_0028fd68 {
     u32 p0;
 
@@ -438,7 +438,7 @@ u32 p1;
 };
 void Tz__MunnyDraw__Leave(Obj_0028fd68* self) asm("Tz__MunnyDraw__Leave");
 void Tz__MunnyDraw__Leave(Obj_0028fd68* self) {
-    func_0028ff68((u32)self);
+    munnydraw_leave_parts((u32)self);
     if (self->p0 != 0) {
         u32 p = self->p0;
         ((void(*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
@@ -454,7 +454,7 @@ void Tz__MunnyDraw__Leave(Obj_0028fd68* self) {
 
 // 0028fdd0 (from src/anon/auto80_199_queue.cpp)
 namespace n0028fdd0 {
-void func_0028ff68(u32) asm("func_0028ff68");
+void munnydraw_leave_parts(u32) asm("munnydraw_leave_parts");
 struct Obj_0028fdd0 {
     u32 p0;
 
@@ -463,7 +463,7 @@ u32 p1;
 };
 void Tz__MunnyDraw__dtor(Obj_0028fdd0* self) asm("Tz__MunnyDraw__dtor");
 void Tz__MunnyDraw__dtor(Obj_0028fdd0* self) {
-    func_0028ff68((u32)self);
+    munnydraw_leave_parts((u32)self);
     if (self->p0 != 0) {
         u32 p = self->p0;
         ((void(*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
@@ -494,14 +494,14 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-void func_00290060(u8*, u32, u32, u32) asm("func_00290060");
+void munnydraw_is_exist(u8*, u32, u32, u32) asm("munnydraw_is_exist");
 void func_001386e0_fe38(u32, u32, u32, u32, s32, u32) asm("dk__Sprite__create");
 void func_00259020(u32, u32, u32, u32, u32, u16*, u32, u32) asm("func_00259020");
 void func_0028ff00(u8*) asm("func_0028ff00");
 union UH28f { u16 h; s32 i; };
 void func_0028fe38_fe38(u8* p, u32 a1, u32 a2, u32 a3) asm("Tz__MunnyDraw__Create");
 void func_0028fe38_fe38(u8* p, u32 a1, u32 a2, u32 a3) {
-    func_00290060(p, a1, a2, a3);
+    munnydraw_is_exist(p, a1, a2, a3);
     func_001386e0_fe38(*(u32*)p, a1, a2, a3, *(s16*)(p + 8), 0);
     (*(Obj2DData**)p)->field_188 = *(s16*)(p + 12);
     u16 buf[6];
@@ -522,12 +522,12 @@ void func_0028ff00(BD_VALUE* bd) { Tz__CmComm__SetDrawMunnies(bd[1].i); }
 
 // 0028ff18 (from src/anon/batch_w51.cpp)
 namespace n0028ff18 {
-void func_00290060(void*) asm("func_00290060");
+void munnydraw_is_exist(void*) asm("munnydraw_is_exist");
 void func_00138c10(void*, s32) asm("func_00138c10");
 struct SprRef { u8* o; u32 pad[2]; s16 h12; };
-void func_0028ff18(SprRef* p) asm("func_0028ff18");
-void func_0028ff18(SprRef* p) {
-    func_00290060(p);
+void munnydraw_restore_seq(SprRef* p) asm("munnydraw_restore_seq");
+void munnydraw_restore_seq(SprRef* p) {
+    munnydraw_is_exist(p);
     if (((Obj2DData*)p->o)->field_184 != p->h12) {
         func_00138c10(p->o, p->h12);
         ((Obj2DData*)p->o)->field_188 = -1;
@@ -542,8 +542,8 @@ s32 func_00139d78(void*) asm("func_00139d78");
 // 0028cdb8: moved to src/anon/unit_0028c878.cpp
 
 // ---------------------------------------------------------------------------
-void func_0028ff68(u8** p) asm("func_0028ff68");
-void func_0028ff68(u8** p) {
+void munnydraw_leave_parts(u8** p) asm("munnydraw_leave_parts");
+void munnydraw_leave_parts(u8** p) {
     if (p[0] && func_00139d78(p[0])) (*(VFn*)(*(u8**)p[0] + 20))(p[0]);
     if (p[1] && func_00139d78(p[1])) (*(VFn*)(*(u8**)p[1] + 20))(p[1]);
 }
@@ -553,7 +553,7 @@ void func_0028ff68(u8** p) {
 namespace n0028ffe8 {
 u32 func_00138c10(...) asm("func_00138c10");
 u32 func_00139d78(...) asm("func_00139d78");
-u32 func_00290060(u32) asm("func_00290060");
+u32 munnydraw_is_exist(u32) asm("munnydraw_is_exist");
 struct Obj_0028ffe8 {
     u32 field0;
 
@@ -564,7 +564,7 @@ s16 arr[6];
 };
 void obj_process_field0(Obj_0028ffe8* self, u32 idx) asm("obj_process_field0");
 void obj_process_field0(Obj_0028ffe8* self, u32 idx) {
-    if (func_00290060((u32)self) == 0) {
+    if (munnydraw_is_exist((u32)self) == 0) {
         return;
     }
     if (func_00139d78(self->field0) != 0) {
@@ -604,8 +604,8 @@ extern "C" u32 func_00139d78(...) asm("func_00139d78");
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
-u32 func_00290060(void* a0) asm("func_00290060");
-u32 func_00290060(void* a0) {
+u32 munnydraw_is_exist(void* a0) asm("munnydraw_is_exist");
+u32 munnydraw_is_exist(void* a0) {
     u8* s0 = (u8*)a0;
     u32 v0 = func_00139d78(*(void**)s0);
     if (v0 == 0u) {
@@ -628,8 +628,8 @@ void func_00258d58(u32, u32, u32) asm("func_00258d58");
 typedef u8* (*AllocFn)(void*, u32, u32);
 static inline u8* HeapAlloc(u32 n) { VObj* al = *(VObj**)(D_00347f80.p + 20); return ((AllocFn)al->vt[0])(al, n, 0); }
 struct Pair290 { u8* a; u8* b; u16 v[3]; u16 pad; u32 x; };
-void func_00290098(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src) asm("func_00290098");
-void func_00290098(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src)
+void timedraw_construct_parts(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src) asm("timedraw_construct_parts");
+void timedraw_construct_parts(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src)
 {
     u8* a = HeapAlloc(408);
     ((Obj2DData*)a)->field_c = 0;
@@ -673,16 +673,16 @@ void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) {
 
 // 00290298 (from src/anon/auto80_199_queue.cpp)
 namespace n00290298 {
-void func_00290488(u32) asm("func_00290488");
+void timedraw_leave_parts(u32) asm("timedraw_leave_parts");
 struct Obj_00290298 {
     u32 p0;
 
 u32 p1;
 
 };
-void func_00290298(Obj_00290298* self) asm("func_00290298");
-void func_00290298(Obj_00290298* self) {
-    func_00290488((u32)self);
+void Tz__TimeDraw__Leave(Obj_00290298* self) asm("Tz__TimeDraw__Leave");
+void Tz__TimeDraw__Leave(Obj_00290298* self) {
+    timedraw_leave_parts((u32)self);
     if (self->p0 != 0) {
         u32 p = self->p0;
         ((void(*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
@@ -698,7 +698,7 @@ void func_00290298(Obj_00290298* self) {
 
 // 00290300 (from src/anon/auto80_199_queue.cpp)
 namespace n00290300 {
-void func_00290488(u32) asm("func_00290488");
+void timedraw_leave_parts(u32) asm("timedraw_leave_parts");
 struct Obj_00290300 {
     u32 p0;
 
@@ -707,7 +707,7 @@ u32 p1;
 };
 void obj_release_via_vtable(Obj_00290300* self) asm("obj_release_via_vtable");
 void obj_release_via_vtable(Obj_00290300* self) {
-    func_00290488((u32)self);
+    timedraw_leave_parts((u32)self);
     if (self->p0 != 0) {
         u32 p = self->p0;
         ((void(*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
@@ -727,7 +727,7 @@ u32 dk__Sprite__create(...) asm("dk__Sprite__create");
 u32 func_001395e8(...) asm("func_001395e8");
 u32 func_00139610(...) asm("func_00139610");
 u32 func_001396b0(...) asm("func_001396b0");
-void func_0028e0d8(u32, u32, u32, u32, u32, u32, u32) asm("func_0028e0d8");
+void multiseq_create_list(u32, u32, u32, u32, u32, u32, u32) asm("multiseq_create_list");
 void Tz__MultiSeq__setParamXYToOffset(u32, u32) asm("Tz__MultiSeq__setParamXYToOffset");
 void Tz__MultiSeq__setParent(u32, u32) asm("Tz__MultiSeq__setParent");
 void func_00139660(u32) asm("func_00139660");
@@ -788,11 +788,11 @@ void func_00290420(BD_VALUE* bd) { Tz__CmComm__SetDrawTime(bd[1].i); }
 
 // 00290438 (from src/anon/batch_w52.cpp)
 namespace n00290438 {
-void func_00290580(u8*) asm("func_00290580");
+void timedraw_is_exist(u8*) asm("timedraw_is_exist");
 void func_00138c10(u8*, s16) asm("func_00138c10");
-void func_00290438(u8* p) asm("func_00290438");
-void func_00290438(u8* p) {
-    func_00290580(p);
+void timedraw_restore_seq(u8* p) asm("timedraw_restore_seq");
+void timedraw_restore_seq(u8* p) {
+    timedraw_is_exist(p);
     u8* o = *(u8**)p;
     s16 k = *(s16*)(p + 12);
     if (((Obj2DData*)o)->field_184 != k) {
@@ -808,8 +808,8 @@ s32 func_00139d78(void*) asm("func_00139d78");
 struct VObj { void** vt; };
 // 0028da70: moved to src/anon/unit_0028c878.cpp
 
-void func_00290488(VObj** p) asm("func_00290488");
-void func_00290488(VObj** p) {
+void timedraw_leave_parts(VObj** p) asm("timedraw_leave_parts");
+void timedraw_leave_parts(VObj** p) {
     if (p[0] && func_00139d78(p[0])) ((void (*)(VObj*))p[0]->vt[5])(p[0]);
     if (p[1] && func_00139d78(p[1])) ((void (*)(VObj*))p[1]->vt[5])(p[1]);
 }
@@ -819,7 +819,7 @@ void func_00290488(VObj** p) {
 namespace n00290508 {
 u32 func_00138c10(...) asm("func_00138c10");
 u32 func_00139d78(...) asm("func_00139d78");
-u32 func_00290580(u32) asm("func_00290580");
+u32 timedraw_is_exist(u32) asm("timedraw_is_exist");
 struct Obj_00290508 {
     u32 field0;
 
@@ -830,7 +830,7 @@ s16 arr[8];
 };
 void obj_process_arg(Obj_00290508* self, u32 idx) asm("obj_process_arg");
 void obj_process_arg(Obj_00290508* self, u32 idx) {
-    if (func_00290580((u32)self) == 0) {
+    if (timedraw_is_exist((u32)self) == 0) {
         return;
     }
     if (func_00139d78(self->field0) != 0) {
@@ -870,8 +870,8 @@ extern "C" u32 func_00139d78(...) asm("func_00139d78");
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
-u32 func_00290580(void* a0) asm("func_00290580");
-u32 func_00290580(void* a0) {
+u32 timedraw_is_exist(void* a0) asm("timedraw_is_exist");
+u32 timedraw_is_exist(void* a0) {
     u8* s0 = (u8*)a0;
     u32 v0 = func_00139d78(*(void**)s0);
     if (v0 == 0u) {
@@ -1121,8 +1121,8 @@ void Tz__MenuFile__buildData(u8* p, u32 a, u32 b) {
 // 002909f0 (from src/anon/tiny_wrappers_more.cpp)
 namespace n002909f0 {
 extern "C" u32 YS_CACHE_BUFF_ReadRequest(u32, u32, u32, u32) asm("_ZN2YS10CACHE_BUFF11ReadRequestEPKcij");
-u32 func_002909f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002909f0");
-u32 func_002909f0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 menufile_read_request(u32 a0, u32 a1, u32 a2, u32 a3) asm("menufile_read_request");
+u32 menufile_read_request(u32 a0, u32 a1, u32 a2, u32 a3) {
     return YS_CACHE_BUFF_ReadRequest(a1, a2, 0x00000000u, a3);
 }
 }  // namespace n002909f0
@@ -1158,8 +1158,8 @@ void jm_unload(u8* j) {
 namespace n00290a90 {
 u32 memset(...) asm("memset");
 void func_00323e98(u32) asm("func_00323e98");
-void func_00290a90(u32 self) asm("func_00290a90");
-void func_00290a90(u32 self) {
+void itemstat_ctor_a(u32 self) asm("itemstat_ctor_a");
+void itemstat_ctor_a(u32 self) {
     func_00323e98(self);
     s32 neg1 = -1;
     ((ItemStatData*)self)->layout = 0;
@@ -1185,8 +1185,8 @@ void func_00290a90(u32 self) {
 namespace n00290b00 {
 u32 memset(...) asm("memset");
 void func_00323e98(u32) asm("func_00323e98");
-void func_00290b00(u32 self) asm("func_00290b00");
-void func_00290b00(u32 self) {
+void itemstat_ctor_b(u32 self) asm("itemstat_ctor_b");
+void itemstat_ctor_b(u32 self) {
     func_00323e98(self);
     s32 neg1 = -1;
     ((ItemStatData*)self)->layout = 0;
@@ -1210,8 +1210,8 @@ void func_00290b00(u32 self) {
 
 // 00290b70 (from src/anon/auto80_199_queue.cpp)
 namespace n00290b70 {
-void func_00290b70(u32 self) asm("func_00290b70");
-void func_00290b70(u32 self) {
+void itemstat_dtor_a(u32 self) asm("itemstat_dtor_a");
+void itemstat_dtor_a(u32 self) {
     u32 s18 = self;
     u32 s16;
     u32 s17;
@@ -1256,8 +1256,8 @@ void func_00290b70(u32 self) {
 
 // 00290c30 (from src/anon/auto80_199_queue.cpp)
 namespace n00290c30 {
-void func_00290c30(u32 self) asm("func_00290c30");
-void func_00290c30(u32 self) {
+void itemstat_dtor_b(u32 self) asm("itemstat_dtor_b");
+void itemstat_dtor_b(u32 self) {
     u32 s18 = self;
     u32 s16;
     u32 s17;

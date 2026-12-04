@@ -239,7 +239,7 @@ void Tz__CampMenu__StartHelpGra(void) {
 
 // 00253538 (was src/anon/batch_w10.cpp)
 namespace n00253538 {
-void func_00288648(void) asm("func_00288648");
+void menubasic_set_menu_id(void) asm("menubasic_set_menu_id");
 s16* func_00253330(s32) asm("func_00253330");
 void func_00103500(s32) asm("func_00103500");
 void MENU__startPauseTask(void) asm("MENU__startPauseTask");
@@ -247,7 +247,7 @@ void CampMenu_StartBasic(s32) asm("_ZN2Tz8CampMenu10StartBasicEi");
 /*TARGET 00253538*/
 void CampMenu_StartBasic(s32) asm("_ZN2Tz8CampMenu10StartBasicEi");
 void CampMenu_StartBasic(s32) {
-    func_00288648();
+    menubasic_set_menu_id();
     func_00103500(func_00253330(10)[1]);
     MENU__startPauseTask();
 }

@@ -41,7 +41,7 @@ void func_00138c78(void*, s32*, s32*) asm("func_00138c78");
 void Tz__MenuObj__SetProjectionPos(O26c*, s32, s32, s32) asm("Tz__MenuObj__SetProjectionPos");
 void Tz__MenuObj__SetAdjustPos(O26c*, s32, s32, s32) asm("Tz__MenuObj__SetAdjustPos");
 void func_0023e9c8(O26c*, s32, void*) asm("func_0023e9c8");
-s32 func_0026d8c0(s32) asm("func_0026d8c0");
+s32 cmparty_find_old_member_slot(s32) asm("cmparty_find_old_member_slot");
 s32 func_00281538(s32, s32) asm("func_00281538");
 s32 Tz__MenuObj__isActive(O26c*, s32) asm("Tz__MenuObj__isActive");
 s32 party_info_entry_field4(s32, s32) asm("party_info_entry_field4");
@@ -80,7 +80,7 @@ void Tz__CmParty__SetupPartyObj(void) {
     x = 0;
     for (i = 0; i < 4; i++) {
         s32 c = 16;
-        s32 id = func_0026d8c0(i);
+        s32 id = cmparty_find_old_member_slot(i);
         if (!get_entry20_field16(D_0035f010, id)) continue;
         if (!func_00281538(D_0035f010, id) || Tz__MenuObj__isActive(o, id)) {
             if (!func_00281538(D_0035f010, id)) flag = 1;

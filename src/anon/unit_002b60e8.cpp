@@ -164,7 +164,7 @@ namespace n002b6418 {
 // ---- 00249098 / 002b6418
 s32 func_002892f8(u32) asm("func_002892f8");
 s32 func_0028acc8(u32) asm("func_0028acc8");
-void func_00288e88(u32) asm("func_00288e88");
+void select_clear_items(u32) asm("select_clear_items");
 // 0x00249098: definition moved into src/anon/unit_00247ff0.cpp
 extern u32 D_0035f64c asm("D_0035f64c");
 extern u32 D_0035f650 asm("D_0035f650");
@@ -173,11 +173,11 @@ void Tz__CmSLBase__DeleteSelectorItem(void) asm("Tz__CmSLBase__DeleteSelectorIte
 void Tz__CmSLBase__DeleteSelectorItem(void) {
     if (D_0035f64c) {
         s32 s = func_002892f8(D_0035f64c);
-        if (!func_0028acc8(D_0035f64c) && s) func_00288e88(D_0035f64c);
+        if (!func_0028acc8(D_0035f64c) && s) select_clear_items(D_0035f64c);
     }
     if (D_0035f650) {
         s32 s = func_002892f8(D_0035f650);
-        if (!func_0028acc8(D_0035f650) && s) func_00288e88(D_0035f650);
+        if (!func_0028acc8(D_0035f650) && s) select_clear_items(D_0035f650);
     }
 }
 }  // namespace n002b6418

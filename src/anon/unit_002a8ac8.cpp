@@ -42,7 +42,7 @@ void set_field28_half(s32, s32) asm("set_field28_half");
 void Tz__JmQuest__AdjustPos(void) asm("Tz__JmQuest__AdjustPos");
 void Tz__JmQuest__UpdateNewMark(void) asm("Tz__JmQuest__UpdateNewMark");
 void Tz__JmQuest__UpdateList(void) asm("Tz__JmQuest__UpdateList");
-void func_002a9888(void) asm("func_002a9888");
+void jmquest_draw_help_mess(void) asm("jmquest_draw_help_mess");
 void func_00287cc0(s32) asm("func_00287cc0");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s32 D_0035f14c asm("D_0035f14c");
@@ -98,7 +98,7 @@ void Tz__JmQuest__Setup(void) {
     Tz__JmQuest__AdjustPos();
     Tz__JmQuest__UpdateNewMark();
     Tz__JmQuest__UpdateList();
-    func_002a9888();
+    jmquest_draw_help_mess();
     func_00287cc0(0);
 }
 }  // namespace n002a8ac8
@@ -108,7 +108,7 @@ namespace n002a8d98 {
 s32 func_00289380(void *s) asm("func_00289380");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
-s32 func_00276368(void) asm("func_00276368");
+s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32 a) asm("func_00287f90");
 s32 func_00292630(void) asm("func_00292630");
@@ -150,7 +150,7 @@ void Tz__JmQuest__Control(void)
   s32 mode = func_00287bc0();
   if (st == 2)
   {
-    if ((func_00276368() || func_0028acc8(D_0035f200)) || Tz__Jiminy__isExistSeqTbl())
+    if ((Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200)) || Tz__Jiminy__isExistSeqTbl())
     {
       if (cur == (-1))
       {

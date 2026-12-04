@@ -72,8 +72,8 @@ namespace n002a9470 {
 
 struct VObj { s32 (**vt)(...); };
 s32 func_00139d78(void*) asm("func_00139d78");
-s32 func_00276a90(void) asm("func_00276a90");
-void func_00276b90(void) asm("func_00276b90");
+s32 jiminy_is_exist_list_rows(void) asm("jiminy_is_exist_list_rows");
+void jiminy_is_exist_list_rows2(void) asm("jiminy_is_exist_list_rows2");
 extern u8* D_0035f60c asm("D_0035f60c");
 s32 func_002a9470(void) asm("func_002a9470");
 s32 func_002a9470(void) {
@@ -83,7 +83,7 @@ s32 func_002a9470(void) {
             ((void (*)(VObj*))o->vt[5])(o);
         }
     }
-    if (!func_00276a90()) func_00276b90();
+    if (!jiminy_is_exist_list_rows()) jiminy_is_exist_list_rows2();
     return 0;
 }
 }  // namespace n002a9470
@@ -93,8 +93,8 @@ namespace n002a94f8 {
 typedef void (*VFn)(u8*);
 s32 func_00139d78(u8*) asm("func_00139d78");
 extern u8* D_0035f60c asm("D_0035f60c");
-void func_00276a18(void) asm("func_00276a18");
-void func_00276b10(void) asm("func_00276b10");
+void jiminy_leave_list_rows(void) asm("jiminy_leave_list_rows");
+void jiminy_leave_list_rows2(void) asm("jiminy_leave_list_rows2");
 void func_002a94f8(void) asm("func_002a94f8");
 void func_002a94f8(void) {
     u32 off = 0;
@@ -105,8 +105,8 @@ void func_002a94f8(void) {
         }
         off += 436;
     }
-    func_00276a18();
-    func_00276b10();
+    jiminy_leave_list_rows();
+    jiminy_leave_list_rows2();
 }
 }  // namespace n002a94f8
 
@@ -285,8 +285,8 @@ void Tz__JmQuest__UpdateList(void)
 // 002a9888 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002a9888 {
 u32 func_00276c50(u32, u32, u32, u32) asm("_Z13func_00276c50jjjj");
-u32 func_002a9888(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002a9888jjjj");
-u32 func_002a9888(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 jmquest_draw_help_mess(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22jmquest_draw_help_messjjjj");
+u32 jmquest_draw_help_mess(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00276c50(0x000048f6u, 0x00000000u, a2, a3);
 }
 }  // namespace n002a9888

@@ -37,7 +37,7 @@ extern s8 D_0035f5c4 asm("D_0035f5c4");
 s32 func_00289380(void* s) asm("func_00289380");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
-s32 func_00276368(void) asm("func_00276368");
+s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8_ba88(void* s) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32 a) asm("func_00287f90");
@@ -56,7 +56,7 @@ void Tz__Jiminy__LoadData(s32 a) asm("Tz__Jiminy__LoadData");
 void func_002925c0(void) asm("func_002925c0");
 void Tz__JmCollection__Setup(void) asm("Tz__JmCollection__Setup");
 void Tz__JmDic__SetupWorldSel(void) asm("Tz__JmDic__SetupWorldSel");
-void func_0029be08(void) asm("func_0029be08");
+void jmdic_setup_chara_info_page(void) asm("jmdic_setup_chara_info_page");
 s32 func_00289310_ba88(void* s) asm("func_00289310");
 s32 state_is_150(void) asm("state_is_150");
 // state_is_150
@@ -88,7 +88,7 @@ void Tz__JmDic__CtrlCharaSel(void) {
     s32 st = func_00287cd0();
     s32 mode = func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || func_0028acc8_ba88(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
+        if (Tz__Jiminy__isExistParent() || func_0028acc8_ba88(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (cur == -1) return;
             func_00287f90(0);
             Tz__JmDic__LeaveAll(func_00287c10());
@@ -112,7 +112,7 @@ void Tz__JmDic__CtrlCharaSel(void) {
             Tz__JmDic__SetupWorldSel();
         } else if (mode == 16 || mode == 19 || mode == 22) {
             D_0035f5c4 = -1;
-            func_0029be08();
+            jmdic_setup_chara_info_page();
         }
         return;
     }
@@ -201,7 +201,7 @@ extern Lst29be08 *D_0035f5ac asm("D_0035f5ac");
 void *func_00276348(void) asm("func_00276348");
 void *func_002766d0(void) asm("func_002766d0");
 void func_00293d80(s32 a) asm("func_00293d80");
-void func_0029dd00(void) asm("func_0029dd00");
+void jmdic_set_gra_fname(void) asm("jmdic_set_gra_fname");
 void func_0029dd60(void) asm("func_0029dd60");
 void Tz__Jiminy__CreateCover(void) asm("Tz__Jiminy__CreateCover");
 void func_0028d8c0(void *w, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) asm("func_0028d8c0");
@@ -224,8 +224,8 @@ void Tz__JmDic__UpdateHelpMess(void) asm("Tz__JmDic__UpdateHelpMess");
 void func_00287cc0(s32 a) asm("func_00287cc0");
 void Tz__JmDic__DrawMess(void) asm("Tz__JmDic__DrawMess");
 /*TARGET 0029be08*/
-void func_0029be08(void) asm("func_0029be08");
-void func_0029be08(void)
+void jmdic_setup_chara_info_page(void) asm("jmdic_setup_chara_info_page");
+void jmdic_setup_chara_info_page(void)
 {
   s16 c[2][4];
   s32 i;
@@ -247,7 +247,7 @@ void func_0029be08(void)
 
   m = D_0035f3d4 - 1;
   func_00293d80(5101);
-  func_0029dd00();
+  jmdic_set_gra_fname();
   func_0029dd60();
   Tz__Jiminy__CreateCover();
   n = 0;
@@ -294,10 +294,10 @@ typedef signed int s32;
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_00289380(void *) asm("func_00289380");
-s32 func_0029e2f8(s32) asm("func_0029e2f8");
+s32 jmdic_is_exist_row_obj(s32) asm("jmdic_is_exist_row_obj");
 void Tz__JmDic__CreateCharaObj(s32) asm("Tz__JmDic__CreateCharaObj");
 s32 func_00287c10(void) asm("func_00287c10");
-s32 func_00276368(void) asm("func_00276368");
+s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8(void *) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 s32 func_0029ad40(void) asm("func_0029ad40");
@@ -316,8 +316,8 @@ void func_00287bd0(s32, s32) asm("func_00287bd0");
 s32 func_00276638(s32) asm("func_00276638");
 void Tz__JmDiagram__Setup(s32) asm("Tz__JmDiagram__Setup");
 void Tz__JmDic__SetupCharaSel(void) asm("Tz__JmDic__SetupCharaSel");
-void func_0029be08(void) asm("func_0029be08");
-void func_0029c568(void) asm("func_0029c568");
+void jmdic_setup_chara_info_page(void) asm("jmdic_setup_chara_info_page");
+void Tz__JmDic__SetupZoom(void) asm("Tz__JmDic__SetupZoom");
 void func_00287f90(s32) asm("func_00287f90");
 void func_0029e298(s32) asm("func_0029e298");
 void Tz__JmDic__UpdateGra(void) asm("Tz__JmDic__UpdateGra");
@@ -359,7 +359,7 @@ void Tz__JmDic__CtrlCharaInfo(void)
   {
     r = func_00289380(D_0035f200);
   }
-  if ((mode != 2) && (!func_0029e2f8(0)))
+  if ((mode != 2) && (!jmdic_is_exist_row_obj(0)))
   {
     Tz__JmDic__CreateCharaObj(0);
   }
@@ -373,7 +373,7 @@ void Tz__JmDic__CtrlCharaInfo(void)
     else
     {
       busy = 0;
-      if (((func_00276368() || func_0028acc8(D_0035f200)) || Tz__Jiminy__isExistSeqTbl()) || func_0029ad40())
+      if (((Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200)) || Tz__Jiminy__isExistSeqTbl()) || func_0029ad40())
       {
         busy = 1;
       }
@@ -382,7 +382,7 @@ void Tz__JmDic__CtrlCharaInfo(void)
     {
       for (i = 0; i < 2; i++)
       {
-        if (func_0029e2f8(i))
+        if (jmdic_is_exist_row_obj(i))
         {
           goto busy;
         }
@@ -422,12 +422,12 @@ void Tz__JmDic__CtrlCharaInfo(void)
         if (((busy == 16) || (busy == 19)) || (busy == 22))
       {
         Tz__Jiminy__SetParentSeqNum(func_00276358(), 0);
-        func_0029be08();
+        jmdic_setup_chara_info_page();
       }
       else
         if (((busy == 17) || (busy == 20)) || (busy == 23))
       {
-        func_0029c568();
+        Tz__JmDic__SetupZoom();
       }
       return;
     }
@@ -529,10 +529,10 @@ extern s32 D_0035f200 asm("D_0035f200");
 /*TARGET 0029c568*/
 // 0x002799b0: definition moved into src/anon/unit_002793b0.cpp
 
-void func_0029c568(void) asm("func_0029c568");
+void Tz__JmDic__SetupZoom(void) asm("Tz__JmDic__SetupZoom");
 // 0x002799b0: definition moved into src/anon/unit_002793b0.cpp
 
-void func_0029c568(void)
+void Tz__JmDic__SetupZoom(void)
 {
     func_0029dfc0();
     Tz__JmDic__CreateCharaObj(1);
@@ -550,7 +550,7 @@ extern S29c* D_0035f5ac asm("D_0035f5ac");
 s32 func_00289380(s32) asm("func_00289380");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
-s32 func_0029e2f8(s32) asm("func_0029e2f8");
+s32 jmdic_is_exist_row_obj(s32) asm("jmdic_is_exist_row_obj");
 void Tz__JmDic__CreateCharaObj(s32) asm("Tz__JmDic__CreateCharaObj");
 s32 func_00292630(void) asm("func_00292630");
 void Tz__JmDic__CrearCharaObj(void) asm("Tz__JmDic__CrearCharaObj");
@@ -567,11 +567,11 @@ void func_00287cc0(s32) asm("func_00287cc0");
 void func_00287f90(s32) asm("func_00287f90");
 void func_0029e298(s32) asm("func_0029e298");
 s32 func_00289310(s32) asm("func_00289310");
-s32 func_0029e0f8(void) asm("func_0029e0f8");
-void func_0029e148(void) asm("func_0029e148");
+s32 jmdic_is_base_win_loop(void) asm("jmdic_is_base_win_loop");
+void jmdic_set_base_win_loop(void) asm("jmdic_set_base_win_loop");
 void func_00287c90(s32) asm("func_00287c90");
 void func_00242618(s32, s32) asm("func_00242618");
-void func_0029e050(void) asm("func_0029e050");
+void jmdic_fade_out_base_win(void) asm("jmdic_fade_out_base_win");
 void func_0029e258(s32) asm("func_0029e258");
 void func_00287c00(s32) asm("func_00287c00");
 void Tz__JmDic__ZoomYrot(s32) asm("Tz__JmDic__ZoomYrot");
@@ -585,10 +585,10 @@ void Tz__JmDic__CtrlZoom(void)
     s32 mode = func_00287cd0();
     s32 m = func_00287bc0();
     s32 i;
-    if (mode != 2 && !func_0029e2f8(1)) { if (r == -1) Tz__JmDic__CreateCharaObj(1); else if (r == -2) Tz__JmDic__CreateCharaObj(1); else Tz__JmDic__CreateCharaObj(1); }
+    if (mode != 2 && !jmdic_is_exist_row_obj(1)) { if (r == -1) Tz__JmDic__CreateCharaObj(1); else if (r == -2) Tz__JmDic__CreateCharaObj(1); else Tz__JmDic__CreateCharaObj(1); }
     if (__builtin_expect(mode == 2, 1)) {
         for (i = 0; i < 2; i++)
-            if (func_0029e2f8(i)) goto found;
+            if (jmdic_is_exist_row_obj(i)) goto found;
         if (func_00292630()) return;
         Tz__JmDic__CrearCharaObj();
         func_00287c30();
@@ -615,14 +615,14 @@ void Tz__JmDic__CtrlZoom(void)
             for (i = 0; i < 2; i++) func_0029e298(i);
         }
     } else {
-        if ((r != -1 || func_00289310(D_0035f200)) && !func_0029e0f8()) func_0029e148();
-        if (mode == 0 && func_0029e0f8()) func_00287c90(1);
+        if ((r != -1 || func_00289310(D_0035f200)) && !jmdic_is_base_win_loop()) jmdic_set_base_win_loop();
+        if (mode == 0 && jmdic_is_base_win_loop()) func_00287c90(1);
         if (r == -2) func_00242618(3, 1);
         switch (r) {
         case -2: {
             s32 id = 16;
             if (m != 17) id = (m != 17) ? 22 : 16;
-            func_0029e050();
+            jmdic_fade_out_base_win();
             func_0029e258(1);
             func_00287c00(id);
             func_00287cc0(2);
@@ -650,9 +650,9 @@ extern u8 D_0035f5c4 asm("D_0035f5c4");
 extern GB D_0035f5ac asm("D_0035f5ac");
 u8* func_00276568(void) asm("func_00276568");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
-void func_0029dd00(void) asm("func_0029dd00");
+void jmdic_set_gra_fname(void) asm("jmdic_set_gra_fname");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
-void func_0029be08(void) asm("func_0029be08");
+void jmdic_setup_chara_info_page(void) asm("jmdic_setup_chara_info_page");
 /*TARGET 0029c880*/
 void Tz__JmDic__SetupDiagramCharaInfo(s8* p, s32 k) asm("Tz__JmDic__SetupDiagramCharaInfo");
 void Tz__JmDic__SetupDiagramCharaInfo(s8* p, s32 k) {
@@ -662,12 +662,12 @@ void Tz__JmDic__SetupDiagramCharaInfo(s8* p, s32 k) {
     o[4] = k == 6 ? *func_00276568() : 16;
     for (s32 i = 0; i < p[0]; i++) ((u16*)(D_0035f5ac.p + 8))[i] = *(u16*)(p + 80 + i * 8);
     func_00287bd0(16, 0);
-    func_0029dd00();
+    jmdic_set_gra_fname();
     s32 a = p[1];
     s32 b = 0;
     if (a >= 10) { b = a - 9; a = 9; }
     func_002765e8(15, a, b);
-    func_0029be08();
+    jmdic_setup_chara_info_page();
 }
 }  // namespace n0029c880
 
@@ -679,10 +679,10 @@ extern u32* D_0035f5ac asm("D_0035f5ac");
 /*TARGET 0029c958*/
 // 0x00288c58: definition moved into src/anon/unit_00288b00.cpp
 
-void func_0029c958(void) asm("func_0029c958");
+void jmdic_build_world_mask(void) asm("jmdic_build_world_mask");
 // 0x00288c58: definition moved into src/anon/unit_00288b00.cpp
 
-void func_0029c958(void) {
+void jmdic_build_world_mask(void) {
     u32 mask = 0;
     for (s32 i = 0; i < 15; i++) {
         if (func_002954e0(i) || func_00276c18()) mask |= 1 << (i + 1);
@@ -800,8 +800,8 @@ void Tz__JmDic__UpdateCharaSel() asm("Tz__JmDic__UpdateCharaSel");
 void Tz__JmDic__UpdateNewMark() asm("Tz__JmDic__UpdateNewMark");
 void Tz__JmDic__ChkScrollMark() asm("Tz__JmDic__ChkScrollMark");
 /*TARGET 0029cd70*/
-void func_0029cd70(s32 a0, s32 a1) asm("func_0029cd70");
-void func_0029cd70(s32 a0, s32 a1) {
+void jmdic_on_select_change(s32 a0, s32 a1) asm("jmdic_on_select_change");
+void jmdic_on_select_change(s32 a0, s32 a1) {
     if (func_00289310(a0) == 0) return;
     switch (a1) {
     case 14: Tz__JmDic__UpdateWorldSel(); return;

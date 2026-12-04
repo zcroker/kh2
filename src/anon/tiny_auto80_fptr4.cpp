@@ -529,7 +529,7 @@ u32 func_002631d8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002631d8: definition mo
 
 u32 func_00266c70(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00266c70: definition moved into src/anon/unit_00265580.cpp
 
-u32 func_0026aaf8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0026aaf8: definition moved into src/anon/unit_0026a900.cpp
+u32 cmequip_item_can_get(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0026aaf8: definition moved into src/anon/unit_0026a900.cpp
 
 u32 func_00271ec8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00271ec8: definition moved into src/anon/unit_00271e08.cpp
 
@@ -552,7 +552,7 @@ u32 Tz__MenuFile__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 00290848: moved to s
 
 u32 func_002a4390(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002a4390: definition moved into src/anon/unit_002a40c8.cpp
 
-u32 func_002a43d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002a43d0: definition moved into src/anon/unit_002a40c8.cpp
+u32 jmtreasure_is_jigsaw_get(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002a43d0: definition moved into src/anon/unit_002a40c8.cpp
 
 u32 entry_get_short(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002b5b10: definition moved into src/anon/unit_002b3ac8.cpp
 

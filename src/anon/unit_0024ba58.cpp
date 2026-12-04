@@ -423,17 +423,17 @@ extern void* D_0035eda8 asm("D_0035eda8");
 extern void* D_0035edac asm("D_0035edac");
 s32 func_002892f8(void*) asm("func_002892f8");
 s32 func_0028acc8(void*) asm("func_0028acc8");
-void func_00288e88(void*) asm("func_00288e88");
+void select_clear_items(void*) asm("select_clear_items");
 /*TARGET 0024c568*/
 void hbte_clear_select_items(void) asm("hbte_clear_select_items");
 void hbte_clear_select_items(void) {
     if (D_0035eda8) {
         s32 r = func_002892f8(D_0035eda8);
-        if (!func_0028acc8(D_0035eda8) && r) func_00288e88(D_0035eda8);
+        if (!func_0028acc8(D_0035eda8) && r) select_clear_items(D_0035eda8);
     }
     if (D_0035edac) {
         s32 r = func_002892f8(D_0035edac);
-        if (!func_0028acc8(D_0035edac) && r) func_00288e88(D_0035edac);
+        if (!func_0028acc8(D_0035edac) && r) select_clear_items(D_0035edac);
     }
 }
 }  // namespace n0024c568

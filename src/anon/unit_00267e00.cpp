@@ -28,19 +28,19 @@ s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287c10(void) asm("func_00287c10");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 s32 func_00256ef0(void) asm("func_00256ef0");
-s32 func_00269f58(void) asm("func_00269f58");
+s32 Tz__CmEquip__isExistList(void) asm("Tz__CmEquip__isExistList");
 s32 Tz__ItemStat__isExist(u32) asm("Tz__ItemStat__isExist");
 s32 func_00289310(u32) asm("func_00289310");
 void func_00287f90(s32) asm("func_00287f90");
 void func_00256ea8(void) asm("func_00256ea8");
-void func_00269ef8(void) asm("func_00269ef8");
+void Tz__CmEquip__LeaveList(void) asm("Tz__CmEquip__LeaveList");
 void func_00291288(u32) asm("func_00291288");
 void func_0028f7e8(s32) asm("func_0028f7e8");
 void Tz__SelHist__LeaveAll(void) asm("Tz__SelHist__LeaveAll");
 void func_00287c30(void) asm("func_00287c30");
 void Tz__MenuCursor__SetPri(u32, s32) asm("Tz__MenuCursor__SetPri");
-void func_0026b448(void) asm("func_0026b448");
-void func_0025f7f0(s32) asm("func_0025f7f0");
+void cmequip_pack_and_sort(void) asm("cmequip_pack_and_sort");
+void cmitem_setup_top(s32) asm("cmitem_setup_top");
 s32 func_00257070(s32) asm("func_00257070");
 void Tz__CmItem__GetEquipList(s32) asm("Tz__CmItem__GetEquipList");
 void Tz__CmEquip__SetupTop(void) asm("Tz__CmEquip__SetupTop");
@@ -72,9 +72,9 @@ s32 func_0028b040(u32) asm("func_0028b040");
 s32 func_00269508(s32) asm("func_00269508");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
-void func_002831e0(s32, s32) asm("func_002831e0");
+void cmtutorial_start(s32, s32) asm("cmtutorial_start");
 s32 func_0026b200(void) asm("func_0026b200");
-void func_002691c8(void) asm("func_002691c8");
+void cmequip_setup_yes_no_confirm(void) asm("cmequip_setup_yes_no_confirm");
 void Tz__CmEquip__CtrlAutoConfirm(void) asm("Tz__CmEquip__CtrlAutoConfirm");
 void Tz__CmEquip__UpdateTopList(void) asm("Tz__CmEquip__UpdateTopList");
 void func_00256e80(void) asm("func_00256e80");
@@ -97,11 +97,11 @@ void Tz__CmEquip__SetupEquip(void)
         if (next == 1 || next == 2) move = Tz__SelHist__isExist(1);
         else if (next == 16) move = Tz__SelHist__isExist(-1);
         if (!(next == 1 || next == 2)) move = move || func_00256ef0();
-        if (func_00269f58() || move || Tz__ItemStat__isExist(D_0035f018)) {
+        if (Tz__CmEquip__isExistList() || move || Tz__ItemStat__isExist(D_0035f018)) {
             if (sel != -1 || func_00289310(D_0035f01c)) {
                 func_00287f90(0);
                 if (!(next == 1 || next == 2)) func_00256ea8();
-                func_00269ef8();
+                Tz__CmEquip__LeaveList();
                 func_00291288(D_0035f018);
                 if (next == 1) {
                     func_0028f7e8(1);
@@ -119,8 +119,8 @@ void Tz__CmEquip__SetupEquip(void)
         Tz__MenuCursor__SetPri(0x754a, -1);
         if (mode == 1) {
             func_0028f7e8(1);
-            func_0026b448();
-            func_0025f7f0(-1);
+            cmequip_pack_and_sort();
+            cmitem_setup_top(-1);
             return;
         }
         if (mode == 2) {
@@ -155,7 +155,7 @@ void Tz__CmEquip__SetupEquip(void)
             break;
         case -4: {
             func_00291288(D_0035f018);
-            func_0026b448();
+            cmequip_pack_and_sort();
             func_00256c40();
             s32 cur = func_002891e8(D_0035f01c);
             func_00257050(2, cur, func_0028b038(D_0035f01c));
@@ -164,7 +164,7 @@ void Tz__CmEquip__SetupEquip(void)
         }
         case -11:
         case -10:
-            func_0026b448();
+            cmequip_pack_and_sort();
             func_0026b860(sel == -10);
             Tz__CMenuHelp__FadeOut();
             Tz__SelHist__FadeOut(1);
@@ -179,13 +179,13 @@ void Tz__CmEquip__SetupEquip(void)
             s32 k = func_00269508(func_0028b040(D_0035f01c));
             mode = func_00287bc0();
             func_00287bd0(37, 0);
-            if (k == 4) func_002831e0(0, mode);
-            else if (k == 1) func_002831e0(3, mode);
+            if (k == 4) cmtutorial_start(0, mode);
+            else if (k == 1) cmtutorial_start(3, mode);
             break;
         }
         case -6:
             if (func_0026b200()) {
-                func_002691c8();
+                cmequip_setup_yes_no_confirm();
                 func_00287bd0(3, 0);
             } else {
                 Tz__CmEquip__CtrlAutoConfirm();
@@ -193,7 +193,7 @@ void Tz__CmEquip__SetupEquip(void)
             }
             break;
         case -5: {
-            func_0026b448();
+            cmequip_pack_and_sort();
             Tz__CMenuHelp__FadeOut();
             Tz__SelHist__FadeOut(1);
             Tz__SelHist__FadeOut(0);

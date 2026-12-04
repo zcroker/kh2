@@ -704,7 +704,7 @@ namespace n00252020 {
 extern void* D_0035ee5c asm("D_0035ee5c");
 s32 func_002892f8(void*) asm("func_002892f8");
 s32 func_0028acc8(void*) asm("func_0028acc8");
-void func_00288e88(void*) asm("func_00288e88");
+void select_clear_items(void*) asm("select_clear_items");
 /*TARGET 00252020*/
 void cana_clear_select_items(void) asm("cana_clear_select_items");
 void cana_clear_select_items(void) {
@@ -712,7 +712,7 @@ void cana_clear_select_items(void) {
     s32 r = func_002892f8(D_0035ee5c);
     if (func_0028acc8(D_0035ee5c)) return;
     if (!r) return;
-    func_00288e88(D_0035ee5c);
+    select_clear_items(D_0035ee5c);
 }
 }  // namespace n00252020
 

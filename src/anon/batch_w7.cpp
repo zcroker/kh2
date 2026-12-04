@@ -154,11 +154,11 @@ u32 func_00243190(u32 v);  // 0x00243190: definition moved into src/anon/unit_00
 
 void func_00258a88(void);  // 0x00258a88: definition moved into src/anon/unit_002588e8.cpp
 
-void func_002691c8(void);  // 0x002691c8: definition moved into src/anon/unit_00268b30.cpp
+void cmequip_setup_yes_no_confirm(void);  // 0x002691c8: definition moved into src/anon/unit_00268b30.cpp
 
 void func_00276410(void);  // 0x00276410: definition moved into src/anon/unit_002748a0.cpp
 
-u32 func_00276df8(void);  // 0x00276df8: definition moved into src/anon/unit_002748a0.cpp
+u32 Tz__Jiminy__isExistHelp(void);  // 0x00276df8: definition moved into src/anon/unit_002748a0.cpp
 
 void func_00288610(void);  // 0x00288610: definition moved into src/anon/unit_002880b8.cpp
 

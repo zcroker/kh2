@@ -397,11 +397,11 @@ void list_unlink_node(u32 a0, u32 a1);  // 0x00321ce8: definition moved into src
 
 #undef UNLINK_BODY
 
-void func_00271e80();  // 0x00271e80: definition moved into src/anon/unit_00271e08.cpp
+void cmcustom_leave_top_list();  // 0x00271e80: definition moved into src/anon/unit_00271e08.cpp
 
-void func_0027a180();  // 0x0027a180: definition moved into src/anon/unit_0027a108.cpp
+void Tz__CmAbility__LeaveSelList();  // 0x0027a180: definition moved into src/anon/unit_0027a108.cpp
 
-void func_002723e0();  // 0x002723e0: definition moved into src/anon/unit_00271e08.cpp
+void cmcustom_leave_list_all();  // 0x002723e0: definition moved into src/anon/unit_00271e08.cpp
 
 void Tz__HelpGra__HelpGra(u32 self);  // 00290610: moved to src/anon/unit_0028f1e0.cpp
 

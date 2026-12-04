@@ -37,8 +37,8 @@ u32 func_002431c0(u32, u32, u32, u32);
 u32 func_00257770(u32, u32, u32, u32);
 u32 Tz__CmItem__isSoraOnly(u32, u32, u32, u32);
 u32 Tz__CmCustom__Exit(u32, u32, u32, u32);
-u32 func_00276368(u32, u32, u32, u32);
-u32 func_0027bba0(u32, u32, u32, u32);
+u32 Tz__Jiminy__isExistParent(u32, u32, u32, u32);
+u32 cmability_get_item_entry(u32, u32, u32, u32);
 u32 ssl_voice_pending_count(u32, u32, u32, u32);
 u32 func_002b99a0(u32, u32, u32, u32);
 u32 SOUND__createSe(u32, u32, u32, u32);
@@ -126,7 +126,7 @@ u32 is_field796_eq300(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00263160: definitio
 
 u32 is_halfword14_set(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00263660: definition moved into src/anon/unit_002632d0.cpp
 
-u32 func_0026ed20(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0026ed20: definition moved into src/anon/unit_0026c450.cpp
+u32 cmcustom_exit_and_reset(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0026ed20: definition moved into src/anon/unit_0026c450.cpp
 
 u32 state_is_150(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00276398: definition moved into src/anon/unit_002748a0.cpp
 

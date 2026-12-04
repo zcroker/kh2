@@ -313,7 +313,7 @@ s32 func_00287db0(void) asm("func_00287db0");
 s32 func_00139d78(u8*) asm("func_00139d78");
 s32 func_0023f0c0(u8*) asm("func_0023f0c0");
 void func_0023f070(u8*, s32, s32) asm("func_0023f070");
-void func_00288e88(u8*) asm("func_00288e88");
+void select_clear_items(u8*) asm("select_clear_items");
 void Tz__TTMY__CloseHelpWin(void) asm("Tz__TTMY__CloseHelpWin");
 void func_0024f1a0(void) asm("func_0024f1a0");
 void record408_alloc_init(s32) asm("record408_alloc_init");
@@ -344,7 +344,7 @@ void Tz__TTMY__Draw(void) {
         if (D_0035ee10 && func_00139d78(D_0035ee10)) {
             (*(VFn*)(*(u8**)D_0035ee10 + 20))(D_0035ee10);
         }
-        func_00288e88(D_0035ee04);
+        select_clear_items(D_0035ee04);
         Tz__TTMY__CloseHelpWin();
         func_0024f1a0();
         record408_alloc_init(0);  // record408_alloc_init

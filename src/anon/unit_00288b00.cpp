@@ -19,11 +19,11 @@
 
 // 00288b00 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00288b00 {
-u32 func_00288ca8(u32, u32, u32, u32) asm("_Z13func_00288ca8jjjj");
+u32 select_free_tables(u32, u32, u32, u32) asm("_Z18select_free_tablesjjjj");
 /*TARGET 00288b00*/
 u32 func_00288b00(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00288b00jjjj");
 u32 func_00288b00(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00288ca8(a0, a1, a2, a3);
+    return select_free_tables(a0, a1, a2, a3);
 }
 }  // namespace n00288b00
 
@@ -115,10 +115,10 @@ void select_alloc_tables(u8* o, s32 n) {
 // 00288ca8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00288ca8 {
 void Tz__Select__Free(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z16Tz__Select__Freejjjjjjjj");
-u32 func_00288ca8(u32) asm("_Z13func_00288ca8j");
+u32 select_free_tables(u32) asm("_Z18select_free_tablesj");
 /*TARGET 00288ca8*/
-u32 func_00288ca8(u32 a0) asm("_Z13func_00288ca8j");
-u32 func_00288ca8(u32 a0) {
+u32 select_free_tables(u32 a0) asm("_Z18select_free_tablesj");
+u32 select_free_tables(u32 a0) {
     u32 s0 = a0;
     ((u32(*)(u32))Tz__Select__Free)((u32)((SelectData*)a0)->items);
     ((u32(*)(u32))Tz__Select__Free)(((SelectData*)s0)->seqTableOther);
@@ -192,8 +192,8 @@ union S16U { s16 s; u8 c; };
 union U32U { u32 w; u8 c; };
 struct Obj288 { u8 p0[4]; s16 n; u8 p6[8]; s16 h14; u8 p16[2]; s16 h18; u8 p20[2]; s16 h22; u8 p24[16]; U32U* a; S16U* b; S16U* c; };
 /*TARGET 00288e88*/
-void func_00288e88(Obj288* o) asm("func_00288e88");
-void func_00288e88(Obj288* o) {
+void select_clear_items(Obj288* o) asm("select_clear_items");
+void select_clear_items(Obj288* o) {
     s32 i, k;
     for (i = 0; i < o->n; i++) {
         o->a[i].w = 0;
@@ -633,7 +633,7 @@ struct W1718Pad {
 };
 s32 obj_test_flag_mask(W1718Select*, s32) asm("obj_test_flag_mask");
 void select_index_to_col_row(W1718Select*, s32*, s32*, s32) asm("select_index_to_col_row");
-u8 W1718_IsCenter(void*) asm("_Z13func_0028b210Pv");
+u8 W1718_IsCenter(void*) asm("_Z18select_get_2d_modePv");
 s32 func_0028a5a8(W1718Select*, W1718Pad*) asm("func_0028a5a8");
 /*TARGET 00289ef8*/
 // Tz::Select: move the cursor on a grid of items from the pad input.
@@ -862,8 +862,8 @@ void func_0028a890(G1* o) {
 namespace n0028a908 {
 void func_00139570(void*) asm("func_00139570");
 /*TARGET 0028a908*/
-void func_0028a908(u8* o) asm("func_0028a908");
-void func_0028a908(u8* o) {
+void select_hide_items(u8* o) asm("select_hide_items");
+void select_hide_items(u8* o) {
     for (s32 i = 0; i < ((SelectData*)o)->itemMax; i++) {
         void* e = ((SelectData*)o)->items[i];
         if (e) func_00139570(e);
@@ -881,8 +881,8 @@ Def* lookup_by_index_align(Obj*, s32) asm("lookup_by_index_align");
 // lookup_by_index_align
 void func_00138c10(Spr*, s32) asm("func_00138c10");
 /*TARGET 0028a980*/
-void func_0028a980(Obj* o) asm("func_0028a980");
-void func_0028a980(Obj* o)
+void select_reset_item_seqs(Obj* o) asm("select_reset_item_seqs");
+void select_reset_item_seqs(Obj* o)
 {
     for (s32 i = 0; i < o->n.v; i++) {
         if (!o->sprs[i]) continue;
@@ -1029,8 +1029,8 @@ s32 func_001396c0(u8*) asm("func_001396c0");
 s32 func_0028acc8p(u8*) asm("func_0028acc8");
 s32 func_00239d30i(u8*, u32) asm("func_00239d30");
 /*TARGET 0028ad50*/
-s32 func_0028ad50(u8* p) asm("func_0028ad50");
-s32 func_0028ad50(u8* p) {
+s32 select_is_all_items_loop(u8* p) asm("select_is_all_items_loop");
+s32 select_is_all_items_loop(u8* p) {
     if (!func_0028acc8p(p)) return 0;
     for (s32 i = 0; i < (s16)(u16)((SelectData*)p)->itemMax; i++) {
         u8* o = ((SelectData*)p)->items[i];
@@ -1067,9 +1067,9 @@ void func_00139d78(u8*) asm("func_00139d78");
 s16* lookup_by_index_align(u8*, u32) asm("lookup_by_index_align");
 /*TARGET 0028ae98*/
 // lookup_by_index_align
-s32 func_0028ae98(u8* p, u32 i) asm("func_0028ae98");
+s32 select_is_item_seq_done(u8* p, u32 i) asm("select_is_item_seq_done");
 // lookup_by_index_align
-s32 func_0028ae98(u8* p, u32 i) {
+s32 select_is_item_seq_done(u8* p, u32 i) {
     u8* o = ((SelectData*)p)->items[i];
     if (o) func_00139d78(o);
     s16* r = lookup_by_index_align(p, i);  // lookup_by_index_align
@@ -1325,8 +1325,8 @@ void Tz__Select__Set2DMode(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0028b210 (was src/anon/misc_2.cpp)
 namespace n0028b210 {
 /*TARGET 0028b210*/
-u8 func_0028b210(void* self) asm("_Z13func_0028b210Pv");
-u8 func_0028b210(void* self) { return (u8)(((SelectData*)self)->mode2D); }
+u8 select_get_2d_mode(void* self) asm("_Z18select_get_2d_modePv");
+u8 select_get_2d_mode(void* self) { return (u8)(((SelectData*)self)->mode2D); }
 }  // namespace n0028b210
 
 // 0028b218 (was src/anon/batch_w10.cpp)
@@ -1787,8 +1787,8 @@ void Tz__ScrollBar__ctor(u32* p) {
 // 0028ba20 (was src/anon/auto80_199_queue.cpp)
 namespace n0028ba20 {
 /*TARGET 0028ba20*/
-void func_0028ba20(Obj_0028ba20* self) asm("_Z13func_0028ba20P12Obj_0028ba20");
-void func_0028ba20(Obj_0028ba20* self) {
+void scrollbar_release(Obj_0028ba20* self) asm("_Z17scrollbar_releaseP12Obj_0028ba20");
+void scrollbar_release(Obj_0028ba20* self) {
     Obj_0028ba20* s0 = self;
 
     if (func_0028be58((u32)s0) != 0) {
@@ -1841,7 +1841,7 @@ struct Gauge {
     s32 w1;
 };
 void func_0028be58(Gauge*) asm("func_0028be58");
-void func_0028e0d8(u8*, s32, s32, s32, u16*, s32, s32) asm("func_0028e0d8");
+void multiseq_create_list(u8*, s32, s32, s32, u16*, s32, s32) asm("multiseq_create_list");
 void Tz__MultiSeq__setMultiNextNum(u8*, u16*, s32) asm("Tz__MultiSeq__setMultiNextNum");
 u8* func_0028e798(u8*, s32) asm("func_0028e798");
 s32 func_0023aa58(u8*) asm("func_0023aa58");
@@ -1868,7 +1868,7 @@ void Tz__ScrollBar__Create(Gauge* g, s32 a, s32 b, s32 c, u16 (*src)[4], s32 tot
     for (s32 i = 0; i < 3; i++)
         for (s32 j = 0; j < 4; j++)
             g->tbl[i][j] = src[i][j];
-    func_0028e0d8(g->lay, a, b, c, g->tbl[0], 4, 0);
+    multiseq_create_list(g->lay, a, b, c, g->tbl[0], 4, 0);
     Tz__MultiSeq__setMultiNextNum(g->lay, g->tbl[2], 4);
     g->link = link;
     g->f40 = 0;

@@ -86,8 +86,8 @@ extern T2a1 D_00374b60[2] asm("D_00374b60");
 extern s8* D_0035f5d4 asm("D_0035f5d4");
 void* func_002766d0(void) asm("func_002766d0");
 /*TARGET 002a1ec8*/
-void func_002a1ec8(void) asm("func_002a1ec8");
-void func_002a1ec8(void) {
+void jmdiagram_fade_out_list(void) asm("jmdiagram_fade_out_list");
+void jmdiagram_fade_out_list(void) {
     u8* p = (u8*)func_002766d0() + 17304;
     s32 idx = D_0035f5d4[2] == 16;
     T2a1* t = &D_00374b60[idx];
@@ -107,10 +107,10 @@ extern u32 D_00374b48 asm("D_00374b48");
 /*TARGET 002a1f40*/
 // 0x00288be8: definition moved into src/anon/unit_00288b00.cpp
 
-void func_002a1f40(void) asm("func_002a1f40");
+void jmdiagram_draw_help_mess(void) asm("jmdiagram_draw_help_mess");
 // 0x00288be8: definition moved into src/anon/unit_00288b00.cpp
 
-void func_002a1f40(void) {
+void jmdiagram_draw_help_mess(void) {
     u32 a;
     if (func_00287bc0() == 6) a = D_00374b44; else a = D_00374b48;
     func_00276c50(a, 0);
@@ -319,7 +319,7 @@ void func_00242618(s32, s32) asm("func_00242618");
 void Tz__Jiminy__LoadData(s32) asm("Tz__Jiminy__LoadData");
 void Tz__Jiminy__SetParentSeqNum(s32, s32) asm("Tz__Jiminy__SetParentSeqNum");
 s32 func_00276358(void) asm("func_00276358");
-s32 func_00276368(void) asm("func_00276368");
+s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 state_is_150(void) asm("state_is_150");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void Tz__Jiminy__FadeOutHelp(void) asm("Tz__Jiminy__FadeOutHelp");
@@ -341,7 +341,7 @@ void Tz__JmTreasure__FadeOutAll(void) asm("Tz__JmTreasure__FadeOutAll");
 void func_002a2150(void) asm("func_002a2150");
 s32 Tz__JmTreasure__isExistList(void) asm("Tz__JmTreasure__isExistList");
 void Tz__JmTreasure__CreateCursor(void) asm("Tz__JmTreasure__CreateCursor");
-void func_002a45a0(void) asm("func_002a45a0");
+void jmtreasure_leave_cursor(void) asm("jmtreasure_leave_cursor");
 void Tz__JmTreasure__MoveCurcor(Pad2a23a0*) asm("Tz__JmTreasure__MoveCurcor");
 /*TARGET 002a23a0*/
 void Tz__JmTreasure__Control(void) asm("Tz__JmTreasure__Control");
@@ -350,7 +350,7 @@ void Tz__JmTreasure__Control(void) {
     s32 st = func_00287cd0();
     s32 sub = func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || Tz__Jiminy__isExistSeqTbl() || Tz__JmTreasure__isExistList()) {
+        if (Tz__Jiminy__isExistParent() || Tz__Jiminy__isExistSeqTbl() || Tz__JmTreasure__isExistList()) {
             if (pad->b & 0xc1fc) {
                 func_00287f90(0);
                 func_002a2150();
@@ -384,7 +384,7 @@ void Tz__JmTreasure__Control(void) {
             u64 b = pad->b;
             if (b & 0x100) {
                 func_00242618(5, 1);
-                func_002a45a0();
+                jmtreasure_leave_cursor();
                 func_00287da0();
             } else if (b & 8) {
                 s32 m;
@@ -392,7 +392,7 @@ void Tz__JmTreasure__Control(void) {
                 Tz__SelHist__FadeOut(0);
                 Tz__JmTreasure__FadeOutAll();
                 Tz__Jiminy__FadeOutHelp();
-                func_002a45a0();
+                jmtreasure_leave_cursor();
                 Tz__Jiminy__SetParentSeqNum(1, 1);
                 if (sub == 26 || sub == 34) m = 13; else m = 2;
                 func_00287c00(m);
@@ -482,7 +482,7 @@ void func_00242618(s32, s32) asm("func_00242618");
 void Tz__Jiminy__LoadData(s32) asm("Tz__Jiminy__LoadData");
 void Tz__Jiminy__SetParentSeqNum(s32, s32) asm("Tz__Jiminy__SetParentSeqNum");
 s32 func_00276358(void) asm("func_00276358");
-s32 func_00276368(void) asm("func_00276368");
+s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 state_is_150(void) asm("state_is_150");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void Tz__Jiminy__FadeOutHelp(void) asm("Tz__Jiminy__FadeOutHelp");
@@ -503,7 +503,7 @@ void Tz__JmTreasure__FadeOutAll(void) asm("Tz__JmTreasure__FadeOutAll");
 void func_002a2150(void) asm("func_002a2150");
 s32 Tz__JmTreasure__isExistList(void) asm("Tz__JmTreasure__isExistList");
 void Tz__JmTreasure__CreateCursor(void) asm("Tz__JmTreasure__CreateCursor");
-void func_002a45a0(void) asm("func_002a45a0");
+void jmtreasure_leave_cursor(void) asm("jmtreasure_leave_cursor");
 void Tz__JmTreasure__MoveCurcor(Pad2a23a0*) asm("Tz__JmTreasure__MoveCurcor");
 void Tz__JmPuzzle__SetupTop(void) asm("Tz__JmPuzzle__SetupTop");
 /*TARGET 002a2818*/
@@ -513,7 +513,7 @@ void Tz__JmTreasure__CtrlPieceInfo(void) {
     s32 st = func_00287cd0();
     s32 sub = func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || Tz__Jiminy__isExistSeqTbl() || Tz__JmTreasure__isExistList()) {
+        if (Tz__Jiminy__isExistParent() || Tz__Jiminy__isExistSeqTbl() || Tz__JmTreasure__isExistList()) {
             if (pad->b & 0xc1fc) {
                 func_00287f90(0);
                 func_002a2150();
@@ -547,7 +547,7 @@ void Tz__JmTreasure__CtrlPieceInfo(void) {
             u64 b = pad->b;
             if (b & 0x100) {
                 func_00242618(5, 1);
-                func_002a45a0();
+                jmtreasure_leave_cursor();
                 func_00287da0();
             } else if (b & 8) {
                 s32 m;
@@ -562,7 +562,7 @@ void Tz__JmTreasure__CtrlPieceInfo(void) {
                 func_00287c00(m);
                 Tz__JmTreasure__FadeOutAll();
                 Tz__Jiminy__FadeOutHelp();
-                func_002a45a0();
+                jmtreasure_leave_cursor();
                 Tz__Jiminy__SetParentSeqNum(1, 1);
                 func_00287cc0(2);
             }
@@ -712,7 +712,7 @@ s32 func_00276c18(void) asm("func_00276c18");
 void memset(void*, s32, s32) asm("memset");
 Ent* YS__JIGSAW__Each(Ent*) asm("YS__JIGSAW__Each");
 s32 func_001d9d88(Ent*) asm("func_001d9d88");
-s32 func_002a43d0(Ent*) asm("func_002a43d0");
+s32 jmtreasure_is_jigsaw_get(Ent*) asm("jmtreasure_is_jigsaw_get");
 u8 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void Tz__JmTreasure__SortList(void) asm("Tz__JmTreasure__SortList");
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32) asm("Tz__JmNewInfo__isPuzzleInfoNew");
@@ -732,7 +732,7 @@ top:
     if (!e) goto out;
     if (func_001d9d88(e) || flag) {
         if (!D_0035f5e4.p->bits[e->a].Test(e->b)) {
-            s32 r = func_002a43d0(e);
+            s32 r = jmtreasure_is_jigsaw_get(e);
             u8 id = Tz__Jiminy__AreaWorld2JmWorld(e->c4);
             if (r) cnt2++;
             D_0035f5e4.p->r[cnt].id = id;

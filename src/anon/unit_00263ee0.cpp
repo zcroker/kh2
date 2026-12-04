@@ -29,7 +29,7 @@ void Tz__IShopInfo__ChkData(H16*) asm("Tz__IShopInfo__ChkData");
 u32 func_001a6d08(s32) asm("func_001a6d08");
 void YS__MENUFLAG__Set(s32) asm("YS__MENUFLAG__Set");
 void Tz__IShopInfo__AddItemData(Out14*, u8*, u32, u32) asm("Tz__IShopInfo__AddItemData");
-void func_002640a8(s32 a0, u16 a1, Out14* a2) asm("func_002640a8");
+void ishopinfo_add_other_shop_items(s32 a0, u16 a1, Out14* a2) asm("ishopinfo_add_other_shop_items");
 /*TARGET 00263ee0*/
 void Tz__IShopInfo__GetShopTbl(s32 a0, Out14* o) asm("Tz__IShopInfo__GetShopTbl");
 void Tz__IShopInfo__GetShopTbl(s32 a0, Out14* o) {
@@ -61,7 +61,7 @@ void Tz__IShopInfo__GetShopTbl(s32 a0, Out14* o) {
             break;
         }
     }
-    if (e->f14 & 0x80) func_002640a8(a0, e->f14, o);
+    if (e->f14 & 0x80) ishopinfo_add_other_shop_items(a0, e->f14, o);
 }
 }  // namespace n00263ee0
 

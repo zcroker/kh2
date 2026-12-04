@@ -6640,3 +6640,254 @@ addr	name	source	confidence	reason
 0023ee68	menu_free_if_set	opus-helper	likely	calls vtable slot 1 (Free) of allocator D_0035eb88 when p is not null
 0023fdf0	tz_mcard_alloc_caller	opus-helper	likely	calls vtable slot 0 (Alloc) of allocator D_0035ec84 with size and caller address; D_0035ec84 cleared after Tz__MCard__End
 0023fe28	tz_mcard_free_if_set	opus-helper	likely	calls vtable slot 1 (Free) of allocator D_0035ec84 when p is not null
+00258c80	pause_run_end_fade_callback	opus-helper	likely	runs the pending Pause fade callback D_0035f08c once the fade object is gone or Pause::isLoopFade, then clears it (next to Pause::StartFade/EndFade)
+00259570	cmcomm_item_font_icon	opus-helper	likely	CmComm::FontIcon(CmComm::GetItemIcon(a, c), b, d)
+0025a1d0	cmsave_setup_confirm	opus-helper	likely	CmSave unit: ItemShop::SetupConfirm, SelHist::Create, MCard::ClearFileInfo
+0025dba8	cmload_setup_confirm	opus-helper	likely	CmLoad unit: ItemShop::SetupConfirm, MCard::ClearFileInfo, SelHist::Create(0, 0x8a7f)
+0025ccc0	cmsave_start_fade_out	opus-helper	likely	CmSave unit: dk::Fade::fadeOut(getAllFade, 15) and Selector::SetState(0)
+0025ee58	cmload_start_fade_out	opus-helper	likely	CmLoad unit: dk::Fade::fadeOut(getAllFade, 15) and Selector::SetState(0)
+0025ccf0	cmsave_map_jump_when_faded	opus-helper	likely	CmSave unit: when the fade state is 4 calls MENU::SetMapJump(1), Selector::SetState(2), MenuBase::SetExit, CmLoad::CashLoad
+0025d3c8	cmsave_update_list_cursor	opus-helper	likely	on cursor move sets Select seqs, moves MenuCursor and LightCur to the current item and refreshes the help (CmSave unit)
+0025d4e8	cmsave_leave_windows	opus-helper	likely	CmSave unit: leaves the CmSave window objects and SelHist::LeaveAll
+0025d560	cmsave_update_help_mess	opus-helper	likely	creates or leaves CMenuHelp by MenuBase mode (CmSave counterpart of CmLoad::UpdateHelpMess)
+0025d748	cmsave_destroy_windows	opus-helper	likely	after CmSave::Exit: destroys Selects, warning window, LightCur, CMenuHelp, MenuCursors and selector items
+0025a468	cmsave_ctrl_card_check	opus-helper	likely	CmSave state handler between CtrlSlot and CtrlErrorConfirm: memory card type/format/free cluster checks and warnings
+0025af70	cmsave_ctrl_check_size	opus-helper	likely	CmSave state handler: MCard::SetFreeSize(8000), SetSizeFullInfo, then next mode 12 / SetupList after the warning
+0025e370	cmload_ctrl_check_size	opus-helper	likely	CmLoad copy of cmsave_ctrl_check_size: MCard::SetFreeSize(8000), SetSizeFullInfo, next mode 12
+0025f550	cmload_selhist_leave_all	opus-helper	likely	CmLoad unit wrapper of SelHist::LeaveAll
+00262160	Tz__CmItem__isExistTop	opus-helper	likely	between CmItem::LeaveTop and FadeOutCategory; returns whether the top window objects or select D_0035f01c exist
+00262290	Tz__CmItem__isExistCategory	opus-helper	likely	between CmItem::LeaveCategory and CreateCategory; exists check of base sprite 1, select D_0035f01c and the lead data
+00262300	cmitem_is_base_seq_294	opus-helper	likely	returns 1 when CmTop base sprite 1 exists and shows sequence 294
+00262360	cmitem_set_base_seq_294	opus-helper	likely	sets CmTop base sprite 1 to sequence 294 when it exists and is not already on it
+00262650	Tz__CmItem__isExistStock	opus-helper	likely	after CmItem::LeaveStock; exists check of the stock window parts of the CmTop list buffer
+00262730	cmitem_set_stock_seq_242	opus-helper	likely	Select::SetSequence(list buffer + 0x9c8, 0xf2)
+00262e30	cmitem_is_any_part_exist	opus-helper	likely	returns nonzero while any CmItem list-buffer part or select D_0035f01c/20/24 exists
+00262f58	cmitem_set_seq_129_132	opus-helper	likely	sets list sequences 0x129 and 0x132 (the pair is_state_0x129_or_0x132 checks)
+002615b0	Tz__CmItem__SetupItemUseWarning	opus-helper	likely	right before CmItem::CtrlItemUseWarning; builds message 0xbb90 with the item name, SetupWarningWin and SetupWarningConfirm(0)
+00261820	Tz__CmItem__SetupItemDumpConfirm	opus-helper	likely	right before CmItem::CtrlItemDumpConfirm; builds message 0xb94f with the item name, SetupWarningWin and SetupWarningConfirm(1)
+0025f7f0	cmitem_setup_top	opus-helper	likely	right before CmItem::CtrlTop; creates the top plate, equip list, pad help and cursor
+00263188	cmitem_set_use_list_seq_300	opus-helper	likely	Select::SetSequence(list buffer + 408, 300); pairs with is_field796_eq300
+002631b0	cmitem_set_seq_307	opus-helper	likely	Select::SetSequence(list buffer + 0xb350, 307)
+002631f8	cmitem_leave_list_sub_win	opus-helper	likely	wrapper of CmTop::LeaveListSubWin
+00263340	cmitem_on_select_change	opus-helper	likely	select callback: by row kind updates equip list, list message, DrawUpdate and help message
+002634c8	cmitem_set_category	opus-helper	likely	stores the category index D_0035f0b5 that cmitem_cycle_category steps
+00263570	cmitem_cycle_category	opus-helper	likely	steps category index D_0035f0b5 forward or back with wrap over 0..4 and calls CmItem::ChgCategory
+00263858	cmitem_fix_cursor_after_remove	opus-helper	likely	moves the saved cursor (CmTop cur pos 10) up one row when the removed row is above it
+00263cc0	Tz__CMenuHelp__isExist	opus-helper	likely	between CMenuHelp::FadeOut and Leave; returns whether help object D_0035f0dc exists
+00263db0	Tz__ItemGet__Thread	opus-helper	likely	task loop after ItemGet::Init: TaskYield until ItemGet::PauseThread
+00264328	ishopinfo_find_item_index	opus-helper	sure	index of id in the 128-entry u16 table of the IShopInfo data (get_global_36f1d0), or -1
+002640a8	ishopinfo_add_other_shop_items	opus-helper	likely	walks the IShopInfo shops other than a0 with the menu flag set and calls IShopInfo::AddItemData for each
+00264408	cmstat_fade_out_windows	opus-helper	likely	between CmStat::Exit and CmStat::LeaveAll; mode check then FadeOut calls and CmTop::FadeOutPadHelp
+00265580	Tz__CmStat__FadeOutTopList	opus-helper	likely	after CmStat::CreateTopList; in mode 23 fades out the top list select
+002656c0	Tz__CmStat__isExistTopList	opus-helper	likely	after CmStat::LeaveTopList; exists check of the top list objects
+00265740	cmstat_is_top_list_seq_141	opus-helper	likely	returns list buffer field 0x184 == 0x8d
+00265780	cmstat_set_top_list_seq_141	opus-helper	likely	Select::SetSequence(list buffer, 141)
+00265ab8	cmstat_leave_list_all	opus-helper	likely	leaves the list buffer object, stops its 20 entries and destroys selects D_0035f01c/20
+00265b88	cmstat_is_exist_list_all	opus-helper	likely	exists check of the list buffer, its 20 entries and selects D_0035f01c/20
+00265c10	cmstat_is_list_seq_321	opus-helper	likely	returns list buffer field 0x184 == 0x141
+00265c50	cmstat_set_list_seq_321	opus-helper	likely	Select::SetSequence(list buffer, 321)
+00269ef8	Tz__CmEquip__LeaveList	opus-helper	likely	right after CmEquip::FadeOutList; leaves the list parts, scroll bar D_0035f04c and destroys select D_0035f01c
+00269f58	Tz__CmEquip__isExistList	opus-helper	likely	exists check of the same list parts, scroll bar D_0035f04c and select D_0035f01c (after CmEquip::LeaveList)
+00269378	Tz__CmEquip__SetupAbilityWarning	opus-helper	likely	right before CmEquip::CtrlAbilityWarning; CmTop::SetupWarningWin(0xc22e) and SetupWarningConfirm(0)
+002691c8	cmequip_setup_yes_no_confirm	opus-helper	likely	CmTop::SetupWarningWin(0x846a) with SetupWarningConfirm(1) (the yes/no form) and Selector::SetState(0)
+00267620	cmequip_alloc_item_info	opus-helper	likely	allocates the 4196-byte ItemInfo D_0035f0ec once, constructs it and calls ItemInfo::SetPartyInfo
+00267690	cmequip_free_item_info	opus-helper	likely	destroys and frees ItemInfo D_0035f0ec and clears it
+00267608	Tz__CmEquip__Exit	opus-helper	likely	right after CmEquip::Init; frees the ItemInfo (cmequip_free_item_info)
+00266c00	cmstat_ansem_report_mask	opus-helper	likely	bit i set when JmInfo::HasAnsemEntry(D_00373470[i]) for i < 4
+002670a0	cmstat_mask_nth_set_bit	opus-helper	sure	index of the n-th set bit of the 10-bit mask of D_0035f0e4, or -1 (inverse of mask_bit_rank)
+002674b8	cmstat_mask_count_bits	opus-helper	sure	counts the set bits of the 10-bit mask at D_0035f0e4 + 28
+00267150	cmstat_sum_sheet_item_field7	opus-helper	likely	sums field 7 of YS::ITEM_TABLE over the 80 active item slots of a party member sheet
+00267280	cmstat_toggle_selector	opus-helper	likely	toggles the CmStat selector flag and clamps the current row to the new select max
+00267398	Tz__CmStat__FreePlayerSheet	opus-helper	likely	right after CmStat::AllocPlayerSheet; YS::SHEET::Free on the 6 sheets of D_0035f0e4
+0026acb8	cmequip_set_weapon	opus-helper	likely	puts the current weapon (sheet slot 0) back with YS::ITEM::Get, stores the new id, YS::ITEM::Reduce and ChgWeapon::Set
+0026ae20	cmequip_set_armor	opus-helper	likely	swaps sheet slot +20 + 2*i of the current member: old id back to stock, new id reduced
+0026aea8	cmequip_set_accessory	opus-helper	likely	swaps sheet slot +36 + 2*i of the current member: old id back to stock, new id reduced
+0026af30	cmequip_set_item	opus-helper	likely	sets item slot +52 + 2*i (or the +68 backup slot) of the current member with stock Get/Reduce
+0026ab18	cmequip_equip_selected	opus-helper	likely	by CmEquip::CurPos2FormType calls the weapon/armor/accessory/item setter for the selected entry and PartyInfo::Reload
+0026aaf8	cmequip_item_can_get	opus-helper	likely	YS::ITEM::CanGet(id, 100, 1)
+0026b470	cmequip_pack_item_slots	opus-helper	likely	moves the nonzero item slots of the current member to the front
+0026b448	cmequip_pack_and_sort	opus-helper	likely	cmequip_pack_item_slots, CmEquip::SortEquip, CmEquip::SortItem(-1)
+0026c048	cmparty_setup_second_select	opus-helper	likely	fills select D_0035f024 with the present party members, sets its max and loop, hides the cursor below 3
+0026c760	Tz__CmParty__Setup2ndSel	opus-helper	likely	right before CmParty::Ctrl2ndSel; disables the first-select row in D_0035f024, picks the next row, Selector::SetState(0)
+0026cb38	cmparty_update_help_mess	opus-helper	likely	CMenuHelp::Create with message 0x846c or a mode-20 message by item count
+0026c450	cmparty_destroy_menu_obj	opus-helper	likely	MenuObj::DestroyObj(MenuBase::GetMenuObj())
+0026d168	cmparty_fade_out_warning_win	opus-helper	likely	wrapper of CmTop::FadeOutWarningWin(1)
+0026d180	cmparty_is_exist_warning	opus-helper	likely	CmTop::IsWarningEnabled or any of the 5 party info objects still exists
+0026d560	cmparty_is_base_seq_313	opus-helper	likely	returns 1 when CmTop base sprite 1 exists and shows sequence 0x139
+0026d5c0	cmparty_set_base_seq_313	opus-helper	likely	sets CmTop base sprite 1 to sequence 313 when it is not already on it
+0026d748	cmparty_swap_members	opus-helper	likely	YS::MEMBER::swap of the two selected rows, reloads party info and swaps the row objects
+0026d828	cmparty_reset_cursor_if_changed	opus-helper	likely	CmTop::ResetCurPos when any of the 4 member slots differs from the saved members D_0035f0fc
+0026d8c0	cmparty_find_old_member_slot	opus-helper	likely	slot of member x in the saved member list D_0035f0fc, or -1
+0026ceb0	cmparty_setup_member_change_confirm	opus-helper	likely	builds the in/out member message (CmParty::MakeInOutMemberName) and sets up the warning confirm
+0026ebc0	Tz__Selector__LeaveAll	opus-helper	likely	in the Tz::Selector unit; destroys select D_0035f10c, leaves the 3 selector objects and LightCur, then destroys the menu obj; E3 Tz::Selector::LeaveAll agrees
+0026e340	selector_destroy_menu_obj	opus-helper	likely	leaves object D_0035f108 and calls MenuObj::DestroyObj(MenuBase::GetMenuObj())
+0026ec98	cmcustom_reset_and_init	opus-helper	likely	clears the CmCustom state bytes, fills the 2x4 sequence table with 0x130/0x12f, calls CmCustom::Init
+0026ed20	cmcustom_exit_and_reset	opus-helper	likely	CmCustom::Exit then sets D_0035f129 to -1
+0026ede0	cmcustom_fade_out_windows	opus-helper	likely	mode check, CmCustom fade-outs and CmTop::FadeOutPadHelp (just before CmCustom::LeaveAll)
+00271e08	cmcustom_fade_out_top_list	opus-helper	likely	in mode 25 fades out the CmCustom list select and starts select D_0035f01c
+00271e80	cmcustom_leave_top_list	opus-helper	likely	leaves the list parts and destroys select D_0035f01c (CmCustom unit, after UpdateTopList)
+0026ff30	Tz__CmCustom__SetupAutoConfirm	opus-helper	likely	right before CmCustom::CtrlAutoConfirm; saves the mode, SetupWarningWin(0x846a) and SetupWarningConfirm(1)
+002723e0	cmcustom_leave_list_all	opus-helper	likely	cmcustom_leave_top_list then ScrollBar::Leave(D_0035f04c)
+00275af8	jiminy_create_main_frame_cursor	opus-helper	likely	creates the MenuCursor at main frame + 1308 when it does not exist (after Jiminy::SetupMainFrame)
+00275c78	Tz__Jiminy__FadeOutMainFrame	opus-helper	likely	between Jiminy::SetLoopMainFrame and SetupMainFrameLR; fades out the main frame selects and the LR frame
+00275cb8	Tz__Jiminy__LeaveMainFrame	opus-helper	likely	leaves the two main frame objects (+872, +1308) and the LR frame
+00275dd0	Tz__Jiminy__FadeOutMainFrameLR	opus-helper	likely	right after Jiminy::SetupMainFrameLR; fades out the two LR frame objects (seq 49 and 52)
+00275e08	Tz__Jiminy__LeaveMainFrameLR	opus-helper	likely	leaves the two LR frame objects of D_0035f20c
+00275ec8	jiminy_set_main_frame_mess	opus-helper	likely	stores a message id in the main frame sprite (+872 + 408)
+00274e08	jiminy_message_init_once	opus-helper	likely	YS::MESSAGE::Init(101) once, guarded by bit 2 of D_0035f140
+00274e50	jiminy_message_exit	opus-helper	likely	YS::MESSAGE::Exit when bit 2 of D_0035f140 is set, then clears bits 0-1
+00273760	cmcustom_set_mp_drive	opus-helper	likely	enables or disables MP drive for the item (YS::MAGIC) and copies the new status to every list entry with the same id
+00273530	cmcustom_change_selected	opus-helper	likely	by CmCustom::CurPos2CustomType calls ChageAbility, ChageMpDrive, ChangeAutoReplenishment or ChangeCustomInfo
+00276fe8	cmability_reset_and_init	opus-helper	likely	clears D_0035f230 and calls CmAbility::Init
+00276df8	Tz__Jiminy__isExistHelp	opus-helper	likely	after Jiminy::FadeOutHelp; returns whether the help object (D_0035f21c + 3812) exists
+00276e28	Tz__Jiminy__LeaveHelp	opus-helper	likely	leaves the help object D_0035f21c + 3812 when Tz__Jiminy__isExistHelp
+00276f38	Tz__Jiminy__isExistCover	opus-helper	likely	after Jiminy::CreateCover; returns whether the cover object (D_0035f21c + 408) exists
+00276f60	Tz__Jiminy__LeaveCover	opus-helper	likely	leaves the cover object D_0035f21c + 408 when it exists
+00276368	Tz__Jiminy__isExistParent	opus-helper	likely	returns whether the parent sprite D_0035f204 (Jiminy::GetParent) exists
+00276300	jiminy_restore_parent_seq	opus-helper	likely	when the parent exists and is not on sequence 154 calls Jiminy::SetParentSeqNum(1, 1)
+00276a18	jiminy_leave_list_rows	opus-helper	likely	calls the leave slot of each of the 32 existing row objects at D_0035f21c + 30360
+00276a90	jiminy_is_exist_list_rows	opus-helper	likely	returns 1 when any of the 32 row objects at D_0035f21c + 30360 exists
+00276b10	jiminy_leave_list_rows2	opus-helper	likely	calls the leave slot of each of the 32 existing row objects at D_0035f21c + 0xa998
+00276b90	jiminy_is_exist_list_rows2	opus-helper	likely	returns 1 when any of the 32 row objects at D_0035f21c + 0xa998 exists
+0027a180	Tz__CmAbility__LeaveSelList	opus-helper	likely	right after CmAbility::FadeOutSelList; leaves the list parts and destroys select D_0035f01c
+0027a1c8	Tz__CmAbility__isExistSelList	opus-helper	likely	exists check of the list parts and select D_0035f01c (before CmAbility::UpdateSelList)
+0027acf8	Tz__CmAbility__LeaveAbilityList	opus-helper	likely	right after CmAbility::FadeOutAbilityList; leaves list object +0x814, scroll bar D_0035f04c and select D_0035f01c
+0027ad80	Tz__CmAbility__isExistAbilityList	opus-helper	likely	exists check of the ability list parts; called by CmAbility::CtrlAbility (naming_review: existence check of CmAbility parts)
+0027ae20	cmability_count_type_bits	opus-helper	likely	counts set bits 0-5 of the D_0035f230 type mask plus one for flag 0x80
+0027ae78	cmability_nth_type_bit	opus-helper	likely	index of the n-th set bit of the D_0035f230 type mask, skipping bit 6
+0027aed8	cmability_split_type_index	opus-helper	likely	splits a row index into (group, index) using cmability_count_type_bits
+0027b4e8	cmability_fade_out_sub_win	opus-helper	likely	Select::FadeOut(list buffer + 0xb350, 274)
+0027b510	cmability_leave_list_sub_win	opus-helper	likely	wrapper of CmTop::LeaveListSubWin
+0027bba0	cmability_get_item_entry	opus-helper	likely	YS::ITEM_TABLE::Get of the id at entry i (+12) of D_0035f230, or 0
+0027c540	cmconfig_fade_out_in_mode36	opus-helper	likely	calls CmConfig::FadeOutAll only when MenuBase::GetMode() is 36
+0027d350	cmconfig_leave_list	opus-helper	likely	right after CmConfig::FadeOutAll; leaves the list parts, destroys select D_0035f01c and the scroll bar
+0027d3b0	cmconfig_is_exist_list	opus-helper	likely	exists check of the list parts, select D_0035f01c and scroll bar D_0035f04c
+0027d450	cmconfig_set_list_seq_234	opus-helper	likely	Select::SetSequence(list buffer, 0xea)
+0027d4f0	cmconfig_get_option_table	opus-helper	likely	returns one of three option tables by the kind field of config entry a0 (D_00373f10, stride 20)
+0027d540	cmconfig_update_help_mess	opus-helper	likely	CMenuHelp::Create with the message of the current config row and its value
+0027d598	cmconfig_on_select_change	opus-helper	likely	select callback: CmConfig::UpdateList, help message, UpdateActive, enable-button update
+0027d810	cmconfig_update_enable_button	opus-helper	likely	clears button bits 0xc0000 of select D_0035f01c on row 9, sets them otherwise
+0027db58	cmgra_control	opus-helper	likely	CmGra control after CmGra::Setup: waits for the help graphic, MENU::pauseExit, or exits on cancel with SE 9
+0027e920	Tz__SimpleStat__isExist	opus-helper	likely	right after SimpleStat::Leave; returns whether any SimpleStat object exists
+0027f2b0	gumipause_is_exist	opus-helper	likely	returns whether GumiPause objects D_0035f250/58 or select D_0035f254 exist (before GumiPause::PauseThread)
+0027f9b0	Tz__GumiPause__SetupAdvice	opus-helper	likely	right before GumiPause::CtrlAdvice; GumiPause::CreateAdvice, UpdateAdvice, Selector::SetState(0)
+00280240	Tz__GumiPause__FadeOutAdvice	opus-helper	likely	after GumiPause::CreateAdvice; fades out the three advice objects of D_0035f264 (+24, +460, +896)
+00280290	Tz__GumiPause__isExistAdvice	opus-helper	likely	returns whether any of the three advice objects of D_0035f264 exists
+002802e8	Tz__GumiPause__LeaveAdvice	opus-helper	likely	leaves each existing advice object of D_0035f264
+00280368	gumipause_is_advice_loop	opus-helper	likely	returns 1 when an advice text sprite is on its loop sequence (8 or 11, the ones gumipause_set_advice_loop sets)
+002803e0	gumipause_set_advice_loop	opus-helper	likely	Select::SetSequence on the two advice text objects with sequences 8 and 11
+00280678	gumipause_fade_out_advice_gra	opus-helper	likely	Select::FadeOut(D_0035f264 + 896, 3) (after GumiPause::CreateAdviceGra)
+002806a0	gumipause_is_exist_advice_gra	opus-helper	likely	returns whether the advice graphic object D_0035f264 + 896 exists
+00281108	partyinfo_get_chara_data	opus-helper	likely	JmInfo::GetCharaData(PartyInfo::GetEntryId())
+002817b8	itempicdraw_reset_state	opus-helper	likely	after ItemPicDraw::Exit; resets the ItemPicDraw globals (id -1, pointer 0, flag 0)
+00281be0	cmitem_is_exist_help	opus-helper	likely	between CmItem::FadeOutHelp and ItemPicDraw::isExistGra; help object exists or ItemPicDraw::isExistGra
+00281f10	item_info_dtor	opus-helper	likely	empty destructor; called on ItemInfo D_0035f0ec before it is freed (cmequip_free_item_info)
+00281f70	item_info_clear_table	opus-helper	likely	memset(p + 1540, 0, 0xa00); called by the ItemInfo constructors
+00281e88	item_info_ctor_a	opus-helper	likely	ItemInfo constructor (one of two identical copies): SetPartyInfo(0), SetItemInfo, item_info_clear_table, ItemInfo::ItemInfo
+00281ec8	item_info_ctor_b	opus-helper	likely	ItemInfo constructor (second identical copy); called by cmequip_alloc_item_info after the 4196-byte alloc
+00282c68	item_info_lookup_msg	opus-helper	likely	returns the value of the last D_003741f0 entry whose key matches (list ends at key < 0), or -1
+00283180	cmtutorial_fade_out_in_mode37	opus-helper	likely	cmtutorial_fade_out_list when MenuBase::GetMode() is 37
+002831e0	cmtutorial_start	opus-helper	likely	hides the cursor, stores the tutorial index, CmTutorial::GetDrawList, Setup, CreateList
+002835a8	cmtutorial_fade_out_list	opus-helper	likely	fades out the tutorial list object (+852, seq 20) and the page (cmtutorial_fade_out_page(1))
+002835d8	cmtutorial_leave_list	opus-helper	likely	leaves the tutorial list object +852 and CmTutorial::LeaveList(1)
+00283668	cmtutorial_is_loop	opus-helper	likely	returns 1 when every existing tutorial part is on its loop sequence (0x13, 0x10, 2, 5)
+00283900	cmtutorial_fade_out_page	opus-helper	likely	fades out the page objects (+1288, +1696) and, when a0, the graphic (+416)
+00283e48	cmtutorial_next_page	opus-helper	likely	advances to the next tutorial page or ends the tutorial (naming_review)
+00283eb8	cmtutorial_make_gra_name	opus-helper	likely	sprintf of the tutorial graphic name from table D_003742c8 and the world close number (worldmap::Key::getCloseNum)
+00284538	Tz__Ending__isExistAll	opus-helper	likely	between Ending::LeaveAll and Ending::LoopAll; returns whether any Ending window or select exists
+002843c0	ending_leave_all_if_exist	opus-helper	likely	calls Ending::LeaveAll when Tz__Ending__isExistAll
+00285728	Tz__Ending__isExistWin	opus-helper	likely	right after Ending::FadeOutWin; returns whether window D_0035f2d8 or select D_0035f2dc exists
+00285910	cmnewflg_commit_temp_flags	opus-helper	likely	ORs the 640 flag bits of the temporary copy D_0035f2e4 (+204) into CmNewFlg::GetSram, then deletes the copy
+00285f50	cmnewflg_set_sram_bit	opus-helper	likely	sets bit i of the CmNewFlg::GetSram bit array
+002865d0	cmnewflg_set_sram_bit_204	opus-helper	likely	sets bit i of the bit array at CmNewFlg::GetSram + 204
+00287880	mg2dtron_leave_entry	opus-helper	likely	calls the leave slot (vtable +20) of object i of a Mg2DTron when it exists (between Mg2DTron::CreateSeq and Leave)
+00287430	Tz__CmNewFlg__SetAbilityFlgForm	opus-helper	likely	right after CmNewFlg::SetAbilityFlgMember; sets bit (form-1)*48 + n (form 7 folded to 6) at CmNewFlg::GetSram + 164
+00287b98	menubase_prev_mode	opus-helper	likely	decrements the MenuBase mode D_0035f2f8 and resets the next-mode and phase globals
+002881c0	Tz__MenuBasic__Exit	opus-helper	likely	between MenuBasic::Init and Setup; runs the menu exit callback for D_0035f32a and deletes the MenuBasic objects
+002885d0	menubasic_leave_fade_obj	opus-helper	likely	calls the leave slot of MenuBasic fade object D_0035f338 when it exists
+00288648	menubasic_set_menu_id	opus-helper	likely	stores the menu id D_0035f32a (next to MenuBasic::SetNextMenu)
+00288870	menubasic_run_end_fade_callback	opus-helper	likely	runs the pending MenuBasic fade callback D_0035f344 when the fade object is gone or MenuBasic::CheckFade, then clears it
+00288ca8	select_free_tables	opus-helper	sure	Select::Free of the items, other and self sequence tables (pairs with select_alloc_tables)
+00288e88	select_clear_items	opus-helper	likely	zeroes the item words, sets the 4 sequence slots of each item to -1 and clears the counts
+0028b210	select_get_2d_mode	opus-helper	likely	returns the 2D-mode byte of a Select (between Select::Set2DMode and SetPageMode)
+0028a908	select_hide_items	opus-helper	sure	dk::Obj2D::hide on every non-null item of a Select
+0028ae98	select_is_item_seq_done	opus-helper	likely	returns whether item i of a Select shows the sequence its sequence table entry names
+0028a980	select_reset_item_seqs	opus-helper	likely	sets every item sprite of a Select back to the sequence of its table entry
+0028ad50	select_is_all_items_loop	opus-helper	likely	returns 1 when the Select exists and every visible item has its loop flag (+0x194) set
+0028c2c8	menuitem_alloc_from_pool	opus-helper	sure	takes a free 440-byte MenuItem slot from pool D_0035f3c4, MenuItem::start_2 and counts it
+0028c7c0	lead_data_static_init_destruct	opus-helper	likely	static init/destruct pair: LayFile::LayFile / ~LayFile on the lead-data LayFile D_0035f3a8
+0028ba20	scrollbar_release	opus-helper	likely	leaves the ScrollBar object when active and deletes it (vtable +16), clearing the pointer
+0028e6c0	multiseq_get_seq_loop_mode	opus-helper	likely	returns seq_get_loop_mode of sequence i of a MultiSeq
+0028e7d8	multiseq_set_pos	opus-helper	likely	stores x, y in MultiSeq fields +28/+32 (multiseq_get_pos adds the +36/+40 offset to them)
+0028e970	multiseq_get_pos	opus-helper	likely	writes position +28/+32 plus offset +36/+40 of a MultiSeq to two outputs
+0028e9d0	multiseq_get_seq_active_xy	opus-helper	likely	YI::SEQUENCE::GetActiveXY of sequence idx (stride 380) of a MultiSeq
+0028ea30	multiseq_get_seq_active_xy_ofs	opus-helper	likely	YI::SEQUENCE::GetActiveXY of sequence idx plus the MultiSeq offset +36/+40
+0028e0d8	multiseq_create_list	opus-helper	likely	dk::Obj2D::create, MultiSeq::create(n) and MultiSeq::InitSqd for each of the n sequence numbers in a list
+0028f1e0	hermite_key_interp	opus-helper	sure	cubic Hermite interpolation at x between keys a and b (value at [1], tangents a[3], b[2])
+00290060	munnydraw_is_exist	opus-helper	likely	returns whether either part (sprite or number) of a MunnyDraw exists
+0028ff68	munnydraw_leave_parts	opus-helper	likely	calls the leave slot of both MunnyDraw parts when they exist; called by MunnyDraw::Leave
+0028ff18	munnydraw_restore_seq	opus-helper	likely	sets the MunnyDraw sprite back to its sequence (+12) when it shows another one
+0028fb88	munnydraw_construct_parts	opus-helper	likely	allocates the 408-byte sprite and 60-byte MultiSeq parts, copies 3 digits and the position (before MunnyDraw::MunnyDraw)
+00290580	timedraw_is_exist	opus-helper	likely	returns whether either part of a TimeDraw exists (same shape as munnydraw_is_exist)
+00290488	timedraw_leave_parts	opus-helper	likely	calls the leave slot of both TimeDraw parts when they exist
+00290438	timedraw_restore_seq	opus-helper	likely	sets the TimeDraw sprite back to its sequence (+12) when it shows another one
+00290298	Tz__TimeDraw__Leave	opus-helper	likely	timedraw_leave_parts then deletes both parts (the TimeDraw copy of MunnyDraw::Leave)
+00290098	timedraw_construct_parts	opus-helper	likely	allocates the 408-byte sprite part and the number part of a TimeDraw (before TimeDraw::TimeDraw)
+002909f0	menufile_read_request	opus-helper	likely	YS::CACHE_BUFF::ReadRequest(a1, a2, 0, a3) in the MenuFile unit
+00290a90	itemstat_ctor_a	opus-helper	likely	ItemStat constructor (one of two identical copies): base ctor, layout 0, ids -1, clears and fills the 6 entries with 100
+00290b00	itemstat_ctor_b	opus-helper	likely	ItemStat constructor (second identical copy)
+00290b70	itemstat_dtor_a	opus-helper	likely	ItemStat destructor (one of two identical copies): destroys the sprite arrays (stride 436) in reverse
+00290c30	itemstat_dtor_b	opus-helper	likely	ItemStat destructor (second identical copy)
+002920c0	itemstat_calc_ap_change	opus-helper	likely	new value = sheet +0x18e - old equip byte 7 + new equip byte 7 (equip entries from find_or_default_offset); same shape as the strength/magic/defense helpers
+00292148	itemstat_calc_strength_change	opus-helper	likely	new value = sheet +0x188 - old equip byte 4 + new equip byte 4
+002921d0	itemstat_calc_magic_change	opus-helper	likely	new value = sheet +0x18a - old equip byte 5 + new equip byte 5
+00292258	itemstat_calc_defense_change	opus-helper	likely	new value = sheet +0x18c - old equip byte 6 + new equip byte 6
+002930d8	unitload_queue_pop_front	opus-helper	likely	removes the first entry of the UnitLoad request queue D_0035f4dc (shifts the rest down, count--)
+00293350	chgweapon_start_load_thread	opus-helper	sure	creates the ChgWeapon::LoadWeaponThread task and stores its three arguments (same shape as chgmember_start_load_thread)
+00293f40	jminfo_alloc	opus-helper	likely	allocates through the JmInfo allocator D_0035f570 (vtable slot 0, caller address passed)
+00293f78	jminfo_free	opus-helper	likely	frees a non-null pointer through the JmInfo allocator D_0035f570 (vtable slot 1)
+00294288	jminfo_get_story_msg_ids	opus-helper	likely	takes (id, out a, out b) and looks up the two message ids of a story entry (naming_review)
+002944f8	Tz__JmWorldSel__Init	opus-helper	likely	right before JmWorldSel::FadeOutAll; clears the state bytes and allocates the 28-byte LayFile D_0035f57c
+00294550	Tz__JmWorldSel__Exit	opus-helper	likely	clears the state bytes and deletes LayFile D_0035f57c
+002957b8	Tz__JmReport__Init	opus-helper	likely	right before JmReport::FadeOutAll; clears the state bytes and allocates the 28-byte LayFile D_0035f58c
+00295810	Tz__JmReport__Exit	opus-helper	likely	clears the state bytes and deletes LayFile D_0035f58c
+00295668	jmworldsel_on_cursor_move	opus-helper	likely	on Select cursor move refreshes the world selection message and JmWorldSel::DrawUpdate
+00295508	jmworldsel_update_sel_mess	opus-helper	likely	sets the world name and question messages of the current world row (JmWorldSel::UpdateWorldName, MenuUtil::MakeQuestionStr)
+002960d0	jmreport_set_story_mess	opus-helper	likely	sets the four message parts of the Jiminy sequence table to the story entry ids from jminfo_get_story_msg_ids and 12883/12884
+002982f0	jmalbum_build_id_list	opus-helper	likely	fills list D_0035f598 with the JmInfo table-2 entries of the current world that are enabled (isEnableAlbum or Jiminy::isFullOpen)
+0029a310	jmcollection_file_free	opus-helper	likely	after JmCollection::FileAlloc; releases the loaded LayFile D_0035f5a4, JMData::Clear(5101), clears the loaded flag
+0029a718	jmcollection_on_cursor_move	opus-helper	likely	JmCollection::DrawUpdate when the Select cursor moved
+0029be08	jmdic_setup_chara_info_page	opus-helper	likely	right before JmDic::CtrlCharaInfo; creates the cover, chara info, scroll mark, gra load request and buttons
+0029c568	Tz__JmDic__SetupZoom	opus-helper	likely	right before JmDic::CtrlZoom; JmDic::SetupCharaInfo, CreateCharaObj(1), hides the cursor, sets zoom buttons, Selector::SetState(0)
+0029c958	jmdic_build_world_mask	opus-helper	likely	bit 0 plus bit i+1 for each of the 15 worlds that JmWorldSel::isWorldOpen (or Jiminy::isFullOpen), stored in D_0035f5ac
+0029cd70	jmdic_on_select_change	opus-helper	likely	select callback: by mode calls JmDic::UpdateWorldSel, UpdateCharaSel + UpdateNewMark, or ChkScrollMark
+0029dd00	jmdic_set_gra_fname	opus-helper	likely	builds the character image file name (JMData::MakeFname, JmAlbum::GetImageName, suffix swap) and UnitLoad::SetFname
+0029e050	jmdic_fade_out_base_win	opus-helper	likely	Select::FadeOut(Jiminy::GetSeqTbl() + 18528, 6) (JmDic unit, before JmDic::CreateCharaBase)
+0029e0d0	jmdic_is_exist_base_win	opus-helper	likely	returns whether the object at Jiminy::GetSeqTbl() + 18528 exists
+0029e0f8	jmdic_is_base_win_loop	opus-helper	likely	returns 1 when the object at Jiminy::GetSeqTbl() + 18528 exists and shows sequence 5
+0029e148	jmdic_set_base_win_loop	opus-helper	likely	Select::SetSequence(Jiminy::GetSeqTbl() + 18528, 5)
+0029e2f8	jmdic_is_exist_row_obj	opus-helper	likely	returns whether row object i+1 (Jiminy::GetSeqTbl() + 17304, stride 408) exists
+0029e3a0	jmdic_set_row_obj_loop	opus-helper	likely	Select::SetSequence on row object i+1 (Jiminy::GetSeqTbl() + 17304, stride 408) with sequence 8
+0029e3e0	jmdic_request_chara_obj	opus-helper	likely	JmDic::CrearCharaObj, stores the id in D_0035f5b6, JMData::LoadObjRequest and LoadDataFlush
+0029e950	jmdic_set_image_index	opus-helper	likely	stores byte 4 of D_0035f5ac (the index jmdic_set_gra_fname passes to JmAlbum::GetImageName)
+002a1c68	jmdiagram_file_free	opus-helper	likely	after JmDiagram::FileAlloc; when not flushing releases LayFile D_0035f5dc, JMData::Clear(5101), clears the flags
+002a1ec8	jmdiagram_fade_out_list	opus-helper	likely	fades out the 32 row objects at Jiminy::GetSeqTbl() + 17304 with the sequence from D_00374b60
+002a1f40	jmdiagram_draw_help_mess	opus-helper	likely	JmReport::DrawMessage with D_00374b44 in mode 6, else D_00374b48
+002a43d0	jmtreasure_is_jigsaw_get	opus-helper	likely	wrapper of YS::JIGSAW::is_get in the JmTreasure unit
+002a45a0	jmtreasure_leave_cursor	opus-helper	likely	after JmTreasure::CreateCursor; leaves the cursor sprite, MenuCursor 0 and fades out LightCur D_0035f218
+002a6368	jmbattle_get_entry	opus-helper	likely	returns entry i (8 bytes) of JmInfo table 6 (JmBattle unit)
+002a7f20	jmminigame_get_entry	opus-helper	likely	returns entry i (8 bytes) of JmInfo table 7 (JmMiniGame unit; naming_review: pointer to entry i of table 7)
+002a4c68	Tz__JmBattle__Init	opus-helper	likely	right before JmBattle::Exit; allocates and clears the JmBattle work and constructs its sequences
+002a6970	Tz__JmSynthe__Exit	opus-helper	likely	right after JmSynthe::Init; destroys the 8 objects (stride 436) of D_0035f5f4 and frees it
+002a7678	Tz__JmMiniGame__Init	opus-helper	likely	right before JmMiniGame::FadeOutAll; allocates D_0035f600 (0x104) and the 0x2350-byte sprite array D_0035f604
+002a76d8	Tz__JmMiniGame__Exit	opus-helper	likely	frees D_0035f600 and destroys and frees the sprite array D_0035f604
+002a7470	jmsynthe_draw_help_mess	opus-helper	likely	JmReport::DrawMessage(0x48f9, 0) in the JmSynthe unit
+002a8748	jmminigame_draw_help_mess	opus-helper	likely	JmReport::DrawMessage(0x48f7, 0) in the JmMiniGame unit
+002a9888	jmquest_draw_help_mess	opus-helper	likely	JmReport::DrawMessage(0x48f6, 0) in the JmQuest unit
+002a9df0	Tz__JmNewInfo__CheckChara	opus-helper	likely	between JmNewInfo::CheckAll and isCharaNew; builds the chara new bits (D_0035f610) and clears the ones already seen in JmNewInfo::GetSram
+002a9f50	Tz__JmNewInfo__isCharaHist	opus-helper	likely	right after JmNewInfo::isCharaNew; returns whether the new bits of chara id (or of all when id < 0) are set in the sram history bits
+002aa048	Tz__JmNewInfo__SetCharaFlg	opus-helper	likely	sets bit n of JmNewInfo::GetSram (the isNew/isHist/SetFlg pattern of the neighbours)
+002abe28	Tz__JmNewInfo__CheckStory	opus-helper	likely	between SetSynthesisFlg and GetStoryWorldIdx; marks new bits for enabled story entries (JmInfo table 1, isEnableStory) not yet in the sram
+002aabe8	jmnewinfo_check_quest	opus-helper	likely	between SetBattleFlg and isQuestNew; marks new bits for quests of JmInfo table 8 whose stat is not 0 or 3 and not yet in the sram
+002ae280	Tz__JmComplete__CheckDiagram	opus-helper	likely	between isDiagramComp and CheckPuzzle; adds table-5 entry count to total and counts JmInfo::isEnableDiagramChara entries
+002b1aa0	jmpuzzle_get_image_help_msg	opus-helper	likely	message id by JmPuzzle::GetImageInfo(-1) flags: 20690, D_00374ca4 or D_00374ca8

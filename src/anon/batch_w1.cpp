@@ -99,11 +99,11 @@ s32 sa__EVENT__getEventPriority(void);  // 0x002282d8: definition moved into src
 
 void YI__VIBRATION__Reset(void);  // 0x0023cdb8: definition moved into src/anon/unit_0023c968.cpp
 
-void func_00263188(void);  // 0x00263188: definition moved into src/anon/unit_0025f6b8.cpp
+void cmitem_set_use_list_seq_300(void);  // 0x00263188: definition moved into src/anon/unit_0025f6b8.cpp
 
 void Tz__Selector__SetSelectorData(s32 a0, s32 a1, s32 a2);  // 0x0026dd18: definition moved into src/anon/unit_0026c450.cpp
 
-void func_00281108(void);  // 0x00281108: definition moved into src/anon/unit_0027f2b0.cpp
+void partyinfo_get_chara_data(void);  // 0x00281108: definition moved into src/anon/unit_0027f2b0.cpp
 
 void func_00299238(void);  // 0x00299238: definition moved into src/anon/unit_002982f0.cpp
 

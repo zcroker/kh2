@@ -229,7 +229,7 @@ void sa__EVENT__set_bin_vib_data(u8* p);  // 0022cae8: moved to src/sasa/event_l
 // ---- 00249098 / 002b6418
 s32 func_002892f8(u32);
 s32 func_0028acc8(u32);
-void func_00288e88(u32);
+void select_clear_items(u32);
 extern u32 D_0035ed4c;
 extern u32 D_0035ed50;
 void mumi_clear_select_items(void);  // 0x00249098: definition moved into src/anon/unit_00247ff0.cpp
@@ -247,7 +247,7 @@ void Tz__Selector__CreateSeq(s32 i, u32 b, s32 c);  // 0x0026e140: definition mo
 u8* func_00257770(void);
 s32 func_00287bc0(void);
 void func_0028dac8(u8*, s32);
-void func_0027b4e8(void);
+void cmability_fade_out_sub_win(void);
 s32 func_0028be58(u32);
 void func_0028bdb8(u32);
 s32 func_0028acb8(u32);
@@ -257,10 +257,10 @@ extern u32 D_0035f01c;
 void func_0027a7e0(u8 a);  // 0x0027a7e0: definition moved into src/anon/unit_0027a6d8.cpp
 // ---- 0027ad80
 s32 func_002577b0(void);
-s32 func_0027ad80(void);  // 0x0027ad80: definition moved into src/anon/unit_0027a6d8.cpp
+s32 Tz__CmAbility__isExistAbilityList(void);  // 0x0027ad80: definition moved into src/anon/unit_0027a6d8.cpp
 // ---- 0027c118
 u32 func_002570a0(s32);
-void func_0027aed8(u32, s32*, s32*);
+void cmability_split_type_index(u32, s32*, s32*);
 u8* func_00281180(u32, s32);
 extern u32 D_0035f010;
 extern u8* D_0035f230;
@@ -280,8 +280,8 @@ void Tz__JmMiniGame__AdjustPos(void);  // 0x002a7d10: definition moved into src/
 // ---- 002a8258
 struct VObj436 { void** vt; u8 pad[432]; };
 extern VObj436 (*D_0035f604)[2];
-void func_00276a18(void);
-void func_00276b10(void);
+void jiminy_leave_list_rows(void);
+void jiminy_leave_list_rows2(void);
 void func_002a8258(void);  // 0x002a8258: definition moved into src/anon/unit_002a7308.cpp
 // ---- 002a8870
 struct E2a8 { u16 h0; u16 h2; u16 h4; u16 h6; };

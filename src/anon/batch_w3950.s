@@ -198,7 +198,7 @@ Tz__JmBattle__SetupInfo:
 	sw	$15,408($16)	# 2a5858
 	lw	$15, %lo(D_0035f5ec)($19)	# 2a585c
 	addu	$15,$15,$2	# 2a5860
-	jal	func_002a6368	# 2a5864
+	jal	jmbattle_get_entry	# 2a5864
 	lb	$4,6($15)	# 2a5868
 	lw	$14, %lo(D_0035f5ec)($19)	# 2a586c
 	move	$17,$2	# 2a5870

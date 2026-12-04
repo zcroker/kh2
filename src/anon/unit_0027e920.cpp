@@ -34,10 +34,10 @@ extern O27* D_0035f248 asm("D_0035f248");
 /*TARGET 0027e920*/
 // Returns the first nonzero func_00139d78 result over D_0035f244 and, for each of the four
 // entries of D_0035f248, its a, b[0], b[1]/b[3], b[2]/b[4], then c[0]/c[3] .. c[2]/c[5].
-s32 func_0027e920(void) asm("func_0027e920");
+s32 Tz__SimpleStat__isExist(void) asm("Tz__SimpleStat__isExist");
 // Returns the first nonzero func_00139d78 result over D_0035f244 and, for each of the four
 // entries of D_0035f248, its a, b[0], b[1]/b[3], b[2]/b[4], then c[0]/c[3] .. c[2]/c[5].
-s32 func_0027e920(void)
+s32 Tz__SimpleStat__isExist(void)
 {
     s32 i, j;
     s32 r = func_00139d78(D_0035f244);

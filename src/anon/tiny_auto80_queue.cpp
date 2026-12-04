@@ -488,32 +488,32 @@ extern "C" void set_short_pair(...);
 extern "C" u32 Tz__CmComm__GetItemIcon(...);
 extern "C" void func_002595b8(...);
 extern "C" void func_002597f0(...);
-extern "C" u32 func_00263cc0(...);
-extern "C" void func_00265580(...);
+extern "C" u32 Tz__CMenuHelp__isExist(...);
+extern "C" void Tz__CmStat__FadeOutTopList(...);
 extern "C" void Tz__CmStat__LeaveTopList(...);
 extern "C" void Tz__CmAbility__FadeOutAll(...);
-extern "C" void func_00265ab8(...);
+extern "C" void cmstat_leave_list_all(...);
 extern "C" void Tz__Selector__Init(...);
-extern "C" void func_00271e08(...);
-extern "C" void func_00271e80(...);
+extern "C" void cmcustom_fade_out_top_list(...);
+extern "C" void cmcustom_leave_top_list(...);
 extern "C" u32 func_00271ec8(...);
 extern "C" void Tz__CmCustom__FadeOutAll(...);
-extern "C" void func_002723e0(...);
+extern "C" void cmcustom_leave_list_all(...);
 extern "C" void Tz__Jiminy__SetParentSeqNum(...);
 extern "C" u32 Tz__Jiminy__AreaWorld2JmWorld(...);
 extern "C" u32 func_00276c18(...);
-extern "C" void func_0027a180(...);
+extern "C" void Tz__CmAbility__LeaveSelList(...);
 extern "C" void func_0027a898(...);
-extern "C" void func_0027acf8(...);
+extern "C" void Tz__CmAbility__LeaveAbilityList(...);
 extern "C" void Tz__ItemPicDraw__Create(...);
 extern "C" u32 func_00281c30(...);
 extern "C" void func_00281f40(...);
 extern "C" void Tz__ItemInfo__SetItemInfo(...);  // memset_1920
-extern "C" void func_00281f70(...);
+extern "C" void item_info_clear_table(...);
 extern "C" void Tz__ItemInfo__ItemInfo(...);
 extern "C" u32 Tz__CmTutorial__CreateList(...);
-extern "C" void func_002835a8(...);
-extern "C" void func_002835d8(...);
+extern "C" void cmtutorial_fade_out_list(...);
+extern "C" void cmtutorial_leave_list(...);
 extern "C" void Tz__CmTutorial__GetDrawList(...);
 extern "C" void Tz__CmTutorial__Setup(...);
 extern "C" void clear_global_flag_return_m1(...);  // clear_global_flag_return_m1
@@ -539,8 +539,8 @@ extern "C" void func_002926a8(...) asm("_ZN2Tz8LoadData10CacheAllocEPKc");
 extern "C" void func_00292b40(...);
 extern "C" void func_00293bd0(...);
 extern "C" void Tz__JMData__MakeFname(...);
-extern "C" void func_00294288(...);
-extern "C" void func_00295508(...);
+extern "C" void jminfo_get_story_msg_ids(...);
+extern "C" void jmworldsel_update_sel_mess(...);
 extern "C" void Tz__JmWorldSel__DrawUpdate(...);
 extern "C" u32 func_002a43f0(...);
 extern "C" void func_002a67a8(...);
@@ -1744,7 +1744,7 @@ extern "C" u32 func_001058e8(...);
 extern "C" u32 func_00192c90(...);
 
 
-extern "C" u32 func_002817b8(...);
+extern "C" u32 itempicdraw_reset_state(...);
 
 
 extern "C" u32 func_00257770(...);
@@ -1835,14 +1835,14 @@ u32 duplicate_unplaced_00276c50(u32 a0, u32 a1) {
 }
 
 extern "C" u32 func_00139510(...);
-extern "C" u32 func_00276df8(...);
+extern "C" u32 Tz__Jiminy__isExistHelp(...);
 
-void func_00276e28(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00276e28: definition moved into src/anon/unit_002748a0.cpp
+void Tz__Jiminy__LeaveHelp(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00276e28: definition moved into src/anon/unit_002748a0.cpp
 
 extern "C" u32 func_00139510(...);
 extern "C" u32 func_00139d78(...);
 
-void func_00276f60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00276f60: definition moved into src/anon/unit_002748a0.cpp
+void Tz__Jiminy__LeaveCover(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00276f60: definition moved into src/anon/unit_002748a0.cpp
 
 extern "C" u32 func_00257770(...);
 extern "C" u32 func_0028dac8(...);
@@ -1859,28 +1859,28 @@ u32 duplicate_unplaced_0027b4e8(u32 a0, u32 a1) {
 extern "C" u32 Tz__CmConfig__FadeOutAll(...);
 extern "C" u32 func_00287bc0(...);
 
-u32 func_0027c540(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0027c540: definition moved into src/anon/unit_0027a6d8.cpp
+u32 cmconfig_fade_out_in_mode36(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0027c540: definition moved into src/anon/unit_0027a6d8.cpp
 
-extern "C" u32 func_0027d350(...);
+extern "C" u32 cmconfig_leave_list(...);
 extern "C" u32 func_00287bc0(...);
 
 extern "C" u32 func_00139d78(...);
 extern "C" u32 Tz__CmConfig__UpdateList(...);
-extern "C" u32 func_0027d540(...);
+extern "C" u32 cmconfig_update_help_mess(...);
 extern "C" u32 Tz__CmConfig__UpdateActive(...);
-extern "C" u32 func_0027d810(...);
+extern "C" u32 cmconfig_update_enable_button(...);
 extern "C" u32 func_0028b040(...);
 
 u32 duplicate_unplaced_0027d598(u32 a0) {
     u32 r4 = a0, r2, r16;
     r16 = r4;
     r2 = ((u32(*)(u32))Tz__CmConfig__UpdateList)(r4);
-    r2 = ((u32(*)())func_0027d540)();
+    r2 = ((u32(*)())cmconfig_update_help_mess)();
     r2 = ((u32(*)())Tz__CmConfig__UpdateActive)();
     r4 = r16;
     r2 = ((u32(*)(u32))func_0028b040)(r4);
     r4 = r2;
-    return ((u32(*)(u32))func_0027d810)(r4);
+    return ((u32(*)(u32))cmconfig_update_enable_button)(r4);
 }
 
 extern "C" u32 func_00287db0(...);
@@ -1998,7 +1998,7 @@ u32 duplicate_unplaced_00288610(u32 a0, u32 a1) {
     return ((u32(*)(u32,u32))func_0023fa08)(r4, r5);
 }
 
-extern "C" u32 func_00288ca8(...);
+extern "C" u32 select_free_tables(...);
 
 
 extern "C" u32 func_0028b870(...);
@@ -2299,7 +2299,7 @@ u32 duplicate_unplaced_00299260(u32 a0, u32 a1) {
 
 extern "C" u32 func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 extern "C" u32 func_00287bc0(...);
-extern "C" u32 func_0029a310(...);
+extern "C" u32 jmcollection_file_free(...);
 
 u32 Tz__JmCollection__LeaveAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002995a8: definition moved into src/anon/unit_002982f0.cpp
 
@@ -7500,11 +7500,11 @@ extern "C" u32 func_00274f98(...);
 extern "C" u32 func_00103500(...);
 extern "C" u32 MENU__startPauseTask(...);
 extern "C" u32 func_00253330(...);
-extern "C" u32 func_00288648(...);
+extern "C" u32 menubasic_set_menu_id(...);
 
 u32 duplicate_unplaced_00253538(u32 a0) {
     u32 r4 = a0, r2;
-    r2 = ((u32(*)())func_00288648)();
+    r2 = ((u32(*)())menubasic_set_menu_id)();
     r4 = (u32)((s32)0u + (10));
     r2 = ((u32(*)(u32))func_00253330)(r4);
     r4 = (u32)(s32)(*(s16*)((u32)r2 + (s32)(2)));
@@ -7650,13 +7650,13 @@ u32 duplicate_unplaced_00265c50(u32 a0, u32 a1) {
     return ((u32(*)(u32,u32))func_0028da70)(r4, r5);
 }
 
-extern "C" u32 func_0026b470(...);
+extern "C" u32 cmequip_pack_item_slots(...);
 extern "C" u32 Tz__CmEquip__SortEquip(...);
 extern "C" u32 Tz__CmEquip__SortItem(...);
 
 u32 duplicate_unplaced_0026b448(u32 a0) {
     u32 r4 = a0, r2;
-    r2 = ((u32(*)())func_0026b470)();
+    r2 = ((u32(*)())cmequip_pack_item_slots)();
     r2 = ((u32(*)())Tz__CmEquip__SortEquip)();
     r4 = (u32)((s32)0u + (-1));
     return ((u32(*)(u32))Tz__CmEquip__SortItem)(r4);
@@ -7674,14 +7674,14 @@ u32 duplicate_unplaced_0026c450(u32 a0) {
 
 extern "C" u32 func_00257708(...) asm("_ZN2Tz5CmTop13SetHideCursorEb");
 extern "C" u32 Tz__CmParty__Setup(...);
-extern "C" u32 func_0026ceb0(...);
+extern "C" u32 cmparty_setup_member_change_confirm(...);
 
 u32 duplicate_unplaced_0026c9c8(u32 a0) {
     u32 r4 = a0, r2;
     r2 = ((u32(*)())Tz__CmParty__Setup)();
     r4 = 0u;
     r2 = ((u32(*)(u32))func_00257708)(r4);
-    return ((u32(*)())func_0026ceb0)();
+    return ((u32(*)())cmparty_setup_member_change_confirm)();
 }
 
 extern "C" u32 func_0023fa08(...);
@@ -7715,7 +7715,7 @@ u32 duplicate_unplaced_00271828(u32 a0, u32 a1) {
     return r2;
 }
 
-extern "C" u32 func_00275dd0(...);
+extern "C" u32 Tz__Jiminy__FadeOutMainFrameLR(...);
 extern "C" u32 func_0028dac8(...);
 
 u32 duplicate_unplaced_00275c78(u32 a0, u32 a1) {
@@ -7729,13 +7729,13 @@ u32 duplicate_unplaced_00275c78(u32 a0, u32 a1) {
     r5 = (u32)((s32)0u + (46));
     r4 = (u32)((s32)r4 + (1308));
     r2 = ((u32(*)(u32,u32))func_0028dac8)(r4, r5);
-    return ((u32(*)())func_00275dd0)();
+    return ((u32(*)())Tz__Jiminy__FadeOutMainFrameLR)();
 }
 
 extern "C" u32 func_00139d78(...);
 extern u8 D_0035f204;
 
-u32 func_00276368(void);  // 0x00276368: definition moved into src/anon/unit_002748a0.cpp
+u32 Tz__Jiminy__isExistParent(void);  // 0x00276368: definition moved into src/anon/unit_002748a0.cpp
 
 extern "C" u32 func_001058e8(...);
 
@@ -7752,9 +7752,9 @@ extern "C" u32 func_001058e8(...);
 
 
 extern "C" u32 Tz__Ending__LeaveAll(...);
-extern "C" u32 func_00284538(...);
+extern "C" u32 Tz__Ending__isExistAll(...);
 
-void func_002843c0(void);  // 0x002843c0: definition moved into src/anon/unit_00284220.cpp
+void ending_leave_all_if_exist(void);  // 0x002843c0: definition moved into src/anon/unit_00284220.cpp
 
 extern "C" u32 func_0028af18(...);
 extern "C" u32 func_0028b1b0(...);
@@ -7779,7 +7779,7 @@ extern "C" void func_00296ed0() asm("_ZN2Tz8JmReport10DrawUpdateEPNS_6SelectEii"
 
 extern "C" u32 func_0029a740() asm("_ZN2Tz12JmCollection10DrawUpdateEPNS_6SelectEii");
 
-void func_0029a718(void);  // 0x0029a718: definition moved into src/anon/unit_00299920.cpp
+void jmcollection_on_cursor_move(void);  // 0x0029a718: definition moved into src/anon/unit_00299920.cpp
 
 f32 duplicate_unplaced_001070a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     return *(volatile f32*)((u32)a0 + (s32)(108));
@@ -10676,7 +10676,7 @@ void duplicate_unplaced_0025ccc0() {
     func_00287cc0(0);
 }
 
-void func_0025ccf0();  // 0x0025ccf0: definition moved into src/anon/unit_002588e8.cpp
+void cmsave_map_jump_when_faded();  // 0x0025ccf0: definition moved into src/anon/unit_002588e8.cpp
 
 void duplicate_unplaced_0025cd40() {
     u32 v0 = func_0014aba8();
@@ -10694,7 +10694,7 @@ void duplicate_unplaced_0025dba8() {
 void func_00262118();  // 0x00262118: definition moved into src/anon/unit_0025f6b8.cpp
 
 extern "C" u32 func_00257780(...);
-u32 func_00262160();  // 0x00262160: definition moved into src/anon/unit_0025f6b8.cpp
+u32 Tz__CmItem__isExistTop();  // 0x00262160: definition moved into src/anon/unit_0025f6b8.cpp
 
 extern "C" void func_00262538() asm("_ZN2Tz9ScrollBar7FadeOutEv");
 
@@ -10706,13 +10706,13 @@ u32 duplicate_unplaced_00263d70() {
 u32 Tz__IShopInfo__ChkData(void* a0);  // 0x00263eb8: definition moved into src/anon/unit_002632d0.cpp
 
 extern "C" u32 func_00256e80(...);
-void func_00264408();  // 0x00264408: definition moved into src/anon/unit_002640a8.cpp
+void cmstat_fade_out_windows();  // 0x00264408: definition moved into src/anon/unit_002640a8.cpp
 
 void Tz__CmStat__LeaveAll();  // 0x00264458: definition moved into src/anon/unit_002640a8.cpp
 
 u32 global_ptr_by_flag32();  // 0x00267248: definition moved into src/anon/unit_00265580.cpp
 
-u32 func_002674b8();  // 0x002674b8: definition moved into src/anon/unit_00265580.cpp
+u32 cmstat_mask_count_bits();  // 0x002674b8: definition moved into src/anon/unit_00265580.cpp
 
 u32 duplicate_unplaced_002691c8() {
     Tz__CmTop__SetupWarningWin(0x846au, 0u);
@@ -10742,7 +10742,7 @@ void duplicate_unplaced_0026dd18(u32 a0, u32 a1, s32 a2) {
     *(u8*)(u32)&D_0035f120 = (u8)a2;
 }
 
-void func_0026ede0();  // 0x0026ede0: definition moved into src/anon/unit_0026c450.cpp
+void cmcustom_fade_out_windows();  // 0x0026ede0: definition moved into src/anon/unit_0026c450.cpp
 
 extern "C" void func_0026ee30() asm("_ZN2Tz8CmCustom8LeaveAllEv");
 
@@ -10750,11 +10750,11 @@ u32 func_00272428();  // 0x00272428: definition moved into src/anon/unit_00271e0
 
 void func_00274db8();  // 0x00274db8: definition moved into src/anon/unit_002748a0.cpp
 
-void func_00274e08();  // 0x00274e08: definition moved into src/anon/unit_002748a0.cpp
+void jiminy_message_init_once();  // 0x00274e08: definition moved into src/anon/unit_002748a0.cpp
 
-void func_00274e50();  // 0x00274e50: definition moved into src/anon/unit_002748a0.cpp
+void jiminy_message_exit();  // 0x00274e50: definition moved into src/anon/unit_002748a0.cpp
 
-void func_00276300();  // 0x00276300: definition moved into src/anon/unit_002748a0.cpp
+void jiminy_restore_parent_seq();  // 0x00276300: definition moved into src/anon/unit_002748a0.cpp
 
 void func_00276598();  // 0x00276598: definition moved into src/anon/unit_002748a0.cpp
 
@@ -10764,11 +10764,11 @@ u32 global_ptr_by_flag2();  // 0x00276fa8: definition moved into src/anon/unit_0
 
 extern "C" void func_00277128() asm("_ZN2Tz9CmAbility8LeaveAllEv");
 
-u32 func_0027a1c8();  // 0x0027a1c8: definition moved into src/anon/unit_0027a108.cpp
+u32 Tz__CmAbility__isExistSelList();  // 0x0027a1c8: definition moved into src/anon/unit_0027a108.cpp
 
-u32 func_0027bba0(u32 a0);  // 0x0027bba0: definition moved into src/anon/unit_0027a6d8.cpp
+u32 cmability_get_item_entry(u32 a0);  // 0x0027bba0: definition moved into src/anon/unit_0027a6d8.cpp
 
-u32 func_0027d4f0(u32 a0);  // 0x0027d4f0: definition moved into src/anon/unit_0027d2e8.cpp
+u32 cmconfig_get_option_table(u32 a0);  // 0x0027d4f0: definition moved into src/anon/unit_0027d2e8.cpp
 
 void duplicate_unplaced_0027dc20(u32* a0, u32* a1) {
     *a0 = *(u32*)(u32)&D_0035f240;
@@ -10789,7 +10789,7 @@ u32 func_00281388(u32 a0) {
 
 void func_002814f0(u32 a0, u32 a1);  // 0x002814f0: definition moved into src/anon/unit_0027f2b0.cpp
 
-u32 func_00281be0();  // 0x00281be0: definition moved into src/anon/unit_0027f2b0.cpp
+u32 cmitem_is_exist_help();  // 0x00281be0: definition moved into src/anon/unit_0027f2b0.cpp
 
 void func_00281e20();  // 0x00281e20: definition moved into src/anon/unit_00281cf0.cpp
 
@@ -10802,7 +10802,7 @@ void duplicate_unplaced_00281e88(u32 a0) {
     u32 s0 = a0;
     func_00281f40(s0, 0u);
     Tz__ItemInfo__SetItemInfo(s0);  // memset_1920
-    func_00281f70(s0);
+    item_info_clear_table(s0);
     Tz__ItemInfo__ItemInfo(s0);
 }
 
@@ -10810,7 +10810,7 @@ void duplicate_unplaced_00281ec8(u32 a0) {
     u32 s0 = a0;
     func_00281f40(s0, 0u);
     Tz__ItemInfo__SetItemInfo(s0);  // memset_1920
-    func_00281f70(s0);
+    item_info_clear_table(s0);
     Tz__ItemInfo__ItemInfo(s0);
 }
 
@@ -10820,7 +10820,7 @@ u32 duplicate_unplaced_00282228(u32 a0, u32 a1, u32 a2) {
     return (u32)((a2 & m) != 0u);
 }
 
-void func_00283180();  // 0x00283180: definition moved into src/anon/unit_00282c68.cpp
+void cmtutorial_fade_out_in_mode37();  // 0x00283180: definition moved into src/anon/unit_00282c68.cpp
 
 void Tz__CmTutorial__FadeOutAll();  // 0x002831b0: definition moved into src/anon/unit_00282c68.cpp
 
@@ -10852,9 +10852,9 @@ void duplicate_unplaced_00284ea8() {
 
 void func_00285418();  // 0x00285418: definition moved into src/anon/unit_002853b8.cpp
 
-u32 func_00285728();  // 0x00285728: definition moved into src/anon/unit_002853b8.cpp
+u32 Tz__Ending__isExistWin();  // 0x00285728: definition moved into src/anon/unit_002853b8.cpp
 
-void func_00287880(void* a0, u32 a1);  // 0x00287880: definition moved into src/anon/unit_00286d28.cpp
+void mg2dtron_leave_entry(void* a0, u32 a1);  // 0x00287880: definition moved into src/anon/unit_00286d28.cpp
 
 void Tz__Mg2DTron__Leave(void* a0);  // 0x002878c8: definition moved into src/anon/unit_00286d28.cpp
 
@@ -10883,7 +10883,7 @@ s32 duplicate_unplaced_00288088() {
     return (s32)(v0 != 0ull);
 }
 
-void func_002885d0();  // 0x002885d0: definition moved into src/anon/unit_002880b8.cpp
+void menubasic_leave_fade_obj();  // 0x002885d0: definition moved into src/anon/unit_002880b8.cpp
 
 void duplicate_unplaced_00288c20(void* a0) {
     if (a0 != (void*)0) {
@@ -10954,9 +10954,9 @@ void func_0028eb38(void* a0, s32 a1, f32 a2);  // 0028eb38: moved to src/anon/un
 
 void func_0028f7a0();  // 0028f7a0: moved to src/anon/unit_0028f1e0.cpp
 
-u32 func_00290060(void* a0);  // 00290060: moved to src/anon/unit_0028f1e0.cpp
+u32 munnydraw_is_exist(void* a0);  // 00290060: moved to src/anon/unit_0028f1e0.cpp
 
-u32 func_00290580(void* a0);  // 00290580: moved to src/anon/unit_0028f1e0.cpp
+u32 timedraw_is_exist(void* a0);  // 00290580: moved to src/anon/unit_0028f1e0.cpp
 
 void duplicate_unplaced_00290a10(void* a0, void* a1, void* a2) {
     u8* s1 = (u8*)a0;
@@ -10976,7 +10976,7 @@ u32 duplicate_unplaced_002925c0() {
 
 void Tz__ChgMember__Exit();  // 0x00293780: definition moved into src/anon/unit_00292e60.cpp
 
-u32 func_00293f40(u32 a0);  // 0x00293f40: definition moved into src/anon/unit_00292e60.cpp
+u32 jminfo_alloc(u32 a0);  // 0x00293f40: definition moved into src/anon/unit_00292e60.cpp
 
 void duplicate_unplaced_00293f78(u32 a0) {
     if (a0 != 0) {
@@ -11018,7 +11018,7 @@ s32 duplicate_unplaced_00295228(u32 a0) {
     return *(s8*)idx;
 }
 
-void func_00295668();  // 0x00295668: definition moved into src/anon/unit_00292e60.cpp
+void jmworldsel_on_cursor_move();  // 0x00295668: definition moved into src/anon/unit_00292e60.cpp
 
 extern "C" u32 func_0029da68(...);
 void func_0029dd60() {
@@ -11032,7 +11032,7 @@ void func_0029dd60() {
     func_00292b40(&tmp, 1);
 }
 
-u32 func_0029e0f8();  // 0x0029e0f8: definition moved into src/anon/unit_0029d008.cpp
+u32 jmdic_is_base_win_loop();  // 0x0029e0f8: definition moved into src/anon/unit_0029d008.cpp
 
 void Tz__JmAnsem__LeaveAll();  // 0x0029ee38: definition moved into src/anon/unit_0029d008.cpp
 

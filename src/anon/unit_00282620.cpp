@@ -98,7 +98,7 @@ u32 get_indexed_word(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_indexed_word
 
 // 002827f0 (was src/anon/batch_w3735.cpp)
 namespace n002827f0 {
-void func_00281f70(u8*, s32, s32) asm("func_00281f70");
+void item_info_clear_table(u8*, s32, s32) asm("item_info_clear_table");
 void Tz__ItemInfo__MakeStockMsg(u8*, s32, s32) asm("Tz__ItemInfo__MakeStockMsg");
 void Tz__ItemInfo__MakeEquipMsg(u8*, s32, s32) asm("Tz__ItemInfo__MakeEquipMsg");
 /*TARGET 002827f0*/
@@ -110,7 +110,7 @@ void Tz__ItemInfo__MakeMsgTbl(u8* a, s32 b, s32 c) asm("Tz__ItemInfo__MakeMsgTbl
 // Register pins only (no asm): this in s2 and the call arguments set up before the branch,
 // as the original does.
 void Tz__ItemInfo__MakeMsgTbl(u8* a, s32 b, s32 c) {
-    func_00281f70(a, b, c);
+    item_info_clear_table(a, b, c);
     u8* p = a;
     s32 t = *(s32*)(p + 4104);
     u8* r4 = p;
@@ -159,7 +159,7 @@ GInfo* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 u32 YS__ITEM__GetCommand(u32) asm("YS__ITEM__GetCommand");
 GItem* YS__COMMAND_ELEM__Get(u32) asm("YS__COMMAND_ELEM__Get");
 s32 func_001a6598(u32) asm("func_001a6598");
-void func_00259570(u32, char*, s32, s32) asm("func_00259570");
+void cmcomm_item_font_icon(u32, char*, s32, s32) asm("cmcomm_item_font_icon");
 s32 func_002595e0(void) asm("func_002595e0");
 void func_002595e8(char*, u32) asm("func_002595e8");
 u32 func_00192048(u32) asm("func_00192048");
@@ -181,7 +181,7 @@ void Tz__ItemInfo__MakeCommandMsg(GObj* obj, s32 start, s32 n) {
             char* p = obj->rows[i].buf;
             if (info->b2 == 0) arg = obj->e[idx].b3 != 0;
             else arg = func_001a6598(info->h4) == 0;
-            func_00259570(info->b2, p, arg, 1);
+            cmcomm_item_font_icon(info->b2, p, arg, 1);
             p += func_002595e0();
             func_002595e8(p, func_00192048(msg));
         } else {

@@ -58,11 +58,11 @@ void YI__IMAGE_CACHE__Reset(void*);
 void Tz__CMData__ReadCallback(void*);
 void Tz__SelHist__LeaveAll(void*);
 void Tz__CmTop__LeaveListSubWin(void*);
-void func_00267690(void*);
-void func_002817b8(void*);
+void cmequip_free_item_info(void*);
+void itempicdraw_reset_state(void*);
 void Tz__CmAbility__Exit(void*);
 void Tz__PartyInfo__dtor(void*);
-void func_00285f50(void*);
+void cmnewflg_set_sram_bit(void*);
 void func_0028da70(void*);
 void func_002b6b84(void*);
 void ssl_bgm_transfer(void*);
@@ -89,7 +89,7 @@ void dk__Camera__crossFadeStart(s32);
 void func_00306698(s32);
 void sceGsSyncV(s32);
 void dk__Obj2D__leaveGroup(s32);
-void func_002634c8(s32);
+void cmitem_set_category(s32);
 namespace Tz {}
 void func_00257530(s32);
 void Tz__CmComm__SetDrawMunnies(s32);
@@ -179,12 +179,12 @@ void sa__EVENT__motionCallback(BD_VALUE* bd);  // 0x002330b0: definition moved i
 void to_236830(BD_VALUE* bd);  // 0x00236788: definition moved into src/anon/unit_00236180.cpp
 void func_00236ce0(BD_VALUE* bd);  // 0x00236ce0: definition moved into src/anon/unit_00236180.cpp
 void func_002539d0(BD_VALUE* bd);  // 0x002539d0: definition moved into src/anon/unit_002530c8.cpp
-void func_0025f550(BD_VALUE* bd);  // 0x0025f550: definition moved into src/anon/unit_0025da20.cpp
-void func_002631f8(BD_VALUE* bd);  // 0x002631f8: definition moved into src/anon/unit_0025f6b8.cpp
-void func_00267608(BD_VALUE* bd);  // 0x00267608: definition moved into src/anon/unit_00265580.cpp
+void cmload_selhist_leave_all(BD_VALUE* bd);  // 0x0025f550: definition moved into src/anon/unit_0025da20.cpp
+void cmitem_leave_list_sub_win(BD_VALUE* bd);  // 0x002631f8: definition moved into src/anon/unit_0025f6b8.cpp
+void Tz__CmEquip__Exit(BD_VALUE* bd);  // 0x00267608: definition moved into src/anon/unit_00265580.cpp
 void func_002677d8(BD_VALUE* bd);  // 0x002677d8: definition moved into src/anon/unit_00265580.cpp
 void func_00277008(BD_VALUE* bd);  // 0x00277008: definition moved into src/anon/unit_002748a0.cpp
-void func_0027b510(BD_VALUE* bd);  // 0x0027b510: definition moved into src/anon/unit_0027a6d8.cpp
+void cmability_leave_list_sub_win(BD_VALUE* bd);  // 0x0027b510: definition moved into src/anon/unit_0027a6d8.cpp
 void func_00280ec8(BD_VALUE* bd);  // 0x00280ec8: definition moved into src/anon/unit_0027f2b0.cpp
 void func_00280ee0(BD_VALUE* bd);  // 0x00280ee0: definition moved into src/anon/unit_0027f2b0.cpp
 void Tz__CmNewFlg__SetMagicFlg(BD_VALUE* bd);  // 0x00286280: definition moved into src/anon/unit_002853b8.cpp
@@ -224,7 +224,7 @@ void func_001ae690(BD_VALUE* bd);  // 0x001ae690: definition moved into src/anon
 void sa__VIEWER__hideAllTask(BD_VALUE* bd);  // 0x00225248: definition moved into src/anon/unit_00224780.cpp
 // 0022b930: moved to src/sasa/musical_2d.cpp (linked unit)
 void func_0025f698(BD_VALUE* bd);  // 0x0025f698: definition moved into src/anon/unit_0025da20.cpp
-void func_0026d168(BD_VALUE* bd);  // 0x0026d168: definition moved into src/anon/unit_0026c450.cpp
+void cmparty_fade_out_warning_win(BD_VALUE* bd);  // 0x0026d168: definition moved into src/anon/unit_0026c450.cpp
 void func_0028ff00(BD_VALUE* bd);  // 0028ff00: moved to src/anon/unit_0028f1e0.cpp
 void func_00290420(BD_VALUE* bd);  // 00290420: moved to src/anon/unit_0028f1e0.cpp
 void func_002b4370(BD_VALUE* bd);  // 0x002b4370: definition moved into src/anon/unit_002b3ac8.cpp
@@ -585,7 +585,7 @@ u32 func_002431c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002431c0: definition mo
 
 u32 Tz__CampMenu__GetWorldMapType(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00253578: definition moved into src/anon/unit_002530c8.cpp
 
-void func_002634c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002634c8: definition moved into src/anon/unit_002632d0.cpp
+void cmitem_set_category(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002634c8: definition moved into src/anon/unit_002632d0.cpp
 
 u32 get_global_36f1d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00263ea8: definition moved into src/anon/unit_002632d0.cpp
 
@@ -597,7 +597,7 @@ u32 Tz__MenuBase__GetLoadImage(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00287ec8: 
 
 u32 get_global_36f7d4(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00288008: definition moved into src/anon/unit_00286d28.cpp
 
-void func_00288648(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00288648: definition moved into src/anon/unit_002880b8.cpp
+void menubasic_set_menu_id(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00288648: definition moved into src/anon/unit_002880b8.cpp
 
 void set_field28_half(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0028b248: definition moved into src/anon/unit_00288b00.cpp
 

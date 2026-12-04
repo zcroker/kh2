@@ -227,7 +227,7 @@ void Tz__CampMenu__SetWorldMapType(s32) asm("Tz__CampMenu__SetWorldMapType");
 MenuFn* func_00253330(s32) asm("func_00253330");
 void MENU__SetPauseExitCallBack(void (*)()) asm("MENU__SetPauseExitCallBack");
 void func_00258ab0() asm("func_00258ab0");
-void func_00258c80() asm("_Z13func_00258c80v");
+void pause_run_end_fade_callback() asm("_Z27pause_run_end_fade_callbackv");
 s32 func_0025f568() asm("func_0025f568");
 void func_00258b28(s32) asm("func_00258b28");
 void func_002589b0() asm("func_002589b0");
@@ -249,7 +249,7 @@ void func_002586e0(u32 key) {
     D_0035f070 = 0;
     MENU__SetPauseExitCallBack(func_00258ab0);
     for (;;) {
-        func_00258c80();
+        pause_run_end_fade_callback();
         if (!D_0035f070) goto W;
         if (D_0035f06c != 3) goto T1;
         if (func_0025f568()) goto M1;

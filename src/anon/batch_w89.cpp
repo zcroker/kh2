@@ -307,7 +307,7 @@ struct FnHolder { u32 f0; void (*fn)(void); };
 extern "C" {
 s32 func_00287bc0(void);
 s32 func_00287db0(void);
-s32 func_0027f2b0(void);
+s32 gumipause_is_exist(void);
 s32 func_00253918(void);
 FnHolder* func_001040f8(void);
 s32 func_00242a00(void);
@@ -326,7 +326,7 @@ extern "C" {
 extern u8* D_0035f2b8;
 s32 func_00139d78(void*);
 // True when every active sub-object is in its expected state.
-s32 func_00283668(void);  // 0x00283668: definition moved into src/anon/unit_00282c68.cpp
+s32 cmtutorial_is_loop(void);  // 0x00283668: definition moved into src/anon/unit_00282c68.cpp
 }
 }
 

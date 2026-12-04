@@ -110,14 +110,14 @@ namespace n00281e88 {
 void func_00281f40(void*, s32) asm("func_00281f40");
 void Tz__ItemInfo__SetItemInfo(void*) asm("Tz__ItemInfo__SetItemInfo");
 // memset_1920
-void func_00281f70(void*) asm("func_00281f70");
+void item_info_clear_table(void*) asm("item_info_clear_table");
 void Tz__ItemInfo__ItemInfo(void*) asm("Tz__ItemInfo__ItemInfo");
 /*TARGET 00281e88*/
-void func_00281e88(void* p) asm("func_00281e88");
-void func_00281e88(void* p) {
+void item_info_ctor_a(void* p) asm("item_info_ctor_a");
+void item_info_ctor_a(void* p) {
     func_00281f40(p, 0);
     Tz__ItemInfo__SetItemInfo(p);  // memset_1920
-    func_00281f70(p);
+    item_info_clear_table(p);
     Tz__ItemInfo__ItemInfo(p);
 }
 }  // namespace n00281e88
@@ -127,14 +127,14 @@ namespace n00281ec8 {
 void func_00281f40(void*, s32) asm("func_00281f40");
 void Tz__ItemInfo__SetItemInfo(void*) asm("Tz__ItemInfo__SetItemInfo");
 // memset_1920
-void func_00281f70(void*) asm("func_00281f70");
+void item_info_clear_table(void*) asm("item_info_clear_table");
 void Tz__ItemInfo__ItemInfo(void*) asm("Tz__ItemInfo__ItemInfo");
 /*TARGET 00281ec8*/
-void func_00281ec8(void* p) asm("func_00281ec8");
-void func_00281ec8(void* p) {
+void item_info_ctor_b(void* p) asm("item_info_ctor_b");
+void item_info_ctor_b(void* p) {
     func_00281f40(p, 0);
     Tz__ItemInfo__SetItemInfo(p);  // memset_1920
-    func_00281f70(p);
+    item_info_clear_table(p);
     Tz__ItemInfo__ItemInfo(p);
 }
 }  // namespace n00281ec8
@@ -151,10 +151,10 @@ namespace n00281f10 {
 /*TARGET 00281f10*/
 // 0x00263ea0: definition moved into src/anon/unit_002632d0.cpp
 
-void func_00281f10(void* self) asm("_Z13func_00281f10Pv");
+void item_info_dtor(void* self) asm("_Z14item_info_dtorPv");
 // 0x00263ea0: definition moved into src/anon/unit_002632d0.cpp
 
-void func_00281f10(void* self) {}
+void item_info_dtor(void* self) {}
 }  // namespace n00281f10
 
 // 00281f18 (was src/tz/ui_accessors.cpp)
@@ -198,8 +198,8 @@ u32 Tz__ItemInfo__SetItemInfo(u32 a0, u32 a1, u32 a2, u32 a3) {  // memset_1920
 namespace n00281f70 {
 u32 memset(u32, u32, u32, u32) asm("_Z6memsetjjjj");
 /*TARGET 00281f70*/
-u32 func_00281f70(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00281f70jjjj");
-u32 func_00281f70(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 item_info_clear_table(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21item_info_clear_tablejjjj");
+u32 item_info_clear_table(u32 a0, u32 a1, u32 a2, u32 a3) {
     return memset(((u32)(a0) + 1540u), 0x00000000u, 0x00000a00u, a3);
 }
 }  // namespace n00281f70

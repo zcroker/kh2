@@ -2865,9 +2865,9 @@ u32 func_0023f070(...);
 
 u32 func_0028ab20(...);
 
-void func_0028ff18(u32);
+void munnydraw_restore_seq(u32);
 
-void func_00290438(u32);
+void timedraw_restore_seq(u32);
 
 extern u32 D_0035f03c;
 
@@ -2889,13 +2889,13 @@ struct Obj00256aa0 {
 
 };
 
-u32 func_00290060(u32);
+u32 munnydraw_is_exist(u32);
 
-void func_0028ff68(u32);
+void munnydraw_leave_parts(u32);
 
-u32 func_00290580(u32);
+u32 timedraw_is_exist(u32);
 
-void func_00290488(u32);
+void timedraw_leave_parts(u32);
 
 void Tz__SelHist__LeaveAll(void);
 
@@ -2953,7 +2953,7 @@ extern u32 D_0035f08c;
 
 u32 func_00258c48(void) asm("_ZN2Tz5Pause10isLoopFadeEv");
 
-void func_0028e0d8(u32, u32, u32, u32, u32, u32, u32);
+void multiseq_create_list(u32, u32, u32, u32, u32, u32, u32);
 
 void Tz__MultiSeq__setParamXYToOffset(u32, u32);
 
@@ -3051,7 +3051,7 @@ void func_0028af28(u32, s32);
 
 u32 func_00287cc0(...);
 
-u32 func_0025d560(void);
+u32 cmsave_update_help_mess(void);
 
 extern u8 D_00372e98;
 
@@ -3099,7 +3099,7 @@ u32 v252;
 
 };
 
-u32 func_0025d748(void);
+u32 cmsave_destroy_windows(void);
 
 u32 func_00287bc0(...);
 
@@ -3260,7 +3260,7 @@ extern s32 D_0035f0c0;
 
 extern Obj_002639f8* D_0035f0dc;
 
-u32 func_00263cc0(void);
+u32 Tz__CMenuHelp__isExist(void);
 
 void Tz__LaySeqMess__SetLayNum(u32 a0, u32 a1);
 
@@ -3287,9 +3287,9 @@ extern u32* D_0035f0e4;
 
 u32 mask_bit_rank(u32 a0);
 
-u32 func_002674b8();
+u32 cmstat_mask_count_bits();
 
-u32 func_002670a0(u32 a0);
+u32 cmstat_mask_nth_set_bit(u32 a0);
 
 u32 Tz__CmStat__GetSelMsg(u32 a0);
 
@@ -3311,7 +3311,7 @@ extern Obj0* D_0032ba14;
 
 extern u32 D_0035f0ec;
 
-u32 func_00281ec8(u32 a0);
+u32 item_info_ctor_b(u32 a0);
 
 u32 func_00281f40(u32 a0, void* a1);
 
@@ -3328,17 +3328,17 @@ struct Obj1 {
 };
 
 
-u32 func_00281f10(u32 a0);
+u32 item_info_dtor(u32 a0);
 
 u32 Tz__CmEquip__FadeOutList();
 
 u32 func_00256c40();
 
-u32 func_00269ef8();
+u32 Tz__CmEquip__LeaveList();
 
 u16* func_002570e0(u32 a0);
 
-u32 func_0025f7f0(u32 a0);
+u32 cmitem_setup_top(u32 a0);
 
 u32 func_00281140(...);
 
@@ -3372,7 +3372,7 @@ extern u32 D_00373834;
 
 u32 func_002892f8(...);
 
-u32 func_00288e88(...);
+u32 select_clear_items(...);
 
 extern u32 D_0035f0fc;
 
@@ -3446,7 +3446,7 @@ void Tz__Jiminy__LeaveSeqTbl();
 
 extern u32 D_0035f140;
 
-void func_00274e08();
+void jiminy_message_init_once();
 
 u32 Tz__JmInfo__Init(...);
 
@@ -3480,7 +3480,7 @@ extern u32 D_0035f20c;
 
 void Tz__Jiminy__SetupMainFrameLR();
 
-void func_00275e08();
+void Tz__Jiminy__LeaveMainFrameLR();
 
 extern u32 D_0035f21c;
 
@@ -3490,11 +3490,11 @@ void func_0027a7e0(u32 a0);
 
 void Tz__CmAbility__FadeOutAbilityList();
 
-void func_0027b4e8();
+void cmability_fade_out_sub_win();
 
 void func_00257a00();
 
-void func_0027b510();
+void cmability_leave_list_sub_win();
 
 extern s16 D_00373e30[];
 
@@ -3524,7 +3524,7 @@ void dk__allFadeEnable(void);
 
 void Tz__CmGra__Setup(void);
 
-u32 func_0027db58(void);
+u32 cmgra_control(void);
 
 void func_0027dbd8(void);
 
@@ -3577,11 +3577,11 @@ u32 func_00192c40(u32, u32);
 
 void YS__MESSAGE__Sprintf(u32, u32, s32);
 
-void func_00280678(void);
+void gumipause_fade_out_advice_gra(void);
 
 u32 func_00253918(void);
 
-u32 func_002806a0(void);
+u32 gumipause_is_exist_advice_gra(void);
 
 void clear_global_call6(void);
 
@@ -3644,7 +3644,7 @@ extern u32 D_0035f2b8;
 
 extern u32 D_0035f2b4;
 
-u32 func_00283eb8(u32, s32);
+u32 cmtutorial_make_gra_name(u32, s32);
 
 u32 func_00253b30(...);
 
@@ -4176,7 +4176,7 @@ void func_0015df98(void);
 
 extern u32 D_0035f5d8;
 
-void func_002a1c68(void);
+void jmdiagram_file_free(void);
 
 void Tz__JmDic__LeaveDicSeq(void);
 
@@ -4202,7 +4202,7 @@ extern void* D_0035f608;
 
 extern void* D_0035f60c;
 
-void func_002a9df0(void);
+void Tz__JmNewInfo__CheckChara(void);
 
 void Tz__JmNewInfo__CheckAnsem(void);
 
@@ -4210,7 +4210,7 @@ void Tz__JmNewInfo__CheckAlbum(void);
 
 void Tz__JmNewInfo__CheckBattle(void);
 
-void func_002aabe8(void);
+void jmnewinfo_check_quest(void);
 
 void Tz__JmNewInfo__CheckMiniGame(void);
 
@@ -4220,7 +4220,7 @@ void Tz__JmNewInfo__CheckNavi(void);
 
 void Tz__JmNewInfo__CheckSynthesis(void);
 
-void func_002abe28(void);
+void Tz__JmNewInfo__CheckStory(void);
 
 void Tz__JmNewInfo__CheckPuzzle(void);
 

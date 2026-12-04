@@ -10,7 +10,7 @@ s32 func_00287cd0(void);
 s32 func_00287bc0(void);
 struct Fl* func_002a9d68(void);
 s32 func_00287c10(void);
-s32 func_00276368(void);
+s32 Tz__Jiminy__isExistParent(void);
 s32 func_0028acc8(void*);
 s32 Tz__Jiminy__isExistSeqTbl(void);
 void func_00287f90(s32);
@@ -51,7 +51,7 @@ void Tz__JmPuzzle__CtrlTutorial(void) {
     struct Fl* f = func_002a9d68();
     if (st == 2) {
         s32 n = func_00287c10();
-        if (func_00276368() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
+        if (Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (r != -1) {
                 func_00287f90(0);
                 func_002aecf0(n != 29);

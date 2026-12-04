@@ -34,7 +34,7 @@ s32 func_0023aa38(s32);
 void func_00138c68(u8*, s32, s32);
 void YI__IMAGE__Init(u8*, s32);
 void YI__IMAGE__InitLoadImage(u8*);
-u8* func_0028c2c8(s32, s32, s32, s32, s32);
+u8* menuitem_alloc_from_pool(s32, s32, s32, s32, s32);
 void func_001396b0(u8*);
 void func_0031ac78(u8*, s32);
 void func_0031a260(u8*, s32);
@@ -184,7 +184,7 @@ void dk__WM_LANDING__createSelect(P44b8* p)
                 YI__IMAGE__Init(o, p->ents[sel].has);
                 YI__IMAGE__InitLoadImage(o);
                 o[400] = 1;
-                u8* v = func_0028c2c8(h, (s32)o, 11, -1, 0);
+                u8* v = menuitem_alloc_from_pool(h, (s32)o, 11, -1, 0);
                 *(u8**)(v + 400) = box;
                 *(s32*)(v + 392) = 11;
                 func_001396b0(v);
@@ -242,7 +242,7 @@ done:
     s32 i;
     for (i = 0; i < p->shown; i++) {
         s32 kind = 52;
-        u8* v = func_0028c2c8(res, p->f13644, kind, -1, 0);
+        u8* v = menuitem_alloc_from_pool(res, p->f13644, kind, -1, 0);
         p->slots[i] = v;
         *(s32*)(v + 392) = kind;
         *(u8**)(v + 396) = pg;

@@ -32,9 +32,9 @@ u32 func_00283a58(void) asm("func_00283a58");
 void sprintf(char*, const char*, ...) asm("sprintf");
 /*TARGET 00283eb8*/
 // Formats entry a1 of the D_003742c8 table into a0.
-void func_00283eb8(char* a0, s32 a1) asm("func_00283eb8");
+void cmtutorial_make_gra_name(char* a0, s32 a1) asm("cmtutorial_make_gra_name");
 // Formats entry a1 of the D_003742c8 table into a0.
-void func_00283eb8(char* a0, s32 a1) {
+void cmtutorial_make_gra_name(char* a0, s32 a1) {
     // The callee takes no arguments: a1 is then free after the index shift, so its copy stays in a1
     // and the entry address lands in t7 by itself.
     E1* e = &D_003742c8[a1];

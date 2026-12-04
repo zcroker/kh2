@@ -54,7 +54,7 @@ U2CA0E0_CHECK(WMGlanding, field_284, 0x284);
 U2CA0E0_CHECK(WMGlanding, field_288, 0x288);
 typedef char check_WMGlanding_size[(sizeof(WMGlanding) == 0x28c) ? 1 : -1];
 
-// Menu item returned by func_0028c2c8 in createSelectDeparture (only the fields used here).
+// Menu item returned by menuitem_alloc_from_pool in createSelectDeparture (only the fields used here).
 struct GLandingItem {
     u8 pad_0x0[0x18];
     u8 field_18[0x188 - 0x18];  // 0x018 (passed to func_0023aa98 / obj_ctor_copy)

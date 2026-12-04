@@ -26,7 +26,7 @@ u8* jm_seqtbl(void) asm("_ZN2Tz6Jiminy9GetSeqTblEv");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 void Tz__Jiminy__CreateCover(void) asm("Tz__Jiminy__CreateCover");
-void func_00288e88(s32) asm("func_00288e88");
+void select_clear_items(s32) asm("select_clear_items");
 void pz_cfo(void*, s32, s32, s32, s32, s32, s32, s32) asm("_ZN2Tz5Pause16CreateFadeObjectEz");
 void obj_xyoff(void*) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void mc_as(void*, void*) asm("_ZN2Tz10MenuCursor12AttachSpriteEz");
@@ -59,7 +59,7 @@ void set_off(Obj*, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii");
 void spr_num(Fade*, s32) asm("_ZN2dk6Sprite6setNumEi");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
-void func_002982f0(void) asm("func_002982f0");
+void jmalbum_build_id_list(void) asm("jmalbum_build_id_list");
 void select_id_by_state_c(void) asm("select_id_by_state_c");
 void Tz__JmAlbum__UpdateNewMark(void) asm("Tz__JmAlbum__UpdateNewMark");
 void memset(void*, s32, s32) asm("memset");
@@ -84,7 +84,7 @@ void Tz__JmAlbum__Setup(void) {
     D_0035f5a1 = -1;
     D_0035f5a3 = 0;
     D_0035f5a2 = 0;
-    func_00288e88(D_0035f200);
+    select_clear_items(D_0035f200);
     if (!Tz__SelHist__isExist(0)) Tz__SelHist__Create(0, -1, 0);
     s32 pg;
     s16 h[2][4];
@@ -113,7 +113,7 @@ void Tz__JmAlbum__Setup(void) {
         pz_cfo(c, n + 1, D_0035f14c, D_0035f148, D_0035f210, 2, -1, 0);
         mc_as(c, it);
     }
-    func_002982f0();
+    jmalbum_build_id_list();
     memset(seq->names, 0, sizeof(seq->names));
     s32 cnt = D_0035f598->count;
     if (cnt == 0) {
@@ -160,8 +160,8 @@ s8* func_00276568() asm("func_00276568");
 s32 func_00294348(Ent12*) asm("func_00294348");
 s32 func_00276c18() asm("func_00276c18");
 /*TARGET 002982f0*/
-void func_002982f0() asm("func_002982f0");
-void func_002982f0() {
+void jmalbum_build_id_list() asm("jmalbum_build_id_list");
+void jmalbum_build_id_list() {
     s32 i;
     s32 n = 0;
     memset(D_0035f598, 0, 0x14);
@@ -201,7 +201,7 @@ extern u8 D_0035f5a0 asm("D_0035f5a0");
 s32 func_00289380(s32) asm("func_00289380");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
-s32 func_00276368(void) asm("func_00276368");
+s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32) asm("func_00287f90");
@@ -242,7 +242,7 @@ void Tz__JmAlbum__Control(void)
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
+        if (Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (r != -1) {
                 func_00287f90(0);
                 Tz__JmAlbum__LeaveAll(func_00287c10());
@@ -305,7 +305,7 @@ namespace n002986e0 {
 struct Cnt { s32 n; s16 id[1]; };
 u8* func_00276348(void) asm("func_00276348");
 u8* func_002766d0(void) asm("func_002766d0");
-void func_00288e88(s32) asm("func_00288e88");
+void select_clear_items(s32) asm("select_clear_items");
 void func_00276690(s32) asm("func_00276690");
 void func_00298fe8(s32) asm("func_00298fe8");
 void Tz__Jiminy__CreateCover(void) asm("Tz__Jiminy__CreateCover");
@@ -339,7 +339,7 @@ void Tz__JmAlbum__PhotoSetup(void) {
     register u8* a asm("$23"); u8* b;
     a = func_00276348();
     b = func_002766d0();
-    func_00288e88(D_0035f200);
+    select_clear_items(D_0035f200);
     func_00276690(1);
     func_00298fe8(D_0035f5a0);
     for (i = 0; i < 2; i++) {
@@ -394,7 +394,7 @@ extern s32 D_0035f200_298 asm("D_0035f200");
 s32 func_00289380_x10684(s32) asm("func_00289380");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00287bc0() asm("func_00287bc0");
-s32 func_00276368() asm("func_00276368");
+s32 Tz__Jiminy__isExistParent() asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8_x10688(s32) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl() asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32) asm("func_00287f90");
@@ -433,7 +433,7 @@ void Tz__JmAlbum__PhotoControl() {
     s32 a = func_00287cd0();
     func_00287bc0();
     if (a == 2) {
-        if (func_00276368() || func_0028acc8_x10688(D_0035f200_298) || Tz__Jiminy__isExistSeqTbl()) {
+        if (Tz__Jiminy__isExistParent() || func_0028acc8_x10688(D_0035f200_298) || Tz__Jiminy__isExistSeqTbl()) {
             if (r != -1) {
                 func_00287f90(0);
                 Tz__JmAlbum__LeaveAll(func_00287c10());
@@ -936,7 +936,7 @@ void Tz__JmCollection__FadeOutAll(void* self) {}
 namespace n002995a8 {
 u32 func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 u32 func_00287bc0(...) asm("func_00287bc0");
-u32 func_0029a310(...) asm("func_0029a310");
+u32 jmcollection_file_free(...) asm("jmcollection_file_free");
 /*TARGET 002995a8*/
 u32 Tz__JmCollection__LeaveAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26Tz__JmCollection__LeaveAlljjjjjjjj");
 u32 Tz__JmCollection__LeaveAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -944,7 +944,7 @@ u32 Tz__JmCollection__LeaveAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u
     r2 = ((u32(*)())func_00287bc0)();
     r15 = (u32)((s32)0u + (13));
     if (r2 == r15) {
-        r2 = ((u32(*)())func_0029a310)();
+        r2 = ((u32(*)())jmcollection_file_free)();
         r2 = ((u32(*)())func_00274ac8)();
         SR_0035f5a9 = (u8)0u;
     }
@@ -964,7 +964,7 @@ extern s32 D_0035f210 asm("D_0035f210");
 void* func_00276348(void) asm("func_00276348");
 Obj* func_002766d0(void) asm("func_002766d0");
 void func_00276588(s32) asm("func_00276588");
-void func_00288e88(void*) asm("func_00288e88");
+void select_clear_items(void*) asm("select_clear_items");
 void Tz__JmAnsem__GetHaveReport(void) asm("Tz__JmAnsem__GetHaveReport");
 void func_0029a2a0(void) asm("func_0029a2a0");
 void func_00275a80(void) asm("func_00275a80");
@@ -1001,7 +1001,7 @@ void Tz__JmCollection__Setup(void) {
     void* c = func_00276348();
     Obj* o = func_002766d0();
     func_00276588(2);
-    func_00288e88(D_0035f200);
+    select_clear_items(D_0035f200);
     Tz__JmAnsem__GetHaveReport();
     func_0029a2a0();
     func_00275a80();

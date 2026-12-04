@@ -40,7 +40,7 @@ extern s32 D_0035f200_29f asm("D_0035f200");
 s32 func_00289380_x9795(s32) asm("func_00289380");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00287bc0() asm("func_00287bc0");
-s32 func_00276368() asm("func_00276368");
+s32 Tz__Jiminy__isExistParent() asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8_x9799(s32) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl() asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32) asm("func_00287f90");
@@ -79,7 +79,7 @@ void Tz__JmAnsem__CtrlInfo() {
     s32 a = func_00287cd0();
     func_00287bc0();
     if (a == 2) {
-        if (func_00276368() || func_0028acc8_x9799(D_0035f200_29f) || Tz__Jiminy__isExistSeqTbl()) {
+        if (Tz__Jiminy__isExistParent() || func_0028acc8_x9799(D_0035f200_29f) || Tz__Jiminy__isExistSeqTbl()) {
             if (r != -1) {
                 func_00287f90(0);
                 Tz__JmAnsem__LeaveAll();
@@ -627,7 +627,7 @@ void Tz__JmDiagram__LeaveAll(u32 a0) {
     u32 v0 = func_00287bc0();
 
     if (v0 == 6 || v0 == 12 || v0 == 40) {
-        func_002a1c68();
+        jmdiagram_file_free();
         func_00274ac8();
         if (s0 != 16) {
             func_0028f7e8(0);

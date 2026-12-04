@@ -141,11 +141,11 @@ void Tz__JmReport__SetupSelMess(void)
 namespace n002960d0 {
 u8* GetSeqTbl_w1772(void) asm("_ZN2Tz6Jiminy9GetSeqTblEv");
 s8* GetMenuInfo_w1772(void) asm("_ZN2Tz6Jiminy11GetMenuInfoEv");
-void func_00294288(s32, s32*, s32*) asm("func_00294288");
+void jminfo_get_story_msg_ids(s32, s32*, s32*) asm("jminfo_get_story_msg_ids");
 s32 tail4_w1772(s32) asm("_Z16u_tail4_00192048jjjj");
 /*TARGET 002960d0*/
-void func_002960d0(void) asm("func_002960d0");
-void func_002960d0(void) {
+void jmreport_set_story_mess(void) asm("jmreport_set_story_mess");
+void jmreport_set_story_mess(void) {
     u8* s = GetSeqTbl_w1772();
     s8* q = GetMenuInfo_w1772();
     u8* a = s + 1632;
@@ -153,7 +153,7 @@ void func_002960d0(void) {
     u8* c = s + 2504;
     u8* d = s + 2940;
     s32 x, y;
-    func_00294288(*q, &x, &y);
+    jminfo_get_story_msg_ids(*q, &x, &y);
     *(s32*)(a + 408) = tail4_w1772(x);
     *(s32*)(b + 408) = tail4_w1772(12883);
     *(s32*)(c + 408) = tail4_w1772(y);
@@ -169,7 +169,7 @@ extern u16 D_00374758[] asm("D_00374758");
 s32 func_00289380(s32) asm("func_00289380");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00287bc0() asm("func_00287bc0");
-s32 func_00276368() asm("func_00276368");
+s32 Tz__Jiminy__isExistParent() asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl() asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32) asm("func_00287f90");
@@ -205,7 +205,7 @@ void func_00287c00(s32) asm("func_00287c00");
 void func_00287cc0(s32) asm("func_00287cc0");
 s32 func_00296da8(s32) asm("func_00296da8");
 void func_0028fb28(s32, u16) asm("func_0028fb28");
-void func_00275dd0() asm("func_00275dd0");
+void Tz__Jiminy__FadeOutMainFrameLR() asm("Tz__Jiminy__FadeOutMainFrameLR");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
 /*TARGET 00296168*/
 // 0x00265018: definition moved into src/anon/unit_00264be0.cpp
@@ -218,7 +218,7 @@ void Tz__JmReport__Control(void) {
     s32 st = func_00287cd0();
     s32 m = func_00287bc0();
     if (st == 2) {
-        if (func_00276368() != 0 || func_0028acc8(D_0035f200) != 0 || Tz__Jiminy__isExistSeqTbl() != 0) {
+        if (Tz__Jiminy__isExistParent() != 0 || func_0028acc8(D_0035f200) != 0 || Tz__Jiminy__isExistSeqTbl() != 0) {
             if (r != -1) {
                 func_00287f90(0);
                 func_00295868();
@@ -314,7 +314,7 @@ void Tz__JmReport__Control(void) {
             default: k = 12; break;
             }
             func_00287c00(k);
-            func_00275dd0();
+            Tz__Jiminy__FadeOutMainFrameLR();
             Tz__Jiminy__FadeOutHelp();
             func_00287cc0(2);
             func_002765e8(m, r, 0);
@@ -348,13 +348,13 @@ void func_00276690(s32) asm("func_00276690");
 u8* func_002766d0() asm("func_002766d0");
 void func_00287cc0(s32) asm("func_00287cc0");
 void Tz__Select__SetItem(s32, s32, s32, s32, s32, s32, s16*, s16*) asm("Tz__Select__SetItem");
-void func_00288e88(s32) asm("func_00288e88");
+void select_clear_items(s32) asm("select_clear_items");
 u8* func_002891b8(s32, s32) asm("func_002891b8");
 void func_0028af28(s32, s32) asm("func_0028af28");
 void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 void func_0028d980(u8*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
-void func_002960d0() asm("func_002960d0");
+void jmreport_set_story_mess() asm("jmreport_set_story_mess");
 void Tz__JmReport__FileAlloc() asm("Tz__JmReport__FileAlloc");
 void Tz__JmReport__CreateGra(s32) asm("Tz__JmReport__CreateGra");
 struct Sub { u8 pad[0xb8]; u32 fl; };
@@ -368,7 +368,7 @@ void Tz__JmReport__SetupRoxas(void)
     register u32 one asm("$16");
     cam = func_00276348();
     w = func_002766d0();
-    func_00288e88(D_0035f200);
+    select_clear_items(D_0035f200);
     Tz__JmReport__FileAlloc();
     for (s32 i = 0; i < 4; i++) tab[i] = 3;
     base = D_0035f3d4;
@@ -414,7 +414,7 @@ void Tz__JmReport__SetupRoxas(void)
     func_00139620(func_002891b8(D_0035f200, 0));
     func_0028dcc0(func_002891b8(D_0035f200, 0), w);
     Tz__JmReport__CreateGra(0);
-    func_002960d0();
+    jmreport_set_story_mess();
     func_00276690(1);
     func_0028af28(D_0035f200, 16);
     func_00287cc0(0);
@@ -780,7 +780,7 @@ struct W436 { u8 pad[420]; u32 f420; u8 pad2[12]; void (*f436)(void); };
 void* func_00276348(void) asm("func_00276348");
 u8* func_002766d0(void) asm("func_002766d0");
 void func_00276690(s32) asm("func_00276690");
-void func_00288e88(s32) asm("func_00288e88");
+void select_clear_items(s32) asm("select_clear_items");
 void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 void Tz__Jiminy__CreateCover(void) asm("Tz__Jiminy__CreateCover");
 void func_0028d8c0_m7050(u8*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
@@ -820,7 +820,7 @@ void Tz__JmStory__Setup(void)
     void* o = func_00276348();
     u8* w = func_002766d0();
     func_00276690(1);
-    func_00288e88(D_0035f200);
+    select_clear_items(D_0035f200);
     Tz__SelHist__Create(0, -1, 0);
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) c[i][j] = 2;
@@ -939,7 +939,7 @@ extern s32 D_0035f200 asm("D_0035f200");
 s32 func_00289380(s32) asm("func_00289380");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
-s32 func_00276368(void) asm("func_00276368");
+s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32) asm("func_00287f90");
@@ -979,7 +979,7 @@ void Tz__JmStory__Control(void) {
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
+        if (Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (a != -1) {
                 func_00287f90(0);
                 func_00297010();

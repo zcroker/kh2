@@ -48,10 +48,10 @@ s32 func_002892f8(u32) asm("func_002892f8");
 void func_00257050(s32, s32, s32) asm("func_00257050");
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 s32 func_0028afa8(u32) asm("func_0028afa8");
-void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
+void cmability_split_type_index(s32, s32*, s32*) asm("cmability_split_type_index");
 s32 Tz__CmNewFlg__isAbilityNewMember(s32, s32) asm("Tz__CmNewFlg__isAbilityNewMember");
 s32 Tz__CmNewFlg__isAbilityHistMember(s32, s32) asm("Tz__CmNewFlg__isAbilityHistMember");
-s32 func_0027ae78(s32) asm("func_0027ae78");
+s32 cmability_nth_type_bit(s32) asm("cmability_nth_type_bit");
 s32 Tz__CmNewFlg__isAbilityNewForm(s32, s32) asm("Tz__CmNewFlg__isAbilityNewForm");
 s32 Tz__CmNewFlg__isAbilityHistForm(s32, s32) asm("Tz__CmNewFlg__isAbilityHistForm");
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32) asm("func_0028d8c0");
@@ -137,15 +137,15 @@ void Tz__CmAbility__SetupTop(s32 arg)
     if (cnt > 0) {
         u8* q = base + 0x87d0;
         do {
-            func_0027aed8(i, &flag, &id);
+            cmability_split_type_index(i, &flag, &id);
             s32 c = D_0035ef6c;
             s32 r;
             if (!flag) {
                 if (!Tz__CmNewFlg__isAbilityNewMember(id, -1)) goto skip;
                 r = Tz__CmNewFlg__isAbilityHistMember(id, -1);
             } else {
-                if (!Tz__CmNewFlg__isAbilityNewForm(func_0027ae78(id), -1)) goto skip;
-                r = Tz__CmNewFlg__isAbilityHistForm(func_0027ae78(id), -1);
+                if (!Tz__CmNewFlg__isAbilityNewForm(cmability_nth_type_bit(id), -1)) goto skip;
+                r = Tz__CmNewFlg__isAbilityHistForm(cmability_nth_type_bit(id), -1);
             }
             c = r ? D_00373e00 : D_00373dfc;
         skip:

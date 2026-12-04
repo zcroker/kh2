@@ -28,7 +28,7 @@ struct Ent282b00 { u16 id; u8 a; u8 b; u16 c; };
 struct Row282b00 { char name[8]; u8 flag; u8 pad[7]; char buf[64]; };
 struct Obj282b00 { s32 n; Ent282b00 e[256]; Row282b00 rows[32]; u8 pad[12]; s32 cnt[5]; };
 extern s16 D_00374240[] asm("D_00374240");
-void func_00259570(s32, char*, s32, s32) asm("func_00259570");
+void cmcomm_item_font_icon(s32, char*, s32, s32) asm("cmcomm_item_font_icon");
 s32 func_002595e0(void) asm("func_002595e0");
 void func_002595e8(char*, u32) asm("func_002595e8");
 u32 func_00192048(u32) asm("func_00192048");
@@ -46,7 +46,7 @@ void Tz__ItemInfo__MakeEquipMsg(Obj282b00* obj)
         for (s32 j = 0; j < n; j++) {
             s32 i = base + j;
             if (obj->e[i].id == 0) {
-                func_00259570(D_00374240[k], obj->rows[i].buf, 0, 1);
+                cmcomm_item_font_icon(D_00374240[k], obj->rows[i].buf, 0, 1);
                 char* p = obj->rows[i].buf + func_002595e0();
                 func_002595e8(p, func_00192048(0x8448));
             } else {

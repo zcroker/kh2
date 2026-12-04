@@ -613,7 +613,7 @@ namespace n00249098 {
 // ---- 00249098 / 002b6418
 s32 func_002892f8(u32) asm("func_002892f8");
 s32 func_0028acc8(u32) asm("func_0028acc8");
-void func_00288e88(u32) asm("func_00288e88");
+void select_clear_items(u32) asm("select_clear_items");
 extern u32 D_0035ed4c asm("D_0035ed4c");
 extern u32 D_0035ed50 asm("D_0035ed50");
 /*TARGET 00249098*/
@@ -621,11 +621,11 @@ void mumi_clear_select_items(void) asm("mumi_clear_select_items");
 void mumi_clear_select_items(void) {
     if (D_0035ed4c) {
         s32 s = func_002892f8(D_0035ed4c);
-        if (!func_0028acc8(D_0035ed4c) && s) func_00288e88(D_0035ed4c);
+        if (!func_0028acc8(D_0035ed4c) && s) select_clear_items(D_0035ed4c);
     }
     if (D_0035ed50) {
         s32 s = func_002892f8(D_0035ed50);
-        if (!func_0028acc8(D_0035ed50) && s) func_00288e88(D_0035ed50);
+        if (!func_0028acc8(D_0035ed50) && s) select_clear_items(D_0035ed50);
     }
 }
 }  // namespace n00249098

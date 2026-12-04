@@ -139,8 +139,8 @@ union C28c2c8 { s32 i; u32 u; };
 extern C28c2c8 D_0035f3cc asm("D_0035f3cc");
 void Tz__MenuItem__start_2(W28c2c8*, u32, u32, u8*, u32, u32) asm("Tz__MenuItem__start_2");
 /*TARGET 0028c2c8*/
-W28c2c8* func_0028c2c8(u32 h, u8* z, u32 id, u32 c, u32 d) asm("func_0028c2c8");
-W28c2c8* func_0028c2c8(u32 h, u8* z, u32 id, u32 c, u32 d)
+W28c2c8* menuitem_alloc_from_pool(u32 h, u8* z, u32 id, u32 c, u32 d) asm("menuitem_alloc_from_pool");
+W28c2c8* menuitem_alloc_from_pool(u32 h, u8* z, u32 id, u32 c, u32 d)
 {
     P28c2c8* p = D_0035f3c4;
     p->n--;
@@ -332,8 +332,8 @@ void func_0028c678(MI* o) {
 // 0028c7c0 (was src/anon/auto80_199_queue.cpp)
 namespace n0028c7c0 {
 /*TARGET 0028c7c0*/
-void func_0028c7c0(s32 a0, s32 a1) asm("_Z13func_0028c7c0ii");
-void func_0028c7c0(s32 a0, s32 a1) {
+void lead_data_static_init_destruct(s32 a0, s32 a1) asm("_Z30lead_data_static_init_destructii");
+void lead_data_static_init_destruct(s32 a0, s32 a1) {
     s32 s0 = a1;
     s32 s1 = a0;
 
@@ -353,20 +353,20 @@ void func_0028c7c0(s32 a0, s32 a1) {
 
 // 0028c838 (was src/anon/tiny_wrappers_more.cpp)
 namespace n0028c838 {
-u32 func_0028c7c0(u32, u32, u32, u32) asm("_Z13func_0028c7c0jjjj");
+u32 lead_data_static_init_destruct(u32, u32, u32, u32) asm("_Z30lead_data_static_init_destructjjjj");
 /*TARGET 0028c838*/
 u32 Tz__MenuItem__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Tz__MenuItem__static_initjjjj");
 u32 Tz__MenuItem__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0028c7c0(0x00000001u, 0x0000ffffu, a2, a3);
+    return lead_data_static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n0028c838
 
 // 0028c858 (was gap, written for the unit)
 namespace n0028c858 {
-u32 func_0028c7c0(u32, u32, u32, u32) asm("_Z13func_0028c7c0jjjj");
+u32 lead_data_static_init_destruct(u32, u32, u32, u32) asm("_Z30lead_data_static_init_destructjjjj");
 u32 func_0028c858(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0028c858");
 u32 func_0028c858(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0028c7c0(0, 0xffff, a2, a3);
+    return lead_data_static_init_destruct(0, 0xffff, a2, a3);
 }
 }  // namespace n0028c858
 

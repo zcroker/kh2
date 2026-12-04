@@ -534,10 +534,10 @@ s32 func_0023aa38(void*) asm("func_0023aa38");
 void func_0028dcc0(void*, void*) asm("func_0028dcc0");
 void func_00138c10(void*, s32) asm("func_00138c10");
 void YS__MESSAGE__Sprintf(u8*, u8*, s32) asm("YS__MESSAGE__Sprintf");
-s32 func_002920c0(u8*, s32*, s32, s32, s32) asm("func_002920c0");
-s32 func_00292148(u8*, s32*, s32, s32, s32) asm("func_00292148");
-s32 func_002921d0(u8*, s32*, s32, s32, s32) asm("func_002921d0");
-s32 func_00292258(u8*, s32*, s32, s32, s32) asm("func_00292258");
+s32 itemstat_calc_ap_change(u8*, s32*, s32, s32, s32) asm("itemstat_calc_ap_change");
+s32 itemstat_calc_strength_change(u8*, s32*, s32, s32, s32) asm("itemstat_calc_strength_change");
+s32 itemstat_calc_magic_change(u8*, s32*, s32, s32, s32) asm("itemstat_calc_magic_change");
+s32 itemstat_calc_defense_change(u8*, s32*, s32, s32, s32) asm("itemstat_calc_defense_change");
 s32 Tz__ItemStat__CalcElem(u8*, s32*, s32, s32, s32, s32) asm("Tz__ItemStat__CalcElem");
 void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p5, s32 mask) asm("Tz__ItemStat__UpdateNextStat");
 void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p5, s32 mask) {
@@ -559,10 +559,10 @@ void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p
         s32 sel = -1;
         s32 res = 1;
         switch (i) {
-        case 0: res = func_002920c0(w, &sel, p2, p3, h); d->on = 1; break;
-        case 1: res = func_00292148(w, &sel, p2, p3, h); d->on = 1; break;
-        case 2: res = func_002921d0(w, &sel, p2, p3, h); d->on = 1; break;
-        case 3: res = func_00292258(w, &sel, p2, p3, h); d->on = 1; break;
+        case 0: res = itemstat_calc_ap_change(w, &sel, p2, p3, h); d->on = 1; break;
+        case 1: res = itemstat_calc_strength_change(w, &sel, p2, p3, h); d->on = 1; break;
+        case 2: res = itemstat_calc_magic_change(w, &sel, p2, p3, h); d->on = 1; break;
+        case 3: res = itemstat_calc_defense_change(w, &sel, p2, p3, h); d->on = 1; break;
         case 4: res = Tz__ItemStat__CalcElem(w, &sel, p2, p3, 1, h); d->on = 1; break;
         case 5: res = Tz__ItemStat__CalcElem(w, &sel, p2, p3, 2, h); d->on = 1; break;
         case 6: res = Tz__ItemStat__CalcElem(w, &sel, p2, p3, 3, h); d->on = 1; break;
@@ -585,8 +585,8 @@ void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p
 namespace n002920c0 {
 u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 void func_00292520(s32, u32, u32) asm("func_00292520");
-void func_002920c0(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("func_002920c0");
-void func_002920c0(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
+void itemstat_calc_ap_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("itemstat_calc_ap_change");
+void itemstat_calc_ap_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
     u8* x = find_or_default_offset(a0, a2);
     u8* y = find_or_default_offset(a0, a3);
     s32 v = *(u16*)(t0 + 0x18e);
@@ -599,8 +599,8 @@ void func_002920c0(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
 namespace n00292148 {
 u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 void func_00292520(s32, u32, u32) asm("func_00292520");
-void func_00292148(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("func_00292148");
-void func_00292148(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
+void itemstat_calc_strength_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("itemstat_calc_strength_change");
+void itemstat_calc_strength_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
     u8* x = find_or_default_offset(a0, a2);
     u8* y = find_or_default_offset(a0, a3);
     s32 v = *(u16*)(t0 + 0x188);
@@ -613,8 +613,8 @@ void func_00292148(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
 namespace n002921d0 {
 u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 void func_00292520(s32, u32, u32) asm("func_00292520");
-void func_002921d0(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("func_002921d0");
-void func_002921d0(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
+void itemstat_calc_magic_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("itemstat_calc_magic_change");
+void itemstat_calc_magic_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
     u8* x = find_or_default_offset(a0, a2);
     u8* y = find_or_default_offset(a0, a3);
     s32 v = *(u16*)(t0 + 0x18a);
@@ -629,8 +629,8 @@ typedef struct E6 { u8 pad[6]; u8 b; } E6;
 typedef struct S18c { u8 pad[0x18c]; u16 h; } S18c;
 E6* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 s32 func_00292520(s32, u32, u32) asm("func_00292520");
-void func_00292258(s32 a0, s32* out, s32 a2, s32 a3, S18c* s) asm("func_00292258");
-void func_00292258(s32 a0, s32* out, s32 a2, s32 a3, S18c* s) {
+void itemstat_calc_defense_change(s32 a0, s32* out, s32 a2, s32 a3, S18c* s) asm("itemstat_calc_defense_change");
+void itemstat_calc_defense_change(s32 a0, s32* out, s32 a2, s32 a3, S18c* s) {
     E6* p = find_or_default_offset(a0, a2);
     E6* q = find_or_default_offset(a0, a3);
     *out = s->h - p->b + q->b;

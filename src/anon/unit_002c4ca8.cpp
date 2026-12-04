@@ -28,7 +28,7 @@ extern u16 D_003755d8[] asm("D_003755d8");
 extern u16 D_00375598[] asm("D_00375598");
 void* Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
 void func_002889f0(void*, s32, s32) asm("func_002889f0");
-u8* func_0028c2c8(s32, s32, s32, s32, s32) asm("func_0028c2c8");
+u8* menuitem_alloc_from_pool(s32, s32, s32, s32, s32) asm("menuitem_alloc_from_pool");
 s32 func_0023aa98(void*) asm("func_0023aa98");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
 void obj_ctor_copy(void*, void*) asm("obj_ctor_copy");
@@ -54,7 +54,7 @@ void dk__WM_LANDING__createSelectDeparture(u8* p) {
     for (s32 i = 0; i < 2; i++) {
         s32 id = 18564;
         if (i == 0) id = D_00375608[*(s32*)(p + 8236)];
-        u8* o = func_0028c2c8(*(s32*)(p + 13640), *(s32*)(p + 13644), 58, id, 0);
+        u8* o = menuitem_alloc_from_pool(*(s32*)(p + 13640), *(s32*)(p + 13644), 58, id, 0);
         *(s32*)(o + 392) = 59;
         func_00138c68(o, 0, func_0023aa98(o + 24) * i);
         *(s32*)(o + 432) = 2;
