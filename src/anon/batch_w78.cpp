@@ -230,7 +230,7 @@ void func_001d6f28(s32 n);  // 0x001d6f28: definition moved into src/anon/unit_0
 void printf(const char*, ...);  // device_vprintf_va
 u8* ppp_counted_list_items(void*);  // ptr_add4
 s32* ppp_counted_list_skip(u8*, s32);
-void func_001e5220(u32, s32);
+void ppp_tex_load_image(u32, s32);
 extern char D_0036e978[];
 extern char D_0036ed60[];
 extern char D_0036e998[];
@@ -276,7 +276,7 @@ extern u8 D_01d9e730[];
 extern u8 D_01d9e8c0[];
 void pppRyjDrawDrawMatrixWorldFront(u8* o, u32 a1, u8* a2);  // 0x00200700: definition moved into src/anon/unit_00200578.cpp
 
-void func_00228240(void);
+void event_free_heap_buffers(void);
 u32 sa__EVENT__getEventPriority(void);  // limit_15000_or_25000
 u8* func_00102c80(void);
 u8* func_00102788(u32, u32, u32, void*);

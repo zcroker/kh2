@@ -17,8 +17,8 @@ extern Gs_fc7* D_01d9e6e4;
 extern Q16_fc7 D_0035da40;
 extern Q16_fc7 D_0035da50;
 extern s8 D_0035da60[];
-void* func_0020eaf8(s32);
-void func_0020ebd8(s32);
+void* spr_alloc(s32);
+void spr_free(s32);
 void sceVu0SubVector(void*, void*, void*);
 void sceVu0DivVector(void*, void*, f32);
 void sceVu0AddVector(void*, void*, void*);
@@ -42,7 +42,7 @@ void pppKeTkFadeDraw(u8* o, Req_fc7* r, Ctx_fc7* c)
     }
     if (r->tex == 0xffff) return;
     {
-        Clut_fc7* b = (Clut_fc7*)func_0020eaf8(0x420);
+        Clut_fc7* b = (Clut_fc7*)spr_alloc(0x420);
         u32 c0, c1;
         u64 bits;
         s32 n, i;
@@ -106,6 +106,6 @@ void pppKeTkFadeDraw(u8* o, Req_fc7* r, Ctx_fc7* c)
         func_003058a0(0);
         sceGsExecLoadImage(pk, b);
         sceGsSyncPath(0, 0);
-        func_0020ebd8(0x420);
+        spr_free(0x420);
     }
 }

@@ -96,7 +96,7 @@ void func_00153ea0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
 
 // ==== from src/anon/batch_w63.cpp
 namespace src1 {
-void* func_0023ee30(u32) asm("func_0023ee30");
+void* menu_alloc_caller(u32) asm("menu_alloc_caller");
 void func_0031a838(void*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(void*) asm("YI__LAYOUT__LAYOUT");
@@ -113,7 +113,7 @@ void* cam_sxfs(u32, u32) asm("_ZN2dk6Camera20singleCrossFadeStartEf");
 namespace src1 {
 void* cam_sxfs(u32, u32) asm("_ZN2dk6Camera20singleCrossFadeStartEf");
 void* cam_sxfs(u32 a0, u32 a1) {
-    u8* p = (u8*)func_0023ee30(164);
+    u8* p = (u8*)menu_alloc_caller(164);
     *(void**)p = D_00347f98;
     func_0031a838(p + 12);
     *(void**)p = D_0035eb98;

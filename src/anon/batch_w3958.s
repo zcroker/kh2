@@ -212,7 +212,7 @@ drawShipoly:
 	sd	$14,8($15)
 	jal	dma_wait_and_send
 	sd	$0,0($15)
-	jal	func_001e7440
+	jal	gif_dma_wait
 	nop
 	lbu	$14,19($22)
 	por	$11,$0,$0
@@ -269,7 +269,7 @@ drawShipoly:
 	bnez	$13,.L001f1ed4
 	sq	$15,0($29)
 .L001f1d3c:
-	jal	func_001e7440
+	jal	gif_dma_wait
 	nop
 	lui	$15,%hi(D_01d9ea9c)
 	lw	$14,%lo(D_01d9ea9c)($15)
@@ -660,7 +660,7 @@ drawShipoly:
 	bnez	$10,.L001f2334
 	sq	$14,0($13)
 .L001f22f4:
-	jal	func_001e7440
+	jal	gif_dma_wait
 	nop
 	lw	$13,164($29)
 	beqz	$13,.L001f2314

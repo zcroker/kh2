@@ -205,7 +205,7 @@ extern u32 D_0035ebe8;
 extern s32 D_0035ebec;
 extern S23f* D_0035ebf0;
 void memcpy(u32, u32, u32);
-void func_0023fcd0(u32 x);  // 0x0023fcd0: definition moved into src/anon/unit_0023f5b8.cpp
+void save_stack_pop(u32 x);  // 0x0023fcd0: definition moved into src/anon/unit_0023f5b8.cpp
 
 // --- 00240a08
 struct S240 { u32 a; u32 b; u32 c; };

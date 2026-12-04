@@ -231,7 +231,7 @@ drawDistShipoly:
 	sd	$0,0($14)
 	jal	dma_wait_and_send
 	sw	$0,288($29)
-	jal	func_001e7440
+	jal	gif_dma_wait
 	nop
 	lw	$14,256($29)
 	por	$13,$0,$0
@@ -585,7 +585,7 @@ drawDistShipoly:
 	bnez	$12,.L001f2ed8
 	sq	$15,0($13)
 .L001f2e54:
-	jal	func_001e7440
+	jal	gif_dma_wait
 	sq	$10,304($29)
 	lw	$11,296($29)
 	beqz	$11,.L001f2e70
@@ -600,7 +600,7 @@ drawDistShipoly:
 	bnez	$15,.L001f2a5c
 	sw	$12,284($29)
 .L001f2e88:
-	jal	func_001e7440
+	jal	gif_dma_wait
 	nop
 .L001f2e90:
 	ld	$16,320($29)

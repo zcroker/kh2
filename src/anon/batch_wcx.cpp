@@ -1257,12 +1257,12 @@ void func_00152508(u8*, u32, u32, u32, u32);
 void func_00152990(u8* p, u32 a1, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);  // 0x00152990: definition moved into src/anon/unit_0014ecb8.cpp
 extern u8 D_0035eb98[];
 extern u8 D_0034a7c0[];
-u8* func_0023ee30(s32);
+u8* menu_alloc_caller(s32);
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*);  // obj_ctor_36eac8
 void YI__LAYOUT__LAYOUT(u8*);  // obj_ctor_36eae8
 void func_00153cc8(u8*, u32, s32, u32, s32);
 s32 func_0013a9d0(void);
-void func_00236bb8(u8*, f32);
+void yi_image_freeze_clut_gray_all(u8*, f32);
 u8* dk__Layout__create(u32 a, u32 b);  // 0x00153d70: definition moved into src/anon/unit_00153678.cpp
 extern u8 D_0034af40[];
 extern u8 D_0034b0e0[];

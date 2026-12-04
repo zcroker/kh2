@@ -547,8 +547,8 @@ extern u32 D_0035eb88 asm("D_0035eb88");
 extern u32 D_0035eb8c asm("D_0035eb8c");
 extern u8 D_0035eb84 asm("D_0035eb84");
 /*TARGET 0023edb0*/
-void func_0023edb0(u32 x) asm("func_0023edb0");
-void func_0023edb0(u32 x) {
+void menu_set_allocator(u32 x) asm("menu_set_allocator");
+void menu_set_allocator(u32 x) {
     u32 cur = D_0035eb88;
     if (cur != x) {
         if (cur) D_0035eb8c = cur;
@@ -589,8 +589,8 @@ void Tz__Layout__End() {
 namespace n0023ee30 {
 extern u32 D_0035eb88 asm("D_0035eb88");
 /*TARGET 0023ee30*/
-u32 func_0023ee30(u32 a0) asm("_Z13func_0023ee30j");
-u32 func_0023ee30(u32 a0) {
+u32 menu_alloc_caller(u32 a0) asm("_Z17menu_alloc_callerj");
+u32 menu_alloc_caller(u32 a0) {
     u32 a1 = a0;
     u32 a2 = (u32)__builtin_return_address(0);
     a0 = D_0035eb88;
@@ -602,11 +602,11 @@ u32 func_0023ee30(u32 a0) {
 
 // 0023ee68 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023ee68 {
-void func_0023ee68(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0023ee68jjjjjjjj");
+void menu_free_if_set(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z16menu_free_if_setjjjjjjjj");
 /*TARGET 0023ee68*/
-void func_0023ee68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023ee68jjjjjjjj");
+void menu_free_if_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16menu_free_if_setjjjjjjjj");
 extern u32 D_0035eb88_ee68 asm("D_0035eb88");
-void func_0023ee68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void menu_free_if_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     if (a0 != 0) {
         u32 obj = D_0035eb88_ee68;
         void (**vt)() = *(void (***)())obj;

@@ -52,7 +52,7 @@ u8* func_00102c18(s32, u32, void*);
 void YS__TREASURE__IsInfoEmpty(void);
 Obj* func_00227d10(s32);
 s32 YS__OBJ__is_valid(Act*);
-s32 func_00227d58(s32);
+s32 event_idx_find_data(s32);
 u32 func_001050c8(void);
 u8* func_001063c0(s32, u32);
 void func_0023cd68(u8*);
@@ -220,7 +220,7 @@ void sa__EVENT__light_ctrl(void) {
         Obj* o = func_00227d10(e->id);
         if (!o || !o->act.p) continue;
         if (!YS__OBJ__is_valid(o->act.p)) continue;
-        s32 v = func_00227d58(e->id);
+        s32 v = event_idx_find_data(e->id);
         o->act.p->f1704 = v;
         o->act.p->f1904 = d;
     }

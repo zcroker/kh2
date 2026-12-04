@@ -484,7 +484,7 @@ s32 func_001050c8__b13(void) asm("func_001050c8");
 s32 func_00104288__b13(void) asm("func_00104288");
 s32 func_00104600__b13(void) asm("func_00104600");
 s32 TITLE__GetAllocator__b13(void) asm("TITLE__GetAllocator");
-void func_0023fb00__b13(s32) asm("func_0023fb00");
+void save_stack_open__b13(s32) asm("save_stack_open");
 void MENU__ClearMapJump__b13(void) asm("MENU__ClearMapJump");
 void func_00103e78__b13(void) asm("func_00103e78");
 void PROC__start__b13(void*) asm("PROC__start");
@@ -508,7 +508,7 @@ extern u8 D_0032b9e8__b13[] asm("D_0032b9e8");
 #define func_00104288 func_00104288__b13
 #define func_00104600 func_00104600__b13
 #define TITLE__GetAllocator TITLE__GetAllocator__b13
-#define func_0023fb00 func_0023fb00__b13
+#define save_stack_open save_stack_open__b13
 #define MENU__ClearMapJump MENU__ClearMapJump__b13
 #define func_00103e78 func_00103e78__b13
 #define PROC__start PROC__start__b13
@@ -549,7 +549,7 @@ void MENU__pauseExecTask(void* a0)
         else if (D_0032ba24 == 2) r = func_00104288();
         else if (D_0032ba24 == 3) r = func_00104600();
         else r = TITLE__GetAllocator();
-        func_0023fb00(r);
+        save_stack_open(r);
         MENU__ClearMapJump();  // clear_hook_ptr
         func_00103e78();
     }
@@ -568,7 +568,7 @@ void MENU__pauseExecTask(void* a0)
 #undef func_00104288
 #undef func_00104600
 #undef TITLE__GetAllocator
-#undef func_0023fb00
+#undef save_stack_open
 #undef MENU__ClearMapJump
 #undef func_00103e78
 #undef PROC__start
@@ -607,7 +607,7 @@ void MENU__pauseExit(void) {
 u32 func_00105300__b15(void) asm("func_00105300");
 u32 MENU__IsMapJump__b15(void) asm("MENU__IsMapJump");
 void zero_global_byte__b15(void) asm("zero_global_byte");
-void func_0023fb28__b15(void) asm("func_0023fb28");
+void save_stack_close__b15(void) asm("save_stack_close");
 u8 dk__Pause__isDisable__b15(void) asm("dk__Pause__isDisable");
 void func_001ddc48__b15(void) asm("func_001ddc48");
 void func_001e0328__b15(void) asm("func_001e0328");
@@ -622,7 +622,7 @@ extern u32 D_0032ba48__b15 asm("D_0032ba48");
 #define func_00105300 func_00105300__b15
 #define MENU__IsMapJump MENU__IsMapJump__b15
 #define zero_global_byte zero_global_byte__b15
-#define func_0023fb28 func_0023fb28__b15
+#define save_stack_close save_stack_close__b15
 #define dk__Pause__isDisable dk__Pause__isDisable__b15
 #define func_001ddc48 func_001ddc48__b15
 #define func_001e0328 func_001e0328__b15
@@ -650,7 +650,7 @@ void func_00103a40(void) {
         }
     }
 
-    func_0023fb28();
+    save_stack_close();
     D_0032ba1c = dk__Pause__isDisable();  // get_global_347e08
     func_001ddc48();
     func_001e0328();
@@ -675,7 +675,7 @@ void func_00103a40(void) {
 #undef func_00105300
 #undef MENU__IsMapJump
 #undef zero_global_byte
-#undef func_0023fb28
+#undef save_stack_close
 #undef dk__Pause__isDisable
 #undef func_001ddc48
 #undef func_001e0328

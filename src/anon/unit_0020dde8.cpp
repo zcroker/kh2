@@ -13,8 +13,8 @@ typedef unsigned int w3728_u128 __attribute__((mode(TI)));
 
 // 0020dde8 (was src/anon/tiny_jal_tail_wrappers.cpp)
 namespace n0020dde8 {
-u32 func_0020de08() asm("_Z13func_0020de08v");
-u32 func_0020eac0() asm("_Z13func_0020eac0v");
+u32 gif_dma_chan_init() asm("_Z17gif_dma_chan_initv");
+u32 spr_alloc_reset() asm("_Z15spr_alloc_resetv");
 /*TARGET 0020dde8*/
 // 0x001dcd68: definition moved into src/anon/unit_001dbfd8.cpp
 
@@ -23,8 +23,8 @@ u32 func_0020dde8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0020dde8jjjj");
 
 u32 func_0020dde8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = func_0020de08();
-    return func_0020eac0();
+    r2 = gif_dma_chan_init();
+    return spr_alloc_reset();
 }
 }  // namespace n0020dde8
 
@@ -35,10 +35,10 @@ u32 sceDmaGetChan(u32, u32, u32, u32) asm("_Z13sceDmaGetChanjjjj");
 /*TARGET 0020de08*/
 // 0x001d76c8: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_0020de08(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0020de08jjjj");
+u32 gif_dma_chan_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17gif_dma_chan_initjjjj");
 // 0x001d76c8: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_0020de08(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 gif_dma_chan_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     r4 = (u32)((s32)0u + (2));
     r2 = sceDmaGetChan(r4, r5, r6, r7);
@@ -115,8 +115,8 @@ struct W3728_Tag { union { w3728_u128 q; struct { u32 x0; W3728_Tag* x4; W3728_T
 extern W3728_Tag D_01dac450[289] asm("D_01dac450");
 extern u8 D_01da8c40[] asm("D_01da8c40");
 struct W3728_NoTail { ~W3728_NoTail() {} };
-void func_0020e7a8(void*, s32, s32, s32) asm("func_0020e7a8");
-void func_0020e800(void*, s32, s32, s32) asm("func_0020e800");
+void dma_pri_list_add(void*, s32, s32, s32) asm("dma_pri_list_add");
+void dma_pri_list_add_b(void*, s32, s32, s32) asm("dma_pri_list_add_b");
 /*TARGET 0020df70*/
 void u_call0_0020df70() asm("_Z16u_call0_0020df70v");
 void u_call0_0020df70() {
@@ -137,8 +137,8 @@ void u_call0_0020df70() {
     asm("lui %0,%%hi(D_01da8bb0)" : "=r"(a));
     p->w.x0 = 0x70000000;
     asm volatile("addiu %0,%0,%%lo(D_01da8bb0)" : "+r"(a));
-    func_0020e7a8(a, 9, 0, 0);
-    func_0020e800(D_01da8c40, 9, 15, 0);
+    dma_pri_list_add(a, 9, 0, 0);
+    dma_pri_list_add_b(D_01da8c40, 9, 15, 0);
 }
 }  // namespace n0020df70
 
@@ -203,9 +203,9 @@ namespace n0020e138 {
 u32 func_002fea18(void) asm("func_002fea18");
 /*TARGET 0020e138*/
 // Seed the VU0 random generator.
-void func_0020e138(void) asm("func_0020e138");
+void vu0_rand_seed(void) asm("vu0_rand_seed");
 // Seed the VU0 random generator.
-void func_0020e138(void) {
+void vu0_rand_seed(void) {
     register u32 s asm("$15") = func_002fea18();
     asm volatile("qmtc2 %0, $vf31\n\tvrxor R, $vf31x" : : "r"(s));
 }

@@ -523,7 +523,7 @@ struct E84 { s32 state; u8 pad[8]; s32 id; u8 pad2[68]; };
 extern E52* D_0035dcf4 asm("D_0035dcf4");
 extern E84* D_0035dcf0 asm("D_0035dcf0");
 u32 delChk(E52*) asm("func_0022e110");
-void func_002278e0(E84*) asm("func_002278e0");
+void event_read_wk_free(E84*) asm("event_read_wk_free");
 void TASK__kill(u8*) asm("TASK__kill");
 void func_0022dc30(u8* t) asm("func_0022dc30");
 void func_0022dc30(u8* t) {
@@ -534,7 +534,7 @@ void func_0022dc30(u8* t) {
         }
     }
     for (s32 i = 0; i < 128; i++) {
-        if (D_0035dcf0[i].id != -1 && D_0035dcf0[i].state == 2) func_002278e0(&D_0035dcf0[i]);
+        if (D_0035dcf0[i].id != -1 && D_0035dcf0[i].state == 2) event_read_wk_free(&D_0035dcf0[i]);
     }
     TASK__kill(t);
 }
@@ -702,12 +702,12 @@ out:
 
 // 0022e160 (was src/anon/batch_w16.cpp)
 namespace n0022e160 {
-void func_00226030(u32, u32, u8*) asm("func_00226030");
+void read_wk_loaded_cb(u32, u32, u8*) asm("read_wk_loaded_cb");
 void ryj__PAX__Setup(u32) asm("ryj__PAX__Setup");
 /*TARGET 0022e160*/
 void sa__EVENT__effectCallback(u32 a, u32 b, u8* c) asm("sa__EVENT__effectCallback");
 void sa__EVENT__effectCallback(u32 a, u32 b, u8* c) {
-    func_00226030(a, b, c);
+    read_wk_loaded_cb(a, b, c);
     ryj__PAX__Setup(*(u32*)(c + 20));
 }
 }  // namespace n0022e160
@@ -1532,7 +1532,7 @@ u8* sa__EVENT__getSkeltonName(s32 id) {
 // 0022f528 (was src/anon/batch_w225.cpp)
 namespace n0022f528 {
 void strcpy(void*, void*) asm("strcpy");
-void func_00227da8(void*) asm("func_00227da8");
+void event_idx_add(void*) asm("event_idx_add");
 // 0x001904f0: definition moved into src/anon/unit_001900d0.cpp
 
 struct K_w225 { s32 a, b, c, d, e; u8 f0, f1, f2, f3; u8 g[24]; };
@@ -1544,7 +1544,7 @@ void sa__EVENT__set_chara(u8* o) {
         strcpy(&t.f3, o + 8);
     }
     K_w225 k; k.a = ((EvCmd*)o)->start_id; k.b = ((EvCmd*)o)->arg_6; k.c = 0; k.d = -1; k.e = -1; k.f0 = 0; k.f1 = 0;
-    func_00227da8(&k);
+    event_idx_add(&k);
 }
 }  // namespace n0022f528
 
@@ -1897,8 +1897,8 @@ struct W2367Vec3 { f32 x, y, z; };
 f32 f_atan2f(f32, f32) asm("f_atan2f");
 f32 FixRadian_w2367(f32) asm("_ZN2YS4MATH9FixRadianEf");
 /*TARGET 00230260*/
-void func_00230260(W2367Vec3* a, W2367Vec3* b, W2367Vec3* out) asm("func_00230260");
-void func_00230260(W2367Vec3* a, W2367Vec3* b, W2367Vec3* out) {
+void calc_rot_y_toward(W2367Vec3* a, W2367Vec3* b, W2367Vec3* out) asm("calc_rot_y_toward");
+void calc_rot_y_toward(W2367Vec3* a, W2367Vec3* b, W2367Vec3* out) {
     f32 t = f_atan2f(b->x - a->x, b->z - a->z);
     t = 3.14159274f - t;
     t = FixRadian_w2367(t);

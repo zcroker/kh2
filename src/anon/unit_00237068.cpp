@@ -444,11 +444,11 @@ f32 cosf(f32) asm("cosf");
 // 0x002328c0: definition moved into src/anon/unit_00231500.cpp
 
 
-void func_00237808(U8_Rot3* o, f32 rx) asm("func_00237808");
+void yi_sprite_set_rot_x(U8_Rot3* o, f32 rx) asm("yi_sprite_set_rot_x");
 // 0x002328c0: definition moved into src/anon/unit_00231500.cpp
 
 
-void func_00237808(U8_Rot3* o, f32 rx) {
+void yi_sprite_set_rot_x(U8_Rot3* o, f32 rx) {
     f32 sx, cx, sy, cy, sz, cz, sxsy;
     o->rx = rx;
     sx = sinf(o->rx);
@@ -473,8 +473,8 @@ namespace n002378c8 {
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
 /*TARGET 002378c8*/
-void func_002378c8(f32* p, f32 z) asm("func_002378c8");
-void func_002378c8(f32* p, f32 z) {
+void yi_sprite_set_rot_y(f32* p, f32 z) asm("yi_sprite_set_rot_y");
+void yi_sprite_set_rot_y(f32* p, f32 z) {
     p[29] = z;
     f32 sx = sinf(p[28]);
     f32 cx = cosf(p[28]);
@@ -496,10 +496,10 @@ f32 cosf(f32) asm("cosf");
 /*TARGET 00237988*/
 // 0x00233490: definition moved into src/anon/unit_00232f08.cpp
 
-void func_00237988(YiSprite* p, f32 z) asm("func_00237988");
+void yi_sprite_set_rot_z(YiSprite* p, f32 z) asm("yi_sprite_set_rot_z");
 // 0x00233490: definition moved into src/anon/unit_00232f08.cpp
 
-void func_00237988(YiSprite* p, f32 z) {
+void yi_sprite_set_rot_z(YiSprite* p, f32 z) {
     p->rot_z = z;
     f32 a = sinf(p->rot_x);
     f32 b = cosf(p->rot_x);

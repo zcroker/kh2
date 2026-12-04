@@ -6540,3 +6540,103 @@ addr	name	source	confidence	reason
 00322ba8	obj_ctor_parts	opus-review	likely	changed: constructs two members (kn::DrawParam::DrawParam at +56 and func_001ddd10 at +192); called by the Tz::MenuObj constructor; it constructs, so "obj_dtor_parts" is wrong
 00324718	list_contains_node	opus-review	likely	changed: returns 1 if node v is in the list (next at +0x1c); it compares node pointers, not an id
 00325840	list_unlink_off32	opus-review	likely	accepted: unlinks a node from a singly linked list using the next field at +32; used by menu::Window::dtor_delete
+00224870	musical_combo_ptr	opus-helper	sure	returns &D_0035dacc, the combo counter zeroed by sa__MUSICAL__clearCombo
+00224880	musical_max_combo_ptr	opus-helper	sure	returns &D_0035dac8, the max combo kept by func_00224890
+00224890	musical_update_max_combo	opus-helper	sure	if combo (D_0035dacc) > max (D_0035dac8) stores it and returns 1
+002248d0	musical_add_combo	opus-helper	sure	increments combo D_0035dacc then calls musical_update_max_combo
+00224930	musical_score_ptr	opus-helper	sure	returns &D_0035dac4, the score of sa__MUSICAL__getScore/setScore
+002249a8	musical_set_stage	opus-helper	sure	stores a0 to D_0035dac0, read back by sa__MUSICAL__getStage
+00224cf0	event_set_musical_mem_size	opus-helper	likely	sets event buffer size D_0035db18 to 7 or 6 MB from sa__EVENT__checkMusicalMemory
+00225280	event_bgm_volume_store	opus-helper	likely	stores a1 into D_01dad910[a0], applied later by bgm_slot_set_volume
+00225298	event_bgm_volume_reset	opus-helper	likely	sets both D_01dad910 slots to -1 (none)
+002252b0	event_bgm_volume_apply	opus-helper	likely	calls bgm_slot_set_volume for each D_01dad910 slot not -1
+00225690	event_bgm_read_wk_free	opus-helper	likely	frees the ReadWk buffer from bgm heap D_0035dae4 and clears the ReadWk
+00225fa0	event_heap_free	opus-helper	sure	marks the heap block header (p-0x40) free and merges free neighbours; caller of sa__EVENT_ALLOC__alloc
+00226030	read_wk_loaded_cb	opus-helper	likely	read callback: sets ReadWk state to 3 (loaded) when the ReadWk table exists
+00227078	read_wk_free_all_state2	opus-helper	likely	walks the 128 ReadWk entries of D_0035dcf0 and frees those with state 2
+00227930	read_wk_clear	opus-helper	sure	resets ReadWk fields: kind=-1, field_10=-1, state=0, size=0, field_8=0
+002278e0	event_read_wk_free	opus-helper	likely	frees the ReadWk buffer from event heap D_0035db00 and clears the ReadWk
+00228240	event_free_heap_buffers	opus-helper	likely	frees the three buffers D_0035de30/34/38 from heap D_0035de3c with to_1025f8 and clears the heap pointer
+00227cd8	event_idx_find_by_id	opus-helper	likely	linear search of the 96 40-byte entries of D_0035dcfc for id
+00227da8	event_idx_add	opus-helper	likely	copies a 40-byte record into the first D_0035dcfc slot with id -1
+00227d58	event_idx_find_data	opus-helper	likely	returns the 112-byte data entry parallel to the first used D_0035dcfc entry whose key matches
+001e5220	ppp_tex_load_image	opus-helper	likely	partMng.c: uploads a texture image to VRAM with sceGsSetDefLoadImage/sceGsExecLoadImage at its block base plus offset
+001e52b8	ppp_clut_load_image	opus-helper	sure	partMng.c asserts "NULL != pTex", "CLUTCOMMON_START <= shCltDbp"; uploads the CLUT with sceGsExecLoadImage
+001e5458	ppp_dpd_load_textures_masked	opus-helper	likely	partMng.c "NULL != pchDpdData": walks the dpd texture list and calls ppp_tex_load_image for entries set in a bit mask
+001e5610	ppp_dpd_load_textures	opus-helper	likely	partMng.c "NULL != pchDpdData": calls ppp_tex_load_image for every dpd texture at base 0x2800
+001e5718	ppp_dpd_load_cluts_masked	opus-helper	likely	walks the dpd texture list and calls ppp_clut_load_image for entries set in a bit mask
+001e5898	ppp_dpd_load_cluts	opus-helper	likely	calls ppp_clut_load_image for every dpd texture at base 0x3d00
+001e5990	ppp_vcache_init	opus-helper	likely	clears the 34 + 20 24-byte VRAM cache entries searched by func_001e5a00
+001e5a00	ppp_vcache_alloc	opus-helper	sure	partMng.c asserts "nBlockMax <= BLOCK_MAX", "NULL != pchDpd", message "Not find VRAMCACHE!"; finds or reserves VRAM cache blocks
+001e5f40	ppp_vcache_alloc_tex	opus-helper	likely	ppp_vcache_alloc on the 34-block cache; stores block*128+0x2c00 (texture base) in the part
+001e5f88	ppp_vcache_alloc_clut	opus-helper	likely	ppp_vcache_alloc on the 20-block cache at +816; stores block*32+0x3d80 (CLUT base) in the part
+001e65d0	ppp_vram_restore	opus-helper	likely	re-inits the VRAM caches, reloads all dpd textures and CLUTs and sends the DMA list
+001e72a8	vif1_dma_kick_if_new	opus-helper	likely	sceGsSyncPath, then if tadr differs from the last one waits for idle paths and starts a VIF1 DMA chain (0x10009000)
+001e7440	gif_dma_wait	opus-helper	sure	spins while D2_CHCR (0x1000a000) STR bit 0x100 is set
+001e74d8	vif1_dma_send_sync	opus-helper	likely	waits for VIF1_STAT idle, sceDmaSync and sceDmaSend on the VIF1 channel 0x10009000
+001e75a8	vif1_dma_kick_chain	opus-helper	likely	waits for VIF1, GIF, VIF1_STAT and VU1 idle, then writes VIF1 QWC/TADR and CHCR 0x145
+001e7cc0	ppp_part_mng_free_all	opus-helper	sure	pppAllFreePObject on every object of the part manager list, then pppFree of field_80
+001e7d20	vec3_normalize_len_w	opus-helper	sure	normalizes v with sceVu0Normalize and stores its length in w; zero vector gives (0,0,1,0)
+001e60b0	ppp_dec_all_timers	opus-helper	likely	obj_dec_timer on both timers of every D_00354bf0 entry until id < 0
+001f00f8	angle3_wrap_fixed16	opus-helper	likely	for each of three s32 angles subtracts 0x10000 while above 0x10000
+00205040	qsort_desc_f32_idx	opus-helper	sure	recursive quicksort of an f32 key array in descending order, swapping a parallel int index array
+00207260	vu0_rand01	opus-helper	sure	VU0 random: five vrxor/vrnext steps, result in [1,2) minus 1.0
+002072a8	rand_spread_s8	opus-helper	likely	returns (s8)(rand01 * 2n - n/2) using vu0_rand01
+0020e138	vu0_rand_seed	opus-helper	likely	vrxor of the VU0 R register with the value from func_002fea18
+0020de08	gif_dma_chan_init	opus-helper	sure	D_003591c8 = sceDmaGetChan(2), the GIF channel used by every sceDmaSend here
+0020eac0	spr_alloc_reset	opus-helper	sure	resets the scratchpad stack allocator: base 0x70000000, end 0x70004000, depth 0
+0020eaf8	spr_alloc	opus-helper	sure	pushes size bytes on the scratchpad stack (31 levels, end D_00359810) and returns the old top; null store on overflow
+0020ebd8	spr_free	opus-helper	sure	pops the scratchpad stack top if its size equals v, else null store
+0020ecc8	host_file_read_all	opus-helper	sure	sceOpen, sceLseek to get the size, sceRead the whole file into the buffer, sceClose; returns size or 0
+0020e490	op_oef2_texture_load	opus-helper	sure	error string "op_oef2_texture_load data error" then exit(1); uploads the texture with sceGsSetDefLoadImage
+0020e548	op_oef2_clut_load	opus-helper	sure	error string "op_oef2_clut_load data error" then exit(1); loads the CLUT through func_0020e2e8
+0020e758	dma_pri_list_send	opus-helper	likely	sceGsSyncPath, then sceDmaSend of the priority packet lists D_01dac450 on the GIF channel
+0020e7a8	dma_pri_list_add	opus-helper	sure	clears a 16-byte DMA tag node, sets tag (count-1)|0x20000000 and links it after the tail of list pri (0..15) of D_01dac450
+0020e800	dma_pri_list_add_b	opus-helper	sure	same as dma_pri_list_add for the second list set D_01dad550
+0020e858	dma_pri_list256_add	opus-helper	sure	same as dma_pri_list_add for the 256 lists of D_01dac550
+00222018	ke_thbp_list_quit_all	opus-helper	likely	KeThBP_Quit on every node of the list and moves the nodes to the free list
+002229d8	vec2_length	opus-helper	sure	VU0 sqrt(x*x + y*y)
+00222a00	vec4_sub_length	opus-helper	likely	sceVu0SubVector(a, b) then vec3_length of the difference
+00230260	calc_rot_y_toward	opus-helper	likely	out = (0, FixRadian(pi - atan2(b.x-a.x, b.z-a.z)), 0)
+002326d0	event_voice_play	opus-helper	likely	SOUND__voicePlay(id, ch, 16383, 64) unless sa__EVENT__isTTPacheVoicePlay
+00233708	rgba_modulate	opus-helper	sure	per channel c*m>>7 clamped to 255, channel skipped when m is 128
+002338a8	rgba_scale_alpha	opus-helper	sure	alpha byte times s, clamped to 255, when s != 1.0
+00233a18	rgba_average	opus-helper	sure	per channel (a+b)>>1 of two packed RGBA colours
+002344c0	YI__MCARD__queue_delete_ex	opus-helper	likely	pushes a type 9 (delete, as YI__MCARD__queue_delete) request with five arguments on the D_01dadc00 queue
+00236440	yi_image_set_vram	opus-helper	likely	sets YiImageRaw tex_bp and clut_bp, then rebuilds the transfer (func_00236560)
+00236478	yi_image_set_clut_psm	opus-helper	likely	sets YiImageRaw clut_psm, then rebuilds the transfer (func_00236560)
+002368b0	yi_image_exec_load	opus-helper	sure	sceGsExecLoadImage of the YiImageRaw texture and CLUT transfers
+00236bb8	yi_image_freeze_clut_gray_all	opus-helper	likely	YI__IMAGE__ClutGray(f) and YI__IMAGE__InitLoadImage on every image of the freeze object
+00237808	yi_sprite_set_rot_x	opus-helper	sure	stores rot x and rebuilds the rotation matrix from sin/cos of rot x/y/z (same layout as func_00237988)
+002378c8	yi_sprite_set_rot_y	opus-helper	sure	stores rot y (p[29]) and rebuilds the rotation matrix
+00237988	yi_sprite_set_rot_z	opus-helper	sure	YiSprite: stores rot_z and rebuilds rot_m00..rot_m11
+00239fd0	yi_sequence_set_color	opus-helper	sure	SeqObj color[0..3] = rgba; sets flag 4 and packed colour_rgba when not white
+0023a8e0	yi_sequence_get_active_scale_y	opus-helper	sure	calls YI__SEQUENCE__UpdateActive when needed, returns active_scale_y
+0023fbc8	save_stack_alloc	opus-helper	likely	allocates the 128-byte entry table and 256-byte data stack (global_heap_alloc_caller)
+0023fc08	save_stack_free	opus-helper	likely	frees the entry table and data stack (global_heap_free_if_set)
+0023fc40	save_stack_push	opus-helper	likely	memcpy data onto the stack, records pointer and size, advances the depth D_0035ebec
+0023fcd0	save_stack_pop	opus-helper	likely	memcpy the top entry back to the caller and drops it
+0023fb00	save_stack_open	opus-helper	likely	stores the mode in D_0035ebe0, save_stack_alloc, depth 0
+0023fb28	save_stack_close	opus-helper	likely	save_stack_free, mode and depth 0
+00241528	mcard_delete_current_file	opus-helper	likely	YI__MCARD__EntryDelete(slot, current file name D_0035ec88)
+00241568	mcard_make_current_file	opus-helper	likely	YI__MCARD__EntryMakeFile(slot, current file name D_0035ec88)
+002415a0	mcard_read_entry	opus-helper	likely	YI__MCARD__EntryRead(slot, name or default, buffer or default, size by type)
+002416d8	mcard_data_size	opus-helper	likely	returns the save data size for a type: 964, 0x8a58 or 0x10fc0 (1024 in system modes 1 and 2)
+00253948	round_up_64	opus-helper	sure	rounds x up to a multiple of 64
+001fa7b0	ke_lns_arnd_update_shape	opus-helper	likely	tail target of pppKeLnsArnd; sets the KeLns work link and shape from the shp table when the id matches
+001fab48	ke_lns_crn_update_shape	opus-helper	likely	called by pppKeLnsCrnT; sets link and calls KeLnsCrn_SetShp when the shape changes
+001facf8	ke_lns_fls_update_shape	opus-helper	likely	called by pppKeLnsFlsT; sets link and shape from the shp table
+001fb508	ke_lns_arnd_draw_work	opus-helper	likely	fills the draw record from the work and calls KeLnsArnd_Draw
+001fb6c8	ke_lns_clm_draw_work	opus-helper	likely	called by pppKeLnsClmTDraw; fills the draw record and calls func_0021f620
+001fb8b8	ke_lns_crn_draw_work	opus-helper	likely	fills the draw record and calls KeLnsCrn_Draw
+001fbab8	ke_lns_fls_draw_work	opus-helper	likely	fills the draw record and calls KeLnsFls_Draw
+0021f620	KeLnsClm_Draw	opus-helper	likely	called by ke_lns_clm_draw_work; sits between KeLnsLp_Init and KeLnsClm_Init like the other KeLnsX_Draw/KeLnsX_Init pairs
+00242330	tz_heap_alloc_caller	opus-helper	likely	alloc through heap object D_0035ecbc with the caller address (like global_heap_alloc_caller)
+00242368	tz_heap_free_if_set	opus-helper	likely	free through heap object D_0035ecbc when p is not null
+00228f18	musical_score_create_counters	opus-helper	likely	creates three sa::MUSICAL_SCORE displays for the combo, max combo and D_0035e114 counters
+0022a368	musical_input_new	opus-helper	likely	allocates a W1636Score, constructs it and calls sa__MUSICAL_INPUT__create(type)
+0023edb0	menu_set_allocator	opus-helper	likely	stores the allocator object in D_0035eb88 (keeping the previous one); called with AREA::GetAllocator()
+0023ee30	menu_alloc_caller	opus-helper	likely	calls vtable slot 0 (Alloc) of allocator D_0035eb88 with size and the caller address
+0023ee68	menu_free_if_set	opus-helper	likely	calls vtable slot 1 (Free) of allocator D_0035eb88 when p is not null
+0023fdf0	tz_mcard_alloc_caller	opus-helper	likely	calls vtable slot 0 (Alloc) of allocator D_0035ec84 with size and caller address; D_0035ec84 cleared after Tz__MCard__End
+0023fe28	tz_mcard_free_if_set	opus-helper	likely	calls vtable slot 1 (Free) of allocator D_0035ec84 when p is not null

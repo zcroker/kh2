@@ -112,7 +112,7 @@ u32 func_001d52a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d52a0: definition mo
 
 u32 func_001d76c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d76c8: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_0020de08(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0020de08: definition moved into src/anon/unit_0020dde8.cpp
+u32 gif_dma_chan_init(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0020de08: definition moved into src/anon/unit_0020dde8.cpp
 
 u32 func_00242a68(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242a68: definition moved into src/anon/unit_00242478.cpp
 

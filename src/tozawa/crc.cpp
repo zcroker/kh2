@@ -36,11 +36,11 @@ void func_002422f0_impl(void) {
     }
 }
 
-void* func_00242330(u32 size) {
+void* tz_heap_alloc_caller(u32 size) {
     return D_0035ecbc->vt->alloc(D_0035ecbc, size, __builtin_return_address(0));
 }
 
-void func_00242368(void* p) {
+void tz_heap_free_if_set(void* p) {
     if (p) {
         D_0035ecbc->vt->free(D_0035ecbc, p);
     }

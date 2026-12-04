@@ -475,31 +475,31 @@ u32 func_0023fad0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 0023fb00 (was src/anon/batch_w10.cpp)
 namespace n0023fb00 {
-void func_0023fbc8(void) asm("func_0023fbc8");
+void save_stack_alloc(void) asm("save_stack_alloc");
 extern s32 D_0035ebe0 asm("D_0035ebe0");
 extern s32 D_0035ebec asm("D_0035ebec");
 /*TARGET 0023fb00*/
 // 0x002346c0: definition moved into src/anon/unit_002335e8.cpp
 
-void func_0023fb00(s32 a) asm("func_0023fb00");
+void save_stack_open(s32 a) asm("save_stack_open");
 // 0x002346c0: definition moved into src/anon/unit_002335e8.cpp
 
-void func_0023fb00(s32 a) {
+void save_stack_open(s32 a) {
     D_0035ebe0 = a;
-    func_0023fbc8();
+    save_stack_alloc();
     D_0035ebec = 0;
 }
 }  // namespace n0023fb00
 
 // 0023fb28 (was src/anon/batch_w6.cpp)
 namespace n0023fb28 {
-void func_0023fc08(void) asm("func_0023fc08");
+void save_stack_free(void) asm("save_stack_free");
 extern u32 D_0035ebe0 asm("D_0035ebe0");
 extern u32 D_0035ebec asm("D_0035ebec");
 /*TARGET 0023fb28*/
-void func_0023fb28(void) asm("func_0023fb28");
-void func_0023fb28(void) {
-    func_0023fc08();
+void save_stack_close(void) asm("save_stack_close");
+void save_stack_close(void) {
+    save_stack_free();
     D_0035ebe0 = 0;
     D_0035ebec = 0;
 }
@@ -538,11 +538,11 @@ void global_heap_free_if_set(void* a) {
 // 0023fbc8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023fbc8 {
 u32 global_heap_alloc_caller(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z24global_heap_alloc_callerjjjjjjjj");
-u32 func_0023fbc8(void) asm("_Z13func_0023fbc8v");
+u32 save_stack_alloc(void) asm("_Z16save_stack_allocv");
 extern u8 D_00360000 asm("D_00360000");
 /*TARGET 0023fbc8*/
-u32 func_0023fbc8(void) asm("_Z13func_0023fbc8v");
-u32 func_0023fbc8(void) {
+u32 save_stack_alloc(void) asm("_Z16save_stack_allocv");
+u32 save_stack_alloc(void) {
     u32 v0 = ((u32(*)(u32))global_heap_alloc_caller)(128);
     *(u32*)((u8*)&D_00360000 - 5136) = v0;
     v0 = ((u32(*)(u32))global_heap_alloc_caller)(256);
@@ -555,11 +555,11 @@ u32 func_0023fbc8(void) {
 // 0023fc08 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023fc08 {
 void global_heap_free_if_set(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23global_heap_free_if_setjjjjjjjj");
-u32 func_0023fc08(void) asm("_Z13func_0023fc08v");
+u32 save_stack_free(void) asm("_Z15save_stack_freev");
 extern u8 D_00360000 asm("D_00360000");
 /*TARGET 0023fc08*/
-u32 func_0023fc08(void) asm("_Z13func_0023fc08v");
-u32 func_0023fc08(void) {
+u32 save_stack_free(void) asm("_Z15save_stack_freev");
+u32 save_stack_free(void) {
     ((u32(*)(u32))global_heap_free_if_set)(*(u32*)((u8*)&D_00360000 - 5136));
     u32 v0 = ((u32(*)(u32))global_heap_free_if_set)(*(u32*)((u8*)&D_00360000 - 5148));
     *(u32*)((u8*)&D_00360000 - 5144) = 0;
@@ -570,8 +570,8 @@ u32 func_0023fc08(void) {
 // 0023fc40 (was src/anon/auto80_199_queue.cpp)
 namespace n0023fc40 {
 /*TARGET 0023fc40*/
-u32 func_0023fc40(u32 a0, u32 a1) asm("_Z13func_0023fc40jj");
-u32 func_0023fc40(u32 a0, u32 a1) {
+u32 save_stack_push(u32 a0, u32 a1) asm("_Z15save_stack_pushjj");
+u32 save_stack_push(u32 a0, u32 a1) {
     u32 s1 = a1;
     u32 t7 = D_0035ebe8;
     u32 v0 = memcpy(t7, a0, s1);
@@ -607,8 +607,8 @@ extern s32 D_0035ebec asm("D_0035ebec");
 extern S23f* D_0035ebf0 asm("D_0035ebf0");
 void memcpy(u32, u32, u32) asm("memcpy");
 /*TARGET 0023fcd0*/
-void func_0023fcd0(u32 x) asm("func_0023fcd0");
-void func_0023fcd0(u32 x) {
+void save_stack_pop(u32 x) asm("save_stack_pop");
+void save_stack_pop(u32 x) {
     S23f* e = &D_0035ebf0[D_0035ebec];
     memcpy(x, e[-1].a, e[-1].b);
     D_0035ebe8 = e[-1].a;
@@ -674,8 +674,8 @@ u32 func_0023fdc0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0023fdf0 {
 extern u32 D_0035ec84 asm("D_0035ec84");
 /*TARGET 0023fdf0*/
-u32 func_0023fdf0(u32 a0) asm("_Z13func_0023fdf0j");
-u32 func_0023fdf0(u32 a0) {
+u32 tz_mcard_alloc_caller(u32 a0) asm("_Z21tz_mcard_alloc_callerj");
+u32 tz_mcard_alloc_caller(u32 a0) {
     u32 a1 = a0;
     u32 a2 = (u32)__builtin_return_address(0);
     a0 = D_0035ec84;
@@ -692,8 +692,8 @@ namespace n0023fe28 {
 typedef void (*VFn2)(void*, void*);
 extern void* D_0035ec84 asm("D_0035ec84");
 /*TARGET 0023fe28*/
-void func_0023fe28(void* a) asm("func_0023fe28");
-void func_0023fe28(void* a) {
+void tz_mcard_free_if_set(void* a) asm("tz_mcard_free_if_set");
+void tz_mcard_free_if_set(void* a) {
     if (a) {
         void* o = D_0035ec84;
         (*(VFn2*)((*(u8**)o) + 4))(o, a);
@@ -1459,7 +1459,7 @@ struct Ent { u32 flags; s32 id; char name[32]; };
 struct EntX { u32 pad[2]; u32 flags; s32 id; char name[32]; };
 struct Tbl { s32 count; s32 pad; Ent e[1]; };
 s32 Tz__MCard__GetSystemMode() asm("Tz__MCard__GetSystemMode");
-s32 func_002416d8(s32) asm("func_002416d8");
+s32 mcard_data_size(s32) asm("mcard_data_size");
 s32 strcmp(const char*, const char*) asm("strcmp");
 s32 strlen(const char*) asm("strlen");
 extern char* D_0035ebf8 asm("D_0035ebf8");
@@ -1496,7 +1496,7 @@ s32 Tz__MCard__ChkLocalInfo(void) {
                 }
             } else if (strcmp(D_0035ec98->e[i].name, D_0035ec88) == 0) {
                 r |= 4;
-                if (D_0035ec98->e[i].id != func_002416d8(2)) {
+                if (D_0035ec98->e[i].id != mcard_data_size(2)) {
                     r |= 0x400;
                     D_0035ec98->e[i].flags |= 0x10;
                 }
@@ -1626,8 +1626,8 @@ void YI__MCARD__EntryDelete(s32, u32, u32) asm("YI__MCARD__EntryDelete");
 extern u32 D_0035ec88 asm("D_0035ec88");
 extern McWork* D_0035ec94 asm("D_0035ec94");
 /*TARGET 00241528*/
-void func_00241528(void) asm("func_00241528");
-void func_00241528(void) {
+void mcard_delete_current_file(void) asm("mcard_delete_current_file");
+void mcard_delete_current_file(void) {
     strlen(D_0035ec88);  // strlen
     YI__MCARD__EntryDelete(D_0035ec94->slot, D_0035ec88, 0);
 }
@@ -1641,10 +1641,10 @@ extern u32 D_0035ec88 asm("D_0035ec88");
 /*TARGET 00241568*/
 // 0x002375b0: definition moved into src/anon/unit_00237068.cpp
 
-void func_00241568(void) asm("func_00241568");
+void mcard_make_current_file(void) asm("mcard_make_current_file");
 // 0x002375b0: definition moved into src/anon/unit_00237068.cpp
 
-void func_00241568(void) {
+void mcard_make_current_file(void) {
     YI__MCARD__EntryMakeFile(D_0035ec94->slot, D_0035ec88, 0, 0, 0);
 }
 }  // namespace n00241568
@@ -1655,14 +1655,14 @@ union U241 { u32 w; u8 b; };
 struct E241 { U241 f; u8 pad[28]; };
 struct T241 { s8 f0; s8 start; u8 pad[6]; E241 e[99]; };
 extern T241* D_0035ec94 asm("D_0035ec94");
-u32 func_002416d8(u32) asm("func_002416d8");
+u32 mcard_data_size(u32) asm("mcard_data_size");
 void YI__MCARD__EntryRead(s32, u32, u32, u32, u32) asm("YI__MCARD__EntryRead");
 extern u32 D_0035ec88 asm("D_0035ec88");
 extern u32 D_0035ec90 asm("D_0035ec90");
 /*TARGET 002415a0*/
-void func_002415a0(u32 a, u32 b, u32 c) asm("func_002415a0");
-void func_002415a0(u32 a, u32 b, u32 c) {
-    u32 v = func_002416d8(a);
+void mcard_read_entry(u32 a, u32 b, u32 c) asm("mcard_read_entry");
+void mcard_read_entry(u32 a, u32 b, u32 c) {
+    u32 v = mcard_data_size(a);
     T241* t = D_0035ec94;
     u32 bb = b ? b : D_0035ec88;
     u32 cc = c ? c : D_0035ec90;
@@ -1674,7 +1674,7 @@ void func_002415a0(u32 a, u32 b, u32 c) {
 namespace n00241608 {
 // 0022b558: moved to src/sasa/musical_target.cpp (linked unit)
 
-u32 func_002416d8(u32, u32, u32) asm("func_002416d8");
+u32 mcard_data_size(u32, u32, u32) asm("mcard_data_size");
 void YI__MCARD__EntryWrite(s32, u32, u32, u32, u32) asm("YI__MCARD__EntryWrite");
 extern McWork* D_0035ec94 asm("D_0035ec94");
 extern u32 D_0035ec88 asm("D_0035ec88");
@@ -1682,7 +1682,7 @@ extern u32 D_0035ec90 asm("D_0035ec90");
 /*TARGET 00241608*/
 void func_00241608(u32 a, u32 b, u32 c) asm("func_00241608");
 void func_00241608(u32 a, u32 b, u32 c) {
-    u32 v = func_002416d8(a, b, c);
+    u32 v = mcard_data_size(a, b, c);
     McWork* s = D_0035ec94;
     u32 x = b;
     if (!x) x = D_0035ec88;
@@ -1721,8 +1721,8 @@ s32 func_002416c8(void) { return D_0035ec90; }
 // 002416d8 (was src/anon/auto80_199_queue.cpp)
 namespace n002416d8 {
 /*TARGET 002416d8*/
-u32 func_002416d8(u32 a0) asm("_Z13func_002416d8j");
-u32 func_002416d8(u32 a0) {
+u32 mcard_data_size(u32 a0) asm("_Z15mcard_data_sizej");
+u32 mcard_data_size(u32 a0) {
     u32 s16 = 964;
     if (a0 != 0) {
         u32 s17 = 1;

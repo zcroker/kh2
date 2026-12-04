@@ -379,9 +379,9 @@ f32 vec3_length(void* v) {  // vec3_length
 namespace n002229d8 {
 /*TARGET 002229d8*/
 // 2D length sqrt(x*x + y*y) (VU0).
-f32 func_002229d8(void* v) asm("func_002229d8");
+f32 vec2_length(void* v) asm("vec2_length");
 // 2D length sqrt(x*x + y*y) (VU0).
-f32 func_002229d8(void* v) {
+f32 vec2_length(void* v) {
     f32 r;
     asm volatile(".set noreorder\n\tlqc2 $vf10, 0(%1)\n\tvmul.xy $vf10, $vf10, $vf10\n\t"
                  "vaddx.y $vf10, $vf10, $vf10x\n\tvsqrt Q, $vf10y\n\tvwaitq\n\t"
@@ -396,8 +396,8 @@ namespace n00222a00 {
 void vec3_length(...) asm("vec3_length");
 void sceVu0SubVector(...) asm("sceVu0SubVector");
 /*TARGET 00222a00*/
-void func_00222a00(u32 a0, u32 a1) asm("_Z13func_00222a00jj");
-void func_00222a00(u32 a0, u32 a1) {
+void vec4_sub_length(u32 a0, u32 a1) asm("_Z15vec4_sub_lengthjj");
+void vec4_sub_length(u32 a0, u32 a1) {
     V4_222a00 tmp;
     sceVu0SubVector((u32)&tmp, a0, a1);  // vec4_sub
     (void)vec3_length((u32)&tmp);  // vec3_length

@@ -95,9 +95,9 @@ namespace n00205040 {
 union W93IF { s32 i; f32 f; };
 /*TARGET 00205040*/
 // Quicksort (descending by key), permuting the index array alongside the keys.
-void func_00205040(W93IF* idx, f32* key, s32 lo, s32 hi) asm("func_00205040");
+void qsort_desc_f32_idx(W93IF* idx, f32* key, s32 lo, s32 hi) asm("qsort_desc_f32_idx");
 // Quicksort (descending by key), permuting the index array alongside the keys.
-void func_00205040(W93IF* idx, f32* key, s32 lo, s32 hi)
+void qsort_desc_f32_idx(W93IF* idx, f32* key, s32 lo, s32 hi)
 {
     s32 i = lo;
     s32 j = hi;
@@ -111,8 +111,8 @@ void func_00205040(W93IF* idx, f32* key, s32 lo, s32 hi)
         i++;
         j--;
     }
-    if (lo < i - 1) func_00205040(idx, key, lo, i - 1);
-    if (j + 1 < hi) func_00205040(idx, key, j + 1, hi);
+    if (lo < i - 1) qsort_desc_f32_idx(idx, key, lo, i - 1);
+    if (j + 1 < hi) qsort_desc_f32_idx(idx, key, j + 1, hi);
 }
 }  // namespace n00205040
 

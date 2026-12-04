@@ -49,10 +49,10 @@ void func_001e4f40(void*);
 void pppSetFogParam(void*);
 void pppAlloc(void*);  // alloc_aligned16
 void func_0020dff0(void*);
-void func_001fa7b0(void*);
-void func_001fab48(void*);
-void func_001facf8(void*);
-void func_00226030(void*);
+void ke_lns_arnd_update_shape(void*);
+void ke_lns_crn_update_shape(void*);
+void ke_lns_fls_update_shape(void*);
+void read_wk_loaded_cb(void*);
 void func_00236830(void*);
 void YI__IMAGE_CACHE__Reset(void*);
 void Tz__CMData__ReadCallback(void*);
@@ -526,7 +526,7 @@ u32 musical_combo_pending_value(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00224978:
 
 u32 musical_end_flag_get(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00224988: definition moved into src/anon/unit_00224780.cpp
 
-void func_002249a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002249a8: definition moved into src/anon/unit_00224780.cpp
+void musical_set_stage(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002249a8: definition moved into src/anon/unit_00224780.cpp
 
 u32 sa__MUSICAL__getStage(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002249b8: definition moved into src/anon/unit_00224780.cpp
 
@@ -873,11 +873,11 @@ u32 pppPartMngGetAng(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e6ce8: definition
 
 u32 pppPartMngGetCol(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e6cf8: definition moved into src/anon/unit_001e0cb8.cpp
 
-u32 func_00224870(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00224870: definition moved into src/anon/unit_00224780.cpp
+u32 musical_combo_ptr(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00224870: definition moved into src/anon/unit_00224780.cpp
 
-u32 func_00224880(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00224880: definition moved into src/anon/unit_00224780.cpp
+u32 musical_max_combo_ptr(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00224880: definition moved into src/anon/unit_00224780.cpp
 
-u32 func_00224930(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00224930: definition moved into src/anon/unit_00224780.cpp
+u32 musical_score_ptr(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00224930: definition moved into src/anon/unit_00224780.cpp
 
 u32 sa__EVENT__getProjectName(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00227120: definition moved into src/anon/unit_00224780.cpp
 
@@ -1206,7 +1206,7 @@ void musical_end_flag_set(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00224998: defin
 
 void musical_result_flag_set(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002249c8: definition moved into src/anon/unit_00224780.cpp
 
-void func_00225280(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00225280: definition moved into src/anon/unit_00224780.cpp
+void event_bgm_volume_store(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00225280: definition moved into src/anon/unit_00224780.cpp
 
 void set_global_byte1_D(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00225530: definition moved into src/anon/unit_00224780.cpp
 

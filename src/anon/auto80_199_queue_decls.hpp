@@ -2133,7 +2133,7 @@ struct B64_001e8fe0 {
 
 void func_0021f908(u32 a0, u32 a1, u32 a2);
 
-void func_001fa7b0(u32 a0, u32 a1, u32 a2);
+void ke_lns_arnd_update_shape(u32 a0, u32 a1, u32 a2);
 
 void sceVu0Normalize(u32 a0, u32 a1);
 
@@ -2207,7 +2207,7 @@ u32 func_002ba620();
 
 u32 func_0014ac08();
 
-void func_002252b0();
+void event_bgm_volume_apply();
 
 void func_00226dc8();
 
@@ -2231,7 +2231,7 @@ u32 func_00225e48(...);
 
 u32 sa__EVENT__event_end_sub(u32);
 
-u32 func_00228240();
+u32 event_free_heap_buffers();
 
 u32 sa__EVENT__last_countdown();
 
@@ -2301,7 +2301,7 @@ void sa__EVENT__ensureMessage();
 
 void sa__EVENT__leaveAllEffect();
 
-void func_00227078();
+void read_wk_free_all_state2();
 
 void func_00224e28();
 
@@ -2825,7 +2825,7 @@ u32 v12;
 
 };
 
-u32 func_00253948(u32);
+u32 round_up_64(u32);
 
 u32 strcmp(...);
 

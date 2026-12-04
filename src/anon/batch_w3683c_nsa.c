@@ -33,12 +33,12 @@ extern char D_003704d0[], D_003704e8[];
 s32 func_00203ae8(PS*);
 s32* pppAlloc(PD*, u32);
 void pppFree(PD*, void*);
-void func_00205040(s32*, f32*, s32, s32);
+void qsort_desc_f32_idx(s32*, f32*, s32, s32);
 void func_0021cda0(u8);
 PW* ppp_spr_buffer_a(void);
 PW* ppp_spr_buffer_b(void);
-PO* func_0020eaf8(s32);
-void func_0020ebd8(s32);
+PO* spr_alloc(s32);
+void spr_free(s32);
 void u4_f3f98(void*, void*) asm("_Z16sceVu0CopyMatrixjjjj");
 void sceVu0CopyVector(void*, void*);
 void func_00204fe0(u8*, PO*, PEnt*, PS*);
@@ -77,13 +77,13 @@ void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
             order[i] = i;
             keys[i] = a96[i].key;
         }
-        func_00205040(order, keys, 0, s->n - 1);
+        qsort_desc_f32_idx(order, keys, 0, s->n - 1);
         pppFree(D_01d9e6e4, keys);
     }
     func_0021cda0(ent->x0c);
     r = ppp_spr_buffer_a();
     r2 = ppp_spr_buffer_b();
-    o = func_0020eaf8(480);
+    o = spr_alloc(480);
     o->cnt = s->n;
     u4_f3f98(o->m80, D_01d9e730);
     u4_f3f98(o->mc0, D_01d9e8c0);
@@ -160,7 +160,7 @@ void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
         func_0021cdd0(t, r);
         r->x0 = 10;
     }
-    func_0020ebd8(480);
+    spr_free(480);
     hw_regs_setup();
     if (ent->xcd == 1) func_0020e0a0();
     if (order) pppFree(D_01d9e6e4, order);

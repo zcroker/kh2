@@ -16,8 +16,8 @@ extern u8 D_0035e190[];
 extern u8 D_0035e168[];
 void func_0031a838(void*);
 void func_00239700(void*);
-void* func_00224870();
-void* func_00224880();
+void* musical_combo_ptr();
+void* musical_max_combo_ptr();
 s32 sa__MUSICAL__getSuccessNg(void);
 s32 func_0022b9e0(void);
 s32 func_0022b720(void);
@@ -65,11 +65,11 @@ struct B0228f18 { u32 vt; u8 pad[8]; u32 f12; u8 pad2[8]; B0228f18() { vt = (u32
 struct Outer0228f18 : B0228f18 { Sub228f18 subs[7]; u8 tail[20];
   void* operator new(unsigned int n) { return w1992_kalloc(n); } };
 
-void func_00228f18() {
+void musical_score_create_counters() {
     Outer0228f18* a = new Outer0228f18;
-    sa__MUSICAL_SCORE__create((Ow94*)a, 3, (s32)func_00224870(), (Desc94*)D_0035e070);
+    sa__MUSICAL_SCORE__create((Ow94*)a, 3, (s32)musical_combo_ptr(), (Desc94*)D_0035e070);
     Outer228f18* b = new Outer228f18;
-    sa__MUSICAL_SCORE__create((Ow94*)b, 3, (s32)func_00224880(), (Desc94*)D_0035e0a8);
+    sa__MUSICAL_SCORE__create((Ow94*)b, 3, (s32)musical_max_combo_ptr(), (Desc94*)D_0035e0a8);
     Outer228f18* c = new Outer228f18;
     sa__MUSICAL_SCORE__create((Ow94*)c, 3, (s32)D_0035e114, (Desc94*)D_0035e0e0);
 }

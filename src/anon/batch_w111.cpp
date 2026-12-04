@@ -31,7 +31,7 @@ s32 func_001050c8(void);
 s32 func_00104288(void);
 s32 func_00104600(void);
 s32 TITLE__GetAllocator(void);
-void func_0023fb00(s32);
+void save_stack_open(s32);
 void MENU__ClearMapJump(void);  // clear_hook_ptr
 void func_00103e78(void);
 void PROC__start(void*);
@@ -328,7 +328,7 @@ extern u8 D_00373d78[];
 extern u8 D_00373d80[];
 extern Sys27* D_00347f80;
 Pt27* global_ptr_by_flag2(void);  // global_ptr_by_flag2
-void* func_0023ee30(s32);
+void* menu_alloc_caller(s32);
 void func_0031a838(void*);
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*);  // obj_ctor_36eac8
 void YI__LAYOUT__LAYOUT(void*);  // obj_ctor_36eae8

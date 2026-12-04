@@ -8,7 +8,7 @@ extern u64 D_00370780;
 extern u128 D_00370790;
 extern u128 D_003707a0;
 extern Cnt20e D_01da8cd0;
-void func_0020e800(void*, s32, s32, s32);
+void dma_pri_list_add_b(void*, s32, s32, s32);
 
 // 0x0020e8b0: definition moved into src/anon/unit_0020e8b0.c
 u8* func_0020e8b0(Pk20e* p, u32 rgba, u8 a, u8 b);

@@ -114,8 +114,8 @@ typedef struct EffColor EffColor; struct EffColor {
     f32 col[4];
 };
 
-f32 func_00207260(void);
-s8 func_002072a8(u8);
+f32 vu0_rand01(void);
+s8 rand_spread_s8(u8);
 void sceVu0UnitMatrix(void*);
 void sceVu0RotMatrix(void*, void*, void*);
 void sceVu0OuterProduct(void*, void*, void*);
@@ -149,7 +149,7 @@ void func_00207350(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void* p40, E
         t[2] = desc->dir[2];
         t[3] = 1.0f;
         for (k = 0, p1 = t; k < 3; k++, p1++) {
-            p1[4] = (spread2 * func_00207260() - spread) * 3.1415927f / 180.0f;
+            p1[4] = (spread2 * vu0_rand01() - spread) * 3.1415927f / 180.0f;
         }
         if ((u32)(desc->type - 2) < 2) {
             t[4] = 0;
@@ -175,20 +175,20 @@ void func_00207350(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void* p40, E
         if (sp != 0.0f) {
             switch (desc->dist) {
             case 1:
-                func_00207260();
-                sp = desc->speed * func_00207260();
+                vu0_rand01();
+                sp = desc->speed * vu0_rand01();
                 break;
             case 2:
-                sp = desc->speed * func_00207260() * func_00207260();
+                sp = desc->speed * vu0_rand01() * vu0_rand01();
                 break;
             case 3:
-                sp = desc->speed - desc->speed * func_00207260() * func_00207260() * 0.7f;
+                sp = desc->speed - desc->speed * vu0_rand01() * vu0_rand01() * 0.7f;
                 break;
             case 4:
-                sp = desc->speed * func_00207260() * func_00207260() * func_00207260() * func_00207260();
+                sp = desc->speed * vu0_rand01() * vu0_rand01() * vu0_rand01() * vu0_rand01();
                 break;
             case 5:
-                sp = desc->speed - desc->speed * func_00207260() * func_00207260() * func_00207260() * 0.5f;
+                sp = desc->speed - desc->speed * vu0_rand01() * vu0_rand01() * vu0_rand01() * 0.5f;
                 break;
             }
             vec3_scale_by_f12(sp, out->pos, out->m1);
@@ -204,28 +204,28 @@ void func_00207350(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void* p40, E
             switch (desc->dist) {
             default:
                 for (i = 0, p2 = out->m0; i < 3; i++, p2++)
-                    p2[12] = desc->speed * func_00207260() - half;
+                    p2[12] = desc->speed * vu0_rand01() - half;
                 break;
             case 1:
-                func_00207260();
+                vu0_rand01();
                 for (i = 0, p3 = out->m0; i < 3; i++, p3++)
-                    p3[12] = desc->speed * func_00207260() - half;
+                    p3[12] = desc->speed * vu0_rand01() - half;
                 break;
             case 2:
                 for (i = 0, p4 = out->m0; i < 3; i++, p4++)
-                    p4[12] = desc->speed * func_00207260() * func_00207260() - half;
+                    p4[12] = desc->speed * vu0_rand01() * vu0_rand01() - half;
                 break;
             case 3:
                 for (i = 0, p5 = out->m0; i < 3; i++, p5++)
-                    p5[12] = desc->speed - desc->speed * func_00207260() * func_00207260() * 0.7f - half;
+                    p5[12] = desc->speed - desc->speed * vu0_rand01() * vu0_rand01() * 0.7f - half;
                 break;
             case 4:
                 for (i = 0, p6 = out->m0; i < 3; i++, p6++)
-                    p6[12] = desc->speed * func_00207260() * func_00207260() * func_00207260() * func_00207260() - half;
+                    p6[12] = desc->speed * vu0_rand01() * vu0_rand01() * vu0_rand01() * vu0_rand01() - half;
                 break;
             case 5:
                 for (k = 0, p7 = out->m0; k < 3; k++, p7++)
-                    p7[12] = desc->speed - desc->speed * func_00207260() * func_00207260() * func_00207260() * 0.5f - half;
+                    p7[12] = desc->speed - desc->speed * vu0_rand01() * vu0_rand01() * vu0_rand01() * 0.5f - half;
                 break;
             }
             out->pos[0] *= desc->scale[0];
@@ -256,20 +256,20 @@ void func_00207350(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void* p40, E
                 goto set;
             }
             case 1:
-                func_00207260();
-                r = func_00207260();
+                vu0_rand01();
+                r = vu0_rand01();
                 break;
             case 2:
-                r = func_00207260() * func_00207260() * func_00207260();
+                r = vu0_rand01() * vu0_rand01() * vu0_rand01();
                 break;
             case 3:
-                r = 1.0 - func_00207260() * func_00207260() * func_00207260();
+                r = 1.0 - vu0_rand01() * vu0_rand01() * vu0_rand01();
                 break;
             case 4:
-                r = func_00207260() * func_00207260() * func_00207260() * func_00207260();
+                r = vu0_rand01() * vu0_rand01() * vu0_rand01() * vu0_rand01();
                 break;
             case 5:
-                r = 1.0 - func_00207260() * func_00207260() * func_00207260() * func_00207260() * func_00207260();
+                r = 1.0 - vu0_rand01() * vu0_rand01() * vu0_rand01() * vu0_rand01() * vu0_rand01();
                 break;
             }
             if (obj->seq.v >= sh->count) obj->seq.v = 0;
@@ -295,10 +295,10 @@ void func_00207350(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void* p40, E
     }
     }
 
-    out->jitter[0] = func_002072a8(desc->jitter[0]);
-    out->jitter[1] = func_002072a8(desc->jitter[1]);
-    out->jitter[2] = func_002072a8(desc->jitter[2]);
-    out->jitter[3] = func_002072a8(desc->jitter[3]);
+    out->jitter[0] = rand_spread_s8(desc->jitter[0]);
+    out->jitter[1] = rand_spread_s8(desc->jitter[1]);
+    out->jitter[2] = rand_spread_s8(desc->jitter[2]);
+    out->jitter[3] = rand_spread_s8(desc->jitter[3]);
     if (desc->b24) {
         out->fa8 = (f32)a2[0xb];
         out->bad = desc->b24;
@@ -315,24 +315,24 @@ void func_00207350(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void* p40, E
 
     if (desc->rotFlags) {
         if ((desc->rotFlags & 0x20)) {
-            s32 r = (s32)(func_00207260() * (f32)desc->rotRnd[0]);
+            s32 r = (s32)(vu0_rand01() * (f32)desc->rotRnd[0]);
             out->rotRnd[2] = r;
             out->rotRnd[1] = r;
             out->rotRnd[0] = r;
             if (((EffFlagByte*)&desc->rotFlags)->f.b0 && (desc->rotFlags & 2)) {
-                if (func_00207260() > 0.5) {
+                if (vu0_rand01() > 0.5) {
                     for (i = 0; i < 3; i++) out->rotRnd[i] = -out->rotRnd[i];
                 }
             } else if (desc->rotFlags & 2) {
                 for (i = 0; i < 3; i++) out->rotRnd[i] = -out->rotRnd[i];
             }
         } else {
-            out->rotRnd[0] = (s32)(func_00207260() * (f32)desc->rotRnd[0]);
-            out->rotRnd[1] = (s32)(func_00207260() * (f32)desc->rotRnd[1]);
-            out->rotRnd[2] = (s32)(func_00207260() * (f32)desc->rotRnd[2]);
+            out->rotRnd[0] = (s32)(vu0_rand01() * (f32)desc->rotRnd[0]);
+            out->rotRnd[1] = (s32)(vu0_rand01() * (f32)desc->rotRnd[1]);
+            out->rotRnd[2] = (s32)(vu0_rand01() * (f32)desc->rotRnd[2]);
             if (((EffFlagByte*)&desc->rotFlags)->f.b0 && (desc->rotFlags & 2)) {
                 for (i = 0; i < 3; i++) {
-                    if (func_00207260() > 0.5) out->rotRnd[i] = -out->rotRnd[i];
+                    if (vu0_rand01() > 0.5) out->rotRnd[i] = -out->rotRnd[i];
                 }
             } else if (desc->rotFlags & 2) {
                 for (i = 0; i < 3; i++) out->rotRnd[i] = -out->rotRnd[i];
@@ -360,25 +360,25 @@ void func_00207350(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void* p40, E
 
     if (desc->sclFlags) {
         if ((desc->sclFlags & 0x20)) {
-            f32 r = func_00207260() * desc->sclRnd[0];
+            f32 r = vu0_rand01() * desc->sclRnd[0];
             out->sclRnd[2] = r;
             out->sclRnd[1] = r;
             out->sclRnd[0] = r;
             if (((EffFlagByte*)&desc->sclFlags)->f.b0 && (desc->sclFlags & 2)) {
-                if (func_00207260() > 0.5) {
+                if (vu0_rand01() > 0.5) {
                     for (i = 0, p8 = &out->sclVel[2]; i < 3; i++, p8++) p8[1] = -p8[1];
                 }
             } else if (desc->sclFlags & 2) {
                 for (i = 0, p9 = &out->sclVel[2]; i < 3; i++, p9++) p9[1] = -p9[1];
             }
         } else {
-            out->sclRnd[0] = func_00207260() * desc->sclRnd[0];
-            out->sclRnd[1] = func_00207260() * desc->sclRnd[1];
-            out->sclRnd[2] = func_00207260() * desc->sclRnd[2];
+            out->sclRnd[0] = vu0_rand01() * desc->sclRnd[0];
+            out->sclRnd[1] = vu0_rand01() * desc->sclRnd[1];
+            out->sclRnd[2] = vu0_rand01() * desc->sclRnd[2];
             if (((EffFlagByte*)&desc->sclFlags)->f.b0 && (desc->sclFlags & 2)) {
                 p10 = &out->sclVel[2];
                 for (i = 0; i < 3; i++) {
-                    if (func_00207260() > 0.5) p10[i + 1] = -p10[i + 1];
+                    if (vu0_rand01() > 0.5) p10[i + 1] = -p10[i + 1];
                 }
             } else if (desc->sclFlags & 2) {
                 for (i = 0, p11 = &out->sclVel[2]; i < 3; i++, p11++) p11[1] = -p11[1];
@@ -396,7 +396,7 @@ void func_00207350(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void* p40, E
     out->f94 = desc->e8;
     {
         f32 d = desc->dcRnd;
-        if (d != 0.0f) out->f90 += (d + d) * func_00207260() - desc->dcRnd;
+        if (d != 0.0f) out->f90 += (d + d) * vu0_rand01() - desc->dcRnd;
     }
     out->life0 = desc->ac;
     out->life1 = desc->b8;
@@ -404,20 +404,20 @@ void func_00207350(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void* p40, E
     out->fa4 = desc->bc;
     switch (desc->lifeMode) {
     case 1:
-        out->life0 *= func_00207260();
+        out->life0 *= vu0_rand01();
         break;
     case 2:
-        out->life1 *= func_00207260();
+        out->life1 *= vu0_rand01();
         break;
     case 3: {
-        f32 r = func_00207260();
+        f32 r = vu0_rand01();
         out->life0 *= r;
         out->life1 *= r;
         break;
     }
     case 4:
-        out->life0 *= func_00207260();
-        out->life1 *= func_00207260();
+        out->life0 *= vu0_rand01();
+        out->life1 *= vu0_rand01();
         break;
     }
     if (!desc->id) out->id = 0xffff;

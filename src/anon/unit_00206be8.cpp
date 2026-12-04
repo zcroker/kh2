@@ -321,9 +321,9 @@ void func_00207230(u8* base, u8* c) {
 namespace n00207260 {
 /*TARGET 00207260*/
 // Returns a random float in [0,1) from the VU0 random unit (hand-written VU0 macro code).
-f32 func_00207260(void) asm("func_00207260");
+f32 vu0_rand01(void) asm("vu0_rand01");
 // Returns a random float in [0,1) from the VU0 random unit (hand-written VU0 macro code).
-f32 func_00207260(void) {
+f32 vu0_rand01(void) {
     f32 r;
     asm volatile(
         "addi $8, $0, -1\n\t"
@@ -348,18 +348,18 @@ f32 func_00207260(void) {
 
 // 002072a8 (was src/anon/batch_w45.cpp)
 namespace n002072a8 {
-f32 func_00207260(void) asm("func_00207260");
+f32 vu0_rand01(void) asm("vu0_rand01");
 /*TARGET 002072a8*/
 // 0x001eb228: definition moved into src/anon/unit_001e8ac8.cpp
 
 // random value in about [-n/2, 3n/2)
-s8 func_002072a8(u8 n) asm("func_002072a8");
+s8 rand_spread_s8(u8 n) asm("rand_spread_s8");
 // 0x001eb228: definition moved into src/anon/unit_001e8ac8.cpp
 
 // random value in about [-n/2, 3n/2)
-s8 func_002072a8(u8 n) {
-    func_00207260();
-    return (s8)(s32)((f32)(n * 2) * func_00207260() - (f32)(n >> 1));
+s8 rand_spread_s8(u8 n) {
+    vu0_rand01();
+    return (s8)(s32)((f32)(n * 2) * vu0_rand01() - (f32)(n >> 1));
 }
 }  // namespace n002072a8
 

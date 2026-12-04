@@ -10,8 +10,8 @@ typedef struct { s8 v[32]; } __attribute__((aligned(16))) Swz222aa8;
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V222aa8;
 extern Swz222aa8 D_0035da40 asm("D_0035da40");
 extern s8 D_0035da60[] asm("D_0035da60");
-void* func_0020eaf8(s32) asm("func_0020eaf8");
-void func_0020ebd8(s32) asm("func_0020ebd8");
+void* spr_alloc(s32) asm("spr_alloc");
+void spr_free(s32) asm("spr_free");
 void sceVu0SubVector(V222aa8*, V222aa8*, V222aa8*) asm("sceVu0SubVector");
 void sceVu0DivVector(V222aa8*, V222aa8*, f32) asm("sceVu0DivVector");
 void sceVu0AddVector(V222aa8*, V222aa8*, V222aa8*) asm("sceVu0AddVector");
@@ -22,7 +22,7 @@ void func_00222aa8(u32 colA, u32 colB, u32* clut, f32 pos) asm("func_00222aa8");
 /* __fixunssfsi in the game image */
 void func_00222aa8(u32 colA, u32 colB, u32* clut, f32 pos)
 {
-    Swz222aa8* sw = (Swz222aa8*)func_0020eaf8(32);
+    Swz222aa8* sw = (Swz222aa8*)spr_alloc(32);
     s32 n, i;
     u32* p;
     f32 len;
@@ -66,7 +66,7 @@ void func_00222aa8(u32 colA, u32 colB, u32* clut, f32 pos)
         sceVu0AddVector(&c, &c, &d);
         p += sw->v[i & 31];
     }
-    func_0020ebd8(32);
+    spr_free(32);
 }
 }  // namespace n00222aa8
 
@@ -172,12 +172,12 @@ struct W2042A { u8 p0[0x20]; void* m20; u8 p24[4]; void* m28; u8 p2c[0x10]; s32 
 struct W2042P { u64 a0, a8, a10, a18, a20, a28, a30, a38, a40, a48, a50, a58, a60, a68; s32 b70, b74; u64 a78; s32 b80, b84; };
 extern s32 D_01da8bf0 asm("D_01da8bf0");
 extern s32 D_01da8bf4 asm("D_01da8bf4");
-void* func_0020eaf8(s32) asm("func_0020eaf8");
-void func_0020ebd8(s32) asm("func_0020ebd8");
+void* spr_alloc(s32) asm("spr_alloc");
+void spr_free(s32) asm("spr_free");
 /*TARGET 00222f88*/
 void func_00222f88(W2042A* a) asm("func_00222f88");
 void func_00222f88(W2042A* a) {
-    W2042P* p = (W2042P*)func_0020eaf8(0x90);
+    W2042P* p = (W2042P*)spr_alloc(0x90);
     p->a0 = (1ULL << 62) | 1;
     p->a8 = 0xeeee;
     p->a10 = (a->m40 & ~(0xffULL << 26)) | (0x55ULL << 27);
@@ -214,7 +214,7 @@ void func_00222f88(W2042A* a) {
         "vmul.y $vf15,$vf15,$vf2\n\tvmul.x $vf17,$vf17,$vf2\n\t"
         "lui $2,0x4580\n\tqmtc2 $2,$vf28\n\tvaddx.y $vf28,$vf0,$vf28x\n\tvaddw.z $vf26,$vf0,$vf0w\n\tvsubw.w $vf30,$vf0,$vf0w"
         : : "r"(p), "r"(q20), "r"(q28), "r"(a) : "$2", "memory");
-    func_0020ebd8(0x90);
+    spr_free(0x90);
 }
 }  // namespace n00222f88
 

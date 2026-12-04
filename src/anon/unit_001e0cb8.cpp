@@ -1560,14 +1560,14 @@ void func_001e2b78(BD_VALUE* bd) { pppAlloc(bd); }
 namespace n001e2b90 {
 extern u32 D_01d9eaa8 asm("D_01d9eaa8");
 u32 func_0020df70(...) asm("func_0020df70");
-u32 func_0020e758(...) asm("func_0020e758");
+u32 dma_pri_list_send(...) asm("dma_pri_list_send");
 /*TARGET 001e2b90*/
 void func_001e2b90(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001e2b90jjjjjjjj");
 void func_001e2b90(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
     r14 = D_01d9eaa8;
     if (r14 != 0u) {
-    u32 (*fp_call0_0020e758)() = (u32(*)())func_0020e758;
+    u32 (*fp_call0_0020e758)() = (u32(*)())dma_pri_list_send;
         ((void(*)())fp_call0_0020e758)();
     u32 (*fp_call0_0020df70)() = (u32(*)())func_0020df70;
         ((void(*)())fp_call0_0020df70)();
@@ -1617,12 +1617,12 @@ static inline void assert_fail_1e2c00(const char* e, const char* f, s32 l) {
     printf(D_0036e998, f, l);  // device_vprintf_va
     asm volatile("break");
 }
-u8 func_001e7cc0(void*) asm("func_001e7cc0");
+u8 ppp_part_mng_free_all(void*) asm("ppp_part_mng_free_all");
 /*TARGET 001e2c00*/
 u8 func_001e2c00(void* pMng) asm("func_001e2c00");
 u8 func_001e2c00(void* pMng) {
     if (!pMng) assert_fail_1e2c00(D_0036e9c0, D_0036e9d0, 357);
-    return func_001e7cc0(pMng);
+    return ppp_part_mng_free_all(pMng);
 }
 }  // namespace n001e2c00
 
@@ -2644,9 +2644,9 @@ void sceGsExecLoadImage(void*, void*) asm("sceGsExecLoadImage");
 extern u8 D_01d9e3f0 asm("D_01d9e3f0");
 /*TARGET 001e5220*/
 // Draws an entry: the first value is shifted by d and rebased (12288 or 10752) before the call.
-void func_001e5220(s16* p, s16 d) asm("func_001e5220");
+void ppp_tex_load_image(s16* p, s16 d) asm("ppp_tex_load_image");
 // Draws an entry: the first value is shifted by d and rebased (12288 or 10752) before the call.
-void func_001e5220(s16* p, s16 d) {
+void ppp_tex_load_image(s16* p, s16 d) {
     NoTail_w3727 nt;
     s16 a = p[0];
     if (a >= 12288) a = a + d - 12288; else a = a + d - 10752;
@@ -2680,8 +2680,8 @@ static inline void assert_fail_1e52b8(const char* e, const char* f, s32 l) {
 }
 struct NoTail52b8 { ~NoTail52b8() {} };
 /*TARGET 001e52b8*/
-void func_001e52b8(u8* p, s16 off) asm("func_001e52b8");
-void func_001e52b8(u8* p, s16 off) {
+void ppp_clut_load_image(u8* p, s16 off) asm("ppp_clut_load_image");
+void ppp_clut_load_image(u8* p, s16 off) {
     NoTail52b8 nt;
     s16 v = ((PppImageHdr*)p)->field_2;
     if (!p) assert_fail_1e52b8(D_0036edb0, D_0036e9d0, 1511);
@@ -2726,12 +2726,12 @@ static inline void ryjAssert5(const char* f1, const char* e, const char* f2, con
 void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
 s32* ppp_counted_list_skip(void*, s32) asm("_Z21ppp_counted_list_skipji");
-/*AMBIG-MULTI*/ /* func_001e5458 */
+/*AMBIG-MULTI*/ /* ppp_dpd_load_textures_masked */
 extern "C" char D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ed60[];
-void func_001e5220(u32, s32) asm("func_001e5220");
+void ppp_tex_load_image(u32, s32) asm("ppp_tex_load_image");
 /*TARGET 001e5458*/
-void func_001e5458(u32* p, u8* bits, s16 k) asm("func_001e5458");
-void func_001e5458(u32* p, u8* bits, s16 k) {
+void ppp_dpd_load_textures_masked(u32* p, u8* bits, s16 k) asm("ppp_dpd_load_textures_masked");
+void ppp_dpd_load_textures_masked(u32* p, u8* bits, s16 k) {
     s32 n, i;
     u32 m = 0;
     ASSERT(p != 0, D_0036ed60, 1565);
@@ -2745,7 +2745,7 @@ void func_001e5458(u32* p, u8* bits, s16 k) {
         ASSERT5(by < 16, D_0036ec58, 1579);
         ASSERT5(by >= 0, D_0036ec70, 1579);
         if (bi == 0) m = bits[by];
-        if ((u8)(m & 1)) func_001e5220(v, k);
+        if ((u8)(m & 1)) ppp_tex_load_image(v, k);
         m >>= 1;
     }
 }
@@ -2759,15 +2759,15 @@ extern "C" char D_0036e978[], D_0036ed60[], D_0036e998[], D_0036e9d0[], D_0036ec
 void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
 s32* ppp_counted_list_skip(void*, s32) asm("ppp_counted_list_skip");
-void func_001e5220(s32, s32) asm("func_001e5220");
+void ppp_tex_load_image(s32, s32) asm("ppp_tex_load_image");
 static inline void assert_fail_1e5610(const char* e, const char* f, s32 l) {
     printf(D_0036e978, e);  // device_vprintf_va
     printf(D_0036e998, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 /*TARGET 001e5610*/
-void func_001e5610(s32* p) asm("func_001e5610");
-void func_001e5610(s32* p) {
+void ppp_dpd_load_textures(s32* p) asm("ppp_dpd_load_textures");
+void ppp_dpd_load_textures(s32* p) {
     s32 v;
     if (!p) assert_fail_1e5610(D_0036ed60, D_0036e9d0, 1596);
     p = ppp_counted_list_skip(ppp_counted_list_items(p), 1);
@@ -2775,7 +2775,7 @@ void func_001e5610(s32* p) {
     for (s32 i = 0; i < n; i++) {
         v = *p++;
         if (v & 0xf) assert_fail_1e5610(D_0036ec40, D_0036e9d0, 1607);
-        func_001e5220(v, 0x2800);
+        ppp_tex_load_image(v, 0x2800);
     }
 }
 }  // namespace n001e5610
@@ -2795,13 +2795,13 @@ static inline void ryjAssert5(const char* f1, const char* e, const char* f2, con
 void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
 s32* ppp_counted_list_skip(void*, s32) asm("_Z21ppp_counted_list_skipji");
-/*AMBIG-MULTI*/ /* func_001e5458 */
+/*AMBIG-MULTI*/ /* ppp_dpd_load_textures_masked */
 extern "C" char D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ed60[];
-/* func_001e5718 */
-void func_001e52b8(u32, s32) asm("func_001e52b8");
+/* ppp_dpd_load_cluts_masked */
+void ppp_clut_load_image(u32, s32) asm("ppp_clut_load_image");
 /*TARGET 001e5718*/
-void func_001e5718(u32* p, u8* bits, s16 k) asm("func_001e5718");
-void func_001e5718(u32* p, u8* bits, s16 k) {
+void ppp_dpd_load_cluts_masked(u32* p, u8* bits, s16 k) asm("ppp_dpd_load_cluts_masked");
+void ppp_dpd_load_cluts_masked(u32* p, u8* bits, s16 k) {
     s32 n, i;
     u32 m = 0;
     if (p) {
@@ -2816,7 +2816,7 @@ void func_001e5718(u32* p, u8* bits, s16 k) {
             ASSERT5(by < 16, D_0036ec58, 1639);
             ASSERT5(by >= 0, D_0036ec70, 1639);
             if (bi == 0) m = bits[by];
-            if ((u8)(m & 1)) func_001e52b8(v, k);
+            if ((u8)(m & 1)) ppp_clut_load_image(v, k);
             m >>= 1;
         }
     }
@@ -2838,15 +2838,15 @@ static inline void ryjAssert(const char* e, const char* f, s32 l) {
 void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
 s32* ppp_counted_list_skip(void*, s32) asm("_Z21ppp_counted_list_skipji");
-/*AMBIG-MULTI*/ /* func_001e5458 */
+/*AMBIG-MULTI*/ /* ppp_dpd_load_textures_masked */
 extern "C" char D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ed60[];
-/* func_001e5718 */
-void func_001e52b8(u32, s32) asm("func_001e52b8");
+/* ppp_dpd_load_cluts_masked */
+void ppp_clut_load_image(u32, s32) asm("ppp_clut_load_image");
 /*TARGET 001e5898*/
-/* func_001e5898 */
-void func_001e5898(u32* p) asm("func_001e5898");
-/* func_001e5898 */
-void func_001e5898(u32* p) {
+/* ppp_dpd_load_cluts */
+void ppp_dpd_load_cluts(u32* p) asm("ppp_dpd_load_cluts");
+/* ppp_dpd_load_cluts */
+void ppp_dpd_load_cluts(u32* p) {
     s32 n, i;
     if (p) {
         p = (u32*)ppp_counted_list_items(p);
@@ -2855,7 +2855,7 @@ void func_001e5898(u32* p) {
         for (i = 0; i < n; i++) {
             u32 v = *p++;
             ASSERT(!(v & 0xf), D_0036ec40, 1669);
-            func_001e52b8(v, 0x3d00);
+            ppp_clut_load_image(v, 0x3d00);
         }
     }
 }
@@ -2880,8 +2880,8 @@ void obj_clear_header(u32 a0) {  // obj_clear_header
 namespace n001e5990 {
 void obj_clear_header(u32 a0) asm("_Z16obj_clear_headerj");
 /*TARGET 001e5990*/
-void func_001e5990(u32 a0) asm("_Z13func_001e5990j");
-void func_001e5990(u32 a0) {
+void ppp_vcache_init(u32 a0) asm("_Z15ppp_vcache_initj");
+void ppp_vcache_init(u32 a0) {
     s32 s0 = (s32)a0;
     s32 s1 = (s32)a0 + 816;
     s32 s2 = (s32)a0;
@@ -2931,8 +2931,8 @@ static inline void ryj001e5a00(const char* e, const char* f, u32 l)
 #define ASSERT(c, s, line) if (!(c)) ryj001e5a00(s, D_0036e9d0, line)
 #define BLOCK_MAX 40
 /*TARGET 001e5a00*/
-s32 func_001e5a00(VCache* pVcache, s32 nBlockMax, ParInfo* pPar, u8 nBlock) asm("func_001e5a00");
-s32 func_001e5a00(VCache* pVcache, s32 nBlockMax, ParInfo* pPar, u8 nBlock)
+s32 ppp_vcache_alloc(VCache* pVcache, s32 nBlockMax, ParInfo* pPar, u8 nBlock) asm("ppp_vcache_alloc");
+s32 ppp_vcache_alloc(VCache* pVcache, s32 nBlockMax, ParInfo* pPar, u8 nBlock)
 {
     s32 nMax = BLOCK_MAX;
     u8 abUse[nMax];
@@ -3037,13 +3037,13 @@ s32 func_001e5a00(VCache* pVcache, s32 nBlockMax, ParInfo* pPar, u8 nBlock)
 
 // 001e5f40 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001e5f40 {
-s32 func_001e5a00(...) asm("func_001e5a00");
+s32 ppp_vcache_alloc(...) asm("ppp_vcache_alloc");
 /*TARGET 001e5f40*/
-void func_001e5f40(u32 a0, u32 a1) asm("_Z13func_001e5f40jj");
-void func_001e5f40(u32 a0, u32 a1) {
+void ppp_vcache_alloc_tex(u32 a0, u32 a1) asm("_Z20ppp_vcache_alloc_texjj");
+void ppp_vcache_alloc_tex(u32 a0, u32 a1) {
     u32 s0 = a1;
     u32 a3 = (u32)(((PppPartMng*)a1)->field_91);
-    s32 v0 = func_001e5a00(a0, 34u, s0, a3);
+    s32 v0 = ppp_vcache_alloc(a0, 34u, s0, a3);
     if (v0 < 0) {
         ((PppPartMng*)s0)->field_9c = (u16)0u;
         return;
@@ -3056,14 +3056,14 @@ void func_001e5f40(u32 a0, u32 a1) {
 
 // 001e5f88 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001e5f88 {
-s32 func_001e5a00(...) asm("func_001e5a00");
+s32 ppp_vcache_alloc(...) asm("ppp_vcache_alloc");
 /*TARGET 001e5f88*/
-void func_001e5f88(u32 a0, u32 a1) asm("_Z13func_001e5f88jj");
-void func_001e5f88(u32 a0, u32 a1) {
+void ppp_vcache_alloc_clut(u32 a0, u32 a1) asm("_Z21ppp_vcache_alloc_clutjj");
+void ppp_vcache_alloc_clut(u32 a0, u32 a1) {
     a0 = (u32)((s32)a0 + (816));
     u32 s0 = a1;
     u32 a3 = (u32)(((PppPartMng*)a1)->field_92);
-    s32 v0 = func_001e5a00(a0, 20u, s0, a3);
+    s32 v0 = ppp_vcache_alloc(a0, 20u, s0, a3);
     if (v0 < 0) {
         ((PppPartMng*)s0)->field_9e = (u16)0u;
         return;
@@ -3144,10 +3144,10 @@ extern Pair72 D_00354bf0[] asm("D_00354bf0");
 /*TARGET 001e60b0*/
 // 0x001d18c0: definition moved into src/anon/unit_001d14e0.cpp
 
-void func_001e60b0(void) asm("func_001e60b0");
+void ppp_dec_all_timers(void) asm("ppp_dec_all_timers");
 // 0x001d18c0: definition moved into src/anon/unit_001d14e0.cpp
 
-void func_001e60b0(void) {
+void ppp_dec_all_timers(void) {
     for (Pair72* e = D_00354bf0; e->id >= 0; e++) {
         obj_dec_timer(e->x);  // obj_dec_timer
         obj_dec_timer(e->y);  // obj_dec_timer
@@ -3223,13 +3223,13 @@ void func_001e6230(s32* a, s32* b) { *a = D_01d9e6c4; *b = D_00352c40; }
 
 // 001e6250 (was src/anon/batch_w8.cpp)
 namespace n001e6250 {
-void func_001e60b0(void) asm("func_001e60b0");
+void ppp_dec_all_timers(void) asm("ppp_dec_all_timers");
 struct S354690 { u32 a; s32 b; };
 extern S354690 D_00354690 asm("D_00354690");
 /*TARGET 001e6250*/
 void func_001e6250(void) asm("func_001e6250");
 void func_001e6250(void) {
-    func_001e60b0();
+    ppp_dec_all_timers();
     D_00354690.a = 0;
     D_00354690.b = -1;
 }
@@ -3278,7 +3278,7 @@ void func_001e6038(Part1e6280*) asm("func_001e6038");
 void func_001e41e0(Part1e6280*) asm("func_001e41e0");
 void func_001e8bb8(Part1e6280*) asm("func_001e8bb8");
 s32 func_001e8c28(Part1e6280*, s32) asm("func_001e8c28");
-void func_001e7cc0(Part1e6280*) asm("func_001e7cc0");
+void ppp_part_mng_free_all(Part1e6280*) asm("ppp_part_mng_free_all");
 static inline void timeEnd1e6280(PartTime1e6280* t)
 {
     t->cur += *(s32*)0x10000000 - t->start;
@@ -3325,7 +3325,7 @@ s32 pppPartCalc(Part1e6280* p, s32 force)
         s32 z; while ((z = p->steps <= 0) < 1) {
             func_001e8bb8(p);
             if (func_001e8c28(p, 0)) {
-                func_001e7cc0(p);
+                ppp_part_mng_free_all(p);
                 stop = 1;
                 ret = 0;
                 break;
@@ -3336,7 +3336,7 @@ s32 pppPartCalc(Part1e6280* p, s32 force)
             for (p->acc -= 2.0f; 2.0f <= p->acc; p->acc -= 2.0f) {
                 func_001e8bb8(p);
                 if (func_001e8c28(p, 0)) {
-                    func_001e7cc0(p);
+                    ppp_part_mng_free_all(p);
                     stop = 1;
                     ret = 0;
                     break;
@@ -3373,19 +3373,19 @@ extern u8 D_00354698[] asm("D_00354698");
 extern u32 D_00354648 asm("D_00354648");
 extern u32 D_003591c8 asm("D_003591c8");
 extern u8 D_00354650[] asm("D_00354650");
-void func_001e5990(void*) asm("func_001e5990");
-void func_001e5610(u32) asm("func_001e5610");
-void func_001e5898(u32) asm("func_001e5898");
+void ppp_vcache_init(void*) asm("ppp_vcache_init");
+void ppp_dpd_load_textures(u32) asm("ppp_dpd_load_textures");
+void ppp_dpd_load_cluts(u32) asm("ppp_dpd_load_cluts");
 void sceGsSyncPath(u32, u32) asm("sceGsSyncPath");
 void FlushCache(s32) asm("FlushCache");
 void sceDmaSend(u32, void*) asm("sceDmaSend");
 /*TARGET 001e65d0*/
-void func_001e65d0(void) asm("func_001e65d0");
-void func_001e65d0(void)
+void ppp_vram_restore(void) asm("ppp_vram_restore");
+void ppp_vram_restore(void)
 {
-    func_001e5990(D_00354698);
-    func_001e5610(D_00354648);
-    func_001e5898(D_00354648);
+    ppp_vcache_init(D_00354698);
+    ppp_dpd_load_textures(D_00354648);
+    ppp_dpd_load_cluts(D_00354648);
     sceGsSyncPath(0, 0);
     FlushCache(0);
     sceDmaSend(D_003591c8, D_00354650);
@@ -3405,13 +3405,13 @@ void func_001e6630(BD_VALUE* bd) { func_0020dff0(bd); }
 namespace n001e6648 {
 extern u32 D_01d9e6b4 asm("D_01d9e6b4");
 extern u8 D_01d9e6b0 asm("D_01d9e6b0");
-void func_001e65d0(void) asm("func_001e65d0");
+void ppp_vram_restore(void) asm("ppp_vram_restore");
 void func_001e6630(void) asm("func_001e6630");
 void func_0021c9b0(void) asm("func_0021c9b0");
 /*TARGET 001e6648*/
 void pppInitDraw(void) asm("pppInitDraw");
 void pppInitDraw(void) {
-    func_001e65d0();
+    ppp_vram_restore();
     func_001e6630();
     func_0021c9b0();
     D_01d9e6b4 = 0;
@@ -3488,11 +3488,11 @@ extern char D_0036e9d0[] asm("D_0036e9d0");
 void printf(const char*, ...) asm("printf");
 void func_001e41e0(Part1e66e8*) asm("func_001e41e0");
 s32 func_001e8c28(Part1e66e8*, s32) asm("func_001e8c28");
-void func_001e7cc0(Part1e66e8*) asm("func_001e7cc0");
-void func_001e5f40(u8*, Part1e66e8*) asm("func_001e5f40");
-void func_001e5f88(u8*, Part1e66e8*) asm("func_001e5f88");
-void func_001e5458(s32, u8*, s32) asm("func_001e5458");
-void func_001e5718(s32, u8*, s32) asm("func_001e5718");
+void ppp_part_mng_free_all(Part1e66e8*) asm("ppp_part_mng_free_all");
+void ppp_vcache_alloc_tex(u8*, Part1e66e8*) asm("ppp_vcache_alloc_tex");
+void ppp_vcache_alloc_clut(u8*, Part1e66e8*) asm("ppp_vcache_alloc_clut");
+void ppp_dpd_load_textures_masked(s32, u8*, s32) asm("ppp_dpd_load_textures_masked");
+void ppp_dpd_load_cluts_masked(s32, u8*, s32) asm("ppp_dpd_load_cluts_masked");
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 void func_003058a0(s32) asm("func_003058a0");
 void sceDmaSend(s32, u8*) asm("sceDmaSend");
@@ -3545,7 +3545,7 @@ s32 pppPartDraw(Part1e66e8* p)
         if (D_00354690.id == p->id) same = D_00354690.sub == p->sub;
         if (!same) func_001e41e0(p);
         if (func_001e8c28(p, 0)) {
-            func_001e7cc0(p);
+            ppp_part_mng_free_all(p);
             ret = 0;
         }
         D_00354690.id = p->id;
@@ -3555,12 +3555,12 @@ s32 pppPartDraw(Part1e66e8* p)
         if (D_00354690.id == p->id) same = D_00354690.sub == p->sub;
         if (!same) func_001e41e0(p);
         if (p->b145) {
-            func_001e5f40(D_00354698, p);
-            func_001e5f88(D_00354698, p);
+            ppp_vcache_alloc_tex(D_00354698, p);
+            ppp_vcache_alloc_clut(D_00354698, p);
             PartTime1e66e8* ts = &p->tSetup;
             timeStart1e66e8(ts);
-            if (p->u.h.h156) func_001e5458(p->id, p->own->m176, p->u.h.h156);
-            if (p->u.h.h158) func_001e5718(p->id, p->own->m176, p->u.h.h158);
+            if (p->u.h.h156) ppp_dpd_load_textures_masked(p->id, p->own->m176, p->u.h.h156);
+            if (p->u.h.h158) ppp_dpd_load_cluts_masked(p->id, p->own->m176, p->u.h.h158);
             timeEnd1e66e8(ts);
             if (p->u.gs & 0xffffffff00000000ULL) {
                 sceGsSyncPath(0, 0);
@@ -3577,7 +3577,7 @@ s32 pppPartDraw(Part1e66e8* p)
         D_01d9eaa8 = 0;
         D_01d9eaa4 = D_01d9eaac;
         if (func_001e8c28(p, 1)) {
-            func_001e7cc0(p);
+            ppp_part_mng_free_all(p);
             ret = 0;
         }
         timeEnd1e66e8(t);
@@ -4062,9 +4062,9 @@ static inline s32 PathBusy1e7(void) {
 }
 /*TARGET 001e72a8*/
 // Kicks a GIF PATH3 transfer of the given packet once all paths are idle (skips if already sent).
-void func_001e72a8(u32 addr) asm("func_001e72a8");
+void vif1_dma_kick_if_new(u32 addr) asm("vif1_dma_kick_if_new");
 // Kicks a GIF PATH3 transfer of the given packet once all paths are idle (skips if already sent).
-void func_001e72a8(u32 addr) {
+void vif1_dma_kick_if_new(u32 addr) {
     sceGsSyncPath(0, 0);
     if (D_01d9e6b4 != addr) {
         while (PathBusy1e7()) {}
@@ -4096,8 +4096,8 @@ void func_001e73e8(const char* e, const char* f, s32 l)
 // 001e7440 (was src/anon/batch_w1669.cpp)
 namespace n001e7440 {
 /*TARGET 001e7440*/
-void func_001e7440(void) asm("func_001e7440");
-void func_001e7440(void) {
+void gif_dma_wait(void) asm("gif_dma_wait");
+void gif_dma_wait(void) {
     u32 x;
     do { x = *(volatile u32*)0x1000a000 & 0x100;  } while (x);
 }
@@ -4124,8 +4124,8 @@ void dma_wait_and_send(u32 a) {
 // 001e74d8 (was src/anon/auto80_199_queue.cpp)
 namespace n001e74d8 {
 /*TARGET 001e74d8*/
-void func_001e74d8(u32 a0) asm("_Z13func_001e74d8j");
-void func_001e74d8(u32 a0) {
+void vif1_dma_send_sync(u32 a0) asm("_Z18vif1_dma_send_syncj");
+void vif1_dma_send_sync(u32 a0) {
     u32 s0 = a0;
     volatile u32* st = (u32*)0x10003c00;
     while ((*st & 3) != 0) {
@@ -4162,10 +4162,10 @@ namespace n001e75a8 {
 /*TARGET 001e75a8*/
 // --------------------
 // Wait for VIF1 DMA / GIF DMA / VIF1 / VU1 idle, then start VIF1 DMA (chain mode) at tadr.
-void func_001e75a8(u32 tadr) asm("func_001e75a8");
+void vif1_dma_kick_chain(u32 tadr) asm("vif1_dma_kick_chain");
 // --------------------
 // Wait for VIF1 DMA / GIF DMA / VIF1 / VU1 idle, then start VIF1 DMA (chain mode) at tadr.
-void func_001e75a8(u32 tadr)
+void vif1_dma_kick_chain(u32 tadr)
 {
     s32 busy;
     do {
@@ -4487,8 +4487,8 @@ void pppAllFreePObject(void*) asm("pppAllFreePObject");
 void pppFree(u32, u32) asm("pppFree");
 extern u32 D_01d9e6e4 asm("D_01d9e6e4");
 /*TARGET 001e7cc0*/
-void func_001e7cc0(u8* p) asm("func_001e7cc0");
-void func_001e7cc0(u8* p) {
+void ppp_part_mng_free_all(u8* p) asm("ppp_part_mng_free_all");
+void ppp_part_mng_free_all(u8* p) {
     PppPartMng* m = (PppPartMng*)p;
     u8* o = m->first;
     while (o) {
@@ -4518,9 +4518,9 @@ f32 sceVu0InnerProduct(void*) asm("sceVu0InnerProduct");
 void sceVu0Normalize(void*, void*) asm("sceVu0Normalize");
 /*TARGET 001e7d20*/
 // Normalised direction (xyz) and length (w); +z when the length is zero.
-void func_001e7d20(f32* out, void* v) asm("func_001e7d20");
+void vec3_normalize_len_w(f32* out, void* v) asm("vec3_normalize_len_w");
 // Normalised direction (xyz) and length (w); +z when the length is zero.
-void func_001e7d20(f32* out, void* v) {
+void vec3_normalize_len_w(f32* out, void* v) {
     f32 l = sceVu0InnerProduct(v);  // vec3_dot
     if (0.0f < l) {
         f32 s = __builtin_sqrtf(l);
@@ -4566,7 +4566,7 @@ void sceVu0RotMatrixY(M1e7da8*, M1e7da8*, f32) asm("sceVu0RotMatrixY");
 void sceVu0RotMatrixZ(M1e7da8*, M1e7da8*, f32) asm("sceVu0RotMatrixZ");
 void pppGetRotMatrixXYZ(M1e7da8*, void*) asm("pppGetRotMatrixXYZ");
 void sceVu0MulMatrix(M1e7da8*, M1e7da8*, M1e7da8*) asm("sceVu0MulMatrix");
-void func_001e7d20(V1e7da8*, V1e7da8*) asm("func_001e7d20");
+void vec3_normalize_len_w(V1e7da8*, V1e7da8*) asm("vec3_normalize_len_w");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 f32 to_2f9268(f32) asm("to_2f9268");
 void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
@@ -4625,7 +4625,7 @@ void pppSetMatrix(Part1e7da8* p)
         asm("" : : "r"(off));
     }
     for (i = 0; i < 3; i++) {
-        func_001e7d20(&o.r[i], (V1e7da8*)((i << 4) + (u32)&D_01d9e6f0));
+        vec3_normalize_len_w(&o.r[i], (V1e7da8*)((i << 4) + (u32)&D_01d9e6f0));
         D_00354be0[i] = o.r[i].w;
         o.r[i].w = 0.0f;
     }

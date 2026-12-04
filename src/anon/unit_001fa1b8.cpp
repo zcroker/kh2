@@ -137,8 +137,8 @@ extern u64 D_00352c18 asm("D_00352c18");
 void sceVu0ApplyMatrix(V1fa2b0*, V1fa2b0*, V1fa2b0*) asm("sceVu0ApplyMatrix");
 void func_00222f88(Req1fa2b0*) asm("func_00222f88");
 s32 func_002231b8(Req1fa2b0*) asm("func_002231b8");
-void func_0020e7a8(u32, u32, s32, s32) asm("func_0020e7a8");
-void func_0020e858(u32, u32, s32, s32) asm("func_0020e858");
+void dma_pri_list_add(u32, u32, s32, s32) asm("dma_pri_list_add");
+void dma_pri_list256_add(u32, u32, s32, s32) asm("dma_pri_list256_add");
 /*TARGET 001fa2b0*/
 void pppKeShpDttDraw(u8* base, Ent1fa2b0* e, Ctx1fa2b0* c) asm("pppKeShpDttDraw");
 void pppKeShpDttDraw(u8* base, Ent1fa2b0* e, Ctx1fa2b0* c)
@@ -193,8 +193,8 @@ void pppKeShpDttDraw(u8* base, Ent1fa2b0* e, Ctx1fa2b0* c)
     *(s32*)&r.b.w = e->b25;
     func_00222f88(&r);
     if (func_002231b8(&r)) {
-        if (e->b25 & 2) func_0020e7a8(D_01d9eaa4, (r.w36 - D_01d9eaa4) >> 4, 4, 0);
-        else func_0020e858(D_01d9eaa4, (r.w36 - D_01d9eaa4) >> 4, r.w44 / 12288, 0);
+        if (e->b25 & 2) dma_pri_list_add(D_01d9eaa4, (r.w36 - D_01d9eaa4) >> 4, 4, 0);
+        else dma_pri_list256_add(D_01d9eaa4, (r.w36 - D_01d9eaa4) >> 4, r.w44 / 12288, 0);
         D_01d9eaa8 += r.w36 - D_01d9eaa4;
         D_01d9eaa4 = r.w36;
     }
@@ -287,8 +287,8 @@ void func_001fa790(u8* self, PppPrgCtx* t) {
 namespace n001fa7b0 {
 extern u32 D_01d9e6e4 asm("D_01d9e6e4");
 /*TARGET 001fa7b0*/
-void func_001fa7b0(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z13func_001fa7b0jjj");
-void func_001fa7b0(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
+void ke_lns_arnd_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z24ke_lns_arnd_update_shapejjj");
+void ke_lns_arnd_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
     s32* t3 = a2->off;
     u32 t5 = a1->id;
     u32 t7 = t3[0];
@@ -329,12 +329,12 @@ void func_001fa7b0(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
 
 // 001fa830 (was src/anon/tiny.cpp)
 namespace n001fa830 {
-void func_001fa7b0(void*) asm("_Z13func_001fa7b0Pv");
+void ke_lns_arnd_update_shape(void*) asm("_Z24ke_lns_arnd_update_shapePv");
 /*TARGET 001fa830*/
 // 0x001e6630: definition moved into src/anon/unit_001e0cb8.cpp
 void pppKeLnsArnd(BD_VALUE* bd) asm("_Z12pppKeLnsArndP8BD_VALUE");
 // 0x001e6630: definition moved into src/anon/unit_001e0cb8.cpp
-void pppKeLnsArnd(BD_VALUE* bd) { func_001fa7b0(bd); }
+void pppKeLnsArnd(BD_VALUE* bd) { ke_lns_arnd_update_shape(bd); }
 }  // namespace n001fa830
 
 // 001fa848 (gap, written for the unit)
@@ -429,7 +429,7 @@ struct Spr { u8* p; u8 c[4]; void* tex; f32 f; f32 h; void* uv; };
 extern PppMgr* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
 extern u8 D_00354be0[] asm("D_00354be0");
-void func_0021f620(Spr*, s32) asm("func_0021f620");
+void KeLnsClm_Draw(Spr*, s32) asm("KeLnsClm_Draw");
 void func_001faa18(u8* o, Prm* prm, PppPrgCtx* c) asm("func_001faa18");
 void func_001faa18(u8* o, Prm* prm, PppPrgCtx* c) {
     Spr s;
@@ -443,7 +443,7 @@ void func_001faa18(u8* o, Prm* prm, PppPrgCtx* c) {
     s.tex = D_01d9e8c0;
     s.p = o + *c->off + 160;
     s.uv = D_00354be0;
-    func_0021f620(&s, 0);
+    KeLnsClm_Draw(&s, 0);
 }
 }  // namespace n001faa18
 
@@ -466,10 +466,10 @@ extern PppDataHdr* D_01d9e6e4 asm("D_01d9e6e4");
 void KeLnsCrn_SetShp(void*, u32) asm("KeLnsCrn_SetShp");
 // 0x001e7d20: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_001fab48(u8* a, PppPrmLnsShp* b, PppPrgCtx* c) asm("_Z13func_001fab48Pv");
+void ke_lns_crn_update_shape(u8* a, PppPrmLnsShp* b, PppPrgCtx* c) asm("_Z23ke_lns_crn_update_shapePv");
 /*TARGET 001fab48*/
-void func_001fab48(u8* a, PppPrmLnsShp* b, PppPrgCtx* c) asm("_Z13func_001fab48Pv");
-void func_001fab48(u8* a, PppPrmLnsShp* b, PppPrgCtx* c) {
+void ke_lns_crn_update_shape(u8* a, PppPrmLnsShp* b, PppPrgCtx* c) asm("_Z23ke_lns_crn_update_shapePv");
+void ke_lns_crn_update_shape(u8* a, PppPrmLnsShp* b, PppPrgCtx* c) {
     u32* offs = (u32*)c->off;
     u8* t = a + offs[0];
     PppWorkLnsShp* q = (PppWorkLnsShp*)(t + 160);
@@ -486,10 +486,10 @@ void func_001fab48(u8* a, PppPrmLnsShp* b, PppPrgCtx* c) {
 
 // 001fabc8 (was src/anon/tiny.cpp)
 namespace n001fabc8 {
-void func_001fab48(void*) asm("_Z13func_001fab48Pv");
+void ke_lns_crn_update_shape(void*) asm("_Z23ke_lns_crn_update_shapePv");
 /*TARGET 001fabc8*/
 void pppKeLnsCrn(BD_VALUE* bd) asm("_Z11pppKeLnsCrnP8BD_VALUE");
-void pppKeLnsCrn(BD_VALUE* bd) { func_001fab48(bd); }
+void pppKeLnsCrn(BD_VALUE* bd) { ke_lns_crn_update_shape(bd); }
 }  // namespace n001fabc8
 
 // 001fabe0 (gap, written for the unit)
@@ -534,8 +534,8 @@ void pppKeLnsCrnCon(u8* base, PppPrgCtx* o) {
 namespace n001facf8 {
 extern u32 D_01d9e6e4 asm("D_01d9e6e4");
 /*TARGET 001facf8*/
-void func_001facf8(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z13func_001facf8jjj");
-void func_001facf8(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
+void ke_lns_fls_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z23ke_lns_fls_update_shapejjj");
+void ke_lns_fls_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
     s32* t3 = a2->off;
     u32 t5 = a1->id;
     u32 t7 = t3[0];
@@ -576,10 +576,10 @@ void func_001facf8(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
 
 // 001fad78 (was src/anon/tiny.cpp)
 namespace n001fad78 {
-void func_001facf8(void*) asm("_Z13func_001facf8Pv");
+void ke_lns_fls_update_shape(void*) asm("_Z23ke_lns_fls_update_shapePv");
 /*TARGET 001fad78*/
 void pppKeLnsFls(BD_VALUE* bd) asm("_Z11pppKeLnsFlsP8BD_VALUE");
-void pppKeLnsFls(BD_VALUE* bd) { func_001facf8(bd); }
+void pppKeLnsFls(BD_VALUE* bd) { ke_lns_fls_update_shape(bd); }
 }  // namespace n001fad78
 
 // 001fad90 (gap, written for the unit)
@@ -676,8 +676,8 @@ extern u64 D_00352c20 asm("D_00352c20");
 extern u64 D_00352c28 asm("D_00352c28");
 extern u64 D_00352c30 asm("D_00352c30");
 extern Env4ea8 D_01da8ad0 asm("D_01da8ad0");
-void* func_0020eaf8(s32) asm("func_0020eaf8");
-void func_0020ebd8(s32) asm("func_0020ebd8");
+void* spr_alloc(s32) asm("spr_alloc");
+void spr_free(s32) asm("spr_free");
 void func_002f3fc0(Pt4ea8*, f32*) asm("func_002f3fc0");
 int func_002f2aa0(void*, s16, s16, s16, s16, s16, s16, s16) asm("func_002f2aa0");
 void func_003058a0(s32) asm("func_003058a0");
@@ -755,7 +755,7 @@ void func_001faea8(Obj4ea8* o, s32 unused, s32 frame)
     sy = (r.y0 - sy) >> 4;
     bw = (nx + 7) & ~7;
     a = (ny + 3) & ~3;
-    p = (u8*)func_0020eaf8(0x3060);
+    p = (u8*)spr_alloc(0x3060);
     func_002f2aa0(work, (*(u16*)&e->zbuf & 0x1ff) << 5, e->frame.r.v.FBW, 49, sx, sy, bw, a);
     p += 96;
     func_003058a0(0);
@@ -770,7 +770,7 @@ void func_001faea8(Obj4ea8* o, s32 unused, s32 frame)
         }
         q += (bw - nx) * 3;
     }
-    func_0020ebd8(0x3060);
+    spr_free(0x3060);
     sum = sum / (f32)(w * h);
     o->vis = sum;
     o->alpha = o->alpha * sum;

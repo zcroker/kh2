@@ -54,8 +54,8 @@ namespace n00233708 {
         if (v >= 256) ((u8*)&c)[i] = 0xff; else ((u8*)&c)[i] = v; \
     }
 /*TARGET 00233708*/
-u32 func_00233708(u32 c, u32 m) asm("func_00233708");
-u32 func_00233708(u32 c, u32 m) {
+u32 rgba_modulate(u32 c, u32 m) asm("rgba_modulate");
+u32 rgba_modulate(u32 c, u32 m) {
     MOD_CH_233708(0)
     MOD_CH_233708(1)
     MOD_CH_233708(2)
@@ -67,10 +67,10 @@ u32 func_00233708(u32 c, u32 m) {
 
 // 002337d8 (was gap)
 namespace n002337d8 {
-u32 func_00233708(u32 c, u32 m) asm("func_00233708");
+u32 rgba_modulate(u32 c, u32 m) asm("rgba_modulate");
 u32 func_002337d8(u32 c, u32 m, f32 k) asm("func_002337d8");
 u32 func_002337d8(u32 c, u32 m, f32 k) {
-    u32 r = func_00233708(c, m);
+    u32 r = rgba_modulate(c, m);
     if (k != 1.0f) {
         u32 v = (s32)((f32)(r >> 24) * k);
         if (v >= 256) ((u8*)&r)[3] = 255;
@@ -100,8 +100,8 @@ namespace n002338a8 {
 // Scales the alpha byte of an RGBA colour, clamped to 255.
 struct C23 { u8 r, g, b, a; };
 /*TARGET 002338a8*/
-u32 func_002338a8(C23 c, f32 s) asm("func_002338a8");
-u32 func_002338a8(C23 c, f32 s) {
+u32 rgba_scale_alpha(C23 c, f32 s) asm("rgba_scale_alpha");
+u32 rgba_scale_alpha(C23 c, f32 s) {
     if (s != 1.0f) {
         u32 v = (s32)((f32)((*(u32*)&c) >> 24) * s);
         if (v >= 256) c.a = 255;
@@ -133,10 +133,10 @@ namespace n00233a18 {
 /*TARGET 00233a18*/
 // 0x00231948: definition moved into src/anon/unit_00231500.cpp
 
-u32 func_00233a18(u32 a0, u32 a1) asm("_Z13func_00233a18jj");
+u32 rgba_average(u32 a0, u32 a1) asm("_Z12rgba_averagejj");
 // 0x00231948: definition moved into src/anon/unit_00231500.cpp
 
-u32 func_00233a18(u32 a0, u32 a1) {
+u32 rgba_average(u32 a0, u32 a1) {
     u32 out;
     u8* pb = (u8*)&out;
     u8* a = (u8*)&a0;
@@ -713,8 +713,8 @@ extern s32 D_0035e360 asm("D_0035e360");
 extern s32 D_0035e368 asm("D_0035e368");
 extern Q234460 D_01dadc00[64] asm("D_01dadc00");
 /*TARGET 002344c0*/
-s32 func_002344c0(u32 a, u32 b, u32 c, u32 d, u32 e) asm("func_002344c0");
-s32 func_002344c0(u32 a, u32 b, u32 c, u32 d, u32 e) {
+s32 YI__MCARD__queue_delete_ex(u32 a, u32 b, u32 c, u32 d, u32 e) asm("YI__MCARD__queue_delete_ex");
+s32 YI__MCARD__queue_delete_ex(u32 a, u32 b, u32 c, u32 d, u32 e) {
     s32 i = D_0035e360;
     s32 id = D_0035e368;
     Q234460* q = &D_01dadc00[i];
@@ -880,11 +880,11 @@ void YI__MCARD__EntryWrite(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
 namespace n00234720 {
 // 00228e28: moved to src/anon/unit_00228618.cpp (linked unit)
 
-void func_002344c0(u32, u32, u32, u32, u32) asm("func_002344c0");
+void YI__MCARD__queue_delete_ex(u32, u32, u32, u32, u32) asm("YI__MCARD__queue_delete_ex");
 /*TARGET 00234720*/
 void func_00234720(u32 a, u32 b, u32 c, u32 d) asm("func_00234720");
 void func_00234720(u32 a, u32 b, u32 c, u32 d) {
-    func_002344c0(a, 0, b, c, d);
+    YI__MCARD__queue_delete_ex(a, 0, b, c, d);
 }
 }  // namespace n00234720
 

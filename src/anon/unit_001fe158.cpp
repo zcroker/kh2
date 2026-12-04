@@ -21,7 +21,7 @@ union TagU { u64 v; u8 c; };
 union PkU { u8* p; u8 c; };
 void sceGsSetDefLoadImage(u8* p, u32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g) asm("sceGsSetDefLoadImage");
 void func_00222aa8(s32 a, s32 b, u8* p, f32 x) asm("func_00222aa8");
-void func_0020e7a8(u8* p, s32 a, s32 b, s32 c) asm("func_0020e7a8");
+void dma_pri_list_add(u8* p, s32 a, s32 b, s32 c) asm("dma_pri_list_add");
 void func_00222d40(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, u8* b) asm("func_00222d40");
 void func_001fe158(u8* o, Req* r, Ctx* c) asm("func_001fe158");
 void func_001fe158(u8* o, Req* r, Ctx* c)
@@ -47,7 +47,7 @@ void func_001fe158(u8* o, Req* r, Ctx* c)
         ((TagU*)(p + 80))->v = 0x0800000000008100ULL;
         q = ((PkU*)&D_01d9eaa4)->p;
         func_00222aa8(r->sx, r->sy, q + 112, m->x);
-        func_0020e7a8(D_01d9eaa4, 263, 0, 0);
+        dma_pri_list_add(D_01d9eaa4, 263, 0, 0);
         ((PkU*)&D_01d9eaa4)->p = q + 4208;
         func_00222d40(r->tex, o + c->idx->f0 + 160, frame, 0, 0, (r->b29 | r->b33) | (r->b31 | r->b30) | r->b32, o + c->idx->f12 + 160);
     }
@@ -88,7 +88,7 @@ union TagU1fe398 { u64 v; u8 c; };
 union PkU1fe398 { u8* p; u8 c; };
 void sceGsSetDefLoadImage(u8* p, u32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g) asm("sceGsSetDefLoadImage");
 void func_00222aa8(s32 a, s32 b, u8* p, f32 x) asm("func_00222aa8");
-void func_0020e7a8(u8* p, s32 a, s32 b, s32 c) asm("func_0020e7a8");
+void dma_pri_list_add(u8* p, s32 a, s32 b, s32 c) asm("dma_pri_list_add");
 void func_00222d40_x14115(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, u8* b) asm("func_00222d40");
 /*TARGET 001fe398*/
 void pppKeMdlTfdUv3Draw(u8* o, Req1fe398* r, Ctx1fe398* c) asm("pppKeMdlTfdUv3Draw");
@@ -125,7 +125,7 @@ void pppKeMdlTfdUv3Draw(u8* o, Req1fe398* r, Ctx1fe398* c)
         ((TagU1fe398*)(p + 80))->v = 0x0800000000008100ULL;
         q = ((PkU1fe398*)&D_01d9eaa4)->p;
         func_00222aa8(r->sx, r->sy, q + 112, m->x);
-        func_0020e7a8(D_01d9eaa4, 263, 0, 0);
+        dma_pri_list_add(D_01d9eaa4, 263, 0, 0);
         ((PkU1fe398*)&D_01d9eaa4)->p = q + 4208;
         func_00222d40_x14115(r->tex, o + c->idx->f0 + 160, frame, (s32)m->y, (s32)m->z, (r->b56 | r->b60) | (r->b58 | r->b57) | r->b59, o + c->idx->f12 + 160);
     }

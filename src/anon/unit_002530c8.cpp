@@ -343,7 +343,7 @@ void memset(void*, s32, s32) asm("memset");
 s32 strlen(const char*) asm("strlen");
 char* func_00253b30(char*, const char*) asm("func_00253b30");
 s32 func_00168328(char*, u8*) asm("func_00168328");
-s32 func_00253948(s32) asm("func_00253948");
+s32 round_up_64(s32) asm("round_up_64");
 s32 func_001688b8(void) asm("func_001688b8");
 /*TARGET 00253638*/
 // Loads up to two entries (handles from D_0035eec0) into the D_01dae6c0 buffer and records them.
@@ -366,7 +366,7 @@ void Tz__CMData__Init(void) {
             e->idx = i;
             e->one = 1;
             e->v = v;
-            s32 n = func_00253948(v);
+            s32 n = round_up_64(v);
             total += n;
             dst += n;
         }
@@ -535,9 +535,9 @@ u32 entry16_get_bit1(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 namespace n00253948 {
 /*TARGET 00253948*/
 // Round up to a multiple of 64
-s32 func_00253948(s32 x) asm("func_00253948");
+s32 round_up_64(s32 x) asm("round_up_64");
 // Round up to a multiple of 64
-s32 func_00253948(s32 x) {
+s32 round_up_64(s32 x) {
     if (x & 63) x = x / 64 * 64 + 64;
     return x;
 }
@@ -555,7 +555,7 @@ void Tz__CMData__ReadCallback(u32 a0, u32 a1, Entry00253978* a2) {
             a2->v8 = a1;
             a2->v4 = 1;
             u32* s0 = &D_0035ef50;
-            u32 v0 = func_00253948(a1);
+            u32 v0 = round_up_64(a1);
             *s0 = *s0 + v0;
         }
     }

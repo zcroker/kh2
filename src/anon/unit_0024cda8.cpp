@@ -40,7 +40,7 @@ void TTPT::PauseThread(TASK* a0) {
 // 0024ce18 (was src/anon/batch_w3968_mam.cpp)
 namespace n0024ce18 {
 struct Ent36 { u8 pad0[8]; u8 name[8]; s8 f10; bool on; u16 f12; u8 pad14[8]; s8 req[4]; u8 pad32[4]; };
-u8* func_0023ee30(u32) asm("func_0023ee30");
+u8* menu_alloc_caller(u32) asm("menu_alloc_caller");
 void func_0031a838(u8*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(u8*) asm("YI__LAYOUT__LAYOUT");
@@ -94,7 +94,7 @@ extern "C" u8 D_003721a0[];
 extern "C" u8 D_003721a8[];
 extern "C" u8 D_003721b0[];
 static inline u8* NewLayout(void) {
-    u8* o = func_0023ee30(160);
+    u8* o = menu_alloc_caller(160);
     *(u8**)o = D_00347f98;
     func_0031a838(o + 12);
     *(u8**)o = D_0035eb98;
@@ -645,7 +645,7 @@ void func_0024dea8(void)
 // 0024df58 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0024df58 {
 extern u32 D_0035edcc asm("D_0035edcc");
-void func_0023fc40(...) asm("func_0023fc40");
+void save_stack_push(...) asm("save_stack_push");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 u32 func_002891e8(...) asm("func_002891e8");
 /*TARGET 0024df58*/
@@ -657,14 +657,14 @@ void ttpt_push_cursor_pos() asm("_Z20ttpt_push_cursor_posv");
 void ttpt_push_cursor_pos() {
     global_flag_nonzero();  // global_flag_nonzero
     u32 v0 = func_002891e8(D_0035edcc);
-    func_0023fc40(&v0, 4);
+    save_stack_push(&v0, 4);
 }
 }  // namespace n0024df58
 
 // 0024df90 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0024df90 {
 extern u32 D_0035edcc asm("D_0035edcc");
-void func_0023fcd0(...) asm("func_0023fcd0");
+void save_stack_pop(...) asm("save_stack_pop");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 void Tz__Select__SetCurrent(...) asm("Tz__Select__SetCurrent");
 /*TARGET 0024df90*/
@@ -672,7 +672,7 @@ void ttpt_pop_cursor_pos() asm("_Z19ttpt_pop_cursor_posv");
 void ttpt_pop_cursor_pos() {
     u32 sp0;
     if (global_flag_nonzero() != 0) {  // global_flag_nonzero
-        func_0023fcd0(&sp0);
+        save_stack_pop(&sp0);
         Tz__Select__SetCurrent(D_0035edcc, sp0, 0, (u32)-1, (u32)-1);
         global_flag_nonzero();  // global_flag_nonzero
     }

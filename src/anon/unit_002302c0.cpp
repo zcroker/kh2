@@ -45,7 +45,7 @@ struct Path {
     PathKey keys[1];
 };
 void func_0022fe08(Vec* out, f32 s, Path* p, s32 i) asm("func_0022fe08");
-void func_00230260(Vec* a, Vec* b, Rot* rot) asm("func_00230260");
+void calc_rot_y_toward(Vec* a, Vec* b, Rot* rot) asm("calc_rot_y_toward");
 /*TARGET 002302c0*/
 s32 func_002302c0(f32 t, Path* p, Vec* out, Rot* rot) asm("func_002302c0");
 s32 func_002302c0(f32 t, Path* p, Vec* out, Rot* rot) {
@@ -77,7 +77,7 @@ s32 func_002302c0(f32 t, Path* p, Vec* out, Rot* rot) {
                 if (pos == acc) {
                     *out = p0;
                     func_0022fe08(&p1, 0.025f, p, i);
-                    func_00230260(&p0, &p1, rot);
+                    calc_rot_y_toward(&p0, &p1, rot);
                     return 1;
                 }
                 for (s = 0.025f; s <= 1.0f; s += 0.025f) {
@@ -99,7 +99,7 @@ s32 func_002302c0(f32 t, Path* p, Vec* out, Rot* rot) {
         }
         return 0;
     done0:
-        func_00230260(&p0, &p1, rot);
+        calc_rot_y_toward(&p0, &p1, rot);
         return 1;
     } else {
         s32 n;
@@ -115,7 +115,7 @@ s32 func_002302c0(f32 t, Path* p, Vec* out, Rot* rot) {
                 if (pos == acc) {
                     *out = p0;
                     func_0022fe08(&p1, 0.025f, p, i);
-                    func_00230260(&p0, &p1, rot);
+                    calc_rot_y_toward(&p0, &p1, rot);
                     return 1;
                 }
                 for (s = 0.025f; s < 1.0f; s += 0.025f) {
@@ -137,7 +137,7 @@ s32 func_002302c0(f32 t, Path* p, Vec* out, Rot* rot) {
         }
         return 0;
     done1:
-        func_00230260(&p0, &p1, rot);
+        calc_rot_y_toward(&p0, &p1, rot);
         return 1;
     }
 }

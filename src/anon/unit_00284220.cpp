@@ -388,7 +388,7 @@ extern char D_00374330[] asm("D_00374330");
 extern char D_00374338[] asm("D_00374338");
 extern char D_00374340[] asm("D_00374340");
 void func_002854b0(void) asm("func_002854b0");
-u8* func_0023ee30(u32) asm("func_0023ee30");
+u8* menu_alloc_caller(u32) asm("menu_alloc_caller");
 void func_0031a838(u8*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(u8*) asm("YI__LAYOUT__LAYOUT");
@@ -426,7 +426,7 @@ void Tz__Ending__Setup(void)
     s32 i, n, best, bi;
     s32 off;
     u16* tbl;
-    u8* o = func_0023ee30(0xa0);
+    u8* o = menu_alloc_caller(0xa0);
     *(u8**)o = D_00347f98;
     func_0031a838(o + 12);
     *(u8**)o = D_0035eb98;

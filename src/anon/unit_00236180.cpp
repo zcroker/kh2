@@ -195,8 +195,8 @@ u32 YI__IMAGE__SetClutBP(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_set32_then_ca
 namespace n00236440 {
 u32 func_00236560(u32, u32, u32, u32) asm("_Z13func_00236560jjjj");
 /*TARGET 00236440*/
-u32 func_00236440(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00236440jjjj");
-u32 func_00236440(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 yi_image_set_vram(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17yi_image_set_vramjjjj");
+u32 yi_image_set_vram(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     ((YiImageRaw*)r4)->tex_bp = r5;
     ((YiImageRaw*)r4)->clut_bp = r6;
@@ -218,8 +218,8 @@ void func_00236460(u8* p, s32 v) {
 namespace n00236478 {
 u32 func_00236560() asm("_Z13func_00236560v");
 /*TARGET 00236478*/
-u32 func_00236478(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00236478jjjj");
-u32 func_00236478(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 yi_image_set_clut_psm(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21yi_image_set_clut_psmjjjj");
+u32 yi_image_set_clut_psm(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     ((YiImageRaw*)r4)->u30.w.clut_psm = r5;
     return func_00236560();
@@ -428,10 +428,10 @@ void sceGsExecLoadImage(void*, void*) asm("sceGsExecLoadImage");
 /*TARGET 002368b0*/
 // 002289c0: moved to src/anon/unit_00228618.cpp (linked unit)
 
-void func_002368b0(u8* p) asm("func_002368b0");
+void yi_image_exec_load(u8* p) asm("yi_image_exec_load");
 // 002289c0: moved to src/anon/unit_00228618.cpp (linked unit)
 
-void func_002368b0(u8* p) {
+void yi_image_exec_load(u8* p) {
     YiImageRaw* o = (YiImageRaw*)p;
     sceGsExecLoadImage(o->tex_xfer, (void*)o->tex_data);
     sceGsExecLoadImage(o->clut_xfer, (void*)o->clut_data);
@@ -609,8 +609,8 @@ void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 
 void YI__IMAGE__ClutGray(u8*, f32) asm("YI__IMAGE__ClutGray");
 /*TARGET 00236bb8*/
-void func_00236bb8(u8* p, f32 f) asm("func_00236bb8");
-void func_00236bb8(u8* p, f32 f) {
+void yi_image_freeze_clut_gray_all(u8* p, f32 f) asm("yi_image_freeze_clut_gray_all");
+void yi_image_freeze_clut_gray_all(u8* p, f32 f) {
     s32 i;
     for (i = 0; i < ((YiImageFreezeRaw*)p)->image_count; i++) {
         YI__IMAGE__ClutGray((u8*)((YiImageRaw*)((YiImageFreezeRaw*)p)->images + i), f);

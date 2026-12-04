@@ -90,10 +90,10 @@ extern const u32 R_00371380[2] asm("D_00371380") __attribute__((aligned(4))) = {
 
 // 002330b0 (was src/anon/tiny.cpp)
 namespace n002330b0 {
-void func_00226030(void*) asm("_Z13func_00226030Pv");
+void read_wk_loaded_cb(void*) asm("_Z17read_wk_loaded_cbPv");
 /*TARGET 002330b0*/
 void sa__EVENT__motionCallback(BD_VALUE* bd) asm("_Z25sa__EVENT__motionCallbackP8BD_VALUE");
-void sa__EVENT__motionCallback(BD_VALUE* bd) { func_00226030(bd); }
+void sa__EVENT__motionCallback(BD_VALUE* bd) { read_wk_loaded_cb(bd); }
 }  // namespace n002330b0
 
 // 002330c8 (was src/anon/batch_w86.cpp)

@@ -8,7 +8,7 @@ extern u64 D_00370780;
 extern u128 D_00370790;
 extern u128 D_003707a0;
 extern Cnt20e D_01da8cd0;
-void func_0020e800(void*, s32, s32, s32);
+void dma_pri_list_add_b(void*, s32, s32, s32);
 
 // Fills a GS packet (tag, two-byte register pair, colour widened from RGBA bytes, two fixed qwords),
 // sends it and bumps the packet counters. Returns the end of the packet.
@@ -26,7 +26,7 @@ u8* func_0020e8b0(Pk20e* p, u32 rgba, u8 a, u8 b)
     asm volatile("pextlb %0,$0,%0\n\tpextlh %0,$0,%0\n\tsq %0,%1" : "=r"(c), "=m"(p->col) : "0"(rgba));
     { u128* g = &D_00370790; p->v64 = *g; }
     { u128* g = &D_003707a0; p->v80 = *g; }
-    func_0020e800(p, 6, 0, 0);
+    dma_pri_list_add_b(p, 6, 0, 0);
     D_01da8cd0.x8++;
     D_01da8cd0.x18++;
     return (u8*)p + 96;

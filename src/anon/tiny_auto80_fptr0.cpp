@@ -114,7 +114,7 @@ u32 YI__IMAGE__SetTexBP(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00236410: definit
 
 u32 YI__IMAGE__SetClutBP(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00236428: definition moved into src/anon/unit_00236180.cpp
 
-u32 func_00236478(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00236478: definition moved into src/anon/unit_00236180.cpp
+u32 yi_image_set_clut_psm(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00236478: definition moved into src/anon/unit_00236180.cpp
 
 u32 func_0023fdc0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023fdc0: definition moved into src/anon/unit_0023f5b8.cpp
 

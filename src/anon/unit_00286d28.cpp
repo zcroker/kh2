@@ -450,7 +450,7 @@ extern u32 D_0035f2e8 asm("D_0035f2e8");
 extern u8 D_0035f320 asm("D_0035f320");
 u32 func_00103570(void) asm("func_00103570");
 void dk__Obj2D__menuInit(u32, u8) asm("dk__Obj2D__menuInit");
-void func_0023edb0(u32) asm("func_0023edb0");
+void menu_set_allocator(u32) asm("menu_set_allocator");
 void func_00288b18(u32) asm("func_00288b18");
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
 // clear_64_entries_24
@@ -466,7 +466,7 @@ void Tz__MenuBase__SavePadInit(u32) asm("Tz__MenuBase__SavePadInit");
 void Tz__MenuBase__Init(u32 a, u32 b, u8 c) asm("Tz__MenuBase__Init");
 void Tz__MenuBase__Init(u32 a, u32 b, u8 c) {
     dk__Obj2D__menuInit(func_00103570(), c);
-    func_0023edb0(func_00103570());
+    menu_set_allocator(func_00103570());
     func_00288b18(func_00103570());
     YI__IMAGE_CACHE__Clear();  // clear_64_entries_24
     menubase_reset_mode_state();

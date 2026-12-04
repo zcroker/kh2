@@ -40,7 +40,7 @@ func_001f99f0:
 	lw	$15,12($6)
 	li	$4,384
 	addiu	$30,$29,144
-	jal	func_0020eaf8
+	jal	spr_alloc
 	lw	$16,0($15)
 	addu	$16,$18,$16
 	sw	$2,288($29)
@@ -466,7 +466,7 @@ func_001f99f0:
 	addu	$15,$15,$14
 	sw	$15,496($20)
 .L001fa0d0:
-	jal	func_0020ebd8
+	jal	spr_free
 	li	$4,384
 .L001fa0d8:
 	ld	$16,320($29)

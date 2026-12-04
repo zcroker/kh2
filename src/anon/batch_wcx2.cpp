@@ -1624,7 +1624,7 @@ extern u8 D_0035eb98[];
 extern u8 D_0035ebb8[];
 extern u8 D_00372988[], D_00372a18[], D_00372978[], D_003729a8[], D_003729b0[], D_003729b8[], D_00372990[], D_00372998[];
 extern u16 D_00372aa6;
-u8* func_0023ee30(u32 size);
+u8* menu_alloc_caller(u32 size);
 void func_0031a838(u8* p);
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8* p);  // obj_ctor_36eac8
 void YI__LAYOUT__LAYOUT(u8* p);  // obj_ctor_36eae8
@@ -5492,7 +5492,7 @@ union TagU1f7398 { u64 v; u8 c; };
 union PkU1f7398 { u8* p; u8 c; };
 void sceGsSetDefLoadImage(u8* p, u32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g);
 void func_00222aa8(s32 a, s32 b, u8* p, f32 x);
-void func_0020e7a8(u8* p, s32 a, s32 b, s32 c);
+void dma_pri_list_add(u8* p, s32 a, s32 b, s32 c);
 void func_00222d40(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, s32 b);
 void pppKeMdlTfdUvDraw(u8* o, Req1f7398* r, Ctx1f7398* c);  // 0x001f7398: definition moved into src/anon/unit_001f7010.cpp
 
@@ -5516,7 +5516,7 @@ union TagU1f7878 { u64 v; u8 c; };
 union PkU1f7878 { u8* p; u8 c; };
 void sceGsSetDefLoadImage(u8* p, u32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g);
 void func_00222aa8(s32 a, s32 b, u8* p, f32 x);
-void func_0020e7a8(u8* p, s32 a, s32 b, s32 c);
+void dma_pri_list_add(u8* p, s32 a, s32 b, s32 c);
 void func_00222d40(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, s32 b);
 void pppKeMdlTfdUv2Draw(u8* o, Req1f7878* r, Ctx1f7878* c);  // 0x001f7878: definition moved into src/anon/unit_001f7010.cpp
 
@@ -5540,7 +5540,7 @@ union TagU1fe398 { u64 v; u8 c; };
 union PkU1fe398 { u8* p; u8 c; };
 void sceGsSetDefLoadImage(u8* p, u32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g);
 void func_00222aa8(s32 a, s32 b, u8* p, f32 x);
-void func_0020e7a8(u8* p, s32 a, s32 b, s32 c);
+void dma_pri_list_add(u8* p, s32 a, s32 b, s32 c);
 void func_00222d40_x14115(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, u8* b) asm("func_00222d40");
 void pppKeMdlTfdUv3Draw(u8* o, Req1fe398* r, Ctx1fe398* c);  // 0x001fe398: definition moved into src/anon/unit_001fe158.cpp
 
@@ -6251,7 +6251,7 @@ u32 dptoul(u64 arg_a);  // 0x00314508: definition moved into src/libgcc/_df_to_u
 
 // --------------------
 // Wait for VIF1 DMA / GIF DMA / VIF1 / VU1 idle, then start VIF1 DMA (chain mode) at tadr.
-void func_001e75a8(u32 tadr);  // 0x001e75a8: definition moved into src/anon/unit_001e0cb8.cpp
+void vif1_dma_kick_chain(u32 tadr);  // 0x001e75a8: definition moved into src/anon/unit_001e0cb8.cpp
 
 // --------------------
 struct R2e2728 { s32 a, b; };

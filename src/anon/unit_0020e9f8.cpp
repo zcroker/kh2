@@ -119,8 +119,8 @@ extern u32 D_00359788 asm("D_00359788");
 extern u32 D_00359808 asm("D_00359808");
 extern u32 D_00359780 asm("D_00359780");
 /*TARGET 0020eac0*/
-void func_0020eac0(void) asm("func_0020eac0");
-void func_0020eac0(void) {
+void spr_alloc_reset(void) asm("spr_alloc_reset");
+void spr_alloc_reset(void) {
     D_00359788 = 0x70000000;
     D_00359810 = 0x70004000;
     D_00359780 = 0;
@@ -142,9 +142,9 @@ extern s32 D_00359808 asm("D_00359808");
 extern s32 D_00359810[] asm("D_00359810");
 /*TARGET 0020eaf8*/
 // Stack allocator push: returns the current top and records top + size.
-s32 func_0020eaf8(s32 size) asm("func_0020eaf8");
+s32 spr_alloc(s32 size) asm("spr_alloc");
 // Stack allocator push: returns the current top and records top + size.
-s32 func_0020eaf8(s32 size) {
+s32 spr_alloc(s32 size) {
     s32 i = D_00359780;
     if (i < 31) {
         s32 cur = D_00359788[i];
@@ -190,8 +190,8 @@ namespace n0020ebd8 {
 extern s32 D_00359780 asm("D_00359780");
 extern s32 D_00359788[] asm("D_00359788");
 /*TARGET 0020ebd8*/
-void func_0020ebd8(s32 v) asm("func_0020ebd8");
-void func_0020ebd8(s32 v) {
+void spr_free(s32 v) asm("spr_free");
+void spr_free(s32 v) {
     s32 n = D_00359780;
     if (n > 0 && D_00359788[n] - D_00359788[n - 1] == v) {
         D_00359780 = n - 1;
@@ -245,8 +245,8 @@ s32 func_0020ec90(s32 size) {
 // 0020ecc8 (was src/anon/auto80_199_queue.cpp)
 namespace n0020ecc8 {
 /*TARGET 0020ecc8*/
-u32 func_0020ecc8(u32 a0, u32 a1) asm("_Z13func_0020ecc8jj");
-u32 func_0020ecc8(u32 a0, u32 a1) {
+u32 host_file_read_all(u32 a0, u32 a1) asm("_Z18host_file_read_alljj");
+u32 host_file_read_all(u32 a0, u32 a1) {
     u32 s18 = a1;
     s32 s17 = sceOpen(a0, 1);
     if (s17 < 0) {

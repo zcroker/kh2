@@ -629,7 +629,7 @@ extern u8 D_003729b8[] asm("D_003729b8");
 extern u8 D_00372990[] asm("D_00372990");
 extern u8 D_00372998[] asm("D_00372998");
 extern u16 D_00372aa6 asm("D_00372aa6");
-u8* func_0023ee30(u32 size) asm("func_0023ee30");
+u8* menu_alloc_caller(u32 size) asm("menu_alloc_caller");
 void func_0031a838(u8* p) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8* p) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 // obj_ctor_36eac8
@@ -667,7 +667,7 @@ void Tz__CmTop__Setup(void) asm("Tz__CmTop__Setup");
 // Build the menu layout objects for this screen and start its fade.
 void Tz__CmTop__Setup(void) {
     D_0035f057 = 0;
-    u8* o = func_0023ee30(160);
+    u8* o = menu_alloc_caller(160);
     *(u8**)o = D_00347f98;
     func_0031a838(o + 12);
     *(u8**)o = D_0035eb98;

@@ -229,12 +229,12 @@ void func_001539c0(u8* rgba, W1631Vec* pos) {
 // 00153c60 (was src/anon/batch_w2.cpp)
 namespace dk { // method 00153c60
 void* func_001050c8() asm("func_001050c8");
-void func_0023edb0(void*) asm("func_0023edb0");
+void menu_set_allocator(void*) asm("menu_set_allocator");
 class Layout;
 /*TARGET 00153c60*/
 void Layout_init(Layout* self) asm("_ZN2dk6Layout4initEv");
 void Layout_init(Layout* self) {
-    func_0023edb0(func_001050c8());  // AREA::GetAllocator
+    menu_set_allocator(func_001050c8());  // AREA::GetAllocator
 }
 }  // dk
 
@@ -285,26 +285,26 @@ void func_00153cc8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
 namespace n00153d70 {
 extern u8 D_0035eb98[] asm("D_0035eb98");
 extern u8 D_0034a7c0[] asm("D_0034a7c0");
-u8* func_0023ee30(s32) asm("func_0023ee30");
+u8* menu_alloc_caller(s32) asm("menu_alloc_caller");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 // obj_ctor_36eac8
 void YI__LAYOUT__LAYOUT(u8*) asm("YI__LAYOUT__LAYOUT");
 // obj_ctor_36eae8
 void func_00153cc8(u8*, u32, s32, u32, s32) asm("func_00153cc8");
 s32 func_0013a9d0(void) asm("func_0013a9d0");
-void func_00236bb8(u8*, f32) asm("func_00236bb8");
+void yi_image_freeze_clut_gray_all(u8*, f32) asm("yi_image_freeze_clut_gray_all");
 /*TARGET 00153d70*/
 u8* dk__Layout__create(u32 a, u32 b) asm("dk__Layout__create");
 u8* dk__Layout__create(u32 a, u32 b)
 {
-    u8* o = func_0023ee30(164);
+    u8* o = menu_alloc_caller(164);
     *(u32*)(o + 12) = 0;
     *(void**)o = D_0035eb98;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(o + 24);  // obj_ctor_36eac8
     YI__LAYOUT__LAYOUT(o + 48);  // obj_ctor_36eae8
     *(void**)o = D_0034a7c0;
     func_00153cc8(o, a, 4800, b, 0);
-    if (func_0013a9d0()) func_00236bb8(o + 24, 1.0f);
+    if (func_0013a9d0()) yi_image_freeze_clut_gray_all(o + 24, 1.0f);
     return o;
 }
 }  // namespace n00153d70

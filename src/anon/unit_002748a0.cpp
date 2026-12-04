@@ -581,7 +581,7 @@ extern u8 D_00373d80[] asm("D_00373d80");
 extern Sys27* D_00347f80 asm("D_00347f80");
 Pt27* global_ptr_by_flag2(void) asm("global_ptr_by_flag2");
 // global_ptr_by_flag2
-void* func_0023ee30(s32) asm("func_0023ee30");
+void* menu_alloc_caller(s32) asm("menu_alloc_caller");
 void func_0031a838(void*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 // obj_ctor_36eac8
@@ -608,7 +608,7 @@ void Tz__Jiminy__Setup(void) asm("Tz__Jiminy__Setup");
 void Tz__Jiminy__Setup(void)
 {
     Pt27* p = global_ptr_by_flag2();  // global_ptr_by_flag2
-    u8* o = (u8*)func_0023ee30(160);
+    u8* o = (u8*)menu_alloc_caller(160);
     *(u32*)o = (u32)D_00347f98;
     func_0031a838(o + 12);
     *(u32*)o = (u32)D_0035eb98;

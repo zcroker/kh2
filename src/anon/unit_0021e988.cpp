@@ -324,7 +324,7 @@ void sceVu0Normalize(f32*, f32*) asm("sceVu0Normalize");
 f32 sceVu0InnerProduct(f32*, f32*) asm("sceVu0InnerProduct");
 void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]) asm("sceVu0MulMatrix");
 f32 vec3_length(f32*) asm("vec3_length");
-f32 func_002229d8(f32*) asm("func_002229d8");
+f32 vec2_length(f32*) asm("vec2_length");
 /*TARGET 0021f0d8*/
 void KeLnsLp_Update(ArgF0d8* a) asm("KeLnsLp_Update");
 void KeLnsLp_Update(ArgF0d8* a)
@@ -406,7 +406,7 @@ void KeLnsLp_Update(ArgF0d8* a)
     o->v[1] = vc[1] * o->v[2];
     sceVu0SubVector(vb, vb, va);
     d = vec3_length(vb);
-    o->len = func_002229d8(vb);
+    o->len = vec2_length(vb);
     sceVu0Normalize(va, vb);
     if (o->mode) {
         vb[0] = 0.0f;
@@ -477,10 +477,10 @@ extern M21f620 D_01d9e840 asm("D_01d9e840");
 /*TARGET 0021f620*/
 /* Draw a strip of sprites along a line: per entry, step the position, fade the alpha
    and scale the sprite matrix, then submit it (sibling of KeLnsArnd_Draw). */
-void func_0021f620(A21f620* a, s32 id) asm("func_0021f620");
+void KeLnsClm_Draw(A21f620* a, s32 id) asm("KeLnsClm_Draw");
 /* Draw a strip of sprites along a line: per entry, step the position, fade the alpha
    and scale the sprite matrix, then submit it (sibling of KeLnsArnd_Draw). */
-void func_0021f620(A21f620* a, s32 id) {
+void KeLnsClm_Draw(A21f620* a, s32 id) {
     M21f620 m;
     M21f620 w;
     S21f620 st;

@@ -981,7 +981,7 @@ void Tz_Selector_PauseThread(TASK* task) {
 namespace n0026dda0 {
 // 0x0011b250: definition moved into src/anon/unit_0011a660.cpp
 
-u8* func_0023ee30(s32) asm("func_0023ee30");
+u8* menu_alloc_caller(s32) asm("menu_alloc_caller");
 void func_0031a838(void*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(void*) asm("YI__LAYOUT__LAYOUT");
@@ -1009,7 +1009,7 @@ void PauseTaskBegin_impl(void) asm("_ZN2Tz14PauseTaskBeginEv");
 /*TARGET 0026dda0*/
 void PauseTaskBegin_impl(void) asm("_ZN2Tz14PauseTaskBeginEv");
 void PauseTaskBegin_impl(void) {
-    u8* t = func_0023ee30(160);
+    u8* t = menu_alloc_caller(160);
     void* seq;
     s32 i;
     s32 off;

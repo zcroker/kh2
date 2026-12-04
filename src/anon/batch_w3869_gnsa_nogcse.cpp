@@ -36,8 +36,8 @@ extern s32 D_00352be4, D_00352be8, D_00352bec, D_00352bf0, D_00352bf8, D_00352bf
 extern u64 D_00352c18;
 extern "C" {
 void sceVu0ScaleVector(f32*, f32*, f32);
-void* func_0020eaf8(s32);
-void func_0020ebd8(s32);
+void* spr_alloc(s32);
+void spr_free(s32);
 void pppSnoMdlDttNormDrawPacket(Req20d1d0*, u8);
 
 void pppSnoMdlDttNormDraw(u8* base, Ent20d1d0* e, Ctx20d1d0* c)
@@ -76,7 +76,7 @@ void pppSnoMdlDttNormDraw(u8* base, Ent20d1d0* e, Ctx20d1d0* c)
     r.p20 = m;
     r.p48 = v;
     r.p52 = v;
-    r.p24 = func_0020eaf8(448);
+    r.p24 = spr_alloc(448);
     id = e->id;
     r.p28 = D_01d9e6e4->tab[id].p28;
     fl.v = e->b22;
@@ -99,7 +99,7 @@ void pppSnoMdlDttNormDraw(u8* base, Ent20d1d0* e, Ctx20d1d0* c)
     r.b72 = e->b23;
     pppSnoMdlDttNormDrawPacket(&r, e->b28);
     D_01d9e8c0.f56 = save;
-    func_0020ebd8(448);
+    spr_free(448);
 }
 
 

@@ -1997,14 +1997,14 @@ void func_0021c9b0(void) {
 
 // 0021cda0 (was src/anon/batch_w9.cpp)
 namespace n0021cda0 {
-void func_001e72a8(void*) asm("func_001e72a8");
+void vif1_dma_kick_if_new(void*) asm("vif1_dma_kick_if_new");
 extern u8 D_0032b100[] asm("D_0032b100");
 extern u8 D_0032a980[] asm("D_0032a980");
 /*TARGET 0021cda0*/
 void func_0021cda0(s32 a) asm("func_0021cda0");
 void func_0021cda0(s32 a) {
-    if (a == 0) func_001e72a8(D_0032a980);
-    else func_001e72a8(D_0032b100);
+    if (a == 0) vif1_dma_kick_if_new(D_0032a980);
+    else vif1_dma_kick_if_new(D_0032b100);
 }
 }  // namespace n0021cda0
 
@@ -2036,7 +2036,7 @@ extern char D_00370ab8[] asm("D_00370ab8");
 extern char D_00370ad8[] asm("D_00370ad8");
 extern char D_00370ae8[] asm("D_00370ae8");
 void printf(const char*, ...) asm("printf");
-void func_001e75a8(u32) asm("func_001e75a8");
+void vif1_dma_kick_chain(u32) asm("vif1_dma_kick_chain");
 static inline void shpAssert(const char* e, const char* f, s32 l) {
     printf(D_00370aa0, e);
     printf(D_00370ae8, f, l);
@@ -2093,7 +2093,7 @@ void func_0021cdd0(Shape21cdd0* sh, ShpWork21cdd0* w)
     p->addr = 0;
     p->vif[0] = 0x13000000;
     p->vif[1] = 0x17000000;
-    func_001e75a8((u32)t | 0x80000000);
+    vif1_dma_kick_chain((u32)t | 0x80000000);
     if (sh->flags & 8) D_01da8cd0.masked += sh->counter;
     D_01da8cd0.sprites += sh->counter;
 }

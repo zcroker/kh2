@@ -39,7 +39,7 @@ func_001ffd70:
 	move	$19,$4
 	lw	$15,12($6)
 	li	$4,384
-	jal	func_0020eaf8
+	jal	spr_alloc
 	lw	$16,0($15)
 	addu	$16,$19,$16
 	sw	$2,288($29)
@@ -484,7 +484,7 @@ func_001ffd70:
 	addu	$15,$15,$14
 	sw	$15,496($20)
 .L0020048c:
-	jal	func_0020ebd8
+	jal	spr_free
 	li	$4,384
 .L00200494:
 	ld	$16,320($29)

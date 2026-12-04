@@ -27,7 +27,7 @@ u32 func_001d5a38(u32, u32, u32, u32);
 u32 func_001d6ab0(u32, u32, u32, u32);
 u32 YS__SUMMON_TABLE__Get(u32, u32, u32, u32);
 u32 store_global_object(u32, u32, u32, u32);
-u32 func_00225298(u32, u32, u32, u32);
+u32 event_bgm_volume_reset(u32, u32, u32, u32);
 u32 func_00236cc0(u32, u32, u32, u32);
 u32 func_0023c4b8(u32, u32, u32, u32);
 u32 func_0023fad0(u32, u32, u32, u32);

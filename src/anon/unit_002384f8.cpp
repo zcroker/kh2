@@ -73,8 +73,8 @@ void func_001b7e68(W1699Pkt*, s32) asm("func_001b7e68");
 void func_001b7f30(W1699Pkt*) asm("func_001b7f30");
 void bump_field8_alloc(W1699Pkt*, s32) asm("bump_field8_alloc");
 void func_001b80d8(W1699Pkt*) asm("func_001b80d8");
-u32 func_00233708(u32, s32) asm("func_00233708");
-u32 func_002338a8(f32, u32) asm("func_002338a8");
+u32 rgba_modulate(u32, s32) asm("rgba_modulate");
+u32 rgba_scale_alpha(f32, u32) asm("rgba_scale_alpha");
 s32 sceDmaGetChan(s32) asm("sceDmaGetChan");
 void sceDmaSend(s32, void*) asm("sceDmaSend");
 extern u64 D_0035e3c0[6] asm("D_0035e3c0");
@@ -183,15 +183,15 @@ void func_00237d38(W1699Obj* obj)
 
         if (!obj->RawCol()) {
             if (obj->alpha == 1.0f) {
-                q->v[0].rgba.data = func_00233708(r->col[0], obj->colArg);
-                q->v[1].rgba.data = func_00233708(r->col[1], obj->colArg);
-                q->v[2].rgba.data = func_00233708(r->col[2], obj->colArg);
-                q->v[3].rgba.data = func_00233708(r->col[3], obj->colArg);
+                q->v[0].rgba.data = rgba_modulate(r->col[0], obj->colArg);
+                q->v[1].rgba.data = rgba_modulate(r->col[1], obj->colArg);
+                q->v[2].rgba.data = rgba_modulate(r->col[2], obj->colArg);
+                q->v[3].rgba.data = rgba_modulate(r->col[3], obj->colArg);
             } else {
-                q->v[0].rgba.data = func_002338a8(obj->alpha, func_00233708(r->col[0], obj->colArg));
-                q->v[1].rgba.data = func_002338a8(obj->alpha, func_00233708(r->col[1], obj->colArg));
-                q->v[2].rgba.data = func_002338a8(obj->alpha, func_00233708(r->col[2], obj->colArg));
-                q->v[3].rgba.data = func_002338a8(obj->alpha, func_00233708(r->col[3], obj->colArg));
+                q->v[0].rgba.data = rgba_scale_alpha(obj->alpha, rgba_modulate(r->col[0], obj->colArg));
+                q->v[1].rgba.data = rgba_scale_alpha(obj->alpha, rgba_modulate(r->col[1], obj->colArg));
+                q->v[2].rgba.data = rgba_scale_alpha(obj->alpha, rgba_modulate(r->col[2], obj->colArg));
+                q->v[3].rgba.data = rgba_scale_alpha(obj->alpha, rgba_modulate(r->col[3], obj->colArg));
             }
         } else {
             q->v[0].rgba.data = r->col[0];
@@ -301,8 +301,8 @@ void func_001b7e68(W1699Pkt*, s32) asm("func_001b7e68");
 void func_001b7f30(W1699Pkt*) asm("func_001b7f30");
 void bump_field8_alloc(W1699Pkt*, s32) asm("bump_field8_alloc");
 void func_001b80d8(W1699Pkt*) asm("func_001b80d8");
-u32 func_00233708(u32, s32) asm("func_00233708");
-u32 func_002338a8(f32, u32) asm("func_002338a8");
+u32 rgba_modulate(u32, s32) asm("rgba_modulate");
+u32 rgba_scale_alpha(f32, u32) asm("rgba_scale_alpha");
 /*TARGET 00238570*/
 /* Build a GIF packet of textured sprite quads (UV scroll, rotation, per-vertex colour) for a 2D layout object. */
 void YI__SPRITE___Draw(W1699Obj* obj, s32 a1, s32 a2, s32 a3, s32 a4) asm("YI__SPRITE___Draw");
@@ -415,15 +415,15 @@ void YI__SPRITE___Draw(W1699Obj* obj, s32 a1, s32 a2, s32 a3, s32 a4)
 
         if (!obj->RawCol()) {
             if (obj->alpha == 1.0f) {
-                q->v[0].rgba.data = func_00233708(r->col[0], obj->colArg);
-                q->v[1].rgba.data = func_00233708(r->col[1], obj->colArg);
-                q->v[2].rgba.data = func_00233708(r->col[2], obj->colArg);
-                q->v[3].rgba.data = func_00233708(r->col[3], obj->colArg);
+                q->v[0].rgba.data = rgba_modulate(r->col[0], obj->colArg);
+                q->v[1].rgba.data = rgba_modulate(r->col[1], obj->colArg);
+                q->v[2].rgba.data = rgba_modulate(r->col[2], obj->colArg);
+                q->v[3].rgba.data = rgba_modulate(r->col[3], obj->colArg);
             } else {
-                q->v[0].rgba.data = func_002338a8(obj->alpha, func_00233708(r->col[0], obj->colArg));
-                q->v[1].rgba.data = func_002338a8(obj->alpha, func_00233708(r->col[1], obj->colArg));
-                q->v[2].rgba.data = func_002338a8(obj->alpha, func_00233708(r->col[2], obj->colArg));
-                q->v[3].rgba.data = func_002338a8(obj->alpha, func_00233708(r->col[3], obj->colArg));
+                q->v[0].rgba.data = rgba_scale_alpha(obj->alpha, rgba_modulate(r->col[0], obj->colArg));
+                q->v[1].rgba.data = rgba_scale_alpha(obj->alpha, rgba_modulate(r->col[1], obj->colArg));
+                q->v[2].rgba.data = rgba_scale_alpha(obj->alpha, rgba_modulate(r->col[2], obj->colArg));
+                q->v[3].rgba.data = rgba_scale_alpha(obj->alpha, rgba_modulate(r->col[3], obj->colArg));
             }
         } else {
             q->v[0].rgba.data = r->col[0];
@@ -504,8 +504,8 @@ void func_001b7e68(W1700Pkt*, s32) asm("func_001b7e68");
 void* bump_field8_alloc(W1700Pkt*, s32) asm("bump_field8_alloc");
 void func_001b80d8(W1700Pkt*) asm("func_001b80d8");
 void func_001b7f30(W1700Pkt*) asm("func_001b7f30");
-u32 func_00233708(u32, s32) asm("func_00233708");
-u32 func_002338a8(f32, u32) asm("func_002338a8");
+u32 rgba_modulate(u32, s32) asm("rgba_modulate");
+u32 rgba_scale_alpha(f32, u32) asm("rgba_scale_alpha");
 /*TARGET 00238c90*/
 void YI__SPRITE___Draw2(W1700Sprite* s, s32 x, s32 y, s32 ox, s32 oy) asm("YI__SPRITE___Draw2");
 void YI__SPRITE___Draw2(W1700Sprite* s, s32 x, s32 y, s32 ox, s32 oy) {
@@ -582,15 +582,15 @@ void YI__SPRITE___Draw2(W1700Sprite* s, s32 x, s32 y, s32 ox, s32 oy) {
         }
         if (((s->flags >> 5) & 1) == 0) {
             if (s->alpha == 1.0f) {
-                q[0].rgba = func_00233708(c->col[0], s->colorMode);
-                q[1].rgba = func_00233708(c->col[1], s->colorMode);
-                q[2].rgba = func_00233708(c->col[2], s->colorMode);
-                q[3].rgba = func_00233708(c->col[3], s->colorMode);
+                q[0].rgba = rgba_modulate(c->col[0], s->colorMode);
+                q[1].rgba = rgba_modulate(c->col[1], s->colorMode);
+                q[2].rgba = rgba_modulate(c->col[2], s->colorMode);
+                q[3].rgba = rgba_modulate(c->col[3], s->colorMode);
             } else {
-                q[0].rgba = func_002338a8(s->alpha, func_00233708(c->col[0], s->colorMode));
-                q[1].rgba = func_002338a8(s->alpha, func_00233708(c->col[1], s->colorMode));
-                q[2].rgba = func_002338a8(s->alpha, func_00233708(c->col[2], s->colorMode));
-                q[3].rgba = func_002338a8(s->alpha, func_00233708(c->col[3], s->colorMode));
+                q[0].rgba = rgba_scale_alpha(s->alpha, rgba_modulate(c->col[0], s->colorMode));
+                q[1].rgba = rgba_scale_alpha(s->alpha, rgba_modulate(c->col[1], s->colorMode));
+                q[2].rgba = rgba_scale_alpha(s->alpha, rgba_modulate(c->col[2], s->colorMode));
+                q[3].rgba = rgba_scale_alpha(s->alpha, rgba_modulate(c->col[3], s->colorMode));
             }
         } else {
             q[0].rgba = c->col[0];
@@ -657,8 +657,8 @@ void func_001b7e68(W3728Pkt*, s32) asm("func_001b7e68");
 void bump_field8_alloc(W3728Pkt*, s32) asm("bump_field8_alloc");
 void func_001b80d8(W3728Pkt*) asm("func_001b80d8");
 void func_001b7f30(W3728Pkt*) asm("func_001b7f30");
-u32 func_00233708(u32, s32) asm("func_00233708");
-u32 func_002338a8(f32, u32) asm("func_002338a8");
+u32 rgba_modulate(u32, s32) asm("rgba_modulate");
+u32 rgba_scale_alpha(f32, u32) asm("rgba_scale_alpha");
 /*TARGET 00239250*/
 // Builds a GIF packet of textured sprites for a 2D object (one quad per sprite).
 void func_00239250(W3728Obj* obj, s32 x, s32 y, s32 ox, s32 oy) asm("func_00239250");
@@ -693,9 +693,9 @@ void func_00239250(W3728Obj* obj, s32 x, s32 y, s32 ox, s32 oy)
         W3728Tex* t = (W3728Tex*)((u8*)tb + off);
         if (((fl >> 5) & 1) == 0) {
             if (obj->alpha == one) {
-                q->tex0 = func_00233708(t->tex0, obj->clut);
+                q->tex0 = rgba_modulate(t->tex0, obj->clut);
             } else {
-                q->tex0 = func_002338a8(obj->alpha, func_00233708(t->tex0, obj->clut));
+                q->tex0 = rgba_scale_alpha(obj->alpha, rgba_modulate(t->tex0, obj->clut));
             }
         } else {
             q->tex0 = t->tex0;

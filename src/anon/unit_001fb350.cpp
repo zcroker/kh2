@@ -98,8 +98,8 @@ struct W1746CallArg { void* obj; u32 v4; void* tbl; f32 f; void* sub; };
 extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
 void KeLnsArnd_Draw(W1746CallArg*, s32) asm("KeLnsArnd_Draw");
 /*TARGET 001fb508*/
-void func_001fb508(u8* o) asm("func_001fb508");
-void func_001fb508(u8* o) {
+void ke_lns_arnd_draw_work(u8* o) asm("ke_lns_arnd_draw_work");
+void ke_lns_arnd_draw_work(u8* o) {
     W1746CallArg a;
     a.obj = o;
     a.v4 = ((KeLnsWork*)o)->field_24;
@@ -112,7 +112,7 @@ void func_001fb508(u8* o) {
 
 // 001fb558 (was src/anon/auto80_199_queue.cpp)
 namespace n001fb558 {
-void func_001fa7b0(u32 a0, u32 a1, u32 a2) asm("_Z13func_001fa7b0jjj");
+void ke_lns_arnd_update_shape(u32 a0, u32 a1, u32 a2) asm("_Z24ke_lns_arnd_update_shapejjj");
 /*TARGET 001fb558*/
 // 0x001facf8: definition moved into src/anon/unit_001fa1b8.cpp
 
@@ -126,7 +126,7 @@ void pppKeLnsArndT(u32 a0, u32 a1, u32 a2) {
     u32 t7 = *(u32*)t6;
     u32 t7p = a0 + t7;
     u32 s2 = t7p + 160;
-    func_001fa7b0(s0, s1, a2);
+    ke_lns_arnd_update_shape(s0, s1, a2);
 
     u32 t6b = ((PppObj*)s0)->id;
     u32 t7b = ((PppIn*)s1)->id;
@@ -146,7 +146,7 @@ namespace n001fb5b8 {
 extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
 // memcpy16
-void func_001fb508(void*, s32, s32) asm("func_001fb508");
+void ke_lns_arnd_draw_work(void*, s32, s32) asm("ke_lns_arnd_draw_work");
 extern u8 D_00354be0[] asm("D_00354be0");
 /*TARGET 001fb5b8*/
 void pppKeLnsArndTDraw(u8* base, u8* c, u8* a2) asm("pppKeLnsArndTDraw");
@@ -160,7 +160,7 @@ void pppKeLnsArndTDraw(u8* base, u8* c, u8* a2)
     p->rgba[2] = (s32)(in->rgba[2] * ((PppState*)D_01d9e6e0)->col_scale[2]);
     p->rgba[3] = (s32)(in->rgba[3] * ((PppState*)D_01d9e6e0)->col_scale[3]);
     sceVu0CopyVector(p->sub, D_00354be0);  // memcpy16
-    func_001fb508(p, 0, 0);
+    ke_lns_arnd_draw_work(p, 0, 0);
 }
 }  // namespace n001fb5b8
 
@@ -189,13 +189,13 @@ void func_001fb6c0(void) {}
 namespace n001fb6c8 {
 struct W1753Obj { u8 pad[48]; u8 m30[16]; f32 f40; f32 f44; u32 w48; };
 struct W1753Rec { u32 p; u32 v; void* fn; f32 b; f32 a; void* q; };
-void func_0021f620(W1753Rec*, u32) asm("func_0021f620");
+void KeLnsClm_Draw(W1753Rec*, u32) asm("KeLnsClm_Draw");
 extern u8 D_01d9e8c0 asm("D_01d9e8c0");
 /*TARGET 001fb6c8*/
 // Needs -fno-strict-aliasing for the original store order.
-void func_001fb6c8(W1753Obj* o) asm("func_001fb6c8");
+void ke_lns_clm_draw_work(W1753Obj* o) asm("ke_lns_clm_draw_work");
 // Needs -fno-strict-aliasing for the original store order.
-void func_001fb6c8(W1753Obj* o) {
+void ke_lns_clm_draw_work(W1753Obj* o) {
     W1753Rec r;
     r.a = o->f40;
     r.p = (u32)o;
@@ -203,7 +203,7 @@ void func_001fb6c8(W1753Obj* o) {
     r.b = o->f44;
     r.fn = &D_01d9e8c0;
     r.q = o->m30;
-    func_0021f620(&r, 0);
+    KeLnsClm_Draw(&r, 0);
 }
 }  // namespace n001fb6c8
 
@@ -236,7 +236,7 @@ extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 extern f32 D_00354be0[] asm("D_00354be0");
 void sceVu0CopyVector(u8*, f32*) asm("sceVu0CopyVector");
 // memcpy16
-void func_001fb6c8(u8*, u32, u32) asm("func_001fb6c8");
+void ke_lns_clm_draw_work(u8*, u32, u32) asm("ke_lns_clm_draw_work");
 /*TARGET 001fb790*/
 void pppKeLnsClmTDraw(u8* base, u8* c, u8* a2) asm("pppKeLnsClmTDraw");
 void pppKeLnsClmTDraw(u8* base, u8* c, u8* a2) {
@@ -247,7 +247,7 @@ void pppKeLnsClmTDraw(u8* base, u8* c, u8* a2) {
     s->rgba[2] = (s32)(in->rgba[2] * ((PppState*)D_01d9e6e0)->col_scale[2]);
     s->rgba[3] = (s32)(in->rgba[3] * ((PppState*)D_01d9e6e0)->col_scale[3]);
     sceVu0CopyVector(s->vec, D_00354be0);  // memcpy16
-    func_001fb6c8((u8*)s, 0, 0);
+    ke_lns_clm_draw_work((u8*)s, 0, 0);
 }
 }  // namespace n001fb790
 
@@ -281,10 +281,10 @@ void KeLnsCrn_Draw(W1764Arg*, s32) asm("KeLnsCrn_Draw");
 /*TARGET 001fb8b8*/
 // 001ad158: moved to src/anon/unit_001abb28.cpp
 
-void func_001fb8b8(u8* o) asm("func_001fb8b8");
+void ke_lns_crn_draw_work(u8* o) asm("ke_lns_crn_draw_work");
 // 001ad158: moved to src/anon/unit_001abb28.cpp
 
-void func_001fb8b8(u8* o) {
+void ke_lns_crn_draw_work(u8* o) {
     W1764Arg s;
     s.a = o;
     KeLnsWork* w = (KeLnsWork*)o;
@@ -304,12 +304,12 @@ namespace n001fb928 {
 
 // ---------------------------------------------------------------------------
 union Word1fb928 { f32 f; u16 h[2]; u32 w; };
-void func_001fab48(u8*, u32*, u8*) asm("func_001fab48");
+void ke_lns_crn_update_shape(u8*, u32*, u8*) asm("ke_lns_crn_update_shape");
 /*TARGET 001fb928*/
 void pppKeLnsCrnT(u8* p, u32* q, u8* r) asm("pppKeLnsCrnT");
 void pppKeLnsCrnT(u8* p, u32* q, u8* r) {
     Word1fb928* d = (Word1fb928*)(p + *((PppCmd*)r)->offs + 160);
-    func_001fab48(p, q, r);
+    ke_lns_crn_update_shape(p, q, r);
     Word1fb928* s = (Word1fb928*)q;
     if (s[0].w == (u32)((PppObj*)p)->id) {
         d[8].f = s[3].f;
@@ -327,7 +327,7 @@ extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_00354be0[] asm("D_00354be0");
 void sceVu0CopyVector(u8*, void*) asm("sceVu0CopyVector");
 // memcpy16
-void func_001fb8b8(u8*, s32, s32) asm("func_001fb8b8");
+void ke_lns_crn_draw_work(u8*, s32, s32) asm("ke_lns_crn_draw_work");
 /*TARGET 001fb9a8*/
 void pppKeLnsCrnTDraw(u8* base, u8* in, u8* desc) asm("pppKeLnsCrnTDraw");
 void pppKeLnsCrnTDraw(u8* base, u8* in, u8* desc)
@@ -340,7 +340,7 @@ void pppKeLnsCrnTDraw(u8* base, u8* in, u8* desc)
     q->rgba[2] = (s32)(c->rgba[2] * ((PppState*)D_01d9e6e0)->col_scale[2]);
     q->rgba[3] = (s32)(c->rgba[3] * ((PppState*)D_01d9e6e0)->col_scale[3]);
     sceVu0CopyVector(q->sub, D_00354be0);  // memcpy16
-    func_001fb8b8((u8*)q, 0, 0);
+    ke_lns_crn_draw_work((u8*)q, 0, 0);
 }
 }  // namespace n001fb9a8
 
@@ -367,8 +367,8 @@ extern u8 D_01d9e8c0 asm("D_01d9e8c0");
 void KeLnsFls_Draw(Arg2*, s32) asm("KeLnsFls_Draw");
 struct T2 { u8 pad[0x20]; f32 f20; s32 w24; f32 f28; u16 h2c; };
 /*TARGET 001fbab8*/
-void func_001fbab8(T2* a0) asm("func_001fbab8");
-void func_001fbab8(T2* a0) {
+void ke_lns_fls_draw_work(T2* a0) asm("ke_lns_fls_draw_work");
+void ke_lns_fls_draw_work(T2* a0) {
     Arg2 s;
     s.b = a0->w24;
     s.d = a0->f20;
@@ -387,12 +387,12 @@ namespace n001fbb20 {
 // the float stores as in the original.
 struct Out1fbb20 { u8 pad[32]; f32 f32_; u32 f36; f32 f40; u16 f44; };
 struct In1fbb20 { u32 id; u8 pad[8]; f32 f12; u16 f16 : 16; u16 f18 : 16; };
-void func_001facf8(u8*, In1fbb20*, u8*) asm("func_001facf8");
+void ke_lns_fls_update_shape(u8*, In1fbb20*, u8*) asm("ke_lns_fls_update_shape");
 /*TARGET 001fbb20*/
 void pppKeLnsFlsT(u8* p, In1fbb20* q, u8* r) asm("pppKeLnsFlsT");
 void pppKeLnsFlsT(u8* p, In1fbb20* q, u8* r) {
     Out1fbb20* d = (Out1fbb20*)(p + *((PppCmd*)r)->offs + 160);
-    func_001facf8(p, q, r);
+    ke_lns_fls_update_shape(p, q, r);
     if (q->id == (u32)((PppObj*)p)->id) {
         d->f32_ = q->f12;
         d->f40 = q->f16;
@@ -407,7 +407,7 @@ extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_00354be0 asm("D_00354be0");
 void sceVu0CopyVector(u8*, void*) asm("sceVu0CopyVector");
 // memcpy16
-void func_001fbab8(u8*, s32, s32) asm("func_001fbab8");
+void ke_lns_fls_draw_work(u8*, s32, s32) asm("ke_lns_fls_draw_work");
 /*TARGET 001fbb98*/
 void pppKeLnsFlsTDraw(u8* a, u8* col, u8* c) asm("pppKeLnsFlsTDraw");
 void pppKeLnsFlsTDraw(u8* a, u8* col, u8* c)
@@ -420,7 +420,7 @@ void pppKeLnsFlsTDraw(u8* a, u8* col, u8* c)
     s->rgba[2] = (s32)(in->rgba[2] * ((PppState*)D_01d9e6e0)->col_scale[2]);
     s->rgba[3] = (s32)(in->rgba[3] * ((PppState*)D_01d9e6e0)->col_scale[3]);
     sceVu0CopyVector(s->sub, &D_00354be0);  // memcpy16
-    func_001fbab8((u8*)s, 0, 0);
+    ke_lns_fls_draw_work((u8*)s, 0, 0);
 }
 }  // namespace n001fbb98
 

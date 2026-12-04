@@ -394,7 +394,7 @@ static inline V4 operator+(const V4& a, const V4& b) {
 extern u8 D_0035de26 asm("D_0035de26");
 s32 func_002283b0(void) asm("func_002283b0");
 s32 func_002283c8(void) asm("func_002283c8");
-OO* func_00227cd8(s32) asm("func_00227cd8");
+OO* event_idx_find_by_id(s32) asm("event_idx_find_by_id");
 void* kn__getCamera(s32) asm("kn__getCamera");
 // buffer_get_by_index
 void kn__Camera__getPosition(void*, V4*) asm("kn__Camera__getPosition");
@@ -409,9 +409,9 @@ void TASK__kill(void*) asm("TASK__kill");
 void sa__EVENT__playerOffsetCameraTask(void* self) asm("sa__EVENT__playerOffsetCameraTask");
 void sa__EVENT__playerOffsetCameraTask(void* self) {
     OO* o;
-    if (func_002283b0()) o = func_00227cd8(1363);
-    else if (func_002283c8()) o = func_00227cd8(1489);
-    else o = func_00227cd8(572);
+    if (func_002283b0()) o = event_idx_find_by_id(1363);
+    else if (func_002283c8()) o = event_idx_find_by_id(1489);
+    else o = event_idx_find_by_id(572);
     if (D_0035de26 == 1) {
         V4 a, b;
         void* c = kn__getCamera(1);  // buffer_get_by_index
@@ -555,7 +555,7 @@ Obj232* sa__EVENT__get_read_wk_by_name(void*, s32) asm("sa__EVENT__get_read_wk_b
 char* sa__EVENT__getAudioFileName(void*) asm("sa__EVENT__getAudioFileName");
 char* strcpy(char*, const char*) asm("strcpy");
 u32 func_00227870(char*, void*, void*) asm("func_00227870");
-void func_00226030(void) asm("func_00226030");
+void read_wk_loaded_cb(void) asm("read_wk_loaded_cb");
 void YS__FILE__ReadBack(char*, u32, void*, void*) asm("YS__FILE__ReadBack");
 /*TARGET 00232510*/
 void sa__EVENT__audio_read_set(void* a0, void* a1) asm("sa__EVENT__audio_read_set");
@@ -563,7 +563,7 @@ void sa__EVENT__audio_read_set(void* a0, void* a1) {
     Obj232* s = sa__EVENT__get_read_wk_by_name(a0, 3);
     strcpy(s->name, sa__EVENT__getAudioFileName(a0));
     s->id = func_00227870(s->name, s, a1);
-    YS__FILE__ReadBack(s->name, s->id, (void*)func_00226030, s);
+    YS__FILE__ReadBack(s->name, s->id, (void*)read_wk_loaded_cb, s);
 }
 }  // namespace n00232510
 
@@ -626,8 +626,8 @@ namespace n002326d0 {
 u32 sa__EVENT__isTTPacheVoicePlay(...) asm("sa__EVENT__isTTPacheVoicePlay");
 void SOUND__voicePlay(...) asm("SOUND__voicePlay");
 /*TARGET 002326d0*/
-void func_002326d0(u32* a0) asm("_Z13func_002326d0Pj");
-void func_002326d0(u32* a0) {
+void event_voice_play(u32* a0) asm("_Z16event_voice_playPj");
+void event_voice_play(u32* a0) {
     u32 s0 = (u32)a0;
     if (sa__EVENT__isTTPacheVoicePlay((u32)a0) != 0) {
         return;
@@ -660,8 +660,8 @@ namespace n00232738 {
 s32 sa__EVENT__isJumpMode(s16) asm("sa__EVENT__isJumpMode");
 s32 func_00225b50(s16) asm("func_00225b50");
 s32 func_00225e48(void) asm("func_00225e48");
-void func_002278e0(void*) asm("func_002278e0");
-void func_002326d0(void*) asm("func_002326d0");
+void event_read_wk_free(void*) asm("event_read_wk_free");
+void event_voice_play(void*) asm("event_voice_play");
 void decrement_global_clamped(void) asm("decrement_global_clamped");
 s32 func_002baa20(s32) asm("func_002baa20");
 void func_002baa48(s32) asm("func_002baa48");
@@ -687,7 +687,7 @@ void sa__EVENT__audio_ctrl(void)
                 if (o->type == 3) {
                     e->state = 1;
                     if (func_00225e48() == 0 && func_00225b50(e->time) == 0 && sa__EVENT__isJumpMode(e->time) == 0) {
-                        func_002326d0(o);
+                        event_voice_play(o);
                         { s32 a; register s32 b asm("$14"); asm volatile("lui %1,%%hi(D_0035de2c)\n\tlw %0,%%lo(D_0035de2c)(%1)\n\taddiu %0,%0,1\n\tsw %0,%%lo(D_0035de2c)(%1)" : "=&r"(a), "=&r"(b)); }
                     }
                 }
@@ -699,13 +699,13 @@ void sa__EVENT__audio_ctrl(void)
                 if (func_002baa20(o->h) == 1) {
                     func_002baa48(o->h);
                     decrement_global_clamped();
-                    func_002278e0(o);
+                    event_read_wk_free(o);
                     e->state = 2;
                 }
             } else {
                 if (func_002baa20(o->h) == 0) {
                     decrement_global_clamped();
-                    func_002278e0(o);
+                    event_read_wk_free(o);
                     e->state = 2;
                 }
             }
@@ -762,7 +762,7 @@ s32 func_002baa20(s32) asm("func_002baa20");
 void func_002baa48(s32) asm("func_002baa48");
 void decrement_global_clamped(void) asm("decrement_global_clamped");
 // decrement_global_clamped
-void func_002278e0(Obj*) asm("func_002278e0");
+void event_read_wk_free(Obj*) asm("event_read_wk_free");
 /*TARGET 00232988*/
 void sa__EVENT__audio_free(void) asm("sa__EVENT__audio_free");
 void sa__EVENT__audio_free(void)
@@ -779,20 +779,20 @@ void sa__EVENT__audio_free(void)
             func_002baa48(o->f20);
             decrement_global_clamped();  // decrement_global_clamped
         }
-        func_002278e0(o);
+        event_read_wk_free(o);
     }
 }
 }  // namespace n00232988
 
 // 00232a48 (was src/anon/batch_w2045_nsa.cpp)
 namespace n00232a48 {
-void func_00226030(void*) asm("_Z13func_00226030Pv");
+void read_wk_loaded_cb(void*) asm("_Z17read_wk_loaded_cbPv");
 void func_00102448(void*, s32) asm("func_00102448");
 void YS__FILE__ReadBack(char*, s32, void (*)(void*), void*) asm("YS__FILE__ReadBack");
 s32 func_001688b8(void) asm("func_001688b8");
 s32 func_001688c8(char*) asm("func_001688c8");
 s32 func_00227870(char*, void*, s32) asm("func_00227870");
-void func_002278e0(void*) asm("func_002278e0");
+void event_read_wk_free(void*) asm("event_read_wk_free");
 void* sa__EVENT__get_free_read_wk(void) asm("sa__EVENT__get_free_read_wk");
 void SOUND__setSeEventBank(s32, s32, s32, s32) asm("SOUND__setSeEventBank");
 void sound_wait_transfer(void*) asm("sound_wait_transfer");
@@ -824,7 +824,7 @@ void sa__EVENT__read_se_data(W2045_Arg* p, void* q) {
         strlen(buf);
         r1 = func_001688c8(buf);
         e1->h = func_00227870(buf, e1, 0);
-        YS__FILE__ReadBack(buf, e1->h, func_00226030, e1);
+        YS__FILE__ReadBack(buf, e1->h, read_wk_loaded_cb, e1);
         if (p->b) {
             e2 = (W2045_Ent*)sa__EVENT__get_free_read_wk();
             e1->type = 5;
@@ -833,7 +833,7 @@ void sa__EVENT__read_se_data(W2045_Arg* p, void* q) {
             strlen(buf2);
             r2 = func_001688c8(buf2);
             e2->h = func_00227870(buf2, e2, 0);
-            YS__FILE__ReadBack(buf2, e2->h, func_00226030, e2);
+            YS__FILE__ReadBack(buf2, e2->h, read_wk_loaded_cb, e2);
         }
         while (func_001688b8()) func_00102448(q, 0);
     }
@@ -843,8 +843,8 @@ void sa__EVENT__read_se_data(W2045_Arg* p, void* q) {
         sound_wait_transfer(q);
     }
     if (p->a) {
-        func_002278e0(e1);
-        if (p->b) func_002278e0(e2);
+        event_read_wk_free(e1);
+        if (p->b) event_read_wk_free(e2);
     }
 }
 }  // namespace n00232a48

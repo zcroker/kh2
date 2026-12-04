@@ -109,7 +109,7 @@ extern u32 D_0035ee58 asm("D_0035ee58");
 extern Sys251* D_00347f80 asm("D_00347f80");
 extern u8 D_00372608 asm("D_00372608");
 extern u8 D_00372630 asm("D_00372630");
-u8* func_0023ee30(s32) asm("func_0023ee30");
+u8* menu_alloc_caller(s32) asm("menu_alloc_caller");
 void func_0031a838(u8*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 // obj_ctor_36eac8
@@ -141,7 +141,7 @@ void Tz__CANA__Setup(void)
     s32 n;
     s32 sel;
 
-    o = func_0023ee30(160);
+    o = menu_alloc_caller(160);
     *(u8**)o = D_00347f98;
     func_0031a838(o + 12);
     *(u8**)o = D_0035eb98;
@@ -1074,7 +1074,7 @@ extern u8 D_0035eb98[] asm("D_0035eb98");
 extern u32* D_0035eea4 asm("D_0035eea4");
 extern s16* D_0035ee9c asm("D_0035ee9c");
 void Tz__ALCA__SetLayList() asm("Tz__ALCA__SetLayList");
-u32* func_0023ee30(u32) asm("func_0023ee30");
+u32* menu_alloc_caller(u32) asm("menu_alloc_caller");
 void func_0031a838(u32*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u32*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 // obj_ctor_36eac8
@@ -1087,7 +1087,7 @@ void Tz__ALCA__ChgMode() asm("Tz__ALCA__ChgMode");
 void Tz__ALCA__PauseThread() asm("Tz__ALCA__PauseThread");
 void Tz__ALCA__PauseThread() {
     Tz__ALCA__SetLayList();
-    u32* p = func_0023ee30(160);
+    u32* p = menu_alloc_caller(160);
     *p = (u32)D_00347f98;
     func_0031a838(p + 3);
     *p = (u32)D_0035eb98;

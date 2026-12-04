@@ -49,7 +49,7 @@ typedef u8* (*AF)(void*, s32, s32);
 extern "C" {
 void func_0031a838(void*);
 void func_00239700(void*);
-void* func_00224930(void);
+void* musical_score_ptr(void);
 void sa__MUSICAL_SCORE__create(void*, s32, void*, void*);
 void sa__MUSICAL_SCORE_BASE__create(void*, s32);
 s32 func_0022b9e0(void);
@@ -98,7 +98,7 @@ void func_00228618(void) {
     *(s32*)(o + 12) = 0;
     *(void**)o = D_0035e190;
     elems(o + 24);
-    sa__MUSICAL_SCORE__create(o, 6, func_00224930(), D_0035dfb0);
+    sa__MUSICAL_SCORE__create(o, 6, musical_score_ptr(), D_0035dfb0);
     o = alloc(2900);
     *(void**)o = D_00347f98;
     func_0031a838(o + 12);

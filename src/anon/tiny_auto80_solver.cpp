@@ -616,8 +616,8 @@ u32 ppp_counted_list_skip(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_001e4248(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_001e4320(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 dpd_set_monochrome_rsd_data(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_001e60b0(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_001e65d0(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 ppp_dec_all_timers(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 ppp_vram_restore(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_001e6630(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 pppPartMngGetPos(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 pppPartMngGetScl(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -637,14 +637,14 @@ void KeLnsClm_Init(u32, u32, u32, u32, u32, u32, u32, u32);
 void KeLnsArnd_Init(u32, u32, u32, u32, u32, u32, u32, u32);
 void KeLnsCrn_Init(u32, u32, u32, u32, u32, u32, u32, u32);
 void KeLnsFls_Init(u32, u32, u32, u32, u32, u32, u32, u32);
-void func_00225298(u32, u32, u32, u32, u32, u32, u32, u32);
+void event_bgm_volume_reset(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 sa__EVENT_ALLOC__alloc(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_00225fa0(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_00226030(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 event_heap_free(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 read_wk_loaded_cb(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_00226e60(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_00227818(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_00227858(u32, u32, u32, u32, u32, u32, u32, u32);
-void func_00227930(u32, u32, u32, u32, u32, u32, u32, u32);
+void read_wk_clear(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_00227d10(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 sa__MUSICAL_GAUGE4__update(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 sa__MUSICAL_GAUGE3__calcCursorPos(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -684,8 +684,8 @@ u32 YI__VIBRATION__Create(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_0023d2b0(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_0023d410(void);
 u32 Tz__MenuObj__DestroyObj(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_0023edb0(u32, u32, u32, u32, u32, u32, u32, u32);
-void func_0023ee68(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 menu_set_allocator(u32, u32, u32, u32, u32, u32, u32, u32);
+void menu_free_if_set(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_0023f070(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 Tz__Layout__setNextNum(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_0023f7e0(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -697,8 +697,8 @@ u32 func_0023fa08(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_0023fad0(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 global_heap_alloc_caller(u32, u32, u32, u32, u32, u32, u32, u32);
 void global_heap_free_if_set(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_0023fbc8(void);
-u32 func_0023fc08(void);
+u32 save_stack_alloc(void);
+u32 save_stack_free(void);
 u32 Tz__MCard__MakeFname(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_00240be0(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 Tz__MCard__SetFileInfo(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -4083,7 +4083,7 @@ u32 duplicate_unplaced_00153c60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2;
     r2 = ((u32(*)())func_001050c8)();
     r4 = r2;
-    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0023edb0)(r4, r5, r6, r7, r8, r9, r10, r11);
+    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))menu_set_allocator)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 u32 duplicate_unplaced_00154af0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -8997,7 +8997,7 @@ void duplicate_unplaced_001e5fd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5,
 
 u32 duplicate_unplaced_001e6250(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15;
-    r2 = ((u32(*)())func_001e60b0)();
+    r2 = ((u32(*)())ppp_dec_all_timers)();
     r15 = (u32)(0x0035u << 16);
     r13 = (u32)((s32)r15 + (18064));
     *(volatile u32*)((u32)r15 + (s32)(18064)) = 0u;
@@ -9008,7 +9008,7 @@ u32 duplicate_unplaced_001e6250(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_001e6648(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
-    r2 = ((u32(*)())func_001e65d0)();
+    r2 = ((u32(*)())ppp_vram_restore)();
     r2 = ((u32(*)())func_001e6630)();
     r2 = ((u32(*)())func_0021c9b0)();
     r15 = (u32)(0x01dau << 16);
@@ -9203,7 +9203,7 @@ u32 duplicate_unplaced_00209e80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     return r2;
 }
 
-u32 func_0020e758(void);  // 0x0020e758: definition moved into src/anon/unit_0020e758.cpp
+u32 dma_pri_list_send(void);  // 0x0020e758: definition moved into src/anon/unit_0020e758.cpp
 
 void duplicate_unplaced_0020ea48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
@@ -9319,9 +9319,9 @@ u32 duplicate_unplaced_00225690(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r16 = r4;
     r4 = *(volatile u32*)((u32)r15 + (s32)(-9500));
     r5 = *(volatile u32*)((u32)r16 + (s32)(24));
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00225fa0)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))event_heap_free)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
-    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00227930)(r4, r5, r6, r7, r8, r9, r10, r11);
+    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))read_wk_clear)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 u32 duplicate_unplaced_00225e28(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -9372,12 +9372,12 @@ u32 duplicate_unplaced_00226fa8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)(0x0036u << 16);
     *(volatile u8*)((u32)r15 + (s32)(-8695)) = (u8)0u;
-    return ((u32(*)())func_00225298)();
+    return ((u32(*)())event_bgm_volume_reset)();
 }
 
 u32 func_00227818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00227818: definition moved into src/anon/unit_00224780.cpp
 
-void func_00227930(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00227930: definition moved into src/anon/unit_00224780.cpp
+void read_wk_clear(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00227930: definition moved into src/anon/unit_00224780.cpp
 
 u32 duplicate_unplaced_002282d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
@@ -9544,7 +9544,7 @@ extern "C" u32 func_0022d6d8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_ZN2sa
 u32 duplicate_unplaced_0022e160(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
     r16 = r6;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00226030)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))read_wk_loaded_cb)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = *(volatile u32*)((u32)r16 + (s32)(20));
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))ryj__PAX__Setup)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
@@ -9912,7 +9912,7 @@ void func_0023e990(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 u32 Tz__MenuObj__isActive(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0023ec18: definition moved into src/anon/unit_0023e5d0.cpp
 
-void func_0023ee68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0023ee68: definition moved into src/anon/unit_0023e5d0.cpp
+void menu_free_if_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0023ee68: definition moved into src/anon/unit_0023e5d0.cpp
 
 u32 duplicate_unplaced_0023f070(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16, r17, r18;
@@ -10035,7 +10035,7 @@ u32 duplicate_unplaced_0023fb00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)(0x0036u << 16);
     *(volatile u32*)((u32)r15 + (s32)(-5152)) = r4;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0023fbc8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))save_stack_alloc)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = (u32)(0x0036u << 16);
     *(volatile u32*)((u32)r15 + (s32)(-5140)) = 0u;
     return r2;
@@ -10043,7 +10043,7 @@ u32 duplicate_unplaced_0023fb00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0023fb28(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
-    r2 = ((u32(*)())func_0023fc08)();
+    r2 = ((u32(*)())save_stack_free)();
     r15 = (u32)(0x0036u << 16);
     r14 = (u32)(0x0036u << 16);
     *(volatile u32*)((u32)r15 + (s32)(-5152)) = 0u;
@@ -10063,9 +10063,9 @@ void duplicate_unplaced_0023fb90(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5,
     }
 }
 
-u32 func_0023fbc8(void);  // 0x0023fbc8: definition moved into src/anon/unit_0023f5b8.cpp
+u32 save_stack_alloc(void);  // 0x0023fbc8: definition moved into src/anon/unit_0023f5b8.cpp
 
-u32 func_0023fc08(void);  // 0x0023fc08: definition moved into src/anon/unit_0023f5b8.cpp
+u32 save_stack_free(void);  // 0x0023fc08: definition moved into src/anon/unit_0023f5b8.cpp
 
 void duplicate_unplaced_0023fe28(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
@@ -15247,7 +15247,7 @@ u32 duplicate_unplaced_0031cdd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r15 = (u32)&D_00347f98;
     r4 = r16;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
-    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0023ee68)(r4, r5, r6, r7, r8, r9, r10, r11);
+    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))menu_free_if_set)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 u32 duplicate_unplaced_0031ce70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -15262,7 +15262,7 @@ u32 duplicate_unplaced_0031ce70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r15 = (u32)&D_00347f98;
     r4 = r16;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
-    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0023ee68)(r4, r5, r6, r7, r8, r9, r10, r11);
+    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))menu_free_if_set)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 u32 duplicate_unplaced_0031d6c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -15765,7 +15765,7 @@ u32 duplicate_unplaced_00322db8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r15 = (u32)&D_00347f98;
     r4 = r16;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
-    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0023ee68)(r4, r5, r6, r7, r8, r9, r10, r11);
+    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))menu_free_if_set)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 u32 duplicate_unplaced_00322e18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

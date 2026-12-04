@@ -19,8 +19,8 @@ u32 func_003058a0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_003058a0
 extern u8 D_01dac450 asm("D_01dac450");
 extern u8 D_00360000 asm("D_00360000");
 /*TARGET 0020e758*/
-u32 func_0020e758(void) asm("_Z13func_0020e758v");
-u32 func_0020e758(void) {
+u32 dma_pri_list_send(void) asm("_Z17dma_pri_list_sendv");
+u32 dma_pri_list_send(void) {
     ((u32(*)(u32, u32))sceGsSyncPath)(0, 0);
     ((u32(*)(u32))func_003058a0)(0);
     ((u32(*)(u32, u32))sceGsSyncPath)(0, 0);
@@ -41,12 +41,12 @@ extern PktList347 D_01dac450[16] asm("D_01dac450");
    priority list pri (clamped to 0..15). sq $0 zero store: hand asm (no C form found: a TI zero store
    is por+sq). The empty `while (0);` leaves loop notes that sched treats as a barrier, which keeps the
    list address below the tag store (retail order). */
-void func_0020e7a8(PktNode347* n, s32 count, s32 pri) asm("func_0020e7a8");
+void dma_pri_list_add(PktNode347* n, s32 count, s32 pri) asm("dma_pri_list_add");
 /* Clears node n, writes its tag (count - 1, type 0x20000000) and links it after the tail of
    priority list pri (clamped to 0..15). sq $0 zero store: hand asm (no C form found: a TI zero store
    is por+sq). The empty `while (0);` leaves loop notes that sched treats as a barrier, which keeps the
    list address below the tag store (retail order). */
-void func_0020e7a8(PktNode347* n, s32 count, s32 pri) {
+void dma_pri_list_add(PktNode347* n, s32 count, s32 pri) {
     PktList347* l;
     asm volatile("sq $0, 0(%0)" : : "r"(n) : "memory");
     {
@@ -76,10 +76,10 @@ typedef struct PktNode347 { u32 tag; struct PktNode347* next; u32 w8; u32 wc; } 
 typedef struct PktList347 { u32 a; u32 b; PktNode347* volatile tail; u32 c; } PktList347;
 extern PktList347 D_01dad550[16] asm("D_01dad550");
 /*TARGET 0020e800*/
-/* Same as func_0020e7a8 for the second list set. */
-void func_0020e800(PktNode347* n, s32 count, s32 pri) asm("func_0020e800");
-/* Same as func_0020e7a8 for the second list set. */
-void func_0020e800(PktNode347* n, s32 count, s32 pri) {
+/* Same as dma_pri_list_add for the second list set. */
+void dma_pri_list_add_b(PktNode347* n, s32 count, s32 pri) asm("dma_pri_list_add_b");
+/* Same as dma_pri_list_add for the second list set. */
+void dma_pri_list_add_b(PktNode347* n, s32 count, s32 pri) {
     PktList347* l;
     asm volatile("sq $0, 0(%0)" : : "r"(n) : "memory");
     {
@@ -110,15 +110,15 @@ typedef struct PktList3687 { u32 a; u32 b; PktNode3687* volatile tail; u32 c; } 
 extern PktList3687 D_01dac550[256] asm("D_01dac550");
 /*TARGET 0020e858*/
 /* Clears node n, writes its tag (count - 1, type 0x20000000) and links it after the tail of
-   priority list pri (clamped to 0..255). Twin of func_0020e7a8 (batch_w3685_g.c). sq $0 zero
+   priority list pri (clamped to 0..255). Twin of dma_pri_list_add (batch_w3685_g.c). sq $0 zero
    store: hand asm. The empty `while (0);` (loop notes, a sched barrier) keeps the list address
    below the tag store. */
-void func_0020e858(PktNode3687* n, s32 count, s32 pri) asm("func_0020e858");
+void dma_pri_list256_add(PktNode3687* n, s32 count, s32 pri) asm("dma_pri_list256_add");
 /* Clears node n, writes its tag (count - 1, type 0x20000000) and links it after the tail of
-   priority list pri (clamped to 0..255). Twin of func_0020e7a8 (batch_w3685_g.c). sq $0 zero
+   priority list pri (clamped to 0..255). Twin of dma_pri_list_add (batch_w3685_g.c). sq $0 zero
    store: hand asm. The empty `while (0);` (loop notes, a sched barrier) keeps the list address
    below the tag store. */
-void func_0020e858(PktNode3687* n, s32 count, s32 pri) {
+void dma_pri_list256_add(PktNode3687* n, s32 count, s32 pri) {
     PktList3687* l;
     asm volatile("sq $0, 0(%0)" : : "r"(n) : "memory");
     {

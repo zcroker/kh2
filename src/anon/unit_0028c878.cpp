@@ -1654,7 +1654,7 @@ void getPos(void*, s32*, s32*) asm("_ZN2dk6Sprite6getPosERiS1_");
 s32 GetPlayMode(Seq*) asm("_ZN2YI8SEQUENCE11GetPlayModeEv");
 void GetActiveXY(Seq*, s32*, s32*) asm("_ZN2YI8SEQUENCE11GetActiveXYEPiS1_");
 u32 GetActiveRGBA(void*) asm("_ZN2YI8SEQUENCE13GetActiveRGBAEv");
-void SetRGBA(Seq*, f32, f32, f32, f32) asm("_Z16wtarget_00239fd0jjjj");
+void SetRGBA(Seq*, f32, f32, f32, f32) asm("_Z21yi_sequence_set_colorjjjj");
 void YI__SEQUENCE__Draw(Seq*) asm("YI__SEQUENCE__Draw");
 s32 GetParamEx(Seq*) asm("_ZN2YI8SEQUENCE10GetParamExEv");
 void func_0028edf0(Obj* o) asm("func_0028edf0");

@@ -278,7 +278,7 @@ void func_0022a200(u8* a0) {
     }
 }
 
-void* func_0022a368(s32 type) {
+void* musical_input_new(s32 type) {
     Heap2* h = D_00347f80.p->heap;
     W1636Score* o = (W1636Score*)h->vt->alloc(h, sizeof(W1636Score), 0);
     func_00322790(o);
@@ -633,7 +633,7 @@ extern "C" {
 s32 get_global_36dad0(void);
 W1636Pad* entry384_get(s32);
 s32 isMusicalInputAllOk(void) asm("_ZN2sa6VIEWER19isMusicalInputAllOkEv");
-void func_002248d0(void);
+void musical_add_combo(void);
 void func_002248c0_v(void) asm("sa__MUSICAL__clearCombo");
 s32 func_0022afa0_r(s32) asm("sa__MUSICAL_INPUT__ExcellentScore");
 s32 func_0022afe8_r(s32) asm("sa__MUSICAL_INPUT__GoodScore");
@@ -729,7 +729,7 @@ void func_0022b108(W1636Task* t)
                         break;
                     }
                     case 2: {
-                        func_002248d0();
+                        musical_add_combo();
                         s32 v = func_0022afa0_r(se);
                         sa__MUSICAL_INPUT__scorePrint(v, v > 0 ? sa__MUSICAL_INPUT__ExcellentPrint(&pos) : (u32)sa__MUSICAL_INPUT__BadPrint(&pos));
                         musical_combo_pending_set(sound);

@@ -462,10 +462,10 @@ namespace n001f00f8 {
 /*TARGET 001f00f8*/
 // 0x001e8fe0: definition moved into src/anon/unit_001e8ac8.cpp
 
-void func_001f00f8(s32* a0) asm("_Z13func_001f00f8Pi");
+void angle3_wrap_fixed16(s32* a0) asm("_Z19angle3_wrap_fixed16Pi");
 // 0x001e8fe0: definition moved into src/anon/unit_001e8ac8.cpp
 
-void func_001f00f8(s32* a0) {
+void angle3_wrap_fixed16(s32* a0) {
     s32 v = a0[0];
     if (v > 0x10000) {
         while (1) {
@@ -526,7 +526,7 @@ typedef struct { u8 pad[0xa8]; W2381Bits b; } W2381Mng;
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
 extern W2381Mng* D_01d9e6e0 asm("D_01d9e6e0");
 void func_001f0080(W2381Move*, W2381Vec*) asm("func_001f0080");
-void func_001f00f8(W2381Vec*) asm("func_001f00f8");
+void angle3_wrap_fixed16(W2381Vec*) asm("angle3_wrap_fixed16");
 /*TARGET 001f01b8*/
 void pppAngleLoop(W2381Owner* o, W2381Move* m, W2381Desc* d) asm("pppAngleLoop");
 void pppAngleLoop(W2381Owner* o, W2381Move* m, W2381Desc* d)
@@ -538,7 +538,7 @@ void pppAngleLoop(W2381Owner* o, W2381Move* m, W2381Desc* d)
             v->x += m->d.x;
             v->y += m->d.y;
             v->z += m->d.z;
-            func_001f00f8(v);
+            angle3_wrap_fixed16(v);
         }
     }
 }

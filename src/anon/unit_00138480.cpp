@@ -341,7 +341,7 @@ s32 W1622_getDrawMode(W1622Seq*) asm("_ZN2YI8SEQUENCE11GetDrawModeEv");
 void W1622_getXYAddOff(W1622Sprite*, s32*, s32*) asm("_ZN2dk6Sprite23getSeqActiveXYAddOffsetERiS1_");
 void W1622_getActiveXY(W1622Seq*, s32*, s32*) asm("_ZN2YI8SEQUENCE11GetActiveXYEPiS1_");
 u32 W1622_getActiveRGBA(W1622Seq*) asm("_ZN2YI8SEQUENCE13GetActiveRGBAEv");
-void W1622_setRGBA(W1622Seq*, f32, f32, f32, f32) asm("_Z16wtarget_00239fd0jjjj");
+void W1622_setRGBA(W1622Seq*, f32, f32, f32, f32) asm("_Z21yi_sequence_set_colorjjjj");
 void YI__SEQUENCE__Draw(W1622Seq*) asm("YI__SEQUENCE__Draw");
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
 void dk__Sprite__draw(W1622Sprite* s) asm("dk__Sprite__draw");
@@ -485,10 +485,10 @@ u32 func_00138d30(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00138d48 from src/anon/tiny_wrappers_more.cpp
 namespace n00138d48 {
-u32 func_00239fd0(u32, u32, u32, u32) asm("_Z13func_00239fd0jjjj");
+u32 yi_sequence_set_color(u32, u32, u32, u32) asm("_Z21yi_sequence_set_colorjjjj");
 u32 func_00138d48(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00138d48jjjj");
 u32 func_00138d48(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00239fd0(((u32)(a0) + 24u), a1, a2, a3);
+    return yi_sequence_set_color(((u32)(a0) + 24u), a1, a2, a3);
 }
 }  // namespace n00138d48
 

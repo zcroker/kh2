@@ -262,7 +262,7 @@ u32 YI__MCARD__queue_delete(u32, u32, u32, u32);
 u32 func_00236cc0(u32, u32, u32, u32);
 u32 YI__SEQUENCE__SetNumber(u32, u32, u32, u32);
 u32 YI__SEQUENCE__SetZRotate(u32, u32, u32, u32);
-u32 func_00239fd0(u32, u32, u32, u32);
+u32 yi_sequence_set_color(u32, u32, u32, u32);
 u32 func_0023a9c0(u32, u32, u32, u32);
 u32 YI__LAYOUT__Control(u32, u32, u32, u32);
 u32 func_0023f070(u32, u32, u32, u32);

@@ -1101,7 +1101,7 @@ struct VObj
     void (*f18)(VObj *, s32, u32, s32, s32, s32, s32);
   } *vt;
 };
-u8 *func_0023ee30(u32) asm("func_0023ee30");
+u8 *menu_alloc_caller(u32) asm("menu_alloc_caller");
 void func_0031a838(u8 *) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8 *) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(u8 *) asm("YI__LAYOUT__LAYOUT");
@@ -1163,7 +1163,7 @@ extern u8 D_00371990[] asm("D_00371990");
 extern u8 D_00371998[] asm("D_00371998");
 inline static u8 *NewLayout(void)
 {
-  u8 *o = func_0023ee30(160);
+  u8 *o = menu_alloc_caller(160);
   *((u8 **) o) = D_00347f98;
   func_0031a838(o + 12);
   *((u8 **) o) = D_0035eb98;
@@ -1750,7 +1750,7 @@ u32 func_00244938(u32 x) {
 // 00244988 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00244988 {
 extern u32 D_0035ece8 asm("D_0035ece8");
-void func_0023fc40(...) asm("func_0023fc40");
+void save_stack_push(...) asm("save_stack_push");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 u32 func_002891e8(...) asm("func_002891e8");
 /*TARGET 00244988*/
@@ -1758,14 +1758,14 @@ void func_00244988() asm("_Z13func_00244988v");
 void func_00244988() {
     global_flag_nonzero();  // global_flag_nonzero
     u32 v0 = func_002891e8(D_0035ece8);
-    func_0023fc40(&v0, 4);
+    save_stack_push(&v0, 4);
 }
 }  // namespace n00244988
 
 // 002449c0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002449c0 {
 extern u32 D_0035ece8 asm("D_0035ece8");
-void func_0023fcd0(...) asm("func_0023fcd0");
+void save_stack_pop(...) asm("save_stack_pop");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 void Tz__Select__SetCurrent(...) asm("Tz__Select__SetCurrent");
 /*TARGET 002449c0*/
@@ -1773,7 +1773,7 @@ void func_002449c0() asm("_Z13func_002449c0v");
 void func_002449c0() {
     u32 sp0;
     if (global_flag_nonzero() != 0) {  // global_flag_nonzero
-        func_0023fcd0(&sp0);
+        save_stack_pop(&sp0);
         Tz__Select__SetCurrent(D_0035ece8, sp0, 0, (u32)-1, (u32)-1);
         global_flag_nonzero();  // global_flag_nonzero
     }
@@ -2178,7 +2178,7 @@ void func_00139620(u8*) asm("func_00139620");
 void func_001395f8(u8*) asm("func_001395f8");
 void func_00287cc0(s32) asm("func_00287cc0");
 struct Ent36 { u8 pad0[8]; u8 name[8]; s8 f10; u8 pad11; u16 f12; u8 pad14[16]; };
-u8* func_0023ee30(u32) asm("func_0023ee30");
+u8* menu_alloc_caller(u32) asm("menu_alloc_caller");
 void func_0031a838(u8*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(u8*) asm("YI__LAYOUT__LAYOUT");
@@ -2231,7 +2231,7 @@ extern u8 D_00371b18[] asm("D_00371b18");
 extern u8 D_00371b20[] asm("D_00371b20");
 extern u8 D_00371b28[] asm("D_00371b28");
 static inline u8* NewLayout(void) {
-    u8* o = func_0023ee30(160);
+    u8* o = menu_alloc_caller(160);
     *(u8**)o = D_00347f98;
     func_0031a838(o + 12);
     *(u8**)o = D_0035eb98;
@@ -2835,7 +2835,7 @@ void func_00246708(void)
 // 002467b8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002467b8 {
 extern u32 D_0035ed20 asm("D_0035ed20");
-void func_0023fc40(...) asm("func_0023fc40");
+void save_stack_push(...) asm("save_stack_push");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 u32 func_002891e8(...) asm("func_002891e8");
 /*TARGET 002467b8*/
@@ -2843,14 +2843,14 @@ void queue_push_word() asm("_Z15queue_push_wordv");
 void queue_push_word() {  // queue_push_word
     global_flag_nonzero();  // global_flag_nonzero
     u32 v0 = func_002891e8(D_0035ed20);
-    func_0023fc40(&v0, 4);
+    save_stack_push(&v0, 4);
 }
 }  // namespace n002467b8
 
 // 002467f0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002467f0 {
 extern u32 D_0035ed20 asm("D_0035ed20");
-void func_0023fcd0(...) asm("func_0023fcd0");
+void save_stack_pop(...) asm("save_stack_pop");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 void Tz__Select__SetCurrent(...) asm("Tz__Select__SetCurrent");
 /*TARGET 002467f0*/
@@ -2858,7 +2858,7 @@ void heco_pop_cursor_pos() asm("_Z19heco_pop_cursor_posv");
 void heco_pop_cursor_pos() {
     u32 sp0;
     if (global_flag_nonzero() != 0) {  // global_flag_nonzero
-        func_0023fcd0(&sp0);
+        save_stack_pop(&sp0);
         Tz__Select__SetCurrent(D_0035ed20, sp0, 0, (u32)-1, (u32)-1);
         global_flag_nonzero();  // global_flag_nonzero
     }

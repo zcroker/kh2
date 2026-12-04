@@ -8,7 +8,7 @@ void func_0014ebd8(void); void YS__FADE__start(void*, f32, f32, f32); void func_
 void YS__LOCKON__release(void*); void func_0016bd60(void*, s32);
 void kn__ChickenLittle__end_limit(u8* p);  // 0x0011b250: definition moved into src/anon/unit_0011a660.cpp
 
-u8* func_0023ee30(s32); void func_0031a838(void*); void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*); void YI__LAYOUT__LAYOUT(void*);  // obj_ctor_36eae8
+u8* menu_alloc_caller(s32); void func_0031a838(void*); void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*); void YI__LAYOUT__LAYOUT(void*);  // obj_ctor_36eae8
 void Tz__MenuUtil__CreateLay(void*, s32, s32, s32, s32, s32, s32, s32, s32);
 void Tz__Selector__CreateObj(void); s32 func_00287bc0(void); void Tz__Selector__SetupSelector(void);
 void* func_0023f1b0(void*); void* YI__LAYOUT__SearchSequence(void*, s32, s32);

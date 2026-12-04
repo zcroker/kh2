@@ -37,8 +37,8 @@ struct Tex {
     u8 b24;
 };
 /*TARGET 0020e490*/
-void func_0020e490(Tex* t, u32 flag) asm("func_0020e490");
-void func_0020e490(Tex* t, u32 flag) {
+void op_oef2_texture_load(Tex* t, u32 flag) asm("op_oef2_texture_load");
+void op_oef2_texture_load(Tex* t, u32 flag) {
     u8 buf[96];
     if (!t->data) {
         puts(D_00370720);
@@ -61,8 +61,8 @@ void exit(s32)  asm("exit")__attribute__((noreturn));
 extern char D_00370748[] asm("D_00370748");
 void func_0020e2e8(u32, u8, u16, u32) asm("func_0020e2e8");
 /*TARGET 0020e548*/
-void func_0020e548(u8* p, u32 b) asm("func_0020e548");
-void func_0020e548(u8* p, u32 b) {
+void op_oef2_clut_load(u8* p, u32 b) asm("op_oef2_clut_load");
+void op_oef2_clut_load(u8* p, u32 b) {
     if (!*(u32*)(p + 4)) {
         puts(D_00370748);
         exit(1);
@@ -74,8 +74,8 @@ void func_0020e548(u8* p, u32 b) {
 
 // 0020e590 (was whole asm, src/anon/asm_0020e590.s)
 namespace n0020e590 {
-void* func_0020eaf8(s32) asm("func_0020eaf8");
-void func_0020ebd8(s32) asm("func_0020ebd8");
+void* spr_alloc(s32) asm("spr_alloc");
+void spr_free(s32) asm("spr_free");
 void sceGsSetDefLoadImage(void*, s32, s32, s32, s32, s32, s32, s32) asm("sceGsSetDefLoadImage");
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 extern u128 D_00370770 asm("D_00370770");
@@ -117,7 +117,7 @@ struct Pkt {
 /*TARGET 0020e590*/
 void func_0020e590(u32 a, s32 size) asm("func_0020e590");
 void func_0020e590(u32 a, s32 size) {
-    Pkt* p = (Pkt*)func_0020eaf8(3072);
+    Pkt* p = (Pkt*)spr_alloc(3072);
     u16 dbp = a;
     sceGsSetDefLoadImage(p, (s16)dbp, 1, 0, 0, 0, 16, 16);
     u32 buf = (u32)p->data + 0x80000000;
@@ -133,7 +133,7 @@ void func_0020e590(u32 a, s32 size) {
     for (s32 j = 0;; j++) {
         if (j >= n) {
             sceGsSyncPath(0, 0);
-            func_0020ebd8(3072);
+            spr_free(3072);
             return;
         }
         sceGsSyncPath(0, 0);

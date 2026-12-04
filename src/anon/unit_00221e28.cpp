@@ -150,8 +150,8 @@ void KeThResHd_Init(u32 a0, u32 a1, u32 a2) {
 // 00222018 (was src/anon/auto80_199_queue.cpp)
 namespace n00222018 {
 /*TARGET 00222018*/
-void func_00222018(u32 a0, u32 a1) asm("_Z13func_00222018jj");
-void func_00222018(u32 a0, u32 a1) {
+void ke_thbp_list_quit_all(u32 a0, u32 a1) asm("_Z21ke_thbp_list_quit_alljj");
+void ke_thbp_list_quit_all(u32 a0, u32 a1) {
     u32 s2 = a1;
     u32 s3 = a0;
     u32 s1 = *(u32*)(a0 + 0);

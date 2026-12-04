@@ -180,16 +180,16 @@ typedef struct { s16 x, y, z; } Pt7e90;
 extern u64 D_00370220 asm("D_00370220");
 /* GIF tag: NLOOP 1, EOP, 12 regs */
 extern u64 D_00370228 asm("D_00370228");
-Buf7e90* func_0020eaf8(s32) asm("func_0020eaf8");
-void func_0020ebd8(s32) asm("func_0020ebd8");
-void func_0020e858(u8*, s32, s32, s32) asm("func_0020e858");
+Buf7e90* spr_alloc(s32) asm("spr_alloc");
+void spr_free(s32) asm("spr_free");
+void dma_pri_list256_add(u8*, s32, s32, s32) asm("dma_pri_list256_add");
 // The GIF tag pair lives in this file's .rodata (old code reads it as extern D_).
 extern const u32 R_00370220[4] asm("D_00370220") __attribute__((aligned(4))) = { 0x8001, 0xc02dc000, 0x12412eee, 0x4124 };
 /*TARGET 001f7e90*/
 /* 001f7e90 (partMng): draws a model's triangle lists as GS packets. Sets up TEX0/ALPHA/CLAMP
  * registers and the VU0 camera/matrix state, then for each triangle copies its 3 vertices and
  * colours to a scratch buffer and runs the VU0 projection/clip block; visible triangles are
- * added to the ordering table (func_0020e858) by depth.
+ * added to the ordering table (dma_pri_list256_add) by depth.
  * Partial asm: the two VU0 blocks are hand-written in the original (setup: matrix/scale loads;
  * per triangle: transform, perspective divide, clip test, packet stores, optional vertex cache),
  * written here as asm volatile with C operands (no register pins). */
@@ -197,7 +197,7 @@ void op_shape_draw(Req7e90* r) asm("op_shape_draw");
 /* 001f7e90 (partMng): draws a model's triangle lists as GS packets. Sets up TEX0/ALPHA/CLAMP
  * registers and the VU0 camera/matrix state, then for each triangle copies its 3 vertices and
  * colours to a scratch buffer and runs the VU0 projection/clip block; visible triangles are
- * added to the ordering table (func_0020e858) by depth.
+ * added to the ordering table (dma_pri_list256_add) by depth.
  * Partial asm: the two VU0 blocks are hand-written in the original (setup: matrix/scale loads;
  * per triangle: transform, perspective divide, clip test, packet stores, optional vertex cache),
  * written here as asm volatile with C operands (no register pins). */
@@ -216,7 +216,7 @@ void op_shape_draw(Req7e90* r)
     f60 = r->f60;
     pts = r->pts;
     pkt = r->pkt;
-    b = func_0020eaf8(224);
+    b = spr_alloc(224);
     if (pts == 0) pts = r->mdl + *(s32*)(r->mdl + 8);
     b->tag[0] = D_00370220;
     b->tag[1] = D_00370228;
@@ -501,7 +501,7 @@ void op_shape_draw(Req7e90* r)
             ".set reorder\n"
             : [clip] "=&r"(clip) : [buf] "r"(b), [pkt] "r"(pkt), [f36] "r"(f36), [f64] "r"(f64), [f60] "r"(f60), [cache] "r"(cache) : "$2", "memory");
             if (clip == 0) {
-                func_0020e858(pkt, 14, b->xy[2] / 12288, 0);
+                dma_pri_list256_add(pkt, 14, b->xy[2] / 12288, 0);
                 pkt += 224;
             }
             b->cache += 48;
@@ -510,7 +510,7 @@ void op_shape_draw(Req7e90* r)
     } while ((s8)h->kind != -1);
     r->pkt = pkt;
     r->cache = b->cache;
-    func_0020ebd8(224);
+    spr_free(224);
 }
 }  // namespace n001f7e90
 

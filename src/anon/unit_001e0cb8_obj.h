@@ -83,13 +83,13 @@ struct PppPartMng {
     u32 field_88;          // 0x88 data passed to pppStartPartMng
     union { u8* field_8c; s32 field_8c_i; };  // 0x8c part data (bit masks at +0xc0/+0xd0/+0xe0)
     u8 pad_0x90;
-    u8 field_91;           // 0x91 passed to func_001e5a00 (func_001e5f40)
-    u8 field_92;           // 0x92 passed to func_001e5a00 (func_001e5f88)
+    u8 field_91;           // 0x91 passed to ppp_vcache_alloc (ppp_vcache_alloc_tex)
+    u8 field_92;           // 0x92 passed to ppp_vcache_alloc (ppp_vcache_alloc_clut)
     u8 field_93;           // 0x93 index set by pppStartPartMng
     u32 field_94;          // 0x94
     u8 pad_0x98[4];
-    u16 field_9c;          // 0x9c set by func_001e5f40
-    u16 field_9e;          // 0x9e set by func_001e5f88
+    u16 field_9c;          // 0x9c set by ppp_vcache_alloc_tex
+    u16 field_9e;          // 0x9e set by ppp_vcache_alloc_clut
     u32 field_a0;          // 0xa0
     f32 field_a4;          // 0xa4 > 0 means waiting (pppPartMngIsWaiting)
     u8 mode;               // 0xa8 draw mode (pppSetDrawFirst / pppSetDrawLast)
@@ -156,7 +156,7 @@ struct PppDecTimer {
 RYJ_CHECK(PppDecTimer, field_c, 0xc);
 typedef char check_PppDecTimer_size[(sizeof(PppDecTimer) == 16) ? 1 : -1];
 
-// Image/CLUT header used by func_001e52b8 (same layout as Hdr1e in func_001e4248).
+// Image/CLUT header used by ppp_clut_load_image (same layout as Hdr1e in func_001e4248).
 struct PppImageHdr {
     s16 field_0;
     s16 field_2;           // 0x02 VRAM position (0 = none)

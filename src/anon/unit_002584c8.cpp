@@ -103,7 +103,7 @@ extern u8* D_0035f078 asm("D_0035f078");
 extern u32 D_0035f074 asm("D_0035f074");
 extern u32 D_0035f080 asm("D_0035f080");
 extern u32 D_0035f084 asm("D_0035f084");
-u8* func_0023ee30(u32) asm("func_0023ee30");
+u8* menu_alloc_caller(u32) asm("menu_alloc_caller");
 void func_0031a838(u8*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 // obj_ctor_36eac8
@@ -120,7 +120,7 @@ void Tz__Selector__SetSelectorData(u32, u32, s32) asm("Tz__Selector__SetSelector
 void Tz__Pause__PauseThread(void) asm("Tz__Pause__PauseThread");
 // store_session_globals
 void Tz__Pause__PauseThread(void) {
-    u8* p = func_0023ee30(160);
+    u8* p = menu_alloc_caller(160);
     *(u32*)p = (u32)D_00347f98;
     func_0031a838(p + 12);
     *(u32*)p = (u32)D_0035eb98;

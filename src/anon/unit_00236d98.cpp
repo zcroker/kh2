@@ -7,8 +7,8 @@ struct Obj236 { u8 pad[0x194]; s32 slotId; };
 extern Slot236 D_0035e440[64] asm("D_0035e440");
 extern s32 D_0035ea40 asm("D_0035ea40");
 s32 YI__IMAGE__GetTexSize(Obj236*) asm("YI__IMAGE__GetTexSize");
-void func_00236440(Obj236*, s32, s32) asm("func_00236440");
-void func_002368b0(Obj236*) asm("func_002368b0");
+void yi_image_set_vram(Obj236*, s32, s32) asm("yi_image_set_vram");
+void yi_image_exec_load(Obj236*) asm("yi_image_exec_load");
 /*TARGET 00236d98*/
 // Gives the object a run of slots in the 64-entry table D_0035e440 (24-byte slots: used, id, run length).
 // 1. Already owns a run (a used slot with the object's id): nothing to do.
@@ -56,8 +56,8 @@ void YI__IMAGE_CACHE__Load(Obj236* obj) {
                 D_0035e440[i].id = k1;
                 D_0035ea40 = k1 + 1;
                 obj->slotId = k1;
-                func_00236440(obj, D_0035e440[i].x, D_0035e440[i].y);
-                func_002368b0(obj);
+                yi_image_set_vram(obj, D_0035e440[i].x, D_0035e440[i].y);
+                yi_image_exec_load(obj);
                 return;
             }
         next:
@@ -92,7 +92,7 @@ void YI__IMAGE_CACHE__Load(Obj236* obj) {
     D_0035e440[0].id = k2;
     D_0035ea40 = k2 + 1;
     obj->slotId = k2;
-    func_00236440(obj, D_0035e440[0].x, D_0035e440[0].y);
-    func_002368b0(obj);
+    yi_image_set_vram(obj, D_0035e440[0].x, D_0035e440[0].y);
+    yi_image_exec_load(obj);
 }
 }  // namespace n00236d98

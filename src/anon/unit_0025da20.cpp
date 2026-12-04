@@ -469,7 +469,7 @@ s32 Tz__MCard__UpdateDirInfo(void) asm("Tz__MCard__UpdateDirInfo");
 void Tz__MCard__AddDirInfoStat(s32, s32) asm("Tz__MCard__AddDirInfoStat");
 s32 Tz__MCard__GetLoadPos(void) asm("Tz__MCard__GetLoadPos");
 void func_00241450(s32) asm("func_00241450");
-void func_002415a0(s32, s32, s32) asm("func_002415a0");
+void mcard_read_entry(s32, s32, s32) asm("mcard_read_entry");
 void Tz__MCard__SetSizeFullInfo(void) asm("Tz__MCard__SetSizeFullInfo");
 void Tz__MCard__SetSaveTime(s32, s32) asm("Tz__MCard__SetSaveTime");
 s32 Tz__MCard__ChkFileSize(s32) asm("Tz__MCard__ChkFileSize");
@@ -592,7 +592,7 @@ void Tz__CmLoad__CtrlLoadList(void)
             func_00240bc0(st);
             Tz__MCard__MakeFname(st);
             Tz__MCard__SetSaveTime(Tz__MCard__GetPos(), 0);
-            func_002415a0(2, 0, 0);
+            mcard_read_entry(2, 0, 0);
             func_00287d20(17);
             break;
         }
@@ -771,7 +771,7 @@ void Tz__MCard__CopyDataBuff2SaveRam(s32) asm("Tz__MCard__CopyDataBuff2SaveRam")
 s32 func_00240ba0(void) asm("func_00240ba0");
 s32 Tz__MCard__GetPos(void) asm("Tz__MCard__GetPos");
 void func_00241450(s32) asm("func_00241450");
-void func_002415a0(s32, s32, s32) asm("func_002415a0");
+void mcard_read_entry(s32, s32, s32) asm("mcard_read_entry");
 void func_00242618(s32, s32) asm("func_00242618");
 void func_00242908(void) asm("func_00242908");
 void Tz__CmTop__ResetCurPos(void) asm("Tz__CmTop__ResetCurPos");
@@ -851,7 +851,7 @@ void Tz__CmLoad__CtrlDataLoad(void)
             if (func_00234798()) flag = 1;
             else {
                 Tz__MCard__MakeFname(Tz__MCard__GetPos());
-                func_002415a0(2, 0, 0);
+                mcard_read_entry(2, 0, 0);
                 func_00287d20(52);
             }
         }

@@ -475,7 +475,7 @@ void trte_clear_select_items(void)
 // 0024abb0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0024abb0 {
 extern u32 D_0035ed70 asm("D_0035ed70");
-void func_0023fc40(...) asm("func_0023fc40");
+void save_stack_push(...) asm("save_stack_push");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 u32 func_002891e8(...) asm("func_002891e8");
 /*TARGET 0024abb0*/
@@ -483,14 +483,14 @@ void trte_push_cursor_pos() asm("_Z20trte_push_cursor_posv");
 void trte_push_cursor_pos() {
     global_flag_nonzero();  // global_flag_nonzero
     u32 v0 = func_002891e8(D_0035ed70);
-    func_0023fc40(&v0, 4);
+    save_stack_push(&v0, 4);
 }
 }  // namespace n0024abb0
 
 // 0024abe8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0024abe8 {
 extern u32 D_0035ed70 asm("D_0035ed70");
-void func_0023fcd0(...) asm("func_0023fcd0");
+void save_stack_pop(...) asm("save_stack_pop");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 void Tz__Select__SetCurrent(...) asm("Tz__Select__SetCurrent");
 /*TARGET 0024abe8*/
@@ -498,7 +498,7 @@ void trte_pop_cursor_pos() asm("_Z19trte_pop_cursor_posv");
 void trte_pop_cursor_pos() {
     u32 sp0;
     if (global_flag_nonzero() != 0) {  // global_flag_nonzero
-        func_0023fcd0(&sp0);
+        save_stack_pop(&sp0);
         Tz__Select__SetCurrent(D_0035ed70, sp0, 0, (u32)-1, (u32)-1);
         global_flag_nonzero();  // global_flag_nonzero
     }
@@ -900,7 +900,7 @@ void HBTE::PauseThread(TASK* a0) {
 // 0024b588 (was src/anon/batch_w3882_mam.s)
 namespace n0024b588 {
 struct Ent36 { u8 pad0[8]; u8 name[8]; s8 f10; u8 flag; u16 f12; u8 pad14[8]; s8 req[4]; u8 pad32[4]; };
-u8* func_0023ee30(u32) asm("func_0023ee30");
+u8* menu_alloc_caller(u32) asm("menu_alloc_caller");
 void func_0031a838(u8*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(u8*) asm("YI__LAYOUT__LAYOUT");
@@ -931,7 +931,7 @@ void func_00288750(void (*)(void)) asm("func_00288750");
 extern u8 D_00347f98[] asm("D_00347f98");
 extern u8 D_0035eb98[] asm("D_0035eb98");
 static inline u8* NewLayout(void) {
-    u8* o = func_0023ee30(160);
+    u8* o = menu_alloc_caller(160);
     *(u8**)o = D_00347f98;
     func_0031a838(o + 12);
     *(u8**)o = D_0035eb98;

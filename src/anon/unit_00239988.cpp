@@ -28,7 +28,7 @@ namespace n00239988 {
 // 00228618: moved to src/anon/unit_00228618.cpp (linked unit)
 void func_00237280(void*, void*) asm("func_00237280");
 void YI__SPRITE__SetNormalMode(void*) asm("YI__SPRITE__SetNormalMode");
-void func_00239fd0(void*, f32, f32, f32, f32) asm("func_00239fd0");
+void yi_sequence_set_color(void*, f32, f32, f32, f32) asm("yi_sequence_set_color");
 void YI__SEQUENCE__SetXRotate(void*, f32) asm("YI__SEQUENCE__SetXRotate");
 void YI__SEQUENCE__SetYRotate(void*, f32) asm("YI__SEQUENCE__SetYRotate");
 void YI__SEQUENCE__SetZRotate(void*, f32) asm("YI__SEQUENCE__SetZRotate");
@@ -75,7 +75,7 @@ s32 YI__SEQUENCE__Init(u8* p, u8* d) {
     YI__SPRITE__SetNormalMode(p);
     s->speed = 1.0f;
     s->time = 0.0f;
-    func_00239fd0(p, 1.0f, 1.0f, 1.0f, 1.0f);
+    yi_sequence_set_color(p, 1.0f, 1.0f, 1.0f, 1.0f);
     YI__SEQUENCE__SetXRotate(p, 0.0f);
     YI__SEQUENCE__SetYRotate(p, 0.0f);
     YI__SEQUENCE__SetZRotate(p, 0.0f);
@@ -435,9 +435,9 @@ namespace n00239fd0 {
 
 
 u32 __fixunssfsi(f32) asm("__fixunssfsi");
-void wt239(u8* a0, f32 r, f32 g, f32 b, f32 a) asm("_Z16wtarget_00239fd0jjjj");
+void wt239(u8* a0, f32 r, f32 g, f32 b, f32 a) asm("_Z21yi_sequence_set_colorjjjj");
 /*TARGET 00239fd0*/
-void wt239(u8* a0, f32 r, f32 g, f32 b, f32 a) asm("_Z16wtarget_00239fd0jjjj");
+void wt239(u8* a0, f32 r, f32 g, f32 b, f32 a) asm("_Z21yi_sequence_set_colorjjjj");
 void wt239(u8* a0, f32 r, f32 g, f32 b, f32 a) {
     SeqObj* s = (SeqObj*)a0;
     s->color[0] = r;
@@ -660,8 +660,8 @@ f32 func_0023a8a8(u8* a0) {
 namespace n0023a8e0 {
 u32 YI__SEQUENCE__UpdateActive(...) asm("YI__SEQUENCE__UpdateActive");
 /*TARGET 0023a8e0*/
-f32 func_0023a8e0(u8* a0) asm("_Z13func_0023a8e0Ph");
-f32 func_0023a8e0(u8* a0) {
+f32 yi_sequence_get_active_scale_y(u8* a0) asm("_Z30yi_sequence_get_active_scale_yPh");
+f32 yi_sequence_get_active_scale_y(u8* a0) {
     u8* s0 = a0;
     if (((SeqObj*)a0)->active_valid == 0) {
         YI__SEQUENCE__UpdateActive((u32)a0);

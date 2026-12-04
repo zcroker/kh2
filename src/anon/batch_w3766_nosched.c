@@ -23,9 +23,9 @@ typedef struct {
     u32 tag, addr, pad2[2];
     Chunk c[16];
 } Pkt;
-void* func_0020eaf8(s32);
-void* func_0020eaf8(s32);
-void func_0020ebd8(s32);
+void* spr_alloc(s32);
+void* spr_alloc(s32);
+void spr_free(s32);
 void sceGsSetDefLoadImage(void*, s32, s32, s32, s32, s32, s32, s32);
 void sceGsSyncPath(s32, s32);
 
@@ -61,7 +61,7 @@ void func_0020e2e8(u32 addr, s32 n, u16 dbp, s32 sync)
     Pkt* p;
     Tag* t;
     if (n > 16) return;
-    p = func_0020eaf8(2048);
+    p = spr_alloc(2048);
     sceGsSetDefLoadImage(p, (s16)dbp, 1, 0, 0, 0, 16, 16);
     t = (Tag*)&p->tag;
     asm("" : "+r"(t));
@@ -73,5 +73,5 @@ void func_0020e2e8(u32 addr, s32 n, u16 dbp, s32 sync)
     while (*(volatile u32*)0x1000a000 & 0x100);
     asm volatile("lui $2, 0x1000\n\tori $2, $2, 0x8000\n\tli $3, 4\n\tli $4, 0x105\n\tsw $0, 0x2020($2)\n\tsw %0, 0x2030($2)\n\tsw $4, 0x2000($2)" : : "r"((u32)&p->tag + 0x80000000) : "$2", "$3", "$4", "memory");
     if (sync) sceGsSyncPath(0, 0);
-    func_0020ebd8(2048);
+    spr_free(2048);
 }

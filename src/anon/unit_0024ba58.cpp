@@ -441,7 +441,7 @@ void hbte_clear_select_items(void) {
 // 0024c618 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0024c618 {
 extern u32 D_0035eda8 asm("D_0035eda8");
-void func_0023fc40(...) asm("func_0023fc40");
+void save_stack_push(...) asm("save_stack_push");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 u32 func_002891e8(...) asm("func_002891e8");
 /*TARGET 0024c618*/
@@ -449,14 +449,14 @@ void hbte_push_cursor_pos() asm("_Z20hbte_push_cursor_posv");
 void hbte_push_cursor_pos() {
     global_flag_nonzero();  // global_flag_nonzero
     u32 v0 = func_002891e8(D_0035eda8);
-    func_0023fc40(&v0, 4);
+    save_stack_push(&v0, 4);
 }
 }  // namespace n0024c618
 
 // 0024c650 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0024c650 {
 extern u32 D_0035eda8 asm("D_0035eda8");
-void func_0023fcd0(...) asm("func_0023fcd0");
+void save_stack_pop(...) asm("save_stack_pop");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 void Tz__Select__SetCurrent(...) asm("Tz__Select__SetCurrent");
 /*TARGET 0024c650*/
@@ -464,7 +464,7 @@ void hbte_pop_cursor_pos() asm("_Z19hbte_pop_cursor_posv");
 void hbte_pop_cursor_pos() {
     u32 sp0;
     if (global_flag_nonzero() != 0) {  // global_flag_nonzero
-        func_0023fcd0(&sp0);
+        save_stack_pop(&sp0);
         Tz__Select__SetCurrent(D_0035eda8, sp0, 0, (u32)-1, (u32)-1);
         global_flag_nonzero();  // global_flag_nonzero
     }

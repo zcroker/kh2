@@ -18,7 +18,7 @@ struct ReadWk {
     u32 owner;          // 0x0c, compared against the caller key
     u32 field_10;       // 0x10, -1 when reset
     u32 buf;            // 0x14, buffer address
-    s32 id;             // 0x18, passed to func_00225fa0
+    s32 id;             // 0x18, passed to event_heap_free
     u32 size;           // 0x1c, file size
     char field_20[16];  // 0x20
     char name[16];      // 0x30, file name

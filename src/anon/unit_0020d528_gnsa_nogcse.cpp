@@ -10,8 +10,8 @@ extern "C" {
 extern u64 D_00370708;
 extern u64 D_00370710;
 void dma_wait_and_send(void*);
-void* func_0020eaf8(s32);
-void func_0020ebd8(s32);
+void* spr_alloc(s32);
+void spr_free(s32);
 u32 sceGsSyncPath(s32, s32);
 struct S3 { s16 x, y, z; };
 struct PmTri {
@@ -84,7 +84,7 @@ void pppSnoMdlDttNormDrawPacket(Pm* pm, u8 flag)
         pkt->d[5] = 71;
     }
     dma_wait_and_send(pk2);
-    Scr* s = (Scr*)func_0020eaf8(288);
+    Scr* s = (Scr*)spr_alloc(288);
     if (!p56) p56 = (S3*)(pm->p28 + *(u32*)(pm->p28 + 8));
     if (!p60) p60 = (S3*)(pm->p28 + *(u32*)(pm->p28 + 12));
     s->g[0] = D_00370708;
@@ -207,6 +207,6 @@ void pppSnoMdlDttNormDrawPacket(Pm* pm, u8 flag)
     }
     while (sceGsSyncPath(1, 0) & 0x10)
         ;
-    func_0020ebd8(288);
+    spr_free(288);
 }
 }
