@@ -14,6 +14,7 @@
 #include "../harata/libdk/sprite.hpp"
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_001dbfd8_obj.h"
 
 // ---- 001dbfd0 manual (gap: plain word setter)
 namespace n001dbfd0 {
@@ -44,14 +45,14 @@ void EFFECT_DATA::set(void* v) { reinterpret_cast<EFFECT_DATA_Layout*>(this)->va
 namespace n001dc018 {
 bool ryj__EFFECT_DATA__no_search(u8** p, s32 key, u32* a, u32* b) asm("ryj__EFFECT_DATA__no_search");
 bool ryj__EFFECT_DATA__no_search(u8** p, s32 key, u32* a, u32* b) {
-    u8* t = *p;
-    s32 n = *(s32*)(t + 12);
-    u8* e = t + 16;
+    RyjEffectDataHdr* t = (RyjEffectDataHdr*)*p;
+    s32 n = t->count;
+    RyjEffectDataEntry* e = t->entries;
     int r = 0;
-    for (s32 i = 0; i < n; i++, e += 32) {
-        if (*(s32*)(e + 8) == key) {
-            *a = *(u32*)e;
-            *b = *(u32*)(e + 4);
+    for (s32 i = 0; i < n; i++, e++) {
+        if (e->key == key) {
+            *a = e->data;
+            *b = e->id;
             r = 1;
             break;
         }
@@ -63,9 +64,9 @@ bool ryj__EFFECT_DATA__no_search(u8** p, s32 key, u32* a, u32* b) {
 // ---- 001dc070 manual (gap: entry field / entry count)
 namespace n001dc070 {
 s32 func_001dc070(u8** p, s32 i) asm("func_001dc070");
-s32 func_001dc070(u8** p, s32 i) { u8* t = *p; t += i * 32; return *(s32*)(t + 24); }
+s32 func_001dc070(u8** p, s32 i) { RyjEffectDataEntry* e = ((RyjEffectDataHdr*)*p)->entries; return e[i].key; }
 s32 func_001dc088(u8** p) asm("func_001dc088");
-s32 func_001dc088(u8** p) { return *(s32*)(*p + 12); }
+s32 func_001dc088(u8** p) { return ((RyjEffectDataHdr*)*p)->count; }
 }  // namespace n001dc070
 
 // ---- 001dc098 from src/anon/batch_w2370_gnsa_nogcse.cpp
@@ -126,27 +127,27 @@ namespace n001dc1f8 {
 extern void* D_00352ae0[2] asm("D_00352ae0");
 extern s32 D_00352ae8 asm("D_00352ae8");
 extern u8 D_00352b48 asm("D_00352b48");
-void func_001dc1f8(u8* p, s32 a1, s32 a2) asm("func_001dc1f8");
-void func_001dc1f8(u8* p, s32 a1, s32 a2) {
-    *(s32*)(p + 0xc) = 0;
-    *(s32*)(p + 0x10) = 0;
-    *(u32*)p = (u32)&D_00352b48;
-    *(s32*)(p + 0x14) = 0;
-    *(s32*)(p + 0x18) = 0;
-    *(s32*)(p + 0x1c) = 0;
-    *(s32*)(p + 0x24) = 0;
-    *(f32*)(p + 0x20) = 1.0f;
+void func_001dc1f8(RyjEffectObj* p, s32 a1, s32 a2) asm("func_001dc1f8");
+void func_001dc1f8(RyjEffectObj* p, s32 a1, s32 a2) {
+    p->relative = 0;
+    p->priority = 0;
+    p->vt = (u32)&D_00352b48;
+    p->data = 0;
+    p->id = 0;
+    p->mng = 0;
+    p->fade_speed = 0.0f;
+    p->alpha = 1.0f;
     if (!D_00352ae0[1]) {
         D_00352ae0[1] = p;
         D_00352ae0[0] = p;
-        *(s32*)(p + 0x28) = 0;
+        p->next = 0;
     } else {
-        *(u8**)((u8*)D_00352ae0[1] + 0x28) = p;
-        *(s32*)(p + 0x28) = 0;
+        ((RyjEffectObj*)D_00352ae0[1])->next = p;
+        p->next = 0;
         D_00352ae0[1] = p;
     }
-    *(s32*)(p + 8) = a1;
-    *(s32*)(p + 4) = a2;
+    p->flags = a1;
+    p->type = a2;
     D_00352ae8++;
 }
 }  // namespace n001dc1f8
@@ -156,27 +157,27 @@ namespace n001dc278 {
 extern void* D_00352ae0[2] asm("D_00352ae0");
 extern s32 D_00352ae8 asm("D_00352ae8");
 extern u8 D_00352b48 asm("D_00352b48");
-void ryj__EFFECT__EFFECT(u8* p, s32 a1, s32 a2) asm("_Z19ryj__EFFECT__EFFECTPhii");
-void ryj__EFFECT__EFFECT(u8* p, s32 a1, s32 a2) {
-    *(s32*)(p + 0xc) = 0;
-    *(s32*)(p + 0x10) = 0;
-    *(u32*)p = (u32)&D_00352b48;
-    *(s32*)(p + 0x14) = 0;
-    *(s32*)(p + 0x18) = 0;
-    *(s32*)(p + 0x1c) = 0;
-    *(s32*)(p + 0x24) = 0;
-    *(f32*)(p + 0x20) = 1.0f;
+void ryj__EFFECT__EFFECT(RyjEffectObj* p, s32 a1, s32 a2) asm("_Z19ryj__EFFECT__EFFECTPhii");
+void ryj__EFFECT__EFFECT(RyjEffectObj* p, s32 a1, s32 a2) {
+    p->relative = 0;
+    p->priority = 0;
+    p->vt = (u32)&D_00352b48;
+    p->data = 0;
+    p->id = 0;
+    p->mng = 0;
+    p->fade_speed = 0.0f;
+    p->alpha = 1.0f;
     if (!D_00352ae0[1]) {
         D_00352ae0[1] = p;
         D_00352ae0[0] = p;
-        *(s32*)(p + 0x28) = 0;
+        p->next = 0;
     } else {
-        *(u8**)((u8*)D_00352ae0[1] + 0x28) = p;
-        *(s32*)(p + 0x28) = 0;
+        ((RyjEffectObj*)D_00352ae0[1])->next = p;
+        p->next = 0;
         D_00352ae0[1] = p;
     }
-    *(s32*)(p + 8) = a1;
-    *(s32*)(p + 4) = a2;
+    p->flags = a1;
+    p->type = a2;
     D_00352ae8++;
 }
 }  // namespace n001dc278
@@ -212,12 +213,12 @@ void func_001dc2f8(EFF* o) {
     D_00352ae0.Remove(o);
     D_00352ae8--;
 }
-void func_001dc3b0(u8* o) asm("func_001dc3b0");
-void func_001dc3b0(u8* o) {
-    *(void**)o = D_00352b48;
-    if (*(void**)(o + 28)) {
-        func_001e2c00(*(void**)(o + 28));
-        pppDeleteMng(*(void**)(o + 28));
+void func_001dc3b0(RyjEffectObj* o) asm("func_001dc3b0");
+void func_001dc3b0(RyjEffectObj* o) {
+    o->vt = (u32)D_00352b48;
+    if (o->mng) {
+        func_001e2c00((void*)o->mng);
+        pppDeleteMng((void*)o->mng);
     }
     func_00321c50(&D_00352ae0, o);
     D_00352ae8--;
@@ -233,12 +234,12 @@ void func_001dc4b8(void*) asm("func_001dc4b8");
 extern u8 D_00352ae0[] asm("D_00352ae0");
 extern s32 D_00352ae8 asm("D_00352ae8");
 extern u8 D_00352b48[] asm("D_00352b48");
-void func_001dc418(u8* o) asm("func_001dc418");
-void func_001dc418(u8* o) {
-    *(void**)o = D_00352b48;
-    if (*(void**)(o + 28)) {
-        func_001e2c00(*(void**)(o + 28));
-        pppDeleteMng(*(void**)(o + 28));
+void func_001dc418(RyjEffectObj* o) asm("func_001dc418");
+void func_001dc418(RyjEffectObj* o) {
+    o->vt = (u32)D_00352b48;
+    if (o->mng) {
+        func_001e2c00((void*)o->mng);
+        pppDeleteMng((void*)o->mng);
     }
     func_00321c50(D_00352ae0, o);
     D_00352ae8--;
@@ -270,11 +271,11 @@ void func_001dc4b8(u32 a) {
 // ---- 001dc4e8 from src/anon/batch_w61.cpp
 namespace n001dc4e8 {
 s32 ryj__EFFECT_DATA__no_search(u32, u32, void*, void*) asm("ryj__EFFECT_DATA__no_search");
-s32 func_001dc4e8(u8* p, u32 a, u32 b, u32 c) asm("func_001dc4e8");
-s32 func_001dc4e8(u8* p, u32 a, u32 b, u32 c) {
+s32 func_001dc4e8(RyjEffectObj* p, u32 a, u32 b, u32 c) asm("func_001dc4e8");
+s32 func_001dc4e8(RyjEffectObj* p, u32 a, u32 b, u32 c) {
     s32 r = 0;
-    if (ryj__EFFECT_DATA__no_search(a, b, p + 20, p + 24)) {
-        *(u32*)(p + 16) = c;
+    if (ryj__EFFECT_DATA__no_search(a, b, &p->data, &p->id)) {
+        p->priority = c;
         r = 1;
     }
     return r;
@@ -299,17 +300,17 @@ u32 func_001e6b90(void) asm("func_001e6b90");
 u32 pppStartPartMng(u32, u32, u32, u32, f32) asm("pppStartPartMng");
 void func_001e2c00(u32) asm("func_001e2c00");
 void pppDeleteMng(u32) asm("pppDeleteMng");
-s32 ryj__EFFECT__start(u32* p, f32 f) asm("ryj__EFFECT__start");
-s32 ryj__EFFECT__start(u32* p, f32 f) {
+s32 ryj__EFFECT__start(RyjEffectObj* p, f32 f) asm("ryj__EFFECT__start");
+s32 ryj__EFFECT__start(RyjEffectObj* p, f32 f) {
     s32 ok = 1;
-    if (p[1] != 4) {
-        p[7] = func_001e6b90();
-        ok = pppStartPartMng(p[7], p[5], p[6], p[4], f) != 0;
+    if ((u32)p->type != 4) {
+        p->mng = func_001e6b90();
+        ok = pppStartPartMng(p->mng, p->data, p->id, p->priority, f) != 0;
     }
-    if (!ok && p[7]) {
-        func_001e2c00(p[7]);
-        pppDeleteMng(p[7]);
-        p[7] = 0;
+    if (!ok && p->mng) {
+        func_001e2c00(p->mng);
+        pppDeleteMng(p->mng);
+        p->mng = 0;
     }
     return ok;
 }
@@ -318,7 +319,7 @@ s32 ryj__EFFECT__start(u32* p, f32 f) {
 // ---- 001dc5f0 from src/anon/misc_1.cpp
 namespace n001dc5f0 {
 s32 func_001dc5f0(void* self) asm("_Z13func_001dc5f0Pv");
-s32 func_001dc5f0(void* self) { return (s32)(*(s32*)((char*)self + 20)); }
+s32 func_001dc5f0(void* self) { return (s32)((RyjEffectObj*)self)->data; }
 }  // namespace n001dc5f0
 
 // ---- 001dc5f8 from src/anon/batch_w7.cpp
@@ -328,7 +329,7 @@ u32 pppPartMngGetPos(u32) asm("pppPartMngGetPos");
 u32 effect_pos(u32 self) asm("_ZN3ryj6EFFECT3posEv");
 u32 effect_pos(u32 self) {
     func_001dc9e0(self);
-    return pppPartMngGetPos(*(u32*)(self + 28));
+    return pppPartMngGetPos(((RyjEffectObj*)self)->mng);
 }
 }  // namespace n001dc5f8
 
@@ -339,7 +340,7 @@ void pppPartMngGetScl(u32) asm("pppPartMngGetScl");
 void ryj_effect_scale(u8* self) asm("_ZN3ryj6EFFECT5scaleEv");
 void ryj_effect_scale(u8* self) {
     func_001dc9e0(self);
-    pppPartMngGetScl(*(u32*)(self + 28));
+    pppPartMngGetScl(((RyjEffectObj*)self)->mng);
 }
 }  // namespace n001dc620
 
@@ -350,7 +351,7 @@ void pppPartMngGetAng(u32) asm("pppPartMngGetAng");
 void effect_angle(u8* e) asm("_ZN3ryj6EFFECT5angleEv");
 void effect_angle(u8* e) {
     func_001dc9e0(e);
-    pppPartMngGetAng(*(u32*)(e + 28));
+    pppPartMngGetAng(((RyjEffectObj*)e)->mng);
 }
 }  // namespace n001dc648
 
@@ -361,7 +362,7 @@ void pppPartMngGetCol(void*) asm("pppPartMngGetCol");
 void EFFECT_color(void*) asm("_ZN3ryj6EFFECT5colorEv");
 void EFFECT_color(void* e) {
     func_001dc9e0(e);
-    pppPartMngGetCol(*(void**)((u8*)e + 28));
+    pppPartMngGetCol((void*)((RyjEffectObj*)e)->mng);
 }
 }  // namespace n001dc670
 
@@ -371,24 +372,24 @@ void func_001dc698(u8* a0, u32 a1) asm("_Z13func_001dc698Phj");
 void func_001dc698(u8* a0, u32 a1) {
     a1 &= 0xFF;
     if (a1 != 0) {
-        u32 t15 = *(u32*)(a0 + 8);
+        u32 t15 = ((RyjEffectObj*)a0)->flags;
         t15 |= 0x00200000;
-        *(u32*)(a0 + 8) = t15;
+        ((RyjEffectObj*)a0)->flags = t15;
         return;
     }
-    u32 t14 = *(u32*)(a0 + 8);
+    u32 t14 = ((RyjEffectObj*)a0)->flags;
     t14 &= 0xFFDFFFFF;
-    *(u32*)(a0 + 8) = t14;
+    ((RyjEffectObj*)a0)->flags = t14;
 }
 }  // namespace n001dc698
 
 // ---- 001dc6d0 manual (gap: toggle bit 0x200000)
 namespace n001dc6d0 {
-void func_001dc6d0(u8* o) asm("func_001dc6d0");
-void func_001dc6d0(u8* o) {
-    u32 v = *(u32*)(o + 8);
-    if (v & 0x200000) *(u32*)(o + 8) = v & ~0x200000;
-    else *(u32*)(o + 8) = v | 0x200000;
+void func_001dc6d0(RyjEffectObj* o) asm("func_001dc6d0");
+void func_001dc6d0(RyjEffectObj* o) {
+    u32 v = o->flags;
+    if (v & 0x200000) o->flags = v & ~0x200000;
+    else o->flags = v | 0x200000;
 }
 }  // namespace n001dc6d0
 
@@ -398,34 +399,34 @@ void func_001dc700(u8* a0, u32 a1) asm("_Z13func_001dc700Phj");
 void func_001dc700(u8* a0, u32 a1) {
     a1 &= 0xFF;
     if (a1 != 0) {
-        u32 t15 = *(u32*)(a0 + 8);
+        u32 t15 = ((RyjEffectObj*)a0)->flags;
         t15 |= 0x00400000;
-        *(u32*)(a0 + 8) = t15;
+        ((RyjEffectObj*)a0)->flags = t15;
         return;
     }
-    u32 t14 = *(u32*)(a0 + 8);
+    u32 t14 = ((RyjEffectObj*)a0)->flags;
     t14 &= 0xFFBFFFFF;
-    *(u32*)(a0 + 8) = t14;
+    ((RyjEffectObj*)a0)->flags = t14;
 }
 }  // namespace n001dc700
 
 // ---- 001dc738 from src/anon/batch_w32.cpp
 namespace n001dc738 {
 extern u32 D_0034f240 asm("D_0034f240");
-bool func_001dc738(u32* p) asm("func_001dc738");
-bool func_001dc738(u32* p) {
-    u32 fl = p[2];
-    return (fl & 0x400000) || ((D_0034f240 & 0x20) && p[1] != 3) || (bool)(((s32)fl >> 26) & 1);
+bool func_001dc738(RyjEffectObj* p) asm("func_001dc738");
+bool func_001dc738(RyjEffectObj* p) {
+    u32 fl = p->flags;
+    return (fl & 0x400000) || ((D_0034f240 & 0x20) && (u32)p->type != 3) || (bool)(((s32)fl >> 26) & 1);
 }
 }  // namespace n001dc738
 
 // ---- 001dc790 from src/anon/batch_w33.cpp
 namespace n001dc790 {
 s32 func_001dc738(void*) asm("func_001dc738");
-s32 func_001dc790(u32* p) asm("func_001dc790");
-s32 func_001dc790(u32* p) {
+s32 func_001dc790(RyjEffectObj* p) asm("func_001dc790");
+s32 func_001dc790(RyjEffectObj* p) {
     s32 r = 0;
-    if (func_001dc738(p) || (p[2] & 0x200000)) r = 1;
+    if (func_001dc738(p) || (p->flags & 0x200000)) r = 1;
     return r;
 }
 }  // namespace n001dc790
@@ -437,7 +438,7 @@ s32 func_001e2c78(void*) asm("func_001e2c78");
 bool EFFECT_is_loop(void*) asm("_ZN3ryj6EFFECT7is_loopEv");
 bool EFFECT_is_loop(void* e) {
     func_001dc9e0(e);
-    return func_001e2c78(*(void**)((u8*)e + 28)) != 0;
+    return func_001e2c78((void*)((RyjEffectObj*)e)->mng) != 0;
 }
 }  // namespace n001dc7e8
 
@@ -449,7 +450,7 @@ u32 func_001dc818(u32 a0) asm("_Z13func_001dc818j");
 u32 func_001dc818(u32 a0) {
     u32 s0 = a0;
     ((u32(*)(u32))func_001dc9e0)(a0);
-    return ((u32(*)(u32))pppLoopEnd)(*(u32*)(s0 + 28));
+    return ((u32(*)(u32))pppLoopEnd)(((RyjEffectObj*)s0)->mng);
 }
 }  // namespace n001dc818
 
@@ -460,9 +461,9 @@ u32 pppLoopEnd(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z10pppLoopEndjjjjjj
 u32 func_001dc840(u32 a0) asm("_Z13func_001dc840j");
 u32 func_001dc840(u32 a0) {
     u32 s0 = a0;
-    *(u32*)(a0 + 8) |= 1;
+    ((RyjEffectObj*)a0)->flags |= 1;
     ((u32(*)(u32))func_001dc9e0)(a0);
-    return ((u32(*)(u32))pppLoopEnd)(*(u32*)(s0 + 28));
+    return ((u32(*)(u32))pppLoopEnd)(((RyjEffectObj*)s0)->mng);
 }
 }  // namespace n001dc840
 
@@ -470,14 +471,14 @@ u32 func_001dc840(u32 a0) {
 namespace n001dc878 {
 void func_001e2c00(void*) asm("func_001e2c00");
 void pppDeleteMng(void*) asm("pppDeleteMng");
-void EFFECT_free(u8*) asm("_ZN3ryj6EFFECT4freeEv");
-void EFFECT_free(u8* e) {
-    *(u32*)(e + 8) |= 0x10000;
-    void* h = *(void**)(e + 0x1c);
+void EFFECT_free(RyjEffectObj*) asm("_ZN3ryj6EFFECT4freeEv");
+void EFFECT_free(RyjEffectObj* e) {
+    e->flags |= 0x10000;
+    void* h = (void*)e->mng;
     if (h) {
         func_001e2c00(h);
-        pppDeleteMng(*(void**)(e + 0x1c));
-        *(void**)(e + 0x1c) = 0;
+        pppDeleteMng((void*)e->mng);
+        e->mng = 0;
     }
 }
 }  // namespace n001dc878
@@ -487,13 +488,13 @@ namespace n001dc8c8 {
 void ryj__EFFECT__fadeout_free(u32 a0, f32 a1) asm("_Z25ryj__EFFECT__fadeout_freejf");
 void ryj__EFFECT__fadeout_free(u32 a0, f32 a1) {
     if (0.0f < a1) {
-        f32 f0 = *(f32*)(a0 + 32);
-        u32 t7 = *(u32*)(a0 + 8);
+        f32 f0 = ((RyjEffectObj*)a0)->alpha;
+        u32 t7 = ((RyjEffectObj*)a0)->flags;
         f0 = f0 / a1;
         t7 = t7 | 0x00020000u;
-        *(u32*)(a0 + 8) = t7;
+        ((RyjEffectObj*)a0)->flags = t7;
         f0 = -f0;
-        *(f32*)(a0 + 36) = f0;
+        ((RyjEffectObj*)a0)->fade_speed = f0;
         return;
     }
     ((void(*)(u32, f32))func_001dc878)(a0, a1);
@@ -506,12 +507,12 @@ void EFFECT_kill(void*) asm("_ZN3ryj6EFFECT4killEv");
 void func_001e2c00(u32) asm("func_001e2c00");
 void pppDeleteMng(u32) asm("pppDeleteMng");
 void EFFECT_kill(void* e) {
-    u8* p = (u8*)e;
-    *(u32*)(p + 8) |= 0x10001;
-    if (*(u32*)(p + 28)) {
-        func_001e2c00(*(u32*)(p + 28));
-        pppDeleteMng(*(u32*)(p + 28));
-        *(u32*)(p + 28) = 0;
+    RyjEffectObj* p = (RyjEffectObj*)e;
+    p->flags |= 0x10001;
+    if (p->mng) {
+        func_001e2c00(p->mng);
+        pppDeleteMng(p->mng);
+        p->mng = 0;
     }
 }
 }  // namespace n001dc920
@@ -521,15 +522,15 @@ namespace n001dc978 {
 void func_001dc978(u32 a0, f32 a1) asm("_Z13func_001dc978jf");
 void func_001dc978(u32 a0, f32 a1) {
     if (0.0f < a1) {
-        f32 f0 = *(f32*)(a0 + 32);
-        u32 t6 = *(u32*)(a0 + 8);
+        f32 f0 = ((RyjEffectObj*)a0)->alpha;
+        u32 t6 = ((RyjEffectObj*)a0)->flags;
         u32 t7 = 0x00020000u;
         t7 = t7 | 1u;
         f0 = f0 / a1;
         t6 = t6 | t7;
-        *(u32*)(a0 + 8) = t6;
+        ((RyjEffectObj*)a0)->flags = t6;
         f0 = -f0;
-        *(f32*)(a0 + 36) = f0;
+        ((RyjEffectObj*)a0)->fade_speed = f0;
         return;
     }
     func_001dc920(a0);
@@ -539,7 +540,7 @@ void func_001dc978(u32 a0, f32 a1) {
 // ---- 001dc9d0 manual
 namespace ryj {
 u32 EFFECT::is_alive() {
-    u32 r2 = (u32)(s32)(*(s16*)((u32)this + (s32)(10)));
+    u32 r2 = (u32)(s32)(((RyjEffectObj*)this)->flags_hi);
     r2 = (u32)(r2 ^ 0x0001u);
     r2 = (u32)(r2 & 0x0001u);
     return r2;
@@ -553,7 +554,7 @@ u32 func_001dc9e0(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return (*(u32*)((u32)a0 + (28)) != 0);
+    return (((RyjEffectObj*)a0)->mng != 0);
 }
 }  // namespace n001dc9e0
 
@@ -564,7 +565,7 @@ s32 pppPartMngIsWaiting(u32) asm("pppPartMngIsWaiting");
 bool EFFECT_is_waiting(u8*) asm("_ZN3ryj6EFFECT10is_waitingEv");
 bool EFFECT_is_waiting(u8* self) {
     func_001dc9e0(self);
-    return pppPartMngIsWaiting(*(u32*)(self + 28)) != 0;
+    return pppPartMngIsWaiting(((RyjEffectObj*)self)->mng) != 0;
 }
 }  // namespace n001dc9f0
 
@@ -573,7 +574,7 @@ namespace n001dca20 {
 u32 func_001dca20(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001dca20jjjj");
 u32 func_001dca20(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = *(u32*)((u32)r4 + (s32)(8));
+    r2 = ((RyjEffectObj*)r4)->flags;
     r2 = (u32)((s32)r2 >> 20);
     r2 = (u32)(r2 & 0x0001u);
     return r2;
@@ -585,12 +586,12 @@ namespace n001dca30 {
 void ryj__EFFECT__set_reference_pos(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30ryj__EFFECT__set_reference_posjjjj");
 void ryj__EFFECT__set_reference_pos(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
-    r14 = *(u32*)((u32)r4 + (s32)(8));
+    r14 = ((RyjEffectObj*)r4)->flags;
     r15 = (u32)(0x0004u << 16);
-    *(u32*)((u32)r4 + (s32)(48)) = r5;
+    ((RyjEffectObj*)r4)->ref = r5;
     r14 = (u32)(r14 | r15);
-    *(u32*)((u32)r4 + (s32)(52)) = r6;
-    *(u32*)((u32)r4 + (s32)(8)) = r14;
+    ((RyjEffectObj*)r4)->ref_arg = r6;
+    ((RyjEffectObj*)r4)->flags = r14;
 }
 }  // namespace n001dca30
 
@@ -599,12 +600,12 @@ namespace n001dca50 {
 void ryj__EFFECT__set_reference_matrix(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z33ryj__EFFECT__set_reference_matrixjjjj");
 void ryj__EFFECT__set_reference_matrix(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
-    r14 = *(u32*)((u32)r4 + (s32)(8));
+    r14 = ((RyjEffectObj*)r4)->flags;
     r15 = (u32)(0x0008u << 16);
-    *(u32*)((u32)r4 + (s32)(48)) = r5;
+    ((RyjEffectObj*)r4)->ref = r5;
     r14 = (u32)(r14 | r15);
-    *(u32*)((u32)r4 + (s32)(52)) = r6;
-    *(u32*)((u32)r4 + (s32)(8)) = r14;
+    ((RyjEffectObj*)r4)->ref_arg = r6;
+    ((RyjEffectObj*)r4)->flags = r14;
 }
 }  // namespace n001dca50
 
@@ -612,12 +613,12 @@ void ryj__EFFECT__set_reference_matrix(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001dca70 {
 void pppSetReferencePos(u32, u32) asm("pppSetReferencePos");
 void pppSetReferenceMatrix(u32, u32) asm("pppSetReferenceMatrix");
-void func_001dca70(u8* p) asm("func_001dca70");
-void func_001dca70(u8* p)
+void func_001dca70(RyjEffectObj* p) asm("func_001dca70");
+void func_001dca70(RyjEffectObj* p)
 {
-    if (*(u32*)(p + 8) & 0x40000) pppSetReferencePos(*(u32*)(p + 48), *(u32*)(p + 52));
+    if (p->flags & 0x40000) pppSetReferencePos(p->ref, p->ref_arg);
     else pppSetReferencePos(0, 0);
-    if (*(u32*)(p + 8) & 0x80000) pppSetReferenceMatrix(*(u32*)(p + 48), *(u32*)(p + 52));
+    if (p->flags & 0x80000) pppSetReferenceMatrix(p->ref, p->ref_arg);
     else pppSetReferenceMatrix(0, 0);
 }
 }  // namespace n001dca70
@@ -627,20 +628,20 @@ namespace n001dcae0 {
 extern f32 D_00349e10 asm("D_00349e10");
 f32* func_001dc670(u8*) asm("func_001dc670");
 void func_001dc878(u8*) asm("func_001dc878");
-void ryj__EFFECT__fade(u8* p) asm("ryj__EFFECT__fade");
-void ryj__EFFECT__fade(u8* p)
+void ryj__EFFECT__fade(RyjEffectObj* p) asm("ryj__EFFECT__fade");
+void ryj__EFFECT__fade(RyjEffectObj* p)
 {
-    f32 v = *(f32*)(p + 36);
+    f32 v = p->fade_speed;
     if (v != 0.0f) {
-        f32 a = *(f32*)(p + 32) + v * D_00349e10;
-        *(f32*)(p + 32) = a;
-        if (a < 0.0f) { *(f32*)(p + 32) = 0.0f; *(f32*)(p + 36) = 0.0f; }
-        if (0.0f < *(f32*)(p + 32)) {
-            f32* q = func_001dc670(p);
-            q[3] *= *(f32*)(p + 32);
+        f32 a = p->alpha + v * D_00349e10;
+        p->alpha = a;
+        if (a < 0.0f) { p->alpha = 0.0f; p->fade_speed = 0.0f; }
+        if (0.0f < p->alpha) {
+            f32* q = func_001dc670((u8*)p);
+            q[3] *= p->alpha;
         }
     }
-    if ((*(u32*)(p + 8) & 0x20000) && *(f32*)(p + 32) <= 0.0f) func_001dc878(p);
+    if ((p->flags & 0x20000) && p->alpha <= 0.0f) func_001dc878((u8*)p);
 }
 }  // namespace n001dcae0
 
@@ -664,7 +665,7 @@ namespace n001dcc00 {
 u32 pppSetDrawFirst(u32, u32, u32, u32) asm("_Z15pppSetDrawFirstjjjj");
 u32 func_001dcc00(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001dcc00jjjj");
 u32 func_001dcc00(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return pppSetDrawFirst(((u32)(*(u32*)((u32)(a0) + 28u))), a1, a2, a3);
+    return pppSetDrawFirst(((RyjEffectObj*)a0)->mng, a1, a2, a3);
 }
 }  // namespace n001dcc00
 
@@ -673,16 +674,17 @@ namespace n001dcc18 {
 u32 pppSetDrawLast(u32, u32, u32, u32) asm("_Z14pppSetDrawLastjjjj");
 u32 ryj__EFFECT__set_draw_first(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27ryj__EFFECT__set_draw_firstjjjj");
 u32 ryj__EFFECT__set_draw_first(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return pppSetDrawLast(((u32)(*(u32*)((u32)(a0) + 28u))), a1, a2, a3);
+    return pppSetDrawLast(((RyjEffectObj*)a0)->mng, a1, a2, a3);
 }
 }  // namespace n001dcc18
 
 // ---- 001dcc30 manual
 namespace ryj {
 void EFFECT::set_no_draw() {
-    u32 v = *(u32*)((u32)this + 8);
+    RyjEffectObj* e = (RyjEffectObj*)this;
+    u32 v = e->flags;
     v |= (u32)0x800000u;
-    *(u32*)((u32)this + 8) = v;
+    e->flags = v;
 }
 }  // namespace ryj
 
@@ -691,11 +693,11 @@ namespace n001dcc48 {
 void func_001dcc48(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001dcc48jjjj");
 void func_001dcc48(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;
-    r15 = *(u32*)((u32)r4 + (s32)(8));
+    r15 = ((RyjEffectObj*)r4)->flags;
     r14 = (u32)(0xff7fu << 16);
     r14 = (u32)(r14 | 0xffffu);
     r15 = (u32)(r15 & r14);
-    *(u32*)((u32)r4 + (s32)(8)) = r15;
+    ((RyjEffectObj*)r4)->flags = r15;
 }
 }  // namespace n001dcc48
 
@@ -708,7 +710,7 @@ s32 ryj__EFFECT__is_draw(u8* p) asm("ryj__EFFECT__is_draw");
 s32 ryj__EFFECT__is_draw(u8* p) {
     s32 r = 0;
     if (func_001dcd38(p) == 1 || func_001c8ab0() != 1) {
-        u32 m = *(u32*)(p + 8) & 0x800000;
+        u32 m = ((RyjEffectObj*)p)->flags & 0x800000;
         r = m == 0;
     }
     return r;
@@ -720,19 +722,19 @@ namespace n001dccc8 {
 u32 func_001e3468(u32) asm("func_001e3468");
 s32 func_00143fc8(void*, u32) asm("func_00143fc8");
 extern u8 D_00352b00 asm("D_00352b00");
-s32 func_001dccc8(u32* p, u8 flag) asm("func_001dccc8");
-s32 func_001dccc8(u32* p, u8 flag) {
+s32 func_001dccc8(RyjEffectObj* p, u8 flag) asm("func_001dccc8");
+s32 func_001dccc8(RyjEffectObj* p, u8 flag) {
     s32 r = 0;
-    if (p[2] & 0x1000000) return 0;
-    if (flag) r = func_00143fc8(&D_00352b00, func_001e3468(p[7]));
+    if (p->flags & 0x1000000) return 0;
+    if (flag) r = func_00143fc8(&D_00352b00, func_001e3468(p->mng));
     return r;
 }
 }  // namespace n001dccc8
 
 // ---- 001dcd20 manual (gap: set bit 0x1000000)
 namespace n001dcd20 {
-void func_001dcd20(u8* o) asm("func_001dcd20");
-void func_001dcd20(u8* o) { *(u32*)(o + 8) |= 0x1000000; }
+void func_001dcd20(RyjEffectObj* o) asm("func_001dcd20");
+void func_001dcd20(RyjEffectObj* o) { o->flags |= 0x1000000; }
 }  // namespace n001dcd20
 
 // ---- 001dcd38 from src/anon/tiny_auto80_queue.cpp
@@ -740,10 +742,10 @@ namespace n001dcd38 {
 u32 func_001dcd38(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001dcd38jjjjjjjj");
 u32 func_001dcd38(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = *(u32*)((u32)r4 + (s32)(12));
+    r15 = (u32)((RyjEffectObj*)r4)->relative;
     r2 = 0u;
     if (r15 != 0u) {
-        r2 = *(u32*)((u32)r15 + (s32)(24));
+        r2 = ((RyjEffectObj*)r15)->id;
     }
     return r2;
 }
@@ -862,8 +864,8 @@ void func_001dcf58(u32 a0) {
     }
 
     while (1) {
-        u32 t7 = *(u32*)(a0v + 4);
-        s0 = *(u32*)(a0v + 40);
+        u32 t7 = ((RyjEffectObj*)a0v)->type;
+        s0 = (u32)((RyjEffectObj*)a0v)->next;
         if (t7 == s1) {
             func_001dc878(a0v);
         }
@@ -884,7 +886,7 @@ void func_001dcfb0(void) asm("func_001dcfb0");
 void func_001dcfb0(void) {
     u8* p = D_00352ae0;
     while (p) {
-        u8* n = *(u8**)(p + 40);
+        u8* n = (u8*)((RyjEffectObj*)p)->next;
         func_001dc878(p);
         p = n;
     }
@@ -936,7 +938,7 @@ u32 func_001dd140(u32 a0) {
     u32 s1 = a0;
     u32 s0 = func_001dc488(56);
     ryj__EFFECT__EFFECT(s0, 1, 4);
-    *(u32*)(s0 + 20) = s1;
+    ((RyjEffectObj*)s0)->data = s1;
     ryj__EFFECT__start(s0, 0.0f);
     return s0;
 }
@@ -987,7 +989,7 @@ u32 ryj__EFFECT__Monochrome(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001dd220 manual (gap: effect count, allocator, next/prev in the list)
 namespace n001dd220 {
-struct EFF { u8 pad[40]; EFF* next; };
+typedef RyjEffectObj EFF;  // next at 0x28
 extern EFF* D_00352ae0[2] asm("D_00352ae0");
 extern s32 D_00352ae8 asm("D_00352ae8");
 extern void* D_01d5bb00 asm("D_01d5bb00");
