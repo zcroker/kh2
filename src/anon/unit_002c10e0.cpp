@@ -5,6 +5,8 @@
 // Bodies come from the old split files named above each function; every callee and global is
 // bound by asm label, one namespace per old file, so prototypes from different files do not clash.
 #include "../common/types.h"
+#include "unit_002c10e0_structs.hpp"
+#include "unit_0031b9e0_structs.hpp"
 
 // ---- 002c10e0 from src/anon/batch_wcx2.cpp
 namespace n002c10e0 {
@@ -50,7 +52,7 @@ void func_002c10e0(O2c10e0* o)
     o->vt = (u32)D_00361aa0_2c10e0;
     func_00170950(o->z.f160);
     if (D_00361a90 == o) D_00361a90 = 0;
-    if ((u8*)o + 2232 != 0) {
+    if (o->a != 0) {
         E2c10e0* p = o->a + 2;
         E2c10e0* b = o->a;
         for (;;) { if (b == p) break; --p; p->vt->dtor(p); }
@@ -59,7 +61,7 @@ void func_002c10e0(O2c10e0* o)
     x->vt = (u32)D_00347e60_2c10e0;
     func_00239870(x->y);
     x->vt = (u32)D_00347f98_2c10e0;
-    if ((u8*)o + 600 != 0) {
+    if (o->b != 0) {
         E2c10e0* p = o->b + 3;
         E2c10e0* b = o->b;
         for (;;) { if (b == p) break; --p; p->vt->dtor(p); }
@@ -87,41 +89,41 @@ void SEQUENCE_dtor(u8*) asm("_ZN2YI8SEQUENCED1Ev");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 typedef void (*VF12)(u8*);
-void func_002c1200(u8* p) asm("func_002c1200");
-void func_002c1200(u8* p) {
-    u8* e;
-    *(u8**)p = D_00361aa0;
-    CACHE_BUFF_Free(*(void**)(p + 188));
-    D_00361a90 = (D_00361a90 == p) ? 0 : D_00361a90;
-    if (p + 2232) {
-        e = p + 3048;
+void func_002c1200(WmTotalInfo* p) asm("func_002c1200");
+void func_002c1200(WmTotalInfo* p) {
+    WmTiSeqObj* e;
+    p->vt = D_00361aa0;
+    CACHE_BUFF_Free((void*)p->obj2d.cache_buf);
+    D_00361a90 = (D_00361a90 == (u8*)p) ? 0 : D_00361a90;
+    if (p->digits2) {
+        e = p->digits2 + 2;
     L1:
-        if (p + 2232 != e) {
-            e -= 408;
-            (*(VF12*)(*(u8**)e + 12))(e);
+        if (p->digits2 != e) {
+            e--;
+            (*(VF12*)((u8*)e->vt + 12))((u8*)e);
             goto L1;
         }
     }
-    e = p + 1824;
-    *(u8**)(p + 1824) = D_00347e60;
-    SEQUENCE_dtor(p + 1848);
-    *(u8**)(p + 1824) = D_00347f98;
-    if (p + 600) {
+    e = &p->seq_720;
+    p->seq_720.vt = D_00347e60;
+    SEQUENCE_dtor(p->seq_720.seq);
+    p->seq_720.vt = D_00347f98;
+    if (p->digits) {
     L2:
-        if (p + 600 != e) {
-            e -= 408;
-            (*(VF12*)(*(u8**)e + 12))(e);
+        if (p->digits != e) {
+            e--;
+            (*(VF12*)((u8*)e->vt + 12))((u8*)e);
             goto L2;
         }
     }
-    *(u8**)(p + 192) = D_00347e60;
-    SEQUENCE_dtor(p + 216);
-    *(u8**)(p + 192) = D_00347f98;
-    *(u8**)(p + 28) = D_0035eb98;
-    YI__LAYOUT__dtor(p + 76);
-    YI__IMAGE_FREEZE__dtor(p + 52);
-    *(u8**)(p + 28) = D_00347f98;
-    *(u8**)(p + 0) = D_00347f98;
+    p->seq_c0.vt = D_00347e60;
+    SEQUENCE_dtor(p->seq_c0.seq);
+    p->seq_c0.vt = D_00347f98;
+    p->obj2d.vt = D_0035eb98;
+    YI__LAYOUT__dtor(p->obj2d.layout);
+    YI__IMAGE_FREEZE__dtor(p->obj2d.image_freeze);
+    p->obj2d.vt = D_00347f98;
+    p->vt = D_00347f98;
 }
 }  // namespace n002c1200
 
@@ -139,45 +141,45 @@ void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 typedef void (*VF265)(u8*);
 typedef void (*VF265b)(u8*, u8*);
-void func_002c1320(u8* p) asm("func_002c1320");
-void func_002c1320(u8* p) {
-    *(void**)p = D_00361aa0;
-    func_00170950(*(u32*)(p + 188));
-    D_00361a90 = (D_00361a90 == p) ? 0 : D_00361a90;
-    if (p + 2232 != 0) {
-        u8* e = p + 3048;
+void func_002c1320(WmTotalInfo* p) asm("func_002c1320");
+void func_002c1320(WmTotalInfo* p) {
+    p->vt = D_00361aa0;
+    func_00170950(p->obj2d.cache_buf);
+    D_00361a90 = (D_00361a90 == (u8*)p) ? 0 : D_00361a90;
+    if (p->digits2 != 0) {
+        WmTiSeqObj* e = p->digits2 + 2;
     top1:
-        if (p + 2232 == e) goto out1;
-        e -= 408;
-        (*(VF265**)e)[3](e);
+        if (p->digits2 == e) goto out1;
+        e--;
+        ((VF265*)e->vt)[3]((u8*)e);
         goto top1;
     out1:;
     }
     {
-        u8* m = p + 1824;
-        *(void**)m = D_00347e60;
-        func_00239870(p + 1848);
-        *(void**)m = D_00347f98;
-        if (p + 600 != 0) {
+        WmTiSeqObj* m = &p->seq_720;
+        m->vt = D_00347e60;
+        func_00239870(p->seq_720.seq);
+        m->vt = D_00347f98;
+        if (p->digits != 0) {
         top2:
-            if (p + 600 == m) goto out2;
-            m -= 408;
-            (*(VF265**)m)[3](m);
+            if (p->digits == m) goto out2;
+            m--;
+            ((VF265*)m->vt)[3]((u8*)m);
             goto top2;
         out2:;
         }
     }
-    *(void**)(p + 192) = D_00347e60;
-    func_00239870(p + 216);
-    *(void**)(p + 192) = D_00347f98;
-    *(void**)(p + 28) = D_0035eb98;
-    YI__LAYOUT__dtor(p + 76);
-    YI__IMAGE_FREEZE__dtor(p + 52);
-    *(void**)(p + 28) = D_00347f98;
+    p->seq_c0.vt = D_00347e60;
+    func_00239870(p->seq_c0.seq);
+    p->seq_c0.vt = D_00347f98;
+    p->obj2d.vt = D_0035eb98;
+    YI__LAYOUT__dtor(p->obj2d.layout);
+    YI__IMAGE_FREEZE__dtor(p->obj2d.image_freeze);
+    p->obj2d.vt = D_00347f98;
     *(void**)p = D_00347f98;
     {
-        u8* o = *(u8**)((u8*)D_00347f80 + 20);
-        (*(VF265b**)o)[1](o, p);
+        Allocator00347f80* o = ((Sys00347f80*)D_00347f80)->alloc;
+        o->vt->free(o, p);
     }
 }
 }  // namespace n002c1320
@@ -209,10 +211,10 @@ namespace n002c14a8 {
 void wm_total_info_fadeout(void*) asm("_ZN2dk13WM_TOTAL_INFO7fadeoutEv");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void wm_total_info_fadeout(void* self) {
-    u8* s = (u8*)self + 192;
-    if (*(s32*)(s + 388) != 77) {
-        func_00138c10(s, 77);
-        *(s32*)(s + 392) = -1;
+    WmTiSeqObj* s = &((WmTotalInfo*)self)->seq_c0;
+    if (s->field_184 != 77) {
+        func_00138c10((u8*)s, 77);
+        s->field_188 = -1;
     }
 }
 }  // namespace n002c14a8
@@ -234,29 +236,28 @@ void func_00139570(u8*) asm("func_00139570");
 void func_0023f0c0(u8*) asm("func_0023f0c0");
 void func_002c1460(u8*, s32) asm("func_002c1460");
 typedef void (*VFn2c14e8)(u8*);
-struct F2c14e8 { u32 f : 1; };
-void dk__WM_TOTAL_INFO__update(u8* self) asm("dk__WM_TOTAL_INFO__update");
-void dk__WM_TOTAL_INFO__update(u8* self) {
+void dk__WM_TOTAL_INFO__update(WmTotalInfo* self) asm("dk__WM_TOTAL_INFO__update");
+void dk__WM_TOTAL_INFO__update(WmTotalInfo* self) {
     s32 ids[3];
     s32 ids2[2];
     s32 a, b, c, d;
-    YI__IMAGE_CACHE__Clear(self);
-    if (((F2c14e8*)(self + 24))->f) {
-        if (func_00139d78(self + 28)) func_00139510(self + 28);
-        (*(VFn2c14e8*)(*(u8**)self + 20))(self);
+    YI__IMAGE_CACHE__Clear((u8*)self);
+    if (self->flag_18) {
+        if (func_00139d78((u8*)&self->obj2d)) func_00139510((u8*)&self->obj2d);
+        (*(VFn2c14e8*)((u8*)self->vt + 20))((u8*)self);
         return;
     }
-    if (func_00139538(self + 192)) {
-        ((F2c14e8*)(self + 24))->f = 1;
+    if (func_00139538((u8*)&self->seq_c0)) {
+        self->flag_18 = 1;
         return;
     }
     func_0014cbe0(&a, &b, &c, &d);
     s32 pos = 0;
     s32 n = dk__WM_LANDING__makeNumber(a, 3, ids);
-    s32 step = func_0023aa98(self + 624);
-    if (!func_001396c0(self + 192)) {
+    s32 step = func_0023aa98(self->digits[0].seq);
+    if (!func_001396c0((u8*)&self->seq_c0)) {
         for (s32 i = 0; i < 3; i++) {
-            u8* o = self + 600 + i * 408;
+            u8* o = (u8*)&self->digits[i];
             func_00138c10(o, ids[i] + 39);
             func_00138c68(o, pos, 0);
             if (2 - i < n) {
@@ -267,18 +268,18 @@ void dk__WM_TOTAL_INFO__update(u8* self) {
             }
         }
     }
-    func_00138c68(self + 1824, pos, 0);
-    pos += func_0023aa98(self + 1848);
+    func_00138c68((u8*)&self->seq_720, pos, 0);
+    pos += func_0023aa98(self->seq_720.seq);
     dk__WM_LANDING__makeNumber(b, 2, ids2);
-    u8* o = self + 2232;
+    u8* o = (u8*)self->digits2;
     for (s32 i = 0; i < 2; i++) {
         func_00138c10(o, ids2[i] + 39);
         func_00138c68(o, pos, 0);
         pos += step;
         o += 408;
     }
-    func_0023f0c0(self + 28);
-    func_002c1460(self, 2);
+    func_0023f0c0((u8*)&self->obj2d);
+    func_002c1460((u8*)self, 2);
 }
 }  // namespace n002c14e8
 
@@ -288,30 +289,28 @@ void to_236830(u32) asm("to_236830");
 s32 isLeave(u8*) asm("_ZN2dk5Obj2D7isLeaveEv");
 void getNum(u8*) asm("_ZN2Tz6Layout6getNumEv");
 void getBaseNum(u8*, s32) asm("_ZN2dk13WM_TOTAL_INFO10getBaseNumEi");
-void func_002c16e8(u8* self) asm("func_002c16e8");
-void func_002c16e8(u8* self) {
-    u8* s = self + 28;
-    to_236830(*(u32*)(self + 3048));
+void func_002c16e8(WmTotalInfo* self) asm("func_002c16e8");
+void func_002c16e8(WmTotalInfo* self) {
+    u8* s = (u8*)&self->obj2d;
+    to_236830(self->field_be8);
     if (isLeave(s)) return;
     getNum(s);
-    getBaseNum(self, 2);
+    getBaseNum((u8*)self, 2);
 }
 }  // namespace n002c16e8
 
 // ---- 002c1750 from src/anon/tiny_auto80_queue.cpp
 namespace n002c1750 {
 extern u32 func_00361a90 asm("func_00361a90");
-extern u32 D_00347f80 asm("D_00347f80");
+extern Sys00347f80* D_00347f80 asm("D_00347f80");
 void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(...) asm("dk__WM_TOTAL_INFO__WM_TOTAL_INFO");
 void dk__WM_TOTAL_INFO__start() asm("_Z24dk__WM_TOTAL_INFO__startv");
 void dk__WM_TOTAL_INFO__start() {
     if (func_00361a90 != 0) {
         return;
     }
-    u32 t6 = D_00347f80;
-    u32 a0 = *(u32*)(t6 + 20);
-    u32 t7 = *(u32*)a0;
-    u32 v0 = ((u32(*)(u32, u32, u32))(*(u32*)t7))(a0, 3052, 0);
+    Allocator00347f80* a0 = D_00347f80->alloc;
+    u32 v0 = ((u32(*)(Allocator00347f80*, u32, u32))a0->vt->fn_0)(a0, sizeof(WmTotalInfo), 0);
     dk__WM_TOTAL_INFO__WM_TOTAL_INFO(v0);
 }
 }  // namespace n002c1750
@@ -334,12 +333,12 @@ void wm_exit() {
 namespace n002c17d8 {
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, u32, u32, f32, f32) asm("func_0017f5e0");
-void worldmap__ActionWarp__start(u32, u8* p) asm("worldmap__ActionWarp__start");
-void worldmap__ActionWarp__start(u32, u8* p) {
-    *(u32*)(p + 264) |= 2;
-    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(p + 32) : "memory");
+void worldmap__ActionWarp__start(u32, WmActor* p) asm("worldmap__ActionWarp__start");
+void worldmap__ActionWarp__start(u32, WmActor* p) {
+    p->flags_108 |= 2;
+    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(p->field_20) : "memory");
     f32 z = 0.0f;
-    u8* q = p + 320;
+    u8* q = p->motion;
     YS__MOTION__start_2(q, 161, z, z);
     func_0017f5e0(q, 0, 0, z, z);
 }
@@ -347,9 +346,9 @@ void worldmap__ActionWarp__start(u32, u8* p) {
 
 // ---- 002c1848 (gap, never written): vtable 0x361ab8 slot 1
 namespace n002c1848 {
-void func_002c1848(u32, u8* p) asm("func_002c1848");
-void func_002c1848(u32, u8* p) {
-    *(u32*)(p + 264) &= ~2;
+void func_002c1848(u32, WmActor* p) asm("func_002c1848");
+void func_002c1848(u32, WmActor* p) {
+    p->flags_108 &= ~2;
 }
 }  // namespace n002c1848
 
@@ -358,12 +357,12 @@ namespace n002c1860 {
 void change_action(void*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 void worldmap__Warp__exec(void*) asm("worldmap__Warp__exec");
 static inline bool positive(f32 x) { return 0.0f < x; }
-void worldmap__ActionWarp__control(u32, u8* obj) asm("worldmap__ActionWarp__control");
-void worldmap__ActionWarp__control(u32, u8* obj)
+void worldmap__ActionWarp__control(u32, WmActor* obj) asm("worldmap__ActionWarp__control");
+void worldmap__ActionWarp__control(u32, WmActor* obj)
 {
-    u8* s = obj + 2928;
+    WmActWarp* s = &obj->warp;
     worldmap__Warp__exec(s);
-    if (!positive(*(f32*)(s + 84))) change_action(obj, 47);
+    if (!positive(s->field_54)) change_action(obj, 47);
 }
 }  // namespace n002c1860
 
@@ -381,16 +380,16 @@ namespace n002c18e0 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_002c5f78(u8*) asm("func_002c5f78");
-void worldmap__ActionDash__start(u32, u8* p) asm("worldmap__ActionDash__start");
-void worldmap__ActionDash__start(u32, u8* p) {
+void worldmap__ActionDash__start(u32, WmActor* p) asm("worldmap__ActionDash__start");
+void worldmap__ActionDash__start(u32, WmActor* p) {
     Q16 tmp;
-    Q16* d = (Q16*)(p + 32);
-    f32 s = *(f32*)(*(u8**)(p + 300) + 36);
+    Q16* d = (Q16*)p->field_20;
+    f32 s = p->param->field_24;
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
-        : : "r"(&tmp), "r"(p + 16), "f"(s) : "$8", "memory");
+        : : "r"(&tmp), "r"(p->field_10), "f"(s) : "$8", "memory");
     if (d != &tmp) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(&tmp) : "$8", "memory");
-    YS__MOTION__start_2(p + 320, 154, 0.0f, 0.0f);
-    func_002c5f78(p);
+    YS__MOTION__start_2(p->motion, 154, 0.0f, 0.0f);
+    func_002c5f78((u8*)p);
 }
 }  // namespace n002c18e0
 
@@ -400,7 +399,7 @@ void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 u32 worldmap__Player__endDash(u32) asm("worldmap__Player__endDash");
 u32 worldmap__ActionDash__end(u32 a, u32 b) asm("worldmap__ActionDash__end");
 u32 worldmap__ActionDash__end(u32 a, u32 b) {
-    YS__MOTION__start_2((void*)(b + 320), 0, 8.0f, 0.0f);
+    YS__MOTION__start_2(((WmActor*)b)->motion, 0, 8.0f, 0.0f);
     return worldmap__Player__endDash(b);
 }
 }  // namespace n002c1950
@@ -418,13 +417,13 @@ u32 worldmap__ActionDash__party_jump(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002c19b0 {
 s32 YS__MOTION__is_in_loop(u8*) asm("_Z22YS__MOTION__is_in_loopjjjj");
 void change_action(u8*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
-void func_002c19b0(u32, u8* o) asm("func_002c19b0");
-void func_002c19b0(u32, u8* o) {
-    *(f32*)(o + 28) = *(f32*)(*(u8**)(o + 300) + 36);
-    if (!YS__MOTION__is_in_loop(o + 320)) return;
-    u32 t = *(u32*)(*(u8**)(o + 2884) + 8) & 1;
+void func_002c19b0(u32, WmActor* o) asm("func_002c19b0");
+void func_002c19b0(u32, WmActor* o) {
+    o->field_10[3] = o->param->field_24;
+    if (!YS__MOTION__is_in_loop(o->motion)) return;
+    u32 t = o->field_b44->flags_8 & 1;
     if (t) return;
-    change_action(o, 47);
+    change_action((u8*)o, 47);
 }
 }  // namespace n002c19b0
 
@@ -450,13 +449,13 @@ extern const u8 R_00375518[9][3] asm("D_00375518") = {
 namespace n002c1a58 {
 void func_002be770(u8*) asm("func_002be770");
 extern u8 D_00361b20[] asm("D_00361b20");
-void func_002c1a58(u8* p) asm("func_002c1a58");
-void func_002c1a58(u8* p) {
-    func_002be770(p);
-    p[2792] = 0;
-    *(void**)p = D_00361b20;
-    *(u32*)(p + 1420) |= 1;
-    *(u32*)(p + 2788) = 0;
+void func_002c1a58(WmGumi* p) asm("func_002c1a58");
+void func_002c1a58(WmGumi* p) {
+    func_002be770((u8*)p);
+    p->state = 0;
+    p->vt = D_00361b20;
+    p->flags_58c |= 1;
+    p->bg_ids = 0;
 }
 }  // namespace n002c1a58
 
@@ -464,13 +463,13 @@ void func_002c1a58(u8* p) {
 namespace n002c1aa0 {
 void func_002be770(u8*) asm("func_002be770");
 extern u8 D_00361b20[] asm("D_00361b20");
-void worldmap__Gumi__ctor(u8* p) asm("worldmap__Gumi__ctor");
-void worldmap__Gumi__ctor(u8* p) {
-    func_002be770(p);
-    *(u32*)p = (u32)D_00361b20;
-    *(u32*)(p + 1420) |= 1;
-    *(u8*)(p + 2792) = 0;
-    *(u32*)(p + 2788) = 0;
+void worldmap__Gumi__ctor(WmGumi* p) asm("worldmap__Gumi__ctor");
+void worldmap__Gumi__ctor(WmGumi* p) {
+    func_002be770((u8*)p);
+    p->vt = D_00361b20;
+    p->flags_58c |= 1;
+    p->state = 0;
+    p->bg_ids = 0;
 }
 }  // namespace n002c1aa0
 
@@ -482,9 +481,9 @@ extern B3 D_00375518[] asm("D_00375518");
 u32 func_001c2b58(s32) asm("func_001c2b58");
 void worldmap__Gumi__setState(void*, u32) asm("worldmap__Gumi__setState");
 void YS__STDOBJ___OVR_initialize(void*) asm("YS__STDOBJ___OVR_initialize");
-void worldmap__Gumi___OVR_initialize(u8* p) asm("worldmap__Gumi___OVR_initialize");
-void worldmap__Gumi___OVR_initialize(u8* p) {
-    *(B3**)(p + 2788) = &D_00375518[func_002c1b48(p) - 1];
+void worldmap__Gumi___OVR_initialize(WmGumi* p) asm("worldmap__Gumi___OVR_initialize");
+void worldmap__Gumi___OVR_initialize(WmGumi* p) {
+    p->bg_ids = D_00375518[func_002c1b48(p) - 1].b;
     worldmap__Gumi__setState(p, func_001c2b58(func_002c1b48(p)));
     YS__STDOBJ___OVR_initialize(p);
 }
@@ -502,32 +501,32 @@ u32 getCourse(void* self) {
 // ---- 002c1b60 from src/anon/batch_w61.cpp
 namespace n002c1b60 {
 void func_002c1cb0(u32, u8) asm("func_002c1cb0");
-void worldmap__Gumi__setState(u8* p, u8* a) asm("worldmap__Gumi__setState");
-void worldmap__Gumi__setState(u8* p, u8* a) {
+void worldmap__Gumi__setState(WmGumi* p, u8* a) asm("worldmap__Gumi__setState");
+void worldmap__Gumi__setState(WmGumi* p, u8* a) {
     if (*a == 1) goto clr;
     if (*a != 2) goto set;
 clr:
-    *(u32*)(p + 264) &= ~2;
-    *(u32*)(p + 264) &= ~0x20;
-    *(u32*)(p + 264) &= ~0x40;
+    p->flags_108 &= ~2;
+    p->flags_108 &= ~0x20;
+    p->flags_108 &= ~0x40;
     goto done;
 set:
-    *(u32*)(p + 264) |= 0x62;
+    p->flags_108 |= 0x62;
 done:
-    func_002c1cb0(*(u32*)(p + 2788), *a);
-    p[2792] = *a;
+    func_002c1cb0((u32)p->bg_ids, *a);
+    p->state = *a;
 }
 }  // namespace n002c1b60
 
 // ---- 002c1be0 (gap, never written): worldmap::Gumi vtable 0x361b18 last slot
 namespace n002c1be0 {
-u32 getCourse(u8*) asm("_ZN8worldmap4Gumi9getCourseEv");
+u32 getCourse(WmGumi*) asm("_ZN8worldmap4Gumi9getCourseEv");
 u8* courseGet(u32) asm("_ZN2YS6COURSE3GetEi");
-void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
-void func_002c1be0(u8* p) asm("func_002c1be0");
-void func_002c1be0(u8* p) {
+void YS__OBJ__start_pax(WmGumi*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
+void func_002c1be0(WmGumi* p) asm("func_002c1be0");
+void func_002c1be0(WmGumi* p) {
     u8* c = courseGet(getCourse(p));
-    if (p[2792] == 1 && c[0] == 2) YS__OBJ__start_pax(p, 0, 1, 0, 0);
+    if (p->state == 1 && c[0] == 2) YS__OBJ__start_pax(p, 0, 1, 0, 0);
 }
 }  // namespace n002c1be0
 
@@ -592,7 +591,7 @@ u8* func_002c1d48(u32 course) {
     u8* o = 0;
     u8* r;
     while ((o = nextObj(o)) != 0) {
-        u32 flags = *(u32*)(o + 1420);
+        u32 flags = ((WmGumi*)o)->flags_58c;
         if (flags & 1) {
             if (getCourse(o) == course) { r = o; goto done; }
         }
