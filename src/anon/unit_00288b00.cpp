@@ -15,6 +15,7 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "../tozawa/scroll_bar.hpp"
+#include "unit_00288b00_structs.hpp"
 
 // 00288b00 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00288b00 {
@@ -105,9 +106,9 @@ u32 Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
 /*TARGET 00288c58*/
 void func_00288c58(u8* o, s32 n) asm("func_00288c58");
 void func_00288c58(u8* o, s32 n) {
-    *(u32*)(o + 40) = Tz__Select__Alloc(n * 4);
-    *(u32*)(o + 44) = Tz__Select__Alloc(n * 8);
-    *(u32*)(o + 48) = Tz__Select__Alloc(n * 8);
+    ((SelectData*)o)->items = (u8**)Tz__Select__Alloc(n * 4);
+    ((SelectData*)o)->seqTableOther = Tz__Select__Alloc(n * 8);
+    ((SelectData*)o)->seqTableSelf = Tz__Select__Alloc(n * 8);
 }
 }  // namespace n00288c58
 
@@ -119,9 +120,9 @@ u32 func_00288ca8(u32) asm("_Z13func_00288ca8j");
 u32 func_00288ca8(u32 a0) asm("_Z13func_00288ca8j");
 u32 func_00288ca8(u32 a0) {
     u32 s0 = a0;
-    ((u32(*)(u32))Tz__Select__Free)(*(u32*)(a0 + 40));
-    ((u32(*)(u32))Tz__Select__Free)(*(u32*)(s0 + 44));
-    return ((u32(*)(u32))Tz__Select__Free)(*(u32*)(s0 + 48));
+    ((u32(*)(u32))Tz__Select__Free)((u32)((SelectData*)a0)->items);
+    ((u32(*)(u32))Tz__Select__Free)(((SelectData*)s0)->seqTableOther);
+    return ((u32(*)(u32))Tz__Select__Free)(((SelectData*)s0)->seqTableSelf);
 }
 }  // namespace n00288ca8
 
@@ -218,10 +219,10 @@ namespace n00288f48 {
 void func_00288f48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00288f48jjjjjjjj");
 void func_00288f48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
-    *(u16*)((u32)r4 + (s32)(6)) = (u16)r5;
-    *(u16*)((u32)r4 + (s32)(8)) = (u16)r6;
-    *(u16*)((u32)r4 + (s32)(10)) = (u16)r7;
-    *(u16*)((u32)r4 + (s32)(12)) = (u16)r8;
+    ((SelectData*)r4)->field_6 = (u16)r5;
+    ((SelectData*)r4)->field_8 = (u16)r6;
+    ((SelectData*)r4)->field_a = (u16)r7;
+    ((SelectData*)r4)->field_c = (u16)r8;
 }
 }  // namespace n00288f48
 
@@ -364,7 +365,7 @@ s16 Select::GetItemMax() { return reinterpret_cast<SelectLayout*>(this)->itemMax
 namespace Tz { // method 00289300
 /*TARGET 00289300*/
 s32 Select::GetLast() {
-    u32 r2 = (u32)(s32)(*(s16*)((u32)this + (s32)(4)));
+    u32 r2 = (u32)(s32)(((SelectData*)this)->itemMax);
     r2 = (u32)((s32)r2 + (-1));
     return (s32)r2;
 }
@@ -377,8 +378,8 @@ u32 func_0028b040(...) asm("func_0028b040");
 u32 Select::isCursorMove() {
     u32 s0 = (u32)this;
     u32 ret;
-    if (*(s16*)(s0 + 2) >= 0) {
-        ret = ((u32(*)(void))func_0028b040)() != (u32)(s32)*(s16*)(s0 + 2);
+    if (((SelectData*)s0)->field_2 >= 0) {
+        ret = ((u32(*)(void))func_0028b040)() != (u32)(s32)((SelectData*)s0)->field_2;
     } else {
         ret = 0;
     }
@@ -393,11 +394,11 @@ u32 func_00289358(void* a0) asm("_Z13func_00289358Pv");
 u32 func_00289358(void* a0) {
     s32 t;
     s32 v;
-    t = (s32)*(s16*)((u8*)a0 + 20);
+    t = (s32)((SelectData*)a0)->field_14;
     if (t < 0) {
         goto ret0;
     }
-    v = (s32)*(s16*)((u8*)a0 + 18);
+    v = (s32)((SelectData*)a0)->selectTop;
     return (u32)((v ^ t) != 0);
 ret0:
     return 0u;
@@ -863,8 +864,8 @@ void func_00139570(void*) asm("func_00139570");
 /*TARGET 0028a908*/
 void func_0028a908(u8* o) asm("func_0028a908");
 void func_0028a908(u8* o) {
-    for (s32 i = 0; i < *(s16*)(o + 4); i++) {
-        void* e = (*(void***)(o + 40))[i];
+    for (s32 i = 0; i < ((SelectData*)o)->itemMax; i++) {
+        void* e = ((SelectData*)o)->items[i];
         if (e) func_00139570(e);
     }
 }
@@ -920,10 +921,10 @@ void sel_start(Sel* s) {
             if (s->arr[i] == 0) continue;
             u8* r = func_0028ac98(s, i);  // lookup_by_index_align
             if (!r) continue;
-            s16 v = *(s16*)(r + 2);
-            if (*(s32*)(s->arr[i] + 388) == v) continue;
+            s16 v = ((SelectSeqEntry*)r)->field_2;
+            if (((SelectItemSprite*)s->arr[i])->field_184 == v) continue;
             func_00138c10(s->arr[i], v);
-            *(s32*)(s->arr[i] + 392) = -1;
+            ((SelectItemSprite*)s->arr[i])->field_188 = -1;
         }
     }
     s->done = 1;
@@ -944,14 +945,14 @@ void SelectLeave81(u8* o) asm("_ZN2Tz6Select5LeaveEz");
 void SelectLeave81(u8* o) {
     func_0028acc8((u32)o);
     s32 i;
-    for (i = 0; i < (s16)((Cnt81*)(o + 4))->v; i++) {
-        if ((*(u8***)(o + 40))[i] == 0) continue;
+    for (i = 0; i < (s16)((Cnt81*)&((SelectData*)o)->itemMax)->v; i++) {
+        if (((SelectData*)o)->items[i] == 0) continue;
         u8* v = func_0028ac98(o, i);  // lookup_by_index_align
         if (!v) continue;
-        func_00138c10((*(u8***)(o + 40))[i], *(s16*)(v + 4));
-        *(s32*)((*(u8***)(o + 40))[i] + 392) = -1;
+        func_00138c10(((SelectData*)o)->items[i], ((SelectSeqEntry*)v)->field_4);
+        ((SelectItemSprite*)((SelectData*)o)->items[i])->field_188 = -1;
     }
-    *(s16*)(o + 14) = 0;
+    ((SelectData*)o)->fadeCount = 0;
 }
 }  // namespace n0028ab20
 
@@ -1001,7 +1002,7 @@ Entry8* func_0028ac98(Table8* t, s32 id) {  // lookup_by_index_align
 namespace Tz { // method 0028acb8
 /*TARGET 0028acb8*/
 u32 Select::isFadeOut() {
-    u32 v0 = (u32)(s16)*(s16*)((u32)this + 14);
+    u32 v0 = (u32)(s16)((SelectData*)this)->fadeCount;
     return (u32)(0u < v0);
 }
 }  // Tz
@@ -1014,8 +1015,8 @@ s32 Select_isCreated(u8*) asm("_ZN2Tz6Select9isCreatedEz");
 s32 Select_isCreated(u8* s) asm("_ZN2Tz6Select9isCreatedEz");
 s32 Select_isCreated(u8* s) {
     s32 i;
-    for (i = 0; i < *(s16*)(s + 4); i++) {
-        void* o = (*(void***)(s + 40))[i];
+    for (i = 0; i < ((SelectData*)s)->itemMax; i++) {
+        void* o = ((SelectData*)s)->items[i];
         if (o && func_00139d78(o)) return 1;
     }
     return 0;
@@ -1031,13 +1032,13 @@ s32 func_00239d30i(u8*, u32) asm("func_00239d30");
 s32 func_0028ad50(u8* p) asm("func_0028ad50");
 s32 func_0028ad50(u8* p) {
     if (!func_0028acc8p(p)) return 0;
-    for (s32 i = 0; i < (s16)*(u16*)(p + 4); i++) {
-        u8* o = (*(u8***)(p + 40))[i];
+    for (s32 i = 0; i < (s16)(u16)((SelectData*)p)->itemMax; i++) {
+        u8* o = ((SelectData*)p)->items[i];
         if (!o) continue;
         if (func_001396c0(o)) continue;
-        u8* q = (*(u8***)(p + 40))[i] + 24;
+        u8* q = ((SelectData*)p)->items[i] + 24;
         if ((u8)func_00239d30i(q, *(u32*)(q + 276))) continue;
-        if (!(*(u8***)(p + 40))[i][404]) return 0;
+        if (!((SelectItemSprite*)((SelectData*)p)->items[i])->field_194) return 0;
     }
     return 1;
 }
@@ -1056,7 +1057,7 @@ int IsSeqDone_impl(S28a* p, int i) asm("_ZN2Tz6Select9IsSeqDoneEz");
 int IsSeqDone_impl(S28a* p, int i) {
     func_00139d78(p->items[i]);
     s16* r = func_0028ac98(p, i);  // lookup_by_index_align
-    return *(s32*)(p->items[i] + 388) == r[2];
+    return ((SelectItemSprite*)p->items[i])->field_184 == ((SelectSeqEntry*)r)->field_4;
 }
 }  // namespace n0028ae28
 
@@ -1069,10 +1070,10 @@ s16* func_0028ac98(u8*, u32) asm("func_0028ac98");
 s32 func_0028ae98(u8* p, u32 i) asm("func_0028ae98");
 // lookup_by_index_align
 s32 func_0028ae98(u8* p, u32 i) {
-    u8* o = (*(u8***)(p + 40))[i];
+    u8* o = ((SelectData*)p)->items[i];
     if (o) func_00139d78(o);
     s16* r = func_0028ac98(p, i);  // lookup_by_index_align
-    return *(s32*)((*(u8***)(p + 40))[i] + 388) == r[3];
+    return ((SelectItemSprite*)((SelectData*)p)->items[i])->field_184 == ((SelectSeqEntry*)r)->field_6;
 }
 }  // namespace n0028ae98
 
@@ -1100,12 +1101,12 @@ s32 Select::SetDisableButton(u32 v) {
 namespace Tz { // method 0028af40
 /*TARGET 0028af40*/
 s32 Select::SetEnableShortCut(u32 v) {
-    u32 r2 = *(u32*)((u32)this + (s32)(52));
+    u32 r2 = ((SelectData*)this)->enableButton;
     u32 r15 = (u32)((s32)0u + (-1793));
     v = (u32)(v & 0x0700u);
     r2 = (u32)(r2 & r15);
     r2 = (u32)(r2 | v);
-    *(u32*)((u32)this + (s32)(52)) = r2;
+    ((SelectData*)this)->enableButton = r2;
     return (s32)r2;
 }
 }  // Tz
@@ -1125,7 +1126,7 @@ u32 func_0028af60(G1* o, u32 m) {
 namespace n0028af78 {
 /*TARGET 0028af78*/
 u32 func_0028af78(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_0028af78jjjj");
-u32 func_0028af78(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 v=*(u32*)((u32)a0+(52)); v &= a1; return (v != 0); }
+u32 func_0028af78(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 v=((SelectData*)a0)->enableButton; v &= a1; return (v != 0); }
 }  // namespace n0028af78
 
 // 0028af88 (was src/tozawa/select.cpp)
@@ -1139,14 +1140,14 @@ namespace n0028af90 {
 /*TARGET 0028af90*/
 void Tz__Select__SetSelectMax(u8* p, s32 a) asm("Tz__Select__SetSelectMax");
 void Tz__Select__SetSelectMax(u8* p, s32 a) {  // obj_set_field22_from_arg
-    *(u16*)(p + 22) = (a >= 0) ? a : *(u16*)(p + 4);
+    *(u16*)&((SelectData*)p)->selectMax = (a >= 0) ? a : *(u16*)&((SelectData*)p)->itemMax;
 }
 }  // namespace n0028af90
 
 // 0028afa8 (was src/tozawa/select.cpp)
 namespace Tz { // method 0028afa8
 /*TARGET 0028afa8*/
-s16 Select::GetSelectMax() { return *(s16*)((u32)this + 22); }
+s16 Select::GetSelectMax() { return ((SelectData*)this)->selectMax; }
 }  // Tz
 
 // 0028afb0 (was gap, written for the unit)
@@ -1201,10 +1202,10 @@ void func_0028b1b0(u8*, u32) asm("func_0028b1b0");
 /*TARGET 0028b078*/
 void func_0028b078(u8* a0, s32 a1, s32 a2) asm("func_0028b078");
 void func_0028b078(u8* a0, s32 a1, s32 a2) {  // obj_setup_from_args
-    a0[38] = 0;
-    a0[37] = 1;
-    *(s16*)(a0 + 24) = a1;
-    *(s16*)(a0 + 26) = a2;
+    ((SelectData*)a0)->mode2D = 0;
+    ((SelectData*)a0)->field_25 = 1;
+    ((SelectData*)a0)->field_18 = a1;
+    ((SelectData*)a0)->field_1a = a2;
     func_00288f48(a0, 16, 32, 64, 128);
     func_0028af18(a0, 127);
     func_0028b1b0(a0, 0);
@@ -1278,7 +1279,7 @@ void Select::SetSelectDisable(u32 v) { reinterpret_cast<SelectLayout*>(this)->se
 namespace n0028b1b8 {
 /*TARGET 0028b1b8*/
 s32 Tz__Select__GetSelectDisable(void* self) asm("_Z28Tz__Select__GetSelectDisablePv");
-s32 Tz__Select__GetSelectDisable(void* self) { return (s32)(*(s32*)((char*)self + 32)); }
+s32 Tz__Select__GetSelectDisable(void* self) { return (s32)((SelectData*)self)->selectDisable; }
 }  // namespace n0028b1b8
 
 // 0028b1c0 (was src/anon/batch_w4.cpp)
@@ -1288,7 +1289,7 @@ namespace n0028b1c0 {
 u32 func_0028b1c0(u8* p, s32 bit) asm("func_0028b1c0");
 // Tests bit `bit` of the mask at +0x20.
 u32 func_0028b1c0(u8* p, s32 bit) {  // test_bit_field32
-    u32 m = *(u32*)(p + 32);
+    u32 m = ((SelectData*)p)->selectDisable;
     if (m == 0) return 0;
     return (m & (1 << bit)) != 0;
 }
@@ -1297,7 +1298,7 @@ u32 func_0028b1c0(u8* p, s32 bit) {  // test_bit_field32
 // 0028b1e8 (was src/tozawa/select.cpp)
 namespace Tz { // method 0028b1e8
 /*TARGET 0028b1e8*/
-void Select::SetSelectorLoop(bool v) { *(u8*)((u32)this + 36) = (u8)((u32)v & 0xffu); }
+void Select::SetSelectorLoop(bool v) { ((SelectData*)this)->selectorLoop = (u8)((u32)v & 0xffu); }
 }  // Tz
 
 // 0028b1f8 (was gap, written for the unit)
@@ -1317,7 +1318,7 @@ void Tz__Select__Set2DMode(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a2;
     (void)a3;
     u32 v = a1 & 0x00ffu;
-    *(u8*)((u32)a0 + (38)) = (u8)v;
+    ((SelectData*)a0)->mode2D = (u8)v;
 }
 }  // namespace n0028b200
 
@@ -1325,7 +1326,7 @@ void Tz__Select__Set2DMode(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0028b210 {
 /*TARGET 0028b210*/
 u8 func_0028b210(void* self) asm("_Z13func_0028b210Pv");
-u8 func_0028b210(void* self) { return (u8)(*(u8*)((char*)self + 38)); }
+u8 func_0028b210(void* self) { return (u8)(((SelectData*)self)->mode2D); }
 }  // namespace n0028b210
 
 // 0028b218 (was src/anon/batch_w10.cpp)
@@ -1333,11 +1334,11 @@ namespace n0028b218 {
 /*TARGET 0028b218*/
 void Tz__Select__SetPageMode(u8* p, u8 on) asm("Tz__Select__SetPageMode");
 void Tz__Select__SetPageMode(u8* p, u8 on) {  // obj_set_flag39_bits3000
-    p[39] = on;
+    ((SelectData*)p)->pageMode = on;
     if (on) {
-        *(u32*)(p + 52) |= 0x3000;
+        ((SelectData*)p)->enableButton |= 0x3000;
     } else {
-        *(u32*)(p + 52) &= ~0x3000;
+        ((SelectData*)p)->enableButton &= ~0x3000;
     }
 }
 }  // namespace n0028b218
@@ -1347,7 +1348,7 @@ namespace n0028b248 {
 /*TARGET 0028b248*/
 void func_0028b248(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0028b248jjjj");
 void func_0028b248(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_field28_half
-    *(u16*)((u32)a0 + (28)) = (u16)a1;
+    ((SelectData*)a0)->field_1c = (u16)a1;
 }
 }  // namespace n0028b248
 
@@ -1394,19 +1395,19 @@ void Tz__LaySeq__create(u8* a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, 
 {
     s32 cur;
     s32 i;
-    *(u32*)(a0 + 408) = t0;
+    ((LaySeqData*)a0)->layout = t0;
     func_0028d8c0(a0, a1, a2, a3, t0, t3, -1, 0);
     Tz__LaySeq__SetSeqNum(a0, t1);  // copy_3halfwords_416
     Tz__LaySeq__SetLayNum(a0, t2);  // copy_3halfwords_422
-    cur = *(s32*)(func_0023f1b0(*(u32*)(a0 + 408)) + 76);
+    cur = ((LayoutData4c*)func_0023f1b0(((LaySeqData*)a0)->layout))->field_4c;
     {
         u8* p = a0;
         for (i = 0; i < 3; i++, p += 2) {
-            if (cur == *(s16*)(p + 416))
-                func_0028dd28(a0, YI__LAYOUT__SearchSequence(func_0023f1b0(*(u32*)(a0 + 408)), *(s16*)(p + 422), 0));
+            if (cur == ((LaySeqData*)p)->seqNum[0])
+                func_0028dd28(a0, YI__LAYOUT__SearchSequence(func_0023f1b0(((LaySeqData*)a0)->layout), ((LaySeqData*)p)->layNum[0], 0));
         }
     }
-    *(s16*)(a0 + 428) = cur;
+    ((LaySeqData*)a0)->field_1ac = cur;
 }
 }  // namespace n0028b300
 
@@ -1424,28 +1425,28 @@ void dk__Sprite__update(u8*) asm("dk__Sprite__update");
 /*TARGET 0028b3c0*/
 void Tz__LaySeq__update(u8* o) asm("Tz__LaySeq__update");
 void Tz__LaySeq__update(u8* o) {
-    if (!func_00139d78(*(u32*)(o + 408))) {
+    if (!func_00139d78(((LaySeqData*)o)->layout)) {
         ((VObjV81*)o)->vt[5](o);
         return;
     }
-    s32 cur = *(s32*)(func_0023f1b0(*(u32*)(o + 408)) + 76);
-    if (cur != *(s16*)(o + 428)) {
+    s32 cur = ((LayoutData4c*)func_0023f1b0(((LaySeqData*)o)->layout))->field_4c;
+    if (cur != ((LaySeqData*)o)->field_1ac) {
         s32 k = 0;
         u8* q = o;
         for (; k < 3; k++, q += 2) {
-            if (cur == *(s16*)(q + 416)) {
-                *(u32*)(o + 400) = YI__LAYOUT__SearchSequence(func_0023f1b0(*(u32*)(o + 408)), *(s16*)(q + 422), 0);
+            if (cur == ((LaySeqData*)q)->seqNum[0]) {
+                ((LaySeqData*)o)->field_190 = YI__LAYOUT__SearchSequence(func_0023f1b0(((LaySeqData*)o)->layout), ((LaySeqData*)q)->layNum[0], 0);
                 func_001396b0(o);
-                if (*(u32*)(o + 400)) {
-                    *(u32*)(o + 396) = 0;
+                if (((LaySeqData*)o)->field_190) {
+                    ((LaySeqData*)o)->field_18c = 0;
                     func_001396b0(o);
-                    if (*(u32*)(o + 396)) func_0031ac78(o, 0);
+                    if (((LaySeqData*)o)->field_18c) func_0031ac78(o, 0);
                 }
                 break;
             }
         }
     }
-    *(s16*)(o + 428) = cur;
+    ((LaySeqData*)o)->field_1ac = cur;
     dk__Sprite__update(o);
 }
 }  // namespace n0028b3c0
@@ -1459,7 +1460,7 @@ void Tz__LaySeq__SetSeqNum(void* a0, void* a1) {  // copy_3halfwords_416
     do {
         s32 off = i << 1;
         u16 v = *(u16*)((u32)off + (u32)a1);
-        *(u16*)((u32)off + (u32)a0 + 416) = v;
+        *(u16*)((u32)off + (u32)a0 + offsetof(LaySeqData, seqNum)) = v;
         i = i + 1;
     } while (i < 3);
 }
@@ -1470,7 +1471,7 @@ namespace n0028b4f0 {
 /*TARGET 0028b4f0*/
 void Tz__LaySeq__SetLayNum(void* a0, void* a1) asm("_Z21Tz__LaySeq__SetLayNumPvS_");
 void Tz__LaySeq__SetLayNum(void* a0, void* a1) {  // copy_3halfwords_422
-    u8* p0 = (u8*)a0 + 422;
+    u8* p0 = (u8*)((LaySeqData*)a0)->layNum;
     u8* p1 = (u8*)a1;
     s32 i = 0;
     for (;;) {
@@ -1501,18 +1502,18 @@ void func_0028dd28(u8*, u32) asm("func_0028dd28");
 void Tz__LaySeqMess__create(u8* p, u32 a, u32 b, u32 c, u32 id, u32 x, u32 y, u32 z, u32 w) asm("Tz__LaySeqMess__create");
 void Tz__LaySeqMess__create(u8* p, u32 a, u32 b, u32 c, u32 id, u32 x, u32 y, u32 z, u32 w)
 {
-    *(u32*)(p + 436) = id;
+    ((LaySeqMessData*)p)->layout = id;
     func_0028d980(p, a, b, c, id, z, -1, w, 0);
     Tz__LaySeqMess__SetLayNum(p, x);
     Tz__LaySeqMess__SetSeqNum(p, y);
-    s32 v = *(s32*)(func_0023f1b0(*(u32*)(p + 436)) + 76);
+    s32 v = ((LayoutData4c*)func_0023f1b0(((LaySeqMessData*)p)->layout))->field_4c;
     for (s32 i = 0; i < 3; i++) {
-        if (v == ((s16*)(p + 444))[i]) {
-            func_0028dd28(p, YI__LAYOUT__SearchSequence(func_0023f1b0(*(u32*)(p + 436)), ((s16*)(p + 450))[i], 0));
+        if (v == ((LaySeqMessData*)p)->field_1bc[i]) {
+            func_0028dd28(p, YI__LAYOUT__SearchSequence(func_0023f1b0(((LaySeqMessData*)p)->layout), ((LaySeqMessData*)p)->field_1c2[i], 0));
             break;
         }
     }
-    *(s16*)(p + 456) = v;
+    ((LaySeqMessData*)p)->field_1c8 = v;
 }
 }  // namespace n0028b520
 
@@ -1530,7 +1531,7 @@ void dk__SpriteMessage__update(void*) asm("dk__SpriteMessage__update");
 void func_0028b5f0(LD* o) asm("func_0028b5f0");
 void func_0028b5f0(LD* o) {
     if (!func_00139d78(o->f436)) { o->vt[5](o); return; }
-    s32 v = *(s32*)(func_0023f1b0(o->f436) + 76);
+    s32 v = ((LayoutData4c*)func_0023f1b0(o->f436))->field_4c;
     if (v != o->f456) {
         for (s32 i = 0; i < 3; i++) {
             if (v == o->a444[i]) {
@@ -1683,8 +1684,8 @@ u32 func_0028b870(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Tz__LayFile__Init)(r4, r5, r6, r7, r8, r9, r10, r11);
-    *(u32*)((u32)r16 + (s32)(28)) = 0u;
-    *(u32*)((u32)r16 + (s32)(32)) = 0u;
+    ((LayFileData*)r16)->field_1c = 0u;
+    ((LayFileData*)r16)->field_20 = 0u;
     return r2;
 }
 }  // namespace n0028b870
@@ -1699,8 +1700,8 @@ u32 func_0028b8a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0023f8c8)(r4, r5, r6, r7, r8, r9, r10, r11);
-    *(u32*)((u32)r16 + (s32)(28)) = 0u;
-    *(u32*)((u32)r16 + (s32)(32)) = 0u;
+    ((LayFileData*)r16)->field_1c = 0u;
+    ((LayFileData*)r16)->field_20 = 0u;
     return r2;
 }
 }  // namespace n0028b8a0
@@ -1709,14 +1710,14 @@ u32 func_0028b8a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n0028b8d0 {
 /*TARGET 0028b8d0*/
 s32 func_0028b8d0(void* self) asm("_Z13func_0028b8d0Pv");
-s32 func_0028b8d0(void* self) { return (s32)(*(s32*)((char*)self + 28)); }
+s32 func_0028b8d0(void* self) { return (s32)((LayFileData*)self)->field_1c; }
 }  // namespace n0028b8d0
 
 // 0028b8d8 (was src/anon/misc_2.cpp)
 namespace n0028b8d8 {
 /*TARGET 0028b8d8*/
 s32 func_0028b8d8(void* self) asm("_Z13func_0028b8d8Pv");
-s32 func_0028b8d8(void* self) { return (s32)(*(s32*)((char*)self + 32)); }
+s32 func_0028b8d8(void* self) { return (s32)((LayFileData*)self)->field_20; }
 }  // namespace n0028b8d8
 
 // 0028b8e0 (was src/anon/auto80_199_queue.cpp)
@@ -1728,10 +1729,10 @@ void func_0028b8e0(Obj_0028b8e0* self) {
     bar_count_type(self->field4, 37);
 
     u32 p0 = bar_find_nth(self->field4, 37, 0);  // entry_array_find_nth
-    self->field28 = *(u32*)(p0 + 8);
+    self->field28 = ((BarEntry*)p0)->field_8;
 
     u32 p1 = bar_find_nth(self->field4, 37, 1);  // entry_array_find_nth
-    self->field32 = *(u32*)(p1 + 8);
+    self->field32 = ((BarEntry*)p1)->field_8;
 }
 }  // namespace n0028b8e0
 
@@ -1792,13 +1793,13 @@ void func_0028ba20(Obj_0028ba20* self) {
 
     if (func_0028be58((u32)s0) != 0) {
         u32 p = s0->field0;
-        ((void(*)(u32))(*(u32*)(*(u32*)p + 20)))(p);
+        ((void(*)(u32))((VCallObj*)p)->vt[5])(p);
     }
 
     {
         u32 p = s0->field0;
         if (p != 0) {
-            ((void(*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
+            ((void(*)(u32))((VCallObj*)p)->vt[4])(p);
             s0->field0 = 0;
         }
     }
@@ -1814,13 +1815,13 @@ void Tz__ScrollBar__dtor(Obj_0028ba80* self) {
 
     if (func_0028be58((u32)s0) != 0) {
         u32 p = s0->field0;
-        ((void(*)(u32))(*(u32*)(*(u32*)p + 20)))(p);
+        ((void(*)(u32))((VCallObj*)p)->vt[5])(p);
     }
 
     {
         u32 p = s0->field0;
         if (p != 0) {
-            ((void(*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
+            ((void(*)(u32))((VCallObj*)p)->vt[4])(p);
             s0->field0 = 0;
         }
     }
@@ -1939,7 +1940,7 @@ void ScrollBar::Leave() {
     u8* s0 = (u8*)this;
     if (func_0028be58(s0) != 0u) {
         void* obj = *(void**)s0;
-        ((void (*)(void*))(*(u32*)(*(u32*)obj + 20u)))(obj);
+        ((void (*)(void*))((VCallObj*)obj)->vt[5])(obj);
     }
 }
 }  // Tz
@@ -1951,7 +1952,7 @@ u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
 u32 func_0028be58(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0028be58jjjj");
 u32 func_0028be58(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    r4 = *(u32*)((u32)r4 + (s32)(0));
+    r4 = (u32)((VCallObj*)r4)->vt;
     u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = func_00139d78;
     r2 = fp_call4_00139d78(r4, r5, r6, r7);
     return r2;

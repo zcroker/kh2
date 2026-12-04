@@ -1,0 +1,76 @@
+// Layouts used by unit_00224780.cpp (sa::EVENT file reads, bgm commands, small heap).
+// Names are by use where clear, otherwise by offset.
+#ifndef UNIT_00224780_STRUCTS_HPP
+#define UNIT_00224780_STRUCTS_HPP
+#include "../common/types.h"
+#include "unit_0022d358_structs.hpp"  // EvCmd / EvCmdU (event bin command headers)
+
+#define U224780_OFS(T, f) ((unsigned int)&((T*)0)->f)
+#define U224780_CHECK(T, f, off) typedef char check_##T##_##f[(U224780_OFS(T, f) == (off)) ? 1 : -1]
+#define U224780_SIZE(T, n) typedef char check_size_##T[(sizeof(T) == (n)) ? 1 : -1]
+
+// One read-work entry (sa__EVENT__get_free_read_wk). The table at D_0035dcf0 holds 128 of them.
+struct ReadWk {
+    s32 kind;           // 0x00, -1 when reset; file kind (5, 6, ...)
+    u32 state;          // 0x04, 0 free, 2, 3 loaded, 4 delete mark
+    u8 field_8;         // 0x08
+    u8 pad_9[3];
+    u32 owner;          // 0x0c, compared against the caller key
+    u32 field_10;       // 0x10, -1 when reset
+    u32 buf;            // 0x14, buffer address
+    s32 id;             // 0x18, passed to func_00225fa0
+    u32 size;           // 0x1c, file size
+    char field_20[16];  // 0x20
+    char name[16];      // 0x30, file name
+    u8 pad_40[0x14];
+};
+U224780_CHECK(ReadWk, state, 0x4);
+U224780_CHECK(ReadWk, field_8, 0x8);
+U224780_CHECK(ReadWk, owner, 0xc);
+U224780_CHECK(ReadWk, field_10, 0x10);
+U224780_CHECK(ReadWk, buf, 0x14);
+U224780_CHECK(ReadWk, id, 0x18);
+U224780_CHECK(ReadWk, size, 0x1c);
+U224780_CHECK(ReadWk, name, 0x30);
+U224780_SIZE(ReadWk, 0x54);
+
+// Block header in the small heap set up by func_00225e70.
+struct HeapBlk {
+    HeapBlk* next;  // 0x0
+    HeapBlk* prev;  // 0x4
+    u8 used;        // 0x8
+    u8 pad_9[3];
+    u32 size;       // 0xc
+};
+U224780_CHECK(HeapBlk, used, 0x8);
+U224780_CHECK(HeapBlk, size, 0xc);
+
+// Small heap descriptor (func_00225e70).
+struct HeapDesc {
+    u32 size;       // 0x0
+    u32 base;       // 0x4
+    HeapBlk* head;  // 0x8, first block (base aligned to 64)
+};
+U224780_CHECK(HeapDesc, base, 0x4);
+U224780_CHECK(HeapDesc, head, 0x8);
+
+// Command read by func_00227130: a size at 0x4 and a name at 0xa.
+struct EvCmdName {
+    u8 pad_0[4];
+    u32 size;       // 0x4
+    u8 pad_8[2];
+    char name[22];  // 0xa
+};
+U224780_CHECK(EvCmdName, size, 0x4);
+U224780_CHECK(EvCmdName, name, 0xa);
+
+// 40-byte index entry (table at D_0035dcfc, 96 entries; data at D_0035dd00, 112 bytes each).
+struct IdxEntry {
+    s32 kind;       // 0x0, -1 when unused
+    u32 key;        // 0x4, search key
+    u8 pad_8[0x20];
+};
+U224780_CHECK(IdxEntry, key, 0x4);
+U224780_SIZE(IdxEntry, 0x28);
+
+#endif
