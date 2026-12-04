@@ -18,6 +18,10 @@
 #include "../tozawa/scroll_bar.hpp"
 #include "../tozawa/cmenu_help.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u32 SR_0035f0e0 asm("D_0035f0e0");
+extern u32 SR_0035f0e4 asm("D_0035f0e4");
+
 // 002640a8 (was src/anon/batch_w1598.cpp)
 namespace n002640a8 {
 struct E24 { s16 id; s16 k; u8 pad4[10]; u16 f14; u16 n; u16 pad18; u32 off; };
@@ -138,8 +142,7 @@ namespace n00264318 {
 /*TARGET 00264318*/
 void func_00264318(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00264318jjjj");
 void func_00264318(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u32*)((u32)b + (-3872)) = (u32)a0;
+    SR_0035f0e0 = (u32)a0;
 }
 }  // namespace n00264318
 
@@ -187,12 +190,11 @@ u32 func_00106420(...) asm("func_00106420");
 void func_002643d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002643d0jjjjjjjj");
 void func_002643d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // release_global_buffer
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
-    r16 = (u32)(0x0036u << 16);
-    r15 = *(u32*)((u32)r16 + (s32)(-3868));
+    r15 = SR_0035f0e4;
     r4 = r15;
     if (r15 != 0u) {
         ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00106420)(r4, r5, r6, r7, r8, r9, r10, r11);
-        *(u32*)((u32)r16 + (s32)(-3868)) = 0u;
+        SR_0035f0e4 = 0u;
     }
 }
 }  // namespace n002643d0

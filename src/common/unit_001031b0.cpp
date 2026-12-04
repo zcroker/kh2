@@ -276,6 +276,14 @@ void func_00103500(s32 id) {
 #undef D_003a6a50
 
 
+// Globals reached by address (shiftable build).
+extern u32 SR_0032ba14 asm("D_0032ba14");
+extern u32 SR_0032ba18 asm("D_0032ba18");
+extern u32 SR_0032ba20 asm("D_0032ba20");
+extern u8 SR_0032ba28 asm("D_0032ba28");
+extern u32 SR_0032ba2c asm("D_0032ba2c");
+extern u32 SR_0032ba34 asm("D_0032ba34");
+
 // 0x103550: MENU::getType().
 namespace MENU {
 u32 getType() {
@@ -289,8 +297,7 @@ u32 func_00103560(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0033u << 16);
-    return (u32)(*(u32*)((u32)b + (-17888)));
+    return (u32)SR_0032ba20;
 }
 
 // 0x103570: Tz::LoadDataGetSystem().
@@ -300,8 +307,7 @@ u32 func_00103570(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0033u << 16);
-    return (u32)(*(u32*)((u32)b + (-17900)));
+    return (u32)SR_0032ba14;
 }
 
 // 0x103580: MENU::GetObjAllocator().
@@ -311,8 +317,7 @@ u32 func_00103580(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0033u << 16);
-    return (u32)(*(u32*)((u32)b + (-17896)));
+    return (u32)SR_0032ba18;
 }
 
 extern "C" {
@@ -694,8 +699,7 @@ u32 func_00103b38(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0033u << 16);
-    return (u32)(*(u8*)((u32)b + (-17880)));
+    return (u32)SR_0032ba28;
 }
 
 // 0x103b48: creates a task on the menu's manager.
@@ -779,15 +783,13 @@ u32 func_00103c60(void) {
 extern u32 D_0032ba2c__b19 asm("D_0032ba2c");
 #define D_0032ba2c D_0032ba2c__b19
 void func_00103c70(u32 a0, u32 a1, u32 a2, u32 a3) {  // clear_hook_ptr
-    u32 b = (0x0033u << 16);
-    *(u32*)((u32)b + (-17876)) = (u32)0;
+    SR_0032ba2c = (u32)0;
 }
 
 // 0x103c80: MENU::SetMapJump(int).
 void func_00103c80(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN4MENU10SetMapJumpEi");
 void func_00103c80(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0033u << 16);
-    *(u32*)((u32)b + (-17876)) = (u32)a0;
+    SR_0032ba2c = (u32)a0;
 }
 
 u32 func_00103c90(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_hook_ptr
@@ -914,8 +916,7 @@ u32 func_00103e78(u32 a0, u32 a1, u32 a2, u32 a3) {
 extern u32 D_0032b9e8__b22 asm("D_0032b9e8");
 #define D_0032b9e8 D_0032b9e8__b22
 void func_00103ea0(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_hook_ptr
-    u32 b = (0x0033u << 16);
-    *(u32*)((u32)b + (-17868)) = (u32)a0;
+    SR_0032ba34 = (u32)a0;
 }
 
 // 0x103eb0: getMenuMode().

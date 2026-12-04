@@ -16,6 +16,9 @@
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u8 SR_0035f5a9 asm("D_0035f5a9");
+
 // 00297e68 (album menu setup; was whole asm src/anon/batch_w3900.s)
 namespace n00297e68 {
 u8* jm_parent(void) asm("_ZN2Tz6Jiminy9GetParentEv");
@@ -943,8 +946,7 @@ u32 Tz__JmCollection__LeaveAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u
     if (r2 == r15) {
         r2 = ((u32(*)())func_0029a310)();
         r2 = ((u32(*)())func_00274ac8)();
-        r15 = (u32)(0x0036u << 16);
-        *(u8*)((u32)r15 + (s32)(-2647)) = (u8)0u;
+        SR_0035f5a9 = (u8)0u;
     }
     return r2;
 }

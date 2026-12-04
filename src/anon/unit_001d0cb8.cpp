@@ -14,6 +14,9 @@
 #include <stdarg.h>
 #include "../yasui/libys/sora.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u32 SR_00352400 asm("D_00352400");
+
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 
 // ---- 001d0cb8 gap (never-written function)
@@ -29,8 +32,7 @@ u32 YS__PLAYER___OVR_leave_req(u32, u32, u32, u32) asm("_Z26YS__PLAYER___OVR_lea
 u32 func_001d0ce8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d0ce8jjjj");
 u32 func_001d0ce8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    r15 = (u32)(0x0035u << 16);
-    *(u32*)((u32)r15 + (s32)(9216)) = 0u;
+    SR_00352400 = 0u;
     return YS__PLAYER___OVR_leave_req(r4, r5, r6, r7);
 }
 }  // namespace n001d0ce8

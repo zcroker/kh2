@@ -17,14 +17,14 @@ func_00306600:
 	move	$16,$2
 	beq	$16,$4,.L00306630
 	sltiu	$2,$16,256
-	jal	0x3055a0
+	jal	_iSuspendThread
 	nop
 	b	.L0030668c
 	ld	$31,16($29)
 .L00306630:
 	beqz	$2,.L00306644
-	lui	$2,0x36
-	lw	$3,24784($2)
+	lui	$2,%hi(D_003660d0)
+	lw	$3,%lo(D_003660d0)($2)
 	bnez	$3,.L0030664c
 	lui	$3,0x1e3
 .L00306644:
@@ -43,7 +43,7 @@ func_00306600:
 	sw	$2,4($3)
 	sb	$7,8($5)
 	move	$3,$5
-	jal	0x305650
+	jal	iSignalSema
 	sb	$16,9($3)
 	move	$2,$16
 .L00306688:

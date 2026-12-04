@@ -18,6 +18,9 @@
 #include "../tozawa/help_gra.hpp"
 #include "../yasui/libys/npc.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u16 SR_0032fb1a asm("D_0032fb1a");
+
 // ---- 00188848 gap: C2 copy of the constructor body at 0x1888c8 (same code, never written before)
 namespace n00188848 {
 void func_00114580(u8*) asm("func_00114580");
@@ -178,8 +181,7 @@ void func_00188bf8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00188bf8jjjj");
 void func_00188bf8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;
     r14 = (u32)(*(u16*)((u32)r4 + (s32)(0)));
-    r15 = (u32)(0x0033u << 16);
-    *(u16*)((u32)r15 + (s32)(-1254)) = (u16)r14;
+    SR_0032fb1a = (u16)r14;
     *(u16*)((u32)r4 + (s32)(0)) = (u16)r5;
 }
 }  // namespace n00188bf8

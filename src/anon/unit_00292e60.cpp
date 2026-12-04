@@ -20,6 +20,18 @@
 #include "../tozawa/file_address_layout.hpp"
 #include "../tozawa/menu_sound.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u32 SR_0035f4f4 asm("D_0035f4f4");
+extern u32 SR_0035f570 asm("D_0035f570");
+extern u32 SR_0035f574 asm("D_0035f574");
+extern u8 SR_0035f4e2 asm("D_0035f4e2");
+extern u8 SR_0035f4f0 asm("D_0035f4f0");
+extern u8 SR_0035f4f8 asm("D_0035f4f8");
+extern u8 SR_0035f4f9 asm("D_0035f4f9");
+extern u8 SR_0035f4fa asm("D_0035f4fa");
+extern u8 SR_0035f581 asm("D_0035f581");
+extern u8 SR_0035f591 asm("D_0035f591");
+
 // 00292e60 (gap: load-done callback)
 namespace g00292e60 {
 extern s16 D_0035f4e0 asm("D_0035f4e0");
@@ -195,8 +207,7 @@ u32 UnitLoad::isReading() {
     }
     t5 = 0;
     {
-        u32 base = 0x00360000u;
-        u32 t6 = *(u8*)(base + (s32)-2846);
+        u32 t6 = SR_0035f4e2;
         if (t6 == 0) {
             goto out;
         }
@@ -445,8 +456,7 @@ void func_002936e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002936e8jjjj");
 // 0x0028b248: definition moved into src/anon/unit_00288b00.cpp
 
 void func_002936e8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u8*)((u32)b + (-2832)) = (u8)0;
+    SR_0035f4f0 = (u8)0;
 }
 }  // namespace n002936e8
 
@@ -459,8 +469,7 @@ u32 func_002936f8(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u8*)((u32)b + (-2832)));
+    return (u32)(SR_0035f4f0);
 }
 }  // namespace n002936f8
 
@@ -497,16 +506,12 @@ extern "C" u32 func_00106450(...) asm("func_00106450");
 /*TARGET 00293780*/
 void func_00293780() asm("_Z13func_00293780v");
 void func_00293780() {
-    u32 base = 0x00360000u;
-    u32 p = *(u32*)(base + (s32)-2828);
+    u32 p = SR_0035f4f4;
     if (p != 0) {
         func_00106450((void*)p);
-        *(u32*)(base + (s32)-2828) = 0;
+        SR_0035f4f4 = 0;
     }
-
-    base = 0;
-    u32 base2 = 0x00360000u;
-    *(u8*)(base2 + (s32)-2824) = 0;
+    SR_0035f4f8 = 0;
 }
 }  // namespace n00293780
 
@@ -567,8 +572,7 @@ extern u8 D_0035f4f9 asm("D_0035f4f9");
 /*TARGET 002938e0*/
 u32 ChgMember::isLoadExec() {
     (void)D_0035f4f9;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u8*)((u32)b + (-2823)));
+    return (u32)(SR_0035f4f9);
 }
 }  // Tz
 
@@ -692,8 +696,7 @@ u32 func_00293ba0(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u8*)((u32)b + (-2822)));
+    return (u32)(SR_0035f4fa);
 }
 }  // namespace n00293ba0
 
@@ -888,8 +891,7 @@ namespace n00293f40 {
 /*TARGET 00293f40*/
 u32 func_00293f40(u32 a0) asm("_Z13func_00293f40j");
 u32 func_00293f40(u32 a0) {
-    u32 base = 0x00360000u;
-    u32 obj = *(u32*)(base + (s32)-2704);
+    u32 obj = SR_0035f570;
     u32 vtbl = *(u32*)obj;
     u32 fn = *(u32*)vtbl;
     u32 ra = (u32)__builtin_return_address(0);
@@ -939,8 +941,7 @@ namespace Tz { // method 00294000
 /*TARGET 00294000*/
 u32 JmInfo::GetData(s32 index) {
     u32 r5 = (u32)index;
-    u32 r15 = (u32)(0x0036u << 16);
-    u32 r4 = *(u32*)((u32)r15 + (s32)(-2700));
+    u32 r4 = SR_0035f574;
     return GetDataImpl(r4, r5);
 }
 }  // Tz
@@ -1259,8 +1260,7 @@ u32 func_002945a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     if (r2 == 0u) {
         r2 = ((u32(*)())func_00294ea8)();
         r2 = ((u32(*)())func_00274ac8)();
-        r15 = (u32)(0x0036u << 16);
-        *(u8*)((u32)r15 + (s32)(-2687)) = (u8)0u;
+        SR_0035f581 = (u8)0u;
     }
     return r2;
 }
@@ -2040,8 +2040,7 @@ u32 func_00295868(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     if (r2 != 0u) {
         r2 = ((u32(*)())Tz__JmReport__LeaveAll)();
         r2 = ((u32(*)())func_00274ac8)();
-        r15 = (u32)(0x0036u << 16);
-        *(u8*)((u32)r15 + (s32)(-2671)) = (u8)0u;
+        SR_0035f591 = (u8)0u;
     }
     return r2;
 }

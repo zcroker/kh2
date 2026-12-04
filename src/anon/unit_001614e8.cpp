@@ -15,6 +15,11 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u8 SR_0034c770 asm("D_0034c770");
+extern u8 SR_0034c771 asm("D_0034c771");
+extern u8 SR_0034c772 asm("D_0034c772");
+
 // 001614a8: C2 constructor copy (same body as the C1 at 0x1614e8)
 namespace n001614a8 {
 // 00158050: moved to src/anon/unit_00158050.cpp
@@ -340,8 +345,7 @@ void func_001617c8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace dk { // method 001617d8
 /*TARGET 001617d8*/
 void Camera::setNoKick() {
-    u32 b = (0x0035u << 16);
-    *(u8*)((u32)b + (-14478)) = (u8)0;
+    SR_0034c772 = (u8)0;
 }
 }  // dk
 
@@ -851,8 +855,7 @@ u32 func_00162088(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0035u << 16);
-    return (u32)(*(u8*)((u32)b + (-14479)));
+    return (u32)(SR_0034c771);
 }
 }  // namespace n00162088
 
@@ -865,8 +868,7 @@ u32 func_00162098(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0035u << 16);
-    return (u32)(*(u8*)((u32)b + (-14480)));
+    return (u32)(SR_0034c770);
 }
 }  // namespace n00162098
 

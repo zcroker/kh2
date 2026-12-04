@@ -270,16 +270,16 @@ KeThBP_Update:
 	addiu	$12,$12,-500
 	mtc1	$12,$f0
 	cvt.s.w	$f0,$f0
-	lui	$12,0x37
-	addiu	$12,$12,2980
+	lui	$12,%hi(D_00370ba4)
+	addiu	$12,$12,%lo(D_00370ba4)
 	mul.s	$f12,$f12,$f0
 	lwc1	$f0,0($12)
 	nop
 	nop
 	div.s	$f12,$f12,$f0
 	mfhi	$13
-	lui	$15,0x36
-	addiu	$15,$15,-9696
+	lui	$15,%hi(D_0035da20)
+	addiu	$15,$15,%lo(D_0035da20)
 	sll	$13,$13,0x2
 	addu	$13,$13,$15
 	lw	$15,0($13)
@@ -497,15 +497,15 @@ KeThBP_Update:
 	addiu	$12,$12,-500
 	mtc1	$12,$f0
 	cvt.s.w	$f0,$f0
-	lui	$12,0x36
-	addiu	$12,$12,-9696
+	lui	$12,%hi(D_0035da20)
+	addiu	$12,$12,%lo(D_0035da20)
 	mul.s	$f12,$f12,$f0
 	mfhi	$13
 	sll	$13,$13,0x2
 	addu	$13,$13,$12
 	lw	$15,0($13)
-	lui	$13,0x37
-	addiu	$13,$13,2980
+	lui	$13,%hi(D_00370ba4)
+	addiu	$13,$13,%lo(D_00370ba4)
 	lwc1	$f0,0($13)
 	nop
 	nop
@@ -535,17 +535,17 @@ KeThBP_Update:
 	move	$5,$4
 .L00221acc:
 	mtc1	$16,$f0
-	lui	$13,0x37
-	addiu	$13,$13,2984
+	lui	$13,%hi(D_00370ba8)
+	addiu	$13,$13,%lo(D_00370ba8)
 	lw	$14,224($29)
 	cvt.s.w	$f0,$f0
-	lui	$12,0x37
+	lui	$12,%hi(D_00370bb0)
 	lwc1	$f1,0($13)
-	addiu	$12,$12,2992
+	addiu	$12,$12,%lo(D_00370bb0)
 	lw	$15,76($14)
-	lui	$10,0x37
+	lui	$10,%hi(D_00370bac)
 	lwc1	$f3,28($17)
-	addiu	$10,$10,2988
+	addiu	$10,$10,%lo(D_00370bac)
 	nop
 	nop
 	div.s	$f0,$f0,$f1
@@ -602,16 +602,16 @@ KeThBP_Update:
 	b	.L00221b38
 	lwc1	$f0,28($19)
 .L00221bc4:
-	lui	$14,0x37
-	addiu	$14,$14,2984
+	lui	$14,%hi(D_00370ba8)
+	addiu	$14,$14,%lo(D_00370ba8)
 	sw	$0,24($19)
 	cvt.s.w	$f0,$f0
-	lui	$13,0x37
+	lui	$13,%hi(D_00370bac)
 	lwc1	$f1,0($14)
-	addiu	$13,$13,2988
+	addiu	$13,$13,%lo(D_00370bac)
 	lwc1	$f4,0($13)
-	lui	$12,0x37
-	addiu	$12,$12,2992
+	lui	$12,%hi(D_00370bb0)
+	addiu	$12,$12,%lo(D_00370bb0)
 	lwc1	$f3,28($17)
 	nop
 	nop

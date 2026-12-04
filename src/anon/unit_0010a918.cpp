@@ -13,6 +13,9 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u32 SR_00340ed4 asm("D_00340ed4");
+
 // 0010a918 (from src/anon/batch_w1980_nsa.cpp)
 namespace n0010a918 {
 void func_00134408(void) asm("func_00134408");
@@ -148,8 +151,7 @@ u32 func_0010aba8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_34ed4
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0034u << 16);
-    return (u32)(*(u32*)((u32)b + (3796)));
+    return (u32)(SR_00340ed4);
 }
 }  // namespace n0010aba8
 

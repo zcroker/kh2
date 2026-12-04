@@ -13,6 +13,9 @@
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u32 SR_00352b54 asm("D_00352b54");
+
 // 001deb58 (was src/anon/perm_001deb58.cpp)
 namespace n001deb58 {
 typedef unsigned char u8;
@@ -1106,8 +1109,7 @@ u32 func_001e0328(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e0328jjjj");
 
 u32 func_001e0328(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    r15 = (u32)(0x0035u << 16);
-    r4 = *(u32*)((u32)r15 + (s32)(11092));
+    r4 = SR_00352b54;
     return func_001e02f8(r4, r5, r6, r7);
 }
 }  // namespace n001e0328

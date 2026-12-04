@@ -1,5 +1,8 @@
 #include "../common/types.h"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u32 SR_00352050 asm("D_00352050");
+
 // YS::PRIZE (prize effect set) and YS::PRIZE_CA, first part (0x1cc048-0x1cc868): the effect set's
 // constructor and destructors, prize spawning, the pick-up hand-over, the ring burst spawner
 // (0x1cc3b8) and the prize transfer between two objects (0x1cc5c8). unit_001cc868.cpp and
@@ -50,9 +53,8 @@ u32 func_001cc008(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = func_001a4db0(r4, r5, r6, r7);
     r15 = (u32)&D_00352060;
-    r14 = (u32)(0x0035u << 16);
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    *(u32*)((u32)r14 + (s32)(8272)) = r16;
+    SR_00352050 = r16;
     return r2;
 }
 
@@ -63,9 +65,8 @@ u32 func_001cc048(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = func_001a4db0(r4, r5, r6, r7);
     r15 = (u32)&D_00352060;
-    r14 = (u32)(0x0035u << 16);
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    *(u32*)((u32)r14 + (s32)(8272)) = r16;
+    SR_00352050 = r16;
     return r2;
 }
 
@@ -73,8 +74,7 @@ u32 func_001cc088(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_00352060;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
-    r13 = (u32)(0x0035u << 16);
-    *(u32*)((u32)r13 + (s32)(8272)) = 0u;
+    SR_00352050 = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
     return r2;
@@ -84,8 +84,7 @@ u32 func_001cc0b8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_00352060;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
-    r13 = (u32)(0x0035u << 16);
-    *(u32*)((u32)r13 + (s32)(8272)) = 0u;
+    SR_00352050 = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
     return r2;

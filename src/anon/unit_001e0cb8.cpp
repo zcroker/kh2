@@ -25,6 +25,11 @@ OBJ::~OBJ() {}
 #include "../yasui/libys/progress.hpp"
 #include "../global/misc.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u32 SR_00352bd0 asm("D_00352bd0");
+extern u32 SR_00352c38 asm("D_00352c38");
+extern u32 SR_00354648 asm("D_00354648");
+
 // 001e0cb8 (was src/anon/tiny_auto80.cpp)
 namespace n001e0cb8 {
 /*TARGET 001e0cb8*/
@@ -47,9 +52,8 @@ u32 func_001e0cc8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e0cc8jjjj");
 
 u32 func_001e0cc8(u32 a0, u32 a1, u32 a2, u32 a3) {  // entry64_by_field32
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
-    r14 = (u32)(0x0035u << 16);
     r15 = *(u32*)((u32)r4 + (s32)(32));
-    r13 = *(u32*)((u32)r14 + (s32)(11216));
+    r13 = SR_00352bd0;
     r15 = (u32)(r15 << 6);
     r2 = *(u32*)((u32)r13 + (s32)(3524));
     r2 = (u32)(r2 + r15);
@@ -64,9 +68,8 @@ namespace n001e0ce8 {
 u32 func_001e0ce8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e0ce8jjjj");
 u32 func_001e0ce8(u32 a0, u32 a1, u32 a2, u32 a3) {  // entry64_by_field32_b
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
-    r14 = (u32)(0x0035u << 16);
     r15 = *(u32*)((u32)r4 + (s32)(32));
-    r13 = *(u32*)((u32)r14 + (s32)(11216));
+    r13 = SR_00352bd0;
     r15 = (u32)(r15 << 6);
     r2 = *(u32*)((u32)r13 + (s32)(3524));
     r2 = (u32)(r2 + r15);
@@ -634,11 +637,10 @@ void func_001e16c0(u32 a0) asm("_Z13func_001e16c0j");
 
 void func_001e16c0(u32 a0) {
     u32 s0 = a0;
-    u32* base = (u32*)0x00350000;
     func_001e0d08(a0, a0);
     func_001e0d68(s0, s0 + 16);
     func_001e0dc8(s0);
-    if (func_001e2778(base[0x0AF4])) {
+    if (func_001e2778(SR_00352bd0)) {
         func_001e0e40(s0);
         return;
     }
@@ -1367,9 +1369,8 @@ namespace n001e2938 {
 void func_001e2938(u32 a0) asm("_Z13func_001e2938j");
 void func_001e2938(u32 a0) {
     u32 s1 = a0;
-    u32* base = (u32*)0x00350000;
-    func_001e2298(base[0x0AF4]);
-    if (*(u32*)(base[0x0AF4] + 3520) == 7) {
+    func_001e2298(SR_00352bd0);
+    if (*(u32*)(SR_00352bd0 + 3520) == 7) {
         func_001024a8(s1);
         return;
     }
@@ -2615,8 +2616,7 @@ u32 func_001e51f0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = func_001e4f40(r4, r5, r6, r7);
-    r15 = (u32)(0x0035u << 16);
-    *(u32*)((u32)r15 + (s32)(17992)) = r16;
+    SR_00354648 = r16;
     return r2;
 }
 }  // namespace n001e51f0
@@ -3941,8 +3941,7 @@ namespace n001e70a0 {
 /*TARGET 001e70a0*/
 void func_001e70a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e70a0jjjj");
 void func_001e70a0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0035u << 16);
-    *(u32*)((u32)b + (11320)) = (u32)a0;
+    SR_00352c38 = (u32)a0;
 }
 }  // namespace n001e70a0
 

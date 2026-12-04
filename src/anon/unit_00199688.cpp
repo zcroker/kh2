@@ -13,6 +13,9 @@
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u32 SR_00350440 asm("D_00350440");
+
 // 00199688 (from src/anon/batch_w51.cpp)
 namespace n00199688 {
 u8* func_00168b38(void*, u32, s32) asm("func_00168b38");
@@ -132,10 +135,9 @@ namespace n00199970 {
 extern u8 D_01c62198 asm("D_01c62198");
 u32 func_00199970(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00199970");
 u32 func_00199970(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 base = 0x0035u << 16;
-    u32 idx = *(u32*)(base + 1088);
+    u32 idx = SR_00350440;
     u32 ret = (u32)&D_01c62198 + idx * 56;
-    *(u32*)(base + 1088) = idx + 1;
+    SR_00350440 = idx + 1;
     return ret;
 }
 } // n00199970
@@ -144,11 +146,10 @@ u32 func_00199970(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n00199998 {
 void func_00199998(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00199998");
 void func_00199998(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;
-    r14 = (u32)(0x0035u << 16);
-    r15 = *(u32*)((u32)r14 + (s32)(1088));
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15;
+    r15 = SR_00350440;
     r15 = (u32)((s32)r15 + (-1));
-    *(u32*)((u32)r14 + (s32)(1088)) = r15;
+    SR_00350440 = r15;
 }
 } // n00199998
 

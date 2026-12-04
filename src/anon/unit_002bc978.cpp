@@ -18,6 +18,9 @@
 #include "../worldmap/messagewidget.hpp"
 #include "../ohori/sebank.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u32 SR_003617dc asm("D_003617dc");
+
 // ---- 002bc978 from src/anon/tiny_leaf_more.cpp
 namespace n002bc978 {
 u32 func_002bc978(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002bc978jjjj");
@@ -615,8 +618,7 @@ u32 func_002bd250(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u32*)((u32)b + (6108)));
+    return (u32)(SR_003617dc);
 }
 }  // namespace n002bd250
 

@@ -17,6 +17,9 @@
 #include "../tozawa/dbg_smenu.hpp"
 #include "../harata/libdk/objcamera.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u32 SR_00348754 asm("D_00348754");
+
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 
 // ---- 0013fca8 from src/anon/tiny_auto80_solver.cpp
@@ -715,8 +718,7 @@ void func_00140d38(u32 a0, u32 a1) {
 namespace n00140db0 {
 void func_00140db0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00140db0jjjj");
 void func_00140db0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0035u << 16);
-    *(u32*)((u32)b + (-30892)) = (u32)0;
+    SR_00348754 = (u32)0;
 }
 }  // namespace n00140db0
 

@@ -21,6 +21,9 @@
 #include "../tozawa/menu_sound.hpp"
 #include "../tozawa/simple_stat.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u32 SR_0035f234 asm("D_0035f234");
+
 // 0027a6d8 (was src/anon/batch_w3705.cpp)
 namespace n0027a6d8 {
 /* Table entry whose byte at +3 is read as a one-byte struct: the value stays in QImode, so the
@@ -1270,12 +1273,11 @@ u32 func_00106450(...) asm("func_00106450");
 void func_0027c508(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0027c508jjjjjjjj");
 void func_0027c508(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // release_global_slots
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
-    r16 = (u32)(0x0036u << 16);
-    r15 = *(u32*)((u32)r16 + (s32)(-3532));
+    r15 = SR_0035f234;
     r4 = r15;
     if (r15 != 0u) {
         ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00106450)(r4, r5, r6, r7, r8, r9, r10, r11);
-        *(u32*)((u32)r16 + (s32)(-3532)) = 0u;
+        SR_0035f234 = 0u;
     }
 }
 }  // namespace n0027c508

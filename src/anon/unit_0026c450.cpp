@@ -21,6 +21,11 @@
 #include "../yasui/libys/progress.hpp"
 #include "../tozawa/cmenu_custom.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u32 SR_0035f0f8 asm("D_0035f0f8");
+extern u32 SR_0035f12c asm("D_0035f12c");
+extern u8 SR_0035f129 asm("D_0035f129");
+
 // 0026c450 (was src/anon/batch_w5.cpp)
 namespace n0026c450 {
 u32 func_00287dc0(void) asm("func_00287dc0");
@@ -743,8 +748,7 @@ void func_0026d808(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0026d808jjjj");
 // 0x00264318: definition moved into src/anon/unit_002640a8.cpp
 
 void func_0026d808(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0036u << 16);
-    *(u32*)((u32)b + (-3848)) = (u32)a0;
+    SR_0035f0f8 = (u32)a0;
 }
 }  // namespace n0026d808
 
@@ -1536,8 +1540,7 @@ u32 func_0026ed20(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
     r2 = func_0026eda8(r4, r5, r6, r7);
     r14 = (u32)((s32)0u + (-1));
-    r15 = (u32)(0x0036u << 16);
-    *(u8*)((u32)r15 + (s32)(-3799)) = (u8)r14;
+    SR_0035f129 = (u8)r14;
     return r2;
 }
 }  // namespace n0026ed20
@@ -1565,12 +1568,11 @@ u32 func_00106420(...) asm("func_00106420");
 void func_0026eda8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0026eda8jjjjjjjj");
 void func_0026eda8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
-    r16 = (u32)(0x0036u << 16);
-    r15 = *(u32*)((u32)r16 + (s32)(-3796));
+    r15 = SR_0035f12c;
     r4 = r15;
     if (r15 != 0u) {
         ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00106420)(r4, r5, r6, r7, r8, r9, r10, r11);
-        *(u32*)((u32)r16 + (s32)(-3796)) = 0u;
+        SR_0035f12c = 0u;
     }
 }
 }  // namespace n0026eda8

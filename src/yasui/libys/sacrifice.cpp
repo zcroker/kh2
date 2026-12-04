@@ -4,12 +4,14 @@
 #include "../../common/types.h"
 #include "../../anon/auto80_199_queue_decls.hpp"
 
+// Globals reached by address (symbols for the shiftable build).
+extern u32 SR_00351f30 asm("D_00351f30");
+
 // ---- 001c9770 from src/anon/tiny.cpp
 namespace n001c9770 {
 void func_001c9770(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c9770jjjj");
 void func_001c9770(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 b = (0x0035u << 16);
-    *(u32*)((u32)b + (7984)) = (u32)0;
+    SR_00351f30 = (u32)0;
 }
 }  // namespace n001c9770
 
