@@ -5,9 +5,6 @@
 // copies are inline asm, as in the original (see src/sugi/flare.cpp).
 
 // gcc's soft-float double libcalls; the routines live in the game.
-asm("fptodp = func_00313b80");
-asm("dpmul = func_00313f40");
-asm("dpcmp = func_003142e0");
 asm("dptofp = __truncdfsf2");
 
 struct VEC {

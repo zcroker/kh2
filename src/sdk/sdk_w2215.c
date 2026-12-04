@@ -2,7 +2,7 @@
 extern int D_003660c8;
 extern int D_0036616c;
 extern void func_0030f468(void);
-extern void func_003114f0(void);
+extern void InitTLB(void);
 extern int SignalSema(int sid);
 
 void func_001002a0(void);  // 0x001002a0: definition moved into src/sdk/sdk_asm_001002a0.s

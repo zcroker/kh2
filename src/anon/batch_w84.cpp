@@ -240,13 +240,13 @@ void func_003237e0(void*);
 typedef u8* (*AllocFn)(void*, u32, u32);
 void Tz__SimpleStat__Init(void);  // 0x0027dc40: definition moved into src/anon/unit_0027d2e8.cpp
 
-u32 func_00316e00(void);  // get_367918
-s32* func_00316e10(void);  // get_data_369928
+u32 __gthread_get_ee_key_value(void);  // get_367918
+s32* __gthread_get_ee_key_use(void);  // get_data_369928
 s32 func_003060f0(void);  // ee_intr_disabled
 s32 func_00305510(void);
 void func_002fd408(void*);
 extern s32 D_01e4c7a0;
-void func_003168d8(void* p);  // 0x003168d8: definition moved into src/libsupc++/eh_globals.cpp
+void get_globals_dtor(void* p);  // 0x003168d8: definition moved into src/libsupc++/eh_globals.cpp
 
 void func_00288c58(void*, s16);
 void func_00288f48(void*, s32, s32, s32, s32);
@@ -351,7 +351,7 @@ void func_002acda8(void);
 void Tz__JmComplete__CheckAll(void);
 void func_002ae280(u32*, u32*);
 void func_002aceb0(void);
-u64 func_00312db8(u64, u64);
+u64 __udivdi3(u64, u64);
 void func_001ddd10(void*);
 void func_001ddd88(void*);
 

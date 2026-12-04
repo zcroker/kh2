@@ -38,7 +38,7 @@ void sceVu0Normalize(f32*, f32*);
 void func_002f4870(f32, f32*, f32*);
 void sceVu0CopyMatrix(f32*, f32*);
 void sceVu0MulMatrix(f32*, f32*, f32*);
-double func_00313b80(f32);
+double fptodp(f32);
 double __subdf3(double, double);
 f32 __truncdfsf2(double);
 
@@ -172,7 +172,7 @@ void func_00203b48(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, f3
             r = func_00203a40();
             r = r * func_00203a40();
             r = r * func_00203a40();
-            r = __truncdfsf2(__subdf3(1.0, func_00313b80(r)));
+            r = __truncdfsf2(__subdf3(1.0, fptodp(r)));
             goto pick;
         case 4:
             r = func_00203a40();
@@ -186,7 +186,7 @@ void func_00203b48(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, f3
             r = r * func_00203a40();
             r = r * func_00203a40();
             r = r * func_00203a40();
-            r = __truncdfsf2(__subdf3(1.0, func_00313b80(r)));
+            r = __truncdfsf2(__subdf3(1.0, fptodp(r)));
         pick:
             if (!(ob->h98 < vs->count)) ob->h98 = 0;
             vx = ((Vx203b48*)verts)[vs->idx[(s32)(r * vs->count)]];

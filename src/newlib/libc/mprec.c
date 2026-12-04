@@ -25,8 +25,6 @@
  * Third-party code notice: rebuilt to match; not covered by this project's MIT License. */
 #include "newlib.h"
 
-asm("dpmul = func_00313f40");
-asm("dpdiv = func_00314190");
 
 typedef int __Long;
 typedef unsigned int __ULong;

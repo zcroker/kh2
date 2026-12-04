@@ -1917,7 +1917,7 @@ u32 wtarget_001d9980(u32, u32, u32, u32) {
 
 // 001d9a18 (from src/anon/batch_w84.cpp)
 namespace n001d9a18 {
-u64 func_00312db8(u64, u64) asm("func_00312db8");
+u64 __udivdi3(u64, u64) asm("__udivdi3");
 extern u32 D_003638d0 asm("D_003638d0");
 static inline u32 Rand() { return D_003638d0 = D_003638d0 * 69069; }
 void wtarget_001d9a18(u32 a0, u32 a1, u32, u32) asm("func_001d9a18");
@@ -1927,7 +1927,7 @@ void wtarget_001d9a18(u32 a0, u32 a1, u32, u32) {
     for (s32 i = 0; i < 5; i++) p[i] = 0;
     s32 r;
     if (n < 0) {
-        r = func_00312db8(Rand(), 0x33333334);
+        r = __udivdi3(Rand(), 0x33333334);
     } else {
         r = (s32)((s64)((u64)Rand() << 2) >> 32);
         if (!(r < n)) r++;
@@ -1979,7 +1979,7 @@ namespace n001d9b40 {
 extern u8 D_01d5baa0[5] asm("D_01d5baa0");
 extern u32 D_003638d0 asm("D_003638d0");
 s32 func_001d9af8(void) asm("func_001d9af8");
-u64 func_00312db8(u64, u64) asm("func_00312db8");
+u64 __udivdi3(u64, u64) asm("__udivdi3");
 s32 func_001d9c68(u8*) asm("func_001d9c68");
 void func_001d9ad8(s32) asm("func_001d9ad8");
 bool func_001d9b40(void) asm("func_001d9b40");
@@ -1995,8 +1995,8 @@ bool func_001d9b40(void)
     }
     if (n > 0) {
         u32 seed = D_003638d0 *= 0x10dcd;
-        u64 step = func_00312db8((u32)(n - 1) + 0x100000000ULL, (u32)n);
-        D_01d5baa0[(s8)buf[(s32)func_00312db8(seed, step)]] = 2;
+        u64 step = __udivdi3((u32)(n - 1) + 0x100000000ULL, (u32)n);
+        D_01d5baa0[(s8)buf[(s32)__udivdi3(seed, step)]] = 2;
     }
     if (func_001d9c68(D_01d5baa0)) func_001d9ad8(k);
     return r;

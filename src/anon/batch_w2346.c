@@ -2,8 +2,6 @@
 
 /* Plain C (partMng family). */
 /* The soft-float double compares (rand() > 0.5) are libcalls to fptodp/dpcmp, which live in the game. */
-asm("dpcmp = func_003142e0");
-asm("fptodp = func_00313b80");
 
 /* 0020b4e8: strip particle init from its emitter record (colour spread, angles, rotations, uv scroll, random flips). */
 typedef struct {

@@ -322,8 +322,8 @@ extern "C" {
 struct O1d24 { u8 pad[16]; V1d24 v16; V1d24 dir; };
 struct G1d24 { u8 pad[224]; f32 speed; };
 extern G1d24* D_00352130;
-double func_00313b80(f32);  // float_to_double
-s32 func_003142e0(double, double);  // double_compare
+double fptodp(f32);  // float_to_double
+s32 dpcmp(double, double);  // double_compare
 V1d24 YS__OBJ__get_dir(O1d24*);
 void func_0016bd60_1d2418(O1d24*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, s32, f32, f32);

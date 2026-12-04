@@ -228,13 +228,13 @@ union DW { double d; u64 u; struct { u32 lo; s32 hi; } w; };
 // fdlibm isinf
 s32 func_00304d68(double x);  // 0x00304d68: definition moved into src/newlib/libc/s_isinf.c
 
-u64 func_00314330(s32);
-u64 func_00313f40(u64, u64);  // double_mul
-u64 func_00313e80(u64, u64);  // double_div
+u64 litodp(s32);
+u64 dpmul(u64, u64);  // double_mul
+u64 dpadd(u64, u64);  // double_div
 
 s32 DIntr(void);
 void EIntr(void);  // ee_intr_get_enable
-void func_00316998(void);
+void get_globals_init(void);
 extern s32 D_00367924;
 extern s32 D_00367920;
 

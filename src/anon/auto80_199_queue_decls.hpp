@@ -4670,13 +4670,13 @@ void func_003063f8();
 
 void func_0030f190();
 
-void func_00311368();
+void InitTLBFunctions();
 
 void func_00310d80();
 
 u32 __cxa_get_globals();
 
-void func_00317fc8(u32);
+void uw_update_context_1(u32);
 
 void func_002361d0(u32);
 

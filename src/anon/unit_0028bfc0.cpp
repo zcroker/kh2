@@ -18,9 +18,9 @@
 
 // 0028bfc0 (was src/anon/batch_w85.cpp)
 namespace n0028bfc0 {
-double func_00313b80(f32) asm("func_00313b80");
+double fptodp(f32) asm("fptodp");
 // float_to_double
-s32 func_003142e0(double, double) asm("func_003142e0");
+s32 dpcmp(double, double) asm("dpcmp");
 void func_0028eb88(u32, s32, f32, f32) asm("func_0028eb88");
 void func_0028e8b8(u32, s32, s32, s32) asm("func_0028e8b8");
 struct Bar28b { u32 h; u8 p4[28]; s32 cur; s32 max; u8 p40[4]; s32 a; s32 b; };
@@ -30,7 +30,7 @@ void func_0028bfc0(Bar28b* o, s32 v) {  // int_to_float_clamp
     f32 r, s;
     o->cur = v < o->max ? o->max : v;
     r = (f32)o->max / (f32)v;
-    if (func_003142e0(1.0, func_00313b80(r)) <= 0) r = 1.0f;
+    if (dpcmp(1.0, fptodp(r)) <= 0) r = 1.0f;
     s = (f32)o->a / (f32)o->b * r;
     func_0028eb88(o->h, 2, 1.0f, s);
     func_0028e8b8(o->h, 3, 0, (s32)((f32)o->b * s));

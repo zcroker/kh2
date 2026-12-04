@@ -43,10 +43,10 @@ int iStartTimerCounter(int id);  // 0x00310230: definition moved into src/sdk/li
 
 extern int D_003660d4;
 extern char D_01e35680[];
-extern void func_003111f0(char *);
+extern void kputs(char *);
 void kprintf_deci2_putc(int c);  // 0x00306e80: definition moved into src/sdk/kprintf.c
 
 extern char *D_003660cc;
 extern unsigned int func_00305600(void);
-extern int* func_00316d08(void);
+extern int* __errno(void);
 void* func_00305d20(int incr);  // 0x00305d20: definition moved into src/sdk/glue.c

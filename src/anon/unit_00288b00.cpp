@@ -1844,9 +1844,9 @@ void func_0028e0d8(u8*, s32, s32, s32, u16*, s32, s32) asm("func_0028e0d8");
 void func_0028e5e0(u8*, u16*, s32) asm("func_0028e5e0");
 u8* func_0028e798(u8*, s32) asm("func_0028e798");
 s32 func_0023aa58(u8*) asm("func_0023aa58");
-double func_00313b80(f32) asm("func_00313b80");
+double fptodp(f32) asm("fptodp");
 // float_to_double
-s32 func_003142e0(double, double) asm("func_003142e0");
+s32 dpcmp(double, double) asm("dpcmp");
 // double_compare
 void func_0028e748(u8*, s32, u8*) asm("func_0028e748");
 s32 func_0023aa18(u8*) asm("func_0023aa18");
@@ -1880,7 +1880,7 @@ void func_0028bae0(Gauge* g, s32 a, s32 b, s32 c, u16 (*src)[4], s32 total, s32 
     s32 w1 = func_0023aa58(func_0028e798(g->lay, 2));
     g->w1 = w1;
     f32 r = (f32)cur / (f32)total;
-    if (func_003142e0(1.0, func_00313b80(r)) <= 0)
+    if (dpcmp(1.0, fptodp(r)) <= 0)
         r = 1.0f;
     f32 sc = (f32)g->w0 / (f32)w1 * r;
     if (g->link == 0) {

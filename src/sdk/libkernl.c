@@ -1,5 +1,5 @@
 /* Sony PS2 Runtime Library 3.0.0: libkernl. Built with ee-gcc 2.9-991111 -O2 -G0. */
-extern int* func_00316d08(void);
+extern int* __errno(void);
 int func_00305ce0(void);  // 0x00305ce0: definition moved into src/sdk/glue.c
 
 typedef struct { int size; int count; int pad8; char *wp; char buf[1]; } Ring;

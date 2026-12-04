@@ -60,7 +60,7 @@ extern "C" u32 func_00294000(...) asm("_ZN2Tz6JmInfo7GetDataEi");
 extern "C" void func_002c9ed8(...);
 extern "C" u32 func_002d2a08(...);
 extern "C" u32 func_002db530(...);
-extern "C" u32 func_00315768(...);
+extern "C" u32 __class_type_info__base_dtor(...);
 extern "C" u32 func_00149428(...);
 extern "C" u32 func_001b83d0(...);
 extern "C" u32 func_001940f0(...);
@@ -616,13 +616,13 @@ extern "C" u32 _vfprintf_r(...);
 extern "C" s32 glue_close(...);
 extern "C" s32 func_00305d20(...);
 extern "C" void func_0030df38(...);
-extern "C" void func_003134b8(...);
-extern "C" void func_00314480(...);
-extern "C" void func_00314640(...);
-extern "C" void func_003147a0(...);
-extern "C" void func_00314830(...);
-extern "C" void func_00314930(...);
-extern "C" void func_00315418(...) __attribute__((noreturn));
+extern "C" void udivmoddi4_for_umoddi3(...);
+extern "C" void __make_dp(...);
+extern "C" void __unpack_f(...);
+extern "C" void __unpack_d(...);
+extern "C" void __fpcmp_parts_d(...);
+extern "C" void __pack_f(...);
+extern "C" void __cxxabiv1____terminate(...) __attribute__((noreturn));
 extern "C" void func_0031fe00(...);
 extern "C" void func_00324718(...);
 
@@ -3605,16 +3605,16 @@ u32 func_00304b60(u32 a0, u32 a1);  // 0x00304b60: definition moved into src/new
 extern "C" u32 loadfile_load_module(...);
 
 
-extern "C" u32 func_003167f8(...);  // set_vtbl_367910
+extern "C" u32 std__exception__base_dtor(...);  // set_vtbl_367910
 extern u8 D_00367860;
 
 
-extern "C" u32 func_003167f8(...);  // set_vtbl_367910
+extern "C" u32 std__exception__base_dtor(...);  // set_vtbl_367910
 extern u8 D_00367860;
 
 
 extern "C" u32 func_00106420(...);
-extern "C" u32 func_003167f8(...);  // set_vtbl_367910
+extern "C" u32 std__exception__base_dtor(...);  // set_vtbl_367910
 extern u8 D_00367860;
 
 u32 duplicate_unplaced_00315678(u32 a0) {
@@ -3622,7 +3622,7 @@ u32 duplicate_unplaced_00315678(u32 a0) {
     r15 = (u32)&D_00367860;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    u32 (*fp_call4_003167f8)(u32) = (u32(*)(u32))func_003167f8;
+    u32 (*fp_call4_003167f8)(u32) = (u32(*)(u32))std__exception__base_dtor;
     r2 = fp_call4_003167f8(r4);
     r4 = r16;
     u32 (*fp_call4_00106420)(u32) = (u32(*)(u32))func_00106420;
@@ -3630,16 +3630,16 @@ u32 duplicate_unplaced_00315678(u32 a0) {
     return r2;
 }
 
-extern "C" u32 func_003167f8(...);  // set_vtbl_367910
+extern "C" u32 std__exception__base_dtor(...);  // set_vtbl_367910
 extern u8 D_00367848;
 
 
-extern "C" u32 func_003167f8(...);  // set_vtbl_367910
+extern "C" u32 std__exception__base_dtor(...);  // set_vtbl_367910
 extern u8 D_00367848;
 
 
 extern "C" u32 func_00106420(...);
-extern "C" u32 func_003167f8(...);  // set_vtbl_367910
+extern "C" u32 std__exception__base_dtor(...);  // set_vtbl_367910
 extern u8 D_00367848;
 
 u32 duplicate_unplaced_00315700(u32 a0) {
@@ -3647,7 +3647,7 @@ u32 duplicate_unplaced_00315700(u32 a0) {
     r15 = (u32)&D_00367848;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    u32 (*fp_call4_003167f8)(u32) = (u32(*)(u32))func_003167f8;
+    u32 (*fp_call4_003167f8)(u32) = (u32(*)(u32))std__exception__base_dtor;
     r2 = fp_call4_003167f8(r4);
     r4 = r16;
     u32 (*fp_call4_00106420)(u32) = (u32(*)(u32))func_00106420;
@@ -3655,16 +3655,16 @@ u32 duplicate_unplaced_00315700(u32 a0) {
     return r2;
 }
 
-extern "C" u32 func_003155e8(...);  // set_vtbl_367878
+extern "C" u32 std__type_info__base_dtor(...);  // set_vtbl_367878
 extern u8 D_00367818;
 
 
-extern "C" u32 func_003155e8(...);  // set_vtbl_367878
+extern "C" u32 std__type_info__base_dtor(...);  // set_vtbl_367878
 extern u8 D_00367818;
 
 
 extern "C" u32 func_00106420(...);
-extern "C" u32 func_003155e8(...);  // set_vtbl_367878
+extern "C" u32 std__type_info__base_dtor(...);  // set_vtbl_367878
 extern u8 D_00367818;
 
 u32 duplicate_unplaced_003157b8(u32 a0) {
@@ -3672,7 +3672,7 @@ u32 duplicate_unplaced_003157b8(u32 a0) {
     r15 = (u32)&D_00367818;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    r2 = ((u32(*)(u32))func_003155e8)(r4);
+    r2 = ((u32(*)(u32))std__type_info__base_dtor)(r4);
     r4 = r16;
     return ((u32(*)(u32))func_00106420)(r4);
 }
@@ -3688,7 +3688,7 @@ u32 duplicate_unplaced_00315840(u32 a0) {
     r15 = (u32)&D_003677e8;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    r2 = ((u32(*)(u32))func_00315768)(r4);
+    r2 = ((u32(*)(u32))__class_type_info__base_dtor)(r4);
     r4 = r16;
     return ((u32(*)(u32))func_00106420)(r4);
 }
@@ -3704,7 +3704,7 @@ u32 duplicate_unplaced_003158c8(u32 a0) {
     r15 = (u32)&D_003677b8;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    r2 = ((u32(*)(u32))func_00315768)(r4);
+    r2 = ((u32(*)(u32))__class_type_info__base_dtor)(r4);
     r4 = r16;
     return ((u32(*)(u32))func_00106420)(r4);
 }
@@ -3713,16 +3713,16 @@ extern "C" u32 func_00106420(...);
 extern u8 D_00367910;
 
 
-extern "C" u32 func_003167f8(...);  // set_vtbl_367910
+extern "C" u32 std__exception__base_dtor(...);  // set_vtbl_367910
 extern u8 D_003678f8;
 
 
-extern "C" u32 func_003167f8(...);  // set_vtbl_367910
+extern "C" u32 std__exception__base_dtor(...);  // set_vtbl_367910
 extern u8 D_003678f8;
 
 
 extern "C" u32 func_00106420(...);
-extern "C" u32 func_003167f8(...);  // set_vtbl_367910
+extern "C" u32 std__exception__base_dtor(...);  // set_vtbl_367910
 extern u8 D_003678f8;
 
 u32 duplicate_unplaced_00316890(u32 a0) {
@@ -3730,7 +3730,7 @@ u32 duplicate_unplaced_00316890(u32 a0) {
     r15 = (u32)&D_003678f8;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    u32 (*fp_call4_003167f8)(u32) = (u32(*)(u32))func_003167f8;
+    u32 (*fp_call4_003167f8)(u32) = (u32(*)(u32))std__exception__base_dtor;
     r2 = fp_call4_003167f8(r4);
     r4 = r16;
     u32 (*fp_call4_00106420)(u32) = (u32(*)(u32))func_00106420;
@@ -3738,7 +3738,7 @@ u32 duplicate_unplaced_00316890(u32 a0) {
     return r2;
 }
 
-extern "C" u32 func_00316c68(...);
+extern "C" u32 eh_globals_gthread_key_create(...);
 extern u8 D_003168d8;
 extern u8 D_01e4c7a0;
 
@@ -11641,25 +11641,25 @@ void sceSifLoadModuleBuffer(u32 a0, u32 a1, u32 a2);  // 0x0030e508: definition 
 void sceSifLoadModule(u32 a0, u32 a1, u32 a2);  // 0x0030e770: definition moved into src/sdk/eeloadfile.c
 
 extern "C" u32 func_00305a50(...);
-u32 func_00311028(u32 a0);  // 0x00311028: definition moved into src/sdk/libkernl_00310fe0.c
+u32 sceDeci2Close(u32 a0);  // 0x00311028: definition moved into src/sdk/libkernl_00310fe0.c
 
-void func_00311080(u32 a0);  // 0x00311080: definition moved into src/sdk/libkernl_00310fe0.c
+void sceDeci2Poll(u32 a0);  // 0x00311080: definition moved into src/sdk/libkernl_00310fe0.c
 
 void func_003110d8(u32 a0);  // 0x003110d8: definition moved into src/sdk/libkernl_00310fe0.c
 
-void func_003111a0(u32 a0);  // 0x003111a0: definition moved into src/sdk/libkernl_00310fe0.c
+void sceDeci2ExLock(u32 a0);  // 0x003111a0: definition moved into src/sdk/libkernl_00310fe0.c
 
-void func_003111c8(u32 a0);  // 0x003111c8: definition moved into src/sdk/libkernl_00310fe0.c
+void sceDeci2ExUnLock(u32 a0);  // 0x003111c8: definition moved into src/sdk/libkernl_00310fe0.c
 
-void func_003111f0(u32 a0);  // 0x003111f0: definition moved into src/sdk/libkernl_00310fe0.c
+void kputs(u32 a0);  // 0x003111f0: definition moved into src/sdk/libkernl_00310fe0.c
 
 u64 __umoddi3(u32 a0, u32 a1);  // 0x00313498: definition moved into src/libgcc/_umoddi3.c
 
-void func_00313b80(f32 a0);  // 0x00313b80: definition moved into src/libgcc/_sf_to_df.c
+void fptodp(f32 a0);  // 0x00313b80: definition moved into src/libgcc/_sf_to_df.c
 
-void func_003142e0(u64 a0, u64 a1);  // 0x003142e0: definition moved into src/libgcc/_compare_df.c
+void dpcmp(u64 a0, u64 a1);  // 0x003142e0: definition moved into src/libgcc/_compare_df.c
 
-void func_00314698(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00314698: definition moved into src/libgcc/_make_sf.c
+void __make_fp(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00314698: definition moved into src/libgcc/_make_sf.c
 
 void duplicate_unplaced_003191d0(u32* a0, u32 a1, unsigned long long a2) {
     *(unsigned long long*)a0[a1] = a2;

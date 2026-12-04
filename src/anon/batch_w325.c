@@ -3,7 +3,7 @@
 extern s32 D_01da8cd0[8];
 extern s32 D_00352c40, D_01d9e6c4;
 extern char D_01d9e5b0[], D_0036eef0[];
-u64 func_00313b80(f32);  // float_to_double
+u64 fptodp(f32);  // float_to_double
 s32 wsprintf_002fee78(char*, const char*, ...) asm("_Z16wtarget_002fee78jjjj");
 
 char* func_001e6188(void);  // 0x001e6188: definition moved into src/anon/unit_001e0cb8.cpp

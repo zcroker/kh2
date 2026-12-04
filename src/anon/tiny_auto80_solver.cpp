@@ -964,12 +964,12 @@ u32 func_0030f290(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_0030f3a8(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_0030f468(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 SetT2(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_003114f0(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_003155e8(u32, u32, u32, u32, u32, u32, u32, u32);  // set_vtbl_367878
-u32 func_00315768(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_003167f8(u32, u32, u32, u32, u32, u32, u32, u32);  // set_vtbl_367910
-u32 func_00316c68(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_00316d08(u32, u32, u32, u32, u32, u32, u32, u32);  // get_global_365c48
+u32 InitTLB(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 std__type_info__base_dtor(u32, u32, u32, u32, u32, u32, u32, u32);  // set_vtbl_367878
+u32 __class_type_info__base_dtor(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 std__exception__base_dtor(u32, u32, u32, u32, u32, u32, u32, u32);  // set_vtbl_367910
+u32 eh_globals_gthread_key_create(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 __errno(u32, u32, u32, u32, u32, u32, u32, u32);  // get_global_365c48
 u32 func_00319a60(u32, u32, u32, u32, u32, u32, u32, u32);  // clear_fixed_blocks
 u32 func_00319fb0(u32, u32, u32, u32, u32, u32, u32, u32);  // big_obj_dtor
 u32 func_0031a840(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -14503,7 +14503,7 @@ u32 duplicate_unplaced_00305aa0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00305ce0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r3;
-    r2 = ((u32(*)())func_00316d08)();
+    r2 = ((u32(*)())__errno)();
     r3 = (u32)((s32)0u + (5));
     *(volatile u32*)((u32)r2 + (s32)(0)) = r3;
     r2 = (u32)((s32)0u + (-1));
@@ -14521,7 +14521,7 @@ u32 duplicate_unplaced_00305dd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00305e20(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r3;
-    r2 = ((u32(*)())func_00316d08)();
+    r2 = ((u32(*)())__errno)();
     r3 = (u32)((s32)0u + (5));
     *(volatile u32*)((u32)r2 + (s32)(0)) = r3;
     r2 = (u32)((s32)0u + (-1));
@@ -14530,7 +14530,7 @@ u32 duplicate_unplaced_00305e20(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00305e48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r3;
-    r2 = ((u32(*)())func_00316d08)();
+    r2 = ((u32(*)())__errno)();
     r3 = (u32)((s32)0u + (5));
     *(volatile u32*)((u32)r2 + (s32)(0)) = r3;
     r2 = (u32)((s32)0u + (-1));
@@ -14731,7 +14731,7 @@ u32 duplicate_unplaced_0030ec28(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0030f3a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
-    return ((u32(*)())func_003114f0)();
+    return ((u32(*)())InitTLB)();
 }
 
 u32 duplicate_unplaced_0030f420(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -14813,7 +14813,7 @@ u32 duplicate_unplaced_00315628(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&D_00367860;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_003167f8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))std__exception__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
 }
 
@@ -14821,7 +14821,7 @@ u32 duplicate_unplaced_00315650(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&D_00367860;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_003167f8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))std__exception__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
 }
 
@@ -14830,7 +14830,7 @@ u32 duplicate_unplaced_00315678(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r15 = (u32)&D_00367860;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_003167f8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))std__exception__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00106420)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -14840,7 +14840,7 @@ u32 duplicate_unplaced_003156b0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&D_00367848;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_003167f8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))std__exception__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
 }
 
@@ -14848,7 +14848,7 @@ u32 duplicate_unplaced_003156d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&D_00367848;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_003167f8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))std__exception__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
 }
 
@@ -14857,7 +14857,7 @@ u32 duplicate_unplaced_00315700(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r15 = (u32)&D_00367848;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_003167f8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))std__exception__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00106420)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -14867,7 +14867,7 @@ u32 duplicate_unplaced_00315768(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&D_00367818;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_003155e8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))std__type_info__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
 }
 
@@ -14875,7 +14875,7 @@ u32 duplicate_unplaced_00315790(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&D_00367818;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_003155e8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))std__type_info__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
 }
 
@@ -14884,7 +14884,7 @@ u32 duplicate_unplaced_003157b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r15 = (u32)&D_00367818;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_003155e8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))std__type_info__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00106420)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
@@ -14893,7 +14893,7 @@ u32 duplicate_unplaced_00315818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&D_003677e8;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00315768)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))__class_type_info__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
 }
 
@@ -14902,7 +14902,7 @@ u32 duplicate_unplaced_00315840(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r15 = (u32)&D_003677e8;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00315768)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))__class_type_info__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00106420)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
@@ -14911,7 +14911,7 @@ u32 duplicate_unplaced_003158a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&D_003677b8;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00315768)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))__class_type_info__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
 }
 
@@ -14920,18 +14920,18 @@ u32 duplicate_unplaced_003158c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r15 = (u32)&D_003677b8;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00315768)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))__class_type_info__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00106420)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
-u32 func_00316818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00316818: definition moved into src/libsupc++/eh_exception.cpp
+u32 std__exception__deleting_dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00316818: definition moved into src/libsupc++/eh_exception.cpp
 
 u32 duplicate_unplaced_00316840(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&D_003678f8;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_003167f8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))std__exception__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
 }
 
@@ -14939,7 +14939,7 @@ u32 duplicate_unplaced_00316868(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&D_003678f8;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_003167f8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))std__exception__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
 }
 
@@ -14948,13 +14948,13 @@ u32 duplicate_unplaced_00316890(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r15 = (u32)&D_003678f8;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_003167f8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))std__exception__base_dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00106420)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
 }
 
-u32 func_00316998(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00316998: definition moved into src/libsupc++/eh_globals.cpp
+u32 get_globals_init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00316998: definition moved into src/libsupc++/eh_globals.cpp
 
 void duplicate_unplaced_003191d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;

@@ -18,8 +18,8 @@ struct W1758CxaExc {
 };
 
 extern "C" {
-void func_00315418(w1758_th_t) __attribute__((noreturn)); /* __cxxabiv1::__terminate */
+void __cxxabiv1____terminate(w1758_th_t) __attribute__((noreturn)); /* __cxxabiv1::__terminate */
 void __cxa_free_exception(void*);                                /* __cxa_free_exception */
 
-void func_003154a8(int code, u8* exc);  // 0x003154a8: definition moved into src/libsupc++/eh_throw.cpp
+void __gxx_exception_cleanup(int code, u8* exc);  // 0x003154a8: definition moved into src/libsupc++/eh_throw.cpp
 }

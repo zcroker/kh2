@@ -1020,9 +1020,9 @@ s32 func_00276638(s32) asm("func_00276638");
 u8* func_0029da68(s16) asm("func_0029da68");
 void func_0023e788(f32*, u32, s32) asm("func_0023e788");
 s32 func_0029ec40(u16) asm("func_0029ec40");
-double func_00313b80(f32) asm("func_00313b80");
+double fptodp(f32) asm("fptodp");
 // float_to_double
-s32 func_003142e0(double, double) asm("func_003142e0");
+s32 dpcmp(double, double) asm("dpcmp");
 // double_compare
 void func_0023e8d8(u32, s32, f32) asm("func_0023e8d8");
 extern s16* D_0035f5ac asm("D_0035f5ac");
@@ -1041,9 +1041,9 @@ void func_0029e808(s32 dir) {
         a -= 2.0f;
         if (func_0029ec40(*(u16*)(e + 12)) && a < -16.0f) a = -16.0f;
     }
-    double d = func_00313b80(a);  // float_to_double
-    if (func_003142e0(360.0, d) <= 0) a -= 360.0f;
-    else if (func_003142e0(d, -360.0) <= 0) a += 360.0f;
+    double d = fptodp(a);  // float_to_double
+    if (dpcmp(360.0, d) <= 0) a -= 360.0f;
+    else if (dpcmp(d, -360.0) <= 0) a += 360.0f;
     func_0023e8d8(D_0035f5bc, 0, a);
 }
 }  // namespace n0029e808

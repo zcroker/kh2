@@ -10,7 +10,7 @@ extern int InitTimer(int);
 extern int StartTimerSystemTime(void);
 extern void func_003063f8(void);
 extern void func_0030f190(void);
-extern void func_00311368(void);
+extern void InitTLBFunctions(void);
 extern void func_00310d80(void);
 void func_0030f068(void)
 {
@@ -21,6 +21,6 @@ void func_0030f068(void)
     StartTimerSystemTime();
     func_003063f8();
     func_0030f190();
-    func_00311368();
+    InitTLBFunctions();
     func_00310d80();
 }

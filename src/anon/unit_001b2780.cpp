@@ -1915,9 +1915,9 @@ u32 func_00198738(u32, s8*) asm("func_00198738");
 void func_00185278(u32, u8, f32) asm("func_00185278");
 void func_0016af58__52620(VB13*, u32) asm("YS__OBJ__get_dir");
 void func_0016b010__52620(u32, VB13*) asm("YS__OBJ__set_wish_dir");
-double func_00313b80(f32) asm("func_00313b80");
+double fptodp(f32) asm("fptodp");
 // float_to_double
-s32 func_003142e0(double, double) asm("func_003142e0");
+s32 dpcmp(double, double) asm("dpcmp");
 // double_compare
 VB13* func_0016c028__52620(u32) asm("YS__OBJ__get_pos");
 void func_00185e78(Shk13*) asm("func_00185e78");
@@ -1943,7 +1943,7 @@ void func_001b50e0(u8* p, s8* id, u8 flag, f32 shake)
     VB13 t;
     func_0016af58__52620(&t, *(u32*)(p + 12));
     func_0016b010__52620(*(u32*)(p + 12), &t);
-    if (func_003142e0(0.0, func_00313b80(shake)) < 0) {  // double_compare
+    if (dpcmp(0.0, fptodp(shake)) < 0) {  // double_compare
         Shk13 s;
         VB13* q = func_0016c028__52620(*(u32*)(p + 12));
         s.a = 0;

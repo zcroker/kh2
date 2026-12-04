@@ -115,7 +115,7 @@ union FU { f32 f; struct { u32 frac : 23; u32 exp : 8; u32 sign : 1; } b; };
 static inline int fpn_isnan(Fpn* x) { return x->cls < 2; }
 static inline int fpn_isinf(Fpn* x) { return x->cls == 4; }
 static inline int fpn_iszero(Fpn* x) { return x->cls == 2; }
-f32 func_00314930(Fpn* s);  // 0x00314930: definition moved into src/libgcc/_pack_sf.c
+f32 __pack_f(Fpn* s);  // 0x00314930: definition moved into src/libgcc/_pack_sf.c
 
 // ---- 0018bd50
 // Builds a descriptor for (a, b) and for the global object, then compares them.

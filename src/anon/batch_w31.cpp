@@ -204,7 +204,7 @@ typedef void (*VFn2)(void*, void*);
 void func_002ece48(void** p, u8* q);  // 0x002ece48: definition moved into src/anon/unit_002ecdb0.cpp
 
 // Unpack a single-precision float into class/sign/exponent/fraction.
-void func_00314640(u32* in, s32* out);  // 0x00314640: definition moved into src/libgcc/_unpack_sf.c
+void __unpack_f(u32* in, s32* out);  // 0x00314640: definition moved into src/libgcc/_unpack_sf.c
 
 void func_0031c0b8(void** p);  // 0x0031c0b8: definition moved into src/anon/unit_0031b9e0.cpp
 

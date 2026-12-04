@@ -12,7 +12,7 @@ extern int loadfile_bind(void);
 extern int loadfile_check_version(void);
 extern char* strncpy(char *d, const char *s, int n);
 extern int sceSifCallRpc(void *cd, unsigned int fno, unsigned int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp);
-extern unsigned long func_00312db8(unsigned long a, unsigned long b);
+extern unsigned long __udivdi3(unsigned long a, unsigned long b);
 extern int D_00363de0;
 extern int D_00363de4;
 extern int D_00363db4;

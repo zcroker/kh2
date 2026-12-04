@@ -76,9 +76,9 @@ u32 func_0030b9e0(u32, u32, u32, u32);
 u32 func_0030d998(u32, u32, u32, u32);
 u32 func_0030df38(u32, u32, u32, u32);
 u32 func_0030e7b0(u32, u32, u32, u32);
-u32 func_003155e8(u32, u32, u32, u32);  // set_vtbl_367878
-u32 func_00315768(u32, u32, u32, u32);
-u32 func_003167f8(u32, u32, u32, u32);  // set_vtbl_367910
+u32 std__type_info__base_dtor(u32, u32, u32, u32);  // set_vtbl_367878
+u32 __class_type_info__base_dtor(u32, u32, u32, u32);
+u32 std__exception__base_dtor(u32, u32, u32, u32);  // set_vtbl_367910
 u32 func_0031baa8(u32, u32, u32, u32);  // set_vtbl_3486a8_b
 u32 func_0031cd50(u32, u32, u32, u32);
 u32 func_0031fec0(u32, u32, u32, u32);
@@ -640,25 +640,25 @@ u32 sceSifLoadStartModuleBuffer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030e528:
 
 u32 sceSifLoadElfPart(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0030e8b8: definition moved into src/sdk/eeloadfile.c
 
-u32 func_00315628(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00315628: definition moved into src/libsupc++/tinfo.cpp
+u32 std__bad_cast__base_dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00315628: definition moved into src/libsupc++/tinfo.cpp
 
-u32 func_00315650(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00315650: definition moved into src/libsupc++/tinfo.cpp
+u32 std__bad_cast__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00315650: definition moved into src/libsupc++/tinfo.cpp
 
-u32 func_003156b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003156b0: definition moved into src/libsupc++/tinfo.cpp
+u32 std__bad_typeid__base_dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003156b0: definition moved into src/libsupc++/tinfo.cpp
 
-u32 func_003156d8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003156d8: definition moved into src/libsupc++/tinfo.cpp
+u32 std__bad_typeid__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003156d8: definition moved into src/libsupc++/tinfo.cpp
 
-u32 func_00315768(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00315768: definition moved into src/libsupc++/tinfo.cpp
+u32 __class_type_info__base_dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00315768: definition moved into src/libsupc++/tinfo.cpp
 
-u32 func_00315790(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00315790: definition moved into src/libsupc++/tinfo.cpp
+u32 __class_type_info__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00315790: definition moved into src/libsupc++/tinfo.cpp
 
-u32 func_00315818(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00315818: definition moved into src/libsupc++/tinfo.cpp
+u32 __si_class_type_info__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00315818: definition moved into src/libsupc++/tinfo.cpp
 
-u32 func_003158a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003158a0: definition moved into src/libsupc++/tinfo.cpp
+u32 __vmi_class_type_info__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003158a0: definition moved into src/libsupc++/tinfo.cpp
 
-u32 func_00316840(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00316840: definition moved into src/libsupc++/eh_exception.cpp
+u32 std__bad_exception__base_dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00316840: definition moved into src/libsupc++/eh_exception.cpp
 
-u32 func_00316868(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00316868: definition moved into src/libsupc++/eh_exception.cpp
+u32 std__bad_exception__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00316868: definition moved into src/libsupc++/eh_exception.cpp
 
 u32 func_003197d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003197d0: definition moved into src/anon/unit_003197d0.cpp
 

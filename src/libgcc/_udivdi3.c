@@ -3,19 +3,19 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
-/* libgcc2.c _udivdi3.o (gcc 3.2-ee-040921), 0x312db8-0x313498: __udivdi3 (func_00312db8) and its static __udivmoddi4 copy
- * (func_00312dd0). Linked unit (linked_units.tsv), built with -fnon-call-exceptions (gcc's
+/* libgcc2.c _udivdi3.o (gcc 3.2-ee-040921), 0x312db8-0x313498: __udivdi3 (__udivdi3) and its static __udivmoddi4 copy
+ * (udivmoddi4_for_udivdi3). Linked unit (linked_units.tsv), built with -fnon-call-exceptions (gcc's
  * LIB2_DIVMOD_EXCEPTION_FLAGS). The old global names from functions.tsv are kept. */
 #include "udivmoddi4.h"
 
-UDWtype func_00312dd0(UDWtype n, UDWtype d, UDWtype *rp);
+UDWtype udivmoddi4_for_udivdi3(UDWtype n, UDWtype d, UDWtype *rp);
 
-UDWtype func_00312db8(UDWtype n, UDWtype d)
+UDWtype __udivdi3(UDWtype n, UDWtype d)
 {
-    return func_00312dd0(n, d, (UDWtype *) 0);
+    return udivmoddi4_for_udivdi3(n, d, (UDWtype *) 0);
 }
 
-UDWtype func_00312dd0(UDWtype n, UDWtype d, UDWtype *rp)
+UDWtype udivmoddi4_for_udivdi3(UDWtype n, UDWtype d, UDWtype *rp)
 {
     UDIVMODDI4_BODY
 }

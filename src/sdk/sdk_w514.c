@@ -9,7 +9,7 @@ void sceDmaRecv(Q *q);  // 0x002f3a70: definition moved into src/sdk/libdma.c
 
 extern int D_01e3b508;
 extern int func_00305a50(int, void *);
-int func_00310fe0(unsigned int a, int b, int c);  // 0x00310fe0: definition moved into src/sdk/libkernl_00310fe0.c
+int sceDeci2Open(unsigned int a, int b, int c);  // 0x00310fe0: definition moved into src/sdk/libkernl_00310fe0.c
 
 extern int kprintf_vformat(void *, void *, int, const char *, va_list);
 extern int func_00307ee8();

@@ -3,7 +3,7 @@
 # Replace with C/C++ after 100%.
 #   Ti__Cord__draw: rope/cloth grid draw (21x41 nodes, 16-byte nodes, 656-byte rows): VU0 quad normals,
 #     normalize/dot/project/winding, GIF A+D tag and RGBAQ/ST/XYZ packets, soft-double maths via
-#     func_00313b80/003144b0/00313f40/00313e80, func_002fd178 x3.
+#     fptodp/003144b0/00313f40/00313e80, func_002fd178 x3.
 #     Closest C: ~/re/kh2/tmp.w3957/best_002e5518.cpp (_gnsa_nogcse, = best/002e5518_w3946_gnsa_nogcse.cpp,
 #     ~346 lines off by difflib): frame 240 vs 272 (original spills more), s-register map differs (a0 in s8).
 #     Literal pool D_00376020..D_00376038 (data_00372140.c) referenced through %hi/%lo;
@@ -437,18 +437,18 @@ Ti__Cord__draw:
 	nop
 	nop
 	div.s	$f0,$f0,$f1
-	jal	func_00313b80
+	jal	fptodp
 	sub.s	$f12,$f12,$f0
 	lui	$15,%hi(D_00376020)
 	move	$4,$2
 	addiu	$15,$15,%lo(D_00376020)
 	ld	$5,0($15)
 .L002e5b88:
-	jal	func_00313f40
+	jal	dpmul
 	sll	$19,$19,0x1
 	li	$5,16293
 	move	$4,$2
-	jal	func_00313e80
+	jal	dpadd
 	dsll32	$5,$5,0x10
 	jal	__truncdfsf2
 	move	$4,$2
@@ -684,7 +684,7 @@ Ti__Cord__draw:
 	nop
 	nop
 	div.s	$f12,$f12,$f0
-	jal	func_00313b80
+	jal	fptodp
 	nop
 	lui	$15,%hi(D_00376020)
 	move	$4,$2

@@ -14,7 +14,6 @@ asm("__mb_cur_max = D_003660b4");
 asm("isinf = func_00304d68");
 asm("isnan = func_00304db0");
 /* The soft-float double routines live in the game itself (libgcc's fp-bit copies). */
-asm("dpcmp = func_003142e0");
 asm("dpsub = __subdf3");
 
 #define BUFSIZ 1024

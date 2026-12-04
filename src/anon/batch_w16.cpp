@@ -73,8 +73,8 @@ u8* func_002766d0(s32);
 void func_0028dac8(void*, u32);
 u8 func_002e7328(void*);  // to_2e7458
 u8 func_002d2a08(void*);
-u8 func_003167f8(void*);  // set_vtbl_367910
-void func_003155e8(void*);  // set_vtbl_367878
+u8 std__exception__base_dtor(void*);  // set_vtbl_367910
+void std__type_info__base_dtor(void*);  // set_vtbl_367878
 void func_0031ffc0(void*);
 void YS__OBJ__prepare_jump(u32, void*);
 void func_0016bd60(u32, u32);
@@ -197,9 +197,9 @@ u8 func_002c22b8(u32 a);  // 0x002c22b8: definition moved into src/anon/unit_002
 
 u8 func_002d47e8(u8* p);  // 0x002d47e8: definition moved into src/anon/unit_002d4548.cpp
 
-u8 func_00315700(void* p);  // 0x00315700: definition moved into src/libsupc++/tinfo.cpp
+u8 std__bad_typeid__deleting_dtor(void* p);  // 0x00315700: definition moved into src/libsupc++/tinfo.cpp
 
-void func_003157b8(void* p);  // 0x003157b8: definition moved into src/libsupc++/tinfo.cpp
+void __class_type_info__deleting_dtor(void* p);  // 0x003157b8: definition moved into src/libsupc++/tinfo.cpp
 
 void func_00320c80(void* p);  // 0x00320c80: definition moved into src/anon/unit_00320528.cpp
 

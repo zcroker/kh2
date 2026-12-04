@@ -1,9 +1,5 @@
 #include "../common/types.h"
 /* Soft-double libcalls bind to the game's own copies. */
-asm("fptodp = func_00313b80");
-asm("dpmul = func_00313f40");
-asm("dpadd = func_00313e80");
-asm("dptoul = func_00314508");
 extern "C" {
 struct M21f620 { f32 m[4][4]; };
 struct C21f620 { u8 r, g, b, a; };

@@ -2,7 +2,7 @@
 # Runtime Library that the game links. It is kept as assembly; it is not covered by this project's MIT License.
 # crt0 (_start): every address is a symbol. _gp, _fbss, _end, _args, _stack(_size/_end) and
 # _heap(_size/_end) come from kh2.ld (_gp/_fbss/_args/_end follow .dtors and .kh2bss when code or data
-# grows); func_001002a8 is the root thread, func_00319788/func_003197ac are _init/_fini.
+# grows); func_001002a8 is the root thread, _init/func_003197ac are _init/_fini.
 	.set noreorder
 	.set noat
 	.set nomacro
@@ -123,8 +123,8 @@ func_0010001c:
 	nop
 	jal	FlushCache
 	move	$4,$0
-	lui	$16,%hi(func_00319788)
-	addiu	$16,$16,%lo(func_00319788)
+	lui	$16,%hi(_init)
+	addiu	$16,$16,%lo(_init)
 	beqz	$16,.L001001f0
 	nop
 	jalr	$16

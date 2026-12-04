@@ -198,8 +198,8 @@ extern f32 D_00349e10;
 extern u8 D_0035f298;
 struct Snd281 { s16 id; };
 extern Snd281 D_0035f280;
-double func_00313b80(f32);  // float_to_double
-s32 func_003142e0(double, double);  // double_compare
+double fptodp(f32);  // float_to_double
+s32 dpcmp(double, double);  // double_compare
 s32 func_001688b8(void);
 s32 func_00292a90(s16);
 void func_00292b40(Snd281*, s32);

@@ -3,9 +3,6 @@
 #include <stdarg.h>
 // gcc 3.2 soft-float double helpers in this toolchain: bind them to the retail libgcc copies.
 
-asm("dpdiv = func_00314190");
-asm("fptodp = func_00313b80");
-asm("dptoli = func_003143e0");
 // 001f7010 (gap, written for the unit)
 namespace n001f7010 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));

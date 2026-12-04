@@ -176,9 +176,9 @@ extern Q16 D_01e2c0c0;
 s32 strcmp(const char*, const char*);  // strcmp
 extern char D_00377cf8[];
 extern char D_00377cc0[];
-void func_003147a0(void*, FpW55*);
-FpW55* func_00313c58(FpW55*, FpW55*, FpW55*);
-double func_003146c8(FpW55*);
+void __unpack_d(void*, FpW55*);
+FpW55* _fpadd_parts(FpW55*, FpW55*, FpW55*);
+double __pack_d(FpW55*);
 extern u8 D_0034a800[];
 extern u8 D_00348608[];
 extern u8 D_00347e60[];
@@ -337,7 +337,7 @@ const char* wtarget_00303728(u32 a, u32 b, u32 c, u32);  // 0x00303728: definiti
 extern "C" {
 
 // Soft-float binary op: unpack both doubles, combine, pack.
-double func_00313e80(double a, double b);  // 0x00313e80: definition moved into src/libgcc/_addsub_df.c
+double dpadd(double a, double b);  // 0x00313e80: definition moved into src/libgcc/_addsub_df.c
 
 void func_0031b5c8(u8* p);  // 0x0031b5c8: definition moved into src/anon/unit_003197d0.cpp
 

@@ -15,7 +15,7 @@ s32 func_0023aa98(s32);
 void func_00138c68(s32, s32, s32);
 s32 DIntr(void);
 void EIntr(void);
-void func_00316998(void);
+void get_globals_init(void);
 void* func_001e2760(s32, s32);
 }
 
@@ -38,6 +38,6 @@ void func_001e0fe8(u8* p);  // 0x001e0fe8: definition moved into src/anon/unit_0
 
 void Tz__Select__SetExOffset(s32 p, s32 i, s32 a, s32 b);  // 0x00288e08: definition moved into src/anon/unit_00288b00.cpp
 
-void func_003169d0(void);  // 0x003169d0: definition moved into src/libsupc++/eh_globals.cpp
+void get_globals_init_once(void);  // 0x003169d0: definition moved into src/libsupc++/eh_globals.cpp
 
 }

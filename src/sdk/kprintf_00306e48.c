@@ -8,7 +8,7 @@
  * second half of the 64-to-32-bit truncation in kprintf_double_to_int), while the rest of kprintf.o needs the 2.9
  * toolchain's own assembler (it keeps the nop after c.eq.s). */
 
-extern void func_003111f0(char *);
+extern void kputs(char *);
 
 /* SIO putc: wait while the TX FIFO is full, then write the byte. */
 int sio_putc(int c)
@@ -27,14 +27,14 @@ void kprintf_deci2_putc(int c)
     if (n >= 126) {
         D_003660d4 = 0;
         D_01e35680[127] = 0;
-        func_003111f0(D_01e35680);
+        kputs(D_01e35680);
         n = D_003660d4;
     }
     if (c == '\n') {
         D_01e35680[n] = c;
         D_003660d4 = 0;
         D_01e35680[n + 1] = 0;
-        func_003111f0(D_01e35680);
+        kputs(D_01e35680);
     } else {
         D_003660d4 = n + 1;
         D_01e35680[n] = c;

@@ -12,10 +12,10 @@ void* malloc(u32);
 void func_002fde18(void*, s32, u32);
 s32 DIntr();
 void EIntr();
-void func_00315440();
+void std__terminate();
 /* libsupc++ eh_alloc.cc __cxa_allocate_exception (gcc 3.2-ee-040921): GCC library code.
  * 0x50 = sizeof(__cxa_exception); 64 emergency buffers of 1024 bytes with a 64-bit used mask.
  * The gthread mutex lock/unlock is replaced by the game's interrupt-state calls
- * (DIntr result kept in D_01e3c770, EIntr restores it). func_00315440 = std::terminate. */
+ * (DIntr result kept in D_01e3c770, EIntr restores it). std__terminate = std::terminate. */
 void* __cxa_allocate_exception(u32 thrown_size);  // 0x00316560: definition moved into src/libsupc++/eh_alloc.cpp
 }

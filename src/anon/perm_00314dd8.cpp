@@ -18,14 +18,14 @@ union BD_VALUE
   void *p;
   u32 u;
 };
-u32 func_003149e8(u8);
+u32 gxx_size_of_encoded_value(u8);
 s64 __muldi3(s32, u64);
-volatile char func_00314b90(u8, s32, s32, void *);
+volatile char gxx_read_encoded_value_with_base(u8, s32, s32, void *);
 inline s64 inline_fn(s32 arg0, u8 *arg1)
 {
-  return __muldi3(arg0, func_003149e8(arg1[0x14]));
+  return __muldi3(arg0, gxx_size_of_encoded_value(arg1[0x14]));
 }
 
-s32 func_00314dd8(u8 *a0, s32 a1);  // 0x00314dd8: definition moved into src/libsupc++/eh_personality.cpp
+s32 get_ttype_entry(u8 *a0, s32 a1);  // 0x00314dd8: definition moved into src/libsupc++/eh_personality.cpp
 
 }

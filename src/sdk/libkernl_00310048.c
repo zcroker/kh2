@@ -11,7 +11,7 @@ extern void func_0030fba0_c(void *) asm("timer_alarm_insert");
 extern void timer_set_next_compare(long);
 extern int iAllocTimerCounter(void);
 extern void func_002fde18(void *, int, int);
-extern unsigned long func_00312db8(unsigned long a, unsigned long b);
+extern unsigned long __udivdi3(unsigned long a, unsigned long b);
 
 /* ---- 0x310048 */
 int AllocTimerCounter(void)
@@ -253,18 +253,18 @@ int SetTimerHandler(int a, int b, int c, int d)
 /* ---- 0x3107e8 */
 void TimerBusClock2USec(unsigned long clock, int *sec, int *usec)
 {
-    int s = func_00312db8(clock, 147456000);
+    int s = __udivdi3(clock, 147456000);
     if (sec)
         *sec = s;
     if (usec)
-        *usec = func_00312db8((clock - (unsigned long)(unsigned int)s * 147456000) * 1000000, 147456000);
+        *usec = __udivdi3((clock - (unsigned long)(unsigned int)s * 147456000) * 1000000, 147456000);
 }
 
 /* ---- 0x310890 */
 unsigned long TimerUSec2BusClock(unsigned int s, unsigned int u)
 {
     unsigned long x = (unsigned long)s * 147456000;
-    return x + func_00312db8((unsigned long)u * 147456000, 1000000);
+    return x + __udivdi3((unsigned long)u * 147456000, 1000000);
 }
 
 /* ---- 0x310900 */

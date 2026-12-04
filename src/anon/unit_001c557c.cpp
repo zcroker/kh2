@@ -57,8 +57,6 @@ struct M {
                      : : "r"(this) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
     }
 } __attribute__((aligned(16)));
-asm("fptodp = func_00313b80");
-asm("dpcmp = func_003142e0");
 struct Pad16 { u8 pad[16]; };
 struct Cam : Pad16, M {};
 struct Ent { V pos; s32 a; s32 cnt; f32 dist; u32 flags; };

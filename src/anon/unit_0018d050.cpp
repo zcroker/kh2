@@ -830,7 +830,7 @@ W2049Q* func_001dc5f8(s32) asm("func_001dc5f8");
 W2049Q* func_001dc648(s32) asm("func_001dc648");
 void YS__MATH__VectorToAngle(W2049Q*, W2049Hit*) asm("YS__MATH__VectorToAngle");
 void YS__HITMARK__Add(s32) asm("YS__HITMARK__Add");
-u64 func_00312db8(u64, u64) asm("func_00312db8");
+u64 __udivdi3(u64, u64) asm("__udivdi3");
 void YS__ATTACK_WORK__hitmark(W2049Ctx** ctx, u8* obj, W2049Hit* hit, void* src, u64 mask) asm("YS__ATTACK_WORK__hitmark");
 void YS__ATTACK_WORK__hitmark(W2049Ctx** ctx, u8* obj, W2049Hit* hit, void* src, u64 mask)
 {
@@ -852,7 +852,7 @@ void YS__ATTACK_WORK__hitmark(W2049Ctx** ctx, u8* obj, W2049Hit* hit, void* src,
                     u64 bit = 0x100000000ULL;
                     s32 sh = n - 1;
                     D_003638d0 = seed;
-                    sh += (s32)func_00312db8((u32)seed, func_00312db8((u64)(k - 1) + bit, (u64)k));
+                    sh += (s32)__udivdi3((u32)seed, __udivdi3((u64)(k - 1) + bit, (u64)k));
                     bit <<= sh;
                     mask |= bit;
                 } else {

@@ -15,10 +15,6 @@
 #include <stdarg.h>
 
 // gcc's soft double libcalls are the game's copies (libgcc would bring its own).
-asm("fptodp = func_00313b80");
-asm("dpadd = func_00313e80");
-asm("dpmul = func_00313f40");
-asm("dptoul = func_00314508");
 
 // 0021e988 (was src/anon/tiny_more2.cpp)
 namespace n0021e988 {

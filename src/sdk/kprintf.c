@@ -17,10 +17,10 @@ extern void kprintf_sio_putc(int c);
 extern int kprintf_double_to_int(int);
 
 /* %e-style double output (soft-float helpers called directly) */
-extern int func_003142e0(double, double);
+extern int dpcmp(double, double);
 extern double __subdf3(double, double);
-extern double func_00313f40(double, double);
-extern double func_00314190(double, double);
+extern double dpmul(double, double);
+extern double dpdiv(double, double);
 extern int __fixunsdfdi(double);
 int kprintf_sub_format(void *a, void *b, int *n, const char *fmt, ...);
 int kprintf_put_double(int (*out)(void *, int *, int), void *arg, int *n, double d)
@@ -30,24 +30,24 @@ int kprintf_put_double(int (*out)(void *, int *, int), void *arg, int *n, double
     int x;
     if (*n == 0)
         return 0;
-    if (func_003142e0(d, 0.0) < 0) {
+    if (dpcmp(d, 0.0) < 0) {
         d = __subdf3(0.0, d);
         len = 1;
         out(arg, n, '-');
         (*n)--;
     }
-    if (func_003142e0(d, 0.1) < 0) {
-        while (func_003142e0(d, 0.1) < 0) {
-            d = func_00313f40(d, 10.0);
+    if (dpcmp(d, 0.1) < 0) {
+        while (dpcmp(d, 0.1) < 0) {
+            d = dpmul(d, 10.0);
             e--;
         }
-    } else if (func_003142e0(d, 1.0) >= 0) {
-        while (func_003142e0(d, 1.0) >= 0) {
-            d = func_00314190(d, 10.0);
+    } else if (dpcmp(d, 1.0) >= 0) {
+        while (dpcmp(d, 1.0) >= 0) {
+            d = dpdiv(d, 10.0);
             e++;
         }
     }
-    x = kprintf_double_to_int(__fixunsdfdi(func_00313f40(d, 1000000.0)));
+    x = kprintf_double_to_int(__fixunsdfdi(dpmul(d, 1000000.0)));
     len += kprintf_sub_format(out, arg, n, "0.%d", x);
     if (e >= 0)
         len += kprintf_sub_format(out, arg, n, "e+%d", e);
@@ -57,11 +57,11 @@ int kprintf_put_double(int (*out)(void *, int *, int), void *arg, int *n, double
 }
 
 extern long __moddi3(long, long);
-extern long func_00311dd0(long, long);
+extern long libgcc_divdi3(long, long);
 extern unsigned long __umoddi3(unsigned long, unsigned long);
-extern unsigned long func_00312db8(unsigned long, unsigned long);
+extern unsigned long __udivdi3(unsigned long, unsigned long);
 extern float __truncdfsf2(double);
-extern double func_00313b80(float);
+extern double fptodp(float);
 int kprintf_vformat(OutFn fn, void *arg, int size, const char *fmt, va_list ap)
 {
     char buf[32];
@@ -223,7 +223,7 @@ int kprintf_vformat(OutFn fn, void *arg, int size, const char *fmt, va_list ap)
                     uv = -uv;
                 while (uv != 0) {
                     *p-- = __moddi3(uv, 10) + '0';
-                    uv = func_00311dd0(uv, 10);
+                    uv = libgcc_divdi3(uv, 10);
                 }
             }
             s = p + 1;
@@ -243,7 +243,7 @@ int kprintf_vformat(OutFn fn, void *arg, int size, const char *fmt, va_list ap)
             } else {
                 do {
                     *p-- = __umoddi3(uv, 10) + '0';
-                    uv = func_00312db8(uv, 10);
+                    uv = __udivdi3(uv, 10);
                 } while (uv != 0);
             }
             s = p + 1;
@@ -259,7 +259,7 @@ int kprintf_vformat(OutFn fn, void *arg, int size, const char *fmt, va_list ap)
                 count += fn(arg, &size, '0');
                 goto next;
             }
-            count += kprintf_put_double(fn, arg, &size, func_00313b80(f));
+            count += kprintf_put_double(fn, arg, &size, fptodp(f));
             goto next;
         case 's':
             q = *(char **)((ap += 8) - 8);

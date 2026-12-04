@@ -155,8 +155,8 @@ struct W1831Body {
     f32 f114;
 };
 // Soft-float double helpers (game copies). Declared const so gcc treats them like its own libcalls.
-u64 func_00313b80(f32)  asm("func_00313b80")__attribute__((const));
-s32 func_003142e0(u64, u64)  asm("func_003142e0")__attribute__((const));
+u64 fptodp(f32)  asm("fptodp")__attribute__((const));
+s32 dpcmp(u64, u64)  asm("dpcmp")__attribute__((const));
 extern f32 D_00349e10 asm("D_00349e10");
 void YS__OBJ__set_wish_dir(W1831Body*, W1831QC) asm("YS__OBJ__set_wish_dir");
 W1831QC YS__OBJ__get_dir(W1831Body*) asm("YS__OBJ__get_dir");
@@ -164,7 +164,7 @@ W1831QC YS__OBJ__get_dir(W1831Body*) asm("YS__OBJ__get_dir");
 W1831QC Ts__ACTION_LIMIT_PETERPAN__calc_movement(void* self, W1831Body* o) asm("Ts__ACTION_LIMIT_PETERPAN__calc_movement");
 W1831QC Ts__ACTION_LIMIT_PETERPAN__calc_movement(void* self, W1831Body* o) {
     W1831QC a;
-    if (func_003142e0(0, func_00313b80(o->v10.w)) < 0 && o->v10.x != 0.0f && o->v10.z != 0.0f) {
+    if (dpcmp(0, fptodp(o->v10.w)) < 0 && o->v10.x != 0.0f && o->v10.z != 0.0f) {
         YS__OBJ__set_wish_dir(o, o->v10);
     }
     a = YS__OBJ__get_dir(o);
@@ -221,9 +221,9 @@ static inline f32 dot3(QV* v) {
 struct O { u8 pad[16]; QV v16; QV v32; };
 struct GP { f32 f0, f4, f8, f12, f16, f20, f24, f28, g32; };
 extern GP D_00363630 asm("D_00363630");
-u64 func_00313b80(f32) asm("func_00313b80");
+u64 fptodp(f32) asm("fptodp");
 // float_to_double
-s32 func_003142e0(u64, u64) asm("func_003142e0");
+s32 dpcmp(u64, u64) asm("dpcmp");
 // double_compare
 void func_00183768(O*, QV*, f32) asm("func_00183768");
 // copy_quad_at16_and_len
@@ -237,7 +237,7 @@ QV func_002ed068(void* unused, O* o) {
     r = o->v32;
     f32 len = normalize(&r);
     r.w = len;
-    if (func_003142e0(0, func_00313b80(o->v16.w)) < 0 && o->v16.w <= len) {  // double_compare
+    if (dpcmp(0, fptodp(o->v16.w)) < 0 && o->v16.w <= len) {  // double_compare
         func_00183768(o, &o->v16, len);  // copy_quad_at16_and_len
     }
     f32 t = (D_00363630.f24 < o->v16.w) ? D_00363630.f16 : D_00363630.f20;
@@ -579,9 +579,9 @@ namespace n002ed738 {
 // 002ed738
 s32 func_00190140(void*) asm("func_00190140");
 f32 YS__TARGET__get_dist(void*, void*) asm("YS__TARGET__get_dist");
-double func_00313b80(f32) asm("func_00313b80");
+double fptodp(f32) asm("fptodp");
 // float_to_double
-s32 func_003142e0(double, double) asm("func_003142e0");
+s32 dpcmp(double, double) asm("dpcmp");
 // double_compare
 void func_002ed630(void*) asm("func_002ed630");
 void func_002ed720(void*) asm("func_002ed720");
@@ -598,14 +598,14 @@ u32 Ts__TRINITY_SHOT_EFFECT__main(Fx* self, u32, u32, u32)
         if (func_00190140(self->trk)) {
             u32 tmp[4] __attribute__((aligned(16)));
             asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(tmp), "r"(self->pos) : "$8", "memory");
-            if (func_003142e0(func_00313b80(YS__TARGET__get_dist(self->trk, tmp)), 30.0) < 0) self->fl.on = 0;
+            if (dpcmp(fptodp(YS__TARGET__get_dist(self->trk, tmp)), 30.0) < 0) self->fl.on = 0;
         } else {
             self->fl.on = 0;
         }
     }
     func_002ed630(self);
     func_002ed720(self);
-    if (func_003142e0(func_00313b80(self->t), 0.0) <= 0) {  // double_compare
+    if (dpcmp(fptodp(self->t), 0.0) <= 0) {  // double_compare
         self->t = 8.0f;
         self->cb = (u32)func_002ed8c0;
         return func_002ed830(self);
@@ -690,7 +690,7 @@ u8 YS__OBJENTRY__GetCacheBuffStatus(u32, u32) asm("YS__OBJENTRY__GetCacheBuffSta
 u8* func_0016e920(u32) asm("func_0016e920");
 s32 func_00182690(f32) asm("func_00182690");
 u32 func_0016a020(u32) asm("func_0016a020");
-u64 func_00312db8(u64, u64) asm("func_00312db8");
+u64 __udivdi3(u64, u64) asm("__udivdi3");
 /*TARGET 002ed8e0*/
 // Pick a random member among the eligible party slots.
 u32 Ts__SUMMON_ENEMY__Get(u32 a, u32, u32, u32) asm("_Z21Ts__SUMMON_ENEMY__Getjjjj");
@@ -710,7 +710,7 @@ u32 Ts__SUMMON_ENEMY__Get(u32 a, u32, u32, u32) {
     if (n > 0) {
         D_003638d0 *= 0x10dcd;
         u32 r = D_003638d0;
-        return cand[(s32)func_00312db8(r, func_00312db8((u64)(u32)(n - 1) + 0x100000000ULL, (u32)n))];
+        return cand[(s32)__udivdi3(r, __udivdi3((u64)(u32)(n - 1) + 0x100000000ULL, (u32)n))];
     }
     return func_0016a020(a);
 }
@@ -929,9 +929,9 @@ struct W1831Seg {
 };
 struct W1831Obj { u8 pad[0x600]; s64 lo : 3; s64 kind : 32; };
 // Soft-float double helpers (game copies). Declared const so gcc treats them like its own libcalls.
-u64 func_00313b80(f32)  asm("func_00313b80")__attribute__((const));
+u64 fptodp(f32)  asm("fptodp")__attribute__((const));
 u64 __subdf3(u64, u64)  asm("__subdf3")__attribute__((const));
-u64 func_00313e80(u64, u64)  asm("func_00313e80")__attribute__((const));
+u64 dpadd(u64, u64)  asm("dpadd")__attribute__((const));
 f32 __truncdfsf2(u64)  asm("__truncdfsf2")__attribute__((const));
 W1831QV* YS__OBJ__get_pos(W1831Obj*) asm("YS__OBJ__get_pos");
 s32 dk__Octree__intersectLine_2(W1831Seg, W1831QV*, s32) asm("dk__Octree__intersectLine_2");
@@ -948,8 +948,8 @@ f32 Ts__ACTION_LIB__HeightFromFloor(W1831Obj* o) {
     W1831QV* pd = &s.b;
     *pa = *YS__OBJ__get_pos(o);
     *pb = *pa;
-    a.y = __truncdfsf2(__subdf3(func_00313b80(a.y), 0x4069000000000000ULL));
-    b.y = __truncdfsf2(func_00313e80(func_00313b80(b.y), 0x40c3ec0000000000ULL));
+    a.y = __truncdfsf2(__subdf3(fptodp(a.y), 0x4069000000000000ULL));
+    b.y = __truncdfsf2(dpadd(fptodp(b.y), 0x40c3ec0000000000ULL));
     *pc = *pa;
     *pd = *pb;
     if (dk__Octree__intersectLine_2(s, &hit, o->kind & 0xf)) return -(YS__OBJ__get_pos(o)->y - hit.y);
@@ -972,11 +972,11 @@ extern f32 D_00349e10 asm("D_00349e10");
 f32 Ts__ACTION_LIB__HeightFromFloor(u32) asm("Ts__ACTION_LIB__HeightFromFloor");
 f32 fabsf(f32) asm("fabsf");
 // fabsf
-double func_00313b80(f32) asm("func_00313b80");
+double fptodp(f32) asm("fptodp");
 // float_to_double
-double func_00313e80(double, double) asm("func_00313e80");
+double dpadd(double, double) asm("dpadd");
 // double_div
-s32 func_003142e0(double, double) asm("func_003142e0");
+s32 dpcmp(double, double) asm("dpcmp");
 /*TARGET 002ede48*/
 // double_compare
 
@@ -995,10 +995,10 @@ Vec82* func_002ede48(Vec82* a0, u32 a1, Vec82* a2, f32 f12, f32 f13)
     f32 step;
     double dx;
     *a0 = *a2;
-    dx = func_00313b80(fabsf(diff));  // float_to_double
+    dx = fptodp(fabsf(diff));  // float_to_double
     step = f13 * D_00349e10;
-    if (func_003142e0(func_00313e80(func_00313b80(step), 10.0), dx) < 0) {  // double_compare
-        if (func_003142e0(func_00313b80(diff), 0.0) < 0) a0->y -= step;
+    if (dpcmp(dpadd(fptodp(step), 10.0), dx) < 0) {  // double_compare
+        if (dpcmp(fptodp(diff), 0.0) < 0) a0->y -= step;
         else a0->y += step;
     }
     return a0;

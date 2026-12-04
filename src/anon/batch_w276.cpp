@@ -43,8 +43,8 @@ struct O { u8 pad[16]; QV v16; QV v32; };
 struct GP { f32 f0, f4, f8, f12, f16, f20, f24, f28, g32; };
 extern GP D_00363630;
 extern "C" {
-u64 func_00313b80(f32);  // float_to_double
-s32 func_003142e0(u64, u64);  // double_compare
+u64 fptodp(f32);  // float_to_double
+s32 dpcmp(u64, u64);  // double_compare
 void func_00183768(O*, QV*, f32);  // copy_quad_at16_and_len
 QV kn__MotionPrototype0__calcLimitValue(O*, f32, f32);
 void YS__OBJ__turn_to_dir(O*, QV*);

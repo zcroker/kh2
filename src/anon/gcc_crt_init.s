@@ -9,10 +9,10 @@
 	.section .text.func_00319788,"ax",@progbits
 	.align 2
 	.set	reorder
-	.globl	func_00319788
-	.type	func_00319788, @function
-	.ent	func_00319788
-func_00319788:
+	.globl	_init
+	.type	_init, @function
+	.ent	_init
+_init:
 	daddu	$sp,$sp,-48		# crti.asm
 	sd	$31,40($sp)
 	jal	func_00100350		# crtbegin
@@ -20,4 +20,4 @@ func_00319788:
 	ld	$31,40($sp)		# crtn.asm
 	daddu	$sp,$sp,48
 	j	$31
-	.end	func_00319788
+	.end	_init

@@ -37,7 +37,7 @@ struct V15ae { u8 p[20]; void (*f5)(void*); };
 void dk__BILLBOARD_DISABLE_REASON__update(u8* a);  // 0x0015ae00: definition moved into src/anon/unit_0015a810.cpp
 
 extern u32 D_003638d0;
-s64 func_00312db8(u64, u64);
+s64 __udivdi3(u64, u64);
 void func_001e26b8(u8* a, Vq* src);  // 0x001e26b8: definition moved into src/anon/unit_001e0cb8.cpp
 
 extern u8 D_00347f98[];
@@ -57,8 +57,8 @@ void Tz__ALCA__PauseThread();  // 0x00252900: definition moved into src/anon/uni
 extern u32 D_00367920;
 extern u8 D_01e4c798[];
 extern s32 D_01e4c7a0;
-u32* func_00316e00();  // get_367918
-u32* func_00316e10();  // get_data_369928
+u32* __gthread_get_ee_key_value();  // get_367918
+u32* __gthread_get_ee_key_use();  // get_data_369928
 s32 func_003060f0();  // ee_intr_disabled
 s32 func_00305510();
 u32 __cxa_get_globals_fast();  // 0x00316a50: definition moved into src/libsupc++/eh_globals.cpp

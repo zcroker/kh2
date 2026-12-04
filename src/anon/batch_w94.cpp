@@ -369,8 +369,8 @@ s32 func_00276638(s32);
 u8* func_0029da68(s16);
 void func_0023e788(f32*, u32, s32);
 s32 func_0029ec40(u16);
-double func_00313b80(f32);  // float_to_double
-s32 func_003142e0(double, double);  // double_compare
+double fptodp(f32);  // float_to_double
+s32 dpcmp(double, double);  // double_compare
 void func_0023e8d8(u32, s32, f32);
 extern s16* D_0035f5ac;
 extern u32 D_0035f5bc;
@@ -402,8 +402,8 @@ void func_002a4470(void);  // 0x002a4470: definition moved into src/anon/unit_00
 extern "C" {
 void func_002cbf08(void*, u32);
 void YS__OBJ__get_dir(void*, u8*);
-double func_00313b80(f32);  // float_to_double
-s32 func_003142e0(double, double);  // double_compare
+double fptodp(f32);  // float_to_double
+s32 dpcmp(double, double);  // double_compare
 void* func_002cb8b8(u32);
 void* func_002cb8e0(u32);
 u8* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt

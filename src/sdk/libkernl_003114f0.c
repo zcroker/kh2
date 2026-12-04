@@ -4,10 +4,10 @@
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
 extern int func_00305a80(void);
-extern int func_00311530(void);
+extern int InitTLB32MB(void);
 extern int func_00305a90(void);
-int func_003114f0(void)
+int InitTLB(void)
 {
-    if (func_00305a80() == 0x2000000) return func_00311530();
+    if (func_00305a80() == 0x2000000) return InitTLB32MB();
     return func_00305a90();
 }

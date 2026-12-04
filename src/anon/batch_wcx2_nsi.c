@@ -102,8 +102,6 @@ static inline void ryjAssert1e6280(const char* e, const char* f, u32 l)
 s32 func_001e6280(Part1e6280* p, s32 force);  // 0x001e6280: definition moved into src/anon/unit_001e0cb8.cpp
 
 /* The soft-float double compare (rand() > 0.5) is a libcall to dpcmp, which lives in the game at 0x3142e0. */
-asm("dpcmp = func_003142e0");
-asm("fptodp = func_00313b80");
 
 /* 0020a090: strip particle init from its emitter record (random colour spread, angle, speeds, signs). */
 typedef struct {

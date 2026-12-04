@@ -3080,3 +3080,125 @@ addr	name	source	confidence	reason
 00105f00	WORLD__GetIdFromCode	opus-helper	likely	looks up a 2-letter world code in the 19-entry table D_0033cbb8 (the table WORLD::GetName uses)
 00105748	SAVERAM__Init	opus-helper	likely	clears the 0x10fc0-byte save block and initializes each sub-block
 0010f918	kn__Friend__disableInertia	opus-helper	sure	mirror of kn__Friend::enableInertia: clears bit 0x4000 of +0xb7c or switches motion 32->31
+00310f38	run_gp_callback_table	opus-helper	likely	asm: picks a 32-entry table (a0!=0) or the registered list, calls each non-null func(a1, arg) with its saved gp; called (0,0),(1,0) before IOP reset in iopreset.c
+00310fe0	sceDeci2Open	opus-helper	likely	libkernl: Deci2Call(1, {protocol&0xffff, opt, handler, uncached buffer})
+00311028	sceDeci2Close	opus-helper	likely	libkernl: Deci2Call(2, &s)
+00311050	sceDeci2ReqSend	opus-helper	likely	libkernl: Deci2Call(3, {s, char dest})
+00311080	sceDeci2Poll	opus-helper	likely	libkernl: Deci2Call(4, &s)
+00311100	sceDeci2ExRecv	opus-helper	likely	libkernl: Deci2Call(-5, {s, buf, u16 len})
+00311138	sceDeci2ExSend	opus-helper	likely	libkernl: Deci2Call(-6, {s, buf, u16 len})
+003111a0	sceDeci2ExLock	opus-helper	likely	libkernl: Deci2Call(-8, &s)
+003111c8	sceDeci2ExUnLock	opus-helper	likely	libkernl: Deci2Call(-9, &s)
+003111f0	kputs	opus-helper	likely	libkernl: Deci2Call(0x10, &str)
+00311368	InitTLBFunctions	opus-helper	likely	libkernl tlbfunc: SetSyscall table, Copy kernel code to 0x80075000, FlushCache(0/2), GetEntryAddress loop
+00311460	SetTLBEntry	opus-helper	likely	libkernl: index range check 13..47 then _SetTLBEntry
+003114f0	InitTLB	opus-helper	sure	libkernl: GetMemorySize()==32MB ? InitTLB32MB() : _InitTLB()
+00311530	InitTLB32MB	opus-helper	likely	libkernl: 32MB branch of InitTLB, builds TLB entries from table
+00311cc0	__fixunssfdi	opus-helper	sure	object symbol of src/libgcc/_fixunssfdi.c
+00311dd0	libgcc_divdi3	opus-helper	sure	libgcc2 _divdi3.o __divdi3 (global __divdi3 pinned to 0x3125c0 by build_elf LIBGCC_ALIASES)
+00311ef8	udivmoddi4_for_divdi3	opus-helper	sure	static __udivmoddi4 copy in _divdi3.o
+003126f0	udivmoddi4_for_moddi3	opus-helper	sure	static __udivmoddi4 copy in _moddi3.o
+00312db8	__udivdi3	opus-helper	sure	libgcc2 _udivdi3.o (file header, source)
+00312dd0	udivmoddi4_for_udivdi3	opus-helper	sure	static __udivmoddi4 copy in _udivdi3.o
+003134b8	udivmoddi4_for_umoddi3	opus-helper	sure	static __udivmoddi4 copy in _umoddi3.o
+00313b80	fptodp	opus-helper	sure	fp-bit sf_to_df, object symbol
+00313c58	_fpadd_parts	opus-helper	sure	fp-bit, object symbol
+00313e80	dpadd	opus-helper	sure	fp-bit add, object symbol
+00313f40	dpmul	opus-helper	sure	fp-bit multiply, object symbol
+00313f98	_fpmul_parts	opus-helper	sure	fp-bit, object symbol
+00314190	dpdiv	opus-helper	sure	fp-bit divide, object symbol
+003141e8	_fpdiv_parts	opus-helper	sure	fp-bit, object symbol
+003142e0	dpcmp	opus-helper	sure	fp-bit compare, object symbol
+00314330	litodp	opus-helper	sure	fp-bit si_to_float, object symbol
+003143e0	dptoli	opus-helper	sure	fp-bit float_to_si, object symbol
+00314480	__make_dp	opus-helper	sure	fp-bit, object symbol
+00314508	dptoul	opus-helper	sure	fp-bit float_to_usi, object symbol
+003145a8	__floatdidf	opus-helper	sure	libgcc2, object symbol
+00314640	__unpack_f	opus-helper	sure	fp-bit, object symbol
+00314698	__make_fp	opus-helper	sure	fp-bit, object symbol
+003146c8	__pack_d	opus-helper	sure	fp-bit, object symbol
+003147a0	__unpack_d	opus-helper	sure	fp-bit, object symbol
+00314830	__fpcmp_parts_d	opus-helper	sure	fp-bit, object symbol
+00314930	__pack_f	opus-helper	sure	fp-bit, object symbol
+003149e8	gxx_size_of_encoded_value	opus-helper	sure	eh_personality.cpp static size_of_encoded_value (unwind-pe.h copy)
+00314a50	gxx_base_of_encoded_value	opus-helper	sure	eh_personality.cpp static base_of_encoded_value
+00314b00	gxx_read_uleb128	opus-helper	sure	eh_personality.cpp static read_uleb128
+00314b38	gxx_read_sleb128	opus-helper	sure	eh_personality.cpp static read_sleb128
+00314b90	gxx_read_encoded_value_with_base	opus-helper	sure	eh_personality.cpp static read_encoded_value_with_base
+00314ce8	parse_lsda_header	opus-helper	sure	eh_personality.cpp, object symbol
+00314dd8	get_ttype_entry	opus-helper	sure	eh_personality.cpp, object symbol
+00314e48	check_exception_spec	opus-helper	sure	eh_personality.cpp, object symbol
+00315418	__cxxabiv1____terminate	opus-helper	sure	eh_terminate.cpp __cxxabiv1::__terminate
+00315440	std__terminate	opus-helper	sure	eh_terminate.cpp std::terminate
+00315458	__cxxabiv1____unexpected	opus-helper	sure	eh_terminate.cpp __cxxabiv1::__unexpected
+00315470	std__unexpected	opus-helper	sure	eh_terminate.cpp std::unexpected
+00315488	std__set_terminate	opus-helper	sure	eh_terminate.cpp std::set_terminate
+003154a8	__gxx_exception_cleanup	opus-helper	sure	eh_throw.cpp, object symbol
+00315578	__cxa_rethrow	opus-helper	sure	eh_throw.cpp, object symbol
+003155c0	__cxa_pure_virtual	opus-helper	sure	pure.cpp, object symbol
+003155e8	std__type_info__base_dtor	opus-helper	sure	tinfo.cpp std::type_info::~type_info (D2)
+00315608	std__type_info__deleting_dtor	opus-helper	sure	tinfo.cpp std::type_info::~type_info (D0)
+00315628	std__bad_cast__base_dtor	opus-helper	sure	tinfo.cpp std::bad_cast::~bad_cast (D2)
+00315650	std__bad_cast__dtor	opus-helper	sure	tinfo.cpp std::bad_cast::~bad_cast (D1)
+00315678	std__bad_cast__deleting_dtor	opus-helper	sure	tinfo.cpp std::bad_cast::~bad_cast (D0)
+003156b0	std__bad_typeid__base_dtor	opus-helper	sure	tinfo.cpp std::bad_typeid::~bad_typeid (D2)
+003156d8	std__bad_typeid__dtor	opus-helper	sure	tinfo.cpp std::bad_typeid::~bad_typeid (D1)
+00315700	std__bad_typeid__deleting_dtor	opus-helper	sure	tinfo.cpp std::bad_typeid::~bad_typeid (D0)
+00315768	__class_type_info__base_dtor	opus-helper	sure	tinfo.cpp __cxxabiv1::__class_type_info dtor (D2)
+00315790	__class_type_info__dtor	opus-helper	sure	tinfo.cpp __cxxabiv1::__class_type_info dtor (D1)
+003157b8	__class_type_info__deleting_dtor	opus-helper	sure	tinfo.cpp __cxxabiv1::__class_type_info dtor (D0)
+00315818	__si_class_type_info__dtor	opus-helper	sure	tinfo.cpp __cxxabiv1::__si_class_type_info dtor (D1)
+00315840	__si_class_type_info__deleting_dtor	opus-helper	sure	tinfo.cpp __cxxabiv1::__si_class_type_info dtor (D0)
+003158a0	__vmi_class_type_info__dtor	opus-helper	sure	tinfo.cpp __cxxabiv1::__vmi_class_type_info dtor (D1)
+003158c8	__vmi_class_type_info__deleting_dtor	opus-helper	sure	tinfo.cpp __cxxabiv1::__vmi_class_type_info dtor (D0)
+00315948	__class_type_info____do_upcast	opus-helper	sure	tinfo.cpp __class_type_info::__do_upcast(const __class_type_info*, void**)
+003159c8	__si_class_type_info____do_find_public_src	opus-helper	sure	tinfo.cpp, object symbol
+00315a08	__vmi_class_type_info____do_find_public_src	opus-helper	sure	tinfo.cpp, object symbol
+003160e0	__class_type_info____do_upcast_result	opus-helper	sure	tinfo.cpp __class_type_info::__do_upcast(..., __upcast_result&)
+00316110	__si_class_type_info____do_upcast	opus-helper	sure	tinfo.cpp, object symbol
+00316188	__vmi_class_type_info____do_upcast	opus-helper	sure	tinfo.cpp, object symbol
+003167d0	std__uncaught_exception	opus-helper	sure	eh_catch.cpp std::uncaught_exception
+003167f8	std__exception__base_dtor	opus-helper	sure	eh_exception.cpp std::exception dtor (D2)
+00316818	std__exception__deleting_dtor	opus-helper	sure	eh_exception.cpp std::exception dtor (D0)
+00316840	std__bad_exception__base_dtor	opus-helper	sure	eh_exception.cpp std::bad_exception dtor (D2)
+00316868	std__bad_exception__dtor	opus-helper	sure	eh_exception.cpp std::bad_exception dtor (D1)
+00316890	std__bad_exception__deleting_dtor	opus-helper	sure	eh_exception.cpp std::bad_exception dtor (D0)
+003168d8	get_globals_dtor	opus-helper	sure	eh_globals.cpp, object symbol
+00316998	get_globals_init	opus-helper	sure	eh_globals.cpp, object symbol
+003169d0	get_globals_init_once	opus-helper	sure	eh_globals.cpp, object symbol
+00316c68	eh_globals_gthread_key_create	opus-helper	sure	eh_globals.cpp static __gthread_key_create
+00316d08	__errno	opus-helper	sure	newlib errno.c, object symbol
+00316d18	fputs	opus-helper	sure	newlib fputs.c, object symbol
+00316e00	__gthread_get_ee_key_value	opus-helper	sure	ee-gthr.c, object symbol
+00316e10	__gthread_get_ee_key_use	opus-helper	sure	ee-gthr.c, object symbol
+00316e20	size_of_encoded_value	opus-helper	sure	unwind-dw2.c (unwind-pe.h), object symbol
+00316e88	base_of_encoded_value	opus-helper	sure	unwind-dw2.c, object symbol
+00316f38	read_uleb128	opus-helper	sure	unwind-dw2.c, object symbol
+00316f70	read_sleb128	opus-helper	sure	unwind-dw2.c, object symbol
+00316fc8	read_encoded_value_with_base	opus-helper	sure	unwind-dw2.c, object symbol
+00317120	_Unwind_GetLanguageSpecificData	opus-helper	sure	unwind-dw2.c, object symbol
+00317128	_Unwind_GetRegionStart	opus-helper	sure	unwind-dw2.c, object symbol
+00317130	_Unwind_GetDataRelBase	opus-helper	sure	unwind-dw2.c, object symbol
+00317138	_Unwind_GetTextRelBase	opus-helper	sure	unwind-dw2.c, object symbol
+00317140	extract_cie_info	opus-helper	sure	unwind-dw2.c, object symbol
+003172f0	execute_stack_op	opus-helper	sure	unwind-dw2.c, object symbol
+00317868	execute_cfa_program	opus-helper	sure	unwind-dw2.c, object symbol
+00317d80	uw_frame_state_for	opus-helper	sure	unwind-dw2.c, object symbol
+00317fc8	uw_update_context_1	opus-helper	sure	unwind-dw2.c, object symbol
+003181a0	uw_update_context	opus-helper	sure	unwind-dw2.c, object symbol
+003181f8	uw_init_context_1	opus-helper	sure	unwind-dw2.c, object symbol
+00318290	uw_install_context_1	opus-helper	sure	unwind-dw2.c, object symbol
+00318908	_Unwind_RaiseException_Phase2	opus-helper	sure	unwind-dw2.c, object symbol
+003189e0	_Unwind_RaiseException	opus-helper	sure	unwind-dw2.c, object symbol
+00318ca0	_Unwind_ForcedUnwind_Phase2	opus-helper	sure	unwind-dw2.c, object symbol
+00318fc0	_Unwind_Resume	opus-helper	sure	unwind-dw2.c, object symbol
+00319190	_Unwind_DeleteException	opus-helper	sure	unwind-dw2.c, object symbol
+003191d0	_Unwind_SetGR	opus-helper	sure	unwind-dw2.c, object symbol
+003191e8	_Unwind_GetIP	opus-helper	sure	unwind-dw2.c, object symbol
+003191f0	_Unwind_SetIP	opus-helper	sure	unwind-dw2.c, object symbol
+003191f8	init_dwarf_reg_size_table	opus-helper	sure	unwind-dw2.c, object symbol
+00319788	_init	opus-helper	sure	gcc_crt_init.s: .init section crti/crtbegin/crtend/crtn
+003669c8	alarm_find_insert_slot	opus-helper	likely	kernel alarm table 0x80076740: finds sorted slot for a target time and shifts later entries up
+00366ad0	kernel_SetAlarm	opus-helper	likely	kernel-mode SetAlarm patch: allocates id bit, inserts alarm (T3_COUNT 0xb0001800)
+00366c10	kernel_ReleaseAlarm	opus-helper	likely	kernel-mode ReleaseAlarm patch: removes alarm by id, frees id bit, rearms or stops T3
+00366df8	kernel_alarm_handler	opus-helper	likely	kernel alarm interrupt: pops due alarms, calls each callback with its gp, rearms T3

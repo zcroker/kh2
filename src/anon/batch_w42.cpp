@@ -216,8 +216,8 @@ extern Score3 D_00375dc8;
 void func_002dd448(u8* p, s32 mul, s32 idx);  // 0x002dd448: definition moved into src/anon/unit_002da040.cpp
 
 // 002e95a0: set size and build the collision shape
-double func_00313b80(f32);  // float_to_double
-s32 func_003142e0(double, double);  // double_compare
+double fptodp(f32);  // float_to_double
+s32 dpcmp(double, double);  // double_compare
 struct C2e { u8 pad[16]; u8 col[36]; f32 x; f32 y; };
 // 002e95a0: moved to src/sugi/flare.cpp
 

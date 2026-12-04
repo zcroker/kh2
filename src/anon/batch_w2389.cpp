@@ -30,13 +30,13 @@ extern "C" {
 extern s32 D_00367920;                 // use_thread_key
 extern W2389EhGlobals D_01e4c798;      // globals_static
 extern s32 D_01e4c7a0;                 // globals_key
-void func_003169d0(void);              // get_globals_init_once
-void** func_00316e00(void);            // __gthread_get_ee_key_value
-s32* func_00316e10(void);              // __gthread_get_ee_key_use
+void get_globals_init_once(void);              // get_globals_init_once
+void** __gthread_get_ee_key_value(void);            // __gthread_get_ee_key_value
+s32* __gthread_get_ee_key_use(void);              // __gthread_get_ee_key_use
 s32 func_003060f0(void);               // QueryIntrContext
 s32 func_00305510(void);               // GetThreadId
 void* malloc(u32);              // malloc
-void func_00315440(void) __attribute__((noreturn)); // std::terminate
+void std__terminate(void) __attribute__((noreturn)); // std::terminate
 
 static inline s32 w2389_tid(void)
 {
@@ -46,16 +46,16 @@ static inline s32 w2389_tid(void)
 
 static inline void* w2389_getspecific(s32 key)
 {
-    void** value = func_00316e00();
-    s32* use = func_00316e10();
+    void** value = __gthread_get_ee_key_value();
+    s32* use = __gthread_get_ee_key_use();
     if (key >= 9 || !use[key]) return 0;
     return value[w2389_tid() * 8 + key];
 }
 
 static inline s32 w2389_setspecific(s32 key, const void* ptr)
 {
-    void** value = func_00316e00();
-    s32* use = func_00316e10();
+    void** value = __gthread_get_ee_key_value();
+    s32* use = __gthread_get_ee_key_use();
     if (key >= 9 || !use[key]) return -1;
     value[w2389_tid() * 8 + key] = (void*)ptr;
     return 0;

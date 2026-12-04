@@ -13,7 +13,7 @@ extern Alarm D_80076740[];
 extern void func_00076460(int id);
 extern void func_00076680(int a0, int a1, int a2, int a3, int t0);
 
-void func_00366df8(void)
+void kernel_alarm_handler(void)
 {
     int i;
     int oldgp;

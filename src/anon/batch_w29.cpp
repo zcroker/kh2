@@ -82,9 +82,9 @@ u8 func_002cea28(void*);
 void YS__OBJ__prepare_jump(void*, Q16*);
 void func_0016bd60(void*, s32);
 u32 __sfvwrite(u32, u32*);
-void func_003147a0(void*, void*);
-void* func_003141e8(void*, void*);
-u64 func_003146c8(void*);
+void __unpack_d(void*, void*);
+void* _fpdiv_parts(void*, void*);
+u64 __pack_d(void*);
 void YS__OBJ_ATTACK__clear(void*);  // array8_free_slots
 void func_001c0248(void*);
 void func_00319fb0(void*);  // big_obj_dtor
@@ -198,7 +198,7 @@ u8 func_002e0ec8(u8* p);  // 0x002e0ec8: definition moved into src/anon/unit_002
 u32 func_002ffc08(u32 a, u32* p);  // 0x002ffc08: definition moved into src/newlib/libc/vfprintf.c
 
 // Soft-float double binary op (libgcc dp-bit style): unpack both, combine, pack.
-u64 func_00314190(u64 a, u64 b);  // 0x00314190: definition moved into src/libgcc/_div_df.c
+u64 dpdiv(u64 a, u64 b);  // 0x00314190: definition moved into src/libgcc/_div_df.c
 
 void func_00320290(u8* p);  // 0x00320290: definition moved into src/anon/unit_0031f2f8.cpp
 }

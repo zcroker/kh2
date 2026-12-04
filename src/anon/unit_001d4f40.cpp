@@ -917,7 +917,7 @@ struct R8 { u8 a; u8 b; u8 pad[2]; s32 v; };
 R8* func_001d5b78(s32, s32) asm("func_001d5b78");
 u8* func_00177860(u8*) asm("func_00177860");
 s32 func_001bbcc0(void) asm("func_001bbcc0");
-u64 func_00312db8(u64, u64) asm("func_00312db8");
+u64 __udivdi3(u64, u64) asm("__udivdi3");
 extern u32 D_003638d0 asm("D_003638d0");
 u32 YS__ANTI_FORM__IsAnti(u8* who, u8* st) asm("YS__ANTI_FORM__IsAnti");
 u32 YS__ANTI_FORM__IsAnti(u8* who, u8* st) {
@@ -929,7 +929,7 @@ u32 YS__ANTI_FORM__IsAnti(u8* who, u8* st) {
     s32 chance = 100;
     if (!(*(u32*)(func_00177860(who) + 20) & 0x8000)) chance = e->b * func_001bbcc0();
     D_003638d0 = D_003638d0 * 0x10dcd;
-    s32 v = func_00312db8(D_003638d0, 42949673);
+    s32 v = __udivdi3(D_003638d0, 42949673);
     *(s32*)(st + 4) += 1;
     r = v < chance;
     return r;

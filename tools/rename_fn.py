@@ -29,6 +29,17 @@ already used as an identifier in src/ code (comments and strings excluded; allow
 declared as an asm("...") alias of this same function), duplicate rows, and
 current names that are not address placeholders.
 
+Opt-in relaxations (each off by default):
+  --allow-existing-name  accept a new name that src/ already uses when the address lies in a linked
+                         unit (linked_units.tsv) whose compiled object (out/build/...o, so build
+                         first) defines that very name, plain or as _Z<len>name..., at this address:
+                         the source already calls the function so and only the registry lags.
+  --allow-unsourced      accept an address the build resolves to no source file when it lies inside
+                         a linked unit (the unit owns its whole range); validation then also accepts
+                         such a renamed address going from no source to a source.
+A rename never leaves a self-alias behind: asm("X = X"); lines (and `X = X;` / `.set X, X` in .ld/.s)
+that the substitution would create for a renamed name X are dropped.
+
 --check only reports what would change. Without --no-validate, after writing it re-runs the
 build's source resolution (common.load_registry) and reverts everything if any function would
 now resolve to a different source file than before.
@@ -143,6 +154,72 @@ def src_files() -> list[Path]:
     return sorted(p for p in SRC.rglob("*") if p.is_file() and p.suffix in SRC_SUFFIXES)
 
 
+def _elf32_func_symbols(obj: Path) -> dict[int, set[str]]:
+    """{.text offset: symbol names} of a little-endian ELF32 relocatable object (no deps)."""
+    import struct
+    d = obj.read_bytes()
+    if d[:4] != b"\x7fELF" or d[4] != 1:
+        return {}
+    shoff, = struct.unpack_from("<I", d, 0x20)
+    shentsize, shnum, shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    secs = [struct.unpack_from("<10I", d, shoff + i * shentsize) for i in range(shnum)]
+    shstr = secs[shstrndx]
+
+    def cstr(base: int, off: int) -> str:
+        end = d.index(b"\0", base + off)
+        return d[base + off:end].decode("latin-1")
+
+    names = [cstr(shstr[4], sec[0]) for sec in secs]
+    out: dict[int, set[str]] = {}
+    for sec in secs:
+        if sec[1] != 2:  # SHT_SYMTAB
+            continue
+        strtab = secs[sec[6]]
+        for off in range(sec[4], sec[4] + sec[5], 16):
+            st_name, value, _size, _info, _other, shndx = struct.unpack_from("<IIIBBH", d, off)
+            if 0 < shndx < len(names) and names[shndx] == ".text" and st_name:
+                out.setdefault(value, set()).add(cstr(strtab[4], st_name))
+    return out
+
+
+_unit_syms_cache: dict[str, dict[int, set[str]]] = {}
+
+
+def linked_unit_for(addr: int):
+    for u in common.load_units():
+        if u.contains(addr):
+            return u
+    return None
+
+
+def object_defines_name_at(addr: int, name: str) -> bool:
+    """True when the linked unit holding addr has a built object defining `name` (plain or as a
+    plain mangled function _Z<len>name...) at addr's offset in .text."""
+    u = linked_unit_for(addr)
+    if u is None:
+        return False
+    obj = ROOT / common.src_to_obj(u.source)
+    if not obj.exists():
+        return False
+    if u.source not in _unit_syms_cache:
+        _unit_syms_cache[u.source] = _elf32_func_symbols(obj)
+    syms = _unit_syms_cache[u.source].get(addr - u.start, set())
+    mangled = f"_Z{len(name)}{name}"
+    return any(sym == name or sym.startswith(mangled) for sym in syms)
+
+
+def drop_self_aliases(text: str, names: set[str]) -> str:
+    """Remove asm("X = X"); / X = X; / .set X, X lines for renamed names X (a rename of
+    asm("X = func_ADDR") to X itself would be an assembler definition loop)."""
+    def keep(line: str) -> bool:
+        m = (re.match(r'^\s*(?:__asm__|asm)\s*(?:volatile\s*)?\(\s*"\s*([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\s*"\s*\)\s*;', line)
+             or re.match(r"^\s*(?:\.set\s+)?([A-Za-z_]\w*)\s*[=,]\s*([A-Za-z_]\w*)\s*;?\s*(?:#.*|/\*.*\*/)?$", line))
+        return not (m and m.group(1) == m.group(2) and m.group(1) in names)
+    lines = text.splitlines(keepends=True)
+    kept = [ln for ln in lines if keep(ln.rstrip("\n"))]
+    return text if len(kept) == len(lines) else "".join(kept)
+
+
 def build_subs(row: Row) -> list[tuple[re.Pattern, str]]:
     subs: list[tuple[re.Pattern, str]] = []
     for tok in row.tokens:
@@ -169,6 +246,10 @@ def main() -> int:
     ap.add_argument("--no-validate", action="store_true", help="skip the post-write source-resolution check")
     ap.add_argument("--no-aliases", action="store_true",
                     help="rename only the registry placeholder, not the generic func_ADDR alias")
+    ap.add_argument("--allow-existing-name", action="store_true",
+                    help="accept a name src/ already uses when the linked unit's built object defines it at this address")
+    ap.add_argument("--allow-unsourced", action="store_true",
+                    help="accept an address with no resolved source when it lies inside a linked unit")
     args = ap.parse_args()
 
     rows = load_rows(args.names_tsv)
@@ -264,15 +345,17 @@ def main() -> int:
         r.tokens = [r.base]
         if not args.no_aliases and r.base != f"func_{a8}":
             r.tokens.append(f"func_{a8}")
-        if r.new in code_idents and not alias_only_use(r.new, r.tokens):
+        if (r.new in code_idents and not alias_only_use(r.new, r.tokens)
+                and not (args.allow_existing_name and object_defines_name_at(r.addr, r.new))):
             r.error = f"refused: {r.new} is already used as an identifier in src/"
             continue
         r.source = before.get(r.addr, "")
-        if not r.source:
+        if not r.source and not (args.allow_unsourced and linked_unit_for(r.addr) is not None):
             r.error = "refused: the build does not resolve a source for this address"
             continue
 
     ok = [r for r in rows if not r.error]
+    unsourced_ok = {r.addr for r in ok if not r.source}
     bad = [r for r in rows if r.error]
 
     # Compute edits.
@@ -290,6 +373,7 @@ def main() -> int:
                 t, n = pat.subn(rep, t)
                 total += n
             if total:
+                t = drop_self_aliases(t, {r.new})
                 new_texts[p] = t
                 counts[p.relative_to(ROOT).as_posix()] = total
         per_row_files[r.addr] = counts
@@ -324,7 +408,8 @@ def main() -> int:
     try:
         after = registry_sources()
         problems = [f"{a:08x}: {before.get(a)} -> {after.get(a)}"
-                    for a in sorted(set(before) | set(after)) if before.get(a) != after.get(a)]
+                    for a in sorted(set(before) | set(after)) if before.get(a) != after.get(a)
+                    and not (args.allow_unsourced and a in unsourced_ok and not before.get(a))]
     except Exception as e:  # noqa: BLE001
         problems = [f"load_registry failed: {e}"]
     if problems:

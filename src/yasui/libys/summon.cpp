@@ -70,7 +70,7 @@ u32 func_0016a070(u8*);
 void func_00198630(void*);
 u32 func_001a36e0(s32);
 s32 func_001a3570(u32);
-u64 func_00312db8(u64, u64);
+u64 __udivdi3(u64, u64);
 void func_00102670(u32, u8*);
 u8* func_001d6d58(u8);
 u8* func_001d14a0(void);
@@ -444,8 +444,8 @@ s8 func_001c8c38(void)
     s32 n = YS::SUMMON::MakeGenieFormList((char*)buf);
     u32 seed = D_003638d0 * 69069;
     D_003638d0 = seed;
-    u64 step = func_00312db8((u64)(u32)(n - 1) + 0x100000000ULL, (u32)n);
-    return buf[(s32)func_00312db8(seed, step)];
+    u64 step = __udivdi3((u64)(u32)(n - 1) + 0x100000000ULL, (u32)n);
+    return buf[(s32)__udivdi3(seed, step)];
 }
 
 static const u16 s_tink_msg[] = { 0x217, 0x218, 0, 0x219, 0x21a };

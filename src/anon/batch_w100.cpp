@@ -334,7 +334,6 @@ void YS__PLAYER_COMMAND__decide(Obj18* o);  // 0x001bd988: definition moved into
 
 namespace w100_a21b {
 // float->double promotion libcall is the game's own copy at 0x313b80
-asm("fptodp = func_00313b80");
 extern "C" {
 extern char D_00370c20[];
 s32 func_002fdfc8(const char*, ...);  // device_vprintf_va

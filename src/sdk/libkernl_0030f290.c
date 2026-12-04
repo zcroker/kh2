@@ -36,8 +36,8 @@ int func_0030f290(const char *name, int argc, char **argv)
 }
 
 /* ---- 0x30f3a8 */
-extern void func_003114f0(void);
-void func_0030f3a8(void) { func_003114f0(); }
+extern void InitTLB(void);
+void func_0030f3a8(void) { InitTLB(); }
 
 /* ---- 0x30f3b0 (gap) */
 extern int func_00305270(void *, void *, int, char **);

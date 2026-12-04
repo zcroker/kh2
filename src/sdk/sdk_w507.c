@@ -19,5 +19,5 @@ int sceDmaGetChan(unsigned int a);  // 0x002f35e8: definition moved into src/sdk
 extern void func_0030f468(int);
 int glue_kill(int a, int b);  // 0x00305df8: definition moved into src/sdk/glue.c
 
-extern int* func_00316d08(void);
+extern int* __errno(void);
 int func_00305e20(void);  // 0x00305e20: definition moved into src/sdk/glue.c

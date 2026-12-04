@@ -52,26 +52,26 @@ struct W1627LsdaHeaderInfo {
     unsigned char call_site_encoding;
 };
 
-void* func_00317120(void*);                 /* _Unwind_GetLanguageSpecificData */
-W1627UnwindPtr func_003191e8(void*);        /* _Unwind_GetIP */
+void* _Unwind_GetLanguageSpecificData(void*);                 /* _Unwind_GetLanguageSpecificData */
+W1627UnwindPtr _Unwind_GetIP(void*);        /* _Unwind_GetIP */
 
 extern "C" {
 void* __cxa_begin_catch(void*);                 /* __cxa_begin_catch */
-void func_003191d0(void*, int, W1627UnwindWord); /* _Unwind_SetGR */
-void func_003191f0(void*, W1627UnwindPtr);  /* _Unwind_SetIP */
-W1627UnwindPtr func_00314a50(unsigned char, void*); /* base_of_encoded_value */
-const unsigned char* func_00314b00(const unsigned char*, W1627UnwindWord*); /* read_uleb128 */
-const unsigned char* func_00314b38(const unsigned char*, W1627UnwindSword*); /* read_sleb128 */
-const unsigned char* func_00314b90(unsigned char, W1627UnwindPtr, const unsigned char*, W1627UnwindPtr*);
-const unsigned char* func_00314ce8(void*, const unsigned char*, W1627LsdaHeaderInfo*);
-const W1627TypeInfo* func_00314dd8(W1627LsdaHeaderInfo*, W1627UnwindWord);
-bool func_00314e48(W1627LsdaHeaderInfo*, const W1627TypeInfo*, W1627UnwindSword);
-void func_00315418(void (*)()) __attribute__((noreturn));             /* __cxxabiv1::__terminate */
+void _Unwind_SetGR(void*, int, W1627UnwindWord); /* _Unwind_SetGR */
+void _Unwind_SetIP(void*, W1627UnwindPtr);  /* _Unwind_SetIP */
+W1627UnwindPtr gxx_base_of_encoded_value(unsigned char, void*); /* base_of_encoded_value */
+const unsigned char* gxx_read_uleb128(const unsigned char*, W1627UnwindWord*); /* read_uleb128 */
+const unsigned char* gxx_read_sleb128(const unsigned char*, W1627UnwindSword*); /* read_sleb128 */
+const unsigned char* gxx_read_encoded_value_with_base(unsigned char, W1627UnwindPtr, const unsigned char*, W1627UnwindPtr*);
+const unsigned char* parse_lsda_header(void*, const unsigned char*, W1627LsdaHeaderInfo*);
+const W1627TypeInfo* get_ttype_entry(W1627LsdaHeaderInfo*, W1627UnwindWord);
+bool check_exception_spec(W1627LsdaHeaderInfo*, const W1627TypeInfo*, W1627UnwindSword);
+void __cxxabiv1____terminate(void (*)()) __attribute__((noreturn));             /* __cxxabiv1::__terminate */
 
 static inline const unsigned char* read_encoded_value(void* context, unsigned char encoding,
                                                       const unsigned char* p, W1627UnwindPtr* val)
 {
-    return func_00314b90(encoding, func_00314a50(encoding, context), p, val);
+    return gxx_read_encoded_value_with_base(encoding, gxx_base_of_encoded_value(encoding, context), p, val);
 }
 
 int __gxx_personality_v0(int version, int actions, unsigned long exception_class,

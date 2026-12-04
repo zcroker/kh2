@@ -23,18 +23,18 @@ struct W1811LsdaHeaderInfo {
 };
 
 extern "C" {
-W1811UnwindPtr func_00317128(void*);       /* _Unwind_GetRegionStart */
-W1811UnwindPtr func_00314a50(unsigned char, void*); /* base_of_encoded_value */
-const unsigned char* func_00314b00(const unsigned char*, W1811UnwindWord*); /* read_uleb128 */
-const unsigned char* func_00314b90(unsigned char, W1811UnwindPtr, const unsigned char*, W1811UnwindPtr*);
+W1811UnwindPtr _Unwind_GetRegionStart(void*);       /* _Unwind_GetRegionStart */
+W1811UnwindPtr gxx_base_of_encoded_value(unsigned char, void*); /* base_of_encoded_value */
+const unsigned char* gxx_read_uleb128(const unsigned char*, W1811UnwindWord*); /* read_uleb128 */
+const unsigned char* gxx_read_encoded_value_with_base(unsigned char, W1811UnwindPtr, const unsigned char*, W1811UnwindPtr*);
 
 u64 func_001aaea8(W1811Tex* t, s32 n);  // 0x001aaea8: definition moved into src/anon/unit_001aaea8.cpp
 
 static inline const unsigned char* w1811_read_encoded_value(void* context, unsigned char encoding,
                                                             const unsigned char* p, W1811UnwindPtr* val)
 {
-    return func_00314b90(encoding, func_00314a50(encoding, context), p, val);
+    return gxx_read_encoded_value_with_base(encoding, gxx_base_of_encoded_value(encoding, context), p, val);
 }
 
-const unsigned char* func_00314ce8(void* context, const unsigned char* p, W1811LsdaHeaderInfo* info);  // 0x00314ce8: definition moved into src/libsupc++/eh_personality.cpp
+const unsigned char* parse_lsda_header(void* context, const unsigned char* p, W1811LsdaHeaderInfo* info);  // 0x00314ce8: definition moved into src/libsupc++/eh_personality.cpp
 }

@@ -4,6 +4,6 @@ extern Kp D_01e353d0;
 extern char D_01e35400[];
 extern int DIntr(void);
 extern void EIntr(void);
-extern int func_00311050(int, char);
-extern void func_00311080(int);
+extern int sceDeci2ReqSend(int, char);
+extern void sceDeci2Poll(int);
 int func_00306b40(const char *src, int n);  // 0x00306b40: definition moved into src/sdk/libkernl_00306698.c

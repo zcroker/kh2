@@ -129,6 +129,6 @@ struct U316VmiTI : U316ClassTI {
     bool do_upcast(const U316ClassTI* dst, const void* obj_ptr, U316Result& result) const;
 };
 extern "C" {
-bool u316_class_do_upcast(const U316VmiTI* self, const U316ClassTI* dst, const void* obj, U316Result& r) asm("func_003160e0");
-bool func_00316188(const U316VmiTI* self, const U316ClassTI* dst, const void* obj_ptr, U316Result& result);  // 0x00316188: definition moved into src/libsupc++/tinfo.cpp
+bool u316_class_do_upcast(const U316VmiTI* self, const U316ClassTI* dst, const void* obj, U316Result& r) asm("__class_type_info____do_upcast_result");
+bool __vmi_class_type_info____do_upcast(const U316VmiTI* self, const U316ClassTI* dst, const void* obj_ptr, U316Result& result);  // 0x00316188: definition moved into src/libsupc++/tinfo.cpp
 }

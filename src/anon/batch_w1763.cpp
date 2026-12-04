@@ -41,5 +41,5 @@ struct ClassTI {
 }
 
 extern "C" {
-bool func_00315948(const w1763::ClassTI* self, const w1763::ClassTI* dst_type, void** obj_ptr);  // 0x00315948: definition moved into src/libsupc++/tinfo.cpp
+bool __class_type_info____do_upcast(const w1763::ClassTI* self, const w1763::ClassTI* dst_type, void** obj_ptr);  // 0x00315948: definition moved into src/libsupc++/tinfo.cpp
 }

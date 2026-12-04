@@ -38,6 +38,6 @@ extern void func_00305540(void);
 void sceSifRpcLoop(int a);  // 0x00309ba8: definition moved into src/sdk/libkernl_00309860.c
 
 extern int func_00305a80(void);
-extern int func_00311530(void);
+extern int InitTLB32MB(void);
 extern int func_00305a90(void);
-int func_003114f0(void);  // 0x003114f0: definition moved into src/sdk/libkernl_003114f0.c
+int InitTLB(void);  // 0x003114f0: definition moved into src/sdk/libkernl_003114f0.c

@@ -1091,7 +1091,7 @@ void func_001e2298(u8* p) {
 namespace n001e23b0 {
 // 0x0019cb48: definition moved into src/anon/unit_0019ba60.cpp
 
-s64 func_00312db8(s64, s64) asm("func_00312db8");
+s64 __udivdi3(s64, s64) asm("__udivdi3");
 extern u32 D_003638d0 asm("D_003638d0");
 struct W231Sl { u8 pad[12]; u8 st; u8 b13; s8 b14; s8 b15; };
 /*TARGET 001e23b0*/
@@ -1104,7 +1104,7 @@ void func_001e23b0(W231Sl* p, W231Sl* src) {
             p->b13 = 0;
             p->st = k;
             D_003638d0 = D_003638d0 * 0x10dcd;
-            s32 r = (s32)func_00312db8(D_003638d0, 0x1010102);
+            s32 r = (s32)__udivdi3(D_003638d0, 0x1010102);
             p->b14 = r;
             p->b15 = 30;
             return;
@@ -1240,7 +1240,7 @@ struct Vq {
 // 0x0015ae00: definition moved into src/anon/unit_0015a810.cpp
 
 extern u32 D_003638d0 asm("D_003638d0");
-s64 func_00312db8(u64, u64) asm("func_00312db8");
+s64 __udivdi3(u64, u64) asm("__udivdi3");
 /*TARGET 001e26b8*/
 void func_001e26b8(u8* a, Vq* src) asm("func_001e26b8");
 void func_001e26b8(u8* a, Vq* src) {
@@ -1250,7 +1250,7 @@ void func_001e26b8(u8* a, Vq* src) {
             a[333] = 0;
             a[332] = 0x80;
             D_003638d0 = D_003638d0 * 69069;
-            s32 r = func_00312db8(D_003638d0, 0x01010102);
+            s32 r = __udivdi3(D_003638d0, 0x01010102);
             a[334] = r;
             a[335] = 60;
             return;
@@ -3185,7 +3185,7 @@ namespace n001e6188 {
 extern s32 D_01da8cd0[8] asm("D_01da8cd0");
 extern "C" s32 D_00352c40, D_01d9e6c4;
 extern "C" char D_01d9e5b0[], D_0036eef0[];
-u64 func_00313b80(f32) asm("func_00313b80");
+u64 fptodp(f32) asm("fptodp");
 // float_to_double
 s32 wsprintf_002fee78(char*, const char*, ...) asm("_Z16wtarget_002fee78jjjj");
 /*TARGET 001e6188*/
@@ -3193,7 +3193,7 @@ char* func_001e6188(void) asm("func_001e6188");
 char* func_001e6188(void) {
     char* buf = D_01d9e5b0;
     s32* s = D_01da8cd0;
-    u64 d = func_00313b80((f32)D_01d9e6c4 / (f32)D_00352c40 * 100.0f);  // float_to_double
+    u64 d = fptodp((f32)D_01d9e6c4 / (f32)D_00352c40 * 100.0f);  // float_to_double
     wsprintf_002fee78(buf, D_0036eef0, s[4], s[0], s[5], s[1], s[6], s[2], d);
     return buf;
 }

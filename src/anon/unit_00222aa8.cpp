@@ -1,7 +1,6 @@
 // Linked unit 0x00222aa8-0x00224780.
 #include "../common/types.h"
 #include <stdarg.h>
-asm("fptodp = func_00313b80");
 typedef unsigned int u128 __attribute__((mode(TI)));
 typedef f32 FMTX[4][4] __attribute__((aligned(16)));
 
@@ -449,7 +448,7 @@ void func_002234c0(const char* name, f32* m) {
 
 // 00223608 (was src/anon/batch_w50.cpp)
 namespace n00223608 {
-double func_00313b80(f32) asm("func_00313b80");
+double fptodp(f32) asm("fptodp");
 // float_to_double
 void func_002fdfc8(const char*, u32, double, double, double, double) asm("func_002fdfc8");
 // device_vprintf_va
@@ -459,7 +458,7 @@ extern const char D_00370c68[] asm("D_00370c68");
 void func_00223608(u32 x, f32* v) asm("func_00223608");
 // Debug print of a vec4 (floats promoted through the soft-double helper).
 void func_00223608(u32 x, f32* v) {
-    func_002fdfc8(D_00370c68, x, func_00313b80(v[0]), func_00313b80(v[1]), func_00313b80(v[2]), func_00313b80(v[3]));  // device_vprintf_va
+    func_002fdfc8(D_00370c68, x, fptodp(v[0]), fptodp(v[1]), fptodp(v[2]), fptodp(v[3]));  // device_vprintf_va
 }
 }  // namespace n00223608
 

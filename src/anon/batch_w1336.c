@@ -6,9 +6,7 @@
  * Built as C. The original walked raw float pointers in several 3-component loops
  * (p1..p11, w); written that way here because it decides the address base/offset split. */
 
-asm("dpcmp = func_003142e0");
 asm("dpsub = __subdf3");
-asm("fptodp = func_00313b80");
 asm("dptofp = __truncdfsf2");
 
 typedef struct EffVtx EffVtx; struct EffVtx { s16 x, y, z; };

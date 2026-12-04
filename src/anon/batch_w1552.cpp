@@ -30,7 +30,7 @@ void Ti__ACTION_PO_JUMP__control(u8* a0, u8* a1);  // 0x002df040: definition mov
 
 /* libgcc fp-bit unpack_d (double) */
 struct Fpn_3147a0 { s32 cls; u32 sign; s32 normal_exp; s32 pad; u64 ll; };
-void func_003147a0(u64* src, Fpn_3147a0* dst);  // 0x003147a0: definition moved into src/libgcc/_unpack_df.c
+void __unpack_d(u64* src, Fpn_3147a0* dst);  // 0x003147a0: definition moved into src/libgcc/_unpack_df.c
 
 extern u32 D_00361d00;
 extern u32 D_0034e8b8;

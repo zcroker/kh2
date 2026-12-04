@@ -39,7 +39,7 @@ u32 func_002bc0f0(s32);
 void* func_001050d8(u32);
 void Ti__MG_ALEscape__MG_ALEscape(void*, u32);
 void YS__MOTION__cont_push(u32, u32, u32, f32, f32);
-void func_003146c8(void*);
+void __pack_d(void*);
 void func_00106420(void*);
 
 extern u32 D_0034aa90;
@@ -157,7 +157,7 @@ void func_002e9fb8(u8* p, u8 b);  // 002e9fb8: moved to src/anon/unit_002e9a00.c
 void sceVu0InterVector(f32* d, f32* a, f32* b, f32 t);  // 0x002f3ed0: definition moved into src/sdk/libvu0_002f3cd8.s
 
 struct Args314480 { u32 a, b, c; u64 d; };
-void func_00314480(u32 a, u32 b, u32 c, u64 d);  // 0x00314480: definition moved into src/libgcc/_make_df.c
+void __make_dp(u32 a, u32 b, u32 c, u64 d);  // 0x00314480: definition moved into src/libgcc/_make_df.c
 
 void func_003197f8(u8* p);  // 0x003197f8: definition moved into src/anon/unit_003197d0.cpp
 

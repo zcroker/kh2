@@ -32,7 +32,7 @@ extern "C" {
 N1777* anim_next_1777(N1777*) asm("_ZNK2kn13AnimationWork7getNextEv");
 N1777* func_0011e7e0(O1777* o, N1777* from, s32 a, s32 b, s32 c);  // 0x0011e7e0: definition moved into src/anon/unit_0011c128.cpp
 
-const unsigned char* func_00314b00(const unsigned char*, W1777UnwindWord*); /* read_uleb128 */
-const W1777TypeInfo* func_00314dd8(W1777LsdaHeaderInfo*, W1777UnwindWord); /* get_ttype_entry */
-bool func_00314e48(W1777LsdaHeaderInfo* info, const W1777TypeInfo* throw_type, W1777UnwindSword filter_value);  // 0x00314e48: definition moved into src/libsupc++/eh_personality.cpp
+const unsigned char* gxx_read_uleb128(const unsigned char*, W1777UnwindWord*); /* read_uleb128 */
+const W1777TypeInfo* get_ttype_entry(W1777LsdaHeaderInfo*, W1777UnwindWord); /* get_ttype_entry */
+bool check_exception_spec(W1777LsdaHeaderInfo* info, const W1777TypeInfo* throw_type, W1777UnwindSword filter_value);  // 0x00314e48: definition moved into src/libsupc++/eh_personality.cpp
 }

@@ -508,8 +508,8 @@ s32 func_001c5c08(N1c6460*) asm("func_001c5c08");
 void func_001c6310(N1c6460*) asm("func_001c6310");
 s32 func_001dbd68(N1c6460*) asm("func_001dbd68");
 void func_001c5f90(N1c6460*) asm("func_001c5f90");
-double func_00313b80(f32) asm("func_00313b80");
-s32 func_003142e0(double, double) asm("func_003142e0");
+double fptodp(f32) asm("fptodp");
+s32 dpcmp(double, double) asm("dpcmp");
 void func_001c6460(N1c6460* n) asm("func_001c6460");
 void func_001c6460(N1c6460* n)
 {
@@ -533,7 +533,7 @@ void func_001c6460(N1c6460* n)
         n->timer -= D_00349e10;
         n->pos += d * D_00349e10 * -30.0f;
         n->pos.w = 1.0f;
-        if (func_003142e0(func_00313b80(n->timer), 0.0) > 0) return;
+        if (dpcmp(fptodp(n->timer), 0.0) > 0) return;
         func_001c6310(n);
     } else if (860.0f < dist) {
         n->pos = n->home + d * 12.0f * 30.0f;

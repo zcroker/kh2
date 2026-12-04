@@ -36,7 +36,7 @@ extern u32 func_00311348(u32);
 extern void func_00311300(u32, void *, int);
 extern void func_003058a0(int);
 
-void func_00311368(void);  // 0x00311368: definition moved into src/sdk/libkernl_00311368.c
+void InitTLBFunctions(void);  // 0x00311368: definition moved into src/sdk/libkernl_00311368.c
 
 typedef struct { int x[9]; void *server; int pad[6]; } RpcCD;
 typedef struct { int x0, a, b; int pad[9]; } McArg;

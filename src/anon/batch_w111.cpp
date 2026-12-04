@@ -352,7 +352,7 @@ void Tz__Jiminy__Setup(void);  // 0x00274fa8: definition moved into src/anon/uni
 
 extern "C" {
 u64 __subdf3(u64, u64);
-s32 func_003142e0(u64, u64);  // double_compare
+s32 dpcmp(u64, u64);  // double_compare
 char* _dtoa_r(void*, u64, s32, s32, s32*, s32*, char**);
 // cvt (newlib vfprintf): convert a double to digits for %e/%f/%g.
 char* func_003012d8(void* data, u64 value, s32 ndigits, s32 flags, char* sign, s32* decpt, s32 ch, s32* length);  // 0x003012d8: definition moved into src/newlib/libc/vfprintf.c

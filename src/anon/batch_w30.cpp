@@ -191,8 +191,8 @@ struct FpNum {
     s32 exp;
     u64 frac;
 };
-void func_003147a0(void*, FpNum*);
-f32 func_00314698(s32, u32, s32, u32);
+void __unpack_d(void*, FpNum*);
+f32 __make_fp(s32, u32, s32, u32);
 
 // Software double -> float (libgcc fp-bit __truncdfsf2).
 f32 __truncdfsf2(u64 a);  // 0x003144b0: definition moved into src/libgcc/_df_to_sf.c

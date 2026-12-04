@@ -1,9 +1,6 @@
 /* 0020d1d0: draws one coloured render entry (soft-double scale of D_01d9e8c0.f56). */
 #include "../common/types.h"
 /* soft-double libcalls bound to the game copies (symbol equates, no code) */
-asm("fptodp = func_00313b80");
-asm("dpmul = func_00313f40");
-asm("dpdiv = func_00314190");
 asm("dpsub = __subdf3");
 asm("dptofp = __truncdfsf2");
 typedef struct { s32 key; s32 id; f32 v[3]; u8 b20, b21, b22, b23; f32 f24; u8 b28; } Ent20d1d0;

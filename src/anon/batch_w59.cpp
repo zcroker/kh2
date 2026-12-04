@@ -283,7 +283,7 @@ u32 func_002f4888(void* p);  // 0x002f4888: definition moved into src/sdk/libvu0
 // --- 00313bc0
 // libgcc fp-bit: float -> unsigned int.
 struct FpNum { u32 cls; s32 sign; s32 exp; u32 frac; };
-void func_00314640(f32*, FpNum*);
+void __unpack_f(f32*, FpNum*);
 static inline int fp_iszero(FpNum* x) { return x->cls == 2; }
 static inline int fp_isnan(FpNum* x) { return x->cls < 2; }
 static inline int fp_isinf(FpNum* x) { return x->cls == 4; }

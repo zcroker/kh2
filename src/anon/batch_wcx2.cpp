@@ -364,7 +364,7 @@ void YS__CROWD_EVENT___OVR_appear(u8* p, u32 a1, u32 a2);
 extern u8 D_01d5baa0[5];
 extern u32 D_003638d0;
 s32 func_001d9af8(void);
-u64 func_00312db8(u64, u64);
+u64 __udivdi3(u64, u64);
 s32 func_001d9c68(u8*);
 void func_001d9ad8(s32);
 bool func_001d9b40(void);  // 0x001d9b40: definition moved into src/anon/unit_001d7458.cpp
@@ -680,8 +680,8 @@ u32 func_00198738(u32, s8*);
 void func_00185278(u32, u8, f32);
 void func_0016af58__52620(VB13*, u32) asm("YS__OBJ__get_dir");
 void func_0016b010__52620(u32, VB13*) asm("YS__OBJ__set_wish_dir");
-double func_00313b80(f32);  // float_to_double
-s32 func_003142e0(double, double);  // double_compare
+double fptodp(f32);  // float_to_double
+s32 dpcmp(double, double);  // double_compare
 VB13* func_0016c028__52620(u32) asm("YS__OBJ__get_pos");
 void func_00185e78(Shk13*);
 u8* func_001050d8(s32);
@@ -957,11 +957,11 @@ struct Ent42 { s8 id; s8 w; };
 struct Tab42 { u8 pad[4]; Ent42 e[5]; };
 s32 func_001b0148(Tab42*, u32, s32, u32);
 static inline u32 Rand42(void) { return D_003638d0 *= 0x10dcd; }
-u64 func_00312db8(u64, u64);  // the game's own 64-bit unsigned divide (libgcc __udivdi3)
+u64 __udivdi3(u64, u64);  // the game's own 64-bit unsigned divide (libgcc __udivdi3)
 static inline s32 RandN42(u32 n)
 {
     u32 r = Rand42();
-    return (s32)func_00312db8((u64)r, func_00312db8((u64)(n - 1) + 0x100000000ULL, n));
+    return (s32)__udivdi3((u64)r, __udivdi3((u64)(n - 1) + 0x100000000ULL, n));
 }
 // func_001affe0: not yet matching (scheduling around the game's 64-bit divide calls); left as asm.
 
@@ -2452,7 +2452,7 @@ extern u8 D_01e4c864;
 extern u8 D_01e4c865;
 extern u8 D_01e4c866;
 extern u8 D_01e4c867;
-void func_003191f8(void);  // 0x003191f8: definition moved into src/libgcc/unwind-dw2.c
+void init_dwarf_reg_size_table(void);  // 0x003191f8: definition moved into src/libgcc/unwind-dw2.c
 
 // ---- 002fac40
 f32 scalbnf(f32, s32);  // float_round_abs
@@ -3611,11 +3611,11 @@ union unaligned3 {
     s32 s4;
     s64 s8;
 } __attribute__((__packed__));
-const u8* func_00316f38(const u8* p, u64* val);
-const u8* func_00316f70(const u8* p, s64* val);
+const u8* read_uleb128(const u8* p, u64* val);
+const u8* read_sleb128(const u8* p, s64* val);
 void func_002fd160(void) __attribute__((noreturn));
 
-const u8* func_00316fc8(u8 encoding, u32 base, const u8* p, u32* val);  // 0x00316fc8: definition moved into src/libgcc/unwind-dw2.c
+const u8* read_encoded_value_with_base(u8 encoding, u32 base, const u8* p, u32* val);  // 0x00316fc8: definition moved into src/libgcc/unwind-dw2.c
 
 // --------------------
 void* func_001050d8_x9233(u32) asm("func_001050d8");
@@ -5073,7 +5073,7 @@ s32 func_0030edb0__318290(void) asm("DIntr");
 void func_0030ee00__318290(void) asm("EIntr");
 extern u8 D_003191f0[];
 void func_002fdd68__318290(void*, void*, u32) asm("memcpy");
-s64 func_00318290(Ctx318290* dst, Ctx318290* src);  // 0x00318290: definition moved into src/libgcc/unwind-dw2.c
+s64 uw_install_context_1(Ctx318290* dst, Ctx318290* src);  // 0x00318290: definition moved into src/libgcc/unwind-dw2.c
 
 // --------------------
 // libgcc unwind-dw2.c execute_stack_op (early GCC 3.x version: DW_OP_swap/shl/shr/shra/xor
@@ -5099,16 +5099,16 @@ static inline unsigned int read_4u3172f0(const void* p) { const Unal3172f0* up =
 static inline int read_4s3172f0(const void* p) { const Unal3172f0* up = (const Unal3172f0*)p; return up->s4; }
 static inline unsigned long read_8u3172f0(const void* p) { const Unal3172f0* up = (const Unal3172f0*)p; return up->u8; }
 static inline unsigned long read_8s3172f0(const void* p) { const Unal3172f0* up = (const Unal3172f0*)p; return up->s8; }
-const unsigned char* func_00316f38__3172f0(const unsigned char*, UWord3172f0*) asm("func_00316f38");
-const unsigned char* func_00316f70__3172f0(const unsigned char*, USword3172f0*) asm("func_00316f70");
+const unsigned char* read_uleb128__3172f0(const unsigned char*, UWord3172f0*) asm("read_uleb128");
+const unsigned char* read_sleb128__3172f0(const unsigned char*, USword3172f0*) asm("read_sleb128");
 void func_002fd160__3172f0(void) asm("func_002fd160") __attribute__((noreturn));
-s64 func_00311dd0(s64, s64);
+s64 libgcc_divdi3(s64, s64);
 s64 __moddi3(s64, s64);
-#define read_uleb128 func_00316f38__3172f0
-#define read_sleb128 func_00316f70__3172f0
+#define read_uleb128 read_uleb128__3172f0
+#define read_sleb128 read_sleb128__3172f0
 #define abort func_002fd160__3172f0
 static inline UWord3172f0 GetGR3172f0(UCtx3172f0* context, int index) { return *(UWord3172f0*)context->reg[index]; }
-UWord3172f0 func_003172f0(const unsigned char* op_ptr, const unsigned char* op_end, UCtx3172f0* context, UWord3172f0 initial);  // 0x003172f0: definition moved into src/libgcc/unwind-dw2.c
+UWord3172f0 execute_stack_op(const unsigned char* op_ptr, const unsigned char* op_end, UCtx3172f0* context, UWord3172f0 initial);  // 0x003172f0: definition moved into src/libgcc/unwind-dw2.c
 #undef read_uleb128
 #undef read_sleb128
 #undef abort
@@ -5149,20 +5149,20 @@ union Unal317868 {
 static inline int read_1u317868(const void* p) { return *(const unsigned char*)p; }
 static inline int read_2u317868(const void* p) { const Unal317868* up = (const Unal317868*)p; return up->u2; }
 static inline unsigned int read_4u317868(const void* p) { const Unal317868* up = (const Unal317868*)p; return up->u4; }
-const unsigned char* func_00316f38(const unsigned char*, UWord317868*);
-const unsigned char* func_00316f70(const unsigned char*, USword317868*);
-u32 func_00316e88(unsigned char, UCtx317868*);
-const unsigned char* func_00316fc8(unsigned char, u32, const unsigned char*, u32*);
+const unsigned char* read_uleb128(const unsigned char*, UWord317868*);
+const unsigned char* read_sleb128(const unsigned char*, USword317868*);
+u32 base_of_encoded_value(unsigned char, UCtx317868*);
+const unsigned char* read_encoded_value_with_base(unsigned char, u32, const unsigned char*, u32*);
 void func_002fd160__317868(void) asm("func_002fd160") __attribute__((noreturn));
 static inline const unsigned char* read_encoded_value317868(UCtx317868* context, unsigned char encoding,
                                                             const unsigned char* p, u32* val)
 {
-    return func_00316fc8(encoding, func_00316e88(encoding, context), p, val);
+    return read_encoded_value_with_base(encoding, base_of_encoded_value(encoding, context), p, val);
 }
-#define read_uleb128 func_00316f38
-#define read_sleb128 func_00316f70
+#define read_uleb128 read_uleb128
+#define read_sleb128 read_sleb128
 #define abort func_002fd160__317868
-void func_00317868(const unsigned char* insn_ptr, const unsigned char* insn_end, UCtx317868* context, FState317868* fs);  // 0x00317868: definition moved into src/libgcc/unwind-dw2.c
+void execute_cfa_program(const unsigned char* insn_ptr, const unsigned char* insn_end, UCtx317868* context, FState317868* fs);  // 0x00317868: definition moved into src/libgcc/unwind-dw2.c
 #undef read_uleb128
 #undef read_sleb128
 #undef abort
@@ -5413,13 +5413,13 @@ struct UCtx3189e0 {
     UWord3189e0 args_size;
 };
 struct UExc3189e0 { u64 exception_class; void (*cleanup)(int, UExc3189e0*); UWord3189e0 private_1; UWord3189e0 private_2; };
-int func_00317d80_x13824(UCtx3189e0* context, FState3189e0* fs) asm("func_00317d80");
-void func_003181a0(UCtx3189e0* context, FState3189e0* fs);
-void func_003181f8(UCtx3189e0* context, void* outer_cfa, void* outer_ra);
-int func_00318908(UExc3189e0* exc, UCtx3189e0* context);
-long func_00318290__3189e0(UCtx3189e0* current, UCtx3189e0* target) asm("func_00318290");
+int func_00317d80_x13824(UCtx3189e0* context, FState3189e0* fs) asm("uw_frame_state_for");
+void uw_update_context(UCtx3189e0* context, FState3189e0* fs);
+void uw_init_context_1(UCtx3189e0* context, void* outer_cfa, void* outer_ra);
+int _Unwind_RaiseException_Phase2(UExc3189e0* exc, UCtx3189e0* context);
+long uw_install_context_1__3189e0(UCtx3189e0* current, UCtx3189e0* target) asm("uw_install_context_1");
 static inline u32 uw_identify_context3189e0 (UCtx3189e0 *context) { return (u32)context->ra; }
-int func_003189e0(UExc3189e0* exc);  // 0x003189e0: definition moved into src/libgcc/unwind-dw2.c
+int _Unwind_RaiseException(UExc3189e0* exc);  // 0x003189e0: definition moved into src/libgcc/unwind-dw2.c
 
 // --------------------
 // 4x4 matrix copy: hand-written lq/sq through t0-t3 (as in the original).
@@ -5710,7 +5710,7 @@ static inline int iszero313c58(Fp313c58* x) { return x->fclass == CLASS_ZERO313c
 #define LSHIFT313c58(a) { a = (a & 1) | (a >> 1); }
 #define IMPLICIT_1_313c58 ((u64)1 << 60)
 #define IMPLICIT_2_313c58 ((u64)1 << 61)
-Fp313c58* func_00313c58(Fp313c58* a, Fp313c58* b, Fp313c58* tmp);  // 0x00313c58: definition moved into src/libgcc/_addsub_df.c
+Fp313c58* _fpadd_parts(Fp313c58* a, Fp313c58* b, Fp313c58* tmp);  // 0x00313c58: definition moved into src/libgcc/_addsub_df.c
 #undef LSHIFT313c58
 #undef IMPLICIT_1_313c58
 #undef IMPLICIT_2_313c58
@@ -5731,7 +5731,7 @@ static inline int iszero313f98(Fp313f98* x) { return x->fclass == CLASS_ZERO313f
 #define LSHIFT313f98(a) { a = (a & 1) | (a >> 1); }
 #define IMPLICIT_1_313f98 ((u64)1 << 60)
 #define IMPLICIT_2_313f98 ((u64)1 << 61)
-Fp313f98* func_00313f98(Fp313f98* a, Fp313f98* b, Fp313f98* tmp);  // 0x00313f98: definition moved into src/libgcc/_mul_df.c
+Fp313f98* _fpmul_parts(Fp313f98* a, Fp313f98* b, Fp313f98* tmp);  // 0x00313f98: definition moved into src/libgcc/_mul_df.c
 #undef LSHIFT313f98
 #undef IMPLICIT_1_313f98
 #undef IMPLICIT_2_313f98
@@ -5776,14 +5776,14 @@ struct UCtx317fc8 {
     UWord317fc8 args_size;
 };
 struct UExc317fc8 { u64 exception_class; void (*cleanup)(int, UExc317fc8*); UWord317fc8 private_1; UWord317fc8 private_2; };
-const unsigned char* func_00316f38(const unsigned char*, UWord317fc8*);
-UWord317fc8 func_003172f0_x14819(const unsigned char* op_ptr, const unsigned char* op_end, UCtx317fc8* context, UWord317fc8 initial) asm("func_003172f0");
+const unsigned char* read_uleb128(const unsigned char*, UWord317fc8*);
+UWord317fc8 func_003172f0_x14819(const unsigned char* op_ptr, const unsigned char* op_end, UCtx317fc8* context, UWord317fc8 initial) asm("execute_stack_op");
 void func_002fd160__317fc8(void) asm("func_002fd160") __attribute__((noreturn));
 static inline UWord317fc8 _Unwind_GetGR317fc8 (UCtx317fc8 *context, int index)
 {
   return * (UWord317fc8 *) context->reg[index];
 }
-void func_00317fc8(UCtx317fc8* context, FState317fc8* fs);  // 0x00317fc8: definition moved into src/libgcc/unwind-dw2.c
+void uw_update_context_1(UCtx317fc8* context, FState317fc8* fs);  // 0x00317fc8: definition moved into src/libgcc/unwind-dw2.c
 
 // --------------------
 // libgcc unwind.inc _Unwind_Resume (GCC 3.2).
@@ -5825,12 +5825,12 @@ struct UCtx318fc0 {
     UWord318fc0 args_size;
 };
 struct UExc318fc0 { u64 exception_class; void (*cleanup)(int, UExc318fc0*); UWord318fc0 private_1; UWord318fc0 private_2; };
-void func_003181f8_x14925(UCtx318fc0* context, void* outer_cfa, void* outer_ra) asm("func_003181f8");
-int func_00318908_x14926(UExc318fc0* exc, UCtx318fc0* context) asm("func_00318908");
-int func_00318ca0(UExc318fc0* exc, UCtx318fc0* context);
-long func_00318290__318fc0(UCtx318fc0* current, UCtx318fc0* target) asm("func_00318290");
+void func_003181f8_x14925(UCtx318fc0* context, void* outer_cfa, void* outer_ra) asm("uw_init_context_1");
+int func_00318908_x14926(UExc318fc0* exc, UCtx318fc0* context) asm("_Unwind_RaiseException_Phase2");
+int _Unwind_ForcedUnwind_Phase2(UExc318fc0* exc, UCtx318fc0* context);
+long uw_install_context_1__318fc0(UCtx318fc0* current, UCtx318fc0* target) asm("uw_install_context_1");
 void func_002fd160__318fc0(void) asm("func_002fd160") __attribute__((noreturn));
-void func_00318fc0(UExc318fc0* exc);  // 0x00318fc0: definition moved into src/libgcc/unwind-dw2.c
+void _Unwind_Resume(UExc318fc0* exc);  // 0x00318fc0: definition moved into src/libgcc/unwind-dw2.c
 
 // --------------------
 // Model instance setup: construct members, point at the model data tables and reset the bounds.
@@ -5962,21 +5962,21 @@ struct Fde317d80 { u32 length; s32 CIE_delta; unsigned char pc_begin[1]; };
 struct Cie317d80 { u32 length; s32 CIE_id; u8 version; unsigned char augmentation[1]; };
 void* func_002fde18__317d80(void* p, s32 c, u32 n) asm("func_002fde18");
 Fde317d80* func_00101698(void* pc, UBases317d80* bases);
-const unsigned char* func_00317140(Cie317d80* cie, UCtx317d80* context, FState317d80* fs);
-void func_00317868__317d80(const unsigned char* insn, const unsigned char* end, UCtx317d80* context, FState317d80* fs) asm("func_00317868");
-u32 func_00316e20(unsigned char encoding);
-const unsigned char* func_00316f38(const unsigned char*, UWord317d80*);
-u32 func_00316e88__317d80(unsigned char, UCtx317d80*) asm("func_00316e88");
-const unsigned char* func_00316fc8(unsigned char, u32, const unsigned char*, u32*);
+const unsigned char* extract_cie_info(Cie317d80* cie, UCtx317d80* context, FState317d80* fs);
+void execute_cfa_program__317d80(const unsigned char* insn, const unsigned char* end, UCtx317d80* context, FState317d80* fs) asm("execute_cfa_program");
+u32 size_of_encoded_value(unsigned char encoding);
+const unsigned char* read_uleb128(const unsigned char*, UWord317d80*);
+u32 base_of_encoded_value__317d80(unsigned char, UCtx317d80*) asm("base_of_encoded_value");
+const unsigned char* read_encoded_value_with_base(unsigned char, u32, const unsigned char*, u32*);
 static inline const unsigned char* read_encoded_value317d80(UCtx317d80* context, unsigned char encoding, const unsigned char* p, u32* val)
 {
-  return func_00316fc8 (encoding, func_00316e88__317d80 (encoding, context), p, val);
+  return read_encoded_value_with_base (encoding, base_of_encoded_value__317d80 (encoding, context), p, val);
 }
 static inline Cie317d80* get_cie317d80(Fde317d80* f)
 {
   return (Cie317d80*) ((char*) &f->CIE_delta - f->CIE_delta);
 }
-int func_00317d80(UCtx317d80* context, FState317d80* fs);  // 0x00317d80: definition moved into src/libgcc/unwind-dw2.c
+int uw_frame_state_for(UCtx317d80* context, FState317d80* fs);  // 0x00317d80: definition moved into src/libgcc/unwind-dw2.c
 
 // --------------------
 // Menu teardown: free the windows, delete the helper objects and the item panel array.
@@ -6245,9 +6245,9 @@ struct FpN3143e0 { FpC3143e0 cls; u32 sign; s32 normal_exp; u64 fraction; };
 static inline s32 iszero3143e0(FpN3143e0* x) { return x->cls == FPC_ZERO; }
 static inline s32 isnan3143e0(FpN3143e0* x) { return x->cls == FPC_SNAN || x->cls == FPC_QNAN; }
 static inline s32 isinf3143e0(FpN3143e0* x) { return x->cls == FPC_INFINITY; }
-void func_003147a0_3143e0(u64*, FpN3143e0*) asm("func_003147a0");
-s32 func_003143e0(u64 arg_a);  // 0x003143e0: definition moved into src/libgcc/_df_to_si.c
-u32 func_00314508(u64 arg_a);  // 0x00314508: definition moved into src/libgcc/_df_to_usi.c
+void func_003147a0_3143e0(u64*, FpN3143e0*) asm("__unpack_d");
+s32 dptoli(u64 arg_a);  // 0x003143e0: definition moved into src/libgcc/_df_to_si.c
+u32 dptoul(u64 arg_a);  // 0x00314508: definition moved into src/libgcc/_df_to_usi.c
 
 // --------------------
 // Wait for VIF1 DMA / GIF DMA / VIF1 / VU1 idle, then start VIF1 DMA (chain mode) at tadr.
@@ -6325,8 +6325,8 @@ void func_002417a0();  // 0x002417a0: definition moved into src/anon/unit_0023f5
 // libgcc fp-bit.c (double): si_int_to_float
 enum FpC314330 { FPC2_SNAN, FPC2_QNAN, FPC2_ZERO, FPC2_NUMBER, FPC2_INFINITY };
 struct FpN314330 { FpC314330 cls; u32 sign; s32 normal_exp; u64 fraction; };
-u64 func_003146c8_314330(FpN314330*) asm("func_003146c8");
-u64 func_00314330(s32 arg_a);  // 0x00314330: definition moved into src/libgcc/_si_to_df.c
+u64 func_003146c8_314330(FpN314330*) asm("__pack_d");
+u64 litodp(s32 arg_a);  // 0x00314330: definition moved into src/libgcc/_si_to_df.c
 
 // --------------------
 struct E2abf40 { s8 key; u8 pad[11]; };
@@ -6472,7 +6472,7 @@ union FpU3146c8 { u64 value; struct { u64 fraction : 52; u32 exp : 11; u32 sign 
 static inline s32 isnan_3146c8(FpN314330* x) { return x->cls == FPC2_SNAN || x->cls == FPC2_QNAN; }
 static inline s32 isinf_3146c8(FpN314330* x) { return x->cls == FPC2_INFINITY; }
 static inline s32 iszero_3146c8(FpN314330* x) { return x->cls == FPC2_ZERO; }
-u64 func_003146c8(FpN314330* src);  // 0x003146c8: definition moved into src/libgcc/_pack_df.c
+u64 __pack_d(FpN314330* src);  // 0x003146c8: definition moved into src/libgcc/_pack_df.c
 
 // --------------------
 struct V2e2350 {

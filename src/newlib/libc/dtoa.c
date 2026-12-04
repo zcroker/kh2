@@ -26,13 +26,7 @@
  * Third-party code notice: rebuilt to match; not covered by this project's MIT License. */
 #include "newlib.h"
 
-asm("dpcmp = func_003142e0");
 asm("dpsub = __subdf3");
-asm("dpadd = func_00313e80");
-asm("dpmul = func_00313f40");
-asm("dpdiv = func_00314190");
-asm("litodp = func_00314330");
-asm("dptoli = func_003143e0");
 asm("_multadd = __multadd");
 asm("_hi0bits = func_00303e80");
 asm("_i2b = __i2b");

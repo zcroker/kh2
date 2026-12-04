@@ -29,7 +29,7 @@ void sceVu0RotMatrix(void *a, void *b, float *v);  // 0x002f4298: definition mov
 
 extern int func_00305a30(int);
 extern int func_00305aa0(void);
-extern int func_00310f38(int, int);
+extern int run_gp_callback_table(int, int);
 int func_0030ec50(void);  // 0x0030ec50: definition moved into src/sdk/iopreset.c
 
 struct S7118 { int a, b, c, d, e; };

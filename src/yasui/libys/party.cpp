@@ -454,14 +454,14 @@ static inline bool Flag(Obj* o)
     }
     return r;
 }
-double func_00313b80(f32) asm("func_00313b80");  // float_to_double
-s32 func_003142e0(double, double) asm("func_003142e0");  // double_compare
+double fptodp(f32) asm("fptodp");  // float_to_double
+s32 dpcmp(double, double) asm("dpcmp");  // double_compare
 
 s32 func_00175bb8(Obj* o)
 {
     QWord v = o->pos;
     bool ok = false;
-    if (0.0f < v.v[3] && (func_003142e0(func_00313b80(v.v[0]), 0.0) != 0 || v.v[2] != 0.0f)) ok = true;
+    if (0.0f < v.v[3] && (dpcmp(fptodp(v.v[0]), 0.0) != 0 || v.v[2] != 0.0f)) ok = true;
     bool no = !ok;
     if (no) return 0;
     if (Flag(o)) return 1;

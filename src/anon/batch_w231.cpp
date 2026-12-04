@@ -12,7 +12,7 @@ u32 func_00154b40(u32, u32);
 
 void func_0019cb48(W231S* s);  // 0x0019cb48: definition moved into src/anon/unit_0019ba60.cpp
 
-s64 func_00312db8(s64, s64);
+s64 __udivdi3(s64, s64);
 extern u32 D_003638d0;
 struct W231Sl { u8 pad[12]; u8 st; u8 b13; s8 b14; s8 b15; };
 void func_001e23b0(W231Sl* p, W231Sl* src);  // 0x001e23b0: definition moved into src/anon/unit_001e0cb8.cpp

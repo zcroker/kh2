@@ -54,8 +54,8 @@ s8 func_001eef68(s32, f32);
 void func_001ef038(u8* a0, W1840Arg8* a1, u8* a2);  // 0x001ef038: definition moved into src/anon/unit_001ec098.cpp
 extern f32 D_01e2c060;
 extern W1840Vec D_00363550;
-u64 func_00313b80(f32);
-u64 func_00313f40(u64, u64);
+u64 fptodp(f32);
+u64 dpmul(u64, u64);
 f32 __truncdfsf2(u64);
 f32 sinf(f32);
 W1840Vec* YS__OBJ__get_pos(W1840PathOwner*);

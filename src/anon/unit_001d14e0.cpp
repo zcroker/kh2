@@ -1050,8 +1050,8 @@ static inline f32 Normalize1d24(V1d24& v)
 struct O1d24 { u8 pad[16]; V1d24 v16; V1d24 dir; };
 struct G1d24 { u8 pad[224]; f32 speed; };
 extern G1d24* D_00352130 asm("D_00352130");
-double func_00313b80(f32) asm("func_00313b80");
-s32 func_003142e0(double, double) asm("func_003142e0");
+double fptodp(f32) asm("fptodp");
+s32 dpcmp(double, double) asm("dpcmp");
 V1d24 YS__OBJ__get_dir(O1d24*) asm("YS__OBJ__get_dir");
 void func_0016bd60_1d2418(O1d24*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
@@ -1059,7 +1059,7 @@ void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
 void YS__LMPLAYER__swim(O1d24* o) asm("YS__LMPLAYER__swim");
 void YS__LMPLAYER__swim(O1d24* o)
 {
-    if (0.0f < o->v16.w && (o->v16.x != 0.0f || func_003142e0(func_00313b80(o->v16.z), 0.0))) {
+    if (0.0f < o->v16.w && (o->v16.x != 0.0f || dpcmp(fptodp(o->v16.z), 0.0))) {
         o->dir = o->v16;
     } else {
         o->dir = YS__OBJ__get_dir(o);

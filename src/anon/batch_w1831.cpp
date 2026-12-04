@@ -47,11 +47,11 @@ struct W1831Body {
 
 extern "C" {
 // Soft-float double helpers (game copies). Declared const so gcc treats them like its own libcalls.
-u64 func_00313b80(f32) __attribute__((const));
+u64 fptodp(f32) __attribute__((const));
 u64 __subdf3(u64, u64) __attribute__((const));
-u64 func_00313e80(u64, u64) __attribute__((const));
+u64 dpadd(u64, u64) __attribute__((const));
 f32 __truncdfsf2(u64) __attribute__((const));
-s32 func_003142e0(u64, u64) __attribute__((const));
+s32 dpcmp(u64, u64) __attribute__((const));
 
 W1831QV* YS__OBJ__get_pos(W1831Obj*);
 s32 dk__Octree__intersectLine_2(W1831Seg, W1831QV*, s32);

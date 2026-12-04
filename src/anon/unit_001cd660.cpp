@@ -55,7 +55,7 @@ namespace n001cd7a8 {
 typedef struct { s32 lvl; s32 id; } W1572_Cand;
 extern u32 D_003638d0 asm("D_003638d0");
 s32 YS__OBJ__is_exist(s32) __asm__("_Z17YS__OBJ__is_existjjjj");
-u64 func_00312db8(u64, u64) asm("func_00312db8");
+u64 __udivdi3(u64, u64) asm("__udivdi3");
 static inline u8 W1572_Invalid(s32 id) {
     u8 r = 0;
     if (id == 0 || YS__OBJ__is_exist(id) == 0) r = 1;
@@ -83,8 +83,8 @@ s32 func_001cd7a8(W1572_Cand* arg) {
         u64 d;
         r = D_003638d0 * 0x10dcd;
         D_003638d0 = r;
-        d = func_00312db8((u64)(u32)(n - 1) + 0x100000000ULL, (u64)(u32)n);
-        return c[(s32)func_00312db8((u64)r, d)].id;
+        d = __udivdi3((u64)(u32)(n - 1) + 0x100000000ULL, (u64)(u32)n);
+        return c[(s32)__udivdi3((u64)r, d)].id;
     }
     return 0;
 }

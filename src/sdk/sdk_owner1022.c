@@ -7,7 +7,7 @@ extern struct D1324 D_01e353d0;
 extern char D_01e35400[];
 extern char D_01e35540[];
 extern void func_003058a0(int);
-extern int func_00310fe0(int, void *, void *);
+extern int sceDeci2Open(int, void *, void *);
 extern int func_00306900(int);
 extern void func_003069a8(void);
 int func_00306d88(void);  // 0x00306d88: definition moved into src/sdk/libkernl_00306698.c

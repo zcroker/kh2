@@ -45,7 +45,7 @@ void func_00230260(W2367Vec3* a, W2367Vec3* b, W2367Vec3* out);  // 0x00230260: 
 
 // libsupc++ __cxa_end_catch (eh_catch.cc, GCC 3.2).
 W2367CxaEhGlobals* __cxa_get_globals_fast(void);              // __cxa_get_globals_fast
-void func_00319190(W2367UnwindException*);           // _Unwind_DeleteException
+void _Unwind_DeleteException(W2367UnwindException*);           // _Unwind_DeleteException
 void func_002fd160(void) __attribute__((noreturn));  // std::terminate
 void __cxa_end_catch(void);  // 0x00316750: definition moved into src/libsupc++/eh_catch.cpp
 }

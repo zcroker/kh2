@@ -432,14 +432,14 @@ void Tz__LightCur__Create(O28d1c0* o, s32 id, u32 a, u32 b, u32 bank, s16* src)
 // 0028d2a0 (from src/anon/batch_w62.cpp)
 namespace n0028d2a0 {
 void dk__Sprite__update(void) asm("dk__Sprite__update");
-double func_00313b80(f32) asm("func_00313b80");
-s32 func_003142e0(double, double) asm("func_003142e0");
+double fptodp(f32) asm("fptodp");
+s32 dpcmp(double, double) asm("dpcmp");
 extern f32 D_00349e10 asm("D_00349e10");
 void func_0028d2a0(u8* p) asm("func_0028d2a0");
 void func_0028d2a0(u8* p) {
     if (*(u32*)(p + 12) & 0x100) return;
     dk__Sprite__update();
-    if (func_003142e0(0.0, func_00313b80(*(f32*)(p + 416))) > 0) return;
+    if (dpcmp(0.0, fptodp(*(f32*)(p + 416))) > 0) return;
     if (*(f32*)(p + 416) < 30.0f) {
         *(f32*)(p + 416) += D_00349e10;
         if (30.0f < *(f32*)(p + 416)) *(f32*)(p + 416) = 30.0f;
@@ -469,8 +469,8 @@ void func_00138c50(Obj28d*, s32*, s32*) asm("func_00138c50");
 s32 func_0023aa18(Sub28d*) asm("func_0023aa18");
 s32 func_0023aa38(Sub28d*) asm("func_0023aa38");
 void func_0023a9c0(Sub28d*, s32*, s32*) asm("func_0023a9c0");
-double func_00313b80(f32) asm("func_00313b80");
-s32 func_003142e0(double, double) asm("func_003142e0");
+double fptodp(f32) asm("fptodp");
+s32 dpcmp(double, double) asm("dpcmp");
 f32 func_0028f1e0(f32*, f32*, f32) asm("func_0028f1e0");
 void YI__SEQUENCE__Draw(Sub28d*) asm("YI__SEQUENCE__Draw");
 void func_0028d320(Obj28d* o) asm("func_0028d320");
@@ -526,7 +526,7 @@ void func_0028d320(Obj28d* o)
     {
         f32 t = o->t;
         f32 dur = 30.0f;
-        if (func_003142e0(0.0, func_00313b80(dur - t)) <= 0) {
+        if (dpcmp(0.0, fptodp(dur - t)) <= 0) {
             f32 ex = o->dx - o->sx;
             f32 ey = o->dy - o->sy;
             f32 f = func_0028f1e0(D_00374448, D_00374448 + 4, t / dur);
@@ -1640,8 +1640,6 @@ void func_0028ebf8(Obj* o)
 // 0028edf0 (was gap, written for the unit): Tz::MultiSeq draw pass: positions and colours of each sequence
 namespace n0028edf0 {
 // gcc's soft-float libcalls bound to the game's copies
-asm("fptodp = func_00313b80");
-asm("dpmul = func_00313f40");
 asm("dptofp = __truncdfsf2");
 struct Seq { u8 p0[280]; f32 r; f32 g; f32 b; u8 p124[36]; s32 x; s32 y; u8 p150[24]; s32 ox; s32 oy; u8 p170[8]; Seq* parent; };
 struct Obj { void* vt; u8 p4[8]; u32 flags; u8 p10[8]; s32 n; s32 x; s32 y; s32 ox; s32 oy; u8 p2c[4]; u8* sub; s32 align; Seq* ents; };

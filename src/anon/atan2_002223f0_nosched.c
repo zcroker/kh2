@@ -4,8 +4,8 @@
    literal pools). Needs a Makefile rule *_nosched.c: CFLAGS += -fno-schedule-insns. Plain C. */
 #include "../common/types.h"
 double atan(double); /* atan */
-double func_00313b80(f32) __attribute__((const));            /* __extendsfdf2 */
-double func_00313e80(double, double) __attribute__((const)); /* __adddf3 */
+double fptodp(f32) __attribute__((const));            /* __extendsfdf2 */
+double dpadd(double, double) __attribute__((const)); /* __adddf3 */
 double __subdf3(double, double) __attribute__((const)); /* __subdf3 */
 f32 __truncdfsf2(double) __attribute__((const));            /* __truncdfsf2 */
 typedef struct { f32 x, y; } V2_002223f0;
@@ -16,10 +16,10 @@ s32 func_002223f0(V2_002223f0* p, f32* out) {
     f32 r;
     if (m > 0.0f) {
         if (x > 0.0f) r = 0.0f; else r = -0x1.921fb4p+1f;
-        r = __truncdfsf2(func_00313e80(func_00313b80(r), atan(func_00313b80(y / x))));
+        r = __truncdfsf2(dpadd(fptodp(r), atan(fptodp(y / x))));
     } else if (m < 0.0f) {
         r = y > 0.0f ? 0x1.921fb4p+0f : -0x1.921fb4p+0f;
-        r = __truncdfsf2(__subdf3(func_00313b80(r), atan(func_00313b80(x / y))));
+        r = __truncdfsf2(__subdf3(fptodp(r), atan(fptodp(x / y))));
     } else if (x != 0.0f) {
         if (x > 0.0f) r = 0.0f; else r = 0x1.921fb4p+1f;
     } else if (y != 0.0f) {

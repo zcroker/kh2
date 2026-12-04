@@ -191,8 +191,8 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 u8* func_0016bba8(u8*, s32, u8*) asm("func_0016bba8");
 u8* func_0016bba8(u8*, s32, u8*) asm("func_0016bba8");
-double func_00313b80(f32) asm("func_00313b80");
-s32 func_003142e0(double, double) asm("func_003142e0");
+double fptodp(f32) asm("fptodp");
+s32 dpcmp(double, double) asm("dpcmp");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 s32 func_001c0ce8(u8*) asm("func_001c0ce8");
 s32 func_002e9a78(void* self, u8* o, s32 k) asm("func_002e9a78");
@@ -262,7 +262,7 @@ void func_002e9d08(S2e9d08* s, u32* res, V2e9d08* origin, V2e9d08* dir, u8 neare
             if (s->maxAng < k) {
                 f32 a = func_002f8ad0(dir->x, dir->z) - func_002f8ad0(d.x, d.z);
                 a = func_0017ce10(a);
-                if (func_003142e0(func_00313b80(a), 0.0) < 0) a = -a;
+                if (dpcmp(fptodp(a), 0.0) < 0) a = -a;
                 if (s->maxAng <= a) continue;
             }
             if (!nearest) v = -len;

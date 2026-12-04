@@ -10,6 +10,6 @@ typedef s32 (*Pers)(s32, s32, u64, void*, struct UwCtx*);
 struct UwFs { u8 pad[2840]; s64 cfa_offset; u64 cfa_reg; u8 pad2[4]; s32 cfa_how; void* pc; Pers personality; u8 pad3[24]; };
 struct UwExc { u64 exception_class; void* cleanup; u64 private_1; u64 private_2; };
 typedef s32 (*StopFn)(s32, s32, u64, struct UwExc*, struct UwCtx*, void*);
-s32 func_00317d80(struct UwCtx*, struct UwFs*);
-void func_003181a0(struct UwCtx*, struct UwFs*);
-s32 func_00318ca0(struct UwExc* exc, struct UwCtx* context);  // 0x00318ca0: definition moved into src/libgcc/unwind-dw2.c
+s32 uw_frame_state_for(struct UwCtx*, struct UwFs*);
+void uw_update_context(struct UwCtx*, struct UwFs*);
+s32 _Unwind_ForcedUnwind_Phase2(struct UwExc* exc, struct UwCtx* context);  // 0x00318ca0: definition moved into src/libgcc/unwind-dw2.c

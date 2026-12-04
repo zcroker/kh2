@@ -36,5 +36,5 @@ unsigned int sceSifQueryMaxFreeMemSize(void);  // 0x0030db90: definition moved i
 
 unsigned int sceSifQueryTotalFreeMemSize(void);  // 0x0030dc00: definition moved into src/sdk/iopheap.c
 
-extern unsigned long func_00312db8(unsigned long, unsigned long);
+extern unsigned long __udivdi3(unsigned long, unsigned long);
 unsigned long TimerUSec2BusClock(unsigned int s, unsigned int u);  // 0x00310890: definition moved into src/sdk/libkernl_00310048.c

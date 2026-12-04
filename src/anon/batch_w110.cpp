@@ -145,14 +145,14 @@ struct UwFrameState {
 union Unaligned { void* p; } __attribute__((packed));
 extern "C" {
 u32 strlen(const u8*);  // strlen
-const u8* func_00316f38(const u8*, u64*);  // varint64_decode
-const u8* func_00316f70(const u8*, s64*);
-u32 func_00316e88(u8, void*);  // classify_subtype_c
-const u8* func_00316fc8(u8, u32, const u8*, u32*);
+const u8* read_uleb128(const u8*, u64*);  // varint64_decode
+const u8* read_sleb128(const u8*, s64*);
+u32 base_of_encoded_value(u8, void*);  // classify_subtype_c
+const u8* read_encoded_value_with_base(u8, u32, const u8*, u32*);
 static inline const u8* read_encoded_value(void* context, u8 encoding, const u8* p, u32* val) {
-    return func_00316fc8(encoding, func_00316e88(encoding, context), p, val);
+    return read_encoded_value_with_base(encoding, base_of_encoded_value(encoding, context), p, val);
 }
-const u8* func_00317140(DwCie* cie, void* context, UwFrameState* fs);  // 0x00317140: definition moved into src/libgcc/unwind-dw2.c
+const u8* extract_cie_info(DwCie* cie, void* context, UwFrameState* fs);  // 0x00317140: definition moved into src/libgcc/unwind-dw2.c
 }
 
 struct ListCur {

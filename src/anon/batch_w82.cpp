@@ -369,9 +369,9 @@ extern "C" {
 void func_002e2a30(u8*, Vec82*, u8*, u8*);
 f32 Ts__ACTION_LIB__HeightFromFloor(u32);
 f32 fabsf(f32);  // fabsf
-double func_00313b80(f32);  // float_to_double
-double func_00313e80(double, double);  // double_div
-s32 func_003142e0(double, double);  // double_compare
+double fptodp(f32);  // float_to_double
+double dpadd(double, double);  // double_div
+s32 dpcmp(double, double);  // double_compare
 
 // 002e2940: moved to src/anon/unit_002e1908.cpp
 

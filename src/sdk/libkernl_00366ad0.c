@@ -22,7 +22,7 @@ static __inline__ int alloc_id(void)
     return -1;
 }
 
-int func_00366ad0(unsigned short time, Fn callback, void *common)
+int kernel_SetAlarm(unsigned short time, Fn callback, void *common)
 {
     int target, now;
     int id, pos;

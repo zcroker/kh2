@@ -900,7 +900,7 @@ s32 sa__EVENT__checkStart(s32) asm("sa__EVENT__checkStart");
 u8* func_00227d10(s32) asm("func_00227d10");
 void YS__OBJ__is_valid(void*) asm("YS__OBJ__is_valid");
 // list_contains_ptr
-double func_00313b80(f32) asm("func_00313b80");
+double fptodp(f32) asm("fptodp");
 // float_to_double
 double func_002f83f0(double) asm("func_002f83f0");
 f32 __truncdfsf2(double) asm("__truncdfsf2");
@@ -916,13 +916,13 @@ void sa__EVENT__set_mirror_seq(Rot* r) {
     Hold* v = (Hold*)func_00227d10(r->b);
     YS__OBJ__is_valid(v->o);  // list_contains_ptr
     f32* o = v->o;
-    o[12] = __truncdfsf2(func_002f83f0(func_00313b80(o[12])));  // double_trunc
+    o[12] = __truncdfsf2(func_002f83f0(fptodp(o[12])));  // double_trunc
     if (r->nx) { v->o[12] = -v->o[12];  }
     o = v->o;
-    o[13] = __truncdfsf2(func_002f83f0(func_00313b80(o[13])));  // double_trunc
+    o[13] = __truncdfsf2(func_002f83f0(fptodp(o[13])));  // double_trunc
     if (r->ny) { v->o[13] = -v->o[13];  }
     o = v->o;
-    o[14] = __truncdfsf2(func_002f83f0(func_00313b80(o[14])));  // double_trunc
+    o[14] = __truncdfsf2(func_002f83f0(fptodp(o[14])));  // double_trunc
     if (r->nz) v->o[14] = -v->o[14];
 }
 }  // namespace n0022e4f0

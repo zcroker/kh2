@@ -26,8 +26,8 @@ struct P;
 struct Obj { struct VT { void* a; void* b; void (*f)(Obj*, P*, V4*); }* vt; };
 struct P { u8 p0[12]; Obj* o12; u8 p1[280 - 16]; f32 f280; u8 p2[320 - 284]; u8 m320[2992 - 320]; f32 f2992;
     u8 p3[3024 - 2996]; V4 v3024; u8 p4[3176 - 3040]; T* t; };
-u64 func_00313b80(f32) asm("func_00313b80");
-s32 func_003142e0(u64, u64) asm("func_003142e0");
+u64 fptodp(f32) asm("fptodp");
+s32 dpcmp(u64, u64) asm("dpcmp");
 f32 func_0010e7e0(P*, s32) asm("func_0010e7e0");
 void YS__FRIEND__attack_(void) asm("YS__FRIEND__attack_");
 void YS__MOTION__start_2(void*, u32, f32, f32) asm("YS__MOTION__start_2");
@@ -36,7 +36,7 @@ void func_001109c8(P* p) asm("func_001109c8");
 void func_001109c8(P* p) {
     T* t = p->t;
     if (t) {
-        if (func_003142e0(func_00313b80(t->f32_), 0)) {
+        if (dpcmp(fptodp(t->f32_), 0)) {
             f32 d = t->f32_ - p->f2992;
             f32 c;
             if (d < 0.0f) c = 0.0f;

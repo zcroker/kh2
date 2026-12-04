@@ -120,7 +120,7 @@ int func_00306760(int tid, int arg)
 /* Sony PS2 Runtime Library 3.0.0: libkernl (EE kernel wrappers). Built with ee-gcc 2.9-991111 -O2 -G0. */
 typedef unsigned int u32;
 
-extern int* func_00316d08(void);
+extern int* __errno(void);
 
 extern void func_00305650(int);
 int func_003068d8(int a, int b, int c, int d) { func_00305650(d); asm volatile("sync.l; ei"); return 0; }
@@ -142,7 +142,7 @@ Hdr* func_00306900(int x)
 }
 
 /* Sony PS2 Runtime Library 3.0.0: libkernl. Built with ee-gcc 2.9-991111 -O2 -G0. */
-extern int* func_00316d08(void);
+extern int* __errno(void);
 
 typedef struct { int size; int count; int pad8; char *wp; char buf[1]; } Ring;
 void func_00306928(Ring *r)
@@ -165,8 +165,8 @@ void func_00306968(RingR *r)
 typedef struct { int sock; volatile int wlen; volatile int rlen; volatile int busy; char *wbuf; char *rbuf; Ring *ring; } TI;
 
 extern void sio_printf(const char *fmt, ...);
-extern int func_00311100(int, char *, unsigned short);
-extern int func_00311138(int, char *, unsigned short);
+extern int sceDeci2ExRecv(int, char *, unsigned short);
+extern int sceDeci2ExSend(int, char *, unsigned short);
 void func_003069a8(int ev, int param, TI *ti)
 {
     int i;
@@ -179,7 +179,7 @@ void func_003069a8(int ev, int param, TI *ti)
             if ((unsigned)(ti->rlen + param) > 320)
                 sio_printf("TTY: packet size larger than expect\n");
             k = ti->rlen;
-            i = func_00311100(ti->sock, ti->rbuf + k, param);
+            i = sceDeci2ExRecv(ti->sock, ti->rbuf + k, param);
             if (i < 0)
                 sio_printf("TTY: receive error");
             ti->rlen += i;
@@ -193,7 +193,7 @@ void func_003069a8(int ev, int param, TI *ti)
         }
         break;
     case 3:
-        n = func_00311138(ti->sock, ti->wbuf, ti->wlen);
+        n = sceDeci2ExSend(ti->sock, ti->wbuf, ti->wlen);
         if (n < 0) {
             sio_printf("TTY: send err %d\n", n);
             ti->busy = 0;
@@ -216,8 +216,8 @@ extern Kp D_01e353d0_k asm("D_01e353d0");
 extern char D_01e35400[];
 extern int DIntr(void);
 
-extern int func_00311050(int, char);
-extern void func_00311080(int);
+extern int sceDeci2ReqSend(int, char);
+extern void sceDeci2Poll(int);
 int func_00306b40(const char *src, int n)
 {
     int cnt = 0;
@@ -247,14 +247,14 @@ int func_00306b40(const char *src, int n)
     }
     D_01e353d0_k.size = i + 12;
     *(short *)buf = D_01e353d0_k.size;
-    if (func_00311050(D_01e353d0_k.id, buf[7]) < 0) {
+    if (sceDeci2ReqSend(D_01e353d0_k.id, buf[7]) < 0) {
         D_01e353d0_k.busy = 0;
         if (s)
             EIntr();
         return -1;
     }
     while (D_01e353d0_k.busy)
-        func_00311080(D_01e353d0_k.id);
+        sceDeci2Poll(D_01e353d0_k.id);
     if (s)
         EIntr();
     return cnt;
@@ -287,7 +287,7 @@ extern struct D1324 D_01e353d0_d asm("D_01e353d0");
 extern char D_01e35400[];
 extern char D_01e35540[];
 extern void func_003058a0(int);
-extern int func_00310fe0(int, void *, void *);
+extern int sceDeci2Open(int, void *, void *);
 
 
 int func_00306d88(void)
@@ -295,7 +295,7 @@ int func_00306d88(void)
     struct D1324 *d = &D_01e353d0_d;
     struct H1324 *h;
     func_003058a0(0);
-    D_01e353d0_d.id = func_00310fe0(0x210, d, (void *)func_003069a8);
+    D_01e353d0_d.id = sceDeci2Open(0x210, d, (void *)func_003069a8);
     if (D_01e353d0_d.id < 0)
         return 0;
     d->c = 0;

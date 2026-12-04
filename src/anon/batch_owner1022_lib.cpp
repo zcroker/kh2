@@ -8,5 +8,5 @@ extern "C" {
 // libsupc++ eh_catch.cc: std::uncaught_exception()
 struct EhGlobals3167d0 { void* caughtExceptions; u32 uncaughtExceptions; };
 EhGlobals3167d0* __cxa_get_globals(void); // __cxa_get_globals
-bool func_003167d0(void);  // 0x003167d0: definition moved into src/libsupc++/eh_catch.cpp
+bool std__uncaught_exception(void);  // 0x003167d0: definition moved into src/libsupc++/eh_catch.cpp
 }

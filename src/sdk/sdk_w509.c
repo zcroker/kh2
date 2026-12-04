@@ -31,8 +31,8 @@ int func_0030ef20(int i);  // 0x0030ef20: definition moved into src/sdk/libkernl
 
 extern int func_00305a50(int, void *);
 struct A3 { int a; int b; int c; };
-int func_00311100(int a, int b, unsigned short c);  // 0x00311100: definition moved into src/sdk/libkernl_00310fe0.c
-int func_00311138(int a, int b, unsigned short c);  // 0x00311138: definition moved into src/sdk/libkernl_00310fe0.c
+int sceDeci2ExRecv(int a, int b, unsigned short c);  // 0x00311100: definition moved into src/sdk/libkernl_00310fe0.c
+int sceDeci2ExSend(int a, int b, unsigned short c);  // 0x00311138: definition moved into src/sdk/libkernl_00310fe0.c
 
 extern int func_00307ee8();
 extern int kprintf_vformat(void *, void *, int, int, int);

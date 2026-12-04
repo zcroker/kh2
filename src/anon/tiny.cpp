@@ -649,11 +649,11 @@ void func_002eda30(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002eda30: definition m
 
 u32 func_002f1888(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002f1888: definition moved into src/anon/unit_002f17e0.cpp
 
-u32 func_00316d08(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00316d08: definition moved into src/newlib/libc/errno.c
+u32 __errno(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00316d08: definition moved into src/newlib/libc/errno.c
 
-u32 func_00317128(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00317128: definition moved into src/libgcc/unwind-dw2.c
+u32 _Unwind_GetRegionStart(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00317128: definition moved into src/libgcc/unwind-dw2.c
 
-void func_003191f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003191f0: definition moved into src/libgcc/unwind-dw2.c
+void _Unwind_SetIP(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003191f0: definition moved into src/libgcc/unwind-dw2.c
 
 void func_0031ae00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031ae00: definition moved into src/anon/unit_003197d0.cpp
 
@@ -947,13 +947,13 @@ u32 sceGsGetGParam(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002f1fa8: definition m
 
 u32 func_003037b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003037b0: definition moved into src/newlib/libc/locale.c
 
-void func_003155e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003155e8: definition moved into src/libsupc++/tinfo.cpp
+void std__type_info__base_dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003155e8: definition moved into src/libsupc++/tinfo.cpp
 
-void func_003167f8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003167f8: definition moved into src/libsupc++/eh_exception.cpp
+void std__exception__base_dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003167f8: definition moved into src/libsupc++/eh_exception.cpp
 
-u32 func_00316e00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00316e00: definition moved into src/libgcc/ee-gthr.c
+u32 __gthread_get_ee_key_value(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00316e00: definition moved into src/libgcc/ee-gthr.c
 
-u32 func_00316e10(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00316e10: definition moved into src/libgcc/ee-gthr.c
+u32 __gthread_get_ee_key_use(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00316e10: definition moved into src/libgcc/ee-gthr.c
 
 void func_0031a840(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031a840: definition moved into src/anon/unit_003197d0.cpp
 

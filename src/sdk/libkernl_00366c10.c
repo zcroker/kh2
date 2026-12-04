@@ -10,7 +10,7 @@ extern Alarm D_80076740[];
 extern int func_00076038(int, int);
 extern void func_00076460(int);
 
-int func_00366c10(int id)
+int kernel_ReleaseAlarm(int id)
 {
     int i, j;
     int ret = -1;

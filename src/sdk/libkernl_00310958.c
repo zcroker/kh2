@@ -5,8 +5,8 @@
  * this project's MIT License. */
 
 /* ---- 0x310958 (gap) */
-extern unsigned long func_00311cc0(float);
+extern unsigned long __fixunssfdi(float);
 unsigned long func_00310958(float usec)
 {
-    return func_00311cc0(147456000.0f / usec);
+    return __fixunssfdi(147456000.0f / usec);
 }

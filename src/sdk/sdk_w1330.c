@@ -3,7 +3,7 @@ typedef struct { unsigned short id; short pad; int a, b, c, d; } E20;
 extern int D_80076700;
 extern E20 D_80076740[];
 extern int func_00076038(int, int);
-int func_003669c8(int arg0, int arg1) {
+int alarm_find_insert_slot(int arg0, int arg1) {
     int i, j;
     for (i = 0; i < D_80076700; i++) {
         if (arg1 < func_00076038(arg0, D_80076740[i].id)) {

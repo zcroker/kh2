@@ -1812,7 +1812,7 @@ void func_00319930(u32 a0);  // 0x00319930: definition moved into src/anon/unit_
 
 void func_003199d0(u32 a0);  // 0x003199d0: definition moved into src/anon/unit_003197d0.cpp
 
-void func_003181a0(u32 a0, u32 a1);  // 0x003181a0: definition moved into src/libgcc/unwind-dw2.c
+void uw_update_context(u32 a0, u32 a1);  // 0x003181a0: definition moved into src/libgcc/unwind-dw2.c
 
 void func_0031d8f8(u32 self);  // 0x0031d8f8: definition moved into src/anon/unit_0031b9e0.cpp
 

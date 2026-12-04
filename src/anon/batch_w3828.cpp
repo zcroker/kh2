@@ -23,8 +23,8 @@ s32 func_002eaf40(u8*);
 void func_00190128(B3*);
 void func_00190878(B3*, s32, s32);
 s32 func_001bd3e0(s32, s32, s32, B3*, s32, s32);
-double func_00313b80(f32) __attribute__((const));
-s32 func_003142e0(double, double) __attribute__((const));
+double fptodp(f32) __attribute__((const));
+s32 dpcmp(double, double) __attribute__((const));
 
 static inline __attribute__((always_inline)) void vsub(const V3* a, const V3* b, V3* d) {
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%2)\n\t.set reorder"

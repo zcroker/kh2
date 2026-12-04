@@ -1,8 +1,6 @@
 /* 001f46f8: partMng particle colour/size update (C, -fno-strict-aliasing). Parameter and particle colours share struct type C46 so gcc lets parameter loads pass stores of other fields. fdiv46 is a non-volatile "nop;nop;div.s" asm helper (partial asm): non-volatile so it is not a scheduling barrier, which fixes the last lhu/addu order. */
 #include "../common/types.h"
 typedef unsigned int u128_46 __attribute__((mode(TI)));
-asm("dpmul = func_00313f40");
-asm("litodp = func_00314330");
 asm("dptofp = __truncdfsf2");
 
 typedef struct { u16 r, g, b, a; } C46;

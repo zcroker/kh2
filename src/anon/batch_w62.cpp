@@ -235,8 +235,8 @@ s16* func_0028ac98(u8*, u32);  // lookup_by_index_align
 s32 func_0028ae98(u8* p, u32 i);  // 0x0028ae98: definition moved into src/anon/unit_00288b00.cpp
 
 void dk__Sprite__update(void);
-double func_00313b80(f32);  // float_to_double
-s32 func_003142e0(double, double);  // double_compare
+double fptodp(f32);  // float_to_double
+s32 dpcmp(double, double);  // double_compare
 extern f32 D_00349e10;
 void func_0028d2a0(u8* p);  // 0028d2a0: moved to src/anon/unit_0028c878.cpp
 
@@ -267,9 +267,9 @@ void func_002eb9d8(u8*, u8*, u32, f32);
 void func_002fde18(void*, s32, u32);
 struct UwCtx { u8 pad[708]; void* cfa; u32 ra; u8 pad2[28]; };
 struct UwFs { u8 pad[2840]; s64 cfa_offset; u64 cfa_reg; u8 pad2[4]; s32 cfa_how; u8 pad3[32]; };
-s32 func_00317d80(UwCtx*, UwFs*);
-void func_00317fc8(UwCtx*, UwFs*);
+s32 uw_frame_state_for(UwCtx*, UwFs*);
+void uw_update_context_1(UwCtx*, UwFs*);
 // uw_init_context_1: unwind context for the caller's frame.
-void func_003181f8(UwCtx* ctx, void* outer_cfa, u32 outer_ra);  // 0x003181f8: definition moved into src/libgcc/unwind-dw2.c
+void uw_init_context_1(UwCtx* ctx, void* outer_cfa, u32 outer_ra);  // 0x003181f8: definition moved into src/libgcc/unwind-dw2.c
 
 }

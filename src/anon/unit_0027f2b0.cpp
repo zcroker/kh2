@@ -1886,8 +1886,8 @@ s32 YI__LAYOUT__SearchSequence(s32, s32, s32) asm("YI__LAYOUT__SearchSequence");
 void func_001396b0(u8*) asm("func_001396b0");
 void func_0031a260(u8*, s32) asm("func_0031a260");
 void func_0031ac78(u8*, s32) asm("func_0031ac78");
-u64 func_00313b80(f32) asm("func_00313b80");
-u64 func_00314190(u64, u64)  asm("func_00314190")__attribute__((const));
+u64 fptodp(f32) asm("fptodp");
+u64 dpdiv(u64, u64)  asm("dpdiv")__attribute__((const));
 f32 __truncdfsf2(u64) asm("__truncdfsf2");
 extern s32 D_0035f270 asm("D_0035f270");
 extern s32 D_0035f274 asm("D_0035f274");
@@ -1939,9 +1939,9 @@ void Tz__ItemPicDraw__Create(s32 arg0) {
     if (n <= 0) n = 100;
     u8* s = D_0035f290 + 0x18;
     *(u32*)(s + 0xb8) |= 8;
-    u64 d = func_00313b80((f32)n);
+    u64 d = fptodp((f32)n);
     u8* q = D_0035f290;
-    *(f32*)(q + 0x180) = __truncdfsf2(func_00314190(d, 0x4059000000000000ULL));
+    *(f32*)(q + 0x180) = __truncdfsf2(dpdiv(d, 0x4059000000000000ULL));
     D_0035f290[0x195] = 1;
     func_001396b0(D_0035f290);
 }

@@ -167,14 +167,14 @@ void func_002e8290(S2e8290* p);  // 0x002e8290: definition moved into src/anon/u
 void** func_0010c7e8(u32);
 // 002f07c8: moved to src/naka/libkn/trapfunctions.cpp
 
-// Never returns: func_00315440 does not come back.
-void func_00316d18(void*, u32);
-void func_00315440(void) __attribute__((noreturn));
+// Never returns: std__terminate does not come back.
+void fputs(void*, u32);
+void std__terminate(void) __attribute__((noreturn));
 extern u8 D_003785f8;
 extern u8* D_00365c48;
-void func_003155c0(void);  // 0x003155c0: definition moved into src/libsupc++/pure.cpp
+void __cxa_pure_virtual(void);  // 0x003155c0: definition moved into src/libsupc++/pure.cpp
 
-u32 func_003160e0(u32* a, u32* b, u32 c, u32* d);  // 0x003160e0: definition moved into src/libsupc++/tinfo.cpp
+u32 __class_type_info____do_upcast_result(u32* a, u32* b, u32 c, u32* d);  // 0x003160e0: definition moved into src/libsupc++/tinfo.cpp
 
 }
 

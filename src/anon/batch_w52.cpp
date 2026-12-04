@@ -141,7 +141,7 @@ void func_001af360(u32);
 // 001bbc30: moved to src/yasui/libys/mission.cpp
 
 s32 func_001c8bb8(s8*);
-u64 func_00312db8(u64, u64);  // libgcc 64-bit unsigned divide
+u64 __udivdi3(u64, u64);  // libgcc 64-bit unsigned divide
 extern u32 D_003638d0;
 // Picks a random entry from the list filled by func_001c8bb8.
 // 0x1c8c38: moved to src/yasui/libys/summon.cpp

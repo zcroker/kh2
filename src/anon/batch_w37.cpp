@@ -231,9 +231,9 @@ s32 func_002ee040(u8* p);  // 0x002ee040: definition moved into src/anon/unit_00
 
 void sceVu0CopyVector(void*, u32);  // memcpy16
 
-s32 func_003160e0(void*, u32, u32, u32);
+s32 __class_type_info____do_upcast_result(void*, u32, u32, u32);
 typedef s32 (*VFn4)(void*, u32, u32, u32);
-s32 func_00316110(u8* a, u32 b, u32 c, u32 d);  // 0x00316110: definition moved into src/libsupc++/tinfo.cpp
+s32 __si_class_type_info____do_upcast(u8* a, u32 b, u32 c, u32 d);  // 0x00316110: definition moved into src/libsupc++/tinfo.cpp
 
 void func_00239870(void*);
 extern u8 D_003485b0[];

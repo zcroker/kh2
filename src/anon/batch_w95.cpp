@@ -445,7 +445,7 @@ u8 YS__OBJENTRY__GetCacheBuffStatus(u32, u32);
 u8* func_0016e920(u32);
 s32 func_00182690(f32);
 u32 func_0016a020(u32);
-u64 func_00312db8(u64, u64);
+u64 __udivdi3(u64, u64);
 }
 // Pick a random member among the eligible party slots.
 u32 Ts__SUMMON_ENEMY__Get(u32 a, u32, u32, u32);  // 0x002ed8e0: definition moved into src/anon/unit_002ecdb0.cpp

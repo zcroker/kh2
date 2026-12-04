@@ -302,8 +302,8 @@ void func_002d5e50(u8* self);  // 0x002d5e50: definition moved into src/anon/uni
 // 002ed738
 s32 func_00190140(void*);
 f32 YS__TARGET__get_dist(void*, void*);
-double func_00313b80(f32);  // float_to_double
-s32 func_003142e0(double, double);  // double_compare
+double fptodp(f32);  // float_to_double
+s32 dpcmp(double, double);  // double_compare
 void func_002ed630(void*);
 void func_002ed720(void*);
 u32 func_002ed830(void*);

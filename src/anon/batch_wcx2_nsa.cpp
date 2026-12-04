@@ -797,8 +797,8 @@ s32 func_001c5c08(N1c6460*);
 void func_001c6310(N1c6460*);
 s32 func_001dbd68(N1c6460*);
 void func_001c5f90(N1c6460*);
-double func_00313b80(f32);
-s32 func_003142e0(double, double);
+double fptodp(f32);
+s32 dpcmp(double, double);
 void func_001c6460(N1c6460* n);  // 0x001c6460: definition moved into src/anon/unit_001c5b90.cpp
 }
 

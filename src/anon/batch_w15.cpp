@@ -177,9 +177,9 @@ u8 YS__OBJ__can_lockon(void*);
 u8 func_002e9c58(u8* a, u8* b);  // 002e9c58: moved to src/anon/unit_002e9a00.cpp
 
 extern u8 D_00367860;
-void func_003167f8(void*);  // set_vtbl_367910
+void std__exception__base_dtor(void*);  // set_vtbl_367910
 u8 func_00106420_u8(void*) asm("func_00106420");
-u8 func_00315678(void** self);  // 0x00315678: definition moved into src/libsupc++/tinfo.cpp
+u8 std__bad_cast__deleting_dtor(void** self);  // 0x00315678: definition moved into src/libsupc++/tinfo.cpp
 
 extern u8 D_003512e8;
 void func_0016a358(void*);

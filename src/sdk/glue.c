@@ -6,7 +6,7 @@
 extern int func_00306d88(void);
 extern int func_00306b40(int a, int b);
 extern int func_00306cb8(int a, int b);
-extern int *func_00316d08(void);
+extern int *__errno(void);
 extern unsigned int func_00305600(void);
 extern void func_0030f468(int);
 extern int D_003660c8;
@@ -40,7 +40,7 @@ fail:
     return -1;
 }
 
-int func_00305ce0(void) { *func_00316d08() = 5; return -1; }
+int func_00305ce0(void) { *__errno() = 5; return -1; }
 
 int glue_close(int fd) { return -1; }
 
@@ -63,7 +63,7 @@ void *func_00305d20(int incr)
     }
     nw = D_003660cc + incr;
     if (func_00305600() < (unsigned int)nw) {
-        *func_00316d08() = 12;
+        *__errno() = 12;
         if (st)
             asm volatile("ei");
         return (void *)-1;
@@ -94,6 +94,6 @@ int glue_kill(int a, int b)
     return 0;
 }
 
-int func_00305e20(void) { *func_00316d08() = 5; return -1; }
+int func_00305e20(void) { *__errno() = 5; return -1; }
 
-int func_00305e48(void) { *func_00316d08() = 5; return -1; }
+int func_00305e48(void) { *__errno() = 5; return -1; }

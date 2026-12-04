@@ -1,7 +1,7 @@
 /* Sony PS2 Runtime Library 3.0.0: libkernl (EE kernel wrappers). Built with ee-gcc 2.9-991111 -O2 -G0. */
 typedef unsigned int u32;
 
-extern int* func_00316d08(void);
+extern int* __errno(void);
 int func_00305e48(void);  // 0x00305e48: definition moved into src/sdk/glue.c
 
 extern void func_00305650(int);
@@ -30,8 +30,8 @@ typedef struct { char pad0[0x14]; Entry *base; int n; char pad1[8]; int idx; } E
 Entry* sifrpc_get_fpacket(EntryRing *q);  // 0x00308dc0: definition moved into src/sdk/libkernl_00308b30.c
 
 extern int func_00305a50(int, void *);
-int func_00311050(int a, char b);  // 0x00311050: definition moved into src/sdk/libkernl_00310fe0.c
+int sceDeci2ReqSend(int a, char b);  // 0x00311050: definition moved into src/sdk/libkernl_00310fe0.c
 int func_003110a8(unsigned char a, int b, int c);  // 0x003110a8: definition moved into src/sdk/libkernl_00310fe0.c
 
 extern int func_00311450(int);
-int func_00311460(int x);  // 0x00311460: definition moved into src/sdk/libkernl_00311460.c
+int SetTLBEntry(int x);  // 0x00311460: definition moved into src/sdk/libkernl_00311460.c

@@ -91,8 +91,8 @@ void* func_0016bba8(void*, s32, void*);
 void YS__COLLISION__set(COLLISION*, void*, void*);
 s32 func_0018a550(COLLISION*, COLLISION*);
 void func_0018a7d0(COLLISION*, COLLISION*, VEC*);
-double func_00313b80(f32);           // float_to_double
-s32 func_003142e0(double, double);   // double_compare
+double fptodp(f32);           // float_to_double
+s32 dpcmp(double, double);   // double_compare
 u32 func_001dc9e0(void*);
 VEC* func_001dc5f8(void*);
 FLARE_OBJ* func_002e97b8(FLARE_OBJ*);
@@ -163,7 +163,7 @@ void func_002e93b0(FLARE_OBJ* self) {
 void func_002e95a0(FLARE_OBJ* p, f32 x, f32 y) {
     p->y = y;
     p->x = x;
-    if (func_003142e0(0.0, func_00313b80(y)) < 0) CollisionMake(&p->col, 0, x, y);
+    if (dpcmp(0.0, fptodp(y)) < 0) CollisionMake(&p->col, 0, x, y);
     else CollisionMake(&p->col, 3, x, x);
 }
 

@@ -37,7 +37,7 @@ void sceVu0Normalize(f32*, f32*);
 void func_002f4870(f32, f32*, f32*);
 void sceVu0CopyMatrix(f32*, f32*);
 void sceVu0MulMatrix(f32*, f32*, f32*);
-double func_00313b80(f32);
+double fptodp(f32);
 double __subdf3(double, double);
 f32 __truncdfsf2(double);
 

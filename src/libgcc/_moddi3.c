@@ -4,11 +4,11 @@
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
 /* libgcc2.c _moddi3.o (gcc 3.2-ee-040921), 0x3125c0-0x312db8: __moddi3 and its static __udivmoddi4 copy
- * (func_003126f0). Linked unit (linked_units.tsv), built with -fnon-call-exceptions (gcc's
+ * (udivmoddi4_for_moddi3). Linked unit (linked_units.tsv), built with -fnon-call-exceptions (gcc's
  * LIB2_DIVMOD_EXCEPTION_FLAGS). The old global names from functions.tsv are kept. */
 #include "udivmoddi4.h"
 
-UDWtype func_003126f0(UDWtype n, UDWtype d, UDWtype *rp);
+UDWtype udivmoddi4_for_moddi3(UDWtype n, UDWtype d, UDWtype *rp);
 static inline DItype __negdi2(DItype u)
 {
     DWunion w;
@@ -34,14 +34,14 @@ DItype __moddi3(DItype u, DItype v)
     if (vv.s.high < 0)
         vv.ll = __negdi2(vv.ll);
 
-    (void) func_003126f0(uu.ll, vv.ll, (UDWtype *) &w);
+    (void) udivmoddi4_for_moddi3(uu.ll, vv.ll, (UDWtype *) &w);
     if (c)
         w = __negdi2(w);
 
     return w;
 }
 
-UDWtype func_003126f0(UDWtype n, UDWtype d, UDWtype *rp)
+UDWtype udivmoddi4_for_moddi3(UDWtype n, UDWtype d, UDWtype *rp)
 {
     UDIVMODDI4_BODY
 }

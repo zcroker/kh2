@@ -6,21 +6,21 @@
 #include "../common/types.h"
 extern "C" {
 /* libsupc++ eh_terminate.cc (gcc 3.2): __cxxabiv1::__unexpected, std::unexpected and
- * std::set_terminate. func_00315440 is std::terminate. */
+ * std::set_terminate. std__terminate is std::terminate. */
 typedef void (*W2361Handler)(void);
 extern W2361Handler D_003677a8;  // __terminate_handler
 extern W2361Handler D_003677ac;  // __unexpected_handler
-__attribute__((noreturn)) void func_00315440(void);
-__attribute__((noreturn)) void func_00315418(W2361Handler);  // __cxxabiv1::__terminate
-__attribute__((noreturn)) void func_00315458(W2361Handler handler);
-__attribute__((noreturn)) void func_00315470(void);
+__attribute__((noreturn)) void std__terminate(void);
+__attribute__((noreturn)) void __cxxabiv1____terminate(W2361Handler);  // __cxxabiv1::__terminate
+__attribute__((noreturn)) void __cxxabiv1____unexpected(W2361Handler handler);
+__attribute__((noreturn)) void std__unexpected(void);
 
 /* std::terminate: calls __terminate with the current handler. */
-void func_00315440(void);  // 0x00315440: definition moved into src/libsupc++/eh_terminate.cpp
+void std__terminate(void);  // 0x00315440: definition moved into src/libsupc++/eh_terminate.cpp
 
-void func_00315458(W2361Handler handler);  // 0x00315458: definition moved into src/libsupc++/eh_terminate.cpp
+void __cxxabiv1____unexpected(W2361Handler handler);  // 0x00315458: definition moved into src/libsupc++/eh_terminate.cpp
 
-void func_00315470(void);  // 0x00315470: definition moved into src/libsupc++/eh_terminate.cpp
+void std__unexpected(void);  // 0x00315470: definition moved into src/libsupc++/eh_terminate.cpp
 
-W2361Handler func_00315488(W2361Handler func) throw();  // 0x00315488: definition moved into src/libsupc++/eh_terminate.cpp
+W2361Handler std__set_terminate(W2361Handler func) throw();  // 0x00315488: definition moved into src/libsupc++/eh_terminate.cpp
 }

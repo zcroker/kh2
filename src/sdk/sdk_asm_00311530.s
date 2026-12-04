@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_00311530,"ax",@progbits
 	.align 2
-	.globl func_00311530
-	.type func_00311530, @function
-	.ent func_00311530
-func_00311530:
+	.globl InitTLB32MB
+	.type InitTLB32MB, @function
+	.ent InitTLB32MB
+InitTLB32MB:
 	addiu	$29,$29,-64
 	lui	$4,%hi(D_00378418)
 	sd	$18,32($29)
@@ -146,5 +146,5 @@ func_00311530:
 	ld	$16,0($29)
 	jr	$31
 	addiu	$29,$29,64
-	.end func_00311530
-	.size func_00311530, 500
+	.end InitTLB32MB
+	.size InitTLB32MB, 500

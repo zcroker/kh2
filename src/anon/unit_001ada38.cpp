@@ -1669,7 +1669,7 @@ typedef unsigned long long u64_273 __attribute__((mode(DI)));
 struct Ent273 { s8 id; s8 w; };
 struct Tbl273 { u8 pad[4]; Ent273 e[5]; };
 extern u32 D_003638d0 asm("D_003638d0");
-u64_273 func_00312db8(u64_273, u64_273) asm("func_00312db8");
+u64_273 __udivdi3(u64_273, u64_273) asm("__udivdi3");
 s32 func_001b0148(void*, s32, s32, s32) asm("func_001b0148");
 static inline u32 rnd273(void) {
   D_003638d0 = D_003638d0 * 0x10dcd;
@@ -1680,7 +1680,7 @@ s32 func_001affe0(Tbl273* t, s32 a1, s32 a2) {
   s32 out[5];
   s32 cnt = 0;
   s32 i = 0;
-  s32 pct = func_00312db8(rnd273(), 0x28f5c29);
+  s32 pct = __udivdi3(rnd273(), 0x28f5c29);
   u8* e = (u8*)t;
   s32* o = out;
   for (; i < 5; i++, e += 2) {
@@ -1697,8 +1697,8 @@ s32 func_001affe0(Tbl273* t, s32 a1, s32 a2) {
   }
   if (cnt > 0) {
     u32 s = rnd273();
-    u64_273 d = func_00312db8((u64_273)(u32)(cnt - 1) + 0x100000000ULL, (u32)cnt);
-    return out[(s32)func_00312db8(s, d)];
+    u64_273 d = __udivdi3((u64_273)(u32)(cnt - 1) + 0x100000000ULL, (u32)cnt);
+    return out[(s32)__udivdi3(s, d)];
   }
   return -1;
 }

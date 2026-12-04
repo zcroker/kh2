@@ -19,8 +19,8 @@ extern void abort (void) __attribute__ ((__noreturn__));
 asm ("memset = func_002fde18");
 
 /* DW_OP_div calls libgcc's __divdi3 (0x311dd0, linked unit _divdi3.c, which keeps the name
-   func_00311dd0); the build's global __divdi3 symbol is bound elsewhere.  */
-asm ("__divdi3 = func_00311dd0");
+   libgcc_divdi3); the build's global __divdi3 symbol is bound elsewhere.  */
+asm ("__divdi3 = libgcc_divdi3");
 
 /* EE kernel: DIntr returns whether interrupts were enabled. */
 extern int DIntr (void);

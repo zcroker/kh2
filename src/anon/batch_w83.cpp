@@ -208,7 +208,7 @@ void func_00201208(u8* p, u8* c);  // 0x00201208: definition moved into src/anon
 s32 sa__EVENT__checkStart(s32);
 u8* func_00227d10(s32);
 void YS__OBJ__is_valid(void*);  // list_contains_ptr
-double func_00313b80(f32);  // float_to_double
+double fptodp(f32);  // float_to_double
 double func_002f83f0(double);
 f32 __truncdfsf2(double);  // double_trunc
 struct Rot { s16 pad0, pad1; s16 a, b, nx, ny, nz; };

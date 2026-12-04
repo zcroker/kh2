@@ -68,7 +68,7 @@ s32 func_00170d38(s32);
 void YS__CACHE_BUFF__remove_header(N273*, s32);
 void func_00170670(void);  // 0x00170670: definition moved into src/anon/unit_0016e8f8.cpp
 
-u64_273 func_00312db8(u64_273, u64_273);
+u64_273 __udivdi3(u64_273, u64_273);
 s32 func_001b0148(void*, s32, s32, s32);
 static inline u32 rnd273(void) {
   D_003638d0 = D_003638d0 * 0x10dcd;

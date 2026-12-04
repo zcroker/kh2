@@ -72,8 +72,8 @@ void fmatrix_to_euler_nearest(W1dee88Mtx*, W1dee88Vec*);
 W1dee88Vec* func_001dc648(void*);
 f32 func_0017ce10(f32);
 W1dee88Vec* func_001dc620(void*);
-double func_00313b80(f32);
-s32 func_003142e0(double, double);
+double fptodp(f32);
+s32 dpcmp(double, double);
 void sceVu0CopyVector(void*, void*);
 static inline void xform1dee88(W1dee88Vec* out, const W1dee88Mtx* m, const W1dee88Vec* v)
 {

@@ -238,7 +238,7 @@ extern u8 D_0032bae0[] asm("D_0032bae0");
 extern u8 D_0032bae2 asm("D_0032bae2");
 
 void YS__UNIT__Entry(s32, s32) asm("YS__UNIT__Entry");
-u64 func_00312db8(u64, u64) asm("func_00312db8");
+u64 __udivdi3(u64, u64) asm("__udivdi3");
 u8* bar_find_nth(s32, s32, s32) asm("bar_find_nth");
 void func_00182a78(s32) asm("func_00182a78");
 void YS__AREADATA__SETINDEX__signal_hook(void) asm("YS__AREADATA__SETINDEX__signal_hook");
@@ -270,12 +270,12 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
     case 2: {
         u32 n = code->n;
         u32 r = D_003638d0 *= 0x10dcd;
-        YS__UNIT__Entry(code->arg[(s32)func_00312db8(r, func_00312db8((u64)(n - 1) + 0x100000000ULL, n))], 0);
+        YS__UNIT__Entry(code->arg[(s32)__udivdi3(r, __udivdi3((u64)(n - 1) + 0x100000000ULL, n))], 0);
         break;
     }
     case 3: {
         u32 r = D_003638d0 *= 0x10dcd;
-        if ((u32)(s32)func_00312db8(r, 0x28f5c29) < (u32)code->arg[0]) {
+        if ((u32)(s32)__udivdi3(r, 0x28f5c29) < (u32)code->arg[0]) {
             YS__UNIT__Entry(code->arg[1], 0);
             return 0;
         }

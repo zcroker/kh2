@@ -207,8 +207,8 @@ static inline bool Flag(Obj* o)
     return r;
 }
 extern "C" {
-double func_00313b80(f32);  // float_to_double
-s32 func_003142e0(double, double);  // double_compare
+double fptodp(f32);  // float_to_double
+s32 dpcmp(double, double);  // double_compare
 // 00175bb8: moved to src/yasui/libys/party.cpp
 }
 }
@@ -718,8 +718,8 @@ typedef struct {
 static inline int isnan(fp_number_type* x) { return x->class_ == CLASS_SNAN || x->class_ == CLASS_QNAN; }
 static inline int isinf(fp_number_type* x) { return x->class_ == CLASS_INFINITY; }
 static inline int iszero(fp_number_type* x) { return x->class_ == CLASS_ZERO; }
-extern "C" int func_00314830(fp_number_type* a, fp_number_type* b);
-int func_00314830(fp_number_type* a, fp_number_type* b);  // 0x00314830: definition moved into src/libgcc/_fpcmp_parts_df.c
+extern "C" int __fpcmp_parts_d(fp_number_type* a, fp_number_type* b);
+int __fpcmp_parts_d(fp_number_type* a, fp_number_type* b);  // 0x00314830: definition moved into src/libgcc/_fpcmp_parts_df.c
 }
 
 // ---- 00318908: libgcc unwinder _Unwind_RaiseException_Phase2
@@ -730,9 +730,9 @@ typedef s32 (*Pers)(s32, s32, u64, Exc*, Ctx*);
 struct FS { u8 p0[2868]; Pers personality; u8 p2872[24]; };
 static inline u32 Identify(Ctx* c) { return c->ra; }
 extern "C" {
-s32 func_00317d80(Ctx*, FS*);
+s32 uw_frame_state_for(Ctx*, FS*);
 void func_002fd160(void) __attribute__((noreturn));
-void func_003181a0(Ctx*, FS*);
-s32 func_00318908(Exc* exc, Ctx* ctx);  // 0x00318908: definition moved into src/libgcc/unwind-dw2.c
+void uw_update_context(Ctx*, FS*);
+s32 _Unwind_RaiseException_Phase2(Exc* exc, Ctx* ctx);  // 0x00318908: definition moved into src/libgcc/unwind-dw2.c
 }
 }

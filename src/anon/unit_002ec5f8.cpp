@@ -111,8 +111,8 @@ EVR YS__OBJ__get_dir(EActor*) asm("YS__OBJ__get_dir");
 EVR func_002cba88(s32, const EV&, const EVR&, f32, f32) asm("func_002cba88");
 void e_set_dir(EActor*, const EV&) asm("_ZN2YS3OBJ7set_dirERKN2kn7FVectorE");
 void func_002eda90(f32, s32, s32) asm("func_002eda90");
-u64 func_00313b80(f32) asm("func_00313b80") __attribute__((const));
-s32 func_003142e0(u64, u64) asm("func_003142e0") __attribute__((const));
+u64 fptodp(f32) asm("fptodp") __attribute__((const));
+s32 dpcmp(u64, u64) asm("dpcmp") __attribute__((const));
 extern u8 D_01e2c064 asm("D_01e2c064");
 extern f32 D_0036354c asm("D_0036354c");
 extern s32 D_003637d0 asm("D_003637d0");
@@ -139,7 +139,7 @@ extern "C" void func_002ec5f8(EObj* self, EActor* a) {
     EV d = D_01e2c050 - *YS__OBJ__get_pos(a);
     t = d;
     t.y = 0.0f;
-    if (func_003142e0(func_00313b80(t.lensq()), 0x40e3880000000000ULL) < 0)
+    if (dpcmp(fptodp(t.lensq()), 0x40e3880000000000ULL) < 0)
         self->vt->f20(self, a, 0);
 }
 }
@@ -302,14 +302,14 @@ struct W1840PathOwner { u8 pad[1288]; W1840Path* path; };
 W1840Vec w1840_get_current_pos(W1840Path*) asm("_ZN2Ti4Path15get_current_posEv");
 extern f32 D_01e2c060 asm("D_01e2c060");
 extern W1840Vec D_00363550 asm("D_00363550");
-u64 func_00313b80(f32) asm("func_00313b80");
-u64 func_00313f40(u64, u64) asm("func_00313f40");
+u64 fptodp(f32) asm("fptodp");
+u64 dpmul(u64, u64) asm("dpmul");
 f32 __truncdfsf2(u64) asm("__truncdfsf2");
 f32 sinf(f32) asm("sinf");
 W1840Vec* YS__OBJ__get_pos(W1840PathOwner*) asm("YS__OBJ__get_pos");
 extern "C" W1840Vec* func_002ecb90(W1840Vec* r, void* self, W1840PathOwner* o) {
     f32 s = D_01e2c060 / 10.0f;
-    s = sinf(__truncdfsf2(func_00313f40(func_00313b80(s * 3.14159274f), 0x3fe0000000000000ULL)));
+    s = sinf(__truncdfsf2(dpmul(fptodp(s * 3.14159274f), 0x3fe0000000000000ULL)));
     W1840Vec p;
     p = w1840_get_current_pos(o->path);
     *r = p - D_00363550;

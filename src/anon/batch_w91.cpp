@@ -161,7 +161,7 @@ struct R8 { u8 a; u8 b; u8 pad[2]; s32 v; };
 R8* func_001d5b78(s32, s32);
 u8* func_00177860(u8*);
 s32 func_001bbcc0(void);
-u64 func_00312db8(u64, u64);
+u64 __udivdi3(u64, u64);
 extern u32 D_003638d0;
 u32 YS__ANTI_FORM__IsAnti(u8* who, u8* st);  // 0x001d62b0: definition moved into src/anon/unit_001d4f40.cpp
 
@@ -340,7 +340,7 @@ extern fpn91 D_00378498;
 static inline int fisnan91(fpn91* x) { return x->cls == C_SNAN || x->cls == C_QNAN; }
 static inline int fisinf91(fpn91* x) { return x->cls == C_INF; }
 static inline int fiszero91(fpn91* x) { return x->cls == C_ZERO; }
-fpn91* func_003141e8(fpn91* a, fpn91* b);  // 0x003141e8: definition moved into src/libgcc/_div_df.c
+fpn91* _fpdiv_parts(fpn91* a, fpn91* b);  // 0x003141e8: definition moved into src/libgcc/_div_df.c
 
 // --- 001422a0
 // Fetches a vertex position (w = 1), transforms it by the object's matrix and normalizes it.

@@ -65,12 +65,12 @@ static inline void qcopy(V4* d, V4* s) {
     if (d != s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
 u8* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
-double func_00313b80(f32) asm("func_00313b80");
-s32 func_003142e0(double, double) asm("func_003142e0");
+double fptodp(f32) asm("fptodp");
+s32 dpcmp(double, double) asm("dpcmp");
 void func_002cbf08(void*, u32) asm("func_002cbf08");
 void YS__OBJ__get_dir(void*, u8*) asm("YS__OBJ__get_dir");
-double func_00313b80(f32) asm("func_00313b80");
-s32 func_003142e0(double, double) asm("func_003142e0");
+double fptodp(f32) asm("fptodp");
+s32 dpcmp(double, double) asm("dpcmp");
 void* func_002cb8b8(u32) asm("func_002cb8b8");
 void* func_002cb8e0(u32) asm("func_002cb8e0");
 u8* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
@@ -93,7 +93,7 @@ extern "C" V4e* func_002eaf48(V4e* out, u8* obj, u8 notify) {
     qcopy(out, &t);
     *(u32*)&out->y = 0;
     YS__OBJ__get_dir(&t, obj);
-    if (func_003142e0(func_00313b80(vdot(out, &t)), 0.0) < 0) {  // double_compare
+    if (dpcmp(fptodp(vdot(out, &t)), 0.0) < 0) {  // double_compare
         qcopy(out, func_002cb8b8(h));
         if (notify) func_002cb7a0(h, 0, YS__OBJ__get_pos(obj));
     } else {
@@ -185,8 +185,8 @@ s32 func_002eaf40(u8*) asm("func_002eaf40");
 void func_00190128(B3*) asm("func_00190128");
 void func_00190878(B3*, s32, s32) asm("func_00190878");
 s32 func_001bd3e0(s32, s32, s32, B3*, s32, s32) asm("func_001bd3e0");
-double func_00313b80(f32) asm("func_00313b80") __attribute__((const));
-s32 func_003142e0(double, double) asm("func_003142e0") __attribute__((const));
+double fptodp(f32) asm("fptodp") __attribute__((const));
+s32 dpcmp(double, double) asm("dpcmp") __attribute__((const));
 static inline __attribute__((always_inline)) void vsub(const V3* a, const V3* b, V3* d) {
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%2)\n\t.set reorder"
         : : "r"(a), "r"(b), "r"(d) : "memory");
@@ -222,7 +222,7 @@ extern "C" void func_002eb1e8(u8* self) {
     func_002eaf48r(ta, self, 0);
     vsub(ta, YS__OBJ__get_pos(self), tb);
     d = *tb;
-    if (func_003142e0(func_00313b80(len), 300.0) >= 0) return;
+    if (dpcmp(fptodp(len), 300.0) >= 0) return;
     if (!(300.0f < vlen(&d))) return;
     {
     s32 o = F3(D_0034e948, 0xb44, s32);
@@ -295,8 +295,8 @@ void YS__OBJ__turn_to_dir(Obj4f0*, Vec4f0*, f32) asm("YS__OBJ__turn_to_dir");
 void kn__MotionPrototype0__calcLimitValue(u8*, u32, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 f32 cosf(f32) asm("cosf");
 f32 fabsf(f32) asm("fabsf");
-u64 func_00313b80(f32) asm("func_00313b80") __attribute__((const));
-s32 func_003142e0(u64, u64) asm("func_003142e0") __attribute__((const));
+u64 fptodp(f32) asm("fptodp") __attribute__((const));
+s32 dpcmp(u64, u64) asm("dpcmp") __attribute__((const));
 extern s8 D_01e2c068 asm("D_01e2c068");
 extern f32 D_01e2c070 asm("D_01e2c070");
 static inline f32 v4f0_len(const Vec4f0& v) {
@@ -329,7 +329,7 @@ extern "C" u8* func_002eb4f0(u8* ret, Obj4f0* o) {
         D_01e2c068 = 1;
     }
     Vec4f0 a;
-    if (func_003142e0(0, func_00313b80(o->v10.w)) < 0) {
+    if (dpcmp(0, fptodp(o->v10.w)) < 0) {
         YS__OBJ__turn_to_dir(o, &o->v10, o->f11c);
         a = YS__OBJ__get_dir(o);
         f32 l = v4f0_len(o->v20);

@@ -5,10 +5,10 @@
 	.set nomacro
 	.section .text.func_00310f38,"ax",@progbits
 	.align 2
-	.globl func_00310f38
-	.type func_00310f38, @function
-	.ent func_00310f38
-func_00310f38:
+	.globl run_gp_callback_table
+	.type run_gp_callback_table, @function
+	.ent run_gp_callback_table
+run_gp_callback_table:
 	addiu	$29,$29,-80
 	sd	$19,48($29)
 	sd	$31,64($29)
@@ -56,5 +56,5 @@ func_00310f38:
 	ld	$16,0($29)
 	jr	$31
 	addiu	$29,$29,80
-	.end func_00310f38
-	.size func_00310f38, 168
+	.end run_gp_callback_table
+	.size run_gp_callback_table, 168

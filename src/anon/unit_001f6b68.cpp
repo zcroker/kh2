@@ -1,9 +1,6 @@
 // Linked unit 0x001f69c0-0x001f6eb8 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
 // gcc 3.2 soft-float double helpers in this toolchain: bind them to the retail libgcc copies.
-asm("dpdiv = func_00314190");
-asm("fptodp = func_00313b80");
-asm("dptoli = func_003143e0");
 
 // 001f69c0 (gap, written for the unit): s16 direction -> transformed point -> two atan2 angles in 0x8000 units.
 namespace n001f69c0 {

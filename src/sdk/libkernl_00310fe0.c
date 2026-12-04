@@ -7,7 +7,7 @@ extern int func_00305a50(int, void *);
 
 /* ---- 0x310fe0 */
 extern int D_01e3b508;
-int func_00310fe0(unsigned int a, int b, int c)
+int sceDeci2Open(unsigned int a, int b, int c)
 {
     int s[4];
     s[0] = a & 0xffff; s[1] = b; s[2] = c;
@@ -16,7 +16,7 @@ int func_00310fe0(unsigned int a, int b, int c)
 }
 
 /* ---- 0x311028 */
-int func_00311028(int a)
+int sceDeci2Close(int a)
 {
     int r;
     r = a;
@@ -24,10 +24,10 @@ int func_00311028(int a)
 }
 
 /* ---- 0x311050 */
-int func_00311050(int a, char b) { int s[2]; s[0] = a; s[1] = b; return func_00305a50(3, s); }
+int sceDeci2ReqSend(int a, char b) { int s[2]; s[0] = a; s[1] = b; return func_00305a50(3, s); }
 
 /* ---- 0x311080 */
-int func_00311080(int a)
+int sceDeci2Poll(int a)
 {
     int r;
     r = a;
@@ -47,7 +47,7 @@ int func_003110d8(int a)
 
 /* ---- 0x311100 */
 struct A3 { int a; int b; int c; };
-int func_00311100(int a, int b, unsigned short c)
+int sceDeci2ExRecv(int a, int b, unsigned short c)
 {
     struct A3 s;
     s.a = a;
@@ -57,7 +57,7 @@ int func_00311100(int a, int b, unsigned short c)
 }
 
 /* ---- 0x311138 */
-int func_00311138(int a, int b, unsigned short c)
+int sceDeci2ExSend(int a, int b, unsigned short c)
 {
     struct A3 s;
     s.a = a;
@@ -70,7 +70,7 @@ int func_00311138(int a, int b, unsigned short c)
 int func_00311170(int a, char b) { int s[2]; s[0] = a; s[1] = b; return func_00305a50(-7, s); }
 
 /* ---- 0x3111a0 */
-int func_003111a0(int a)
+int sceDeci2ExLock(int a)
 {
     int r;
     r = a;
@@ -78,7 +78,7 @@ int func_003111a0(int a)
 }
 
 /* ---- 0x3111c8 */
-int func_003111c8(int a)
+int sceDeci2ExUnLock(int a)
 {
     int r;
     r = a;
@@ -86,7 +86,7 @@ int func_003111c8(int a)
 }
 
 /* ---- 0x3111f0 */
-int func_003111f0(int a)
+int kputs(int a)
 {
     int r;
     r = a;

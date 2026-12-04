@@ -230,9 +230,9 @@ s32 _vfprintf_r(u8*, u8*, const char*, va_list);
 void func_00302e10(u8*);
 union FLO;
 struct FPN;
-void func_003147a0(FLO*, FPN*);
-FPN* func_00313c58(FPN*, FPN*, FPN*);
-double func_003146c8(FPN*);
+void __unpack_d(FLO*, FPN*);
+FPN* _fpadd_parts(FPN*, FPN*, FPN*);
+double __pack_d(FPN*);
 
 void func_00251ec8(s32 i);  // 0x00251ec8: definition moved into src/anon/unit_00250fb8.cpp
 

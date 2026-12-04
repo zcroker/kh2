@@ -6,8 +6,6 @@
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
 // gcc 3.2 soft-float double helpers in this toolchain: bind them to the retail libgcc copies.
-asm("dpmul = func_00313f40");
-asm("litodp = func_00314330");
 asm("dptofp = __truncdfsf2");
 
 // 001f4498 (was gap)

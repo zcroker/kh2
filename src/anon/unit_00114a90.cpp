@@ -1669,15 +1669,15 @@ f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 // 00109690: moved to src/anon/unit_001085a8.cpp
 
 // soft-double helpers linked in the game image (float->double, double !=)
-double func_00313b80(f32) asm("func_00313b80");
+double fptodp(f32) asm("fptodp");
 // float_to_double
-s32 func_003142e0(double, double) asm("func_003142e0");
+s32 dpcmp(double, double) asm("dpcmp");
 /*TARGET 001168c0*/
 // double_compare
 void func_001168c0(u8* p) asm("func_001168c0");
 // double_compare
 void func_001168c0(u8* p) {
-    if (func_003142e0(func_00313b80(*(f32*)(p + 0x660)), 0.0) != 0 || func_003142e0(func_00313b80(*(f32*)(p + 0x664)), 0.0) != 0)
+    if (dpcmp(fptodp(*(f32*)(p + 0x660)), 0.0) != 0 || dpcmp(fptodp(*(f32*)(p + 0x664)), 0.0) != 0)
         *(f32*)(p + 0x65c) = func_002f8ad0(*(f32*)(p + 0x660), -*(f32*)(p + 0x664));
 }
 }  // namespace n001168c0

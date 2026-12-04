@@ -190,13 +190,13 @@ void trap_empty_func(u32** p) asm("_ZN2kn15trap_empty_funcEP8BD_VALUE");
 // 002f0708: moved to src/naka/libkn/trapfunctions.cpp
 
 extern u32 D_003677e8;
-void func_00315768(void*);
-void func_00315840(void** p);  // 0x00315840: definition moved into src/libsupc++/tinfo.cpp
+void __class_type_info__base_dtor(void*);
+void __si_class_type_info__deleting_dtor(void** p);  // 0x00315840: definition moved into src/libsupc++/tinfo.cpp
 
 extern u32 D_003678f8[];
-void func_003167f8(void*);  // set_vtbl_367910
+void std__exception__base_dtor(void*);  // set_vtbl_367910
 u8 func_00106420_u8(void*) asm("func_00106420");
-u8 func_00316890(void** p);  // 0x00316890: definition moved into src/libsupc++/eh_exception.cpp
+u8 std__bad_exception__deleting_dtor(void** p);  // 0x00316890: definition moved into src/libsupc++/eh_exception.cpp
 
 extern u32 D_00352560;
 void YS__MISSION_GAUGE__destroy(void*);

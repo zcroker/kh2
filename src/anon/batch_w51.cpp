@@ -74,7 +74,7 @@ void func_00168958(void*, u32, u32);  // obj_init_name_string
 // 001684c0: moved to src/yasui/libys/file.cpp
 
 extern u32 D_0034d8a8;
-u64 func_00312db8(u64, u64);
+u64 __udivdi3(u64, u64);
 
 // Advance the LCG seed and scale it into [0, *p).
 // 0016dd28: moved to src/anon/unit_0016d2e0.cpp

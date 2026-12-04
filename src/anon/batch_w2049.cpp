@@ -25,7 +25,7 @@ W2049Q* func_001dc5f8(s32);
 W2049Q* func_001dc648(s32);
 void YS__MATH__VectorToAngle(W2049Q*, W2049Hit*);
 void YS__HITMARK__Add(s32);
-u64 func_00312db8(u64, u64);
+u64 __udivdi3(u64, u64);
 
 void YS__ATTACK_WORK__hitmark(W2049Ctx** ctx, u8* obj, W2049Hit* hit, void* src, u64 mask);  // 0x0018e420: definition moved into src/anon/unit_0018d050.cpp
 }

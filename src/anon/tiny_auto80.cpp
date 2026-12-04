@@ -882,12 +882,12 @@ u32 func_0030f290(u32, u32, u32, u32);
 u32 func_0030f3a8(u32, u32, u32, u32);
 u32 func_0030f468(u32, u32, u32, u32);
 u32 SetT2(u32, u32, u32, u32);
-u32 func_003114f0(u32, u32, u32, u32);
-u32 func_003155e8(u32, u32, u32, u32);  // set_vtbl_367878
-u32 func_00315768(u32, u32, u32, u32);
-u32 func_003167f8(u32, u32, u32, u32);  // set_vtbl_367910
-u32 func_00316c68(u32, u32, u32, u32);
-u32 func_00316d08(u32, u32, u32, u32);  // get_global_365c48
+u32 InitTLB(u32, u32, u32, u32);
+u32 std__type_info__base_dtor(u32, u32, u32, u32);  // set_vtbl_367878
+u32 __class_type_info__base_dtor(u32, u32, u32, u32);
+u32 std__exception__base_dtor(u32, u32, u32, u32);  // set_vtbl_367910
+u32 eh_globals_gthread_key_create(u32, u32, u32, u32);
+u32 __errno(u32, u32, u32, u32);  // get_global_365c48
 u32 func_00319a60(u32, u32, u32, u32);  // clear_fixed_blocks
 u32 func_00319fb0(u32, u32, u32, u32);  // big_obj_dtor
 u32 func_0031a840(u32, u32, u32, u32);

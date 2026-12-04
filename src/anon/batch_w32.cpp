@@ -159,7 +159,7 @@ void func_002e9b10(WrapCtr* s);  // 002e9b10: moved to src/anon/unit_002e9a00.cp
 void func_002ed2b0(void** p, void* b, void* c);  // 0x002ed2b0: definition moved into src/anon/unit_002ecdb0.cpp
 
 // Signed LEB128 decode.
-u8* func_00314b38(u8* p, s64* out);  // 0x00314b38: definition moved into src/libsupc++/eh_personality.cpp
+u8* gxx_read_sleb128(u8* p, s64* out);  // 0x00314b38: definition moved into src/libsupc++/eh_personality.cpp
 
 struct VObj { void** vt; };
 void func_0031d770(void** p);  // 0x0031d770: definition moved into src/anon/unit_0031b9e0.cpp

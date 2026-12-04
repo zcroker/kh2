@@ -12,7 +12,7 @@ typedef struct { RHdr_0ead0 hdr; int arglen; int mode; char arg[80]; } ResetPkt_
 extern ResetPkt_0ead0 D_01e38e80_0ead0 asm("D_01e38e80") __attribute__((aligned(64)));
 extern void func_00308a80_0ead0(void *, int) asm("sceSifWriteBackDCache");
 extern int func_003059e0_0ead0(Dma_0ead0 *, int) asm("func_003059e0");
-extern void func_00310f38_0ead0(int, int) asm("func_00310f38");
+extern void func_00310f38_0ead0(int, int) asm("run_gp_callback_table");
 extern void func_003058f0_0ead0(void) asm("func_003058f0");
 extern unsigned int func_00305a30_0ead0(int) asm("func_00305a30");
 extern void func_00305a20_0ead0(unsigned int, unsigned int) asm("func_00305a20");
@@ -57,7 +57,7 @@ int func_0030ec28(void) { int r = func_00305a30_0ec28(4); if (r & 0x10000) retur
 /* 0030ec50 func_0030ec50 (was src/sdk/sdk_w515.c) */
 extern int func_00305a30_0ec50(int) asm("func_00305a30");
 extern int func_00305aa0_0ec50(void) asm("func_00305aa0");
-extern int func_00310f38_0ec50(int, int) asm("func_00310f38");
+extern int func_00310f38_0ec50(int, int) asm("run_gp_callback_table");
 int func_0030ec50(void)
 {
     if (!(func_00305a30_0ec50(4) & 0x40000)) return 0;

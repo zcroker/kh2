@@ -193,7 +193,7 @@ void Ti__MGOarashiPiglet__MGOarashiPiglet(u8* p, void* a, void* b);  // 0x002d42
 // 002e98b0: moved to src/sugi/flare.cpp
 
 // Reads a 7-bit varint; returns the pointer past it.
-u8* func_00314b00(u8* p, s64* out);  // 0x00314b00: definition moved into src/libsupc++/eh_personality.cpp
+u8* gxx_read_uleb128(u8* p, s64* out);  // 0x00314b00: definition moved into src/libsupc++/eh_personality.cpp
 
 void func_0031e008(u8* p);  // 0x0031e008: definition moved into src/anon/unit_0031b9e0.cpp
 

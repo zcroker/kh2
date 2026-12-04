@@ -39,8 +39,8 @@ typedef struct { int size; int count; int pad8; char *wp; char buf[1]; } Ring;
 typedef struct { int sock; volatile int wlen; volatile int rlen; volatile int busy; char *wbuf; char *rbuf; Ring *ring; } TI;
 extern void func_00306928(Ring *r);
 extern void sio_printf(const char *fmt, ...);
-extern int func_00311100(int, char *, unsigned short);
-extern int func_00311138(int, char *, unsigned short);
+extern int sceDeci2ExRecv(int, char *, unsigned short);
+extern int sceDeci2ExSend(int, char *, unsigned short);
 void func_003069a8(int ev, int param, TI *ti);  // 0x003069a8: definition moved into src/sdk/libkernl_00306698.c
 
 

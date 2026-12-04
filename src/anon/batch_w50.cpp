@@ -140,7 +140,7 @@ s32 func_0019c8a8(void*);
 extern u8 D_00352878[];
 extern F8 D_003590f0;
 extern f32 D_00359a20[];
-double func_00313b80(f32);  // float_to_double
+double fptodp(f32);  // float_to_double
 void func_002fdfc8(const char*, u32, double, double, double, double);  // device_vprintf_va
 extern const char D_00370c68[];
 void YS__OBJENTRY__ReadRequest(u32, s32, s32);

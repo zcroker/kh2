@@ -9,11 +9,7 @@
 #include "fdlibm.h"
 
 /* Double arithmetic is soft-float: gcc calls dpadd/dpsub/dpmul/dpdiv/dpcmp, the game's libgcc copies. */
-asm("dpcmp = func_003142e0");
 asm("dpsub = __subdf3");
-asm("dpadd = func_00313e80");
-asm("dpmul = func_00313f40");
-asm("dpdiv = func_00314190");
 
 static const double one = 1.0, tiny = 1.0e-300;
 double __ieee754_sqrt(double x)

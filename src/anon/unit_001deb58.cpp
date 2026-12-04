@@ -317,8 +317,8 @@ void fmatrix_to_euler_nearest(W1dee88Mtx*, W1dee88Vec*) asm("fmatrix_to_euler_ne
 W1dee88Vec* func_001dc648(void*) asm("func_001dc648");
 f32 func_0017ce10(f32) asm("func_0017ce10");
 W1dee88Vec* func_001dc620(void*) asm("func_001dc620");
-double func_00313b80(f32) asm("func_00313b80");
-s32 func_003142e0(double, double) asm("func_003142e0");
+double fptodp(f32) asm("fptodp");
+s32 dpcmp(double, double) asm("dpcmp");
 void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
 static inline void xform1dee88(W1dee88Vec* out, const W1dee88Mtx* m, const W1dee88Vec* v)
 {
@@ -397,7 +397,7 @@ void ryj__PAX__MANAGER__bind(O1dee88* o)
             goto tail;
         }
     }
-    if (func_003142e0(func_00313b80(o->frame), 0) <= 0) {
+    if (dpcmp(fptodp(o->frame), 0) <= 0) {
         *func_001dc620(o->h) = scale;
     }
 tail:

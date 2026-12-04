@@ -55,9 +55,9 @@ extern f32 D_00349e10 asm("D_00349e10");
 extern u8 D_0035f298 asm("D_0035f298");
 struct Snd281 { s16 id; };
 extern Snd281 D_0035f280 asm("D_0035f280");
-double func_00313b80(f32) asm("func_00313b80");
+double fptodp(f32) asm("fptodp");
 // float_to_double
-s32 func_003142e0(double, double) asm("func_003142e0");
+s32 dpcmp(double, double) asm("dpcmp");
 // double_compare
 s32 func_001688b8(void) asm("func_001688b8");
 s32 func_00292a90(s16) asm("func_00292a90");
@@ -67,8 +67,8 @@ void func_00281d48(void) asm("func_00281d48");
 void func_00281d48(void) {
     if (D_0035f294 <= 0.0f) return;
     if (0.0f < D_0035f294) D_0035f294 = D_0035f294 - D_00349e10;
-    if (func_003142e0(func_00313b80(D_0035f294), 0.0) < 0) D_0035f294 = 0.0f;
-    if (func_003142e0(func_00313b80(D_0035f294), 0.0) > 0) return;
+    if (dpcmp(fptodp(D_0035f294), 0.0) < 0) D_0035f294 = 0.0f;
+    if (dpcmp(fptodp(D_0035f294), 0.0) > 0) return;
     if (func_001688b8()) return;
     if (!func_00292a90(D_0035f280.id)) func_00292b40(&D_0035f280, 1);
     D_0035f298 = 1;

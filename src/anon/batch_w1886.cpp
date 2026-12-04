@@ -63,8 +63,8 @@ s32 func_001b5680(W1886Obj*);
 void func_001b53b0(W1886Obj*, f32);
 void func_001b5250(W1886Obj* t, u8 flag);  // 0x001b5250: definition moved into src/anon/unit_001b2780.cpp
 
-const unsigned char* func_00314b00(const unsigned char*, W1886UnwindWord*); /* read_uleb128 */
-const unsigned char* func_00314b38(const unsigned char*, W1886UnwindSword*); /* read_sleb128 */
+const unsigned char* gxx_read_uleb128(const unsigned char*, W1886UnwindWord*); /* read_uleb128 */
+const unsigned char* gxx_read_sleb128(const unsigned char*, W1886UnwindSword*); /* read_sleb128 */
 void func_002fd160(void) __attribute__((noreturn)); /* abort */
-const unsigned char* func_00314b90(unsigned char encoding, W1886UnwindPtr base, const unsigned char* p, W1886UnwindPtr* val);  // 0x00314b90: definition moved into src/libsupc++/eh_personality.cpp
+const unsigned char* gxx_read_encoded_value_with_base(unsigned char encoding, W1886UnwindPtr base, const unsigned char* p, W1886UnwindPtr* val);  // 0x00314b90: definition moved into src/libsupc++/eh_personality.cpp
 }

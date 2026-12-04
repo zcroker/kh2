@@ -44,8 +44,8 @@ void func_0028e0d8(u8*, s32, s32, s32, u16*, s32, s32);
 void func_0028e5e0(u8*, u16*, s32);
 u8* func_0028e798(u8*, s32);
 s32 func_0023aa58(u8*);
-double func_00313b80(f32);  // float_to_double
-s32 func_003142e0(double, double);  // double_compare
+double fptodp(f32);  // float_to_double
+s32 dpcmp(double, double);  // double_compare
 void func_0028e748(u8*, s32, u8*);
 s32 func_0023aa18(u8*);
 s32 func_0023aa38(u8*);

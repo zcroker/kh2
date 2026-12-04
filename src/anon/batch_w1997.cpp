@@ -27,8 +27,8 @@ void YS__OBJ__turn_to_dir(Obj4f0*, Vec4f0*, f32);
 void kn__MotionPrototype0__calcLimitValue(u8*, u32, f32, f32);
 f32 cosf(f32);
 f32 fabsf(f32);
-u64 func_00313b80(f32) __attribute__((const));
-s32 func_003142e0(u64, u64) __attribute__((const));
+u64 fptodp(f32) __attribute__((const));
+s32 dpcmp(u64, u64) __attribute__((const));
 extern s8 D_01e2c068;
 extern f32 D_01e2c070;
 static inline f32 v4f0_len(const Vec4f0& v) {

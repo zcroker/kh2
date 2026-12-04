@@ -12,7 +12,7 @@ extern void func_00311358(u32, u32);
 extern u32 func_00311348(u32);
 extern void func_00311300(u32, void *, int);
 extern void func_003058a0(int);
-void func_00311368(void)
+void InitTLBFunctions(void)
 {
     u32 i;
     func_00311358(D_003674c0[0].a, D_003674c0[0].v);

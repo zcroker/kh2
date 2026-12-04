@@ -164,8 +164,6 @@ u32* oc_attr(u32, u32) asm("_Z19dk__Octree__getAttrjjjj");
 V oc_get_normal(u16, bool) asm("_ZN2dk6Octree9getNormalEtb");
 void* get_player() asm("_ZN2YS3OBJ9GetPlayerEv");
 V turn_toward(f32, V, V) asm("func_002ea360");
-asm("fptodp = func_00313b80");
-asm("dpcmp = func_003142e0");
 
 V func_002ea450(void*, OBJ* o) asm("func_002ea450");
 V func_002ea450(void*, OBJ* o) {
