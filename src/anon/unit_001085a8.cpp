@@ -11,6 +11,7 @@
 #include "../kn/fvector.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
+#include "unit_001085a8_structs.hpp"
 
 // 001085a8 (from src/anon/auto80_199_queue.cpp)
 namespace n001085a8 {
@@ -38,21 +39,22 @@ void kn__VU1Draw__getFogColor(u8*, u8*, u8*) asm("kn__VU1Draw__getFogColor");
 // copy_global_3bytes
 void func_00108600(u8* p) asm("func_00108600");
 void func_00108600(u8* p) {
-    *(u32*)p = 0;
-    p[4] = p[5] = p[6] = p[7] = 0x80;
-    kn__VU1Draw__getFogColor(p + 8, p + 9, p + 10);  // copy_global_3bytes
-    p[11] = 0xff;
-    p[43] = 0x80;
-    p[42] = 0x80;
-    p[41] = 0x80;
-    *(u64*)(p + 24) = 0x31000070;
-    *(u64*)(p + 16) = 0x800d8;
-    *(u32*)(p + 32) = 0;
-    *(u32*)(p + 36) = 0;
-    p[40] = 0;
-    *(u32*)(p + 44) = 0;
-    *(u32*)(p + 48) = 0;
-    *(u32*)(p + 52) = 0;
+    KnDrawParam* d = (KnDrawParam*)p;
+    d->flags = 0;
+    d->color[0] = d->color[1] = d->color[2] = d->color[3] = 0x80;
+    kn__VU1Draw__getFogColor(&d->fog_color[0], &d->fog_color[1], &d->fog_color[2]);  // copy_global_3bytes
+    d->field_b = 0xff;
+    d->field_29[2] = 0x80;
+    d->field_29[1] = 0x80;
+    d->field_29[0] = 0x80;
+    d->field_18 = 0x31000070;
+    d->field_10 = 0x800d8;
+    d->field_20 = 0;
+    d->field_24 = 0;
+    d->field_28 = 0;
+    d->parts_colors = 0;
+    d->field_30 = 0;
+    d->field_34 = 0;
 }
 }  // namespace n00108600
 
@@ -62,24 +64,25 @@ void kn__VU1Draw__getFogColor(u8*, u8*, u8*) asm("kn__VU1Draw__getFogColor");
 // copy_global_3bytes
 void kn__DrawParam__DrawParam(u8* p) asm("kn__DrawParam__DrawParam");
 void kn__DrawParam__DrawParam(u8* p) {
-    *(u32*)p = 0;
-    p[7] = 0x80;
-    p[6] = 0x80;
-    p[5] = 0x80;
-    p[4] = 0x80;
-    kn__VU1Draw__getFogColor(p + 8, p + 9, p + 10);  // copy_global_3bytes
-    p[11] = 0xff;
-    p[43] = 0x80;
-    p[42] = 0x80;
-    p[41] = 0x80;
-    *(u64*)(p + 24) = 0x31000070;
-    *(u64*)(p + 16) = 0x800d8;
-    *(u32*)(p + 32) = 0;
-    *(u32*)(p + 36) = 0;
-    p[40] = 0;
-    *(u32*)(p + 44) = 0;
-    *(u32*)(p + 48) = 0;
-    *(u32*)(p + 52) = 0;
+    KnDrawParam* d = (KnDrawParam*)p;
+    d->flags = 0;
+    d->color[3] = 0x80;
+    d->color[2] = 0x80;
+    d->color[1] = 0x80;
+    d->color[0] = 0x80;
+    kn__VU1Draw__getFogColor(&d->fog_color[0], &d->fog_color[1], &d->fog_color[2]);  // copy_global_3bytes
+    d->field_b = 0xff;
+    d->field_29[2] = 0x80;
+    d->field_29[1] = 0x80;
+    d->field_29[0] = 0x80;
+    d->field_18 = 0x31000070;
+    d->field_10 = 0x800d8;
+    d->field_20 = 0;
+    d->field_24 = 0;
+    d->field_28 = 0;
+    d->parts_colors = 0;
+    d->field_30 = 0;
+    d->field_34 = 0;
 }
 }  // namespace n00108698
 
@@ -171,17 +174,16 @@ W1986Pkt* kn__DrawParam__setPacket(W1986Src* p, void* q)
 namespace n00108930 {
 // 00102c90: static init of the field mode object, moved to src/common/unit_00102a70.cpp
 
-struct Entry108930 { u32 mask; u32 data; };
-void* kn__DrawParam__getPartsColor(u8* p, s32 bit) asm("kn__DrawParam__getPartsColor");
-void* kn__DrawParam__getPartsColor(u8* p, s32 bit) {  // test_bit_of_field44
-    Entry108930* e = *(Entry108930**)(p + 44);
+void* kn__DrawParam__getPartsColor(KnDrawParam* p, s32 bit) asm("kn__DrawParam__getPartsColor");
+void* kn__DrawParam__getPartsColor(KnDrawParam* p, s32 bit) {  // test_bit_of_field44
+    KnPartsColorEntry* e = p->parts_colors;
     if (e != 0 && bit >= 0 && bit < 32) {
         u32 m = 1 << bit;
-        for (Entry108930* q = e; q->mask != 0; q++) {
+        for (KnPartsColorEntry* q = e; q->mask != 0; q++) {
             if (q->mask & m) return &q->data;
         }
     }
-    return p + 4;
+    return p->color;
 }
 }  // namespace n00108930
 
@@ -202,18 +204,18 @@ void kn__Vif1__addGsDirectPacket(u32, u32, u32) asm("kn__Vif1__addGsDirectPacket
 extern u8 D_003b0000 asm("D_003b0000");
 void kn__VU1DrawContext__setVU1DrawDefaultEnv(u8* a0) asm("kn__VU1DrawContext__setVU1DrawDefaultEnv");
 void kn__VU1DrawContext__setVU1DrawDefaultEnv(u8* a0) {
-    u8* s1 = a0;
-    u8* s0 = (u8*)((s32)&D_003b0000 - 29264);
+    KnVU1DrawContext* s1 = (KnVU1DrawContext*)a0;
+    GsAdPair* s0 = (GsAdPair*)((s32)&D_003b0000 - 29264);  // 14-qword GS default-env packet
 
     kn__Vif1__addGsDirectPacket((u32)s0, 14, 0x13000000);
 
-    *(u64*)(s1 + 0) = *(u64*)(s0 + 32);
-    *(u64*)(s1 + 8) = *(u64*)(s0 + 48);
-    *(u64*)(s1 + 16) = *(u64*)(s0 + 144);
-    *(u64*)(s1 + 24) = *(u64*)(s0 + 160);
-    *(u64*)(s1 + 32) = *(u64*)(s0 + 192);
-    *(u64*)(s1 + 40) = *(u64*)(s0 + 208);
-    s1[48] = 0;
+    s1->frame = s0[2].data;
+    s1->zbuf = s0[3].data;
+    s1->test = s0[9].data;
+    s1->alpha = s0[10].data;
+    s1->fogcol = s0[12].data;
+    s1->rgbaq = s0[13].data;
+    s1->packet_open = 0;
 }
 }  // namespace n00108998
 
@@ -223,18 +225,18 @@ void kn__Vif1__addGsDirectPacket(u32, u32, u32) asm("kn__Vif1__addGsDirectPacket
 extern u8 D_003b0000 asm("D_003b0000");
 void kn__VU1DrawContext__setSystemDefaultEnv(u8* a0) asm("kn__VU1DrawContext__setSystemDefaultEnv");
 void kn__VU1DrawContext__setSystemDefaultEnv(u8* a0) {
-    u8* s1 = a0;
-    u8* s0 = (u8*)((s32)&D_003b0000 - 29488);
+    KnVU1DrawContext* s1 = (KnVU1DrawContext*)a0;
+    GsAdPair* s0 = (GsAdPair*)((s32)&D_003b0000 - 29488);  // 14-qword GS default-env packet
 
     kn__Vif1__addGsDirectPacket((u32)s0, 14, 0x13000000);
 
-    *(u64*)(s1 + 0) = *(u64*)(s0 + 32);
-    *(u64*)(s1 + 8) = *(u64*)(s0 + 48);
-    *(u64*)(s1 + 16) = *(u64*)(s0 + 144);
-    *(u64*)(s1 + 24) = *(u64*)(s0 + 160);
-    *(u64*)(s1 + 32) = *(u64*)(s0 + 192);
-    *(u64*)(s1 + 40) = *(u64*)(s0 + 208);
-    s1[48] = 0;
+    s1->frame = s0[2].data;
+    s1->zbuf = s0[3].data;
+    s1->test = s0[9].data;
+    s1->alpha = s0[10].data;
+    s1->fogcol = s0[12].data;
+    s1->rgbaq = s0[13].data;
+    s1->packet_open = 0;
 }
 }  // namespace n00108a10
 
@@ -300,7 +302,7 @@ void kn__VU1DrawContext__setPacketForce(u64* a0, u32 a1, u64 a2, u64 a3, u64 a4,
     }
 
     kn__Vif1__closeGsRegisterPacket(1);
-    *(u8*)((u8*)a0 + 48) = 0;
+    ((KnVU1DrawContext*)a0)->packet_open = 0;
 }
 }  // namespace n00108ae0
 
@@ -358,7 +360,7 @@ void kn__VU1DrawContext__setPacket(u64* a0, u32 a1, u64 a2, u64 a3, u64 a4, u64 
     }
 
     kn__Vif1__closeGsRegisterPacket(1);
-    *(u8*)((u8*)a0 + 48) = 0;
+    ((KnVU1DrawContext*)a0)->packet_open = 0;
 }
 }  // namespace n00108c00
 
@@ -368,15 +370,15 @@ void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket")
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
 u64 kn__VU1DrawContext__setFrame(u8* a0, u64 a1) asm("kn__VU1DrawContext__setFrame");
 u64 kn__VU1DrawContext__setFrame(u8* a0, u64 a1) {
-    u8* s0 = a0;
-    u64 s2 = *(u64*)(a0 + 0);
+    KnVU1DrawContext* s0 = (KnVU1DrawContext*)a0;
+    u64 s2 = s0->frame;
     u64 s1 = a1;
 
     if (s1 != s2) {
-        *(u64*)(s0 + 0) = s1;
-        if (s0[48] == 0) {
+        s0->frame = s1;
+        if (s0->packet_open == 0) {
             kn__Vif1__openGsRegisterPacket(s0);
-            s0[48] = 1;
+            s0->packet_open = 1;
         }
         kn__Vif1__setGsRegisterPacket(76, s1);
     }
@@ -391,15 +393,15 @@ void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket")
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
 u64 kn__VU1DrawContext__setZbuf(u8* a0, u64 a1) asm("kn__VU1DrawContext__setZbuf");
 u64 kn__VU1DrawContext__setZbuf(u8* a0, u64 a1) {
-    u8* s0 = a0;
-    u64 s2 = *(u64*)(a0 + 8);
+    KnVU1DrawContext* s0 = (KnVU1DrawContext*)a0;
+    u64 s2 = s0->zbuf;
     u64 s1 = a1;
 
     if (s1 != s2) {
-        *(u64*)(s0 + 8) = s1;
-        if (s0[48] == 0) {
+        s0->zbuf = s1;
+        if (s0->packet_open == 0) {
             kn__Vif1__openGsRegisterPacket(s0);
-            s0[48] = 1;
+            s0->packet_open = 1;
         }
         kn__Vif1__setGsRegisterPacket(78, s1);
     }
@@ -414,15 +416,15 @@ void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket")
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
 u64 kn__VU1DrawContext__setTest(u8* a0, u64 a1) asm("kn__VU1DrawContext__setTest");
 u64 kn__VU1DrawContext__setTest(u8* a0, u64 a1) {
-    u8* s0 = a0;
-    u64 s2 = *(u64*)(a0 + 16);
+    KnVU1DrawContext* s0 = (KnVU1DrawContext*)a0;
+    u64 s2 = s0->test;
     u64 s1 = a1;
 
     if (s1 != s2) {
-        *(u64*)(s0 + 16) = s1;
-        if (s0[48] == 0) {
+        s0->test = s1;
+        if (s0->packet_open == 0) {
             kn__Vif1__openGsRegisterPacket(s0);
-            s0[48] = 1;
+            s0->packet_open = 1;
         }
         kn__Vif1__setGsRegisterPacket(71, s1);
     }
@@ -437,15 +439,15 @@ void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket")
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
 u64 kn__VU1DrawContext__setAlpha(u8* a0, u64 a1) asm("kn__VU1DrawContext__setAlpha");
 u64 kn__VU1DrawContext__setAlpha(u8* a0, u64 a1) {
-    u8* s0 = a0;
-    u64 s2 = *(u64*)(a0 + 24);
+    KnVU1DrawContext* s0 = (KnVU1DrawContext*)a0;
+    u64 s2 = s0->alpha;
     u64 s1 = a1;
 
     if (s1 != s2) {
-        *(u64*)(s0 + 24) = s1;
-        if (s0[48] == 0) {
+        s0->alpha = s1;
+        if (s0->packet_open == 0) {
             kn__Vif1__openGsRegisterPacket(s0);
-            s0[48] = 1;
+            s0->packet_open = 1;
         }
         kn__Vif1__setGsRegisterPacket(66, s1);
     }
@@ -460,15 +462,15 @@ void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket")
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
 u64 kn__VU1DrawContext__setFogcol(u8* a0, u64 a1) asm("kn__VU1DrawContext__setFogcol");
 u64 kn__VU1DrawContext__setFogcol(u8* a0, u64 a1) {
-    u8* s0 = a0;
-    u64 s2 = *(u64*)(a0 + 32);
+    KnVU1DrawContext* s0 = (KnVU1DrawContext*)a0;
+    u64 s2 = s0->fogcol;
     u64 s1 = a1;
 
     if (s1 != s2) {
-        *(u64*)(s0 + 32) = s1;
-        if (s0[48] == 0) {
+        s0->fogcol = s1;
+        if (s0->packet_open == 0) {
             kn__Vif1__openGsRegisterPacket(s0);
-            s0[48] = 1;
+            s0->packet_open = 1;
         }
         kn__Vif1__setGsRegisterPacket(61, s1);
     }
@@ -483,15 +485,15 @@ void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket")
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
 u64 kn__VU1DrawContext__setRgbaq(u8* a0, u64 a1) asm("kn__VU1DrawContext__setRgbaq");
 u64 kn__VU1DrawContext__setRgbaq(u8* a0, u64 a1) {
-    u8* s0 = a0;
-    u64 s2 = *(u64*)(a0 + 40);
+    KnVU1DrawContext* s0 = (KnVU1DrawContext*)a0;
+    u64 s2 = s0->rgbaq;
     u64 s1 = a1;
 
     if (s1 != s2) {
-        *(u64*)(s0 + 40) = s1;
-        if (s0[48] == 0) {
+        s0->rgbaq = s1;
+        if (s0->packet_open == 0) {
             kn__Vif1__openGsRegisterPacket(s0);
-            s0[48] = 1;
+            s0->packet_open = 1;
         }
         kn__Vif1__setGsRegisterPacket(1, s1);
     }
@@ -507,11 +509,11 @@ void kn__VU1DrawContext__flush(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u
 void kn__VU1DrawContext__flush(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
     r16 = r4;
-    r15 = (u32)(*(u8*)((u32)r16 + (s32)(48)));
+    r15 = (u32)((KnVU1DrawContext*)r16)->packet_open;
     r4 = (u32)((s32)0u + (1));
     if (r15 != 0u) {
         ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Vif1__closeGsRegisterPacket)(r4, r5, r6, r7, r8, r9, r10, r11);
-        *(u8*)((u32)r16 + (s32)(48)) = (u8)0u;
+        ((KnVU1DrawContext*)r16)->packet_open = (u8)0u;
     }
 }
 }  // namespace n00109008
@@ -523,7 +525,7 @@ u64 kn__VU1DrawContext__getFrame(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return *(u64*)((u32)a0 + (0));
+    return ((KnVU1DrawContext*)a0)->frame;
 }
 }  // namespace n00109040
 
@@ -534,7 +536,7 @@ u64 kn__VU1DrawContext__getZbuf(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return *(u64*)((u32)a0 + (8));
+    return ((KnVU1DrawContext*)a0)->zbuf;
 }
 }  // namespace n00109048
 
@@ -545,7 +547,7 @@ u64 kn__VU1DrawContext__getTest(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_field1
     (void)a1;
     (void)a2;
     (void)a3;
-    return *(u64*)((u32)a0 + (16));
+    return ((KnVU1DrawContext*)a0)->test;
 }
 }  // namespace n00109050
 
@@ -556,7 +558,7 @@ u64 kn__VU1DrawContext__getAlpha(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return *(u64*)((u32)a0 + (24));
+    return ((KnVU1DrawContext*)a0)->alpha;
 }
 }  // namespace n00109058
 
@@ -567,7 +569,7 @@ u64 kn__VU1DrawContext__getFogcol(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return *(u64*)((u32)a0 + (32));
+    return ((KnVU1DrawContext*)a0)->fogcol;
 }
 }  // namespace n00109060
 
@@ -578,7 +580,7 @@ u64 kn__VU1DrawContext__getRgbaq(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return *(u64*)((u32)a0 + (40));
+    return ((KnVU1DrawContext*)a0)->rgbaq;
 }
 }  // namespace n00109068
 
