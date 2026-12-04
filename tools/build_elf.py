@@ -98,6 +98,7 @@ class ElfSection:
     flags: int
     addr: int = 0
     offset: int = 0
+    align: int = 1  # sh_addralign (for an output section: the largest of its input sections)
 
 
 def parse_elf_function_symbols(path: Path, section_name: str | None = ".text") -> list[TextSym]:
@@ -298,7 +299,9 @@ def load_alloc_sections(path: Path) -> list[ElfSection]:
         name = sec_name(sh_name)
         if not name:
             continue
-        out.append(ElfSection(name=name, size=sh_size, flags=sh_flags, addr=sh_addr, offset=sh_offset))
+        sh_align = int.from_bytes(data[e_shoff + i * e_shentsize + 0x20 : e_shoff + i * e_shentsize + 0x24], "little")
+        out.append(ElfSection(name=name, size=sh_size, flags=sh_flags, addr=sh_addr, offset=sh_offset,
+                              align=max(sh_align, 1)))
     return out
 
 
@@ -922,31 +925,60 @@ def ordered_section_lines(sections: list[LinkSection], sizes_elf: Path, grow: tu
     """Ordered placement: only the first section of [ORDERED_LO, ORDERED_HI) gets an address, each next
     one follows at `.`, and a retail gap after a section is an explicit `. += N` pad. The pads and sizes
     come from the last full link (out/linked.tmp.elf), so with nothing changed the addresses are the
-    retail ones. grow=(addr, n): n extra bytes after the section at addr (a fake grown function)."""
-    sizes = {s.name: s.size for s in load_alloc_sections(sizes_elf)}
+    retail ones. grow=(addr, n): n extra bytes after the section at addr (a fake grown function).
+
+    Alignment (step 8, section_align.tsv): each section needs align A = max(table, the objects' input
+    alignment in the full link) and starts at its retail address modulo A (`. += (phase - .) & (A - 1)`),
+    so nothing inside it moves relative to its start. A retail gap that is exactly the padding up to that
+    point is not a fixed pad (it shrinks or grows with the shift); any other gap stays a fixed pad."""
+    from section_align import load_table
+    elf_secs = {s.name: s for s in load_alloc_sections(sizes_elf)}
+    sizes = {n: s.size for n, s in elf_secs.items()}
     if not sizes:
         raise SystemExit(f"link-sections --ordered: needs a full link first ({sizes_elf} is missing)")
+    table = load_table()
     seq = sorted((s for s in sections if ORDERED_LO <= s.addr < ORDERED_HI), key=lambda s: s.addr)
     seq = [s for s in seq if s.name in sizes]  # empty output sections are not in the ELF
     seq_names = {s.name for s in seq}
+
+    def align_of(s: LinkSection) -> int:
+        return max(table.get(s.name, 1), elf_secs[s.name].align)
+
+    def align_up(a: int, align: int, phase: int) -> int:
+        return a + ((phase - a) & (align - 1))
+
     lines = []
     prev_overlap = False
     for k, s in enumerate(seq):
+        align = align_of(s)
+        phase = s.addr % align
         if k == 0:
             hdr = f"0x{s.addr:08x}"
         elif prev_overlap:  # previous section ends after this one starts: keep the retail distance
             hdr = f"(ADDR({seq[k - 1].name}) + 0x{s.addr - seq[k - 1].addr:x})"
         else:
             hdr = "."
-        gap = seq[k + 1].addr - (s.addr + sizes[s.name]) if k + 1 < len(seq) else 0
+        pre = ""
+        if k and not prev_overlap and align > 1:
+            pre = (f"  . = ALIGN(0x{align:x});\n" if phase == 0 else
+                   f"  . = . + ((0x{phase:x} - .) & 0x{align - 1:x});  /* align {align}, phase {phase} */\n")
+        end = s.addr + sizes[s.name]
         extra = ""
         if grow and s.addr == grow[0] and re.fullmatch(r"\.kh2(unit|cxx|data)_[0-9a-f]{8}", s.name):
             extra += f"  . += {grow[1]};  /* grown */\n"
+        gap = 0
+        if k + 1 < len(seq):
+            nxt = seq[k + 1]
+            gap = nxt.addr - end
+            if gap > 0:
+                na = align_of(nxt)
+                if align_up(end, na, nxt.addr % na) == nxt.addr:
+                    gap = 0  # only alignment padding
         if gap > 0:
             extra += f"  . += {gap};  /* retail gap */\n"
-        prev_overlap = gap < 0
+        prev_overlap = k + 1 < len(seq) and seq[k + 1].addr < end
         # The pads go between the output sections, so each section keeps its own size.
-        lines.append(f"  {s.name} {hdr} : {{\n{s.body}  }}\n{extra}")
+        lines.append(f"{pre}  {s.name} {hdr} : {{\n{s.body}  }}\n{extra}")
     if seq:  # where .ctors starts (the shift test pastes ctors_dtors.ld with `. = __kh2_ordered_end;`)
         tail = ORDERED_HI - (seq[-1].addr + sizes[seq[-1].name])
         lines.append(f"  {'. += %d;  /* retail gap */ ' % tail if tail > 0 else ''}__kh2_ordered_end = .;\n")

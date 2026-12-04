@@ -205,6 +205,93 @@ work, listed in `out/shift/refcheck.tsv`). The 1,314 data words that look like .
 relocation and are not relocation targets or symbols, so refcheck counts them as numbers; most are
 probably real pointers in the gen_data `.word` files and need a check (step 8).
 
+## Step 8 (done 2026-12-04)
+
+**The table.** `section_align.tsv` (repo root) has one row per placed section (1,739 output sections of
+the full link plus `.kh2bss`): retail address, the alignment it needs, the largest power of two that
+divides the retail address, and the evidence. `make section-align` (`tools/section_align.py scan`)
+rewrites it from the last full link. Evidence kinds (the alignment is the largest one found):
+
+- `obj=N`: the objects' own section alignment (in the full link, an output section's `sh_addralign` is
+  the largest of its inputs). gcc aligns functions to 8; `aligned(16)` VU vectors give 16; one `.bss`
+  member has 64.
+- `lq=16`: an `lq`/`sq`/`lqc2`/`sqc2` in the code reads or writes a constant address in the section
+  (`lui` + `addiu`/load/store, also through a `move`; the scan does not follow branches, so only targets
+  that are 16-aligned in retail count, and code sections are never targets). The EE ignores the low 4
+  bits of a quadword address, so a misaligned target reads the wrong bytes without any error.
+- `ld=8`: `ld`/`sd` on a constant address (address error when misaligned).
+- `dma=16`: a constant address passed to `sceDmaSend`/`sceDma*`/`addRefPacket*`/`*Kick` (the argument
+  set in the delay slot counts).
+- `vu=16`: the VU microcode packets that `.DVP.ovlytab` points into (`src/elf/elf_sections.s`).
+- `agg=8`: in a data chunk, an object of 8 bytes or more at an 8-aligned address. ee-gcc 3.2 aligns every
+  array and struct of 8 bytes or more to 8 (checked: `int a[8]`, `char s[20]`, an 8-byte struct all get
+  `.align 3`), so the original data objects were placed that way.
+- `bss=128`: retail `.bss` starts on a 128-byte boundary (the block keeps its members at fixed offsets).
+
+Result: 116 sections need 1, 5 need 2, 479 need 4, 1,111 need 8, 28 need 16, `.kh2bss` 128. 63 sections
+need more than their retail start gives them: their range starts with padding or in the middle of an
+aligned run (for example `unit_001c557c.cpp`: the range starts 4 bytes before the 8-aligned function;
+`.kh2data_00350e8c` starts 12 bytes past a 16-byte boundary and holds `lq` targets). No placed
+section outside .bss needs 64 or 128 (the one 64 is a `.bss` member). The data files keep `ALIGN(4)`:
+the chunks are not the original objects, and a bigger `aligned()` on a variable raises its chunk's
+section alignment, which moves a chunk that starts off that boundary in the default build. So the
+table is the record, not the sources.
+
+**The ordered link.** `link-sections --ordered` gives each section align A = max(table, objects' alignment
+in the full link) and starts it at its retail address modulo A: `. = ALIGN(A);` before it, or
+`. = . + ((phase - .) & (A - 1));` when the retail address is not a multiple of A (ee-ld 2.12 takes `&`
+in an assignment, not in a section address). So nothing inside a section ever moves against its start,
+and the alignment padding inside a section (input sections aligned to 8 inside a unit range that starts
+at 4 mod 8) stays the same. A retail gap that is exactly the padding up to the next section's phase is
+no longer a fixed pad (it shrinks or grows with the shift); any other gap stays a fixed `. += N`. With
+nothing grown the image is still the retail one (0 sections moved).
+Before this step a grow of 4 at 0x100228 did not even link (ee-ld: "cannot move location counter
+backwards (from 0x1002b8 to 0x1002b4)": an 8-aligned section started 4 bytes late), and a grow of 8 in the data broke 41 relocations in
+`libgraph2.o` (its 16-aligned `.data` moved by 8 and gained padding inside).
+
+`refcheck.py` now also prints `moved by:` (how many sections moved by how much) and `alignment: N
+sections off their retail phase` (must be 0); `make shift-test` shows the alignment line for the
+ungrown link too. `SHIFT_TAG=x` writes to `out/shift_x/`, so several tests can run at once.
+
+shift-test after step 8 (`SHIFT_GROW=ADDR:N`; every cell: sections moved and by how much / hardcoded /
+reloc-broken / sections off their alignment phase). The ungrown ordered link: 0 moved, 0 broken, 0 off
+phase every time. `maybe` data->data: 54 in every test.
+
+| grow at | +4 | +8 | +16 | +64 |
+|---|---|---|---|---|
+| 0x100228 (early text) | 1738 (+8: 938, +16: 800) / 5 / 0 / 0 | 1738 (+8: 938, +16: 800) / 5 / 0 / 0 | 1738 (+16: 1738) / 5 / 0 / 0 | 1738 (+64: 1738) / 5 / 0 / 0 |
+| 0x30f500 (late text) | 889 (+4: 1, +8: 88, +16: 800) / 2 / 0 / 0 | 889 (+8: 89, +16: 800) / 2 / 0 / 0 | 889 (+16: 889) / 2 / 0 / 0 | 889 (+64: 889) / 2 / 0 / 0 |
+| 0x325bd0 (data start) | 799 (+16: 799) / 2 / 0 / 0 | 799 (+16: 799) / 2 / 0 / 0 | 799 (+16: 799) / 2 / 0 / 0 | 799 (+64: 799) / 2 / 0 / 0 |
+| 0x367418 (data middle) | 645 (+8: 361, +16: 284) / 1 / 0 / 0 | 645 (+8: 361, +16: 284) / 1 / 0 / 0 | 645 (+16: 645) / 1 / 0 / 0 | 645 (+64: 645) / 1 / 0 / 0 |
+
+A grow of 4 moves later sections by 8 or 16: the next 8- or 16-aligned section takes up the rest,
+as the original linker did. 16 and 64 move everything by the same amount.
+
+Hardcoded rows left in every text grow (none is caused by alignment; they are step 5 work, one object
+each, `out/shift_<tag>/refcheck.tsv`):
+- `unit_002b2a18.cpp` +0x64: `lui 0x37` in inline asm + offset = 0x374cd8 (`.kh2data_00374c9c` + 0x3c),
+  a real data address.
+- `unit_002793b0.cpp` +0x18c: a `lui`/`addiu` pair to 0x35f230 (`.kh2data_0035ecc8` + 0x568).
+- probably numbers that happen to equal a code address (check before changing): `unit_00128480.cpp`
+  +0x503c `lui` pair = 0x200000, `unit_001a2a50.cpp` `.rodata` +0 word 0x1a0000, `data_00372140.c`
+  chunk 0x372934 +0x314 word 0x252000.
+A grow of 128 at 0x100228 (moves everything and `.kh2bss` by 128): 0 reloc-broken, alignment 0, 9
+hardcoded: the 5 above plus 4 `lui->bss`: `unit_001b87a0.cpp` +0x12b0 = 0x1d48db0 (a real .bss address),
+and three masks that fall in the .bss range (`unit_0019ba60.cpp` +0x2d30 = 0x1000000, `libdma.o` +0xc and
++0x8c = 0xffffff). Not done in this step: the 1,314 data words that look like `.bss` addresses (only a grow that moves
+`.kh2bss`, i.e. one that crosses a 128-byte boundary at the end of the data, shows them).
+
+**Data words that point to data** (the 61 `maybe` of `refcheck_maybe.tsv`): 7 were real pointers,
+the names in the ppp function table of `data_00354bd0.c` (`(void *)0x0036f300` and 6 more, all string
+starts in `data_00367418.c`). They are `D_0036f300`... now (relocations). The other 54 are numbers: VU
+microcode words (0x3519d8, 0x3539c1, 0x3539d2, 0x3539d7, 0x344800 in the 3 microcode files), text
+that looks like an address ("x64", "x16", "8x4", "dl2", "mi2", " 16", "666"), UTF-16 digit pairs
+(0x00340033 = "34", 0x00370036, 0x00360034, 0x00340034, 0x0034000c/0x0035000d short pairs) and
+0x0036ffff. refcheck still lists them as `maybe` (it cannot tell a string from a pointer); after this
+step it lists 54. Also fixed: the same table (and `D_00354bb0` in `data_00352bd0.c`) pointed into the
+middle of `asm_001f2f78.s` with `(void *)0x001f3ab8`; that is a second function (no `jal` reaches it).
+It is `func_001f3ab8` now (a global label in the .s, no byte change) and both words are relocations.
+
 ## Step 9 (done 2026-12-04, one function left)
 
 `make pack-check` builds the game ELF without reading `SLPM_666.75`, then compares:
@@ -271,7 +358,7 @@ Rule for every step: `make` still prints `MATCHED!` and `cmp kh2.elf SLPM_666.75
 | 5 | Remove hardcoded addresses: 423 hardcoded references in 137 objects (2026-12-04, by relocations). `out/shift/refcheck.tsv` gives the exact list per object. One object per job, it must still match. | 3-5 helper-days | yes, very well suited |
 | 6 | Take the last bytes off SLPM: write the 4 gap functions as asm units, move the 15 function-path functions into units (end `retarget_local_data_refs`), fix the typeinfo `:nocopy` sections. | 1-2 days | yes, small jobs |
 | 7 | `.ctors`/`.dtors`: add the 111 missing entries and keep retail order (list the objects in order in `kh2.ld`). | 1 day | no |
-| 8 | Alignment: record the real alignment of every section. VU/DMA data and `lq` targets need 16. Make the ordered script honour it. Test shifts of 4, 8, 16 and 64 bytes at several places. Also fix the 70 data words that point to data. | 1-2 days | partly (checking ranges) |
+| 8 | **Done 2026-12-04** (see "Step 8"). Alignment: record the real alignment of every section. VU/DMA data and `lq` targets need 16. Make the ordered script honour it. Test shifts of 4, 8, 16 and 64 bytes at several places. Also fix the 70 data words that point to data. | 1-2 days | partly (checking ranges) |
 | 9 | **Done 2026-12-04** except one function (see "Step 9" below). ELF packer: write `kh2.elf` from the link output alone (headers, `main`, `.reginfo`, overlay section, DVP sections with a rebuilt ovlytab). No SLPM bytes. Compare with `cmp`. | 1-2 days | no |
 | 10 | Switch tools to names: `normalize` becomes "pack the link output", `fast-link` and objdiff use symbols from the link, `layout.tsv` becomes a report. Keep a "compare with retail" check that only reads SLPM. | 1-2 days | partly |
 | 11 | Proof: grow a function in a real C file, rebuild, `refcheck` shows 0 broken references, and the game boots in an emulator (a person checks this). | 0.5 day + human test | no |

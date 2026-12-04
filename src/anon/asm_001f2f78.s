@@ -769,6 +769,9 @@ func_001f2f78:
 	b	.L001f3054
 	lbu	$15,9($30)
 	nop
+	# 0x1f3ab8: a second function (no jal reaches it; data_00354bd0.c and data_00352bd0.c point here)
+	.globl func_001f3ab8
+func_001f3ab8:
 	addiu	$29,$29,-112
 	lui	$15,%hi(D_01d9ea9c)
 	sd	$16,64($29)

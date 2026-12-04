@@ -21,6 +21,9 @@ objects' relocations (the grown link's -Map file says where each input section w
   numbers     no relocation and not address-like by the rules above (short pairs, GS packets,
               microcode, strings, constants): counted, not listed.
 
+Before the references, it prints how far the sections moved and checks that each one still starts
+at its retail address modulo its alignment (section_align.tsv or the objects', whichever is larger).
+
 --values: the old value heuristic (no relocations; lui pairs by decoding, every data word that
 points into a placed section; data words that look like addresses count as stale).
 
@@ -33,6 +36,8 @@ import bisect
 import collections
 import re
 import struct
+import sys
+from pathlib import Path
 
 PLACED_RE = re.compile(r"\.kh2(unit|cxx|data)_[0-9a-f]{8}(_(?!bss|sbss)\w+)?")
 CODE_RE = re.compile(r"\.kh2(unit|cxx)_[0-9a-f]{8}")
@@ -337,6 +342,28 @@ def section_objects(script: str) -> dict[str, str]:
     return out
 
 
+def check_alignment(base: str, bsecs: dict, gsecs: dict) -> None:
+    """Every section must start at its retail address modulo its alignment (section_align.tsv, or the
+    objects' alignment in BASE if larger): print the shifts and the sections that broke that."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from section_align import load_table
+    table = load_table()
+    d = open(base, "rb").read()
+    hdrs, names = elf_headers(d)
+    obj_align = {n: max(h[8], 1) for h, n in zip(hdrs, names)}
+    shifts, bad = collections.Counter(), []
+    for n, v in bsecs.items():
+        if n not in gsecs:
+            continue
+        delta = gsecs[n][0] - v[0]
+        shifts[delta] += 1
+        a = max(table.get(n, 1), obj_align.get(n, 1))
+        if delta % a:
+            bad.append(f"{n} (align {a}, moved {delta:+d})")
+    print("moved by: " + ", ".join(f"{k:+d}: {v}" for k, v in sorted(shifts.items())))
+    print(f"alignment: {len(bad)} sections off their retail phase" + (": " + ", ".join(bad[:8]) if bad else ""))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("base")
@@ -352,6 +379,7 @@ def main() -> int:
     gd, gsecs, wg, _, _ = load(args.grown)
     moved = sum(1 for n, v in bsecs.items() if n in gsecs and gsecs[n][0] != v[0])
     print(f"sections moved: {moved} of {len(bsecs)}")
+    check_alignment(args.base, bsecs, gsecs)
     if args.values or not args.map:
         run_values(args, bd, bsecs, wb, gd, gsecs, wg)
     else:

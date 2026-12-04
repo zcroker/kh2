@@ -53,7 +53,7 @@ define require_slpm
 endef
 
 .PHONY: all build verify clean distclean preflight ps2-docker toolchain-check \
-        regen-layout progress inner-all shift-test inner-shift-test pack-check inner-pack objdiff-config objdiff-report FORCE
+        regen-layout progress inner-all shift-test inner-shift-test section-align pack-check inner-pack objdiff-config objdiff-report FORCE
 
 all: build
 
@@ -242,13 +242,13 @@ objdiff-report: $(OBJDIFF_CONFIG_PATH)
 # then tools/refcheck.py lists the references that no longer point where they did. The normal build
 # is not touched; the outputs go to out/shift/. SHIFT_SYMS=abs writes every name as a number (the
 # old symbols.ld) for comparison.
-SHIFT_DIR := $(OUT)/shift
+SHIFT_DIR = $(OUT)/shift$(SHIFT_TAG)
 SHIFT_GROW ?= 0x00100228:16
 SHIFT_SYMS ?= rel
 SHIFT_LD_FLAGS = --no-check-sections -L/opt/ps2/gcc/lib/gcc-lib/ee/3.2-ee-040921 -lgcc
 
 shift-test: $(TARGET)
-	@$(DOCKER_RUN_PS2) bash -lc '/usr/bin/make --no-print-directory inner-shift-test SHIFT_GROW=$(SHIFT_GROW) SHIFT_SYMS=$(SHIFT_SYMS)'
+	@$(DOCKER_RUN_PS2) bash -lc '/usr/bin/make --no-print-directory inner-shift-test SHIFT_GROW=$(SHIFT_GROW) SHIFT_SYMS=$(SHIFT_SYMS) SHIFT_TAG=$(SHIFT_TAG)'
 
 inner-shift-test:
 	@mkdir -p $(SHIFT_DIR)
@@ -264,10 +264,15 @@ inner-shift-test:
 		/opt/ps2/gcc/bin/ee-ld -T $(SHIFT_DIR)/$$v.ld -T $(LINK_RSP) -o $(SHIFT_DIR)/$$v.elf -Map $(SHIFT_DIR)/$$v.map $(SHIFT_LD_FLAGS); \
 	done
 	@echo "== ordered, nothing grown (must be: 0 sections moved, 0 broken)"
-	@python3 $(TOOLS)/refcheck.py $(TMP_LINK_ELF) $(SHIFT_DIR)/ordered.elf --map $(SHIFT_DIR)/ordered.map --top 0 | grep -E "^(sections|broken)"
+	@python3 $(TOOLS)/refcheck.py $(TMP_LINK_ELF) $(SHIFT_DIR)/ordered.elf --map $(SHIFT_DIR)/ordered.map --top 0 | grep -E "^(sections|broken|alignment)"
 	@echo "== ordered, $(SHIFT_GROW) grown, symbols: $(SHIFT_SYMS)"
 	@python3 $(TOOLS)/refcheck.py $(TMP_LINK_ELF) $(SHIFT_DIR)/grown.elf --map $(SHIFT_DIR)/grown.map --list $(SHIFT_DIR)/refcheck.tsv
 	@echo "full list: $(SHIFT_DIR)/refcheck.tsv (unsure data words: refcheck_maybe.tsv; old value mode: refcheck.py --values)"
+
+# Step 8 of notes/shiftable.md: rescan section_align.tsv (the alignment each placed section needs) from
+# the last full link. Run it after adding or moving a section; link-sections --ordered reads the table.
+section-align: $(TARGET)
+	@python3 $(TOOLS)/section_align.py scan --elf $(TMP_LINK_ELF)
 
 # Step 9 of notes/shiftable.md: pack kh2.elf from the link output and source files alone
 # (tools/pack_elf.py; it never reads SLPM_666.75), then compare it with the retail file.
