@@ -4,6 +4,7 @@
 typedef unsigned int u128 __attribute__((mode(TI)));
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
+#include "./unit_001e8ac8_ppp.h"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
@@ -14,8 +15,6 @@ struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64
 extern "C" s32 D_01d9ea9c;
 extern "C" PMng* D_01d9e6e0;
 extern "C" u8 D_01d9e360[];
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 /* VU0 random number in [0,1) (hand-written VU0 macro code) */
 static inline f32 rnd(void)
 {
@@ -25,8 +24,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; f32 s; u8 flag; };
-void func_001ec098(PObj* o, M* m, PDesc* d) asm("func_001ec098");
-void func_001ec098(PObj* o, M* m, PDesc* d)
+void func_001ec098(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec098");
+void func_001ec098(PppPObj8ac8* o, M* m, PppCmd* d)
 {
     if (D_01d9ea9c == 0 && D_01d9e6e0->f1 == 0 && D_01d9e6e0->f4 == 0) {
         f32* v;
@@ -34,14 +33,14 @@ void func_001ec098(PObj* o, M* m, PDesc* d)
             f32 r;
             r = rnd();
             if (m->flag) r += rnd(); else r += r;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
             *v = r;
         } else {
             if (m->id != o->id) return;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
         }
         f32* t;
-        if (m->k != -1) t = (f32*)((u8*)o + m->k + 160);
+        if (m->k != -1) t = (f32*)(o->work + m->k);
         else t = (f32*)D_01d9e360;
         *t += m->s * *v - m->s;
     }
@@ -54,8 +53,6 @@ struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64
 extern "C" s32 D_01d9ea9c;
 extern "C" PMng* D_01d9e6e0;
 extern "C" u8 D_01d9e360[];
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 /* VU0 random number in [0,1) (hand-written VU0 macro code) */
 static inline f32 rnd(void)
 {
@@ -65,8 +62,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; f32 s; u8 flag; };
-void func_001ec1d8(PObj* o, M* m, PDesc* d) asm("func_001ec1d8");
-void func_001ec1d8(PObj* o, M* m, PDesc* d)
+void func_001ec1d8(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec1d8");
+void func_001ec1d8(PppPObj8ac8* o, M* m, PppCmd* d)
 {
     if (D_01d9ea9c == 0 && D_01d9e6e0->f1 == 0 && D_01d9e6e0->f4 == 0) {
         f32* v;
@@ -74,14 +71,14 @@ void func_001ec1d8(PObj* o, M* m, PDesc* d)
             f32 r;
             r = rnd();
             if (m->flag) r = (r + rnd()) * 0.5f;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
             *v = r;
         } else {
             if (m->id != o->id) return;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
         }
         f32* t;
-        if (m->k != -1) t = (f32*)((u8*)o + m->k + 160);
+        if (m->k != -1) t = (f32*)(o->work + m->k);
         else t = (f32*)D_01d9e360;
         *t += m->s * *v;
     }
@@ -94,8 +91,6 @@ struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64
 extern "C" s32 D_01d9ea9c;
 extern "C" PMng* D_01d9e6e0;
 extern "C" u8 D_01d9e360[];
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 /* VU0 random number in [0,1) (hand-written VU0 macro code) */
 static inline f32 rnd(void)
 {
@@ -105,8 +100,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; f32 s; u8 flag; };
-void func_001ec328(PObj* o, M* m, PDesc* d) asm("func_001ec328");
-void func_001ec328(PObj* o, M* m, PDesc* d)
+void func_001ec328(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec328");
+void func_001ec328(PppPObj8ac8* o, M* m, PppCmd* d)
 {
     if (D_01d9ea9c == 0 && D_01d9e6e0->f1 == 0 && D_01d9e6e0->f4 == 0) {
         f32* v;
@@ -114,14 +109,14 @@ void func_001ec328(PObj* o, M* m, PDesc* d)
             f32 r;
             r = rnd(); r = -r;
             if (m->flag) r = (r - rnd()) * 0.5f;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
             *v = r;
         } else {
             if (m->id != o->id) return;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
         }
         f32* t;
-        if (m->k != -1) t = (f32*)((u8*)o + m->k + 160);
+        if (m->k != -1) t = (f32*)(o->work + m->k);
         else t = (f32*)D_01d9e360;
         *t += m->s * *v;
     }
@@ -134,8 +129,6 @@ struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64
 extern "C" s32 D_01d9ea9c;
 extern "C" PMng* D_01d9e6e0;
 extern "C" u8 D_01d9e360[];
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 /* VU0 random number in [0,1) (hand-written VU0 macro code) */
 static inline f32 rnd(void)
 {
@@ -145,8 +138,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u8 s; u8 flag; };
-void func_001ec478(PObj* o, M* m, PDesc* d) asm("func_001ec478");
-void func_001ec478(PObj* o, M* m, PDesc* d)
+void func_001ec478(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec478");
+void func_001ec478(PppPObj8ac8* o, M* m, PppCmd* d)
 {
     if (D_01d9ea9c == 0 && D_01d9e6e0->f1 == 0 && D_01d9e6e0->f4 == 0) {
         f32* v;
@@ -154,14 +147,14 @@ void func_001ec478(PObj* o, M* m, PDesc* d)
             f32 r;
             r = rnd();
             if (m->flag) r += rnd(); else r += r;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
             *v = r;
         } else {
             if (m->id != o->id) return;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
         }
         u8* t;
-        if (m->k != -1) t = (u8*)((u8*)o + m->k + 160);
+        if (m->k != -1) t = (u8*)(o->work + m->k);
         else t = (u8*)D_01d9e360;
         *t += (s32)((f32)m->s * *v - (f32)m->s);
     }
@@ -174,8 +167,6 @@ struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64
 extern "C" s32 D_01d9ea9c;
 extern "C" PMng* D_01d9e6e0;
 extern "C" u8 D_01d9e360[];
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 /* VU0 random number in [0,1) (hand-written VU0 macro code) */
 static inline f32 rnd(void)
 {
@@ -185,8 +176,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u8 s; u8 flag; };
-void func_001ec5c8(PObj* o, M* m, PDesc* d) asm("func_001ec5c8");
-void func_001ec5c8(PObj* o, M* m, PDesc* d)
+void func_001ec5c8(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec5c8");
+void func_001ec5c8(PppPObj8ac8* o, M* m, PppCmd* d)
 {
     if (D_01d9ea9c == 0 && D_01d9e6e0->f1 == 0 && D_01d9e6e0->f4 == 0) {
         f32* v;
@@ -194,14 +185,14 @@ void func_001ec5c8(PObj* o, M* m, PDesc* d)
             f32 r;
             r = rnd();
             if (m->flag) r = (r + rnd()) * 0.5f;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
             *v = r;
         } else {
             if (m->id != o->id) return;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
         }
         u8* t;
-        if (m->k != -1) t = (u8*)((u8*)o + m->k + 160);
+        if (m->k != -1) t = (u8*)(o->work + m->k);
         else t = (u8*)D_01d9e360;
         *t += (s32)((f32)m->s * *v);
     }
@@ -214,8 +205,6 @@ struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64
 extern "C" s32 D_01d9ea9c;
 extern "C" PMng* D_01d9e6e0;
 extern "C" u8 D_01d9e360[];
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 /* VU0 random number in [0,1) (hand-written VU0 macro code) */
 static inline f32 rnd(void)
 {
@@ -225,8 +214,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u8 s; u8 flag; };
-void func_001ec728(PObj* o, M* m, PDesc* d) asm("func_001ec728");
-void func_001ec728(PObj* o, M* m, PDesc* d)
+void func_001ec728(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec728");
+void func_001ec728(PppPObj8ac8* o, M* m, PppCmd* d)
 {
     if (D_01d9ea9c == 0 && D_01d9e6e0->f1 == 0 && D_01d9e6e0->f4 == 0) {
         f32* v;
@@ -234,14 +223,14 @@ void func_001ec728(PObj* o, M* m, PDesc* d)
             f32 r;
             r = rnd(); r = -r;
             if (m->flag) r = (r - rnd()) * 0.5f;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
             *v = r;
         } else {
             if (m->id != o->id) return;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
         }
         u8* t;
-        if (m->k != -1) t = (u8*)((u8*)o + m->k + 160);
+        if (m->k != -1) t = (u8*)(o->work + m->k);
         else t = (u8*)D_01d9e360;
         *t += (s32)((f32)m->s * *v);
     }
@@ -254,8 +243,6 @@ struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64
 extern "C" s32 D_01d9ea9c;
 extern "C" PMng* D_01d9e6e0;
 extern "C" u8 D_01d9e360[];
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 /* VU0 random number in [0,1) (hand-written VU0 macro code) */
 static inline f32 rnd(void)
 {
@@ -265,8 +252,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u16 s; u8 flag; };
-void func_001ec888(PObj* o, M* m, PDesc* d) asm("func_001ec888");
-void func_001ec888(PObj* o, M* m, PDesc* d)
+void func_001ec888(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec888");
+void func_001ec888(PppPObj8ac8* o, M* m, PppCmd* d)
 {
     if (D_01d9ea9c == 0 && D_01d9e6e0->f1 == 0 && D_01d9e6e0->f4 == 0) {
         f32* v;
@@ -274,14 +261,14 @@ void func_001ec888(PObj* o, M* m, PDesc* d)
             f32 r;
             r = rnd();
             if (m->flag) r += rnd(); else r += r;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
             *v = r;
         } else {
             if (m->id != o->id) return;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
         }
         u16* t;
-        if (m->k != -1) t = (u16*)((u8*)o + m->k + 160);
+        if (m->k != -1) t = (u16*)(o->work + m->k);
         else t = (u16*)D_01d9e360;
         *t += (s32)((f32)m->s * *v - (f32)m->s);
     }
@@ -294,8 +281,6 @@ struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64
 extern "C" s32 D_01d9ea9c;
 extern "C" PMng* D_01d9e6e0;
 extern "C" u8 D_01d9e360[];
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 /* VU0 random number in [0,1) (hand-written VU0 macro code) */
 static inline f32 rnd(void)
 {
@@ -305,8 +290,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u16 s; u8 flag; };
-void func_001ec9d8(PObj* o, M* m, PDesc* d) asm("func_001ec9d8");
-void func_001ec9d8(PObj* o, M* m, PDesc* d)
+void func_001ec9d8(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec9d8");
+void func_001ec9d8(PppPObj8ac8* o, M* m, PppCmd* d)
 {
     if (D_01d9ea9c == 0 && D_01d9e6e0->f1 == 0 && D_01d9e6e0->f4 == 0) {
         f32* v;
@@ -314,14 +299,14 @@ void func_001ec9d8(PObj* o, M* m, PDesc* d)
             f32 r;
             r = rnd();
             if (m->flag) r = (r + rnd()) * 0.5f;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
             *v = r;
         } else {
             if (m->id != o->id) return;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
         }
         u16* t;
-        if (m->k != -1) t = (u16*)((u8*)o + m->k + 160);
+        if (m->k != -1) t = (u16*)(o->work + m->k);
         else t = (u16*)D_01d9e360;
         *t += (s32)((f32)m->s * *v);
     }
@@ -334,8 +319,6 @@ struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64
 extern "C" s32 D_01d9ea9c;
 extern "C" PMng* D_01d9e6e0;
 extern "C" u8 D_01d9e360[];
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 /* VU0 random number in [0,1) (hand-written VU0 macro code) */
 static inline f32 rnd(void)
 {
@@ -345,8 +328,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u16 s; u8 flag; };
-void func_001ecb38(PObj* o, M* m, PDesc* d) asm("func_001ecb38");
-void func_001ecb38(PObj* o, M* m, PDesc* d)
+void func_001ecb38(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ecb38");
+void func_001ecb38(PppPObj8ac8* o, M* m, PppCmd* d)
 {
     if (D_01d9ea9c == 0 && D_01d9e6e0->f1 == 0 && D_01d9e6e0->f4 == 0) {
         f32* v;
@@ -354,14 +337,14 @@ void func_001ecb38(PObj* o, M* m, PDesc* d)
             f32 r;
             r = rnd(); r = -r;
             if (m->flag) r = (r - rnd()) * 0.5f;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
             *v = r;
         } else {
             if (m->id != o->id) return;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
         }
         u16* t;
-        if (m->k != -1) t = (u16*)((u8*)o + m->k + 160);
+        if (m->k != -1) t = (u16*)(o->work + m->k);
         else t = (u16*)D_01d9e360;
         *t += (s32)((f32)m->s * *v);
     }
@@ -374,8 +357,6 @@ struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64
 extern "C" s32 D_01d9ea9c;
 extern "C" PMng* D_01d9e6e0;
 extern "C" u8 D_01d9e360[];
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 /* VU0 random number in [0,1) (hand-written VU0 macro code) */
 static inline f32 rnd(void)
 {
@@ -385,8 +366,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u32 s; u8 flag; };
-void func_001ecc98(PObj* o, M* m, PDesc* d) asm("func_001ecc98");
-void func_001ecc98(PObj* o, M* m, PDesc* d)
+void func_001ecc98(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ecc98");
+void func_001ecc98(PppPObj8ac8* o, M* m, PppCmd* d)
 {
     if (D_01d9ea9c == 0 && D_01d9e6e0->f1 == 0 && D_01d9e6e0->f4 == 0) {
         f32* v;
@@ -394,14 +375,14 @@ void func_001ecc98(PObj* o, M* m, PDesc* d)
             f32 r;
             r = rnd();
             if (m->flag) r += rnd(); else r += r;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
             *v = r;
         } else {
             if (m->id != o->id) return;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
         }
         s32* t;
-        if (m->k != -1) t = (s32*)((u8*)o + m->k + 160);
+        if (m->k != -1) t = (s32*)(o->work + m->k);
         else t = (s32*)D_01d9e360;
         *t += (s32)((f32)m->s * *v - (f32)m->s);
     }
@@ -414,8 +395,6 @@ struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64
 extern "C" s32 D_01d9ea9c;
 extern "C" PMng* D_01d9e6e0;
 extern "C" u8 D_01d9e360[];
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 /* VU0 random number in [0,1) (hand-written VU0 macro code) */
 static inline f32 rnd(void)
 {
@@ -425,8 +404,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u32 s; u8 flag; };
-void func_001ece30(PObj* o, M* m, PDesc* d) asm("func_001ece30");
-void func_001ece30(PObj* o, M* m, PDesc* d)
+void func_001ece30(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ece30");
+void func_001ece30(PppPObj8ac8* o, M* m, PppCmd* d)
 {
     if (D_01d9ea9c == 0 && D_01d9e6e0->f1 == 0 && D_01d9e6e0->f4 == 0) {
         f32* v;
@@ -434,14 +413,14 @@ void func_001ece30(PObj* o, M* m, PDesc* d)
             f32 r;
             r = rnd();
             if (m->flag) r = (r + rnd()) * 0.5f;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
             *v = r;
         } else {
             if (m->id != o->id) return;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
         }
         s32* t;
-        if (m->k != -1) t = (s32*)((u8*)o + m->k + 160);
+        if (m->k != -1) t = (s32*)(o->work + m->k);
         else t = (s32*)D_01d9e360;
         *t += (s32)((f32)m->s * *v);
     }
@@ -454,8 +433,6 @@ struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64
 extern "C" s32 D_01d9ea9c;
 extern "C" PMng* D_01d9e6e0;
 extern "C" u8 D_01d9e360[];
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 /* VU0 random number in [0,1) (hand-written VU0 macro code) */
 static inline f32 rnd(void)
 {
@@ -465,8 +442,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u32 s; u8 flag; };
-void func_001ecfb0(PObj* o, M* m, PDesc* d) asm("func_001ecfb0");
-void func_001ecfb0(PObj* o, M* m, PDesc* d)
+void func_001ecfb0(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ecfb0");
+void func_001ecfb0(PppPObj8ac8* o, M* m, PppCmd* d)
 {
     if (D_01d9ea9c == 0 && D_01d9e6e0->f1 == 0 && D_01d9e6e0->f4 == 0) {
         f32* v;
@@ -474,14 +451,14 @@ void func_001ecfb0(PObj* o, M* m, PDesc* d)
             f32 r;
             r = rnd(); r = -r;
             if (m->flag) r = (r - rnd()) * 0.5f;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
             *v = r;
         } else {
             if (m->id != o->id) return;
-            v = (f32*)((u8*)o + d->off[0] + 160);
+            v = (f32*)(o->work + d->offs[0]);
         }
         s32* t;
-        if (m->k != -1) t = (s32*)((u8*)o + m->k + 160);
+        if (m->k != -1) t = (s32*)(o->work + m->k);
         else t = (s32*)D_01d9e360;
         *t += (s32)((f32)m->s * *v);
     }
@@ -521,26 +498,26 @@ struct A1ed140 { s32 id; s32 idx; f32 a, b, c; u8 flag; };
 struct B1ed140 { u8 pad[12]; s32* off; };
 f32 ppp_rand_fv_scale(f32, f32) asm("ppp_rand_fv_scale");
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern f32 D_01d9e360[] asm("D_01d9e360");
 /*TARGET 001ed140*/
-void pppRandFV(u8* p, A1ed140* __restrict a, B1ed140* b) asm("pppRandFV");
-void pppRandFV(u8* p, A1ed140* __restrict a, B1ed140* b) {
+void pppRandFV(PppPObj8ac8* p, A1ed140* __restrict a, B1ed140* b) asm("pppRandFV");
+void pppRandFV(PppPObj8ac8* p, A1ed140* __restrict a, B1ed140* b) {
     f32* base;
     f32* d;
     if (D_01d9ea9c != 0) return;
-    if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
-    if (*(s32*)(p + 12) == 0) {
+    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (p->id == 0) {
         f32 r = vu0Rand_1ed140();
         if (a->flag != 0) r = r + vu0Rand_1ed140();
         else r = r + r;
-        base = (f32*)(p + *b->off + 160);
+        base = (f32*)(p->work + *b->off);
         *base = r;
     } else {
-        if (a->id != *(s32*)(p + 12)) return;
-        base = (f32*)(p + *b->off + 160);
+        if (a->id != p->id) return;
+        base = (f32*)(p->work + *b->off);
     }
-    if (a->idx != -1) d = (f32*)(p + a->idx + 160);
+    if (a->idx != -1) d = (f32*)(p->work + a->idx);
     else d = D_01d9e360;
     f32 t;
     t = *base; d[0] += ppp_rand_fv_scale(a->a, t);
@@ -572,31 +549,31 @@ struct W1573_RandArg { s32 id; s32 off; f32 a; f32 b; f32 c; u8 two; };
 struct W1573_T1 { u8 pad[12]; s32* p; };
 union W1573_FU { f32 f; s32 i; };
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern f32 D_01d9e360[] asm("D_01d9e360");
 f32 ppp_rand_up_fv_scale(f32, f32) asm("ppp_rand_up_fv_scale");
 /*TARGET 001ed2e0*/
 // 0x001bcf80: definition moved into src/anon/unit_001bc568.cpp
 
-void pppRandUpFV(u8* o, W1573_RandArg* __restrict__ s, W1573_T1* t) asm("pppRandUpFV");
+void pppRandUpFV(PppPObj8ac8* o, W1573_RandArg* __restrict__ s, W1573_T1* t) asm("pppRandUpFV");
 // 0x001bcf80: definition moved into src/anon/unit_001bc568.cpp
 
-void pppRandUpFV(u8* o, W1573_RandArg* __restrict__ s, W1573_T1* t)
+void pppRandUpFV(PppPObj8ac8* o, W1573_RandArg* __restrict__ s, W1573_T1* t)
 {
     W1573_FU* pr;
     f32* d;
     if (D_01d9ea9c) return;
-    if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
-    if (*(s32*)(o + 12) == 0) {
+    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (o->id == 0) {
         f32 r = W1573_VRand();
         if (s->two) r = (r + W1573_VRand()) * 0.5f;
-        pr = (W1573_FU*)(o + *t->p + 160);
+        pr = (W1573_FU*)(o->work + *t->p);
         pr->f = r;
     } else {
-        if (s->id != *(s32*)(o + 12)) return;
-        pr = (W1573_FU*)(o + *t->p + 160);
+        if (s->id != o->id) return;
+        pr = (W1573_FU*)(o->work + *t->p);
     }
-    if (s->off != -1) d = (f32*)(o + s->off + 160);
+    if (s->off != -1) d = (f32*)(o->work + s->off);
     else d = D_01d9e360;
     f32 v = pr->f;
     d[0] += ppp_rand_up_fv_scale(s->a, v);
@@ -624,28 +601,28 @@ struct W1573_RandArg { s32 id; s32 off; f32 a; f32 b; f32 c; u8 two; };
 struct W1573_T1 { u8 pad[12]; s32* p; };
 union W1573_FU { f32 f; s32 i; };
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern f32 D_01d9e360[] asm("D_01d9e360");
 f32 ppp_rand_down_fv_scale(f32, f32) asm("ppp_rand_down_fv_scale");
 /*TARGET 001ed490*/
-void pppRandDownFV(u8* o, W1573_RandArg* __restrict__ s, W1573_T1* t) asm("pppRandDownFV");
-void pppRandDownFV(u8* o, W1573_RandArg* __restrict__ s, W1573_T1* t)
+void pppRandDownFV(PppPObj8ac8* o, W1573_RandArg* __restrict__ s, W1573_T1* t) asm("pppRandDownFV");
+void pppRandDownFV(PppPObj8ac8* o, W1573_RandArg* __restrict__ s, W1573_T1* t)
 {
     W1573_FU* pr;
     f32* d;
     if (D_01d9ea9c) return;
-    if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
-    if (*(s32*)(o + 12) == 0) {
+    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (o->id == 0) {
         f32 r = W1573_VRand();
         r = -r;
         if (s->two) r = (r - W1573_VRand()) * 0.5f;
-        pr = (W1573_FU*)(o + *t->p + 160);
+        pr = (W1573_FU*)(o->work + *t->p);
         pr->f = r;
     } else {
-        if (s->id != *(s32*)(o + 12)) return;
-        pr = (W1573_FU*)(o + *t->p + 160);
+        if (s->id != o->id) return;
+        pr = (W1573_FU*)(o->work + *t->p);
     }
-    if (s->off != -1) d = (f32*)(o + s->off + 160);
+    if (s->off != -1) d = (f32*)(o->work + s->off);
     else d = D_01d9e360;
     f32 v = pr->f;
     d[0] += ppp_rand_down_fv_scale(s->a, v);
@@ -679,21 +656,18 @@ namespace n001ed658 {
     : "=r"(out) : : "$8")
 union JF278 { f32 f; s32 i; u8 c; };
 struct JEnt278 { s32 id; s32 off; void* a; void* b; void* c; u8 flag; };
-struct JOwn278 { u8 pad[12]; s32 id; };
-struct JSt278 { u8 pad[168]; u64 bits; };
-struct JRef278 { u8 pad[12]; s32* off; };
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern JSt278* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern s32 D_01d9e360[] asm("D_01d9e360");
 s32 ppp_rand_iv_scale(f32, void*) asm("ppp_rand_iv_scale");
 /*TARGET 001ed658*/
 // int_float_mul_sub
-void pppRandIV(u8* o, JEnt278* e, JRef278* r) asm("pppRandIV");
+void pppRandIV(PppPObj8ac8* o, JEnt278* e, PppCmd* r) asm("pppRandIV");
 // int_float_mul_sub
-void pppRandIV(u8* o, JEnt278* e, JRef278* r) {
+void pppRandIV(PppPObj8ac8* o, JEnt278* e, PppCmd* r) {
     if (D_01d9ea9c) return;
-    if (D_01d9e6e0->bits & 0xff0000ff00ULL) return;
-    if (e->id != ((JOwn278*)o)->id) return;
+    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (e->id != o->id) return;
     f32 f, g;
     VRAND278(f);
     if (e->flag) {
@@ -702,10 +676,10 @@ void pppRandIV(u8* o, JEnt278* e, JRef278* r) {
     } else {
         f += f;
     }
-    JF278* pf = (JF278*)(o + *r->off + 160);
+    JF278* pf = (JF278*)(o->work + *r->offs);
     pf->f = f;
     s32* d;
-    if (e->off != -1) d = (s32*)(o + e->off + 160);
+    if (e->off != -1) d = (s32*)(o->work + e->off);
     else d = D_01d9e360;
     d[0] += ppp_rand_iv_scale(pf->f, e->a);  // int_float_mul_sub
     d[1] += ppp_rand_iv_scale(pf->f, e->b);  // int_float_mul_sub
@@ -731,25 +705,25 @@ static inline f32 VRand(void)
 struct S1 { s32 id; s32 off; void* a; void* b; void* c; u8 two; };
 struct T1 { u8 pad[12]; s32* p; };
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern s32 D_01d9e360[] asm("D_01d9e360");
 union FU { f32 f; s32 i; };
 s32 ppp_rand_up_iv_scale(void*, f32) asm("ppp_rand_up_iv_scale");
 /*TARGET 001ed7f0*/
 // int_float_mul_m1_b
-void pppRandUpIV(u8* o, S1* s, T1* t) asm("pppRandUpIV");
+void pppRandUpIV(PppPObj8ac8* o, S1* s, T1* t) asm("pppRandUpIV");
 // int_float_mul_m1_b
-void pppRandUpIV(u8* o, S1* s, T1* t)
+void pppRandUpIV(PppPObj8ac8* o, S1* s, T1* t)
 {
     if (D_01d9ea9c) return;
-    if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
-    if (s->id != *(s32*)(o + 12)) return;
+    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (s->id != o->id) return;
     f32 r = VRand();
     if (s->two) r = (r + VRand()) * 0.5f;
-    FU* pr = (FU*)(o + *t->p + 160);
+    FU* pr = (FU*)(o->work + *t->p);
     pr->f = r;
     s32* d;
-    if (s->off != -1) d = (s32*)(o + s->off + 160);
+    if (s->off != -1) d = (s32*)(o->work + s->off);
     else d = D_01d9e360;
     f32 v = pr->f;
     d[0] += ppp_rand_up_iv_scale(s->a, v);  // int_float_mul_m1_b
@@ -776,28 +750,26 @@ static inline f32 VRand_w1568(void)
 /* 001ed990 */
 s32 ppp_rand_down_iv_scale(f32, s32) asm("ppp_rand_down_iv_scale");
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern s32 D_01d9e360[] asm("D_01d9e360");
 enum E_w1568_ed990 { E_w1568_0 = 0, E_w1568_BIG = 0x7fffffff };
 struct P1_w1568_ed990 { s32 id; s32 off; E_w1568_ed990 a; E_w1568_ed990 b; E_w1568_ed990 c; u8 two; };
 struct P2_w1568_ed990 { u8 pad[0xc]; s32* off; };
 union U_w1568_ed990 { f32 f; s32 v[3]; };
-struct Ent_w1568_ed990 { u8 pad[0xa0]; U_w1568_ed990 u; };
 /*TARGET 001ed990*/
-void pppRandDownIV(u8* obj, P1_w1568_ed990* p, P2_w1568_ed990* q) asm("pppRandDownIV");
-void pppRandDownIV(u8* obj, P1_w1568_ed990* p, P2_w1568_ed990* q)
+void pppRandDownIV(PppPObj8ac8* obj, P1_w1568_ed990* p, P2_w1568_ed990* q) asm("pppRandDownIV");
+void pppRandDownIV(PppPObj8ac8* obj, P1_w1568_ed990* p, P2_w1568_ed990* q)
 {
     if (D_01d9ea9c != 0) return;
-    if (*(u64*)(D_01d9e6e0 + 0xa8) & 0xff0000ff00ULL) return;
-    if (p->id != *(s32*)(obj + 0xc)) return;
+    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (p->id != obj->id) return;
     f32 r = VRand_w1568();
     r = -r;
     if (p->two) r = (r - VRand_w1568()) * 0.5f;
-    Ent_w1568_ed990* t = (Ent_w1568_ed990*)(obj + *q->off);
-    t->u.f = r;
-    U_w1568_ed990* fp = &t->u;
+    U_w1568_ed990* fp = (U_w1568_ed990*)(obj->work + *q->off);
+    fp->f = r;
     s32* d;
-    d = (p->off == -1) ? D_01d9e360 : ((Ent_w1568_ed990*)(obj + p->off))->u.v;
+    d = (p->off == -1) ? D_01d9e360 : ((U_w1568_ed990*)(obj->work + p->off))->v;
     d[0] += ppp_rand_down_iv_scale(fp->f, p->a);
     d[1] += ppp_rand_down_iv_scale(fp->f, p->b);
     d[2] += ppp_rand_down_iv_scale(fp->f, p->c);
@@ -839,25 +811,25 @@ struct W283_C8 { u8 r, g, b, a; };
 struct W283_Arg8 { s32 id; s32 idx; W283_C8 add; u8 flag; };
 union W283_FU { f32 f; u8 c; };
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360[] asm("D_01d9e360");
 u8 ppp_rand_cv_scale(s32, f32) asm("ppp_rand_cv_scale");
 /*TARGET 001edb48*/
 // fix16_mul_e
-void pppRandCV(u8* a0, W283_Arg8* a1, u8* a2) asm("pppRandCV");
+void pppRandCV(PppPObj8ac8* a0, W283_Arg8* a1, PppCmd* a2) asm("pppRandCV");
 // fix16_mul_e
-void pppRandCV(u8* a0, W283_Arg8* a1, u8* a2) {
+void pppRandCV(PppPObj8ac8* a0, W283_Arg8* a1, PppCmd* a2) {
     if (D_01d9ea9c != 0) return;
-    if ((*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) != 0) return;
-    if (a1->id != *(s32*)(a0 + 12)) return;
+    if ((D_01d9e6e0->flags & 0xff0000ff00ULL) != 0) return;
+    if (a1->id != a0->id) return;
     f32 f = vu0Rand();
     if (a1->flag != 0) f = f + vu0Rand(); else f = f + f;
-    u8* p = a0 + **(s32**)(a2 + 12);
-    ((W283_FU*)(p + 160))->f = f;
-    f32* s2 = (f32*)(p + 160);
+    u8* p = a0->work + *a2->offs;
+    ((W283_FU*)(p))->f = f;
+    f32* s2 = (f32*)(p);
     s32 idx = a1->idx;
     W283_C8* s1;
-    if (idx != -1) s1 = (W283_C8*)(a0 + idx + 160); else s1 = (W283_C8*)D_01d9e360;
+    if (idx != -1) s1 = (W283_C8*)(a0->work + idx); else s1 = (W283_C8*)D_01d9e360;
 
     { f32 ff = *s2; s1->r += ppp_rand_cv_scale((s8)a1->add.r, ff); }
     s1->g += ppp_rand_cv_scale((s8)a1->add.g, *s2);  // fix8_mul_e
@@ -897,23 +869,23 @@ struct W1572_Arg8 { s32 id; s32 idx; W1572_C8 add; u8 flag; };
 union W1572_FU { f32 f; u8 c; };
 // 0x001d4940: definition moved into src/anon/unit_001d3c08.cpp
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360[] asm("D_01d9e360");
 u8 ppp_rand_up_cv_scale(s32, f32) asm("ppp_rand_up_cv_scale");
 /*TARGET 001edd08*/
-void pppRandUpCV(u8* a0, W1572_Arg8* a1, u8* a2) asm("pppRandUpCV");
-void pppRandUpCV(u8* a0, W1572_Arg8* a1, u8* a2) {
+void pppRandUpCV(PppPObj8ac8* a0, W1572_Arg8* a1, PppCmd* a2) asm("pppRandUpCV");
+void pppRandUpCV(PppPObj8ac8* a0, W1572_Arg8* a1, PppCmd* a2) {
     if (D_01d9ea9c != 0) return;
-    if ((*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) != 0) return;
-    if (a1->id != *(s32*)(a0 + 12)) return;
+    if ((D_01d9e6e0->flags & 0xff0000ff00ULL) != 0) return;
+    if (a1->id != a0->id) return;
     f32 f = vu0Rand();
     if (a1->flag != 0) f = (f + vu0Rand()) * 0.5f;
-    u8* p = a0 + **(s32**)(a2 + 12);
-    ((W1572_FU*)(p + 160))->f = f;
-    f32* s2 = (f32*)(p + 160);
+    u8* p = a0->work + *a2->offs;
+    ((W1572_FU*)(p))->f = f;
+    f32* s2 = (f32*)(p);
     s32 idx = a1->idx;
     W1572_C8* s1;
-    if (idx != -1) s1 = (W1572_C8*)(a0 + idx + 160); else s1 = (W1572_C8*)D_01d9e360;
+    if (idx != -1) s1 = (W1572_C8*)(a0->work + idx); else s1 = (W1572_C8*)D_01d9e360;
 
     { f32 ff = *s2; s1->r += ppp_rand_up_cv_scale((s8)a1->add.r, ff); }
     s1->g += ppp_rand_up_cv_scale((s8)a1->add.g, *s2);
@@ -953,24 +925,24 @@ struct W1572_Arg8 { s32 id; s32 idx; W1572_C8 add; u8 flag; };
 union W1572_FU { f32 f; u8 c; };
 // 0x001d4940: definition moved into src/anon/unit_001d3c08.cpp
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360[] asm("D_01d9e360");
 u8 ppp_rand_down_cv_scale(s32, f32) asm("ppp_rand_down_cv_scale");
 /*TARGET 001eded0*/
-void pppRandDownCV(u8* a0, W1572_Arg8* a1, u8* a2) asm("pppRandDownCV");
-void pppRandDownCV(u8* a0, W1572_Arg8* a1, u8* a2) {
+void pppRandDownCV(PppPObj8ac8* a0, W1572_Arg8* a1, PppCmd* a2) asm("pppRandDownCV");
+void pppRandDownCV(PppPObj8ac8* a0, W1572_Arg8* a1, PppCmd* a2) {
     if (D_01d9ea9c != 0) return;
-    if ((*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) != 0) return;
-    if (a1->id != *(s32*)(a0 + 12)) return;
+    if ((D_01d9e6e0->flags & 0xff0000ff00ULL) != 0) return;
+    if (a1->id != a0->id) return;
     f32 f = vu0Rand();
     f = -f;
     if (a1->flag != 0) { f32 g = vu0Rand(); f = (f - g) * 0.5f; }
-    u8* p = a0 + **(s32**)(a2 + 12);
-    ((W1572_FU*)(p + 160))->f = f;
-    f32* s2 = (f32*)(p + 160);
+    u8* p = a0->work + *a2->offs;
+    ((W1572_FU*)(p))->f = f;
+    f32* s2 = (f32*)(p);
     s32 idx = a1->idx;
     W1572_C8* s1;
-    if (idx != -1) s1 = (W1572_C8*)(a0 + idx + 160); else s1 = (W1572_C8*)D_01d9e360;
+    if (idx != -1) s1 = (W1572_C8*)(a0->work + idx); else s1 = (W1572_C8*)D_01d9e360;
 
     { f32 ff = *s2; s1->r += ppp_rand_down_cv_scale((s8)a1->add.r, ff); }
     s1->g += ppp_rand_down_cv_scale((s8)a1->add.g, *s2);
@@ -1011,24 +983,24 @@ struct W283_C16 { u16 r, g, b, a; };
 struct W283_Arg16 { s32 id; s32 idx; W283_C16 add; u8 flag; };
 union W283_FU { f32 f; u8 c; };
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360[] asm("D_01d9e360");
 // fix8_mul_e
 u16 ppp_rand_hcv_scale(s32, f32) asm("ppp_rand_hcv_scale");
 /*TARGET 001ee0a0*/
-void pppRandHCV(u8* a0, W283_Arg16* a1, u8* a2) asm("pppRandHCV");
-void pppRandHCV(u8* a0, W283_Arg16* a1, u8* a2) {
+void pppRandHCV(PppPObj8ac8* a0, W283_Arg16* a1, PppCmd* a2) asm("pppRandHCV");
+void pppRandHCV(PppPObj8ac8* a0, W283_Arg16* a1, PppCmd* a2) {
     if (D_01d9ea9c != 0) return;
-    if ((*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) != 0) return;
-    if (a1->id != *(s32*)(a0 + 12)) return;
+    if ((D_01d9e6e0->flags & 0xff0000ff00ULL) != 0) return;
+    if (a1->id != a0->id) return;
     f32 f = vu0Rand();
     if (a1->flag != 0) f = f + vu0Rand(); else f = f + f;
-    u8* p = a0 + **(s32**)(a2 + 12);
-    ((W283_FU*)(p + 160))->f = f;
-    W283_FU* s2 = (W283_FU*)(p + 160);
+    u8* p = a0->work + *a2->offs;
+    ((W283_FU*)(p))->f = f;
+    W283_FU* s2 = (W283_FU*)(p);
     s32 idx = a1->idx;
     W283_C16* s1;
-    if (idx != -1) s1 = (W283_C16*)(a0 + idx + 160); else s1 = (W283_C16*)D_01d9e360;
+    if (idx != -1) s1 = (W283_C16*)(a0->work + idx); else s1 = (W283_C16*)D_01d9e360;
 
     { f32 ff = s2->f; s1->r += ppp_rand_hcv_scale((s16)a1->add.r, ff); }
     s1->g += ppp_rand_hcv_scale((s16)a1->add.g, s2->f);  // fix16_mul_e
@@ -1068,23 +1040,23 @@ struct W1572_C16 { u16 r, g, b, a; };
 struct W1572_Arg16 { s32 id; s32 idx; W1572_C16 add; u8 flag; };
 // 0x001d4940: definition moved into src/anon/unit_001d3c08.cpp
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360[] asm("D_01d9e360");
 u16 ppp_rand_up_hcv_scale(s32, f32) asm("ppp_rand_up_hcv_scale");
 /*TARGET 001ee260*/
-void pppRandUpHCV(u8* a0, W1572_Arg16* a1, u8* a2) asm("pppRandUpHCV");
-void pppRandUpHCV(u8* a0, W1572_Arg16* a1, u8* a2) {
+void pppRandUpHCV(PppPObj8ac8* a0, W1572_Arg16* a1, PppCmd* a2) asm("pppRandUpHCV");
+void pppRandUpHCV(PppPObj8ac8* a0, W1572_Arg16* a1, PppCmd* a2) {
     if (D_01d9ea9c != 0) return;
-    if ((*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) != 0) return;
-    if (a1->id != *(s32*)(a0 + 12)) return;
+    if ((D_01d9e6e0->flags & 0xff0000ff00ULL) != 0) return;
+    if (a1->id != a0->id) return;
     f32 f = vu0Rand();
     if (a1->flag != 0) f = (f + vu0Rand()) * 0.5f;
-    u8* p = a0 + **(s32**)(a2 + 12);
-    ((W1572_FU*)(p + 160))->f = f;
-    W1572_FU* s2 = (W1572_FU*)(p + 160);
+    u8* p = a0->work + *a2->offs;
+    ((W1572_FU*)(p))->f = f;
+    W1572_FU* s2 = (W1572_FU*)(p);
     s32 idx = a1->idx;
     W1572_C16* s1;
-    if (idx != -1) s1 = (W1572_C16*)(a0 + idx + 160); else s1 = (W1572_C16*)D_01d9e360;
+    if (idx != -1) s1 = (W1572_C16*)(a0->work + idx); else s1 = (W1572_C16*)D_01d9e360;
 
     { f32 ff = s2->f; s1->r += ppp_rand_up_hcv_scale((s16)a1->add.r, ff); }
     s1->g += ppp_rand_up_hcv_scale((s16)a1->add.g, s2->f);
@@ -1124,24 +1096,24 @@ struct W1572_C16 { u16 r, g, b, a; };
 struct W1572_Arg16 { s32 id; s32 idx; W1572_C16 add; u8 flag; };
 // 0x001d4940: definition moved into src/anon/unit_001d3c08.cpp
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360[] asm("D_01d9e360");
 u16 ppp_rand_down_hcv_scale(s32, f32) asm("ppp_rand_down_hcv_scale");
 /*TARGET 001ee428*/
-void pppRandDownHCV(u8* a0, W1572_Arg16* a1, u8* a2) asm("pppRandDownHCV");
-void pppRandDownHCV(u8* a0, W1572_Arg16* a1, u8* a2) {
+void pppRandDownHCV(PppPObj8ac8* a0, W1572_Arg16* a1, PppCmd* a2) asm("pppRandDownHCV");
+void pppRandDownHCV(PppPObj8ac8* a0, W1572_Arg16* a1, PppCmd* a2) {
     if (D_01d9ea9c != 0) return;
-    if ((*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) != 0) return;
-    if (a1->id != *(s32*)(a0 + 12)) return;
+    if ((D_01d9e6e0->flags & 0xff0000ff00ULL) != 0) return;
+    if (a1->id != a0->id) return;
     f32 f = vu0Rand();
     f = -f;
     if (a1->flag != 0) { f32 g = vu0Rand(); f = (f - g) * 0.5f; }
-    u8* p = a0 + **(s32**)(a2 + 12);
-    ((W1572_FU*)(p + 160))->f = f;
-    W1572_FU* s2 = (W1572_FU*)(p + 160);
+    u8* p = a0->work + *a2->offs;
+    ((W1572_FU*)(p))->f = f;
+    W1572_FU* s2 = (W1572_FU*)(p);
     s32 idx = a1->idx;
     W1572_C16* s1;
-    if (idx != -1) s1 = (W1572_C16*)(a0 + idx + 160); else s1 = (W1572_C16*)D_01d9e360;
+    if (idx != -1) s1 = (W1572_C16*)(a0->work + idx); else s1 = (W1572_C16*)D_01d9e360;
 
     { f32 ff = s2->f; s1->r += ppp_rand_down_hcv_scale((s16)a1->add.r, ff); }
     s1->g += ppp_rand_down_hcv_scale((s16)a1->add.g, s2->f);
@@ -1192,31 +1164,28 @@ f32 ppp_srand_fv_vrand2(u8 two) {
 namespace n001ee670 {
 struct W1835V3 { f32 x, y, z; };
 struct W1835Src { s32 id; s32 off; W1835V3 v; u8 k; };
-struct W1835Idx { u8 pad[0xc]; s32* offp; };
-struct W1835Obj { u8 pad[0xc]; s32 id; };
-struct W1835Ctl { u8 pad[0xa8]; u64 flags; };
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern W1835Ctl* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern W1835V3 D_01d9e360 asm("D_01d9e360");
 f32 ppp_srand_fv_vrand2(u8) asm("ppp_srand_fv_vrand2");
 f32 ppp_srand_fv_scale(f32, f32) asm("ppp_srand_fv_scale");
 /*TARGET 001ee670*/
-void pppSRandFV(W1835Obj* self, W1835Src* p, W1835Idx* q) asm("pppSRandFV");
-void pppSRandFV(W1835Obj* self, W1835Src* p, W1835Idx* q) {
+void pppSRandFV(PppPObj8ac8* self, W1835Src* p, PppCmd* q) asm("pppSRandFV");
+void pppSRandFV(PppPObj8ac8* self, W1835Src* p, PppCmd* q) {
     f32* t;
     W1835V3* d;
     if (D_01d9ea9c != 0) return;
     if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
     if (self->id == 0) {
-        t = (f32*)((u8*)self + *q->offp + 0xa0);
+        t = (f32*)(self->work + *q->offs);
         t[0] = ppp_srand_fv_vrand2(p->k);
         t[1] = ppp_srand_fv_vrand2(p->k);
         t[2] = ppp_srand_fv_vrand2(p->k);
     } else {
         if (p->id != self->id) return;
-        t = (f32*)((u8*)self + *q->offp + 0xa0);
+        t = (f32*)(self->work + *q->offs);
     }
-    if (p->off != -1) d = (W1835V3*)((u8*)self + p->off + 0xa0);
+    if (p->off != -1) d = (W1835V3*)(self->work + p->off);
     else d = &D_01d9e360;
     f32 b0 = t[0];
     d->x += ppp_srand_fv_scale(p->v.x, b0);
@@ -1254,31 +1223,28 @@ f32 ppp_srand_up_fv_vrand2(u8 two)
 namespace n001ee850 {
 struct W1835V3 { f32 x, y, z; };
 struct W1835Src { s32 id; s32 off; W1835V3 v; u8 k; };
-struct W1835Idx { u8 pad[0xc]; s32* offp; };
-struct W1835Obj { u8 pad[0xc]; s32 id; };
-struct W1835Ctl { u8 pad[0xa8]; u64 flags; };
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern W1835Ctl* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern W1835V3 D_01d9e360 asm("D_01d9e360");
 f32 ppp_srand_up_fv_vrand2(u8) asm("ppp_srand_up_fv_vrand2");
 f32 ppp_srand_up_fv_scale(f32, f32) asm("ppp_srand_up_fv_scale");
 /*TARGET 001ee850*/
-void pppSRandUpFV(W1835Obj* self, W1835Src* p, W1835Idx* q) asm("pppSRandUpFV");
-void pppSRandUpFV(W1835Obj* self, W1835Src* p, W1835Idx* q) {
+void pppSRandUpFV(PppPObj8ac8* self, W1835Src* p, PppCmd* q) asm("pppSRandUpFV");
+void pppSRandUpFV(PppPObj8ac8* self, W1835Src* p, PppCmd* q) {
     f32* t;
     W1835V3* d;
     if (D_01d9ea9c != 0) return;
     if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
     if (self->id == 0) {
-        t = (f32*)((u8*)self + *q->offp + 0xa0);
+        t = (f32*)(self->work + *q->offs);
         t[0] = ppp_srand_up_fv_vrand2(p->k);
         t[1] = ppp_srand_up_fv_vrand2(p->k);
         t[2] = ppp_srand_up_fv_vrand2(p->k);
     } else {
         if (p->id != self->id) return;
-        t = (f32*)((u8*)self + *q->offp + 0xa0);
+        t = (f32*)(self->work + *q->offs);
     }
-    if (p->off != -1) d = (W1835V3*)((u8*)self + p->off + 0xa0);
+    if (p->off != -1) d = (W1835V3*)(self->work + p->off);
     else d = &D_01d9e360;
     f32 b0 = t[0];
     d->x += ppp_srand_up_fv_scale(p->v.x, b0);
@@ -1317,31 +1283,28 @@ f32 ppp_srand_down_fv_vrand2(u8 two)
 namespace n001eea30 {
 struct W1835V3 { f32 x, y, z; };
 struct W1835Src { s32 id; s32 off; W1835V3 v; u8 k; };
-struct W1835Idx { u8 pad[0xc]; s32* offp; };
-struct W1835Obj { u8 pad[0xc]; s32 id; };
-struct W1835Ctl { u8 pad[0xa8]; u64 flags; };
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern W1835Ctl* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern W1835V3 D_01d9e360 asm("D_01d9e360");
 f32 ppp_srand_down_fv_vrand2(u8) asm("ppp_srand_down_fv_vrand2");
 f32 ppp_srand_down_fv_scale(f32, f32) asm("ppp_srand_down_fv_scale");
 /*TARGET 001eea30*/
-void pppSRandDownFV(W1835Obj* self, W1835Src* p, W1835Idx* q) asm("pppSRandDownFV");
-void pppSRandDownFV(W1835Obj* self, W1835Src* p, W1835Idx* q) {
+void pppSRandDownFV(PppPObj8ac8* self, W1835Src* p, PppCmd* q) asm("pppSRandDownFV");
+void pppSRandDownFV(PppPObj8ac8* self, W1835Src* p, PppCmd* q) {
     f32* t;
     W1835V3* d;
     if (D_01d9ea9c != 0) return;
     if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
     if (self->id == 0) {
-        t = (f32*)((u8*)self + *q->offp + 0xa0);
+        t = (f32*)(self->work + *q->offs);
         t[0] = ppp_srand_down_fv_vrand2(p->k);
         t[1] = ppp_srand_down_fv_vrand2(p->k);
         t[2] = ppp_srand_down_fv_vrand2(p->k);
     } else {
         if (p->id != self->id) return;
-        t = (f32*)((u8*)self + *q->offp + 0xa0);
+        t = (f32*)(self->work + *q->offs);
     }
-    if (p->off != -1) d = (W1835V3*)((u8*)self + p->off + 0xa0);
+    if (p->off != -1) d = (W1835V3*)(self->work + p->off);
     else d = &D_01d9e360;
     f32 b0 = t[0];
     d->x += ppp_srand_down_fv_scale(p->v.x, b0);
@@ -1393,28 +1356,28 @@ f32 ppp_srand_cv_vrand2(u8 a) {
 namespace n001eec28 {
 struct W264In8 { u32 id; union { s32 o; f32 fo; }; s8 c[4]; u8 k; };
 extern u32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360 asm("D_01d9e360");
 f32 ppp_srand_cv_vrand2(u8) asm("ppp_srand_cv_vrand2");
 s8 ppp_srand_cv_scale(s8, f32) asm("ppp_srand_cv_scale");
 /*TARGET 001eec28*/
 // fix8_mul_sub
-void pppSRandCV(u8* base, const W264In8* in, u8* desc) asm("pppSRandCV");
+void pppSRandCV(PppPObj8ac8* base, const W264In8* in, PppCmd* desc) asm("pppSRandCV");
 // fix8_mul_sub
-void pppSRandCV(u8* base, const W264In8* in, u8* desc)
+void pppSRandCV(PppPObj8ac8* base, const W264In8* in, PppCmd* desc)
 {
     if (D_01d9ea9c) return;
-    if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
-    if (in->id != *(u32*)(base + 12)) return;
-    u32 off = **(u32**)(desc + 12);
+    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (in->id != (u32)base->id) return;
+    u32 off = (u32)*desc->offs;
     f32 t = ppp_srand_cv_vrand2(in->k);
-    u8* p = base + off;
-    f32* q = (f32*)(p + 160);
+    u8* p = (u8*)base + off;
+    f32* q = (f32*)((PppPObj8ac8*)p)->work;
     q[0] = t;
     q[1] = ppp_srand_cv_vrand2(in->k);
     q[2] = ppp_srand_cv_vrand2(in->k);
     q[3] = ppp_srand_cv_vrand2(in->k);
-    if (in->o != -1) p = base + in->o + 160;
+    if (in->o != -1) p = base->work + in->o;
     else p = (u8*)&D_01d9e360;
     f32 v = q[0];
     s8 r = ppp_srand_cv_scale(in->c[0], v);  // fix8_mul_sub
@@ -1468,28 +1431,28 @@ f32 ppp_srand_up_cv_vrand2(u8 a) {
 namespace n001eee30 {
 struct W264In8 { u32 id; union { s32 o; f32 fo; }; s8 c[4]; u8 k; };
 extern u32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360 asm("D_01d9e360");
 f32 ppp_srand_up_cv_vrand2(u8) asm("ppp_srand_up_cv_vrand2");
 s8 ppp_srand_up_cv_scale(s8, f32) asm("ppp_srand_up_cv_scale");
 /*TARGET 001eee30*/
 // fix8_mul_b
-void pppSRandUpCV(u8* base, const W264In8* in, u8* desc) asm("pppSRandUpCV");
+void pppSRandUpCV(PppPObj8ac8* base, const W264In8* in, PppCmd* desc) asm("pppSRandUpCV");
 // fix8_mul_b
-void pppSRandUpCV(u8* base, const W264In8* in, u8* desc)
+void pppSRandUpCV(PppPObj8ac8* base, const W264In8* in, PppCmd* desc)
 {
     if (D_01d9ea9c) return;
-    if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
-    if (in->id != *(u32*)(base + 12)) return;
-    u32 off = **(u32**)(desc + 12);
+    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (in->id != (u32)base->id) return;
+    u32 off = (u32)*desc->offs;
     f32 t = ppp_srand_up_cv_vrand2(in->k);
-    u8* p = base + off;
-    f32* q = (f32*)(p + 160);
+    u8* p = (u8*)base + off;
+    f32* q = (f32*)((PppPObj8ac8*)p)->work;
     q[0] = t;
     q[1] = ppp_srand_up_cv_vrand2(in->k);
     q[2] = ppp_srand_up_cv_vrand2(in->k);
     q[3] = ppp_srand_up_cv_vrand2(in->k);
-    if (in->o != -1) p = base + in->o + 160;
+    if (in->o != -1) p = base->work + in->o;
     else p = (u8*)&D_01d9e360;
     f32 v = q[0];
     s8 r = ppp_srand_up_cv_scale(in->c[0], v);  // fix8_mul_b
@@ -1547,25 +1510,25 @@ struct W1840C8 { u8 r, g, b, a; };
 struct W1840Arg8 { s32 id; s32 idx; W1840C8 add; u8 flag; };
 union W1840FU { f32 f; u8 c; };
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360[] asm("D_01d9e360");
 f32 ppp_srand_down_cv_vrand2(u8) asm("ppp_srand_down_cv_vrand2");
 s8 ppp_srand_down_cv_scale(s32, f32) asm("ppp_srand_down_cv_scale");
 /*TARGET 001ef038*/
-void pppSRandDownCV(u8* a0, W1840Arg8* a1, u8* a2) asm("pppSRandDownCV");
-void pppSRandDownCV(u8* a0, W1840Arg8* a1, u8* a2) {
+void pppSRandDownCV(PppPObj8ac8* a0, W1840Arg8* a1, PppCmd* a2) asm("pppSRandDownCV");
+void pppSRandDownCV(PppPObj8ac8* a0, W1840Arg8* a1, PppCmd* a2) {
     if (D_01d9ea9c != 0) return;
-    if ((*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) != 0) return;
-    if (a1->id != *(s32*)(a0 + 12)) return;
-    u8* p = a0 + **(s32**)(a2 + 12);
-    ((W1840FU*)(p + 160))->f = ppp_srand_down_cv_vrand2(a1->flag);
-    f32* s3 = (f32*)(p + 160);
+    if ((D_01d9e6e0->flags & 0xff0000ff00ULL) != 0) return;
+    if (a1->id != a0->id) return;
+    u8* p = a0->work + *a2->offs;
+    ((W1840FU*)(p))->f = ppp_srand_down_cv_vrand2(a1->flag);
+    f32* s3 = (f32*)(p);
     s3[1] = ppp_srand_down_cv_vrand2(a1->flag);
     s3[2] = ppp_srand_down_cv_vrand2(a1->flag);
     ((W1840FU*)&s3[3])->f = ppp_srand_down_cv_vrand2(a1->flag);
     s32 idx = a1->idx;
     W1840C8* s0;
-    if (idx != -1) s0 = (W1840C8*)(a0 + idx + 160); else s0 = (W1840C8*)D_01d9e360;
+    if (idx != -1) s0 = (W1840C8*)(a0->work + idx); else s0 = (W1840C8*)D_01d9e360;
     { f32 ff = s3[0]; s0->r += ppp_srand_down_cv_scale((s8)a1->add.r, ff); }
     s0->g += ppp_srand_down_cv_scale((s8)a1->add.g, s3[1]);
     s0->b += ppp_srand_down_cv_scale((s8)a1->add.b, s3[2]);
@@ -1615,28 +1578,28 @@ namespace n001ef238 {
 union W264H { u16 h; u8 b; };
 struct W264In16 { u32 id; union { s32 o; f32 fo; }; s16 c[4]; u8 k; };
 extern u32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360 asm("D_01d9e360");
 f32 ppp_srand_hcv_vrand2(u8) asm("ppp_srand_hcv_vrand2");
 s16 ppp_srand_hcv_scale(s16, f32) asm("ppp_srand_hcv_scale");
 /*TARGET 001ef238*/
 // fix16_mul_sub
-void pppSRandHCV(u8* base, const W264In16* in, u8* desc) asm("pppSRandHCV");
+void pppSRandHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc) asm("pppSRandHCV");
 // fix16_mul_sub
-void pppSRandHCV(u8* base, const W264In16* in, u8* desc)
+void pppSRandHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc)
 {
     if (D_01d9ea9c) return;
-    if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
-    if (in->id != *(u32*)(base + 12)) return;
-    u32 off = **(u32**)(desc + 12);
+    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (in->id != (u32)base->id) return;
+    u32 off = (u32)*desc->offs;
     f32 t = ppp_srand_hcv_vrand2(in->k);
-    u8* p = base + off;
-    f32* q = (f32*)(p + 160);
+    u8* p = (u8*)base + off;
+    f32* q = (f32*)((PppPObj8ac8*)p)->work;
     q[0] = t;
     q[1] = ppp_srand_hcv_vrand2(in->k);
     q[2] = ppp_srand_hcv_vrand2(in->k);
     q[3] = ppp_srand_hcv_vrand2(in->k);
-    if (in->o != -1) p = base + in->o + 160;
+    if (in->o != -1) p = base->work + in->o;
     else p = (u8*)&D_01d9e360;
     f32 v = q[0];
     s16 r = ppp_srand_hcv_scale(in->c[0], v);  // fix16_mul_sub
@@ -1696,28 +1659,28 @@ namespace n001ef440 {
 union W264H { u16 h; u8 b; };
 struct W264In16 { u32 id; union { s32 o; f32 fo; }; s16 c[4]; u8 k; };
 extern u32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360 asm("D_01d9e360");
 f32 ppp_srand_up_hcv_vrand2(u8) asm("ppp_srand_up_hcv_vrand2");
 s8 ppp_srand_up_hcv_scale(s16, f32) asm("ppp_srand_up_hcv_scale");
 /*TARGET 001ef440*/
 // fix16_mul_b
-void pppSRandUpHCV(u8* base, const W264In16* in, u8* desc) asm("pppSRandUpHCV");
+void pppSRandUpHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc) asm("pppSRandUpHCV");
 // fix16_mul_b
-void pppSRandUpHCV(u8* base, const W264In16* in, u8* desc)
+void pppSRandUpHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc)
 {
     if (D_01d9ea9c) return;
-    if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
-    if (in->id != *(u32*)(base + 12)) return;
-    u32 off = **(u32**)(desc + 12);
+    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (in->id != (u32)base->id) return;
+    u32 off = (u32)*desc->offs;
     f32 t = ppp_srand_up_hcv_vrand2(in->k);
-    u8* p = base + off;
-    f32* q = (f32*)(p + 160);
+    u8* p = (u8*)base + off;
+    f32* q = (f32*)((PppPObj8ac8*)p)->work;
     q[0] = t;
     q[1] = ppp_srand_up_hcv_vrand2(in->k);
     q[2] = ppp_srand_up_hcv_vrand2(in->k);
     q[3] = ppp_srand_up_hcv_vrand2(in->k);
-    if (in->o != -1) p = base + in->o + 160;
+    if (in->o != -1) p = base->work + in->o;
     else p = (u8*)&D_01d9e360;
     f32 v = q[0];
     s8 r = ppp_srand_up_hcv_scale(in->c[0], v);  // fix16_mul_b
@@ -1778,28 +1741,28 @@ namespace n001ef648 {
 union W264H { u16 h; u8 b; };
 struct W264In16 { u32 id; union { s32 o; f32 fo; }; s16 c[4]; u8 k; };
 extern u32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360 asm("D_01d9e360");
 f32 ppp_srand_down_hcv_vrand2(u8) asm("ppp_srand_down_hcv_vrand2");
 s8 ppp_srand_down_hcv_scale(s16, f32) asm("ppp_srand_down_hcv_scale");
 /*TARGET 001ef648*/
 // fix16_mul
-void pppSRandDownHCV(u8* base, const W264In16* in, u8* desc) asm("pppSRandDownHCV");
+void pppSRandDownHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc) asm("pppSRandDownHCV");
 // fix16_mul
-void pppSRandDownHCV(u8* base, const W264In16* in, u8* desc)
+void pppSRandDownHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc)
 {
     if (D_01d9ea9c) return;
-    if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
-    if (in->id != *(u32*)(base + 12)) return;
-    u32 off = **(u32**)(desc + 12);
+    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (in->id != (u32)base->id) return;
+    u32 off = (u32)*desc->offs;
     f32 t = ppp_srand_down_hcv_vrand2(in->k);
-    u8* p = base + off;
-    f32* q = (f32*)(p + 160);
+    u8* p = (u8*)base + off;
+    f32* q = (f32*)((PppPObj8ac8*)p)->work;
     q[0] = t;
     q[1] = ppp_srand_down_hcv_vrand2(in->k);
     q[2] = ppp_srand_down_hcv_vrand2(in->k);
     q[3] = ppp_srand_down_hcv_vrand2(in->k);
-    if (in->o != -1) p = base + in->o + 160;
+    if (in->o != -1) p = base->work + in->o;
     else p = (u8*)&D_01d9e360;
     f32 v = q[0];
     s8 r = ppp_srand_down_hcv_scale(in->c[0], v);  // fix16_mul

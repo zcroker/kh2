@@ -15,6 +15,7 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/help_gra.hpp"
 #include "../naka/libkn/ability_info.hpp"
+#include "unit_00113628_structs.hpp"
 
 // 00113628 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00113628 {
@@ -25,11 +26,11 @@ void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r15;
     r15 = (u32)&D_00345cf8;
-    *(u32*)(r4 + 4) = r5;
-    *(u32*)(r4 + 8) = r6;
-    *(u32*)(r4 + 0) = r15;
-    *(u32*)(r4 + 12) = 0u;
-    *(u32*)(r4 + 16) = 0u;
+    ((FpData*)r4)->obj = r5;
+    ((FpData*)r4)->param = r6;
+    ((FpData*)r4)->vtbl = r15;
+    ((FpData*)r4)->action_tbl_size = 0;
+    ((FpData*)r4)->action_tbl = 0;
 }
 }  // namespace n00113628
 
@@ -41,11 +42,11 @@ void kn__FriendPersonality__FriendPersonality(u32 a0, u32 a1, u32 a2, u32 a3, u3
 void kn__FriendPersonality__FriendPersonality(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r15;
     r15 = (u32)&D_00345cf8;
-    *(u32*)(r4 + 4) = r5;
-    *(u32*)(r4 + 8) = r6;
-    *(u32*)(r4 + 0) = r15;
-    *(u32*)(r4 + 12) = 0u;
-    *(u32*)(r4 + 16) = 0u;
+    ((FpData*)r4)->obj = r5;
+    ((FpData*)r4)->param = r6;
+    ((FpData*)r4)->vtbl = r15;
+    ((FpData*)r4)->action_tbl_size = 0;
+    ((FpData*)r4)->action_tbl = 0;
 }
 }  // namespace n00113648
 
@@ -62,7 +63,7 @@ void kn__FriendPersonality__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    *(u32*)((u32)a0 + (0)) = (u32)&D_00345cf8;
+    ((FpData*)a0)->vtbl = (u32)&D_00345cf8;
 }
 }  // namespace n00113668
 
@@ -79,7 +80,7 @@ void func_00113678(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    *(u32*)((u32)a0 + (0)) = (u32)&D_00345cf8;
+    ((FpData*)a0)->vtbl = (u32)&D_00345cf8;
 }
 }  // namespace g00113678
 
@@ -94,7 +95,7 @@ u32 kn__FriendPersonality__deletingDtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z3
 // 0x00111020: definition moved into src/anon/unit_00110b00.cpp
 
 u32 kn__FriendPersonality__deletingDtor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)(a0) + 0u) = (u32)((u32)&D_00345cf8);
+    ((FpData*)a0)->vtbl = (u32)&D_00345cf8;
     return func_00105110(a0, a1, a2, a3);
 }
 }  // namespace n00113688
@@ -174,14 +175,14 @@ namespace n001137e0 {
 s32 kn__FriendPersonality__getActionTblSize(void* self) asm("_Z39kn__FriendPersonality__getActionTblSizePv");
 // 00108990: moved to src/anon/unit_001085a8.cpp
 
-s32 kn__FriendPersonality__getActionTblSize(void* self) { return (s32)(*(s32*)((char*)self + 12)); }
+s32 kn__FriendPersonality__getActionTblSize(void* self) { return ((FpData*)self)->action_tbl_size; }
 }  // namespace n001137e0
 
 // 001137e8 (was src/anon/misc_1.cpp)
 namespace n001137e8 {
 /*TARGET 001137e8*/
 s32 kn__FriendPersonality__getActionTable(void* self) asm("_Z37kn__FriendPersonality__getActionTablePv");
-s32 kn__FriendPersonality__getActionTable(void* self) { return (s32)(*(s32*)((char*)self + 16)); }
+s32 kn__FriendPersonality__getActionTable(void* self) { return ((FpData*)self)->action_tbl; }
 }  // namespace n001137e8
 
 // 001137f0 (was src/anon/tiny_auto80_queue.cpp)
@@ -190,10 +191,10 @@ namespace n001137f0 {
 u32 kn__FriendPersonality__getHopParamNum(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z37kn__FriendPersonality__getHopParamNumjjjjjjjj");
 u32 kn__FriendPersonality__getHopParamNum(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = *(u32*)((u32)r4 + (s32)(8));
+    r15 = ((FpData*)r4)->param;
     r2 = 0u;
     if (r15 != 0u) {
-        r2 = *(u32*)((u32)r15 + (s32)(168));
+        r2 = ((FpParam*)r15)->hop_param_num;
     }
     return r2;
 }
@@ -210,10 +211,10 @@ u8* kn__FriendPersonality__getHopParam(u8* p, s32 i) asm("kn__FriendPersonality_
 
 // Returns the i-th 32-byte entry of the table hanging off p->f8, or 0 when out of range.
 u8* kn__FriendPersonality__getHopParam(u8* p, s32 i) {
-    u8* h = *(u8**)(p + 8);
+    u8* h = (u8*)((FpData*)p)->param;
     if (!h) return 0;
-    if (i < 0 || i >= *(s32*)(h + 0xa8)) return 0;
-    return h + *(s32*)(h + 0xac) + i * 32;
+    if (i < 0 || i >= ((FpParam*)h)->hop_param_num) return 0;
+    return h + ((FpParam*)h)->hop_param_off + i * 32;
 }
 }  // namespace n00113808
 
@@ -241,41 +242,41 @@ u8 kn__FriendPersonality__idle(u32 param_1, u32 param_2, Rec20* param_3, u32* pa
 u8 kn__FriendPersonality__idle(u32 param_1, u32 param_2, Rec20* param_3, u32* param_4, u8 param_5) {
     if (param_5 != 0) {
         *param_4 = 0;
-        u32 o = *(u32*)(param_1 + 4);
-        param_3->w[0] = *(u32*)(o + 2548);
-        param_3->w[1] = *(u32*)(o + 2552);
-        param_3->w[2] = *(u32*)(o + 2556);
-        param_3->w[3] = *(u32*)(o + 2560);
-        param_3->w[4] = *(u32*)(o + 2564);
-        if (kn__Friend__isContinueAction(*(u32*)(param_1 + 4)) != 0) {  // test_field2940_bit2
-            if (func_0010f8e0(*(u32*)(param_1 + 4)) != 0) {  // get_bit3_of_field2940
+        u32 o = ((FpData*)param_1)->obj;
+        param_3->w[0] = ((FpFriend*)o)->field_9f4[0];
+        param_3->w[1] = ((FpFriend*)o)->field_9f4[1];
+        param_3->w[2] = ((FpFriend*)o)->field_9f4[2];
+        param_3->w[3] = ((FpFriend*)o)->field_9f4[3];
+        param_3->w[4] = ((FpFriend*)o)->field_9f4[4];
+        if (kn__Friend__isContinueAction(((FpData*)param_1)->obj) != 0) {  // test_field2940_bit2
+            if (func_0010f8e0(((FpData*)param_1)->obj) != 0) {  // get_bit3_of_field2940
                 return 0;
             }
-            if (kn__Friend__getActionTimer(*(u32*)(param_1 + 4)) <= 0.0f) {  // get_float_3284
+            if (kn__Friend__getActionTimer(((FpData*)param_1)->obj) <= 0.0f) {  // get_float_3284
                 return 0;
             }
-        } else if (kn__Friend__isSameAction(*(u32*)(param_1 + 4), param_2) != 0) {
+        } else if (kn__Friend__isSameAction(((FpData*)param_1)->obj, param_2) != 0) {
             return 0;
         }
-        return (u8)(func_0010ef48(*(u32*)(param_1 + 4)) ^ 1);
+        return (u8)(func_0010ef48(((FpData*)param_1)->obj) ^ 1);
     }
 
-    if (kn__Friend__isContinueAction(*(u32*)(param_1 + 4)) == 0) {  // test_field2940_bit2
-        u32 obj = *(u32*)(param_1 + 8);
-        f32 f12 = *(f32*)(obj + 112);
-        f32 f13 = *(f32*)(obj + 116);
-        kn__Friend__setActionTimer(f12, f13, *(u32*)(param_1 + 4));
+    if (kn__Friend__isContinueAction(((FpData*)param_1)->obj) == 0) {  // test_field2940_bit2
+        u32 obj = ((FpData*)param_1)->param;
+        f32 f12 = ((FpParam*)obj)->field_70;
+        f32 f13 = ((FpParam*)obj)->field_74;
+        kn__Friend__setActionTimer(f12, f13, ((FpData*)param_1)->obj);
     }
     Vec4 v;
-    if (func_0010cc80(*(u32*)(param_1 + 4)) != 0) {
-        u8* q = kn__Friend__getEnemyVec(*(u32*)(param_1 + 4));
+    if (func_0010cc80(((FpData*)param_1)->obj) != 0) {
+        u8* q = kn__Friend__getEnemyVec(((FpData*)param_1)->obj);
         // 128-bit copy (hand-written lq/sq)
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&v), "r"(q + 32) : "$8", "memory");
-        YS__OBJ__set_wish_dir(*(u32*)(param_1 + 4), &v);  // obj_set_float1644_from_pair
+        YS__OBJ__set_wish_dir(((FpData*)param_1)->obj, &v);  // obj_set_float1644_from_pair
     }
-    YS__OBJ__get_dir(&v, *(u8**)(param_1 + 4));
+    YS__OBJ__get_dir(&v, (u8*)((FpData*)param_1)->obj);
     *(u32*)&v.w = 0;
-    kn__Friend__setMovement(*(u32*)(param_1 + 4), &v, 0);
+    kn__Friend__setMovement(((FpData*)param_1)->obj, &v, 0);
     return 1;
 }
 }  // namespace n00113848
@@ -297,24 +298,24 @@ u8 func_00113990(u32 param_1, u32 param_2, u32 param_3, u32* param_4, u8 param_5
 
     if (param_5 != 0) {
         *param_4 = 0;
-        if (kn__Friend__isContinueAction(*(u32*)(param_1 + 4)) != 0) {  // test_field2940_bit2
-            if (func_0010f8e0(*(u32*)(param_1 + 4)) != 0) {  // get_bit3_of_field2940
+        if (kn__Friend__isContinueAction(((FpData*)param_1)->obj) != 0) {  // test_field2940_bit2
+            if (func_0010f8e0(((FpData*)param_1)->obj) != 0) {  // get_bit3_of_field2940
                 return 0;
             }
-            if (kn__Friend__getActionTimer(*(u32*)(param_1 + 4)) <= 0.0f) {  // get_float_3284
+            if (kn__Friend__getActionTimer(((FpData*)param_1)->obj) <= 0.0f) {  // get_float_3284
                 return 0;
             }
         }
-        return (u8)(func_0010ef48(*(u32*)(param_1 + 4)) ^ 1);
+        return (u8)(func_0010ef48(((FpData*)param_1)->obj) ^ 1);
     }
 
-    if (kn__Friend__isContinueAction(*(u32*)(param_1 + 4)) == 0) {  // test_field2940_bit2
-        u32 obj = *(u32*)(param_1 + 8);
-        f32 f12 = *(f32*)(obj + 0x78);
-        f32 f13 = *(f32*)(obj + 0x7c);
-        kn__Friend__setActionTimer(f12, f13, *(u32*)(param_1 + 4));
+    if (kn__Friend__isContinueAction(((FpData*)param_1)->obj) == 0) {  // test_field2940_bit2
+        u32 obj = ((FpData*)param_1)->param;
+        f32 f12 = ((FpParam*)obj)->field_78;
+        f32 f13 = ((FpParam*)obj)->field_7c;
+        kn__Friend__setActionTimer(f12, f13, ((FpData*)param_1)->obj);
     }
-    func_00110630(*(u32*)(param_1 + 4));
+    func_00110630(((FpData*)param_1)->obj);
     return 1;
 }
 }  // namespace n00113990

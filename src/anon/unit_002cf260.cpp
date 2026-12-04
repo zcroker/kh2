@@ -11,6 +11,7 @@
 #include "../tozawa/menu_sound.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../taito/mg_oarashi.hpp"
+#include "unit_002cf260_structs.hpp"
 
 // 002cf260, 002cf268: Ti::LFlag::LFlag (C2 copy, never written before, and C1; was src/taito/minigame.cpp)
 namespace nLFlag {
@@ -136,8 +137,8 @@ u8* func_002cf438(u32 id)
 {
     V4g v(0.0f, 0.0f, 0.0f, 0.0f);
     u8* o = YS__OBJENTRY__Appear(id, &v, 0.0f);
-    if (*(u32*)(o + 1416) & 0x8000000) func_002cf270(o + 2800, 0x1000);
-    *(u32*)(o + 264) |= 0x400;
+    if (((MGObjFields*)o)->flags_588 & 0x8000000) func_002cf270((u8*)&((MGObjFields*)o)->mg_flags, 0x1000);
+    ((MGObjFields*)o)->flags_108 |= 0x400;
     return o;
 }
 }  // namespace n002cf438
@@ -195,11 +196,11 @@ u8* Ti__MGObj__appear(Params2cf* p)
     f32 pos[4];
 
     while ((it = YS__OBJ__Each(it)) != 0) {
-        if (!(*(u32*)(it + 1416) & 0x08000000)) continue;
+        if (!(((MGObjFields*)it)->flags_588 & 0x08000000)) continue;
         if (func_0016a020(it) != p->info->id) continue;
         if (!func_0019c768(it)) continue;
-        if (!func_002cf270(it + 2800, 4096)) continue;
-        if (*(s32*)(it + 2832) > 0) continue;
+        if (!func_002cf270((u8*)&((MGObjFields*)it)->mg_flags, 4096)) continue;
+        if (((MGObjFields*)it)->hibernate_count > 0) continue;
         obj = it;
         break;
     }
@@ -210,9 +211,9 @@ u8* Ti__MGObj__appear(Params2cf* p)
         func_002cff50(obj);
     }
     if (p->ref0) {
-        *(u32*)(obj + 2808) = func_002e3260(D_00361f60->f92, p->f0, *p->ref0->data);
-        *(u32*)(obj + 2812) = (u32)p->ref0->data;
-        *(u32*)(obj + 2816) = p->ref1 ? (u32)p->ref1->data : 0;
+        ((MGObjFields*)obj)->field_af8 = func_002e3260(D_00361f60->f92, p->f0, *p->ref0->data);
+        ((MGObjFields*)obj)->ref0_data = (u32)p->ref0->data;
+        ((MGObjFields*)obj)->ref1_data = p->ref1 ? (u32)p->ref1->data : 0;
     }
     if (func_0019c768(obj)) {
         SetPos2cf(pos, p->info->x, p->info->y, p->info->z);
@@ -526,8 +527,8 @@ u32 func_002cfeb0(u32 a0) {  // obj_init_field1416_bit800
     u32 s0 = a0;
     ((u32(*)(u32))func_001b3b70)(a0);
     *(u32*)s0 = (u32)&D_00361fc8;
-    ((u32(*)(u32, u32))func_002cf268)(s0 + 2800, 0);
-    *(u32*)(s0 + 1416) |= 0x08000000u;
+    ((u32(*)(u32, u32))func_002cf268)((u32)&((MGObjFields*)s0)->mg_flags, 0);
+    ((MGObjFields*)s0)->flags_588 |= 0x08000000u;
     return ((u32(*)(u32))func_002cff50)(s0);
 }
 }  // namespace n002cfeb0
@@ -548,8 +549,8 @@ u32 Ti__MGObj__MGObj(u32 a0) {
     u32 s0 = a0;
     ((u32 (*)(u32))func_001b3b70)(a0);
     *(u32 *)s0 = (u32)&D_00361fc8;
-    ((u32 (*)(u32, u32))func_002cf268)(s0 + 2800, 0);
-    *(u32 *)(s0 + 1416) |= 0x08000000u;
+    ((u32 (*)(u32, u32))func_002cf268)((u32)&((MGObjFields*)s0)->mg_flags, 0);
+    ((MGObjFields*)s0)->flags_588 |= 0x08000000u;
     return ((u32 (*)(u32))func_002cff50)(s0);
 }
 }  // namespace n002cff00
@@ -562,14 +563,14 @@ void func_002cf2d0(void*) asm("func_002cf2d0");
 /*TARGET 002cff50*/
 void func_002cff50(u8* o) asm("func_002cff50");
 void func_002cff50(u8* o) {
-    func_002cf2d0(o + 2800);
-    *(u32*)(o + 2804) = 0;
-    *(u32*)(o + 2808) = 0;
-    *(u32*)(o + 2812) = 0;
-    *(u32*)(o + 2816) = 0;
-    *(u32*)(o + 2820) = 0;
-    *(u32*)(o + 2824) = 0;
-    *(u32*)(o + 2828) = 0;
+    func_002cf2d0((u8*)&((MGObjFields*)o)->mg_flags);
+    ((MGObjFields*)o)->field_af4 = 0;
+    ((MGObjFields*)o)->field_af8 = 0;
+    ((MGObjFields*)o)->ref0_data = 0;
+    ((MGObjFields*)o)->ref1_data = 0;
+    ((MGObjFields*)o)->field_b04 = 0;
+    ((MGObjFields*)o)->field_b08 = 0;
+    ((MGObjFields*)o)->handle_b0c = 0;
 }
 }  // namespace n002cff50
 
@@ -702,9 +703,9 @@ void wt_002d00e0(void) asm("_Z26Ti__MGObj__check_all_leavejjjj");
 void wt_002d00e0(void) {
     u8* o = 0;
     while ((o = YS__OBJ__Each(o)) != 0) {
-        if (!(*(u32*)(o + 1416) & 0x8000000)) continue;
+        if (!(((MGObjFields*)o)->flags_588 & 0x8000000)) continue;
         if (func_0019c768(o)) continue;
-        u8* st = o + 2800;
+        u8* st = (u8*)&((MGObjFields*)o)->mg_flags;
         if (func_002cf270(st, 0x2000)) {
             Ti__MGObj__hibernate_req(o);
             continue;
@@ -829,7 +830,7 @@ u8* Ti__MGObj__create(Src2d0* s, u32 a, f32 f) {
             p = AllocR(2848);
             Ti__MGObj__MGObj(p, s, 0, a, f);
         }
-        *(s32*)(p + 944) = 1;
+        ((MGObjFields*)p)->field_3b0 = 1;
         r = p;
         break;
     case 16:
@@ -840,7 +841,7 @@ u8* Ti__MGObj__create(Src2d0* s, u32 a, f32 f) {
             p = AllocR(2848);
             Ti__MGHachimitsuPod__MGHachimitsuPod(p, s, a, f);
         }
-        *(s32*)(p + 944) = 1;
+        ((MGObjFields*)p)->field_3b0 = 1;
         r = p;
         break;
     case 17:
@@ -857,7 +858,7 @@ u8* Ti__MGObj__create(Src2d0* s, u32 a, f32 f) {
             p = AllocR(2848);
             Ti__MGObj__MGObj(p, s, 1, a, f);
         }
-        *(s32*)(p + 944) = 1;
+        ((MGObjFields*)p)->field_3b0 = 1;
         r = p;
         break;
     case 20:
@@ -1065,18 +1066,18 @@ void Ti__MGObj__hibernate(u8*) asm("Ti__MGObj__hibernate");
 /*TARGET 002d0c28*/
 void Ti__MGObj__hibernate_req(u8* o) asm("Ti__MGObj__hibernate_req");
 void Ti__MGObj__hibernate_req(u8* o) {
-    if (*(s32*)(o + 2832) == 0) {
-        if (*(u32*)(o + 2828)) {
-            func_001dc818(*(u32*)(o + 2828));
-            *(u32*)(o + 2828) = 0;
+    if (((MGObjFields*)o)->hibernate_count == 0) {
+        if (((MGObjFields*)o)->handle_b0c) {
+            func_001dc818(((MGObjFields*)o)->handle_b0c);
+            ((MGObjFields*)o)->handle_b0c = 0;
         }
-        *(u32*)(o + 264) |= 3;
-        Ti__LFlag__set(o + 2800, 8192, 0);
+        ((MGObjFields*)o)->flags_108 |= 3;
+        Ti__LFlag__set((u8*)&((MGObjFields*)o)->mg_flags, 8192, 0);
     }
-    (*(s32*)(o + 2832))++;
-    if (func_002cf270(o + 2800, 16384) && *(s32*)(o + 2832) < 5) return;
-    func_002cf2b0(o + 2800, 8192);
-    func_002cf2b0(o + 2800, 16384);
+    (((MGObjFields*)o)->hibernate_count)++;
+    if (func_002cf270((u8*)&((MGObjFields*)o)->mg_flags, 16384) && ((MGObjFields*)o)->hibernate_count < 5) return;
+    func_002cf2b0((u8*)&((MGObjFields*)o)->mg_flags, 8192);
+    func_002cf2b0((u8*)&((MGObjFields*)o)->mg_flags, 16384);
     Ti__MGObj__hibernate(o);
 }
 }  // namespace n002d0c28
@@ -1089,13 +1090,13 @@ void func_001dc818(u32) asm("func_001dc818");
 /*TARGET 002d0cf0*/
 void Ti__MGObj__hibernate(u8* p) asm("Ti__MGObj__hibernate");
 void Ti__MGObj__hibernate(u8* p) {
-    if (*(u32*)(p + 2828)) {
-        func_001dc818(*(u32*)(p + 2828));
-        *(u32*)(p + 2828) = 0;
+    if (((MGObjFields*)p)->handle_b0c) {
+        func_001dc818(((MGObjFields*)p)->handle_b0c);
+        ((MGObjFields*)p)->handle_b0c = 0;
     }
-    *(u32*)(p + 268) |= 0x80;
-    *(u32*)(p + 264) |= 0x403;
-    *(u32*)(p + 2832) = 0;
+    ((MGObjFields*)p)->flags_10c |= 0x80;
+    ((MGObjFields*)p)->flags_108 |= 0x403;
+    ((MGObjFields*)p)->hibernate_count = 0;
 }
 }  // namespace n002d0cf0
 
@@ -1137,12 +1138,12 @@ struct Flags108 {
 /*TARGET 002d0d88*/
 void Ti__MGObj__awake_from_hibernation(u8* p) asm("Ti__MGObj__awake_from_hibernation");
 void Ti__MGObj__awake_from_hibernation(u8* p) {
-    func_002cf2b0(p + 2800, 4);
-    ((Flags108*)(p + 264))->b0 = 0;
-    ((Flags108*)(p + 264))->b1 = 0;
-    ((Flags108*)(p + 268))->b7 = 0;
+    func_002cf2b0((u8*)&((MGObjFields*)p)->mg_flags, 4);
+    ((Flags108*)&((MGObjFields*)p)->flags_108)->b0 = 0;
+    ((Flags108*)&((MGObjFields*)p)->flags_108)->b1 = 0;
+    ((Flags108*)&((MGObjFields*)p)->flags_10c)->b7 = 0;
     (*(void (**)(void*))(*(u8**)p + 124))(p);
-    ((Flags108*)(p + 264))->b10 = 0;
+    ((Flags108*)&((MGObjFields*)p)->flags_108)->b10 = 0;
     YS__MOTION__start_2(p + 320, 0, 0.0f, 0.0f);
 }
 }  // namespace n002d0d88
@@ -2245,7 +2246,7 @@ u32 Ti__MiniGame__obj_is_visible_2(u8* self, u8* o) asm("Ti__MiniGame__obj_is_vi
 u32 func_002d21a0(u8* self, u8* o) asm("func_002d21a0");
 u32 func_002d21a0(u8* self, u8* o)
 {
-    u8* fl = o + 2800;
+    u8* fl = (u8*)&((MGObjFields*)o)->mg_flags;
     u32 vis;
     if (func_002cf270(fl, 0x800)) {
         V2c lo(100.0f, 100.0f, 100.0f, 0.0f);
@@ -2264,11 +2265,11 @@ u32 func_002d21a0(u8* self, u8* o)
     }
     if (vis) {
         Ti__LFlag__set(fl, 2, 0);
-        *(f32*)(o + 2820) = 0.0f;
+        ((MGObjFields*)o)->invisible_time = 0.0f;
     } else {
-        *(f32*)(o + 2820) += D_00349e10;
+        ((MGObjFields*)o)->invisible_time += D_00349e10;
     }
     f32 lim = func_002cf270(fl, 2) ? 120.0f : 300.0f;
-    return lim < *(f32*)(o + 2820);
+    return lim < ((MGObjFields*)o)->invisible_time;
 }
 }  // namespace n002d21a0
