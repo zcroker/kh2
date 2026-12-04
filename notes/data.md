@@ -150,12 +150,17 @@ The bytes and the relocations must stay the same. Rules:
 
 Numbers are bytes of the file image 0x100000-0x37a800 (2,598,912 bytes).
 
-- Functions and other code sections (copied from the link as before): 2,254,180.
+- Functions and other code sections (copied from the link as before): 2,255,712.
 - Data from linked units' data sections: 131,621 (all match, none `:nocopy`. 4 more sit in the
   .bss area).
 - Data from data units (`src/data`): 210,735 (including 248 zero padding bytes between code).
 - `.ctors`/`.dtors` (`src/data/ctors_dtors.ld`): 844.
-- Still from SLPM: 1,532 bytes, all four unwritten gap functions (no row in `layout.tsv`):
-  0x366450-0x366570 (288), 0x366824-0x3669c8 (420), 0x366dd0-0x366df8 (40),
-  0x366fd8-0x3672e8 (784). They belong to code linking, not to data.
+- The four gap ranges that were the last code bytes still from SLPM (1,532 bytes, no `layout.tsv` row)
+  now come from linked units (libkernl kernel-patch code; checked by filling them with 0xa5 in the base
+  image before `normalize`: the result still equals SLPM):
+  `src/sdk/libkernl_00366450.c` (GetOsdConfigParam2/SetOsdConfigParam2, C),
+  `src/sdk/libkernl_00366824.s` (data words + func_00366970/func_003669a8, asm),
+  `src/sdk/libkernl_00366dd0.c` (func_00366dd0, T3 alarm timer start, C),
+  `src/sdk/libkernl_00366fd8.s` (eret trampoline, user-mode stub, TLB routines, data words; asm).
+- No code or data bytes of 0x100000-0x37a800 are copied from SLPM any more.
 - The ELF header, program headers and section table also still come from SLPM.
