@@ -851,12 +851,12 @@ void func_001dced0(void) {
 
 // ---- 001dcf58 from src/anon/auto80_199_queue.cpp
 namespace n001dcf58 {
+extern u8 D_00352ae0 asm("D_00352ae0");
 void func_001dcf58(u32 a0) asm("_Z13func_001dcf58j");
 void func_001dcf58(u32 a0) {
     u32 s1 = a0;
     u32 s0;
-    u32 t7 = 0x00350000u;
-    u32 a0v = *(u32*)(t7 + 10976);
+    u32 a0v = *(u32*)&D_00352ae0;
     if (a0v == 0) {
         return;
     }

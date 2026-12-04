@@ -2084,6 +2084,7 @@ u32 func_002dc7e8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002dc7f8 (was src/anon/tiny.cpp)
 namespace n002dc7f8 {
+extern u8 D_0034e948 asm("D_0034e948");
 /*TARGET 002dc7f8*/
 // 0x002d1260: definition moved into src/anon/unit_002cf260.cpp
 
@@ -2095,8 +2096,7 @@ u32 func_002dc7f8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_35e958
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0035u << 16);
-    return (u32)(*(u32*)((u32)b + (-5816)));
+    return (u32)(*(u32*)((u32)&D_0034e948));
 }
 }  // namespace n002dc7f8
 

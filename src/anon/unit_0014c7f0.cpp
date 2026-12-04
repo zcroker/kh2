@@ -228,6 +228,7 @@ u32 func_0014ca20(void) {
 
 // 0014ca38 (was src/anon/tiny.cpp)
 namespace n0014ca38 {
+extern u8 D_00349df8 asm("D_00349df8");
 void func_0014ca38(void*) asm("_Z13func_0014ca38jjjj");
 /*TARGET 0014ca38*/
 // 0x0014ace8: definition moved into src/harata/libdk/fade.cpp
@@ -240,13 +241,13 @@ u32 func_0014ca38(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0035u << 16);
-    return (u32)(*(u32*)((u32)b + (-25096)));
+    return (u32)(*(u32*)((u32)&D_00349df8));
 }
 }  // namespace n0014ca38
 
 // 0014ca48 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014ca48 {
+extern u8 D_00349de8 asm("D_00349de8");
 u32 func_0014ca10(...) asm("func_0014ca10");
 /*TARGET 0014ca48*/
 // get_global_359e0c
@@ -257,11 +258,10 @@ u32 func_0014ca48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 u32 func_0014ca48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r2 = ((u32(*)())func_0014ca10)();
-    r14 = (u32)(0x0035u << 16);
     if (r2 == 0u) {
-        r15 = *(u32*)((u32)r14 + (s32)(-25112));
+        r15 = *(u32*)((u32)&D_00349de8);
         r15 = (u32)((s32)r15 + (1));
-        *(u32*)((u32)r14 + (s32)(-25112)) = r15;
+        *(u32*)((u32)&D_00349de8) = r15;
     }
     return r2;
 }
@@ -463,6 +463,7 @@ void func_0014ce20(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0014ce30 (was src/anon/tiny_wrappers_imp.cpp)
 namespace n0014ce30 {
+extern u8 D_00349e1c asm("D_00349e1c");
 u32 func_0014ce88(u32, u32, u32, u32) asm("_Z13func_0014ce88jjjj");
 /*TARGET 0014ce30*/
 // 0x00143328: definition moved into src/anon/unit_00142c90.cpp
@@ -472,8 +473,7 @@ u32 func_0014ce30(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014ce30jjjj");
 
 u32 func_0014ce30(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    r15 = (u32)(0x0035u << 16);
-    *(u32*)((u32)r15 + (s32)(-25060)) = r4;
+    *(u32*)((u32)&D_00349e1c) = r4;
     return func_0014ce88(r4, r5, r6, r7);
 }
 }  // namespace n0014ce30

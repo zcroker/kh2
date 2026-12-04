@@ -106,8 +106,8 @@ func_001f1978:
 .L001f1ac4:
 	c.lt.s	$f3,$f2
 	bc1f	.L001f1ae8
-	lui	$10,0x37
-	addiu	$10,$10,344
+	lui	$10,%hi(D_00370158)
+	addiu	$10,$10,%lo(D_00370158)
 	lwc1	$f0,0($10)
 	nop
 	nop
@@ -116,8 +116,8 @@ func_001f1978:
 .L001f1ae8:
 	c.lt.s	$f3,$f1
 	bc1f	.L001f1b0c
-	lui	$10,0x37
-	addiu	$10,$10,344
+	lui	$10,%hi(D_00370158)
+	addiu	$10,$10,%lo(D_00370158)
 	lwc1	$f0,0($10)
 	nop
 	nop
@@ -180,8 +180,8 @@ func_001f1978:
 	beqz	$15,.L001f245c
 	li	$17,5
 	sll	$15,$14,0x2
-	lui	$14,0x37
-	addiu	$14,$14,356
+	lui	$14,%hi(D_00370164)
+	addiu	$14,$14,%lo(D_00370164)
 	addu	$15,$15,$14
 	lw	$13,0($15)
 	jr	$13
@@ -240,9 +240,9 @@ func_001f1978:
 .L001f1cc4:
 	sd	$15,16($13)
 	li	$14,1042
-	lui	$11,0x37
+	lui	$11,%hi(D_00370158)
 	sd	$15,16($12)
-	addiu	$11,$11,344
+	addiu	$11,$11,%lo(D_00370158)
 	lwc1	$f30,0($11)
 	lw	$10,152($29)
 	srl	$15,$10,0x1f
@@ -285,9 +285,9 @@ func_001f1978:
 	bnez	$15,.L001f1e7c
 	ld	$17,184($29)
 	lw	$11,112($29)
-	lui	$13,0x37
+	lui	$13,%hi(D_00370158)
 	lwc1	$f2,152($22)
-	addiu	$13,$13,344
+	addiu	$13,$13,%lo(D_00370158)
 	lwc1	$f0,40($11)
 	lwc1	$f1,36($11)
 	add.s	$f3,$f0,$f2
@@ -312,8 +312,8 @@ func_001f1978:
 	lwc1	$f1,40($15)
 	c.lt.s	$f1,$f3
 	bc1f	.L001f1e04
-	lui	$10,0x37
-	addiu	$10,$10,344
+	lui	$10,%hi(D_00370158)
+	addiu	$10,$10,%lo(D_00370158)
 	lwc1	$f2,0($10)
 .L001f1dec:
 	add.s	$f0,$f1,$f2
@@ -324,8 +324,8 @@ func_001f1978:
 	swc1	$f0,40($11)
 .L001f1e04:
 	lw	$13,112($29)
-	lui	$14,0x37
-	addiu	$14,$14,344
+	lui	$14,%hi(D_00370158)
+	addiu	$14,$14,%lo(D_00370158)
 	lwc1	$f3,36($13)
 	lwc1	$f2,0($14)
 	c.lt.s	$f2,$f3
@@ -344,8 +344,8 @@ func_001f1978:
 	mtc1	$0,$f3
 	c.lt.s	$f1,$f3
 	bc1f	.L001f1e74
-	lui	$10,0x37
-	addiu	$10,$10,344
+	lui	$10,%hi(D_00370158)
+	addiu	$10,$10,%lo(D_00370158)
 	lwc1	$f2,0($10)
 .L001f1e5c:
 	add.s	$f0,$f1,$f2
@@ -389,9 +389,9 @@ func_001f1978:
 	andi	$15,$11,0xff
 	lw	$13,136($29)
 	mtc1	$15,$f0
-	lui	$10,0x37
+	lui	$10,%hi(D_00370158)
 	mtc1	$13,$f1
-	addiu	$10,$10,344
+	addiu	$10,$10,%lo(D_00370158)
 	cvt.s.w	$f0,$f0
 	mul.s	$f28,$f0,$f1
 	lwc1	$f1,0($10)
@@ -420,9 +420,9 @@ func_001f1978:
 	c.lt.s	$f1,$f0
 	bc1tl	.L001f1f88
 	swc1	$f0,136($29)
-	lui	$10,0x37
+	lui	$10,%hi(D_00370158)
 	lw	$13,136($29)
-	addiu	$10,$10,344
+	addiu	$10,$10,%lo(D_00370158)
 	lwc1	$f0,0($10)
 	mtc1	$13,$f1
 	c.le.s	$f0,$f1
@@ -460,8 +460,8 @@ func_001f1978:
 	beqz	$15,.L001f201c
 	add.s	$f26,$f26,$f0
 	lw	$11,152($29)
-	lui	$13,0x37
-	addiu	$13,$13,348
+	lui	$13,%hi(D_0037015c)
+	addiu	$13,$13,%lo(D_0037015c)
 	mtc1	$0,$f29
 	addiu	$23,$11,-1
 	lwc1	$f0,0($13)
@@ -506,9 +506,9 @@ func_001f1978:
 	beqz	$15,.L001f20cc
 	add.s	$f23,$f23,$f1
 	mul.s	$f21,$f28,$f29
-	lui	$14,0x37
+	lui	$14,%hi(D_00370158)
 	mul.s	$f22,$f27,$f29
-	addiu	$14,$14,344
+	addiu	$14,$14,%lo(D_00370158)
 	lwc1	$f0,0($14)
 	add.s	$f29,$f29,$f31
 	c.le.s	$f0,$f29
@@ -530,9 +530,9 @@ func_001f1978:
 	vmulax.wxyz	ACC,$vf4,vf6x
 	vmaddx.wxyz	$vf9,$vf5,vf8x
 	sqc2	$vf9,0($20)
-	lui	$11,0x37
+	lui	$11,%hi(D_00370158)
 	lui	$15,%hi(D_01d9e8c0)
-	addiu	$11,$11,344
+	addiu	$11,$11,%lo(D_00370158)
 	addiu	$18,$15,%lo(D_01d9e8c0)
 	lwc1	$f24,0($11)
 	move	$4,$20
@@ -573,9 +573,9 @@ func_001f1978:
 	ori	$13,$13,0x4240
 	slt	$15,$13,$14
 	beqz	$15,.L001f21e8
-	lui	$10,0x37
+	lui	$10,%hi(D_00370160)
 	mtc1	$14,$f1
-	addiu	$10,$10,352
+	addiu	$10,$10,%lo(D_00370160)
 	mtc1	$11,$f2
 	cvt.s.w	$f1,$f1
 	lwc1	$f0,0($10)
@@ -595,9 +595,9 @@ func_001f1978:
 	bnez	$15,.L001f234c
 	slt	$15,$13,$14
 	beqz	$15,.L001f223c
-	lui	$10,0x37
+	lui	$10,%hi(D_00370160)
 	mtc1	$14,$f1
-	addiu	$10,$10,352
+	addiu	$10,$10,%lo(D_00370160)
 	lwc1	$f2,12($29)
 	cvt.s.w	$f1,$f1
 	lwc1	$f0,0($10)

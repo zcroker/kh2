@@ -35,6 +35,7 @@ void func_002bb0a0(s32 a0, s32* a1, s32* a2) {
 
 // 002bb0c8 (from src/anon/tiny_auto80_solver.cpp)
 namespace n002bb0c8 {
+extern u8 D_003616ec asm("D_003616ec");
 void func_002bb0c8(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_002bb0c8");
 void func_002bb0c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_002bb0c8");
 void func_002bb0c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -43,8 +44,7 @@ void func_002bb0c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
     if (r13 == 0u) {
         a0 = r15;
     }
-    u32 r14 = (u32)(0x0036u << 16);
-    *(u32*)((u32)r14 + (s32)(5868)) = a0;
+    *(u32*)((u32)&D_003616ec) = a0;
 }
 } // n002bb0c8
 

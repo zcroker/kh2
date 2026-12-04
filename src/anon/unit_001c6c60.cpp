@@ -4,13 +4,11 @@
 
 // ---- 001c6c60 from src/anon/auto200_999.cpp
 namespace n001c6c60 {
+void func_001c6a28() asm("func_001c6a28");
 void func_001c6c60(u32 a0) asm("_Z13func_001c6c60j");
 void func_001c6c60(u32 a0) {
-    s32 t7 = 0x001c0000;
     *(u8 *)(a0 + 21) = 0;
-    asm volatile("" : "+r"(t7)::"memory");
-    t7 += 27176;
-    *(u32 *)(a0 + 84) = t7;
+    *(u32 *)(a0 + 84) = (u32)func_001c6a28;
 }
 }  // namespace n001c6c60
 

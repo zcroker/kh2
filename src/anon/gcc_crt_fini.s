@@ -18,7 +18,7 @@
 func_003197ac:
 	daddiu	$29,$29,-48
 	sd	$31,40($29)
-	jal	0x1002b0
+	jal	func_001002b0
 	nop
 	ld	$31,40($29)
 	jr	$31

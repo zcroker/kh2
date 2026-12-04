@@ -1049,8 +1049,7 @@ extern u8 D_0035f0e8 asm("D_0035f0e8");
 u32 CmStat_ChgSelector() asm("_ZN2Tz6CmStat11ChgSelectorEv");
 u32 CmStat_ChgSelector() {
     (void)D_0035f0e8;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u8*)((u32)b + (-3864)));
+    return (u32)(*(u8*)((u32)&D_0035f0e8));
 }
 }  // Tz
 

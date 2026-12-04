@@ -115,6 +115,7 @@ u32 func_001b6bd8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001b6c20 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n001b6c20 {
+extern u8 D_0032f054 asm("D_0032f054");
 u32 func_001050d8(u32, u32, u32, u32) asm("_Z13func_001050d8jjjj");
 u32 func_001b6298(u32, u32, u32, u32) asm("_Z13func_001b6298jjjj");
 /*TARGET 001b6c20*/
@@ -125,9 +126,8 @@ u32 YS__CHANGEFORM__CaptureEnd(u32 a0, u32 a1, u32 a2, u32 a3) {
     r4 = (u32)((s32)0u + (32));
     u32 (*fp_call4_001050d8)(u32, u32, u32, u32) = func_001050d8;
     r2 = fp_call4_001050d8(r4, r5, r6, r7);
-    r15 = (u32)(0x0033u << 16);
     r5 = r16;
-    r6 = (u32)(*(u8*)((u32)r15 + (s32)(-4012)));
+    r6 = (u32)(*(u8*)((u32)&D_0032f054));
     r4 = r2;
     r7 = 0u;
     return func_001b6298(r4, r5, r6, r7);
@@ -198,6 +198,7 @@ void func_001b6d00(void) {
 
 // 001b6d40 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001b6d40 {
+extern u8 D_00351184 asm("D_00351184");
 // is_halfword42_zero
 
 
@@ -206,8 +207,7 @@ extern "C" u32 func_001c8ab0(...) asm("func_001c8ab0");
 u32 func_001b6d40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b6d40jjjjjjjj");
 u32 func_001b6d40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
-    r15 = (u32)(0x0035u << 16);
-    r14 = ((u32*)(u32)r15)[1121];
+    r14 = (*(u32*)&D_00351184);
     r2 = 0u;
     if (r14 == 0u) {
         r2 = ((u32(*)())func_001c8ab0)();
@@ -511,11 +511,11 @@ void func_001b72c0(u8* p, u32 b, u32 c, s32 idx)
 
 // 001b73e8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001b73e8 {
+extern u8 D_0032dfc8 asm("D_0032dfc8");
 /*TARGET 001b73e8*/
 u32 func_001b73e8(u8* a0, u32 a1) asm("_Z13func_001b73e8Phj");
 u32 func_001b73e8(u8* a0, u32 a1) {  // compute_avg_state
-    u32* b = (u32*)0x00330000;
-    u32 mode = b[-2062];
+    u32 mode = (*(u32*)&D_0032dfc8);
     if (mode == 3) {
         if (a1 == 1 || a1 == 14) {
             u32 v = a0[7];
@@ -1227,11 +1227,11 @@ s32 func_001b81e8(void) {
 
 // 001b8218 (was src/anon/tiny.cpp)
 namespace n001b8218 {
+extern u8 D_003511c1 asm("D_003511c1");
 /*TARGET 001b8218*/
 void func_001b8218(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b8218jjjj");
 void func_001b8218(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_byte_f
-    u32 b = (0x0035u << 16);
-    *(u8*)((u32)b + (4545)) = (u8)0;
+    *(u8*)((u32)&D_003511c1) = (u8)0;
 }
 }  // namespace n001b8218
 

@@ -41,7 +41,7 @@ func_002f44e8:
 	nop
 	div.s	$f20,$f20,$f19
 	sd	$31,80($29)
-	jal	0x2f4000
+	jal	func_002f4000
 	mov.s	$f25,$f16
 	lui	$1,0x3f80
 	mtc1	$1,$f0
@@ -51,7 +51,7 @@ func_002f44e8:
 	sw	$0,40($16)
 	sw	$0,60($16)
 	swc1	$f0,44($16)
-	jal	0x2f4000
+	jal	func_002f4000
 	swc1	$f0,56($16)
 	move	$4,$16
 	swc1	$f24,0($29)
@@ -61,7 +61,7 @@ func_002f44e8:
 	move	$6,$4
 	swc1	$f26,48($29)
 	swc1	$f25,52($29)
-	jal	0x2f3d08
+	jal	func_002f3d08
 	swc1	$f20,56($29)
 	ld	$31,80($29)
 	ld	$16,64($29)

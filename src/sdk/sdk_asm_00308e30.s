@@ -53,10 +53,10 @@ func_00308e30:
 .L00308ec8:
 	bltz	$4,.L00308ed8
 	nop
-	jal	0x305650
+	jal	func_00305650
 	nop
 .L00308ed8:
-	jal	0x308da0
+	jal	func_00308da0
 	lw	$4,0($17)
 	sw	$0,0($17)
 	ld	$31,48($29)

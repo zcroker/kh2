@@ -146,15 +146,15 @@ void func_00258ab0() { D_0035f070 = 1; }
 
 // 00258ac0 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00258ac0 {
+extern u8 D_0035f078 asm("D_0035f078");
 u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
 /*TARGET 00258ac0*/
 u32 func_00258ac0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00258ac0jjjj");
 u32 func_00258ac0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
-    r16 = (u32)(0x0036u << 16);
-    r4 = *(u32*)((u32)r16 + (s32)(-3976));
+    r4 = *(u32*)((u32)&D_0035f078);
     r2 = func_00139d78(r4, r5, r6, r7);
-    r2 = *(u32*)((u32)r16 + (s32)(-3976));
+    r2 = *(u32*)((u32)&D_0035f078);
     return r2;
 }
 }  // namespace n00258ac0
@@ -245,10 +245,9 @@ namespace Tz { // method 00258c48
 u32 func_00139d78(u32) asm("func_00139d78");
 /*TARGET 00258c48*/
 u32 Pause::isLoopFade() {
-    u32 r16 = (u32)(0x0036u << 16);
-    u32 r4 = *(u32*)((u32)r16 + (s32)(-3960));
+    u32 r4 = *(u32*)((u32)&D_0035f088);
     u32 r2 = func_00139d78(r4);
-    u32 r15 = *(u32*)((u32)r16 + (s32)(-3960));
+    u32 r15 = *(u32*)((u32)&D_0035f088);
     r2 = *(u32*)((u32)r15 + (s32)(388));
     r2 = (u32)(r2 ^ 0x0001u);
     r2 = ((u32)r2 < 0x00000001u);

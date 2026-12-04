@@ -7,13 +7,13 @@
 
 // 0016c770 (src/anon/tiny_jal_wrappers.cpp)
 namespace v0 {
+extern u8 D_0032b91c asm("D_0032b91c");
 u32 func_0016d110(u32, u32, u32, u32) asm("func_0016d110");
 
 u32 func_0016c770(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
     r2 = func_0016d110(r4, r5, r6, r7);
-    r15 = (u32)(0x0033u << 16);
-    r13 = *(u32*)((u32)r15 + (s32)(-18148));
+    r13 = *(u32*)((u32)&D_0032b91c);
     r14 = (u32)(0x004fu << 16);
     *(u32*)((u32)r14 + (s32)(25224)) = r13;
     return r2;

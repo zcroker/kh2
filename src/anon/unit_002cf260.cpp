@@ -644,6 +644,7 @@ void func_002d0028(u8* p) {
 
 // 002d0070 (was src/anon/tiny_jal_wrappers.cpp)
 namespace n002d0070 {
+extern u8 D_00361fa8 asm("D_00361fa8");
 u32 func_00186008(u32, u32, u32, u32) asm("_Z13func_00186008jjjj");
 /*TARGET 002d0070*/
 // 0x002c60f8: definition moved into src/anon/unit_002c53c8.cpp
@@ -654,10 +655,9 @@ u32 func_002d0070(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d0070jjjj");
 u32 func_002d0070(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
     r2 = func_00186008(r4, r5, r6, r7);
-    r14 = (u32)(0x0036u << 16);
-    r15 = *(u32*)((u32)r14 + (s32)(8104));
+    r15 = *(u32*)((u32)&D_00361fa8);
     r15 = (u32)((s32)r15 + (-1));
-    *(u32*)((u32)r14 + (s32)(8104)) = r15;
+    *(u32*)((u32)&D_00361fa8) = r15;
     return r2;
 }
 }  // namespace n002d0070
@@ -1389,6 +1389,7 @@ u8* func_002d1250(u8* p) { return p + 2992; }
 
 // 002d1260 (was src/anon/tiny.cpp)
 namespace n002d1260 {
+extern u8 D_00362050 asm("D_00362050");
 /*TARGET 002d1260*/
 // 0x002cb530: definition moved into src/anon/unit_002cb200.cpp
 
@@ -1400,8 +1401,7 @@ u32 func_002d1260(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 b = (0x0036u << 16);
-    return (u32)(*(u32*)((u32)b + (8272)));
+    return (u32)(*(u32*)((u32)&D_00362050));
 }
 }  // namespace n002d1260
 
