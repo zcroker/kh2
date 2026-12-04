@@ -1,5 +1,5 @@
 // 0013f9e0: segment collision probe; on a hit, push the end point out along the surface normal.
-// Partial asm: the 30.0f pool address and the flag constant (the original interleaves li between lui and addiu).
+// Linked unit; its .rodata is the float pool 1.0/30.0/5.0 at 0x36adc0.
 #include "../common/types.h"
 typedef unsigned int W3906U128 __attribute__((mode(TI)));
 /* 16-byte vector; assignment copies one quadword unless self-assigned */
@@ -109,11 +109,10 @@ s32 dk__ObjCamera__collision_2(W3906Q* pos, W3906Q* from, W3906Q* to, u8 mode, u
         }
         f32 s;
         {
-            /* 30.0f from the literal pool at D_0036adc4, with the 1 for the flag test in between */
-            s32 one;
-            register const f32* k30 asm("$14");
-            asm("lui $14,%%hi(D_0036adc4)\n\tli $15,1\n\taddiu $14,$14,%%lo(D_0036adc4)" : "=r"(k30), "=r"(one));
-            s = *k30;
+            s32 one = 1;
+            /* s is written here so the 30.0f load is scheduled after li 1 (the original puts li between lui and addiu) */
+            asm("" : "+r"(one), "=f"(s) : : "$f0");
+            s = 30.0f;
             if (flag != one) s = 5.0f;
         }
         {

@@ -227,6 +227,7 @@ src/harata/libdk/field2dd.cpp	0013a368	0013a8b8	.data@00347fb0,.rodata@0036acb0	
 src/anon/unit_0013a8b8.cpp	0013a8b8	0013dfb8	.rodata@0036ad08	-G0 -fno-strict-aliasing -fmove-all-movables
 src/anon/unit_0013dfb8.cpp	0013dfb8	0013ef70	.rodata@0036ad98	-G0 -fno-strict-aliasing
 src/anon/unit_0013ef70.cpp	0013ef70	0013f9e0	.rodata@0036adb8	-G0
+src/anon/batch_w3906.cpp	0013f9e0	0013fca8	.rodata@0036adc0	-G0
 src/anon/unit_0013fca8.cpp	0013fca8	00141100	.rodata@0036adcc	-G0
 src/anon/unit_00141100.cpp	00141100	00141458	.rodata@0036ae84	-G0 -g
 src/anon/unit_00141458.cpp	00141458	00142c90	.bss@00457458,.rodata@0036aed0	-G0 -fno-strict-aliasing -fmove-all-movables

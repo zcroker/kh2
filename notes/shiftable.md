@@ -365,3 +365,8 @@ Rule for every step: `make` still prints `MATCHED!` and `cmp kh2.elf SLPM_666.75
 
 Rough total: about 2 weeks of single-agent work plus 3-5 helper-days of parallel work
 (steps 3-split, 5 and 6). Steps 1-2 are cheap and already proven by the experiment, so do them first.
+
+
+## 0x13f9e0 fixed (2026-12-04)
+
+`dk__ObjCamera__collision_2` is now a linked unit (`src/anon/batch_w3906.cpp`, `.rodata@0036adc0`), so its float addresses are relocations. `make pack-check` matches: kh2.elf can be built from the link alone. The function keeps one empty asm with a `$f0` clobber (in the style the file already used) to put the 30.0 load after `li 1`.
